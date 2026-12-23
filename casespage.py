@@ -1,15 +1,19 @@
 """Reiter „Meldungen“: alle Fälle mit Status, Filter und Link zum Beitrag."""
 from __future__ import annotations
 
+import threading
 import tkinter as tk
+from pathlib import Path
 from tkinter import ttk
 
 import cases as cs
+import modnews
+import retest
 from lang import tr
 
 ALL, NONE = "alle", "ohne Status"
 COLUMNS = (("status", "Status", 110), ("title", "Titel", 520), ("about", "Event / Schlüssel", 260), ("day", "Angelegt", 100),
-           ("link", "Link", 60), ("where", "Ablage", 80))
+           ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190))
 
 
 class CasesPage:
@@ -36,6 +40,21 @@ class CasesPage:
         self.cmb_set.pack(side="right", padx=(4, 16))
         self.cmb_set.bind("<<ComboboxSelected>>", lambda e: self.set_status())
         ttk.Label(top, text="Markierte auf:").pack(side="right")
+        # Bitte nachtesten: gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben
+        self.hints: dict[str, retest.Hint] = {}
+        row = ttk.Frame(page)
+        row.pack(fill="x", pady=(0, 6))
+        self.btn = ttk.Button(row, text="🔁 Bitte nachtesten?", command=self.run_retest)
+        self.btn.pack(side="left")
+        self.var_only = tk.BooleanVar(value=False)
+        self.chk_only = ttk.Checkbutton(row, text="nur diese", variable=self.var_only, command=self.fill, state="disabled")
+        self.chk_only.pack(side="left", padx=8)
+        self.var_retest = tk.StringVar(value="Zeigt gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben.")
+        ttk.Label(row, textvariable=self.var_retest, style="Muted.TLabel").pack(side="left")
+        self.btn_still = ttk.Button(row, text="✗ Noch da: Antwort kopieren", command=lambda: self.answer(False), state="disabled")
+        self.btn_still.pack(side="right")
+        self.btn_fixed = ttk.Button(row, text="✓ Behoben: Antwort kopieren", command=lambda: self.answer(True), state="disabled")
+        self.btn_fixed.pack(side="right", padx=6)
         self.var_info = tk.StringVar()
         ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel").pack(anchor="w", pady=(0, 4))
         self.tree = app._tree(page, [(c, t, w, c in ("title", "about")) for c, t, w in COLUMNS])
@@ -43,6 +62,9 @@ class CasesPage:
             self.tree.heading(c, command=lambda c=c: self.sort_by(c))
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.open_case())
         self.tree.bind("<Return>", lambda e: self.open_case())
+        self.tree.bind("<<TreeviewSelect>>", lambda e: self._show_hint())
+        self.var_hint = tk.StringVar()
+        ttk.Label(page, textvariable=self.var_hint, wraplength=1500, justify="left").pack(anchor="w", pady=(4, 0))
         self.relabel(0)
 
     def relabel(self, chosen: int | None = None):
@@ -67,14 +89,85 @@ class CasesPage:
         rows = cs.select(known, self.filters[self.cmb.current()], self.var_search.get(), self.var_archive.get(), NONE, ALL)
         key = {"status": lambda c: cs.STATUS.index(c.status) if c.status in cs.STATUS else 9, "title": lambda c: c.title.lower(),
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
-               "where": lambda c: c.archived}[self._sort]
+               "where": lambda c: c.archived, "retest": lambda c: self._hint_rank(c)}[self._sort]
+        if self.var_only.get():
+            rows = [c for c in rows if c.id in self.hints]
         for c in sorted(rows, key=key, reverse=self._reverse):
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
             self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", c.title + mark, self._about(c), c.day,
-                                                          "✓" if c.link else "", tr("Archiv") if c.archived else ""))
+                                                          "✓" if c.link else "", tr("Archiv") if c.archived else "",
+                                                          self._hint_text(c)))
         count = {s: sum(c.status == s for c in known) for s in cs.STATUS}
         self.var_info.set(f"{len(rows)} von {len(known)} Fällen · " + " · ".join(f"{s} ({n})" for s, n in count.items()))
+
+    # ---------- Bitte nachtesten ----------
+    def _hint_rank(self, c: cs.Case) -> int:
+        h = self.hints.get(c.id)
+        return 2 if h is None else 0 if h.direct else 1
+
+    def _hint_text(self, c: cs.Case) -> str:
+        return ("", tr("nur die Datei geändert"), tr("selbst geändert"))[2 - self._hint_rank(c)]
+
+    def run_retest(self):
+        app = self.app
+        mod = Path(app.var_mod.get())
+        if not (mod / ".git").is_dir():
+            self.var_retest.set("Im Mod-Ordner gibt es keinen Git-Verlauf (.git) – Vergleich nicht möglich.")
+            return
+        app.refresh_cases()
+        known = list(app.known_cases)
+        app._set_busy(True, "Prüfe gemeldete Fälle …")
+
+        def work():
+            try:
+                res = retest.check(modnews.Repo(mod / ".git"), known, lambda m: app.q.put(("info", m)))
+                app.q.put(("callback", lambda: self._retest_done(*res)))
+            except Exception as exc:  # noqa: BLE001
+                app.q.put(("error", f"Git-Verlauf nicht lesbar: {exc}"))
+        threading.Thread(target=work, daemon=True).start()
+
+    def _retest_done(self, hints: dict[str, retest.Hint], now: str, skipped: int):
+        self.hints = hints
+        self.chk_only.configure(state="normal")
+        self.var_only.set(bool(hints))
+        self.var_retest.set(f"{len(hints)} Fälle bitte mit Version {now or '?'} nachtesten."
+                            + (f" {skipped} übersprungen: Mod-Version der Meldung nicht im Git-Verlauf." if skipped else ""))
+        self.app._set_busy(False, f"Nachtesten: {len(hints)} Fälle betroffen.")
+        self.fill()
+
+    def _show_hint(self):
+        sel = [i for i in self.tree.selection() if i in self.hints]
+        h = self.hints[sel[0]] if len(sel) == 1 else None
+        for b in (self.btn_fixed, self.btn_still):
+            b.configure(state="normal" if h else "disabled")
+        self.var_hint.set("" if h is None else f"Geändert seit {h.since}: " + ", ".join((h.direct + h.files)[:8])
+                          + (f" (+{len(h.direct + h.files) - 8})" if len(h.direct + h.files) > 8 else ""))
+
+    def answer(self, fixed: bool):
+        """Antworttext in die Zwischenablage. Der Tester hat entschieden, das Werkzeug merkt sich die nachgetestete Version."""
+        sel = [self.shown[i] for i in self.tree.selection() if i in self.hints]
+        if len(sel) != 1:
+            return
+        app, c = self.app, sel[0]
+        h = self.hints[c.id]
+        app.copy_str(retest.answer(h, fixed))
+        if c.id == app.case_id(create=False):
+            app._retested = h.now
+            if fixed:
+                app.report_page.set_status("behoben")
+            else:
+                app.save_case()
+            ok = True
+        else:
+            ok = cs.write_fields(c.file, retested=h.now, **({"status": "behoben"} if fixed else {}))
+        if ok:
+            del self.hints[c.id]
+        app.refresh_cases()
+        self.fill()
+        self._show_hint()
+        app.var_info.set("Antwort kopiert. Mit „↗ Beitrag“ den Beitrag öffnen und dort einfügen (Strg + V)." if ok else
+                         "Antwort kopiert, der Fall ließ sich aber nicht speichern.")
 
     def sort_by(self, col: str):
         self._reverse = not self._reverse if col == self._sort else False
@@ -105,7 +198,7 @@ class CasesPage:
             if c.id == app.case_id(create=False):
                 app.report_page.set_status(status)      # offener Fall: sonst überschriebe das nächste Speichern den Status
             else:
-                failed += not cs.write_status(c.file, status)
+                failed += not cs.write_fields(c.file, status=status)
         if sel:
             app.refresh_cases()
             self.fill()
