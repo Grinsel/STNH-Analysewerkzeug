@@ -825,11 +825,13 @@ class App(tk.Tk):
         flt.pack(fill="x", pady=(0, 6))
         self.btn_scan = ttk.Button(flt, text="▶  Scannen", style="Accent.TButton", command=self.start_scan)
         self.btn_scan.pack(side="left", padx=(0, 14))
+        checks = ttk.Frame(page)          # eigene Zeile: auf Englisch und Finnisch passt sonst nicht alles auf 1920 px
+        checks.pack(fill="x", pady=(0, 6))
         self.status_vars: dict[str, tk.BooleanVar] = {}
         self.status_checks: dict[str, ttk.Checkbutton] = {}
         for st, (label, _, _, _) in sorted(STATUS_INFO.items(), key=lambda kv: kv[1][3]):
             v = tk.BooleanVar(value=st not in ("UNUEBERSETZT", "FEHLT_DE"))
-            cb = ttk.Checkbutton(flt, text=label, variable=v, command=self.apply_filter)
+            cb = ttk.Checkbutton(checks, text=label, variable=v, command=self.apply_filter)
             cb.pack(side="left", padx=(0, 10))
             self.status_vars[st], self.status_checks[st] = v, cb
         ttk.Button(flt, text="→ Sammelbericht", command=self.loc_to_report).pack(side="right", padx=(6, 0))
