@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.7.0 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.8.0 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
 Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -139,10 +139,17 @@ wieder rückgängig machen und nicht als Lösung melden.
 
 ### 2.4 Discord
 
-1. **📦 Paket-Ordner erstellen** – Ordner mit Text und allen Anhängen.
-2. **▶ Schritt-Knopf** der Reihe nach drücken und jeweils in Discord einfügen (Strg + V):
-   Suchwörter (Duplikate prüfen) → Titel → Nachricht 1 → Anhänge aus dem Paket-Ordner hineinziehen →
-   weitere Nachrichten als Antwort. Der Knopf wartet die 5-s-Sperre des Forums ab.
+1. **▶ Schritt-Knopf** der Reihe nach drücken und jeweils in Discord einfügen (Strg + V):
+   Suchwörter (Duplikate prüfen) → Titel → Nachricht 1 → Anhänge → weitere Nachrichten als Antwort.
+   Auch die Anhänge kommen mit Strg + V hinein, alle auf einmal (Discord nimmt 10 Dateien je Nachricht). Den
+   Paket-Ordner legt der Schritt selbst an. Der Knopf wartet die 5-s-Sperre des Forums ab.
+2. **⌨ Mit Taste F8**: Haken setzen, dann in Discord bleiben: **F8** → Strg + V → **F8** → Strg + V … Ein kleines
+   Fenster oben rechts zeigt, was gerade kopiert ist. Nach dem letzten Schritt gibt F8 die Taste wieder frei.
+   Solange der Haken gesetzt ist, reagiert F8 in keinem anderen Programm, auch nicht in Stellaris. Andere Taste:
+   `einstellungen.json`, `discord_hotkey`, z. B. `Strg+Alt+N`.
+   **Langer Bericht: kurzer Beitrag, Rest als Datei**: Passt der Bericht nicht in eine Nachricht, kommt eine gekürzte
+   Fassung in den Beitrag und der volle Text als `report_details.md` in den Anhang. Ohne Haken wird wie früher in
+   mehrere Nachrichten geteilt.
 3. Tags „Open“ + Bereich setzen.
 4. Verwandte Fälle mit derselben Ursache (z. B. gleiches Muster in anderen Events) als **Antwort** im
    bestehenden Beitrag melden, nicht als neuen Bericht.

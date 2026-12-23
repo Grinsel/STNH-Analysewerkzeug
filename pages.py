@@ -18,6 +18,7 @@ import logs
 import report as rp
 import testmod as tm
 import versions as vs
+import winhelp
 from lang import tr
 
 SAVE_ROOT = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris" / "save games"
@@ -147,6 +148,10 @@ class ReportPage:
         ttk.Checkbutton(chk, text="Problem und Ursache als Kasten", variable=self.var_boxed,
                         command=lambda: (app.cfg.update(report_boxed=self.var_boxed.get()), self.preview())).pack(
             side="left", padx=12)
+        self.var_short = tk.BooleanVar(value=bool(app.cfg.get("report_short", True)))
+        ttk.Checkbutton(chk, text="Langer Bericht: kurzer Beitrag, Rest als Datei", variable=self.var_short,
+                        command=lambda: (app.cfg.update(report_short=self.var_short.get()), self.preview())).pack(
+            side="left")
         bt = ttk.Frame(left)
         bt.pack(fill="x", pady=6)
         ttk.Button(bt, text="⇦ Aus Fehlersuche übernehmen", command=self.from_bugsearch).pack(side="left")
@@ -188,13 +193,20 @@ class ReportPage:
         self.btn_step = ttk.Button(st, text="", style="Accent.TButton", command=self.next_step)
         self.btn_step.pack(side="left", fill="x", expand=True)
         ttk.Button(st, text="↺ von vorn", command=self.reset_steps).pack(side="left", padx=4)
+        self._wait = 0                                  # Sekunden bis zum Ende der Forumssperre
+        self._hotkey: winhelp.Hotkey | None = None
+        self._bubble: tk.Toplevel | None = None
+        self.var_hotkey = tk.BooleanVar(value=False)
+        self.hotkey_name = str(app.cfg.get("discord_hotkey", "F8"))
+        ttk.Checkbutton(st, text=f"⌨ Mit Taste {self.hotkey_name}", variable=self.var_hotkey,
+                        command=self._toggle_hotkey).pack(side="left", padx=4)
         self.txt_prev = app._textbox(right, height=20)
         self.txt_prev.master.pack(fill="both", expand=True)
         ttk.Button(right, text="📦  Paket-Ordner erstellen (Text + alle Anhänge) und öffnen", style="Accent.TButton",
                    command=self.package).pack(fill="x", pady=(6, 0))
         ttk.Label(right, style="Muted.TLabel", wraplength=700, justify="left",
                   text="Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → "
-                       "Titel einfügen → Nachricht 1 einfügen → Anhänge aus dem Paket-Ordner hineinziehen → "
+                       "Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → "
                        "Tags „Open“ + passender Tag → weitere Nachrichten als Antwort.").pack(anchor="w", pady=4)
         self.refresh_logs()
 
@@ -548,7 +560,7 @@ class ReportPage:
         log = self._log_path()
         ex = self._game_log_excerpt()
         excerpts = {"game_log_excerpt.txt": ex} if ex else {}
-        return rp.Report(**v, excerpts=excerpts, boxed=self.var_boxed.get(), problem=self.txt["problem"].get("1.0", "end"),
+        return rp.Report(**v, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(), problem=self.txt["problem"].get("1.0", "end"),
                          cause=self.txt["cause"].get("1.0", "end"), fix=self.txt["fix"].get("1.0", "end"),
                          fix_tested=self.var_tested.get(), saves=list(self.saves), screenshots=list(self.shots),
                          logs=[log] if log else [], files=list(self.files))
@@ -582,7 +594,8 @@ class ReportPage:
                            command=lambda p=part, n=i: self.copy_part(p, n))
             self._part_buttons.append(b)
         self.lbl_parts.configure(text=f"{len(self._parts)} Nachrichten, Grenze {rp.DISCORD_LIMIT} Zeichen je Nachricht"
-                                 if len(self._parts) > 1 else "")
+                                 if len(self._parts) > 1 else
+                                 f"gekürzt – voller Bericht als {rp.DETAILS} im Anhang" if r.is_short() else "")
         self._flow_parts()
         self._update_step_label()
 
@@ -609,11 +622,11 @@ class ReportPage:
         for i, part in enumerate(self._parts, 1):
             steps.append((f"Nachricht {i}" + (" (erster Beitrag)" if i == 1 else " (als Antwort)"), part))
             if i == 1:
-                steps.append(("Anhänge: Paket-Ordner öffnen, Dateien hineinziehen", self.package))
+                steps.append(("Anhänge in die Zwischenablage legen", self.copy_attachments))
         return steps
 
-    def _update_step_label(self, wait: int = 0):
-        steps = self._steps()
+    def _update_step_label(self):
+        steps, wait = self._steps(), self._wait
         if self._step >= len(steps):
             self.btn_step.configure(text="✓ Alles kopiert – Tags „Open“ + Bereich setzen", state="normal")
             return
@@ -628,13 +641,18 @@ class ReportPage:
         self._update_step_label()
 
     def next_step(self):
+        if self._wait:                                   # per Taste erreichbar, auch wenn der Knopf gesperrt ist
+            return
         steps = self._steps()
         if self._step >= len(steps):
+            if self.var_hotkey.get():                    # fertig: die Taste wieder freigeben
+                self.hotkey_off()
             self.reset_steps()
             return
         label, what = steps[self._step]
         if callable(what):
-            what()
+            if not what():
+                return
         else:
             self.app.copy_str(what)
             self.app.var_info.set(f"Kopiert: {label} – jetzt in Discord einfügen (Strg + V).")
@@ -645,12 +663,54 @@ class ReportPage:
             not nxt.startswith("Nachricht 1") else 0
 
         def tick(left):
-            if left <= 0:
-                self._update_step_label()
-                return
-            self._update_step_label(left)
-            self.app.after(1000, lambda: tick(left - 1))
+            self._wait = max(left, 0)
+            self._update_step_label()
+            self._show_bubble(label, nxt)
+            if left > 0:
+                self.app.after(1000, lambda: tick(left - 1))
         tick(wait)
+
+    # ---------- Tastenkürzel: weiter, ohne Discord zu verlassen ----------
+    def _toggle_hotkey(self):
+        if not self.var_hotkey.get():
+            self.hotkey_off()
+            return
+        app = self.app
+        self._hotkey = winhelp.Hotkey(self.hotkey_name, lambda: app.q.put(("callback", self.next_step)))
+        if not self._hotkey.start():
+            self.hotkey_off()
+            messagebox.showinfo("Tastenkürzel", f"Die Taste {self.hotkey_name} ist belegt oder ungültig. Eine andere in "
+                                                "einstellungen.json eintragen (discord_hotkey), z. B. Strg+Alt+N.")
+            return
+        app.var_info.set(f"Taste {self.hotkey_name} ist aktiv: drücken, in Discord Strg + V, wieder drücken …")
+
+    def hotkey_off(self):
+        """Taste freigeben und Hinweisfenster schließen."""
+        if self._hotkey:
+            self._hotkey.stop()
+        self._hotkey = None
+        self.var_hotkey.set(False)
+        if self._bubble:
+            self._bubble.destroy()
+        self._bubble = None
+
+    def _show_bubble(self, done: str, nxt: str):
+        """Kleiner Hinweis über allen Fenstern: was gerade kopiert ist. Nimmt Discord nicht den Fokus."""
+        if not self.var_hotkey.get():
+            return
+        p = self.app.pal
+        if self._bubble is None:
+            b = self._bubble = tk.Toplevel(self.app)
+            b.overrideredirect(True)
+            b.attributes("-topmost", True)
+            b.configure(bg=p["accent"])
+            b.lbl = tk.Label(b, justify="left", padx=14, pady=8, bg=p["field"], fg=p["fg"])
+            b.lbl.pack(padx=2, pady=2)
+        then = (f"⏳ {self._wait} s warten" if self._wait else f"{self.hotkey_name}: " + tr(nxt)) if nxt else \
+            tr("Letzter Schritt – danach Tags „Open“ + Bereich setzen") + f"  ({self.hotkey_name}: " + tr("schließen") + ")"
+        self._bubble.lbl.configure(text=f"📋 {tr(done)}  →  {tr('Strg + V')}\n{tr(then)}")
+        self._bubble.update_idletasks()
+        self._bubble.geometry(f"+{self._bubble.winfo_screenwidth() - self._bubble.winfo_reqwidth() - 24}+24")
 
     def copy_part(self, part: str, n: int):
         """Kopiert Nachricht n; die nächste wird erst nach der Sperrzeit des Forums freigegeben."""
@@ -670,11 +730,44 @@ class ReportPage:
                 self.app.after(1000, lambda: tick(left - 1))
             tick(wait)
 
-    def package(self):
+    def copy_attachments(self) -> bool:
+        """Paket erstellen und alle Dateien daraus in die Zwischenablage legen."""
+        made = self._make_package()
+        if not made:
+            return False
+        folder, r, big = made
+        files = rp.attachments(folder)
+        if not files:
+            self.app.var_info.set("Keine Anhänge in diesem Bericht – weiter mit dem nächsten Schritt.")
+            return True
+        if not winhelp.copy_files(files[:rp.MAX_FILES], self.app.winfo_id()):
+            self.app.var_info.set("Zwischenablage nicht verfügbar – Dateien bitte aus dem Ordner ziehen.")
+            self._open(folder)
+            return True
+        self.app.var_info.set(f"{min(len(files), rp.MAX_FILES)} Anhänge kopiert – jetzt in Discord einfügen (Strg + V).")
+        if big or len(files) > rp.MAX_FILES:
+            self._open(folder)
+            messagebox.showinfo("Anhänge", "\n\n".join(
+                ([f"Discord nimmt {rp.MAX_FILES} Dateien je Nachricht. Die übrigen {len(files) - rp.MAX_FILES} bitte aus "
+                  "dem Ordner nachreichen."] if len(files) > rp.MAX_FILES else []) + ([self._big_note(big)] if big else [])))
+        return True
+
+    @staticmethod
+    def _open(folder: Path):
+        if sys.platform == "win32":
+            os.startfile(str(folder))
+
+    def _big_note(self, big: list[str]) -> str:
+        limit = float(self.app.cfg.get("discord_upload_mb", 50))
+        return (f"Hinweis: {', '.join(big)} ist größer als {limit:g} MB (Grenze in einstellungen.json: "
+                "discord_upload_mb) – Discord könnte das ablehnen.")
+
+    def _make_package(self) -> tuple[Path, rp.Report, list[str]] | None:
+        """(Ordner, Bericht, zu große Dateien) – None, wenn der Titel fehlt."""
         r = self.build()
         if not r.title.strip():
             messagebox.showinfo("Bugreport", "Bitte zuerst einen Titel eingeben.")
-            return
+            return None
         self.app.save_cfg()
         self.app.save_case()
         folder = rp.make_package(r, self.app.app_dir / "bugreports")
@@ -682,18 +775,22 @@ class ReportPage:
                       files={"forum_titel.txt": r.full_title(),
                              "forum_beitrag.md": ("\n\n----- nächste Nachricht -----\n\n").join(r.parts())})
         limit = float(self.app.cfg.get("discord_upload_mb", 50))
-        big = [p.name for p in r.saves + r.screenshots if p.stat().st_size > limit * 1_048_576]
+        self.app.var_info.set(f"Bugreport-Paket: {folder}")
+        return folder, r, [p.name for p in rp.attachments(folder) if p.stat().st_size > limit * 1_048_576]
+
+    def package(self):
+        made = self._make_package()
+        if not made:
+            return
+        folder, r, big = made
         msg = f"Paket erstellt:\n{folder}"
         if big:
-            msg += (f"\n\nHinweis: {', '.join(big)} ist größer als {limit:g} MB (Grenze in einstellungen.json: "
-                    "discord_upload_mb) – Discord könnte das ablehnen.")
+            msg += "\n\n" + self._big_note(big)
         if len(r.parts()) > 1:
             msg += (f"\n\nDer Beitrag hat {len(r.parts())} Nachrichten. Das Forum hat eine Sperre von 5 s: "
                     "der Knopf für die nächste Nachricht wird nach dem Kopieren kurz gesperrt.")
-        self.app.var_info.set(f"Bugreport-Paket: {folder}")
         messagebox.showinfo("Bugreport", msg)
-        if sys.platform == "win32":
-            os.startfile(str(folder))
+        self._open(folder)
 
 
 def app_split(text: str) -> tuple[str, str]:
