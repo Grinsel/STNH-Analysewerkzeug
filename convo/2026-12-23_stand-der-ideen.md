@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Grinsel: Punkte unter „Als Nächstes“ der Reihe nach)
+Status: offen (Spock: entscheidet, was als Nächstes kommt)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,10 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-| Nr. | Punkt | Was | Stand |
-|---|---|---|---|
-| 1 | B3 | Events prüfen: nie ausgelöst, nicht vorhanden, doppelt | offen |
-| 2 | B4 | Flags und Ziele prüfen | teilweise: geht je Event, nicht für die ganze Mod |
+Zurzeit nichts. Spock gibt neue Punkte frei.
 
 ### Später
 
@@ -76,6 +73,8 @@ Verworfenem immer mit Grund.
 | B7 | Lokalisierung: alle Sprachen der Mod, Auswahl per Dropdown | 1.16.0 |
 | G5 | Sprache des Werkzeugs per Dropdown mit Flagge | 1.17.0 |
 | D2 | „Bitte nachtesten“ nach einer neuen Beta, mit fertiger Antwort | 1.18.0 |
+| B3 | Events prüfen: fehlend, doppelt, nie ausgelöst | 1.19.0 |
+| B4 | Flags und Ziele der ganzen Mod prüfen | 1.19.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
