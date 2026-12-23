@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.10.0 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.11.0 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
 Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -144,6 +144,11 @@ wieder rückgängig machen und nicht als Lösung melden.
 5. **🌐 Felder ins Englische** – Code, `Schlüssel` und Spieltexte in „…“ bleiben unverändert.
    **↶ Deutsch zurück** holt die deutsche Fassung wieder. Die Warnung „Noch deutsch“ zeigt Reste.
 6. Problem und Ursache stehen im Forum als Kasten (Haken „Problem und Ursache als Kasten“).
+7. **Ampel** (rechts über dem Beitrag): **rot** = es fehlt etwas Nötiges (Titel, Problem, Mod-Version) oder es steht noch
+   deutscher Text da. **Gelb** = Spielstand, Screenshot, Schritte zum Nachstellen oder Kurzfassung fehlen, oder es gibt
+   schon einen Fall dazu. **Grün** = fertig. Spieltexte in „…“ dürfen deutsch bleiben. Die Ampel sperrt nichts.
+8. **Privates**: Steht in Texten, Logs oder CSV-Dateien ein Pfad wie `C:\Users\Name\…`, kommt er als `C:\Users\<user>\…`
+   ins Paket. Die Originale bleiben, wie sie sind. Screenshots und Spielstände prüft das Werkzeug nicht.
 
 ### 2.4 Discord
 
@@ -160,6 +165,8 @@ wieder rückgängig machen und nicht als Lösung melden.
    gekürzt werden nur Problem und Ursache. Eine lange Lösung steht im Anhang, der Beitrag verweist darauf. Ohne Haken
    wird wie früher in mehrere Nachrichten geteilt.
 3. Tags „Open“ + Bereich setzen.
+   **Link zum Beitrag** eintragen (in Discord: Rechtsklick auf den Beitrag → Link kopieren). Der Fall steht damit auf
+   **gemeldet**. Später auf bestätigt, behoben oder abgelehnt stellen. **↗** öffnet den Beitrag.
 4. Verwandte Fälle mit derselben Ursache (z. B. gleiches Muster in anderen Events) als **Antwort** im
    bestehenden Beitrag melden, nicht als neuen Bericht.
 
@@ -235,6 +242,10 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 
 - Gespeichert wird automatisch: nach der Suche, nach der Analyse, beim Paket und beim Schließen
   (`faelle\<Anlagezeit>.json`). Die Liste zeigt „zuletzt“ und „angelegt“, der geladene Fall ist **◀ aktuell**.
+- Vorn in der Liste steht der **Status**: Entwurf, gemeldet, bestätigt, behoben, abgelehnt. Ältere Fälle haben keinen, bis du
+  im Reiter Bugreport einen wählst.
+- **Schon gemeldet?** Nach der Suche und beim Laden erscheint unter der Liste ein Hinweis, wenn ein anderer Fall (auch
+  aus dem Archiv) dieselbe Event-ID oder denselben Schlüssel nennt. Geprüft werden nur deine eigenen Fälle, nicht das Forum.
 - **🗑** verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.
 - Ein Testergebnis (✓/✗) gehört zu dem Fall, in dem du es markierst. Einträge aus anderen Fällen bietet
   „→ Bugreport“ zur Übernahme an.

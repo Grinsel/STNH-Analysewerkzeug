@@ -8,10 +8,12 @@ import sys
 import threading
 import tkinter as tk
 import urllib.request
+import webbrowser
 from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
 
 import bugsearch
+import cases as cs
 import modnews
 import logs
 
@@ -20,6 +22,8 @@ import testmod as tm
 import versions as vs
 import winhelp
 from lang import tr
+
+tr_ = tr                    # in ReportPage.__init__ heißt ein Rahmen „tr“
 
 SAVE_ROOT = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris" / "save games"
 
@@ -177,8 +181,10 @@ class ReportPage:
         ttk.Entry(sr, textvariable=self.var_search, state="readonly").pack(side="left", fill="x", expand=True)
         ttk.Button(sr, text="📋", width=3, command=lambda: app.copy_str(self.var_search.get())).pack(side="left", padx=4)
 
-        self.lbl_lang = ttk.Label(right, text="", style="Muted.TLabel", wraplength=700, justify="left")
-        self.lbl_lang.pack(anchor="w", pady=(6, 0))
+        self.lbl_light = ttk.Label(right, text="", style="Head.TLabel")          # Ampel: was fehlt noch?
+        self.lbl_light.pack(anchor="w", pady=(6, 0))
+        self.lbl_check = ttk.Label(right, text="", style="Muted.TLabel", wraplength=700, justify="left")
+        self.lbl_check.pack(anchor="w")
         hr = ttk.Frame(right)
         hr.pack(fill="x", pady=(8, 2))
         ttk.Label(hr, text="Beitrag (Discord-Markdown)", style="Head.TLabel").pack(side="left")
@@ -202,7 +208,22 @@ class ReportPage:
         self.hotkey_name = str(app.cfg.get("discord_hotkey", "F8"))
         ttk.Checkbutton(st, text=f"⌨ Mit Taste {self.hotkey_name}", variable=self.var_hotkey,
                         command=self._toggle_hotkey).pack(side="left", padx=4)
-        self.txt_prev = app._textbox(right, height=20)
+        cs_row = ttk.Frame(right)
+        cs_row.pack(fill="x", pady=(0, 4))
+        ttk.Label(cs_row, text="Status des Falls:").pack(side="left")
+        self.cmb_status = ttk.Combobox(cs_row, state="readonly", width=12, values=[tr_(x) for x in cs.STATUS])
+        self.cmb_status.pack(side="left", padx=4)
+        self.cmb_status.bind("<<ComboboxSelected>>", lambda e: self.set_status(cs.STATUS[self.cmb_status.current()]))
+        ttk.Label(cs_row, text="Link zum Beitrag:").pack(side="left", padx=(8, 0))
+        self.var_link = tk.StringVar()
+        ent = ttk.Entry(cs_row, textvariable=self.var_link)
+        ent.pack(side="left", fill="x", expand=True, padx=4)
+        for ev in ("<Return>", "<FocusOut>"):
+            ent.bind(ev, lambda e: self.link_entered())
+        ttk.Button(cs_row, text="↗", width=3, command=self.open_link).pack(side="left")
+        self.status, self._saved_link = cs.STATUS[0], ""
+        self.show_status()
+        self.txt_prev = app._textbox(right, height=16)
         self.txt_prev.master.pack(fill="both", expand=True)
         ttk.Button(right, text="📦  Paket-Ordner erstellen (Text + alle Anhänge) und öffnen", style="Accent.TButton",
                    command=self.package).pack(fill="x", pady=(6, 0))
@@ -562,9 +583,8 @@ class ReportPage:
         log = self._log_path()
         ex = self._game_log_excerpt()
         excerpts = {"game_log_excerpt.txt": ex} if ex else {}
-        return rp.Report(**v, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
-                         summary=self.txt["summary"].get("1.0", "end"), problem=self.txt["problem"].get("1.0", "end"),
-                         cause=self.txt["cause"].get("1.0", "end"), fix=self.txt["fix"].get("1.0", "end"),
+        texts = {k: cs.private(t.get("1.0", "end")) for k, t in self.txt.items()}
+        return rp.Report(**{k: cs.private(x) for k, x in v.items()}, **texts, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
                          fix_tested=self.var_tested.get(), saves=list(self.saves), screenshots=list(self.shots),
                          logs=[log] if log else [], files=list(self.files))
 
@@ -579,10 +599,11 @@ class ReportPage:
         import dataclasses
         left = rp.german_left(dataclasses.replace(r, boxed=False).body() + "\n" + r.title)   # Kasten nicht prüfen-blind
         p = self.app.pal
-        self.lbl_lang.configure(
-            text=("⚠ Noch deutsch (Forum ist englisch) – „🌐 Felder ins Englische“ klicken oder anpassen:\n  "
-                  + "\n  ".join(left[:4])) if left else "✓ Text ist englisch.",
-            foreground=p["bad"] if left else p["ok"])
+        light, notes = cs.checklist(r, left, self._earlier())
+        head, colour = {"rot": ("● Noch nicht melden", "bad"), "gelb": ("● Kann raus, besser wäre mehr", "warn"),
+                        "grün": ("● Vollständig, kann gemeldet werden", "ok")}[light]
+        self.lbl_light.configure(text=head, foreground=p[colour])
+        self.lbl_check.configure(text="\n".join(notes))
         self.var_files.set("Weitere Anhänge: " + ", ".join(f.name for f in self.files) if self.files else "")
         if self.vars["save_start_version"].get() and self.vars["mod_version"].get() and \
                 self.vars["save_start_version"].get() != self.vars["mod_version"].get():
@@ -602,6 +623,50 @@ class ReportPage:
                                  "gekürzt – bitte das Feld „Kurzfassung“ ausfüllen" if r.is_short() else "")
         self._flow_parts()
         self._update_step_label()
+
+    # ---------- Status und frühere Fälle ----------
+    def _earlier(self) -> list:
+        app = self.app
+        case = {"desc": app.txt_desc.get("1.0", "end"), "terms": app.var_terms.get(), "bugreport": self.export(),
+                "hits": [vars(h) for h in app.bug_hits]}
+        return cs.earlier(cs.case_names(case), app.known_cases, app.case_id(create=False))
+
+    def show_status(self):
+        self.cmb_status.configure(values=[tr(x) for x in cs.STATUS])
+        self.cmb_status.set(tr(self.status) if self.status else "")
+
+    def load_status(self, status: str, link: str):
+        """Aus einem gespeicherten Fall. Alte Fälle haben keinen Status und bekommen auch keinen untergeschoben."""
+        self.status, self._saved_link = status if status in cs.STATUS else "", link
+        self.var_link.set(link)
+        self.show_status()
+
+    def set_status(self, status: str):
+        self.status = status
+        self.show_status()
+        self.app.jlog("Status geändert", meta={"Status": status, "Link": self.link})
+        self.app.save_case()
+        self.app.var_info.set(f"Status des Falls: {status}")
+
+    @property
+    def link(self) -> str:
+        return self.var_link.get().strip()
+
+    def link_entered(self):
+        """Mit dem Link zum Beitrag ist der Fall gemeldet."""
+        if self.link == self._saved_link:
+            return
+        if self.link and not cs.DISCORD_LINK.fullmatch(self.link):
+            self.app.var_info.set("Das ist kein Link zu einem Discord-Beitrag (https://discord.com/channels/…) – nicht gespeichert.")
+            return
+        self._saved_link = self.link
+        self.set_status("gemeldet" if self.link and self.status in ("", "Entwurf") else self.status)
+
+    def open_link(self):
+        if cs.DISCORD_LINK.fullmatch(self.link):
+            webbrowser.open(self.link)
+        else:
+            self.app.var_info.set("Kein Link zum Beitrag eingetragen. In Discord: Rechtsklick auf den Beitrag → Link kopieren.")
 
     def _part_label(self, i: int) -> str:
         return f"📋 {'Nachricht ' if len(self._parts) <= 6 else ''}{i} ({rp.msg_len(self._parts[i - 1])}/{rp.DISCORD_LIMIT})"
@@ -632,7 +697,7 @@ class ReportPage:
     def _update_step_label(self):
         steps, wait = self._steps(), self._wait
         if self._step >= len(steps):
-            self.btn_step.configure(text="✓ Alles kopiert – Tags „Open“ + Bereich setzen", state="normal")
+            self.btn_step.configure(text="✓ Alles kopiert – Tags „Open“ + Bereich setzen, Link zum Beitrag unten eintragen", state="normal")
             return
         label = steps[self._step][0]
         verb = "" if callable(steps[self._step][1]) else "kopieren: "
@@ -785,7 +850,7 @@ class ReportPage:
             return None
         self.app.save_cfg()
         self.app.save_case()
-        folder = rp.make_package(r, self.app.app_dir / "bugreports")
+        folder = rp.make_package(r, self.app.app_dir / "bugreports", cs.clean_file)
         self.app.jlog("Bugreport-Paket erstellt", meta={"Ordner": str(folder), "Nachrichten": len(r.parts())},
                       files={"forum_titel.txt": r.full_title(),
                              "forum_beitrag.md": ("\n\n----- nächste Nachricht -----\n\n").join(r.parts())})

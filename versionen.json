@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.11.0",
+  "datum": "23.12.2026",
+  "de": [
+   "Ampel im Bugreport: zeigt, was noch fehlt – Titel, Version, Spielstand, Screenshot, Schritte zum Nachstellen, deutscher Text.",
+   "Schon gemeldet? Das Werkzeug warnt, wenn ein früherer Fall dieselbe Event-ID oder denselben Schlüssel hat.",
+   "Status je Fall (Entwurf, gemeldet, bestätigt, behoben, abgelehnt) mit Link zum Discord-Beitrag.",
+   "Windows-Benutzernamen in Pfaden werden ersetzt, bevor Text und Logs ins Paket kommen."
+  ],
+  "en": [
+   "Traffic light in the bug report: shows what is still missing – title, version, save, screenshot, steps to reproduce, German text.",
+   "Already reported? The tool warns you when an earlier case has the same event ID or key.",
+   "Status per case (draft, reported, confirmed, fixed, rejected) with a link to the Discord post.",
+   "Windows user names in paths are replaced before text and logs go into the package."
+  ],
+  "fi": [
+   "Liikennevalo virheraportissa: näyttää, mitä vielä puuttuu – otsikko, versio, tallennus, kuvakaappaus, toistamisvaiheet, saksankielinen teksti.",
+   "Joko ilmoitettu? Työkalu varoittaa, jos aiemmassa tapauksessa on sama tapahtumatunnus tai avain.",
+   "Tila tapausta kohti (luonnos, ilmoitettu, vahvistettu, korjattu, hylätty) ja linkki Discord-viestiin.",
+   "Windows-käyttäjänimet poluissa korvataan ennen kuin teksti ja lokit lisätään pakettiin."
+  ]
+ },
+ {
   "version": "1.10.0",
   "datum": "23.12.2026",
   "de": [

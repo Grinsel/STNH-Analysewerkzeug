@@ -1,0 +1,126 @@
+"""Tests für Ampel, „Schon gemeldet?“, Status und Bereinigung. Start: python -m unittest discover tests"""
+import json
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import cases  # noqa: E402
+import report as rp  # noqa: E402
+
+
+class Private(unittest.TestCase):
+    def test_user_name_in_paths(self):
+        for text, want in (
+                (r"C:\Users\Max Muster\Documents\a.txt", r"C:\Users\<user>\Documents\a.txt"),
+                ("c:/users/max/mod", "c:/users/<user>/mod"),
+                (r'{"p": "C:\\Users\\max\\x"}', r'{"p": "C:\\Users\\<user>\\x"}'),
+                (r"Ordner C:\Users\max", r"Ordner C:\Users\<user>"),
+                (r"C:\Users\Public\x und C:\Users\<user>\y", r"C:\Users\Public\x und C:\Users\<user>\y"),
+                ("max = 50000 # Users", "max = 50000 # Users"),
+                (r"C:\Users\maximal", r"C:\Users\maximal")):
+            self.assertEqual(cases.private(text, "max"), want)
+
+    def test_package_is_clean_and_original_untouched(self):
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / "error.log"
+            raw = b"\xef\xbb\xbf[12:00] C:\\Users\\Max\\mod\\a.txt \xff kaputtes Byte\r\n"
+            log.write_bytes(raw)
+            save = Path(d) / "a.sav"
+            save.write_bytes(raw)
+            folder = rp.make_package(rp.Report(title="T", logs=[log], saves=[save]), Path(d) / "out", cases.clean_file)
+            got = {p.suffix: p.read_bytes() for p in rp.attachments(folder)}
+            self.assertEqual(got[".log"], raw.replace(b"Max", b"<user>"))
+            self.assertEqual(got[".sav"], raw)
+            self.assertEqual(log.read_bytes(), raw)
+
+
+class Earlier(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+        (self.dir / "_archiv").mkdir()
+
+    def case(self, cid, archive=False, **d):
+        f = self.dir / ("_archiv" if archive else "") / f"{cid}.json"
+        f.write_text(json.dumps(d), encoding="utf-8")
+        return f
+
+    def test_same_event_or_key(self):
+        self.case("2026-12-01_100000", desc="Name fehlt bei STH_borg.1007", title="Borg", status="gemeldet", archive=True)
+        self.case("2026-12-02_100000", desc="Tradition tut nichts",
+                  hits=[{"art": "Objekt", "key": "tr_might_5"}, {"art": "Text", "key": "STH_borg.1007.desc"}])
+        self.case("2026-12-03_100000", bugreport={"vars": {"what_where": "localisation/german", "title": "Texte"},
+                                                 "txt": {"problem": "Texts:\n- `MOD_X` – missing"}})
+        (self.dir / "kaputt.json").write_text("{", encoding="utf-8")
+        (self.dir / "liste.json").write_text("[1]", encoding="utf-8")
+        known = cases.CaseIndex(self.dir).all()
+        self.assertEqual(len(known), 3)
+
+        def ids(desc, own=""):
+            return [c.id[:10] for c, _ in cases.earlier(cases.case_names({"desc": desc}), known, own)]
+        self.assertEqual(ids("sth_BORG.1007 ist leer"), ["2026-12-01"])
+        self.assertEqual(ids("Key: tr_might_5"), ["2026-12-02"])
+        self.assertEqual(ids("Key: MOD_X"), ["2026-12-03"])
+        self.assertEqual(ids("STH_borg.1007", own="2026-12-01_100000"), [])
+        self.assertEqual(ids("Borg Tradition"), [])
+        text = cases.earlier_text(cases.earlier(cases.case_names({"desc": "STH_borg.1007"}), known, ""))
+        self.assertEqual(text, "Schon gemeldet? STH_borg.1007: Fall vom 01.12.2026 – Borg (gemeldet)")
+
+    def test_changed_case_is_read_again(self):
+        import os
+        ix = cases.CaseIndex(self.dir)
+        f = self.case("2026-12-01_100000", status="Entwurf")
+        self.assertEqual(ix.all()[0].status, "Entwurf")
+        self.case("2026-12-01_100000", status="behoben")
+        os.utime(f, ns=(1, 1))
+        self.assertEqual(ix.all()[0].status, "behoben")
+
+    def test_links(self):
+        for good in ("https://discord.com/channels/1/2", "https://ptb.discord.com/channels/1/2/3"):
+            self.assertTrue(cases.DISCORD_LINK.fullmatch(good))
+        for bad in ("https://discord.com.evil.org/channels/1/2", "file:///c:/x", "https://discord.com/channels/@me/2", ""):
+            self.assertFalse(cases.DISCORD_LINK.fullmatch(bad))
+
+
+class Light(unittest.TestCase):
+    def report(self, **kw):
+        base = dict(title="T", problem="P", mod_version="abc", game_version="4.4", recent_action="x",
+                    saves=[Path("a.sav")], screenshots=[Path("a.png")])
+        return rp.Report(**{**base, **kw})
+
+    def test_colours(self):
+        self.assertEqual(cases.checklist(self.report(), []), ("grün", []))
+        for kw in ({"title": " "}, {"problem": ""}, {"mod_version": ""}):
+            self.assertEqual(cases.checklist(self.report(**kw), [])[0], "rot", kw)
+        for kw in ({"saves": []}, {"screenshots": []}, {"game_version": ""}, {"recent_action": ""}):
+            self.assertEqual(cases.checklist(self.report(**kw), [])[0], "gelb", kw)
+        self.assertEqual(cases.checklist(self.report(), ["der Text ist noch deutsch"])[0], "rot")
+
+    def test_numbered_steps_are_enough(self):
+        self.assertEqual(cases.checklist(self.report(recent_action="", problem="1. Load\n2. Click"), [])[0], "grün")
+
+    def test_localisation_report_needs_no_save(self):
+        r = self.report(what_where="localisation/german", saves=[], screenshots=[], recent_action="", game_version="")
+        self.assertEqual(cases.checklist(r, [])[0], "grün")
+
+    def test_quoted_game_text_may_stay_german(self):
+        self.assertEqual(rp.german_left("The text „Der Planet ist nicht für die Kolonie“ is wrong."), [])
+
+    def test_hints_are_translated(self):
+        table = json.loads((ROOT / "sprachen.json").read_text(encoding="utf-8"))
+        r = rp.Report(problem="x", cause="Long cause. " * 300, short=True)
+        _, notes = cases.checklist(r, [])
+        _, more = cases.checklist(rp.Report(), [])
+        for n in [*notes, *more, *cases.STATUS]:
+            self.assertIn(n, table)
+            self.assertTrue(all(re.search(r"\w", table[n][c]) for c in ("en", "fi")))
+
+
+if __name__ == "__main__":
+    unittest.main()

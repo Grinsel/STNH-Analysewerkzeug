@@ -318,8 +318,9 @@ def split_message(text: str, limit: int = MSG_LIMIT) -> list[str]:
     return [text] if msg_len(text) <= limit else list(_split(text, limit))
 
 
-def make_package(report: Report, base: Path) -> Path:
-    """Legt einen Ordner mit Text und allen Anhängen an (zum Hineinziehen in Discord)."""
+def make_package(report: Report, base: Path, clean=None) -> Path:
+    """Legt einen Ordner mit Text und allen Anhängen an (zum Hineinziehen in Discord).
+    clean(Pfad) bereinigt jede Datei im Paket, die Originale bleiben unberührt."""
     slug = re.sub(r"[^\w\-]+", "_", report.title.strip())[:40].strip("_") or "bugreport"
     name = f"{time.strftime('%Y-%m-%d_%H%M')}_{slug}"
     folder, n = base / name, 1
@@ -342,6 +343,8 @@ def make_package(report: Report, base: Path) -> Path:
         if src.is_file():
             name = src.name if src.name != "error.log" else f"error_{time.strftime('%Y-%m-%d_%H%M')}.log"
             shutil.copy2(src, folder / name)
+    for f in folder.iterdir() if clean else ():
+        clean(f)
     return folder
 
 

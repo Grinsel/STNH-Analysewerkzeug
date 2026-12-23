@@ -28,6 +28,7 @@ from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
 
 import bugsearch
+import cases
 import chain
 import deps
 import depspage
@@ -42,7 +43,7 @@ import textpage
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.10.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.11.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -434,6 +435,7 @@ class App(tk.Tk):
         self.news_page.fill()
         self.text_page.relabel()
         self.deps_page.fill()
+        self.report_page.show_status()
         self.report_page.preview()
         if getattr(self, "_ver_win", None) and self._ver_win.winfo_exists():
             self._ver_win.destroy()
@@ -721,7 +723,12 @@ class App(tk.Tk):
         ttk.Button(cr, text="Laden", command=self.load_case).pack(side="right")
         self.cmb_cases = ttk.Combobox(cr, state="readonly", width=30)
         self.cmb_cases.pack(side="left", padx=4, fill="x", expand=True)
+        self.known = cases.CaseIndex(self.CASES)
+        self.known_cases: list[cases.Case] = []
         self.refresh_cases()
+        self.var_earlier = tk.StringVar()
+        self.lbl_earlier = ttk.Label(left, textvariable=self.var_earlier, wraplength=int(600 * self.scale), justify="left")
+        self._cases_row = cr
         ttk.Label(left, text="Fehlerbeschreibung", style="Head.TLabel").pack(anchor="w")
         ttk.Label(left, style="Muted.TLabel", wraplength=int(600 * self.scale), justify="left",
                   text="Tipp: Mit Win + H diktieren. Spielbegriffe so schreiben, wie sie im Spiel stehen "
@@ -1419,6 +1426,8 @@ class App(tk.Tk):
                        f"{len(loc_hits) - n_ev} Texte, {len(script_hits) - n_log} Skriptstellen, "
                        f"{n_log} Log-Einträge" + (f", {len(facts)} gesicherte Befunde" if facts else "") + " gefunden.")
         self.save_case()
+        if text := self.show_earlier():
+            self.jlog("Schon gemeldet?", text)
 
     def show_bug_hit(self):
         sel = self.bug_tree.selection()
@@ -1843,14 +1852,25 @@ class App(tk.Tk):
             m = re.match(r"(\d{4})-(\d\d)-(\d\d)_(\d\d)(\d\d)", f.stem)
             made = f"{m.group(3)}.{m.group(2)}. {m.group(4)}:{m.group(5)}" if m else f.stem
             last = time.strftime("%d.%m. %H:%M", time.localtime(f.stat().st_mtime))
-            try:
-                d = json.loads(f.read_text(encoding="utf-8"))
-                vals.append(tr("zuletzt") + f" {last} · " + tr("angelegt") + f" {made} · {d.get('title', f.stem)[:60]}"
-                            + (f"  [{d['verdict']}]" if d.get("verdict") else "")
+            if c := self.known.read(f):
+                vals.append((f"[{tr(c.status)}] " if c.status else "") + tr("zuletzt") + f" {last} · " + tr("angelegt")
+                            + f" {made} · {c.title[:60]}" + (f"  [{c.verdict}]" if c.verdict else "")
                             + ("   ◀ " + tr("aktuell") if f.stem == cur else ""))
-            except (OSError, ValueError):
+            else:
                 vals.append(tr("zuletzt") + f" {last} · " + tr("angelegt") + f" {made}")
         self.cmb_cases.configure(values=vals)
+        self.known_cases = self.known.all()
+
+    def show_earlier(self) -> str:
+        """Hinweis unter der Fallliste, wenn es zu diesem Event oder Schlüssel schon einen Fall gibt."""
+        text = cases.earlier_text(self.report_page._earlier()) if hasattr(self, "report_page") else ""
+        self.var_earlier.set(text)
+        self.lbl_earlier.configure(foreground=self.pal["warn"])
+        if text:
+            self.lbl_earlier.pack(after=self._cases_row, anchor="w", pady=(0, 4))
+        else:
+            self.lbl_earlier.pack_forget()
+        return text
 
     def _case_title(self) -> str:
         desc = self.txt_desc.get("1.0", "end").strip()
@@ -1905,6 +1925,8 @@ class App(tk.Tk):
              "analysis": getattr(self, "_last_bug_analysis", ""), "verdict": getattr(self, "_verdict", ""),
              "report_de": self.txt_bug_de.get("1.0", "end").strip(),
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
+             "status": self.report_page.status if hasattr(self, "report_page") else "",
+             "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
         self.CASES.mkdir(exist_ok=True)
         (self.CASES / f"{self._case_id}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1),
@@ -1916,6 +1938,7 @@ class App(tk.Tk):
         if i < 0:
             return
         f = self._case_files[i]
+        self.report_page.link_entered()                       # gerade eingetippter Link gehört noch zum alten Fall
         d = json.loads(f.read_text(encoding="utf-8"))
         self._case_id = f.stem
         self._set_text(self.txt_desc, d.get("desc", ""))
@@ -1947,6 +1970,8 @@ class App(tk.Tk):
         self._set_text(self.txt_bug_en, d.get("report_en", ""))
         if d.get("bugreport") and hasattr(self, "report_page"):
             self.report_page.import_(d["bugreport"])
+        self.report_page.load_status(d.get("status", ""), d.get("link", ""))
+        self.show_earlier()
         self.var_info.set(f"Fall geladen: {d.get('title', f.stem)} (ohne neue KI-Anfrage)")
         self.jlog("Fall geladen")
         self.refresh_cases()
@@ -1984,6 +2009,8 @@ class App(tk.Tk):
         self.var_info.set(f"{len(targets)} Fall/Fälle ins Archiv verschoben (faelle\\_archiv).")
 
     def new_case(self):
+        if hasattr(self, "report_page"):
+            self.report_page.link_entered()                   # ein Klick auf den Knopf nimmt dem Feld den Fokus nicht
         if hasattr(self, "_case_id") and self._case_id and self.bug_hits:
             self.save_case()
         self._case_id = ""
@@ -2007,6 +2034,8 @@ class App(tk.Tk):
             self.report_page.vars["save_start_version"].set("")
             self.report_page.clear()
             self.report_page.fill_auto()
+            self.report_page.load_status(cases.STATUS[0], "")
+            self.show_earlier()
         self.var_info.set("Neuer Fall begonnen.")
 
     def _save_review_cfg(self):
@@ -2305,6 +2334,7 @@ class App(tk.Tk):
             os.startfile(str(folder))
 
     def _on_close(self):
+        self.report_page.link_entered()
         try:
             if self.bug_hits or self.txt_desc.get("1.0", "end").strip():
                 self.save_case()
