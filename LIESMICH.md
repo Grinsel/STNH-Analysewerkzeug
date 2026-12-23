@@ -100,6 +100,9 @@ Reihenfolge der Reiter = Ablauf: Fehlersuche/Lokalisierung → Testmod → Bugre
   Option gewählt wurde. Das ganze game.log (oft > 20 MB) wird nicht angehängt.
 - **Versionen**: Mod-Version und Savegame-Start-Version kommen aus dem .git-Ordner der Beta (die letzten 6).
   Fork muss dafür nicht offen sein; ein installiertes Git ist nicht nötig.
+- **Ampel** über dem Beitrag: zeigt, was noch fehlt, und ob es schon einen Fall zum selben Event oder Schlüssel gibt.
+- **Status des Falls** mit Link zum Beitrag: Entwurf, gemeldet, bestätigt, behoben, abgelehnt.
+- **Privates**: Benutzernamen in Pfaden (`C:\Users\…`) werden in Text, Logs und CSV-Dateien des Pakets ersetzt.
 - **▶ Schritt-Knopf**: kopiert der Reihe nach Suchwörter → Titel → Nachricht 1 → alle Anhänge (Strg + V in Discord)
   → weitere Nachrichten. Mit **⌨ Mit Taste F8** geht das, ohne Discord zu verlassen. Vor jeder weiteren Nachricht wartet er die Sperre des Forums ab.
 - **Felder ins Englische**: Code-Blöcke, `Schlüssel` und Spieltexte in „…“ bleiben unverändert

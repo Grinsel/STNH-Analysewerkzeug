@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.8.1 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.11.0 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
 Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -14,7 +14,7 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
 
 - `Starten.bat` doppelklicken. Oben in der Titelleiste steht die Versionsnummer.
 - Rechts oben: **DE / EN / FI** schaltet die ganze Oberfläche sofort um (Englisch = britisch). Die KI erklärt danach in
-  dieser Sprache, der Forumsbeitrag bleibt Englisch. Debug-Protokoll, Spielstand-Vergleich und CSV bleiben deutsch.
+  dieser Sprache, der Forumsbeitrag bleibt Englisch. Debug-Protokoll, Spielstand-Auswertung und CSV bleiben deutsch.
   Übersetzungen verbessern: `sprachen.json` (deutscher Text → `en`, `fi`), danach das Werkzeug neu starten.
 - **ℹ Version … – was ist neu?** zeigt alle Versionen mit ihren Änderungen.
 - Rechts oben: **Ollama bereit** (lokale KI) und **Claude Code** (Claude-Prüfung). Grün bzw. gelb heißt verfügbar.
@@ -41,11 +41,17 @@ Reiter in der Reihenfolge der Arbeit: **Fehlersuche → Lokalisierung → Texte 
    Event-ID und internen Schlüssel (z. B. `tr_might_5`) mit.
 4. **Auftrag an die KI** (optional): eine gezielte Frage, z. B. „Prüfe, ob diese Technologien einem Reich, das
    nicht Borg ist, gegeben werden können“. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.
-   **💾 Zwei Spielstände vergleichen** (optional, bei Mechanikfehlern sehr zu empfehlen): zwei Saves mit
-   Strg + Klick wählen, vor und nach dem Fehler, möglichst nah beieinander. Der Reiter **Spielstände** zeigt, was
+   **💾 Spielstände auswerten** (optional, bei Mechanikfehlern sehr zu empfehlen): einen oder zwei Saves wählen.
+   Bei **einem** zeigt der Reiter **Spielstände** den Zustand deines Reichs: Ursprung, Staatsprinzipien, Bestand und
+   Einnahmen je Rohstoff, Politik, Technologien.
+   Bei **zwei** (Strg + Klick, vor und nach dem Fehler, möglichst nah beieinander) zeigt er, was
    sich bei deinem Reich geändert hat (Technologien, Traditionen, Modifikatoren, Flags, Variablen, Ressourcen,
    ausgelöste und offene Events, zerstörte Reiche). Vergibt das gefundene Event etwas, steht dort als gesicherter
-   Befund, ob es angekommen ist. Der Vergleich geht mit an die KI, die Saves kommen automatisch in den Bugreport.
+   Befund, ob es angekommen ist. Die Auswertung geht mit an die KI, die Saves kommen automatisch in den Bugreport.
+   **Planeten nachschlagen:** Steht in Beschreibung, Suchbegriffen oder Auftrag eine ID aus dem Debug-Tooltip
+   (`[ID: #8258]`), zeigt das Werkzeug Klasse, Besitzer, Station und Lagerstätten dieses Planeten samt Definitionen. Es
+   meldet auch, wenn die passende Station fehlt oder der Rohstoff für dein Reich ausgeblendet ist
+   (`visibility_prerequisite`).
 5. **🔎 Im Mod suchen** (ohne KI, wenige Sekunden). Unter **Fundstellen** steht danach, was gefunden wurde:
    Event mit Texten, Auslöser, vergebene Technologien samt `potential`, Log-Zeilen und
    **GESICHERTE BEFUNDE** (Prüfungen ohne KI, z. B. „Platzhalter im Spiel leer“, „$schlüssel$ gibt es nicht“).
@@ -125,6 +131,8 @@ wieder rückgängig machen und nicht als Lösung melden.
 
 1. **⇦ Aus Fehlersuche übernehmen** – Titel, Event, Problem (dein Text), mögliche Ursache (KI + gesicherte Befunde),
    Spielstand, Screenshot. **Ursache prüfen**: Ist die KI-Erklärung falsch, durch den belegten Text ersetzen.
+   **Kurzfassung / Frage an die Entwickler** selbst ausfüllen, ein bis drei Sätze: das Ergebnis und was du wissen willst.
+   Das Feld steht immer ungekürzt oben im Beitrag.
 2. **Kopffelder** auf Deutsch ausfüllen: Titel, Reich, Jahr, Karte (1400+ Map / 1400+ Map with borders / 3K Map),
    Was / Wo, Zuständig, Letzte Aktion, Letztes Event. „Spielstand begonnen mit“ = Mod-Version, mit der die
    Kampagne angefangen wurde (wird aus dem .git-Ordner der Beta gelesen, die letzten 6 Versionen).
@@ -136,6 +144,11 @@ wieder rückgängig machen und nicht als Lösung melden.
 5. **🌐 Felder ins Englische** – Code, `Schlüssel` und Spieltexte in „…“ bleiben unverändert.
    **↶ Deutsch zurück** holt die deutsche Fassung wieder. Die Warnung „Noch deutsch“ zeigt Reste.
 6. Problem und Ursache stehen im Forum als Kasten (Haken „Problem und Ursache als Kasten“).
+7. **Ampel** (rechts über dem Beitrag): **rot** = es fehlt etwas Nötiges (Titel, Problem, Mod-Version) oder es steht noch
+   deutscher Text da. **Gelb** = Spielstand, Screenshot, Schritte zum Nachstellen oder Kurzfassung fehlen, oder es gibt
+   schon einen Fall dazu. **Grün** = fertig. Spieltexte in „…“ dürfen deutsch bleiben. Die Ampel sperrt nichts.
+8. **Privates**: Steht in Texten, Logs oder CSV-Dateien ein Pfad wie `C:\Users\Name\…`, kommt er als `C:\Users\<user>\…`
+   ins Paket. Die Originale bleiben, wie sie sind. Screenshots und Spielstände prüft das Werkzeug nicht.
 
 ### 2.4 Discord
 
@@ -144,13 +157,16 @@ wieder rückgängig machen und nicht als Lösung melden.
    Auch die Anhänge kommen mit Strg + V hinein, alle auf einmal (Discord nimmt 10 Dateien je Nachricht). Den
    Paket-Ordner legt der Schritt selbst an. Der Knopf wartet die 5-s-Sperre des Forums ab.
 2. **⌨ Mit Taste F8**: Haken setzen, dann in Discord bleiben: **F8** → Strg + V → **F8** → Strg + V … Ein kleines
-   Fenster oben rechts zeigt, was gerade kopiert ist. Nach dem letzten Schritt gibt F8 die Taste wieder frei.
+   Fenster oben rechts zeigt, was gerade kopiert ist, und auch Hinweise, z. B. bei mehr als 10 Dateien. Nach dem letzten Schritt gibt F8 die Taste wieder frei.
    Solange der Haken gesetzt ist, reagiert F8 in keinem anderen Programm, auch nicht in Stellaris. Andere Taste:
    `einstellungen.json`, `discord_hotkey`, z. B. `Strg+Alt+N`.
    **Langer Bericht: kurzer Beitrag, Rest als Datei**: Passt der Bericht nicht in eine Nachricht, kommt eine gekürzte
-   Fassung in den Beitrag und der volle Text als `report_details.md` in den Anhang. Ohne Haken wird wie früher in
-   mehrere Nachrichten geteilt.
+   Fassung in den Beitrag und der volle Text als `report_details.md` in den Anhang. Die Kurzfassung bleibt immer ganz,
+   gekürzt werden nur Problem und Ursache. Eine lange Lösung steht im Anhang, der Beitrag verweist darauf. Ohne Haken
+   wird wie früher in mehrere Nachrichten geteilt.
 3. Tags „Open“ + Bereich setzen.
+   **Link zum Beitrag** eintragen (in Discord: Rechtsklick auf den Beitrag → Link kopieren). Der Fall steht damit auf
+   **gemeldet**. Später auf bestätigt, behoben oder abgelehnt stellen. **↗** öffnet den Beitrag.
 4. Verwandte Fälle mit derselben Ursache (z. B. gleiches Muster in anderen Events) als **Antwort** im
    bestehenden Beitrag melden, nicht als neuen Bericht.
 
@@ -226,6 +242,10 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 
 - Gespeichert wird automatisch: nach der Suche, nach der Analyse, beim Paket und beim Schließen
   (`faelle\<Anlagezeit>.json`). Die Liste zeigt „zuletzt“ und „angelegt“, der geladene Fall ist **◀ aktuell**.
+- Vorn in der Liste steht der **Status**: Entwurf, gemeldet, bestätigt, behoben, abgelehnt. Ältere Fälle haben keinen, bis du
+  im Reiter Bugreport einen wählst.
+- **Schon gemeldet?** Nach der Suche und beim Laden erscheint unter der Liste ein Hinweis, wenn ein anderer Fall (auch
+  aus dem Archiv) dieselbe Event-ID oder denselben Schlüssel nennt. Geprüft werden nur deine eigenen Fälle, nicht das Forum.
 - **🗑** verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.
 - Ein Testergebnis (✓/✗) gehört zu dem Fall, in dem du es markierst. Einträge aus anderen Fällen bietet
   „→ Bugreport“ zur Übernahme an.
@@ -233,7 +253,8 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 ## 7. Bekannte Grenzen
 
 - Die Vorschau ist eine Nachbildung. Schriftart, Zeilenumbruch und Platz im Fenster siehst du nur im Spiel.
-- Der Spielstand-Vergleich betrachtet nur dein eigenes Reich, nicht Flotten, Planeten oder KI-Reiche im Einzelnen.
+- Die Spielstand-Auswertung betrachtet nur dein eigenes Reich und Planeten, deren ID du angibst, nicht Flotten oder
+  KI-Reiche im Einzelnen. Bedingungen mit eigenen Triggern der Mod (z. B. `has_ancrel`) kann sie nicht prüfen und sagt das.
 - Lokale KI: keine verlässlichen Lösungen, Gegenprüfung nickt gern ab → Prüfer „automatisch“ oder „Claude“.
 - Neue Erkenntnisse über Stellaris (z. B. was funktioniert und was nicht) stehen in `regeln.md` und gehen in jeden
   KI-Prompt ein. Nur Beobachtetes eintragen, keine Vermutungen. Erkenntnisse zu Namen und Texten gehören unter

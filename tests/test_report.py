@@ -28,8 +28,9 @@ class ShortPost(unittest.TestCase):
         for boxed in (True, False):
             for pn, p in texts.items():
                 for cn, c in texts.items():
-                    for fix in ("", "a = b", code):
-                        r = rp.Report(title="T", mod_version="abc", problem=p, cause=c, fix=fix, boxed=boxed, short=True)
+                    for fix, summary in (("", ""), ("a = b", ""), (code, ""), (code, "Result. Is this intended?")):
+                        r = rp.Report(title="T", mod_version="abc", problem=p, cause=c, fix=fix, boxed=boxed, short=True,
+                                      summary=summary)
                         if not r.is_short():
                             continue
                         with self.subTest(problem=pn, cause=cn, fix=len(fix), boxed=boxed):
@@ -38,6 +39,8 @@ class ShortPost(unittest.TestCase):
                             self.assertLessEqual(rp.msg_len(parts[0]), rp.DISCORD_LIMIT)
                             self.assertEqual(parts[0].count("```") % 2, 0, "offener Codeblock")
                             self.assertIn(rp.DETAILS, parts[0])
+                            self.assertIn(summary, parts[0])
+                            self.assertEqual("**Suggested fix**" in parts[0], bool(fix))
 
     def test_long_cause_does_not_disappear(self):
         text = rp.Report(title="T", problem=LONG, cause=LONG, short=True).parts()[0]
@@ -50,7 +53,32 @@ class ShortPost(unittest.TestCase):
         self.assertIn(f"**Suggested fix** (untested): see `{rp.DETAILS}`", text)
 
 
+    def test_short_fix_survives_a_long_cause(self):
+        text = rp.Report(title="T", problem=LONG, cause=LONG, fix="a = b", short=True).parts()[0]
+        self.assertIn("a = b", text)
+
+    def test_summary_is_never_cut(self):
+        summary = "What we found. " * 60 + "Is this intended?"
+        text = rp.Report(title="T", problem=LONG, cause=LONG, summary=summary, fix="x = y\n" * 400, short=True).parts()[0]
+        self.assertIn(summary, text)
+        self.assertLess(text.index(summary), text.index("**Problem**"))
+        huge = rp.Report(title="T", problem=LONG, summary="Many words here. " * 200, short=True)
+        self.assertFalse(huge.is_short())                 # passt nicht in eine Nachricht: teilen statt abschneiden
+        self.assertTrue(all(rp.msg_len(p) <= rp.DISCORD_LIMIT for p in huge.parts()))
+
+
 class Package(unittest.TestCase):
+    def test_second_package_has_no_removed_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            save = Path(d) / "a.sav"
+            save.write_bytes(b"s")
+            r = rp.Report(title="T", problem="P", saves=[save])
+            first = rp.make_package(r, Path(d) / "out")
+            r.saves = []
+            second = rp.make_package(r, Path(d) / "out")
+            self.assertEqual([p.name for p in rp.attachments(first)], ["a.sav"])
+            self.assertEqual(rp.attachments(second), [])
+
     def test_details_and_attachments(self):
         with tempfile.TemporaryDirectory() as d:
             save, shot = Path(d) / "a.sav", Path(d) / "z.png"

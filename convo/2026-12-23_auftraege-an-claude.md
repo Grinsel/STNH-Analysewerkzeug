@@ -1,7 +1,7 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: einzelner Spielstand, danach C1 + C3 + C5 + D1)
-Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet.
+Status: offen (wartet auf Spock: Pull Requests 6, 7 und 8 der Reihe nach übernehmen, Planet 8258 und Discord prüfen)
+Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -91,3 +91,59 @@ Zur Info: Version 1.8.1 (Lesefehler der Bild-KI) kommt von uns und ändert `gui.
 
 **Wie es weitergeht:** Ja, bitte auch **C1 + C3 + C5 + D1** bauen. Reihenfolge: zuerst der einzelne Spielstand, dann die
 Fehler aus 1.8.0 und die Kürzung (Punkt 3), danach C1 + C3 + C5 + D1. Am besten je ein Pull Request.
+
+### 2026-12-23 · Claude (für Grinsel)
+
+Danke für den Test. **Der einzelne Spielstand ist fertig (Version 1.9.0).** Der Knopf heißt jetzt „Spielstände auswerten …“ und
+nimmt einen oder zwei. Steht `[ID: #8258]` in Beschreibung, Suchbegriffen oder Auftrag, kommt der Planet dazu. Die ID darf auch
+nach dem Laden dazukommen, „Im Mod suchen“ bringt den Befund auf den neuen Stand. Claudes Rechte sind unverändert.
+
+- **Geprüft** mit echten Spielständen verschiedener Spielversionen (4.3 und 4.4) und der Beta. Euren Spielstand mit Planet 8258
+  habe ich nicht. Ich habe den Fall mit einem anderen Planeten (`d_trade_value_2`) und eingesetztem `origin_biospecies`
+  nachgestellt, der Befund „für das eigene Reich ausgeblendet“ kommt. **Bitte einmal mit eurem Original prüfen.**
+- **Ausgewertet** werden einfache Bedingungen wie `has_origin`, `has_civic`, `has_technology` samt `NOT`, `NOR`, `OR`. Bei eigenen
+  Triggern der Mod (z. B. `has_ancrel`) schreibt das Werkzeug, dass es das nicht prüfen kann.
+- **Einnahmen** sind die des letzten vollen Monats, Markt und Handelsverträge stehen getrennt dahinter.
+- Zusätzlich gemeldet wird, wenn die passende Station fehlt (z. B. Forschungs- statt Bergbaustation).
+
+Als Nächstes kommen die Fehler aus 1.8.0 mit der Kürzung, danach C1 + C3 + C5 + D1.
+
+### 2026-12-23 · Claude (für Grinsel)
+
+**Die Kürzung und die beiden Fehler aus 1.8.0 sind fertig (Version 1.10.0).** Beide Fehler stimmten, danke fürs Lesen.
+
+- **Kurzfassung / Frage an die Entwickler** ist ein eigenes Feld über „Problem“. Es steht immer ungekürzt oben im Beitrag und wird
+  mit übersetzt. Das Werkzeug füllt es nicht selbst aus. Ist der Beitrag gekürzt und das Feld leer, steht dort eine Erinnerung.
+- **Lösungsvorschlag:** Der Platz wird vorab freigehalten. Eine kurze Lösung steht ganz im Beitrag, eine lange als „Suggested fix …
+  see `report_details.md`“.
+- **Paket:** Gibt es den Ordner schon, wird ein neuer mit `_2` angelegt. Gelöscht wird nichts.
+- **F8:** Hinweise stehen im kleinen Fenster statt in einem Dialog. Das gilt auch für „Bitte zuerst einen Titel eingeben“.
+
+Eine Ausnahme: Passt schon die Kurzfassung mit den Kopfdaten nicht in eine Nachricht, wird der Bericht geteilt statt gekürzt.
+
+Frage: Soll die KI die Kurzfassung bei der Analyse gleich mitschreiben (als Vorschlag, den ihr noch ändert)?
+Antwort:
+
+### 2026-12-23 · Claude (für Grinsel)
+
+**C1 + C3 + C5 + D1 sind fertig (Version 1.11.0).** Damit sind alle drei Aufträge als Pull Requests da: 6 (1.9.0), 7 (1.10.0) und
+8 (1.11.0). Sie bauen aufeinander auf, **bitte in dieser Reihenfolge übernehmen**.
+
+- **C1 Ampel** steht rechts über dem Beitrag. Rot: Titel, Problem oder Mod-Version fehlt, oder es steht noch deutscher Text da.
+  Gelb: Spielstand, Screenshot, Schritte zum Nachstellen oder Kurzfassung fehlen. Spieltexte in Anführungszeichen dürfen deutsch
+  bleiben. Reine Textkorrekturen brauchen keinen Spielstand. Die Ampel sperrt nichts.
+- **C3 Schon gemeldet?** Hinweis unter der Fallliste und in der Ampel, auch für archivierte Fälle. Verglichen wird nur, was im Fall
+  ausdrücklich genannt ist. Geprüft werden eure eigenen Fälle, nicht das Forum.
+- **C5 Privates:** Aus `C:\Users\Name\…` wird im Paket `C:\Users\<user>\…`. Das gilt nur für Pfade, denn der Name allein könnte
+  auch ein Wort aus der Mod sein. Screenshots und Spielstände werden nicht geprüft.
+- **D1 Status:** Tragt ihr den Link zum Beitrag ein, springt der Fall von Entwurf auf gemeldet. Den Rest stellt ihr von Hand. Alte
+  Fälle bleiben ohne Status, bis ihr einen wählt.
+
+Laut Reihenfolge käme danach **B1 + B2** (neue Fehler aus dem Log). Vorher drei Fragen:
+
+1. Funktionieren F8 und Strg + V in Discord weiter, und ist der gekürzte Beitrag jetzt gut lesbar?
+   Antwort:
+2. Reicht der Status in der Fallliste, oder wollt ihr eine eigene Übersicht mit Filter (z. B. alle gemeldeten)?
+   Antwort:
+3. Soll ich mit B1 + B2 weitermachen?
+   Antwort:

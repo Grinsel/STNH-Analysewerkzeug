@@ -1,5 +1,71 @@
 [
  {
+  "version": "1.11.0",
+  "datum": "23.12.2026",
+  "de": [
+   "Ampel im Bugreport: zeigt, was noch fehlt – Titel, Version, Spielstand, Screenshot, Schritte zum Nachstellen, deutscher Text.",
+   "Schon gemeldet? Das Werkzeug warnt, wenn ein früherer Fall dieselbe Event-ID oder denselben Schlüssel hat.",
+   "Status je Fall (Entwurf, gemeldet, bestätigt, behoben, abgelehnt) mit Link zum Discord-Beitrag.",
+   "Windows-Benutzernamen in Pfaden werden ersetzt, bevor Text und Logs ins Paket kommen."
+  ],
+  "en": [
+   "Traffic light in the bug report: shows what is still missing – title, version, save, screenshot, steps to reproduce, German text.",
+   "Already reported? The tool warns you when an earlier case has the same event ID or key.",
+   "Status per case (draft, reported, confirmed, fixed, rejected) with a link to the Discord post.",
+   "Windows user names in paths are replaced before text and logs go into the package."
+  ],
+  "fi": [
+   "Liikennevalo virheraportissa: näyttää, mitä vielä puuttuu – otsikko, versio, tallennus, kuvakaappaus, toistamisvaiheet, saksankielinen teksti.",
+   "Joko ilmoitettu? Työkalu varoittaa, jos aiemmassa tapauksessa on sama tapahtumatunnus tai avain.",
+   "Tila tapausta kohti (luonnos, ilmoitettu, vahvistettu, korjattu, hylätty) ja linkki Discord-viestiin.",
+   "Windows-käyttäjänimet poluissa korvataan ennen kuin teksti ja lokit lisätään pakettiin."
+  ]
+ },
+ {
+  "version": "1.10.0",
+  "datum": "23.12.2026",
+  "de": [
+   "Bugreport: neues Feld „Kurzfassung / Frage an die Entwickler“. Es steht immer ungekürzt oben im Beitrag.",
+   "Gekürzte Beiträge nennen den Lösungsvorschlag jetzt immer: eine kurze Lösung ganz, eine lange als Verweis auf report_details.md.",
+   "Behoben: Wurde ein Paket in derselben Minute neu erstellt, hingen entfernte Dateien weiter an.",
+   "Behoben: Hinweise lagen bei aktiver Taste F8 hinter Discord und blockierten die Taste. Sie stehen jetzt im kleinen Fenster."
+  ],
+  "en": [
+   "Bug report: new field ‘Summary / question to the devs’. It is always at the top of the post and never shortened.",
+   "Shortened posts now always mention the suggested fix: a short fix in full, a long one as a pointer to report_details.md.",
+   "Fixed: when a package was created again within the same minute, removed files were still attached.",
+   "Fixed: with the F8 key active, notices were hidden behind Discord and blocked the key. They now appear in the small window."
+  ],
+  "fi": [
+   "Virheraportti: uusi kenttä ”Tiivistelmä / kysymys kehittäjille”. Se on aina viestin alussa eikä sitä lyhennetä.",
+   "Lyhennetyt viestit mainitsevat nyt aina korjausehdotuksen: lyhyt kokonaan, pitkä viittauksena tiedostoon report_details.md.",
+   "Korjattu: jos paketti luotiin uudelleen saman minuutin aikana, poistetut tiedostot olivat yhä liitteinä.",
+   "Korjattu: kun F8-näppäin oli käytössä, ilmoitukset jäivät Discordin taakse ja estivät näppäimen. Ne näkyvät nyt pienessä ikkunassa."
+  ]
+ },
+ {
+  "version": "1.9.0",
+  "datum": "23.12.2026",
+  "de": [
+   "Fehlersuche: Ein einzelner Spielstand genügt. Der Reiter „Spielstände“ zeigt dann den Zustand deines Reichs mit Ursprung, Staatsprinzipien, Bestand und Einnahmen je Rohstoff.",
+   "Steht im Fall eine ID aus dem Debug-Tooltip ([ID: #8258]), schlägt das Werkzeug den Planeten nach: Klasse, Besitzer, Station, Lagerstätten und deren Definitionen.",
+   "Neue gesicherte Befunde: Rohstoff einer Lagerstätte für dein Reich ausgeblendet, passende Station fehlt.",
+   "Der Vergleich zweier Spielstände zeigt auch Ursprung, Staatsprinzipien und geänderte Einnahmen."
+  ],
+  "en": [
+   "Bug hunting: a single save is enough. The ‘Saves’ tab then shows the state of your empire with origin, civics, stockpile and income per resource.",
+   "If the case contains an ID from the debug tooltip ([ID: #8258]), the tool looks up the planet: class, owner, station, deposits and their definitions.",
+   "New verified findings: resource of a deposit hidden for your empire, matching station missing.",
+   "Comparing two saves also shows origin, civics and changed income."
+  ],
+  "fi": [
+   "Vianetsintä: yksi tallennus riittää. Välilehti ”Tallennukset” näyttää silloin imperiumisi tilan: alkuperä, valtionperiaatteet, varastot ja tulot resurssia kohti.",
+   "Jos tapauksessa on debug-vihjeen tunnus ([ID: #8258]), työkalu etsii planeetan: luokka, omistaja, asema, esiintymät ja niiden määritelmät.",
+   "Uusia varmistettuja havaintoja: esiintymän resurssi on piilotettu imperiumiltasi, sopiva asema puuttuu.",
+   "Kahden tallennuksen vertailu näyttää myös alkuperän, valtionperiaatteet ja muuttuneet tulot."
+  ]
+ },
+ {
   "version": "1.8.1",
   "datum": "23.12.2026",
   "de": [

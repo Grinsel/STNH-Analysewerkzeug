@@ -1,0 +1,161 @@
+"""
+Überblick über die Fälle und Prüfung vor dem Melden (ohne KI, nur eigene Dateien).
+
+  CaseIndex   liest faelle/*.json und das Archiv: Titel, Status, Link, Event-IDs und Schlüssel je Fall
+  earlier     Schon gemeldet? Frühere Fälle mit derselben Event-ID oder demselben Schlüssel
+  checklist   Ampel: Was fehlt dem Bericht noch?
+  private     Windows-Benutzernamen in Pfaden ersetzen, bevor etwas das Werkzeug verlässt
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import bugsearch
+import report as rp
+
+STATUS = ("Entwurf", "gemeldet", "bestätigt", "behoben", "abgelehnt")
+DISCORD_LINK = re.compile(r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/channels/\d+/\d+(?:/\d+)?/?")
+
+
+# --------------------------------------------------------------------------
+# Privates
+# --------------------------------------------------------------------------
+
+HIDDEN = "<user>"
+KEEP = {"public", "default", "all users", "default user", HIDDEN}
+USER_DIR = re.compile(r"([\\/]Users[\\/]+)([^\\/:*?\"<>|\r\n]+)(?=[\\/])", re.I)
+TEXT_FILES = {".log", ".txt", ".md", ".csv", ".yml", ".json"}
+
+
+def private(text: str, user: str | None = None) -> str:
+    """C:\\Users\\Max\\… -> C:\\Users\\<user>\\… Nur in Pfaden: Der Name allein könnte auch ein Wort aus der Mod sein."""
+    text = USER_DIR.sub(lambda m: m.group(0) if m.group(2).lower() in KEEP else m.group(1) + HIDDEN, text)
+    user = user or os.environ.get("USERNAME") or Path.home().name
+    if user and user.lower() not in KEEP:                   # Pfad endet mit dem Namen
+        text = re.sub(r"([\\/]Users[\\/]+)" + re.escape(user) + r"(?![\w.\-])", lambda m: m.group(1) + HIDDEN, text, flags=re.I)
+    return text
+
+
+def clean_file(path: Path) -> bool:
+    """Textdatei im Paket bereinigen (nie das Original). Alle übrigen Zeichen bleiben, wie sie sind."""
+    if path.suffix.lower() not in TEXT_FILES:
+        return False
+    raw = path.read_bytes()
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):               # UTF-16
+        old, enc, err = raw.decode("utf-16", "surrogatepass"), "utf-16", "surrogatepass"
+    else:
+        old, enc, err = raw.decode("utf-8", "surrogateescape"), "utf-8", "surrogateescape"
+    new = private(old)
+    if new == old:
+        return False
+    path.write_bytes(new.encode(enc, err))
+    return True
+
+
+# --------------------------------------------------------------------------
+# Frühere Fälle
+# --------------------------------------------------------------------------
+
+@dataclass
+class Case:
+    id: str
+    title: str = ""
+    status: str = ""            # leer = Fall aus einer Version ohne Status
+    link: str = ""
+    verdict: str = ""
+    names: dict[str, str] = field(default_factory=dict)     # klein geschrieben -> Event-ID oder Schlüssel
+
+    @property
+    def day(self) -> str:
+        m = re.match(r"(\d{4})-(\d\d)-(\d\d)", self.id)
+        return f"{m.group(3)}.{m.group(2)}.{m.group(1)}" if m else self.id
+
+
+def case_names(d: dict) -> dict[str, str]:
+    """Worum geht es im Fall? Nur ausdrücklich Genanntes, nicht jeder Treffer der Suche."""
+    rep = d.get("bugreport", {})
+    fields, texts = rep.get("vars", {}), rep.get("txt", {})
+    said = "\n".join(str(x) for x in (d.get("desc", ""), d.get("terms", ""), fields.get("title", ""), fields.get("recent_event", "")))
+    names = bugsearch.find_event_ids(said) + bugsearch.find_debug_keys(said)
+    names += [h["key"] for h in d.get("hits", []) if h.get("art") == "Objekt"]
+    if str(fields.get("what_where", "")).startswith("localisation/"):       # Textkorrekturen: „- `KEY` – …“
+        names += re.findall(r"^- `([^`]+)`", texts.get("problem", ""), re.M)
+    return {n.lower(): n for n in names}
+
+
+class CaseIndex:
+    """Merkt sich gelesene Fälle, bis sich ihre Datei ändert."""
+
+    def __init__(self, folder: Path):
+        self.folder = Path(folder)
+        self._seen: dict[Path, tuple[float, Case]] = {}
+
+    def read(self, f: Path) -> Case | None:
+        try:
+            stamp = f.stat().st_mtime_ns
+            if self._seen.get(f, (None,))[0] != stamp:
+                d = json.loads(f.read_text(encoding="utf-8"))
+                title = d.get("bugreport", {}).get("vars", {}).get("title") or d.get("title") or f.stem
+                self._seen[f] = (stamp, Case(f.stem, title, d.get("status", ""), d.get("link", ""), d.get("verdict", ""),
+                                             case_names(d)))
+        except (OSError, ValueError, AttributeError, TypeError, KeyError):
+            return None
+        return self._seen[f][1]
+
+    def all(self) -> list[Case]:
+        files = list(self.folder.glob("*.json")) + list((self.folder / "_archiv").glob("*.json"))
+        return [c for f in sorted(files, key=lambda f: f.stem, reverse=True) if (c := self.read(f))]
+
+
+def earlier(names: dict[str, str], cases: list[Case], own_id: str) -> list[tuple[Case, list[str]]]:
+    """Andere Fälle zum selben Event oder Schlüssel, gemeldete zuerst, dann neueste."""
+    found = [(c, [names[n] for n in names if n in c.names]) for c in cases if c.id != own_id]
+    return sorted((x for x in found if x[1]), key=lambda x: x[0].status in ("", "Entwurf"))
+
+
+def earlier_text(found: list[tuple[Case, list[str]]], limit: int = 3) -> str:
+    """Eine Zeile je früherem Fall."""
+    lines = [f"Schon gemeldet? {', '.join(same[:3])}: Fall vom {c.day} – {c.title[:60]} ({c.status or 'ohne Status'})"
+             for c, same in found[:limit]]
+    return "\n".join(lines + ([f"… und {len(found) - limit} weitere Fälle"] if len(found) > limit else []))
+
+
+# --------------------------------------------------------------------------
+# Ampel
+# --------------------------------------------------------------------------
+
+STEPS = re.compile(r"^\s*(?:1[.)]|step 1\b)|\bsteps\b|\breproduc|\bnachstell|\bschritte?\b", re.I | re.M)
+
+
+def checklist(r: rp.Report, german: list[str], found: list | None = None) -> tuple[str, list[str]]:
+    """(Farbe, Hinweise). rot = so nicht melden, gelb = besser ergänzen, grün = fertig. german: noch deutsche Zeilen."""
+    red, yellow = [], []
+    loc = r.what_where.startswith("localisation/")          # Textkorrekturen brauchen keinen Spielstand
+    if not r.title.strip():
+        red.append("Titel fehlt")
+    if not r.problem.strip():
+        red.append("Problem fehlt")
+    if not r.mod_version.strip():
+        red.append("Mod-Version fehlt")
+    if german:
+        red.append("Noch deutsch (Forum ist englisch) – „🌐 Felder ins Englische“ klicken oder anpassen. Spieltexte in „…“ dürfen "
+                   "deutsch bleiben:")
+        red += [f"    {g}" for g in german[:4]]
+    if not loc:
+        if not r.game_version.strip():
+            yellow.append("Spielversion fehlt")
+        if not r.saves:
+            yellow.append("Spielstand fehlt")
+        if not r.screenshots:
+            yellow.append("Screenshot fehlt")
+        if not r.recent_action.strip() and not STEPS.search(r.problem):
+            yellow.append("Schritte zum Nachstellen fehlen: „Letzte Aktion“ ausfüllen oder im Problem nummerieren (1., 2., …)")
+    if r.is_short() and not r.summary.strip():
+        yellow.append("Beitrag ist gekürzt: Kurzfassung ausfüllen")
+    if found:
+        yellow += earlier_text(found).split("\n")
+    return ("rot" if red else "gelb" if yellow else "grün"), red + yellow

@@ -71,13 +71,13 @@
   "en": "👁 Read image",
   "fi": "👁 Lue kuva"
  },
- "💾 Zwei Spielstände vergleichen …": {
-  "en": "💾 Compare two saves …",
-  "fi": "💾 Vertaa kahta tallennusta …"
+ "💾 Spielstände auswerten …": {
+  "en": "💾 Evaluate saves …",
+  "fi": "💾 Arvioi tallennuksia …"
  },
- "vor und nach dem Fehler – zeigt, was sich bei deinem Reich geändert hat": {
-  "en": "before and after the bug – shows what changed in your empire",
-  "fi": "ennen vikaa ja sen jälkeen – näyttää, mikä imperiumissasi muuttui"
+ "einer = Zustand deines Reichs, zwei (vor und nach dem Fehler) = was sich geändert hat": {
+  "en": "one = state of your empire, two (before and after the bug) = what changed",
+  "fi": "yksi = imperiumisi tila, kaksi (ennen vikaa ja sen jälkeen) = mikä muuttui"
  },
  "🔎  Im Mod suchen": {
   "en": "🔎  Search the mod",
@@ -191,9 +191,9 @@
   "en": ", {} verified findings",
   "fi": ", {} varmistettua havaintoa"
  },
- "Zwei Spielstände wählen (Strg + Klick): vorher und nachher": {
-  "en": "Choose two saves (Ctrl + click): before and after",
-  "fi": "Valitse kaksi tallennusta (Ctrl + napsautus): ennen ja jälkeen"
+ "Einen oder zwei Spielstände wählen (Strg + Klick)": {
+  "en": "Choose one or two saves (Ctrl + click)",
+  "fi": "Valitse yksi tai kaksi tallennusta (Ctrl + napsautus)"
  },
  "Lese Spielstände …": {
   "en": "Reading saves …",
@@ -202,6 +202,10 @@
  "Spielstände verglichen: {} ({}) → {} ({}). Geht bei der nächsten Analyse mit an die KI.": {
   "en": "Saves compared: {} ({}) → {} ({}). Will be sent to the AI with the next analysis.",
   "fi": "Tallennukset verrattu: {} ({}) → {} ({}). Lähetetään tekoälylle seuraavan analyysin mukana."
+ },
+ "Spielstand ausgewertet: {} ({}). Geht bei der nächsten Analyse mit an die KI.": {
+  "en": "Save evaluated: {} ({}). Will be sent to the AI with the next analysis.",
+  "fi": "Tallennus arvioitu: {} ({}). Lähetetään tekoälylle seuraavan analyysin mukana."
  },
  "Debug-Ordner: {}": {
   "en": "Debug folder: {}",
@@ -367,9 +371,9 @@
   "en": "Automatic check (not an AI result):",
   "fi": "Automaattinen tarkistus (ei tekoälyn tulos):"
  },
- "Bitte genau zwei Spielstände markieren (Strg + Klick).": {
-  "en": "Please select exactly two saves (Ctrl + click).",
-  "fi": "Valitse täsmälleen kaksi tallennusta (Ctrl + napsautus)."
+ "Bitte höchstens zwei Spielstände markieren (Strg + Klick).": {
+  "en": "Please select at most two saves (Ctrl + click).",
+  "fi": "Valitse enintään kaksi tallennusta (Ctrl + napsautus)."
  },
  "Rückfrage": {
   "en": "Follow-up question",
@@ -607,9 +611,9 @@
   "en": "(empty)",
   "fi": "(tyhjä)"
  },
- "Spielstände konnten nicht verglichen werden: {}": {
-  "en": "The saves could not be compared: {}",
-  "fi": "Tallennuksia ei voitu verrata: {}"
+ "Spielstände konnten nicht ausgewertet werden: {}": {
+  "en": "The saves could not be evaluated: {}",
+  "fi": "Tallennuksia ei voitu arvioida: {}"
  },
  "Ollama lief nicht – wird gestartet …": {
   "en": "Ollama was not running – starting it …",
@@ -855,14 +859,6 @@
   "en": "Not translated (please do by hand): {}",
   "fi": "Kääntämättä (tee käsin): {}"
  },
- "⚠ Noch deutsch (Forum ist englisch) – „🌐 Felder ins Englische“ klicken oder anpassen:\n  {}": {
-  "en": "⚠ Not in English yet (the forum is English) – click ‘🌐 Translate fields into English’ or edit:\n  {}",
-  "fi": "⚠ Ei vielä englanniksi (foorumi on englanninkielinen) – napsauta ”🌐 Käännä kentät englanniksi” tai muokkaa:\n  {}"
- },
- "✓ Text ist englisch.": {
-  "en": "✓ Text is in English.",
-  "fi": "✓ Teksti on englanniksi."
- },
  "Weitere Anhänge: {}": {
   "en": "Further attachments: {}",
   "fi": "Muut liitteet: {}"
@@ -1050,10 +1046,6 @@
  "📋 Nachricht {} ({})": {
   "en": "📋 Message {} ({})",
   "fi": "📋 Viesti {} ({})"
- },
- "✓ Alles kopiert – Tags „Open“ + Bereich setzen": {
-  "en": "✓ Everything copied – set the tags ‘Open’ + area",
-  "fi": "✓ Kaikki kopioitu – aseta tunnisteet ”Open” + alue"
  },
  "▶ Schritt {}/{} – kopieren: {}": {
   "en": "▶ Step {}/{} – copy: {}",
@@ -2554,5 +2546,121 @@
  "aufklappen: wer fragt es ab?": {
   "en": "expand: checked where?",
   "fi": "avaa: missä tarkistetaan?"
+ },
+ "Kurzfassung / Frage an die Entwickler (steht immer ganz oben im Beitrag)": {
+  "en": "Summary / question to the devs (always at the top of the post)",
+  "fi": "Tiivistelmä / kysymys kehittäjille (aina viestin alussa)"
+ },
+ "Kurzfassung": {
+  "en": "Summary",
+  "fi": "Tiivistelmä"
+ },
+ "gekürzt – bitte das Feld „Kurzfassung“ ausfüllen": {
+  "en": "shortened – please fill in the ‘Summary’ field",
+  "fi": "lyhennetty – täytä kenttä ”Tiivistelmä”"
+ },
+ "✓ Alles kopiert – Tags „Open“ + Bereich setzen, Link zum Beitrag unten eintragen": {
+  "en": "✓ All copied – set tags ‘Open’ + area, enter the link to the post below",
+  "fi": "✓ Kaikki kopioitu – aseta tunnisteet ”Open” + alue, lisää viestin linkki alle"
+ },
+ "● Noch nicht melden": {
+  "en": "● Do not report yet",
+  "fi": "● Älä ilmoita vielä"
+ },
+ "● Kann raus, besser wäre mehr": {
+  "en": "● Can be sent, more would be better",
+  "fi": "● Voi lähettää, lisätiedot auttaisivat"
+ },
+ "● Vollständig, kann gemeldet werden": {
+  "en": "● Complete, ready to report",
+  "fi": "● Valmis ilmoitettavaksi"
+ },
+ "Titel fehlt": {
+  "en": "Title missing",
+  "fi": "Otsikko puuttuu"
+ },
+ "Problem fehlt": {
+  "en": "Problem missing",
+  "fi": "Ongelma puuttuu"
+ },
+ "Mod-Version fehlt": {
+  "en": "Mod version missing",
+  "fi": "Modin versio puuttuu"
+ },
+ "Spielversion fehlt": {
+  "en": "Game version missing",
+  "fi": "Pelin versio puuttuu"
+ },
+ "Spielstand fehlt": {
+  "en": "Save missing",
+  "fi": "Tallennus puuttuu"
+ },
+ "Screenshot fehlt": {
+  "en": "Screenshot missing",
+  "fi": "Kuvakaappaus puuttuu"
+ },
+ "Noch deutsch (Forum ist englisch) – „🌐 Felder ins Englische“ klicken oder anpassen. Spieltexte in „…“ dürfen deutsch bleiben:": {
+  "en": "Still German (the forum is English) – click ‘🌐 Translate fields into English’ or edit. Game texts in “…” may stay German:",
+  "fi": "Vielä saksaksi (foorumi on englanninkielinen) – napsauta ”🌐 Käännä kentät englanniksi” tai muokkaa. Pelin tekstit lainausmerkeissä voivat jäädä saksaksi:"
+ },
+ "Schritte zum Nachstellen fehlen: „Letzte Aktion“ ausfüllen oder im Problem nummerieren (1., 2., …)": {
+  "en": "Steps to reproduce missing: fill in ‘Last action’ or number them in the problem (1., 2., …)",
+  "fi": "Toistamisvaiheet puuttuvat: täytä ”Viimeisin toiminto” tai numeroi ne ongelmassa (1., 2., …)"
+ },
+ "Beitrag ist gekürzt: Kurzfassung ausfüllen": {
+  "en": "Post is shortened: fill in the summary",
+  "fi": "Viesti on lyhennetty: täytä tiivistelmä"
+ },
+ "Schon gemeldet? {}: Fall vom {} – {} ({})": {
+  "en": "Already reported? {}: case from {} – {} ({})",
+  "fi": "Joko ilmoitettu? {}: tapaus {} – {} ({})"
+ },
+ "… und {} weitere Fälle": {
+  "en": "… and {} more cases",
+  "fi": "… ja {} muuta tapausta"
+ },
+ "ohne Status": {
+  "en": "no status",
+  "fi": "ei tilaa"
+ },
+ "Status des Falls:": {
+  "en": "Case status:",
+  "fi": "Tapauksen tila:"
+ },
+ "Status des Falls: {}": {
+  "en": "Case status: {}",
+  "fi": "Tapauksen tila: {}"
+ },
+ "Link zum Beitrag:": {
+  "en": "Link to the post:",
+  "fi": "Linkki viestiin:"
+ },
+ "Das ist kein Link zu einem Discord-Beitrag (https://discord.com/channels/…) – nicht gespeichert.": {
+  "en": "This is not a link to a Discord post (https://discord.com/channels/…) – not saved.",
+  "fi": "Tämä ei ole linkki Discord-viestiin (https://discord.com/channels/…) – ei tallennettu."
+ },
+ "Kein Link zum Beitrag eingetragen. In Discord: Rechtsklick auf den Beitrag → Link kopieren.": {
+  "en": "No link to the post entered. In Discord: right-click the post → Copy Link.",
+  "fi": "Viestin linkkiä ei ole annettu. Discordissa: napsauta viestiä oikealla → Kopioi linkki."
+ },
+ "Entwurf": {
+  "en": "draft",
+  "fi": "luonnos"
+ },
+ "gemeldet": {
+  "en": "reported",
+  "fi": "ilmoitettu"
+ },
+ "bestätigt": {
+  "en": "confirmed",
+  "fi": "vahvistettu"
+ },
+ "behoben": {
+  "en": "fixed",
+  "fi": "korjattu"
+ },
+ "abgelehnt": {
+  "en": "rejected",
+  "fi": "hylätty"
  }
 }

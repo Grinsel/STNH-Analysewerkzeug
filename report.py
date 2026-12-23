@@ -110,6 +110,7 @@ class Report:
     empire: str = ""
     recent_action: str = ""
     recent_event: str = ""
+    summary: str = ""           # Kurzfassung oder Frage an die Entwickler, steht immer ungekürzt oben
     problem: str = ""
     cause: str = ""
     fix: str = ""
@@ -159,6 +160,9 @@ class Report:
             fix = f"```txt\n{fix}\n```"
         return ["", f"**Suggested fix** ({tag})", fix]
 
+    def _summary(self) -> list[str]:
+        return ["", "**Summary / question to the devs**", self.summary.strip()] if self.summary.strip() else []
+
     def _attachments(self, *extra: str) -> list[str]:
         att = [f"`{n}`" for n in extra]
         if self.saves:
@@ -175,7 +179,7 @@ class Report:
 
     def body(self) -> str:
         """Vollständiger Bericht."""
-        out = self._head()
+        out = self._head() + self._summary()
         if self.problem.strip():
             out += ["", "**Problem**", self._box(self.problem)]
         if self.cause.strip():
@@ -183,14 +187,21 @@ class Report:
         return _clean("\n".join(out + self._fix() + self._attachments()))
 
     def is_short(self) -> bool:
-        """Gekürzt wird nur, wenn der volle Bericht nicht in eine Nachricht passt."""
-        return self.short and len(split_message(self.body())) > 1
+        """Gekürzt wird nur, wenn der volle Bericht nicht in eine Nachricht passt – und die gekürzte Fassung schon."""
+        return self.short and len(split_message(self.body())) > 1 and msg_len(self.short_body()) <= MSG_LIMIT
 
     def short_body(self) -> str:
-        """Eine Nachricht: Kopf, Problem, Ursache und Lösung, soweit Platz ist. Alles Übrige steht in DETAILS."""
-        head, att = self._head(), self._attachments(DETAILS)
+        """Eine Nachricht: Kopf, Kurzfassung und Hinweis auf die Lösung immer, Problem und Ursache, soweit Platz ist.
+        Alles Übrige steht in DETAILS."""
+        head, att = self._head() + self._summary(), self._attachments(DETAILS)
         note = f"*Shortened – full report in `{DETAILS}`.*"
         room = MSG_LIMIT - msg_len("\n".join(head + ["", note] + att)) - 10
+        # Platz für die Lösung vorab freihalten: eine kurze ganz, sonst den Hinweis, wo sie steht
+        fix = self._fix()
+        hint = ["", f"{fix[1]}: see `{DETAILS}`"] if fix else []
+        size = msg_len("\n".join(fix)) + 1
+        held = size if fix and size <= room // 4 else msg_len("\n".join(hint)) + 1 if fix else 0
+        room -= held
         # Problem zuerst; die Ursache bekommt mindestens ein Drittel, wenn beide zu lang sind
         cause_len = msg_len(self._box(self.cause)) + 25 if self.cause.strip() else 0
         out: list[str] = []
@@ -200,13 +211,8 @@ class Report:
                 if block:
                     out += ["", f"**{label}**", block]
                     room -= msg_len(block) + len(label) + 8
-        fix = self._fix()
-        if fix and msg_len("\n".join(fix)) + 1 <= room:
-            out += fix                                       # halber Code hilft niemandem: ganz oder gar nicht
-        elif fix:
-            hint = f"{fix[1]}: see `{DETAILS}`"
-            if len(hint) + 2 <= room:
-                out += ["", hint]
+        if fix:
+            out += fix if size <= room + held else hint      # halber Code hilft niemandem: ganz oder gar nicht
         return _clean("\n".join(head + out + ["", note] + att))
 
     def parts(self) -> list[str]:
@@ -312,11 +318,16 @@ def split_message(text: str, limit: int = MSG_LIMIT) -> list[str]:
     return [text] if msg_len(text) <= limit else list(_split(text, limit))
 
 
-def make_package(report: Report, base: Path) -> Path:
-    """Legt einen Ordner mit Text und allen Anhängen an (zum Hineinziehen in Discord)."""
+def make_package(report: Report, base: Path, clean=None) -> Path:
+    """Legt einen Ordner mit Text und allen Anhängen an (zum Hineinziehen in Discord).
+    clean(Pfad) bereinigt jede Datei im Paket, die Originale bleiben unberührt."""
     slug = re.sub(r"[^\w\-]+", "_", report.title.strip())[:40].strip("_") or "bugreport"
-    folder = base / f"{time.strftime('%Y-%m-%d_%H%M')}_{slug}"
-    folder.mkdir(parents=True, exist_ok=True)
+    name = f"{time.strftime('%Y-%m-%d_%H%M')}_{slug}"
+    folder, n = base / name, 1
+    while folder.exists():                             # nie in einen alten Ordner: dort lägen auch entfernte Dateien
+        n += 1
+        folder = base / f"{name}_{n}"
+    folder.mkdir(parents=True)
     text = ["TITEL:", report.full_title(), "", "SUCHWÖRTER (Duplikat-Suche):", report.search_words(), ""]
     for i, p in enumerate(report.parts(), 1):
         text += [f"===== NACHRICHT {i} =====", p, ""]
@@ -332,6 +343,8 @@ def make_package(report: Report, base: Path) -> Path:
         if src.is_file():
             name = src.name if src.name != "error.log" else f"error_{time.strftime('%Y-%m-%d_%H%M')}.log"
             shutil.copy2(src, folder / name)
+    for f in folder.iterdir() if clean else ():
+        clean(f)
     return folder
 
 
