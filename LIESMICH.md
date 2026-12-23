@@ -49,7 +49,7 @@ Absicherung gegen falsche KI-Aussagen:
 
 ## Reiter „🌐 Lokalisierung“ – fehlende Texte finden
 
-**▶ Scannen** (≈ 40 s, ohne KI). Klick auf einen Eintrag zeigt Skriptzeile, EN/DE-Einträge und verwandte
+**▶ Scannen** (je nach Rechner etwa 10–40 s, ohne KI). Klick auf einen Eintrag zeigt Skriptzeile, EN/DE-Einträge und verwandte
 Schlüssel. Mehrere Einträge markieren (Strg/Shift) ergibt einen Sammelbericht.
 
 | Status | Bedeutung | Für Discord? |
@@ -57,8 +57,9 @@ Schlüssel. Mehrere Einträge markieren (Strg/Shift) ergibt einen Sammelbericht.
 | Fehlt EN + DE | Skript benutzt Schlüssel, kein Text vorhanden → roher Schlüssel im Spiel. Auch Modifier ohne Text (`mod_…`) | ja |
 | Datei-Fehler | kaputte Zeile, fehlendes BOM, falscher Kopf … | ja |
 | Schreibweise | Schlüssel nur mit anderer Groß-/Kleinschreibung vorhanden | prüfen |
-| Verweis ins Leere | Text bindet `$schlüssel$` ein, den es nicht gibt → Stelle bleibt im Spiel leer | ja |
+| Verweis ins Leere | Text bindet `$schlüssel$` oder `$MOD_…$` ein, den es nicht gibt → Stelle bleibt im Spiel leer | ja |
 | Platzhaltertext | Text ist ein automatisch gebildeter Modifier-Name („… Produces Mult“) | ja |
+| Doppelt | Schlüssel steht in der Mod mehrfach mit verschiedenem Text | ja |
 | Beschreibung fehlt | `_desc` fehlt; manchmal Absicht | im Spiel prüfen |
 | DE fehlt | englischer Text vorhanden, deutscher Eintrag fehlt | Übersetzung |
 | Unübersetzt | deutscher Eintrag = englischer Satz | Übersetzung |
@@ -180,4 +181,5 @@ Die Statuszeile zeigt nach jeder KI-Anfrage Dauer und Token (lokal: Ollama-Zähl
 
 ## Dateien
 - `gui.py` – Oberfläche · `scanner.py` – Lokalisierungsprüfung · `bugsearch.py` – Fehlersuche
+- Tests (ohne Mod und Spiel): `python -m unittest discover tests`
 - Kommandozeile: `python scanner.py <mod> --game <stellaris> --csv out.csv`

@@ -151,15 +151,16 @@ wieder rückgängig machen und nicht als Lösung melden.
 
 ## 3. Lokalisierung (Reiter 🌐)
 
-**▶ Scannen** (ca. 40 s, ohne KI). Klick auf einen Eintrag zeigt Fundstelle und Texte.
+**▶ Scannen** (je nach Rechner etwa 10–40 s, ohne KI). Klick auf einen Eintrag zeigt Fundstelle und Texte.
 
 | Status | Bedeutung |
 |---|---|
 | Fehlt EN + DE | Skript benutzt einen Schlüssel ohne Text – im Spiel steht der rohe Schlüssel (auch im Schiffsdesigner: Sektionen, `required_…`-Bauteile). Hinweis „Beleg“: ein Gegenstück hat Text. Hinweis „Ähnlicher Schlüssel … Tippfehler/Copy-Paste?“: vermutlich falsch benannt statt fehlend. |
 | Datei-Fehler | kaputte Zeile, fehlendes BOM … („nicht eingerückt“ ist harmlos) |
 | Schreibweise | Schlüssel nur mit anderer Groß-/Kleinschreibung vorhanden |
-| Verweis ins Leere | Text bindet `$schlüssel$` ein, den es nicht gibt – Stelle bleibt leer |
+| Verweis ins Leere | Text bindet `$schlüssel$` oder `$MOD_…$` ein, den es nicht gibt – Stelle bleibt leer |
 | Platzhaltertext | automatisch gebildeter Modifier-Name wie „Planet Administrators Unity Produces Mult“ |
+| Doppelt | Schlüssel steht in der Mod mehrfach mit **verschiedenem** Text – einer davon ist überflüssig |
 | Beschreibung fehlt | `_desc` fehlt, manchmal Absicht |
 | DE fehlt / Unübersetzt | Übersetzungsarbeit – **kein Bugreport**; mit zoom klären, wie er sie haben will |
 

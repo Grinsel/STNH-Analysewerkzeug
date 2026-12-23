@@ -78,6 +78,7 @@ STATUS_INFO = {
     "SCHREIBWEISE":       ("Schreibweise",       "#ffe8a1", "#57481c", 3),
     "VERWEIS":            ("Verweis ins Leere",  "#fde2c8", "#553a1f", 3),
     "ROHNAME":            ("Platzhaltertext",    "#fde2c8", "#553a1f", 3),
+    "DOPPELT":            ("Doppelt",            "#ffe8a1", "#57481c", 3),
     "FEHLT_BESCHREIBUNG": ("Beschreibung fehlt", "#fff3cd", "#47401f", 4),
     "FEHLT_DE":           ("DE fehlt",           "#d6e9f8", "#1f3a52", 5),
     "UNUEBERSETZT":       ("Unübersetzt",        "#e8f0f7", "#25313d", 6),
@@ -89,6 +90,7 @@ STATUS_EN = {
     "SCHREIBWEISE": "Key only exists with different upper/lower case",
     "VERWEIS": "Text embeds a $key$ that does not exist – that part stays empty in game",
     "ROHNAME": "Text is an auto-generated modifier name (placeholder), not a real translation",
+    "DOPPELT": "Key is defined more than once in the mod with different texts",
     "FEHLT_BESCHREIBUNG": "Description text missing in English and German",
     "FEHLT_DE": "English text exists, German entry missing",
     "UNUEBERSETZT": "German entry is identical to the English text (untranslated)",
@@ -254,7 +256,7 @@ def report_en(fs: list[scanner.Finding], version: str, ctx: dict | None) -> str:
         out += [f"**Key:** `{f.key}`", f"**Category:** {kat_en(f.kategorie)}",
                 f"**Referenced in:** `{f.file}` line {f.line}"]
         if f.text_en and f.status != "FEHLT_BEIDE":
-            out.append(f"**English text:** {f.text_en[:200]}")
+            out.append(f"**English text:** {f.text_en[:400 if f.status == 'DOPPELT' else 200]}")
         if ctx and ctx["similar"] and f.status in ("FEHLT_BEIDE", "FEHLT_BESCHREIBUNG"):
             out.append("**Related keys that do exist:** " + ", ".join(f"`{s.split()[0]}`" for s in ctx["similar"][:5]))
     else:
@@ -269,6 +271,8 @@ def report_en(fs: list[scanner.Finding], version: str, ctx: dict | None) -> str:
             out.append(f"**German text:** {f.text_de[:300]}")
         if f.text_en:
             out.append(f"**English text:** {f.text_en[:300]}")
+    elif f.status == "DOPPELT" and len(fs) == 1 and f.text_de:      # Englisch steht schon oben
+        out.append(f"**German text:** {f.text_de[:400]}")
     if version:
         out.append(f"**Version:** {version}")
     text = "\n".join(out)
@@ -821,11 +825,13 @@ class App(tk.Tk):
         flt.pack(fill="x", pady=(0, 6))
         self.btn_scan = ttk.Button(flt, text="▶  Scannen", style="Accent.TButton", command=self.start_scan)
         self.btn_scan.pack(side="left", padx=(0, 14))
+        checks = ttk.Frame(page)          # eigene Zeile: auf Englisch und Finnisch passt sonst nicht alles auf 1920 px
+        checks.pack(fill="x", pady=(0, 6))
         self.status_vars: dict[str, tk.BooleanVar] = {}
         self.status_checks: dict[str, ttk.Checkbutton] = {}
         for st, (label, _, _, _) in sorted(STATUS_INFO.items(), key=lambda kv: kv[1][3]):
             v = tk.BooleanVar(value=st not in ("UNUEBERSETZT", "FEHLT_DE"))
-            cb = ttk.Checkbutton(flt, text=label, variable=v, command=self.apply_filter)
+            cb = ttk.Checkbutton(checks, text=label, variable=v, command=self.apply_filter)
             cb.pack(side="left", padx=(0, 10))
             self.status_vars[st], self.status_checks[st] = v, cb
         ttk.Button(flt, text="→ Sammelbericht", command=self.loc_to_report).pack(side="right", padx=(6, 0))
