@@ -3026,5 +3026,13 @@
  "Fall aus dem Archiv zurückgeholt und geladen.": {
   "en": "Case restored from the archive and loaded.",
   "fi": "Tapaus palautettu arkistosta ja ladattu."
+ },
+ "Betriebssystem": {
+  "en": "Operating system",
+  "fi": "Käyttöjärjestelmä"
+ },
+ "auf welchem PC wurde gespielt?": {
+  "en": "which PC was it played on?",
+  "fi": "millä tietokoneella pelattiin?"
  }
 }

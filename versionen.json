@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.15.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Bugreport: Das Betriebssystem steht als kurze Zeile im Bericht, z. B. „OS: Windows 11 25H2“. Es wird selbst erkannt und lässt sich ändern, auch im Anfänger-Modus."
+  ],
+  "en": [
+   "Bug report: the operating system appears as a short line, e.g. ‘OS: Windows 11 25H2’. It is detected automatically and can be changed, also in beginner mode."
+  ],
+  "fi": [
+   "Virheraportti: käyttöjärjestelmä näkyy lyhyenä rivinä, esim. ”OS: Windows 11 25H2”. Se tunnistetaan automaattisesti ja sen voi muuttaa, myös aloittelijatilassa."
+  ]
+ },
+ {
   "version": "1.14.1",
   "datum": "24.12.2026",
   "de": [
