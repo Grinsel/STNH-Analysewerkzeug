@@ -15,11 +15,10 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | B7 | Lokalisierung: alle Sprachen der Mod prüfen, Auswahl per Dropdown | offen, bisher nur Englisch und Deutsch |
-| 2 | G5 | Sprache des Werkzeugs per Dropdown mit Flagge statt einzelner Knöpfe | neu |
-| 3 | D2 | „Bitte nachtesten“: zeigt nach einer neuen Beta, welche Meldungen betroffen sind | offen |
-| 4 | B3 | Events prüfen: nie ausgelöst, nicht vorhanden, doppelt | offen |
-| 5 | B4 | Flags und Ziele prüfen | teilweise: geht je Event, nicht für die ganze Mod |
+| 1 | G5 | Sprache des Werkzeugs per Dropdown mit Flagge statt einzelner Knöpfe | neu |
+| 2 | D2 | „Bitte nachtesten“: zeigt nach einer neuen Beta, welche Meldungen betroffen sind | offen |
+| 3 | B3 | Events prüfen: nie ausgelöst, nicht vorhanden, doppelt | offen |
+| 4 | B4 | Flags und Ziele prüfen | teilweise: geht je Event, nicht für die ganze Mod |
 
 ### Später
 
@@ -76,6 +75,7 @@ Verworfenem immer mit Grund.
 | zusätzlich | Link öffnet die Discord-App | 1.14.0 |
 | zusätzlich | Getippte Beschreibung geht beim Anlegen eines neuen Falls nicht mehr verloren | 1.14.1 |
 | G3 | Betriebssystem automatisch im Bericht | 1.15.0 |
+| B7 | Lokalisierung: alle Sprachen der Mod, Auswahl per Dropdown | 1.16.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

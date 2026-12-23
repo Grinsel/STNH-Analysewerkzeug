@@ -3034,5 +3034,121 @@
  "auf welchem PC wurde gespielt?": {
   "en": "which PC was it played on?",
   "fi": "millä tietokoneella pelattiin?"
+ },
+ "Englisch vergleichen mit:": {
+  "en": "Compare English with:",
+  "fi": "Vertaa englantia kieleen:"
+ },
+ "Russisch": {
+  "en": "Russian",
+  "fi": "venäjä"
+ },
+ "Spanisch": {
+  "en": "Spanish",
+  "fi": "espanja"
+ },
+ "Französisch": {
+  "en": "French",
+  "fi": "ranska"
+ },
+ "Polnisch": {
+  "en": "Polish",
+  "fi": "puola"
+ },
+ "Portugiesisch (Brasilien)": {
+  "en": "Portuguese (Brazil)",
+  "fi": "portugali (Brasilia)"
+ },
+ "Chinesisch": {
+  "en": "Chinese",
+  "fi": "kiina"
+ },
+ "Japanisch": {
+  "en": "Japanese",
+  "fi": "japani"
+ },
+ "Koreanisch": {
+  "en": "Korean",
+  "fi": "korea"
+ },
+ "Fehlt EN + RU": {
+  "en": "Missing EN + RU",
+  "fi": "Puuttuu EN + RU"
+ },
+ "RU fehlt": {
+  "en": "RU missing",
+  "fi": "RU puuttuu"
+ },
+ "Fehlt EN + ES": {
+  "en": "Missing EN + ES",
+  "fi": "Puuttuu EN + ES"
+ },
+ "ES fehlt": {
+  "en": "ES missing",
+  "fi": "ES puuttuu"
+ },
+ "Fehlt EN + FR": {
+  "en": "Missing EN + FR",
+  "fi": "Puuttuu EN + FR"
+ },
+ "FR fehlt": {
+  "en": "FR missing",
+  "fi": "FR puuttuu"
+ },
+ "Fehlt EN + PL": {
+  "en": "Missing EN + PL",
+  "fi": "Puuttuu EN + PL"
+ },
+ "PL fehlt": {
+  "en": "PL missing",
+  "fi": "PL puuttuu"
+ },
+ "Fehlt EN + PT": {
+  "en": "Missing EN + PT",
+  "fi": "Puuttuu EN + PT"
+ },
+ "PT fehlt": {
+  "en": "PT missing",
+  "fi": "PT puuttuu"
+ },
+ "Fehlt EN + ZH": {
+  "en": "Missing EN + ZH",
+  "fi": "Puuttuu EN + ZH"
+ },
+ "ZH fehlt": {
+  "en": "ZH missing",
+  "fi": "ZH puuttuu"
+ },
+ "Fehlt EN + JA": {
+  "en": "Missing EN + JA",
+  "fi": "Puuttuu EN + JA"
+ },
+ "JA fehlt": {
+  "en": "JA missing",
+  "fi": "JA puuttuu"
+ },
+ "Fehlt EN + KO": {
+  "en": "Missing EN + KO",
+  "fi": "Puuttuu EN + KO"
+ },
+ "KO fehlt": {
+  "en": "KO missing",
+  "fi": "KO puuttuu"
+ },
+ "{}: {} von {} Texten gleich wie Englisch ({} %), {} fehlen": {
+  "en": "{}: {} of {} texts identical to English ({} %), {} missing",
+  "fi": "{}: {} / {} tekstiä samoja kuin englanniksi ({} %), {} puuttuu"
+ },
+ "Im Skript verwendet, aber weder auf Englisch noch auf {} ein Text vorhanden.{}": {
+  "en": "Used in script, but there is no text in English or {}.{}",
+  "fi": "Käytetään skriptissä, mutta tekstiä ei ole englanniksi eikä kielellä {}.{}"
+ },
+ "Englischer Text vorhanden, auf {} fehlt er.": {
+  "en": "English text exists, {} is missing.",
+  "fi": "Englanninkielinen teksti on olemassa, {} puuttuu."
+ },
+ "Der Eintrag auf {} ist identisch mit dem englischen.": {
+  "en": "The {} entry is identical to the English one.",
+  "fi": "{}: merkintä on sama kuin englanninkielinen."
  }
 }

@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.16.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Lokalisierung: Neben Deutsch lassen sich jetzt alle Sprachen der Mod mit Englisch vergleichen. Die Auswahl kommt aus den Ordnern der Mod, angezeigt wird immer nur eine Sprache.",
+   "Neben der Auswahl steht, wie viele Texte noch gleich wie Englisch sind und wie viele fehlen."
+  ],
+  "en": [
+   "Localisation: besides German, all languages of the mod can now be compared with English. The list comes from the mod folders, and only one language is shown at a time.",
+   "Next to the selection you can see how many texts are still identical to English and how many are missing."
+  ],
+  "fi": [
+   "Lokalisointi: saksan lisäksi kaikkia modin kieliä voi nyt verrata englantiin. Luettelo tulee modin kansioista, ja kerrallaan näytetään vain yksi kieli.",
+   "Valinnan vieressä näkyy, kuinka moni teksti on vielä sama kuin englanniksi ja kuinka moni puuttuu."
+  ]
+ },
+ {
   "version": "1.15.0",
   "datum": "24.12.2026",
   "de": [
