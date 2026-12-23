@@ -133,10 +133,11 @@ class ReportPage:
 
         # --- Freitexte
         self.txt = {}
-        for key, label in (("problem", "Problem"), ("cause", "Mögliche Ursache"), ("fix", "Lösungsvorschlag")):
+        for key, label in (("summary", "Kurzfassung / Frage an die Entwickler (steht immer ganz oben im Beitrag)"),
+                           ("problem", "Problem"), ("cause", "Mögliche Ursache"), ("fix", "Lösungsvorschlag")):
             ttk.Label(left, text=label, style="Head.TLabel").pack(anchor="w", pady=(6, 0))
-            t = app._textbox(left, height=4, mono=(key == "fix"))
-            t.master.pack(fill="both", expand=True)
+            t = app._textbox(left, height=2 if key == "summary" else 3, mono=(key == "fix"))
+            t.master.pack(fill="both", expand=key != "summary")
             t.bind("<KeyRelease>", lambda e: self.preview())
             self.txt[key] = t
         self.var_tested = tk.BooleanVar(value=False)
@@ -196,6 +197,7 @@ class ReportPage:
         self._wait = 0                                  # Sekunden bis zum Ende der Forumssperre
         self._hotkey: winhelp.Hotkey | None = None
         self._bubble: tk.Toplevel | None = None
+        self._note = ""                                 # Hinweis im kleinen Fenster statt als Dialog hinter Discord
         self.var_hotkey = tk.BooleanVar(value=False)
         self.hotkey_name = str(app.cfg.get("discord_hotkey", "F8"))
         ttk.Checkbutton(st, text=f"⌨ Mit Taste {self.hotkey_name}", variable=self.var_hotkey,
@@ -483,9 +485,9 @@ class ReportPage:
     def translate(self):
         app = self.app
         self._before_tr = {k: self.vars[k].get() for k in ("title", "what_where", "recent_action", "map")}
-        self._before_tr.update({k: self.txt[k].get("1.0", "end").strip() for k in ("problem", "cause", "fix")})
+        self._before_tr.update({k: self.txt[k].get("1.0", "end").strip() for k in ("summary", "problem", "cause", "fix")})
         raw = {k: self.vars[k].get() for k in ("title", "what_where", "recent_action", "map")}
-        raw.update({k: self.txt[k].get("1.0", "end").strip() for k in ("problem", "cause", "fix")})
+        raw.update({k: self.txt[k].get("1.0", "end").strip() for k in ("summary", "problem", "cause", "fix")})
         self._tr_store: list[str] = []
         self._tr_tokens: dict[str, list[str]] = {}
         fields = {}
@@ -546,7 +548,7 @@ class ReportPage:
         self.btn_undo_tr.configure(state="normal")
         self.app.jlog("Bugreport übersetzt", meta={"nicht übersetzt": ", ".join(skipped)},
                       files={"uebersetzung_antwort.json": json.dumps(out, ensure_ascii=False, indent=1)})
-        names = dict(self.FIELDS) | {"problem": "Problem", "cause": "Ursache", "fix": "Lösung"}
+        names = dict(self.FIELDS) | {"summary": "Kurzfassung", "problem": "Problem", "cause": "Ursache", "fix": "Lösung"}
         self.app.var_info.set("Bugreport übersetzt – Code und Spieltexte in „…“ unverändert. Bitte gegenlesen."
                               + (f" Nicht übersetzt (bitte von Hand): {', '.join(names.get(k, k) for k in skipped)}"
                                  if skipped else ""))
@@ -560,7 +562,8 @@ class ReportPage:
         log = self._log_path()
         ex = self._game_log_excerpt()
         excerpts = {"game_log_excerpt.txt": ex} if ex else {}
-        return rp.Report(**v, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(), problem=self.txt["problem"].get("1.0", "end"),
+        return rp.Report(**v, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
+                         summary=self.txt["summary"].get("1.0", "end"), problem=self.txt["problem"].get("1.0", "end"),
                          cause=self.txt["cause"].get("1.0", "end"), fix=self.txt["fix"].get("1.0", "end"),
                          fix_tested=self.var_tested.get(), saves=list(self.saves), screenshots=list(self.shots),
                          logs=[log] if log else [], files=list(self.files))
@@ -595,7 +598,8 @@ class ReportPage:
             self._part_buttons.append(b)
         self.lbl_parts.configure(text=f"{len(self._parts)} Nachrichten, Grenze {rp.DISCORD_LIMIT} Zeichen je Nachricht"
                                  if len(self._parts) > 1 else
-                                 f"gekürzt – voller Bericht als {rp.DETAILS} im Anhang" if r.is_short() else "")
+                                 f"gekürzt – voller Bericht als {rp.DETAILS} im Anhang" if r.is_short() and r.summary.strip() else
+                                 "gekürzt – bitte das Feld „Kurzfassung“ ausfüllen" if r.is_short() else "")
         self._flow_parts()
         self._update_step_label()
 
@@ -650,8 +654,10 @@ class ReportPage:
             self.reset_steps()
             return
         label, what = steps[self._step]
+        self._note = ""
         if callable(what):
             if not what():
+                self._show_bubble("", label)
                 return
         else:
             self.app.copy_str(what)
@@ -694,6 +700,14 @@ class ReportPage:
             self._bubble.destroy()
         self._bubble = None
 
+    def _tell(self, title: str, text: str):
+        """Hinweis für den Tester. Mit aktiver Taste kein Dialog: Er läge hinter Discord und würde die Taste blockieren."""
+        if self.var_hotkey.get():
+            self._note = text
+            self.app.var_info.set(text.split("\n")[0])
+        else:
+            messagebox.showinfo(title, text)
+
     def _show_bubble(self, done: str, nxt: str):
         """Kleiner Hinweis über allen Fenstern: was gerade kopiert ist. Nimmt Discord nicht den Fokus."""
         if not self.var_hotkey.get():
@@ -704,11 +718,12 @@ class ReportPage:
             b.overrideredirect(True)
             b.attributes("-topmost", True)
             b.configure(bg=p["accent"])
-            b.lbl = tk.Label(b, justify="left", padx=14, pady=8, bg=p["field"], fg=p["fg"])
+            b.lbl = tk.Label(b, justify="left", padx=14, pady=8, wraplength=int(420 * self.app.scale), bg=p["field"], fg=p["fg"])
             b.lbl.pack(padx=2, pady=2)
         then = (f"⏳ {self._wait} s warten" if self._wait else f"{self.hotkey_name}: " + tr(nxt)) if nxt else \
             tr("Letzter Schritt – danach Tags „Open“ + Bereich setzen") + f"  ({self.hotkey_name}: " + tr("schließen") + ")"
-        self._bubble.lbl.configure(text=f"📋 {tr(done)}  →  {tr('Strg + V')}\n{tr(then)}")
+        lines = ([f"📋 {tr(done)}  →  {tr('Strg + V')}"] if done else []) + ([f"⚠ {tr(self._note)}"] if self._note else [])
+        self._bubble.lbl.configure(text="\n".join(lines + [tr(then)]))
         self._bubble.update_idletasks()
         self._bubble.geometry(f"+{self._bubble.winfo_screenwidth() - self._bubble.winfo_reqwidth() - 24}+24")
 
@@ -747,7 +762,7 @@ class ReportPage:
         self.app.var_info.set(f"{min(len(files), rp.MAX_FILES)} Anhänge kopiert – jetzt in Discord einfügen (Strg + V).")
         if big or len(files) > rp.MAX_FILES:
             self._open(folder)
-            messagebox.showinfo("Anhänge", "\n\n".join(
+            self._tell("Anhänge", "\n\n".join(
                 ([f"Discord nimmt {rp.MAX_FILES} Dateien je Nachricht. Die übrigen {len(files) - rp.MAX_FILES} bitte aus "
                   "dem Ordner nachreichen."] if len(files) > rp.MAX_FILES else []) + ([self._big_note(big)] if big else [])))
         return True
@@ -766,7 +781,7 @@ class ReportPage:
         """(Ordner, Bericht, zu große Dateien) – None, wenn der Titel fehlt."""
         r = self.build()
         if not r.title.strip():
-            messagebox.showinfo("Bugreport", "Bitte zuerst einen Titel eingeben.")
+            self._tell("Bugreport", "Bitte zuerst einen Titel eingeben.")
             return None
         self.app.save_cfg()
         self.app.save_case()

@@ -2558,5 +2558,17 @@
  "aufklappen: wer fragt es ab?": {
   "en": "expand: checked where?",
   "fi": "avaa: missä tarkistetaan?"
+ },
+ "Kurzfassung / Frage an die Entwickler (steht immer ganz oben im Beitrag)": {
+  "en": "Summary / question to the devs (always at the top of the post)",
+  "fi": "Tiivistelmä / kysymys kehittäjille (aina viestin alussa)"
+ },
+ "Kurzfassung": {
+  "en": "Summary",
+  "fi": "Tiivistelmä"
+ },
+ "gekürzt – bitte das Feld „Kurzfassung“ ausfüllen": {
+  "en": "shortened – please fill in the ‘Summary’ field",
+  "fi": "lyhennetty – täytä kenttä ”Tiivistelmä”"
  }
 }

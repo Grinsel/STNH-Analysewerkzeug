@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.9.0 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.10.0 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
 Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -131,6 +131,8 @@ wieder rückgängig machen und nicht als Lösung melden.
 
 1. **⇦ Aus Fehlersuche übernehmen** – Titel, Event, Problem (dein Text), mögliche Ursache (KI + gesicherte Befunde),
    Spielstand, Screenshot. **Ursache prüfen**: Ist die KI-Erklärung falsch, durch den belegten Text ersetzen.
+   **Kurzfassung / Frage an die Entwickler** selbst ausfüllen, ein bis drei Sätze: das Ergebnis und was du wissen willst.
+   Das Feld steht immer ungekürzt oben im Beitrag.
 2. **Kopffelder** auf Deutsch ausfüllen: Titel, Reich, Jahr, Karte (1400+ Map / 1400+ Map with borders / 3K Map),
    Was / Wo, Zuständig, Letzte Aktion, Letztes Event. „Spielstand begonnen mit“ = Mod-Version, mit der die
    Kampagne angefangen wurde (wird aus dem .git-Ordner der Beta gelesen, die letzten 6 Versionen).
@@ -150,12 +152,13 @@ wieder rückgängig machen und nicht als Lösung melden.
    Auch die Anhänge kommen mit Strg + V hinein, alle auf einmal (Discord nimmt 10 Dateien je Nachricht). Den
    Paket-Ordner legt der Schritt selbst an. Der Knopf wartet die 5-s-Sperre des Forums ab.
 2. **⌨ Mit Taste F8**: Haken setzen, dann in Discord bleiben: **F8** → Strg + V → **F8** → Strg + V … Ein kleines
-   Fenster oben rechts zeigt, was gerade kopiert ist. Nach dem letzten Schritt gibt F8 die Taste wieder frei.
+   Fenster oben rechts zeigt, was gerade kopiert ist, und auch Hinweise, z. B. bei mehr als 10 Dateien. Nach dem letzten Schritt gibt F8 die Taste wieder frei.
    Solange der Haken gesetzt ist, reagiert F8 in keinem anderen Programm, auch nicht in Stellaris. Andere Taste:
    `einstellungen.json`, `discord_hotkey`, z. B. `Strg+Alt+N`.
    **Langer Bericht: kurzer Beitrag, Rest als Datei**: Passt der Bericht nicht in eine Nachricht, kommt eine gekürzte
-   Fassung in den Beitrag und der volle Text als `report_details.md` in den Anhang. Ohne Haken wird wie früher in
-   mehrere Nachrichten geteilt.
+   Fassung in den Beitrag und der volle Text als `report_details.md` in den Anhang. Die Kurzfassung bleibt immer ganz,
+   gekürzt werden nur Problem und Ursache. Eine lange Lösung steht im Anhang, der Beitrag verweist darauf. Ohne Haken
+   wird wie früher in mehrere Nachrichten geteilt.
 3. Tags „Open“ + Bereich setzen.
 4. Verwandte Fälle mit derselben Ursache (z. B. gleiches Muster in anderen Events) als **Antwort** im
    bestehenden Beitrag melden, nicht als neuen Bericht.
