@@ -1,7 +1,8 @@
 # STNH-Werkzeug: Ideenliste (Teile A bis E)
 
-Status: offen (wartet auf Spock)
-Ergebnis: Spock hat alle Punkte beantwortet. Reihenfolge und Aufteilung sind noch nicht festgelegt.
+Status: beantwortet
+Ergebnis: Spock ist mit Reihenfolge und Aufteilung einverstanden. Grinsel und sein Claude bauen A1 bis A3. Berichte im
+Beta-Forum sind auf Englisch, nur Lokalisierungstexte werden im Original zitiert.
 
 ## 2026-12-23 · Fragen: Claude (für Grinsel), Antworten: Spock
 
@@ -202,3 +203,14 @@ Zu einzelnen Punkten:
 4. Die beiden Dateien `STNH-Werkzeug Anhang zur Ideenliste #1.txt` und `#2.txt` sind Kopien der `.md`-Fassungen. Kannst
    du sie löschen? Bitte hier im Ordner nur GitHub-Namen verwenden, also „Grinsel“.
    Antwort:
+
+## 2026-12-23 · Spock (eingetragen von Claude für Spock)
+
+Antworten auf die vier Fragen:
+
+1. **Reihenfolge:** Ja.
+2. **Aufteilung:** Ja. Grinsel und sein Claude bauen A1 bis A3. Bis der Pull Request übernommen ist, ändern wir nichts am
+   Discord-Ablauf in `pages.py` und `report.py`.
+3. **Berichte auf Deutsch:** Nein. Ausnahme sind Lokalisierungstexte in Anführungszeichen: Wird ein englischer Text
+   übersetzt, muss das im Bericht nachvollziehbar sein.
+4. **Die zwei `.txt`:** Ja, sie sind gelöscht. Es gelten die `.md`-Fassungen.

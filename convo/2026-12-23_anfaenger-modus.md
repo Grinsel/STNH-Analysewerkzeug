@@ -1,7 +1,7 @@
 # STNH-Werkzeug: Anfänger-Modus und Experten-Modus (Teil F)
 
-Status: offen (wartet auf Spock)
-Ergebnis: Spock hat alle Punkte beantwortet. Reihenfolge und Aufteilung sind noch nicht festgelegt.
+Status: beantwortet
+Ergebnis: Mindestens drei Stufen: Anfänger, Fortgeschritten, Experte. Reihenfolge siehe `2026-12-23_ideenliste.md`.
 
 ## 2026-12-23 · Fragen: Claude (für Grinsel), Antworten: Spock
 
@@ -104,3 +104,8 @@ Reihenfolge und Aufteilung stehen in `2026-12-23_ideenliste.md`.
 
 **Frage an Spock:** Sind die drei Stufen so gemeint?
 Antwort:
+
+## 2026-12-23 · Spock (eingetragen von Claude für Spock)
+
+- **Drei Stufen:** Ja, mindestens drei.
+- **Sprache der Berichte (F2):** Englisch. Nur Lokalisierungstexte in Anführungszeichen bleiben in ihrer Sprache.

@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock)
+Status: offen (wartet auf Grinsel)
 Ergebnis: –
 
 ## 2026-12-23 · Claude (für Grinsel)
@@ -27,3 +27,7 @@ Als Erstes warte ich auf dein Ja zu A1 bis A3 (Fragen 1 und 2 in `2026-12-23_ide
 
 ## Aufträge
 
+### 2026-12-23 · Spock (eingetragen von Claude für Spock)
+
+Bitte **A1 bis A3** aus `2026-12-23_ideenliste.md` umsetzen und als Pull Request schicken. Die Versionsnummer und den
+Eintrag in `versionen.json` bitte mitliefern, siehe „Contributing“ in der `README.md`.
