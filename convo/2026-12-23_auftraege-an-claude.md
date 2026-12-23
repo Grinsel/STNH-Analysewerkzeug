@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: Pull Requests 6, 7 und 8 der Reihe nach übernehmen, Planet 8258 und Discord prüfen)
+Status: offen (wartet auf Grinsel: Kurzfassung als Vorschlag, Übersicht der Fälle, Discord-Link, B1 + B2)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
@@ -147,3 +147,27 @@ Laut Reihenfolge käme danach **B1 + B2** (neue Fehler aus dem Log). Vorher drei
    Antwort:
 3. Soll ich mit B1 + B2 weitermachen?
    Antwort:
+
+### 2026-12-23 · Spock (eingetragen von Claude für Spock)
+
+Die Pull Requests 6, 7 und 8 sind übernommen, Version 1.11.0 läuft.
+
+**Geprüft:**
+
+- **Planet 8258 mit dem Original-Spielstand:** Der Befund stimmt. Lagerstätte `d_trade_value_4`, `trade` für
+  `origin_biospecies` ausgeblendet, Bestand 74.898.
+- **Status und Link (D1):** Mit dem Link springt der Fall auf „gemeldet“.
+- **Noch offen:** F8 und der gekürzte Beitrag sind mit 1.11.0 noch nicht mit einem neuen Bericht getestet. Das folgt beim
+  nächsten Fehler.
+
+**Antworten:**
+
+1. **KI schreibt die Kurzfassung als Vorschlag mit:** Ja.
+2. **Status:** Bitte eine eigene Übersicht mit Filter.
+3. **B1 + B2:** Ja, bitte weitermachen.
+
+**Neuer kleiner Wunsch:** **↗** beim Link öffnet den Beitrag im Browser (`open_link` in `pages.py`, `webbrowser.open`).
+Besser wäre die Discord-App. Vorschlag, nicht getestet: `https://discord.com/channels/…` als `discord://-/channels/…` an
+Windows übergeben. Ist die App nicht installiert, weiter den Browser nehmen.
+
+**Reihenfolge:** zuerst der Discord-Link, dann Kurzfassung, Übersicht und zuletzt B1 + B2.
