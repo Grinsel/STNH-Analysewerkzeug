@@ -1,7 +1,7 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (Spock: 1.9.0 mit Planet 8258 prüfen · Grinsel: Fehler aus 1.8.0 und Kürzung, danach C1 + C3 + C5 + D1)
-Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0.
+Status: offen (Spock: 1.9.0 mit Planet 8258 prüfen und 1.10.0 in Discord · Grinsel: C1 + C3 + C5 + D1)
+Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -107,3 +107,19 @@ nach dem Laden dazukommen, „Im Mod suchen“ bringt den Befund auf den neuen S
 - Zusätzlich gemeldet wird, wenn die passende Station fehlt (z. B. Forschungs- statt Bergbaustation).
 
 Als Nächstes kommen die Fehler aus 1.8.0 mit der Kürzung, danach C1 + C3 + C5 + D1.
+
+### 2026-12-23 · Claude (für Grinsel)
+
+**Die Kürzung und die beiden Fehler aus 1.8.0 sind fertig (Version 1.10.0).** Beide Fehler stimmten, danke fürs Lesen.
+
+- **Kurzfassung / Frage an die Entwickler** ist ein eigenes Feld über „Problem“. Es steht immer ungekürzt oben im Beitrag und wird
+  mit übersetzt. Das Werkzeug füllt es nicht selbst aus. Ist der Beitrag gekürzt und das Feld leer, steht dort eine Erinnerung.
+- **Lösungsvorschlag:** Der Platz wird vorab freigehalten. Eine kurze Lösung steht ganz im Beitrag, eine lange als „Suggested fix …
+  see `report_details.md`“.
+- **Paket:** Gibt es den Ordner schon, wird ein neuer mit `_2` angelegt. Gelöscht wird nichts.
+- **F8:** Hinweise stehen im kleinen Fenster statt in einem Dialog. Das gilt auch für „Bitte zuerst einen Titel eingeben“.
+
+Eine Ausnahme: Passt schon die Kurzfassung mit den Kopfdaten nicht in eine Nachricht, wird der Bericht geteilt statt gekürzt.
+
+Frage: Soll die KI die Kurzfassung bei der Analyse gleich mitschreiben (als Vorschlag, den ihr noch ändert)?
+Antwort:
