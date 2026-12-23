@@ -100,8 +100,8 @@ Reihenfolge der Reiter = Ablauf: Fehlersuche/Lokalisierung → Testmod → Bugre
   Option gewählt wurde. Das ganze game.log (oft > 20 MB) wird nicht angehängt.
 - **Versionen**: Mod-Version und Savegame-Start-Version kommen aus dem .git-Ordner der Beta (die letzten 6).
   Fork muss dafür nicht offen sein; ein installiertes Git ist nicht nötig.
-- **▶ Schritt-Knopf**: kopiert der Reihe nach Suchwörter → Titel → Nachricht 1 → öffnet den Paket-Ordner
-  (Anhänge hineinziehen) → weitere Nachrichten. Vor jeder weiteren Nachricht wartet er die Sperre des Forums ab.
+- **▶ Schritt-Knopf**: kopiert der Reihe nach Suchwörter → Titel → Nachricht 1 → alle Anhänge (Strg + V in Discord)
+  → weitere Nachrichten. Mit **⌨ Mit Taste F8** geht das, ohne Discord zu verlassen. Vor jeder weiteren Nachricht wartet er die Sperre des Forums ab.
 - **Felder ins Englische**: Code-Blöcke, `Schlüssel` und Spieltexte in „…“ bleiben unverändert
   (deutsche Textkorrekturen bleiben also deutsch). Verändert das Modell diese Teile, bleibt das Feld
   deutsch und der Verlauf nennt es.
@@ -115,7 +115,7 @@ Reihenfolge der Reiter = Ablauf: Fehlersuche/Lokalisierung → Testmod → Bugre
 3. Rechts: Forum-Titel `[Hash] - Titel` (max. 100 Zeichen), Suchwörter für die Duplikat-Suche, Beitrag.
    Über 1900 Zeichen wird automatisch in mehrere Nachrichten geteilt (je ein 📋-Knopf).
 4. **📦 Paket-Ordner**: `bugreports\<Datum>_<Titel>\` mit bugreport.txt, Spielständen, Screenshots, error.log.
-   Den Inhalt ins Discord-Fenster ziehen. Kein Bot, kein fremder Dienst.
+   Den Inhalt mit dem Schritt-Knopf einfügen oder ins Discord-Fenster ziehen. Kein Bot, kein fremder Dienst.
 
 ## Reiter „🧪 Testmod“ – Korrekturen ausprobieren, ohne Fork zu stören
 - **Vorschläge der KI-Analyse**: Die Analyse schreibt Textänderungen in einem festen Format

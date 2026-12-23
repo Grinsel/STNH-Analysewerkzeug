@@ -42,7 +42,7 @@ import textpage
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.7.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.8.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -60,6 +60,7 @@ DEFAULTS = {
     "review_engine": "lokal",    # "lokal" oder "Claude"
     "review_rounds": 2,          # höchstens so viele Runden Prüfen/Überarbeiten
     "discord_slowmode_s": 6,     # Spamsperre im Beta-Forum (5 s) + Reserve
+    "discord_hotkey": "F8",      # nächster Schritt, auch wenn Discord vorne ist; z. B. "Strg+Alt+N"
     "discord_upload_mb": 50,     # Upload-Grenze des Servers (durch Server-Boost höher als 10 MB)
     "review_rounds_claude": 1,   # Claude als Prüfer: eine Runde reicht meist und spart Token
     "zustaendig": {              # laut Grinsel
@@ -2281,6 +2282,7 @@ class App(tk.Tk):
                 self.save_case()
             save_config(self.cfg)
         finally:
+            self.report_page.hotkey_off()
             self.destroy()
 
     def save_cfg(self):

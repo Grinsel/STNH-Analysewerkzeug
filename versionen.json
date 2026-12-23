@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.8.0",
+  "datum": "23.12.2026",
+  "de": [
+   "Anhänge in Discord mit Strg + V einfügen: Der Schritt „Anhänge“ legt alle Dateien des Pakets auf einmal in die Zwischenablage.",
+   "Mit Taste F8 zum nächsten Schritt, ohne Discord zu verlassen. Ein kleines Fenster zeigt, was gerade kopiert ist.",
+   "Lange Berichte werden zu einem kurzen Beitrag, der volle Text hängt als report_details.md an (abschaltbar).",
+   "Behoben: Die Forumssperre am Schritt-Knopf ging verloren, wenn man während der Wartezeit ein Feld änderte."
+  ],
+  "en": [
+   "Paste attachments into Discord with Ctrl + V: the ‘Attachments’ step copies all files of the package to the clipboard at once.",
+   "Press F8 for the next step without leaving Discord. A small window shows what has just been copied.",
+   "Long reports become one short post, with the full text attached as report_details.md (can be switched off).",
+   "Fixed: the forum slow mode on the step button was lost when a field was changed during the wait."
+  ],
+  "fi": [
+   "Liitteet Discordiin näppäimillä Ctrl + V: vaihe ”Liitteet” kopioi kaikki paketin tiedostot kerralla leikepöydälle.",
+   "F8 siirtyy seuraavaan vaiheeseen poistumatta Discordista. Pieni ikkuna näyttää, mitä juuri kopioitiin.",
+   "Pitkästä raportista tulee yksi lyhyt viesti, ja koko teksti on liitteenä report_details.md (voi poistaa käytöstä).",
+   "Korjattu: foorumin hidastus katosi vaihepainikkeesta, jos kenttää muutettiin odotuksen aikana."
+  ]
+ },
+ {
   "version": "1.7.0",
   "datum": "23.12.2026",
   "de": [

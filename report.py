@@ -20,6 +20,8 @@ from pathlib import Path
 DISCORD_LIMIT = 2000      # je Nachricht, Leerzeichen und Zeilenumbrüche zählen mit
 MSG_LIMIT = 1985          # etwas Luft unter 2000
 TITLE_LIMIT = 100
+MAX_FILES = 10            # Anhänge je Nachricht
+DETAILS = "report_details.md"   # voller Bericht als Anhang, wenn der Beitrag gekürzt ist
 
 
 # --------------------------------------------------------------------------
@@ -119,12 +121,13 @@ class Report:
     logs: list[Path] = field(default_factory=list)
     excerpts: dict[str, str] = field(default_factory=dict)  # Textanhänge, z. B. game.log-Auszug
     boxed: bool = True                                      # Problem und Ursache als Kasten (Codeblock)
+    short: bool = False                                     # langer Bericht: eine Nachricht, der Rest als Datei
 
     def full_title(self) -> str:
         t = f"[{self.mod_version}] - {self.title.strip()}" if self.mod_version else self.title.strip()
         return t[:TITLE_LIMIT]
 
-    def body(self) -> str:
+    def _head(self) -> list[str]:
         def line(label, value):
             return f"**{label}:** {value}" if value and value.strip() else None
 
@@ -139,24 +142,25 @@ class Report:
             line("Recent event", f"`{self.recent_event}`" if self.recent_event and " " not in self.recent_event
                  else self.recent_event),
         ]
-        out = [h for h in head if h]
+        return [h for h in head if h]
 
-        def box(text: str) -> str:
-            text = text.strip()
-            if not self.boxed or "```" in text or "**" in text:      # Markdown (Listen, fett) nicht einsperren
-                return text
-            return "```\n" + re.sub(r"`([^`\n]+)`", r"\1", text) + "\n```"   # `x` wäre im Kasten sichtbar
-        if self.problem.strip():
-            out += ["", "**Problem**", box(self.problem)]
-        if self.cause.strip():
-            out += ["", "**Possible cause**", box(self.cause)]
-        if self.fix.strip():
-            tag = "tested in a local patch mod" if self.fix_tested else "untested"
-            fix = self.fix.strip()
-            if "```" not in fix:
-                fix = f"```txt\n{fix}\n```"
-            out += ["", f"**Suggested fix** ({tag})", fix]
-        att = []
+    def _box(self, text: str) -> str:
+        text = text.strip()
+        if not self.boxed or "```" in text or "**" in text:      # Markdown (Listen, fett) nicht einsperren
+            return text
+        return "```\n" + re.sub(r"`([^`\n]+)`", r"\1", text) + "\n```"   # `x` wäre im Kasten sichtbar
+
+    def _fix(self) -> list[str]:
+        if not self.fix.strip():
+            return []
+        tag = "tested in a local patch mod" if self.fix_tested else "untested"
+        fix = self.fix.strip()
+        if "```" not in fix:
+            fix = f"```txt\n{fix}\n```"
+        return ["", f"**Suggested fix** ({tag})", fix]
+
+    def _attachments(self, *extra: str) -> list[str]:
+        att = [f"`{n}`" for n in extra]
         if self.saves:
             att.append("save " + ", ".join(f"`{p.name}`" for p in self.saves))
         if self.logs:
@@ -167,18 +171,72 @@ class Report:
             att.append(", ".join(f"`{n}`" for n in self.excerpts))
         if self.screenshots:
             att.append(f"{len(self.screenshots)} screenshot(s)")
-        if att:
-            out += ["", "**Attachments:** " + "; ".join(att)]
-        text = "\n".join(out).strip()
-        return "".join(ch for ch in text if ch >= " " or ch in "\n\t")   # keine Steuerzeichen nach Discord
+        return ["", "**Attachments:** " + "; ".join(att)] if att else []
+
+    def body(self) -> str:
+        """Vollständiger Bericht."""
+        out = self._head()
+        if self.problem.strip():
+            out += ["", "**Problem**", self._box(self.problem)]
+        if self.cause.strip():
+            out += ["", "**Possible cause**", self._box(self.cause)]
+        return _clean("\n".join(out + self._fix() + self._attachments()))
+
+    def is_short(self) -> bool:
+        """Gekürzt wird nur, wenn der volle Bericht nicht in eine Nachricht passt."""
+        return self.short and len(split_message(self.body())) > 1
+
+    def short_body(self) -> str:
+        """Eine Nachricht: Kopf, Problem, Ursache und Lösung, soweit Platz ist. Alles Übrige steht in DETAILS."""
+        head, att = self._head(), self._attachments(DETAILS)
+        note = f"*Shortened – full report in `{DETAILS}`.*"
+        room = MSG_LIMIT - msg_len("\n".join(head + ["", note] + att)) - 10
+        # Problem zuerst; die Ursache bekommt mindestens ein Drittel, wenn beide zu lang sind
+        cause_len = msg_len(self._box(self.cause)) + 25 if self.cause.strip() else 0
+        out: list[str] = []
+        for label, text, keep in (("Problem", self.problem, min(cause_len, room // 3)), ("Possible cause", self.cause, 0)):
+            if text.strip():
+                block = _shorten(text, room - keep - len(label) - 8, self._box)
+                if block:
+                    out += ["", f"**{label}**", block]
+                    room -= msg_len(block) + len(label) + 8
+        fix = self._fix()
+        if fix and msg_len("\n".join(fix)) + 1 <= room:
+            out += fix                                       # halber Code hilft niemandem: ganz oder gar nicht
+        elif fix:
+            hint = f"{fix[1]}: see `{DETAILS}`"
+            if len(hint) + 2 <= room:
+                out += ["", hint]
+        return _clean("\n".join(head + out + ["", note] + att))
 
     def parts(self) -> list[str]:
-        return split_message(self.body())
+        return split_message(self.short_body() if self.is_short() else self.body())
 
     def search_words(self) -> str:
         """Stichworte für die Duplikat-Suche im Forum."""
         words = re.findall(r"[A-Za-z][\w\-]{3,}", self.title + " " + self.recent_event)
         return " ".join(dict.fromkeys(words))
+
+
+def _clean(text: str) -> str:
+    return "".join(ch for ch in text.strip() if ch >= " " or ch in "\n\t")   # keine Steuerzeichen nach Discord
+
+
+def _shorten(text: str, limit: int, wrap) -> str:
+    """Text so weit übernehmen, dass wrap(Text) höchstens limit lang ist – möglichst bis zu einem Satz- oder Zeilenende."""
+    text = text.strip()
+    if msg_len(wrap(text)) <= limit:
+        return wrap(text)
+    text = text.replace("```", "")                           # ein abgeschnittener Codeblock bliebe offen
+    room = limit - (msg_len(wrap("x")) - 1) - 2
+    if room < 40:
+        return ""
+    cut = text[:room]
+    while msg_len(cut) > room:                               # Emojis zählen doppelt
+        cut = cut[:-1]
+    ends = [m.end() for m in re.finditer(r"[.!?](?=\s)|\n", cut)]
+    stop = ends[-1] if ends and ends[-1] >= room // 2 else cut.rfind(" ")
+    return wrap((cut[:stop] if stop > 0 else cut).rstrip() + " …")
 
 
 def msg_len(text: str) -> int:
@@ -266,6 +324,8 @@ def make_package(report: Report, base: Path) -> Path:
     for src in report.saves + report.screenshots + report.files:
         if src.is_file():
             shutil.copy2(src, folder / src.name)
+    if report.is_short():
+        (folder / DETAILS).write_text(f"# {report.full_title()}\n\n{report.body()}\n", encoding="utf-8")
     for name, text in report.excerpts.items():
         (folder / name).write_text(text, encoding="utf-8")
     for src in report.logs:
@@ -273,6 +333,14 @@ def make_package(report: Report, base: Path) -> Path:
             name = src.name if src.name != "error.log" else f"error_{time.strftime('%Y-%m-%d_%H%M')}.log"
             shutil.copy2(src, folder / name)
     return folder
+
+
+def attachments(folder: Path) -> list[Path]:
+    """Was in Discord angehängt wird: alles im Paket außer bugreport.txt (der Text steht ja im Beitrag).
+    Bilder und Bericht zuerst, damit sie bei mehr als MAX_FILES Dateien auf jeden Fall dabei sind."""
+    first = {".md": 0, ".png": 1, ".jpg": 1, ".jpeg": 1, ".webp": 1, ".sav": 2}
+    files = [p for p in folder.iterdir() if p.is_file() and p.name != "bugreport.txt"]
+    return sorted(files, key=lambda p: (first.get(p.suffix.lower(), 3), p.name.lower()))
 
 
 GERMAN_HINTS = re.compile(r"[äöüß]|\b(der|die|das|des|dem|den|und|nicht|ist|wird|wurde|eine?n?|mit|auf|für|bei|von|im|zu|fehlt|zerstört|ende)\b", re.I)

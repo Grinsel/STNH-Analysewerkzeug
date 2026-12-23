@@ -1091,9 +1091,69 @@
   "en": "Message {} (as a reply)",
   "fi": "Viesti {} (vastauksena)"
  },
- "Anhänge: Paket-Ordner öffnen, Dateien hineinziehen": {
-  "en": "Attachments: open the package folder, drag the files in",
-  "fi": "Liitteet: avaa pakettikansio ja vedä tiedostot"
+ "Langer Bericht: kurzer Beitrag, Rest als Datei": {
+  "en": "Long report: short post, rest as a file",
+  "fi": "Pitkä raportti: lyhyt viesti, loput tiedostona"
+ },
+ "gekürzt – voller Bericht als {} im Anhang": {
+  "en": "shortened – full report attached as {}",
+  "fi": "lyhennetty – koko raportti liitteenä {}"
+ },
+ "Anhänge in die Zwischenablage legen": {
+  "en": "copy the attachments to the clipboard",
+  "fi": "kopioi liitteet leikepöydälle"
+ },
+ "⌨ Mit Taste {}": {
+  "en": "⌨ With key {}",
+  "fi": "⌨ Näppäimellä {}"
+ },
+ "Tastenkürzel": {
+  "en": "Keyboard shortcut",
+  "fi": "Pikanäppäin"
+ },
+ "Die Taste {} ist belegt oder ungültig. Eine andere in einstellungen.json eintragen (discord_hotkey), z. B. Strg+Alt+N.": {
+  "en": "The key {} is taken or invalid. Enter a different one in einstellungen.json (discord_hotkey), e.g. Ctrl+Alt+N.",
+  "fi": "Näppäin {} on varattu tai virheellinen. Aseta toinen tiedostoon einstellungen.json (discord_hotkey), esim. Ctrl+Alt+N."
+ },
+ "Taste {} ist aktiv: drücken, in Discord Strg + V, wieder drücken …": {
+  "en": "Key {} is active: press it, Ctrl + V in Discord, press it again …",
+  "fi": "Näppäin {} on käytössä: paina, Ctrl + V Discordissa, paina uudelleen …"
+ },
+ "⏳ {} s warten": {
+  "en": "⏳ wait {} s",
+  "fi": "⏳ odota {} s"
+ },
+ "Letzter Schritt – danach Tags „Open“ + Bereich setzen": {
+  "en": "Last step – then set the tags ‘Open’ + area",
+  "fi": "Viimeinen vaihe – aseta sitten tunnisteet ”Open” + alue"
+ },
+ "schließen": {
+  "en": "close",
+  "fi": "sulje"
+ },
+ "Strg + V": {
+  "en": "Ctrl + V",
+  "fi": "Ctrl + V"
+ },
+ "Keine Anhänge in diesem Bericht – weiter mit dem nächsten Schritt.": {
+  "en": "No attachments in this report – go on with the next step.",
+  "fi": "Tässä raportissa ei ole liitteitä – jatka seuraavaan vaiheeseen."
+ },
+ "Zwischenablage nicht verfügbar – Dateien bitte aus dem Ordner ziehen.": {
+  "en": "Clipboard not available – please drag the files from the folder.",
+  "fi": "Leikepöytä ei ole käytettävissä – vedä tiedostot kansiosta."
+ },
+ "{} Anhänge kopiert – jetzt in Discord einfügen (Strg + V).": {
+  "en": "{} attachments copied – now paste them into Discord (Ctrl + V).",
+  "fi": "{} liitettä kopioitu – liitä ne nyt Discordiin (Ctrl + V)."
+ },
+ "Anhänge": {
+  "en": "Attachments",
+  "fi": "Liitteet"
+ },
+ "Discord nimmt {} Dateien je Nachricht. Die übrigen {} bitte aus dem Ordner nachreichen.": {
+  "en": "Discord accepts {} files per message. Please add the remaining {} from the folder.",
+  "fi": "Discord hyväksyy {} tiedostoa viestiä kohden. Lisää loput {} kansiosta."
  },
  "Kopiert: {} – jetzt in Discord einfügen (Strg + V).": {
   "en": "Copied: {} – now paste it into Discord (Ctrl + V).",
@@ -1219,9 +1279,9 @@
   "en": "📦  Create package folder (text + all attachments) and open it",
   "fi": "📦  Luo pakettikansio (teksti + kaikki liitteet) ja avaa se"
  },
- "Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → Titel einfügen → Nachricht 1 einfügen → Anhänge aus dem Paket-Ordner hineinziehen → Tags „Open“ + passender Tag → weitere Nachrichten als Antwort.": {
-  "en": "In the forum: paste the search words into ‘Search and Create Post’ (check for duplicates) → paste the title → paste message 1 → drag in the attachments from the package folder → tags ‘Open’ + matching tag → further messages as replies.",
-  "fi": "Foorumilla: liitä hakusanat kenttään ”Search and Create Post” (tarkista kaksoiskappaleet) → liitä otsikko → liitä viesti 1 → vedä liitteet pakettikansiosta → tunnisteet ”Open” + sopiva tunniste → muut viestit vastauksina."
+ "Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → Tags „Open“ + passender Tag → weitere Nachrichten als Antwort.": {
+  "en": "In the forum: paste the search words into ‘Search and Create Post’ (check for duplicates) → paste the title → paste message 1 → paste the attachments (Ctrl + V) → tags ‘Open’ + matching tag → further messages as replies.",
+  "fi": "Foorumilla: liitä hakusanat kenttään ”Search and Create Post” (tarkista kaksoiskappaleet) → liitä otsikko → liitä viesti 1 → liitä liitteet (Ctrl + V) → tunnisteet ”Open” + sopiva tunniste → muut viestit vastauksina."
  },
  "Savegame-Start-Version {} (Kampagne begonnen um {}, laut Git-Verlauf)": {
   "en": "Save start version {} (campaign started around {}, according to the Git history)",

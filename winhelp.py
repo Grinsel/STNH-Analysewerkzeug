@@ -1,0 +1,136 @@
+"""
+Kleine Windows-Helfer für den Weg nach Discord (nur Standardbibliothek):
+
+  copy_files   Dateien in die Zwischenablage legen – Strg + V in Discord hängt sie an, wie Kopieren im Explorer
+  Hotkey       Tastenkürzel, das auch wirkt, wenn ein anderes Fenster vorne ist
+
+Es wird nichts an Discord geschickt und keine Taste gedrückt. Einfügen und Absenden macht immer der Mensch.
+Auf anderen Systemen geben beide einfach „geht nicht“ zurück.
+"""
+from __future__ import annotations
+
+import re
+import struct
+import sys
+import threading
+import time
+from pathlib import Path
+
+CF_HDROP = 15
+GMEM_MOVEABLE = 0x0002
+WM_HOTKEY, WM_QUIT = 0x0312, 0x0012
+MODS = {"alt": 1, "ctrl": 2, "strg": 2, "shift": 4, "umschalt": 4}
+MOD_NOREPEAT = 0x4000
+
+
+def dropfiles(paths: list[Path]) -> bytes:
+    """Aufbau, den Windows für kopierte Dateien erwartet (DROPFILES mit UTF-16-Pfaden)."""
+    names = "".join(f"{p}\0" for p in paths) + "\0"
+    return struct.pack("<IiiII", 20, 0, 0, 0, 1) + names.encode("utf-16-le")
+
+
+def copy_files(paths: list[Path], hwnd: int = 0) -> bool:
+    """True, wenn die Dateien in der Zwischenablage liegen."""
+    paths = [Path(p).resolve() for p in paths if Path(p).is_file()]
+    if sys.platform != "win32" or not paths:
+        return False
+    import ctypes
+    from ctypes import wintypes as w
+    u, k = ctypes.WinDLL("user32", use_last_error=True), ctypes.WinDLL("kernel32", use_last_error=True)
+    k.GlobalAlloc.argtypes, k.GlobalAlloc.restype = [w.UINT, ctypes.c_size_t], w.HGLOBAL
+    k.GlobalLock.argtypes, k.GlobalLock.restype = [w.HGLOBAL], w.LPVOID
+    k.GlobalUnlock.argtypes = k.GlobalFree.argtypes = [w.HGLOBAL]
+    k.GlobalFree.restype = w.HGLOBAL
+    u.OpenClipboard.argtypes = [w.HWND]
+    u.SetClipboardData.argtypes, u.SetClipboardData.restype = [w.UINT, w.HANDLE], w.HANDLE
+
+    data = dropfiles(paths)
+    for _ in range(10):                                    # ein anderes Programm kann sie kurz belegen
+        if u.OpenClipboard(hwnd or None):
+            break
+        time.sleep(0.03)
+    else:
+        return False
+    mem = None
+    try:
+        mem = k.GlobalAlloc(GMEM_MOVEABLE, len(data))
+        ptr = k.GlobalLock(mem) if mem else None
+        if not ptr:
+            return False
+        ctypes.memmove(ptr, data, len(data))
+        k.GlobalUnlock(mem)
+        u.EmptyClipboard()
+        if not u.SetClipboardData(CF_HDROP, mem):
+            return False
+        mem = None                                         # gehört jetzt Windows
+        return True
+    finally:
+        if mem:
+            k.GlobalFree(mem)
+        u.CloseClipboard()
+
+
+def parse_hotkey(text: str) -> tuple[int, int] | None:
+    """'F8' oder 'Strg+Alt+N' -> (Zusatztasten, Taste). Einzelne Buchstaben ohne Strg/Alt sind nicht erlaubt."""
+    *mods, key = [p.strip().lower() for p in text.split("+")]
+    if any(m not in MODS for m in mods):
+        return None
+    flags = 0
+    for m in mods:
+        flags |= MODS[m]
+    if (f := re.fullmatch(r"f(\d{1,2})", key)) and 1 <= int(f.group(1)) <= 11:     # F12 behält Windows für sich
+        return flags, 0x6F + int(f.group(1))
+    if re.fullmatch(r"[a-z0-9]", key) and flags & 3:
+        return flags, ord(key.upper())
+    return None
+
+
+class Hotkey:
+    """callback läuft in einem eigenen Thread – dort nur etwas in die Warteschlange legen, kein Tk anfassen."""
+
+    def __init__(self, text: str, callback):
+        self.keys, self.callback = parse_hotkey(text), callback
+        self._thread: threading.Thread | None = None
+        self._tid = 0
+
+    def start(self) -> bool:
+        """False, wenn die Taste ungültig oder schon von einem anderen Programm belegt ist."""
+        if sys.platform != "win32" or not self.keys:
+            return False
+        if self._thread:
+            return True
+        ready, ok = threading.Event(), []
+
+        def run():
+            import ctypes
+            from ctypes import wintypes as w
+            u, k = ctypes.WinDLL("user32"), ctypes.WinDLL("kernel32")
+            msg = w.MSG()
+            u.PeekMessageW(ctypes.byref(msg), None, 0, 0, 0)          # legt die Nachrichtenschlange an
+            self._tid = k.GetCurrentThreadId()
+            good = bool(u.RegisterHotKey(None, 1, self.keys[0] | MOD_NOREPEAT, self.keys[1]))
+            if good:
+                ok.append(True)
+            ready.set()
+            if not good:
+                return
+            try:
+                while u.GetMessageW(ctypes.byref(msg), None, 0, 0) > 0:
+                    if msg.message == WM_HOTKEY:
+                        self.callback()
+            finally:
+                u.UnregisterHotKey(None, 1)
+
+        self._thread = threading.Thread(target=run, daemon=True)
+        self._thread.start()
+        ready.wait(3)
+        if not ok:
+            self._thread = None
+        return bool(ok)
+
+    def stop(self) -> None:
+        t, self._thread = self._thread, None
+        if t:
+            import ctypes
+            ctypes.WinDLL("user32").PostThreadMessageW(self._tid, WM_QUIT, 0, 0)
+            t.join(2)
