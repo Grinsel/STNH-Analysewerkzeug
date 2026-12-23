@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -84,7 +85,17 @@ def case_names(d: dict) -> dict[str, str]:
     names += [h["key"] for h in d.get("hits", []) if h.get("art") == "Objekt"]
     if str(fields.get("what_where", "")).startswith("localisation/"):       # Textkorrekturen: „- `KEY` – …“
         names += re.findall(r"^- `([^`]+)`", texts.get("problem", ""), re.M)
-    return {n.lower(): n for n in names}
+    return {n.lower(): n for n in names} | d.get("log_ids", {})             # Fälle aus dem error.log: dieselbe Meldung
+
+
+def new_id(folder: Path) -> str:
+    """Zeitstempel als Kennung. Ist die Sekunde schon vergeben, die nächste freie, sonst überschriebe ein Fall den anderen."""
+    t = time.time()
+    while True:
+        cid = time.strftime("%Y-%m-%d_%H%M%S", time.localtime(t))
+        if not any((d / f"{cid}.json").exists() for d in (folder, folder / "_archiv")):
+            return cid
+        t += 1
 
 
 class CaseIndex:

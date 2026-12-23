@@ -1,5 +1,30 @@
 [
  {
+  "version": "1.12.0",
+  "datum": "23.12.2026",
+  "de": [
+   "Neuer Reiter „Log-Fehler“: fasst gleiche Meldungen im error.log zusammen, mit Anzahl, Datei und Zeile.",
+   "Zeigt auf Wunsch nur Fehler, die es mit der vorigen Mod-Version noch nicht gab.",
+   "„→ Fall anlegen“ macht aus einer Meldung einen Fall mit Codestelle und Log im Anhang. Von selbst entstehen keine Fälle.",
+   "Lokalisierung: Haken „Nur neue“ zeigt, was seit dem Scan der vorigen Mod-Version dazugekommen ist.",
+   "Behoben: Zwei in derselben Sekunde angelegte Fälle überschrieben sich."
+  ],
+  "en": [
+   "New ‘Log errors’ tab: groups identical messages in error.log with count, file and line.",
+   "On request shows only errors that did not exist in the previous mod version.",
+   "‘→ Create case’ turns a message into a case with the code location and the log attached. No cases are created automatically.",
+   "Localisation: the ‘New only’ box shows what has been added since the scan of the previous mod version.",
+   "Fixed: two cases created in the same second overwrote each other."
+  ],
+  "fi": [
+   "Uusi välilehti ”Lokivirheet”: ryhmittelee samat error.log-viestit ja näyttää määrän, tiedoston ja rivin.",
+   "Näyttää halutessa vain virheet, joita ei ollut modin edellisessä versiossa.",
+   "”→ Luo tapaus” tekee viestistä tapauksen, jossa on koodikohta ja loki liitteenä. Tapauksia ei luoda automaattisesti.",
+   "Lokalisointi: valinta ”Vain uudet” näyttää, mitä on tullut lisää modin edellisen version tarkistuksen jälkeen.",
+   "Korjattu: kaksi saman sekunnin aikana luotua tapausta korvasivat toisensa."
+  ]
+ },
+ {
   "version": "1.11.0",
   "datum": "23.12.2026",
   "de": [

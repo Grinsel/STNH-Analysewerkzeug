@@ -72,6 +72,13 @@ class Earlier(unittest.TestCase):
         text = cases.earlier_text(cases.earlier(cases.case_names({"desc": "STH_borg.1007"}), known, ""))
         self.assertEqual(text, "Schon gemeldet? STH_borg.1007: Fall vom 01.12.2026 – Borg (gemeldet)")
 
+    def test_two_cases_in_one_second(self):
+        ids = []
+        for i in range(4):
+            ids.append(cases.new_id(self.dir))
+            self.case(ids[-1], archive=i % 2 == 1)
+        self.assertEqual(len(set(ids)), 4)
+
     def test_changed_case_is_read_again(self):
         import os
         ix = cases.CaseIndex(self.dir)

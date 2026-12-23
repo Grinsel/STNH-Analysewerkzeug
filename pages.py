@@ -271,6 +271,13 @@ class ReportPage:
         if opts and not self.cmb_log.get():
             self.cmb_log.set(opts[0])
 
+    def use_log(self, path: Path):
+        """Dieses error.log anhängen (Fall aus dem Reiter Log-Fehler)."""
+        self.refresh_logs()
+        want = f"backup/{path.name}" if path.parent.name == "backup" else "error.log"
+        self.cmb_log.set(next((v for v in self.cmb_log.cget("values") if str(v).startswith(want)), self.cmb_log.get()))
+        self.var_log.set(True)
+
     def _log_needles(self) -> list[str]:
         app = self.app
         desc = app.txt_desc.get("1.0", "end")
@@ -628,7 +635,7 @@ class ReportPage:
     def _earlier(self) -> list:
         app = self.app
         case = {"desc": app.txt_desc.get("1.0", "end"), "terms": app.var_terms.get(), "bugreport": self.export(),
-                "hits": [vars(h) for h in app.bug_hits]}
+                "hits": [vars(h) for h in app.bug_hits], "log_ids": app._log_ids}
         return cs.earlier(cs.case_names(case), app.known_cases, app.case_id(create=False))
 
     def show_status(self):

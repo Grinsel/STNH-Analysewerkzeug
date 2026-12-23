@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.11.0 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.12.0 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
 Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -192,6 +192,9 @@ wieder rückgängig machen und nicht als Lösung melden.
 - Erst Englisch vollständig, dann Deutsch.
 - **👁 Vorschau** oder Doppelklick zeigt den Eintrag im Reiter „Texte & Vorschau“.
 
+**Nur neue**: Sobald es einen Scan der vorigen Mod-Version gibt, zeigt der Haken nur, was seitdem dazugekommen ist. Unten
+steht, wie viele Befunde neu und wie viele behoben sind. Nach jeder neuen Beta also einmal scannen.
+
 ### 3.1 Texte & Vorschau (Reiter 👁)
 
 Für Texte, die dir beim Spielen auffallen, z. B. „Trace Fleet Deployments“ im Spionagemenü. Suche und Vorschau
@@ -213,7 +216,23 @@ laufen ohne KI und ohne Spiel. Die erste Suche nach dem Start dauert länger, we
 
 ---
 
-## 4. Mod-Versionen (Reiter 🔄)
+## 4. Log-Fehler und Mod-Versionen
+
+### 4.1 Log-Fehler (Reiter 📄)
+
+**▶ Auswerten** liest die Fehler, die Stellaris selbst ins `error.log` schreibt, ohne KI. In der Liste stehen auch die
+Sicherungen aus `logs\backup`.
+
+- Gleichartige Meldungen stehen in **einer** Zeile mit Anzahl, Datei und Zeile. Aufklappen zeigt die einzelnen.
+- **Nur neue** (rot): gab es mit der vorigen Mod-Version noch nicht. Der Vergleich geht erst, wenn das Werkzeug Logs aus zwei
+  Mod-Versionen kennt. Zeilennummern, Zahlen und Namen von Reichen und Flotten zählen dabei nicht.
+- **Nur mit Skriptstelle**: blendet Meldungen ohne Datei aus.
+- **Nicht mehr aufgetreten** heißt nicht sicher behoben: Manche Fehler kommen nur in bestimmten Partien vor.
+- **→ Fall anlegen** macht aus der gewählten Zeile **einen** Fall mit Meldung, Codestelle und Log im Anhang. Von selbst legt
+  das Werkzeug keine Fälle an. Gibt es schon einen, steht sein Status in der Spalte „Fall“.
+- Mit einer Testmod im Playset stehen auch deren Fehler im Log.
+
+### 4.2 Mod-Versionen (Reiter 🔄)
 
 **▶ Was ist neu?** vergleicht zwei Beta-Versionen aus dem Git-Verlauf (nur lesen, Fork muss nicht offen sein).
 Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.

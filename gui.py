@@ -21,6 +21,7 @@ import subprocess
 import sys
 import threading
 import time
+import zlib
 import tkinter as tk
 import urllib.error
 import urllib.request
@@ -32,10 +33,12 @@ import cases
 import chain
 import deps
 import depspage
+import errorlog
 import journal
 import lang
 import modnews
 import savediff
+import logpage
 import logs
 import pages
 import scanner
@@ -43,7 +46,7 @@ import textpage
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.11.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.12.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -381,6 +384,9 @@ class App(tk.Tk):
         self._bug_facts: list[str] = []
         self._save_text, self._save_facts, self._save_states = "", [], None   # Spielstände (einer oder zwei)
         self._claude_session = ""                                            # für Rückfragen
+        self.stands = errorlog.Stands(APP_DIR / "staende")                   # Fehler je Mod-Version (Log und Scan)
+        self._log_ids: dict[str, str] = {}                                   # Fall aus dem error.log: Kennung -> Meldung
+        self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
         self._verdict, self._follow = "", False
         self.bug_hits: list[bugsearch.Hit] = []
         self.ai_target: tk.Text | None = None
@@ -434,6 +440,8 @@ class App(tk.Tk):
         self.testmod_page.refresh()
         self.news_page.fill()
         self.text_page.relabel()
+        self.log_page.refresh()
+        self.log_page.fill()
         self.deps_page.fill()
         self.report_page.show_status()
         self.report_page.preview()
@@ -539,7 +547,7 @@ class App(tk.Tk):
             t.tag_configure("head", foreground=p["accent"])
         trees = [self.tree, self.bug_tree, self.deps_page.tree] + ([self.testmod_page.tree] if hasattr(self, "testmod_page") else []) + \
             ([self.news_page.tree] if hasattr(self, "news_page") else []) + \
-            ([self.text_page.tree] if hasattr(self, "text_page") else [])
+            ([self.text_page.tree] if hasattr(self, "text_page") else []) + ([self.log_page.tree] if hasattr(self, "log_page") else [])
         for tree in trees:
             for st, (_, light, dark, _) in STATUS_INFO.items():
                 tree.tag_configure(st, background=dark if self.cfg.get("dark") else light, foreground=p["fg"])
@@ -632,12 +640,14 @@ class App(tk.Tk):
         self.main = ttk.Notebook(self, style="Big.TNotebook")
         self.main.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         page_loc = ttk.Frame(self.main, padding=(0, 6, 0, 0))
-        page_bug = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        page_bug = self.page_bug = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.page_rep = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         page_test = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         # Reihenfolge = Arbeitsablauf: finden -> testen -> melden
         self.main.add(page_bug, text="  🔎 Fehlersuche  ")
         self.main.add(page_loc, text="  🌐 Lokalisierung  ")
+        page_log = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        self.main.add(page_log, text="  📄 Log-Fehler  ")
         self.page_text = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.main.add(self.page_text, text="  👁 Texte & Vorschau  ")
         self.main.add(page_test, text="  🧪 Testmod  ")
@@ -648,6 +658,7 @@ class App(tk.Tk):
         self._build_loc_page(page_loc)
         self.app_dir = APP_DIR
         self.report_page = pages.ReportPage(self, self.page_rep)
+        self.page_log, self.log_page = page_log, logpage.LogPage(self, page_log)
         self.testmod_page = pages.TestmodPage(self, page_test)
         self.news_page = pages.NewsPage(self, self.page_news)
         self.text_page = textpage.TextPage(self, self.page_text)
@@ -842,6 +853,10 @@ class App(tk.Tk):
             cb = ttk.Checkbutton(checks, text=label, variable=v, command=self.apply_filter)
             cb.pack(side="left", padx=(0, 10))
             self.status_vars[st], self.status_checks[st] = v, cb
+        self.var_scan_new = tk.BooleanVar(value=False)
+        self.chk_scan_new = ttk.Checkbutton(checks, text="Nur neue", variable=self.var_scan_new, command=self.apply_filter,
+                                            state="disabled")            # erst mit einem Scan der vorigen Mod-Version
+        self.chk_scan_new.pack(side="left")
         ttk.Button(flt, text="→ Sammelbericht", command=self.loc_to_report).pack(side="right", padx=(6, 0))
         self.var_beleg = tk.BooleanVar(value=False)
         ttk.Checkbutton(flt, text="„Fehlt EN + DE“ nur mit Beleg", variable=self.var_beleg,
@@ -899,7 +914,8 @@ class App(tk.Tk):
         state = "disabled" if busy else "normal"
         for b in (self.btn_scan, self.btn_local, self.btn_claude, self.btn_bugsearch,
                   self.btn_bug_local, self.btn_bug_claude, self.btn_clip, self.btn_read_img, self.btn_saves,
-                  self.btn_ask, *([self.news_page.btn] if hasattr(self, "news_page") else []),
+                  self.btn_ask, *([self.log_page.btn, self.log_page.btn_case] if hasattr(self, "log_page") else []),
+                  *([self.news_page.btn] if hasattr(self, "news_page") else []),
                   *([self.text_page.btn, self.text_page.btn_tr] if hasattr(self, "text_page") else [])):
             b.configure(state=state)
         if self.var_complex.get():
@@ -983,14 +999,37 @@ class App(tk.Tk):
             counts[f.status] = counts.get(f.status, 0) + 1
         for st, cb in self.status_checks.items():
             cb.configure(text=f"{STATUS_INFO[st][0]} ({counts[st]})")
-        self._set_busy(False, f"{len(self.findings)} Befunde · {self.version or 'Version unbekannt'}")
+        text = f"{len(self.findings)} Befunde · {self.version or 'Version unbekannt'}"
+        if note := self._compare_scan():
+            text += " · " + note
+        self._set_busy(False, text)
         self.apply_filter()
+
+    @staticmethod
+    def _scan_id(f: scanner.Finding) -> str:
+        return f"{f.status}|{f.key.lower()}|{f.file.lower()}"
+
+    def _compare_scan(self) -> str:
+        """Mit dem Scan der vorigen Mod-Version vergleichen und diesen Stand merken."""
+        ver, now = pages.rp.mod_hash(self.version), time.time()
+        ids = {self._scan_id(f): f"{STATUS_INFO[f.status][0]}: {f.key}" for f in self.findings}
+        tool = str(zlib.crc32(Path(scanner.__file__).read_bytes()))      # ein geänderter Scanner findet andere Dinge
+        base = self.stands.before("scan", ver, now, tool) if ver else {}
+        self.stands.put("scan", ver, ids, now, tool=tool)
+        self._scan_old = base.get("ids") if base else None
+        self.chk_scan_new.configure(state="normal" if base else "disabled")
+        if not base:
+            self.var_scan_new.set(False)
+            return ""
+        gone = len(self._scan_old.keys() - ids.keys())
+        return f"{len(ids.keys() - self._scan_old.keys())} neu, {gone} behoben seit {base['version']}"
 
     def apply_filter(self):
         term = self.var_search.get().strip().lower()
         active = {st for st, v in self.status_vars.items() if v.get()}
         beleg = getattr(self, "var_beleg", None) and self.var_beleg.get()
-        self.visible = [f for f in self.findings if f.status in active and
+        old = self._scan_old if self.var_scan_new.get() else None
+        self.visible = [f for f in self.findings if f.status in active and (old is None or self._scan_id(f) not in old) and
                         not (beleg and f.status == "FEHLT_BEIDE" and "Beleg:" not in f.hinweis) and
                         (not term or term in f.key.lower() or term in f.file.lower() or term in f.kategorie.lower()
                          or term in f.hinweis.lower())]
@@ -1883,7 +1922,7 @@ class App(tk.Tk):
     def case_id(self, create: bool = True) -> str:
         """ID des aktuellen Falls (Zeitstempel); wird beim ersten Arbeitsschritt angelegt."""
         if not getattr(self, "_case_id", "") and create:
-            self._case_id = time.strftime("%Y-%m-%d_%H%M%S")
+            self._case_id = cases.new_id(self.CASES)
         return getattr(self, "_case_id", "")
 
     def jlog(self, step: str, text: str = "", files: dict | None = None, meta: dict | None = None,
@@ -1926,6 +1965,7 @@ class App(tk.Tk):
              "report_de": self.txt_bug_de.get("1.0", "end").strip(),
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
+             "log_ids": self._log_ids,
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
         self.CASES.mkdir(exist_ok=True)
@@ -1952,6 +1992,7 @@ class App(tk.Tk):
         else:
             self.clear_image()
         self._bug_ctx_text = d.get("ctx", "")
+        self._log_ids = d.get("log_ids", {})
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
         self.bug_tree.delete(*self.bug_tree.get_children())
         for n, h in enumerate(self.bug_hits):
@@ -2023,7 +2064,7 @@ class App(tk.Tk):
         self.clear_image()
         self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict = [], "", "", ""
         self._save_text, self._save_facts, self._save_states = "", [], None
-        self._bug_facts, self._claude_session = [], ""
+        self._bug_facts, self._claude_session, self._log_ids = [], "", {}
         self._show_saves()
         self.deps_page.set_events([])
         self.check_mod_version()
@@ -2358,6 +2399,8 @@ class App(tk.Tk):
         sel = self.main.select()
         if hasattr(self, "news_page") and sel == str(self.page_news):
             self.news_page.refresh()
+        if hasattr(self, "log_page") and sel == str(self.page_log):
+            self.log_page.refresh()
         if sel == str(self.page_rep):
             self.check_mod_version()
             self.report_page.fill_auto()

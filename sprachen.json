@@ -2662,5 +2662,101 @@
  "abgelehnt": {
   "en": "rejected",
   "fi": "hylätty"
+ },
+ "📄 Log-Fehler": {
+  "en": "📄 Log errors",
+  "fi": "📄 Lokivirheet"
+ },
+ "▶  Auswerten": {
+  "en": "▶  Evaluate",
+  "fi": "▶  Arvioi"
+ },
+ "Nur neue": {
+  "en": "New only",
+  "fi": "Vain uudet"
+ },
+ "Nur mit Skriptstelle": {
+  "en": "Only with script location",
+  "fi": "Vain skriptikohdan kanssa"
+ },
+ "→ Fall anlegen": {
+  "en": "→ Create case",
+  "fi": "→ Luo tapaus"
+ },
+ "Zeigt die Fehler, die Stellaris selbst ins error.log schreibt. Gleiche Meldungen stehen nur einmal da. Ein Fall entsteht erst, wenn du auf „→ Fall anlegen“ klickst.": {
+  "en": "Shows the errors Stellaris itself writes to error.log. Identical messages are listed once. A case is only created when you click ‘→ Create case’.",
+  "fi": "Näyttää virheet, jotka Stellaris itse kirjoittaa error.logiin. Samat viestit näkyvät vain kerran. Tapaus luodaan vasta, kun napsautat ”→ Luo tapaus”."
+ },
+ "Meldung": {
+  "en": "Message",
+  "fi": "Viesti"
+ },
+ "Anzahl": {
+  "en": "Count",
+  "fi": "Määrä"
+ },
+ "Neu": {
+  "en": "New",
+  "fi": "Uusi"
+ },
+ "Fall": {
+  "en": "Case",
+  "fi": "Tapaus"
+ },
+ "Log-Fehler": {
+  "en": "Log errors",
+  "fi": "Lokivirheet"
+ },
+ "Kein error.log gefunden in\n{}": {
+  "en": "No error.log found in\n{}",
+  "fi": "error.log-tiedostoa ei löytynyt kansiosta\n{}"
+ },
+ "Werte error.log aus …": {
+  "en": "Evaluating error.log …",
+  "fi": "Arvioidaan error.log …"
+ },
+ "error.log nicht lesbar: {}": {
+  "en": "error.log cannot be read: {}",
+  "fi": "error.log-tiedostoa ei voi lukea: {}"
+ },
+ "{} Meldungen in {} Gruppen, Mod-Version {}. {} neu gegenüber {}, {} von dort kamen diesmal nicht vor.": {
+  "en": "{} messages in {} groups, mod version {}. {} new compared with {}, {} from there did not occur this time.",
+  "fi": "{} viestiä {} ryhmässä, modin versio {}. {} uutta versioon {} verrattuna, {} sen viesteistä ei esiintynyt tällä kertaa."
+ },
+ "{} Meldungen in {} Gruppen, Mod-Version {}. Noch kein Vergleich möglich: Ab der nächsten Mod-Version zeigt das Werkzeug, was neu ist.": {
+  "en": "{} messages in {} groups, mod version {}. No comparison yet: from the next mod version on, the tool shows what is new.",
+  "fi": "{} viestiä {} ryhmässä, modin versio {}. Vertailu ei ole vielä mahdollinen: seuraavasta modin versiosta alkaen työkalu näyttää, mikä on uutta."
+ },
+ "error.log ausgewertet: {} Gruppen, {} neue Meldungen.": {
+  "en": "error.log evaluated: {} groups, {} new messages.",
+  "fi": "error.log arvioitu: {} ryhmää, {} uutta viestiä."
+ },
+ "error.log ausgewertet: {} Gruppen.": {
+  "en": "error.log evaluated: {} groups.",
+  "fi": "error.log arvioitu: {} ryhmää."
+ },
+ "Nicht mehr aufgetreten seit {}": {
+  "en": "No longer seen since {}",
+  "fi": "Ei enää esiintynyt version {} jälkeen"
+ },
+ "Diese Meldungen gab es mit der vorigen Mod-Version und in diesem Log nicht. Das heißt nicht sicher, dass sie behoben sind: Manche kommen nur in bestimmten Partien vor.": {
+  "en": "These messages occurred with the previous mod version but not in this log. That does not mean they are fixed: some only occur in certain games.",
+  "fi": "Nämä viestit esiintyivät modin edellisessä versiossa, mutta eivät tässä lokissa. Se ei varmasti tarkoita, että ne on korjattu: osa esiintyy vain tietyissä peleissä."
+ },
+ "Bitte zuerst eine Meldung auswählen.": {
+  "en": "Please select a message first.",
+  "fi": "Valitse ensin viesti."
+ },
+ "Suche die Skriptstellen …": {
+  "en": "Looking up the script locations …",
+  "fi": "Etsitään skriptikohdat …"
+ },
+ "im error.log genannt": {
+  "en": "named in error.log",
+  "fi": "mainittu error.logissa"
+ },
+ "{} neu, {} behoben seit {}": {
+  "en": "{} new, {} fixed since {}",
+  "fi": "{} uutta, {} korjattu version {} jälkeen"
  }
 }
