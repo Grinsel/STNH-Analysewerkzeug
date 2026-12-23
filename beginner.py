@@ -1,0 +1,363 @@
+"""
+Anfänger-Modus: ein Fenster, vier Schritte, ohne KI.
+
+  1 Was ist passiert?   2 Gefunden   3 Bericht prüfen   4 Nach Discord
+
+Der Ablauf benutzt dieselben Felder wie die Reiter Fehlersuche und Bugreport. Beim Wechsel der Stufe bleibt der Fall erhalten.
+"""
+from __future__ import annotations
+
+import tkinter as tk
+from pathlib import Path
+from tkinter import filedialog, ttk
+
+import bugsearch
+import cases as cs
+import lang
+import report as rp
+from lang import tr
+
+STEPS = ("Was ist passiert?", "Das wurde gefunden", "Bericht prüfen", "Nach Discord")
+
+class BeginnerPage(ttk.Frame):
+    def __init__(self, app):
+        super().__init__(app, padding=(24, 14))
+        self.app, self.step = app, 0
+        self._events: list[tuple[str, str]] = []
+        self._searched = ""                             # Eingaben der letzten Suche
+        r, s = app.report_page, app.scale
+
+        head = ttk.Frame(self)
+        head.pack(fill="x")
+        ttk.Label(head, text="Fehler melden", style="Title.TLabel").pack(side="left")
+        ttk.Button(head, text="Mehr Funktionen …", command=lambda: app.set_mode("fortgeschritten")).pack(side="right")
+        self.lang_btns = {}
+        for code in reversed(tuple(lang.LANGS)):
+            b = self.lang_btns[code] = ttk.Button(head, text=code.upper(), image=app._flags[code], compound="left",
+                                                  command=lambda c=code: app.set_language(c))
+            b.pack(side="right", padx=(0, 4))
+        self.var_steps = tk.StringVar()
+        ttk.Label(self, textvariable=self.var_steps, style="Head.TLabel").pack(anchor="w", pady=(8, 10))
+
+        nav = ttk.Frame(self)
+        nav.pack(side="bottom", fill="x", pady=(10, 0))
+        self.btn_back = ttk.Button(nav, text="◀ Zurück", command=lambda: self.go(self.step - 1))
+        self.btn_back.pack(side="left")
+        self.btn_next = ttk.Button(nav, text="Weiter ▶", style="Accent.TButton", command=self.next)
+        self.btn_next.pack(side="right")
+        ttk.Button(nav, text="＋ Neuer Bericht", command=self.new).pack(side="right", padx=8)
+        ttk.Label(nav, textvariable=app.var_info, style="Muted.TLabel").pack(side="left", padx=14)
+
+        body = ttk.Frame(self)
+        body.pack(fill="both", expand=True)
+        self.pages = [ttk.Frame(body) for _ in STEPS]
+        wrap = int(1000 * s)
+
+        # --- 0 Einrichtung, nur wenn etwas fehlt
+        self.box_setup = ttk.Frame(body)
+        ttk.Label(self.box_setup, style="Head.TLabel", text="Einrichtung: Diese Ordner wurden nicht gefunden").pack(anchor="w")
+        self._setup_rows = []
+        for var, text in ((app.var_mod, "STNH-Beta (Ordner mit common, events, localisation)"), (app.var_game, "Stellaris")):
+            row = ttk.Frame(self.box_setup)
+            ttk.Label(row, text=text).pack(side="left")
+            ttk.Button(row, text="Ordner wählen …", command=lambda v=var: self._pick(v)).pack(side="left", padx=8)
+            self._setup_rows.append((var, row))
+
+        # --- 1 Was ist passiert?
+        p = self.pages[0]
+        ttk.Label(p, style="Muted.TLabel", wraplength=wrap, justify="left",
+                  text="Bitte auf Englisch schreiben, das Forum ist englisch. Texte aus dem Spiel in Anführungszeichen dürfen in deiner "
+                       "Sprache bleiben.").pack(anchor="w", pady=(0, 8))
+        self._field(p, "Kurzer Titel", r.vars["title"], "z. B. Event window shows no empire name")
+        ttk.Label(p, text="Was ist passiert, und was hättest du erwartet?", style="Head.TLabel").pack(anchor="w", pady=(8, 2))
+        self.txt = app._textbox(p, height=7, mono=False)
+        self.txt.master.pack(fill="both", expand=True)
+        self.var_game_text = tk.StringVar()
+        self._field(p, "Event-ID oder Text aus dem Spiel", self.var_game_text, "z. B. STH_borg.1007 oder die Überschrift des Fensters")
+        ttk.Label(p, style="Muted.TLabel", wraplength=wrap, justify="left",
+                  text="Event-ID anzeigen: im Spiel die Konsole öffnen (Taste über Tab), debugtooltip eingeben, mit der Maus über das "
+                       "Fenster fahren.").pack(anchor="w")
+        self._field(p, "Letzte Aktion (was hast du kurz vorher getan?)", r.vars["recent_action"], "z. B. Conquered the last Borg planet")
+        row = ttk.Frame(p)
+        row.pack(fill="x", pady=(10, 0))
+        ttk.Button(row, text="📋 Bild aus Zwischenablage", command=app.image_from_clipboard).pack(side="left")
+        ttk.Button(row, text="🖼 Datei …", command=self._pick_image).pack(side="left", padx=6)
+        self.var_shot = tk.StringVar()
+        ttk.Label(row, textvariable=self.var_shot, style="Muted.TLabel").pack(side="left", padx=6)
+        ttk.Label(p, style="Muted.TLabel", text="Screenshot: im Spiel Win + Shift + S, Bereich wählen, dann hier den linken Knopf.").pack(
+            anchor="w", pady=(2, 0))
+
+        # --- 2 Gefunden
+        p = self.pages[1]
+        self.lbl_found = ttk.Label(p, justify="left", wraplength=wrap)
+        self.lbl_found.pack(anchor="w")
+        self.box_events = ttk.Frame(p)
+        ttk.Label(self.box_events, text="Passt eines dieser Events? Dann anklicken.", style="Head.TLabel").pack(anchor="w", pady=(12, 2))
+        self.lst = tk.Listbox(self.box_events, height=6, relief="flat", highlightthickness=0, exportselection=False)
+        self.lst.pack(fill="x")
+        self.lst.bind("<<ListboxSelect>>", lambda e: self._choose())
+        app.texts_extra.append(self.lst)
+        ttk.Button(p, text="Anderen Spielstand wählen …", command=self._pick_save).pack(anchor="w", pady=(14, 0))
+
+        # --- 3 Bericht prüfen
+        p = self.pages[2]
+        row = ttk.Frame(p)
+        row.pack(fill="x")
+        for key, text, w in (("empire", "Reich", 24), ("year", "Jahr", 8)):
+            ttk.Label(row, text=text + ":").pack(side="left", padx=(0, 4))
+            ttk.Entry(row, textvariable=r.vars[key], width=w).pack(side="left", padx=(0, 14))
+        ttk.Label(row, text="Karte:").pack(side="left", padx=(0, 4))
+        ttk.Combobox(row, textvariable=r.vars["map"], values=r.MAPS, width=24).pack(side="left")
+        self.lbl_light = ttk.Label(p, style="Head.TLabel")
+        self.lbl_light.pack(anchor="w", pady=(10, 0))
+        self.lbl_check = ttk.Label(p, style="Muted.TLabel", justify="left", wraplength=wrap)
+        self.lbl_check.pack(anchor="w")
+        ttk.Label(p, text="So sieht der Beitrag aus", style="Head.TLabel").pack(anchor="w", pady=(10, 2))
+        self.txt_prev = app._textbox(p, height=14)
+        self.txt_prev.master.pack(fill="both", expand=True)
+        for key in ("empire", "year", "map"):
+            r.vars[key].trace_add("write", lambda *_: app.mode == "anfaenger" and self.step == 2 and self._show_report())
+
+        # --- 4 Nach Discord
+        p = self.pages[3]
+        ttk.Label(p, justify="left", wraplength=wrap,
+                  text="1. In Discord das Beta-Forum öffnen.\n2. Den Knopf drücken, in Discord mit Strg + V einfügen, wieder den Knopf drücken. "
+                       "Er sagt immer, was gerade kopiert ist.\n3. Zuerst kommen Suchwörter: Gibt es den Fehler schon, dort antworten statt "
+                       "neu melden.").pack(anchor="w")
+        row = ttk.Frame(p)
+        row.pack(fill="x", pady=14)
+        self.btn_step = ttk.Button(row, style="Accent.TButton", command=r.next_step)
+        self.btn_step.pack(side="left", fill="x", expand=True, ipady=8)
+        ttk.Button(row, text="↺ von vorn", command=r.reset_steps).pack(side="left", padx=8)
+        ttk.Checkbutton(p, text=f"⌨ Mit Taste {r.hotkey_name}", variable=r.var_hotkey, command=r._toggle_hotkey).pack(anchor="w")
+        ttk.Label(p, text="Fertig? Dann hier den Link zum Beitrag eintragen (in Discord: Rechtsklick auf den Beitrag → Link kopieren).",
+                  wraplength=wrap, justify="left").pack(anchor="w", pady=(18, 2))
+        ent = ttk.Entry(p, textvariable=r.var_link)
+        ent.pack(fill="x")
+        ent.bind("<Return>", lambda e: r.link_entered())
+        ent.bind("<FocusOut>", lambda e: r.link_entered())
+        self.lbl_done = ttk.Label(p, style="Head.TLabel")
+        self.lbl_done.pack(anchor="w", pady=8)
+        app.var_image.trace_add("write", lambda *_: self._show_shot())
+
+    # ---------- Bausteine ----------
+    @staticmethod
+    def _field(p, label: str, var: tk.StringVar, hint: str):
+        ttk.Label(p, text=label, style="Head.TLabel").pack(anchor="w", pady=(8, 2))
+        e = ttk.Entry(p, textvariable=var)
+        e.pack(fill="x")
+        ttk.Label(p, text=hint, style="Muted.TLabel").pack(anchor="w")
+
+    def _pick(self, var: tk.StringVar):
+        self.app._pick(var)
+        self.app._paths()                               # merkt sich die Ordner
+        self.go(0)
+
+    def _pick_image(self):
+        f = filedialog.askopenfilename(filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp")])
+        if f:
+            self.app.set_image(Path(f), auto_read=False)
+
+    def _show_shot(self):
+        img = self.app.var_image.get().strip()
+        self.var_shot.set(f"✓ {Path(img).name}" if img else "")
+
+    # ---------- Ablauf ----------
+    def missing(self) -> list:
+        """Zeilen der Einrichtung, deren Ordner nicht stimmt. Ohne Stellaris geht es auch, ohne die Mod nicht."""
+        out = []
+        for var, row in self._setup_rows:
+            sub = "localisation" if var is self.app.var_mod else "common"
+            if not (Path(var.get() or "?") / sub).is_dir():
+                out.append(row)
+        return out
+
+    def enter(self):
+        """Beim Wechsel in den Anfänger-Modus: mit dem offenen Fall weitermachen."""
+        app = self.app
+        own = bugsearch.split_task(app.txt_desc.get("1.0", "end").strip())[0].split("— Aus Screenshot gelesen —")[0]
+        text = app.report_page.txt["problem"].get("1.0", "end").strip() or own.strip()
+        app._set_text(self.txt, text)
+        self.var_game_text.set(app.report_page.vars["recent_event"].get())
+        self._searched = ""
+        self._show_shot()
+        self.go(0)
+        self._tick()
+
+    def go(self, step: int):
+        self.step = max(0, min(step, len(STEPS) - 1))
+        for p in self.pages:
+            p.pack_forget()
+        self.box_setup.pack_forget()
+        missing = self.missing()
+        if missing and self.step == 0:
+            for _, row in self._setup_rows:
+                row.pack_forget()
+            for row in missing:
+                row.pack(anchor="w", pady=2)
+            self.box_setup.pack(fill="x", pady=(0, 14))
+        self.pages[self.step].pack(fill="both", expand=True)
+        if self.step == 2:
+            self._show_report()
+        self._label()
+
+    def _label(self):
+        self.var_steps.set("   ".join(("● " if i == self.step else "○ ") + f"{i + 1}. {tr(s)}" for i, s in enumerate(STEPS)))
+        self.btn_back.configure(state="normal" if self.step else "disabled")
+        self.btn_next.configure(state="disabled" if self.step == 3 or self.app._busy else "normal")
+        for code, b in self.lang_btns.items():
+            b.configure(style="On.TButton" if code == lang.current else "TButton")
+
+    def _tick(self):
+        """Zustand nachführen, solange der Anfänger-Modus sichtbar ist (Suche fertig, Schritt-Knopf, Sperrzeit)."""
+        if self.app.mode != "anfaenger":
+            return
+        r = self.app.report_page
+        self._label()
+        self.btn_step.configure(text=r.btn_step.cget("text"), state=str(r.btn_step.cget("state")))
+        self.lbl_done.configure(text="✓ Gemeldet, danke! Der Fall ist gespeichert." if r._saved_link else "")
+        self.after(300, self._tick)
+
+    def next(self):
+        app = self.app
+        if app._busy:
+            return
+        if self.step == 0:
+            text, title = self.txt.get("1.0", "end").strip(), app.report_page.vars["title"].get().strip()
+            if not (title and text):
+                app.var_info.set("Bitte Titel und Beschreibung ausfüllen.")
+                return
+            if self.missing() and not (Path(app.var_mod.get() or "?") / "localisation").is_dir():
+                app.var_info.set("Bitte zuerst den Ordner der STNH-Beta wählen.")
+                return
+            self._to_app(text)
+            self.go(1)
+            if self._searched != self._inputs():
+                self._search()
+            return
+        if self.step == 1:
+            app.save_case()
+        self.go(self.step + 1)
+
+    def _inputs(self) -> str:
+        return self.app.txt_desc.get("1.0", "end").strip()
+
+    def _to_app(self, text: str):
+        """Eingaben in die Felder der Reiter schreiben."""
+        app, r = self.app, self.app.report_page
+        game = self.var_game_text.get().strip()
+        ids = bugsearch.find_event_ids(game)
+        quote = "" if not game or game in text else f"\n{game}" if ids else f"\nText in game: „{game.strip('„“”\" ')}“"
+        app._set_text(app.txt_desc, text + quote)
+        r._set(r.txt["problem"], text + ("" if ids else quote))
+        r.vars["recent_event"].set(ids[0] if ids else "")
+        img = app.var_image.get().strip()
+        if img:
+            r.add_shot(Path(img))
+        r.preview()
+
+    def _search(self):
+        app, r = self.app, self.app.report_page
+        self._searched = self._inputs()
+        self._events = []
+        self.box_events.pack_forget()
+        self.lbl_found.configure(text="Suche läuft … Beim ersten Mal dauert das etwas länger.")
+        r.vars["what_where"].set("")
+        r.fill_auto()
+        r.refresh_logs()
+        if not r.saves and rp.newest_saves(app.save_root, 1):
+            r.add_newest_save()
+        app.var_terms.set("")                           # Suchbegriffe neu aus der Beschreibung ziehen
+        app.start_bug_search()
+
+    def found(self, hits: list):
+        """Vom Werkzeug aufgerufen, wenn die Suche fertig ist."""
+        app, r = self.app, self.app.report_page
+        app.report_page.fill_auto()
+        defs = getattr(app.search, "event_defs", None) or {}
+        event = r.vars["recent_event"].get()
+        self._events = [] if event in defs else cs.event_candidates(hits, lambda n: n in defs)
+        if event in defs:
+            self._set_event(event)
+        elif not event:
+            objects = [h for h in hits if h.art == "Objekt"]
+            if objects:
+                r.vars["what_where"].set(f"{objects[0].key} ({objects[0].file}, line {objects[0].line})")
+        self._show_found()
+
+    def _set_event(self, event: str):
+        app, r = self.app, self.app.report_page
+        rel, no = app.search.event_defs[event]
+        r.vars["recent_event"].set(event)
+        r.vars["what_where"].set(f"Event {event} ({rel}, line {no})")
+
+    def _choose(self):
+        sel = self.lst.curselection()
+        if not sel:
+            return
+        r = self.app.report_page
+        if sel[0] < len(self._events):
+            self._set_event(self._events[sel[0]][0])
+        else:
+            r.vars["recent_event"].set("")
+            r.vars["what_where"].set("")
+        self._show_found()
+
+    def _show_found(self):
+        app, r = self.app, self.app.report_page
+        yes, no = "✓ ", "○ "
+        event, save = r.vars["recent_event"].get(), r.saves[-1] if r.saves else None
+        info = rp.read_save(save) if save else None
+        log = r._log_path()
+        lines = [yes + tr(f"Event: {event}") if event else no + tr("Kein Event sicher erkannt. Das ist nicht schlimm."),
+                 yes + tr(f"Spielstand: {info.path.name} – {info.empire}, {info.date}") if info else no + tr("Kein Spielstand gefunden"),
+                 yes + tr(f"Mod-Version: {r.vars['mod_version'].get()}") if r.vars["mod_version"].get() else no + tr("Mod-Version unbekannt"),
+                 yes + tr(f"Spielversion: {r.vars['game_version'].get()}") if r.vars["game_version"].get() else no + tr("Spielversion unbekannt"),
+                 yes + tr("error.log kommt in den Anhang") if log else no + tr("Kein error.log gefunden"),
+                 yes + tr("Screenshot kommt in den Anhang") if r.shots else no + tr("Kein Screenshot")]
+        if early := cs.earlier_text(r._earlier()):
+            lines += ["", "⚠ " + tr(early)]
+        self.lbl_found.configure(text="\n".join(lines))
+        self.box_events.pack_forget()
+        if self._events:
+            self.lst.delete(0, "end")
+            for e, text in self._events:
+                self.lst.insert("end", f"{e}  {'– ' + text if text else ''}")
+            self.lst.insert("end", tr("keines davon"))
+            if event in dict(self._events):
+                self.lst.selection_set([e for e, _ in self._events].index(event))
+            self.box_events.pack(fill="x", after=self.lbl_found)
+
+    def _pick_save(self):
+        r = self.app.report_page
+        f = filedialog.askopenfilename(initialdir=str(self.app.save_root), filetypes=[("Spielstand", "*.sav")])
+        if f:
+            r.saves.clear()
+            r.lst_saves.delete(0, "end")
+            for k in ("empire", "year"):                # gehören zum alten Spielstand
+                r.vars[k].set("")
+            r.add_save(Path(f))
+            self._show_found()
+
+    def _show_report(self):
+        r = self.app.report_page
+        r.preview()
+        self.lbl_light.configure(text=r.lbl_light.cget("text"), foreground=r.lbl_light.cget("foreground"))
+        self.lbl_check.configure(text=r.lbl_check.cget("text"))
+        self.app._set_text(self.txt_prev, f"{r.var_full_title.get()}\n\n{r.txt_prev.get('1.0', 'end').strip()}")
+
+    def relabel(self):
+        """Nach einem Sprachwechsel zusammengesetzte Texte neu bauen."""
+        self._label()
+        if self.step == 1 and not self.app._busy:
+            self._show_found()
+        elif self.step == 2:
+            self._show_report()
+
+    def new(self):
+        self.app.new_case()
+        self.app._set_text(self.txt, "")
+        self.var_game_text.set("")
+        self._searched = ""
+        self.app.report_page.reset_steps()
+        self.go(0)

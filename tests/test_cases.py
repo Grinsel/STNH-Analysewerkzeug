@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+import bugsearch  # noqa: E402
 import cases  # noqa: E402
 import report as rp  # noqa: E402
 
@@ -72,6 +73,13 @@ class Earlier(unittest.TestCase):
         text = cases.earlier_text(cases.earlier(cases.case_names({"desc": "STH_borg.1007"}), known, ""))
         self.assertEqual(text, "Schon gemeldet? STH_borg.1007: Fall vom 01.12.2026 – Borg (gemeldet)")
 
+    def test_two_cases_in_one_second(self):
+        ids = []
+        for i in range(4):
+            ids.append(cases.new_id(self.dir))
+            self.case(ids[-1], archive=i % 2 == 1)
+        self.assertEqual(len(set(ids)), 4)
+
     def test_changed_case_is_read_again(self):
         import os
         ix = cases.CaseIndex(self.dir)
@@ -81,11 +89,43 @@ class Earlier(unittest.TestCase):
         os.utime(f, ns=(1, 1))
         self.assertEqual(ix.all()[0].status, "behoben")
 
+    def test_overview_filter(self):
+        self.case("2026-12-01_100000", desc="STH_borg.1007", title="Borg name", status="gemeldet", archive=True)
+        self.case("2026-12-02_100000", title="Other name", status="Entwurf")
+        self.case("2026-12-03_100000", title="Old one")
+        known = cases.CaseIndex(self.dir).all()
+
+        def ids(*a):
+            return [c.id[8:10] for c in cases.select(known, *a)]
+        self.assertEqual(ids("alle"), ["03", "02", "01"])
+        self.assertEqual(ids("gemeldet"), ["01"])
+        self.assertEqual(ids("ohne Status"), ["03"])
+        self.assertEqual(ids("alle", "NAME"), ["02", "01"])
+        self.assertEqual(ids("alle", "name sth_borg"), ["01"])
+        self.assertEqual(ids("alle", "name", False), ["02"])
+
+    def test_write_status_keeps_the_rest(self):
+        f = self.case("2026-12-01_100000", title="Ä", hits=[1], status="Entwurf")
+        self.assertTrue(cases.write_status(f, "behoben"))
+        self.assertEqual(json.loads(f.read_text(encoding="utf-8")), {"title": "Ä", "hits": [1], "status": "behoben"})
+        self.assertEqual([p.name for p in self.dir.glob("2026*")], [f.name])
+        f.write_text("{", encoding="utf-8")
+        self.assertFalse(cases.write_status(f, "behoben"))
+        self.assertEqual(f.read_text(encoding="utf-8"), "{")
+
     def test_links(self):
         for good in ("https://discord.com/channels/1/2", "https://ptb.discord.com/channels/1/2/3"):
             self.assertTrue(cases.DISCORD_LINK.fullmatch(good))
         for bad in ("https://discord.com.evil.org/channels/1/2", "file:///c:/x", "https://discord.com/channels/@me/2", ""):
             self.assertFalse(cases.DISCORD_LINK.fullmatch(bad))
+
+
+class EventCandidates(unittest.TestCase):
+    def test_events_behind_text_hits(self):
+        hits = [bugsearch.Hit("Text", k, "DE: Text zu " + k, "f", 1, 1) for k in
+                ("STH_a.10.desc", "STH_a.10.title", "building_x", "STH_gone.5.name", "STH_b.2")]
+        self.assertEqual(cases.event_candidates(hits, {"STH_a.10", "STH_b.2"}.__contains__),
+                         [("STH_a.10", "Text zu STH_a.10.desc"), ("STH_b.2", "Text zu STH_b.2")])
 
 
 class Light(unittest.TestCase):
@@ -110,14 +150,17 @@ class Light(unittest.TestCase):
         self.assertEqual(cases.checklist(r, [])[0], "grün")
 
     def test_quoted_game_text_may_stay_german(self):
-        self.assertEqual(rp.german_left("The text „Der Planet ist nicht für die Kolonie“ is wrong."), [])
+        for q in ("„%s“", "“%s”", '"%s"', "»%s«", "`%s`"):
+            self.assertEqual(rp.german_left("The text " + q % "Der Planet ist nicht für die Kolonie" + " is wrong."), [], q)
+        self.assertEqual(len(rp.german_left('Der Text ist falsch und "wrong" fehlt')), 1)
 
     def test_hints_are_translated(self):
         table = json.loads((ROOT / "sprachen.json").read_text(encoding="utf-8"))
         r = rp.Report(problem="x", cause="Long cause. " * 300, short=True)
         _, notes = cases.checklist(r, [])
         _, more = cases.checklist(rp.Report(), [])
-        for n in [*notes, *more, *cases.STATUS]:
+        _, new = cases.checklist(rp.Report(), ["x"], beginner=True)
+        for n in [*notes, *more, new[3], *cases.STATUS]:
             self.assertIn(n, table)
             self.assertTrue(all(re.search(r"\w", table[n][c]) for c in ("en", "fi")))
 

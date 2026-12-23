@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.11.0 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.14.0 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
 Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -16,6 +16,10 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
 - Rechts oben: **DE / EN / FI** schaltet die ganze Oberfläche sofort um (Englisch = britisch). Die KI erklärt danach in
   dieser Sprache, der Forumsbeitrag bleibt Englisch. Debug-Protokoll, Spielstand-Auswertung und CSV bleiben deutsch.
   Übersetzungen verbessern: `sprachen.json` (deutscher Text → `en`, `fi`), danach das Werkzeug neu starten.
+- **Stufe** (rechts oben): **Anfänger** = geführter Ablauf ohne KI (Abschnitt 1.1), **Fortgeschritten** = alle Reiter außer der
+  Testmod, **Experte** = alles. Umschalten geht jederzeit, der offene Fall bleibt.
+- Beim ersten Start sucht das Werkzeug Stellaris, die STNH-Beta, Logs und Spielstände selbst und beginnt im
+  Anfänger-Modus. Nur was es nicht findet, fragt es ab.
 - **ℹ Version … – was ist neu?** zeigt alle Versionen mit ihren Änderungen.
 - Rechts oben: **Ollama bereit** (lokale KI) und **Claude Code** (Claude-Prüfung). Grün bzw. gelb heißt verfügbar.
 - Während **Stellaris läuft**, ist die lokale KI sehr langsam (das Spiel belegt Grafikspeicher). Zum Analysieren
@@ -23,7 +27,20 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
   Grafikspeicher.
 - **⏹ Abbrechen** stoppt eine laufende KI-Anfrage und gibt die Oberfläche wieder frei.
 
-Reiter in der Reihenfolge der Arbeit: **Fehlersuche → Lokalisierung → Texte & Vorschau → Testmod → Bugreport**, dazu **Mod-Versionen**.
+Reiter in der Reihenfolge der Arbeit: **Fehlersuche → Lokalisierung → Log-Fehler → Texte & Vorschau → Testmod → Bugreport**, dazu
+**Meldungen** (Übersicht aller Fälle) und **Mod-Versionen**.
+
+### 1.1 Anfänger-Modus
+
+Vier Schritte, kein Ollama, kein Claude:
+
+1. **Was ist passiert?** Titel und Beschreibung auf **Englisch**, dazu Event-ID oder ein Text aus dem Spiel, letzte Aktion und
+   Screenshot. Texte aus dem Spiel in Anführungszeichen dürfen in deiner Sprache bleiben.
+2. **Das wurde gefunden:** Das Werkzeug sucht Event, neuesten Spielstand, Versionen und Logs. Passen mehrere Events, eines anklicken.
+3. **Bericht prüfen:** Die Ampel zeigt, was fehlt. Mit **◀ Zurück** ändern.
+4. **Nach Discord:** Knopf drücken, in Discord Strg + V, wieder Knopf drücken. Zum Schluss den Link zum Beitrag eintragen.
+
+**Mehr Funktionen …** wechselt in die Stufe Fortgeschritten.
 
 ---
 
@@ -131,7 +148,8 @@ wieder rückgängig machen und nicht als Lösung melden.
 
 1. **⇦ Aus Fehlersuche übernehmen** – Titel, Event, Problem (dein Text), mögliche Ursache (KI + gesicherte Befunde),
    Spielstand, Screenshot. **Ursache prüfen**: Ist die KI-Erklärung falsch, durch den belegten Text ersetzen.
-   **Kurzfassung / Frage an die Entwickler** selbst ausfüllen, ein bis drei Sätze: das Ergebnis und was du wissen willst.
+   **Kurzfassung / Frage an die Entwickler**, ein bis drei Sätze: das Ergebnis und was du wissen willst. Nach einer KI-Analyse
+   steht dort ein englischer Vorschlag, bitte prüfen und anpassen. Eigenen Text überschreibt das Werkzeug nicht.
    Das Feld steht immer ungekürzt oben im Beitrag.
 2. **Kopffelder** auf Deutsch ausfüllen: Titel, Reich, Jahr, Karte (1400+ Map / 1400+ Map with borders / 3K Map),
    Was / Wo, Zuständig, Letzte Aktion, Letztes Event. „Spielstand begonnen mit“ = Mod-Version, mit der die
@@ -166,7 +184,8 @@ wieder rückgängig machen und nicht als Lösung melden.
    wird wie früher in mehrere Nachrichten geteilt.
 3. Tags „Open“ + Bereich setzen.
    **Link zum Beitrag** eintragen (in Discord: Rechtsklick auf den Beitrag → Link kopieren). Der Fall steht damit auf
-   **gemeldet**. Später auf bestätigt, behoben oder abgelehnt stellen. **↗** öffnet den Beitrag.
+   **gemeldet**. Später auf bestätigt, behoben oder abgelehnt stellen. **↗** öffnet den Beitrag in der
+   Discord-App, ohne App im Browser.
 4. Verwandte Fälle mit derselben Ursache (z. B. gleiches Muster in anderen Events) als **Antwort** im
    bestehenden Beitrag melden, nicht als neuen Bericht.
 
@@ -192,6 +211,9 @@ wieder rückgängig machen und nicht als Lösung melden.
 - Erst Englisch vollständig, dann Deutsch.
 - **👁 Vorschau** oder Doppelklick zeigt den Eintrag im Reiter „Texte & Vorschau“.
 
+**Nur neue**: Sobald es einen Scan der vorigen Mod-Version gibt, zeigt der Haken nur, was seitdem dazugekommen ist. Unten
+steht, wie viele Befunde neu und wie viele behoben sind. Nach jeder neuen Beta also einmal scannen.
+
 ### 3.1 Texte & Vorschau (Reiter 👁)
 
 Für Texte, die dir beim Spielen auffallen, z. B. „Trace Fleet Deployments“ im Spionagemenü. Suche und Vorschau
@@ -213,7 +235,23 @@ laufen ohne KI und ohne Spiel. Die erste Suche nach dem Start dauert länger, we
 
 ---
 
-## 4. Mod-Versionen (Reiter 🔄)
+## 4. Log-Fehler und Mod-Versionen
+
+### 4.1 Log-Fehler (Reiter 📄)
+
+**▶ Auswerten** liest die Fehler, die Stellaris selbst ins `error.log` schreibt, ohne KI. In der Liste stehen auch die
+Sicherungen aus `logs\backup`.
+
+- Gleichartige Meldungen stehen in **einer** Zeile mit Anzahl, Datei und Zeile. Aufklappen zeigt die einzelnen.
+- **Nur neue** (rot): gab es mit der vorigen Mod-Version noch nicht. Der Vergleich geht erst, wenn das Werkzeug Logs aus zwei
+  Mod-Versionen kennt. Zeilennummern, Zahlen und Namen von Reichen und Flotten zählen dabei nicht.
+- **Nur mit Skriptstelle**: blendet Meldungen ohne Datei aus.
+- **Nicht mehr aufgetreten** heißt nicht sicher behoben: Manche Fehler kommen nur in bestimmten Partien vor.
+- **→ Fall anlegen** macht aus der gewählten Zeile **einen** Fall mit Meldung, Codestelle und Log im Anhang. Von selbst legt
+  das Werkzeug keine Fälle an. Gibt es schon einen, steht sein Status in der Spalte „Fall“.
+- Mit einer Testmod im Playset stehen auch deren Fehler im Log.
+
+### 4.2 Mod-Versionen (Reiter 🔄)
 
 **▶ Was ist neu?** vergleicht zwei Beta-Versionen aus dem Git-Verlauf (nur lesen, Fork muss nicht offen sein).
 Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.
@@ -244,6 +282,9 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   (`faelle\<Anlagezeit>.json`). Die Liste zeigt „zuletzt“ und „angelegt“, der geladene Fall ist **◀ aktuell**.
 - Vorn in der Liste steht der **Status**: Entwurf, gemeldet, bestätigt, behoben, abgelehnt. Ältere Fälle haben keinen, bis du
   im Reiter Bugreport einen wählst.
+- **Reiter 📋 Meldungen**: alle Fälle samt Archiv in einer Tabelle. Oben nach Status filtern oder suchen, Klick auf eine
+  Überschrift sortiert. Doppelklick öffnet den Fall (ein archivierter kommt dabei zurück in die Liste). **Markierte auf …**
+  ändert den Status mehrerer Fälle auf einmal.
 - **Schon gemeldet?** Nach der Suche und beim Laden erscheint unter der Liste ein Hinweis, wenn ein anderer Fall (auch
   aus dem Archiv) dieselbe Event-ID oder denselben Schlüssel nennt. Geprüft werden nur deine eigenen Fälle, nicht das Forum.
 - **🗑** verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.

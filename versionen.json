@@ -1,5 +1,71 @@
 [
  {
+  "version": "1.14.0",
+  "datum": "23.12.2026",
+  "de": [
+   "Neuer Reiter „Meldungen“: alle Fälle mit Status, Filter, Suche und Link, auch aus dem Archiv. Der Status lässt sich für mehrere Fälle auf einmal ändern.",
+   "Die KI schreibt bei der Analyse eine englische Kurzfassung mit. Sie landet als Vorschlag im Bugreport, eigener Text bleibt.",
+   "↗ öffnet den Beitrag in der Discord-App. Ohne App wie bisher im Browser."
+  ],
+  "en": [
+   "New ‘Reports’ tab: all cases with status, filter, search and link, including the archive. The status of several cases can be changed at once.",
+   "The AI now writes an English summary with the analysis. It appears in the bug report as a suggestion; your own text is kept.",
+   "↗ opens the post in the Discord app. Without the app it opens in the browser as before."
+  ],
+  "fi": [
+   "Uusi välilehti ”Ilmoitukset”: kaikki tapaukset tiloineen, suodatin, haku ja linkki, myös arkistosta. Usean tapauksen tilan voi muuttaa kerralla.",
+   "Tekoäly kirjoittaa analyysin yhteydessä englanninkielisen tiivistelmän. Se tulee virheraporttiin ehdotuksena, oma teksti säilyy.",
+   "↗ avaa viestin Discord-sovelluksessa. Ilman sovellusta se avautuu selaimessa kuten ennen."
+  ]
+ },
+ {
+  "version": "1.13.0",
+  "datum": "23.12.2026",
+  "de": [
+   "Neuer Anfänger-Modus: ein Fenster, vier Schritte, ganz ohne KI.",
+   "Drei Stufen, jederzeit umschaltbar: Anfänger, Fortgeschritten (ohne Testmod), Experte (alles wie bisher).",
+   "Beim ersten Start findet das Werkzeug Stellaris, die STNH-Beta, Logs und Spielstände selbst.",
+   "Auch Texte in geraden Anführungszeichen (\"…\") bleiben beim Übersetzen, wie sie sind, und gelten nicht als „noch deutsch“."
+  ],
+  "en": [
+   "New beginner mode: one window, four steps, entirely without AI.",
+   "Three levels, switchable at any time: beginner, advanced (without test mod), expert (everything as before).",
+   "On first start the tool finds Stellaris, the STNH beta, logs and saves by itself.",
+   "Texts in straight quotation marks (\"…\") are now also left untouched by the translation and no longer count as ‘still German’."
+  ],
+  "fi": [
+   "Uusi aloittelijatila: yksi ikkuna, neljä vaihetta, täysin ilman tekoälyä.",
+   "Kolme tasoa, vaihdettavissa milloin tahansa: aloittelija, edistynyt (ilman testimodia), asiantuntija (kaikki kuten ennen).",
+   "Ensimmäisellä käynnistyksellä työkalu löytää itse Stellariksen, STNH-betan, lokit ja tallennukset.",
+   "Myös suorissa lainausmerkeissä (\"…\") olevat tekstit jäävät käännöksessä ennalleen eivätkä enää näy saksankielisinä."
+  ]
+ },
+ {
+  "version": "1.12.0",
+  "datum": "23.12.2026",
+  "de": [
+   "Neuer Reiter „Log-Fehler“: fasst gleiche Meldungen im error.log zusammen, mit Anzahl, Datei und Zeile.",
+   "Zeigt auf Wunsch nur Fehler, die es mit der vorigen Mod-Version noch nicht gab.",
+   "„→ Fall anlegen“ macht aus einer Meldung einen Fall mit Codestelle und Log im Anhang. Von selbst entstehen keine Fälle.",
+   "Lokalisierung: Haken „Nur neue“ zeigt, was seit dem Scan der vorigen Mod-Version dazugekommen ist.",
+   "Behoben: Zwei in derselben Sekunde angelegte Fälle überschrieben sich."
+  ],
+  "en": [
+   "New ‘Log errors’ tab: groups identical messages in error.log with count, file and line.",
+   "On request shows only errors that did not exist in the previous mod version.",
+   "‘→ Create case’ turns a message into a case with the code location and the log attached. No cases are created automatically.",
+   "Localisation: the ‘New only’ box shows what has been added since the scan of the previous mod version.",
+   "Fixed: two cases created in the same second overwrote each other."
+  ],
+  "fi": [
+   "Uusi välilehti ”Lokivirheet”: ryhmittelee samat error.log-viestit ja näyttää määrän, tiedoston ja rivin.",
+   "Näyttää halutessa vain virheet, joita ei ollut modin edellisessä versiossa.",
+   "”→ Luo tapaus” tekee viestistä tapauksen, jossa on koodikohta ja loki liitteenä. Tapauksia ei luoda automaattisesti.",
+   "Lokalisointi: valinta ”Vain uudet” näyttää, mitä on tullut lisää modin edellisen version tarkistuksen jälkeen.",
+   "Korjattu: kaksi saman sekunnin aikana luotua tapausta korvasivat toisensa."
+  ]
+ },
+ {
   "version": "1.11.0",
   "datum": "23.12.2026",
   "de": [

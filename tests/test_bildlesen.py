@@ -38,5 +38,21 @@ class CleanReading(unittest.TestCase):
         self.assertFalse(chain.is_text_issue(desc, "Das Schiff baut auf jedem Gasriesen eine Station."))
 
 
+class Summary(unittest.TestCase):
+    def test_summary_section(self):
+        text = "### Ursache\nA\n### Kurzfassung (English)\nThe name is\nempty. Is this intended?\n### Discord (English)\nLong"
+        self.assertEqual(bugsearch.summary_of(text), "The name is empty. Is this intended?")
+        self.assertEqual(bugsearch.summary_of(text + "\n## Kurzfassung (English)\nBetter."), "Better.")
+
+    def test_no_summary(self):
+        for text in ("", "### Ursache\nKurzfassung fehlt", "### Kurzfassung (English)\nkeine\n### Discord (English)\nx",
+                     "### Kurzfassung (English)\n### Discord (English)\nx"):
+            self.assertEqual(bugsearch.summary_of(text), "", text)
+
+    def test_every_prompt_asks_for_it(self):
+        self.assertIn("### Kurzfassung (English)", bugsearch.build_bug_prompt("x", "", False))
+        self.assertIn("### Kurzfassung (English)", bugsearch.build_review_prompt("x", "", "y", with_fix=True))
+
+
 if __name__ == "__main__":
     unittest.main()

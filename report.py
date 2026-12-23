@@ -366,7 +366,7 @@ def german_left(text: str) -> list[str]:
         if line.strip().startswith("```"):
             in_code = not in_code
             continue
-        free = re.sub(r"`[^`]*`|„[^“”]*[“”]|»[^«]*«", "", line)     # zitierte Spieltexte dürfen deutsch sein
+        free = re.sub(r"`[^`]*`|„[^“”]*[“”]|»[^«]*«|“[^”]*”|\"[^\"]*\"", "", line)     # zitierte Spieltexte dürfen deutsch sein
         if not in_code and len(GERMAN_HINTS.findall(free)) >= 2:
             out.append(line.strip()[:80])
     return out

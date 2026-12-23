@@ -189,7 +189,7 @@ def answer_note() -> str:
     return (f"\n\nSPRACHE: Schreibe alle Erklärungen {ANSWER_IN[current]}. Unverändert deutsch bleiben nur die "
             "vorgegebenen Überschriften und Kennwörter (### Ursache, ### Lösung, ### Textänderungen, ### Dateien, "
             "PRÜFLISTE:, URTEIL: BESTÄTIGT/TEILWEISE/WIDERLEGT, BEGRÜNDUNG:, KORREKTUR:, KORRIGIERTE ANALYSE, DATEI:). "
-            "Der Abschnitt ### Discord (English) bleibt Englisch.")
+            "Die Abschnitte ### Kurzfassung (English) und ### Discord (English) bleiben Englisch.")
 
 
 # --------------------------------------------------------------------------

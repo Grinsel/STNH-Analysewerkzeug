@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -68,6 +69,11 @@ class Case:
     link: str = ""
     verdict: str = ""
     names: dict[str, str] = field(default_factory=dict)     # klein geschrieben -> Event-ID oder Schlüssel
+    file: Path = Path()
+
+    @property
+    def archived(self) -> bool:
+        return self.file.parent.name == "_archiv"
 
     @property
     def day(self) -> str:
@@ -84,7 +90,38 @@ def case_names(d: dict) -> dict[str, str]:
     names += [h["key"] for h in d.get("hits", []) if h.get("art") == "Objekt"]
     if str(fields.get("what_where", "")).startswith("localisation/"):       # Textkorrekturen: „- `KEY` – …“
         names += re.findall(r"^- `([^`]+)`", texts.get("problem", ""), re.M)
-    return {n.lower(): n for n in names}
+    return {n.lower(): n for n in names} | d.get("log_ids", {})             # Fälle aus dem error.log: dieselbe Meldung
+
+
+def select(known: list[Case], status: str, text: str = "", archive: bool = True, none: str = "ohne Status",
+           every: str = "alle") -> list[Case]:
+    """Filter der Übersicht: Status, Suchtext (alle Wörter in Titel, Event oder Schlüssel) und Archiv."""
+    words = text.lower().split()
+    return [c for c in known if (status == every or c.status == ("" if status == none else status)) and (archive or not c.archived)
+            and all(w in f"{c.title} {' '.join(c.names.values())} {c.id}".lower() for w in words)]
+
+
+def write_status(f: Path, status: str) -> bool:
+    """Status eines nicht geöffneten Falls ändern, alles andere bleibt."""
+    try:
+        d = json.loads(f.read_text(encoding="utf-8"))
+        d["status"] = status
+        new = f.with_suffix(".tmp")                         # erst vollständig schreiben, dann ersetzen
+        new.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        new.replace(f)
+        return True
+    except (OSError, ValueError, TypeError):
+        return False
+
+
+def new_id(folder: Path) -> str:
+    """Zeitstempel als Kennung. Ist die Sekunde schon vergeben, die nächste freie, sonst überschriebe ein Fall den anderen."""
+    t = time.time()
+    while True:
+        cid = time.strftime("%Y-%m-%d_%H%M%S", time.localtime(t))
+        if not any((d / f"{cid}.json").exists() for d in (folder, folder / "_archiv")):
+            return cid
+        t += 1
 
 
 class CaseIndex:
@@ -101,7 +138,7 @@ class CaseIndex:
                 d = json.loads(f.read_text(encoding="utf-8"))
                 title = d.get("bugreport", {}).get("vars", {}).get("title") or d.get("title") or f.stem
                 self._seen[f] = (stamp, Case(f.stem, title, d.get("status", ""), d.get("link", ""), d.get("verdict", ""),
-                                             case_names(d)))
+                                             case_names(d), f))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None
         return self._seen[f][1]
@@ -124,6 +161,19 @@ def earlier_text(found: list[tuple[Case, list[str]]], limit: int = 3) -> str:
     return "\n".join(lines + ([f"… und {len(found) - limit} weitere Fälle"] if len(found) > limit else []))
 
 
+EVENT_KEY = re.compile(r"^([A-Za-z]\w*\.\d+)(?:\.|_|$)")
+
+
+def event_candidates(hits: list, known, limit: int = 5) -> list[tuple[str, str]]:
+    """Events, zu denen die Suchtreffer gehören: (Event-ID, gefundener Text), beste zuerst. known: Name -> bool."""
+    out: dict[str, str] = {}
+    for h in hits:
+        m = EVENT_KEY.match(h.key)
+        if m and m.group(1) not in out and known(m.group(1)):
+            out[m.group(1)] = "" if h.art == "Event" else re.sub(r"^(?:EN|DE): ", "", h.text)[:80]
+    return list(out.items())[:limit]
+
+
 # --------------------------------------------------------------------------
 # Ampel
 # --------------------------------------------------------------------------
@@ -131,7 +181,7 @@ def earlier_text(found: list[tuple[Case, list[str]]], limit: int = 3) -> str:
 STEPS = re.compile(r"^\s*(?:1[.)]|step 1\b)|\bsteps\b|\breproduc|\bnachstell|\bschritte?\b", re.I | re.M)
 
 
-def checklist(r: rp.Report, german: list[str], found: list | None = None) -> tuple[str, list[str]]:
+def checklist(r: rp.Report, german: list[str], found: list | None = None, beginner: bool = False) -> tuple[str, list[str]]:
     """(Farbe, Hinweise). rot = so nicht melden, gelb = besser ergänzen, grün = fertig. german: noch deutsche Zeilen."""
     red, yellow = [], []
     loc = r.what_where.startswith("localisation/")          # Textkorrekturen brauchen keinen Spielstand
@@ -142,7 +192,9 @@ def checklist(r: rp.Report, german: list[str], found: list | None = None) -> tup
     if not r.mod_version.strip():
         red.append("Mod-Version fehlt")
     if german:
-        red.append("Noch deutsch (Forum ist englisch) – „🌐 Felder ins Englische“ klicken oder anpassen. Spieltexte in „…“ dürfen "
+        red.append("Noch deutsch. Das Forum ist englisch, bitte umschreiben. Texte aus dem Spiel in Anführungszeichen dürfen bleiben:"
+                   if beginner else
+                   "Noch deutsch (Forum ist englisch) – „🌐 Felder ins Englische“ klicken oder anpassen. Spieltexte in „…“ dürfen "
                    "deutsch bleiben:")
         red += [f"    {g}" for g in german[:4]]
     if not loc:
@@ -154,7 +206,7 @@ def checklist(r: rp.Report, german: list[str], found: list | None = None) -> tup
             yellow.append("Screenshot fehlt")
         if not r.recent_action.strip() and not STEPS.search(r.problem):
             yellow.append("Schritte zum Nachstellen fehlen: „Letzte Aktion“ ausfüllen oder im Problem nummerieren (1., 2., …)")
-    if r.is_short() and not r.summary.strip():
+    if r.is_short() and not r.summary.strip() and not beginner:
         yellow.append("Beitrag ist gekürzt: Kurzfassung ausfüllen")
     if found:
         yellow += earlier_text(found).split("\n")

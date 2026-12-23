@@ -25,7 +25,6 @@ from lang import tr
 
 tr_ = tr                    # in ReportPage.__init__ heißt ein Rahmen „tr“
 
-SAVE_ROOT = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris" / "save games"
 
 
 # ==========================================================================
@@ -50,7 +49,7 @@ class ReportPage:
         "recent_event": "z. B. STH_borg.1007",
     }
     # Code, `Schlüssel` und Spieltexte in „…“ werden beim Übersetzen nicht angefasst
-    PROTECT = re.compile(r"```.*?```|`[^`\n]+`|„[^“”\n]*[“”]|»[^«\n]*«", re.S)
+    PROTECT = re.compile(r"```.*?```|`[^`\n]+`|„[^“”\n]*[“”]|»[^«\n]*«|“[^”\n]*”|\"[^\"\n]+\"", re.S)
 
     def __init__(self, app, page: ttk.Frame):
         self.app = app
@@ -58,6 +57,7 @@ class ReportPage:
         self.shots: list[Path] = []
         self.vars: dict[str, tk.StringVar] = {}
         self._parts: list[str] = []
+        self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
         left = ttk.Frame(pan, padding=(0, 0, 8, 0))
@@ -271,6 +271,13 @@ class ReportPage:
         if opts and not self.cmb_log.get():
             self.cmb_log.set(opts[0])
 
+    def use_log(self, path: Path):
+        """Dieses error.log anhängen (Fall aus dem Reiter Log-Fehler)."""
+        self.refresh_logs()
+        want = f"backup/{path.name}" if path.parent.name == "backup" else "error.log"
+        self.cmb_log.set(next((v for v in self.cmb_log.cget("values") if str(v).startswith(want)), self.cmb_log.get()))
+        self.var_log.set(True)
+
     def _log_needles(self) -> list[str]:
         app = self.app
         desc = app.txt_desc.get("1.0", "end")
@@ -331,14 +338,14 @@ class ReportPage:
         self.preview()
 
     def add_newest_save(self):
-        newest = rp.newest_saves(SAVE_ROOT, 1)
+        newest = rp.newest_saves(self.app.save_root, 1)
         if newest:
             self.add_save(newest[0])
         else:
-            messagebox.showinfo("Spielstand", f"Keine Spielstände gefunden in\n{SAVE_ROOT}")
+            messagebox.showinfo("Spielstand", f"Keine Spielstände gefunden in\n{self.app.save_root}")
 
     def pick_saves(self):
-        for p in filedialog.askopenfilenames(initialdir=str(SAVE_ROOT), filetypes=[("Spielstand", "*.sav")]):
+        for p in filedialog.askopenfilenames(initialdir=str(self.app.save_root), filetypes=[("Spielstand", "*.sav")]):
             self.add_save(Path(p))
 
     def add_shot(self, p: Path):
@@ -444,6 +451,11 @@ class ReportPage:
                                                                            else de.strip()) + note) if x))
             if fix:
                 self._set(self.txt["fix"], fix.group(1).strip())
+            # Kurzfassung der KI nur als Vorschlag in ein leeres Feld, nie bei widerlegter Analyse
+            idea = bugsearch.summary_of(analysis)
+            if idea and getattr(app, "_verdict", "") != "WIDERLEGT" and self.txt["summary"].get("1.0", "end").strip() in ("", self._idea):
+                self._idea = idea
+                self._set(self.txt["summary"], idea)
         img = app.var_image.get().strip()
         if img:
             self.add_shot(Path(img))
@@ -515,7 +527,7 @@ class ReportPage:
         for k, v in raw.items():
             masked = self._mask(v, self._tr_store)
             rest = re.sub(r"⟦\d+⟧", "", masked)
-            if not re.search(r"[A-Za-zÄÖÜäöüß]{2,}", rest) or v.strip() in self.MAPS:
+            if not re.search(r"[A-Za-zÄÖÜäöüß]{2,}", rest) or v.strip() in (*self.MAPS, self._idea):
                 continue                       # nur Code/Spieltext oder feste Auswahl -> bleibt wie es ist
             fields[k] = masked
             self._tr_tokens[k] = re.findall(r"⟦\d+⟧", masked)
@@ -599,7 +611,7 @@ class ReportPage:
         import dataclasses
         left = rp.german_left(dataclasses.replace(r, boxed=False).body() + "\n" + r.title)   # Kasten nicht prüfen-blind
         p = self.app.pal
-        light, notes = cs.checklist(r, left, self._earlier())
+        light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger")
         head, colour = {"rot": ("● Noch nicht melden", "bad"), "gelb": ("● Kann raus, besser wäre mehr", "warn"),
                         "grün": ("● Vollständig, kann gemeldet werden", "ok")}[light]
         self.lbl_light.configure(text=head, foreground=p[colour])
@@ -628,7 +640,7 @@ class ReportPage:
     def _earlier(self) -> list:
         app = self.app
         case = {"desc": app.txt_desc.get("1.0", "end"), "terms": app.var_terms.get(), "bugreport": self.export(),
-                "hits": [vars(h) for h in app.bug_hits]}
+                "hits": [vars(h) for h in app.bug_hits], "log_ids": app._log_ids}
         return cs.earlier(cs.case_names(case), app.known_cases, app.case_id(create=False))
 
     def show_status(self):
@@ -663,8 +675,13 @@ class ReportPage:
         self.set_status("gemeldet" if self.link and self.status in ("", "Entwurf") else self.status)
 
     def open_link(self):
-        if cs.DISCORD_LINK.fullmatch(self.link):
-            webbrowser.open(self.link)
+        self.show_post(self.link)
+
+    def show_post(self, link: str):
+        """Beitrag in der Discord-App zeigen, ohne App im Browser."""
+        if cs.DISCORD_LINK.fullmatch(link):
+            if not winhelp.open_in_discord(link):
+                webbrowser.open(link)
         else:
             self.app.var_info.set("Kein Link zum Beitrag eingetragen. In Discord: Rechtsklick auf den Beitrag → Link kopieren.")
 
