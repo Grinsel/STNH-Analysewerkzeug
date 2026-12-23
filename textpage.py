@@ -1,0 +1,483 @@
+"""Reiter „Texte & Vorschau“: im Spiel gesehene Texte suchen, ansehen, korrigieren und gesammelt melden."""
+from __future__ import annotations
+
+import re
+import threading
+import time
+import tkinter as tk
+from pathlib import Path
+from tkinter import ttk, messagebox
+
+import preview as pv
+from lang import tr
+
+STATUS_TAG = {"fehlt EN + DE": "FEHLT_BEIDE", "DE fehlt": "FEHLT_DE", "EN fehlt": "FEHLT_BESCHREIBUNG",
+              "unübersetzt": "UNUEBERSETZT"}
+STATUS_EN = {"fehlt EN + DE": "missing in English and German", "DE fehlt": "German entry missing",
+             "EN fehlt": "English entry missing", "unübersetzt": "German entry is identical to the English text",
+             "gleich (Eigenname?)": "German entry is identical to the English text",
+             "übersetzt": "wording corrected"}
+LANGS = (("german", "DE"), ("english", "EN"))
+INLINE_LIMIT = 1300          # so viele Zeichen Korrekturen stehen direkt im Beitrag, mehr kommt als Datei
+
+
+class TextPage:
+    def __init__(self, app, page: ttk.Frame):
+        self.app = app
+        self.cat: pv.Catalog | None = None
+        self.key = ""
+        self.info: pv.Info | None = None
+        self.orig = {"german": "", "english": ""}
+        self._imgs: list[tk.PhotoImage] = []           # Referenzen, sonst löscht Tk die Bilder
+        self._icons: dict[str, tk.PhotoImage | None] = {}
+        self._picture: tuple[str, tk.PhotoImage | None, str] = ("", None, "")
+        self._after = None
+
+        top = ttk.Frame(page)
+        top.pack(fill="x")
+        ttk.Label(top, text="Text oder Schlüssel:").pack(side="left")
+        self.btn = ttk.Button(top, text="🔎  Suchen", style="Accent.TButton", command=self.search)
+        self.btn.pack(side="right")
+        self.var_prob = tk.BooleanVar(value=False)
+        ttk.Checkbutton(top, text="nur fehlende / unübersetzte", variable=self.var_prob).pack(side="right", padx=8)
+        self.var_q = tk.StringVar()
+        ent = ttk.Entry(top, textvariable=self.var_q)
+        ent.pack(side="left", fill="x", expand=True, padx=6)
+        ent.bind("<Return>", lambda e: self.search())
+        ttk.Label(page, style="Muted.TLabel", wraplength=1400, justify="left",
+                  text="Text so eingeben, wie er im Spiel steht (z. B. Trace Fleet Deployments), oder einen Schlüssel. "
+                       "Alles ohne KI – nur „Lokal übersetzen“ benutzt das lokale Modell.").pack(anchor="w", pady=(4, 6))
+
+        pan = ttk.PanedWindow(page, orient="horizontal")
+        pan.pack(fill="both", expand=True)
+        left = ttk.Frame(pan, padding=(0, 0, 8, 0))
+        right = ttk.Frame(pan, padding=(8, 0, 0, 0))
+        pan.add(left, weight=1)
+        pan.add(right, weight=1)
+
+        # --- unten links zuerst packen, damit nichts verdrängt wird
+        coll = ttk.Frame(left)
+        coll.pack(side="bottom", fill="x")
+        ttk.Label(coll, text="Sammlung (liegt in der Testmod, STNH bleibt unverändert)", style="Head.TLabel").pack(
+            anchor="w", pady=(8, 2))
+        self.lst = tk.Listbox(coll, height=5, relief="flat", highlightthickness=0, selectmode="extended",
+                              exportselection=False)
+        self.lst.pack(fill="x")
+        self.lst.bind("<Double-1>", lambda e: self._open_selected())
+        cb = ttk.Frame(coll)
+        cb.pack(fill="x", pady=4)
+        ttk.Button(cb, text="→ Bugreport", style="Accent.TButton", command=self.to_report).pack(side="right")
+        ttk.Button(cb, text="Ansehen", command=self._open_selected).pack(side="left")
+        ttk.Button(cb, text="Herausnehmen", command=self.remove).pack(side="left", padx=4)
+        ttk.Button(cb, text="✓ im Spiel geprüft", command=lambda: self.mark("ok")).pack(side="left")
+        app.texts_extra = getattr(app, "texts_extra", []) + [self.lst]
+
+        edit = ttk.Frame(left)
+        edit.pack(side="bottom", fill="x")
+        self.var_head = tk.StringVar(value="Korrektur")
+        ttk.Label(edit, textvariable=self.var_head, style="Head.TLabel").pack(anchor="w", pady=(8, 2))
+        self.txt = {}
+        for lang, label in (("english", "Englisch"), ("german", "Deutsch")):
+            r = ttk.Frame(edit)
+            r.pack(fill="x", pady=1)
+            ttk.Label(r, text=label, width=9).pack(side="left", anchor="n")
+            t = app._textbox(r, height=3, mono=False)
+            t.master.pack(side="left", fill="x", expand=True)
+            t.bind("<KeyRelease>", lambda e: self._later())
+            self.txt[lang] = t
+        eb = ttk.Frame(edit)
+        eb.pack(fill="x", pady=4)
+        ttk.Button(eb, text="＋ In die Sammlung", style="Accent.TButton", command=self.save).pack(side="left")
+        self.btn_tr = ttk.Button(eb, text="🖥 Lokal übersetzen", command=self.translate)
+        self.btn_tr.pack(side="left", padx=4)
+        ttk.Button(eb, text="↺ Original", command=self.reset).pack(side="left")
+        self.badge = ttk.Label(eb, text="", style="Badge.TLabel")
+        self.badge.pack(side="right")
+
+        self.tree = app._tree(left, [("status", "Status", 130, False), ("key", "Schlüssel", 260, True),
+                                     ("de", "Deutsch", 240, True), ("en", "Englisch", 240, True)])
+        self.tree.configure(height=6, selectmode="browse")
+        self.tree.bind("<<TreeviewSelect>>", lambda e: self._picked())
+
+        ttk.Label(right, text="Vorschau", style="Head.TLabel").pack(anchor="w", pady=(0, 2))
+        self.view = app._textbox(right, mono=False)
+        self.view.master.pack(fill="both", expand=True)
+        app.texts.remove(self.view)                    # immer dunkel wie im Spiel, sonst sind die Farben unlesbar
+        v = self.view
+        v.configure(bg="#14181f", fg="#e3e3e3", insertbackground="#14181f", selectbackground="#3d5a80",
+                    highlightthickness=0, spacing1=2)
+        v.tag_configure("title", font=("Segoe UI", 13, "bold"), foreground="#ffffff")
+        v.tag_configure("role", font=("Segoe UI", 9, "bold"), foreground="#79b8ff", spacing1=10)
+        v.tag_configure("key", font=("Consolas", 9), foreground="#8b949e")
+        v.tag_configure("fact", foreground="#8b949e")
+        v.tag_configure("cmd", font=("Consolas", 9), foreground="#c9a0ff", underline=True)
+        v.tag_configure("bad", foreground="#f85149")
+        v.tag_configure("code", font=("Consolas", 9), foreground="#c9d1d9")
+        v.insert("1.0", tr("Links einen Text suchen und anklicken."))
+        self.refresh()
+
+    # ---------- Suche ----------
+    def _catalog(self) -> pv.Catalog:
+        """Im Hintergrund-Thread aufrufen."""
+        app = self.app
+        app._ensure_index(self._mod, self._game)
+        if self.cat is None or self.cat.s is not app.search:
+            self.cat = None
+            self._icons.clear()
+            self.cat = pv.Catalog(app.search, self._game, lambda m: app.q.put(("info", m)))
+        return self.cat
+
+    def search(self, query: str = "", exact: bool = False):
+        app = self.app
+        q = (query or self.var_q.get()).strip().strip("„“\"")
+        if len(q) < 2:
+            messagebox.showinfo("Texte", "Bitte einen Text oder Schlüssel eingeben (mindestens zwei Zeichen).")
+            return
+        if getattr(app, "_busy", False):
+            app.var_info.set("Es läuft gerade noch etwas – bitte kurz warten.")
+            return
+        self.var_q.set(q)
+        app.check_mod_version()
+        self._mod, self._game = app._paths()
+        only = self.var_prob.get() and not exact
+        app._set_busy(True, "Suche Text …")
+
+        def work():
+            try:
+                cat = self._catalog()
+                res = [(cat.status(q), q, cat.raw("german", q) or "", cat.raw("english", q) or "")] if exact \
+                    else cat.search_text(q, only)
+                app.q.put(("callback", lambda: self._found(res)))
+            except Exception as exc:  # noqa: BLE001
+                app.q.put(("error", f"Textsuche fehlgeschlagen: {exc}"))
+        threading.Thread(target=work, daemon=True).start()
+
+    def open_key(self, key: str):
+        """Von anderen Reitern: diesen Schlüssel zeigen."""
+        self.app.main.select(self.app.page_text)
+        self.search(key, exact=True)
+
+    def relabel(self):
+        """Nach einem Sprachwechsel: Statuswörter und Vorschau neu beschriften."""
+        for iid, row in zip(self.tree.get_children(), getattr(self, "_res", [])):
+            self.tree.set(iid, "status", tr(row[0]))
+        if self.info:
+            self.render()
+        else:
+            self.view.delete("1.0", "end")
+            self.view.insert("1.0", tr("Links einen Text suchen und anklicken."))
+
+    def _found(self, res):
+        self._res = res
+        self.tree.delete(*self.tree.get_children())
+        for i, (st, key, de, en) in enumerate(res):
+            self.tree.insert("", "end", iid=str(i), tags=(STATUS_TAG.get(st, ""),),
+                             values=(tr(st), key, de.replace("\\n", " ")[:160], en.replace("\\n", " ")[:160]))
+        self.app._set_busy(False, f"{len(res)} Treffer" + (" (nur die besten gezeigt)" if len(res) >= 300 else "")
+                           if res else "Kein Text gefunden. Tipp: nur zwei, drei Wörter ohne Zahlen und Namen "
+                                       "eingeben – diese setzt das Spiel erst ein.")
+        if res:
+            self.tree.selection_set("0")
+            self.tree.focus("0")
+
+    def _picked(self):
+        sel = self.tree.selection()
+        if sel and self.cat:
+            self.show(str(self.tree.set(sel[0], "key")))
+
+    # ---------- Anzeige ----------
+    def show(self, key: str):
+        cat = self.cat
+        self.key = key
+        self.info = cat.info(key)
+        mine = self.tm.loc_entries().get(key, {}) if self.tm.exists else {}
+        for lang, _ in LANGS:
+            self.orig[lang] = cat.raw(lang, key) or ""
+            self.app._set_text(self.txt[lang], mine.get(lang) or self.orig[lang])
+        self.var_head.set(f"Korrektur: {key}" + ("  (steht schon in der Testmod)" if mine else ""))
+        self._load_picture()
+        self.render()
+
+    def _load_picture(self):
+        i = self.info
+        if not i.image:
+            self._picture = ("", None, i.note)
+            return
+        try:
+            png, w, h = pv.load_image(i.image, i.frame, i.frames)
+            img = tk.PhotoImage(data=png)
+            room = max(300, self.view.winfo_width() - 30)
+            if w > room:
+                img = img.subsample(-(-w // room))
+            self._picture = (i.image_name, img, i.note)
+        except (OSError, ValueError, tk.TclError, IndexError) as exc:
+            self._picture = (i.image_name, None, f"⚠ Bild nicht lesbar: {i.image.name} ({exc})")
+
+    def _icon(self, name: str) -> tk.PhotoImage | None:
+        name = name.split("|")[0]
+        if name not in self._icons:
+            img = None
+            p, frames, _ = self.cat.sprite("GFX_text_" + name)
+            if p:
+                try:
+                    png, w, h = pv.load_image(p, 1, frames)
+                    if h <= 40 and w <= 60:
+                        img = tk.PhotoImage(data=png)
+                except (OSError, ValueError, tk.TclError, IndexError):
+                    pass
+            self._icons[name] = img
+        return self._icons[name]
+
+    def _later(self):
+        if self._after:
+            self.app.after_cancel(self._after)
+        self._after = self.app.after(300, self.render)
+
+    def _value(self, lang: str) -> str:
+        t = self.txt[lang].get("1.0", "end-1c").strip("\n")
+        return t.replace("\r", "").replace("\n", "\\n")
+
+    def _write(self, lang: str, text: str):
+        v = self.view
+        for kind, s, col in self.cat.segments(lang, text):
+            if kind == "icon":
+                img = self._icon(s)
+                if img:
+                    v.image_create("end", image=img)
+                else:
+                    v.insert("end", f"◆{s}", "cmd")
+                v.insert("end", " ")
+            elif kind == "befehl":
+                v.insert("end", s, "cmd")
+            else:
+                tag = f"c{col}" if col else ""
+                if tag:
+                    v.tag_configure(tag, foreground=col)
+                v.insert("end", s, tag)
+        v.insert("end", "\n")
+
+    def render(self):
+        self._after = None
+        i, v = self.info, self.view
+        if not i or not self.cat:
+            return
+        v.delete("1.0", "end")
+        v.insert("end", f"{tr(i.kind)}\n", "title")
+        name, img, note = self._picture
+        if img:
+            v.image_create("end", image=img, pady=6)
+            v.insert("end", f"\n{name}\n", "key")
+        if note:
+            v.insert("end", tr(note) + "\n", "bad" if note.startswith("⚠") else "fact")
+        for a, b in i.facts:
+            v.insert("end", f"{tr(a)}: ", "fact")
+            v.insert("end", tr(b) + "\n")
+        fixes = self.tm.loc_entries() if self.tm.exists else {}
+        for role, key in i.texts:
+            v.insert("end", f"{tr(role)}  ", "role")
+            v.insert("end", key + ("  ◀" if key == self.key else "") + "\n", "key")
+            for lang, short in LANGS:
+                text = self._value(lang) if key == self.key else \
+                    fixes.get(key, {}).get(lang) or self.cat.raw(lang, key)
+                v.insert("end", f"{short}  ", "fact")
+                if text:
+                    self._write(lang, text)
+                else:
+                    v.insert("end", tr("fehlt – im Spiel steht der Schlüssel oder nichts") + "\n", "bad")
+        if i.places:
+            v.insert("end", tr("Kommt vor in") + "\n", "role")
+            for rel, no, line in i.places:
+                v.insert("end", f"{rel} : {no}\n", "key")
+                v.insert("end", f"    {line}\n", "code")
+        v.insert("end", "\n" + tr("Lila unterstrichen = setzt das Spiel erst zur Laufzeit ein. "
+                                "Nachbildung: Schrift und Aufteilung sind im Spiel anders.") + "\n", "fact")
+
+    def reset(self):
+        for lang, _ in LANGS:
+            self.app._set_text(self.txt[lang], self.orig[lang])
+        self.render()
+
+    # ---------- Übersetzen ----------
+    def translate(self):
+        en = self._value("english")
+        if not self.key or not en.strip():
+            messagebox.showinfo("Übersetzen", "Erst einen Eintrag mit englischem Text auswählen.")
+            return
+        key, before = self.key, self.txt["german"].get("1.0", "end-1c")
+        target = self.txt["german"]
+
+        def job(complete):
+            try:
+                return complete("ollama", pv.translation_prompt(self.cat, key, en, self.info))
+            except Exception:
+                self.app.q.put(("callback", lambda: self.key == key and self.app._set_text(target, before)))
+                raise
+
+        def done(text: str):
+            if self.key != key:
+                return
+            text = re.sub(r"(?s)<think>.*?</think>", "", text).strip().strip("`").strip()
+            text = re.sub(r'^(?:DE|Deutsch)\s*:\s*', "", text)
+            if len(text) > 1 and text[0] in "\"„“" and text[-1] in "\"“”":
+                text = text[1:-1]
+            text = text.replace("\n", "\\n")
+            self.app._set_text(target, text)
+            bad = pv.check_translation(en, text)
+            self.app.var_info.set("⚠ Übersetzung prüfen – Spielbefehle stimmen nicht: " + bad if bad else
+                                  "Übersetzungsvorschlag steht im Feld „Deutsch“ – bitte lesen und erst dann übernehmen.")
+            self.render()
+        self.app.run_ai("ollama", "", target, self.badge, done, job=job)
+
+    # ---------- Sammlung ----------
+    @property
+    def tm(self):
+        return self.app.testmod_page.tm
+
+    def _case(self, create: bool = False) -> str:
+        c = self.app.cfg.get("texte_case", "")
+        if not c and create:
+            c = self.app.cfg["texte_case"] = "TEXTE-" + time.strftime("%Y-%m-%d_%H%M%S")
+            self.app.save_cfg()
+        return c
+
+    def _keys(self) -> list[str]:
+        case = self._case()
+        t = self.tm
+        if not case or not t.exists:
+            return []
+        return [k for k in t.loc_entries() if t.meta("loc", k).get("case") == case]
+
+    def refresh(self):
+        self.lst.delete(0, "end")
+        if not hasattr(self.app, "testmod_page"):
+            return
+        t = self.tm
+        loc = t.loc_entries() if t.exists else {}
+        for k in self._keys():
+            mark = {"ok": "✓", "fail": "✗"}.get(t.result("loc", k), "–")
+            self.lst.insert("end", f"{mark} {k}  –  " + " | ".join(
+                f"{short}: {loc[k][lang][:70]}" for lang, short in LANGS if loc[k].get(lang)))
+
+    def _sel(self) -> list[str]:
+        keys = self._keys()
+        return [keys[i] for i in self.lst.curselection() if i < len(keys)]
+
+    def _open_selected(self):
+        sel = self._sel()
+        if sel:
+            self.search(sel[0], exact=True)
+
+    def save(self):
+        if not self.key:
+            messagebox.showinfo("Texte", "Erst links einen Text auswählen.")
+            return
+        page = self.app.testmod_page
+        have = self.tm.loc_entries().get(self.key, {}) if self.tm.exists else {}
+        texts = {l: self._value(l) for l, _ in LANGS}
+        texts = {l: t for l, t in texts.items() if t.strip() and (t != self.orig[l] or l in have)}
+        if not texts:
+            messagebox.showinfo("Texte", "Es wurde noch nichts geändert.")
+            return
+        de, en = self._value("german"), self._value("english")
+        if "german" in texts and en.strip():
+            bad = pv.check_translation(en, de)
+            if bad and not messagebox.askyesno(
+                    "Spielbefehle", "Deutsch und Englisch enthalten verschiedene Spielbefehle ([…], $…$, £…£, §):\n\n"
+                                    f"{bad}\n\nIm Spiel kann dadurch etwas fehlen. Trotzdem übernehmen?"):
+                return
+        if not self.orig["german"] and not self.orig["english"] and not have and not page.confirm_new(self.key):
+            return
+        if not page._ensure():
+            return
+        t = self.tm
+        case = self._case(create=True)
+        t.set_loc(self.key, texts, case=case)
+        other = t.meta("loc", self.key).get("case", "")
+        self.app.jlog("Texte: Korrektur gesammelt", "\n".join(f"{l}: {x}" for l, x in texts.items()),
+                      meta={"Schlüssel": self.key})
+        self.refresh()
+        self.render()
+        self.app.var_info.set(
+            f"In der Sammlung: {self.key} ({len(self._keys())} Texte). Zum Prüfen das Spiel neu starten."
+            if other == case else f"{self.key} gehört schon zu einem anderen Fall – dort aktualisiert (Reiter Testmod).")
+
+    def remove(self):
+        keys = self._sel()
+        if keys and messagebox.askyesno("Sammlung", "Aus der Sammlung und der Testmod nehmen?\n" + "\n".join(keys[:15])):
+            for k in keys:
+                self.tm.remove_loc(k)
+            self.app.jlog("Texte: herausgenommen", meta={"Schlüssel": ", ".join(keys)})
+            self.refresh()
+
+    def mark(self, result: str):
+        keys = self._sel()
+        if not keys:
+            messagebox.showinfo("Sammlung", "Bitte die Texte anklicken, die du im Spiel gesehen hast "
+                                            "(Strg/Umschalt für mehrere).")
+            return
+        for k in keys:
+            self.tm.mark("loc", k, result, "")
+        self.refresh()
+
+    # ---------- Bugreport ----------
+    def to_report(self):
+        keys = self._sel() or self._keys()
+        if not keys:
+            messagebox.showinfo("Sammlung", "Die Sammlung ist leer. Erst Texte korrigieren und "
+                                            "„＋ In die Sammlung“ drücken.")
+            return
+        app, t = self.app, self.tm
+        untested = [k for k in keys if t.result("loc", k) != "ok"]
+        idx = app.testmod_page._index()
+        loc = t.loc_entries()
+
+        def status(k):
+            e, d = idx.entries["english"].get(k), idx.entries["german"].get(k)
+            return ("fehlt EN + DE" if not e and not d else "DE fehlt" if not d else "EN fehlt" if not e else
+                    "unübersetzt" if e.text == d.text else "übersetzt")
+        lines = []
+        for k in keys[:12]:
+            e = idx.entries["german"].get(k) or idx.entries["english"].get(k)
+            lines.append(f"- `{k}` – {STATUS_EN[status(k)]}" + (f" (`{e.file.split('/')[-1]}`, line {e.line})" if e else ""))
+        if len(keys) > 12:
+            lines.append(f"- … and {len(keys) - 12} more, see attached file")
+        block = app.testmod_page._loc_block(keys, loc)
+
+        app.new_case()                                 # eigener Fall, nichts wird überschrieben
+        case = app.case_id()
+        app._set_text(app.txt_desc, f"Lokalisierung – {len(keys)} Textkorrektur(en)")
+        page = app.report_page
+        page.vars["title"].set(f"Localisation: {len(keys)} text corrections" if len(keys) > 1
+                               else f"Localisation: {keys[0]}")
+        langs = [l for l in ("german", "english") if any(loc[k].get(l) for k in keys)]
+        page.vars["what_where"].set(", ".join(f"localisation/{l}" for l in langs))
+        areas = app.cfg.get("zustaendig", {})
+        page.vars["area"].set(f"loc ({areas['loc']})" if "loc" in areas else "")
+        page._set(page.txt["problem"], "Texts seen in game that are missing, untranslated or wrong:\n" + "\n".join(lines))
+        if len(block) <= INLINE_LIMIT:
+            page._set(page.txt["fix"], "Corrected entries:\n" + block)
+        else:
+            page.files = self._write_files(keys, loc, langs)
+            page._set(page.txt["fix"], f"All {len(keys)} corrected entries are attached as .yml "
+                                       "(same keys, ready to copy into the localisation files).")
+        page.var_tested.set(not untested)
+        page.var_log.set(False)
+        t.set_case("loc", keys, case)                  # gemeldet: gehört jetzt zu diesem Fall
+        page.preview()
+        app.main.select(app.page_rep)
+        app.jlog("Texte → Bugreport", block, meta={"Schlüssel": len(keys), "ungeprüft": len(untested)})
+        app.save_case()
+        self.refresh()
+        app.var_info.set(f"{len(keys)} Text(e) im Bugreport" + (f" – {len(untested)} davon nicht als im Spiel geprüft "
+                         "markiert, der Bericht sagt darum nicht „tested“" if untested else ""))
+
+    def _write_files(self, keys, loc, langs) -> list[Path]:
+        folder = self.app.app_dir / "bugreports" / "_anhang"
+        folder.mkdir(parents=True, exist_ok=True)
+        stamp, out = time.strftime("%Y-%m-%d_%H%M%S"), []
+        for lang in langs:
+            rows = [f' {k}:0 "{loc[k][lang]}"' for k in keys if loc[k].get(lang)]
+            p = folder / f"text_corrections_{stamp}_l_{lang}.yml"
+            p.write_text(f"l_{lang}:\n" + "\n".join(rows) + "\n", encoding="utf-8-sig")
+            out.append(p)
+        return out

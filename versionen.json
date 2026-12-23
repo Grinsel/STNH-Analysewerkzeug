@@ -1,0 +1,163 @@
+[
+ {
+  "version": "1.6",
+  "datum": "23.12.2026",
+  "de": [
+   "Neuer Unterreiter „Abhängigkeiten“ in der Fehlersuche (Idee von G-Man): wer ein Event auslöst, was es braucht, was es setzt und was es auslöst – mit Datei und Zeile, zum Aufklappen, ohne KI. Nebensächliches ist ausgeblendet.",
+   "Zu jedem Fall wird die vollständige Liste als CSV im Debug-Ordner gespeichert. Die KI bekommt eine Kurzfassung.",
+   "Knopf „Wiki“ öffnet das Event im STNH-Wiki.",
+   "Standardpfade gelten für jeden Windows-Benutzer."
+  ],
+  "en": [
+   "New sub-tab ‘Dependencies’ in Bug hunting (G-Man’s idea): what triggers an event, what it needs, what it sets and what it triggers – with file and line, expandable, without AI. Minor entries are hidden.",
+   "For every case the complete list is saved as CSV in the debug folder. The AI receives a short version.",
+   "‘Wiki’ button opens the event in the STNH wiki.",
+   "Default paths work for any Windows user."
+  ],
+  "fi": [
+   "Uusi alivälilehti ”Riippuvuudet” vianetsinnässä (G-Manin idea): mikä laukaisee eventin, mitä se vaatii, mitä se asettaa ja mitä se laukaisee – tiedosto ja rivi, avattavissa, ilman tekoälyä. Vähäpätöiset on piilotettu.",
+   "Jokaisesta tapauksesta tallennetaan täydellinen luettelo CSV-tiedostona debug-kansioon. Tekoäly saa lyhennelmän.",
+   "”Wiki”-painike avaa eventin STNH-wikissä.",
+   "Oletuspolut toimivat kaikille Windows-käyttäjille."
+  ]
+ },
+ {
+  "version": "1.5",
+  "datum": "23.12.2026",
+  "de": [
+   "Bugreport passt in möglichst wenige Discord-Nachrichten (bis knapp 2000 Zeichen). Codeblöcke, Tabellen und Überschriften werden möglichst nicht zerrissen.",
+   "Nachrichten-Knöpfe überlappen nicht mehr: eigene Zeile mit Umbruch, Anzeige „1835/2000“."
+  ],
+  "en": [
+   "The bug report fits into as few Discord messages as possible (up to just under 2000 characters). Code blocks, tables and headings are kept together where possible.",
+   "Message buttons no longer overlap: separate row that wraps, showing ‘1835/2000’."
+  ],
+  "fi": [
+   "Vikaraportti mahtuu mahdollisimman harvaan Discord-viestiin (enintään hieman alle 2000 merkkiä). Koodilohkot, taulukot ja otsikot pidetään koossa, jos mahdollista.",
+   "Viestipainikkeet eivät enää mene päällekkäin: oma rivittyvä rivi, näyttö ”1835/2000”."
+  ]
+ },
+ {
+  "version": "1.4",
+  "datum": "23.12.2026",
+  "de": [
+   "Oberfläche umschaltbar: Deutsch, britisches Englisch, Finnisch (Flaggen oben rechts). Die Texte stehen in sprachen.json und lassen sich dort verbessern. Die KI erklärt in der gewählten Sprache, der Forumsbeitrag bleibt Englisch.",
+   "Knopf „Version …“ zeigt diese Versionsgeschichte.",
+   "Rückfrage an Claude: Claude bekommt jetzt den aktuellen Stand mit – deine Änderungen in der Testmod, Testergebnisse, Fehlversuche, Log-Zeilen – und darf das Debug-Protokoll des Falls lesen.",
+   "Debug-Protokoll in Runden: Jede Analyse und Rückfrage hat eine Nummer, uebersicht.md zeigt Fragen und Testergebnisse. Der Ordner trägt den Titel des Falls."
+  ],
+  "en": [
+   "Interface can be switched between German, British English and Finnish (flags at the top right). The texts are in sprachen.json and can be improved there. The AI explains in the chosen language; the forum post stays in English.",
+   "‘Version …’ button shows this version history.",
+   "Follow-up for Claude: Claude now receives the current state – your changes in the test mod, test results, failed attempts, log lines – and may read the debug log of the case.",
+   "Debug log in rounds: every analysis and follow-up has a number, uebersicht.md lists questions and test results. The folder carries the title of the case."
+  ],
+  "fi": [
+   "Käyttöliittymän kieli voidaan vaihtaa: saksa, brittienglanti, suomi (liput oikealla ylhäällä). Tekstit ovat tiedostossa sprachen.json, ja niitä voi parantaa siellä. Tekoäly selittää valitulla kielellä, foorumiviesti pysyy englanninkielisenä.",
+   "”Versio …” -painike näyttää tämän versiohistorian.",
+   "Jatkokysymys Claudelle: Claude saa nyt ajantasaisen tilanteen – muutoksesi testimodissa, testitulokset, epäonnistuneet yritykset, lokirivit – ja voi lukea tapauksen debug-lokin.",
+   "Debug-loki kierroksittain: jokaisella analyysilla ja jatkokysymyksellä on numero, uebersicht.md näyttää kysymykset ja testitulokset. Kansion nimessä on tapauksen otsikko."
+  ]
+ },
+ {
+  "version": "1.3",
+  "datum": "23.12.2026",
+  "de": [
+   "Suche folgt der Auslösekette (Schlüssel → On-Action → Event → Effekte); Schlüssel auch aus dem Auftrag, Schreibweise egal.",
+   "Regeln zu Namen und event_target gehen nur noch bei Textfehlern an die KI.",
+   "Skriptprüfung ohne KI; erfundene Dateien, Events und Befehle in der lokalen Analyse werden erkannt.",
+   "Claudes korrigierte Fassung ersetzt eine verworfene lokale Analyse."
+  ],
+  "en": [
+   "Search follows the trigger chain (key → on_action → event → effects); keys are also taken from the task, letter case does not matter.",
+   "Rules about names and event_target are only sent to the AI for text bugs.",
+   "Script check without AI; invented files, events and commands in the local analysis are detected.",
+   "Claude’s corrected version replaces a rejected local analysis."
+  ],
+  "fi": [
+   "Haku seuraa laukaisuketjua (avain → on_action → eventti → efektit); avaimet poimitaan myös tehtävästä, kirjainkoolla ei ole väliä.",
+   "Nimiä ja event_targetia koskevat säännöt lähetetään tekoälylle vain tekstivioissa.",
+   "Skriptien tarkistus ilman tekoälyä; paikallisen analyysin keksimät tiedostot, eventit ja komennot tunnistetaan.",
+   "Clauden korjaama versio korvaa hylätyn paikallisen analyysin."
+  ]
+ },
+ {
+  "version": "1.2",
+  "datum": "22.12.2026",
+  "de": [
+   "Neuer Reiter „Texte & Vorschau“: gesehene Texte suchen, mit Icon und Einbauort ansehen, korrigieren, sammeln, melden.",
+   "Haken „Das ist ein komplexes Thema“: direkt Claude, gründlicher Auftrag, längeres Zeitlimit."
+  ],
+  "en": [
+   "New tab ‘Texts & preview’: find texts seen in the game, view them with icon and location, correct, collect and report them.",
+   "Tick box ‘This is a complex topic’: straight to Claude, thorough task, longer time limit."
+  ],
+  "fi": [
+   "Uusi välilehti ”Tekstit ja esikatselu”: hae pelissä nähtyjä tekstejä, katso ne kuvakkeen ja sijainnin kanssa, korjaa, kerää ja raportoi.",
+   "Valintaruutu ”Tämä on monimutkainen aihe”: suoraan Claudelle, perusteellinen tehtävä, pidempi aikaraja."
+  ]
+ },
+ {
+  "version": "1.1",
+  "datum": "22.12.2026",
+  "de": [
+   "Spielstand-Vergleich mit Abgleich, ob das Event seine Belohnung vergeben hat.",
+   "Reiter „Mod-Versionen“: Was ist neu, mit Bezug zu Fällen und Testmod.",
+   "Rückfragen an Claude im selben Fall.",
+   "Neue Beta-Version wird erkannt; ein neuer Fall trägt immer die aktuell installierte Version ein.",
+   "Knöpfe werden bei schmalem Fenster nicht mehr verdrängt."
+  ],
+  "en": [
+   "Save comparison, including a check whether the event granted its reward.",
+   "‘Mod versions’ tab: what is new, linked to your cases and the test mod.",
+   "Follow-up questions for Claude within the same case.",
+   "A new beta version is detected; a new case always uses the installed version.",
+   "Buttons are no longer pushed out of a narrow window."
+  ],
+  "fi": [
+   "Tallennusten vertailu ja tarkistus, antoiko eventti palkintonsa.",
+   "”Modin versiot” -välilehti: mitä uutta, yhdistettynä tapauksiin ja testimodiin.",
+   "Jatkokysymykset Claudelle samassa tapauksessa.",
+   "Uusi betaversio tunnistetaan; uuteen tapaukseen tulee aina asennettu versio.",
+   "Painikkeet eivät enää katoa kapeassa ikkunassa."
+  ]
+ },
+ {
+  "version": "1.0",
+  "datum": "22.12.2026",
+  "de": [
+   "Erster vollständiger Durchlauf mit drei Berichten im Forum: Fehlersuche, Testmod, Bugreport, Lokalisierung.",
+   "Fehlersuche: Bildlesen mit Debug-Schlüssel, vergebene Technologien mit potential, Auftrag an die KI, Prüfer „automatisch“, Abbrechen.",
+   "Testmod: KI-Vorschläge übernehmen, ✓/✗ je Änderung, Warnung bei event_target ohne Speicherung.",
+   "Bugreport: Übersetzung schützt Code und Spieltexte, game.log-Auszug, Schritt-Knopf fürs Forum.",
+   "Debug-Protokoll je Fall, Fälle archivieren."
+  ],
+  "en": [
+   "First complete run with three reports in the forum: bug hunting, test mod, bug report, localisation.",
+   "Bug hunting: reading images with debug key, granted technologies with potential, task for the AI, ‘automatic’ reviewer, cancel.",
+   "Test mod: accept AI suggestions, ✓/✗ per change, warning about unsaved event_target.",
+   "Bug report: translation protects code and game texts, game.log excerpt, step button for the forum.",
+   "Debug log per case, archiving of cases."
+  ],
+  "fi": [
+   "Ensimmäinen täysi läpivienti ja kolme raporttia foorumilla: vianetsintä, testimodi, vikaraportti, lokalisointi.",
+   "Vianetsintä: kuvan luku debug-avaimella, annetut teknologiat ja potential, tehtävä tekoälylle, ”automaattinen” tarkistaja, keskeytys.",
+   "Testimodi: tekoälyn ehdotusten hyväksyntä, ✓/✗ muutoskohtaisesti, varoitus tallentamattomasta event_targetista.",
+   "Vikaraportti: käännös suojaa koodin ja pelitekstit, game.log-ote, vaihepainike foorumia varten.",
+   "Debug-loki tapauksittain, tapausten arkistointi."
+  ]
+ },
+ {
+  "version": "0.x",
+  "datum": "21.12.2026",
+  "de": [
+   "Lokalisierungsscanner, Fehlersuche mit lokaler KI und Claude, Bugreport, Testmod."
+  ],
+  "en": [
+   "Localisation scanner, bug hunting with local AI and Claude, bug report, test mod."
+  ],
+  "fi": [
+   "Lokalisointiskanneri, vianetsintä paikallisella tekoälyllä ja Claudella, vikaraportti, testimodi."
+  ]
+ }
+]

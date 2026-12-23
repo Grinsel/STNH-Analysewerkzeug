@@ -1,0 +1,15 @@
+# Persönliche Daten, Spielstände, Protokolle
+einstellungen.json
+debug/
+faelle/
+bugreports/
+screenshots/
+prompts/
+*.sav
+*.log
+# Dateien aus der Mod (dürfen nicht weitergegeben werden)
+testmod_archiv/
+# Alte Programmstände und Zwischendateien
+_sicherung_*/
+__pycache__/
+*.pyc

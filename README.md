@@ -1,0 +1,43 @@
+# STNH Tool
+
+A desktop helper for beta testers of the Stellaris mod **Star Trek: New Horizons**.
+It finds the script behind a bug, lets you test a fix in a separate small mod, and prepares the report for the forum.
+
+The tool only reads the mod. It never changes the beta.
+
+## What it does
+
+- **Bug hunting** – search by in-game text, key or event ID, follow trigger chains, analyse with a local AI (Ollama) or Claude Code
+- **Dependencies** – what triggers an event, what it needs, what it sets and what it triggers, with file and line (no AI)
+- **Localisation** – missing, untranslated and broken texts
+- **Texts & preview** – look up texts seen in the game and correct them
+- **Test mod** – try fixes in a copy
+- **Bug report** – split into Discord-sized messages, with saves and logs
+- **Mod versions** – what changed between two versions
+
+Interface: German, British English, Finnish. Translations are in `sprachen.json`; corrections are welcome.
+
+## Requirements
+
+- Windows, Python 3.12 or newer (standard library only, no packages to install)
+- Stellaris and a local copy of the mod
+- Optional: [Ollama](https://ollama.com) for the local AI, Claude Code for the cross-check
+
+## Start
+
+Double-click `Starten.bat`, then set the mod folder and the Stellaris folder at the top of the window.
+The full manual is `ANLEITUNG.md` (German).
+
+## Please do not commit
+
+Mod files, saves, logs or debug folders. The mod is not free to redistribute, and `.gitignore` already excludes these folders.
+
+## Credits
+
+- Tool: Spock
+- Idea for the dependency search: G-Man
+- Event pages: [STNH wiki](https://www.stnewhorizons.org/)
+
+## Licence
+
+MIT, see `LICENSE`. This covers the tool only. Star Trek: New Horizons and Stellaris belong to their respective owners.

@@ -1,0 +1,2490 @@
+{
+ "STNH Werkzeug {} – Lokalisierung & Fehlersuche": {
+  "en": "STNH Tool {} – localisation & bug hunting",
+  "fi": "STNH-työkalu {} – lokalisointi ja vianetsintä"
+ },
+ "Versionsgeschichte": {
+  "en": "Version history",
+  "fi": "Versiohistoria"
+ },
+ "installiert": {
+  "en": "installed",
+  "fi": "asennettu"
+ },
+ "☀ Hell": {
+  "en": "☀ Light",
+  "fi": "☀ Vaalea"
+ },
+ "🌙 Dunkel": {
+  "en": "🌙 Dark",
+  "fi": "🌙 Tumma"
+ },
+ "ℹ Version {} – was ist neu?": {
+  "en": "ℹ Version {} – what’s new?",
+  "fi": "ℹ Versio {} – mitä uutta?"
+ },
+ "Bereit.": {
+  "en": "Ready.",
+  "fi": "Valmis."
+ },
+ "⏹ Abbrechen": {
+  "en": "⏹ Cancel",
+  "fi": "⏹ Keskeytä"
+ },
+ "🔎 Fehlersuche": {
+  "en": "🔎 Bug hunting",
+  "fi": "🔎 Vianetsintä"
+ },
+ "🌐 Lokalisierung": {
+  "en": "🌐 Localisation",
+  "fi": "🌐 Lokalisointi"
+ },
+ "👁 Texte & Vorschau": {
+  "en": "👁 Texts & preview",
+  "fi": "👁 Tekstit ja esikatselu"
+ },
+ "🧪 Testmod": {
+  "en": "🧪 Test mod",
+  "fi": "🧪 Testimodi"
+ },
+ "📝 Bugreport": {
+  "en": "📝 Bug report",
+  "fi": "📝 Vikaraportti"
+ },
+ "🔄 Mod-Versionen": {
+  "en": "🔄 Mod versions",
+  "fi": "🔄 Modin versiot"
+ },
+ "🖥  Lokal analysieren": {
+  "en": "🖥  Analyse locally",
+  "fi": "🖥  Analysoi paikallisesti"
+ },
+ "☁  Mit Claude analysieren": {
+  "en": "☁  Analyse with Claude",
+  "fi": "☁  Analysoi Claudella"
+ },
+ "📋 Bild aus Zwischenablage": {
+  "en": "📋 Image from clipboard",
+  "fi": "📋 Kuva leikepöydältä"
+ },
+ "👁 Bild lesen": {
+  "en": "👁 Read image",
+  "fi": "👁 Lue kuva"
+ },
+ "💾 Zwei Spielstände vergleichen …": {
+  "en": "💾 Compare two saves …",
+  "fi": "💾 Vertaa kahta tallennusta …"
+ },
+ "vor und nach dem Fehler – zeigt, was sich bei deinem Reich geändert hat": {
+  "en": "before and after the bug – shows what changed in your empire",
+  "fi": "ennen vikaa ja sen jälkeen – näyttää, mikä imperiumissasi muuttui"
+ },
+ "🔎  Im Mod suchen": {
+  "en": "🔎  Search the mod",
+  "fi": "🔎  Hae modista"
+ },
+ "Art": {
+  "en": "Type",
+  "fi": "Tyyppi"
+ },
+ "Schlüssel": {
+  "en": "Key",
+  "fi": "Avain"
+ },
+ "Text / Codezeile": {
+  "en": "Text / line of code",
+  "fi": "Teksti / koodirivi"
+ },
+ "Datei : Zeile": {
+  "en": "File : line",
+  "fi": "Tiedosto : rivi"
+ },
+ "☁ Fragen": {
+  "en": "☁ Ask",
+  "fi": "☁ Kysy"
+ },
+ "Fundstellen": {
+  "en": "Matches",
+  "fi": "Löydöt"
+ },
+ "KI-Analyse": {
+  "en": "AI analysis",
+  "fi": "Tekoälyanalyysi"
+ },
+ "Fehleranalyse": {
+  "en": "Bug analysis",
+  "fi": "Vika-analyysi"
+ },
+ "Spielstände": {
+  "en": "Saves",
+  "fi": "Tallennukset"
+ },
+ "▶  Scannen": {
+  "en": "▶  Scan",
+  "fi": "▶  Skannaa"
+ },
+ "Status": {
+  "en": "Status",
+  "fi": "Tila"
+ },
+ "Kategorie": {
+  "en": "Category",
+  "fi": "Luokka"
+ },
+ "Fundstelle": {
+  "en": "Location",
+  "fi": "Sijainti"
+ },
+ "Abgebrochen. (Eine laufende Suche oder ein Scan endet im Hintergrund von selbst.)": {
+  "en": "Cancelled. (A running search or scan finishes by itself in the background.)",
+  "fi": "Keskeytetty. (Käynnissä oleva haku tai skannaus päättyy itsestään taustalla.)"
+ },
+ "Fehler": {
+  "en": "Error",
+  "fi": "Virhe"
+ },
+ "Scanne …": {
+  "en": "Scanning …",
+  "fi": "Skannataan …"
+ },
+ "{} Befunde · {}": {
+  "en": "{} findings · {}",
+  "fi": "{} havaintoa · {}"
+ },
+ "Version unbekannt": {
+  "en": "version unknown",
+  "fi": "versio tuntematon"
+ },
+ "{} Zeilen exportiert: {}": {
+  "en": "{} rows exported: {}",
+  "fi": "{} riviä viety: {}"
+ },
+ "Sammelbericht mit {} Einträgen vorbereitet: {}": {
+  "en": "Combined report with {} entries prepared: {}",
+  "fi": "Koosteraportti ({} merkintää) valmisteltu: {}"
+ },
+ "Screenshot wählen": {
+  "en": "Choose screenshot",
+  "fi": "Valitse kuvakaappaus"
+ },
+ "Lese Screenshot mit {} …": {
+  "en": "Reading screenshot with {} …",
+  "fi": "Luetaan kuvakaappausta mallilla {} …"
+ },
+ "Screenshot gelesen in {} s · {} – Ergebnis steht in der Beschreibung.": {
+  "en": "Screenshot read in {} s · {} – the result is in the description.",
+  "fi": "Kuvakaappaus luettu {} sekunnissa · {} – tulos on kuvauksessa."
+ },
+ "Suche im Mod …": {
+  "en": "Searching the mod …",
+  "fi": "Haetaan modista …"
+ },
+ "{}{} Texte, {} Skriptstellen, {} Log-Einträge{} gefunden.": {
+  "en": "Found {}{} texts, {} script locations, {} log entries{}.",
+  "fi": "Löytyi: {}{} tekstiä, {} skriptikohtaa, {} lokimerkintää{}."
+ },
+ "{} Event(s),": {
+  "en": "{} event(s),",
+  "fi": "{} eventtiä,"
+ },
+ ", {} gesicherte Befunde": {
+  "en": ", {} verified findings",
+  "fi": ", {} varmistettua havaintoa"
+ },
+ "Zwei Spielstände wählen (Strg + Klick): vorher und nachher": {
+  "en": "Choose two saves (Ctrl + click): before and after",
+  "fi": "Valitse kaksi tallennusta (Ctrl + napsautus): ennen ja jälkeen"
+ },
+ "Lese Spielstände …": {
+  "en": "Reading saves …",
+  "fi": "Luetaan tallennuksia …"
+ },
+ "Spielstände verglichen: {} ({}) → {} ({}). Geht bei der nächsten Analyse mit an die KI.": {
+  "en": "Saves compared: {} ({}) → {} ({}). Will be sent to the AI with the next analysis.",
+  "fi": "Tallennukset verrattu: {} ({}) → {} ({}). Lähetetään tekoälylle seuraavan analyysin mukana."
+ },
+ "Debug-Ordner: {}": {
+  "en": "Debug folder: {}",
+  "fi": "Debug-kansio: {}"
+ },
+ "Fall geladen: {} (ohne neue KI-Anfrage)": {
+  "en": "Case loaded: {} (no new AI request)",
+  "fi": "Tapaus ladattu: {} (ei uutta tekoälypyyntöä)"
+ },
+ "Fälle aufräumen": {
+  "en": "Tidy up cases",
+  "fi": "Siivoa tapaukset"
+ },
+ "Nein = ALLE Fälle außer dem aktuellen ins Archiv\n\nAbbrechen = nichts tun\n\n(Archiv: Ordner faelle\\_archiv – nichts wird gelöscht, Debug-Protokolle bleiben.)": {
+  "en": "No = archive ALL cases except the current one\n\nCancel = do nothing\n\n(Archive: folder faelle\\_archiv – nothing is deleted, debug logs are kept.)",
+  "fi": "Ei = arkistoi KAIKKI tapaukset paitsi nykyinen\n\nPeruuta = älä tee mitään\n\n(Arkisto: kansio faelle\\_archiv – mitään ei poisteta, debug-lokit säilyvät.)"
+ },
+ "Ja = nur den gewählten Fall ins Archiv:\n  {}\n\nNein = ALLE Fälle außer dem aktuellen ins Archiv\n\nAbbrechen = nichts tun\n\n(Archiv: Ordner faelle\\_archiv – nichts wird gelöscht, Debug-Protokolle bleiben.)": {
+  "en": "Yes = archive only the selected case:\n  {}\n\nNo = archive ALL cases except the current one\n\nCancel = do nothing\n\n(Archive: folder faelle\\_archiv – nothing is deleted, debug logs are kept.)",
+  "fi": "Kyllä = arkistoi vain valittu tapaus:\n  {}\n\nEi = arkistoi KAIKKI tapaukset paitsi nykyinen\n\nPeruuta = älä tee mitään\n\n(Arkisto: kansio faelle\\_archiv – mitään ei poisteta, debug-lokit säilyvät.)"
+ },
+ "{} Fall/Fälle ins Archiv verschoben (faelle\\_archiv).": {
+  "en": "{} case(s) moved to the archive (faelle\\_archiv).",
+  "fi": "{} tapausta siirretty arkistoon (faelle\\_archiv)."
+ },
+ "Neuer Fall begonnen.": {
+  "en": "New case started.",
+  "fi": "Uusi tapaus aloitettu."
+ },
+ "○ Claude Code fehlt": {
+  "en": "○ Claude Code missing",
+  "fi": "○ Claude Code puuttuu"
+ },
+ "KI-Analyse läuft …": {
+  "en": "AI analysis running …",
+  "fi": "Tekoälyanalyysi käynnissä …"
+ },
+ "(Claude arbeitet – die Antwort erscheint am Stück …)": {
+  "en": "(Claude is working – the answer appears all at once …)",
+  "fi": "(Claude työskentelee – vastaus ilmestyy kerralla …)"
+ },
+ "KI-Analyse fertig ({}, {} s · {}){}": {
+  "en": "AI analysis finished ({}, {} s · {}){}",
+  "fi": "Tekoälyanalyysi valmis ({}, {} s · {}){}"
+ },
+ "{} Token ein / {} aus": {
+  "en": "{} tokens in / {} out",
+  "fi": "{} tokenia sisään / {} ulos"
+ },
+ "{} Token ein / {} aus (davon {} aus dem Cache)": {
+  "en": "{} tokens in / {} out ({} of them from cache)",
+  "fi": "{} tokenia sisään / {} ulos (joista {} välimuistista)"
+ },
+ "{} Token ein / {} aus (davon {} aus dem Cache), {} Schritte": {
+  "en": "{} tokens in / {} out ({} of them from cache), {} steps",
+  "fi": "{} tokenia sisään / {} ulos (joista {} välimuistista), {} vaihetta"
+ },
+ "{} Token/s": {
+  "en": "{} tokens/s",
+  "fi": "{} tokenia/s"
+ },
+ "Modell zu {} % im Grafikspeicher": {
+  "en": "{} % of the model in graphics memory",
+  "fi": "mallista {} % näytönohjaimen muistissa"
+ },
+ "Modell zu {} % im Grafikspeicher – der Rest läuft über den Prozessor, deshalb langsam (belegt Stellaris gerade Grafikspeicher?)": {
+  "en": "{} % of the model in graphics memory – the rest runs on the processor, hence slow (is Stellaris using graphics memory?)",
+  "fi": "mallista {} % näytönohjaimen muistissa – loput suoritetaan prosessorilla, siksi hidas (käyttääkö Stellaris näyttömuistia?)"
+ },
+ "In die Zwischenablage kopiert ({} Zeichen).": {
+  "en": "Copied to the clipboard ({} characters).",
+  "fi": "Kopioitu leikepöydälle ({} merkkiä)."
+ },
+ "Text in die Zwischenablage kopiert.": {
+  "en": "Text copied to the clipboard.",
+  "fi": "Teksti kopioitu leikepöydälle."
+ },
+ "Prompt gespeichert ({} Zeichen): {}": {
+  "en": "Prompt saved ({} characters): {}",
+  "fi": "Kehote tallennettu ({} merkkiä): {}"
+ },
+ "Lese Lokalisierung …": {
+  "en": "Reading localisation …",
+  "fi": "Luetaan lokalisointia …"
+ },
+ "Mod-Ordner": {
+  "en": "Mod folder",
+  "fi": "Modin kansio"
+ },
+ "Kein localisation-Ordner gefunden in:\n{}": {
+  "en": "No localisation folder found in:\n{}",
+  "fi": "Localisation-kansiota ei löytynyt:\n{}"
+ },
+ "Sammelbericht": {
+  "en": "Combined report",
+  "fi": "Koosteraportti"
+ },
+ "Erst scannen und filtern – es werden die sichtbaren Einträge gemeldet.": {
+  "en": "Scan and filter first – the visible entries will be reported.",
+  "fi": "Skannaa ja suodata ensin – näkyvät merkinnät raportoidaan."
+ },
+ "Komplexes Thema: „Mit Claude analysieren“ geht auch ohne vorherige Suche. Es startet nichts von selbst – Token kostet erst der Klick.": {
+  "en": "Complex topic: ‘Analyse with Claude’ also works without searching first. Nothing starts by itself – only the click costs tokens.",
+  "fi": "Monimutkainen aihe: ”Analysoi Claudella” toimii myös ilman hakua. Mikään ei käynnisty itsestään – vasta napsautus kuluttaa tokeneita."
+ },
+ "Bitte genau einen Eintrag auswählen.": {
+  "en": "Please select exactly one entry.",
+  "fi": "Valitse täsmälleen yksi merkintä."
+ },
+ "Bildmodell fehlt – PowerShell: ollama pull {}  (danach ↻ klicken)": {
+  "en": "Image model missing – PowerShell: ollama pull {}  (then click ↻)",
+  "fi": "Kuvamalli puuttuu – PowerShell: ollama pull {}  (napsauta sitten ↻)"
+ },
+ "Zwischenablage": {
+  "en": "Clipboard",
+  "fi": "Leikepöytä"
+ },
+ "Nur unter Windows verfügbar.": {
+  "en": "Only available on Windows.",
+  "fi": "Käytettävissä vain Windowsissa."
+ },
+ "In der Zwischenablage ist kein Bild.\nIm Spiel Win + Shift + S drücken und einen Bereich wählen.": {
+  "en": "There is no image on the clipboard.\nIn the game press Win + Shift + S and select an area.",
+  "fi": "Leikepöydällä ei ole kuvaa.\nPaina pelissä Win + Shift + S ja valitse alue."
+ },
+ "Bild lesen": {
+  "en": "Read image",
+  "fi": "Lue kuva"
+ },
+ "Bitte zuerst ein Bild anhängen.": {
+  "en": "Please attach an image first.",
+  "fi": "Liitä ensin kuva."
+ },
+ "Fehlersuche": {
+  "en": "Bug hunting",
+  "fi": "Vianetsintä"
+ },
+ "Bitte zuerst eine Fehlerbeschreibung oder Suchbegriffe eingeben.": {
+  "en": "Please enter a bug description or search terms first.",
+  "fi": "Kirjoita ensin vian kuvaus tai hakusanat."
+ },
+ "Bitte zuerst den Fehler beschreiben.": {
+  "en": "Please describe the bug first.",
+  "fi": "Kuvaile vika ensin."
+ },
+ "Bitte zuerst „Im Mod suchen“ ausführen.": {
+  "en": "Please run ‘Search the mod’ first.",
+  "fi": "Suorita ensin ”Hae modista”."
+ },
+ "Hinweis: Das lokale Modell sieht den Screenshot nicht – nur die Beschreibung.": {
+  "en": "Note: the local model does not see the screenshot – only the description.",
+  "fi": "Huom.: paikallinen malli ei näe kuvakaappausta – vain kuvauksen."
+ },
+ "Hinweis: Kein Event und keine Auslösekette gefunden – besser den Schlüssel aus dem Debug-Tooltip ergänzen oder Claude nehmen.": {
+  "en": "Note: no event and no trigger chain found – better add the key from the debug tooltip or use Claude.",
+  "fi": "Huom.: eventtiä tai laukaisuketjua ei löytynyt – lisää avain debug-työkaluvihjeestä tai käytä Claudea."
+ },
+ "═══ {}\n═══ Überarbeitung (lokal) ═══": {
+  "en": "═══ {}\n═══ Revision (local) ═══",
+  "fi": "═══ {}\n═══ Korjattu versio (paikallinen) ═══"
+ },
+ "Automatische Prüfung (kein KI-Ergebnis):": {
+  "en": "Automatic check (not an AI result):",
+  "fi": "Automaattinen tarkistus (ei tekoälyn tulos):"
+ },
+ "Bitte genau zwei Spielstände markieren (Strg + Klick).": {
+  "en": "Please select exactly two saves (Ctrl + click).",
+  "fi": "Valitse täsmälleen kaksi tallennusta (Ctrl + napsautus)."
+ },
+ "Rückfrage": {
+  "en": "Follow-up question",
+  "fi": "Jatkokysymys"
+ },
+ "Bitte zuerst eine Frage eingeben.": {
+  "en": "Please enter a question first.",
+  "fi": "Kirjoita ensin kysymys."
+ },
+ "═══ Rückfrage ═══\n{}\n\n═══ Claude ═══": {
+  "en": "═══ Follow-up question ═══\n{}\n\n═══ Claude ═══",
+  "fi": "═══ Jatkokysymys ═══\n{}\n\n═══ Claude ═══"
+ },
+ "Programmfehler: {} – Details in debug\\fehler.log": {
+  "en": "Program error: {} – details in debug\\fehler.log",
+  "fi": "Ohjelmavirhe: {} – lisätietoja: debug\\fehler.log"
+ },
+ "● Ollama bereit": {
+  "en": "● Ollama ready",
+  "fi": "● Ollama valmis"
+ },
+ "○ Ollama aus": {
+  "en": "○ Ollama off",
+  "fi": "○ Ollama pois päältä"
+ },
+ "🖥 lokal · {}": {
+  "en": "🖥 local · {}",
+  "fi": "🖥 paikallinen · {}"
+ },
+ "Hinweis: Stellaris läuft und belegt Grafikspeicher – die lokale KI kann dadurch sehr langsam werden (Spiel beenden oder Claude nehmen).": {
+  "en": "Note: Stellaris is running and using graphics memory – the local AI may become very slow (close the game or use Claude).",
+  "fi": "Huom.: Stellaris on käynnissä ja varaa näyttömuistia – paikallinen tekoäly voi olla hyvin hidas (sulje peli tai käytä Claudea)."
+ },
+ "Prompt gespeichert": {
+  "en": "Prompt saved",
+  "fi": "Kehote tallennettu"
+ },
+ "Der Prompt wurde gespeichert als\n{}\nund liegt außerdem in der Zwischenablage.\n\nIn der Claude-App → Code (Ordner „newhorizons“): die TXT-Datei ins Eingabefeld ziehen oder mit Strg + V einfügen.\n\nOrdner jetzt öffnen?": {
+  "en": "The prompt was saved as\n{}\nand is also on the clipboard.\n\nIn the Claude app → Code (folder ‘newhorizons’): drag the TXT file into the input box or paste it with Ctrl + V.\n\nOpen the folder now?",
+  "fi": "Kehote tallennettiin nimellä\n{}\nja se on myös leikepöydällä.\n\nClaude-sovelluksessa → Code (kansio ”newhorizons”): vedä TXT-tiedosto syöttökenttään tai liitä se näppäimillä Ctrl + V.\n\nAvataanko kansio nyt?"
+ },
+ "versionen.json nicht lesbar: {}": {
+  "en": "versionen.json cannot be read: {}",
+  "fi": "versionen.json-tiedostoa ei voi lukea: {}"
+ },
+ "Lokales Modell:": {
+  "en": "Local model:",
+  "fi": "Paikallinen malli:"
+ },
+ "Verlauf": {
+  "en": "Log",
+  "fi": "Loki"
+ },
+ "📋 Prompt kopieren": {
+  "en": "📋 Copy prompt",
+  "fi": "📋 Kopioi kehote"
+ },
+ "Für dich (Deutsch)": {
+  "en": "For you",
+  "fi": "Sinulle"
+ },
+ "Für Discord (English)": {
+  "en": "For Discord (English)",
+  "fi": "Discordiin (englanniksi)"
+ },
+ "📋 Kopieren": {
+  "en": "📋 Copy",
+  "fi": "📋 Kopioi"
+ },
+ "Gespeicherte Fälle:": {
+  "en": "Saved cases:",
+  "fi": "Tallennetut tapaukset:"
+ },
+ "＋ Neuer Fall": {
+  "en": "＋ New case",
+  "fi": "＋ Uusi tapaus"
+ },
+ "Laden": {
+  "en": "Load",
+  "fi": "Lataa"
+ },
+ "Fehlerbeschreibung": {
+  "en": "Bug description",
+  "fi": "Vian kuvaus"
+ },
+ "Tipp: Mit Win + H diktieren. Spielbegriffe so schreiben, wie sie im Spiel stehen (deutsch oder englisch), gern in „Anführungszeichen“.": {
+  "en": "Tip: dictate with Win + H. Write game terms as they appear in the game (German or English), preferably in “quotation marks”.",
+  "fi": "Vinkki: sanele näppäimillä Win + H. Kirjoita pelin termit niin kuin ne pelissä näkyvät (saksaksi tai englanniksi), mieluiten “lainausmerkeissä”."
+ },
+ "🖼 Datei …": {
+  "en": "🖼 File …",
+  "fi": "🖼 Tiedosto …"
+ },
+ "Ablauf: Im Spiel Win + Shift + S → Bereich wählen → hier „Bild aus Zwischenablage“. Das lokale Bildmodell liest Event-ID und Text heraus und schreibt sie in die Beschreibung. Danach „Im Mod suchen“.": {
+  "en": "How to: in the game Win + Shift + S → select an area → here ‘Image from clipboard’. The local image model reads the event ID and text and adds them to the description. Then ‘Search the mod’.",
+  "fi": "Näin: paina pelissä Win + Shift + S → valitse alue → täällä ”Kuva leikepöydältä”. Paikallinen kuvamalli lukee eventin ID:n ja tekstin ja kirjoittaa ne kuvaukseen. Sen jälkeen ”Hae modista”."
+ },
+ "Suchbegriffe:": {
+  "en": "Search terms:",
+  "fi": "Hakusanat:"
+ },
+ "Leer lassen = Begriffe werden aus der Beschreibung gezogen. Mit Komma trennen.": {
+  "en": "Leave empty = terms are taken from the description. Separate with commas.",
+  "fi": "Jätä tyhjäksi = sanat poimitaan kuvauksesta. Erota pilkuilla."
+ },
+ "Auftrag an die KI:": {
+  "en": "Task for the AI:",
+  "fi": "Tehtävä tekoälylle:"
+ },
+ "Optional, z. B. „Prüfe, ob die Technologien in der Option wirklich vergeben werden“. Geht nur an die KI (Analyse und Gegenprüfung) – nicht in die Suche und nicht in den Bugreport. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.": {
+  "en": "Optional, e.g. ‘Check whether the technologies in the option are really granted’. Only goes to the AI (analysis and cross-check) – not into the bug report. Keys named here are used in the search. Alternatively start a line in the description with ‘Auftrag:’.",
+  "fi": "Valinnainen, esim. ”Tarkista, annetaanko vaihtoehdon teknologiat todella”. Menee vain tekoälylle (analyysi ja ristiintarkistus) – ei vikaraporttiin. Tässä mainittuja avaimia käytetään haussa. Vaihtoehtoisesti aloita kuvauksen rivi sanalla ”Auftrag:”."
+ },
+ "Das ist ein komplexes Thema – direkt mit Claude, ohne lokale KI": {
+  "en": "This is a complex topic – straight to Claude, without the local AI",
+  "fi": "Tämä on monimutkainen aihe – suoraan Claudelle, ilman paikallista tekoälyä"
+ },
+ "Treffer": {
+  "en": "Hits",
+  "fi": "Osumat"
+ },
+ "Gegenprüfung durch zweiten Durchgang": {
+  "en": "Cross-check in a second pass",
+  "fi": "Ristiintarkistus toisella kierroksella"
+ },
+ "Prüfer:": {
+  "en": "Reviewer:",
+  "fi": "Tarkistaja:"
+ },
+ "lokal": {
+  "en": "local",
+  "fi": "paikallinen"
+ },
+ "automatisch": {
+  "en": "automatic",
+  "fi": "automaattinen"
+ },
+ "automatisch = lokal prüfen, Claude nur wenn uneindeutig": {
+  "en": "automatic = check locally, Claude only if inconclusive",
+  "fi": "automaattinen = tarkista paikallisesti, Claude vain epäselvissä tapauksissa"
+ },
+ "Rückfrage an Claude:": {
+  "en": "Follow-up for Claude:",
+  "fi": "Jatkokysymys Claudelle:"
+ },
+ "→ Sammelbericht": {
+  "en": "→ Combined report",
+  "fi": "→ Koosteraportti"
+ },
+ "„Fehlt EN + DE“ nur mit Beleg": {
+  "en": "‘Missing EN + DE’ only with evidence",
+  "fi": "”Puuttuu EN + DE” vain näytön kanssa"
+ },
+ "CSV-Export": {
+  "en": "CSV export",
+  "fi": "CSV-vienti"
+ },
+ "👁 Vorschau": {
+  "en": "👁 Preview",
+  "fi": "👁 Esikatselu"
+ },
+ "Suche:": {
+  "en": "Search:",
+  "fi": "Haku:"
+ },
+ "Lokalisierung dieses Schlüssels": {
+  "en": "Localisation of this key",
+  "fi": "Tämän avaimen lokalisointi"
+ },
+ "Verwandte vorhandene Schlüssel": {
+  "en": "Related existing keys",
+  "fi": "Samankaltaiset olemassa olevat avaimet"
+ },
+ "Konnte die Zwischenablage nicht lesen:\n{}": {
+  "en": "Could not read the clipboard:\n{}",
+  "fi": "Leikepöytää ei voitu lukea:\n{}"
+ },
+ "Verfolge Auslösekette …": {
+  "en": "Following the trigger chain …",
+  "fi": "Seurataan laukaisuketjua …"
+ },
+ "Suche Anzeigetexte …": {
+  "en": "Searching display texts …",
+  "fi": "Haetaan näyttötekstejä …"
+ },
+ "Durchsuche Logs …": {
+  "en": "Searching logs …",
+  "fi": "Haetaan lokeista …"
+ },
+ "Relevante Stellen:": {
+  "en": "Relevant places:",
+  "fi": "Olennaiset kohdat:"
+ },
+ "═══ Claudes korrigierte Fassung wird übernommen ═══": {
+  "en": "═══ Using Claude’s corrected version ═══",
+  "fi": "═══ Käytetään Clauden korjaamaa versiota ═══"
+ },
+ "═══ Analyse ═══": {
+  "en": "═══ Analysis ═══",
+  "fi": "═══ Analyysi ═══"
+ },
+ "═══ Gegenprüfung {} ({}) ═══": {
+  "en": "═══ Cross-check {} ({}) ═══",
+  "fi": "═══ Ristiintarkistus {} ({}) ═══"
+ },
+ "═══ Überarbeitung {} ═══": {
+  "en": "═══ Revision {} ═══",
+  "fi": "═══ Korjattu versio {} ═══"
+ },
+ "Neue Beta-Version {} (vorher {}) – Reiter „Mod-Versionen“ zeigt, was neu ist.": {
+  "en": "New beta version {} (previously {}) – the ‘Mod versions’ tab shows what is new.",
+  "fi": "Uusi betaversio {} (aiemmin {}) – ”Modin versiot” -välilehti näyttää, mitä uutta on."
+ },
+ "Scan fehlgeschlagen: {}": {
+  "en": "Scan failed: {}",
+  "fi": "Skannaus epäonnistui: {}"
+ },
+ "(keine)": {
+  "en": "(none)",
+  "fi": "(ei mitään)"
+ },
+ "Bild lesen fehlgeschlagen: {}\n\nIst das Bildmodell installiert? PowerShell: ollama pull {}": {
+  "en": "Reading the image failed: {}\n\nIs the image model installed? PowerShell: ollama pull {}",
+  "fi": "Kuvan lukeminen epäonnistui: {}\n\nOnko kuvamalli asennettu? PowerShell: ollama pull {}"
+ },
+ "Suche fehlgeschlagen: {}": {
+  "en": "Search failed: {}",
+  "fi": "Haku epäonnistui: {}"
+ },
+ "(Alle Fundstellen: Auswahl in der Trefferliste aufheben oder neu suchen.)": {
+  "en": "(All matches: clear the selection in the hit list or search again.)",
+  "fi": "(Kaikki löydöt: poista valinta osumaluettelosta tai hae uudelleen.)"
+ },
+ "(leer)": {
+  "en": "(empty)",
+  "fi": "(tyhjä)"
+ },
+ "Spielstände konnten nicht verglichen werden: {}": {
+  "en": "The saves could not be compared: {}",
+  "fi": "Tallennuksia ei voitu verrata: {}"
+ },
+ "Ollama lief nicht – wird gestartet …": {
+  "en": "Ollama was not running – starting it …",
+  "fi": "Ollama ei ollut käynnissä – käynnistetään …"
+ },
+ "Wahrscheinlich betroffene Schlüssel:": {
+  "en": "Probably affected keys:",
+  "fi": "Todennäköisesti liittyvät avaimet:"
+ },
+ "═══ Lokale Prüfung nicht eindeutig ({}) → Claude prüft ═══": {
+  "en": "═══ Local check inconclusive ({}) → Claude is checking ═══",
+  "fi": "═══ Paikallinen tarkistus epäselvä ({}) → Claude tarkistaa ═══"
+ },
+ "(Lokale Prüfung nicht eindeutig: {}. Claude Code nicht gefunden – nicht weiter geprüft.)": {
+  "en": "(Local check inconclusive: {}. Claude Code not found – not checked any further.)",
+  "fi": "(Paikallinen tarkistus epäselvä: {}. Claude Codea ei löytynyt – ei tarkistettu enempää.)"
+ },
+ "(Alte Sitzung nicht mehr vorhanden – ich gebe Claude den Fall neu mit.)": {
+  "en": "(The old session no longer exists – passing the case to Claude again.)",
+  "fi": "(Vanhaa istuntoa ei enää ole – tapaus annetaan Claudelle uudelleen.)"
+ },
+ "KI-Analyse abgebrochen.": {
+  "en": "AI analysis cancelled.",
+  "fi": "Tekoälyanalyysi keskeytetty."
+ },
+ "KI-Analyse fehlgeschlagen: {}": {
+  "en": "AI analysis failed: {}",
+  "fi": "Tekoälyanalyysi epäonnistui: {}"
+ },
+ "Ohne Gegenprüfung (komplexes Thema). Für einen zweiten Durchgang: Prüfer = Claude oder unten eine Rückfrage stellen.": {
+  "en": "Without cross-check (complex topic). For a second pass: reviewer = Claude or ask a follow-up question below.",
+  "fi": "Ilman ristiintarkistusta (monimutkainen aihe). Toinen kierros: tarkistaja = Claude tai esitä jatkokysymys alla."
+ },
+ "Ollama gestartet.": {
+  "en": "Ollama started.",
+  "fi": "Ollama käynnistetty."
+ },
+ "═══ Überarbeitung nach Claudes Einwänden ═══": {
+  "en": "═══ Revision after Claude’s objections ═══",
+  "fi": "═══ Korjaus Clauden huomautusten jälkeen ═══"
+ },
+ "Automatische Prüfung (ohne KI) – nicht belegt:": {
+  "en": "Automatic check (without AI) – not backed by evidence:",
+  "fi": "Automaattinen tarkistus (ilman tekoälyä) – ilman näyttöä:"
+ },
+ "aktuell": {
+  "en": "current",
+  "fi": "nykyinen"
+ },
+ "angelegt": {
+  "en": "created",
+  "fi": "luotu"
+ },
+ "zuletzt": {
+  "en": "last",
+  "fi": "viimeksi"
+ },
+ "Gegenprüfung: BESTÄTIGT": {
+  "en": "Cross-check: CONFIRMED",
+  "fi": "Ristiintarkistus: VAHVISTETTU"
+ },
+ "Gegenprüfung: nur TEILWEISE bestätigt": {
+  "en": "Cross-check: only PARTLY confirmed",
+  "fi": "Ristiintarkistus: vahvistettu vain OSITTAIN"
+ },
+ "Gegenprüfung: KORRIGIERT": {
+  "en": "Cross-check: CORRECTED",
+  "fi": "Ristiintarkistus: KORJATTU"
+ },
+ "Gegenprüfung: WIDERLEGT": {
+  "en": "Cross-check: REFUTED",
+  "fi": "Ristiintarkistus: KUMOTTU"
+ },
+ "Gegenprüfung: kein klares Urteil": {
+  "en": "Cross-check: no clear verdict",
+  "fi": "Ristiintarkistus: ei selvää tulosta"
+ },
+ "Gegenprüfung: nur TEILWEISE bestätigt – vor dem Melden im Spiel prüfen!": {
+  "en": "Cross-check: only PARTLY confirmed – check in the game before reporting!",
+  "fi": "Ristiintarkistus: vahvistettu vain OSITTAIN – tarkista pelissä ennen raportointia!"
+ },
+ "Gegenprüfung: KORRIGIERT – die lokale Analyse war falsch oder unvollständig. Unten steht Claudes Fassung, sie ist nicht noch einmal geprüft. Im Spiel testen!": {
+  "en": "Cross-check: CORRECTED – the local analysis was wrong or incomplete. Below is Claude’s version, which has not been checked again. Test it in the game!",
+  "fi": "Ristiintarkistus: KORJATTU – paikallinen analyysi oli väärä tai puutteellinen. Alla on Clauden versio, jota ei ole tarkistettu uudelleen. Testaa pelissä!"
+ },
+ "Gegenprüfung: WIDERLEGT – Ergebnis nicht melden, erst klären!": {
+  "en": "Cross-check: REFUTED – do not report the result, clarify it first!",
+  "fi": "Ristiintarkistus: KUMOTTU – älä raportoi tulosta, selvitä ensin!"
+ },
+ "Gegenprüfung: kein klares Urteil – vor dem Melden prüfen!": {
+  "en": "Cross-check: no clear verdict – check before reporting!",
+  "fi": "Ristiintarkistus: ei selvää tulosta – tarkista ennen raportointia!"
+ },
+ "(Die lokale Prüfung war nicht eindeutig – Claude hat geprüft.)": {
+  "en": "(The local check was inconclusive – Claude did the check.)",
+  "fi": "(Paikallinen tarkistus oli epäselvä – Claude tarkisti.)"
+ },
+ "(Hinweis: Analyse und Prüfung mit demselben Modell – dieselben Wissenslücken, darum nur eingeschränkt aussagekräftig. Vor dem Melden: Prüfer = Claude.)": {
+  "en": "(Note: analysis and check by the same model – same gaps in knowledge, so of limited value. Before reporting: reviewer = Claude.)",
+  "fi": "(Huom.: sama malli teki analyysin ja tarkistuksen – samat tietopuutteet, joten todistusarvo on rajallinen. Ennen raportointia: tarkistaja = Claude.)"
+ },
+ "Die Datei {} gibt es in der Mod nicht.": {
+  "en": "The file {} does not exist in the mod.",
+  "fi": "Tiedostoa {} ei ole modissa."
+ },
+ "Die Datei {} kommt in den Belegen nicht vor – geraten.": {
+  "en": "The file {} does not appear in the evidence – a guess.",
+  "fi": "Tiedosto {} ei esiinny näytössä – arvaus."
+ },
+ "Das Event {} kommt in den Belegen nicht vor.": {
+  "en": "The event {} does not appear in the evidence.",
+  "fi": "Eventti {} ei esiinny näytössä."
+ },
+ "Das Event {} gibt es in der Mod nicht.": {
+  "en": "The event {} does not exist in the mod.",
+  "fi": "Eventtiä {} ei ole modissa."
+ },
+ "Die Ursache stützt sich auf „{}“, das steht in keiner der gezeigten Skriptstellen.": {
+  "en": "The cause relies on ‘{}’, which appears in none of the script sections shown.",
+  "fi": "Syy perustuu kohtaan ”{}”, jota ei ole missään näytetyssä skriptikohdassa."
+ },
+ "Die Ursache nennt keine einzige Zeilennummer als Beleg.": {
+  "en": "The cause does not name a single line number as evidence.",
+  "fi": "Syy ei mainitse yhtäkään rivinumeroa näyttönä."
+ },
+ "Ollama nicht erreichbar ({}). Läuft Ollama?": {
+  "en": "Ollama cannot be reached ({}). Is Ollama running?",
+  "fi": "Ollamaan ei saada yhteyttä ({}). Onko Ollama käynnissä?"
+ },
+ "Claude Code wurde nicht gefunden. Installation siehe LIESMICH.md.": {
+  "en": "Claude Code was not found. For installation see LIESMICH.md.",
+  "fi": "Claude Codea ei löytynyt. Asennusohje: LIESMICH.md."
+ },
+ "Fehlt EN + DE": {
+  "en": "Missing EN + DE",
+  "fi": "Puuttuu EN + DE"
+ },
+ "Datei-Fehler": {
+  "en": "File error",
+  "fi": "Tiedostovirhe"
+ },
+ "Schreibweise": {
+  "en": "Letter case",
+  "fi": "Kirjainkoko"
+ },
+ "Verweis ins Leere": {
+  "en": "Dead reference",
+  "fi": "Viittaus tyhjään"
+ },
+ "Platzhaltertext": {
+  "en": "Placeholder text",
+  "fi": "Paikkamerkkiteksti"
+ },
+ "Beschreibung fehlt": {
+  "en": "Description missing",
+  "fi": "Kuvaus puuttuu"
+ },
+ "DE fehlt": {
+  "en": "DE missing",
+  "fi": "DE puuttuu"
+ },
+ "EN fehlt": {
+  "en": "EN missing",
+  "fi": "EN puuttuu"
+ },
+ "Unübersetzt": {
+  "en": "Untranslated",
+  "fi": "Kääntämättä"
+ },
+ "fehlt EN + DE": {
+  "en": "missing EN + DE",
+  "fi": "puuttuu EN + DE"
+ },
+ "unübersetzt": {
+  "en": "untranslated",
+  "fi": "kääntämättä"
+ },
+ "übersetzt": {
+  "en": "translated",
+  "fi": "käännetty"
+ },
+ "gleich (Eigenname?)": {
+  "en": "identical (proper name?)",
+  "fi": "sama (erisnimi?)"
+ },
+ "Event": {
+  "en": "Event",
+  "fi": "Eventti"
+ },
+ "Skript": {
+  "en": "Script",
+  "fi": "Skripti"
+ },
+ "Objekt": {
+  "en": "Object",
+  "fi": "Objekti"
+ },
+ "Text": {
+  "en": "Text",
+  "fi": "Teksti"
+ },
+ "Log": {
+  "en": "Log",
+  "fi": "Loki"
+ },
+ "🌐 Felder ins Englische (lokal)": {
+  "en": "🌐 Translate fields into English (local)",
+  "fi": "🌐 Käännä kentät englanniksi (paikallinen)"
+ },
+ "↶ Deutsch zurück": {
+  "en": "↶ Undo translation",
+  "fi": "↶ Kumoa käännös"
+ },
+ "({} Zeilen)": {
+  "en": "({} lines)",
+  "fi": "({} riviä)"
+ },
+ "(keine passenden Zeilen)": {
+  "en": "(no matching lines)",
+  "fi": "(ei sopivia rivejä)"
+ },
+ "(kein Event im Fall)": {
+  "en": "(no event in this case)",
+  "fi": "(tapauksessa ei ole eventtiä)"
+ },
+ "Übersetze Bugreport mit {} …": {
+  "en": "Translating bug report with {} …",
+  "fi": "Käännetään vikaraporttia mallilla {} …"
+ },
+ "Bugreport übersetzt – Code und Spieltexte in „…“ unverändert. Bitte gegenlesen.{}": {
+  "en": "Bug report translated – code and game texts in „…“ unchanged. Please proofread.{}",
+  "fi": "Vikaraportti käännetty – koodi ja pelitekstit merkeissä „…“ ennallaan. Tarkista teksti.{}"
+ },
+ "Nicht übersetzt (bitte von Hand): {}": {
+  "en": "Not translated (please do by hand): {}",
+  "fi": "Kääntämättä (tee käsin): {}"
+ },
+ "⚠ Noch deutsch (Forum ist englisch) – „🌐 Felder ins Englische“ klicken oder anpassen:\n  {}": {
+  "en": "⚠ Not in English yet (the forum is English) – click ‘🌐 Translate fields into English’ or edit:\n  {}",
+  "fi": "⚠ Ei vielä englanniksi (foorumi on englanninkielinen) – napsauta ”🌐 Käännä kentät englanniksi” tai muokkaa:\n  {}"
+ },
+ "✓ Text ist englisch.": {
+  "en": "✓ Text is in English.",
+  "fi": "✓ Teksti on englanniksi."
+ },
+ "Weitere Anhänge: {}": {
+  "en": "Further attachments: {}",
+  "fi": "Muut liitteet: {}"
+ },
+ "Bugreport-Paket: {}": {
+  "en": "Bug report package: {}",
+  "fi": "Vikaraporttipaketti: {}"
+ },
+ "Bugreport": {
+  "en": "Bug report",
+  "fi": "Vikaraportti"
+ },
+ "Datei": {
+  "en": "File",
+  "fi": "Tiedosto"
+ },
+ "Test": {
+  "en": "Test",
+  "fi": "Testi"
+ },
+ "Notiz": {
+  "en": "Note",
+  "fi": "Muistiinpano"
+ },
+ "Testmod: {}": {
+  "en": "Test mod: {}",
+  "fi": "Testimodi: {}"
+ },
+ "Testmod noch nicht eingerichtet": {
+  "en": "Test mod not set up yet",
+  "fi": "Testimodia ei ole vielä otettu käyttöön"
+ },
+ "Testmod": {
+  "en": "Test mod",
+  "fi": "Testimodi"
+ },
+ "Angelegt:\n{}\n{}\n\nJetzt im Paradox-Launcher eine Playlist „STNH Test“ anlegen:\n1. New Horizons Beta Testing\n2. STNH Testfixes (lokal)": {
+  "en": "Created:\n{}\n{}\n\nNow create a playlist ‘STNH Test’ in the Paradox Launcher:\n1. New Horizons Beta Testing\n2. STNH Testfixes (lokal)",
+  "fi": "Luotu:\n{}\n{}\n\nLuo nyt Paradox Launcherissa soittolista ”STNH Test”:\n1. New Horizons Beta Testing\n2. STNH Testfixes (lokal)"
+ },
+ "Kopie zum Ändern angelegt: {}": {
+  "en": "Copy for editing created: {}",
+  "fi": "Kopio muokkausta varten luotu: {}"
+ },
+ "STNH-Datei zum Ändern wählen": {
+  "en": "Choose an STNH file to edit",
+  "fi": "Valitse muokattava STNH-tiedosto"
+ },
+ "In den Feldern: Original aus STNH (Beta-Stand, ohne Testmod)": {
+  "en": "In the fields: original from STNH (beta, without test mod)",
+  "fi": "Kentissä: alkuperäinen STNH-teksti (beta, ilman testimodia)"
+ },
+ "Neuer Schlüssel": {
+  "en": "New key",
+  "fi": "Uusi avain"
+ },
+ "Textkorrektur gespeichert: {} – Spiel neu starten zum Testen.": {
+  "en": "Text fix saved: {} – restart the game to test it.",
+  "fi": "Tekstikorjaus tallennettu: {} – käynnistä peli uudelleen testataksesi."
+ },
+ "In den Feldern: deine Korrektur aus der Testmod": {
+  "en": "In the fields: your fix from the test mod",
+  "fi": "Kentissä: oma korjauksesi testimodista"
+ },
+ "In den Feldern: Vorschlag der KI (noch nicht gespeichert)": {
+  "en": "In the fields: suggestion by the AI (not saved yet)",
+  "fi": "Kentissä: tekoälyn ehdotus (ei vielä tallennettu)"
+ },
+ "{} Textkorrektur(en) aus der Analyse gespeichert – Spiel neu starten.": {
+  "en": "{} text fix(es) from the analysis saved – restart the game.",
+  "fi": "{} tekstikorjausta analyysista tallennettu – käynnistä peli uudelleen."
+ },
+ "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": {
+  "en": "Added to the bug report: {} file(s), {} text fix(es)",
+  "fi": "Lisätty vikaraporttiin: {} tiedostoa, {} tekstikorjausta"
+ },
+ "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": {
+  "en": "Added to the bug report: {} file(s), {} text fix(es) – NOT everything is marked as working",
+  "fi": "Lisätty vikaraporttiin: {} tiedostoa, {} tekstikorjausta – KAIKKEA ei ole merkitty toimivaksi"
+ },
+ "▶  Was ist neu?": {
+  "en": "▶  What is new?",
+  "fi": "▶  Mitä uutta?"
+ },
+ "Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht offen sein. Es zählen Versionen, die Fork schon geholt hat.": {
+  "en": "Only reads the Git history of your beta – changes nothing, Fork need not be open. Only versions Fork has already fetched count.",
+  "fi": "Lukee vain betasi Git-historian – ei muuta mitään, Forkin ei tarvitse olla auki. Mukana ovat versiot, jotka Fork on jo hakenut."
+ },
+ "Name": {
+  "en": "Name",
+  "fi": "Nimi"
+ },
+ "Änderung": {
+  "en": "Change",
+  "fi": "Muutos"
+ },
+ "Betrifft": {
+  "en": "Concerns",
+  "fi": "Koskee"
+ },
+ "Vergleiche Versionen …": {
+  "en": "Comparing versions …",
+  "fi": "Verrataan versioita …"
+ },
+ "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. {} Änderungen betreffen deine Fälle oder die Testmod (stehen oben).": {
+  "en": "{} → {}: {} files, {} new, {} changed, {} removed. {} changes concern your cases or the test mod (listed first).",
+  "fi": "{} → {}: {} tiedostoa, {} uutta, {} muutettua, {} poistettua. {} muutosta koskee tapauksiasi tai testimodia (ylimpänä)."
+ },
+ "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. Keine Änderung betrifft direkt deine Fälle oder die Testmod.": {
+  "en": "{} → {}: {} files, {} new, {} changed, {} removed. No change directly concerns your cases or the test mod.",
+  "fi": "{} → {}: {} tiedostoa, {} uutta, {} muutettua, {} poistettua. Mikään muutos ei koske suoraan tapauksiasi tai testimodia."
+ },
+ "Versionsvergleich {} → {} fertig (Text: debug\\versionen\\{}).": {
+  "en": "Version comparison {} → {} finished (text: debug\\versionen\\{}).",
+  "fi": "Versiovertailu {} → {} valmis (teksti: debug\\versionen\\{})."
+ },
+ "Versionsvergleich fehlgeschlagen: {}": {
+  "en": "Version comparison failed: {}",
+  "fi": "Versiovertailu epäonnistui: {}"
+ },
+ "neu": {
+  "en": "new",
+  "fi": "uusi"
+ },
+ "geändert": {
+  "en": "changed",
+  "fi": "muutettu"
+ },
+ "entfernt": {
+  "en": "removed",
+  "fi": "poistettu"
+ },
+ "nur Kommentare/Leerzeichen": {
+  "en": "only comments/whitespace",
+  "fi": "vain kommentteja/välilyöntejä"
+ },
+ "Testmod-Datei – Kopie ist veraltet": {
+  "en": "Test mod file – copy is outdated",
+  "fi": "Testimodin tiedosto – kopio on vanhentunut"
+ },
+ "Textkorrektur in der Testmod": {
+  "en": "Text fix in the test mod",
+  "fi": "Tekstikorjaus testimodissa"
+ },
+ "Fall: {}": {
+  "en": "Case: {}",
+  "fi": "Tapaus: {}"
+ },
+ "Spielstand": {
+  "en": "Save",
+  "fi": "Tallennus"
+ },
+ "Keine Spielstände gefunden in\n{}": {
+  "en": "No saves found in\n{}",
+  "fi": "Tallennuksia ei löytynyt kansiosta\n{}"
+ },
+ "Screenshot": {
+  "en": "Screenshot",
+  "fi": "Kuvakaappaus"
+ },
+ "Screenshots": {
+  "en": "Screenshots",
+  "fi": "Kuvakaappaukset"
+ },
+ "In der Fehlersuche ist kein Bild angehängt.": {
+  "en": "No image is attached in Bug hunting.",
+  "fi": "Vianetsintään ei ole liitetty kuvaa."
+ },
+ "Deutsche Fassung wiederhergestellt.": {
+  "en": "Original version restored.",
+  "fi": "Alkuperäinen versio palautettu."
+ },
+ "Nichts zu übersetzen – Code und Spieltexte in „…“ bleiben bewusst deutsch.": {
+  "en": "Nothing to translate – code and game texts in „…“ are kept on purpose.",
+  "fi": "Ei käännettävää – koodi ja pelitekstit merkeissä „…“ säilytetään tarkoituksella."
+ },
+ "Titel: {}/{} Zeichen": {
+  "en": "Title: {}/{} characters",
+  "fi": "Otsikko: {}/{} merkkiä"
+ },
+ "Hinweis: Spielstand mit älterer Mod-Version begonnen": {
+  "en": "Note: save started with an older mod version",
+  "fi": "Huom.: tallennus aloitettu vanhemmalla modiversiolla"
+ },
+ "📋 Nachricht {} ({})": {
+  "en": "📋 Message {} ({})",
+  "fi": "📋 Viesti {} ({})"
+ },
+ "✓ Alles kopiert – Tags „Open“ + Bereich setzen": {
+  "en": "✓ Everything copied – set the tags ‘Open’ + area",
+  "fi": "✓ Kaikki kopioitu – aseta tunnisteet ”Open” + alue"
+ },
+ "▶ Schritt {}/{} – kopieren: {}": {
+  "en": "▶ Step {}/{} – copy: {}",
+  "fi": "▶ Vaihe {}/{} – kopioi: {}"
+ },
+ "▶ Schritt {}/{} – {}": {
+  "en": "▶ Step {}/{} – {}",
+  "fi": "▶ Vaihe {}/{} – {}"
+ },
+ "Schritt {}/{} – kopieren: {}": {
+  "en": "step {}/{} – copy: {}",
+  "fi": "vaihe {}/{} – kopioi: {}"
+ },
+ "Schritt {}/{} – {}": {
+  "en": "step {}/{} – {}",
+  "fi": "vaihe {}/{} – {}"
+ },
+ "⏳ {} s Sperre im Forum – dann {}": {
+  "en": "⏳ {} s forum slow mode – then {}",
+  "fi": "⏳ foorumin hidastus {} s – sitten {}"
+ },
+ "Suchwörter (Duplikate prüfen)": {
+  "en": "search words (check for duplicates)",
+  "fi": "hakusanat (tarkista kaksoiskappaleet)"
+ },
+ "Titel": {
+  "en": "Title",
+  "fi": "Otsikko"
+ },
+ "Nachricht {} (erster Beitrag)": {
+  "en": "Message {} (first post)",
+  "fi": "Viesti {} (ensimmäinen viesti)"
+ },
+ "Nachricht {} (als Antwort)": {
+  "en": "Message {} (as a reply)",
+  "fi": "Viesti {} (vastauksena)"
+ },
+ "Anhänge: Paket-Ordner öffnen, Dateien hineinziehen": {
+  "en": "Attachments: open the package folder, drag the files in",
+  "fi": "Liitteet: avaa pakettikansio ja vedä tiedostot"
+ },
+ "Kopiert: {} – jetzt in Discord einfügen (Strg + V).": {
+  "en": "Copied: {} – now paste it into Discord (Ctrl + V).",
+  "fi": "Kopioitu: {} – liitä nyt Discordiin (Ctrl + V)."
+ },
+ "Bitte zuerst einen Titel eingeben.": {
+  "en": "Please enter a title first.",
+  "fi": "Kirjoita ensin otsikko."
+ },
+ "⚠ event_target:{} wird nirgends gespeichert – der Text bliebe leer. Erst die Skriptänderung (rechts) in die Kopie eintragen.": {
+  "en": "⚠ event_target:{} is not saved anywhere – the text would stay empty. First enter the script change (right) in the copy.",
+  "fi": "⚠ event_target:{} ei tallennu mihinkään – teksti jäisi tyhjäksi. Lisää ensin skriptimuutos (oikealla) kopioon."
+ },
+ "{} aus der Testmod nehmen?\n(Die Datei wird ins Archiv des Werkzeugs verschoben, nicht gelöscht.)": {
+  "en": "Remove {} from the test mod?\n(The file is moved to the tool’s archive, not deleted.)",
+  "fi": "Poistetaanko {} testimodista?\n(Tiedosto siirretään työkalun arkistoon, sitä ei tuhota.)"
+ },
+ "Schlüssel gibt es in STNH nicht – Felder geleert": {
+  "en": "Key does not exist in STNH – fields cleared",
+  "fi": "Avainta ei ole STNH:ssa – kentät tyhjennetty"
+ },
+ "Textkorrektur": {
+  "en": "Text fix",
+  "fi": "Tekstikorjaus"
+ },
+ "Schlüssel und mindestens einen Text eingeben.": {
+  "en": "Enter the key and at least one text.",
+  "fi": "Anna avain ja vähintään yksi teksti."
+ },
+ "Textkorrektur(en) herausnehmen?\n{}": {
+  "en": "Remove text fix(es)?\n{}",
+  "fi": "Poistetaanko tekstikorjaukset?\n{}"
+ },
+ "Vorschläge": {
+  "en": "Suggestions",
+  "fi": "Ehdotukset"
+ },
+ "Bitte Vorschläge markieren (Strg/Umschalt für mehrere).": {
+  "en": "Please select suggestions (Ctrl/Shift for several).",
+  "fi": "Valitse ehdotukset (Ctrl/Vaihto useammalle)."
+ },
+ "Die Testmod ist noch nicht eingerichtet.": {
+  "en": "The test mod is not set up yet.",
+  "fi": "Testimodia ei ole vielä otettu käyttöön."
+ },
+ "Keine Änderungen gegenüber dem Original gefunden.": {
+  "en": "No changes compared with the original found.",
+  "fi": "Muutoksia alkuperäiseen ei löytynyt."
+ },
+ "Im Feld „Suggested fix“ steht schon etwas.\n\nJa = ersetzen\nNein = darunter anhängen\nAbbrechen = nichts tun": {
+  "en": "The ‘Suggested fix’ field already contains text.\n\nYes = replace\nNo = append below\nCancel = do nothing",
+  "fi": "Kentässä ”Suggested fix” on jo tekstiä.\n\nKyllä = korvaa\nEi = lisää alle\nPeruuta = älä tee mitään"
+ },
+ "Im Mod-Ordner gibt es keinen Git-Verlauf (.git) – Vergleich nicht möglich.": {
+  "en": "There is no Git history (.git) in the mod folder – comparison not possible.",
+  "fi": "Modin kansiossa ei ole Git-historiaa (.git) – vertailu ei onnistu."
+ },
+ "Mod-Versionen": {
+  "en": "Mod versions",
+  "fi": "Modin versiot"
+ },
+ "Bitte zwei verschiedene Versionen wählen.": {
+  "en": "Please choose two different versions.",
+  "fi": "Valitse kaksi eri versiota."
+ },
+ "Neuester": {
+  "en": "Newest",
+  "fi": "Uusin"
+ },
+ "Wählen …": {
+  "en": "Choose …",
+  "fi": "Valitse …"
+ },
+ "Dateien …": {
+  "en": "Files …",
+  "fi": "Tiedostot …"
+ },
+ "Aus Fehlersuche": {
+  "en": "From bug hunting",
+  "fi": "Vianetsinnästä"
+ },
+ "error.log anhängen:": {
+  "en": "Attach error.log:",
+  "fi": "Liitä error.log:"
+ },
+ "game.log-Auszug": {
+  "en": "game.log excerpt",
+  "fi": "game.log-ote"
+ },
+ "Lösung in der Testmod getestet": {
+  "en": "Fix tested in the test mod",
+  "fi": "Korjaus testattu testimodissa"
+ },
+ "Problem und Ursache als Kasten": {
+  "en": "Problem and cause in a box",
+  "fi": "Ongelma ja syy laatikossa"
+ },
+ "⇦ Aus Fehlersuche übernehmen": {
+  "en": "⇦ Take from bug hunting",
+  "fi": "⇦ Tuo vianetsinnästä"
+ },
+ "Leeren": {
+  "en": "Clear",
+  "fi": "Tyhjennä"
+ },
+ "Forum-Titel": {
+  "en": "Forum title",
+  "fi": "Foorumiotsikko"
+ },
+ "Suchwörter für die Duplikat-Suche im Forum": {
+  "en": "Search words for finding duplicates in the forum",
+  "fi": "Hakusanat kaksoiskappaleiden etsimiseen foorumilta"
+ },
+ "Beitrag (Discord-Markdown)": {
+  "en": "Post (Discord Markdown)",
+  "fi": "Viesti (Discord-Markdown)"
+ },
+ "↺ von vorn": {
+  "en": "↺ start over",
+  "fi": "↺ alusta"
+ },
+ "📦  Paket-Ordner erstellen (Text + alle Anhänge) und öffnen": {
+  "en": "📦  Create package folder (text + all attachments) and open it",
+  "fi": "📦  Luo pakettikansio (teksti + kaikki liitteet) ja avaa se"
+ },
+ "Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → Titel einfügen → Nachricht 1 einfügen → Anhänge aus dem Paket-Ordner hineinziehen → Tags „Open“ + passender Tag → weitere Nachrichten als Antwort.": {
+  "en": "In the forum: paste the search words into ‘Search and Create Post’ (check for duplicates) → paste the title → paste message 1 → drag in the attachments from the package folder → tags ‘Open’ + matching tag → further messages as replies.",
+  "fi": "Foorumilla: liitä hakusanat kenttään ”Search and Create Post” (tarkista kaksoiskappaleet) → liitä otsikko → liitä viesti 1 → vedä liitteet pakettikansiosta → tunnisteet ”Open” + sopiva tunniste → muut viestit vastauksina."
+ },
+ "Savegame-Start-Version {} (Kampagne begonnen um {}, laut Git-Verlauf)": {
+  "en": "Save start version {} (campaign started around {}, according to the Git history)",
+  "fi": "Tallennuksen aloitusversio {} (kampanja alkoi noin {}, Git-historian mukaan)"
+ },
+ "Git nicht gefunden – Savegame-Start-Version bitte von Hand wählen.": {
+  "en": "Git not found – please choose the save start version by hand.",
+  "fi": "Gitiä ei löytynyt – valitse tallennuksen aloitusversio käsin."
+ },
+ "Startversion unbekannt (Kampagne älter als dein Klon) – bitte von Hand.": {
+  "en": "Start version unknown (campaign older than your clone) – please enter by hand.",
+  "fi": "Aloitusversio tuntematon (kampanja on vanhempi kuin kloonisi) – anna käsin."
+ },
+ "Titel (kurz)": {
+  "en": "Title (short)",
+  "fi": "Otsikko (lyhyt)"
+ },
+ "Mod-Version": {
+  "en": "Mod version",
+  "fi": "Modin versio"
+ },
+ "Spielversion": {
+  "en": "Game version",
+  "fi": "Pelin versio"
+ },
+ "Spielstand begonnen mit": {
+  "en": "Save started with",
+  "fi": "Tallennus aloitettu versiolla"
+ },
+ "Reich": {
+  "en": "Empire",
+  "fi": "Imperiumi"
+ },
+ "Jahr": {
+  "en": "Year",
+  "fi": "Vuosi"
+ },
+ "Karte": {
+  "en": "Map",
+  "fi": "Kartta"
+ },
+ "Was / Wo": {
+  "en": "What / where",
+  "fi": "Mitä / missä"
+ },
+ "Letzte Aktion": {
+  "en": "Last action",
+  "fi": "Viimeisin toiminto"
+ },
+ "Letztes Event": {
+  "en": "Last event",
+  "fi": "Viimeisin eventti"
+ },
+ "Zuständig": {
+  "en": "Responsible",
+  "fi": "Vastuuhenkilö"
+ },
+ "kurz, z. B. Borg-Ende-Event zeigt keinen Reichsnamen (wird übersetzt)": {
+  "en": "short, e.g. Borg ending event shows no empire name",
+  "fi": "lyhyt, esim. Borg-loppueventti ei näytä imperiumin nimeä (käännetään)"
+ },
+ "Name deines Reichs": {
+  "en": "name of your empire",
+  "fi": "imperiumisi nimi"
+ },
+ "wählen oder eintragen": {
+  "en": "choose or type",
+  "fi": "valitse tai kirjoita"
+ },
+ "Spieljahr": {
+  "en": "in-game year",
+  "fi": "pelivuosi"
+ },
+ "Wo im Spiel? z. B. Event nach Borg-Ende": {
+  "en": "Where in the game? e.g. event after the end of the Borg",
+  "fi": "Missä pelissä? esim. eventti Borgien lopun jälkeen"
+ },
+ "wer ist zuständig?": {
+  "en": "who is responsible?",
+  "fi": "kuka vastaa?"
+ },
+ "z. B. letzten Borg-Planeten erobert": {
+  "en": "e.g. conquered the last Borg planet",
+  "fi": "esim. valloitti viimeisen Borg-planeetan"
+ },
+ "z. B. STH_borg.1007": {
+  "en": "e.g. STH_borg.1007",
+  "fi": "esim. STH_borg.1007"
+ },
+ "Problem": {
+  "en": "Problem",
+  "fi": "Ongelma"
+ },
+ "Mögliche Ursache": {
+  "en": "Possible cause",
+  "fi": "Mahdollinen syy"
+ },
+ "Lösungsvorschlag": {
+  "en": "Suggested fix",
+  "fi": "Korjausehdotus"
+ },
+ "Testmod einrichten": {
+  "en": "Set up test mod",
+  "fi": "Ota testimodi käyttöön"
+ },
+ "Ablauf: Vorschläge der Analyse übernehmen oder selbst ändern → im Spiel testen (Playlist „STNH Test“: New Horizons Beta Testing, darunter STNH Testfixes) → Ergebnis markieren (✓ / ✗) → „→ Bugreport“. Die STNH-Beta bleibt unverändert.": {
+  "en": "How to: accept the suggestions of the analysis or edit yourself → test in the game (playlist ‘STNH Test’: New Horizons Beta Testing, below it STNH Testfixes) → mark the result (✓ / ✗) → ‘→ Bug report’. The STNH beta itself is not changed.",
+  "fi": "Näin: hyväksy analyysin ehdotukset tai muokkaa itse → testaa pelissä (soittolista ”STNH Test”: New Horizons Beta Testing, sen alla STNH Testfixes) → merkitse tulos (✓ / ✗) → ”→ Vikaraportti”. STNH-beta pysyy muuttumattomana."
+ },
+ "Vorschläge der KI-Analyse (aktueller Fall)": {
+  "en": "Suggestions from the AI analysis (current case)",
+  "fi": "Tekoälyanalyysin ehdotukset (nykyinen tapaus)"
+ },
+ "In die Felder laden": {
+  "en": "Load into the fields",
+  "fi": "Lataa kenttiin"
+ },
+ "Markierte als Textkorrektur speichern": {
+  "en": "Save selected as text fix",
+  "fi": "Tallenna valitut tekstikorjauksina"
+ },
+ "Geänderte Dateien": {
+  "en": "Changed files",
+  "fi": "Muutetut tiedostot"
+ },
+ "Aus dem Fall:": {
+  "en": "From the case:",
+  "fi": "Tapauksesta:"
+ },
+ "Übernehmen": {
+  "en": "Take over",
+  "fi": "Ota käyttöön"
+ },
+ "Andere …": {
+  "en": "Other …",
+  "fi": "Muu …"
+ },
+ "Öffnen": {
+  "en": "Open",
+  "fi": "Avaa"
+ },
+ "Herausnehmen": {
+  "en": "Remove",
+  "fi": "Poista"
+ },
+ "Textkorrektur (ersetzt einzelne Schlüssel)": {
+  "en": "Text fix (replaces individual keys)",
+  "fi": "Tekstikorjaus (korvaa yksittäisiä avaimia)"
+ },
+ "Original aus STNH laden": {
+  "en": "Load original from STNH",
+  "fi": "Lataa alkuperäinen STNH:sta"
+ },
+ "Textkorrektur speichern": {
+  "en": "Save text fix",
+  "fi": "Tallenna tekstikorjaus"
+ },
+ "Ergebnis im Spiel (für markierte Dateien und Texte)": {
+  "en": "Result in the game (for selected files and texts)",
+  "fi": "Tulos pelissä (valituille tiedostoille ja teksteille)"
+ },
+ "✓ funktioniert": {
+  "en": "✓ works",
+  "fi": "✓ toimii"
+ },
+ "✗ funktioniert nicht": {
+  "en": "✗ does not work",
+  "fi": "✗ ei toimi"
+ },
+ "✗ geht nicht": {
+  "en": "✗ does not work",
+  "fi": "✗ ei toimi"
+ },
+ "↺ ungetestet": {
+  "en": "↺ untested",
+  "fi": "↺ testaamatta"
+ },
+ "– ungetestet": {
+  "en": "– untested",
+  "fi": "– testaamatta"
+ },
+ "⚠ nach Test geändert": {
+  "en": "⚠ changed after test",
+  "fi": "⚠ muutettu testin jälkeen"
+ },
+ "Original fehlt": {
+  "en": "original missing",
+  "fi": "alkuperäinen puuttuu"
+ },
+ "Original geändert (Update!)": {
+  "en": "original changed (update!)",
+  "fi": "alkuperäinen muuttunut (päivitys!)"
+ },
+ "noch unverändert": {
+  "en": "still unchanged",
+  "fi": "vielä muuttamaton"
+ },
+ "aktiv": {
+  "en": "active",
+  "fi": "käytössä"
+ },
+ "→ Bugreport (getestete Lösung)": {
+  "en": "→ Bug report (tested fix)",
+  "fi": "→ Vikaraportti (testattu korjaus)"
+ },
+ "Fehlversuche kurz erwähnen": {
+  "en": "Briefly mention failed attempts",
+  "fi": "Mainitse epäonnistuneet yritykset lyhyesti"
+ },
+ "Ohne Markierung kommen alle Änderungen dieses Falls mit „✓ funktioniert“ in den Bericht. Fehlversuche (✗) erscheinen als eine Zeile „Tried without success“ – das erspart den Entwicklern, dasselbe noch einmal zu probieren.": {
+  "en": "Without a selection, all changes of this case marked ‘✓ works’ go into the report. Failed attempts (✗) appear as one line ‘Tried without success’ – this saves the developers from trying the same thing again.",
+  "fi": "Ilman valintaa raporttiin tulevat kaikki tämän tapauksen muutokset, joissa on merkintä ”✓ toimii”. Epäonnistuneet yritykset (✗) näkyvät yhtenä rivinä ”Tried without success” – näin kehittäjien ei tarvitse kokeilla samaa uudelleen."
+ },
+ "Lösung laut KI-Analyse (Skriptänderungen selbst in die Kopie eintragen)": {
+  "en": "Fix according to the AI analysis (enter script changes in the copy yourself)",
+  "fi": "Korjaus tekoälyanalyysin mukaan (tee skriptimuutokset itse kopioon)"
+ },
+ "Unterschied zum Original": {
+  "en": "Difference from the original",
+  "fi": "Ero alkuperäiseen"
+ },
+ "Die Analyse enthält keine Textänderungen.": {
+  "en": "The analysis contains no text changes.",
+  "fi": "Analyysissa ei ole tekstimuutoksia."
+ },
+ "Die Testmod existiert schon. Beschreibung neu schreiben?": {
+  "en": "The test mod already exists. Rewrite the description?",
+  "fi": "Testimodi on jo olemassa. Kirjoitetaanko kuvaus uudelleen?"
+ },
+ "Bitte eine Datei aus dem STNH-Ordner wählen.": {
+  "en": "Please choose a file from the STNH folder.",
+  "fi": "Valitse tiedosto STNH-kansiosta."
+ },
+ "„{}“ gibt es in STNH nicht.\n\nIst es ein neuer Schlüssel (z. B. für eine geänderte Event-Datei), Texte eintragen und „Textkorrektur speichern“ – vorher fragt das Werkzeug noch einmal nach.": {
+  "en": "‘{}’ does not exist in STNH.\n\nIf it is a new key (e.g. for a changed event file), enter the texts and click ‘Save text fix’ – the tool will ask again first.",
+  "fi": "”{}” ei ole STNH:ssa.\n\nJos kyseessä on uusi avain (esim. muutettua eventtitiedostoa varten), kirjoita tekstit ja napsauta ”Tallenna tekstikorjaus” – työkalu kysyy vielä kerran."
+ },
+ "„{}“ gibt es in STNH nicht.\n\nÄhnliche vorhandene Schlüssel (Tippfehler?):\n  {}\n\nIst es ein neuer Schlüssel (z. B. für eine geänderte Event-Datei), Texte eintragen und „Textkorrektur speichern“ – vorher fragt das Werkzeug noch einmal nach.": {
+  "en": "‘{}’ does not exist in STNH.\n\nSimilar existing keys (typo?):\n  {}\n\nIf it is a new key (e.g. for a changed event file), enter the texts and click ‘Save text fix’ – the tool will ask again first.",
+  "fi": "”{}” ei ole STNH:ssa.\n\nSamankaltaisia avaimia (kirjoitusvirhe?):\n  {}\n\nJos kyseessä on uusi avain (esim. muutettua eventtitiedostoa varten), kirjoita tekstit ja napsauta ”Tallenna tekstikorjaus” – työkalu kysyy vielä kerran."
+ },
+ "„{}“ gibt es in STNH nicht. Neu anlegen?\n\n{}": {
+  "en": "‘{}’ does not exist in STNH. Create it?\n\n{}",
+  "fi": "”{}” ei ole STNH:ssa. Luodaanko se?\n\n{}"
+ },
+ "Benutzt von:": {
+  "en": "Used by:",
+  "fi": "Käyttäjät:"
+ },
+ "⚠ Kein Skript benutzt diesen Schlüssel bisher – im Spiel würde er nicht erscheinen.": {
+  "en": "⚠ No script uses this key yet – it would not appear in the game.",
+  "fi": "⚠ Mikään skripti ei vielä käytä tätä avainta – se ei näkyisi pelissä."
+ },
+ "Erst die Event-Datei in der Testmod ändern (Öffnen), dann den Text anlegen.": {
+  "en": "First edit the event file in the test mod (Open), then create the text.",
+  "fi": "Muokkaa ensin eventtitiedostoa testimodissa (Avaa) ja luo sitten teksti."
+ },
+ "Ähnliche vorhandene Schlüssel (Tippfehler?):": {
+  "en": "Similar existing keys (typo?):",
+  "fi": "Samankaltaisia avaimia (kirjoitusvirhe?):"
+ },
+ "Mindestens ein Vorschlag benutzt ein event_target, das weder STNH noch die Testmod speichert:\n  {}\n\nOhne die passende Skriptänderung bleibt der Text im Spiel leer. Trotzdem speichern?": {
+  "en": "At least one suggestion uses an event_target that neither STNH nor the test mod saves:\n  {}\n\nWithout the matching script change the text stays empty in the game. Save anyway?",
+  "fi": "Vähintään yksi ehdotus käyttää event_targetia, jota STNH tai testimodi ei tallenna:\n  {}\n\nIlman vastaavaa skriptimuutosta teksti jää pelissä tyhjäksi. Tallennetaanko silti?"
+ },
+ "Testergebnis": {
+  "en": "Test result",
+  "fi": "Testitulos"
+ },
+ "Was hat das Spiel gezeigt? (optional, kurz – kommt als eine Zeile in den Bugreport)": {
+  "en": "What did the game show? (optional, short – goes into the bug report as one line)",
+  "fi": "Mitä peli näytti? (valinnainen, lyhyt – tulee vikaraporttiin yhtenä rivinä)"
+ },
+ "In der Testmod gibt es außerdem Einträge aus einem anderen Fall (z. B. weil der Fall neu geladen wurde):\n\n  {}\n\nMit in diesen Bugreport übernehmen?": {
+  "en": "The test mod also contains entries from another case (e.g. because the case was reloaded):\n\n  {}\n\nInclude them in this bug report?",
+  "fi": "Testimodissa on myös toisen tapauksen merkintöjä (esim. koska tapaus ladattiin uudelleen):\n\n  {}\n\nOtetaanko ne mukaan tähän vikaraporttiin?"
+ },
+ "Von:": {
+  "en": "From:",
+  "fi": "Versiosta:"
+ },
+ "bis:": {
+  "en": "to:",
+  "fi": "versioon:"
+ },
+ "nur was meine Fälle oder die Testmod betrifft": {
+  "en": "only what concerns my cases or the test mod",
+  "fi": "vain mitä koskee tapauksiani tai testimodia"
+ },
+ "Unterschied (- alt, + neu)": {
+  "en": "Difference (- old, + new)",
+  "fi": "Ero (- vanha, + uusi)"
+ },
+ "Git-Verlauf nicht lesbar: {}": {
+  "en": "Git history cannot be read: {}",
+  "fi": "Git-historiaa ei voi lukea: {}"
+ },
+ "Noch keine KI-Analyse in diesem Fall.": {
+  "en": "No AI analysis in this case yet.",
+  "fi": "Tässä tapauksessa ei ole vielä tekoälyanalyysia."
+ },
+ "{} Vorschlag/Vorschläge": {
+  "en": "{} suggestion(s)",
+  "fi": "{} ehdotusta"
+ },
+ "(noch keine Änderung gegenüber dem Original)": {
+  "en": "(no change from the original yet)",
+  "fi": "(ei vielä muutoksia alkuperäiseen)"
+ },
+ "Welche Änderung hast du getestet? Bitte anklicken:\n\n• eine Datei in „Geänderte Dateien“ oder\n• eine Textkorrektur in der Liste unter „Original aus STNH laden“\n(Strg/Umschalt für mehrere) – dann noch einmal ✓ oder ✗.": {
+  "en": "Which change did you test? Please click:\n\n• a file in ‘Changed files’ or\n• a text fix in the list below ‘Load original from STNH’\n(Ctrl/Shift for several) – then ✓ or ✗ again.",
+  "fi": "Minkä muutoksen testasit? Napsauta:\n\n• tiedostoa kohdassa ”Muutetut tiedostot” tai\n• tekstikorjausta luettelossa ”Lataa alkuperäinen STNH:sta” -painikkeen alla\n(Ctrl/Vaihto useammalle) – sitten uudelleen ✓ tai ✗."
+ },
+ "In diesem Fall gibt es noch keine Änderungen in der Testmod.": {
+  "en": "This case has no changes in the test mod yet.",
+  "fi": "Tällä tapauksella ei ole vielä muutoksia testimodissa."
+ },
+ "Noch nichts als „✓ funktioniert“ markiert.\n\nAlle Änderungen dieses Falls als UNGETESTET übernehmen?": {
+  "en": "Nothing is marked ‘✓ works’ yet.\n\nInclude all changes of this case as UNTESTED?",
+  "fi": "Mitään ei ole vielä merkitty ”✓ toimii”.\n\nOtetaanko kaikki tämän tapauksen muutokset mukaan TESTAAMATTOMINA?"
+ },
+ "Übersetzen": {
+  "en": "Translate",
+  "fi": "Käännä"
+ },
+ "Fehlgeschlagen: {}": {
+  "en": "Failed: {}",
+  "fi": "Epäonnistui: {}"
+ },
+ "🔎  Suchen": {
+  "en": "🔎  Search",
+  "fi": "🔎  Hae"
+ },
+ "Korrektur": {
+  "en": "Fix",
+  "fi": "Korjaus"
+ },
+ "Korrektur: {}": {
+  "en": "Fix: {}",
+  "fi": "Korjaus: {}"
+ },
+ "Korrektur: {}  (steht schon in der Testmod)": {
+  "en": "Fix: {}  (already in the test mod)",
+  "fi": "Korjaus: {}  (jo testimodissa)"
+ },
+ "🖥 Lokal übersetzen": {
+  "en": "🖥 Translate locally",
+  "fi": "🖥 Käännä paikallisesti"
+ },
+ "Deutsch": {
+  "en": "German",
+  "fi": "Saksa"
+ },
+ "Englisch": {
+  "en": "English",
+  "fi": "Englanti"
+ },
+ "Suche Text …": {
+  "en": "Searching text …",
+  "fi": "Haetaan tekstiä …"
+ },
+ "{} Treffer (nur die besten gezeigt)": {
+  "en": "{} hits (only the best shown)",
+  "fi": "{} osumaa (vain parhaat näytetään)"
+ },
+ "{} Treffer": {
+  "en": "Hits: {}",
+  "fi": "{} osumaa"
+ },
+ "Kein Text gefunden. Tipp: nur zwei, drei Wörter ohne Zahlen und Namen eingeben – diese setzt das Spiel erst ein.": {
+  "en": "No text found. Tip: enter just two or three words without numbers and names – the game inserts those later.",
+  "fi": "Tekstiä ei löytynyt. Vinkki: anna vain kaksi tai kolme sanaa ilman numeroita ja nimiä – peli lisää ne vasta myöhemmin."
+ },
+ "In der Sammlung: {} ({} Texte). Zum Prüfen das Spiel neu starten.": {
+  "en": "In the collection: {} ({} texts). Restart the game to check.",
+  "fi": "Kokoelmassa: {} ({} tekstiä). Käynnistä peli uudelleen tarkistaaksesi."
+ },
+ "{} gehört schon zu einem anderen Fall – dort aktualisiert (Reiter Testmod).": {
+  "en": "{} already belongs to another case – updated there (Test mod tab).",
+  "fi": "{} kuuluu jo toiseen tapaukseen – päivitetty siellä (Testimodi-välilehti)."
+ },
+ "{} Text(e) im Bugreport – {} davon nicht als im Spiel geprüft markiert, der Bericht sagt darum nicht „tested“": {
+  "en": "{} text(s) in the bug report – {} of them not marked as checked in the game, so the report does not say ‘tested’",
+  "fi": "{} tekstiä vikaraportissa – {} niistä ei ole merkitty pelissä tarkistetuiksi, joten raportissa ei lue ”tested”"
+ },
+ "{} Text(e) im Bugreport": {
+  "en": "{} text(s) in the bug report",
+  "fi": "{} tekstiä vikaraportissa"
+ },
+ "Links einen Text suchen und anklicken.": {
+  "en": "Search for a text on the left and click it.",
+  "fi": "Hae teksti vasemmalta ja napsauta sitä."
+ },
+ "Texte": {
+  "en": "Texts",
+  "fi": "Tekstit"
+ },
+ "Bitte einen Text oder Schlüssel eingeben (mindestens zwei Zeichen).": {
+  "en": "Please enter a text or key (at least two characters).",
+  "fi": "Anna teksti tai avain (vähintään kaksi merkkiä)."
+ },
+ "Es läuft gerade noch etwas – bitte kurz warten.": {
+  "en": "Something is still running – please wait a moment.",
+  "fi": "Jokin on vielä käynnissä – odota hetki."
+ },
+ "Erst einen Eintrag mit englischem Text auswählen.": {
+  "en": "First select an entry with an English text.",
+  "fi": "Valitse ensin merkintä, jossa on englanninkielinen teksti."
+ },
+ "⚠ Übersetzung prüfen – Spielbefehle stimmen nicht: {}": {
+  "en": "⚠ Check the translation – game commands do not match: {}",
+  "fi": "⚠ Tarkista käännös – pelikomennot eivät täsmää: {}"
+ },
+ "Übersetzungsvorschlag steht im Feld „Deutsch“ – bitte lesen und erst dann übernehmen.": {
+  "en": "The suggested translation is in the ‘German’ field – please read it before accepting.",
+  "fi": "Käännösehdotus on kentässä ”Saksa” – lue se ennen hyväksymistä."
+ },
+ "Erst links einen Text auswählen.": {
+  "en": "First select a text on the left.",
+  "fi": "Valitse ensin teksti vasemmalta."
+ },
+ "Es wurde noch nichts geändert.": {
+  "en": "Nothing has been changed yet.",
+  "fi": "Mitään ei ole vielä muutettu."
+ },
+ "Sammlung": {
+  "en": "Collection",
+  "fi": "Kokoelma"
+ },
+ "Aus der Sammlung und der Testmod nehmen?\n{}": {
+  "en": "Remove from the collection and the test mod?\n{}",
+  "fi": "Poistetaanko kokoelmasta ja testimodista?\n{}"
+ },
+ "Bitte die Texte anklicken, die du im Spiel gesehen hast (Strg/Umschalt für mehrere).": {
+  "en": "Please click the texts you have seen in the game (Ctrl/Shift for several).",
+  "fi": "Napsauta tekstejä, jotka olet nähnyt pelissä (Ctrl/Vaihto useammalle)."
+ },
+ "Die Sammlung ist leer. Erst Texte korrigieren und „＋ In die Sammlung“ drücken.": {
+  "en": "The collection is empty. First correct texts and press ‘＋ Add to collection’.",
+  "fi": "Kokoelma on tyhjä. Korjaa ensin tekstejä ja paina ”＋ Lisää kokoelmaan”."
+ },
+ "Text oder Schlüssel:": {
+  "en": "Text or key:",
+  "fi": "Teksti tai avain:"
+ },
+ "nur fehlende / unübersetzte": {
+  "en": "only missing / untranslated",
+  "fi": "vain puuttuvat / kääntämättömät"
+ },
+ "Text so eingeben, wie er im Spiel steht (z. B. Trace Fleet Deployments), oder einen Schlüssel. Alles ohne KI – nur „Lokal übersetzen“ benutzt das lokale Modell.": {
+  "en": "Enter the text as it appears in the game (e.g. Trace Fleet Deployments), or a key. All without AI – only ‘Translate locally’ uses the local model.",
+  "fi": "Kirjoita teksti niin kuin se pelissä näkyy (esim. Trace Fleet Deployments) tai avain. Kaikki ilman tekoälyä – vain ”Käännä paikallisesti” käyttää paikallista mallia."
+ },
+ "Sammlung (liegt in der Testmod, STNH bleibt unverändert)": {
+  "en": "Collection (stored in the test mod, STNH is not changed)",
+  "fi": "Kokoelma (testimodissa, STNH pysyy muuttumattomana)"
+ },
+ "→ Bugreport": {
+  "en": "→ Bug report",
+  "fi": "→ Vikaraportti"
+ },
+ "Ansehen": {
+  "en": "View",
+  "fi": "Näytä"
+ },
+ "✓ im Spiel geprüft": {
+  "en": "✓ checked in the game",
+  "fi": "✓ tarkistettu pelissä"
+ },
+ "＋ In die Sammlung": {
+  "en": "＋ Add to collection",
+  "fi": "＋ Lisää kokoelmaan"
+ },
+ "↺ Original": {
+  "en": "↺ Original",
+  "fi": "↺ Alkuperäinen"
+ },
+ "Vorschau": {
+  "en": "Preview",
+  "fi": "Esikatselu"
+ },
+ "Textsuche fehlgeschlagen: {}": {
+  "en": "Text search failed: {}",
+  "fi": "Tekstihaku epäonnistui: {}"
+ },
+ "Kommt vor in": {
+  "en": "Occurs in",
+  "fi": "Esiintyy"
+ },
+ "Lila unterstrichen = setzt das Spiel erst zur Laufzeit ein. Nachbildung: Schrift und Aufteilung sind im Spiel anders.": {
+  "en": "Underlined purple = inserted by the game at run time. Mock-up: font and layout differ in the game.",
+  "fi": "Violetti alleviivaus = peli lisää vasta ajon aikana. Jäljitelmä: fontti ja asettelu ovat pelissä erilaiset."
+ },
+ "Spielbefehle": {
+  "en": "Game commands",
+  "fi": "Pelikomennot"
+ },
+ "Deutsch und Englisch enthalten verschiedene Spielbefehle ([…], $…$, £…£, §):\n\n{}\n\nIm Spiel kann dadurch etwas fehlen. Trotzdem übernehmen?": {
+  "en": "German and English contain different game commands ([…], $…$, £…£, §):\n\n{}\n\nSomething may be missing in the game as a result. Accept anyway?",
+  "fi": "Saksan- ja englanninkielisessä tekstissä on eri pelikomennot ([…], $…$, £…£, §):\n\n{}\n\nPelistä voi siksi puuttua jotain. Hyväksytäänkö silti?"
+ },
+ "fehlt – im Spiel steht der Schlüssel oder nichts": {
+  "en": "missing – the game shows the key or nothing",
+  "fi": "puuttuu – pelissä näkyy avain tai ei mitään"
+ },
+ "Lese Skriptdateien …": {
+  "en": "Reading script files …",
+  "fi": "Luetaan skriptitiedostoja …"
+ },
+ "Lese Skriptdateien … {}/{}": {
+  "en": "Reading script files … {}/{}",
+  "fi": "Luetaan skriptitiedostoja … {}/{}"
+ },
+ "Prüfe Textverweise …": {
+  "en": "Checking text references …",
+  "fi": "Tarkistetaan tekstiviittauksia …"
+ },
+ "Vergleiche Modifier mit Vanilla …": {
+  "en": "Comparing modifiers with vanilla …",
+  "fi": "Verrataan modifiereita vanillaan …"
+ },
+ "Vergleiche Versionen … {}/{}": {
+  "en": "Comparing versions … {}/{}",
+  "fi": "Verrataan versioita … {}/{}"
+ },
+ "Lese Bildverzeichnis …": {
+  "en": "Reading image index …",
+  "fi": "Luetaan kuvahakemistoa …"
+ },
+ "Ordne Bauteile zu …": {
+  "en": "Assigning components …",
+  "fi": "Yhdistetään komponentteja …"
+ },
+ "Modifier „{}“ hat keinen Text (mod_/MOD_{}) – im Tooltip erscheint ein automatisch gebildeter englischer Name.": {
+  "en": "Modifier ‘{}’ has no text (mod_/MOD_{}) – the tooltip shows an automatically generated English name.",
+  "fi": "Modifierilla ”{}” ei ole tekstiä (mod_/MOD_{}) – työkaluvihjeessä näkyy automaattisesti muodostettu englanninkielinen nimi."
+ },
+ "Nur als '{}' vorhanden. Prüfen, ob Stellaris hier Groß-/Kleinschreibung unterscheidet.": {
+  "en": "Only exists as '{}'. Check whether Stellaris is case-sensitive here.",
+  "fi": "On olemassa vain muodossa '{}'. Tarkista, erotteleeko Stellaris tässä kirjainkoon."
+ },
+ "Beschreibungstext fehlt in EN und DE. Kann Absicht sein – im Spiel prüfen, ob ein roher Schlüssel im Tooltip erscheint.": {
+  "en": "Description missing in EN and DE. May be intentional – check in the game whether a raw key appears in the tooltip.",
+  "fi": "Kuvausteksti puuttuu (EN ja DE). Voi olla tarkoituksellista – tarkista pelissä, näkyykö työkaluvihjeessä raaka avain."
+ },
+ "Im Skript verwendet, aber weder englischer noch deutscher Text vorhanden.{}": {
+  "en": "Used in a script, but there is neither an English nor a German text.{}",
+  "fi": "Käytetään skriptissä, mutta englannin- tai saksankielistä tekstiä ei ole.{}"
+ },
+ "Beleg: Das Gegenstück {} hat einen Text – hier fehlt er sehr wahrscheinlich wirklich.": {
+  "en": "Evidence: the counterpart {} has a text – so it is very probably really missing here.",
+  "fi": "Näyttö: vastineella {} on teksti – tästä se siis hyvin todennäköisesti todella puuttuu."
+ },
+ "Kein Gegenstück mit Text gefunden – kann auch ein versteckter Eintrag sein.": {
+  "en": "No counterpart with a text found – may also be a hidden entry.",
+  "fi": "Vastinetta, jolla on teksti, ei löytynyt – voi olla myös piilotettu merkintä."
+ },
+ "Englischer Text vorhanden, deutscher fehlt.": {
+  "en": "English text exists, German is missing.",
+  "fi": "Englanninkielinen teksti on, saksankielinen puuttuu."
+ },
+ "Deutscher Eintrag ist identisch mit dem englischen.": {
+  "en": "The German entry is identical to the English one.",
+  "fi": "Saksankielinen merkintä on sama kuin englanninkielinen."
+ },
+ "UTF-8-BOM fehlt – Stellaris ignoriert die Datei komplett.": {
+  "en": "UTF-8 BOM missing – Stellaris ignores the file completely.",
+  "fi": "UTF-8-BOM puuttuu – Stellaris ohittaa tiedoston kokonaan."
+ },
+ "Dateiname endet nicht auf _l_{}.yml – wird nicht geladen.": {
+  "en": "File name does not end in _l_{}.yml – it is not loaded.",
+  "fi": "Tiedostonimi ei pääty _l_{}.yml – sitä ei ladata."
+ },
+ "Kopfzeile ist '{}', erwartet 'l_{}:'.": {
+  "en": "Header line is '{}', expected 'l_{}:'.",
+  "fi": "Otsikkorivi on '{}', odotettiin 'l_{}:'."
+ },
+ "Zeile mit Tab eingerückt – Stellaris erwartet ein Leerzeichen.": {
+  "en": "Line indented with a tab – Stellaris expects a space.",
+  "fi": "Rivi on sisennetty sarkaimella – Stellaris odottaa välilyöntiä."
+ },
+ "Zeile ist kein gültiger Lokalisierungseintrag: '{}'": {
+  "en": "Line is not a valid localisation entry: '{}'",
+  "fi": "Rivi ei ole kelvollinen lokalisointimerkintä: '{}'"
+ },
+ "Zeile nicht eingerückt (Vanilla rückt mit einem Leerzeichen ein). Wahrscheinlich harmlos, aber unsauber.": {
+  "en": "Line not indented (vanilla indents with one space). Probably harmless, but untidy.",
+  "fi": "Riviä ei ole sisennetty (vanilla sisentää yhdellä välilyönnillä). Todennäköisesti harmitonta, mutta epäsiistiä."
+ },
+ "Der Text bindet ${}$ ein, diesen Schlüssel gibt es nicht – im Spiel bleibt die Stelle leer.": {
+  "en": "The text embeds ${}$, but this key does not exist – that part stays empty in the game.",
+  "fi": "Teksti viittaa avaimeen ${}$, jota ei ole – kohta jää pelissä tyhjäksi."
+ },
+ "Der Text ist ein automatisch gebildeter englischer Modifier-Name (Platzhalter), kein echter Text.": {
+  "en": "The text is an automatically generated English modifier name (placeholder), not a real text.",
+  "fi": "Teksti on automaattisesti muodostettu englanninkielinen modifierin nimi (paikkamerkki), ei oikea teksti."
+ },
+ "Datei nicht lesbar: {}": {
+  "en": "File cannot be read: {}",
+  "fi": "Tiedostoa ei voi lukea: {}"
+ },
+ "Schiffskomponente": {
+  "en": "Ship component",
+  "fi": "Aluksen komponentti"
+ },
+ "Schiffssektion": {
+  "en": "Ship section",
+  "fi": "Aluksen osa"
+ },
+ "Trait / Leader-Trait": {
+  "en": "Trait / leader trait",
+  "fi": "Piirre / johtajan piirre"
+ },
+ "Tradition": {
+  "en": "Tradition",
+  "fi": "Perinne"
+ },
+ "Technologie": {
+  "en": "Technology",
+  "fi": "Teknologia"
+ },
+ "Aufstiegsvorteil": {
+  "en": "Ascension perk",
+  "fi": "Ascension-etu"
+ },
+ "Edikt": {
+  "en": "Edict",
+  "fi": "Edikti"
+ },
+ "Politik": {
+  "en": "Policy",
+  "fi": "Politiikka"
+ },
+ "Gebäude": {
+  "en": "Building",
+  "fi": "Rakennus"
+ },
+ "Relikt": {
+  "en": "Relic",
+  "fi": "Reliikki"
+ },
+ "Sternenbasis-Modul": {
+  "en": "Starbase module",
+  "fi": "Tähtitukikohdan moduuli"
+ },
+ "Sternenbasis-Gebäude": {
+  "en": "Starbase building",
+  "fi": "Tähtitukikohdan rakennus"
+ },
+ "Megastruktur": {
+  "en": "Megastructure",
+  "fi": "Megarakennelma"
+ },
+ "Entscheidung": {
+  "en": "Decision",
+  "fi": "Päätös"
+ },
+ "Spezies-Recht": {
+  "en": "Species right",
+  "fi": "Lajin oikeus"
+ },
+ "Traditionskategorie": {
+  "en": "Tradition category",
+  "fi": "Perinneluokka"
+ },
+ "Traditionsbaum": {
+  "en": "Tradition tree",
+  "fi": "Perinnepuu"
+ },
+ "Übersetzung": {
+  "en": "Translation",
+  "fi": "Käännös"
+ },
+ "Modifier (Tooltip-Text)": {
+  "en": "Modifier (tooltip text)",
+  "fi": "Modifier (työkaluvihjeen teksti)"
+ },
+ "Textverweis ({})": {
+  "en": "Text reference ({})",
+  "fi": "Tekstiviittaus ({})"
+ },
+ "Text ({})": {
+  "en": "Text ({})",
+  "fi": "Teksti ({})"
+ },
+ "{} (Beschreibung)": {
+  "en": "{} (description)",
+  "fi": "{} (kuvaus)"
+ },
+ "Bezirk": {
+  "en": "District",
+  "fi": "Alue"
+ },
+ "Merkmal": {
+  "en": "Trait",
+  "fi": "Piirre"
+ },
+ "Regierung / Staatsprinzip": {
+  "en": "Government / civic",
+  "fi": "Hallinto / periaate"
+ },
+ "Spionage-Operation": {
+  "en": "Espionage operation",
+  "fi": "Vakoiluoperaatio"
+ },
+ "Spionage-Aktivposten": {
+  "en": "Espionage asset",
+  "fi": "Vakoiluresurssi"
+ },
+ "Modifikator": {
+  "en": "Modifier",
+  "fi": "Modifier"
+ },
+ "Spezialprojekt": {
+  "en": "Special project",
+  "fi": "Erikoisprojekti"
+ },
+ "Schiffsklasse": {
+  "en": "Ship class",
+  "fi": "Alusluokka"
+ },
+ "Beruf": {
+  "en": "Job",
+  "fi": "Ammatti"
+ },
+ "Kriegsziel": {
+  "en": "War goal",
+  "fi": "Sodan tavoite"
+ },
+ "Kriegsgrund": {
+  "en": "Casus belli",
+  "fi": "Sodan syy"
+ },
+ "Armee": {
+  "en": "Army",
+  "fi": "Armeija"
+ },
+ "Anführerklasse": {
+  "en": "Leader class",
+  "fi": "Johtajaluokka"
+ },
+ "Ratsagenda": {
+  "en": "Council agenda",
+  "fi": "Neuvoston asialista"
+ },
+ "Vorkommen": {
+  "en": "Deposit",
+  "fi": "Esiintymä"
+ },
+ "Ressource": {
+  "en": "Resource",
+  "fi": "Resurssi"
+ },
+ "Ereigniskette": {
+  "en": "Event chain",
+  "fi": "Eventtiketju"
+ },
+ "Anomalie": {
+  "en": "Anomaly",
+  "fi": "Anomalia"
+ },
+ "Ausgrabungsstätte": {
+  "en": "Archaeological site",
+  "fi": "Kaivauspaikka"
+ },
+ "Ethik": {
+  "en": "Ethic",
+  "fi": "Etiikka"
+ },
+ "Bauteilgruppe": {
+  "en": "Component set",
+  "fi": "Komponenttiryhmä"
+ },
+ "Diplomatische Aktion": {
+  "en": "Diplomatic action",
+  "fi": "Diplomaattinen toimi"
+ },
+ "Kolonietyp": {
+  "en": "Colony type",
+  "fi": "Siirtokunnan tyyppi"
+ },
+ "Vertragsart": {
+  "en": "Agreement type",
+  "fi": "Sopimustyyppi"
+ },
+ "Benachrichtigung": {
+  "en": "Notification",
+  "fi": "Ilmoitus"
+ },
+ "Erstkontakt": {
+  "en": "First contact",
+  "fi": "Ensikontakti"
+ },
+ "Text ohne gefundenes Objekt": {
+  "en": "Text without a matching object",
+  "fi": "Teksti, jolle ei löytynyt objektia"
+ },
+ "Text der Oberfläche": {
+  "en": "Interface text",
+  "fi": "Käyttöliittymän teksti"
+ },
+ "Fenster": {
+  "en": "Window",
+  "fi": "Ikkuna"
+ },
+ "Zu sehen in": {
+  "en": "Seen in",
+  "fi": "Näkyy kohdassa"
+ },
+ "Definition": {
+  "en": "Definition",
+  "fi": "Määrittely"
+ },
+ "Slotgröße": {
+  "en": "Slot size",
+  "fi": "Paikan koko"
+ },
+ "Eingebaut in": {
+  "en": "Fitted to",
+  "fi": "Asennetaan aluksiin"
+ },
+ "Nur wenn": {
+  "en": "Only if",
+  "fi": "Vain jos"
+ },
+ "Gehört zu": {
+  "en": "Belongs to",
+  "fi": "Kuuluu"
+ },
+ "Position": {
+  "en": "Position",
+  "fi": "Sijainti"
+ },
+ "Braucht Technologie": {
+  "en": "Requires technology",
+  "fi": "Vaatii teknologian"
+ },
+ "Beschreibung": {
+  "en": "Description",
+  "fi": "Kuvaus"
+ },
+ "Auslöser": {
+  "en": "Trigger",
+  "fi": "Laukaisija"
+ },
+ "{}  (vermutet, nach dem Namensanfang)": {
+  "en": "{}  (assumed, from the start of the name)",
+  "fi": "{}  (oletettu nimen alun perusteella)"
+ },
+ "{}, Zeile {}": {
+  "en": "{}, line {}",
+  "fi": "{}, rivi {}"
+ },
+ "Kein eigenes Bild angegeben.": {
+  "en": "No image of its own specified.",
+  "fi": "Omaa kuvaa ei ole määritetty."
+ },
+ "Schiffsdesigner, Bauteil-Auswahl": {
+  "en": "Ship designer, component selection",
+  "fi": "Alussuunnittelija, komponenttien valinta"
+ },
+ "Schiffsdesigner, Name der Sektion": {
+  "en": "Ship designer, section name",
+  "fi": "Alussuunnittelija, osan nimi"
+ },
+ "Technologie-Übersicht": {
+  "en": "Technology overview",
+  "fi": "Teknologianäkymä"
+ },
+ "Traditionen": {
+  "en": "Traditions",
+  "fi": "Perinteet"
+ },
+ "Regierung → Edikte": {
+  "en": "Government → Edicts",
+  "fi": "Hallinto → Ediktit"
+ },
+ "Regierung → Politik": {
+  "en": "Government → Policies",
+  "fi": "Hallinto → Politiikat"
+ },
+ "Spionage → Operation starten": {
+  "en": "Espionage → Start operation",
+  "fi": "Vakoilu → Aloita operaatio"
+ },
+ "Planetenansicht → Gebäude": {
+  "en": "Planet view → Buildings",
+  "fi": "Planeettanäkymä → Rakennukset"
+ },
+ "Planetenansicht → Bezirke": {
+  "en": "Planet view → Districts",
+  "fi": "Planeettanäkymä → Alueet"
+ },
+ "Relikte": {
+  "en": "Relics",
+  "fi": "Reliikit"
+ },
+ "Schiffsdesigner und Werft": {
+  "en": "Ship designer and shipyard",
+  "fi": "Alussuunnittelija ja telakka"
+ },
+ "Planetenansicht → Bevölkerung": {
+  "en": "Planet view → Population",
+  "fi": "Planeettanäkymä → Väestö"
+ },
+ "Spezies- oder Anführer-Details": {
+  "en": "Species or leader details",
+  "fi": "Lajin tai johtajan tiedot"
+ },
+ "Traditionen → Aufstiegsvorteile": {
+  "en": "Traditions → Ascension perks",
+  "fi": "Perinteet → Ascension-edut"
+ },
+ "Regierung": {
+  "en": "Government",
+  "fi": "Hallinto"
+ },
+ "Event-Fenster": {
+  "en": "Event window",
+  "fi": "Eventti-ikkuna"
+ },
+ "Situationsprotokoll": {
+  "en": "Situation log",
+  "fi": "Tilanneloki"
+ },
+ "Planetenansicht → Entscheidungen": {
+  "en": "Planet view → Decisions",
+  "fi": "Planeettanäkymä → Päätökset"
+ },
+ "Megastruktur-Bau und -Ansicht": {
+  "en": "Megastructure construction and view",
+  "fi": "Megarakennelman rakentaminen ja näkymä"
+ },
+ "Tooltip der aktiven Effekte": {
+  "en": "Tooltip of active effects",
+  "fi": "Aktiivisten vaikutusten työkaluvihje"
+ },
+ "Krieg erklären": {
+  "en": "Declare war",
+  "fi": "Julista sota"
+ },
+ "Galaktische Gemeinschaft": {
+  "en": "Galactic community",
+  "fi": "Galaktinen yhteisö"
+ },
+ "klein": {
+  "en": "small",
+  "fi": "pieni"
+ },
+ "mittel": {
+  "en": "medium",
+  "fi": "keskikokoinen"
+ },
+ "groß": {
+  "en": "large",
+  "fi": "suuri"
+ },
+ "sehr groß": {
+  "en": "extra large",
+  "fi": "erittäin suuri"
+ },
+ "titanisch": {
+  "en": "titanic",
+  "fi": "titaaninen"
+ },
+ "Hilfsslot": {
+  "en": "auxiliary slot",
+  "fi": "apupaikka"
+ },
+ "Punktverteidigung": {
+  "en": "point defence",
+  "fi": "lähipuolustus"
+ },
+ "Paket erstellt:": {
+  "en": "Package created:",
+  "fi": "Paketti luotu:"
+ },
+ "Hinweis: {} ist größer als {} MB (Grenze in einstellungen.json: discord_upload_mb) – Discord könnte das ablehnen.": {
+  "en": "Note: {} is larger than {} MB (limit in einstellungen.json: discord_upload_mb) – Discord may reject it.",
+  "fi": "Huom.: {} on suurempi kuin {} Mt (raja tiedostossa einstellungen.json: discord_upload_mb) – Discord voi hylätä sen."
+ },
+ "Der Beitrag hat {} Nachrichten. Das Forum hat eine Sperre von 5 s: der Knopf für die nächste Nachricht wird nach dem Kopieren kurz gesperrt.": {
+  "en": "The post has {} messages. The forum has a slow mode of 5 s: the button for the next message is briefly locked after copying.",
+  "fi": "Viestissä on {} osaa. Foorumilla on 5 s hidastus: seuraavan viestin painike lukitaan hetkeksi kopioinnin jälkeen."
+ },
+ "KI-Analyse fertig ({}, {} s · {} Token ein / {} aus (davon {} aus dem Cache), {} Schritte){}": {
+  "en": "AI analysis finished ({}, {} s · {} tokens in / {} out ({} of them from cache), {} steps){}",
+  "fi": "Tekoälyanalyysi valmis ({}, {} s · {} tokenia sisään / {} ulos (joista {} välimuistista), {} vaihetta){}"
+ },
+ "KI-Analyse fertig ({}, {} s · {} Token ein / {} aus, {} Schritte){}": {
+  "en": "AI analysis finished ({}, {} s · {} tokens in / {} out, {} steps){}",
+  "fi": "Tekoälyanalyysi valmis ({}, {} s · {} tokenia sisään / {} ulos, {} vaihetta){}"
+ },
+ "KI-Analyse fertig ({}, {} s · {} Token ein / {} aus){}": {
+  "en": "AI analysis finished ({}, {} s · {} tokens in / {} out){}",
+  "fi": "Tekoälyanalyysi valmis ({}, {} s · {} tokenia sisään / {} ulos){}"
+ },
+ "Option": {
+  "en": "Option",
+  "fi": "Vaihtoehto"
+ },
+ "Zusatztext": {
+  "en": "Additional text",
+  "fi": "Lisäteksti"
+ },
+ "Gesuchter Text": {
+  "en": "Text searched for",
+  "fi": "Haettu teksti"
+ },
+ "Name enthält den Schlüssel": {
+  "en": "name contains the key",
+  "fi": "nimi sisältää avaimen"
+ },
+ "wird vom gesuchten Objekt ausgelöst": {
+  "en": "triggered by the object searched for",
+  "fi": "haetun objektin laukaisema"
+ },
+ "vom Event aufgerufener Effekt": {
+  "en": "effect called by the event",
+  "fi": "eventin kutsuma efekti"
+ },
+ "Folge-Event": {
+  "en": "follow-up event",
+  "fi": "jatkoeventti"
+ },
+ "Eventdefinition": {
+  "en": "event definition",
+  "fi": "eventin määrittely"
+ },
+ "löst Event aus": {
+  "en": "triggers the event",
+  "fi": "laukaisee eventin"
+ },
+ "vergebene Technologie": {
+  "en": "granted technology",
+  "fi": "annettu teknologia"
+ },
+ "{} Nachrichten, Grenze {} Zeichen je Nachricht": {
+  "en": "{} messages, limit {} characters per message",
+  "fi": "{} viestiä, raja {} merkkiä viestiä kohden"
+ },
+ "Abhängigkeiten": {
+  "en": "Dependencies",
+  "fi": "Riippuvuudet"
+ },
+ "Abhängigkeit": {
+  "en": "Dependency",
+  "fi": "Riippuvuus"
+ },
+ "Anzeigen": {
+  "en": "Show",
+  "fi": "Näytä luettelo"
+ },
+ "auch Nebensächliches": {
+  "en": "include minor entries",
+  "fi": "myös vähäpätöiset"
+ },
+ "Nach „Im Mod suchen“ steht hier, wovon das Event abhängt. Oder oben eine Event-ID eintragen.": {
+  "en": "After ‘Search the mod’ this shows what the event depends on. Or enter an event ID above.",
+  "fi": "”Hae modista” -haun jälkeen tässä näkyy, mistä eventti riippuu. Tai kirjoita eventin ID yläkenttään."
+ },
+ "Ort im Event": {
+  "en": "Place in the event",
+  "fi": "Kohta eventissä"
+ },
+ "Bemerkung": {
+  "en": "Remark",
+  "fi": "Huomautus"
+ },
+ "Ausgelöst von": {
+  "en": "Triggered by",
+  "fi": "Laukaisija on"
+ },
+ "Braucht": {
+  "en": "Needs",
+  "fi": "Vaatii"
+ },
+ "Setzt": {
+  "en": "Sets",
+  "fi": "Asettaa"
+ },
+ "Löst aus": {
+  "en": "Triggers",
+  "fi": "Laukaisee"
+ },
+ "wer startet das Event": {
+  "en": "what starts the event",
+  "fi": "mikä käynnistää eventin"
+ },
+ "Folge-Events und Effekte": {
+  "en": "follow-up events and effects",
+  "fi": "jatkoeventit ja efektit"
+ },
+ "NICHT": {
+  "en": "NOT",
+  "fi": "EI"
+ },
+ "Flag (country)": {
+  "en": "Flag (country)",
+  "fi": "Flag (country)"
+ },
+ "Ziel (event_target)": {
+  "en": "Target (event_target)",
+  "fi": "Kohde (event_target)"
+ },
+ "Variable": {
+  "en": "Variable",
+  "fi": "Muuttuja"
+ },
+ "Landestyp": {
+  "en": "Country type",
+  "fi": "Maatyyppi"
+ },
+ "Staatsprinzip": {
+  "en": "Civic",
+  "fi": "Periaate"
+ },
+ "Ursprung": {
+  "en": "Origin",
+  "fi": "Alkuperä"
+ },
+ "Trigger": {
+  "en": "Trigger",
+  "fi": "Triggeri"
+ },
+ "Effekt": {
+  "en": "Effect",
+  "fi": "Efekti"
+ },
+ "On-Action": {
+  "en": "On action",
+  "fi": "On action"
+ },
+ "Hinweis": {
+  "en": "Note",
+  "fi": "Huom."
+ },
+ "von selbst": {
+  "en": "by itself",
+  "fi": "itsestään"
+ },
+ "ohne is_triggered_only": {
+  "en": "without is_triggered_only",
+  "fi": "ilman is_triggered_only"
+ },
+ "Stellen: {}": {
+  "en": "places: {}",
+  "fi": "kohtia: {}"
+ },
+ "keine Stelle gefunden": {
+  "en": "no place found",
+  "fi": "kohtaa ei löytynyt"
+ },
+ "Auslösebedingung": {
+  "en": "trigger condition",
+  "fi": "laukaisuehto"
+ },
+ "Sofort-Effekt": {
+  "en": "immediate effect",
+  "fi": "välitön vaikutus"
+ },
+ "Danach": {
+  "en": "afterwards",
+  "fi": "jälkeen"
+ },
+ "Wartezeit": {
+  "en": "waiting time",
+  "fi": "odotusaika"
+ },
+ "Option {}": {
+  "en": "option {}",
+  "fi": "vaihtoehto {}"
+ },
+ "Text/Bild-Auswahl": {
+  "en": "text/image choice",
+  "fi": "tekstin/kuvan valinta"
+ },
+ "im selben Event": {
+  "en": "in the same event",
+  "fi": "samassa eventissä"
+ },
+ "entfernt · im selben Event": {
+  "en": "removed · in the same event",
+  "fi": "poistettu · samassa eventissä"
+ },
+ "auch Zeile {}": {
+  "en": "also line {}",
+  "fi": "myös rivi {}"
+ },
+ "nach {} Tagen": {
+  "en": "after {} days",
+  "fi": "{} päivän kuluttua"
+ },
+ "Das Spiel prüft die Bedingungen regelmäßig": {
+  "en": "the game checks the conditions regularly",
+  "fi": "peli tarkistaa ehdot säännöllisesti"
+ },
+ "Vielleicht startet das Spiel das Event selbst, oder es wird nicht mehr benutzt": {
+  "en": "perhaps the game starts the event itself, or it is no longer used",
+  "fi": "ehkä peli käynnistää eventin itse, tai sitä ei enää käytetä"
+ },
+ "kann erforscht werden, wenn dort Bedingungen und Gewicht passen": {
+  "en": "can be researched if conditions and weight there allow it",
+  "fi": "voidaan tutkia, jos ehdot ja paino sallivat"
+ },
+ "Wählt der Spieler oder bringt das Spiel mit": {
+  "en": "chosen by the player or provided by the game",
+  "fi": "pelaaja valitsee tai peli tarjoaa"
+ },
+ "Kann das Spiel selbst setzen, ein Rest aus alten Versionen oder ein Tippfehler sein": {
+  "en": "may be set by the game itself, a leftover from old versions or a typo",
+  "fi": "voi olla pelin itsensä asettama, jäänne vanhoista versioista tai kirjoitusvirhe"
+ },
+ "… und {} weitere Stellen (vollständig in der CSV)": {
+  "en": "… and {} more places (complete in the CSV)",
+  "fi": "… ja {} muuta kohtaa (täydellisenä CSV:ssä)"
+ },
+ "keine weiteren Abhängigkeiten": {
+  "en": "no further dependencies",
+  "fi": "ei muita riippuvuuksia"
+ },
+ "Suche Abhängigkeiten …": {
+  "en": "Searching dependencies …",
+  "fi": "Haetaan riippuvuuksia …"
+ },
+ "Lese Vanilla-Skripte für die Abhängigkeiten …": {
+  "en": "Reading vanilla scripts for the dependencies …",
+  "fi": "Luetaan vanilla-skriptejä riippuvuuksia varten …"
+ },
+ "Baue Verzeichnis der Abhängigkeiten …": {
+  "en": "Building the dependency index …",
+  "fi": "Rakennetaan riippuvuushakemistoa …"
+ },
+ "Verzeichnis der Abhängigkeiten ist fertig.": {
+  "en": "The dependency index is ready.",
+  "fi": "Riippuvuushakemisto on valmis."
+ },
+ "Abhängigkeiten nicht lesbar: {}": {
+  "en": "Dependencies cannot be read: {}",
+  "fi": "Riippuvuuksia ei voi lukea: {}"
+ },
+ "Event {} gibt es weder in der Mod noch in Vanilla.": {
+  "en": "Event {} exists neither in the mod nor in vanilla.",
+  "fi": "Eventtiä {} ei ole modissa eikä vanillassa."
+ },
+ "{} – {}, Zeile {}. {} nebensächliche ausgeblendet.": {
+  "en": "{} – {}, line {}. {} minor entries hidden.",
+  "fi": "{} – {}, rivi {}. {} vähäpätöistä piilotettu."
+ },
+ "{} – {}, Zeile {}": {
+  "en": "{} – {}, line {}",
+  "fi": "{} – {}, rivi {}"
+ },
+ "CSV nicht gespeichert (in Excel geöffnet?): {}": {
+  "en": "CSV not saved (open in Excel?): {}",
+  "fi": "CSV:tä ei tallennettu (auki Excelissä?): {}"
+ },
+ "Abhängigkeiten gespeichert: {} ({} Zeilen)": {
+  "en": "Dependencies saved: {} ({} rows)",
+  "fi": "Riippuvuudet tallennettu: {} ({} riviä)"
+ },
+ "Das Wiki führt Events vom Typ {} nicht.": {
+  "en": "The wiki does not list events of type {}.",
+  "fi": "Wiki ei sisällä tyypin {} eventtejä."
+ },
+ "aufklappen: wo gesetzt?": {
+  "en": "expand: set where?",
+  "fi": "avaa: missä asetettu?"
+ },
+ "aufklappen: wer fragt es ab?": {
+  "en": "expand: checked where?",
+  "fi": "avaa: missä tarkistetaan?"
+ }
+}

@@ -1,0 +1,240 @@
+# STNH Werkzeug – Anleitung
+
+Version 1.6 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+
+Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
+Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
+
+**Grundsatz:** Was im Bericht steht, ist entweder im Spiel getestet oder in den Dateien belegt.
+Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
+
+---
+
+## 1. Start
+
+- `Starten.bat` doppelklicken. Oben in der Titelleiste steht die Versionsnummer.
+- Rechts oben: **DE / EN / FI** schaltet die ganze Oberfläche sofort um (Englisch = britisch). Die KI erklärt danach in
+  dieser Sprache, der Forumsbeitrag bleibt Englisch. Debug-Protokoll, Spielstand-Vergleich und CSV bleiben deutsch.
+  Übersetzungen verbessern: `sprachen.json` (deutscher Text → `en`, `fi`), danach das Werkzeug neu starten.
+- **ℹ Version … – was ist neu?** zeigt alle Versionen mit ihren Änderungen.
+- Rechts oben: **Ollama bereit** (lokale KI) und **Claude Code** (Claude-Prüfung). Grün bzw. gelb heißt verfügbar.
+- Während **Stellaris läuft**, ist die lokale KI sehr langsam (das Spiel belegt Grafikspeicher). Zum Analysieren
+  das Spiel schließen oder Claude nehmen. Die Statuszeile zeigt nach jeder Analyse Token/s und den Anteil im
+  Grafikspeicher.
+- **⏹ Abbrechen** stoppt eine laufende KI-Anfrage und gibt die Oberfläche wieder frei.
+
+Reiter in der Reihenfolge der Arbeit: **Fehlersuche → Lokalisierung → Texte & Vorschau → Testmod → Bugreport**, dazu **Mod-Versionen**.
+
+---
+
+## 2. Ein Spielfehler – der ganze Ablauf
+
+### 2.1 Fehlersuche (Reiter 🔎)
+
+1. **＋ Neuer Fall**. Jeder Fehler bekommt einen eigenen Fall – auch wenn er im selben Event steckt
+   (Beispiel: fehlender Name und fehlende Technologien in STH_borg.1007 = zwei Fälle, zwei Berichte).
+2. **Fehlerbeschreibung** auf Deutsch schreiben oder mit Win + H diktieren. Dieser Text wird später das
+   „Problem“ im Bericht – einmal gut beschreiben reicht.
+3. **Screenshot** (optional): im Spiel Win + Shift + S → **📋 Bild aus Zwischenablage** oder **🖼 Datei …** →
+   **👁 Bild lesen**. Den **richtigen** Screenshot nehmen: der, der den Fehler zeigt (z. B. den Tooltip mit den
+   Technologien, nicht ein altes Event-Fenster). Im Spiel `debugtooltip` einschalten, dann liest das Bildmodell
+   Event-ID und internen Schlüssel (z. B. `tr_might_5`) mit.
+4. **Auftrag an die KI** (optional): eine gezielte Frage, z. B. „Prüfe, ob diese Technologien einem Reich, das
+   nicht Borg ist, gegeben werden können“. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.
+   **💾 Zwei Spielstände vergleichen** (optional, bei Mechanikfehlern sehr zu empfehlen): zwei Saves mit
+   Strg + Klick wählen, vor und nach dem Fehler, möglichst nah beieinander. Der Reiter **Spielstände** zeigt, was
+   sich bei deinem Reich geändert hat (Technologien, Traditionen, Modifikatoren, Flags, Variablen, Ressourcen,
+   ausgelöste und offene Events, zerstörte Reiche). Vergibt das gefundene Event etwas, steht dort als gesicherter
+   Befund, ob es angekommen ist. Der Vergleich geht mit an die KI, die Saves kommen automatisch in den Bugreport.
+5. **🔎 Im Mod suchen** (ohne KI, wenige Sekunden). Unter **Fundstellen** steht danach, was gefunden wurde:
+   Event mit Texten, Auslöser, vergebene Technologien samt `potential`, Log-Zeilen und
+   **GESICHERTE BEFUNDE** (Prüfungen ohne KI, z. B. „Platzhalter im Spiel leer“, „$schlüssel$ gibt es nicht“).
+   Steht ein **interner Schlüssel** in Beschreibung oder Auftrag (z. B. `PLANET_KILLER_SUPER_BIO_INFEST_0`, Groß- und
+   Kleinschreibung egal), verfolgt das Werkzeug die **AUSLÖSEKETTE**: Objekt → On-Action → Event → Effekte. Bei
+   Mechanikfehlern meldet es auch Auffälligkeiten im Skript, z. B. leere Zweige in `random_list`. Das sind Hinweise
+   auf die Stelle, nicht jeder ist ein Fehler. Fehlt die Auslösekette, rät die lokale KI eher → Schlüssel ergänzen
+   oder Claude nehmen.
+   **Unterreiter „Abhängigkeiten“** (neben den Fundstellen, ohne KI): Wer löst das Event aus, was braucht es, was setzt es,
+   was löst es aus? Mit dem kleinen Pfeil eine Zeile aufklappen, dann stehen dort die Gegenstellen mit Datei und Zeile.
+   - Ein Klick auf eine Zeile zeigt darunter die Codestelle.
+   - „⚠ keine Stelle gefunden“ ist ein Hinweis, kein Beweis: Manches setzt das Spiel selbst.
+   - „auch Nebensächliches“ blendet Reichstypen, Effekte und Ähnliches ein. Oben lässt sich jede Event-ID eintragen.
+   - Die vollständige Liste liegt je Fall als `abhaengigkeiten_<Event>.csv` im Debug-Ordner.
+   - Gelesen werden die unveränderte Beta und Vanilla, nicht deine Testmod.
+6. **Analysieren**
+   - **🖥 Lokal analysieren** – kostenlos, gut zum Erklären der Ursache.
+   - **☁ Mit Claude analysieren** – Claude sucht selbst in Mod und Vanilla und schlägt eine Lösung vor (kostet Token).
+   - **Gegenprüfung**: Prüfer **automatisch** empfohlen – lokal prüfen, Claude nur, wenn die lokale Prüfung nicht
+     eindeutig ist (Urteil nicht BESTÄTIGT, Widerspruch in der Prüfliste oder ein `event_target`, das nirgends
+     gespeichert wird).
+   - **Automatische Prüfung (ohne KI)**: Nennt die lokale KI Dateien, Events oder Befehle, die in den Fundstellen nicht
+     stehen, oder keine Zeilennummer, muss sie einmal nachbessern. Was danach noch unbelegt ist, steht über der Analyse.
+   - **KORRIGIERT**: Hat Claude als Prüfer die lokale Analyse verworfen, übernimmt das Werkzeug Claudes Fassung. Sie ist
+     nicht noch einmal geprüft – im Spiel testen.
+
+7. **Rückfrage an Claude** (unten rechts): nachhaken, widersprechen oder ein Testergebnis nennen („Habe ich getestet,
+   der Name bleibt leer“). Claude kennt den bisherigen Verlauf des Falls. Ändert sich die Ursache oder Lösung, übernimmt
+   das Werkzeug die neue Fassung. Jede Rückfrage kostet Token.
+   Claude bekommt dabei automatisch den **aktuellen Stand**: deine Änderungen in der Testmod (Unterschied zur Beta),
+   die Markierungen ✓ / ✗ mit Notiz, Fehlversuche und Log-Zeilen. Claude darf außerdem das Debug-Protokoll des Falls lesen.
+   Es reicht also: „Ich habe etwas geändert, schau noch einmal.“ Datei vorher speichern.
+
+**Welche KI?** Text- und Tooltip-Fehler: lokal, Prüfer „automatisch“. Mechanik, Abstürze, Performance: gleich Claude.
+
+**Haken „Das ist ein komplexes Thema“** (über den Treffern), z. B. für Rechenfehler:
+- Vorher setzen. Die lokale KI ist dann gesperrt, „Mit Claude analysieren“ geht auch ohne „Im Mod suchen“.
+- Claude soll den Rechenweg durch die Skripte verfolgen, mit Vanilla vergleichen, Zahlenbeispiele rechnen und nach
+  Gegenbelegen suchen. Zeitlimit 30 statt 10 Minuten.
+- Es startet nichts von selbst. Der Klick kostet aber deutlich mehr Token als eine normale Analyse.
+- Zweiter Durchgang nur, wenn als Prüfer ausdrücklich **Claude** gewählt ist (kostet noch einmal).
+- Hilfreich in der Beschreibung: was im Tooltip steht (Soll), was im Spiel passiert (Ist), mit Zahlen.
+
+**Beim Spielen sammeln:** Spielstand, Screenshot mit `debugtooltip`, ein Satz Notiz. Logs vor dem nächsten
+Spielstart sichern, Stellaris überschreibt sie.
+
+**Erfahrung aus den ersten Fällen:** Die lokale KI findet die Ursache, wenn die Belege im Kontext stehen. Ihre
+Lösungsvorschläge und ihre eigene Gegenprüfung sind **nicht verlässlich**. Vorschläge immer testen.
+
+### 2.2 Testmod (Reiter 🧪)
+
+Einmalig: **Testmod einrichten** und im Paradox-Launcher eine Playlist „STNH Test“ anlegen:
+1. New Horizons Beta Testing, 2. STNH Testfixes (lokal) – **Testfixes unten**, unten überschreibt oben.
+
+- **Vorschläge der KI-Analyse** – Textänderungen der Analyse. Markieren → **Markierte als Textkorrektur speichern**
+  oder **In die Felder laden** zum Nachbessern. ⚠ vor einem Vorschlag: er benutzt ein `event_target`, das nie
+  gespeichert wird – der Text bliebe leer.
+- **Lösung laut KI-Analyse** (rechts) – nur zum Lesen. Skriptänderungen trägst du selbst in die Kopie ein.
+- **Geänderte Dateien** – **Aus dem Fall** wählt Dateien, die Suche und Analyse genannt haben → **Übernehmen**
+  legt eine Kopie an und öffnet sie. **Unterschied zum Original** zeigt deine Änderung, wenn die Datei angeklickt ist.
+- **Textkorrektur** – Schlüssel wählen oder eintippen. **Original aus STNH laden** holt immer den Beta-Text.
+  Ein Klick in die Liste darunter holt deine gespeicherte Korrektur. Ein neuer Schlüssel wird nur nach Rückfrage
+  angelegt; die Rückfrage zeigt, welches Skript ihn benutzt.
+- **Ergebnis im Spiel** – nach dem Test Datei oder Textkorrektur anklicken → **✓ funktioniert** /
+  **✗ funktioniert nicht** (mit kurzer Notiz, was das Spiel zeigte). Fehlversuche bleiben gespeichert, auch wenn
+  du die Korrektur danach **Herausnimmst**.
+
+**Testen:** Nach jeder Änderung Stellaris neu starten (Text-Änderungen evtl. mit der Konsole `reload_text`,
+für Stellaris nicht bestätigt). Am besten einen Spielstand kurz **vor** dem Fehler laden. Für den Bericht drei
+Spielstände sind ideal: davor, Fehler sichtbar, danach.
+
+**Diagnose-Test:** Manchmal ändert man etwas nur, um eine Ursache zu beweisen (Beispiel: Forschungsbelohnung
+statt Technologien → beweist, dass die Option läuft und nur die Technologien blockiert sind). So etwas danach
+wieder rückgängig machen und nicht als Lösung melden.
+
+### 2.3 Bugreport (Reiter 📝)
+
+1. **⇦ Aus Fehlersuche übernehmen** – Titel, Event, Problem (dein Text), mögliche Ursache (KI + gesicherte Befunde),
+   Spielstand, Screenshot. **Ursache prüfen**: Ist die KI-Erklärung falsch, durch den belegten Text ersetzen.
+2. **Kopffelder** auf Deutsch ausfüllen: Titel, Reich, Jahr, Karte (1400+ Map / 1400+ Map with borders / 3K Map),
+   Was / Wo, Zuständig, Letzte Aktion, Letztes Event. „Spielstand begonnen mit“ = Mod-Version, mit der die
+   Kampagne angefangen wurde (wird aus dem .git-Ordner der Beta gelesen, die letzten 6 Versionen).
+3. **Lösung**: im Reiter Testmod **→ Bugreport (getestete Lösung)**. Ohne Markierung kommen alle ✓-Änderungen
+   dieses Falls, dazu „Tried without success“ für die Fehlversuche. Neue Text-Schlüssel bekommen den Hinweis,
+   wo sie hingehören. Ist keine Lösung getestet, schreibst du eine kurze Frage an den Entwickler und entfernst
+   den Haken „Lösung in der Testmod getestet“.
+4. **Anhänge**: Spielstände, Screenshots, error.log, **game.log-Auszug** (Zeilen mit der Event-ID, automatisch).
+5. **🌐 Felder ins Englische** – Code, `Schlüssel` und Spieltexte in „…“ bleiben unverändert.
+   **↶ Deutsch zurück** holt die deutsche Fassung wieder. Die Warnung „Noch deutsch“ zeigt Reste.
+6. Problem und Ursache stehen im Forum als Kasten (Haken „Problem und Ursache als Kasten“).
+
+### 2.4 Discord
+
+1. **📦 Paket-Ordner erstellen** – Ordner mit Text und allen Anhängen.
+2. **▶ Schritt-Knopf** der Reihe nach drücken und jeweils in Discord einfügen (Strg + V):
+   Suchwörter (Duplikate prüfen) → Titel → Nachricht 1 → Anhänge aus dem Paket-Ordner hineinziehen →
+   weitere Nachrichten als Antwort. Der Knopf wartet die 5-s-Sperre des Forums ab.
+3. Tags „Open“ + Bereich setzen.
+4. Verwandte Fälle mit derselben Ursache (z. B. gleiches Muster in anderen Events) als **Antwort** im
+   bestehenden Beitrag melden, nicht als neuen Bericht.
+
+---
+
+## 3. Lokalisierung (Reiter 🌐)
+
+**▶ Scannen** (ca. 40 s, ohne KI). Klick auf einen Eintrag zeigt Fundstelle und Texte.
+
+| Status | Bedeutung |
+|---|---|
+| Fehlt EN + DE | Skript benutzt einen Schlüssel ohne Text – im Spiel steht der rohe Schlüssel (auch im Schiffsdesigner: Sektionen, `required_…`-Bauteile). Hinweis „Beleg“: ein Gegenstück hat Text. Hinweis „Ähnlicher Schlüssel … Tippfehler/Copy-Paste?“: vermutlich falsch benannt statt fehlend. |
+| Datei-Fehler | kaputte Zeile, fehlendes BOM … („nicht eingerückt“ ist harmlos) |
+| Schreibweise | Schlüssel nur mit anderer Groß-/Kleinschreibung vorhanden |
+| Verweis ins Leere | Text bindet `$schlüssel$` ein, den es nicht gibt – Stelle bleibt leer |
+| Platzhaltertext | automatisch gebildeter Modifier-Name wie „Planet Administrators Unity Produces Mult“ |
+| Beschreibung fehlt | `_desc` fehlt, manchmal Absicht |
+| DE fehlt / Unübersetzt | Übersetzungsarbeit – **kein Bugreport**; mit zoom klären, wie er sie haben will |
+
+- **→ Sammelbericht**: alle sichtbaren Einträge als CSV + Bericht an zoom, in einem **eigenen neuen Fall**.
+- **CSV-Export**: nur die Datei, z. B. für zoom.
+- Erst Englisch vollständig, dann Deutsch.
+- **👁 Vorschau** oder Doppelklick zeigt den Eintrag im Reiter „Texte & Vorschau“.
+
+### 3.1 Texte & Vorschau (Reiter 👁)
+
+Für Texte, die dir beim Spielen auffallen, z. B. „Trace Fleet Deployments“ im Spionagemenü. Suche und Vorschau
+laufen ohne KI und ohne Spiel. Die erste Suche nach dem Start dauert länger, weil die Mod eingelesen wird.
+
+1. **Suchen**: Text so eingeben, wie er im Spiel steht, oder einen Schlüssel. Findet das Werkzeug nichts, zwei, drei
+   Wörter ohne Zahlen und Namen nehmen – die setzt das Spiel erst ein.
+2. **Vorschau** (rechts): was es ist, Icon oder Eventbild, wo es zu sehen ist, bei Bauteilen Slotgröße, Schiffsklassen und
+   nötige Technologie, dazu alle zugehörigen Texte in Spielfarben und die Fundstellen. ⚠ beim Bild heißt: Das angegebene
+   Icon ist nicht definiert oder die Datei fehlt.
+3. **Korrigieren** (links): Deutsch oder Englisch ändern, die Vorschau läuft mit. **🖥 Lokal übersetzen** macht einen
+   Vorschlag mit den Begriffen, die STNH schon benutzt – immer lesen. Fehlt ein Spielbefehl (`[…]`, `$…$`, `£…£`, `§`),
+   warnt das Werkzeug.
+4. **＋ In die Sammlung**: Die Korrektur liegt damit in der Testmod. Neue Schlüssel nur nach Rückfrage.
+5. Spiel neu starten, ansehen, Texte in der Sammlung markieren, **✓ im Spiel geprüft**.
+6. **→ Bugreport**: macht aus den markierten (oder allen) Texten **einen** Bericht an zoom, in einem eigenen Fall. Lange
+   Listen kommen als fertige `.yml`-Dateien in den Anhang. Danach ist die Sammlung für die nächsten Texte leer; die
+   Korrekturen bleiben in der Testmod.
+
+---
+
+## 4. Mod-Versionen (Reiter 🔄)
+
+**▶ Was ist neu?** vergleicht zwei Beta-Versionen aus dem Git-Verlauf (nur lesen, Fork muss nicht offen sein).
+Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.
+
+- Verglichen wird nach Events, Skriptobjekten und Textschlüsseln, nicht nach Zeilen. Klick zeigt alt und neu.
+- **Betrifft** zeigt oben, was zu deinen Fällen gehört (auch archivierten): vielleicht ist ein Fehler behoben.
+- „Testmod-Datei – Kopie ist veraltet“: Datei in der Testmod herausnehmen, neu übernehmen, Änderung neu eintragen.
+  Sonst überschreibt deine alte Kopie die neue Version.
+- Holt Fork eine neue Beta, meldet das Werkzeug das im Verlauf und liest die Mod-Dateien neu ein.
+
+---
+
+## 5. Debug-Protokoll
+
+Jeder Schritt wird mit Zeitstempel im Ordner `debug` festgehalten: Screenshot, gelesener Text, Suchkontext,
+jeder KI-Aufruf mit Prompt und Antwort (Dauer, Token, Token/s, Anteil Grafikspeicher), Testmod-Änderungen,
+Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
+
+- Der Ordner heißt wie der Fall: `<Fall-ID>_<Titel>`. Jede Analyse und jede Rückfrage ist eine **Runde**; Dateien tragen
+  ihre Nummer (`17_R2_rückfrage_prompt.txt`).
+- `uebersicht.md` im Fall-Ordner – Tabelle aller Runden mit Frage, Urteil und Testergebnissen.
+- `debug\letzte.txt` – zuletzt bearbeiteter Fall. Für Claude im Chat reicht: „Schau in debug\letzte.txt“.
+- **📂 Debug** in der Fehlersuche öffnet den Ordner des aktuellen Falls.
+
+## 6. Fälle
+
+- Gespeichert wird automatisch: nach der Suche, nach der Analyse, beim Paket und beim Schließen
+  (`faelle\<Anlagezeit>.json`). Die Liste zeigt „zuletzt“ und „angelegt“, der geladene Fall ist **◀ aktuell**.
+- **🗑** verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.
+- Ein Testergebnis (✓/✗) gehört zu dem Fall, in dem du es markierst. Einträge aus anderen Fällen bietet
+  „→ Bugreport“ zur Übernahme an.
+
+## 7. Bekannte Grenzen
+
+- Die Vorschau ist eine Nachbildung. Schriftart, Zeilenumbruch und Platz im Fenster siehst du nur im Spiel.
+- Der Spielstand-Vergleich betrachtet nur dein eigenes Reich, nicht Flotten, Planeten oder KI-Reiche im Einzelnen.
+- Lokale KI: keine verlässlichen Lösungen, Gegenprüfung nickt gern ab → Prüfer „automatisch“ oder „Claude“.
+- Neue Erkenntnisse über Stellaris (z. B. was funktioniert und was nicht) stehen in `regeln.md` und gehen in jeden
+  KI-Prompt ein. Nur Beobachtetes eintragen, keine Vermutungen. Erkenntnisse zu Namen und Texten gehören unter
+  „## Nur bei Textfehlern“, sonst sucht die lokale KI auch bei Mechanikfehlern danach.
+- Spracheingabe (Win + H) funktioniert eventuell nicht in allen Feldern des Werkzeugs.
+
+---
+
+## Versionen
+
+Die Versionsgeschichte steht im Werkzeug hinter dem Knopf **ℹ Version …** (Datei `versionen.json`).
+Ältere Programmstände liegen in `_sicherung_1.2` bis `_sicherung_1.5`.
