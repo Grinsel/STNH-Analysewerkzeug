@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.9.0",
+  "datum": "23.12.2026",
+  "de": [
+   "Fehlersuche: Ein einzelner Spielstand genügt. Der Reiter „Spielstände“ zeigt dann den Zustand deines Reichs mit Ursprung, Staatsprinzipien, Bestand und Einnahmen je Rohstoff.",
+   "Steht im Fall eine ID aus dem Debug-Tooltip ([ID: #8258]), schlägt das Werkzeug den Planeten nach: Klasse, Besitzer, Station, Lagerstätten und deren Definitionen.",
+   "Neue gesicherte Befunde: Rohstoff einer Lagerstätte für dein Reich ausgeblendet, passende Station fehlt.",
+   "Der Vergleich zweier Spielstände zeigt auch Ursprung, Staatsprinzipien und geänderte Einnahmen."
+  ],
+  "en": [
+   "Bug hunting: a single save is enough. The ‘Saves’ tab then shows the state of your empire with origin, civics, stockpile and income per resource.",
+   "If the case contains an ID from the debug tooltip ([ID: #8258]), the tool looks up the planet: class, owner, station, deposits and their definitions.",
+   "New verified findings: resource of a deposit hidden for your empire, matching station missing.",
+   "Comparing two saves also shows origin, civics and changed income."
+  ],
+  "fi": [
+   "Vianetsintä: yksi tallennus riittää. Välilehti ”Tallennukset” näyttää silloin imperiumisi tilan: alkuperä, valtionperiaatteet, varastot ja tulot resurssia kohti.",
+   "Jos tapauksessa on debug-vihjeen tunnus ([ID: #8258]), työkalu etsii planeetan: luokka, omistaja, asema, esiintymät ja niiden määritelmät.",
+   "Uusia varmistettuja havaintoja: esiintymän resurssi on piilotettu imperiumiltasi, sopiva asema puuttuu.",
+   "Kahden tallennuksen vertailu näyttää myös alkuperän, valtionperiaatteet ja muuttuneet tulot."
+  ]
+ },
+ {
   "version": "1.8.1",
   "datum": "23.12.2026",
   "de": [

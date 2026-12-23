@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.8.1 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.9.0 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
 Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -14,7 +14,7 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
 
 - `Starten.bat` doppelklicken. Oben in der Titelleiste steht die Versionsnummer.
 - Rechts oben: **DE / EN / FI** schaltet die ganze Oberfläche sofort um (Englisch = britisch). Die KI erklärt danach in
-  dieser Sprache, der Forumsbeitrag bleibt Englisch. Debug-Protokoll, Spielstand-Vergleich und CSV bleiben deutsch.
+  dieser Sprache, der Forumsbeitrag bleibt Englisch. Debug-Protokoll, Spielstand-Auswertung und CSV bleiben deutsch.
   Übersetzungen verbessern: `sprachen.json` (deutscher Text → `en`, `fi`), danach das Werkzeug neu starten.
 - **ℹ Version … – was ist neu?** zeigt alle Versionen mit ihren Änderungen.
 - Rechts oben: **Ollama bereit** (lokale KI) und **Claude Code** (Claude-Prüfung). Grün bzw. gelb heißt verfügbar.
@@ -41,11 +41,17 @@ Reiter in der Reihenfolge der Arbeit: **Fehlersuche → Lokalisierung → Texte 
    Event-ID und internen Schlüssel (z. B. `tr_might_5`) mit.
 4. **Auftrag an die KI** (optional): eine gezielte Frage, z. B. „Prüfe, ob diese Technologien einem Reich, das
    nicht Borg ist, gegeben werden können“. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.
-   **💾 Zwei Spielstände vergleichen** (optional, bei Mechanikfehlern sehr zu empfehlen): zwei Saves mit
-   Strg + Klick wählen, vor und nach dem Fehler, möglichst nah beieinander. Der Reiter **Spielstände** zeigt, was
+   **💾 Spielstände auswerten** (optional, bei Mechanikfehlern sehr zu empfehlen): einen oder zwei Saves wählen.
+   Bei **einem** zeigt der Reiter **Spielstände** den Zustand deines Reichs: Ursprung, Staatsprinzipien, Bestand und
+   Einnahmen je Rohstoff, Politik, Technologien.
+   Bei **zwei** (Strg + Klick, vor und nach dem Fehler, möglichst nah beieinander) zeigt er, was
    sich bei deinem Reich geändert hat (Technologien, Traditionen, Modifikatoren, Flags, Variablen, Ressourcen,
    ausgelöste und offene Events, zerstörte Reiche). Vergibt das gefundene Event etwas, steht dort als gesicherter
-   Befund, ob es angekommen ist. Der Vergleich geht mit an die KI, die Saves kommen automatisch in den Bugreport.
+   Befund, ob es angekommen ist. Die Auswertung geht mit an die KI, die Saves kommen automatisch in den Bugreport.
+   **Planeten nachschlagen:** Steht in Beschreibung, Suchbegriffen oder Auftrag eine ID aus dem Debug-Tooltip
+   (`[ID: #8258]`), zeigt das Werkzeug Klasse, Besitzer, Station und Lagerstätten dieses Planeten samt Definitionen. Es
+   meldet auch, wenn die passende Station fehlt oder der Rohstoff für dein Reich ausgeblendet ist
+   (`visibility_prerequisite`).
 5. **🔎 Im Mod suchen** (ohne KI, wenige Sekunden). Unter **Fundstellen** steht danach, was gefunden wurde:
    Event mit Texten, Auslöser, vergebene Technologien samt `potential`, Log-Zeilen und
    **GESICHERTE BEFUNDE** (Prüfungen ohne KI, z. B. „Platzhalter im Spiel leer“, „$schlüssel$ gibt es nicht“).
@@ -233,7 +239,8 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 ## 7. Bekannte Grenzen
 
 - Die Vorschau ist eine Nachbildung. Schriftart, Zeilenumbruch und Platz im Fenster siehst du nur im Spiel.
-- Der Spielstand-Vergleich betrachtet nur dein eigenes Reich, nicht Flotten, Planeten oder KI-Reiche im Einzelnen.
+- Die Spielstand-Auswertung betrachtet nur dein eigenes Reich und Planeten, deren ID du angibst, nicht Flotten oder
+  KI-Reiche im Einzelnen. Bedingungen mit eigenen Triggern der Mod (z. B. `has_ancrel`) kann sie nicht prüfen und sagt das.
 - Lokale KI: keine verlässlichen Lösungen, Gegenprüfung nickt gern ab → Prüfer „automatisch“ oder „Claude“.
 - Neue Erkenntnisse über Stellaris (z. B. was funktioniert und was nicht) stehen in `regeln.md` und gehen in jeden
   KI-Prompt ein. Nur Beobachtetes eintragen, keine Vermutungen. Erkenntnisse zu Namen und Texten gehören unter

@@ -42,7 +42,7 @@ import textpage
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.8.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.9.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -378,7 +378,7 @@ class App(tk.Tk):
         self._ctx: dict | None = None
         self._bug_ctx_text = ""
         self._bug_facts: list[str] = []
-        self._save_text, self._save_facts, self._save_states = "", [], None   # Spielstand-Vergleich
+        self._save_text, self._save_facts, self._save_states = "", [], None   # Spielstände (einer oder zwei)
         self._claude_session = ""                                            # für Rückfragen
         self._verdict, self._follow = "", False
         self.bug_hits: list[bugsearch.Hit] = []
@@ -748,9 +748,9 @@ class App(tk.Tk):
 
         sv = ttk.Frame(left)
         sv.pack(fill="x", pady=(8, 0))
-        self.btn_saves = ttk.Button(sv, text="💾 Zwei Spielstände vergleichen …", command=self.compare_saves)
+        self.btn_saves = ttk.Button(sv, text="💾 Spielstände auswerten …", command=self.compare_saves)
         self.btn_saves.pack(side="left")
-        self.var_saves = tk.StringVar(value="vor und nach dem Fehler – zeigt, was sich bei deinem Reich geändert hat")
+        self.var_saves = tk.StringVar(value=self.SAVES_HINT)
         ttk.Label(sv, textvariable=self.var_saves, style="Muted.TLabel").pack(side="left", padx=8)
 
         row = ttk.Frame(left)
@@ -1322,6 +1322,7 @@ class App(tk.Tk):
         self.check_mod_version()
         mod, game = self._paths()
         self._set_busy(True, "Suche im Mod …")
+        states = self._save_states
 
         def work():
             try:
@@ -1376,17 +1377,23 @@ class App(tk.Tk):
                 ctx = bugsearch.build_context_text(desc, loc_hits, script_hits, s, event_part=ev_part,
                                                    facts=facts, log_part=log_part)
                 log_as_hits = [bugsearch.Hit("Log", h.file, h.text, h.file, h.line, 0) for h in log_hits]
-                self.q.put(("bug_done", (ev_hits + loc_hits, script_hits + log_as_hits, ctx, facts)))
+                saves = None                          # Befunde aus den Spielständen auf den neuen Stand des Falls bringen
+                try:
+                    saves = savediff.report(states, named, ctx, mod, game) if states else None
+                except Exception as exc:  # noqa: BLE001
+                    self.q.put(("info", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
+                self.q.put(("bug_done", (ev_hits + loc_hits, script_hits + log_as_hits, ctx, facts, saves)))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Suche fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
 
     def _on_bug_done(self, payload):
-        loc_hits, script_hits, ctx, facts = payload
+        loc_hits, script_hits, ctx, facts, saves = payload
         self.bug_hits = loc_hits + script_hits
         self._bug_ctx_text = ctx
-        if self._save_states:
-            self._save_facts = savediff.event_facts(ctx, *self._save_states)
+        if saves:
+            self._save_text, self._save_facts = saves
+            self._show_saves()
         self._bug_facts = facts = facts + self._save_facts
         self.jlog("Suche im Mod", "\n".join(f"- GESICHERTER BEFUND: {f}" for f in facts),
                   meta={"Suchbegriffe": self.var_terms.get(), "Treffer": len(self.bug_hits)},
@@ -1628,28 +1635,32 @@ class App(tk.Tk):
             self.save_case()
         self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job)
 
-    # ---------- Spielstände vergleichen ----------
+    # ---------- Spielstände auswerten ----------
+    SAVES_HINT = "einer = Zustand deines Reichs, zwei (vor und nach dem Fehler) = was sich geändert hat"
+
+    def _case_text(self) -> str:
+        return "\n".join((self.txt_desc.get("1.0", "end").strip(), self.var_terms.get(), self.var_task.get()))
+
     def compare_saves(self):
         files = filedialog.askopenfilenames(initialdir=self._save_dir(), filetypes=[("Spielstand", "*.sav")],
-                                            title="Zwei Spielstände wählen (Strg + Klick): vorher und nachher")
+                                            title="Einen oder zwei Spielstände wählen (Strg + Klick)")
         if not files:
             return
-        if len(files) != 2:
-            messagebox.showinfo("Spielstände", "Bitte genau zwei Spielstände markieren (Strg + Klick).")
+        if len(files) > 2:
+            messagebox.showinfo("Spielstände", "Bitte höchstens zwei Spielstände markieren (Strg + Klick).")
             return
         paths = [Path(f) for f in files]
         self.cfg["last_save_dir"] = str(paths[0].parent)
         self._set_busy(True, "Lese Spielstände …")
-        ctx = self._bug_ctx_text
+        ctx, case_text = self._bug_ctx_text, self._case_text()
+        mod, game = self._paths()
 
         def work():
             try:
-                states = [savediff.load(p) for p in paths]
-                states.sort(key=lambda s: tuple(int(x) for x in s.date.split(".") if x.isdigit()))
-                a, b = states
-                self.q.put(("saves_done", (a, b, savediff.compare(a, b), savediff.event_facts(ctx, a, b))))
+                states = savediff.in_order([savediff.load(p) for p in paths])
+                self.q.put(("saves_done", (states, *savediff.report(states, case_text, ctx, mod, game))))
             except Exception as exc:  # noqa: BLE001
-                self.q.put(("error", f"Spielstände konnten nicht verglichen werden: {exc}"))
+                self.q.put(("error", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
         threading.Thread(target=work, daemon=True).start()
 
     def _save_dir(self) -> str:
@@ -1660,17 +1671,22 @@ class App(tk.Tk):
         return str(newest[0].parent if newest else pages.SAVE_ROOT)
 
     def _on_saves_done(self, payload):
-        a, b, text, facts = payload
+        states, text, facts = payload
         self._bug_facts = [f for f in self._bug_facts if f not in self._save_facts] + facts
-        self._save_states, self._save_text, self._save_facts = (a, b), text, facts
+        self._save_states, self._save_text, self._save_facts = states, text, facts
         self._show_saves()
-        for s in (a, b):
+        for s in states:
             self.report_page.add_save(s.path)
-        self.jlog("Spielstände verglichen", "\n".join(f"- GESICHERTER BEFUND: {f}" for f in facts),
-                  meta={"Vorher": str(a.path), "Nachher": str(b.path)}, files={"spielstand_vergleich.txt": text})
+        a, b = states[0], states[-1]
+        self.jlog("Spielstände ausgewertet", "\n".join(f"- GESICHERTER BEFUND: {f}" for f in facts),
+                  meta={"Vorher": str(a.path), "Nachher": str(b.path)} if a is not b else {"Spielstand": str(a.path)},
+                  files={"spielstand_auswertung.txt": text})
         self.bug_nb.select(self.txt_saves.master)
-        self._set_busy(False, f"Spielstände verglichen: {a.path.name} ({a.date}) → {b.path.name} ({b.date}). "
-                              "Geht bei der nächsten Analyse mit an die KI.")
+        if a is b:
+            self._set_busy(False, f"Spielstand ausgewertet: {a.path.name} ({a.date}). Geht bei der nächsten Analyse mit an die KI.")
+        else:
+            self._set_busy(False, f"Spielstände verglichen: {a.path.name} ({a.date}) → {b.path.name} ({b.date}). "
+                                  "Geht bei der nächsten Analyse mit an die KI.")
         self.save_case()
 
     def _show_saves(self):
@@ -1678,9 +1694,9 @@ class App(tk.Tk):
         if self._save_facts:
             t = "GESICHERTE BEFUNDE\n" + "\n".join(f"- {f}" for f in self._save_facts) + "\n\n" + t
         self._set_text(self.txt_saves, t)
-        names = re.findall(r"^(?:Vorher|Nachher):\s+(.+?) – ", self._save_text, re.M)
+        names = re.findall(r"^(?:Vorher|Nachher|Spielstand):\s+(.+?) – ", self._save_text, re.M)
         self.var_saves.set(" → ".join(names) if names else
-                           "vor und nach dem Fehler – zeigt, was sich bei deinem Reich geändert hat")
+                           self.SAVES_HINT)
 
     def _save_part(self) -> str:
         if not self._save_text:
@@ -1759,7 +1775,7 @@ class App(tk.Tk):
         state = self._case_state()
         follow += state
         if self._save_text:
-            follow += "\n\nVergleich der Spielstände zu diesem Fall:\n" + self._save_part()
+            follow += "\n\nSpielstände zu diesem Fall:\n" + self._save_part()
         desc = bugsearch.split_task(self.txt_desc.get("1.0", "end").strip())[0]
         fresh = bugsearch.build_bug_prompt(desc, self._save_part() + self._bug_ctx_text[:15000], with_tools=True)
         if getattr(self, "_last_bug_analysis", ""):

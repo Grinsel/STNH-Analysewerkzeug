@@ -71,13 +71,13 @@
   "en": "👁 Read image",
   "fi": "👁 Lue kuva"
  },
- "💾 Zwei Spielstände vergleichen …": {
-  "en": "💾 Compare two saves …",
-  "fi": "💾 Vertaa kahta tallennusta …"
+ "💾 Spielstände auswerten …": {
+  "en": "💾 Evaluate saves …",
+  "fi": "💾 Arvioi tallennuksia …"
  },
- "vor und nach dem Fehler – zeigt, was sich bei deinem Reich geändert hat": {
-  "en": "before and after the bug – shows what changed in your empire",
-  "fi": "ennen vikaa ja sen jälkeen – näyttää, mikä imperiumissasi muuttui"
+ "einer = Zustand deines Reichs, zwei (vor und nach dem Fehler) = was sich geändert hat": {
+  "en": "one = state of your empire, two (before and after the bug) = what changed",
+  "fi": "yksi = imperiumisi tila, kaksi (ennen vikaa ja sen jälkeen) = mikä muuttui"
  },
  "🔎  Im Mod suchen": {
   "en": "🔎  Search the mod",
@@ -191,9 +191,9 @@
   "en": ", {} verified findings",
   "fi": ", {} varmistettua havaintoa"
  },
- "Zwei Spielstände wählen (Strg + Klick): vorher und nachher": {
-  "en": "Choose two saves (Ctrl + click): before and after",
-  "fi": "Valitse kaksi tallennusta (Ctrl + napsautus): ennen ja jälkeen"
+ "Einen oder zwei Spielstände wählen (Strg + Klick)": {
+  "en": "Choose one or two saves (Ctrl + click)",
+  "fi": "Valitse yksi tai kaksi tallennusta (Ctrl + napsautus)"
  },
  "Lese Spielstände …": {
   "en": "Reading saves …",
@@ -202,6 +202,10 @@
  "Spielstände verglichen: {} ({}) → {} ({}). Geht bei der nächsten Analyse mit an die KI.": {
   "en": "Saves compared: {} ({}) → {} ({}). Will be sent to the AI with the next analysis.",
   "fi": "Tallennukset verrattu: {} ({}) → {} ({}). Lähetetään tekoälylle seuraavan analyysin mukana."
+ },
+ "Spielstand ausgewertet: {} ({}). Geht bei der nächsten Analyse mit an die KI.": {
+  "en": "Save evaluated: {} ({}). Will be sent to the AI with the next analysis.",
+  "fi": "Tallennus arvioitu: {} ({}). Lähetetään tekoälylle seuraavan analyysin mukana."
  },
  "Debug-Ordner: {}": {
   "en": "Debug folder: {}",
@@ -367,9 +371,9 @@
   "en": "Automatic check (not an AI result):",
   "fi": "Automaattinen tarkistus (ei tekoälyn tulos):"
  },
- "Bitte genau zwei Spielstände markieren (Strg + Klick).": {
-  "en": "Please select exactly two saves (Ctrl + click).",
-  "fi": "Valitse täsmälleen kaksi tallennusta (Ctrl + napsautus)."
+ "Bitte höchstens zwei Spielstände markieren (Strg + Klick).": {
+  "en": "Please select at most two saves (Ctrl + click).",
+  "fi": "Valitse enintään kaksi tallennusta (Ctrl + napsautus)."
  },
  "Rückfrage": {
   "en": "Follow-up question",
@@ -607,9 +611,9 @@
   "en": "(empty)",
   "fi": "(tyhjä)"
  },
- "Spielstände konnten nicht verglichen werden: {}": {
-  "en": "The saves could not be compared: {}",
-  "fi": "Tallennuksia ei voitu verrata: {}"
+ "Spielstände konnten nicht ausgewertet werden: {}": {
+  "en": "The saves could not be evaluated: {}",
+  "fi": "Tallennuksia ei voitu arvioida: {}"
  },
  "Ollama lief nicht – wird gestartet …": {
   "en": "Ollama was not running – starting it …",
