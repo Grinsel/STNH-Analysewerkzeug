@@ -763,6 +763,14 @@
   "en": "Placeholder text",
   "fi": "Paikkamerkkiteksti"
  },
+ "Doppelt": {
+  "en": "Duplicate",
+  "fi": "Kaksoiskappale"
+ },
+ "Der Schlüssel steht schon in {}, dort mit anderem Text. Welcher Text erscheint, entscheidet das Spiel beim Laden – einen Eintrag entfernen.": {
+  "en": "The key already exists in {} with a different text. Which text appears is decided by the game while loading – remove one entry.",
+  "fi": "Avain on jo tiedostossa {}, mutta eri tekstillä. Peli päättää latauksen aikana, kumpi teksti näkyy – poista toinen."
+ },
  "Beschreibung fehlt": {
   "en": "Description missing",
   "fi": "Kuvaus puuttuu"

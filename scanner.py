@@ -10,6 +10,7 @@ Status-Kategorien:
   FEHLT_DE       Schlüssel hat englischen Text, aber keinen deutschen
   UNUEBERSETZT   deutscher Eintrag ist identisch mit dem englischen
   SCHREIBWEISE   Schlüssel existiert nur in anderer Groß-/Kleinschreibung
+  DOPPELT        Schlüssel steht in der Mod mehrfach, aber mit verschiedenem Text
   DATEI          Formfehler einer YAML-Datei (BOM, Kopfzeile, Dateiname, Tabs, unlesbare Zeilen)
 """
 from __future__ import annotations
@@ -63,6 +64,7 @@ class LocIndex:
     entries: dict[str, dict[str, LocEntry]] = field(default_factory=dict)   # lang -> key -> entry
     lower: dict[str, dict[str, str]] = field(default_factory=dict)          # lang -> key.lower() -> key
     file_issues: list[Finding] = field(default_factory=list)
+    duplicates: dict[tuple[str, str], list[LocEntry]] = field(default_factory=dict)   # (Sprache, Schlüssel), nur Mod
     vanilla_refs: set[str] = field(default_factory=set)   # $…$-Verweise aller Vanilla-Texte, kleingeschrieben
 
 
@@ -141,7 +143,10 @@ def load_loc_dir(root: Path, lang: str, source: str, index: LocIndex) -> None:
             if source == "vanilla" and "$" in text:       # vor dem Überschreiben durch die Mod festhalten
                 index.vanilla_refs.update(n.lower() for n in VAR_REF.findall(text))
             # Mod überschreibt Vanilla, erster Treffer innerhalb einer Quelle gewinnt
-            if key in store and store[key].source == source:
+            first = store.get(key)
+            if first and first.source == source:
+                if check_files:
+                    index.duplicates.setdefault((lang, key), [first]).append(LocEntry(key, text, rel, no, source))
                 continue
             store[key] = LocEntry(key, text, rel, no, source)
             lower.setdefault(key.lower(), key)
@@ -437,8 +442,10 @@ def check_text_quality(index: "LocIndex", only_mod: bool = True, extra_known: se
             if only_mod and e.source != "mod":
                 continue
             for name in VAR_REF.findall(e.text):
-                # Laufzeitvariablen ($VALUE$, $NAME$, $num$) sind keine Schlüssel – nur kleingeschriebene mit _ prüfen
-                if "_" not in name or name != name.lower() or name.lower() in known_low \
+                # Laufzeitvariablen ($VALUE$, $NAME$, $num$) sind keine Schlüssel – geprüft werden nur
+                # kleingeschriebene mit _ und Modifier-Namen ($MOD_…$, in Tooltips üblich)
+                if "_" not in name or (name != name.lower() and not name.startswith("MOD_")) \
+                        or name.lower() in known_low \
                         or (key, lang, name) in seen:
                     continue
                 seen.add((key, lang, name))
@@ -453,6 +460,24 @@ def check_text_quality(index: "LocIndex", only_mod: bool = True, extra_known: se
                                    text_de=e.text if lang == "german" else "",
                                    hinweis="Der Text ist ein automatisch gebildeter englischer Modifier-Name "
                                            "(Platzhalter), kein echter Text."))
+    return out
+
+
+def check_duplicates(index: "LocIndex") -> list[Finding]:
+    """Schlüssel, die in der Mod mehrfach mit verschiedenem Text stehen. Gleiche Texte und Namenslisten zählen nicht."""
+    out: list[Finding] = []
+    for (lang, key), entries in index.duplicates.items():
+        first = entries[0]
+        other = next((e for e in entries[1:] if e.text.strip() != first.text.strip()), None)
+        if other is None or NAME_KEY.search(key) \
+                or any("name_list" in e.file or "random_names" in e.file for e in entries):
+            continue
+        both = " ≠ ".join(f"“{e.text[:120]}” ({e.file}:{e.line})" for e in (first, other))
+        out.append(Finding("DOPPELT", key, f"Text ({lang})", other.file, other.line,
+                           text_en=both if lang == "english" else "",
+                           text_de=both if lang == "german" else "",
+                           hinweis=f"Der Schlüssel steht schon in {first.file}:{first.line}, dort mit anderem Text. "
+                                   f"Welcher Text erscheint, entscheidet das Spiel beim Laden – einen Eintrag entfernen."))
     return out
 
 
@@ -572,6 +597,7 @@ def analyse(mod_root: str | Path, game_root: str | Path | None = None, progress=
         progress(0, 0, "Prüfe Textverweise …")
     extra = script_object_names(mod_root, game_root)
     findings += check_text_quality(index, extra_known=extra)
+    findings += check_duplicates(index)
     rohname = {f.key for f in findings if f.status == "ROHNAME"}
 
     # Vergleich EN <-> DE (nur Schlüssel, die die Mod selbst definiert)
