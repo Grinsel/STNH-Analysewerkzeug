@@ -643,9 +643,18 @@ KORRIGIERTE ANALYSE
 (je Zeile: DE SCHLÜSSEL: "neuer Text" bzw. EN SCHLÜSSEL: "new text" – sonst: keine)
 ### Dateien
 (je Zeile: DATEI: pfad/zur/datei.txt – sonst: keine)
+### Kurzfassung (English)
+(höchstens drei Sätze auf Englisch: das Ergebnis, dann falls noch etwas offen ist eine Frage an die Entwickler)
 ### Discord (English)
 (höchstens 1500 Zeichen, mit Dateipfaden und Zeilennummern)
 """
+
+
+def summary_of(analysis: str) -> str:
+    """Abschnitt „Kurzfassung (English)“ der KI-Antwort in einem Absatz, sonst leer. Bei mehreren gilt der letzte."""
+    found = re.findall(r"^#+[ \t]*Kurzfassung\b[^\n]*\n(.*?)(?=^#+\s|\Z)", analysis, re.S | re.M)
+    text = re.sub(r"\s+", " ", found[-1]).strip(" *") if found else ""
+    return "" if text.startswith("(höchstens") or text.lower().strip(". ()") in ("keine", "none") else text
 
 
 def corrected_analysis(review: str) -> str:
@@ -833,5 +842,7 @@ EN SCHLÜSSEL: "new English text"
 Sonst nur: keine)
 ### Dateien
 (Skriptdateien, die für die Lösung geändert werden müssen, je Zeile: DATEI: pfad/zur/datei.txt – sonst: keine)
+### Kurzfassung (English)
+(höchstens drei Sätze auf Englisch: das Ergebnis, dann falls noch etwas offen ist eine Frage an die Entwickler)
 ### Discord (English)
 """

@@ -2954,5 +2954,77 @@
  "Experte": {
   "en": "Expert",
   "fi": "Asiantuntija"
+ },
+ "📋 Meldungen": {
+  "en": "📋 Reports",
+  "fi": "📋 Ilmoitukset"
+ },
+ "Status:": {
+  "en": "Status:",
+  "fi": "Tila:"
+ },
+ "Event / Schlüssel": {
+  "en": "Event / key",
+  "fi": "Tapahtuma / avain"
+ },
+ "Angelegt": {
+  "en": "Created",
+  "fi": "Luotu"
+ },
+ "Link": {
+  "en": "Link",
+  "fi": "Linkki"
+ },
+ "Ablage": {
+  "en": "Location",
+  "fi": "Sijainti"
+ },
+ "Archiv": {
+  "en": "Archive",
+  "fi": "Arkisto"
+ },
+ "alle": {
+  "en": "all",
+  "fi": "kaikki"
+ },
+ "auch Archiv": {
+  "en": "incl. archive",
+  "fi": "myös arkisto"
+ },
+ "↗ Beitrag": {
+  "en": "↗ Post",
+  "fi": "↗ Viesti"
+ },
+ "Fall öffnen": {
+  "en": "Open case",
+  "fi": "Avaa tapaus"
+ },
+ "Markierte auf:": {
+  "en": "Set selected to:",
+  "fi": "Aseta valitut:"
+ },
+ "{} von {} Fällen": {
+  "en": "{} of {} cases",
+  "fi": "{} / {} tapausta"
+ },
+ "Bitte zuerst einen Fall auswählen.": {
+  "en": "Please select a case first.",
+  "fi": "Valitse ensin tapaus."
+ },
+ "{} Fälle auf „{}“ gestellt.": {
+  "en": "{} cases set to ‘{}’.",
+  "fi": "{} tapausta asetettu tilaan ”{}”."
+ },
+ "{} Fälle auf „{}“ gestellt. {} nicht beschreibbar.": {
+  "en": "{} cases set to ‘{}’. {} could not be written.",
+  "fi": "{} tapausta asetettu tilaan ”{}”. {} ei voitu kirjoittaa."
+ },
+ "Dieser Fall liegt schon in der Liste der gespeicherten Fälle.": {
+  "en": "This case is already in the list of saved cases.",
+  "fi": "Tämä tapaus on jo tallennettujen tapausten luettelossa."
+ },
+ "Fall aus dem Archiv zurückgeholt und geladen.": {
+  "en": "Case restored from the archive and loaded.",
+  "fi": "Tapaus palautettu arkistosta ja ladattu."
  }
 }

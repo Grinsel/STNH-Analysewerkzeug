@@ -109,6 +109,10 @@ class WindowsHelpers(unittest.TestCase):
         self.assertEqual((offset, wide), (20, 1))
         self.assertEqual(data[20:].decode("utf-16-le"), "a.png\0ü.sav\0\0")
 
+    def test_discord_uri(self):
+        for link in ("https://discord.com/channels/1/2", "https://ptb.discord.com/channels/1/2/"):
+            self.assertEqual(winhelp.discord_uri(link), "discord://-/channels/1/2")
+
     def test_nothing_to_copy(self):
         self.assertFalse(winhelp.copy_files([Path("gibt_es_nicht.xyz")]))
 

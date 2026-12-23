@@ -57,6 +57,7 @@ class ReportPage:
         self.shots: list[Path] = []
         self.vars: dict[str, tk.StringVar] = {}
         self._parts: list[str] = []
+        self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
         left = ttk.Frame(pan, padding=(0, 0, 8, 0))
@@ -450,6 +451,11 @@ class ReportPage:
                                                                            else de.strip()) + note) if x))
             if fix:
                 self._set(self.txt["fix"], fix.group(1).strip())
+            # Kurzfassung der KI nur als Vorschlag in ein leeres Feld, nie bei widerlegter Analyse
+            idea = bugsearch.summary_of(analysis)
+            if idea and getattr(app, "_verdict", "") != "WIDERLEGT" and self.txt["summary"].get("1.0", "end").strip() in ("", self._idea):
+                self._idea = idea
+                self._set(self.txt["summary"], idea)
         img = app.var_image.get().strip()
         if img:
             self.add_shot(Path(img))
@@ -521,7 +527,7 @@ class ReportPage:
         for k, v in raw.items():
             masked = self._mask(v, self._tr_store)
             rest = re.sub(r"⟦\d+⟧", "", masked)
-            if not re.search(r"[A-Za-zÄÖÜäöüß]{2,}", rest) or v.strip() in self.MAPS:
+            if not re.search(r"[A-Za-zÄÖÜäöüß]{2,}", rest) or v.strip() in (*self.MAPS, self._idea):
                 continue                       # nur Code/Spieltext oder feste Auswahl -> bleibt wie es ist
             fields[k] = masked
             self._tr_tokens[k] = re.findall(r"⟦\d+⟧", masked)
@@ -669,8 +675,13 @@ class ReportPage:
         self.set_status("gemeldet" if self.link and self.status in ("", "Entwurf") else self.status)
 
     def open_link(self):
-        if cs.DISCORD_LINK.fullmatch(self.link):
-            webbrowser.open(self.link)
+        self.show_post(self.link)
+
+    def show_post(self, link: str):
+        """Beitrag in der Discord-App zeigen, ohne App im Browser."""
+        if cs.DISCORD_LINK.fullmatch(link):
+            if not winhelp.open_in_discord(link):
+                webbrowser.open(link)
         else:
             self.app.var_info.set("Kein Link zum Beitrag eingetragen. In Discord: Rechtsklick auf den Beitrag → Link kopieren.")
 

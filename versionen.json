@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.14.0",
+  "datum": "23.12.2026",
+  "de": [
+   "Neuer Reiter „Meldungen“: alle Fälle mit Status, Filter, Suche und Link, auch aus dem Archiv. Der Status lässt sich für mehrere Fälle auf einmal ändern.",
+   "Die KI schreibt bei der Analyse eine englische Kurzfassung mit. Sie landet als Vorschlag im Bugreport, eigener Text bleibt.",
+   "↗ öffnet den Beitrag in der Discord-App. Ohne App wie bisher im Browser."
+  ],
+  "en": [
+   "New ‘Reports’ tab: all cases with status, filter, search and link, including the archive. The status of several cases can be changed at once.",
+   "The AI now writes an English summary with the analysis. It appears in the bug report as a suggestion; your own text is kept.",
+   "↗ opens the post in the Discord app. Without the app it opens in the browser as before."
+  ],
+  "fi": [
+   "Uusi välilehti ”Ilmoitukset”: kaikki tapaukset tiloineen, suodatin, haku ja linkki, myös arkistosta. Usean tapauksen tilan voi muuttaa kerralla.",
+   "Tekoäly kirjoittaa analyysin yhteydessä englanninkielisen tiivistelmän. Se tulee virheraporttiin ehdotuksena, oma teksti säilyy.",
+   "↗ avaa viestin Discord-sovelluksessa. Ilman sovellusta se avautuu selaimessa kuten ennen."
+  ]
+ },
+ {
   "version": "1.13.0",
   "datum": "23.12.2026",
   "de": [

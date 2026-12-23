@@ -89,6 +89,30 @@ class Earlier(unittest.TestCase):
         os.utime(f, ns=(1, 1))
         self.assertEqual(ix.all()[0].status, "behoben")
 
+    def test_overview_filter(self):
+        self.case("2026-12-01_100000", desc="STH_borg.1007", title="Borg name", status="gemeldet", archive=True)
+        self.case("2026-12-02_100000", title="Other name", status="Entwurf")
+        self.case("2026-12-03_100000", title="Old one")
+        known = cases.CaseIndex(self.dir).all()
+
+        def ids(*a):
+            return [c.id[8:10] for c in cases.select(known, *a)]
+        self.assertEqual(ids("alle"), ["03", "02", "01"])
+        self.assertEqual(ids("gemeldet"), ["01"])
+        self.assertEqual(ids("ohne Status"), ["03"])
+        self.assertEqual(ids("alle", "NAME"), ["02", "01"])
+        self.assertEqual(ids("alle", "name sth_borg"), ["01"])
+        self.assertEqual(ids("alle", "name", False), ["02"])
+
+    def test_write_status_keeps_the_rest(self):
+        f = self.case("2026-12-01_100000", title="Ä", hits=[1], status="Entwurf")
+        self.assertTrue(cases.write_status(f, "behoben"))
+        self.assertEqual(json.loads(f.read_text(encoding="utf-8")), {"title": "Ä", "hits": [1], "status": "behoben"})
+        self.assertEqual([p.name for p in self.dir.glob("2026*")], [f.name])
+        f.write_text("{", encoding="utf-8")
+        self.assertFalse(cases.write_status(f, "behoben"))
+        self.assertEqual(f.read_text(encoding="utf-8"), "{")
+
     def test_links(self):
         for good in ("https://discord.com/channels/1/2", "https://ptb.discord.com/channels/1/2/3"):
             self.assertTrue(cases.DISCORD_LINK.fullmatch(good))

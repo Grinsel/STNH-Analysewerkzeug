@@ -31,6 +31,7 @@ from tkinter import ttk, filedialog, messagebox
 import beginner
 import bugsearch
 import cases
+import casespage
 import chain
 import deps
 import depspage
@@ -48,7 +49,7 @@ import textpage
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.13.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.14.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -485,6 +486,8 @@ class App(tk.Tk):
         self.text_page.relabel()
         self.log_page.refresh()
         self.log_page.fill()
+        self.cases_page.relabel()
+        self.cases_page.fill()
         self.cmb_mode.configure(values=[tr(x) for x in MODES.values()])
         self.cmb_mode.set(tr(MODES[self.mode]))
         self.deps_page.fill()
@@ -594,7 +597,8 @@ class App(tk.Tk):
             t.tag_configure("head", foreground=p["accent"])
         trees = [self.tree, self.bug_tree, self.deps_page.tree] + ([self.testmod_page.tree] if hasattr(self, "testmod_page") else []) + \
             ([self.news_page.tree] if hasattr(self, "news_page") else []) + \
-            ([self.text_page.tree] if hasattr(self, "text_page") else []) + ([self.log_page.tree] if hasattr(self, "log_page") else [])
+            ([self.text_page.tree] if hasattr(self, "text_page") else []) + ([self.log_page.tree] if hasattr(self, "log_page") else []) + \
+            ([self.cases_page.tree] if hasattr(self, "cases_page") else [])
         for tree in trees:
             for st, (_, light, dark, _) in STATUS_INFO.items():
                 tree.tag_configure(st, background=dark if self.cfg.get("dark") else light, foreground=p["fg"])
@@ -704,12 +708,15 @@ class App(tk.Tk):
         self.main.add(self.page_text, text="  👁 Texte & Vorschau  ")
         self.main.add(page_test, text="  🧪 Testmod  ")
         self.main.add(self.page_rep, text="  📝 Bugreport  ")
+        self.page_cases = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        self.main.add(self.page_cases, text="  📋 Meldungen  ")
         self.page_news = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.main.add(self.page_news, text="  🔄 Mod-Versionen  ")
         self._build_bug_page(page_bug)
         self._build_loc_page(page_loc)
         self.app_dir = APP_DIR
         self.report_page = pages.ReportPage(self, self.page_rep)
+        self.cases_page = casespage.CasesPage(self, self.page_cases)
         self.page_log, self.log_page = page_log, logpage.LogPage(self, page_log)
         self.testmod_page = pages.TestmodPage(self, page_test)
         self.news_page = pages.NewsPage(self, self.page_news)
@@ -1872,7 +1879,7 @@ class App(tk.Tk):
         rules = ("\n\nDu darfst dafür die Mod- und Vanilla-Dateien mit Read/Grep/Glob durchsuchen. Ändere keine Dateien. "
                  "Trenne Belegtes von Vermutungen und erfinde nichts. Ändert sich durch deine Antwort die Ursache oder "
                  "die Lösung, gib die vollständige Analyse noch einmal mit den Überschriften ### Ursache, ### Lösung, "
-                 "### Textänderungen, ### Dateien und ### Discord (English) aus. Sonst antworte kurz "
+                 "### Textänderungen, ### Dateien, ### Kurzfassung (English) und ### Discord (English) aus. Sonst antworte kurz "
                  + lang.ANSWER_IN[lang.current] + ".")
         follow = f"Rückfrage des Testers zum selben Fall:\n\"\"\"{question}\"\"\"" + rules
         state = self._case_state()
@@ -2030,9 +2037,26 @@ class App(tk.Tk):
 
     def load_case(self):
         i = self.cmb_cases.current()
-        if i < 0:
-            return
-        f = self._case_files[i]
+        if i >= 0:
+            self._load_case(self._case_files[i])
+
+    def open_case_file(self, f: Path):
+        """Fall aus der Übersicht öffnen. Ein archivierter kommt dafür zurück in die Liste, sonst gäbe es ihn nach dem
+        Speichern doppelt."""
+        if self.bug_hits or self.txt_desc.get("1.0", "end").strip():
+            self.save_case()                                  # der offene Fall, wie beim Schließen
+        back = f.parent.name == "_archiv"
+        if back:
+            if (self.CASES / f.name).exists():
+                self.var_info.set("Dieser Fall liegt schon in der Liste der gespeicherten Fälle.")
+                return
+            f = Path(shutil.move(str(f), str(self.CASES / f.name)))
+        self._load_case(f)
+        self.main.select(self.page_rep)
+        if back:
+            self.var_info.set("Fall aus dem Archiv zurückgeholt und geladen.")
+
+    def _load_case(self, f: Path):
         self.report_page.link_entered()                       # gerade eingetippter Link gehört noch zum alten Fall
         d = json.loads(f.read_text(encoding="utf-8"))
         self._case_id = f.stem
@@ -2454,6 +2478,9 @@ class App(tk.Tk):
         sel = self.main.select()
         if hasattr(self, "news_page") and sel == str(self.page_news):
             self.news_page.refresh()
+        if hasattr(self, "cases_page") and sel == str(self.page_cases):
+            self.refresh_cases()
+            self.cases_page.fill()
         if hasattr(self, "log_page") and sel == str(self.page_log):
             self.log_page.refresh()
         if sel == str(self.page_rep):

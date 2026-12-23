@@ -69,6 +69,11 @@ class Case:
     link: str = ""
     verdict: str = ""
     names: dict[str, str] = field(default_factory=dict)     # klein geschrieben -> Event-ID oder Schlüssel
+    file: Path = Path()
+
+    @property
+    def archived(self) -> bool:
+        return self.file.parent.name == "_archiv"
 
     @property
     def day(self) -> str:
@@ -86,6 +91,27 @@ def case_names(d: dict) -> dict[str, str]:
     if str(fields.get("what_where", "")).startswith("localisation/"):       # Textkorrekturen: „- `KEY` – …“
         names += re.findall(r"^- `([^`]+)`", texts.get("problem", ""), re.M)
     return {n.lower(): n for n in names} | d.get("log_ids", {})             # Fälle aus dem error.log: dieselbe Meldung
+
+
+def select(known: list[Case], status: str, text: str = "", archive: bool = True, none: str = "ohne Status",
+           every: str = "alle") -> list[Case]:
+    """Filter der Übersicht: Status, Suchtext (alle Wörter in Titel, Event oder Schlüssel) und Archiv."""
+    words = text.lower().split()
+    return [c for c in known if (status == every or c.status == ("" if status == none else status)) and (archive or not c.archived)
+            and all(w in f"{c.title} {' '.join(c.names.values())} {c.id}".lower() for w in words)]
+
+
+def write_status(f: Path, status: str) -> bool:
+    """Status eines nicht geöffneten Falls ändern, alles andere bleibt."""
+    try:
+        d = json.loads(f.read_text(encoding="utf-8"))
+        d["status"] = status
+        new = f.with_suffix(".tmp")                         # erst vollständig schreiben, dann ersetzen
+        new.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        new.replace(f)
+        return True
+    except (OSError, ValueError, TypeError):
+        return False
 
 
 def new_id(folder: Path) -> str:
@@ -112,7 +138,7 @@ class CaseIndex:
                 d = json.loads(f.read_text(encoding="utf-8"))
                 title = d.get("bugreport", {}).get("vars", {}).get("title") or d.get("title") or f.stem
                 self._seen[f] = (stamp, Case(f.stem, title, d.get("status", ""), d.get("link", ""), d.get("verdict", ""),
-                                             case_names(d)))
+                                             case_names(d), f))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None
         return self._seen[f][1]

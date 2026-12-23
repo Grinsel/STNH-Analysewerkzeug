@@ -3,9 +3,10 @@ Kleine Windows-Helfer für den Weg nach Discord (nur Standardbibliothek):
 
   copy_files   Dateien in die Zwischenablage legen – Strg + V in Discord hängt sie an, wie Kopieren im Explorer
   Hotkey       Tastenkürzel, das auch wirkt, wenn ein anderes Fenster vorne ist
+  open_in_discord   Beitrag in der Discord-App zeigen
 
 Es wird nichts an Discord geschickt und keine Taste gedrückt. Einfügen und Absenden macht immer der Mensch.
-Auf anderen Systemen geben beide einfach „geht nicht“ zurück.
+Auf anderen Systemen geben alle einfach „geht nicht“ zurück.
 """
 from __future__ import annotations
 
@@ -134,3 +135,22 @@ class Hotkey:
             import ctypes
             ctypes.WinDLL("user32").PostThreadMessageW(self._tid, WM_QUIT, 0, 0)
             t.join(2)
+
+
+def discord_uri(link: str) -> str:
+    """https://discord.com/channels/1/2 -> discord://-/channels/1/2 (öffnet die App statt des Browsers)."""
+    return "discord://-/channels/" + link.split("/channels/", 1)[1].rstrip("/")
+
+
+def open_in_discord(link: str) -> bool:
+    """Beitrag in der Discord-App öffnen. False, wenn sie nicht installiert ist. link muss vorher geprüft sein."""
+    if sys.platform != "win32":
+        return False
+    import os
+    import winreg
+    try:
+        winreg.CloseKey(winreg.OpenKey(winreg.HKEY_CLASSES_ROOT, r"discord\shell\open\command"))
+        os.startfile(discord_uri(link))
+        return True
+    except OSError:
+        return False
