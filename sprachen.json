@@ -2758,5 +2758,201 @@
  "{} neu, {} behoben seit {}": {
   "en": "{} new, {} fixed since {}",
   "fi": "{} uutta, {} korjattu version {} jälkeen"
+ },
+ "Was ist passiert?": {
+  "en": "What happened?",
+  "fi": "Mitä tapahtui?"
+ },
+ "Das wurde gefunden": {
+  "en": "What was found",
+  "fi": "Tämä löytyi"
+ },
+ "Bericht prüfen": {
+  "en": "Check the report",
+  "fi": "Tarkista raportti"
+ },
+ "Nach Discord": {
+  "en": "To Discord",
+  "fi": "Discordiin"
+ },
+ "Fehler melden": {
+  "en": "Report a bug",
+  "fi": "Ilmoita virhe"
+ },
+ "Mehr Funktionen …": {
+  "en": "More features …",
+  "fi": "Lisää toimintoja …"
+ },
+ "◀ Zurück": {
+  "en": "◀ Back",
+  "fi": "◀ Takaisin"
+ },
+ "Weiter ▶": {
+  "en": "Next ▶",
+  "fi": "Seuraava ▶"
+ },
+ "＋ Neuer Bericht": {
+  "en": "＋ New report",
+  "fi": "＋ Uusi raportti"
+ },
+ "Einrichtung: Diese Ordner wurden nicht gefunden": {
+  "en": "Setup: these folders were not found",
+  "fi": "Käyttöönotto: näitä kansioita ei löytynyt"
+ },
+ "STNH-Beta (Ordner mit common, events, localisation)": {
+  "en": "STNH beta (folder with common, events, localisation)",
+  "fi": "STNH-beta (kansio, jossa on common, events, localisation)"
+ },
+ "Ordner wählen …": {
+  "en": "Choose folder …",
+  "fi": "Valitse kansio …"
+ },
+ "Bitte auf Englisch schreiben, das Forum ist englisch. Texte aus dem Spiel in Anführungszeichen dürfen in deiner Sprache bleiben.": {
+  "en": "Please write in English, the forum is English. Game texts in quotation marks may stay in your language.",
+  "fi": "Kirjoita englanniksi, foorumi on englanninkielinen. Pelin tekstit lainausmerkeissä voivat jäädä omalle kielellesi."
+ },
+ "Kurzer Titel": {
+  "en": "Short title",
+  "fi": "Lyhyt otsikko"
+ },
+ "z. B. Event window shows no empire name": {
+  "en": "e.g. Event window shows no empire name",
+  "fi": "esim. Event window shows no empire name"
+ },
+ "Was ist passiert, und was hättest du erwartet?": {
+  "en": "What happened, and what did you expect?",
+  "fi": "Mitä tapahtui, ja mitä odotit?"
+ },
+ "Event-ID oder Text aus dem Spiel": {
+  "en": "Event ID or text from the game",
+  "fi": "Tapahtumatunnus tai teksti pelistä"
+ },
+ "z. B. STH_borg.1007 oder die Überschrift des Fensters": {
+  "en": "e.g. STH_borg.1007 or the heading of the window",
+  "fi": "esim. STH_borg.1007 tai ikkunan otsikko"
+ },
+ "Event-ID anzeigen: im Spiel die Konsole öffnen (Taste über Tab), debugtooltip eingeben, mit der Maus über das Fenster fahren.": {
+  "en": "Show the event ID: open the console in game (key above Tab), type debugtooltip, hover over the window.",
+  "fi": "Näytä tapahtumatunnus: avaa pelissä konsoli (näppäin sarkaimen yläpuolella), kirjoita debugtooltip, vie hiiri ikkunan päälle."
+ },
+ "Letzte Aktion (was hast du kurz vorher getan?)": {
+  "en": "Last action (what did you do just before?)",
+  "fi": "Viimeisin toiminto (mitä teit juuri ennen?)"
+ },
+ "z. B. Conquered the last Borg planet": {
+  "en": "e.g. Conquered the last Borg planet",
+  "fi": "esim. Conquered the last Borg planet"
+ },
+ "Screenshot: im Spiel Win + Shift + S, Bereich wählen, dann hier den linken Knopf.": {
+  "en": "Screenshot: press Win + Shift + S in game, select an area, then use the left button here.",
+  "fi": "Kuvakaappaus: paina pelissä Win + Shift + S, valitse alue ja paina sitten tässä vasenta painiketta."
+ },
+ "Passt eines dieser Events? Dann anklicken.": {
+  "en": "Does one of these events match? Then click it.",
+  "fi": "Sopiiko jokin näistä tapahtumista? Napsauta sitä."
+ },
+ "Anderen Spielstand wählen …": {
+  "en": "Choose another save …",
+  "fi": "Valitse toinen tallennus …"
+ },
+ "So sieht der Beitrag aus": {
+  "en": "This is what the post looks like",
+  "fi": "Viesti näyttää tältä"
+ },
+ "1. In Discord das Beta-Forum öffnen.\n2. Den Knopf drücken, in Discord mit Strg + V einfügen, wieder den Knopf drücken. Er sagt immer, was gerade kopiert ist.\n3. Zuerst kommen Suchwörter: Gibt es den Fehler schon, dort antworten statt neu melden.": {
+  "en": "1. Open the beta forum in Discord.\n2. Press the button, paste into Discord with Ctrl + V, press the button again. It always says what has been copied.\n3. Search words come first: if the bug already exists, reply there instead of reporting it again.",
+  "fi": "1. Avaa beetafoorumi Discordissa.\n2. Paina painiketta, liitä Discordiin näppäimillä Ctrl + V ja paina painiketta uudelleen. Se kertoo aina, mitä on kopioitu.\n3. Ensin tulevat hakusanat: jos virhe on jo ilmoitettu, vastaa siihen uuden ilmoituksen sijaan."
+ },
+ "Fertig? Dann hier den Link zum Beitrag eintragen (in Discord: Rechtsklick auf den Beitrag → Link kopieren).": {
+  "en": "Done? Then enter the link to the post here (in Discord: right-click the post → Copy Link).",
+  "fi": "Valmista? Lisää viestin linkki tähän (Discordissa: napsauta viestiä oikealla → Kopioi linkki)."
+ },
+ "✓ Gemeldet, danke! Der Fall ist gespeichert.": {
+  "en": "✓ Reported, thank you! The case has been saved.",
+  "fi": "✓ Ilmoitettu, kiitos! Tapaus on tallennettu."
+ },
+ "Bitte Titel und Beschreibung ausfüllen.": {
+  "en": "Please fill in the title and the description.",
+  "fi": "Täytä otsikko ja kuvaus."
+ },
+ "Bitte zuerst den Ordner der STNH-Beta wählen.": {
+  "en": "Please choose the STNH beta folder first.",
+  "fi": "Valitse ensin STNH-betan kansio."
+ },
+ "Suche läuft … Beim ersten Mal dauert das etwas länger.": {
+  "en": "Searching … The first time takes a little longer.",
+  "fi": "Haetaan … Ensimmäisellä kerralla se kestää hieman pidempään."
+ },
+ "Event: {}": {
+  "en": "Event: {}",
+  "fi": "Tapahtuma: {}"
+ },
+ "Kein Event sicher erkannt. Das ist nicht schlimm.": {
+  "en": "No event identified for certain. That is not a problem.",
+  "fi": "Tapahtumaa ei tunnistettu varmasti. Se ei haittaa."
+ },
+ "Spielstand: {} – {}, {}": {
+  "en": "Save: {} – {}, {}",
+  "fi": "Tallennus: {} – {}, {}"
+ },
+ "Kein Spielstand gefunden": {
+  "en": "No save found",
+  "fi": "Tallennusta ei löytynyt"
+ },
+ "Mod-Version: {}": {
+  "en": "Mod version: {}",
+  "fi": "Modin versio: {}"
+ },
+ "Mod-Version unbekannt": {
+  "en": "Mod version unknown",
+  "fi": "Modin versio tuntematon"
+ },
+ "Spielversion: {}": {
+  "en": "Game version: {}",
+  "fi": "Pelin versio: {}"
+ },
+ "Spielversion unbekannt": {
+  "en": "Game version unknown",
+  "fi": "Pelin versio tuntematon"
+ },
+ "error.log kommt in den Anhang": {
+  "en": "error.log will be attached",
+  "fi": "error.log lisätään liitteeksi"
+ },
+ "Kein error.log gefunden": {
+  "en": "No error.log found",
+  "fi": "error.log-tiedostoa ei löytynyt"
+ },
+ "Screenshot kommt in den Anhang": {
+  "en": "Screenshot will be attached",
+  "fi": "Kuvakaappaus lisätään liitteeksi"
+ },
+ "Kein Screenshot": {
+  "en": "No screenshot",
+  "fi": "Ei kuvakaappausta"
+ },
+ "keines davon": {
+  "en": "none of these",
+  "fi": "ei mikään näistä"
+ },
+ "Noch deutsch. Das Forum ist englisch, bitte umschreiben. Texte aus dem Spiel in Anführungszeichen dürfen bleiben:": {
+  "en": "Still German. The forum is English, please rewrite it. Game texts in quotation marks may stay:",
+  "fi": "Vielä saksaksi. Foorumi on englanninkielinen, kirjoita uudelleen. Pelin tekstit lainausmerkeissä voivat jäädä:"
+ },
+ "Stufe:": {
+  "en": "Level:",
+  "fi": "Taso:"
+ },
+ "Anfänger": {
+  "en": "Beginner",
+  "fi": "Aloittelija"
+ },
+ "Fortgeschritten": {
+  "en": "Advanced",
+  "fi": "Edistynyt"
+ },
+ "Experte": {
+  "en": "Expert",
+  "fi": "Asiantuntija"
  }
 }

@@ -25,7 +25,6 @@ from lang import tr
 
 tr_ = tr                    # in ReportPage.__init__ heißt ein Rahmen „tr“
 
-SAVE_ROOT = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris" / "save games"
 
 
 # ==========================================================================
@@ -50,7 +49,7 @@ class ReportPage:
         "recent_event": "z. B. STH_borg.1007",
     }
     # Code, `Schlüssel` und Spieltexte in „…“ werden beim Übersetzen nicht angefasst
-    PROTECT = re.compile(r"```.*?```|`[^`\n]+`|„[^“”\n]*[“”]|»[^«\n]*«", re.S)
+    PROTECT = re.compile(r"```.*?```|`[^`\n]+`|„[^“”\n]*[“”]|»[^«\n]*«|“[^”\n]*”|\"[^\"\n]+\"", re.S)
 
     def __init__(self, app, page: ttk.Frame):
         self.app = app
@@ -338,14 +337,14 @@ class ReportPage:
         self.preview()
 
     def add_newest_save(self):
-        newest = rp.newest_saves(SAVE_ROOT, 1)
+        newest = rp.newest_saves(self.app.save_root, 1)
         if newest:
             self.add_save(newest[0])
         else:
-            messagebox.showinfo("Spielstand", f"Keine Spielstände gefunden in\n{SAVE_ROOT}")
+            messagebox.showinfo("Spielstand", f"Keine Spielstände gefunden in\n{self.app.save_root}")
 
     def pick_saves(self):
-        for p in filedialog.askopenfilenames(initialdir=str(SAVE_ROOT), filetypes=[("Spielstand", "*.sav")]):
+        for p in filedialog.askopenfilenames(initialdir=str(self.app.save_root), filetypes=[("Spielstand", "*.sav")]):
             self.add_save(Path(p))
 
     def add_shot(self, p: Path):
@@ -606,7 +605,7 @@ class ReportPage:
         import dataclasses
         left = rp.german_left(dataclasses.replace(r, boxed=False).body() + "\n" + r.title)   # Kasten nicht prüfen-blind
         p = self.app.pal
-        light, notes = cs.checklist(r, left, self._earlier())
+        light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger")
         head, colour = {"rot": ("● Noch nicht melden", "bad"), "gelb": ("● Kann raus, besser wäre mehr", "warn"),
                         "grün": ("● Vollständig, kann gemeldet werden", "ok")}[light]
         self.lbl_light.configure(text=head, foreground=p[colour])

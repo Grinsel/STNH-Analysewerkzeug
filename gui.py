@@ -28,6 +28,7 @@ import urllib.request
 from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
 
+import beginner
 import bugsearch
 import cases
 import chain
@@ -36,6 +37,7 @@ import depspage
 import errorlog
 import journal
 import lang
+import locate
 import modnews
 import savediff
 import logpage
@@ -46,7 +48,7 @@ import textpage
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.12.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.13.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -60,6 +62,8 @@ DEFAULTS = {
     "vision_url": "",            # leer = gleicher Ollama wie oben; sonst z. B. http://192.168.1.20:11434
     "ollama_keep_alive": "3m",   # so lange bleibt ein Modell nach Gebrauch im Grafikspeicher
     "log_dir": str(PARADOX / "logs"),
+    "save_root": str(PARADOX / "save games"),
+    "mode": "experte",           # anfaenger, fortgeschritten (ohne Testmod), experte; beim ersten Start: anfaenger
     "review": True,              # Gegenprüfung nach jeder Analyse
     "review_engine": "lokal",    # "lokal" oder "Claude"
     "review_rounds": 2,          # höchstens so viele Runden Prüfen/Überarbeiten
@@ -124,12 +128,20 @@ THEMES = {
 # Hilfsfunktionen
 # --------------------------------------------------------------------------
 
+MODES = {"anfaenger": "Anfänger", "fortgeschritten": "Fortgeschritten", "experte": "Experte"}
+
+
 def load_config() -> dict:
     cfg = dict(DEFAULTS)
     try:
         cfg.update(json.loads(CONFIG_FILE.read_text(encoding="utf-8")))
+    except FileNotFoundError:
+        cfg["mode"] = "anfaenger"                       # erster Start
     except (OSError, ValueError):
         pass
+    if cfg["mode"] not in MODES:
+        cfg["mode"] = "experte"
+    cfg.update(locate.settings(cfg))                    # sucht nur Ordner, die es unter dem eingetragenen Pfad nicht gibt
     return cfg
 
 
@@ -365,6 +377,8 @@ class App(tk.Tk):
         self._case_id = ""
         self.title(f"STNH Werkzeug {VERSION} – Lokalisierung & Fehlersuche")
         self.scale = self.winfo_fpixels("1i") / 96.0
+        self.mode = self.cfg["mode"]
+        self._busy = False
         self.minsize(int(1000 * self.scale), int(600 * self.scale))
         if sys.platform == "win32":
             self.state("zoomed")
@@ -401,13 +415,42 @@ class App(tk.Tk):
         self.apply_theme()
         self._mark_language()
         self.after(100, self._poll)
-        self.after(300, self.refresh_engines)
+        self.set_mode(self.mode)
         self.after(1200, self.check_mod_version)
         self.protocol("WM_DELETE_WINDOW", self._on_close)
 
     # ======================================================================
     # Sprache und Versionsgeschichte
     # ======================================================================
+    @property
+    def save_root(self) -> Path:
+        return Path(self.cfg["save_root"])
+
+    def set_mode(self, mode: str):
+        """Stufe wechseln. Es ändert sich nur, was zu sehen ist; der offene Fall bleibt."""
+        self.mode = self.cfg["mode"] = mode
+        save_config(self.cfg)
+        full = (self.top_row, self.info_row, self.log_row, self.main)
+        for w in (*full, self.beginner):
+            w.pack_forget()
+        if mode == "anfaenger":                              # ohne KI: Ollama wird weder gesucht noch gestartet
+            self.beginner.pack(fill="both", expand=True)
+            self.beginner.enter()
+            return
+        self.top_row.pack(fill="x")
+        self.info_row.pack(fill="x")
+        self.log_row.pack(side="bottom", fill="x")
+        self.main.pack(fill="both", expand=True, padx=10, pady=(0, 10))
+        self.main.tab(self.page_test, state="normal" if mode == "experte" else "hidden")
+        self.cmb_mode.set(tr(MODES[mode]))
+        self.report_page.preview()
+        if not getattr(self, "_engines_asked", False):
+            self._engines_asked = True
+            self.after(300, self.refresh_engines)
+
+    def _mode_chosen(self):
+        self.set_mode(list(MODES)[self.cmb_mode.current()])
+
     REVIEWERS = ("lokal", "automatisch", "Claude")
 
     def reviewer(self) -> str:
@@ -442,9 +485,12 @@ class App(tk.Tk):
         self.text_page.relabel()
         self.log_page.refresh()
         self.log_page.fill()
+        self.cmb_mode.configure(values=[tr(x) for x in MODES.values()])
+        self.cmb_mode.set(tr(MODES[self.mode]))
         self.deps_page.fill()
         self.report_page.show_status()
         self.report_page.preview()
+        self.beginner.relabel()
         if getattr(self, "_ver_win", None) and self._ver_win.winfo_exists():
             self._ver_win.destroy()
             self.show_versions()
@@ -500,6 +546,7 @@ class App(tk.Tk):
         s.configure("Muted.TLabel", foreground=p["muted"])
         s.configure("Hint.TLabel", foreground=p["muted"], background=p["field"])   # Platzhalter in Eingabefeldern
         s.configure("Head.TLabel", font=f_bold, foreground=p["accent"])
+        s.configure("Title.TLabel", font=("Segoe UI", 16, "bold"))
         s.configure("Badge.TLabel", font=f_bold, padding=(8, 2))
         s.configure("TButton", background=p["button"], foreground=p["fg"], bordercolor=p["border"],
                     lightcolor=p["button"], darkcolor=p["button"], padding=(10, 4), focuscolor=p["button"])
@@ -582,7 +629,7 @@ class App(tk.Tk):
     # Layout
     # ======================================================================
     def _build(self):
-        top = ttk.Frame(self, padding=(10, 8))
+        top = self.top_row = ttk.Frame(self, padding=(10, 8))
         top.pack(fill="x")
         self.var_mod = tk.StringVar(value=self.cfg["mod_root"])
         self.var_game = tk.StringVar(value=self.cfg["game_root"])
@@ -606,7 +653,12 @@ class App(tk.Tk):
         self.btn_version = ttk.Button(top, text=f"ℹ Version {VERSION} – was ist neu?", command=self.show_versions)
         self.btn_version.grid(row=1, column=4, padx=(10, 0), pady=(3, 0), sticky="ew")
 
-        bar = ttk.Frame(self, padding=(10, 0, 10, 6))
+        ttk.Label(lf, text="Stufe:").pack(side="left", padx=(10, 4))
+        self.cmb_mode = ttk.Combobox(lf, state="readonly", width=15, values=[tr(x) for x in MODES.values()])
+        self.cmb_mode.bind("<<ComboboxSelected>>", lambda e: self._mode_chosen())
+        self.cmb_mode.pack(side="left")
+
+        bar = self.info_row = ttk.Frame(self, padding=(10, 0, 10, 6))
         bar.pack(fill="x")
         self.var_info = tk.StringVar(value="Bereit.")
         ttk.Label(bar, textvariable=self.var_info, style="Muted.TLabel").pack(side="left")
@@ -628,7 +680,7 @@ class App(tk.Tk):
         ttk.Button(bar, text="↻", width=3, command=self.refresh_engines).pack(side="right", padx=4)
 
         # Verlauf der Statusmeldungen (scrollbar, kopierbar)
-        logf = ttk.Frame(self, padding=(10, 0, 10, 8))
+        logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 8))
         logf.pack(side="bottom", fill="x")
         ttk.Label(logf, text="Verlauf", style="Muted.TLabel").pack(side="left", anchor="n", padx=(0, 6))
         self.txt_log = self._textbox(logf, height=3)
@@ -642,7 +694,7 @@ class App(tk.Tk):
         page_loc = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         page_bug = self.page_bug = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.page_rep = ttk.Frame(self.main, padding=(0, 6, 0, 0))
-        page_test = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        page_test = self.page_test = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         # Reihenfolge = Arbeitsablauf: finden -> testen -> melden
         self.main.add(page_bug, text="  🔎 Fehlersuche  ")
         self.main.add(page_loc, text="  🌐 Lokalisierung  ")
@@ -662,6 +714,7 @@ class App(tk.Tk):
         self.testmod_page = pages.TestmodPage(self, page_test)
         self.news_page = pages.NewsPage(self, self.page_news)
         self.text_page = textpage.TextPage(self, self.page_text)
+        self.beginner = beginner.BeginnerPage(self)
         self.main.bind("<<NotebookTabChanged>>", lambda e: self._tab_changed())
 
     def _textbox(self, parent, height=20, mono=True) -> tk.Text:
@@ -1202,7 +1255,7 @@ class App(tk.Tk):
             self.lbl_thumb.configure(image=self._thumb)
         except tk.TclError:
             self.lbl_thumb.configure(image="")
-        if not auto_read:
+        if not auto_read or self.mode == "anfaenger":
             return
         vision = self.cfg.get("vision_model", "")
         models = getattr(self, "_engines", ([], False))[0]
@@ -1467,6 +1520,8 @@ class App(tk.Tk):
         self.save_case()
         if text := self.show_earlier():
             self.jlog("Schon gemeldet?", text)
+        if self.mode == "anfaenger":
+            self.beginner.found(loc_hits)
 
     def show_bug_hit(self):
         sel = self.bug_tree.selection()
@@ -1715,8 +1770,8 @@ class App(tk.Tk):
         last = self.cfg.get("last_save_dir", "")
         if last and Path(last).is_dir():
             return last
-        newest = pages.rp.newest_saves(pages.SAVE_ROOT, 1)
-        return str(newest[0].parent if newest else pages.SAVE_ROOT)
+        newest = pages.rp.newest_saves(self.save_root, 1)
+        return str(newest[0].parent if newest else self.save_root)
 
     def _on_saves_done(self, payload):
         states, text, facts = payload

@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.13.0",
+  "datum": "23.12.2026",
+  "de": [
+   "Neuer Anfänger-Modus: ein Fenster, vier Schritte, ganz ohne KI.",
+   "Drei Stufen, jederzeit umschaltbar: Anfänger, Fortgeschritten (ohne Testmod), Experte (alles wie bisher).",
+   "Beim ersten Start findet das Werkzeug Stellaris, die STNH-Beta, Logs und Spielstände selbst.",
+   "Auch Texte in geraden Anführungszeichen (\"…\") bleiben beim Übersetzen, wie sie sind, und gelten nicht als „noch deutsch“."
+  ],
+  "en": [
+   "New beginner mode: one window, four steps, entirely without AI.",
+   "Three levels, switchable at any time: beginner, advanced (without test mod), expert (everything as before).",
+   "On first start the tool finds Stellaris, the STNH beta, logs and saves by itself.",
+   "Texts in straight quotation marks (\"…\") are now also left untouched by the translation and no longer count as ‘still German’."
+  ],
+  "fi": [
+   "Uusi aloittelijatila: yksi ikkuna, neljä vaihetta, täysin ilman tekoälyä.",
+   "Kolme tasoa, vaihdettavissa milloin tahansa: aloittelija, edistynyt (ilman testimodia), asiantuntija (kaikki kuten ennen).",
+   "Ensimmäisellä käynnistyksellä työkalu löytää itse Stellariksen, STNH-betan, lokit ja tallennukset.",
+   "Myös suorissa lainausmerkeissä (\"…\") olevat tekstit jäävät käännöksessä ennalleen eivätkä enää näy saksankielisinä."
+  ]
+ },
+ {
   "version": "1.12.0",
   "datum": "23.12.2026",
   "de": [

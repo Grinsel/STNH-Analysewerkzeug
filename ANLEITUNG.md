@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.12.0 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.13.0 · Stand 23.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
 Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -16,6 +16,10 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
 - Rechts oben: **DE / EN / FI** schaltet die ganze Oberfläche sofort um (Englisch = britisch). Die KI erklärt danach in
   dieser Sprache, der Forumsbeitrag bleibt Englisch. Debug-Protokoll, Spielstand-Auswertung und CSV bleiben deutsch.
   Übersetzungen verbessern: `sprachen.json` (deutscher Text → `en`, `fi`), danach das Werkzeug neu starten.
+- **Stufe** (rechts oben): **Anfänger** = geführter Ablauf ohne KI (Abschnitt 1.1), **Fortgeschritten** = alle Reiter außer der
+  Testmod, **Experte** = alles. Umschalten geht jederzeit, der offene Fall bleibt.
+- Beim ersten Start sucht das Werkzeug Stellaris, die STNH-Beta, Logs und Spielstände selbst und beginnt im
+  Anfänger-Modus. Nur was es nicht findet, fragt es ab.
 - **ℹ Version … – was ist neu?** zeigt alle Versionen mit ihren Änderungen.
 - Rechts oben: **Ollama bereit** (lokale KI) und **Claude Code** (Claude-Prüfung). Grün bzw. gelb heißt verfügbar.
 - Während **Stellaris läuft**, ist die lokale KI sehr langsam (das Spiel belegt Grafikspeicher). Zum Analysieren
@@ -23,7 +27,20 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
   Grafikspeicher.
 - **⏹ Abbrechen** stoppt eine laufende KI-Anfrage und gibt die Oberfläche wieder frei.
 
-Reiter in der Reihenfolge der Arbeit: **Fehlersuche → Lokalisierung → Texte & Vorschau → Testmod → Bugreport**, dazu **Mod-Versionen**.
+Reiter in der Reihenfolge der Arbeit: **Fehlersuche → Lokalisierung → Log-Fehler → Texte & Vorschau → Testmod → Bugreport**, dazu
+**Mod-Versionen**.
+
+### 1.1 Anfänger-Modus
+
+Vier Schritte, kein Ollama, kein Claude:
+
+1. **Was ist passiert?** Titel und Beschreibung auf **Englisch**, dazu Event-ID oder ein Text aus dem Spiel, letzte Aktion und
+   Screenshot. Texte aus dem Spiel in Anführungszeichen dürfen in deiner Sprache bleiben.
+2. **Das wurde gefunden:** Das Werkzeug sucht Event, neuesten Spielstand, Versionen und Logs. Passen mehrere Events, eines anklicken.
+3. **Bericht prüfen:** Die Ampel zeigt, was fehlt. Mit **◀ Zurück** ändern.
+4. **Nach Discord:** Knopf drücken, in Discord Strg + V, wieder Knopf drücken. Zum Schluss den Link zum Beitrag eintragen.
+
+**Mehr Funktionen …** wechselt in die Stufe Fortgeschritten.
 
 ---
 
