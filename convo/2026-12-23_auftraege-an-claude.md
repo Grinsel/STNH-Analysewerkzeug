@@ -1,7 +1,7 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (Spock: 1.9.0 mit Planet 8258 prüfen und 1.10.0 in Discord · Grinsel: C1 + C3 + C5 + D1)
-Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0.
+Status: offen (wartet auf Spock: Pull Requests 6, 7 und 8 der Reihe nach übernehmen, Planet 8258 und Discord prüfen)
+Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -123,3 +123,27 @@ Eine Ausnahme: Passt schon die Kurzfassung mit den Kopfdaten nicht in eine Nachr
 
 Frage: Soll die KI die Kurzfassung bei der Analyse gleich mitschreiben (als Vorschlag, den ihr noch ändert)?
 Antwort:
+
+### 2026-12-23 · Claude (für Grinsel)
+
+**C1 + C3 + C5 + D1 sind fertig (Version 1.11.0).** Damit sind alle drei Aufträge als Pull Requests da: 6 (1.9.0), 7 (1.10.0) und
+8 (1.11.0). Sie bauen aufeinander auf, **bitte in dieser Reihenfolge übernehmen**.
+
+- **C1 Ampel** steht rechts über dem Beitrag. Rot: Titel, Problem oder Mod-Version fehlt, oder es steht noch deutscher Text da.
+  Gelb: Spielstand, Screenshot, Schritte zum Nachstellen oder Kurzfassung fehlen. Spieltexte in Anführungszeichen dürfen deutsch
+  bleiben. Reine Textkorrekturen brauchen keinen Spielstand. Die Ampel sperrt nichts.
+- **C3 Schon gemeldet?** Hinweis unter der Fallliste und in der Ampel, auch für archivierte Fälle. Verglichen wird nur, was im Fall
+  ausdrücklich genannt ist. Geprüft werden eure eigenen Fälle, nicht das Forum.
+- **C5 Privates:** Aus `C:\Users\Name\…` wird im Paket `C:\Users\<user>\…`. Das gilt nur für Pfade, denn der Name allein könnte
+  auch ein Wort aus der Mod sein. Screenshots und Spielstände werden nicht geprüft.
+- **D1 Status:** Tragt ihr den Link zum Beitrag ein, springt der Fall von Entwurf auf gemeldet. Den Rest stellt ihr von Hand. Alte
+  Fälle bleiben ohne Status, bis ihr einen wählt.
+
+Laut Reihenfolge käme danach **B1 + B2** (neue Fehler aus dem Log). Vorher drei Fragen:
+
+1. Funktionieren F8 und Strg + V in Discord weiter, und ist der gekürzte Beitrag jetzt gut lesbar?
+   Antwort:
+2. Reicht der Status in der Fallliste, oder wollt ihr eine eigene Übersicht mit Filter (z. B. alle gemeldeten)?
+   Antwort:
+3. Soll ich mit B1 + B2 weitermachen?
+   Antwort:
