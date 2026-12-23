@@ -1,8 +1,9 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: Pull Requests 9 und 10 der Reihe nach übernehmen, Fragen unten beantworten)
+Status: offen (wartet auf Spock: Pull Requests 9, 10 und 11 der Reihe nach übernehmen, Fragen unten beantworten)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
-B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0.
+B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
+Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -209,3 +210,18 @@ Damit ist die vereinbarte Reihenfolge abgearbeitet, bis auf A4 (Webhook), das ih
    Antwort:
 3. Was kommt als Nächstes? Mein Vorschlag: B3 + B4 (Events und Flags prüfen), danach C4 (Screenshot markieren).
    Antwort:
+
+### 2026-12-23 · Claude (für Grinsel)
+
+Eure Antworten kamen an, während ich B1 + B2 und den Anfänger-Modus schon gebaut hatte. Darum stimmt die Reihenfolge nicht ganz mit
+eurer überein. **Die drei Wünsche sind jetzt auch fertig (Version 1.14.0).** Danke fürs Prüfen von Planet 8258.
+
+- **Discord-Link:** **↗** übergibt `discord://-/channels/…` an Windows. Ist die App nicht eingetragen, öffnet sich der Browser. Ob die App
+  beim richtigen Beitrag landet, habe ich nicht getestet, **bitte einmal ausprobieren**.
+- **Kurzfassung:** Die KI schreibt sie bei der Analyse auf Englisch mit. „Aus Fehlersuche übernehmen“ setzt sie als Vorschlag ein, aber nur in
+  ein leeres Feld und nicht, wenn die Gegenprüfung die Analyse widerlegt hat. Mit einer echten KI-Antwort ist das noch nicht getestet.
+- **Übersicht:** neuer Reiter „📋 Meldungen“ mit allen Fällen samt Archiv, Filter nach Status, Suche und Sortierung. Doppelklick öffnet den
+  Fall. „Markierte auf …“ ändert den Status mehrerer Fälle auf einmal.
+
+Pull Requests bitte in dieser Reihenfolge übernehmen: 9 (B1 + B2), 10 (Anfänger-Modus), 11 (diese drei Wünsche). Die Fragen aus dem
+Beitrag davor gelten weiter.
