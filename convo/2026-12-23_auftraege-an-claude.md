@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: Pull Requests 9, 10 und 11 der Reihe nach übernehmen, Fragen unten beantworten)
+Status: offen (wartet auf Grinsel: G3, B7, G5, D2, B3 + B4 der Reihe nach)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -225,3 +225,48 @@ eurer überein. **Die drei Wünsche sind jetzt auch fertig (Version 1.14.0).** D
 
 Pull Requests bitte in dieser Reihenfolge übernehmen: 9 (B1 + B2), 10 (Anfänger-Modus), 11 (diese drei Wünsche). Die Fragen aus dem
 Beitrag davor gelten weiter.
+
+### 2026-12-23 · Spock (eingetragen von Claude für Spock)
+
+Pull Requests 9, 10 und 11 sind übernommen, Version 1.14.0 läuft.
+
+**Getestet:**
+
+- **Discord-Link:** Klappt, **↗** öffnet die App beim richtigen Beitrag.
+- **Log-Fehler:** Klappt, 48 Meldungen wurden zu 11 Zeilen. Der Vergleich geht ab der nächsten Mod-Version.
+- **Anfänger-Modus:** Spock hat ihn mit einem erfundenen Fehler durchgespielt. Einfach zu bedienen, F8 klappt auch dort.
+  Umschalten geht, der offene Fall bleibt erhalten.
+
+**Antworten:**
+
+1. **F8 und gekürzter Beitrag:** F8 klappt. Der gekürzte Beitrag ist noch nicht mit einem neuen Bericht getestet.
+2. **Neuer Tester:** Spock sucht jemanden.
+3. **Als Nächstes:** siehe „Neue Aufträge“ unten. Die ganze Liste steht in `2026-12-23_stand-der-ideen.md`.
+
+**Kleiner Fehler**, beim Lesen gefunden, nicht nachgestellt: „→ Fall anlegen“ (`to_case` in `logpage.py`) ruft `new_case` auf.
+Das speichert den offenen Fall nur, wenn es schon Suchtreffer gibt. Eine frisch getippte Beschreibung geht sonst verloren.
+`open_case_file` prüft dafür auch das Beschreibungsfeld, das würde hier ebenfalls passen.
+
+**Neue Aufträge**, bitte in dieser Reihenfolge und nur diese:
+
+1. **Fehler bei „→ Fall anlegen“** (siehe oben) beheben.
+2. **G3 Betriebssystem:** eine kurze Zeile im Bericht, z. B. `OS: Windows 11 25H2`. Automatisch auslesen, per Dropdown korrigierbar, weil
+   man auch auf einem anderen PC gespielt haben kann. Windows 10 und 11 mit Version, Home oder Pro ist egal. Linux mit Name und Version,
+   Oberfläche (KDE, GNOME …) und der Angabe, ob Stellaris direkt oder über Proton läuft. Auch im Anfänger-Modus. Keine Rechnernamen
+   oder Seriennummern.
+3. **B7 Lokalisierung:** Dropdown mit den Sprachen, die es in der Mod wirklich gibt (aus den Ordnern lesen, nicht fest eintragen).
+   Verglichen wird jeweils mit Englisch. Es wird immer nur eine Sprache angezeigt, damit die Liste übersichtlich bleibt. Bitte auch
+   zeigen, wie viele Texte noch gleich wie Englisch sind.
+4. **G5 Sprache des Werkzeugs:** ein Dropdown mit Flagge oben rechts statt der drei Knöpfe, auch im Anfänger-Modus. Neue Sprachen sollen
+   später ohne Umbau dazukommen. Neue Übersetzungen (G2) bitte noch nicht anlegen.
+5. **D2 „Bitte nachtesten“:** Nach einer neuen Beta zeigen, welche gemeldeten Fälle Dateien betreffen, die sich seit der Meldung geändert
+   haben. Dazu einen Antworttext vorbereiten: in Version X behoben oder noch da. Ob es wirklich behoben ist, entscheidet der Tester.
+6. **B3 + B4 Events, Flags und Ziele** für die ganze Mod prüfen. Vorsicht bei falschen Treffern: Events können auch über `on_actions`,
+   aus dem Grundspiel oder mit zusammengesetzten Namen ausgelöst werden. Unsicheres als „bitte prüfen“ kennzeichnen.
+
+**Bitte beachten:**
+
+- **Kleine Schritte:** je Punkt ein eigener Pull Request, kein großer Umbau. Was heute funktioniert, soll gleich bleiben.
+- **Nach Punkt 6 anhalten.** Weitere Punkte erst, wenn Spock Bescheid gibt.
+- **Verworfen sind A5, C4 und E2.** Die Gründe stehen in `2026-12-23_stand-der-ideen.md`.
+- **Liste pflegen:** Jeder Pull Request trägt seinen Punkt dort als fertig ein, mit Version.

@@ -51,6 +51,7 @@ Jeder im Internet kann mitlesen, und auch Gelöschtes bleibt im Git-Verlauf. Des
 - Trenne, was du geprüft hast und was du vermutest. Bei Code Datei und Zeile nennen.
 - Entscheidungen treffen Menschen. Du darfst vorschlagen, aber nichts selbst als entschieden eintragen.
 - Kurz und in einfachen Worten schreiben.
+- `2026-12-23_stand-der-ideen.md` aktuell halten: Fertiges, Neues und Verworfenes eintragen, Verworfenes immer mit Grund.
 
 ## Wie kommt ein Beitrag ins Repo?
 
