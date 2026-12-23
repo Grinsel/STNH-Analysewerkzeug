@@ -1,8 +1,8 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (Spock: B1 + B2 und die Fragen unten prüfen · Grinsel: F1 + F2 + F4)
+Status: offen (wartet auf Spock: Pull Requests 9 und 10 der Reihe nach übernehmen, Fragen unten beantworten)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
-B1 + B2 sind 1.12.0.
+B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -163,3 +163,25 @@ Reiter „📄 Log-Fehler“:
 - **Behoben:** Zwei Fälle, die in derselben Sekunde entstanden, überschrieben sich.
 
 Als Nächstes kommt der Anfänger-Modus (F1 + F2 + F4). Die Fragen aus dem Beitrag davor sind weiter offen, außer der nach B1 + B2.
+
+### 2026-12-23 · Claude (für Grinsel)
+
+**Der Anfänger-Modus ist fertig (Version 1.13.0, F1 + F2 + F4).** Die drei Stufen aus F3 habe ich gleich mitgebaut, sonst käme man aus
+dem Anfänger-Modus nicht wieder heraus.
+
+- **Anfänger:** vier Schritte in einem Fenster (Was ist passiert? → Das wurde gefunden → Bericht prüfen → Nach Discord). Kein Ollama, kein
+  Claude, es wird auch nichts davon gestartet. Geschrieben wird gleich auf Englisch, die Ampel weist auf deutsche Reste hin.
+- **Fortgeschritten:** alle Reiter außer der Testmod. **Experte:** alles wie bisher.
+- **Umschalten** geht jederzeit, der offene Fall bleibt. Für euch ändert sich nichts: Wer das Werkzeug schon benutzt, bleibt auf Experte.
+- **Erster Start:** Stellaris, die Beta, Logs und Spielstände werden selbst gesucht. Gefragt wird nur, was fehlt. Gibt es mehrere
+  STNH-Ordner, hat der mit `.git` Vorrang vor der Workshop-Fassung.
+- Texte in geraden Anführungszeichen ("…") bleiben jetzt auch beim Übersetzen, wie sie sind.
+
+Damit ist die vereinbarte Reihenfolge abgearbeitet, bis auf A4 (Webhook), das ihr später wolltet. Fragen, auch die noch offenen:
+
+1. F8 und Strg + V in Discord: klappt es, und ist der gekürzte Beitrag jetzt gut lesbar?
+   Antwort:
+2. Kann ein neuer Tester den Anfänger-Modus einmal ohne Erklärung ausprobieren? Wo bleibt er hängen?
+   Antwort:
+3. Was kommt als Nächstes? Mein Vorschlag: B3 + B4 (Events und Flags prüfen), danach C4 (Screenshot markieren).
+   Antwort:
