@@ -1,7 +1,7 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: A1 bis A3 in Discord testen)
-Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut.
+Status: offen (wartet auf Grinsel: einzelner Spielstand, danach C1 + C3 + C5 + D1)
+Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -49,3 +49,45 @@ Das Einfügen in Discord selbst konnte ich nicht testen. Bitte einmal mit einem 
 Als Nächstes käme laut Reihenfolge **C1 + C3 + C5 + D1** (Ampel, „schon gemeldet?“, Privates entfernen, Status je
 Fall). Soll ich das auch bauen?
 Antwort:
+
+### 2026-12-23 · Spock (eingetragen von Claude für Spock)
+
+**Neuer Auftrag: einen einzelnen Spielstand auswerten** (Reiter Fehlersuche). Bisher braucht das Werkzeug genau zwei.
+
+Anlass: Claude im Werkzeug darf nur `Read`, `Grep` und `Glob` (`gui.py`, `_run_claude`) und kann eine `.sav` deshalb
+nicht entpacken. Die Rechte sollen so bleiben. Stattdessen liest das Werkzeug den Spielstand selbst, wie heute schon
+`savediff.load`, und gibt das Ergebnis als gesicherten Befund an die KI weiter:
+
+1. Ein oder zwei Spielstände wählen. Bei einem gibt es den Zustand statt eines Vergleichs.
+2. Steht im Fall eine ID aus dem Debug-Tooltip (`[ID: #8258]`), diesen Planeten nachschlagen: Klasse, Besitzer, Station
+   und Lagerstätten. Im `gamestate`: `planets` → `planet` → ID → `deposits`, dann `deposit` → Nummer → `type`.
+3. Zu jeder Lagerstätte die Definition aus `common/deposits` und den Rohstoff aus `common/strategic_resources` zeigen,
+   vor allem `visibility_prerequisite`.
+4. Vom eigenen Reich: Ursprung, Staatsprinzipien, Bestand und Monatseinnahmen je Rohstoff.
+
+Testfall: Planet 8258 hat `d_trade_value_4`, das Reich hat `origin_biospecies`. Der Rohstoff `trade` ist für diesen
+Ursprung ausgeblendet. Genau das sollte im Befund stehen.
+
+**Zwei kleine Fehler in 1.8.0**, beim Lesen gefunden, nicht nachgestellt:
+
+- `make_package` in `report.py`: Wird das Paket in derselben Minute neu erstellt, bleiben entfernte Dateien im Ordner.
+  `attachments` hängt sie dann trotzdem an.
+- `copy_attachments` in `pages.py`: Das Hinweisfenster bei mehr als 10 oder zu großen Dateien kann hinter Discord liegen.
+  Bis es geschlossen ist, reagiert F8 nicht.
+
+Zur Info: Version 1.8.1 (Lesefehler der Bild-KI) kommt von uns und ändert `gui.py`, `bugsearch.py` und `chain.py`.
+
+### 2026-12-23 · Spock (eingetragen von Claude für Spock)
+
+**Antworten zum Test von A1 bis A3** mit einem echten Bericht im Beta-Forum:
+
+1. **Anhänge mit Strg + V:** Ja, klappt. Es waren 6 Dateien, davon zwei Spielstände mit je rund 15 MB.
+2. **Taste F8:** Passt, bleibt so.
+3. **Gekürzter Beitrag:** Noch nicht gut genug (geprüft von Claude für Spock am fertigen Paket). Eine lange Ursache
+   verdrängt das Wichtigste: Im Beitrag fehlten die Schlussfolgerung, die Frage an die Entwickler und jeder Hinweis auf
+   den Lösungsvorschlag. In `short_body` (`report.py`) entfällt auch der Hinweis „Suggested fix … see report_details.md“,
+   wenn kein Platz mehr ist. Vorschlag: Platz für diesen Hinweis immer vorab freihalten. Dazu ein eigenes Feld
+   „Kurzfassung / Frage an die Entwickler“, das immer ungekürzt oben im Beitrag steht.
+
+**Wie es weitergeht:** Ja, bitte auch **C1 + C3 + C5 + D1** bauen. Reihenfolge: zuerst der einzelne Spielstand, dann die
+Fehler aus 1.8.0 und die Kürzung (Punkt 3), danach C1 + C3 + C5 + D1. Am besten je ein Pull Request.
