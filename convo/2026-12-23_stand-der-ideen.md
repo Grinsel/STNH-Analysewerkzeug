@@ -75,6 +75,7 @@ Verworfenem immer mit Grund.
 | zusätzlich | Einzelnen Spielstand auswerten, Planet per ID | 1.9.0 |
 | zusätzlich | Feld „Kurzfassung“, Vorschlag der KI | 1.10.0 und 1.14.0 |
 | zusätzlich | Link öffnet die Discord-App | 1.14.0 |
+| zusätzlich | Getippte Beschreibung geht beim Anlegen eines neuen Falls nicht mehr verloren | 1.14.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -49,7 +49,7 @@ import textpage
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.14.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.14.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -2043,8 +2043,7 @@ class App(tk.Tk):
     def open_case_file(self, f: Path):
         """Fall aus der Übersicht öffnen. Ein archivierter kommt dafür zurück in die Liste, sonst gäbe es ihn nach dem
         Speichern doppelt."""
-        if self.bug_hits or self.txt_desc.get("1.0", "end").strip():
-            self.save_case()                                  # der offene Fall, wie beim Schließen
+        self.keep_case()
         back = f.parent.name == "_archiv"
         if back:
             if (self.CASES / f.name).exists():
@@ -2128,11 +2127,15 @@ class App(tk.Tk):
         self.refresh_cases()
         self.var_info.set(f"{len(targets)} Fall/Fälle ins Archiv verschoben (faelle\\_archiv).")
 
+    def keep_case(self):
+        """Offenen Fall sichern, bevor ein anderer kommt – auch wenn bisher nur eine Beschreibung getippt ist."""
+        if self.bug_hits or self.txt_desc.get("1.0", "end").strip():
+            self.save_case()
+
     def new_case(self):
         if hasattr(self, "report_page"):
             self.report_page.link_entered()                   # ein Klick auf den Knopf nimmt dem Feld den Fokus nicht
-        if hasattr(self, "_case_id") and self._case_id and self.bug_hits:
-            self.save_case()
+        self.keep_case()
         self._case_id = ""
         for t in (self.txt_desc, self.txt_bug_ctx, self.txt_bug_ai, self.txt_bug_de, self.txt_bug_en):
             self._set_text(t, "")
@@ -2456,8 +2459,7 @@ class App(tk.Tk):
     def _on_close(self):
         self.report_page.link_entered()
         try:
-            if self.bug_hits or self.txt_desc.get("1.0", "end").strip():
-                self.save_case()
+            self.keep_case()
             save_config(self.cfg)
         finally:
             self.report_page.hotkey_off()

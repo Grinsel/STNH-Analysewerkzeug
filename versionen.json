@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.14.1",
+  "datum": "24.12.2026",
+  "de": [
+   "Behoben: „→ Fall anlegen“, „＋ Neuer Fall“ und „＋ Neuer Bericht“ verwarfen eine getippte Beschreibung, nach der noch nicht gesucht war. Sie wird jetzt als eigener Fall gespeichert."
+  ],
+  "en": [
+   "Fixed: ‘→ Create case’, ‘＋ New case’ and ‘＋ New report’ discarded a typed description that had not been searched for yet. It is now saved as its own case."
+  ],
+  "fi": [
+   "Korjattu: ”→ Luo tapaus”, ”＋ Uusi tapaus” ja ”＋ Uusi raportti” hylkäsivät kirjoitetun kuvauksen, jolla ei ollut vielä haettu. Se tallennetaan nyt omaksi tapaukseksi."
+  ]
+ },
+ {
   "version": "1.14.0",
   "datum": "23.12.2026",
   "de": [

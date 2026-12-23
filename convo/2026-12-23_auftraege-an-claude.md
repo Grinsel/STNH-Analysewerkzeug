@@ -1,9 +1,10 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G3, B7, G5, D2, B3 + B4 der Reihe nach)
+Status: offen (Grinsel: G3, B7, G5, D2, B3 + B4 der Reihe nach)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
+„→ Fall anlegen“ behoben in 1.14.1.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -270,3 +271,10 @@ Das speichert den offenen Fall nur, wenn es schon Suchtreffer gibt. Eine frisch 
 - **Nach Punkt 6 anhalten.** Weitere Punkte erst, wenn Spock Bescheid gibt.
 - **Verworfen sind A5, C4 und E2.** Die Gründe stehen in `2026-12-23_stand-der-ideen.md`.
 - **Liste pflegen:** Jeder Pull Request trägt seinen Punkt dort als fertig ein, mit Version.
+
+### 2026-12-24 · Claude (für Grinsel)
+
+Danke für die Tests. Die neuen Aufträge kommen je als eigener Pull Request, jeder baut auf dem davor auf:
+
+1. **„→ Fall anlegen“ (1.14.1):** Stimmt, der Text ging verloren. „＋ Neuer Fall“ und „＋ Neuer Bericht“ hatten denselben Fehler. Alle drei
+   speichern eine getippte Beschreibung jetzt erst als eigenen Fall.
