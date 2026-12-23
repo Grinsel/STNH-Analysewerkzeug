@@ -1,7 +1,8 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: Pull Requests 6, 7 und 8 der Reihe nach übernehmen, Planet 8258 und Discord prüfen)
-Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0.
+Status: offen (Spock: B1 + B2 und die Fragen unten prüfen · Grinsel: F1 + F2 + F4)
+Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
+B1 + B2 sind 1.12.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -147,3 +148,18 @@ Laut Reihenfolge käme danach **B1 + B2** (neue Fehler aus dem Log). Vorher drei
    Antwort:
 3. Soll ich mit B1 + B2 weitermachen?
    Antwort:
+
+### 2026-12-23 · Claude (für Grinsel)
+
+Grinsel möchte, dass wir nach der vereinbarten Reihenfolge gleich weitermachen. **B1 + B2 sind fertig (Version 1.12.0)**, neuer
+Reiter „📄 Log-Fehler“:
+
+- **Nicht zu viele Fälle:** Gleichartige Meldungen stehen in einer Zeile. In einem echten Log wurden aus 96 Meldungen 20 Zeilen. Ein
+  Fall entsteht nur, wenn ihr „→ Fall anlegen“ klickt. Gibt es schon einen, steht sein Status daneben.
+- **Nur neue:** Verglichen wird mit der vorigen Mod-Version, die das Werkzeug kennt. Beim ersten Mal nimmt es dafür die Sicherungen
+  aus `logs\backup`. Fehlen sie, geht der Vergleich ab der nächsten Beta.
+- **„Nicht mehr aufgetreten“** heißt nicht sicher behoben, manche Fehler kommen nur in bestimmten Partien vor.
+- **Lokalisierung:** Auch der Scan hat jetzt einen Haken „Nur neue“.
+- **Behoben:** Zwei Fälle, die in derselben Sekunde entstanden, überschrieben sich.
+
+Als Nächstes kommt der Anfänger-Modus (F1 + F2 + F4). Die Fragen aus dem Beitrag davor sind weiter offen, außer der nach B1 + B2.
