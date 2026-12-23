@@ -63,6 +63,7 @@ class LocIndex:
     entries: dict[str, dict[str, LocEntry]] = field(default_factory=dict)   # lang -> key -> entry
     lower: dict[str, dict[str, str]] = field(default_factory=dict)          # lang -> key.lower() -> key
     file_issues: list[Finding] = field(default_factory=list)
+    vanilla_refs: set[str] = field(default_factory=set)   # $…$-Verweise aller Vanilla-Texte, kleingeschrieben
 
 
 # --------------------------------------------------------------------------
@@ -137,6 +138,8 @@ def load_loc_dir(root: Path, lang: str, source: str, index: LocIndex) -> None:
             elif check_files and indent == "":
                 index.file_issues.append(Finding("DATEI", key, "Datei", rel, no,
                     hinweis="Zeile nicht eingerückt (Vanilla rückt mit einem Leerzeichen ein). Wahrscheinlich harmlos, aber unsauber."))
+            if source == "vanilla" and "$" in text:       # vor dem Überschreiben durch die Mod festhalten
+                index.vanilla_refs.update(n.lower() for n in VAR_REF.findall(text))
             # Mod überschreibt Vanilla, erster Treffer innerhalb einer Quelle gewinnt
             if key in store and store[key].source == source:
                 continue
@@ -160,17 +163,20 @@ def build_loc_index(mod_root: Path, game_root: Path | None) -> LocIndex:
 TOKEN = re.compile(r'#[^\n]*|"(?:[^"\\\n]|\\.)*"|[{}]|[<>!=]=|[<>=]|[^\s{}=<>!"#]+')
 
 
-def tokenize(text: str):
-    """Liefert (token, zeile) ohne Kommentare."""
-    line = 1
-    pos = 0
-    for m in TOKEN.finditer(text):
-        line += text.count("\n", pos, m.start())
-        pos = m.start()
-        tok = m.group(0)
-        if tok.startswith("#"):
+def tokenize(text: str) -> tuple[list[str], list[int]]:
+    """Liefert (Token, Zeilennummern) ohne Kommentare. Kein Token geht über ein Zeilenende, deshalb zeilenweise."""
+    toks: list[str] = []
+    lines: list[int] = []
+    findall = TOKEN.findall
+    for no, row in enumerate(text.split("\n"), 1):
+        found = findall(row)
+        if not found:
             continue
-        yield tok, line
+        if found[-1][0] == "#":           # ein Kommentar reicht immer bis zum Zeilenende
+            found.pop()
+        toks += found
+        lines += [no] * len(found)
+    return toks, lines
 
 
 def unquote(tok: str) -> str:
@@ -234,28 +240,43 @@ MOD_SKIP = {"add", "factor", "set", "mult", "weight", "base", "subtract", "value
             "years"}
 
 
-def scan_script_file(path: Path, rel: str, folder: str, refs: list[Reference]) -> None:
+def scan_modifiers(toks: list[str], lines: list[int], rel: str, refs: list[Reference]) -> None:
+    """Modifier-Namen in modifier = { … } und verwandten Blöcken."""
+    stack: list[str] = []          # Namen der offenen Blöcke
+    in_mod = False                 # innerster Block ist ein Modifier-Block
+    n = len(toks)
+    for i, tok in enumerate(toks):
+        if tok == "{":
+            stack.append(toks[i - 2] if i >= 2 and toks[i - 1] == "=" else "")
+            in_mod = stack[-1] in MOD_BLOCKS
+        elif tok == "}":
+            if stack:
+                stack.pop()
+            in_mod = bool(stack) and stack[-1] in MOD_BLOCKS
+        elif in_mod and i + 2 < n and toks[i + 1] == "=" \
+                and NUMBER.match(toks[i + 2]) and tok not in MOD_SKIP \
+                and not WEIGHT_CTX.intersection(stack) and not tok.startswith("@"):
+            refs.append(Reference("mod_" + tok, "Modifier (Tooltip-Text)", rel, lines[i], alt=tok))
+
+
+def scan_script_file(path: Path, rel: str, folder: str, refs: list[Reference], only_modifiers: bool = False) -> None:
     try:
         text = path.read_text(encoding="utf-8-sig", errors="replace")
     except OSError:
         return
-    toks = list(tokenize(text))
-    stack: list[str] = []          # Namen der offenen Blöcke
-    for i, (tok, line) in enumerate(toks):
-        if tok == "{":
-            prev = toks[i - 2][0] if i >= 2 and toks[i - 1][0] == "=" else ""
-            stack.append(prev)
-        elif tok == "}":
-            if stack:
-                stack.pop()
-        elif stack and stack[-1] in MOD_BLOCKS and i + 2 < len(toks) and toks[i + 1][0] == "=" \
-                and NUMBER.match(toks[i + 2][0]) and tok not in MOD_SKIP \
-                and not WEIGHT_CTX.intersection(stack) and not tok.startswith("@"):
-            refs.append(Reference("mod_" + tok, "Modifier (Tooltip-Text)", rel, line, alt=tok))
+    has_mod = "modifier" in text   # jeder Name in MOD_BLOCKS enthält das Wort
+    if only_modifiers and not has_mod:
+        return
+    toks, lines = tokenize(text)
+    if has_mod:
+        scan_modifiers(toks, lines, rel, refs)
+    if only_modifiers:
+        return
+    n = len(toks)
     depth = 0
     top = TOPLEVEL_FOLDERS.get(folder)
     in_component = False
-    for i, (tok, line) in enumerate(toks):
+    for i, tok in enumerate(toks):
         if tok == "{":
             depth += 1
             continue
@@ -264,11 +285,12 @@ def scan_script_file(path: Path, rel: str, folder: str, refs: list[Reference]) -
             if depth == 0:
                 in_component = False
             continue
-        nxt = toks[i + 1][0] if i + 1 < len(toks) else ""
-        val, vline = (toks[i + 2] if i + 2 < len(toks) else ("", line))
+        if i + 2 >= n or toks[i + 1] != "=":
+            continue
+        val, line, vline = toks[i + 2], lines[i], lines[i + 2]
 
         # Oberste Definition (z. B. Trait, Tradition, Technologie)
-        if depth == 0 and nxt == "=" and val == "{" and not tok.startswith("@"):
+        if depth == 0 and val == "{" and not tok.startswith("@"):
             if folder in ("component_templates", "section_templates"):
                 in_component = True
             elif top:
@@ -279,7 +301,7 @@ def scan_script_file(path: Path, rel: str, folder: str, refs: list[Reference]) -
                     refs.append(Reference(pk + desc_suffix, kat + " (Beschreibung)", rel, line, alt=tok + desc_suffix))
             continue
 
-        if nxt != "=" or val in ("{", "", "="):
+        if val in ("{", "="):
             continue
         v = unquote(val)
 
@@ -304,7 +326,7 @@ def scan_script_file(path: Path, rel: str, folder: str, refs: list[Reference]) -
             refs.append(Reference(v, kat, rel, vline))
 
 
-def collect_references(mod_root: Path, progress=None) -> list[Reference]:
+def collect_references(mod_root: Path, progress=None, only_modifiers: bool = False) -> list[Reference]:
     refs: list[Reference] = []
     files: list[tuple[Path, str]] = []
     for sub in ("common", "events"):
@@ -322,7 +344,7 @@ def collect_references(mod_root: Path, progress=None) -> list[Reference]:
             files.append((path, folder))
     for n, (path, folder) in enumerate(files, start=1):
         rel = str(path.relative_to(mod_root)).replace("\\", "/")
-        scan_script_file(path, rel, folder, refs)
+        scan_script_file(path, rel, folder, refs, only_modifiers)
         if progress and n % 100 == 0:
             progress(n, len(files))
     if progress:
@@ -339,13 +361,13 @@ def collect_species_name_keys(*roots: Path) -> set[str]:
             continue
         for path in base.rglob("*.txt"):
             depth = 0
-            toks = list(tokenize(path.read_text(encoding="utf-8-sig", errors="replace")))
-            for i, (tok, _) in enumerate(toks):
+            toks, _ = tokenize(path.read_text(encoding="utf-8-sig", errors="replace"))
+            for i, tok in enumerate(toks):
                 if tok == "{":
                     depth += 1
                 elif tok == "}":
                     depth = max(0, depth - 1)
-                elif depth == 1 and i + 2 < len(toks) and toks[i + 1][0] == "=" and toks[i + 2][0] == "{":
+                elif depth == 1 and i + 2 < len(toks) and toks[i + 1] == "=" and toks[i + 2] == "{":
                     keys.add(tok)
     return keys
 
@@ -405,14 +427,10 @@ def check_text_quality(index: "LocIndex", only_mod: bool = True, extra_known: se
     """Verweise $schlüssel$ auf nicht vorhandene Schlüssel und rohe Modifier-Namen als Text.
     extra_known: weitere gültige Namen (Skriptobjekte, von Vanilla benutzte Verweise), alles kleingeschrieben."""
     out: list[Finding] = []
-    known_low = set(extra_known or ())
+    # Was Vanilla selbst per $…$ einbindet, löst die Engine auf – auch ohne Eintrag in den Textdateien
+    known_low = set(extra_known or ()) | index.vanilla_refs
     for lang in index.lower.values():
         known_low |= set(lang)
-    # Was Vanilla selbst per $…$ einbindet, löst die Engine auf – auch ohne Eintrag in den Textdateien
-    for lang in index.entries.values():
-        for e in lang.values():
-            if e.source == "vanilla":
-                known_low |= {n.lower() for n in VAR_REF.findall(e.text)}
     seen: set[tuple[str, str, str]] = set()
     for lang in ("english", "german"):
         for key, e in index.entries.get(lang, {}).items():
@@ -469,7 +487,7 @@ def analyse(mod_root: str | Path, game_root: str | Path | None = None, progress=
     if game_root and any(r.kategorie.startswith("Modifier") for r in refs):
         if progress:
             progress(0, 0, "Vergleiche Modifier mit Vanilla …")
-        vanilla_mods = {r.alt for r in collect_references(game_root) if r.kategorie.startswith("Modifier")}
+        vanilla_mods = {r.alt for r in collect_references(game_root, only_modifiers=True)}
 
     # Geschwister-Beleg: gleiche Bauart mit anderer Größe / anderem Endstück hat einen Text
     # dict statt set: feste Reihenfolge, sonst nennt jeder Lauf ein anderes Gegenstück (Hash-Zufall von Python)
@@ -482,16 +500,16 @@ def analyse(mod_root: str | Path, game_root: str | Path | None = None, progress=
         elif "_" in k:
             by_stem.setdefault(k.rsplit("_", 1)[0], k)
     sizes = ("small_", "medium_", "large_", "extra_large_", "titanic_", "point_defence_")
-    buckets: dict[str, list[str]] = {}
+    buckets: dict[str, list[tuple[str, str]]] = {}     # Anfang -> (Schlüssel, Schlüssel ohne Endnummer)
     for k in known_low_all:
-        buckets.setdefault(k[:8], []).append(k)
+        buckets.setdefault(k[:8], []).append((k, k.rstrip("0123456789")))
 
     def similar(key: str) -> str:
         """Fast gleicher vorhandener Schlüssel (Tippfehler / Copy-Paste), nicht bloß eine andere Nummer."""
         import difflib
         kl = key.lower()
-        base = re.sub(r"\d+$", "", kl)
-        cands = [c for c in buckets.get(kl[:8], []) if re.sub(r"\d+$", "", c) != base]
+        base = kl.rstrip("0123456789")
+        cands = [c for c, b in buckets.get(kl[:8], []) if b != base]
         m = difflib.get_close_matches(kl, cands, n=1, cutoff=0.9)
         return (en_low.get(m[0]) or de_low.get(m[0]) or m[0]) if m else ""
 
@@ -553,11 +571,6 @@ def analyse(mod_root: str | Path, game_root: str | Path | None = None, progress=
     if progress:
         progress(0, 0, "Prüfe Textverweise …")
     extra = script_object_names(mod_root, game_root)
-    if game_root:
-        # Die Mod überschreibt viele Vanilla-Texte – deshalb Vanillas eigene $…$-Verweise separat einlesen
-        for lang in build_loc_index(game_root, None).entries.values():
-            for e in lang.values():
-                extra |= {n.lower() for n in VAR_REF.findall(e.text)}
     findings += check_text_quality(index, extra_known=extra)
     rohname = {f.key for f in findings if f.status == "ROHNAME"}
 
