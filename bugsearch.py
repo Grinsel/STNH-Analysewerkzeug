@@ -61,7 +61,7 @@ def extract_terms(description: str) -> list[str]:
             label = label.strip(" .„“\"'")
             if 3 <= len(label) <= 40 and label.lower() not in ("keine", "none"):
                 terms.append(label)
-    description = re.sub(r"^(— Aus Screenshot gelesen —|EVENT-ID:.*|SCHLÜSSEL:.*|AUFFÄLLIG:|BEDIENELEMENTE:.*)", " ",
+    description = re.sub(r"^(— Aus Screenshot gelesen —|EVENT-ID:.*|SCHLÜSSEL:.*|AUFFÄLLIG:.*|BEDIENELEMENTE:.*)", " ",
                          description, flags=re.M)
     for q in re.findall(r'[„"“»]([^"“”«]{3,60})["“”«]', description):
         terms.append(q.strip())
@@ -484,6 +484,31 @@ class ModSearch:
 # Textabgleich: Screenshot-Text  <->  Lokalisierungstext
 # --------------------------------------------------------------------------
 
+def clean_reading(text: str, cut: bool = False) -> str:
+    """Antwort des Bildmodells aufräumen: Es hängt manchmal in einer Schleife und schreibt denselben Satz bis zur
+    Längengrenze. cut = Antwort wurde an der Grenze abgeschnitten."""
+    def once(m):
+        return m.group(1) if re.search(r"\w", m.group(1)) else m.group(0)       # Trennlinien „-----“ bleiben
+    text = re.sub(r"(\S.{5,250}?)(?:\s*\1){2,}", once, text.strip(), flags=re.S)
+    head, sep, note = text.partition("AUFFÄLLIG:")
+    if not sep:
+        return text
+    sentences = re.split(r"(?<=[.!?])\s+", note.strip())
+    if cut and len(sentences) > 1 and not re.search(r"[.!?][“”\")]*$", sentences[-1]):
+        sentences.pop()                                                          # halber Satz am Ende
+    return f"{head}{sep} {' '.join(dict.fromkeys(sentences))}".strip()
+
+
+READING_NOTE = ("Hinweis: Der Abschnitt „Aus Screenshot gelesen“ stammt von einer kleinen Bild-KI, nicht vom Tester. Sie "
+                "verliest sich bei einzelnen Buchstaben. Weicht ein Wort nur um einzelne Buchstaben vom Lokalisierungstext "
+                "ab, gilt der Lokalisierungstext: Das ist ein Lesefehler und KEIN Fehler der Mod. „AUFFÄLLIG“ ist nur eine "
+                "Vermutung der Bild-KI.\n\n")
+
+
+def reading_note(description: str) -> str:
+    return READING_NOTE if "Aus Screenshot gelesen" in description else ""
+
+
 def screen_texts(description: str) -> list[str]:
     """Vom Bildmodell gelesene TITEL-/TEXT-Abschnitte aus der Beschreibung."""
     out = []
@@ -640,7 +665,7 @@ gegen die Belege und die Regeln. Bestätige nur, wenn JEDE Aussage belegt ist. I
 
 Fehlerbeschreibung des Testers:
 \"\"\"{description.strip()}\"\"\"
-{_task_block(task, review=True)}
+{reading_note(description)}{_task_block(task, review=True)}
 Belege (vom Suchprogramm, verlässlich):
 {context}
 
@@ -778,7 +803,7 @@ triggers, Lokalisierung) und analysierst einen Fehler in der Mod "Star Trek New 
 
 Fehlerbeschreibung des Testers (deutsch, evtl. diktiert):
 \"\"\"{description.strip()}\"\"\"
-{_task_block(task)}{tools}{COMPLEX_BLOCK if complex_topic else ""}
+{reading_note(description)}{_task_block(task)}{tools}{COMPLEX_BLOCK if complex_topic else ""}
 Ein Suchprogramm hat diese Stellen gefunden (Anzeigetext -> interner Schlüssel -> Skript):
 {context}
 {weak}

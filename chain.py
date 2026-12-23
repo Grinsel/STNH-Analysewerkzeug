@@ -260,6 +260,8 @@ def is_text_issue(description: str, task: str = "", context: str = "") -> bool:
         return True
     own = re.sub(r"^(?:— Aus Screenshot gelesen —|(?:TITEL|TEXT|EVENT-ID|SCHLÜSSEL|BEDIENELEMENTE):.*)$", " ",
                  description, flags=re.M)
+    if task.strip():                                            # der Tester sagt selbst, worum es geht
+        own = re.sub(r"^AUFFÄLLIG:.*$", " ", own, flags=re.M)   # dann zählt die Vermutung der Bild-KI nicht
     return bool(TEXT_WORDS.search(own + "\n" + task))
 
 

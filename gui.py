@@ -42,7 +42,7 @@ import textpage
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.8.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.8.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -1219,6 +1219,15 @@ class App(tk.Tk):
         except tk.TclError:
             return path
         side = max(img.width(), img.height())
+        folder = APP_DIR / "screenshots"
+        if side <= 1000:                         # kleiner Ausschnitt: doppelt so groß, sonst verliest sich das Modell
+            folder.mkdir(exist_ok=True)
+            target = folder / f"_gross_{path.stem}.png"
+            try:
+                img.zoom(2, 2).write(str(target), format="png")
+                return target
+            except tk.TclError:
+                return path
         if side <= max_side:
             return path
         factor = -(-side // max_side)
@@ -1254,7 +1263,9 @@ class App(tk.Tk):
                   "getrennt, wörtlich. Sonst 'keine'.\n"
                   "5. Auffällig: Was sieht fehlerhaft aus? Text: fehlende Wörter oder Namen, doppelte Leerzeichen, "
                   "rohe Schlüssel wie XYZ_desc, leere Felder, falsche Sprache. Oberfläche: abgeschnittene oder "
-                  "überlappende Elemente, Fenster ragt über den Rand, leere oder fehlende Buttons. Nichts erfinden.\n"
+                  "überlappende Elemente, Fenster ragt über den Rand, leere oder fehlende Buttons. Rechtschreibung und "
+                  "Grammatik NICHT bewerten. Höchstens drei kurze Sätze, jeden Punkt nur einmal, nichts erfinden. "
+                  "Fällt nichts auf: 'nichts'.\n"
                   "6. Schlüssel: Steht im Tooltip 'Key:' oder ein interner Name mit Unterstrichen wie tr_might_5 "
                   "oder building_xyz (Debug-Modus), gib ihn exakt wieder. Sonst 'keine'.\n"
                   "Antworte nur in diesem Format:\nEVENT-ID: …\nTITEL: …\nTEXT: …\nBEDIENELEMENTE: …\n"
@@ -1275,7 +1286,8 @@ class App(tk.Tk):
         if data.get("error"):
             raise RuntimeError(data["error"])
         tok = (data.get("prompt_eval_count", 0), data.get("eval_count", 0))
-        return data.get("message", {}).get("content", "").strip(), tok
+        text = data.get("message", {}).get("content", "")
+        return bugsearch.clean_reading(text, data.get("done_reason") == "length"), tok
 
     def _on_image_read(self, payload):
         text, secs, tok = payload

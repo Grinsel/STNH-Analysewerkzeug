@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.8.1",
+  "datum": "23.12.2026",
+  "de": [
+   "Behoben: Die Bild-KI schrieb manchmal denselben Satz dutzendfach. Wiederholungen werden jetzt entfernt.",
+   "Lesefehler der Bild-KI gelten nicht mehr als Fehler der Mod: Sie bewertet keine Rechtschreibung mehr, und die Analyse vertraut dem Text aus der Mod-Datei.",
+   "Vermutungen der Bild-KI („AUFFÄLLIG“) werden nicht mehr als Suchbegriffe benutzt.",
+   "Kleine Bildausschnitte werden vor dem Lesen vergrößert."
+  ],
+  "en": [
+   "Fixed: the image AI sometimes wrote the same sentence dozens of times. Repetitions are now removed.",
+   "Misreadings by the image AI no longer count as mod bugs: it no longer judges spelling, and the analysis trusts the text in the mod file.",
+   "Guesses by the image AI (‘AUFFÄLLIG’) are no longer used as search terms.",
+   "Small screenshots are enlarged before they are read."
+  ],
+  "fi": [
+   "Korjattu: kuvatekoäly kirjoitti joskus saman lauseen kymmeniä kertoja. Toistot poistetaan nyt.",
+   "Kuvatekoälyn lukuvirheitä ei enää pidetä modin virheinä: se ei enää arvioi oikeinkirjoitusta, ja analyysi luottaa modin tiedoston tekstiin.",
+   "Kuvatekoälyn arvauksia (”AUFFÄLLIG”) ei enää käytetä hakusanoina.",
+   "Pienet kuvakaappaukset suurennetaan ennen lukemista."
+  ]
+ },
+ {
   "version": "1.8.0",
   "datum": "23.12.2026",
   "de": [
