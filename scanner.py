@@ -472,7 +472,8 @@ def analyse(mod_root: str | Path, game_root: str | Path | None = None, progress=
         vanilla_mods = {r.alt for r in collect_references(game_root) if r.kategorie.startswith("Modifier")}
 
     # Geschwister-Beleg: gleiche Bauart mit anderer Größe / anderem Endstück hat einen Text
-    known_low_all = set(en_low) | set(de_low)
+    # dict statt set: feste Reihenfolge, sonst nennt jeder Lauf ein anderes Gegenstück (Hash-Zufall von Python)
+    known_low_all = dict.fromkeys([*en_low, *de_low])
     by_stem: dict[str, str] = {}
     by_dot: dict[str, str] = {}
     for k in known_low_all:
