@@ -1,5 +1,33 @@
 [
  {
+  "version": "1.7.0",
+  "datum": "23.12.2026",
+  "de": [
+   "Beitrag von G-Man: Der Lokalisierungs-Scan ist rund 40 % schneller, bei gleichen Befunden.",
+   "Beitrag von G-Man: Neuer Status „Doppelt“ für Schlüssel, die in der Mod mehrfach mit verschiedenem Text stehen.",
+   "Beitrag von G-Man: „Verweis ins Leere“ prüft auch $MOD_…$.",
+   "Beitrag von G-Man: Der Hinweis „Beleg“ nennt bei jedem Start dasselbe Gegenstück, vorher wechselte es zufällig.",
+   "Beitrag von G-Man: Filter der Lokalisierung in eigener Zeile, dazu automatische Tests für den Scanner.",
+   "Versionsnummern jetzt dreistellig. Ein Test prüft, dass zu jeder Nummer ein Eintrag in der Versionsgeschichte steht."
+  ],
+  "en": [
+   "Contribution by G-Man: the localisation scan is about 40 % faster, with identical findings.",
+   "Contribution by G-Man: new status ‘Duplicate’ for keys that appear several times in the mod with different texts.",
+   "Contribution by G-Man: ‘Dead reference’ also checks $MOD_…$.",
+   "Contribution by G-Man: the ‘Evidence’ note names the same counterpart on every start; before, it changed at random.",
+   "Contribution by G-Man: localisation filters in their own row, plus automatic tests for the scanner.",
+   "Version numbers now have three parts. A test checks that every number has an entry in the version history."
+  ],
+  "fi": [
+   "G-Manin osuus: lokalisointiskannaus on noin 40 % nopeampi, löydökset pysyvät samoina.",
+   "G-Manin osuus: uusi tila ”Kaksoiskappale” avaimille, jotka esiintyvät modissa useasti eri teksteillä.",
+   "G-Manin osuus: ”Viittaus tyhjään” tarkistaa myös $MOD_…$-viittaukset.",
+   "G-Manin osuus: ”Näyttö”-huomautus mainitsee joka käynnistyksellä saman vastineen; aiemmin se vaihtui satunnaisesti.",
+   "G-Manin osuus: lokalisoinnin suodattimet omalla rivillään sekä automaattiset testit skannerille.",
+   "Versionumerot ovat nyt kolmiosaisia. Testi tarkistaa, että jokaisella numerolla on merkintä versiohistoriassa."
+  ]
+ },
+ {
   "version": "1.6",
   "datum": "23.12.2026",
   "de": [

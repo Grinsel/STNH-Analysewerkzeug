@@ -28,6 +28,14 @@ Interface: German, British English, Finnish. Translations are in `sprachen.json`
 Double-click `Starten.bat`, then set the mod folder and the Stellaris folder at the top of the window.
 The full manual is `ANLEITUNG.md` (German).
 
+## Contributing
+
+Pull requests are welcome. Every pull request that changes the tool should also
+
+1. raise `VERSION` in `gui.py`: last digit for fixes (1.7.0 → 1.7.1), middle digit for new features (1.7.1 → 1.8.0)
+2. add an entry at the top of `versionen.json` (`de`, `en`, `fi`; if a language is missing, copy the English text)
+3. pass the tests: `python -m unittest discover tests`
+
 ## Please do not commit
 
 Mod files, saves, logs or debug folders. The mod is not free to redistribute, and `.gitignore` already excludes these folders.
