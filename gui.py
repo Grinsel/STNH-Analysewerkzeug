@@ -50,7 +50,7 @@ import textpage
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.16.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.17.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -461,8 +461,8 @@ class App(tk.Tk):
         return self.REVIEWERS[i] if i >= 0 else "lokal"
 
     def _mark_language(self):
-        for code, b in self.lang_btns.items():
-            b.configure(style="On.TButton" if code == lang.current else "TButton")
+        for picker in (self.lang_picker, self.beginner.lang_picker):
+            picker.show()
 
     def set_language(self, code: str):
         if code == lang.current:
@@ -558,9 +558,9 @@ class App(tk.Tk):
         s.map("TButton", background=[("disabled", p["bg"]), ("active", p["active"])],
               foreground=[("disabled", p["muted"])])
         s.configure("Accent.TButton", font=f_bold)
-        s.configure("On.TButton", font=f_bold, background=p["sel"], foreground=p["selfg"], lightcolor=p["sel"],
-                    darkcolor=p["sel"])
-        s.map("On.TButton", background=[("active", p["sel"])])
+        s.configure("TMenubutton", background=p["button"], foreground=p["fg"], bordercolor=p["border"], arrowcolor=p["fg"],
+                    lightcolor=p["button"], darkcolor=p["button"], padding=(10, 4))
+        s.map("TMenubutton", background=[("active", p["active"])])
         s.configure("TCheckbutton", background=p["bg"], foreground=p["fg"], indicatorbackground=p["field"],
                     indicatorforeground=p["fg"], indicatorsize=int(13 * self.scale))
         s.map("TCheckbutton", background=[("active", p["bg"])],
@@ -649,16 +649,11 @@ class App(tk.Tk):
         # Sprache und Version
         lf = ttk.Frame(top)
         lf.grid(row=0, column=4, padx=(10, 0), sticky="ew")
-        self._flags, self.lang_btns = {}, {}
-        for code in lang.LANGS:
-            self._flags[code] = lang.flag(self, code, int(14 * self.scale))      # Referenz halten, sonst löscht Tk das Bild
-            b = ttk.Button(lf, text=code.upper(), image=self._flags[code], compound="left",
-                           command=lambda c=code: self.set_language(c))
-            b.pack(side="left", padx=(0, 3))
-            self.lang_btns[code] = b
+        self._flags = {code: lang.flag(self, code, int(14 * self.scale)) for code in lang.LANGS}   # Referenz halten
+        self.lang_picker = lang.Picker(lf, self._flags, self.set_language, lambda: self.pal)
+        self.lang_picker.pack(side="left")
         self.btn_version = ttk.Button(top, text=f"ℹ Version {VERSION} – was ist neu?", command=self.show_versions)
         self.btn_version.grid(row=1, column=4, padx=(10, 0), pady=(3, 0), sticky="ew")
-
         ttk.Label(lf, text="Stufe:").pack(side="left", padx=(10, 4))
         self.cmb_mode = ttk.Combobox(lf, state="readonly", width=15, values=[tr(x) for x in MODES.values()])
         self.cmb_mode.bind("<<ComboboxSelected>>", lambda e: self._mode_chosen())

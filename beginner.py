@@ -31,11 +31,8 @@ class BeginnerPage(ttk.Frame):
         head.pack(fill="x")
         ttk.Label(head, text="Fehler melden", style="Title.TLabel").pack(side="left")
         ttk.Button(head, text="Mehr Funktionen …", command=lambda: app.set_mode("fortgeschritten")).pack(side="right")
-        self.lang_btns = {}
-        for code in reversed(tuple(lang.LANGS)):
-            b = self.lang_btns[code] = ttk.Button(head, text=code.upper(), image=app._flags[code], compound="left",
-                                                  command=lambda c=code: app.set_language(c))
-            b.pack(side="right", padx=(0, 4))
+        self.lang_picker = lang.Picker(head, app._flags, app.set_language, lambda: app.pal)
+        self.lang_picker.pack(side="right", padx=(0, 6))
         self.var_steps = tk.StringVar()
         ttk.Label(self, textvariable=self.var_steps, style="Head.TLabel").pack(anchor="w", pady=(8, 10))
 
@@ -208,8 +205,6 @@ class BeginnerPage(ttk.Frame):
         self.var_steps.set("   ".join(("● " if i == self.step else "○ ") + f"{i + 1}. {tr(s)}" for i, s in enumerate(STEPS)))
         self.btn_back.configure(state="normal" if self.step else "disabled")
         self.btn_next.configure(state="disabled" if self.step == 3 or self.app._busy else "normal")
-        for code, b in self.lang_btns.items():
-            b.configure(style="On.TButton" if code == lang.current else "TButton")
 
     def _tick(self):
         """Zustand nachführen, solange der Anfänger-Modus sichtbar ist (Suche fertig, Schritt-Knopf, Sperrzeit)."""

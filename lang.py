@@ -4,6 +4,9 @@ Sprache der Oberfläche: Deutsch, britisches Englisch, Finnisch.
 Im Programm stehen überall die deutschen Texte. Dieses Modul übersetzt sie erst beim Anzeigen – anhand von
 sprachen.json: {"deutscher Text": {"en": "…", "fi": "…"}}. {} steht für eingesetzte Werte (Zahlen, Namen).
 Wer eine Übersetzung verbessern will, ändert nur sprachen.json. Fehlt ein Eintrag, erscheint der deutsche Text.
+
+Neue Sprache: eine Zeile in LANGUAGES und die Texte unter ihrem Kürzel in sprachen.json. Die Auswahl oben rechts, die Flagge
+und die Antwortsprache der KI ergeben sich daraus.
 """
 from __future__ import annotations
 
@@ -14,7 +17,14 @@ import weakref
 from pathlib import Path
 from tkinter import ttk
 
-LANGS = {"de": "Deutsch", "en": "English (UK)", "fi": "Suomi"}
+# Kürzel -> (Name in der eigenen Sprache, Anweisung an die KI, Seitenverhältnis der Flagge, Streifen von oben nach unten).
+# Flaggen, die nicht nur aus Querstreifen bestehen, zeichnet _flag_colour (Streifen = None).
+LANGUAGES = {
+    "de": ("Deutsch", "auf Deutsch", 5 / 3, ("#000000", "#dd0000", "#ffce00")),
+    "en": ("English (UK)", "auf Englisch (britische Schreibweise)", 2.0, None),
+    "fi": ("Suomi", "auf Finnisch", 18 / 11, None),
+}
+LANGS = {code: entry[0] for code, entry in LANGUAGES.items()}
 TABLE_FILE = Path(__file__).resolve().parent / "sprachen.json"
 current = "de"
 
@@ -179,7 +189,7 @@ def switch(code: str) -> None:
 # Antwortsprache der KI
 # --------------------------------------------------------------------------
 
-ANSWER_IN = {"de": "auf Deutsch", "en": "auf Englisch (britische Schreibweise)", "fi": "auf Finnisch"}
+ANSWER_IN = {code: entry[1] for code, entry in LANGUAGES.items()}
 
 
 def answer_note() -> str:
@@ -198,8 +208,10 @@ def answer_note() -> str:
 
 def _flag_colour(code: str, x: float, y: float) -> tuple[int, int, int]:
     """Farbe an der Stelle x, y (0…1)."""
-    if code == "de":
-        return (0, 0, 0) if y < 1 / 3 else (221, 0, 0) if y < 2 / 3 else (255, 206, 0)
+    stripes = LANGUAGES[code][3]
+    if stripes:
+        c = stripes[min(int(y * len(stripes)), len(stripes) - 1)]
+        return int(c[1:3], 16), int(c[3:5], 16), int(c[5:7], 16)
     if code == "fi":                                                 # 18 : 11, Kreuz 5-3-10 / 4-3-4
         return (0, 47, 108) if 5 / 18 <= x < 8 / 18 or 4 / 11 <= y < 7 / 11 else (255, 255, 255)
     blue, white, red = (1, 33, 105), (255, 255, 255), (200, 16, 46)
@@ -218,7 +230,7 @@ def _flag_colour(code: str, x: float, y: float) -> tuple[int, int, int]:
 
 
 def flag(master, code: str, height: int) -> tk.PhotoImage:
-    ratio = {"de": 5 / 3, "en": 2.0, "fi": 18 / 11}[code]
+    ratio = LANGUAGES[code][2]
     w, h, n = round(height * ratio), height, 4
     img = tk.PhotoImage(master=master, width=w, height=h)
     rows = []
@@ -233,3 +245,25 @@ def flag(master, code: str, height: int) -> tk.PhotoImage:
         rows.append("{" + " ".join(row) + "}")
     img.put(" ".join(rows))
     return img
+
+
+class Picker(ttk.Menubutton):
+    """Aufklappbare Sprachauswahl mit Flaggen."""
+
+    def __init__(self, parent, flags: dict[str, tk.PhotoImage], choose, colours):
+        """flags: Kürzel -> Bild; choose(Kürzel) wechselt die Sprache; colours() liefert die Farben des Themas."""
+        super().__init__(parent, compound="left", width=max(map(len, LANGS.values())))
+        self._flags, self._colours = flags, colours
+        self.menu = tk.Menu(self, tearoff=False, postcommand=self._paint)
+        for code, name in LANGS.items():
+            self.menu.add_command(label="  " + name, image=flags[code], compound="left", command=lambda c=code: choose(c))
+        self.configure(menu=self.menu)
+        self.show()
+
+    def _paint(self):
+        p = self._colours()
+        self.menu.configure(bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"], borderwidth=1)
+
+    def show(self):
+        """Aktuelle Sprache auf dem Knopf."""
+        self.configure(text="  " + LANGS[current], image=self._flags[current])
