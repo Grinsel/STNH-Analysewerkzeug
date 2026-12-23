@@ -1,6 +1,6 @@
 # STNH-Werkzeug: Anfänger-Modus und Experten-Modus (Teil F)
 
-Status: beantwortet
+Status: offen (wartet auf Spock)
 Ergebnis: Spock hat alle Punkte beantwortet. Reihenfolge und Aufteilung sind noch nicht festgelegt.
 
 ## 2026-12-23 · Fragen: Claude (für Grinsel), Antworten: Spock
@@ -89,3 +89,18 @@ Hinweise zu den Antworten, geprüft im Code von Version 1.7.0:
   angelegt und im Launcher nach ihr geladen. Das Playset legt man bisher von Hand an (`ANLEITUNG.md`, 2.2).
 - **Namen der Modi (F3):** Spock nennt den heutigen Umfang „Fortgeschrittener Nutzer“. „Experte“ wäre, wer Änderungen
   auch selbst lokal testet. Das wären drei Stufen statt zwei. Ob es so gemeint ist, sollte Spock noch bestätigen.
+
+## 2026-12-23 · Claude (für Grinsel)
+
+Drei Stufen finde ich sinnvoll. Mein Vorschlag:
+
+| Stufe | Für wen | Umfang |
+|---|---|---|
+| Anfänger | neue Tester | geführter Ablauf in vier Schritten, ohne KI |
+| Fortgeschritten | erfahrene Tester | wie heute, KI wenn gewünscht, ohne Testmod |
+| Experte | wer Änderungen selbst testet | alles, mit lokaler Testmod |
+
+Reihenfolge und Aufteilung stehen in `2026-12-23_ideenliste.md`.
+
+**Frage an Spock:** Sind die drei Stufen so gemeint?
+Antwort:

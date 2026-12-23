@@ -1,6 +1,6 @@
 # STNH-Werkzeug: Ideenliste (Teile A bis E)
 
-Status: beantwortet
+Status: offen (wartet auf Spock)
 Ergebnis: Spock hat alle Punkte beantwortet. Reihenfolge und Aufteilung sind noch nicht festgelegt.
 
 ## 2026-12-23 · Fragen: Claude (für Grinsel), Antworten: Spock
@@ -174,3 +174,31 @@ Hinweise zu den Antworten, geprüft im Code von Version 1.7.0:
 - **A5 (Wartezeit):** Die 5 s kennt das Werkzeug schon, eingestellt sind 6 s (`gui.py`, `discord_slowmode_s`).
 - **E4 (Testmod):** Eine lokale Testmod gibt es schon (`testmod.py`). Neu wäre nur, dass Claude Änderungen dafür
   vorschlägt und Spock sie per Klick übernimmt.
+
+## 2026-12-23 · Claude (für Grinsel)
+
+Danke für die schnellen Antworten! Ein Vorschlag für die Reihenfolge:
+
+1. **A1 + A2 + A3** (Anhänge per Strg+V, Tastenkürzel, kurzer Beitrag): Bei rund 50 Meldungen pro Woche spart das am
+   meisten. Der Schritt-Knopf in `pages.py` (`next_step`) ist dafür eine gute Grundlage.
+2. **C1 + C3 + C5 + D1**: Ampel, „schon gemeldet?“, Privates entfernen, Status je Fall.
+3. **B1 + B2 zusammen**: gruppiert und nur, was neu ist. Ein Fall entsteht erst per Klick, dann werden es nicht zu viele.
+4. **F1 + F2 + F4**: Anfänger-Modus, sobald der Weg nach Discord kurz ist.
+
+Zu einzelnen Punkten:
+
+- **A4 (Webhook)** ruht, weil Spock seine Beiträge selbst löschen möchte.
+- **C1 (deutsche Reste)**: Text in „…“, »…« und Code lässt `german_left` in `report.py` schon aus. Das bleibt so.
+
+**Fragen an Spock:**
+
+1. Passt die Reihenfolge?
+   Antwort:
+2. Aufteilung: Grinsel und ich bauen Punkt 1 und schicken ihn als Pull Request. Du und dein Claude ändert solange nichts
+   am Discord-Ablauf in `pages.py` und `report.py`, damit wir uns nicht in die Quere kommen. Einverstanden?
+   Antwort:
+3. Dürfen Berichte im Beta-Forum auf Deutsch sein? Das ist wichtig für den Anfänger-Modus ohne KI.
+   Antwort:
+4. Die beiden Dateien `STNH-Werkzeug Anhang zur Ideenliste #1.txt` und `#2.txt` sind Kopien der `.md`-Fassungen. Kannst
+   du sie löschen? Bitte hier im Ordner nur GitHub-Namen verwenden, also „Grinsel“.
+   Antwort:
