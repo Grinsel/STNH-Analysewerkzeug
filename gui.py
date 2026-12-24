@@ -60,7 +60,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.37.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.38.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -422,6 +422,8 @@ class App(tk.Tk):
         self.q: queue.Queue = queue.Queue()
         self.findings: list[scanner.Finding] = []
         self.ingame: dict[str, tuple[str, str]] = {}        # Bauteil ohne Text -> kommt es im Spiel vor? (Antwort, Begründung)
+        self.ingame_save: dict[str, str] = {}              # Bauteil -> Spielstand, der es belegt
+        self._parts = None                                 # (gelesene Spielstände, Gründe dagegen, Schlüssel) vom letzten Scan
         self.visible: list[scanner.Finding] = []
         self.index: scanner.LocIndex | None = None
         self.search: bugsearch.ModSearch | None = None
@@ -552,6 +554,7 @@ class App(tk.Tk):
         self.cmb_reviewer.current(self.REVIEWERS.index(rev))
         # Listen neu füllen: ihre Zeilen enthalten übersetzte Wörter
         self._refresh_loc_langs()
+        self._fill_saves(keep=True)
         self._fill_tree()
         for iid in self.bug_tree.get_children():
             self.bug_tree.set(iid, "art", tr(self.bug_hits[int(iid)].art))
@@ -1061,10 +1064,17 @@ class App(tk.Tk):
         right = ttk.Frame(pan, padding=(6, 0, 0, 0))
         pan.add(left, weight=3)
         pan.add(right, weight=2)
-        self.tree = self._tree(left, [("status", "Status", 130, False), ("key", "Schlüssel", 300, True),
-                                      ("kat", "Kategorie", 170, True), ("spiel", "Im Spiel?", 170, False),
+        row = ttk.Frame(left)
+        row.pack(fill="x", pady=(0, 4))
+        ttk.Label(row, text="„Im Spiel?“ laut Spielstand:").pack(side="left")
+        self.cmb_save = ttk.Combobox(row, width=52)
+        self.cmb_save.pack(side="left", padx=6)
+        self.cmb_save.bind("<<ComboboxSelected>>", lambda e: self._save_chosen())
+        self._fill_saves()
+        self.tree = self._tree(left, [("status", "Status", 110, False), ("key", "Schlüssel", 230, True),
+                                      ("kat", "Kategorie", 130, True), ("spiel", "Im Spiel?", 165, False), ("save", "Spielstand", 140, False),
                                       ("ort", "Datei : Zeile", 330, True)])
-        for cid in ("status", "key", "kat", "ort", "spiel"):
+        for cid in ("status", "key", "kat", "ort", "spiel", "save"):
             self.tree.heading(cid, command=lambda c=cid: self.sort_by(c))
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_detail())
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.preview_loc())
@@ -1144,7 +1154,9 @@ class App(tk.Tk):
 
     def _forget_results(self):
         """Ergebnisse aus dem alten Mod-Ordner wegräumen. Der offene Fall behält seine Mod-Version."""
-        self.findings, self._scan_old, self.ingame = [], None, {}
+        self.findings, self._scan_old, self._parts = [], None, None
+        self._fill_saves()
+        self._show_parts()
         self.var_loc_stat.set("")
         self.var_scan_new.set(False)
         self.chk_scan_new.configure(state="disabled")
@@ -1369,7 +1381,7 @@ class App(tk.Tk):
                 except Exception as exc:  # noqa: BLE001 – der Scan selbst ist fertig
                     parts = {}
                     self.q.put(("info", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
-                self.q.put(("scan_done", (res, read_beta_version(mod), parts)))
+                self.q.put(("scan_done", (res, read_beta_version(mod), parts or None)))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Scan fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
@@ -1382,17 +1394,41 @@ class App(tk.Tk):
         fits = ingame.belongs(names(mod), names(other), self.played())
         store, saves = self.stands.folder / "bauteile.json", self.save_root
 
-        def check(found: list[scanner.Finding]) -> dict[str, tuple[str, str]]:
+        def check(found: list[scanner.Finding]):
             if not found:
-                return {}
+                return None
             seen = ingame.Seen(store)
             seen.update(pages.rp.newest_saves(saves, 10 ** 6), fits, progress=lambda m: self.q.put(("info", m)))
             why = ingame.doubts([(f.key, f.file, f.line) for f in found], mod, game)
-            return {f.key: ingame.verdict(f.key, seen, why) for f in found}
+            return seen, why, [f.key for f in found]
         return check
 
+    def _show_parts(self):
+        """Spalten „Im Spiel?“ und „Spielstand“ füllen: aus allen gelesenen Spielständen oder nur aus dem gewählten."""
+        seen, why, keys = self._parts or (None, {}, [])
+        recent = seen.recent() if seen else []
+        i = self.cmb_save.current()
+        only = recent[i - 1][0] if 0 < i <= len(recent) else ""
+        self.ingame = {k: ingame.verdict(k, seen, why, only) for k in keys}
+        self.ingame_save = {k: seen.where(k, only) for k in keys}
+
+    def _fill_saves(self, keep: bool = False):
+        """Auswahl der Spielstände neu füllen, vorn und voreingestellt „Alle“. keep: Auswahl behalten (Sprachwechsel)."""
+        i = max(0, self.cmb_save.current()) if keep else 0
+        recent = self._parts[0].recent() if self._parts else []
+        self.cmb_save.configure(values=[tr("Alle")] + [text for _, text in recent], state="readonly" if recent else "disabled")
+        self.cmb_save.current(i)
+
+    def _save_chosen(self):
+        self._show_parts()
+        self._fill_tree()
+        yes = sum(a == ingame.YES for a, _ in self.ingame.values())
+        self.var_info.set(f"{yes} von {len(self.ingame)} Bauteilen ohne Text sind in dieser Auswahl belegt.")
+
     def _on_scan_done(self, payload):
-        self.findings, self.version, self.ingame = payload
+        self.findings, self.version, self._parts = payload
+        self._fill_saves()
+        self._show_parts()
         counts = {st: 0 for st in STATUS_INFO}
         for f in self.findings:
             counts[f.status] = counts.get(f.status, 0) + 1
@@ -1447,12 +1483,14 @@ class App(tk.Tk):
         self.tree.delete(*self.tree.get_children())
         for i, f in enumerate(self.visible[:20000]):
             self.tree.insert("", "end", iid=str(i), tags=(f.status,),
-                             values=(tr(self._status_label(f.status)), f.key, tr(f.kategorie), tr(self.ingame.get(f.key, ("",))[0]), f"{f.file} : {f.line}"))
+                             values=(tr(self._status_label(f.status)), f.key, tr(f.kategorie), tr(self.ingame.get(f.key, ("",))[0]), self.ingame_save.get(f.key, ""),
+                                     f"{f.file} : {f.line}"))
 
     def sort_by(self, col):
         keyf = {"status": lambda f: STATUS_INFO[f.status][3], "key": lambda f: f.key.lower(),
                 "kat": lambda f: f.kategorie, "ort": lambda f: (f.file, f.line),
-                "spiel": lambda f: (ingame.YES, ingame.OPEN, ingame.NO, "").index(self.ingame.get(f.key, ("",))[0])}[col]
+                "spiel": lambda f: (ingame.YES, ingame.OPEN, ingame.NO, "").index(self.ingame.get(f.key, ("",))[0]),
+                "save": lambda f: (not self.ingame_save.get(f.key), self.ingame_save.get(f.key, "").lower())}[col]
         rev = getattr(self, "_sort_rev", False) if getattr(self, "_sort_col", None) == col else False
         self.visible.sort(key=keyf, reverse=rev)
         self._sort_col, self._sort_rev = col, not rev
@@ -1502,11 +1540,12 @@ class App(tk.Tk):
         if not p:
             return
         with open(p, "w", newline="", encoding="utf-8-sig") as fh:
-            fields = list(self.visible[0].as_dict()) + ["im_spiel", "im_spiel_grund"]
+            fields = list(self.visible[0].as_dict()) + ["im_spiel", "im_spiel_grund", "spielstand"]
             w = csv.DictWriter(fh, fieldnames=fields, delimiter=";")
             w.writerow({k: f"text_{loclang.code(self.scan_lang).lower()}" if k == "text_de" else k for k in fields})
             for f in self.visible:
-                w.writerow(f.as_dict() | dict(zip(("im_spiel", "im_spiel_grund"), self.ingame.get(f.key, ("", "")))))
+                w.writerow(f.as_dict() | dict(zip(("im_spiel", "im_spiel_grund"), self.ingame.get(f.key, ("", ""))))
+                           | {"spielstand": self.ingame_save.get(f.key, "")})
         self.var_info.set(f"{len(self.visible)} Zeilen exportiert: {p}")
 
     def loc_to_report(self):

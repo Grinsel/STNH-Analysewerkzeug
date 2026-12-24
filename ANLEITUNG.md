@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.37.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.38.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -246,6 +246,9 @@ die Zahl nicht.
 - **ja, im Spielstand gesehen**: Es steckt in einem deiner Spielstände. Rechts steht, in welchem. Der Text fehlt also wirklich im Spiel.
 - **vermutlich nicht**: Das Skript sperrt es für alle, oder die Technologie dafür fehlt oder ist gesperrt.
 - **unklar**: bisher nicht gesehen. Das beweist nichts, eine Partie enthält nur einen kleinen Teil aller Bauteile.
+
+Daneben steht der Spielstand, der es belegt. Über der Liste kannst du einen der letzten 10 gelesenen Spielstände auswählen, dann zählt nur dieser.
+Voreingestellt ist „Alle“.
 
 Ein Klick auf die Spalte sortiert. Je Scan liest das Werkzeug den neuesten Spielstand von bis zu 12 Partien und merkt sich alles Gesehene. Der erste
 Scan dauert dadurch ein paar Sekunden länger, jeder weitere liest die nächsten Partien.

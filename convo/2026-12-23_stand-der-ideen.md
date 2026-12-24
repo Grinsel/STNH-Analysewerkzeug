@@ -15,9 +15,8 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | G21 | „Im Spiel?“: zeigen und auswählen, aus welchem Spielstand der Beleg kommt | freigegeben, siehe unten |
-| 2 | G19 | Debug-Ordner im Werkzeug aufräumen | freigegeben, siehe unten |
-| 3 | G26 | Lokale KI darf selbst in kleinen Schritten suchen und lesen, auch mit denkenden Modellen | freigegeben, größter Punkt, siehe unten |
+| 1 | G19 | Debug-Ordner im Werkzeug aufräumen | freigegeben, siehe unten |
+| 2 | G26 | Lokale KI darf selbst in kleinen Schritten suchen und lesen, auch mit denkenden Modellen | freigegeben, größter Punkt, siehe unten |
 
 ### Später
 
@@ -100,6 +99,7 @@ Verworfenem immer mit Grund.
 | G25 | Lokale KI sagt „Belege fehlen“, statt ohne Beleg zu raten | 1.35.0 |
 | G20 | Bugreport: Einzelspieler oder Mehrspieler auswählen | 1.36.0 |
 | G22 + G23 | Vorschläge leichter finden, Thread, mehrere Einnahmen; Tags im öffentlichen Forum | 1.37.0 |
+| G21 | „Im Spiel?“: zeigen und auswählen, aus welchem Spielstand der Beleg kommt | 1.38.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

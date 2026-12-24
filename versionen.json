@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.38.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Lokalisierung: Neben „Im Spiel?“ steht jetzt der Spielstand, der ein Bauteil belegt, mit Reich und Spieljahr.",
+   "Über der Liste lässt sich einer der letzten 10 gelesenen Spielstände auswählen. Dann zählt nur dieser. Voreingestellt bleibt „Alle“."
+  ],
+  "en": [
+   "Localisation: Next to ‘In game?’ you now see the save that confirms a part, with empire and year.",
+   "Above the list you can choose one of the last 10 saves that were read. Then only this one counts. ‘All’ stays the default."
+  ],
+  "fi": [
+   "Lokalisointi: Sarakkeen ”Pelissä?” vieressä näkyy nyt tallennus, joka vahvistaa osan, sekä valtakunta ja vuosi.",
+   "Luettelon yläpuolelta voi valita yhden kymmenestä viimeksi luetusta tallennuksesta. Silloin vain se lasketaan. Oletuksena on yhä ”Kaikki”."
+  ]
+ },
+ {
   "version": "1.37.0",
   "datum": "24.12.2026",
   "de": [

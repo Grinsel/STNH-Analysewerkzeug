@@ -4038,5 +4038,21 @@
  "Vorschlag gespeichert. Du findest ihn unter „Mehr Funktionen …“ im Reiter „Meldungen“.": {
   "en": "Suggestion saved. You find it under ‘More features …’ in the tab ‘Reports’.",
   "fi": "Ehdotus tallennettu. Löydät sen kohdasta ”Lisää toimintoja …” välilehdeltä ”Ilmoitukset”."
+ },
+ "„Im Spiel?“ laut Spielstand:": {
+  "en": "‘In game?’ according to save:",
+  "fi": "”Pelissä?” tallennuksen mukaan:"
+ },
+ "in diesem Spielstand nicht gesehen, das beweist nichts": {
+  "en": "not seen in this save, that proves nothing",
+  "fi": "ei nähty tässä tallennuksessa, se ei todista mitään"
+ },
+ "{} von {} Bauteilen ohne Text sind in dieser Auswahl belegt.": {
+  "en": "{} of {} parts without text are confirmed in this selection.",
+  "fi": "{} / {} tekstittömästä osasta on vahvistettu tässä valinnassa."
+ },
+ "Alle": {
+  "en": "All",
+  "fi": "Kaikki"
  }
 }

@@ -32,6 +32,7 @@ Die bessere Suche für die lokale KI (G24) ist 1.34.0.
 „Belege fehlen“ statt raten (G25) ist 1.35.0.
 Einzelspieler oder Mehrspieler (G20) ist 1.36.0.
 Vorschläge und Tags (G22 + G23) sind 1.37.0.
+„Im Spiel?“ mit Spielstand (G21) ist 1.38.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -797,3 +798,11 @@ Die acht Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
   „Bio-Forms“ und bei anderen „Trained Officers“. Die Schreibweise kommt aus der Mod. An einem Gorn-Spielstand geprüft, für die Undine nur mit
   nachgebauten Daten. **Bitte einmal mit einem Undine-Spielstand ansehen.**
 - **Tags:** Bei der öffentlichen Fassung steht jetzt auch „Open“ + Bereich.
+
+**6. G21 „Im Spiel?“: aus welchem Spielstand? (1.38.0), Zweig `welcher-spielstand`**
+
+- **Neue Spalte „Spielstand“** mit Reich und Spieljahr, sortierbar und im CSV-Export. Der genaue Dateiname steht weiter rechts bei der Fundstelle.
+- **Auswahl über der Liste:** „Alle“ und die letzten 10 gelesenen Spielstände der eingestellten Fassung. Mit einem einzelnen heißt „unklar“ nur: nicht in diesem.
+- Gelesen wird je Partie nur der neueste Spielstand, wie bisher. Zehn Spielstände sind also zehn Partien.
+- Der erste Scan danach liest bis zu 12 Partien noch einmal, weil bisher nicht gemerkt wurde, was in welchem steckt.
+- An Grinsels Spielständen: zusammen 73 von 330 Bauteilen belegt, in einem einzelnen zwischen 22 und 57.
