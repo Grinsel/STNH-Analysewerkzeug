@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G17 + E5, G15, G14, B5 der Reihe nach)
+Status: offen (wartet auf Grinsel: G15, G14, B5 der Reihe nach)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -23,6 +23,7 @@ Die Wahl zwischen Beta und öffentlicher Fassung (G13, Teil 1) ist 1.27.0.
 Bericht und Texte für die öffentliche Fassung (G13, Teil 2) sind 1.28.0.
 Fall verwerfen (G16) ist 1.28.1.
 Die Erklärungen beim Draufzeigen (G18) sind 1.29.0.
+Mehrere Bilder und die Zeile zur KI (G17 + E5) sind 1.30.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -603,3 +604,13 @@ Die Aufträge für die Nacht, je als eigener Pull Request, jeder baut auf dem da
 - Alle Knöpfe, die nur ein Symbol zeigen, erklären sich nach einer halben Sekunde: ↻, 📋, 🩺, 🗑, 🗄, ✕, ↗ und „…“.
 - In allen drei Sprachen und in den Farben des gewählten Designs. Beim Klicken oder Weggehen verschwindet die Erklärung.
 - Für neue Knöpfe: `tip(knopf, "Text")` aus `tips.py`.
+
+**3. G17 + E5 Bilder und was an die KI geht (1.30.0), Zweig `mehrere-bilder`**
+
+- **Mehrere Bilder:** Jedes neue kommt dazu, statt das alte zu ersetzen. ◀ ▶ blättert, ✕ nimmt das gezeigte heraus. Im Dateidialog lassen sich
+  mehrere auf einmal wählen. Im Anfänger-Modus steht die Anzahl da, ✕ entfernt das letzte.
+- **Claude** bekommt alle Bilder genannt, auch die nur im Bugreport, mit der Aufforderung, sie anzusehen: bei Analyse, Gegenprüfung und Rückfrage.
+- **Zeile über den Ergebnissen,** z. B. „An Claude gehen: Beschreibung, Fundstellen, 2 Bilder, 1 Spielstand.“ Darunter dasselbe für die lokale KI, mit dem
+  Hinweis, dass sie keine Bilder sieht. In der Lokalisierung steht eine feste Zeile.
+- **Nicht dabei:** eine solche Zeile beim Übersetzen des Berichts. Das macht nur die lokale KI auf deinem PC.
+- **Bitte testen:** eine Analyse mit zwei Bildern und echtem Claude. Ich habe den Ablauf mit einem nachgebauten Claude geprüft.

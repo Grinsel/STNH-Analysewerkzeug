@@ -16,6 +16,7 @@ from pathlib import Path
 
 UNPACKED = "_gamestate.txt"
 LIST = "inhalt.json"
+PICTURES = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif"}
 
 
 class CaseFiles:
@@ -110,6 +111,9 @@ class CaseFiles:
             return ""
         d = self.dir(case_id)
         text = f"\n\n## FALLORDNER\nDiesen Ordner darfst du zusätzlich lesen: {d}\nInhalt: " + ", ".join(files)
+        if pics := [n for n in files if Path(n).suffix.lower() in PICTURES]:
+            text += (f"\nBilder des Testers: {', '.join(pics)}. Sieh dir alle mit dem Read-Werkzeug an, die du noch nicht kennst, bevor du "
+                     "antwortest (Debug-Tooltips zeigen oft Event-ID und Scopes).")
         if states := sorted(p.name for p in d.glob("*" + UNPACKED)):
             text += (f"\nEntpackte Spielstände: {', '.join(states)}. Diese Dateien sind sehr groß (oft über 100 MB): mit Grep gezielt "
                      "suchen, mit Read nur Ausschnitte (offset und limit) lesen. Die .sav-Dateien selbst sind gepackt und nicht lesbar.")

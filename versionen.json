@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.30.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Ein Fall kann mehrere Bilder haben. ◀ und ▶ blättern, ✕ nimmt das gezeigte heraus. Claude sieht alle, auch die aus dem Bugreport, bei Analyse, Gegenprüfung und Rückfrage.",
+   "Neu: Über den Ergebnissen steht, was an Claude und was an die lokale KI geht. Die lokale KI sieht keine Bilder, nur den vorgelesenen Text."
+  ],
+  "en": [
+   "New: a case can have several images. ◀ and ▶ browse, ✕ removes the one shown. Claude sees all of them, including those in the bug report, for analysis, review and follow-up questions.",
+   "New: above the results you can see what goes to Claude and what to the local AI. The local AI does not see images, only the text read from them."
+  ],
+  "fi": [
+   "Uutta: tapauksessa voi olla useita kuvia. ◀ ja ▶ selaavat, ✕ poistaa näkyvän. Claude näkee ne kaikki, myös vikailmoituksen kuvat, analyysissä, tarkistuksessa ja jatkokysymyksissä.",
+   "Uutta: tulosten yläpuolella näkyy, mitä lähetetään Claudelle ja mitä paikalliselle tekoälylle. Paikallinen tekoäly ei näe kuvia, vain niistä luetun tekstin."
+  ]
+ },
+ {
   "version": "1.29.0",
   "datum": "24.12.2026",
   "de": [

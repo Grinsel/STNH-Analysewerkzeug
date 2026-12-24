@@ -799,7 +799,7 @@ und nenne die Schlüssel, nach denen als Nächstes gesucht werden soll. Rate nic
 """
 
 
-def build_bug_prompt(description: str, context: str, with_tools: bool, image: str = "", task: str = "",
+def build_bug_prompt(description: str, context: str, with_tools: bool, images: list[str] = (), task: str = "",
                      complex_topic: bool = False) -> str:
     text_issue = chain.is_text_issue(description, task, context)
     tools = ("\nDu darfst die Mod-Dateien im aktuellen Ordner und die Vanilla-Dateien mit Read/Grep/Glob "
@@ -807,9 +807,12 @@ def build_bug_prompt(description: str, context: str, with_tools: bool, image: st
              if with_tools else
              "\nDu hast nur die unten gezeigten Ausschnitte. Wenn sie nicht reichen, sage genau, "
              "welche Datei oder welcher Schlüssel als Nächstes geprüft werden sollte.\n")
-    if image:
-        tools += (f"\nDer Tester hat einen Screenshot des Fehlers beigefügt: {image}\n"
+    if len(images) == 1:
+        tools += (f"\nDer Tester hat einen Screenshot des Fehlers beigefügt: {images[0]}\n"
                   "Sieh ihn dir zuerst mit dem Read-Werkzeug an (Debug-Tooltips zeigen oft Event-ID und Scopes).\n")
+    elif images:
+        tools += (f"\nDer Tester hat {len(images)} Bilder zum Fehler beigefügt:\n" + "\n".join(f"- {i}" for i in images)
+                  + "\nSieh sie dir zuerst alle mit dem Read-Werkzeug an (Debug-Tooltips zeigen oft Event-ID und Scopes).\n")
     weak = "" if with_tools or text_issue or chain.has_script_evidence(context) else WEAK_EVIDENCE
     return f"""Du bist Experte für Stellaris-Modding (Paradox-Skript: modifiers, static_modifiers, scripted_effects,
 triggers, Lokalisierung) und analysierst einen Fehler in der Mod "Star Trek New Horizons" (STNH).

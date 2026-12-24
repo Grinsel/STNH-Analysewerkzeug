@@ -58,7 +58,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.29.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.30.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -449,6 +449,7 @@ class App(tk.Tk):
         self.after(100, self._poll)
         self.set_mode(self.mode)
         self.after(200, self._first_version)
+        self.after(300, self._show_ai_line)
         self.after(1200, self.check_mod_version)
         self.protocol("WM_DELETE_WINDOW", self._on_close)
 
@@ -907,7 +908,11 @@ class App(tk.Tk):
         self.btn_read_img = ttk.Button(img_row, text="👁 Bild lesen", command=self.read_image)
         self.btn_read_img.pack(side="left")
         tip(ttk.Button(img_row, text="✕", width=3, command=self.clear_image), "Bild entfernen").pack(side="left", padx=6)
-        self.var_image = tk.StringVar(value="")
+        self.images: list[Path] = []                         # alle Bilder des Falls, var_image ist das gezeigte
+        self.var_image, self.var_image_no = tk.StringVar(value=""), tk.StringVar(value="")
+        self.btns_image = [tip(ttk.Button(img_row, text="◀", width=3, command=lambda: self.next_image(-1)), "Bild davor"),
+                           tip(ttk.Button(img_row, text="▶", width=3, command=lambda: self.next_image(1)), "Nächstes Bild")]
+        ttk.Label(img_row, textvariable=self.var_image_no, style="Muted.TLabel").pack(side="right")
         self.lbl_thumb = ttk.Label(left)
         self.lbl_thumb.pack(anchor="w", pady=(4, 0))
         ttk.Label(left, textvariable=self.var_image, style="Muted.TLabel").pack(anchor="w")
@@ -969,6 +974,9 @@ class App(tk.Tk):
         self.cmb_reviewer.pack(side="left", padx=4)
         ttk.Label(rev, text="  automatisch = lokal prüfen, Claude nur wenn uneindeutig",
                   style="Muted.TLabel").pack(side="left")
+        self.var_ai = tk.StringVar()                         # was beim nächsten Klick an die KI geht
+        ttk.Label(right, textvariable=self.var_ai, style="Muted.TLabel", wraplength=int(640 * self.scale), justify="left").pack(
+            anchor="w", pady=(0, 6))
         # Rückfrage an Claude (unter den Ergebnissen)
         ask = ttk.Frame(right)
         ask.pack(side="bottom", fill="x", pady=(6, 0))
@@ -1051,6 +1059,9 @@ class App(tk.Tk):
         self.btn_local, self.btn_claude, self.badge_loc = self._ai_buttons(
             right, lambda: self.analyse_loc("ollama"), lambda: self.analyse_loc("claude"),
             lambda: self.analyse_loc("copy"))
+        ttk.Label(right, style="Muted.TLabel", wraplength=int(560 * self.scale), justify="left",
+                  text="An die KI geht der markierte Befund mit seinen Texten und der Codestelle. Claude darf außerdem Mod und Stellaris "
+                       "lesen.").pack(anchor="w", pady=(0, 6))
         self.nb = ttk.Notebook(right)
         self.nb.pack(fill="both", expand=True)
         self.txt_detail = self._textbox(self.nb)
@@ -1545,16 +1556,30 @@ class App(tk.Tk):
     # ======================================================================
     # ---------- Screenshots ----------
     def pick_image(self):
-        p = filedialog.askopenfilename(title="Screenshot wählen",
-                                       filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp *.bmp"), ("Alle", "*.*")])
-        if p:
-            self.set_image(Path(p))
+        files = [Path(p) for p in filedialog.askopenfilenames(
+            title="Screenshots wählen", filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp *.bmp"), ("Alle", "*.*")])]
+        for p in files:
+            self.set_image(p, auto_read=False)
+        if files:
+            self._auto_read(files)
 
     def clear_image(self):
-        self.var_image.set("")
-        self.lbl_thumb.configure(image="")
-        self._thumb = None
+        """Gezeigtes Bild herausnehmen, danach steht das davor da."""
+        cur = Path(self.var_image.get().strip() or "?")
+        i = self.images.index(cur) if cur in self.images else -1
+        if i >= 0:
+            self.images.pop(i)
+        self.show_image(self.images[max(i - 1, 0)] if self.images else None)
         self.sync_files()
+
+    def clear_images(self):
+        self.images.clear()
+        self.show_image(None)
+
+    def next_image(self, step: int):
+        cur = Path(self.var_image.get().strip() or "?")
+        if cur in self.images:
+            self.show_image(self.images[(self.images.index(cur) + step) % len(self.images)])
 
     def kept(self, path: str) -> Path:
         """Anhang eines gespeicherten Falls: die Vorlage, oder ihre Kopie im Fallordner, wenn es die Vorlage nicht mehr gibt."""
@@ -1565,8 +1590,8 @@ class App(tk.Tk):
         """Fallordner nachführen, wenn ein Bild oder Spielstand dazukommt oder entfernt wird."""
         if self._loading or not hasattr(self, "report_page"):
             return
-        r, image = self.report_page, self.var_image.get().strip()
-        wanted = list(dict.fromkeys(([Path(image)] if image else []) + r.shots + r.saves))
+        r = self.report_page
+        wanted = list(dict.fromkeys(self.images + r.shots + r.saves))
         if not wanted and not self.case_id(create=False):
             return
         try:
@@ -1577,7 +1602,24 @@ class App(tk.Tk):
             self.var_info.set(f"Nicht in den Fallordner kopiert: {', '.join(failed)}")
 
     def set_image(self, path: Path, auto_read: bool = True):
-        self.var_image.set(str(path))
+        """Bild an den Fall hängen. Es kommt zu den vorhandenen dazu und wird angezeigt."""
+        if path not in self.images:
+            self.images.append(path)
+        self.show_image(path)
+        self.sync_files()
+        if auto_read:
+            self._auto_read([path])
+
+    def show_image(self, path: Path | None):
+        self.var_image.set(str(path or ""))
+        n = len(self.images)
+        self.var_image_no.set(f"Bild {self.images.index(path) + 1} von {n}" if path in self.images and n > 1 else "")
+        for b in self.btns_image:
+            b.pack(side="left") if n > 1 else b.pack_forget()
+        if path is None:
+            self.lbl_thumb.configure(image="")
+            self._thumb = None
+            return
         try:  # Vorschaubild (Tk liest PNG/GIF selbst)
             img = tk.PhotoImage(file=str(path))
             factor = max(1, int(max(img.width() / (420 * self.scale), img.height() / (180 * self.scale))) + 1)
@@ -1585,13 +1627,14 @@ class App(tk.Tk):
             self.lbl_thumb.configure(image=self._thumb)
         except tk.TclError:
             self.lbl_thumb.configure(image="")
-        self.sync_files()
-        if not auto_read or self.mode == "anfaenger":
+
+    def _auto_read(self, paths: list[Path]):
+        if self.mode == "anfaenger":
             return
         vision = self.cfg.get("vision_model", "")
         models = getattr(self, "_engines", ([], False))[0]
         if vision in models or self._vision_url() != self.cfg["ollama_url"].rstrip("/"):
-            self.read_image()
+            self.read_image(paths)
         else:
             self.var_info.set(f"Bildmodell fehlt – PowerShell: ollama pull {vision}  (danach ↻ klicken)")
 
@@ -1618,25 +1661,27 @@ class App(tk.Tk):
             return
         self.set_image(target)
 
-    def read_image(self):
-        image = self.var_image.get().strip()
-        if not image or not Path(image).is_file():
+    def read_image(self, paths: list[Path] | None = None):
+        """Bilder vom lokalen Bildmodell vorlesen lassen, ohne Angabe das gezeigte."""
+        paths = [p for p in paths or [Path(self.var_image.get().strip() or "?")] if p.is_file()]
+        if not paths:
             messagebox.showinfo("Bild lesen", "Bitte zuerst ein Bild anhängen.")
             return
         model = self.cfg.get("vision_model", "qwen3-vl:8b-instruct")
-        send = self._shrink_image(Path(image))
+        send = [(p, self._shrink_image(p)) for p in paths]
         coder = self.cmb_model.get().strip()
         same_server = self._vision_url() == self.cfg["ollama_url"].rstrip("/")
         self._set_busy(True, f"Lese Screenshot mit {model} …")
 
         def work():
             try:
-                t0 = time.time()
                 # Großes Textmodell aus dem Grafikspeicher nehmen, damit das Bildmodell ganz auf die GPU passt
                 if same_server and coder and coder != model:
                     self._ollama_unload(coder)
-                text, tok = self._run_ollama_vision(send, model)
-                self.q.put(("image_read", (text, time.time() - t0, tok)))
+                for path, small in send:
+                    t0 = time.time()
+                    text, tok = self._run_ollama_vision(small, model)
+                    self.q.put(("image_read", (path, text, time.time() - t0, tok, path == send[-1][0])))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Bild lesen fehlgeschlagen: {exc}\n\nIst das Bildmodell installiert? "
                                      f"PowerShell: ollama pull {model}"))
@@ -1720,15 +1765,15 @@ class App(tk.Tk):
         return bugsearch.clean_reading(text, data.get("done_reason") == "length"), tok
 
     def _on_image_read(self, payload):
-        text, secs, tok = payload
-        self._set_busy(False, f"Screenshot gelesen in {secs:.0f} s · {fmt_tokens(*tok)} – "
-                              "Ergebnis steht in der Beschreibung.")
+        path, text, secs, tok, last = payload
+        msg = f"Screenshot gelesen in {secs:.0f} s · {fmt_tokens(*tok)} – Ergebnis steht in der Beschreibung."
+        if last:
+            self._set_busy(False, msg)
+        else:
+            self.var_info.set(msg)
         cur = self.txt_desc.get("1.0", "end").strip()
         block = "— Aus Screenshot gelesen —\n" + text
-        img = self.var_image.get().strip()
-        self.jlog("Screenshot gelesen", text, meta={"Dauer": f"{secs:.0f} s", "Token": fmt_tokens(*tok),
-                                                     "Bild": img},
-                  copy=Path(img) if img else None)
+        self.jlog("Screenshot gelesen", text, meta={"Dauer": f"{secs:.0f} s", "Token": fmt_tokens(*tok), "Bild": str(path)}, copy=path)
         self._set_text(self.txt_desc, (cur + "\n\n" + block) if cur else block)
         self.var_terms.set("")   # Suchbegriffe neu aus der Beschreibung ziehen
 
@@ -1935,25 +1980,23 @@ class App(tk.Tk):
         if engine in ("claude", "copy") and len(ctx) > 15000:
             ctx = ctx[:15000] + "\n… (gekürzt – bitte bei Bedarf selbst in den Dateien nachsehen)"
         ctx = saves + ctx
-        image = self.var_image.get().strip()
-        if image and not Path(image).is_file():
-            image = ""
         self.sync_files()
         self._ai_case = self.case_id()
-        copies = {str(c) for c in self.files.copies(self._ai_case).values()}
-        image = str(self.files.copies(self._ai_case).get(image, image)) if engine == "claude" else image
+        copies = self.files.copies(self._ai_case)
+        images = [copies.get(str(p), p) for p in self.case_images()]
         desc, task_lines = bugsearch.split_task(desc)
         task = "\n".join([self.var_task.get().strip()] + task_lines).strip()
         prompt = bugsearch.build_bug_prompt(desc, ctx, with_tools=(engine != "ollama"),
-                                            image=image if engine == "claude" else "", task=task, complex_topic=hard)
-        self._extra_dirs = [str(Path(image).parent)] if (image and engine == "claude" and image not in copies) else []
+                                            images=[str(p) for p in images] if engine == "claude" else [], task=task, complex_topic=hard)
+        lost = {str(p.parent) for p in images if p not in copies.values()}        # ließ sich nicht in den Fallordner kopieren
+        self._extra_dirs = sorted(lost) if engine == "claude" else []
         if engine == "claude" and getattr(self, "_last_bug_analysis", ""):     # zweite Analyse: Teststand mitgeben
             prompt += self._case_state()
             self._extra_dirs += self._state_dirs()
         if engine == "copy":
-            self.copy_prompt(prompt + ("\n(Screenshot bitte zusätzlich in das Eingabefeld ziehen.)" if image else ""))
+            self.copy_prompt(prompt + ("\n(Bilder bitte zusätzlich in das Eingabefeld ziehen.)" if images else ""))
             return
-        if engine == "ollama" and image:
+        if engine == "ollama" and images:
             self.var_info.set("Hinweis: Das lokale Modell sieht den Screenshot nicht – nur die Beschreibung.")
         self.bug_nb.select(1)
         self.journal.title = self._case_title()
@@ -2204,6 +2247,37 @@ class App(tk.Tk):
                 + (f" und Testmod ({t.root})" if t.exists else "")
                 + f". Die Dateien der {name} im aktuellen Ordner enthalten die Änderungen der Testmod NICHT.")
 
+    # ---------- Was geht an die KI? ----------
+    def case_images(self) -> list[Path]:
+        """Bilder aus Fehlersuche und Bugreport."""
+        return [p for p in dict.fromkeys(self.images + self.report_page.shots) if p.is_file()]
+
+    def ai_line(self) -> str:
+        """Kurze Aufzählung für die Zeile über den Ergebnissen, schon in der Anzeigesprache."""
+        desc, own = bugsearch.split_task(self.txt_desc.get("1.0", "end").strip())
+        if not desc:
+            return ""
+        count = lambda n, one, many: [tr(one if n == 1 else f"{n} {many}")] if n else []
+        text = [tr("Beschreibung")] + [tr(x) for x, yes in (("Auftrag", own or self.var_task.get().strip()), ("Fundstellen", self._bug_ctx_text),
+                                                            ("Auswertung der Spielstände", self._save_text)) if yes]
+        pics = self.case_images()
+        files = count(len(pics), "1 Bild", "Bilder") + count(sum(p.is_file() for p in self.report_page.saves), "1 Spielstand", "Spielstände")
+        more = [tr("bisherige Analyse"), tr("Stand der Testmod"), tr("Log-Zeilen")] if getattr(self, "_last_bug_analysis", "") else []
+        out = [tr("An Claude gehen: ") + ", ".join(text + files + more) + ". "
+               + tr("Lesen darf Claude auch Mod, Stellaris, Testmod und das Debug-Protokoll des Falls." if more else
+                    "Lesen darf Claude auch Mod und Stellaris.")]
+        if not self.var_complex.get():
+            out.append(tr("An die lokale KI gehen: ") + ", ".join(text) + "."
+                       + (" " + tr("Bilder sieht sie nicht, nur den vorgelesenen Text in der Beschreibung.") if pics else ""))
+        return "\n".join(out)
+
+    def _show_ai_line(self):
+        if self.mode != "anfaenger":
+            line = self.ai_line()
+            if line != self.var_ai.get():
+                self.var_ai.set(line)
+        self.after(700, self._show_ai_line)
+
     # ---------- Rückfrage an Claude ----------
     def _ask_key(self):
         if not self._busy:
@@ -2431,7 +2505,7 @@ class App(tk.Tk):
         d = {"when": time.strftime("%Y-%m-%d %H:%M"), "title": self._case_title(),
              "desc": self.txt_desc.get("1.0", "end").strip(), "terms": self.var_terms.get(),
              "task": self.var_task.get(), "complex": self.var_complex.get(),
-             "image": self.var_image.get(), "ctx": self._bug_ctx_text,
+             "image": self.var_image.get(), "images": [str(p) for p in self.images], "ctx": self._bug_ctx_text,
              "hits": [vars(h) for h in self.bug_hits],
              "ai": self.txt_bug_ai.get("1.0", "end").strip(),
              "save_text": self._save_text, "save_facts": self._save_facts, "facts": self._bug_facts,
@@ -2484,11 +2558,11 @@ class App(tk.Tk):
         self.var_task.set(d.get("task", ""))
         self.var_complex.set(bool(d.get("complex")))
         self._complex_changed()
-        img = self.kept(d.get("image", ""))
-        if img.is_file():
-            self.set_image(img, auto_read=False)
-        else:
-            self.clear_image()
+        self.clear_images()
+        shown = self.kept(d.get("image", ""))
+        for img in [self.kept(p) for p in d.get("images", [])] + [shown]:       # das zuletzt gezeigte kommt wieder nach vorn
+            if img.is_file():
+                self.set_image(img, auto_read=False)
         self._bug_ctx_text = d.get("ctx", "")
         self._log_ids, self._retested = d.get("log_ids", {}), d.get("retested", "")
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
@@ -2618,7 +2692,7 @@ class App(tk.Tk):
         self.var_task.set("")
         self.var_complex.set(False)
         self._complex_changed()
-        self.clear_image()
+        self.clear_images()
         self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict = [], "", "", ""
         self._save_text, self._save_facts, self._save_states = "", [], None
         self._bug_facts, self._claude_session, self._log_ids, self._retested = [], "", {}, ""

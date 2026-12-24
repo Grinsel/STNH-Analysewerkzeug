@@ -17,6 +17,7 @@ import locate
 import report as rp
 import settings
 from lang import tr
+from tips import tip
 
 STEPS = ("Was ist passiert?", "Das wurde gefunden", "Bericht prüfen", "Nach Discord")
 
@@ -86,6 +87,7 @@ class BeginnerPage(ttk.Frame):
         ttk.Button(row, text="🖼 Datei …", command=self._pick_image).pack(side="left", padx=6)
         self.var_shot = tk.StringVar()
         ttk.Label(row, textvariable=self.var_shot, style="Muted.TLabel").pack(side="left", padx=6)
+        self.btn_drop = tip(ttk.Button(row, text="✕", width=3, command=self._drop_image), "Letztes Bild entfernen")
         ttk.Label(p, style="Muted.TLabel", text="Screenshot: im Spiel Win + Shift + S, Bereich wählen, dann hier den linken Knopf.").pack(
             anchor="w", pady=(2, 0))
 
@@ -163,13 +165,28 @@ class BeginnerPage(ttk.Frame):
             self.go(0)
 
     def _pick_image(self):
-        f = filedialog.askopenfilename(filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp")])
-        if f:
+        for f in filedialog.askopenfilenames(filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp")]):
             self.app.set_image(Path(f), auto_read=False)
 
+    def _drop_image(self):
+        """Zuletzt angehängtes Bild wieder herausnehmen, auch aus dem Bericht."""
+        app, r = self.app, self.app.report_page
+        if app.images:
+            img = app.images[-1]
+            app.show_image(img)
+            if img in r.shots:
+                i = r.shots.index(img)
+                r.shots.pop(i)
+                r.lst_shots.delete(i)
+            app.clear_image()
+
     def _show_shot(self):
-        img = self.app.var_image.get().strip()
-        self.var_shot.set(f"✓ {Path(img).name}" if img else "")
+        imgs = self.app.images
+        self.var_shot.set(f"✓ {imgs[0].name}" if len(imgs) == 1 else f"✓ {len(imgs)} Bilder" if imgs else "")
+        if imgs:
+            self.btn_drop.pack(side="left")
+        else:
+            self.btn_drop.pack_forget()
 
     # ---------- Ablauf ----------
     def missing(self) -> list:
@@ -298,9 +315,8 @@ class BeginnerPage(ttk.Frame):
                 app._set_text(field, (now + self._quote(now, game)[n]).strip())
         if game != old_game or not leaving:
             r.vars["recent_event"].set(next(iter(bugsearch.find_event_ids(game)), ""))
-        img = app.var_image.get().strip()
-        if img:
-            r.add_shot(Path(img))
+        for img in app.images:
+            r.add_shot(img)
         r.preview()
 
     def _search(self):

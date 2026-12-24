@@ -375,10 +375,9 @@ class ReportPage:
             self.add_shot(Path(p))
 
     def shot_from_bug(self):
-        img = self.app.var_image.get().strip()
-        if img:
-            self.add_shot(Path(img))
-        else:
+        for img in self.app.images:
+            self.add_shot(img)
+        if not self.app.images:
             messagebox.showinfo("Screenshot", "In der Fehlersuche ist kein Bild angehängt.")
 
     def clear(self):
@@ -488,9 +487,8 @@ class ReportPage:
             if idea and getattr(app, "_verdict", "") != "WIDERLEGT" and self.txt["summary"].get("1.0", "end").strip() in ("", self._idea):
                 self._idea = idea
                 self._set(self.txt["summary"], idea)
-        img = app.var_image.get().strip()
-        if img:
-            self.add_shot(Path(img))
+        for img in app.images:
+            self.add_shot(img)
         if not self.saves:
             self.add_newest_save()
         if not self.vars["area"].get():

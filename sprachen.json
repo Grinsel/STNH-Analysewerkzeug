@@ -3678,5 +3678,89 @@
  "Ordner wählen": {
   "en": "Choose folder",
   "fi": "Valitse kansio"
+ },
+ "Screenshots wählen": {
+  "en": "Choose screenshots",
+  "fi": "Valitse kuvakaappaukset"
+ },
+ "Bild {} von {}": {
+  "en": "Image {} of {}",
+  "fi": "Kuva {}/{}"
+ },
+ "✓ {} Bilder": {
+  "en": "✓ {} images",
+  "fi": "✓ {} kuvaa"
+ },
+ "Letztes Bild entfernen": {
+  "en": "Remove last image",
+  "fi": "Poista viimeisin kuva"
+ },
+ "Bild davor": {
+  "en": "Previous image",
+  "fi": "Edellinen kuva"
+ },
+ "Nächstes Bild": {
+  "en": "Next image",
+  "fi": "Seuraava kuva"
+ },
+ "Auftrag": {
+  "en": "task",
+  "fi": "tehtävä"
+ },
+ "Auswertung der Spielstände": {
+  "en": "evaluation of the save games",
+  "fi": "tallennusten analyysi"
+ },
+ "1 Bild": {
+  "en": "1 image",
+  "fi": "1 kuva"
+ },
+ "{} Bilder": {
+  "en": "{} images",
+  "fi": "{} kuvaa"
+ },
+ "1 Spielstand": {
+  "en": "1 save game",
+  "fi": "1 tallennus"
+ },
+ "{} Spielstände": {
+  "en": "{} save games",
+  "fi": "{} tallennusta"
+ },
+ "bisherige Analyse": {
+  "en": "previous analysis",
+  "fi": "aiempi analyysi"
+ },
+ "Stand der Testmod": {
+  "en": "state of the test mod",
+  "fi": "testimodin tila"
+ },
+ "Log-Zeilen": {
+  "en": "log lines",
+  "fi": "lokirivit"
+ },
+ "An Claude gehen:": {
+  "en": "Sent to Claude:",
+  "fi": "Claudelle lähetetään:"
+ },
+ "Lesen darf Claude auch Mod und Stellaris.": {
+  "en": "Claude may also read the mod and Stellaris.",
+  "fi": "Claude saa lukea myös modia ja Stellarista."
+ },
+ "An die lokale KI gehen:": {
+  "en": "Sent to the local AI:",
+  "fi": "Paikalliselle tekoälylle lähetetään:"
+ },
+ "Bilder sieht sie nicht, nur den vorgelesenen Text in der Beschreibung.": {
+  "en": "It does not see images, only the text read from them in the description.",
+  "fi": "Se ei näe kuvia, vain niistä luetun tekstin kuvauksessa."
+ },
+ "An die KI geht der markierte Befund mit seinen Texten und der Codestelle. Claude darf außerdem Mod und Stellaris lesen.": {
+  "en": "The selected finding with its texts and code goes to the AI. Claude may also read the mod and Stellaris.",
+  "fi": "Tekoälylle lähetetään valittu löydös teksteineen ja koodikohtineen. Claude saa lukea myös modia ja Stellarista."
+ },
+ "Lesen darf Claude auch Mod, Stellaris, Testmod und das Debug-Protokoll des Falls.": {
+  "en": "Claude may also read the mod, Stellaris, the test mod and the debug log of the case.",
+  "fi": "Claude saa lukea myös modia, Stellarista, testimodia ja tapauksen virheenkorjauslokia."
  }
 }
