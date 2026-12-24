@@ -58,6 +58,7 @@ Aus einem Fall wird mit 1.55.0 ein Vorschlag (G43).
 Kasten und F8 bei Vorschlägen (G42) sind 1.56.0.
 Lokale KI und Claude ganz freiwillig (G46) sind 1.57.0.
 Vorlagen je Fehlerart (C2) sind 1.58.0.
+Die Übersicht nach dem Spielen (D3) ist 1.59.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1289,3 +1290,12 @@ Die Aufträge der neunten Runde, je als eigener Pull Request, jeder baut auf dem
 - Zusammen mit Punkt 3: Bei „Absturz“ und „Grafik“ kommt die Grafikkarte in den Bericht, bei den anderen Arten nicht. Dein eigener Haken gilt weiter vor allem.
 - Im Anfänger-Modus klappt nichts zu, dort sind es ohnehin wenige Felder. Die Wahl steuert dort nur die Hinweise und die Grafikkarte.
 - Damit der Platz reicht, sind Textfelder und Listen links in kleinen Fenstern etwas niedriger. Bei mehr Platz wachsen die Textfelder wie bisher.
+
+**9. D3 Nach dem Spielen, Version 1.59.0:**
+
+- Alle 15 Sekunden sieht das Werkzeug in der Programmliste von Windows nach, ob Stellaris läuft (dauert etwa 20 Millisekunden). Fenster und Dateien des Spiels fasst es nicht an.
+- Nach dem Beenden erscheint die Übersicht: gespielte Zeit, neue Meldungen im error.log, letzter Spielstand, neue Screenshots. Alles lässt sich abwählen. Ist nichts neu, kommt nur eine Zeile unten im Werkzeug.
+- „Neu“ heißt: stand in keinem früheren Log, auch nicht in den Sicherungen. Beim ersten Mal fehlt der Vergleich, dann steht das da.
+- Lief das Spiel schon vor dem Werkzeug, nimmt es den Beginn aus `system.log`.
+- Im Anfänger-Modus erscheint sie nicht, weil es dort keine Liste der Entwürfe gibt.
+- Unter „Screenshots“ von Windows können auch private Bilder liegen. Sie stehen mit Namen da, versendet wird nichts. Bitte vor dem Anlegen kurz hinsehen.

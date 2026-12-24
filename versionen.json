@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.59.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Nach dem Beenden von Stellaris zeigt eine kurze Übersicht neue Meldungen im error.log, den letzten Spielstand und neue Screenshots. „→ Entwurf anlegen“ macht daraus einen Fall, der offene bleibt, wie er ist",
+   "Abschaltbar im Fenster selbst und unter ⚙ Einstellungen. Das Werkzeug sieht nur nach, ob das Spiel läuft"
+  ],
+  "en": [
+   "After closing Stellaris, a short overview shows new messages in error.log, the last savegame and new screenshots. “→ Create draft” turns them into a case; the open case stays as it is",
+   "Can be switched off in the window itself and under ⚙ Settings. The tool only checks whether the game is running"
+  ],
+  "fi": [
+   "Stellariksen sulkemisen jälkeen lyhyt yhteenveto näyttää uudet viestit tiedostossa error.log, viimeisimmän tallennuksen ja uudet kuvakaappaukset. ”→ Luo luonnos” tekee niistä tapauksen, avoin tapaus pysyy ennallaan",
+   "Poistettavissa käytöstä ikkunassa itsessään ja kohdassa ⚙ Asetukset. Työkalu vain katsoo, onko peli käynnissä"
+  ]
+ },
+ {
   "version": "1.58.0",
   "datum": "25.12.2026",
   "de": [

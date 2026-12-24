@@ -34,6 +34,7 @@ from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
 
 import activity
+import aftergame
 import auditpage
 import beginner
 import bugsearch
@@ -74,7 +75,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.58.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.59.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -522,6 +523,7 @@ class App(tk.Tk):
         self.after(150, self._note_start)
         self.after(200, self._first_version)
         self.after(300, self._show_ai_line)
+        self.after(2000, aftergame.Watch(self).run)
         self.after(1200, self.check_mod_version)
         self.protocol("WM_DELETE_WINDOW", self._on_close)
 

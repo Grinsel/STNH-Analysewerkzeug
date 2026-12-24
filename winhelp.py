@@ -6,6 +6,7 @@ Kleine Windows-Helfer für den Weg nach Discord (nur Standardbibliothek):
   open_in_discord   Beitrag in der Discord-App zeigen
   recycle      Dateien und Ordner in den Papierkorb legen
   monitors     Bildschirme mit Lage und Größe
+  running      Läuft ein Programm? Nur aus der Liste von Windows, das Programm selbst wird nicht angefasst
   clipboard_image   Bild aus der Zwischenablage als PNG speichern
 
 Es wird nichts an Discord geschickt und keine Taste gedrückt. Einfügen und Absenden macht immer der Mensch.
@@ -117,6 +118,35 @@ def clipboard_image(target: Path) -> bool:
     out = subprocess.run(["powershell", "-NoProfile", "-STA", "-Command", ps], capture_output=True, text=True, timeout=20,
                          creationflags=subprocess.CREATE_NO_WINDOW).stdout
     return "OK" in out and target.is_file()
+
+
+def running(name: str) -> bool:
+    if sys.platform != "win32":
+        return False
+    import ctypes
+    from ctypes import wintypes as w
+
+    class Entry(ctypes.Structure):
+        _fields_ = [("size", w.DWORD), ("usage", w.DWORD), ("pid", w.DWORD), ("heap", ctypes.c_size_t), ("module", w.DWORD), ("threads", w.DWORD),
+                    ("parent", w.DWORD), ("priority", w.LONG), ("flags", w.DWORD), ("exe", w.WCHAR * 260)]
+    k = ctypes.WinDLL("kernel32")
+    k.CreateToolhelp32Snapshot.restype = w.HANDLE
+    k.CreateToolhelp32Snapshot.argtypes = [w.DWORD, w.DWORD]
+    k.Process32FirstW.argtypes = k.Process32NextW.argtypes = [w.HANDLE, ctypes.POINTER(Entry)]
+    k.CloseHandle.argtypes = [w.HANDLE]
+    snap = k.CreateToolhelp32Snapshot(2, 0)
+    if snap in (None, w.HANDLE(-1).value):
+        return False
+    try:
+        e = Entry(size=ctypes.sizeof(Entry))
+        more = k.Process32FirstW(snap, ctypes.byref(e))
+        while more:
+            if e.exe.lower() == name.lower():
+                return True
+            more = k.Process32NextW(snap, ctypes.byref(e))
+        return False
+    finally:
+        k.CloseHandle(snap)
 
 
 def monitors() -> list[tuple[int, int, int, int, bool]]:

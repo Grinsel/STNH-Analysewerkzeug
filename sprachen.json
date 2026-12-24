@@ -5142,5 +5142,81 @@
  "error.log fehlt": {
   "en": "error.log missing",
   "fi": "error.log puuttuu"
+ },
+ "Nach dem Spielen": {
+  "en": "After playing",
+  "fi": "Pelaamisen jälkeen"
+ },
+ "Stellaris ist beendet. Gespielt: {} h {} min.": {
+  "en": "Stellaris has closed. Played: {} h {} min.",
+  "fi": "Stellaris on suljettu. Pelattu: {} h {} min."
+ },
+ "→ Entwurf anlegen": {
+  "en": "→ Create draft",
+  "fi": "→ Luo luonnos"
+ },
+ "Nach dem Spielen zeigen": {
+  "en": "Show after playing",
+  "fi": "Näytä pelaamisen jälkeen"
+ },
+ "Letzter Spielstand:": {
+  "en": "Last savegame:",
+  "fi": "Viimeisin tallennus:"
+ },
+ "Neue Screenshots:": {
+  "en": "New screenshots:",
+  "fi": "Uudet kuvakaappaukset:"
+ },
+ "… und {} ältere": {
+  "en": "… and {} older ones",
+  "fi": "… ja {} vanhempaa"
+ },
+ "error.log: erste Auswertung. Ab der nächsten Partie zeigt das Werkzeug, was neu ist.": {
+  "en": "error.log: first evaluation. From the next game on, the tool shows what is new.",
+  "fi": "error.log: ensimmäinen tarkistus. Seuraavasta pelistä alkaen työkalu näyttää, mikä on uutta."
+ },
+ "error.log: keine neuen Meldungen.": {
+  "en": "error.log: no new messages.",
+  "fi": "error.log: ei uusia viestejä."
+ },
+ "error.log: {} neue Meldungen. Markierte kommen in den Entwurf (Strg + Klick für mehrere).": {
+  "en": "error.log: {} new messages. Selected ones go into the draft (Ctrl + click for several).",
+  "fi": "error.log: {} uutta viestiä. Valitut tulevat luonnokseen (Ctrl + napsautus useille)."
+ },
+ "Es ist nichts ausgewählt.": {
+  "en": "Nothing is selected.",
+  "fi": "Mitään ei ole valittu."
+ },
+ "Entwurf angelegt. Er steht oben in „Meldungen“.": {
+  "en": "Draft created. It is at the top of “Reports”.",
+  "fi": "Luonnos luotu. Se on ylimpänä kohdassa ”Ilmoitukset”."
+ },
+ "Entwurf angelegt. Er steht oben in „Meldungen“. Nicht kopiert: {}": {
+  "en": "Draft created. It is at the top of “Reports”. Not copied: {}",
+  "fi": "Luonnos luotu. Se on ylimpänä kohdassa ”Ilmoitukset”. Ei kopioitu: {}"
+ },
+ "Nach dem Spielen: nichts Neues, kein Spielstand und keine Screenshots seit dem Start.": {
+  "en": "After playing: nothing new, no savegame and no screenshots since the start.",
+  "fi": "Pelaamisen jälkeen: ei uutta, ei tallennusta eikä kuvakaappauksia aloituksen jälkeen."
+ },
+ "Stellaris ist beendet.": {
+  "en": "Stellaris has closed.",
+  "fi": "Stellaris on suljettu."
+ },
+ "Übersicht nach dem Spielen nicht möglich: {}": {
+  "en": "Overview after playing not possible: {}",
+  "fi": "Yhteenveto pelaamisen jälkeen ei onnistu: {}"
+ },
+ "Nach dem Spielen am": {
+  "en": "After playing on",
+  "fi": "Pelaamisen jälkeen"
+ },
+ "Neu im error.log:": {
+  "en": "New in error.log:",
+  "fi": "Uutta tiedostossa error.log:"
+ },
+ "Nach dem Beenden von Stellaris eine Übersicht zeigen": {
+  "en": "Show an overview after closing Stellaris",
+  "fi": "Näytä yhteenveto Stellariksen sulkemisen jälkeen"
  }
 }

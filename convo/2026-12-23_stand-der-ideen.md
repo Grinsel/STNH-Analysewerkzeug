@@ -15,8 +15,7 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | D3 | Übersicht nach dem Spielen | freigegeben, siehe Auftrag |
-| 2 | G34 | Teile des Werkzeugs auf einen zweiten Monitor auslagern, Stufen 1 und 2 | freigegeben, siehe unten |
+| 1 | G34 | Teile des Werkzeugs auf einen zweiten Monitor auslagern, Stufen 1 und 2 | freigegeben, siehe unten |
 
 ### Später
 
@@ -126,6 +125,7 @@ Verworfenem immer mit Grund.
 | G42 | Vorschläge: Texte als Kasten, abschaltbar, Titel und Beitrag nacheinander mit F8 | 1.56.0 |
 | G46 | Lokale KI und Claude ganz freiwillig: keine verlorene Analyse ohne lokalen Prüfer, Bild an Claude, wenn ein Bildmodell fehlt | 1.57.0 |
 | C2 | Vorlagen je Fehlerart: nur die nötigen Felder, der Rest aufklappbar, passende Hinweise | 1.58.0 |
+| D3 | Übersicht nach dem Spielen: neue Log-Meldungen, letzter Spielstand, neue Screenshots, daraus ein Entwurf | 1.59.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

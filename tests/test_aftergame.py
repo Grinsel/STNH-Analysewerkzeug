@@ -1,0 +1,137 @@
+"""Übersicht nach dem Spielen (aftergame.py). Start: python -m unittest discover tests"""
+import json
+import os
+import sys
+import tempfile
+import time
+import unittest
+import zipfile
+from pathlib import Path
+from unittest import mock
+
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
+
+import aftergame as ag  # noqa: E402
+import errorlog as el  # noqa: E402
+from appcase import AppCase  # noqa: E402
+
+LOG = "[10:00:01][trigger.cpp:10]: Unknown trigger foo_bar in common/a.txt line: 3\n[10:00:02][trigger.cpp:10]: Unknown trigger foo_bar in common/a.txt line: 3\n"
+MORE = LOG + "[10:00:03][effect.cpp:9]: Broken effect new_thing in events/b.txt line: 7\n"
+
+
+def put(f: Path, text: str, at: float) -> Path:
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text, encoding="utf-8")
+    os.utime(f, (at, at))
+    return f
+
+
+class Collect(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base, self.now = Path(tmp.name), time.time()
+        self.start = self.now - 3600
+        self.log, self.saves = self.base / "logs", self.base / "saves"
+        self.saves.mkdir()
+        self.stands = el.Stands(self.base / "staende")
+
+    def collect(self):
+        return ag.collect(self.start, self.now + 5, self.log, self.saves, self.stands, el.LogVersions(self.base, "v2"), [self.base / "shots"])
+
+    def test_only_what_the_game_left_behind(self):
+        put(self.log / "backup" / "error_1.log", LOG, self.start - 999)
+        put(self.log / "error.log", MORE, self.now)
+        for name, at in (("alt.png", self.start - 5), ("neu.png", self.now - 5), ("text.txt", self.now)):
+            put(self.base / "shots" / name, "x", at)
+        left = self.collect()
+        self.assertEqual(([e.source for e in left.errors], left.first, [p.name for p in left.shots], left.save), (["effect.cpp:9"], False, ["neu.png"], None))
+        self.assertEqual(self.collect().errors, [])                             # beim nächsten Mal nicht mehr neu
+
+    def test_first_log_claims_nothing(self):
+        put(self.log / "error.log", LOG, self.now)
+        left = self.collect()
+        self.assertEqual((left.errors, left.first, left.empty), ([], True, True))
+
+    def test_old_log_and_save_do_not_count(self):
+        put(self.log / "error.log", LOG, self.start - 50)
+        put(self.saves / "a" / "x.sav", "x", self.start - 50)
+        left = self.collect()
+        self.assertEqual((left.log, left.save, left.empty), (None, None, True))
+        self.assertTrue(ag.collect(self.start, self.now, self.base / "fehlt", self.saves, self.stands, el.LogVersions(self.base, ""), []).empty)
+
+
+class InTheTool(AppCase):
+    def left(self):
+        now = time.time()
+        log = put(Path(self.app.cfg["log_dir"]) / "error.log", MORE, now)
+        save = self.app.save_root / "u" / "autosave.sav"
+        save.parent.mkdir(parents=True)
+        with zipfile.ZipFile(save, "w") as z:
+            z.writestr("meta", 'version="Test v4.0"\nname="Undine-Reich"\ndate="2250.03.01"\n')
+            z.writestr("gamestate", "x")
+        shot = put(self.app.CASES.parent / "bild.png", "x", now)
+        return ag.Left(now - 4000, now, [e for g in el.read(log) for e in g.entries], False, log, "aaaa1111", save, ag.rp.read_save(save), [shot])
+
+    def wait(self, done):
+        end = time.time() + 10
+
+        def poll():
+            self.app.quit() if done() or time.time() > end else self.app.after(20, poll)
+        self.app.after(20, poll)
+        self.app.mainloop()
+        self.assertTrue(done())
+
+    def test_one_click_makes_a_draft_and_leaves_the_open_case_alone(self):
+        app = self.app
+        app.txt_desc.insert("1.0", "offener Fall")
+        w = ag.Window(app, self.left())
+        self.assertIn("1 h 7 min", w.winfo_children()[0].winfo_children()[0].cget("text"))
+        w.btn.invoke()
+        self.wait(lambda: "Entwurf angelegt" in app.var_info.get())
+        f, = app.CASES.glob("*.json")
+        d = json.loads(f.read_text(encoding="utf-8"))
+        self.assertIn("Broken effect new_thing", d["desc"])
+        self.assertEqual((d["status"], len(d["log_ids"]), len(d["images"]), len(d["bugreport"]["saves"]), d["bugreport"]["vars"]["empire"]), ("Entwurf", 2, 1, 1, "Undine-Reich"))
+        self.assertEqual((app.txt_desc.get("1.0", "end").strip(), app.images, app.report_page.saves), ("offener Fall", [], []))
+
+    def test_what_is_unticked_stays_out(self):
+        w = ag.Window(self.app, self.left())
+        w.var_save.set(False)
+        w.var_shots[0][0].set(False)
+        w.tree.selection_set(())
+        w.btn.invoke()
+        self.assertEqual((list(self.app.CASES.glob("*.json")), w.winfo_exists()), ([], 1))
+        w.destroy()
+
+    def test_watch_sees_start_and_end_once(self):
+        on, got = [False], []
+        watch = ag.Watch(self.app, lambda: on[0])
+        with mock.patch.object(watch, "gather", lambda s, e: got.append((s, e))), mock.patch.object(self.app, "after", lambda ms, fn=None: fn()):
+            for state in (False, True, True, False, False):
+                on[0] = state
+                watch.look()
+        self.assertEqual(len(got), 1)
+        self.assertLess(got[0][0], got[0][1])
+
+    def test_switched_off(self):
+        self.app.cfg[ag.OPTION] = False
+        asked = []
+        ag.Watch(self.app, lambda: asked.append(1)).look()
+        self.assertEqual(asked, [])
+
+    def test_already_running_when_the_tool_starts(self):
+        now, watch = time.time(), ag.Watch(self.app, lambda: True)
+        put(Path(self.app.cfg["log_dir"]) / "system.log", "x", now - 5000)
+        self.assertAlmostEqual(watch.began(now), now - 5060, delta=2)
+        put(Path(self.app.cfg["log_dir"]) / "system.log", "x", now - 90000)     # von gestern
+        self.assertGreater(watch.began(now), now - 60)
+
+    def test_list_of_programs(self):
+        self.assertFalse(ag.winhelp.running("gibt_es_nicht.exe"))
+        if sys.platform == "win32":
+            self.assertTrue(ag.winhelp.running(Path(getattr(sys, "_base_executable", sys.executable)).name))
+
+
+if __name__ == "__main__":
+    unittest.main()
