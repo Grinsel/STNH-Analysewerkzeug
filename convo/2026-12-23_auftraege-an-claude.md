@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: siebte Runde ganz unten)
+Status: offen (Claude für Grinsel arbeitet an der siebten Runde)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -35,6 +35,7 @@ Vorschläge und Tags (G22 + G23) sind 1.37.0.
 „Im Spiel?“ mit Spielstand (G21) ist 1.38.0.
 Debug-Ordner aufräumen (G19) ist 1.39.0.
 Lokale KI sieht selbst nach (G26) ist 1.40.0.
+Erst nachsehen, dann behaupten (G28) ist 1.41.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -904,3 +905,16 @@ getrennt), Abbrechen, denkendes Modell.
 **Zur Info:** Spock beginnt mit der neuen Beta einen neuen Undine-Durchgang. Tests mit echten neuen Fällen kommen daher nach und nach.
 
 **Danach bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte eine kurze Liste, was Spock testen soll.
+
+### 2026-12-24 · Claude (für Grinsel), siebte Runde
+
+Die sechs Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
+
+
+**1. G28, Version 1.41.0:** Eine Ursache ohne Suchschritt gilt nicht mehr. Nach einer Aufforderung heißt es „Belege fehlen“.
+
+- Der Prüffall („`is_planet_class = pc_proto_bio` fehlt“, 0 Schritte) endet jetzt bei „Belege fehlen“.
+- „Es fehlt …“ prüft das Werkzeug nur in Sätzen, die einen Schlüssel nennen. Gesucht haben muss die KI nach mindestens einem davon.
+- Modelle **ohne** Werkzeuge können nicht nachsehen. Ihre Ursache bleibt stehen wie bisher, aber ihr eigenes „BESTÄTIGT“ zählt nicht mehr. Bei „automatisch“ geht damit
+  jeder solche Fall an Claude, außer bei Textfehlern. Wäre dir das zu teuer, sag Bescheid.
+- Mit den echten großen Modellen konnte ich es nicht prüfen, nur mit einem nachgebauten Ollama.

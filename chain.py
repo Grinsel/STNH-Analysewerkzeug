@@ -276,11 +276,34 @@ FILE_REF = re.compile(r"\b((?:common|events|interface|localisation)/[\w./\-]+?\.
 NO_LINE = "Die Ursache nennt keine einzige Zeilennummer als Beleg."
 
 
-def check_claims(s, analysis: str, evidence: str) -> list[str]:
-    """Behauptungen der KI, die sich ohne KI widerlegen lassen. evidence = alles, was die KI gesehen hat
-    (Fundstellen, Beschreibung, Auftrag) – ohne regeln.md, sonst zählen Beispiele daraus als Beleg."""
+MISSING = re.compile(r"\b(?:fehlt|fehlen|fehlend\w*|gefehlt|nirgends|kein(?!\w*\s+(?:\w*fehler|problem|bug)\b)\w*|(?:existier|gib)\w*\s+(?:es\s+)?nicht|"
+                     r"nicht\s+(?:vorhanden|definiert|gesetzt|gespeichert|enthalten|eingetragen|angelegt)|missing|absent|not\s+(?:defined|set|present))\b", re.I)
+NAME = re.compile(r"(?<![\w/.])[A-Za-z]\w*_[\w.]*\w(?![\w/]|\.(?:txt|gui|gfx|yml|asset))")
+
+
+def _cause(analysis: str) -> str:
     m = re.search(r"^#+\s*Ursache\s*$(.*?)(?=^#+\s|\Z)", analysis, re.S | re.M)
-    cause = m.group(1) if m else analysis
+    return m.group(1) if m else analysis
+
+
+def unsearched(cause: str, searched: list[str], evidence: str) -> list[str]:
+    """Behauptet die KI „x fehlt“, ohne nach x gesucht zu haben? searched = ihre Suchaufrufe. Was das Suchprogramm selbst als fehlend
+    gemeldet hat, ist belegt. Sätze ohne Schlüssel bleiben außen vor, dort lässt sich nichts nachprüfen."""
+    calls, out = "\n".join(searched).lower(), []
+    for sentence in re.split(r"\n|(?<=[.!?;])\s+", cause):
+        names = list(dict.fromkeys(NAME.findall(sentence)))
+        if not names or not MISSING.search(sentence) or any(n.lower() in calls for n in names):
+            continue
+        if not any(MISSING.search(line) and any(n in line for n in names) for line in evidence.splitlines()):
+            out.append(f"Die KI behauptet, dass etwas fehlt, hat aber nicht danach gesucht: {', '.join(names[:3])}")
+    return list(dict.fromkeys(out))
+
+
+def check_claims(s, analysis: str, evidence: str, searched: list[str] | None = None) -> list[str]:
+    """Behauptungen der KI, die sich ohne KI widerlegen lassen. evidence = alles, was die KI gesehen hat
+    (Fundstellen, Beschreibung, Auftrag) – ohne regeln.md, sonst zählen Beispiele daraus als Beleg.
+    searched: Suchaufrufe der KI, None = sie konnte nicht suchen."""
+    cause = _cause(analysis)
     out = []
     for f in dict.fromkeys(FILE_REF.findall(analysis.replace("\\", "/"))):
         if f in evidence:
@@ -300,4 +323,6 @@ def check_claims(s, analysis: str, evidence: str) -> list[str]:
             out.append(f"Die Ursache stützt sich auf „{name}“, das steht in keiner der gezeigten Skriptstellen.")
     if not re.search(r"\b(?:Zeilen?|Z\.|lines?|riv\w*)\s*\d+|\.\w{3}:\d+", cause):
         out.append(NO_LINE)
+    if searched is not None:
+        out += unsearched(cause, searched, evidence)
     return out[:10]

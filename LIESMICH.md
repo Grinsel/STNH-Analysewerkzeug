@@ -72,9 +72,9 @@ Die Regeln sind an den Vanilla-Dateien geeicht. Einzelne Fehlalarme bleiben mög
 ### Lokale KI (Ollama)
 1. Ollama von ollama.com installieren. Modelle landen standardmäßig unter `C:\Users\<Name>\.ollama\models`
    (C: = Samsung 980 Pro, passt).
-2. PowerShell öffnen: `ollama pull qwen3-coder:30b` (Download ≈ 19 GB)
+2. PowerShell öffnen: `ollama pull qwen3.8:27b` (empfohlen ab 24 GB Grafikspeicher; mit weniger ein kleineres Modell mit „tools“ wählen)
    und für Screenshots `ollama pull qwen3-vl:8b-instruct` (≈ 6 GB).
-3. Test: `ollama run qwen3-coder:30b "Sag Hallo"` – beenden mit `/bye`.
+3. Test: `ollama run qwen3.8:27b "Sag Hallo"` – beenden mit `/bye`.
 4. Im Werkzeug auf **↻** klicken → „● Ollama bereit“.
 
 ### Claude Code

@@ -64,7 +64,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.40.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.41.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -72,7 +72,7 @@ DEFAULTS = {
     "mod_root": str(PARADOX / "mod" / "newhorizons"),
     "game_root": r"C:\Program Files (x86)\Steam\steamapps\common\Stellaris",
     "ollama_url": "http://localhost:11434",
-    "ollama_model": "qwen3-coder:30b",
+    "ollama_model": "qwen3.8:27b",  # nur für neue Einrichtungen, ein gewähltes Modell bleibt
     "ollama_num_ctx": 32768,
     "local_tools": True,         # lokale KI darf in Mod, Stellaris und Fallordner selbst nachsehen, nur lesend
     "vision_model": "qwen3-vl:8b-instruct",
@@ -2096,7 +2096,8 @@ class App(tk.Tk):
         prompt = bugsearch.build_bug_prompt(desc, ctx, with_tools=(engine != "ollama"),
                                             images=[str(p) for p in images] if engine == "claude" else [], task=task, complex_topic=hard,
                                             look=self.can_look() if engine == "ollama" else False)
-        look, self._looked = engine == "ollama" and self.can_look(), ""
+        look, self._looked, self._looks = engine == "ollama" and self.can_look(), "", []
+        self._no_tools = False
         lost = {str(p.parent) for p in images if p not in copies.values()}        # ließ sich nicht in den Fallordner kopieren
         self._extra_dirs = sorted(lost) if engine == "claude" else []
         if engine == "claude" and getattr(self, "_last_bug_analysis", ""):     # zweite Analyse: Teststand mitgeben
@@ -2130,22 +2131,43 @@ class App(tk.Tk):
 
         no_place = "error.log und game.log" if self.report_page.multiplayer else "den Schlüssel aus dem Debug-Tooltip im Spiel"
 
-        def ask(complete, pr: str) -> str:
-            return complete(engine, pr, look=True) if look else complete(engine, pr)
+        text_issue = chain.is_text_issue(desc, task, ctx)
+
+        def claims(analysis: str) -> list[str]:
+            searched = [step for name, step in self._looks if name == "suche"] if look else None
+            return chain.check_claims(self.search, analysis, evidence + self._looked, searched)
+
+        def enough(analysis: str) -> bool:
+            """Zählt die Antwort der lokalen KI? Ohne nachzusehen nur bei einem Textfehler, dessen Beleg schon dasteht."""
+            return bool(self._looks) or (text_issue and not claims(analysis))
+
+        def guessed(why: str) -> str:
+            places = list(dict.fromkeys(h.file for h in self.bug_hits if h.art == "Skript" and not bugsearch.name_list(h.file)))
+            return f"### Belege fehlen\n- Es fehlt: {why}\n- Als Nächstes prüfen: " + (", ".join(places[:4]) or no_place)
+
+        def ask(complete, pr: str, must: bool = True) -> str:
+            """must: Eine Ursache ohne einen einzigen Suchschritt gilt nicht. Nach Claudes Einwänden ist schon nachgesehen."""
+            if not look:
+                return complete(engine, pr)
+            answer = complete(engine, pr, look=enough if must else (lambda text: True))
+            if must and not bugsearch.missing_evidence(answer) and not enough(answer) and not self._no_tools:
+                self.jlog("Prüfung ohne KI", "- Ursache genannt, ohne nachzusehen, auch nach Aufforderung. Zählt nicht.")
+                return guessed("ein Beleg. Die lokale KI hat eine Ursache genannt, ohne ein einziges Mal nachzusehen, auch nach Aufforderung.")
+            return answer
 
         def looked(limit: int = 9000) -> str:
             """Was die lokale KI selbst nachgesehen hat, als Beleg für die nächste Runde und für den lokalen Prüfer."""
             text = self._looked if len(self._looked) <= limit else self._looked[:limit] + "\n… (gekürzt)"
             return f"\n\n## Selbst nachgesehen (Ergebnisse der Werkzeuge, verlässlich)\n{text}\n" if text else ""
 
-        def again(complete, analysis: str, objections: str) -> str:
-            return ask(complete, bugsearch.build_revision_prompt(prompt + looked(), analysis, objections))
+        def again(complete, analysis: str, objections: str, must: bool = True) -> str:
+            return ask(complete, bugsearch.build_revision_prompt(prompt + looked(), analysis, objections), must)
 
         def checked(complete, analysis: str) -> str:
             """Antwort der lokalen KI ohne KI prüfen; bei erfundenen Belegen einmal lokal nachbessern lassen."""
             if engine != "ollama" or bugsearch.missing_evidence(analysis):
                 return analysis
-            self._claims = chain.check_claims(self.search, analysis, evidence + self._looked)
+            self._claims = claims(analysis)
             if not self._claims:
                 return analysis
             objections = "Automatische Prüfung (kein KI-Ergebnis):\n" + "\n".join(f"- {c}" for c in self._claims)
@@ -2156,14 +2178,12 @@ class App(tk.Tk):
             if bugsearch.missing_evidence(better):
                 self._claims = []
                 return better
-            left = chain.check_claims(self.search, better, evidence + self._looked)
+            left = claims(better)
             if len(left) <= len(self._claims):
                 analysis, self._claims = better, left
-            if chain.NO_LINE in self._claims and chain.NO_LINE in left and not chain.is_text_issue(desc, task, ctx):
+            if chain.NO_LINE in self._claims and chain.NO_LINE in left and not text_issue:
                 self._claims = []                     # auch im zweiten Anlauf ohne Beleg: Das ist geraten
-                places = list(dict.fromkeys(h.file for h in self.bug_hits if h.art == "Skript" and not bugsearch.name_list(h.file)))
-                analysis = ("### Belege fehlen\n- Es fehlt: eine Skriptzeile, die die Ursache zeigt. Die lokale KI hat auch auf Nachfrage keine genannt.\n"
-                            + "- Als Nächstes prüfen: " + (", ".join(places[:4]) or no_place))
+                analysis = guessed("eine Skriptzeile, die die Ursache zeigt. Die lokale KI hat auch auf Nachfrage keine genannt.")
             self.jlog("Prüfung ohne KI", "\n".join(f"- {c}" for c in self._claims) or "- keine Beanstandung mehr")
             return analysis
 
@@ -2216,9 +2236,12 @@ class App(tk.Tk):
                 if r == rounds - 1:
                     break
                 put(f"\n\n═══ Überarbeitung {r + 1} ═══\n")
-                analysis = again(complete, analysis, review)
+                analysis = again(complete, analysis, review, must=rev_engine == "ollama")
                 if no_cause():                        # nach den Einwänden gibt sie zu, dass der Beleg fehlt
                     return settle(complete, analysis)
+            if verdict == "BESTÄTIGT" and engine == rev_engine == "ollama" and not self._looks and not (text_issue and not self._claims):
+                verdict = "UNKLAR"                    # dasselbe Modell nickt seine eigene Vermutung ab
+                put("\n\n═══ Das eigene BESTÄTIGT zählt nicht: Für die Analyse wurde nichts nachgesehen ═══\n")
             # Automatisch: Claude nur, wenn die lokale Prüfung nicht eindeutig ist oder eine Prüfung ohne KI anschlägt
             if auto and rev_engine == "ollama":
                 files = getattr(self.search, "_files", None) or []
@@ -2240,7 +2263,7 @@ class App(tk.Tk):
                             analysis = fixed
                         elif verdict != "BESTÄTIGT":
                             put("\n\n═══ Überarbeitung nach Claudes Einwänden ═══\n")
-                            analysis = again(complete, analysis, review)
+                            analysis = again(complete, analysis, review, must=False)
                             if no_cause():            # Claude war schon dran
                                 self._verdict = cases.NO_EVIDENCE
                                 return bugsearch.missing_evidence(analysis)
@@ -3004,8 +3027,8 @@ class App(tk.Tk):
         run = self._run = object()
         stopped = lambda: self._cancel or self._run is not run      # auch, wenn inzwischen eine neue Anfrage läuft
 
-        def complete(eng: str, pr: str, resume: str = "", look: bool = False) -> str:
-            """look: Die lokale KI bekommt Werkzeuge zum Nachsehen."""
+        def complete(eng: str, pr: str, resume: str = "", look=None) -> str:
+            """look: Die lokale KI bekommt Werkzeuge zum Nachsehen. look(Antwort) sagt, ob die Antwort auch ohne Nachsehen reicht."""
             if stopped():
                 raise Cancelled()
             reader = None
@@ -3018,9 +3041,12 @@ class App(tk.Tk):
                 if look:
                     reader = localtools.Reader({"mod": mod, "stellaris": game, "fall": self.files.dir(self._ai_case) if self._ai_case else None},
                                                stopped)
-                ans = self._run_ollama(pr, model, stopped, reader)
+                ans = self._run_ollama(pr, model, stopped, reader, look)
                 if reader:                             # Pfade wie überall im Werkzeug, ohne „mod/“ davor
                     ans = re.sub(r"\bmod/(?=(?:common|events|interface|localisation|gfx|map)/)", "", ans)
+                if reader:
+                    self._looks += reader.looks
+                    self._no_tools = reader.refused
                 if reader and reader.log:
                     self._looked = (self._looked + "\n\n" + reader.transcript()).strip()
             else:
@@ -3071,13 +3097,14 @@ class App(tk.Tk):
                     self.q.put(("error", f"KI-Analyse fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
 
-    def _run_ollama(self, prompt: str, model: str, stopped=None, reader: localtools.Reader | None = None) -> str:
+    def _run_ollama(self, prompt: str, model: str, stopped=None, reader: localtools.Reader | None = None,
+                    enough=None) -> str:
         """Lokale KI fragen. Mit reader darf sie selbst nachsehen, der Gedankengang denkender Modelle kommt nicht in die Antwort."""
         stopped = stopped or (lambda: self._cancel)
         think = ("### Ursache" in prompt or "URTEIL:" in prompt) if "thinking" in self._abilities.get(model, ()) else None
         answer = localtools.converse(lambda messages, tools, th: self._ollama_turn(messages, model, tools, th, stopped), prompt,
                                      int(self.cfg.get("ollama_num_ctx", 32768)), reader, think,
-                                     lambda text: stopped() or self.q.put(("ai_chunk", text)))
+                                     lambda text: stopped() or self.q.put(("ai_chunk", text)), enough or (lambda answer: True))
         if stopped():
             raise Cancelled()
         if not answer and (reader or think):

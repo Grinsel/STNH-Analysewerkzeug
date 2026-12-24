@@ -53,6 +53,8 @@ class Reader:
         self.start, self.chars = time.monotonic(), 0
         self.log: list[tuple[str, str]] = []            # (Aufruf, Ergebnis) für Protokoll und Gegenprüfung
         self._seen: set[str] = set()
+        self.looks: list[tuple[str, str]] = []          # (Werkzeug, Aufruf), nur gelungenes suche und lies: So viel hat sie wirklich nachgesehen
+        self.refused = False                            # Modell kann doch keine Werkzeuge benutzen
 
     # ---------- Grenzen ----------
     def used_up(self) -> str:
@@ -172,6 +174,8 @@ class Reader:
                 raise Denied("Diesen Aufruf gab es schon, das Ergebnis steht oben.")
             self._seen.add(step)
             out = tool(**{k: v for k, v in args.items() if k in known})
+            if name != "ordner":                        # eine Dateiliste belegt nichts
+                self.looks.append((name, step))
         except Denied as exc:
             out = str(exc)
         except (OSError, ValueError, TypeError) as exc:
@@ -192,12 +196,16 @@ LOOKING = 6000                  # Token, die für Ergebnisse der Werkzeuge frei 
 STOP = ("Weitere Aufrufe sind nicht möglich ({why}). Schreibe jetzt die Antwort in der verlangten Form, nur mit dem, was du gesehen hast. "
         "Fehlt der Beleg, antworte mit ### Belege fehlen.")
 PUSH = "Sieh zuerst mit den Werkzeugen suche und lies nach, was fehlt. Rufe sie jetzt auf. Antworte danach in der verlangten Form."
+PUSH_CAUSE = ("Du nennst eine Ursache, hast aber kein einziges Mal nachgesehen. Prüfe sie jetzt mit den Werkzeugen suche und lies: Steht es "
+              "wirklich so in den Dateien? Behauptest du, dass etwas fehlt, suche genau danach. Antworte danach in der verlangten Form.")
 CALLS = 4                       # Aufrufe, die ein Modell auf einmal stellen darf
 
 
-def converse(turn, prompt: str, context: int, reader: Reader | None = None, think: bool | None = None, tell=lambda text: None) -> str:
+def converse(turn, prompt: str, context: int, reader: Reader | None = None, think: bool | None = None, tell=lambda text: None,
+             enough=lambda answer: True) -> str:
     """Gespräch mit der lokalen KI, bis die Antwort da ist. turn(Nachrichten, Werkzeuge, think) fragt das Modell einmal und gibt
-    {"content", "thinking", "calls", "tokens"} zurück. think: None = Modell denkt nicht, sonst ob es diesmal nachdenken soll."""
+    {"content", "thinking", "calls", "tokens"} zurück. think: None = Modell denkt nicht, sonst ob es diesmal nachdenken soll.
+    enough(Antwort): Reicht sie, obwohl das Modell nicht nachgesehen hat? Sonst wird es einmal dazu aufgefordert."""
     keep = ANSWER + (THINKING if think else 0)
     if reader or think is not None:
         prompt = fit(prompt, context - keep - (LOOKING if reader else 0))
@@ -210,7 +218,7 @@ def converse(turn, prompt: str, context: int, reader: Reader | None = None, thin
             got = turn(messages, SPEC if tools else None, think)
         except RuntimeError as exc:                         # Ollama kennt das Modell besser als wir
             if tools and "support tools" in str(exc):
-                tools = None
+                tools, reader.refused = None, True
             elif think is not None and "thinking" in str(exc):
                 think = None
             else:
@@ -237,8 +245,10 @@ def converse(turn, prompt: str, context: int, reader: Reader | None = None, thin
             messages += [{"role": "assistant", "content": answer}, {"role": "user", "content": STOP.format(why="Form")}]
             tools = None
             continue
-        if tools and not reader.log and not pushed and "Belege fehlen" in answer:      # aufgegeben, ohne nachzusehen
-            messages += [{"role": "assistant", "content": answer}, {"role": "user", "content": PUSH}]
+        gave_up = "Belege fehlen" in answer
+        if tools and not reader.looks and not pushed and (gave_up or not enough(answer)):       # aufgegeben oder behauptet, ohne nachzusehen
+            tell("\n\n═══ Ohne nachzusehen → einmal zum Nachsehen aufgefordert ═══\n")
+            messages += [{"role": "assistant", "content": answer}, {"role": "user", "content": PUSH if gave_up else PUSH_CAUSE}]
             pushed = True
             continue
         if not answer and think:                            # nur nachgedacht, bis der Platz voll war

@@ -4146,5 +4146,17 @@
  "Das Modell hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.": {
   "en": "The model wrote no answer. Please try again or choose another model.",
   "fi": "Malli ei kirjoittanut vastausta. Yritä uudelleen tai valitse toinen malli."
+ },
+ "Die KI behauptet, dass etwas fehlt, hat aber nicht danach gesucht: {}": {
+  "en": "The AI claims that something is missing but never searched for it: {}",
+  "fi": "Tekoäly väittää jotain puuttuvan, mutta ei etsinyt sitä: {}"
+ },
+ "═══ Ohne nachzusehen → einmal zum Nachsehen aufgefordert ═══": {
+  "en": "═══ Answered without looking → asked once to look ═══",
+  "fi": "═══ Vastasi katsomatta → pyydettiin kerran katsomaan ═══"
+ },
+ "═══ Das eigene BESTÄTIGT zählt nicht: Für die Analyse wurde nichts nachgesehen ═══": {
+  "en": "═══ Its own BESTÄTIGT (confirmed) does not count: nothing was looked up for the analysis ═══",
+  "fi": "═══ Oma BESTÄTIGT (vahvistettu) ei kelpaa: analyysia varten ei katsottu mitään ═══"
  }
 }

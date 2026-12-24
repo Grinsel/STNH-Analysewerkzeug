@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.40.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.41.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -140,6 +140,11 @@ Spielstart sichern, Stellaris überschreibt sie. Im Mehrspieler ist die Konsole 
 
 **Lokale KI sieht selbst nach:** Kann das gewählte Modell Werkzeuge benutzen, darf es in Mod, Stellaris und Fallordner suchen und lesen. Jeder
 Schritt erscheint mit 🔍 im Reiter KI-Analyse, das Gelesene liegt im Debug-Protokoll (`…_nachgesehen.txt`).
+- **Erst nachsehen, dann behaupten:** Nennt es eine Ursache ohne einen einzigen Suchschritt, wird es einmal zum Nachsehen aufgefordert. Danach heißt es
+  „Belege fehlen“. Ausgenommen sind Textfehler, deren Beleg schon in den Fundstellen steht. „Es fehlt …“ gilt nur, wenn es danach gesucht hat.
+- Das eigene „BESTÄTIGT“ zählt nur, wenn für die Analyse nachgesehen wurde. Sonst prüft Claude (Prüfer „automatisch“) oder es steht „kein klares Urteil“ da.
+- **Empfohlenes Modell:** `qwen3.8:27b`, ab 24 GB Grafikspeicher. In Spocks Prüffall sah es 11-mal nach und fand die Ursache allein. `qwen3-coder:30b`
+  sah nicht nach und riet. Dein gewähltes Modell bleibt eingestellt.
 - Es kann nur lesen. Pfade außerhalb dieser Ordner werden abgelehnt, auch über `..` oder Verknüpfungen.
 - Grenzen je Antwort: 12 Schritte, 8 Minuten, 40.000 Zeichen. **Abbrechen** wirkt sofort.
 - Abschalten: ⚙ Einstellungen → „Lokale KI darf selbst … nachsehen“. Modelle ohne Werkzeuge arbeiten wie bisher.
