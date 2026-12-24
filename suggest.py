@@ -143,7 +143,7 @@ class Window(tk.Toplevel):
         self.s = (read(file) if file else None) or Suggestion(edition=app.edition, mod_version=rp.mod_hash(app.version),
                                                               game_version=rp.game_version(Path(app.cfg["game_root"])))
         self.s.points = self.s.points or [Point()]
-        self.cur, self._job, self._fill = 0, None, False
+        self.cur, self._job, self._fill = -1, None, False      # noch gehören die leeren Felder zu keinem Punkt, sonst überschrieben sie den ersten
         self.title("Vorschlag")
         self.geometry(f"{int(1040 * app.scale)}x{int(640 * app.scale)}")
         self.minsize(int(760 * app.scale), int(480 * app.scale))

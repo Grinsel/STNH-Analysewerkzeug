@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.54.1",
+  "datum": "25.12.2026",
+  "de": [
+   "Wichtig: Ein gespeicherter Vorschlag war beim erneuten Öffnen leer, und sein erster Punkt ging beim Schließen verloren. Jetzt bleiben alle Texte erhalten"
+  ],
+  "en": [
+   "Important: a saved suggestion was empty when opened again, and its first item was lost when closing. All texts are kept now"
+  ],
+  "fi": [
+   "Tärkeää: tallennettu ehdotus oli tyhjä uudelleen avattaessa, ja sen ensimmäinen kohta katosi suljettaessa. Nyt kaikki tekstit säilyvät"
+  ]
+ },
+ {
   "version": "1.54.0",
   "datum": "24.12.2026",
   "de": [

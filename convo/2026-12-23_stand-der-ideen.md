@@ -125,6 +125,7 @@ Verworfenem immer mit Grund.
 | G50 | Testplan: Reich für alle Punkte, „Gespeichert um …“, „Alles wieder offen“, letzte Datei neu einlesen | 1.52.0 |
 | G4 | Grafikkarte, Treiber und Arbeitsspeicher im Bericht, von selbst bei Abstürzen und Grafikfehlern | 1.53.0 |
 | G45 | Bericht aus dem ganzen Fall, mit Vorschau, Weggelassenem und Kennzeichnung von Vermutungen | 1.54.0 |
+| zusätzlich | Fehler behoben: Beim erneuten Öffnen eines Vorschlags ging sein erster Punkt verloren | 1.54.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

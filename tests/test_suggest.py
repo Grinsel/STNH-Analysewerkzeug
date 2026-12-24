@@ -5,11 +5,12 @@ import types
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import report as rp  # noqa: E402
 import savediff  # noqa: E402
 import suggest as sg  # noqa: E402
+from appcase import AppCase  # noqa: E402
 
 
 class Suggestions(unittest.TestCase):
@@ -66,6 +67,22 @@ class Suggestions(unittest.TestCase):
         self.assertEqual(names["sr_crew"], "Bio-Forms")
         self.assertEqual([line.split(":")[0] for _, line in sg.income_lines(st, names)],
                          ["Bio-Forms (sr_crew)", "Energy", "Trained Officers X (sr_x)", "sr_new"])
+
+
+class Reopened(AppCase):
+    def test_nothing_is_lost_when_a_suggestion_is_opened_again(self):
+        f = self.app.SUGGESTIONS / "2026-12-24_100000v.json"
+        points = [sg.Point("a", "b", "c", False), sg.Point("d")]
+        sg.write(f, sg.Suggestion(title="T", points=list(points)))
+        for _ in range(2):
+            self.app.open_suggestion(f)
+            self.app.update()
+            win = self.app._suggestion
+            self.assertEqual([t.get("1.0", "end").strip() for t in win.txt.values()], ["a", "b", "c"])
+            win.go(1)
+            win.go(0)
+            win.close()
+            self.assertEqual(sg.read(f).points, points)
 
 
 if __name__ == "__main__":

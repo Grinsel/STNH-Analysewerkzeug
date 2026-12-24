@@ -53,6 +53,7 @@ Neunte Runde: Die zwei Fehler sind 1.51.2.
 Testplan im Einsatz (G50) ist 1.52.0.
 Grafikkarte und Arbeitsspeicher (G4) sind 1.53.0.
 Der Bericht aus dem ganzen Fall (G45) ist 1.54.0.
+Ein Fehler, durch den Vorschläge beim Öffnen Text verloren, ist in 1.54.1 behoben.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1245,3 +1246,11 @@ Die Aufträge der neunten Runde, je als eigener Pull Request, jeder baut auf dem
 - **Vermutet bleibt vermutet:** Eine Lösung gilt nur als sicher, wenn sie im Spiel getestet ist. Eine Ursache gilt nicht als sicher, wenn der Prüfer Zweifel hatte oder das lokale Modell ohne bestätigte
   Gegenprüfung zusammengefasst hat. Dann steht „Assumption, not confirmed yet:“ davor.
 - Kleine lokale Modelle verwechseln ähnliche Schlüsselnamen (im Versuch `trait_bioform` und `trait_bio_form`). Bitte dort besonders hinsehen, darauf weist das Fenster auch hin.
+
+**Dazwischen: Text in Vorschlägen ging verloren, Version 1.54.1. Bitte lesen:**
+
+- Beim Bauen gefunden, der Fehler steckt auch in 1.51.1 und stammt von mir: Öffnet man einen **gespeicherten** Vorschlag noch einmal, sind die Felder des ersten Punkts leer. Beim Schließen wird das so
+  gespeichert, der Text ist dann weg. Weitere Punkte, Titel und Link bleiben.
+- **Bis 1.54.1 läuft, bitte keine gespeicherten Vorschläge öffnen.** In „Meldungen“ ansehen ist unbedenklich, erst das Öffnen schadet. Wer Texte retten will, findet sie im Ordner `vorschlaege`, solange der
+  Vorschlag nicht geöffnet wurde.
+- Schon verlorene Texte kann das Werkzeug nicht zurückholen. War der Vorschlag schon gemeldet, steht der Text noch in Discord.
