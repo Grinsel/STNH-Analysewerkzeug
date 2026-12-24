@@ -4950,5 +4950,105 @@
  "Grafikkarte fehlt. Hat der PC mehrere, bitte die wählen, auf der Stellaris läuft": {
   "en": "Graphics card missing. If the PC has several, please choose the one Stellaris runs on",
   "fi": "Näytönohjain puuttuu. Jos koneessa on useita, valitse se, jolla Stellaris toimii"
+ },
+ "Σ Aus dem ganzen Fall …": {
+  "en": "Σ From the whole case …",
+  "fi": "Σ Koko tapauksesta …"
+ },
+ "Eine KI fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, mit Vorschau": {
+  "en": "An AI summarises all rounds into title, problem, cause, fix and area, with a preview",
+  "fi": "Tekoäly tiivistää kaikki kierrokset otsikoksi, ongelmaksi, syyksi, korjaukseksi ja vastuualueeksi, esikatselun kera"
+ },
+ "Bericht aus dem ganzen Fall": {
+  "en": "Report from the whole case",
+  "fi": "Raportti koko tapauksesta"
+ },
+ "Alle Runden des Falls werden zu einem Bericht zusammengefasst, auf Englisch. Spätere Korrekturen zählen, Antworten an dich fallen weg. Übernommen wird erst, wenn du zustimmst.": {
+  "en": "All rounds of the case are summarised into one report, in English. Later corrections count, answers to you are left out. Nothing is applied until you agree.",
+  "fi": "Tapauksen kaikki kierrokset tiivistetään yhdeksi englanninkieliseksi raportiksi. Myöhemmät korjaukset ratkaisevat, sinulle annetut vastaukset jätetään pois. Mitään ei siirretä ennen hyväksyntääsi."
+ },
+ "🖥  Lokal zusammenfassen": {
+  "en": "🖥  Summarise locally",
+  "fi": "🖥  Tiivistä paikallisesti"
+ },
+ "☁  Mit Claude zusammenfassen": {
+  "en": "☁  Summarise with Claude",
+  "fi": "☁  Tiivistä Claudella"
+ },
+ "Angekreuztes übernehmen": {
+  "en": "Apply ticked items",
+  "fi": "Siirrä valitut"
+ },
+ "Weggelassen": {
+  "en": "Left out",
+  "fi": "Pois jätetty"
+ },
+ "Dieses Fenster gehört zu einem anderen Fall. Bitte dort öffnen.": {
+  "en": "This window belongs to another case. Please open it there.",
+  "fi": "Tämä ikkuna kuuluu toiseen tapaukseen. Avaa se siellä."
+ },
+ "Claude Code wurde nicht gefunden.": {
+  "en": "Claude Code was not found.",
+  "fi": "Claude Codea ei löytynyt."
+ },
+ "Es ist kein lokales Modell da. Läuft Ollama?": {
+  "en": "There is no local model. Is Ollama running?",
+  "fi": "Paikallista mallia ei ole. Onko Ollama käynnissä?"
+ },
+ "Die KI fasst zusammen …": {
+  "en": "The AI is summarising …",
+  "fi": "Tekoäly tiivistää …"
+ },
+ "Die Antwort hatte nicht die verlangte Form, sie steht unten. Bitte noch einmal versuchen.": {
+  "en": "The answer did not have the required form; it is shown below. Please try again.",
+  "fi": "Vastaus ei ollut vaaditussa muodossa, se näkyy alla. Yritä uudelleen."
+ },
+ "Bitte durchlesen. Übernommen wird nur, was angekreuzt ist.": {
+  "en": "Please read it through. Only ticked items are applied.",
+  "fi": "Lue läpi. Vain valitut kohdat siirretään."
+ },
+ "Steht schon so da.": {
+  "en": "Already there.",
+  "fi": "On jo paikallaan."
+ },
+ "Ankreuzen ersetzt: {}": {
+  "en": "Ticking replaces: {}",
+  "fi": "Valinta korvaa: {}"
+ },
+ "Es ist nichts angekreuzt.": {
+  "en": "Nothing is ticked.",
+  "fi": "Mitään ei ole valittu."
+ },
+ "Den Fall dazu gibt es nicht mehr.": {
+  "en": "The case for this no longer exists.",
+  "fi": "Tapausta ei enää ole."
+ },
+ "In ein Feld wurde inzwischen getippt. Bitte neu ankreuzen, wenn es ersetzt werden soll.": {
+  "en": "Something was typed into a field in the meantime. Please tick it again if it should be replaced.",
+  "fi": "Kenttään on sillä välin kirjoitettu. Valitse se uudelleen, jos se korvataan."
+ },
+ "Runde {} war zu lang und wurde gekürzt.": {
+  "en": "Round {} was too long and was shortened.",
+  "fi": "Kierros {} oli liian pitkä ja sitä lyhennettiin."
+ },
+ "Bericht aus dem ganzen Fall übernommen. Bitte gegenlesen.": {
+  "en": "Report from the whole case applied. Please proofread it.",
+  "fi": "Raportti koko tapauksesta siirretty. Tarkista se."
+ },
+ "In diesem Fall steht noch nichts.": {
+  "en": "There is nothing in this case yet.",
+  "fi": "Tässä tapauksessa ei ole vielä mitään."
+ },
+ "Ursache und Lösung aus Runde {}: überholt durch Runde {}.": {
+  "en": "Cause and fix from round {}: replaced by round {}.",
+  "fi": "Kierroksen {} syy ja korjaus: korvattu kierroksella {}."
+ },
+ "⚠ Steht nicht im Fall: {}": {
+  "en": "⚠ Not in the case: {}",
+  "fi": "⚠ Ei esiinny tapauksessa: {}"
+ },
+ "⚠ Lokale Modelle verwechseln leicht ähnliche Namen. Bitte Ursache und Lösung mit der letzten Runde vergleichen.": {
+  "en": "⚠ Local models easily mix up similar names. Please compare cause and fix with the last round.",
+  "fi": "⚠ Paikalliset mallit sekoittavat helposti samankaltaisia nimiä. Vertaa syytä ja korjausta viimeiseen kierrokseen."
  }
 }

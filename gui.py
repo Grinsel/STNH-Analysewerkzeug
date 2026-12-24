@@ -44,6 +44,7 @@ import casespage
 import chain
 import costs
 import crash
+import digest
 import deps
 import depspage
 import errorlog
@@ -73,7 +74,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.53.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.54.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -3354,7 +3355,7 @@ class App(tk.Tk):
                 if not self._paid:
                     raise Cancelled()
             reader = None
-            if "### Ursache" in pr or "URTEIL:" in pr:
+            if ("### Ursache" in pr or "URTEIL:" in pr) and not pr.startswith(digest.MARK):
                 pr += lang.answer_note()
             t0, u0 = time.time(), dict(self._usage)
             if eng == "ollama":
@@ -3383,7 +3384,7 @@ class App(tk.Tk):
                     ans = self._run_claude(pr, mod, game, resume)
                 finally:
                     self.files.tidy()
-            role = ("Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
+            role = ("Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
             u = self._usage
             meta = {"Dauer": f"{time.time() - t0:.0f} s",
@@ -3599,7 +3600,7 @@ class App(tk.Tk):
         self._set_busy(False, f"KI-Analyse fertig ({'lokal' if engine == 'ollama' else 'Claude'}, "
                               f"{getattr(self, '_ai_secs', 0):.0f} s · {usage}){extra}")
         self.jlog("KI fertig", meta={"Ergebnis": self.var_info.get(), "Urteil": getattr(self, "_verdict", "")},
-                  files={"endergebnis.txt": final})
+                  files={"endergebnis.txt" if self.ai_target is self.txt_bug_ai else "antwort.txt": final})      # digest.py liest die Endergebnisse
         if self.ai_target is self.txt_bug_ai:
             self.journal.note_round(self.case_id(), ("Claude" if engine != "ollama" else "lokal")
                                     + (f", Urteil {self._verdict}" if self._verdict and not self._follow else ""))

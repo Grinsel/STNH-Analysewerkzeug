@@ -15,6 +15,7 @@ from tkinter import ttk, filedialog, messagebox
 import activity
 import bugsearch
 import cases as cs
+import digest
 import hardware
 import locate
 import modnews
@@ -163,7 +164,12 @@ class ReportPage:
         self.txt = {}
         for key, label in (("summary", "Kurzfassung / Frage an die Entwickler (steht immer ganz oben im Beitrag)"),
                            ("problem", "Problem"), ("cause", "Mögliche Ursache"), ("fix", "Lösungsvorschlag")):
-            ttk.Label(left, text=label, style="Head.TLabel").pack(anchor="w", pady=(6, 0))
+            head = ttk.Frame(left)
+            head.pack(fill="x", pady=(6, 0))
+            ttk.Label(head, text=label, style="Head.TLabel").pack(side="left")
+            if key == "problem":
+                tip(ttk.Button(head, text="Σ Aus dem ganzen Fall …", command=lambda: digest.to_report(app)),
+                    "Eine KI fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, mit Vorschau").pack(side="right")
             t = app._textbox(left, height=2 if key == "summary" else 3, mono=(key == "fix"))
             t.master.pack(fill="both", expand=key != "summary")
             t.bind("<KeyRelease>", lambda e: self.preview())

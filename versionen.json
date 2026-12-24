@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.54.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Bugreport: „Σ Aus dem ganzen Fall …“ fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, lokal oder mit Claude. Überholte Ursachen und Antworten an dich fallen weg",
+   "Vorher kommt eine Vorschau mit allem, was weggelassen wurde. Getippter Text wird nur ersetzt, wenn du ihn ankreuzt. Nur vermutete Ursachen und Lösungen sind im Bericht als „Assumption“ gekennzeichnet"
+  ],
+  "en": [
+   "Bug report: “Σ From the whole case …” summarises all rounds into title, problem, cause, fix and area, locally or with Claude. Replaced causes and answers to you are left out",
+   "A preview comes first and shows everything that was left out. Typed text is only replaced if you tick it. Causes and fixes that are only assumed are marked as “Assumption” in the report"
+  ],
+  "fi": [
+   "Vikailmoitus: ”Σ Koko tapauksesta …” tiivistää kaikki kierrokset otsikoksi, ongelmaksi, syyksi, korjaukseksi ja vastuualueeksi, paikallisesti tai Claudella. Korvatut syyt ja sinulle annetut vastaukset jätetään pois",
+   "Ensin näytetään esikatselu ja kaikki pois jätetty. Kirjoitettu teksti korvataan vain, jos valitset sen. Vain oletetut syyt ja korjaukset merkitään raporttiin sanalla ”Assumption”"
+  ]
+ },
+ {
   "version": "1.53.0",
   "datum": "24.12.2026",
   "de": [

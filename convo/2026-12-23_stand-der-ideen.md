@@ -15,13 +15,12 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | G45 | Bericht aus dem ganzen Fall statt nur aus der letzten Antwort | freigegeben, siehe unten |
-| 2 | G43 | Aus einem Fall einen Vorschlag machen | freigegeben, siehe unten |
-| 3 | G42 | Vorschläge: Texte als Kasten und Einfügen mit F8, wie beim Bugreport | freigegeben, siehe unten |
-| 4 | G46 | Lokale KI und Claude ganz freiwillig | freigegeben, siehe unten |
-| 5 | C2 | Vorlagen je Fehlerart | freigegeben, siehe Auftrag |
-| 6 | D3 | Übersicht nach dem Spielen | freigegeben, siehe Auftrag |
-| 7 | G34 | Teile des Werkzeugs auf einen zweiten Monitor auslagern, Stufen 1 und 2 | freigegeben, siehe unten |
+| 1 | G43 | Aus einem Fall einen Vorschlag machen | freigegeben, siehe unten |
+| 2 | G42 | Vorschläge: Texte als Kasten und Einfügen mit F8, wie beim Bugreport | freigegeben, siehe unten |
+| 3 | G46 | Lokale KI und Claude ganz freiwillig | freigegeben, siehe unten |
+| 4 | C2 | Vorlagen je Fehlerart | freigegeben, siehe Auftrag |
+| 5 | D3 | Übersicht nach dem Spielen | freigegeben, siehe Auftrag |
+| 6 | G34 | Teile des Werkzeugs auf einen zweiten Monitor auslagern, Stufen 1 und 2 | freigegeben, siehe unten |
 
 ### Später
 
@@ -125,6 +124,7 @@ Verworfenem immer mit Grund.
 | Fehler | Strg + F ohne Absturz bei Emojis; „Fehler: …“ im Testplan mit eigenem Abschnitt „Fehler wäre“ | 1.51.2 |
 | G50 | Testplan: Reich für alle Punkte, „Gespeichert um …“, „Alles wieder offen“, letzte Datei neu einlesen | 1.52.0 |
 | G4 | Grafikkarte, Treiber und Arbeitsspeicher im Bericht, von selbst bei Abstürzen und Grafikfehlern | 1.53.0 |
+| G45 | Bericht aus dem ganzen Fall, mit Vorschau, Weggelassenem und Kennzeichnung von Vermutungen | 1.54.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

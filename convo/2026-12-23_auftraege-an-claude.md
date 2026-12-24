@@ -52,6 +52,7 @@ Die Kleinigkeiten aus den Tests sind 1.51.1.
 Neunte Runde: Die zwei Fehler sind 1.51.2.
 Testplan im Einsatz (G50) ist 1.52.0.
 Grafikkarte und Arbeitsspeicher (G4) sind 1.53.0.
+Der Bericht aus dem ganzen Fall (G45) ist 1.54.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1232,3 +1233,15 @@ Die Aufträge der neunten Runde, je als eigener Pull Request, jeder baut auf dem
   Dein eigener Klick gilt danach immer und wird im Fall gespeichert.
 - Bei mehreren Karten bleibt das Feld beim ersten Mal leer, und die Ampel bittet um die Auswahl. Danach ist die gewählte vorbelegt. Ausgebaute und virtuelle Karten werden nicht angeboten.
 - Gelesen wird erst, wenn es gebraucht wird, das dauerte hier 10 Millisekunden. Unter Linux bleibt die Karte leer, weil sich der Name dort nicht sicher lesen lässt. Der Arbeitsspeicher geht.
+
+**4. G45 Bericht aus dem ganzen Fall, Version 1.54.0:**
+
+- Knopf „Σ Aus dem ganzen Fall …“ im Bugreport neben „Problem“. Er liest das Endergebnis jeder Runde, deine Fragen und deine Testergebnisse aus dem Debug-Protokoll des Falls. Fehlt das Protokoll,
+  nimmt er das Feld „KI-Analyse“. Der Text entsteht gleich auf Englisch.
+- **Spätere Korrekturen schlagen frühere, ohne KI:** Nennt eine spätere Runde eine eigene Ursache, bekommt die KI die frühere gar nicht zu sehen. Im Versuch mit einem kleinen lokalen Modell
+  hatte es sonst trotz Anweisung die überholte Ursache genommen.
+- **Vorschau:** Leere Felder sind angekreuzt, Felder mit Text nicht, daneben steht, was ersetzt würde. Tippst du inzwischen etwas in ein Feld, fragt das Werkzeug noch einmal. Unten steht, was weggelassen
+  wurde. Namen, die im Fall gar nicht vorkommen, werden gemeldet.
+- **Vermutet bleibt vermutet:** Eine Lösung gilt nur als sicher, wenn sie im Spiel getestet ist. Eine Ursache gilt nicht als sicher, wenn der Prüfer Zweifel hatte oder das lokale Modell ohne bestätigte
+  Gegenprüfung zusammengefasst hat. Dann steht „Assumption, not confirmed yet:“ davor.
+- Kleine lokale Modelle verwechseln ähnliche Schlüsselnamen (im Versuch `trait_bioform` und `trait_bio_form`). Bitte dort besonders hinsehen, darauf weist das Fenster auch hin.
