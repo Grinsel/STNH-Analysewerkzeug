@@ -10,6 +10,7 @@ from tkinter import filedialog, ttk
 
 import audit
 import logpage
+import pictures
 import report as rp
 from lang import tr
 
@@ -21,12 +22,16 @@ class AuditPage:
         self.app = app
         self.issues: list[audit.Issue] = []
         self.rows: dict[str, audit.Issue] = {}
-        self._old: dict | None = None                       # Befunde der vorigen Mod-Version
+        self.results: dict[str, list[audit.Issue]] = {}     # „audit“ und „bilder“, getrennt geprüft
+        self._olds: dict[str, dict | None] = {}             # dazu je die Befunde der vorigen Mod-Version
+        self._infos: dict[str, str] = {}
         self.kinds = (ALL, *audit.KINDS)
         top = ttk.Frame(page)
         top.pack(fill="x", pady=(0, 4))
         self.btn = ttk.Button(top, text="▶  Prüfen", style="Accent.TButton", command=self.run)
         self.btn.pack(side="left")
+        self.btn_pics = ttk.Button(top, text="🖼 Bilder prüfen", command=self.run_pictures)
+        self.btn_pics.pack(side="left", padx=(6, 0))
         self.cmb = ttk.Combobox(top, state="readonly", width=22)
         self.cmb.pack(side="left", padx=8)
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.fill())
@@ -65,14 +70,22 @@ class AuditPage:
         pan.add(self.txt.master, weight=1)
         self.relabel(0)
 
+    def _show_info(self):
+        """Eine Zeile je Prüfung, einzeln übersetzt: Zusammen passte sonst die Vorlage der ersten auf beide."""
+        if self._infos:
+            self.var_info.set("\n".join(tr(self._infos[k]) for k in ("audit", "bilder") if k in self._infos))
+
     def relabel(self, chosen: int | None = None):
+        self._show_info()
         i = self.cmb.current() if chosen is None else chosen
         self.cmb.configure(values=[tr(k) for k in self.kinds])
         self.cmb.current(max(i, 0))
 
     def forget(self):
         """Ergebnis gehört zu einem anderen Mod-Ordner."""
-        self.issues, self._old = [], None
+        self.issues = []
+        for d in (self.results, self._olds, self._infos):
+            d.clear()
         self.var_new.set(False)
         self.chk_new.configure(state="disabled")
         self.var_info.set("")
@@ -93,29 +106,53 @@ class AuditPage:
                 app.q.put(("error", f"Prüfung fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
 
+    def run_pictures(self):
+        app, (mod, game) = self.app, self.app._paths()
+        app._set_busy(True, "Prüfe Bilder und Icons …")
+
+        def work():
+            try:
+                app._ensure_index(mod, game)
+                app.deps_page.index()                       # für die Codestelle unter der Liste
+                res = pictures.check(mod, game, lambda m: app.q.put(("info", m)))
+                app.q.put(("callback", lambda: self._done(res, "bilder")))
+            except Exception as exc:  # noqa: BLE001
+                app.q.put(("error", f"Prüfung fehlgeschlagen: {exc}"))
+        threading.Thread(target=work, daemon=True).start()
+
     @staticmethod
     def _id(i: audit.Issue) -> str:
         return f"{i.kind}|{i.name.lower()}|{i.note if i.kind == audit.FLAG else ''}"
 
-    def _done(self, res: list[audit.Issue]):
+    def _done(self, res: list[audit.Issue], what: str = "audit"):
         app = self.app
-        self.issues = res
+        self.results[what] = res
+        self.issues = self.results.get("audit", []) + self.results.get("bilder", [])
         ver, now = rp.mod_hash(app.version), time.time()
-        base = app.stands.before("audit", ver, now) if ver else {}
-        app.stands.put("audit", ver, {self._id(i): f"{i.kind}: {i.name}" for i in res}, now)
-        self._old = base.get("ids") if base else None
-        self.chk_new.configure(state="normal" if base else "disabled")
-        self.var_new.set(bool(base))
+        base = app.stands.before(what, ver, now) if ver else {}
+        app.stands.put(what, ver, {self._id(i): f"{i.kind}: {i.name}" for i in res}, now)
+        self._olds[what] = base.get("ids") if base else None
+        compared = any(old is not None for old in self._olds.values())
+        self.chk_new.configure(state="normal" if compared else "disabled")
+        self.var_new.set(bool(base) or (compared and self.var_new.get()))
         own = [i for i in res if not i.leftover]
-        text = f"{len(own)} Befunde in STNH, dazu {len(res) - len(own)} Reste aus Vanilla."
+        pics, sure = what == "bilder", sum(i.level == audit.SURE for i in own)
+        text = f"Bilder: {sure} fehlen sicher, {len(own) - sure} bitte prüfen, dazu {len(res) - len(own)} Reste aus Vanilla." if pics else \
+            f"{len(own)} Befunde in STNH, dazu {len(res) - len(own)} Reste aus Vanilla."
         if base:
             text += f" {sum(self._is_new(i) for i in own)} neu seit {base['version']}."
-        self.var_info.set(text)
+        self._infos[what] = text
+        self._show_info()
+        if pics:                                            # gleich zeigen, sonst stünden sie ganz unten
+            self.cmb.current(self.kinds.index(audit.PICTURE))
+        elif self.kinds[self.cmb.current()] == audit.PICTURE:
+            self.cmb.current(0)
         self.fill()
-        app._set_busy(False, f"Events und Flags geprüft: {len(own)} Befunde.")
+        app._set_busy(False, f"Bilder geprüft: {sure} fehlen sicher, {len(own) - sure} bitte prüfen." if pics else f"Events und Flags geprüft: {len(own)} Befunde.")
 
     def _is_new(self, i: audit.Issue) -> bool:
-        return self._old is not None and self._id(i) not in self._old
+        old = self._olds.get("bilder" if i.kind == audit.PICTURE else "audit")
+        return old is not None and self._id(i) not in old
 
     # ---------- Anzeige ----------
     def visible(self) -> list[audit.Issue]:
@@ -146,6 +183,8 @@ class AuditPage:
         i, ix = self._chosen(), self.app.deps_page.ix
         if i and ix and i.file in ix.lines:
             self.app._set_text(self.txt, f"{i.file}\n{tr(i.note)}\n" + ix.text_at(i.file, i.line, 9))
+        elif i:
+            self.app._set_text(self.txt, f"{i.file} : {i.line}\n{tr(i.note)}")
 
     # ---------- Ausgabe ----------
     def export(self):
@@ -166,7 +205,9 @@ class AuditPage:
             app.var_info.set("Bitte zuerst einen Befund auswählen.")
             return
         app.new_case()                                      # eigener Fall, nichts wird überschrieben
-        app._set_text(app.txt_desc, f"{i.kind}: `{i.name}` {i.note}. Gefunden durch die Prüfung aller Events und Flags ({i.level}).")
+        app._set_text(app.txt_desc, f"{i.kind}: `{i.name}` {i.note.rstrip('.')}. "
+                      + ("Gefunden durch die Prüfung aller Bilder" if i.kind == audit.PICTURE else "Gefunden durch die Prüfung aller Events und Flags")
+                      + f" ({i.level}).")
         page = app.report_page
         page.vars["title"].set(f"{audit.ENGLISH[i.kind]}: {i.name}"[:90])
         page.vars["what_where"].set(f"{i.file}, line {i.line}")

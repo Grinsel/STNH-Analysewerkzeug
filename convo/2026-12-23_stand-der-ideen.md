@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Grinsel: Punkte unter „Als Nächstes“ der Reihe nach)
+Status: offen (Spock: entscheidet, was als Nächstes kommt)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,9 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-| Nr. | Punkt | Was | Stand |
-|---|---|---|---|
-| 1 | B5 | Fehlende Bilder und Icons in der ganzen Mod | freigegeben |
+Zurzeit nichts. Spock gibt neue Punkte frei.
 
 ### Später
 
@@ -91,6 +89,7 @@ Verworfenem immer mit Grund.
 | G17 + E5 | Mehrere Bilder je Fall, Claude sieht alle; eine Zeile zeigt, was an die KI geht | 1.30.0 |
 | G15 | Lokalisierung: Spalte „Im Spiel?“ für Bauteile und Sektionen ohne Text, mit Beleg aus Spielständen | 1.31.0 |
 | G14 | Vorschläge schreiben, getrennt für Beta und öffentliche Fassung, erkennbar in „Meldungen“ | 1.32.0 |
+| B5 | Fehlende Bilder und Icons der ganzen Mod, im Reiter „Events & Flags“ | 1.33.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

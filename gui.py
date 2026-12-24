@@ -60,7 +60,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.32.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.33.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1261,7 +1261,7 @@ class App(tk.Tk):
         for b in (self.btn_scan, self.btn_local, self.btn_claude, self.btn_bugsearch,
                   self.btn_bug_local, self.btn_bug_claude, self.btn_clip, self.btn_read_img, self.btn_saves,
                   self.btn_ask, *([self.cases_page.btn] if hasattr(self, "cases_page") else []),
-                  *([self.audit_page.btn, self.audit_page.btn_case] if hasattr(self, "audit_page") else []),
+                  *([self.audit_page.btn, self.audit_page.btn_pics, self.audit_page.btn_case] if hasattr(self, "audit_page") else []),
                   *([self.log_page.btn, self.log_page.btn_case] if hasattr(self, "log_page") else []),
                   *([self.news_page.btn] if hasattr(self, "news_page") else []),
                   *([self.text_page.btn, self.text_page.btn_tr] if hasattr(self, "text_page") else [])):

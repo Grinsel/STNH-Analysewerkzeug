@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: B5)
+Status: offen (wartet auf Spock: Pull Requests 29 bis 34 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -26,6 +26,7 @@ Die Erklärungen beim Draufzeigen (G18) sind 1.29.0.
 Mehrere Bilder und die Zeile zur KI (G17 + E5) sind 1.30.0.
 „Im Spiel?“ in der Lokalisierung (G15) ist 1.31.0.
 Vorschläge (G14) sind 1.32.0.
+Fehlende Bilder (B5) sind 1.33.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -639,3 +640,27 @@ Die Aufträge für die Nacht, je als eigener Pull Request, jeder baut auf dem da
 - **Nicht dabei:** Übersetzen mit der lokalen KI. Das Fenster weist auf deutsche Stellen hin.
 - **Frage:** Sind die beiden Kanäle Foren oder normale Textkanäle? Der Titel steht darum als erste Zeile im Beitrag und lässt sich auch einzeln kopieren.
   Antwort:
+
+**6. B5 Fehlende Bilder und Icons (1.33.0), Zweig `fehlende-bilder`**
+
+- **„🖼 Bilder prüfen“** im Reiter „Events & Flags“, dauert wenige Sekunden. Filter, „Nur neue“, CSV und „→ Fall anlegen“ gehen wie bei den Events.
+- **Geprüft wird:** Bildpfade, GFX-Namen, Icons nach Namen und Dinge ganz ohne Icon, bei denen das Spiel ihren eigenen Namen nimmt.
+- **Gegen falsche Treffer:** Ich habe die Prüfung am Grundspiel geeicht und nur Ordner genommen, in denen dort so gut wie nichts fehlt. Was im Grundspiel selbst
+  fehlt, gilt als Rest aus Vanilla. Zusammengesetzte Namen zählen nicht.
+- **Ergebnis an Grinsels Fassung:** 19 sichere und 37 „bitte prüfen“, dazu 12 Reste aus Vanilla. Die sicheren habe ich einzeln im Rohtext nachgesucht, z. B.
+  `GFX_leader_trait_glory_seeker` oder `sth_GFX_krenim_probe`. Im Spiel habe ich nichts geprüft.
+- **Nicht dabei:** Porträts, 3D-Modelle, Traditionen, Relikte, Edikte und Lagerstätten ohne eigenes Icon. Dort fehlen auch im Grundspiel Bilder, ohne dass es stört.
+
+**Alle sechs Aufträge sind gebaut, ich halte hier an.** Bitte 29 bis 34 der Reihe nach übernehmen.
+
+**Zum Testen am Morgen:**
+
+1. **G16:** Gleich nach dem Start tippen: Steht die Mod-Version im Bugreport? Dann 🗑 mit „Nein“ und mit „Ja“, danach 🗄.
+2. **G18:** Maus kurz auf 🩺, 🗄 und „…“ in den Einstellungen halten, gern auch auf einem zweiten Bildschirm.
+3. **G17 + E5:** Zwei Bilder anhängen, ein drittes nur im Bugreport. Stimmt die Zeile über den Ergebnissen? Geht Claude bei Analyse und Rückfrage auf alle drei ein?
+   Liest das Bildmodell zwei auf einmal gewählte Bilder nacheinander vor?
+4. **G15:** Lokalisierung scannen, nach „Im Spiel?“ sortieren. Werden die 23 Bauteile aus deiner Undine-Partie wiedergefunden? Einmal umschalten: Bleiben Beta und
+   öffentliche Fassung getrennt?
+5. **G14:** Einen Vorschlag mit zwei Punkten anlegen, Fassung umschalten, wieder öffnen. Öffnet der Knopf den richtigen Kanal, und sieht der Beitrag dort gut aus?
+6. **B5:** Bilder prüfen und zwei, drei „sichere“ Treffer im Spiel ansehen, z. B. das Anführer-Merkmal „Glory Seeker“.
+7. Aus der letzten Runde noch offen: die **öffentliche Fassung** (1.27.0 und 1.28.0).

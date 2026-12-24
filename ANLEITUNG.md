@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.32.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.33.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -301,6 +301,9 @@ Sicherungen aus `logs\backup`.
 
 - **„bitte prüfen“ ist kein Beweis.** Manches setzt das Spiel selbst, anderes startet jemand mit der Konsole (z. B. in `STH_fixes.txt`).
   Kann ein Name im Spiel zusammengesetzt werden oder als Parameter hereinkommen, erscheint kein Befund.
+- **🖼 Bilder prüfen** (eigener Knopf, einige Sekunden): Welche Bilder und Icons nennt das Skript, die es weder in der Mod noch im Grundspiel gibt?
+  „sicher“ heißt: Die Datei oder der GFX-Name fehlt. „bitte prüfen“: Bauteilgruppen und Dinge ohne eigenes Bild, die man vielleicht nie sieht.
+  Namen, die erst im Spiel zusammengesetzt werden, bleiben außen vor. Der Ordner von Stellaris muss eingestellt sein.
 - **auch Reste aus Vanilla** zeigt zusätzlich, was STNH beim Ersetzen von Vanilla-Dateien abgeschaltet hat. Meist Absicht.
 - **Nur neue**: geht ab der zweiten geprüften Mod-Version. Nach jeder neuen Beta also einmal prüfen.
 - **→ Fall anlegen** macht aus der gewählten Zeile einen Fall mit Codestelle, **CSV-Export** speichert die sichtbaren Zeilen.

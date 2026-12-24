@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.33.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu in „Events & Flags“: „🖼 Bilder prüfen“ findet Bilder und Icons, die im Skript genannt werden, aber weder in der Mod noch im Grundspiel existieren. Unsicheres heißt „bitte prüfen“."
+  ],
+  "en": [
+   "New in “Events & Flags”: “🖼 Check images” finds images and icons that are named in the script but exist neither in the mod nor in the base game. Uncertain ones are marked “please check”."
+  ],
+  "fi": [
+   "Uutta välilehdellä ”Events & Flags”: ”🖼 Tarkista kuvat” löytää kuvat ja kuvakkeet, jotka mainitaan skriptissä mutta joita ei ole modissa eikä peruspelissä. Epävarmat on merkitty tarkistettaviksi."
+  ]
+ },
+ {
   "version": "1.32.0",
   "datum": "24.12.2026",
   "de": [
