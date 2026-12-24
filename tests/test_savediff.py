@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import savediff  # noqa: E402
+import scanner  # noqa: E402
 
 GAMESTATE = '''version="x"
 player=
@@ -260,6 +261,23 @@ class Triggers(unittest.TestCase):
             self.assertIsNone(self.check(code), code)
         self.assertIs(self.check("OR = { has_origin = o1 has_ancrel = yes }"), True)
         self.assertIs(self.check("always = no has_ancrel = yes"), False)
+
+
+class Technologies(unittest.TestCase):
+    def test_named_by_key_or_quoted_title(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "common" / "technology" / "t.txt"
+            f.parent.mkdir(parents=True)
+            f.write_text("tech_warp_5 = {\n\tcost = 1\n}\ntech_schild = {\n}\ntech_rest = {\n}\n", encoding="utf-8")
+            index = scanner.LocIndex()
+            index.entries["german"] = {"tech_schild": scanner.LocEntry("tech_schild", "Schilde", "x.yml", 1, "mod")}
+            text = "tech_warp_5 geht nicht, „schilde“ auch nicht, some_other_key ist egal"
+            self.assertEqual(savediff.tech_names(text, tmp, None, index), {"tech_schild": "Schilde", "tech_warp_5": ""})
+            self.assertEqual(savediff.tech_names("Schilde ohne Anführungszeichen", tmp, None, index), {})
+            old, new = savediff.State(Path("a.sav"), "2200.01.01"), savediff.State(Path("b.sav"), "2201.01.01", techs={"tech_warp_5": "1"})
+            facts = savediff.tech_facts({"tech_warp_5": "", "tech_schild": "Schilde"}, [old, new])
+            self.assertIn("im früheren Spielstand nicht erforscht, im späteren erforscht (Stufe 1)", facts[0])
+            self.assertIn("(„Schilde“): beim Reich des Spielers im Spielstand b.sav (2201.01.01) nicht erforscht", facts[1])
 
 
 class PlanetIds(unittest.TestCase):

@@ -1,5 +1,126 @@
 [
  {
+  "version": "1.25.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: ⚙ Einstellungen. Sprache, Design und alle Ordner (Mod, Stellaris, Logs, Spielstände) liegen jetzt an einer Stelle, auch im Anfänger-Modus. Ein ✓ zeigt, ob ein Ordner stimmt.",
+   "Oben im Fenster ist dadurch mehr Platz. Die Flagge am Knopf zeigt die Sprache.",
+   "Nach einem Wechsel des Mod-Ordners liest das Werkzeug die Dateien neu, ein Neustart ist nicht mehr nötig."
+  ],
+  "en": [
+   "New: ⚙ Settings. Language, theme and all folders (mod, Stellaris, logs, save games) are now in one place, also in beginner mode. A ✓ shows whether a folder is right.",
+   "This leaves more room at the top of the window. The flag on the button shows the language.",
+   "After changing the mod folder the tool reads the files again, a restart is no longer needed."
+  ],
+  "fi": [
+   "Uutta: ⚙ Asetukset. Kieli, teema ja kaikki kansiot (modi, Stellaris, lokit, tallennukset) ovat nyt yhdessä paikassa, myös aloittelijatilassa. ✓ kertoo, onko kansio oikea.",
+   "Ikkunan yläosassa on näin enemmän tilaa. Painikkeen lippu näyttää kielen.",
+   "Modikansion vaihdon jälkeen työkalu lukee tiedostot uudelleen, uudelleenkäynnistystä ei enää tarvita."
+  ]
+ },
+ {
+  "version": "1.24.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Fünf Farbdesigns zur Auswahl: Hell, Hellgrau, Grau, Schwarz und Dunkelblau. Schwarz ist das bisherige Dunkel, deine Einstellung bleibt erhalten.",
+   "Bildlaufleisten und die Titelleisten der Zusatzfenster passen jetzt zum Design."
+  ],
+  "en": [
+   "New: five colour themes to choose from: light, light grey, grey, black and dark blue. Black is the former dark theme, your setting is kept.",
+   "Scroll bars and the title bars of extra windows now match the theme."
+  ],
+  "fi": [
+   "Uutta: viisi väriteemaa: vaalea, vaaleanharmaa, harmaa, musta ja tummansininen. Musta on entinen tumma teema, asetuksesi säilyy.",
+   "Vierityspalkit ja lisäikkunoiden otsikkopalkit sopivat nyt teemaan."
+  ]
+ },
+ {
+  "version": "1.23.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: 🩺 Absturzbericht (unten rechts neben dem Verlauf). Er sammelt harte Abstürze, Hänger ab 15 Sekunden und Programmfehler des Werkzeugs zum Kopieren und Weitergeben. Benutzernamen in Pfaden sind entfernt, versendet wird nichts.",
+   "Wurde das Werkzeug nicht normal beendet, bietet es den Bericht beim nächsten Start an.",
+   "Behoben: Nach manchen Programmfehlern kamen keine Ergebnisse mehr an, bis man das Werkzeug neu startete."
+  ],
+  "en": [
+   "New: 🩺 Crash report (bottom right next to the log). It collects hard crashes, hangs from 15 seconds and program errors of the tool, ready to copy and pass on. User names in paths are removed, nothing is sent.",
+   "If the tool did not end normally, it offers the report at the next start.",
+   "Fixed: after some program errors no results arrived any more until the tool was restarted."
+  ],
+  "fi": [
+   "Uutta: 🩺 Kaatumisraportti (oikealla alhaalla lokin vieressä). Se kokoaa työkalun kaatumiset, vähintään 15 sekunnin jumit ja ohjelmavirheet kopioitavaksi ja eteenpäin annettavaksi. Käyttäjänimet on poistettu poluista, mitään ei lähetetä.",
+   "Jos työkalu ei sulkeutunut normaalisti, se tarjoaa raporttia seuraavassa käynnistyksessä.",
+   "Korjattu: joidenkin ohjelmavirheiden jälkeen tuloksia ei enää tullut ennen työkalun uudelleenkäynnistystä."
+  ]
+ },
+ {
+  "version": "1.22.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Im Reiter „Meldungen“ öffnet ein Rechtsklick ein Menü zum Archivieren und Löschen, auch für mehrere Fälle und im Archiv.",
+   "Gelöschte Fälle landen im Windows-Papierkorb. Vorher fragt das Werkzeug mit Titel nach und warnt bei schon gemeldeten Fällen."
+  ],
+  "en": [
+   "New: in the tab “Reports” a right-click opens a menu to archive and delete, also for several cases and in the archive.",
+   "Deleted cases go to the Windows recycle bin. Before that the tool asks, showing the titles, and warns about cases already reported."
+  ],
+  "fi": [
+   "Uutta: ilmoitusten välilehdellä hiiren oikea painike avaa valikon arkistointiin ja poistamiseen, myös usealle tapaukselle ja arkistossa.",
+   "Poistetut tapaukset menevät Windowsin roskakoriin. Sitä ennen työkalu kysyy otsikoiden kanssa ja varoittaa jo ilmoitetuista tapauksista."
+  ]
+ },
+ {
+  "version": "1.21.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Das Feld „Rückfrage an Claude“ ist größer. „⤢ Großes Fenster“ öffnet es in einem eigenen Fenster mit Bildlauf. Strg + Enter schickt die Frage ab."
+  ],
+  "en": [
+   "New: the field “Follow-up question to Claude” is larger. “⤢ Large window” opens it in its own window with scrolling. Ctrl + Enter sends the question."
+  ],
+  "fi": [
+   "Uutta: kenttä ”Jatkokysymys Claudelle” on suurempi. ”⤢ Suuri ikkuna” avaa sen omaan vieritettävään ikkunaan. Ctrl + Enter lähettää kysymyksen."
+  ]
+ },
+ {
+  "version": "1.20.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Kommt ein Bild oder Spielstand zum Fall, liegt sofort eine Kopie im Ordner fallordner. Claude darf sie bei Analyse, Gegenprüfung und Rückfrage lesen, Spielstände auch entpackt.",
+   "Neu: Nennt ein Fall Technologien, sieht das Werkzeug bei der Suche im angehängten Spielstand nach, ob dein Reich sie erforscht hat.",
+   "Ein Fall wird jetzt auch gesichert, wenn bisher nur ein Bild oder Spielstand angehängt ist."
+  ],
+  "en": [
+   "New: when an image or save game is added to a case, a copy goes straight into the folder fallordner. Claude may read it for analysis, review and follow-up questions, save games also unpacked.",
+   "New: if a case names technologies, the search looks in the attached save game to see whether your empire has researched them.",
+   "A case is now also kept if only an image or save game has been attached so far."
+  ],
+  "fi": [
+   "Uutta: kun tapaukseen lisätään kuva tai tallennus, siitä tulee heti kopio kansioon fallordner. Claude saa lukea sen analyysissä, tarkistuksessa ja jatkokysymyksissä, tallennukset myös purettuina.",
+   "Uutta: jos tapauksessa mainitaan teknologioita, haku tarkistaa liitetystä tallennuksesta, onko valtakuntasi tutkinut ne.",
+   "Tapaus säilyy nyt myös, jos siihen on liitetty vasta kuva tai tallennus."
+  ]
+ },
+ {
+  "version": "1.19.1",
+  "datum": "24.12.2026",
+  "de": [
+   "Behoben: Wer den offenen Fall archiviert, bekommt ihn nicht mehr als Kopie in die Liste zurück. Der letzte Stand kommt mit ins Archiv.",
+   "Behoben: „＋ Neuer Bericht“ im Anfänger-Modus überschreibt die Beschreibung nicht mehr, wenn dort nichts geändert wurde.",
+   "Behoben: „Gespeicherte Fälle“ zeigt nach „＋ Neuer Fall“ und „＋ Neuer Bericht“ nicht mehr den alten Fall als aktuell."
+  ],
+  "en": [
+   "Fixed: archiving the open case no longer brings it back to the list as a copy. Its latest state goes into the archive.",
+   "Fixed: “＋ New report” in beginner mode no longer overwrites the description if nothing was changed there.",
+   "Fixed: “Saved cases” no longer shows the old case as current after “＋ New case” and “＋ New report”."
+  ],
+  "fi": [
+   "Korjattu: avoimen tapauksen arkistointi ei enää palauta sitä luetteloon kopiona. Viimeisin tila siirtyy arkistoon.",
+   "Korjattu: ”＋ Uusi raportti” ei enää korvaa kuvausta aloittelijatilassa, jos siellä ei muutettu mitään.",
+   "Korjattu: ”Tallennetut tapaukset” ei enää näytä vanhaa tapausta nykyisenä uuden tapauksen tai raportin aloittamisen jälkeen."
+  ]
+ },
+ {
   "version": "1.19.0",
   "datum": "24.12.2026",
   "de": [

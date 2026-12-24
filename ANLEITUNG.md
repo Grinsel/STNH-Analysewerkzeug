@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.19.0 · Stand 24.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.25.0 · Stand 24.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
 Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -13,7 +13,8 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
 ## 1. Start
 
 - `Starten.bat` doppelklicken. Oben in der Titelleiste steht die Versionsnummer.
-- Rechts oben: Die **Sprachauswahl mit Flagge** (Deutsch, Englisch, Finnisch) schaltet die ganze Oberfläche sofort um (Englisch = britisch). Die KI erklärt danach in
+- **⚙ Einstellungen** oben rechts, in jeder Stufe: Sprache, Design und Ordner (Mod, Stellaris, Logs, Spielstände). ✓ = gefunden.
+- Unter ⚙: Die **Sprachauswahl mit Flagge** (Deutsch, Englisch, Finnisch) schaltet die ganze Oberfläche sofort um (Englisch = britisch). Die KI erklärt danach in
   dieser Sprache, der Forumsbeitrag bleibt Englisch. Debug-Protokoll, Spielstand-Auswertung und CSV bleiben deutsch.
   Übersetzungen verbessern: `sprachen.json` (deutscher Text → `en`, `fi`), danach das Werkzeug neu starten.
 - **Stufe** (rechts oben): **Anfänger** = geführter Ablauf ohne KI (Abschnitt 1.1), **Fortgeschritten** = alle Reiter außer der
@@ -69,6 +70,9 @@ Vier Schritte, kein Ollama, kein Claude:
    (`[ID: #8258]`), zeigt das Werkzeug Klasse, Besitzer, Station und Lagerstätten dieses Planeten samt Definitionen. Es
    meldet auch, wenn die passende Station fehlt oder der Rohstoff für dein Reich ausgeblendet ist
    (`visibility_prerequisite`).
+   **Technologien nachsehen:** Nennt der Fall eine Technologie (Schlüssel wie `tech_…` oder den Namen aus dem Spiel in
+   Anführungszeichen), steht als gesicherter Befund da, ob dein Reich sie erforscht hat. Dafür reicht es, wenn im Bugreport ein
+   Spielstand angehängt ist, bei mehreren zählt der letzte.
 5. **🔎 Im Mod suchen** (ohne KI, wenige Sekunden). Unter **Fundstellen** steht danach, was gefunden wurde:
    Event mit Texten, Auslöser, vergebene Technologien samt `potential`, Log-Zeilen und
    **GESICHERTE BEFUNDE** (Prüfungen ohne KI, z. B. „Platzhalter im Spiel leer“, „$schlüssel$ gibt es nicht“).
@@ -98,6 +102,7 @@ Vier Schritte, kein Ollama, kein Claude:
 7. **Rückfrage an Claude** (unten rechts): nachhaken, widersprechen oder ein Testergebnis nennen („Habe ich getestet,
    der Name bleibt leer“). Claude kennt den bisherigen Verlauf des Falls. Ändert sich die Ursache oder Lösung, übernimmt
    das Werkzeug die neue Fassung. Jede Rückfrage kostet Token.
+   Für lange Fragen: **⤢ Großes Fenster**. Schließen behält den Text, **Strg + Enter** schickt ab.
    Claude bekommt dabei automatisch den **aktuellen Stand**: deine Änderungen in der Testmod (Unterschied zur Beta),
    die Markierungen ✓ / ✗ mit Notiz, Fehlversuche und Log-Zeilen. Claude darf außerdem das Debug-Protokoll des Falls lesen.
    Es reicht also: „Ich habe etwas geändert, schau noch einmal.“ Datei vorher speichern.
@@ -300,6 +305,10 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - `uebersicht.md` im Fall-Ordner – Tabelle aller Runden mit Frage, Urteil und Testergebnissen.
 - `debug\letzte.txt` – zuletzt bearbeiteter Fall. Für Claude im Chat reicht: „Schau in debug\letzte.txt“.
 - **📂 Debug** in der Fehlersuche öffnet den Ordner des aktuellen Falls.
+- **🩺 Absturzbericht** (unten rechts neben dem Verlauf): für Fehler im Werkzeug selbst. Er zeigt die letzten harten Abstürze
+  (`debug\absturz.log`), Hänger ab 15 Sekunden (`debug\haenger.log`), Programmfehler und den Verlauf. Durchsehen, dazuschreiben, was
+  du gerade gemacht hast, kopieren oder speichern und weitergeben. Benutzernamen in Pfaden sind entfernt, versendet wird nichts.
+  Nach einem Absturz fragt das Werkzeug beim nächsten Start danach. Das passiert auch, wenn Windows es beim Herunterfahren beendet.
 
 ## 6. Fälle
 
@@ -310,6 +319,9 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **Reiter 📋 Meldungen**: alle Fälle samt Archiv in einer Tabelle. Oben nach Status filtern oder suchen, Klick auf eine
   Überschrift sortiert. Doppelklick öffnet den Fall (ein archivierter kommt dabei zurück in die Liste). **Markierte auf …**
   ändert den Status mehrerer Fälle auf einmal.
+- **Rechtsklick** in „Meldungen“: Fälle **ins Archiv** verschieben oder **löschen**, auch mehrere auf einmal (Strg oder Umschalt
+  + Klick). Gelöschte Fälle liegen samt Fallordner im Windows-Papierkorb. Vorher kommt eine Rückfrage mit allen Titeln, bei
+  gemeldeten Fällen mit Warnung. Debug-Protokoll und Bugreport-Ordner bleiben.
 - **🔁 Bitte nachtesten?** (Reiter Meldungen, nach jeder neuen Beta): zeigt gemeldete und bestätigte Fälle, deren Dateien sich
   seit der Meldung geändert haben. „selbst geändert“ heißt: genau dieses Event, Objekt oder dieser Text. „nur die Datei geändert“
   heißt: etwas anderes in derselben Datei. Im Spiel nachtesten, dann **✓ Behoben** oder **✗ Noch da** klicken: Die englische Antwort
@@ -317,6 +329,10 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   wieder, wenn sich danach noch einmal etwas ändert.
 - **Schon gemeldet?** Nach der Suche und beim Laden erscheint unter der Liste ein Hinweis, wenn ein anderer Fall (auch
   aus dem Archiv) dieselbe Event-ID oder denselben Schlüssel nennt. Geprüft werden nur deine eigenen Fälle, nicht das Forum.
+- **Fallordner** (`fallordner\<Fall-ID>`): Bilder und Spielstände werden kopiert, sobald du sie anhängst. So bleibt der Stand
+  erhalten, auch wenn das Spiel einen Autosave überschreibt, und Claude darf sie lesen. Für die Dauer einer Anfrage liegt der
+  Spielstand dort entpackt (rund 150 MB), danach wird er gelöscht. In den Bugreport kommt daraus nichts. Nimmst du einen
+  Anhang heraus, verschwindet auch die Kopie.
 - **🗑** verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.
 - Ein Testergebnis (✓/✗) gehört zu dem Fall, in dem du es markierst. Einträge aus anderen Fällen bietet
   „→ Bugreport“ zur Übernahme an.

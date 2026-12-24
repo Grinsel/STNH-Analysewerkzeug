@@ -4,7 +4,7 @@ from __future__ import annotations
 import threading
 import tkinter as tk
 from pathlib import Path
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 import cases as cs
 import modnews
@@ -63,6 +63,7 @@ class CasesPage:
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.open_case())
         self.tree.bind("<Return>", lambda e: self.open_case())
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._show_hint())
+        self.tree.bind("<Button-3>", self._menu)
         self.var_hint = tk.StringVar()
         ttk.Label(page, textvariable=self.var_hint, wraplength=1500, justify="left").pack(anchor="w", pady=(4, 0))
         self.relabel(0)
@@ -188,6 +189,46 @@ class CasesPage:
     def open_link(self):
         if sel := self._chosen():
             self.app.report_page.show_post(sel[0].link)
+
+    def _menu(self, e):
+        """Rechtsklick: gilt für alle markierten Fälle, oder für den Fall unter dem Mauszeiger."""
+        row = self.tree.identify_row(e.y)
+        if not row:
+            return
+        if row not in self.tree.selection():
+            self.tree.selection_set(row)
+        self.tree.focus(row)
+        m = self.menu()
+        try:
+            m.tk_popup(e.x_root, e.y_root)
+        finally:
+            m.grab_release()
+
+    def menu(self) -> tk.Menu:
+        sel, p = [self.shown[i] for i in self.tree.selection() if i in self.shown], self.app.pal
+        m = tk.Menu(self.tree, tearoff=False, bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"],
+                    disabledforeground=p["muted"], relief="flat")
+        one, busy = len(sel) == 1, self.app._busy
+        m.add_command(label=tr("Fall öffnen"), command=self.open_case, state="normal" if one and not busy else "disabled")
+        m.add_command(label=tr("↗ Beitrag"), command=self.open_link, state="normal" if one and sel[0].link else "disabled")
+        m.add_separator()
+        rest = [c for c in sel if not c.archived]
+        m.add_command(label=tr("Ins Archiv") + (f" ({len(rest)})" if len(rest) > 1 else ""), command=lambda: self.archive(rest),
+                      state="normal" if rest and not busy else "disabled")
+        m.add_command(label="🗑 " + tr("Löschen …") + (f" ({len(sel)})" if len(sel) > 1 else ""), command=lambda: self.delete(sel),
+                      state="normal" if sel and not busy else "disabled")
+        return m
+
+    def archive(self, sel: list[cs.Case]):
+        self.app.to_archive([c.file for c in sel])
+        self.fill()
+
+    def delete(self, sel: list[cs.Case]):
+        if not messagebox.askyesno("Fälle löschen", cs.delete_question(sel), icon="warning", default="no"):
+            return
+        for i in self.app.delete_cases(sel):
+            self.hints.pop(i, None)
+        self.fill()
 
     def set_status(self):
         status, sel, app = cs.STATUS[self.cmb_set.current()], self._chosen(), self.app

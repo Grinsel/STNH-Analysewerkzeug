@@ -165,5 +165,16 @@ class Light(unittest.TestCase):
             self.assertTrue(all(re.search(r"\w", table[n][c]) for c in ("en", "fi")))
 
 
+class Delete(unittest.TestCase):
+    def test_question_names_cases_and_warns_only_for_reported(self):
+        draft = cases.Case("2026-12-01_100000", "Entwurf eins", "Entwurf")
+        old = cases.Case("2026-12-02_100000", "Gemeldeter Fall", "", link="https://discord.com/channels/1/2")
+        self.assertNotIn("ACHTUNG", cases.delete_question([draft]))
+        text = cases.delete_question([draft, old])
+        self.assertIn("• 01.12.2026 – Entwurf eins", text)
+        self.assertIn("Davon schon gemeldet: 1.", text)
+        self.assertIn("… und 4 weitere Fälle", cases.delete_question([draft] * 14))
+
+
 if __name__ == "__main__":
     unittest.main()

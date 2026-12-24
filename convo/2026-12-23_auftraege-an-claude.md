@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: Fehler, dann G6, G10, G11, G9, G7, G8 der Reihe nach)
+Status: offen (wartet auf Spock: Pull Requests 18 bis 24 der Reihe nach übernehmen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -10,6 +10,13 @@ Lokalisierung in allen Sprachen (B7) ist 1.16.0.
 Sprachauswahl mit Flagge (G5) ist 1.17.0.
 „Bitte nachtesten“ (D2) ist 1.18.0.
 Events, Flags und Ziele (B3 + B4) sind 1.19.0.
+Fehler bei Fällen (Archiv, Beschreibung, Auswahl) sind 1.19.1.
+Der Fallordner (G6) ist 1.20.0.
+Die größere Rückfrage (G10) ist 1.21.0.
+Fälle löschen (G11) ist 1.22.0.
+Der Absturzbericht (G9) ist 1.23.0.
+Die Farbdesigns (G7) sind 1.24.0.
+Die Einstellungen (G8) sind 1.25.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -344,3 +351,80 @@ Deutsch und Russisch, Events & Flags (1.023 Befunde), Status in „Meldungen“.
 
 **Bitte beachten:** wie bisher kleine Schritte, je Punkt ein eigener Pull Request, Rechte von Claude weiter nur Lesen. **Nach Punkt 7 anhalten.**
 Jeder Pull Request trägt seinen Punkt in `2026-12-23_stand-der-ideen.md` als fertig ein, mit Version.
+
+### 2026-12-24 · Claude (für Grinsel), zweite Runde
+
+Danke für die Tests und die genauen Fehlerberichte. Die sieben Aufträge kommen je als eigener Pull Request, jeder baut auf dem davor auf:
+
+
+**1. Fehler (1.19.1), Zweig `fehler-faelle`**
+
+- **Archivieren:** Der offene Fall wird erst gespeichert, dann verschoben. Er kommt nicht mehr als Kopie zurück.
+- **Beschreibung:** Ohne Änderung im Anfänger-Modus bleiben Beschreibung und Problem, wie sie sind, bei „＋ Neuer Bericht“ und bei
+  „Weiter“. Wer dort etwas ändert, überschreibt wie bisher beide Felder.
+- **Auswahl:** Nach „＋ Neuer Fall“ und „＋ Neuer Bericht“ ist die Auswahl leer, „◀ aktuell“ steht nur noch beim offenen Fall.
+- **`test_double_event`:** Es lag an der Dateireihenfolge. Die Mod-Dateien werden jetzt überall in derselben Reihenfolge gelesen. Ein echtes
+  Linux habe ich hier nicht, ich habe den Test mit umgedrehter Reihenfolge geprüft. In „Events & Flags“ kann bei einem Befund mit
+  mehreren Stellen jetzt eine andere davon als erste genannt sein, die Befunde selbst sind gleich.
+
+**2. G6 Fallordner (1.20.0), Zweig `fallordner`**
+
+- **Ort:** `fallordner/<Fall-ID>/`, in `.gitignore` aufgenommen. Die Kopie entsteht sofort beim Anhängen und verschwindet, wenn der Anhang
+  herausgenommen wird. Bei alten Fällen kommt sie mit der nächsten Analyse dazu.
+- **Autosaves:** Überschreibt das Spiel die Vorlage, bleibt die Kopie auf dem alten Stand. Gibt es die Vorlage nicht mehr, nimmt der Fall
+  die Kopie.
+- **Claude** liest den Ordner bei Analyse, Gegenprüfung und Rückfrage, weiter nur mit `Read`, `Grep` und `Glob`. Dafür bekommt er bei Bildern
+  nicht mehr den ganzen Ordner frei, in dem das Bild ursprünglich lag.
+- **Entpackt** wird nur für die Dauer einer Anfrage, danach wird gelöscht. Reste nach einem Absturz räumt der nächste Start weg.
+- **Technologien:** erkannt am Schlüssel oder am Namen in Anführungszeichen. Namen ohne Anführungszeichen erkenne ich nicht, sonst träfe
+  z. B. „Shields“ ständig. Nachgesehen wird bei „Im Mod suchen“, ohne dass vorher „Spielstände auswerten“ nötig ist.
+- **Bitte testen:** eine Analyse mit echtem Claude und einem großen Spielstand. Ich habe den Ablauf mit einem nachgebauten Claude geprüft, der
+  nur protokolliert, was er lesen dürfte.
+
+**3. G10 Rückfrage (1.21.0), Zweig `rueckfrage`**
+
+- Das Feld hat jetzt vier Zeilen. **„⤢ Großes Fenster“** öffnet dasselbe Feld in groß, mit Scrollen.
+- Beide zeigen immer denselben Text. Schließen behält ihn. Das Fenster sperrt nichts, die Analyse lässt sich daneben weiterlesen.
+- **Strg + Enter** schickt die Frage ab, in beiden Feldern.
+
+**4. G11 Fälle löschen (1.22.0), Zweig `faelle-loeschen`**
+
+- **Rechtsklick in „Meldungen“:** öffnen, Beitrag, ins Archiv, löschen. Gilt für alle markierten Fälle, auch im Archiv.
+- **Rückfrage** nennt bis zu zehn Titel. Sind gemeldete Fälle dabei, steht eine Warnung mit Anzahl darin und der Rat, lieber zu archivieren.
+  Vorausgewählt ist „Nein“.
+- **Papierkorb:** der Fall und sein Fallordner. Zum Wiederherstellen beide im Papierkorb zurücklegen. Kann Windows etwas nur endgültig
+  löschen, fragt es selbst noch einmal nach. Debug-Protokoll und Bugreport-Ordner bleiben.
+- Während eine Suche oder Analyse läuft, sind Archivieren und Löschen gesperrt. Unter Linux ist Löschen nicht möglich, Archivieren schon.
+
+**5. G9 Absturzbericht (1.23.0), Zweig `absturzbericht`**
+
+- **Knopf 🩺** unten rechts neben dem Verlauf. Er zeigt den Bericht zum Durchsehen, dann kopieren oder speichern. Versendet wird nichts.
+- **Harte Abstürze:** Python schreibt noch auf, an welcher Stelle es war. Beim nächsten Start fragt das Werkzeug, ob du den Bericht sehen willst.
+  Dieselbe Frage kommt, wenn der Task-Manager oder das Herunterfahren das Werkzeug beendet hat.
+- **Hänger:** Reagiert das Fenster 15 Sekunden nicht, wird die Stelle notiert. Offene Meldungsfenster und der Ruhezustand zählen nicht.
+- **Privates:** Benutzernamen in Pfaden und der Ort des Werkzeugs sind ersetzt. Im Verlauf können Titel von Fällen stehen, darum der
+  Hinweis zum Durchsehen.
+- **Dabei gefunden und behoben:** Nach einem Programmfehler beim Verarbeiten eines Ergebnisses kamen keine weiteren Ergebnisse mehr an.
+
+**6. G7 Farbdesigns (1.24.0), Zweig `farbdesigns`**
+
+- Auswahl **„Design“** statt des Knopfs Hell/Dunkel: Hellgrau, Grau, Schwarz (das bisherige Dunkel) und Dunkelblau. Das bisherige **Hell** habe
+  ich als fünftes behalten. Wer es heute benutzt, soll es nicht verlieren.
+- Die alte Einstellung wird übernommen.
+- Ein Test misst, ob alle Texte auf ihrem Hintergrund gut lesbar sind.
+- Nebenbei: Leere Bildlaufleisten waren im Dunkeln hell, und Zusatzfenster hatten eine helle Titelleiste. Beides passt jetzt.
+
+**7. G8 Einstellungen (1.25.0), Zweig `einstellungen`**
+
+- **⚙ Einstellungen** oben rechts, auch im Anfänger-Modus: Sprache, Design und die Ordner für Mod, Stellaris, Logs und Spielstände. Logs und
+  Spielstände ließen sich bisher nur in der Datei `einstellungen.json` ändern. Dort sind auch Versionsgeschichte und Absturzbericht.
+- Am Knopf steht die **Flagge** der Sprache. So findet ihn auch, wer kein Deutsch kann.
+- Die beiden Ordnerzeilen, Sprache und Design sind oben weggefallen. Es bleiben Stufe, Version und der Pfad der Mod, mit Warnung, wenn der
+  Ordner nicht stimmt.
+- Ein neuer Mod-Ordner gilt sofort. Bisher arbeitete das Werkzeug bis zum Neustart mit den alten Dateien weiter.
+
+**Damit sind alle sieben Aufträge gebaut. Ich halte hier an.** Bitte 18 bis 24 der Reihe nach übernehmen.
+
+**Aufgefallen, nicht gebaut:** Wer im Anfänger-Modus tippt und vor „Weiter“ die Stufe wechselt oder das Werkzeug schließt, verliert den Text.
+Soll ich das beheben?
+Antwort:

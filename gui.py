@@ -21,6 +21,7 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
 import zlib
 import tkinter as tk
 import urllib.error
@@ -31,9 +32,11 @@ from tkinter import ttk, filedialog, messagebox
 import auditpage
 import beginner
 import bugsearch
+import casefiles
 import cases
 import casespage
 import chain
+import crash
 import deps
 import depspage
 import errorlog
@@ -47,13 +50,15 @@ import logpage
 import logs
 import pages
 import scanner
+import settings
 import textpage
+import winhelp
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.19.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.25.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
-PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
+PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
 DEFAULTS = {
     "mod_root": str(PARADOX / "mod" / "newhorizons"),
@@ -79,7 +84,7 @@ DEFAULTS = {
         "beta-orga & debug": "orion1988", "discord": "carré"},
     "claude_timeout_s": 600,
     "claude_timeout_complex_s": 1800,   # Haken „Komplexes Thema“
-    "dark": True,
+    "theme": "black",            # light, lightgray, gray, black, blue
     "lang": "de",                # Oberfläche: de, en (britisch), fi
 }
 
@@ -117,13 +122,25 @@ KAT_EN = {
     "Job": "Job", "Traditionskategorie": "Tradition category", "Übersetzung": "Translation", "Datei": "File",
 }
 
+# Farbdesigns. „Schwarz“ ist das frühere Dunkel. DARK: Titelleiste und Zeilenfarben in der dunklen Fassung
+THEME_NAMES = {"light": "Hell", "lightgray": "Hellgrau", "gray": "Grau", "black": "Schwarz", "blue": "Dunkelblau"}
+DARK = ("gray", "black", "blue")
 THEMES = {
     "light": dict(bg="#f3f3f3", fg="#1b1b1b", field="#ffffff", border="#c8c8c8", sel="#cce4ff",
                   selfg="#000000", head="#e6e6e6", muted="#555555", accent="#1f4e79", hit="#ffe08a",
                   ok="#1e7e34", bad="#a71d2a", warn="#b35900", button="#e4e4e4", active="#d6d6d6"),
-    "dark": dict(bg="#1e1f22", fg="#e3e3e3", field="#2b2d31", border="#3b3d44", sel="#3d5a80",
-                 selfg="#ffffff", head="#2f3136", muted="#a0a0a0", accent="#79b8ff", hit="#6b5a00",
-                 ok="#3fb950", bad="#f85149", warn="#e3a33a", button="#33353b", active="#40434a"),
+    "lightgray": dict(bg="#d2d5d8", fg="#141414", field="#e3e5e8", border="#a5aab0", sel="#a6caf0",
+                      selfg="#000000", head="#c4c8cc", muted="#41454a", accent="#123f66", hit="#ffd766",
+                      ok="#125220", bad="#8a1220", warn="#713700", button="#c2c6ca", active="#b1b6bb"),
+    "gray": dict(bg="#3a3c40", fg="#f1f1f1", field="#46494e", border="#5f636a", sel="#4a6d99",
+                 selfg="#ffffff", head="#4c4f55", muted="#c3c6cb", accent="#a3cfff", hit="#776400",
+                 ok="#7ee08d", bad="#ffaba6", warn="#f4c377", button="#50545a", active="#5f646c"),
+    "black": dict(bg="#1e1f22", fg="#e3e3e3", field="#2b2d31", border="#3b3d44", sel="#3d5a80",
+                  selfg="#ffffff", head="#2f3136", muted="#a0a0a0", accent="#79b8ff", hit="#6b5a00",
+                  ok="#3fb950", bad="#f85149", warn="#e3a33a", button="#33353b", active="#40434a"),
+    "blue": dict(bg="#0b1424", fg="#dfe7f3", field="#121e33", border="#26385a", sel="#27528a",
+                 selfg="#ffffff", head="#172642", muted="#93a4bf", accent="#7db7ff", hit="#5c5200",
+                 ok="#45c463", bad="#ff7b74", warn="#e8ad4c", button="#1a2b4a", active="#25395f"),
 }
 
 
@@ -137,13 +154,19 @@ MODES = {"anfaenger": "Anfänger", "fortgeschritten": "Fortgeschritten", "expert
 def load_config() -> dict:
     cfg = dict(DEFAULTS)
     try:
-        cfg.update(json.loads(CONFIG_FILE.read_text(encoding="utf-8")))
+        saved = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+        if "theme" not in saved and "dark" in saved:    # bis 1.23 gab es nur Hell und Dunkel
+            saved["theme"] = "black" if saved["dark"] else "light"
+        cfg.update(saved)
+        cfg.pop("dark", None)
     except FileNotFoundError:
         cfg["mode"] = "anfaenger"                       # erster Start
     except (OSError, ValueError):
         pass
     if cfg["mode"] not in MODES:
         cfg["mode"] = "experte"
+    if cfg["theme"] not in THEMES:
+        cfg["theme"] = DEFAULTS["theme"]
     cfg.update(locate.settings(cfg))                    # sucht nur Ordner, die es unter dem eingetragenen Pfad nicht gibt
     return cfg
 
@@ -378,6 +401,9 @@ class App(tk.Tk):
         super().__init__()
         self.journal = journal.Journal(APP_DIR)        # Debug-Protokoll je Fall (Ordner debug)
         self._case_id = ""
+        self.files = casefiles.CaseFiles(APP_DIR / "fallordner")     # Bilder und Spielstände je Fall, für die KI
+        self.files.tidy()
+        self._ai_case, self._loading = "", False
         self.title(f"STNH Werkzeug {VERSION} – Lokalisierung & Fehlersuche")
         self.scale = self.winfo_fpixels("1i") / 96.0
         self.mode = self.cfg["mode"]
@@ -463,8 +489,9 @@ class App(tk.Tk):
         return self.REVIEWERS[i] if i >= 0 else "lokal"
 
     def _mark_language(self):
-        for picker in (self.lang_picker, self.beginner.lang_picker):
-            picker.show()
+        for b in self.gears:
+            b.configure(image=self._flags[lang.current])
+        self._relabel_settings()
 
     def set_language(self, code: str):
         if code == lang.current:
@@ -481,10 +508,7 @@ class App(tk.Tk):
         self._fill_tree()
         for iid in self.bug_tree.get_children():
             self.bug_tree.set(iid, "art", tr(self.bug_hits[int(iid)].art))
-        case = self.cmb_cases.current()
         self.refresh_cases()
-        if case >= 0:
-            self.cmb_cases.current(case)
         self.testmod_page.refresh()
         self.news_page.fill()
         self.text_page.relabel()
@@ -541,7 +565,11 @@ class App(tk.Tk):
     # ======================================================================
     @property
     def pal(self) -> dict:
-        return THEMES["dark" if self.cfg.get("dark") else "light"]
+        return THEMES[self.cfg["theme"]]
+
+    @property
+    def dark(self) -> bool:
+        return self.cfg["theme"] in DARK
 
     def apply_theme(self):
         p, s = self.pal, self.style
@@ -592,6 +620,8 @@ class App(tk.Tk):
         for orient in ("Vertical", "Horizontal"):
             s.configure(f"{orient}.TScrollbar", background=p["button"], troughcolor=p["bg"],
                         bordercolor=p["bg"], arrowcolor=p["fg"], lightcolor=p["button"], darkcolor=p["button"])
+            s.map(f"{orient}.TScrollbar", background=[("disabled", p["bg"]), ("active", p["active"])],
+                  arrowcolor=[("disabled", p["border"])])
         s.configure("TProgressbar", background=p["accent"], troughcolor=p["field"])
 
         for lb in getattr(self, "texts_extra", []):
@@ -608,33 +638,49 @@ class App(tk.Tk):
             ([self.audit_page.tree] if hasattr(self, "audit_page") else [])
         for tree in trees:
             for st, (_, light, dark, _) in STATUS_INFO.items():
-                tree.tag_configure(st, background=dark if self.cfg.get("dark") else light, foreground=p["fg"])
+                tree.tag_configure(st, background=dark if self.dark else light, foreground=p["fg"])
             tree.tag_configure("Text", foreground=p["accent"])
             tree.tag_configure("Skript", foreground=p["fg"])
             tree.tag_configure("Event", foreground=p["warn"])
             tree.tag_configure("Objekt", foreground=p["warn"])
             tree.tag_configure("Log", foreground=p["bad"])
-        self.btn_theme.configure(text="☀ Hell" if self.cfg.get("dark") else "🌙 Dunkel")
-        self._dark_titlebar()
+        self._show_mod()
+        self._relabel_settings()
+        for w in self._widgets(self):                        # schon einmal geöffnete Auswahllisten
+            if isinstance(w, ttk.Combobox) and self.tk.eval(f"winfo exists {w}.popdown.f.l") == "1":
+                self.tk.call(f"{w}.popdown.f.l", "configure", "-background", p["field"], "-foreground", p["fg"],
+                             "-selectbackground", p["sel"], "-selectforeground", p["selfg"])
+        for win in [self] + [w for w in self.winfo_children() if isinstance(w, tk.Toplevel)]:
+            self._dark_titlebar(win)
         self._on_engines(getattr(self, "_engines", ([], False)))
 
-    def _dark_titlebar(self):
+    @classmethod
+    def _widgets(cls, w):
+        for c in w.winfo_children():
+            yield c
+            yield from cls._widgets(c)
+
+    def _dark_titlebar(self, win):
         if sys.platform != "win32":
             return
         try:
             import ctypes
-            self.update_idletasks()
-            hwnd = ctypes.windll.user32.GetParent(self.winfo_id())
-            val = ctypes.c_int(1 if self.cfg.get("dark") else 0)
+            win.update_idletasks()
+            hwnd = ctypes.windll.user32.GetParent(win.winfo_id())
+            val = ctypes.c_int(1 if self.dark else 0)
             for attr in (20, 19):  # DWMWA_USE_IMMERSIVE_DARK_MODE (neu/alt)
                 ctypes.windll.dwmapi.DwmSetWindowAttribute(hwnd, attr, ctypes.byref(val), ctypes.sizeof(val))
         except (AttributeError, OSError):
             pass
 
-    def toggle_theme(self):
-        self.cfg["dark"] = not self.cfg.get("dark")
+    def set_theme(self, name: str):
+        self.cfg["theme"] = name
         save_config(self.cfg)
         self.apply_theme()
+        self.report_page.preview()                           # Ampel und Hinweise tragen ihre Farbe selbst
+        self.show_earlier()
+        if self.mode == "anfaenger":
+            self.beginner.relabel()
 
     # ======================================================================
     # Layout
@@ -644,22 +690,17 @@ class App(tk.Tk):
         top.pack(fill="x")
         self.var_mod = tk.StringVar(value=self.cfg["mod_root"])
         self.var_game = tk.StringVar(value=self.cfg["game_root"])
-        for row, (label, var) in enumerate((("Mod-Ordner", self.var_mod), ("Stellaris", self.var_game))):
-            ttk.Label(top, text=label).grid(row=row, column=0, sticky="w", pady=2, padx=(0, 8))
-            ttk.Entry(top, textvariable=var).grid(row=row, column=1, sticky="ew", pady=2)
-            ttk.Button(top, text="…", width=3, command=lambda v=var: self._pick(v)).grid(row=row, column=2, padx=4)
-        top.columnconfigure(1, weight=1)
-        self.btn_theme = ttk.Button(top, text="🌙 Dunkel", command=self.toggle_theme)
-        self.btn_theme.grid(row=0, column=3, rowspan=2, padx=(10, 0), sticky="ns")
-        # Sprache und Version
-        lf = ttk.Frame(top)
-        lf.grid(row=0, column=4, padx=(10, 0), sticky="ew")
         self._flags = {code: lang.flag(self, code, int(14 * self.scale)) for code in lang.LANGS}   # Referenz halten
-        self.lang_picker = lang.Picker(lf, self._flags, self.set_language, lambda: self.pal)
-        self.lang_picker.pack(side="left")
-        self.btn_version = ttk.Button(top, text=f"ℹ Version {VERSION} – was ist neu?", command=self.show_versions)
-        self.btn_version.grid(row=1, column=4, padx=(10, 0), pady=(3, 0), sticky="ew")
-        ttk.Label(lf, text="Stufe:").pack(side="left", padx=(10, 4))
+        self._settings = None
+        self.gears: list[ttk.Button] = []
+        self.gear(top).pack(side="right")
+        self.version_button(top).pack(side="right", padx=8)
+        lf = ttk.Frame(top)
+        lf.pack(side="right", padx=8)
+        ttk.Label(lf, text="Stufe:").pack(side="left", padx=(0, 4))
+        self.lbl_mod = ttk.Label(top)                        # Ordner ändern: ⚙ Einstellungen
+        self.lbl_mod.pack(side="left")
+        self.var_mod.trace_add("write", lambda *_: self._show_mod())
         self.cmb_mode = ttk.Combobox(lf, state="readonly", width=15, values=[tr(x) for x in MODES.values()])
         self.cmb_mode.bind("<<ComboboxSelected>>", lambda e: self._mode_chosen())
         self.cmb_mode.pack(side="left")
@@ -691,8 +732,10 @@ class App(tk.Tk):
         ttk.Label(logf, text="Verlauf", style="Muted.TLabel").pack(side="left", anchor="n", padx=(0, 6))
         self.txt_log = self._textbox(logf, height=3)
         self.txt_log.master.pack(side="left", fill="x", expand=True)
-        ttk.Button(logf, text="📋", width=3, command=lambda: self.copy_text(self.txt_log)).pack(side="left",
-                                                                                         anchor="n", padx=6)
+        side = ttk.Frame(logf)
+        side.pack(side="left", anchor="n", padx=6)
+        ttk.Button(side, text="📋", width=3, command=lambda: self.copy_text(self.txt_log)).pack()
+        ttk.Button(side, text="🩺", width=3, command=self.show_crash_report).pack()
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
 
         self.main = ttk.Notebook(self, style="Big.TNotebook")
@@ -886,9 +929,15 @@ class App(tk.Tk):
         ask = ttk.Frame(right)
         ask.pack(side="bottom", fill="x", pady=(6, 0))
         ttk.Label(ask, text="Rückfrage an Claude:").pack(side="left", anchor="n")
-        self.btn_ask = ttk.Button(ask, text="☁ Fragen", command=self.ask_claude)
-        self.btn_ask.pack(side="right", anchor="n")          # vor dem Textfeld packen, sonst wird er verdrängt
-        self.txt_ask = self._textbox(ask, height=2, mono=False)
+        side = ttk.Frame(ask)
+        side.pack(side="right", anchor="n")                  # vor dem Textfeld packen, sonst wird er verdrängt
+        self.btn_ask = ttk.Button(side, text="☁ Fragen", command=self.ask_claude)
+        self.btn_ask.pack(fill="x")
+        ttk.Button(side, text="⤢ Großes Fenster", command=self.ask_window).pack(fill="x", pady=(4, 0))
+        self.txt_ask = self._textbox(ask, height=4, mono=False)
+        self.txt_ask.configure(width=30)                     # wächst mit; breiter verdrängt er in schmalen Fenstern den Bildlauf
+        self.txt_ask.bind("<Control-Return>", lambda e: self._ask_key())
+        self._ask_win = None
         self.txt_ask.master.pack(side="left", fill="x", expand=True, padx=6)
         self.bug_nb = ttk.Notebook(right)
         self.bug_nb.pack(fill="both", expand=True)
@@ -966,6 +1015,54 @@ class App(tk.Tk):
         self.nb.add(self.txt_ai.master, text="KI-Analyse")
         self.txt_de, self.txt_en = self._report_tab(self.nb)
 
+    # ---------- Einstellungen ----------
+    def gear(self, parent) -> ttk.Button:
+        """Knopf zu den Einstellungen. Die Flagge zeigt die Sprache, auch wer kein Deutsch kann, findet sie so."""
+        b = ttk.Button(parent, text="⚙ Einstellungen", compound="right", image=self._flags[lang.current], command=self.show_settings)
+        self.gears.append(b)
+        return b
+
+    def version_button(self, parent) -> ttk.Button:
+        return ttk.Button(parent, text=f"ℹ Version {VERSION} – was ist neu?", command=self.show_versions)
+
+    def show_settings(self):
+        if self._settings and self._settings.winfo_exists():
+            self._settings.lift()
+            return
+        self._settings = settings.Settings(self, THEME_NAMES)
+        self._dark_titlebar(self._settings)
+
+    def _relabel_settings(self):
+        if self._settings and self._settings.winfo_exists():
+            self._settings.relabel()
+
+    def set_folder(self, key: str, path: str) -> bool:
+        """Ordner aus den Einstellungen übernehmen. False, solange gerade darin gelesen wird."""
+        if path == self.cfg.get(key, ""):
+            return True
+        if self._busy:
+            self.var_info.set("Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
+            return False
+        self.cfg[key] = path
+        save_config(self.cfg)
+        if key in ("mod_root", "game_root"):
+            self.index = self.search = None                  # gelesene Dateien gehören zum alten Ordner
+            self.version = ""
+            self.check_mod_version()
+            self._refresh_loc_langs()
+        else:
+            self.report_page.refresh_logs()
+            self.log_page.refresh()
+        if self.mode == "anfaenger" and self.beginner.step == 0:
+            self.beginner.go(0)                              # Hinweis auf fehlende Ordner nachführen
+        return True
+
+    def _show_mod(self):
+        path = self.var_mod.get()
+        ok = settings.folder_ok(path, "localisation")
+        self.lbl_mod.configure(text=f"Mod: {path}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
+                               foreground=self.pal["muted" if ok else "warn"])
+
     def _pick(self, var: tk.StringVar):
         d = filedialog.askdirectory(initialdir=var.get() or None)
         if d:
@@ -981,7 +1078,56 @@ class App(tk.Tk):
                 getattr(self, f"_on_{kind}")(payload)
         except queue.Empty:
             pass
-        self.after(100, self._poll)
+        finally:                                             # auch nach einem Programmfehler: sonst bliebe das Werkzeug stehen
+            self.after(100, self._poll)
+
+    # ---------- Absturzbericht ----------
+    def watch(self, run: crash.Run, ended_badly: int):
+        """Lebenszeichen geben, damit Hänger auffallen, und nach einem Absturz den Bericht anbieten."""
+        run.on_hang = lambda secs: self.q.put(("info", f"Das Werkzeug hat {secs:.0f} Sekunden nicht reagiert. Einzelheiten: 🩺 Absturzbericht."))
+
+        def alive():
+            run.beat()
+            self.after(500, alive)
+        alive()
+        if ended_badly:
+            self.after(1500, self._offer_report)
+
+    def _offer_report(self):
+        if messagebox.askyesno("Absturzbericht", "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\n"
+                                                 "Absturzbericht ansehen? Du kannst ihn kopieren und weitergeben. Versendet wird nichts."):
+            self.show_crash_report()
+
+    def show_crash_report(self):
+        """Bericht über das Werkzeug selbst: erst ansehen, dann kopieren oder speichern."""
+        history = self.txt_log.get("1.0", "end")
+        text = crash.build(APP_DIR, VERSION, self.report_page.system_here(), str(self.tk.call("info", "patchlevel")), history)
+        win = tk.Toplevel(self)
+        win.title("Absturzbericht")
+        win.geometry(f"{int(900 * self.scale)}x{int(600 * self.scale)}")
+        win.transient(self)
+        body = ttk.Frame(win, padding=12)
+        body.pack(fill="both", expand=True)
+        ttk.Label(body, style="Muted.TLabel", wraplength=int(860 * self.scale), justify="left",
+                  text="Für Fehler im Werkzeug selbst. Benutzernamen in Pfaden sind entfernt. Bitte kurz durchsehen und dazuschreiben, was "
+                       "du gerade gemacht hast. Es wird nichts versendet.").pack(anchor="w", pady=(0, 8))
+        row = ttk.Frame(body)
+        row.pack(side="bottom", fill="x", pady=(10, 0))
+        t = self._textbox(body)
+        t.master.pack(fill="both", expand=True)
+        t.insert("1.0", text)
+        win.bind("<Destroy>", lambda e: e.widget is t and t in self.texts and self.texts.remove(t))
+        ttk.Button(row, text="📋 Kopieren", style="Accent.TButton", command=lambda: self.copy_text(t)).pack(side="right")
+        ttk.Button(row, text="💾 Speichern …", command=lambda: self._save_report(win, t.get("1.0", "end-1c"))).pack(side="right", padx=8)
+        win.bind("<Escape>", lambda e: win.destroy())
+        self.apply_theme()
+
+    def _save_report(self, win, text: str):
+        f = filedialog.asksaveasfilename(parent=win, defaultextension=".txt", filetypes=[("Text", "*.txt")],
+                                         initialfile=f"absturzbericht_{time.strftime('%Y-%m-%d_%H%M')}.txt")
+        if f:
+            Path(f).write_text(text, encoding="utf-8")
+            self.var_info.set(f"Gespeichert: {f}")
 
     def _set_busy(self, busy: bool, msg: str = ""):
         self._busy = busy
@@ -1285,6 +1431,7 @@ class App(tk.Tk):
                 self._set_text(self.txt_de, report_de(cur, self.version, ctx, self.scan_lang) + "\n\n— KI-Analyse —\n" + de)
                 if en:
                     self._set_text(self.txt_en, en)
+        self._ai_case, self._extra_dirs = "", []        # gehört zu keinem Fall
         self.run_ai(engine, build_loc_prompt(f, ctx, self.scan_lang), self.txt_ai, self.badge_loc, done)
 
     # ======================================================================
@@ -1301,6 +1448,27 @@ class App(tk.Tk):
         self.var_image.set("")
         self.lbl_thumb.configure(image="")
         self._thumb = None
+        self.sync_files()
+
+    def kept(self, path: str) -> Path:
+        """Anhang eines gespeicherten Falls: die Vorlage, oder ihre Kopie im Fallordner, wenn es die Vorlage nicht mehr gibt."""
+        p = Path(path or "?")
+        return p if p.is_file() or not self.case_id(create=False) else self.files.copies(self._case_id).get(str(path), p)
+
+    def sync_files(self, again: list[Path] = ()):
+        """Fallordner nachführen, wenn ein Bild oder Spielstand dazukommt oder entfernt wird."""
+        if self._loading or not hasattr(self, "report_page"):
+            return
+        r, image = self.report_page, self.var_image.get().strip()
+        wanted = list(dict.fromkeys(([Path(image)] if image else []) + r.shots + r.saves))
+        if not wanted and not self.case_id(create=False):
+            return
+        try:
+            failed = self.files.sync(self.case_id(), wanted, again)
+        except OSError as exc:
+            failed = [str(exc)]
+        if failed:
+            self.var_info.set(f"Nicht in den Fallordner kopiert: {', '.join(failed)}")
 
     def set_image(self, path: Path, auto_read: bool = True):
         self.var_image.set(str(path))
@@ -1311,6 +1479,7 @@ class App(tk.Tk):
             self.lbl_thumb.configure(image=self._thumb)
         except tk.TclError:
             self.lbl_thumb.configure(image="")
+        self.sync_files()
         if not auto_read or self.mode == "anfaenger":
             return
         vision = self.cfg.get("vision_model", "")
@@ -1478,6 +1647,9 @@ class App(tk.Tk):
         mod, game = self._paths()
         self._set_busy(True, "Suche im Mod …")
         states = self._save_states
+        attached = self.report_page.saves[-1:]
+        if attached and self.case_id(create=False):           # die Kopie: Das Spiel überschreibt Autosaves
+            attached = [self.files.copies(self.case_id()).get(str(attached[0]), attached[0])]
 
         def work():
             try:
@@ -1534,7 +1706,11 @@ class App(tk.Tk):
                 log_as_hits = [bugsearch.Hit("Log", h.file, h.text, h.file, h.line, 0) for h in log_hits]
                 saves = None                          # Befunde aus den Spielständen auf den neuen Stand des Falls bringen
                 try:
-                    saves = savediff.report(states, named, ctx, mod, game) if states else None
+                    look = states
+                    if not look and attached and savediff.tech_names(named, mod, game, self.index):
+                        self.q.put(("info", "Sehe im Spielstand nach …"))
+                        look = [savediff.load(attached[0])]
+                    saves = savediff.report(look, named, ctx, mod, game, self.index) if look else None
                 except Exception as exc:  # noqa: BLE001
                     self.q.put(("info", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
                 self.q.put(("bug_done", (ev_hits + loc_hits, script_hits + log_as_hits, ctx, facts, saves)))
@@ -1656,11 +1832,15 @@ class App(tk.Tk):
         image = self.var_image.get().strip()
         if image and not Path(image).is_file():
             image = ""
+        self.sync_files()
+        self._ai_case = self.case_id()
+        copies = {str(c) for c in self.files.copies(self._ai_case).values()}
+        image = str(self.files.copies(self._ai_case).get(image, image)) if engine == "claude" else image
         desc, task_lines = bugsearch.split_task(desc)
         task = "\n".join([self.var_task.get().strip()] + task_lines).strip()
         prompt = bugsearch.build_bug_prompt(desc, ctx, with_tools=(engine != "ollama"),
                                             image=image if engine == "claude" else "", task=task, complex_topic=hard)
-        self._extra_dirs = [str(Path(image).parent)] if (image and engine == "claude") else []
+        self._extra_dirs = [str(Path(image).parent)] if (image and engine == "claude" and image not in copies) else []
         if engine == "claude" and getattr(self, "_last_bug_analysis", ""):     # zweite Analyse: Teststand mitgeben
             prompt += self._case_state()
             self._extra_dirs += self._state_dirs()
@@ -1813,11 +1993,12 @@ class App(tk.Tk):
         self._set_busy(True, "Lese Spielstände …")
         ctx, case_text = self._bug_ctx_text, self._case_text()
         mod, game = self._paths()
+        index = self.index
 
         def work():
             try:
                 states = savediff.in_order([savediff.load(p) for p in paths])
-                self.q.put(("saves_done", (states, *savediff.report(states, case_text, ctx, mod, game))))
+                self.q.put(("saves_done", (states, *savediff.report(states, case_text, ctx, mod, game, index))))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
         threading.Thread(target=work, daemon=True).start()
@@ -1836,6 +2017,7 @@ class App(tk.Tk):
         self._show_saves()
         for s in states:
             self.report_page.add_save(s.path)
+        self.sync_files(again=[s.path for s in states])       # Kopie = der Stand, der gerade ausgewertet wurde
         a, b = states[0], states[-1]
         self.jlog("Spielstände ausgewertet", "\n".join(f"- GESICHERTER BEFUND: {f}" for f in facts),
                   meta={"Vorher": str(a.path), "Nachher": str(b.path)} if a is not b else {"Spielstand": str(a.path)},
@@ -1916,6 +2098,60 @@ class App(tk.Tk):
                 + ". Die Beta im aktuellen Ordner enthält die Änderungen der Testmod NICHT.")
 
     # ---------- Rückfrage an Claude ----------
+    def _ask_key(self):
+        if not self._busy:
+            self.ask_claude()
+        return "break"                                       # sonst käme noch ein Zeilenumbruch in die Frage
+
+    def ask_window(self):
+        """Dasselbe Feld in groß. Beide zeigen immer denselben Text."""
+        if self._ask_win and self._ask_win.winfo_exists():
+            self._ask_win.lift()
+            return
+        win = self._ask_win = tk.Toplevel(self)
+        win.title("Rückfrage an Claude")
+        win.geometry(f"{int(860 * self.scale)}x{int(560 * self.scale)}")
+        win.minsize(int(420 * self.scale), int(240 * self.scale))
+        win.transient(self)
+        body = ttk.Frame(win, padding=12)
+        body.pack(fill="both", expand=True)
+        row = ttk.Frame(body)
+        row.pack(side="bottom", fill="x", pady=(10, 0))
+        btn = ttk.Button(row, text="☁ Fragen", style="Accent.TButton")
+        btn.pack(side="right")
+        ttk.Button(row, text="Schließen", command=win.destroy).pack(side="right", padx=8)
+        ttk.Label(row, text="Strg + Enter = fragen. Schließen behält den Text.", style="Muted.TLabel").pack(side="left")
+        t = self._textbox(body, mono=False)
+        t.master.pack(fill="both", expand=True)
+        win.bind("<Destroy>", lambda e: e.widget is t and t in self.texts and self.texts.remove(t))
+        self.apply_theme()
+        self._mirror(self.txt_ask, t)
+        self._mirror(t, self.txt_ask)
+        t.insert("1.0", self.txt_ask.get("1.0", "end-1c"))
+
+        def send(*_):
+            if not self._busy:
+                self.ask_claude()
+                if self._busy:                               # nur wenn die Frage wirklich unterwegs ist
+                    win.destroy()
+            return "break"
+        btn.configure(command=send)
+        t.bind("<Control-Return>", send)
+        win.bind("<Escape>", lambda e: win.destroy())
+        t.focus_set()
+
+    @staticmethod
+    def _mirror(a: tk.Text, b: tk.Text):
+        """Änderungen in a nach b übernehmen, egal ob getippt, diktiert oder eingefügt."""
+        def changed(_):
+            if a.edit_modified():
+                a.edit_modified(False)
+                if b.winfo_exists() and a.get("1.0", "end-1c") != b.get("1.0", "end-1c"):
+                    b.delete("1.0", "end")
+                    b.insert("1.0", a.get("1.0", "end-1c"))
+        a.bind("<<Modified>>", changed)
+        a.edit_modified(False)
+
     def ask_claude(self):
         """Stellt Claude eine weitere Frage zum Fall. Läuft die alte Sitzung noch, kennt Claude den Verlauf."""
         question = self.txt_ask.get("1.0", "end").strip()
@@ -1942,6 +2178,8 @@ class App(tk.Tk):
         fresh += state + f"\n\nRückfrage des Testers:\n\"\"\"{question}\"\"\"" + rules
         session = self._claude_session
         self._extra_dirs = self._state_dirs()
+        self.sync_files()
+        self._ai_case = self.case_id()
         self._follow = True
         self.journal.start_round(self.case_id(), "Rückfrage", question)
         self._verdict_before = getattr(self, "_verdict", "")
@@ -1995,6 +2233,8 @@ class App(tk.Tk):
     def refresh_cases(self):
         self.CASES.mkdir(exist_ok=True)
         # zuletzt bearbeitete Fälle oben; angezeigt werden Anlage- und Änderungszeit
+        old, i = getattr(self, "_case_files", []), self.cmb_cases.current()
+        chosen = old[i].stem if 0 <= i < len(old) else ""     # in der Liste gewählt, vielleicht noch nicht geladen
         files = sorted(self.CASES.glob("*.json"), key=lambda f: f.stat().st_mtime, reverse=True)
         self._case_files = files
         vals = []
@@ -2010,6 +2250,13 @@ class App(tk.Tk):
             else:
                 vals.append(tr("zuletzt") + f" {last} · " + tr("angelegt") + f" {made}")
         self.cmb_cases.configure(values=vals)
+        ids = [f.stem for f in files]
+        show = chosen if chosen in ids and chosen != getattr(self, "_case_shown", "") else cur
+        self._case_shown = cur
+        if show in ids:
+            self.cmb_cases.current(ids.index(show))
+        else:
+            self.cmb_cases.set("")
         self.known_cases = self.known.all()
 
     def show_earlier(self) -> str:
@@ -2047,7 +2294,6 @@ class App(tk.Tk):
         self.journal.log(self.case_id(), step, text, files, meta, copy)
 
     def report_callback_exception(self, exc, val, tb):
-        import traceback
         self.journal.error(getattr(self, "_case_id", ""), "".join(traceback.format_exception(exc, val, tb)))
         try:
             self._set_busy(False)            # nie im „läuft …“-Zustand hängen bleiben
@@ -2107,6 +2353,13 @@ class App(tk.Tk):
 
     def _load_case(self, f: Path):
         self.report_page.link_entered()                       # gerade eingetippter Link gehört noch zum alten Fall
+        self._loading = True                                  # die Kopien liegen schon im Fallordner
+        try:
+            self._fill_case(f)
+        finally:
+            self._loading = False
+
+    def _fill_case(self, f: Path):
         d = json.loads(f.read_text(encoding="utf-8"))
         self._case_id = f.stem
         self._set_text(self.txt_desc, d.get("desc", ""))
@@ -2114,9 +2367,9 @@ class App(tk.Tk):
         self.var_task.set(d.get("task", ""))
         self.var_complex.set(bool(d.get("complex")))
         self._complex_changed()
-        img = d.get("image", "")
-        if img and Path(img).is_file():
-            self.set_image(Path(img), auto_read=False)
+        img = self.kept(d.get("image", ""))
+        if img.is_file():
+            self.set_image(img, auto_read=False)
         else:
             self.clear_image()
         self._bug_ctx_text = d.get("ctx", "")
@@ -2163,30 +2416,54 @@ class App(tk.Tk):
         if ans is None:
             return
         targets = [chosen] if ans and chosen else [f for f in files if f.stem != cur] if ans is False else []
-        arch = self.CASES / "_archiv"
+        self.to_archive(targets)
+
+    def to_archive(self, targets: list[Path]):
+        arch, cur, moved = self.CASES / "_archiv", self.case_id(create=False), []
         arch.mkdir(exist_ok=True)
+        if cur and any(f.stem == cur for f in targets):
+            self.report_page.link_entered()
+            self.save_case()                                  # letzter Stand kommt mit ins Archiv
         for f in targets:
             try:
                 shutil.move(str(f), str(arch / f.name))
+                moved.append(f.stem)
             except OSError:
                 pass
-        if cur and any(f.stem == cur for f in targets):
-            self._case_id = ""
-            self.new_case()
+        if cur in moved:
+            self.new_case(keep=False)                         # liegt schon im Archiv, nicht noch einmal speichern
         self.cmb_cases.set("")
         self.refresh_cases()
-        self.var_info.set(f"{len(targets)} Fall/Fälle ins Archiv verschoben (faelle\\_archiv).")
+        self.var_info.set(f"{len(moved)} Fall/Fälle ins Archiv verschoben (faelle\\_archiv).")
+
+    def delete_cases(self, targets: list[cases.Case]) -> list[str]:
+        """Fälle samt Fallordner in den Papierkorb legen. Debug-Protokoll und Bugreport-Ordner bleiben. Ergebnis: gelöschte Fall-IDs."""
+        gone = [c.id for c in targets if winhelp.recycle([c.file, self.files.dir(c.id)])]
+        if self.case_id(create=False) in gone:
+            self.new_case(keep=False)
+        self.refresh_cases()
+        self.var_info.set(f"{len(gone)} Fälle in den Papierkorb gelegt."
+                          + (f" {len(targets) - len(gone)} ließen sich nicht löschen." if len(gone) < len(targets) else ""))
+        return gone
 
     def keep_case(self):
-        """Offenen Fall sichern, bevor ein anderer kommt – auch wenn bisher nur eine Beschreibung getippt ist."""
-        if self.bug_hits or self.txt_desc.get("1.0", "end").strip():
+        """Offenen Fall sichern, bevor ein anderer kommt – auch wenn bisher nur etwas getippt oder angehängt ist."""
+        if self.bug_hits or self.txt_desc.get("1.0", "end").strip() or (
+                self.case_id(create=False) and self.files.copies(self._case_id)):
             self.save_case()
 
-    def new_case(self):
-        if hasattr(self, "report_page"):
+    def new_case(self, keep: bool = True):
+        if keep:
             self.report_page.link_entered()                   # ein Klick auf den Knopf nimmt dem Feld den Fokus nicht
-        self.keep_case()
+            self.keep_case()
         self._case_id = ""
+        self._loading = True
+        try:
+            self._empty_case()
+        finally:
+            self._loading = False
+
+    def _empty_case(self):
         for t in (self.txt_desc, self.txt_bug_ctx, self.txt_bug_ai, self.txt_bug_de, self.txt_bug_en):
             self._set_text(t, "")
         self.var_terms.set("")
@@ -2209,6 +2486,8 @@ class App(tk.Tk):
             self.report_page.fill_auto()
             self.report_page.load_status(cases.STATUS[0], "")
             self.show_earlier()
+        self.cmb_cases.set("")
+        self.refresh_cases()                                  # die Liste zeigte sonst weiter den alten Fall als offen
         self.var_info.set("Neuer Fall begonnen.")
 
     def _save_review_cfg(self):
@@ -2302,7 +2581,17 @@ class App(tk.Tk):
                     self._ollama_unload(vision)   # Platz im Grafikspeicher für das große Modell
                 ans = self._run_ollama(pr, model)
             else:
-                ans = self._run_claude(pr, mod, game, resume)
+                if self._ai_case:                 # Spielstände für Claude lesbar machen, nur für diese Anfrage
+                    if self.files.has_saves(self._ai_case):
+                        self.q.put(("info", "Entpacke Spielstände für Claude …"))
+                        self.files.unpack(self._ai_case)
+                        self.q.put(("info", "KI-Analyse läuft …"))
+                    if note := self.files.note(self._ai_case):
+                        pr += note
+                try:
+                    ans = self._run_claude(pr, mod, game, resume)
+                finally:
+                    self.files.tidy()
             role = ("Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
             u = self._usage
@@ -2395,6 +2684,8 @@ class App(tk.Tk):
             args += ["--add-dir", str(game)]
         for d in getattr(self, "_extra_dirs", []):
             args += ["--add-dir", d]
+        if self._ai_case and self.files.dir(self._ai_case).is_dir():
+            args += ["--add-dir", str(self.files.dir(self._ai_case))]
         flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
         self.q.put(("ai_chunk", "(Claude arbeitet – die Antwort erscheint am Stück …)\n"))
         self._proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -2558,7 +2849,24 @@ def main():
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
         except (AttributeError, OSError):
             pass
-    App().mainloop()
+    errors = journal.Journal(APP_DIR)
+    trace = lambda exc: "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
+    threading.excepthook = lambda a: a.exc_value and errors.error("", trace(a.exc_value))
+    run = crash.Run(APP_DIR / "debug", VERSION)
+    ended_badly = run.leftovers()
+    run.start()
+    try:
+        app = App()
+        app.watch(run, ended_badly)
+        app.mainloop()
+    except Exception as exc:  # noqa: BLE001 – ohne Konsole verschwände das Werkzeug sonst ohne ein Wort
+        errors.error("", trace(exc))
+        try:
+            messagebox.showerror("STNH Werkzeug", f"Das Werkzeug musste beendet werden: {exc}\n\nDetails in debug\\fehler.log")
+        except tk.TclError:
+            pass
+    finally:
+        run.stop()
 
 
 if __name__ == "__main__":

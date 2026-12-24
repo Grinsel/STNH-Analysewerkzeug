@@ -18,6 +18,7 @@ from pathlib import Path
 import bugsearch
 import chain
 import report as rp
+from lang import tr
 
 STATUS = ("Entwurf", "gemeldet", "bestätigt", "behoben", "abgelehnt")
 DISCORD_LINK = re.compile(r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/channels/\d+/\d+(?:/\d+)?/?")
@@ -176,6 +177,20 @@ def earlier_text(found: list[tuple[Case, list[str]]], limit: int = 3) -> str:
     lines = [f"Schon gemeldet? {', '.join(same[:3])}: Fall vom {c.day} – {c.title[:60]} ({c.status or 'ohne Status'})"
              for c, same in found[:limit]]
     return "\n".join(lines + ([f"… und {len(found) - limit} weitere Fälle"] if len(found) > limit else []))
+
+
+def delete_question(cases: list[Case], limit: int = 10) -> str:
+    """Rückfrage vor dem Löschen: Titel aller Fälle, mit deutlicher Warnung bei gemeldeten."""
+    known = [c for c in cases if c.link or c.status not in ("", "Entwurf")]
+    lines = ["Diese Fälle in den Papierkorb legen?", ""]
+    lines += [f"• {c.day} – {c.title[:70]}" + (f"  [{tr(c.status)}]" if c.status else "") for c in cases[:limit]]
+    lines += [f"… und {len(cases) - limit} weitere Fälle"] if len(cases) > limit else []
+    if known:
+        lines += ["", f"⚠ ACHTUNG: Davon schon gemeldet: {len(known)}.",
+                  "Der Link zum Beitrag geht verloren, und „Bitte nachtesten?“ und „Schon gemeldet?“ kennen den Fall nicht mehr.",
+                  "Besser: ins Archiv."]
+    return "\n".join(lines + ["", "Mit gelöscht wird der Fallordner mit den Kopien der Bilder und Spielstände.",
+                              "Debug-Protokoll und Bugreport-Ordner bleiben."])
 
 
 EVENT_KEY = re.compile(r"^([A-Za-z]\w*\.\d+)(?:\.|_|$)")
