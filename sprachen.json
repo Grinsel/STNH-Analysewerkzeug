@@ -3506,5 +3506,29 @@
  "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.": {
   "en": "⚠ Mod folder not found. Please choose it under ⚙ Settings.",
   "fi": "⚠ Modikansiota ei löytynyt. Valitse se kohdasta ⚙ Asetukset."
+ },
+ "🗑 Alte Einträge löschen": {
+  "en": "🗑 Delete old entries",
+  "fi": "🗑 Poista vanhat merkinnät"
+ },
+ "Alte Einträge löschen": {
+  "en": "Delete old entries",
+  "fi": "Poista vanhat merkinnät"
+ },
+ "Diese Dateien in den Papierkorb legen?": {
+  "en": "Move these files to the recycle bin?",
+  "fi": "Siirretäänkö nämä tiedostot roskakoriin?"
+ },
+ "Fälle und ihre Debug-Protokolle bleiben.": {
+  "en": "Cases and their debug logs stay.",
+  "fi": "Tapaukset ja niiden virheenkorjauslokit säilyvät."
+ },
+ "Alte Einträge in den Papierkorb gelegt.": {
+  "en": "Old entries moved to the recycle bin.",
+  "fi": "Vanhat merkinnät siirretty roskakoriin."
+ },
+ "Die Einträge ließen sich nicht löschen.": {
+  "en": "The entries could not be deleted.",
+  "fi": "Merkintöjä ei voitu poistaa."
  }
 }

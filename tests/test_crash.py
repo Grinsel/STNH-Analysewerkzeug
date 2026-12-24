@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import crash  # noqa: E402
+import journal  # noqa: E402
 
 
 class Crash(unittest.TestCase):
@@ -77,6 +78,22 @@ class Crash(unittest.TestCase):
         self.assertEqual(text.count("=== 2026-12-24"), 3)                   # nur die letzten
         self.assertIn("10:00:04", text)
         self.assertIn("Bereit", text)
+
+    def test_program_errors_name_the_version(self):
+        journal.Journal(self.app, "1.2.3").error("", "Traceback x")
+        self.assertRegex(crash.last_entries(self.debug / "fehler.log"), r"^=== \d{4}-.*  Version 1\.2\.3, Fall -\nTraceback x")
+        self.assertEqual([f.name for f in crash.old_logs(self.app)], ["fehler.log"])
+
+    def test_own_words_stay_after_clearing(self):
+        build = lambda: crash.build(self.app, "1", "Windows 11", "9.0")
+        self.debug.mkdir()
+        (self.debug / "fehler.log").write_text("=== 2026-12-21 10:00:00\nalter Fehler", encoding="utf-8")
+        shown = "Ich habe nur gescannt.\n" + build()
+        (self.debug / "fehler.log").unlink()
+        text = crash.refresh(shown, build())
+        self.assertTrue(text.startswith("Ich habe nur gescannt.\nSTNH Werkzeug 1"))
+        self.assertNotIn("alter Fehler", text)
+        self.assertEqual(text.count("#####"), 3)
 
     def test_long_entries_are_cut_in_the_middle(self):
         self.debug.mkdir()

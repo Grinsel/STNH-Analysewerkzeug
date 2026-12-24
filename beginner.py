@@ -243,18 +243,30 @@ class BeginnerPage(ttk.Frame):
     def _typed(self) -> tuple[str, str]:
         return self.txt.get("1.0", "end").strip(), self.var_game_text.get().strip()
 
-    def _to_app(self, text: str):
+    @staticmethod
+    def _quote(text: str, game: str) -> tuple[str, str]:
+        """Zusatz mit dem Text aus dem Spiel: (für die Beschreibung, für das Problem im Bericht)."""
+        if not game or game in text:
+            return "", ""
+        if bugsearch.find_event_ids(game):
+            return f"\n{game}", ""                      # Event-IDs haben im Bericht ihr eigenes Feld
+        said = f"\nText in game: „{game.strip('„“”\" ')}“"
+        return said, said
+
+    def _to_app(self, text: str, leaving: bool = False):
         """Eingaben in die Felder der Reiter schreiben. Felder, an denen hier nichts geändert wurde, behalten ihren Text."""
         app, r = self.app, self.app.report_page
-        same, self._shown = self._typed() == self._shown, self._typed()
-        game = self.var_game_text.get().strip()
-        ids = bugsearch.find_event_ids(game)
-        quote = "" if not game or game in text else f"\n{game}" if ids else f"\nText in game: „{game.strip('„“”\" ')}“"
-        if not (same and app.txt_desc.get("1.0", "end").strip()):
-            app._set_text(app.txt_desc, text + quote)
-        if not (same and r.txt["problem"].get("1.0", "end").strip()):
-            r._set(r.txt["problem"], text + ("" if ids else quote))
-        r.vars["recent_event"].set(ids[0] if ids else "")
+        (old_text, old_game), self._shown = self._shown, self._typed()
+        game = self._shown[1]
+        for n, field in enumerate((app.txt_desc, r.txt["problem"])):
+            now = field.get("1.0", "end").strip()
+            if text != old_text or not now:
+                app._set_text(field, (text + self._quote(text, game)[n]).strip())
+            elif game != old_game:                       # nur den Zusatz tauschen, der Rest ist nicht von hier
+                now = f"\n{now}".removesuffix(self._quote(old_text, old_game)[n]).strip()
+                app._set_text(field, (now + self._quote(now, game)[n]).strip())
+        if game != old_game or not leaving:
+            r.vars["recent_event"].set(next(iter(bugsearch.find_event_ids(game)), ""))
         img = app.var_image.get().strip()
         if img:
             r.add_shot(Path(img))
@@ -359,9 +371,13 @@ class BeginnerPage(ttk.Frame):
         elif self.step == 2:
             self._show_report()
 
+    def keep_typed(self):
+        """Getipptes übernehmen, bevor der Anfänger-Modus verlassen wird. Ohne Änderung bleibt alles, wie es ist."""
+        if any(self._typed()) and self._typed() != self._shown:
+            self._to_app(self._typed()[0], leaving=True)
+
     def new(self):
-        if self._typed()[0] and self._typed() != self._shown:
-            self._to_app(self._typed()[0])              # getippte Beschreibung mit sichern
+        self.keep_typed()
         self.app.new_case()
         self.app._set_text(self.txt, "")
         self.var_game_text.set("")

@@ -23,7 +23,8 @@ from pathlib import Path
 
 
 class Journal:
-    def __init__(self, app_dir: Path):
+    def __init__(self, app_dir: Path, version: str = ""):
+        self.version = version   # Version des Werkzeugs, steht bei jedem Programmfehler
         self.base = Path(app_dir) / "debug"
         self.title = ""          # Fall-Titel für letzte.txt (setzt das Werkzeug)
 
@@ -147,7 +148,7 @@ class Journal:
         try:
             self.base.mkdir(parents=True, exist_ok=True)
             with (self.base / "fehler.log").open("a", encoding="utf-8") as fh:
-                fh.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')}  Fall {case_id or '-'}\n{text}\n")
+                fh.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')}  Version {self.version or '?'}, Fall {case_id or '-'}\n{text}\n")
         except OSError:
             pass
         self.log(case_id, "Programmfehler", text)

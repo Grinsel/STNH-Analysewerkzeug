@@ -1,5 +1,37 @@
 [
  {
+  "version": "1.26.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Im Fenster des Absturzberichts löscht „🗑 Alte Einträge löschen“ die gesammelten Abstürze, Hänger und Programmfehler. Vorher kommt eine Rückfrage, die Dateien landen im Windows-Papierkorb.",
+   "Bei jedem Programmfehler steht jetzt die Version des Werkzeugs dabei."
+  ],
+  "en": [
+   "New: in the crash report window “🗑 Delete old entries” removes the collected crashes, hangs and program errors. You are asked first, the files go to the Windows recycle bin.",
+   "Every program error now names the version of the tool."
+  ],
+  "fi": [
+   "Uutta: kaatumisraportin ikkunassa ”🗑 Poista vanhat merkinnät” poistaa kerätyt kaatumiset, jumit ja ohjelmavirheet. Sitä ennen kysytään, ja tiedostot menevät Windowsin roskakoriin.",
+   "Jokaisessa ohjelmavirheessä on nyt työkalun versio."
+  ]
+ },
+ {
+  "version": "1.25.1",
+  "datum": "24.12.2026",
+  "de": [
+   "Behoben: Wer im Anfänger-Modus tippt und vor „Weiter“ die Stufe wechselt oder das Werkzeug schließt, verliert den Text nicht mehr. Das gilt auch für den Text aus dem Spiel.",
+   "Ein Fall wird jetzt auch gesichert, wenn bisher nur Titel oder letzte Aktion ausgefüllt sind."
+  ],
+  "en": [
+   "Fixed: typing in beginner mode and then changing the level or closing the tool before “Next” no longer loses the text. This includes the text from the game.",
+   "A case is now also kept if only the title or the last action has been filled in so far."
+  ],
+  "fi": [
+   "Korjattu: aloittelijatilassa kirjoitettu teksti ei enää katoa, jos tasoa vaihdetaan tai työkalu suljetaan ennen Seuraava-painiketta. Tämä koskee myös pelin tekstiä.",
+   "Tapaus säilyy nyt myös, jos vasta otsikko tai viimeisin toiminto on täytetty."
+  ]
+ },
+ {
   "version": "1.25.0",
   "datum": "24.12.2026",
   "de": [
