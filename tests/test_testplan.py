@@ -104,6 +104,21 @@ class Points(unittest.TestCase):
         self.assertEqual((a["expect"], a["wrong"], a["state"], a["note"], a["case"], a["made"], a["id"]), ("Angebote da", "leere Liste", "ok", "bleibt", "c1", "m", "4"))
         self.assertEqual((b["expect"], b["wrong"]), ("kein Fehler: gut", ""))
 
+    def test_empire_keeps_the_headings_as_groups(self):
+        plan = tp.Plan(self.file)
+        plan.merge(*tp.parse("Undine, Durchgang 5\nKrieg gegen die Borg\n\nHandel:\n[ ] 1 a\nTarnung:\n[ ] 2 b\nUndine-Flotte:\n[ ] 3 c\n"))
+        self.assertEqual(tp.guess(plan.points, plan.texts), "Undine")
+        self.assertEqual(plan.set_empire("", "Undine"), 3)
+        self.assertEqual([n for n, _ in plan.groups()], ["Undine · Handel", "Undine · Tarnung", "Undine-Flotte"])
+        self.assertIn("Durchgang 5", plan.text("Undine · Handel"))
+        self.assertEqual([p["no"] for _, ps in plan.groups() for p in ps], ["1", "2", "3"])
+        self.assertEqual(plan.merge(*tp.parse("Handel:\n[ ] 1 a\n")), (0, 0))                 # ohne Reich in der Datei bleibt das eingetragene
+        self.assertEqual(plan.points[0]["empire"], "Undine")
+
+    def test_guess(self):
+        p = tp.parse("Start:\n[ ] 1 Kontakt mit den Klingonen\n    Klingonen angreifen\n")
+        self.assertEqual((tp.guess(*p), tp.guess(*p, "Testliste_Undine_5"), tp.guess(*tp.parse("[ ] 1 a\n"))), ("Klingonen", "Undine", ""))
+
     def test_unreadable_file_is_kept(self):
         self.file.write_text("{kaputt", encoding="utf-8")
         plan = tp.Plan(self.file)
@@ -272,6 +287,56 @@ class InTheTool(AppCase):
         with mock.patch.object(tp.messagebox, "askyesno", lambda *a, **k: True):
             win.remove()
         self.assertNotIn("Flotte bauen", self.stored())
+
+    def test_empire_for_all_points_without_one(self):
+        win = self.win
+        d = tp.Empire(win)
+        self.assertEqual((d.var.get(), d.cmb.get()), ("Romulanisches Sternenimperium", "3 Punkte ohne Reich"))
+        d.var.set("Undine")
+        d.save()
+        self.app.update()
+        self.assertEqual([p["empire"] for p in tp.Plan(win.plan.file).points], ["Undine", "Undine", "Romulanisches Sternenimperium", "Undine"])
+        self.assertIn("Undine · Romulaner", [win.tree.item(i, "text") for i in win.tree.get_children()])
+
+    def test_all_open_again_keeps_the_old_state_and_the_draft(self):
+        win = self.win
+        win.note.insert("1.0", "leer")
+        cid, before = self.bug()
+        with mock.patch.object(tp.messagebox, "askyesno", lambda *a, **k: False):
+            win.reopen()
+        self.assertEqual(self.stored()["Start"]["note"], "leer")
+        with mock.patch.object(tp.messagebox, "askyesno", lambda *a, **k: True):
+            win.reopen()
+        self.app.update()
+        self.assertEqual({(p["state"], p["note"], p["case"]) for p in self.stored().values()}, {(tp.OPEN, "", "")})
+        kept = next(p for p in win.plan.file.parent.glob("testplan_2*.json"))
+        self.assertEqual([(p["state"], p["note"], p["case"]) for p in tp.Plan(kept).points][0], (tp.BUG, "leer", cid))
+        win.note.insert("1.0", "neuer Durchgang")
+        win.keep_note()
+        self.assertEqual(json.loads((self.app.CASES / f"{cid}.json").read_text(encoding="utf-8")), before)
+
+    def test_nothing_is_reset_without_a_backup(self):
+        win = self.win
+        win.buttons[tp.OK].invoke()
+        with mock.patch.object(tp.messagebox, "askyesno", lambda *a, **k: True), mock.patch.object(tp.caseflow, "write", side_effect=OSError("voll")):
+            win.reopen()
+        self.assertEqual((win.plan.points[0]["state"], win.lbl_saved.cget("text")), (tp.OK, "Nicht gespeichert!"))
+
+    def test_last_file_again_and_saved_is_visible(self):
+        win, f = self.win, self.app.save_root / "liste.txt"
+        self.assertEqual(str(win.btn_last.cget("state")), "disabled")
+        f.write_text(LIST, encoding="utf-8")
+        win.read_file(f)
+        win.note.insert("1.0", "bleibt")
+        win.buttons[tp.SKIP].invoke()
+        self.assertEqual(win.lbl_saved.cget("text"), time.strftime("Gespeichert um %H:%M", time.localtime(win.plan.file.stat().st_mtime)))
+        f.write_text(LIST.replace("ohne leere Texte", "mit allem") + "[ ] 9 Neu\n    Reich: Undine\n", encoding="utf-8")
+        win.btn_last.invoke()
+        p = self.stored()
+        self.assertEqual((p["Start"]["expect"], p["Start"]["note"], p["Start"]["state"], "Neu" in p), ("Startbildschirm mit allem", "bleibt", tp.SKIP, True))
+        f.unlink()
+        win.btn_last.invoke()
+        self.assertIn("nicht lesbar", win.var_info.get())
 
     def test_open_case_is_untouched_and_window_opens_once(self):
         app = self.app

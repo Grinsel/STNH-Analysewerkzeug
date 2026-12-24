@@ -4846,5 +4846,81 @@
  "Fehler wäre": {
   "en": "This would be a bug",
   "fi": "Tämä olisi vika"
+ },
+ "Letzte Datei neu einlesen": {
+  "en": "Read last file again",
+  "fi": "Lue viimeisin tiedosto uudelleen"
+ },
+ "Reich …": {
+  "en": "Empire …",
+  "fi": "Valtakunta …"
+ },
+ "Alles wieder offen": {
+  "en": "Reopen all",
+  "fi": "Avaa kaikki uudelleen"
+ },
+ "Nicht gespeichert!": {
+  "en": "Not saved!",
+  "fi": "Ei tallennettu!"
+ },
+ "Gespeichert um {}": {
+  "en": "Saved at {}",
+  "fi": "Tallennettu klo {}"
+ },
+ "Gespeichert am {}": {
+  "en": "Saved on {}",
+  "fi": "Tallennettu {}"
+ },
+ "Es ist schon alles offen.": {
+  "en": "Everything is open already.",
+  "fi": "Kaikki on jo avoinna."
+ },
+ "Alles wieder offen. Der alte Stand mit Notizen liegt in {}.": {
+  "en": "Everything is open again. The old state with notes is in {}.",
+  "fi": "Kaikki on jälleen avoinna. Vanha tila muistiinpanoineen on tiedostossa {}."
+ },
+ "Reich eintragen": {
+  "en": "Enter empire",
+  "fi": "Syötä valtakunta"
+ },
+ "{} Punkte mit „{}“": {
+  "en": "{} items with “{}”",
+  "fi": "{} kohtaa, joissa ”{}”"
+ },
+ "{} Punkte ohne Reich": {
+  "en": "{} items without an empire",
+  "fi": "{} kohtaa ilman valtakuntaa"
+ },
+ "Für welche Punkte?": {
+  "en": "For which items?",
+  "fi": "Mille kohdille?"
+ },
+ "Eintragen": {
+  "en": "Enter",
+  "fi": "Syötä"
+ },
+ "So lassen": {
+  "en": "Leave as is",
+  "fi": "Jätä ennalleen"
+ },
+ "Alle Punkte wieder auf „offen“ stellen und ihre Notizen leeren? Betroffen: {}.\n\nDer jetzige Stand wird vorher gesichert. Schon angelegte Entwürfe bleiben, wie sie sind.": {
+  "en": "Set all items back to “open” and clear their notes? Affected: {}.\n\nThe current state is backed up first. Drafts already created stay as they are.",
+  "fi": "Palautetaanko kaikki kohdat tilaan ”avoinna” ja tyhjennetäänkö niiden muistiinpanot? Koskee: {}.\n\nNykyinen tila varmuuskopioidaan ensin. Jo luodut luonnokset pysyvät ennallaan."
+ },
+ "1 Punkt mit „{}“": {
+  "en": "1 item with “{}”",
+  "fi": "1 kohta, jossa ”{}”"
+ },
+ "1 Punkt ohne Reich": {
+  "en": "1 item without an empire",
+  "fi": "1 kohta ilman valtakuntaa"
+ },
+ "Reich eingetragen: {} ({}).": {
+  "en": "Empire entered: {} ({}).",
+  "fi": "Valtakunta syötetty: {} ({})."
+ },
+ "Reich entfernt ({}).": {
+  "en": "Empire removed ({}).",
+  "fi": "Valtakunta poistettu ({})."
  }
 }

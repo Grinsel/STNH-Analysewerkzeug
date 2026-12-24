@@ -50,6 +50,7 @@ Sortieren, Springen und Strg + F (G48 + G49) sind 1.50.0.
 Modell und Prüfer in „Meldungen“ (G41) sind 1.51.0.
 Die Kleinigkeiten aus den Tests sind 1.51.1.
 Neunte Runde: Die zwei Fehler sind 1.51.2.
+Testplan im Einsatz (G50) ist 1.52.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1212,3 +1213,12 @@ Die Aufträge der neunten Runde, je als eigener Pull Request, jeder baut auf dem
   Werkzeug je Zeile nach, statt eine feste Regel anzunehmen. Unter Windows mit 8.6.15 ist der Absturz bei uns nie aufgetreten. Linux mit 8.6.14 kann ich hier nicht prüfen, der Aufruf ist aber ganz weg.
 - **Testplan:** `Fehler: …` (auch `Falsch: …`) hat den eigenen Abschnitt „Fehler wäre“, im Fenster, beim Ändern und im Entwurf. Deine schon eingelesene Liste wird beim Öffnen von selbst berichtigt,
   Stand und Notizen bleiben.
+
+**2. G50 Testplan, Version 1.52.0:**
+
+- **Reich:** Nach dem Einlesen fragt ein kleines Fenster nach dem Reich für alle Punkte ohne eigenes. Vorschlag aus Dateiname, Überschriften und Schritten. Für deine schon eingelesene Liste:
+  Knopf „Reich …“. Damit lässt sich auch ein falsch eingetragenes Reich für alle auf einmal ändern. Gruppen heißen jetzt „Undine · Handel“. Steht das Reich schon in der Überschrift, bleibt sie, wie sie ist.
+- **Gespeichert:** Rechts über der Notiz steht „Gespeichert um 23:15“, oder rot „Nicht gespeichert!“.
+- **Alles wieder offen:** leert Stand und Notizen, nach Rückfrage (vorbelegt ist „Nein“). Vorher wird in `testplan_<Datum>_<Uhrzeit>.json` gesichert. Klappt das nicht, wird nichts zurückgesetzt.
+  Entwürfe bleiben unberührt. Ein neues „Nein, Fehler“ legt im neuen Durchgang einen neuen Entwurf an.
+- **Letzte Datei neu einlesen:** geht, sobald du einmal mit dieser Version eine Datei gewählt hast. 1.51.1 hat sich den Ort nicht gemerkt.

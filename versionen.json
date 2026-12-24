@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.52.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Testplan: Das Reich lässt sich für alle Punkte ohne eigenes auf einmal eintragen, beim Einlesen oder später mit „Reich …“. Vorgeschlagen wird es aus dem Text der Liste. Die Überschriften bleiben als Gruppen",
+   "Testplan: „Gespeichert um …“ zeigt, dass jede Änderung von selbst gespeichert ist",
+   "Testplan: „Alles wieder offen“ für einen neuen Durchgang, der alte Stand mit Notizen wird vorher gesichert. „Letzte Datei neu einlesen“ ohne erneutes Suchen"
+  ],
+  "en": [
+   "Test plan: the empire can be entered for all items without one at once, when reading a list or later with “Empire …”. It is suggested from the text of the list. The headings stay as groups",
+   "Test plan: “Saved at …” shows that every change is saved automatically",
+   "Test plan: “Reopen all” for a new round, the old state with notes is backed up first. “Read last file again” without searching for it"
+  ],
+  "fi": [
+   "Testaussuunnitelma: valtakunnan voi syöttää kerralla kaikille kohdille, joilta se puuttuu, luettelon lukemisen yhteydessä tai myöhemmin painikkeella ”Valtakunta …”. Ehdotus tulee luettelon tekstistä. Otsikot säilyvät ryhminä",
+   "Testaussuunnitelma: ”Tallennettu klo …” näyttää, että jokainen muutos tallentuu itsestään",
+   "Testaussuunnitelma: ”Avaa kaikki uudelleen” uutta kierrosta varten, vanha tila muistiinpanoineen varmuuskopioidaan ensin. ”Lue viimeisin tiedosto uudelleen” ilman uutta etsimistä"
+  ]
+ },
+ {
   "version": "1.51.2",
   "datum": "24.12.2026",
   "de": [
