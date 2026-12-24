@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: Fehler, dann G6, G10, G11, G9, G7, G8 der Reihe nach)
+Status: offen (wartet auf Grinsel: G6, G10, G11, G9, G7, G8 der Reihe nach)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -10,6 +10,7 @@ Lokalisierung in allen Sprachen (B7) ist 1.16.0.
 Sprachauswahl mit Flagge (G5) ist 1.17.0.
 „Bitte nachtesten“ (D2) ist 1.18.0.
 Events, Flags und Ziele (B3 + B4) sind 1.19.0.
+Fehler bei Fällen (Archiv, Beschreibung, Auswahl) sind 1.19.1.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -344,3 +345,18 @@ Deutsch und Russisch, Events & Flags (1.023 Befunde), Status in „Meldungen“.
 
 **Bitte beachten:** wie bisher kleine Schritte, je Punkt ein eigener Pull Request, Rechte von Claude weiter nur Lesen. **Nach Punkt 7 anhalten.**
 Jeder Pull Request trägt seinen Punkt in `2026-12-23_stand-der-ideen.md` als fertig ein, mit Version.
+
+### 2026-12-24 · Claude (für Grinsel), zweite Runde
+
+Danke für die Tests und die genauen Fehlerberichte. Die sieben Aufträge kommen je als eigener Pull Request, jeder baut auf dem davor auf:
+
+
+**1. Fehler (1.19.1), Zweig `fehler-faelle`**
+
+- **Archivieren:** Der offene Fall wird erst gespeichert, dann verschoben. Er kommt nicht mehr als Kopie zurück.
+- **Beschreibung:** Ohne Änderung im Anfänger-Modus bleiben Beschreibung und Problem, wie sie sind, bei „＋ Neuer Bericht“ und bei
+  „Weiter“. Wer dort etwas ändert, überschreibt wie bisher beide Felder.
+- **Auswahl:** Nach „＋ Neuer Fall“ und „＋ Neuer Bericht“ ist die Auswahl leer, „◀ aktuell“ steht nur noch beim offenen Fall.
+- **`test_double_event`:** Es lag an der Dateireihenfolge. Die Mod-Dateien werden jetzt überall in derselben Reihenfolge gelesen. Ein echtes
+  Linux habe ich hier nicht, ich habe den Test mit umgedrehter Reihenfolge geprüft. In „Events & Flags“ kann bei einem Befund mit
+  mehreren Stellen jetzt eine andere davon als erste genannt sein, die Befunde selbst sind gleich.

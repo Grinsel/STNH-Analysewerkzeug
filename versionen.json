@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.19.1",
+  "datum": "24.12.2026",
+  "de": [
+   "Behoben: Wer den offenen Fall archiviert, bekommt ihn nicht mehr als Kopie in die Liste zurück. Der letzte Stand kommt mit ins Archiv.",
+   "Behoben: „＋ Neuer Bericht“ im Anfänger-Modus überschreibt die Beschreibung nicht mehr, wenn dort nichts geändert wurde.",
+   "Behoben: „Gespeicherte Fälle“ zeigt nach „＋ Neuer Fall“ und „＋ Neuer Bericht“ nicht mehr den alten Fall als aktuell."
+  ],
+  "en": [
+   "Fixed: archiving the open case no longer brings it back to the list as a copy. Its latest state goes into the archive.",
+   "Fixed: “＋ New report” in beginner mode no longer overwrites the description if nothing was changed there.",
+   "Fixed: “Saved cases” no longer shows the old case as current after “＋ New case” and “＋ New report”."
+  ],
+  "fi": [
+   "Korjattu: avoimen tapauksen arkistointi ei enää palauta sitä luetteloon kopiona. Viimeisin tila siirtyy arkistoon.",
+   "Korjattu: ”＋ Uusi raportti” ei enää korvaa kuvausta aloittelijatilassa, jos siellä ei muutettu mitään.",
+   "Korjattu: ”Tallennetut tapaukset” ei enää näytä vanhaa tapausta nykyisenä uuden tapauksen tai raportin aloittamisen jälkeen."
+  ]
+ },
+ {
   "version": "1.19.0",
   "datum": "24.12.2026",
   "de": [

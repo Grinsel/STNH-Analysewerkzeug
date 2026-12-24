@@ -25,6 +25,7 @@ class BeginnerPage(ttk.Frame):
         self.app, self.step = app, 0
         self._events: list[tuple[str, str]] = []
         self._searched = ""                             # Eingaben der letzten Suche
+        self._shown = ("", "")                          # was der offene Fall schon enthält (Beschreibung, Text aus dem Spiel)
         r, s = app.report_page, app.scale
 
         head = ttk.Frame(self)
@@ -179,6 +180,7 @@ class BeginnerPage(ttk.Frame):
         text = app.report_page.txt["problem"].get("1.0", "end").strip() or own.strip()
         app._set_text(self.txt, text)
         self.var_game_text.set(app.report_page.vars["recent_event"].get())
+        self._shown = self._typed()
         self._searched = ""
         self._show_shot()
         self.go(0)
@@ -240,14 +242,20 @@ class BeginnerPage(ttk.Frame):
     def _inputs(self) -> str:
         return self.app.txt_desc.get("1.0", "end").strip()
 
+    def _typed(self) -> tuple[str, str]:
+        return self.txt.get("1.0", "end").strip(), self.var_game_text.get().strip()
+
     def _to_app(self, text: str):
-        """Eingaben in die Felder der Reiter schreiben."""
+        """Eingaben in die Felder der Reiter schreiben. Felder, an denen hier nichts geändert wurde, behalten ihren Text."""
         app, r = self.app, self.app.report_page
+        same, self._shown = self._typed() == self._shown, self._typed()
         game = self.var_game_text.get().strip()
         ids = bugsearch.find_event_ids(game)
         quote = "" if not game or game in text else f"\n{game}" if ids else f"\nText in game: „{game.strip('„“”\" ')}“"
-        app._set_text(app.txt_desc, text + quote)
-        r._set(r.txt["problem"], text + ("" if ids else quote))
+        if not (same and app.txt_desc.get("1.0", "end").strip()):
+            app._set_text(app.txt_desc, text + quote)
+        if not (same and r.txt["problem"].get("1.0", "end").strip()):
+            r._set(r.txt["problem"], text + ("" if ids else quote))
         r.vars["recent_event"].set(ids[0] if ids else "")
         img = app.var_image.get().strip()
         if img:
@@ -354,11 +362,12 @@ class BeginnerPage(ttk.Frame):
             self._show_report()
 
     def new(self):
-        if text := self.txt.get("1.0", "end").strip():
-            self._to_app(text)                          # getippte Beschreibung mit sichern
+        if self._typed()[0] and self._typed() != self._shown:
+            self._to_app(self._typed()[0])              # getippte Beschreibung mit sichern
         self.app.new_case()
         self.app._set_text(self.txt, "")
         self.var_game_text.set("")
+        self._shown = ("", "")
         self._searched = ""
         self.app.report_page.reset_steps()
         self.go(0)

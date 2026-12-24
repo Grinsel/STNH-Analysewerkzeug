@@ -157,6 +157,11 @@ def _stems(key: str) -> set[str]:
     return out
 
 
+def file_order(p: Path) -> tuple:
+    """Reihenfolge wie unter Windows, damit Linux dieselben Ergebnisse zeigt: erst die Dateien eines Ordners, dann die Unterordner."""
+    return tuple((i < len(p.parts) - 1, part.upper()) for i, part in enumerate(p.parts))
+
+
 class ModSearch:
     def __init__(self, mod_root: Path, index: scanner.LocIndex, game_root: Path | None = None):
         self.mod_root = Path(mod_root)
@@ -168,8 +173,8 @@ class ModSearch:
         if self._files is not None:
             return
         files = []
-        paths = [p for sub in ("common", "events") for p in (self.mod_root / sub).rglob("*.txt")]
-        paths += list((self.mod_root / "interface").rglob("*.gui"))   # Fenster, Buttons (Oberflächen-Fehler)
+        paths = [p for sub in ("common", "events") for p in sorted((self.mod_root / sub).rglob("*.txt"), key=file_order)]
+        paths += sorted((self.mod_root / "interface").rglob("*.gui"), key=file_order)   # Fenster, Buttons (Oberflächen-Fehler)
         for n, p in enumerate(paths, 1):
             try:
                 txt = p.read_text(encoding="utf-8-sig", errors="replace")

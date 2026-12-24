@@ -51,7 +51,7 @@ import textpage
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.19.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.19.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -481,10 +481,7 @@ class App(tk.Tk):
         self._fill_tree()
         for iid in self.bug_tree.get_children():
             self.bug_tree.set(iid, "art", tr(self.bug_hits[int(iid)].art))
-        case = self.cmb_cases.current()
         self.refresh_cases()
-        if case >= 0:
-            self.cmb_cases.current(case)
         self.testmod_page.refresh()
         self.news_page.fill()
         self.text_page.relabel()
@@ -1995,6 +1992,8 @@ class App(tk.Tk):
     def refresh_cases(self):
         self.CASES.mkdir(exist_ok=True)
         # zuletzt bearbeitete Fälle oben; angezeigt werden Anlage- und Änderungszeit
+        old, i = getattr(self, "_case_files", []), self.cmb_cases.current()
+        chosen = old[i].stem if 0 <= i < len(old) else ""     # in der Liste gewählt, vielleicht noch nicht geladen
         files = sorted(self.CASES.glob("*.json"), key=lambda f: f.stat().st_mtime, reverse=True)
         self._case_files = files
         vals = []
@@ -2010,6 +2009,13 @@ class App(tk.Tk):
             else:
                 vals.append(tr("zuletzt") + f" {last} · " + tr("angelegt") + f" {made}")
         self.cmb_cases.configure(values=vals)
+        ids = [f.stem for f in files]
+        show = chosen if chosen in ids and chosen != getattr(self, "_case_shown", "") else cur
+        self._case_shown = cur
+        if show in ids:
+            self.cmb_cases.current(ids.index(show))
+        else:
+            self.cmb_cases.set("")
         self.known_cases = self.known.all()
 
     def show_earlier(self) -> str:
@@ -2165,14 +2171,16 @@ class App(tk.Tk):
         targets = [chosen] if ans and chosen else [f for f in files if f.stem != cur] if ans is False else []
         arch = self.CASES / "_archiv"
         arch.mkdir(exist_ok=True)
+        if cur and any(f.stem == cur for f in targets):
+            self.report_page.link_entered()
+            self.save_case()                                  # letzter Stand kommt mit ins Archiv
         for f in targets:
             try:
                 shutil.move(str(f), str(arch / f.name))
             except OSError:
                 pass
         if cur and any(f.stem == cur for f in targets):
-            self._case_id = ""
-            self.new_case()
+            self.new_case(keep=False)                         # liegt schon im Archiv, nicht noch einmal speichern
         self.cmb_cases.set("")
         self.refresh_cases()
         self.var_info.set(f"{len(targets)} Fall/Fälle ins Archiv verschoben (faelle\\_archiv).")
@@ -2182,10 +2190,10 @@ class App(tk.Tk):
         if self.bug_hits or self.txt_desc.get("1.0", "end").strip():
             self.save_case()
 
-    def new_case(self):
-        if hasattr(self, "report_page"):
+    def new_case(self, keep: bool = True):
+        if keep:
             self.report_page.link_entered()                   # ein Klick auf den Knopf nimmt dem Feld den Fokus nicht
-        self.keep_case()
+            self.keep_case()
         self._case_id = ""
         for t in (self.txt_desc, self.txt_bug_ctx, self.txt_bug_ai, self.txt_bug_de, self.txt_bug_en):
             self._set_text(t, "")
@@ -2209,6 +2217,8 @@ class App(tk.Tk):
             self.report_page.fill_auto()
             self.report_page.load_status(cases.STATUS[0], "")
             self.show_earlier()
+        self.cmb_cases.set("")
+        self.refresh_cases()                                  # die Liste zeigte sonst weiter den alten Fall als offen
         self.var_info.set("Neuer Fall begonnen.")
 
     def _save_review_cfg(self):

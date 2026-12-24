@@ -63,6 +63,11 @@ class Audit(unittest.TestCase):
         got = self.run_audit(events=event("story.1") + event("other.1"), effects="x = {\n\tcountry_event = { id = story.$NR$ }\n}\n")
         self.assertEqual({n for k, n in got if k == audit.UNUSED}, {"other.1"})
 
+    def test_same_file_order_everywhere(self):
+        names = ["events/sub/a.txt", "events/b.txt", "events/A.txt", "events/_z.txt"]
+        got = [p.as_posix() for p in sorted(map(Path, names), key=bugsearch.file_order)]
+        self.assertEqual(got, ["events/A.txt", "events/b.txt", "events/_z.txt", "events/sub/a.txt"])
+
     def test_double_event(self):
         got = self.run_audit(events=event("a.1"), more=event("a.1") + event("van.1"))
         self.assertEqual({n for k, n in got if k == audit.DOUBLE}, {"a.1"})     # Vanilla ersetzen ist erlaubt
