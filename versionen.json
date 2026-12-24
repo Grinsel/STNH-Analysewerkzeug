@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.53.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Bugreport: Grafikkarte mit Speicher und Treiber sowie Arbeitsspeicher werden bei Abstürzen und Grafikfehlern von selbst eingetragen, sonst auf Wunsch per Haken „In den Bericht“",
+   "Hat der PC mehrere Grafikkarten, stehen alle zur Auswahl, und die Wahl wird gemerkt. Seriennummern und Rechnernamen werden nicht gelesen"
+  ],
+  "en": [
+   "Bug report: graphics card with memory and driver as well as RAM are filled in automatically for crashes and graphics bugs, otherwise on request with the box “In the report”",
+   "If the PC has several graphics cards, all are offered and the choice is remembered. Serial numbers and computer names are not read"
+  ],
+  "fi": [
+   "Vikailmoitus: näytönohjain muisteineen ja ajureineen sekä keskusmuisti täytetään itsestään kaatumisissa ja grafiikkavirheissä, muuten halutessa valinnalla ”Raporttiin”",
+   "Jos koneessa on useita näytönohjaimia, kaikki ovat valittavissa ja valinta muistetaan. Sarjanumeroita ja tietokoneen nimeä ei lueta"
+  ]
+ },
+ {
   "version": "1.52.0",
   "datum": "24.12.2026",
   "de": [

@@ -4922,5 +4922,33 @@
  "Reich entfernt ({}).": {
   "en": "Empire removed ({}).",
   "fi": "Valtakunta poistettu ({})."
+ },
+ "Grafikkarte": {
+  "en": "Graphics card",
+  "fi": "Näytönohjain"
+ },
+ "Arbeitsspeicher": {
+  "en": "RAM",
+  "fi": "Muisti"
+ },
+ "Grafikkarte:": {
+  "en": "Graphics card:",
+  "fi": "Näytönohjain:"
+ },
+ "Arbeitsspeicher:": {
+  "en": "RAM:",
+  "fi": "Muisti:"
+ },
+ "In den Bericht:": {
+  "en": "In the report:",
+  "fi": "Raporttiin:"
+ },
+ "Bei Abstürzen und Grafikfehlern von selbst angehakt": {
+  "en": "Ticked automatically for crashes and graphics bugs",
+  "fi": "Valitaan itsestään kaatumisissa ja grafiikkavirheissä"
+ },
+ "Grafikkarte fehlt. Hat der PC mehrere, bitte die wählen, auf der Stellaris läuft": {
+  "en": "Graphics card missing. If the PC has several, please choose the one Stellaris runs on",
+  "fi": "Näytönohjain puuttuu. Jos koneessa on useita, valitse se, jolla Stellaris toimii"
  }
 }

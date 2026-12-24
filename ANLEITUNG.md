@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.52.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.53.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -197,6 +197,8 @@ wieder rückgängig machen und nicht als Lösung melden.
    Was / Wo, Zuständig, Letzte Aktion, Letztes Event. „Spielstand begonnen mit“ = Mod-Version, mit der die
    Kampagne angefangen wurde (wird aus dem .git-Ordner der Beta gelesen, die letzten 6 Versionen).
    **Gespielt im** steht auf Einzelspieler oder Mehrspieler. Das Werkzeug liest es aus dem Spielstand, du kannst es ändern.
+   **Grafikkarte und Arbeitsspeicher** kommen bei Abstürzen und Grafikfehlern von selbst in den Bericht, sonst mit dem Haken „In den Bericht“. Bei mehreren Karten bitte die wählen,
+   auf der Stellaris läuft, das Werkzeug merkt sie sich. Seriennummern und Rechnernamen liest es nicht. Unter Linux trägst du die Karte selbst ein.
    **Betriebssystem** trägt das Werkzeug selbst ein, z. B. `Windows 11 25H2`, unter Linux auch Oberfläche und ob Stellaris direkt
    oder über Proton läuft. Auf einem anderen PC gespielt? Dann im Feld ändern. Rechnername und Seriennummern liest es nicht.
 3. **Lösung**: im Reiter Testmod **→ Bugreport (getestete Lösung)**. Ohne Markierung kommen alle ✓-Änderungen

@@ -242,7 +242,7 @@ def event_candidates(hits: list, known, limit: int = 5) -> list[tuple[str, str]]
 STEPS = re.compile(r"^\s*(?:1[.)]|step 1\b)|\bsteps\b|\breproduc|\bnachstell|\bschritte?\b", re.I | re.M)
 
 
-def checklist(r: rp.Report, german: list[str], found: list | None = None, beginner: bool = False) -> tuple[str, list[str]]:
+def checklist(r: rp.Report, german: list[str], found: list | None = None, beginner: bool = False, hardware: bool = False) -> tuple[str, list[str]]:
     """(Farbe, Hinweise). rot = so nicht melden, gelb = besser ergänzen, grün = fertig. german: noch deutsche Zeilen."""
     red, yellow = [], []
     loc = r.what_where.startswith("localisation/")          # Textkorrekturen brauchen keinen Spielstand
@@ -269,6 +269,8 @@ def checklist(r: rp.Report, german: list[str], found: list | None = None, beginn
             yellow.append("error.log fehlt. Im Mehrspieler gibt es keine Konsole und damit keine Event-ID, das Log hilft dort am meisten")
         if not r.recent_action.strip() and not STEPS.search(r.problem):
             yellow.append("Schritte zum Nachstellen fehlen: „Letzte Aktion“ ausfüllen oder im Problem nummerieren (1., 2., …)")
+    if hardware and not r.gpu.strip():
+        yellow.append("Grafikkarte fehlt. Hat der PC mehrere, bitte die wählen, auf der Stellaris läuft")
     if r.is_short() and not r.summary.strip() and not beginner:
         yellow.append("Beitrag ist gekürzt: Kurzfassung ausfüllen")
     if found:

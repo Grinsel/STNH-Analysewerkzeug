@@ -9,6 +9,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import gui  # noqa: E402
+import hardware  # noqa: E402
 import locate  # noqa: E402
 
 
@@ -60,6 +61,7 @@ class AppCase(unittest.TestCase):
                 "mode": "experte", "ask_costs": False, "last_mod_version": "aaaa1111", "last_mod_version_public": "bbbb2222"}
         for target, name, value in ((gui, "APP_DIR", base), (gui, "CONFIG_FILE", base / "e.json"), (gui.App, "CASES", base / "faelle"),
                                     (gui.App, "SUGGESTIONS", base / "vorschlaege"), (gui.App, "refresh_engines", lambda s: None),
+                                    (hardware, "cards", lambda: ["Karte A, 12 GB, driver 1"]), (hardware, "memory", lambda: "64 GB"),
                                     (gui.App, "state", lambda s, *a: "normal"), (gui.locate, "settings", lambda c: {}),
                                     (gui.locate, "editions", lambda d: {})):
             p = mock.patch.object(target, name, value)

@@ -118,6 +118,8 @@ class Report:
     game_mode: str = ""         # single oder multi, leer = nicht angegeben
     save_start_version: str = ""
     system: str = ""            # Betriebssystem, siehe osinfo.py
+    gpu: str = ""               # Grafikkarte mit Treiber und Arbeitsspeicher, siehe hardware.py; leer = nicht im Bericht
+    ram: str = ""
     what_where: str = ""
     map: str = ""
     year: str = ""
@@ -153,6 +155,8 @@ class Report:
             line("Mod Edition", EDITIONS.get(self.edition, "")),
             line("Game Mode", GAME_MODES.get(self.game_mode, "")),
             line("OS", self.system),
+            line("Graphics", self.gpu),
+            line("RAM", self.ram),
             line("Area", self.area),
             line("Empire / Year / Map", " / ".join(x for x in (clean_game_text(self.empire), self.year, self.map) if x)),
             line("What / Where", self.what_where),

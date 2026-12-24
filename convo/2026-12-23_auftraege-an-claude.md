@@ -51,6 +51,7 @@ Modell und Prüfer in „Meldungen“ (G41) sind 1.51.0.
 Die Kleinigkeiten aus den Tests sind 1.51.1.
 Neunte Runde: Die zwei Fehler sind 1.51.2.
 Testplan im Einsatz (G50) ist 1.52.0.
+Grafikkarte und Arbeitsspeicher (G4) sind 1.53.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1222,3 +1223,12 @@ Die Aufträge der neunten Runde, je als eigener Pull Request, jeder baut auf dem
 - **Alles wieder offen:** leert Stand und Notizen, nach Rückfrage (vorbelegt ist „Nein“). Vorher wird in `testplan_<Datum>_<Uhrzeit>.json` gesichert. Klappt das nicht, wird nichts zurückgesetzt.
   Entwürfe bleiben unberührt. Ein neues „Nein, Fehler“ legt im neuen Durchgang einen neuen Entwurf an.
 - **Letzte Datei neu einlesen:** geht, sobald du einmal mit dieser Version eine Datei gewählt hast. 1.51.1 hat sich den Ort nicht gemerkt.
+
+**3. G4 Grafikkarte, Treiber und Arbeitsspeicher, Version 1.53.0:**
+
+- Beispiel: „NVIDIA GeForce RTX 4070, 12 GB, driver 610.88 (32.0.16.1088)“ und „64 GB“. Gelesen wird aus der Registry, dort steht auch mehr als 4 GB richtig. Bei NVIDIA steht zusätzlich die
+  bekannte kurze Treibernummer.
+- Der Haken „In den Bericht“ setzt sich von selbst, wenn Titel, Problem oder Beschreibung nach Absturz oder Grafikfehler klingen („stürzt ab“, „crash“, „Texturen“, „flackert“ …). „Kein Absturz“ zählt nicht.
+  Dein eigener Klick gilt danach immer und wird im Fall gespeichert.
+- Bei mehreren Karten bleibt das Feld beim ersten Mal leer, und die Ampel bittet um die Auswahl. Danach ist die gewählte vorbelegt. Ausgebaute und virtuelle Karten werden nicht angeboten.
+- Gelesen wird erst, wenn es gebraucht wird, das dauerte hier 10 Millisekunden. Unter Linux bleibt die Karte leer, weil sich der Name dort nicht sicher lesen lässt. Der Arbeitsspeicher geht.

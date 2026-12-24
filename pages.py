@@ -15,6 +15,7 @@ from tkinter import ttk, filedialog, messagebox
 import activity
 import bugsearch
 import cases as cs
+import hardware
 import locate
 import modnews
 import logs
@@ -40,8 +41,8 @@ class ReportPage:
               ("save_start_version", "Spielstand begonnen mit"), ("empire", "Reich"), ("year", "Jahr"),
               ("map", "Karte"), ("what_where", "Was / Wo"), ("recent_action", "Letzte Aktion"),
               ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem"),
-              ("game_mode", "Gespielt im")]
-    COMBOS = ("mod_version", "save_start_version", "area", "map", "system")
+              ("game_mode", "Gespielt im"), ("gpu", "Grafikkarte"), ("ram", "Arbeitsspeicher")]
+    COMBOS = ("mod_version", "save_start_version", "area", "map", "system", "gpu")
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
     HINTS = {
         "title": "kurz, z. B. Borg-Ende-Event zeigt keinen Reichsnamen (wird übersetzt)",
@@ -68,6 +69,10 @@ class ReportPage:
         self._mode_boxes: list[ttk.Combobox] = []       # Auswahl Einzelspieler/Mehrspieler, hier und im Anfänger-Modus
         self._auto_mode = False                         # aus dem Spielstand vorbelegt, nicht selbst gewählt
         self.auto: dict[str, str] = {}                  # von selbst eingetragen: Feld -> Wert, siehe typed()
+        self.var_hw = tk.BooleanVar(value=False)        # Grafikkarte und Arbeitsspeicher im Bericht
+        self.hw_own: bool | None = None                 # selbst angehakt oder abgewählt, None = richtet sich nach dem Fehler
+        self._hw_filled = False                         # nur einmal je Fall: Wer ein Feld leert, bekommt es nicht wieder gefüllt
+        self._hw_here: tuple[list[str], str] | None = None
         self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
@@ -80,12 +85,14 @@ class ReportPage:
         grid = ttk.Frame(left)
         grid.pack(fill="x")
         layout = [["title"], ["mod_version", "game_version", "save_start_version"], ["empire", "year", "map"],
-                  ["what_where", "area"], ["recent_action", "recent_event"], ["system", "game_mode"]]
+                  ["what_where", "area"], ["recent_action", "recent_event"], ["system", "game_mode"], ["gpu", "ram"]]
         self.combos: dict[str, ttk.Combobox] = {}
         labels = dict(self.FIELDS)
         for r, row in enumerate(layout):
             fr = ttk.Frame(grid)
             fr.grid(row=r, column=0, sticky="ew", pady=2)
+            if "gpu" in row:
+                self.hw_box(fr).pack(side="left", padx=(0, 8))
             for key in row:
                 ttk.Label(fr, text=labels[key] + ":").pack(side="left", padx=(0, 4))
                 keep = ("map",) if app.edition == locate.PUBLIC else ("save_start_version", "map")
@@ -250,6 +257,35 @@ class ReportPage:
                        "Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → "
                        "Tags „Open“ + passender Tag → weitere Nachrichten als Antwort.").pack(anchor="w", pady=4)
         self.refresh_logs()
+
+    # ---------- Grafikkarte und Arbeitsspeicher ----------
+    def hw_box(self, parent) -> ttk.Checkbutton:
+        return tip(ttk.Checkbutton(parent, text="In den Bericht:", variable=self.var_hw, command=self._hw_clicked),
+                   "Bei Abstürzen und Grafikfehlern von selbst angehakt")
+
+    def _hw_clicked(self):
+        self.hw_own = self.var_hw.get()
+        self.preview()
+
+    def _hw_look(self):
+        """Vor jeder Vorschau: Haken nach dem Fehler setzen und die Angaben dieses PCs eintragen. Gelesen wird erst, wenn es gebraucht wird."""
+        if self.hw_own is None:
+            said = (self.vars["title"].get(), self.vars["what_where"].get(), self.txt["problem"].get("1.0", "end"), self.app.txt_desc.get("1.0", "end"))
+            if (want := any(hardware.matters(x) for x in said)) != self.var_hw.get():
+                self.var_hw.set(want)
+        if not self.var_hw.get() or self._hw_filled:
+            return
+        self._hw_filled = True                          # zuerst: Das Eintragen ruft die Vorschau wieder auf
+        if self._hw_here is None:
+            self._hw_here = hardware.cards(), hardware.memory()
+        cards, ram = self._hw_here
+        self.combos["gpu"].configure(values=cards)
+        # Welche von mehreren Karten das Spiel benutzt, ist nicht sicher: Es gilt die zuletzt gewählte, sonst bleibt das Feld leer
+        gpu = cards[0] if len(cards) == 1 else next((c for c in cards if c.split(",")[0] == self.app.cfg.get("gpu")), "")
+        for k, v in (("gpu", gpu), ("ram", ram)):
+            if v and not self.vars[k].get():
+                self.auto[k] = v
+                self.vars[k].set(v)
 
     # ---------- Einzelspieler oder Mehrspieler ----------
     GAME_MODES = {"single": "Einzelspieler", "multi": "Mehrspieler"}
@@ -448,7 +484,8 @@ class ReportPage:
         self.shots.clear(); self.lst_shots.delete(0, "end")
         self.var_tested.set(False)
         self.files.clear()
-        self._auto_start = self._auto_mode = False
+        self._auto_start = self._auto_mode = self._hw_filled = False
+        self.hw_own = None
         self.edition = ""
         self.auto = {k: v.get() for k, v in self.vars.items() if v.get()}       # bleibt vom vorigen Bericht stehen
         self.preview()
@@ -463,6 +500,8 @@ class ReportPage:
     def _chosen(self, key: str):
         if key == "mod_version":
             self.edition = self.app.edition             # die Liste zeigt die Versionen der eingestellten Fassung
+        elif key == "gpu":
+            self.app.set_option("gpu", self.vars["gpu"].get().split(",")[0])
         self.preview()
 
     def fill_auto(self):
@@ -493,7 +532,7 @@ class ReportPage:
 
     # ---------- Speichern / Laden (Fälle) ----------
     def export(self) -> dict:
-        return {"vars": {k: v.get() for k, v in self.vars.items()}, "edition": self.edition,
+        return {"vars": {k: v.get() for k, v in self.vars.items()}, "edition": self.edition, "hardware": self.hw_own,
                 "txt": {k: t.get("1.0", "end").strip() for k, t in self.txt.items()},
                 "tested": self.var_tested.get(), "saves": [str(p) for p in self.saves],
                 "shots": [str(p) for p in self.shots], "files": [str(p) for p in self.files],
@@ -504,6 +543,8 @@ class ReportPage:
         self.auto = {}
         self.keep_german(d.get("german"))
         self.edition = d.get("edition", "") if d.get("edition", "") in rp.EDITIONS else ""
+        self.hw_own = d["hardware"] if isinstance(d.get("hardware"), bool) else None
+        self._hw_filled = any(d.get("vars", {}).get(k) for k in ("gpu", "ram"))      # der PC, auf dem gespielt wurde
         for k, v in d.get("vars", {}).items():
             if k in self.vars:
                 self.vars[k].set(v)
@@ -712,12 +753,15 @@ class ReportPage:
         log = self._log_path()
         ex = self._game_log_excerpt()
         excerpts = {"game_log_excerpt.txt": ex} if ex else {}
+        if not self.var_hw.get():
+            v["gpu"] = v["ram"] = ""
         texts = {k: cs.private(t.get("1.0", "end")) for k, t in self.txt.items()}
         return rp.Report(**{k: cs.private(x) for k, x in v.items()}, **texts, edition=self.edition, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
                          fix_tested=self.var_tested.get(), saves=list(self.saves), screenshots=list(self.shots),
                          logs=[log] if log else [], files=list(self.files))
 
     def preview(self):
+        self._hw_look()
         r = self.build()
         self.var_full_title.set(r.full_title())
         n = len(r.title.strip()) + len(f"[{r.mod_version}] - ")
@@ -728,7 +772,7 @@ class ReportPage:
         import dataclasses
         left = rp.german_left(dataclasses.replace(r, boxed=False).body() + "\n" + r.title)   # Kasten nicht prüfen-blind
         p = self.app.pal
-        light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger")
+        light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger", self.var_hw.get())
         head, colour = {"rot": ("● Noch nicht melden", "bad"), "gelb": ("● Kann raus, besser wäre mehr", "warn"),
                         "grün": ("● Vollständig, kann gemeldet werden", "ok")}[light]
         self.lbl_light.configure(text=head, foreground=p[colour])
