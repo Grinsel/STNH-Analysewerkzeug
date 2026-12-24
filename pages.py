@@ -262,6 +262,7 @@ class ReportPage:
             lst.delete(i)
             items.pop(i)
         self.preview()
+        self.app.sync_files()
 
     def refresh_logs(self):
         d = Path(self.app.cfg.get("log_dir", ""))
@@ -327,7 +328,8 @@ class ReportPage:
             self.vars["year"].set(info.year)
         if not self.vars["game_version"].get() and info.version:
             self.vars["game_version"].set(info.version.split()[-1])
-        if not self.vars["save_start_version"].get() or getattr(self, "_auto_start", False):
+        copy = self.app.files.base in p.parents         # im Fallordner fehlen die älteren Spielstände der Kampagne
+        if not copy and (not self.vars["save_start_version"].get() or getattr(self, "_auto_start", False)):
             start = vs.version_at(Path(self.app.var_mod.get()), vs.campaign_start_time(p))
             if start:
                 self.vars["save_start_version"].set(start)
@@ -338,6 +340,7 @@ class ReportPage:
                 self.app.var_info.set("Git nicht gefunden – Savegame-Start-Version bitte von Hand wählen.")
             else:
                 self.app.var_info.set("Startversion unbekannt (Kampagne älter als dein Klon) – bitte von Hand.")
+        self.app.sync_files()
         self.preview()
 
     def add_newest_save(self):
@@ -356,6 +359,7 @@ class ReportPage:
             self.shots.append(p)
             self.lst_shots.insert("end", p.name)
             self.preview()
+            self.app.sync_files()
 
     def pick_shots(self):
         for p in filedialog.askopenfilenames(filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp")]):
@@ -425,10 +429,10 @@ class ReportPage:
                 self._set(self.txt[k], v)
         self.var_tested.set(bool(d.get("tested")))
         for p in d.get("saves", []):
-            if Path(p).is_file():
-                self.add_save(Path(p))
+            if (f := self.app.kept(p)).is_file():
+                self.add_save(f)
         for p in d.get("shots", []):
-            self.add_shot(Path(p))
+            self.add_shot(self.app.kept(p))
         self.files = [Path(p) for p in d.get("files", []) if Path(p).is_file()]
         self.preview()
 

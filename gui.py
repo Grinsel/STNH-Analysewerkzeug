@@ -31,6 +31,7 @@ from tkinter import ttk, filedialog, messagebox
 import auditpage
 import beginner
 import bugsearch
+import casefiles
 import cases
 import casespage
 import chain
@@ -51,7 +52,7 @@ import textpage
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.19.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.20.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -378,6 +379,9 @@ class App(tk.Tk):
         super().__init__()
         self.journal = journal.Journal(APP_DIR)        # Debug-Protokoll je Fall (Ordner debug)
         self._case_id = ""
+        self.files = casefiles.CaseFiles(APP_DIR / "fallordner")     # Bilder und Spielstände je Fall, für die KI
+        self.files.tidy()
+        self._ai_case, self._loading = "", False
         self.title(f"STNH Werkzeug {VERSION} – Lokalisierung & Fehlersuche")
         self.scale = self.winfo_fpixels("1i") / 96.0
         self.mode = self.cfg["mode"]
@@ -1282,6 +1286,7 @@ class App(tk.Tk):
                 self._set_text(self.txt_de, report_de(cur, self.version, ctx, self.scan_lang) + "\n\n— KI-Analyse —\n" + de)
                 if en:
                     self._set_text(self.txt_en, en)
+        self._ai_case, self._extra_dirs = "", []        # gehört zu keinem Fall
         self.run_ai(engine, build_loc_prompt(f, ctx, self.scan_lang), self.txt_ai, self.badge_loc, done)
 
     # ======================================================================
@@ -1298,6 +1303,27 @@ class App(tk.Tk):
         self.var_image.set("")
         self.lbl_thumb.configure(image="")
         self._thumb = None
+        self.sync_files()
+
+    def kept(self, path: str) -> Path:
+        """Anhang eines gespeicherten Falls: die Vorlage, oder ihre Kopie im Fallordner, wenn es die Vorlage nicht mehr gibt."""
+        p = Path(path or "?")
+        return p if p.is_file() or not self.case_id(create=False) else self.files.copies(self._case_id).get(str(path), p)
+
+    def sync_files(self, again: list[Path] = ()):
+        """Fallordner nachführen, wenn ein Bild oder Spielstand dazukommt oder entfernt wird."""
+        if self._loading or not hasattr(self, "report_page"):
+            return
+        r, image = self.report_page, self.var_image.get().strip()
+        wanted = list(dict.fromkeys(([Path(image)] if image else []) + r.shots + r.saves))
+        if not wanted and not self.case_id(create=False):
+            return
+        try:
+            failed = self.files.sync(self.case_id(), wanted, again)
+        except OSError as exc:
+            failed = [str(exc)]
+        if failed:
+            self.var_info.set(f"Nicht in den Fallordner kopiert: {', '.join(failed)}")
 
     def set_image(self, path: Path, auto_read: bool = True):
         self.var_image.set(str(path))
@@ -1308,6 +1334,7 @@ class App(tk.Tk):
             self.lbl_thumb.configure(image=self._thumb)
         except tk.TclError:
             self.lbl_thumb.configure(image="")
+        self.sync_files()
         if not auto_read or self.mode == "anfaenger":
             return
         vision = self.cfg.get("vision_model", "")
@@ -1475,6 +1502,9 @@ class App(tk.Tk):
         mod, game = self._paths()
         self._set_busy(True, "Suche im Mod …")
         states = self._save_states
+        attached = self.report_page.saves[-1:]
+        if attached and self.case_id(create=False):           # die Kopie: Das Spiel überschreibt Autosaves
+            attached = [self.files.copies(self.case_id()).get(str(attached[0]), attached[0])]
 
         def work():
             try:
@@ -1531,7 +1561,11 @@ class App(tk.Tk):
                 log_as_hits = [bugsearch.Hit("Log", h.file, h.text, h.file, h.line, 0) for h in log_hits]
                 saves = None                          # Befunde aus den Spielständen auf den neuen Stand des Falls bringen
                 try:
-                    saves = savediff.report(states, named, ctx, mod, game) if states else None
+                    look = states
+                    if not look and attached and savediff.tech_names(named, mod, game, self.index):
+                        self.q.put(("info", "Sehe im Spielstand nach …"))
+                        look = [savediff.load(attached[0])]
+                    saves = savediff.report(look, named, ctx, mod, game, self.index) if look else None
                 except Exception as exc:  # noqa: BLE001
                     self.q.put(("info", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
                 self.q.put(("bug_done", (ev_hits + loc_hits, script_hits + log_as_hits, ctx, facts, saves)))
@@ -1653,11 +1687,15 @@ class App(tk.Tk):
         image = self.var_image.get().strip()
         if image and not Path(image).is_file():
             image = ""
+        self.sync_files()
+        self._ai_case = self.case_id()
+        copies = {str(c) for c in self.files.copies(self._ai_case).values()}
+        image = str(self.files.copies(self._ai_case).get(image, image)) if engine == "claude" else image
         desc, task_lines = bugsearch.split_task(desc)
         task = "\n".join([self.var_task.get().strip()] + task_lines).strip()
         prompt = bugsearch.build_bug_prompt(desc, ctx, with_tools=(engine != "ollama"),
                                             image=image if engine == "claude" else "", task=task, complex_topic=hard)
-        self._extra_dirs = [str(Path(image).parent)] if (image and engine == "claude") else []
+        self._extra_dirs = [str(Path(image).parent)] if (image and engine == "claude" and image not in copies) else []
         if engine == "claude" and getattr(self, "_last_bug_analysis", ""):     # zweite Analyse: Teststand mitgeben
             prompt += self._case_state()
             self._extra_dirs += self._state_dirs()
@@ -1810,11 +1848,12 @@ class App(tk.Tk):
         self._set_busy(True, "Lese Spielstände …")
         ctx, case_text = self._bug_ctx_text, self._case_text()
         mod, game = self._paths()
+        index = self.index
 
         def work():
             try:
                 states = savediff.in_order([savediff.load(p) for p in paths])
-                self.q.put(("saves_done", (states, *savediff.report(states, case_text, ctx, mod, game))))
+                self.q.put(("saves_done", (states, *savediff.report(states, case_text, ctx, mod, game, index))))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
         threading.Thread(target=work, daemon=True).start()
@@ -1833,6 +1872,7 @@ class App(tk.Tk):
         self._show_saves()
         for s in states:
             self.report_page.add_save(s.path)
+        self.sync_files(again=[s.path for s in states])       # Kopie = der Stand, der gerade ausgewertet wurde
         a, b = states[0], states[-1]
         self.jlog("Spielstände ausgewertet", "\n".join(f"- GESICHERTER BEFUND: {f}" for f in facts),
                   meta={"Vorher": str(a.path), "Nachher": str(b.path)} if a is not b else {"Spielstand": str(a.path)},
@@ -1939,6 +1979,8 @@ class App(tk.Tk):
         fresh += state + f"\n\nRückfrage des Testers:\n\"\"\"{question}\"\"\"" + rules
         session = self._claude_session
         self._extra_dirs = self._state_dirs()
+        self.sync_files()
+        self._ai_case = self.case_id()
         self._follow = True
         self.journal.start_round(self.case_id(), "Rückfrage", question)
         self._verdict_before = getattr(self, "_verdict", "")
@@ -2113,6 +2155,13 @@ class App(tk.Tk):
 
     def _load_case(self, f: Path):
         self.report_page.link_entered()                       # gerade eingetippter Link gehört noch zum alten Fall
+        self._loading = True                                  # die Kopien liegen schon im Fallordner
+        try:
+            self._fill_case(f)
+        finally:
+            self._loading = False
+
+    def _fill_case(self, f: Path):
         d = json.loads(f.read_text(encoding="utf-8"))
         self._case_id = f.stem
         self._set_text(self.txt_desc, d.get("desc", ""))
@@ -2120,9 +2169,9 @@ class App(tk.Tk):
         self.var_task.set(d.get("task", ""))
         self.var_complex.set(bool(d.get("complex")))
         self._complex_changed()
-        img = d.get("image", "")
-        if img and Path(img).is_file():
-            self.set_image(Path(img), auto_read=False)
+        img = self.kept(d.get("image", ""))
+        if img.is_file():
+            self.set_image(img, auto_read=False)
         else:
             self.clear_image()
         self._bug_ctx_text = d.get("ctx", "")
@@ -2186,8 +2235,9 @@ class App(tk.Tk):
         self.var_info.set(f"{len(targets)} Fall/Fälle ins Archiv verschoben (faelle\\_archiv).")
 
     def keep_case(self):
-        """Offenen Fall sichern, bevor ein anderer kommt – auch wenn bisher nur eine Beschreibung getippt ist."""
-        if self.bug_hits or self.txt_desc.get("1.0", "end").strip():
+        """Offenen Fall sichern, bevor ein anderer kommt – auch wenn bisher nur etwas getippt oder angehängt ist."""
+        if self.bug_hits or self.txt_desc.get("1.0", "end").strip() or (
+                self.case_id(create=False) and self.files.copies(self._case_id)):
             self.save_case()
 
     def new_case(self, keep: bool = True):
@@ -2195,6 +2245,13 @@ class App(tk.Tk):
             self.report_page.link_entered()                   # ein Klick auf den Knopf nimmt dem Feld den Fokus nicht
             self.keep_case()
         self._case_id = ""
+        self._loading = True
+        try:
+            self._empty_case()
+        finally:
+            self._loading = False
+
+    def _empty_case(self):
         for t in (self.txt_desc, self.txt_bug_ctx, self.txt_bug_ai, self.txt_bug_de, self.txt_bug_en):
             self._set_text(t, "")
         self.var_terms.set("")
@@ -2312,7 +2369,17 @@ class App(tk.Tk):
                     self._ollama_unload(vision)   # Platz im Grafikspeicher für das große Modell
                 ans = self._run_ollama(pr, model)
             else:
-                ans = self._run_claude(pr, mod, game, resume)
+                if self._ai_case:                 # Spielstände für Claude lesbar machen, nur für diese Anfrage
+                    if self.files.has_saves(self._ai_case):
+                        self.q.put(("info", "Entpacke Spielstände für Claude …"))
+                        self.files.unpack(self._ai_case)
+                        self.q.put(("info", "KI-Analyse läuft …"))
+                    if note := self.files.note(self._ai_case):
+                        pr += note
+                try:
+                    ans = self._run_claude(pr, mod, game, resume)
+                finally:
+                    self.files.tidy()
             role = ("Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
             u = self._usage
@@ -2405,6 +2472,8 @@ class App(tk.Tk):
             args += ["--add-dir", str(game)]
         for d in getattr(self, "_extra_dirs", []):
             args += ["--add-dir", d]
+        if self._ai_case and self.files.dir(self._ai_case).is_dir():
+            args += ["--add-dir", str(self.files.dir(self._ai_case))]
         flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
         self.q.put(("ai_chunk", "(Claude arbeitet – die Antwort erscheint am Stück …)\n"))
         self._proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,

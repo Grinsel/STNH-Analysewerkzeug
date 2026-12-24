@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.20.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Kommt ein Bild oder Spielstand zum Fall, liegt sofort eine Kopie im Ordner fallordner. Claude darf sie bei Analyse, Gegenprüfung und Rückfrage lesen, Spielstände auch entpackt.",
+   "Neu: Nennt ein Fall Technologien, sieht das Werkzeug bei der Suche im angehängten Spielstand nach, ob dein Reich sie erforscht hat.",
+   "Ein Fall wird jetzt auch gesichert, wenn bisher nur ein Bild oder Spielstand angehängt ist."
+  ],
+  "en": [
+   "New: when an image or save game is added to a case, a copy goes straight into the folder fallordner. Claude may read it for analysis, review and follow-up questions, save games also unpacked.",
+   "New: if a case names technologies, the search looks in the attached save game to see whether your empire has researched them.",
+   "A case is now also kept if only an image or save game has been attached so far."
+  ],
+  "fi": [
+   "Uutta: kun tapaukseen lisätään kuva tai tallennus, siitä tulee heti kopio kansioon fallordner. Claude saa lukea sen analyysissä, tarkistuksessa ja jatkokysymyksissä, tallennukset myös purettuina.",
+   "Uutta: jos tapauksessa mainitaan teknologioita, haku tarkistaa liitetystä tallennuksesta, onko valtakuntasi tutkinut ne.",
+   "Tapaus säilyy nyt myös, jos siihen on liitetty vasta kuva tai tallennus."
+  ]
+ },
+ {
   "version": "1.19.1",
   "datum": "24.12.2026",
   "de": [

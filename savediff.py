@@ -589,14 +589,45 @@ def planet_facts(ids: list[str], states: list[State], mod_root, game_root=None) 
     return facts, ("## Planet aus dem Fall: Definitionen (ohne Gewichtungen)" + "\n".join(parts) if parts else "")
 
 
+TECH_WORD = re.compile(r"\b[A-Za-z]\w*_\w+\b")
+QUOTED = re.compile(r'[„“”"«»]([^„“”"«»\n]{3,80})[„“”"«»]')
+
+
+def tech_names(case_text: str, mod_root, game_root=None, index=None) -> dict[str, str]:
+    """Technologien, die der Fall nennt: Schlüssel -> Anzeigename. Erkannt am Schlüssel oder am Namen in Anführungszeichen."""
+    words = set(TECH_WORD.findall(case_text))
+    said = {q.strip().lower() for q in QUOTED.findall(case_text)}
+    titles: dict[str, str] = {}
+    for texts in (getattr(index, "entries", None) or {}).values():
+        for key, e in texts.items() if said else ():
+            if e.text.strip().lower() in said:
+                titles.setdefault(key, e.text.strip())
+    found = definitions("technology", words | set(titles), mod_root, game_root) if words or titles else {}
+    return {k: titles.get(k, "") for k in sorted(found)}
+
+
+def tech_facts(techs: dict[str, str], states: list[State]) -> list[str]:
+    """Hat das eigene Reich die genannten Technologien erforscht?"""
+    out = []
+    for k, title in list(techs.items())[:12]:
+        have = [f"erforscht (Stufe {s.techs[k]})" if k in s.techs else "nicht erforscht" for s in states]
+        name = f"Technologie {k}" + (f" („{title}“)" if title else "")
+        if len(states) == 2 and have[0] != have[1]:
+            out.append(f"{name}: beim Reich des Spielers im früheren Spielstand {have[0]}, im späteren {have[1]}.")
+        else:
+            out.append(f"{name}: beim Reich des Spielers im Spielstand {states[-1].path.name} ({states[-1].date}) {have[-1]}.")
+    return out
+
+
 def in_order(states: list[State]) -> list[State]:
     return sorted(states, key=lambda s: tuple(int(x) for x in s.date.split(".") if x.isdigit()))
 
 
-def report(states: list[State], case_text: str, ctx: str, mod_root, game_root=None) -> tuple[str, list[str]]:
+def report(states: list[State], case_text: str, ctx: str, mod_root, game_root=None, index=None) -> tuple[str, list[str]]:
     """Text für den Reiter „Spielstände“ und gesicherte Befunde. Ein Spielstand = Zustand, zwei = Vergleich."""
     states = in_order(states)
     facts, planet = planet_facts(planet_ids(case_text), states, mod_root, game_root)
+    facts += tech_facts(tech_names(case_text, mod_root, game_root, index), states)
     text = compare(*states) if len(states) == 2 else describe(states[0])
     head, sep, rest = text.partition("\n\n")            # Definitionen nach dem Kopf: Der Text für die KI wird hinten gekürzt
     return (f"{head}\n\n{planet}{sep}{rest}" if planet else text), facts + event_facts(ctx, *states)

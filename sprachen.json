@@ -3338,5 +3338,17 @@
  "in der Prüfung genannt": {
   "en": "named by the check",
   "fi": "mainittu tarkistuksessa"
+ },
+ "Nicht in den Fallordner kopiert: {}": {
+  "en": "Not copied to the case folder: {}",
+  "fi": "Ei kopioitu tapauskansioon: {}"
+ },
+ "Entpacke Spielstände für Claude …": {
+  "en": "Unpacking save games for Claude …",
+  "fi": "Puretaan tallennuksia Claudea varten …"
+ },
+ "Sehe im Spielstand nach …": {
+  "en": "Checking the save game …",
+  "fi": "Tarkistetaan tallennuksesta …"
  }
 }

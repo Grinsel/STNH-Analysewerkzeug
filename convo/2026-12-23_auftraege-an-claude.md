@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G6, G10, G11, G9, G7, G8 der Reihe nach)
+Status: offen (wartet auf Grinsel: G10, G11, G9, G7, G8 der Reihe nach)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -11,6 +11,7 @@ Sprachauswahl mit Flagge (G5) ist 1.17.0.
 „Bitte nachtesten“ (D2) ist 1.18.0.
 Events, Flags und Ziele (B3 + B4) sind 1.19.0.
 Fehler bei Fällen (Archiv, Beschreibung, Auswahl) sind 1.19.1.
+Der Fallordner (G6) ist 1.20.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -360,3 +361,17 @@ Danke für die Tests und die genauen Fehlerberichte. Die sieben Aufträge kommen
 - **`test_double_event`:** Es lag an der Dateireihenfolge. Die Mod-Dateien werden jetzt überall in derselben Reihenfolge gelesen. Ein echtes
   Linux habe ich hier nicht, ich habe den Test mit umgedrehter Reihenfolge geprüft. In „Events & Flags“ kann bei einem Befund mit
   mehreren Stellen jetzt eine andere davon als erste genannt sein, die Befunde selbst sind gleich.
+
+**2. G6 Fallordner (1.20.0), Zweig `fallordner`**
+
+- **Ort:** `fallordner/<Fall-ID>/`, in `.gitignore` aufgenommen. Die Kopie entsteht sofort beim Anhängen und verschwindet, wenn der Anhang
+  herausgenommen wird. Bei alten Fällen kommt sie mit der nächsten Analyse dazu.
+- **Autosaves:** Überschreibt das Spiel die Vorlage, bleibt die Kopie auf dem alten Stand. Gibt es die Vorlage nicht mehr, nimmt der Fall
+  die Kopie.
+- **Claude** liest den Ordner bei Analyse, Gegenprüfung und Rückfrage, weiter nur mit `Read`, `Grep` und `Glob`. Dafür bekommt er bei Bildern
+  nicht mehr den ganzen Ordner frei, in dem das Bild ursprünglich lag.
+- **Entpackt** wird nur für die Dauer einer Anfrage, danach wird gelöscht. Reste nach einem Absturz räumt der nächste Start weg.
+- **Technologien:** erkannt am Schlüssel oder am Namen in Anführungszeichen. Namen ohne Anführungszeichen erkenne ich nicht, sonst träfe
+  z. B. „Shields“ ständig. Nachgesehen wird bei „Im Mod suchen“, ohne dass vorher „Spielstände auswerten“ nötig ist.
+- **Bitte testen:** eine Analyse mit echtem Claude und einem großen Spielstand. Ich habe den Ablauf mit einem nachgebauten Claude geprüft, der
+  nur protokolliert, was er lesen dürfte.
