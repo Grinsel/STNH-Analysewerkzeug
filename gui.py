@@ -57,14 +57,17 @@ import logs
 import pages
 import scanner
 import settings
+import similar
+import steps
 import suggest
 import textpage
 import winhelp
+from emptyhint import EmptyHint
 from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.40.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.45.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -72,7 +75,7 @@ DEFAULTS = {
     "mod_root": str(PARADOX / "mod" / "newhorizons"),
     "game_root": r"C:\Program Files (x86)\Steam\steamapps\common\Stellaris",
     "ollama_url": "http://localhost:11434",
-    "ollama_model": "qwen3-coder:30b",
+    "ollama_model": "qwen3.8:27b",  # nur für neue Einrichtungen, ein gewähltes Modell bleibt
     "ollama_num_ctx": 32768,
     "local_tools": True,         # lokale KI darf in Mod, Stellaris und Fallordner selbst nachsehen, nur lesend
     "vision_model": "qwen3-vl:8b-instruct",
@@ -447,7 +450,7 @@ class App(tk.Tk):
         self.analyses: dict[str, tuple[str, str]] = {}
         self.texts: list[tk.Text] = []
         self._ctx: dict | None = None
-        self._bug_ctx_text = ""
+        self._bug_ctx_text = self._last_bug_analysis = ""
         self._bug_facts: list[str] = []
         self._save_text, self._save_facts, self._save_states = "", [], None   # Spielstände (einer oder zwei)
         self._claude_session = ""                                            # für Rückfragen
@@ -455,6 +458,10 @@ class App(tk.Tk):
         self._log_ids: dict[str, str] = {}                                   # Fall aus dem error.log: Kennung -> Meldung
         self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
         self._verdict, self._follow = "", False
+        self._auto = ""                                                      # vom Werkzeug gefundener Fall (similar.AUTO)
+        self._result = ""                                                    # Kurzergebnis der Analyse für „Meldungen“ (cases.RESULTS)
+        self.batch = None                                                    # läuft gerade eine Reihe von Entwürfen? (batch.py)
+        self._versions_of: tuple = (None,)               # Mod-Versionen je Fassung, siehe foreign()
         self._abilities: dict[str, set[str]] = {}                            # Modell -> was es kann (Ollama)
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
@@ -490,7 +497,22 @@ class App(tk.Tk):
     def stands(self) -> errorlog.Stands:
         """Fehler je Mod-Version (Log, Scan, Events). Je Fassung ein eigener Ordner, damit „Nur neue“ sie nie mischt."""
         base = APP_DIR / "staende"
-        return errorlog.Stands(base / "public" if self.edition == locate.PUBLIC else base)
+        return errorlog.Stands(base / "public" if self.edition == locate.PUBLIC else base, self.foreign)
+
+    def foreign(self, version: str) -> bool:
+        """Gehört diese Mod-Version zur anderen Fassung? Entscheidend ist der Git-Verlauf der Beta, sonst die bekannten Versionen."""
+        now, last = pages.rp.mod_hash(self.version), {locate.BETA: "last_mod_version", locate.PUBLIC: "last_mod_version_public"}
+        key = (self.edition, self.cfg["mod_root"], now)
+        if self._versions_of[0] != key:
+            paths = self.editions()
+            own = {v for v, _ in pages.vs.recent_versions(Path(self.cfg["mod_root"]), 300)}
+            other = next(ed for ed in last if ed != self.edition)
+            alien = {self.cfg.get(last[other], "")}
+            if other in paths:
+                alien |= {pages.rp.mod_hash(read_beta_version(Path(paths[other])))} | {v for v, _ in pages.vs.recent_versions(Path(paths[other]), 300)}
+            self._versions_of = (key, own | {now}, alien, now in own)
+        _, own, alien, sure = self._versions_of
+        return version not in own and (sure or version in alien)
 
     def editions(self) -> dict[str, str]:
         """Vorhandene Fassungen: zuletzt benutzter Ordner, sonst der gefundene."""
@@ -652,6 +674,8 @@ class App(tk.Tk):
         s.configure("Muted.TLabel", foreground=p["muted"])
         s.configure("Hint.TLabel", foreground=p["muted"], background=p["field"])   # Platzhalter in Eingabefeldern
         s.configure("Head.TLabel", font=f_bold, foreground=p["accent"])
+        s.configure("Step.TLabel", font=f_bold, foreground=p["accent"], padding=(0, 1))
+        s.configure("NextStep.TLabel", font=f_bold, foreground=p["bg"], background=p["accent"], padding=(6, 1))
         s.configure("Title.TLabel", font=("Segoe UI", 16, "bold"))
         s.configure("Badge.TLabel", font=f_bold, padding=(8, 2))
         s.configure("TButton", background=p["button"], foreground=p["fg"], bordercolor=p["border"],
@@ -925,9 +949,9 @@ class App(tk.Tk):
         self.var_earlier = tk.StringVar()
         self.lbl_earlier = ttk.Label(left, textvariable=self.var_earlier, wraplength=int(600 * self.scale), justify="left")
         self._cases_row = cr
-        head = ttk.Frame(left)
+        self.steps = steps.Heads()                           # 1 bis 5, der nächste ist hervorgehoben
+        head = self.steps.add(left, 1)
         head.pack(fill="x")
-        ttk.Label(head, text="Fehlerbeschreibung", style="Head.TLabel").pack(side="left")
         ttk.Button(head, text="💡 Kein Fehler? Neuer Vorschlag", command=self.new_suggestion).pack(side="right")
         ttk.Label(left, style="Muted.TLabel", wraplength=int(600 * self.scale), justify="left",
                   text="Tipp: Mit Win + H diktieren. Spielbegriffe so schreiben, wie sie im Spiel stehen "
@@ -935,8 +959,9 @@ class App(tk.Tk):
         self.txt_desc = self._textbox(left, height=7, mono=False)
         self.txt_desc.master.pack(fill="x")
 
+        self.steps.add(left, 2).pack(fill="x", pady=(6, 0))
         img_row = ttk.Frame(left)
-        img_row.pack(fill="x", pady=(6, 0))
+        img_row.pack(fill="x", pady=(2, 0))
         self.btn_clip = ttk.Button(img_row, text="📋 Bild aus Zwischenablage", command=self.image_from_clipboard)
         self.btn_clip.pack(side="left")
         ttk.Button(img_row, text="🖼 Datei …", command=self.pick_image).pack(side="left", padx=6)
@@ -948,9 +973,10 @@ class App(tk.Tk):
         self.btns_image = [tip(ttk.Button(img_row, text="◀", width=3, command=lambda: self.next_image(-1)), "Bild davor"),
                            tip(ttk.Button(img_row, text="▶", width=3, command=lambda: self.next_image(1)), "Nächstes Bild")]
         ttk.Label(img_row, textvariable=self.var_image_no, style="Muted.TLabel").pack(side="right")
-        self.lbl_thumb = ttk.Label(left)
+        self._img_row, self.box_thumb = img_row, ttk.Frame(left)      # Vorschau, ohne Bild ausgeblendet: spart Platz
+        self.lbl_thumb = ttk.Label(self.box_thumb)
         self.lbl_thumb.pack(anchor="w", pady=(4, 0))
-        ttk.Label(left, textvariable=self.var_image, style="Muted.TLabel").pack(anchor="w")
+        ttk.Label(self.box_thumb, textvariable=self.var_image, style="Muted.TLabel").pack(anchor="w")
         ttk.Label(left, style="Muted.TLabel", wraplength=int(600 * self.scale), justify="left",
                   text="Ablauf: Im Spiel Win + Shift + S → Bereich wählen → hier „Bild aus Zwischenablage“. "
                        "Das lokale Bildmodell liest Event-ID und Text heraus und schreibt sie in die "
@@ -963,8 +989,9 @@ class App(tk.Tk):
         self.var_saves = tk.StringVar(value=self.SAVES_HINT)
         ttk.Label(sv, textvariable=self.var_saves, style="Muted.TLabel").pack(side="left", padx=8)
 
+        self.steps.add(left, 3).pack(fill="x", pady=(8, 0))
         row = ttk.Frame(left)
-        row.pack(fill="x", pady=8)
+        row.pack(fill="x", pady=(2, 8))
         ttk.Label(row, text="Suchbegriffe:").pack(side="left")
         self.var_terms = tk.StringVar()
         ttk.Entry(row, textvariable=self.var_terms).pack(side="left", fill="x", expand=True, padx=6)
@@ -993,6 +1020,7 @@ class App(tk.Tk):
                                           ("text", "Text / Codezeile", 330, True), ("ort", "Datei : Zeile", 300, True)])
         self.bug_tree.bind("<<TreeviewSelect>>", lambda e: self.show_bug_hit())
 
+        self.steps.add(right, 4).pack(fill="x", pady=(0, 2))
         self.btn_bug_local, self.btn_bug_claude, self.badge_bug = self._ai_buttons(
             right, lambda: self.analyse_bug("ollama"), lambda: self.analyse_bug("claude"),
             lambda: self.analyse_bug("copy"))
@@ -1011,6 +1039,10 @@ class App(tk.Tk):
                   style="Muted.TLabel").pack(side="left")
         self.var_ai = tk.StringVar()                         # was beim nächsten Klick an die KI geht
         self._wrapped(ttk.Label(right, textvariable=self.var_ai, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
+        last = self.steps.add(right, 5)
+        last.pack(side="bottom", fill="x", pady=(6, 0))
+        self.btn_similar = ttk.Button(last, text="🔁 Ähnliche Fehler suchen", command=self.find_similar)
+        self.btn_similar.pack(side="right")
         # Rückfrage an Claude (unter den Ergebnissen)
         ask = ttk.Frame(right)
         ask.pack(side="bottom", fill="x", pady=(6, 0))
@@ -1066,6 +1098,7 @@ class App(tk.Tk):
         self.chk_scan_new = ttk.Checkbutton(checks, text="Nur neue", variable=self.var_scan_new, command=self.apply_filter,
                                             state="disabled")            # erst mit einem Scan der vorigen Mod-Version
         self.chk_scan_new.pack(side="left")
+        self._loc_hint = None
         ttk.Button(flt, text="→ Sammelbericht", command=self.loc_to_report).pack(side="right", padx=(6, 0))
         self.var_beleg = tk.BooleanVar(value=False)
         ttk.Checkbutton(flt, text="„Fehlt EN + DE“ nur mit Beleg", variable=self.var_beleg,
@@ -1095,6 +1128,7 @@ class App(tk.Tk):
                                       ("ort", "Datei : Zeile", 330, True)])
         for cid in ("status", "key", "kat", "ort", "spiel", "save"):
             self.tree.heading(cid, command=lambda c=cid: self.sort_by(c))
+        self._loc_hint = EmptyHint(self.tree, self.var_scan_new, self.apply_filter)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_detail())
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.preview_loc())
 
@@ -1227,7 +1261,14 @@ class App(tk.Tk):
         except queue.Empty:
             pass
         finally:                                             # auch nach einem Programmfehler: sonst bliebe das Werkzeug stehen
+            self._show_step()
             self.after(100, self._poll)
+
+    def _show_step(self):
+        """Nächsten Schritt der Fehlersuche hervorheben. Während gearbeitet wird, bleibt die Markierung stehen."""
+        if not self._busy:
+            self.steps.show(steps.next_step(bool(self.txt_desc.get("1.0", "end").strip() or self.images), bool(self._bug_ctx_text),
+                                            bool(self._last_bug_analysis), self.var_complex.get()))
 
     # ---------- Absturzbericht ----------
     def watch(self, run: crash.Run, ended_badly: int):
@@ -1300,7 +1341,7 @@ class App(tk.Tk):
         state = "disabled" if busy else "normal"
         for b in (self.btn_scan, self.btn_local, self.btn_claude, self.btn_bugsearch,
                   self.btn_bug_local, self.btn_bug_claude, self.btn_clip, self.btn_read_img, self.btn_saves,
-                  self.btn_ask, *([self.cases_page.btn] if hasattr(self, "cases_page") else []),
+                  self.btn_ask, self.btn_similar, *([self.cases_page.btn, self.cases_page.btn_many_local, self.cases_page.btn_many_claude] if hasattr(self, "cases_page") else []),
                   *([self.audit_page.btn, self.audit_page.btn_pics, self.audit_page.btn_case] if hasattr(self, "audit_page") else []),
                   *([self.log_page.btn, self.log_page.btn_case] if hasattr(self, "log_page") else []),
                   *([self.news_page.btn] if hasattr(self, "news_page") else []),
@@ -1340,7 +1381,20 @@ class App(tk.Tk):
     def _on_error(self, msg):
         self.journal.error(getattr(self, "_case_id", ""), msg)
         self._set_busy(False, msg)
+        if self.batch:
+            self.batch.fail(msg)
+            return
         messagebox.showerror("Fehler", msg)
+
+    def notice(self, title: str, text: str):
+        """Hinweisfenster. Läuft eine Reihe von Entwürfen, wartet niemand auf einen Klick."""
+        if self.batch:
+            self.batch.fail(text)
+        else:
+            messagebox.showinfo(title, text)
+
+    def engine_ready(self, engine: str) -> bool:
+        return bool(find_claude()) if engine == "claude" else bool(getattr(self, "_engines", ([], False))[0])
 
     def _paths(self) -> tuple[Path, Path | None]:
         mod, game = Path(self.var_mod.get()), Path(self.var_game.get())
@@ -1495,12 +1549,17 @@ class App(tk.Tk):
         active = {st for st, v in self.status_vars.items() if v.get()}
         beleg = getattr(self, "var_beleg", None) and self.var_beleg.get()
         old = self._scan_old if self.var_scan_new.get() else None
-        self.visible = [f for f in self.findings if f.status in active and (old is None or self._scan_id(f) not in old) and
+        self.visible = [f for f in self.findings if f.status in active and
                         not (beleg and f.status == "FEHLT_BEIDE" and "Beleg:" not in f.hinweis) and
                         (not term or term in f.key.lower() or term in f.file.lower() or term in f.kategorie.lower()
                          or term in f.hinweis.lower())]
+        without = len(self.visible)
+        if old is not None:
+            self.visible = [f for f in self.visible if self._scan_id(f) not in old]
         self.visible.sort(key=lambda f: (STATUS_INFO[f.status][3], f.file, f.line))
         self._fill_tree()
+        if self._loc_hint:
+            self._loc_hint.update_for(len(self.visible), without)
 
     def _fill_tree(self):
         self.tree.delete(*self.tree.get_children())
@@ -1717,9 +1776,11 @@ class App(tk.Tk):
         for b in self.btns_image:
             b.pack(side="left") if n > 1 else b.pack_forget()
         if path is None:
+            self.box_thumb.pack_forget()
             self.lbl_thumb.configure(image="")
             self._thumb = None
             return
+        self.box_thumb.pack(after=self._img_row, fill="x")
         try:  # Vorschaubild (Tk liest PNG/GIF selbst)
             img = tk.PhotoImage(file=str(path))
             factor = max(1, int(max(img.width() / (420 * self.scale), img.height() / (180 * self.scale))) + 1)
@@ -1893,7 +1954,7 @@ class App(tk.Tk):
         # Bildtext, Zitate oder eigene Suchbegriffe: Textsuche behält Gewicht, auch wenn ein Schlüssel genannt ist
         text_search = bool(manual_edit or bugsearch.screen_texts(desc) or re.search(r'[„"“»]', desc))
         if not terms and not asked and not event_ids:
-            messagebox.showinfo("Fehlersuche", "Bitte zuerst eine Fehlerbeschreibung oder Suchbegriffe eingeben.")
+            self.notice("Fehlersuche", "Bitte zuerst eine Fehlerbeschreibung oder Suchbegriffe eingeben.")
             return
         if not manual:
             self._auto_terms = ", ".join(terms + asked)
@@ -2071,16 +2132,17 @@ class App(tk.Tk):
             f"**Version:** {self.version}" if self.version else "",
         ]).strip()
 
-    def analyse_bug(self, engine: str):
+    def analyse_bug(self, engine: str, review: str | None = None):
+        """review: Prüfer, None = wie eingestellt, leer = ohne Gegenprüfung."""
         desc = self.txt_desc.get("1.0", "end").strip()
         if not desc:
-            messagebox.showinfo("Fehlersuche", "Bitte zuerst den Fehler beschreiben.")
+            self.notice("Fehlersuche", "Bitte zuerst den Fehler beschreiben.")
             return
         hard = self.var_complex.get()
         if hard and engine == "ollama":
             return
         if not self._bug_ctx_text and not hard:
-            messagebox.showinfo("Fehlersuche", "Bitte zuerst „Im Mod suchen“ ausführen.")
+            self.notice("Fehlersuche", "Bitte zuerst „Im Mod suchen“ ausführen.")
             return
         saves = self._mode_note() + self._save_part()
         ctx = self._bug_ctx_text or "(Es wurde vorher nicht gesucht – bitte selbst in den Dateien suchen.)"
@@ -2096,7 +2158,8 @@ class App(tk.Tk):
         prompt = bugsearch.build_bug_prompt(desc, ctx, with_tools=(engine != "ollama"),
                                             images=[str(p) for p in images] if engine == "claude" else [], task=task, complex_topic=hard,
                                             look=self.can_look() if engine == "ollama" else False)
-        look, self._looked = engine == "ollama" and self.can_look(), ""
+        look, self._looked, self._looks = engine == "ollama" and self.can_look(), "", []
+        self._no_tools = False
         lost = {str(p.parent) for p in images if p not in copies.values()}        # ließ sich nicht in den Fallordner kopieren
         self._extra_dirs = sorted(lost) if engine == "claude" else []
         if engine == "claude" and getattr(self, "_last_bug_analysis", ""):     # zweite Analyse: Teststand mitgeben
@@ -2113,9 +2176,10 @@ class App(tk.Tk):
         self.journal.start_round(self.case_id(), "Analyse", task)
 
         # Komplexes Thema: die lokale KI prüft nicht mit; ein zweiter Claude-Durchgang nur bei Prüfer „Claude“
-        review_on = self.var_review.get() and (not hard or self.reviewer() == "Claude")
-        auto = self.reviewer() == "automatisch"
-        rev_engine = "claude" if self.reviewer() == "Claude" else "ollama"
+        reviewer = self.reviewer() if review is None else review
+        review_on = (self.var_review.get() if review is None else bool(review)) and (not hard or reviewer == "Claude")
+        auto = reviewer == "automatisch"
+        rev_engine = "claude" if reviewer == "Claude" else "ollama"
         self._escalated = False
         rounds = max(1, int(self.cfg.get("review_rounds_claude" if rev_engine == "claude" else "review_rounds", 2)))
         full_ctx = saves + self._bug_ctx_text if rev_engine == "ollama" else ctx
@@ -2130,22 +2194,44 @@ class App(tk.Tk):
 
         no_place = "error.log und game.log" if self.report_page.multiplayer else "den Schlüssel aus dem Debug-Tooltip im Spiel"
 
-        def ask(complete, pr: str) -> str:
-            return complete(engine, pr, look=True) if look else complete(engine, pr)
+        text_issue = chain.is_text_issue(desc, task, ctx)
+        shown = text_issue and not self._auto                # einen Verdacht des Werkzeugs soll die KI nicht bloß abnicken
+
+        def claims(analysis: str) -> list[str]:
+            searched = [step for name, step in self._looks if name == "suche"] if look else None
+            return chain.check_claims(self.search, analysis, evidence + self._looked, searched)
+
+        def enough(analysis: str) -> bool:
+            """Zählt die Antwort der lokalen KI? Ohne nachzusehen nur bei einem Textfehler, dessen Beleg schon dasteht."""
+            return bool(self._looks) or (shown and not claims(analysis))
+
+        def guessed(why: str) -> str:
+            places = list(dict.fromkeys(h.file for h in self.bug_hits if h.art == "Skript" and not bugsearch.name_list(h.file)))
+            return f"### Belege fehlen\n- Es fehlt: {why}\n- Als Nächstes prüfen: " + (", ".join(places[:4]) or no_place)
+
+        def ask(complete, pr: str, must: bool = True) -> str:
+            """must: Eine Ursache ohne einen einzigen Suchschritt gilt nicht. Nach Claudes Einwänden ist schon nachgesehen."""
+            if not look:
+                return complete(engine, pr)
+            answer = complete(engine, pr, look=enough if must else (lambda text: True))
+            if must and not bugsearch.missing_evidence(answer) and not enough(answer) and not self._no_tools:
+                self.jlog("Prüfung ohne KI", "- Ursache genannt, ohne nachzusehen, auch nach Aufforderung. Zählt nicht.")
+                return guessed("ein Beleg. Die lokale KI hat eine Ursache genannt, ohne ein einziges Mal nachzusehen, auch nach Aufforderung.")
+            return answer
 
         def looked(limit: int = 9000) -> str:
             """Was die lokale KI selbst nachgesehen hat, als Beleg für die nächste Runde und für den lokalen Prüfer."""
             text = self._looked if len(self._looked) <= limit else self._looked[:limit] + "\n… (gekürzt)"
             return f"\n\n## Selbst nachgesehen (Ergebnisse der Werkzeuge, verlässlich)\n{text}\n" if text else ""
 
-        def again(complete, analysis: str, objections: str) -> str:
-            return ask(complete, bugsearch.build_revision_prompt(prompt + looked(), analysis, objections))
+        def again(complete, analysis: str, objections: str, must: bool = True) -> str:
+            return ask(complete, bugsearch.build_revision_prompt(prompt + looked(), analysis, objections), must)
 
         def checked(complete, analysis: str) -> str:
             """Antwort der lokalen KI ohne KI prüfen; bei erfundenen Belegen einmal lokal nachbessern lassen."""
             if engine != "ollama" or bugsearch.missing_evidence(analysis):
                 return analysis
-            self._claims = chain.check_claims(self.search, analysis, evidence + self._looked)
+            self._claims = claims(analysis)
             if not self._claims:
                 return analysis
             objections = "Automatische Prüfung (kein KI-Ergebnis):\n" + "\n".join(f"- {c}" for c in self._claims)
@@ -2156,14 +2242,12 @@ class App(tk.Tk):
             if bugsearch.missing_evidence(better):
                 self._claims = []
                 return better
-            left = chain.check_claims(self.search, better, evidence + self._looked)
+            left = claims(better)
             if len(left) <= len(self._claims):
                 analysis, self._claims = better, left
-            if chain.NO_LINE in self._claims and chain.NO_LINE in left and not chain.is_text_issue(desc, task, ctx):
+            if chain.NO_LINE in self._claims and chain.NO_LINE in left and not text_issue:
                 self._claims = []                     # auch im zweiten Anlauf ohne Beleg: Das ist geraten
-                places = list(dict.fromkeys(h.file for h in self.bug_hits if h.art == "Skript" and not bugsearch.name_list(h.file)))
-                analysis = ("### Belege fehlen\n- Es fehlt: eine Skriptzeile, die die Ursache zeigt. Die lokale KI hat auch auf Nachfrage keine genannt.\n"
-                            + "- Als Nächstes prüfen: " + (", ".join(places[:4]) or no_place))
+                analysis = guessed("eine Skriptzeile, die die Ursache zeigt. Die lokale KI hat auch auf Nachfrage keine genannt.")
             self.jlog("Prüfung ohne KI", "\n".join(f"- {c}" for c in self._claims) or "- keine Beanstandung mehr")
             return analysis
 
@@ -2216,9 +2300,12 @@ class App(tk.Tk):
                 if r == rounds - 1:
                     break
                 put(f"\n\n═══ Überarbeitung {r + 1} ═══\n")
-                analysis = again(complete, analysis, review)
+                analysis = again(complete, analysis, review, must=rev_engine == "ollama")
                 if no_cause():                        # nach den Einwänden gibt sie zu, dass der Beleg fehlt
                     return settle(complete, analysis)
+            if verdict == "BESTÄTIGT" and engine == rev_engine == "ollama" and not self._looks and not (shown and not self._claims):
+                verdict = "UNKLAR"                    # dasselbe Modell nickt seine eigene Vermutung ab
+                put("\n\n═══ Das eigene BESTÄTIGT zählt nicht: Für die Analyse wurde nichts nachgesehen ═══\n")
             # Automatisch: Claude nur, wenn die lokale Prüfung nicht eindeutig ist oder eine Prüfung ohne KI anschlägt
             if auto and rev_engine == "ollama":
                 files = getattr(self.search, "_files", None) or []
@@ -2240,7 +2327,7 @@ class App(tk.Tk):
                             analysis = fixed
                         elif verdict != "BESTÄTIGT":
                             put("\n\n═══ Überarbeitung nach Claudes Einwänden ═══\n")
-                            analysis = again(complete, analysis, review)
+                            analysis = again(complete, analysis, review, must=False)
                             if no_cause():            # Claude war schon dran
                                 self._verdict = cases.NO_EVIDENCE
                                 return bugsearch.missing_evidence(analysis)
@@ -2285,8 +2372,18 @@ class App(tk.Tk):
             self._set_text(self.txt_bug_de, self._bug_report_de(desc, de))
             if en:
                 self._set_text(self.txt_bug_en, en)
+            self._result = "Claude" if engine == "claude" and not v and final.strip() else cases.result_of(final, v)
             self.save_case()
         self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job)
+
+    def find_similar(self):
+        """Weitere Fehler derselben Art in der ganzen Mod, ohne KI. Der offene Fall bleibt."""
+        if self._busy:
+            return
+        self.report_page.link_entered()
+        self.keep_case()                                     # damit „Schon gemeldet?“ ihn kennt
+        win = similar.Window(self, "\n".join([self._case_text(), self._last_bug_analysis, *self._bug_facts]))
+        win.run()
 
     def can_look(self) -> bool:
         """Darf und kann das gewählte lokale Modell selbst nachsehen?"""
@@ -2556,7 +2653,7 @@ class App(tk.Tk):
         def done(final: str):
             self._set_text(self.txt_ask, "")
             if re.search(r"^#+\s*Ursache", final, re.M) and re.search(r"^#+\s*Lösung", final, re.M):
-                self._last_bug_analysis, self._verdict = final, ""
+                self._last_bug_analysis, self._verdict, self._result = final, "", "Claude"
                 de, en = split_answer(final)
                 self._set_text(self.txt_bug_de, self._bug_report_de(desc, de))
                 if en:
@@ -2713,10 +2810,11 @@ class App(tk.Tk):
              "save_text": self._save_text, "save_facts": self._save_facts, "facts": self._bug_facts,
              "claude_session": self._claude_session, "mod_version": self.version,
              "analysis": getattr(self, "_last_bug_analysis", ""), "verdict": getattr(self, "_verdict", ""),
+             "result": self._result,
              "report_de": self.txt_bug_de.get("1.0", "end").strip(),
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
-             "log_ids": self._log_ids, "retested": self._retested,
+             "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto,
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
         self.CASES.mkdir(exist_ok=True)
@@ -2766,7 +2864,7 @@ class App(tk.Tk):
             if img.is_file():
                 self.set_image(img, auto_read=False)
         self._bug_ctx_text = d.get("ctx", "")
-        self._log_ids, self._retested = d.get("log_ids", {}), d.get("retested", "")
+        self._log_ids, self._retested, self._auto = d.get("log_ids", {}), d.get("retested", ""), d.get("auto", "")
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
         self.bug_tree.delete(*self.bug_tree.get_children())
         for n, h in enumerate(self.bug_hits):
@@ -2777,6 +2875,7 @@ class App(tk.Tk):
         self._set_text(self.txt_bug_ai, d.get("ai", ""))
         self._last_bug_analysis = d.get("analysis", "")
         self._verdict = d.get("verdict", "")
+        self._result = d.get("result", "")
         self._save_states = None
         self._save_text, self._save_facts = d.get("save_text", ""), d.get("save_facts", [])
         self._bug_facts, self._claude_session = d.get("facts", []), d.get("claude_session", "")
@@ -2902,9 +3001,9 @@ class App(tk.Tk):
         self.var_complex.set(False)
         self._complex_changed()
         self.clear_images()
-        self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict = [], "", "", ""
+        self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict, self._result = [], "", "", "", ""
         self._save_text, self._save_facts, self._save_states = "", [], None
-        self._bug_facts, self._claude_session, self._log_ids, self._retested = [], "", {}, ""
+        self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
         self._show_saves()
         self.deps_page.set_events([])
         self.check_mod_version()
@@ -3004,8 +3103,8 @@ class App(tk.Tk):
         run = self._run = object()
         stopped = lambda: self._cancel or self._run is not run      # auch, wenn inzwischen eine neue Anfrage läuft
 
-        def complete(eng: str, pr: str, resume: str = "", look: bool = False) -> str:
-            """look: Die lokale KI bekommt Werkzeuge zum Nachsehen."""
+        def complete(eng: str, pr: str, resume: str = "", look=None) -> str:
+            """look: Die lokale KI bekommt Werkzeuge zum Nachsehen. look(Antwort) sagt, ob die Antwort auch ohne Nachsehen reicht."""
             if stopped():
                 raise Cancelled()
             reader = None
@@ -3018,9 +3117,12 @@ class App(tk.Tk):
                 if look:
                     reader = localtools.Reader({"mod": mod, "stellaris": game, "fall": self.files.dir(self._ai_case) if self._ai_case else None},
                                                stopped)
-                ans = self._run_ollama(pr, model, stopped, reader)
+                ans = self._run_ollama(pr, model, stopped, reader, look)
                 if reader:                             # Pfade wie überall im Werkzeug, ohne „mod/“ davor
                     ans = re.sub(r"\bmod/(?=(?:common|events|interface|localisation|gfx|map)/)", "", ans)
+                if reader:
+                    self._looks += reader.looks
+                    self._no_tools = reader.refused
                 if reader and reader.log:
                     self._looked = (self._looked + "\n\n" + reader.transcript()).strip()
             else:
@@ -3071,13 +3173,14 @@ class App(tk.Tk):
                     self.q.put(("error", f"KI-Analyse fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
 
-    def _run_ollama(self, prompt: str, model: str, stopped=None, reader: localtools.Reader | None = None) -> str:
+    def _run_ollama(self, prompt: str, model: str, stopped=None, reader: localtools.Reader | None = None,
+                    enough=None) -> str:
         """Lokale KI fragen. Mit reader darf sie selbst nachsehen, der Gedankengang denkender Modelle kommt nicht in die Antwort."""
         stopped = stopped or (lambda: self._cancel)
         think = ("### Ursache" in prompt or "URTEIL:" in prompt) if "thinking" in self._abilities.get(model, ()) else None
         answer = localtools.converse(lambda messages, tools, th: self._ollama_turn(messages, model, tools, th, stopped), prompt,
                                      int(self.cfg.get("ollama_num_ctx", 32768)), reader, think,
-                                     lambda text: stopped() or self.q.put(("ai_chunk", text)))
+                                     lambda text: stopped() or self.q.put(("ai_chunk", text)), enough or (lambda answer: True))
         if stopped():
             raise Cancelled()
         if not answer and (reader or think):
@@ -3282,6 +3385,9 @@ class App(tk.Tk):
             os.startfile(str(folder))
 
     def _on_close(self):
+        if self.batch:                                       # der geladene Entwurf ist nicht der, den du offen hattest
+            self.batch.halt()
+            return
         self.report_page.link_entered()
         self.close_suggestion()
         try:

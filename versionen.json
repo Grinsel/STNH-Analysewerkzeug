@@ -1,5 +1,107 @@
 [
  {
+  "version": "1.45.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Fehlersuche: „Ähnliche Fehler suchen“ findet ohne KI Platzhalter in Texten, deren Ziel kein Skript speichert. Funde mit derselben Ursache stehen in einer Zeile",
+   "Ausgewählte werden zu Entwürfen, vorher steht die Anzahl da. Für Bekanntes entsteht kein neuer",
+   "Die Entwürfe sind in „Meldungen“ als „automatisch gefunden“ erkennbar, lassen sich der Reihe nach analysieren und zusammen löschen"
+  ],
+  "en": [
+   "Bug hunting: “Find similar bugs” finds, without AI, placeholders in texts whose target is not saved by any script. Finds with the same cause share one line",
+   "Selected ones become drafts, with the number shown beforehand. Nothing new is created for known ones",
+   "The drafts are marked “found automatically” in “Reports”, can be analysed one after another and deleted together"
+  ],
+  "fi": [
+   "Virheen etsintä: ”Etsi samanlaisia vikoja” löytää ilman tekoälyä teksteistä paikkamerkit, joiden kohdetta mikään skripti ei tallenna. Saman syyn löydöt ovat yhdellä rivillä",
+   "Valituista tulee luonnoksia, ja määrä näytetään ensin. Tunnetuista ei luoda uutta",
+   "Luonnokset on merkitty kohdassa ”Ilmoitukset” automaattisesti löydetyiksi, ne voi analysoida peräkkäin ja poistaa yhdessä"
+  ]
+ },
+ {
+  "version": "1.44.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Meldungen: mehrere Entwürfe markieren und nacheinander analysieren lassen, erst lokal, dann die unklaren mit einem Klick an Claude (mit Rückfrage und Anzahl)",
+   "Neue Spalte „Analyse“: belegt, unklar, Belege fehlen oder Claude, sortierbar",
+   "Anhalten nach dem laufenden Fall, die fertigen bleiben gespeichert. Der offene Fall und getippter Text kommen danach unverändert zurück"
+  ],
+  "en": [
+   "Reports: select several drafts and have them analysed one after another, first locally, then the unclear ones with one click by Claude (after asking, with the number)",
+   "New “Analysis” column: evidence found, unclear, evidence missing or Claude, sortable",
+   "Stop after the current case, finished ones stay saved. The open case and typed text come back unchanged"
+  ],
+  "fi": [
+   "Ilmoitukset: valitse useita luonnoksia ja analysoi ne peräkkäin, ensin paikallisesti ja sitten epäselvät yhdellä napsautuksella Claudella (kysyy ensin ja kertoo määrän)",
+   "Uusi sarake ”Analyysi”: näyttö löytyi, epäselvä, näyttö puuttuu tai Claude, lajiteltavissa",
+   "Pysäytys nykyisen tapauksen jälkeen, valmiit pysyvät tallessa. Avoin tapaus ja kirjoitettu teksti palaavat ennallaan"
+  ]
+ },
+ {
+  "version": "1.43.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Fehlersuche: Die Schritte sind nummeriert (1. Beschreiben bis 5. Bugreport), der nächste sinnvolle ist hervorgehoben. Was man auslassen kann, heißt „optional“. Anordnung und Funktionen sind unverändert"
+  ],
+  "en": [
+   "Bug hunting: the steps are numbered (1. Describe to 5. Bug report) and the next sensible one is highlighted. Anything you can skip is marked “optional”. Layout and functions are unchanged"
+  ],
+  "fi": [
+   "Virheen etsintä: vaiheet on numeroitu (1. Kuvaile – 5. Vikaraportti) ja seuraava järkevä vaihe on korostettu. Ohitettavissa olevat on merkitty ”valinnainen”. Asettelu ja toiminnot ovat ennallaan"
+  ]
+ },
+ {
+  "version": "1.42.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Bessere Suche: Kommt ein gesuchter Schlüssel in einer gezeigten Datei mehrfach vor, stehen alle Zeilen mit Nummer und den Zeilen daneben im Kontext (mit Obergrenze). Lange Prompts werden nicht länger"
+  ],
+  "en": [
+   "Better search: if a key you searched for appears several times in a file shown, all of those lines are now in the context, with line numbers and the neighbouring lines (up to a limit). Long prompts do not get longer"
+  ],
+  "fi": [
+   "Parempi haku: jos haettu avain esiintyy näytetyssä tiedostossa useasti, kaikki rivit ovat nyt mukana rivinumeroineen ja viereisine riveineen (enimmäismäärään asti). Pitkät kehotteet eivät pitene"
+  ]
+ },
+ {
+  "version": "1.41.1",
+  "datum": "24.12.2026",
+  "de": [
+   "„Nur neue“: Ist eine Liste nur wegen dieses Hakens leer, steht das jetzt dort, mit dem Knopf „Alle zeigen“ (Lokalisierung, Log-Fehler, Events & Flags, Bilder)",
+   "Alte Vergleichsstände aus der falschen Fassung werden nicht mehr zum Vergleich benutzt"
+  ],
+  "en": [
+   "“New only”: if a list is empty only because of this tick, it now says so, with a “Show all” button (localisation, log errors, events & flags, images)",
+   "Old comparison data from the wrong edition is no longer used"
+  ],
+  "fi": [
+   "”Vain uudet”: jos lista on tyhjä vain tämän valinnan takia, se kerrotaan nyt, ja mukana on painike ”Näytä kaikki” (lokalisointi, lokivirheet, tapahtumat ja liput, kuvat)",
+   "Väärän version vanhoja vertailutietoja ei enää käytetä"
+  ]
+ },
+ {
+  "version": "1.41.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Lokale KI: Nennt sie eine Ursache, ohne nachzusehen, wird sie einmal dazu aufgefordert. Danach heißt es „Belege fehlen“. Textfehler mit gezeigtem Beleg sind ausgenommen",
+   "„Es fehlt …“ gilt nur, wenn die KI danach gesucht hat",
+   "Das eigene „BESTÄTIGT“ der lokalen KI zählt nicht, wenn für die Analyse nichts nachgesehen wurde",
+   "Empfohlenes Modell für neue Einrichtungen: qwen3.8:27b (ab 24 GB Grafikspeicher). Ein eingestelltes Modell bleibt"
+  ],
+  "en": [
+   "Local AI: if it names a cause without looking, it is asked to look once. After that the result is “evidence missing”. Text errors with evidence already shown are exempt",
+   "“… is missing” only counts if the AI searched for it",
+   "The local AI’s own “confirmed” does not count if nothing was looked up for the analysis",
+   "Recommended model for new setups: qwen3.8:27b (from 24 GB of graphics memory). A model you have already chosen stays"
+  ],
+  "fi": [
+   "Paikallinen tekoäly: jos se nimeää syyn katsomatta tiedostoja, sitä pyydetään kerran katsomaan. Sen jälkeen tulos on ”näyttö puuttuu”. Tekstivirheet, joiden näyttö on jo esillä, ovat poikkeus",
+   "”… puuttuu” kelpaa vain, jos tekoäly on etsinyt sitä",
+   "Paikallisen tekoälyn oma ”vahvistettu” ei kelpaa, jos analyysia varten ei katsottu mitään",
+   "Suositeltu malli uusiin asennuksiin: qwen3.8:27b (vähintään 24 Gt näyttömuistia). Jo valittu malli säilyy"
+  ]
+ },
+ {
   "version": "1.40.0",
   "datum": "24.12.2026",
   "de": [

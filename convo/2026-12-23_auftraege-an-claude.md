@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: siebte Runde ganz unten)
+Status: offen (wartet auf Spock: Pull Requests 43 bis 48 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -35,6 +35,12 @@ Vorschläge und Tags (G22 + G23) sind 1.37.0.
 „Im Spiel?“ mit Spielstand (G21) ist 1.38.0.
 Debug-Ordner aufräumen (G19) ist 1.39.0.
 Lokale KI sieht selbst nach (G26) ist 1.40.0.
+Erst nachsehen, dann behaupten (G28) ist 1.41.0.
+„Nur neue“ mit Erklärung (G32) ist 1.41.1.
+Alle passenden Stellen in langen Dateien (Rest von G24) ist 1.42.0.
+Nummerierte Schritte (G29) sind 1.43.0.
+Mehrere Entwürfe nacheinander (G31) ist 1.44.0.
+Ähnliche Fehler suchen (G30) ist 1.45.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -904,3 +910,63 @@ getrennt), Abbrechen, denkendes Modell.
 **Zur Info:** Spock beginnt mit der neuen Beta einen neuen Undine-Durchgang. Tests mit echten neuen Fällen kommen daher nach und nach.
 
 **Danach bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte eine kurze Liste, was Spock testen soll.
+
+### 2026-12-24 · Claude (für Grinsel), siebte Runde
+
+Die sechs Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
+
+
+**1. G28, Version 1.41.0:** Eine Ursache ohne Suchschritt gilt nicht mehr. Nach einer Aufforderung heißt es „Belege fehlen“.
+
+- Der Prüffall („`is_planet_class = pc_proto_bio` fehlt“, 0 Schritte) endet jetzt bei „Belege fehlen“.
+- „Es fehlt …“ prüft das Werkzeug nur in Sätzen, die einen Schlüssel nennen. Gesucht haben muss die KI nach mindestens einem davon.
+- Modelle **ohne** Werkzeuge können nicht nachsehen. Ihre Ursache bleibt stehen wie bisher, aber ihr eigenes „BESTÄTIGT“ zählt nicht mehr. Bei „automatisch“ geht damit
+  jeder solche Fall an Claude, außer bei Textfehlern. Wäre dir das zu teuer, sag Bescheid.
+- Mit den echten großen Modellen konnte ich es nicht prüfen, nur mit einem nachgebauten Ollama.
+
+**2. G32, Version 1.41.1:** Ist eine Liste nur wegen „Nur neue“ leer, steht das dort, mit „Alle zeigen“. Gilt für alle vier Listen.
+
+- Alte Stände der falschen Fassung bleiben liegen, zählen aber nicht mehr. `bilder_287b59.json` wird bei dir übergangen, sobald `287b59` nicht im Git-Verlauf deiner Beta
+  steht. Beim ersten Prüfen danach kann also „kein Vergleich“ herauskommen, das ist richtig so.
+
+**3. G24 Rest, Version 1.42.0:** Der Prüffall ist erfüllt. 977, 1002, 1027 und 1052 stehen mit ihrem `from` im Prompt.
+
+- Zu sehen ist auch der einzige Link mit `to = "pc_arid"` (Zeile 1782). Dass es keinen mit `from = "pc_arid"` gibt, steht damit fast schon da.
+- Größe: 60 Zufallsfälle, im Schnitt 22.680 statt 22.970 Zeichen, größter 44.854 statt 45.045. Kleine Fälle dürfen bis 20.000 Zeichen wachsen, große nicht.
+- Dafür schrumpfen in vollen Prompts die hintersten Fundstellen auf eine Zeile. Fehlt dir dadurch etwas, sag Bescheid.
+
+**4. G29, Version 1.43.0:** Die fünf Überschriften stehen da, die nächste ist farbig hinterlegt.
+
+- „Analysieren“ habe ich auch als „optional“ beschriftet: Einen Bugreport kann man ohne KI schreiben. Stört dich das, nehme ich es wieder heraus.
+- Schritt 5 ist nur eine Zeile, die auf den Reiter oben verweist. Einen Knopf habe ich nicht dazugebaut.
+
+**5. G31, Version 1.44.0:** Markieren, lokal analysieren, danach sind die unklaren schon für Claude markiert.
+
+- Solange die Reihe läuft, ist das Werkzeug gesperrt. Das ist die einfachere Lösung: So kann nichts Getipptes im falschen Fall landen.
+  **Frage an dich:** Reicht das, oder willst du nebenher weiterarbeiten? Das wäre ein eigener, größerer Umbau.
+- An Claude geht je Entwurf genau eine Anfrage, ohne Gegenprüfung, damit die Anzahl in der Rückfrage stimmt. In der Spalte steht dann „Claude“.
+- „Belegt“ heißt nur: Die lokale KI hat nachgesehen und sich selbst bestätigt. Vor dem Melden trotzdem im Spiel prüfen.
+
+**6. G30, Version 1.45.0:** „🔁 Ähnliche Fehler suchen“ steht in der Fehlersuche unten rechts bei Schritt 5.
+
+- In Grinsels Mod (287b59): 64 verdächtige Namen in 141 Texten, das passt zu deinen 67 in 120. Übrig bleiben 32 Zeilen. „Alle auswählen“ nimmt 23 davon, 9 sind vermutlich harmlos und grau.
+- Ein paar sehen nach echten Fehlern aus, bitte im Spiel oder mit der KI prüfen:
+  - `TH_mia_fleet_1` in `STH_mia_event.5.name`: gespeichert wird `STH_mia_fleet_1`.
+  - `ufp_border_planet_014` in `STH_galactic_war.27.desc`: gespeichert wird `ufp_border_planet_04`.
+  - `klingon_cardassian_failed_exposer` in `STH_galactic_war.75.desc`: gespeichert wird `klingon_cardassian_failed_expose`.
+- `prisonerspecies` und `vulcanleader` fehlen in der Liste mit Absicht: Kein Skript benutzt diese Texte noch, sie erscheinen also nie.
+- Texte mit `[From…]` wie bei der Undine-Spionage findet die Suche nicht. Dafür muss jemand die Auslösekette verfolgen.
+
+**Alle sechs Punkte sind fertig**, je ein Pull Request (43 bis 48), bitte der Reihe nach übernehmen.
+
+**Bitte testen:**
+
+1. **G28:** Den Terraforming-Fall noch einmal mit `qwen3-coder:30b`. Sieht es nicht nach, muss „Belege fehlen“ herauskommen. Mit `qwen3.8:27b` sollte die Ursache wie bisher stimmen.
+2. **G32:** „Events & Flags“ → Bilder prüfen. Ist die Liste leer, muss „Alle zeigen“ dastehen.
+3. **G24 Rest:** Beim Terraforming-Fall im Reiter „Fundstellen“ nach „Weitere Stellen“ suchen, dort stehen die vier Links.
+4. **G29:** Wird die Fehlersuche durch die Ziffern klarer? Stört etwas?
+5. **G31:** Zwei, drei Entwürfe markieren, lokal analysieren, mittendrin anhalten, dann weitermachen. Vorher etwas in einen offenen Fall tippen: Es muss danach noch da sein.
+6. **G31 mit Claude:** Einen unklaren Fall mit einem Klick an Claude geben.
+7. **G30:** Suchen, einen Fund auswählen, Entwurf anlegen, lokal analysieren, danach im Rechtsklick-Menü zusammen löschen.
+
+Danach halte ich wie gewünscht an. G27, G33 und G34 sind nicht angefasst.

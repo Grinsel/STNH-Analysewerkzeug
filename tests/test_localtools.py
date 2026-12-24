@@ -148,6 +148,7 @@ class Talk(unittest.TestCase):
     def test_model_without_tools_or_thinking(self):
         got = lt.converse(self.turn(RuntimeError("x does not support tools"), RuntimeError("x does not support thinking"), {"content": "ok"}), "p", 32768, self.reader, True)
         self.assertEqual((got, [(t, k) for _, t, k, _ in self.asked]), ("ok", [(True, True), (False, True), (False, None)]))
+        self.assertTrue(self.reader.refused)
         with self.assertRaises(RuntimeError):
             lt.converse(self.turn(RuntimeError("kaputt")), "p", 32768, self.reader)
 
@@ -158,6 +159,21 @@ class Talk(unittest.TestCase):
         self.asked.clear()
         lt.converse(self.turn(gap), "p", 32768, lt.Reader(self.reader.roots))
         self.assertEqual(len(self.asked), 2)
+
+    def test_a_cause_without_looking_is_questioned_once(self):
+        cause = {"content": "### Ursache\n`is_planet_class = pc_proto_bio` fehlt."}
+        no = lambda answer: False
+        self.assertEqual(lt.converse(self.turn(cause, self.CALL, cause), "p", 32768, self.reader, enough=no), cause["content"])
+        self.assertEqual((self.asked[1][3]["content"], len(self.asked), self.reader.looks), (lt.PUSH_CAUSE, 3, [("suche", "suche pc_arid")]))
+        for enough, want in ((no, 2), (lambda answer: True, 1)):       # bleibt sie dabei, wird nicht weiter gefragt
+            self.asked.clear()
+            lt.converse(self.turn(cause), "p", 32768, lt.Reader(self.reader.roots), enough=enough)
+            self.assertEqual(len(self.asked), want)
+
+    def test_refused_calls_and_lists_are_no_looking(self):
+        for name, args in (("suche", {"text": "a"}), ("lies", {"datei": "../x"}), ("ordner", {"pfad": "mod"}), ("lies", {"datei": "mod/nix.txt"})):
+            self.reader.call(name, args)
+        self.assertEqual((len(self.reader.log), self.reader.looks), (4, []))
 
     def test_thoughts_only(self):
         got = lt.converse(self.turn({"thinking": "lang"}, {"content": "Antwort"}), "p", 32768, None, True)

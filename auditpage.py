@@ -12,6 +12,7 @@ import audit
 import logpage
 import pictures
 import report as rp
+from emptyhint import EmptyHint
 from lang import tr
 
 ALL = "alle"
@@ -64,6 +65,7 @@ class AuditPage:
         self.tree.configure(yscrollcommand=sb.set)
         self.tree.pack(side="left", fill="both", expand=True)
         sb.pack(side="left", fill="y")
+        self.hint = EmptyHint(self.tree, self.var_new, self.fill)
         self.tree.tag_configure("group", font=("Segoe UI", 10, "bold"))
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         self.txt = app._textbox(pan, height=10)
@@ -155,16 +157,19 @@ class AuditPage:
         return old is not None and self._id(i) not in old
 
     # ---------- Anzeige ----------
-    def visible(self) -> list[audit.Issue]:
+    def visible(self, new: bool | None = None) -> list[audit.Issue]:
+        """new: nur neue, Vorgabe laut Haken."""
+        new = self.var_new.get() if new is None else new
         kind, words = self.kinds[self.cmb.current()], self.var_search.get().lower().split()
         return [i for i in self.issues if kind in (ALL, i.kind) and (self.var_vanilla.get() or not i.leftover)
-                and (not self.var_new.get() or self._is_new(i)) and all(w in f"{i.name} {i.file}".lower() for w in words)]
+                and (not new or self._is_new(i)) and all(w in f"{i.name} {i.file}".lower() for w in words)]
 
     def fill(self):
         self.tree.delete(*self.tree.get_children())
         self.rows.clear()
         self.app._set_text(self.txt, "")
         shown = self.visible()
+        self.hint.update_for(len(shown), len(self.visible(False)))
         for kind in audit.KINDS:
             group = [i for i in shown if i.kind == kind]
             if not group:

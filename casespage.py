@@ -6,6 +6,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox, ttk
 
+import batch
 import cases as cs
 import locate
 import modnews
@@ -13,8 +14,8 @@ import retest
 import suggest
 from lang import tr
 
-ALL, NONE = "alle", "ohne Status"
-COLUMNS = (("status", "Status", 110), ("kind", "Art", 175), ("title", "Titel", 440), ("about", "Event / Schlüssel", 260), ("day", "Angelegt", 100),
+ALL, NONE, AUTO = "alle", "ohne Status", "automatisch gefunden"
+COLUMNS = (("status", "Status", 110), ("kind", "Art", 175), ("title", "Titel", 400), ("result", "Analyse", 110), ("about", "Event / Schlüssel", 220), ("day", "Angelegt", 100),
            ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190))
 
 
@@ -26,8 +27,8 @@ class CasesPage:
         top = ttk.Frame(page)
         top.pack(fill="x", pady=(0, 6))
         ttk.Label(top, text="Status:").pack(side="left")
-        self.filters = (ALL, *cs.STATUS, NONE)
-        self.cmb = ttk.Combobox(top, state="readonly", width=14)
+        self.filters = (ALL, *cs.STATUS, NONE, AUTO)
+        self.cmb = ttk.Combobox(top, state="readonly", width=20)
         self.cmb.pack(side="left", padx=(4, 12))
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.fill())
         ttk.Label(top, text="Suche:").pack(side="left")
@@ -43,9 +44,18 @@ class CasesPage:
         self.cmb_set.pack(side="right", padx=(4, 16))
         self.cmb_set.bind("<<ComboboxSelected>>", lambda e: self.set_status())
         ttk.Label(top, text="Markierte auf:").pack(side="right")
+        # Mehrere Entwürfe nacheinander analysieren
+        many = ttk.Frame(page)
+        many.pack(fill="x", pady=(0, 6))
+        ttk.Label(many, text="Markierte Entwürfe:").pack(side="left")
+        self.btn_many_local = ttk.Button(many, text="🖥  Lokal analysieren", command=lambda: self.analyse("ollama"))
+        self.btn_many_local.pack(side="left", padx=(6, 6))
+        self.btn_many_claude = ttk.Button(many, text="☁  Mit Claude analysieren", command=lambda: self.analyse("claude"))
+        self.btn_many_claude.pack(side="left")
+        ttk.Label(many, text="Mehrere markieren: Strg oder Umschalt + Klick. Es läuft immer nur einer.", style="Muted.TLabel").pack(side="left", padx=10)
         # Bitte nachtesten: gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben
         self.hints: dict[str, retest.Hint] = {}
-        self._top = top
+        self._top = many
         row = self.row_retest = ttk.Frame(page)
         row.pack(fill="x", pady=(0, 6))
         self.btn = ttk.Button(row, text="🔁 Bitte nachtesten?", command=self.run_retest)
@@ -88,25 +98,29 @@ class CasesPage:
 
     @staticmethod
     def _kind(c: cs.Case) -> str:
-        return "💡 " + suggest.KINDS.get(c.edition, "Vorschlag") if c.kind else "Fehler"
+        return "💡 " + suggest.KINDS.get(c.edition, "Vorschlag") if c.kind else AUTO if c.auto else "Fehler"
 
     def fill(self):
         app = self.app
         known = app.known_cases + suggest.listed(app.SUGGESTIONS)
+        chosen = self.tree.selection()                      # bleibt markiert, z. B. beim Sortieren vor „Mit Claude analysieren“
         self.shown.clear()
         self.tree.delete(*self.tree.get_children())
-        rows = cs.select(known, self.filters[self.cmb.current()], self.var_search.get(), self.var_archive.get(), NONE, ALL)
+        only = self.filters[self.cmb.current()]
+        rows = cs.select([c for c in known if c.auto] if only == AUTO else known, ALL if only == AUTO else only, self.var_search.get(), self.var_archive.get(), NONE, ALL)
         key = {"status": lambda c: cs.STATUS.index(c.status) if c.status in cs.STATUS else 9, "title": lambda c: c.title.lower(), "kind": self._kind,
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
+               "result": lambda c: cs.RESULTS.index(c.result) if c.result in cs.RESULTS else 9,
                "where": lambda c: c.archived, "retest": lambda c: self._hint_rank(c)}[self._sort]
         if self.var_only.get():
             rows = [c for c in rows if c.id in self.hints]
         for c in sorted(rows, key=key, reverse=self._reverse):
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
-            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), c.title + mark, self._about(c), c.day,
+            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), c.title + mark, tr(c.result), self._about(c), c.day,
                                                           "✓" if c.link else "", tr("Archiv") if c.archived else "",
                                                           self._hint_text(c)))
+        self.tree.selection_set([i for i in chosen if i in self.shown])
         count = {s: sum(c.status == s for c in known) for s in cs.STATUS}
         self.var_info.set(f"{len(rows)} von {len(known)} Fällen · " + " · ".join(f"{s} ({n})" for s, n in count.items()))
 
@@ -198,6 +212,47 @@ class CasesPage:
             self.app.var_info.set("Bitte zuerst einen Fall auswählen.")
         return out
 
+    # ---------- Automatisch gefundene (similar.py) ----------
+    def show_auto(self, ids: list[str]):
+        """Neue Entwürfe zeigen und markieren."""
+        self.app.main.select(self.app.page_cases)
+        self.var_search.set("")
+        self.var_only.set(False)
+        self.cmb.current(self.filters.index(AUTO))
+        self.fill()
+        self.tree.selection_set([i for i in ids if i in self.shown])
+
+    def auto_drafts(self) -> list[cs.Case]:
+        """Nur Entwürfe: Was schon gemeldet ist, bleibt."""
+        return [c for c in self.app.known_cases if c.auto and c.status == "Entwurf" and not c.archived]
+
+    # ---------- Mehrere analysieren ----------
+    def analyse(self, engine: str):
+        """Markierte Entwürfe nacheinander, bei Claude erst nach einer Rückfrage."""
+        app = self.app
+        app.report_page.link_entered()
+        app.keep_case()                                     # sonst fehlte dem offenen Entwurf das zuletzt Getippte
+        app.refresh_cases()
+        now = {c.id: c for c in app.known_cases}
+        sel = [now.get(c.id, c) for c in self._chosen()]
+        if not sel or app._busy:
+            return
+        todo, skipped = batch.split(sel, engine, app.edition)
+        if not todo:
+            app.var_info.set("Keiner der markierten Fälle lässt sich so analysieren: " + ", ".join(dict.fromkeys(tr(w) for _, w in skipped)) + ".")
+            return
+        if not app.engine_ready(engine):
+            app.var_info.set("Ollama ist nicht bereit. Rechts oben auf ↻ klicken." if engine == "ollama" else "Claude Code nicht gefunden.")
+            return
+        if engine == "claude" and not messagebox.askyesno("Mit Claude analysieren", batch.question(todo, skipped), default="no"):
+            return
+        batch.Batch(app, todo, skipped, engine, self._analysed)
+
+    def _analysed(self, rest: list[str], unclear: list[str]):
+        """Übrige markieren, damit ein Klick weitermacht. Sind alle durch: was unklar blieb, für Claude."""
+        self.fill()
+        self.tree.selection_set([i for i in rest or unclear if i in self.shown])
+
     # ---------- Aktionen ----------
     def open_case(self):
         if (sel := self._chosen()) and not self.app._busy:
@@ -237,6 +292,10 @@ class CasesPage:
                       state="normal" if rest and not busy else "disabled")
         m.add_command(label="🗑 " + tr("Löschen …") + (f" ({len(sel)})" if len(sel) > 1 else ""), command=lambda: self.delete(sel),
                       state="normal" if sel and not busy else "disabled")
+        if auto := self.auto_drafts():
+            m.add_separator()
+            m.add_command(label="🗑 " + tr("Alle automatisch gefundenen Entwürfe löschen …") + f" ({len(auto)})", command=lambda: self.delete(auto),
+                          state="disabled" if busy else "normal")
         return m
 
     def archive(self, sel: list[cs.Case]):

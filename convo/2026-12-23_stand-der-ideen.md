@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Grinsel: Punkte unter „Als Nächstes“ der Reihe nach)
+Status: offen (Spock: testen und entscheiden, was als Nächstes kommt)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,14 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-| Nr. | Punkt | Was | Stand |
-|---|---|---|---|
-| 1 | G28 | Lokale KI: erst nachsehen, dann behaupten; sich nicht selbst bestätigen | freigegeben, siehe unten |
-| 2 | G32 | „Nur neue“: leere Liste erklären | freigegeben, siehe unten |
-| 3 | G24 Rest | Suche: in langen Dateien alle passenden Stellen zeigen, nicht nur die erste | freigegeben, siehe unten |
-| 4 | G29 | Nummerierte Schritte in den Stufen Fortgeschritten und Experte | freigegeben, siehe unten |
-| 5 | G31 | Mehrere Entwürfe nacheinander analysieren: lokal vorsortieren, dann Claude | freigegeben, siehe unten |
-| 6 | G30 | Ähnliche Fehler suchen und je Fund einen Entwurf anlegen | freigegeben, größter Punkt, siehe unten |
+Zurzeit nichts. Spock gibt neue Punkte frei.
 
 ### Später
 
@@ -108,6 +101,12 @@ Verworfenem immer mit Grund.
 | G21 | „Im Spiel?“: zeigen und auswählen, aus welchem Spielstand der Beleg kommt | 1.38.0 |
 | G19 | Debug-Ordner im Werkzeug aufräumen | 1.39.0 |
 | G26 | Lokale KI darf selbst suchen und lesen, auch mit denkenden Modellen | 1.40.0 |
+| G28 | Lokale KI: erst nachsehen, dann behaupten; das eigene „BESTÄTIGT“ zählt ohne Nachsehen nicht | 1.41.0 |
+| G32 | „Nur neue“: leere Liste erklären, falsche Vergleichsstände übergehen | 1.41.1 |
+| G24 Rest | Suche: alle passenden Zeilen einer gezeigten Datei, mit der Zeile davor und dahinter | 1.42.0 |
+| G29 | Nummerierte Schritte in der Fehlersuche, der nächste ist hervorgehoben | 1.43.0 |
+| G31 | Mehrere Entwürfe nacheinander analysieren: lokal vorsortieren, dann mit einem Klick an Claude | 1.44.0 |
+| G30 | Ähnliche Fehler suchen: Platzhalter ohne gespeichertes Ziel, Funde werden auf Wunsch zu Entwürfen | 1.45.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -108,8 +108,9 @@ def read(path: Path) -> list[Group]:
 class Stands:
     """Eine Datei je Art („log“, „scan“) und Mod-Version: Kennung -> Anzeigetext."""
 
-    def __init__(self, folder: Path):
-        self.folder = Path(folder)
+    def __init__(self, folder: Path, foreign=lambda version: False):
+        """foreign(Mod-Version): Stammt der Stand aus der anderen Fassung? Bis 1.33.0 konnte er im falschen Ordner landen."""
+        self.folder, self.foreign = Path(folder), foreign
 
     def _file(self, kind: str, version: str) -> Path:
         return self.folder / f"{kind}_{re.sub(r'[^A-Za-z0-9.-]+', '_', version)}.json"
@@ -137,7 +138,7 @@ class Stands:
         """Jüngster Stand einer älteren Mod-Version, sonst leer."""
         own = self.get(kind, version).get("when", when)
         olds = [d for f in self.folder.glob(f"{kind}_*.json") if (d := self._load(f)) and d["version"] != version
-                and d.get("when", 0) < own and d.get("tool", "") == tool]
+                and d.get("when", 0) < own and d.get("tool", "") == tool and not self.foreign(d["version"])]
         return max(olds, key=lambda d: d["when"], default={})
 
     @staticmethod

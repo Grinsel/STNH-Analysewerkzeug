@@ -1,0 +1,44 @@
+"""Nummerierte Schritte der Fehlersuche: Welcher kommt als Nächstes? Nur Beschriftung, gesperrt oder verschoben wird nichts."""
+from __future__ import annotations
+
+from tkinter import ttk
+
+HEADS = {1: "1. Beschreiben", 2: "2. Bilder und Spielstände (optional)", 3: "3. Im Mod suchen", 4: "4. Analysieren (optional)",
+         5: "5. Bugreport (Reiter oben)"}
+MARK = "← als Nächstes"
+
+
+def next_step(described: bool, searched: bool, analysed: bool, complex_topic: bool = False) -> int:
+    """Nächster sinnvoller Schritt. Schritt 2 ist freiwillig und wird nie verlangt, ein komplexes Thema geht ohne Suche zu Claude."""
+    if not described:
+        return 1
+    if analysed:
+        return 5
+    return 4 if searched or complex_topic else 3
+
+
+class Heads:
+    """Die Überschriften. show() hebt den nächsten Schritt hervor."""
+
+    def __init__(self):
+        self.labels: dict[int, tuple[ttk.Label, ttk.Label]] = {}
+        self.now = 0
+
+    def add(self, parent, step: int) -> ttk.Frame:
+        row = ttk.Frame(parent)
+        head = ttk.Label(row, text=HEADS[step], style="Step.TLabel")
+        head.pack(side="left")
+        mark = ttk.Label(row, text=MARK, style="Muted.TLabel")
+        self.labels[step] = (head, mark)
+        return row
+
+    def show(self, step: int):
+        if step == self.now:
+            return
+        self.now = step
+        for n, (head, mark) in self.labels.items():
+            head.configure(style="NextStep.TLabel" if n == step else "Step.TLabel")
+            if n == step:
+                mark.pack(side="left", padx=8)
+            else:
+                mark.pack_forget()

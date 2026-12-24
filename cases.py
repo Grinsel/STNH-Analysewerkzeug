@@ -21,6 +21,16 @@ import report as rp
 from lang import tr
 
 NO_EVIDENCE = "BELEGE FEHLEN"        # Urteil, wenn die lokale KI keine Ursache belegen kann
+RESULTS = ("belegt", "unklar", "Belege fehlen", "Claude")      # Claude: von Claude analysiert, ohne Gegenprüfung
+
+
+def result_of(analysis: str, verdict: str) -> str:
+    """Kurzes Ergebnis einer Analyse für die Übersicht. KORRIGIERT ist Claudes eigene Fassung, die niemand mehr geprüft hat."""
+    if verdict == NO_EVIDENCE:
+        return "Belege fehlen"
+    return "" if not analysis else {"BESTÄTIGT": "belegt", "KORRIGIERT": "Claude"}.get(verdict, "unklar")
+
+
 STATUS = ("Entwurf", "gemeldet", "bestätigt", "behoben", "abgelehnt")
 DISCORD_LINK = re.compile(r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/channels/\d+/\d+(?:/\d+)?/?")
 
@@ -78,6 +88,10 @@ class Case:
     localisation: bool = False  # reine Textkorrektur
     edition: str = ""           # beta oder public, leer bei älteren Fällen
     kind: str = ""              # suggestion = Vorschlag (suggest.py), sonst ein Fehler
+    result: str = ""            # Ergebnis der letzten Analyse, siehe RESULTS
+    described: bool = True      # hat eine Beschreibung
+    auto: str = ""              # vom Werkzeug gefunden (similar.py), nicht vom Tester
+    hard: bool = False          # „Das ist ein komplexes Thema“
 
     @property
     def archived(self) -> bool:
@@ -160,7 +174,9 @@ class CaseIndex:
                                              case_names(d), f,
                                              d.get("retested") or d.get("bugreport", {}).get("vars", {}).get("mod_version", ""),
                                              case_files(d), what.startswith("localisation/"),
-                                             d.get("bugreport", {}).get("edition", "")))
+                                             d.get("bugreport", {}).get("edition", ""),
+                                             result=d["result"] if d.get("result") in RESULTS else result_of(d.get("analysis", ""), d.get("verdict", "")),
+                                             described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", "")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None
         return self._seen[f][1]

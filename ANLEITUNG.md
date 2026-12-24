@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.40.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.45.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -63,17 +63,17 @@ Vier Schritte, kein Ollama, kein Claude:
 
 ### 2.1 Fehlersuche (Reiter 🔎)
 
+Im Fenster tragen die fünf Schritte dieselben Ziffern wie hier. Der nächste sinnvolle ist hervorgehoben („← als Nächstes“). Was „optional“ heißt, darfst du
+auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
+
 1. **＋ Neuer Fall**. Jeder Fehler bekommt einen eigenen Fall – auch wenn er im selben Event steckt
    (Beispiel: fehlender Name und fehlende Technologien in STH_borg.1007 = zwei Fälle, zwei Berichte).
-2. **Fehlerbeschreibung** auf Deutsch schreiben oder mit Win + H diktieren. Dieser Text wird später das
+   **Fehlerbeschreibung** auf Deutsch schreiben oder mit Win + H diktieren. Dieser Text wird später das
    „Problem“ im Bericht – einmal gut beschreiben reicht.
-3. **Screenshot** (optional): im Spiel Win + Shift + S → **📋 Bild aus Zwischenablage** oder **🖼 Datei …** →
+2. **Screenshot** (optional): im Spiel Win + Shift + S → **📋 Bild aus Zwischenablage** oder **🖼 Datei …** →
    **👁 Bild lesen**. Den **richtigen** Screenshot nehmen: der, der den Fehler zeigt (z. B. den Tooltip mit den
    Technologien, nicht ein altes Event-Fenster). Im Spiel `debugtooltip` einschalten, dann liest das Bildmodell
    Event-ID und internen Schlüssel (z. B. `tr_might_5`) mit.
-4. **Auftrag an die KI** (optional): eine gezielte Frage, z. B. „Prüfe, ob diese Technologien einem Reich, das
-   nicht Borg ist, gegeben werden können“. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.
-   Namen aus dem Auftrag werden mit gesucht. Nenne also ruhig beide Seiten, z. B. „Warum nicht in Proto Bio-Masse?“.
    **💾 Spielstände auswerten** (optional, bei Mechanikfehlern sehr zu empfehlen): einen oder zwei Saves wählen.
    Bei **einem** zeigt der Reiter **Spielstände** den Zustand deines Reichs: Ursprung, Staatsprinzipien, Bestand und
    Einnahmen je Rohstoff, Politik, Technologien.
@@ -88,7 +88,10 @@ Vier Schritte, kein Ollama, kein Claude:
    **Technologien nachsehen:** Nennt der Fall eine Technologie (Schlüssel wie `tech_…` oder den Namen aus dem Spiel in
    Anführungszeichen), steht als gesicherter Befund da, ob dein Reich sie erforscht hat. Dafür reicht es, wenn im Bugreport ein
    Spielstand angehängt ist, bei mehreren zählt der letzte.
-5. **🔎 Im Mod suchen** (ohne KI, wenige Sekunden). Unter **Fundstellen** steht danach, was gefunden wurde:
+3. **Auftrag an die KI** (optional): eine gezielte Frage, z. B. „Prüfe, ob diese Technologien einem Reich, das
+   nicht Borg ist, gegeben werden können“. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.
+   Namen aus dem Auftrag werden mit gesucht. Nenne also ruhig beide Seiten, z. B. „Warum nicht in Proto Bio-Masse?“.
+   **🔎 Im Mod suchen** (ohne KI, wenige Sekunden). Unter **Fundstellen** steht danach, was gefunden wurde:
    Event mit Texten, Auslöser, vergebene Technologien samt `potential`, Log-Zeilen und
    **GESICHERTE BEFUNDE** (Prüfungen ohne KI, z. B. „Platzhalter im Spiel leer“, „$schlüssel$ gibt es nicht“).
    Steht ein **interner Schlüssel** in Beschreibung oder Auftrag (z. B. `PLANET_KILLER_SUPER_BIO_INFEST_0`, Groß- und
@@ -104,7 +107,7 @@ Vier Schritte, kein Ollama, kein Claude:
    - Die vollständige Liste liegt je Fall als `abhaengigkeiten_<Event>.csv` im Debug-Ordner.
    - Gelesen werden die unveränderte Beta und Vanilla, nicht deine Testmod.
    **Mehrere Bilder:** Jedes neue Bild kommt dazu. ◀ ▶ blättert, ✕ nimmt das gezeigte heraus, **👁 Bild lesen** liest das gezeigte vor.
-6. **Analysieren**. Über den Ergebnissen steht, was dabei an die KI geht. Claude sieht alle Bilder des Falls, auch die nur im Bugreport.
+4. **Analysieren** (optional). Über den Ergebnissen steht, was dabei an die KI geht. Claude sieht alle Bilder des Falls, auch die nur im Bugreport.
    Die lokale KI sieht keine Bilder, nur den vorgelesenen Text in der Beschreibung.
    - **🖥 Lokal analysieren** – kostenlos, gut zum Erklären der Ursache.
    - **☁ Mit Claude analysieren** – Claude sucht selbst in Mod und Vanilla und schlägt eine Lösung vor (kostet Token).
@@ -115,14 +118,17 @@ Vier Schritte, kein Ollama, kein Claude:
      stehen, oder keine Zeilennummer, muss sie einmal nachbessern. Was danach noch unbelegt ist, steht über der Analyse.
    - **KORRIGIERT**: Hat Claude als Prüfer die lokale Analyse verworfen, übernimmt das Werkzeug Claudes Fassung. Sie ist
      nicht noch einmal geprüft – im Spiel testen.
-
-7. **Rückfrage an Claude** (unten rechts): nachhaken, widersprechen oder ein Testergebnis nennen („Habe ich getestet,
+   **Rückfrage an Claude** (unten rechts): nachhaken, widersprechen oder ein Testergebnis nennen („Habe ich getestet,
    der Name bleibt leer“). Claude kennt den bisherigen Verlauf des Falls. Ändert sich die Ursache oder Lösung, übernimmt
    das Werkzeug die neue Fassung. Jede Rückfrage kostet Token.
    Für lange Fragen: **⤢ Großes Fenster**. Schließen behält den Text, **Strg + Enter** schickt ab.
    Claude bekommt dabei automatisch den **aktuellen Stand**: deine Änderungen in der Testmod (Unterschied zur Beta),
    die Markierungen ✓ / ✗ mit Notiz, Fehlversuche und Log-Zeilen. Claude darf außerdem das Debug-Protokoll des Falls lesen.
    Es reicht also: „Ich habe etwas geändert, schau noch einmal.“ Datei vorher speichern.
+5. **Bugreport**: oben den Reiter 📝 öffnen, siehe unten.
+
+**Weitere Stellen:** Kommt ein gesuchter Schlüssel in einer gezeigten Datei öfter vor, stehen auch die übrigen Zeilen im Kontext, jeweils mit den Zeilen
+daneben („976 from = … | 977 to = …“). Höchstens 2.000 Zeichen je Datei und 4.000 insgesamt. Ein langer Prompt wird dadurch nicht länger.
 
 **Welche KI?** Text- und Tooltip-Fehler: lokal, Prüfer „automatisch“. Mechanik, Abstürze, Performance: gleich Claude.
 
@@ -140,6 +146,11 @@ Spielstart sichern, Stellaris überschreibt sie. Im Mehrspieler ist die Konsole 
 
 **Lokale KI sieht selbst nach:** Kann das gewählte Modell Werkzeuge benutzen, darf es in Mod, Stellaris und Fallordner suchen und lesen. Jeder
 Schritt erscheint mit 🔍 im Reiter KI-Analyse, das Gelesene liegt im Debug-Protokoll (`…_nachgesehen.txt`).
+- **Erst nachsehen, dann behaupten:** Nennt es eine Ursache ohne einen einzigen Suchschritt, wird es einmal zum Nachsehen aufgefordert. Danach heißt es
+  „Belege fehlen“. Ausgenommen sind Textfehler, deren Beleg schon in den Fundstellen steht. „Es fehlt …“ gilt nur, wenn es danach gesucht hat.
+- Das eigene „BESTÄTIGT“ zählt nur, wenn für die Analyse nachgesehen wurde. Sonst prüft Claude (Prüfer „automatisch“) oder es steht „kein klares Urteil“ da.
+- **Empfohlenes Modell:** `qwen3.8:27b`, ab 24 GB Grafikspeicher. In Spocks Prüffall sah es 11-mal nach und fand die Ursache allein. `qwen3-coder:30b`
+  sah nicht nach und riet. Dein gewähltes Modell bleibt eingestellt.
 - Es kann nur lesen. Pfade außerhalb dieser Ordner werden abgelehnt, auch über `..` oder Verknüpfungen.
 - Grenzen je Antwort: 12 Schritte, 8 Minuten, 40.000 Zeichen. **Abbrechen** wirkt sofort.
 - Abschalten: ⚙ Einstellungen → „Lokale KI darf selbst … nachsehen“. Modelle ohne Werkzeuge arbeiten wie bisher.
@@ -320,6 +331,7 @@ Sicherungen aus `logs\backup`.
   Namen, die erst im Spiel zusammengesetzt werden, bleiben außen vor. Der Ordner von Stellaris muss eingestellt sein.
 - **auch Reste aus Vanilla** zeigt zusätzlich, was STNH beim Ersetzen von Vanilla-Dateien abgeschaltet hat. Meist Absicht.
 - **Nur neue**: geht ab der zweiten geprüften Mod-Version. Nach jeder neuen Beta also einmal prüfen.
+  Ist eine Liste nur wegen dieses Hakens leer, steht das dort, mit dem Knopf **Alle zeigen**. Das gilt auch für Lokalisierung und Log-Fehler.
 - **→ Fall anlegen** macht aus der gewählten Zeile einen Fall mit Codestelle, **CSV-Export** speichert die sichtbaren Zeilen.
 
 ### 4.3 Mod-Versionen (Reiter 🔄, nur Beta)
@@ -363,6 +375,22 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **Reiter 📋 Meldungen**: alle Fälle samt Archiv in einer Tabelle. Oben nach Status filtern oder suchen, Klick auf eine
   Überschrift sortiert. Doppelklick öffnet den Fall (ein archivierter kommt dabei zurück in die Liste). **Markierte auf …**
   ändert den Status mehrerer Fälle auf einmal.
+- **Mehrere Entwürfe nacheinander analysieren** (Reiter Meldungen): Entwürfe markieren, dann **🖥 Lokal analysieren**. Die lokale KI prüft auch selbst gegen,
+  Claude wird dabei nie gefragt. In der Spalte **Analyse** steht danach:
+  - **belegt**: Ursache gefunden, Gegenprüfung bestätigt. **unklar**: nicht eindeutig. **Belege fehlen**: keine Ursache gefunden.
+    **Claude**: von Claude analysiert, ohne Gegenprüfung. Ein Klick auf die Überschrift sortiert.
+  - Was nicht belegt ist, ist am Ende gleich markiert. **☁ Mit Claude analysieren** fragt vorher und nennt die Anzahl. Je Entwurf geht eine Anfrage raus.
+  - Solange das Fenster läuft, ist der Rest gesperrt, sonst landete Getipptes im falschen Fall. Dein offener Fall kommt danach unverändert zurück.
+  - **⏹ Nach diesem Fall anhalten** lässt den laufenden fertig werden. Ist das Kontingent leer oder scheitern zwei nacheinander, hält es von selbst an. Die
+    fertigen sind gespeichert, die übrigen markiert: Ein Klick macht dort weiter.
+  - Übersprungen werden gemeldete Fälle, Vorschläge, das Archiv, Fälle ohne Beschreibung und Fälle der anderen Fassung.
+- **🔁 Ähnliche Fehler suchen** (Fehlersuche, unten rechts bei Schritt 5, ohne KI): sucht in der ganzen Mod nach weiteren Fehlern derselben Art. Zurzeit gibt es
+  eine Art: **Platzhalter in Texten, deren Ziel nie gespeichert wird**, z. B. `[ziel_x.GetName]` ohne `save_event_target_as = ziel_x`.
+  - Das ist ein **Verdacht, kein Beweis**. Grau steht, was vermutlich harmlos ist oder wozu es schon einen Fall gibt.
+  - Funde mit derselben Ursache sind eine Zeile und werden **ein** Entwurf. Unten steht, wie viele es werden. Für Bekanntes entsteht keiner.
+  - **Hinweis** nennt, was sonst zu dem Namen im Skript steht: nur als Flag gesetzt, Speichern auskommentiert, ein ähnlicher Name (Tippfehler?).
+  - Die Entwürfe heißen in „Meldungen“ **automatisch gefunden** und sind gleich markiert: **🖥 Lokal analysieren** prüft sie der Reihe nach. Dabei muss die lokale KI immer selbst nachsehen. Gemeldet wird nie
+    von selbst. Im Rechtsklick-Menü lassen sich alle zusammen löschen, Gemeldetes bleibt dabei.
 - **💡 Neuer Vorschlag** (in „Meldungen“, in der Fehlersuche und im Anfänger-Modus), wenn etwas kein Fehler ist, z. B. zu hoher Unterhalt:
   - Drei Felder je Punkt: Wie ist es jetzt? Was schlage ich vor? Warum? Bitte auf Englisch. **＋ Punkt** sammelt weitere, auch über Tage.
     Gespeichert wird von selbst, ein Doppelklick in „Meldungen“ öffnet den Vorschlag wieder.
