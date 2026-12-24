@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Spock: entscheidet, was als Nächstes kommt)
+Status: offen (Grinsel: Punkte unter „Als Nächstes“ der Reihe nach)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,7 +13,14 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Zurzeit nichts. Spock gibt neue Punkte frei.
+| Nr. | Punkt | Was | Stand |
+|---|---|---|---|
+| 1 | G16 | Fehlersuche: offenen Fall verwerfen, eigenes Symbol fürs Archiv | neu |
+| 2 | G18 | Knöpfe, die nur ein Symbol zeigen, erklären sich beim Draufzeigen mit der Maus | neu |
+| 3 | G17 + E5 | Mehrere Bilder je Fall, Claude sieht alle; vor dem Aufruf steht da, was an die KI geht | neu |
+| 4 | G15 | Lokalisierung: Gegenprobe, ob ein Bauteil ohne Text im Spiel überhaupt vorkommt | freigegeben, siehe unten |
+| 5 | G14 | Neben Fehlern auch Vorschläge schreiben, getrennt für Beta-Tester und normale Spieler | freigegeben, siehe unten |
+| 6 | B5 | Fehlende Bilder und Icons in der ganzen Mod | freigegeben |
 
 ### Später
 
@@ -23,11 +30,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | C2 | Vorlagen je Fehlerart | offen |
 | G4 | Grafikkarte und Treiber, nur bei Grafikfehlern und Abstürzen | neu, zusammen mit C2 |
 | G1 | Andere KI statt Claude, z. B. ChatGPT über Codex | neu |
-| B5 | Fehlende Bilder und Icons in der ganzen Mod | offen |
 | D3 | Übersicht nach dem Spielen | offen |
-| E5 | Vor jedem Aufruf zeigen, was an Claude geht | offen |
-| G14 | Neben Fehlern auch Vorschläge schreiben, z. B. zur Balance | neu, nach G13, keine hohe Priorität, siehe unten |
-| G15 | Lokalisierung: Gegenprobe, ob ein Bauteil ohne Text im Spiel überhaupt vorkommt | neu, siehe unten |
 
 ### Nur bei Bedarf
 
@@ -139,7 +142,8 @@ danach Spanisch und Französisch. Vorher klären: Wer pflegt die russische Fassu
 
 ### Zu G14: Vorschläge
 
-**Wunsch von Spock:** Beim Spielen fallen auch Dinge auf, die kein Fehler sind, z. B. zu hohe Unterhaltskosten. Noch nicht bauen.
+**Wunsch von Spock:** Beim Spielen fallen auch Dinge auf, die kein Fehler sind, z. B. zu hohe Unterhaltskosten. Beta-Tester und
+normale Spieler sind dabei getrennt zu halten, jeder Vorschlag geht in den Kanal seiner Fassung.
 
 - **Wohin auf Discord:** öffentlich nach [stnh_suggestions](https://discord.com/channels/265897918752489472/322387354591428608), als Beta-Tester
   nach [stnh_beta_suggestions](https://discord.com/channels/265897918752489472/1094567094059814912).
@@ -153,7 +157,7 @@ danach Spanisch und Französisch. Vorher klären: Wer pflegt die russische Fassu
 ### Zu G15: Kommt das Bauteil im Spiel vor?
 
 **Wunsch von Spock nach einem Gespräch mit G-Man:** Fehlt einer Waffe der Text, kann sie auch nur im Code stehen und gar nicht eingebaut
-sein. Dann lohnt sich keine Meldung. Noch nicht bauen.
+sein. Dann lohnt sich keine Meldung.
 
 Ausprobiert mit der Beta 46479a94, dort haben 133 Bauteile weder englischen noch deutschen Text:
 

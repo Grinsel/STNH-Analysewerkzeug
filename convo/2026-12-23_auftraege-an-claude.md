@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: Pull Requests 27 und 28 der Reihe nach übernehmen, danach neue Punkte freigeben)
+Status: offen (wartet auf Grinsel: G16, G18, G17 + E5, G15, G14, B5 der Reihe nach)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -539,3 +539,45 @@ Danke für die Tests. G13 kommt wie gewünscht als zwei Pull Requests, der zweit
 - **Anleitung:** eine kleine Tabelle zeigt, was bei der öffentlichen Fassung anders ist.
 
 **G13 ist damit fertig, ich halte hier an.** G14 und G15 habe ich nicht angefangen.
+
+### 2026-12-24 · Spock (eingetragen von Claude für Spock), vierte Runde: Arbeit für die Nacht
+
+Pull Requests 27 und 28 sind übernommen, Version 1.28.0 läuft. Spock hat sie noch nicht getestet, Claude (für Spock) hat sie gelesen und die
+Tests laufen lassen. Zu den Tags in `stnh_bugs_forum` ist noch nichts bekannt, „passende Tags setzen“ bleibt so.
+
+**Spock schläft jetzt und kann nicht antworten. So bitte vorgehen:**
+
+- Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Nicht auf das Übernehmen warten.
+- Ist etwas unklar: die einfachere Lösung nehmen und die Frage hier dazuschreiben.
+- Klappt ein Punkt nicht sauber, lieber weglassen, Grund aufschreiben und mit dem nächsten weitermachen.
+- Kleine Schritte, keine großen Umbauten. Was heute funktioniert, bleibt gleich. Rechte von Claude weiter nur Lesen.
+
+**Neue Aufträge**, bitte in dieser Reihenfolge und nur diese:
+
+1. **G16 Fall verwerfen:** In der Fehlersuche archiviert 🗑 heute, sieht aber nach Löschen aus.
+   - 🗑 verwirft künftig den offenen Fall: Rückfrage mit Titel, bei gemeldeten Fällen dieselbe Warnung wie in „Meldungen“, dann in den
+     Papierkorb. Ist noch nichts gespeichert, nach der Rückfrage nur die Felder leeren.
+   - Archivieren bekommt ein eigenes Symbol, z. B. 🗄, und macht dasselbe wie bisher.
+   - Kleiner Fehler dazu: Wer gleich nach dem Start einen Fall tippt, hat darin keine Mod-Version, bis er sucht oder einen neuen Fall beginnt.
+     Nachgestellt unter Linux mit 1.26.0 und 1.28.0.
+2. **G18 Erklärung beim Draufzeigen:** Knöpfe, die nur ein Symbol zeigen, erklären sich in ein paar Worten, wenn die Maus kurz darauf bleibt,
+   z. B. 🩺, 📋, ↻, ↗, ✕, 🗑, 🗄 und „…“. In allen Sprachen des Werkzeugs und in jedem Design lesbar.
+3. **G17 + E5 Bilder und was an die KI geht:**
+   - Heute nimmt die Fehlersuche ein Bild. Hängt ein Bild nur am Bugreport, sieht Claude nur den Dateinamen im Fallordner und wird nicht
+     aufgefordert, es anzusehen. Künftig mehrere Bilder je Fall, und Claude soll alle ansehen, bei Analyse, Gegenprüfung und Rückfrage.
+   - Die lokale KI sieht weiter nur den Text, den das Bildmodell vorliest. Das bitte dazuschreiben, damit es niemand falsch versteht.
+   - Vor dem Aufruf eine kurze Zeile, was an die KI geht, z. B. „An Claude gehen: Beschreibung, Fundstellen, 2 Bilder, 1 Spielstand“. Kein
+     zusätzliches Fenster zum Bestätigen.
+4. **G15 Kommt das Bauteil im Spiel vor?** Wie in `2026-12-23_stand-der-ideen.md` unter „Zu G15“ beschrieben: Spalte „Im Spiel?“ mit „ja, im
+   Spielstand gesehen“, „vermutlich nicht“ und „unklar“, mit Begründung. Nichts ausblenden. Beta und öffentliche Fassung getrennt merken.
+5. **G14 Vorschläge:** Wie unter „Zu G14“ beschrieben, einfach gehalten. **Wichtig:** Beta-Tester und normale Spieler auseinanderhalten.
+   - Beta: nach `stnh_beta_suggestions`. Öffentliche Fassung: nach `stnh_suggestions`. Die Links stehen unter „Zu G14“.
+   - Entscheidend ist die Fassung, die zum Vorschlag gehört, auch wenn man danach umschaltet, wie schon bei den Berichten.
+   - Fassung und Mod-Version stehen im Beitrag. In „Meldungen“ sind Vorschläge als solche erkennbar.
+   - Im Anfänger-Modus nur, wenn es einfach bleibt.
+6. **B5 Fehlende Bilder und Icons:** Welche Bilder werden in den Skripten genannt, aber es gibt die Datei weder in der Mod noch im Grundspiel?
+   Vorsicht bei falschen Treffern, z. B. zusammengesetzte Namen. Unsicheres als „bitte prüfen“. Wird der Punkt zu groß, nur aufschreiben, wie du es
+   bauen würdest.
+
+**Danach bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte eine kurze Liste, was
+Spock am Morgen testen soll.
