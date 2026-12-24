@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.38.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.39.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -338,6 +338,8 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - `uebersicht.md` im Fall-Ordner – Tabelle aller Runden mit Frage, Urteil und Testergebnissen.
 - `debug\letzte.txt` – zuletzt bearbeiteter Fall. Für Claude im Chat reicht: „Schau in debug\letzte.txt“.
 - **📂 Debug** in der Fehlersuche öffnet den Ordner des aktuellen Falls.
+- **🧹 Debug-Ordner aufräumen** (unter ⚙ Einstellungen): Liste aller Ordner mit Titel, Datum und Größe. „⚠ kein Fall mehr“ heißt, dass es den
+  Fall dazu nicht mehr gibt. Ausgewählte kommen nach einer Rückfrage in den Papierkorb. Der offene Fall und `fehler.log` bleiben immer.
 - **🩺 Absturzbericht** (unten rechts neben dem Verlauf): für Fehler im Werkzeug selbst. Er zeigt die letzten harten Abstürze
   (`debug\absturz.log`), Hänger ab 15 Sekunden (`debug\haenger.log`), Programmfehler und den Verlauf. Durchsehen, dazuschreiben, was
   du gerade gemacht hast, kopieren oder speichern und weitergeben. Benutzernamen in Pfaden sind entfernt, versendet wird nichts.

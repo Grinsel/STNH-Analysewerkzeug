@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.39.0",
+  "datum": "24.12.2026",
+  "de": [
+   "⚙ Einstellungen: „🧹 Debug-Ordner aufräumen“ zeigt alle Protokoll-Ordner mit Titel, Datum und Größe und markiert die ohne zugehörigen Fall. Ausgewählte kommen nach einer Rückfrage in den Papierkorb. Der offene Fall und fehler.log bleiben immer."
+  ],
+  "en": [
+   "⚙ Settings: ‘🧹 Clean up debug folder’ lists all log folders with title, date and size and marks those without a case. Selected ones go to the recycle bin after a question. The open case and fehler.log always stay."
+  ],
+  "fi": [
+   "⚙ Asetukset: ”🧹 Siivoa debug-kansio” näyttää kaikki lokikansiot otsikon, päivän ja koon kanssa ja merkitsee ne, joilla ei ole tapausta. Valitut siirtyvät kysymyksen jälkeen roskakoriin. Avoin tapaus ja fehler.log säilyvät aina."
+  ]
+ },
+ {
   "version": "1.38.0",
   "datum": "24.12.2026",
   "de": [

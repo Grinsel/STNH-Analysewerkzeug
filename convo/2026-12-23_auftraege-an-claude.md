@@ -33,6 +33,7 @@ Die bessere Suche für die lokale KI (G24) ist 1.34.0.
 Einzelspieler oder Mehrspieler (G20) ist 1.36.0.
 Vorschläge und Tags (G22 + G23) sind 1.37.0.
 „Im Spiel?“ mit Spielstand (G21) ist 1.38.0.
+Debug-Ordner aufräumen (G19) ist 1.39.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -806,3 +807,11 @@ Die acht Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
 - Gelesen wird je Partie nur der neueste Spielstand, wie bisher. Zehn Spielstände sind also zehn Partien.
 - Der erste Scan danach liest bis zu 12 Partien noch einmal, weil bisher nicht gemerkt wurde, was in welchem steckt.
 - An Grinsels Spielständen: zusammen 73 von 330 Bauteilen belegt, in einem einzelnen zwischen 22 und 57.
+
+**7. G19 Debug-Ordner aufräumen (1.39.0), Zweig `debug-aufraeumen`**
+
+- **⚙ Einstellungen → „🧹 Debug-Ordner aufräumen“:** Titel, Datum, Größe und ob es den Fall noch gibt. Archivierte Fälle zählen als vorhanden.
+- Mehrere mit Strg oder Umschalt auswählen, oder mit **„Alle ohne Fall auswählen“** die Reste von Testfällen und verworfenen.
+- Vor dem Löschen kommt eine Rückfrage mit Titeln und Gesamtgröße, „Nein“ ist vorausgewählt. Dann in den Papierkorb, nie endgültig.
+- **Bleibt immer:** der Ordner des offenen Falls, `fehler.log`, alle anderen Dateien in `debug` und die Ordner `_ohne_fall` und `versionen`.
+- Der Fall selbst bleibt und lässt sich danach normal laden, nur sein Protokoll fehlt.

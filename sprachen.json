@@ -4054,5 +4054,81 @@
  "Alle": {
   "en": "All",
   "fi": "Kaikki"
+ },
+ "🧹 Debug-Ordner aufräumen": {
+  "en": "🧹 Clean up debug folder",
+  "fi": "🧹 Siivoa debug-kansio"
+ },
+ "Debug-Ordner aufräumen": {
+  "en": "Clean up debug folder",
+  "fi": "Siivoa debug-kansio"
+ },
+ "Zu jedem Fall liegt hier ein Protokoll, auch zu Testfällen und verworfenen. Mehrere auswählen: Strg oder Umschalt + Klick. Gelöscht wird nur in den Papierkorb, die Fälle selbst bleiben.": {
+  "en": "There is a log here for every case, also for test cases and discarded ones. Select several with Ctrl or Shift + click. Deleted folders only go to the recycle bin, the cases themselves stay.",
+  "fi": "Jokaisesta tapauksesta on täällä loki, myös testitapauksista ja hylätyistä. Valitse useita: Ctrl tai Vaihto + napsautus. Poistetut menevät vain roskakoriin, itse tapaukset säilyvät."
+ },
+ "🗑 In den Papierkorb": {
+  "en": "🗑 Move to recycle bin",
+  "fi": "🗑 Siirrä roskakoriin"
+ },
+ "Alle ohne Fall auswählen": {
+  "en": "Select all without a case",
+  "fi": "Valitse kaikki ilman tapausta"
+ },
+ "Lese Ordner …": {
+  "en": "Reading folders …",
+  "fi": "Luetaan kansioita …"
+ },
+ "Größe": {
+  "en": "Size",
+  "fi": "Koko"
+ },
+ "Datum": {
+  "en": "Date",
+  "fi": "Päivä"
+ },
+ "gespeichert": {
+  "en": "saved",
+  "fi": "tallennettu"
+ },
+ "kein Fall mehr": {
+  "en": "case no longer exists",
+  "fi": "tapausta ei enää ole"
+ },
+ "ohne Titel": {
+  "en": "untitled",
+  "fi": "ilman otsikkoa"
+ },
+ "Diese Debug-Ordner in den Papierkorb legen?": {
+  "en": "Move these debug folders to the recycle bin?",
+  "fi": "Siirretäänkö nämä debug-kansiot roskakoriin?"
+ },
+ "… und {} weitere Ordner": {
+  "en": "… and {} more folders",
+  "fi": "… ja {} muuta kansiota"
+ },
+ "Zusammen {}. Die Fälle selbst bleiben.": {
+  "en": "{} in total. The cases themselves stay.",
+  "fi": "Yhteensä {}. Itse tapaukset säilyvät."
+ },
+ "{} ausgewählt, {}": {
+  "en": "{} selected, {}",
+  "fi": "{} valittu, {}"
+ },
+ "Der Ordner des offenen Falls bleibt immer.": {
+  "en": "The folder of the open case always stays.",
+  "fi": "Avoimen tapauksen kansio säilyy aina."
+ },
+ "{} Ordner, zusammen {}": {
+  "en": "{} folders, {} in total",
+  "fi": "{} kansiota, yhteensä {}"
+ },
+ "{} Debug-Ordner in den Papierkorb gelegt.": {
+  "en": "{} debug folders moved to the recycle bin.",
+  "fi": "{} debug-kansiota siirretty roskakoriin."
+ },
+ "{} Debug-Ordner in den Papierkorb gelegt. {} ließen sich nicht löschen.": {
+  "en": "{} debug folders moved to the recycle bin. {} could not be deleted.",
+  "fi": "{} debug-kansiota siirretty roskakoriin. {} ei voitu poistaa."
  }
 }
