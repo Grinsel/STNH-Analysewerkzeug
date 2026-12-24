@@ -2787,10 +2787,6 @@
   "en": "Setup: these folders were not found",
   "fi": "Käyttöönotto: näitä kansioita ei löytynyt"
  },
- "STNH-Beta (Ordner mit common, events, localisation)": {
-  "en": "STNH beta (folder with common, events, localisation)",
-  "fi": "STNH-beta (kansio, jossa on common, events, localisation)"
- },
  "Ordner wählen …": {
   "en": "Choose folder …",
   "fi": "Valitse kansio …"
@@ -2862,10 +2858,6 @@
  "Bitte Titel und Beschreibung ausfüllen.": {
   "en": "Please fill in the title and the description.",
   "fi": "Täytä otsikko ja kuvaus."
- },
- "Bitte zuerst den Ordner der STNH-Beta wählen.": {
-  "en": "Please choose the STNH beta folder first.",
-  "fi": "Valitse ensin STNH-betan kansio."
  },
  "Suche läuft … Beim ersten Mal dauert das etwas länger.": {
   "en": "Searching … The first time takes a little longer.",
@@ -3530,5 +3522,53 @@
  "Die Einträge ließen sich nicht löschen.": {
   "en": "The entries could not be deleted.",
   "fi": "Merkintöjä ei voitu poistaa."
+ },
+ "STNH (Ordner mit common, events, localisation)": {
+  "en": "STNH (folder with common, events, localisation)",
+  "fi": "STNH (kansio, jossa common, events, localisation)"
+ },
+ "Bitte zuerst den Ordner der Mod wählen.": {
+  "en": "Please choose the mod folder first.",
+  "fi": "Valitse ensin modin kansio."
+ },
+ "Fassung der Mod": {
+  "en": "Version of the mod",
+  "fi": "Modin versio"
+ },
+ "Beta": {
+  "en": "Beta",
+  "fi": "Beta"
+ },
+ "Öffentliche Fassung (Steam-Workshop)": {
+  "en": "Public version (Steam Workshop)",
+  "fi": "Julkinen versio (Steam Workshop)"
+ },
+ "Öffentliche Fassung": {
+  "en": "Public version",
+  "fi": "Julkinen versio"
+ },
+ "Welche Fassung der Mod spielst du?": {
+  "en": "Which version of the mod do you play?",
+  "fi": "Mitä modin versiota pelaat?"
+ },
+ "Bitte oben wählen, welche Fassung der Mod du spielst.": {
+  "en": "Please choose above which version of the mod you play.",
+  "fi": "Valitse yltä, mitä modin versiota pelaat."
+ },
+ "Ändern kannst du das jederzeit unter ⚙ Einstellungen.": {
+  "en": "You can change this at any time under ⚙ Settings.",
+  "fi": "Voit vaihtaa tämän milloin tahansa kohdassa ⚙ Asetukset."
+ },
+ "⚠ Dein Spiel hat Version {}, die Mod ist für {} gemacht.": {
+  "en": "⚠ Your game is version {}, the mod is made for {}.",
+  "fi": "⚠ Pelisi versio on {}, modi on tehty versiolle {}."
+ },
+ "Neue Version {} der öffentlichen Fassung (vorher {}).": {
+  "en": "New version {} of the public mod (before: {}).",
+  "fi": "Julkisen version uusi versio {} (aiemmin {})."
+ },
+ "Der offene Fall behält seine Mod-Version. Für die neue Fassung bitte einen neuen Fall beginnen.": {
+  "en": "The open case keeps its mod version. Please start a new case for the other version.",
+  "fi": "Avoin tapaus säilyttää modiversionsa. Aloita uusi tapaus toista versiota varten."
  }
 }

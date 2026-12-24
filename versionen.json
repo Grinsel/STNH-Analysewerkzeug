@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.27.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Das Werkzeug arbeitet auch mit der öffentlichen Fassung aus dem Steam-Workshop. Umschalten unter ⚙ Einstellungen, beim ersten Start fragt der Anfänger-Modus danach, wenn beide Fassungen da sind.",
+   "Beta und öffentliche Fassung bleiben getrennt: „Nur neue“ vergleicht sie nie miteinander, und jede hat ihre eigene Testmod.",
+   "Neu: Hinweis, wenn die Mod für eine andere Spielversion gemacht ist."
+  ],
+  "en": [
+   "New: the tool also works with the public version from the Steam Workshop. Switch under ⚙ Settings; at the first start beginner mode asks if both versions are present.",
+   "Beta and public version stay separate: “Only new” never compares them with each other, and each has its own test mod.",
+   "New: a note if the mod is made for a different game version."
+  ],
+  "fi": [
+   "Uutta: työkalu toimii myös Steam Workshopin julkisen version kanssa. Vaihda kohdassa ⚙ Asetukset; ensimmäisellä käynnistyksellä aloittelijatila kysyy, jos molemmat versiot löytyvät.",
+   "Beta ja julkinen versio pysyvät erillään: uusien löydösten suodatin ei koskaan vertaa niitä keskenään, ja kummallakin on oma testimodinsa.",
+   "Uutta: huomautus, jos modi on tehty eri peliversiolle."
+  ]
+ },
+ {
   "version": "1.26.0",
   "datum": "24.12.2026",
   "de": [

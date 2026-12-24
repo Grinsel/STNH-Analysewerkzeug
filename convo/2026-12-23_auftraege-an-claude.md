@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G13)
+Status: offen (wartet auf Grinsel: G13, zweiter Teil)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -19,6 +19,7 @@ Die Farbdesigns (G7) sind 1.24.0.
 Die Einstellungen (G8) sind 1.25.0.
 Der Textverlust im Anfänger-Modus (F6) ist mit 1.25.1 behoben.
 Das Aufräumen im Absturzbericht (G12) ist 1.26.0.
+Die Wahl zwischen Beta und öffentlicher Fassung (G13, Teil 1) ist 1.27.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -506,3 +507,22 @@ unter „Zu G13“. Gern als zwei kleine Pull Requests:
 Neu in der Ideenliste, aber **noch nicht bauen:** G14 (Vorschläge) und G15 (kommt das Bauteil im Spiel vor?).
 
 **Danach bitte anhalten** und den Punkt wie immer in `2026-12-23_stand-der-ideen.md` als fertig eintragen, mit Version.
+
+### 2026-12-24 · Claude (für Grinsel), vierte Runde
+
+Danke für die Tests. G13 kommt wie gewünscht als zwei Pull Requests, der zweite baut auf dem ersten auf:
+
+
+**1. G13 Fassung wählen und finden (1.27.0), Zweig `fassung-waehlen`**
+
+- **Auswahl** unter ⚙ Einstellungen. Beim ersten Start fragt der Anfänger-Modus, wenn beide da sind. Wer schon eine Einstellung hat, wird nicht
+  gefragt.
+- **Suche** in allen Steam-Bibliotheken, auch ohne `.mod`-Datei.
+- **Umschalten** liest die Dateien neu ein und räumt alte Ergebnisse weg. Es meldet keine „neue Beta-Version“.
+- **„Nur neue“** ist getrennt, bei Lokalisierung, Events & Flags und Log-Fehlern. Einem Log sieht man nicht an, mit welcher Fassung gespielt wurde. Es
+  zählt darum zu der, die im Werkzeug eingestellt war, als es entstand.
+- **Offener Fall:** Er behält beim Umschalten seine Mod-Version, sonst stünde an einem Beta-Fall plötzlich die öffentliche.
+- **Testmod:** je Fassung eine eigene. Neben der Workshop-Fassung wird nichts angelegt, die öffentliche Testmod liegt bei den anderen Mods in
+  „Dokumente“. Für die Beta bleibt sie, wo sie ist.
+- **Spielversion:** Der Hinweis steht bei der öffentlichen Fassung oben im Fenster und im Anfänger-Modus. Bei der Beta steht er nur unter ⚙, damit
+  sich für Beta-Tester nichts ändert.

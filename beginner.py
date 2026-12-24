@@ -13,6 +13,7 @@ from tkinter import filedialog, ttk
 
 import bugsearch
 import cases as cs
+import locate
 import report as rp
 import settings
 from lang import tr
@@ -349,6 +350,8 @@ class BeginnerPage(ttk.Frame):
                  yes + tr(f"Spielversion: {r.vars['game_version'].get()}") if r.vars["game_version"].get() else no + tr("Spielversion unbekannt"),
                  yes + tr("error.log kommt in den Anhang") if log else no + tr("Kein error.log gefunden"),
                  yes + tr("Screenshot kommt in den Anhang") if r.shots else no + tr("Kein Screenshot")]
+        if app.edition == locate.PUBLIC and app.misfit():
+            lines.append(tr(app.misfit()))
         if early := cs.earlier_text(r._earlier()):
             lines += ["", "⚠ " + tr(early)]
         self.lbl_found.configure(text="\n".join(lines))
