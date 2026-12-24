@@ -355,6 +355,8 @@ class BeginnerPage(ttk.Frame):
             self._show_report()
 
     def new(self):
+        if text := self.txt.get("1.0", "end").strip():
+            self._to_app(text)                          # getippte Beschreibung mit sichern
         self.app.new_case()
         self.app._set_text(self.txt, "")
         self.var_game_text.set("")
