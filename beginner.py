@@ -108,6 +108,9 @@ class BeginnerPage(ttk.Frame):
             ttk.Entry(row, textvariable=r.vars[key], width=w).pack(side="left", padx=(0, 14))
         ttk.Label(row, text="Karte:").pack(side="left", padx=(0, 4))
         ttk.Combobox(row, textvariable=r.vars["map"], values=r.MAPS, width=24).pack(side="left")
+        ttk.Label(row, text="Betriebssystem:").pack(side="left", padx=(14, 4))
+        self.cmb_system = ttk.Combobox(row, textvariable=r.vars["system"], width=30)
+        self.cmb_system.pack(side="left")
         self.lbl_light = ttk.Label(p, style="Head.TLabel")
         self.lbl_light.pack(anchor="w", pady=(10, 0))
         self.lbl_check = ttk.Label(p, style="Muted.TLabel", justify="left", wraplength=wrap)
@@ -115,7 +118,7 @@ class BeginnerPage(ttk.Frame):
         ttk.Label(p, text="So sieht der Beitrag aus", style="Head.TLabel").pack(anchor="w", pady=(10, 2))
         self.txt_prev = app._textbox(p, height=14)
         self.txt_prev.master.pack(fill="both", expand=True)
-        for key in ("empire", "year", "map"):
+        for key in ("empire", "year", "map", "system"):
             r.vars[key].trace_add("write", lambda *_: app.mode == "anfaenger" and self.step == 2 and self._show_report())
 
         # --- 4 Nach Discord
@@ -341,6 +344,7 @@ class BeginnerPage(ttk.Frame):
 
     def _show_report(self):
         r = self.app.report_page
+        self.cmb_system.configure(values=r.combos["system"].cget("values"))
         r.preview()
         self.lbl_light.configure(text=r.lbl_light.cget("text"), foreground=r.lbl_light.cget("foreground"))
         self.lbl_check.configure(text=r.lbl_check.cget("text"))

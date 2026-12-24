@@ -1,10 +1,11 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (Grinsel: G3, B7, G5, D2, B3 + B4 der Reihe nach)
+Status: offen (Grinsel: B7, G5, D2, B3 + B4 der Reihe nach)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
 „→ Fall anlegen“ behoben in 1.14.1.
+Betriebssystem (G3) ist 1.15.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -278,3 +279,5 @@ Danke für die Tests. Die neuen Aufträge kommen je als eigener Pull Request, je
 
 1. **„→ Fall anlegen“ (1.14.1):** Stimmt, der Text ging verloren. „＋ Neuer Fall“ und „＋ Neuer Bericht“ hatten denselben Fehler. Alle drei
    speichern eine getippte Beschreibung jetzt erst als eigenen Fall.
+2. **G3 Betriebssystem (1.15.0):** Feld „Betriebssystem“ im Bugreport und in Schritt 3 des Anfänger-Modus, selbst ausgefüllt und änderbar.
+   Unter Windows an einem echten PC geprüft. Für Linux habe ich nur die Bausteine getestet, ein Linux-PC fehlt mir.

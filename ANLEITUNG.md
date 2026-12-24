@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.14.1 · Stand 24.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.15.0 · Stand 24.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
 Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -154,6 +154,8 @@ wieder rückgängig machen und nicht als Lösung melden.
 2. **Kopffelder** auf Deutsch ausfüllen: Titel, Reich, Jahr, Karte (1400+ Map / 1400+ Map with borders / 3K Map),
    Was / Wo, Zuständig, Letzte Aktion, Letztes Event. „Spielstand begonnen mit“ = Mod-Version, mit der die
    Kampagne angefangen wurde (wird aus dem .git-Ordner der Beta gelesen, die letzten 6 Versionen).
+   **Betriebssystem** trägt das Werkzeug selbst ein, z. B. `Windows 11 25H2`, unter Linux auch Oberfläche und ob Stellaris direkt
+   oder über Proton läuft. Auf einem anderen PC gespielt? Dann im Feld ändern. Rechnername und Seriennummern liest es nicht.
 3. **Lösung**: im Reiter Testmod **→ Bugreport (getestete Lösung)**. Ohne Markierung kommen alle ✓-Änderungen
    dieses Falls, dazu „Tried without success“ für die Fehlversuche. Neue Text-Schlüssel bekommen den Hinweis,
    wo sie hingehören. Ist keine Lösung getestet, schreibst du eine kurze Frage an den Entwickler und entfernst

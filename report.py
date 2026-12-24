@@ -104,6 +104,7 @@ class Report:
     mod_version: str = ""
     game_version: str = ""
     save_start_version: str = ""
+    system: str = ""            # Betriebssystem, siehe osinfo.py
     what_where: str = ""
     map: str = ""
     year: str = ""
@@ -136,6 +137,7 @@ class Report:
             line("Game Version", self.game_version),
             line("Savegame-Start-Version", self.save_start_version),
             line("Report-Version", self.mod_version),
+            line("OS", self.system),
             line("Area", self.area),
             line("Empire / Year / Map", " / ".join(x for x in (clean_game_text(self.empire), self.year, self.map) if x)),
             line("What / Where", self.what_where),

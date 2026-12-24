@@ -16,6 +16,7 @@ import bugsearch
 import cases as cs
 import modnews
 import logs
+import osinfo
 
 import report as rp
 import testmod as tm
@@ -35,8 +36,8 @@ class ReportPage:
     FIELDS = [("title", "Titel (kurz)"), ("mod_version", "Mod-Version"), ("game_version", "Spielversion"),
               ("save_start_version", "Spielstand begonnen mit"), ("empire", "Reich"), ("year", "Jahr"),
               ("map", "Karte"), ("what_where", "Was / Wo"), ("recent_action", "Letzte Aktion"),
-              ("recent_event", "Letztes Event"), ("area", "Zuständig")]
-    COMBOS = ("mod_version", "save_start_version", "area", "map")
+              ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem")]
+    COMBOS = ("mod_version", "save_start_version", "area", "map", "system")
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
     HINTS = {
         "title": "kurz, z. B. Borg-Ende-Event zeigt keinen Reichsnamen (wird übersetzt)",
@@ -47,6 +48,7 @@ class ReportPage:
         "area": "wer ist zuständig?",
         "recent_action": "z. B. letzten Borg-Planeten erobert",
         "recent_event": "z. B. STH_borg.1007",
+        "system": "auf welchem PC wurde gespielt?",
     }
     # Code, `Schlüssel` und Spieltexte in „…“ werden beim Übersetzen nicht angefasst
     PROTECT = re.compile(r"```.*?```|`[^`\n]+`|„[^“”\n]*[“”]|»[^«\n]*«|“[^”\n]*”|\"[^\"\n]+\"", re.S)
@@ -57,6 +59,7 @@ class ReportPage:
         self.shots: list[Path] = []
         self.vars: dict[str, tk.StringVar] = {}
         self._parts: list[str] = []
+        self._system: str | None = None
         self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
@@ -69,7 +72,7 @@ class ReportPage:
         grid = ttk.Frame(left)
         grid.pack(fill="x")
         layout = [["title"], ["mod_version", "game_version", "save_start_version"], ["empire", "year", "map"],
-                  ["what_where", "area"], ["recent_action", "recent_event"]]
+                  ["what_where", "area"], ["recent_action", "recent_event"], ["system"]]
         self.combos: dict[str, ttk.Combobox] = {}
         labels = dict(self.FIELDS)
         for r, row in enumerate(layout):
@@ -378,6 +381,13 @@ class ReportPage:
         self._auto_start = False
         self.preview()
 
+    def system_here(self) -> str:
+        """Betriebssystem dieses PCs, einmal ermittelt."""
+        if self._system is None:
+            game = Path(self.app.var_game.get())
+            self._system = osinfo.detect(game if game.is_dir() else None)
+        return self._system
+
     def fill_auto(self):
         """Versionen automatisch eintragen."""
         app = self.app
@@ -385,6 +395,10 @@ class ReportPage:
             self.vars["mod_version"].set(rp.mod_hash(app.version))
         if not self.vars["game_version"].get():
             self.vars["game_version"].set(rp.game_version(Path(app.var_game.get())))
+        here = self.system_here()
+        if not self.vars["system"].get():
+            self.vars["system"].set(here)
+        self.combos["system"].configure(values=list(dict.fromkeys([x for x in (here, *osinfo.CHOICES) if x])))
         versions = vs.recent_versions(Path(app.var_mod.get()), 6)
         vals = [h for h, _ in versions]
         self.combos["mod_version"].configure(values=vals)
