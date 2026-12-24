@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.29.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Knöpfe, die nur ein Symbol zeigen, erklären sich, wenn die Maus kurz darauf stehen bleibt."
+  ],
+  "en": [
+   "New: buttons that only show a symbol explain themselves when the mouse rests on them for a moment."
+  ],
+  "fi": [
+   "Uutta: pelkän symbolin näyttävät painikkeet kertovat tarkoituksensa, kun hiiri pysähtyy niiden päälle hetkeksi."
+  ]
+ },
+ {
   "version": "1.28.1",
   "datum": "24.12.2026",
   "de": [

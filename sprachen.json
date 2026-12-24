@@ -3630,5 +3630,53 @@
  "Entwurf verworfen.": {
   "en": "Draft discarded.",
   "fi": "Luonnos hylätty."
+ },
+ "Lokale KI und Claude neu suchen": {
+  "en": "Look for the local AI and Claude again",
+  "fi": "Etsi paikallinen tekoäly ja Claude uudelleen"
+ },
+ "Verlauf kopieren": {
+  "en": "Copy the log",
+  "fi": "Kopioi loki"
+ },
+ "Absturzbericht: Fehler im Werkzeug selbst": {
+  "en": "Crash report: errors in the tool itself",
+  "fi": "Kaatumisraportti: työkalun omat virheet"
+ },
+ "Offenen Fall verwerfen (Papierkorb)": {
+  "en": "Discard the open case (recycle bin)",
+  "fi": "Hylkää avoin tapaus (roskakori)"
+ },
+ "Fälle ins Archiv verschieben": {
+  "en": "Move cases to the archive",
+  "fi": "Siirrä tapauksia arkistoon"
+ },
+ "Bild entfernen": {
+  "en": "Remove image",
+  "fi": "Poista kuva"
+ },
+ "Markierte Spielstände entfernen": {
+  "en": "Remove selected save games",
+  "fi": "Poista valitut tallennukset"
+ },
+ "Markierte Bilder entfernen": {
+  "en": "Remove selected images",
+  "fi": "Poista valitut kuvat"
+ },
+ "Titel kopieren": {
+  "en": "Copy title",
+  "fi": "Kopioi otsikko"
+ },
+ "Suchwörter kopieren": {
+  "en": "Copy search words",
+  "fi": "Kopioi hakusanat"
+ },
+ "Beitrag in Discord öffnen": {
+  "en": "Open the post in Discord",
+  "fi": "Avaa viesti Discordissa"
+ },
+ "Ordner wählen": {
+  "en": "Choose folder",
+  "fi": "Valitse kansio"
  }
 }

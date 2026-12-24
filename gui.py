@@ -55,9 +55,10 @@ import settings
 import textpage
 import winhelp
 from lang import tr
+from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.28.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.29.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -766,7 +767,7 @@ class App(tk.Tk):
         self.cmb_model.set(self.cfg["ollama_model"])
         self.cmb_model.pack(side="right", padx=4)
         ttk.Label(bar, text="Lokales Modell:").pack(side="right")
-        ttk.Button(bar, text="↻", width=3, command=self.refresh_engines).pack(side="right", padx=4)
+        tip(ttk.Button(bar, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen").pack(side="right", padx=4)
 
         # Verlauf der Statusmeldungen (scrollbar, kopierbar)
         logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 8))
@@ -776,8 +777,8 @@ class App(tk.Tk):
         self.txt_log.master.pack(side="left", fill="x", expand=True)
         side = ttk.Frame(logf)
         side.pack(side="left", anchor="n", padx=6)
-        ttk.Button(side, text="📋", width=3, command=lambda: self.copy_text(self.txt_log)).pack()
-        ttk.Button(side, text="🩺", width=3, command=self.show_crash_report).pack()
+        tip(ttk.Button(side, text="📋", width=3, command=lambda: self.copy_text(self.txt_log)), "Verlauf kopieren").pack()
+        tip(ttk.Button(side, text="🩺", width=3, command=self.show_crash_report), "Absturzbericht: Fehler im Werkzeug selbst").pack()
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
 
         self.main = ttk.Notebook(self, style="Big.TNotebook")
@@ -878,8 +879,8 @@ class App(tk.Tk):
         cr = ttk.Frame(left)
         cr.pack(fill="x", pady=(0, 6))
         ttk.Label(cr, text="Gespeicherte Fälle:").pack(side="left")
-        ttk.Button(cr, text="🗑", width=3, command=self.discard_case).pack(side="right", padx=(4, 0))
-        ttk.Button(cr, text="🗄", width=3, command=self.archive_case).pack(side="right", padx=(4, 0))
+        tip(ttk.Button(cr, text="🗑", width=3, command=self.discard_case), "Offenen Fall verwerfen (Papierkorb)").pack(side="right", padx=(4, 0))
+        tip(ttk.Button(cr, text="🗄", width=3, command=self.archive_case), "Fälle ins Archiv verschieben").pack(side="right", padx=(4, 0))
         ttk.Button(cr, text="📂 Debug", command=self.open_debug).pack(side="right")
         ttk.Button(cr, text="＋ Neuer Fall", command=self.new_case).pack(side="right", padx=4)
         ttk.Button(cr, text="Laden", command=self.load_case).pack(side="right")
@@ -905,7 +906,7 @@ class App(tk.Tk):
         ttk.Button(img_row, text="🖼 Datei …", command=self.pick_image).pack(side="left", padx=6)
         self.btn_read_img = ttk.Button(img_row, text="👁 Bild lesen", command=self.read_image)
         self.btn_read_img.pack(side="left")
-        ttk.Button(img_row, text="✕", width=3, command=self.clear_image).pack(side="left", padx=6)
+        tip(ttk.Button(img_row, text="✕", width=3, command=self.clear_image), "Bild entfernen").pack(side="left", padx=6)
         self.var_image = tk.StringVar(value="")
         self.lbl_thumb = ttk.Label(left)
         self.lbl_thumb.pack(anchor="w", pady=(4, 0))

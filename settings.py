@@ -8,6 +8,7 @@ from tkinter import filedialog, ttk
 import lang
 import locate
 from lang import tr
+from tips import tip
 
 EDITIONS = {locate.BETA: "Beta", locate.PUBLIC: "Öffentliche Fassung (Steam-Workshop)"}
 
@@ -56,7 +57,7 @@ class Settings(tk.Toplevel):
             e.grid(row=n, column=1, sticky="ew")
             for ev in ("<Return>", "<FocusOut>"):
                 e.bind(ev, lambda _, k=key: self.apply(k))
-            ttk.Button(f, text="…", width=3, command=lambda k=key: self.pick(k)).grid(row=n, column=2, padx=6)
+            tip(ttk.Button(f, text="…", width=3, command=lambda k=key: self.pick(k)), "Ordner wählen").grid(row=n, column=2, padx=6)
             mark = ttk.Label(f, width=3)
             mark.grid(row=n, column=3)
             self.rows[key] = (var, mark, sub)

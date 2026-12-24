@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.28.1 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.29.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -13,6 +13,7 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
 ## 1. Start
 
 - `Starten.bat` doppelklicken. Oben in der Titelleiste steht die Versionsnummer.
+- Knopf nur mit Symbol? Maus kurz darauf stehen lassen, dann steht da, was er tut.
 - **⚙ Einstellungen** oben rechts, in jeder Stufe: Sprache, Design und Ordner (Mod, Stellaris, Logs, Spielstände). ✓ = gefunden.
 - **Fassung der Mod** (auch unter ⚙): **Beta** oder **öffentliche Fassung** aus dem Steam-Workshop. Beim Umschalten liest das Werkzeug alles
   neu ein. Der offene Fall behält seine Mod-Version, für die andere Fassung einen neuen beginnen. „Nur neue“ und die Testmod sind je Fassung
