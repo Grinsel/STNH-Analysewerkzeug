@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.28.1",
+  "datum": "24.12.2026",
+  "de": [
+   "In der Fehlersuche verwirft 🗑 jetzt den offenen Fall: nach einer Rückfrage in den Papierkorb, bei gemeldeten Fällen mit Warnung. Archivieren hat ein eigenes Symbol: 🗄.",
+   "Behoben: Der erste Fall nach dem Start hatte keine Mod-Version, bis man suchte oder einen neuen Fall begann."
+  ],
+  "en": [
+   "In bug hunting 🗑 now discards the open case: after a question into the recycle bin, with a warning for reported cases. Archiving has its own symbol: 🗄.",
+   "Fixed: the first case after starting had no mod version until you searched or began a new case."
+  ],
+  "fi": [
+   "Virheenhaussa 🗑 hylkää nyt avoimen tapauksen: kysymyksen jälkeen roskakoriin, ilmoitetuista tapauksista varoittaen. Arkistoinnilla on oma symboli: 🗄.",
+   "Korjattu: ensimmäisellä tapauksella käynnistyksen jälkeen ei ollut modiversiota ennen hakua tai uutta tapausta."
+  ]
+ },
+ {
   "version": "1.28.0",
   "datum": "24.12.2026",
   "de": [

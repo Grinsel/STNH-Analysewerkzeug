@@ -15,12 +15,11 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | G16 | Fehlersuche: offenen Fall verwerfen, eigenes Symbol fürs Archiv | neu |
-| 2 | G18 | Knöpfe, die nur ein Symbol zeigen, erklären sich beim Draufzeigen mit der Maus | neu |
-| 3 | G17 + E5 | Mehrere Bilder je Fall, Claude sieht alle; vor dem Aufruf steht da, was an die KI geht | neu |
-| 4 | G15 | Lokalisierung: Gegenprobe, ob ein Bauteil ohne Text im Spiel überhaupt vorkommt | freigegeben, siehe unten |
-| 5 | G14 | Neben Fehlern auch Vorschläge schreiben, getrennt für Beta-Tester und normale Spieler | freigegeben, siehe unten |
-| 6 | B5 | Fehlende Bilder und Icons in der ganzen Mod | freigegeben |
+| 1 | G18 | Knöpfe, die nur ein Symbol zeigen, erklären sich beim Draufzeigen mit der Maus | neu |
+| 2 | G17 + E5 | Mehrere Bilder je Fall, Claude sieht alle; vor dem Aufruf steht da, was an die KI geht | neu |
+| 3 | G15 | Lokalisierung: Gegenprobe, ob ein Bauteil ohne Text im Spiel überhaupt vorkommt | freigegeben, siehe unten |
+| 4 | G14 | Neben Fehlern auch Vorschläge schreiben, getrennt für Beta-Tester und normale Spieler | freigegeben, siehe unten |
+| 5 | B5 | Fehlende Bilder und Icons in der ganzen Mod | freigegeben |
 
 ### Später
 
@@ -91,6 +90,7 @@ Verworfenem immer mit Grund.
 | F6 | Anfänger-Modus: getippter Text bleibt beim Wechsel der Stufe und beim Schließen erhalten | 1.25.1 |
 | G12 | Absturzbericht: alte Einträge löschen, Version bei jedem Programmfehler | 1.26.0 |
 | G13 | Beta oder öffentliche Fassung aus dem Steam-Workshop: wählen, finden, getrennt vergleichen, Bericht und Discord-Schritte passend | 1.28.0 |
+| G16 | Fehlersuche: 🗑 verwirft den offenen Fall, 🗄 archiviert; Mod-Version gleich nach dem Start | 1.28.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

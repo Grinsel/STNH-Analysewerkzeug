@@ -12,6 +12,7 @@ Nur Python-Standardbibliothek. Der Mod-Ordner wird ausschließlich gelesen.
 from __future__ import annotations
 
 import csv
+import dataclasses
 import json
 import os
 import queue
@@ -56,7 +57,7 @@ import winhelp
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.28.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.28.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -446,6 +447,7 @@ class App(tk.Tk):
         self._mark_language()
         self.after(100, self._poll)
         self.set_mode(self.mode)
+        self.after(200, self._first_version)
         self.after(1200, self.check_mod_version)
         self.protocol("WM_DELETE_WINDOW", self._on_close)
 
@@ -876,7 +878,8 @@ class App(tk.Tk):
         cr = ttk.Frame(left)
         cr.pack(fill="x", pady=(0, 6))
         ttk.Label(cr, text="Gespeicherte Fälle:").pack(side="left")
-        ttk.Button(cr, text="🗑", width=3, command=self.archive_case).pack(side="right", padx=(4, 0))
+        ttk.Button(cr, text="🗑", width=3, command=self.discard_case).pack(side="right", padx=(4, 0))
+        ttk.Button(cr, text="🗄", width=3, command=self.archive_case).pack(side="right", padx=(4, 0))
         ttk.Button(cr, text="📂 Debug", command=self.open_debug).pack(side="right")
         ttk.Button(cr, text="＋ Neuer Fall", command=self.new_case).pack(side="right", padx=4)
         ttk.Button(cr, text="Laden", command=self.load_case).pack(side="right")
@@ -2313,6 +2316,12 @@ class App(tk.Tk):
         self.run_ai("claude", follow, self.txt_bug_ai, self.badge_bug, done, job=job, append=True)
 
     # ---------- Mod-Version ----------
+    def _first_version(self):
+        """Der erste Fall nach dem Start bekommt seine Mod-Version sofort, nicht erst nach der ersten Suche."""
+        self.version = self.version or read_beta_version(Path(self.cfg["mod_root"]))
+        self.report_page.fill_auto()
+        self.report_page.preview()
+
     def check_mod_version(self):
         """Hat Fork inzwischen eine neue Beta geholt? Dann alte Indizes verwerfen und Bescheid geben."""
         ver = pages.rp.mod_hash(read_beta_version(Path(self.var_mod.get())))
@@ -2553,11 +2562,41 @@ class App(tk.Tk):
                           + (f" {len(targets) - len(gone)} ließen sich nicht löschen." if len(gone) < len(targets) else ""))
         return gone
 
+    def discard_case(self):
+        """Offenen Fall verwerfen: nach einer Rückfrage in den Papierkorb, oder nur die Felder leeren, wenn er nie gespeichert war."""
+        r, cid = self.report_page, self.case_id(create=False)
+        if self._busy:
+            self.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
+            return
+        saved = self.known.read(self.CASES / f"{cid}.json") if cid else None
+        if saved:
+            link = r.link if cases.DISCORD_LINK.fullmatch(r.link) else saved.link        # gerade eingetippter Link zählt schon
+            title = r.vars["title"].get().strip() or saved.title
+            now = dataclasses.replace(saved, title=title, status=r.status or saved.status, link=link)
+            if messagebox.askyesno("Fall verwerfen", cases.delete_question([now]), icon="warning", default="no"):
+                self.delete_cases([now])
+            return
+        if not self.has_content():
+            self.var_info.set("Es ist kein Fall offen, den man verwerfen könnte.")
+            return
+        title = r.vars["title"].get().strip() or self._case_title()
+        if messagebox.askyesno("Fall verwerfen", f"Diesen Entwurf verwerfen?\n\n• {title}\n\n"
+                               "Er ist noch nicht gespeichert, die Felder werden geleert.", icon="warning", default="no"):
+            if cid:
+                winhelp.recycle([self.files.dir(cid)])       # schon angehängte Bilder und Spielstände
+            self.new_case(keep=False)
+            self.var_info.set("Entwurf verworfen.")
+
+    def has_content(self) -> bool:
+        """Ist etwas getippt, gefunden oder angehängt?"""
+        fields = self.report_page.vars
+        return bool(self.bug_hits or self.txt_desc.get("1.0", "end").strip() or any(fields[k].get().strip() for k in ("title", "recent_action"))
+                    or self.report_page.txt["problem"].get("1.0", "end").strip() or (
+                self.case_id(create=False) and self.files.copies(self._case_id)))
+
     def keep_case(self):
         """Offenen Fall sichern, bevor ein anderer kommt – auch wenn bisher nur etwas getippt oder angehängt ist."""
-        fields = self.report_page.vars
-        if self.bug_hits or self.txt_desc.get("1.0", "end").strip() or any(fields[k].get().strip() for k in ("title", "recent_action")) or (
-                self.case_id(create=False) and self.files.copies(self._case_id)):
+        if self.has_content():
             self.save_case()
 
     def new_case(self, keep: bool = True):

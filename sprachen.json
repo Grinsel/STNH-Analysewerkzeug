@@ -3606,5 +3606,29 @@
  "In den Feldern: Original aus STNH (öffentliche Fassung, ohne Testmod)": {
   "en": "In the fields: original from STNH (public version, without test mod)",
   "fi": "Kentissä: alkuperäinen STNH:sta (julkinen versio, ilman testimodia)"
+ },
+ "Fall verwerfen": {
+  "en": "Discard case",
+  "fi": "Hylkää tapaus"
+ },
+ "Das geht erst, wenn die laufende Arbeit fertig ist.": {
+  "en": "This is only possible once the current work is finished.",
+  "fi": "Tämä onnistuu vasta, kun käynnissä oleva työ on valmis."
+ },
+ "Es ist kein Fall offen, den man verwerfen könnte.": {
+  "en": "No case is open that could be discarded.",
+  "fi": "Avoinna ei ole tapausta, jonka voisi hylätä."
+ },
+ "Diesen Entwurf verwerfen?": {
+  "en": "Discard this draft?",
+  "fi": "Hylätäänkö tämä luonnos?"
+ },
+ "Er ist noch nicht gespeichert, die Felder werden geleert.": {
+  "en": "It has not been saved yet, the fields will be cleared.",
+  "fi": "Sitä ei ole vielä tallennettu, kentät tyhjennetään."
+ },
+ "Entwurf verworfen.": {
+  "en": "Draft discarded.",
+  "fi": "Luonnos hylätty."
  }
 }

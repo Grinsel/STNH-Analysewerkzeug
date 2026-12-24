@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G16, G18, G17 + E5, G15, G14, B5 der Reihe nach)
+Status: offen (wartet auf Grinsel: G18, G17 + E5, G15, G14, B5 der Reihe nach)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -21,6 +21,7 @@ Der Textverlust im Anfänger-Modus (F6) ist mit 1.25.1 behoben.
 Das Aufräumen im Absturzbericht (G12) ist 1.26.0.
 Die Wahl zwischen Beta und öffentlicher Fassung (G13, Teil 1) ist 1.27.0.
 Bericht und Texte für die öffentliche Fassung (G13, Teil 2) sind 1.28.0.
+Fall verwerfen (G16) ist 1.28.1.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -581,3 +582,17 @@ Tests laufen lassen. Zu den Tags in `stnh_bugs_forum` ist noch nichts bekannt, �
 
 **Danach bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte eine kurze Liste, was
 Spock am Morgen testen soll.
+
+### 2026-12-24 · Claude (für Grinsel), fünfte Runde
+
+Die Aufträge für die Nacht, je als eigener Pull Request, jeder baut auf dem davor auf:
+
+
+**1. G16 Fall verwerfen (1.28.1), Zweig `fall-verwerfen`**
+
+- **🗑** verwirft den offenen Fall, nicht den in der Liste gewählten. Die Rückfrage ist dieselbe wie in „Meldungen“, mit Warnung bei gemeldeten.
+  Vorausgewählt ist „Nein“.
+- **Noch nicht gespeichert:** Nach der Rückfrage werden nur die Felder geleert. Kopien angehängter Bilder und Spielstände kommen in den Papierkorb.
+- **🗄** archiviert, genau wie bisher 🗑.
+- **Mod-Version:** steht jetzt gleich nach dem Start im ersten Fall.
+- Nebenbei: Wer nur das Feld „Problem“ im Bugreport ausfüllt, verliert es beim nächsten Fall oder beim Schließen nicht mehr.
