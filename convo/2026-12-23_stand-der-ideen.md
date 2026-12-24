@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Grinsel: Punkte unter „Als Nächstes“ der Reihe nach)
+Status: offen (Spock: testen und entscheiden, was als Nächstes kommt)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,9 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-| Nr. | Punkt | Was | Stand |
-|---|---|---|---|
-| 1 | G26 | Lokale KI darf selbst in kleinen Schritten suchen und lesen, auch mit denkenden Modellen | freigegeben, größter Punkt, siehe unten |
+Zurzeit nichts. Spock gibt neue Punkte frei.
 
 ### Später
 
@@ -100,6 +98,7 @@ Verworfenem immer mit Grund.
 | G22 + G23 | Vorschläge leichter finden, Thread, mehrere Einnahmen; Tags im öffentlichen Forum | 1.37.0 |
 | G21 | „Im Spiel?“: zeigen und auswählen, aus welchem Spielstand der Beleg kommt | 1.38.0 |
 | G19 | Debug-Ordner im Werkzeug aufräumen | 1.39.0 |
+| G26 | Lokale KI darf selbst suchen und lesen, auch mit denkenden Modellen | 1.40.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

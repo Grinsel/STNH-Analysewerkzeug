@@ -895,6 +895,11 @@ Antworte dann NUR mit diesem einen Abschnitt, ohne Ursache, Lösung, Vermutungen
 - Als Nächstes prüfen: (Datei oder Schlüssel, ein Punkt je Zeile)
 """
 
+LOOK_RULE = """Unten stehen Ausschnitte. Reichen sie nicht, sieh mit den Werkzeugen suche, lies und ordner selbst nach, nur lesend. mod/ ist die
+Mod, stellaris/ das Grundspiel, fall/ der Ordner zu diesem Fall. Vorgehen: zuerst nach dem Schlüssel suchen, dann nur den passenden
+Abschnitt lesen. Suche nicht zweimal dasselbe. Du hast höchstens 12 Aufrufe. Ergebnisse der Werkzeuge gelten als gezeigte Zeilen.
+"""
+
 GAP_CHOICE = """Entscheide zuerst: Welche gezeigte Zeile belegt die Ursache?
 - Es gibt eine: Nenne sie unter ### Ursache mit Datei und Zeilennummer und nimm die Überschriften unten.
 - Es gibt keine: Schreibe NUR den Abschnitt ### Belege fehlen und höre danach auf.
@@ -931,19 +936,20 @@ braucht. Eine fehlende Event-ID ist kein Mangel. error.log und game.log gibt es 
 
 
 def build_bug_prompt(description: str, context: str, with_tools: bool, images: list[str] = (), task: str = "",
-                     complex_topic: bool = False) -> str:
+                     complex_topic: bool = False, look: bool = False) -> str:
+    """look: Die lokale KI darf selbst nachsehen (localtools)."""
     text_issue = chain.is_text_issue(description, task, context)
     tools = ("\nDu darfst die Mod-Dateien im aktuellen Ordner und die Vanilla-Dateien mit Read/Grep/Glob "
              "selbst durchsuchen, um die Ursache zu bestätigen oder weiterzuverfolgen. Ändere keine Dateien.\n"
              if with_tools else
-             "\nDu hast nur die unten gezeigten Ausschnitte.\n" + GAP_RULE)
+             "\n" + (LOOK_RULE if look else "Du hast nur die unten gezeigten Ausschnitte.\n") + GAP_RULE)
     if len(images) == 1:
         tools += (f"\nDer Tester hat einen Screenshot des Fehlers beigefügt: {images[0]}\n"
                   "Sieh ihn dir zuerst mit dem Read-Werkzeug an (Debug-Tooltips zeigen oft Event-ID und Scopes).\n")
     elif images:
         tools += (f"\nDer Tester hat {len(images)} Bilder zum Fehler beigefügt:\n" + "\n".join(f"- {i}" for i in images)
                   + "\nSieh sie dir zuerst alle mit dem Read-Werkzeug an (Debug-Tooltips zeigen oft Event-ID und Scopes).\n")
-    weak = "" if with_tools or text_issue or chain.has_script_evidence(context) else WEAK_EVIDENCE
+    weak = "" if with_tools or look or text_issue or chain.has_script_evidence(context) else WEAK_EVIDENCE
     return f"""Du bist Experte für Stellaris-Modding (Paradox-Skript: modifiers, static_modifiers, scripted_effects,
 triggers, Lokalisierung) und analysierst einen Fehler in der Mod "Star Trek New Horizons" (STNH).
 {load_rules(text_issue)}

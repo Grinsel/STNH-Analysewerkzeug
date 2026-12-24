@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (sechste Runde, Pull Requests ab 35)
+Status: offen (wartet auf Spock: Pull Requests 35 bis 42 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -34,6 +34,7 @@ Einzelspieler oder Mehrspieler (G20) ist 1.36.0.
 Vorschläge und Tags (G22 + G23) sind 1.37.0.
 „Im Spiel?“ mit Spielstand (G21) ist 1.38.0.
 Debug-Ordner aufräumen (G19) ist 1.39.0.
+Lokale KI sieht selbst nach (G26) ist 1.40.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -815,3 +816,36 @@ Die acht Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
 - Vor dem Löschen kommt eine Rückfrage mit Titeln und Gesamtgröße, „Nein“ ist vorausgewählt. Dann in den Papierkorb, nie endgültig.
 - **Bleibt immer:** der Ordner des offenen Falls, `fehler.log`, alle anderen Dateien in `debug` und die Ordner `_ohne_fall` und `versionen`.
 - Der Fall selbst bleibt und lässt sich danach normal laden, nur sein Protokoll fehlt.
+
+**8. G26 Lokale KI darf selbst nachsehen (1.40.0), Zweig `ki-sieht-nach`**
+
+- **Drei Werkzeuge:** `suche`, `lies` und `ordner`, in `localtools.py`. Etwas zum Schreiben, Löschen oder Starten gibt es dort nicht.
+- **Nur erlaubte Ordner:** Mod, Stellaris, Fallordner. Jeder Pfad wird erst aufgelöst und muss danach noch darin liegen. Getestet mit `..`, Laufwerken,
+  Netzwerkpfaden und einer echten Windows-Verknüpfung nach draußen.
+- **Grenzen je Antwort:** 12 Schritte, 8 Minuten, 40.000 Zeichen. Danach muss sie antworten. „Abbrechen“ gibt das Werkzeug sofort frei und trennt die
+  Verbindung zu Ollama. Bisher konnte das Fenster dabei hängen, bis Ollama das nächste Wort schickte.
+- **Sichtbar:** Jeder Schritt steht mit 🔍 im Reiter KI-Analyse, das Gelesene im Debug-Protokoll. Der lokale Prüfer und die Prüfung ohne KI bekommen es
+  als Beleg mit, sonst gälte Nachgesehenes als erfunden.
+- **Modelle ohne Werkzeuge:** Das Werkzeug fragt Ollama, was ein Modell kann. Ohne Werkzeuge ist der Ablauf wie bisher. Abschaltbar in ⚙ Einstellungen.
+- **Denkende Modelle:** „denkt nach …“ steht in der Statuszeile, der Gedankengang nie in der Antwort. Der Kontext bleibt bei 32.768 Token, 9.000 davon
+  sind fürs Nachdenken frei. Dafür fallen bei langen Fällen die hintersten Fundstellen weg. Beim Übersetzen des Berichts ist das Nachdenken aus.
+- **Geprüft** mit nachgebautem Ollama (denken, suchen, abbrechen, endlos suchen) und mit echtem `mistral` 7B. Dessen Fehler war lehrreich: Es schrieb den
+  Aufruf als Text hin und erfand das Ergebnis dazu. Das erkennt das Werkzeug jetzt, führt den Aufruf wirklich aus und verwirft das Erfundene. Im
+  Prüffall aus Punkt 2 hat dieses kleine Modell trotzdem nicht nachgesehen und endete bei „Belege fehlen“.
+- **Nicht geprüft:** `qwen3-coder:30b` und `qwen3.8:27b`. Beide sind für Grinsels Grafikkarte zu groß.
+
+**Was Spock bitte testen soll** (Pull Requests 35 bis 42 der Reihe nach übernehmen):
+
+1. **Umschalten:** Ohne offenen Fall auf die öffentliche Fassung und zurück. Stimmt „Mod-Version“ jedes Mal sofort? Dann mit angefangenem Fall: Bleiben
+   Version und „Mod Edition“ beide stehen?
+2. **Erklärung beim Draufzeigen:** Erscheint sie auf dem ersten Bildschirm? Welche Skalierung haben beide?
+3. **Suche:** „Klasse M (Trocken)“ beschreiben, „Proto Bio-Masse“ in den Auftrag. Steht `STNH_terraforming_links.txt` unter „Fundstellen“?
+4. **Lokale KI mit `qwen3-coder:30b`:** derselbe Fall. Erscheinen Schritte mit 🔍? Ist die Antwort besser als früher? Sagt sie ehrlich „Belege fehlen“, wenn
+   sie es nicht weiß, oder zu oft?
+5. **`qwen3.8:27b`:** Steht „denkt nach …“ da, bleibt der Gedankengang draußen, passt das Modell noch ganz in den Grafikspeicher? Einmal mittendrin abbrechen.
+6. **Einzelspieler oder Mehrspieler:** Einen Spielstand aus einer Partie mit `mp` anhängen. Steht „Game Mode: Multiplayer“ im Beitrag?
+7. **Vorschläge:** Einnahmen aus einem Undine-Spielstand, mehrere auf einmal. Heißt `sr_crew` dort „Bio-Forms“? Hilft der Hinweis nach dem Kopieren?
+8. **„Im Spiel?“:** Scannen, dann einen einzelnen Spielstand wählen.
+9. **⚙ → Debug-Ordner aufräumen:** ein, zwei Testfälle in den Papierkorb legen.
+
+Danach halte ich wie gewünscht an. G27 ist nicht angefasst.

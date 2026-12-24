@@ -621,7 +621,8 @@ class ReportPage:
 
         def work():
             try:
-                body = json.dumps({"model": model, "stream": False, "format": "json",
+                quick = {"think": False} if "thinking" in app._abilities.get(model, ()) else {}      # Übersetzen braucht kein Nachdenken
+                body = json.dumps(quick | {"model": model, "stream": False, "format": "json",
                                    "keep_alive": app.cfg.get("ollama_keep_alive", "3m"),
                                    "messages": [{"role": "user", "content": prompt}],
                                    "options": {"temperature": 0.1, "num_ctx": 16384}}).encode()

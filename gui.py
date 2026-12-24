@@ -13,11 +13,13 @@ from __future__ import annotations
 
 import csv
 import dataclasses
+import http.client
 import json
 import os
 import queue
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import threading
@@ -26,6 +28,7 @@ import traceback
 import zlib
 import tkinter as tk
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
@@ -44,6 +47,7 @@ import errorlog
 import ingame
 import journal
 import lang
+import localtools
 import locate
 import modnews
 import savediff
@@ -60,7 +64,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.39.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.40.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -70,6 +74,7 @@ DEFAULTS = {
     "ollama_url": "http://localhost:11434",
     "ollama_model": "qwen3-coder:30b",
     "ollama_num_ctx": 32768,
+    "local_tools": True,         # lokale KI darf in Mod, Stellaris und Fallordner selbst nachsehen, nur lesend
     "vision_model": "qwen3-vl:8b-instruct",
     "vision_url": "",            # leer = gleicher Ollama wie oben; sonst z. B. http://192.168.1.20:11434
     "ollama_keep_alive": "3m",   # so lange bleibt ein Modell nach Gebrauch im Grafikspeicher
@@ -223,6 +228,17 @@ def ollama_models(url: str) -> list[str]:
         return [m["name"] for m in data.get("models", [])]
     except (urllib.error.URLError, OSError, ValueError, KeyError):
         return []
+
+
+def ollama_abilities(url: str, model: str) -> set[str]:
+    """Was ein Modell kann, z. B. „tools“ und „thinking“. Leer, wenn Ollama es nicht verrät (ältere Versionen)."""
+    try:
+        req = urllib.request.Request(url.rstrip("/") + "/api/show", data=json.dumps({"model": model}).encode("utf-8"),
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=5) as r:
+            return set(json.loads(r.read().decode("utf-8")).get("capabilities") or [])
+    except (urllib.error.URLError, OSError, ValueError, TypeError):
+        return set()
 
 
 def find_claude() -> list[str] | None:
@@ -439,6 +455,9 @@ class App(tk.Tk):
         self._log_ids: dict[str, str] = {}                                   # Fall aus dem error.log: Kennung -> Meldung
         self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
         self._verdict, self._follow = "", False
+        self._abilities: dict[str, set[str]] = {}                            # Modell -> was es kann (Ollama)
+        self._run = None                                                     # Kennung der laufenden KI-Anfrage
+        self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
         self._auto_terms = ""                                                # Suchbegriffe, wie sie das Werkzeug zuletzt gebildet hat
         self.bug_hits: list[bugsearch.Hit] = []
         self.ai_target: tk.Text | None = None
@@ -764,7 +783,7 @@ class App(tk.Tk):
         self.btn_cancel = ttk.Button(bar, text="⏹ Abbrechen", command=self.cancel, state="disabled")
         self.btn_cancel.pack(side="left")
         self._cancel = False
-        self._resp = None        # laufende Ollama-Antwort
+        self._sock = None        # Verbindung der laufenden Ollama-Anfrage
         self._proc = None        # laufender Claude-Prozess
         self.lbl_claude = ttk.Label(bar, text="Claude: ?", style="Badge.TLabel")
         self.lbl_claude.pack(side="right")
@@ -1113,6 +1132,10 @@ class App(tk.Tk):
         if self._settings and self._settings.winfo_exists():
             self._settings.relabel()
 
+    def set_option(self, key: str, value):
+        self.cfg[key] = value
+        save_config(self.cfg)
+
     def set_folder(self, key: str, path: str) -> bool:
         """Ordner aus den Einstellungen übernehmen. False, solange gerade darin gelesen wird."""
         if path == self.cfg.get(key, ""):
@@ -1299,8 +1322,8 @@ class App(tk.Tk):
 
     def cancel(self):
         """Laufende KI-Anfrage stoppen; die Oberfläche wird in jedem Fall wieder freigegeben."""
-        self._cancel = True
-        for closer in (lambda: self._resp and self._resp.close(), lambda: self._proc and self._proc.kill()):
+        self._cancel, self._run = True, None
+        for closer in (lambda: self._sock and self._sock.shutdown(socket.SHUT_RDWR), lambda: self._proc and self._proc.kill()):
             try:
                 closer()
             except Exception:  # noqa: BLE001
@@ -2071,7 +2094,9 @@ class App(tk.Tk):
         desc, task_lines = bugsearch.split_task(desc)
         task = "\n".join([self.var_task.get().strip()] + task_lines).strip()
         prompt = bugsearch.build_bug_prompt(desc, ctx, with_tools=(engine != "ollama"),
-                                            images=[str(p) for p in images] if engine == "claude" else [], task=task, complex_topic=hard)
+                                            images=[str(p) for p in images] if engine == "claude" else [], task=task, complex_topic=hard,
+                                            look=self.can_look() if engine == "ollama" else False)
+        look, self._looked = engine == "ollama" and self.can_look(), ""
         lost = {str(p.parent) for p in images if p not in copies.values()}        # ließ sich nicht in den Fallordner kopieren
         self._extra_dirs = sorted(lost) if engine == "claude" else []
         if engine == "claude" and getattr(self, "_last_bug_analysis", ""):     # zweite Analyse: Teststand mitgeben
@@ -2105,21 +2130,33 @@ class App(tk.Tk):
 
         no_place = "error.log und game.log" if self.report_page.multiplayer else "den Schlüssel aus dem Debug-Tooltip im Spiel"
 
+        def ask(complete, pr: str) -> str:
+            return complete(engine, pr, look=True) if look else complete(engine, pr)
+
+        def looked(limit: int = 9000) -> str:
+            """Was die lokale KI selbst nachgesehen hat, als Beleg für die nächste Runde und für den lokalen Prüfer."""
+            text = self._looked if len(self._looked) <= limit else self._looked[:limit] + "\n… (gekürzt)"
+            return f"\n\n## Selbst nachgesehen (Ergebnisse der Werkzeuge, verlässlich)\n{text}\n" if text else ""
+
+        def again(complete, analysis: str, objections: str) -> str:
+            return ask(complete, bugsearch.build_revision_prompt(prompt + looked(), analysis, objections))
+
         def checked(complete, analysis: str) -> str:
             """Antwort der lokalen KI ohne KI prüfen; bei erfundenen Belegen einmal lokal nachbessern lassen."""
             if engine != "ollama" or bugsearch.missing_evidence(analysis):
                 return analysis
-            self._claims = chain.check_claims(self.search, analysis, evidence)
+            self._claims = chain.check_claims(self.search, analysis, evidence + self._looked)
             if not self._claims:
                 return analysis
             objections = "Automatische Prüfung (kein KI-Ergebnis):\n" + "\n".join(f"- {c}" for c in self._claims)
             objections += "\nLässt sich die Ursache nicht mit einer gezeigten Zeile belegen, antworte nur mit ### Belege fehlen."
+            objections += "\nSieh vorher mit den Werkzeugen suche und lies nach." if look and not self._looked else ""
             self.q.put(("ai_chunk", f"\n\n═══ {objections}\n═══ Überarbeitung (lokal) ═══\n"))
-            better = complete(engine, bugsearch.build_revision_prompt(prompt, analysis, objections))
+            better = again(complete, analysis, objections)
             if bugsearch.missing_evidence(better):
                 self._claims = []
                 return better
-            left = chain.check_claims(self.search, better, evidence)
+            left = chain.check_claims(self.search, better, evidence + self._looked)
             if len(left) <= len(self._claims):
                 analysis, self._claims = better, left
             if chain.NO_LINE in self._claims and chain.NO_LINE in left and not chain.is_text_issue(desc, task, ctx):
@@ -2158,7 +2195,7 @@ class App(tk.Tk):
             put = lambda s: self.q.put(("ai_chunk", s))
             if review_on:
                 put("═══ Analyse ═══\n")
-            analysis = checked(complete, complete(engine, prompt))
+            analysis = checked(complete, ask(complete, prompt))
             no_cause = lambda: engine == "ollama" and not self._replaced and bugsearch.missing_evidence(analysis)
             if no_cause():
                 return settle(complete, analysis)
@@ -2168,7 +2205,7 @@ class App(tk.Tk):
             for r in range(rounds):
                 put(f"\n\n═══ Gegenprüfung {r + 1} ({'Claude' if rev_engine == 'claude' else 'lokal'}) ═══\n")
                 review = complete(rev_engine, bugsearch.build_review_prompt(
-                    desc, full_ctx, analysis, task=task, with_fix=rev_engine == "claude"))
+                    desc, full_ctx + (looked() if rev_engine == "ollama" else ""), analysis, task=task, with_fix=rev_engine == "claude"))
                 verdict = bugsearch.parse_verdict(review)
                 if verdict == "BESTÄTIGT":
                     break
@@ -2179,7 +2216,7 @@ class App(tk.Tk):
                 if r == rounds - 1:
                     break
                 put(f"\n\n═══ Überarbeitung {r + 1} ═══\n")
-                analysis = complete(engine, bugsearch.build_revision_prompt(prompt, analysis, review))
+                analysis = again(complete, analysis, review)
                 if no_cause():                        # nach den Einwänden gibt sie zu, dass der Beleg fehlt
                     return settle(complete, analysis)
             # Automatisch: Claude nur, wenn die lokale Prüfung nicht eindeutig ist oder eine Prüfung ohne KI anschlägt
@@ -2203,7 +2240,7 @@ class App(tk.Tk):
                             analysis = fixed
                         elif verdict != "BESTÄTIGT":
                             put("\n\n═══ Überarbeitung nach Claudes Einwänden ═══\n")
-                            analysis = complete(engine, bugsearch.build_revision_prompt(prompt, analysis, review))
+                            analysis = again(complete, analysis, review)
                             if no_cause():            # Claude war schon dran
                                 self._verdict = cases.NO_EVIDENCE
                                 return bugsearch.missing_evidence(analysis)
@@ -2250,6 +2287,10 @@ class App(tk.Tk):
                 self._set_text(self.txt_bug_en, en)
             self.save_case()
         self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job)
+
+    def can_look(self) -> bool:
+        """Darf und kann das gewählte lokale Modell selbst nachsehen?"""
+        return bool(self.cfg.get("local_tools", True)) and "tools" in self._abilities.get(self.cmb_model.get().strip(), ())
 
     # ---------- Spielstände auswerten ----------
     SAVES_HINT = "einer = Zustand deines Reichs, zwei (vor und nach dem Fehler) = was sich geändert hat"
@@ -2399,6 +2440,7 @@ class App(tk.Tk):
                     "Lesen darf Claude auch Mod und Stellaris.")]
         if not self.var_complex.get():
             out.append(tr("An die lokale KI gehen: ") + ", ".join(text) + "."
+                       + (" " + tr("Lesen darf sie auch Mod, Stellaris und Fallordner.") if self.can_look() else "")
                        + (" " + tr("Bilder sieht sie nicht, nur den vorgelesenen Text in der Beschreibung.") if pics else ""))
         return "\n".join(out)
 
@@ -2901,6 +2943,7 @@ class App(tk.Tk):
                         if models:
                             self.q.put(("info", "Ollama gestartet."))
                             break
+            self._abilities = {m: ollama_abilities(url, m) for m in models}
             self.q.put(("engines", (models, find_claude() is not None)))
         threading.Thread(target=work, daemon=True).start()
 
@@ -2958,17 +3001,28 @@ class App(tk.Tk):
         vision = self.cfg.get("vision_model", "")
         same_server = self._vision_url() == self.cfg["ollama_url"].rstrip("/")
         self._usage = {"in": 0, "out": 0, "cached": 0, "turns": 0}
+        run = self._run = object()
+        stopped = lambda: self._cancel or self._run is not run      # auch, wenn inzwischen eine neue Anfrage läuft
 
-        def complete(eng: str, pr: str, resume: str = "") -> str:
-            if self._cancel:
+        def complete(eng: str, pr: str, resume: str = "", look: bool = False) -> str:
+            """look: Die lokale KI bekommt Werkzeuge zum Nachsehen."""
+            if stopped():
                 raise Cancelled()
+            reader = None
             if "### Ursache" in pr or "URTEIL:" in pr:
                 pr += lang.answer_note()
             t0, u0 = time.time(), dict(self._usage)
             if eng == "ollama":
                 if same_server and vision and vision != model:
                     self._ollama_unload(vision)   # Platz im Grafikspeicher für das große Modell
-                ans = self._run_ollama(pr, model)
+                if look:
+                    reader = localtools.Reader({"mod": mod, "stellaris": game, "fall": self.files.dir(self._ai_case) if self._ai_case else None},
+                                               stopped)
+                ans = self._run_ollama(pr, model, stopped, reader)
+                if reader:                             # Pfade wie überall im Werkzeug, ohne „mod/“ davor
+                    ans = re.sub(r"\bmod/(?=(?:common|events|interface|localisation|gfx|map)/)", "", ans)
+                if reader and reader.log:
+                    self._looked = (self._looked + "\n\n" + reader.transcript()).strip()
             else:
                 if self._ai_case:                 # Spielstände für Claude lesbar machen, nur für diese Anfrage
                     if self.files.has_saves(self._ai_case):
@@ -2991,10 +3045,13 @@ class App(tk.Tk):
                 meta["Modell"] = model
                 if u.get("tps"):
                     meta["Token/s"] = f"{u['tps']:.0f}"
+                if reader:
+                    meta["Selbst nachgesehen"] = f"{len(reader.log)} Schritte, {reader.chars} Zeichen"
                 if u.get("gpu") is not None:
                     meta["Anteil Grafikspeicher"] = f"{u['gpu']:.0f} %"
             self.jlog(f"KI {role} ({'lokal' if eng == 'ollama' else 'Claude'})", meta=meta,
-                      files={f"{role.lower()}_prompt.txt": pr, f"{role.lower()}_antwort.txt": ans})
+                      files={f"{role.lower()}_prompt.txt": pr, f"{role.lower()}_nachgesehen.txt": (reader.transcript() or None) if reader else None,
+                             f"{role.lower()}_antwort.txt": ans})
             return ans
 
         def work():
@@ -3002,54 +3059,92 @@ class App(tk.Tk):
                 t0 = time.time()
                 final = job(complete) if job else complete(engine, prompt)
                 self._ai_secs = time.time() - t0
-                if self._cancel:
+                if stopped():
                     raise Cancelled()
                 self.q.put(("ai_done", (engine, final)))
             except Exception as exc:  # noqa: BLE001
+                if self._run is not run:
+                    return                                  # abgebrochen, die Oberfläche ist schon wieder frei
                 if self._cancel or isinstance(exc, Cancelled):
                     self.q.put(("cancelled", "KI-Analyse abgebrochen."))
                 else:
                     self.q.put(("error", f"KI-Analyse fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
 
-    def _run_ollama(self, prompt: str, model: str) -> str:
-        body = json.dumps({"model": model, "stream": True, "messages": [{"role": "user", "content": prompt}],
-                           "keep_alive": self.cfg.get("ollama_keep_alive", "3m"),
-                           "options": {"num_ctx": int(self.cfg.get("ollama_num_ctx", 32768)),
-                                       "temperature": 0.2}}).encode("utf-8")
-        req = urllib.request.Request(self.cfg["ollama_url"].rstrip("/") + "/api/chat", data=body,
-                                     headers={"Content-Type": "application/json"})
-        out = []
+    def _run_ollama(self, prompt: str, model: str, stopped=None, reader: localtools.Reader | None = None) -> str:
+        """Lokale KI fragen. Mit reader darf sie selbst nachsehen, der Gedankengang denkender Modelle kommt nicht in die Antwort."""
+        stopped = stopped or (lambda: self._cancel)
+        think = ("### Ursache" in prompt or "URTEIL:" in prompt) if "thinking" in self._abilities.get(model, ()) else None
+        answer = localtools.converse(lambda messages, tools, th: self._ollama_turn(messages, model, tools, th, stopped), prompt,
+                                     int(self.cfg.get("ollama_num_ctx", 32768)), reader, think,
+                                     lambda text: stopped() or self.q.put(("ai_chunk", text)))
+        if stopped():
+            raise Cancelled()
+        if not answer and (reader or think):
+            raise RuntimeError("Das Modell hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.")
+        self._usage["gpu"] = self._ollama_gpu_share(model)
+        return answer
+
+    def _ollama_turn(self, messages: list[dict], model: str, tools: list | None, think: bool | None, stopped) -> dict:
+        """Eine Anfrage an Ollama. Die Antwort erscheint, während sie entsteht, beim Nachdenken nur ein Hinweis in der Statuszeile."""
+        body = {"model": model, "stream": True, "messages": messages, "keep_alive": self.cfg.get("ollama_keep_alive", "3m"),
+                "options": {"num_ctx": int(self.cfg.get("ollama_num_ctx", 32768)), "temperature": 0.2}}
+        body |= ({"tools": tools} if tools else {}) | ({} if think is None else {"think": think})
+        url = urllib.parse.urlsplit(self.cfg["ollama_url"].rstrip("/") + "/api/chat")
+        conn = (http.client.HTTPSConnection if url.scheme == "https" else http.client.HTTPConnection)(url.netloc, timeout=900)
+        got = {"content": "", "thinking": "", "calls": [], "tokens": 0}
+        t0, told, shown, sock = time.time(), 0, 0, None
         try:
-            with urllib.request.urlopen(req, timeout=900) as r:
-                self._resp = r
+            conn.connect()
+            sock = self._sock = conn.sock                   # damit „Abbrechen“ auch wirkt, während noch nichts kommt
+            conn.request("POST", url.path, json.dumps(body).encode("utf-8"), {"Content-Type": "application/json"})
+            with conn.getresponse() as r:
+                if r.status >= 400:
+                    raise RuntimeError(f"Ollama meldet: {r.read().decode('utf-8', 'replace')[:300]}")
                 for raw in r:
-                    if self._cancel:
+                    if stopped():
                         raise Cancelled()
                     if not raw.strip():
                         continue
                     part = json.loads(raw.decode("utf-8"))
                     if part.get("error"):
                         raise RuntimeError(part["error"])
-                    chunk = part.get("message", {}).get("content", "")
-                    if chunk:
-                        out.append(chunk)
+                    msg = part.get("message", {})
+                    got["thinking"] += msg.get("thinking") or ""
+                    got["calls"] += msg.get("tool_calls") or []
+                    got["content"] += msg.get("content") or ""
+                    text = got["content"]
+                    marked = text.lstrip().startswith("<think")         # Gedankengang mitten in der Antwort (ältere Modelle)
+                    hidden = marked and "</think>" not in text
+                    start = len(text) if hidden else max(shown, text.index("</think>") + 8 if marked else 0)
+                    chunk, shown = text[start:], len(text) if not hidden else 0
+                    if (msg.get("thinking") or hidden) and time.time() - told > 1:
+                        told = time.time()
+                        self.q.put(("info", f"Die lokale KI denkt nach … {told - t0:.0f} s"))
+                    if chunk and not hidden:
+                        if told:
+                            told = 0
+                            self.q.put(("info", "KI-Analyse läuft …"))
                         self.q.put(("ai_chunk", chunk))
                     if part.get("done"):
                         self._usage["in"] += part.get("prompt_eval_count", 0) or 0
                         self._usage["out"] += part.get("eval_count", 0) or 0
+                        got["tokens"] = (part.get("prompt_eval_count", 0) or 0) + (part.get("eval_count", 0) or 0)
                         dur = (part.get("eval_duration", 0) or 0) / 1e9
                         if dur > 0:
                             self._usage["tps"] = (part.get("eval_count", 0) or 0) / dur
                         break
-        except urllib.error.URLError as exc:
+        except (OSError, http.client.HTTPException) as exc:
+            if stopped():
+                raise Cancelled() from exc
             raise RuntimeError(f"Ollama nicht erreichbar ({exc}). Läuft Ollama?") from exc
         finally:
-            self._resp = None
-        if self._cancel:
+            if self._sock is sock:                          # sonst gehört sie schon einer neuen Anfrage
+                self._sock = None
+            conn.close()
+        if stopped():
             raise Cancelled()
-        self._usage["gpu"] = self._ollama_gpu_share(model)
-        return "".join(out)
+        return got
 
     def _ollama_gpu_share(self, model: str) -> float | None:
         """Anteil des Modells im Grafikspeicher (Ollama /api/ps). Unter 100 % rechnet der Prozessor mit -> langsam."""

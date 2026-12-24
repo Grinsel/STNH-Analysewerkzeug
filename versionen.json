@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.40.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Die lokale KI darf jetzt selbst nachsehen: in Mod, Stellaris und Fallordner, nur lesend und mit festen Grenzen. Jeder Schritt erscheint mit 🔍 und steht im Debug-Protokoll. Abschaltbar unter ⚙ Einstellungen. Modelle ohne Werkzeuge arbeiten wie bisher.",
+   "Denkende Modelle: Die Statuszeile zeigt „denkt nach …“, der Gedankengang steht nicht in der Antwort.",
+   "„Abbrechen“ wirkt bei der lokalen KI sofort. Bisher konnte das Fenster dabei kurz hängen."
+  ],
+  "en": [
+   "The local AI may now look things up itself: in the mod, Stellaris and the case folder, read only and with fixed limits. Every step is shown with 🔍 and is in the debug log. Can be switched off in ⚙ Settings. Models without tools work as before.",
+   "Thinking models: The status line shows ‘thinking …’, the thoughts are not part of the answer.",
+   "‘Cancel’ stops the local AI at once. The window could freeze for a moment before."
+  ],
+  "fi": [
+   "Paikallinen tekoäly saa nyt itse katsoa modista, Stellariksesta ja tapauskansiosta, vain lukien ja kiintein rajoin. Jokainen vaihe näkyy 🔍-merkillä ja debug-lokissa. Voi kytkeä pois kohdassa ⚙ Asetukset. Mallit ilman työkaluja toimivat kuten ennen.",
+   "Ajattelevat mallit: Tilarivillä lukee ”miettii …”, ajatukset eivät tule vastaukseen.",
+   "”Peruuta” pysäyttää paikallisen tekoälyn heti. Aiemmin ikkuna saattoi jumittua hetkeksi."
+  ]
+ },
+ {
   "version": "1.39.0",
   "datum": "24.12.2026",
   "de": [

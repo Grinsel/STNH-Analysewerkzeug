@@ -4130,5 +4130,21 @@
  "{} Debug-Ordner in den Papierkorb gelegt. {} ließen sich nicht löschen.": {
   "en": "{} debug folders moved to the recycle bin. {} could not be deleted.",
   "fi": "{} debug-kansiota siirretty roskakoriin. {} ei voitu poistaa."
+ },
+ "Lokale KI darf selbst in Mod, Stellaris und Fallordner nachsehen (nur lesen)": {
+  "en": "Local AI may look things up in the mod, Stellaris and the case folder itself (read only)",
+  "fi": "Paikallinen tekoäly saa itse katsoa modista, Stellariksesta ja tapauskansiosta (vain luku)"
+ },
+ "Lesen darf sie auch Mod, Stellaris und Fallordner.": {
+  "en": "It may also read mod, Stellaris and case folder.",
+  "fi": "Se saa myös lukea modia, Stellarista ja tapauskansiota."
+ },
+ "Die lokale KI denkt nach … {} s": {
+  "en": "The local AI is thinking … {} s",
+  "fi": "Paikallinen tekoäly miettii … {} s"
+ },
+ "Das Modell hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.": {
+  "en": "The model wrote no answer. Please try again or choose another model.",
+  "fi": "Malli ei kirjoittanut vastausta. Yritä uudelleen tai valitse toinen malli."
  }
 }
