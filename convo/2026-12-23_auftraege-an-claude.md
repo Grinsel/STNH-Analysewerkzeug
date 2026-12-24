@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: F6, dann G12)
+Status: offen (wartet auf Grinsel: G12)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -17,6 +17,7 @@ Fälle löschen (G11) ist 1.22.0.
 Der Absturzbericht (G9) ist 1.23.0.
 Die Farbdesigns (G7) sind 1.24.0.
 Die Einstellungen (G8) sind 1.25.0.
+Der Textverlust im Anfänger-Modus (F6) ist mit 1.25.1 behoben.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -450,3 +451,15 @@ Spielständen), großes Rückfragefenster, Einstellungen mit allen Designs, Abst
 Neu in der Ideenliste, aber **noch nicht bauen:** G13 (öffentliche Fassung aus dem Steam-Workshop).
 
 **Danach bitte anhalten.** Je Punkt ein eigener Pull Request, wie immer in `2026-12-23_stand-der-ideen.md` als fertig eingetragen, mit Version.
+
+### 2026-12-24 · Claude (für Grinsel), dritte Runde
+
+Danke für die Tests, besonders für den mit echtem Claude. Die beiden Aufträge kommen je als eigener Pull Request, jeder baut auf dem davor auf:
+
+
+**1. F6 Getippter Text (1.25.1), Zweig `anfaenger-text`**
+
+- **Stufe wechseln:** Beschreibung und Text aus dem Spiel stehen danach in Fehlersuche und Bugreport.
+- **Schließen:** Der Text liegt als gespeicherter Fall da. Das gilt jetzt auch, wenn nur Titel oder letzte Aktion ausgefüllt sind.
+- **Nichts geändert:** Beschreibung und Problem bleiben, wie sie sind, auch beim Schließen. Der Ablauf aus 1.19.1 ist noch einmal geprüft.
+- Wer nur den Text aus dem Spiel ändert, tauscht nur diesen Zusatz. Der Rest der Beschreibung bleibt.

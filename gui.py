@@ -56,7 +56,7 @@ import winhelp
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.25.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.25.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -458,6 +458,8 @@ class App(tk.Tk):
 
     def set_mode(self, mode: str):
         """Stufe wechseln. Es ändert sich nur, was zu sehen ist; der offene Fall bleibt."""
+        if self.mode == "anfaenger" != mode:
+            self.beginner.keep_typed()
         self.mode = self.cfg["mode"] = mode
         save_config(self.cfg)
         full = (self.top_row, self.info_row, self.log_row, self.main)
@@ -2448,7 +2450,8 @@ class App(tk.Tk):
 
     def keep_case(self):
         """Offenen Fall sichern, bevor ein anderer kommt – auch wenn bisher nur etwas getippt oder angehängt ist."""
-        if self.bug_hits or self.txt_desc.get("1.0", "end").strip() or (
+        fields = self.report_page.vars
+        if self.bug_hits or self.txt_desc.get("1.0", "end").strip() or any(fields[k].get().strip() for k in ("title", "recent_action")) or (
                 self.case_id(create=False) and self.files.copies(self._case_id)):
             self.save_case()
 
@@ -2800,6 +2803,8 @@ class App(tk.Tk):
     def _on_close(self):
         self.report_page.link_entered()
         try:
+            if self.mode == "anfaenger":
+                self.beginner.keep_typed()
             self.keep_case()
             save_config(self.cfg)
         finally:

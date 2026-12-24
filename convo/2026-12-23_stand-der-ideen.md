@@ -15,8 +15,7 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | F6 | Anfänger-Modus: Getippter Text bleibt erhalten, wenn man vor „Weiter“ die Stufe wechselt oder das Werkzeug schließt | neu |
-| 2 | G12 | Absturzbericht: alte Einträge löschen, Version bei jedem Programmfehler | neu |
+| 1 | G12 | Absturzbericht: alte Einträge löschen, Version bei jedem Programmfehler | neu |
 
 ### Später
 
@@ -88,6 +87,7 @@ Verworfenem immer mit Grund.
 | G9 | Absturzbericht für das Werkzeug: harte Abstürze, Hänger ab 15 Sekunden und Programmfehler, zum Kopieren | 1.23.0 |
 | G7 | Farbdesigns: Hell, Hellgrau, Grau, Schwarz (das bisherige Dunkel) und Dunkelblau | 1.24.0 |
 | G8 | ⚙ Einstellungen: Sprache, Design und Ordner an einer Stelle, auch im Anfänger-Modus | 1.25.0 |
+| F6 | Anfänger-Modus: getippter Text bleibt beim Wechsel der Stufe und beim Schließen erhalten | 1.25.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

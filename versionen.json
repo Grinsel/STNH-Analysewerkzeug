@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.25.1",
+  "datum": "24.12.2026",
+  "de": [
+   "Behoben: Wer im Anfänger-Modus tippt und vor „Weiter“ die Stufe wechselt oder das Werkzeug schließt, verliert den Text nicht mehr. Das gilt auch für den Text aus dem Spiel.",
+   "Ein Fall wird jetzt auch gesichert, wenn bisher nur Titel oder letzte Aktion ausgefüllt sind."
+  ],
+  "en": [
+   "Fixed: typing in beginner mode and then changing the level or closing the tool before “Next” no longer loses the text. This includes the text from the game.",
+   "A case is now also kept if only the title or the last action has been filled in so far."
+  ],
+  "fi": [
+   "Korjattu: aloittelijatilassa kirjoitettu teksti ei enää katoa, jos tasoa vaihdetaan tai työkalu suljetaan ennen Seuraava-painiketta. Tämä koskee myös pelin tekstiä.",
+   "Tapaus säilyy nyt myös, jos vasta otsikko tai viimeisin toiminto on täytetty."
+  ]
+ },
+ {
   "version": "1.25.0",
   "datum": "24.12.2026",
   "de": [
