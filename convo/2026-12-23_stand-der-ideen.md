@@ -30,6 +30,7 @@ Verworfenem immer mit Grund.
 | D3 | Übersicht nach dem Spielen | offen |
 | E5 | Vor jedem Aufruf zeigen, was an Claude geht | offen |
 | G13 | Werkzeug auch für Spieler der öffentlichen Fassung aus dem Steam-Workshop, vor allem im Anfänger-Modus | neu, siehe unten |
+| G14 | Neben Fehlern auch Vorschläge schreiben, z. B. zur Balance | neu, nach G13, keine hohe Priorität, siehe unten |
 
 ### Nur bei Bedarf
 
@@ -132,7 +133,22 @@ danach Spanisch und Französisch. Vorher klären: Wer pflegt die russische Fassu
   - Im Workshop gibt es keinen Git-Verlauf. „Spielstand begonnen mit“, „Mod-Versionen“ und „Bitte nachtesten“ gehen dort nicht und sollten
     das verständlich sagen oder ausgeblendet sein.
   - Texte, die fest vom Beta-Forum sprechen.
-- **Offen:** Wie heißt das öffentliche Forum, und welche Angaben will es im Bericht?
+- **Wohin auf Discord:** Fehler nach [stnh_bugs_forum](https://discord.com/channels/265897918752489472/1086291862945546300), Fragen dazu nach
+  [stnh_bugs_chat](https://discord.com/channels/265897918752489472/280988075331682304).
+- **Offen:** Welche Angaben will das öffentliche Forum im Bericht?
+
+### Zu G14: Vorschläge
+
+**Wunsch von Spock:** Beim Spielen fallen auch Dinge auf, die kein Fehler sind, z. B. zu hohe Unterhaltskosten. Noch nicht bauen.
+
+- **Wohin auf Discord:** öffentlich nach [stnh_suggestions](https://discord.com/channels/265897918752489472/322387354591428608), als Beta-Tester
+  nach [stnh_beta_suggestions](https://discord.com/channels/265897918752489472/1094567094059814912).
+- **Nach G13**, weil beide dieselbe Auswahl „Beta / öffentliche Fassung“ brauchen.
+- **Vorschlag dazu (Claude für Spock):**
+  - Beim neuen Fall wählen: „Fehler“ oder „Vorschlag“. Ein Vorschlag hat nur wenige Felder: Wie ist es jetzt? Was schlage ich vor? Warum?
+  - Notizen über mehrere Tage sammeln und am Ende **einen** Beitrag daraus machen. Erledigtes lässt sich herausnehmen.
+  - Zahlen aus dem Spielstand anbieten, z. B. Einnahmen je Rohstoff. Das Werkzeug liest sie schon.
+  - Die Ampel verlangt bei Vorschlägen keine Schritte zum Nachstellen. „Bitte nachtesten“ gilt für sie nicht.
 
 ### Zu G1: Andere KI
 
