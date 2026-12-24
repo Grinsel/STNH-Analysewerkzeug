@@ -106,11 +106,11 @@ class Earlier(unittest.TestCase):
 
     def test_write_status_keeps_the_rest(self):
         f = self.case("2026-12-01_100000", title="Ä", hits=[1], status="Entwurf")
-        self.assertTrue(cases.write_status(f, "behoben"))
+        self.assertTrue(cases.write_fields(f, status="behoben"))
         self.assertEqual(json.loads(f.read_text(encoding="utf-8")), {"title": "Ä", "hits": [1], "status": "behoben"})
         self.assertEqual([p.name for p in self.dir.glob("2026*")], [f.name])
         f.write_text("{", encoding="utf-8")
-        self.assertFalse(cases.write_status(f, "behoben"))
+        self.assertFalse(cases.write_fields(f, status="behoben"))
         self.assertEqual(f.read_text(encoding="utf-8"), "{")
 
     def test_links(self):

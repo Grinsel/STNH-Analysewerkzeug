@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.18.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Meldungen: „🔁 Bitte nachtesten?“ zeigt nach einer neuen Beta, welche gemeldeten Fälle Dateien betreffen, die sich seit der Meldung geändert haben.",
+   "Dazu liegt eine fertige englische Antwort bereit: in Version X behoben oder noch da. Ob es behoben ist, entscheidest du nach dem Test."
+  ],
+  "en": [
+   "Reports: ‘🔁 Please retest?’ shows after a new beta which reported cases concern files that have changed since the report.",
+   "A ready-made English reply is prepared: fixed in version X or still there. You decide after testing whether it is fixed."
+  ],
+  "fi": [
+   "Ilmoitukset: ”🔁 Testaa uudelleen?” näyttää uuden beetan jälkeen, mitkä ilmoitetut tapaukset koskevat ilmoituksen jälkeen muuttuneita tiedostoja.",
+   "Valmiina on englanninkielinen vastaus: korjattu versiossa X tai yhä olemassa. Sinä päätät testin jälkeen, onko se korjattu."
+  ]
+ },
+ {
   "version": "1.17.0",
   "datum": "24.12.2026",
   "de": [

@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import bugsearch
+import chain
 import report as rp
 
 STATUS = ("Entwurf", "gemeldet", "bestätigt", "behoben", "abgelehnt")
@@ -70,6 +71,9 @@ class Case:
     verdict: str = ""
     names: dict[str, str] = field(default_factory=dict)     # klein geschrieben -> Event-ID oder Schlüssel
     file: Path = Path()
+    since: str = ""             # Mod-Version der Meldung oder des letzten Nachtests
+    files: frozenset = frozenset()                          # Dateien, um die es im Fall geht
+    localisation: bool = False  # reine Textkorrektur
 
     @property
     def archived(self) -> bool:
@@ -93,6 +97,16 @@ def case_names(d: dict) -> dict[str, str]:
     return {n.lower(): n for n in names} | d.get("log_ids", {})             # Fälle aus dem error.log: dieselbe Meldung
 
 
+def case_files(d: dict) -> frozenset:
+    """Dateien des Falls: gefundene Events und Objekte, Texte des Events und alles, was im Bericht steht."""
+    rep = d.get("bugreport", {})
+    names = [n.lower() for n in case_names(d)]
+    out = {h.get("file", "") for h in d.get("hits", []) if h.get("art") in ("Event", "Objekt") or h.get("text") == "im error.log genannt"
+           or (h.get("art") == "Text" and any(f"{h.get('key', '')}.".lower().startswith(n + ".") for n in names))}
+    said = "\n".join([str(rep.get("vars", {}).get("what_where", "")), *(str(x) for x in rep.get("txt", {}).values())])
+    return frozenset(f.replace("\\", "/") for f in out | set(chain.FILE_REF.findall(said.replace("\\", "/"))) if f)
+
+
 def select(known: list[Case], status: str, text: str = "", archive: bool = True, none: str = "ohne Status",
            every: str = "alle") -> list[Case]:
     """Filter der Übersicht: Status, Suchtext (alle Wörter in Titel, Event oder Schlüssel) und Archiv."""
@@ -101,11 +115,11 @@ def select(known: list[Case], status: str, text: str = "", archive: bool = True,
             and all(w in f"{c.title} {' '.join(c.names.values())} {c.id}".lower() for w in words)]
 
 
-def write_status(f: Path, status: str) -> bool:
-    """Status eines nicht geöffneten Falls ändern, alles andere bleibt."""
+def write_fields(f: Path, **fields) -> bool:
+    """Einzelne Angaben (Status, Nachtest) eines nicht geöffneten Falls ändern, alles andere bleibt."""
     try:
         d = json.loads(f.read_text(encoding="utf-8"))
-        d["status"] = status
+        d.update(fields)
         new = f.with_suffix(".tmp")                         # erst vollständig schreiben, dann ersetzen
         new.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         new.replace(f)
@@ -137,8 +151,11 @@ class CaseIndex:
             if self._seen.get(f, (None,))[0] != stamp:
                 d = json.loads(f.read_text(encoding="utf-8"))
                 title = d.get("bugreport", {}).get("vars", {}).get("title") or d.get("title") or f.stem
+                what = str(d.get("bugreport", {}).get("vars", {}).get("what_where", ""))
                 self._seen[f] = (stamp, Case(f.stem, title, d.get("status", ""), d.get("link", ""), d.get("verdict", ""),
-                                             case_names(d), f))
+                                             case_names(d), f,
+                                             d.get("retested") or d.get("bugreport", {}).get("vars", {}).get("mod_version", ""),
+                                             case_files(d), what.startswith("localisation/")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None
         return self._seen[f][1]

@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (Grinsel: D2, B3 + B4 der Reihe nach)
+Status: offen (Grinsel: B3 + B4, danach Halt)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -8,6 +8,7 @@ B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Betriebssystem (G3) ist 1.15.0.
 Lokalisierung in allen Sprachen (B7) ist 1.16.0.
 Sprachauswahl mit Flagge (G5) ist 1.17.0.
+„Bitte nachtesten“ (D2) ist 1.18.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -290,3 +291,6 @@ Danke für die Tests. Die neuen Aufträge kommen je als eigener Pull Request, je
    frischen Vergleichsstand, weil sich der Scanner geändert hat.
 4. **G5 Sprache des Werkzeugs (1.17.0):** eine Liste mit Flagge oben rechts, auch im Anfänger-Modus. Für eine neue Sprache reichen später eine
    Zeile in `lang.py` und die Texte in `sprachen.json`. Neue Übersetzungen habe ich nicht angelegt.
+5. **D2 „Bitte nachtesten“ (1.18.0):** Knopf im Reiter „Meldungen“. Er zeigt gemeldete und bestätigte Fälle, deren Dateien sich seit der
+   Meldung geändert haben, und trennt „selbst geändert“ von „nur die Datei geändert“. „✓ Behoben“ und „✗ Noch da“ kopieren die englische
+   Antwort. Geprüft mit einem kleinen erfundenen Git-Verlauf, den echten habe ich nicht. **Bitte nach der nächsten Beta ausprobieren.**

@@ -583,10 +583,6 @@
   "en": "═══ Revision {} ═══",
   "fi": "═══ Korjattu versio {} ═══"
  },
- "Neue Beta-Version {} (vorher {}) – Reiter „Mod-Versionen“ zeigt, was neu ist.": {
-  "en": "New beta version {} (previously {}) – the ‘Mod versions’ tab shows what is new.",
-  "fi": "Uusi betaversio {} (aiemmin {}) – ”Modin versiot” -välilehti näyttää, mitä uutta on."
- },
  "Scan fehlgeschlagen: {}": {
   "en": "Scan failed: {}",
   "fi": "Skannaus epäonnistui: {}"
@@ -3150,5 +3146,73 @@
  "Der Eintrag auf {} ist identisch mit dem englischen.": {
   "en": "The {} entry is identical to the English one.",
   "fi": "{}: merkintä on sama kuin englanninkielinen."
+ },
+ "🔁 Bitte nachtesten?": {
+  "en": "🔁 Please retest?",
+  "fi": "🔁 Testaa uudelleen?"
+ },
+ "nur diese": {
+  "en": "only these",
+  "fi": "vain nämä"
+ },
+ "Zeigt gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben.": {
+  "en": "Shows reported cases whose files have changed since the report.",
+  "fi": "Näyttää ilmoitetut tapaukset, joiden tiedostot ovat muuttuneet ilmoituksen jälkeen."
+ },
+ "✗ Noch da: Antwort kopieren": {
+  "en": "✗ Still there: copy reply",
+  "fi": "✗ Yhä olemassa: kopioi vastaus"
+ },
+ "✓ Behoben: Antwort kopieren": {
+  "en": "✓ Fixed: copy reply",
+  "fi": "✓ Korjattu: kopioi vastaus"
+ },
+ "Nachtesten": {
+  "en": "Retest",
+  "fi": "Uusi testi"
+ },
+ "nur die Datei geändert": {
+  "en": "only the file changed",
+  "fi": "vain tiedosto muuttui"
+ },
+ "selbst geändert": {
+  "en": "itself changed",
+  "fi": "itse muuttunut"
+ },
+ "Prüfe gemeldete Fälle …": {
+  "en": "Checking reported cases …",
+  "fi": "Tarkistetaan ilmoitettuja tapauksia …"
+ },
+ "Prüfe gemeldete Fälle … {}/{}": {
+  "en": "Checking reported cases … {}/{}",
+  "fi": "Tarkistetaan ilmoitettuja tapauksia … {}/{}"
+ },
+ "{} Fälle bitte mit Version {} nachtesten.": {
+  "en": "{} cases: please retest with version {}.",
+  "fi": "{} tapausta: testaa uudelleen versiolla {}."
+ },
+ "{} Fälle bitte mit Version {} nachtesten. {} übersprungen: Mod-Version der Meldung nicht im Git-Verlauf.": {
+  "en": "{} cases: please retest with version {}. {} skipped: mod version of the report not in the Git history.",
+  "fi": "{} tapausta: testaa uudelleen versiolla {}. {} ohitettu: ilmoituksen modiversiota ei ole Git-historiassa."
+ },
+ "Nachtesten: {} Fälle betroffen.": {
+  "en": "Retest: {} cases affected.",
+  "fi": "Uusi testi: {} tapausta."
+ },
+ "Geändert seit {}: {}": {
+  "en": "Changed since {}: {}",
+  "fi": "Muuttunut version {} jälkeen: {}"
+ },
+ "Antwort kopiert. Mit „↗ Beitrag“ den Beitrag öffnen und dort einfügen (Strg + V).": {
+  "en": "Reply copied. Open the post with ‘↗ Post’ and paste it there (Ctrl + V).",
+  "fi": "Vastaus kopioitu. Avaa viesti painikkeella ”↗ Viesti” ja liitä se siihen (Ctrl + V)."
+ },
+ "Antwort kopiert, der Fall ließ sich aber nicht speichern.": {
+  "en": "Reply copied, but the case could not be saved.",
+  "fi": "Vastaus kopioitu, mutta tapausta ei voitu tallentaa."
+ },
+ "Neue Beta-Version {} (vorher {}) – Reiter „Mod-Versionen“ zeigt, was neu ist, Reiter „Meldungen“, was du bitte nachtestest.": {
+  "en": "New beta version {} (previously {}) – the ‘Mod versions’ tab shows what is new, the ‘Reports’ tab what to retest.",
+  "fi": "Uusi beetaversio {} (aiemmin {}) – välilehti ”Modin versiot” näyttää, mitä uutta on, ja ”Ilmoitukset”, mitä testata uudelleen."
  }
 }

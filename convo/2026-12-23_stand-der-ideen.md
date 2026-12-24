@@ -15,9 +15,8 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | D2 | „Bitte nachtesten“: zeigt nach einer neuen Beta, welche Meldungen betroffen sind | offen |
-| 2 | B3 | Events prüfen: nie ausgelöst, nicht vorhanden, doppelt | offen |
-| 3 | B4 | Flags und Ziele prüfen | teilweise: geht je Event, nicht für die ganze Mod |
+| 1 | B3 | Events prüfen: nie ausgelöst, nicht vorhanden, doppelt | offen |
+| 2 | B4 | Flags und Ziele prüfen | teilweise: geht je Event, nicht für die ganze Mod |
 
 ### Später
 
@@ -76,6 +75,7 @@ Verworfenem immer mit Grund.
 | G3 | Betriebssystem automatisch im Bericht | 1.15.0 |
 | B7 | Lokalisierung: alle Sprachen der Mod, Auswahl per Dropdown | 1.16.0 |
 | G5 | Sprache des Werkzeugs per Dropdown mit Flagge | 1.17.0 |
+| D2 | „Bitte nachtesten“ nach einer neuen Beta, mit fertiger Antwort | 1.18.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

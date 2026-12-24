@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.17.0 · Stand 24.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.18.0 · Stand 24.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
 Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -292,6 +292,11 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **Reiter 📋 Meldungen**: alle Fälle samt Archiv in einer Tabelle. Oben nach Status filtern oder suchen, Klick auf eine
   Überschrift sortiert. Doppelklick öffnet den Fall (ein archivierter kommt dabei zurück in die Liste). **Markierte auf …**
   ändert den Status mehrerer Fälle auf einmal.
+- **🔁 Bitte nachtesten?** (Reiter Meldungen, nach jeder neuen Beta): zeigt gemeldete und bestätigte Fälle, deren Dateien sich
+  seit der Meldung geändert haben. „selbst geändert“ heißt: genau dieses Event, Objekt oder dieser Text. „nur die Datei geändert“
+  heißt: etwas anderes in derselben Datei. Im Spiel nachtesten, dann **✓ Behoben** oder **✗ Noch da** klicken: Die englische Antwort
+  liegt in der Zwischenablage, mit **↗ Beitrag** öffnen und einfügen. „Behoben“ stellt auch den Status um. Der Fall erscheint erst
+  wieder, wenn sich danach noch einmal etwas ändert.
 - **Schon gemeldet?** Nach der Suche und beim Laden erscheint unter der Liste ein Hinweis, wenn ein anderer Fall (auch
   aus dem Archiv) dieselbe Event-ID oder denselben Schlüssel nennt. Geprüft werden nur deine eigenen Fälle, nicht das Forum.
 - **🗑** verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.

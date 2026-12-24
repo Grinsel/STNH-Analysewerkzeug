@@ -50,7 +50,7 @@ import textpage
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.17.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.18.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -401,6 +401,7 @@ class App(tk.Tk):
         self._save_text, self._save_facts, self._save_states = "", [], None   # Spielstände (einer oder zwei)
         self._claude_session = ""                                            # für Rückfragen
         self.stands = errorlog.Stands(APP_DIR / "staende")                   # Fehler je Mod-Version (Log und Scan)
+        self._retested = ""                                                  # Mod-Version des letzten Nachtests
         self._log_ids: dict[str, str] = {}                                   # Fall aus dem error.log: Kennung -> Meldung
         self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
         self._verdict, self._follow = "", False
@@ -980,7 +981,8 @@ class App(tk.Tk):
         state = "disabled" if busy else "normal"
         for b in (self.btn_scan, self.btn_local, self.btn_claude, self.btn_bugsearch,
                   self.btn_bug_local, self.btn_bug_claude, self.btn_clip, self.btn_read_img, self.btn_saves,
-                  self.btn_ask, *([self.log_page.btn, self.log_page.btn_case] if hasattr(self, "log_page") else []),
+                  self.btn_ask, *([self.cases_page.btn] if hasattr(self, "cases_page") else []),
+                  *([self.log_page.btn, self.log_page.btn_case] if hasattr(self, "log_page") else []),
                   *([self.news_page.btn] if hasattr(self, "news_page") else []),
                   *([self.text_page.btn, self.text_page.btn_tr] if hasattr(self, "text_page") else [])):
             b.configure(state=state)
@@ -1976,7 +1978,8 @@ class App(tk.Tk):
             self.cfg["last_mod_version"] = ver
             save_config(self.cfg)
             if last:
-                self.var_info.set(f"Neue Beta-Version {ver} (vorher {last}) – Reiter „Mod-Versionen“ zeigt, was neu ist.")
+                self.var_info.set(f"Neue Beta-Version {ver} (vorher {last}) – Reiter „Mod-Versionen“ zeigt, was neu ist, "
+                                  "Reiter „Meldungen“, was du bitte nachtestest.")
 
     # ---------- Fälle speichern / laden ----------
     CASES = APP_DIR / "faelle"
@@ -2066,7 +2069,7 @@ class App(tk.Tk):
              "report_de": self.txt_bug_de.get("1.0", "end").strip(),
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
-             "log_ids": self._log_ids,
+             "log_ids": self._log_ids, "retested": self._retested,
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
         self.CASES.mkdir(exist_ok=True)
@@ -2109,7 +2112,7 @@ class App(tk.Tk):
         else:
             self.clear_image()
         self._bug_ctx_text = d.get("ctx", "")
-        self._log_ids = d.get("log_ids", {})
+        self._log_ids, self._retested = d.get("log_ids", {}), d.get("retested", "")
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
         self.bug_tree.delete(*self.bug_tree.get_children())
         for n, h in enumerate(self.bug_hits):
@@ -2185,7 +2188,7 @@ class App(tk.Tk):
         self.clear_image()
         self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict = [], "", "", ""
         self._save_text, self._save_facts, self._save_states = "", [], None
-        self._bug_facts, self._claude_session, self._log_ids = [], "", {}
+        self._bug_facts, self._claude_session, self._log_ids, self._retested = [], "", {}, ""
         self._show_saves()
         self.deps_page.set_events([])
         self.check_mod_version()
