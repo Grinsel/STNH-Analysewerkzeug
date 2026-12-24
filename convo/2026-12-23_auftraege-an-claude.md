@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G13, zweiter Teil)
+Status: offen (wartet auf Spock: Pull Requests 27 und 28 der Reihe nach übernehmen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -20,6 +20,7 @@ Die Einstellungen (G8) sind 1.25.0.
 Der Textverlust im Anfänger-Modus (F6) ist mit 1.25.1 behoben.
 Das Aufräumen im Absturzbericht (G12) ist 1.26.0.
 Die Wahl zwischen Beta und öffentlicher Fassung (G13, Teil 1) ist 1.27.0.
+Bericht und Texte für die öffentliche Fassung (G13, Teil 2) sind 1.28.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -526,3 +527,15 @@ Danke für die Tests. G13 kommt wie gewünscht als zwei Pull Requests, der zweit
   „Dokumente“. Für die Beta bleibt sie, wo sie ist.
 - **Spielversion:** Der Hinweis steht bei der öffentlichen Fassung oben im Fenster und im Anfänger-Modus. Bei der Beta steht er nur unter ⚙, damit
   sich für Beta-Tester nichts ändert.
+
+**2. G13 Bericht und Texte (1.28.0), Zweig `fassung-bericht`**
+
+- **Bericht:** eine neue Zeile „Mod Edition: Beta“ oder „Mod Edition: Public (Steam Workshop)“, sonst gleich. Das ist auch für die Beta die einzige
+  Änderung am Beitrag. Die Fassung gehört zum Fall und bleibt, auch wenn du danach umschaltest.
+- **Discord:** Bei der öffentlichen Fassung nennen die Schritte `stnh_bugs_forum`, der Knopf „↗ Forum“ öffnet es. Dort steht am Ende „passende Tags
+  setzen“ statt „Open + Bereich“, weil ich die Tags dieses Forums nicht kenne. **Bitte sagen, falls es dort feste Tags gibt.**
+- **Ohne Git-Verlauf:** „Mod-Versionen“ und „Bitte nachtesten“ sind ausgeblendet. „Spielstand begonnen mit“ bleibt leer, mit einer kurzen
+  Erklärung. In der Beta lässt „Bitte nachtesten“ öffentliche Fälle aus.
+- **Anleitung:** eine kleine Tabelle zeigt, was bei der öffentlichen Fassung anders ist.
+
+**G13 ist damit fertig, ich halte hier an.** G14 und G15 habe ich nicht angefangen.

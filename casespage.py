@@ -7,6 +7,7 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 
 import cases as cs
+import locate
 import modnews
 import retest
 from lang import tr
@@ -42,7 +43,8 @@ class CasesPage:
         ttk.Label(top, text="Markierte auf:").pack(side="right")
         # Bitte nachtesten: gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben
         self.hints: dict[str, retest.Hint] = {}
-        row = ttk.Frame(page)
+        self._top = top
+        row = self.row_retest = ttk.Frame(page)
         row.pack(fill="x", pady=(0, 6))
         self.btn = ttk.Button(row, text="🔁 Bitte nachtesten?", command=self.run_retest)
         self.btn.pack(side="left")
@@ -103,6 +105,15 @@ class CasesPage:
         self.var_info.set(f"{len(rows)} von {len(known)} Fällen · " + " · ".join(f"{s} ({n})" for s, n in count.items()))
 
     # ---------- Bitte nachtesten ----------
+    def show_retest(self, on: bool):
+        """Ohne Verlauf der Änderungen (öffentliche Fassung) gibt es nichts zu vergleichen."""
+        if on:
+            self.row_retest.pack(fill="x", pady=(0, 6), after=self._top)
+        else:
+            self.hints = {}
+            self.var_only.set(False)
+            self.row_retest.pack_forget()
+
     def _hint_rank(self, c: cs.Case) -> int:
         h = self.hints.get(c.id)
         return 2 if h is None else 0 if h.direct else 1
@@ -117,7 +128,7 @@ class CasesPage:
             self.var_retest.set("Im Mod-Ordner gibt es keinen Git-Verlauf (.git) – Vergleich nicht möglich.")
             return
         app.refresh_cases()
-        known = list(app.known_cases)
+        known = [c for c in app.known_cases if c.edition != locate.PUBLIC]       # deren Versionen kennt der Verlauf der Beta nicht
         app._set_busy(True, "Prüfe gemeldete Fälle …")
 
         def work():

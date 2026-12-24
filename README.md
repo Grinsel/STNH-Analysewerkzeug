@@ -1,9 +1,9 @@
 # STNH Tool
 
-A desktop helper for beta testers of the Stellaris mod **Star Trek: New Horizons**.
+A desktop helper for beta testers and players of the Stellaris mod **Star Trek: New Horizons** (beta and Steam Workshop version).
 It finds the script behind a bug, lets you test a fix in a separate small mod, and prepares the report for the forum.
 
-The tool only reads the mod. It never changes the beta.
+The tool only reads the mod. It never changes it.
 
 ## What it does
 

@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.28.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Im Bericht steht, ob es die Beta oder die öffentliche Fassung ist („Mod Edition“). Sonst sieht er in beiden Foren gleich aus.",
+   "Neu: Bei der öffentlichen Fassung nennen die Schritte für Discord das richtige Forum, ein Knopf öffnet es.",
+   "Bei der öffentlichen Fassung sind „Mod-Versionen“ und „Bitte nachtesten“ ausgeblendet: Dort gibt es keinen Verlauf der Änderungen."
+  ],
+  "en": [
+   "New: the report states whether it is the beta or the public version (“Mod Edition”). Otherwise it looks the same in both forums.",
+   "New: for the public version the Discord steps name the right forum, and a button opens it.",
+   "For the public version “Mod versions” and “Please retest” are hidden: there is no history of changes there."
+  ],
+  "fi": [
+   "Uutta: raportissa lukee, onko kyseessä beta vai julkinen versio (”Mod Edition”). Muuten se on samanlainen molemmilla foorumeilla.",
+   "Uutta: julkisen version Discord-vaiheet nimeävät oikean foorumin, ja painike avaa sen.",
+   "Julkisessa versiossa modiversiot ja uudelleentestaus on piilotettu: siellä ei ole muutoshistoriaa."
+  ]
+ },
+ {
   "version": "1.27.0",
   "datum": "24.12.2026",
   "de": [

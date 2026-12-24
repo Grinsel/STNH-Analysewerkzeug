@@ -1,9 +1,9 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.27.0 · Stand 24.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.28.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
-Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
-Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
+Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
+Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
 
 **Grundsatz:** Was im Bericht steht, ist entweder im Spiel getestet oder in den Dateien belegt.
 Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
@@ -17,12 +17,22 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
 - **Fassung der Mod** (auch unter ⚙): **Beta** oder **öffentliche Fassung** aus dem Steam-Workshop. Beim Umschalten liest das Werkzeug alles
   neu ein. Der offene Fall behält seine Mod-Version, für die andere Fassung einen neuen beginnen. „Nur neue“ und die Testmod sind je Fassung
   getrennt. Ein Log zählt zu der Fassung, die eingestellt war, als es entstand. Passt die Mod nicht zur Spielversion, steht ein Hinweis da.
+
+  | Bei der öffentlichen Fassung ist anders | |
+  |---|---|
+  | Forum | `stnh_bugs_forum`, der Knopf **↗ Forum** öffnet es |
+  | Bericht | gleich, mit der Zeile „Mod Edition: Public (Steam Workshop)“ |
+  | „Mod-Versionen“, „Bitte nachtesten“ | ausgeblendet, es gibt keinen Verlauf der Änderungen |
+  | „Spielstand begonnen mit“ | bleibt leer, von Hand eintragen, wenn du es weißt |
+  | Testmod | eigene, im Launcher: 1. Star Trek: New Horizons, 2. STNH Testfixes public (lokal) |
+
+  Wo in dieser Anleitung „Beta“ steht, ist sonst die gewählte Fassung gemeint.
 - Unter ⚙: Die **Sprachauswahl mit Flagge** (Deutsch, Englisch, Finnisch) schaltet die ganze Oberfläche sofort um (Englisch = britisch). Die KI erklärt danach in
   dieser Sprache, der Forumsbeitrag bleibt Englisch. Debug-Protokoll, Spielstand-Auswertung und CSV bleiben deutsch.
   Übersetzungen verbessern: `sprachen.json` (deutscher Text → `en`, `fi`), danach das Werkzeug neu starten.
 - **Stufe** (rechts oben): **Anfänger** = geführter Ablauf ohne KI (Abschnitt 1.1), **Fortgeschritten** = alle Reiter außer der
   Testmod, **Experte** = alles. Umschalten geht jederzeit, der offene Fall bleibt.
-- Beim ersten Start sucht das Werkzeug Stellaris, die STNH-Beta, Logs und Spielstände selbst und beginnt im
+- Beim ersten Start sucht das Werkzeug Stellaris, STNH, Logs und Spielstände selbst und beginnt im
   Anfänger-Modus. Nur was es nicht findet, fragt es ab.
 - **ℹ Version … – was ist neu?** zeigt alle Versionen mit ihren Änderungen.
 - Rechts oben: **Ollama bereit** (lokale KI) und **Claude Code** (Claude-Prüfung). Grün bzw. gelb heißt verfügbar.
@@ -284,7 +294,7 @@ Sicherungen aus `logs\backup`.
 - **Nur neue**: geht ab der zweiten geprüften Mod-Version. Nach jeder neuen Beta also einmal prüfen.
 - **→ Fall anlegen** macht aus der gewählten Zeile einen Fall mit Codestelle, **CSV-Export** speichert die sichtbaren Zeilen.
 
-### 4.3 Mod-Versionen (Reiter 🔄)
+### 4.3 Mod-Versionen (Reiter 🔄, nur Beta)
 
 **▶ Was ist neu?** vergleicht zwei Beta-Versionen aus dem Git-Verlauf (nur lesen, Fork muss nicht offen sein).
 Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.
@@ -326,7 +336,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **Rechtsklick** in „Meldungen“: Fälle **ins Archiv** verschieben oder **löschen**, auch mehrere auf einmal (Strg oder Umschalt
   + Klick). Gelöschte Fälle liegen samt Fallordner im Windows-Papierkorb. Vorher kommt eine Rückfrage mit allen Titeln, bei
   gemeldeten Fällen mit Warnung. Debug-Protokoll und Bugreport-Ordner bleiben.
-- **🔁 Bitte nachtesten?** (Reiter Meldungen, nach jeder neuen Beta): zeigt gemeldete und bestätigte Fälle, deren Dateien sich
+- **🔁 Bitte nachtesten?** (Reiter Meldungen, nur Beta, nach jeder neuen Version): zeigt gemeldete und bestätigte Fälle, deren Dateien sich
   seit der Meldung geändert haben. „selbst geändert“ heißt: genau dieses Event, Objekt oder dieser Text. „nur die Datei geändert“
   heißt: etwas anderes in derselben Datei. Im Spiel nachtesten, dann **✓ Behoben** oder **✗ Noch da** klicken: Die englische Antwort
   liegt in der Zwischenablage, mit **↗ Beitrag** öffnen und einfügen. „Behoben“ stellt auch den Status um. Der Fall erscheint erst

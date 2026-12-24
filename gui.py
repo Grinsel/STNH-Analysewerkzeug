@@ -56,7 +56,7 @@ import winhelp
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.27.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.28.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -511,6 +511,7 @@ class App(tk.Tk):
         self.log_row.pack(side="bottom", fill="x")
         self.main.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         self.main.tab(self.page_test, state="normal" if mode == "experte" else "hidden")
+        self._show_edition()
         self.cmb_mode.set(tr(MODES[mode]))
         self.report_page.preview()
         if not getattr(self, "_engines_asked", False):
@@ -1105,6 +1106,13 @@ class App(tk.Tk):
             self.beginner.go(0)                              # Hinweis auf fehlende Ordner nachführen
         return True
 
+    def _show_edition(self):
+        """Ohne Verlauf der Änderungen gibt es keine „Mod-Versionen“ und kein „Bitte nachtesten“."""
+        beta = self.edition == locate.BETA
+        self.main.tab(self.page_news, state="normal" if beta else "hidden")
+        self.cases_page.show_retest(beta)
+        self.testmod_page.show_edition()
+
     def _forget_results(self):
         """Ergebnisse aus dem alten Mod-Ordner wegräumen. Der offene Fall behält seine Mod-Version."""
         self.findings, self._scan_old = [], None
@@ -1115,12 +1123,14 @@ class App(tk.Tk):
         self.audit_page.forget()
         self.log_page.forget()
         self.news_page.forget()
+        self._show_edition()
         self.testmod_page.refresh()
         self.text_page.refresh()
         r = self.report_page
         if not self.case_id(create=False):
             for k in ("mod_version", "save_start_version"):
                 r.vars[k].set("")
+            r.edition = ""
             r.fill_auto()
         elif r.vars["mod_version"].get() not in ("", pages.rp.mod_hash(self.version)):
             self.var_info.set("Der offene Fall behält seine Mod-Version. Für die neue Fassung bitte einen neuen Fall beginnen.")
@@ -2150,6 +2160,7 @@ class App(tk.Tk):
         self.journal.title = self._case_title()
         label = self.testmod_page.RESULT_LABEL
         t, case = self.testmod_page.tm, self.case_id()
+        name = "öffentlichen Fassung" if self.edition == locate.PUBLIC else "Beta"
         out = ["\n\n## AKTUELLER STAND DES FALLS (vom Werkzeug, Zeit " + time.strftime("%d.%m.%Y %H:%M") + ")"]
         if t.exists:
             for s in t.status():
@@ -2162,7 +2173,7 @@ class App(tk.Tk):
                     diff = t.diff(s["rel"])
                 except OSError:
                     diff = ""
-                out.append(f"```diff\n{diff}\n```" if diff else "(noch keine Änderung gegenüber der Beta)")
+                out.append(f"```diff\n{diff}\n```" if diff else f"(noch keine Änderung gegenüber der {name})")
             for key, texts in t.loc_entries().items():
                 m = t.meta("loc", key)
                 if m.get("case") not in ("", None, case):
@@ -2187,7 +2198,7 @@ class App(tk.Tk):
         return (text + "\n\nDiese Ordner darfst du zusätzlich lesen: Debug-Protokoll des Falls "
                 f"({self.journal.case_dir(case)}; zuerst uebersicht.md, dann verlauf.md)"
                 + (f" und Testmod ({t.root})" if t.exists else "")
-                + ". Die Beta im aktuellen Ordner enthält die Änderungen der Testmod NICHT.")
+                + f". Die Dateien der {name} im aktuellen Ordner enthalten die Änderungen der Testmod NICHT.")
 
     # ---------- Rückfrage an Claude ----------
     def _ask_key(self):

@@ -125,10 +125,9 @@ class BeginnerPage(ttk.Frame):
 
         # --- 4 Nach Discord
         p = self.pages[3]
-        ttk.Label(p, justify="left", wraplength=wrap,
-                  text="1. In Discord das Beta-Forum öffnen.\n2. Den Knopf drücken, in Discord mit Strg + V einfügen, wieder den Knopf drücken. "
-                       "Er sagt immer, was gerade kopiert ist.\n3. Zuerst kommen Suchwörter: Gibt es den Fehler schon, dort antworten statt "
-                       "neu melden.").pack(anchor="w")
+        self.lbl_where = ttk.Label(p, justify="left", wraplength=wrap)
+        self.lbl_where.pack(anchor="w")
+        self.btn_forum = ttk.Button(p, text="↗ stnh_bugs_forum in Discord öffnen", command=r.open_forum)     # nur öffentliche Fassung
         row = ttk.Frame(p)
         row.pack(fill="x", pady=14)
         self.btn_step = ttk.Button(row, style="Accent.TButton", command=r.next_step)
@@ -215,7 +214,20 @@ class BeginnerPage(ttk.Frame):
         self.pages[self.step].pack(fill="both", expand=True)
         if self.step == 2:
             self._show_report()
+        if self.step == 3:
+            self._show_where()
         self._label()
+
+    def _show_where(self):
+        """Schritte für Discord mit dem richtigen Forum."""
+        public = self.app.report_page.public
+        self.lbl_where.configure(text=("1. In Discord stnh_bugs_forum öffnen.\n" if public else "1. In Discord das Beta-Forum öffnen.\n")
+                                 + "2. Den Knopf drücken, in Discord mit Strg + V einfügen, wieder den Knopf drücken. "
+                                   "Er sagt immer, was gerade kopiert ist.\n3. Zuerst kommen Suchwörter: Gibt es den Fehler schon, dort "
+                                   "antworten statt neu melden.")
+        self.btn_forum.pack_forget()
+        if public:
+            self.btn_forum.pack(anchor="w", pady=(10, 0), after=self.lbl_where)
 
     def _label(self):
         self.var_steps.set("   ".join(("● " if i == self.step else "○ ") + f"{i + 1}. {tr(s)}" for i, s in enumerate(STEPS)))
