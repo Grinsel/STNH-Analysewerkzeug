@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.47.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: „✅ Testplan“ oben rechts, ein eigenes Fenster mit allem, was in diesem Durchgang zu prüfen ist, sortiert nach Reich, mit Schritten und dem, was richtig wäre",
+   "Große Knöpfe für Touchscreens: „Ja, passt“, „Nein, Fehler“, „Nicht prüfbar“, „Später“. Stand und Notiz werden sofort gespeichert",
+   "Das Fenster merkt sich Monitor, Lage und Größe und bleibt auf Wunsch im Vordergrund. Punkte lassen sich eintippen oder aus einer Textdatei einlesen"
+  ],
+  "en": [
+   "New: “✅ Test plan” at the top right, a separate window with everything to be tested in this playthrough, sorted by empire, with steps and the expected result",
+   "Large buttons for touch screens: “Yes, fine”, “No, a bug”, “Cannot be tested”, “Later”. State and note are saved at once",
+   "The window remembers monitor, position and size and stays on top if you like. Items can be typed in or read from a text file"
+  ],
+  "fi": [
+   "Uutta: ”✅ Testaussuunnitelma” oikeassa yläkulmassa, erillinen ikkuna, jossa on kaikki tällä pelikerralla testattava valtakunnittain, vaiheineen ja odotettuine tuloksineen",
+   "Suuret painikkeet kosketusnäytölle: ”Kyllä, kunnossa”, ”Ei, virhe”, ”Ei testattavissa”, ”Myöhemmin”. Tila ja muistiinpano tallentuvat heti",
+   "Ikkuna muistaa näytön, sijainnin ja koon ja pysyy halutessasi päällimmäisenä. Kohdat voi kirjoittaa tai lukea tekstitiedostosta"
+  ]
+ },
+ {
   "version": "1.46.0",
   "datum": "24.12.2026",
   "de": [

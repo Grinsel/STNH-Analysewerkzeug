@@ -62,6 +62,7 @@ import settings
 import similar
 import steps
 import suggest
+import testplan
 import textpage
 import winhelp
 from emptyhint import EmptyHint
@@ -69,7 +70,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.46.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.47.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -621,6 +622,8 @@ class App(tk.Tk):
         self.cases_page.fill()
         self.cmb_mode.configure(values=[tr(x) for x in MODES.values()])
         self.cmb_mode.set(tr(MODES[self.mode]))
+        if self._testplan and self._testplan.winfo_exists():
+            self._testplan.fill()
         self.deps_page.fill()
         self.report_page.show_status()
         self.report_page.preview()
@@ -693,6 +696,10 @@ class App(tk.Tk):
         s.map("TButton", background=[("disabled", p["bg"]), ("active", p["active"])],
               foreground=[("disabled", p["muted"])])
         s.configure("Accent.TButton", font=f_bold)
+        s.configure("Touch.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * self.scale), int(16 * self.scale)))      # auch mit dem Finger zu treffen
+        s.configure("TouchOn.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * self.scale), int(16 * self.scale)), background=p["sel"], foreground=p["selfg"])
+        s.map("TouchOn.TButton", background=[("active", p["sel"])])
+        s.configure("Touch.Treeview", rowheight=int(36 * self.scale), font=("Segoe UI", 11))
         s.configure("TMenubutton", background=p["button"], foreground=p["fg"], bordercolor=p["border"], arrowcolor=p["fg"],
                     lightcolor=p["button"], darkcolor=p["button"], padding=(10, 4))
         s.map("TMenubutton", background=[("active", p["active"])])
@@ -739,6 +746,10 @@ class App(tk.Tk):
             ([self.text_page.tree] if hasattr(self, "text_page") else []) + ([self.log_page.tree] if hasattr(self, "log_page") else []) + \
             ([self.cases_page.tree] if hasattr(self, "cases_page") else []) + \
             ([self.audit_page.tree] if hasattr(self, "audit_page") else [])
+        if self._testplan and self._testplan.winfo_exists():
+            t = self._testplan.tree
+            for tag, colour in (("head", "accent"), (testplan.OK, "ok"), (testplan.BUG, "bad"), (testplan.SKIP, "muted"), (testplan.LATER, "warn")):
+                t.tag_configure(tag, foreground=p[colour])
         for tree in trees:
             for st, (_, light, dark, _) in STATUS_INFO.items():
                 tree.tag_configure(st, background=dark if self.dark else light, foreground=p["fg"])
@@ -794,10 +805,11 @@ class App(tk.Tk):
         self.var_mod = tk.StringVar(value=self.cfg["mod_root"])
         self.var_game = tk.StringVar(value=self.cfg["game_root"])
         self._flags = {code: lang.flag(self, code, int(14 * self.scale)) for code in lang.LANGS}   # Referenz halten
-        self._settings = None
+        self._settings = self._testplan = None
         self.gears: list[ttk.Button] = []
         self.gear(top).pack(side="right")
         self.version_button(top).pack(side="right", padx=8)
+        ttk.Button(top, text="✅ Testplan", command=self.show_testplan).pack(side="right")
         lf = ttk.Frame(top)
         lf.pack(side="right", padx=8)
         ttk.Label(lf, text="Stufe:").pack(side="left", padx=(0, 4))
@@ -2748,6 +2760,15 @@ class App(tk.Tk):
     CASES = APP_DIR / "faelle"
     SUGGESTIONS = APP_DIR / "vorschlaege"
 
+    def show_testplan(self):
+        """Eigenes Fenster mit den Punkten, die in diesem Durchgang zu prüfen sind."""
+        if self._testplan and self._testplan.winfo_exists():
+            if self._testplan.state() == "iconic":
+                self._testplan.deiconify()
+            self._testplan.lift()
+            return
+        testplan.Window(self, testplan.Plan(APP_DIR / "testplan.json"))
+
     def new_suggestion(self):
         self._show_suggestion(None)
 
@@ -3515,6 +3536,8 @@ class App(tk.Tk):
             return
         self.report_page.link_entered()
         self.close_suggestion()
+        if self._testplan and self._testplan.winfo_exists():
+            self._testplan.close()
         try:
             if self.mode == "anfaenger":
                 self.beginner.keep_typed()

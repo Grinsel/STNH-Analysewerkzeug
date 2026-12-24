@@ -43,6 +43,7 @@ Mehrere Entwürfe nacheinander (G31) ist 1.44.0.
 Ähnliche Fehler suchen (G30) ist 1.45.0.
 Fehler mit verlorenem Text sind mit 1.45.1 behoben.
 Debug-Protokoll je Programmlauf (G47) ist 1.46.0.
+Testplan, Teil 1 (G38) ist 1.47.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1057,3 +1058,12 @@ Die sieben Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf.
 - Höchstens 2 MB je Lauf, die letzten 20 Läufe bleiben. Geschrieben wird im Hintergrund, Fehler dabei bleiben ohne Folgen.
 - In das `status.log` eines Falls kommen nur noch Meldungen, während Fehlersuche oder Bugreport zu sehen ist. Der Debug-Ordner trägt jetzt den eigenen Titel.
 - Grenze: Ein Hakenklick per Leertaste bei Haken ohne eigene Wirkung wird nicht festgehalten. Sein Stand steht trotzdem in der nächsten Listenzeile.
+
+**3. G38 Testplan, Teil 1, Version 1.47.0:** „✅ Testplan“ steht oben rechts und öffnet das eigene Fenster.
+
+- Eingelesen wird deine Schreibweise (`[ ] 1.2 Handel`, eingerückte Zeilen, `Richtig: …`, Überschriften). Da ich deine Liste nicht kenne, bitte kurz ansehen, ob alles am richtigen Platz ist.
+- Sortiert wird nach Reich. Steht bei einem Punkt keine Zeile `Reich: …`, gilt die Überschrift darüber.
+- Fehlt der gemerkte Monitor, kommt das Fenster auf den Hauptmonitor. Der gemerkte Platz bleibt gültig, bis du es verschiebst.
+- „Nein, Fehler“ merkt sich hier nur den Stand. Den Entwurf dazu bringt Teil 2.
+- **Frage an dich:** Soll es einen Knopf geben, der für einen neuen Durchgang alle Punkte wieder auf „offen“ stellt? Zurzeit geht das nur einzeln über „Später“.
+- Ob ein Tipp auf dem Touchscreen das Spiel verkleinert, kann ich hier nicht prüfen. Ich habe nur einen Monitor.

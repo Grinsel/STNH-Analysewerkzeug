@@ -1,0 +1,192 @@
+"""Testplan (testplan.py). Start: python -m unittest discover tests"""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
+
+import testplan as tp  # noqa: E402
+from appcase import AppCase  # noqa: E402
+
+LIST = """TESTPLAN Durchgang 5
+Bitte immer mit debugtooltip.
+
+UNDINE
+======
+[ ] 1.1 Start
+    Neues Spiel als Undine.
+    Richtig: Startbildschirm ohne leere Texte
+[x] 1.2 Handel
+    Voraussetzung: Kontakt mit einem Reich
+    Handel öffnen.
+    Richtig: Angebote sind zu sehen
+             und haben Namen
+
+    Danach schließen.
+
+Romulaner:
+[ ] 2 Tarnung
+    Reich: Romulanisches Sternenimperium
+[ ] Ohne Nummer
+
+Noch offen für später:
+Irgendein freier Satz.
+"""
+
+
+class Text(unittest.TestCase):
+    def test_points_headings_and_loose_text(self):
+        points, texts = tp.parse(LIST)
+        self.assertEqual([(p["no"], p["title"], p["head"], p["state"]) for p in points],
+                         [("1.1", "Start", "UNDINE", tp.OPEN), ("1.2", "Handel", "UNDINE", tp.OK), ("2", "Tarnung", "Romulaner", tp.OPEN), ("", "Ohne Nummer", "Romulaner", tp.OPEN)])
+        self.assertEqual((points[0]["steps"], points[0]["expect"]), ("Neues Spiel als Undine.", "Startbildschirm ohne leere Texte"))
+        self.assertEqual(points[1]["steps"], "Voraussetzung: Kontakt mit einem Reich\nHandel öffnen.\nDanach schließen.")
+        self.assertEqual(points[1]["expect"], "Angebote sind zu sehen\nund haben Namen")
+        self.assertEqual(points[2]["empire"], "Romulanisches Sternenimperium")
+
+    def test_nothing_gets_lost(self):
+        points, texts = tp.parse(LIST)
+        kept = json.dumps([points, texts], ensure_ascii=False)
+        for line in LIST.splitlines():
+            for word in tp.re.findall(r"\w{3,}", line):
+                if word not in ("Richtig", "Reich"):
+                    self.assertIn(word, kept)
+
+    def test_files_from_older_editors(self):
+        with tempfile.TemporaryDirectory() as d:
+            for enc in ("utf-8", "utf-8-sig", "cp1252", "utf-16"):
+                f = Path(d) / "x.txt"
+                f.write_bytes("[ ] 1 Prüfen".encode(enc))
+                self.assertEqual(tp.parse(tp.read_text(f))[0][0]["title"], "Prüfen")
+
+
+class Points(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.file = Path(tmp.name) / "testplan.json"
+
+    def test_reading_again_keeps_state_and_notes(self):
+        plan = tp.Plan(self.file)
+        self.assertEqual(plan.merge(*tp.parse(LIST)), (4, 0))
+        plan.points[0].update(state=tp.BUG, note="leer")
+        own = plan.add(title="Eigener")
+        self.assertEqual(plan.merge(*tp.parse(LIST.replace("ohne leere Texte", "mit allen Texten"))), (0, 1))
+        again = tp.Plan(self.file)
+        self.assertEqual((again.points[0]["state"], again.points[0]["note"], again.points[0]["expect"]), (tp.BUG, "leer", "Startbildschirm mit allen Texten"))
+        self.assertEqual(again.get(own["id"])["title"], "Eigener")
+
+    def test_order_by_empire_and_next(self):
+        plan = tp.Plan(self.file)
+        a, b, c, d = (plan.add(title=t, empire=e) for t, e in (("a", "X"), ("b", ""), ("c", "Y"), ("d", "X")))
+        self.assertEqual([(n, [p["title"] for p in ps]) for n, ps in plan.groups()], [("X", ["a", "d"]), ("Y", ["c"]), (tp.NO_EMPIRE, ["b"])])
+        a["state"], d["state"] = tp.OK, tp.LATER
+        self.assertEqual(plan.next_after(a["id"]), c["id"])                                  # auf später Gelegtes kommt zuletzt
+        b["state"] = c["state"] = tp.SKIP
+        self.assertEqual(plan.next_after(c["id"]), d["id"])
+        d["state"] = tp.OK
+        self.assertEqual(plan.next_after(a["id"]), "")
+
+    def test_unreadable_file_is_kept(self):
+        self.file.write_text("{kaputt", encoding="utf-8")
+        plan = tp.Plan(self.file)
+        plan.add(title="neu")
+        plan.save()
+        self.assertEqual((self.file.with_name(plan.broken)).read_text(encoding="utf-8"), "{kaputt")
+
+    def test_window_place(self):
+        main, left = (0, 0, 1920, 1040, True), (-1280, 0, 0, 1024, False)
+        geo = "800x600+-1200+50"
+        self.assertEqual(tp.place(geo, [main, left], (700, 900)), geo)
+        self.assertEqual(tp.place(geo, [main], (700, 900)), "800x600+560+200")               # Monitor fehlt
+        self.assertEqual(tp.place("", [main], (700, 900)), "700x900+610+50")
+        self.assertEqual(tp.place("3000x2000+-9000+0", [main], (700, 900)), "1920x1000+0+0")
+        self.assertEqual(tp.place(geo, [], (700, 900)), geo)
+
+
+class InTheTool(AppCase):
+    def setUp(self):
+        super().setUp()
+        self.app.show_testplan()
+        self.win = self.app._testplan
+        self.win.plan.merge(*tp.parse(LIST))
+        self.win.fill()
+        self.app.update()
+
+    def stored(self):
+        return {p["title"]: p for p in tp.Plan(self.win.plan.file).points}
+
+    def test_answers_are_saved_at_once_and_go_on(self):
+        win = self.win
+        self.assertEqual(win.name(win.plan.get(win.now)), "1.1  Start")
+        win.buttons[tp.OK].invoke()
+        self.app.update()
+        self.assertEqual((self.stored()["Start"]["state"], win.plan.get(win.now)["title"]), (tp.OK, "Tarnung"))
+        win.buttons[tp.LATER].invoke()
+        self.app.update()
+        self.assertEqual(win.plan.get(win.now)["title"], "Ohne Nummer")
+        win.note.insert("1.0", "das ist faul")
+        win.buttons[tp.BUG].invoke()
+        self.app.update()
+        self.assertEqual((self.stored()["Ohne Nummer"]["state"], self.stored()["Ohne Nummer"]["note"]), (tp.BUG, "das ist faul"))
+        self.assertEqual(win.plan.get(win.now)["title"], "Ohne Nummer")                      # bleibt stehen, die Notiz kommt oft danach
+
+    def test_note_stays_with_its_point(self):
+        win = self.win
+        first = win.now
+        win.note.insert("1.0", "zu Punkt eins")
+        win.tree.selection_set(win.plan.points[2]["id"])
+        self.app.update()
+        self.assertEqual(win.note.get("1.0", "end").strip(), "")
+        self.assertEqual(self.stored()["Start"]["note"], "zu Punkt eins")
+        win.tree.selection_set(first)
+        self.app.update()
+        self.assertEqual(win.note.get("1.0", "end").strip(), "zu Punkt eins")
+
+    def test_heading_shows_its_text_and_cannot_be_answered(self):
+        win = self.win
+        row = next(i for i in win.tree.get_children() if "freier" in win.plan.texts.get(win.tree.item(i, "text"), ""))
+        win.tree.selection_set(row)
+        self.app.update()
+        self.assertIn("Irgendein freier Satz", win.txt.get("1.0", "end"))
+        self.assertEqual(str(win.buttons[tp.OK].cget("state")), "disabled")
+        win.answer(tp.OK)
+        self.assertEqual(self.stored()["Start"]["state"], tp.OPEN)
+
+    def test_only_open_ones(self):
+        win = self.win
+        win.var_todo.set(True)
+        win.todo_only()
+        shown = [win.plan.get(i)["title"] for g in win.tree.get_children() for i in win.tree.get_children(g)]
+        self.assertEqual(shown, ["Start", "Tarnung", "Ohne Nummer"])
+
+    def test_type_a_point(self):
+        win = self.win
+        e = tp.Edit(win, None)
+        e.vars["title"].set("Flotte bauen")
+        e.vars["empire"].set("Undine")
+        e.txt["expect"].insert("1.0", "Schiff erscheint")
+        e.save()
+        self.app.update()
+        self.assertEqual((self.stored()["Flotte bauen"]["expect"], win.plan.get(win.now)["title"]), ("Schiff erscheint", "Flotte bauen"))
+        with mock.patch.object(tp.messagebox, "askyesno", lambda *a, **k: True):
+            win.remove()
+        self.assertNotIn("Flotte bauen", self.stored())
+
+    def test_open_case_is_untouched_and_window_opens_once(self):
+        app = self.app
+        app.txt_desc.insert("1.0", "offener Fall")
+        self.win.buttons[tp.OK].invoke()
+        app.show_testplan()
+        self.assertIs(app._testplan, self.win)
+        self.assertEqual(app.txt_desc.get("1.0", "end").strip(), "offener Fall")
+        self.win.close()
+        app.show_testplan()
+        self.assertEqual(app._testplan.plan.points[0]["state"], tp.OK)
+
+
+if __name__ == "__main__":
+    unittest.main()

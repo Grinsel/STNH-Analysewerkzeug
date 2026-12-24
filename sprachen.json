@@ -4438,5 +4438,149 @@
  "Übersetzen fehlgeschlagen: {}": {
   "en": "Translation failed: {}",
   "fi": "Käännös epäonnistui: {}"
+ },
+ "✅ Testplan": {
+  "en": "✅ Test plan",
+  "fi": "✅ Testaussuunnitelma"
+ },
+ "Testplan": {
+  "en": "Test plan",
+  "fi": "Testaussuunnitelma"
+ },
+ "Ohne Reich": {
+  "en": "Without empire",
+  "fi": "Ilman valtakuntaa"
+ },
+ "offen": {
+  "en": "open",
+  "fi": "avoin"
+ },
+ "fertig": {
+  "en": "done",
+  "fi": "valmis"
+ },
+ "{} offen": {
+  "en": "{} open",
+  "fi": "{} avoinna"
+ },
+ "✓ in Ordnung": {
+  "en": "✓ fine",
+  "fi": "✓ kunnossa"
+ },
+ "✗ Fehler": {
+  "en": "✗ bug",
+  "fi": "✗ virhe"
+ },
+ "– nicht prüfbar": {
+  "en": "– cannot be tested",
+  "fi": "– ei testattavissa"
+ },
+ "⏳ später": {
+  "en": "⏳ later",
+  "fi": "⏳ myöhemmin"
+ },
+ "✓  Ja, passt": {
+  "en": "✓  Yes, fine",
+  "fi": "✓  Kyllä, kunnossa"
+ },
+ "✗  Nein, Fehler": {
+  "en": "✗  No, a bug",
+  "fi": "✗  Ei, virhe"
+ },
+ "–  Nicht prüfbar": {
+  "en": "–  Cannot be tested",
+  "fi": "–  Ei testattavissa"
+ },
+ "⏳  Später": {
+  "en": "⏳  Later",
+  "fi": "⏳  Myöhemmin"
+ },
+ "Immer im Vordergrund": {
+  "en": "Always on top",
+  "fi": "Aina päällimmäisenä"
+ },
+ "Nur offene": {
+  "en": "Only open ones",
+  "fi": "Vain avoimet"
+ },
+ "Aus Datei …": {
+  "en": "From file …",
+  "fi": "Tiedostosta …"
+ },
+ "Punkt": {
+  "en": "Item",
+  "fi": "Kohta"
+ },
+ "Stand": {
+  "en": "State",
+  "fi": "Tila"
+ },
+ "✎ Ändern": {
+  "en": "✎ Edit",
+  "fi": "✎ Muokkaa"
+ },
+ "testplan.json war nicht lesbar und liegt jetzt als {} daneben. Es geht mit einer leeren Liste weiter.": {
+  "en": "testplan.json could not be read and is now stored next to it as {}. Continuing with an empty list.",
+  "fi": "Tiedostoa testplan.json ei voitu lukea, ja se on nyt vieressä nimellä {}. Jatketaan tyhjällä luettelolla."
+ },
+ "{} von {} geprüft, {} mit Fehler.": {
+  "en": "{} of {} tested, {} with a bug.",
+  "fi": "{}/{} testattu, {} virheellistä."
+ },
+ "Noch leer. Trage einen Punkt ein oder lies eine Textdatei ein, zum Beispiel mit Zeilen wie „[ ] 1.2 Handel“.": {
+  "en": "Still empty. Add an item or read a text file, for example with lines like “[ ] 1.2 Trade”.",
+  "fi": "Vielä tyhjä. Lisää kohta tai lue tekstitiedosto, jossa on esimerkiksi rivejä kuten ”[ ] 1.2 Kauppa”."
+ },
+ "Richtig wäre:": {
+  "en": "Expected:",
+  "fi": "Oikein olisi:"
+ },
+ "Richtig wäre": {
+  "en": "Expected",
+  "fi": "Oikein olisi"
+ },
+ "Der Testplan ließ sich nicht speichern: {}": {
+  "en": "The test plan could not be saved: {}",
+  "fi": "Testaussuunnitelmaa ei voitu tallentaa: {}"
+ },
+ "Textdatei mit Testpunkten": {
+  "en": "Text file with test items",
+  "fi": "Tekstitiedosto, jossa on testikohtia"
+ },
+ "In der Datei steht kein Testpunkt. Ein Punkt ist eine Zeile wie „[ ] 1.2 Handel“, darunter eingerückt die Beschreibung.": {
+  "en": "The file contains no test item. An item is a line like “[ ] 1.2 Trade” with the description indented below.",
+  "fi": "Tiedostossa ei ole testikohtaa. Kohta on rivi kuten ”[ ] 1.2 Kauppa”, ja kuvaus on sisennettynä sen alla."
+ },
+ "{}: {} neu, {} geändert, {} unverändert. Stand und Notizen bleiben.": {
+  "en": "{}: {} new, {} changed, {} unchanged. States and notes are kept.",
+  "fi": "{}: {} uutta, {} muuttunutta, {} ennallaan. Tilat ja muistiinpanot säilyvät."
+ },
+ "Diesen Punkt löschen?\n\n• {}": {
+  "en": "Delete this item?\n\n• {}",
+  "fi": "Poistetaanko tämä kohta?\n\n• {}"
+ },
+ "Testpunkt ändern": {
+  "en": "Edit test item",
+  "fi": "Muokkaa testikohtaa"
+ },
+ "Neuer Testpunkt": {
+  "en": "New test item",
+  "fi": "Uusi testikohta"
+ },
+ "Nummer (freiwillig)": {
+  "en": "Number (optional)",
+  "fi": "Numero (vapaaehtoinen)"
+ },
+ "Was ist zu prüfen?": {
+  "en": "What is to be tested?",
+  "fi": "Mitä testataan?"
+ },
+ "Voraussetzung und Schritte": {
+  "en": "Precondition and steps",
+  "fi": "Edellytys ja vaiheet"
+ },
+ "Bitte eintragen, was zu prüfen ist.": {
+  "en": "Please enter what is to be tested.",
+  "fi": "Kirjoita, mitä testataan."
  }
 }

@@ -15,7 +15,7 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | G38 | Testplan als eigenes Fenster für den zweiten oder dritten Monitor | freigegeben, siehe unten |
+| 1 | G38 | Testplan als eigenes Fenster für den zweiten oder dritten Monitor | Teil 1 (Fenster) in 1.47.0, Teil 2 in Arbeit |
 | 2 | G39 + G40 | KI-Kosten: Rückfrage vor jeder Anfrage, die Kontingent kostet, abschaltbar; klare Meldung, wenn es aufgebraucht ist | freigegeben, siehe unten |
 | 3 | G48 + G49 | Alle Tabellen sortieren und per Buchstabe springen; Suche mit Strg + F in langen Texten | freigegeben, siehe unten |
 | 4 | G41 | „Meldungen“: Modell und Prüfer für die markierten Entwürfe wählen | freigegeben, siehe unten |
