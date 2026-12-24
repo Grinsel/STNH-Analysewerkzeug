@@ -19,6 +19,12 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 
 | Punkt | Was | Stand |
 |---|---|---|
+| G28 | Lokale KI: erst nachsehen, dann behaupten; sich nicht selbst bestätigen | neu, Vorschlag von Claude (für Spock), siehe unten |
+| G29 | Nummerierte Schritte in den Stufen Fortgeschritten und Experte | neu, Wunsch von Spock, siehe unten |
+| G30 | Ähnliche Fehler suchen und je Fund einen Entwurf anlegen | neu, Wunsch von Spock, siehe unten |
+| G31 | Mehrere Entwürfe nacheinander analysieren: lokal vorsortieren, dann Claude | neu, Wunsch von Spock, siehe unten |
+| G32 | „Nur neue“: leere Liste erklären | neu, siehe unten |
+| G24 Rest | Suche: in langen Dateien alle passenden Stellen zeigen, nicht nur die erste | neu, siehe unten |
 | G2 | Werkzeug in weiteren Sprachen: Russisch, dann Spanisch und Französisch | neu, braucht G5 und je Sprache jemanden zum Gegenlesen |
 | C2 | Vorlagen je Fehlerart | offen |
 | G4 | Grafikkarte und Treiber, nur bei Grafikfehlern und Abstürzen | neu, zusammen mit C2 |
@@ -234,6 +240,70 @@ Geprüft an fünf lokalen Analysen, die Claude danach alle korrigiert hat (Model
     als Definition. Auch mit dem Suchbegriff „Proto-Bio-Masse“ kommt die richtige Datei darum nicht hinein.
 - **Schwäche des Modells:** Ohne Beleg rät es, statt das zu sagen. Einmal schlug es das Gegenteil von dem vor, was gefragt war.
 - **Nicht die Ursache:** Der Kontext reicht (größter Prompt rund 21.800 von 32.768 Token), und das Modell lag immer ganz im Grafikspeicher. Q8 passt nicht auf 24 GB.
+
+### Zu G28: Test der lokalen Modelle mit 1.40.0
+
+Derselbe Fall (Terraforming, siehe oben) mit demselben Prompt auf Spocks PC. Beide Modelle lagen ganz im Grafikspeicher:
+
+| | `qwen3-coder:30b` | `qwen3.8:27b` |
+|---|---|---|
+| Selbst nachgesehen | 0 Schritte | 11 Schritte |
+| Ursache | falsch, erfundene fehlende Bedingung | richtig: kein Link mit `from = "pc_arid"` |
+| Eigene Gegenprüfung | „BESTÄTIGT“, obwohl falsch | „BESTÄTIGT“, zu Recht |
+| Dauer | 32 s | 131 s |
+
+- **Die 0 Schritte sind kein Fehler im Werkzeug:** `qwen3-coder` bekam die Werkzeuge angeboten und hat sie nicht benutzt.
+- **Vorschlag (Claude für Spock):**
+  - Eine Analyse ohne einen einzigen Suchschritt gilt nicht. Das Werkzeug fordert einmal zum Nachsehen auf, danach heißt es „Belege fehlen“. Heute kommt
+    diese Aufforderung nur, wenn das Modell von sich aus „Belege fehlen“ schreibt.
+  - Behauptet die KI, dass etwas fehlt, muss sie danach gesucht haben.
+  - „BESTÄTIGT“ durch dasselbe Modell zählt nur, wenn die Belege wirklich nachgesehen wurden.
+  - `qwen3.8:27b` in Anleitung und Einrichtung empfehlen. Bisher ist das nur ein Fall, also weiter beobachten.
+- **Zwei lokale Modelle im Wechsel (Frage von Spock):** eher nicht. Zusammen passen sie nicht in 24 GB, müssten also bei jedem Wechsel neu geladen werden, und
+  das schwächere hat seinen eigenen Fehler bestätigt. Besser: `qwen3.8` analysiert, Claude prüft nur Unklares.
+
+### Zu G29: Nummerierte Schritte
+
+**Wunsch von Spock:** Die Stufen Fortgeschritten und Experte sind schwer zu verstehen. Ziffern von oben nach unten sollen zeigen, was zuerst kommt und was danach.
+
+- **Vorschlag (Claude für Spock):** Überschriften in der Fehlersuche nummerieren: 1. Beschreiben, 2. Bilder und Spielstände, 3. Im Mod suchen, 4. Analysieren,
+  5. Bugreport. Was man auslassen kann, heißt „optional“. Der nächste sinnvolle Schritt ist hervorgehoben. Anordnung und Funktionen bleiben, wie sie sind.
+
+### Zu G30: Ähnliche Fehler suchen
+
+**Wunsch von Spock:** Ist ein Fehler verstanden, soll das Werkzeug nach weiteren derselben Art suchen und für jeden geprüften Fund einen eigenen Entwurf anlegen.
+Ein einziger Bericht mit allem wäre überladen. **Anlass:** Beim Borg-Event fehlte der Reichsname im Text. Ähnliche Lücken hat Spock bei der Spionage der Undine gesehen
+(eigener Fall folgt).
+
+- **Ausprobiert (Claude für Spock), Beta 46479a94, nur gelesen:** 67 Platzhalter in 120 englischen Texten der Mod werden weder irgendwo gespeichert noch in Texten des
+  Grundspiels benutzt. Beispiele: `prisonerspecies` in `STH_dominion_flavour.200`, `vulcanleader` in `STH_vulcan_flavour.100`. Das ist ein **Verdacht, kein Beweis**:
+  Namen können im Skript zusammengesetzt werden.
+- **Grenze:** Die Texte der Undine-Spionage (`STH_espionage_mechanic.152` bis `.193`) benutzen `[From…]` und `[FromFrom…]`. Ob dort ein Name leer bleibt, hängt davon ab, wer
+  das Event auslöst. Das findet nur, wer die Auslösekette verfolgt, also die KI.
+- **Vorschlag (Claude für Spock):** Zuerst ohne KI eine Liste mit Verdachtsfällen, dann prüft die lokale KI jeden einzeln. Funde mit derselben Ursache kommen in **einen**
+  Entwurf, sonst entstünden 13 Fälle für einen fehlenden Namen. Vorher zeigen, wie viele Entwürfe es werden. Sie sind als „automatisch gefunden“ erkennbar. Gemeldet wird
+  nie von selbst.
+
+### Zu G31: Mehrere Entwürfe nacheinander
+
+**Wunsch von Spock:** Bei 5 bis 10 Entwürfen soll die lokale KI vorsortieren, bevor etwas an Claude geht. Danach alle übrigen mit einem Klick an Claude geben.
+
+- **Einschätzung (Claude für Spock):** sinnvoll, vor allem zusammen mit G30. Claude liest je Fall mehrere hunderttausend Token, zum größten Teil aus dem Zwischenspeicher.
+  Vorsortieren spart also spürbar.
+- **Vorschlag:** In „Meldungen“ Entwürfe markieren, dann „Lokal analysieren“. Ergebnis je Fall: „belegt“, „unklar“ oder „Belege fehlen“. „Mit Claude analysieren“ nimmt
+  nur die markierten, mit Rückfrage und Anzahl. Immer nur einer zur Zeit. Geht einer schief oder ist das Kontingent leer, bleiben die fertigen erhalten, und man
+  macht später dort weiter.
+- **Unterschied zu A5:** Die gestrichene Warteschlange betraf das Einfügen in Discord, nicht die Analyse.
+
+### Zu G32: „Nur neue“
+
+Spock hielt die leere Bilderliste für einen Fehler. Der Haken „Nur neue“ war von selbst gesetzt, und es gab nichts Neues. Ist die Liste nur deshalb leer, sollte das dort stehen,
+mit einem Knopf „Alle zeigen“. Verglichen wurde außerdem mit `287b59` in der Beta: ein Rest des Umschalt-Fehlers vor 1.33.1 (`staende/bilder_287b59.json`).
+
+### Zum Rest von G24
+
+`STNH_terraforming_links.txt` steht jetzt im Prompt, aber mit dem Block `pc_proto_bio` nach `pc_bioworld` (Zeile 956). Entscheidend sind die vier Links **nach** `pc_proto_bio` ab
+Zeile 975. Kommt ein gesuchter Schlüssel in einer Datei mehrfach vor, sollten wenigstens alle Zeilen mit Nummer dastehen.
 
 ### Zu G27: Erweitertes Logging der Mod
 
