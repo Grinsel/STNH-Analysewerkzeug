@@ -31,6 +31,7 @@ Die falsche Mod-Version nach dem Umschalten ist mit 1.33.1 behoben.
 Die bessere Suche für die lokale KI (G24) ist 1.34.0.
 „Belege fehlen“ statt raten (G25) ist 1.35.0.
 Einzelspieler oder Mehrspieler (G20) ist 1.36.0.
+Vorschläge und Tags (G22 + G23) sind 1.37.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -785,3 +786,14 @@ Die acht Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
 - **Mehrspieler:** Der Hinweis auf Konsole und `debugtooltip` verschwindet, die Ampel nennt ein fehlendes `error.log`, und beide KIs erfahren, dass es
   keine Konsole gibt.
 - Nebenbei: Heißt ein Reich im Mehrspieler nur aus einem Wort, stand `mp_` vor dem Namen im Bericht. Das ist weg.
+
+**5. G22 + G23 Vorschläge und Tags (1.37.0), Zweig `vorschlaege-leichter`**
+
+- **„💡 Neuer Vorschlag“** steht zusätzlich über der Fehlerbeschreibung und im Anfänger-Modus neben „＋ Neuer Bericht“. Wer im Anfänger-Modus einen Vorschlag
+  schließt, erfährt, wo er ihn wiederfindet.
+- **Nach dem Kopieren** steht unten: senden, Thread anlegen (muss nicht sein), Link eintragen.
+- **„📊 Einnahmen aus Spielstand“** öffnet eine Liste, in der man mehrere Rohstoffe anklickt.
+- **Namen:** Das Werkzeug nimmt den englischen Text, der zu Regierung und Ethik des Reichs im Spielstand passt. `sr_crew` heißt damit bei den Undine
+  „Bio-Forms“ und bei anderen „Trained Officers“. Die Schreibweise kommt aus der Mod. An einem Gorn-Spielstand geprüft, für die Undine nur mit
+  nachgebauten Daten. **Bitte einmal mit einem Undine-Spielstand ansehen.**
+- **Tags:** Bei der öffentlichen Fassung steht jetzt auch „Open“ + Bereich.

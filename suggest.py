@@ -8,6 +8,7 @@ Vorschläge an das STNH-Team, zum Beispiel zur Balance. Kein Fehler, darum ohne 
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import threading
 import time
@@ -19,6 +20,7 @@ from tkinter import filedialog, messagebox, ttk
 import cases as cs
 import report as rp
 import savediff
+import scanner
 from lang import tr
 from tips import tip
 
@@ -104,12 +106,30 @@ def listed(folder: Path) -> list[cs.Case]:
             for f in sorted(files, reverse=True) if (s := read(f))]
 
 
-def income_lines(st: savediff.State) -> list[tuple[str, str]]:
+def resource_names(st: savediff.State, index) -> dict[str, str]:
+    """Englische Namen der Rohstoffe, wie dieses Reich sie sieht. Manche heißen je nach Regierung anders: sr_crew sind „Trained
+    Officers“, bei den Undine (auth_psionic_consensus) gilt der Text sr_crew_psionic_consensus, also „Bio-Forms“."""
+    texts = index.entries.get("english", {}) if index else {}
+    own = st.sets.get("Ethiken und Staatsprinzipien", set()) | set(st.values.get("Regierung", {}).values())
+    kinds = sorted({re.sub(r"^(?:auth|ethic|gov|civic|origin)_", "", x) for x in own})
+    out = {}
+    for res in st.budget:
+        e = next((texts[k] for k in [f"{res}_{x}" for x in kinds] + [res] if k in texts), None)
+        if e:
+            text = re.sub(r"\$([^$|]+)[^$]*\$", lambda m: texts[m.group(1)].text if m.group(1) in texts else "", e.text)
+            out[res] = rp.clean_game_text(text)
+    return {k: v for k, v in out.items() if v}
+
+
+def income_lines(st: savediff.State, names: dict[str, str] | None = None) -> list[tuple[str, str]]:
     """(Rohstoff, englische Zeile) aus dem letzten vollen Monat des Spielstands, größte Beträge zuerst."""
+    def label(r: str) -> str:
+        name = (names or {}).get(r, "")
+        return r if not name else name if name.lower().replace(" ", "_") == r else f"{name} ({r})"
     year = st.date.split(".")[0]
     fmt = lambda x: f"{x:+.1f}".replace(".0", "")
     rows = sorted(((r, i, o, t) for r, (i, o, t) in st.budget.items() if i or o or t), key=lambda x: -max(x[1], x[2]))
-    return [(r, f"{r}: {fmt(i - o + t)} per month (income {fmt(i)[1:]}, expenses {fmt(o)[1:]}"
+    return [(r, f"{label(r)}: {fmt(i - o + t)} per month (income {fmt(i)[1:]}, expenses {fmt(o)[1:]}"
              + (f", trade {fmt(t)}" if t else "") + f"; year {year})") for r, i, o, t in rows]
 
 
@@ -151,6 +171,8 @@ class Window(tk.Toplevel):
         ttk.Button(bottom, text="Schließen", command=self.close).pack(side="right")
         ttk.Entry(bottom, textvariable=self.vars["link"], width=34).pack(side="right", padx=(4, 12))
         ttk.Label(bottom, text="Link zum Beitrag:").pack(side="right")
+
+        self.lbl_next = ttk.Label(f, style="Head.TLabel", justify="left", wraplength=int(980 * app.scale))
 
         pan = ttk.PanedWindow(f, orient="horizontal")
         pan.pack(fill="both", expand=True, pady=(10, 0))
@@ -257,8 +279,16 @@ class Window(tk.Toplevel):
             w.destroy()
         for n, part in enumerate(parts, 1):
             ttk.Button(self.btns, text="📋 Beitrag kopieren" if len(parts) == 1 else f"📋 Nachricht {n}", style="Accent.TButton",
-                       command=lambda p=part: self.app.copy_str(p)).pack(side="left", padx=(0, 6))
+                       command=lambda p=part, last=n == len(parts): self.copy_post(p, last)).pack(side="left", padx=(0, 6))
         ttk.Button(self.btns, text="📋 Titel kopieren", command=lambda: self.app.copy_str(self.s.title.strip())).pack(side="left")
+
+    def copy_post(self, text: str, last: bool):
+        """Kopieren und sagen, wie es in Discord weitergeht. Der Thread ist ein Vorschlag, kein Muss."""
+        self.app.copy_str(text)
+        self.lbl_next.configure(text="Kopiert. In Discord einfügen und senden, danach hier weiter mit der nächsten Nachricht." if not last else
+                                "Kopiert. So geht es weiter: 1. In Discord einfügen und senden.  2. Rechtsklick auf den Beitrag → Thread erstellen. "
+                                "Das muss nicht sein, aber so lässt sich der Vorschlag besser verfolgen.  3. Unten den Link eintragen.")
+        self.lbl_next.pack(side="bottom", anchor="w", pady=(8, 0))
 
     # ---------- Zahlen aus dem Spielstand ----------
     def pick_save(self):
@@ -268,10 +298,14 @@ class Window(tk.Toplevel):
         if not f:
             return
         self.btn_save.configure(state="disabled")
+        self.app.var_info.set("Lese Spielstände …")
+        index, mod, game = self.app.index, Path(self.app.cfg["mod_root"]), Path(self.app.cfg["game_root"])
 
         def work():
             try:
-                rows, err = income_lines(savediff.load(Path(f))), ""
+                st = savediff.load(Path(f))
+                names = resource_names(st, index or scanner.build_loc_index(mod, game if game.is_dir() else None))
+                rows, err = income_lines(st, names), ""
             except Exception as exc:  # noqa: BLE001
                 rows, err = [], str(exc)
             self.app.q.put(("callback", lambda: self.winfo_exists() and self._offer(rows, err)))
@@ -282,22 +316,12 @@ class Window(tk.Toplevel):
         if not rows:
             self.app.var_info.set(f"Spielstand nicht lesbar: {err}" if err else "Im Spielstand stehen keine Einnahmen.")
             return
-        m = self.income_menu(rows)
-        try:
-            m.tk_popup(self.btn_save.winfo_rootx(), self.btn_save.winfo_rooty() + self.btn_save.winfo_height())
-        finally:
-            m.grab_release()
+        self.app.var_info.set("Bitte die Rohstoffe wählen, die in den Vorschlag sollen.")
+        self.picker = IncomePicker(self, [line for _, line in rows])
 
-    def income_menu(self, rows: list[tuple[str, str]]) -> tk.Menu:
-        p = self.app.pal
-        m = tk.Menu(self, tearoff=False, bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"])
-        for n, (_, line) in enumerate(rows[:45]):
-            m.add_command(label=line, command=lambda x=line: self._insert(x), columnbreak=n and n % 23 == 0)
-        return m
-
-    def _insert(self, line: str):
+    def insert(self, lines: list[str]):
         t = self.txt["now"]
-        t.insert("end", ("\n" if t.get("1.0", "end-1c").strip() else "") + line)
+        t.insert("end", ("\n" if t.get("1.0", "end-1c").strip() else "") + "\n".join(lines))
 
     # ---------- Speichern ----------
     def save(self):
@@ -323,12 +347,53 @@ class Window(tk.Toplevel):
 
     def close(self):
         self.save()
+        if self.file and self.app.mode == "anfaenger":
+            self.app.var_info.set("Vorschlag gespeichert. Du findest ihn unter „Mehr Funktionen …“ im Reiter „Meldungen“.")
         self.destroy()
 
     def _forget(self, e):
         if e.widget is self:
             mine = {str(t) for t in (*self.txt.values(), self.prev)}
             self.app.texts[:] = [t for t in self.app.texts if str(t) not in mine]
+
+
+class IncomePicker(tk.Toplevel):
+    """Rohstoffe zum Ankreuzen: Klick wählt aus oder ab, mehrere gehen auf einmal."""
+
+    def __init__(self, win: Window, lines: list[str]):
+        super().__init__(win)
+        self.win, self.lines, p = win, lines, win.app.pal
+        self.title("Einnahmen aus Spielstand")
+        self.geometry(f"{int(640 * win.app.scale)}x{int(480 * win.app.scale)}+{win.winfo_rootx() + 40}+{win.winfo_rooty() + 60}")
+        self.transient(win)
+        f = ttk.Frame(self, padding=12)
+        f.pack(fill="both", expand=True)
+        ttk.Label(f, text="Anklicken wählt aus, noch ein Klick wählt ab. Mehrere gehen auf einmal.", style="Muted.TLabel").pack(anchor="w", pady=(0, 6))
+        row = ttk.Frame(f)
+        row.pack(side="bottom", fill="x", pady=(8, 0))
+        self.btn = ttk.Button(row, text="Einfügen", style="Accent.TButton", command=self.take, state="disabled")
+        self.btn.pack(side="left")
+        ttk.Button(row, text="Abbrechen", command=self.destroy).pack(side="right")
+        self.lst = tk.Listbox(f, selectmode="multiple", relief="flat", highlightthickness=0, activestyle="none", bg=p["field"], fg=p["fg"],
+                              selectbackground=p["sel"], selectforeground=p["selfg"], font=("Segoe UI", 10))
+        sb = ttk.Scrollbar(f, orient="vertical", command=self.lst.yview)
+        self.lst.configure(yscrollcommand=sb.set)
+        sb.pack(side="right", fill="y")
+        self.lst.pack(fill="both", expand=True)
+        self.lst.insert("end", *lines)
+        self.lst.bind("<<ListboxSelect>>", lambda e: self.count())
+        self.bind("<Escape>", lambda e: self.destroy())
+        self.configure(bg=p["bg"])
+        win.app._dark_titlebar(self)
+        self.lst.focus_set()
+
+    def count(self):
+        n = len(self.lst.curselection())
+        self.btn.configure(text=f"Einfügen ({n})" if n else "Einfügen", state="normal" if n else "disabled")
+
+    def take(self):
+        self.win.insert([self.lines[i] for i in self.lst.curselection()])
+        self.destroy()
 
 
 def move(files: list[Path], archive: bool) -> list[Path]:

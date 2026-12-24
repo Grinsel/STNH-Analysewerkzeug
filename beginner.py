@@ -45,6 +45,7 @@ class BeginnerPage(ttk.Frame):
         self.btn_next = ttk.Button(nav, text="Weiter ▶", style="Accent.TButton", command=self.next)
         self.btn_next.pack(side="right")
         ttk.Button(nav, text="＋ Neuer Bericht", command=self.new).pack(side="right", padx=8)
+        ttk.Button(nav, text="💡 Neuer Vorschlag", command=app.new_suggestion).pack(side="right")
         ttk.Label(nav, textvariable=app.var_info, style="Muted.TLabel").pack(side="left", padx=14)
 
         body = ttk.Frame(self)

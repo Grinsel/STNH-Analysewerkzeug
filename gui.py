@@ -60,7 +60,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.36.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.37.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -903,7 +903,10 @@ class App(tk.Tk):
         self.var_earlier = tk.StringVar()
         self.lbl_earlier = ttk.Label(left, textvariable=self.var_earlier, wraplength=int(600 * self.scale), justify="left")
         self._cases_row = cr
-        ttk.Label(left, text="Fehlerbeschreibung", style="Head.TLabel").pack(anchor="w")
+        head = ttk.Frame(left)
+        head.pack(fill="x")
+        ttk.Label(head, text="Fehlerbeschreibung", style="Head.TLabel").pack(side="left")
+        ttk.Button(head, text="💡 Kein Fehler? Neuer Vorschlag", command=self.new_suggestion).pack(side="right")
         ttk.Label(left, style="Muted.TLabel", wraplength=int(600 * self.scale), justify="left",
                   text="Tipp: Mit Win + H diktieren. Spielbegriffe so schreiben, wie sie im Spiel stehen "
                        "(deutsch oder englisch), gern in „Anführungszeichen“.").pack(anchor="w", pady=(0, 4))

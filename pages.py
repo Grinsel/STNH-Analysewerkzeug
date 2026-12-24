@@ -805,8 +805,7 @@ class ReportPage:
     def _update_step_label(self):
         steps, wait = self._steps(), self._wait
         if self._step >= len(steps):
-            self.btn_step.configure(text="✓ Alles kopiert – passende Tags setzen, Link zum Beitrag unten eintragen" if self.public else
-                                    "✓ Alles kopiert – Tags „Open“ + Bereich setzen, Link zum Beitrag unten eintragen", state="normal")
+            self.btn_step.configure(text="✓ Alles kopiert – Tags „Open“ + Bereich setzen, Link zum Beitrag unten eintragen", state="normal")
             return
         label = steps[self._step][0]
         verb = "" if callable(steps[self._step][1]) else "kopieren: "
@@ -895,7 +894,7 @@ class ReportPage:
             b.lbl = tk.Label(b, justify="left", padx=14, pady=8, wraplength=int(420 * self.app.scale), bg=p["field"], fg=p["fg"])
             b.lbl.pack(padx=2, pady=2)
         then = (f"⏳ {self._wait} s warten" if self._wait else f"{self.hotkey_name}: " + tr(nxt)) if nxt else \
-            tr("Letzter Schritt – danach passende Tags setzen" if self.public else "Letzter Schritt – danach Tags „Open“ + Bereich setzen") + f"  ({self.hotkey_name}: " + tr("schließen") + ")"
+            tr("Letzter Schritt – danach Tags „Open“ + Bereich setzen") + f"  ({self.hotkey_name}: " + tr("schließen") + ")"
         lines = ([f"📋 {tr(done)}  →  {tr('Strg + V')}"] if done else []) + ([f"⚠ {tr(self._note)}"] if self._note else [])
         self._bubble.lbl.configure(text="\n".join(lines + [tr(then)]))
         self._bubble.update_idletasks()

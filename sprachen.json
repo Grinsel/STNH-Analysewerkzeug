@@ -3583,14 +3583,6 @@
   "en": "↗ Open stnh_bugs_forum in Discord",
   "fi": "↗ Avaa stnh_bugs_forum Discordissa"
  },
- "✓ Alles kopiert – passende Tags setzen, Link zum Beitrag unten eintragen": {
-  "en": "✓ Everything copied – set matching tags, enter the link to the post below",
-  "fi": "✓ Kaikki kopioitu – aseta sopivat tunnisteet ja kirjoita viestin linkki alle"
- },
- "Letzter Schritt – danach passende Tags setzen": {
-  "en": "Last step – then set matching tags",
-  "fi": "Viimeinen vaihe – aseta sitten sopivat tunnisteet"
- },
  "„Spielstand begonnen mit“ lässt sich bei der öffentlichen Fassung nicht ermitteln. Wenn du es weißt, trag es bitte ein.": {
   "en": "With the public version, “Save started with” cannot be determined. If you know it, please enter it.",
   "fi": "Julkisessa versiossa tallennuksen aloitusversiota ei voi selvittää. Jos tiedät sen, kirjoita se."
@@ -4010,5 +4002,41 @@
  "Hinweis: Kein Event und keine Auslösekette gefunden – besser error.log auswerten (Reiter „Log-Fehler“) oder Claude nehmen.": {
   "en": "Note: No event and no trigger chain found – better evaluate the error.log (tab ‘Log errors’) or use Claude.",
   "fi": "Huomio: Tapahtumaa tai laukaisuketjua ei löytynyt – tarkista mieluummin error.log (välilehti ”Lokivirheet”) tai käytä Claudea."
+ },
+ "Einnahmen aus Spielstand": {
+  "en": "Income from save",
+  "fi": "Tulot tallennuksesta"
+ },
+ "Bitte die Rohstoffe wählen, die in den Vorschlag sollen.": {
+  "en": "Please choose the resources for the suggestion.",
+  "fi": "Valitse resurssit, jotka tulevat ehdotukseen."
+ },
+ "Anklicken wählt aus, noch ein Klick wählt ab. Mehrere gehen auf einmal.": {
+  "en": "A click selects, another click deselects. You can choose several at once.",
+  "fi": "Napsautus valitsee, toinen napsautus poistaa valinnan. Voit valita useita kerralla."
+ },
+ "Einfügen": {
+  "en": "Insert",
+  "fi": "Lisää"
+ },
+ "Abbrechen": {
+  "en": "Cancel",
+  "fi": "Peruuta"
+ },
+ "💡 Kein Fehler? Neuer Vorschlag": {
+  "en": "💡 Not a bug? New suggestion",
+  "fi": "💡 Ei virhe? Uusi ehdotus"
+ },
+ "Kopiert. In Discord einfügen und senden, danach hier weiter mit der nächsten Nachricht.": {
+  "en": "Copied. Paste and send it in Discord, then continue here with the next message.",
+  "fi": "Kopioitu. Liitä ja lähetä Discordissa ja jatka sitten tässä seuraavalla viestillä."
+ },
+ "Kopiert. So geht es weiter: 1. In Discord einfügen und senden.  2. Rechtsklick auf den Beitrag → Thread erstellen. Das muss nicht sein, aber so lässt sich der Vorschlag besser verfolgen.  3. Unten den Link eintragen.": {
+  "en": "Copied. Next steps: 1. Paste and send it in Discord.  2. Right-click the post → Create Thread. This is optional, but makes the suggestion easier to follow.  3. Enter the link below.",
+  "fi": "Kopioitu. Näin jatketaan: 1. Liitä ja lähetä Discordissa.  2. Napsauta viestiä hiiren oikealla → Luo ketju. Tämä ei ole pakollista, mutta ehdotusta on helpompi seurata.  3. Lisää linkki alle."
+ },
+ "Vorschlag gespeichert. Du findest ihn unter „Mehr Funktionen …“ im Reiter „Meldungen“.": {
+  "en": "Suggestion saved. You find it under ‘More features …’ in the tab ‘Reports’.",
+  "fi": "Ehdotus tallennettu. Löydät sen kohdasta ”Lisää toimintoja …” välilehdeltä ”Ilmoitukset”."
  }
 }
