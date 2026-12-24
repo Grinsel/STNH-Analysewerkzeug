@@ -29,6 +29,7 @@ Vorschläge (G14) sind 1.32.0.
 Fehlende Bilder (B5) sind 1.33.0.
 Die falsche Mod-Version nach dem Umschalten ist mit 1.33.1 behoben.
 Die bessere Suche für die lokale KI (G24) ist 1.34.0.
+„Belege fehlen“ statt raten (G25) ist 1.35.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -759,3 +760,15 @@ Die acht Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
 - **Eine kleine Änderung nebenbei:** Hast du die Suchbegriffe nicht selbst geändert, bildet jede Suche sie neu. Sonst käme ein nachträglich
   eingetippter Auftrag nicht an. Eigene Begriffe bleiben, dann zählt der Auftrag nicht mit.
 - **Grenze:** Gezeigt wird je Schlüssel ein Ausschnitt der Datei, nicht jede Zeile darin. Dafür ist G26 da.
+
+**3. G25 „Belege fehlen“ statt raten (1.35.0), Zweig `belege-fehlen`**
+
+- **Auftrag an die lokale KI:** Sie soll zuerst entscheiden, welche gezeigte Zeile die Ursache belegt. Gibt es keine, schreibt sie nur „Belege fehlen“ mit
+  dem, was fehlt und was als Nächstes zu prüfen ist. Schreibt sie trotzdem eine Lösung dahinter, schneidet das Werkzeug sie ab.
+- **Im Werkzeug:** „Belege fehlen“ steht in der Statuszeile und über der Fehleranalyse. In Bugreport, Discord-Text und Testmod kommt nichts davon.
+  Nennt sie eine Datei, die es in der Mod nicht gibt, steht das dabei.
+- **„automatisch“ und „Claude“:** Der Fall geht an Claude, mit dem Auftrag, selbst zu suchen. Bei „lokal“ bleibt es bei „Belege fehlen“.
+- **Zusätzlich ohne KI:** Nennt sie keine Zeile, fragt das Werkzeug wie bisher einmal nach. Kommt wieder keine, zählt das als geraten. Das gilt nur bei Fehlern
+  im Spielablauf, nicht bei Textfehlern.
+- **Mit echtem Modell probiert:** Hier gibt es nur ein kleines (`mistral`, 7B). Es rät trotz des Auftrags noch oft und nennt dabei auch Zeilen, die nichts
+  belegen. Das erkennt das Werkzeug nicht. **Bitte mit deinem `qwen3-coder:30b` testen.** Der Ablauf dahinter ist mit nachgebauten Antworten geprüft.

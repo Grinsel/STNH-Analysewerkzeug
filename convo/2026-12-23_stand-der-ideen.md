@@ -15,12 +15,11 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | G25 | Lokale KI sagt „weiß ich nicht“, statt ohne Beleg zu raten | freigegeben, siehe unten |
-| 2 | G20 | Bugreport: Einzelspieler oder Mehrspieler auswählen | freigegeben, siehe unten |
-| 3 | G22 + G23 | Vorschläge leichter finden, Thread, mehrere Einnahmen; Tags im öffentlichen Forum | freigegeben, siehe unten |
-| 4 | G21 | „Im Spiel?“: zeigen und auswählen, aus welchem Spielstand der Beleg kommt | freigegeben, siehe unten |
-| 5 | G19 | Debug-Ordner im Werkzeug aufräumen | freigegeben, siehe unten |
-| 6 | G26 | Lokale KI darf selbst in kleinen Schritten suchen und lesen, auch mit denkenden Modellen | freigegeben, größter Punkt, siehe unten |
+| 1 | G20 | Bugreport: Einzelspieler oder Mehrspieler auswählen | freigegeben, siehe unten |
+| 2 | G22 + G23 | Vorschläge leichter finden, Thread, mehrere Einnahmen; Tags im öffentlichen Forum | freigegeben, siehe unten |
+| 3 | G21 | „Im Spiel?“: zeigen und auswählen, aus welchem Spielstand der Beleg kommt | freigegeben, siehe unten |
+| 4 | G19 | Debug-Ordner im Werkzeug aufräumen | freigegeben, siehe unten |
+| 5 | G26 | Lokale KI darf selbst in kleinen Schritten suchen und lesen, auch mit denkenden Modellen | freigegeben, größter Punkt, siehe unten |
 
 ### Später
 
@@ -100,6 +99,7 @@ Verworfenem immer mit Grund.
 | B5 | Fehlende Bilder und Icons der ganzen Mod, im Reiter „Events & Flags“ | 1.33.0 |
 | Fehler | Nach dem Umschalten der Fassung bleibt die alte Mod-Version stehen | 1.33.1 |
 | G24 | Suche für die lokale KI: Auftrag mit durchsuchen, Fundstellen besser verteilen | 1.34.0 |
+| G25 | Lokale KI sagt „Belege fehlen“, statt ohne Beleg zu raten | 1.35.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -60,7 +60,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.34.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.35.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -2061,17 +2061,26 @@ class App(tk.Tk):
 
         def checked(complete, analysis: str) -> str:
             """Antwort der lokalen KI ohne KI prüfen; bei erfundenen Belegen einmal lokal nachbessern lassen."""
-            if engine != "ollama":
+            if engine != "ollama" or bugsearch.missing_evidence(analysis):
                 return analysis
             self._claims = chain.check_claims(self.search, analysis, evidence)
             if not self._claims:
                 return analysis
             objections = "Automatische Prüfung (kein KI-Ergebnis):\n" + "\n".join(f"- {c}" for c in self._claims)
+            objections += "\nLässt sich die Ursache nicht mit einer gezeigten Zeile belegen, antworte nur mit ### Belege fehlen."
             self.q.put(("ai_chunk", f"\n\n═══ {objections}\n═══ Überarbeitung (lokal) ═══\n"))
             better = complete(engine, bugsearch.build_revision_prompt(prompt, analysis, objections))
+            if bugsearch.missing_evidence(better):
+                self._claims = []
+                return better
             left = chain.check_claims(self.search, better, evidence)
             if len(left) <= len(self._claims):
                 analysis, self._claims = better, left
+            if chain.NO_LINE in self._claims and chain.NO_LINE in left and not chain.is_text_issue(desc, task, ctx):
+                self._claims = []                     # auch im zweiten Anlauf ohne Beleg: Das ist geraten
+                places = list(dict.fromkeys(h.file for h in self.bug_hits if h.art == "Skript" and not bugsearch.name_list(h.file)))
+                analysis = ("### Belege fehlen\n- Es fehlt: eine Skriptzeile, die die Ursache zeigt. Die lokale KI hat auch auf Nachfrage keine genannt.\n"
+                            + "- Als Nächstes prüfen: " + (", ".join(places[:4]) or "den Schlüssel aus dem Debug-Tooltip im Spiel"))
             self.jlog("Prüfung ohne KI", "\n".join(f"- {c}" for c in self._claims) or "- keine Beanstandung mehr")
             return analysis
 
@@ -2082,11 +2091,31 @@ class App(tk.Tk):
                 self.q.put(("ai_chunk", "\n\n═══ Claudes korrigierte Fassung wird übernommen ═══\n"))
             return fixed
 
+        def settle(complete, analysis: str) -> str:
+            """Lokale KI ohne Beleg: nicht prüfen lassen, sondern an Claude geben (wenn er prüfen darf) oder so stehen lassen."""
+            gap = bugsearch.missing_evidence(analysis)
+            if review_on and (auto or rev_engine == "claude"):
+                if find_claude():
+                    self.q.put(("ai_chunk", "\n\n═══ Belege fehlen → Claude sucht selbst ═══\n"))
+                    self._escalated = True
+                    fixed = claude_fix(complete("claude", bugsearch.build_review_prompt(desc, ctx, gap, task=task, with_fix=True, gap=True)))
+                    if fixed:
+                        self._verdict = "KORRIGIERT"
+                        return fixed
+                else:
+                    self.q.put(("ai_chunk", "\n\n(Belege fehlen. Claude Code nicht gefunden – nicht weiter geprüft.)\n"))
+            self._verdict = cases.NO_EVIDENCE
+            self._claims = [c for c in chain.check_claims(self.search, gap, evidence) if c.endswith("gibt es in der Mod nicht.")]
+            return gap
+
         def job(complete):
             put = lambda s: self.q.put(("ai_chunk", s))
             if review_on:
                 put("═══ Analyse ═══\n")
             analysis = checked(complete, complete(engine, prompt))
+            no_cause = lambda: engine == "ollama" and not self._replaced and bugsearch.missing_evidence(analysis)
+            if no_cause():
+                return settle(complete, analysis)
             if not review_on:
                 return analysis
             verdict = "UNKLAR"
@@ -2105,6 +2134,8 @@ class App(tk.Tk):
                     break
                 put(f"\n\n═══ Überarbeitung {r + 1} ═══\n")
                 analysis = complete(engine, bugsearch.build_revision_prompt(prompt, analysis, review))
+                if no_cause():                        # nach den Einwänden gibt sie zu, dass der Beleg fehlt
+                    return settle(complete, analysis)
             # Automatisch: Claude nur, wenn die lokale Prüfung nicht eindeutig ist oder eine Prüfung ohne KI anschlägt
             if auto and rev_engine == "ollama":
                 files = getattr(self.search, "_files", None) or []
@@ -2127,6 +2158,9 @@ class App(tk.Tk):
                         elif verdict != "BESTÄTIGT":
                             put("\n\n═══ Überarbeitung nach Claudes Einwänden ═══\n")
                             analysis = complete(engine, bugsearch.build_revision_prompt(prompt, analysis, review))
+                            if no_cause():            # Claude war schon dran
+                                self._verdict = cases.NO_EVIDENCE
+                                return bugsearch.missing_evidence(analysis)
                     else:
                         put(f"\n\n(Lokale Prüfung nicht eindeutig: {why}. Claude Code nicht gefunden – "
                             "nicht weiter geprüft.)\n")
@@ -2136,10 +2170,16 @@ class App(tk.Tk):
             return analysis
 
         def done(final: str):
-            self._last_bug_analysis = final
-            de, en = split_answer(final)
             v = self._verdict
-            if v:
+            gap = v == cases.NO_EVIDENCE
+            self._last_bug_analysis = "" if gap else final      # keine Ursache: nichts für Bugreport und Testmod
+            de, en = split_answer(final)
+            if gap:
+                de = tr("Belege fehlen: Die lokale KI hat keine Ursache gefunden. Unten steht, was als Nächstes zu prüfen ist. "
+                        "Das kommt nicht in den Bugreport.") + "\n\n" + de
+                en = self._bug_report_en(desc)                  # sonst bliebe der Text einer früheren Analyse stehen
+                self.var_info.set(self.var_info.get() + " · Belege fehlen")
+            elif v:
                 head = {"BESTÄTIGT": "Gegenprüfung: BESTÄTIGT",
                         "TEILWEISE": "Gegenprüfung: nur TEILWEISE bestätigt – vor dem Melden im Spiel prüfen!",
                         "KORRIGIERT": "Gegenprüfung: KORRIGIERT – die lokale Analyse war falsch oder unvollständig. Unten "

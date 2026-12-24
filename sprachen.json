@@ -3978,5 +3978,13 @@
  "Optional, z. B. „Prüfe, ob die Technologien in der Option wirklich vergeben werden“. Geht an die KI (Analyse und Gegenprüfung) und in die Suche, nicht in den Bugreport. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.": {
   "en": "Optional, e.g. ‘Check whether the technologies in the option are really granted’. Goes to the AI (analysis and cross-check) and into the search, not into the bug report. Alternatively start a line in the description with ‘Auftrag:’.",
   "fi": "Valinnainen, esim. ”Tarkista, annetaanko vaihtoehdon teknologiat todella”. Menee tekoälylle (analyysi ja ristiintarkistus) ja hakuun, ei vikaraporttiin. Vaihtoehtoisesti aloita kuvauksen rivi sanalla ”Auftrag:”."
+ },
+ "Belege fehlen: Die lokale KI hat keine Ursache gefunden. Unten steht, was als Nächstes zu prüfen ist. Das kommt nicht in den Bugreport.": {
+  "en": "Evidence missing: The local AI found no cause. Below is what to check next. This does not go into the bug report.",
+  "fi": "Todisteet puuttuvat: Paikallinen tekoäly ei löytänyt syytä. Alla lukee, mitä seuraavaksi pitää tarkistaa. Tämä ei mene vikaraporttiin."
+ },
+ "Belege fehlen": {
+  "en": "Evidence missing",
+  "fi": "Todisteet puuttuvat"
  }
 }

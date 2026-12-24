@@ -20,6 +20,7 @@ import chain
 import report as rp
 from lang import tr
 
+NO_EVIDENCE = "BELEGE FEHLEN"        # Urteil, wenn die lokale KI keine Ursache belegen kann
 STATUS = ("Entwurf", "gemeldet", "bestätigt", "behoben", "abgelehnt")
 DISCORD_LINK = re.compile(r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/channels/\d+/\d+(?:/\d+)?/?")
 

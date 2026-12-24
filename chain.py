@@ -273,6 +273,9 @@ def has_script_evidence(context: str) -> bool:
 FILE_REF = re.compile(r"\b((?:common|events|interface|localisation)/[\w./\-]+?\.(?:txt|gui|gfx|yml|asset))\b")
 
 
+NO_LINE = "Die Ursache nennt keine einzige Zeilennummer als Beleg."
+
+
 def check_claims(s, analysis: str, evidence: str) -> list[str]:
     """Behauptungen der KI, die sich ohne KI widerlegen lassen. evidence = alles, was die KI gesehen hat
     (Fundstellen, Beschreibung, Auftrag) – ohne regeln.md, sonst zählen Beispiele daraus als Beleg."""
@@ -296,5 +299,5 @@ def check_claims(s, analysis: str, evidence: str) -> list[str]:
         if name not in evidence:
             out.append(f"Die Ursache stützt sich auf „{name}“, das steht in keiner der gezeigten Skriptstellen.")
     if not re.search(r"\b(?:Zeilen?|Z\.|lines?|riv\w*)\s*\d+|\.\w{3}:\d+", cause):
-        out.append("Die Ursache nennt keine einzige Zeilennummer als Beleg.")
+        out.append(NO_LINE)
     return out[:10]

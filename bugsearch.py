@@ -760,7 +760,8 @@ def corrected_analysis(review: str) -> str:
     return text if ok else ""
 
 
-def build_review_prompt(description: str, context: str, analysis: str, task: str = "", with_fix: bool = False) -> str:
+def build_review_prompt(description: str, context: str, analysis: str, task: str = "", with_fix: bool = False,
+                        gap: bool = False) -> str:
     text_issue = chain.is_text_issue(description, task, context)
     return f"""Du bist ein strenger, skeptischer Gutachter für Stellaris-Modding (Paradox-Skript, Lokalisierung).
 Ein anderes Modell hat einen Fehler in der Mod "Star Trek New Horizons" analysiert. Prüfe diese Analyse kritisch
@@ -790,7 +791,7 @@ PRÜFLISTE: (jede wesentliche Aussage der Analyse in einer Zeile, dahinter „be
 URTEIL: BESTÄTIGT | TEILWEISE | WIDERLEGT
 BEGRÜNDUNG: (kurz, mit Verweis auf die Belege)
 KORREKTUR: (falls nicht BESTÄTIGT: was ist die wahrscheinlichere Ursache, und was fehlt noch zur Klärung)
-{FIX_BLOCK if with_fix else ""}"""
+{FIX_BLOCK if with_fix else ""}{GAP_REVIEW if gap else ""}"""
 
 
 def build_revision_prompt(base_prompt: str, analysis: str, review: str) -> str:
@@ -884,9 +885,42 @@ MECHANIC_HINTS = """\
 
 WEAK_EVIDENCE = """
 ACHTUNG: Das Suchprogramm hat KEIN Event und keine Auslösekette zu diesem Fehler gefunden. Die zuständige Stelle fehlt
-möglicherweise. Zeigen die Ausschnitte die Ursache nicht eindeutig, schreibe unter ### Ursache nur „Belege reichen nicht“
-und nenne die Schlüssel, nach denen als Nächstes gesucht werden soll. Rate nicht.
+möglicherweise. Zeigen die Ausschnitte die Ursache nicht eindeutig, antworte mit ### Belege fehlen wie oben beschrieben.
 """
+
+GAP_RULE = """Zeigt keine der gezeigten Zeilen die Ursache, dann rate NICHT. Eine ehrliche Lücke hilft mehr als eine falsche Ursache.
+Antworte dann NUR mit diesem einen Abschnitt, ohne Ursache, Lösung, Vermutungen, Kurzfassung und Discord-Text:
+### Belege fehlen
+- Es fehlt: (was genau in den Ausschnitten nicht zu sehen ist)
+- Als Nächstes prüfen: (Datei oder Schlüssel, ein Punkt je Zeile)
+"""
+
+GAP_CHOICE = """Entscheide zuerst: Welche gezeigte Zeile belegt die Ursache?
+- Es gibt eine: Nenne sie unter ### Ursache mit Datei und Zeilennummer und nimm die Überschriften unten.
+- Es gibt keine: Schreibe NUR den Abschnitt ### Belege fehlen und höre danach auf.
+"""
+
+GAP_REVIEW = """
+Die Analyse nennt keine Ursache, weil ihr Belege fehlten. Das ist ehrlich, hilft dem Tester aber nicht weiter. Suche die
+Ursache selbst in den Dateien, schreibe URTEIL: TEILWEISE und danach immer die KORRIGIERTE ANALYSE.
+"""
+
+
+def missing_evidence(answer: str) -> str:
+    """Abschnitt „Belege fehlen“, wenn die lokale KI keine Ursache nennt, sonst leer. Was sie trotzdem dahinter schreibt
+    (Lösung, Discord-Text), fällt weg."""
+    m = re.search(r"^[#*\s]*Belege (?:fehlen|reichen nicht)\b[*:.\s]*|^#+[ \t]*(?!Belege)\S.*$", answer, re.M)
+    if not m:
+        return ""
+    if m.group(0).lstrip("#* \t\n").startswith("Belege"):
+        text = answer[m.end():]
+    else:                                              # ältere Form: „### Ursache“ und darunter „Belege reichen nicht“
+        below = re.match(r"[\s*]*Belege (?:fehlen|reichen nicht)\b[*:.\s]*", answer[m.end():])
+        if not re.match(r"#+\s*\**Ursache", m.group(0)) or not below:
+            return ""
+        text = answer[m.end() + below.end():]
+    text = re.split(r"^#+[ \t]*\S", text, maxsplit=1, flags=re.M)[0].strip()
+    return "### Belege fehlen\n" + (text or "(Die KI hat nicht gesagt, was fehlt.)")
 
 
 def build_bug_prompt(description: str, context: str, with_tools: bool, images: list[str] = (), task: str = "",
@@ -895,8 +929,7 @@ def build_bug_prompt(description: str, context: str, with_tools: bool, images: l
     tools = ("\nDu darfst die Mod-Dateien im aktuellen Ordner und die Vanilla-Dateien mit Read/Grep/Glob "
              "selbst durchsuchen, um die Ursache zu bestätigen oder weiterzuverfolgen. Ändere keine Dateien.\n"
              if with_tools else
-             "\nDu hast nur die unten gezeigten Ausschnitte. Wenn sie nicht reichen, sage genau, "
-             "welche Datei oder welcher Schlüssel als Nächstes geprüft werden sollte.\n")
+             "\nDu hast nur die unten gezeigten Ausschnitte.\n" + GAP_RULE)
     if len(images) == 1:
         tools += (f"\nDer Tester hat einen Screenshot des Fehlers beigefügt: {images[0]}\n"
                   "Sieh ihn dir zuerst mit dem Read-Werkzeug an (Debug-Tooltips zeigen oft Event-ID und Scopes).\n")
@@ -929,7 +962,7 @@ Aufgabe:
 4. Schreibe einen Bugreport auf Englisch für das Discord-Bugforum (höchstens 1500 Zeichen, Discord-Markdown,
    mit Dateipfaden und Zeilennummern).
 
-Erfinde nichts. Antworte genau mit diesen Überschriften:
+Erfinde nichts. {"" if with_tools else GAP_CHOICE}Antworte genau mit diesen Überschriften:
 ### Ursache
 ### Lösung
 ### Textänderungen
