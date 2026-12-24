@@ -60,6 +60,7 @@ import loclang
 import logpage
 import logs
 import pages
+import places
 import scanner
 import settings
 import similar
@@ -75,7 +76,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.59.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.60.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -467,9 +468,10 @@ class App(tk.Tk):
         self.mode = self.cfg["mode"]
         self._busy = False
         self.minsize(int(1000 * self.scale), int(600 * self.scale))
-        if sys.platform == "win32":
+        self.mirrors: dict[str, places.Mirror] = {}         # Texte im eigenen Fenster
+        if not places.remember(self, self, "main") and sys.platform == "win32":
             self.state("zoomed")
-        else:
+        elif sys.platform != "win32":
             self.geometry(f"{int(1500 * self.scale)}x{int(900 * self.scale)}")
 
         self.q: queue.Queue = queue.Queue()
@@ -678,7 +680,7 @@ class App(tk.Tk):
         win = self._ver_win = tk.Toplevel(self)
         win.title("Versionsgeschichte")
         win.configure(bg=p["bg"])
-        win.geometry(f"{int(760 * self.scale)}x{int(620 * self.scale)}")
+        places.remember(self, win, "versions", (int(760 * self.scale), int(620 * self.scale)))
         win.transient(self)
         win.bind("<Escape>", lambda e: win.destroy())
         t = tk.Text(win, wrap="word", font=("Segoe UI", 10), relief="flat", padx=16, pady=12, borderwidth=0,
@@ -1117,6 +1119,8 @@ class App(tk.Tk):
         self.txt_ask.master.pack(side="left", fill="x", expand=True, padx=6)
         self.bug_nb = ttk.Notebook(right)
         self.bug_nb.pack(fill="both", expand=True)
+        tip(ttk.Button(right, text="⧉", width=3, command=self.own_window), "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").place(
+            in_=self.bug_nb, relx=1, y=0, anchor="ne")
         self.txt_bug_ctx = self._textbox(self.bug_nb)
         self.txt_bug_ai = self._textbox(self.bug_nb, mono=False)
         self.bug_nb.add(self.txt_bug_ctx.master, text="Fundstellen")
@@ -1352,7 +1356,7 @@ class App(tk.Tk):
                                     self.txt_log.get("1.0", "end"))
         win = tk.Toplevel(self)
         win.title("Absturzbericht")
-        win.geometry(f"{int(900 * self.scale)}x{int(600 * self.scale)}")
+        places.remember(self, win, "crash", (int(900 * self.scale), int(600 * self.scale)))
         win.transient(self)
         body = ttk.Frame(win, padding=12)
         body.pack(fill="both", expand=True)
@@ -2798,7 +2802,7 @@ class App(tk.Tk):
             return
         win = self._ask_win = tk.Toplevel(self)
         win.title("Rückfrage an Claude")
-        win.geometry(f"{int(860 * self.scale)}x{int(560 * self.scale)}")
+        places.remember(self, win, "ask", (int(860 * self.scale), int(560 * self.scale)))
         win.minsize(int(420 * self.scale), int(240 * self.scale))
         win.transient(self)
         body = ttk.Frame(win, padding=12)
@@ -2827,6 +2831,16 @@ class App(tk.Tk):
         t.bind("<Control-Return>", send)
         win.bind("<Escape>", lambda e: win.destroy())
         t.focus_set()
+
+    def own_window(self):
+        """Den Text des gewählten Reiters (Fundstellen, KI-Analyse …) in ein eigenes Fenster holen."""
+        page = self.bug_nb.select()
+        t = next((t for t in self.texts if str(t.master) == page), None)
+        if t is None:
+            self.var_info.set("Ein eigenes Fenster gibt es für „Fundstellen“, „KI-Analyse“ und die anderen Texte.")
+            return
+        names = {str(self.txt_bug_ctx): "hits", str(self.txt_bug_ai): "analysis"}
+        places.mirror(self, t, "own_" + names.get(str(t), str(self.bug_nb.index(page))), self.bug_nb.tab(page, "text"))
 
     @staticmethod
     def _mirror(a: tk.Text, b: tk.Text):

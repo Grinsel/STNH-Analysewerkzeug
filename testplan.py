@@ -3,7 +3,6 @@ Testplan: Was ist in diesem Durchgang noch zu prüfen? Eigenes Fenster, zum Beis
 
   parse / merge   Textliste einlesen („[ ] 1.2 Handel“, darunter eingerückt die Beschreibung), Stand und Notizen bleiben dabei erhalten
   Plan            die Punkte in testplan.json, jede Änderung wird sofort gespeichert
-  place           gemerkte Lage des Fensters, oder der Hauptmonitor, wenn der Monitor fehlt
   draft           Entwurf aus einem Punkt mit Fehler
   guess           Reich, um das es in einer Liste geht
   Window          Liste nach Reich, darunter Schritte, was richtig wäre, Notiz und große Knöpfe
@@ -24,6 +23,7 @@ import cases as cs
 import report as rp
 import winhelp
 from lang import tr
+from places import place
 from tips import tip
 
 OPEN, OK, BUG, SKIP, LATER = "offen", "ok", "fehler", "nicht", "später"
@@ -244,25 +244,6 @@ def draft(p: dict, when: str, version: str, game: str, edition: str, system: str
     return {"when": when, "title": p["title"], "desc": describe(p), "status": "Entwurf",
             "bugreport": {"edition": edition, "vars": {"title": p["title"][:90], "mod_version": version, "game_version": game, "empire": p["empire"], "system": system},
                           "txt": {}}}
-
-
-# --------------------------------------------------------------------------
-# Lage des Fensters
-# --------------------------------------------------------------------------
-
-def place(geometry: str, monitors: list, size: tuple[int, int]) -> str:
-    """Gemerkte Lage, wenn die Titelleiste dort noch auf einem Monitor zu sehen ist, sonst mitten auf dem Hauptmonitor."""
-    m = re.fullmatch(r"(\d+)x(\d+)\+(-?\d+)\+(-?\d+)", geometry or "")
-    w, h = (int(m.group(1)), int(m.group(2))) if m else size
-    if m:
-        x, y = int(m.group(3)), int(m.group(4))
-        if not monitors or any(a <= x + w // 2 < c and b - 10 <= y < d - 40 for a, b, c, d, _ in monitors):
-            return geometry
-    if not monitors:
-        return f"{w}x{h}"
-    a, b, c, d, _ = monitors[0]
-    w, h = min(w, c - a), min(h, d - b - 40)
-    return f"{w}x{h}+{a + (c - a - w) // 2}+{b + (d - b - 40 - h) // 2}"
 
 
 # --------------------------------------------------------------------------

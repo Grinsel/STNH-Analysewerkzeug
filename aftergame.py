@@ -18,6 +18,7 @@ from tkinter import ttk
 import caseflow
 import cases as cs
 import errorlog as el
+import places
 import report as rp
 import winhelp
 from lang import tr
@@ -183,7 +184,7 @@ class Window(tk.Toplevel):
         self.app, self.left = app, left
         self.title("Nach dem Spielen")
         s = app.scale
-        self.geometry(f"{int(820 * s)}x{int(520 * s)}")
+        places.remember(app, self, "after_game", (int(820 * s), int(520 * s)))
         self.minsize(int(520 * s), int(340 * s))
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)

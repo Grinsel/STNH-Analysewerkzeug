@@ -18,6 +18,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 import cases as cs
+import places
 import report as rp
 import savediff
 import scanner
@@ -166,7 +167,7 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
         self.s.points = self.s.points or [Point()]
         self.cur, self._job, self._fill = -1, None, False      # noch gehören die leeren Felder zu keinem Punkt, sonst überschrieben sie den ersten
         self.title("Vorschlag")
-        self.geometry(f"{int(1040 * app.scale)}x{int(640 * app.scale)}")
+        places.remember(app, self, "suggestion", (int(1040 * app.scale), int(640 * app.scale)))
         self.minsize(int(760 * app.scale), int(480 * app.scale))
         self.transient(app)
         f = ttk.Frame(self, padding=14)

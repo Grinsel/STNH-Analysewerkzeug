@@ -13,6 +13,7 @@ from tkinter import ttk
 
 import cases as cs
 import costs
+import places
 from lang import tr
 
 QUOTA = re.compile(r"\b(?:Kontingent|limit|quota|credit|billing|log ?in|authenticat\w*|401|429|529)|überlastet|nicht gefunden|nicht erreichbar", re.I)
@@ -57,7 +58,7 @@ class Batch(tk.Toplevel):
         self.failed: list[str] = []
         self.error, self.row = "", 0                        # Meldung des laufenden Falls, Fehler in Folge
         self.title("Mehrere Entwürfe analysieren")
-        self.geometry(f"{int(760 * app.scale)}x{int(420 * app.scale)}")
+        places.remember(app, self, "batch", (int(760 * app.scale), int(420 * app.scale)))
         self.minsize(int(560 * app.scale), int(300 * app.scale))
         self.transient(app)
         f = ttk.Frame(self, padding=14)

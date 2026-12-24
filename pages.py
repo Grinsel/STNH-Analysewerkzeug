@@ -19,6 +19,7 @@ import hardware
 import kinds
 import locate
 import modnews
+import places
 import logs
 import osinfo
 
@@ -238,6 +239,8 @@ class ReportPage(stepkeys.StepKeys):
         ttk.Label(hr, text="Beitrag (Discord-Markdown)", style="Head.TLabel").pack(side="left")
         self.lbl_parts = ttk.Label(hr, text="", style="Muted.TLabel")
         self.lbl_parts.pack(side="left", padx=10)
+        tip(ttk.Button(hr, text="⧉", width=3, command=lambda: places.mirror(app, self.txt_prev, "own_preview", "Beitrag (Discord-Markdown)")),
+            "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").pack(side="right")
         self.part_btns = ttk.Frame(right)               # eigene Zeile, bricht bei vielen Nachrichten um
         self.part_btns.pack(fill="x", pady=(0, 4))
         self._part_buttons = []

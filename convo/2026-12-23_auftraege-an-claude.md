@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (neunte Runde, Pull Requests ab 57)
+Status: offen (wartet auf Spock: Pull Requests 57 bis 67 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -59,6 +59,7 @@ Kasten und F8 bei Vorschlägen (G42) sind 1.56.0.
 Lokale KI und Claude ganz freiwillig (G46) sind 1.57.0.
 Vorlagen je Fehlerart (C2) sind 1.58.0.
 Die Übersicht nach dem Spielen (D3) ist 1.59.0.
+Zweiter Monitor, Stufen 1 und 2 (G34) sind 1.60.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1299,3 +1300,35 @@ Die Aufträge der neunten Runde, je als eigener Pull Request, jeder baut auf dem
 - Lief das Spiel schon vor dem Werkzeug, nimmt es den Beginn aus `system.log`.
 - Im Anfänger-Modus erscheint sie nicht, weil es dort keine Liste der Entwürfe gibt.
 - Unter „Screenshots“ von Windows können auch private Bilder liegen. Sie stehen mit Namen da, versendet wird nichts. Bitte vor dem Anlegen kurz hinsehen.
+
+**10. G34 Zweiter Monitor, Stufen 1 und 2, Version 1.60.0:**
+
+- Hauptfenster, Vorschlag, Ähnliche Fehler, Zusammenfassung, Rückfrage, Einstellungen und die übrigen eigenständigen Fenster merken sich Monitor, Lage und Größe. Kleine Rückfragen öffnen sich weiter beim
+  Fenster, zu dem sie gehören. Fehlt der Monitor, kommt das Fenster auf den Hauptmonitor, und der alte Platz bleibt gemerkt.
+- „⧉“ statt „⧉ Eigenes Fenster“, weil neben den Reitern in kleinen Fenstern kein Platz für den Text ist. Der Hinweis erscheint beim Darüberfahren. Es zeigt den gerade gewählten Reiter: Fundstellen, KI-Analyse,
+  Fehleranalyse. Dazu die Vorschau des Bugreports.
+- Im eigenen Fenster lässt sich lesen, kopieren und mit Strg + F suchen, aber nicht ändern. Es zeigt immer den offenen Fall.
+- Hier gibt es nur einen Monitor. Das Verhalten mit zweien ist mit nachgestellten Monitoren geprüft, nicht mit echten.
+
+**Alle zehn Aufträge sind fertig**, nichts wurde übersprungen. Es sind elf Pull Requests (57 bis 67), weil der Textverlust bei Vorschlägen (61) dazukam. Bitte der Reihe nach übernehmen, **61 ist der wichtigste**.
+Fall, Testplan und Vorschlag aus 1.51.1 habe ich mit der neuen Fassung geöffnet und verglichen: kein Unterschied.
+
+**Bitte testen:**
+
+1. **Strg + F (57):** In einem Text mit 🔍 oder einem anderen Emoji suchen. Der Treffer dahinter muss genau markiert sein, nichts stürzt ab.
+2. **Testplan (57, 58):** Öffnen. Deine „Fehler:“-Zeilen müssen unter „Fehler wäre“ stehen. Dann „Reich …“, „Undine“ eintragen: Die Überschriften bleiben als Gruppen. Rechts über der Notiz steht „Gespeichert um …“.
+3. **Alles wieder offen (58):** Klicken, bestätigen. Alles ist offen, und neben dem Werkzeug liegt eine Datei `testplan_…` mit dem alten Stand. Die Entwürfe sind noch da.
+4. **Grafikkarte (59):** Bugreport mit „Absturz“ im Titel. Karte, Treiber und Arbeitsspeicher müssen stimmen.
+5. **Vorschlag wieder öffnen (61):** Einen Vorschlag schreiben, schließen, in „Meldungen“ doppelklicken. Alle Texte müssen da sein.
+6. **Ganzer Fall (60):** Einen Fall mit mehreren Runden laden, Bugreport, „Σ Aus dem ganzen Fall …“, lokal zusammenfassen. Stimmt die zuletzt gültige Ursache? Wird Getipptes in Ruhe gelassen?
+7. **Fall zu Vorschlag (62):** Fehlersuche, „💡 Aus diesem Fall …“. Der Fall bleibt, der Knopf heißt danach „↗ Vorschlag dazu öffnen“.
+8. **Vorschlag mit F8 (63):** Haken „Mit Taste F8“, dann F8, Strg + V, F8, Strg + V in Discord (am besten in einem eigenen Testkanal): erst Titel, dann Beitrag mit Kästen.
+9. **Nur Claude (64):** Falls du Ollama einmal beendest: „Mit Claude analysieren“ mit Prüfer „lokal“. Das Ergebnis muss bleiben, oben steht „Ohne Gegenprüfung“. Das kostet eine Anfrage.
+10. **Fehlerart (65):** Im Bugreport „Text“ wählen: weniger Felder, Ausgefülltes bleibt. „▸ Weitere Felder“ zeigt den Rest.
+11. **Nach dem Spielen (66):** Werkzeug offen lassen, Stellaris kurz starten, beenden. Etwa 20 Sekunden später erscheint die Übersicht.
+12. **Zweiter Monitor (67):** „⧉“ neben „KI-Analyse“, Fenster auf den anderen Monitor ziehen, schließen, wieder öffnen. Es muss dort aufgehen.
+
+**Fragen an dich:** Soll das ⚠ zu ähnlichen Namen auch bei großen lokalen Modellen erscheinen (Punkt 4)? Soll „Nach dem Spielen“ auch im Anfänger-Modus kommen (Punkt 9)? Gibt es im Vorschlagskanal eine Wartezeit zwischen
+Nachrichten (Punkt 6)?
+
+Danach halte ich wie gewünscht an.

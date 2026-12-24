@@ -8,6 +8,7 @@ from tkinter import filedialog, ttk
 import debugclean
 import lang
 import locate
+import places
 from lang import tr
 from tips import tip
 
@@ -30,6 +31,7 @@ class Settings(tk.Toplevel):
         self.transient(app)
         self.resizable(True, False)
         self.minsize(int(860 * app.scale), 0)
+        places.remember(app, self, "settings")
         f = ttk.Frame(self, padding=(20, 14))
         f.pack(fill="both", expand=True)
         f.columnconfigure(1, weight=1)

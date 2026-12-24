@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.60.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Alle Fenster merken sich Monitor, Lage und Größe, auch das Hauptfenster. Fehlt der Monitor, kommen sie auf den Hauptmonitor zurück",
+   "Neuer Knopf „⧉“ bei den Ergebnissen der Fehlersuche und bei der Vorschau des Bugreports: zeigt den Text im eigenen Fenster, z. B. auf dem zweiten Monitor. Er läuft dort immer mit"
+  ],
+  "en": [
+   "All windows remember their monitor, position and size, including the main window. If the monitor is missing, they return to the main monitor",
+   "New button “⧉” at the results of the bug search and at the preview of the bug report: shows the text in its own window, for example on the second monitor. It always stays up to date there"
+  ],
+  "fi": [
+   "Kaikki ikkunat muistavat näyttönsä, sijaintinsa ja kokonsa, myös pääikkuna. Jos näyttö puuttuu, ne palaavat päänäytölle",
+   "Uusi painike ”⧉” vianhaun tuloksissa ja vikailmoituksen esikatselussa: näyttää tekstin omassa ikkunassa, esimerkiksi toisella näytöllä. Se pysyy siellä aina ajan tasalla"
+  ]
+ },
+ {
   "version": "1.59.0",
   "datum": "25.12.2026",
   "de": [

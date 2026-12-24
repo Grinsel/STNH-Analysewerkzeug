@@ -5218,5 +5218,13 @@
  "Nach dem Beenden von Stellaris eine Übersicht zeigen": {
   "en": "Show an overview after closing Stellaris",
   "fi": "Näytä yhteenveto Stellariksen sulkemisen jälkeen"
+ },
+ "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor": {
+  "en": "Show this text in its own window, for example on the second monitor",
+  "fi": "Näytä tämä teksti omassa ikkunassa, esimerkiksi toisella näytöllä"
+ },
+ "Ein eigenes Fenster gibt es für „Fundstellen“, „KI-Analyse“ und die anderen Texte.": {
+  "en": "A separate window is available for “Places found”, “AI analysis” and the other texts.",
+  "fi": "Oma ikkuna on saatavilla löydetyille kohdille, tekoälyn analyysille ja muille teksteille."
  }
 }

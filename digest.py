@@ -19,6 +19,7 @@ from tkinter import messagebox, ttk
 import caseflow
 import cases as cs
 import lang
+import places
 import report as rp
 import suggest
 from lang import tr
@@ -137,7 +138,7 @@ class Preview(tk.Toplevel):
         self.title(self.TITLE)
         s = app.scale
         h = min(int(840 * s), self.winfo_screenheight() - 90)
-        self.geometry(f"{int(900 * s)}x{h}")
+        places.remember(app, self, type(self).__name__, (int(900 * s), h))
         self.minsize(int(620 * s), int(520 * s))
         self.transient(app)
         f = ttk.Frame(self, padding=12)
