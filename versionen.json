@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.51.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Meldungen: Für die markierten Entwürfe lassen sich lokales Modell und Prüfer direkt neben den Knöpfen wählen (ohne, lokal, automatisch, Claude). Vorbelegt ist, was bisher galt",
+   "Prüft Claude mit, kommt vorher eine Rückfrage mit der höchsten Anzahl an Anfragen"
+  ],
+  "en": [
+   "Reports: the local model and the checker for the selected drafts can be chosen right next to the buttons (none, local, automatic, Claude). The defaults are what applied before",
+   "If Claude checks as well, a question with the maximum number of requests comes first"
+  ],
+  "fi": [
+   "Ilmoitukset: valittujen luonnosten paikallisen mallin ja tarkistajan voi valita suoraan painikkeiden vierestä (ei mitään, paikallinen, automaattinen, Claude). Oletuksena on entinen toiminta",
+   "Jos Claude tarkistaa, ensin kysytään lupa ja kerrotaan pyyntöjen enimmäismäärä"
+  ]
+ },
+ {
   "version": "1.50.0",
   "datum": "24.12.2026",
   "de": [

@@ -47,6 +47,7 @@ Testplan, Teil 1 (G38) ist 1.47.0.
 Testplan, Teil 2 (G38) ist 1.48.0.
 KI-Kosten (G39 + G40) sind 1.49.0.
 Sortieren, Springen und Strg + F (G48 + G49) sind 1.50.0.
+Modell und Prüfer in „Meldungen“ (G41) sind 1.51.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1100,3 +1101,11 @@ Die sieben Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf.
 - „Ähnliche Fehler suchen“ hat ein Suchfeld. „Alle auswählen“ nimmt nur, was gerade zu sehen ist.
 - Strg + F ohne angeklicktes Textfeld nimmt das größte sichtbare, in der Fehlersuche also die Fundstellen.
 - An der Mod gemessen: 4808 Zeilen in „Lokalisierung“ in 0,8 Sekunden.
+
+**6. G41 „Meldungen“, Version 1.51.0:** Modell und Prüfer stehen neben „Lokal analysieren“. Vorbelegt sind das Modell von oben rechts und der Prüfer „lokal“, also wie bisher.
+
+- Die Wahl gilt nur für diese Reihe. Danach steht oben rechts wieder dein Modell.
+- „ohne“ spart den zweiten Durchlauf. „automatisch“ fragt Claude je Entwurf höchstens einmal, „Claude“ jedes Mal. Die Rückfrage nennt die Anzahl.
+- „Mit Claude analysieren“ läuft weiter ohne Prüfer, eine Anfrage je Entwurf. Das steht jetzt daneben.
+- Ist Claudes Kontingent mittendrin leer, hält die Reihe an. Die fertige lokale Analyse bleibt gespeichert.
+- Neben „Bitte nachtesten?“ steht jetzt, dass das keine Analyse ist.

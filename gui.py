@@ -73,7 +73,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.50.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.51.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -3293,6 +3293,8 @@ class App(tk.Tk):
             self.lbl_ollama.configure(text="● Ollama bereit", foreground=p["ok"])
         else:
             self.lbl_ollama.configure(text="○ Ollama aus", foreground=p["bad"])
+        if hasattr(self, "cases_page"):
+            self.cases_page.show_models()
         self.lbl_claude.configure(text="● Claude Code" if has_claude else "○ Claude Code fehlt",
                                   foreground=p["warn"] if has_claude else p["bad"])
 

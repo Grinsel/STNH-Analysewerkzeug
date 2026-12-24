@@ -15,8 +15,7 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | G41 | „Meldungen“: Modell und Prüfer für die markierten Entwürfe wählen | freigegeben, siehe unten |
-| 2 | Kleinigkeiten | vier kleine Fehler aus den Tests | freigegeben, siehe Auftrag |
+| 1 | Kleinigkeiten | vier kleine Fehler aus den Tests | freigegeben, siehe Auftrag |
 
 ### Später
 
@@ -123,6 +122,7 @@ Verworfenem immer mit Grund.
 | G38 | Testplan als eigenes Fenster für einen anderen Monitor; „Nein, Fehler“ legt einen Entwurf mit Bild und Spielstand an | 1.47.0, 1.48.0 |
 | G39 + G40 | KI-Kosten: Rückfrage vor jeder Anfrage an Claude, abschaltbar; klare Meldung bei leerem Kontingent | 1.49.0 |
 | G48 + G49 | Alle Tabellen sortieren und per Buchstabe springen; Strg + F in jedem Textfeld | 1.50.0 |
+| G41 | „Meldungen“: Modell und Prüfer für die markierten Entwürfe wählen | 1.51.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

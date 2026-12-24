@@ -10,6 +10,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import batch  # noqa: E402
 import cases  # noqa: E402
+import costs  # noqa: E402
 import gui  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -149,6 +150,42 @@ class Several(AppCase):
         self.agree = False
         self.run_all("claude")
         self.assertEqual((self.asked, len(self.questions)), ([], 1))
+
+    def test_model_only_for_these_and_no_review(self):
+        app, page = self.app, self.app.cases_page
+        app._on_engines((["m", "klein"], True))
+        app.cmb_model.set("m")
+        page.show_models()
+        self.assertEqual((page.cmb_model.get(), page.REVIEWS[page.cmb_review.current()]), ("m", "lokal"))      # vorbelegt wie bisher
+        page.cmb_model.set("klein")
+        page._model_chosen()
+        page.cmb_review.current(page.REVIEWS.index("ohne"))
+        used, real = [], app._run_ollama
+        with mock.patch.object(app, "_run_ollama", lambda p, model, *a: used.append((model, "Gutachter" in p)) or real(p, model, *a)):
+            self.run_all("ollama")
+        self.assertEqual(used, [("klein", False)] * 3)
+        self.assertEqual((app.cmb_model.get(), app.cfg["ollama_model"], page.cmb_model.get()), ("m", "m", "klein"))
+        self.assertEqual(self.questions, [])
+
+    def test_claude_as_reviewer_asks_once_with_number(self):
+        page, claude = self.app.cases_page, []
+        with mock.patch.object(self.app, "_run_claude", lambda p, *a: claude.append(p) or "URTEIL: BESTÄTIGT"):
+            page.cmb_review.current(page.REVIEWS.index("Claude"))
+            self.agree = False
+            self.run_all("ollama")
+            self.assertEqual((self.asked, claude, len(self.questions)), ([], [], 1))
+            self.agree = True
+            self.run_all("ollama")
+        self.assertEqual((self.asked, len(claude), len(self.questions)), ([0, 1, 2], 3, 2))
+        self.assertIn("höchstens 3 Anfragen", self.questions[1])
+
+    def test_used_up_reviewer_stops_but_keeps_the_analysis(self):
+        page = self.app.cases_page
+        page.cmb_review.current(page.REVIEWS.index("Claude"))
+        with mock.patch.object(self.app, "_run_claude", mock.Mock(side_effect=costs.UsedUp(costs.used_up("You've hit your session limit · resets 3:45pm")))):
+            self.run_all("ollama")
+        self.assertEqual((self.asked, self.saved(0)["analysis"]), ([0], CAUSE))
+        self.assertIn("ab 15:45 Uhr", self.saved(0)["report_de"])
 
     def test_who_is_skipped(self):
         c = lambda i, **k: cases.Case(str(i), f"T{i}", **k)

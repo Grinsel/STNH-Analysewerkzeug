@@ -12,6 +12,34 @@ import gui  # noqa: E402
 import locate  # noqa: E402
 
 
+def _at_the_left() -> None:
+    """Fenster der Tests öffnen sich am linken Bildschirmrand, hinter allem anderen und ohne Fokus: Nebenher wird gearbeitet."""
+    if getattr(tk.Wm, "_left", False):
+        return
+    tk.Wm._left = True
+    geometry, root, top = tk.Wm.wm_geometry, tk.Tk.__init__, tk.Toplevel.__init__
+
+    def deiconify(self):                                    # das echte holt das Fenster nach vorn
+        geometry(self, "+0+0")
+        self.tk.call("wm", "state", self._w, "normal")
+        self.tk.call("lower", self._w)
+
+    def new_root(self, *a, **k):
+        root(self, *a, **k)
+        self.withdraw()
+        geometry(self, "+0+0")
+
+    def new_top(self, *a, **k):
+        top(self, *a, **k)
+        geometry(self, "+0+0")
+        self.after_idle(lambda: self.winfo_exists() and self.tk.call("lower", self._w))
+    tk.Wm.wm_deiconify = tk.Wm.deiconify = deiconify
+    tk.Tk.__init__, tk.Toplevel.__init__ = new_root, new_top
+
+
+_at_the_left()
+
+
 class AppCase(unittest.TestCase):
     """Werkzeug mit eigenem Ordner und zwei leeren Mods, Beta und öffentliche Fassung. Das Fenster bleibt unsichtbar."""
 

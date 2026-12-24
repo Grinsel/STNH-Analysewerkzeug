@@ -3131,10 +3131,6 @@
   "en": "only these",
   "fi": "vain nämä"
  },
- "Zeigt gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben.": {
-  "en": "Shows reported cases whose files have changed since the report.",
-  "fi": "Näyttää ilmoitetut tapaukset, joiden tiedostot ovat muuttuneet ilmoituksen jälkeen."
- },
  "✗ Noch da: Antwort kopieren": {
   "en": "✗ Still there: copy reply",
   "fi": "✗ Yhä olemassa: kopioi vastaus"
@@ -4291,10 +4287,6 @@
   "en": "Selected drafts:",
   "fi": "Valitut luonnokset:"
  },
- "Mehrere markieren: Strg oder Umschalt + Klick. Es läuft immer nur einer.": {
-  "en": "Select several: Ctrl or Shift + click. Only one runs at a time.",
-  "fi": "Valitse useita: Ctrl tai Vaihto + napsautus. Vain yksi on käynnissä kerrallaan."
- },
  "Keiner der markierten Fälle lässt sich so analysieren: {}.": {
   "en": "None of the selected cases can be analysed this way: {}.",
   "fi": "Yhtäkään valituista tapauksista ei voi analysoida näin: {}."
@@ -4750,5 +4742,37 @@
  "kein Treffer": {
   "en": "no match",
   "fi": "ei osumia"
+ },
+ "Modell:": {
+  "en": "Model:",
+  "fi": "Malli:"
+ },
+ "ohne": {
+  "en": "none",
+  "fi": "ei mitään"
+ },
+ "Ohne Prüfer. Mehrere markieren: Strg oder Umschalt + Klick.": {
+  "en": "No checker. Select several: Ctrl or Shift + click.",
+  "fi": "Ilman tarkistajaa. Valitse useita: Ctrl tai Vaihto + napsautus."
+ },
+ "Zeigt gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben. Das ist keine Analyse und braucht keine KI.": {
+  "en": "Shows reported cases whose files have changed since the report. This is not an analysis and needs no AI.",
+  "fi": "Näyttää ilmoitetut tapaukset, joiden tiedostot ovat muuttuneet ilmoituksen jälkeen. Tämä ei ole analyysi eikä tarvitse tekoälyä."
+ },
+ "Claude als Prüfer": {
+  "en": "Claude as checker",
+  "fi": "Claude tarkistajana"
+ },
+ "1 Entwurf lokal analysieren und Claude prüfen lassen?": {
+  "en": "Analyse 1 draft locally and have Claude check it?",
+  "fi": "Analysoidaanko 1 luonnos paikallisesti ja annetaanko Clauden tarkistaa se?"
+ },
+ "{} Entwürfe lokal analysieren und Claude prüfen lassen?": {
+  "en": "Analyse {} drafts locally and have Claude check them?",
+  "fi": "Analysoidaanko {} luonnosta paikallisesti ja annetaanko Clauden tarkistaa ne?"
+ },
+ "1 Entwurf von Claude analysieren lassen?": {
+  "en": "Have 1 draft analysed by Claude?",
+  "fi": "Annetaanko Clauden analysoida 1 luonnos?"
  }
 }
