@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.15.0 · Stand 24.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.16.0 · Stand 24.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
 Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -212,6 +212,11 @@ wieder rückgängig machen und nicht als Lösung melden.
 - **CSV-Export**: nur die Datei, z. B. für zoom.
 - Erst Englisch vollständig, dann Deutsch.
 - **👁 Vorschau** oder Doppelklick zeigt den Eintrag im Reiter „Texte & Vorschau“.
+
+**Englisch vergleichen mit:** Auswahl aller Sprachen, die es in der Mod gibt. Angezeigt wird immer nur eine, Englisch ist der
+Maßstab. „DE“ in der Tabelle oben steht dann für die gewählte Sprache. Daneben steht, wie viele Texte noch gleich wie Englisch
+sind. Namen und einzelne Wörter zählen dabei nicht, dort ist Gleichheit normal. Ob eine Übersetzung gut oder aktuell ist, sagt
+die Zahl nicht.
 
 **Nur neue**: Sobald es einen Scan der vorigen Mod-Version gibt, zeigt der Haken nur, was seitdem dazugekommen ist. Unten
 steht, wie viele Befunde neu und wie viele behoben sind. Nach jeder neuen Beta also einmal scannen.

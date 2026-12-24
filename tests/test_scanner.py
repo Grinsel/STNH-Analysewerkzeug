@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+import loclang  # noqa: E402
 import scanner  # noqa: E402
 
 
@@ -111,6 +112,44 @@ class Deterministic(unittest.TestCase):
         self.assertEqual(len(outs), 1)
         hint = next(f["hinweis"] for f in json.loads(outs.pop()) if f["key"] == "tech_family_x")
         self.assertIn("tech_family_a", hint)
+
+
+
+class OtherLanguage(unittest.TestCase):
+    """Dieselbe Prüfung für eine andere Sprache als Deutsch."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.mod = Path(self.tmp.name)
+        texts = {"english": {"a": "This is the first text", "b": "This is the second text", "c": "This is the third text", "NAME_x": "Foo"},
+                 "russian": {"a": "Pervyj tekst", "b": "This is the second text", "NAME_x": "Foo"},
+                 "german": {"a": "Das ist der erste Text", "b": "Zwei", "c": "Drei"}}
+        for lang, entries in texts.items():
+            d = self.mod / "localisation" / lang
+            d.mkdir(parents=True)
+            (d / f"t_l_{lang}.yml").write_text(f"l_{lang}:\n" + "".join(f' {k}:0 "{v}"\n' for k, v in entries.items()), encoding="utf-8-sig")
+        (self.mod / "localisation" / "replace").mkdir()
+        (self.mod / "common").mkdir()
+
+    def test_available(self):
+        self.assertEqual(loclang.available(self.mod), ["german", "russian"])
+        self.assertEqual(loclang.available(self.mod / "fehlt"), [])
+        self.assertEqual((loclang.name("klingon_two"), loclang.code("klingon_two")), ("Klingon Two", "KL"))
+
+    def test_only_the_chosen_language_counts(self):
+        index = []
+        found = {(f.status, f.key): f for f in scanner.analyse(self.mod, index_out=index, lang="russian")}
+        self.assertEqual(set(found), {("FEHLT_DE", "c"), ("UNUEBERSETZT", "b")})
+        self.assertIn("Russisch", found["FEHLT_DE", "c"].hinweis)
+        self.assertEqual(index[0].compared, 3)                       # NAME_x: Eigennamen bleiben gleich
+        self.assertEqual(index[0].entries["german"]["c"].text, "Drei")    # für den Rest des Werkzeugs
+        self.assertNotIn("russian", index[0].lower)
+
+    def test_labels(self):
+        self.assertEqual(loclang.adapt("Fehlt EN + DE", "russian"), "Fehlt EN + RU")
+        self.assertEqual(loclang.adapt("German entry missing", "braz_por"), "Brazilian Portuguese entry missing")
+        self.assertEqual(loclang.adapt("DE fehlt", "german"), "DE fehlt")
 
 
 if __name__ == "__main__":

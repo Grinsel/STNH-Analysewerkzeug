@@ -41,6 +41,7 @@ import lang
 import locate
 import modnews
 import savediff
+import loclang
 import logpage
 import logs
 import pages
@@ -49,7 +50,7 @@ import textpage
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.15.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.16.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -229,27 +230,27 @@ def split_answer(text: str) -> tuple[str, str]:
 # Lokalisierung: Kontext, Bugreport, Prompt
 # --------------------------------------------------------------------------
 
-def build_context(f: scanner.Finding, index: scanner.LocIndex | None, mod_root: Path) -> dict:
+def build_context(f: scanner.Finding, index: scanner.LocIndex | None, mod_root: Path, lang2: str = "german") -> dict:
     ctx = {"snippet": "", "snippet_line": 0, "loc": [], "similar": []}
     if f.file:
         radius = 4 if f.file.startswith("localisation") else 12
         ctx["snippet"], ctx["snippet_line"] = read_snippet(mod_root / f.file, f.line, radius)
     if index:
-        for lang in scanner.LANGS:
+        for lang in ("english", lang2):
             e = index.entries.get(lang, {}).get(f.key)
             ctx["loc"].append(f'[{lang}, {e.source}] {e.file}:{e.line}\n  {e.key}: "{e.text}"' if e
                               else f"[{lang}] – kein Eintrag –")
         for k in similar_keys(index, f.key):
             e = index.entries["english"][k]
-            d = index.entries.get("german", {}).get(k)
+            d = index.entries.get(lang2, {}).get(k)
             ctx["similar"].append(f'{k}  ({e.source}: {e.file})\n  EN: "{e.text[:120]}"'
-                                  + (f'\n  DE: "{d.text[:120]}"' if d else "\n  DE: – fehlt –"))
+                                  + (f'\n  {loclang.code(lang2)}: "{d.text[:120]}"' if d else f"\n  {loclang.code(lang2)}: – fehlt –"))
     return ctx
 
 
-def report_de(fs: list[scanner.Finding], version: str, ctx: dict | None) -> str:
+def report_de(fs: list[scanner.Finding], version: str, ctx: dict | None, lang2: str = "german") -> str:
     f = fs[0]
-    lines = [f"Lokalisierung: {STATUS_INFO[f.status][0]}", ""]
+    lines = [f"Lokalisierung: {loclang.adapt(STATUS_INFO[f.status][0], lang2)}", ""]
     if len(fs) == 1:
         lines += [f"Schlüssel: {f.key}", f"Kategorie: {f.kategorie}", f"Fundstelle: {f.file}, Zeile {f.line}",
                   f"Befund: {f.hinweis}"]
@@ -261,15 +262,15 @@ def report_de(fs: list[scanner.Finding], version: str, ctx: dict | None) -> str:
         lines += ["", "Vermutete Ursache: Der Schlüssel wird im Skript verwendet, ist aber in keiner "
                       "Lokalisierungsdatei (Mod oder Vanilla) definiert. Im Spiel erscheint deshalb der rohe "
                       "Schlüssel oder ein leerer Text.",
-                  "Lösung: Eintrag in localisation/english/… und localisation/german/… ergänzen."]
+                  f"Lösung: Eintrag in localisation/english/… und localisation/{lang2}/… ergänzen."]
     if version:
         lines += ["", f"Version: {version}"]
     return "\n".join(lines)
 
 
-def report_en(fs: list[scanner.Finding], version: str, ctx: dict | None) -> str:
+def report_en(fs: list[scanner.Finding], version: str, ctx: dict | None, lang2: str = "german") -> str:
     f = fs[0]
-    out = [f"**[Localisation] {STATUS_EN[f.status]}**"]
+    out = [f"**[Localisation] {loclang.adapt(STATUS_EN[f.status], lang2)}**"]
     if len(fs) == 1:
         out += [f"**Key:** `{f.key}`", f"**Category:** {kat_en(f.kategorie)}",
                 f"**Referenced in:** `{f.file}` line {f.line}"]
@@ -281,16 +282,16 @@ def report_en(fs: list[scanner.Finding], version: str, ctx: dict | None) -> str:
         out.append(f"**{len(fs)} keys affected:**")
         out += [f"- `{x.key}` – `{x.file}` line {x.line}" for x in fs]
     if f.status in ("FEHLT_BEIDE", "FEHLT_BESCHREIBUNG"):
-        out.append("**Suggested fix:** add the missing key(s) to `localisation/english/` (and `localisation/german/`).")
+        out.append(f"**Suggested fix:** add the missing key(s) to `localisation/english/` (and `localisation/{lang2}/`).")
     elif f.status == "DATEI":
         out.append(f"**Details:** {f.hinweis}")
     elif f.status in ("VERWEIS", "ROHNAME") and len(fs) == 1:
         if f.text_de:
-            out.append(f"**German text:** {f.text_de[:300]}")
+            out.append(f"**{loclang.english(lang2)} text:** {f.text_de[:300]}")
         if f.text_en:
             out.append(f"**English text:** {f.text_en[:300]}")
     elif f.status == "DOPPELT" and len(fs) == 1 and f.text_de:      # Englisch steht schon oben
-        out.append(f"**German text:** {f.text_de[:400]}")
+        out.append(f"**{loclang.english(lang2)} text:** {f.text_de[:400]}")
     if version:
         out.append(f"**Version:** {version}")
     text = "\n".join(out)
@@ -299,13 +300,13 @@ def report_en(fs: list[scanner.Finding], version: str, ctx: dict | None) -> str:
     return text
 
 
-def build_loc_prompt(f: scanner.Finding, ctx: dict) -> str:
+def build_loc_prompt(f: scanner.Finding, ctx: dict, lang2: str = "german") -> str:
     return f"""Du bist Experte für Stellaris-Modding (Paradox-Skript, Lokalisierung in YAML) und hilfst bei der
 Fehleranalyse der Mod "Star Trek New Horizons" (STNH).
 {bugsearch.load_rules()}
 
 Ein Scanner hat folgenden Befund gemeldet:
-- Status: {f.status} ({STATUS_INFO[f.status][0]})
+- Status: {f.status} ({loclang.adapt(STATUS_INFO[f.status][0], lang2)})
 - Schlüssel: {f.key}
 - Kategorie: {f.kategorie}
 - Fundstelle: {f.file}, Zeile {f.line}
@@ -324,7 +325,7 @@ Verwandte, vorhandene Schlüssel:
 
 Aufgabe:
 1. Erkläre die wahrscheinliche Ursache. Bewerte auch, ob es ein Fehlalarm des Scanners sein kann.
-2. Schlage eine konkrete Lösung vor, mit fertigen YAML-Zeilen für english und german
+2. Schlage eine konkrete Lösung vor, mit fertigen YAML-Zeilen für english und {lang2}
    (Format: ` SCHLÜSSEL:0 "Text"`). Leite den Text aus verwandten Schlüsseln ab, wenn möglich.
 3. Schreibe einen kurzen Bugreport auf Englisch für das Discord-Bugforum (höchstens 1500 Zeichen, Discord-Markdown).
 
@@ -474,6 +475,7 @@ class App(tk.Tk):
         self.cmb_reviewer.configure(values=[tr(x) for x in self.REVIEWERS])
         self.cmb_reviewer.current(self.REVIEWERS.index(rev))
         # Listen neu füllen: ihre Zeilen enthalten übersetzte Wörter
+        self._refresh_loc_langs()
         self._fill_tree()
         for iid in self.bug_tree.get_children():
             self.bug_tree.set(iid, "art", tr(self.bug_hits[int(iid)].art))
@@ -904,6 +906,15 @@ class App(tk.Tk):
         flt.pack(fill="x", pady=(0, 6))
         self.btn_scan = ttk.Button(flt, text="▶  Scannen", style="Accent.TButton", command=self.start_scan)
         self.btn_scan.pack(side="left", padx=(0, 14))
+        ttk.Label(flt, text="Englisch vergleichen mit:").pack(side="left")
+        self.loc_langs = loclang.available(Path(self.cfg["mod_root"])) or ["german"]
+        self.scan_lang = self.cfg.get("loc_lang", "german") if self.cfg.get("loc_lang") in self.loc_langs else self.loc_langs[0]
+        self.cmb_loc = ttk.Combobox(flt, state="readonly", width=22, postcommand=self._refresh_loc_langs)
+        self.cmb_loc.pack(side="left", padx=(4, 14))
+        self.cmb_loc.bind("<<ComboboxSelected>>", lambda e: self._loc_lang_chosen())
+        self.var_loc_stat = tk.StringVar()
+        ttk.Label(flt, textvariable=self.var_loc_stat, style="Muted.TLabel").pack(side="left")
+        self._refresh_loc_langs()
         checks = ttk.Frame(page)          # eigene Zeile: auf Englisch und Finnisch passt sonst nicht alles auf 1920 px
         checks.pack(fill="x", pady=(0, 6))
         self.status_vars: dict[str, tk.BooleanVar] = {}
@@ -1033,18 +1044,42 @@ class App(tk.Tk):
     # ======================================================================
     # Lokalisierung
     # ======================================================================
+    def _refresh_loc_langs(self):
+        """Auswahl aus den Sprachordnern der Mod, Namen in der Sprache des Werkzeugs."""
+        self.loc_langs = loclang.available(Path(self.cfg["mod_root"])) or ["german"]
+        if self.scan_lang not in self.loc_langs:
+            self.scan_lang = self.loc_langs[0]
+        self.cmb_loc.configure(values=[tr(loclang.name(x)) for x in self.loc_langs])
+        self.cmb_loc.current(self.loc_langs.index(self.scan_lang))
+
+    def _loc_lang_chosen(self):
+        lang2 = self.loc_langs[self.cmb_loc.current()]
+        if self._busy:
+            self._refresh_loc_langs()                         # während eines Laufs bleibt die Sprache
+            return
+        if lang2 == self.scan_lang:
+            return
+        self.scan_lang = self.cfg["loc_lang"] = lang2
+        save_config(self.cfg)
+        if self.findings:
+            self.start_scan()                                 # angezeigt wird immer nur eine Sprache
+
+    def _status_label(self, status: str) -> str:
+        return loclang.adapt(STATUS_INFO[status][0], self.scan_lang)
+
     def start_scan(self):
         mod, game = self._paths()
         if not (mod / "localisation").is_dir():
             messagebox.showerror("Mod-Ordner", f"Kein localisation-Ordner gefunden in:\n{mod}")
             return
         self._set_busy(True, "Scanne …")
+        lang2 = self.scan_lang
 
         def work():
             idx: list = []
             try:
                 res = scanner.analyse(mod, game, lambda n, t, msg="": self.q.put(("info", f"{msg} {n}/{t}" if t else msg)),
-                                      index_out=idx)
+                                      index_out=idx, lang=lang2)
                 self.index = idx[0] if idx else None
                 self.search = bugsearch.ModSearch(mod, self.index, game) if self.index else None
                 self.q.put(("scan_done", (res, read_beta_version(mod))))
@@ -1058,12 +1093,19 @@ class App(tk.Tk):
         for f in self.findings:
             counts[f.status] = counts.get(f.status, 0) + 1
         for st, cb in self.status_checks.items():
-            cb.configure(text=f"{STATUS_INFO[st][0]} ({counts[st]})")
+            cb.configure(text=f"{self._status_label(st)} ({counts[st]})")
+        self._show_loc_stat(counts)
         text = f"{len(self.findings)} Befunde · {self.version or 'Version unbekannt'}"
         if note := self._compare_scan():
             text += " · " + note
         self._set_busy(False, text)
         self.apply_filter()
+
+    def _show_loc_stat(self, counts: dict[str, int]):
+        """Wie viel ist noch nicht übersetzt? Namen und einzelne Wörter zählen nicht, dort ist Gleichheit normal."""
+        total, same = self.index.compared if self.index else 0, counts.get("UNUEBERSETZT", 0)
+        self.var_loc_stat.set("" if not total else f"{loclang.name(self.scan_lang)}: {same} von {total} Texten gleich wie Englisch "
+                              f"({100 * same / total:.0f} %), {counts.get('FEHLT_DE', 0)} fehlen")
 
     @staticmethod
     def _scan_id(f: scanner.Finding) -> str:
@@ -1072,10 +1114,11 @@ class App(tk.Tk):
     def _compare_scan(self) -> str:
         """Mit dem Scan der vorigen Mod-Version vergleichen und diesen Stand merken."""
         ver, now = pages.rp.mod_hash(self.version), time.time()
-        ids = {self._scan_id(f): f"{STATUS_INFO[f.status][0]}: {f.key}" for f in self.findings}
+        ids = {self._scan_id(f): f"{self._status_label(f.status)}: {f.key}" for f in self.findings}
+        kind = "scan" if self.scan_lang == "german" else f"scan-{self.scan_lang}"
         tool = str(zlib.crc32(Path(scanner.__file__).read_bytes()))      # ein geänderter Scanner findet andere Dinge
-        base = self.stands.before("scan", ver, now, tool) if ver else {}
-        self.stands.put("scan", ver, ids, now, tool=tool)
+        base = self.stands.before(kind, ver, now, tool) if ver else {}
+        self.stands.put(kind, ver, ids, now, tool=tool)
         self._scan_old = base.get("ids") if base else None
         self.chk_scan_new.configure(state="normal" if base else "disabled")
         if not base:
@@ -1100,7 +1143,7 @@ class App(tk.Tk):
         self.tree.delete(*self.tree.get_children())
         for i, f in enumerate(self.visible[:20000]):
             self.tree.insert("", "end", iid=str(i), tags=(f.status,),
-                             values=(tr(STATUS_INFO[f.status][0]), f.key, tr(f.kategorie), f"{f.file} : {f.line}"))
+                             values=(tr(self._status_label(f.status)), f.key, tr(f.kategorie), f"{f.file} : {f.line}"))
 
     def sort_by(self, col):
         keyf = {"status": lambda f: STATUS_INFO[f.status][3], "key": lambda f: f.key.lower(),
@@ -1118,12 +1161,12 @@ class App(tk.Tk):
         if not fs:
             return
         f = fs[0]
-        ctx = build_context(f, self.index, Path(self.var_mod.get()))
+        ctx = build_context(f, self.index, Path(self.var_mod.get()), self.scan_lang)
         self._ctx = ctx
         t = self.txt_detail
         t.delete("1.0", "end")
         t.insert("end", f"{f.key}\n", "head")
-        t.insert("end", f"{tr(STATUS_INFO[f.status][0])} · {tr(f.kategorie)}\n{tr(f.hinweis)}\n\n")
+        t.insert("end", f"{tr(self._status_label(f.status))} · {tr(f.kategorie)}\n{tr(f.hinweis)}\n\n")
         t.insert("end", f"{f.file}  (Zeile {f.line})\n", "head")
         start = int(t.index("end-1c").split(".")[0])
         t.insert("end", ctx["snippet"] + "\n\n")
@@ -1136,7 +1179,7 @@ class App(tk.Tk):
         t.insert("end", tr("Verwandte vorhandene Schlüssel") + "\n", "head")
         t.insert("end", ("\n".join(ctx["similar"]) or tr("(keine)")) + "\n")
 
-        de, en = report_de(fs, self.version, ctx), report_en(fs, self.version, ctx)
+        de, en = report_de(fs, self.version, ctx, self.scan_lang), report_en(fs, self.version, ctx, self.scan_lang)
         if len(fs) == 1 and f.key in self.analyses:
             ai_full, ai_en = self.analyses[f.key]
             de = de + "\n\n— KI-Analyse —\n" + split_answer(ai_full)[0]
@@ -1148,13 +1191,14 @@ class App(tk.Tk):
     def export_csv(self):
         if not self.visible:
             return
-        p = filedialog.asksaveasfilename(defaultextension=".csv", initialfile="stnh_lokalisierung.csv",
+        p = filedialog.asksaveasfilename(defaultextension=".csv", initialfile=f"stnh_lokalisierung_{self.scan_lang}.csv",
                                          filetypes=[("CSV", "*.csv")])
         if not p:
             return
         with open(p, "w", newline="", encoding="utf-8-sig") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(self.visible[0].as_dict()), delimiter=";")
-            w.writeheader()
+            fields = list(self.visible[0].as_dict())
+            w = csv.DictWriter(fh, fieldnames=fields, delimiter=";")
+            w.writerow({k: f"text_{loclang.code(self.scan_lang).lower()}" if k == "text_de" else k for k in fields})
             for f in self.visible:
                 w.writerow(f.as_dict())
         self.var_info.set(f"{len(self.visible)} Zeilen exportiert: {p}")
@@ -1169,29 +1213,29 @@ class App(tk.Tk):
         self._set_text(self.txt_desc, f"Lokalisierung – Sammelbericht ({len(self.visible)} Einträge)")
         folder = APP_DIR / "bugreports" / "_anhang"
         folder.mkdir(parents=True, exist_ok=True)
-        path = folder / f"localisation_{time.strftime('%Y-%m-%d_%H%M')}.csv"
+        path = folder / f"localisation_{self.scan_lang}_{time.strftime('%Y-%m-%d_%H%M')}.csv"
         with open(path, "w", newline="", encoding="utf-8-sig") as fh:
             w = csv.writer(fh, delimiter=";")
-            w.writerow(["status", "key", "category", "file", "line", "english", "german", "note"])
+            w.writerow(["status", "key", "category", "file", "line", "english", self.scan_lang, "note"])
             for f in self.visible:
-                w.writerow([STATUS_EN[f.status], f.key, kat_en(f.kategorie), f.file, f.line, f.text_en, f.text_de,
+                w.writerow([loclang.adapt(STATUS_EN[f.status], self.scan_lang), f.key, kat_en(f.kategorie), f.file, f.line, f.text_en, f.text_de,
                             f.hinweis])
         counts: dict[str, int] = {}
         files: dict[str, int] = {}
         for f in self.visible:
             counts[f.status] = counts.get(f.status, 0) + 1
             files[f.file.split("/")[-1]] = files.get(f.file.split("/")[-1], 0) + 1
-        lines = [f"- {STATUS_EN[k]}: **{v}**" for k, v in sorted(counts.items(), key=lambda kv: STATUS_INFO[kv[0]][3])]
+        lines = [f"- {loclang.adapt(STATUS_EN[k], self.scan_lang)}: **{v}**" for k, v in sorted(counts.items(), key=lambda kv: STATUS_INFO[kv[0]][3])]
         top = sorted(files.items(), key=lambda kv: -kv[1])[:6]
-        problem = ("Automated localisation check of the current beta (script references vs. english/german "
+        problem = (f"Automated localisation check of the current beta (script references vs. english/{self.scan_lang} "
                    "localisation files).\n" + "\n".join(lines) +
                    "\n\nMost affected files: " + ", ".join(f"`{n}` ({c})" for n, c in top) +
-                   "\n\nFull list with file, line, English and German text in the attached CSV.")
+                   "\n\nFull list with file, line, English and " + loclang.english(self.scan_lang) + " text in the attached CSV.")
         rp_ = self.report_page
         rp_.clear()
         rp_.fill_auto()
         rp_.vars["title"].set(f"Localisation: {len(self.visible)} issues (missing / broken keys)")
-        rp_.vars["what_where"].set("localisation/english, localisation/german")
+        rp_.vars["what_where"].set(f"localisation/english, localisation/{self.scan_lang}")
         areas = self.cfg.get("zustaendig", {})
         rp_.vars["area"].set(f"loc ({areas['loc']})" if "loc" in areas else "")
         rp_._set(rp_.txt["problem"], problem)
@@ -1222,9 +1266,9 @@ class App(tk.Tk):
             messagebox.showinfo("KI-Analyse", "Bitte genau einen Eintrag auswählen.")
             return
         f = fs[0]
-        ctx = self._ctx or build_context(f, self.index, Path(self.var_mod.get()))
+        ctx = self._ctx or build_context(f, self.index, Path(self.var_mod.get()), self.scan_lang)
         if engine == "copy":
-            self.copy_prompt(build_loc_prompt(f, ctx))
+            self.copy_prompt(build_loc_prompt(f, ctx, self.scan_lang))
             return
         self.nb.select(1)
 
@@ -1233,10 +1277,10 @@ class App(tk.Tk):
             self.analyses[f.key] = (text, en)
             cur = self.selected()
             if cur and cur[0].key == f.key:
-                self._set_text(self.txt_de, report_de(cur, self.version, ctx) + "\n\n— KI-Analyse —\n" + de)
+                self._set_text(self.txt_de, report_de(cur, self.version, ctx, self.scan_lang) + "\n\n— KI-Analyse —\n" + de)
                 if en:
                     self._set_text(self.txt_en, en)
-        self.run_ai(engine, build_loc_prompt(f, ctx), self.txt_ai, self.badge_loc, done)
+        self.run_ai(engine, build_loc_prompt(f, ctx, self.scan_lang), self.txt_ai, self.badge_loc, done)
 
     # ======================================================================
     # Fehlersuche

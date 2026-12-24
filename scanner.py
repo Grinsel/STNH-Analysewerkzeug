@@ -20,6 +20,8 @@ import re
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
+import loclang
+
 LANGS = ("english", "german")
 
 # --------------------------------------------------------------------------
@@ -65,6 +67,7 @@ class LocIndex:
     lower: dict[str, dict[str, str]] = field(default_factory=dict)          # lang -> key.lower() -> key
     file_issues: list[Finding] = field(default_factory=list)
     duplicates: dict[tuple[str, str], list[LocEntry]] = field(default_factory=dict)   # (Sprache, Schlüssel), nur Mod
+    compared: int = 0                                     # englische Mod-Texte, bei denen Gleichheit auffiele
     vanilla_refs: set[str] = field(default_factory=set)   # $…$-Verweise aller Vanilla-Texte, kleingeschrieben
 
 
@@ -152,9 +155,9 @@ def load_loc_dir(root: Path, lang: str, source: str, index: LocIndex) -> None:
             lower.setdefault(key.lower(), key)
 
 
-def build_loc_index(mod_root: Path, game_root: Path | None) -> LocIndex:
-    index = LocIndex()
-    for lang in LANGS:
+def build_loc_index(mod_root: Path, game_root: Path | None, langs=LANGS, index: LocIndex | None = None) -> LocIndex:
+    index = index or LocIndex()
+    for lang in langs:
         if game_root:
             load_loc_dir(game_root, lang, "vanilla", index)
         load_loc_dir(mod_root, lang, "mod", index)
@@ -428,7 +431,8 @@ def script_object_names(*roots: Path) -> set[str]:
     return names
 
 
-def check_text_quality(index: "LocIndex", only_mod: bool = True, extra_known: set[str] | None = None) -> list[Finding]:
+def check_text_quality(index: "LocIndex", only_mod: bool = True, extra_known: set[str] | None = None,
+                       lang2: str = "german") -> list[Finding]:
     """Verweise $schlüssel$ auf nicht vorhandene Schlüssel und rohe Modifier-Namen als Text.
     extra_known: weitere gültige Namen (Skriptobjekte, von Vanilla benutzte Verweise), alles kleingeschrieben."""
     out: list[Finding] = []
@@ -437,7 +441,7 @@ def check_text_quality(index: "LocIndex", only_mod: bool = True, extra_known: se
     for lang in index.lower.values():
         known_low |= set(lang)
     seen: set[tuple[str, str, str]] = set()
-    for lang in ("english", "german"):
+    for lang in ("english", lang2):
         for key, e in index.entries.get(lang, {}).items():
             if only_mod and e.source != "mod":
                 continue
@@ -451,13 +455,13 @@ def check_text_quality(index: "LocIndex", only_mod: bool = True, extra_known: se
                 seen.add((key, lang, name))
                 out.append(Finding("VERWEIS", key, f"Textverweis ({lang})", e.file, e.line,
                                    text_en=index.entries.get("english", {}).get(key, e).text if lang == "english" else "",
-                                   text_de=e.text if lang == "german" else "",
+                                   text_de=e.text if lang != "english" else "",
                                    hinweis=f"Der Text bindet ${name}$ ein, diesen Schlüssel gibt es nicht – "
                                            f"im Spiel bleibt die Stelle leer."))
             if AUTONAME.match(e.text.strip()):
                 out.append(Finding("ROHNAME", key, f"Text ({lang})", e.file, e.line,
                                    text_en=e.text if lang == "english" else "",
-                                   text_de=e.text if lang == "german" else "",
+                                   text_de=e.text if lang != "english" else "",
                                    hinweis="Der Text ist ein automatisch gebildeter englischer Modifier-Name "
                                            "(Platzhalter), kein echter Text."))
     return out
@@ -475,27 +479,29 @@ def check_duplicates(index: "LocIndex") -> list[Finding]:
         both = " ≠ ".join(f"“{e.text[:120]}” ({e.file}:{e.line})" for e in (first, other))
         out.append(Finding("DOPPELT", key, f"Text ({lang})", other.file, other.line,
                            text_en=both if lang == "english" else "",
-                           text_de=both if lang == "german" else "",
+                           text_de=both if lang != "english" else "",
                            hinweis=f"Der Schlüssel steht schon in {first.file}:{first.line}, dort mit anderem Text. "
                                    f"Welcher Text erscheint, entscheidet das Spiel beim Laden – einen Eintrag entfernen."))
     return out
 
 
 def analyse(mod_root: str | Path, game_root: str | Path | None = None, progress=None,
-            index_out: list | None = None) -> list[Finding]:
-    """index_out: optionale Liste, in die der LocIndex für die Detailansicht gelegt wird."""
+            index_out: list | None = None, lang: str = "german") -> list[Finding]:
+    """index_out: optionale Liste, in die der LocIndex für die Detailansicht gelegt wird.
+    lang: Sprache, die mit Englisch verglichen wird. Finding.text_de enthält dann deren Text."""
+    named = loclang.name(lang)
     mod_root = Path(mod_root)
     game_root = Path(game_root) if game_root else None
 
     if progress:
         progress(0, 0, "Lese Lokalisierung …")
-    index = build_loc_index(mod_root, game_root)
+    index = build_loc_index(mod_root, game_root, ("english", lang))
     if index_out is not None:
         index_out.append(index)
     en = index.entries.get("english", {})
-    de = index.entries.get("german", {})
+    de = index.entries.get(lang, {})
     en_low = index.lower.get("english", {})
-    de_low = index.lower.get("german", {})
+    de_low = index.lower.get(lang, {})
 
     findings: list[Finding] = list(index.file_issues)
 
@@ -582,12 +588,13 @@ def analyse(mod_root: str | Path, game_root: str | Path | None = None, progress=
             continue
         if is_desc:
             findings.append(Finding("FEHLT_BESCHREIBUNG", r.key, r.kategorie, r.file, r.line,
-                                    hinweis="Beschreibungstext fehlt in EN und DE. Kann Absicht sein – im Spiel prüfen, ob ein roher Schlüssel im Tooltip erscheint."))
+                                    hinweis=f"Beschreibungstext fehlt in EN und {loclang.code(lang)}. Kann Absicht sein – im Spiel prüfen, ob ein roher Schlüssel im Tooltip erscheint."))
         else:
             sib = sibling(r.key)
             sim = similar(r.key)
             findings.append(Finding("FEHLT_BEIDE", r.key, r.kategorie, r.file, r.line,
-                                    hinweis="Im Skript verwendet, aber weder englischer noch deutscher Text vorhanden."
+                                    hinweis=("Im Skript verwendet, aber weder englischer noch deutscher Text vorhanden." if lang == "german" else
+                                             f"Im Skript verwendet, aber weder auf Englisch noch auf {named} ein Text vorhanden.")
                                     + (f" Ähnlicher vorhandener Schlüssel: {sim} – Tippfehler/Copy-Paste?" if sim else "")
                                     + (f" Beleg: Das Gegenstück {sib} hat einen Text – hier fehlt er sehr "
                                        f"wahrscheinlich wirklich." if sib else
@@ -596,22 +603,28 @@ def analyse(mod_root: str | Path, game_root: str | Path | None = None, progress=
     if progress:
         progress(0, 0, "Prüfe Textverweise …")
     extra = script_object_names(mod_root, game_root)
-    findings += check_text_quality(index, extra_known=extra)
+    findings += check_text_quality(index, extra_known=extra, lang2=lang)
     findings += check_duplicates(index)
     rohname = {f.key for f in findings if f.status == "ROHNAME"}
 
-    # Vergleich EN <-> DE (nur Schlüssel, die die Mod selbst definiert)
+    # Vergleich EN <-> Sprache (nur Schlüssel, die die Mod selbst definiert)
     for key, e in en.items():
         if e.source != "mod":
             continue
+        index.compared += not _is_trivial(key, e.file, e.text)
         d = de.get(key)
         if d is None:
             findings.append(Finding("FEHLT_DE", key, "Übersetzung", e.file, e.line, text_en=e.text,
-                                    hinweis="Englischer Text vorhanden, deutscher fehlt."))
+                                    hinweis="Englischer Text vorhanden, deutscher fehlt." if lang == "german" else
+                                    f"Englischer Text vorhanden, auf {named} fehlt er."))
         elif d.text == e.text and key not in rohname and not _is_trivial(key, d.file, e.text):
             findings.append(Finding("UNUEBERSETZT", key, "Übersetzung", d.file, d.line,
                                     text_en=e.text, text_de=d.text,
-                                    hinweis="Deutscher Eintrag ist identisch mit dem englischen."))
+                                    hinweis="Deutscher Eintrag ist identisch mit dem englischen." if lang == "german" else
+                                    f"Der Eintrag auf {named} ist identisch mit dem englischen."))
+    if lang != "german" and index_out is not None:      # der Rest des Werkzeugs arbeitet weiter mit Englisch und Deutsch
+        index.lower.pop(lang, None)
+        build_loc_index(mod_root, game_root, ("german",), index)
     return findings
 
 
@@ -621,9 +634,10 @@ if __name__ == "__main__":
     ap.add_argument("mod")
     ap.add_argument("--game", default=None)
     ap.add_argument("--csv", default=None)
+    ap.add_argument("--lang", default="german", help="Ordnername der Sprache, z. B. russian")
     a = ap.parse_args()
     t0 = time.time()
-    res = analyse(a.mod, a.game, lambda n, t, msg="": print(f"\r{msg} {n}/{t}", end="", file=sys.stderr))
+    res = analyse(a.mod, a.game, lambda n, t, msg="": print(f"\r{msg} {n}/{t}", end="", file=sys.stderr), lang=a.lang)
     print(file=sys.stderr)
     print(collections.Counter(f.status for f in res), f"{time.time() - t0:.1f} s")
     if a.csv:
