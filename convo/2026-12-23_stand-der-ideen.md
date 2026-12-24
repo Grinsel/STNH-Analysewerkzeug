@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Spock: entscheidet, was als Nächstes kommt)
+Status: offen (Grinsel: Punkte unter „Als Nächstes“ der Reihe nach)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,7 +13,10 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Zurzeit nichts. Spock gibt neue Punkte frei.
+| Nr. | Punkt | Was | Stand |
+|---|---|---|---|
+| 1 | F6 | Anfänger-Modus: Getippter Text bleibt erhalten, wenn man vor „Weiter“ die Stufe wechselt oder das Werkzeug schließt | neu |
+| 2 | G12 | Absturzbericht: alte Einträge löschen, Version bei jedem Programmfehler | neu |
 
 ### Später
 
@@ -26,6 +29,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | B5 | Fehlende Bilder und Icons in der ganzen Mod | offen |
 | D3 | Übersicht nach dem Spielen | offen |
 | E5 | Vor jedem Aufruf zeigen, was an Claude geht | offen |
+| G13 | Werkzeug auch für Spieler der öffentlichen Fassung aus dem Steam-Workshop, vor allem im Anfänger-Modus | neu, siehe unten |
 
 ### Nur bei Bedarf
 
@@ -47,6 +51,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | A4 (ruht) | Direkt senden per Webhook | Der Beitrag gehört dann dem Webhook. Spock könnte ihn nicht mehr selbst löschen. |
 | A5 | Warteschlange für mehrere Berichte | Ohne Webhook wird jeder Bericht von Hand eingefügt, sie spart also nichts. Angefangene Berichte zeigt „Meldungen“ mit dem Filter „Entwurf“. |
 | C4 | Screenshot im Werkzeug markieren und schwärzen | Das machen die Tester schon beim Aufnehmen selbst, z. B. im Snipping Tool. |
+| Epic Games | Stellaris aus dem Epic-Store unterstützen | Mods laufen dort nach Spocks Erfahrung nicht zuverlässig. G13 gilt nur für Steam. |
 | E2 | Claude bekommt nur Text | Claude findet Ursachen oft erst, weil er in Mod und Grundspiel nachliest. Er darf nur lesen. Wer das nicht möchte, nimmt die lokale KI oder den Anfänger-Modus. |
 
 ### Fertig
@@ -110,6 +115,24 @@ danach Spanisch und Französisch. Vorher klären: Wer pflegt die russische Fassu
   Das Werkzeug müsste den `gamestate` entpackt dazulegen. Im geprüften Fall sind das rund 150 MB je Spielstand, also später wieder aufräumen.
 - **Vorschlag dazu (Claude für Spock):** Nennt ein Fall Technologien, schaut das Werkzeug selbst im Spielstand nach, ob sie erforscht sind,
   und gibt das als gesicherten Befund mit.
+
+### Zu G13: Öffentliche Fassung aus dem Steam-Workshop
+
+**Wunsch von Spock:** Auch wer die normale Mod spielt, soll Fehler melden können. Dafür gibt es ein eigenes Bug-Forum. Noch nicht bauen.
+
+- **Ort:** `…\steamapps\workshop\content\281990\688086068`. 281990 ist die Nummer von Stellaris bei Steam, 688086068 die von STNH. Beide sind
+  bei allen gleich. Nur der Teil davor hängt davon ab, wo die Steam-Bibliothek liegt.
+- **Geht schon** (mit 1.25.0 an der Workshop-Fassung vom Dezember geprüft): Sie wird als STNH erkannt, die Mod-Version wird gelesen
+  (`NHV 1226 The Undiscovered Country - (287b59)`), die Spielversion auch. Lokalisierung und Skripte lassen sich lesen. Laut `locate.py` findet
+  das Werkzeug den Ordner über die `.mod`-Dateien, auch in anderen Steam-Bibliotheken.
+- **Fehlt:**
+  - Auswahl „Beta / öffentliche Fassung“. Sind beide da, nimmt das Werkzeug heute immer die Beta.
+  - Den Ordner auch direkt in den Steam-Bibliotheken suchen, falls die `.mod`-Datei fehlt.
+  - Hinweis, wenn Spiel und Mod nicht zusammenpassen. Die Mod nennt ihre Spielversion in `descriptor.mod` (`supported_version`).
+  - Im Workshop gibt es keinen Git-Verlauf. „Spielstand begonnen mit“, „Mod-Versionen“ und „Bitte nachtesten“ gehen dort nicht und sollten
+    das verständlich sagen oder ausgeblendet sein.
+  - Texte, die fest vom Beta-Forum sprechen.
+- **Offen:** Wie heißt das öffentliche Forum, und welche Angaben will es im Bericht?
 
 ### Zu G1: Andere KI
 

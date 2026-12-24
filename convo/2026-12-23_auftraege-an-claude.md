@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: Pull Requests 18 bis 24 der Reihe nach übernehmen, danach neue Punkte freigeben)
+Status: offen (wartet auf Grinsel: F6, dann G12)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -428,3 +428,25 @@ Danke für die Tests und die genauen Fehlerberichte. Die sieben Aufträge kommen
 **Aufgefallen, nicht gebaut:** Wer im Anfänger-Modus tippt und vor „Weiter“ die Stufe wechselt oder das Werkzeug schließt, verliert den Text.
 Soll ich das beheben?
 Antwort:
+
+### 2026-12-24 · Spock (eingetragen von Claude für Spock), zweite Runde
+
+Pull Requests 18 bis 24 sind übernommen, Version 1.25.0 läuft.
+
+**Getestet, geht:** Fall löschen, Archivieren ohne Kopie, Claude liest den Spielstand aus dem Fallordner (mit echtem Claude und zwei großen
+Spielständen), großes Rückfragefenster, Einstellungen mit allen Designs, Absturzbericht über 🩺 und die Nachfrage beim Start nach einem harten Ende.
+
+**Antwort auf deine Frage:** Ja, bitte beheben.
+
+**Neue Aufträge**, bitte in dieser Reihenfolge und nur diese:
+
+1. **F6 Getippter Text im Anfänger-Modus:** Wer tippt und vor „Weiter“ die Stufe wechselt, findet den Text danach in den Feldern der anderen
+   Stufe. Wer das Werkzeug schließt, findet ihn als gespeicherten Fall wieder. Das gilt auch für das Feld mit dem Text aus dem Spiel. Der
+   Fehler aus 1.19.1 darf nicht zurückkommen: Wurde nichts geändert, bleiben Beschreibung und Problem, wie sie sind.
+2. **G12 Absturzbericht aufräumen:** Der Bericht zeigt auch alte, längst behobene Fehler, z. B. einen vom 21.12. Bitte einen Knopf „Alte Einträge
+   löschen“ im Fenster des Berichts, mit Rückfrage und in den Windows-Papierkorb (`fehler.log`, `absturz.log`, `haenger.log`). Außerdem bei
+   jedem Programmfehler die Version des Werkzeugs dazuschreiben, wie es bei Abstürzen und Hängern schon ist.
+
+Neu in der Ideenliste, aber **noch nicht bauen:** G13 (öffentliche Fassung aus dem Steam-Workshop).
+
+**Danach bitte anhalten.** Je Punkt ein eigener Pull Request, wie immer in `2026-12-23_stand-der-ideen.md` als fertig eingetragen, mit Version.
