@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G12)
+Status: offen (wartet auf Spock: Pull Requests 25 und 26 der Reihe nach übernehmen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -18,6 +18,7 @@ Der Absturzbericht (G9) ist 1.23.0.
 Die Farbdesigns (G7) sind 1.24.0.
 Die Einstellungen (G8) sind 1.25.0.
 Der Textverlust im Anfänger-Modus (F6) ist mit 1.25.1 behoben.
+Das Aufräumen im Absturzbericht (G12) ist 1.26.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -463,3 +464,12 @@ Danke für die Tests, besonders für den mit echtem Claude. Die beiden Aufträge
 - **Schließen:** Der Text liegt als gespeicherter Fall da. Das gilt jetzt auch, wenn nur Titel oder letzte Aktion ausgefüllt sind.
 - **Nichts geändert:** Beschreibung und Problem bleiben, wie sie sind, auch beim Schließen. Der Ablauf aus 1.19.1 ist noch einmal geprüft.
 - Wer nur den Text aus dem Spiel ändert, tauscht nur diesen Zusatz. Der Rest der Beschreibung bleibt.
+
+**2. G12 Absturzbericht aufräumen (1.26.0), Zweig `absturzbericht-aufraeumen`**
+
+- **„🗑 Alte Einträge löschen“** im Fenster des Berichts. Die Rückfrage nennt die Dateien, vorausgewählt ist „Nein“. Danach liegen `fehler.log`,
+  `absturz.log` und `haenger.log` im Papierkorb, und der Bericht zeigt „keine“.
+- Was du im Fenster oben schon dazugeschrieben hast, bleibt stehen. Fälle und ihre Debug-Protokolle bleiben auch.
+- **Version:** steht jetzt bei jedem neuen Programmfehler. Alte Einträge bekommen sie nicht nachträglich.
+
+**Beide Aufträge sind gebaut, ich halte hier an.** G13 und G14 habe ich nicht angefangen. Bitte 25 und 26 der Reihe nach übernehmen.

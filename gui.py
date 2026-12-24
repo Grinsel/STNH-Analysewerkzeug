@@ -56,7 +56,7 @@ import winhelp
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.25.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.26.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -399,7 +399,7 @@ class App(tk.Tk):
         lang.install()
         lang.current = self.cfg.get("lang", "de") if self.cfg.get("lang") in lang.LANGS else "de"
         super().__init__()
-        self.journal = journal.Journal(APP_DIR)        # Debug-Protokoll je Fall (Ordner debug)
+        self.journal = journal.Journal(APP_DIR, VERSION)        # Debug-Protokoll je Fall (Ordner debug)
         self._case_id = ""
         self.files = casefiles.CaseFiles(APP_DIR / "fallordner")     # Bilder und Spielstände je Fall, für die KI
         self.files.tidy()
@@ -1102,8 +1102,8 @@ class App(tk.Tk):
 
     def show_crash_report(self):
         """Bericht über das Werkzeug selbst: erst ansehen, dann kopieren oder speichern."""
-        history = self.txt_log.get("1.0", "end")
-        text = crash.build(APP_DIR, VERSION, self.report_page.system_here(), str(self.tk.call("info", "patchlevel")), history)
+        build = lambda: crash.build(APP_DIR, VERSION, self.report_page.system_here(), str(self.tk.call("info", "patchlevel")),
+                                    self.txt_log.get("1.0", "end"))
         win = tk.Toplevel(self)
         win.title("Absturzbericht")
         win.geometry(f"{int(900 * self.scale)}x{int(600 * self.scale)}")
@@ -1117,12 +1117,30 @@ class App(tk.Tk):
         row.pack(side="bottom", fill="x", pady=(10, 0))
         t = self._textbox(body)
         t.master.pack(fill="both", expand=True)
-        t.insert("1.0", text)
+        t.insert("1.0", build())
         win.bind("<Destroy>", lambda e: e.widget is t and t in self.texts and self.texts.remove(t))
         ttk.Button(row, text="📋 Kopieren", style="Accent.TButton", command=lambda: self.copy_text(t)).pack(side="right")
         ttk.Button(row, text="💾 Speichern …", command=lambda: self._save_report(win, t.get("1.0", "end-1c"))).pack(side="right", padx=8)
+        btn = ttk.Button(row, text="🗑 Alte Einträge löschen", state="normal" if crash.old_logs(APP_DIR) else "disabled")
+        btn.pack(side="left")
+
+        def clear():
+            if self._clear_crash_logs(win):
+                self._set_text(t, crash.refresh(t.get("1.0", "end-1c"), build()))
+                btn.configure(state="disabled")
+        btn.configure(command=clear)
         win.bind("<Escape>", lambda e: win.destroy())
         self.apply_theme()
+
+    def _clear_crash_logs(self, win) -> bool:
+        files = crash.old_logs(APP_DIR)
+        if not messagebox.askyesno("Alte Einträge löschen", "Diese Dateien in den Papierkorb legen?\n\n"
+                                   + "\n".join(f"• debug\\{f.name}" for f in files)
+                                   + "\n\nFälle und ihre Debug-Protokolle bleiben.", parent=win, default="no"):
+            return False
+        ok = winhelp.recycle(files)
+        self.var_info.set("Alte Einträge in den Papierkorb gelegt." if ok else "Die Einträge ließen sich nicht löschen.")
+        return ok
 
     def _save_report(self, win, text: str):
         f = filedialog.asksaveasfilename(parent=win, defaultextension=".txt", filetypes=[("Text", "*.txt")],
@@ -2854,7 +2872,7 @@ def main():
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
         except (AttributeError, OSError):
             pass
-    errors = journal.Journal(APP_DIR)
+    errors = journal.Journal(APP_DIR, VERSION)
     trace = lambda exc: "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
     threading.excepthook = lambda a: a.exc_value and errors.error("", trace(a.exc_value))
     run = crash.Run(APP_DIR / "debug", VERSION)

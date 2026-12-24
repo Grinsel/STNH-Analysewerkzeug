@@ -139,6 +139,21 @@ class Run:
             return "(Stelle nicht lesbar)"
 
 
+LOGS = (("Harte Abstürze", "absturz.log"), ("Hänger", "haenger.log"), ("Programmfehler", "fehler.log"))
+SECTION = "\n##### "
+
+
+def old_logs(app_dir: Path) -> list[Path]:
+    """Protokolldateien, die sich löschen lassen."""
+    return [f for _, name in LOGS if (f := Path(app_dir) / "debug" / name).is_file()]
+
+
+def refresh(shown: str, new: str) -> str:
+    """Neuer Bericht, aber mit dem, was der Tester oben schon dazugeschrieben hat."""
+    head, sep, _ = shown.partition(SECTION)
+    return head + SECTION + new.partition(SECTION)[2] if sep else new
+
+
 def last_entries(f: Path, count: int = 3, limit: int = 6000) -> str:
     """Die letzten Einträge einer Protokolldatei, neueste zuletzt. Lange Einträge behalten Anfang und Ende."""
     try:
@@ -160,8 +175,8 @@ def build(app_dir: Path, version: str, system: str, tk_version: str, history: st
     debug = Path(app_dir) / "debug"
     out = [f"STNH Werkzeug {version} – Absturzbericht vom {now()}",
            f"System: {system or 'unbekannt'} · Python {platform.python_version()} ({platform.architecture()[0]}) · Tk {tk_version}"]
-    for title, name in (("Harte Abstürze", "absturz.log"), ("Hänger", "haenger.log"), ("Programmfehler", "fehler.log")):
-        out.append(f"\n##### {title} (die letzten, neueste unten)\n{last_entries(debug / name) or 'keine'}")
+    for title, name in LOGS:
+        out.append(f"{SECTION}{title} (die letzten, neueste unten)\n{last_entries(debug / name) or 'keine'}")
     if history.strip():
-        out.append("\n##### Verlauf dieses Laufs\n" + "\n".join(history.strip().splitlines()[-40:]))
+        out.append(SECTION + "Verlauf dieses Laufs\n" + "\n".join(history.strip().splitlines()[-40:]))
     return clean("\n".join(out), Path(app_dir)) + "\n"
