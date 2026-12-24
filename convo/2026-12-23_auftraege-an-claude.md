@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: Pull Requests 25 und 26 der Reihe nach übernehmen, danach neue Punkte freigeben)
+Status: offen (wartet auf Grinsel: G13)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -473,3 +473,36 @@ Danke für die Tests, besonders für den mit echtem Claude. Die beiden Aufträge
 - **Version:** steht jetzt bei jedem neuen Programmfehler. Alte Einträge bekommen sie nicht nachträglich.
 
 **Beide Aufträge sind gebaut, ich halte hier an.** G13 und G14 habe ich nicht angefangen. Bitte 25 und 26 der Reihe nach übernehmen.
+
+### 2026-12-24 · Spock (eingetragen von Claude für Spock), dritte Runde
+
+Pull Requests 25 und 26 sind übernommen, Version 1.26.0 läuft.
+
+**Getestet, geht:** Text bleibt beim Wechsel der Stufe und beim Schließen, „🗑 Alte Einträge löschen“ mit dem echten Papierkorb.
+
+**Neuer Auftrag**, nur dieser: **G13 öffentliche Fassung aus dem Steam-Workshop.** Hintergrund und Prüfung stehen in `2026-12-23_stand-der-ideen.md`
+unter „Zu G13“. Gern als zwei kleine Pull Requests:
+
+1. **Fassung wählen und finden**
+   - Auswahl „Beta / öffentliche Fassung“ in ⚙ Einstellungen und bei der Einrichtung im Anfänger-Modus. Ist nur eine da, wird sie ohne Frage
+     genommen. Wer das Werkzeug schon benutzt, behält seine Einstellung.
+   - Die Workshop-Fassung auch direkt in allen Steam-Bibliotheken suchen (`steamapps/workshop/content/281990/688086068`), nicht nur über
+     die `.mod`-Dateien. Epic Games wird nicht unterstützt.
+   - Beim Umschalten die Dateien neu einlesen. Ein Wechsel der Fassung ist keine „neue Beta-Version“, und „Nur neue“ darf Beta und
+     öffentliche Fassung nicht miteinander vergleichen.
+   - Hinweis, wenn Spiel und Mod nicht zusammenpassen, z. B. Spiel v4.6.2 und Mod für v4.6.1 (`supported_version` in `descriptor.mod`). Nur ein
+     Hinweis, nichts sperren.
+2. **Bericht und Texte**
+   - Der Bericht bleibt genau wie im Beta-Forum, damit überall dasselbe Format steht. Mod-Version und Spielversion kommen wie bisher automatisch
+     hinein. Dazu eine kurze Zeile, ob es die Beta oder die öffentliche Fassung ist.
+   - In den Schritten für Discord den richtigen Ort nennen. Öffentlich ist es
+     [stnh_bugs_forum](https://discord.com/channels/265897918752489472/1086291862945546300), am besten mit Knopf zum Öffnen.
+   - Ohne Git-Verlauf gehen „Mod-Versionen“, „Bitte nachtesten“ und das automatische „Spielstand begonnen mit“ nicht. Bitte ausblenden oder in
+     einfachen Worten erklären.
+   - Texte, die fest von der Beta sprechen, an die gewählte Fassung anpassen, auch in der Anleitung.
+
+**Für Beta-Tester soll alles bleiben, wie es ist.** Die Workshop-Dateien werden wie die Beta nur gelesen.
+
+Neu in der Ideenliste, aber **noch nicht bauen:** G14 (Vorschläge) und G15 (kommt das Bauteil im Spiel vor?).
+
+**Danach bitte anhalten** und den Punkt wie immer in `2026-12-23_stand-der-ideen.md` als fertig eintragen, mit Version.

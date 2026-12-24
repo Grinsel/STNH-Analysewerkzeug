@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Spock: entscheidet, was als Nächstes kommt)
+Status: offen (Grinsel: Punkt unter „Als Nächstes“)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,7 +13,9 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Zurzeit nichts. Spock gibt neue Punkte frei.
+| Nr. | Punkt | Was | Stand |
+|---|---|---|---|
+| 1 | G13 | Werkzeug auch für Spieler der öffentlichen Fassung aus dem Steam-Workshop, vor allem im Anfänger-Modus | freigegeben, siehe unten |
 
 ### Später
 
@@ -26,8 +28,8 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | B5 | Fehlende Bilder und Icons in der ganzen Mod | offen |
 | D3 | Übersicht nach dem Spielen | offen |
 | E5 | Vor jedem Aufruf zeigen, was an Claude geht | offen |
-| G13 | Werkzeug auch für Spieler der öffentlichen Fassung aus dem Steam-Workshop, vor allem im Anfänger-Modus | neu, siehe unten |
 | G14 | Neben Fehlern auch Vorschläge schreiben, z. B. zur Balance | neu, nach G13, keine hohe Priorität, siehe unten |
+| G15 | Lokalisierung: Gegenprobe, ob ein Bauteil ohne Text im Spiel überhaupt vorkommt | neu, siehe unten |
 
 ### Nur bei Bedarf
 
@@ -118,7 +120,7 @@ danach Spanisch und Französisch. Vorher klären: Wer pflegt die russische Fassu
 
 ### Zu G13: Öffentliche Fassung aus dem Steam-Workshop
 
-**Wunsch von Spock:** Auch wer die normale Mod spielt, soll Fehler melden können. Dafür gibt es ein eigenes Bug-Forum. Noch nicht bauen.
+**Wunsch von Spock:** Auch wer die normale Mod spielt, soll Fehler melden können. Dafür gibt es ein eigenes Bug-Forum.
 
 - **Ort:** `…\steamapps\workshop\content\281990\688086068`. 281990 ist die Nummer von Stellaris bei Steam, 688086068 die von STNH. Beide sind
   bei allen gleich. Nur der Teil davor hängt davon ab, wo die Steam-Bibliothek liegt.
@@ -134,7 +136,7 @@ danach Spanisch und Französisch. Vorher klären: Wer pflegt die russische Fassu
   - Texte, die fest vom Beta-Forum sprechen.
 - **Wohin auf Discord:** Fehler nach [stnh_bugs_forum](https://discord.com/channels/265897918752489472/1086291862945546300), Fragen dazu nach
   [stnh_bugs_chat](https://discord.com/channels/265897918752489472/280988075331682304).
-- **Offen:** Welche Angaben will das öffentliche Forum im Bericht?
+- **Entschieden (Spock, 24.12.2026):** Das öffentliche Forum hat keine Vorlage. Der Bericht sieht dort genauso aus wie im Beta-Forum.
 
 ### Zu G14: Vorschläge
 
@@ -148,6 +150,22 @@ danach Spanisch und Französisch. Vorher klären: Wer pflegt die russische Fassu
   - Notizen über mehrere Tage sammeln und am Ende **einen** Beitrag daraus machen. Erledigtes lässt sich herausnehmen.
   - Zahlen aus dem Spielstand anbieten, z. B. Einnahmen je Rohstoff. Das Werkzeug liest sie schon.
   - Die Ampel verlangt bei Vorschlägen keine Schritte zum Nachstellen. „Bitte nachtesten“ gilt für sie nicht.
+
+### Zu G15: Kommt das Bauteil im Spiel vor?
+
+**Wunsch von Spock nach einem Gespräch mit G-Man:** Fehlt einer Waffe der Text, kann sie auch nur im Code stehen und gar nicht eingebaut
+sein. Dann lohnt sich keine Meldung. Noch nicht bauen.
+
+Ausprobiert mit der Beta 46479a94, dort haben 133 Bauteile weder englischen noch deutschen Text:
+
+- **Bester Beleg: Spielstände.** In zwei Spielständen einer Undine-Partie kommen 23 der 133 in Schiffsdaten vor, z. B. `LARGE_ARC_PLASMA_5`
+  und `LARGE_VULCAN_PHASER_5`. Diese Texte fehlen also wirklich im Spiel. Umgekehrt beweist ein fehlender Treffer nichts, eine Partie
+  enthält nur rund 740 von 6.543 Bauteilen.
+- **„Wird sonst nirgends genannt“ taugt nicht.** Das gilt auch für 4.866 der 6.543 Bauteile, denn das Spiel wählt sie selbst aus.
+- **Technik verfolgen hilft wenig.** Bei keinem der 133 fand sich so ein Hinweis, dass es unbenutzt ist (versteckt, Technik fehlt, ist gesperrt oder
+  wird nie angeboten). Nicht geprüft: ob es ein Schiff mit passendem Steckplatz gibt.
+- **Vorschlag (Claude für Spock):** eine Spalte „Im Spiel?“ mit „ja, im Spielstand gesehen“, „vermutlich nicht“ und „unklar“, jeweils mit
+  Begründung. Gesehenes über mehrere Spielstände sammeln. Nichts ausblenden, nur sortieren.
 
 ### Zu G1: Andere KI
 
