@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G15, G14, B5 der Reihe nach)
+Status: offen (wartet auf Grinsel: G14, B5 der Reihe nach)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -24,6 +24,7 @@ Bericht und Texte für die öffentliche Fassung (G13, Teil 2) sind 1.28.0.
 Fall verwerfen (G16) ist 1.28.1.
 Die Erklärungen beim Draufzeigen (G18) sind 1.29.0.
 Mehrere Bilder und die Zeile zur KI (G17 + E5) sind 1.30.0.
+„Im Spiel?“ in der Lokalisierung (G15) ist 1.31.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -614,3 +615,14 @@ Die Aufträge für die Nacht, je als eigener Pull Request, jeder baut auf dem da
   Hinweis, dass sie keine Bilder sieht. In der Lokalisierung steht eine feste Zeile.
 - **Nicht dabei:** eine solche Zeile beim Übersetzen des Berichts. Das macht nur die lokale KI auf deinem PC.
 - **Bitte testen:** eine Analyse mit zwei Bildern und echtem Claude. Ich habe den Ablauf mit einem nachgebauten Claude geprüft.
+
+**4. G15 Kommt das Bauteil im Spiel vor? (1.31.0), Zweig `im-spiel`**
+
+- **Spalte „Im Spiel?“** bei Schiffskomponenten und Schiffssektionen ohne Text, sortierbar. Die Begründung steht rechts bei der Fundstelle und
+  im CSV-Export. Ausgeblendet wird nichts.
+- **Spielstände:** je Scan der neueste aus bis zu 12 Partien, das Gesehene wird gesammelt. An Grinsels Spielständen (73 Partien) waren danach 24 der
+  133 Komponenten und 104 der 197 Sektionen ohne Text belegt.
+- **Getrennt:** Ein Spielstand nennt seine Mods beim Namen, daran erkenne ich Beta und öffentliche Fassung. Steht dort nichts, zählt die Fassung, die
+  damals im Werkzeug eingestellt war.
+- **„vermutlich nicht“** gibt es nur, wenn das Skript ein Bauteil oder seine Technologie für alle sperrt oder die Technologie fehlt. Bei den 133 traf das nie
+  zu, wie bei dir. **`hidden = yes` zählt bewusst nicht:** Rund zwei Drittel dieser Bauteile steckten in echten Spielständen.

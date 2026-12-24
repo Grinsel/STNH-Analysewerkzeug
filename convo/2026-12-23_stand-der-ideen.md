@@ -15,9 +15,8 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | G15 | Lokalisierung: Gegenprobe, ob ein Bauteil ohne Text im Spiel überhaupt vorkommt | freigegeben, siehe unten |
-| 2 | G14 | Neben Fehlern auch Vorschläge schreiben, getrennt für Beta-Tester und normale Spieler | freigegeben, siehe unten |
-| 3 | B5 | Fehlende Bilder und Icons in der ganzen Mod | freigegeben |
+| 1 | G14 | Neben Fehlern auch Vorschläge schreiben, getrennt für Beta-Tester und normale Spieler | freigegeben, siehe unten |
+| 2 | B5 | Fehlende Bilder und Icons in der ganzen Mod | freigegeben |
 
 ### Später
 
@@ -91,6 +90,7 @@ Verworfenem immer mit Grund.
 | G16 | Fehlersuche: 🗑 verwirft den offenen Fall, 🗄 archiviert; Mod-Version gleich nach dem Start | 1.28.1 |
 | G18 | Knöpfe, die nur ein Symbol zeigen, erklären sich beim Draufzeigen | 1.29.0 |
 | G17 + E5 | Mehrere Bilder je Fall, Claude sieht alle; eine Zeile zeigt, was an die KI geht | 1.30.0 |
+| G15 | Lokalisierung: Spalte „Im Spiel?“ für Bauteile und Sektionen ohne Text, mit Beleg aus Spielständen | 1.31.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -3762,5 +3762,49 @@
  "Lesen darf Claude auch Mod, Stellaris, Testmod und das Debug-Protokoll des Falls.": {
   "en": "Claude may also read the mod, Stellaris, the test mod and the debug log of the case.",
   "fi": "Claude saa lukea myös modia, Stellarista, testimodia ja tapauksen virheenkorjauslokia."
+ },
+ "Im Spiel?": {
+  "en": "In game?",
+  "fi": "Pelissä?"
+ },
+ "ja, im Spielstand gesehen": {
+  "en": "yes, seen in a save",
+  "fi": "kyllä, nähty tallennuksessa"
+ },
+ "vermutlich nicht": {
+  "en": "probably not",
+  "fi": "luultavasti ei"
+ },
+ "unklar": {
+  "en": "unclear",
+  "fi": "epäselvää"
+ },
+ "gesehen in {}": {
+  "en": "seen in {}",
+  "fi": "nähty: {}"
+ },
+ "in {} Partien nicht gesehen, das beweist nichts": {
+  "en": "not seen in {} games, which proves nothing",
+  "fi": "ei nähty {} pelissä, mikä ei todista mitään"
+ },
+ "noch kein passender Spielstand gelesen": {
+  "en": "no matching save game read yet",
+  "fi": "sopivaa tallennusta ei ole vielä luettu"
+ },
+ "im Skript für alle Reiche gesperrt (always = no)": {
+  "en": "locked for all empires in the script (always = no)",
+  "fi": "skriptissä estetty kaikilta valtakunnilta (always = no)"
+ },
+ "braucht die Technologie {}, die es nicht gibt": {
+  "en": "needs the technology {}, which does not exist",
+  "fi": "vaatii teknologian {}, jota ei ole olemassa"
+ },
+ "braucht die Technologie {}, die für alle Reiche gesperrt ist (always = no)": {
+  "en": "needs the technology {}, which is locked for all empires (always = no)",
+  "fi": "vaatii teknologian {}, joka on estetty kaikilta valtakunnilta (always = no)"
+ },
+ "Suche Bauteile in Spielständen … {}/{}": {
+  "en": "Looking for components in save games … {}/{}",
+  "fi": "Etsitään osia tallennuksista … {}/{}"
  }
 }

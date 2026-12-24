@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.31.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu in der Lokalisierung: Die Spalte „Im Spiel?“ zeigt bei Bauteilen und Schiffssektionen ohne Text, ob sie in deinen Spielständen vorkommen. „Ja“ ist belegt, „vermutlich nicht“ hat einen Grund im Skript, der Rest ist „unklar“.",
+   "Das Werkzeug liest dafür je Scan bis zu 12 Partien und merkt sich das Gesehene, für Beta und öffentliche Fassung getrennt."
+  ],
+  "en": [
+   "New in localisation: the column “In game?” shows for components and ship sections without text whether they occur in your save games. “Yes” is proven, “probably not” has a reason in the script, the rest is “unclear”.",
+   "For this the tool reads up to 12 games per scan and remembers what it saw, separately for beta and public version."
+  ],
+  "fi": [
+   "Uutta lokalisoinnissa: sarake ”Pelissä?” näyttää tekstittömistä osista ja alusosioista, esiintyvätkö ne tallennuksissasi. ”Kyllä” on todistettu, ”luultavasti ei” perustuu skriptiin, muut ovat ”epäselviä”.",
+   "Työkalu lukee tätä varten enintään 12 peliä tarkistusta kohden ja muistaa nähdyt, erikseen betalle ja julkiselle versiolle."
+  ]
+ },
+ {
   "version": "1.30.0",
   "datum": "24.12.2026",
   "de": [

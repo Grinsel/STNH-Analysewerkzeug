@@ -41,6 +41,7 @@ import crash
 import deps
 import depspage
 import errorlog
+import ingame
 import journal
 import lang
 import locate
@@ -58,7 +59,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.30.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.31.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -419,6 +420,7 @@ class App(tk.Tk):
 
         self.q: queue.Queue = queue.Queue()
         self.findings: list[scanner.Finding] = []
+        self.ingame: dict[str, tuple[str, str]] = {}        # Bauteil ohne Text -> kommt es im Spiel vor? (Antwort, Begründung)
         self.visible: list[scanner.Finding] = []
         self.index: scanner.LocIndex | None = None
         self.search: bugsearch.ModSearch | None = None
@@ -1056,8 +1058,9 @@ class App(tk.Tk):
         pan.add(left, weight=3)
         pan.add(right, weight=2)
         self.tree = self._tree(left, [("status", "Status", 130, False), ("key", "Schlüssel", 300, True),
-                                      ("kat", "Kategorie", 190, True), ("ort", "Datei : Zeile", 330, True)])
-        for cid in ("status", "key", "kat", "ort"):
+                                      ("kat", "Kategorie", 170, True), ("spiel", "Im Spiel?", 170, False),
+                                      ("ort", "Datei : Zeile", 330, True)])
+        for cid in ("status", "key", "kat", "ort", "spiel"):
             self.tree.heading(cid, command=lambda c=cid: self.sort_by(c))
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_detail())
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.preview_loc())
@@ -1135,7 +1138,7 @@ class App(tk.Tk):
 
     def _forget_results(self):
         """Ergebnisse aus dem alten Mod-Ordner wegräumen. Der offene Fall behält seine Mod-Version."""
-        self.findings, self._scan_old = [], None
+        self.findings, self._scan_old, self.ingame = [], None, {}
         self.var_loc_stat.set("")
         self.var_scan_new.set(False)
         self.chk_scan_new.configure(state="disabled")
@@ -1346,7 +1349,7 @@ class App(tk.Tk):
             messagebox.showerror("Mod-Ordner", f"Kein localisation-Ordner gefunden in:\n{mod}")
             return
         self._set_busy(True, "Scanne …")
-        lang2 = self.scan_lang
+        lang2, seen_parts = self.scan_lang, self._parts_check(mod, game)
 
         def work():
             idx: list = []
@@ -1355,13 +1358,35 @@ class App(tk.Tk):
                                       index_out=idx, lang=lang2)
                 self.index = idx[0] if idx else None
                 self.search = bugsearch.ModSearch(mod, self.index, game) if self.index else None
-                self.q.put(("scan_done", (res, read_beta_version(mod))))
+                try:
+                    parts = seen_parts([f for f in res if f.status == "FEHLT_BEIDE" and f.kategorie in ingame.PARTS])
+                except Exception as exc:  # noqa: BLE001 – der Scan selbst ist fertig
+                    parts = {}
+                    self.q.put(("info", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
+                self.q.put(("scan_done", (res, read_beta_version(mod), parts)))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Scan fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
 
+    def _parts_check(self, mod: Path, game: Path | None):
+        """Funktion für den Hintergrund: Kommen die Bauteile ohne Text in Spielständen vor? Beta und öffentliche Fassung getrennt."""
+        other = next((p for ed, p in self.editions().items() if ed != self.edition), "")
+        docs = locate.mods_dir(mod)
+        names = lambda p: ingame.mod_names(Path(p), docs) if p else set()
+        fits = ingame.belongs(names(mod), names(other), self.played())
+        store, saves = self.stands.folder / "bauteile.json", self.save_root
+
+        def check(found: list[scanner.Finding]) -> dict[str, tuple[str, str]]:
+            if not found:
+                return {}
+            seen = ingame.Seen(store)
+            seen.update(pages.rp.newest_saves(saves, 10 ** 6), fits, progress=lambda m: self.q.put(("info", m)))
+            why = ingame.doubts([(f.key, f.file, f.line) for f in found], mod, game)
+            return {f.key: ingame.verdict(f.key, seen, why) for f in found}
+        return check
+
     def _on_scan_done(self, payload):
-        self.findings, self.version = payload
+        self.findings, self.version, self.ingame = payload
         counts = {st: 0 for st in STATUS_INFO}
         for f in self.findings:
             counts[f.status] = counts.get(f.status, 0) + 1
@@ -1416,11 +1441,12 @@ class App(tk.Tk):
         self.tree.delete(*self.tree.get_children())
         for i, f in enumerate(self.visible[:20000]):
             self.tree.insert("", "end", iid=str(i), tags=(f.status,),
-                             values=(tr(self._status_label(f.status)), f.key, tr(f.kategorie), f"{f.file} : {f.line}"))
+                             values=(tr(self._status_label(f.status)), f.key, tr(f.kategorie), tr(self.ingame.get(f.key, ("",))[0]), f"{f.file} : {f.line}"))
 
     def sort_by(self, col):
         keyf = {"status": lambda f: STATUS_INFO[f.status][3], "key": lambda f: f.key.lower(),
-                "kat": lambda f: f.kategorie, "ort": lambda f: (f.file, f.line)}[col]
+                "kat": lambda f: f.kategorie, "ort": lambda f: (f.file, f.line),
+                "spiel": lambda f: (ingame.YES, ingame.OPEN, ingame.NO, "").index(self.ingame.get(f.key, ("",))[0])}[col]
         rev = getattr(self, "_sort_rev", False) if getattr(self, "_sort_col", None) == col else False
         self.visible.sort(key=keyf, reverse=rev)
         self._sort_col, self._sort_rev = col, not rev
@@ -1439,7 +1465,8 @@ class App(tk.Tk):
         t = self.txt_detail
         t.delete("1.0", "end")
         t.insert("end", f"{f.key}\n", "head")
-        t.insert("end", f"{tr(self._status_label(f.status))} · {tr(f.kategorie)}\n{tr(f.hinweis)}\n\n")
+        t.insert("end", f"{tr(self._status_label(f.status))} · {tr(f.kategorie)}\n{tr(f.hinweis)}\n"
+                 + ("{} {} ({})\n".format(tr("Im Spiel?"), *map(tr, self.ingame[f.key])) if f.key in self.ingame else "") + "\n")
         t.insert("end", f"{f.file}  (Zeile {f.line})\n", "head")
         start = int(t.index("end-1c").split(".")[0])
         t.insert("end", ctx["snippet"] + "\n\n")
@@ -1469,11 +1496,11 @@ class App(tk.Tk):
         if not p:
             return
         with open(p, "w", newline="", encoding="utf-8-sig") as fh:
-            fields = list(self.visible[0].as_dict())
+            fields = list(self.visible[0].as_dict()) + ["im_spiel", "im_spiel_grund"]
             w = csv.DictWriter(fh, fieldnames=fields, delimiter=";")
             w.writerow({k: f"text_{loclang.code(self.scan_lang).lower()}" if k == "text_de" else k for k in fields})
             for f in self.visible:
-                w.writerow(f.as_dict())
+                w.writerow(f.as_dict() | dict(zip(("im_spiel", "im_spiel_grund"), self.ingame.get(f.key, ("", "")))))
         self.var_info.set(f"{len(self.visible)} Zeilen exportiert: {p}")
 
     def loc_to_report(self):
