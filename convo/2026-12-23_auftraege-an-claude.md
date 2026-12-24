@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G9, G7, G8 der Reihe nach)
+Status: offen (wartet auf Grinsel: G7, G8)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -14,6 +14,7 @@ Fehler bei Fällen (Archiv, Beschreibung, Auswahl) sind 1.19.1.
 Der Fallordner (G6) ist 1.20.0.
 Die größere Rückfrage (G10) ist 1.21.0.
 Fälle löschen (G11) ist 1.22.0.
+Der Absturzbericht (G9) ist 1.23.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -392,3 +393,13 @@ Danke für die Tests und die genauen Fehlerberichte. Die sieben Aufträge kommen
 - **Papierkorb:** der Fall und sein Fallordner. Zum Wiederherstellen beide im Papierkorb zurücklegen. Kann Windows etwas nur endgültig
   löschen, fragt es selbst noch einmal nach. Debug-Protokoll und Bugreport-Ordner bleiben.
 - Während eine Suche oder Analyse läuft, sind Archivieren und Löschen gesperrt. Unter Linux ist Löschen nicht möglich, Archivieren schon.
+
+**5. G9 Absturzbericht (1.23.0), Zweig `absturzbericht`**
+
+- **Knopf 🩺** unten rechts neben dem Verlauf. Er zeigt den Bericht zum Durchsehen, dann kopieren oder speichern. Versendet wird nichts.
+- **Harte Abstürze:** Python schreibt noch auf, an welcher Stelle es war. Beim nächsten Start fragt das Werkzeug, ob du den Bericht sehen willst.
+  Dieselbe Frage kommt, wenn der Task-Manager oder das Herunterfahren das Werkzeug beendet hat.
+- **Hänger:** Reagiert das Fenster 15 Sekunden nicht, wird die Stelle notiert. Offene Meldungsfenster und der Ruhezustand zählen nicht.
+- **Privates:** Benutzernamen in Pfaden und der Ort des Werkzeugs sind ersetzt. Im Verlauf können Titel von Fällen stehen, darum der
+  Hinweis zum Durchsehen.
+- **Dabei gefunden und behoben:** Nach einem Programmfehler beim Verarbeiten eines Ergebnisses kamen keine weiteren Ergebnisse mehr an.

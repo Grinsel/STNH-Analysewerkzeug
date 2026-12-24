@@ -21,6 +21,7 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
 import zlib
 import tkinter as tk
 import urllib.error
@@ -35,6 +36,7 @@ import casefiles
 import cases
 import casespage
 import chain
+import crash
 import deps
 import depspage
 import errorlog
@@ -53,7 +55,7 @@ import winhelp
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.22.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.23.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -693,8 +695,10 @@ class App(tk.Tk):
         ttk.Label(logf, text="Verlauf", style="Muted.TLabel").pack(side="left", anchor="n", padx=(0, 6))
         self.txt_log = self._textbox(logf, height=3)
         self.txt_log.master.pack(side="left", fill="x", expand=True)
-        ttk.Button(logf, text="📋", width=3, command=lambda: self.copy_text(self.txt_log)).pack(side="left",
-                                                                                         anchor="n", padx=6)
+        side = ttk.Frame(logf)
+        side.pack(side="left", anchor="n", padx=6)
+        ttk.Button(side, text="📋", width=3, command=lambda: self.copy_text(self.txt_log)).pack()
+        ttk.Button(side, text="🩺", width=3, command=self.show_crash_report).pack()
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
 
         self.main = ttk.Notebook(self, style="Big.TNotebook")
@@ -989,7 +993,56 @@ class App(tk.Tk):
                 getattr(self, f"_on_{kind}")(payload)
         except queue.Empty:
             pass
-        self.after(100, self._poll)
+        finally:                                             # auch nach einem Programmfehler: sonst bliebe das Werkzeug stehen
+            self.after(100, self._poll)
+
+    # ---------- Absturzbericht ----------
+    def watch(self, run: crash.Run, ended_badly: int):
+        """Lebenszeichen geben, damit Hänger auffallen, und nach einem Absturz den Bericht anbieten."""
+        run.on_hang = lambda secs: self.q.put(("info", f"Das Werkzeug hat {secs:.0f} Sekunden nicht reagiert. Einzelheiten: 🩺 Absturzbericht."))
+
+        def alive():
+            run.beat()
+            self.after(500, alive)
+        alive()
+        if ended_badly:
+            self.after(1500, self._offer_report)
+
+    def _offer_report(self):
+        if messagebox.askyesno("Absturzbericht", "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\n"
+                                                 "Absturzbericht ansehen? Du kannst ihn kopieren und weitergeben. Versendet wird nichts."):
+            self.show_crash_report()
+
+    def show_crash_report(self):
+        """Bericht über das Werkzeug selbst: erst ansehen, dann kopieren oder speichern."""
+        history = self.txt_log.get("1.0", "end")
+        text = crash.build(APP_DIR, VERSION, self.report_page.system_here(), str(self.tk.call("info", "patchlevel")), history)
+        win = tk.Toplevel(self)
+        win.title("Absturzbericht")
+        win.geometry(f"{int(900 * self.scale)}x{int(600 * self.scale)}")
+        win.transient(self)
+        body = ttk.Frame(win, padding=12)
+        body.pack(fill="both", expand=True)
+        ttk.Label(body, style="Muted.TLabel", wraplength=int(860 * self.scale), justify="left",
+                  text="Für Fehler im Werkzeug selbst. Benutzernamen in Pfaden sind entfernt. Bitte kurz durchsehen und dazuschreiben, was "
+                       "du gerade gemacht hast. Es wird nichts versendet.").pack(anchor="w", pady=(0, 8))
+        row = ttk.Frame(body)
+        row.pack(side="bottom", fill="x", pady=(10, 0))
+        t = self._textbox(body)
+        t.master.pack(fill="both", expand=True)
+        t.insert("1.0", text)
+        win.bind("<Destroy>", lambda e: e.widget is t and t in self.texts and self.texts.remove(t))
+        ttk.Button(row, text="📋 Kopieren", style="Accent.TButton", command=lambda: self.copy_text(t)).pack(side="right")
+        ttk.Button(row, text="💾 Speichern …", command=lambda: self._save_report(win, t.get("1.0", "end-1c"))).pack(side="right", padx=8)
+        win.bind("<Escape>", lambda e: win.destroy())
+        self.apply_theme()
+
+    def _save_report(self, win, text: str):
+        f = filedialog.asksaveasfilename(parent=win, defaultextension=".txt", filetypes=[("Text", "*.txt")],
+                                         initialfile=f"absturzbericht_{time.strftime('%Y-%m-%d_%H%M')}.txt")
+        if f:
+            Path(f).write_text(text, encoding="utf-8")
+            self.var_info.set(f"Gespeichert: {f}")
 
     def _set_busy(self, busy: bool, msg: str = ""):
         self._busy = busy
@@ -2156,7 +2209,6 @@ class App(tk.Tk):
         self.journal.log(self.case_id(), step, text, files, meta, copy)
 
     def report_callback_exception(self, exc, val, tb):
-        import traceback
         self.journal.error(getattr(self, "_case_id", ""), "".join(traceback.format_exception(exc, val, tb)))
         try:
             self._set_busy(False)            # nie im „läuft …“-Zustand hängen bleiben
@@ -2712,7 +2764,24 @@ def main():
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
         except (AttributeError, OSError):
             pass
-    App().mainloop()
+    errors = journal.Journal(APP_DIR)
+    trace = lambda exc: "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
+    threading.excepthook = lambda a: a.exc_value and errors.error("", trace(a.exc_value))
+    run = crash.Run(APP_DIR / "debug", VERSION)
+    ended_badly = run.leftovers()
+    run.start()
+    try:
+        app = App()
+        app.watch(run, ended_badly)
+        app.mainloop()
+    except Exception as exc:  # noqa: BLE001 – ohne Konsole verschwände das Werkzeug sonst ohne ein Wort
+        errors.error("", trace(exc))
+        try:
+            messagebox.showerror("STNH Werkzeug", f"Das Werkzeug musste beendet werden: {exc}\n\nDetails in debug\\fehler.log")
+        except tk.TclError:
+            pass
+    finally:
+        run.stop()
 
 
 if __name__ == "__main__":

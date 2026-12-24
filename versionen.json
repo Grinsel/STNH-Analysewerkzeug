@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.23.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: 🩺 Absturzbericht (unten rechts neben dem Verlauf). Er sammelt harte Abstürze, Hänger ab 15 Sekunden und Programmfehler des Werkzeugs zum Kopieren und Weitergeben. Benutzernamen in Pfaden sind entfernt, versendet wird nichts.",
+   "Wurde das Werkzeug nicht normal beendet, bietet es den Bericht beim nächsten Start an.",
+   "Behoben: Nach manchen Programmfehlern kamen keine Ergebnisse mehr an, bis man das Werkzeug neu startete."
+  ],
+  "en": [
+   "New: 🩺 Crash report (bottom right next to the log). It collects hard crashes, hangs from 15 seconds and program errors of the tool, ready to copy and pass on. User names in paths are removed, nothing is sent.",
+   "If the tool did not end normally, it offers the report at the next start.",
+   "Fixed: after some program errors no results arrived any more until the tool was restarted."
+  ],
+  "fi": [
+   "Uutta: 🩺 Kaatumisraportti (oikealla alhaalla lokin vieressä). Se kokoaa työkalun kaatumiset, vähintään 15 sekunnin jumit ja ohjelmavirheet kopioitavaksi ja eteenpäin annettavaksi. Käyttäjänimet on poistettu poluista, mitään ei lähetetä.",
+   "Jos työkalu ei sulkeutunut normaalisti, se tarjoaa raporttia seuraavassa käynnistyksessä.",
+   "Korjattu: joidenkin ohjelmavirheiden jälkeen tuloksia ei enää tullut ennen työkalun uudelleenkäynnistystä."
+  ]
+ },
+ {
   "version": "1.22.0",
   "datum": "24.12.2026",
   "de": [

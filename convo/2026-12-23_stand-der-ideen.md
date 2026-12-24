@@ -15,9 +15,8 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | G9 | Absturzbericht für das Werkzeug selbst, auch wenn es sich aufhängt | teilweise: Programmfehler stehen in `debug\fehler.log`, Hänger und harte Abstürze nicht |
-| 2 | G7 | Mehr Farbdesigns: Hellgrau, dunkleres Grau, Schwarz (wie heute) und sehr dunkles Blau | neu, bisher nur Hell und Dunkel |
-| 3 | G8 | Einstellungen hinter einem Symbol: Sprache, Design, Ordner und Ähnliches an einer Stelle | neu, vor F5 |
+| 1 | G7 | Mehr Farbdesigns: Hellgrau, dunkleres Grau, Schwarz (wie heute) und sehr dunkles Blau | neu, bisher nur Hell und Dunkel |
+| 2 | G8 | Einstellungen hinter einem Symbol: Sprache, Design, Ordner und Ähnliches an einer Stelle | neu, vor F5 |
 
 ### Später
 
@@ -83,6 +82,7 @@ Verworfenem immer mit Grund.
 | G6 | Fallordner für Bilder und Spielstände, Claude darf ihn lesen; Technologien im Spielstand nachsehen | 1.20.0 |
 | G10 | Rückfrage: größeres Feld und eigenes Fenster mit Scrollen | 1.21.0 |
 | G11 | „Meldungen“: per Rechtsklick archivieren und löschen, auch mehrere und im Archiv, in den Windows-Papierkorb | 1.22.0 |
+| G9 | Absturzbericht für das Werkzeug: harte Abstürze, Hänger ab 15 Sekunden und Programmfehler, zum Kopieren | 1.23.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

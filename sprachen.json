@@ -3414,5 +3414,41 @@
  "{} Fälle in den Papierkorb gelegt. {} ließen sich nicht löschen.": {
   "en": "{} cases moved to the recycle bin. {} could not be deleted.",
   "fi": "{} tapausta siirretty roskakoriin. {} ei voitu poistaa."
+ },
+ "Absturzbericht": {
+  "en": "Crash report",
+  "fi": "Kaatumisraportti"
+ },
+ "Das Werkzeug hat {} Sekunden nicht reagiert. Einzelheiten: 🩺 Absturzbericht.": {
+  "en": "The tool did not respond for {} seconds. Details: 🩺 Crash report.",
+  "fi": "Työkalu ei vastannut {} sekuntiin. Lisätietoja: 🩺 Kaatumisraportti."
+ },
+ "Das Werkzeug wurde beim letzten Mal nicht normal beendet.": {
+  "en": "The tool did not end normally last time.",
+  "fi": "Työkalu ei viimeksi sulkeutunut normaalisti."
+ },
+ "Absturzbericht ansehen? Du kannst ihn kopieren und weitergeben. Versendet wird nichts.": {
+  "en": "View the crash report? You can copy it and pass it on. Nothing is sent.",
+  "fi": "Näytetäänkö kaatumisraportti? Voit kopioida sen ja antaa eteenpäin. Mitään ei lähetetä."
+ },
+ "Für Fehler im Werkzeug selbst. Benutzernamen in Pfaden sind entfernt. Bitte kurz durchsehen und dazuschreiben, was du gerade gemacht hast. Es wird nichts versendet.": {
+  "en": "For errors in the tool itself. User names in paths are removed. Please look through it and add what you were doing. Nothing is sent.",
+  "fi": "Itse työkalun virheille. Käyttäjänimet on poistettu poluista. Katso läpi ja lisää, mitä olit tekemässä. Mitään ei lähetetä."
+ },
+ "💾 Speichern …": {
+  "en": "💾 Save …",
+  "fi": "💾 Tallenna …"
+ },
+ "Gespeichert: {}": {
+  "en": "Saved: {}",
+  "fi": "Tallennettu: {}"
+ },
+ "Das Werkzeug musste beendet werden: {}": {
+  "en": "The tool had to be closed: {}",
+  "fi": "Työkalu jouduttiin sulkemaan: {}"
+ },
+ "Details in debug\\fehler.log": {
+  "en": "Details in debug\\fehler.log",
+  "fi": "Lisätietoja: debug\\fehler.log"
  }
 }
