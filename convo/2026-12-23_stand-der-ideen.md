@@ -15,9 +15,8 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | G29 | Nummerierte Schritte in den Stufen Fortgeschritten und Experte | freigegeben, siehe unten |
-| 2 | G31 | Mehrere Entwürfe nacheinander analysieren: lokal vorsortieren, dann Claude | freigegeben, siehe unten |
-| 3 | G30 | Ähnliche Fehler suchen und je Fund einen Entwurf anlegen | freigegeben, größter Punkt, siehe unten |
+| 1 | G31 | Mehrere Entwürfe nacheinander analysieren: lokal vorsortieren, dann Claude | freigegeben, siehe unten |
+| 2 | G30 | Ähnliche Fehler suchen und je Fund einen Entwurf anlegen | freigegeben, größter Punkt, siehe unten |
 
 ### Später
 
@@ -108,6 +107,7 @@ Verworfenem immer mit Grund.
 | G28 | Lokale KI: erst nachsehen, dann behaupten; das eigene „BESTÄTIGT“ zählt ohne Nachsehen nicht | 1.41.0 |
 | G32 | „Nur neue“: leere Liste erklären, falsche Vergleichsstände übergehen | 1.41.1 |
 | G24 Rest | Suche: alle passenden Zeilen einer gezeigten Datei, mit der Zeile davor und dahinter | 1.42.0 |
+| G29 | Nummerierte Schritte in der Fehlersuche, der nächste ist hervorgehoben | 1.43.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

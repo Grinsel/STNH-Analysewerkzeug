@@ -4166,5 +4166,29 @@
  "Nichts Neues seit der vorigen Mod-Version. „Nur neue“ blendet {} Einträge aus.": {
   "en": "Nothing new since the previous mod version. “New only” is hiding {} entries.",
   "fi": "Ei mitään uutta edelliseen modiversioon verrattuna. ”Vain uudet” piilottaa {} kohtaa."
+ },
+ "1. Beschreiben": {
+  "en": "1. Describe",
+  "fi": "1. Kuvaile"
+ },
+ "2. Bilder und Spielstände (optional)": {
+  "en": "2. Images and saves (optional)",
+  "fi": "2. Kuvat ja tallennukset (valinnainen)"
+ },
+ "3. Im Mod suchen": {
+  "en": "3. Search the mod",
+  "fi": "3. Hae modista"
+ },
+ "4. Analysieren (optional)": {
+  "en": "4. Analyse (optional)",
+  "fi": "4. Analysoi (valinnainen)"
+ },
+ "5. Bugreport (Reiter oben)": {
+  "en": "5. Bug report (tab above)",
+  "fi": "5. Vikaraportti (välilehti ylhäällä)"
+ },
+ "← als Nächstes": {
+  "en": "← next",
+  "fi": "← seuraavaksi"
  }
 }

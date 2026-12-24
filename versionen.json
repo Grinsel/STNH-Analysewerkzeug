@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.43.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Fehlersuche: Die Schritte sind nummeriert (1. Beschreiben bis 5. Bugreport), der nächste sinnvolle ist hervorgehoben. Was man auslassen kann, heißt „optional“. Anordnung und Funktionen sind unverändert"
+  ],
+  "en": [
+   "Bug hunting: the steps are numbered (1. Describe to 5. Bug report) and the next sensible one is highlighted. Anything you can skip is marked “optional”. Layout and functions are unchanged"
+  ],
+  "fi": [
+   "Virheen etsintä: vaiheet on numeroitu (1. Kuvaile – 5. Vikaraportti) ja seuraava järkevä vaihe on korostettu. Ohitettavissa olevat on merkitty ”valinnainen”. Asettelu ja toiminnot ovat ennallaan"
+  ]
+ },
+ {
   "version": "1.42.0",
   "datum": "24.12.2026",
   "de": [

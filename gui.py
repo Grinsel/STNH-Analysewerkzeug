@@ -57,6 +57,7 @@ import logs
 import pages
 import scanner
 import settings
+import steps
 import suggest
 import textpage
 import winhelp
@@ -65,7 +66,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.42.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.43.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -448,7 +449,7 @@ class App(tk.Tk):
         self.analyses: dict[str, tuple[str, str]] = {}
         self.texts: list[tk.Text] = []
         self._ctx: dict | None = None
-        self._bug_ctx_text = ""
+        self._bug_ctx_text = self._last_bug_analysis = ""
         self._bug_facts: list[str] = []
         self._save_text, self._save_facts, self._save_states = "", [], None   # Spielstände (einer oder zwei)
         self._claude_session = ""                                            # für Rückfragen
@@ -669,6 +670,8 @@ class App(tk.Tk):
         s.configure("Muted.TLabel", foreground=p["muted"])
         s.configure("Hint.TLabel", foreground=p["muted"], background=p["field"])   # Platzhalter in Eingabefeldern
         s.configure("Head.TLabel", font=f_bold, foreground=p["accent"])
+        s.configure("Step.TLabel", font=f_bold, foreground=p["accent"], padding=(0, 1))
+        s.configure("NextStep.TLabel", font=f_bold, foreground=p["bg"], background=p["accent"], padding=(6, 1))
         s.configure("Title.TLabel", font=("Segoe UI", 16, "bold"))
         s.configure("Badge.TLabel", font=f_bold, padding=(8, 2))
         s.configure("TButton", background=p["button"], foreground=p["fg"], bordercolor=p["border"],
@@ -942,9 +945,9 @@ class App(tk.Tk):
         self.var_earlier = tk.StringVar()
         self.lbl_earlier = ttk.Label(left, textvariable=self.var_earlier, wraplength=int(600 * self.scale), justify="left")
         self._cases_row = cr
-        head = ttk.Frame(left)
+        self.steps = steps.Heads()                           # 1 bis 5, der nächste ist hervorgehoben
+        head = self.steps.add(left, 1)
         head.pack(fill="x")
-        ttk.Label(head, text="Fehlerbeschreibung", style="Head.TLabel").pack(side="left")
         ttk.Button(head, text="💡 Kein Fehler? Neuer Vorschlag", command=self.new_suggestion).pack(side="right")
         ttk.Label(left, style="Muted.TLabel", wraplength=int(600 * self.scale), justify="left",
                   text="Tipp: Mit Win + H diktieren. Spielbegriffe so schreiben, wie sie im Spiel stehen "
@@ -952,8 +955,9 @@ class App(tk.Tk):
         self.txt_desc = self._textbox(left, height=7, mono=False)
         self.txt_desc.master.pack(fill="x")
 
+        self.steps.add(left, 2).pack(fill="x", pady=(6, 0))
         img_row = ttk.Frame(left)
-        img_row.pack(fill="x", pady=(6, 0))
+        img_row.pack(fill="x", pady=(2, 0))
         self.btn_clip = ttk.Button(img_row, text="📋 Bild aus Zwischenablage", command=self.image_from_clipboard)
         self.btn_clip.pack(side="left")
         ttk.Button(img_row, text="🖼 Datei …", command=self.pick_image).pack(side="left", padx=6)
@@ -965,9 +969,10 @@ class App(tk.Tk):
         self.btns_image = [tip(ttk.Button(img_row, text="◀", width=3, command=lambda: self.next_image(-1)), "Bild davor"),
                            tip(ttk.Button(img_row, text="▶", width=3, command=lambda: self.next_image(1)), "Nächstes Bild")]
         ttk.Label(img_row, textvariable=self.var_image_no, style="Muted.TLabel").pack(side="right")
-        self.lbl_thumb = ttk.Label(left)
+        self._img_row, self.box_thumb = img_row, ttk.Frame(left)      # Vorschau, ohne Bild ausgeblendet: spart Platz
+        self.lbl_thumb = ttk.Label(self.box_thumb)
         self.lbl_thumb.pack(anchor="w", pady=(4, 0))
-        ttk.Label(left, textvariable=self.var_image, style="Muted.TLabel").pack(anchor="w")
+        ttk.Label(self.box_thumb, textvariable=self.var_image, style="Muted.TLabel").pack(anchor="w")
         ttk.Label(left, style="Muted.TLabel", wraplength=int(600 * self.scale), justify="left",
                   text="Ablauf: Im Spiel Win + Shift + S → Bereich wählen → hier „Bild aus Zwischenablage“. "
                        "Das lokale Bildmodell liest Event-ID und Text heraus und schreibt sie in die "
@@ -980,8 +985,9 @@ class App(tk.Tk):
         self.var_saves = tk.StringVar(value=self.SAVES_HINT)
         ttk.Label(sv, textvariable=self.var_saves, style="Muted.TLabel").pack(side="left", padx=8)
 
+        self.steps.add(left, 3).pack(fill="x", pady=(8, 0))
         row = ttk.Frame(left)
-        row.pack(fill="x", pady=8)
+        row.pack(fill="x", pady=(2, 8))
         ttk.Label(row, text="Suchbegriffe:").pack(side="left")
         self.var_terms = tk.StringVar()
         ttk.Entry(row, textvariable=self.var_terms).pack(side="left", fill="x", expand=True, padx=6)
@@ -1010,6 +1016,7 @@ class App(tk.Tk):
                                           ("text", "Text / Codezeile", 330, True), ("ort", "Datei : Zeile", 300, True)])
         self.bug_tree.bind("<<TreeviewSelect>>", lambda e: self.show_bug_hit())
 
+        self.steps.add(right, 4).pack(fill="x", pady=(0, 2))
         self.btn_bug_local, self.btn_bug_claude, self.badge_bug = self._ai_buttons(
             right, lambda: self.analyse_bug("ollama"), lambda: self.analyse_bug("claude"),
             lambda: self.analyse_bug("copy"))
@@ -1028,6 +1035,7 @@ class App(tk.Tk):
                   style="Muted.TLabel").pack(side="left")
         self.var_ai = tk.StringVar()                         # was beim nächsten Klick an die KI geht
         self._wrapped(ttk.Label(right, textvariable=self.var_ai, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
+        self.steps.add(right, 5).pack(side="bottom", fill="x", pady=(6, 0))
         # Rückfrage an Claude (unter den Ergebnissen)
         ask = ttk.Frame(right)
         ask.pack(side="bottom", fill="x", pady=(6, 0))
@@ -1246,7 +1254,14 @@ class App(tk.Tk):
         except queue.Empty:
             pass
         finally:                                             # auch nach einem Programmfehler: sonst bliebe das Werkzeug stehen
+            self._show_step()
             self.after(100, self._poll)
+
+    def _show_step(self):
+        """Nächsten Schritt der Fehlersuche hervorheben. Während gearbeitet wird, bleibt die Markierung stehen."""
+        if not self._busy:
+            self.steps.show(steps.next_step(bool(self.txt_desc.get("1.0", "end").strip() or self.images), bool(self._bug_ctx_text),
+                                            bool(self._last_bug_analysis), self.var_complex.get()))
 
     # ---------- Absturzbericht ----------
     def watch(self, run: crash.Run, ended_badly: int):
@@ -1741,9 +1756,11 @@ class App(tk.Tk):
         for b in self.btns_image:
             b.pack(side="left") if n > 1 else b.pack_forget()
         if path is None:
+            self.box_thumb.pack_forget()
             self.lbl_thumb.configure(image="")
             self._thumb = None
             return
+        self.box_thumb.pack(after=self._img_row, fill="x")
         try:  # Vorschaubild (Tk liest PNG/GIF selbst)
             img = tk.PhotoImage(file=str(path))
             factor = max(1, int(max(img.width() / (420 * self.scale), img.height() / (180 * self.scale))) + 1)

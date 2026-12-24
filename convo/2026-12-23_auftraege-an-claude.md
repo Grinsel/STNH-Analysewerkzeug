@@ -38,6 +38,7 @@ Lokale KI sieht selbst nach (G26) ist 1.40.0.
 Erst nachsehen, dann behaupten (G28) ist 1.41.0.
 „Nur neue“ mit Erklärung (G32) ist 1.41.1.
 Alle passenden Stellen in langen Dateien (Rest von G24) ist 1.42.0.
+Nummerierte Schritte (G29) sind 1.43.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -931,3 +932,8 @@ Die sechs Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
 - Zu sehen ist auch der einzige Link mit `to = "pc_arid"` (Zeile 1782). Dass es keinen mit `from = "pc_arid"` gibt, steht damit fast schon da.
 - Größe: 60 Zufallsfälle, im Schnitt 22.680 statt 22.970 Zeichen, größter 44.854 statt 45.045. Kleine Fälle dürfen bis 20.000 Zeichen wachsen, große nicht.
 - Dafür schrumpfen in vollen Prompts die hintersten Fundstellen auf eine Zeile. Fehlt dir dadurch etwas, sag Bescheid.
+
+**4. G29, Version 1.43.0:** Die fünf Überschriften stehen da, die nächste ist farbig hinterlegt.
+
+- „Analysieren“ habe ich auch als „optional“ beschriftet: Einen Bugreport kann man ohne KI schreiben. Stört dich das, nehme ich es wieder heraus.
+- Schritt 5 ist nur eine Zeile, die auf den Reiter oben verweist. Einen Knopf habe ich nicht dazugebaut.
