@@ -923,6 +923,13 @@ def missing_evidence(answer: str) -> str:
     return "### Belege fehlen\n" + (text or "(Die KI hat nicht gesagt, was fehlt.)")
 
 
+MULTIPLAYER_NOTE = """## SPIELART: Mehrspieler
+Im Mehrspieler ist die Entwicklerkonsole ausgeschaltet, debugtooltip geht dort nicht. Verlange und empfiehl nichts, was die Konsole
+braucht. Eine fehlende Event-ID ist kein Mangel. error.log und game.log gibt es auch im Mehrspieler.
+
+"""
+
+
 def build_bug_prompt(description: str, context: str, with_tools: bool, images: list[str] = (), task: str = "",
                      complex_topic: bool = False) -> str:
     text_issue = chain.is_text_issue(description, task, context)

@@ -3986,5 +3986,29 @@
  "Belege fehlen": {
   "en": "Evidence missing",
   "fi": "Todisteet puuttuvat"
+ },
+ "Gespielt im": {
+  "en": "Game mode",
+  "fi": "Pelimuoto"
+ },
+ "Einzelspieler": {
+  "en": "Singleplayer",
+  "fi": "Yksinpeli"
+ },
+ "Mehrspieler": {
+  "en": "Multiplayer",
+  "fi": "Moninpeli"
+ },
+ "error.log fehlt. Im Mehrspieler gibt es keine Konsole und damit keine Event-ID, das Log hilft dort am meisten": {
+  "en": "error.log is missing. Multiplayer has no console and so no event ID, the log helps most there",
+  "fi": "error.log puuttuu. Moninpelissä ei ole konsolia eikä siis tapahtumatunnusta, siellä loki auttaa eniten"
+ },
+ "Im Mehrspieler gibt es keine Konsole und darum keine Event-ID. Ein Text aus dem Fenster genügt, das error.log hängt das Werkzeug von selbst an.": {
+  "en": "Multiplayer has no console, so there is no event ID. A text from the window is enough, the tool attaches the error.log by itself.",
+  "fi": "Moninpelissä ei ole konsolia eikä siksi tapahtumatunnusta. Ikkunan teksti riittää, työkalu liittää error.login itse."
+ },
+ "Hinweis: Kein Event und keine Auslösekette gefunden – besser error.log auswerten (Reiter „Log-Fehler“) oder Claude nehmen.": {
+  "en": "Note: No event and no trigger chain found – better evaluate the error.log (tab ‘Log errors’) or use Claude.",
+  "fi": "Huomio: Tapahtumaa tai laukaisuketjua ei löytynyt – tarkista mieluummin error.log (välilehti ”Lokivirheet”) tai käytä Claudea."
  }
 }

@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.36.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Bugreport und Anfänger-Modus: neue Auswahl „Gespielt im“ mit Einzelspieler oder Mehrspieler. Das Werkzeug liest es aus dem Spielstand. Im englischen Beitrag steht dann „Game Mode: Singleplayer“ oder „Game Mode: Multiplayer“.",
+   "Im Mehrspieler verlangt und empfiehlt das Werkzeug nichts mehr, was die Konsole braucht. Stattdessen weist es auf error.log und game.log hin. Auch die KI erfährt das."
+  ],
+  "en": [
+   "Bug report and beginner mode: new choice ‘Game mode’ with singleplayer or multiplayer. The tool reads it from the save. The English post then says ‘Game Mode: Singleplayer’ or ‘Game Mode: Multiplayer’.",
+   "In multiplayer the tool no longer asks for or recommends anything that needs the console. It points to error.log and game.log instead. The AI is told as well."
+  ],
+  "fi": [
+   "Vikaraportti ja aloittelijatila: uusi valinta ”Pelimuoto”, yksinpeli tai moninpeli. Työkalu lukee sen tallennuksesta. Englanninkielisessä viestissä lukee ”Game Mode: Singleplayer” tai ”Game Mode: Multiplayer”.",
+   "Moninpelissä työkalu ei enää vaadi eikä suosittele mitään, mikä tarvitsee konsolin. Sen sijaan se ohjaa error.log- ja game.log-tiedostoihin. Myös tekoäly saa tiedon."
+  ]
+ },
+ {
   "version": "1.35.0",
   "datum": "24.12.2026",
   "de": [

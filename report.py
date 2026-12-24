@@ -38,14 +38,20 @@ class SaveInfo:
     size_mb: float = 0.0
 
     @property
+    def game_mode(self) -> str:
+        """„multi“ oder „single“, leer wenn der Spielstand nicht lesbar war. Das Spiel nennt jede Mehrspieler-Partie „mp_<Reich>“."""
+        return "" if not self.name else "multi" if self.name.startswith("mp_") else "single"
+
+    @property
     def year(self) -> str:
         return self.date.split(".")[0] if self.date else ""
 
     @property
     def empire(self) -> str:
         # Speichername enthält oft Schlüssel wie "empire_star navy_size A…" -> nur lesbare Teile behalten
-        parts = [p for p in self.name.split() if "_" not in p]
-        return " ".join(parts).strip() or self.name
+        name = self.name.removeprefix("mp_")
+        parts = [p for p in name.split() if "_" not in p]
+        return " ".join(parts).strip() or name.strip()
 
 
 def clean_game_text(s: str) -> str:
@@ -99,6 +105,7 @@ def mod_hash(beta_version: str) -> str:
 # --------------------------------------------------------------------------
 
 EDITIONS = {"beta": "Beta", "public": "Public (Steam Workshop)"}
+GAME_MODES = {"single": "Singleplayer", "multi": "Multiplayer"}
 PUBLIC_FORUM = "https://discord.com/channels/265897918752489472/1086291862945546300"      # stnh_bugs_forum
 
 
@@ -108,6 +115,7 @@ class Report:
     mod_version: str = ""
     edition: str = ""           # beta oder public, leer bei Fällen aus älteren Versionen
     game_version: str = ""
+    game_mode: str = ""         # single oder multi, leer = nicht angegeben
     save_start_version: str = ""
     system: str = ""            # Betriebssystem, siehe osinfo.py
     what_where: str = ""
@@ -143,6 +151,7 @@ class Report:
             line("Savegame-Start-Version", self.save_start_version),
             line("Report-Version", self.mod_version),
             line("Mod Edition", EDITIONS.get(self.edition, "")),
+            line("Game Mode", GAME_MODES.get(self.game_mode, "")),
             line("OS", self.system),
             line("Area", self.area),
             line("Empire / Year / Map", " / ".join(x for x in (clean_game_text(self.empire), self.year, self.map) if x)),

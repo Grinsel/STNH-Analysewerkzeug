@@ -75,11 +75,15 @@ class BeginnerPage(ttk.Frame):
         ttk.Label(p, text="Was ist passiert, und was hättest du erwartet?", style="Head.TLabel").pack(anchor="w", pady=(8, 2))
         self.txt = app._textbox(p, height=7, mono=False)
         self.txt.master.pack(fill="both", expand=True)
+        row = ttk.Frame(p)
+        row.pack(fill="x", pady=(8, 0))
+        ttk.Label(row, text="Gespielt im", style="Head.TLabel").pack(side="left", padx=(0, 8))
+        r.mode_box(row).pack(side="left")
+        r.vars["game_mode"].trace_add("write", lambda *_: self._show_console())
         self.var_game_text = tk.StringVar()
         self._field(p, "Event-ID oder Text aus dem Spiel", self.var_game_text, "z. B. STH_borg.1007 oder die Überschrift des Fensters")
-        ttk.Label(p, style="Muted.TLabel", wraplength=wrap, justify="left",
-                  text="Event-ID anzeigen: im Spiel die Konsole öffnen (Taste über Tab), debugtooltip eingeben, mit der Maus über das "
-                       "Fenster fahren.").pack(anchor="w")
+        self.lbl_console = ttk.Label(p, style="Muted.TLabel", wraplength=wrap, justify="left")
+        self.lbl_console.pack(anchor="w")
         self._field(p, "Letzte Aktion (was hast du kurz vorher getan?)", r.vars["recent_action"], "z. B. Conquered the last Borg planet")
         row = ttk.Frame(p)
         row.pack(fill="x", pady=(10, 0))
@@ -188,6 +192,21 @@ class BeginnerPage(ttk.Frame):
         else:
             self.btn_drop.pack_forget()
 
+    def _show_console(self):
+        """Wie man an die Event-ID kommt. Im Mehrspieler ist die Konsole immer aus."""
+        self.lbl_console.configure(text="Im Mehrspieler gibt es keine Konsole und darum keine Event-ID. Ein Text aus dem Fenster genügt, "
+                                        "das error.log hängt das Werkzeug von selbst an." if self.app.report_page.multiplayer else
+                                   "Event-ID anzeigen: im Spiel die Konsole öffnen (Taste über Tab), debugtooltip eingeben, mit der Maus über das "
+                                   "Fenster fahren.")
+
+    def _guess_mode(self):
+        """Vor der Suche ist noch kein Spielstand angehängt. Darum zählt die zuletzt gespielte Partie."""
+        r = self.app.report_page
+        if not r.vars["game_mode"].get() and not r.saves and not self.app.has_content():
+            for f in rp.newest_saves(self.app.save_root, 1):
+                r.guess_mode(rp.read_save(f))
+        self._show_console()
+
     # ---------- Ablauf ----------
     def missing(self) -> list:
         """Zeilen der Einrichtung, deren Ordner nicht stimmt. Ohne Stellaris geht es auch, ohne die Mod nicht."""
@@ -207,6 +226,7 @@ class BeginnerPage(ttk.Frame):
         self.var_game_text.set(app.report_page.vars["recent_event"].get())
         self._shown = self._typed()
         self._searched = ""
+        self._guess_mode()
         self._show_shot()
         self.go(0)
         self._tick()
@@ -399,6 +419,8 @@ class BeginnerPage(ttk.Frame):
         if f:
             r.saves.clear()
             r.lst_saves.delete(0, "end")
+            if r._auto_mode:
+                r.vars["game_mode"].set("")
             for k in ("empire", "year"):                # gehören zum alten Spielstand
                 r.vars[k].set("")
             r.add_save(Path(f))
@@ -433,4 +455,5 @@ class BeginnerPage(ttk.Frame):
         self._shown = ("", "")
         self._searched = ""
         self.app.report_page.reset_steps()
+        self._guess_mode()
         self.go(0)

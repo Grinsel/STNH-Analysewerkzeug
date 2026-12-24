@@ -38,7 +38,8 @@ class ReportPage:
     FIELDS = [("title", "Titel (kurz)"), ("mod_version", "Mod-Version"), ("game_version", "Spielversion"),
               ("save_start_version", "Spielstand begonnen mit"), ("empire", "Reich"), ("year", "Jahr"),
               ("map", "Karte"), ("what_where", "Was / Wo"), ("recent_action", "Letzte Aktion"),
-              ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem")]
+              ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem"),
+              ("game_mode", "Gespielt im")]
     COMBOS = ("mod_version", "save_start_version", "area", "map", "system")
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
     HINTS = {
@@ -63,6 +64,8 @@ class ReportPage:
         self._parts: list[str] = []
         self._system: str | None = None
         self.edition = ""                               # Fassung der Mod, gehört zum Fall
+        self._mode_boxes: list[ttk.Combobox] = []       # Auswahl Einzelspieler/Mehrspieler, hier und im Anfänger-Modus
+        self._auto_mode = False                         # aus dem Spielstand vorbelegt, nicht selbst gewählt
         self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
@@ -75,7 +78,7 @@ class ReportPage:
         grid = ttk.Frame(left)
         grid.pack(fill="x")
         layout = [["title"], ["mod_version", "game_version", "save_start_version"], ["empire", "year", "map"],
-                  ["what_where", "area"], ["recent_action", "recent_event"], ["system"]]
+                  ["what_where", "area"], ["recent_action", "recent_event"], ["system", "game_mode"]]
         self.combos: dict[str, ttk.Combobox] = {}
         labels = dict(self.FIELDS)
         for r, row in enumerate(layout):
@@ -86,6 +89,10 @@ class ReportPage:
                 keep = ("map",) if app.edition == locate.PUBLIC else ("save_start_version", "map")
                 v = tk.StringVar(value=app.cfg.get(f"rep_{key}", "") if key in keep else "")
                 self.vars[key] = v
+                if key == "game_mode":
+                    self.mode_box(fr).pack(side="left", padx=(0, 10))
+                    v.trace_add("write", lambda *_: self._mode_shown())
+                    continue
                 if key in self.COMBOS:
                     w = ttk.Combobox(fr, textvariable=v, width=22)
                     self.combos[key] = w
@@ -241,6 +248,38 @@ class ReportPage:
                        "Tags „Open“ + passender Tag → weitere Nachrichten als Antwort.").pack(anchor="w", pady=4)
         self.refresh_logs()
 
+    # ---------- Einzelspieler oder Mehrspieler ----------
+    GAME_MODES = {"single": "Einzelspieler", "multi": "Mehrspieler"}
+
+    def mode_box(self, parent) -> ttk.Combobox:
+        """Auswahl der Spielart. Gespeichert wird „single“ oder „multi“, angezeigt wird das Wort der gewählten Sprache."""
+        box = ttk.Combobox(parent, state="readonly", width=14)
+        box.bind("<<ComboboxSelected>>", lambda e: self._mode_chosen(box))
+        self._mode_boxes.append(box)
+        return box
+
+    def _mode_chosen(self, box: ttk.Combobox):
+        self._auto_mode = False
+        self.vars["game_mode"].set(list(self.GAME_MODES)[box.current()])
+
+    def _mode_shown(self):
+        """Nach jeder Änderung und nach einem Sprachwechsel."""
+        mode = self.vars["game_mode"].get()
+        for box in self._mode_boxes:
+            box.configure(values=[tr(x) for x in self.GAME_MODES.values()])
+            box.set(tr(self.GAME_MODES.get(mode, "")))
+        self.preview()
+
+    def guess_mode(self, info: rp.SaveInfo):
+        """Vorbelegen aus dem Spielstand. Was selbst gewählt ist, bleibt."""
+        if info.game_mode and (self._auto_mode or not self.vars["game_mode"].get()):
+            self.vars["game_mode"].set(info.game_mode)
+            self._auto_mode = True
+
+    @property
+    def multiplayer(self) -> bool:
+        return self.vars["game_mode"].get() == "multi"
+
     # ---------- Hilfen ----------
     @staticmethod
     def _placeholder(w, var: tk.StringVar, text: str):
@@ -331,6 +370,7 @@ class ReportPage:
             self.vars["empire"].set(info.empire)
         if not self.vars["year"].get():
             self.vars["year"].set(info.year)
+        self.guess_mode(info)
         if not self.vars["game_version"].get() and info.version:
             self.vars["game_version"].set(info.version.split()[-1])
         copy = self.app.files.base in p.parents         # im Fallordner fehlen die älteren Spielstände der Kampagne
@@ -390,7 +430,7 @@ class ReportPage:
         self.shots.clear(); self.lst_shots.delete(0, "end")
         self.var_tested.set(False)
         self.files.clear()
-        self._auto_start = False
+        self._auto_start = self._auto_mode = False
         self.edition = ""
         self.preview()
 
@@ -692,6 +732,9 @@ class ReportPage:
         return cs.earlier(cs.case_names(case), app.known_cases, app.case_id(create=False))
 
     def show_status(self):
+        for box in self._mode_boxes:                    # Wörter in der gewählten Sprache
+            box.configure(values=[tr(x) for x in self.GAME_MODES.values()])
+            box.set(tr(self.GAME_MODES.get(self.vars["game_mode"].get(), "")))
         self.cmb_status.configure(values=[tr(x) for x in cs.STATUS])
         self.cmb_status.set(tr(self.status) if self.status else "")
 

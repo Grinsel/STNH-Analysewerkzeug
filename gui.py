@@ -60,7 +60,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.35.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.36.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -2017,7 +2017,7 @@ class App(tk.Tk):
         if not self._bug_ctx_text and not hard:
             messagebox.showinfo("Fehlersuche", "Bitte zuerst „Im Mod suchen“ ausführen.")
             return
-        saves = self._save_part()
+        saves = self._mode_note() + self._save_part()
         ctx = self._bug_ctx_text or "(Es wurde vorher nicht gesucht – bitte selbst in den Dateien suchen.)"
         if engine in ("claude", "copy") and len(ctx) > 15000:
             ctx = ctx[:15000] + "\n… (gekürzt – bitte bei Bedarf selbst in den Dateien nachsehen)"
@@ -2056,8 +2056,12 @@ class App(tk.Tk):
         self._claims, self._replaced = [], False
         evidence = "\n".join((ctx, desc, task))
         if engine == "ollama" and not chain.has_script_evidence(ctx) and not chain.is_text_issue(desc, task, ctx):
-            self.var_info.set("Hinweis: Kein Event und keine Auslösekette gefunden – besser den Schlüssel aus dem "
+            self.var_info.set("Hinweis: Kein Event und keine Auslösekette gefunden – besser error.log auswerten (Reiter „Log-Fehler“) "
+                              "oder Claude nehmen." if self.report_page.multiplayer else
+                              "Hinweis: Kein Event und keine Auslösekette gefunden – besser den Schlüssel aus dem "
                               "Debug-Tooltip ergänzen oder Claude nehmen.")
+
+        no_place = "error.log und game.log" if self.report_page.multiplayer else "den Schlüssel aus dem Debug-Tooltip im Spiel"
 
         def checked(complete, analysis: str) -> str:
             """Antwort der lokalen KI ohne KI prüfen; bei erfundenen Belegen einmal lokal nachbessern lassen."""
@@ -2080,7 +2084,7 @@ class App(tk.Tk):
                 self._claims = []                     # auch im zweiten Anlauf ohne Beleg: Das ist geraten
                 places = list(dict.fromkeys(h.file for h in self.bug_hits if h.art == "Skript" and not bugsearch.name_list(h.file)))
                 analysis = ("### Belege fehlen\n- Es fehlt: eine Skriptzeile, die die Ursache zeigt. Die lokale KI hat auch auf Nachfrage keine genannt.\n"
-                            + "- Als Nächstes prüfen: " + (", ".join(places[:4]) or "den Schlüssel aus dem Debug-Tooltip im Spiel"))
+                            + "- Als Nächstes prüfen: " + (", ".join(places[:4]) or no_place))
             self.jlog("Prüfung ohne KI", "\n".join(f"- {c}" for c in self._claims) or "- keine Beanstandung mehr")
             return analysis
 
@@ -2270,6 +2274,9 @@ class App(tk.Tk):
         self.var_saves.set(" → ".join(names) if names else
                            self.SAVES_HINT)
 
+    def _mode_note(self) -> str:
+        return bugsearch.MULTIPLAYER_NOTE if self.report_page.multiplayer else ""
+
     def _save_part(self) -> str:
         if not self._save_text:
             return ""
@@ -2435,7 +2442,8 @@ class App(tk.Tk):
         if self._save_text:
             follow += "\n\nSpielstände zu diesem Fall:\n" + self._save_part()
         desc = bugsearch.split_task(self.txt_desc.get("1.0", "end").strip())[0]
-        fresh = bugsearch.build_bug_prompt(desc, self._save_part() + self._bug_ctx_text[:15000], with_tools=True)
+        follow += "\n\n" + self._mode_note() if self._mode_note() else ""
+        fresh = bugsearch.build_bug_prompt(desc, self._mode_note() + self._save_part() + self._bug_ctx_text[:15000], with_tools=True)
         if getattr(self, "_last_bug_analysis", ""):
             fresh += "\n\nBisherige Analyse (kann falsch sein):\n\"\"\"" + self._last_bug_analysis + "\"\"\""
         fresh += state + f"\n\nRückfrage des Testers:\n\"\"\"{question}\"\"\"" + rules

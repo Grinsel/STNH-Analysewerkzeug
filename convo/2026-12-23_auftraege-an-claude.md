@@ -30,6 +30,7 @@ Fehlende Bilder (B5) sind 1.33.0.
 Die falsche Mod-Version nach dem Umschalten ist mit 1.33.1 behoben.
 Die bessere Suche für die lokale KI (G24) ist 1.34.0.
 „Belege fehlen“ statt raten (G25) ist 1.35.0.
+Einzelspieler oder Mehrspieler (G20) ist 1.36.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -772,3 +773,15 @@ Die acht Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
   im Spielablauf, nicht bei Textfehlern.
 - **Mit echtem Modell probiert:** Hier gibt es nur ein kleines (`mistral`, 7B). Es rät trotz des Auftrags noch oft und nennt dabei auch Zeilen, die nichts
   belegen. Das erkennt das Werkzeug nicht. **Bitte mit deinem `qwen3-coder:30b` testen.** Der Ablauf dahinter ist mit nachgebauten Antworten geprüft.
+
+**4. G20 Einzelspieler oder Mehrspieler (1.36.0), Zweig `spielart`**
+
+- **Auswahl „Gespielt im“** im Bugreport und im ersten Schritt des Anfänger-Modus. Im Beitrag steht „Game Mode: Singleplayer“ oder „Game Mode: Multiplayer“,
+  ohne Auswahl fehlt die Zeile. Alte Fälle bleiben, wie sie waren.
+- **Vorbelegt aus dem Spielstand.** Deine Frage zu `mp`: Das stimmt immer. Das Spiel nennt jede Mehrspieler-Partie `mp_<Reich>`, und der Name steht auch im
+  Spielstand selbst. Bei Grinsel tragen ihn alle 4 Mehrspieler-Partien (3 bis 6 Spieler) und keine der 69 anderen. Darum lese ich ihn dort und nicht aus dem
+  Ordnernamen. Sonst zählte auch ein Reich mit, das mit „Mp…“ anfängt. Was du selbst wählst, bleibt.
+- **Im Anfänger-Modus** ist vor der Suche noch kein Spielstand angehängt. Dort zählt zuerst die zuletzt gespielte Partie.
+- **Mehrspieler:** Der Hinweis auf Konsole und `debugtooltip` verschwindet, die Ampel nennt ein fehlendes `error.log`, und beide KIs erfahren, dass es
+  keine Konsole gibt.
+- Nebenbei: Heißt ein Reich im Mehrspieler nur aus einem Wort, stand `mp_` vor dem Namen im Bericht. Das ist weg.
