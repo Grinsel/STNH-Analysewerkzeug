@@ -14,6 +14,7 @@ from tkinter import filedialog, ttk
 import bugsearch
 import cases as cs
 import report as rp
+import settings
 from lang import tr
 
 STEPS = ("Was ist passiert?", "Das wurde gefunden", "Bericht prüfen", "Nach Discord")
@@ -51,9 +52,13 @@ class BeginnerPage(ttk.Frame):
 
         # --- 0 Einrichtung, nur wenn etwas fehlt
         self.box_setup = ttk.Frame(body)
-        ttk.Label(self.box_setup, style="Head.TLabel", text="Einrichtung: Diese Ordner wurden nicht gefunden").pack(anchor="w")
+        self.row_edition = ttk.Frame(self.box_setup)         # nur beim ersten Start, wenn beide Fassungen da sind
+        ttk.Label(self.row_edition, text="Welche Fassung der Mod spielst du?", style="Head.TLabel").pack(side="left", padx=(0, 10))
+        for ed, text in settings.EDITIONS.items():
+            ttk.Button(self.row_edition, text=text, command=lambda e=ed: self._edition(e)).pack(side="left", padx=4)
+        self.lbl_missing = ttk.Label(self.box_setup, style="Head.TLabel", text="Einrichtung: Diese Ordner wurden nicht gefunden")
         self._setup_rows = []
-        for var, text in ((app.var_mod, "STNH-Beta (Ordner mit common, events, localisation)"), (app.var_game, "Stellaris")):
+        for var, text in ((app.var_mod, "STNH (Ordner mit common, events, localisation)"), (app.var_game, "Stellaris")):
             row = ttk.Frame(self.box_setup)
             ttk.Label(row, text=text).pack(side="left")
             ttk.Button(row, text="Ordner wählen …", command=lambda v=var: self._pick(v)).pack(side="left", padx=8)
@@ -152,6 +157,11 @@ class BeginnerPage(ttk.Frame):
         self.app._paths()                               # merkt sich die Ordner
         self.go(0)
 
+    def _edition(self, ed: str):
+        if self.app.set_edition(ed):
+            self.app.var_info.set("Ändern kannst du das jederzeit unter ⚙ Einstellungen.")
+            self.go(0)
+
     def _pick_image(self):
         f = filedialog.askopenfilename(filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp")])
         if f:
@@ -190,9 +200,14 @@ class BeginnerPage(ttk.Frame):
             p.pack_forget()
         self.box_setup.pack_forget()
         missing = self.missing()
-        if missing and self.step == 0:
-            for _, row in self._setup_rows:
+        ask = self.app.cfg.get("ask_edition")
+        if (missing or ask) and self.step == 0:
+            for row in (self.row_edition, self.lbl_missing, *(row for _, row in self._setup_rows)):
                 row.pack_forget()
+            if ask:
+                self.row_edition.pack(anchor="w", pady=2)
+            if missing:
+                self.lbl_missing.pack(anchor="w")
             for row in missing:
                 row.pack(anchor="w", pady=2)
             self.box_setup.pack(fill="x", pady=(0, 14))
@@ -226,7 +241,10 @@ class BeginnerPage(ttk.Frame):
                 app.var_info.set("Bitte Titel und Beschreibung ausfüllen.")
                 return
             if self.missing() and not (Path(app.var_mod.get() or "?") / "localisation").is_dir():
-                app.var_info.set("Bitte zuerst den Ordner der STNH-Beta wählen.")
+                app.var_info.set("Bitte zuerst den Ordner der Mod wählen.")
+                return
+            if app.cfg.get("ask_edition"):
+                app.var_info.set("Bitte oben wählen, welche Fassung der Mod du spielst.")
                 return
             self._to_app(text)
             self.go(1)

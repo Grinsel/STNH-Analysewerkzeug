@@ -158,13 +158,16 @@ def error_logs(log_dir: Path) -> list[Path]:
 class LogVersions:
     """Mod-Version, mit der ein Log entstanden ist: laut Git-Verlauf, sonst (nur beim aktuellen Log) die installierte."""
 
-    def __init__(self, mod_root: Path, installed: str):
-        self.mod, self.installed = Path(mod_root), installed
+    def __init__(self, mod_root: Path, installed: str, played=lambda when: True):
+        """played(Zeitpunkt): War damals diese Fassung eingestellt? Ein Log der anderen gehört nicht in den Vergleich."""
+        self.mod, self.installed, self.played = Path(mod_root), installed, played
         self.log = vs.reflog(self.mod)
         self._names: dict[str, str] = {}
 
     def of(self, path: Path) -> str:
         when, sha = path.stat().st_mtime, ""
+        if not self.played(when):
+            return ""
         for ts, s in self.log:
             if ts <= when:
                 sha = s

@@ -1131,9 +1131,9 @@ class TestmodPage:
             return
         t.setup(game_version(Path(self.app.var_game.get())))
         self.refresh()
-        messagebox.showinfo("Testmod", f"Angelegt:\n{t.root}\n{t.mods_dir / (tm.FOLDER + '.mod')}\n\n"
+        messagebox.showinfo("Testmod", f"Angelegt:\n{t.root}\n{t.mods_dir / (t.folder + '.mod')}\n\n"
                                        "Jetzt im Paradox-Launcher eine Playlist „STNH Test“ anlegen:\n"
-                                       "1. New Horizons Beta Testing\n2. STNH Testfixes (lokal)")
+                                       f"1. {t.base_mod_name}\n2. {t.name}")
 
     def _ensure(self) -> bool:
         if not self.tm.exists:
@@ -1563,6 +1563,15 @@ class NewsPage:
         ttk.Label(right, text="Unterschied (- alt, + neu)", style="Head.TLabel").pack(anchor="w")
         self.txt = app._textbox(right)
         self.txt.master.pack(fill="both", expand=True)
+
+    def forget(self):
+        """Vergleich gehört zu einem anderen Mod-Ordner."""
+        self.commits, self.changes = [], []
+        for c in (self.cmb_old, self.cmb_new):
+            c.configure(values=[])
+            c.set("")
+        self.app._set_text(self.txt, "")
+        self.fill()
 
     def refresh(self):
         """Versionsliste laden; Vorgabe: zuletzt installierte Version -> aktuelle."""

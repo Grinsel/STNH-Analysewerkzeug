@@ -1,9 +1,10 @@
 """
-Stellaris, die STNH-Beta und die Dokumente selbst finden (nur lesen).
+Stellaris, STNH (Beta und öffentliche Fassung) und die Dokumente selbst finden (nur lesen).
 
   documents   Ordner „Dokumente“, auch wenn OneDrive oder der Benutzer ihn verlegt hat
   game        Stellaris in allen Steam-Bibliotheken
-  mod         STNH: erst eigene Kopien (Beta), zuletzt die Workshop-Fassung
+  editions    STNH: die Beta (eigene Kopie) und die öffentliche Fassung aus dem Steam-Workshop
+  edition     Welche der beiden ist das? Entschieden wird das nur am Ordner
 """
 from __future__ import annotations
 
@@ -46,10 +47,14 @@ def is_game(d: Path) -> bool:
     return (d / "common" / "defines").is_dir() and (d / "localisation").is_dir() and (d / "launcher-settings.json").is_file()
 
 
-def game() -> Path | None:
+def steam_libraries() -> list[Path]:
     steam = _registry(r"Software\Valve\Steam", "SteamPath")
     roots = ([Path(steam)] if steam else []) + [Path(r"C:\Program Files (x86)\Steam"), Path.home() / ".steam" / "steam"]
-    for lib in dict.fromkeys(l for r in roots if r.is_dir() for l in libraries(r)):
+    return list(dict.fromkeys(l for r in roots if r.is_dir() for l in libraries(r)))
+
+
+def game() -> Path | None:
+    for lib in steam_libraries():
         d = lib / "steamapps" / "common" / "Stellaris"
         if is_game(d):
             return d.resolve()
@@ -61,7 +66,16 @@ def is_mod(d: Path) -> bool:
     return (d / "localisation").is_dir() and (d / "common").is_dir() and sum(1 for _ in (d / "events").glob("STH_*.txt")) >= 20
 
 
-def mod(stellaris_docs: list[Path]) -> Path | None:
+BETA, PUBLIC = "beta", "public"
+WORKSHOP = Path("steamapps", "workshop", "content", "281990", "688086068")      # Stellaris, STNH: bei allen gleich
+
+
+def edition(path) -> str:
+    return PUBLIC if "/workshop/content/" in Path(path).as_posix().lower() + "/" else BETA
+
+
+def editions(stellaris_docs: list[Path]) -> dict[str, Path]:
+    """Gefundene Fassungen von STNH: „beta“ und „public“."""
     found = []
     for docs in stellaris_docs:
         folder = docs / "mod"
@@ -74,8 +88,52 @@ def mod(stellaris_docs: list[Path]) -> Path | None:
             if m:
                 dirs.append(Path(m.group(1)) if Path(m.group(1)).is_absolute() else docs / m.group(1))
         found += [d for d in dict.fromkeys(dirs) if is_mod(d)]
-    # Die Beta kommt über Git; die Workshop-Fassung ist die öffentliche und damit die falsche für Berichte
-    return min(found, key=lambda d: ("workshop" in d.as_posix().lower(), not (d / ".git").is_dir(), len(d.as_posix())), default=None)
+    found += [d for lib in steam_libraries() if is_mod(d := lib / WORKSHOP)]
+    out = {}
+    for ed in (BETA, PUBLIC):                               # die Beta kommt über Git
+        own = [d for d in found if edition(d) == ed]
+        if own:
+            out[ed] = min(own, key=lambda d: (not (d / ".git").is_dir(), len(d.as_posix())))
+    return out
+
+
+def mod(stellaris_docs: list[Path]) -> Path | None:
+    """Ohne eigene Wahl gilt die Beta, sonst die öffentliche Fassung."""
+    got = editions(stellaris_docs)
+    return got.get(BETA) or got.get(PUBLIC)
+
+
+def mods_dir(mod_root: Path) -> Path:
+    """Ordner für eigene Mods. Neben der Workshop-Fassung hat nichts etwas zu suchen, dort räumt Steam auf."""
+    if edition(mod_root) == BETA:
+        return Path(mod_root).parent
+    docs = documents()
+    return (docs[0] if docs else Path.home() / "Documents" / "Paradox Interactive" / "Stellaris") / "mod"
+
+
+def edition_at(history: list, when: float, now: str) -> str:
+    """Welche Fassung war zu diesem Zeitpunkt eingestellt? history: [[Zeitpunkt, Fassung], …], älteste zuerst."""
+    past = [ed for ts, ed in history if ts <= when]
+    return past[-1] if past else history[0][1] if history else now
+
+
+def supported(mod_root: Path) -> str:
+    """Spielversion, für die die Mod laut descriptor.mod gemacht ist, z. B. v4.6.1 oder v4.6.*"""
+    try:
+        text = (Path(mod_root) / "descriptor.mod").read_text(encoding="utf-8-sig", errors="replace")
+    except OSError:
+        return ""
+    m = re.search(r'^\s*supported_version\s*=\s*"([^"]+)"', text, re.M)
+    return m.group(1) if m else ""
+
+
+def fits(game_version: str, mod_for: str) -> bool:
+    """Passen Spiel und Mod zusammen? Ohne Angabe: ja."""
+    have, want = ([p for p in re.split(r"[.\s]", v.strip().lstrip("vV")) if p] for v in (game_version, mod_for))
+    if not have or not want:
+        return True
+    want = want[:want.index("*")] if "*" in want else want
+    return have[:len(want)] == want
 
 
 def settings(cfg: dict) -> dict[str, str]:

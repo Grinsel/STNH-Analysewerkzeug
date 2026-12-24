@@ -6,10 +6,13 @@ from pathlib import Path
 from tkinter import filedialog, ttk
 
 import lang
+import locate
 from lang import tr
 
+EDITIONS = {locate.BETA: "Beta", locate.PUBLIC: "Öffentliche Fassung (Steam-Workshop)"}
+
 # Name, Einstellung, woran man den richtigen Ordner erkennt
-FOLDERS = (("STNH-Beta (Ordner mit common, events, localisation)", "mod_root", "localisation"), ("Stellaris", "game_root", "common"),
+FOLDERS = (("STNH (Ordner mit common, events, localisation)", "mod_root", "localisation"), ("Stellaris", "game_root", "common"),
            ("Logs (error.log, game.log)", "log_dir", ""), ("Spielstände", "save_root", ""))
 
 
@@ -37,9 +40,16 @@ class Settings(tk.Toplevel):
         self.cmb.grid(row=1, column=1, sticky="w")
         self.cmb.bind("<<ComboboxSelected>>", lambda e: app.set_theme(list(themes)[self.cmb.current()]))
 
-        ttk.Label(f, text="Ordner", style="Head.TLabel").grid(row=2, column=0, columnspan=4, sticky="w", pady=(16, 2))
+        ttk.Label(f, text="Fassung der Mod").grid(row=2, column=0, sticky="w", pady=4)
+        self.cmb_edition = ttk.Combobox(f, state="readonly", width=38)
+        self.cmb_edition.grid(row=2, column=1, sticky="w")
+        self.cmb_edition.bind("<<ComboboxSelected>>", lambda e: self._choose_edition())
+        self.lbl_misfit = ttk.Label(f, wraplength=int(800 * app.scale), justify="left")
+        self.lbl_misfit.grid(row=3, column=1, columnspan=3, sticky="w")
+
+        ttk.Label(f, text="Ordner", style="Head.TLabel").grid(row=4, column=0, columnspan=4, sticky="w", pady=(16, 2))
         self.rows: dict[str, tuple[tk.StringVar, ttk.Label, str]] = {}
-        for n, (text, key, sub) in enumerate(FOLDERS, 3):
+        for n, (text, key, sub) in enumerate(FOLDERS, 5):
             var = {"mod_root": app.var_mod, "game_root": app.var_game}.get(key) or tk.StringVar(self, app.cfg[key])
             ttk.Label(f, text=text).grid(row=n, column=0, sticky="w", pady=3, padx=(0, 14))
             e = ttk.Entry(f, textvariable=var)
@@ -51,10 +61,10 @@ class Settings(tk.Toplevel):
             mark.grid(row=n, column=3)
             self.rows[key] = (var, mark, sub)
         ttk.Label(f, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").grid(
-            row=7, column=1, columnspan=3, sticky="w", pady=(2, 0))
+            row=9, column=1, columnspan=3, sticky="w", pady=(2, 0))
 
         row = ttk.Frame(f)
-        row.grid(row=8, column=0, columnspan=4, sticky="ew", pady=(18, 0))
+        row.grid(row=10, column=0, columnspan=4, sticky="ew", pady=(18, 0))
         app.version_button(row).pack(side="left")
         ttk.Button(row, text="🩺 Absturzbericht", command=app.show_crash_report).pack(side="left", padx=8)
         ttk.Button(row, text="Schließen", style="Accent.TButton", command=self.close).pack(side="right")
@@ -67,9 +77,17 @@ class Settings(tk.Toplevel):
         self.picker.show()
         self.cmb.configure(values=[tr(x) for x in self.themes.values()])
         self.cmb.current(list(self.themes).index(self.app.cfg["theme"]))
+        self.found = [ed for ed in EDITIONS if ed in self.app.editions()]
+        self.cmb_edition.configure(values=[tr(EDITIONS[ed]) for ed in self.found])
+        self.cmb_edition.set(tr(EDITIONS[self.app.edition]))
+        self.lbl_misfit.configure(text=self.app.misfit(), foreground=self.app.pal["warn"])
         for var, mark, sub in self.rows.values():
             ok = folder_ok(var.get(), sub)
             mark.configure(text="✓" if ok else "✗", foreground=self.app.pal["ok" if ok else "bad"])
+
+    def _choose_edition(self):
+        self.app.set_edition(self.found[self.cmb_edition.current()])
+        self.relabel()
 
     def pick(self, key: str):
         var = self.rows[key][0]

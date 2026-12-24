@@ -18,8 +18,11 @@ import shutil
 import time
 from pathlib import Path
 
-MOD_NAME = "STNH Testfixes (lokal)"
-FOLDER = "stnh_testfixes"
+import locate
+
+# je Fassung: (Name der Testmod, Ordner, Name der STNH-Fassung im Launcher). Getrennt, denn die Testmod enthält ganze Dateien
+NAMES = {locate.BETA: ("STNH Testfixes (lokal)", "stnh_testfixes", "New Horizons Beta Testing"),
+         locate.PUBLIC: ("STNH Testfixes public (lokal)", "stnh_testfixes_public", "Star Trek: New Horizons")}
 LOC_FILE = "zz_stnh_testfixes_l_{lang}.yml"
 
 
@@ -28,28 +31,28 @@ def _sha(path: Path) -> str:
 
 
 class TestMod:
-    def __init__(self, mod_root: Path, base_mod_name: str = "New Horizons Beta Testing"):
+    def __init__(self, mod_root: Path):
         self.mod_root = Path(mod_root)                  # …/mod/newhorizons
-        self.mods_dir = self.mod_root.parent            # …/mod
-        self.root = self.mods_dir / FOLDER
-        self.base_mod_name = base_mod_name
+        self.name, self.folder, self.base_mod_name = NAMES[locate.edition(mod_root)]
+        self.mods_dir = locate.mods_dir(self.mod_root)  # …/mod
+        self.root = self.mods_dir / self.folder
         self.manifest_path = self.root / "testfixes.json"
 
     # ---------- Einrichten ----------
     @property
     def exists(self) -> bool:
-        return (self.mods_dir / f"{FOLDER}.mod").is_file() and self.root.is_dir()
+        return (self.mods_dir / f"{self.folder}.mod").is_file() and self.root.is_dir()
 
     def setup(self, game_version: str = "") -> None:
         self.root.mkdir(parents=True, exist_ok=True)
         ver = re.sub(r"^v?(\d+\.\d+).*", r"v\1.*", game_version) if game_version else "v4.*"
-        desc = (f'name="{MOD_NAME}"\n'
+        desc = (f'name="{self.name}"\n'
                 f'version="1"\n'
                 f'tags={{\n\t"Utilities"\n}}\n'
                 f'dependencies={{\n\t"{self.base_mod_name}"\n}}\n'
                 f'supported_version="{ver}"\n')
         (self.root / "descriptor.mod").write_text(desc, encoding="utf-8")
-        (self.mods_dir / f"{FOLDER}.mod").write_text(desc + f'path="mod/{FOLDER}"\n', encoding="utf-8")
+        (self.mods_dir / f"{self.folder}.mod").write_text(desc + f'path="mod/{self.folder}"\n', encoding="utf-8")
         if not self.manifest_path.exists():
             self._save({"files": {}, "loc": {}})
 
