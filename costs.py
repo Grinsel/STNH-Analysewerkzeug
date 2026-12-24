@@ -85,7 +85,7 @@ class Question(tk.Toplevel):
         x, y = parent.winfo_rootx() + parent.winfo_width() // 2 - int(250 * app.scale), parent.winfo_rooty() + int(180 * app.scale)
         self.geometry(f"+{x}+{y}")
         self.btn_no.focus_set()                              # Enter soll nichts kosten
-        self.after(50, self._grab)
+        self._job = self.after(50, self._grab)
 
     def _grab(self):
         try:
@@ -93,7 +93,7 @@ class Question(tk.Toplevel):
                 self.lift()
                 self.grab_set()
         except tk.TclError:                                  # noch nicht zu sehen
-            self.after(100, self._grab)
+            self._job = self.after(100, self._grab)
 
     def answer(self, yes: bool):
         done, self.done = self.done, None
@@ -101,6 +101,7 @@ class Question(tk.Toplevel):
             return
         if yes and self.var_never.get():                     # nur zusammen mit Ja, sonst hieße „nie fragen“ ungewollt „immer ja“
             self.app.set_option(OPTION, False)
+        self.after_cancel(self._job)
         self.grab_release()
         self.destroy()
         done(yes)

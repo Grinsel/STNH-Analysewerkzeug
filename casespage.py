@@ -192,9 +192,9 @@ class CasesPage:
         self.hints = hints
         self.chk_only.configure(state="normal")
         self.var_only.set(bool(hints))
-        self.var_retest.set(f"{len(hints)} Fälle bitte mit Version {now or '?'} nachtesten."
+        self.var_retest.set(("1 Fall bitte" if len(hints) == 1 else f"{len(hints)} Fälle bitte ") + f" mit Version {now or '?'} nachtesten."
                             + (f" {skipped} übersprungen: Mod-Version der Meldung nicht im Git-Verlauf." if skipped else ""))
-        self.app._set_busy(False, f"Nachtesten: {len(hints)} Fälle betroffen.")
+        self.app._set_busy(False, "Nachtesten: 1 Fall betroffen." if len(hints) == 1 else f"Nachtesten: {len(hints)} Fälle betroffen.")
         self.fill()
 
     def _show_hint(self):
@@ -342,7 +342,7 @@ class CasesPage:
         if len(ideas) < len(sel):
             self.app.to_archive([c.file for c in sel if not c.kind])
         else:
-            self.app.var_info.set(f"{len(moved)} Vorschläge ins Archiv verschoben.")
+            self.app.var_info.set("1 Vorschlag ins Archiv verschoben." if len(moved) == 1 else f"{len(moved)} Vorschläge ins Archiv verschoben.")
         self.fill()
 
     def delete(self, sel: list[cs.Case]):
@@ -368,4 +368,4 @@ class CasesPage:
             app.refresh_cases()
             self.fill()
             self.tree.selection_set([i for i in keep if i in self.shown])
-            app.var_info.set(f"{len(sel) - failed} Fälle auf „{tr(status)}“ gestellt." + (f" {failed} nicht beschreibbar." if failed else ""))
+            app.var_info.set((f"1 Fall auf „{tr(status)}“ gestellt." if len(sel) - failed == 1 else f"{len(sel) - failed} Fälle auf „{tr(status)}“ gestellt.") + (f" {failed} nicht beschreibbar." if failed else ""))

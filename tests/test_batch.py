@@ -187,6 +187,20 @@ class Several(AppCase):
         self.assertEqual((self.asked, self.saved(0)["analysis"]), ([0], CAUSE))
         self.assertIn("ab 15:45 Uhr", self.saved(0)["report_de"])
 
+    def test_singular(self):
+        app = self.app
+        app.refresh_cases()
+        with mock.patch.object(gui.winhelp, "recycle", lambda paths: True):
+            for n, want in ((1, "1 Fall in den Papierkorb gelegt."), (2, "2 Fälle in den Papierkorb gelegt.")):
+                app.delete_cases(app.known_cases[:n])
+                self.assertEqual(app.var_info.get(), want)
+        app.to_archive([app.CASES / f"{self.ids[0]}.json"])
+        self.assertIn("1 Fall ins Archiv", app.var_info.get())
+        c = cases.Case("1", "T")
+        self.assertTrue(batch.question([c], [(c, "x")]).startswith("1 Entwurf von Claude"))
+        self.assertIn("wird 1 markierter Fall", batch.question([c], [(c, "x")]))
+        self.assertIn("1 weiterer Fall", cases.delete_question([c] * 11))
+
     def test_who_is_skipped(self):
         c = lambda i, **k: cases.Case(str(i), f"T{i}", **k)
         todo, skipped = batch.split([c(3), c(2, status="Entwurf"), c(4, status="gemeldet"), c(5, hard=True), c(6, described=False), c(7, edition="public"),

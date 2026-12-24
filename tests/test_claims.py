@@ -21,9 +21,11 @@ class Missing(unittest.TestCase):
 
     def test_what_counts_as_a_claim(self):
         for text in ("Es gibt keinen Link mit from = pc_arid.", "Das Flag has_foo_flag wird nirgends gesetzt.", "foo_bar_x existiert nicht.",
-                     "foo_bar_x ist nicht definiert", "There is no such thing, foo_bar_x is missing."):
+                     "foo_bar_x ist nicht definiert", "Das Flag has_foo_flag wird nie gesetzt.", "foo_bar_x wird im ganzen Mod niemals irgendwo gespeichert.",
+                     "foo_bar_x kommt nicht vor.", "Der Name foo_bar_x kommt in den Skripten der Mod nicht vor.", "foo_bar_x steht nirgendwo.",
+                     "The flag foo_bar_x is never set.", "foo_bar_x does not exist", "There is no such thing, foo_bar_x is missing."):
             self.assertTrue(chain.unsearched(text, [], ""), text)
-        for text in ("foo_bar_x ist fehlerhaft.", "Das ist kein Fehler, foo_bar_x ist so gewollt.", "Es fehlt eine Bedingung.", "foo_bar_x sperrt es.\nDer Name fehlt.",
+        for text in ("foo_bar_x ist fehlerhaft.", "foo_bar_x wird nie falsch angezeigt.", "Es kommt vor, dass foo_bar_x zu früh kommt.", "foo_bar_x is set twice.", "Das ist kein Fehler, foo_bar_x ist so gewollt.", "Es fehlt eine Bedingung.", "foo_bar_x sperrt es.\nDer Name fehlt.",
                      "In common/foo_bar/x_y.txt fehlt etwas.", ""):
             self.assertEqual(chain.unsearched(text, [], ""), [], text)
 

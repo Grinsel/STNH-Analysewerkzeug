@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Grinsel: Punkte unter „Als Nächstes“ der Reihe nach)
+Status: offen (Spock: testen und entscheiden, was als Nächstes kommt)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,9 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-| Nr. | Punkt | Was | Stand |
-|---|---|---|---|
-| 1 | Kleinigkeiten | vier kleine Fehler aus den Tests | freigegeben, siehe Auftrag |
+Zurzeit nichts. Spock gibt neue Punkte frei.
 
 ### Später
 
@@ -123,6 +121,7 @@ Verworfenem immer mit Grund.
 | G39 + G40 | KI-Kosten: Rückfrage vor jeder Anfrage an Claude, abschaltbar; klare Meldung bei leerem Kontingent | 1.49.0 |
 | G48 + G49 | Alle Tabellen sortieren und per Buchstabe springen; Strg + F in jedem Textfeld | 1.50.0 |
 | G41 | „Meldungen“: Modell und Prüfer für die markierten Entwürfe wählen | 1.51.0 |
+| Kleinigkeiten | „Schon gemeldet?“ findet Namen in der Beschreibung; Einzahl; mehr Wörter für „fehlt“; Hinweis bei Modellen, die nicht nachsehen können | 1.51.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

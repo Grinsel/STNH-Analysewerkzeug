@@ -276,8 +276,11 @@ FILE_REF = re.compile(r"\b((?:common|events|interface|localisation)/[\w./\-]+?\.
 NO_LINE = "Die Ursache nennt keine einzige Zeilennummer als Beleg."
 
 
-MISSING = re.compile(r"\b(?:fehlt|fehlen|fehlend\w*|gefehlt|nirgends|kein(?!\w*\s+(?:\w*fehler|problem|bug)\b)\w*|(?:existier|gib)\w*\s+(?:es\s+)?nicht|"
-                     r"nicht\s+(?:vorhanden|definiert|gesetzt|gespeichert|enthalten|eingetragen|angelegt)|missing|absent|not\s+(?:defined|set|present))\b", re.I)
+_DONE = r"(?:gesetzt|gespeichert|definiert|angelegt|vergeben|ausgelöst|aufgerufen|benutzt|verwendet|geprüft|eingetragen|erwähnt)"
+MISSING = re.compile(r"\b(?:fehlt|fehlen|fehlend\w*|gefehlt|nirgend(?:s|wo\w*)|kein(?!\w*\s+(?:\w*fehler|problem|bug)\b)\w*|(?:existier|gib)\w*\s+(?:es\s+)?nicht|"
+                     r"nicht\s+(?:vorhanden|definiert|gesetzt|gespeichert|enthalten|eingetragen|angelegt)|nie(?:mals)?\s+(?:\w+\s+){0,3}" + _DONE +
+                     r"|(?:komm|tauch)\w*\s[^.;]{0,80}?\bnicht\s+(?:vor|auf)|nicht\s+(?:vorkomm|auftauch)\w*|missing|absent|nowhere|"
+                     r"(?:not|never)\s+(?:\w+\s+)?(?:defined|set|present|saved|fired|triggered|called|found|used|assigned)|(?:does\s+not|doesn't)\s+exist)\b", re.I)
 NAME = re.compile(r"(?<![\w/.])[A-Za-z]\w*_[\w.]*\w(?![\w/]|\.(?:txt|gui|gfx|yml|asset))")
 
 

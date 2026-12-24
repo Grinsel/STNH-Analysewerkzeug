@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (achte Runde, fertige Punkte stehen ganz unten)
+Status: offen (wartet auf Spock: Pull Requests 49 bis 56 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -48,6 +48,7 @@ Testplan, Teil 2 (G38) ist 1.48.0.
 KI-Kosten (G39 + G40) sind 1.49.0.
 Sortieren, Springen und Strg + F (G48 + G49) sind 1.50.0.
 Modell und Prüfer in „Meldungen“ (G41) sind 1.51.0.
+Die Kleinigkeiten aus den Tests sind 1.51.1.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1109,3 +1110,31 @@ Die sieben Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf.
 - „Mit Claude analysieren“ läuft weiter ohne Prüfer, eine Anfrage je Entwurf. Das steht jetzt daneben.
 - Ist Claudes Kontingent mittendrin leer, hält die Reihe an. Die fertige lokale Analyse bleibt gespeichert.
 - Neben „Bitte nachtesten?“ steht jetzt, dass das keine Analyse ist.
+
+**7. Kleinigkeiten, Version 1.51.1:**
+
+- „Schon gemeldet?“ erkennt jetzt auch einen Fall, in dessen Beschreibung nur der Name steht. Er muss genau so dastehen und einen Unterstrich haben, sonst träfe z. B. „fleet“ halb alles.
+- Einzahl: „1 Entwurf angelegt“, „1 Fall in den Papierkorb gelegt“, dazu Archiv, Status, Nachtesten und die Rückfragen.
+- `MISSING` erkennt „wird nie gesetzt“, „kommt … nicht vor“, „nirgendwo“, „is never set“ und Ähnliches.
+- Kann ein Modell nicht selbst nachsehen, steht das dauerhaft in der Zeile über den Ergebnissen, in der Analyse und in der Rückfrage. Bei „automatisch“ steht dabei, dass der Fall deshalb an Claude geht.
+  Ein reiner Textfehler geht weiterhin nicht deshalb an Claude.
+
+**Alle sieben Aufträge sind fertig**, als acht Pull Requests (49 bis 56), weil der Testplan zwei bekam. Bitte der Reihe nach übernehmen.
+
+**Bitte testen:**
+
+1. **Verlorener Text (49):** Fehlersuche: In einen gespeicherten Fall etwas tippen, oben in der Liste einen anderen wählen, „Laden“. Dann den ersten wieder laden: Das Getippte muss da sein.
+2. **Fallwechsel (49):** Fehlersuche: „Lokal analysieren“, während es läuft „＋ Neuer Fall“ und etwas tippen. Am Ende steht oben, zu welchem Fall das Ergebnis gehört. Der neue Fall bleibt unverändert, im alten steht die Analyse.
+3. **Debug-Protokoll (50):** Irgendwo ein paar Knöpfe und Haken anklicken, dann im Ordner `debug\_laeufe` die neueste Datei öffnen: Jeder Klick muss dort stehen, dazu die Zeilenzahl der Liste.
+4. **Testplan (51):** Oben rechts „✅ Testplan“ → „Aus Datei …“ → deine Undine-Liste. Stimmen Punkte, Beschreibung und „Richtig wäre“? Fenster auf den anderen Monitor ziehen, schließen, wieder öffnen: Es muss dort aufgehen.
+5. **Testplan mit Fehler (52):** Im Spiel Win + Shift + S, dann im Testplan „Nein, Fehler“. Danach „↗ Entwurf öffnen“: Bild, Spielstand und Notiz müssen da sein. Verkleinert der Tipp auf den Touchscreen das Spiel?
+6. **Kosten (53):** Fehlersuche: „Mit Claude analysieren“. Es muss eine Rückfrage kommen, bei „Nein“ passiert nichts. Dasselbe bei „☁ Fragen“, die Frage bleibt stehen.
+7. **Tabellen (54):** „Ähnliche Fehler suchen“: auf „Ziel“ klicken, der Pfeil ▲ erscheint. Dann „th_“ tippen: Die Liste springt zu `TH_mia_fleet_1`.
+8. **Strg + F (54):** Fehlersuche, Reiter „Fundstellen“, Strg + F, „Weitere Stellen“ eintippen. Eingabe springt weiter, Esc schließt.
+9. **Meldungen (55):** Zwei Entwürfe markieren, neben „Lokal analysieren“ ein anderes Modell und Prüfer „ohne“ wählen, starten. Danach muss oben rechts wieder dein Modell stehen. Dabei bitte auch „⏹ Nach diesem Fall anhalten“ und
+   danach weitermachen (noch offen aus der siebten Runde).
+10. **Kleinigkeiten (56):** „Ähnliche Fehler suchen“: Bei `TH_mia_fleet_1` muss in „Schon gemeldet?“ dein eigener Entwurf stehen.
+
+**Fragen an dich:** Soll der Testplan einen Knopf für „alles wieder offen“ bekommen (Teil 1)? Soll „Nicht mehr fragen“ auch für mehrere Entwürfe gelten (G39)? Soll der Titel eines Falls aus dem Debug-Protokoll heraus (G47)?
+
+Danach halte ich wie gewünscht an.

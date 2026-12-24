@@ -223,7 +223,9 @@ def mark_known(groups: list[Group], known: list) -> None:
     """„Schon gemeldet?“: eigene Fälle zum selben Ziel, Event oder Text."""
     for g in groups:
         names = g.ids() | {p.key.lower(): p.key for p in g.places}
-        found = cs.earlier(names, [c for c in known if not c.kind], "")
+        own = [c for c in known if not c.kind]
+        found = cs.earlier(names, own, "") or [(c, []) for c in sorted(own, key=lambda c: c.status in ("", "Entwurf"))      # steht nur als Name in der Beschreibung
+                                               if any("_" in n and n.lower() in c.words for n in g.names)]
         g.known = f"{found[0][0].title[:60]} ({found[0][0].status or 'ohne Status'})" if found else ""
 
 
@@ -334,7 +336,7 @@ class Window(tk.Toplevel):
 
     def _done(self, groups: list[Group]):
         app = self.app
-        app._set_busy(False, f"Ähnliche Fehler: {len(groups)} Verdachtsfälle.")
+        app._set_busy(False, "Ähnliche Fehler: 1 Verdachtsfall." if len(groups) == 1 else f"Ähnliche Fehler: {len(groups)} Verdachtsfälle.")
         if self.winfo_exists():
             app.refresh_cases()
             mark_known(groups, app.known_cases)
@@ -398,4 +400,5 @@ class Window(tk.Toplevel):
         self.destroy()
         app.refresh_cases()
         app.cases_page.show_auto(ids)
-        app.var_info.set(f"{len(ids)} Entwürfe angelegt. Prüfen: unter „Meldungen“ markiert lassen und „Lokal analysieren“ klicken.")
+        app.var_info.set("1 Entwurf angelegt. Prüfen: unter „Meldungen“ markiert lassen und „Lokal analysieren“ klicken." if len(ids) == 1 else
+                         f"{len(ids)} Entwürfe angelegt. Prüfen: unter „Meldungen“ markiert lassen und „Lokal analysieren“ klicken.")

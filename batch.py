@@ -38,10 +38,10 @@ def question(todo: list[cs.Case], skipped: list, check: int = 0) -> str:
     one = len(todo) == 1
     lines = [("1 Entwurf lokal analysieren und Claude prüfen lassen?" if one else f"{len(todo)} Entwürfe lokal analysieren und Claude prüfen lassen?") if check else
              "1 Entwurf von Claude analysieren lassen?" if one else f"{len(todo)} Entwürfe nacheinander von Claude analysieren lassen?", ""] + [f"• {c.day} – {c.title[:70]}" for c in todo[:10]]
-    lines += [f"… und {len(todo) - 10} weitere Fälle"] if len(todo) > 10 else []
+    lines += [cs.more_cases(len(todo) - 10)] if len(todo) > 10 else []
     lines += ["", (costs.text(1) if check * len(todo) == 1 else costs.text(check * len(todo))) if check else
               "Je Entwurf geht eine Anfrage an Claude, ohne Gegenprüfung. Das kostet Kontingent."]
-    return "\n".join(lines + ([f"Übersprungen werden {len(skipped)} markierte Fälle."] if skipped else []))
+    return "\n".join(lines + (["Übersprungen wird 1 markierter Fall." if len(skipped) == 1 else f"Übersprungen werden {len(skipped)} markierte Fälle."] if skipped else []))
 
 
 class Batch(tk.Toplevel):

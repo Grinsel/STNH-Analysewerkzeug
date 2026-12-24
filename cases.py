@@ -92,6 +92,7 @@ class Case:
     described: bool = True      # hat eine Beschreibung
     auto: str = ""              # vom Werkzeug gefunden (similar.py), nicht vom Tester
     hard: bool = False          # „Das ist ein komplexes Thema“
+    words: frozenset = frozenset()                          # Wörter mit Unterstrich aus Titel und Beschreibung, klein: mögliche Schlüssel
 
     @property
     def archived(self) -> bool:
@@ -156,6 +157,10 @@ def new_id(folder: Path) -> str:
         t += 1
 
 
+def _words(text: str) -> frozenset:
+    return frozenset(w.lower().rstrip(".") for w in re.findall(r"[A-Za-z]\w*_[\w.]*", text))
+
+
 class CaseIndex:
     """Merkt sich gelesene Fälle, bis sich ihre Datei ändert."""
 
@@ -176,7 +181,7 @@ class CaseIndex:
                                              case_files(d), what.startswith("localisation/"),
                                              d.get("bugreport", {}).get("edition", ""),
                                              result=d["result"] if d.get("result") in RESULTS else result_of(d.get("analysis", ""), d.get("verdict", "")),
-                                             described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", "")))
+                                             described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", ""), words=_words(f"{title}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None
         return self._seen[f][1]
@@ -196,7 +201,11 @@ def earlier_text(found: list[tuple[Case, list[str]]], limit: int = 3) -> str:
     """Eine Zeile je früherem Fall."""
     lines = [f"Schon gemeldet? {', '.join(same[:3])}: Fall vom {c.day} – {c.title[:60]} ({c.status or 'ohne Status'})"
              for c, same in found[:limit]]
-    return "\n".join(lines + ([f"… und {len(found) - limit} weitere Fälle"] if len(found) > limit else []))
+    return "\n".join(lines + ([more_cases(len(found) - limit)] if len(found) > limit else []))
+
+
+def more_cases(n: int) -> str:
+    return "… und 1 weiterer Fall" if n == 1 else f"… und {n} weitere Fälle"
 
 
 def delete_question(cases: list[Case], limit: int = 10) -> str:
@@ -204,7 +213,7 @@ def delete_question(cases: list[Case], limit: int = 10) -> str:
     known = [c for c in cases if c.link or c.status not in ("", "Entwurf")]
     lines = ["Diese Fälle in den Papierkorb legen?", ""]
     lines += [f"• {c.day} – {c.title[:70]}" + (f"  [{tr(c.status)}]" if c.status else "") for c in cases[:limit]]
-    lines += [f"… und {len(cases) - limit} weitere Fälle"] if len(cases) > limit else []
+    lines += [more_cases(len(cases) - limit)] if len(cases) > limit else []
     if known:
         lines += ["", f"⚠ ACHTUNG: Davon schon gemeldet: {len(known)}.",
                   "Der Link zum Beitrag geht verloren, und „Bitte nachtesten?“ und „Schon gemeldet?“ kennen den Fall nicht mehr.",

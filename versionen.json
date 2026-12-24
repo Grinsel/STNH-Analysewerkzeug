@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.51.1",
+  "datum": "24.12.2026",
+  "de": [
+   "Kann ein lokales Modell nicht selbst in den Dateien nachsehen, steht das jetzt da. Bei „automatisch“ steht dabei, dass der Fall deshalb an Claude geht",
+   "„Schon gemeldet?“ bei „Ähnliche Fehler suchen“ erkennt auch Fälle, in deren Beschreibung nur der Name steht",
+   "Die Prüfung der KI-Antworten erkennt mehr Sätze als „fehlt“, z. B. „wird nie gesetzt“, „kommt nicht vor“ oder „is never set“. Meldungen über genau einen Fall stehen in der Einzahl"
+  ],
+  "en": [
+   "If a local model cannot look into the files itself, this is now stated. With “automatic” it also says that the case goes to Claude for that reason",
+   "“Already reported?” in “Find similar bugs” also recognises cases whose description contains only the name",
+   "The check of AI answers recognises more sentences as “missing”, for example “is never set” or “does not exist”. Messages about exactly one case use the singular"
+  ],
+  "fi": [
+   "Jos paikallinen malli ei voi itse katsoa tiedostoista, se kerrotaan nyt. ”Automaattinen”-valinnassa kerrotaan myös, että tapaus menee siksi Claudelle",
+   "”Jo ilmoitettu?” ikkunassa ”Etsi samanlaisia vikoja” tunnistaa myös tapaukset, joiden kuvauksessa on vain nimi",
+   "Tekoälyn vastausten tarkistus tunnistaa useampia lauseita puuttumiseksi, esimerkiksi ”is never set”. Yhtä tapausta koskevat viestit ovat yksikössä"
+  ]
+ },
+ {
   "version": "1.51.0",
   "datum": "24.12.2026",
   "de": [

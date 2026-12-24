@@ -73,7 +73,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.51.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.51.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1578,7 +1578,7 @@ class App(tk.Tk):
         for st, cb in self.status_checks.items():
             cb.configure(text=f"{self._status_label(st)} ({counts[st]})")
         self._show_loc_stat(counts)
-        text = f"{len(self.findings)} Befunde · {self.version or 'Version unbekannt'}"
+        text = f"{len(self.findings)} {'Befund' if len(self.findings) == 1 else 'Befunde'} · {self.version or 'Version unbekannt'}"
         if note := self._compare_scan():
             text += " · " + note
         self._set_busy(False, text)
@@ -2280,6 +2280,11 @@ class App(tk.Tk):
         no_place = "error.log und game.log" if self.report_page.multiplayer else "den Schlüssel aus dem Debug-Tooltip im Spiel"
 
         text_issue = chain.is_text_issue(desc, task, ctx)
+        blind = self.blind() if engine == "ollama" else ""
+        if blind and auto and review_on and not text_issue:  # sein eigenes BESTÄTIGT zählt nicht, siehe unten
+            blind += " Darum geht der Fall danach an Claude."
+        if blind:
+            self.jlog("Hinweis", blind)
         shown = text_issue and not self._auto                # einen Verdacht des Werkzeugs soll die KI nicht bloß abnicken
 
         def claims(analysis: str) -> list[str]:
@@ -2338,7 +2343,7 @@ class App(tk.Tk):
         def claude_may(why: str) -> bool:
             """Darf der Fall jetzt weiter an Claude? Gefragt wird erst hier, weil es vorher niemand weiß."""
             if not granted[0]:
-                granted[0] = costs.allowed_from_thread(self, f"{why}\nSoll Claude den Fall „{title[:60]}“ prüfen? Das kostet Kontingent.", run_stopped)
+                granted[0] = costs.allowed_from_thread(self, (blind.split(" Darum")[0] + "\n" if blind else "") + f"{why}\nSoll Claude den Fall „{title[:60]}“ prüfen? Das kostet Kontingent.", run_stopped)
                 self._paid = granted[0]
                 if not granted[0] and not run_stopped():
                     self._ai_note = "Claude wurde nicht gefragt. Es bleibt beim Ergebnis der lokalen KI."
@@ -2382,6 +2387,8 @@ class App(tk.Tk):
 
         def job(complete):
             put = lambda s: self.q.put(("ai_chunk", s))
+            if blind:
+                put(f"({blind})\n\n")
             if review_on:
                 put("═══ Analyse ═══\n")
             analysis = checked(complete, ask(complete, prompt))
@@ -2484,6 +2491,8 @@ class App(tk.Tk):
             if self._claims:
                 de = (tr("Automatische Prüfung (ohne KI) – nicht belegt:") + "\n" + "\n".join(f"- {tr(c)}" for c in self._claims)
                       + "\n\n" + de)
+            if blind:
+                de = tr(blind) + "\n\n" + de
             if self._ai_note:
                 de = tr(self._ai_note) + "\n\n" + de
                 self.var_info.set(self._ai_note.splitlines()[0] + " · " + self.var_info.get())
@@ -2527,6 +2536,12 @@ class App(tk.Tk):
         self.keep_case()                                     # damit „Schon gemeldet?“ ihn kennt
         win = similar.Window(self, "\n".join([self._case_text(), self._last_bug_analysis, *self._bug_facts]))
         win.run()
+
+    def blind(self) -> str:
+        """Hinweis, wenn das gewählte lokale Modell nicht selbst nachsehen kann. Leer, wenn es das kann, abgeschaltet oder unbekannt ist."""
+        model = self.cmb_model.get().strip()
+        known = self._abilities.get(model)
+        return f"Das Modell {model} kann nicht selbst in den Dateien nachsehen, es kennt nur die Fundstellen." if self.cfg.get("local_tools", True) and known and "tools" not in known else ""
 
     def can_look(self) -> bool:
         """Darf und kann das gewählte lokale Modell selbst nachsehen?"""
@@ -2681,7 +2696,7 @@ class App(tk.Tk):
                     "Lesen darf Claude auch Mod und Stellaris.")]
         if not self.var_complex.get():
             out.append(tr("An die lokale KI gehen: ") + ", ".join(text) + "."
-                       + (" " + tr("Lesen darf sie auch Mod, Stellaris und Fallordner.") if self.can_look() else "")
+                       + (" " + tr("Lesen darf sie auch Mod, Stellaris und Fallordner.") if self.can_look() else " " + tr(self.blind()) if self.blind() else "")
                        + (" " + tr("Bilder sieht sie nicht, nur den vorgelesenen Text in der Beschreibung.") if pics else ""))
         return "\n".join(out)
 
@@ -3133,7 +3148,7 @@ class App(tk.Tk):
         self.activity.note("Fall", f"ins Archiv: {', '.join(moved) or 'keiner'}")
         self.cmb_cases.set("")
         self.refresh_cases()
-        self.var_info.set(f"{len(moved)} Fall/Fälle ins Archiv verschoben (faelle\\_archiv).")
+        self.var_info.set("1 Fall ins Archiv verschoben (faelle\\_archiv)." if len(moved) == 1 else f"{len(moved)} Fälle ins Archiv verschoben (faelle\\_archiv).")
 
     def delete_cases(self, targets: list[cases.Case]) -> list[str]:
         """Fälle samt Fallordner in den Papierkorb legen. Debug-Protokoll und Bugreport-Ordner bleiben. Ergebnis: gelöschte Fall-IDs."""
@@ -3143,7 +3158,7 @@ class App(tk.Tk):
         if self.case_id(create=False) in gone:
             self.new_case(keep=False)
         self.refresh_cases()
-        self.var_info.set(f"{len(gone)} Fälle in den Papierkorb gelegt."
+        self.var_info.set(("1 Fall in den Papierkorb gelegt." if len(gone) == 1 else f"{len(gone)} Fälle in den Papierkorb gelegt.")
                           + (f" {len(targets) - len(gone)} ließen sich nicht löschen." if len(gone) < len(targets) else ""))
         return gone
 
@@ -3553,7 +3568,7 @@ class App(tk.Tk):
 
     def _on_ai_chunk(self, chunk):
         if self.ai_target is not None:
-            chunk = tr(chunk) if "═══" in chunk or chunk.startswith(("(Claude", "(Alte", "\n\n(")) else chunk
+            chunk = tr(chunk) if "═══" in chunk or chunk.startswith(("(Claude", "(Alte", "(Das Modell", "\n\n(")) else chunk
             if self.ai_target is self.txt_bug_ai:
                 self._ai_text += chunk
                 if self.case_id(create=False) != self._ai_of:

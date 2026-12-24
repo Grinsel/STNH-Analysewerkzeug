@@ -133,6 +133,27 @@ class Asking(AppCase):
         self.run_it(lambda: self.app.analyse_bug("ollama"))
         self.assertEqual((len(self.asked), len(self.claude), self.app._verdict), (2, 1, "BESTÄTIGT"))
 
+    def test_model_that_cannot_look_says_so(self):
+        app = self.app
+        app._abilities = {"m": {"completion"}}
+        app._set_text(app.txt_desc, "foo_bar_x wird nie ausgelöst")      # kein Textfehler, sonst reichte die lokale Prüfung
+        self.choose("automatisch")
+        self.says["claude"] = self.says["local"] = lambda p: "URTEIL: BESTÄTIGT" if "strenger, skeptischer Gutachter" in p else CAUSE
+        self.run_it(lambda: app.analyse_bug("ollama"))
+        self.assertIn("kann nicht selbst in den Dateien nachsehen", self.asked[0])
+        for text in (app.txt_bug_ai.get("1.0", "end"), app.txt_bug_de.get("1.0", "end")):
+            self.assertIn("Darum geht der Fall danach an Claude", text)
+        self.assertIn("Modell m kann nicht selbst", app.ai_line())
+        app._abilities = {"m": {"completion", "tools"}}
+        self.assertEqual(app.blind(), "")
+        app._abilities = {}
+        self.assertEqual(app.blind(), "")                    # noch nicht bekannt: nichts behaupten
+        self.choose("lokal")
+        app._abilities = {"m": {"completion"}}
+        self.run_it(lambda: app.analyse_bug("ollama"))
+        self.assertIn("kennt nur die Fundstellen", app.txt_bug_de.get("1.0", "end"))
+        self.assertNotIn("Darum geht", app.txt_bug_de.get("1.0", "end"))
+
     def test_never_ask_again(self):
         self.choose("lokal", False)
         self.app.show_settings()
