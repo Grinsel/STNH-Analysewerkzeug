@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Spock: testen und entscheiden, was als Nächstes kommt)
+Status: offen (Grinsel: Punkte unter „Als Nächstes“ der Reihe nach)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,18 +13,21 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Zurzeit nichts. Spock gibt neue Punkte frei.
+| Nr. | Punkt | Was | Stand |
+|---|---|---|---|
+| 1 | G28 | Lokale KI: erst nachsehen, dann behaupten; sich nicht selbst bestätigen | freigegeben, siehe unten |
+| 2 | G32 | „Nur neue“: leere Liste erklären | freigegeben, siehe unten |
+| 3 | G24 Rest | Suche: in langen Dateien alle passenden Stellen zeigen, nicht nur die erste | freigegeben, siehe unten |
+| 4 | G29 | Nummerierte Schritte in den Stufen Fortgeschritten und Experte | freigegeben, siehe unten |
+| 5 | G31 | Mehrere Entwürfe nacheinander analysieren: lokal vorsortieren, dann Claude | freigegeben, siehe unten |
+| 6 | G30 | Ähnliche Fehler suchen und je Fund einen Entwurf anlegen | freigegeben, größter Punkt, siehe unten |
 
 ### Später
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G28 | Lokale KI: erst nachsehen, dann behaupten; sich nicht selbst bestätigen | neu, Vorschlag von Claude (für Spock), siehe unten |
-| G29 | Nummerierte Schritte in den Stufen Fortgeschritten und Experte | neu, Wunsch von Spock, siehe unten |
-| G30 | Ähnliche Fehler suchen und je Fund einen Entwurf anlegen | neu, Wunsch von Spock, siehe unten |
-| G31 | Mehrere Entwürfe nacheinander analysieren: lokal vorsortieren, dann Claude | neu, Wunsch von Spock, siehe unten |
-| G32 | „Nur neue“: leere Liste erklären | neu, siehe unten |
-| G24 Rest | Suche: in langen Dateien alle passenden Stellen zeigen, nicht nur die erste | neu, siehe unten |
+| G33 | Status der eigenen Beiträge im Bug-Forum halb automatisch übernehmen | neu, nur falls Discord einmal angebunden wird, siehe unten |
+| G34 | Teile des Werkzeugs auf einen zweiten Monitor auslagern | neu, siehe unten |
 | G2 | Werkzeug in weiteren Sprachen: Russisch, dann Spanisch und Französisch | neu, braucht G5 und je Sprache jemanden zum Gegenlesen |
 | C2 | Vorlagen je Fehlerart | offen |
 | G4 | Grafikkarte und Treiber, nur bei Grafikfehlern und Abstürzen | neu, zusammen mit C2 |
@@ -304,6 +307,26 @@ mit einem Knopf „Alle zeigen“. Verglichen wurde außerdem mit `287b59` in de
 
 `STNH_terraforming_links.txt` steht jetzt im Prompt, aber mit dem Block `pc_proto_bio` nach `pc_bioworld` (Zeile 956). Entscheidend sind die vier Links **nach** `pc_proto_bio` ab
 Zeile 975. Kommt ein gesuchter Schlüssel in einer Datei mehrfach vor, sollten wenigstens alle Zeilen mit Nummer dastehen.
+
+### Zu G33: Status aus dem Bug-Forum
+
+**Wunsch von Spock:** Falls das Werkzeug einmal an Discord angebunden wird, soll es erkennen, ob ein gemeldeter Fall angenommen, abgelehnt oder gelöst ist.
+
+- **Einschätzung (Claude für Spock):** Ein Webhook kann nur schreiben, nicht lesen. Lesen könnte ein Bot, den das STNH-Team selbst auf seinem Server einrichtet, nur mit
+  Leserechten für die Bug-Foren. Mit dem eigenen Benutzerkonto automatisch auszulesen verbietet Discord. Die Entscheidung liegt also beim Team.
+- **Ohne Anbindung möglich:** In „Meldungen“ die gemeldeten Fälle nacheinander in Discord öffnen und den Status daneben mit einem Klick setzen.
+
+### Zu G34: Zweiter Monitor
+
+**Wunsch von Spock:** Wer mehr als einen Monitor hat, soll Teile des Werkzeugs auslagern können, um schneller zu arbeiten.
+
+- **Vorschlag (Claude für Spock), vom Einfachen zum Aufwendigen:**
+  1. Fenster merken sich Monitor, Lage und Größe. Fehlt der Monitor beim nächsten Start, kommen sie auf den Hauptmonitor zurück.
+  2. „⧉ Eigenes Fenster“ für das, was man neben der Arbeit lesen will: KI-Analyse mit Fundstellen und die Vorschau des Bugreports. Als Vorbild gibt es schon das
+     große Fenster für Rückfragen, das denselben Text spiegelt.
+  3. Kleines Notizfenster zum Spielen: Text tippen, Bild aus der Zwischenablage, neuester Spielstand, „Als Entwurf speichern“. Das Spiel läuft auf dem einen
+     Monitor, die Notiz auf dem anderen. Passt zu G31, weil dabei mehrere Entwürfe entstehen.
+- **Offen:** Beim Klick auf den zweiten Monitor verkleinert sich ein Spiel im echten Vollbild möglicherweise. Mit „randloses Fenster“ prüfen.
 
 ### Zu G27: Erweitertes Logging der Mod
 

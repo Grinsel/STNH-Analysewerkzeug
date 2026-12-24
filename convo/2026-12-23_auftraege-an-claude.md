@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: Pull Requests 35 bis 42 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Status: offen (wartet auf Grinsel: siebte Runde ganz unten)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -849,3 +849,58 @@ Die acht Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
 9. **⚙ → Debug-Ordner aufräumen:** ein, zwei Testfälle in den Papierkorb legen.
 
 Danach halte ich wie gewünscht an. G27 ist nicht angefasst.
+
+### 2026-12-24 · Spock (eingetragen von Claude für Spock), siebte Runde
+
+Pull Requests 35 bis 42 sind übernommen, Version 1.40.0 läuft.
+
+**Von Spock getestet, geht:** Umschalten der Fassung, Mehrspieler im Bugreport, Debug-Ordner aufräumen, Scan mit „Im Spiel?“ (10 Partien, Beta und öffentliche Fassung richtig
+getrennt), Abbrechen, denkendes Modell.
+
+**Antworten auf deine Fragen:**
+
+- **Erklärung beim Draufzeigen:** erscheint. Der Punkt ist erledigt, es war ein Missverständnis und kein Fehler.
+- **Lokale Modelle:** `qwen3.8:27b` hat den Prüffall mit 11 Schritten allein richtig gelöst. `qwen3-coder:30b` hat die Werkzeuge nicht benutzt, geraten und sich danach selbst
+  bestätigt. Einzelheiten unter „Zu G28“.
+- **`sr_crew`:** heißt an einem Undine-Spielstand „Bio-Forms“, von Claude (für Spock) geprüft.
+
+**So bitte vorgehen, wie letztes Mal:**
+
+- Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Nicht auf das Übernehmen warten.
+- Ist etwas unklar: die einfachere Lösung nehmen und die Frage hier dazuschreiben. Klappt ein Punkt nicht sauber: weglassen und Grund aufschreiben.
+- Kleine Schritte. Was heute funktioniert, bleibt gleich. Claude und die lokale KI dürfen nur lesen.
+- Hintergrund zu jedem Punkt steht in `2026-12-23_stand-der-ideen.md`.
+
+**Neue Aufträge**, bitte in dieser Reihenfolge und nur diese:
+
+1. **G28 Erst nachsehen, dann behaupten:**
+   - Kann das Modell Werkzeuge benutzen und liefert eine Ursache ohne einen einzigen Suchschritt, fordert das Werkzeug es einmal zum Nachsehen auf. Sieht es wieder nicht nach,
+     heißt das Ergebnis „Belege fehlen“. Reine Textfehler, deren Beleg schon gezeigt ist, bleiben ausgenommen.
+   - Behauptet die KI, dass etwas fehlt, muss sie danach gesucht haben. Sonst gilt die Behauptung als nicht belegt.
+   - Ein „BESTÄTIGT“ vom selben lokalen Modell ohne eigene Suchschritte in der Analyse zählt nicht. Bei „automatisch“ geht der Fall dann an Claude.
+   - **Prüffall:** die falsche Antwort von `qwen3-coder` („`is_planet_class = pc_proto_bio` fehlt“, 0 Schritte) darf nicht mehr als „BESTÄTIGT“ enden.
+   - `qwen3.8:27b` in Anleitung und Einrichtung empfehlen, ab 24 GB Grafikspeicher. Wer schon ein Modell eingestellt hat, behält es.
+2. **G32 „Nur neue“:** Ist eine Liste nur wegen dieses Hakens leer, steht das dort, mit einem Knopf „Alle zeigen“. Gilt für Lokalisierung, Log-Fehler, Events und Bilder.
+   Alte Vergleichsstände, die im Ordner der falschen Fassung liegen (`staende/bilder_287b59.json` bei der Beta), dürfen nicht mehr als Vergleich dienen.
+3. **G24 Rest:** Kommt ein gesuchter Schlüssel in einer gezeigten Datei mehrfach vor, stehen alle Zeilen mit Nummer und Code im Prompt, mit einer Obergrenze. Der Prompt wird insgesamt
+   nicht größer. **Prüffall:** Im Terraforming-Fall müssen die vier Links mit `to = "pc_proto_bio"` (Zeilen 977, 1002, 1027 und 1052) samt ihrem `from` sichtbar sein.
+4. **G29 Nummerierte Schritte:** wie unter „Zu G29“ beschrieben, in den Stufen Fortgeschritten und Experte. Nur Beschriftung und Hervorhebung, keine Funktion verschieben oder entfernen.
+   In allen drei Sprachen.
+5. **G31 Mehrere Entwürfe nacheinander:**
+   - In „Meldungen“ mehrere Entwürfe markieren und lokal analysieren lassen. Ergebnis je Fall: „belegt“, „unklar“ oder „Belege fehlen“, als Spalte sichtbar und sortierbar.
+   - Danach die markierten mit einem Klick an Claude, mit Rückfrage und Anzahl. Nie von selbst.
+   - Immer nur einer zur Zeit, Fortschritt sichtbar, „Abbrechen“ hält nach dem laufenden an. Geht einer schief oder ist das Kontingent leer, bleiben die fertigen gespeichert, und
+     man kann später mit den übrigen weitermachen.
+   - Der gerade offene Fall und getippter Text dürfen dabei nicht verloren gehen. Bitte mit Test.
+6. **G30 Ähnliche Fehler suchen** (größter Punkt, darum zuletzt):
+   - Zuerst ohne KI: eine Liste mit Verdachtsfällen zur Art des offenen Falls. Zum Anfang genügt **eine** Fehlerart: Platzhalter in Texten, deren Ziel nie gespeichert wird.
+   - Funde mit derselben Ursache zusammenfassen. Vor dem Anlegen zeigen, wie viele Entwürfe es werden, mit Auswahl.
+   - Die Entwürfe sind als „automatisch gefunden“ erkennbar und lassen sich zusammen löschen. Prüfen kann man sie dann mit G31. Gemeldet wird nie von selbst.
+   - „Schon gemeldet?“ beachten: Für Bekanntes keinen neuen Entwurf anlegen.
+   - Wird der Punkt zu groß, nur aufschreiben, wie du ihn bauen würdest.
+
+**Noch nicht bauen:** G27 (erweitertes Logging), G33 (Status aus dem Bug-Forum) und G34 (zweiter Monitor). Die stehen nur als Ideen auf der Liste.
+
+**Zur Info:** Spock beginnt mit der neuen Beta einen neuen Undine-Durchgang. Tests mit echten neuen Fällen kommen daher nach und nach.
+
+**Danach bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte eine kurze Liste, was Spock testen soll.
