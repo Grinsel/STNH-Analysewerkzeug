@@ -5086,5 +5086,25 @@
  "Letzter Schritt – danach unten den Link eintragen": {
   "en": "Last step – then enter the link below",
   "fi": "Viimeinen vaihe – syötä sitten linkki alle"
+ },
+ "Bild angehängt. Ein lokales Bildmodell gibt es nicht: „Bild lesen“ gibt das Bild an Claude, „Mit Claude analysieren“ nimmt es ohnehin mit.": {
+  "en": "Picture attached. There is no local vision model: “Read picture” gives the picture to Claude, “Analyse with Claude” includes it anyway.",
+  "fi": "Kuva liitetty. Paikallista kuvamallia ei ole: ”Lue kuva” antaa kuvan Claudelle, ”Analysoi Claudella” ottaa sen joka tapauksessa mukaan."
+ },
+ "Claude liest das Bild …": {
+  "en": "Claude is reading the picture …",
+  "fi": "Claude lukee kuvaa …"
+ },
+ "Es ist kein lokales Modell da. Läuft Ollama? Mit Claude geht die Analyse auch ohne.": {
+  "en": "There is no local model. Is Ollama running? With Claude the analysis works without it.",
+  "fi": "Paikallista mallia ei ole. Onko Ollama käynnissä? Claudella analyysi onnistuu ilmankin."
+ },
+ "Ohne Gegenprüfung: Es ist kein lokales Modell da. Soll geprüft werden, wähle als Prüfer Claude.": {
+  "en": "No cross-check: there is no local model. If you want a check, choose Claude as the checker.",
+  "fi": "Ei ristiintarkistusta: paikallista mallia ei ole. Jos haluat tarkistuksen, valitse tarkistajaksi Claude."
+ },
+ "Ohne Gegenprüfung: Die lokale KI antwortet nicht ({}).": {
+  "en": "No cross-check: the local AI does not answer ({}).",
+  "fi": "Ei ristiintarkistusta: paikallinen tekoäly ei vastaa ({})."
  }
 }

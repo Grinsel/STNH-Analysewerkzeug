@@ -15,10 +15,9 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | G46 | Lokale KI und Claude ganz freiwillig | freigegeben, siehe unten |
-| 2 | C2 | Vorlagen je Fehlerart | freigegeben, siehe Auftrag |
-| 3 | D3 | Übersicht nach dem Spielen | freigegeben, siehe Auftrag |
-| 4 | G34 | Teile des Werkzeugs auf einen zweiten Monitor auslagern, Stufen 1 und 2 | freigegeben, siehe unten |
+| 1 | C2 | Vorlagen je Fehlerart | freigegeben, siehe Auftrag |
+| 2 | D3 | Übersicht nach dem Spielen | freigegeben, siehe Auftrag |
+| 3 | G34 | Teile des Werkzeugs auf einen zweiten Monitor auslagern, Stufen 1 und 2 | freigegeben, siehe unten |
 
 ### Später
 
@@ -126,6 +125,7 @@ Verworfenem immer mit Grund.
 | zusätzlich | Fehler behoben: Beim erneuten Öffnen eines Vorschlags ging sein erster Punkt verloren | 1.54.1 |
 | G43 | Aus einem Fall einen Vorschlag machen, mit oder ohne KI, mit Vorschau | 1.55.0 |
 | G42 | Vorschläge: Texte als Kasten, abschaltbar, Titel und Beitrag nacheinander mit F8 | 1.56.0 |
+| G46 | Lokale KI und Claude ganz freiwillig: keine verlorene Analyse ohne lokalen Prüfer, Bild an Claude, wenn ein Bildmodell fehlt | 1.57.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

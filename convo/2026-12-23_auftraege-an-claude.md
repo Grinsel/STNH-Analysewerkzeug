@@ -56,6 +56,7 @@ Der Bericht aus dem ganzen Fall (G45) ist 1.54.0.
 Ein Fehler, durch den Vorschläge beim Öffnen Text verloren, ist in 1.54.1 behoben.
 Aus einem Fall wird mit 1.55.0 ein Vorschlag (G43).
 Kasten und F8 bei Vorschlägen (G42) sind 1.56.0.
+Lokale KI und Claude ganz freiwillig (G46) sind 1.57.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1270,3 +1271,11 @@ Die Aufträge der neunten Runde, je als eigener Pull Request, jeder baut auf dem
 - Wird der Beitrag geteilt, ist jeder Kasten in jeder Nachricht geschlossen.
 - „▶ Schritt 1/2“ kopiert den Titel, dann den Beitrag oder die Nachrichten der Reihe nach, auch mit F8. Die Taste gehört immer nur zu einem Beitrag: Schaltest du sie im Vorschlag ein, geht sie im Bugreport aus.
   Eine Wartezeit zwischen den Nachrichten gibt es hier nicht. Hat der Kanal eine Sperre, sag bitte Bescheid.
+
+**7. G46 Lokale KI und Claude ganz freiwillig, Version 1.57.0:**
+
+- **Nachgestellt an 1.51.1: Ja, es brach noch ab.** Analyse mit Claude, Prüfer „lokal“, kein Ollama: Claude antwortete, danach kam „KI-Analyse fehlgeschlagen“, und die Antwort war nicht gespeichert, das Kontingent
+  aber verbraucht. (Mit nachgemachten Antworten geprüft, ohne echte Anfrage.)
+- Jetzt: Ist kein lokales Modell da, entfällt die Gegenprüfung. Fällt es mittendrin aus, bleibt Claudes Analyse stehen. Beides steht über der Analyse. Claude prüft nicht ersatzweise, das würde ungefragt mehr kosten.
+- **Bild an Claude:** Fehlt das Bildmodell, gibt „👁 Bild lesen“ das Bild nach der üblichen Rückfrage an Claude, der Text kommt wie sonst in die Beschreibung. Beim Einfügen eines Bildes passiert das nie von selbst.
+- „Lokal analysieren“ ohne Modell sagt jetzt, woran es liegt.

@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.57.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Nur Claude, keine lokale KI: Fehlt der lokale Prüfer oder fällt er aus, bleibt Claudes fertige Analyse erhalten. Bisher ging sie verloren, obwohl sie Kontingent gekostet hatte",
+   "Ohne lokales Bildmodell kann „Bild lesen“ das Bild an Claude geben, nur auf Klick und mit Rückfrage. „Lokal analysieren“ erklärt sich, wenn kein Modell da ist"
+  ],
+  "en": [
+   "Claude only, no local AI: if the local checker is missing or fails, Claude's finished analysis is kept. Until now it was lost although it had used up quota",
+   "Without a local vision model, “Read picture” can give the picture to Claude, only on a click and after asking. “Analyse locally” explains itself if there is no model"
+  ],
+  "fi": [
+   "Vain Claude, ei paikallista tekoälyä: jos paikallinen tarkistaja puuttuu tai ei toimi, Clauden valmis analyysi säilyy. Tähän asti se katosi, vaikka se oli kuluttanut kiintiötä",
+   "Ilman paikallista kuvamallia ”Lue kuva” voi antaa kuvan Claudelle, vain napsautuksesta ja kysymyksen jälkeen. ”Analysoi paikallisesti” kertoo syyn, jos mallia ei ole"
+  ]
+ },
+ {
   "version": "1.56.0",
   "datum": "25.12.2026",
   "de": [

@@ -74,7 +74,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.56.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.57.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -273,6 +273,25 @@ def fmt_tokens(tok_in: int, tok_out: int, cached: int = 0) -> str:
     if cached:
         s += f" (davon {n(cached)} aus dem Cache)"
     return s
+
+
+READ_IMAGE = ("Das ist ein Screenshot aus dem Spiel Stellaris mit der Mod Star Trek New Horizons "
+              "(Spielsprache meist Deutsch). Lies ihn genau.\n"
+              "1. Event-ID: Wenn irgendwo 'Event ID' steht (Debug-Tooltip), gib sie exakt wieder, "
+              "z. B. STH_borg.1007. Sonst 'keine'.\n"
+              "2. Titel: Überschrift des Fensters wörtlich.\n"
+              "3. Text: den sichtbaren Fließtext wörtlich abschreiben, auch unvollständige Sätze.\n"
+              "4. Bedienelemente: alle sichtbaren Beschriftungen von Buttons, Reitern und Filtern, durch Komma "
+              "getrennt, wörtlich. Sonst 'keine'.\n"
+              "5. Auffällig: Was sieht fehlerhaft aus? Text: fehlende Wörter oder Namen, doppelte Leerzeichen, "
+              "rohe Schlüssel wie XYZ_desc, leere Felder, falsche Sprache. Oberfläche: abgeschnittene oder "
+              "überlappende Elemente, Fenster ragt über den Rand, leere oder fehlende Buttons. Rechtschreibung und "
+              "Grammatik NICHT bewerten. Höchstens drei kurze Sätze, jeden Punkt nur einmal, nichts erfinden. "
+              "Fällt nichts auf: 'nichts'.\n"
+              "6. Schlüssel: Steht im Tooltip 'Key:' oder ein interner Name mit Unterstrichen wie tr_might_5 "
+              "oder building_xyz (Debug-Modus), gib ihn exakt wieder. Sonst 'keine'.\n"
+              "Antworte nur in diesem Format:\nEVENT-ID: …\nTITEL: …\nTEXT: …\nBEDIENELEMENTE: …\n"
+              "SCHLÜSSEL: …\nAUFFÄLLIG: …")
 
 
 def split_answer(text: str) -> tuple[str, str]:
@@ -1875,9 +1894,10 @@ class App(tk.Tk):
         if self.mode == "anfaenger":
             return
         vision = self.cfg.get("vision_model", "")
-        models = getattr(self, "_engines", ([], False))[0]
-        if vision in models or self._vision_url() != self.cfg["ollama_url"].rstrip("/"):
+        if self.has_vision():
             self.read_image(paths)
+        elif self.engine_ready("claude"):                    # kostet Kontingent, darum nie von selbst
+            self.var_info.set("Bild angehängt. Ein lokales Bildmodell gibt es nicht: „Bild lesen“ gibt das Bild an Claude, „Mit Claude analysieren“ nimmt es ohnehin mit.")
         else:
             self.var_info.set(f"Bildmodell fehlt – PowerShell: ollama pull {vision}  (danach ↻ klicken)")
 
@@ -1909,6 +1929,9 @@ class App(tk.Tk):
             messagebox.showinfo("Bild lesen", "Bitte zuerst ein Bild anhängen.")
             return
         model = self.cfg.get("vision_model", "qwen3-vl:8b-instruct")
+        if not self.has_vision() and self.engine_ready("claude"):
+            self._read_with_claude(paths)
+            return
         send = [(p, self._shrink_image(p)) for p in paths]
         coder = self.cmb_model.get().strip()
         same_server = self._vision_url() == self.cfg["ollama_url"].rstrip("/")
@@ -1927,6 +1950,45 @@ class App(tk.Tk):
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Bild lesen fehlgeschlagen: {exc}\n\nIst das Bildmodell installiert? "
                                      f"PowerShell: ollama pull {model}"))
+        threading.Thread(target=work, daemon=True).start()
+
+    def has_vision(self) -> bool:
+        """Gibt es ein lokales Bildmodell? Auf einem anderen Rechner lässt es sich nicht nachsehen, dann gilt es als vorhanden."""
+        return self.cfg.get("vision_model", "") in getattr(self, "_engines", ([], False))[0] or self._vision_url() != self.cfg["ollama_url"].rstrip("/")
+
+    def _read_with_claude(self, paths: list[Path]):
+        """Ohne lokales Bildmodell liest Claude das Bild vor, nur nach Rückfrage."""
+        if not self.may_ask("claude", len(paths)):
+            return
+        self.sync_files()
+        case = self.case_id()
+        copies = self.files.copies(case)
+        send = [(p, copies.get(str(p), p)) for p in paths]
+        mod, _ = self._paths()
+        self._ai_case, self._extra_dirs, self._hard = "", sorted({str(p.parent) for _, p in send}), False
+        self.ai_target = self.ai_done = None                 # die Antwort gehört in die Beschreibung, nicht in „KI-Analyse“
+        self._usage = {"in": 0, "out": 0, "cached": 0, "turns": 0}
+        self._set_busy(True, "Claude liest das Bild …")
+        run = self._run = object()
+
+        def work():
+            try:
+                for path, shown in send:
+                    t0, used = time.time(), dict(self._usage)
+                    text = self._run_claude(f"{READ_IMAGE}\n\nBild (mit Read ansehen): {shown}\nÖffne keine anderen Dateien.", mod, None)
+                    if self._run is not run:
+                        return
+                    tok = (self._usage["in"] - used["in"], self._usage["out"] - used["out"])
+                    self.q.put(("for_case", (case, "image_read", (path, bugsearch.clean_reading(text, False), time.time() - t0, tok, path == send[-1][0]))))
+            except Exception as exc:  # noqa: BLE001
+                if self._run is not run:
+                    return                                   # abgebrochen
+                if isinstance(exc, Cancelled):
+                    self.q.put(("cancelled", "KI-Analyse abgebrochen."))
+                elif isinstance(exc, costs.UsedUp):
+                    self.q.put(("used_up", str(exc)))
+                else:
+                    self.q.put(("error", f"Bild lesen fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
 
     def _shrink_image(self, path: Path, max_side: int = 1600) -> Path:
@@ -1970,25 +2032,8 @@ class App(tk.Tk):
 
     def _run_ollama_vision(self, path: Path, model: str) -> str:
         import base64
-        prompt = ("Das ist ein Screenshot aus dem Spiel Stellaris mit der Mod Star Trek New Horizons "
-                  "(Spielsprache meist Deutsch). Lies ihn genau.\n"
-                  "1. Event-ID: Wenn irgendwo 'Event ID' steht (Debug-Tooltip), gib sie exakt wieder, "
-                  "z. B. STH_borg.1007. Sonst 'keine'.\n"
-                  "2. Titel: Überschrift des Fensters wörtlich.\n"
-                  "3. Text: den sichtbaren Fließtext wörtlich abschreiben, auch unvollständige Sätze.\n"
-                  "4. Bedienelemente: alle sichtbaren Beschriftungen von Buttons, Reitern und Filtern, durch Komma "
-                  "getrennt, wörtlich. Sonst 'keine'.\n"
-                  "5. Auffällig: Was sieht fehlerhaft aus? Text: fehlende Wörter oder Namen, doppelte Leerzeichen, "
-                  "rohe Schlüssel wie XYZ_desc, leere Felder, falsche Sprache. Oberfläche: abgeschnittene oder "
-                  "überlappende Elemente, Fenster ragt über den Rand, leere oder fehlende Buttons. Rechtschreibung und "
-                  "Grammatik NICHT bewerten. Höchstens drei kurze Sätze, jeden Punkt nur einmal, nichts erfinden. "
-                  "Fällt nichts auf: 'nichts'.\n"
-                  "6. Schlüssel: Steht im Tooltip 'Key:' oder ein interner Name mit Unterstrichen wie tr_might_5 "
-                  "oder building_xyz (Debug-Modus), gib ihn exakt wieder. Sonst 'keine'.\n"
-                  "Antworte nur in diesem Format:\nEVENT-ID: …\nTITEL: …\nTEXT: …\nBEDIENELEMENTE: …\n"
-                  "SCHLÜSSEL: …\nAUFFÄLLIG: …")
         body = json.dumps({"model": model, "stream": False, "keep_alive": self.cfg.get("ollama_keep_alive", "3m"),
-                           "messages": [{"role": "user", "content": prompt,
+                           "messages": [{"role": "user", "content": READ_IMAGE,
                                          "images": [base64.b64encode(path.read_bytes()).decode()]}],
                            "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 700}}).encode()
         req = urllib.request.Request(self._vision_url() + "/api/chat", data=body,
@@ -2233,6 +2278,12 @@ class App(tk.Tk):
         auto = reviewer == "automatisch"
         rev_engine = "claude" if reviewer == "Claude" else "ollama"
         rounds = max(1, int(self.cfg.get("review_rounds_claude" if rev_engine == "claude" else "review_rounds", 2)))
+        no_local = hasattr(self, "_engines") and not self._engines[0]
+        if engine == "ollama" and no_local:
+            self.notice("Fehlersuche", "Es ist kein lokales Modell da. Läuft Ollama? Mit Claude geht die Analyse auch ohne.")
+            return
+        no_check = "Ohne Gegenprüfung: Es ist kein lokales Modell da. Soll geprüft werden, wähle als Prüfer Claude." if engine == "claude" and review_on and rev_engine == "ollama" and no_local else ""
+        review_on = review_on and not no_check
         if engine != "copy" and not self.batch and not self.may_ask(engine, self.paid_requests(engine, review_on, rev_engine, auto, rounds)):
             return
         saves = self._mode_note() + self._save_part()
@@ -2267,7 +2318,7 @@ class App(tk.Tk):
         self._follow = False
         self.journal.start_round(self.case_id(), "Analyse", task)
 
-        self._escalated, self._ai_note = False, ""
+        self._escalated, self._ai_note = False, no_check
         granted = [engine == "claude" or rev_engine == "claude" or bool(self.batch)]       # schon gefragt? Sonst erst, wenn Claude wirklich gebraucht wird
         run_stopped = lambda: self._cancel or (run[0] is not None and self._run is not run[0])
         run = [None]
@@ -2365,6 +2416,17 @@ class App(tk.Tk):
                 self.q.put(("ai_chunk", f"\n\n({self._ai_note})\n"))
                 return ""
 
+        def by_local(complete, pr: str) -> str:
+            """Lokaler Prüfer. Leer, wenn er ausfällt: Claudes fertige und bezahlte Analyse soll dann nicht verloren gehen."""
+            try:
+                return complete("ollama", pr)
+            except Exception as exc:  # noqa: BLE001
+                if engine == "ollama" or run_stopped() or isinstance(exc, Cancelled):
+                    raise
+                self._ai_note = f"Ohne Gegenprüfung: Die lokale KI antwortet nicht ({str(exc)[:120]})."
+                self.q.put(("ai_chunk", f"\n\n({self._ai_note})\n"))
+                return ""
+
         def claude_fix(review: str) -> str:
             fixed = bugsearch.corrected_analysis(review)
             if fixed:
@@ -2408,8 +2470,11 @@ class App(tk.Tk):
                 put(f"\n\n═══ Gegenprüfung {r + 1} ({'Claude' if rev_engine == 'claude' else 'lokal'}) ═══\n")
                 ask_for = bugsearch.build_review_prompt(desc, full_ctx + (looked() if rev_engine == "ollama" else ""), analysis, task=task,
                                                         with_fix=rev_engine == "claude")
-                review = by_claude(complete, ask_for) if rev_engine == "claude" else complete(rev_engine, ask_for)
+                review = by_claude(complete, ask_for) if rev_engine == "claude" else by_local(complete, ask_for)
                 if not review and self._ai_note:
+                    if rev_engine == "ollama":        # gar nicht geprüft, also auch kein Urteil
+                        self._ai_verdict = ""
+                        return analysis
                     break
                 verdict = bugsearch.parse_verdict(review)
                 if verdict == "BESTÄTIGT":
