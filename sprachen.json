@@ -5047,8 +5047,32 @@
   "en": "⚠ Not in the case: {}",
   "fi": "⚠ Ei esiinny tapauksessa: {}"
  },
- "⚠ Lokale Modelle verwechseln leicht ähnliche Namen. Bitte Ursache und Lösung mit der letzten Runde vergleichen.": {
-  "en": "⚠ Local models easily mix up similar names. Please compare cause and fix with the last round.",
-  "fi": "⚠ Paikalliset mallit sekoittavat helposti samankaltaisia nimiä. Vertaa syytä ja korjausta viimeiseen kierrokseen."
+ "Vorschlag aus diesem Fall": {
+  "en": "Suggestion from this case",
+  "fi": "Ehdotus tästä tapauksesta"
+ },
+ "💡 Aus diesem Fall …": {
+  "en": "💡 From this case …",
+  "fi": "💡 Tästä tapauksesta …"
+ },
+ "↗ Vorschlag dazu öffnen": {
+  "en": "↗ Open its suggestion",
+  "fi": "↗ Avaa siihen liittyvä ehdotus"
+ },
+ "Kein Fehler, sondern eine Idee? Beschreibung, Analyse und Rückfragen werden auf die drei Felder des Vorschlags verteilt, mit KI auf Englisch. Der Fall bleibt erhalten und verweist danach auf den Vorschlag.": {
+  "en": "Not a bug but an idea? Description, analysis and follow-up questions are spread over the three fields of the suggestion, with AI in English. The case is kept and then refers to the suggestion.",
+  "fi": "Ei vika vaan idea? Kuvaus, analyysi ja lisäkysymykset jaetaan ehdotuksen kolmeen kenttään, tekoälyllä englanniksi. Tapaus säilyy ja viittaa sen jälkeen ehdotukseen."
+ },
+ "Ohne KI: Texte übernehmen": {
+  "en": "Without AI: take the texts",
+  "fi": "Ilman tekoälyä: siirrä tekstit"
+ },
+ "Texte übernommen, wie sie sind. Bitte auf Englisch umschreiben, der Kanal ist englisch.": {
+  "en": "Texts taken over as they are. Please rewrite them in English; the channel is English.",
+  "fi": "Tekstit siirretty sellaisinaan. Kirjoita ne englanniksi, kanava on englanninkielinen."
+ },
+ "⚠ Lokale Modelle verwechseln leicht ähnliche Namen. Bitte mit dem Fall vergleichen.": {
+  "en": "⚠ Local models easily mix up similar names. Please compare with the case.",
+  "fi": "⚠ Paikalliset mallit sekoittavat helposti samankaltaisia nimiä. Vertaa tapaukseen."
  }
 }

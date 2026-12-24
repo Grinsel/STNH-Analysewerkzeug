@@ -12,6 +12,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import costs  # noqa: E402
 import digest  # noqa: E402
 import gui  # noqa: E402
+import suggest  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 ANSWER = """## TITLE
@@ -40,6 +41,7 @@ class Text(unittest.TestCase):
         self.assertEqual((got["TITLE"], got["FIX"], got["AREA"]), ("Wrong trait key.", "```\n# comment\nadd_trait = x\n```", "events/code"))
         loose = digest.sections("**TITLE**\nA\n## CAUSE: line 3\n## FIX\nNone.\n", digest.ToReport.NAMES)
         self.assertEqual((loose["TITLE"], loose["CAUSE"], loose["FIX"], loose["PROBLEM"]), ("A", "line 3", "", ""))
+        self.assertEqual(digest.sections("## LEFT OUT\nalt\n## BESCHREIBUNG DES TESTERS\nabgeschrieben", ("LEFT OUT",)), {"LEFT OUT": "alt"})
         self.assertFalse(any(digest.sections("Hallo, gern!", digest.ToReport.NAMES).values()))
 
     def test_rounds_in_order_last_answer_of_each(self):
@@ -71,7 +73,12 @@ class Text(unittest.TestCase):
         self.assertIn("Runde 1", cut[0])
 
 
+IDEA = "## TITLE\nCheaper crew\n## NOW\nCosts 10.\n## SUGGESTION\nCosts 5.\n## WHY\nToo dear.\n## LEFT OUT\nnichts"
+
+
 class Window(AppCase):
+    kind = "to_report"
+
     def setUp(self):
         super().setUp()
         app = self.app
@@ -92,7 +99,7 @@ class Window(AppCase):
 
     def run_it(self, engine):
         app, end = self.app, time.time() + 15
-        w = self.win = digest.to_report(app)
+        w = self.win = getattr(digest, self.kind)(app)
 
         def poll():
             app.quit() if not app._busy or time.time() > end else app.after(10, poll)
@@ -170,6 +177,40 @@ class Window(AppCase):
         self.assertEqual(str(w.btn_take.cget("state")), "disabled")
         w.destroy()
         self.assertEqual([r["answer"][:4] for r in digest.history(self.app.journal.case_dir(self.app.case_id()))], ["### ", "Nein"])
+
+    # ---------- Vorschlag ----------
+    def made(self):
+        self.app.update()
+        self.app.update()
+        return [suggest.read(f) for f in self.app.SUGGESTIONS.glob("*.json")]
+
+    def test_case_becomes_a_suggestion(self):
+        app, self.kind, self.says = self.app, "to_suggestion", IDEA
+        case, before = app.case_id(), app.txt_desc.get("1.0", "end")
+        w = self.run_it("ollama")
+        self.assertEqual(self.made(), [])
+        w.take()
+        s, = self.made()
+        self.assertEqual((s.title, s.points[0].now, s.points[0].idea, s.points[0].why, s.case, s.mod_version, s.edition), ("Cheaper crew", "Costs 10.", "Costs 5.", "Too dear.", case, "aaaa1111", "beta"))
+        self.assertEqual((app.case_id(), app.txt_desc.get("1.0", "end")), (case, before))
+        stored = json.loads((app.CASES / f"{case}.json").read_text(encoding="utf-8"))
+        self.assertTrue(suggest.find(app.SUGGESTIONS, stored["suggestion"]))
+        self.assertIsNone(digest.to_suggestion(app))                                        # öffnet jetzt den vorhandenen
+        self.assertEqual(app._suggestion.txt["idea"].get("1.0", "end").strip(), "Costs 5.")
+        self.assertEqual(len(self.made()), 1)
+        app.close_suggestion()
+        app.new_case()
+        self.assertEqual(app._to_suggestion, "")
+        app._load_case(app.CASES / f"{case}.json")
+        self.assertEqual(app._to_suggestion, stored["suggestion"])
+
+    def test_without_ai(self):
+        w = digest.to_suggestion(self.app)
+        w.btn_plain.invoke()
+        self.assertEqual({k: t.get("1.0", "end").strip() for k, t in w.txt.items()}, {"title": "Merkmal fehlt", "now": "Merkmal fehlt", "idea": "", "why": "Zeile 7", "left": ""})
+        w.txt["now"].insert("end", "mehr")
+        w.take()
+        self.assertEqual((self.made()[0].points[0].now, self.asked), ("Merkmal fehltmehr", []))
 
     def test_closing_while_it_runs(self):
         app = self.app

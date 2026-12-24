@@ -6,6 +6,7 @@ Einen ganzen Fall mit allen Runden zusammenfassen.
   sections   Antwort der KI in Abschnitte zerlegen
   Preview    gemeinsames Vorschaufenster: Felder bearbeiten, ankreuzen, übernehmen. Getipptes wird nie ungefragt ersetzt
   ToReport   daraus der Bugreport: Titel, Problem, Ursache, Lösung, Zuständigkeit
+  ToSuggestion   daraus ein Vorschlag: Wie ist es jetzt? Was schlage ich vor? Warum?
 """
 from __future__ import annotations
 
@@ -18,6 +19,8 @@ from tkinter import messagebox, ttk
 import caseflow
 import cases as cs
 import lang
+import report as rp
+import suggest
 from lang import tr
 
 MARK = "ZUSAMMENFASSUNG EINES FALLS"            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
@@ -84,6 +87,8 @@ def sections(answer: str, names: tuple[str, ...]) -> dict[str, str]:
     for name, text in zip(parts[1::2], parts[2::2]):
         text = text.strip()
         out[name] = "" if text.strip(".()-– ").lower() in ("", "none", "n/a", "unknown", "nothing", "nichts", "keine") else text
+    if "LEFT OUT" in out:                                       # kleine Modelle schreiben dort gern den ganzen Auftrag ab
+        out["LEFT OUT"] = re.split(r"^#+ (?:BESCHREIBUNG|GESICHERTER|VERLAUF|RUNDE)\b", out["LEFT OUT"], maxsplit=1, flags=re.M)[0].strip()
     return out
 
 
@@ -242,7 +247,7 @@ class Preview(tk.Toplevel):
         said = "\n".join(v for k, v in found.items() if k not in ("LEFT OUT", "CERTAINTY"))
         odd = [n for n in dict.fromkeys(re.findall(r"[A-Za-z]\w*_\w+", said)) if n.lower() not in self.source]
         return ([tr(f"⚠ Steht nicht im Fall: {', '.join(odd[:6])}")] if odd else []) + (
-            [tr("⚠ Lokale Modelle verwechseln leicht ähnliche Namen. Bitte Ursache und Lösung mit der letzten Runde vergleichen.")] if self.engine == "ollama" else [])
+            [tr("⚠ Lokale Modelle verwechseln leicht ähnliche Namen. Bitte mit dem Fall vergleichen.")] if self.engine == "ollama" else [])
 
     def fill(self, new: dict[str, str], left: str = ""):
         now = self.current()
@@ -372,3 +377,74 @@ def to_report(app) -> ToReport | None:
         messagebox.showinfo("Bericht aus dem ganzen Fall", "In diesem Fall steht noch nichts.")
         return None
     return ToReport(app)
+
+
+class ToSuggestion(Preview):
+    TITLE = "Vorschlag aus diesem Fall"
+    HINT = ("Kein Fehler, sondern eine Idee? Beschreibung, Analyse und Rückfragen werden auf die drei Felder des Vorschlags verteilt, mit KI auf Englisch. "
+            "Der Fall bleibt erhalten und verweist danach auf den Vorschlag.")
+    FIELDS = (("title", "Kurzer Titel", 1), ("now", "Wie ist es jetzt?", 5), ("idea", "Was schlage ich vor?", 5), ("why", "Warum?", 5))
+    NAMES = ("TITLE", "NOW", "SUGGESTION", "WHY", "LEFT OUT")
+
+    def more(self, row):
+        self.btn_plain = ttk.Button(row, text="Ohne KI: Texte übernehmen", command=self.plain)
+        self.btn_plain.pack(side="left")
+
+    def current(self) -> dict[str, str]:
+        return {}                                               # es entsteht immer ein neuer Vorschlag
+
+    def prompt(self, engine: str) -> str:
+        text, self.cut, _ = case_part(self.app, engine)
+        return (MARK + "\n\n" + rules("Mache aus dem folgenden Fall einen Vorschlag für das Entwicklerteam der Stellaris-Mod „Star Trek: New Horizons“. Es ist kein Fehlerbericht: "
+                                      "Der Tester möchte, dass etwas anders wird.") + f"""
+
+Abschnitte:
+## TITLE
+Höchstens 80 Zeichen, ohne Punkt.
+## NOW
+Wie es jetzt im Spiel ist, mit den genannten Zahlen, Dateien und Schlüsseln.
+## SUGGESTION
+Was der Tester geändert haben möchte.
+## WHY
+Seine Gründe. Nennt er keine, bleibt der Abschnitt leer.
+## LEFT OUT
+
+{text}""")
+
+    def proposal(self, got: dict[str, str]) -> dict[str, str]:
+        return {"title": got["TITLE"].splitlines()[0].strip(" .*") if got["TITLE"] else "", "now": got["NOW"], "idea": got["SUGGESTION"], "why": got["WHY"]}
+
+    def plain(self):
+        """Texte so übernehmen, wie sie sind: der ausgefüllte Bugreport vor Beschreibung und Analyse."""
+        app, r = self.app, self.app.report_page
+        if app.case_id(create=False) != self.case:
+            self.var_info.set("Dieses Fenster gehört zu einem anderen Fall. Bitte dort öffnen.")
+            return
+        rep = {k: t.get("1.0", "end").strip() for k, t in r.txt.items()}
+        last = next((x["answer"] for x in reversed(case_part(app, "claude")[2]) if CAUSE.search(x["answer"])), app._last_bug_analysis)
+        part = lambda name: m.group(1).strip() if (m := re.search(rf"^#+\s*\**{name}\**[ \t]*:?[ \t]*$(.*?)(?=^#+\s|\Z)", last, re.S | re.M)) else ""
+        self.cut, self.engine = [], ""
+        self.fill({"title": r.vars["title"].get().strip() or app._case_title(), "now": rep["problem"] or app.txt_desc.get("1.0", "end").strip(),
+                   "idea": rep["fix"] or part("Lösung"), "why": rep["cause"] or part("Ursache")})
+        self.var_info.set("Texte übernommen, wie sie sind. Bitte auf Englisch umschreiben, der Kanal ist englisch.")
+
+    def store(self, values: dict[str, str]):
+        app, r = self.app, self.app.report_page
+        s = suggest.Suggestion(title=values.pop("title", ""), edition=r.edition or app.edition, mod_version=r.vars["mod_version"].get() or rp.mod_hash(app.version),
+                               game_version=r.vars["game_version"].get() or rp.game_version(Path(app.cfg["game_root"])), case=self.case, points=[suggest.Point(**values)])
+        f = suggest.new_file(app.SUGGESTIONS)
+        suggest.write(f, s)
+        app._to_suggestion = f.stem
+        app.jlog("Vorschlag aus dem Fall gemacht", meta={"Datei": f.name})
+        app.after_idle(lambda: app.open_suggestion(f))
+
+
+def to_suggestion(app) -> ToSuggestion | None:
+    """Vorschau öffnen, oder den Vorschlag, den es zu diesem Fall schon gibt."""
+    if f := suggest.find(app.SUGGESTIONS, app._to_suggestion):
+        app.open_suggestion(f)
+        return None
+    if not app.has_content():
+        messagebox.showinfo("Vorschlag aus diesem Fall", "In diesem Fall steht noch nichts.")
+        return None
+    return ToSuggestion(app)

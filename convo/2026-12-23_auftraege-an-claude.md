@@ -54,6 +54,7 @@ Testplan im Einsatz (G50) ist 1.52.0.
 Grafikkarte und Arbeitsspeicher (G4) sind 1.53.0.
 Der Bericht aus dem ganzen Fall (G45) ist 1.54.0.
 Ein Fehler, durch den Vorschläge beim Öffnen Text verloren, ist in 1.54.1 behoben.
+Aus einem Fall wird mit 1.55.0 ein Vorschlag (G43).
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1254,3 +1255,10 @@ Die Aufträge der neunten Runde, je als eigener Pull Request, jeder baut auf dem
 - **Bis 1.54.1 läuft, bitte keine gespeicherten Vorschläge öffnen.** In „Meldungen“ ansehen ist unbedenklich, erst das Öffnen schadet. Wer Texte retten will, findet sie im Ordner `vorschlaege`, solange der
   Vorschlag nicht geöffnet wurde.
 - Schon verlorene Texte kann das Werkzeug nicht zurückholen. War der Vorschlag schon gemeldet, steht der Text noch in Discord.
+
+**5. G43 Aus einem Fall einen Vorschlag machen, Version 1.55.0:**
+
+- Knopf „💡 Aus diesem Fall …“ in der Fehlersuche, neben „Kein Fehler? Neuer Vorschlag“. Der alte Knopf öffnet weiter ein leeres Fenster.
+- Dieselbe Vorschau wie beim Bericht aus dem ganzen Fall: lokal, mit Claude (mit Rückfrage) oder „Ohne KI: Texte übernehmen“. Ohne KI kommen Problem oder Beschreibung nach „Wie ist es jetzt?“, die Lösung nach
+  „Was schlage ich vor?“ und die Ursache nach „Warum?“. Das bleibt deutsch, wenn es deutsch war, und das Vorschlagsfenster weist darauf hin.
+- Der Fall bleibt unverändert und merkt sich den Vorschlag. Der Knopf heißt dann „↗ Vorschlag dazu öffnen“. Je Fall gibt es einen Vorschlag. Löschst du ihn, lässt sich ein neuer machen.

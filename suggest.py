@@ -50,6 +50,7 @@ class Suggestion:
     game_version: str = ""
     status: str = "Entwurf"
     link: str = ""
+    case: str = ""              # Kennung des Falls, aus dem er entstanden ist
     points: list[Point] = field(default_factory=list)
 
     @property
@@ -97,6 +98,18 @@ def write(f: Path, s: Suggestion) -> None:
     new = f.with_suffix(".tmp")
     new.write_text(json.dumps(asdict(s), ensure_ascii=False, indent=1), encoding="utf-8")
     new.replace(f)
+
+
+def find(folder: Path, name: str) -> Path | None:
+    """Vorschlag mit dieser Kennung, auch im Archiv."""
+    return next((f for f in (Path(folder) / f"{name}.json", Path(folder) / "_archiv" / f"{name}.json") if f.is_file()), None) if name else None
+
+
+def new_file(folder: Path) -> Path:
+    f = Path(folder) / f"{cs.new_id(folder)}v.json"                      # v: nie dieselbe Kennung wie ein Fall
+    while f.exists():
+        f = f.with_name(f.stem + "v.json")
+    return f
 
 
 def listed(folder: Path) -> list[cs.Case]:
@@ -339,9 +352,7 @@ class Window(tk.Toplevel):
         if s.empty and not self.file:
             return
         if not self.file:
-            self.file = self.folder / f"{cs.new_id(self.folder)}v.json"      # v: nie dieselbe Kennung wie ein Fall
-            while self.file.exists():
-                self.file = self.file.with_name(self.file.stem + "v.json")
+            self.file = new_file(self.folder)
         write(self.file, s)
         self.app.cases_page.fill()
 

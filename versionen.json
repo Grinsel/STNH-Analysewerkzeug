@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.55.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Fehlersuche: „💡 Aus diesem Fall …“ macht aus einem Fall einen Vorschlag. Beschreibung, Analyse und Rückfragen werden auf „Wie ist es jetzt?“, „Was schlage ich vor?“ und „Warum?“ verteilt, lokal, mit Claude oder ohne KI",
+   "Vorher kommt eine Vorschau. Der Fall bleibt erhalten, und der Knopf öffnet danach den Vorschlag dazu"
+  ],
+  "en": [
+   "Bug search: “💡 From this case …” turns a case into a suggestion. Description, analysis and follow-up questions are spread over “How is it now?”, “What do I suggest?” and “Why?”, locally, with Claude or without AI",
+   "A preview comes first. The case is kept, and the button then opens its suggestion"
+  ],
+  "fi": [
+   "Vianhaku: ”💡 Tästä tapauksesta …” tekee tapauksesta ehdotuksen. Kuvaus, analyysi ja lisäkysymykset jaetaan kohtiin nykytila, ehdotus ja perustelu, paikallisesti, Claudella tai ilman tekoälyä",
+   "Ensin näytetään esikatselu. Tapaus säilyy, ja painike avaa sen jälkeen siihen liittyvän ehdotuksen"
+  ]
+ },
+ {
   "version": "1.54.1",
   "datum": "25.12.2026",
   "de": [
