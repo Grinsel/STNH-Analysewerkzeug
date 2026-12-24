@@ -6,6 +6,7 @@ Events, Flags und Ziele der ganzen Mod prüfen (ohne KI, nur lesen).
   Nie ausgelöst       is_triggered_only = yes, aber keine Stelle in Mod oder Vanilla nennt das Event
   Flag nie gesetzt    ein Flag wird abgefragt, aber nirgends gesetzt
   Ziel nie gespeichert   event_target:x wird benutzt, aber nirgends gespeichert
+  Bild fehlt          kommt aus pictures.py
 
 „sicher“ heißt: steht so in den Dateien. „bitte prüfen“ heißt: Es gibt Wege, die das Werkzeug nicht sieht, z. B. Namen, die
 erst im Spiel zusammengesetzt werden, oder Dinge, die das Spiel selbst setzt. Lässt sich so ein Weg erkennen, erscheint kein Befund.
@@ -20,11 +21,11 @@ from pathlib import Path
 import chain
 import deps
 
-MISSING, DOUBLE, UNUSED, FLAG, TARGET = KINDS = ("Event fehlt", "Event doppelt", "Nie ausgelöst", "Flag nie gesetzt",
-                                                "Ziel nie gespeichert")
+MISSING, DOUBLE, UNUSED, FLAG, TARGET, PICTURE = KINDS = ("Event fehlt", "Event doppelt", "Nie ausgelöst", "Flag nie gesetzt",
+                                                         "Ziel nie gespeichert", "Bild fehlt")
 SURE, CHECK = "sicher", "bitte prüfen"
 ENGLISH = dict(zip(KINDS, ("Event does not exist", "Event ID defined twice", "Event is never fired", "Flag is never set",
-                           "Event target is never saved")))
+                           "Event target is never saved", "Image or icon is missing")))
 
 # „irgendein_event = { id = x.1“ bzw. „irgendein_event = x.1“; Zahl davor in On-Actions: „10 = x.1“
 FIRE = re.compile(r"\b([a-z_]*event)\s*=\s*(?:\{\s*id\s*=\s*)?\"?([A-Za-z]\w*\.\d+)\b(?![\w.$|])")

@@ -24,6 +24,7 @@ import testmod as tm
 import versions as vs
 import winhelp
 from lang import tr
+from tips import tip
 
 tr_ = tr                    # in ReportPage.__init__ heißt ein Rahmen „tr“
 
@@ -111,7 +112,7 @@ class ReportPage:
         b.pack(fill="x", pady=2)
         ttk.Button(b, text="Neuester", command=self.add_newest_save).pack(side="left")
         ttk.Button(b, text="Wählen …", command=self.pick_saves).pack(side="left", padx=4)
-        ttk.Button(b, text="✕", width=3, command=lambda: self._remove(self.lst_saves, self.saves)).pack(side="left")
+        tip(ttk.Button(b, text="✕", width=3, command=lambda: self._remove(self.lst_saves, self.saves)), "Markierte Spielstände entfernen").pack(side="left")
         sh = ttk.Frame(att)
         sh.pack(side="left", fill="both", expand=True)
         ttk.Label(sh, text="Screenshots", style="Head.TLabel").pack(anchor="w")
@@ -121,7 +122,7 @@ class ReportPage:
         b.pack(fill="x", pady=2)
         ttk.Button(b, text="Dateien …", command=self.pick_shots).pack(side="left")
         ttk.Button(b, text="Aus Fehlersuche", command=self.shot_from_bug).pack(side="left", padx=4)
-        ttk.Button(b, text="✕", width=3, command=lambda: self._remove(self.lst_shots, self.shots)).pack(side="left")
+        tip(ttk.Button(b, text="✕", width=3, command=lambda: self._remove(self.lst_shots, self.shots)), "Markierte Bilder entfernen").pack(side="left")
         lg = ttk.Frame(left)
         lg.pack(fill="x", pady=(4, 0))
         self.var_log = tk.BooleanVar(value=True)
@@ -179,13 +180,13 @@ class ReportPage:
         tr.pack(fill="x")
         self.var_full_title = tk.StringVar()
         ttk.Entry(tr, textvariable=self.var_full_title, state="readonly").pack(side="left", fill="x", expand=True)
-        ttk.Button(tr, text="📋", width=3, command=lambda: app.copy_str(self.var_full_title.get())).pack(side="left", padx=4)
+        tip(ttk.Button(tr, text="📋", width=3, command=lambda: app.copy_str(self.var_full_title.get())), "Titel kopieren").pack(side="left", padx=4)
         ttk.Label(right, text="Suchwörter für die Duplikat-Suche im Forum", style="Muted.TLabel").pack(anchor="w", pady=(6, 0))
         sr = ttk.Frame(right)
         sr.pack(fill="x")
         self.var_search = tk.StringVar()
         ttk.Entry(sr, textvariable=self.var_search, state="readonly").pack(side="left", fill="x", expand=True)
-        ttk.Button(sr, text="📋", width=3, command=lambda: app.copy_str(self.var_search.get())).pack(side="left", padx=4)
+        tip(ttk.Button(sr, text="📋", width=3, command=lambda: app.copy_str(self.var_search.get())), "Suchwörter kopieren").pack(side="left", padx=4)
 
         self.lbl_light = ttk.Label(right, text="", style="Head.TLabel")          # Ampel: was fehlt noch?
         self.lbl_light.pack(anchor="w", pady=(6, 0))
@@ -227,7 +228,7 @@ class ReportPage:
         ent.pack(side="left", fill="x", expand=True, padx=4)
         for ev in ("<Return>", "<FocusOut>"):
             ent.bind(ev, lambda e: self.link_entered())
-        ttk.Button(cs_row, text="↗", width=3, command=self.open_link).pack(side="left")
+        tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen").pack(side="left")
         self.status, self._saved_link = cs.STATUS[0], ""
         self.show_status()
         self.txt_prev = app._textbox(right, height=16)
@@ -374,10 +375,9 @@ class ReportPage:
             self.add_shot(Path(p))
 
     def shot_from_bug(self):
-        img = self.app.var_image.get().strip()
-        if img:
-            self.add_shot(Path(img))
-        else:
+        for img in self.app.images:
+            self.add_shot(img)
+        if not self.app.images:
             messagebox.showinfo("Screenshot", "In der Fehlersuche ist kein Bild angehängt.")
 
     def clear(self):
@@ -487,9 +487,8 @@ class ReportPage:
             if idea and getattr(app, "_verdict", "") != "WIDERLEGT" and self.txt["summary"].get("1.0", "end").strip() in ("", self._idea):
                 self._idea = idea
                 self._set(self.txt["summary"], idea)
-        img = app.var_image.get().strip()
-        if img:
-            self.add_shot(Path(img))
+        for img in app.images:
+            self.add_shot(img)
         if not self.saves:
             self.add_newest_save()
         if not self.vars["area"].get():

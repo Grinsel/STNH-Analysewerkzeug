@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.28.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.33.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -13,6 +13,7 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
 ## 1. Start
 
 - `Starten.bat` doppelklicken. Oben in der Titelleiste steht die Versionsnummer.
+- Knopf nur mit Symbol? Maus kurz darauf stehen lassen, dann steht da, was er tut.
 - **⚙ Einstellungen** oben rechts, in jeder Stufe: Sprache, Design und Ordner (Mod, Stellaris, Logs, Spielstände). ✓ = gefunden.
 - **Fassung der Mod** (auch unter ⚙): **Beta** oder **öffentliche Fassung** aus dem Steam-Workshop. Beim Umschalten liest das Werkzeug alles
   neu ein. Der offene Fall behält seine Mod-Version, für die andere Fassung einen neuen beginnen. „Nur neue“ und die Testmod sind je Fassung
@@ -101,7 +102,9 @@ Vier Schritte, kein Ollama, kein Claude:
    - „auch Nebensächliches“ blendet Reichstypen, Effekte und Ähnliches ein. Oben lässt sich jede Event-ID eintragen.
    - Die vollständige Liste liegt je Fall als `abhaengigkeiten_<Event>.csv` im Debug-Ordner.
    - Gelesen werden die unveränderte Beta und Vanilla, nicht deine Testmod.
-6. **Analysieren**
+   **Mehrere Bilder:** Jedes neue Bild kommt dazu. ◀ ▶ blättert, ✕ nimmt das gezeigte heraus, **👁 Bild lesen** liest das gezeigte vor.
+6. **Analysieren**. Über den Ergebnissen steht, was dabei an die KI geht. Claude sieht alle Bilder des Falls, auch die nur im Bugreport.
+   Die lokale KI sieht keine Bilder, nur den vorgelesenen Text in der Beschreibung.
    - **🖥 Lokal analysieren** – kostenlos, gut zum Erklären der Ursache.
    - **☁ Mit Claude analysieren** – Claude sucht selbst in Mod und Vanilla und schlägt eine Lösung vor (kostet Token).
    - **Gegenprüfung**: Prüfer **automatisch** empfohlen – lokal prüfen, Claude nur, wenn die lokale Prüfung nicht
@@ -236,6 +239,14 @@ Maßstab. „DE“ in der Tabelle oben steht dann für die gewählte Sprache. Da
 sind. Namen und einzelne Wörter zählen dabei nicht, dort ist Gleichheit normal. Ob eine Übersetzung gut oder aktuell ist, sagt
 die Zahl nicht.
 
+**Im Spiel?** steht bei Schiffskomponenten und Schiffssektionen ohne Text. Steckt ein Bauteil in keinem Schiff, lohnt sich keine Meldung.
+- **ja, im Spielstand gesehen**: Es steckt in einem deiner Spielstände. Rechts steht, in welchem. Der Text fehlt also wirklich im Spiel.
+- **vermutlich nicht**: Das Skript sperrt es für alle, oder die Technologie dafür fehlt oder ist gesperrt.
+- **unklar**: bisher nicht gesehen. Das beweist nichts, eine Partie enthält nur einen kleinen Teil aller Bauteile.
+
+Ein Klick auf die Spalte sortiert. Je Scan liest das Werkzeug den neuesten Spielstand von bis zu 12 Partien und merkt sich alles Gesehene. Der erste
+Scan dauert dadurch ein paar Sekunden länger, jeder weitere liest die nächsten Partien.
+
 **Nur neue**: Sobald es einen Scan der vorigen Mod-Version gibt, zeigt der Haken nur, was seitdem dazugekommen ist. Unten
 steht, wie viele Befunde neu und wie viele behoben sind. Nach jeder neuen Beta also einmal scannen.
 
@@ -290,6 +301,9 @@ Sicherungen aus `logs\backup`.
 
 - **„bitte prüfen“ ist kein Beweis.** Manches setzt das Spiel selbst, anderes startet jemand mit der Konsole (z. B. in `STH_fixes.txt`).
   Kann ein Name im Spiel zusammengesetzt werden oder als Parameter hereinkommen, erscheint kein Befund.
+- **🖼 Bilder prüfen** (eigener Knopf, einige Sekunden): Welche Bilder und Icons nennt das Skript, die es weder in der Mod noch im Grundspiel gibt?
+  „sicher“ heißt: Die Datei oder der GFX-Name fehlt. „bitte prüfen“: Bauteilgruppen und Dinge ohne eigenes Bild, die man vielleicht nie sieht.
+  Namen, die erst im Spiel zusammengesetzt werden, bleiben außen vor. Der Ordner von Stellaris muss eingestellt sein.
 - **auch Reste aus Vanilla** zeigt zusätzlich, was STNH beim Ersetzen von Vanilla-Dateien abgeschaltet hat. Meist Absicht.
 - **Nur neue**: geht ab der zweiten geprüften Mod-Version. Nach jeder neuen Beta also einmal prüfen.
 - **→ Fall anlegen** macht aus der gewählten Zeile einen Fall mit Codestelle, **CSV-Export** speichert die sichtbaren Zeilen.
@@ -333,6 +347,13 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **Reiter 📋 Meldungen**: alle Fälle samt Archiv in einer Tabelle. Oben nach Status filtern oder suchen, Klick auf eine
   Überschrift sortiert. Doppelklick öffnet den Fall (ein archivierter kommt dabei zurück in die Liste). **Markierte auf …**
   ändert den Status mehrerer Fälle auf einmal.
+- **💡 Neuer Vorschlag** (in „Meldungen“), wenn etwas kein Fehler ist, z. B. zu hoher Unterhalt:
+  - Drei Felder je Punkt: Wie ist es jetzt? Was schlage ich vor? Warum? Bitte auf Englisch. **＋ Punkt** sammelt weitere, auch über Tage.
+    Gespeichert wird von selbst, ein Doppelklick in „Meldungen“ öffnet den Vorschlag wieder.
+  - Erledigt? Haken bei **im Beitrag** wegnehmen oder den Punkt mit ✕ löschen.
+  - **📊 Einnahmen aus Spielstand** fügt eine Zeile zu einem Rohstoff ein.
+  - Oben steht, in welchen Kanal er gehört: Beta nach `stnh_beta_suggestions`, öffentliche Fassung nach `stnh_suggestions`. Das bleibt so,
+    auch wenn du danach umschaltest.
 - **Rechtsklick** in „Meldungen“: Fälle **ins Archiv** verschieben oder **löschen**, auch mehrere auf einmal (Strg oder Umschalt
   + Klick). Gelöschte Fälle liegen samt Fallordner im Windows-Papierkorb. Vorher kommt eine Rückfrage mit allen Titeln, bei
   gemeldeten Fällen mit Warnung. Debug-Protokoll und Bugreport-Ordner bleiben.
@@ -347,7 +368,9 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   erhalten, auch wenn das Spiel einen Autosave überschreibt, und Claude darf sie lesen. Für die Dauer einer Anfrage liegt der
   Spielstand dort entpackt (rund 150 MB), danach wird er gelöscht. In den Bugreport kommt daraus nichts. Nimmst du einen
   Anhang heraus, verschwindet auch die Kopie.
-- **🗑** verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.
+- **🗄** in der Fehlersuche verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.
+- **🗑** in der Fehlersuche verwirft den **offenen** Fall: nach einer Rückfrage in den Papierkorb, bei gemeldeten Fällen mit Warnung. War er noch
+  nie gespeichert, werden nur die Felder geleert.
 - Ein Testergebnis (✓/✗) gehört zu dem Fall, in dem du es markierst. Einträge aus anderen Fällen bietet
   „→ Bugreport“ zur Übernahme an.
 

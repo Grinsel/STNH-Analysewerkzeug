@@ -3606,5 +3606,377 @@
  "In den Feldern: Original aus STNH (öffentliche Fassung, ohne Testmod)": {
   "en": "In the fields: original from STNH (public version, without test mod)",
   "fi": "Kentissä: alkuperäinen STNH:sta (julkinen versio, ilman testimodia)"
+ },
+ "Fall verwerfen": {
+  "en": "Discard case",
+  "fi": "Hylkää tapaus"
+ },
+ "Das geht erst, wenn die laufende Arbeit fertig ist.": {
+  "en": "This is only possible once the current work is finished.",
+  "fi": "Tämä onnistuu vasta, kun käynnissä oleva työ on valmis."
+ },
+ "Es ist kein Fall offen, den man verwerfen könnte.": {
+  "en": "No case is open that could be discarded.",
+  "fi": "Avoinna ei ole tapausta, jonka voisi hylätä."
+ },
+ "Diesen Entwurf verwerfen?": {
+  "en": "Discard this draft?",
+  "fi": "Hylätäänkö tämä luonnos?"
+ },
+ "Er ist noch nicht gespeichert, die Felder werden geleert.": {
+  "en": "It has not been saved yet, the fields will be cleared.",
+  "fi": "Sitä ei ole vielä tallennettu, kentät tyhjennetään."
+ },
+ "Entwurf verworfen.": {
+  "en": "Draft discarded.",
+  "fi": "Luonnos hylätty."
+ },
+ "Lokale KI und Claude neu suchen": {
+  "en": "Look for the local AI and Claude again",
+  "fi": "Etsi paikallinen tekoäly ja Claude uudelleen"
+ },
+ "Verlauf kopieren": {
+  "en": "Copy the log",
+  "fi": "Kopioi loki"
+ },
+ "Absturzbericht: Fehler im Werkzeug selbst": {
+  "en": "Crash report: errors in the tool itself",
+  "fi": "Kaatumisraportti: työkalun omat virheet"
+ },
+ "Offenen Fall verwerfen (Papierkorb)": {
+  "en": "Discard the open case (recycle bin)",
+  "fi": "Hylkää avoin tapaus (roskakori)"
+ },
+ "Fälle ins Archiv verschieben": {
+  "en": "Move cases to the archive",
+  "fi": "Siirrä tapauksia arkistoon"
+ },
+ "Bild entfernen": {
+  "en": "Remove image",
+  "fi": "Poista kuva"
+ },
+ "Markierte Spielstände entfernen": {
+  "en": "Remove selected save games",
+  "fi": "Poista valitut tallennukset"
+ },
+ "Markierte Bilder entfernen": {
+  "en": "Remove selected images",
+  "fi": "Poista valitut kuvat"
+ },
+ "Titel kopieren": {
+  "en": "Copy title",
+  "fi": "Kopioi otsikko"
+ },
+ "Suchwörter kopieren": {
+  "en": "Copy search words",
+  "fi": "Kopioi hakusanat"
+ },
+ "Beitrag in Discord öffnen": {
+  "en": "Open the post in Discord",
+  "fi": "Avaa viesti Discordissa"
+ },
+ "Ordner wählen": {
+  "en": "Choose folder",
+  "fi": "Valitse kansio"
+ },
+ "Screenshots wählen": {
+  "en": "Choose screenshots",
+  "fi": "Valitse kuvakaappaukset"
+ },
+ "Bild {} von {}": {
+  "en": "Image {} of {}",
+  "fi": "Kuva {}/{}"
+ },
+ "✓ {} Bilder": {
+  "en": "✓ {} images",
+  "fi": "✓ {} kuvaa"
+ },
+ "Letztes Bild entfernen": {
+  "en": "Remove last image",
+  "fi": "Poista viimeisin kuva"
+ },
+ "Bild davor": {
+  "en": "Previous image",
+  "fi": "Edellinen kuva"
+ },
+ "Nächstes Bild": {
+  "en": "Next image",
+  "fi": "Seuraava kuva"
+ },
+ "Auftrag": {
+  "en": "task",
+  "fi": "tehtävä"
+ },
+ "Auswertung der Spielstände": {
+  "en": "evaluation of the save games",
+  "fi": "tallennusten analyysi"
+ },
+ "1 Bild": {
+  "en": "1 image",
+  "fi": "1 kuva"
+ },
+ "{} Bilder": {
+  "en": "{} images",
+  "fi": "{} kuvaa"
+ },
+ "1 Spielstand": {
+  "en": "1 save game",
+  "fi": "1 tallennus"
+ },
+ "{} Spielstände": {
+  "en": "{} save games",
+  "fi": "{} tallennusta"
+ },
+ "bisherige Analyse": {
+  "en": "previous analysis",
+  "fi": "aiempi analyysi"
+ },
+ "Stand der Testmod": {
+  "en": "state of the test mod",
+  "fi": "testimodin tila"
+ },
+ "Log-Zeilen": {
+  "en": "log lines",
+  "fi": "lokirivit"
+ },
+ "An Claude gehen:": {
+  "en": "Sent to Claude:",
+  "fi": "Claudelle lähetetään:"
+ },
+ "Lesen darf Claude auch Mod und Stellaris.": {
+  "en": "Claude may also read the mod and Stellaris.",
+  "fi": "Claude saa lukea myös modia ja Stellarista."
+ },
+ "An die lokale KI gehen:": {
+  "en": "Sent to the local AI:",
+  "fi": "Paikalliselle tekoälylle lähetetään:"
+ },
+ "Bilder sieht sie nicht, nur den vorgelesenen Text in der Beschreibung.": {
+  "en": "It does not see images, only the text read from them in the description.",
+  "fi": "Se ei näe kuvia, vain niistä luetun tekstin kuvauksessa."
+ },
+ "An die KI geht der markierte Befund mit seinen Texten und der Codestelle. Claude darf außerdem Mod und Stellaris lesen.": {
+  "en": "The selected finding with its texts and code goes to the AI. Claude may also read the mod and Stellaris.",
+  "fi": "Tekoälylle lähetetään valittu löydös teksteineen ja koodikohtineen. Claude saa lukea myös modia ja Stellarista."
+ },
+ "Lesen darf Claude auch Mod, Stellaris, Testmod und das Debug-Protokoll des Falls.": {
+  "en": "Claude may also read the mod, Stellaris, the test mod and the debug log of the case.",
+  "fi": "Claude saa lukea myös modia, Stellarista, testimodia ja tapauksen virheenkorjauslokia."
+ },
+ "Im Spiel?": {
+  "en": "In game?",
+  "fi": "Pelissä?"
+ },
+ "ja, im Spielstand gesehen": {
+  "en": "yes, seen in a save",
+  "fi": "kyllä, nähty tallennuksessa"
+ },
+ "vermutlich nicht": {
+  "en": "probably not",
+  "fi": "luultavasti ei"
+ },
+ "unklar": {
+  "en": "unclear",
+  "fi": "epäselvää"
+ },
+ "gesehen in {}": {
+  "en": "seen in {}",
+  "fi": "nähty: {}"
+ },
+ "in {} Partien nicht gesehen, das beweist nichts": {
+  "en": "not seen in {} games, which proves nothing",
+  "fi": "ei nähty {} pelissä, mikä ei todista mitään"
+ },
+ "noch kein passender Spielstand gelesen": {
+  "en": "no matching save game read yet",
+  "fi": "sopivaa tallennusta ei ole vielä luettu"
+ },
+ "im Skript für alle Reiche gesperrt (always = no)": {
+  "en": "locked for all empires in the script (always = no)",
+  "fi": "skriptissä estetty kaikilta valtakunnilta (always = no)"
+ },
+ "braucht die Technologie {}, die es nicht gibt": {
+  "en": "needs the technology {}, which does not exist",
+  "fi": "vaatii teknologian {}, jota ei ole olemassa"
+ },
+ "braucht die Technologie {}, die für alle Reiche gesperrt ist (always = no)": {
+  "en": "needs the technology {}, which is locked for all empires (always = no)",
+  "fi": "vaatii teknologian {}, joka on estetty kaikilta valtakunnilta (always = no)"
+ },
+ "Suche Bauteile in Spielständen … {}/{}": {
+  "en": "Looking for components in save games … {}/{}",
+  "fi": "Etsitään osia tallennuksista … {}/{}"
+ },
+ "Vorschlag": {
+  "en": "Suggestion",
+  "fi": "Ehdotus"
+ },
+ "Vorschlag (Beta)": {
+  "en": "Suggestion (beta)",
+  "fi": "Ehdotus (beta)"
+ },
+ "Vorschlag (öffentlich)": {
+  "en": "Suggestion (public)",
+  "fi": "Ehdotus (julkinen)"
+ },
+ "💡 Vorschlag (Beta)": {
+  "en": "💡 Suggestion (beta)",
+  "fi": "💡 Ehdotus (beta)"
+ },
+ "💡 Vorschlag (öffentlich)": {
+  "en": "💡 Suggestion (public)",
+  "fi": "💡 Ehdotus (julkinen)"
+ },
+ "💡 Neuer Vorschlag": {
+  "en": "💡 New suggestion",
+  "fi": "💡 Uusi ehdotus"
+ },
+ "Wie ist es jetzt?": {
+  "en": "How is it now?",
+  "fi": "Miten asia on nyt?"
+ },
+ "Was schlage ich vor?": {
+  "en": "What do I suggest?",
+  "fi": "Mitä ehdotan?"
+ },
+ "Warum?": {
+  "en": "Why?",
+  "fi": "Miksi?"
+ },
+ "Noch kein Vorschlag im Beitrag": {
+  "en": "No suggestion in the post yet",
+  "fi": "Viestissä ei ole vielä ehdotusta"
+ },
+ "Noch deutsch, der Kanal ist englisch. Texte aus dem Spiel in Anführungszeichen dürfen bleiben:": {
+  "en": "Still German, the channel is English. In-game texts in quotation marks may stay:",
+  "fi": "Vielä saksaksi, kanava on englanninkielinen. Pelin tekstit lainausmerkeissä saavat jäädä:"
+ },
+ "geht nach {}": {
+  "en": "goes to {}",
+  "fi": "menee kanavalle {}"
+ },
+ "↗ Kanal in Discord öffnen": {
+  "en": "↗ Open channel in Discord",
+  "fi": "↗ Avaa kanava Discordissa"
+ },
+ "Punkt davor": {
+  "en": "Previous point",
+  "fi": "Edellinen kohta"
+ },
+ "Nächster Punkt": {
+  "en": "Next point",
+  "fi": "Seuraava kohta"
+ },
+ "＋ Punkt": {
+  "en": "＋ Point",
+  "fi": "＋ Kohta"
+ },
+ "Diesen Punkt löschen": {
+  "en": "Delete this point",
+  "fi": "Poista tämä kohta"
+ },
+ "im Beitrag": {
+  "en": "in the post",
+  "fi": "viestissä"
+ },
+ "Punkt {} von {}": {
+  "en": "Point {} of {}",
+  "fi": "Kohta {}/{}"
+ },
+ "📊 Einnahmen aus Spielstand …": {
+  "en": "📊 Income from save game …",
+  "fi": "📊 Tulot tallennuksesta …"
+ },
+ "✓ Kann raus.": {
+  "en": "✓ Ready to post.",
+  "fi": "✓ Valmis lähetettäväksi."
+ },
+ "📋 Beitrag kopieren": {
+  "en": "📋 Copy post",
+  "fi": "📋 Kopioi viesti"
+ },
+ "📋 Nachricht {}": {
+  "en": "📋 Message {}",
+  "fi": "📋 Viesti {}"
+ },
+ "📋 Titel kopieren": {
+  "en": "📋 Copy title",
+  "fi": "📋 Kopioi otsikko"
+ },
+ "Diesen Punkt löschen? Ohne Haken bei „im Beitrag“ bliebe er nur aus dem Beitrag heraus.": {
+  "en": "Delete this point? Unticking “in the post” would only leave it out of the post.",
+  "fi": "Poistetaanko tämä kohta? Ilman valintaa ”viestissä” se jäisi vain pois viestistä."
+ },
+ "Spielstand nicht lesbar: {}": {
+  "en": "Save game not readable: {}",
+  "fi": "Tallennusta ei voi lukea: {}"
+ },
+ "Im Spielstand stehen keine Einnahmen.": {
+  "en": "The save game contains no income.",
+  "fi": "Tallennuksessa ei ole tuloja."
+ },
+ "{} Vorschläge ins Archiv verschoben.": {
+  "en": "{} suggestions moved to the archive.",
+  "fi": "{} ehdotusta siirretty arkistoon."
+ },
+ "🖼 Bilder prüfen": {
+  "en": "🖼 Check images",
+  "fi": "🖼 Tarkista kuvat"
+ },
+ "Bild fehlt": {
+  "en": "Image missing",
+  "fi": "Kuva puuttuu"
+ },
+ "Prüfe Bilder und Icons …": {
+  "en": "Checking images and icons …",
+  "fi": "Tarkistetaan kuvia ja kuvakkeita …"
+ },
+ "Lese Skripte des Grundspiels …": {
+  "en": "Reading the scripts of the base game …",
+  "fi": "Luetaan peruspelin skriptejä …"
+ },
+ "Lese Skripte der Mod …": {
+  "en": "Reading the scripts of the mod …",
+  "fi": "Luetaan modin skriptejä …"
+ },
+ "Vergleiche Bilder …": {
+  "en": "Comparing images …",
+  "fi": "Verrataan kuvia …"
+ },
+ "Die Datei gibt es weder in der Mod noch im Grundspiel.": {
+  "en": "The file exists neither in the mod nor in the base game.",
+  "fi": "Tiedostoa ei ole modissa eikä peruspelissä."
+ },
+ "Keine .gfx-Datei legt dieses Bild an.": {
+  "en": "No .gfx file defines this image.",
+  "fi": "Mikään .gfx-tiedosto ei määrittele tätä kuvaa."
+ },
+ "Keine .gfx-Datei legt dieses Bild an. Bei Bauteilgruppen zeigt das Spiel es oft gar nicht.": {
+  "en": "No .gfx file defines this image. For component sets the game often does not show it at all.",
+  "fi": "Mikään .gfx-tiedosto ei määrittele tätä kuvaa. Osaryhmissä peli ei usein näytä sitä lainkaan."
+ },
+ "Unter gfx/interface/icons gibt es kein Bild mit diesem Namen.": {
+  "en": "There is no image with this name under gfx/interface/icons.",
+  "fi": "Kansiossa gfx/interface/icons ei ole tämännimistä kuvaa."
+ },
+ "Hat kein icon, und ein Bild mit dem eigenen Namen gibt es nicht. Nur wichtig, wenn man es im Spiel sieht.": {
+  "en": "Has no icon, and there is no image with its own name. Only matters if it is visible in the game.",
+  "fi": "Ei kuvaketta, eikä omannimistä kuvaa ole. Merkitystä vain, jos se näkyy pelissä."
+ },
+ "Für die Bilder braucht das Werkzeug den Ordner von Stellaris (⚙ Einstellungen).": {
+  "en": "For images the tool needs the Stellaris folder (⚙ Settings).",
+  "fi": "Kuvia varten työkalu tarvitsee Stellariksen kansion (⚙ Asetukset)."
+ },
+ "Bilder: {} fehlen sicher, {} bitte prüfen, dazu {} Reste aus Vanilla.": {
+  "en": "Images: {} certainly missing, {} please check, plus {} leftovers from vanilla.",
+  "fi": "Kuvat: {} puuttuu varmasti, {} tarkistettava, lisäksi {} jäännettä vanillasta."
+ },
+ "Bilder: {} fehlen sicher, {} bitte prüfen, dazu {} Reste aus Vanilla. {} neu seit {}.": {
+  "en": "Images: {} certainly missing, {} please check, plus {} leftovers from vanilla. {} new since {}.",
+  "fi": "Kuvat: {} puuttuu varmasti, {} tarkistettava, lisäksi {} jäännettä vanillasta. {} uutta versiosta {} lähtien."
+ },
+ "Bilder geprüft: {} fehlen sicher, {} bitte prüfen.": {
+  "en": "Images checked: {} certainly missing, {} please check.",
+  "fi": "Kuvat tarkistettu: {} puuttuu varmasti, {} tarkistettava."
  }
 }

@@ -76,6 +76,7 @@ class Case:
     files: frozenset = frozenset()                          # Dateien, um die es im Fall geht
     localisation: bool = False  # reine Textkorrektur
     edition: str = ""           # beta oder public, leer bei älteren Fällen
+    kind: str = ""              # suggestion = Vorschlag (suggest.py), sonst ein Fehler
 
     @property
     def archived(self) -> bool:

@@ -12,6 +12,7 @@ Nur Python-Standardbibliothek. Der Mod-Ordner wird ausschließlich gelesen.
 from __future__ import annotations
 
 import csv
+import dataclasses
 import json
 import os
 import queue
@@ -40,6 +41,7 @@ import crash
 import deps
 import depspage
 import errorlog
+import ingame
 import journal
 import lang
 import locate
@@ -51,12 +53,14 @@ import logs
 import pages
 import scanner
 import settings
+import suggest
 import textpage
 import winhelp
 from lang import tr
+from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.28.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.33.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -417,6 +421,7 @@ class App(tk.Tk):
 
         self.q: queue.Queue = queue.Queue()
         self.findings: list[scanner.Finding] = []
+        self.ingame: dict[str, tuple[str, str]] = {}        # Bauteil ohne Text -> kommt es im Spiel vor? (Antwort, Begründung)
         self.visible: list[scanner.Finding] = []
         self.index: scanner.LocIndex | None = None
         self.search: bugsearch.ModSearch | None = None
@@ -446,6 +451,8 @@ class App(tk.Tk):
         self._mark_language()
         self.after(100, self._poll)
         self.set_mode(self.mode)
+        self.after(200, self._first_version)
+        self.after(300, self._show_ai_line)
         self.after(1200, self.check_mod_version)
         self.protocol("WM_DELETE_WINDOW", self._on_close)
 
@@ -764,7 +771,7 @@ class App(tk.Tk):
         self.cmb_model.set(self.cfg["ollama_model"])
         self.cmb_model.pack(side="right", padx=4)
         ttk.Label(bar, text="Lokales Modell:").pack(side="right")
-        ttk.Button(bar, text="↻", width=3, command=self.refresh_engines).pack(side="right", padx=4)
+        tip(ttk.Button(bar, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen").pack(side="right", padx=4)
 
         # Verlauf der Statusmeldungen (scrollbar, kopierbar)
         logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 8))
@@ -774,8 +781,8 @@ class App(tk.Tk):
         self.txt_log.master.pack(side="left", fill="x", expand=True)
         side = ttk.Frame(logf)
         side.pack(side="left", anchor="n", padx=6)
-        ttk.Button(side, text="📋", width=3, command=lambda: self.copy_text(self.txt_log)).pack()
-        ttk.Button(side, text="🩺", width=3, command=self.show_crash_report).pack()
+        tip(ttk.Button(side, text="📋", width=3, command=lambda: self.copy_text(self.txt_log)), "Verlauf kopieren").pack()
+        tip(ttk.Button(side, text="🩺", width=3, command=self.show_crash_report), "Absturzbericht: Fehler im Werkzeug selbst").pack()
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
 
         self.main = ttk.Notebook(self, style="Big.TNotebook")
@@ -838,6 +845,13 @@ class App(tk.Tk):
         frame.pack(fill="both", expand=True)
         return tree
 
+    @staticmethod
+    def _wrapped(label: ttk.Label) -> ttk.Label:
+        """Zeilenumbruch passend zur Breite, auch wenn sich das Fenster ändert."""
+        label.configure(wraplength=300, justify="left")      # klein anfangen: sonst drückt der Text die Spalte auseinander
+        label.bind("<Configure>", lambda e: label.configure(wraplength=max(e.width - 4, 200)))
+        return label
+
     def _ai_buttons(self, parent, cmd_local, cmd_claude, cmd_copy):
         row = ttk.Frame(parent)
         row.pack(fill="x", pady=(0, 6))
@@ -876,7 +890,8 @@ class App(tk.Tk):
         cr = ttk.Frame(left)
         cr.pack(fill="x", pady=(0, 6))
         ttk.Label(cr, text="Gespeicherte Fälle:").pack(side="left")
-        ttk.Button(cr, text="🗑", width=3, command=self.archive_case).pack(side="right", padx=(4, 0))
+        tip(ttk.Button(cr, text="🗑", width=3, command=self.discard_case), "Offenen Fall verwerfen (Papierkorb)").pack(side="right", padx=(4, 0))
+        tip(ttk.Button(cr, text="🗄", width=3, command=self.archive_case), "Fälle ins Archiv verschieben").pack(side="right", padx=(4, 0))
         ttk.Button(cr, text="📂 Debug", command=self.open_debug).pack(side="right")
         ttk.Button(cr, text="＋ Neuer Fall", command=self.new_case).pack(side="right", padx=4)
         ttk.Button(cr, text="Laden", command=self.load_case).pack(side="right")
@@ -902,8 +917,12 @@ class App(tk.Tk):
         ttk.Button(img_row, text="🖼 Datei …", command=self.pick_image).pack(side="left", padx=6)
         self.btn_read_img = ttk.Button(img_row, text="👁 Bild lesen", command=self.read_image)
         self.btn_read_img.pack(side="left")
-        ttk.Button(img_row, text="✕", width=3, command=self.clear_image).pack(side="left", padx=6)
-        self.var_image = tk.StringVar(value="")
+        tip(ttk.Button(img_row, text="✕", width=3, command=self.clear_image), "Bild entfernen").pack(side="left", padx=6)
+        self.images: list[Path] = []                         # alle Bilder des Falls, var_image ist das gezeigte
+        self.var_image, self.var_image_no = tk.StringVar(value=""), tk.StringVar(value="")
+        self.btns_image = [tip(ttk.Button(img_row, text="◀", width=3, command=lambda: self.next_image(-1)), "Bild davor"),
+                           tip(ttk.Button(img_row, text="▶", width=3, command=lambda: self.next_image(1)), "Nächstes Bild")]
+        ttk.Label(img_row, textvariable=self.var_image_no, style="Muted.TLabel").pack(side="right")
         self.lbl_thumb = ttk.Label(left)
         self.lbl_thumb.pack(anchor="w", pady=(4, 0))
         ttk.Label(left, textvariable=self.var_image, style="Muted.TLabel").pack(anchor="w")
@@ -965,6 +984,8 @@ class App(tk.Tk):
         self.cmb_reviewer.pack(side="left", padx=4)
         ttk.Label(rev, text="  automatisch = lokal prüfen, Claude nur wenn uneindeutig",
                   style="Muted.TLabel").pack(side="left")
+        self.var_ai = tk.StringVar()                         # was beim nächsten Klick an die KI geht
+        self._wrapped(ttk.Label(right, textvariable=self.var_ai, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
         # Rückfrage an Claude (unter den Ergebnissen)
         ask = ttk.Frame(right)
         ask.pack(side="bottom", fill="x", pady=(6, 0))
@@ -1038,8 +1059,9 @@ class App(tk.Tk):
         pan.add(left, weight=3)
         pan.add(right, weight=2)
         self.tree = self._tree(left, [("status", "Status", 130, False), ("key", "Schlüssel", 300, True),
-                                      ("kat", "Kategorie", 190, True), ("ort", "Datei : Zeile", 330, True)])
-        for cid in ("status", "key", "kat", "ort"):
+                                      ("kat", "Kategorie", 170, True), ("spiel", "Im Spiel?", 170, False),
+                                      ("ort", "Datei : Zeile", 330, True)])
+        for cid in ("status", "key", "kat", "ort", "spiel"):
             self.tree.heading(cid, command=lambda c=cid: self.sort_by(c))
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_detail())
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.preview_loc())
@@ -1047,6 +1069,8 @@ class App(tk.Tk):
         self.btn_local, self.btn_claude, self.badge_loc = self._ai_buttons(
             right, lambda: self.analyse_loc("ollama"), lambda: self.analyse_loc("claude"),
             lambda: self.analyse_loc("copy"))
+        self._wrapped(ttk.Label(right, style="Muted.TLabel", text="An die KI geht der markierte Befund mit seinen Texten und der Codestelle. "
+                                "Claude darf außerdem Mod und Stellaris lesen.")).pack(fill="x", pady=(0, 6))
         self.nb = ttk.Notebook(right)
         self.nb.pack(fill="both", expand=True)
         self.txt_detail = self._textbox(self.nb)
@@ -1115,7 +1139,7 @@ class App(tk.Tk):
 
     def _forget_results(self):
         """Ergebnisse aus dem alten Mod-Ordner wegräumen. Der offene Fall behält seine Mod-Version."""
-        self.findings, self._scan_old = [], None
+        self.findings, self._scan_old, self.ingame = [], None, {}
         self.var_loc_stat.set("")
         self.var_scan_new.set(False)
         self.chk_scan_new.configure(state="disabled")
@@ -1237,7 +1261,7 @@ class App(tk.Tk):
         for b in (self.btn_scan, self.btn_local, self.btn_claude, self.btn_bugsearch,
                   self.btn_bug_local, self.btn_bug_claude, self.btn_clip, self.btn_read_img, self.btn_saves,
                   self.btn_ask, *([self.cases_page.btn] if hasattr(self, "cases_page") else []),
-                  *([self.audit_page.btn, self.audit_page.btn_case] if hasattr(self, "audit_page") else []),
+                  *([self.audit_page.btn, self.audit_page.btn_pics, self.audit_page.btn_case] if hasattr(self, "audit_page") else []),
                   *([self.log_page.btn, self.log_page.btn_case] if hasattr(self, "log_page") else []),
                   *([self.news_page.btn] if hasattr(self, "news_page") else []),
                   *([self.text_page.btn, self.text_page.btn_tr] if hasattr(self, "text_page") else [])):
@@ -1326,7 +1350,7 @@ class App(tk.Tk):
             messagebox.showerror("Mod-Ordner", f"Kein localisation-Ordner gefunden in:\n{mod}")
             return
         self._set_busy(True, "Scanne …")
-        lang2 = self.scan_lang
+        lang2, seen_parts = self.scan_lang, self._parts_check(mod, game)
 
         def work():
             idx: list = []
@@ -1335,13 +1359,35 @@ class App(tk.Tk):
                                       index_out=idx, lang=lang2)
                 self.index = idx[0] if idx else None
                 self.search = bugsearch.ModSearch(mod, self.index, game) if self.index else None
-                self.q.put(("scan_done", (res, read_beta_version(mod))))
+                try:
+                    parts = seen_parts([f for f in res if f.status == "FEHLT_BEIDE" and f.kategorie in ingame.PARTS])
+                except Exception as exc:  # noqa: BLE001 – der Scan selbst ist fertig
+                    parts = {}
+                    self.q.put(("info", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
+                self.q.put(("scan_done", (res, read_beta_version(mod), parts)))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Scan fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
 
+    def _parts_check(self, mod: Path, game: Path | None):
+        """Funktion für den Hintergrund: Kommen die Bauteile ohne Text in Spielständen vor? Beta und öffentliche Fassung getrennt."""
+        other = next((p for ed, p in self.editions().items() if ed != self.edition), "")
+        docs = locate.mods_dir(mod)
+        names = lambda p: ingame.mod_names(Path(p), docs) if p else set()
+        fits = ingame.belongs(names(mod), names(other), self.played())
+        store, saves = self.stands.folder / "bauteile.json", self.save_root
+
+        def check(found: list[scanner.Finding]) -> dict[str, tuple[str, str]]:
+            if not found:
+                return {}
+            seen = ingame.Seen(store)
+            seen.update(pages.rp.newest_saves(saves, 10 ** 6), fits, progress=lambda m: self.q.put(("info", m)))
+            why = ingame.doubts([(f.key, f.file, f.line) for f in found], mod, game)
+            return {f.key: ingame.verdict(f.key, seen, why) for f in found}
+        return check
+
     def _on_scan_done(self, payload):
-        self.findings, self.version = payload
+        self.findings, self.version, self.ingame = payload
         counts = {st: 0 for st in STATUS_INFO}
         for f in self.findings:
             counts[f.status] = counts.get(f.status, 0) + 1
@@ -1396,11 +1442,12 @@ class App(tk.Tk):
         self.tree.delete(*self.tree.get_children())
         for i, f in enumerate(self.visible[:20000]):
             self.tree.insert("", "end", iid=str(i), tags=(f.status,),
-                             values=(tr(self._status_label(f.status)), f.key, tr(f.kategorie), f"{f.file} : {f.line}"))
+                             values=(tr(self._status_label(f.status)), f.key, tr(f.kategorie), tr(self.ingame.get(f.key, ("",))[0]), f"{f.file} : {f.line}"))
 
     def sort_by(self, col):
         keyf = {"status": lambda f: STATUS_INFO[f.status][3], "key": lambda f: f.key.lower(),
-                "kat": lambda f: f.kategorie, "ort": lambda f: (f.file, f.line)}[col]
+                "kat": lambda f: f.kategorie, "ort": lambda f: (f.file, f.line),
+                "spiel": lambda f: (ingame.YES, ingame.OPEN, ingame.NO, "").index(self.ingame.get(f.key, ("",))[0])}[col]
         rev = getattr(self, "_sort_rev", False) if getattr(self, "_sort_col", None) == col else False
         self.visible.sort(key=keyf, reverse=rev)
         self._sort_col, self._sort_rev = col, not rev
@@ -1419,7 +1466,8 @@ class App(tk.Tk):
         t = self.txt_detail
         t.delete("1.0", "end")
         t.insert("end", f"{f.key}\n", "head")
-        t.insert("end", f"{tr(self._status_label(f.status))} · {tr(f.kategorie)}\n{tr(f.hinweis)}\n\n")
+        t.insert("end", f"{tr(self._status_label(f.status))} · {tr(f.kategorie)}\n{tr(f.hinweis)}\n"
+                 + ("{} {} ({})\n".format(tr("Im Spiel?"), *map(tr, self.ingame[f.key])) if f.key in self.ingame else "") + "\n")
         t.insert("end", f"{f.file}  (Zeile {f.line})\n", "head")
         start = int(t.index("end-1c").split(".")[0])
         t.insert("end", ctx["snippet"] + "\n\n")
@@ -1449,11 +1497,11 @@ class App(tk.Tk):
         if not p:
             return
         with open(p, "w", newline="", encoding="utf-8-sig") as fh:
-            fields = list(self.visible[0].as_dict())
+            fields = list(self.visible[0].as_dict()) + ["im_spiel", "im_spiel_grund"]
             w = csv.DictWriter(fh, fieldnames=fields, delimiter=";")
             w.writerow({k: f"text_{loclang.code(self.scan_lang).lower()}" if k == "text_de" else k for k in fields})
             for f in self.visible:
-                w.writerow(f.as_dict())
+                w.writerow(f.as_dict() | dict(zip(("im_spiel", "im_spiel_grund"), self.ingame.get(f.key, ("", "")))))
         self.var_info.set(f"{len(self.visible)} Zeilen exportiert: {p}")
 
     def loc_to_report(self):
@@ -1541,16 +1589,30 @@ class App(tk.Tk):
     # ======================================================================
     # ---------- Screenshots ----------
     def pick_image(self):
-        p = filedialog.askopenfilename(title="Screenshot wählen",
-                                       filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp *.bmp"), ("Alle", "*.*")])
-        if p:
-            self.set_image(Path(p))
+        files = [Path(p) for p in filedialog.askopenfilenames(
+            title="Screenshots wählen", filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp *.bmp"), ("Alle", "*.*")])]
+        for p in files:
+            self.set_image(p, auto_read=False)
+        if files:
+            self._auto_read(files)
 
     def clear_image(self):
-        self.var_image.set("")
-        self.lbl_thumb.configure(image="")
-        self._thumb = None
+        """Gezeigtes Bild herausnehmen, danach steht das davor da."""
+        cur = Path(self.var_image.get().strip() or "?")
+        i = self.images.index(cur) if cur in self.images else -1
+        if i >= 0:
+            self.images.pop(i)
+        self.show_image(self.images[max(i - 1, 0)] if self.images else None)
         self.sync_files()
+
+    def clear_images(self):
+        self.images.clear()
+        self.show_image(None)
+
+    def next_image(self, step: int):
+        cur = Path(self.var_image.get().strip() or "?")
+        if cur in self.images:
+            self.show_image(self.images[(self.images.index(cur) + step) % len(self.images)])
 
     def kept(self, path: str) -> Path:
         """Anhang eines gespeicherten Falls: die Vorlage, oder ihre Kopie im Fallordner, wenn es die Vorlage nicht mehr gibt."""
@@ -1561,8 +1623,8 @@ class App(tk.Tk):
         """Fallordner nachführen, wenn ein Bild oder Spielstand dazukommt oder entfernt wird."""
         if self._loading or not hasattr(self, "report_page"):
             return
-        r, image = self.report_page, self.var_image.get().strip()
-        wanted = list(dict.fromkeys(([Path(image)] if image else []) + r.shots + r.saves))
+        r = self.report_page
+        wanted = list(dict.fromkeys(self.images + r.shots + r.saves))
         if not wanted and not self.case_id(create=False):
             return
         try:
@@ -1573,7 +1635,24 @@ class App(tk.Tk):
             self.var_info.set(f"Nicht in den Fallordner kopiert: {', '.join(failed)}")
 
     def set_image(self, path: Path, auto_read: bool = True):
-        self.var_image.set(str(path))
+        """Bild an den Fall hängen. Es kommt zu den vorhandenen dazu und wird angezeigt."""
+        if path not in self.images:
+            self.images.append(path)
+        self.show_image(path)
+        self.sync_files()
+        if auto_read:
+            self._auto_read([path])
+
+    def show_image(self, path: Path | None):
+        self.var_image.set(str(path or ""))
+        n = len(self.images)
+        self.var_image_no.set(f"Bild {self.images.index(path) + 1} von {n}" if path in self.images and n > 1 else "")
+        for b in self.btns_image:
+            b.pack(side="left") if n > 1 else b.pack_forget()
+        if path is None:
+            self.lbl_thumb.configure(image="")
+            self._thumb = None
+            return
         try:  # Vorschaubild (Tk liest PNG/GIF selbst)
             img = tk.PhotoImage(file=str(path))
             factor = max(1, int(max(img.width() / (420 * self.scale), img.height() / (180 * self.scale))) + 1)
@@ -1581,13 +1660,14 @@ class App(tk.Tk):
             self.lbl_thumb.configure(image=self._thumb)
         except tk.TclError:
             self.lbl_thumb.configure(image="")
-        self.sync_files()
-        if not auto_read or self.mode == "anfaenger":
+
+    def _auto_read(self, paths: list[Path]):
+        if self.mode == "anfaenger":
             return
         vision = self.cfg.get("vision_model", "")
         models = getattr(self, "_engines", ([], False))[0]
         if vision in models or self._vision_url() != self.cfg["ollama_url"].rstrip("/"):
-            self.read_image()
+            self.read_image(paths)
         else:
             self.var_info.set(f"Bildmodell fehlt – PowerShell: ollama pull {vision}  (danach ↻ klicken)")
 
@@ -1614,25 +1694,27 @@ class App(tk.Tk):
             return
         self.set_image(target)
 
-    def read_image(self):
-        image = self.var_image.get().strip()
-        if not image or not Path(image).is_file():
+    def read_image(self, paths: list[Path] | None = None):
+        """Bilder vom lokalen Bildmodell vorlesen lassen, ohne Angabe das gezeigte."""
+        paths = [p for p in paths or [Path(self.var_image.get().strip() or "?")] if p.is_file()]
+        if not paths:
             messagebox.showinfo("Bild lesen", "Bitte zuerst ein Bild anhängen.")
             return
         model = self.cfg.get("vision_model", "qwen3-vl:8b-instruct")
-        send = self._shrink_image(Path(image))
+        send = [(p, self._shrink_image(p)) for p in paths]
         coder = self.cmb_model.get().strip()
         same_server = self._vision_url() == self.cfg["ollama_url"].rstrip("/")
         self._set_busy(True, f"Lese Screenshot mit {model} …")
 
         def work():
             try:
-                t0 = time.time()
                 # Großes Textmodell aus dem Grafikspeicher nehmen, damit das Bildmodell ganz auf die GPU passt
                 if same_server and coder and coder != model:
                     self._ollama_unload(coder)
-                text, tok = self._run_ollama_vision(send, model)
-                self.q.put(("image_read", (text, time.time() - t0, tok)))
+                for path, small in send:
+                    t0 = time.time()
+                    text, tok = self._run_ollama_vision(small, model)
+                    self.q.put(("image_read", (path, text, time.time() - t0, tok, path == send[-1][0])))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Bild lesen fehlgeschlagen: {exc}\n\nIst das Bildmodell installiert? "
                                      f"PowerShell: ollama pull {model}"))
@@ -1716,15 +1798,15 @@ class App(tk.Tk):
         return bugsearch.clean_reading(text, data.get("done_reason") == "length"), tok
 
     def _on_image_read(self, payload):
-        text, secs, tok = payload
-        self._set_busy(False, f"Screenshot gelesen in {secs:.0f} s · {fmt_tokens(*tok)} – "
-                              "Ergebnis steht in der Beschreibung.")
+        path, text, secs, tok, last = payload
+        msg = f"Screenshot gelesen in {secs:.0f} s · {fmt_tokens(*tok)} – Ergebnis steht in der Beschreibung."
+        if last:
+            self._set_busy(False, msg)
+        else:
+            self.var_info.set(msg)
         cur = self.txt_desc.get("1.0", "end").strip()
         block = "— Aus Screenshot gelesen —\n" + text
-        img = self.var_image.get().strip()
-        self.jlog("Screenshot gelesen", text, meta={"Dauer": f"{secs:.0f} s", "Token": fmt_tokens(*tok),
-                                                     "Bild": img},
-                  copy=Path(img) if img else None)
+        self.jlog("Screenshot gelesen", text, meta={"Dauer": f"{secs:.0f} s", "Token": fmt_tokens(*tok), "Bild": str(path)}, copy=path)
         self._set_text(self.txt_desc, (cur + "\n\n" + block) if cur else block)
         self.var_terms.set("")   # Suchbegriffe neu aus der Beschreibung ziehen
 
@@ -1931,25 +2013,23 @@ class App(tk.Tk):
         if engine in ("claude", "copy") and len(ctx) > 15000:
             ctx = ctx[:15000] + "\n… (gekürzt – bitte bei Bedarf selbst in den Dateien nachsehen)"
         ctx = saves + ctx
-        image = self.var_image.get().strip()
-        if image and not Path(image).is_file():
-            image = ""
         self.sync_files()
         self._ai_case = self.case_id()
-        copies = {str(c) for c in self.files.copies(self._ai_case).values()}
-        image = str(self.files.copies(self._ai_case).get(image, image)) if engine == "claude" else image
+        copies = self.files.copies(self._ai_case)
+        images = [copies.get(str(p), p) for p in self.case_images()]
         desc, task_lines = bugsearch.split_task(desc)
         task = "\n".join([self.var_task.get().strip()] + task_lines).strip()
         prompt = bugsearch.build_bug_prompt(desc, ctx, with_tools=(engine != "ollama"),
-                                            image=image if engine == "claude" else "", task=task, complex_topic=hard)
-        self._extra_dirs = [str(Path(image).parent)] if (image and engine == "claude" and image not in copies) else []
+                                            images=[str(p) for p in images] if engine == "claude" else [], task=task, complex_topic=hard)
+        lost = {str(p.parent) for p in images if p not in copies.values()}        # ließ sich nicht in den Fallordner kopieren
+        self._extra_dirs = sorted(lost) if engine == "claude" else []
         if engine == "claude" and getattr(self, "_last_bug_analysis", ""):     # zweite Analyse: Teststand mitgeben
             prompt += self._case_state()
             self._extra_dirs += self._state_dirs()
         if engine == "copy":
-            self.copy_prompt(prompt + ("\n(Screenshot bitte zusätzlich in das Eingabefeld ziehen.)" if image else ""))
+            self.copy_prompt(prompt + ("\n(Bilder bitte zusätzlich in das Eingabefeld ziehen.)" if images else ""))
             return
-        if engine == "ollama" and image:
+        if engine == "ollama" and images:
             self.var_info.set("Hinweis: Das lokale Modell sieht den Screenshot nicht – nur die Beschreibung.")
         self.bug_nb.select(1)
         self.journal.title = self._case_title()
@@ -2200,6 +2280,37 @@ class App(tk.Tk):
                 + (f" und Testmod ({t.root})" if t.exists else "")
                 + f". Die Dateien der {name} im aktuellen Ordner enthalten die Änderungen der Testmod NICHT.")
 
+    # ---------- Was geht an die KI? ----------
+    def case_images(self) -> list[Path]:
+        """Bilder aus Fehlersuche und Bugreport."""
+        return [p for p in dict.fromkeys(self.images + self.report_page.shots) if p.is_file()]
+
+    def ai_line(self) -> str:
+        """Kurze Aufzählung für die Zeile über den Ergebnissen, schon in der Anzeigesprache."""
+        desc, own = bugsearch.split_task(self.txt_desc.get("1.0", "end").strip())
+        if not desc:
+            return ""
+        count = lambda n, one, many: [tr(one if n == 1 else f"{n} {many}")] if n else []
+        text = [tr("Beschreibung")] + [tr(x) for x, yes in (("Auftrag", own or self.var_task.get().strip()), ("Fundstellen", self._bug_ctx_text),
+                                                            ("Auswertung der Spielstände", self._save_text)) if yes]
+        pics = self.case_images()
+        files = count(len(pics), "1 Bild", "Bilder") + count(sum(p.is_file() for p in self.report_page.saves), "1 Spielstand", "Spielstände")
+        more = [tr("bisherige Analyse"), tr("Stand der Testmod"), tr("Log-Zeilen")] if getattr(self, "_last_bug_analysis", "") else []
+        out = [tr("An Claude gehen: ") + ", ".join(text + files + more) + ". "
+               + tr("Lesen darf Claude auch Mod, Stellaris, Testmod und das Debug-Protokoll des Falls." if more else
+                    "Lesen darf Claude auch Mod und Stellaris.")]
+        if not self.var_complex.get():
+            out.append(tr("An die lokale KI gehen: ") + ", ".join(text) + "."
+                       + (" " + tr("Bilder sieht sie nicht, nur den vorgelesenen Text in der Beschreibung.") if pics else ""))
+        return "\n".join(out)
+
+    def _show_ai_line(self):
+        if self.mode != "anfaenger":
+            line = self.ai_line()
+            if line != self.var_ai.get():
+                self.var_ai.set(line)
+        self.after(700, self._show_ai_line)
+
     # ---------- Rückfrage an Claude ----------
     def _ask_key(self):
         if not self._busy:
@@ -2313,6 +2424,12 @@ class App(tk.Tk):
         self.run_ai("claude", follow, self.txt_bug_ai, self.badge_bug, done, job=job, append=True)
 
     # ---------- Mod-Version ----------
+    def _first_version(self):
+        """Der erste Fall nach dem Start bekommt seine Mod-Version sofort, nicht erst nach der ersten Suche."""
+        self.version = self.version or read_beta_version(Path(self.cfg["mod_root"]))
+        self.report_page.fill_auto()
+        self.report_page.preview()
+
     def check_mod_version(self):
         """Hat Fork inzwischen eine neue Beta geholt? Dann alte Indizes verwerfen und Bescheid geben."""
         ver = pages.rp.mod_hash(read_beta_version(Path(self.var_mod.get())))
@@ -2336,6 +2453,34 @@ class App(tk.Tk):
 
     # ---------- Fälle speichern / laden ----------
     CASES = APP_DIR / "faelle"
+    SUGGESTIONS = APP_DIR / "vorschlaege"
+
+    def new_suggestion(self):
+        self._show_suggestion(None)
+
+    def open_suggestion(self, f: Path):
+        if f.parent.name == "_archiv":                        # wie bei Fällen: zum Bearbeiten zurück in die Liste
+            back = suggest.move([f], False)
+            if not back:
+                return
+            f = back[0]
+        self._show_suggestion(f)
+        self.cases_page.fill()
+
+    def _show_suggestion(self, f: Path | None):
+        win = getattr(self, "_suggestion", None)
+        if win and win.winfo_exists():
+            if f and win.file == f:
+                win.lift()
+                return
+            win.close()                                      # speichert von selbst
+        self._suggestion = suggest.Window(self, self.SUGGESTIONS, f)
+
+    def close_suggestion(self, files: list[Path] | None = None):
+        """Offenes Vorschlagsfenster speichern und schließen. files: nur, wenn es eine dieser Dateien zeigt."""
+        win = getattr(self, "_suggestion", None)
+        if win and win.winfo_exists() and (files is None or win.file in files):
+            win.close()
 
     def refresh_cases(self):
         self.CASES.mkdir(exist_ok=True)
@@ -2421,7 +2566,7 @@ class App(tk.Tk):
         d = {"when": time.strftime("%Y-%m-%d %H:%M"), "title": self._case_title(),
              "desc": self.txt_desc.get("1.0", "end").strip(), "terms": self.var_terms.get(),
              "task": self.var_task.get(), "complex": self.var_complex.get(),
-             "image": self.var_image.get(), "ctx": self._bug_ctx_text,
+             "image": self.var_image.get(), "images": [str(p) for p in self.images], "ctx": self._bug_ctx_text,
              "hits": [vars(h) for h in self.bug_hits],
              "ai": self.txt_bug_ai.get("1.0", "end").strip(),
              "save_text": self._save_text, "save_facts": self._save_facts, "facts": self._bug_facts,
@@ -2474,11 +2619,11 @@ class App(tk.Tk):
         self.var_task.set(d.get("task", ""))
         self.var_complex.set(bool(d.get("complex")))
         self._complex_changed()
-        img = self.kept(d.get("image", ""))
-        if img.is_file():
-            self.set_image(img, auto_read=False)
-        else:
-            self.clear_image()
+        self.clear_images()
+        shown = self.kept(d.get("image", ""))
+        for img in [self.kept(p) for p in d.get("images", [])] + [shown]:       # das zuletzt gezeigte kommt wieder nach vorn
+            if img.is_file():
+                self.set_image(img, auto_read=False)
         self._bug_ctx_text = d.get("ctx", "")
         self._log_ids, self._retested = d.get("log_ids", {}), d.get("retested", "")
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
@@ -2553,11 +2698,41 @@ class App(tk.Tk):
                           + (f" {len(targets) - len(gone)} ließen sich nicht löschen." if len(gone) < len(targets) else ""))
         return gone
 
+    def discard_case(self):
+        """Offenen Fall verwerfen: nach einer Rückfrage in den Papierkorb, oder nur die Felder leeren, wenn er nie gespeichert war."""
+        r, cid = self.report_page, self.case_id(create=False)
+        if self._busy:
+            self.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
+            return
+        saved = self.known.read(self.CASES / f"{cid}.json") if cid else None
+        if saved:
+            link = r.link if cases.DISCORD_LINK.fullmatch(r.link) else saved.link        # gerade eingetippter Link zählt schon
+            title = r.vars["title"].get().strip() or saved.title
+            now = dataclasses.replace(saved, title=title, status=r.status or saved.status, link=link)
+            if messagebox.askyesno("Fall verwerfen", cases.delete_question([now]), icon="warning", default="no"):
+                self.delete_cases([now])
+            return
+        if not self.has_content():
+            self.var_info.set("Es ist kein Fall offen, den man verwerfen könnte.")
+            return
+        title = r.vars["title"].get().strip() or self._case_title()
+        if messagebox.askyesno("Fall verwerfen", f"Diesen Entwurf verwerfen?\n\n• {title}\n\n"
+                               "Er ist noch nicht gespeichert, die Felder werden geleert.", icon="warning", default="no"):
+            if cid:
+                winhelp.recycle([self.files.dir(cid)])       # schon angehängte Bilder und Spielstände
+            self.new_case(keep=False)
+            self.var_info.set("Entwurf verworfen.")
+
+    def has_content(self) -> bool:
+        """Ist etwas getippt, gefunden oder angehängt?"""
+        fields = self.report_page.vars
+        return bool(self.bug_hits or self.txt_desc.get("1.0", "end").strip() or any(fields[k].get().strip() for k in ("title", "recent_action"))
+                    or self.report_page.txt["problem"].get("1.0", "end").strip() or (
+                self.case_id(create=False) and self.files.copies(self._case_id)))
+
     def keep_case(self):
         """Offenen Fall sichern, bevor ein anderer kommt – auch wenn bisher nur etwas getippt oder angehängt ist."""
-        fields = self.report_page.vars
-        if self.bug_hits or self.txt_desc.get("1.0", "end").strip() or any(fields[k].get().strip() for k in ("title", "recent_action")) or (
-                self.case_id(create=False) and self.files.copies(self._case_id)):
+        if self.has_content():
             self.save_case()
 
     def new_case(self, keep: bool = True):
@@ -2578,7 +2753,7 @@ class App(tk.Tk):
         self.var_task.set("")
         self.var_complex.set(False)
         self._complex_changed()
-        self.clear_image()
+        self.clear_images()
         self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict = [], "", "", ""
         self._save_text, self._save_facts, self._save_states = "", [], None
         self._bug_facts, self._claude_session, self._log_ids, self._retested = [], "", {}, ""
@@ -2907,6 +3082,7 @@ class App(tk.Tk):
 
     def _on_close(self):
         self.report_page.link_entered()
+        self.close_suggestion()
         try:
             if self.mode == "anfaenger":
                 self.beginner.keep_typed()

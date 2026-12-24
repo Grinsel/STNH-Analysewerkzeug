@@ -10,10 +10,11 @@ import cases as cs
 import locate
 import modnews
 import retest
+import suggest
 from lang import tr
 
 ALL, NONE = "alle", "ohne Status"
-COLUMNS = (("status", "Status", 110), ("title", "Titel", 520), ("about", "Event / Schlüssel", 260), ("day", "Angelegt", 100),
+COLUMNS = (("status", "Status", 110), ("kind", "Art", 175), ("title", "Titel", 440), ("about", "Event / Schlüssel", 260), ("day", "Angelegt", 100),
            ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190))
 
 
@@ -35,6 +36,7 @@ class CasesPage:
         self.var_search.trace_add("write", lambda *_: self.fill())
         self.var_archive = tk.BooleanVar(value=True)
         ttk.Checkbutton(top, text="auch Archiv", variable=self.var_archive, command=self.fill).pack(side="left", padx=10)
+        ttk.Button(top, text="💡 Neuer Vorschlag", command=app.new_suggestion).pack(side="left")
         ttk.Button(top, text="↗ Beitrag", command=self.open_link).pack(side="right")
         ttk.Button(top, text="Fall öffnen", style="Accent.TButton", command=self.open_case).pack(side="right", padx=6)
         self.cmb_set = ttk.Combobox(top, state="readonly", width=12)
@@ -84,13 +86,17 @@ class CasesPage:
         names = list(c.names.values())
         return ", ".join(names[:3]) + (f" (+{len(names) - 3})" if len(names) > 3 else "")
 
+    @staticmethod
+    def _kind(c: cs.Case) -> str:
+        return "💡 " + suggest.KINDS.get(c.edition, "Vorschlag") if c.kind else "Fehler"
+
     def fill(self):
         app = self.app
-        known = app.known_cases
+        known = app.known_cases + suggest.listed(app.SUGGESTIONS)
         self.shown.clear()
         self.tree.delete(*self.tree.get_children())
         rows = cs.select(known, self.filters[self.cmb.current()], self.var_search.get(), self.var_archive.get(), NONE, ALL)
-        key = {"status": lambda c: cs.STATUS.index(c.status) if c.status in cs.STATUS else 9, "title": lambda c: c.title.lower(),
+        key = {"status": lambda c: cs.STATUS.index(c.status) if c.status in cs.STATUS else 9, "title": lambda c: c.title.lower(), "kind": self._kind,
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
                "where": lambda c: c.archived, "retest": lambda c: self._hint_rank(c)}[self._sort]
         if self.var_only.get():
@@ -98,7 +104,7 @@ class CasesPage:
         for c in sorted(rows, key=key, reverse=self._reverse):
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
-            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", c.title + mark, self._about(c), c.day,
+            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), c.title + mark, self._about(c), c.day,
                                                           "✓" if c.link else "", tr("Archiv") if c.archived else "",
                                                           self._hint_text(c)))
         count = {s: sum(c.status == s for c in known) for s in cs.STATUS}
@@ -195,7 +201,10 @@ class CasesPage:
     # ---------- Aktionen ----------
     def open_case(self):
         if (sel := self._chosen()) and not self.app._busy:
-            self.app.open_case_file(sel[0].file)
+            if sel[0].kind:
+                self.app.open_suggestion(sel[0].file)
+            else:
+                self.app.open_case_file(sel[0].file)
 
     def open_link(self):
         if sel := self._chosen():
@@ -231,12 +240,19 @@ class CasesPage:
         return m
 
     def archive(self, sel: list[cs.Case]):
-        self.app.to_archive([c.file for c in sel])
+        ideas = [c.file for c in sel if c.kind]
+        self.app.close_suggestion(ideas)
+        moved = suggest.move(ideas, True)
+        if len(ideas) < len(sel):
+            self.app.to_archive([c.file for c in sel if not c.kind])
+        else:
+            self.app.var_info.set(f"{len(moved)} Vorschläge ins Archiv verschoben.")
         self.fill()
 
     def delete(self, sel: list[cs.Case]):
         if not messagebox.askyesno("Fälle löschen", cs.delete_question(sel), icon="warning", default="no"):
             return
+        self.app.close_suggestion([c.file for c in sel])
         for i in self.app.delete_cases(sel):
             self.hints.pop(i, None)
         self.fill()
@@ -246,6 +262,7 @@ class CasesPage:
         self.cmb_set.set("")
         keep = self.tree.selection()
         failed = 0
+        app.close_suggestion([c.file for c in sel])
         for c in sel:
             if c.id == app.case_id(create=False):
                 app.report_page.set_status(status)      # offener Fall: sonst überschriebe das nächste Speichern den Status

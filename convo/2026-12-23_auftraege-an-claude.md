@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G16, G18, G17 + E5, G15, G14, B5 der Reihe nach)
+Status: offen (wartet auf Spock: Pull Requests 29 bis 34 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -21,6 +21,12 @@ Der Textverlust im Anfänger-Modus (F6) ist mit 1.25.1 behoben.
 Das Aufräumen im Absturzbericht (G12) ist 1.26.0.
 Die Wahl zwischen Beta und öffentlicher Fassung (G13, Teil 1) ist 1.27.0.
 Bericht und Texte für die öffentliche Fassung (G13, Teil 2) sind 1.28.0.
+Fall verwerfen (G16) ist 1.28.1.
+Die Erklärungen beim Draufzeigen (G18) sind 1.29.0.
+Mehrere Bilder und die Zeile zur KI (G17 + E5) sind 1.30.0.
+„Im Spiel?“ in der Lokalisierung (G15) ist 1.31.0.
+Vorschläge (G14) sind 1.32.0.
+Fehlende Bilder (B5) sind 1.33.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -581,3 +587,80 @@ Tests laufen lassen. Zu den Tags in `stnh_bugs_forum` ist noch nichts bekannt, �
 
 **Danach bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte eine kurze Liste, was
 Spock am Morgen testen soll.
+
+### 2026-12-24 · Claude (für Grinsel), fünfte Runde
+
+Die Aufträge für die Nacht, je als eigener Pull Request, jeder baut auf dem davor auf:
+
+
+**1. G16 Fall verwerfen (1.28.1), Zweig `fall-verwerfen`**
+
+- **🗑** verwirft den offenen Fall, nicht den in der Liste gewählten. Die Rückfrage ist dieselbe wie in „Meldungen“, mit Warnung bei gemeldeten.
+  Vorausgewählt ist „Nein“.
+- **Noch nicht gespeichert:** Nach der Rückfrage werden nur die Felder geleert. Kopien angehängter Bilder und Spielstände kommen in den Papierkorb.
+- **🗄** archiviert, genau wie bisher 🗑.
+- **Mod-Version:** steht jetzt gleich nach dem Start im ersten Fall.
+- Nebenbei: Wer nur das Feld „Problem“ im Bugreport ausfüllt, verliert es beim nächsten Fall oder beim Schließen nicht mehr.
+
+**2. G18 Erklärung beim Draufzeigen (1.29.0), Zweig `erklaerungen`**
+
+- Alle Knöpfe, die nur ein Symbol zeigen, erklären sich nach einer halben Sekunde: ↻, 📋, 🩺, 🗑, 🗄, ✕, ↗ und „…“.
+- In allen drei Sprachen und in den Farben des gewählten Designs. Beim Klicken oder Weggehen verschwindet die Erklärung.
+- Für neue Knöpfe: `tip(knopf, "Text")` aus `tips.py`.
+
+**3. G17 + E5 Bilder und was an die KI geht (1.30.0), Zweig `mehrere-bilder`**
+
+- **Mehrere Bilder:** Jedes neue kommt dazu, statt das alte zu ersetzen. ◀ ▶ blättert, ✕ nimmt das gezeigte heraus. Im Dateidialog lassen sich
+  mehrere auf einmal wählen. Im Anfänger-Modus steht die Anzahl da, ✕ entfernt das letzte.
+- **Claude** bekommt alle Bilder genannt, auch die nur im Bugreport, mit der Aufforderung, sie anzusehen: bei Analyse, Gegenprüfung und Rückfrage.
+- **Zeile über den Ergebnissen,** z. B. „An Claude gehen: Beschreibung, Fundstellen, 2 Bilder, 1 Spielstand.“ Darunter dasselbe für die lokale KI, mit dem
+  Hinweis, dass sie keine Bilder sieht. In der Lokalisierung steht eine feste Zeile.
+- **Nicht dabei:** eine solche Zeile beim Übersetzen des Berichts. Das macht nur die lokale KI auf deinem PC.
+- **Bitte testen:** eine Analyse mit zwei Bildern und echtem Claude. Ich habe den Ablauf mit einem nachgebauten Claude geprüft.
+
+**4. G15 Kommt das Bauteil im Spiel vor? (1.31.0), Zweig `im-spiel`**
+
+- **Spalte „Im Spiel?“** bei Schiffskomponenten und Schiffssektionen ohne Text, sortierbar. Die Begründung steht rechts bei der Fundstelle und
+  im CSV-Export. Ausgeblendet wird nichts.
+- **Spielstände:** je Scan der neueste aus bis zu 12 Partien, das Gesehene wird gesammelt. An Grinsels Spielständen (73 Partien) waren danach 24 der
+  133 Komponenten und 104 der 197 Sektionen ohne Text belegt.
+- **Getrennt:** Ein Spielstand nennt seine Mods beim Namen, daran erkenne ich Beta und öffentliche Fassung. Steht dort nichts, zählt die Fassung, die
+  damals im Werkzeug eingestellt war.
+- **„vermutlich nicht“** gibt es nur, wenn das Skript ein Bauteil oder seine Technologie für alle sperrt oder die Technologie fehlt. Bei den 133 traf das nie
+  zu, wie bei dir. **`hidden = yes` zählt bewusst nicht:** Rund zwei Drittel dieser Bauteile steckten in echten Spielständen.
+
+**5. G14 Vorschläge (1.32.0), Zweig `vorschlaege`**
+
+- **„💡 Neuer Vorschlag“** in „Meldungen“ öffnet ein eigenes Fenster. Fehlersuche und Bugreport bleiben unberührt.
+- **Punkte sammeln:** Jeder hat die drei Felder aus der Ideenliste. Am Ende entsteht ein Beitrag. „im Beitrag“ lässt Erledigtes heraus.
+- **Fassung:** steht beim Anlegen fest und bleibt beim Umschalten. Sie bestimmt den Kanal, steht im Beitrag und in der neuen Spalte „Art“.
+- **Zahlen:** „📊 Einnahmen aus Spielstand“ bietet eine Zeile je Rohstoff an, schon auf Englisch.
+- Archivieren, Löschen, Status und Link gehen wie bei Fällen. „Bitte nachtesten“ und „Schon gemeldet?“ lassen Vorschläge aus.
+- **Nicht im Anfänger-Modus:** Dort wäre gleich am Anfang eine Wahl nötig. Der Weg führt über „Mehr Funktionen“.
+- **Nicht dabei:** Übersetzen mit der lokalen KI. Das Fenster weist auf deutsche Stellen hin.
+- **Frage:** Sind die beiden Kanäle Foren oder normale Textkanäle? Der Titel steht darum als erste Zeile im Beitrag und lässt sich auch einzeln kopieren.
+  Antwort:
+
+**6. B5 Fehlende Bilder und Icons (1.33.0), Zweig `fehlende-bilder`**
+
+- **„🖼 Bilder prüfen“** im Reiter „Events & Flags“, dauert wenige Sekunden. Filter, „Nur neue“, CSV und „→ Fall anlegen“ gehen wie bei den Events.
+- **Geprüft wird:** Bildpfade, GFX-Namen, Icons nach Namen und Dinge ganz ohne Icon, bei denen das Spiel ihren eigenen Namen nimmt.
+- **Gegen falsche Treffer:** Ich habe die Prüfung am Grundspiel geeicht und nur Ordner genommen, in denen dort so gut wie nichts fehlt. Was im Grundspiel selbst
+  fehlt, gilt als Rest aus Vanilla. Zusammengesetzte Namen zählen nicht.
+- **Ergebnis an Grinsels Fassung:** 19 sichere und 37 „bitte prüfen“, dazu 12 Reste aus Vanilla. Die sicheren habe ich einzeln im Rohtext nachgesucht, z. B.
+  `GFX_leader_trait_glory_seeker` oder `sth_GFX_krenim_probe`. Im Spiel habe ich nichts geprüft.
+- **Nicht dabei:** Porträts, 3D-Modelle, Traditionen, Relikte, Edikte und Lagerstätten ohne eigenes Icon. Dort fehlen auch im Grundspiel Bilder, ohne dass es stört.
+
+**Alle sechs Aufträge sind gebaut, ich halte hier an.** Bitte 29 bis 34 der Reihe nach übernehmen.
+
+**Zum Testen am Morgen:**
+
+1. **G16:** Gleich nach dem Start tippen: Steht die Mod-Version im Bugreport? Dann 🗑 mit „Nein“ und mit „Ja“, danach 🗄.
+2. **G18:** Maus kurz auf 🩺, 🗄 und „…“ in den Einstellungen halten, gern auch auf einem zweiten Bildschirm.
+3. **G17 + E5:** Zwei Bilder anhängen, ein drittes nur im Bugreport. Stimmt die Zeile über den Ergebnissen? Geht Claude bei Analyse und Rückfrage auf alle drei ein?
+   Liest das Bildmodell zwei auf einmal gewählte Bilder nacheinander vor?
+4. **G15:** Lokalisierung scannen, nach „Im Spiel?“ sortieren. Werden die 23 Bauteile aus deiner Undine-Partie wiedergefunden? Einmal umschalten: Bleiben Beta und
+   öffentliche Fassung getrennt?
+5. **G14:** Einen Vorschlag mit zwei Punkten anlegen, Fassung umschalten, wieder öffnen. Öffnet der Knopf den richtigen Kanal, und sieht der Beitrag dort gut aus?
+6. **B5:** Bilder prüfen und zwei, drei „sichere“ Treffer im Spiel ansehen, z. B. das Anführer-Merkmal „Glory Seeker“.
+7. Aus der letzten Runde noch offen: die **öffentliche Fassung** (1.27.0 und 1.28.0).

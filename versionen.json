@@ -1,5 +1,98 @@
 [
  {
+  "version": "1.33.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu in „Events & Flags“: „🖼 Bilder prüfen“ findet Bilder und Icons, die im Skript genannt werden, aber weder in der Mod noch im Grundspiel existieren. Unsicheres heißt „bitte prüfen“."
+  ],
+  "en": [
+   "New in “Events & Flags”: “🖼 Check images” finds images and icons that are named in the script but exist neither in the mod nor in the base game. Uncertain ones are marked “please check”."
+  ],
+  "fi": [
+   "Uutta välilehdellä ”Events & Flags”: ”🖼 Tarkista kuvat” löytää kuvat ja kuvakkeet, jotka mainitaan skriptissä mutta joita ei ole modissa eikä peruspelissä. Epävarmat on merkitty tarkistettaviksi."
+  ]
+ },
+ {
+  "version": "1.32.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Vorschläge an das Team, z. B. zur Balance. „💡 Neuer Vorschlag“ in „Meldungen“ öffnet ein Fenster mit drei Feldern: Wie ist es jetzt? Was schlage ich vor? Warum? Punkte lassen sich über Tage sammeln, daraus wird ein Beitrag.",
+   "Ein Vorschlag gehört fest zur Beta oder zur öffentlichen Fassung und nennt den passenden Kanal auf Discord.",
+   "„Meldungen“ hat eine neue Spalte „Art“, die Fehler und Vorschläge unterscheidet."
+  ],
+  "en": [
+   "New: suggestions to the team, e.g. about balance. “💡 New suggestion” in “Reports” opens a window with three fields: How is it now? What do I suggest? Why? Points can be collected over days and become one post.",
+   "A suggestion belongs to either the beta or the public version and names the right Discord channel.",
+   "“Reports” has a new column “Type” that tells bugs and suggestions apart."
+  ],
+  "fi": [
+   "Uutta: ehdotukset tiimille, esim. tasapainosta. ”💡 Uusi ehdotus” ilmoitusten välilehdellä avaa ikkunan, jossa on kolme kenttää: Miten asia on nyt? Mitä ehdotan? Miksi? Kohtia voi kerätä päivien ajan, ja niistä tulee yksi viesti.",
+   "Ehdotus kuuluu joko betaan tai julkiseen versioon ja kertoo oikean Discord-kanavan.",
+   "Ilmoituksissa on uusi sarake ”Laji”, joka erottaa virheet ja ehdotukset."
+  ]
+ },
+ {
+  "version": "1.31.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu in der Lokalisierung: Die Spalte „Im Spiel?“ zeigt bei Bauteilen und Schiffssektionen ohne Text, ob sie in deinen Spielständen vorkommen. „Ja“ ist belegt, „vermutlich nicht“ hat einen Grund im Skript, der Rest ist „unklar“.",
+   "Das Werkzeug liest dafür je Scan bis zu 12 Partien und merkt sich das Gesehene, für Beta und öffentliche Fassung getrennt."
+  ],
+  "en": [
+   "New in localisation: the column “In game?” shows for components and ship sections without text whether they occur in your save games. “Yes” is proven, “probably not” has a reason in the script, the rest is “unclear”.",
+   "For this the tool reads up to 12 games per scan and remembers what it saw, separately for beta and public version."
+  ],
+  "fi": [
+   "Uutta lokalisoinnissa: sarake ”Pelissä?” näyttää tekstittömistä osista ja alusosioista, esiintyvätkö ne tallennuksissasi. ”Kyllä” on todistettu, ”luultavasti ei” perustuu skriptiin, muut ovat ”epäselviä”.",
+   "Työkalu lukee tätä varten enintään 12 peliä tarkistusta kohden ja muistaa nähdyt, erikseen betalle ja julkiselle versiolle."
+  ]
+ },
+ {
+  "version": "1.30.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Ein Fall kann mehrere Bilder haben. ◀ und ▶ blättern, ✕ nimmt das gezeigte heraus. Claude sieht alle, auch die aus dem Bugreport, bei Analyse, Gegenprüfung und Rückfrage.",
+   "Neu: Über den Ergebnissen steht, was an Claude und was an die lokale KI geht. Die lokale KI sieht keine Bilder, nur den vorgelesenen Text."
+  ],
+  "en": [
+   "New: a case can have several images. ◀ and ▶ browse, ✕ removes the one shown. Claude sees all of them, including those in the bug report, for analysis, review and follow-up questions.",
+   "New: above the results you can see what goes to Claude and what to the local AI. The local AI does not see images, only the text read from them."
+  ],
+  "fi": [
+   "Uutta: tapauksessa voi olla useita kuvia. ◀ ja ▶ selaavat, ✕ poistaa näkyvän. Claude näkee ne kaikki, myös vikailmoituksen kuvat, analyysissä, tarkistuksessa ja jatkokysymyksissä.",
+   "Uutta: tulosten yläpuolella näkyy, mitä lähetetään Claudelle ja mitä paikalliselle tekoälylle. Paikallinen tekoäly ei näe kuvia, vain niistä luetun tekstin."
+  ]
+ },
+ {
+  "version": "1.29.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Knöpfe, die nur ein Symbol zeigen, erklären sich, wenn die Maus kurz darauf stehen bleibt."
+  ],
+  "en": [
+   "New: buttons that only show a symbol explain themselves when the mouse rests on them for a moment."
+  ],
+  "fi": [
+   "Uutta: pelkän symbolin näyttävät painikkeet kertovat tarkoituksensa, kun hiiri pysähtyy niiden päälle hetkeksi."
+  ]
+ },
+ {
+  "version": "1.28.1",
+  "datum": "24.12.2026",
+  "de": [
+   "In der Fehlersuche verwirft 🗑 jetzt den offenen Fall: nach einer Rückfrage in den Papierkorb, bei gemeldeten Fällen mit Warnung. Archivieren hat ein eigenes Symbol: 🗄.",
+   "Behoben: Der erste Fall nach dem Start hatte keine Mod-Version, bis man suchte oder einen neuen Fall begann."
+  ],
+  "en": [
+   "In bug hunting 🗑 now discards the open case: after a question into the recycle bin, with a warning for reported cases. Archiving has its own symbol: 🗄.",
+   "Fixed: the first case after starting had no mod version until you searched or began a new case."
+  ],
+  "fi": [
+   "Virheenhaussa 🗑 hylkää nyt avoimen tapauksen: kysymyksen jälkeen roskakoriin, ilmoitetuista tapauksista varoittaen. Arkistoinnilla on oma symboli: 🗄.",
+   "Korjattu: ensimmäisellä tapauksella käynnistyksen jälkeen ei ollut modiversiota ennen hakua tai uutta tapausta."
+  ]
+ },
+ {
   "version": "1.28.0",
   "datum": "24.12.2026",
   "de": [
