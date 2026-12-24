@@ -14,7 +14,7 @@ from tkinter import ttk
 import cases as cs
 from lang import tr
 
-QUOTA = re.compile(r"\b(?:limit|quota|credit|billing|log ?in|authenticat\w*|401|429|529)|überlastet|nicht gefunden|nicht erreichbar", re.I)
+QUOTA = re.compile(r"\b(?:Kontingent|limit|quota|credit|billing|log ?in|authenticat\w*|401|429|529)|überlastet|nicht gefunden|nicht erreichbar", re.I)
 
 
 def split(chosen: list[cs.Case], engine: str, edition: str) -> tuple[list[cs.Case], list[tuple[cs.Case, str]]]:

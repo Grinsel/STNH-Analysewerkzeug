@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.49.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Vor jeder Anfrage an Claude kommt eine Rückfrage mit der höchsten Anzahl, auch bei „Fragen“ und wenn „automatisch“ an Claude weitergibt. Abschaltbar mit „Nicht mehr fragen“ und unter ⚙ Einstellungen",
+   "Ist das Kontingent aufgebraucht, steht das verständlich da, mit der Uhrzeit, ab der es weitergeht, falls Claude Code sie nennt. Die getippte Frage bleibt stehen",
+   "Eine fertige lokale Analyse geht nicht mehr verloren, wenn Claude danach nicht prüfen kann"
+  ],
+  "en": [
+   "Every request to Claude is preceded by a question stating the maximum number, also for “Ask” and when “automatic” hands over to Claude. Can be switched off with “Do not ask again” and under ⚙ Settings",
+   "If the quota is used up, this is stated clearly, with the time from which it continues if Claude Code gives one. The typed question stays in place",
+   "A finished local analysis is no longer lost if Claude cannot check it afterwards"
+  ],
+  "fi": [
+   "Ennen jokaista pyyntöä Claudelle kysytään lupa ja kerrotaan enimmäismäärä, myös kohdassa ”Kysy” ja kun ”automaattinen” siirtää Claudelle. Voi poistaa käytöstä valinnalla ”Älä kysy enää” ja kohdassa ⚙ Asetukset",
+   "Jos kiintiö on käytetty, se kerrotaan selvästi, ja myös kellonaika, josta voi jatkaa, jos Claude Code sen ilmoittaa. Kirjoitettu kysymys säilyy",
+   "Valmis paikallinen analyysi ei enää katoa, jos Claude ei voi tarkistaa sitä"
+  ]
+ },
+ {
   "version": "1.48.0",
   "datum": "24.12.2026",
   "de": [

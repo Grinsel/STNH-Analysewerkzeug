@@ -1,0 +1,185 @@
+"""Rückfrage vor Claude und Meldung bei leerem Kontingent (costs.py). Start: python -m unittest discover tests"""
+import json
+import sys
+import time
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
+
+import costs  # noqa: E402
+import gui  # noqa: E402
+from appcase import AppCase  # noqa: E402
+
+CAUSE = "### Ursache\nZeile 1 in common/a.txt\n### Lösung\nx\n### Discord (English)\nEnglish"
+EMPTY = "You've hit your session limit · resets 3:45pm"
+
+
+class Message(unittest.TestCase):
+    def test_used_up_with_time(self):
+        for said, want in ((EMPTY, "ab 15:45 Uhr."), ("You’ve hit your weekly limit · resets Mon 12:00am", "ab Montag um 00:00 Uhr."),
+                           ("You've hit your Opus limit · resets 12pm (Europe/Berlin)", "ab 12:00 Uhr. (Europe/Berlin)"), ("spend limit reached · resets Dec 1", "ab 1.12."),
+                           ("Weekly limit reached ∙ resets Oct 5 at 2pm", "ab 5.10. um 14:00 Uhr.")):
+            with self.subTest(said):
+                self.assertIn("Weiter geht es " + want, costs.used_up(said))
+        stamp = int(time.mktime((2026, 12, 24, 23, 0, 0, 0, 0, -1)))
+        self.assertIn("ab 24.12. um 23:00 Uhr.", costs.used_up(f"Claude AI usage limit reached|{stamp}"))
+
+    def test_no_time_is_never_guessed(self):
+        for said in ("Credit balance is too low", "You've hit your monthly spend limit · raise it at https://claude.ai/settings/usage"):
+            with self.subTest(said):
+                got = costs.used_up(said)
+                self.assertIn("sagt Claude Code nicht", got)
+                self.assertNotIn("Weiter geht es", got)
+                self.assertIn(said, got)
+
+    def test_other_errors_stay_what_they_are(self):
+        for said in ("", "API Error: Server is temporarily limiting requests (not your usage limit)", "API Error: Request rejected (429) · this may be a temporary capacity issue.",
+                     "API Error: Repeated 529 Overloaded errors.", "Invalid API key · Please run /login"):
+            self.assertEqual(costs.used_up(said), "")
+
+
+class Asking(AppCase):
+    def setUp(self):
+        super().setUp()
+        app = self.app
+        app._engines, app._abilities = (["m"], True), {}
+        app.cfg["ask_costs"] = True
+        app.cmb_model.set("m")
+        self.claude, self.local, self.windows = [], [], []
+        self.says = {"claude": lambda p: CAUSE, "local": lambda p: "URTEIL: UNKLAR" if "strenger, skeptischer Gutachter" in p else CAUSE}
+        for target, name, value in ((app, "_run_ollama", lambda p, *a: self.local.append(p) or self.reply("local", p)), (app, "_run_claude", lambda p, *a: self.claude.append(p) or self.reply("claude", p)),
+                                    (app, "_ollama_unload", lambda *a: None), (gui, "find_claude", lambda: ["claude"]), (gui, "stellaris_running", lambda: False),
+                                    (gui.messagebox, "showwarning", lambda t, m, **k: self.windows.append(m)), (gui.messagebox, "showerror", lambda t, m, **k: self.windows.append(m))):
+            p = mock.patch.object(target, name, value)
+            p.start()
+            self.addCleanup(p.stop)
+        app.txt_desc.insert("1.0", "foo_bar_x hat den falschen Namen")
+        app._bug_ctx_text = "## Skript\ncommon/a.txt Zeile 1"
+        self.asked = []
+
+    def reply(self, who, prompt):
+        got = self.says[who](prompt)
+        if isinstance(got, Exception):
+            raise got
+        return got
+
+    def run_it(self, start, yes=True, never=False):
+        """Startet und beantwortet jede Rückfrage."""
+        app, end = self.app, time.time() + 20
+
+        def poll():
+            for w in app.winfo_children():
+                if isinstance(w, costs.Question) and w.winfo_exists():
+                    self.asked.append(str(w.winfo_children()[0].winfo_children()[0].cget("text")))
+                    w.var_never.set(never)
+                    w.answer(yes)
+            if started and not app._busy or time.time() > end:
+                app.quit()
+            else:
+                app.after(10, poll)
+        started = []
+        app.after(10, poll)
+        app.after(1, lambda: (start(), started.append(1)))
+        app.mainloop()
+        self.assertFalse(app._busy, "nicht fertig geworden")
+
+    def choose(self, reviewer, on=True):
+        self.app.var_review.set(on)
+        self.app.cmb_reviewer.current(self.app.REVIEWERS.index(reviewer))
+
+    def test_claude_only_after_yes(self):
+        self.choose("lokal", False)
+        self.run_it(lambda: self.app.analyse_bug("claude"), yes=False)
+        self.assertEqual((len(self.asked), self.claude, self.app._last_bug_analysis), (1, [], ""))
+        self.assertIn("nicht gefragt", self.app.var_info.get())
+        self.run_it(lambda: self.app.analyse_bug("claude"))
+        self.assertEqual((len(self.asked), len(self.claude), self.app._last_bug_analysis), (2, 1, CAUSE))
+
+    def test_follow_up_question_and_localisation(self):
+        app = self.app
+        app.txt_ask.insert("1.0", "Warum?")
+        self.run_it(app.ask_claude, yes=False)
+        self.assertEqual((self.claude, app.txt_ask.get("1.0", "end").strip(), app._follow), ([], "Warum?", False))
+        self.run_it(app.ask_claude)
+        self.assertEqual((len(self.claude), app.txt_ask.get("1.0", "end").strip()), (1, ""))
+        with mock.patch.object(app, "selected", lambda: [mock.Mock(key="k")]), mock.patch.object(gui, "build_loc_prompt", lambda *a: "x"), \
+                mock.patch.object(gui, "build_context", lambda *a: {}):
+            self.run_it(lambda: app.analyse_loc("claude"), yes=False)
+        self.assertEqual((len(self.claude), len(self.asked)), (1, 3))
+
+    def test_local_never_asks(self):
+        self.choose("lokal")
+        self.run_it(lambda: self.app.analyse_bug("ollama"))
+        self.assertEqual((self.asked, self.claude), ([], []))
+        self.assertTrue(self.local)
+
+    def test_reviewer_claude_says_how_many(self):
+        self.choose("Claude")
+        self.says["claude"] = lambda p: "URTEIL: BESTÄTIGT"
+        self.run_it(lambda: self.app.analyse_bug("ollama"))
+        self.assertEqual((len(self.asked), len(self.claude), self.app._verdict), (1, 1, "BESTÄTIGT"))
+        self.run_it(lambda: self.app.analyse_bug("claude"))
+        self.assertRegex(self.asked[1], r"höchstens 2 Anfragen")
+
+    def test_automatic_asks_when_it_hands_over(self):
+        self.choose("automatisch")
+        self.says["claude"] = lambda p: "URTEIL: BESTÄTIGT"
+        self.run_it(lambda: self.app.analyse_bug("ollama"), yes=False)
+        self.assertEqual((len(self.asked), self.claude, self.app._last_bug_analysis), (1, [], CAUSE))          # das lokale Ergebnis bleibt
+        self.assertIn("nicht eindeutig", self.asked[0])
+        self.assertIn("Claude wurde nicht gefragt", self.app.txt_bug_de.get("1.0", "end"))
+        self.run_it(lambda: self.app.analyse_bug("ollama"))
+        self.assertEqual((len(self.asked), len(self.claude), self.app._verdict), (2, 1, "BESTÄTIGT"))
+
+    def test_never_ask_again(self):
+        self.choose("lokal", False)
+        self.app.show_settings()
+        self.run_it(lambda: self.app.analyse_bug("claude"), never=True)
+        self.assertEqual((self.app.cfg["ask_costs"], self.app._settings.var_costs.get()), (False, False))
+        self.run_it(lambda: self.app.analyse_bug("claude"))
+        self.assertEqual((len(self.asked), len(self.claude)), (1, 2))
+
+    def test_no_with_the_box_ticked_keeps_asking(self):
+        self.choose("lokal", False)
+        self.run_it(lambda: self.app.analyse_bug("claude"), yes=False, never=True)
+        self.assertTrue(self.app.cfg["ask_costs"])
+
+    # ---------- Kontingent leer ----------
+    def test_question_stays_when_used_up(self):
+        app = self.app
+        self.says["claude"] = lambda p: costs.UsedUp(costs.used_up(EMPTY))
+        app.txt_ask.insert("1.0", "Warum?")
+        self.run_it(app.ask_claude)
+        self.assertEqual(app.txt_ask.get("1.0", "end").strip(), "Warum?")
+        self.assertIn("ab 15:45 Uhr", self.windows[0])
+        self.assertIn("ab 15:45 Uhr", app.var_info.get())
+        self.assertNotIn("fehlgeschlagen", self.windows[0])
+
+    def test_finished_local_analysis_survives(self):
+        for reviewer in ("Claude", "automatisch"):
+            with self.subTest(reviewer):
+                self.choose(reviewer)
+                self.says["claude"] = lambda p: costs.UsedUp(costs.used_up(EMPTY))
+                self.run_it(lambda: self.app.analyse_bug("ollama"))
+                self.assertEqual((self.app._last_bug_analysis, self.windows), (CAUSE, []))
+                self.assertIn("ab 15:45 Uhr", self.app.txt_bug_de.get("1.0", "end"))
+                self.assertNotEqual(self.app._verdict, "BESTÄTIGT")
+
+    def test_message_of_claude_code_is_recognised(self):
+        app = self.app
+        real = type(app)._run_claude
+
+        class Proc:
+            returncode = 1
+            def __init__(self, *a, **k): pass
+            def communicate(self, *a, **k): return json.dumps({"is_error": True, "result": EMPTY}), ""
+        with mock.patch.object(gui.subprocess, "Popen", Proc):
+            app._ai_case, app._hard = "", False
+            with self.assertRaises(costs.UsedUp):
+                real(app, "x", Path("."), None)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -4622,5 +4622,121 @@
  "ohne Spielstand": {
   "en": "without a save",
   "fi": "ilman tallennusta"
+ },
+ "Claude fragen?": {
+  "en": "Ask Claude?",
+  "fi": "Kysytäänkö Claudelta?"
+ },
+ "Nein": {
+  "en": "No",
+  "fi": "Ei"
+ },
+ "Ja, Claude fragen": {
+  "en": "Yes, ask Claude",
+  "fi": "Kyllä, kysy Claudelta"
+ },
+ "Diese Anfrage geht an Claude. Das kostet Kontingent.": {
+  "en": "This request goes to Claude. It uses up your quota.",
+  "fi": "Tämä pyyntö menee Claudelle. Se kuluttaa kiintiötä."
+ },
+ "Dabei gehen höchstens {} Anfragen an Claude. Das kostet Kontingent.": {
+  "en": "At most {} requests go to Claude. This uses up your quota.",
+  "fi": "Claudelle menee enintään {} pyyntöä. Se kuluttaa kiintiötä."
+ },
+ "Gezählt sind Analyse, Gegenprüfung und Überarbeitung. Oft sind es weniger.": {
+  "en": "This counts analysis, cross-check and revision. Often it is fewer.",
+  "fi": "Mukana ovat analyysi, ristiintarkistus ja korjaus. Usein niitä on vähemmän."
+ },
+ "Nicht mehr fragen (ändern unter ⚙ Einstellungen)": {
+  "en": "Do not ask again (change under ⚙ Settings)",
+  "fi": "Älä kysy enää (muuta kohdassa ⚙ Asetukset)"
+ },
+ "Vor jeder Anfrage an Claude fragen, sie kostet Kontingent": {
+  "en": "Ask before every request to Claude, it uses up your quota",
+  "fi": "Kysy ennen jokaista pyyntöä Claudelle, se kuluttaa kiintiötä"
+ },
+ "Nicht gestartet, Claude wurde nicht gefragt.": {
+  "en": "Not started, Claude was not asked.",
+  "fi": "Ei käynnistetty, Claudelta ei kysytty."
+ },
+ "Die lokale KI hat keinen Beleg gefunden.": {
+  "en": "The local AI found no evidence.",
+  "fi": "Paikallinen tekoäly ei löytänyt todistetta."
+ },
+ "Die lokale Prüfung ist nicht eindeutig ({}).": {
+  "en": "The local check is not conclusive ({}).",
+  "fi": "Paikallinen tarkistus ei ole yksiselitteinen ({})."
+ },
+ "Soll Claude den Fall „{}“ prüfen? Das kostet Kontingent.": {
+  "en": "Should Claude check the case “{}”? It uses up your quota.",
+  "fi": "Tarkistaako Claude tapauksen ”{}”? Se kuluttaa kiintiötä."
+ },
+ "Claude wurde nicht gefragt. Es bleibt beim Ergebnis der lokalen KI.": {
+  "en": "Claude was not asked. The result of the local AI stands.",
+  "fi": "Claudelta ei kysytty. Paikallisen tekoälyn tulos jää voimaan."
+ },
+ "Kontingent aufgebraucht": {
+  "en": "Quota used up",
+  "fi": "Kiintiö käytetty"
+ },
+ "Das Kontingent bei Claude ist aufgebraucht.": {
+  "en": "Your Claude quota is used up.",
+  "fi": "Claude-kiintiösi on käytetty."
+ },
+ "Wann es weitergeht, sagt Claude Code nicht.": {
+  "en": "Claude Code does not say when it will be available again.",
+  "fi": "Claude Code ei kerro, milloin voi jatkaa."
+ },
+ "Weiter geht es ab {} um {} Uhr.": {
+  "en": "Available again from {} at {}.",
+  "fi": "Voit jatkaa: {} klo {}."
+ },
+ "Weiter geht es ab {} Uhr.": {
+  "en": "Available again from {}.",
+  "fi": "Voit jatkaa klo {}."
+ },
+ "Weiter geht es ab {}": {
+  "en": "Available again from {}",
+  "fi": "Voit jatkaa: {}"
+ },
+ "Claude Code meldet: „{}“": {
+  "en": "Claude Code says: “{}”",
+  "fi": "Claude Code ilmoittaa: ”{}”"
+ },
+ "Die Analyse steht unten, aber ohne Prüfung durch Claude.": {
+  "en": "The analysis is below, but without a check by Claude.",
+  "fi": "Analyysi on alla, mutta ilman Clauden tarkistusta."
+ },
+ "Die Analyse steht unten, die Einwände der Gegenprüfung sind nicht eingearbeitet.": {
+  "en": "The analysis is below, the objections of the cross-check are not worked in.",
+  "fi": "Analyysi on alla, mutta ristiintarkistuksen huomautuksia ei ole otettu mukaan."
+ },
+ "Montag": {
+  "en": "Monday",
+  "fi": "maanantai"
+ },
+ "Dienstag": {
+  "en": "Tuesday",
+  "fi": "tiistai"
+ },
+ "Mittwoch": {
+  "en": "Wednesday",
+  "fi": "keskiviikko"
+ },
+ "Donnerstag": {
+  "en": "Thursday",
+  "fi": "torstai"
+ },
+ "Freitag": {
+  "en": "Friday",
+  "fi": "perjantai"
+ },
+ "Samstag": {
+  "en": "Saturday",
+  "fi": "lauantai"
+ },
+ "Sonntag": {
+  "en": "Sunday",
+  "fi": "sunnuntai"
  }
 }

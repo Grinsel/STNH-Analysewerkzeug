@@ -69,8 +69,12 @@ class Settings(tk.Toplevel):
         ttk.Checkbutton(f, text="Lokale KI darf selbst in Mod, Stellaris und Fallordner nachsehen (nur lesen)", variable=self.var_look,
                         command=lambda: app.set_option("local_tools", bool(self.var_look.get()))).grid(row=10, column=0, columnspan=4, sticky="w", pady=(14, 0))
 
+        self.var_costs = tk.BooleanVar(self, bool(app.cfg.get("ask_costs", True)))
+        ttk.Checkbutton(f, text="Vor jeder Anfrage an Claude fragen, sie kostet Kontingent", variable=self.var_costs,
+                        command=lambda: app.set_option("ask_costs", bool(self.var_costs.get()))).grid(row=11, column=0, columnspan=4, sticky="w", pady=(6, 0))
+
         row = ttk.Frame(f)
-        row.grid(row=11, column=0, columnspan=4, sticky="ew", pady=(18, 0))
+        row.grid(row=12, column=0, columnspan=4, sticky="ew", pady=(18, 0))
         app.version_button(row).pack(side="left")
         ttk.Button(row, text="🩺 Absturzbericht", command=app.show_crash_report).pack(side="left", padx=8)
         ttk.Button(row, text="🧹 Debug-Ordner aufräumen", command=lambda: debugclean.Window(app)).pack(side="left")

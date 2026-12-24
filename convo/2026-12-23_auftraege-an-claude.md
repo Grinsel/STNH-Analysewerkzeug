@@ -45,6 +45,7 @@ Fehler mit verlorenem Text sind mit 1.45.1 behoben.
 Debug-Protokoll je Programmlauf (G47) ist 1.46.0.
 Testplan, Teil 1 (G38) ist 1.47.0.
 Testplan, Teil 2 (G38) ist 1.48.0.
+KI-Kosten (G39 + G40) sind 1.49.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1076,3 +1077,15 @@ Die sieben Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf.
 - Wie alt ein Bild in der Zwischenablage ist, verrät Windows nicht. Das Werkzeug merkt sich nur, welches es schon benutzt hat. Liegt dort noch ein altes, das nicht dazu gehört, landet es im Entwurf und
   muss dort mit „✕“ heraus. Das Fenster sagt nach dem Tippen, was angehängt wurde.
 - „Neuester Spielstand“ ist die Datei, die Stellaris zuletzt geschrieben hat, meist ein Autosave. Für genau den Moment des Fehlers vorher im Spiel speichern.
+
+**4. G39 + G40 KI-Kosten, Version 1.49.0:** Kein Weg führt mehr ohne Rückfrage zu Claude, auch „Lokalisierung“ nicht.
+
+- Je Klick eine Rückfrage mit der höchsten Anzahl, z. B. „höchstens 2 Anfragen“ bei Claude mit Prüfer „Claude“. „Automatisch“ fragt erst, wenn es wirklich an Claude weitergeben will. Bei „Nein“ bleibt
+  das Ergebnis der lokalen KI stehen.
+- „Nicht mehr fragen“ gilt nur zusammen mit „Ja“. Zurück geht es unter ⚙ Einstellungen.
+- Bei mehreren Entwürfen kommt die eine Rückfrage mit Anzahl weiterhin **immer**, auch wenn „Nicht mehr fragen“ gesetzt ist. Bei vielen Anfragen auf einmal schien mir das sicherer. Stört es dich, ändere ich es.
+- Leeres Kontingent: Es wird am Wortlaut aus der Anleitung von Claude Code erkannt („You've hit your session limit · resets 3:45pm“) und steht als „Weiter geht es ab 15:45 Uhr“ da. Ohne Uhrzeit steht
+  da, dass Claude Code keine nennt. Der Wortlaut steht immer dabei. Überlastung zählt nicht als leeres Kontingent.
+- Dabei behoben: Konnte Claude nach einer lokalen Analyse nicht prüfen, ging auch die lokale Analyse verloren. Jetzt bleibt sie, mit Hinweis.
+- Eine weitere KI, die Kontingent kostet, kommt später nur in eine Liste (`PAID` in `costs.py`), der Wortlaut nennt zurzeit Claude.
+- Nicht geprüft: eine echte Kontingent-Meldung.

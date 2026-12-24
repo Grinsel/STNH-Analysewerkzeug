@@ -42,6 +42,7 @@ import caseflow
 import cases
 import casespage
 import chain
+import costs
 import crash
 import deps
 import depspage
@@ -70,7 +71,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.48.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.49.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -89,6 +90,7 @@ DEFAULTS = {
     "mode": "experte",           # anfaenger, fortgeschritten (ohne Testmod), experte; beim ersten Start: anfaenger
     "review": True,              # Gegenprüfung nach jeder Analyse
     "review_engine": "lokal",    # "lokal" oder "Claude"
+    "ask_costs": True,           # Rückfrage vor jeder Anfrage, die Kontingent kostet
     "review_rounds": 2,          # höchstens so viele Runden Prüfen/Überarbeiten
     "discord_slowmode_s": 6,     # Spamsperre im Beta-Forum (5 s) + Reserve
     "discord_hotkey": "F8",      # nächster Schritt, auch wenn Discord vorne ist; z. B. "Strg+Alt+N"
@@ -434,7 +436,8 @@ class App(tk.Tk):
         self.files.tidy()
         self._ai_case, self._loading = "", False
         self._ai_of, self._ai_text = "", ""                 # Fall, für den die KI gerade arbeitet, und ihre Antwort bis hierher
-        self._last_status = ""
+        self._last_status = self._ai_note = ""
+        self._paid = False                                   # hat der Tester der laufenden Anfrage zugestimmt?
         self._ai_verdict = self._ai_session = ""            # Urteil und Sitzung dieser Anfrage; in den Fall kommen sie erst am Ende
         self.title(f"STNH Werkzeug {VERSION} – Lokalisierung & Fehlersuche")
         self.scale = self.winfo_fpixels("1i") / 96.0
@@ -1192,6 +1195,8 @@ class App(tk.Tk):
     def set_option(self, key: str, value):
         self.cfg[key] = value
         save_config(self.cfg)
+        if key == costs.OPTION and self._settings and self._settings.winfo_exists():
+            self._settings.var_costs.set(value)
 
     def set_folder(self, key: str, path: str) -> bool:
         """Ordner aus den Einstellungen übernehmen. False, solange gerade darin gelesen wird."""
@@ -1431,6 +1436,17 @@ class App(tk.Tk):
             self.batch.fail(msg)
             return
         messagebox.showerror("Fehler", msg)
+
+    def _on_used_up(self, msg):
+        """Kontingent leer. Eine getippte Frage bleibt im Feld stehen."""
+        self.activity.note("KI", msg)
+        self.journal.error(self._ai_of or getattr(self, "_case_id", ""), msg)
+        self._ai_of = ""
+        self._set_busy(False, " ".join(msg.splitlines()[:2]))
+        if self.batch:
+            self.batch.fail(msg)
+        else:
+            messagebox.showwarning("Kontingent aufgebraucht", msg)
 
     def notice(self, title: str, text: str):
         """Hinweisfenster. Läuft eine Reihe von Entwürfen, wartet niemand auf einen Klick."""
@@ -1743,7 +1759,6 @@ class App(tk.Tk):
         if engine == "copy":
             self.copy_prompt(build_loc_prompt(f, ctx, self.scan_lang))
             return
-        self.nb.select(1)
 
         def done(text: str):
             de, en = split_answer(text)
@@ -1753,7 +1768,10 @@ class App(tk.Tk):
                 self._set_text(self.txt_de, report_de(cur, self.version, ctx, self.scan_lang) + "\n\n— KI-Analyse —\n" + de)
                 if en:
                     self._set_text(self.txt_en, en)
+        if not self.may_ask(engine):
+            return
         self._ai_case, self._extra_dirs = "", []        # gehört zu keinem Fall
+        self.nb.select(1)
         self.run_ai(engine, build_loc_prompt(f, ctx, self.scan_lang), self.txt_ai, self.badge_loc, done)
 
     # ======================================================================
@@ -2191,6 +2209,14 @@ class App(tk.Tk):
         if not self._bug_ctx_text and not hard:
             self.notice("Fehlersuche", "Bitte zuerst „Im Mod suchen“ ausführen.")
             return
+        # Komplexes Thema: die lokale KI prüft nicht mit; ein zweiter Claude-Durchgang nur bei Prüfer „Claude“
+        reviewer = self.reviewer() if review is None else review
+        review_on = (self.var_review.get() if review is None else bool(review)) and (not hard or reviewer == "Claude")
+        auto = reviewer == "automatisch"
+        rev_engine = "claude" if reviewer == "Claude" else "ollama"
+        rounds = max(1, int(self.cfg.get("review_rounds_claude" if rev_engine == "claude" else "review_rounds", 2)))
+        if engine != "copy" and not self.batch and not self.may_ask(engine, self.paid_requests(engine, review_on, rev_engine, auto, rounds)):
+            return
         saves = self._mode_note() + self._save_part()
         ctx = self._bug_ctx_text or "(Es wurde vorher nicht gesucht – bitte selbst in den Dateien suchen.)"
         if engine in ("claude", "copy") and len(ctx) > 15000:
@@ -2223,13 +2249,10 @@ class App(tk.Tk):
         self._follow = False
         self.journal.start_round(self.case_id(), "Analyse", task)
 
-        # Komplexes Thema: die lokale KI prüft nicht mit; ein zweiter Claude-Durchgang nur bei Prüfer „Claude“
-        reviewer = self.reviewer() if review is None else review
-        review_on = (self.var_review.get() if review is None else bool(review)) and (not hard or reviewer == "Claude")
-        auto = reviewer == "automatisch"
-        rev_engine = "claude" if reviewer == "Claude" else "ollama"
-        self._escalated = False
-        rounds = max(1, int(self.cfg.get("review_rounds_claude" if rev_engine == "claude" else "review_rounds", 2)))
+        self._escalated, self._ai_note = False, ""
+        granted = [engine == "claude" or rev_engine == "claude" or bool(self.batch)]       # schon gefragt? Sonst erst, wenn Claude wirklich gebraucht wird
+        run_stopped = lambda: self._cancel or (run[0] is not None and self._run is not run[0])
+        run = [None]
         full_ctx = saves + self._bug_ctx_text if rev_engine == "ollama" else ctx
         self._ai_verdict = ""
         places = [h.file for h in self.bug_hits if h.art == "Skript" and not bugsearch.name_list(h.file)]
@@ -2300,6 +2323,25 @@ class App(tk.Tk):
             self.jlog("Prüfung ohne KI", "\n".join(f"- {c}" for c in self._claims) or "- keine Beanstandung mehr", case=case, title=title)
             return analysis
 
+        def claude_may(why: str) -> bool:
+            """Darf der Fall jetzt weiter an Claude? Gefragt wird erst hier, weil es vorher niemand weiß."""
+            if not granted[0]:
+                granted[0] = costs.allowed_from_thread(self, f"{why}\nSoll Claude den Fall „{title[:60]}“ prüfen? Das kostet Kontingent.", run_stopped)
+                self._paid = granted[0]
+                if not granted[0] and not run_stopped():
+                    self._ai_note = "Claude wurde nicht gefragt. Es bleibt beim Ergebnis der lokalen KI."
+                    self.q.put(("ai_chunk", f"\n\n({self._ai_note})\n"))
+            return granted[0]
+
+        def by_claude(complete, pr: str) -> str:
+            """Claude als Prüfer. Leer, wenn sein Kontingent aufgebraucht ist: Die fertige Analyse soll dann nicht verloren gehen."""
+            try:
+                return complete("claude", pr)
+            except costs.UsedUp as exc:
+                self._ai_note = f"{exc}\nDie Analyse steht unten, aber ohne Prüfung durch Claude."
+                self.q.put(("ai_chunk", f"\n\n({self._ai_note})\n"))
+                return ""
+
         def claude_fix(review: str) -> str:
             fixed = bugsearch.corrected_analysis(review)
             if fixed:
@@ -2311,10 +2353,12 @@ class App(tk.Tk):
             """Lokale KI ohne Beleg: nicht prüfen lassen, sondern an Claude geben (wenn er prüfen darf) oder so stehen lassen."""
             gap = bugsearch.missing_evidence(analysis)
             if review_on and (auto or rev_engine == "claude"):
-                if find_claude():
+                if find_claude() and not claude_may("Die lokale KI hat keinen Beleg gefunden."):
+                    pass
+                elif find_claude():
                     self.q.put(("ai_chunk", "\n\n═══ Belege fehlen → Claude sucht selbst ═══\n"))
-                    self._escalated = True
-                    fixed = claude_fix(complete("claude", bugsearch.build_review_prompt(desc, ctx, gap, task=task, with_fix=True, gap=True)))
+                    fixed = claude_fix(by_claude(complete, bugsearch.build_review_prompt(desc, ctx, gap, task=task, with_fix=True, gap=True)))
+                    self._escalated = not self._ai_note
                     if fixed:
                         self._ai_verdict = "KORRIGIERT"
                         return fixed
@@ -2337,8 +2381,11 @@ class App(tk.Tk):
             verdict = "UNKLAR"
             for r in range(rounds):
                 put(f"\n\n═══ Gegenprüfung {r + 1} ({'Claude' if rev_engine == 'claude' else 'lokal'}) ═══\n")
-                review = complete(rev_engine, bugsearch.build_review_prompt(
-                    desc, full_ctx + (looked() if rev_engine == "ollama" else ""), analysis, task=task, with_fix=rev_engine == "claude"))
+                ask_for = bugsearch.build_review_prompt(desc, full_ctx + (looked() if rev_engine == "ollama" else ""), analysis, task=task,
+                                                        with_fix=rev_engine == "claude")
+                review = by_claude(complete, ask_for) if rev_engine == "claude" else complete(rev_engine, ask_for)
+                if not review and self._ai_note:
+                    break
                 verdict = bugsearch.parse_verdict(review)
                 if verdict == "BESTÄTIGT":
                     break
@@ -2349,7 +2396,12 @@ class App(tk.Tk):
                 if r == rounds - 1:
                     break
                 put(f"\n\n═══ Überarbeitung {r + 1} ═══\n")
-                analysis = again(complete, analysis, review, must=rev_engine == "ollama")
+                try:
+                    analysis = again(complete, analysis, review, must=rev_engine == "ollama")
+                except costs.UsedUp as exc:           # die erste Fassung ist besser als nichts
+                    self._ai_note = f"{exc}\nDie Analyse steht unten, die Einwände der Gegenprüfung sind nicht eingearbeitet."
+                    put(f"\n\n({self._ai_note})\n")
+                    break
                 if no_cause():                        # nach den Einwänden gibt sie zu, dass der Beleg fehlt
                     return settle(complete, analysis)
             if verdict == "BESTÄTIGT" and engine == rev_engine == "ollama" and not self._looks and not (shown and not self._claims):
@@ -2365,16 +2417,18 @@ class App(tk.Tk):
                     why = (f"Urteil {verdict}" if verdict != "BESTÄTIGT" else "") + \
                           (f"{' und ' if verdict != 'BESTÄTIGT' else ''}event_target ohne Speicherung: "
                            f"{', '.join(missing)}" if missing else "")
-                    if find_claude():
+                    if find_claude() and not claude_may(f"Die lokale Prüfung ist nicht eindeutig ({why})."):
+                        pass
+                    elif find_claude():
                         put(f"\n\n═══ Lokale Prüfung nicht eindeutig ({why}) → Claude prüft ═══\n")
-                        review = complete("claude", bugsearch.build_review_prompt(
+                        review = by_claude(complete, bugsearch.build_review_prompt(
                             desc, ctx, analysis, task=task, with_fix=True))
-                        verdict = bugsearch.parse_verdict(review)
-                        self._escalated = True
+                        verdict = bugsearch.parse_verdict(review) if review else verdict
+                        self._escalated = bool(review)
                         fixed = claude_fix(review) if verdict != "BESTÄTIGT" else ""
                         if fixed:
                             analysis = fixed
-                        elif verdict != "BESTÄTIGT":
+                        elif verdict != "BESTÄTIGT" and review:
                             put("\n\n═══ Überarbeitung nach Claudes Einwänden ═══\n")
                             analysis = again(complete, analysis, review, must=False)
                             if no_cause():            # Claude war schon dran
@@ -2418,12 +2472,40 @@ class App(tk.Tk):
             if self._claims:
                 de = (tr("Automatische Prüfung (ohne KI) – nicht belegt:") + "\n" + "\n".join(f"- {tr(c)}" for c in self._claims)
                       + "\n\n" + de)
+            if self._ai_note:
+                de = tr(self._ai_note) + "\n\n" + de
+                self.var_info.set(self._ai_note.splitlines()[0] + " · " + self.var_info.get())
             self._set_text(self.txt_bug_de, self._bug_report_de(desc, de))
             if en:
                 self._set_text(self.txt_bug_en, en)
             self._result = "Claude" if engine == "claude" and not v and final.strip() else cases.result_of(final, v)
             self.save_case()
+        self._paid = granted[0]
         self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job)
+        run[0] = self._run
+
+    @staticmethod
+    def paid_requests(engine: str, review_on: bool, rev_engine: str, auto: bool, rounds: int) -> int:
+        """Wie viele Anfragen an Claude es höchstens werden, soweit vor dem Start bekannt. Ob „automatisch“ an Claude weitergibt, zeigt sich erst später."""
+        n = int(engine == "claude")
+        if review_on:
+            n += rounds if rev_engine == "claude" else 0
+            n += rounds - 1 if engine == "claude" else 0     # Überarbeitungen nach Einwänden
+            n += 2 if engine == "claude" and auto else 0
+        return n
+
+    def may_ask(self, engine: str, n: int | None = None) -> bool:
+        """Vor dem Start: Kostet es Kontingent, muss der Tester zustimmen, außer er hat die Rückfrage abgeschaltet."""
+        n = int(engine in costs.PAID) if n is None else n
+        self._paid = bool(n)
+        if not n or not find_claude():                       # ohne Claude Code gibt es gleich eine eigene Meldung
+            return True
+        parts = "" if n == 1 else "Gezählt sind Analyse, Gegenprüfung und Überarbeitung. Oft sind es weniger."
+        if costs.allowed(self, costs.text(n, parts)):
+            return True
+        self._paid = False
+        self.var_info.set("Nicht gestartet, Claude wurde nicht gefragt.")
+        return False
 
     def find_similar(self):
         """Weitere Fehler derselben Art in der ganzen Mod, ohne KI. Der offene Fall bleibt."""
@@ -2662,6 +2744,8 @@ class App(tk.Tk):
             return
         if not self._bug_ctx_text and not self._claude_session:
             messagebox.showinfo("Rückfrage", "Bitte zuerst „Im Mod suchen“ ausführen.")
+            return
+        if not self.may_ask("claude"):
             return
         rules = ("\n\nDu darfst dafür die Mod- und Vanilla-Dateien mit Read/Grep/Glob durchsuchen. Ändere keine Dateien. "
                  "Trenne Belegtes von Vermutungen und erfinde nichts. Ändert sich durch deine Antwort die Ursache oder "
@@ -3229,12 +3313,17 @@ class App(tk.Tk):
         same_server = self._vision_url() == self.cfg["ollama_url"].rstrip("/")
         self._usage = {"in": 0, "out": 0, "cached": 0, "turns": 0}
         run = self._run = object()
+        self._paid = self._paid or bool(self.batch)
         stopped = lambda: self._cancel or self._run is not run      # auch, wenn inzwischen eine neue Anfrage läuft
 
         def complete(eng: str, pr: str, resume: str = "", look=None) -> str:
             """look: Die lokale KI bekommt Werkzeuge zum Nachsehen. look(Antwort) sagt, ob die Antwort auch ohne Nachsehen reicht."""
             if stopped():
                 raise Cancelled()
+            if eng in costs.PAID and not self._paid:    # Sicherung: Kein Weg führt ohne Rückfrage zu einer KI, die Kontingent kostet
+                self._paid = costs.allowed_from_thread(self, costs.text(1), stopped)
+                if not self._paid:
+                    raise Cancelled()
             reader = None
             if "### Ursache" in pr or "URTEIL:" in pr:
                 pr += lang.answer_note()
@@ -3297,6 +3386,8 @@ class App(tk.Tk):
                     return                                  # abgebrochen, die Oberfläche ist schon wieder frei
                 if self._cancel or isinstance(exc, Cancelled):
                     self.q.put(("cancelled", "KI-Analyse abgebrochen."))
+                elif isinstance(exc, costs.UsedUp):
+                    self.q.put(("used_up", str(exc)))
                 else:
                     self.q.put(("error", f"KI-Analyse fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
@@ -3424,6 +3515,8 @@ class App(tk.Tk):
             data = None
         if p.returncode != 0 or (data and data.get("is_error")):
             msg = (data or {}).get("result") if data else ""
+            if empty := costs.used_up(msg or p.stderr or p.stdout):
+                raise costs.UsedUp(empty)
             raise RuntimeError((msg or p.stderr or p.stdout).strip()[:800]
                                or f"Claude Code beendet mit Code {p.returncode}")
         if not data:                      # ältere Version ohne JSON-Ausgabe

@@ -29,7 +29,7 @@ class AppCase(unittest.TestCase):
             self.assertEqual(locate.edition(folder), ed)
         cfg = {k: str(base / k) for k in ("game_root", "log_dir", "save_root")}
         cfg |= {"mod_root": self.mods[locate.BETA], "mod_beta": self.mods[locate.BETA], "mod_public": self.mods[locate.PUBLIC],
-                "mode": "experte", "last_mod_version": "aaaa1111", "last_mod_version_public": "bbbb2222"}
+                "mode": "experte", "ask_costs": False, "last_mod_version": "aaaa1111", "last_mod_version_public": "bbbb2222"}
         for target, name, value in ((gui, "APP_DIR", base), (gui, "CONFIG_FILE", base / "e.json"), (gui.App, "CASES", base / "faelle"),
                                     (gui.App, "SUGGESTIONS", base / "vorschlaege"), (gui.App, "refresh_engines", lambda s: None),
                                     (gui.App, "state", lambda s, *a: "normal"), (gui.locate, "settings", lambda c: {}),

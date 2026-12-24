@@ -15,10 +15,9 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | G39 + G40 | KI-Kosten: Rückfrage vor jeder Anfrage, die Kontingent kostet, abschaltbar; klare Meldung, wenn es aufgebraucht ist | freigegeben, siehe unten |
-| 2 | G48 + G49 | Alle Tabellen sortieren und per Buchstabe springen; Suche mit Strg + F in langen Texten | freigegeben, siehe unten |
-| 3 | G41 | „Meldungen“: Modell und Prüfer für die markierten Entwürfe wählen | freigegeben, siehe unten |
-| 4 | Kleinigkeiten | vier kleine Fehler aus den Tests | freigegeben, siehe Auftrag |
+| 1 | G48 + G49 | Alle Tabellen sortieren und per Buchstabe springen; Suche mit Strg + F in langen Texten | freigegeben, siehe unten |
+| 2 | G41 | „Meldungen“: Modell und Prüfer für die markierten Entwürfe wählen | freigegeben, siehe unten |
+| 3 | Kleinigkeiten | vier kleine Fehler aus den Tests | freigegeben, siehe Auftrag |
 
 ### Später
 
@@ -123,6 +122,7 @@ Verworfenem immer mit Grund.
 | Fehler | Kein getippter Text geht verloren, Antworten landen immer im richtigen Fall | 1.45.1 |
 | G47 | Debug-Protokoll: jede Bedienung je Programmlauf, getrennt von den Fällen; Debug-Ordner mit eigenem Titel | 1.46.0 |
 | G38 | Testplan als eigenes Fenster für einen anderen Monitor; „Nein, Fehler“ legt einen Entwurf mit Bild und Spielstand an | 1.47.0, 1.48.0 |
+| G39 + G40 | KI-Kosten: Rückfrage vor jeder Anfrage an Claude, abschaltbar; klare Meldung bei leerem Kontingent | 1.49.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
