@@ -56,7 +56,7 @@ import winhelp
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.26.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.28.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -161,6 +161,7 @@ def load_config() -> dict:
         cfg.pop("dark", None)
     except FileNotFoundError:
         cfg["mode"] = "anfaenger"                       # erster Start
+        cfg["ask_edition"] = len(locate.editions(locate.documents())) > 1      # beide Fassungen da: einmal fragen
     except (OSError, ValueError):
         pass
     if cfg["mode"] not in MODES:
@@ -427,7 +428,6 @@ class App(tk.Tk):
         self._bug_facts: list[str] = []
         self._save_text, self._save_facts, self._save_states = "", [], None   # Spielstände (einer oder zwei)
         self._claude_session = ""                                            # für Rückfragen
-        self.stands = errorlog.Stands(APP_DIR / "staende")                   # Fehler je Mod-Version (Log und Scan)
         self._retested = ""                                                  # Mod-Version des letzten Nachtests
         self._log_ids: dict[str, str] = {}                                   # Fall aus dem error.log: Kennung -> Meldung
         self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
@@ -452,6 +452,43 @@ class App(tk.Tk):
     # ======================================================================
     # Sprache und Versionsgeschichte
     # ======================================================================
+    # ---------- Beta oder öffentliche Fassung ----------
+    @property
+    def edition(self) -> str:
+        return locate.edition(self.cfg["mod_root"])
+
+    @property
+    def stands(self) -> errorlog.Stands:
+        """Fehler je Mod-Version (Log, Scan, Events). Je Fassung ein eigener Ordner, damit „Nur neue“ sie nie mischt."""
+        base = APP_DIR / "staende"
+        return errorlog.Stands(base / "public" if self.edition == locate.PUBLIC else base)
+
+    def editions(self) -> dict[str, str]:
+        """Vorhandene Fassungen: zuletzt benutzter Ordner, sonst der gefundene."""
+        got = {k: str(v) for k, v in locate.editions(locate.documents()).items()}
+        used = {ed: self.cfg.get(f"mod_{ed}", "") for ed in (locate.BETA, locate.PUBLIC)} | {self.edition: self.cfg["mod_root"]}
+        got.update({ed: p for ed, p in used.items() if settings.folder_ok(p, "localisation")})
+        return got
+
+    def set_edition(self, ed: str) -> bool:
+        path = self.editions().get(ed, "")
+        if not path or not self.set_folder("mod_root", path):
+            return False
+        self.var_mod.set(path)
+        self.cfg["ask_edition"] = False
+        save_config(self.cfg)
+        return True
+
+    def played(self):
+        """Funktion: War zu einem Zeitpunkt die jetzige Fassung eingestellt?"""
+        history, now = list(self.cfg.get("edition_log", [])), self.edition
+        return lambda when: locate.edition_at(history, when, now) == now
+
+    def misfit(self) -> str:
+        """Hinweis, wenn die Mod für eine andere Spielversion gemacht ist."""
+        have, want = pages.rp.game_version(Path(self.cfg["game_root"])), locate.supported(Path(self.cfg["mod_root"]))
+        return "" if locate.fits(have, want) else f"⚠ Dein Spiel hat Version {have}, die Mod ist für {want} gemacht."
+
     @property
     def save_root(self) -> Path:
         return Path(self.cfg["save_root"])
@@ -474,6 +511,7 @@ class App(tk.Tk):
         self.log_row.pack(side="bottom", fill="x")
         self.main.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         self.main.tab(self.page_test, state="normal" if mode == "experte" else "hidden")
+        self._show_edition()
         self.cmb_mode.set(tr(MODES[mode]))
         self.report_page.preview()
         if not getattr(self, "_engines_asked", False):
@@ -1045,23 +1083,67 @@ class App(tk.Tk):
         if self._busy:
             self.var_info.set("Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
             return False
+        before = self.edition
         self.cfg[key] = path
+        if key == "mod_root" and settings.folder_ok(path, "localisation"):
+            self.cfg[f"mod_{self.edition}"] = path
+            if self.edition != before:                       # für die Frage, zu welcher Fassung ein Log gehört
+                history = self.cfg.get("edition_log") or [[0, before]]
+                self.cfg["edition_log"] = history + [[time.time(), self.edition]]
         save_config(self.cfg)
         if key in ("mod_root", "game_root"):
             self.index = self.search = None                  # gelesene Dateien gehören zum alten Ordner
             self.version = ""
             self.check_mod_version()
             self._refresh_loc_langs()
+            if key == "mod_root":
+                self._forget_results()
         else:
             self.report_page.refresh_logs()
             self.log_page.refresh()
+        self._show_mod()
         if self.mode == "anfaenger" and self.beginner.step == 0:
             self.beginner.go(0)                              # Hinweis auf fehlende Ordner nachführen
         return True
 
+    def _show_edition(self):
+        """Ohne Verlauf der Änderungen gibt es keine „Mod-Versionen“ und kein „Bitte nachtesten“."""
+        beta = self.edition == locate.BETA
+        self.main.tab(self.page_news, state="normal" if beta else "hidden")
+        self.cases_page.show_retest(beta)
+        self.testmod_page.show_edition()
+
+    def _forget_results(self):
+        """Ergebnisse aus dem alten Mod-Ordner wegräumen. Der offene Fall behält seine Mod-Version."""
+        self.findings, self._scan_old = [], None
+        self.var_loc_stat.set("")
+        self.var_scan_new.set(False)
+        self.chk_scan_new.configure(state="disabled")
+        self.apply_filter()
+        self.audit_page.forget()
+        self.log_page.forget()
+        self.news_page.forget()
+        self._show_edition()
+        self.testmod_page.refresh()
+        self.text_page.refresh()
+        r = self.report_page
+        if not self.case_id(create=False):
+            for k in ("mod_version", "save_start_version"):
+                r.vars[k].set("")
+            r.edition = ""
+            r.fill_auto()
+        elif r.vars["mod_version"].get() not in ("", pages.rp.mod_hash(self.version)):
+            self.var_info.set("Der offene Fall behält seine Mod-Version. Für die neue Fassung bitte einen neuen Fall beginnen.")
+        r.preview()
+
     def _show_mod(self):
         path = self.var_mod.get()
         ok = settings.folder_ok(path, "localisation")
+        if ok and locate.edition(path) == locate.PUBLIC:     # für Beta-Tester bleibt die Zeile, wie sie war
+            hint = self.misfit()
+            self.lbl_mod.configure(text="\n".join(["Öffentliche Fassung"] + ([hint] if hint else [])),
+                                   foreground=self.pal["warn" if hint else "muted"])
+            return
         self.lbl_mod.configure(text=f"Mod: {path}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
                                foreground=self.pal["muted" if ok else "warn"])
 
@@ -2078,6 +2160,7 @@ class App(tk.Tk):
         self.journal.title = self._case_title()
         label = self.testmod_page.RESULT_LABEL
         t, case = self.testmod_page.tm, self.case_id()
+        name = "öffentlichen Fassung" if self.edition == locate.PUBLIC else "Beta"
         out = ["\n\n## AKTUELLER STAND DES FALLS (vom Werkzeug, Zeit " + time.strftime("%d.%m.%Y %H:%M") + ")"]
         if t.exists:
             for s in t.status():
@@ -2090,7 +2173,7 @@ class App(tk.Tk):
                     diff = t.diff(s["rel"])
                 except OSError:
                     diff = ""
-                out.append(f"```diff\n{diff}\n```" if diff else "(noch keine Änderung gegenüber der Beta)")
+                out.append(f"```diff\n{diff}\n```" if diff else f"(noch keine Änderung gegenüber der {name})")
             for key, texts in t.loc_entries().items():
                 m = t.meta("loc", key)
                 if m.get("case") not in ("", None, case):
@@ -2115,7 +2198,7 @@ class App(tk.Tk):
         return (text + "\n\nDiese Ordner darfst du zusätzlich lesen: Debug-Protokoll des Falls "
                 f"({self.journal.case_dir(case)}; zuerst uebersicht.md, dann verlauf.md)"
                 + (f" und Testmod ({t.root})" if t.exists else "")
-                + ". Die Beta im aktuellen Ordner enthält die Änderungen der Testmod NICHT.")
+                + f". Die Dateien der {name} im aktuellen Ordner enthalten die Änderungen der Testmod NICHT.")
 
     # ---------- Rückfrage an Claude ----------
     def _ask_key(self):
@@ -2239,11 +2322,15 @@ class App(tk.Tk):
             self.index = self.search = None                # alte Mod-Dateien nicht weiter benutzen
         if pages.rp.mod_hash(self.version) != ver:
             self.version = read_beta_version(Path(self.var_mod.get()))
-        last = self.cfg.get("last_mod_version", "")
+        public = self.edition == locate.PUBLIC
+        seen = "last_mod_version" + ("_public" if public else "")
+        last = self.cfg.get(seen, "")
         if last != ver:
-            self.cfg["last_mod_version"] = ver
+            self.cfg[seen] = ver
             save_config(self.cfg)
-            if last:
+            if last and public:
+                self.var_info.set(f"Neue Version {ver} der öffentlichen Fassung (vorher {last}).")
+            elif last:
                 self.var_info.set(f"Neue Beta-Version {ver} (vorher {last}) – Reiter „Mod-Versionen“ zeigt, was neu ist, "
                                   "Reiter „Meldungen“, was du bitte nachtestest.")
 

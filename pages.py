@@ -14,6 +14,7 @@ from tkinter import ttk, filedialog, messagebox
 
 import bugsearch
 import cases as cs
+import locate
 import modnews
 import logs
 import osinfo
@@ -60,6 +61,7 @@ class ReportPage:
         self.vars: dict[str, tk.StringVar] = {}
         self._parts: list[str] = []
         self._system: str | None = None
+        self.edition = ""                               # Fassung der Mod, gehört zum Fall
         self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
@@ -80,7 +82,8 @@ class ReportPage:
             fr.grid(row=r, column=0, sticky="ew", pady=2)
             for key in row:
                 ttk.Label(fr, text=labels[key] + ":").pack(side="left", padx=(0, 4))
-                v = tk.StringVar(value=app.cfg.get(f"rep_{key}", "") if key in ("save_start_version", "map") else "")
+                keep = ("map",) if app.edition == locate.PUBLIC else ("save_start_version", "map")
+                v = tk.StringVar(value=app.cfg.get(f"rep_{key}", "") if key in keep else "")
                 self.vars[key] = v
                 if key in self.COMBOS:
                     w = ttk.Combobox(fr, textvariable=v, width=22)
@@ -203,6 +206,7 @@ class ReportPage:
         self.btn_step = ttk.Button(st, text="", style="Accent.TButton", command=self.next_step)
         self.btn_step.pack(side="left", fill="x", expand=True)
         ttk.Button(st, text="↺ von vorn", command=self.reset_steps).pack(side="left", padx=4)
+        self.btn_forum = ttk.Button(hr, text="↗ Forum", command=self.open_forum)     # nur öffentliche Fassung
         self._wait = 0                                  # Sekunden bis zum Ende der Forumssperre
         self._hotkey: winhelp.Hotkey | None = None
         self._bubble: tk.Toplevel | None = None
@@ -331,7 +335,11 @@ class ReportPage:
         copy = self.app.files.base in p.parents         # im Fallordner fehlen die älteren Spielstände der Kampagne
         if not copy and (not self.vars["save_start_version"].get() or getattr(self, "_auto_start", False)):
             start = vs.version_at(Path(self.app.var_mod.get()), vs.campaign_start_time(p))
-            if start:
+            if self.app.edition == locate.PUBLIC:       # Steam merkt sich nicht, wann welche Version da war
+                if self.app.mode != "anfaenger":
+                    self.app.var_info.set("„Spielstand begonnen mit“ lässt sich bei der öffentlichen Fassung nicht ermitteln. "
+                                          "Wenn du es weißt, trag es bitte ein.")
+            elif start:
                 self.vars["save_start_version"].set(start)
                 self._auto_start = True
                 self.app.var_info.set(f"Savegame-Start-Version {start} (Kampagne begonnen um "
@@ -383,6 +391,7 @@ class ReportPage:
         self.var_tested.set(False)
         self.files.clear()
         self._auto_start = False
+        self.edition = ""
         self.preview()
 
     def system_here(self) -> str:
@@ -396,7 +405,10 @@ class ReportPage:
         """Versionen automatisch eintragen."""
         app = self.app
         if not self.vars["mod_version"].get():
+            self.edition = app.edition
             self.vars["mod_version"].set(rp.mod_hash(app.version))
+        elif not self.edition and app.version and self.vars["mod_version"].get() == rp.mod_hash(app.version):
+            self.edition = app.edition                  # Fall aus einer älteren Version des Werkzeugs
         if not self.vars["game_version"].get():
             self.vars["game_version"].set(rp.game_version(Path(app.var_game.get())))
         here = self.system_here()
@@ -414,13 +426,14 @@ class ReportPage:
 
     # ---------- Speichern / Laden (Fälle) ----------
     def export(self) -> dict:
-        return {"vars": {k: v.get() for k, v in self.vars.items()},
+        return {"vars": {k: v.get() for k, v in self.vars.items()}, "edition": self.edition,
                 "txt": {k: t.get("1.0", "end").strip() for k, t in self.txt.items()},
                 "tested": self.var_tested.get(), "saves": [str(p) for p in self.saves],
                 "shots": [str(p) for p in self.shots], "files": [str(p) for p in self.files]}
 
     def import_(self, d: dict):
         self.clear()
+        self.edition = d.get("edition", "") if d.get("edition", "") in rp.EDITIONS else ""
         for k, v in d.get("vars", {}).items():
             if k in self.vars:
                 self.vars[k].set(v)
@@ -609,12 +622,13 @@ class ReportPage:
     def build(self) -> rp.Report:
         v = {k: var.get().strip() for k, var in self.vars.items()}
         for k in ("save_start_version", "map"):
-            self.app.cfg[f"rep_{k}"] = v[k]
+            if k == "map" or self.app.edition == locate.BETA:
+                self.app.cfg[f"rep_{k}"] = v[k]
         log = self._log_path()
         ex = self._game_log_excerpt()
         excerpts = {"game_log_excerpt.txt": ex} if ex else {}
         texts = {k: cs.private(t.get("1.0", "end")) for k, t in self.txt.items()}
-        return rp.Report(**{k: cs.private(x) for k, x in v.items()}, **texts, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
+        return rp.Report(**{k: cs.private(x) for k, x in v.items()}, **texts, edition=self.edition, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
                          fix_tested=self.var_tested.get(), saves=list(self.saves), screenshots=list(self.shots),
                          logs=[log] if log else [], files=list(self.files))
 
@@ -653,6 +667,18 @@ class ReportPage:
                                  "gekürzt – bitte das Feld „Kurzfassung“ ausfüllen" if r.is_short() else "")
         self._flow_parts()
         self._update_step_label()
+        if self.public and not self.btn_forum.winfo_manager():
+            self.btn_forum.pack(side="right")
+        elif not self.public:
+            self.btn_forum.pack_forget()
+
+    @property
+    def public(self) -> bool:
+        """Gehört dieser Bericht ins öffentliche Forum?"""
+        return (self.edition or self.app.edition) == locate.PUBLIC
+
+    def open_forum(self):
+        self.show_post(rp.PUBLIC_FORUM)
 
     # ---------- Status und frühere Fälle ----------
     def _earlier(self) -> list:
@@ -732,7 +758,8 @@ class ReportPage:
     def _update_step_label(self):
         steps, wait = self._steps(), self._wait
         if self._step >= len(steps):
-            self.btn_step.configure(text="✓ Alles kopiert – Tags „Open“ + Bereich setzen, Link zum Beitrag unten eintragen", state="normal")
+            self.btn_step.configure(text="✓ Alles kopiert – passende Tags setzen, Link zum Beitrag unten eintragen" if self.public else
+                                    "✓ Alles kopiert – Tags „Open“ + Bereich setzen, Link zum Beitrag unten eintragen", state="normal")
             return
         label = steps[self._step][0]
         verb = "" if callable(steps[self._step][1]) else "kopieren: "
@@ -821,7 +848,7 @@ class ReportPage:
             b.lbl = tk.Label(b, justify="left", padx=14, pady=8, wraplength=int(420 * self.app.scale), bg=p["field"], fg=p["fg"])
             b.lbl.pack(padx=2, pady=2)
         then = (f"⏳ {self._wait} s warten" if self._wait else f"{self.hotkey_name}: " + tr(nxt)) if nxt else \
-            tr("Letzter Schritt – danach Tags „Open“ + Bereich setzen") + f"  ({self.hotkey_name}: " + tr("schließen") + ")"
+            tr("Letzter Schritt – danach passende Tags setzen" if self.public else "Letzter Schritt – danach Tags „Open“ + Bereich setzen") + f"  ({self.hotkey_name}: " + tr("schließen") + ")"
         lines = ([f"📋 {tr(done)}  →  {tr('Strg + V')}"] if done else []) + ([f"⚠ {tr(self._note)}"] if self._note else [])
         self._bubble.lbl.configure(text="\n".join(lines + [tr(then)]))
         self._bubble.update_idletasks()
@@ -927,10 +954,9 @@ class TestmodPage:
         self.var_state = tk.StringVar()
         ttk.Label(top, textvariable=self.var_state, style="Head.TLabel").pack(side="left")
         ttk.Button(top, text="Testmod einrichten", command=self.setup).pack(side="right")
-        ttk.Label(page, style="Muted.TLabel", wraplength=1400, justify="left",
-                  text="Ablauf: Vorschläge der Analyse übernehmen oder selbst ändern → im Spiel testen (Playlist "
-                       "„STNH Test“: New Horizons Beta Testing, darunter STNH Testfixes) → Ergebnis markieren "
-                       "(✓ / ✗) → „→ Bugreport“. Die STNH-Beta bleibt unverändert.").pack(anchor="w", pady=(4, 8))
+        self.lbl_how = ttk.Label(page, style="Muted.TLabel", wraplength=1400, justify="left")
+        self.lbl_how.pack(anchor="w", pady=(4, 8))
+        self.show_edition()
 
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
@@ -1124,6 +1150,16 @@ class TestmodPage:
         return sorted(names - found)
 
     # ---------- Einrichten / Dateien ----------
+    def show_edition(self):
+        """Ablauf mit den Namen aus dem Launcher."""
+        self.lbl_how.configure(text="Ablauf: Vorschläge der Analyse übernehmen oder selbst ändern → im Spiel testen (Playlist "
+                               "„STNH Test“: Star Trek: New Horizons, darunter STNH Testfixes public) → Ergebnis markieren "
+                               "(✓ / ✗) → „→ Bugreport“. Die öffentliche Fassung bleibt unverändert."
+                               if self.app.edition == locate.PUBLIC else
+                               "Ablauf: Vorschläge der Analyse übernehmen oder selbst ändern → im Spiel testen (Playlist "
+                               "„STNH Test“: New Horizons Beta Testing, darunter STNH Testfixes) → Ergebnis markieren "
+                               "(✓ / ✗) → „→ Bugreport“. Die STNH-Beta bleibt unverändert.")
+
     def setup(self):
         from report import game_version
         t = self.tm
@@ -1131,9 +1167,9 @@ class TestmodPage:
             return
         t.setup(game_version(Path(self.app.var_game.get())))
         self.refresh()
-        messagebox.showinfo("Testmod", f"Angelegt:\n{t.root}\n{t.mods_dir / (tm.FOLDER + '.mod')}\n\n"
+        messagebox.showinfo("Testmod", f"Angelegt:\n{t.root}\n{t.mods_dir / (t.folder + '.mod')}\n\n"
                                        "Jetzt im Paradox-Launcher eine Playlist „STNH Test“ anlegen:\n"
-                                       "1. New Horizons Beta Testing\n2. STNH Testfixes (lokal)")
+                                       f"1. {t.base_mod_name}\n2. {t.name}")
 
     def _ensure(self) -> bool:
         if not self.tm.exists:
@@ -1242,7 +1278,8 @@ class TestmodPage:
             return
         self.var_de.set(de.text if de else "")
         self.var_en.set(en.text if en else "")
-        self.var_src.set("In den Feldern: Original aus STNH (Beta-Stand, ohne Testmod)")
+        self.var_src.set("In den Feldern: Original aus STNH (öffentliche Fassung, ohne Testmod)" if self.app.edition == locate.PUBLIC else
+                         "In den Feldern: Original aus STNH (Beta-Stand, ohne Testmod)")
 
     def _similar_keys(self, key: str) -> list[str]:
         import difflib
@@ -1563,6 +1600,15 @@ class NewsPage:
         ttk.Label(right, text="Unterschied (- alt, + neu)", style="Head.TLabel").pack(anchor="w")
         self.txt = app._textbox(right)
         self.txt.master.pack(fill="both", expand=True)
+
+    def forget(self):
+        """Vergleich gehört zu einem anderen Mod-Ordner."""
+        self.commits, self.changes = [], []
+        for c in (self.cmb_old, self.cmb_new):
+            c.configure(values=[])
+            c.set("")
+        self.app._set_text(self.txt, "")
+        self.fill()
 
     def refresh(self):
         """Versionsliste laden; Vorgabe: zuletzt installierte Version -> aktuelle."""

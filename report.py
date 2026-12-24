@@ -1,5 +1,5 @@
 """
-Bugreport für das STNH-Beta-Forum auf Discord zusammenbauen (ohne Bot, ohne externe Dienste).
+Bugreport für die STNH-Foren (Beta und öffentlich) auf Discord zusammenbauen (ohne Bot, ohne externe Dienste).
 
 Vorlage des Forums:
   Titel:  [MOD-VERSION] - Kurzer Titel
@@ -98,10 +98,15 @@ def mod_hash(beta_version: str) -> str:
 # Bericht
 # --------------------------------------------------------------------------
 
+EDITIONS = {"beta": "Beta", "public": "Public (Steam Workshop)"}
+PUBLIC_FORUM = "https://discord.com/channels/265897918752489472/1086291862945546300"      # stnh_bugs_forum
+
+
 @dataclass
 class Report:
     title: str = ""
     mod_version: str = ""
+    edition: str = ""           # beta oder public, leer bei Fällen aus älteren Versionen
     game_version: str = ""
     save_start_version: str = ""
     system: str = ""            # Betriebssystem, siehe osinfo.py
@@ -137,6 +142,7 @@ class Report:
             line("Game Version", self.game_version),
             line("Savegame-Start-Version", self.save_start_version),
             line("Report-Version", self.mod_version),
+            line("Mod Edition", EDITIONS.get(self.edition, "")),
             line("OS", self.system),
             line("Area", self.area),
             line("Empire / Year / Map", " / ".join(x for x in (clean_game_text(self.empire), self.year, self.map) if x)),

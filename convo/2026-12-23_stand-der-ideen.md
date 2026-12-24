@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Grinsel: Punkt unter „Als Nächstes“)
+Status: offen (Spock: entscheidet, was als Nächstes kommt)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,9 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-| Nr. | Punkt | Was | Stand |
-|---|---|---|---|
-| 1 | G13 | Werkzeug auch für Spieler der öffentlichen Fassung aus dem Steam-Workshop, vor allem im Anfänger-Modus | freigegeben, siehe unten |
+Zurzeit nichts. Spock gibt neue Punkte frei.
 
 ### Später
 
@@ -89,6 +87,7 @@ Verworfenem immer mit Grund.
 | G8 | ⚙ Einstellungen: Sprache, Design und Ordner an einer Stelle, auch im Anfänger-Modus | 1.25.0 |
 | F6 | Anfänger-Modus: getippter Text bleibt beim Wechsel der Stufe und beim Schließen erhalten | 1.25.1 |
 | G12 | Absturzbericht: alte Einträge löschen, Version bei jedem Programmfehler | 1.26.0 |
+| G13 | Beta oder öffentliche Fassung aus dem Steam-Workshop: wählen, finden, getrennt vergleichen, Bericht und Discord-Schritte passend | 1.28.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

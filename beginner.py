@@ -13,7 +13,9 @@ from tkinter import filedialog, ttk
 
 import bugsearch
 import cases as cs
+import locate
 import report as rp
+import settings
 from lang import tr
 
 STEPS = ("Was ist passiert?", "Das wurde gefunden", "Bericht prüfen", "Nach Discord")
@@ -51,9 +53,13 @@ class BeginnerPage(ttk.Frame):
 
         # --- 0 Einrichtung, nur wenn etwas fehlt
         self.box_setup = ttk.Frame(body)
-        ttk.Label(self.box_setup, style="Head.TLabel", text="Einrichtung: Diese Ordner wurden nicht gefunden").pack(anchor="w")
+        self.row_edition = ttk.Frame(self.box_setup)         # nur beim ersten Start, wenn beide Fassungen da sind
+        ttk.Label(self.row_edition, text="Welche Fassung der Mod spielst du?", style="Head.TLabel").pack(side="left", padx=(0, 10))
+        for ed, text in settings.EDITIONS.items():
+            ttk.Button(self.row_edition, text=text, command=lambda e=ed: self._edition(e)).pack(side="left", padx=4)
+        self.lbl_missing = ttk.Label(self.box_setup, style="Head.TLabel", text="Einrichtung: Diese Ordner wurden nicht gefunden")
         self._setup_rows = []
-        for var, text in ((app.var_mod, "STNH-Beta (Ordner mit common, events, localisation)"), (app.var_game, "Stellaris")):
+        for var, text in ((app.var_mod, "STNH (Ordner mit common, events, localisation)"), (app.var_game, "Stellaris")):
             row = ttk.Frame(self.box_setup)
             ttk.Label(row, text=text).pack(side="left")
             ttk.Button(row, text="Ordner wählen …", command=lambda v=var: self._pick(v)).pack(side="left", padx=8)
@@ -119,10 +125,9 @@ class BeginnerPage(ttk.Frame):
 
         # --- 4 Nach Discord
         p = self.pages[3]
-        ttk.Label(p, justify="left", wraplength=wrap,
-                  text="1. In Discord das Beta-Forum öffnen.\n2. Den Knopf drücken, in Discord mit Strg + V einfügen, wieder den Knopf drücken. "
-                       "Er sagt immer, was gerade kopiert ist.\n3. Zuerst kommen Suchwörter: Gibt es den Fehler schon, dort antworten statt "
-                       "neu melden.").pack(anchor="w")
+        self.lbl_where = ttk.Label(p, justify="left", wraplength=wrap)
+        self.lbl_where.pack(anchor="w")
+        self.btn_forum = ttk.Button(p, text="↗ stnh_bugs_forum in Discord öffnen", command=r.open_forum)     # nur öffentliche Fassung
         row = ttk.Frame(p)
         row.pack(fill="x", pady=14)
         self.btn_step = ttk.Button(row, style="Accent.TButton", command=r.next_step)
@@ -151,6 +156,11 @@ class BeginnerPage(ttk.Frame):
         self.app._pick(var)
         self.app._paths()                               # merkt sich die Ordner
         self.go(0)
+
+    def _edition(self, ed: str):
+        if self.app.set_edition(ed):
+            self.app.var_info.set("Ändern kannst du das jederzeit unter ⚙ Einstellungen.")
+            self.go(0)
 
     def _pick_image(self):
         f = filedialog.askopenfilename(filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp")])
@@ -190,16 +200,34 @@ class BeginnerPage(ttk.Frame):
             p.pack_forget()
         self.box_setup.pack_forget()
         missing = self.missing()
-        if missing and self.step == 0:
-            for _, row in self._setup_rows:
+        ask = self.app.cfg.get("ask_edition")
+        if (missing or ask) and self.step == 0:
+            for row in (self.row_edition, self.lbl_missing, *(row for _, row in self._setup_rows)):
                 row.pack_forget()
+            if ask:
+                self.row_edition.pack(anchor="w", pady=2)
+            if missing:
+                self.lbl_missing.pack(anchor="w")
             for row in missing:
                 row.pack(anchor="w", pady=2)
             self.box_setup.pack(fill="x", pady=(0, 14))
         self.pages[self.step].pack(fill="both", expand=True)
         if self.step == 2:
             self._show_report()
+        if self.step == 3:
+            self._show_where()
         self._label()
+
+    def _show_where(self):
+        """Schritte für Discord mit dem richtigen Forum."""
+        public = self.app.report_page.public
+        self.lbl_where.configure(text=("1. In Discord stnh_bugs_forum öffnen.\n" if public else "1. In Discord das Beta-Forum öffnen.\n")
+                                 + "2. Den Knopf drücken, in Discord mit Strg + V einfügen, wieder den Knopf drücken. "
+                                   "Er sagt immer, was gerade kopiert ist.\n3. Zuerst kommen Suchwörter: Gibt es den Fehler schon, dort "
+                                   "antworten statt neu melden.")
+        self.btn_forum.pack_forget()
+        if public:
+            self.btn_forum.pack(anchor="w", pady=(10, 0), after=self.lbl_where)
 
     def _label(self):
         self.var_steps.set("   ".join(("● " if i == self.step else "○ ") + f"{i + 1}. {tr(s)}" for i, s in enumerate(STEPS)))
@@ -226,7 +254,10 @@ class BeginnerPage(ttk.Frame):
                 app.var_info.set("Bitte Titel und Beschreibung ausfüllen.")
                 return
             if self.missing() and not (Path(app.var_mod.get() or "?") / "localisation").is_dir():
-                app.var_info.set("Bitte zuerst den Ordner der STNH-Beta wählen.")
+                app.var_info.set("Bitte zuerst den Ordner der Mod wählen.")
+                return
+            if app.cfg.get("ask_edition"):
+                app.var_info.set("Bitte oben wählen, welche Fassung der Mod du spielst.")
                 return
             self._to_app(text)
             self.go(1)
@@ -331,6 +362,8 @@ class BeginnerPage(ttk.Frame):
                  yes + tr(f"Spielversion: {r.vars['game_version'].get()}") if r.vars["game_version"].get() else no + tr("Spielversion unbekannt"),
                  yes + tr("error.log kommt in den Anhang") if log else no + tr("Kein error.log gefunden"),
                  yes + tr("Screenshot kommt in den Anhang") if r.shots else no + tr("Kein Screenshot")]
+        if app.edition == locate.PUBLIC and app.misfit():
+            lines.append(tr(app.misfit()))
         if early := cs.earlier_text(r._earlier()):
             lines += ["", "⚠ " + tr(early)]
         self.lbl_found.configure(text="\n".join(lines))

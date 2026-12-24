@@ -70,6 +70,14 @@ class AuditPage:
         self.cmb.configure(values=[tr(k) for k in self.kinds])
         self.cmb.current(max(i, 0))
 
+    def forget(self):
+        """Ergebnis gehört zu einem anderen Mod-Ordner."""
+        self.issues, self._old = [], None
+        self.var_new.set(False)
+        self.chk_new.configure(state="disabled")
+        self.var_info.set("")
+        self.fill()
+
     # ---------- Prüfen ----------
     def run(self):
         app, (mod, game) = self.app, self.app._paths()

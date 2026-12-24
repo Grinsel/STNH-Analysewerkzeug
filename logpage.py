@@ -80,6 +80,12 @@ class LogPage:
         pan.add(self.txt.master, weight=1)
 
     # ---------- Auswerten ----------
+    def forget(self):
+        """Ergebnis gehört zu einem anderen Mod-Ordner."""
+        self.res = None
+        self.var_info.set("")
+        self.fill()
+
     def _log_dir(self) -> Path:
         return Path(self.app.cfg.get("log_dir", ""))
 
@@ -103,12 +109,12 @@ class LogPage:
             return
         path, folder, mod = self._files[i], self._log_dir(), Path(app.var_mod.get())
         app.check_mod_version()
-        installed = rp.mod_hash(app.version)
+        installed, played = rp.mod_hash(app.version), app.played()
         app._set_busy(True, "Werte error.log aus …")
 
         def work():
             try:
-                res = el.evaluate(path, folder, app.stands, el.LogVersions(mod, installed))
+                res = el.evaluate(path, folder, app.stands, el.LogVersions(mod, installed, played))
                 app.q.put(("callback", lambda: self._done(res)))
             except Exception as exc:  # noqa: BLE001
                 app.q.put(("error", f"error.log nicht lesbar: {exc}"))

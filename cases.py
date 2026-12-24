@@ -75,6 +75,7 @@ class Case:
     since: str = ""             # Mod-Version der Meldung oder des letzten Nachtests
     files: frozenset = frozenset()                          # Dateien, um die es im Fall geht
     localisation: bool = False  # reine Textkorrektur
+    edition: str = ""           # beta oder public, leer bei älteren Fällen
 
     @property
     def archived(self) -> bool:
@@ -156,7 +157,8 @@ class CaseIndex:
                 self._seen[f] = (stamp, Case(f.stem, title, d.get("status", ""), d.get("link", ""), d.get("verdict", ""),
                                              case_names(d), f,
                                              d.get("retested") or d.get("bugreport", {}).get("vars", {}).get("mod_version", ""),
-                                             case_files(d), what.startswith("localisation/")))
+                                             case_files(d), what.startswith("localisation/"),
+                                             d.get("bugreport", {}).get("edition", "")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None
         return self._seen[f][1]

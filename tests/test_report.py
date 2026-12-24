@@ -14,6 +14,14 @@ import winhelp  # noqa: E402
 LONG = "The event window shows an empty name. " * 80
 
 
+class Edition(unittest.TestCase):
+    def test_only_one_line_differs(self):
+        beta, public, old = (rp.Report(title="T", mod_version="abc", problem="P", edition=e).body() for e in ("beta", "public", ""))
+        self.assertIn("**Mod Edition:** Beta\n", beta)
+        self.assertEqual(beta.replace("**Mod Edition:** Beta", "**Mod Edition:** Public (Steam Workshop)"), public)
+        self.assertEqual(old, beta.replace("**Mod Edition:** Beta\n", ""))        # alte Fälle bleiben, wie sie waren
+
+
 class ShortPost(unittest.TestCase):
     def test_small_report_stays_as_it_is(self):
         full = rp.Report(title="T", problem="Short.", fix="a = b")

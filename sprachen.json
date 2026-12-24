@@ -2787,10 +2787,6 @@
   "en": "Setup: these folders were not found",
   "fi": "Käyttöönotto: näitä kansioita ei löytynyt"
  },
- "STNH-Beta (Ordner mit common, events, localisation)": {
-  "en": "STNH beta (folder with common, events, localisation)",
-  "fi": "STNH-beta (kansio, jossa on common, events, localisation)"
- },
  "Ordner wählen …": {
   "en": "Choose folder …",
   "fi": "Valitse kansio …"
@@ -2862,10 +2858,6 @@
  "Bitte Titel und Beschreibung ausfüllen.": {
   "en": "Please fill in the title and the description.",
   "fi": "Täytä otsikko ja kuvaus."
- },
- "Bitte zuerst den Ordner der STNH-Beta wählen.": {
-  "en": "Please choose the STNH beta folder first.",
-  "fi": "Valitse ensin STNH-betan kansio."
  },
  "Suche läuft … Beim ersten Mal dauert das etwas länger.": {
   "en": "Searching … The first time takes a little longer.",
@@ -3530,5 +3522,89 @@
  "Die Einträge ließen sich nicht löschen.": {
   "en": "The entries could not be deleted.",
   "fi": "Merkintöjä ei voitu poistaa."
+ },
+ "STNH (Ordner mit common, events, localisation)": {
+  "en": "STNH (folder with common, events, localisation)",
+  "fi": "STNH (kansio, jossa common, events, localisation)"
+ },
+ "Bitte zuerst den Ordner der Mod wählen.": {
+  "en": "Please choose the mod folder first.",
+  "fi": "Valitse ensin modin kansio."
+ },
+ "Fassung der Mod": {
+  "en": "Version of the mod",
+  "fi": "Modin versio"
+ },
+ "Beta": {
+  "en": "Beta",
+  "fi": "Beta"
+ },
+ "Öffentliche Fassung (Steam-Workshop)": {
+  "en": "Public version (Steam Workshop)",
+  "fi": "Julkinen versio (Steam Workshop)"
+ },
+ "Öffentliche Fassung": {
+  "en": "Public version",
+  "fi": "Julkinen versio"
+ },
+ "Welche Fassung der Mod spielst du?": {
+  "en": "Which version of the mod do you play?",
+  "fi": "Mitä modin versiota pelaat?"
+ },
+ "Bitte oben wählen, welche Fassung der Mod du spielst.": {
+  "en": "Please choose above which version of the mod you play.",
+  "fi": "Valitse yltä, mitä modin versiota pelaat."
+ },
+ "Ändern kannst du das jederzeit unter ⚙ Einstellungen.": {
+  "en": "You can change this at any time under ⚙ Settings.",
+  "fi": "Voit vaihtaa tämän milloin tahansa kohdassa ⚙ Asetukset."
+ },
+ "⚠ Dein Spiel hat Version {}, die Mod ist für {} gemacht.": {
+  "en": "⚠ Your game is version {}, the mod is made for {}.",
+  "fi": "⚠ Pelisi versio on {}, modi on tehty versiolle {}."
+ },
+ "Neue Version {} der öffentlichen Fassung (vorher {}).": {
+  "en": "New version {} of the public mod (before: {}).",
+  "fi": "Julkisen version uusi versio {} (aiemmin {})."
+ },
+ "Der offene Fall behält seine Mod-Version. Für die neue Fassung bitte einen neuen Fall beginnen.": {
+  "en": "The open case keeps its mod version. Please start a new case for the other version.",
+  "fi": "Avoin tapaus säilyttää modiversionsa. Aloita uusi tapaus toista versiota varten."
+ },
+ "Ablauf: Vorschläge der Analyse übernehmen oder selbst ändern → im Spiel testen (Playlist „STNH Test“: Star Trek: New Horizons, darunter STNH Testfixes public) → Ergebnis markieren (✓ / ✗) → „→ Bugreport“. Die öffentliche Fassung bleibt unverändert.": {
+  "en": "How to: accept the suggestions of the analysis or edit yourself → test in the game (playlist ‘STNH Test’: Star Trek: New Horizons, below it STNH Testfixes public) → mark the result (✓ / ✗) → ‘→ Bug report’. The public version itself is not changed.",
+  "fi": "Näin: hyväksy analyysin ehdotukset tai muokkaa itse → testaa pelissä (soittolista ”STNH Test”: Star Trek: New Horizons, sen alla STNH Testfixes public) → merkitse tulos (✓ / ✗) → ”→ Vikaraportti”. Julkinen versio pysyy muuttumattomana."
+ },
+ "Angelegt:\n{}\n{}\n\nJetzt im Paradox-Launcher eine Playlist „STNH Test“ anlegen:\n1. Star Trek: New Horizons\n2. STNH Testfixes public (lokal)": {
+  "en": "Created:\n{}\n{}\n\nNow create a playlist ‘STNH Test’ in the Paradox Launcher:\n1. Star Trek: New Horizons\n2. STNH Testfixes public (lokal)",
+  "fi": "Luotu:\n{}\n{}\n\nLuo nyt Paradox Launcherissa soittolista ”STNH Test”:\n1. Star Trek: New Horizons\n2. STNH Testfixes public (lokal)"
+ },
+ "1. In Discord stnh_bugs_forum öffnen.\n2. Den Knopf drücken, in Discord mit Strg + V einfügen, wieder den Knopf drücken. Er sagt immer, was gerade kopiert ist.\n3. Zuerst kommen Suchwörter: Gibt es den Fehler schon, dort antworten statt neu melden.": {
+  "en": "1. Open stnh_bugs_forum in Discord.\n2. Press the button, paste into Discord with Ctrl + V, press the button again. It always says what has been copied.\n3. Search words come first: if the bug already exists, reply there instead of reporting it again.",
+  "fi": "1. Avaa stnh_bugs_forum Discordissa.\n2. Paina painiketta, liitä Discordiin näppäimillä Ctrl + V ja paina painiketta uudelleen. Se kertoo aina, mitä on kopioitu.\n3. Ensin tulevat hakusanat: jos virhe on jo ilmoitettu, vastaa siihen uuden ilmoituksen sijaan."
+ },
+ "↗ Forum": {
+  "en": "↗ Forum",
+  "fi": "↗ Foorumi"
+ },
+ "↗ stnh_bugs_forum in Discord öffnen": {
+  "en": "↗ Open stnh_bugs_forum in Discord",
+  "fi": "↗ Avaa stnh_bugs_forum Discordissa"
+ },
+ "✓ Alles kopiert – passende Tags setzen, Link zum Beitrag unten eintragen": {
+  "en": "✓ Everything copied – set matching tags, enter the link to the post below",
+  "fi": "✓ Kaikki kopioitu – aseta sopivat tunnisteet ja kirjoita viestin linkki alle"
+ },
+ "Letzter Schritt – danach passende Tags setzen": {
+  "en": "Last step – then set matching tags",
+  "fi": "Viimeinen vaihe – aseta sitten sopivat tunnisteet"
+ },
+ "„Spielstand begonnen mit“ lässt sich bei der öffentlichen Fassung nicht ermitteln. Wenn du es weißt, trag es bitte ein.": {
+  "en": "With the public version, “Save started with” cannot be determined. If you know it, please enter it.",
+  "fi": "Julkisessa versiossa tallennuksen aloitusversiota ei voi selvittää. Jos tiedät sen, kirjoita se."
+ },
+ "In den Feldern: Original aus STNH (öffentliche Fassung, ohne Testmod)": {
+  "en": "In the fields: original from STNH (public version, without test mod)",
+  "fi": "Kentissä: alkuperäinen STNH:sta (julkinen versio, ilman testimodia)"
  }
 }
