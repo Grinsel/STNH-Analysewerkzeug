@@ -1,6 +1,7 @@
 """Tests für Vorschläge. Start: python -m unittest discover tests"""
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
@@ -54,6 +55,17 @@ class Suggestions(unittest.TestCase):
         self.assertEqual(sg.income_lines(st), [
             ("energy", "energy: +119.5 per month (income 300, expenses 180.5; year 2250)"),
             ("food", "food: +6 per month (income 10, expenses 0, trade -4; year 2250)")])
+
+    def test_names_as_the_empire_sees_them(self):
+        texts = {"sr_crew": "Trained Officers", "sr_crew_psionic_consensus": "§YBio-Forms§!", "energy": "Energy", "sr_x": "£x£ $sr_crew$ X"}
+        index = types.SimpleNamespace(entries={"english": {k: types.SimpleNamespace(text=v) for k, v in texts.items()}})
+        st = savediff.State(Path("x"), date="2250.03.01", budget={k: (3.0, 1.0, 0.0) for k in ("sr_crew", "energy", "sr_x", "sr_new")})
+        self.assertEqual(sg.resource_names(st, index), {"sr_crew": "Trained Officers", "energy": "Energy", "sr_x": "Trained Officers X"})
+        st.values["Regierung"] = {"authority": "auth_psionic_consensus"}
+        names = sg.resource_names(st, index)
+        self.assertEqual(names["sr_crew"], "Bio-Forms")
+        self.assertEqual([line.split(":")[0] for _, line in sg.income_lines(st, names)],
+                         ["Bio-Forms (sr_crew)", "Energy", "Trained Officers X (sr_x)", "sr_new"])
 
 
 if __name__ == "__main__":

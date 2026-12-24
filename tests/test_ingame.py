@@ -1,4 +1,5 @@
 """Tests für „Kommt das Bauteil im Spiel vor?“. Start: python -m unittest discover tests"""
+import json
 import os
 import sys
 import tempfile
@@ -43,6 +44,29 @@ class InGame(unittest.TestCase):
         self.assertIn("a/2.sav, Spieljahr 2250", ingame.verdict("GUN_4", seen, {})[1])
         self.assertEqual(ingame.verdict("GUN_9", seen, {"GUN_9": "Grund"}), (ingame.NO, "Grund"))
         self.assertEqual(ingame.verdict("GUN_8", seen, {})[0], ingame.OPEN)
+
+    def test_single_save_can_be_chosen(self):
+        store, always = self.root / "bauteile.json", lambda names, when: True
+        saves = [self.save(f"p{n}/1.sav", [f"GUN_{n}", "GUN_X"], when=n + 1) for n in range(14)]
+        seen = ingame.Seen(store)
+        self.assertEqual((seen.update(saves, always), seen.update(saves, always)), (12, 2))
+        got = seen.recent()
+        self.assertEqual([Path(p).parent.name for p, _ in got], [f"p{n}" for n in range(13, 3, -1)])     # die letzten 10
+        newest = got[0][0]
+        self.assertEqual(ingame.verdict("GUN_13", seen, {}, newest)[0], ingame.YES)
+        self.assertEqual(ingame.verdict("GUN_5", seen, {}, newest)[0], ingame.OPEN)
+        self.assertEqual(ingame.verdict("GUN_5", seen, {})[0], ingame.YES)                               # „Alle“ wie bisher
+        self.assertEqual(ingame.verdict("GUN_1", seen, {})[0], ingame.YES)                               # auch ältere als die letzten 10
+        self.assertEqual((seen.where("GUN_13", newest), seen.where("GUN_5", newest), seen.where("GUN_99")), ("2250", "", ""))
+        self.assertEqual(seen.where("GUN_1"), "2250")
+
+    def test_list_from_an_older_version_is_filled_up(self):
+        store, always = self.root / "bauteile.json", lambda names, when: True
+        saves = [self.save("a/1.sav", ["GUN_1"], when=5)]
+        store.write_text(json.dumps({"names": {"gun_1": "a/1.sav, Spieljahr 2250"}, "read": {str(saves[0]): {"when": 5, "mine": True}}}), encoding="utf-8")
+        seen = ingame.Seen(store)
+        self.assertEqual((seen.recent(), seen.where("GUN_1")), ([], "a/1.sav, Spieljahr 2250"))
+        self.assertEqual((seen.update(saves, always), len(seen.recent()), seen.update(saves, always)), (1, 1, 0))
 
     def test_editions_stay_apart(self):
         check = ingame.belongs({"New Horizons Beta Testing"}, {"Star Trek: New Horizons"}, lambda when: when > 10)

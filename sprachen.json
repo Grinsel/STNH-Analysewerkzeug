@@ -467,17 +467,9 @@
   "en": "Search terms:",
   "fi": "Hakusanat:"
  },
- "Leer lassen = Begriffe werden aus der Beschreibung gezogen. Mit Komma trennen.": {
-  "en": "Leave empty = terms are taken from the description. Separate with commas.",
-  "fi": "Jätä tyhjäksi = sanat poimitaan kuvauksesta. Erota pilkuilla."
- },
  "Auftrag an die KI:": {
   "en": "Task for the AI:",
   "fi": "Tehtävä tekoälylle:"
- },
- "Optional, z. B. „Prüfe, ob die Technologien in der Option wirklich vergeben werden“. Geht nur an die KI (Analyse und Gegenprüfung) – nicht in die Suche und nicht in den Bugreport. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.": {
-  "en": "Optional, e.g. ‘Check whether the technologies in the option are really granted’. Only goes to the AI (analysis and cross-check) – not into the bug report. Keys named here are used in the search. Alternatively start a line in the description with ‘Auftrag:’.",
-  "fi": "Valinnainen, esim. ”Tarkista, annetaanko vaihtoehdon teknologiat todella”. Menee vain tekoälylle (analyysi ja ristiintarkistus) – ei vikaraporttiin. Tässä mainittuja avaimia käytetään haussa. Vaihtoehtoisesti aloita kuvauksen rivi sanalla ”Auftrag:”."
  },
  "Das ist ein komplexes Thema – direkt mit Claude, ohne lokale KI": {
   "en": "This is a complex topic – straight to Claude, without the local AI",
@@ -3591,14 +3583,6 @@
   "en": "↗ Open stnh_bugs_forum in Discord",
   "fi": "↗ Avaa stnh_bugs_forum Discordissa"
  },
- "✓ Alles kopiert – passende Tags setzen, Link zum Beitrag unten eintragen": {
-  "en": "✓ Everything copied – set matching tags, enter the link to the post below",
-  "fi": "✓ Kaikki kopioitu – aseta sopivat tunnisteet ja kirjoita viestin linkki alle"
- },
- "Letzter Schritt – danach passende Tags setzen": {
-  "en": "Last step – then set matching tags",
-  "fi": "Viimeinen vaihe – aseta sitten sopivat tunnisteet"
- },
  "„Spielstand begonnen mit“ lässt sich bei der öffentlichen Fassung nicht ermitteln. Wenn du es weißt, trag es bitte ein.": {
   "en": "With the public version, “Save started with” cannot be determined. If you know it, please enter it.",
   "fi": "Julkisessa versiossa tallennuksen aloitusversiota ei voi selvittää. Jos tiedät sen, kirjoita se."
@@ -3978,5 +3962,189 @@
  "Bilder geprüft: {} fehlen sicher, {} bitte prüfen.": {
   "en": "Images checked: {} certainly missing, {} please check.",
   "fi": "Kuvat tarkistettu: {} puuttuu varmasti, {} tarkistettava."
+ },
+ "Leer lassen = Begriffe werden aus Beschreibung und Auftrag gezogen. Mit Komma trennen.": {
+  "en": "Leave empty = terms are taken from the description and the task. Separate with commas.",
+  "fi": "Jätä tyhjäksi = hakusanat otetaan kuvauksesta ja tehtävästä. Erota pilkuilla."
+ },
+ "Optional, z. B. „Prüfe, ob die Technologien in der Option wirklich vergeben werden“. Geht an die KI (Analyse und Gegenprüfung) und in die Suche, nicht in den Bugreport. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.": {
+  "en": "Optional, e.g. ‘Check whether the technologies in the option are really granted’. Goes to the AI (analysis and cross-check) and into the search, not into the bug report. Alternatively start a line in the description with ‘Auftrag:’.",
+  "fi": "Valinnainen, esim. ”Tarkista, annetaanko vaihtoehdon teknologiat todella”. Menee tekoälylle (analyysi ja ristiintarkistus) ja hakuun, ei vikaraporttiin. Vaihtoehtoisesti aloita kuvauksen rivi sanalla ”Auftrag:”."
+ },
+ "Belege fehlen: Die lokale KI hat keine Ursache gefunden. Unten steht, was als Nächstes zu prüfen ist. Das kommt nicht in den Bugreport.": {
+  "en": "Evidence missing: The local AI found no cause. Below is what to check next. This does not go into the bug report.",
+  "fi": "Todisteet puuttuvat: Paikallinen tekoäly ei löytänyt syytä. Alla lukee, mitä seuraavaksi pitää tarkistaa. Tämä ei mene vikaraporttiin."
+ },
+ "Belege fehlen": {
+  "en": "Evidence missing",
+  "fi": "Todisteet puuttuvat"
+ },
+ "Gespielt im": {
+  "en": "Game mode",
+  "fi": "Pelimuoto"
+ },
+ "Einzelspieler": {
+  "en": "Singleplayer",
+  "fi": "Yksinpeli"
+ },
+ "Mehrspieler": {
+  "en": "Multiplayer",
+  "fi": "Moninpeli"
+ },
+ "error.log fehlt. Im Mehrspieler gibt es keine Konsole und damit keine Event-ID, das Log hilft dort am meisten": {
+  "en": "error.log is missing. Multiplayer has no console and so no event ID, the log helps most there",
+  "fi": "error.log puuttuu. Moninpelissä ei ole konsolia eikä siis tapahtumatunnusta, siellä loki auttaa eniten"
+ },
+ "Im Mehrspieler gibt es keine Konsole und darum keine Event-ID. Ein Text aus dem Fenster genügt, das error.log hängt das Werkzeug von selbst an.": {
+  "en": "Multiplayer has no console, so there is no event ID. A text from the window is enough, the tool attaches the error.log by itself.",
+  "fi": "Moninpelissä ei ole konsolia eikä siksi tapahtumatunnusta. Ikkunan teksti riittää, työkalu liittää error.login itse."
+ },
+ "Hinweis: Kein Event und keine Auslösekette gefunden – besser error.log auswerten (Reiter „Log-Fehler“) oder Claude nehmen.": {
+  "en": "Note: No event and no trigger chain found – better evaluate the error.log (tab ‘Log errors’) or use Claude.",
+  "fi": "Huomio: Tapahtumaa tai laukaisuketjua ei löytynyt – tarkista mieluummin error.log (välilehti ”Lokivirheet”) tai käytä Claudea."
+ },
+ "Einnahmen aus Spielstand": {
+  "en": "Income from save",
+  "fi": "Tulot tallennuksesta"
+ },
+ "Bitte die Rohstoffe wählen, die in den Vorschlag sollen.": {
+  "en": "Please choose the resources for the suggestion.",
+  "fi": "Valitse resurssit, jotka tulevat ehdotukseen."
+ },
+ "Anklicken wählt aus, noch ein Klick wählt ab. Mehrere gehen auf einmal.": {
+  "en": "A click selects, another click deselects. You can choose several at once.",
+  "fi": "Napsautus valitsee, toinen napsautus poistaa valinnan. Voit valita useita kerralla."
+ },
+ "Einfügen": {
+  "en": "Insert",
+  "fi": "Lisää"
+ },
+ "Abbrechen": {
+  "en": "Cancel",
+  "fi": "Peruuta"
+ },
+ "💡 Kein Fehler? Neuer Vorschlag": {
+  "en": "💡 Not a bug? New suggestion",
+  "fi": "💡 Ei virhe? Uusi ehdotus"
+ },
+ "Kopiert. In Discord einfügen und senden, danach hier weiter mit der nächsten Nachricht.": {
+  "en": "Copied. Paste and send it in Discord, then continue here with the next message.",
+  "fi": "Kopioitu. Liitä ja lähetä Discordissa ja jatka sitten tässä seuraavalla viestillä."
+ },
+ "Kopiert. So geht es weiter: 1. In Discord einfügen und senden.  2. Rechtsklick auf den Beitrag → Thread erstellen. Das muss nicht sein, aber so lässt sich der Vorschlag besser verfolgen.  3. Unten den Link eintragen.": {
+  "en": "Copied. Next steps: 1. Paste and send it in Discord.  2. Right-click the post → Create Thread. This is optional, but makes the suggestion easier to follow.  3. Enter the link below.",
+  "fi": "Kopioitu. Näin jatketaan: 1. Liitä ja lähetä Discordissa.  2. Napsauta viestiä hiiren oikealla → Luo ketju. Tämä ei ole pakollista, mutta ehdotusta on helpompi seurata.  3. Lisää linkki alle."
+ },
+ "Vorschlag gespeichert. Du findest ihn unter „Mehr Funktionen …“ im Reiter „Meldungen“.": {
+  "en": "Suggestion saved. You find it under ‘More features …’ in the tab ‘Reports’.",
+  "fi": "Ehdotus tallennettu. Löydät sen kohdasta ”Lisää toimintoja …” välilehdeltä ”Ilmoitukset”."
+ },
+ "„Im Spiel?“ laut Spielstand:": {
+  "en": "‘In game?’ according to save:",
+  "fi": "”Pelissä?” tallennuksen mukaan:"
+ },
+ "in diesem Spielstand nicht gesehen, das beweist nichts": {
+  "en": "not seen in this save, that proves nothing",
+  "fi": "ei nähty tässä tallennuksessa, se ei todista mitään"
+ },
+ "{} von {} Bauteilen ohne Text sind in dieser Auswahl belegt.": {
+  "en": "{} of {} parts without text are confirmed in this selection.",
+  "fi": "{} / {} tekstittömästä osasta on vahvistettu tässä valinnassa."
+ },
+ "Alle": {
+  "en": "All",
+  "fi": "Kaikki"
+ },
+ "🧹 Debug-Ordner aufräumen": {
+  "en": "🧹 Clean up debug folder",
+  "fi": "🧹 Siivoa debug-kansio"
+ },
+ "Debug-Ordner aufräumen": {
+  "en": "Clean up debug folder",
+  "fi": "Siivoa debug-kansio"
+ },
+ "Zu jedem Fall liegt hier ein Protokoll, auch zu Testfällen und verworfenen. Mehrere auswählen: Strg oder Umschalt + Klick. Gelöscht wird nur in den Papierkorb, die Fälle selbst bleiben.": {
+  "en": "There is a log here for every case, also for test cases and discarded ones. Select several with Ctrl or Shift + click. Deleted folders only go to the recycle bin, the cases themselves stay.",
+  "fi": "Jokaisesta tapauksesta on täällä loki, myös testitapauksista ja hylätyistä. Valitse useita: Ctrl tai Vaihto + napsautus. Poistetut menevät vain roskakoriin, itse tapaukset säilyvät."
+ },
+ "🗑 In den Papierkorb": {
+  "en": "🗑 Move to recycle bin",
+  "fi": "🗑 Siirrä roskakoriin"
+ },
+ "Alle ohne Fall auswählen": {
+  "en": "Select all without a case",
+  "fi": "Valitse kaikki ilman tapausta"
+ },
+ "Lese Ordner …": {
+  "en": "Reading folders …",
+  "fi": "Luetaan kansioita …"
+ },
+ "Größe": {
+  "en": "Size",
+  "fi": "Koko"
+ },
+ "Datum": {
+  "en": "Date",
+  "fi": "Päivä"
+ },
+ "gespeichert": {
+  "en": "saved",
+  "fi": "tallennettu"
+ },
+ "kein Fall mehr": {
+  "en": "case no longer exists",
+  "fi": "tapausta ei enää ole"
+ },
+ "ohne Titel": {
+  "en": "untitled",
+  "fi": "ilman otsikkoa"
+ },
+ "Diese Debug-Ordner in den Papierkorb legen?": {
+  "en": "Move these debug folders to the recycle bin?",
+  "fi": "Siirretäänkö nämä debug-kansiot roskakoriin?"
+ },
+ "… und {} weitere Ordner": {
+  "en": "… and {} more folders",
+  "fi": "… ja {} muuta kansiota"
+ },
+ "Zusammen {}. Die Fälle selbst bleiben.": {
+  "en": "{} in total. The cases themselves stay.",
+  "fi": "Yhteensä {}. Itse tapaukset säilyvät."
+ },
+ "{} ausgewählt, {}": {
+  "en": "{} selected, {}",
+  "fi": "{} valittu, {}"
+ },
+ "Der Ordner des offenen Falls bleibt immer.": {
+  "en": "The folder of the open case always stays.",
+  "fi": "Avoimen tapauksen kansio säilyy aina."
+ },
+ "{} Ordner, zusammen {}": {
+  "en": "{} folders, {} in total",
+  "fi": "{} kansiota, yhteensä {}"
+ },
+ "{} Debug-Ordner in den Papierkorb gelegt.": {
+  "en": "{} debug folders moved to the recycle bin.",
+  "fi": "{} debug-kansiota siirretty roskakoriin."
+ },
+ "{} Debug-Ordner in den Papierkorb gelegt. {} ließen sich nicht löschen.": {
+  "en": "{} debug folders moved to the recycle bin. {} could not be deleted.",
+  "fi": "{} debug-kansiota siirretty roskakoriin. {} ei voitu poistaa."
+ },
+ "Lokale KI darf selbst in Mod, Stellaris und Fallordner nachsehen (nur lesen)": {
+  "en": "Local AI may look things up in the mod, Stellaris and the case folder itself (read only)",
+  "fi": "Paikallinen tekoäly saa itse katsoa modista, Stellariksesta ja tapauskansiosta (vain luku)"
+ },
+ "Lesen darf sie auch Mod, Stellaris und Fallordner.": {
+  "en": "It may also read mod, Stellaris and case folder.",
+  "fi": "Se saa myös lukea modia, Stellarista ja tapauskansiota."
+ },
+ "Die lokale KI denkt nach … {} s": {
+  "en": "The local AI is thinking … {} s",
+  "fi": "Paikallinen tekoäly miettii … {} s"
+ },
+ "Das Modell hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.": {
+  "en": "The model wrote no answer. Please try again or choose another model.",
+  "fi": "Malli ei kirjoittanut vastausta. Yritä uudelleen tai valitse toinen malli."
  }
 }

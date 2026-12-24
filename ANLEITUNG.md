@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.33.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.40.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -73,6 +73,7 @@ Vier Schritte, kein Ollama, kein Claude:
    Event-ID und internen Schlüssel (z. B. `tr_might_5`) mit.
 4. **Auftrag an die KI** (optional): eine gezielte Frage, z. B. „Prüfe, ob diese Technologien einem Reich, das
    nicht Borg ist, gegeben werden können“. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.
+   Namen aus dem Auftrag werden mit gesucht. Nenne also ruhig beide Seiten, z. B. „Warum nicht in Proto Bio-Masse?“.
    **💾 Spielstände auswerten** (optional, bei Mechanikfehlern sehr zu empfehlen): einen oder zwei Saves wählen.
    Bei **einem** zeigt der Reiter **Spielstände** den Zustand deines Reichs: Ursprung, Staatsprinzipien, Bestand und
    Einnahmen je Rohstoff, Politik, Technologien.
@@ -134,7 +135,16 @@ Vier Schritte, kein Ollama, kein Claude:
 - Hilfreich in der Beschreibung: was im Tooltip steht (Soll), was im Spiel passiert (Ist), mit Zahlen.
 
 **Beim Spielen sammeln:** Spielstand, Screenshot mit `debugtooltip`, ein Satz Notiz. Logs vor dem nächsten
-Spielstart sichern, Stellaris überschreibt sie.
+Spielstart sichern, Stellaris überschreibt sie. Im Mehrspieler ist die Konsole aus, `debugtooltip` geht dort nicht. Dann zählen
+`error.log` und `game.log`.
+
+**Lokale KI sieht selbst nach:** Kann das gewählte Modell Werkzeuge benutzen, darf es in Mod, Stellaris und Fallordner suchen und lesen. Jeder
+Schritt erscheint mit 🔍 im Reiter KI-Analyse, das Gelesene liegt im Debug-Protokoll (`…_nachgesehen.txt`).
+- Es kann nur lesen. Pfade außerhalb dieser Ordner werden abgelehnt, auch über `..` oder Verknüpfungen.
+- Grenzen je Antwort: 12 Schritte, 8 Minuten, 40.000 Zeichen. **Abbrechen** wirkt sofort.
+- Abschalten: ⚙ Einstellungen → „Lokale KI darf selbst … nachsehen“. Modelle ohne Werkzeuge arbeiten wie bisher.
+- **Denkende Modelle** (z. B. `qwen3.8:27b`): Die Statuszeile zeigt „denkt nach …“, der Gedankengang steht nicht in der Antwort. Damit Platz dafür
+  bleibt, bekommen sie bei langen Fällen weniger Fundstellen mit. Die weggelassenen stehen als Zeile „weitere Fundstelle“ da.
 
 **Erfahrung aus den ersten Fällen:** Die lokale KI findet die Ursache, wenn die Belege im Kontext stehen. Ihre
 Lösungsvorschläge und ihre eigene Gegenprüfung sind **nicht verlässlich**. Vorschläge immer testen.
@@ -175,6 +185,7 @@ wieder rückgängig machen und nicht als Lösung melden.
 2. **Kopffelder** auf Deutsch ausfüllen: Titel, Reich, Jahr, Karte (1400+ Map / 1400+ Map with borders / 3K Map),
    Was / Wo, Zuständig, Letzte Aktion, Letztes Event. „Spielstand begonnen mit“ = Mod-Version, mit der die
    Kampagne angefangen wurde (wird aus dem .git-Ordner der Beta gelesen, die letzten 6 Versionen).
+   **Gespielt im** steht auf Einzelspieler oder Mehrspieler. Das Werkzeug liest es aus dem Spielstand, du kannst es ändern.
    **Betriebssystem** trägt das Werkzeug selbst ein, z. B. `Windows 11 25H2`, unter Linux auch Oberfläche und ob Stellaris direkt
    oder über Proton läuft. Auf einem anderen PC gespielt? Dann im Feld ändern. Rechnername und Seriennummern liest es nicht.
 3. **Lösung**: im Reiter Testmod **→ Bugreport (getestete Lösung)**. Ohne Markierung kommen alle ✓-Änderungen
@@ -243,6 +254,9 @@ die Zahl nicht.
 - **ja, im Spielstand gesehen**: Es steckt in einem deiner Spielstände. Rechts steht, in welchem. Der Text fehlt also wirklich im Spiel.
 - **vermutlich nicht**: Das Skript sperrt es für alle, oder die Technologie dafür fehlt oder ist gesperrt.
 - **unklar**: bisher nicht gesehen. Das beweist nichts, eine Partie enthält nur einen kleinen Teil aller Bauteile.
+
+Daneben steht der Spielstand, der es belegt. Über der Liste kannst du einen der letzten 10 gelesenen Spielstände auswählen, dann zählt nur dieser.
+Voreingestellt ist „Alle“.
 
 Ein Klick auf die Spalte sortiert. Je Scan liest das Werkzeug den neuesten Spielstand von bis zu 12 Partien und merkt sich alles Gesehene. Der erste
 Scan dauert dadurch ein paar Sekunden länger, jeder weitere liest die nächsten Partien.
@@ -332,6 +346,8 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - `uebersicht.md` im Fall-Ordner – Tabelle aller Runden mit Frage, Urteil und Testergebnissen.
 - `debug\letzte.txt` – zuletzt bearbeiteter Fall. Für Claude im Chat reicht: „Schau in debug\letzte.txt“.
 - **📂 Debug** in der Fehlersuche öffnet den Ordner des aktuellen Falls.
+- **🧹 Debug-Ordner aufräumen** (unter ⚙ Einstellungen): Liste aller Ordner mit Titel, Datum und Größe. „⚠ kein Fall mehr“ heißt, dass es den
+  Fall dazu nicht mehr gibt. Ausgewählte kommen nach einer Rückfrage in den Papierkorb. Der offene Fall und `fehler.log` bleiben immer.
 - **🩺 Absturzbericht** (unten rechts neben dem Verlauf): für Fehler im Werkzeug selbst. Er zeigt die letzten harten Abstürze
   (`debug\absturz.log`), Hänger ab 15 Sekunden (`debug\haenger.log`), Programmfehler und den Verlauf. Durchsehen, dazuschreiben, was
   du gerade gemacht hast, kopieren oder speichern und weitergeben. Benutzernamen in Pfaden sind entfernt, versendet wird nichts.
@@ -347,11 +363,13 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **Reiter 📋 Meldungen**: alle Fälle samt Archiv in einer Tabelle. Oben nach Status filtern oder suchen, Klick auf eine
   Überschrift sortiert. Doppelklick öffnet den Fall (ein archivierter kommt dabei zurück in die Liste). **Markierte auf …**
   ändert den Status mehrerer Fälle auf einmal.
-- **💡 Neuer Vorschlag** (in „Meldungen“), wenn etwas kein Fehler ist, z. B. zu hoher Unterhalt:
+- **💡 Neuer Vorschlag** (in „Meldungen“, in der Fehlersuche und im Anfänger-Modus), wenn etwas kein Fehler ist, z. B. zu hoher Unterhalt:
   - Drei Felder je Punkt: Wie ist es jetzt? Was schlage ich vor? Warum? Bitte auf Englisch. **＋ Punkt** sammelt weitere, auch über Tage.
     Gespeichert wird von selbst, ein Doppelklick in „Meldungen“ öffnet den Vorschlag wieder.
   - Erledigt? Haken bei **im Beitrag** wegnehmen oder den Punkt mit ✕ löschen.
-  - **📊 Einnahmen aus Spielstand** fügt eine Zeile zu einem Rohstoff ein.
+  - **📊 Einnahmen aus Spielstand** fügt je Rohstoff eine Zeile ein, auch mehrere auf einmal. Die Namen sind die deines Reichs, z. B. heißt
+    `sr_crew` bei den Undine „Bio-Forms“.
+  - Nach dem Kopieren steht da, wie es weitergeht: senden, wenn du magst einen Thread anlegen, Link eintragen.
   - Oben steht, in welchen Kanal er gehört: Beta nach `stnh_beta_suggestions`, öffentliche Fassung nach `stnh_suggestions`. Das bleibt so,
     auch wenn du danach umschaltest.
 - **Rechtsklick** in „Meldungen“: Fälle **ins Archiv** verschieben oder **löschen**, auch mehrere auf einmal (Strg oder Umschalt

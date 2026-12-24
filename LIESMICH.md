@@ -23,7 +23,7 @@ Start: Doppelklick auf `Starten.bat` (oder `gui.py` in PyCharm ausführen). Nur 
    → Verweise darin (z. B. `deficit_modifier = sr_crew_deficit` in `common/static_modifiers`).
    Die Suchbegriffe stehen danach im Feld „Suchbegriffe“ und lassen sich anpassen (Komma-getrennt).
    **Auftrag an die KI** (optional): eine gezielte Frage, z. B. „Prüfe, ob die Technologien in der Option
-   wirklich vergeben werden“. Geht in Analyse und Gegenprüfung, nicht in Suche oder Bugreport.
+   wirklich vergeben werden“. Geht in Suche, Analyse und Gegenprüfung, nicht in den Bugreport.
    Beim Diktieren geht auch eine Zeile in der Beschreibung, die mit „Auftrag:“ beginnt.
    **Lokale KI langsam?** Läuft Stellaris, belegt es Grafikspeicher; passt das Modell (≈ 18 GB plus Kontext)
    nicht mehr ganz in die 24 GB der 4090, rechnet der Prozessor mit – dann kommen nur noch wenige Zeichen

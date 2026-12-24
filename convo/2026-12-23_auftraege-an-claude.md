@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: sechste Runde ganz unten)
+Status: offen (wartet auf Spock: Pull Requests 35 bis 42 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -27,6 +27,14 @@ Mehrere Bilder und die Zeile zur KI (G17 + E5) sind 1.30.0.
 „Im Spiel?“ in der Lokalisierung (G15) ist 1.31.0.
 Vorschläge (G14) sind 1.32.0.
 Fehlende Bilder (B5) sind 1.33.0.
+Die falsche Mod-Version nach dem Umschalten ist mit 1.33.1 behoben.
+Die bessere Suche für die lokale KI (G24) ist 1.34.0.
+„Belege fehlen“ statt raten (G25) ist 1.35.0.
+Einzelspieler oder Mehrspieler (G20) ist 1.36.0.
+Vorschläge und Tags (G22 + G23) sind 1.37.0.
+„Im Spiel?“ mit Spielstand (G21) ist 1.38.0.
+Debug-Ordner aufräumen (G19) ist 1.39.0.
+Lokale KI sieht selbst nach (G26) ist 1.40.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -727,3 +735,117 @@ Archivieren und Zurückholen, Vorschläge getrennt für beide Fassungen, „🖼
 **Noch nicht bauen:** G27 (erweitertes Logging), nur als Idee notiert.
 
 **Danach bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte eine kurze Liste, was Spock testen soll.
+
+### 2026-12-24 · Claude (für Grinsel), sechste Runde
+
+Die acht Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
+
+
+**1. Falsche Mod-Version nach dem Umschalten (1.33.1), Zweig `mod-version-umschalten`**
+
+- Deine Ursache stimmt. Der neue Ordner steht jetzt fest, bevor irgendetwas daraus gelesen wird. Vorschläge und die falsche Meldung sind damit auch behoben.
+- **Noch nichts eingetragen:** „Mod-Version“ zeigt sofort die Version der gewählten Fassung. Das gilt auch, wenn vorher nur ein Scan abgebrochen wurde.
+- **Angefangener Fall:** behält Version und Fassung. Auch Text, der bisher nur im Anfänger-Modus getippt ist, zählt als angefangen.
+- Wählst du in so einem Fall selbst eine andere Version aus der Liste, geht die Fassung mit.
+- Neuer Test `tests/test_edition.py`. Mit dem alten Stand schlagen alle fünf Prüfungen fehl.
+- **Erklärung beim Draufzeigen (G18), nur nachgesehen:** Ich finde keinen Fehler, kann es hier aber nur mit einem Bildschirm prüfen. Auf Plätzen links, rechts,
+  über und unter dem Hauptbildschirm berechnet das Werkzeug die richtige Stelle, und Windows führt das Fenster dort als sichtbar.
+  **Frage:** Erscheint sie auf dem ersten Bildschirm? Bitte mit der Maus eine Sekunde still auf ↻ oder 🗑 stehen bleiben. Knöpfe mit Text haben keine
+  Erklärung. Haben deine Bildschirme verschiedene Skalierungen (Windows → Anzeige), schreib bitte beide Werte dazu.
+
+**2. G24 Suche für die lokale KI (1.34.0), Zweig `suche-lokale-ki`**
+
+- **Nachgestellt:** Mit 1.33.1 landeten in deinem Prüffall dieselben vier Namenslisten im Prompt, `STNH_terraforming_links.txt` fehlte.
+- **Prüffall erfüllt:** Die Datei steht jetzt im Prompt. Auch der Suchbegriff „Proto-Bio-Masse“ allein findet sie.
+- **Auftrag:** Zitate und Namen daraus zählen mit, höchstens vier Treffer. Die Beschreibung bleibt also vorn. Wörter wie „prüfe“ oder „Tooltip“ zählen nicht.
+- **Verteilt:** weiter höchstens vier Stellen je Schlüssel, zuerst aus verschiedenen Ordnern. Namenslisten kommen nur noch vor, wenn es sonst nichts gibt.
+- **Zusammen gefunden:** Stellen mit mehreren gesuchten Begriffen stehen vorn, im selben Block mehr als nur in derselben Datei.
+- **Größe des Prompts,** gemessen an 60 zufälligen Fällen: Die Obergrenze ist nicht höher als vorher und wird jetzt genauer eingehalten. Ohne Auftrag bleibt
+  der Schnitt praktisch gleich (+1 %), mit Auftrag sind es +12 %, weil mehr gesucht wird. Beides liegt weit unter deinen 32.768 Token.
+- **Eine kleine Änderung nebenbei:** Hast du die Suchbegriffe nicht selbst geändert, bildet jede Suche sie neu. Sonst käme ein nachträglich
+  eingetippter Auftrag nicht an. Eigene Begriffe bleiben, dann zählt der Auftrag nicht mit.
+- **Grenze:** Gezeigt wird je Schlüssel ein Ausschnitt der Datei, nicht jede Zeile darin. Dafür ist G26 da.
+
+**3. G25 „Belege fehlen“ statt raten (1.35.0), Zweig `belege-fehlen`**
+
+- **Auftrag an die lokale KI:** Sie soll zuerst entscheiden, welche gezeigte Zeile die Ursache belegt. Gibt es keine, schreibt sie nur „Belege fehlen“ mit
+  dem, was fehlt und was als Nächstes zu prüfen ist. Schreibt sie trotzdem eine Lösung dahinter, schneidet das Werkzeug sie ab.
+- **Im Werkzeug:** „Belege fehlen“ steht in der Statuszeile und über der Fehleranalyse. In Bugreport, Discord-Text und Testmod kommt nichts davon.
+  Nennt sie eine Datei, die es in der Mod nicht gibt, steht das dabei.
+- **„automatisch“ und „Claude“:** Der Fall geht an Claude, mit dem Auftrag, selbst zu suchen. Bei „lokal“ bleibt es bei „Belege fehlen“.
+- **Zusätzlich ohne KI:** Nennt sie keine Zeile, fragt das Werkzeug wie bisher einmal nach. Kommt wieder keine, zählt das als geraten. Das gilt nur bei Fehlern
+  im Spielablauf, nicht bei Textfehlern.
+- **Mit echtem Modell probiert:** Hier gibt es nur ein kleines (`mistral`, 7B). Es rät trotz des Auftrags noch oft und nennt dabei auch Zeilen, die nichts
+  belegen. Das erkennt das Werkzeug nicht. **Bitte mit deinem `qwen3-coder:30b` testen.** Der Ablauf dahinter ist mit nachgebauten Antworten geprüft.
+
+**4. G20 Einzelspieler oder Mehrspieler (1.36.0), Zweig `spielart`**
+
+- **Auswahl „Gespielt im“** im Bugreport und im ersten Schritt des Anfänger-Modus. Im Beitrag steht „Game Mode: Singleplayer“ oder „Game Mode: Multiplayer“,
+  ohne Auswahl fehlt die Zeile. Alte Fälle bleiben, wie sie waren.
+- **Vorbelegt aus dem Spielstand.** Deine Frage zu `mp`: Das stimmt immer. Das Spiel nennt jede Mehrspieler-Partie `mp_<Reich>`, und der Name steht auch im
+  Spielstand selbst. Bei Grinsel tragen ihn alle 4 Mehrspieler-Partien (3 bis 6 Spieler) und keine der 69 anderen. Darum lese ich ihn dort und nicht aus dem
+  Ordnernamen. Sonst zählte auch ein Reich mit, das mit „Mp…“ anfängt. Was du selbst wählst, bleibt.
+- **Im Anfänger-Modus** ist vor der Suche noch kein Spielstand angehängt. Dort zählt zuerst die zuletzt gespielte Partie.
+- **Mehrspieler:** Der Hinweis auf Konsole und `debugtooltip` verschwindet, die Ampel nennt ein fehlendes `error.log`, und beide KIs erfahren, dass es
+  keine Konsole gibt.
+- Nebenbei: Heißt ein Reich im Mehrspieler nur aus einem Wort, stand `mp_` vor dem Namen im Bericht. Das ist weg.
+
+**5. G22 + G23 Vorschläge und Tags (1.37.0), Zweig `vorschlaege-leichter`**
+
+- **„💡 Neuer Vorschlag“** steht zusätzlich über der Fehlerbeschreibung und im Anfänger-Modus neben „＋ Neuer Bericht“. Wer im Anfänger-Modus einen Vorschlag
+  schließt, erfährt, wo er ihn wiederfindet.
+- **Nach dem Kopieren** steht unten: senden, Thread anlegen (muss nicht sein), Link eintragen.
+- **„📊 Einnahmen aus Spielstand“** öffnet eine Liste, in der man mehrere Rohstoffe anklickt.
+- **Namen:** Das Werkzeug nimmt den englischen Text, der zu Regierung und Ethik des Reichs im Spielstand passt. `sr_crew` heißt damit bei den Undine
+  „Bio-Forms“ und bei anderen „Trained Officers“. Die Schreibweise kommt aus der Mod. An einem Gorn-Spielstand geprüft, für die Undine nur mit
+  nachgebauten Daten. **Bitte einmal mit einem Undine-Spielstand ansehen.**
+- **Tags:** Bei der öffentlichen Fassung steht jetzt auch „Open“ + Bereich.
+
+**6. G21 „Im Spiel?“: aus welchem Spielstand? (1.38.0), Zweig `welcher-spielstand`**
+
+- **Neue Spalte „Spielstand“** mit Reich und Spieljahr, sortierbar und im CSV-Export. Der genaue Dateiname steht weiter rechts bei der Fundstelle.
+- **Auswahl über der Liste:** „Alle“ und die letzten 10 gelesenen Spielstände der eingestellten Fassung. Mit einem einzelnen heißt „unklar“ nur: nicht in diesem.
+- Gelesen wird je Partie nur der neueste Spielstand, wie bisher. Zehn Spielstände sind also zehn Partien.
+- Der erste Scan danach liest bis zu 12 Partien noch einmal, weil bisher nicht gemerkt wurde, was in welchem steckt.
+- An Grinsels Spielständen: zusammen 73 von 330 Bauteilen belegt, in einem einzelnen zwischen 22 und 57.
+
+**7. G19 Debug-Ordner aufräumen (1.39.0), Zweig `debug-aufraeumen`**
+
+- **⚙ Einstellungen → „🧹 Debug-Ordner aufräumen“:** Titel, Datum, Größe und ob es den Fall noch gibt. Archivierte Fälle zählen als vorhanden.
+- Mehrere mit Strg oder Umschalt auswählen, oder mit **„Alle ohne Fall auswählen“** die Reste von Testfällen und verworfenen.
+- Vor dem Löschen kommt eine Rückfrage mit Titeln und Gesamtgröße, „Nein“ ist vorausgewählt. Dann in den Papierkorb, nie endgültig.
+- **Bleibt immer:** der Ordner des offenen Falls, `fehler.log`, alle anderen Dateien in `debug` und die Ordner `_ohne_fall` und `versionen`.
+- Der Fall selbst bleibt und lässt sich danach normal laden, nur sein Protokoll fehlt.
+
+**8. G26 Lokale KI darf selbst nachsehen (1.40.0), Zweig `ki-sieht-nach`**
+
+- **Drei Werkzeuge:** `suche`, `lies` und `ordner`, in `localtools.py`. Etwas zum Schreiben, Löschen oder Starten gibt es dort nicht.
+- **Nur erlaubte Ordner:** Mod, Stellaris, Fallordner. Jeder Pfad wird erst aufgelöst und muss danach noch darin liegen. Getestet mit `..`, Laufwerken,
+  Netzwerkpfaden und einer echten Windows-Verknüpfung nach draußen.
+- **Grenzen je Antwort:** 12 Schritte, 8 Minuten, 40.000 Zeichen. Danach muss sie antworten. „Abbrechen“ gibt das Werkzeug sofort frei und trennt die
+  Verbindung zu Ollama. Bisher konnte das Fenster dabei hängen, bis Ollama das nächste Wort schickte.
+- **Sichtbar:** Jeder Schritt steht mit 🔍 im Reiter KI-Analyse, das Gelesene im Debug-Protokoll. Der lokale Prüfer und die Prüfung ohne KI bekommen es
+  als Beleg mit, sonst gälte Nachgesehenes als erfunden.
+- **Modelle ohne Werkzeuge:** Das Werkzeug fragt Ollama, was ein Modell kann. Ohne Werkzeuge ist der Ablauf wie bisher. Abschaltbar in ⚙ Einstellungen.
+- **Denkende Modelle:** „denkt nach …“ steht in der Statuszeile, der Gedankengang nie in der Antwort. Der Kontext bleibt bei 32.768 Token, 9.000 davon
+  sind fürs Nachdenken frei. Dafür fallen bei langen Fällen die hintersten Fundstellen weg. Beim Übersetzen des Berichts ist das Nachdenken aus.
+- **Geprüft** mit nachgebautem Ollama (denken, suchen, abbrechen, endlos suchen) und mit echtem `mistral` 7B. Dessen Fehler war lehrreich: Es schrieb den
+  Aufruf als Text hin und erfand das Ergebnis dazu. Das erkennt das Werkzeug jetzt, führt den Aufruf wirklich aus und verwirft das Erfundene. Im
+  Prüffall aus Punkt 2 hat dieses kleine Modell trotzdem nicht nachgesehen und endete bei „Belege fehlen“.
+- **Nicht geprüft:** `qwen3-coder:30b` und `qwen3.8:27b`. Beide sind für Grinsels Grafikkarte zu groß.
+
+**Was Spock bitte testen soll** (Pull Requests 35 bis 42 der Reihe nach übernehmen):
+
+1. **Umschalten:** Ohne offenen Fall auf die öffentliche Fassung und zurück. Stimmt „Mod-Version“ jedes Mal sofort? Dann mit angefangenem Fall: Bleiben
+   Version und „Mod Edition“ beide stehen?
+2. **Erklärung beim Draufzeigen:** Erscheint sie auf dem ersten Bildschirm? Welche Skalierung haben beide?
+3. **Suche:** „Klasse M (Trocken)“ beschreiben, „Proto Bio-Masse“ in den Auftrag. Steht `STNH_terraforming_links.txt` unter „Fundstellen“?
+4. **Lokale KI mit `qwen3-coder:30b`:** derselbe Fall. Erscheinen Schritte mit 🔍? Ist die Antwort besser als früher? Sagt sie ehrlich „Belege fehlen“, wenn
+   sie es nicht weiß, oder zu oft?
+5. **`qwen3.8:27b`:** Steht „denkt nach …“ da, bleibt der Gedankengang draußen, passt das Modell noch ganz in den Grafikspeicher? Einmal mittendrin abbrechen.
+6. **Einzelspieler oder Mehrspieler:** Einen Spielstand aus einer Partie mit `mp` anhängen. Steht „Game Mode: Multiplayer“ im Beitrag?
+7. **Vorschläge:** Einnahmen aus einem Undine-Spielstand, mehrere auf einmal. Heißt `sr_crew` dort „Bio-Forms“? Hilft der Hinweis nach dem Kopieren?
+8. **„Im Spiel?“:** Scannen, dann einen einzelnen Spielstand wählen.
+9. **⚙ → Debug-Ordner aufräumen:** ein, zwei Testfälle in den Papierkorb legen.
+
+Danach halte ich wie gewünscht an. G27 ist nicht angefasst.

@@ -20,6 +20,7 @@ import chain
 import report as rp
 from lang import tr
 
+NO_EVIDENCE = "BELEGE FEHLEN"        # Urteil, wenn die lokale KI keine Ursache belegen kann
 STATUS = ("Entwurf", "gemeldet", "bestätigt", "behoben", "abgelehnt")
 DISCORD_LINK = re.compile(r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/channels/\d+/\d+(?:/\d+)?/?")
 
@@ -239,6 +240,8 @@ def checklist(r: rp.Report, german: list[str], found: list | None = None, beginn
             yellow.append("Spielstand fehlt")
         if not r.screenshots:
             yellow.append("Screenshot fehlt")
+        if r.game_mode == "multi" and not r.logs:
+            yellow.append("error.log fehlt. Im Mehrspieler gibt es keine Konsole und damit keine Event-ID, das Log hilft dort am meisten")
         if not r.recent_action.strip() and not STEPS.search(r.problem):
             yellow.append("Schritte zum Nachstellen fehlen: „Letzte Aktion“ ausfüllen oder im Problem nummerieren (1., 2., …)")
     if r.is_short() and not r.summary.strip() and not beginner:

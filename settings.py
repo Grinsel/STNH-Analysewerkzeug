@@ -5,6 +5,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, ttk
 
+import debugclean
 import lang
 import locate
 from lang import tr
@@ -64,10 +65,15 @@ class Settings(tk.Toplevel):
         ttk.Label(f, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").grid(
             row=9, column=1, columnspan=3, sticky="w", pady=(2, 0))
 
+        self.var_look = tk.BooleanVar(self, bool(app.cfg.get("local_tools", True)))
+        ttk.Checkbutton(f, text="Lokale KI darf selbst in Mod, Stellaris und Fallordner nachsehen (nur lesen)", variable=self.var_look,
+                        command=lambda: app.set_option("local_tools", bool(self.var_look.get()))).grid(row=10, column=0, columnspan=4, sticky="w", pady=(14, 0))
+
         row = ttk.Frame(f)
-        row.grid(row=10, column=0, columnspan=4, sticky="ew", pady=(18, 0))
+        row.grid(row=11, column=0, columnspan=4, sticky="ew", pady=(18, 0))
         app.version_button(row).pack(side="left")
         ttk.Button(row, text="🩺 Absturzbericht", command=app.show_crash_report).pack(side="left", padx=8)
+        ttk.Button(row, text="🧹 Debug-Ordner aufräumen", command=lambda: debugclean.Window(app)).pack(side="left")
         ttk.Button(row, text="Schließen", style="Accent.TButton", command=self.close).pack(side="right")
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())

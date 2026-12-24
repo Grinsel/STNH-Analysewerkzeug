@@ -1,5 +1,148 @@
 [
  {
+  "version": "1.40.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Die lokale KI darf jetzt selbst nachsehen: in Mod, Stellaris und Fallordner, nur lesend und mit festen Grenzen. Jeder Schritt erscheint mit 🔍 und steht im Debug-Protokoll. Abschaltbar unter ⚙ Einstellungen. Modelle ohne Werkzeuge arbeiten wie bisher.",
+   "Denkende Modelle: Die Statuszeile zeigt „denkt nach …“, der Gedankengang steht nicht in der Antwort.",
+   "„Abbrechen“ wirkt bei der lokalen KI sofort. Bisher konnte das Fenster dabei kurz hängen."
+  ],
+  "en": [
+   "The local AI may now look things up itself: in the mod, Stellaris and the case folder, read only and with fixed limits. Every step is shown with 🔍 and is in the debug log. Can be switched off in ⚙ Settings. Models without tools work as before.",
+   "Thinking models: The status line shows ‘thinking …’, the thoughts are not part of the answer.",
+   "‘Cancel’ stops the local AI at once. The window could freeze for a moment before."
+  ],
+  "fi": [
+   "Paikallinen tekoäly saa nyt itse katsoa modista, Stellariksesta ja tapauskansiosta, vain lukien ja kiintein rajoin. Jokainen vaihe näkyy 🔍-merkillä ja debug-lokissa. Voi kytkeä pois kohdassa ⚙ Asetukset. Mallit ilman työkaluja toimivat kuten ennen.",
+   "Ajattelevat mallit: Tilarivillä lukee ”miettii …”, ajatukset eivät tule vastaukseen.",
+   "”Peruuta” pysäyttää paikallisen tekoälyn heti. Aiemmin ikkuna saattoi jumittua hetkeksi."
+  ]
+ },
+ {
+  "version": "1.39.0",
+  "datum": "24.12.2026",
+  "de": [
+   "⚙ Einstellungen: „🧹 Debug-Ordner aufräumen“ zeigt alle Protokoll-Ordner mit Titel, Datum und Größe und markiert die ohne zugehörigen Fall. Ausgewählte kommen nach einer Rückfrage in den Papierkorb. Der offene Fall und fehler.log bleiben immer."
+  ],
+  "en": [
+   "⚙ Settings: ‘🧹 Clean up debug folder’ lists all log folders with title, date and size and marks those without a case. Selected ones go to the recycle bin after a question. The open case and fehler.log always stay."
+  ],
+  "fi": [
+   "⚙ Asetukset: ”🧹 Siivoa debug-kansio” näyttää kaikki lokikansiot otsikon, päivän ja koon kanssa ja merkitsee ne, joilla ei ole tapausta. Valitut siirtyvät kysymyksen jälkeen roskakoriin. Avoin tapaus ja fehler.log säilyvät aina."
+  ]
+ },
+ {
+  "version": "1.38.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Lokalisierung: Neben „Im Spiel?“ steht jetzt der Spielstand, der ein Bauteil belegt, mit Reich und Spieljahr.",
+   "Über der Liste lässt sich einer der letzten 10 gelesenen Spielstände auswählen. Dann zählt nur dieser. Voreingestellt bleibt „Alle“."
+  ],
+  "en": [
+   "Localisation: Next to ‘In game?’ you now see the save that confirms a part, with empire and year.",
+   "Above the list you can choose one of the last 10 saves that were read. Then only this one counts. ‘All’ stays the default."
+  ],
+  "fi": [
+   "Lokalisointi: Sarakkeen ”Pelissä?” vieressä näkyy nyt tallennus, joka vahvistaa osan, sekä valtakunta ja vuosi.",
+   "Luettelon yläpuolelta voi valita yhden kymmenestä viimeksi luetusta tallennuksesta. Silloin vain se lasketaan. Oletuksena on yhä ”Kaikki”."
+  ]
+ },
+ {
+  "version": "1.37.0",
+  "datum": "24.12.2026",
+  "de": [
+   "„💡 Neuer Vorschlag“ gibt es jetzt auch in der Fehlersuche und im Anfänger-Modus.",
+   "Einnahmen aus dem Spielstand: mehrere Rohstoffe auf einmal wählen. Dabei stehen die Namen, wie dein Reich sie sieht, z. B. „Bio-Forms (sr_crew)“ bei den Undine.",
+   "Nach dem Kopieren eines Vorschlags steht da, wie es weitergeht: senden, wenn du magst einen Thread anlegen, Link eintragen.",
+   "Öffentliche Fassung: Das Werkzeug nennt dieselben Tags wie bei der Beta („Open“ + Bereich)."
+  ],
+  "en": [
+   "‘💡 New suggestion’ is now also available in the bug search and in beginner mode.",
+   "Income from the save: choose several resources at once. They carry the names your empire sees, e.g. ‘Bio-Forms (sr_crew)’ for the Undine.",
+   "After copying a suggestion the tool shows the next steps: send it, create a thread if you like, enter the link.",
+   "Public version: The tool names the same tags as for the beta (‘Open’ + area)."
+  ],
+  "fi": [
+   "”💡 Uusi ehdotus” löytyy nyt myös vianhausta ja aloittelijatilasta.",
+   "Tulot tallennuksesta: valitse useita resursseja kerralla. Niissä on nimet, jotka valtakuntasi näkee, esim. ”Bio-Forms (sr_crew)” undineilla.",
+   "Ehdotuksen kopioinnin jälkeen näkyvät seuraavat vaiheet: lähetä, luo halutessasi ketju, lisää linkki.",
+   "Julkinen versio: Työkalu nimeää samat tunnisteet kuin betassa (”Open” + alue)."
+  ]
+ },
+ {
+  "version": "1.36.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Bugreport und Anfänger-Modus: neue Auswahl „Gespielt im“ mit Einzelspieler oder Mehrspieler. Das Werkzeug liest es aus dem Spielstand. Im englischen Beitrag steht dann „Game Mode: Singleplayer“ oder „Game Mode: Multiplayer“.",
+   "Im Mehrspieler verlangt und empfiehlt das Werkzeug nichts mehr, was die Konsole braucht. Stattdessen weist es auf error.log und game.log hin. Auch die KI erfährt das."
+  ],
+  "en": [
+   "Bug report and beginner mode: new choice ‘Game mode’ with singleplayer or multiplayer. The tool reads it from the save. The English post then says ‘Game Mode: Singleplayer’ or ‘Game Mode: Multiplayer’.",
+   "In multiplayer the tool no longer asks for or recommends anything that needs the console. It points to error.log and game.log instead. The AI is told as well."
+  ],
+  "fi": [
+   "Vikaraportti ja aloittelijatila: uusi valinta ”Pelimuoto”, yksinpeli tai moninpeli. Työkalu lukee sen tallennuksesta. Englanninkielisessä viestissä lukee ”Game Mode: Singleplayer” tai ”Game Mode: Multiplayer”.",
+   "Moninpelissä työkalu ei enää vaadi eikä suosittele mitään, mikä tarvitsee konsolin. Sen sijaan se ohjaa error.log- ja game.log-tiedostoihin. Myös tekoäly saa tiedon."
+  ]
+ },
+ {
+  "version": "1.35.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Die lokale KI sagt jetzt „Belege fehlen“, statt eine Ursache zu raten. Sie nennt dann nur, was fehlt und was als Nächstes zu prüfen ist.",
+   "So ein Ergebnis kommt weder in den Bugreport noch in den Discord-Text. Steht der Prüfer auf „automatisch“, sucht Claude weiter.",
+   "Nennt die lokale KI bei einem Fehler im Spielablauf auch auf Nachfrage keine Zeile als Beleg, zählt das ebenfalls als „Belege fehlen“."
+  ],
+  "en": [
+   "The local AI now says ‘evidence missing’ instead of guessing a cause. It then only names what is missing and what to check next.",
+   "Such a result goes neither into the bug report nor into the Discord text. With the reviewer set to ‘automatic’, Claude continues the search.",
+   "If the local AI cannot name a line as evidence for a gameplay bug even when asked again, this also counts as ‘evidence missing’."
+  ],
+  "fi": [
+   "Paikallinen tekoäly sanoo nyt ”Todisteet puuttuvat” eikä arvaa syytä. Se kertoo vain, mitä puuttuu ja mitä seuraavaksi pitää tarkistaa.",
+   "Tällainen tulos ei mene vikaraporttiin eikä Discord-tekstiin. Kun tarkistajana on ”automaattinen”, Claude jatkaa etsimistä.",
+   "Jos paikallinen tekoäly ei pelivirheessä osaa kysyttäessäkään nimetä riviä todisteeksi, sekin on ”Todisteet puuttuvat”."
+  ]
+ },
+ {
+  "version": "1.34.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Fehlersuche: Auch Namen aus dem Feld „Auftrag an die KI“ werden im Mod gesucht. Ändert sich der Auftrag, bildet die nächste Suche die Begriffe neu, solange du sie nicht selbst geändert hast.",
+   "Stellen, an denen mehrere gesuchte Dinge zusammen vorkommen, stehen vorn. Die übrigen verteilen sich auf verschiedene Ordner.",
+   "Listen mit Schiffs- und Planetennamen verdrängen nicht mehr die Stellen, auf die es ankommt."
+  ],
+  "en": [
+   "Bug search: Names from the field ‘Task for the AI’ are now searched in the mod too. If the task changes, the next search builds the terms again, unless you edited them yourself.",
+   "Places where several of the searched things occur together come first. The others are spread over different folders.",
+   "Lists of ship and planet names no longer push out the places that matter."
+  ],
+  "fi": [
+   "Vianhaku: Myös kentän ”Tehtävä tekoälylle” nimet haetaan modista. Jos tehtävä muuttuu, seuraava haku muodostaa hakusanat uudelleen, ellet ole muokannut niitä itse.",
+   "Kohdat, joissa useampi haettu asia esiintyy yhdessä, ovat ensimmäisinä. Muut jakautuvat eri kansioihin.",
+   "Alusten ja planeettojen nimilistat eivät enää syrjäytä tärkeitä kohtia."
+  ]
+ },
+ {
+  "version": "1.33.1",
+  "datum": "24.12.2026",
+  "de": [
+   "Behoben: Nach dem Wechsel zwischen Beta und öffentlicher Fassung stand im Bericht noch die Mod-Version der alten Fassung. Bei Vorschlägen war es genauso.",
+   "Ein angefangener Fall behält beim Wechsel Mod-Version und Fassung zusammen, auch im Anfänger-Modus.",
+   "Behoben: Beim Wechsel erschien manchmal „Neue Version … der öffentlichen Fassung“, obwohl es keine gab."
+  ],
+  "en": [
+   "Fixed: After switching between beta and public version, the report still showed the mod version of the old one. Suggestions were affected too.",
+   "A case you have started keeps its mod version and edition together when you switch, also in beginner mode.",
+   "Fixed: Switching sometimes showed a message about a new version of the public edition although there was none."
+  ],
+  "fi": [
+   "Korjattu: Kun vaihdettiin betan ja julkisen version välillä, raportissa näkyi yhä vanhan modiversio. Sama koski ehdotuksia.",
+   "Aloitettu tapaus säilyttää vaihdossa modiversion ja julkaisun yhdessä, myös aloittelijatilassa.",
+   "Korjattu: Vaihdossa näkyi joskus ilmoitus julkisen version uudesta versiosta, vaikka sellaista ei ollut."
+  ]
+ },
+ {
   "version": "1.33.0",
   "datum": "24.12.2026",
   "de": [

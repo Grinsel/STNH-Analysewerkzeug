@@ -13,11 +13,13 @@ from __future__ import annotations
 
 import csv
 import dataclasses
+import http.client
 import json
 import os
 import queue
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import threading
@@ -26,6 +28,7 @@ import traceback
 import zlib
 import tkinter as tk
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
@@ -44,6 +47,7 @@ import errorlog
 import ingame
 import journal
 import lang
+import localtools
 import locate
 import modnews
 import savediff
@@ -60,7 +64,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.33.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.40.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -70,6 +74,7 @@ DEFAULTS = {
     "ollama_url": "http://localhost:11434",
     "ollama_model": "qwen3-coder:30b",
     "ollama_num_ctx": 32768,
+    "local_tools": True,         # lokale KI darf in Mod, Stellaris und Fallordner selbst nachsehen, nur lesend
     "vision_model": "qwen3-vl:8b-instruct",
     "vision_url": "",            # leer = gleicher Ollama wie oben; sonst z. B. http://192.168.1.20:11434
     "ollama_keep_alive": "3m",   # so lange bleibt ein Modell nach Gebrauch im Grafikspeicher
@@ -223,6 +228,17 @@ def ollama_models(url: str) -> list[str]:
         return [m["name"] for m in data.get("models", [])]
     except (urllib.error.URLError, OSError, ValueError, KeyError):
         return []
+
+
+def ollama_abilities(url: str, model: str) -> set[str]:
+    """Was ein Modell kann, z. B. „tools“ und „thinking“. Leer, wenn Ollama es nicht verrät (ältere Versionen)."""
+    try:
+        req = urllib.request.Request(url.rstrip("/") + "/api/show", data=json.dumps({"model": model}).encode("utf-8"),
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=5) as r:
+            return set(json.loads(r.read().decode("utf-8")).get("capabilities") or [])
+    except (urllib.error.URLError, OSError, ValueError, TypeError):
+        return set()
 
 
 def find_claude() -> list[str] | None:
@@ -422,6 +438,8 @@ class App(tk.Tk):
         self.q: queue.Queue = queue.Queue()
         self.findings: list[scanner.Finding] = []
         self.ingame: dict[str, tuple[str, str]] = {}        # Bauteil ohne Text -> kommt es im Spiel vor? (Antwort, Begründung)
+        self.ingame_save: dict[str, str] = {}              # Bauteil -> Spielstand, der es belegt
+        self._parts = None                                 # (gelesene Spielstände, Gründe dagegen, Schlüssel) vom letzten Scan
         self.visible: list[scanner.Finding] = []
         self.index: scanner.LocIndex | None = None
         self.search: bugsearch.ModSearch | None = None
@@ -437,6 +455,10 @@ class App(tk.Tk):
         self._log_ids: dict[str, str] = {}                                   # Fall aus dem error.log: Kennung -> Meldung
         self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
         self._verdict, self._follow = "", False
+        self._abilities: dict[str, set[str]] = {}                            # Modell -> was es kann (Ollama)
+        self._run = None                                                     # Kennung der laufenden KI-Anfrage
+        self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
+        self._auto_terms = ""                                                # Suchbegriffe, wie sie das Werkzeug zuletzt gebildet hat
         self.bug_hits: list[bugsearch.Hit] = []
         self.ai_target: tk.Text | None = None
         self.ai_done = None
@@ -481,7 +503,6 @@ class App(tk.Tk):
         path = self.editions().get(ed, "")
         if not path or not self.set_folder("mod_root", path):
             return False
-        self.var_mod.set(path)
         self.cfg["ask_edition"] = False
         save_config(self.cfg)
         return True
@@ -552,6 +573,7 @@ class App(tk.Tk):
         self.cmb_reviewer.current(self.REVIEWERS.index(rev))
         # Listen neu füllen: ihre Zeilen enthalten übersetzte Wörter
         self._refresh_loc_langs()
+        self._fill_saves(keep=True)
         self._fill_tree()
         for iid in self.bug_tree.get_children():
             self.bug_tree.set(iid, "art", tr(self.bug_hits[int(iid)].art))
@@ -761,7 +783,7 @@ class App(tk.Tk):
         self.btn_cancel = ttk.Button(bar, text="⏹ Abbrechen", command=self.cancel, state="disabled")
         self.btn_cancel.pack(side="left")
         self._cancel = False
-        self._resp = None        # laufende Ollama-Antwort
+        self._sock = None        # Verbindung der laufenden Ollama-Anfrage
         self._proc = None        # laufender Claude-Prozess
         self.lbl_claude = ttk.Label(bar, text="Claude: ?", style="Badge.TLabel")
         self.lbl_claude.pack(side="right")
@@ -903,7 +925,10 @@ class App(tk.Tk):
         self.var_earlier = tk.StringVar()
         self.lbl_earlier = ttk.Label(left, textvariable=self.var_earlier, wraplength=int(600 * self.scale), justify="left")
         self._cases_row = cr
-        ttk.Label(left, text="Fehlerbeschreibung", style="Head.TLabel").pack(anchor="w")
+        head = ttk.Frame(left)
+        head.pack(fill="x")
+        ttk.Label(head, text="Fehlerbeschreibung", style="Head.TLabel").pack(side="left")
+        ttk.Button(head, text="💡 Kein Fehler? Neuer Vorschlag", command=self.new_suggestion).pack(side="right")
         ttk.Label(left, style="Muted.TLabel", wraplength=int(600 * self.scale), justify="left",
                   text="Tipp: Mit Win + H diktieren. Spielbegriffe so schreiben, wie sie im Spiel stehen "
                        "(deutsch oder englisch), gern in „Anführungszeichen“.").pack(anchor="w", pady=(0, 4))
@@ -947,7 +972,7 @@ class App(tk.Tk):
                                         command=self.start_bug_search)
         self.btn_bugsearch.pack(side="left")
         ttk.Label(left, style="Muted.TLabel",
-                  text="Leer lassen = Begriffe werden aus der Beschreibung gezogen. Mit Komma trennen."
+                  text="Leer lassen = Begriffe werden aus Beschreibung und Auftrag gezogen. Mit Komma trennen."
                   ).pack(anchor="w")
         trow = ttk.Frame(left)
         trow.pack(fill="x", pady=(8, 0))
@@ -957,7 +982,7 @@ class App(tk.Tk):
         self.var_task = _TextVar(self.txt_task)
         ttk.Label(left, style="Muted.TLabel", wraplength=int(600 * self.scale), justify="left",
                   text="Optional, z. B. „Prüfe, ob die Technologien in der Option wirklich vergeben werden“. "
-                       "Geht nur an die KI (Analyse und Gegenprüfung) – nicht in die Suche und nicht in den "
+                       "Geht an die KI (Analyse und Gegenprüfung) und in die Suche, nicht in den "
                        "Bugreport. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.").pack(anchor="w")
 
         self.var_complex = tk.BooleanVar(value=False)
@@ -1058,10 +1083,17 @@ class App(tk.Tk):
         right = ttk.Frame(pan, padding=(6, 0, 0, 0))
         pan.add(left, weight=3)
         pan.add(right, weight=2)
-        self.tree = self._tree(left, [("status", "Status", 130, False), ("key", "Schlüssel", 300, True),
-                                      ("kat", "Kategorie", 170, True), ("spiel", "Im Spiel?", 170, False),
+        row = ttk.Frame(left)
+        row.pack(fill="x", pady=(0, 4))
+        ttk.Label(row, text="„Im Spiel?“ laut Spielstand:").pack(side="left")
+        self.cmb_save = ttk.Combobox(row, width=52)
+        self.cmb_save.pack(side="left", padx=6)
+        self.cmb_save.bind("<<ComboboxSelected>>", lambda e: self._save_chosen())
+        self._fill_saves()
+        self.tree = self._tree(left, [("status", "Status", 110, False), ("key", "Schlüssel", 230, True),
+                                      ("kat", "Kategorie", 130, True), ("spiel", "Im Spiel?", 165, False), ("save", "Spielstand", 140, False),
                                       ("ort", "Datei : Zeile", 330, True)])
-        for cid in ("status", "key", "kat", "ort", "spiel"):
+        for cid in ("status", "key", "kat", "ort", "spiel", "save"):
             self.tree.heading(cid, command=lambda c=cid: self.sort_by(c))
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_detail())
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.preview_loc())
@@ -1100,6 +1132,10 @@ class App(tk.Tk):
         if self._settings and self._settings.winfo_exists():
             self._settings.relabel()
 
+    def set_option(self, key: str, value):
+        self.cfg[key] = value
+        save_config(self.cfg)
+
     def set_folder(self, key: str, path: str) -> bool:
         """Ordner aus den Einstellungen übernehmen. False, solange gerade darin gelesen wird."""
         if path == self.cfg.get(key, ""):
@@ -1109,6 +1145,8 @@ class App(tk.Tk):
             return False
         before = self.edition
         self.cfg[key] = path
+        if key == "mod_root":
+            self.var_mod.set(path)                           # zuerst: Alles Weitere liest den Ordner von dort
         if key == "mod_root" and settings.folder_ok(path, "localisation"):
             self.cfg[f"mod_{self.edition}"] = path
             if self.edition != before:                       # für die Frage, zu welcher Fassung ein Log gehört
@@ -1139,7 +1177,9 @@ class App(tk.Tk):
 
     def _forget_results(self):
         """Ergebnisse aus dem alten Mod-Ordner wegräumen. Der offene Fall behält seine Mod-Version."""
-        self.findings, self._scan_old, self.ingame = [], None, {}
+        self.findings, self._scan_old, self._parts = [], None, None
+        self._fill_saves()
+        self._show_parts()
         self.var_loc_stat.set("")
         self.var_scan_new.set(False)
         self.chk_scan_new.configure(state="disabled")
@@ -1151,7 +1191,7 @@ class App(tk.Tk):
         self.testmod_page.refresh()
         self.text_page.refresh()
         r = self.report_page
-        if not self.case_id(create=False):
+        if not self.case_started():
             for k in ("mod_version", "save_start_version"):
                 r.vars[k].set("")
             r.edition = ""
@@ -1282,8 +1322,8 @@ class App(tk.Tk):
 
     def cancel(self):
         """Laufende KI-Anfrage stoppen; die Oberfläche wird in jedem Fall wieder freigegeben."""
-        self._cancel = True
-        for closer in (lambda: self._resp and self._resp.close(), lambda: self._proc and self._proc.kill()):
+        self._cancel, self._run = True, None
+        for closer in (lambda: self._sock and self._sock.shutdown(socket.SHUT_RDWR), lambda: self._proc and self._proc.kill()):
             try:
                 closer()
             except Exception:  # noqa: BLE001
@@ -1364,7 +1404,7 @@ class App(tk.Tk):
                 except Exception as exc:  # noqa: BLE001 – der Scan selbst ist fertig
                     parts = {}
                     self.q.put(("info", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
-                self.q.put(("scan_done", (res, read_beta_version(mod), parts)))
+                self.q.put(("scan_done", (res, read_beta_version(mod), parts or None)))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Scan fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
@@ -1377,17 +1417,41 @@ class App(tk.Tk):
         fits = ingame.belongs(names(mod), names(other), self.played())
         store, saves = self.stands.folder / "bauteile.json", self.save_root
 
-        def check(found: list[scanner.Finding]) -> dict[str, tuple[str, str]]:
+        def check(found: list[scanner.Finding]):
             if not found:
-                return {}
+                return None
             seen = ingame.Seen(store)
             seen.update(pages.rp.newest_saves(saves, 10 ** 6), fits, progress=lambda m: self.q.put(("info", m)))
             why = ingame.doubts([(f.key, f.file, f.line) for f in found], mod, game)
-            return {f.key: ingame.verdict(f.key, seen, why) for f in found}
+            return seen, why, [f.key for f in found]
         return check
 
+    def _show_parts(self):
+        """Spalten „Im Spiel?“ und „Spielstand“ füllen: aus allen gelesenen Spielständen oder nur aus dem gewählten."""
+        seen, why, keys = self._parts or (None, {}, [])
+        recent = seen.recent() if seen else []
+        i = self.cmb_save.current()
+        only = recent[i - 1][0] if 0 < i <= len(recent) else ""
+        self.ingame = {k: ingame.verdict(k, seen, why, only) for k in keys}
+        self.ingame_save = {k: seen.where(k, only) for k in keys}
+
+    def _fill_saves(self, keep: bool = False):
+        """Auswahl der Spielstände neu füllen, vorn und voreingestellt „Alle“. keep: Auswahl behalten (Sprachwechsel)."""
+        i = max(0, self.cmb_save.current()) if keep else 0
+        recent = self._parts[0].recent() if self._parts else []
+        self.cmb_save.configure(values=[tr("Alle")] + [text for _, text in recent], state="readonly" if recent else "disabled")
+        self.cmb_save.current(i)
+
+    def _save_chosen(self):
+        self._show_parts()
+        self._fill_tree()
+        yes = sum(a == ingame.YES for a, _ in self.ingame.values())
+        self.var_info.set(f"{yes} von {len(self.ingame)} Bauteilen ohne Text sind in dieser Auswahl belegt.")
+
     def _on_scan_done(self, payload):
-        self.findings, self.version, self.ingame = payload
+        self.findings, self.version, self._parts = payload
+        self._fill_saves()
+        self._show_parts()
         counts = {st: 0 for st in STATUS_INFO}
         for f in self.findings:
             counts[f.status] = counts.get(f.status, 0) + 1
@@ -1442,12 +1506,14 @@ class App(tk.Tk):
         self.tree.delete(*self.tree.get_children())
         for i, f in enumerate(self.visible[:20000]):
             self.tree.insert("", "end", iid=str(i), tags=(f.status,),
-                             values=(tr(self._status_label(f.status)), f.key, tr(f.kategorie), tr(self.ingame.get(f.key, ("",))[0]), f"{f.file} : {f.line}"))
+                             values=(tr(self._status_label(f.status)), f.key, tr(f.kategorie), tr(self.ingame.get(f.key, ("",))[0]), self.ingame_save.get(f.key, ""),
+                                     f"{f.file} : {f.line}"))
 
     def sort_by(self, col):
         keyf = {"status": lambda f: STATUS_INFO[f.status][3], "key": lambda f: f.key.lower(),
                 "kat": lambda f: f.kategorie, "ort": lambda f: (f.file, f.line),
-                "spiel": lambda f: (ingame.YES, ingame.OPEN, ingame.NO, "").index(self.ingame.get(f.key, ("",))[0])}[col]
+                "spiel": lambda f: (ingame.YES, ingame.OPEN, ingame.NO, "").index(self.ingame.get(f.key, ("",))[0]),
+                "save": lambda f: (not self.ingame_save.get(f.key), self.ingame_save.get(f.key, "").lower())}[col]
         rev = getattr(self, "_sort_rev", False) if getattr(self, "_sort_col", None) == col else False
         self.visible.sort(key=keyf, reverse=rev)
         self._sort_col, self._sort_rev = col, not rev
@@ -1497,11 +1563,12 @@ class App(tk.Tk):
         if not p:
             return
         with open(p, "w", newline="", encoding="utf-8-sig") as fh:
-            fields = list(self.visible[0].as_dict()) + ["im_spiel", "im_spiel_grund"]
+            fields = list(self.visible[0].as_dict()) + ["im_spiel", "im_spiel_grund", "spielstand"]
             w = csv.DictWriter(fh, fieldnames=fields, delimiter=";")
             w.writerow({k: f"text_{loclang.code(self.scan_lang).lower()}" if k == "text_de" else k for k in fields})
             for f in self.visible:
-                w.writerow(f.as_dict() | dict(zip(("im_spiel", "im_spiel_grund"), self.ingame.get(f.key, ("", "")))))
+                w.writerow(f.as_dict() | dict(zip(("im_spiel", "im_spiel_grund"), self.ingame.get(f.key, ("", ""))))
+                           | {"spielstand": self.ingame_save.get(f.key, "")})
         self.var_info.set(f"{len(self.visible)} Zeilen exportiert: {p}")
 
     def loc_to_report(self):
@@ -1816,17 +1883,21 @@ class App(tk.Tk):
         named = "\n".join((desc, self.var_terms.get(), self.var_task.get()))    # Schlüssel zählen auch im Auftrag
         event_ids = bugsearch.find_event_ids(named)
         task_text = self.var_task.get()
-        terms = manual or [t for t in bugsearch.extract_terms(desc)
-                           if t.lower() not in {e.lower() for e in event_ids}]
+        found = [t for t in bugsearch.extract_terms(desc) if t.lower() not in {e.lower() for e in event_ids}]
+        if self.var_terms.get() == self._auto_terms or {t.lower() for t in manual} == {t.lower() for t in found}:
+            manual = []                                       # nicht von Hand geändert: neu bilden, der Auftrag kann neu sein
+        terms = manual or found
+        asked = [] if manual else bugsearch.task_terms("\n".join([task_text] + bugsearch.split_task(desc)[1]), found)
         auto = {t.lower() for t in bugsearch.extract_terms(desc)}
         manual_edit = any(t.lower() not in auto for t in manual)
         # Bildtext, Zitate oder eigene Suchbegriffe: Textsuche behält Gewicht, auch wenn ein Schlüssel genannt ist
         text_search = bool(manual_edit or bugsearch.screen_texts(desc) or re.search(r'[„"“»]', desc))
-        if not terms and not event_ids:
+        if not terms and not asked and not event_ids:
             messagebox.showinfo("Fehlersuche", "Bitte zuerst eine Fehlerbeschreibung oder Suchbegriffe eingeben.")
             return
         if not manual:
-            self.var_terms.set(", ".join(terms))
+            self._auto_terms = ", ".join(terms + asked)
+            self.var_terms.set(self._auto_terms)
         self.check_mod_version()
         mod, game = self._paths()
         self._set_busy(True, "Suche im Mod …")
@@ -1853,14 +1924,17 @@ class App(tk.Tk):
                     obj_facts = ch_facts + obj_facts
                 ev_part = "\n".join(p for p in (ev_part, ch_part, obj_part) if p)
                 self.q.put(("info", "Suche Anzeigetexte …"))
-                loc_hits = s.search_loc(terms) if terms else []
+                found_by: dict[str, set[str]] = {}
+                loc_hits = s.search_loc(terms, found=found_by) if terms else []
+                if asked:
+                    loc_hits = bugsearch.merge_hits(loc_hits, s.search_loc(asked, found=found_by))
                 if event_ids or obj_hits:             # Event/Objekt steht im Vordergrund, keine doppelten Texte
                     ev_keys = {h.key for h in ev_hits}
                     loc_hits = [h for h in loc_hits if h.key not in ev_keys][:8]
                     if keys and not text_search:      # sonst findet „Benea“ auch „Beneath the Waves“
                         loc_hits = [h for h in loc_hits if any(k in h.key.lower() for k in known)]
                 script_hits = s.search_script([h.key for h in loc_hits[:10]],
-                                              progress=lambda m: self.q.put(("info", m))) if loc_hits else []
+                                              progress=lambda m: self.q.put(("info", m)), found=found_by) if loc_hits else []
                 # Textabgleich Screenshot <-> Lokalisierung (exakt, ohne KI)
                 entries = []
                 for h in ev_hits + loc_hits:
@@ -2008,7 +2082,7 @@ class App(tk.Tk):
         if not self._bug_ctx_text and not hard:
             messagebox.showinfo("Fehlersuche", "Bitte zuerst „Im Mod suchen“ ausführen.")
             return
-        saves = self._save_part()
+        saves = self._mode_note() + self._save_part()
         ctx = self._bug_ctx_text or "(Es wurde vorher nicht gesucht – bitte selbst in den Dateien suchen.)"
         if engine in ("claude", "copy") and len(ctx) > 15000:
             ctx = ctx[:15000] + "\n… (gekürzt – bitte bei Bedarf selbst in den Dateien nachsehen)"
@@ -2020,7 +2094,9 @@ class App(tk.Tk):
         desc, task_lines = bugsearch.split_task(desc)
         task = "\n".join([self.var_task.get().strip()] + task_lines).strip()
         prompt = bugsearch.build_bug_prompt(desc, ctx, with_tools=(engine != "ollama"),
-                                            images=[str(p) for p in images] if engine == "claude" else [], task=task, complex_topic=hard)
+                                            images=[str(p) for p in images] if engine == "claude" else [], task=task, complex_topic=hard,
+                                            look=self.can_look() if engine == "ollama" else False)
+        look, self._looked = engine == "ollama" and self.can_look(), ""
         lost = {str(p.parent) for p in images if p not in copies.values()}        # ließ sich nicht in den Fallordner kopieren
         self._extra_dirs = sorted(lost) if engine == "claude" else []
         if engine == "claude" and getattr(self, "_last_bug_analysis", ""):     # zweite Analyse: Teststand mitgeben
@@ -2047,22 +2123,47 @@ class App(tk.Tk):
         self._claims, self._replaced = [], False
         evidence = "\n".join((ctx, desc, task))
         if engine == "ollama" and not chain.has_script_evidence(ctx) and not chain.is_text_issue(desc, task, ctx):
-            self.var_info.set("Hinweis: Kein Event und keine Auslösekette gefunden – besser den Schlüssel aus dem "
+            self.var_info.set("Hinweis: Kein Event und keine Auslösekette gefunden – besser error.log auswerten (Reiter „Log-Fehler“) "
+                              "oder Claude nehmen." if self.report_page.multiplayer else
+                              "Hinweis: Kein Event und keine Auslösekette gefunden – besser den Schlüssel aus dem "
                               "Debug-Tooltip ergänzen oder Claude nehmen.")
+
+        no_place = "error.log und game.log" if self.report_page.multiplayer else "den Schlüssel aus dem Debug-Tooltip im Spiel"
+
+        def ask(complete, pr: str) -> str:
+            return complete(engine, pr, look=True) if look else complete(engine, pr)
+
+        def looked(limit: int = 9000) -> str:
+            """Was die lokale KI selbst nachgesehen hat, als Beleg für die nächste Runde und für den lokalen Prüfer."""
+            text = self._looked if len(self._looked) <= limit else self._looked[:limit] + "\n… (gekürzt)"
+            return f"\n\n## Selbst nachgesehen (Ergebnisse der Werkzeuge, verlässlich)\n{text}\n" if text else ""
+
+        def again(complete, analysis: str, objections: str) -> str:
+            return ask(complete, bugsearch.build_revision_prompt(prompt + looked(), analysis, objections))
 
         def checked(complete, analysis: str) -> str:
             """Antwort der lokalen KI ohne KI prüfen; bei erfundenen Belegen einmal lokal nachbessern lassen."""
-            if engine != "ollama":
+            if engine != "ollama" or bugsearch.missing_evidence(analysis):
                 return analysis
-            self._claims = chain.check_claims(self.search, analysis, evidence)
+            self._claims = chain.check_claims(self.search, analysis, evidence + self._looked)
             if not self._claims:
                 return analysis
             objections = "Automatische Prüfung (kein KI-Ergebnis):\n" + "\n".join(f"- {c}" for c in self._claims)
+            objections += "\nLässt sich die Ursache nicht mit einer gezeigten Zeile belegen, antworte nur mit ### Belege fehlen."
+            objections += "\nSieh vorher mit den Werkzeugen suche und lies nach." if look and not self._looked else ""
             self.q.put(("ai_chunk", f"\n\n═══ {objections}\n═══ Überarbeitung (lokal) ═══\n"))
-            better = complete(engine, bugsearch.build_revision_prompt(prompt, analysis, objections))
-            left = chain.check_claims(self.search, better, evidence)
+            better = again(complete, analysis, objections)
+            if bugsearch.missing_evidence(better):
+                self._claims = []
+                return better
+            left = chain.check_claims(self.search, better, evidence + self._looked)
             if len(left) <= len(self._claims):
                 analysis, self._claims = better, left
+            if chain.NO_LINE in self._claims and chain.NO_LINE in left and not chain.is_text_issue(desc, task, ctx):
+                self._claims = []                     # auch im zweiten Anlauf ohne Beleg: Das ist geraten
+                places = list(dict.fromkeys(h.file for h in self.bug_hits if h.art == "Skript" and not bugsearch.name_list(h.file)))
+                analysis = ("### Belege fehlen\n- Es fehlt: eine Skriptzeile, die die Ursache zeigt. Die lokale KI hat auch auf Nachfrage keine genannt.\n"
+                            + "- Als Nächstes prüfen: " + (", ".join(places[:4]) or no_place))
             self.jlog("Prüfung ohne KI", "\n".join(f"- {c}" for c in self._claims) or "- keine Beanstandung mehr")
             return analysis
 
@@ -2073,18 +2174,38 @@ class App(tk.Tk):
                 self.q.put(("ai_chunk", "\n\n═══ Claudes korrigierte Fassung wird übernommen ═══\n"))
             return fixed
 
+        def settle(complete, analysis: str) -> str:
+            """Lokale KI ohne Beleg: nicht prüfen lassen, sondern an Claude geben (wenn er prüfen darf) oder so stehen lassen."""
+            gap = bugsearch.missing_evidence(analysis)
+            if review_on and (auto or rev_engine == "claude"):
+                if find_claude():
+                    self.q.put(("ai_chunk", "\n\n═══ Belege fehlen → Claude sucht selbst ═══\n"))
+                    self._escalated = True
+                    fixed = claude_fix(complete("claude", bugsearch.build_review_prompt(desc, ctx, gap, task=task, with_fix=True, gap=True)))
+                    if fixed:
+                        self._verdict = "KORRIGIERT"
+                        return fixed
+                else:
+                    self.q.put(("ai_chunk", "\n\n(Belege fehlen. Claude Code nicht gefunden – nicht weiter geprüft.)\n"))
+            self._verdict = cases.NO_EVIDENCE
+            self._claims = [c for c in chain.check_claims(self.search, gap, evidence) if c.endswith("gibt es in der Mod nicht.")]
+            return gap
+
         def job(complete):
             put = lambda s: self.q.put(("ai_chunk", s))
             if review_on:
                 put("═══ Analyse ═══\n")
-            analysis = checked(complete, complete(engine, prompt))
+            analysis = checked(complete, ask(complete, prompt))
+            no_cause = lambda: engine == "ollama" and not self._replaced and bugsearch.missing_evidence(analysis)
+            if no_cause():
+                return settle(complete, analysis)
             if not review_on:
                 return analysis
             verdict = "UNKLAR"
             for r in range(rounds):
                 put(f"\n\n═══ Gegenprüfung {r + 1} ({'Claude' if rev_engine == 'claude' else 'lokal'}) ═══\n")
                 review = complete(rev_engine, bugsearch.build_review_prompt(
-                    desc, full_ctx, analysis, task=task, with_fix=rev_engine == "claude"))
+                    desc, full_ctx + (looked() if rev_engine == "ollama" else ""), analysis, task=task, with_fix=rev_engine == "claude"))
                 verdict = bugsearch.parse_verdict(review)
                 if verdict == "BESTÄTIGT":
                     break
@@ -2095,7 +2216,9 @@ class App(tk.Tk):
                 if r == rounds - 1:
                     break
                 put(f"\n\n═══ Überarbeitung {r + 1} ═══\n")
-                analysis = complete(engine, bugsearch.build_revision_prompt(prompt, analysis, review))
+                analysis = again(complete, analysis, review)
+                if no_cause():                        # nach den Einwänden gibt sie zu, dass der Beleg fehlt
+                    return settle(complete, analysis)
             # Automatisch: Claude nur, wenn die lokale Prüfung nicht eindeutig ist oder eine Prüfung ohne KI anschlägt
             if auto and rev_engine == "ollama":
                 files = getattr(self.search, "_files", None) or []
@@ -2117,7 +2240,10 @@ class App(tk.Tk):
                             analysis = fixed
                         elif verdict != "BESTÄTIGT":
                             put("\n\n═══ Überarbeitung nach Claudes Einwänden ═══\n")
-                            analysis = complete(engine, bugsearch.build_revision_prompt(prompt, analysis, review))
+                            analysis = again(complete, analysis, review)
+                            if no_cause():            # Claude war schon dran
+                                self._verdict = cases.NO_EVIDENCE
+                                return bugsearch.missing_evidence(analysis)
                     else:
                         put(f"\n\n(Lokale Prüfung nicht eindeutig: {why}. Claude Code nicht gefunden – "
                             "nicht weiter geprüft.)\n")
@@ -2127,10 +2253,16 @@ class App(tk.Tk):
             return analysis
 
         def done(final: str):
-            self._last_bug_analysis = final
-            de, en = split_answer(final)
             v = self._verdict
-            if v:
+            gap = v == cases.NO_EVIDENCE
+            self._last_bug_analysis = "" if gap else final      # keine Ursache: nichts für Bugreport und Testmod
+            de, en = split_answer(final)
+            if gap:
+                de = tr("Belege fehlen: Die lokale KI hat keine Ursache gefunden. Unten steht, was als Nächstes zu prüfen ist. "
+                        "Das kommt nicht in den Bugreport.") + "\n\n" + de
+                en = self._bug_report_en(desc)                  # sonst bliebe der Text einer früheren Analyse stehen
+                self.var_info.set(self.var_info.get() + " · Belege fehlen")
+            elif v:
                 head = {"BESTÄTIGT": "Gegenprüfung: BESTÄTIGT",
                         "TEILWEISE": "Gegenprüfung: nur TEILWEISE bestätigt – vor dem Melden im Spiel prüfen!",
                         "KORRIGIERT": "Gegenprüfung: KORRIGIERT – die lokale Analyse war falsch oder unvollständig. Unten "
@@ -2155,6 +2287,10 @@ class App(tk.Tk):
                 self._set_text(self.txt_bug_en, en)
             self.save_case()
         self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job)
+
+    def can_look(self) -> bool:
+        """Darf und kann das gewählte lokale Modell selbst nachsehen?"""
+        return bool(self.cfg.get("local_tools", True)) and "tools" in self._abilities.get(self.cmb_model.get().strip(), ())
 
     # ---------- Spielstände auswerten ----------
     SAVES_HINT = "einer = Zustand deines Reichs, zwei (vor und nach dem Fehler) = was sich geändert hat"
@@ -2220,6 +2356,9 @@ class App(tk.Tk):
         names = re.findall(r"^(?:Vorher|Nachher|Spielstand):\s+(.+?) – ", self._save_text, re.M)
         self.var_saves.set(" → ".join(names) if names else
                            self.SAVES_HINT)
+
+    def _mode_note(self) -> str:
+        return bugsearch.MULTIPLAYER_NOTE if self.report_page.multiplayer else ""
 
     def _save_part(self) -> str:
         if not self._save_text:
@@ -2301,6 +2440,7 @@ class App(tk.Tk):
                     "Lesen darf Claude auch Mod und Stellaris.")]
         if not self.var_complex.get():
             out.append(tr("An die lokale KI gehen: ") + ", ".join(text) + "."
+                       + (" " + tr("Lesen darf sie auch Mod, Stellaris und Fallordner.") if self.can_look() else "")
                        + (" " + tr("Bilder sieht sie nicht, nur den vorgelesenen Text in der Beschreibung.") if pics else ""))
         return "\n".join(out)
 
@@ -2386,7 +2526,8 @@ class App(tk.Tk):
         if self._save_text:
             follow += "\n\nSpielstände zu diesem Fall:\n" + self._save_part()
         desc = bugsearch.split_task(self.txt_desc.get("1.0", "end").strip())[0]
-        fresh = bugsearch.build_bug_prompt(desc, self._save_part() + self._bug_ctx_text[:15000], with_tools=True)
+        follow += "\n\n" + self._mode_note() if self._mode_note() else ""
+        fresh = bugsearch.build_bug_prompt(desc, self._mode_note() + self._save_part() + self._bug_ctx_text[:15000], with_tools=True)
         if getattr(self, "_last_bug_analysis", ""):
             fresh += "\n\nBisherige Analyse (kann falsch sein):\n\"\"\"" + self._last_bug_analysis + "\"\"\""
         fresh += state + f"\n\nRückfrage des Testers:\n\"\"\"{question}\"\"\"" + rules
@@ -2730,6 +2871,13 @@ class App(tk.Tk):
                     or self.report_page.txt["problem"].get("1.0", "end").strip() or (
                 self.case_id(create=False) and self.files.copies(self._case_id)))
 
+    def case_started(self) -> bool:
+        """Gibt es einen Fall, zu dem Mod-Version und Fassung schon gehören? Eine Kennung allein zählt nicht (abgebrochener Scan)."""
+        if self.mode == "anfaenger":
+            self.beginner.keep_typed()                       # dort Getipptes steht sonst noch nicht in den Feldern
+        cid = self.case_id(create=False)
+        return self.has_content() or bool(cid and (self.CASES / f"{cid}.json").is_file())
+
     def keep_case(self):
         """Offenen Fall sichern, bevor ein anderer kommt – auch wenn bisher nur etwas getippt oder angehängt ist."""
         if self.has_content():
@@ -2795,6 +2943,7 @@ class App(tk.Tk):
                         if models:
                             self.q.put(("info", "Ollama gestartet."))
                             break
+            self._abilities = {m: ollama_abilities(url, m) for m in models}
             self.q.put(("engines", (models, find_claude() is not None)))
         threading.Thread(target=work, daemon=True).start()
 
@@ -2852,17 +3001,28 @@ class App(tk.Tk):
         vision = self.cfg.get("vision_model", "")
         same_server = self._vision_url() == self.cfg["ollama_url"].rstrip("/")
         self._usage = {"in": 0, "out": 0, "cached": 0, "turns": 0}
+        run = self._run = object()
+        stopped = lambda: self._cancel or self._run is not run      # auch, wenn inzwischen eine neue Anfrage läuft
 
-        def complete(eng: str, pr: str, resume: str = "") -> str:
-            if self._cancel:
+        def complete(eng: str, pr: str, resume: str = "", look: bool = False) -> str:
+            """look: Die lokale KI bekommt Werkzeuge zum Nachsehen."""
+            if stopped():
                 raise Cancelled()
+            reader = None
             if "### Ursache" in pr or "URTEIL:" in pr:
                 pr += lang.answer_note()
             t0, u0 = time.time(), dict(self._usage)
             if eng == "ollama":
                 if same_server and vision and vision != model:
                     self._ollama_unload(vision)   # Platz im Grafikspeicher für das große Modell
-                ans = self._run_ollama(pr, model)
+                if look:
+                    reader = localtools.Reader({"mod": mod, "stellaris": game, "fall": self.files.dir(self._ai_case) if self._ai_case else None},
+                                               stopped)
+                ans = self._run_ollama(pr, model, stopped, reader)
+                if reader:                             # Pfade wie überall im Werkzeug, ohne „mod/“ davor
+                    ans = re.sub(r"\bmod/(?=(?:common|events|interface|localisation|gfx|map)/)", "", ans)
+                if reader and reader.log:
+                    self._looked = (self._looked + "\n\n" + reader.transcript()).strip()
             else:
                 if self._ai_case:                 # Spielstände für Claude lesbar machen, nur für diese Anfrage
                     if self.files.has_saves(self._ai_case):
@@ -2885,10 +3045,13 @@ class App(tk.Tk):
                 meta["Modell"] = model
                 if u.get("tps"):
                     meta["Token/s"] = f"{u['tps']:.0f}"
+                if reader:
+                    meta["Selbst nachgesehen"] = f"{len(reader.log)} Schritte, {reader.chars} Zeichen"
                 if u.get("gpu") is not None:
                     meta["Anteil Grafikspeicher"] = f"{u['gpu']:.0f} %"
             self.jlog(f"KI {role} ({'lokal' if eng == 'ollama' else 'Claude'})", meta=meta,
-                      files={f"{role.lower()}_prompt.txt": pr, f"{role.lower()}_antwort.txt": ans})
+                      files={f"{role.lower()}_prompt.txt": pr, f"{role.lower()}_nachgesehen.txt": (reader.transcript() or None) if reader else None,
+                             f"{role.lower()}_antwort.txt": ans})
             return ans
 
         def work():
@@ -2896,54 +3059,92 @@ class App(tk.Tk):
                 t0 = time.time()
                 final = job(complete) if job else complete(engine, prompt)
                 self._ai_secs = time.time() - t0
-                if self._cancel:
+                if stopped():
                     raise Cancelled()
                 self.q.put(("ai_done", (engine, final)))
             except Exception as exc:  # noqa: BLE001
+                if self._run is not run:
+                    return                                  # abgebrochen, die Oberfläche ist schon wieder frei
                 if self._cancel or isinstance(exc, Cancelled):
                     self.q.put(("cancelled", "KI-Analyse abgebrochen."))
                 else:
                     self.q.put(("error", f"KI-Analyse fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
 
-    def _run_ollama(self, prompt: str, model: str) -> str:
-        body = json.dumps({"model": model, "stream": True, "messages": [{"role": "user", "content": prompt}],
-                           "keep_alive": self.cfg.get("ollama_keep_alive", "3m"),
-                           "options": {"num_ctx": int(self.cfg.get("ollama_num_ctx", 32768)),
-                                       "temperature": 0.2}}).encode("utf-8")
-        req = urllib.request.Request(self.cfg["ollama_url"].rstrip("/") + "/api/chat", data=body,
-                                     headers={"Content-Type": "application/json"})
-        out = []
+    def _run_ollama(self, prompt: str, model: str, stopped=None, reader: localtools.Reader | None = None) -> str:
+        """Lokale KI fragen. Mit reader darf sie selbst nachsehen, der Gedankengang denkender Modelle kommt nicht in die Antwort."""
+        stopped = stopped or (lambda: self._cancel)
+        think = ("### Ursache" in prompt or "URTEIL:" in prompt) if "thinking" in self._abilities.get(model, ()) else None
+        answer = localtools.converse(lambda messages, tools, th: self._ollama_turn(messages, model, tools, th, stopped), prompt,
+                                     int(self.cfg.get("ollama_num_ctx", 32768)), reader, think,
+                                     lambda text: stopped() or self.q.put(("ai_chunk", text)))
+        if stopped():
+            raise Cancelled()
+        if not answer and (reader or think):
+            raise RuntimeError("Das Modell hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.")
+        self._usage["gpu"] = self._ollama_gpu_share(model)
+        return answer
+
+    def _ollama_turn(self, messages: list[dict], model: str, tools: list | None, think: bool | None, stopped) -> dict:
+        """Eine Anfrage an Ollama. Die Antwort erscheint, während sie entsteht, beim Nachdenken nur ein Hinweis in der Statuszeile."""
+        body = {"model": model, "stream": True, "messages": messages, "keep_alive": self.cfg.get("ollama_keep_alive", "3m"),
+                "options": {"num_ctx": int(self.cfg.get("ollama_num_ctx", 32768)), "temperature": 0.2}}
+        body |= ({"tools": tools} if tools else {}) | ({} if think is None else {"think": think})
+        url = urllib.parse.urlsplit(self.cfg["ollama_url"].rstrip("/") + "/api/chat")
+        conn = (http.client.HTTPSConnection if url.scheme == "https" else http.client.HTTPConnection)(url.netloc, timeout=900)
+        got = {"content": "", "thinking": "", "calls": [], "tokens": 0}
+        t0, told, shown, sock = time.time(), 0, 0, None
         try:
-            with urllib.request.urlopen(req, timeout=900) as r:
-                self._resp = r
+            conn.connect()
+            sock = self._sock = conn.sock                   # damit „Abbrechen“ auch wirkt, während noch nichts kommt
+            conn.request("POST", url.path, json.dumps(body).encode("utf-8"), {"Content-Type": "application/json"})
+            with conn.getresponse() as r:
+                if r.status >= 400:
+                    raise RuntimeError(f"Ollama meldet: {r.read().decode('utf-8', 'replace')[:300]}")
                 for raw in r:
-                    if self._cancel:
+                    if stopped():
                         raise Cancelled()
                     if not raw.strip():
                         continue
                     part = json.loads(raw.decode("utf-8"))
                     if part.get("error"):
                         raise RuntimeError(part["error"])
-                    chunk = part.get("message", {}).get("content", "")
-                    if chunk:
-                        out.append(chunk)
+                    msg = part.get("message", {})
+                    got["thinking"] += msg.get("thinking") or ""
+                    got["calls"] += msg.get("tool_calls") or []
+                    got["content"] += msg.get("content") or ""
+                    text = got["content"]
+                    marked = text.lstrip().startswith("<think")         # Gedankengang mitten in der Antwort (ältere Modelle)
+                    hidden = marked and "</think>" not in text
+                    start = len(text) if hidden else max(shown, text.index("</think>") + 8 if marked else 0)
+                    chunk, shown = text[start:], len(text) if not hidden else 0
+                    if (msg.get("thinking") or hidden) and time.time() - told > 1:
+                        told = time.time()
+                        self.q.put(("info", f"Die lokale KI denkt nach … {told - t0:.0f} s"))
+                    if chunk and not hidden:
+                        if told:
+                            told = 0
+                            self.q.put(("info", "KI-Analyse läuft …"))
                         self.q.put(("ai_chunk", chunk))
                     if part.get("done"):
                         self._usage["in"] += part.get("prompt_eval_count", 0) or 0
                         self._usage["out"] += part.get("eval_count", 0) or 0
+                        got["tokens"] = (part.get("prompt_eval_count", 0) or 0) + (part.get("eval_count", 0) or 0)
                         dur = (part.get("eval_duration", 0) or 0) / 1e9
                         if dur > 0:
                             self._usage["tps"] = (part.get("eval_count", 0) or 0) / dur
                         break
-        except urllib.error.URLError as exc:
+        except (OSError, http.client.HTTPException) as exc:
+            if stopped():
+                raise Cancelled() from exc
             raise RuntimeError(f"Ollama nicht erreichbar ({exc}). Läuft Ollama?") from exc
         finally:
-            self._resp = None
-        if self._cancel:
+            if self._sock is sock:                          # sonst gehört sie schon einer neuen Anfrage
+                self._sock = None
+            conn.close()
+        if stopped():
             raise Cancelled()
-        self._usage["gpu"] = self._ollama_gpu_share(model)
-        return "".join(out)
+        return got
 
     def _ollama_gpu_share(self, model: str) -> float | None:
         """Anteil des Modells im Grafikspeicher (Ollama /api/ps). Unter 100 % rechnet der Prozessor mit -> langsam."""

@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Grinsel: Punkte unter „Als Nächstes“ der Reihe nach)
+Status: offen (Spock: testen und entscheiden, was als Nächstes kommt)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,16 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-| Nr. | Punkt | Was | Stand |
-|---|---|---|---|
-| 1 | Fehler | Nach dem Umschalten Beta / öffentliche Fassung bleibt die alte Mod-Version stehen | freigegeben, siehe unten |
-| 2 | G24 | Suche für die lokale KI: Auftrag mit durchsuchen, Fundstellen besser verteilen | freigegeben, siehe unten |
-| 3 | G25 | Lokale KI sagt „weiß ich nicht“, statt ohne Beleg zu raten | freigegeben, siehe unten |
-| 4 | G20 | Bugreport: Einzelspieler oder Mehrspieler auswählen | freigegeben, siehe unten |
-| 5 | G22 + G23 | Vorschläge leichter finden, Thread, mehrere Einnahmen; Tags im öffentlichen Forum | freigegeben, siehe unten |
-| 6 | G21 | „Im Spiel?“: zeigen und auswählen, aus welchem Spielstand der Beleg kommt | freigegeben, siehe unten |
-| 7 | G19 | Debug-Ordner im Werkzeug aufräumen | freigegeben, siehe unten |
-| 8 | G26 | Lokale KI darf selbst in kleinen Schritten suchen und lesen, auch mit denkenden Modellen | freigegeben, größter Punkt, siehe unten |
+Zurzeit nichts. Spock gibt neue Punkte frei.
 
 ### Später
 
@@ -100,6 +91,14 @@ Verworfenem immer mit Grund.
 | G15 | Lokalisierung: Spalte „Im Spiel?“ für Bauteile und Sektionen ohne Text, mit Beleg aus Spielständen | 1.31.0 |
 | G14 | Vorschläge schreiben, getrennt für Beta und öffentliche Fassung, erkennbar in „Meldungen“ | 1.32.0 |
 | B5 | Fehlende Bilder und Icons der ganzen Mod, im Reiter „Events & Flags“ | 1.33.0 |
+| Fehler | Nach dem Umschalten der Fassung bleibt die alte Mod-Version stehen | 1.33.1 |
+| G24 | Suche für die lokale KI: Auftrag mit durchsuchen, Fundstellen besser verteilen | 1.34.0 |
+| G25 | Lokale KI sagt „Belege fehlen“, statt ohne Beleg zu raten | 1.35.0 |
+| G20 | Bugreport: Einzelspieler oder Mehrspieler auswählen | 1.36.0 |
+| G22 + G23 | Vorschläge leichter finden, Thread, mehrere Einnahmen; Tags im öffentlichen Forum | 1.37.0 |
+| G21 | „Im Spiel?“: zeigen und auswählen, aus welchem Spielstand der Beleg kommt | 1.38.0 |
+| G19 | Debug-Ordner im Werkzeug aufräumen | 1.39.0 |
+| G26 | Lokale KI darf selbst suchen und lesen, auch mit denkenden Modellen | 1.40.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

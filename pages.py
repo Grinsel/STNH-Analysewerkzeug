@@ -38,7 +38,8 @@ class ReportPage:
     FIELDS = [("title", "Titel (kurz)"), ("mod_version", "Mod-Version"), ("game_version", "Spielversion"),
               ("save_start_version", "Spielstand begonnen mit"), ("empire", "Reich"), ("year", "Jahr"),
               ("map", "Karte"), ("what_where", "Was / Wo"), ("recent_action", "Letzte Aktion"),
-              ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem")]
+              ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem"),
+              ("game_mode", "Gespielt im")]
     COMBOS = ("mod_version", "save_start_version", "area", "map", "system")
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
     HINTS = {
@@ -63,6 +64,8 @@ class ReportPage:
         self._parts: list[str] = []
         self._system: str | None = None
         self.edition = ""                               # Fassung der Mod, gehört zum Fall
+        self._mode_boxes: list[ttk.Combobox] = []       # Auswahl Einzelspieler/Mehrspieler, hier und im Anfänger-Modus
+        self._auto_mode = False                         # aus dem Spielstand vorbelegt, nicht selbst gewählt
         self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
@@ -75,7 +78,7 @@ class ReportPage:
         grid = ttk.Frame(left)
         grid.pack(fill="x")
         layout = [["title"], ["mod_version", "game_version", "save_start_version"], ["empire", "year", "map"],
-                  ["what_where", "area"], ["recent_action", "recent_event"], ["system"]]
+                  ["what_where", "area"], ["recent_action", "recent_event"], ["system", "game_mode"]]
         self.combos: dict[str, ttk.Combobox] = {}
         labels = dict(self.FIELDS)
         for r, row in enumerate(layout):
@@ -86,10 +89,14 @@ class ReportPage:
                 keep = ("map",) if app.edition == locate.PUBLIC else ("save_start_version", "map")
                 v = tk.StringVar(value=app.cfg.get(f"rep_{key}", "") if key in keep else "")
                 self.vars[key] = v
+                if key == "game_mode":
+                    self.mode_box(fr).pack(side="left", padx=(0, 10))
+                    v.trace_add("write", lambda *_: self._mode_shown())
+                    continue
                 if key in self.COMBOS:
                     w = ttk.Combobox(fr, textvariable=v, width=22)
                     self.combos[key] = w
-                    w.bind("<<ComboboxSelected>>", lambda e: self.preview())
+                    w.bind("<<ComboboxSelected>>", lambda e, k=key: self._chosen(k))
                 else:
                     w = ttk.Entry(fr, textvariable=v, width=14 if len(row) > 1 else 60)
                 w.pack(side="left", fill="x", expand=True, padx=(0, 10))
@@ -241,6 +248,38 @@ class ReportPage:
                        "Tags „Open“ + passender Tag → weitere Nachrichten als Antwort.").pack(anchor="w", pady=4)
         self.refresh_logs()
 
+    # ---------- Einzelspieler oder Mehrspieler ----------
+    GAME_MODES = {"single": "Einzelspieler", "multi": "Mehrspieler"}
+
+    def mode_box(self, parent) -> ttk.Combobox:
+        """Auswahl der Spielart. Gespeichert wird „single“ oder „multi“, angezeigt wird das Wort der gewählten Sprache."""
+        box = ttk.Combobox(parent, state="readonly", width=14)
+        box.bind("<<ComboboxSelected>>", lambda e: self._mode_chosen(box))
+        self._mode_boxes.append(box)
+        return box
+
+    def _mode_chosen(self, box: ttk.Combobox):
+        self._auto_mode = False
+        self.vars["game_mode"].set(list(self.GAME_MODES)[box.current()])
+
+    def _mode_shown(self):
+        """Nach jeder Änderung und nach einem Sprachwechsel."""
+        mode = self.vars["game_mode"].get()
+        for box in self._mode_boxes:
+            box.configure(values=[tr(x) for x in self.GAME_MODES.values()])
+            box.set(tr(self.GAME_MODES.get(mode, "")))
+        self.preview()
+
+    def guess_mode(self, info: rp.SaveInfo):
+        """Vorbelegen aus dem Spielstand. Was selbst gewählt ist, bleibt."""
+        if info.game_mode and (self._auto_mode or not self.vars["game_mode"].get()):
+            self.vars["game_mode"].set(info.game_mode)
+            self._auto_mode = True
+
+    @property
+    def multiplayer(self) -> bool:
+        return self.vars["game_mode"].get() == "multi"
+
     # ---------- Hilfen ----------
     @staticmethod
     def _placeholder(w, var: tk.StringVar, text: str):
@@ -331,6 +370,7 @@ class ReportPage:
             self.vars["empire"].set(info.empire)
         if not self.vars["year"].get():
             self.vars["year"].set(info.year)
+        self.guess_mode(info)
         if not self.vars["game_version"].get() and info.version:
             self.vars["game_version"].set(info.version.split()[-1])
         copy = self.app.files.base in p.parents         # im Fallordner fehlen die älteren Spielstände der Kampagne
@@ -390,7 +430,7 @@ class ReportPage:
         self.shots.clear(); self.lst_shots.delete(0, "end")
         self.var_tested.set(False)
         self.files.clear()
-        self._auto_start = False
+        self._auto_start = self._auto_mode = False
         self.edition = ""
         self.preview()
 
@@ -400,6 +440,11 @@ class ReportPage:
             game = Path(self.app.var_game.get())
             self._system = osinfo.detect(game if game.is_dir() else None)
         return self._system
+
+    def _chosen(self, key: str):
+        if key == "mod_version":
+            self.edition = self.app.edition             # die Liste zeigt die Versionen der eingestellten Fassung
+        self.preview()
 
     def fill_auto(self):
         """Versionen automatisch eintragen."""
@@ -576,7 +621,8 @@ class ReportPage:
 
         def work():
             try:
-                body = json.dumps({"model": model, "stream": False, "format": "json",
+                quick = {"think": False} if "thinking" in app._abilities.get(model, ()) else {}      # Übersetzen braucht kein Nachdenken
+                body = json.dumps(quick | {"model": model, "stream": False, "format": "json",
                                    "keep_alive": app.cfg.get("ollama_keep_alive", "3m"),
                                    "messages": [{"role": "user", "content": prompt}],
                                    "options": {"temperature": 0.1, "num_ctx": 16384}}).encode()
@@ -687,6 +733,9 @@ class ReportPage:
         return cs.earlier(cs.case_names(case), app.known_cases, app.case_id(create=False))
 
     def show_status(self):
+        for box in self._mode_boxes:                    # Wörter in der gewählten Sprache
+            box.configure(values=[tr(x) for x in self.GAME_MODES.values()])
+            box.set(tr(self.GAME_MODES.get(self.vars["game_mode"].get(), "")))
         self.cmb_status.configure(values=[tr(x) for x in cs.STATUS])
         self.cmb_status.set(tr(self.status) if self.status else "")
 
@@ -757,8 +806,7 @@ class ReportPage:
     def _update_step_label(self):
         steps, wait = self._steps(), self._wait
         if self._step >= len(steps):
-            self.btn_step.configure(text="✓ Alles kopiert – passende Tags setzen, Link zum Beitrag unten eintragen" if self.public else
-                                    "✓ Alles kopiert – Tags „Open“ + Bereich setzen, Link zum Beitrag unten eintragen", state="normal")
+            self.btn_step.configure(text="✓ Alles kopiert – Tags „Open“ + Bereich setzen, Link zum Beitrag unten eintragen", state="normal")
             return
         label = steps[self._step][0]
         verb = "" if callable(steps[self._step][1]) else "kopieren: "
@@ -847,7 +895,7 @@ class ReportPage:
             b.lbl = tk.Label(b, justify="left", padx=14, pady=8, wraplength=int(420 * self.app.scale), bg=p["field"], fg=p["fg"])
             b.lbl.pack(padx=2, pady=2)
         then = (f"⏳ {self._wait} s warten" if self._wait else f"{self.hotkey_name}: " + tr(nxt)) if nxt else \
-            tr("Letzter Schritt – danach passende Tags setzen" if self.public else "Letzter Schritt – danach Tags „Open“ + Bereich setzen") + f"  ({self.hotkey_name}: " + tr("schließen") + ")"
+            tr("Letzter Schritt – danach Tags „Open“ + Bereich setzen") + f"  ({self.hotkey_name}: " + tr("schließen") + ")"
         lines = ([f"📋 {tr(done)}  →  {tr('Strg + V')}"] if done else []) + ([f"⚠ {tr(self._note)}"] if self._note else [])
         self._bubble.lbl.configure(text="\n".join(lines + [tr(then)]))
         self._bubble.update_idletasks()

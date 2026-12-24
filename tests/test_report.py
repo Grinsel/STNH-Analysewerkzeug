@@ -3,11 +3,13 @@ import struct
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+import cases  # noqa: E402
 import report as rp  # noqa: E402
 import winhelp  # noqa: E402
 
@@ -20,6 +22,33 @@ class Edition(unittest.TestCase):
         self.assertIn("**Mod Edition:** Beta\n", beta)
         self.assertEqual(beta.replace("**Mod Edition:** Beta", "**Mod Edition:** Public (Steam Workshop)"), public)
         self.assertEqual(old, beta.replace("**Mod Edition:** Beta\n", ""))        # alte Fälle bleiben, wie sie waren
+
+
+class GameMode(unittest.TestCase):
+    def save(self, name):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        f = Path(tmp.name) / "a.sav"
+        with zipfile.ZipFile(f, "w") as z:
+            z.writestr("meta", f'version="v4.6.2"\nname="{name}"\ndate="2200.01.01"\n')
+        return rp.read_save(f)
+
+    def test_line_in_the_post(self):
+        body = lambda m: rp.Report(title="T", problem="P", game_mode=m).body()
+        self.assertIn("**Game Mode:** Singleplayer\n", body("single"))
+        self.assertIn("**Game Mode:** Multiplayer\n", body("multi"))
+        self.assertNotIn("Game Mode", body(""))                                  # alte Fälle bleiben, wie sie waren
+        self.assertNotIn("Game Mode", body("Mehrspieler"))
+
+    def test_read_from_the_save(self):
+        got = [(i.game_mode, i.empire) for i in map(self.save, (
+            "mp_\x13empire_star\x13 \x13navy_size\x13 \x11ADominion\x11! 2", "\x13navy_size\x13 \x11PGorn\x11!", "mp_Bajor", "Mpire of Man", ""))]
+        self.assertEqual(got, [("multi", "Dominion 2"), ("single", "Gorn"), ("multi", "Bajor"), ("single", "Mpire of Man"), ("", "")])
+
+    def test_multiplayer_asks_for_the_log_not_the_console(self):
+        r = lambda **kw: cases.checklist(rp.Report(title="T", problem="P", mod_version="a", **kw), [])[1]
+        self.assertTrue(any("error.log" in x for x in r(game_mode="multi")))
+        self.assertFalse(any("error.log" in x for x in r(game_mode="multi", logs=[Path("error.log")]) + r(game_mode="single")))
 
 
 class ShortPost(unittest.TestCase):
