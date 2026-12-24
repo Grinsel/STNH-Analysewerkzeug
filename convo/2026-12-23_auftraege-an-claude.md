@@ -39,6 +39,7 @@ Erst nachsehen, dann behaupten (G28) ist 1.41.0.
 „Nur neue“ mit Erklärung (G32) ist 1.41.1.
 Alle passenden Stellen in langen Dateien (Rest von G24) ist 1.42.0.
 Nummerierte Schritte (G29) sind 1.43.0.
+Mehrere Entwürfe nacheinander (G31) ist 1.44.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -937,3 +938,10 @@ Die sechs Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
 
 - „Analysieren“ habe ich auch als „optional“ beschriftet: Einen Bugreport kann man ohne KI schreiben. Stört dich das, nehme ich es wieder heraus.
 - Schritt 5 ist nur eine Zeile, die auf den Reiter oben verweist. Einen Knopf habe ich nicht dazugebaut.
+
+**5. G31, Version 1.44.0:** Markieren, lokal analysieren, danach sind die unklaren schon für Claude markiert.
+
+- Solange die Reihe läuft, ist das Werkzeug gesperrt. Das ist die einfachere Lösung: So kann nichts Getipptes im falschen Fall landen.
+  **Frage an dich:** Reicht das, oder willst du nebenher weiterarbeiten? Das wäre ein eigener, größerer Umbau.
+- An Claude geht je Entwurf genau eine Anfrage, ohne Gegenprüfung, damit die Anzahl in der Rückfrage stimmt. In der Spalte steht dann „Claude“.
+- „Belegt“ heißt nur: Die lokale KI hat nachgesehen und sich selbst bestätigt. Vor dem Melden trotzdem im Spiel prüfen.

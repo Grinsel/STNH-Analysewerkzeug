@@ -1,50 +1,17 @@
 """Umschalten zwischen Beta und öffentlicher Fassung: Version und Fassung müssen zusammenpassen. Start: python -m unittest discover tests"""
 import sys
-import tempfile
-import tkinter as tk
 import unittest
 from pathlib import Path
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import gui  # noqa: E402
 import locate  # noqa: E402
+from appcase import AppCase  # noqa: E402
 
 
-class SwitchEdition(unittest.TestCase):
-    def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        base = Path(tmp.name)
-        self.mods = {}
-        for ed, folder, version in ((locate.BETA, base / "mod" / "beta", "aaaa1111"),
-                                    (locate.PUBLIC, base / "workshop" / "content" / "281990" / "688086068", "bbbb2222")):
-            (folder / "localisation").mkdir(parents=True)
-            (folder / "interface").mkdir()
-            (folder / "interface" / "frontend.gui").write_text(f'name = "stnh_version" text = "{version}"', encoding="utf-8")
-            self.mods[ed] = str(folder)
-            self.assertEqual(locate.edition(folder), ed)
-        cfg = {k: str(base / k) for k in ("game_root", "log_dir", "save_root")}
-        cfg |= {"mod_root": self.mods[locate.BETA], "mod_beta": self.mods[locate.BETA], "mod_public": self.mods[locate.PUBLIC],
-                "mode": "experte", "last_mod_version": "aaaa1111", "last_mod_version_public": "bbbb2222"}
-        for target, name, value in ((gui, "APP_DIR", base), (gui, "CONFIG_FILE", base / "e.json"), (gui.App, "CASES", base / "faelle"),
-                                    (gui.App, "SUGGESTIONS", base / "vorschlaege"), (gui.App, "refresh_engines", lambda s: None),
-                                    (gui.App, "state", lambda s, *a: "normal"), (gui.locate, "settings", lambda c: {}),
-                                    (gui.locate, "editions", lambda d: {})):
-            p = mock.patch.object(target, name, value)
-            p.start()
-            self.addCleanup(p.stop)
-        real = gui.load_config()
-        with mock.patch.object(gui, "load_config", lambda: real | cfg):
-            try:
-                self.app = gui.App()
-            except tk.TclError as exc:
-                self.skipTest(f"keine Oberfläche: {exc}")
-        self.addCleanup(self.app.destroy)
-        self.app.withdraw()
-        self.app._first_version()
-
+class SwitchEdition(AppCase):
     def shown(self) -> tuple[str, str]:
         r = self.app.report_page
         return r.vars["mod_version"].get(), r.edition

@@ -4190,5 +4190,125 @@
  "← als Nächstes": {
   "en": "← next",
   "fi": "← seuraavaksi"
+ },
+ "belegt": {
+  "en": "evidence found",
+  "fi": "näyttö löytyi"
+ },
+ "Analyse": {
+  "en": "Analysis",
+  "fi": "Analyysi"
+ },
+ "übersprungen": {
+  "en": "skipped",
+  "fi": "ohitettu"
+ },
+ "noch offen": {
+  "en": "still open",
+  "fi": "vielä avoinna"
+ },
+ "läuft …": {
+  "en": "running …",
+  "fi": "käynnissä …"
+ },
+ "keine Antwort": {
+  "en": "no answer",
+  "fi": "ei vastausta"
+ },
+ "Ergebnis": {
+  "en": "Result",
+  "fi": "Tulos"
+ },
+ "ist ein Vorschlag": {
+  "en": "is a suggestion",
+  "fi": "on ehdotus"
+ },
+ "liegt im Archiv": {
+  "en": "is in the archive",
+  "fi": "on arkistossa"
+ },
+ "schon gemeldet": {
+  "en": "already reported",
+  "fi": "jo ilmoitettu"
+ },
+ "gehört zur anderen Fassung der Mod": {
+  "en": "belongs to the other edition of the mod",
+  "fi": "kuuluu modin toiseen versioon"
+ },
+ "keine Beschreibung": {
+  "en": "no description",
+  "fi": "ei kuvausta"
+ },
+ "komplexes Thema, nur mit Claude": {
+  "en": "complex topic, Claude only",
+  "fi": "monimutkainen aihe, vain Claudella"
+ },
+ "{} Entwürfe nacheinander von Claude analysieren lassen?": {
+  "en": "Have Claude analyse {} drafts one after another?",
+  "fi": "Annetaanko Clauden analysoida {} luonnosta peräkkäin?"
+ },
+ "Je Entwurf geht eine Anfrage an Claude, ohne Gegenprüfung. Das kostet Kontingent.": {
+  "en": "One request per draft goes to Claude, without a cross-check. This uses your quota.",
+  "fi": "Jokaisesta luonnoksesta lähtee yksi pyyntö Claudelle ilman ristiintarkistusta. Tämä kuluttaa kiintiötä."
+ },
+ "Übersprungen werden {} markierte Fälle.": {
+  "en": "{} selected cases will be skipped.",
+  "fi": "{} valittua tapausta ohitetaan."
+ },
+ "Mehrere Entwürfe analysieren": {
+  "en": "Analyse several drafts",
+  "fi": "Analysoi useita luonnoksia"
+ },
+ "⏹ Nach diesem Fall anhalten": {
+  "en": "⏹ Stop after this case",
+  "fi": "⏹ Pysäytä tämän tapauksen jälkeen"
+ },
+ "Hält nach dem laufenden Fall an …": {
+  "en": "Stopping after the current case …",
+  "fi": "Pysähtyy nykyisen tapauksen jälkeen …"
+ },
+ "Entwurf {} von {}: {}": {
+  "en": "Draft {} of {}: {}",
+  "fi": "Luonnos {}/{}: {}"
+ },
+ "Fertig: {} von {} analysiert.": {
+  "en": "Done: {} of {} analysed.",
+  "fi": "Valmis: {}/{} analysoitu."
+ },
+ "Fertig: {} von {} analysiert. {} sind noch übrig.": {
+  "en": "Done: {} of {} analysed. {} are still left.",
+  "fi": "Valmis: {}/{} analysoitu. {} on vielä jäljellä."
+ },
+ "Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort noch einmal klicken.": {
+  "en": "The remaining ones are selected in “Reports”. Click there again to continue.",
+  "fi": "Loput on valittu kohdassa ”Ilmoitukset”. Jatka napsauttamalla siellä uudelleen."
+ },
+ "Was nicht belegt ist, ist in „Meldungen“ markiert.": {
+  "en": "Anything without evidence is selected in “Reports”.",
+  "fi": "Ne, joille ei löytynyt näyttöä, on valittu kohdassa ”Ilmoitukset”."
+ },
+ "Markierte Entwürfe:": {
+  "en": "Selected drafts:",
+  "fi": "Valitut luonnokset:"
+ },
+ "Mehrere markieren: Strg oder Umschalt + Klick. Es läuft immer nur einer.": {
+  "en": "Select several: Ctrl or Shift + click. Only one runs at a time.",
+  "fi": "Valitse useita: Ctrl tai Vaihto + napsautus. Vain yksi on käynnissä kerrallaan."
+ },
+ "Keiner der markierten Fälle lässt sich so analysieren: {}.": {
+  "en": "None of the selected cases can be analysed this way: {}.",
+  "fi": "Yhtäkään valituista tapauksista ei voi analysoida näin: {}."
+ },
+ "Ollama ist nicht bereit. Rechts oben auf ↻ klicken.": {
+  "en": "Ollama is not ready. Click ↻ at the top right.",
+  "fi": "Ollama ei ole valmis. Napsauta ↻ oikealla ylhäällä."
+ },
+ "Claude Code nicht gefunden.": {
+  "en": "Claude Code not found.",
+  "fi": "Claude Codea ei löydy."
+ },
+ "Mit Claude analysieren": {
+  "en": "Analyse with Claude",
+  "fi": "Analysoi Claudella"
  }
 }

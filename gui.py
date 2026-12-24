@@ -66,7 +66,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.43.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.44.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -457,6 +457,8 @@ class App(tk.Tk):
         self._log_ids: dict[str, str] = {}                                   # Fall aus dem error.log: Kennung -> Meldung
         self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
         self._verdict, self._follow = "", False
+        self._result = ""                                                    # Kurzergebnis der Analyse für „Meldungen“ (cases.RESULTS)
+        self.batch = None                                                    # läuft gerade eine Reihe von Entwürfen? (batch.py)
         self._versions_of: tuple = (None,)               # Mod-Versionen je Fassung, siehe foreign()
         self._abilities: dict[str, set[str]] = {}                            # Modell -> was es kann (Ollama)
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
@@ -1334,7 +1336,7 @@ class App(tk.Tk):
         state = "disabled" if busy else "normal"
         for b in (self.btn_scan, self.btn_local, self.btn_claude, self.btn_bugsearch,
                   self.btn_bug_local, self.btn_bug_claude, self.btn_clip, self.btn_read_img, self.btn_saves,
-                  self.btn_ask, *([self.cases_page.btn] if hasattr(self, "cases_page") else []),
+                  self.btn_ask, *([self.cases_page.btn, self.cases_page.btn_many_local, self.cases_page.btn_many_claude] if hasattr(self, "cases_page") else []),
                   *([self.audit_page.btn, self.audit_page.btn_pics, self.audit_page.btn_case] if hasattr(self, "audit_page") else []),
                   *([self.log_page.btn, self.log_page.btn_case] if hasattr(self, "log_page") else []),
                   *([self.news_page.btn] if hasattr(self, "news_page") else []),
@@ -1374,7 +1376,20 @@ class App(tk.Tk):
     def _on_error(self, msg):
         self.journal.error(getattr(self, "_case_id", ""), msg)
         self._set_busy(False, msg)
+        if self.batch:
+            self.batch.fail(msg)
+            return
         messagebox.showerror("Fehler", msg)
+
+    def notice(self, title: str, text: str):
+        """Hinweisfenster. Läuft eine Reihe von Entwürfen, wartet niemand auf einen Klick."""
+        if self.batch:
+            self.batch.fail(text)
+        else:
+            messagebox.showinfo(title, text)
+
+    def engine_ready(self, engine: str) -> bool:
+        return bool(find_claude()) if engine == "claude" else bool(getattr(self, "_engines", ([], False))[0])
 
     def _paths(self) -> tuple[Path, Path | None]:
         mod, game = Path(self.var_mod.get()), Path(self.var_game.get())
@@ -1934,7 +1949,7 @@ class App(tk.Tk):
         # Bildtext, Zitate oder eigene Suchbegriffe: Textsuche behält Gewicht, auch wenn ein Schlüssel genannt ist
         text_search = bool(manual_edit or bugsearch.screen_texts(desc) or re.search(r'[„"“»]', desc))
         if not terms and not asked and not event_ids:
-            messagebox.showinfo("Fehlersuche", "Bitte zuerst eine Fehlerbeschreibung oder Suchbegriffe eingeben.")
+            self.notice("Fehlersuche", "Bitte zuerst eine Fehlerbeschreibung oder Suchbegriffe eingeben.")
             return
         if not manual:
             self._auto_terms = ", ".join(terms + asked)
@@ -2112,16 +2127,17 @@ class App(tk.Tk):
             f"**Version:** {self.version}" if self.version else "",
         ]).strip()
 
-    def analyse_bug(self, engine: str):
+    def analyse_bug(self, engine: str, review: str | None = None):
+        """review: Prüfer, None = wie eingestellt, leer = ohne Gegenprüfung."""
         desc = self.txt_desc.get("1.0", "end").strip()
         if not desc:
-            messagebox.showinfo("Fehlersuche", "Bitte zuerst den Fehler beschreiben.")
+            self.notice("Fehlersuche", "Bitte zuerst den Fehler beschreiben.")
             return
         hard = self.var_complex.get()
         if hard and engine == "ollama":
             return
         if not self._bug_ctx_text and not hard:
-            messagebox.showinfo("Fehlersuche", "Bitte zuerst „Im Mod suchen“ ausführen.")
+            self.notice("Fehlersuche", "Bitte zuerst „Im Mod suchen“ ausführen.")
             return
         saves = self._mode_note() + self._save_part()
         ctx = self._bug_ctx_text or "(Es wurde vorher nicht gesucht – bitte selbst in den Dateien suchen.)"
@@ -2155,9 +2171,10 @@ class App(tk.Tk):
         self.journal.start_round(self.case_id(), "Analyse", task)
 
         # Komplexes Thema: die lokale KI prüft nicht mit; ein zweiter Claude-Durchgang nur bei Prüfer „Claude“
-        review_on = self.var_review.get() and (not hard or self.reviewer() == "Claude")
-        auto = self.reviewer() == "automatisch"
-        rev_engine = "claude" if self.reviewer() == "Claude" else "ollama"
+        reviewer = self.reviewer() if review is None else review
+        review_on = (self.var_review.get() if review is None else bool(review)) and (not hard or reviewer == "Claude")
+        auto = reviewer == "automatisch"
+        rev_engine = "claude" if reviewer == "Claude" else "ollama"
         self._escalated = False
         rounds = max(1, int(self.cfg.get("review_rounds_claude" if rev_engine == "claude" else "review_rounds", 2)))
         full_ctx = saves + self._bug_ctx_text if rev_engine == "ollama" else ctx
@@ -2349,6 +2366,7 @@ class App(tk.Tk):
             self._set_text(self.txt_bug_de, self._bug_report_de(desc, de))
             if en:
                 self._set_text(self.txt_bug_en, en)
+            self._result = "Claude" if engine == "claude" and not v and final.strip() else cases.result_of(final, v)
             self.save_case()
         self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job)
 
@@ -2620,7 +2638,7 @@ class App(tk.Tk):
         def done(final: str):
             self._set_text(self.txt_ask, "")
             if re.search(r"^#+\s*Ursache", final, re.M) and re.search(r"^#+\s*Lösung", final, re.M):
-                self._last_bug_analysis, self._verdict = final, ""
+                self._last_bug_analysis, self._verdict, self._result = final, "", "Claude"
                 de, en = split_answer(final)
                 self._set_text(self.txt_bug_de, self._bug_report_de(desc, de))
                 if en:
@@ -2777,6 +2795,7 @@ class App(tk.Tk):
              "save_text": self._save_text, "save_facts": self._save_facts, "facts": self._bug_facts,
              "claude_session": self._claude_session, "mod_version": self.version,
              "analysis": getattr(self, "_last_bug_analysis", ""), "verdict": getattr(self, "_verdict", ""),
+             "result": self._result,
              "report_de": self.txt_bug_de.get("1.0", "end").strip(),
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
@@ -2841,6 +2860,7 @@ class App(tk.Tk):
         self._set_text(self.txt_bug_ai, d.get("ai", ""))
         self._last_bug_analysis = d.get("analysis", "")
         self._verdict = d.get("verdict", "")
+        self._result = d.get("result", "")
         self._save_states = None
         self._save_text, self._save_facts = d.get("save_text", ""), d.get("save_facts", [])
         self._bug_facts, self._claude_session = d.get("facts", []), d.get("claude_session", "")
@@ -2966,7 +2986,7 @@ class App(tk.Tk):
         self.var_complex.set(False)
         self._complex_changed()
         self.clear_images()
-        self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict = [], "", "", ""
+        self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict, self._result = [], "", "", "", ""
         self._save_text, self._save_facts, self._save_states = "", [], None
         self._bug_facts, self._claude_session, self._log_ids, self._retested = [], "", {}, ""
         self._show_saves()
@@ -3350,6 +3370,9 @@ class App(tk.Tk):
             os.startfile(str(folder))
 
     def _on_close(self):
+        if self.batch:                                       # der geladene Entwurf ist nicht der, den du offen hattest
+            self.batch.halt()
+            return
         self.report_page.link_entered()
         self.close_suggestion()
         try:

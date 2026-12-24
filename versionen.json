@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.44.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Meldungen: mehrere Entwürfe markieren und nacheinander analysieren lassen, erst lokal, dann die unklaren mit einem Klick an Claude (mit Rückfrage und Anzahl)",
+   "Neue Spalte „Analyse“: belegt, unklar, Belege fehlen oder Claude, sortierbar",
+   "Anhalten nach dem laufenden Fall, die fertigen bleiben gespeichert. Der offene Fall und getippter Text kommen danach unverändert zurück"
+  ],
+  "en": [
+   "Reports: select several drafts and have them analysed one after another, first locally, then the unclear ones with one click by Claude (after asking, with the number)",
+   "New “Analysis” column: evidence found, unclear, evidence missing or Claude, sortable",
+   "Stop after the current case, finished ones stay saved. The open case and typed text come back unchanged"
+  ],
+  "fi": [
+   "Ilmoitukset: valitse useita luonnoksia ja analysoi ne peräkkäin, ensin paikallisesti ja sitten epäselvät yhdellä napsautuksella Claudella (kysyy ensin ja kertoo määrän)",
+   "Uusi sarake ”Analyysi”: näyttö löytyi, epäselvä, näyttö puuttuu tai Claude, lajiteltavissa",
+   "Pysäytys nykyisen tapauksen jälkeen, valmiit pysyvät tallessa. Avoin tapaus ja kirjoitettu teksti palaavat ennallaan"
+  ]
+ },
+ {
   "version": "1.43.0",
   "datum": "24.12.2026",
   "de": [
