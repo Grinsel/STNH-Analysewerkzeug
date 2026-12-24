@@ -4838,5 +4838,13 @@
  "Das Modell {} kann nicht selbst in den Dateien nachsehen, es kennt nur die Fundstellen. Darum geht der Fall danach an Claude.": {
   "en": "The model {} cannot look into the files itself, it only knows the places found. That is why the case goes to Claude afterwards.",
   "fi": "Malli {} ei voi itse katsoa tiedostoista, se tuntee vain löydetyt kohdat. Siksi tapaus menee sen jälkeen Claudelle."
+ },
+ "Fehler wäre:": {
+  "en": "This would be a bug:",
+  "fi": "Tämä olisi vika:"
+ },
+ "Fehler wäre": {
+  "en": "This would be a bug",
+  "fi": "Tämä olisi vika"
  }
 }

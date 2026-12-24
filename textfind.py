@@ -1,12 +1,45 @@
 """Suche mit Strg + F in jedem Textfeld: Treffer markieren, Eingabe springt weiter, Umschalt + Eingabe zurück, Esc schließt."""
 from __future__ import annotations
 
+import re
 import tkinter as tk
+from itertools import accumulate
 from tkinter import ttk
 
 import activity
 
 LIMIT = 5000                            # so viele Treffer werden höchstens markiert
+
+
+def _columns(t: tk.Text, n: int, line: str) -> list[int]:
+    """Spalte in Tk für jede Stelle der Zeile, auch die nach dem letzten Zeichen. Manche Tk-Versionen zählen ein Emoji doppelt, Bilder zählen mit."""
+    total = int(t.index(f"{n}.end").split(".")[1])
+    if total == len(line):
+        return list(range(total + 1))
+    extra = [int(at.split(".")[1]) for _, _, at in t.dump(f"{n}.0", f"{n}.end", image=True, window=True)]
+    wide = [ord(c) > 0xFFFF for c in line]
+    width = 1 + (total - len(line) - len(extra)) // max(1, sum(wide))
+    cols = list(accumulate((width if w else 1 for w in wide), initial=0))
+    for x in extra:
+        cols = [c + (c >= x) for c in cols]
+    return cols
+
+
+def matches(t: tk.Text, want: str) -> list[tuple[str, str]]:
+    """(Anfang, Ende) je Treffer, Groß- und Kleinschreibung egal. Gesucht wird hier und nicht in Tk: „search -nocase“ stürzt dort bei Emojis unter
+    manchen Versionen (8.6.14, Linux) mit dem ganzen Werkzeug ab."""
+    out = []
+    if not want:
+        return out
+    word = re.compile(re.escape(want), re.I)
+    for n, line in enumerate(t.get("1.0", "end-1c").split("\n"), 1):
+        found = [m.span() for m in word.finditer(line)]
+        if found:
+            cols = _columns(t, n, line)
+            out += [(f"{n}.{cols[a]}", f"{n}.{cols[b]}") for a, b in found]
+            if len(out) >= LIMIT:
+                return out[:LIMIT]
+    return out
 
 
 class Bar(ttk.Frame):
@@ -50,20 +83,19 @@ class Bar(ttk.Frame):
 
     def find(self):
         """Alle Treffer neu suchen, der Text kann sich inzwischen geändert haben."""
-        want, t = self.var.get(), self.t
+        t = self.t
         t.tag_remove("find", "1.0", "end")
         t.tag_remove("find_now", "1.0", "end")
-        self.hits = list(t.tk.splitlist(t.tk.call(t._w, "search", "-all", "-nocase", "--", want, "1.0", "end")))[:LIMIT] if want else []
-        n = len(want)
+        self.hits = matches(t, self.var.get())
         if self.hits:
-            t.tk.call(t._w, "tag", "add", "find", *[x for i in self.hits for x in (i, f"{i}+{n}c")])
+            t.tk.call(t._w, "tag", "add", "find", *[x for hit in self.hits for x in hit])
         t.tag_raise("find")
         t.tag_raise("find_now")
 
     def search(self):
         """Beim Tippen: erster Treffer ab der Schreibmarke."""
         self.find()
-        self.pos = next((n for n, i in enumerate(self.hits) if self.t.compare(i, ">=", self.start)), 0) if self.hits else -1
+        self.pos = next((n for n, (i, _) in enumerate(self.hits) if self.t.compare(i, ">=", self.start)), 0) if self.hits else -1
         self.show()
 
     def go(self, step: int):
@@ -76,8 +108,8 @@ class Bar(ttk.Frame):
 
     def show(self):
         if self.hits:
-            at = self.hits[self.pos]
-            self.t.tag_add("find_now", at, f"{at}+{len(self.var.get())}c")
+            at, end = self.hits[self.pos]
+            self.t.tag_add("find_now", at, end)
             self.t.see(at)
             self.t.update_idletasks()
             box = self.t.bbox(at)
@@ -89,7 +121,7 @@ class Bar(ttk.Frame):
     def close(self):
         t = self.t
         if self.hits:
-            t.mark_set("insert", self.hits[self.pos])
+            t.mark_set("insert", self.hits[self.pos][0])
         t._find = None
         self.destroy()
         t.tag_remove("find", "1.0", "end")

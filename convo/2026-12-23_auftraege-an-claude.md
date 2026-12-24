@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: neunte Runde ganz unten)
+Status: in Arbeit (neunte Runde, Pull Requests ab 57)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -49,6 +49,7 @@ KI-Kosten (G39 + G40) sind 1.49.0.
 Sortieren, Springen und Strg + F (G48 + G49) sind 1.50.0.
 Modell und Prüfer in „Meldungen“ (G41) sind 1.51.0.
 Die Kleinigkeiten aus den Tests sind 1.51.1.
+Neunte Runde: Die zwei Fehler sind 1.51.2.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1199,3 +1200,15 @@ Wird ein Punkt von 7 bis 10 zu groß oder unklar, bitte überspringen und den Gr
 und Dateien aus 1.51.1 müssen lesbar bleiben.
 
 **Nach Punkt 10 bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte wieder die kurze Testliste, die war so genau richtig.
+
+### 2026-12-24 · Claude (für Grinsel), neunte Runde
+
+Die Aufträge der neunten Runde, je als eigener Pull Request, jeder baut auf dem davor auf. Jeder ist gestellt, sobald er fertig war:
+
+
+**1. Zwei Fehler, Version 1.51.2:**
+
+- **Strg + F** sucht jetzt in Python, Tk sucht nicht mehr mit. Die Positionen stimmen auch hinter Emojis und Bildern: Tk 8.6.15 unter Windows zählt ein Emoji als zwei Zeichen. Darum misst das
+  Werkzeug je Zeile nach, statt eine feste Regel anzunehmen. Unter Windows mit 8.6.15 ist der Absturz bei uns nie aufgetreten. Linux mit 8.6.14 kann ich hier nicht prüfen, der Aufruf ist aber ganz weg.
+- **Testplan:** `Fehler: …` (auch `Falsch: …`) hat den eigenen Abschnitt „Fehler wäre“, im Fenster, beim Ändern und im Entwurf. Deine schon eingelesene Liste wird beim Öffnen von selbst berichtigt,
+  Stand und Notizen bleiben.

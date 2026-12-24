@@ -15,16 +15,15 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | Fehler | Strg + F stürzt bei Emojis unter manchen Tk-Versionen ab; „Fehler:“ im Testplan landet unter „Richtig wäre“ | freigegeben, siehe Auftrag |
-| 2 | G50 | Testplan: Reich beim Einlesen, Anzeige „gespeichert“, „Alles wieder offen“, letzte Datei neu einlesen | freigegeben, siehe unten |
-| 3 | G4 | Grafikkarte, Treiber und Arbeitsspeicher, nur bei Grafikfehlern und Abstürzen | freigegeben, siehe unten |
-| 4 | G45 | Bericht aus dem ganzen Fall statt nur aus der letzten Antwort | freigegeben, siehe unten |
-| 5 | G43 | Aus einem Fall einen Vorschlag machen | freigegeben, siehe unten |
-| 6 | G42 | Vorschläge: Texte als Kasten und Einfügen mit F8, wie beim Bugreport | freigegeben, siehe unten |
-| 7 | G46 | Lokale KI und Claude ganz freiwillig | freigegeben, siehe unten |
-| 8 | C2 | Vorlagen je Fehlerart | freigegeben, siehe Auftrag |
-| 9 | D3 | Übersicht nach dem Spielen | freigegeben, siehe Auftrag |
-| 10 | G34 | Teile des Werkzeugs auf einen zweiten Monitor auslagern, Stufen 1 und 2 | freigegeben, siehe unten |
+| 1 | G50 | Testplan: Reich beim Einlesen, Anzeige „gespeichert“, „Alles wieder offen“, letzte Datei neu einlesen | freigegeben, siehe unten |
+| 2 | G4 | Grafikkarte, Treiber und Arbeitsspeicher, nur bei Grafikfehlern und Abstürzen | freigegeben, siehe unten |
+| 3 | G45 | Bericht aus dem ganzen Fall statt nur aus der letzten Antwort | freigegeben, siehe unten |
+| 4 | G43 | Aus einem Fall einen Vorschlag machen | freigegeben, siehe unten |
+| 5 | G42 | Vorschläge: Texte als Kasten und Einfügen mit F8, wie beim Bugreport | freigegeben, siehe unten |
+| 6 | G46 | Lokale KI und Claude ganz freiwillig | freigegeben, siehe unten |
+| 7 | C2 | Vorlagen je Fehlerart | freigegeben, siehe Auftrag |
+| 8 | D3 | Übersicht nach dem Spielen | freigegeben, siehe Auftrag |
+| 9 | G34 | Teile des Werkzeugs auf einen zweiten Monitor auslagern, Stufen 1 und 2 | freigegeben, siehe unten |
 
 ### Später
 
@@ -125,6 +124,7 @@ Verworfenem immer mit Grund.
 | G48 + G49 | Alle Tabellen sortieren und per Buchstabe springen; Strg + F in jedem Textfeld | 1.50.0 |
 | G41 | „Meldungen“: Modell und Prüfer für die markierten Entwürfe wählen | 1.51.0 |
 | Kleinigkeiten | „Schon gemeldet?“ findet Namen in der Beschreibung; Einzahl; mehr Wörter für „fehlt“; Hinweis bei Modellen, die nicht nachsehen können | 1.51.1 |
+| Fehler | Strg + F ohne Absturz bei Emojis; „Fehler: …“ im Testplan mit eigenem Abschnitt „Fehler wäre“ | 1.51.2 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -29,11 +29,12 @@ OPEN, OK, BUG, SKIP, LATER = "offen", "ok", "fehler", "nicht", "später"
 STATES = {OPEN: "offen", OK: "✓ in Ordnung", BUG: "✗ Fehler", SKIP: "– nicht prüfbar", LATER: "⏳ später"}
 TODO = (OPEN, LATER)
 NO_EMPIRE = "Ohne Reich"
-FIELDS = ("no", "title", "empire", "steps", "expect")
+FIELDS = ("no", "title", "empire", "steps", "expect", "wrong")
 
 POINT = re.compile(r"\s*[-*•]?\s*\[([ xX])\]\s*(.*)")
 NUMBER = re.compile(r"((?:[A-Za-z]{1,2})?\d+(?:\.\d+)*[a-z]?)[.):]?\s+(.+)")
-KEY = re.compile(r"(Richtig(?: wäre)?|Erwartet|Reich|Notiz)\s*:\s*(.*)", re.I)
+KEY = re.compile(r"(Richtig(?: wäre)?|Erwartet|Fehler(?: wäre)?|Falsch(?: wäre)?|Reich|Notiz)\s*:\s*(.*)", re.I)
+WRONG = re.compile(r"^\s*(?:Fehler|Falsch)(?: wäre)?\s*:\s*", re.I | re.M)
 RULE = re.compile(r"[=\-_*~#\s]*")
 
 
@@ -62,12 +63,12 @@ def parse(text: str) -> tuple[list[dict], dict[str, str]]:
             close()
             n = NUMBER.fullmatch(m.group(2).strip())
             now = {"no": n.group(1) if n else "", "title": n.group(2).strip() if n else m.group(2).strip(), "empire": "", "head": head, "steps": "", "expect": "",
-                   "note": "", "state": OPEN if m.group(1) == " " else OK}
+                   "wrong": "", "note": "", "state": OPEN if m.group(1) == " " else OK}
             points.append(now)
             key = "steps"
         elif now is not None and line and raw[0] == " ":
             if k := KEY.fullmatch(line):
-                key = {"r": "expect", "e": "expect", "n": "note"}[k.group(1)[0].lower()] if k.group(1).lower() != "reich" else "empire"
+                key = {"r": "expect", "e": "expect", "f": "wrong", "n": "note"}[k.group(1)[0].lower()] if k.group(1).lower() != "reich" else "empire"
                 line = k.group(2)
             if key == "empire":
                 now["empire"], key = line, "steps"
@@ -112,6 +113,9 @@ class Plan:
             try:
                 d = json.loads(self.file.read_text(encoding="utf-8"))
                 self.points = [{k: str(p.get(k) or "") for k in (*FIELDS, "head", "note", "state", "when", "case", "made", "id")} for p in d["points"]]
+                for p, raw in zip(self.points, d["points"]):
+                    if "wrong" not in raw and (m := WRONG.search(p["expect"])):      # bis 1.51.1 stand „Fehler: …“ mit unter „Richtig wäre“
+                        p["expect"], p["wrong"] = p["expect"][:m.start()].strip(), p["expect"][m.end():].strip()
                 self.texts = {str(k): str(v) for k, v in d.get("texts", {}).items()}
             except (OSError, ValueError, KeyError, TypeError, AttributeError):
                 keep = self.file.with_name(f"testplan_defekt_{time.strftime('%Y%m%d_%H%M%S')}.json")
@@ -156,7 +160,7 @@ class Plan:
                 have[same(p)] = self.add(**p)
                 new += 1
                 continue
-            fresh = {k: p[k] for k in ("empire", "head", "steps", "expect") if p[k]}
+            fresh = {k: p[k] for k in ("empire", "head", "steps", "expect", "wrong") if p[k]}
             if any(old[k] != v for k, v in fresh.items()):
                 old.update(fresh)
                 changed += 1
@@ -187,6 +191,7 @@ class Plan:
 def describe(p: dict) -> str:
     """Beschreibung für die Fehlersuche."""
     return "\n".join(x for x in (f"Testpunkt {p['no']} {p['title']}".replace("  ", " "), p["steps"], f"Richtig wäre: {p['expect']}" if p["expect"] else "",
+                                 f"Fehler wäre: {p['wrong']}" if p["wrong"] else "",
                                  f"Im Spiel: {p['note']}" if p["note"] else "") if x)
 
 
@@ -373,9 +378,10 @@ class Window(tk.Toplevel):
         self.lbl.configure(text=self.name(p) if p else self.tree.set(pid, "title") if pid else "")
         self.txt.configure(state="normal")
         self.app._set_text(self.txt, p["steps"] if p else text)
-        if p and p["expect"]:
-            self.txt.insert("end", ("\n" if p["steps"] else "") + tr("Richtig wäre:") + "\n", "right")
-            self.txt.insert("end", p["expect"])
+        for k, head in (("expect", "Richtig wäre:"), ("wrong", "Fehler wäre:")):
+            if p and p[k]:
+                self.txt.insert("end", ("\n" if self.txt.get("1.0", "end-1c") else "") + tr(head) + "\n", "right")
+                self.txt.insert("end", p[k])
         self.txt.configure(state="disabled")
         self._filling = True
         self.note.configure(state="normal")
@@ -574,7 +580,7 @@ class Edit(tk.Toplevel):
         self.transient(win)
         self.attributes("-topmost", win.var_top.get())
         s = app.scale
-        self.geometry(f"{int(560 * s)}x{int(560 * s)}+{win.winfo_rootx() + 40}+{win.winfo_rooty() + 40}")
+        self.geometry(f"{int(560 * s)}x{int(660 * s)}+{win.winfo_rootx() + 40}+{win.winfo_rooty() + 40}")
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
         row = ttk.Frame(f)
@@ -582,7 +588,7 @@ class Edit(tk.Toplevel):
         ttk.Button(row, text="Speichern", style="Touch.TButton", command=self.save).pack(side="right")
         ttk.Button(row, text="Abbrechen", style="Touch.TButton", command=self.destroy).pack(side="right", padx=8)
         now = win.plan.get(win.now)
-        have = point or {"no": "", "title": "", "empire": now["empire"] if now else "", "steps": "", "expect": ""}
+        have = point or {"no": "", "title": "", "empire": now["empire"] if now else "", "steps": "", "expect": "", "wrong": ""}
         self.vars = {k: tk.StringVar(value=have[k]) for k in ("no", "title", "empire")}
         for k, text in (("no", "Nummer (freiwillig)"), ("title", "Was ist zu prüfen?"), ("empire", "Reich")):
             ttk.Label(f, text=text, style="Head.TLabel").pack(anchor="w", pady=(6, 2))
@@ -595,9 +601,9 @@ class Edit(tk.Toplevel):
             if k == "title":
                 w.focus_set()
         self.txt = {}
-        for k, text in (("steps", "Voraussetzung und Schritte"), ("expect", "Richtig wäre")):
+        for k, text in (("steps", "Voraussetzung und Schritte"), ("expect", "Richtig wäre"), ("wrong", "Fehler wäre")):
             ttk.Label(f, text=text, style="Head.TLabel").pack(anchor="w", pady=(6, 2))
-            t = self.txt[k] = app._textbox(f, height=4, mono=False)
+            t = self.txt[k] = app._textbox(f, height=3, mono=False)
             t.master.pack(fill="both", expand=True)
             t.insert("1.0", have[k])
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))

@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.51.2",
+  "datum": "24.12.2026",
+  "de": [
+   "Strg + F: Emojis im Text können das Werkzeug nicht mehr abstürzen lassen, und Treffer dahinter werden genau markiert",
+   "Testplan: Zeilen mit „Fehler: …“ stehen unter „Fehler wäre“ statt unter „Richtig wäre“, auch im Entwurf. Schon eingelesene Listen werden beim Öffnen berichtigt"
+  ],
+  "en": [
+   "Ctrl + F: emojis in the text can no longer crash the tool, and matches behind them are marked exactly",
+   "Test plan: lines with “Fehler: …” appear under “This would be a bug” instead of “Expected”, also in the draft. Lists read earlier are corrected when opened"
+  ],
+  "fi": [
+   "Ctrl + F: tekstin emojit eivät voi enää kaataa työkalua, ja niiden jälkeiset osumat merkitään tarkasti",
+   "Testaussuunnitelma: rivit ”Fehler: …” näkyvät kohdassa ”Tämä olisi vika” eivätkä kohdassa ”Oikein olisi”, myös luonnoksessa. Aiemmin luetut luettelot korjataan avattaessa"
+  ]
+ },
+ {
   "version": "1.51.1",
   "datum": "24.12.2026",
   "de": [

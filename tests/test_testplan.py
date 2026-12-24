@@ -57,6 +57,11 @@ class Text(unittest.TestCase):
                 if word not in ("Richtig", "Reich"):
                     self.assertIn(word, kept)
 
+    def test_what_would_be_wrong_has_its_own_section(self):
+        p = tp.parse("[ ] 1 Handel\n    Öffnen.\n    Richtig: Angebote da\n             mit Namen\n    Fehler: leere Liste\n            oder Absturz\n    Notiz: x\n")[0][0]
+        self.assertEqual((p["steps"], p["expect"], p["wrong"], p["note"]), ("Öffnen.", "Angebote da\nmit Namen", "leere Liste\noder Absturz", "x"))
+        self.assertIn("Richtig wäre: Angebote da\nmit Namen\nFehler wäre: leere Liste\noder Absturz", tp.describe(p))
+
     def test_files_from_older_editors(self):
         with tempfile.TemporaryDirectory() as d:
             for enc in ("utf-8", "utf-8-sig", "cp1252", "utf-16"):
@@ -91,6 +96,13 @@ class Points(unittest.TestCase):
         self.assertEqual(plan.next_after(c["id"]), d["id"])
         d["state"] = tp.OK
         self.assertEqual(plan.next_after(a["id"]), "")
+
+    def test_plan_from_before_is_put_right(self):
+        old = {"id": "4", "no": "1", "title": "Handel", "expect": "Angebote da\nFehler: leere Liste", "state": "ok", "note": "bleibt", "case": "c1", "made": "m"}
+        self.file.write_text(json.dumps({"points": [old, {"title": "b", "expect": "kein Fehler: gut"}], "texts": {}}), encoding="utf-8")
+        a, b = tp.Plan(self.file).points
+        self.assertEqual((a["expect"], a["wrong"], a["state"], a["note"], a["case"], a["made"], a["id"]), ("Angebote da", "leere Liste", "ok", "bleibt", "c1", "m", "4"))
+        self.assertEqual((b["expect"], b["wrong"]), ("kein Fehler: gut", ""))
 
     def test_unreadable_file_is_kept(self):
         self.file.write_text("{kaputt", encoding="utf-8")
