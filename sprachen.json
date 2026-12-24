@@ -3366,5 +3366,53 @@
  "Strg + Enter = fragen. Schließen behält den Text.": {
   "en": "Ctrl + Enter = ask. Closing keeps the text.",
   "fi": "Ctrl + Enter = kysy. Sulkeminen säilyttää tekstin."
+ },
+ "Ins Archiv": {
+  "en": "Archive",
+  "fi": "Arkistoi"
+ },
+ "Löschen …": {
+  "en": "Delete …",
+  "fi": "Poista …"
+ },
+ "Fälle löschen": {
+  "en": "Delete cases",
+  "fi": "Poista tapauksia"
+ },
+ "Diese Fälle in den Papierkorb legen?": {
+  "en": "Move these cases to the recycle bin?",
+  "fi": "Siirretäänkö nämä tapaukset roskakoriin?"
+ },
+ "⚠ ACHTUNG: Davon schon gemeldet: {}.": {
+  "en": "⚠ WARNING: already reported among them: {}.",
+  "fi": "⚠ VAROITUS: jo ilmoitettuja näistä: {}."
+ },
+ "Der Link zum Beitrag geht verloren, und „Bitte nachtesten?“ und „Schon gemeldet?“ kennen den Fall nicht mehr.": {
+  "en": "The link to the post is lost, and “Please retest?” and “Already reported?” no longer know the case.",
+  "fi": "Linkki viestiin katoaa, eivätkä uudelleentestaus ja aiempien ilmoitusten tarkistus enää tunne tapausta."
+ },
+ "Besser: ins Archiv.": {
+  "en": "Better: archive.",
+  "fi": "Parempi: arkistoi."
+ },
+ "Mit gelöscht wird der Fallordner mit den Kopien der Bilder und Spielstände.": {
+  "en": "The case folder with the copies of images and save games is deleted as well.",
+  "fi": "Myös tapauskansio kuvien ja tallennusten kopioineen poistetaan."
+ },
+ "Debug-Protokoll und Bugreport-Ordner bleiben.": {
+  "en": "Debug log and bug report folders stay.",
+  "fi": "Virheenkorjausloki ja vikailmoituskansiot säilyvät."
+ },
+ "{} Fälle in den Papierkorb gelegt.": {
+  "en": "{} cases moved to the recycle bin.",
+  "fi": "{} tapausta siirretty roskakoriin."
+ },
+ "{} ließen sich nicht löschen.": {
+  "en": "{} could not be deleted.",
+  "fi": "{} ei voitu poistaa."
+ },
+ "{} Fälle in den Papierkorb gelegt. {} ließen sich nicht löschen.": {
+  "en": "{} cases moved to the recycle bin. {} could not be deleted.",
+  "fi": "{} tapausta siirretty roskakoriin. {} ei voitu poistaa."
  }
 }

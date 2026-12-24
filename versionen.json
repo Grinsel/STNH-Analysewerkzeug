@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.22.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Im Reiter „Meldungen“ öffnet ein Rechtsklick ein Menü zum Archivieren und Löschen, auch für mehrere Fälle und im Archiv.",
+   "Gelöschte Fälle landen im Windows-Papierkorb. Vorher fragt das Werkzeug mit Titel nach und warnt bei schon gemeldeten Fällen."
+  ],
+  "en": [
+   "New: in the tab “Reports” a right-click opens a menu to archive and delete, also for several cases and in the archive.",
+   "Deleted cases go to the Windows recycle bin. Before that the tool asks, showing the titles, and warns about cases already reported."
+  ],
+  "fi": [
+   "Uutta: ilmoitusten välilehdellä hiiren oikea painike avaa valikon arkistointiin ja poistamiseen, myös usealle tapaukselle ja arkistossa.",
+   "Poistetut tapaukset menevät Windowsin roskakoriin. Sitä ennen työkalu kysyy otsikoiden kanssa ja varoittaa jo ilmoitetuista tapauksista."
+  ]
+ },
+ {
   "version": "1.21.0",
   "datum": "24.12.2026",
   "de": [

@@ -49,10 +49,11 @@ import logs
 import pages
 import scanner
 import textpage
+import winhelp
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.21.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.22.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -2278,7 +2279,10 @@ class App(tk.Tk):
         if ans is None:
             return
         targets = [chosen] if ans and chosen else [f for f in files if f.stem != cur] if ans is False else []
-        arch = self.CASES / "_archiv"
+        self.to_archive(targets)
+
+    def to_archive(self, targets: list[Path]):
+        arch, cur, moved = self.CASES / "_archiv", self.case_id(create=False), []
         arch.mkdir(exist_ok=True)
         if cur and any(f.stem == cur for f in targets):
             self.report_page.link_entered()
@@ -2286,13 +2290,24 @@ class App(tk.Tk):
         for f in targets:
             try:
                 shutil.move(str(f), str(arch / f.name))
+                moved.append(f.stem)
             except OSError:
                 pass
-        if cur and any(f.stem == cur for f in targets):
+        if cur in moved:
             self.new_case(keep=False)                         # liegt schon im Archiv, nicht noch einmal speichern
         self.cmb_cases.set("")
         self.refresh_cases()
-        self.var_info.set(f"{len(targets)} Fall/Fälle ins Archiv verschoben (faelle\\_archiv).")
+        self.var_info.set(f"{len(moved)} Fall/Fälle ins Archiv verschoben (faelle\\_archiv).")
+
+    def delete_cases(self, targets: list[cases.Case]) -> list[str]:
+        """Fälle samt Fallordner in den Papierkorb legen. Debug-Protokoll und Bugreport-Ordner bleiben. Ergebnis: gelöschte Fall-IDs."""
+        gone = [c.id for c in targets if winhelp.recycle([c.file, self.files.dir(c.id)])]
+        if self.case_id(create=False) in gone:
+            self.new_case(keep=False)
+        self.refresh_cases()
+        self.var_info.set(f"{len(gone)} Fälle in den Papierkorb gelegt."
+                          + (f" {len(targets) - len(gone)} ließen sich nicht löschen." if len(gone) < len(targets) else ""))
+        return gone
 
     def keep_case(self):
         """Offenen Fall sichern, bevor ein anderer kommt – auch wenn bisher nur etwas getippt oder angehängt ist."""

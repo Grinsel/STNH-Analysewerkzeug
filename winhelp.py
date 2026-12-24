@@ -4,6 +4,7 @@ Kleine Windows-Helfer für den Weg nach Discord (nur Standardbibliothek):
   copy_files   Dateien in die Zwischenablage legen – Strg + V in Discord hängt sie an, wie Kopieren im Explorer
   Hotkey       Tastenkürzel, das auch wirkt, wenn ein anderes Fenster vorne ist
   open_in_discord   Beitrag in der Discord-App zeigen
+  recycle      Dateien und Ordner in den Papierkorb legen
 
 Es wird nichts an Discord geschickt und keine Taste gedrückt. Einfügen und Absenden macht immer der Mensch.
 Auf anderen Systemen geben alle einfach „geht nicht“ zurück.
@@ -69,6 +70,28 @@ def copy_files(paths: list[Path], hwnd: int = 0) -> bool:
         if mem:
             k.GlobalFree(mem)
         u.CloseClipboard()
+
+
+def recycle(paths: list[Path]) -> bool:
+    """In den Windows-Papierkorb legen, nie endgültig löschen. True, wenn danach alles weg ist."""
+    paths = [Path(p).absolute() for p in paths if Path(p).exists()]
+    if sys.platform != "win32":
+        return False
+    if not paths:
+        return True
+    import ctypes
+    from ctypes import wintypes as w
+
+    class Op(ctypes.Structure):
+        _pack_ = 1 if ctypes.sizeof(ctypes.c_void_p) == 4 else 8        # 32 Bit: ohne Lücken
+        _layout_ = "ms"
+        _fields_ = [("hwnd", w.HWND), ("func", w.UINT), ("source", w.LPCWSTR), ("target", w.LPCWSTR), ("flags", w.WORD),
+                    ("aborted", w.BOOL), ("mappings", w.LPVOID), ("title", w.LPCWSTR)]
+    names = ctypes.create_unicode_buffer("".join(f"{p}\0" for p in paths) + "\0")
+    silent, no_question, undo, no_errors, warn_if_gone = 0x4, 0x10, 0x40, 0x400, 0x4000     # Windows fragt nur, wenn es endgültig wäre
+    op = Op(func=3, source=ctypes.cast(names, w.LPCWSTR), flags=silent | no_question | undo | no_errors | warn_if_gone)
+    done = ctypes.windll.shell32.SHFileOperationW(ctypes.byref(op)) == 0 and not op.aborted
+    return done and not any(p.exists() for p in paths)
 
 
 def parse_hotkey(text: str) -> tuple[int, int] | None:

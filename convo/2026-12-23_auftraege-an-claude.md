@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G11, G9, G7, G8 der Reihe nach)
+Status: offen (wartet auf Grinsel: G9, G7, G8 der Reihe nach)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -13,6 +13,7 @@ Events, Flags und Ziele (B3 + B4) sind 1.19.0.
 Fehler bei Fällen (Archiv, Beschreibung, Auswahl) sind 1.19.1.
 Der Fallordner (G6) ist 1.20.0.
 Die größere Rückfrage (G10) ist 1.21.0.
+Fälle löschen (G11) ist 1.22.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -382,3 +383,12 @@ Danke für die Tests und die genauen Fehlerberichte. Die sieben Aufträge kommen
 - Das Feld hat jetzt vier Zeilen. **„⤢ Großes Fenster“** öffnet dasselbe Feld in groß, mit Scrollen.
 - Beide zeigen immer denselben Text. Schließen behält ihn. Das Fenster sperrt nichts, die Analyse lässt sich daneben weiterlesen.
 - **Strg + Enter** schickt die Frage ab, in beiden Feldern.
+
+**4. G11 Fälle löschen (1.22.0), Zweig `faelle-loeschen`**
+
+- **Rechtsklick in „Meldungen“:** öffnen, Beitrag, ins Archiv, löschen. Gilt für alle markierten Fälle, auch im Archiv.
+- **Rückfrage** nennt bis zu zehn Titel. Sind gemeldete Fälle dabei, steht eine Warnung mit Anzahl darin und der Rat, lieber zu archivieren.
+  Vorausgewählt ist „Nein“.
+- **Papierkorb:** der Fall und sein Fallordner. Zum Wiederherstellen beide im Papierkorb zurücklegen. Kann Windows etwas nur endgültig
+  löschen, fragt es selbst noch einmal nach. Debug-Protokoll und Bugreport-Ordner bleiben.
+- Während eine Suche oder Analyse läuft, sind Archivieren und Löschen gesperrt. Unter Linux ist Löschen nicht möglich, Archivieren schon.
