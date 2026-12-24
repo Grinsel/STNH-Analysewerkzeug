@@ -13,26 +13,29 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Zurzeit nichts. Spock gibt neue Punkte frei.
+| Nr. | Punkt | Was | Stand |
+|---|---|---|---|
+| 1 | Fehler | Strg + F stürzt bei Emojis unter manchen Tk-Versionen ab; „Fehler:“ im Testplan landet unter „Richtig wäre“ | freigegeben, siehe Auftrag |
+| 2 | G50 | Testplan: Reich beim Einlesen, Anzeige „gespeichert“, „Alles wieder offen“, letzte Datei neu einlesen | freigegeben, siehe unten |
+| 3 | G4 | Grafikkarte, Treiber und Arbeitsspeicher, nur bei Grafikfehlern und Abstürzen | freigegeben, siehe unten |
+| 4 | G45 | Bericht aus dem ganzen Fall statt nur aus der letzten Antwort | freigegeben, siehe unten |
+| 5 | G43 | Aus einem Fall einen Vorschlag machen | freigegeben, siehe unten |
+| 6 | G42 | Vorschläge: Texte als Kasten und Einfügen mit F8, wie beim Bugreport | freigegeben, siehe unten |
+| 7 | G46 | Lokale KI und Claude ganz freiwillig | freigegeben, siehe unten |
+| 8 | C2 | Vorlagen je Fehlerart | freigegeben, siehe Auftrag |
+| 9 | D3 | Übersicht nach dem Spielen | freigegeben, siehe Auftrag |
+| 10 | G34 | Teile des Werkzeugs auf einen zweiten Monitor auslagern, Stufen 1 und 2 | freigegeben, siehe unten |
 
 ### Später
 
 | Punkt | Was | Stand |
 |---|---|---|
 | G33 | Status der eigenen Beiträge im Bug-Forum halb automatisch übernehmen | neu, nur falls Discord einmal angebunden wird, siehe unten |
-| G34 | Teile des Werkzeugs auf einen zweiten Monitor auslagern | neu, siehe unten |
 | G35 | Schritt 4 aufteilen: 4a lokal, 4b Claude, 4c weitere KI | neu, zusammen mit G1, siehe unten |
 | G36 | Verbundene KIs geben sich ihre Ergebnisse gegenseitig weiter | neu, nach G35, siehe unten |
-| G42 | Vorschläge: Texte als Kasten und Einfügen mit F8, wie beim Bugreport | neu, siehe unten |
-| G43 | Aus einem Fall einen Vorschlag machen | neu, siehe unten |
 | G44 | Lokales Modell mit bekannten Testfällen prüfen | neu, nicht eilig, siehe unten |
-| G45 | Bericht aus dem ganzen Fall statt nur aus der letzten Antwort | neu, siehe unten |
-| G46 | Lokale KI und Claude ganz freiwillig | neu, siehe unten |
 | G2 | Werkzeug in weiteren Sprachen: Russisch, dann Spanisch und Französisch | neu, braucht G5 und je Sprache jemanden zum Gegenlesen |
-| C2 | Vorlagen je Fehlerart | offen |
-| G4 | Grafikkarte und Treiber, nur bei Grafikfehlern und Abstürzen | neu, zusammen mit C2 |
 | G1 | Andere KI statt Claude, z. B. ChatGPT über Codex | neu |
-| D3 | Übersicht nach dem Spielen | offen |
 | G27 | Erweitertes Logging der Mod in `game.log` nutzen | neu, siehe unten |
 
 ### Nur bei Bedarf
@@ -443,6 +446,23 @@ ersten Eintrag mit T. Anlass war „Ähnliche Fehler suchen“ mit 32 Zeilen.
   - Zahlen und Daten nach ihrem Wert sortieren, nicht als Text. Die Auswahl bleibt erhalten.
   - Suchfeld auch bei „Ähnliche Fehler suchen“. Ein eigener Filter je Spalte ist dann vermutlich nicht nötig.
   - Bei Listen mit Gruppen innerhalb der Gruppe sortieren. Bei den Abhängigkeiten bleibt die Reihenfolge, sie zeigt die Verschachtelung.
+
+### Zu G50: Testplan im Einsatz
+
+**Von Spock am 24.12.2026 benutzt (1.51.1):** Seine Liste mit 48 Punkten ist eingelesen, das Fenster steht auf dem Touchscreen und lässt sich dort angenehm bedienen. Wünsche daraus:
+
+- **Reich beim Einlesen:** Bei allen 48 Punkten ist das Reich leer, obwohl die Liste „Undine“ in der Überschrift hat.
+- **Gespeichert?** Der Stand wird sofort gespeichert, zu sehen ist das aber nicht. Spock war unsicher, ob er alles noch einmal anklicken muss.
+- **„Alles wieder offen“** für einen neuen Durchgang.
+- **„Letzte Datei laden“** als Knopf, ohne die Datei erneut zu suchen.
+- **Vorschlag (Claude für Spock):** Nach dem Einlesen das Reich für alle Punkte ohne eigenes vorschlagen und bestätigen lassen. Achtung: Heute ordnet `groups()` nach Reich, damit fielen alle
+  Überschriften der Liste zu einer einzigen Gruppe zusammen. Sie müssen erhalten bleiben.
+
+### Zu G4: Grafikkarte, Treiber und Arbeitsspeicher
+
+- **Wunsch von Spock (24.12.2026):** jetzt einbauen, mit Arbeitsspeicher.
+- **Vorschlag (Claude für Spock):** Name, Grafikspeicher und Treiberversion jeder Karte, dazu die Größe des Arbeitsspeichers. Hat der PC mehrere Karten, z. B. eine im Prozessor, alle anbieten
+  und den Tester wählen lassen, denn welche das Spiel benutzt, weiß das Werkzeug nicht sicher. `AdapterRAM` von Windows zeigt höchstens 4 GB und taugt dafür nicht.
 
 ### Zu G49: Suche in langen Texten
 

@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: Pull Requests 49 bis 56 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Status: offen (wartet auf Grinsel: neunte Runde ganz unten)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -1138,3 +1138,64 @@ Die sieben Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf.
 **Fragen an dich:** Soll der Testplan einen Knopf für „alles wieder offen“ bekommen (Teil 1)? Soll „Nicht mehr fragen“ auch für mehrere Entwürfe gelten (G39)? Soll der Titel eines Falls aus dem Debug-Protokoll heraus (G47)?
 
 Danach halte ich wie gewünscht an.
+
+### 2026-12-24 · Spock (eingetragen von Claude für Spock), neunte Runde
+
+Pull Requests 49 bis 56 sind übernommen, Version 1.51.1 läuft.
+
+**Von Spock getestet, geht:** „Laden“ behält getippten Text, die Rückfrage bei „☁ Fragen“ erscheint und „Nein“ startet nichts, der Testplan mit 48 Punkten auf dem Touchscreen.
+
+**Antworten auf deine Fragen:**
+
+- **„Alles wieder offen“ im Testplan:** ja, siehe Punkt 2.
+- **„Nicht mehr fragen“ auch bei mehreren Entwürfen:** nein. Dort wird weiter immer gefragt.
+- **Titel eines Falls im Debug-Protokoll:** bleibt drin, er hilft beim Suchen.
+- **Verkleinert der Tipp auf den Touchscreen das Spiel?** Spielt für Spock keine Rolle, er spielt im Fenstermodus. Bitte daran nichts bauen: Das Werkzeug soll Fenster des Spiels nie anfassen.
+
+**So bitte vorgehen, wie letztes Mal:** Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf und wird sofort gestellt. Was heute funktioniert, bleibt gleich. Am Aussehen nichts
+verschönern. Hintergrund steht in `2026-12-23_stand-der-ideen.md`.
+
+**Neue Aufträge**, bitte in dieser Reihenfolge:
+
+1. **Zwei Fehler:**
+   - **Strg + F kann das ganze Werkzeug abstürzen lassen.** Mit Tk 8.6.14 unter Linux endet `search -nocase` (`find` in `textfind.py`) mit „Segmentation fault“, sobald im Textfeld ein Emoji wie 🔍
+     steht. Dein Test `test_find_in_text` zeigt es. Ohne `-nocase` und mit Tk 9.0.3 passiert es nicht. Spock hat Tk 8.6.15 unter Windows, dort ist es nicht geprüft. Vorschlag: selbst in Python
+     suchen statt mit Tk. Die Positionen müssen auch hinter einem Emoji stimmen.
+   - **Testplan:** Eine Zeile `Fehler: …` nach `Richtig: …` landet unter „Richtig wäre“, also genau verkehrt. Sie braucht einen eigenen Abschnitt „Fehler wäre“, auch im Entwurf.
+2. **G50 Testplan:**
+   - Beim Einlesen das Reich für alle Punkte ohne eigenes wählen, vorgeschlagen aus dem Text der Liste. Auch nachträglich für eine schon eingelesene Liste. Die Überschriften bleiben als Gruppen
+     erhalten.
+   - Sichtbar machen, dass von selbst gespeichert wird, z. B. „Gespeichert um 23:15“.
+   - „Alles wieder offen“, nach einer Rückfrage. Der alte Stand mit Notizen wird vorher gesichert. Schon angelegte Entwürfe bleiben unberührt.
+   - „Letzte Datei neu einlesen“ als Knopf. Stand und Notizen bleiben wie heute erhalten.
+3. **G4 Grafikkarte, Treiber und Arbeitsspeicher:**
+   - Automatisch lesen und im Bericht nur bei Grafikfehlern und Abstürzen aufnehmen, sonst auf Wunsch per Haken.
+   - Mehrere Grafikkarten: alle zur Auswahl, die Wahl wird gemerkt.
+   - Keine Seriennummern und keine Rechnernamen. Lässt sich etwas nicht sicher lesen, bleibt es leer. Das Lesen darf den Start nicht bremsen.
+4. **G45 Bericht aus dem ganzen Fall:**
+   - Ein Knopf fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen. Spätere Korrekturen schlagen frühere Aussagen, Antworten an den Tester fallen weg.
+   - Mit Vorschau, dort steht auch, was weggelassen wurde. Getippter Text wird nie ohne Zustimmung überschrieben. Ist die Lösung nur vermutet, bleibt das erkennbar.
+   - Geht mit der lokalen KI und mit Claude, bei Claude mit der Rückfrage aus G39.
+5. **G43 Aus einem Fall einen Vorschlag machen:**
+   - Knopf am Fall. Die KI verteilt Beschreibung, Analyse und Rückfragen auf „Wie ist es jetzt?“, „Was schlage ich vor?“ und „Warum?“, auf Englisch, mit Vorschau. Ohne KI werden die Texte
+     nur übernommen.
+   - Der Fall bleibt erhalten und verweist auf den Vorschlag.
+6. **G42 Vorschläge:** „Now“, „Suggestion“ und „Why“ als Kasten, abschaltbar wie beim Bugreport. Beim Teilen in mehrere Nachrichten ist jeder Kasten geschlossen. Titel und Beitrag lassen sich
+   nacheinander mit F8 einfügen.
+
+**Wenn das fertig ist, bitte weitermachen**, in dieser Reihenfolge und so weit du kommst:
+
+7. **G46 Lokale KI und Claude ganz freiwillig:** die ersten beiden Punkte unter „Zu G42 bis G46“. Zuerst nachstellen, ob die Analyse ohne Ollama wirklich noch abbricht.
+8. **C2 Vorlagen je Fehlerart:** Text, Event, Absturz, Balance, Grafik. Es erscheinen nur die Felder, die dafür nötig sind, der Rest lässt sich aufklappen. Schon Ausgefülltes wird nie versteckt.
+   Passt zu Punkt 3.
+9. **D3 Nach dem Spielen:** Nach dem Beenden von Stellaris eine kurze Übersicht mit neuen Log-Fehlern, letztem Spielstand und neuen Screenshots, abschaltbar. Ein Klick macht daraus einen Entwurf.
+   Nur nachsehen, ob das Spiel läuft, sonst nichts daran anfassen.
+10. **G34 Zweiter Monitor**, nur die Stufen 1 und 2: Alle Fenster merken sich Monitor, Lage und Größe wie der Testplan. „⧉ Eigenes Fenster“ für KI-Analyse, Fundstellen und die Vorschau des
+    Bugreports. Das Notizfenster (Stufe 3) braucht es vorerst nicht, das macht der Testplan.
+
+Wird ein Punkt von 7 bis 10 zu groß oder unklar, bitte überspringen und den Grund aufschreiben. **Noch nicht bauen:** G1, G35 und G36 (andere KIs), G2, G27, G33, G44 und F5.
+
+**Testen:** Bitte nach jedem Punkt alle Tests laufen lassen, auch die alten. Spock spielt mit dem Werkzeug nebenher, darum gilt weiter: Fälle, Testplan und getippter Text dürfen nie verloren gehen,
+und Dateien aus 1.51.1 müssen lesbar bleiben.
+
+**Nach Punkt 10 bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte wieder die kurze Testliste, die war so genau richtig.
