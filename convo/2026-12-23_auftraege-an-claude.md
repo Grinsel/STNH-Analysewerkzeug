@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G14, B5 der Reihe nach)
+Status: offen (wartet auf Grinsel: B5)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -25,6 +25,7 @@ Fall verwerfen (G16) ist 1.28.1.
 Die Erklärungen beim Draufzeigen (G18) sind 1.29.0.
 Mehrere Bilder und die Zeile zur KI (G17 + E5) sind 1.30.0.
 „Im Spiel?“ in der Lokalisierung (G15) ist 1.31.0.
+Vorschläge (G14) sind 1.32.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -626,3 +627,15 @@ Die Aufträge für die Nacht, je als eigener Pull Request, jeder baut auf dem da
   damals im Werkzeug eingestellt war.
 - **„vermutlich nicht“** gibt es nur, wenn das Skript ein Bauteil oder seine Technologie für alle sperrt oder die Technologie fehlt. Bei den 133 traf das nie
   zu, wie bei dir. **`hidden = yes` zählt bewusst nicht:** Rund zwei Drittel dieser Bauteile steckten in echten Spielständen.
+
+**5. G14 Vorschläge (1.32.0), Zweig `vorschlaege`**
+
+- **„💡 Neuer Vorschlag“** in „Meldungen“ öffnet ein eigenes Fenster. Fehlersuche und Bugreport bleiben unberührt.
+- **Punkte sammeln:** Jeder hat die drei Felder aus der Ideenliste. Am Ende entsteht ein Beitrag. „im Beitrag“ lässt Erledigtes heraus.
+- **Fassung:** steht beim Anlegen fest und bleibt beim Umschalten. Sie bestimmt den Kanal, steht im Beitrag und in der neuen Spalte „Art“.
+- **Zahlen:** „📊 Einnahmen aus Spielstand“ bietet eine Zeile je Rohstoff an, schon auf Englisch.
+- Archivieren, Löschen, Status und Link gehen wie bei Fällen. „Bitte nachtesten“ und „Schon gemeldet?“ lassen Vorschläge aus.
+- **Nicht im Anfänger-Modus:** Dort wäre gleich am Anfang eine Wahl nötig. Der Weg führt über „Mehr Funktionen“.
+- **Nicht dabei:** Übersetzen mit der lokalen KI. Das Fenster weist auf deutsche Stellen hin.
+- **Frage:** Sind die beiden Kanäle Foren oder normale Textkanäle? Der Titel steht darum als erste Zeile im Beitrag und lässt sich auch einzeln kopieren.
+  Antwort:

@@ -3806,5 +3806,117 @@
  "Suche Bauteile in Spielständen … {}/{}": {
   "en": "Looking for components in save games … {}/{}",
   "fi": "Etsitään osia tallennuksista … {}/{}"
+ },
+ "Vorschlag": {
+  "en": "Suggestion",
+  "fi": "Ehdotus"
+ },
+ "Vorschlag (Beta)": {
+  "en": "Suggestion (beta)",
+  "fi": "Ehdotus (beta)"
+ },
+ "Vorschlag (öffentlich)": {
+  "en": "Suggestion (public)",
+  "fi": "Ehdotus (julkinen)"
+ },
+ "💡 Vorschlag (Beta)": {
+  "en": "💡 Suggestion (beta)",
+  "fi": "💡 Ehdotus (beta)"
+ },
+ "💡 Vorschlag (öffentlich)": {
+  "en": "💡 Suggestion (public)",
+  "fi": "💡 Ehdotus (julkinen)"
+ },
+ "💡 Neuer Vorschlag": {
+  "en": "💡 New suggestion",
+  "fi": "💡 Uusi ehdotus"
+ },
+ "Wie ist es jetzt?": {
+  "en": "How is it now?",
+  "fi": "Miten asia on nyt?"
+ },
+ "Was schlage ich vor?": {
+  "en": "What do I suggest?",
+  "fi": "Mitä ehdotan?"
+ },
+ "Warum?": {
+  "en": "Why?",
+  "fi": "Miksi?"
+ },
+ "Noch kein Vorschlag im Beitrag": {
+  "en": "No suggestion in the post yet",
+  "fi": "Viestissä ei ole vielä ehdotusta"
+ },
+ "Noch deutsch, der Kanal ist englisch. Texte aus dem Spiel in Anführungszeichen dürfen bleiben:": {
+  "en": "Still German, the channel is English. In-game texts in quotation marks may stay:",
+  "fi": "Vielä saksaksi, kanava on englanninkielinen. Pelin tekstit lainausmerkeissä saavat jäädä:"
+ },
+ "geht nach {}": {
+  "en": "goes to {}",
+  "fi": "menee kanavalle {}"
+ },
+ "↗ Kanal in Discord öffnen": {
+  "en": "↗ Open channel in Discord",
+  "fi": "↗ Avaa kanava Discordissa"
+ },
+ "Punkt davor": {
+  "en": "Previous point",
+  "fi": "Edellinen kohta"
+ },
+ "Nächster Punkt": {
+  "en": "Next point",
+  "fi": "Seuraava kohta"
+ },
+ "＋ Punkt": {
+  "en": "＋ Point",
+  "fi": "＋ Kohta"
+ },
+ "Diesen Punkt löschen": {
+  "en": "Delete this point",
+  "fi": "Poista tämä kohta"
+ },
+ "im Beitrag": {
+  "en": "in the post",
+  "fi": "viestissä"
+ },
+ "Punkt {} von {}": {
+  "en": "Point {} of {}",
+  "fi": "Kohta {}/{}"
+ },
+ "📊 Einnahmen aus Spielstand …": {
+  "en": "📊 Income from save game …",
+  "fi": "📊 Tulot tallennuksesta …"
+ },
+ "✓ Kann raus.": {
+  "en": "✓ Ready to post.",
+  "fi": "✓ Valmis lähetettäväksi."
+ },
+ "📋 Beitrag kopieren": {
+  "en": "📋 Copy post",
+  "fi": "📋 Kopioi viesti"
+ },
+ "📋 Nachricht {}": {
+  "en": "📋 Message {}",
+  "fi": "📋 Viesti {}"
+ },
+ "📋 Titel kopieren": {
+  "en": "📋 Copy title",
+  "fi": "📋 Kopioi otsikko"
+ },
+ "Diesen Punkt löschen? Ohne Haken bei „im Beitrag“ bliebe er nur aus dem Beitrag heraus.": {
+  "en": "Delete this point? Unticking “in the post” would only leave it out of the post.",
+  "fi": "Poistetaanko tämä kohta? Ilman valintaa ”viestissä” se jäisi vain pois viestistä."
+ },
+ "Spielstand nicht lesbar: {}": {
+  "en": "Save game not readable: {}",
+  "fi": "Tallennusta ei voi lukea: {}"
+ },
+ "Im Spielstand stehen keine Einnahmen.": {
+  "en": "The save game contains no income.",
+  "fi": "Tallennuksessa ei ole tuloja."
+ },
+ "{} Vorschläge ins Archiv verschoben.": {
+  "en": "{} suggestions moved to the archive.",
+  "fi": "{} ehdotusta siirretty arkistoon."
  }
 }

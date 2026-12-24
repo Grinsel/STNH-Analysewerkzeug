@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.31.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.32.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -344,6 +344,13 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **Reiter 📋 Meldungen**: alle Fälle samt Archiv in einer Tabelle. Oben nach Status filtern oder suchen, Klick auf eine
   Überschrift sortiert. Doppelklick öffnet den Fall (ein archivierter kommt dabei zurück in die Liste). **Markierte auf …**
   ändert den Status mehrerer Fälle auf einmal.
+- **💡 Neuer Vorschlag** (in „Meldungen“), wenn etwas kein Fehler ist, z. B. zu hoher Unterhalt:
+  - Drei Felder je Punkt: Wie ist es jetzt? Was schlage ich vor? Warum? Bitte auf Englisch. **＋ Punkt** sammelt weitere, auch über Tage.
+    Gespeichert wird von selbst, ein Doppelklick in „Meldungen“ öffnet den Vorschlag wieder.
+  - Erledigt? Haken bei **im Beitrag** wegnehmen oder den Punkt mit ✕ löschen.
+  - **📊 Einnahmen aus Spielstand** fügt eine Zeile zu einem Rohstoff ein.
+  - Oben steht, in welchen Kanal er gehört: Beta nach `stnh_beta_suggestions`, öffentliche Fassung nach `stnh_suggestions`. Das bleibt so,
+    auch wenn du danach umschaltest.
 - **Rechtsklick** in „Meldungen“: Fälle **ins Archiv** verschieben oder **löschen**, auch mehrere auf einmal (Strg oder Umschalt
   + Klick). Gelöschte Fälle liegen samt Fallordner im Windows-Papierkorb. Vorher kommt eine Rückfrage mit allen Titeln, bei
   gemeldeten Fällen mit Warnung. Debug-Protokoll und Bugreport-Ordner bleiben.

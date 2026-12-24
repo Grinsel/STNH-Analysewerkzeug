@@ -1,0 +1,344 @@
+"""
+Vorschläge an das STNH-Team, zum Beispiel zur Balance. Kein Fehler, darum ohne Spielstand, Log und Schritte zum Nachstellen.
+
+  Ein Vorschlag sammelt Punkte über mehrere Tage: Wie ist es jetzt? Was schlage ich vor? Warum?
+  Daraus wird ein einziger Beitrag. Er geht in den Kanal der Fassung, zu der der Vorschlag gehört (Beta oder öffentlich).
+  vorschlaege/<Kennung>.json, eigener Ordner, damit Fehlersuche und Bugreport nichts davon merken.
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import threading
+import time
+import tkinter as tk
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from tkinter import filedialog, messagebox, ttk
+
+import cases as cs
+import report as rp
+import savediff
+from lang import tr
+from tips import tip
+
+CHANNELS = {"beta": ("stnh_beta_suggestions", "https://discord.com/channels/265897918752489472/1094567094059814912"),
+            "public": ("stnh_suggestions", "https://discord.com/channels/265897918752489472/322387354591428608")}
+KINDS = {"beta": "Vorschlag (Beta)", "public": "Vorschlag (öffentlich)"}
+PARTS = (("now", "Wie ist es jetzt?", "Now"), ("idea", "Was schlage ich vor?", "Suggestion"), ("why", "Warum?", "Why"))
+
+
+@dataclass
+class Point:
+    now: str = ""
+    idea: str = ""
+    why: str = ""
+    use: bool = True            # kommt in den Beitrag
+
+    @property
+    def empty(self) -> bool:
+        return not (self.now.strip() or self.idea.strip() or self.why.strip())
+
+
+@dataclass
+class Suggestion:
+    title: str = ""
+    edition: str = "beta"       # bleibt, auch wenn man das Werkzeug danach umschaltet
+    mod_version: str = ""
+    game_version: str = ""
+    status: str = "Entwurf"
+    link: str = ""
+    points: list[Point] = field(default_factory=list)
+
+    @property
+    def empty(self) -> bool:
+        return not self.title.strip() and all(p.empty for p in self.points)
+
+    def used(self) -> list[Point]:
+        return [p for p in self.points if p.use and not p.empty]
+
+    def text(self) -> str:
+        """Der Beitrag auf Englisch, Titel als erste Zeile: So passt er in ein Forum und in einen normalen Kanal."""
+        head = [f"**{self.title.strip()}**"] if self.title.strip() else []
+        info = [f"**{n}:** {v}" for n, v in (("Mod Version", self.mod_version), ("Mod Edition", rp.EDITIONS.get(self.edition, "")),
+                                             ("Game Version", self.game_version)) if v]
+        out, points = head + info, self.used()
+        for n, p in enumerate(points, 1):
+            out += ["", f"__**{n}.**__"] if len(points) > 1 else [""]
+            out += [f"**{label}:** {getattr(p, key).strip()}" for key, _, label in PARTS if getattr(p, key).strip()]
+        return cs.private("\n".join(out))
+
+    def hints(self) -> list[str]:
+        """Was noch fehlt. Leer = kann raus."""
+        out = [] if self.title.strip() else ["Titel fehlt"]
+        if not any(p.idea.strip() for p in self.used()):
+            out.append("Noch kein Vorschlag im Beitrag")
+        if left := rp.german_left(self.text()):
+            out += ["Noch deutsch, der Kanal ist englisch. Texte aus dem Spiel in Anführungszeichen dürfen bleiben:"] + [f"    {x}" for x in left[:3]]
+        return out
+
+
+def read(f: Path) -> Suggestion | None:
+    try:
+        d = json.loads(Path(f).read_text(encoding="utf-8"))
+        known = Suggestion.__dataclass_fields__
+        s = Suggestion(**{k: v for k, v in d.items() if k in known and k != "points"})
+        s.points = [Point(**{k: v for k, v in p.items() if k in Point.__dataclass_fields__}) for p in d.get("points", [])]
+        s.edition = s.edition if s.edition in CHANNELS else "beta"
+        return s
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
+
+
+def write(f: Path, s: Suggestion) -> None:
+    f.parent.mkdir(parents=True, exist_ok=True)
+    new = f.with_suffix(".tmp")
+    new.write_text(json.dumps(asdict(s), ensure_ascii=False, indent=1), encoding="utf-8")
+    new.replace(f)
+
+
+def listed(folder: Path) -> list[cs.Case]:
+    """Alle Vorschläge für die Übersicht „Meldungen“."""
+    files = list(Path(folder).glob("*.json")) + list((Path(folder) / "_archiv").glob("*.json"))
+    return [cs.Case(f.stem, s.title or tr("Vorschlag"), s.status, s.link, file=f, since=s.mod_version, edition=s.edition, kind="suggestion")
+            for f in sorted(files, reverse=True) if (s := read(f))]
+
+
+def income_lines(st: savediff.State) -> list[tuple[str, str]]:
+    """(Rohstoff, englische Zeile) aus dem letzten vollen Monat des Spielstands, größte Beträge zuerst."""
+    year = st.date.split(".")[0]
+    fmt = lambda x: f"{x:+.1f}".replace(".0", "")
+    rows = sorted(((r, i, o, t) for r, (i, o, t) in st.budget.items() if i or o or t), key=lambda x: -max(x[1], x[2]))
+    return [(r, f"{r}: {fmt(i - o + t)} per month (income {fmt(i)[1:]}, expenses {fmt(o)[1:]}"
+             + (f", trade {fmt(t)}" if t else "") + f"; year {year})") for r, i, o, t in rows]
+
+
+class Window(tk.Toplevel):
+    """Ein Vorschlag. Jede Änderung wird von selbst gespeichert."""
+
+    def __init__(self, app, folder: Path, file: Path | None = None):
+        super().__init__(app)
+        self.app, self.folder = app, Path(folder)
+        self.file = file
+        self.s = (read(file) if file else None) or Suggestion(edition=app.edition, mod_version=rp.mod_hash(app.version),
+                                                              game_version=rp.game_version(Path(app.cfg["game_root"])))
+        self.s.points = self.s.points or [Point()]
+        self.cur, self._job, self._fill = 0, None, False
+        self.title("Vorschlag")
+        self.geometry(f"{int(1040 * app.scale)}x{int(640 * app.scale)}")
+        self.minsize(int(760 * app.scale), int(480 * app.scale))
+        self.transient(app)
+        f = ttk.Frame(self, padding=14)
+        f.pack(fill="both", expand=True)
+
+        where, url = CHANNELS[self.s.edition]
+        top = ttk.Frame(f)
+        top.pack(fill="x")
+        ttk.Label(top, text=KINDS[self.s.edition], style="Head.TLabel").pack(side="left")
+        ttk.Label(top, text=f"geht nach {where}", style="Muted.TLabel").pack(side="left", padx=10)
+        ttk.Button(top, text="↗ Kanal in Discord öffnen", command=lambda: app.report_page.show_post(url)).pack(side="right")
+        row = ttk.Frame(f)
+        row.pack(fill="x", pady=(8, 0))
+        self.vars = {k: tk.StringVar(self, getattr(self.s, k)) for k in ("title", "mod_version", "game_version", "link")}
+        for key, text, width in (("title", "Kurzer Titel", 40), ("mod_version", "Mod-Version", 12), ("game_version", "Spielversion", 9)):
+            ttk.Label(row, text=text + ":").pack(side="left", padx=(0, 4))
+            ttk.Entry(row, textvariable=self.vars[key], width=width).pack(side="left", fill="x", expand=key == "title", padx=(0, 12))
+
+        bottom = ttk.Frame(f)
+        bottom.pack(side="bottom", fill="x", pady=(8, 0))
+        self.btns = ttk.Frame(bottom)
+        self.btns.pack(side="left")
+        ttk.Button(bottom, text="Schließen", command=self.close).pack(side="right")
+        ttk.Entry(bottom, textvariable=self.vars["link"], width=34).pack(side="right", padx=(4, 12))
+        ttk.Label(bottom, text="Link zum Beitrag:").pack(side="right")
+
+        pan = ttk.PanedWindow(f, orient="horizontal")
+        pan.pack(fill="both", expand=True, pady=(10, 0))
+        left, right = ttk.Frame(pan, padding=(0, 0, 8, 0)), ttk.Frame(pan, padding=(8, 0, 0, 0))
+        pan.add(left, weight=1)
+        pan.add(right, weight=1)
+        nav = ttk.Frame(left)
+        nav.pack(fill="x")
+        tip(ttk.Button(nav, text="◀", width=3, command=lambda: self.go(self.cur - 1)), "Punkt davor").pack(side="left")
+        self.var_no = tk.StringVar(self)
+        ttk.Label(nav, textvariable=self.var_no).pack(side="left", padx=6)
+        tip(ttk.Button(nav, text="▶", width=3, command=lambda: self.go(self.cur + 1)), "Nächster Punkt").pack(side="left")
+        ttk.Button(nav, text="＋ Punkt", command=self.add).pack(side="left", padx=6)
+        tip(ttk.Button(nav, text="✕", width=3, command=self.drop), "Diesen Punkt löschen").pack(side="right")
+        self.var_use = tk.BooleanVar(self, True)
+        ttk.Checkbutton(nav, text="im Beitrag", variable=self.var_use, command=self.changed).pack(side="right", padx=8)
+        self.txt: dict[str, tk.Text] = {}
+        for key, label, _ in PARTS:
+            line = ttk.Frame(left)
+            line.pack(fill="x", pady=(8, 2))
+            ttk.Label(line, text=label, style="Head.TLabel").pack(side="left")
+            if key == "now":
+                self.btn_save = ttk.Button(line, text="📊 Einnahmen aus Spielstand …", command=self.pick_save)
+                self.btn_save.pack(side="right")
+            t = self.txt[key] = app._textbox(left, height=4, mono=False)
+            t.configure(width=30)
+            t.master.pack(fill="both", expand=True)
+            t.bind("<<Modified>>", self._typed)
+        self.lbl_hint = ttk.Label(right, style="Muted.TLabel", justify="left", wraplength=int(440 * app.scale))
+        ttk.Label(right, text="So sieht der Beitrag aus", style="Head.TLabel").pack(anchor="w")
+        self.lbl_hint.pack(anchor="w", pady=(2, 4))
+        self.prev = app._textbox(right, height=10)
+        self.prev.configure(width=30)
+        self.prev.master.pack(fill="both", expand=True)
+        for v in self.vars.values():
+            v.trace_add("write", lambda *_: self.changed())
+        self.protocol("WM_DELETE_WINDOW", self.close)
+        self.bind("<Escape>", lambda e: self.close())
+        self.bind("<Destroy>", self._forget)
+        app.apply_theme()
+        self.go(0)
+
+    # ---------- Punkte ----------
+    def go(self, i: int):
+        self._take()
+        self.cur = max(0, min(i, len(self.s.points) - 1))
+        p = self.s.points[self.cur]
+        self._fill = True
+        for key, t in self.txt.items():
+            self.app._set_text(t, getattr(p, key))
+            t.edit_modified(False)
+        self.var_use.set(p.use)
+        self._fill = False
+        self.show()
+
+    def add(self):
+        self._take()
+        self.s.points.append(Point())
+        self.go(len(self.s.points) - 1)
+
+    def drop(self):
+        self._take()
+        if not self.s.points[self.cur].empty and not messagebox.askyesno(
+                "Vorschlag", "Diesen Punkt löschen? Ohne Haken bei „im Beitrag“ bliebe er nur aus dem Beitrag heraus.", parent=self, default="no"):
+            return
+        self.s.points.pop(self.cur)
+        self.s.points = self.s.points or [Point()]
+        i, self.cur = self.cur, -1                          # die Felder gehören zu keinem Punkt mehr
+        self.go(i)
+        self.save()
+
+    def _take(self):
+        """Felder in den Vorschlag übernehmen."""
+        for k, v in self.vars.items():
+            setattr(self.s, k, v.get().strip() if k != "title" else v.get())
+        if 0 <= self.cur < len(self.s.points) and not self._fill:
+            p = self.s.points[self.cur]
+            for key, t in self.txt.items():
+                setattr(p, key, t.get("1.0", "end-1c").strip())
+            p.use = bool(self.var_use.get())
+
+    def _typed(self, e):
+        if e.widget.edit_modified():
+            e.widget.edit_modified(False)
+            if not self._fill:
+                self.changed()
+
+    def changed(self):
+        self._take()
+        self.show()
+        if self._job:
+            self.after_cancel(self._job)
+        self._job = self.after(800, self.save)
+
+    # ---------- Anzeige ----------
+    def show(self):
+        self.var_no.set(f"Punkt {self.cur + 1} von {len(self.s.points)}")
+        text, hints = self.s.text(), self.s.hints()
+        self.app._set_text(self.prev, text)
+        self.lbl_hint.configure(text="\n".join(tr(h) for h in hints) if hints else "✓ Kann raus.",
+                                foreground=self.app.pal["warn" if hints else "ok"])
+        parts = rp.split_message(text)
+        for w in self.btns.winfo_children():
+            w.destroy()
+        for n, part in enumerate(parts, 1):
+            ttk.Button(self.btns, text="📋 Beitrag kopieren" if len(parts) == 1 else f"📋 Nachricht {n}", style="Accent.TButton",
+                       command=lambda p=part: self.app.copy_str(p)).pack(side="left", padx=(0, 6))
+        ttk.Button(self.btns, text="📋 Titel kopieren", command=lambda: self.app.copy_str(self.s.title.strip())).pack(side="left")
+
+    # ---------- Zahlen aus dem Spielstand ----------
+    def pick_save(self):
+        newest = rp.newest_saves(self.app.save_root, 1)
+        f = filedialog.askopenfilename(parent=self, initialdir=str(newest[0].parent if newest else self.app.save_root),
+                                       filetypes=[("Spielstand", "*.sav")])
+        if not f:
+            return
+        self.btn_save.configure(state="disabled")
+
+        def work():
+            try:
+                rows, err = income_lines(savediff.load(Path(f))), ""
+            except Exception as exc:  # noqa: BLE001
+                rows, err = [], str(exc)
+            self.app.q.put(("callback", lambda: self.winfo_exists() and self._offer(rows, err)))
+        threading.Thread(target=work, daemon=True).start()
+
+    def _offer(self, rows: list[tuple[str, str]], err: str = ""):
+        self.btn_save.configure(state="normal")
+        if not rows:
+            self.app.var_info.set(f"Spielstand nicht lesbar: {err}" if err else "Im Spielstand stehen keine Einnahmen.")
+            return
+        m = self.income_menu(rows)
+        try:
+            m.tk_popup(self.btn_save.winfo_rootx(), self.btn_save.winfo_rooty() + self.btn_save.winfo_height())
+        finally:
+            m.grab_release()
+
+    def income_menu(self, rows: list[tuple[str, str]]) -> tk.Menu:
+        p = self.app.pal
+        m = tk.Menu(self, tearoff=False, bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"])
+        for n, (_, line) in enumerate(rows[:45]):
+            m.add_command(label=line, command=lambda x=line: self._insert(x), columnbreak=n and n % 23 == 0)
+        return m
+
+    def _insert(self, line: str):
+        t = self.txt["now"]
+        t.insert("end", ("\n" if t.get("1.0", "end-1c").strip() else "") + line)
+
+    # ---------- Speichern ----------
+    def save(self):
+        """Leeres wird nicht angelegt."""
+        if self._job:
+            self.after_cancel(self._job)
+            self._job = None
+        self._take()
+        s = self.s
+        if s.link and not cs.DISCORD_LINK.fullmatch(s.link):
+            self.app.var_info.set("Das ist kein Link zu einem Discord-Beitrag (https://discord.com/channels/…) – nicht gespeichert.")
+            s.link = ""
+        elif s.link and s.status == "Entwurf":
+            s.status = "gemeldet"
+        if s.empty and not self.file:
+            return
+        if not self.file:
+            self.file = self.folder / f"{cs.new_id(self.folder)}v.json"      # v: nie dieselbe Kennung wie ein Fall
+            while self.file.exists():
+                self.file = self.file.with_name(self.file.stem + "v.json")
+        write(self.file, s)
+        self.app.cases_page.fill()
+
+    def close(self):
+        self.save()
+        self.destroy()
+
+    def _forget(self, e):
+        if e.widget is self:
+            mine = {str(t) for t in (*self.txt.values(), self.prev)}
+            self.app.texts[:] = [t for t in self.app.texts if str(t) not in mine]
+
+
+def move(files: list[Path], archive: bool) -> list[Path]:
+    """Ins Archiv oder zurück. Ergebnis: neue Orte."""
+    out = []
+    for f in files:
+        to = f.parent / "_archiv" if archive else f.parent.parent
+        to.mkdir(parents=True, exist_ok=True)
+        try:
+            out.append(Path(shutil.move(str(f), str(to / f.name))))
+        except OSError:
+            pass
+    return out

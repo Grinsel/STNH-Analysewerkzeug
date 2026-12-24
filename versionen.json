@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.32.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Vorschläge an das Team, z. B. zur Balance. „💡 Neuer Vorschlag“ in „Meldungen“ öffnet ein Fenster mit drei Feldern: Wie ist es jetzt? Was schlage ich vor? Warum? Punkte lassen sich über Tage sammeln, daraus wird ein Beitrag.",
+   "Ein Vorschlag gehört fest zur Beta oder zur öffentlichen Fassung und nennt den passenden Kanal auf Discord.",
+   "„Meldungen“ hat eine neue Spalte „Art“, die Fehler und Vorschläge unterscheidet."
+  ],
+  "en": [
+   "New: suggestions to the team, e.g. about balance. “💡 New suggestion” in “Reports” opens a window with three fields: How is it now? What do I suggest? Why? Points can be collected over days and become one post.",
+   "A suggestion belongs to either the beta or the public version and names the right Discord channel.",
+   "“Reports” has a new column “Type” that tells bugs and suggestions apart."
+  ],
+  "fi": [
+   "Uutta: ehdotukset tiimille, esim. tasapainosta. ”💡 Uusi ehdotus” ilmoitusten välilehdellä avaa ikkunan, jossa on kolme kenttää: Miten asia on nyt? Mitä ehdotan? Miksi? Kohtia voi kerätä päivien ajan, ja niistä tulee yksi viesti.",
+   "Ehdotus kuuluu joko betaan tai julkiseen versioon ja kertoo oikean Discord-kanavan.",
+   "Ilmoituksissa on uusi sarake ”Laji”, joka erottaa virheet ja ehdotukset."
+  ]
+ },
+ {
   "version": "1.31.0",
   "datum": "24.12.2026",
   "de": [

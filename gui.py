@@ -53,13 +53,14 @@ import logs
 import pages
 import scanner
 import settings
+import suggest
 import textpage
 import winhelp
 from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.31.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.32.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -2452,6 +2453,34 @@ class App(tk.Tk):
 
     # ---------- Fälle speichern / laden ----------
     CASES = APP_DIR / "faelle"
+    SUGGESTIONS = APP_DIR / "vorschlaege"
+
+    def new_suggestion(self):
+        self._show_suggestion(None)
+
+    def open_suggestion(self, f: Path):
+        if f.parent.name == "_archiv":                        # wie bei Fällen: zum Bearbeiten zurück in die Liste
+            back = suggest.move([f], False)
+            if not back:
+                return
+            f = back[0]
+        self._show_suggestion(f)
+        self.cases_page.fill()
+
+    def _show_suggestion(self, f: Path | None):
+        win = getattr(self, "_suggestion", None)
+        if win and win.winfo_exists():
+            if f and win.file == f:
+                win.lift()
+                return
+            win.close()                                      # speichert von selbst
+        self._suggestion = suggest.Window(self, self.SUGGESTIONS, f)
+
+    def close_suggestion(self, files: list[Path] | None = None):
+        """Offenes Vorschlagsfenster speichern und schließen. files: nur, wenn es eine dieser Dateien zeigt."""
+        win = getattr(self, "_suggestion", None)
+        if win and win.winfo_exists() and (files is None or win.file in files):
+            win.close()
 
     def refresh_cases(self):
         self.CASES.mkdir(exist_ok=True)
@@ -3053,6 +3082,7 @@ class App(tk.Tk):
 
     def _on_close(self):
         self.report_page.link_entered()
+        self.close_suggestion()
         try:
             if self.mode == "anfaenger":
                 self.beginner.keep_typed()
