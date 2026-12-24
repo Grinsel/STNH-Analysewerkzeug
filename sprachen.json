@@ -4422,5 +4422,21 @@
  "1 Entwurf wird angelegt.": {
   "en": "1 draft will be created.",
   "fi": "Luodaan 1 luonnos."
+ },
+ "Den Fall dazu gibt es nicht mehr. Das Ergebnis ist verworfen.": {
+  "en": "The case for this no longer exists. The result was discarded.",
+  "fi": "Tähän kuuluvaa tapausta ei enää ole. Tulos hylättiin."
+ },
+ "Gehört zum Fall „{}“ und ist dort gespeichert.": {
+  "en": "Belongs to the case “{}” and is saved there.",
+  "fi": "Kuuluu tapaukseen ”{}” ja on tallennettu sinne."
+ },
+ "Der Fall ließ sich nicht speichern: {}": {
+  "en": "The case could not be saved: {}",
+  "fi": "Tapausta ei voitu tallentaa: {}"
+ },
+ "Übersetzen fehlgeschlagen: {}": {
+  "en": "Translation failed: {}",
+  "fi": "Käännös epäonnistui: {}"
  }
 }

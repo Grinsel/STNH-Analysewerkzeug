@@ -18,6 +18,7 @@ def search_places(app, refs: list[tuple[str, int]], facts: list[str], head: str,
     mod, game = app._paths()
     app.main.select(app.page_bug)
     app._set_busy(True, "Suche die Skriptstellen …")
+    case = app.case_id()
 
     def work():
         try:
@@ -34,7 +35,7 @@ def search_places(app, refs: list[tuple[str, int]], facts: list[str], head: str,
                                  + "\n(Datei nicht in common/, events/ oder interface/ der Mod, vermutlich Vanilla)" * (f not in s.lines))
             app._dep_events = []
             ctx = bugsearch.build_context_text("", [], [], s, event_part="\n".join(parts), facts=facts)
-            app.q.put(("bug_done", ([], hits, ctx, facts, None)))
+            app.q.put(("for_case", (case, "bug_done", ([], hits, ctx, facts, None))))
         except Exception as exc:  # noqa: BLE001
             app.q.put(("error", f"Suche fehlgeschlagen: {exc}"))
     threading.Thread(target=work, daemon=True).start()

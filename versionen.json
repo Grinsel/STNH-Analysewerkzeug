@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.45.1",
+  "datum": "24.12.2026",
+  "de": [
+   "Fehler behoben: „Laden“ in der Fehlersuche speichert vorher den offenen Fall, bisher ging dabei getippter Text verloren",
+   "Fehler behoben: Antworten der KI, der Suche und der Übersetzung landen immer in dem Fall, für den sie gestartet wurden, auch wenn inzwischen ein anderer offen ist",
+   "Der offene Fall wird kurz nach dem Tippen von selbst gespeichert. Jedes ausgefüllte Feld zählt, von selbst Vorbelegtes nicht"
+  ],
+  "en": [
+   "Fixed: “Load” on the bug hunting page now saves the open case first; typed text used to get lost",
+   "Fixed: answers from the AI, the search and the translation always end up in the case they were started for, even if another one is open by then",
+   "The open case is saved by itself shortly after typing. Every field you fill in counts, prefilled ones do not"
+  ],
+  "fi": [
+   "Korjattu: virheen etsinnän ”Lataa” tallentaa ensin avoimen tapauksen; aiemmin kirjoitettu teksti katosi",
+   "Korjattu: tekoälyn, haun ja käännöksen vastaukset päätyvät aina siihen tapaukseen, jota varten ne käynnistettiin, vaikka toinen olisi jo avoinna",
+   "Avoin tapaus tallentuu itsestään pian kirjoittamisen jälkeen. Jokainen täytetty kenttä lasketaan, valmiiksi täytetyt eivät"
+  ]
+ },
+ {
   "version": "1.45.0",
   "datum": "24.12.2026",
   "de": [

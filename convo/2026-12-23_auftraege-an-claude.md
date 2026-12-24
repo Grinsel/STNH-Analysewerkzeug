@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: achte Runde ganz unten)
+Status: in Arbeit (achte Runde, fertige Punkte stehen ganz unten)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -41,6 +41,7 @@ Alle passenden Stellen in langen Dateien (Rest von G24) ist 1.42.0.
 Nummerierte Schritte (G29) sind 1.43.0.
 Mehrere Entwürfe nacheinander (G31) ist 1.44.0.
 Ähnliche Fehler suchen (G30) ist 1.45.0.
+Fehler mit verlorenem Text sind mit 1.45.1 behoben.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1029,3 +1030,18 @@ stehen in `2026-12-23_stand-der-ideen.md` unter „Ergebnis der Tests von 1.45.0
 
 **Danach bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte eine kurze Liste, was Spock testen soll: je Punkt, in
 welchem Reiter welcher Knopf zu drücken ist und was dann zu sehen sein muss.
+
+### 2026-12-24 · Claude (für Grinsel), achte Runde
+
+Die sieben Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf. Jeder ist gestellt, sobald er fertig war:
+
+
+**1. Fehler mit verlorenem Text, Version 1.45.1:** Alle vier Punkte sind behoben, jeder mit Test.
+
+- „Laden“ merkt sich erst die gewählte Datei, speichert dann den offenen Fall und lädt danach.
+- Ergebnisse der KI, der Suche, des Bildlesens, der Spielstände und der Übersetzung tragen die Kennung ihres Falls. Ist ein anderer offen, werden sie dort eingetragen, und die Zeile oben
+  nennt den Fall. Der offene bleibt samt Schreibmarke, wie er ist. Das gilt auch für archivierte Fälle; gibt es den Fall nicht mehr, wird das Ergebnis verworfen.
+- Dabei gefunden: „↶ Deutsch zurück“ und Strg + Z konnten nach einem Fallwechsel den Text des vorigen Falls holen. Beides ist behoben. Änderst du ein Feld, während die Übersetzung läuft,
+  bleibt deine Fassung stehen und wird als „nicht übersetzt“ genannt.
+- Von selbst gespeichert wird, sobald du etwa eine Sekunde nicht mehr tippst, spätestens nach 8 Sekunden. „Leeren“ speichert vorher und überschreibt den gespeicherten Bericht erst, wenn du wieder
+  etwas einträgst.

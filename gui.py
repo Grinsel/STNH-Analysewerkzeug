@@ -37,6 +37,7 @@ import auditpage
 import beginner
 import bugsearch
 import casefiles
+import caseflow
 import cases
 import casespage
 import chain
@@ -67,7 +68,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.45.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.45.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -428,6 +429,8 @@ class App(tk.Tk):
         self.files = casefiles.CaseFiles(APP_DIR / "fallordner")     # Bilder und Spielstände je Fall, für die KI
         self.files.tidy()
         self._ai_case, self._loading = "", False
+        self._ai_of, self._ai_text = "", ""                 # Fall, für den die KI gerade arbeitet, und ihre Antwort bis hierher
+        self._ai_verdict = self._ai_session = ""            # Urteil und Sitzung dieser Anfrage; in den Fall kommen sie erst am Ende
         self.title(f"STNH Werkzeug {VERSION} – Lokalisierung & Fehlersuche")
         self.scale = self.winfo_fpixels("1i") / 96.0
         self.mode = self.cfg["mode"]
@@ -478,6 +481,8 @@ class App(tk.Tk):
         self._build()
         self.apply_theme()
         self._mark_language()
+        self.autosave = caseflow.AutoSave(self)
+        self.after(self.autosave.EVERY, self.autosave.run)
         self.after(100, self._poll)
         self.set_mode(self.mode)
         self.after(200, self._first_version)
@@ -1369,17 +1374,39 @@ class App(tk.Tk):
                 closer()
             except Exception:  # noqa: BLE001
                 pass
-        self.jlog("Abgebrochen", meta={"Status vorher": self.var_info.get()})
+        self.jlog("Abgebrochen", meta={"Status vorher": self.var_info.get()}, case=self._ai_of, title=self._case_title())
+        self._ai_of = ""
         self._set_busy(False, "Abgebrochen. (Eine laufende Suche oder ein Scan endet im Hintergrund von selbst.)")
 
+    def _on_for_case(self, payload):
+        """Ergebnis aus dem Hintergrund: Es kommt in den Fall, für den es gestartet wurde."""
+        case, kind, data = payload
+        with caseflow.at(self, case) as place:
+            if place.gone:
+                self._ai_of = ""
+                if kind == "translated":
+                    self.report_page.btn_tr.configure(state="normal")
+                else:
+                    self._set_busy(False)
+                self.var_info.set("Den Fall dazu gibt es nicht mehr. Das Ergebnis ist verworfen.")
+                return
+            getattr(self, f"_on_{kind}")(data)
+        if place.other:
+            self.var_info.set(f"{self.var_info.get()} · Gehört zum Fall „{place.other[:60]}“ und ist dort gespeichert.")
+
+    def _on_translated(self, data):
+        self.report_page._apply_translation(*data)
+
     def _on_cancelled(self, msg):
+        self._ai_of = ""
         self._set_busy(False, msg)
 
     def _on_info(self, msg):
         self.var_info.set(msg)
 
     def _on_error(self, msg):
-        self.journal.error(getattr(self, "_case_id", ""), msg)
+        self.journal.error(self._ai_of or getattr(self, "_case_id", ""), msg)
+        self._ai_of = ""
         self._set_busy(False, msg)
         if self.batch:
             self.batch.fail(msg)
@@ -1833,6 +1860,7 @@ class App(tk.Tk):
         coder = self.cmb_model.get().strip()
         same_server = self._vision_url() == self.cfg["ollama_url"].rstrip("/")
         self._set_busy(True, f"Lese Screenshot mit {model} …")
+        case = self.case_id()
 
         def work():
             try:
@@ -1842,7 +1870,7 @@ class App(tk.Tk):
                 for path, small in send:
                     t0 = time.time()
                     text, tok = self._run_ollama_vision(small, model)
-                    self.q.put(("image_read", (path, text, time.time() - t0, tok, path == send[-1][0])))
+                    self.q.put(("for_case", (case, "image_read", (path, text, time.time() - t0, tok, path == send[-1][0]))))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Bild lesen fehlgeschlagen: {exc}\n\nIst das Bildmodell installiert? "
                                      f"PowerShell: ollama pull {model}"))
@@ -1937,6 +1965,7 @@ class App(tk.Tk):
         self.jlog("Screenshot gelesen", text, meta={"Dauer": f"{secs:.0f} s", "Token": fmt_tokens(*tok), "Bild": str(path)}, copy=path)
         self._set_text(self.txt_desc, (cur + "\n\n" + block) if cur else block)
         self.var_terms.set("")   # Suchbegriffe neu aus der Beschreibung ziehen
+        self.save_case()
 
     def start_bug_search(self):
         desc = self.txt_desc.get("1.0", "end").strip()
@@ -1962,6 +1991,7 @@ class App(tk.Tk):
         self.check_mod_version()
         mod, game = self._paths()
         self._set_busy(True, "Suche im Mod …")
+        case = self.case_id()                                 # dorthin kommt das Ergebnis, auch wenn dann ein anderer Fall offen ist
         states = self._save_states
         attached = self.report_page.saves[-1:]
         if attached and self.case_id(create=False):           # die Kopie: Das Spiel überschreibt Autosaves
@@ -2032,7 +2062,7 @@ class App(tk.Tk):
                     saves = savediff.report(look, named, ctx, mod, game, self.index) if look else None
                 except Exception as exc:  # noqa: BLE001
                     self.q.put(("info", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
-                self.q.put(("bug_done", (ev_hits + loc_hits, script_hits + log_as_hits, ctx, facts, saves)))
+                self.q.put(("for_case", (case, "bug_done", (ev_hits + loc_hits, script_hits + log_as_hits, ctx, facts, saves))))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Suche fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
@@ -2150,7 +2180,7 @@ class App(tk.Tk):
             ctx = ctx[:15000] + "\n… (gekürzt – bitte bei Bedarf selbst in den Dateien nachsehen)"
         ctx = saves + ctx
         self.sync_files()
-        self._ai_case = self.case_id()
+        self._ai_case = case = self.case_id()
         copies = self.files.copies(self._ai_case)
         images = [copies.get(str(p), p) for p in self.case_images()]
         desc, task_lines = bugsearch.split_task(desc)
@@ -2171,7 +2201,7 @@ class App(tk.Tk):
         if engine == "ollama" and images:
             self.var_info.set("Hinweis: Das lokale Modell sieht den Screenshot nicht – nur die Beschreibung.")
         self.bug_nb.select(1)
-        self.journal.title = self._case_title()
+        self.journal.title = title = self._case_title()
         self._follow = False
         self.journal.start_round(self.case_id(), "Analyse", task)
 
@@ -2183,7 +2213,9 @@ class App(tk.Tk):
         self._escalated = False
         rounds = max(1, int(self.cfg.get("review_rounds_claude" if rev_engine == "claude" else "review_rounds", 2)))
         full_ctx = saves + self._bug_ctx_text if rev_engine == "ollama" else ctx
-        self._verdict = ""
+        self._ai_verdict = ""
+        places = [h.file for h in self.bug_hits if h.art == "Skript" and not bugsearch.name_list(h.file)]
+        places = list(dict.fromkeys(places))
         self._claims, self._replaced = [], False
         evidence = "\n".join((ctx, desc, task))
         if engine == "ollama" and not chain.has_script_evidence(ctx) and not chain.is_text_issue(desc, task, ctx):
@@ -2206,7 +2238,6 @@ class App(tk.Tk):
             return bool(self._looks) or (shown and not claims(analysis))
 
         def guessed(why: str) -> str:
-            places = list(dict.fromkeys(h.file for h in self.bug_hits if h.art == "Skript" and not bugsearch.name_list(h.file)))
             return f"### Belege fehlen\n- Es fehlt: {why}\n- Als Nächstes prüfen: " + (", ".join(places[:4]) or no_place)
 
         def ask(complete, pr: str, must: bool = True) -> str:
@@ -2215,7 +2246,7 @@ class App(tk.Tk):
                 return complete(engine, pr)
             answer = complete(engine, pr, look=enough if must else (lambda text: True))
             if must and not bugsearch.missing_evidence(answer) and not enough(answer) and not self._no_tools:
-                self.jlog("Prüfung ohne KI", "- Ursache genannt, ohne nachzusehen, auch nach Aufforderung. Zählt nicht.")
+                self.jlog("Prüfung ohne KI", "- Ursache genannt, ohne nachzusehen, auch nach Aufforderung. Zählt nicht.", case=case, title=title)
                 return guessed("ein Beleg. Die lokale KI hat eine Ursache genannt, ohne ein einziges Mal nachzusehen, auch nach Aufforderung.")
             return answer
 
@@ -2248,7 +2279,7 @@ class App(tk.Tk):
             if chain.NO_LINE in self._claims and chain.NO_LINE in left and not text_issue:
                 self._claims = []                     # auch im zweiten Anlauf ohne Beleg: Das ist geraten
                 analysis = guessed("eine Skriptzeile, die die Ursache zeigt. Die lokale KI hat auch auf Nachfrage keine genannt.")
-            self.jlog("Prüfung ohne KI", "\n".join(f"- {c}" for c in self._claims) or "- keine Beanstandung mehr")
+            self.jlog("Prüfung ohne KI", "\n".join(f"- {c}" for c in self._claims) or "- keine Beanstandung mehr", case=case, title=title)
             return analysis
 
         def claude_fix(review: str) -> str:
@@ -2267,11 +2298,11 @@ class App(tk.Tk):
                     self._escalated = True
                     fixed = claude_fix(complete("claude", bugsearch.build_review_prompt(desc, ctx, gap, task=task, with_fix=True, gap=True)))
                     if fixed:
-                        self._verdict = "KORRIGIERT"
+                        self._ai_verdict = "KORRIGIERT"
                         return fixed
                 else:
                     self.q.put(("ai_chunk", "\n\n(Belege fehlen. Claude Code nicht gefunden – nicht weiter geprüft.)\n"))
-            self._verdict = cases.NO_EVIDENCE
+            self._ai_verdict = cases.NO_EVIDENCE
             self._claims = [c for c in chain.check_claims(self.search, gap, evidence) if c.endswith("gibt es in der Mod nicht.")]
             return gap
 
@@ -2329,14 +2360,14 @@ class App(tk.Tk):
                             put("\n\n═══ Überarbeitung nach Claudes Einwänden ═══\n")
                             analysis = again(complete, analysis, review, must=False)
                             if no_cause():            # Claude war schon dran
-                                self._verdict = cases.NO_EVIDENCE
+                                self._ai_verdict = cases.NO_EVIDENCE
                                 return bugsearch.missing_evidence(analysis)
                     else:
                         put(f"\n\n(Lokale Prüfung nicht eindeutig: {why}. Claude Code nicht gefunden – "
                             "nicht weiter geprüft.)\n")
             if verdict == "BESTÄTIGT" and self._claims and rev_engine == "ollama" and not self._escalated:
                 verdict = "TEILWEISE"
-            self._verdict = "KORRIGIERT" if self._replaced else verdict
+            self._ai_verdict = "KORRIGIERT" if self._replaced else verdict
             return analysis
 
         def done(final: str):
@@ -2406,6 +2437,7 @@ class App(tk.Tk):
         paths = [Path(f) for f in files]
         self.cfg["last_save_dir"] = str(paths[0].parent)
         self._set_busy(True, "Lese Spielstände …")
+        case = self.case_id()
         ctx, case_text = self._bug_ctx_text, self._case_text()
         mod, game = self._paths()
         index = self.index
@@ -2413,7 +2445,7 @@ class App(tk.Tk):
         def work():
             try:
                 states = savediff.in_order([savediff.load(p) for p in paths])
-                self.q.put(("saves_done", (states, *savediff.report(states, case_text, ctx, mod, game, index))))
+                self.q.put(("for_case", (case, "saves_done", (states, *savediff.report(states, case_text, ctx, mod, game, index)))))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
         threading.Thread(target=work, daemon=True).start()
@@ -2651,7 +2683,8 @@ class App(tk.Tk):
             return complete("claude", fresh)
 
         def done(final: str):
-            self._set_text(self.txt_ask, "")
+            if self.txt_ask.get("1.0", "end").strip() == question:         # inzwischen kann schon die nächste dastehen
+                self._set_text(self.txt_ask, "")
             if re.search(r"^#+\s*Ursache", final, re.M) and re.search(r"^#+\s*Lösung", final, re.M):
                 self._last_bug_analysis, self._verdict, self._result = final, "", "Claude"
                 de, en = split_answer(final)
@@ -2775,13 +2808,13 @@ class App(tk.Tk):
         return getattr(self, "_case_id", "")
 
     def jlog(self, step: str, text: str = "", files: dict | None = None, meta: dict | None = None,
-             copy: Path | None = None):
-        """Schritt ins Debug-Protokoll des aktuellen Falls schreiben."""
+             copy: Path | None = None, case: str = "", title: str = ""):
+        """Schritt ins Debug-Protokoll schreiben: in das des offenen Falls, aus dem Hintergrund mit Fall und Titel."""
         try:
-            self.journal.title = self._case_title()
+            self.journal.title = title if case else self._case_title()
         except (tk.TclError, AttributeError):
             pass
-        self.journal.log(self.case_id(), step, text, files, meta, copy)
+        self.journal.log(case or self.case_id(), step, text, files, meta, copy)
 
     def report_callback_exception(self, exc, val, tb):
         self.journal.error(getattr(self, "_case_id", ""), "".join(traceback.format_exception(exc, val, tb)))
@@ -2800,8 +2833,14 @@ class App(tk.Tk):
 
     def save_case(self):
         """Speichert Beschreibung, Fundstellen, KI-Analyse und Bugreport-Entwurf – kein erneuter Token-Verbrauch."""
-        self.case_id()
-        d = {"when": time.strftime("%Y-%m-%d %H:%M"), "title": self._case_title(),
+        self.CASES.mkdir(exist_ok=True)
+        caseflow.write(self.CASES / f"{self.case_id()}.json", self.case_data())
+        self.autosave.mark()
+        self.refresh_cases()
+
+    def case_data(self) -> dict:
+        """Alles, was zum offenen Fall gehört."""
+        return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": self._case_title(),
              "desc": self.txt_desc.get("1.0", "end").strip(), "terms": self.var_terms.get(),
              "task": self.var_task.get(), "complex": self.var_complex.get(),
              "image": self.var_image.get(), "images": [str(p) for p in self.images], "ctx": self._bug_ctx_text,
@@ -2817,15 +2856,26 @@ class App(tk.Tk):
              "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto,
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
-        self.CASES.mkdir(exist_ok=True)
-        (self.CASES / f"{self._case_id}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1),
-                                                         encoding="utf-8")
-        self.refresh_cases()
+
+    def case_texts(self) -> list[tk.Text]:
+        """Textfelder, deren Inhalt zum Fall gehört."""
+        return [self.txt_desc, self.txt_task, self.txt_bug_ctx, self.txt_bug_ai, self.txt_bug_de, self.txt_bug_en, *self.report_page.txt.values()]
+
+    def focus_get_safe(self):
+        try:
+            return self.focus_get()
+        except (KeyError, tk.TclError):                       # Aufklappliste einer Auswahl
+            return None
 
     def load_case(self):
         i = self.cmb_cases.current()
-        if i >= 0:
-            self._load_case(self._case_files[i])
+        if i < 0:
+            return
+        f = self._case_files[i]                               # vorher festhalten: Speichern sortiert die Liste neu
+        self.report_page.link_entered()
+        self.keep_case()
+        if f.is_file():
+            self._load_case(f)
 
     def open_case_file(self, f: Path):
         """Fall aus der Übersicht öffnen. Ein archivierter kommt dafür zurück in die Liste, sonst gäbe es ihn nach dem
@@ -2852,7 +2902,27 @@ class App(tk.Tk):
 
     def _fill_case(self, f: Path):
         d = json.loads(f.read_text(encoding="utf-8"))
-        self._case_id = f.stem
+        self.show_case(d, f.stem)
+        self.show_earlier()
+        self.var_info.set(f"Fall geladen: {d.get('title', f.stem)} (ohne neue KI-Anfrage)")
+        self.jlog("Fall geladen")
+        self.refresh_cases()
+        if f in self._case_files:
+            self.cmb_cases.current(self._case_files.index(f))
+
+    def show_case(self, d: dict, case: str):
+        """Alle Felder mit diesem Fall füllen."""
+        before, self._loading = self._loading, True           # die Kopien liegen schon im Fallordner
+        try:
+            self._show_fields(d, case)
+        finally:
+            self._loading = before
+        for t in self.case_texts():
+            t.edit_reset()                                    # Strg + Z holte sonst den Text des vorigen Falls zurück
+        self.autosave.mark()
+
+    def _show_fields(self, d: dict, case: str):
+        self._case_id = case
         self._set_text(self.txt_desc, d.get("desc", ""))
         self.var_terms.set(d.get("terms", ""))
         self.var_task.set(d.get("task", ""))
@@ -2872,7 +2942,7 @@ class App(tk.Tk):
                                  values=(tr(h.art), h.key, h.text if h.art == "Text" else tr(h.text), f"{h.file} : {h.line}"))
         self._set_text(self.txt_bug_ctx, self._bug_ctx_text)
         self.deps_page.set_events(re.findall(r"^## ABHÄNGIGKEITEN von (\S+)", self._bug_ctx_text, re.M), show=False)
-        self._set_text(self.txt_bug_ai, d.get("ai", ""))
+        self._set_text(self.txt_bug_ai, self._ai_text if case and case == self._ai_of else d.get("ai", ""))
         self._last_bug_analysis = d.get("analysis", "")
         self._verdict = d.get("verdict", "")
         self._result = d.get("result", "")
@@ -2885,12 +2955,6 @@ class App(tk.Tk):
         if d.get("bugreport") and hasattr(self, "report_page"):
             self.report_page.import_(d["bugreport"])
         self.report_page.load_status(d.get("status", ""), d.get("link", ""))
-        self.show_earlier()
-        self.var_info.set(f"Fall geladen: {d.get('title', f.stem)} (ohne neue KI-Anfrage)")
-        self.jlog("Fall geladen")
-        self.refresh_cases()
-        if f in self._case_files:
-            self.cmb_cases.current(self._case_files.index(f))
 
     def archive_case(self):
         """Gewählten Fall (oder auf Wunsch alle anderen) nach faelle/_archiv verschieben – nichts wird gelöscht."""
@@ -2958,17 +3022,22 @@ class App(tk.Tk):
         title = r.vars["title"].get().strip() or self._case_title()
         if messagebox.askyesno("Fall verwerfen", f"Diesen Entwurf verwerfen?\n\n• {title}\n\n"
                                "Er ist noch nicht gespeichert, die Felder werden geleert.", icon="warning", default="no"):
+            cid = self.case_id(create=False)
+            if made := self.known.read(self.CASES / f"{cid}.json") if cid else None:
+                self.delete_cases([made])                    # inzwischen von selbst gespeichert
+                return
             if cid:
                 winhelp.recycle([self.files.dir(cid)])       # schon angehängte Bilder und Spielstände
             self.new_case(keep=False)
             self.var_info.set("Entwurf verworfen.")
 
     def has_content(self) -> bool:
-        """Ist etwas getippt, gefunden oder angehängt?"""
-        fields = self.report_page.vars
-        return bool(self.bug_hits or self.txt_desc.get("1.0", "end").strip() or any(fields[k].get().strip() for k in ("title", "recent_action"))
-                    or self.report_page.txt["problem"].get("1.0", "end").strip() or (
-                self.case_id(create=False) and self.files.copies(self._case_id)))
+        """Ist etwas getippt, gefunden oder angehängt? Von selbst Vorbelegtes (Versionen, Betriebssystem, Karte …) zählt nicht."""
+        r = self.report_page
+        return bool(self.bug_hits or self.images or self.txt_desc.get("1.0", "end").strip() or self.var_task.get()
+                    or self.var_terms.get().strip() not in ("", self._auto_terms) or r.typed()
+                    or any(t.get("1.0", "end").strip() for t in r.txt.values())
+                    or (self.case_id(create=False) and self.files.copies(self._case_id)))
 
     def case_started(self) -> bool:
         """Gibt es einen Fall, zu dem Mod-Version und Fassung schon gehören? Eine Kennung allein zählt nicht (abgebrochener Scan)."""
@@ -2979,7 +3048,7 @@ class App(tk.Tk):
 
     def keep_case(self):
         """Offenen Fall sichern, bevor ein anderer kommt – auch wenn bisher nur etwas getippt oder angehängt ist."""
-        if self.has_content():
+        if self.has_content() or (self._case_id and self.autosave.dirty and (self.CASES / f"{self._case_id}.json").is_file()):
             self.save_case()
 
     def new_case(self, keep: bool = True):
@@ -2992,6 +3061,9 @@ class App(tk.Tk):
             self._empty_case()
         finally:
             self._loading = False
+        for t in self.case_texts():
+            t.edit_reset()
+        self.autosave.mark()
 
     def _empty_case(self):
         for t in (self.txt_desc, self.txt_bug_ctx, self.txt_bug_ai, self.txt_bug_de, self.txt_bug_en):
@@ -3013,6 +3085,7 @@ class App(tk.Tk):
             self.report_page.vars["game_version"].set("")
             self.report_page.vars["save_start_version"].set("")
             self.report_page.clear()
+            self.report_page.keep_german(None)
             self.report_page.fill_auto()
             self.report_page.load_status(cases.STATUS[0], "")
             self.show_earlier()
@@ -3089,6 +3162,10 @@ class App(tk.Tk):
         else:
             badge.configure(text="☁ Claude Code", foreground=p["warn"])
         self.ai_target, self.ai_done = target, done
+        of_case = target is self.txt_bug_ai             # sonst eine Frage ohne Fall, z. B. aus dem Reiter „Lokalisierung“
+        log_case, log_title = self.case_id(), self._case_title()
+        self._ai_of, self._ai_session = (log_case, self._claude_session) if of_case else ("", "")
+        self._ai_text = target.get("1.0", "end-1c") if append else ""
         self._hard = self.var_complex.get()             # im Thread kein Zugriff auf Tk-Variablen
         if not append:
             self._set_text(target, "")
@@ -3153,7 +3230,7 @@ class App(tk.Tk):
                     meta["Anteil Grafikspeicher"] = f"{u['gpu']:.0f} %"
             self.jlog(f"KI {role} ({'lokal' if eng == 'ollama' else 'Claude'})", meta=meta,
                       files={f"{role.lower()}_prompt.txt": pr, f"{role.lower()}_nachgesehen.txt": (reader.transcript() or None) if reader else None,
-                             f"{role.lower()}_antwort.txt": ans})
+                             f"{role.lower()}_antwort.txt": ans}, case=log_case, title=log_title)
             return ans
 
         def work():
@@ -3163,7 +3240,7 @@ class App(tk.Tk):
                 self._ai_secs = time.time() - t0
                 if stopped():
                     raise Cancelled()
-                self.q.put(("ai_done", (engine, final)))
+                self.q.put(("for_case", (log_case if of_case else "", "ai_done", (engine, final))))
             except Exception as exc:  # noqa: BLE001
                 if self._run is not run:
                     return                                  # abgebrochen, die Oberfläche ist schon wieder frei
@@ -3307,8 +3384,8 @@ class App(tk.Tk):
         self._usage["cached"] += cached
         self._usage["out"] += u.get("output_tokens", 0) or 0
         self._usage["turns"] += data.get("num_turns", 0) or 0
-        if "Du bist ein strenger, skeptischer Gutachter" not in prompt or not self._claude_session:
-            self._claude_session = data.get("session_id", "") or self._claude_session
+        if "Du bist ein strenger, skeptischer Gutachter" not in prompt or not self._ai_session:
+            self._ai_session = data.get("session_id", "") or self._ai_session
         result = data.get("result", "")
         self.q.put(("ai_chunk", result))
         return result
@@ -3318,11 +3395,21 @@ class App(tk.Tk):
 
     def _on_ai_chunk(self, chunk):
         if self.ai_target is not None:
-            self.ai_target.insert("end", tr(chunk) if "═══" in chunk or chunk.startswith(("(Claude", "(Alte", "\n\n(")) else chunk)
+            chunk = tr(chunk) if "═══" in chunk or chunk.startswith(("(Claude", "(Alte", "\n\n(")) else chunk
+            if self.ai_target is self.txt_bug_ai:
+                self._ai_text += chunk
+                if self.case_id(create=False) != self._ai_of:
+                    return                              # gerade ist ein anderer Fall offen, show_case zeigt es später
+            self.ai_target.insert("end", chunk)
             self.ai_target.see("end")
 
     def _on_ai_done(self, payload):
         engine, final = payload
+        self._ai_of = ""
+        if self.ai_target is self.txt_bug_ai:
+            self._claude_session = self._ai_session
+            if not self._follow:
+                self._verdict = self._ai_verdict
         u = getattr(self, "_usage", {"in": 0, "out": 0, "cached": 0, "turns": 0})
         usage = fmt_tokens(u["in"], u["out"], u["cached"]) + (f", {u['turns']} Schritte" if u["turns"] else "")
         extra = getattr(self, "_ai_status_extra", "")

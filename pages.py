@@ -66,6 +66,7 @@ class ReportPage:
         self.edition = ""                               # Fassung der Mod, gehört zum Fall
         self._mode_boxes: list[ttk.Combobox] = []       # Auswahl Einzelspieler/Mehrspieler, hier und im Anfänger-Modus
         self._auto_mode = False                         # aus dem Spielstand vorbelegt, nicht selbst gewählt
+        self.auto: dict[str, str] = {}                  # von selbst eingetragen: Feld -> Wert, siehe typed()
         self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
@@ -89,6 +90,7 @@ class ReportPage:
                 keep = ("map",) if app.edition == locate.PUBLIC else ("save_start_version", "map")
                 v = tk.StringVar(value=app.cfg.get(f"rep_{key}", "") if key in keep else "")
                 self.vars[key] = v
+                self.auto[key] = v.get()
                 if key == "game_mode":
                     self.mode_box(fr).pack(side="left", padx=(0, 10))
                     v.trace_add("write", lambda *_: self._mode_shown())
@@ -179,7 +181,7 @@ class ReportPage:
         self.btn_undo_tr = ttk.Button(bt, text="↶ Deutsch zurück", command=self.undo_translation, state="disabled")
         self.btn_undo_tr.pack(side="left")
         self._before_tr: dict | None = None
-        ttk.Button(bt, text="Leeren", command=self.clear).pack(side="right")
+        ttk.Button(bt, text="Leeren", command=self.clear_clicked).pack(side="right")
 
         # --- Vorschau / Ausgabe
         ttk.Label(right, text="Forum-Titel", style="Head.TLabel").pack(anchor="w")
@@ -274,6 +276,7 @@ class ReportPage:
         """Vorbelegen aus dem Spielstand. Was selbst gewählt ist, bleibt."""
         if info.game_mode and (self._auto_mode or not self.vars["game_mode"].get()):
             self.vars["game_mode"].set(info.game_mode)
+            self.auto["game_mode"] = info.game_mode
             self._auto_mode = True
 
     @property
@@ -368,11 +371,14 @@ class ReportPage:
         self.lst_saves.insert("end", f"{p.name}  ·  {info.empire}  ·  {info.date}  ·  {info.size_mb} MB")
         if not self.vars["empire"].get():
             self.vars["empire"].set(info.empire)
+            self.auto["empire"] = info.empire
         if not self.vars["year"].get():
             self.vars["year"].set(info.year)
+            self.auto["year"] = info.year
         self.guess_mode(info)
         if not self.vars["game_version"].get() and info.version:
             self.vars["game_version"].set(info.version.split()[-1])
+            self.auto["game_version"] = info.version.split()[-1]
         copy = self.app.files.base in p.parents         # im Fallordner fehlen die älteren Spielstände der Kampagne
         if not copy and (not self.vars["save_start_version"].get() or getattr(self, "_auto_start", False)):
             start = vs.version_at(Path(self.app.var_mod.get()), vs.campaign_start_time(p))
@@ -382,6 +388,7 @@ class ReportPage:
                                           "Wenn du es weißt, trag es bitte ein.")
             elif start:
                 self.vars["save_start_version"].set(start)
+                self.auto["save_start_version"] = start
                 self._auto_start = True
                 self.app.var_info.set(f"Savegame-Start-Version {start} (Kampagne begonnen um "
                                       f"{vs.fmt(vs.campaign_start_time(p))}, laut Git-Verlauf)")
@@ -420,6 +427,16 @@ class ReportPage:
         if not self.app.images:
             messagebox.showinfo("Screenshot", "In der Fehlersuche ist kein Bild angehängt.")
 
+    def typed(self) -> dict[str, str]:
+        """Felder mit eigenem Inhalt. Was das Werkzeug von selbst eingetragen hat, zählt nicht."""
+        return {k: v.get().strip() for k, v in self.vars.items() if v.get().strip() and v.get() != self.auto.get(k)}
+
+    def clear_clicked(self):
+        """Der Stand davor bleibt gespeichert, bis wieder etwas eingetragen wird."""
+        self.app.autosave.flush()
+        self.clear()
+        self.app.autosave.mark()
+
     def clear(self):
         for k, v in self.vars.items():
             if k not in ("save_start_version", "map", "mod_version", "game_version"):
@@ -432,6 +449,7 @@ class ReportPage:
         self.files.clear()
         self._auto_start = self._auto_mode = False
         self.edition = ""
+        self.auto = {k: v.get() for k, v in self.vars.items() if v.get()}       # bleibt vom vorigen Bericht stehen
         self.preview()
 
     def system_here(self) -> str:
@@ -452,13 +470,16 @@ class ReportPage:
         if not self.vars["mod_version"].get():
             self.edition = app.edition
             self.vars["mod_version"].set(rp.mod_hash(app.version))
+            self.auto["mod_version"] = self.vars["mod_version"].get()
         elif not self.edition and app.version and self.vars["mod_version"].get() == rp.mod_hash(app.version):
             self.edition = app.edition                  # Fall aus einer älteren Version des Werkzeugs
         if not self.vars["game_version"].get():
             self.vars["game_version"].set(rp.game_version(Path(app.var_game.get())))
+            self.auto["game_version"] = self.vars["game_version"].get()
         here = self.system_here()
         if not self.vars["system"].get():
             self.vars["system"].set(here)
+            self.auto["system"] = here
         self.combos["system"].configure(values=list(dict.fromkeys([x for x in (here, *osinfo.CHOICES) if x])))
         versions = vs.recent_versions(Path(app.var_mod.get()), 6)
         vals = [h for h, _ in versions]
@@ -474,10 +495,13 @@ class ReportPage:
         return {"vars": {k: v.get() for k, v in self.vars.items()}, "edition": self.edition,
                 "txt": {k: t.get("1.0", "end").strip() for k, t in self.txt.items()},
                 "tested": self.var_tested.get(), "saves": [str(p) for p in self.saves],
-                "shots": [str(p) for p in self.shots], "files": [str(p) for p in self.files]}
+                "shots": [str(p) for p in self.shots], "files": [str(p) for p in self.files],
+                "german": self._before_tr or {}}
 
     def import_(self, d: dict):
         self.clear()
+        self.auto = {}
+        self.keep_german(d.get("german"))
         self.edition = d.get("edition", "") if d.get("edition", "") in rp.EDITIONS else ""
         for k, v in d.get("vars", {}).items():
             if k in self.vars:
@@ -543,6 +567,7 @@ class ReportPage:
         self._step = 0
         app.jlog("Bugreport aus Fehlersuche übernommen", files={"bugreport_entwurf.json": json.dumps(
             self.export(), ensure_ascii=False, indent=1)})
+        app.save_case()
         if app.cmb_model.get().strip() and getattr(app, "_engines", ([], False))[0]:
             self.translate()                      # Forum ist englisch -> gleich übersetzen
 
@@ -577,6 +602,11 @@ class ReportPage:
             return f"⟦{len(store) - 1}⟧"
         return self.PROTECT.sub(rep, text)
 
+    def keep_german(self, fields: dict | None):
+        """Fassung vor der Übersetzung. Sie gehört zum Fall, sonst holte der Knopf den Text eines anderen zurück."""
+        self._before_tr = fields or None
+        self.btn_undo_tr.configure(state="normal" if fields else "disabled")
+
     def undo_translation(self):
         """Stellt die Felder wieder her, wie sie vor der letzten Übersetzung waren."""
         if self._before_tr:
@@ -585,27 +615,24 @@ class ReportPage:
                     self._set(self.txt[k], v)
                 else:
                     self.vars[k].set(v)
-            self._before_tr = None
-            self.btn_undo_tr.configure(state="disabled")
+            self.keep_german(None)
             self.app.var_info.set("Deutsche Fassung wiederhergestellt.")
             self.preview()
 
     def translate(self):
         app = self.app
-        self._before_tr = {k: self.vars[k].get() for k in ("title", "what_where", "recent_action", "map")}
-        self._before_tr.update({k: self.txt[k].get("1.0", "end").strip() for k in ("summary", "problem", "cause", "fix")})
         raw = {k: self.vars[k].get() for k in ("title", "what_where", "recent_action", "map")}
         raw.update({k: self.txt[k].get("1.0", "end").strip() for k in ("summary", "problem", "cause", "fix")})
-        self._tr_store: list[str] = []
-        self._tr_tokens: dict[str, list[str]] = {}
+        store: list[str] = []
+        marks: dict[str, list[str]] = {}
         fields = {}
         for k, v in raw.items():
-            masked = self._mask(v, self._tr_store)
+            masked = self._mask(v, store)
             rest = re.sub(r"⟦\d+⟧", "", masked)
             if not re.search(r"[A-Za-zÄÖÜäöüß]{2,}", rest) or v.strip() in (*self.MAPS, self._idea):
                 continue                       # nur Code/Spieltext oder feste Auswahl -> bleibt wie es ist
             fields[k] = masked
-            self._tr_tokens[k] = re.findall(r"⟦\d+⟧", masked)
+            marks[k] = re.findall(r"⟦\d+⟧", masked)
         if not fields:
             app.var_info.set("Nichts zu übersetzen – Code und Spieltexte in „…“ bleiben bewusst deutsch.")
             return
@@ -616,6 +643,7 @@ class ReportPage:
                   "Keep 'title' under 80 characters. Return ONLY the JSON with the same keys.\n\n"
                   + json.dumps(fields, ensure_ascii=False, indent=1))
         model = app.cmb_model.get().strip()
+        case = app.case_id()                       # dorthin kommt die Übersetzung, auch wenn dann ein anderer Fall offen ist
         self.btn_tr.configure(state="disabled")
         app.var_info.set(f"Übersetze Bugreport mit {model} …")
 
@@ -631,16 +659,26 @@ class ReportPage:
                 with urllib.request.urlopen(req, timeout=600) as r:
                     data = json.loads(r.read().decode("utf-8"))
                 out = json.loads(data.get("message", {}).get("content", "{}"))
-                app.q.put(("callback", lambda: self._apply_translation(out)))
+                app.q.put(("for_case", (case, "translated", (out, raw, marks, store))))
             except Exception as exc:  # noqa: BLE001
                 err = str(exc)        # exc gibt es nach dem except-Block nicht mehr
-                app.q.put(("callback", lambda: (self.btn_tr.configure(state="normal"),
-                                                messagebox.showerror("Übersetzen", f"Fehlgeschlagen: {err}"))))
+                app.q.put(("callback", lambda: self._translation_failed(err)))
         threading.Thread(target=work, daemon=True).start()
 
-    def _apply_translation(self, out: dict):
-        skipped = []
-        for k, tokens in self._tr_tokens.items():
+    def _translation_failed(self, err: str):
+        self.btn_tr.configure(state="normal")
+        if self.app.batch:                                  # dort wartet niemand auf einen Klick
+            self.app.var_info.set(f"Übersetzen fehlgeschlagen: {err}")
+        else:
+            messagebox.showerror("Übersetzen", f"Fehlgeschlagen: {err}")
+
+    def _apply_translation(self, out: dict, raw: dict, marks: dict, store: list):
+        """raw: die Felder, wie sie beim Start waren. Was seitdem geändert wurde, bleibt stehen."""
+        skipped, now = [], {k: t.get("1.0", "end").strip() for k, t in self.txt.items()} | {k: v.get() for k, v in self.vars.items()}
+        for k, tokens in marks.items():
+            if now[k] != raw[k]:
+                skipped.append(k)
+                continue
             val = out.get(k)
             if not isinstance(val, str) or not val.strip():
                 skipped.append(k)
@@ -648,13 +686,13 @@ class ReportPage:
             if sorted(re.findall(r"⟦\d+⟧", val)) != sorted(tokens):
                 skipped.append(k)              # Modell hat geschützte Teile verändert -> Original behalten
                 continue
-            val = re.sub(r"⟦(\d+)⟧", lambda m: self._tr_store[int(m.group(1))], val).strip()
+            val = re.sub(r"⟦(\d+)⟧", lambda m: store[int(m.group(1))], val).strip()
             if k in self.txt:
                 self._set(self.txt[k], val)
             else:
                 self.vars[k].set(val)
         self.btn_tr.configure(state="normal")
-        self.btn_undo_tr.configure(state="normal")
+        self.keep_german({k: now[k] for k in raw})
         self.app.jlog("Bugreport übersetzt", meta={"nicht übersetzt": ", ".join(skipped)},
                       files={"uebersetzung_antwort.json": json.dumps(out, ensure_ascii=False, indent=1)})
         names = dict(self.FIELDS) | {"summary": "Kurzfassung", "problem": "Problem", "cause": "Ursache", "fix": "Lösung"}
@@ -662,6 +700,7 @@ class ReportPage:
                               + (f" Nicht übersetzt (bitte von Hand): {', '.join(names.get(k, k) for k in skipped)}"
                                  if skipped else ""))
         self.preview()
+        self.app.save_case()
 
     # ---------- Vorschau und Paket ----------
     def build(self) -> rp.Report:

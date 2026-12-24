@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.45.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.45.1 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -368,7 +368,8 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 
 ## 6. Fälle
 
-- Gespeichert wird automatisch: nach der Suche, nach der Analyse, beim Paket und beim Schließen
+- Du kannst den Fall wechseln, während die KI, die Suche oder die Übersetzung läuft: Das Ergebnis kommt in den Fall, für den es gestartet wurde.
+- Gespeichert wird automatisch: kurz nach dem Tippen, nach der Suche, nach der Analyse, nach der Übersetzung, beim Paket, beim Laden eines anderen Falls und beim Schließen
   (`faelle\<Anlagezeit>.json`). Die Liste zeigt „zuletzt“ und „angelegt“, der geladene Fall ist **◀ aktuell**.
 - Vorn in der Liste steht der **Status**: Entwurf, gemeldet, bestätigt, behoben, abgelehnt. Ältere Fälle haben keinen, bis du
   im Reiter Bugreport einen wählst.
