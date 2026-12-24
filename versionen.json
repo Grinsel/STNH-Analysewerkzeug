@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.58.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Bugreport: „Art des Fehlers“ (Text, Event, Absturz, Balance, Grafik) zeigt nur die Felder, die dafür nötig sind. „▸ Weitere Felder“ klappt den Rest auf, schon Ausgefülltes bleibt immer sichtbar",
+   "Die Ampel fragt je Fehlerart nur nach dem, was dort hilft, z. B. bei einem Textfehler nicht nach einem Spielstand. Ohne Auswahl ist alles wie bisher"
+  ],
+  "en": [
+   "Bug report: “Kind of bug” (text, event, crash, balance, graphics) shows only the fields needed for it. “▸ More fields” unfolds the rest; anything already filled in always stays visible",
+   "The traffic light only asks for what helps with that kind of bug, for example no savegame for a text bug. Without a choice everything is as before"
+  ],
+  "fi": [
+   "Vikailmoitus: ”Vian laji” (teksti, tapahtuma, kaatuminen, tasapaino, grafiikka) näyttää vain siihen tarvittavat kentät. ”▸ Lisää kenttiä” avaa loput, ja jo täytetty pysyy aina näkyvissä",
+   "Liikennevalo kysyy vain sitä, mistä kyseisessä viassa on apua, esimerkiksi tekstivirheessä ei tallennusta. Ilman valintaa kaikki on kuten ennen"
+  ]
+ },
+ {
   "version": "1.57.0",
   "datum": "25.12.2026",
   "de": [

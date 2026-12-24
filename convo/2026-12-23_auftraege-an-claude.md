@@ -57,6 +57,7 @@ Ein Fehler, durch den Vorschläge beim Öffnen Text verloren, ist in 1.54.1 beho
 Aus einem Fall wird mit 1.55.0 ein Vorschlag (G43).
 Kasten und F8 bei Vorschlägen (G42) sind 1.56.0.
 Lokale KI und Claude ganz freiwillig (G46) sind 1.57.0.
+Vorlagen je Fehlerart (C2) sind 1.58.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1279,3 +1280,12 @@ Die Aufträge der neunten Runde, je als eigener Pull Request, jeder baut auf dem
 - Jetzt: Ist kein lokales Modell da, entfällt die Gegenprüfung. Fällt es mittendrin aus, bleibt Claudes Analyse stehen. Beides steht über der Analyse. Claude prüft nicht ersatzweise, das würde ungefragt mehr kosten.
 - **Bild an Claude:** Fehlt das Bildmodell, gibt „👁 Bild lesen“ das Bild nach der üblichen Rückfrage an Claude, der Text kommt wie sonst in die Beschreibung. Beim Einfügen eines Bildes passiert das nie von selbst.
 - „Lokal analysieren“ ohne Modell sagt jetzt, woran es liegt.
+
+**8. C2 Vorlagen je Fehlerart, Version 1.58.0:**
+
+- „Art des Fehlers“ ganz oben im Bugreport und im Anfänger-Modus. Vorbelegt ist „alle Felder“, dann ist alles wie bisher. Die Wahl gehört zum Fall.
+- Was du oder eine KI ausgefüllt hat, bleibt immer sichtbar, und beim Tippen verschwindet nichts. Von selbst Eingetragenes wie das Betriebssystem kann eingeklappt sein, steht aber weiter im Bericht.
+- Die Hinweise der Ampel richten sich danach: Text braucht einen Screenshot, Balance einen Spielstand, ein Absturz Spielstand, Schritte und error.log.
+- Zusammen mit Punkt 3: Bei „Absturz“ und „Grafik“ kommt die Grafikkarte in den Bericht, bei den anderen Arten nicht. Dein eigener Haken gilt weiter vor allem.
+- Im Anfänger-Modus klappt nichts zu, dort sind es ohnehin wenige Felder. Die Wahl steuert dort nur die Hinweise und die Grafikkarte.
+- Damit der Platz reicht, sind Textfelder und Listen links in kleinen Fenstern etwas niedriger. Bei mehr Platz wachsen die Textfelder wie bisher.

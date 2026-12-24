@@ -5106,5 +5106,41 @@
  "Ohne Gegenprüfung: Die lokale KI antwortet nicht ({}).": {
   "en": "No cross-check: the local AI does not answer ({}).",
   "fi": "Ei ristiintarkistusta: paikallinen tekoäly ei vastaa ({})."
+ },
+ "alle Felder": {
+  "en": "all fields",
+  "fi": "kaikki kentät"
+ },
+ "Art des Fehlers:": {
+  "en": "Kind of bug:",
+  "fi": "Vian laji:"
+ },
+ "Art des Fehlers": {
+  "en": "Kind of bug",
+  "fi": "Vian laji"
+ },
+ "Absturz": {
+  "en": "Crash",
+  "fi": "Kaatuminen"
+ },
+ "Balance": {
+  "en": "Balance",
+  "fi": "Tasapaino"
+ },
+ "Grafik": {
+  "en": "Graphics",
+  "fi": "Grafiikka"
+ },
+ "▸ Weitere Felder ({})": {
+  "en": "▸ More fields ({})",
+  "fi": "▸ Lisää kenttiä ({})"
+ },
+ "▾ Weniger Felder": {
+  "en": "▾ Fewer fields",
+  "fi": "▾ Vähemmän kenttiä"
+ },
+ "error.log fehlt": {
+  "en": "error.log missing",
+  "fi": "error.log puuttuu"
  }
 }

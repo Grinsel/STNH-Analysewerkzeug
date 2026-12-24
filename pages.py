@@ -16,6 +16,7 @@ import bugsearch
 import cases as cs
 import digest
 import hardware
+import kinds
 import locate
 import modnews
 import logs
@@ -87,15 +88,27 @@ class ReportPage(stepkeys.StepKeys):
         grid.pack(fill="x")
         layout = [["title"], ["mod_version", "game_version", "save_start_version"], ["empire", "year", "map"],
                   ["what_where", "area"], ["recent_action", "recent_event"], ["system", "game_mode"], ["gpu", "ram"]]
+        top = ttk.Frame(left)
+        top.pack(fill="x", before=grid, pady=(0, 2))
+        ttk.Label(top, text="Art des Fehlers:").pack(side="left", padx=(0, 4))
+        self.kind = ""                                  # Schlüssel aus kinds.NAMES, gehört zum Fall
+        self.unfolded = False
+        self._kind_boxes: list[ttk.Combobox] = []
+        self.kind_box(top).pack(side="left")
+        self.btn_fold = ttk.Button(top, command=self._fold)
+        self._cells: list[tuple[ttk.Frame, list[tuple[str, list]]]] = []       # Zeile -> (Feld, [(Baustein, Lage)])
+        self._shown: set[str] = set()
         self.combos: dict[str, ttk.Combobox] = {}
         labels = dict(self.FIELDS)
         for r, row in enumerate(layout):
             fr = ttk.Frame(grid)
             fr.grid(row=r, column=0, sticky="ew", pady=2)
+            self._cells.append((fr, []))
             if "gpu" in row:
                 self.hw_box(fr).pack(side="left", padx=(0, 8))
             for key in row:
                 ttk.Label(fr, text=labels[key] + ":").pack(side="left", padx=(0, 4))
+                self._cells[-1][1].append((key, []))
                 keep = ("map",) if app.edition == locate.PUBLIC else ("save_start_version", "map")
                 v = tk.StringVar(value=app.cfg.get(f"rep_{key}", "") if key in keep else "")
                 self.vars[key] = v
@@ -114,6 +127,11 @@ class ReportPage(stepkeys.StepKeys):
                 v.trace_add("write", lambda *_: self.preview())
                 if key in self.HINTS:
                     self._placeholder(w, v, self.HINTS[key])
+        for fr, cells in self._cells:                   # Lage merken: je Feld seine Beschriftung und das Feld, bei der Grafikkarte auch der Haken
+            parts = [(w, w.pack_info()) for w in fr.pack_slaves()]
+            extra = len(parts) - 2 * len(cells)
+            for n, (_, mine) in enumerate(cells):
+                mine += parts[(extra + 2 * n if n else 0):extra + 2 * n + 2]
         grid.columnconfigure(0, weight=1)
         self.lbl_title = ttk.Label(left, style="Muted.TLabel")
         self.lbl_title.pack(anchor="w")
@@ -124,7 +142,7 @@ class ReportPage(stepkeys.StepKeys):
         sv = ttk.Frame(att)
         sv.pack(side="left", fill="both", expand=True, padx=(0, 6))
         ttk.Label(sv, text="Spielstände", style="Head.TLabel").pack(anchor="w")
-        self.lst_saves = tk.Listbox(sv, height=4, relief="flat", highlightthickness=0)
+        self.lst_saves = tk.Listbox(sv, height=3, relief="flat", highlightthickness=0)
         self.lst_saves.pack(fill="x")
         b = ttk.Frame(sv)
         b.pack(fill="x", pady=2)
@@ -134,7 +152,7 @@ class ReportPage(stepkeys.StepKeys):
         sh = ttk.Frame(att)
         sh.pack(side="left", fill="both", expand=True)
         ttk.Label(sh, text="Screenshots", style="Head.TLabel").pack(anchor="w")
-        self.lst_shots = tk.Listbox(sh, height=4, relief="flat", highlightthickness=0)
+        self.lst_shots = tk.Listbox(sh, height=3, relief="flat", highlightthickness=0)
         self.lst_shots.pack(fill="x")
         b = ttk.Frame(sh)
         b.pack(fill="x", pady=2)
@@ -170,7 +188,7 @@ class ReportPage(stepkeys.StepKeys):
             if key == "problem":
                 tip(ttk.Button(head, text="Σ Aus dem ganzen Fall …", command=lambda: digest.to_report(app)),
                     "Eine KI fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, mit Vorschau").pack(side="right")
-            t = app._textbox(left, height=2 if key == "summary" else 3, mono=(key == "fix"))
+            t = app._textbox(left, height=2, mono=(key == "fix"))      # Mindesthöhe, bei Platz wachsen sie
             t.master.pack(fill="both", expand=key != "summary")
             t.bind("<KeyRelease>", lambda e: self.preview())
             self.txt[key] = t
@@ -260,6 +278,48 @@ class ReportPage(stepkeys.StepKeys):
                        "Tags „Open“ + passender Tag → weitere Nachrichten als Antwort.").pack(anchor="w", pady=4)
         self.refresh_logs()
 
+    # ---------- Fehlerart ----------
+    def kind_box(self, parent) -> ttk.Combobox:
+        box = ttk.Combobox(parent, state="readonly", width=14)
+        box.bind("<<ComboboxSelected>>", lambda e: self.set_kind(list(kinds.NAMES)[box.current()]))
+        self._kind_boxes.append(box)
+        return box
+
+    def set_kind(self, kind: str):
+        self.kind, self.unfolded = kind if kind in kinds.NAMES else "", False
+        self._show_cells(fresh=True)
+        self.preview()
+
+    def _fold(self):
+        self.unfolded = not self.unfolded
+        self._show_cells(fresh=True)
+
+    def _show_cells(self, fresh: bool = False):
+        """Nur die nötigen Felder zeigen. fresh=False: höchstens etwas dazu, damit beim Tippen nichts verschwindet."""
+        every = {k for _, cells in self._cells for k, _ in cells}
+        want = kinds.shown(self.kind, set(self.typed()), every, self.unfolded)
+        want |= set() if fresh else self._shown
+        for box in self._kind_boxes:
+            box.configure(values=[tr(x) for x in kinds.NAMES.values()])
+            box.set(tr(kinds.NAMES[self.kind]))
+        hidden = len(every - want)
+        self.btn_fold.configure(text=f"▸ Weitere Felder ({hidden})" if hidden else "▾ Weniger Felder")
+        if self.kind and (hidden or self.unfolded):
+            self.btn_fold.pack(side="left", padx=8)
+        else:
+            self.btn_fold.pack_forget()
+        if want == self._shown:
+            return
+        self._shown = want
+        for fr, cells in self._cells:
+            for w in fr.pack_slaves():
+                w.pack_forget()
+            mine = [parts for key, parts in cells if key in want]
+            for parts in mine:
+                for w, info in parts:
+                    w.pack(**info)
+            fr.grid() if mine else fr.grid_remove()
+
     # ---------- Grafikkarte und Arbeitsspeicher ----------
     def hw_box(self, parent) -> ttk.Checkbutton:
         return tip(ttk.Checkbutton(parent, text="In den Bericht:", variable=self.var_hw, command=self._hw_clicked),
@@ -273,7 +333,8 @@ class ReportPage(stepkeys.StepKeys):
         """Vor jeder Vorschau: Haken nach dem Fehler setzen und die Angaben dieses PCs eintragen. Gelesen wird erst, wenn es gebraucht wird."""
         if self.hw_own is None:
             said = (self.vars["title"].get(), self.vars["what_where"].get(), self.txt["problem"].get("1.0", "end"), self.app.txt_desc.get("1.0", "end"))
-            if (want := any(hardware.matters(x) for x in said)) != self.var_hw.get():
+            want = self.kind in kinds.HARDWARE if self.kind else any(hardware.matters(x) for x in said)
+            if want != self.var_hw.get():
                 self.var_hw.set(want)
         if not self.var_hw.get() or self._hw_filled:
             return
@@ -489,7 +550,9 @@ class ReportPage(stepkeys.StepKeys):
         self._auto_start = self._auto_mode = self._hw_filled = False
         self.hw_own = None
         self.edition = ""
+        self.kind, self.unfolded = "", False
         self.auto = {k: v.get() for k, v in self.vars.items() if v.get()}       # bleibt vom vorigen Bericht stehen
+        self._show_cells(fresh=True)
         self.preview()
 
     def system_here(self) -> str:
@@ -534,7 +597,7 @@ class ReportPage(stepkeys.StepKeys):
 
     # ---------- Speichern / Laden (Fälle) ----------
     def export(self) -> dict:
-        return {"vars": {k: v.get() for k, v in self.vars.items()}, "edition": self.edition, "hardware": self.hw_own,
+        return {"vars": {k: v.get() for k, v in self.vars.items()}, "edition": self.edition, "hardware": self.hw_own, "kind": self.kind,
                 "txt": {k: t.get("1.0", "end").strip() for k, t in self.txt.items()},
                 "tested": self.var_tested.get(), "saves": [str(p) for p in self.saves],
                 "shots": [str(p) for p in self.shots], "files": [str(p) for p in self.files],
@@ -560,7 +623,7 @@ class ReportPage(stepkeys.StepKeys):
         for p in d.get("shots", []):
             self.add_shot(self.app.kept(p))
         self.files = [Path(p) for p in d.get("files", []) if Path(p).is_file()]
-        self.preview()
+        self.set_kind(d.get("kind", ""))
 
     # ---------- Übernahme aus der Fehlersuche ----------
     def from_bugsearch(self):
@@ -763,6 +826,7 @@ class ReportPage(stepkeys.StepKeys):
                          logs=[log] if log else [], files=list(self.files))
 
     def preview(self):
+        self._show_cells()
         self._hw_look()
         r = self.build()
         self.var_full_title.set(r.full_title())
@@ -774,7 +838,7 @@ class ReportPage(stepkeys.StepKeys):
         import dataclasses
         left = rp.german_left(dataclasses.replace(r, boxed=False).body() + "\n" + r.title)   # Kasten nicht prüfen-blind
         p = self.app.pal
-        light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger", self.var_hw.get())
+        light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger", self.var_hw.get(), kinds.NEEDS[self.kind])
         head, colour = {"rot": ("● Noch nicht melden", "bad"), "gelb": ("● Kann raus, besser wäre mehr", "warn"),
                         "grün": ("● Vollständig, kann gemeldet werden", "ok")}[light]
         self.lbl_light.configure(text=head, foreground=p[colour])

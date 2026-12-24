@@ -80,6 +80,8 @@ class BeginnerPage(ttk.Frame):
         row.pack(fill="x", pady=(8, 0))
         ttk.Label(row, text="Gespielt im", style="Head.TLabel").pack(side="left", padx=(0, 8))
         r.mode_box(row).pack(side="left")
+        ttk.Label(row, text="Art des Fehlers", style="Head.TLabel").pack(side="left", padx=(24, 8))
+        r.kind_box(row).pack(side="left")
         r.vars["game_mode"].trace_add("write", lambda *_: self._show_console())
         self.var_game_text = tk.StringVar()
         self._field(p, "Event-ID oder Text aus dem Spiel", self.var_game_text, "z. B. STH_borg.1007 oder die Überschrift des Fensters")
