@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Spock: entscheidet, was als Nächstes kommt)
+Status: offen (Grinsel: Punkte unter „Als Nächstes“ der Reihe nach)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,7 +13,16 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Zurzeit nichts. Spock gibt neue Punkte frei.
+| Nr. | Punkt | Was | Stand |
+|---|---|---|---|
+| 1 | Fehler | Nach dem Umschalten Beta / öffentliche Fassung bleibt die alte Mod-Version stehen | freigegeben, siehe unten |
+| 2 | G24 | Suche für die lokale KI: Auftrag mit durchsuchen, Fundstellen besser verteilen | freigegeben, siehe unten |
+| 3 | G25 | Lokale KI sagt „weiß ich nicht“, statt ohne Beleg zu raten | freigegeben, siehe unten |
+| 4 | G20 | Bugreport: Einzelspieler oder Mehrspieler auswählen | freigegeben, siehe unten |
+| 5 | G22 + G23 | Vorschläge leichter finden, Thread, mehrere Einnahmen; Tags im öffentlichen Forum | freigegeben, siehe unten |
+| 6 | G21 | „Im Spiel?“: zeigen und auswählen, aus welchem Spielstand der Beleg kommt | freigegeben, siehe unten |
+| 7 | G19 | Debug-Ordner im Werkzeug aufräumen | freigegeben, siehe unten |
+| 8 | G26 | Lokale KI darf selbst in kleinen Schritten suchen und lesen, auch mit denkenden Modellen | freigegeben, größter Punkt, siehe unten |
 
 ### Später
 
@@ -24,6 +33,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G4 | Grafikkarte und Treiber, nur bei Grafikfehlern und Abstürzen | neu, zusammen mit C2 |
 | G1 | Andere KI statt Claude, z. B. ChatGPT über Codex | neu |
 | D3 | Übersicht nach dem Spielen | offen |
+| G27 | Erweitertes Logging der Mod in `game.log` nutzen | neu, siehe unten |
 
 ### Nur bei Bedarf
 
@@ -168,6 +178,71 @@ Ausprobiert mit der Beta 46479a94, dort haben 133 Bauteile weder englischen noch
   wird nie angeboten). Nicht geprüft: ob es ein Schiff mit passendem Steckplatz gibt.
 - **Vorschlag (Claude für Spock):** eine Spalte „Im Spiel?“ mit „ja, im Spielstand gesehen“, „vermutlich nicht“ und „unklar“, jeweils mit
   Begründung. Gesehenes über mehrere Spielstände sammeln. Nichts ausblenden, nur sortieren.
+
+### Zum Fehler nach dem Umschalten
+
+- **Beobachtet:** Nach dem Wechsel auf die öffentliche Fassung steht im Bericht „Report-Version: 46479a94“ (Beta) zusammen mit „Mod Edition: Public“. Oben
+  erscheint „Neue Version 46479a94 der öffentlichen Fassung“. Nach einem Neustart stimmt alles. Bei Vorschlägen passiert dasselbe.
+- **Gewünscht:** Ist noch nichts eingetragen, zeigt das Feld nach dem Umschalten sofort die Version der gewählten Fassung.
+- **Ursache:** `set_edition` in `gui.py` ruft `set_folder` auf, bevor `var_mod` den neuen Ordner hat. `check_mod_version` liest darum noch den alten.
+
+### Zu G19: Debug-Ordner aufräumen
+
+**Wunsch von Spock:** Alte Fälle im Ordner `debug` im Werkzeug aufräumen können. Dort bleibt für jeden Fall ein Ordner liegen, auch für Testfälle und
+für verworfene Fälle.
+
+- **Vorschlag (Claude für Spock):** Liste mit Titel, Datum und Größe, mehrere auswählbar, nach einer Rückfrage in den Papierkorb. Ordner ohne
+  zugehörigen Fall sind markiert. Der offene Fall lässt sich nicht löschen.
+
+### Zu G20: Einzelspieler oder Mehrspieler
+
+**Wunsch von Spock:** Im Bugreport auswählen, ob der Fehler im Einzelspieler oder im Mehrspieler auftrat.
+
+- **Bezeichnung:** Deutsch „Einzelspieler“ und „Mehrspieler“, Englisch „Singleplayer“ und „Multiplayer“. Nicht mischen.
+- **Im Mehrspieler ist die Entwicklerkonsole immer ausgeschaltet.** `debugtooltip` geht dort also nicht. `error.log` und `game.log` gibt es trotzdem.
+- **Vorschlag (Claude für Spock):**
+  - Bei Mehrspieler nichts verlangen und nichts empfehlen, was die Konsole braucht. Eine fehlende Event-ID ist dort kein Mangel. Stattdessen auf die Logs
+    hinweisen.
+  - Vorbelegen: Bei Spock beginnt der Ordner einer Mehrspieler-Partie mit `mp`. Ob das immer so ist, bitte prüfen.
+
+### Zu G21: Aus welchem Spielstand?
+
+**Wunsch von Spock:** Bei „ja, im Spielstand gesehen“ ist nicht klar, welcher Spielstand gemeint ist. Eine zusätzliche Spalte oder eine Auswahl mit den
+letzten 10 Spielständen würde helfen.
+
+- **Stand heute:** Der Name steht nur rechts bei der Fundstelle und im CSV-Export.
+
+### Zu G22: Vorschläge
+
+- **Leichter zu finden:** „💡 Neuer Vorschlag“ ist unter „Meldungen“ etwas versteckt.
+- **Thread:** In beiden Kanälen lässt sich zu einem Beitrag ein Thread anlegen. Spock macht das, weil sich ein Vorschlag so besser verfolgen lässt. Das
+  Werkzeug könnte diesen Schritt nennen.
+- **Einnahmen aus Spielstand:** mehrere Rohstoffe auf einmal auswählen.
+
+### Zu G23: Tags im öffentlichen Forum
+
+`stnh_bugs_forum` hat laut Spock dieselben Tags wie das Beta-Forum. Statt „passende Tags setzen“ kann dort also auch „Open + Bereich“ stehen.
+
+### Zu G24, G25 und G26: Warum die lokale KI oft danebenliegt
+
+Geprüft an fünf lokalen Analysen, die Claude danach alle korrigiert hat (Modell `qwen3-coder:30b`):
+
+- **Hauptursache: Die entscheidende Stelle fehlte im Prompt**, ganz oder teilweise. Beispiel: Warum lässt sich „Klasse M (Trocken)“ nicht in „Proto Bio-Masse“
+  umwandeln? Nötig wäre `common/terraform/STNH_terraforming_links.txt` gewesen. Im Prompt standen stattdessen vier Dateien aus `common/name_lists`.
+- **Warum die Suche das nicht fand:**
+  - `start_bug_search` nimmt normale Wörter nur aus der Beschreibung. Aus dem Feld „Auftrag“ zählen nur exakte Schlüssel.
+  - `search_script` behält höchstens 4 Stellen je Schlüssel, bei gleicher Wertung alphabetisch nach Datei. `pc_arid = {` in einer Namensliste zählt dabei
+    als Definition. Auch mit dem Suchbegriff „Proto-Bio-Masse“ kommt die richtige Datei darum nicht hinein.
+- **Schwäche des Modells:** Ohne Beleg rät es, statt das zu sagen. Einmal schlug es das Gegenteil von dem vor, was gefragt war.
+- **Nicht die Ursache:** Der Kontext reicht (größter Prompt rund 21.800 von 32.768 Token), und das Modell lag immer ganz im Grafikspeicher. Q8 passt nicht auf 24 GB.
+
+### Zu G27: Erweitertes Logging der Mod
+
+**Hinweis von Spock:** Die Beta hat einen erweiterten Logging-Modus. Man muss ihn im Spiel selbst einschalten, die Daten stehen dann in `game.log`.
+
+- **In den Dateien gefunden:** Event `STH_policy.100` („Country game stats logging options“), normal oder ausführlich, alle 10 Jahre oder jedes Jahr. Im Spiel
+  heißt der Eintrag „Advanced country data logging options.“
+- **Mögliche Nutzung (Claude für Spock):** Werte über die Jahre für Vorschläge zur Balance auslesen. Noch nicht untersucht, noch nicht bauen.
 
 ### Zu G1: Andere KI
 

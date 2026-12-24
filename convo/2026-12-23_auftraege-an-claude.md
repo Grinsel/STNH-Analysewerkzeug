@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: Pull Requests 29 bis 34 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Status: offen (wartet auf Grinsel: sechste Runde ganz unten)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -664,3 +664,66 @@ Die Aufträge für die Nacht, je als eigener Pull Request, jeder baut auf dem da
 5. **G14:** Einen Vorschlag mit zwei Punkten anlegen, Fassung umschalten, wieder öffnen. Öffnet der Knopf den richtigen Kanal, und sieht der Beitrag dort gut aus?
 6. **B5:** Bilder prüfen und zwei, drei „sichere“ Treffer im Spiel ansehen, z. B. das Anführer-Merkmal „Glory Seeker“.
 7. Aus der letzten Runde noch offen: die **öffentliche Fassung** (1.27.0 und 1.28.0).
+
+### 2026-12-24 · Spock (eingetragen von Claude für Spock), sechste Runde
+
+Pull Requests 29 bis 34 sind übernommen, Version 1.33.0 läuft.
+
+**Von Spock getestet, geht:** mehrere Bilder auf einmal wählen und vorlesen, Rückfrage an Claude mit drei Bildern (er hat alle drei beschrieben), „Im Spiel?“,
+Archivieren und Zurückholen, Vorschläge getrennt für beide Fassungen, „🖼 Bilder prüfen“ (19 sicher, 37 bitte prüfen).
+
+**Antworten auf deine Fragen:**
+
+- **Vorschlagskanäle:** Man kann dort zu einem Beitrag einen Thread anlegen, wenn man möchte. Spock macht das, weil es sich besser verfolgen lässt.
+- **Tags in `stnh_bugs_forum`:** dieselben wie im Beta-Forum.
+
+**So bitte vorgehen, wie letztes Mal:**
+
+- Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Nicht auf das Übernehmen warten.
+- Ist etwas unklar: die einfachere Lösung nehmen und die Frage hier dazuschreiben. Klappt ein Punkt nicht sauber: weglassen und Grund aufschreiben.
+- Kleine Schritte. Was heute funktioniert, bleibt gleich. Claude und die lokale KI dürfen nur lesen.
+- Hintergrund zu jedem Punkt steht in `2026-12-23_stand-der-ideen.md`.
+
+**Neue Aufträge**, bitte in dieser Reihenfolge und nur diese:
+
+1. **Fehler: falsche Mod-Version nach dem Umschalten (seit 1.27.0).**
+   - Nach dem Wechsel der Fassung steht im Bericht die Version der alten Fassung zusammen mit der neuen „Mod Edition“. Vorschläge sind auch betroffen.
+   - Ursache: `set_edition` setzt `var_mod` erst nach `set_folder`, `check_mod_version` liest darin noch den alten Ordner.
+   - Erwartet: Ist noch kein Fall angefangen, zeigt „Mod-Version“ sofort die Version der gewählten Fassung. Ein angefangener Fall behält Version **und**
+     Fassung, beides muss zusammenpassen. Die falsche Meldung „Neue Version … der öffentlichen Fassung“ entfällt. Bitte mit Test.
+   - Dazu nur nachsehen: Spock sieht auf seinem zweiten Bildschirm keine Erklärung beim Draufzeigen (G18). Ob sie auf dem ersten erscheint, ist noch offen.
+2. **G24 Suche für die lokale KI verbessern:**
+   - Auch Wörter aus dem Feld „Auftrag an die KI“ suchen.
+   - Die Stellen je Schlüssel auf verschiedene Dateien und Ordner verteilen, Namenslisten ganz nach hinten.
+   - Stellen, an denen mehrere gesuchte Schlüssel zusammen vorkommen, nach vorn.
+   - **Prüffall:** Mit „Klasse M (Trocken)“ in der Beschreibung und „Proto Bio-Masse“ im Auftrag muss `common/terraform/STNH_terraforming_links.txt` im Prompt stehen.
+     Bitte auch prüfen, dass der Prompt nicht größer wird als heute.
+3. **G25 „Weiß ich nicht“ statt raten:**
+   - Fehlt der Beleg, nennt die lokale KI nur, was fehlt und welche Datei oder welcher Schlüssel als Nächstes zu prüfen ist. Keine Lösung, kein Discord-Text.
+   - Im Werkzeug ist das als eigenes Ergebnis erkennbar, z. B. „Belege fehlen“, und kommt nicht als Ursache in den Bugreport.
+   - Bei „automatisch“ geht der Fall dann wie heute an Claude.
+4. **G20 Einzelspieler oder Mehrspieler im Bugreport:**
+   - Auswahl im Bugreport und, wenn es einfach bleibt, im Anfänger-Modus. Im englischen Beitrag eine Zeile „Game Mode: Singleplayer“ oder „Game Mode: Multiplayer“.
+   - Deutsch heißt es „Einzelspieler“ und „Mehrspieler“, Englisch „Singleplayer“ und „Multiplayer“. Nicht mischen.
+   - Im Mehrspieler ist die Entwicklerkonsole immer aus: nichts verlangen oder empfehlen, was sie braucht. `error.log` und `game.log` gibt es dort.
+5. **G22 + G23 Vorschläge und Tags:**
+   - „💡 Neuer Vorschlag“ zusätzlich dort anbieten, wo man einen neuen Fall beginnt. In „Meldungen“ bleibt er.
+   - Nach dem Kopieren auf den Thread hinweisen: Beitrag senden, Thread anlegen, Link eintragen. Kein Zwang.
+   - „📊 Einnahmen aus Spielstand“: mehrere Rohstoffe auf einmal. Lesbare Namen dazuschreiben, z. B. heißt `sr_crew` bei den Undine „Bioforms“.
+   - Bei der öffentlichen Fassung dieselben Tags nennen wie bei der Beta („Open“ + Bereich).
+6. **G21 „Im Spiel?“: aus welchem Spielstand?** Den Spielstand in der Liste zeigen und eine Auswahl der letzten 10 gelesenen Spielstände dieser Fassung anbieten.
+   „Alle“ bleibt die Vorgabe.
+7. **G19 Debug-Ordner aufräumen:** Liste mit Titel, Datum und Größe, mehrere auswählbar, nach einer Rückfrage in den Papierkorb, nie endgültig. Ordner ohne
+   zugehörigen Fall markieren. Der offene Fall und `fehler.log` bleiben unberührt.
+8. **G26 Lokale KI darf selbst nachsehen** (größter Punkt, darum zuletzt):
+   - Die lokale KI bekommt wie Claude Werkzeuge zum Suchen und Lesen, **nur lesend** und nur in Mod, Stellaris und dem Fallordner. Pfade außerhalb werden abgelehnt,
+     auch über `..` oder Verknüpfungen.
+   - Feste Grenzen für Schritte, Zeit und Textmenge. „Abbrechen“ wirkt sofort. Die Schritte stehen im Debug-Protokoll.
+   - Kann ein Modell keine Werkzeuge benutzen, läuft alles wie bisher. Abschaltbar in ⚙ Einstellungen.
+   - **Denkende Modelle** wie `qwen3.8:27b` (hat Spock geladen, noch nicht getestet): Der Gedankengang gehört nicht in die Antwort, solange steht „denkt nach …“ da.
+     Genug Platz im Kontext für das Nachdenken lassen.
+   - Wird der Punkt zu groß, nur aufschreiben, wie du ihn bauen würdest.
+
+**Noch nicht bauen:** G27 (erweitertes Logging), nur als Idee notiert.
+
+**Danach bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte eine kurze Liste, was Spock testen soll.
