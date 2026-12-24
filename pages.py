@@ -12,6 +12,7 @@ import webbrowser
 from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
 
+import activity
 import bugsearch
 import cases as cs
 import locate
@@ -895,7 +896,7 @@ class ReportPage:
             self.hotkey_off()
             return
         app = self.app
-        self._hotkey = winhelp.Hotkey(self.hotkey_name, lambda: app.q.put(("callback", self.next_step)))
+        self._hotkey = winhelp.Hotkey(self.hotkey_name, lambda: (activity.note("Taste", f"{self.hotkey_name} (gilt überall)"), app.q.put(("callback", self.next_step))))
         if not self._hotkey.start():
             self.hotkey_off()
             messagebox.showinfo("Tastenkürzel", f"Die Taste {self.hotkey_name} ist belegt oder ungültig. Eine andere in "

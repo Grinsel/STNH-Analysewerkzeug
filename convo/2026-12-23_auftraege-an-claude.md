@@ -42,6 +42,7 @@ Nummerierte Schritte (G29) sind 1.43.0.
 Mehrere Entwürfe nacheinander (G31) ist 1.44.0.
 Ähnliche Fehler suchen (G30) ist 1.45.0.
 Fehler mit verlorenem Text sind mit 1.45.1 behoben.
+Debug-Protokoll je Programmlauf (G47) ist 1.46.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1045,3 +1046,14 @@ Die sieben Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf.
   bleibt deine Fassung stehen und wird als „nicht übersetzt“ genannt.
 - Von selbst gespeichert wird, sobald du etwa eine Sekunde nicht mehr tippst, spätestens nach 8 Sekunden. „Leeren“ speichert vorher und überschreibt den gespeicherten Bericht erst, wenn du wieder
   etwas einträgst.
+
+**2. G47 Debug-Protokoll, Version 1.46.0:** Eine Datei je Programmlauf in `debug\_laeufe`, die neueste ist der laufende Lauf.
+
+- Eingehängt ist es an einer Stelle: Jeder Knopf, Haken, Spaltenkopf und jedes Meldungsfenster läuft dort durch, auch künftige.
+- Nach jeder Bedienung und nach jedem Ergebnis steht da, was die sichtbare Liste zeigt, z. B. „3 Zeilen und 1023 darunter, Filter: …, Nur neue=aus“. Auch nicht gesetzte Haken stehen dabei, und ob ein
+  Hinweis wie „Alle zeigen“ zu sehen ist.
+- Bei Fällen steht immer die ID: geöffnet, gespeichert, neu, ins Archiv, in den Papierkorb.
+- Getippter Text steht nicht darin, nur Feld und Länge. Der Titel eines Falls kann in Meldungen vorkommen („Fall geladen: …“). Soll auch er weg, sag Bescheid.
+- Höchstens 2 MB je Lauf, die letzten 20 Läufe bleiben. Geschrieben wird im Hintergrund, Fehler dabei bleiben ohne Folgen.
+- In das `status.log` eines Falls kommen nur noch Meldungen, während Fehlersuche oder Bugreport zu sehen ist. Der Debug-Ordner trägt jetzt den eigenen Titel.
+- Grenze: Ein Hakenklick per Leertaste bei Haken ohne eigene Wirkung wird nicht festgehalten. Sein Stand steht trotzdem in der nächsten Listenzeile.

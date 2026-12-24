@@ -67,6 +67,7 @@ def at(app, case: str):
         yield SimpleNamespace(other="", gone=True)
         return
     kept = _look(app)
+    app.activity.note("Fall", f"Ergebnis für {case}, offen ist {kept.case or 'keiner'}: kurz gewechselt und zurück")
     try:
         app.show_case(data, case)
         yield SimpleNamespace(other=app.report_page.vars["title"].get().strip() or data.get("title", case), gone=False)

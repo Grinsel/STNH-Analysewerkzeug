@@ -7,7 +7,9 @@ Debug-Protokoll: Jeder Arbeitsschritt eines Falls wird mit Zeitstempel in debug/
   debug/<Fall>/verlauf.md   Schritte mit Kennzahlen und Text
   debug/<Fall>/uebersicht.md   eine Zeile je Runde: Analyse, Rückfragen, Testergebnisse
   debug/<Fall>/NN_Rk_name.txt  große Inhalte (Prompts, KI-Antworten …), k = Runde
-  debug/<Fall>/status.log   alle Statusmeldungen
+  debug/<Fall>/status.log   Statusmeldungen aus der Fehlersuche und dem Bugreport
+
+Was im Werkzeug angeklickt wurde, steht getrennt davon in debug/_laeufe (activity.py).
 
 <Fall> ist die Fall-ID mit Titel, z. B. 2026-12-23_162455_Planet_Killer_Super_Bio_Infest_0.
 
@@ -26,7 +28,12 @@ class Journal:
     def __init__(self, app_dir: Path, version: str = ""):
         self.version = version   # Version des Werkzeugs, steht bei jedem Programmfehler
         self.base = Path(app_dir) / "debug"
-        self.title = ""          # Fall-Titel für letzte.txt (setzt das Werkzeug)
+        self.titles: dict[str, str] = {}                # Fall-ID -> Titel (setzt das Werkzeug, siehe name)
+
+    def name(self, case_id: str, title: str) -> None:
+        """Titel eines Falls merken, bevor sein Ordner entsteht. Je Fall einer, sonst bekäme ein neuer Fall den des vorigen."""
+        if case_id:
+            self.titles[case_id] = title
 
     def case_dir(self, case_id: str) -> Path:
         """Ordner des Falls. Der Titel hängt am Namen; gefunden wird er immer über die Fall-ID davor."""
@@ -35,7 +42,8 @@ class Journal:
             d.mkdir(parents=True, exist_ok=True)
             return d
         found = sorted((p for p in self.base.glob(case_id + "*") if p.is_dir()), key=lambda p: -len(p.name))
-        slug = "" if self.title in ("", "Fall") else re.sub(r"[^\w\-]+", "_", self.title).strip("_")[:50].rstrip("_")
+        title = self.titles.get(case_id, "")
+        slug = "" if title in ("", "Fall") else re.sub(r"[^\w\-]+", "_", title).strip("_")[:50].rstrip("_")
         want = self.base / (case_id + ("_" + slug if slug else ""))
         if not found:
             want.mkdir(parents=True, exist_ok=True)
@@ -60,10 +68,10 @@ class Journal:
         return [{"nr": i, "zeit": t, "art": "Analyse" if a == "Analyse" else "Rückfrage", "text": "", "tests": []}
                 for i, (t, a) in enumerate(re.findall(r"^## (\S+ \S+) – KI (Analyse|Rückfrage) \(", text, re.M), 1)]
 
-    def _save_rounds(self, d: Path, rounds: list[dict]) -> None:
+    def _save_rounds(self, case_id: str, d: Path, rounds: list[dict]) -> None:
         (d / "runden.json").write_text(json.dumps(rounds, ensure_ascii=False, indent=1), encoding="utf-8")
         one = lambda s: re.sub(r"\s+", " ", s).replace("|", "/")[:300]
-        out = [f"# {self.title or d.name}", "", "| Runde | Zeit | Was | Frage / Auftrag | Ergebnis und Tests |",
+        out = [f"# {self.titles.get(case_id) or d.name}", "", "| Runde | Zeit | Was | Frage / Auftrag | Ergebnis und Tests |",
                "|---|---|---|---|---|"]
         for r in rounds:
             res = "; ".join(x for x in [r.get("ergebnis", "")] + r.get("tests", []) if x)
@@ -78,7 +86,7 @@ class Journal:
             rounds = self._rounds(d)
             rounds.append({"nr": len(rounds) + 1, "zeit": time.strftime("%Y-%m-%d %H:%M"), "art": kind,
                            "text": text, "tests": []})
-            self._save_rounds(d, rounds)
+            self._save_rounds(case_id, d, rounds)
             return len(rounds)
         except OSError:
             return 0
@@ -94,7 +102,7 @@ class Journal:
                 rounds[-1]["ergebnis"] = result
             if test:
                 rounds[-1].setdefault("tests", []).append(test)
-            self._save_rounds(d, rounds)
+            self._save_rounds(case_id, d, rounds)
         except OSError:
             pass
 
@@ -131,7 +139,7 @@ class Journal:
             with (self.base / "index.md").open("a", encoding="utf-8") as fh:
                 fh.write(f"{ts}  {case_id or '_ohne_fall'}  {step}\n")
             (self.base / "letzte.txt").write_text(
-                f"Zeit: {ts}\nFall: {case_id or '_ohne_fall'}\nTitel: {self.title}\nSchritt: {step}\nOrdner: {d}\n",
+                f"Zeit: {ts}\nFall: {case_id or '_ohne_fall'}\nTitel: {self.titles.get(case_id, '')}\nSchritt: {step}\nOrdner: {d}\n",
                 encoding="utf-8")
         except OSError:
             pass                                    # Protokoll darf das Werkzeug nie stören

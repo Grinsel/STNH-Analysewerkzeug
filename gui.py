@@ -33,6 +33,7 @@ import urllib.request
 from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
 
+import activity
 import auditpage
 import beginner
 import bugsearch
@@ -68,7 +69,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.45.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.46.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -424,12 +425,15 @@ class App(tk.Tk):
         lang.install()
         lang.current = self.cfg.get("lang", "de") if self.cfg.get("lang") in lang.LANGS else "de"
         super().__init__()
+        self.activity = activity.install(self, APP_DIR / "debug" / "_laeufe")     # was wurde bedient? Je Programmlauf
+        self.bind("<Destroy>", lambda e: e.widget is self and self.activity.close(), add="+")
         self.journal = journal.Journal(APP_DIR, VERSION)        # Debug-Protokoll je Fall (Ordner debug)
         self._case_id = ""
         self.files = casefiles.CaseFiles(APP_DIR / "fallordner")     # Bilder und Spielstände je Fall, für die KI
         self.files.tidy()
         self._ai_case, self._loading = "", False
         self._ai_of, self._ai_text = "", ""                 # Fall, für den die KI gerade arbeitet, und ihre Antwort bis hierher
+        self._last_status = ""
         self._ai_verdict = self._ai_session = ""            # Urteil und Sitzung dieser Anfrage; in den Fall kommen sie erst am Ende
         self.title(f"STNH Werkzeug {VERSION} – Lokalisierung & Fehlersuche")
         self.scale = self.winfo_fpixels("1i") / 96.0
@@ -485,6 +489,7 @@ class App(tk.Tk):
         self.after(self.autosave.EVERY, self.autosave.run)
         self.after(100, self._poll)
         self.set_mode(self.mode)
+        self.after(150, self._note_start)
         self.after(200, self._first_version)
         self.after(300, self._show_ai_line)
         self.after(1200, self.check_mod_version)
@@ -847,7 +852,7 @@ class App(tk.Tk):
         self.main.add(page_loc, text="  🌐 Lokalisierung  ")
         page_log = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.main.add(page_log, text="  📄 Log-Fehler  ")
-        page_audit = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        page_audit = self.page_audit = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.main.add(page_audit, text="  🧩 Events & Flags  ")
         self.page_text = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.main.add(self.page_text, text="  👁 Texte & Vorschau  ")
@@ -948,6 +953,7 @@ class App(tk.Tk):
         ttk.Button(cr, text="Laden", command=self.load_case).pack(side="right")
         self.cmb_cases = ttk.Combobox(cr, state="readonly", width=30)
         self.cmb_cases.pack(side="left", padx=4, fill="x", expand=True)
+        self.cmb_cases.log_value = lambda: self._case_files[i].stem if 0 <= (i := self.cmb_cases.current()) < len(self._case_files) else "keiner"
         self.known = cases.CaseIndex(self.CASES)
         self.known_cases: list[cases.Case] = []
         self.refresh_cases()
@@ -1405,6 +1411,7 @@ class App(tk.Tk):
         self.var_info.set(msg)
 
     def _on_error(self, msg):
+        self.activity.note("FEHLER", msg)
         self.journal.error(self._ai_of or getattr(self, "_case_id", ""), msg)
         self._ai_of = ""
         self._set_busy(False, msg)
@@ -2201,7 +2208,8 @@ class App(tk.Tk):
         if engine == "ollama" and images:
             self.var_info.set("Hinweis: Das lokale Modell sieht den Screenshot nicht – nur die Beschreibung.")
         self.bug_nb.select(1)
-        self.journal.title = title = self._case_title()
+        title = self._case_title()
+        self.journal.name(case, title)
         self._follow = False
         self.journal.start_round(self.case_id(), "Analyse", task)
 
@@ -2505,7 +2513,7 @@ class App(tk.Tk):
 
     def _case_state(self, limit: int = 14000) -> str:
         """Was der Tester inzwischen geändert und getestet hat – Claude sieht sonst nur die unveränderte Beta."""
-        self.journal.title = self._case_title()
+        self.journal.name(self.case_id(), self._case_title())
         label = self.testmod_page.RESULT_LABEL
         t, case = self.testmod_page.tm, self.case_id()
         name = "öffentlichen Fassung" if self.edition == locate.PUBLIC else "Beta"
@@ -2582,6 +2590,7 @@ class App(tk.Tk):
 
     # ---------- Rückfrage an Claude ----------
     def _ask_key(self):
+        self.activity.note("Taste", "Strg + Enter im Feld „Rückfrage an Claude“")
         if not self._busy:
             self.ask_claude()
         return "break"                                       # sonst käme noch ein Zeilenumbruch in die Frage
@@ -2693,6 +2702,19 @@ class App(tk.Tk):
                     self._set_text(self.txt_bug_en, en)
             self.save_case()
         self.run_ai("claude", follow, self.txt_bug_ai, self.badge_bug, done, job=job, append=True)
+
+    # ---------- Ablauf-Protokoll ----------
+    def _note_start(self):
+        """Womit läuft das Werkzeug? Steht am Anfang jedes Protokolls."""
+        note, c = self.activity.note, self.cfg
+        note("Start", f"Werkzeug {VERSION}, Python {sys.version.split()[0]}, Tk {self.tk.call('info', 'patchlevel')}, {self.report_page.system_here()}")
+        note("Start", f"Mod-Version {pages.rp.mod_hash(self.version) or '?'} ({'öffentliche Fassung' if self.edition == locate.PUBLIC else 'Beta'}), Ordner {c['mod_root']}")
+        note("Start", f"Stufe {MODES[self.mode]}, Sprache {lang.current}, Design {c['theme']}")
+        note("Start", f"lokales Modell {c['ollama_model']}, Bildmodell {c.get('vision_model', '')}, Gegenprüfung {'an' if self.var_review.get() else 'aus'}, "
+                      f"Prüfer {self.reviewer()}")
+        for i, (x, y, right, bottom, main) in enumerate(winhelp.monitors(), 1):
+            note("Start", f"Monitor {i}{' (Hauptmonitor)' if main else ''}: {right - x} × {bottom - y} bei {x},{y}")
+        note("Start", f"Fenster {self.geometry()}, Vergrößerung {self.scale:.2f}")
 
     # ---------- Mod-Version ----------
     def _first_version(self):
@@ -2810,13 +2832,16 @@ class App(tk.Tk):
     def jlog(self, step: str, text: str = "", files: dict | None = None, meta: dict | None = None,
              copy: Path | None = None, case: str = "", title: str = ""):
         """Schritt ins Debug-Protokoll schreiben: in das des offenen Falls, aus dem Hintergrund mit Fall und Titel."""
+        case = case or self.case_id()
         try:
-            self.journal.title = title if case else self._case_title()
+            self.journal.name(case, title or self._case_title())
         except (tk.TclError, AttributeError):
             pass
-        self.journal.log(case or self.case_id(), step, text, files, meta, copy)
+        self.journal.log(case, step, text, files, meta, copy)
+        self.activity.note("Schritt", f"{step}  (Fall {case})")
 
     def report_callback_exception(self, exc, val, tb):
+        self.activity.note("FEHLER", f"{exc.__name__}: {val}  (Einzelheiten in debug/fehler.log)")
         self.journal.error(getattr(self, "_case_id", ""), "".join(traceback.format_exception(exc, val, tb)))
         try:
             self._set_busy(False)            # nie im „läuft …“-Zustand hängen bleiben
@@ -2836,6 +2861,7 @@ class App(tk.Tk):
         self.CASES.mkdir(exist_ok=True)
         caseflow.write(self.CASES / f"{self.case_id()}.json", self.case_data())
         self.autosave.mark()
+        self.activity.note("Fall", f"gespeichert: {self._case_id}")
         self.refresh_cases()
 
     def case_data(self) -> dict:
@@ -2923,6 +2949,7 @@ class App(tk.Tk):
 
     def _show_fields(self, d: dict, case: str):
         self._case_id = case
+        self.activity.note("Fall", f"geöffnet: {case or 'neuer, noch ohne Kennung'}")
         self._set_text(self.txt_desc, d.get("desc", ""))
         self.var_terms.set(d.get("terms", ""))
         self.var_task.set(d.get("task", ""))
@@ -2988,6 +3015,7 @@ class App(tk.Tk):
                 pass
         if cur in moved:
             self.new_case(keep=False)                         # liegt schon im Archiv, nicht noch einmal speichern
+        self.activity.note("Fall", f"ins Archiv: {', '.join(moved) or 'keiner'}")
         self.cmb_cases.set("")
         self.refresh_cases()
         self.var_info.set(f"{len(moved)} Fall/Fälle ins Archiv verschoben (faelle\\_archiv).")
@@ -2995,6 +3023,8 @@ class App(tk.Tk):
     def delete_cases(self, targets: list[cases.Case]) -> list[str]:
         """Fälle samt Fallordner in den Papierkorb legen. Debug-Protokoll und Bugreport-Ordner bleiben. Ergebnis: gelöschte Fall-IDs."""
         gone = [c.id for c in targets if winhelp.recycle([c.file, self.files.dir(c.id)])]
+        self.activity.note("Fall", f"in den Papierkorb: {', '.join(gone) or 'keiner'}" + (f"; ging nicht: {', '.join(c.id for c in targets if c.id not in gone)}"
+                                                                                          if len(gone) < len(targets) else ""))
         if self.case_id(create=False) in gone:
             self.new_case(keep=False)
         self.refresh_cases()
@@ -3055,6 +3085,7 @@ class App(tk.Tk):
         if keep:
             self.report_page.link_entered()                   # ein Klick auf den Knopf nimmt dem Feld den Fokus nicht
             self.keep_case()
+        self.activity.note("Fall", f"neu begonnen, vorher offen: {self._case_id or 'keiner'}")
         self._case_id = ""
         self._loading = True
         try:
@@ -3138,6 +3169,7 @@ class App(tk.Tk):
     def _on_engines(self, payload):
         self._engines = payload
         models, has_claude = payload
+        self.activity.note("KI", f"Modelle: {', '.join(models) or 'keine'}; Claude Code: {'da' if has_claude else 'nicht gefunden'}")
         p = self.pal
         if models:
             self.cmb_model.configure(values=models)
@@ -3452,8 +3484,14 @@ class App(tk.Tk):
             t.insert("end", "\n")
         t.insert("end", time.strftime("%H:%M:%S") + "  " + msg)
         t.see("end")
-        if hasattr(self, "journal"):
-            self.journal.status(getattr(self, "_case_id", ""), german)
+        if "…" not in german or german.split("…")[0] != self._last_status:           # „200/3069“, „400/3069“ …: einmal reicht
+            self.activity.note("Meldung", german)
+            self.activity.look_soon(self)                          # Ergebnis einer Suche: Was zeigen die Listen jetzt?
+        self._last_status = german.split("…")[0] if "…" in german else ""
+        case = getattr(self, "_case_id", "")
+        if case and (self.mode == "anfaenger" or self.main.select() in (str(self.page_bug), str(self.page_rep))):     # sonst gehört es nicht zum Fall
+            self.journal.name(case, self._case_title())
+            self.journal.status(case, german)
 
     def copy_prompt(self, prompt: str):
         """Für Claude Code in der Desktop-App: Prompt als TXT-Datei speichern und in die Zwischenablage legen."""

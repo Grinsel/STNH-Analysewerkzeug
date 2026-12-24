@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.46.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neues Ablauf-Protokoll je Programmlauf im Ordner debug\\_laeufe: Knöpfe, Haken, Filter, markierte Zeilen, Fenster mit Antwort und wie viele Zeilen eine Liste danach zeigt. Getippter Text steht nie darin, nur Feld und Länge",
+   "Fehler behoben: Der Debug-Ordner eines neuen Falls konnte den Titel des vorigen tragen",
+   "Meldungen anderer Reiter landen nicht mehr im Protokoll des offenen Falls"
+  ],
+  "en": [
+   "New activity log for each run in the folder debug\\_laeufe: buttons, tick boxes, filters, selected rows, windows with the answer, and how many rows a list shows afterwards. Typed text is never recorded, only the field and its length",
+   "Fixed: the debug folder of a new case could carry the title of the previous one",
+   "Messages from other tabs no longer end up in the log of the open case"
+  ],
+  "fi": [
+   "Uusi käyttöloki jokaisesta käynnistyksestä kansiossa debug\\_laeufe: painikkeet, valintaruudut, suodattimet, valitut rivit, ikkunat vastauksineen ja montako riviä luettelo sen jälkeen näyttää. Kirjoitettua tekstiä ei tallenneta, vain kenttä ja pituus",
+   "Korjattu: uuden tapauksen debug-kansio saattoi saada edellisen tapauksen otsikon",
+   "Muiden välilehtien viestit eivät enää päädy avoimen tapauksen lokiin"
+  ]
+ },
+ {
   "version": "1.45.1",
   "datum": "24.12.2026",
   "de": [
