@@ -55,6 +55,7 @@ Grafikkarte und Arbeitsspeicher (G4) sind 1.53.0.
 Der Bericht aus dem ganzen Fall (G45) ist 1.54.0.
 Ein Fehler, durch den Vorschläge beim Öffnen Text verloren, ist in 1.54.1 behoben.
 Aus einem Fall wird mit 1.55.0 ein Vorschlag (G43).
+Kasten und F8 bei Vorschlägen (G42) sind 1.56.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1262,3 +1263,10 @@ Die Aufträge der neunten Runde, je als eigener Pull Request, jeder baut auf dem
 - Dieselbe Vorschau wie beim Bericht aus dem ganzen Fall: lokal, mit Claude (mit Rückfrage) oder „Ohne KI: Texte übernehmen“. Ohne KI kommen Problem oder Beschreibung nach „Wie ist es jetzt?“, die Lösung nach
   „Was schlage ich vor?“ und die Ursache nach „Warum?“. Das bleibt deutsch, wenn es deutsch war, und das Vorschlagsfenster weist darauf hin.
 - Der Fall bleibt unverändert und merkt sich den Vorschlag. Der Knopf heißt dann „↗ Vorschlag dazu öffnen“. Je Fall gibt es einen Vorschlag. Löschst du ihn, lässt sich ein neuer machen.
+
+**6. G42 Vorschläge, Version 1.56.0:**
+
+- „Now“, „Suggestion“ und „Why“ stehen als Kasten im Beitrag. „Texte als Kasten“ schaltet das ab, und die Wahl wird gemerkt. Texte mit eigener Formatierung (fett, Code) bleiben ohne Kasten, wie beim Bugreport.
+- Wird der Beitrag geteilt, ist jeder Kasten in jeder Nachricht geschlossen.
+- „▶ Schritt 1/2“ kopiert den Titel, dann den Beitrag oder die Nachrichten der Reihe nach, auch mit F8. Die Taste gehört immer nur zu einem Beitrag: Schaltest du sie im Vorschlag ein, geht sie im Bugreport aus.
+  Eine Wartezeit zwischen den Nachrichten gibt es hier nicht. Hat der Kanal eine Sperre, sag bitte Bescheid.

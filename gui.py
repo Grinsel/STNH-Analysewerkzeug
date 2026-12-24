@@ -74,7 +74,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.55.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.56.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -471,6 +471,7 @@ class App(tk.Tk):
         self._to_suggestion = ""                                             # Vorschlag, der aus diesem Fall entstanden ist
         self._retested = ""                                                  # Mod-Version des letzten Nachtests
         self._made_shown = ""
+        self.key_owner = None                                                # Beitrag, zu dem die Taste F8 gerade gehört
         self._log_ids: dict[str, str] = {}                                   # Fall aus dem error.log: Kennung -> Meldung
         self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
         self._verdict, self._follow = "", False

@@ -109,6 +109,14 @@ GAME_MODES = {"single": "Singleplayer", "multi": "Multiplayer"}
 PUBLIC_FORUM = "https://discord.com/channels/265897918752489472/1086291862945546300"      # stnh_bugs_forum
 
 
+def box(text: str) -> str:
+    """Als Kasten (Codeblock)."""
+    text = text.strip()
+    if "```" in text or "**" in text:                            # Markdown (Listen, fett) nicht einsperren
+        return text
+    return "```\n" + re.sub(r"`([^`\n]+)`", r"\1", text) + "\n```"        # `x` wäre im Kasten sichtbar
+
+
 @dataclass
 class Report:
     title: str = ""
@@ -167,10 +175,7 @@ class Report:
         return [h for h in head if h]
 
     def _box(self, text: str) -> str:
-        text = text.strip()
-        if not self.boxed or "```" in text or "**" in text:      # Markdown (Listen, fett) nicht einsperren
-            return text
-        return "```\n" + re.sub(r"`([^`\n]+)`", r"\1", text) + "\n```"   # `x` wäre im Kasten sichtbar
+        return box(text) if self.boxed else text.strip()
 
     def _fix(self) -> list[str]:
         if not self.fix.strip():

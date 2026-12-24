@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.56.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Vorschläge: „Now“, „Suggestion“ und „Why“ stehen im Beitrag als Kasten, abschaltbar mit „Texte als Kasten“. Geteilte Nachrichten haben immer geschlossene Kästen",
+   "Vorschläge: Titel und Beitrag lassen sich Schritt für Schritt kopieren, auch mit der Taste F8 wie beim Bugreport"
+  ],
+  "en": [
+   "Suggestions: “Now”, “Suggestion” and “Why” appear as boxes in the post; switch off with “Texts as boxes”. Split messages always have closed boxes",
+   "Suggestions: title and post can be copied step by step, also with the F8 key as in the bug report"
+  ],
+  "fi": [
+   "Ehdotukset: ”Now”, ”Suggestion” ja ”Why” näkyvät viestissä laatikoina, poistettavissa valinnalla ”Tekstit laatikoina”. Jaetuissa viesteissä laatikot ovat aina suljettuja",
+   "Ehdotukset: otsikon ja viestin voi kopioida vaihe vaiheelta, myös F8-näppäimellä kuten vikailmoituksessa"
+  ]
+ },
+ {
   "version": "1.55.0",
   "datum": "25.12.2026",
   "de": [

@@ -4,11 +4,13 @@ import tempfile
 import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import report as rp  # noqa: E402
 import savediff  # noqa: E402
+import stepkeys  # noqa: E402
 import suggest as sg  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -26,6 +28,18 @@ class Suggestions(unittest.TestCase):
         self.assertNotIn("Done already", text)
         self.assertNotIn("1.", self.make(a).text().split("v4.6.2")[1])                  # ein Punkt braucht keine Nummer
         self.assertTrue(all(rp.msg_len(p) <= rp.DISCORD_LIMIT for p in rp.split_message(self.make(*[a] * 80).text())))
+
+    def test_boxes_are_closed_in_every_message(self):
+        a = sg.Point("Upkeep is `10`.", "Make it 5.", "- **bold** list")
+        text = self.make(a).text(True)
+        self.assertIn("**Now**\n```\nUpkeep is 10.\n```\n**Suggestion**\n```\nMake it 5.\n```\n**Why**\n- **bold** list", text)
+        long = self.make(sg.Point("One sentence about upkeep. " * 200, "Another line.\n" * 200, "Because. " * 300))
+        parts = rp.split_message(long.text(True))
+        self.assertGreater(len(parts), 3)
+        for p in parts:
+            self.assertEqual(p.count("```") % 2, 0)
+            self.assertLessEqual(rp.msg_len(p), rp.DISCORD_LIMIT)
+        self.assertIn("Noch deutsch", self.make(sg.Point(idea="Der Unterhalt ist zu hoch und nicht gut")).hints()[0])       # auch im Kasten geprüft
 
     def test_private_paths_are_hidden(self):
         self.assertNotIn("Muster", self.make(sg.Point(now="C:\\Users\\Muster\\x.txt")).text())
@@ -83,6 +97,58 @@ class Reopened(AppCase):
             win.go(0)
             win.close()
             self.assertEqual(sg.read(f).points, points)
+
+
+class InTheWindow(AppCase):
+    def setUp(self):
+        super().setUp()
+        self.app.new_suggestion()
+        self.win = self.app._suggestion
+        self.copied = []
+        for target, name, value in ((self.app, "copy_str", self.copied.append), (stepkeys.winhelp.Hotkey, "start", lambda s: True), (stepkeys.winhelp.Hotkey, "stop", lambda s: None)):
+            p = mock.patch.object(target, name, value)
+            p.start()
+            self.addCleanup(p.stop)
+        self.win.vars["title"].set("Upkeep")
+        self.win.txt["idea"].insert("1.0", "Make it 5.")
+        self.app.update()
+
+    def test_title_then_post_with_the_key(self):
+        w = self.win
+        w.var_hotkey.set(True)
+        w._toggle_hotkey()
+        w.next_step()
+        w.next_step()
+        self.assertEqual(self.copied, ["Upkeep", w.s.text(True)])
+        self.assertIn("```\nMake it 5.\n```", self.copied[1])
+        w.next_step()
+        self.assertEqual((len(self.copied), w.var_hotkey.get(), w._step, w._bubble), (2, False, 0, None))
+
+    def test_boxes_can_be_switched_off(self):
+        w = self.win
+        w.var_boxed.set(False)
+        w.app.set_option("suggest_boxed", False)
+        w.show()
+        self.assertNotIn("```", w.prev.get("1.0", "end"))
+        w.close()
+        self.app.new_suggestion()
+        self.assertFalse(self.app._suggestion.var_boxed.get())
+
+    def test_only_one_post_has_the_key(self):
+        r, w = self.app.report_page, self.win
+        for x in (r, w):
+            x.var_hotkey.set(True)
+            x._toggle_hotkey()
+        self.assertEqual((r.var_hotkey.get(), w.var_hotkey.get(), self.app.key_owner), (False, True, w))
+        w.close()
+        self.assertIsNone(self.app.key_owner)
+
+    def test_typing_starts_the_steps_again(self):
+        w = self.win
+        w.next_step()
+        w.txt["idea"].insert("end", " Or 4.")
+        w.changed()
+        self.assertEqual(w._step, 0)
 
 
 if __name__ == "__main__":

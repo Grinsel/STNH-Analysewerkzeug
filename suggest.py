@@ -21,6 +21,7 @@ import cases as cs
 import report as rp
 import savediff
 import scanner
+import stepkeys
 from lang import tr
 from tips import tip
 
@@ -60,15 +61,17 @@ class Suggestion:
     def used(self) -> list[Point]:
         return [p for p in self.points if p.use and not p.empty]
 
-    def text(self) -> str:
-        """Der Beitrag auf Englisch, Titel als erste Zeile: So passt er in ein Forum und in einen normalen Kanal."""
+    def text(self, boxed: bool = False) -> str:
+        """Der Beitrag auf Englisch, Titel als erste Zeile: So passt er in ein Forum und in einen normalen Kanal. boxed: Texte als Kasten."""
         head = [f"**{self.title.strip()}**"] if self.title.strip() else []
         info = [f"**{n}:** {v}" for n, v in (("Mod Version", self.mod_version), ("Mod Edition", rp.EDITIONS.get(self.edition, "")),
                                              ("Game Version", self.game_version)) if v]
         out, points = head + info, self.used()
         for n, p in enumerate(points, 1):
             out += ["", f"__**{n}.**__"] if len(points) > 1 else [""]
-            out += [f"**{label}:** {getattr(p, key).strip()}" for key, _, label in PARTS if getattr(p, key).strip()]
+            for key, _, label in PARTS:
+                if text := getattr(p, key).strip():
+                    out += [f"**{label}**", rp.box(text)] if boxed else [f"**{label}:** {text}"]
         return cs.private("\n".join(out))
 
     def hints(self) -> list[str]:
@@ -146,12 +149,17 @@ def income_lines(st: savediff.State, names: dict[str, str] | None = None) -> lis
              + (f", trade {fmt(t)}" if t else "") + f"; year {year})") for r, i, o, t in rows]
 
 
-class Window(tk.Toplevel):
+class Window(tk.Toplevel, stepkeys.StepKeys):
     """Ein Vorschlag. Jede Änderung wird von selbst gespeichert."""
+
+    LAST = "Letzter Schritt – danach unten den Link eintragen"
 
     def __init__(self, app, folder: Path, file: Path | None = None):
         super().__init__(app)
         self.app, self.folder = app, Path(folder)
+        self.init_keys(app)
+        self._parts: list[str] = []
+        self._step = 0
         self.file = file
         self.s = (read(file) if file else None) or Suggestion(edition=app.edition, mod_version=rp.mod_hash(app.version),
                                                               game_version=rp.game_version(Path(app.cfg["game_root"])))
@@ -215,7 +223,18 @@ class Window(tk.Toplevel):
             t.master.pack(fill="both", expand=True)
             t.bind("<<Modified>>", self._typed)
         self.lbl_hint = ttk.Label(right, style="Muted.TLabel", justify="left", wraplength=int(440 * app.scale))
-        ttk.Label(right, text="So sieht der Beitrag aus", style="Head.TLabel").pack(anchor="w")
+        line = ttk.Frame(right)
+        line.pack(fill="x")
+        ttk.Label(line, text="So sieht der Beitrag aus", style="Head.TLabel").pack(side="left")
+        self.var_boxed = tk.BooleanVar(self, bool(app.cfg.get("suggest_boxed", True)))
+        ttk.Checkbutton(line, text="Texte als Kasten", variable=self.var_boxed,
+                        command=lambda: (app.set_option("suggest_boxed", self.var_boxed.get()), self.show())).pack(side="right")
+        keys = ttk.Frame(right)
+        keys.pack(side="bottom", fill="x", pady=(6, 0))
+        ttk.Checkbutton(keys, text=f"⌨ Mit Taste {self.hotkey_name}", variable=self.var_hotkey, command=self._toggle_hotkey).pack(side="right")
+        ttk.Button(keys, text="↺ von vorn", command=self.reset_steps).pack(side="right", padx=4)
+        self.btn_step = ttk.Button(keys, command=self.next_step)       # zuletzt: In schmalen Fenstern gibt er Platz ab
+        self.btn_step.pack(side="left", fill="x", expand=True)
         self.lbl_hint.pack(anchor="w", pady=(2, 4))
         self.prev = app._textbox(right, height=10)
         self.prev.configure(width=30)
@@ -283,17 +302,50 @@ class Window(tk.Toplevel):
     # ---------- Anzeige ----------
     def show(self):
         self.var_no.set(f"Punkt {self.cur + 1} von {len(self.s.points)}")
-        text, hints = self.s.text(), self.s.hints()
+        text, hints = self.s.text(bool(self.var_boxed.get())), self.s.hints()
         self.app._set_text(self.prev, text)
         self.lbl_hint.configure(text="\n".join(tr(h) for h in hints) if hints else "✓ Kann raus.",
                                 foreground=self.app.pal["warn" if hints else "ok"])
         parts = rp.split_message(text)
+        if parts != self._parts:                             # etwas geändert: Die Schritte beginnen neu
+            self._parts, self._step = parts, 0
+        self._step_label()
         for w in self.btns.winfo_children():
             w.destroy()
         for n, part in enumerate(parts, 1):
             ttk.Button(self.btns, text="📋 Beitrag kopieren" if len(parts) == 1 else f"📋 Nachricht {n}", style="Accent.TButton",
                        command=lambda p=part, last=n == len(parts): self.copy_post(p, last)).pack(side="left", padx=(0, 6))
         ttk.Button(self.btns, text="📋 Titel kopieren", command=lambda: self.app.copy_str(self.s.title.strip())).pack(side="left")
+
+    # ---------- Titel und Beitrag nacheinander ----------
+    def steps(self) -> list[tuple[str, str]]:
+        return [("Titel", self.s.title.strip())] * bool(self.s.title.strip()) + [
+            ("Beitrag" if len(self._parts) == 1 else f"Nachricht {n}", part) for n, part in enumerate(self._parts, 1)]
+
+    def _step_label(self):
+        steps = self.steps()
+        self.btn_step.configure(text=f"▶ Schritt {self._step + 1}/{len(steps)} – kopieren: {steps[self._step][0]}" if self._step < len(steps) else
+                                "✓ Alles kopiert – jetzt den Link zum Beitrag eintragen")
+
+    def reset_steps(self):
+        self._step = 0
+        self._step_label()
+
+    def next_step(self):
+        self._take()
+        self.show()                                          # sofort nehmen, was gerade getippt wurde
+        steps = self.steps()
+        if self._step >= len(steps):
+            if self.var_hotkey.get():                        # fertig: die Taste wieder freigeben
+                self.hotkey_off()
+            self.reset_steps()
+            return
+        label, text = steps[self._step]
+        self.app.copy_str(text)
+        self.app.var_info.set(f"Kopiert: {label} – jetzt in Discord einfügen (Strg + V).")
+        self._step += 1
+        self._step_label()
+        self._show_bubble(label, steps[self._step][0] if self._step < len(steps) else "")
 
     def copy_post(self, text: str, last: bool):
         """Kopieren und sagen, wie es in Discord weitergeht. Der Thread ist ein Vorschlag, kein Muss."""
@@ -364,6 +416,7 @@ class Window(tk.Toplevel):
 
     def _forget(self, e):
         if e.widget is self:
+            self.hotkey_off()
             mine = {str(t) for t in (*self.txt.values(), self.prev)}
             self.app.texts[:] = [t for t in self.app.texts if str(t) not in mine]
 

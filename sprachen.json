@@ -5074,5 +5074,17 @@
  "⚠ Lokale Modelle verwechseln leicht ähnliche Namen. Bitte mit dem Fall vergleichen.": {
   "en": "⚠ Local models easily mix up similar names. Please compare with the case.",
   "fi": "⚠ Paikalliset mallit sekoittavat helposti samankaltaisia nimiä. Vertaa tapaukseen."
+ },
+ "Texte als Kasten": {
+  "en": "Texts as boxes",
+  "fi": "Tekstit laatikoina"
+ },
+ "✓ Alles kopiert – jetzt den Link zum Beitrag eintragen": {
+  "en": "✓ Everything copied – now enter the link to the post",
+  "fi": "✓ Kaikki kopioitu – syötä nyt linkki viestiin"
+ },
+ "Letzter Schritt – danach unten den Link eintragen": {
+  "en": "Last step – then enter the link below",
+  "fi": "Viimeinen vaihe – syötä sitten linkki alle"
  }
 }

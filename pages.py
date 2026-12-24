@@ -12,7 +12,6 @@ import webbrowser
 from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
 
-import activity
 import bugsearch
 import cases as cs
 import digest
@@ -23,6 +22,7 @@ import logs
 import osinfo
 
 import report as rp
+import stepkeys
 import testmod as tm
 import versions as vs
 import winhelp
@@ -36,7 +36,7 @@ tr_ = tr                    # in ReportPage.__init__ heißt ein Rahmen „tr“
 # ==========================================================================
 # Bugreport
 # ==========================================================================
-class ReportPage:
+class ReportPage(stepkeys.StepKeys):
     # Oberfläche durchgehend deutsch – der Forumsbeitrag wird erst am Ende übersetzt
     FIELDS = [("title", "Titel (kurz)"), ("mod_version", "Mod-Version"), ("game_version", "Spielversion"),
               ("save_start_version", "Spielstand begonnen mit"), ("empire", "Reich"), ("year", "Jahr"),
@@ -232,11 +232,7 @@ class ReportPage:
         ttk.Button(st, text="↺ von vorn", command=self.reset_steps).pack(side="left", padx=4)
         self.btn_forum = ttk.Button(hr, text="↗ Forum", command=self.open_forum)     # nur öffentliche Fassung
         self._wait = 0                                  # Sekunden bis zum Ende der Forumssperre
-        self._hotkey: winhelp.Hotkey | None = None
-        self._bubble: tk.Toplevel | None = None
-        self._note = ""                                 # Hinweis im kleinen Fenster statt als Dialog hinter Discord
-        self.var_hotkey = tk.BooleanVar(value=False)
-        self.hotkey_name = str(app.cfg.get("discord_hotkey", "F8"))
+        self.init_keys(app)
         ttk.Checkbutton(st, text=f"⌨ Mit Taste {self.hotkey_name}", variable=self.var_hotkey,
                         command=self._toggle_hotkey).pack(side="left", padx=4)
         cs_row = ttk.Frame(right)
@@ -939,57 +935,6 @@ class ReportPage:
             if left > 0:
                 self.app.after(1000, lambda: tick(left - 1))
         tick(wait)
-
-    # ---------- Tastenkürzel: weiter, ohne Discord zu verlassen ----------
-    def _toggle_hotkey(self):
-        if not self.var_hotkey.get():
-            self.hotkey_off()
-            return
-        app = self.app
-        self._hotkey = winhelp.Hotkey(self.hotkey_name, lambda: (activity.note("Taste", f"{self.hotkey_name} (gilt überall)"), app.q.put(("callback", self.next_step))))
-        if not self._hotkey.start():
-            self.hotkey_off()
-            messagebox.showinfo("Tastenkürzel", f"Die Taste {self.hotkey_name} ist belegt oder ungültig. Eine andere in "
-                                                "einstellungen.json eintragen (discord_hotkey), z. B. Strg+Alt+N.")
-            return
-        app.var_info.set(f"Taste {self.hotkey_name} ist aktiv: drücken, in Discord Strg + V, wieder drücken …")
-
-    def hotkey_off(self):
-        """Taste freigeben und Hinweisfenster schließen."""
-        if self._hotkey:
-            self._hotkey.stop()
-        self._hotkey = None
-        self.var_hotkey.set(False)
-        if self._bubble:
-            self._bubble.destroy()
-        self._bubble = None
-
-    def _tell(self, title: str, text: str):
-        """Hinweis für den Tester. Mit aktiver Taste kein Dialog: Er läge hinter Discord und würde die Taste blockieren."""
-        if self.var_hotkey.get():
-            self._note = text
-            self.app.var_info.set(text.split("\n")[0])
-        else:
-            messagebox.showinfo(title, text)
-
-    def _show_bubble(self, done: str, nxt: str):
-        """Kleiner Hinweis über allen Fenstern: was gerade kopiert ist. Nimmt Discord nicht den Fokus."""
-        if not self.var_hotkey.get():
-            return
-        p = self.app.pal
-        if self._bubble is None:
-            b = self._bubble = tk.Toplevel(self.app)
-            b.overrideredirect(True)
-            b.attributes("-topmost", True)
-            b.configure(bg=p["accent"])
-            b.lbl = tk.Label(b, justify="left", padx=14, pady=8, wraplength=int(420 * self.app.scale), bg=p["field"], fg=p["fg"])
-            b.lbl.pack(padx=2, pady=2)
-        then = (f"⏳ {self._wait} s warten" if self._wait else f"{self.hotkey_name}: " + tr(nxt)) if nxt else \
-            tr("Letzter Schritt – danach Tags „Open“ + Bereich setzen") + f"  ({self.hotkey_name}: " + tr("schließen") + ")"
-        lines = ([f"📋 {tr(done)}  →  {tr('Strg + V')}"] if done else []) + ([f"⚠ {tr(self._note)}"] if self._note else [])
-        self._bubble.lbl.configure(text="\n".join(lines + [tr(then)]))
-        self._bubble.update_idletasks()
-        self._bubble.geometry(f"+{self._bubble.winfo_screenwidth() - self._bubble.winfo_reqwidth() - 24}+24")
 
     def copy_part(self, part: str, n: int):
         """Kopiert Nachricht n; die nächste wird erst nach der Sperrzeit des Forums freigegeben."""
