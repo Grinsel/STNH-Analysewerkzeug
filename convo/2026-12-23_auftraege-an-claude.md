@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: Pull Requests 12 bis 17 der Reihe nach übernehmen, danach neue Punkte freigeben)
+Status: offen (wartet auf Grinsel: Fehler, dann G6, G10, G11, G9, G7, G8 der Reihe nach)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -306,3 +306,41 @@ neue Punkte freigibt.
 
 Eine Frage: Sollen Events aus `STH_fixes.txt` in der Prüfung ausgeblendet werden, weil sie für die Konsole sind?
 Antwort:
+
+### 2026-12-24 · Spock (eingetragen von Claude für Spock)
+
+Pull Requests 12 bis 17 sind übernommen, Version 1.19.0 läuft.
+
+**Getestet, geht:** getippte Beschreibung bleibt erhalten, Betriebssystem („Windows 11 26H2“ erkannt), Sprachauswahl, Lokalisierung mit
+Deutsch und Russisch, Events & Flags (1.023 Befunde), Status in „Meldungen“. „Bitte nachtesten“ folgt mit der nächsten Beta.
+
+**Antwort zu `STH_fixes.txt`:** nicht ausblenden, so lassen.
+
+**Neue Aufträge**, bitte in dieser Reihenfolge und nur diese:
+
+1. **Fehler beheben:**
+   - **Archivieren erzeugt eine Kopie.** Den offenen Fall mit 🗑 archivieren: Er steht danach unter neuer Nummer wieder in der Liste.
+     `archive_case` (`gui.py`) leert `_case_id` und ruft `new_case` auf, das über `keep_case` alles noch einmal speichert. Nachgestellt, seit
+     1.14.1.
+   - **Beschreibung wird überschrieben.** Fall im Experten-Modus mit Beschreibung „AAA“ und Problem „BBB“, auf Anfänger umstellen,
+     „＋ Neuer Bericht“: Gespeichert ist danach „BBB“ als Beschreibung. `new` in `beginner.py` ruft `_to_app` auch dann auf, wenn im
+     Anfänger-Modus nichts getippt wurde. Nachgestellt, seit 1.14.1.
+   - **Auswahl zeigt den falschen Fall.** Nach „＋ Neuer Bericht“ steht in „Gespeicherte Fälle“ weiter der alte Fall mit „◀ aktuell“,
+     obwohl ein leerer neuer Fall offen ist. Gesehen in 1.19.0. Beim Lesen: `new_case` leert die Anzeige nicht, und `save_case` baut die
+     Liste auf, bevor `_case_id` geleert ist. „＋ Neuer Fall“ dürfte also ebenso betroffen sein.
+   - **Klein:** `test_double_event` schlägt unter Linux fehl, vermutlich wegen der Dateireihenfolge.
+2. **G6 Fallordner:** Kommt ein Bild oder Spielstand dazu, gleich einen Ordner für den Fall anlegen und eine Kopie hineinlegen. Claude darf ihn
+   bei der Analyse, der Gegenprüfung und der Rückfrage lesen. Die `.sav` ist gepackt, für die KI also den `gamestate` entpackt danebenlegen
+   (rund 150 MB je Spielstand) und später wieder aufräumen. Entpacktes gehört nicht in den Bugreport. Den Ordner in `.gitignore` aufnehmen.
+   Dazu: Nennt ein Fall Technologien, im Spielstand nachsehen, ob das eigene Reich sie erforscht hat, und das als gesicherten Befund mitgeben.
+3. **G10 Rückfrage:** Das Feld hat nur zwei Zeilen. Bitte größer oder als eigenes Fenster, mit Scrollen.
+4. **G11 Fälle löschen:** In „Meldungen“ per Rechtsklick archivieren und löschen, auch mehrere auf einmal und auch im Archiv. Vorher mit
+   Titel nachfragen, bei gemeldeten Fällen deutlich warnen. In den Windows-Papierkorb statt endgültig. Debug-Protokoll und Bugreport-Ordner
+   bleiben.
+5. **G9 Absturzbericht:** Programmfehler stehen schon in `debug\fehler.log`. Es fehlen Hänger und harte Abstürze. Gewünscht ist ein Bericht zum
+   Weitergeben, ohne Benutzernamen in den Pfaden. Nichts automatisch versenden.
+6. **G7 Farbdesigns:** Hellgrau, dunkleres Grau, Schwarz (wie das heutige Dunkel) und sehr dunkles Blau.
+7. **G8 Einstellungen:** ein Symbol, hinter dem Sprache, Design, Ordner und Ähnliches an einer Stelle liegen. Auch im Anfänger-Modus.
+
+**Bitte beachten:** wie bisher kleine Schritte, je Punkt ein eigener Pull Request, Rechte von Claude weiter nur Lesen. **Nach Punkt 7 anhalten.**
+Jeder Pull Request trägt seinen Punkt in `2026-12-23_stand-der-ideen.md` als fertig ein, mit Version.

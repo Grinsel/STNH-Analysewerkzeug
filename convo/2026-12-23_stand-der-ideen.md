@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Spock: entscheidet, was als Nächstes kommt)
+Status: offen (Grinsel: Punkte unter „Als Nächstes“ der Reihe nach)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,7 +13,15 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Zurzeit nichts. Spock gibt neue Punkte frei.
+| Nr. | Punkt | Was | Stand |
+|---|---|---|---|
+| 1 | Fehler | Drei Fehler im Werkzeug, siehe `2026-12-23_auftraege-an-claude.md` | neu |
+| 2 | G6 | Fallordner von Anfang an: Bilder und Spielstände gleich beim Hinzufügen dorthin kopieren, damit jede KI sie lesen kann | neu, siehe unten |
+| 3 | G10 | Rückfrage an die KI: größeres Feld oder eigenes Fenster, mit Scrollen | neu, bisher zwei Zeilen |
+| 4 | G11 | Reiter „Meldungen“: Rechtsklick auf Fälle zum Archivieren und Löschen, auch im Archiv. Vorschlag: mit Rückfrage und in den Windows-Papierkorb | neu, bisher nur Archivieren in der Fehlersuche |
+| 5 | G9 | Absturzbericht für das Werkzeug selbst, auch wenn es sich aufhängt | teilweise: Programmfehler stehen in `debug\fehler.log`, Hänger und harte Abstürze nicht |
+| 6 | G7 | Mehr Farbdesigns: Hellgrau, dunkleres Grau, Schwarz (wie heute) und sehr dunkles Blau | neu, bisher nur Hell und Dunkel |
+| 7 | G8 | Einstellungen hinter einem Symbol: Sprache, Design, Ordner und Ähnliches an einer Stelle | neu, vor F5 |
 
 ### Später
 
@@ -93,6 +101,16 @@ aktuell ist, sagt die Zahl nicht.
 
 Nach Spocks Regel, dass sich die Sprachen des Werkzeugs nach den gepflegten Übersetzungen richten, wäre **Russisch** die nächste,
 danach Spanisch und Französisch. Vorher klären: Wer pflegt die russische Fassung, und kann jemand die Texte des Werkzeugs gegenlesen?
+
+### Zu G6: Fallordner
+
+- **Anlass:** Claude im Werkzeug meldete, dass der Spielstand außerhalb der Ordner liegt, die er lesen darf. Er bekommt bisher nur die
+  Zusammenfassung des Werkzeugs. Den Paketordner gibt es erst am Ende.
+- **Wunsch von Spock:** Der Ordner entsteht schon, wenn ein Bild oder Spielstand dazukommt. Die KI darf ihn lesen.
+- **Kopieren allein reicht nicht:** Eine `.sav` ist ein gepacktes Archiv, das Claude mit `Read`, `Grep` und `Glob` nicht öffnen kann.
+  Das Werkzeug müsste den `gamestate` entpackt dazulegen. Im geprüften Fall sind das rund 150 MB je Spielstand, also später wieder aufräumen.
+- **Vorschlag dazu (Claude für Spock):** Nennt ein Fall Technologien, schaut das Werkzeug selbst im Spielstand nach, ob sie erforscht sind,
+  und gibt das als gesicherten Befund mit.
 
 ### Zu G1: Andere KI
 
