@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: sechste Runde ganz unten)
+Status: in Arbeit (sechste Runde, Pull Requests ab 35)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -27,6 +27,7 @@ Mehrere Bilder und die Zeile zur KI (G17 + E5) sind 1.30.0.
 „Im Spiel?“ in der Lokalisierung (G15) ist 1.31.0.
 Vorschläge (G14) sind 1.32.0.
 Fehlende Bilder (B5) sind 1.33.0.
+Die falsche Mod-Version nach dem Umschalten ist mit 1.33.1 behoben.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -727,3 +728,20 @@ Archivieren und Zurückholen, Vorschläge getrennt für beide Fassungen, „🖼
 **Noch nicht bauen:** G27 (erweitertes Logging), nur als Idee notiert.
 
 **Danach bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte eine kurze Liste, was Spock testen soll.
+
+### 2026-12-24 · Claude (für Grinsel), sechste Runde
+
+Die acht Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
+
+
+**1. Falsche Mod-Version nach dem Umschalten (1.33.1), Zweig `mod-version-umschalten`**
+
+- Deine Ursache stimmt. Der neue Ordner steht jetzt fest, bevor irgendetwas daraus gelesen wird. Vorschläge und die falsche Meldung sind damit auch behoben.
+- **Noch nichts eingetragen:** „Mod-Version“ zeigt sofort die Version der gewählten Fassung. Das gilt auch, wenn vorher nur ein Scan abgebrochen wurde.
+- **Angefangener Fall:** behält Version und Fassung. Auch Text, der bisher nur im Anfänger-Modus getippt ist, zählt als angefangen.
+- Wählst du in so einem Fall selbst eine andere Version aus der Liste, geht die Fassung mit.
+- Neuer Test `tests/test_edition.py`. Mit dem alten Stand schlagen alle fünf Prüfungen fehl.
+- **Erklärung beim Draufzeigen (G18), nur nachgesehen:** Ich finde keinen Fehler, kann es hier aber nur mit einem Bildschirm prüfen. Auf Plätzen links, rechts,
+  über und unter dem Hauptbildschirm berechnet das Werkzeug die richtige Stelle, und Windows führt das Fenster dort als sichtbar.
+  **Frage:** Erscheint sie auf dem ersten Bildschirm? Bitte mit der Maus eine Sekunde still auf ↻ oder 🗑 stehen bleiben. Knöpfe mit Text haben keine
+  Erklärung. Haben deine Bildschirme verschiedene Skalierungen (Windows → Anzeige), schreib bitte beide Werte dazu.

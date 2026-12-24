@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.33.1",
+  "datum": "24.12.2026",
+  "de": [
+   "Behoben: Nach dem Wechsel zwischen Beta und öffentlicher Fassung stand im Bericht noch die Mod-Version der alten Fassung. Bei Vorschlägen war es genauso.",
+   "Ein angefangener Fall behält beim Wechsel Mod-Version und Fassung zusammen, auch im Anfänger-Modus.",
+   "Behoben: Beim Wechsel erschien manchmal „Neue Version … der öffentlichen Fassung“, obwohl es keine gab."
+  ],
+  "en": [
+   "Fixed: After switching between beta and public version, the report still showed the mod version of the old one. Suggestions were affected too.",
+   "A case you have started keeps its mod version and edition together when you switch, also in beginner mode.",
+   "Fixed: Switching sometimes showed a message about a new version of the public edition although there was none."
+  ],
+  "fi": [
+   "Korjattu: Kun vaihdettiin betan ja julkisen version välillä, raportissa näkyi yhä vanhan modiversio. Sama koski ehdotuksia.",
+   "Aloitettu tapaus säilyttää vaihdossa modiversion ja julkaisun yhdessä, myös aloittelijatilassa.",
+   "Korjattu: Vaihdossa näkyi joskus ilmoitus julkisen version uudesta versiosta, vaikka sellaista ei ollut."
+  ]
+ },
+ {
   "version": "1.33.0",
   "datum": "24.12.2026",
   "de": [

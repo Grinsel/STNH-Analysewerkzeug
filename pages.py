@@ -89,7 +89,7 @@ class ReportPage:
                 if key in self.COMBOS:
                     w = ttk.Combobox(fr, textvariable=v, width=22)
                     self.combos[key] = w
-                    w.bind("<<ComboboxSelected>>", lambda e: self.preview())
+                    w.bind("<<ComboboxSelected>>", lambda e, k=key: self._chosen(k))
                 else:
                     w = ttk.Entry(fr, textvariable=v, width=14 if len(row) > 1 else 60)
                 w.pack(side="left", fill="x", expand=True, padx=(0, 10))
@@ -400,6 +400,11 @@ class ReportPage:
             game = Path(self.app.var_game.get())
             self._system = osinfo.detect(game if game.is_dir() else None)
         return self._system
+
+    def _chosen(self, key: str):
+        if key == "mod_version":
+            self.edition = self.app.edition             # die Liste zeigt die Versionen der eingestellten Fassung
+        self.preview()
 
     def fill_auto(self):
         """Versionen automatisch eintragen."""

@@ -60,7 +60,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.33.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.33.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -481,7 +481,6 @@ class App(tk.Tk):
         path = self.editions().get(ed, "")
         if not path or not self.set_folder("mod_root", path):
             return False
-        self.var_mod.set(path)
         self.cfg["ask_edition"] = False
         save_config(self.cfg)
         return True
@@ -1109,6 +1108,8 @@ class App(tk.Tk):
             return False
         before = self.edition
         self.cfg[key] = path
+        if key == "mod_root":
+            self.var_mod.set(path)                           # zuerst: Alles Weitere liest den Ordner von dort
         if key == "mod_root" and settings.folder_ok(path, "localisation"):
             self.cfg[f"mod_{self.edition}"] = path
             if self.edition != before:                       # für die Frage, zu welcher Fassung ein Log gehört
@@ -1151,7 +1152,7 @@ class App(tk.Tk):
         self.testmod_page.refresh()
         self.text_page.refresh()
         r = self.report_page
-        if not self.case_id(create=False):
+        if not self.case_started():
             for k in ("mod_version", "save_start_version"):
                 r.vars[k].set("")
             r.edition = ""
@@ -2729,6 +2730,13 @@ class App(tk.Tk):
         return bool(self.bug_hits or self.txt_desc.get("1.0", "end").strip() or any(fields[k].get().strip() for k in ("title", "recent_action"))
                     or self.report_page.txt["problem"].get("1.0", "end").strip() or (
                 self.case_id(create=False) and self.files.copies(self._case_id)))
+
+    def case_started(self) -> bool:
+        """Gibt es einen Fall, zu dem Mod-Version und Fassung schon gehören? Eine Kennung allein zählt nicht (abgebrochener Scan)."""
+        if self.mode == "anfaenger":
+            self.beginner.keep_typed()                       # dort Getipptes steht sonst noch nicht in den Feldern
+        cid = self.case_id(create=False)
+        return self.has_content() or bool(cid and (self.CASES / f"{cid}.json").is_file())
 
     def keep_case(self):
         """Offenen Fall sichern, bevor ein anderer kommt – auch wenn bisher nur etwas getippt oder angehängt ist."""
