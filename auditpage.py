@@ -12,6 +12,7 @@ import audit
 import logpage
 import pictures
 import report as rp
+import tables
 from emptyhint import EmptyHint
 from lang import tr
 
@@ -65,6 +66,7 @@ class AuditPage:
         self.tree.configure(yscrollcommand=sb.set)
         self.tree.pack(side="left", fill="both", expand=True)
         sb.pack(side="left", fill="y")
+        tables.Table(self.tree)
         self.hint = EmptyHint(self.tree, self.var_new, self.fill)
         self.tree.tag_configure("group", font=("Segoe UI", 10, "bold"))
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())

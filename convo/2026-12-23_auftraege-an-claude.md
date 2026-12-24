@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: achte Runde ganz unten)
+Status: offen (wartet auf Spock: Pull Requests 49 bis 56 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -41,6 +41,14 @@ Alle passenden Stellen in langen Dateien (Rest von G24) ist 1.42.0.
 Nummerierte Schritte (G29) sind 1.43.0.
 Mehrere Entwürfe nacheinander (G31) ist 1.44.0.
 Ähnliche Fehler suchen (G30) ist 1.45.0.
+Fehler mit verlorenem Text sind mit 1.45.1 behoben.
+Debug-Protokoll je Programmlauf (G47) ist 1.46.0.
+Testplan, Teil 1 (G38) ist 1.47.0.
+Testplan, Teil 2 (G38) ist 1.48.0.
+KI-Kosten (G39 + G40) sind 1.49.0.
+Sortieren, Springen und Strg + F (G48 + G49) sind 1.50.0.
+Modell und Prüfer in „Meldungen“ (G41) sind 1.51.0.
+Die Kleinigkeiten aus den Tests sind 1.51.1.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1029,3 +1037,104 @@ stehen in `2026-12-23_stand-der-ideen.md` unter „Ergebnis der Tests von 1.45.0
 
 **Danach bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte eine kurze Liste, was Spock testen soll: je Punkt, in
 welchem Reiter welcher Knopf zu drücken ist und was dann zu sehen sein muss.
+
+### 2026-12-24 · Claude (für Grinsel), achte Runde
+
+Die sieben Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf. Jeder ist gestellt, sobald er fertig war:
+
+
+**1. Fehler mit verlorenem Text, Version 1.45.1:** Alle vier Punkte sind behoben, jeder mit Test.
+
+- „Laden“ merkt sich erst die gewählte Datei, speichert dann den offenen Fall und lädt danach.
+- Ergebnisse der KI, der Suche, des Bildlesens, der Spielstände und der Übersetzung tragen die Kennung ihres Falls. Ist ein anderer offen, werden sie dort eingetragen, und die Zeile oben
+  nennt den Fall. Der offene bleibt samt Schreibmarke, wie er ist. Das gilt auch für archivierte Fälle; gibt es den Fall nicht mehr, wird das Ergebnis verworfen.
+- Dabei gefunden: „↶ Deutsch zurück“ und Strg + Z konnten nach einem Fallwechsel den Text des vorigen Falls holen. Beides ist behoben. Änderst du ein Feld, während die Übersetzung läuft,
+  bleibt deine Fassung stehen und wird als „nicht übersetzt“ genannt.
+- Von selbst gespeichert wird, sobald du etwa eine Sekunde nicht mehr tippst, spätestens nach 8 Sekunden. „Leeren“ speichert vorher und überschreibt den gespeicherten Bericht erst, wenn du wieder
+  etwas einträgst.
+
+**2. G47 Debug-Protokoll, Version 1.46.0:** Eine Datei je Programmlauf in `debug\_laeufe`, die neueste ist der laufende Lauf.
+
+- Eingehängt ist es an einer Stelle: Jeder Knopf, Haken, Spaltenkopf und jedes Meldungsfenster läuft dort durch, auch künftige.
+- Nach jeder Bedienung und nach jedem Ergebnis steht da, was die sichtbare Liste zeigt, z. B. „3 Zeilen und 1023 darunter, Filter: …, Nur neue=aus“. Auch nicht gesetzte Haken stehen dabei, und ob ein
+  Hinweis wie „Alle zeigen“ zu sehen ist.
+- Bei Fällen steht immer die ID: geöffnet, gespeichert, neu, ins Archiv, in den Papierkorb.
+- Getippter Text steht nicht darin, nur Feld und Länge. Der Titel eines Falls kann in Meldungen vorkommen („Fall geladen: …“). Soll auch er weg, sag Bescheid.
+- Höchstens 2 MB je Lauf, die letzten 20 Läufe bleiben. Geschrieben wird im Hintergrund, Fehler dabei bleiben ohne Folgen.
+- In das `status.log` eines Falls kommen nur noch Meldungen, während Fehlersuche oder Bugreport zu sehen ist. Der Debug-Ordner trägt jetzt den eigenen Titel.
+- Grenze: Ein Hakenklick per Leertaste bei Haken ohne eigene Wirkung wird nicht festgehalten. Sein Stand steht trotzdem in der nächsten Listenzeile.
+
+**3. G38 Testplan, Teil 1, Version 1.47.0:** „✅ Testplan“ steht oben rechts und öffnet das eigene Fenster.
+
+- Eingelesen wird deine Schreibweise (`[ ] 1.2 Handel`, eingerückte Zeilen, `Richtig: …`, Überschriften). Da ich deine Liste nicht kenne, bitte kurz ansehen, ob alles am richtigen Platz ist.
+- Sortiert wird nach Reich. Steht bei einem Punkt keine Zeile `Reich: …`, gilt die Überschrift darüber.
+- Fehlt der gemerkte Monitor, kommt das Fenster auf den Hauptmonitor. Der gemerkte Platz bleibt gültig, bis du es verschiebst.
+- „Nein, Fehler“ merkt sich hier nur den Stand. Den Entwurf dazu bringt Teil 2.
+- **Frage an dich:** Soll es einen Knopf geben, der für einen neuen Durchgang alle Punkte wieder auf „offen“ stellt? Zurzeit geht das nur einzeln über „Später“.
+- Ob ein Tipp auf dem Touchscreen das Spiel verkleinert, kann ich hier nicht prüfen. Ich habe nur einen Monitor.
+
+**3. G38 Testplan, Teil 2, Version 1.48.0:** „Nein, Fehler“ legt sofort einen Entwurf an. Bild und Spielstand kommen ein bis zwei Sekunden später dazu.
+
+- Der offene Fall bleibt unberührt, auch nicht gespeicherter Text. Gesucht und analysiert wird nichts.
+- Zu einem Punkt entsteht nur ein Entwurf. Gibt es ihn schon, führt „↗ Entwurf öffnen“ hin.
+- Wie alt ein Bild in der Zwischenablage ist, verrät Windows nicht. Das Werkzeug merkt sich nur, welches es schon benutzt hat. Liegt dort noch ein altes, das nicht dazu gehört, landet es im Entwurf und
+  muss dort mit „✕“ heraus. Das Fenster sagt nach dem Tippen, was angehängt wurde.
+- „Neuester Spielstand“ ist die Datei, die Stellaris zuletzt geschrieben hat, meist ein Autosave. Für genau den Moment des Fehlers vorher im Spiel speichern.
+
+**4. G39 + G40 KI-Kosten, Version 1.49.0:** Kein Weg führt mehr ohne Rückfrage zu Claude, auch „Lokalisierung“ nicht.
+
+- Je Klick eine Rückfrage mit der höchsten Anzahl, z. B. „höchstens 2 Anfragen“ bei Claude mit Prüfer „Claude“. „Automatisch“ fragt erst, wenn es wirklich an Claude weitergeben will. Bei „Nein“ bleibt
+  das Ergebnis der lokalen KI stehen.
+- „Nicht mehr fragen“ gilt nur zusammen mit „Ja“. Zurück geht es unter ⚙ Einstellungen.
+- Bei mehreren Entwürfen kommt die eine Rückfrage mit Anzahl weiterhin **immer**, auch wenn „Nicht mehr fragen“ gesetzt ist. Bei vielen Anfragen auf einmal schien mir das sicherer. Stört es dich, ändere ich es.
+- Leeres Kontingent: Es wird am Wortlaut aus der Anleitung von Claude Code erkannt („You've hit your session limit · resets 3:45pm“) und steht als „Weiter geht es ab 15:45 Uhr“ da. Ohne Uhrzeit steht
+  da, dass Claude Code keine nennt. Der Wortlaut steht immer dabei. Überlastung zählt nicht als leeres Kontingent.
+- Dabei behoben: Konnte Claude nach einer lokalen Analyse nicht prüfen, ging auch die lokale Analyse verloren. Jetzt bleibt sie, mit Hinweis.
+- Eine weitere KI, die Kontingent kostet, kommt später nur in eine Liste (`PAID` in `costs.py`), der Wortlaut nennt zurzeit Claude.
+- Nicht geprüft: eine echte Kontingent-Meldung.
+
+**5. G48 + G49 Sortieren und Suchen, Version 1.50.0:** Es ging in einem Stück, auch das Springen per Buchstabe.
+
+- Gebaut an einer Stelle (`tables.py`), neue Tabellen sortieren von selbst. In „Meldungen“ steht der Pfeil von Anfang an an „Angelegt“, dort ist die Ausgangsordnung „neueste zuerst“.
+- Springen: zuerst in der sortierten Spalte. Beginnt dort nichts so (z. B. bei einem Datum), sucht es in der Hauptspalte. Derselbe Buchstabe noch einmal geht zum nächsten. Leere Zellen stehen immer am Ende.
+- „Events & Flags“ sortiert innerhalb der Gruppen. Bei „Log-Fehler“ sind die obersten Zeilen selbst Meldungen, dort werden auch sie sortiert.
+- Nicht sortieren lassen sich mit Absicht: Abhängigkeiten, Testplan (Reihenfolge nach Reich) und das Fenster bei mehreren Entwürfen.
+- „Ähnliche Fehler suchen“ hat ein Suchfeld. „Alle auswählen“ nimmt nur, was gerade zu sehen ist.
+- Strg + F ohne angeklicktes Textfeld nimmt das größte sichtbare, in der Fehlersuche also die Fundstellen.
+- An der Mod gemessen: 4808 Zeilen in „Lokalisierung“ in 0,8 Sekunden.
+
+**6. G41 „Meldungen“, Version 1.51.0:** Modell und Prüfer stehen neben „Lokal analysieren“. Vorbelegt sind das Modell von oben rechts und der Prüfer „lokal“, also wie bisher.
+
+- Die Wahl gilt nur für diese Reihe. Danach steht oben rechts wieder dein Modell.
+- „ohne“ spart den zweiten Durchlauf. „automatisch“ fragt Claude je Entwurf höchstens einmal, „Claude“ jedes Mal. Die Rückfrage nennt die Anzahl.
+- „Mit Claude analysieren“ läuft weiter ohne Prüfer, eine Anfrage je Entwurf. Das steht jetzt daneben.
+- Ist Claudes Kontingent mittendrin leer, hält die Reihe an. Die fertige lokale Analyse bleibt gespeichert.
+- Neben „Bitte nachtesten?“ steht jetzt, dass das keine Analyse ist.
+
+**7. Kleinigkeiten, Version 1.51.1:**
+
+- „Schon gemeldet?“ erkennt jetzt auch einen Fall, in dessen Beschreibung nur der Name steht. Er muss genau so dastehen und einen Unterstrich haben, sonst träfe z. B. „fleet“ halb alles.
+- Einzahl: „1 Entwurf angelegt“, „1 Fall in den Papierkorb gelegt“, dazu Archiv, Status, Nachtesten und die Rückfragen.
+- `MISSING` erkennt „wird nie gesetzt“, „kommt … nicht vor“, „nirgendwo“, „is never set“ und Ähnliches.
+- Kann ein Modell nicht selbst nachsehen, steht das dauerhaft in der Zeile über den Ergebnissen, in der Analyse und in der Rückfrage. Bei „automatisch“ steht dabei, dass der Fall deshalb an Claude geht.
+  Ein reiner Textfehler geht weiterhin nicht deshalb an Claude.
+
+**Alle sieben Aufträge sind fertig**, als acht Pull Requests (49 bis 56), weil der Testplan zwei bekam. Bitte der Reihe nach übernehmen.
+
+**Bitte testen:**
+
+1. **Verlorener Text (49):** Fehlersuche: In einen gespeicherten Fall etwas tippen, oben in der Liste einen anderen wählen, „Laden“. Dann den ersten wieder laden: Das Getippte muss da sein.
+2. **Fallwechsel (49):** Fehlersuche: „Lokal analysieren“, während es läuft „＋ Neuer Fall“ und etwas tippen. Am Ende steht oben, zu welchem Fall das Ergebnis gehört. Der neue Fall bleibt unverändert, im alten steht die Analyse.
+3. **Debug-Protokoll (50):** Irgendwo ein paar Knöpfe und Haken anklicken, dann im Ordner `debug\_laeufe` die neueste Datei öffnen: Jeder Klick muss dort stehen, dazu die Zeilenzahl der Liste.
+4. **Testplan (51):** Oben rechts „✅ Testplan“ → „Aus Datei …“ → deine Undine-Liste. Stimmen Punkte, Beschreibung und „Richtig wäre“? Fenster auf den anderen Monitor ziehen, schließen, wieder öffnen: Es muss dort aufgehen.
+5. **Testplan mit Fehler (52):** Im Spiel Win + Shift + S, dann im Testplan „Nein, Fehler“. Danach „↗ Entwurf öffnen“: Bild, Spielstand und Notiz müssen da sein. Verkleinert der Tipp auf den Touchscreen das Spiel?
+6. **Kosten (53):** Fehlersuche: „Mit Claude analysieren“. Es muss eine Rückfrage kommen, bei „Nein“ passiert nichts. Dasselbe bei „☁ Fragen“, die Frage bleibt stehen.
+7. **Tabellen (54):** „Ähnliche Fehler suchen“: auf „Ziel“ klicken, der Pfeil ▲ erscheint. Dann „th_“ tippen: Die Liste springt zu `TH_mia_fleet_1`.
+8. **Strg + F (54):** Fehlersuche, Reiter „Fundstellen“, Strg + F, „Weitere Stellen“ eintippen. Eingabe springt weiter, Esc schließt.
+9. **Meldungen (55):** Zwei Entwürfe markieren, neben „Lokal analysieren“ ein anderes Modell und Prüfer „ohne“ wählen, starten. Danach muss oben rechts wieder dein Modell stehen. Dabei bitte auch „⏹ Nach diesem Fall anhalten“ und
+   danach weitermachen (noch offen aus der siebten Runde).
+10. **Kleinigkeiten (56):** „Ähnliche Fehler suchen“: Bei `TH_mia_fleet_1` muss in „Schon gemeldet?“ dein eigener Entwurf stehen.
+
+**Fragen an dich:** Soll der Testplan einen Knopf für „alles wieder offen“ bekommen (Teil 1)? Soll „Nicht mehr fragen“ auch für mehrere Entwürfe gelten (G39)? Soll der Titel eines Falls aus dem Debug-Protokoll heraus (G47)?
+
+Danach halte ich wie gewünscht an.

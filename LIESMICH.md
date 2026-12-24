@@ -149,6 +149,7 @@ Reihenfolge der Reiter = Ablauf: Fehlersuche/Lokalisierung → Testmod → Bugre
 Jeder Schritt eines Falls wird mit Zeitstempel festgehalten – Screenshot, gelesener Text, Suchkontext,
 jeder KI-Aufruf mit vollständigem Prompt und Antwort (Dauer, Token, Token/s, Anteil Grafikspeicher),
 Übernahme in den Bugreport, Übersetzung, Testmod-Änderungen, Testergebnisse, Paket, Programmfehler.
+- `debug\_laeufe\<Startzeit>.log` – was bedient wurde, je Programmlauf
 - `debug\letzte.txt` – zuletzt bearbeiteter Fall, `debug\index.md` – alle Schritte aller Fälle
 - `debug\<Fall>\verlauf.md` – der Fall in Reihenfolge, große Inhalte als nummerierte Dateien daneben
 - `debug\fehler.log` – Programmfehler mit Traceback

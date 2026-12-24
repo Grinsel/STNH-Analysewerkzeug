@@ -12,6 +12,7 @@ import locate
 import modnews
 import retest
 import suggest
+import tables
 from lang import tr
 
 ALL, NONE, AUTO = "alle", "ohne Status", "automatisch gefunden"
@@ -50,9 +51,17 @@ class CasesPage:
         ttk.Label(many, text="Markierte Entwürfe:").pack(side="left")
         self.btn_many_local = ttk.Button(many, text="🖥  Lokal analysieren", command=lambda: self.analyse("ollama"))
         self.btn_many_local.pack(side="left", padx=(6, 6))
+        ttk.Label(many, text="Modell:").pack(side="left")
+        self.model = ""                                     # leer = wie oben rechts eingestellt
+        self.cmb_model = ttk.Combobox(many, state="readonly", width=24)
+        self.cmb_model.pack(side="left", padx=(4, 8))
+        self.cmb_model.bind("<<ComboboxSelected>>", lambda e: self._model_chosen())
+        ttk.Label(many, text="Prüfer:").pack(side="left")
+        self.cmb_review = ttk.Combobox(many, state="readonly", width=11)
+        self.cmb_review.pack(side="left", padx=(4, 16))
         self.btn_many_claude = ttk.Button(many, text="☁  Mit Claude analysieren", command=lambda: self.analyse("claude"))
         self.btn_many_claude.pack(side="left")
-        ttk.Label(many, text="Mehrere markieren: Strg oder Umschalt + Klick. Es läuft immer nur einer.", style="Muted.TLabel").pack(side="left", padx=10)
+        ttk.Label(many, text="Ohne Prüfer. Mehrere markieren: Strg oder Umschalt + Klick.", style="Muted.TLabel").pack(side="left", padx=10)
         # Bitte nachtesten: gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben
         self.hints: dict[str, retest.Hint] = {}
         self._top = many
@@ -63,7 +72,7 @@ class CasesPage:
         self.var_only = tk.BooleanVar(value=False)
         self.chk_only = ttk.Checkbutton(row, text="nur diese", variable=self.var_only, command=self.fill, state="disabled")
         self.chk_only.pack(side="left", padx=8)
-        self.var_retest = tk.StringVar(value="Zeigt gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben.")
+        self.var_retest = tk.StringVar(value="Zeigt gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben. Das ist keine Analyse und braucht keine KI.")
         ttk.Label(row, textvariable=self.var_retest, style="Muted.TLabel").pack(side="left")
         self.btn_still = ttk.Button(row, text="✗ Noch da: Antwort kopieren", command=lambda: self.answer(False), state="disabled")
         self.btn_still.pack(side="right")
@@ -72,8 +81,8 @@ class CasesPage:
         self.var_info = tk.StringVar()
         ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel").pack(anchor="w", pady=(0, 4))
         self.tree = app._tree(page, [(c, t, w, c in ("title", "about")) for c, t, w in COLUMNS])
-        for c, _, _ in COLUMNS:
-            self.tree.heading(c, command=lambda c=c: self.sort_by(c))
+        self.tree.table.own = self.sort_by
+        self.tree.table.show((self._sort, self._reverse))
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.open_case())
         self.tree.bind("<Return>", lambda e: self.open_case())
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._show_hint())
@@ -89,6 +98,25 @@ class CasesPage:
         self.cmb.current(max(i, 0))
         self.cmb_set.configure(values=[tr(x) for x in cs.STATUS])
         self.cmb_set.set("")
+        i = self.cmb_review.current()
+        self.cmb_review.configure(values=[tr(x) for x in self.REVIEWS])
+        self.cmb_review.current(i if i >= 0 else 1)
+        self.show_models()
+
+    # ---------- Modell und Prüfer für die Reihe ----------
+    REVIEWS = ("ohne", "lokal", "automatisch", "Claude")
+
+    def show_models(self):
+        """Vorbelegt ist das oben rechts eingestellte Modell. Eine eigene Wahl hier gilt nur für die markierten Entwürfe."""
+        main = self.app.cmb_model
+        self.cmb_model.configure(values=main.cget("values"))
+        if self.model not in main.cget("values"):
+            self.model = ""
+        self.cmb_model.set(self.model or main.get())
+
+    def _model_chosen(self):
+        got = self.cmb_model.get()
+        self.model = "" if got == self.app.cmb_model.get() else got
 
     # ---------- Liste ----------
     @staticmethod
@@ -102,6 +130,7 @@ class CasesPage:
 
     def fill(self):
         app = self.app
+        self.show_models()
         known = app.known_cases + suggest.listed(app.SUGGESTIONS)
         chosen = self.tree.selection()                      # bleibt markiert, z. B. beim Sortieren vor „Mit Claude analysieren“
         self.shown.clear()
@@ -163,9 +192,9 @@ class CasesPage:
         self.hints = hints
         self.chk_only.configure(state="normal")
         self.var_only.set(bool(hints))
-        self.var_retest.set(f"{len(hints)} Fälle bitte mit Version {now or '?'} nachtesten."
+        self.var_retest.set(("1 Fall bitte" if len(hints) == 1 else f"{len(hints)} Fälle bitte ") + f" mit Version {now or '?'} nachtesten."
                             + (f" {skipped} übersprungen: Mod-Version der Meldung nicht im Git-Verlauf." if skipped else ""))
-        self.app._set_busy(False, f"Nachtesten: {len(hints)} Fälle betroffen.")
+        self.app._set_busy(False, "Nachtesten: 1 Fall betroffen." if len(hints) == 1 else f"Nachtesten: {len(hints)} Fälle betroffen.")
         self.fill()
 
     def _show_hint(self):
@@ -202,8 +231,8 @@ class CasesPage:
                          "Antwort kopiert, der Fall ließ sich aber nicht speichern.")
 
     def sort_by(self, col: str):
-        self._reverse = not self._reverse if col == self._sort else False
-        self._sort = col
+        self._sort, self._reverse = tables.turn(col, (self._sort, self._reverse), ("day", True))
+        self.tree.table.show((self._sort, self._reverse))
         self.fill()
 
     def _chosen(self) -> list[cs.Case]:
@@ -244,9 +273,17 @@ class CasesPage:
         if not app.engine_ready(engine):
             app.var_info.set("Ollama ist nicht bereit. Rechts oben auf ↻ klicken." if engine == "ollama" else "Claude Code nicht gefunden.")
             return
-        if engine == "claude" and not messagebox.askyesno("Mit Claude analysieren", batch.question(todo, skipped), default="no"):
+        review = self.REVIEWS[self.cmb_review.current()] if engine == "ollama" else "ohne"
+        paid = review in ("automatisch", "Claude")
+        if paid and not app.engine_ready("claude"):
+            app.var_info.set("Claude Code nicht gefunden.")
             return
-        batch.Batch(app, todo, skipped, engine, self._analysed)
+        # „automatisch“ gibt je Fall höchstens einmal weiter
+        each = max(1, int(app.cfg.get("review_rounds_claude", 1))) if review == "Claude" else 1
+        if (engine == "claude" or paid) and not messagebox.askyesno("Mit Claude analysieren" if engine == "claude" else "Claude als Prüfer",
+                                                                    batch.question(todo, skipped, each if paid else 0), default="no"):
+            return
+        batch.Batch(app, todo, skipped, engine, self._analysed, "" if review == "ohne" else review, self.cmb_model.get() if engine == "ollama" else "")
 
     def _analysed(self, rest: list[str], unclear: list[str]):
         """Übrige markieren, damit ein Klick weitermacht. Sind alle durch: was unklar blieb, für Claude."""
@@ -305,7 +342,7 @@ class CasesPage:
         if len(ideas) < len(sel):
             self.app.to_archive([c.file for c in sel if not c.kind])
         else:
-            self.app.var_info.set(f"{len(moved)} Vorschläge ins Archiv verschoben.")
+            self.app.var_info.set("1 Vorschlag ins Archiv verschoben." if len(moved) == 1 else f"{len(moved)} Vorschläge ins Archiv verschoben.")
         self.fill()
 
     def delete(self, sel: list[cs.Case]):
@@ -331,4 +368,4 @@ class CasesPage:
             app.refresh_cases()
             self.fill()
             self.tree.selection_set([i for i in keep if i in self.shown])
-            app.var_info.set(f"{len(sel) - failed} Fälle auf „{tr(status)}“ gestellt." + (f" {failed} nicht beschreibbar." if failed else ""))
+            app.var_info.set((f"1 Fall auf „{tr(status)}“ gestellt." if len(sel) - failed == 1 else f"{len(sel) - failed} Fälle auf „{tr(status)}“ gestellt.") + (f" {failed} nicht beschreibbar." if failed else ""))

@@ -219,10 +219,6 @@
   "en": "Yes = archive only the selected case:\n  {}\n\nNo = archive ALL cases except the current one\n\nCancel = do nothing\n\n(Archive: folder faelle\\_archiv – nothing is deleted, debug logs are kept.)",
   "fi": "Kyllä = arkistoi vain valittu tapaus:\n  {}\n\nEi = arkistoi KAIKKI tapaukset paitsi nykyinen\n\nPeruuta = älä tee mitään\n\n(Arkisto: kansio faelle\\_archiv – mitään ei poisteta, debug-lokit säilyvät.)"
  },
- "{} Fall/Fälle ins Archiv verschoben (faelle\\_archiv).": {
-  "en": "{} case(s) moved to the archive (faelle\\_archiv).",
-  "fi": "{} tapausta siirretty arkistoon (faelle\\_archiv)."
- },
  "Neuer Fall begonnen.": {
   "en": "New case started.",
   "fi": "Uusi tapaus aloitettu."
@@ -3131,10 +3127,6 @@
   "en": "only these",
   "fi": "vain nämä"
  },
- "Zeigt gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben.": {
-  "en": "Shows reported cases whose files have changed since the report.",
-  "fi": "Näyttää ilmoitetut tapaukset, joiden tiedostot ovat muuttuneet ilmoituksen jälkeen."
- },
  "✗ Noch da: Antwort kopieren": {
   "en": "✗ Still there: copy reply",
   "fi": "✗ Yhä olemassa: kopioi vastaus"
@@ -4291,10 +4283,6 @@
   "en": "Selected drafts:",
   "fi": "Valitut luonnokset:"
  },
- "Mehrere markieren: Strg oder Umschalt + Klick. Es läuft immer nur einer.": {
-  "en": "Select several: Ctrl or Shift + click. Only one runs at a time.",
-  "fi": "Valitse useita: Ctrl tai Vaihto + napsautus. Vain yksi on käynnissä kerrallaan."
- },
  "Keiner der markierten Fälle lässt sich so analysieren: {}.": {
   "en": "None of the selected cases can be analysed this way: {}.",
   "fi": "Yhtäkään valituista tapauksista ei voi analysoida näin: {}."
@@ -4422,5 +4410,433 @@
  "1 Entwurf wird angelegt.": {
   "en": "1 draft will be created.",
   "fi": "Luodaan 1 luonnos."
+ },
+ "Den Fall dazu gibt es nicht mehr. Das Ergebnis ist verworfen.": {
+  "en": "The case for this no longer exists. The result was discarded.",
+  "fi": "Tähän kuuluvaa tapausta ei enää ole. Tulos hylättiin."
+ },
+ "Gehört zum Fall „{}“ und ist dort gespeichert.": {
+  "en": "Belongs to the case “{}” and is saved there.",
+  "fi": "Kuuluu tapaukseen ”{}” ja on tallennettu sinne."
+ },
+ "Der Fall ließ sich nicht speichern: {}": {
+  "en": "The case could not be saved: {}",
+  "fi": "Tapausta ei voitu tallentaa: {}"
+ },
+ "Übersetzen fehlgeschlagen: {}": {
+  "en": "Translation failed: {}",
+  "fi": "Käännös epäonnistui: {}"
+ },
+ "✅ Testplan": {
+  "en": "✅ Test plan",
+  "fi": "✅ Testaussuunnitelma"
+ },
+ "Testplan": {
+  "en": "Test plan",
+  "fi": "Testaussuunnitelma"
+ },
+ "Ohne Reich": {
+  "en": "Without empire",
+  "fi": "Ilman valtakuntaa"
+ },
+ "offen": {
+  "en": "open",
+  "fi": "avoin"
+ },
+ "fertig": {
+  "en": "done",
+  "fi": "valmis"
+ },
+ "{} offen": {
+  "en": "{} open",
+  "fi": "{} avoinna"
+ },
+ "✓ in Ordnung": {
+  "en": "✓ fine",
+  "fi": "✓ kunnossa"
+ },
+ "✗ Fehler": {
+  "en": "✗ bug",
+  "fi": "✗ virhe"
+ },
+ "– nicht prüfbar": {
+  "en": "– cannot be tested",
+  "fi": "– ei testattavissa"
+ },
+ "⏳ später": {
+  "en": "⏳ later",
+  "fi": "⏳ myöhemmin"
+ },
+ "✓  Ja, passt": {
+  "en": "✓  Yes, fine",
+  "fi": "✓  Kyllä, kunnossa"
+ },
+ "✗  Nein, Fehler": {
+  "en": "✗  No, a bug",
+  "fi": "✗  Ei, virhe"
+ },
+ "–  Nicht prüfbar": {
+  "en": "–  Cannot be tested",
+  "fi": "–  Ei testattavissa"
+ },
+ "⏳  Später": {
+  "en": "⏳  Later",
+  "fi": "⏳  Myöhemmin"
+ },
+ "Immer im Vordergrund": {
+  "en": "Always on top",
+  "fi": "Aina päällimmäisenä"
+ },
+ "Nur offene": {
+  "en": "Only open ones",
+  "fi": "Vain avoimet"
+ },
+ "Aus Datei …": {
+  "en": "From file …",
+  "fi": "Tiedostosta …"
+ },
+ "Punkt": {
+  "en": "Item",
+  "fi": "Kohta"
+ },
+ "Stand": {
+  "en": "State",
+  "fi": "Tila"
+ },
+ "✎ Ändern": {
+  "en": "✎ Edit",
+  "fi": "✎ Muokkaa"
+ },
+ "testplan.json war nicht lesbar und liegt jetzt als {} daneben. Es geht mit einer leeren Liste weiter.": {
+  "en": "testplan.json could not be read and is now stored next to it as {}. Continuing with an empty list.",
+  "fi": "Tiedostoa testplan.json ei voitu lukea, ja se on nyt vieressä nimellä {}. Jatketaan tyhjällä luettelolla."
+ },
+ "{} von {} geprüft, {} mit Fehler.": {
+  "en": "{} of {} tested, {} with a bug.",
+  "fi": "{}/{} testattu, {} virheellistä."
+ },
+ "Noch leer. Trage einen Punkt ein oder lies eine Textdatei ein, zum Beispiel mit Zeilen wie „[ ] 1.2 Handel“.": {
+  "en": "Still empty. Add an item or read a text file, for example with lines like “[ ] 1.2 Trade”.",
+  "fi": "Vielä tyhjä. Lisää kohta tai lue tekstitiedosto, jossa on esimerkiksi rivejä kuten ”[ ] 1.2 Kauppa”."
+ },
+ "Richtig wäre:": {
+  "en": "Expected:",
+  "fi": "Oikein olisi:"
+ },
+ "Richtig wäre": {
+  "en": "Expected",
+  "fi": "Oikein olisi"
+ },
+ "Der Testplan ließ sich nicht speichern: {}": {
+  "en": "The test plan could not be saved: {}",
+  "fi": "Testaussuunnitelmaa ei voitu tallentaa: {}"
+ },
+ "Textdatei mit Testpunkten": {
+  "en": "Text file with test items",
+  "fi": "Tekstitiedosto, jossa on testikohtia"
+ },
+ "In der Datei steht kein Testpunkt. Ein Punkt ist eine Zeile wie „[ ] 1.2 Handel“, darunter eingerückt die Beschreibung.": {
+  "en": "The file contains no test item. An item is a line like “[ ] 1.2 Trade” with the description indented below.",
+  "fi": "Tiedostossa ei ole testikohtaa. Kohta on rivi kuten ”[ ] 1.2 Kauppa”, ja kuvaus on sisennettynä sen alla."
+ },
+ "{}: {} neu, {} geändert, {} unverändert. Stand und Notizen bleiben.": {
+  "en": "{}: {} new, {} changed, {} unchanged. States and notes are kept.",
+  "fi": "{}: {} uutta, {} muuttunutta, {} ennallaan. Tilat ja muistiinpanot säilyvät."
+ },
+ "Diesen Punkt löschen?\n\n• {}": {
+  "en": "Delete this item?\n\n• {}",
+  "fi": "Poistetaanko tämä kohta?\n\n• {}"
+ },
+ "Testpunkt ändern": {
+  "en": "Edit test item",
+  "fi": "Muokkaa testikohtaa"
+ },
+ "Neuer Testpunkt": {
+  "en": "New test item",
+  "fi": "Uusi testikohta"
+ },
+ "Nummer (freiwillig)": {
+  "en": "Number (optional)",
+  "fi": "Numero (vapaaehtoinen)"
+ },
+ "Was ist zu prüfen?": {
+  "en": "What is to be tested?",
+  "fi": "Mitä testataan?"
+ },
+ "Voraussetzung und Schritte": {
+  "en": "Precondition and steps",
+  "fi": "Edellytys ja vaiheet"
+ },
+ "Bitte eintragen, was zu prüfen ist.": {
+  "en": "Please enter what is to be tested.",
+  "fi": "Kirjoita, mitä testataan."
+ },
+ "↗ Entwurf öffnen": {
+  "en": "↗ Open draft",
+  "fi": "↗ Avaa luonnos"
+ },
+ "Entwurf angelegt. Bild und Spielstand werden angehängt …": {
+  "en": "Draft created. Attaching picture and save …",
+  "fi": "Luonnos luotu. Liitetään kuva ja tallennus …"
+ },
+ "Dazu gibt es schon einen Entwurf, es entsteht kein zweiter.": {
+  "en": "There already is a draft for this, no second one is created.",
+  "fi": "Tästä on jo luonnos, toista ei luoda."
+ },
+ "Der Entwurf ließ sich nicht anlegen: {}": {
+  "en": "The draft could not be created: {}",
+  "fi": "Luonnosta ei voitu luoda: {}"
+ },
+ "Entwurf angelegt: {}, {}.": {
+  "en": "Draft created: {}, {}.",
+  "fi": "Luonnos luotu: {}, {}."
+ },
+ "Entwurf angelegt: {}, {}. Nicht kopiert: {}": {
+  "en": "Draft created: {}, {}. Not copied: {}",
+  "fi": "Luonnos luotu: {}, {}. Ei kopioitu: {}"
+ },
+ "mit Bild": {
+  "en": "with picture",
+  "fi": "kuvan kanssa"
+ },
+ "ohne Bild, in der Zwischenablage war kein neues": {
+  "en": "without a picture, there was no new one in the clipboard",
+  "fi": "ilman kuvaa, leikepöydällä ei ollut uutta"
+ },
+ "Spielstand {} vom {}": {
+  "en": "save {} from {}",
+  "fi": "tallennus {} ajalta {}"
+ },
+ "ohne Spielstand": {
+  "en": "without a save",
+  "fi": "ilman tallennusta"
+ },
+ "Claude fragen?": {
+  "en": "Ask Claude?",
+  "fi": "Kysytäänkö Claudelta?"
+ },
+ "Nein": {
+  "en": "No",
+  "fi": "Ei"
+ },
+ "Ja, Claude fragen": {
+  "en": "Yes, ask Claude",
+  "fi": "Kyllä, kysy Claudelta"
+ },
+ "Diese Anfrage geht an Claude. Das kostet Kontingent.": {
+  "en": "This request goes to Claude. It uses up your quota.",
+  "fi": "Tämä pyyntö menee Claudelle. Se kuluttaa kiintiötä."
+ },
+ "Dabei gehen höchstens {} Anfragen an Claude. Das kostet Kontingent.": {
+  "en": "At most {} requests go to Claude. This uses up your quota.",
+  "fi": "Claudelle menee enintään {} pyyntöä. Se kuluttaa kiintiötä."
+ },
+ "Gezählt sind Analyse, Gegenprüfung und Überarbeitung. Oft sind es weniger.": {
+  "en": "This counts analysis, cross-check and revision. Often it is fewer.",
+  "fi": "Mukana ovat analyysi, ristiintarkistus ja korjaus. Usein niitä on vähemmän."
+ },
+ "Nicht mehr fragen (ändern unter ⚙ Einstellungen)": {
+  "en": "Do not ask again (change under ⚙ Settings)",
+  "fi": "Älä kysy enää (muuta kohdassa ⚙ Asetukset)"
+ },
+ "Vor jeder Anfrage an Claude fragen, sie kostet Kontingent": {
+  "en": "Ask before every request to Claude, it uses up your quota",
+  "fi": "Kysy ennen jokaista pyyntöä Claudelle, se kuluttaa kiintiötä"
+ },
+ "Nicht gestartet, Claude wurde nicht gefragt.": {
+  "en": "Not started, Claude was not asked.",
+  "fi": "Ei käynnistetty, Claudelta ei kysytty."
+ },
+ "Die lokale KI hat keinen Beleg gefunden.": {
+  "en": "The local AI found no evidence.",
+  "fi": "Paikallinen tekoäly ei löytänyt todistetta."
+ },
+ "Die lokale Prüfung ist nicht eindeutig ({}).": {
+  "en": "The local check is not conclusive ({}).",
+  "fi": "Paikallinen tarkistus ei ole yksiselitteinen ({})."
+ },
+ "Soll Claude den Fall „{}“ prüfen? Das kostet Kontingent.": {
+  "en": "Should Claude check the case “{}”? It uses up your quota.",
+  "fi": "Tarkistaako Claude tapauksen ”{}”? Se kuluttaa kiintiötä."
+ },
+ "Claude wurde nicht gefragt. Es bleibt beim Ergebnis der lokalen KI.": {
+  "en": "Claude was not asked. The result of the local AI stands.",
+  "fi": "Claudelta ei kysytty. Paikallisen tekoälyn tulos jää voimaan."
+ },
+ "Kontingent aufgebraucht": {
+  "en": "Quota used up",
+  "fi": "Kiintiö käytetty"
+ },
+ "Das Kontingent bei Claude ist aufgebraucht.": {
+  "en": "Your Claude quota is used up.",
+  "fi": "Claude-kiintiösi on käytetty."
+ },
+ "Wann es weitergeht, sagt Claude Code nicht.": {
+  "en": "Claude Code does not say when it will be available again.",
+  "fi": "Claude Code ei kerro, milloin voi jatkaa."
+ },
+ "Weiter geht es ab {} um {} Uhr.": {
+  "en": "Available again from {} at {}.",
+  "fi": "Voit jatkaa: {} klo {}."
+ },
+ "Weiter geht es ab {} Uhr.": {
+  "en": "Available again from {}.",
+  "fi": "Voit jatkaa klo {}."
+ },
+ "Weiter geht es ab {}": {
+  "en": "Available again from {}",
+  "fi": "Voit jatkaa: {}"
+ },
+ "Claude Code meldet: „{}“": {
+  "en": "Claude Code says: “{}”",
+  "fi": "Claude Code ilmoittaa: ”{}”"
+ },
+ "Die Analyse steht unten, aber ohne Prüfung durch Claude.": {
+  "en": "The analysis is below, but without a check by Claude.",
+  "fi": "Analyysi on alla, mutta ilman Clauden tarkistusta."
+ },
+ "Die Analyse steht unten, die Einwände der Gegenprüfung sind nicht eingearbeitet.": {
+  "en": "The analysis is below, the objections of the cross-check are not worked in.",
+  "fi": "Analyysi on alla, mutta ristiintarkistuksen huomautuksia ei ole otettu mukaan."
+ },
+ "Montag": {
+  "en": "Monday",
+  "fi": "maanantai"
+ },
+ "Dienstag": {
+  "en": "Tuesday",
+  "fi": "tiistai"
+ },
+ "Mittwoch": {
+  "en": "Wednesday",
+  "fi": "keskiviikko"
+ },
+ "Donnerstag": {
+  "en": "Thursday",
+  "fi": "torstai"
+ },
+ "Freitag": {
+  "en": "Friday",
+  "fi": "perjantai"
+ },
+ "Samstag": {
+  "en": "Saturday",
+  "fi": "lauantai"
+ },
+ "Sonntag": {
+  "en": "Sunday",
+  "fi": "sunnuntai"
+ },
+ "Suchen:": {
+  "en": "Find:",
+  "fi": "Etsi:"
+ },
+ "{} von {}": {
+  "en": "{} of {}",
+  "fi": "{} / {}"
+ },
+ "kein Treffer": {
+  "en": "no match",
+  "fi": "ei osumia"
+ },
+ "Modell:": {
+  "en": "Model:",
+  "fi": "Malli:"
+ },
+ "ohne": {
+  "en": "none",
+  "fi": "ei mitään"
+ },
+ "Ohne Prüfer. Mehrere markieren: Strg oder Umschalt + Klick.": {
+  "en": "No checker. Select several: Ctrl or Shift + click.",
+  "fi": "Ilman tarkistajaa. Valitse useita: Ctrl tai Vaihto + napsautus."
+ },
+ "Zeigt gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben. Das ist keine Analyse und braucht keine KI.": {
+  "en": "Shows reported cases whose files have changed since the report. This is not an analysis and needs no AI.",
+  "fi": "Näyttää ilmoitetut tapaukset, joiden tiedostot ovat muuttuneet ilmoituksen jälkeen. Tämä ei ole analyysi eikä tarvitse tekoälyä."
+ },
+ "Claude als Prüfer": {
+  "en": "Claude as checker",
+  "fi": "Claude tarkistajana"
+ },
+ "1 Entwurf lokal analysieren und Claude prüfen lassen?": {
+  "en": "Analyse 1 draft locally and have Claude check it?",
+  "fi": "Analysoidaanko 1 luonnos paikallisesti ja annetaanko Clauden tarkistaa se?"
+ },
+ "{} Entwürfe lokal analysieren und Claude prüfen lassen?": {
+  "en": "Analyse {} drafts locally and have Claude check them?",
+  "fi": "Analysoidaanko {} luonnosta paikallisesti ja annetaanko Clauden tarkistaa ne?"
+ },
+ "1 Entwurf von Claude analysieren lassen?": {
+  "en": "Have 1 draft analysed by Claude?",
+  "fi": "Annetaanko Clauden analysoida 1 luonnos?"
+ },
+ "… und 1 weiterer Fall": {
+  "en": "… and 1 more case",
+  "fi": "… ja 1 muu tapaus"
+ },
+ "Ähnliche Fehler: 1 Verdachtsfall.": {
+  "en": "Similar bugs: 1 suspect.",
+  "fi": "Samanlaiset viat: 1 epäily."
+ },
+ "1 Entwurf angelegt. Prüfen: unter „Meldungen“ markiert lassen und „Lokal analysieren“ klicken.": {
+  "en": "1 draft created. To check it: leave it selected under “Reports” and click “Analyse locally”.",
+  "fi": "1 luonnos luotu. Tarkista: jätä se valituksi kohdassa ”Ilmoitukset” ja napsauta ”Analysoi paikallisesti”."
+ },
+ "Übersprungen wird 1 markierter Fall.": {
+  "en": "1 selected case is skipped.",
+  "fi": "1 valittu tapaus ohitetaan."
+ },
+ "1 Fall bitte mit Version {} nachtesten.": {
+  "en": "Please retest 1 case with version {}.",
+  "fi": "Testaa 1 tapaus uudelleen versiolla {}."
+ },
+ "1 Fall bitte mit Version {} nachtesten. {} übersprungen: Mod-Version der Meldung nicht im Git-Verlauf.": {
+  "en": "Please retest 1 case with version {}. {} skipped: the mod version of the report is not in the Git history.",
+  "fi": "Testaa 1 tapaus uudelleen versiolla {}. {} ohitettu: ilmoituksen modiversio ei ole Git-historiassa."
+ },
+ "Nachtesten: 1 Fall betroffen.": {
+  "en": "Retest: 1 case affected.",
+  "fi": "Uudelleentestaus: koskee 1 tapausta."
+ },
+ "1 Vorschlag ins Archiv verschoben.": {
+  "en": "1 suggestion moved to the archive.",
+  "fi": "1 ehdotus siirretty arkistoon."
+ },
+ "1 Fall auf „{}“ gestellt.": {
+  "en": "1 case set to “{}”.",
+  "fi": "1 tapaus asetettu tilaan ”{}”."
+ },
+ "1 Fall auf „{}“ gestellt. {} nicht beschreibbar.": {
+  "en": "1 case set to “{}”. {} not writable.",
+  "fi": "1 tapaus asetettu tilaan ”{}”. {} ei kirjoitettavissa."
+ },
+ "1 Fall ins Archiv verschoben (faelle\\_archiv).": {
+  "en": "1 case moved to the archive (faelle\\_archiv).",
+  "fi": "1 tapaus siirretty arkistoon (faelle\\_archiv)."
+ },
+ "{} Fälle ins Archiv verschoben (faelle\\_archiv).": {
+  "en": "{} cases moved to the archive (faelle\\_archiv).",
+  "fi": "{} tapausta siirretty arkistoon (faelle\\_archiv)."
+ },
+ "1 Fall in den Papierkorb gelegt.": {
+  "en": "1 case moved to the recycle bin.",
+  "fi": "1 tapaus siirretty roskakoriin."
+ },
+ "1 Fall in den Papierkorb gelegt. {} ließen sich nicht löschen.": {
+  "en": "1 case moved to the recycle bin. {} could not be deleted.",
+  "fi": "1 tapaus siirretty roskakoriin. {} ei voitu poistaa."
+ },
+ "1 Befund": {
+  "en": "1 finding",
+  "fi": "1 löydös"
+ },
+ "Das Modell {} kann nicht selbst in den Dateien nachsehen, es kennt nur die Fundstellen.": {
+  "en": "The model {} cannot look into the files itself, it only knows the places found.",
+  "fi": "Malli {} ei voi itse katsoa tiedostoista, se tuntee vain löydetyt kohdat."
+ },
+ "Das Modell {} kann nicht selbst in den Dateien nachsehen, es kennt nur die Fundstellen. Darum geht der Fall danach an Claude.": {
+  "en": "The model {} cannot look into the files itself, it only knows the places found. That is why the case goes to Claude afterwards.",
+  "fi": "Malli {} ei voi itse katsoa tiedostoista, se tuntee vain löydetyt kohdat. Siksi tapaus menee sen jälkeen Claudelle."
  }
 }

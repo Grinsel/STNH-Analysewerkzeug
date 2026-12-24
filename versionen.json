@@ -1,5 +1,151 @@
 [
  {
+  "version": "1.51.1",
+  "datum": "24.12.2026",
+  "de": [
+   "Kann ein lokales Modell nicht selbst in den Dateien nachsehen, steht das jetzt da. Bei „automatisch“ steht dabei, dass der Fall deshalb an Claude geht",
+   "„Schon gemeldet?“ bei „Ähnliche Fehler suchen“ erkennt auch Fälle, in deren Beschreibung nur der Name steht",
+   "Die Prüfung der KI-Antworten erkennt mehr Sätze als „fehlt“, z. B. „wird nie gesetzt“, „kommt nicht vor“ oder „is never set“. Meldungen über genau einen Fall stehen in der Einzahl"
+  ],
+  "en": [
+   "If a local model cannot look into the files itself, this is now stated. With “automatic” it also says that the case goes to Claude for that reason",
+   "“Already reported?” in “Find similar bugs” also recognises cases whose description contains only the name",
+   "The check of AI answers recognises more sentences as “missing”, for example “is never set” or “does not exist”. Messages about exactly one case use the singular"
+  ],
+  "fi": [
+   "Jos paikallinen malli ei voi itse katsoa tiedostoista, se kerrotaan nyt. ”Automaattinen”-valinnassa kerrotaan myös, että tapaus menee siksi Claudelle",
+   "”Jo ilmoitettu?” ikkunassa ”Etsi samanlaisia vikoja” tunnistaa myös tapaukset, joiden kuvauksessa on vain nimi",
+   "Tekoälyn vastausten tarkistus tunnistaa useampia lauseita puuttumiseksi, esimerkiksi ”is never set”. Yhtä tapausta koskevat viestit ovat yksikössä"
+  ]
+ },
+ {
+  "version": "1.51.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Meldungen: Für die markierten Entwürfe lassen sich lokales Modell und Prüfer direkt neben den Knöpfen wählen (ohne, lokal, automatisch, Claude). Vorbelegt ist, was bisher galt",
+   "Prüft Claude mit, kommt vorher eine Rückfrage mit der höchsten Anzahl an Anfragen"
+  ],
+  "en": [
+   "Reports: the local model and the checker for the selected drafts can be chosen right next to the buttons (none, local, automatic, Claude). The defaults are what applied before",
+   "If Claude checks as well, a question with the maximum number of requests comes first"
+  ],
+  "fi": [
+   "Ilmoitukset: valittujen luonnosten paikallisen mallin ja tarkistajan voi valita suoraan painikkeiden vierestä (ei mitään, paikallinen, automaattinen, Claude). Oletuksena on entinen toiminta",
+   "Jos Claude tarkistaa, ensin kysytään lupa ja kerrotaan pyyntöjen enimmäismäärä"
+  ]
+ },
+ {
+  "version": "1.50.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Alle Tabellen sortieren per Klick auf die Überschrift: aufsteigend ▲, absteigend ▼, beim dritten Klick wieder wie vorher. Zahlen, Größen und Daten nach ihrem Wert, in Gruppen innerhalb der Gruppe",
+   "Buchstaben tippen springt in der Liste zum ersten passenden Eintrag, mehrere schnell getippte zählen zusammen („th_“)",
+   "Strg + F sucht in jedem Textfeld, z. B. in den Fundstellen: alle Treffer markiert, Eingabe weiter, Umschalt + Eingabe zurück, Esc schließt. „Ähnliche Fehler suchen“ hat ein Suchfeld"
+  ],
+  "en": [
+   "Every table can be sorted by clicking a heading: ascending ▲, descending ▼, and back to the original order with the third click. Numbers, sizes and dates by value, grouped lists within the group",
+   "Typing letters jumps to the first matching entry in a list; several typed quickly count together (“th_”)",
+   "Ctrl + F searches any text box, for example the places found: all matches marked, Enter for next, Shift + Enter for previous, Esc closes. “Find similar bugs” has a search field"
+  ],
+  "fi": [
+   "Jokaisen taulukon voi lajitella napsauttamalla otsikkoa: nouseva ▲, laskeva ▼ ja kolmannella napsautuksella alkuperäinen järjestys. Luvut, koot ja päivämäärät arvon mukaan, ryhmitellyissä luetteloissa ryhmän sisällä",
+   "Kirjainten kirjoittaminen siirtyy luettelon ensimmäiseen sopivaan kohtaan; useat nopeasti kirjoitetut lasketaan yhteen (”th_”)",
+   "Ctrl + F etsii mistä tahansa tekstikentästä, esimerkiksi löydetyistä kohdista: kaikki osumat merkitään, Enter seuraava, Vaihto + Enter edellinen, Esc sulkee. ”Etsi samanlaisia vikoja” -ikkunassa on hakukenttä"
+  ]
+ },
+ {
+  "version": "1.49.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Vor jeder Anfrage an Claude kommt eine Rückfrage mit der höchsten Anzahl, auch bei „Fragen“ und wenn „automatisch“ an Claude weitergibt. Abschaltbar mit „Nicht mehr fragen“ und unter ⚙ Einstellungen",
+   "Ist das Kontingent aufgebraucht, steht das verständlich da, mit der Uhrzeit, ab der es weitergeht, falls Claude Code sie nennt. Die getippte Frage bleibt stehen",
+   "Eine fertige lokale Analyse geht nicht mehr verloren, wenn Claude danach nicht prüfen kann"
+  ],
+  "en": [
+   "Every request to Claude is preceded by a question stating the maximum number, also for “Ask” and when “automatic” hands over to Claude. Can be switched off with “Do not ask again” and under ⚙ Settings",
+   "If the quota is used up, this is stated clearly, with the time from which it continues if Claude Code gives one. The typed question stays in place",
+   "A finished local analysis is no longer lost if Claude cannot check it afterwards"
+  ],
+  "fi": [
+   "Ennen jokaista pyyntöä Claudelle kysytään lupa ja kerrotaan enimmäismäärä, myös kohdassa ”Kysy” ja kun ”automaattinen” siirtää Claudelle. Voi poistaa käytöstä valinnalla ”Älä kysy enää” ja kohdassa ⚙ Asetukset",
+   "Jos kiintiö on käytetty, se kerrotaan selvästi, ja myös kellonaika, josta voi jatkaa, jos Claude Code sen ilmoittaa. Kirjoitettu kysymys säilyy",
+   "Valmis paikallinen analyysi ei enää katoa, jos Claude ei voi tarkistaa sitä"
+  ]
+ },
+ {
+  "version": "1.48.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Testplan: „Nein, Fehler“ legt einen Entwurf an, mit Uhrzeit, Bild aus der Zwischenablage und neuestem Spielstand. Der offene Fall bleibt unberührt, analysiert wird nichts",
+   "Testplan: „↗ Entwurf öffnen“ führt zum Entwurf. Spätere Notizen kommen dort noch an, solange du seine Beschreibung nicht selbst geändert hast"
+  ],
+  "en": [
+   "Test plan: “No, a bug” creates a draft with the time, the picture from the clipboard and the latest save. The open case stays untouched and nothing is analysed",
+   "Test plan: “↗ Open draft” takes you to the draft. Later notes still reach it as long as you have not changed its description yourself"
+  ],
+  "fi": [
+   "Testaussuunnitelma: ”Ei, virhe” luo luonnoksen, jossa on kellonaika, leikepöydän kuva ja uusin tallennus. Avoin tapaus pysyy koskemattomana, eikä mitään analysoida",
+   "Testaussuunnitelma: ”↗ Avaa luonnos” vie luonnokseen. Myöhemmät muistiinpanot päätyvät sinne, kunnes muutat kuvausta itse"
+  ]
+ },
+ {
+  "version": "1.47.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: „✅ Testplan“ oben rechts, ein eigenes Fenster mit allem, was in diesem Durchgang zu prüfen ist, sortiert nach Reich, mit Schritten und dem, was richtig wäre",
+   "Große Knöpfe für Touchscreens: „Ja, passt“, „Nein, Fehler“, „Nicht prüfbar“, „Später“. Stand und Notiz werden sofort gespeichert",
+   "Das Fenster merkt sich Monitor, Lage und Größe und bleibt auf Wunsch im Vordergrund. Punkte lassen sich eintippen oder aus einer Textdatei einlesen"
+  ],
+  "en": [
+   "New: “✅ Test plan” at the top right, a separate window with everything to be tested in this playthrough, sorted by empire, with steps and the expected result",
+   "Large buttons for touch screens: “Yes, fine”, “No, a bug”, “Cannot be tested”, “Later”. State and note are saved at once",
+   "The window remembers monitor, position and size and stays on top if you like. Items can be typed in or read from a text file"
+  ],
+  "fi": [
+   "Uutta: ”✅ Testaussuunnitelma” oikeassa yläkulmassa, erillinen ikkuna, jossa on kaikki tällä pelikerralla testattava valtakunnittain, vaiheineen ja odotettuine tuloksineen",
+   "Suuret painikkeet kosketusnäytölle: ”Kyllä, kunnossa”, ”Ei, virhe”, ”Ei testattavissa”, ”Myöhemmin”. Tila ja muistiinpano tallentuvat heti",
+   "Ikkuna muistaa näytön, sijainnin ja koon ja pysyy halutessasi päällimmäisenä. Kohdat voi kirjoittaa tai lukea tekstitiedostosta"
+  ]
+ },
+ {
+  "version": "1.46.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neues Ablauf-Protokoll je Programmlauf im Ordner debug\\_laeufe: Knöpfe, Haken, Filter, markierte Zeilen, Fenster mit Antwort und wie viele Zeilen eine Liste danach zeigt. Getippter Text steht nie darin, nur Feld und Länge",
+   "Fehler behoben: Der Debug-Ordner eines neuen Falls konnte den Titel des vorigen tragen",
+   "Meldungen anderer Reiter landen nicht mehr im Protokoll des offenen Falls"
+  ],
+  "en": [
+   "New activity log for each run in the folder debug\\_laeufe: buttons, tick boxes, filters, selected rows, windows with the answer, and how many rows a list shows afterwards. Typed text is never recorded, only the field and its length",
+   "Fixed: the debug folder of a new case could carry the title of the previous one",
+   "Messages from other tabs no longer end up in the log of the open case"
+  ],
+  "fi": [
+   "Uusi käyttöloki jokaisesta käynnistyksestä kansiossa debug\\_laeufe: painikkeet, valintaruudut, suodattimet, valitut rivit, ikkunat vastauksineen ja montako riviä luettelo sen jälkeen näyttää. Kirjoitettua tekstiä ei tallenneta, vain kenttä ja pituus",
+   "Korjattu: uuden tapauksen debug-kansio saattoi saada edellisen tapauksen otsikon",
+   "Muiden välilehtien viestit eivät enää päädy avoimen tapauksen lokiin"
+  ]
+ },
+ {
+  "version": "1.45.1",
+  "datum": "24.12.2026",
+  "de": [
+   "Fehler behoben: „Laden“ in der Fehlersuche speichert vorher den offenen Fall, bisher ging dabei getippter Text verloren",
+   "Fehler behoben: Antworten der KI, der Suche und der Übersetzung landen immer in dem Fall, für den sie gestartet wurden, auch wenn inzwischen ein anderer offen ist",
+   "Der offene Fall wird kurz nach dem Tippen von selbst gespeichert. Jedes ausgefüllte Feld zählt, von selbst Vorbelegtes nicht"
+  ],
+  "en": [
+   "Fixed: “Load” on the bug hunting page now saves the open case first; typed text used to get lost",
+   "Fixed: answers from the AI, the search and the translation always end up in the case they were started for, even if another one is open by then",
+   "The open case is saved by itself shortly after typing. Every field you fill in counts, prefilled ones do not"
+  ],
+  "fi": [
+   "Korjattu: virheen etsinnän ”Lataa” tallentaa ensin avoimen tapauksen; aiemmin kirjoitettu teksti katosi",
+   "Korjattu: tekoälyn, haun ja käännöksen vastaukset päätyvät aina siihen tapaukseen, jota varten ne käynnistettiin, vaikka toinen olisi jo avoinna",
+   "Avoin tapaus tallentuu itsestään pian kirjoittamisen jälkeen. Jokainen täytetty kenttä lasketaan, valmiiksi täytetyt eivät"
+  ]
+ },
+ {
   "version": "1.45.0",
   "datum": "24.12.2026",
   "de": [

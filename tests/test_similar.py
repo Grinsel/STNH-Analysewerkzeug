@@ -98,6 +98,15 @@ class Find(unittest.TestCase):
         similar.mark_known(groups, index.all())
         self.assertTrue(all(g.known for g in groups))                # zweiter Lauf: nichts Neues
 
+    def test_known_by_name_in_the_description_only(self):
+        g = lambda n: similar.Group([n], [similar.Place("STH_mia_event.5.name", "x", "l.yml:1", [n])])
+        with tempfile.TemporaryDirectory() as d:
+            for i, desc in enumerate(("TH_mia_fleet_1", "Die Flotte fehlt")):
+                (Path(d) / f"2026-12-24_00000{i}.json").write_text(json.dumps({"title": desc, "desc": desc, "status": "Entwurf"}), encoding="utf-8")
+            groups = [g("TH_mia_fleet_1"), g("TH_mia_fleet"), g("fleet")]
+            similar.mark_known(groups, cases.CaseIndex(Path(d)).all())
+        self.assertEqual([x.known for x in groups], ["TH_mia_fleet_1 (Entwurf)", "", ""])
+
 
 class InTheTool(AppCase):
     def test_kept_when_opened_and_deleted_together(self):

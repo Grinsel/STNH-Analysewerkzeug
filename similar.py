@@ -223,7 +223,9 @@ def mark_known(groups: list[Group], known: list) -> None:
     """„Schon gemeldet?“: eigene Fälle zum selben Ziel, Event oder Text."""
     for g in groups:
         names = g.ids() | {p.key.lower(): p.key for p in g.places}
-        found = cs.earlier(names, [c for c in known if not c.kind], "")
+        own = [c for c in known if not c.kind]
+        found = cs.earlier(names, own, "") or [(c, []) for c in sorted(own, key=lambda c: c.status in ("", "Entwurf"))      # steht nur als Name in der Beschreibung
+                                               if any("_" in n and n.lower() in c.words for n in g.names)]
         g.known = f"{found[0][0].title[:60]} ({found[0][0].status or 'ohne Status'})" if found else ""
 
 
@@ -292,6 +294,12 @@ class Window(tk.Toplevel):
         if case_text.strip() and not fits(case_text):
             app._wrapped(ttk.Label(f, foreground=app.pal["warn"], text="Der offene Fall sieht nach einer anderen Fehlerart aus. Gesucht werden zurzeit nur leere Platzhalter in Texten."
                                    )).pack(fill="x", pady=(4, 0))
+        find = ttk.Frame(f)
+        find.pack(fill="x", pady=(8, 4))
+        ttk.Label(find, text="Suche:").pack(side="left")
+        self.var_search = tk.StringVar()
+        ttk.Entry(find, textvariable=self.var_search, width=34).pack(side="left", padx=4)
+        self.var_search.trace_add("write", lambda *_: self.fill())
         row = ttk.Frame(f)
         row.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn = ttk.Button(row, text="Entwürfe anlegen", style="Accent.TButton", command=self.make, state="disabled")
@@ -328,7 +336,7 @@ class Window(tk.Toplevel):
 
     def _done(self, groups: list[Group]):
         app = self.app
-        app._set_busy(False, f"Ähnliche Fehler: {len(groups)} Verdachtsfälle.")
+        app._set_busy(False, "Ähnliche Fehler: 1 Verdachtsfall." if len(groups) == 1 else f"Ähnliche Fehler: {len(groups)} Verdachtsfälle.")
         if self.winfo_exists():
             app.refresh_cases()
             mark_known(groups, app.known_cases)
@@ -346,12 +354,22 @@ class Window(tk.Toplevel):
         like = next(iter(g.like.values()), "")
         return tr(f"ähnlich: {like}") if like else ""
 
+    def fits(self, g: Group) -> bool:
+        """Kommen alle gesuchten Wörter in Namen, Texten, Events oder Hinweisen vor?"""
+        text = " ".join([*g.names, *g.events, *(f"{p.key} {p.loc} {p.script}" for p in g.places), self.hint(g), g.known]).lower()
+        return all(w in text for w in self.var_search.get().lower().split())
+
     def fill(self):
+        """Was gerade nicht zu sehen ist, ist auch nicht ausgewählt."""
+        chosen = self.tree.selection()
         self.tree.delete(*self.tree.get_children())
         for i, g in enumerate(self.groups):
+            if not self.fits(g):
+                continue
             more = lambda items: ", ".join(items[:1]) + (f"  (+{len(items) - 1})" if len(items) > 1 else "")
             self.tree.insert("", "end", iid=str(i), tags=("off",) if g.known or g.harmless else (),
                              values=(more(g.names), len(g.places), more(g.events or [p.key for p in g.places]), self.hint(g), g.known))
+        self.tree.selection_set([i for i in chosen if self.tree.exists(i)])
         self.show()
 
     def chosen(self) -> list[Group]:
@@ -359,7 +377,7 @@ class Window(tk.Toplevel):
 
     def pick_all(self):
         """Ohne Bekanntes und ohne vermutlich Harmloses."""
-        self.tree.selection_set([str(i) for i, g in enumerate(self.groups) if not g.known and not g.harmless])
+        self.tree.selection_set([i for i in self.tree.get_children() if not (g := self.groups[int(i)]).known and not g.harmless])
 
     def show(self):
         new, sel = self.chosen(), [self.groups[int(i)] for i in self.tree.selection()]
@@ -382,4 +400,5 @@ class Window(tk.Toplevel):
         self.destroy()
         app.refresh_cases()
         app.cases_page.show_auto(ids)
-        app.var_info.set(f"{len(ids)} Entwürfe angelegt. Prüfen: unter „Meldungen“ markiert lassen und „Lokal analysieren“ klicken.")
+        app.var_info.set("1 Entwurf angelegt. Prüfen: unter „Meldungen“ markiert lassen und „Lokal analysieren“ klicken." if len(ids) == 1 else
+                         f"{len(ids)} Entwürfe angelegt. Prüfen: unter „Meldungen“ markiert lassen und „Lokal analysieren“ klicken.")

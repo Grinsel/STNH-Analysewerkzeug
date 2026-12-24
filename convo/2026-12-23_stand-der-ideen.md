@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Grinsel: Punkte unter „Als Nächstes“ der Reihe nach)
+Status: offen (Spock: testen und entscheiden, was als Nächstes kommt)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,15 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-| Nr. | Punkt | Was | Stand |
-|---|---|---|---|
-| 1 | Fehler | Getippter Text geht verloren oder landet im falschen Fall | freigegeben, siehe unten |
-| 2 | G47 | Debug-Protokoll: jede Bedienung festhalten, Ordner richtig benennen | freigegeben, siehe unten |
-| 3 | G38 | Testplan als eigenes Fenster für den zweiten oder dritten Monitor | freigegeben, siehe unten |
-| 4 | G39 + G40 | KI-Kosten: Rückfrage vor jeder Anfrage, die Kontingent kostet, abschaltbar; klare Meldung, wenn es aufgebraucht ist | freigegeben, siehe unten |
-| 5 | G48 + G49 | Alle Tabellen sortieren und per Buchstabe springen; Suche mit Strg + F in langen Texten | freigegeben, siehe unten |
-| 6 | G41 | „Meldungen“: Modell und Prüfer für die markierten Entwürfe wählen | freigegeben, siehe unten |
-| 7 | Kleinigkeiten | vier kleine Fehler aus den Tests | freigegeben, siehe Auftrag |
+Zurzeit nichts. Spock gibt neue Punkte frei.
 
 ### Später
 
@@ -123,6 +115,13 @@ Verworfenem immer mit Grund.
 | G29 | Nummerierte Schritte in der Fehlersuche, der nächste ist hervorgehoben | 1.43.0 |
 | G31 | Mehrere Entwürfe nacheinander analysieren: lokal vorsortieren, dann mit einem Klick an Claude | 1.44.0 |
 | G30 | Ähnliche Fehler suchen: Platzhalter ohne gespeichertes Ziel, Funde werden auf Wunsch zu Entwürfen | 1.45.0 |
+| Fehler | Kein getippter Text geht verloren, Antworten landen immer im richtigen Fall | 1.45.1 |
+| G47 | Debug-Protokoll: jede Bedienung je Programmlauf, getrennt von den Fällen; Debug-Ordner mit eigenem Titel | 1.46.0 |
+| G38 | Testplan als eigenes Fenster für einen anderen Monitor; „Nein, Fehler“ legt einen Entwurf mit Bild und Spielstand an | 1.47.0, 1.48.0 |
+| G39 + G40 | KI-Kosten: Rückfrage vor jeder Anfrage an Claude, abschaltbar; klare Meldung bei leerem Kontingent | 1.49.0 |
+| G48 + G49 | Alle Tabellen sortieren und per Buchstabe springen; Strg + F in jedem Textfeld | 1.50.0 |
+| G41 | „Meldungen“: Modell und Prüfer für die markierten Entwürfe wählen | 1.51.0 |
+| Kleinigkeiten | „Schon gemeldet?“ findet Namen in der Beschreibung; Einzahl; mehr Wörter für „fehlt“; Hinweis bei Modellen, die nicht nachsehen können | 1.51.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

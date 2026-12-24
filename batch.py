@@ -12,9 +12,10 @@ import tkinter as tk
 from tkinter import ttk
 
 import cases as cs
+import costs
 from lang import tr
 
-QUOTA = re.compile(r"\b(?:limit|quota|credit|billing|log ?in|authenticat\w*|401|429|529)|überlastet|nicht gefunden|nicht erreichbar", re.I)
+QUOTA = re.compile(r"\b(?:Kontingent|limit|quota|credit|billing|log ?in|authenticat\w*|401|429|529)|überlastet|nicht gefunden|nicht erreichbar", re.I)
 
 
 def split(chosen: list[cs.Case], engine: str, edition: str) -> tuple[list[cs.Case], list[tuple[cs.Case, str]]]:
@@ -32,19 +33,24 @@ def split(chosen: list[cs.Case], engine: str, edition: str) -> tuple[list[cs.Cas
     return todo, skipped
 
 
-def question(todo: list[cs.Case], skipped: list) -> str:
-    """Rückfrage vor Claude: Anzahl und Titel."""
-    lines = [f"{len(todo)} Entwürfe nacheinander von Claude analysieren lassen?", ""] + [f"• {c.day} – {c.title[:70]}" for c in todo[:10]]
-    lines += [f"… und {len(todo) - 10} weitere Fälle"] if len(todo) > 10 else []
-    lines += ["", "Je Entwurf geht eine Anfrage an Claude, ohne Gegenprüfung. Das kostet Kontingent."]
-    return "\n".join(lines + ([f"Übersprungen werden {len(skipped)} markierte Fälle."] if skipped else []))
+def question(todo: list[cs.Case], skipped: list, check: int = 0) -> str:
+    """Rückfrage vor Claude: Anzahl und Titel. check: Claude prüft nur, höchstens so oft je Entwurf."""
+    one = len(todo) == 1
+    lines = [("1 Entwurf lokal analysieren und Claude prüfen lassen?" if one else f"{len(todo)} Entwürfe lokal analysieren und Claude prüfen lassen?") if check else
+             "1 Entwurf von Claude analysieren lassen?" if one else f"{len(todo)} Entwürfe nacheinander von Claude analysieren lassen?", ""] + [f"• {c.day} – {c.title[:70]}" for c in todo[:10]]
+    lines += [cs.more_cases(len(todo) - 10)] if len(todo) > 10 else []
+    lines += ["", (costs.text(1) if check * len(todo) == 1 else costs.text(check * len(todo))) if check else
+              "Je Entwurf geht eine Anfrage an Claude, ohne Gegenprüfung. Das kostet Kontingent."]
+    return "\n".join(lines + (["Übersprungen wird 1 markierter Fall." if len(skipped) == 1 else f"Übersprungen werden {len(skipped)} markierte Fälle."] if skipped else []))
 
 
 class Batch(tk.Toplevel):
     """Fortschrittsfenster und Ablauf. Startet sofort."""
 
-    def __init__(self, app, todo: list[cs.Case], skipped: list, engine: str, finished=lambda rest, unclear: None):
+    def __init__(self, app, todo: list[cs.Case], skipped: list, engine: str, finished=lambda rest, unclear: None, review: str = "", model: str = ""):
+        """review: Prüfer, leer = ohne. model: lokales Modell nur für diese Reihe, leer = das eingestellte."""
         super().__init__(app)
+        self.review, self.model, self.model_before = review, model, app.cmb_model.get()
         self.app, self.engine, self.finished = app, engine, finished
         self.todo, self.pos, self.stop, self.step, self.over = todo, -1, False, "next", False
         self.done: dict[str, str] = {}                      # Fall -> Ergebnis
@@ -66,7 +72,7 @@ class Batch(tk.Toplevel):
         self.btn = ttk.Button(row, text="⏹ Nach diesem Fall anhalten", command=self.halt)
         self.btn.pack(side="right")
         ttk.Label(row, textvariable=self.var_now, style="Muted.TLabel").pack(side="left")
-        self.list = app._tree(f, (("title", "Titel", 460, True), ("result", "Ergebnis", 230, True)))
+        self.list = app._tree(f, (("title", "Titel", 460, True), ("result", "Ergebnis", 230, True)), sort=False)
         for c in todo:
             self.list.insert("", "end", iid=c.id, values=(c.title, ""))
         for c, why in skipped:
@@ -75,6 +81,8 @@ class Batch(tk.Toplevel):
         self.protocol("WM_DELETE_WINDOW", self.halt)
         self._keep()
         app.batch = self
+        if model:
+            app.cmb_model.set(model)
         try:
             self.grab_set()
         except tk.TclError:                                  # Fenster noch nicht zu sehen
@@ -155,7 +163,7 @@ class Batch(tk.Toplevel):
         self.step = "result"
         if not self.error:
             self.app._result = ""
-            self.app.analyse_bug(self.engine, review="lokal" if self.engine == "ollama" else "")
+            self.app.analyse_bug(self.engine, review=self.review)
 
     def _result(self):
         c, got = self.todo[self.pos], self.app._result
@@ -167,6 +175,8 @@ class Batch(tk.Toplevel):
                 self.stop = True                             # bei den übrigen ginge es genauso schief
         else:
             self.done[c.id], self.row = got, 0
+            if QUOTA.search(self.app._ai_note):              # Claude kann nicht mehr prüfen, die Analyse selbst ist gespeichert
+                self.stop = True
             self.list.set(c.id, "result", tr(got))
         self.bar.configure(value=self.pos + 1)
         self.step = "next"
@@ -174,6 +184,10 @@ class Batch(tk.Toplevel):
     def _finish(self):
         self.over = True
         self.app.batch = None
+        if self.model and self.model != self.model_before:   # oben rechts steht wieder das eigene
+            self.app.cmb_model.set(self.model_before)
+            self.app.cfg["ollama_model"] = self.model_before
+            self.app.save_cfg()
         self.grab_release()
         self._give_back()
         rest = [c.id for c in self.todo if c.id not in self.done]

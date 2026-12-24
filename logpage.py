@@ -9,6 +9,7 @@ from tkinter import ttk, messagebox
 import bugsearch
 import errorlog as el
 import report as rp
+import tables
 from emptyhint import EmptyHint
 from lang import tr
 
@@ -18,6 +19,7 @@ def search_places(app, refs: list[tuple[str, int]], facts: list[str], head: str,
     mod, game = app._paths()
     app.main.select(app.page_bug)
     app._set_busy(True, "Suche die Skriptstellen …")
+    case = app.case_id()
 
     def work():
         try:
@@ -34,7 +36,7 @@ def search_places(app, refs: list[tuple[str, int]], facts: list[str], head: str,
                                  + "\n(Datei nicht in common/, events/ oder interface/ der Mod, vermutlich Vanilla)" * (f not in s.lines))
             app._dep_events = []
             ctx = bugsearch.build_context_text("", [], [], s, event_part="\n".join(parts), facts=facts)
-            app.q.put(("bug_done", ([], hits, ctx, facts, None)))
+            app.q.put(("for_case", (case, "bug_done", ([], hits, ctx, facts, None))))
         except Exception as exc:  # noqa: BLE001
             app.q.put(("error", f"Suche fehlgeschlagen: {exc}"))
     threading.Thread(target=work, daemon=True).start()
@@ -76,6 +78,7 @@ class LogPage:
         self.tree.configure(yscrollcommand=sb.set)
         self.tree.pack(side="left", fill="both", expand=True)
         sb.pack(side="left", fill="y")
+        tables.Table(self.tree)
         self.hint = EmptyHint(self.tree, self.var_new, self.fill)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         self.txt = app._textbox(pan, height=9)
@@ -171,7 +174,7 @@ class LogPage:
                                            values=(e.count, "●" if res.is_new(e) else "", self._place(e), self._case_of([e])))
                     self.rows[sub] = (g, [e])
         if res.gone and not self.var_place.get():
-            iid = self.tree.insert("", "end", text=tr(f"Nicht mehr aufgetreten seit {res.base}"), values=(len(res.gone), "", "", ""))
+            iid = self.tree.insert("", "end", text=tr(f"Nicht mehr aufgetreten seit {res.base}"), tags=(tables.LAST,), values=(len(res.gone), "", "", ""))
             for t in res.gone[:300]:
                 self.tree.insert(iid, "end", text=t.split("\n")[0])
 

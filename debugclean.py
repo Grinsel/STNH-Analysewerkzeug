@@ -17,6 +17,7 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 
 import lang
+import tables
 import winhelp
 from lang import tr
 
@@ -102,8 +103,8 @@ class Window(tk.Toplevel):
         self.lbl = ttk.Label(f, style="Muted.TLabel", text="Lese Ordner …")
         self.lbl.pack(side="bottom", anchor="w", pady=(6, 0))
         self.tree = app._tree(f, self.COLUMNS)
-        for c, *_ in self.COLUMNS:
-            self.tree.heading(c, command=lambda c=c: self.sort_by(c))
+        self.tree.table.own = self.sort_by
+        self.tree.table.show(self._sort)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.count())
         self.bind("<Escape>", lambda e: self.destroy())
         app.apply_theme()
@@ -132,8 +133,11 @@ class Window(tk.Toplevel):
         self.count()
 
     def sort_by(self, col: str):
-        self._sort = (col, not self._sort[1] if self._sort[0] == col else col != "title")
+        chosen = [self.rows[int(i)] for i in self.tree.selection()]
+        self._sort = tables.turn(col, self._sort, ("day", True))
+        self.tree.table.show(self._sort)
         self.fill()
+        self.tree.selection_set([str(i) for i, f in enumerate(self.rows) if f in chosen])
 
     def chosen(self) -> list[Folder]:
         return [f for i in self.tree.selection() if not (f := self.rows[int(i)]).open]

@@ -1,0 +1,619 @@
+"""
+Testplan: Was ist in diesem Durchgang noch zu prüfen? Eigenes Fenster, zum Beispiel für einen Touchscreen neben dem Spiel.
+
+  parse / merge   Textliste einlesen („[ ] 1.2 Handel“, darunter eingerückt die Beschreibung), Stand und Notizen bleiben dabei erhalten
+  Plan            die Punkte in testplan.json, jede Änderung wird sofort gespeichert
+  place           gemerkte Lage des Fensters, oder der Hauptmonitor, wenn der Monitor fehlt
+  draft           Entwurf aus einem Punkt mit Fehler
+  Window          Liste nach Reich, darunter Schritte, was richtig wäre, Notiz und große Knöpfe
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import threading
+import time
+import tkinter as tk
+from pathlib import Path
+from tkinter import filedialog, messagebox, ttk
+
+import caseflow
+import cases as cs
+import report as rp
+import winhelp
+from lang import tr
+from tips import tip
+
+OPEN, OK, BUG, SKIP, LATER = "offen", "ok", "fehler", "nicht", "später"
+STATES = {OPEN: "offen", OK: "✓ in Ordnung", BUG: "✗ Fehler", SKIP: "– nicht prüfbar", LATER: "⏳ später"}
+TODO = (OPEN, LATER)
+NO_EMPIRE = "Ohne Reich"
+FIELDS = ("no", "title", "empire", "steps", "expect")
+
+POINT = re.compile(r"\s*[-*•]?\s*\[([ xX])\]\s*(.*)")
+NUMBER = re.compile(r"((?:[A-Za-z]{1,2})?\d+(?:\.\d+)*[a-z]?)[.):]?\s+(.+)")
+KEY = re.compile(r"(Richtig(?: wäre)?|Erwartet|Reich|Notiz)\s*:\s*(.*)", re.I)
+RULE = re.compile(r"[=\-_*~#\s]*")
+
+
+# --------------------------------------------------------------------------
+# Textliste
+# --------------------------------------------------------------------------
+
+def parse(text: str) -> tuple[list[dict], dict[str, str]]:
+    """(Punkte, Text je Überschrift). Überschrift ist die letzte Zeile vor einem Punkt, die nicht eingerückt ist. Was sonst dazwischen steht,
+    bleibt als Text bei ihr."""
+    points, notes, head, loose, now, key = [], {}, "", [], None, ""
+
+    def close():
+        """Freie Zeilen seit dem letzten Punkt: Überschrift und Text."""
+        nonlocal head, loose
+        lines = [x for x in loose if x.strip()]
+        if lines:
+            clean = lambda x: x.strip().strip("#=*").strip().rstrip(":")
+            head = clean(next((x for x in reversed(lines) if _loud(x)), lines[-1]))
+            rest = "\n".join(x.rstrip() for x in lines if clean(x) != head)
+            notes[head] = "\n".join(x for x in (notes.get(head, ""), rest) if x)
+        loose = []
+    for raw in text.replace("\t", "    ").splitlines():
+        line = raw.strip()
+        if m := POINT.fullmatch(raw):
+            close()
+            n = NUMBER.fullmatch(m.group(2).strip())
+            now = {"no": n.group(1) if n else "", "title": n.group(2).strip() if n else m.group(2).strip(), "empire": "", "head": head, "steps": "", "expect": "",
+                   "note": "", "state": OPEN if m.group(1) == " " else OK}
+            points.append(now)
+            key = "steps"
+        elif now is not None and line and raw[0] == " ":
+            if k := KEY.fullmatch(line):
+                key = {"r": "expect", "e": "expect", "n": "note"}[k.group(1)[0].lower()] if k.group(1).lower() != "reich" else "empire"
+                line = k.group(2)
+            if key == "empire":
+                now["empire"], key = line, "steps"
+            else:
+                now[key] = f"{now[key]}\n{line}".strip()
+        elif not line:
+            key = "steps" if now else key                    # nach einer Leerzeile gehört Eingerücktes wieder zur Beschreibung
+        elif not RULE.fullmatch(line):
+            now = None
+            loose.append(raw)
+    close()
+    return points, {h: t for h, t in notes.items() if t or not any(p["head"] == h for p in points)}
+
+
+def _loud(line: str) -> bool:
+    """Sieht die Zeile nach einer Überschrift aus?"""
+    s = line.strip()
+    return s.startswith(("#", "=")) or s.endswith(":") or (s.isupper() and len(s) > 3)
+
+
+def read_text(path: Path) -> str:
+    raw = Path(path).read_bytes()
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return raw.decode("utf-16")
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:                                # älterer Editor
+        return raw.decode("cp1252", "replace")
+
+
+# --------------------------------------------------------------------------
+# Punkte
+# --------------------------------------------------------------------------
+
+class Plan:
+    def __init__(self, file: Path):
+        self.file = Path(file)
+        self.points: list[dict] = []
+        self.texts: dict[str, str] = {}                      # Überschrift -> Text, der zu keinem Punkt gehört
+        self.broken = ""
+        if self.file.is_file():
+            try:
+                d = json.loads(self.file.read_text(encoding="utf-8"))
+                self.points = [{k: str(p.get(k) or "") for k in (*FIELDS, "head", "note", "state", "when", "case", "made", "id")} for p in d["points"]]
+                self.texts = {str(k): str(v) for k, v in d.get("texts", {}).items()}
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                keep = self.file.with_name(f"testplan_defekt_{time.strftime('%Y%m%d_%H%M%S')}.json")
+                try:                                         # nie überschreiben, was sich nicht lesen ließ
+                    self.file.replace(keep)
+                except OSError:
+                    keep = self.file
+                self.broken = keep.name
+        for p in self.points:
+            p["state"] = p["state"] if p["state"] in STATES else OPEN
+        self._number()
+
+    def _number(self):
+        used = [int(p["id"]) for p in self.points if p.get("id", "").isdigit()]
+        n = max(used, default=0)
+        for p in self.points:
+            if not p.get("id"):
+                n += 1
+                p["id"] = str(n)
+
+    def save(self):
+        caseflow.write(self.file, {"points": self.points, "texts": self.texts})
+
+    def get(self, pid: str) -> dict | None:
+        return next((p for p in self.points if p["id"] == pid), None)
+
+    def add(self, **fields) -> dict:
+        p = {k: "" for k in (*FIELDS, "head", "note", "when", "case", "made", "id")} | {"state": OPEN} | fields
+        self.points.append(p)
+        self._number()
+        return p
+
+    def merge(self, points: list[dict], texts: dict[str, str]) -> tuple[int, int]:
+        """(neu, geändert). Derselbe Punkt (Nummer und Titel) behält Stand und Notiz, nichts wird gelöscht."""
+        same = lambda p: (p["no"].lower(), p["title"].lower())
+        have, new, changed = {}, 0, 0
+        for p in self.points:
+            have.setdefault(same(p), p)
+        for p in points:
+            old = have.get(same(p))
+            if not old:
+                have[same(p)] = self.add(**p)
+                new += 1
+                continue
+            fresh = {k: p[k] for k in ("empire", "head", "steps", "expect") if p[k]}
+            if any(old[k] != v for k, v in fresh.items()):
+                old.update(fresh)
+                changed += 1
+        self.texts.update(texts)
+        self.save()
+        return new, changed
+
+    def groups(self) -> list[tuple[str, list[dict]]]:
+        """Nach Reich, ohne Reich nach Überschrift, in der Reihenfolge der Liste. „Ohne Reich“ steht am Ende."""
+        out: dict[str, list[dict]] = {t: [] for t in self.texts}
+        for p in self.points:
+            out.setdefault(p["empire"] or p["head"] or NO_EMPIRE, []).append(p)
+        order = {n: i for i, n in enumerate(dict.fromkeys(p["empire"] or p["head"] or NO_EMPIRE for p in self.points))}
+        return sorted(out.items(), key=lambda g: (g[0] == NO_EMPIRE, order.get(g[0], len(order))))
+
+    def next_after(self, pid: str) -> str:
+        """Nächster offener Punkt in der gezeigten Reihenfolge, danach wieder von vorn, zuletzt die auf später gelegten."""
+        ids = [p["id"] for _, ps in self.groups() for p in ps]
+        i = ids.index(pid) + 1 if pid in ids else 0
+        turn = [self.get(x) for x in ids[i:] + ids[:i] if x != pid]
+        return next((p["id"] for state in TODO for p in turn if p["state"] == state), "")
+
+
+# --------------------------------------------------------------------------
+# Entwurf
+# --------------------------------------------------------------------------
+
+def describe(p: dict) -> str:
+    """Beschreibung für die Fehlersuche."""
+    return "\n".join(x for x in (f"Testpunkt {p['no']} {p['title']}".replace("  ", " "), p["steps"], f"Richtig wäre: {p['expect']}" if p["expect"] else "",
+                                 f"Im Spiel: {p['note']}" if p["note"] else "") if x)
+
+
+def draft(p: dict, when: str, version: str, game: str, edition: str, system: str) -> dict:
+    return {"when": when, "title": p["title"], "desc": describe(p), "status": "Entwurf",
+            "bugreport": {"edition": edition, "vars": {"title": p["title"][:90], "mod_version": version, "game_version": game, "empire": p["empire"], "system": system},
+                          "txt": {}}}
+
+
+# --------------------------------------------------------------------------
+# Lage des Fensters
+# --------------------------------------------------------------------------
+
+def place(geometry: str, monitors: list, size: tuple[int, int]) -> str:
+    """Gemerkte Lage, wenn die Titelleiste dort noch auf einem Monitor zu sehen ist, sonst mitten auf dem Hauptmonitor."""
+    m = re.fullmatch(r"(\d+)x(\d+)\+(-?\d+)\+(-?\d+)", geometry or "")
+    w, h = (int(m.group(1)), int(m.group(2))) if m else size
+    if m:
+        x, y = int(m.group(3)), int(m.group(4))
+        if not monitors or any(a <= x + w // 2 < c and b - 10 <= y < d - 40 for a, b, c, d, _ in monitors):
+            return geometry
+    if not monitors:
+        return f"{w}x{h}"
+    a, b, c, d, _ = monitors[0]
+    w, h = min(w, c - a), min(h, d - b - 40)
+    return f"{w}x{h}+{a + (c - a - w) // 2}+{b + (d - b - 40 - h) // 2}"
+
+
+# --------------------------------------------------------------------------
+# Fenster
+# --------------------------------------------------------------------------
+
+class Window(tk.Toplevel):
+    """Nicht an das Hauptfenster gebunden: Es bleibt stehen, wenn das Werkzeug verkleinert ist."""
+
+    ANSWERS = ((OK, "✓  Ja, passt"), (BUG, "✗  Nein, Fehler"), (SKIP, "–  Nicht prüfbar"), (LATER, "⏳  Später"))
+
+    def __init__(self, app, plan: Plan):
+        super().__init__(app)
+        self.app, self.plan = app, plan
+        app._testplan = self                                 # apply_theme färbt auch diese Liste
+        self.now, self._job, self._filling = "", None, False
+        self.title("Testplan")
+        s = app.scale
+        self.minsize(int(540 * s), int(640 * s))
+        geo = app.cfg.get("testplan_window", "")
+        self.geometry(place(geo, winhelp.monitors(), (int(760 * s), int(900 * s))))
+        if app.cfg.get("testplan_zoomed") and place(geo, winhelp.monitors(), (1, 1)) == geo:
+            self.after(50, lambda: self.winfo_exists() and self.state("zoomed"))
+        self._seen = None                                    # Lage nach dem Öffnen: Erst eine Änderung von Hand wird gemerkt
+        f = ttk.Frame(self, padding=12)
+        f.pack(fill="both", expand=True)
+
+        top = ttk.Frame(f)
+        top.pack(fill="x", pady=(0, 8))
+        self.var_top = tk.BooleanVar(value=bool(app.cfg.get("testplan_top")))
+        ttk.Checkbutton(top, text="Immer im Vordergrund", variable=self.var_top, command=self.set_top).pack(side="left")
+        self.var_todo = tk.BooleanVar(value=bool(app.cfg.get("testplan_todo")))
+        ttk.Checkbutton(top, text="Nur offene", variable=self.var_todo, command=self.todo_only).pack(side="left", padx=12)
+        ttk.Button(top, text="Aus Datei …", command=self.read_file).pack(side="right")
+        ttk.Button(top, text="＋ Punkt", command=lambda: Edit(self, None)).pack(side="right", padx=6)
+
+        low = ttk.Frame(f)                                   # von unten nach oben, damit die Knöpfe auch in kleinen Fenstern bleiben
+        low.pack(side="bottom", fill="x", pady=(10, 0))
+        self.buttons: dict[str, ttk.Button] = {}
+        for n, (state, text) in enumerate(self.ANSWERS):
+            b = self.buttons[state] = ttk.Button(low, text=text, style="Touch.TButton", command=lambda x=state: self.answer(x))
+            b.grid(row=n // 2, column=n % 2, sticky="nsew", padx=3, pady=3)
+        low.columnconfigure((0, 1), weight=1, uniform="x")
+        self.var_info = tk.StringVar()
+        ttk.Label(f, textvariable=self.var_info, style="Muted.TLabel").pack(side="bottom", anchor="w", pady=(6, 0))
+        self.note = app._textbox(f, height=3, mono=False)
+        self.note.master.pack(side="bottom", fill="x")
+        ttk.Label(f, text="Notiz", style="Head.TLabel").pack(side="bottom", anchor="w", pady=(8, 2))
+        self.note.bind("<<Modified>>", self._typed)
+
+        pan = ttk.PanedWindow(f, orient="vertical")
+        pan.pack(fill="both", expand=True)
+        upper, lower = ttk.Frame(pan), ttk.Frame(pan)
+        pan.add(upper, weight=1)
+        pan.add(lower, weight=1)
+        self.tree = app._tree(upper, (("title", "Punkt", 430, True), ("state", "Stand", 150, False)), sort=False)
+        self.tree.configure(selectmode="browse", style="Touch.Treeview")
+        self.tree.bind("<<TreeviewSelect>>", lambda e: self._chosen())
+        head = ttk.Frame(lower)
+        head.pack(fill="x", pady=(8, 4))
+        tip(ttk.Button(head, text="🗑", width=3, command=self.remove), "Diesen Punkt löschen").pack(side="right")
+        self.btn_case = ttk.Button(head, text="↗ Entwurf öffnen", command=self.open_case)
+        self.btn_edit = ttk.Button(head, text="✎ Ändern", command=lambda: self.now and Edit(self, self.plan.get(self.now)))
+        self.btn_edit.pack(side="right", padx=6)
+        self.lbl = app._wrapped(ttk.Label(head, style="Title.TLabel"))
+        self.lbl.pack(side="left", fill="x", expand=True)
+        self.txt = app._textbox(lower, height=8, mono=False)
+        self.txt.master.pack(fill="both", expand=True)
+        self.txt.configure(font=("Segoe UI", 12))
+        self.txt.tag_configure("right", font=("Segoe UI", 12, "bold"), spacing1=8)
+
+        for t in (self.note, self.txt):
+            t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
+        self.bind("<Configure>", lambda e: e.widget is self and self._moved())
+        self.protocol("WM_DELETE_WINDOW", self.close)
+        self.set_top()
+        app.apply_theme()
+        self.fill()
+        self.after(600, self._settled)
+        if plan.broken:
+            self.var_info.set(f"testplan.json war nicht lesbar und liegt jetzt als {plan.broken} daneben. Es geht mit einer leeren Liste weiter.")
+
+    # ---------- Fenster ----------
+    def set_top(self):
+        self.attributes("-topmost", self.var_top.get())
+        self._option("testplan_top", self.var_top.get())
+
+    def todo_only(self):
+        self._option("testplan_todo", self.var_todo.get())
+        self.fill()
+
+    def _option(self, key: str, value):
+        if self.app.cfg.get(key) != value:
+            self.app.cfg[key] = value
+            self.app.save_cfg()
+
+    def _settled(self):
+        if self.winfo_exists():
+            self._seen = (self.geometry(), self.state())
+
+    def _moved(self):
+        """Lage merken. Ein Fenster, das nur ersatzweise auf dem Hauptmonitor steht, behält seinen gemerkten Platz, bis es jemand verschiebt."""
+        if self._seen and (now := (self.geometry(), self.state())) != self._seen and now[1] != "iconic":
+            self._seen = now
+            self.app.cfg["testplan_zoomed"] = now[1] == "zoomed"
+            self.app.cfg["testplan_window"] = now[0]
+
+    def close(self):
+        self.keep_note()
+        self.app.save_cfg()
+        self.destroy()
+
+    # ---------- Liste ----------
+    def fill(self, choose: str = ""):
+        self._filling = True
+        shut = {self.tree.item(i, "text") for i in self.tree.get_children() if not self.tree.item(i, "open")}
+        self.tree.delete(*self.tree.get_children())
+        ids = []
+        for n, (name, points) in enumerate(self.plan.groups()):
+            shown = [p for p in points if not self.var_todo.get() or p["state"] in TODO or p["id"] == (choose or self.now)]
+            if self.var_todo.get() and not shown:
+                continue
+            left = sum(p["state"] in TODO for p in points)
+            row = self.tree.insert("", "end", iid=f"g{n}", text=name, open=name not in shut, tags=("head",),
+                                   values=(tr(name) if name == NO_EMPIRE else name, (tr(f"{left} offen") if left else tr("fertig")) if points else ""))
+            for p in shown:
+                ids.append(p["id"])
+                self.tree.insert(row, "end", iid=p["id"], tags=(p["state"],), values=("      " + self.name(p), tr(STATES[p["state"]])))
+        self._filling = False
+        want = choose or self.now
+        want = want if want in ids else self.plan.next_after("") if self.plan.next_after("") in ids else ids[0] if ids else ""
+        if want:
+            self.tree.item(self.tree.parent(want), open=True)
+            self.tree.selection_set(want)
+            self.tree.see(want)
+        else:
+            self.show("")
+        done = sum(p["state"] not in TODO for p in self.plan.points)
+        self.var_info.set(f"{done} von {len(self.plan.points)} geprüft, {sum(p['state'] == BUG for p in self.plan.points)} mit Fehler." if self.plan.points else
+                          "Noch leer. Trage einen Punkt ein oder lies eine Textdatei ein, zum Beispiel mit Zeilen wie „[ ] 1.2 Handel“.")
+
+    @staticmethod
+    def name(p: dict) -> str:
+        return f"{p['no']}  {p['title']}".strip()
+
+    def _chosen(self):
+        sel = self.tree.selection()
+        if not self._filling and sel:
+            if sel[0] != self.now or not self.plan.get(sel[0]):
+                self.keep_note()
+            self.show(sel[0])
+
+    def show(self, pid: str):
+        """Punkt zeigen, oder den freien Text einer Überschrift."""
+        p = self.plan.get(pid)
+        self.now = pid if p else ""
+        text = self.plan.texts.get(self.tree.item(pid, "text"), "") if pid and not p else ""
+        self.lbl.configure(text=self.name(p) if p else self.tree.set(pid, "title") if pid else "")
+        self.txt.configure(state="normal")
+        self.app._set_text(self.txt, p["steps"] if p else text)
+        if p and p["expect"]:
+            self.txt.insert("end", ("\n" if p["steps"] else "") + tr("Richtig wäre:") + "\n", "right")
+            self.txt.insert("end", p["expect"])
+        self.txt.configure(state="disabled")
+        self._filling = True
+        self.note.configure(state="normal")
+        self.app._set_text(self.note, p["note"] if p else "")
+        self.note.edit_modified(False)
+        self.note.edit_reset()
+        self._filling = False
+        self.note.configure(state="normal" if p else "disabled")
+        for state, b in self.buttons.items():
+            b.configure(state="normal" if p else "disabled", style="TouchOn.TButton" if p and p["state"] == state else "Touch.TButton")
+        self.btn_edit.configure(state="normal" if p else "disabled")
+        if p and self.case_file(p):
+            self.btn_case.pack(side="right", before=self.btn_edit)
+        else:
+            self.btn_case.pack_forget()
+
+    # ---------- Notiz ----------
+    def _typed(self, _=None):
+        if not self.note.edit_modified():
+            return
+        self.note.edit_modified(False)
+        if self._filling or not self.now:
+            return
+        if self._job:
+            self.after_cancel(self._job)
+        self._job = self.after(500, self.keep_note)
+
+    def keep_note(self):
+        if self._job:
+            self.after_cancel(self._job)
+            self._job = None
+        p, text = self.plan.get(self.now), self.note.get("1.0", "end").strip()
+        if p and p["note"] != text:
+            p["note"] = text
+            self._note_to_case(p)
+            self.save()
+
+    def save(self):
+        try:
+            self.plan.save()
+        except OSError as exc:
+            self.var_info.set(f"Der Testplan ließ sich nicht speichern: {exc}")
+
+    # ---------- Knöpfe ----------
+    def answer(self, state: str):
+        p = self.plan.get(self.now)
+        if not p:
+            return
+        self.keep_note()
+        p["state"], p["when"] = state, time.strftime("%Y-%m-%d %H:%M")
+        new = state == BUG and not self.case_file(p) and self.make_case(p)
+        self.save()
+        self.app.activity.note("Testplan", f"{p['no'] or p['id']} = {STATES[state]}")
+        nxt = "" if state == BUG else self.plan.next_after(p["id"])     # beim Fehler bleibt er stehen: Da kommt meist noch eine Notiz
+        self.fill(nxt or p["id"])
+        self.var_info.set("Entwurf angelegt. Bild und Spielstand werden angehängt …" if new else
+                          "Dazu gibt es schon einen Entwurf, es entsteht kein zweiter." if state == BUG and self.case_file(p) else
+                          f"{self.name(p)[:60]}: {STATES[state]}. " + self.var_info.get())
+
+    # ---------- Entwurf ----------
+    def case_file(self, p: dict) -> Path | None:
+        """Entwurf zu diesem Punkt, auch aus dem Archiv. None, wenn es ihn nicht (mehr) gibt."""
+        folder = self.app.CASES
+        return next((f for f in (folder / f"{p['case']}.json", folder / "_archiv" / f"{p['case']}.json") if f.is_file()), None) if p["case"] else None
+
+    def make_case(self, p: dict) -> bool:
+        """Entwurf anlegen, ohne den offenen Fall anzufassen. Bild und Spielstand folgen im Hintergrund, analysiert wird nichts."""
+        app = self.app
+        app.CASES.mkdir(exist_ok=True)
+        cid = cs.new_id(app.CASES)
+        f = app.CASES / f"{cid}.json"
+        made = draft(p, time.strftime("%Y-%m-%d %H:%M"), rp.mod_hash(app.version), rp.game_version(Path(app.var_game.get())), app.edition, app.report_page.system_here())
+        try:
+            caseflow.write(f, made)
+        except OSError as exc:
+            self.var_info.set(f"Der Entwurf ließ sich nicht anlegen: {exc}")
+            return False
+        p["case"], p["made"] = cid, made["desc"]
+        app.activity.note("Fall", f"aus dem Testplan angelegt: {cid}")
+        app.refresh_cases()
+        app.cases_page.fill()
+        serial, target = winhelp.clipboard_serial(), app.new_picture()
+        fresh = not serial or serial != app.cfg.get("testplan_clip")         # dasselbe Bild nicht an zwei Entwürfe
+        root = app.save_root
+
+        def work():
+            pic = save = None
+            try:
+                pic = target if fresh and winhelp.clipboard_image(target) else None
+            except (OSError, subprocess.SubprocessError):
+                pass
+            try:
+                save = next(iter(rp.newest_saves(root, 1)), None)
+                failed = app.files.sync(cid, [x for x in (pic, save) if x])
+                info = rp.read_save(save) if save else None
+            except OSError as exc:
+                failed, info = [str(exc)], None
+            app.q.put(("callback", lambda: self._attach(cid, pic, save, info, failed, serial)))
+        threading.Thread(target=work, daemon=True).start()
+        return True
+
+    def _attach(self, cid: str, pic: Path | None, save: Path | None, info, failed: list[str], serial: int):
+        app = self.app
+        if pic:
+            app.cfg["testplan_clip"] = serial
+        with caseflow.at(app, cid) as place:                 # er kann inzwischen offen, geändert oder gelöscht sein
+            if place.gone:
+                return
+            if pic:
+                app.set_image(pic, auto_read=False)
+                app.report_page.add_shot(pic)
+            if save:
+                if info:
+                    app.report_page.vars["empire"].set(info.empire or app.report_page.vars["empire"].get())
+                app.report_page.add_save(save)
+        if not place.other:
+            app.save_case()
+        text = "Entwurf angelegt: " + (tr("mit Bild") if pic else tr("ohne Bild, in der Zwischenablage war kein neues")) + ", " + (
+            tr(f"Spielstand {save.name} vom {time.strftime('%d.%m. %H:%M', time.localtime(save.stat().st_mtime))}") if save and save.is_file() else tr("ohne Spielstand"))
+        text += f". Nicht kopiert: {', '.join(failed)}" if failed else "."
+        app.var_info.set(text)
+        app.cases_page.fill()
+        if self.winfo_exists():
+            self.var_info.set(text)
+
+    def _note_to_case(self, p: dict):
+        """Spätere Notizen in den Entwurf nachtragen, solange seine Beschreibung noch die aus dem Testplan ist."""
+        f, new = self.case_file(p), describe(p)
+        if not f or not p["made"]:
+            return
+        app = self.app
+        if app.case_id(create=False) == p["case"]:
+            same = app.txt_desc.get("1.0", "end").strip() == p["made"].strip()
+            if same:
+                app._set_text(app.txt_desc, new)
+        else:
+            try:
+                same = json.loads(f.read_text(encoding="utf-8")).get("desc", "").strip() == p["made"].strip()
+            except (OSError, ValueError, AttributeError):
+                return
+            same = same and cs.write_fields(f, desc=new)
+        p["made"] = new if same else ""                      # selbst umgeschrieben: ab jetzt in Ruhe lassen
+
+    def open_case(self):
+        p, app = self.plan.get(self.now), self.app
+        f = self.case_file(p) if p else None
+        if not f:
+            return
+        if app.batch:
+            self.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
+            return
+        self.keep_note()
+        app.open_case_file(f)
+        if app.mode == "anfaenger":
+            app.beginner.enter()
+        else:
+            app.main.select(app.page_bug)
+        if app.wm_state() == "iconic":
+            app.deiconify()
+        app.lift()
+
+    def read_file(self):
+        f = filedialog.askopenfilename(parent=self, title="Textdatei mit Testpunkten", filetypes=[("Textdateien", "*.txt *.md"), ("Alle", "*.*")])
+        if not f:
+            return
+        try:
+            points, texts = parse(read_text(Path(f)))
+        except OSError as exc:
+            self.var_info.set(f"Datei nicht lesbar: {exc}")
+            return
+        if not points:
+            messagebox.showinfo("Testplan", "In der Datei steht kein Testpunkt. Ein Punkt ist eine Zeile wie „[ ] 1.2 Handel“, darunter eingerückt die Beschreibung.", parent=self)
+            return
+        self.keep_note()
+        new, changed = self.plan.merge(points, texts)
+        self.fill()
+        self.var_info.set(f"{Path(f).name}: {new} neu, {changed} geändert, {len(points) - new - changed} unverändert. Stand und Notizen bleiben.")
+
+    def remove(self):
+        p = self.plan.get(self.now)
+        if p and messagebox.askyesno("Testplan", f"Diesen Punkt löschen?\n\n• {self.name(p)}", parent=self, icon="warning", default="no"):
+            nxt = self.plan.next_after(p["id"])
+            self.plan.points.remove(p)
+            self.now = ""
+            self.save()
+            self.fill(nxt)
+
+
+class Edit(tk.Toplevel):
+    """Punkt eintippen oder ändern."""
+
+    def __init__(self, win: Window, point: dict | None):
+        super().__init__(win)
+        app, self.win, self.point = win.app, win, point
+        self.title("Testpunkt ändern" if point else "Neuer Testpunkt")
+        self.transient(win)
+        self.attributes("-topmost", win.var_top.get())
+        s = app.scale
+        self.geometry(f"{int(560 * s)}x{int(560 * s)}+{win.winfo_rootx() + 40}+{win.winfo_rooty() + 40}")
+        f = ttk.Frame(self, padding=14)
+        f.pack(fill="both", expand=True)
+        row = ttk.Frame(f)
+        row.pack(side="bottom", fill="x", pady=(12, 0))
+        ttk.Button(row, text="Speichern", style="Touch.TButton", command=self.save).pack(side="right")
+        ttk.Button(row, text="Abbrechen", style="Touch.TButton", command=self.destroy).pack(side="right", padx=8)
+        now = win.plan.get(win.now)
+        have = point or {"no": "", "title": "", "empire": now["empire"] if now else "", "steps": "", "expect": ""}
+        self.vars = {k: tk.StringVar(value=have[k]) for k in ("no", "title", "empire")}
+        for k, text in (("no", "Nummer (freiwillig)"), ("title", "Was ist zu prüfen?"), ("empire", "Reich")):
+            ttk.Label(f, text=text, style="Head.TLabel").pack(anchor="w", pady=(6, 2))
+            if k == "empire":
+                known = list(dict.fromkeys(p["empire"] for p in win.plan.points if p["empire"]))
+                w = ttk.Combobox(f, textvariable=self.vars[k], values=known)
+            else:
+                w = ttk.Entry(f, textvariable=self.vars[k])
+            w.pack(fill="x")
+            if k == "title":
+                w.focus_set()
+        self.txt = {}
+        for k, text in (("steps", "Voraussetzung und Schritte"), ("expect", "Richtig wäre")):
+            ttk.Label(f, text=text, style="Head.TLabel").pack(anchor="w", pady=(6, 2))
+            t = self.txt[k] = app._textbox(f, height=4, mono=False)
+            t.master.pack(fill="both", expand=True)
+            t.insert("1.0", have[k])
+            t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
+        app.apply_theme()
+
+    def save(self):
+        got = {k: v.get().strip() for k, v in self.vars.items()} | {k: t.get("1.0", "end").strip() for k, t in self.txt.items()}
+        if not got["title"]:
+            self.win.var_info.set("Bitte eintragen, was zu prüfen ist.")
+            return
+        win = self.win
+        win.keep_note()
+        if self.point:
+            self.point.update(got)
+        else:
+            self.point = win.plan.add(**got)
+        win.save()
+        self.destroy()
+        win.fill(self.point["id"])
