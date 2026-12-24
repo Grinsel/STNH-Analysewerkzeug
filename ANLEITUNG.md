@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.44.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.45.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -384,6 +384,13 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   - **⏹ Nach diesem Fall anhalten** lässt den laufenden fertig werden. Ist das Kontingent leer oder scheitern zwei nacheinander, hält es von selbst an. Die
     fertigen sind gespeichert, die übrigen markiert: Ein Klick macht dort weiter.
   - Übersprungen werden gemeldete Fälle, Vorschläge, das Archiv, Fälle ohne Beschreibung und Fälle der anderen Fassung.
+- **🔁 Ähnliche Fehler suchen** (Fehlersuche, unten rechts bei Schritt 5, ohne KI): sucht in der ganzen Mod nach weiteren Fehlern derselben Art. Zurzeit gibt es
+  eine Art: **Platzhalter in Texten, deren Ziel nie gespeichert wird**, z. B. `[ziel_x.GetName]` ohne `save_event_target_as = ziel_x`.
+  - Das ist ein **Verdacht, kein Beweis**. Grau steht, was vermutlich harmlos ist oder wozu es schon einen Fall gibt.
+  - Funde mit derselben Ursache sind eine Zeile und werden **ein** Entwurf. Unten steht, wie viele es werden. Für Bekanntes entsteht keiner.
+  - **Hinweis** nennt, was sonst zu dem Namen im Skript steht: nur als Flag gesetzt, Speichern auskommentiert, ein ähnlicher Name (Tippfehler?).
+  - Die Entwürfe heißen in „Meldungen“ **automatisch gefunden** und sind gleich markiert: **🖥 Lokal analysieren** prüft sie der Reihe nach. Dabei muss die lokale KI immer selbst nachsehen. Gemeldet wird nie
+    von selbst. Im Rechtsklick-Menü lassen sich alle zusammen löschen, Gemeldetes bleibt dabei.
 - **💡 Neuer Vorschlag** (in „Meldungen“, in der Fehlersuche und im Anfänger-Modus), wenn etwas kein Fehler ist, z. B. zu hoher Unterhalt:
   - Drei Felder je Punkt: Wie ist es jetzt? Was schlage ich vor? Warum? Bitte auf Englisch. **＋ Punkt** sammelt weitere, auch über Tage.
     Gespeichert wird von selbst, ein Doppelklick in „Meldungen“ öffnet den Vorschlag wieder.

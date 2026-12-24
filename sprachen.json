@@ -4310,5 +4310,117 @@
  "Mit Claude analysieren": {
   "en": "Analyse with Claude",
   "fi": "Analysoi Claudella"
+ },
+ "🔁 Ähnliche Fehler suchen": {
+  "en": "🔁 Find similar bugs",
+  "fi": "🔁 Etsi samanlaisia vikoja"
+ },
+ "Ähnliche Fehler suchen": {
+  "en": "Find similar bugs",
+  "fi": "Etsi samanlaisia vikoja"
+ },
+ "Text erscheint vermutlich nie": {
+  "en": "text probably never appears",
+  "fi": "teksti ei luultavasti näy koskaan"
+ },
+ "Speichern nur im Kommentar": {
+  "en": "saving is commented out",
+  "fi": "tallennus vain kommentissa"
+ },
+ "nur als Flag gesetzt": {
+  "en": "only set as a flag",
+  "fi": "asetettu vain lippuna"
+ },
+ "Event wird nie ausgelöst": {
+  "en": "event is never fired",
+  "fi": "tapahtuma ei laukea koskaan"
+ },
+ "ähnlich: {}": {
+  "en": "similar: {}",
+  "fi": "samankaltainen: {}"
+ },
+ "Ziel": {
+  "en": "Target",
+  "fi": "Kohde"
+ },
+ "Schon gemeldet?": {
+  "en": "Already reported?",
+  "fi": "Jo ilmoitettu?"
+ },
+ "Sucht Platzhalter in englischen Texten der Mod, deren Ziel kein Skript speichert. Im Spiel bleibt die Stelle dann vermutlich leer. Das ist ein Verdacht, kein Beweis: Bitte jeden Entwurf prüfen, bevor du ihn meldest.": {
+  "en": "Looks for placeholders in the mod’s English texts whose target is not saved by any script. That part of the text is then probably empty in game. This is a suspicion, not proof: please check every draft before you report it.",
+  "fi": "Etsii modin englanninkielisistä teksteistä paikkamerkkejä, joiden kohdetta mikään skripti ei tallenna. Pelissä kohta jää silloin luultavasti tyhjäksi. Tämä on epäily, ei todiste: tarkista jokainen luonnos ennen ilmoittamista."
+ },
+ "Der offene Fall sieht nach einer anderen Fehlerart aus. Gesucht werden zurzeit nur leere Platzhalter in Texten.": {
+  "en": "The open case looks like a different kind of bug. At the moment only empty placeholders in texts are searched for.",
+  "fi": "Avoin tapaus näyttää toisenlaiselta vialta. Tällä hetkellä etsitään vain tyhjiä paikkamerkkejä teksteistä."
+ },
+ "Entwürfe anlegen": {
+  "en": "Create drafts",
+  "fi": "Luo luonnokset"
+ },
+ "Alle auswählen": {
+  "en": "Select all",
+  "fi": "Valitse kaikki"
+ },
+ "Suche …": {
+  "en": "Searching …",
+  "fi": "Haetaan …"
+ },
+ "Nichts gefunden.": {
+  "en": "Nothing found.",
+  "fi": "Mitään ei löytynyt."
+ },
+ "Dafür muss unter ⚙ Einstellungen der Stellaris-Ordner stimmen.": {
+  "en": "This needs a valid Stellaris folder under ⚙ Settings.",
+  "fi": "Tätä varten Stellariksen kansion on oltava oikein kohdassa ⚙ Asetukset."
+ },
+ "Suche ähnliche Fehler …": {
+  "en": "Searching for similar bugs …",
+  "fi": "Etsitään samanlaisia vikoja …"
+ },
+ "Ähnliche Fehler: {} Verdachtsfälle.": {
+  "en": "Similar bugs: {} suspects.",
+  "fi": "Samanlaisia vikoja: {} epäiltyä."
+ },
+ "Vergleiche Platzhalter mit dem Grundspiel …": {
+  "en": "Comparing placeholders with the base game …",
+  "fi": "Verrataan paikkamerkkejä peruspeliin …"
+ },
+ "Prüfe, welche Ziele gespeichert werden …": {
+  "en": "Checking which targets are saved …",
+  "fi": "Tarkistetaan, mitkä kohteet tallennetaan …"
+ },
+ "Suche, wo die Texte benutzt werden …": {
+  "en": "Looking for where the texts are used …",
+  "fi": "Etsitään, missä tekstejä käytetään …"
+ },
+ "{} Entwürfe werden angelegt, einer je Ursache.": {
+  "en": "{} drafts will be created, one per cause.",
+  "fi": "Luodaan {} luonnosta, yksi syytä kohden."
+ },
+ "Dafür gibt es schon einen Fall, es entsteht kein neuer Entwurf.": {
+  "en": "There is already a case for this, no new draft will be created.",
+  "fi": "Tästä on jo tapaus, uutta luonnosta ei luoda."
+ },
+ "{} Verdachtsfälle, davon {} schon gemeldet. Mehrere auswählen: Strg oder Umschalt + Klick.": {
+  "en": "{} suspects, {} of them already reported. Select several: Ctrl or Shift + click.",
+  "fi": "{} epäiltyä, joista {} on jo ilmoitettu. Valitse useita: Ctrl tai Vaihto + napsautus."
+ },
+ "{} Entwürfe angelegt. Prüfen: unter „Meldungen“ markiert lassen und „Lokal analysieren“ klicken.": {
+  "en": "{} drafts created. To check them, keep them selected in “Reports” and click “Analyse locally”.",
+  "fi": "{} luonnosta luotu. Tarkista ne: pidä ne valittuina kohdassa ”Ilmoitukset” ja napsauta ”Analysoi paikallisesti”."
+ },
+ "automatisch gefunden": {
+  "en": "found automatically",
+  "fi": "löydetty automaattisesti"
+ },
+ "Alle automatisch gefundenen Entwürfe löschen …": {
+  "en": "Delete all automatically found drafts …",
+  "fi": "Poista kaikki automaattisesti löydetyt luonnokset …"
+ },
+ "1 Entwurf wird angelegt.": {
+  "en": "1 draft will be created.",
+  "fi": "Luodaan 1 luonnos."
  }
 }

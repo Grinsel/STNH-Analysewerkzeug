@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (Claude für Grinsel arbeitet an der siebten Runde)
+Status: offen (wartet auf Spock: Pull Requests 43 bis 48 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -40,6 +40,7 @@ Erst nachsehen, dann behaupten (G28) ist 1.41.0.
 Alle passenden Stellen in langen Dateien (Rest von G24) ist 1.42.0.
 Nummerierte Schritte (G29) sind 1.43.0.
 Mehrere Entwürfe nacheinander (G31) ist 1.44.0.
+Ähnliche Fehler suchen (G30) ist 1.45.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -945,3 +946,27 @@ Die sechs Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
   **Frage an dich:** Reicht das, oder willst du nebenher weiterarbeiten? Das wäre ein eigener, größerer Umbau.
 - An Claude geht je Entwurf genau eine Anfrage, ohne Gegenprüfung, damit die Anzahl in der Rückfrage stimmt. In der Spalte steht dann „Claude“.
 - „Belegt“ heißt nur: Die lokale KI hat nachgesehen und sich selbst bestätigt. Vor dem Melden trotzdem im Spiel prüfen.
+
+**6. G30, Version 1.45.0:** „🔁 Ähnliche Fehler suchen“ steht in der Fehlersuche unten rechts bei Schritt 5.
+
+- In Grinsels Mod (287b59): 64 verdächtige Namen in 141 Texten, das passt zu deinen 67 in 120. Übrig bleiben 32 Zeilen. „Alle auswählen“ nimmt 23 davon, 9 sind vermutlich harmlos und grau.
+- Ein paar sehen nach echten Fehlern aus, bitte im Spiel oder mit der KI prüfen:
+  - `TH_mia_fleet_1` in `STH_mia_event.5.name`: gespeichert wird `STH_mia_fleet_1`.
+  - `ufp_border_planet_014` in `STH_galactic_war.27.desc`: gespeichert wird `ufp_border_planet_04`.
+  - `klingon_cardassian_failed_exposer` in `STH_galactic_war.75.desc`: gespeichert wird `klingon_cardassian_failed_expose`.
+- `prisonerspecies` und `vulcanleader` fehlen in der Liste mit Absicht: Kein Skript benutzt diese Texte noch, sie erscheinen also nie.
+- Texte mit `[From…]` wie bei der Undine-Spionage findet die Suche nicht. Dafür muss jemand die Auslösekette verfolgen.
+
+**Alle sechs Punkte sind fertig**, je ein Pull Request (43 bis 48), bitte der Reihe nach übernehmen.
+
+**Bitte testen:**
+
+1. **G28:** Den Terraforming-Fall noch einmal mit `qwen3-coder:30b`. Sieht es nicht nach, muss „Belege fehlen“ herauskommen. Mit `qwen3.8:27b` sollte die Ursache wie bisher stimmen.
+2. **G32:** „Events & Flags“ → Bilder prüfen. Ist die Liste leer, muss „Alle zeigen“ dastehen.
+3. **G24 Rest:** Beim Terraforming-Fall im Reiter „Fundstellen“ nach „Weitere Stellen“ suchen, dort stehen die vier Links.
+4. **G29:** Wird die Fehlersuche durch die Ziffern klarer? Stört etwas?
+5. **G31:** Zwei, drei Entwürfe markieren, lokal analysieren, mittendrin anhalten, dann weitermachen. Vorher etwas in einen offenen Fall tippen: Es muss danach noch da sein.
+6. **G31 mit Claude:** Einen unklaren Fall mit einem Klick an Claude geben.
+7. **G30:** Suchen, einen Fund auswählen, Entwurf anlegen, lokal analysieren, danach im Rechtsklick-Menü zusammen löschen.
+
+Danach halte ich wie gewünscht an. G27, G33 und G34 sind nicht angefasst.

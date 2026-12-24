@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.45.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Fehlersuche: „Ähnliche Fehler suchen“ findet ohne KI Platzhalter in Texten, deren Ziel kein Skript speichert. Funde mit derselben Ursache stehen in einer Zeile",
+   "Ausgewählte werden zu Entwürfen, vorher steht die Anzahl da. Für Bekanntes entsteht kein neuer",
+   "Die Entwürfe sind in „Meldungen“ als „automatisch gefunden“ erkennbar, lassen sich der Reihe nach analysieren und zusammen löschen"
+  ],
+  "en": [
+   "Bug hunting: “Find similar bugs” finds, without AI, placeholders in texts whose target is not saved by any script. Finds with the same cause share one line",
+   "Selected ones become drafts, with the number shown beforehand. Nothing new is created for known ones",
+   "The drafts are marked “found automatically” in “Reports”, can be analysed one after another and deleted together"
+  ],
+  "fi": [
+   "Virheen etsintä: ”Etsi samanlaisia vikoja” löytää ilman tekoälyä teksteistä paikkamerkit, joiden kohdetta mikään skripti ei tallenna. Saman syyn löydöt ovat yhdellä rivillä",
+   "Valituista tulee luonnoksia, ja määrä näytetään ensin. Tunnetuista ei luoda uutta",
+   "Luonnokset on merkitty kohdassa ”Ilmoitukset” automaattisesti löydetyiksi, ne voi analysoida peräkkäin ja poistaa yhdessä"
+  ]
+ },
+ {
   "version": "1.44.0",
   "datum": "24.12.2026",
   "de": [

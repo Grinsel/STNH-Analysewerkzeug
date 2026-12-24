@@ -14,7 +14,7 @@ import retest
 import suggest
 from lang import tr
 
-ALL, NONE = "alle", "ohne Status"
+ALL, NONE, AUTO = "alle", "ohne Status", "automatisch gefunden"
 COLUMNS = (("status", "Status", 110), ("kind", "Art", 175), ("title", "Titel", 400), ("result", "Analyse", 110), ("about", "Event / Schlüssel", 220), ("day", "Angelegt", 100),
            ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190))
 
@@ -27,8 +27,8 @@ class CasesPage:
         top = ttk.Frame(page)
         top.pack(fill="x", pady=(0, 6))
         ttk.Label(top, text="Status:").pack(side="left")
-        self.filters = (ALL, *cs.STATUS, NONE)
-        self.cmb = ttk.Combobox(top, state="readonly", width=14)
+        self.filters = (ALL, *cs.STATUS, NONE, AUTO)
+        self.cmb = ttk.Combobox(top, state="readonly", width=20)
         self.cmb.pack(side="left", padx=(4, 12))
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.fill())
         ttk.Label(top, text="Suche:").pack(side="left")
@@ -98,7 +98,7 @@ class CasesPage:
 
     @staticmethod
     def _kind(c: cs.Case) -> str:
-        return "💡 " + suggest.KINDS.get(c.edition, "Vorschlag") if c.kind else "Fehler"
+        return "💡 " + suggest.KINDS.get(c.edition, "Vorschlag") if c.kind else AUTO if c.auto else "Fehler"
 
     def fill(self):
         app = self.app
@@ -106,7 +106,8 @@ class CasesPage:
         chosen = self.tree.selection()                      # bleibt markiert, z. B. beim Sortieren vor „Mit Claude analysieren“
         self.shown.clear()
         self.tree.delete(*self.tree.get_children())
-        rows = cs.select(known, self.filters[self.cmb.current()], self.var_search.get(), self.var_archive.get(), NONE, ALL)
+        only = self.filters[self.cmb.current()]
+        rows = cs.select([c for c in known if c.auto] if only == AUTO else known, ALL if only == AUTO else only, self.var_search.get(), self.var_archive.get(), NONE, ALL)
         key = {"status": lambda c: cs.STATUS.index(c.status) if c.status in cs.STATUS else 9, "title": lambda c: c.title.lower(), "kind": self._kind,
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
                "result": lambda c: cs.RESULTS.index(c.result) if c.result in cs.RESULTS else 9,
@@ -211,6 +212,20 @@ class CasesPage:
             self.app.var_info.set("Bitte zuerst einen Fall auswählen.")
         return out
 
+    # ---------- Automatisch gefundene (similar.py) ----------
+    def show_auto(self, ids: list[str]):
+        """Neue Entwürfe zeigen und markieren."""
+        self.app.main.select(self.app.page_cases)
+        self.var_search.set("")
+        self.var_only.set(False)
+        self.cmb.current(self.filters.index(AUTO))
+        self.fill()
+        self.tree.selection_set([i for i in ids if i in self.shown])
+
+    def auto_drafts(self) -> list[cs.Case]:
+        """Nur Entwürfe: Was schon gemeldet ist, bleibt."""
+        return [c for c in self.app.known_cases if c.auto and c.status == "Entwurf" and not c.archived]
+
     # ---------- Mehrere analysieren ----------
     def analyse(self, engine: str):
         """Markierte Entwürfe nacheinander, bei Claude erst nach einer Rückfrage."""
@@ -277,6 +292,10 @@ class CasesPage:
                       state="normal" if rest and not busy else "disabled")
         m.add_command(label="🗑 " + tr("Löschen …") + (f" ({len(sel)})" if len(sel) > 1 else ""), command=lambda: self.delete(sel),
                       state="normal" if sel and not busy else "disabled")
+        if auto := self.auto_drafts():
+            m.add_separator()
+            m.add_command(label="🗑 " + tr("Alle automatisch gefundenen Entwürfe löschen …") + f" ({len(auto)})", command=lambda: self.delete(auto),
+                          state="disabled" if busy else "normal")
         return m
 
     def archive(self, sel: list[cs.Case]):

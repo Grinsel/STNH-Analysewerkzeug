@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Grinsel: Punkte unter „Als Nächstes“ der Reihe nach)
+Status: offen (Spock: testen und entscheiden, was als Nächstes kommt)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,9 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-| Nr. | Punkt | Was | Stand |
-|---|---|---|---|
-| 1 | G30 | Ähnliche Fehler suchen und je Fund einen Entwurf anlegen | freigegeben, größter Punkt, siehe unten |
+Zurzeit nichts. Spock gibt neue Punkte frei.
 
 ### Später
 
@@ -108,6 +106,7 @@ Verworfenem immer mit Grund.
 | G24 Rest | Suche: alle passenden Zeilen einer gezeigten Datei, mit der Zeile davor und dahinter | 1.42.0 |
 | G29 | Nummerierte Schritte in der Fehlersuche, der nächste ist hervorgehoben | 1.43.0 |
 | G31 | Mehrere Entwürfe nacheinander analysieren: lokal vorsortieren, dann mit einem Klick an Claude | 1.44.0 |
+| G30 | Ähnliche Fehler suchen: Platzhalter ohne gespeichertes Ziel, Funde werden auf Wunsch zu Entwürfen | 1.45.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -57,6 +57,7 @@ import logs
 import pages
 import scanner
 import settings
+import similar
 import steps
 import suggest
 import textpage
@@ -66,7 +67,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.44.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.45.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -457,6 +458,7 @@ class App(tk.Tk):
         self._log_ids: dict[str, str] = {}                                   # Fall aus dem error.log: Kennung -> Meldung
         self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
         self._verdict, self._follow = "", False
+        self._auto = ""                                                      # vom Werkzeug gefundener Fall (similar.AUTO)
         self._result = ""                                                    # Kurzergebnis der Analyse für „Meldungen“ (cases.RESULTS)
         self.batch = None                                                    # läuft gerade eine Reihe von Entwürfen? (batch.py)
         self._versions_of: tuple = (None,)               # Mod-Versionen je Fassung, siehe foreign()
@@ -1037,7 +1039,10 @@ class App(tk.Tk):
                   style="Muted.TLabel").pack(side="left")
         self.var_ai = tk.StringVar()                         # was beim nächsten Klick an die KI geht
         self._wrapped(ttk.Label(right, textvariable=self.var_ai, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
-        self.steps.add(right, 5).pack(side="bottom", fill="x", pady=(6, 0))
+        last = self.steps.add(right, 5)
+        last.pack(side="bottom", fill="x", pady=(6, 0))
+        self.btn_similar = ttk.Button(last, text="🔁 Ähnliche Fehler suchen", command=self.find_similar)
+        self.btn_similar.pack(side="right")
         # Rückfrage an Claude (unter den Ergebnissen)
         ask = ttk.Frame(right)
         ask.pack(side="bottom", fill="x", pady=(6, 0))
@@ -1336,7 +1341,7 @@ class App(tk.Tk):
         state = "disabled" if busy else "normal"
         for b in (self.btn_scan, self.btn_local, self.btn_claude, self.btn_bugsearch,
                   self.btn_bug_local, self.btn_bug_claude, self.btn_clip, self.btn_read_img, self.btn_saves,
-                  self.btn_ask, *([self.cases_page.btn, self.cases_page.btn_many_local, self.cases_page.btn_many_claude] if hasattr(self, "cases_page") else []),
+                  self.btn_ask, self.btn_similar, *([self.cases_page.btn, self.cases_page.btn_many_local, self.cases_page.btn_many_claude] if hasattr(self, "cases_page") else []),
                   *([self.audit_page.btn, self.audit_page.btn_pics, self.audit_page.btn_case] if hasattr(self, "audit_page") else []),
                   *([self.log_page.btn, self.log_page.btn_case] if hasattr(self, "log_page") else []),
                   *([self.news_page.btn] if hasattr(self, "news_page") else []),
@@ -2190,6 +2195,7 @@ class App(tk.Tk):
         no_place = "error.log und game.log" if self.report_page.multiplayer else "den Schlüssel aus dem Debug-Tooltip im Spiel"
 
         text_issue = chain.is_text_issue(desc, task, ctx)
+        shown = text_issue and not self._auto                # einen Verdacht des Werkzeugs soll die KI nicht bloß abnicken
 
         def claims(analysis: str) -> list[str]:
             searched = [step for name, step in self._looks if name == "suche"] if look else None
@@ -2197,7 +2203,7 @@ class App(tk.Tk):
 
         def enough(analysis: str) -> bool:
             """Zählt die Antwort der lokalen KI? Ohne nachzusehen nur bei einem Textfehler, dessen Beleg schon dasteht."""
-            return bool(self._looks) or (text_issue and not claims(analysis))
+            return bool(self._looks) or (shown and not claims(analysis))
 
         def guessed(why: str) -> str:
             places = list(dict.fromkeys(h.file for h in self.bug_hits if h.art == "Skript" and not bugsearch.name_list(h.file)))
@@ -2297,7 +2303,7 @@ class App(tk.Tk):
                 analysis = again(complete, analysis, review, must=rev_engine == "ollama")
                 if no_cause():                        # nach den Einwänden gibt sie zu, dass der Beleg fehlt
                     return settle(complete, analysis)
-            if verdict == "BESTÄTIGT" and engine == rev_engine == "ollama" and not self._looks and not (text_issue and not self._claims):
+            if verdict == "BESTÄTIGT" and engine == rev_engine == "ollama" and not self._looks and not (shown and not self._claims):
                 verdict = "UNKLAR"                    # dasselbe Modell nickt seine eigene Vermutung ab
                 put("\n\n═══ Das eigene BESTÄTIGT zählt nicht: Für die Analyse wurde nichts nachgesehen ═══\n")
             # Automatisch: Claude nur, wenn die lokale Prüfung nicht eindeutig ist oder eine Prüfung ohne KI anschlägt
@@ -2369,6 +2375,15 @@ class App(tk.Tk):
             self._result = "Claude" if engine == "claude" and not v and final.strip() else cases.result_of(final, v)
             self.save_case()
         self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job)
+
+    def find_similar(self):
+        """Weitere Fehler derselben Art in der ganzen Mod, ohne KI. Der offene Fall bleibt."""
+        if self._busy:
+            return
+        self.report_page.link_entered()
+        self.keep_case()                                     # damit „Schon gemeldet?“ ihn kennt
+        win = similar.Window(self, "\n".join([self._case_text(), self._last_bug_analysis, *self._bug_facts]))
+        win.run()
 
     def can_look(self) -> bool:
         """Darf und kann das gewählte lokale Modell selbst nachsehen?"""
@@ -2799,7 +2814,7 @@ class App(tk.Tk):
              "report_de": self.txt_bug_de.get("1.0", "end").strip(),
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
-             "log_ids": self._log_ids, "retested": self._retested,
+             "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto,
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
         self.CASES.mkdir(exist_ok=True)
@@ -2849,7 +2864,7 @@ class App(tk.Tk):
             if img.is_file():
                 self.set_image(img, auto_read=False)
         self._bug_ctx_text = d.get("ctx", "")
-        self._log_ids, self._retested = d.get("log_ids", {}), d.get("retested", "")
+        self._log_ids, self._retested, self._auto = d.get("log_ids", {}), d.get("retested", ""), d.get("auto", "")
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
         self.bug_tree.delete(*self.bug_tree.get_children())
         for n, h in enumerate(self.bug_hits):
@@ -2988,7 +3003,7 @@ class App(tk.Tk):
         self.clear_images()
         self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict, self._result = [], "", "", "", ""
         self._save_text, self._save_facts, self._save_states = "", [], None
-        self._bug_facts, self._claude_session, self._log_ids, self._retested = [], "", {}, ""
+        self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
         self._show_saves()
         self.deps_page.set_events([])
         self.check_mod_version()
