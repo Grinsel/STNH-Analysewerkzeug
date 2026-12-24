@@ -121,6 +121,7 @@ class Flow(AppCase):
 
     def test_going_back_shows_the_answer_so_far(self):
         a, app = self.start(), self.app
+        self.wait(lambda: app._ai_text)                      # die Oberfläche holt sich die Antwort alle 0,1 Sekunden ab
         self.case("Fall B")
         app._load_case(app.CASES / f"{a}.json")
         self.assertEqual(app.txt_bug_ai.get("1.0", "end").strip(), "erster Teil")

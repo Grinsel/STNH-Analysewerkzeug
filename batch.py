@@ -66,7 +66,7 @@ class Batch(tk.Toplevel):
         self.btn = ttk.Button(row, text="⏹ Nach diesem Fall anhalten", command=self.halt)
         self.btn.pack(side="right")
         ttk.Label(row, textvariable=self.var_now, style="Muted.TLabel").pack(side="left")
-        self.list = app._tree(f, (("title", "Titel", 460, True), ("result", "Ergebnis", 230, True)))
+        self.list = app._tree(f, (("title", "Titel", 460, True), ("result", "Ergebnis", 230, True)), sort=False)
         for c in todo:
             self.list.insert("", "end", iid=c.id, values=(c.title, ""))
         for c, why in skipped:

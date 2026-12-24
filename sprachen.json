@@ -4738,5 +4738,17 @@
  "Sonntag": {
   "en": "Sunday",
   "fi": "sunnuntai"
+ },
+ "Suchen:": {
+  "en": "Find:",
+  "fi": "Etsi:"
+ },
+ "{} von {}": {
+  "en": "{} of {}",
+  "fi": "{} / {}"
+ },
+ "kein Treffer": {
+  "en": "no match",
+  "fi": "ei osumia"
  }
 }

@@ -63,7 +63,9 @@ import settings
 import similar
 import steps
 import suggest
+import tables
 import testplan
+import textfind
 import textpage
 import winhelp
 from emptyhint import EmptyHint
@@ -71,7 +73,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.49.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.50.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -489,6 +491,7 @@ class App(tk.Tk):
         self._build()
         self.apply_theme()
         self._mark_language()
+        textfind.install(self)
         self.autosave = caseflow.AutoSave(self)
         self.after(self.autosave.EVERY, self.autosave.run)
         self.after(100, self._poll)
@@ -607,6 +610,7 @@ class App(tk.Tk):
         self._mark_language()
         self.cmb_reviewer.configure(values=[tr(x) for x in self.REVIEWERS])
         self.cmb_reviewer.current(self.REVIEWERS.index(rev))
+        tables.relabel()
         # Listen neu füllen: ihre Zeilen enthalten übersetzte Wörter
         self._refresh_loc_langs()
         self._fill_saves(keep=True)
@@ -902,7 +906,7 @@ class App(tk.Tk):
         self.texts.append(t)
         return t
 
-    def _tree(self, parent, cols) -> ttk.Treeview:
+    def _tree(self, parent, cols, sort: bool = True) -> ttk.Treeview:
         frame = ttk.Frame(parent)
         tree = ttk.Treeview(frame, columns=[c[0] for c in cols], show="headings", selectmode="extended")
         for cid, title, width, stretch in cols:
@@ -914,6 +918,7 @@ class App(tk.Tk):
         tree.pack(side="left", fill="both", expand=True)
         sb.pack(side="left", fill="y")
         frame.pack(fill="both", expand=True)
+        tables.Table(tree, sort)
         return tree
 
     @staticmethod
@@ -1152,8 +1157,7 @@ class App(tk.Tk):
         self.tree = self._tree(left, [("status", "Status", 110, False), ("key", "Schlüssel", 230, True),
                                       ("kat", "Kategorie", 130, True), ("spiel", "Im Spiel?", 165, False), ("save", "Spielstand", 140, False),
                                       ("ort", "Datei : Zeile", 330, True)])
-        for cid in ("status", "key", "kat", "ort", "spiel", "save"):
-            self.tree.heading(cid, command=lambda c=cid: self.sort_by(c))
+        self.tree.table.own = self.sort_by
         self._loc_hint = EmptyHint(self.tree, self.var_scan_new, self.apply_filter)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_detail())
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.preview_loc())
@@ -1619,6 +1623,8 @@ class App(tk.Tk):
         if old is not None:
             self.visible = [f for f in self.visible if self._scan_id(f) not in old]
         self.visible.sort(key=lambda f: (STATUS_INFO[f.status][3], f.file, f.line))
+        if self.tree.table.now:
+            self._sort_visible(*self.tree.table.now)
         self._fill_tree()
         if self._loc_hint:
             self._loc_hint.update_for(len(self.visible), without)
@@ -1631,14 +1637,20 @@ class App(tk.Tk):
                                      f"{f.file} : {f.line}"))
 
     def sort_by(self, col):
+        """Aufsteigend, absteigend, dann wieder nach Status und Datei. Die Auswahl bleibt."""
+        chosen = {id(f) for f in self.selected()}
+        self.tree.table.show(tables.turn(col, self.tree.table.now))
+        self.apply_filter()
+        if again := [str(i) for i, f in enumerate(self.visible[:20000]) if id(f) in chosen]:
+            self.tree.selection_set(again)
+            self.tree.see(again[0])
+
+    def _sort_visible(self, col: str, down: bool):
         keyf = {"status": lambda f: STATUS_INFO[f.status][3], "key": lambda f: f.key.lower(),
                 "kat": lambda f: f.kategorie, "ort": lambda f: (f.file, f.line),
                 "spiel": lambda f: (ingame.YES, ingame.OPEN, ingame.NO, "").index(self.ingame.get(f.key, ("",))[0]),
                 "save": lambda f: (not self.ingame_save.get(f.key), self.ingame_save.get(f.key, "").lower())}[col]
-        rev = getattr(self, "_sort_rev", False) if getattr(self, "_sort_col", None) == col else False
-        self.visible.sort(key=keyf, reverse=rev)
-        self._sort_col, self._sort_rev = col, not rev
-        self._fill_tree()
+        self.visible.sort(key=keyf, reverse=down)
 
     def selected(self) -> list[scanner.Finding]:
         return [self.visible[int(i)] for i in self.tree.selection()]

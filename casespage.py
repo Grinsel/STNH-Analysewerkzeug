@@ -12,6 +12,7 @@ import locate
 import modnews
 import retest
 import suggest
+import tables
 from lang import tr
 
 ALL, NONE, AUTO = "alle", "ohne Status", "automatisch gefunden"
@@ -72,8 +73,8 @@ class CasesPage:
         self.var_info = tk.StringVar()
         ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel").pack(anchor="w", pady=(0, 4))
         self.tree = app._tree(page, [(c, t, w, c in ("title", "about")) for c, t, w in COLUMNS])
-        for c, _, _ in COLUMNS:
-            self.tree.heading(c, command=lambda c=c: self.sort_by(c))
+        self.tree.table.own = self.sort_by
+        self.tree.table.show((self._sort, self._reverse))
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.open_case())
         self.tree.bind("<Return>", lambda e: self.open_case())
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._show_hint())
@@ -202,8 +203,8 @@ class CasesPage:
                          "Antwort kopiert, der Fall ließ sich aber nicht speichern.")
 
     def sort_by(self, col: str):
-        self._reverse = not self._reverse if col == self._sort else False
-        self._sort = col
+        self._sort, self._reverse = tables.turn(col, (self._sort, self._reverse), ("day", True))
+        self.tree.table.show((self._sort, self._reverse))
         self.fill()
 
     def _chosen(self) -> list[cs.Case]:

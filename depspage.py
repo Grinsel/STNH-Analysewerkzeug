@@ -10,6 +10,7 @@ from tkinter import ttk, messagebox
 import tkinter as tk
 
 import deps
+import tables
 from lang import tr
 
 WIKI = "https://www.stnewhorizons.org/events.html?selectedEvent="
@@ -58,6 +59,7 @@ class DepsPage:
         self.tree.column("#0", width=int(245 * app.scale), stretch=True)
         for cid, w in cols[1:]:
             self.tree.column(cid, width=int(w * app.scale), stretch=cid != "wo")
+        tables.Table(self.tree, sort=False)
         sb = ttk.Scrollbar(fr, orient="vertical", command=self.tree.yview)
         self.tree.configure(yscrollcommand=sb.set)
         self.tree.pack(side="left", fill="both", expand=True)

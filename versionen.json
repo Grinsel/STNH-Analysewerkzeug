@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.50.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Alle Tabellen sortieren per Klick auf die Überschrift: aufsteigend ▲, absteigend ▼, beim dritten Klick wieder wie vorher. Zahlen, Größen und Daten nach ihrem Wert, in Gruppen innerhalb der Gruppe",
+   "Buchstaben tippen springt in der Liste zum ersten passenden Eintrag, mehrere schnell getippte zählen zusammen („th_“)",
+   "Strg + F sucht in jedem Textfeld, z. B. in den Fundstellen: alle Treffer markiert, Eingabe weiter, Umschalt + Eingabe zurück, Esc schließt. „Ähnliche Fehler suchen“ hat ein Suchfeld"
+  ],
+  "en": [
+   "Every table can be sorted by clicking a heading: ascending ▲, descending ▼, and back to the original order with the third click. Numbers, sizes and dates by value, grouped lists within the group",
+   "Typing letters jumps to the first matching entry in a list; several typed quickly count together (“th_”)",
+   "Ctrl + F searches any text box, for example the places found: all matches marked, Enter for next, Shift + Enter for previous, Esc closes. “Find similar bugs” has a search field"
+  ],
+  "fi": [
+   "Jokaisen taulukon voi lajitella napsauttamalla otsikkoa: nouseva ▲, laskeva ▼ ja kolmannella napsautuksella alkuperäinen järjestys. Luvut, koot ja päivämäärät arvon mukaan, ryhmitellyissä luetteloissa ryhmän sisällä",
+   "Kirjainten kirjoittaminen siirtyy luettelon ensimmäiseen sopivaan kohtaan; useat nopeasti kirjoitetut lasketaan yhteen (”th_”)",
+   "Ctrl + F etsii mistä tahansa tekstikentästä, esimerkiksi löydetyistä kohdista: kaikki osumat merkitään, Enter seuraava, Vaihto + Enter edellinen, Esc sulkee. ”Etsi samanlaisia vikoja” -ikkunassa on hakukenttä"
+  ]
+ },
+ {
   "version": "1.49.0",
   "datum": "24.12.2026",
   "de": [

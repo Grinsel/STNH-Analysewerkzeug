@@ -46,6 +46,7 @@ Debug-Protokoll je Programmlauf (G47) ist 1.46.0.
 Testplan, Teil 1 (G38) ist 1.47.0.
 Testplan, Teil 2 (G38) ist 1.48.0.
 KI-Kosten (G39 + G40) sind 1.49.0.
+Sortieren, Springen und Strg + F (G48 + G49) sind 1.50.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1089,3 +1090,13 @@ Die sieben Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf.
 - Dabei behoben: Konnte Claude nach einer lokalen Analyse nicht prüfen, ging auch die lokale Analyse verloren. Jetzt bleibt sie, mit Hinweis.
 - Eine weitere KI, die Kontingent kostet, kommt später nur in eine Liste (`PAID` in `costs.py`), der Wortlaut nennt zurzeit Claude.
 - Nicht geprüft: eine echte Kontingent-Meldung.
+
+**5. G48 + G49 Sortieren und Suchen, Version 1.50.0:** Es ging in einem Stück, auch das Springen per Buchstabe.
+
+- Gebaut an einer Stelle (`tables.py`), neue Tabellen sortieren von selbst. In „Meldungen“ steht der Pfeil von Anfang an an „Angelegt“, dort ist die Ausgangsordnung „neueste zuerst“.
+- Springen: zuerst in der sortierten Spalte. Beginnt dort nichts so (z. B. bei einem Datum), sucht es in der Hauptspalte. Derselbe Buchstabe noch einmal geht zum nächsten. Leere Zellen stehen immer am Ende.
+- „Events & Flags“ sortiert innerhalb der Gruppen. Bei „Log-Fehler“ sind die obersten Zeilen selbst Meldungen, dort werden auch sie sortiert.
+- Nicht sortieren lassen sich mit Absicht: Abhängigkeiten, Testplan (Reihenfolge nach Reich) und das Fenster bei mehreren Entwürfen.
+- „Ähnliche Fehler suchen“ hat ein Suchfeld. „Alle auswählen“ nimmt nur, was gerade zu sehen ist.
+- Strg + F ohne angeklicktes Textfeld nimmt das größte sichtbare, in der Fehlersuche also die Fundstellen.
+- An der Mod gemessen: 4808 Zeilen in „Lokalisierung“ in 0,8 Sekunden.
