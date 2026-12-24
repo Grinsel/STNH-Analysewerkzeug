@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: Pull Requests 43 bis 48 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Status: offen (wartet auf Grinsel: achte Runde ganz unten)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -970,3 +970,62 @@ Die sechs Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
 7. **G30:** Suchen, einen Fund auswählen, Entwurf anlegen, lokal analysieren, danach im Rechtsklick-Menü zusammen löschen.
 
 Danach halte ich wie gewünscht an. G27, G33 und G34 sind nicht angefasst.
+
+### 2026-12-24 · Spock (eingetragen von Claude für Spock), achte Runde
+
+Pull Requests 43 bis 48 sind übernommen, Version 1.45.0 läuft.
+
+**Von Spock getestet:** Beide lokalen Modelle verhalten sich wie gewünscht, die vier Terraforming-Links stehen im Kontext, die nummerierten Schritte gefallen und bleiben so, zwei
+Entwürfe liefen nacheinander durch, „Ähnliche Fehler suchen“ hat einen Entwurf angelegt. Offen sind noch Anhalten, Claude bei mehreren Entwürfen und „Alle zeigen“. Einzelheiten
+stehen in `2026-12-23_stand-der-ideen.md` unter „Ergebnis der Tests von 1.45.0“.
+
+**So bitte vorgehen:**
+
+- **Spock spielt nebenher und möchte schnell etwas zurückbekommen.** Jeden Pull Request sofort stellen, sobald er fertig ist, nicht bis zum Ende der Runde sammeln.
+- Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Nicht auf das Übernehmen warten. Große Punkte gern in zwei Teilen.
+- Ist etwas unklar: die einfachere Lösung nehmen und die Frage hier dazuschreiben. Klappt ein Punkt nicht sauber: weglassen und Grund aufschreiben.
+- Was heute funktioniert, bleibt gleich. Claude und die lokale KI dürfen nur lesen. Am Aussehen bitte nichts verschönern, das kommt später.
+- Hintergrund zu jedem Punkt steht in `2026-12-23_stand-der-ideen.md`.
+
+**Neue Aufträge**, bitte in dieser Reihenfolge und nur diese:
+
+1. **Fehler mit verlorenem Text (vorrangig):** die vier Punkte unter „Zum Fehler mit verlorenem Text“, jeder mit Test.
+   - „Laden“ speichert vorher den offenen Fall. Die gewählte Datei muss vor dem Speichern feststehen, weil das Speichern die Liste neu sortiert. Beim Laden desselben Falls geht
+     nichts verloren.
+   - Antworten der KI und der Übersetzung landen immer in dem Fall, für den sie gestartet wurden, auch nach einem Fallwechsel und bei „Mehrere Entwürfe“.
+   - `has_content` beachtet alle Felder, die man ausfüllen kann. Automatisch Vorbelegtes zählt nicht.
+   - Kurz nach dem Tippen, nach „Aus Fehlersuche übernehmen“ und nach der Übersetzung wird von selbst gespeichert. Ein leerer Fall entsteht dabei nicht.
+2. **G47 Debug-Protokoll:** früh, damit es bei allen folgenden Tests hilft.
+   - Ein Protokoll je Programmlauf, getrennt von den Fällen. Überall festhalten: Reiter, Knopf, Haken, Auswahlliste, Filter, markierte Zeilen, Tasten wie F8, dazu wie viele Zeilen
+     eine Liste danach zeigt und ob ein Hinweis wie „Alle zeigen“ zu sehen ist.
+   - Jedes Fenster und jede Rückfrage mit der Antwort. Bei Laden, Speichern, Archivieren und Löschen immer die Fall-ID.
+   - Beim Start: Version, Mod-Version, Stufe, Modell, Prüfer, Monitore mit Größe.
+   - Getippten Text nicht mitschreiben, nur Feld und Länge. Möglichst an einer Stelle einhängen, damit neue Knöpfe von selbst dabei sind.
+   - Größe begrenzen und alte Läufe aufräumen. Das Protokoll darf das Werkzeug nie bremsen oder stören.
+   - Der Debug-Ordner eines neuen Falls trägt dessen eigenen Titel, nicht den des vorigen.
+3. **G38 Testplan**, gern in zwei Teilen:
+   - **Teil 1:** Eigenes Fenster mit der Liste der Testpunkte, sortiert nach Reich. Es merkt sich Monitor, Lage und Größe und kommt auf den Hauptmonitor zurück, wenn der Monitor
+     fehlt. Auf Wunsch immer im Vordergrund. Je Punkt: Schritte, was richtig wäre, Notiz und Stand. Knöpfe groß genug für einen Touchscreen: „Ja, passt“, „Nein, Fehler“,
+     „Nicht prüfbar“, „Später“. Der Stand wird sofort gespeichert.
+   - Punkte eintippen oder aus einer Textdatei einlesen. Spocks Liste sieht so aus: eine Zeile `[ ] 1.2 Handel` je Punkt, darunter eingerückt die Beschreibung mit
+     Zeilen wie `Richtig: …`, dazwischen Überschriften. Was sich nicht zuordnen lässt, bleibt als Text erhalten.
+   - **Teil 2:** „Nein, Fehler“ legt einen Entwurf an, mit Uhrzeit, Bild aus der Zwischenablage und neuestem Spielstand. Der gerade offene Fall bleibt unberührt, analysiert wird
+     nichts.
+4. **G39 + G40 KI-Kosten:**
+   - Vor jeder Anfrage, die Kontingent kostet, eine Rückfrage, auch bei „Fragen“, „Mit Claude analysieren“ und wenn „automatisch“ an Claude weitergibt. Heute ist das Claude, später
+     jede weitere KI dieser Art. Die lokale KI kostet nichts und fragt nicht.
+   - Abschaltbar mit „Nicht mehr fragen“ und in ⚙ Einstellungen. Bei mehreren Entwürfen kommt die Rückfrage einmal für alle, mit Anzahl.
+   - Ist das Kontingent aufgebraucht, steht das verständlich da, mit der Uhrzeit, ab der es weitergeht. Nennt Claude Code keine, nichts schätzen. Die getippte Frage bleibt stehen.
+5. **G48 + G49 Sortieren und Suchen:** wie unter „Zu G48“ und „Zu G49“ beschrieben. Wird es zu groß, zuerst Sortieren und Strg + F, danach das Springen per Buchstabe.
+6. **G41 „Meldungen“:** Modell und Prüfer neben den Knöpfen für die markierten Entwürfe. Vorbelegt ist, was heute gilt.
+7. **Kleinigkeiten**, zusammen in einem Pull Request:
+   - „Schon gemeldet?“ bei „Ähnliche Fehler suchen“ übersieht einen eigenen Entwurf, in dessen Beschreibung nur der Name steht (`TH_mia_fleet_1`).
+   - „1 Entwürfe angelegt“, „1 Fälle in den Papierkorb gelegt“: Einzahl.
+   - Die Prüfung aus G28 erkennt „wird nie gesetzt“, „kommt nicht vor“, „nirgendwo“ und „is never set“ nicht als „fehlt“ (`MISSING` in `chain.py`).
+   - Kann ein lokales Modell nicht selbst nachsehen, sagt das Werkzeug es dem Nutzer. Bei „automatisch“ steht dabei, dass der Fall deshalb an Claude
+     geht. Das ist Spocks Antwort auf deine Frage zu G28.
+
+**Zu deiner Frage bei G31:** Dass das Werkzeug gesperrt ist, solange die Reihe läuft, bleibt vorerst so. Spock hat dazu noch nichts anderes gewünscht.
+
+**Danach bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte eine kurze Liste, was Spock testen soll: je Punkt, in
+welchem Reiter welcher Knopf zu drücken ist und was dann zu sehen sein muss.
