@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Grinsel: Punkte unter „Als Nächstes“ der Reihe nach)
+Status: offen (Spock: entscheidet, was als Nächstes kommt)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,9 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-| Nr. | Punkt | Was | Stand |
-|---|---|---|---|
-| 1 | G8 | Einstellungen hinter einem Symbol: Sprache, Design, Ordner und Ähnliches an einer Stelle | neu, vor F5 |
+Zurzeit nichts. Spock gibt neue Punkte frei.
 
 ### Später
 
@@ -83,6 +81,7 @@ Verworfenem immer mit Grund.
 | G11 | „Meldungen“: per Rechtsklick archivieren und löschen, auch mehrere und im Archiv, in den Windows-Papierkorb | 1.22.0 |
 | G9 | Absturzbericht für das Werkzeug: harte Abstürze, Hänger ab 15 Sekunden und Programmfehler, zum Kopieren | 1.23.0 |
 | G7 | Farbdesigns: Hell, Hellgrau, Grau, Schwarz (das bisherige Dunkel) und Dunkelblau | 1.24.0 |
+| G8 | ⚙ Einstellungen: Sprache, Design und Ordner an einer Stelle, auch im Anfänger-Modus | 1.25.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

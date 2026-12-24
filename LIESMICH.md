@@ -4,7 +4,7 @@
 
 Der Mod-Ordner wird **nur gelesen**, Fork bekommt also keine Änderungen zu sehen.
 Start: Doppelklick auf `Starten.bat` (oder `gui.py` in PyCharm ausführen). Nur Python-Standardbibliothek.
-Oben rechts wählt **Design** die Farben: Hell, Hellgrau, Grau, Schwarz oder Dunkelblau (wird gespeichert).
+**⚙ Einstellungen** oben rechts: Sprache, Design (Hell, Hellgrau, Grau, Schwarz, Dunkelblau) und alle Ordner. Wird sofort gespeichert.
 
 ## Reiter „🔎 Fehlersuche“ – Spielfehler aus einer Beschreibung finden
 

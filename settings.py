@@ -1,0 +1,90 @@
+"""Fenster „Einstellungen“ (⚙): Sprache, Design und Ordner an einer Stelle, in allen Stufen dasselbe."""
+from __future__ import annotations
+
+import tkinter as tk
+from pathlib import Path
+from tkinter import filedialog, ttk
+
+import lang
+from lang import tr
+
+# Name, Einstellung, woran man den richtigen Ordner erkennt
+FOLDERS = (("STNH-Beta (Ordner mit common, events, localisation)", "mod_root", "localisation"), ("Stellaris", "game_root", "common"),
+           ("Logs (error.log, game.log)", "log_dir", ""), ("Spielstände", "save_root", ""))
+
+
+def folder_ok(path: str, sub: str = "") -> bool:
+    return bool(path.strip()) and (Path(path) / sub).is_dir()
+
+
+class Settings(tk.Toplevel):
+    def __init__(self, app, themes: dict[str, str]):
+        super().__init__(app)
+        self.app, self.themes = app, themes
+        self.title("Einstellungen")
+        self.transient(app)
+        self.resizable(True, False)
+        self.minsize(int(860 * app.scale), 0)
+        f = ttk.Frame(self, padding=(20, 14))
+        f.pack(fill="both", expand=True)
+        f.columnconfigure(1, weight=1)
+
+        ttk.Label(f, text="Sprache").grid(row=0, column=0, sticky="w", pady=4, padx=(0, 14))
+        self.picker = lang.Picker(f, app._flags, app.set_language, lambda: app.pal)
+        self.picker.grid(row=0, column=1, sticky="w")
+        ttk.Label(f, text="Design").grid(row=1, column=0, sticky="w", pady=4)
+        self.cmb = ttk.Combobox(f, state="readonly", width=16)
+        self.cmb.grid(row=1, column=1, sticky="w")
+        self.cmb.bind("<<ComboboxSelected>>", lambda e: app.set_theme(list(themes)[self.cmb.current()]))
+
+        ttk.Label(f, text="Ordner", style="Head.TLabel").grid(row=2, column=0, columnspan=4, sticky="w", pady=(16, 2))
+        self.rows: dict[str, tuple[tk.StringVar, ttk.Label, str]] = {}
+        for n, (text, key, sub) in enumerate(FOLDERS, 3):
+            var = {"mod_root": app.var_mod, "game_root": app.var_game}.get(key) or tk.StringVar(self, app.cfg[key])
+            ttk.Label(f, text=text).grid(row=n, column=0, sticky="w", pady=3, padx=(0, 14))
+            e = ttk.Entry(f, textvariable=var)
+            e.grid(row=n, column=1, sticky="ew")
+            for ev in ("<Return>", "<FocusOut>"):
+                e.bind(ev, lambda _, k=key: self.apply(k))
+            ttk.Button(f, text="…", width=3, command=lambda k=key: self.pick(k)).grid(row=n, column=2, padx=6)
+            mark = ttk.Label(f, width=3)
+            mark.grid(row=n, column=3)
+            self.rows[key] = (var, mark, sub)
+        ttk.Label(f, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").grid(
+            row=7, column=1, columnspan=3, sticky="w", pady=(2, 0))
+
+        row = ttk.Frame(f)
+        row.grid(row=8, column=0, columnspan=4, sticky="ew", pady=(18, 0))
+        app.version_button(row).pack(side="left")
+        ttk.Button(row, text="🩺 Absturzbericht", command=app.show_crash_report).pack(side="left", padx=8)
+        ttk.Button(row, text="Schließen", style="Accent.TButton", command=self.close).pack(side="right")
+        self.protocol("WM_DELETE_WINDOW", self.close)
+        self.bind("<Escape>", lambda e: self.close())
+        self.relabel()
+
+    def relabel(self):
+        """Nach einem Wechsel von Sprache oder Design."""
+        self.picker.show()
+        self.cmb.configure(values=[tr(x) for x in self.themes.values()])
+        self.cmb.current(list(self.themes).index(self.app.cfg["theme"]))
+        for var, mark, sub in self.rows.values():
+            ok = folder_ok(var.get(), sub)
+            mark.configure(text="✓" if ok else "✗", foreground=self.app.pal["ok" if ok else "bad"])
+
+    def pick(self, key: str):
+        var = self.rows[key][0]
+        d = filedialog.askdirectory(parent=self, initialdir=var.get() or None)
+        if d:
+            var.set(str(Path(d)))
+            self.apply(key)
+
+    def apply(self, key: str):
+        var = self.rows[key][0]
+        if not self.app.set_folder(key, var.get().strip()):
+            var.set(self.app.cfg[key])
+        self.relabel()
+
+    def close(self):
+        for key in self.rows:                               # auch das Feld, in dem der Mauszeiger noch steht
+            self.apply(key)
+        self.destroy()

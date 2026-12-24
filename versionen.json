@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.25.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: ⚙ Einstellungen. Sprache, Design und alle Ordner (Mod, Stellaris, Logs, Spielstände) liegen jetzt an einer Stelle, auch im Anfänger-Modus. Ein ✓ zeigt, ob ein Ordner stimmt.",
+   "Oben im Fenster ist dadurch mehr Platz. Die Flagge am Knopf zeigt die Sprache.",
+   "Nach einem Wechsel des Mod-Ordners liest das Werkzeug die Dateien neu, ein Neustart ist nicht mehr nötig."
+  ],
+  "en": [
+   "New: ⚙ Settings. Language, theme and all folders (mod, Stellaris, logs, save games) are now in one place, also in beginner mode. A ✓ shows whether a folder is right.",
+   "This leaves more room at the top of the window. The flag on the button shows the language.",
+   "After changing the mod folder the tool reads the files again, a restart is no longer needed."
+  ],
+  "fi": [
+   "Uutta: ⚙ Asetukset. Kieli, teema ja kaikki kansiot (modi, Stellaris, lokit, tallennukset) ovat nyt yhdessä paikassa, myös aloittelijatilassa. ✓ kertoo, onko kansio oikea.",
+   "Ikkunan yläosassa on näin enemmän tilaa. Painikkeen lippu näyttää kielen.",
+   "Modikansion vaihdon jälkeen työkalu lukee tiedostot uudelleen, uudelleenkäynnistystä ei enää tarvita."
+  ]
+ },
+ {
   "version": "1.24.0",
   "datum": "24.12.2026",
   "de": [

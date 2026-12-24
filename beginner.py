@@ -13,7 +13,6 @@ from tkinter import filedialog, ttk
 
 import bugsearch
 import cases as cs
-import lang
 import report as rp
 from lang import tr
 
@@ -32,8 +31,7 @@ class BeginnerPage(ttk.Frame):
         head.pack(fill="x")
         ttk.Label(head, text="Fehler melden", style="Title.TLabel").pack(side="left")
         ttk.Button(head, text="Mehr Funktionen …", command=lambda: app.set_mode("fortgeschritten")).pack(side="right")
-        self.lang_picker = lang.Picker(head, app._flags, app.set_language, lambda: app.pal)
-        self.lang_picker.pack(side="right", padx=(0, 6))
+        app.gear(head).pack(side="right", padx=(0, 6))
         self.var_steps = tk.StringVar()
         ttk.Label(self, textvariable=self.var_steps, style="Head.TLabel").pack(anchor="w", pady=(8, 10))
 

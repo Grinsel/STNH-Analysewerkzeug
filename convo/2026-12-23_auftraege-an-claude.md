@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G8)
+Status: offen (wartet auf Spock: Pull Requests 18 bis 24 der Reihe nach übernehmen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -16,6 +16,7 @@ Die größere Rückfrage (G10) ist 1.21.0.
 Fälle löschen (G11) ist 1.22.0.
 Der Absturzbericht (G9) ist 1.23.0.
 Die Farbdesigns (G7) sind 1.24.0.
+Die Einstellungen (G8) sind 1.25.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -412,3 +413,18 @@ Danke für die Tests und die genauen Fehlerberichte. Die sieben Aufträge kommen
 - Die alte Einstellung wird übernommen.
 - Ein Test misst, ob alle Texte auf ihrem Hintergrund gut lesbar sind.
 - Nebenbei: Leere Bildlaufleisten waren im Dunkeln hell, und Zusatzfenster hatten eine helle Titelleiste. Beides passt jetzt.
+
+**7. G8 Einstellungen (1.25.0), Zweig `einstellungen`**
+
+- **⚙ Einstellungen** oben rechts, auch im Anfänger-Modus: Sprache, Design und die Ordner für Mod, Stellaris, Logs und Spielstände. Logs und
+  Spielstände ließen sich bisher nur in der Datei `einstellungen.json` ändern. Dort sind auch Versionsgeschichte und Absturzbericht.
+- Am Knopf steht die **Flagge** der Sprache. So findet ihn auch, wer kein Deutsch kann.
+- Die beiden Ordnerzeilen, Sprache und Design sind oben weggefallen. Es bleiben Stufe, Version und der Pfad der Mod, mit Warnung, wenn der
+  Ordner nicht stimmt.
+- Ein neuer Mod-Ordner gilt sofort. Bisher arbeitete das Werkzeug bis zum Neustart mit den alten Dateien weiter.
+
+**Damit sind alle sieben Aufträge gebaut. Ich halte hier an.** Bitte 18 bis 24 der Reihe nach übernehmen.
+
+**Aufgefallen, nicht gebaut:** Wer im Anfänger-Modus tippt und vor „Weiter“ die Stufe wechselt oder das Werkzeug schließt, verliert den Text.
+Soll ich das beheben?
+Antwort:

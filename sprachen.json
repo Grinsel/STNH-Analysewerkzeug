@@ -3466,5 +3466,45 @@
  "Dunkelblau": {
   "en": "Dark blue",
   "fi": "Tummansininen"
+ },
+ "⚙ Einstellungen": {
+  "en": "⚙ Settings",
+  "fi": "⚙ Asetukset"
+ },
+ "Einstellungen": {
+  "en": "Settings",
+  "fi": "Asetukset"
+ },
+ "Sprache": {
+  "en": "Language",
+  "fi": "Kieli"
+ },
+ "Design": {
+  "en": "Theme",
+  "fi": "Teema"
+ },
+ "Ordner": {
+  "en": "Folders",
+  "fi": "Kansiot"
+ },
+ "Logs (error.log, game.log)": {
+  "en": "Logs (error.log, game.log)",
+  "fi": "Lokit (error.log, game.log)"
+ },
+ "✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.": {
+  "en": "✓ = found. The tool only reads there, it changes nothing.",
+  "fi": "✓ = löytyi. Työkalu vain lukee sieltä, se ei muuta mitään."
+ },
+ "🩺 Absturzbericht": {
+  "en": "🩺 Crash report",
+  "fi": "🩺 Kaatumisraportti"
+ },
+ "Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.": {
+  "en": "Folders can only be changed once the current work is finished.",
+  "fi": "Kansioita voi vaihtaa vasta, kun käynnissä oleva työ on valmis."
+ },
+ "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.": {
+  "en": "⚠ Mod folder not found. Please choose it under ⚙ Settings.",
+  "fi": "⚠ Modikansiota ei löytynyt. Valitse se kohdasta ⚙ Asetukset."
  }
 }

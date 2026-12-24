@@ -50,14 +50,15 @@ import logpage
 import logs
 import pages
 import scanner
+import settings
 import textpage
 import winhelp
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.24.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.25.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
-PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
+PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
 DEFAULTS = {
     "mod_root": str(PARADOX / "mod" / "newhorizons"),
@@ -488,8 +489,9 @@ class App(tk.Tk):
         return self.REVIEWERS[i] if i >= 0 else "lokal"
 
     def _mark_language(self):
-        for picker in (self.lang_picker, self.beginner.lang_picker):
-            picker.show()
+        for b in self.gears:
+            b.configure(image=self._flags[lang.current])
+        self._relabel_settings()
 
     def set_language(self, code: str):
         if code == lang.current:
@@ -518,8 +520,6 @@ class App(tk.Tk):
         self.cases_page.fill()
         self.cmb_mode.configure(values=[tr(x) for x in MODES.values()])
         self.cmb_mode.set(tr(MODES[self.mode]))
-        self.cmb_theme.configure(values=[tr(x) for x in THEME_NAMES.values()])
-        self.cmb_theme.current(list(THEME_NAMES).index(self.cfg["theme"]))
         self.deps_page.fill()
         self.report_page.show_status()
         self.report_page.preview()
@@ -644,7 +644,8 @@ class App(tk.Tk):
             tree.tag_configure("Event", foreground=p["warn"])
             tree.tag_configure("Objekt", foreground=p["warn"])
             tree.tag_configure("Log", foreground=p["bad"])
-        self.cmb_theme.current(list(THEME_NAMES).index(self.cfg["theme"]))
+        self._show_mod()
+        self._relabel_settings()
         for w in self._widgets(self):                        # schon einmal geöffnete Auswahllisten
             if isinstance(w, ttk.Combobox) and self.tk.eval(f"winfo exists {w}.popdown.f.l") == "1":
                 self.tk.call(f"{w}.popdown.f.l", "configure", "-background", p["field"], "-foreground", p["fg"],
@@ -689,26 +690,17 @@ class App(tk.Tk):
         top.pack(fill="x")
         self.var_mod = tk.StringVar(value=self.cfg["mod_root"])
         self.var_game = tk.StringVar(value=self.cfg["game_root"])
-        for row, (label, var) in enumerate((("Mod-Ordner", self.var_mod), ("Stellaris", self.var_game))):
-            ttk.Label(top, text=label).grid(row=row, column=0, sticky="w", pady=2, padx=(0, 8))
-            ttk.Entry(top, textvariable=var).grid(row=row, column=1, sticky="ew", pady=2)
-            ttk.Button(top, text="…", width=3, command=lambda v=var: self._pick(v)).grid(row=row, column=2, padx=4)
-        top.columnconfigure(1, weight=1)
-        df = ttk.Frame(top)
-        df.grid(row=0, column=3, rowspan=2, padx=(10, 0))
-        ttk.Label(df, text="Design:").pack(anchor="w")
-        self.cmb_theme = ttk.Combobox(df, state="readonly", width=11, values=[tr(x) for x in THEME_NAMES.values()])
-        self.cmb_theme.bind("<<ComboboxSelected>>", lambda e: self.set_theme(list(THEME_NAMES)[self.cmb_theme.current()]))
-        self.cmb_theme.pack()
-        # Sprache und Version
-        lf = ttk.Frame(top)
-        lf.grid(row=0, column=4, padx=(10, 0), sticky="ew")
         self._flags = {code: lang.flag(self, code, int(14 * self.scale)) for code in lang.LANGS}   # Referenz halten
-        self.lang_picker = lang.Picker(lf, self._flags, self.set_language, lambda: self.pal)
-        self.lang_picker.pack(side="left")
-        self.btn_version = ttk.Button(top, text=f"ℹ Version {VERSION} – was ist neu?", command=self.show_versions)
-        self.btn_version.grid(row=1, column=4, padx=(10, 0), pady=(3, 0), sticky="ew")
-        ttk.Label(lf, text="Stufe:").pack(side="left", padx=(10, 4))
+        self._settings = None
+        self.gears: list[ttk.Button] = []
+        self.gear(top).pack(side="right")
+        self.version_button(top).pack(side="right", padx=8)
+        lf = ttk.Frame(top)
+        lf.pack(side="right", padx=8)
+        ttk.Label(lf, text="Stufe:").pack(side="left", padx=(0, 4))
+        self.lbl_mod = ttk.Label(top)                        # Ordner ändern: ⚙ Einstellungen
+        self.lbl_mod.pack(side="left")
+        self.var_mod.trace_add("write", lambda *_: self._show_mod())
         self.cmb_mode = ttk.Combobox(lf, state="readonly", width=15, values=[tr(x) for x in MODES.values()])
         self.cmb_mode.bind("<<ComboboxSelected>>", lambda e: self._mode_chosen())
         self.cmb_mode.pack(side="left")
@@ -1022,6 +1014,54 @@ class App(tk.Tk):
         self.nb.add(self.txt_detail.master, text="Fundstelle")
         self.nb.add(self.txt_ai.master, text="KI-Analyse")
         self.txt_de, self.txt_en = self._report_tab(self.nb)
+
+    # ---------- Einstellungen ----------
+    def gear(self, parent) -> ttk.Button:
+        """Knopf zu den Einstellungen. Die Flagge zeigt die Sprache, auch wer kein Deutsch kann, findet sie so."""
+        b = ttk.Button(parent, text="⚙ Einstellungen", compound="right", image=self._flags[lang.current], command=self.show_settings)
+        self.gears.append(b)
+        return b
+
+    def version_button(self, parent) -> ttk.Button:
+        return ttk.Button(parent, text=f"ℹ Version {VERSION} – was ist neu?", command=self.show_versions)
+
+    def show_settings(self):
+        if self._settings and self._settings.winfo_exists():
+            self._settings.lift()
+            return
+        self._settings = settings.Settings(self, THEME_NAMES)
+        self._dark_titlebar(self._settings)
+
+    def _relabel_settings(self):
+        if self._settings and self._settings.winfo_exists():
+            self._settings.relabel()
+
+    def set_folder(self, key: str, path: str) -> bool:
+        """Ordner aus den Einstellungen übernehmen. False, solange gerade darin gelesen wird."""
+        if path == self.cfg.get(key, ""):
+            return True
+        if self._busy:
+            self.var_info.set("Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
+            return False
+        self.cfg[key] = path
+        save_config(self.cfg)
+        if key in ("mod_root", "game_root"):
+            self.index = self.search = None                  # gelesene Dateien gehören zum alten Ordner
+            self.version = ""
+            self.check_mod_version()
+            self._refresh_loc_langs()
+        else:
+            self.report_page.refresh_logs()
+            self.log_page.refresh()
+        if self.mode == "anfaenger" and self.beginner.step == 0:
+            self.beginner.go(0)                              # Hinweis auf fehlende Ordner nachführen
+        return True
+
+    def _show_mod(self):
+        path = self.var_mod.get()
+        ok = settings.folder_ok(path, "localisation")
+        self.lbl_mod.configure(text=f"Mod: {path}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
+                               foreground=self.pal["muted" if ok else "warn"])
 
     def _pick(self, var: tk.StringVar):
         d = filedialog.askdirectory(initialdir=var.get() or None)
