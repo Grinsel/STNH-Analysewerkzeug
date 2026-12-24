@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G10, G11, G9, G7, G8 der Reihe nach)
+Status: offen (wartet auf Grinsel: G11, G9, G7, G8 der Reihe nach)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -12,6 +12,7 @@ Sprachauswahl mit Flagge (G5) ist 1.17.0.
 Events, Flags und Ziele (B3 + B4) sind 1.19.0.
 Fehler bei Fällen (Archiv, Beschreibung, Auswahl) sind 1.19.1.
 Der Fallordner (G6) ist 1.20.0.
+Die größere Rückfrage (G10) ist 1.21.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -375,3 +376,9 @@ Danke für die Tests und die genauen Fehlerberichte. Die sieben Aufträge kommen
   z. B. „Shields“ ständig. Nachgesehen wird bei „Im Mod suchen“, ohne dass vorher „Spielstände auswerten“ nötig ist.
 - **Bitte testen:** eine Analyse mit echtem Claude und einem großen Spielstand. Ich habe den Ablauf mit einem nachgebauten Claude geprüft, der
   nur protokolliert, was er lesen dürfte.
+
+**3. G10 Rückfrage (1.21.0), Zweig `rueckfrage`**
+
+- Das Feld hat jetzt vier Zeilen. **„⤢ Großes Fenster“** öffnet dasselbe Feld in groß, mit Scrollen.
+- Beide zeigen immer denselben Text. Schließen behält ihn. Das Fenster sperrt nichts, die Analyse lässt sich daneben weiterlesen.
+- **Strg + Enter** schickt die Frage ab, in beiden Feldern.

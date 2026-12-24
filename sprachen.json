@@ -3350,5 +3350,21 @@
  "Sehe im Spielstand nach …": {
   "en": "Checking the save game …",
   "fi": "Tarkistetaan tallennuksesta …"
+ },
+ "⤢ Großes Fenster": {
+  "en": "⤢ Large window",
+  "fi": "⤢ Suuri ikkuna"
+ },
+ "Rückfrage an Claude": {
+  "en": "Follow-up question to Claude",
+  "fi": "Jatkokysymys Claudelle"
+ },
+ "Schließen": {
+  "en": "Close",
+  "fi": "Sulje"
+ },
+ "Strg + Enter = fragen. Schließen behält den Text.": {
+  "en": "Ctrl + Enter = ask. Closing keeps the text.",
+  "fi": "Ctrl + Enter = kysy. Sulkeminen säilyttää tekstin."
  }
 }

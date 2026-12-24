@@ -15,11 +15,10 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | G10 | Rückfrage an die KI: größeres Feld oder eigenes Fenster, mit Scrollen | neu, bisher zwei Zeilen |
-| 2 | G11 | Reiter „Meldungen“: Rechtsklick auf Fälle zum Archivieren und Löschen, auch im Archiv. Vorschlag: mit Rückfrage und in den Windows-Papierkorb | neu, bisher nur Archivieren in der Fehlersuche |
-| 3 | G9 | Absturzbericht für das Werkzeug selbst, auch wenn es sich aufhängt | teilweise: Programmfehler stehen in `debug\fehler.log`, Hänger und harte Abstürze nicht |
-| 4 | G7 | Mehr Farbdesigns: Hellgrau, dunkleres Grau, Schwarz (wie heute) und sehr dunkles Blau | neu, bisher nur Hell und Dunkel |
-| 5 | G8 | Einstellungen hinter einem Symbol: Sprache, Design, Ordner und Ähnliches an einer Stelle | neu, vor F5 |
+| 1 | G11 | Reiter „Meldungen“: Rechtsklick auf Fälle zum Archivieren und Löschen, auch im Archiv. Vorschlag: mit Rückfrage und in den Windows-Papierkorb | neu, bisher nur Archivieren in der Fehlersuche |
+| 2 | G9 | Absturzbericht für das Werkzeug selbst, auch wenn es sich aufhängt | teilweise: Programmfehler stehen in `debug\fehler.log`, Hänger und harte Abstürze nicht |
+| 3 | G7 | Mehr Farbdesigns: Hellgrau, dunkleres Grau, Schwarz (wie heute) und sehr dunkles Blau | neu, bisher nur Hell und Dunkel |
+| 4 | G8 | Einstellungen hinter einem Symbol: Sprache, Design, Ordner und Ähnliches an einer Stelle | neu, vor F5 |
 
 ### Später
 
@@ -83,6 +82,7 @@ Verworfenem immer mit Grund.
 | B4 | Flags und Ziele der ganzen Mod prüfen | 1.19.0 |
 | Fehler | Archivieren ohne Kopie, Beschreibung bleibt im Anfänger-Modus erhalten, Fallliste zeigt den richtigen Fall, Test hängt nicht mehr an der Dateireihenfolge | 1.19.1 |
 | G6 | Fallordner für Bilder und Spielstände, Claude darf ihn lesen; Technologien im Spielstand nachsehen | 1.20.0 |
+| G10 | Rückfrage: größeres Feld und eigenes Fenster mit Scrollen | 1.21.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

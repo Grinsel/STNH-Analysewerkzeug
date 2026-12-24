@@ -52,7 +52,7 @@ import textpage
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.20.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.21.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -887,9 +887,15 @@ class App(tk.Tk):
         ask = ttk.Frame(right)
         ask.pack(side="bottom", fill="x", pady=(6, 0))
         ttk.Label(ask, text="Rückfrage an Claude:").pack(side="left", anchor="n")
-        self.btn_ask = ttk.Button(ask, text="☁ Fragen", command=self.ask_claude)
-        self.btn_ask.pack(side="right", anchor="n")          # vor dem Textfeld packen, sonst wird er verdrängt
-        self.txt_ask = self._textbox(ask, height=2, mono=False)
+        side = ttk.Frame(ask)
+        side.pack(side="right", anchor="n")                  # vor dem Textfeld packen, sonst wird er verdrängt
+        self.btn_ask = ttk.Button(side, text="☁ Fragen", command=self.ask_claude)
+        self.btn_ask.pack(fill="x")
+        ttk.Button(side, text="⤢ Großes Fenster", command=self.ask_window).pack(fill="x", pady=(4, 0))
+        self.txt_ask = self._textbox(ask, height=4, mono=False)
+        self.txt_ask.configure(width=30)                     # wächst mit; breiter verdrängt er in schmalen Fenstern den Bildlauf
+        self.txt_ask.bind("<Control-Return>", lambda e: self._ask_key())
+        self._ask_win = None
         self.txt_ask.master.pack(side="left", fill="x", expand=True, padx=6)
         self.bug_nb = ttk.Notebook(right)
         self.bug_nb.pack(fill="both", expand=True)
@@ -1953,6 +1959,60 @@ class App(tk.Tk):
                 + ". Die Beta im aktuellen Ordner enthält die Änderungen der Testmod NICHT.")
 
     # ---------- Rückfrage an Claude ----------
+    def _ask_key(self):
+        if not self._busy:
+            self.ask_claude()
+        return "break"                                       # sonst käme noch ein Zeilenumbruch in die Frage
+
+    def ask_window(self):
+        """Dasselbe Feld in groß. Beide zeigen immer denselben Text."""
+        if self._ask_win and self._ask_win.winfo_exists():
+            self._ask_win.lift()
+            return
+        win = self._ask_win = tk.Toplevel(self)
+        win.title("Rückfrage an Claude")
+        win.geometry(f"{int(860 * self.scale)}x{int(560 * self.scale)}")
+        win.minsize(int(420 * self.scale), int(240 * self.scale))
+        win.transient(self)
+        body = ttk.Frame(win, padding=12)
+        body.pack(fill="both", expand=True)
+        row = ttk.Frame(body)
+        row.pack(side="bottom", fill="x", pady=(10, 0))
+        btn = ttk.Button(row, text="☁ Fragen", style="Accent.TButton")
+        btn.pack(side="right")
+        ttk.Button(row, text="Schließen", command=win.destroy).pack(side="right", padx=8)
+        ttk.Label(row, text="Strg + Enter = fragen. Schließen behält den Text.", style="Muted.TLabel").pack(side="left")
+        t = self._textbox(body, mono=False)
+        t.master.pack(fill="both", expand=True)
+        win.bind("<Destroy>", lambda e: e.widget is t and t in self.texts and self.texts.remove(t))
+        self.apply_theme()
+        self._mirror(self.txt_ask, t)
+        self._mirror(t, self.txt_ask)
+        t.insert("1.0", self.txt_ask.get("1.0", "end-1c"))
+
+        def send(*_):
+            if not self._busy:
+                self.ask_claude()
+                if self._busy:                               # nur wenn die Frage wirklich unterwegs ist
+                    win.destroy()
+            return "break"
+        btn.configure(command=send)
+        t.bind("<Control-Return>", send)
+        win.bind("<Escape>", lambda e: win.destroy())
+        t.focus_set()
+
+    @staticmethod
+    def _mirror(a: tk.Text, b: tk.Text):
+        """Änderungen in a nach b übernehmen, egal ob getippt, diktiert oder eingefügt."""
+        def changed(_):
+            if a.edit_modified():
+                a.edit_modified(False)
+                if b.winfo_exists() and a.get("1.0", "end-1c") != b.get("1.0", "end-1c"):
+                    b.delete("1.0", "end")
+                    b.insert("1.0", a.get("1.0", "end-1c"))
+        a.bind("<<Modified>>", changed)
+        a.edit_modified(False)
+
     def ask_claude(self):
         """Stellt Claude eine weitere Frage zum Fall. Läuft die alte Sitzung noch, kennt Claude den Verlauf."""
         question = self.txt_ask.get("1.0", "end").strip()

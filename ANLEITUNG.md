@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.20.0 · Stand 24.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.21.0 · Stand 24.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
 Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -101,6 +101,7 @@ Vier Schritte, kein Ollama, kein Claude:
 7. **Rückfrage an Claude** (unten rechts): nachhaken, widersprechen oder ein Testergebnis nennen („Habe ich getestet,
    der Name bleibt leer“). Claude kennt den bisherigen Verlauf des Falls. Ändert sich die Ursache oder Lösung, übernimmt
    das Werkzeug die neue Fassung. Jede Rückfrage kostet Token.
+   Für lange Fragen: **⤢ Großes Fenster**. Schließen behält den Text, **Strg + Enter** schickt ab.
    Claude bekommt dabei automatisch den **aktuellen Stand**: deine Änderungen in der Testmod (Unterschied zur Beta),
    die Markierungen ✓ / ✗ mit Notiz, Fehlversuche und Log-Zeilen. Claude darf außerdem das Debug-Protokoll des Falls lesen.
    Es reicht also: „Ich habe etwas geändert, schau noch einmal.“ Datei vorher speichern.

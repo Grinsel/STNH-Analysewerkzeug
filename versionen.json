@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.21.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Das Feld „Rückfrage an Claude“ ist größer. „⤢ Großes Fenster“ öffnet es in einem eigenen Fenster mit Bildlauf. Strg + Enter schickt die Frage ab."
+  ],
+  "en": [
+   "New: the field “Follow-up question to Claude” is larger. “⤢ Large window” opens it in its own window with scrolling. Ctrl + Enter sends the question."
+  ],
+  "fi": [
+   "Uutta: kenttä ”Jatkokysymys Claudelle” on suurempi. ”⤢ Suuri ikkuna” avaa sen omaan vieritettävään ikkunaan. Ctrl + Enter lähettää kysymyksen."
+  ]
+ },
+ {
   "version": "1.20.0",
   "datum": "24.12.2026",
   "de": [
