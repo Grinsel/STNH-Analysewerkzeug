@@ -44,6 +44,7 @@ Mehrere Entwürfe nacheinander (G31) ist 1.44.0.
 Fehler mit verlorenem Text sind mit 1.45.1 behoben.
 Debug-Protokoll je Programmlauf (G47) ist 1.46.0.
 Testplan, Teil 1 (G38) ist 1.47.0.
+Testplan, Teil 2 (G38) ist 1.48.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1067,3 +1068,11 @@ Die sieben Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf.
 - „Nein, Fehler“ merkt sich hier nur den Stand. Den Entwurf dazu bringt Teil 2.
 - **Frage an dich:** Soll es einen Knopf geben, der für einen neuen Durchgang alle Punkte wieder auf „offen“ stellt? Zurzeit geht das nur einzeln über „Später“.
 - Ob ein Tipp auf dem Touchscreen das Spiel verkleinert, kann ich hier nicht prüfen. Ich habe nur einen Monitor.
+
+**3. G38 Testplan, Teil 2, Version 1.48.0:** „Nein, Fehler“ legt sofort einen Entwurf an. Bild und Spielstand kommen ein bis zwei Sekunden später dazu.
+
+- Der offene Fall bleibt unberührt, auch nicht gespeicherter Text. Gesucht und analysiert wird nichts.
+- Zu einem Punkt entsteht nur ein Entwurf. Gibt es ihn schon, führt „↗ Entwurf öffnen“ hin.
+- Wie alt ein Bild in der Zwischenablage ist, verrät Windows nicht. Das Werkzeug merkt sich nur, welches es schon benutzt hat. Liegt dort noch ein altes, das nicht dazu gehört, landet es im Entwurf und
+  muss dort mit „✕“ heraus. Das Fenster sagt nach dem Tippen, was angehängt wurde.
+- „Neuester Spielstand“ ist die Datei, die Stellaris zuletzt geschrieben hat, meist ein Autosave. Für genau den Moment des Fehlers vorher im Spiel speichern.

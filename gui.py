@@ -70,7 +70,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.47.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.48.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1845,24 +1845,22 @@ class App(tk.Tk):
         else:
             self.var_info.set(f"Bildmodell fehlt – PowerShell: ollama pull {vision}  (danach ↻ klicken)")
 
+    @staticmethod
+    def new_picture() -> Path:
+        return APP_DIR / "screenshots" / f"bild_{time.strftime('%Y%m%d_%H%M%S')}.png"
+
     def image_from_clipboard(self):
         """Bild aus der Windows-Zwischenablage (z. B. nach Win + Shift + S) als PNG speichern."""
         if sys.platform != "win32":
             messagebox.showinfo("Zwischenablage", "Nur unter Windows verfügbar.")
             return
-        folder = APP_DIR / "screenshots"
-        folder.mkdir(exist_ok=True)
-        target = folder / f"bild_{time.strftime('%Y%m%d_%H%M%S')}.png"
-        ps = ("Add-Type -AssemblyName System.Windows.Forms; Add-Type -AssemblyName System.Drawing; "
-              "$i=[System.Windows.Forms.Clipboard]::GetImage(); "
-              f"if($i){{$i.Save('{target}',[System.Drawing.Imaging.ImageFormat]::Png); 'OK'}} else {{'LEER'}}")
+        target = self.new_picture()
         try:
-            out = subprocess.run(["powershell", "-NoProfile", "-STA", "-Command", ps], capture_output=True,
-                                 text=True, timeout=20, creationflags=subprocess.CREATE_NO_WINDOW).stdout
+            got = winhelp.clipboard_image(target)
         except (OSError, subprocess.SubprocessError) as exc:
             messagebox.showerror("Zwischenablage", f"Konnte die Zwischenablage nicht lesen:\n{exc}")
             return
-        if "OK" not in out or not target.exists():
+        if not got:
             messagebox.showinfo("Zwischenablage", "In der Zwischenablage ist kein Bild.\n"
                                                   "Im Spiel Win + Shift + S drücken und einen Bereich wählen.")
             return

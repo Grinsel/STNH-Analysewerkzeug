@@ -6,6 +6,7 @@ Kleine Windows-Helfer für den Weg nach Discord (nur Standardbibliothek):
   open_in_discord   Beitrag in der Discord-App zeigen
   recycle      Dateien und Ordner in den Papierkorb legen
   monitors     Bildschirme mit Lage und Größe
+  clipboard_image   Bild aus der Zwischenablage als PNG speichern
 
 Es wird nichts an Discord geschickt und keine Taste gedrückt. Einfügen und Absenden macht immer der Mensch.
 Auf anderen Systemen geben alle einfach „geht nicht“ zurück.
@@ -14,6 +15,7 @@ from __future__ import annotations
 
 import re
 import struct
+import subprocess
 import sys
 import threading
 import time
@@ -93,6 +95,28 @@ def recycle(paths: list[Path]) -> bool:
     op = Op(func=3, source=ctypes.cast(names, w.LPCWSTR), flags=silent | no_question | undo | no_errors | warn_if_gone)
     done = ctypes.windll.shell32.SHFileOperationW(ctypes.byref(op)) == 0 and not op.aborted
     return done and not any(p.exists() for p in paths)
+
+
+def clipboard_serial() -> int:
+    """Ändert sich mit jedem neuen Inhalt der Zwischenablage. 0 = unbekannt."""
+    if sys.platform != "win32":
+        return 0
+    import ctypes
+    return int(ctypes.windll.user32.GetClipboardSequenceNumber())
+
+
+def clipboard_image(target: Path) -> bool:
+    """Bild aus der Zwischenablage als PNG speichern. False, wenn keines darin ist. Dauert etwa eine Sekunde."""
+    if sys.platform != "win32":
+        return False
+    target.parent.mkdir(exist_ok=True)
+    name = str(target).replace("'", "''")
+    ps = ("Add-Type -AssemblyName System.Windows.Forms; Add-Type -AssemblyName System.Drawing; "
+          "$i=[System.Windows.Forms.Clipboard]::GetImage(); "
+          f"if($i){{$i.Save('{name}',[System.Drawing.Imaging.ImageFormat]::Png); 'OK'}} else {{'LEER'}}")
+    out = subprocess.run(["powershell", "-NoProfile", "-STA", "-Command", ps], capture_output=True, text=True, timeout=20,
+                         creationflags=subprocess.CREATE_NO_WINDOW).stdout
+    return "OK" in out and target.is_file()
 
 
 def monitors() -> list[tuple[int, int, int, int, bool]]:

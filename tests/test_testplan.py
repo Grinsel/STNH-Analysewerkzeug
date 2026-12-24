@@ -2,7 +2,9 @@
 import json
 import sys
 import tempfile
+import time
 import unittest
+import zipfile
 from pathlib import Path
 from unittest import mock
 
@@ -110,11 +112,94 @@ class Points(unittest.TestCase):
 class InTheTool(AppCase):
     def setUp(self):
         super().setUp()
+        self.clip, self.serial = True, 7
+        saves = self.app.save_root / "undine"
+        saves.mkdir(parents=True)
+        with zipfile.ZipFile(saves / "autosave.sav", "w") as z:
+            z.writestr("meta", 'version="Test v4.0"\nname="Undine-Reich"\ndate="2250.03.01"\n')
+            z.writestr("gamestate", "x")
+        for name, fn in (("clipboard_image", self.picture), ("clipboard_serial", lambda: self.serial)):
+            p = mock.patch.object(tp.winhelp, name, fn)
+            p.start()
+            self.addCleanup(p.stop)
         self.app.show_testplan()
         self.win = self.app._testplan
         self.win.plan.merge(*tp.parse(LIST))
         self.win.fill()
         self.app.update()
+
+    def picture(self, target):
+        if self.clip:
+            target.parent.mkdir(exist_ok=True)
+            target.write_bytes(b"png")
+        return self.clip
+
+    def bug(self):
+        """„Nein, Fehler“ und warten, bis Bild und Spielstand da sind."""
+        self.win.buttons[tp.BUG].invoke()
+        cid, end = self.win.plan.get(self.win.now)["case"], time.time() + 10
+
+        def poll():
+            if "angelegt:" in self.app.var_info.get() or time.time() > end:
+                self.app.quit()
+            else:
+                self.app.after(20, poll)
+        self.app.after(20, poll)
+        self.app.mainloop()
+        return cid, json.loads((self.app.CASES / f"{cid}.json").read_text(encoding="utf-8"))
+
+    # ---------- Entwurf ----------
+    def test_bug_makes_a_draft_and_leaves_the_open_case_alone(self):
+        app = self.app
+        app.txt_desc.insert("1.0", "offener Fall, ungespeichert")
+        app.report_page.vars["title"].set("Mein Titel")
+        self.win.note.insert("1.0", "Fenster ist leer")
+        with mock.patch.object(app, "analyse_bug", side_effect=AssertionError), mock.patch.object(app, "start_bug_search", side_effect=AssertionError):
+            cid, d = self.bug()
+        rep = d["bugreport"]
+        self.assertEqual((d["status"], d["desc"]), ("Entwurf", "Testpunkt 1.1 Start\nNeues Spiel als Undine.\nRichtig wäre: Startbildschirm ohne leere Texte\nIm Spiel: Fenster ist leer"))
+        self.assertEqual((rep["vars"]["title"], rep["vars"]["mod_version"], rep["vars"]["empire"], rep["vars"]["year"]), ("Start", "aaaa1111", "Undine-Reich", "2250"))
+        self.assertEqual((len(d["images"]), len(rep["shots"]), len(rep["saves"]), len(app.files.copies(cid))), (1, 1, 1, 2))
+        self.assertTrue(d["when"])
+        self.assertEqual((app.txt_desc.get("1.0", "end").strip(), app.report_page.vars["title"].get(), app.images, app.report_page.saves),
+                         ("offener Fall, ungespeichert", "Mein Titel", [], []))
+
+    def test_no_second_draft_and_no_old_picture(self):
+        a, _ = self.bug()
+        self.win.buttons[tp.BUG].invoke()
+        self.assertEqual(len(list(self.app.CASES.glob("*.json"))), 1)
+        self.app.var_info.set("")
+        self.win.tree.selection_set(self.win.plan.points[2]["id"])
+        self.app.update()
+        b, d = self.bug()
+        self.assertNotEqual(a, b)
+        self.assertEqual((d["images"], len(d["bugreport"]["saves"])), ([], 1))               # dasselbe Bild gehört schon zum ersten
+        (self.app.CASES / f"{a}.json").unlink()
+        self.assertIsNone(self.win.case_file(self.win.plan.points[0]))
+
+    def test_without_picture_and_save(self):
+        self.clip = False
+        next(self.app.save_root.rglob("*.sav")).unlink()
+        _, d = self.bug()
+        self.assertEqual((d["images"], d["bugreport"]["saves"]), ([], []))
+        self.assertIn("ohne Bild", self.win.var_info.get())
+
+    def test_later_note_reaches_the_draft_until_it_is_rewritten(self):
+        cid, _ = self.bug()
+        f, win = self.app.CASES / f"{cid}.json", self.win
+        read = lambda: json.loads(f.read_text(encoding="utf-8"))["desc"]
+        win.note.insert("1.0", "nachgetragen")
+        win.keep_note()
+        self.assertTrue(read().endswith("Im Spiel: nachgetragen"))
+        win.open_case()
+        self.assertEqual(self.app.case_id(), cid)
+        win.note.insert("end", ", mehr")
+        win.keep_note()
+        self.assertTrue(self.app.txt_desc.get("1.0", "end").strip().endswith("nachgetragen, mehr"))
+        self.app._set_text(self.app.txt_desc, "eigener Text")
+        win.note.insert("end", ", noch mehr")
+        win.keep_note()
+        self.assertEqual(self.app.txt_desc.get("1.0", "end").strip(), "eigener Text")
 
     def stored(self):
         return {p["title"]: p for p in tp.Plan(self.win.plan.file).points}

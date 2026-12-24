@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.47.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.48.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -356,6 +356,8 @@ Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.
 - Dieselbe Datei noch einmal einlesen ist erlaubt: Geänderte Texte kommen herein, Stand und Notizen bleiben, gelöscht wird nichts.
 - **＋ Punkt** und **✎ Ändern** zum Eintippen. Sortiert wird nach Reich, ohne Reich nach Überschrift.
 - **Ja, passt**, **Nicht prüfbar** und **Später** springen zum nächsten offenen Punkt. Bei **Nein, Fehler** bleibt der Punkt stehen, damit du eine Notiz schreiben kannst.
+- **Nein, Fehler** legt außerdem einen Entwurf an, mit Uhrzeit, Bild und neuestem Spielstand. Also: im Spiel Win + Shift + S, Bereich wählen, dann auf „Nein, Fehler“ tippen. Der offene Fall
+  bleibt, wie er ist, analysiert wird nichts. **↗ Entwurf öffnen** führt hin. Ein Bild wird nur einmal benutzt. Liegt noch ein altes in der Zwischenablage, bitte im Entwurf mit ✕ entfernen.
 - Über dem Spiel ist das Fenster nur im Fenstermodus oder randlos zu sehen, nicht im echten Vollbild.
 - Gespeichert wird in `testplan.json` neben dem Werkzeug.
 

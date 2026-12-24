@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.48.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Testplan: „Nein, Fehler“ legt einen Entwurf an, mit Uhrzeit, Bild aus der Zwischenablage und neuestem Spielstand. Der offene Fall bleibt unberührt, analysiert wird nichts",
+   "Testplan: „↗ Entwurf öffnen“ führt zum Entwurf. Spätere Notizen kommen dort noch an, solange du seine Beschreibung nicht selbst geändert hast"
+  ],
+  "en": [
+   "Test plan: “No, a bug” creates a draft with the time, the picture from the clipboard and the latest save. The open case stays untouched and nothing is analysed",
+   "Test plan: “↗ Open draft” takes you to the draft. Later notes still reach it as long as you have not changed its description yourself"
+  ],
+  "fi": [
+   "Testaussuunnitelma: ”Ei, virhe” luo luonnoksen, jossa on kellonaika, leikepöydän kuva ja uusin tallennus. Avoin tapaus pysyy koskemattomana, eikä mitään analysoida",
+   "Testaussuunnitelma: ”↗ Avaa luonnos” vie luonnokseen. Myöhemmät muistiinpanot päätyvät sinne, kunnes muutat kuvausta itse"
+  ]
+ },
+ {
   "version": "1.47.0",
   "datum": "24.12.2026",
   "de": [

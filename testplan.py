@@ -4,18 +4,23 @@ Testplan: Was ist in diesem Durchgang noch zu prüfen? Eigenes Fenster, zum Beis
   parse / merge   Textliste einlesen („[ ] 1.2 Handel“, darunter eingerückt die Beschreibung), Stand und Notizen bleiben dabei erhalten
   Plan            die Punkte in testplan.json, jede Änderung wird sofort gespeichert
   place           gemerkte Lage des Fensters, oder der Hauptmonitor, wenn der Monitor fehlt
+  draft           Entwurf aus einem Punkt mit Fehler
   Window          Liste nach Reich, darunter Schritte, was richtig wäre, Notiz und große Knöpfe
 """
 from __future__ import annotations
 
 import json
 import re
+import subprocess
+import threading
 import time
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 import caseflow
+import cases as cs
+import report as rp
 import winhelp
 from lang import tr
 from tips import tip
@@ -106,7 +111,7 @@ class Plan:
         if self.file.is_file():
             try:
                 d = json.loads(self.file.read_text(encoding="utf-8"))
-                self.points = [{k: str(p.get(k) or "") for k in (*FIELDS, "head", "note", "state", "when", "case", "id")} for p in d["points"]]
+                self.points = [{k: str(p.get(k) or "") for k in (*FIELDS, "head", "note", "state", "when", "case", "made", "id")} for p in d["points"]]
                 self.texts = {str(k): str(v) for k, v in d.get("texts", {}).items()}
             except (OSError, ValueError, KeyError, TypeError, AttributeError):
                 keep = self.file.with_name(f"testplan_defekt_{time.strftime('%Y%m%d_%H%M%S')}.json")
@@ -134,7 +139,7 @@ class Plan:
         return next((p for p in self.points if p["id"] == pid), None)
 
     def add(self, **fields) -> dict:
-        p = {k: "" for k in (*FIELDS, "head", "note", "when", "case", "id")} | {"state": OPEN} | fields
+        p = {k: "" for k in (*FIELDS, "head", "note", "when", "case", "made", "id")} | {"state": OPEN} | fields
         self.points.append(p)
         self._number()
         return p
@@ -173,6 +178,22 @@ class Plan:
         i = ids.index(pid) + 1 if pid in ids else 0
         turn = [self.get(x) for x in ids[i:] + ids[:i] if x != pid]
         return next((p["id"] for state in TODO for p in turn if p["state"] == state), "")
+
+
+# --------------------------------------------------------------------------
+# Entwurf
+# --------------------------------------------------------------------------
+
+def describe(p: dict) -> str:
+    """Beschreibung für die Fehlersuche."""
+    return "\n".join(x for x in (f"Testpunkt {p['no']} {p['title']}".replace("  ", " "), p["steps"], f"Richtig wäre: {p['expect']}" if p["expect"] else "",
+                                 f"Im Spiel: {p['note']}" if p["note"] else "") if x)
+
+
+def draft(p: dict, when: str, version: str, game: str, edition: str, system: str) -> dict:
+    return {"when": when, "title": p["title"], "desc": describe(p), "status": "Entwurf",
+            "bugreport": {"edition": edition, "vars": {"title": p["title"][:90], "mod_version": version, "game_version": game, "empire": p["empire"], "system": system},
+                          "txt": {}}}
 
 
 # --------------------------------------------------------------------------
@@ -253,6 +274,7 @@ class Window(tk.Toplevel):
         head = ttk.Frame(lower)
         head.pack(fill="x", pady=(8, 4))
         tip(ttk.Button(head, text="🗑", width=3, command=self.remove), "Diesen Punkt löschen").pack(side="right")
+        self.btn_case = ttk.Button(head, text="↗ Entwurf öffnen", command=self.open_case)
         self.btn_edit = ttk.Button(head, text="✎ Ändern", command=lambda: self.now and Edit(self, self.plan.get(self.now)))
         self.btn_edit.pack(side="right", padx=6)
         self.lbl = app._wrapped(ttk.Label(head, style="Title.TLabel"))
@@ -365,6 +387,10 @@ class Window(tk.Toplevel):
         for state, b in self.buttons.items():
             b.configure(state="normal" if p else "disabled", style="TouchOn.TButton" if p and p["state"] == state else "Touch.TButton")
         self.btn_edit.configure(state="normal" if p else "disabled")
+        if p and self.case_file(p):
+            self.btn_case.pack(side="right", before=self.btn_edit)
+        else:
+            self.btn_case.pack_forget()
 
     # ---------- Notiz ----------
     def _typed(self, _=None):
@@ -384,6 +410,7 @@ class Window(tk.Toplevel):
         p, text = self.plan.get(self.now), self.note.get("1.0", "end").strip()
         if p and p["note"] != text:
             p["note"] = text
+            self._note_to_case(p)
             self.save()
 
     def save(self):
@@ -399,11 +426,116 @@ class Window(tk.Toplevel):
             return
         self.keep_note()
         p["state"], p["when"] = state, time.strftime("%Y-%m-%d %H:%M")
+        new = state == BUG and not self.case_file(p) and self.make_case(p)
         self.save()
         self.app.activity.note("Testplan", f"{p['no'] or p['id']} = {STATES[state]}")
         nxt = "" if state == BUG else self.plan.next_after(p["id"])     # beim Fehler bleibt er stehen: Da kommt meist noch eine Notiz
         self.fill(nxt or p["id"])
-        self.var_info.set(f"{self.name(p)[:60]}: {STATES[state]}. " + self.var_info.get())
+        self.var_info.set("Entwurf angelegt. Bild und Spielstand werden angehängt …" if new else
+                          "Dazu gibt es schon einen Entwurf, es entsteht kein zweiter." if state == BUG and self.case_file(p) else
+                          f"{self.name(p)[:60]}: {STATES[state]}. " + self.var_info.get())
+
+    # ---------- Entwurf ----------
+    def case_file(self, p: dict) -> Path | None:
+        """Entwurf zu diesem Punkt, auch aus dem Archiv. None, wenn es ihn nicht (mehr) gibt."""
+        folder = self.app.CASES
+        return next((f for f in (folder / f"{p['case']}.json", folder / "_archiv" / f"{p['case']}.json") if f.is_file()), None) if p["case"] else None
+
+    def make_case(self, p: dict) -> bool:
+        """Entwurf anlegen, ohne den offenen Fall anzufassen. Bild und Spielstand folgen im Hintergrund, analysiert wird nichts."""
+        app = self.app
+        app.CASES.mkdir(exist_ok=True)
+        cid = cs.new_id(app.CASES)
+        f = app.CASES / f"{cid}.json"
+        made = draft(p, time.strftime("%Y-%m-%d %H:%M"), rp.mod_hash(app.version), rp.game_version(Path(app.var_game.get())), app.edition, app.report_page.system_here())
+        try:
+            caseflow.write(f, made)
+        except OSError as exc:
+            self.var_info.set(f"Der Entwurf ließ sich nicht anlegen: {exc}")
+            return False
+        p["case"], p["made"] = cid, made["desc"]
+        app.activity.note("Fall", f"aus dem Testplan angelegt: {cid}")
+        app.refresh_cases()
+        app.cases_page.fill()
+        serial, target = winhelp.clipboard_serial(), app.new_picture()
+        fresh = not serial or serial != app.cfg.get("testplan_clip")         # dasselbe Bild nicht an zwei Entwürfe
+        root = app.save_root
+
+        def work():
+            pic = save = None
+            try:
+                pic = target if fresh and winhelp.clipboard_image(target) else None
+            except (OSError, subprocess.SubprocessError):
+                pass
+            try:
+                save = next(iter(rp.newest_saves(root, 1)), None)
+                failed = app.files.sync(cid, [x for x in (pic, save) if x])
+                info = rp.read_save(save) if save else None
+            except OSError as exc:
+                failed, info = [str(exc)], None
+            app.q.put(("callback", lambda: self._attach(cid, pic, save, info, failed, serial)))
+        threading.Thread(target=work, daemon=True).start()
+        return True
+
+    def _attach(self, cid: str, pic: Path | None, save: Path | None, info, failed: list[str], serial: int):
+        app = self.app
+        if pic:
+            app.cfg["testplan_clip"] = serial
+        with caseflow.at(app, cid) as place:                 # er kann inzwischen offen, geändert oder gelöscht sein
+            if place.gone:
+                return
+            if pic:
+                app.set_image(pic, auto_read=False)
+                app.report_page.add_shot(pic)
+            if save:
+                if info:
+                    app.report_page.vars["empire"].set(info.empire or app.report_page.vars["empire"].get())
+                app.report_page.add_save(save)
+        if not place.other:
+            app.save_case()
+        text = "Entwurf angelegt: " + (tr("mit Bild") if pic else tr("ohne Bild, in der Zwischenablage war kein neues")) + ", " + (
+            tr(f"Spielstand {save.name} vom {time.strftime('%d.%m. %H:%M', time.localtime(save.stat().st_mtime))}") if save and save.is_file() else tr("ohne Spielstand"))
+        text += f". Nicht kopiert: {', '.join(failed)}" if failed else "."
+        app.var_info.set(text)
+        app.cases_page.fill()
+        if self.winfo_exists():
+            self.var_info.set(text)
+
+    def _note_to_case(self, p: dict):
+        """Spätere Notizen in den Entwurf nachtragen, solange seine Beschreibung noch die aus dem Testplan ist."""
+        f, new = self.case_file(p), describe(p)
+        if not f or not p["made"]:
+            return
+        app = self.app
+        if app.case_id(create=False) == p["case"]:
+            same = app.txt_desc.get("1.0", "end").strip() == p["made"].strip()
+            if same:
+                app._set_text(app.txt_desc, new)
+        else:
+            try:
+                same = json.loads(f.read_text(encoding="utf-8")).get("desc", "").strip() == p["made"].strip()
+            except (OSError, ValueError, AttributeError):
+                return
+            same = same and cs.write_fields(f, desc=new)
+        p["made"] = new if same else ""                      # selbst umgeschrieben: ab jetzt in Ruhe lassen
+
+    def open_case(self):
+        p, app = self.plan.get(self.now), self.app
+        f = self.case_file(p) if p else None
+        if not f:
+            return
+        if app.batch:
+            self.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
+            return
+        self.keep_note()
+        app.open_case_file(f)
+        if app.mode == "anfaenger":
+            app.beginner.enter()
+        else:
+            app.main.select(app.page_bug)
+        if app.wm_state() == "iconic":
+            app.deiconify()
+        app.lift()
 
     def read_file(self):
         f = filedialog.askopenfilename(parent=self, title="Textdatei mit Testpunkten", filetypes=[("Textdateien", "*.txt *.md"), ("Alle", "*.*")])

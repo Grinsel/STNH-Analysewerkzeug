@@ -4582,5 +4582,45 @@
  "Bitte eintragen, was zu prüfen ist.": {
   "en": "Please enter what is to be tested.",
   "fi": "Kirjoita, mitä testataan."
+ },
+ "↗ Entwurf öffnen": {
+  "en": "↗ Open draft",
+  "fi": "↗ Avaa luonnos"
+ },
+ "Entwurf angelegt. Bild und Spielstand werden angehängt …": {
+  "en": "Draft created. Attaching picture and save …",
+  "fi": "Luonnos luotu. Liitetään kuva ja tallennus …"
+ },
+ "Dazu gibt es schon einen Entwurf, es entsteht kein zweiter.": {
+  "en": "There already is a draft for this, no second one is created.",
+  "fi": "Tästä on jo luonnos, toista ei luoda."
+ },
+ "Der Entwurf ließ sich nicht anlegen: {}": {
+  "en": "The draft could not be created: {}",
+  "fi": "Luonnosta ei voitu luoda: {}"
+ },
+ "Entwurf angelegt: {}, {}.": {
+  "en": "Draft created: {}, {}.",
+  "fi": "Luonnos luotu: {}, {}."
+ },
+ "Entwurf angelegt: {}, {}. Nicht kopiert: {}": {
+  "en": "Draft created: {}, {}. Not copied: {}",
+  "fi": "Luonnos luotu: {}, {}. Ei kopioitu: {}"
+ },
+ "mit Bild": {
+  "en": "with picture",
+  "fi": "kuvan kanssa"
+ },
+ "ohne Bild, in der Zwischenablage war kein neues": {
+  "en": "without a picture, there was no new one in the clipboard",
+  "fi": "ilman kuvaa, leikepöydällä ei ollut uutta"
+ },
+ "Spielstand {} vom {}": {
+  "en": "save {} from {}",
+  "fi": "tallennus {} ajalta {}"
+ },
+ "ohne Spielstand": {
+  "en": "without a save",
+  "fi": "ilman tallennusta"
  }
 }
