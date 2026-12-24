@@ -546,6 +546,45 @@ class ModSearch:
                 break
         return found
 
+    def other_places(self, rel: str, keys: list[str], shown: set[int], limit: int = 2000) -> str:
+        """Alle übrigen Zeilen einer Datei mit einem der Schlüssel, je Block eine Zeile und jeweils mit der Zeile davor und dahinter:
+        Bei „to = …“ steht das „from = …“ direkt daneben."""
+        self._load_files()
+        lines, depths = self.lines.get(rel), self.depths.get(rel)
+        if not lines or not keys:
+            return ""
+        code = [l.split("#", 1)[0].strip() for l in lines]
+        rx = re.compile(r"(?<![\w.])(?:" + "|".join(map(re.escape, sorted(keys, key=len, reverse=True))) + r")(?!\w)")
+        blocks: dict[int, list[int]] = {}
+        top = 0
+        for i, text in enumerate(code):
+            if depths[i] == 0 and text:
+                top = i
+            if i + 1 not in shown and rx.search(text):
+                blocks.setdefault(top, []).append(i)
+
+        def row_of(top: int, found: list[int], short: bool) -> str:
+            """short: jeden Schlüssel nur einmal je Block, von den übrigen Zeilen bloß die Nummer."""
+            first = list({rx.search(code[i])[0]: i for i in reversed(found)}.values()) if short else found
+            near = sorted({n for i in first for n in (i - 1, i, i + 1) if n in first or top < n < len(code) and code[n].strip("{} ")
+                           and not code[n].endswith("{")})
+            also = [i + 1 for i in found if i not in near[:9]]
+            return (f"- {code[top].split('=')[0].strip()[:40] or '?'}, Zeile {top + 1}: " + " | ".join(f"{n + 1} {code[n][:110]}" for n in near[:9])
+                    + (" | auch " + ", ".join(map(str, also[:9])) if also else ""))
+
+        short = sum(len(row_of(top, found, False)) + 1 for top, found in blocks.items()) > limit
+        out, used, left = [], 0, []
+        for top, found in blocks.items():
+            row = row_of(top, found, short)
+            if left or used + len(row) > limit:
+                left += [i + 1 for i in found]
+                continue
+            out.append(row)
+            used += len(row) + 1
+        if left:
+            out.append(f"- dazu {len(left)} weitere Zeilen: " + ", ".join(map(str, left[:25])) + (" …" if len(left) > 25 else ""))
+        return "\n".join(out)
+
     def block_at(self, rel: str, line: int, max_lines: int = 60) -> str:
         """Ganzer Definitionsblock um eine Zeile (bis zur obersten Klammerebene), gekürzt."""
         self._load_files()
@@ -662,6 +701,7 @@ def build_context_text(description: str, loc_hits: list[Hit], script_hits: list[
         text = h.text if len(h.text) <= 600 else h.text[:600] + " …[vom Suchprogramm gekürzt]"
         parts.append(f'- {h.key}  ({h.file}:{h.line}): "{text}"')
     parts.append("\n## Fundstellen im Skript")
+    blocks: list[tuple[int, str, str, str]] = []           # (Stelle in parts, Datei, eine Zeile als Ersatz, Block)
     seen_blocks: set[tuple[str, int]] = set()
     followed: set[str] = {h.key for h in script_hits}
     used = sum(len(p) + 1 for p in parts)
@@ -679,6 +719,7 @@ def build_context_text(description: str, loc_hits: list[Hit], script_hits: list[
                 parts.append(more)
                 used += len(more) + 1
             continue
+        blocks.append((len(parts), h.file, f"- (weitere Fundstelle) {h.file}:{h.line}: {h.text}", block))
         parts.append(chunk)
         used += len(chunk) + 1
         if h.score >= 10:                              # nur bei Definitionen Verweisen folgen
@@ -692,9 +733,41 @@ def build_context_text(description: str, loc_hits: list[Hit], script_hits: list[
                 chunk = f"- {name}: {rel}:{line}"
                 if used + len(chunk) >= max_chars:
                     break
+            if chunk.startswith("\n###"):
+                blocks.append((len(parts), "", f"- {name}: {rel}:{line}", block))
             parts.append(chunk)
             used += len(chunk) + 1
-    return "\n".join(parts)
+    return "\n".join(_with_places(parts, blocks, script_hits, search))
+
+
+ROOMY = 20000                   # Zeichen: Bis dahin darf der Kontext durch „Weitere Stellen“ wachsen, darüber ersetzen sie Blöcke
+PLACES = 4000                   # Zeichen für alle „Weitere Stellen“ zusammen
+
+
+def _with_places(parts: list[str], blocks: list[tuple[int, str, str, str]], hits: list[Hit], search: ModSearch) -> list[str]:
+    """Kommt ein gesuchter Schlüssel in einer gezeigten Datei noch öfter vor, stehen auch diese Zeilen da. Damit der Kontext nicht
+    größer wird, schrumpfen dafür die hintersten Blöcke auf eine Zeile."""
+    keys, extra, room = list(dict.fromkeys(h.key for h in hits)), {}, PLACES
+    for f in dict.fromkeys(f for _, f, _, _ in blocks if f and not name_list(f)):
+        shown = {int(n) for _, g, _, b in blocks if g == f for n in re.findall(r"^ *(\d+)  ", b, re.M)}
+        text = search.other_places(f, keys, shown, min(room, 2000)) if room > 300 else ""
+        if text:
+            extra[f] = "\nWeitere Stellen mit den gesuchten Schlüsseln in " + f + ":\n" + text
+            room -= len(text)
+    size = lambda: sum(len(p) + 1 for p in out) + sum(len(t) + 1 for t in extra.values())
+    out, most, left = list(parts), max(ROOMY, sum(len(p) + 1 for p in parts)), list(blocks)
+    while extra and size() > most:
+        if len(left) < 2:                                  # nichts mehr zu kürzen
+            extra.popitem()
+            continue
+        i, f, short, _ = left.pop()
+        out[i] = short
+        if f and all(g != f for _, g, _, _ in left):       # von dieser Datei ist kein Block mehr zu sehen
+            extra.pop(f, None)
+    for f, text in extra.items():
+        i = max(i for i, g, _, _ in left if g == f)
+        out[i] += "\n" + text
+    return out
 
 
 RULES_FILE = Path(__file__).resolve().parent / "regeln.md"

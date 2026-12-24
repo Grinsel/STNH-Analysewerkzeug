@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.42.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Bessere Suche: Kommt ein gesuchter Schlüssel in einer gezeigten Datei mehrfach vor, stehen alle Zeilen mit Nummer und den Zeilen daneben im Kontext (mit Obergrenze). Lange Prompts werden nicht länger"
+  ],
+  "en": [
+   "Better search: if a key you searched for appears several times in a file shown, all of those lines are now in the context, with line numbers and the neighbouring lines (up to a limit). Long prompts do not get longer"
+  ],
+  "fi": [
+   "Parempi haku: jos haettu avain esiintyy näytetyssä tiedostossa useasti, kaikki rivit ovat nyt mukana rivinumeroineen ja viereisine riveineen (enimmäismäärään asti). Pitkät kehotteet eivät pitene"
+  ]
+ },
+ {
   "version": "1.41.1",
   "datum": "24.12.2026",
   "de": [

@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.41.1 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.42.0 · Stand 24.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -123,6 +123,9 @@ Vier Schritte, kein Ollama, kein Claude:
    Claude bekommt dabei automatisch den **aktuellen Stand**: deine Änderungen in der Testmod (Unterschied zur Beta),
    die Markierungen ✓ / ✗ mit Notiz, Fehlversuche und Log-Zeilen. Claude darf außerdem das Debug-Protokoll des Falls lesen.
    Es reicht also: „Ich habe etwas geändert, schau noch einmal.“ Datei vorher speichern.
+
+**Weitere Stellen:** Kommt ein gesuchter Schlüssel in einer gezeigten Datei öfter vor, stehen auch die übrigen Zeilen im Kontext, jeweils mit den Zeilen
+daneben („976 from = … | 977 to = …“). Höchstens 2.000 Zeichen je Datei und 4.000 insgesamt. Ein langer Prompt wird dadurch nicht länger.
 
 **Welche KI?** Text- und Tooltip-Fehler: lokal, Prüfer „automatisch“. Mechanik, Abstürze, Performance: gleich Claude.
 

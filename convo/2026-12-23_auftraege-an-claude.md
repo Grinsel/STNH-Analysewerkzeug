@@ -37,6 +37,7 @@ Debug-Ordner aufräumen (G19) ist 1.39.0.
 Lokale KI sieht selbst nach (G26) ist 1.40.0.
 Erst nachsehen, dann behaupten (G28) ist 1.41.0.
 „Nur neue“ mit Erklärung (G32) ist 1.41.1.
+Alle passenden Stellen in langen Dateien (Rest von G24) ist 1.42.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -924,3 +925,9 @@ Die sechs Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
 
 - Alte Stände der falschen Fassung bleiben liegen, zählen aber nicht mehr. `bilder_287b59.json` wird bei dir übergangen, sobald `287b59` nicht im Git-Verlauf deiner Beta
   steht. Beim ersten Prüfen danach kann also „kein Vergleich“ herauskommen, das ist richtig so.
+
+**3. G24 Rest, Version 1.42.0:** Der Prüffall ist erfüllt. 977, 1002, 1027 und 1052 stehen mit ihrem `from` im Prompt.
+
+- Zu sehen ist auch der einzige Link mit `to = "pc_arid"` (Zeile 1782). Dass es keinen mit `from = "pc_arid"` gibt, steht damit fast schon da.
+- Größe: 60 Zufallsfälle, im Schnitt 22.680 statt 22.970 Zeichen, größter 44.854 statt 45.045. Kleine Fälle dürfen bis 20.000 Zeichen wachsen, große nicht.
+- Dafür schrumpfen in vollen Prompts die hintersten Fundstellen auf eine Zeile. Fehlt dir dadurch etwas, sag Bescheid.
