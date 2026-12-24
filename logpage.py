@@ -9,6 +9,7 @@ from tkinter import ttk, messagebox
 import bugsearch
 import errorlog as el
 import report as rp
+from emptyhint import EmptyHint
 from lang import tr
 
 
@@ -75,6 +76,7 @@ class LogPage:
         self.tree.configure(yscrollcommand=sb.set)
         self.tree.pack(side="left", fill="both", expand=True)
         sb.pack(side="left", fill="y")
+        self.hint = EmptyHint(self.tree, self.var_new, self.fill)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         self.txt = app._textbox(pan, height=9)
         pan.add(self.txt.master, weight=1)
@@ -147,12 +149,14 @@ class LogPage:
         self.app._set_text(self.txt, "")
         res = self.res
         if not res:
+            self.hint.update_for(0, 0)
             return
         shown = []
         for g in res.groups:
             es = [e for e in g.entries if (not self.var_new.get() or res.is_new(e)) and (not self.var_place.get() or e.refs)]
             if es:
                 shown.append((g, es))
+        self.hint.update_for(len(shown), sum(not self.var_place.get() or bool(e.refs) for g in res.groups for e in g.entries))
         shown.sort(key=lambda x: (not any(res.is_new(e) for e in x[1]), not any(e.refs for e in x[1]), -sum(e.count for e in x[1])))
         for g, es in shown:
             new = sum(res.is_new(e) for e in es)

@@ -78,6 +78,46 @@ class SwitchEdition(unittest.TestCase):
         self.app.set_edition(locate.PUBLIC)
         self.assertEqual(self.shown(), ("aaaa1111", locate.BETA))
 
+    def test_stands_of_the_other_edition_are_ignored(self):
+        app, old = self.app, {"x": "X"}
+        app.stands.put("bilder", "bbbb2222", old, 100)               # öffentliche Version im Ordner der Beta: Rest aus 1.33.0
+        self.assertEqual(app.stands.before("bilder", "aaaa1111", 300), {})
+        app.stands.put("bilder", "aaaa0000", old, 50)
+        self.assertEqual(app.stands.before("bilder", "aaaa1111", 300)["version"], "aaaa0000")
+        with mock.patch.object(gui.pages.vs, "recent_versions", lambda mod, n=15: [("aaaa1111", ""), ("aaaa0001", "")] if "beta" in str(mod) else []):
+            app._versions_of = (None,)
+            self.assertTrue(app.foreign("aaaa0000"))                 # laut Git nie eine Version der Beta
+            self.assertFalse(app.foreign("aaaa0001") or app.foreign("aaaa1111"))
+            app.set_edition(locate.PUBLIC)
+            self.assertTrue(app.foreign("aaaa0001") and app.foreign("aaaa1111"))
+            self.assertFalse(app.foreign("bbbb2222") or app.foreign("bbbb1111"))
+
+    def test_same_version_in_both_folders_is_not_foreign(self):
+        for folder in self.mods.values():
+            (Path(folder) / "interface" / "frontend.gui").write_text('name = "stnh_version" text = "cccc3333"', encoding="utf-8")
+        self.app.check_mod_version()
+        self.assertFalse(self.app.foreign("cccc3333"))
+
+    def test_empty_list_says_why(self):
+        app, page = self.app, self.app.audit_page
+        shown = lambda hint: bool(hint.winfo_manager())
+        issues = [gui.auditpage.audit.Issue(gui.auditpage.audit.PICTURE, gui.auditpage.audit.SURE, f"GFX_{n}", "a.gfx", 1, "") for n in range(3)]
+        app.stands.put("bilder", "aaaa0000", {page._id(i): "" for i in issues}, 50)
+        page._done(issues, "bilder")
+        self.assertEqual((page.var_new.get(), page.visible(), shown(page.hint)), (True, [], True))
+        self.assertIn("blendet 3 Einträge aus", page.hint.var_text.get())
+        page.hint.button.invoke()
+        self.assertEqual((len(page.visible()), shown(page.hint), page.var_new.get()), (3, False, False))
+        page.var_search.set("gibt es nicht")                         # aus anderem Grund leer: kein Hinweis
+        self.assertFalse(shown(page.hint))
+        f = gui.scanner.Finding(**{x.name: "" for x in gui.dataclasses.fields(gui.scanner.Finding)} | {"status": "FEHLT_BEIDE", "key": "k", "file": "f", "line": 1})
+        app.findings, app._scan_old = [f], {app._scan_id(f): ""}
+        app.var_scan_new.set(True)
+        app.apply_filter()
+        self.assertTrue(shown(app._loc_hint))
+        app.set_edition(locate.PUBLIC)                               # andere Mod: Liste leer, kein Hinweis
+        self.assertFalse(shown(app._loc_hint) or shown(page.hint))
+
     def test_suggestion_gets_the_new_version(self):
         self.app.set_edition(locate.PUBLIC)
         win = gui.suggest.Window(self.app, self.app.SUGGESTIONS)

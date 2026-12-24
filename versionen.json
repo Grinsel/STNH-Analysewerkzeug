@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.41.1",
+  "datum": "24.12.2026",
+  "de": [
+   "„Nur neue“: Ist eine Liste nur wegen dieses Hakens leer, steht das jetzt dort, mit dem Knopf „Alle zeigen“ (Lokalisierung, Log-Fehler, Events & Flags, Bilder)",
+   "Alte Vergleichsstände aus der falschen Fassung werden nicht mehr zum Vergleich benutzt"
+  ],
+  "en": [
+   "“New only”: if a list is empty only because of this tick, it now says so, with a “Show all” button (localisation, log errors, events & flags, images)",
+   "Old comparison data from the wrong edition is no longer used"
+  ],
+  "fi": [
+   "”Vain uudet”: jos lista on tyhjä vain tämän valinnan takia, se kerrotaan nyt, ja mukana on painike ”Näytä kaikki” (lokalisointi, lokivirheet, tapahtumat ja liput, kuvat)",
+   "Väärän version vanhoja vertailutietoja ei enää käytetä"
+  ]
+ },
+ {
   "version": "1.41.0",
   "datum": "24.12.2026",
   "de": [

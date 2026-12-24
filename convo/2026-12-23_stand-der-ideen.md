@@ -15,11 +15,10 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | G32 | „Nur neue“: leere Liste erklären | freigegeben, siehe unten |
-| 2 | G24 Rest | Suche: in langen Dateien alle passenden Stellen zeigen, nicht nur die erste | freigegeben, siehe unten |
-| 3 | G29 | Nummerierte Schritte in den Stufen Fortgeschritten und Experte | freigegeben, siehe unten |
-| 4 | G31 | Mehrere Entwürfe nacheinander analysieren: lokal vorsortieren, dann Claude | freigegeben, siehe unten |
-| 5 | G30 | Ähnliche Fehler suchen und je Fund einen Entwurf anlegen | freigegeben, größter Punkt, siehe unten |
+| 1 | G24 Rest | Suche: in langen Dateien alle passenden Stellen zeigen, nicht nur die erste | freigegeben, siehe unten |
+| 2 | G29 | Nummerierte Schritte in den Stufen Fortgeschritten und Experte | freigegeben, siehe unten |
+| 3 | G31 | Mehrere Entwürfe nacheinander analysieren: lokal vorsortieren, dann Claude | freigegeben, siehe unten |
+| 4 | G30 | Ähnliche Fehler suchen und je Fund einen Entwurf anlegen | freigegeben, größter Punkt, siehe unten |
 
 ### Später
 
@@ -108,6 +107,7 @@ Verworfenem immer mit Grund.
 | G19 | Debug-Ordner im Werkzeug aufräumen | 1.39.0 |
 | G26 | Lokale KI darf selbst suchen und lesen, auch mit denkenden Modellen | 1.40.0 |
 | G28 | Lokale KI: erst nachsehen, dann behaupten; das eigene „BESTÄTIGT“ zählt ohne Nachsehen nicht | 1.41.0 |
+| G32 | „Nur neue“: leere Liste erklären, falsche Vergleichsstände übergehen | 1.41.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

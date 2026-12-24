@@ -36,6 +36,7 @@ Vorschläge und Tags (G22 + G23) sind 1.37.0.
 Debug-Ordner aufräumen (G19) ist 1.39.0.
 Lokale KI sieht selbst nach (G26) ist 1.40.0.
 Erst nachsehen, dann behaupten (G28) ist 1.41.0.
+„Nur neue“ mit Erklärung (G32) ist 1.41.1.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -918,3 +919,8 @@ Die sechs Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
 - Modelle **ohne** Werkzeuge können nicht nachsehen. Ihre Ursache bleibt stehen wie bisher, aber ihr eigenes „BESTÄTIGT“ zählt nicht mehr. Bei „automatisch“ geht damit
   jeder solche Fall an Claude, außer bei Textfehlern. Wäre dir das zu teuer, sag Bescheid.
 - Mit den echten großen Modellen konnte ich es nicht prüfen, nur mit einem nachgebauten Ollama.
+
+**2. G32, Version 1.41.1:** Ist eine Liste nur wegen „Nur neue“ leer, steht das dort, mit „Alle zeigen“. Gilt für alle vier Listen.
+
+- Alte Stände der falschen Fassung bleiben liegen, zählen aber nicht mehr. `bilder_287b59.json` wird bei dir übergangen, sobald `287b59` nicht im Git-Verlauf deiner Beta
+  steht. Beim ersten Prüfen danach kann also „kein Vergleich“ herauskommen, das ist richtig so.

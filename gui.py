@@ -60,11 +60,12 @@ import settings
 import suggest
 import textpage
 import winhelp
+from emptyhint import EmptyHint
 from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.41.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.41.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -455,6 +456,7 @@ class App(tk.Tk):
         self._log_ids: dict[str, str] = {}                                   # Fall aus dem error.log: Kennung -> Meldung
         self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
         self._verdict, self._follow = "", False
+        self._versions_of: tuple = (None,)               # Mod-Versionen je Fassung, siehe foreign()
         self._abilities: dict[str, set[str]] = {}                            # Modell -> was es kann (Ollama)
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
@@ -490,7 +492,22 @@ class App(tk.Tk):
     def stands(self) -> errorlog.Stands:
         """Fehler je Mod-Version (Log, Scan, Events). Je Fassung ein eigener Ordner, damit „Nur neue“ sie nie mischt."""
         base = APP_DIR / "staende"
-        return errorlog.Stands(base / "public" if self.edition == locate.PUBLIC else base)
+        return errorlog.Stands(base / "public" if self.edition == locate.PUBLIC else base, self.foreign)
+
+    def foreign(self, version: str) -> bool:
+        """Gehört diese Mod-Version zur anderen Fassung? Entscheidend ist der Git-Verlauf der Beta, sonst die bekannten Versionen."""
+        now, last = pages.rp.mod_hash(self.version), {locate.BETA: "last_mod_version", locate.PUBLIC: "last_mod_version_public"}
+        key = (self.edition, self.cfg["mod_root"], now)
+        if self._versions_of[0] != key:
+            paths = self.editions()
+            own = {v for v, _ in pages.vs.recent_versions(Path(self.cfg["mod_root"]), 300)}
+            other = next(ed for ed in last if ed != self.edition)
+            alien = {self.cfg.get(last[other], "")}
+            if other in paths:
+                alien |= {pages.rp.mod_hash(read_beta_version(Path(paths[other])))} | {v for v, _ in pages.vs.recent_versions(Path(paths[other]), 300)}
+            self._versions_of = (key, own | {now}, alien, now in own)
+        _, own, alien, sure = self._versions_of
+        return version not in own and (sure or version in alien)
 
     def editions(self) -> dict[str, str]:
         """Vorhandene Fassungen: zuletzt benutzter Ordner, sonst der gefundene."""
@@ -1066,6 +1083,7 @@ class App(tk.Tk):
         self.chk_scan_new = ttk.Checkbutton(checks, text="Nur neue", variable=self.var_scan_new, command=self.apply_filter,
                                             state="disabled")            # erst mit einem Scan der vorigen Mod-Version
         self.chk_scan_new.pack(side="left")
+        self._loc_hint = None
         ttk.Button(flt, text="→ Sammelbericht", command=self.loc_to_report).pack(side="right", padx=(6, 0))
         self.var_beleg = tk.BooleanVar(value=False)
         ttk.Checkbutton(flt, text="„Fehlt EN + DE“ nur mit Beleg", variable=self.var_beleg,
@@ -1095,6 +1113,7 @@ class App(tk.Tk):
                                       ("ort", "Datei : Zeile", 330, True)])
         for cid in ("status", "key", "kat", "ort", "spiel", "save"):
             self.tree.heading(cid, command=lambda c=cid: self.sort_by(c))
+        self._loc_hint = EmptyHint(self.tree, self.var_scan_new, self.apply_filter)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_detail())
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.preview_loc())
 
@@ -1495,12 +1514,17 @@ class App(tk.Tk):
         active = {st for st, v in self.status_vars.items() if v.get()}
         beleg = getattr(self, "var_beleg", None) and self.var_beleg.get()
         old = self._scan_old if self.var_scan_new.get() else None
-        self.visible = [f for f in self.findings if f.status in active and (old is None or self._scan_id(f) not in old) and
+        self.visible = [f for f in self.findings if f.status in active and
                         not (beleg and f.status == "FEHLT_BEIDE" and "Beleg:" not in f.hinweis) and
                         (not term or term in f.key.lower() or term in f.file.lower() or term in f.kategorie.lower()
                          or term in f.hinweis.lower())]
+        without = len(self.visible)
+        if old is not None:
+            self.visible = [f for f in self.visible if self._scan_id(f) not in old]
         self.visible.sort(key=lambda f: (STATUS_INFO[f.status][3], f.file, f.line))
         self._fill_tree()
+        if self._loc_hint:
+            self._loc_hint.update_for(len(self.visible), without)
 
     def _fill_tree(self):
         self.tree.delete(*self.tree.get_children())

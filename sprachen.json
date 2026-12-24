@@ -4158,5 +4158,13 @@
  "═══ Das eigene BESTÄTIGT zählt nicht: Für die Analyse wurde nichts nachgesehen ═══": {
   "en": "═══ Its own BESTÄTIGT (confirmed) does not count: nothing was looked up for the analysis ═══",
   "fi": "═══ Oma BESTÄTIGT (vahvistettu) ei kelpaa: analyysia varten ei katsottu mitään ═══"
+ },
+ "Alle zeigen": {
+  "en": "Show all",
+  "fi": "Näytä kaikki"
+ },
+ "Nichts Neues seit der vorigen Mod-Version. „Nur neue“ blendet {} Einträge aus.": {
+  "en": "Nothing new since the previous mod version. “New only” is hiding {} entries.",
+  "fi": "Ei mitään uutta edelliseen modiversioon verrattuna. ”Vain uudet” piilottaa {} kohtaa."
  }
 }
