@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.17.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Die Sprache des Werkzeugs wählt man jetzt oben rechts in einer Liste mit Flaggen statt über einzelne Knöpfe, auch im Anfänger-Modus."
+  ],
+  "en": [
+   "The language of the tool is now chosen from a list with flags at the top right instead of separate buttons, also in beginner mode."
+  ],
+  "fi": [
+   "Työkalun kieli valitaan nyt oikeasta yläkulmasta lippuluettelosta erillisten painikkeiden sijaan, myös aloittelijatilassa."
+  ]
+ },
+ {
   "version": "1.16.0",
   "datum": "24.12.2026",
   "de": [
