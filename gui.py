@@ -842,6 +842,13 @@ class App(tk.Tk):
         frame.pack(fill="both", expand=True)
         return tree
 
+    @staticmethod
+    def _wrapped(label: ttk.Label) -> ttk.Label:
+        """Zeilenumbruch passend zur Breite, auch wenn sich das Fenster ändert."""
+        label.configure(wraplength=300, justify="left")      # klein anfangen: sonst drückt der Text die Spalte auseinander
+        label.bind("<Configure>", lambda e: label.configure(wraplength=max(e.width - 4, 200)))
+        return label
+
     def _ai_buttons(self, parent, cmd_local, cmd_claude, cmd_copy):
         row = ttk.Frame(parent)
         row.pack(fill="x", pady=(0, 6))
@@ -975,8 +982,7 @@ class App(tk.Tk):
         ttk.Label(rev, text="  automatisch = lokal prüfen, Claude nur wenn uneindeutig",
                   style="Muted.TLabel").pack(side="left")
         self.var_ai = tk.StringVar()                         # was beim nächsten Klick an die KI geht
-        ttk.Label(right, textvariable=self.var_ai, style="Muted.TLabel", wraplength=int(640 * self.scale), justify="left").pack(
-            anchor="w", pady=(0, 6))
+        self._wrapped(ttk.Label(right, textvariable=self.var_ai, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
         # Rückfrage an Claude (unter den Ergebnissen)
         ask = ttk.Frame(right)
         ask.pack(side="bottom", fill="x", pady=(6, 0))
@@ -1059,9 +1065,8 @@ class App(tk.Tk):
         self.btn_local, self.btn_claude, self.badge_loc = self._ai_buttons(
             right, lambda: self.analyse_loc("ollama"), lambda: self.analyse_loc("claude"),
             lambda: self.analyse_loc("copy"))
-        ttk.Label(right, style="Muted.TLabel", wraplength=int(560 * self.scale), justify="left",
-                  text="An die KI geht der markierte Befund mit seinen Texten und der Codestelle. Claude darf außerdem Mod und Stellaris "
-                       "lesen.").pack(anchor="w", pady=(0, 6))
+        self._wrapped(ttk.Label(right, style="Muted.TLabel", text="An die KI geht der markierte Befund mit seinen Texten und der Codestelle. "
+                                "Claude darf außerdem Mod und Stellaris lesen.")).pack(fill="x", pady=(0, 6))
         self.nb = ttk.Notebook(right)
         self.nb.pack(fill="both", expand=True)
         self.txt_detail = self._textbox(self.nb)
