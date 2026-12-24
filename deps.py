@@ -168,11 +168,11 @@ class Index:
         self.calls: dict[str, list[Ref]] = defaultdict(list)
         self._owners: dict[str, tuple[list[int], list[str]]] = {}
         self._depths: dict[str, list[int]] = dict(search.depths)
-        self._load(search.mod_root, ("prescripted_countries",), False)
+        self._load(search.mod_root, ("prescripted_countries", "map"), False)      # Karten setzen auch Flags
         if game_root and Path(game_root).is_dir():
             if progress:
                 progress("Lese Vanilla-Skripte für die Abhängigkeiten …")
-            self._load(Path(game_root), ("common", "events", "prescripted_countries"), True)
+            self._load(Path(game_root), ("common", "events", "prescripted_countries", "map"), True)
         self.event_defs = dict(search.event_defs)
         for rel in self.vanilla:
             if rel.startswith("events/"):

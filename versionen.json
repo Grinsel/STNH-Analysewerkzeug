@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.19.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neuer Reiter „Events & Flags“: prüft die ganze Mod ohne KI auf fehlende, doppelte und nie ausgelöste Events, nie gesetzte Flags und nie gespeicherte Ziele.",
+   "Unsicheres steht als „bitte prüfen“ da, Reste aus Vanilla sind ausgeblendet. „Nur neue“ zeigt, was seit der vorigen Mod-Version dazugekommen ist.",
+   "Abhängigkeiten: Auch Flags aus den Kartendateien (map/) werden jetzt gefunden."
+  ],
+  "en": [
+   "New ‘Events & flags’ tab: checks the whole mod without AI for missing, duplicate and never-fired events, flags that are never set and targets that are never saved.",
+   "Uncertain findings are marked ‘please check’, vanilla leftovers are hidden. ‘New only’ shows what has been added since the previous mod version.",
+   "Dependencies: flags from the map files (map/) are now found too."
+  ],
+  "fi": [
+   "Uusi välilehti ”Tapahtumat ja liput”: tarkistaa koko modin ilman tekoälyä: puuttuvat, kaksinkertaiset ja koskaan laukaisemattomat tapahtumat, asettamattomat liput ja tallentamattomat kohteet.",
+   "Epävarmat on merkitty ”tarkista”, vanillan jäänteet on piilotettu. ”Vain uudet” näyttää, mitä on tullut lisää modin edellisen version jälkeen.",
+   "Riippuvuudet: myös karttatiedostojen (map/) liput löytyvät nyt."
+  ]
+ },
+ {
   "version": "1.18.0",
   "datum": "24.12.2026",
   "de": [

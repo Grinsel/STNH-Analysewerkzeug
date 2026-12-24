@@ -3214,5 +3214,129 @@
  "Neue Beta-Version {} (vorher {}) – Reiter „Mod-Versionen“ zeigt, was neu ist, Reiter „Meldungen“, was du bitte nachtestest.": {
   "en": "New beta version {} (previously {}) – the ‘Mod versions’ tab shows what is new, the ‘Reports’ tab what to retest.",
   "fi": "Uusi beetaversio {} (aiemmin {}) – välilehti ”Modin versiot” näyttää, mitä uutta on, ja ”Ilmoitukset”, mitä testata uudelleen."
+ },
+ "🧩 Events & Flags": {
+  "en": "🧩 Events & flags",
+  "fi": "🧩 Tapahtumat ja liput"
+ },
+ "▶  Prüfen": {
+  "en": "▶  Check",
+  "fi": "▶  Tarkista"
+ },
+ "auch Reste aus Vanilla": {
+  "en": "incl. vanilla leftovers",
+  "fi": "myös vanillan jäänteet"
+ },
+ "Prüft alle Events, Flags und Ziele der Mod, ohne KI. „bitte prüfen“ ist ein Hinweis, kein Beweis: Manches setzt oder startet das Spiel selbst, oder jemand startet es mit der Konsole.": {
+  "en": "Checks all events, flags and targets of the mod, without AI. ‘please check’ is a hint, not proof: some things are set or fired by the game itself, or by someone using the console.",
+  "fi": "Tarkistaa modin kaikki tapahtumat, liput ja kohteet ilman tekoälyä. ”tarkista” on vihje, ei todiste: osan asettaa tai käynnistää peli itse, tai joku konsolista."
+ },
+ "Sicherheit": {
+  "en": "Certainty",
+  "fi": "Varmuus"
+ },
+ "Stellen": {
+  "en": "Places",
+  "fi": "Kohdat"
+ },
+ "sicher": {
+  "en": "certain",
+  "fi": "varma"
+ },
+ "bitte prüfen": {
+  "en": "please check",
+  "fi": "tarkista"
+ },
+ "Event fehlt": {
+  "en": "Event missing",
+  "fi": "Tapahtuma puuttuu"
+ },
+ "Event doppelt": {
+  "en": "Duplicate event",
+  "fi": "Tapahtuma kahdesti"
+ },
+ "Nie ausgelöst": {
+  "en": "Never fired",
+  "fi": "Ei koskaan laukaista"
+ },
+ "Flag nie gesetzt": {
+  "en": "Flag never set",
+  "fi": "Lippua ei aseteta"
+ },
+ "Ziel nie gespeichert": {
+  "en": "Target never saved",
+  "fi": "Kohdetta ei tallenneta"
+ },
+ "Prüfe Events, Flags und Ziele …": {
+  "en": "Checking events, flags and targets …",
+  "fi": "Tarkistetaan tapahtumia, lippuja ja kohteita …"
+ },
+ "Prüfe Events …": {
+  "en": "Checking events …",
+  "fi": "Tarkistetaan tapahtumia …"
+ },
+ "Prüfe Flags und Ziele …": {
+  "en": "Checking flags and targets …",
+  "fi": "Tarkistetaan lippuja ja kohteita …"
+ },
+ "Prüfe, wo die Namen sonst noch vorkommen …": {
+  "en": "Checking where else the names occur …",
+  "fi": "Tarkistetaan, missä muualla nimet esiintyvät …"
+ },
+ "Prüfung fehlgeschlagen: {}": {
+  "en": "Check failed: {}",
+  "fi": "Tarkistus epäonnistui: {}"
+ },
+ "{} Befunde in STNH, dazu {} Reste aus Vanilla.": {
+  "en": "{} findings in STNH, plus {} vanilla leftovers.",
+  "fi": "{} havaintoa STNH:ssa, lisäksi {} vanillan jäännettä."
+ },
+ "{} Befunde in STNH, dazu {} Reste aus Vanilla. {} neu seit {}.": {
+  "en": "{} findings in STNH, plus {} vanilla leftovers. {} new since {}.",
+  "fi": "{} havaintoa STNH:ssa, lisäksi {} vanillan jäännettä. {} uutta version {} jälkeen."
+ },
+ "Events und Flags geprüft: {} Befunde.": {
+  "en": "Events and flags checked: {} findings.",
+  "fi": "Tapahtumat ja liput tarkistettu: {} havaintoa."
+ },
+ "Bitte zuerst einen Befund auswählen.": {
+  "en": "Please select a finding first.",
+  "fi": "Valitse ensin havainto."
+ },
+ "wird gestartet, aber das Event gibt es weder in der Mod noch in Vanilla": {
+  "en": "is fired, but the event exists neither in the mod nor in vanilla",
+  "fi": "käynnistetään, mutta tapahtumaa ei ole modissa eikä vanillassa"
+ },
+ "steht schon in {}": {
+  "en": "already defined in {}",
+  "fi": "on jo tiedostossa {}"
+ },
+ "hat is_triggered_only = yes, aber keine Stelle startet es": {
+  "en": "has is_triggered_only = yes, but nothing fires it",
+  "fi": "is_triggered_only = yes, mutta mikään ei käynnistä sitä"
+ },
+ "startet nur sich selbst": {
+  "en": "only fires itself",
+  "fi": "käynnistää vain itsensä"
+ },
+ "wird nur noch in einem Kommentar genannt ({})": {
+  "en": "only mentioned in a comment ({})",
+  "fi": "mainitaan enää vain kommentissa ({})"
+ },
+ "wird benutzt, aber nirgends gespeichert (save_event_target_as)": {
+  "en": "is used but never saved (save_event_target_as)",
+  "fi": "käytetään, mutta ei tallenneta missään (save_event_target_as)"
+ },
+ "wird als {} abgefragt, aber nirgends gesetzt": {
+  "en": "is checked as {} but never set",
+  "fi": "tarkistetaan muodossa {}, mutta ei aseteta missään"
+ },
+ "wird als {} abgefragt, aber nur als {} gesetzt": {
+  "en": "is checked as {} but only set as {}",
+  "fi": "tarkistetaan muodossa {}, mutta asetetaan vain muodossa {}"
+ },
+ "in der Prüfung genannt": {
+  "en": "named by the check",
+  "fi": "mainittu tarkistuksessa"
  }
 }

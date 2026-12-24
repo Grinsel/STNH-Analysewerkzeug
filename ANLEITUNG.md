@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.18.0 · Stand 24.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
+Version 1.19.0 · Stand 24.12.2026 · Für Beta-Tester von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in der STNH-Beta. Es ändert die Beta nie,
 Fork merkt also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -27,7 +27,7 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
   Grafikspeicher.
 - **⏹ Abbrechen** stoppt eine laufende KI-Anfrage und gibt die Oberfläche wieder frei.
 
-Reiter in der Reihenfolge der Arbeit: **Fehlersuche → Lokalisierung → Log-Fehler → Texte & Vorschau → Testmod → Bugreport**, dazu
+Reiter in der Reihenfolge der Arbeit: **Fehlersuche → Lokalisierung → Log-Fehler → Events & Flags → Texte & Vorschau → Testmod → Bugreport**, dazu
 **Meldungen** (Übersicht aller Fälle) und **Mod-Versionen**.
 
 ### 1.1 Anfänger-Modus
@@ -258,7 +258,25 @@ Sicherungen aus `logs\backup`.
   das Werkzeug keine Fälle an. Gibt es schon einen, steht sein Status in der Spalte „Fall“.
 - Mit einer Testmod im Playset stehen auch deren Fehler im Log.
 
-### 4.2 Mod-Versionen (Reiter 🔄)
+### 4.2 Events & Flags (Reiter 🧩)
+
+**▶ Prüfen** liest alle Skripte der Mod und des Grundspiels, ohne KI und ohne Spiel (etwa 10–20 s).
+
+| Befund | Bedeutung | Sicherheit |
+|---|---|---|
+| Event fehlt | ein Effekt oder eine On-Action startet ein Event, das es nicht gibt | sicher |
+| Event doppelt | dieselbe Event-ID steht mehrfach in der Mod | sicher |
+| Nie ausgelöst | `is_triggered_only = yes`, aber keine Stelle startet es | bitte prüfen |
+| Flag nie gesetzt | wird abgefragt, aber nie gesetzt, oder in einem anderen Bereich (z. B. Schiff statt Flotte) | bitte prüfen |
+| Ziel nie gespeichert | `event_target:x` wird benutzt, aber nie gespeichert | bitte prüfen |
+
+- **„bitte prüfen“ ist kein Beweis.** Manches setzt das Spiel selbst, anderes startet jemand mit der Konsole (z. B. in `STH_fixes.txt`).
+  Kann ein Name im Spiel zusammengesetzt werden oder als Parameter hereinkommen, erscheint kein Befund.
+- **auch Reste aus Vanilla** zeigt zusätzlich, was STNH beim Ersetzen von Vanilla-Dateien abgeschaltet hat. Meist Absicht.
+- **Nur neue**: geht ab der zweiten geprüften Mod-Version. Nach jeder neuen Beta also einmal prüfen.
+- **→ Fall anlegen** macht aus der gewählten Zeile einen Fall mit Codestelle, **CSV-Export** speichert die sichtbaren Zeilen.
+
+### 4.3 Mod-Versionen (Reiter 🔄)
 
 **▶ Was ist neu?** vergleicht zwei Beta-Versionen aus dem Git-Verlauf (nur lesen, Fork muss nicht offen sein).
 Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.

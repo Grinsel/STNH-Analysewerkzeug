@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (Grinsel: B3 + B4, danach Halt)
+Status: offen (wartet auf Spock: Pull Requests 12 bis 17 der Reihe nach übernehmen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -9,6 +9,7 @@ Betriebssystem (G3) ist 1.15.0.
 Lokalisierung in allen Sprachen (B7) ist 1.16.0.
 Sprachauswahl mit Flagge (G5) ist 1.17.0.
 „Bitte nachtesten“ (D2) ist 1.18.0.
+Events, Flags und Ziele (B3 + B4) sind 1.19.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -294,3 +295,14 @@ Danke für die Tests. Die neuen Aufträge kommen je als eigener Pull Request, je
 5. **D2 „Bitte nachtesten“ (1.18.0):** Knopf im Reiter „Meldungen“. Er zeigt gemeldete und bestätigte Fälle, deren Dateien sich seit der
    Meldung geändert haben, und trennt „selbst geändert“ von „nur die Datei geändert“. „✓ Behoben“ und „✗ Noch da“ kopieren die englische
    Antwort. Geprüft mit einem kleinen erfundenen Git-Verlauf, den echten habe ich nicht. **Bitte nach der nächsten Beta ausprobieren.**
+6. **B3 + B4 (1.19.0):** neuer Reiter „🧩 Events & Flags“. „sicher“ sind nur fehlende und doppelte Events, alles andere steht als „bitte prüfen“
+   da. In meiner Fassung der Mod sind es 1.023 Befunde: 654 nie ausgelöste Events, 319 nie gesetzte Flags, 50 nie gespeicherte Ziele. Fehlende
+   oder doppelte Events gibt es keine. 1.037 Reste aus Vanilla sind ausgeblendet. Viele der Events stehen in `STH_fixes.txt` und sind
+   vermutlich für die Konsole gedacht. Am ergiebigsten zum Nachsehen sind Flags, die im falschen Bereich abgefragt werden: z. B. fragt etwas
+   `has_country_flag = federation_in_progress` ab, gesetzt wird das nur als `global_flag`.
+
+Alle sechs Aufträge sind damit gebaut. Übernehmen bitte in der Reihenfolge 12, 13, 14, 15, 16, 17. **Ich halte jetzt an** und warte, bis Spock
+neue Punkte freigibt.
+
+Eine Frage: Sollen Events aus `STH_fixes.txt` in der Prüfung ausgeblendet werden, weil sie für die Konsole sind?
+Antwort:

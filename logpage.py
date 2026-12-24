@@ -12,6 +12,33 @@ import report as rp
 from lang import tr
 
 
+def search_places(app, refs: list[tuple[str, int]], facts: list[str], head: str, label: str = "im error.log genannt"):
+    """Codestellen zu einem neuen Fall holen und wie ein Suchergebnis anzeigen."""
+    mod, game = app._paths()
+    app.main.select(app.page_bug)
+    app._set_busy(True, "Suche die Skriptstellen …")
+
+    def work():
+        try:
+            app._ensure_index(mod, game)
+            s, hits, parts = app.search, [], []
+            s._load_files(lambda m: app.q.put(("info", m)))
+            for f, line in refs[:6]:
+                block = s.block_at(f, line, max_lines=40) if line and f in s.lines else ""
+                hits.append(bugsearch.Hit("Skript", Path(f).name, label, f, line, 100))
+                if block:
+                    parts.append(f"\n## {head}: {f} (Zeile {line})\n```\n{block}\n```")
+                else:
+                    parts.append(f"\n## {head}: {f}" + (f" (Zeile {line})" if line else "")
+                                 + "\n(Datei nicht in common/, events/ oder interface/ der Mod, vermutlich Vanilla)" * (f not in s.lines))
+            app._dep_events = []
+            ctx = bugsearch.build_context_text("", [], [], s, event_part="\n".join(parts), facts=facts)
+            app.q.put(("bug_done", ([], hits, ctx, facts, None)))
+        except Exception as exc:  # noqa: BLE001
+            app.q.put(("error", f"Suche fehlgeschlagen: {exc}"))
+    threading.Thread(target=work, daemon=True).start()
+
+
 class LogPage:
     def __init__(self, app, page: ttk.Frame):
         self.app = app
@@ -155,7 +182,6 @@ class LogPage:
         if not es or app._busy:
             app.var_info.set("Bitte zuerst eine Meldung auswählen.")
             return
-        mod, game = app._paths()
         res, n = self.res, sum(e.count for e in es)
         code = lambda t: "`" + t.replace("`", "'").replace("\n", " ")[:600] + "`"
         refs = list(dict.fromkeys(r for e in es for r in e.refs))
@@ -175,25 +201,4 @@ class LogPage:
         if res.base:
             facts.append(f"Mit Mod-Version {res.base} kam diese Meldung " + (
                 "nicht vor." if all(res.is_new(e) for e in es) else "auch schon vor." if not any(res.is_new(e) for e in es) else "teilweise schon vor."))
-        app.main.select(app.page_bug)
-        app._set_busy(True, "Suche die Skriptstellen …")
-
-        def work():
-            try:
-                app._ensure_index(mod, game)
-                s, hits, parts = app.search, [], []
-                s._load_files(lambda m: app.q.put(("info", m)))
-                for f, line in refs[:6]:
-                    block = s.block_at(f, line, max_lines=40) if line and f in s.lines else ""
-                    hits.append(bugsearch.Hit("Skript", Path(f).name, "im error.log genannt", f, line, 100))
-                    if block:
-                        parts.append(f"\n## Im error.log genannt: {f} (Zeile {line})\n```\n{block}\n```")
-                    else:
-                        parts.append(f"\n## Im error.log genannt: {f}" + (f" (Zeile {line})" if line else "")
-                                     + "\n(Datei nicht in common/, events/ oder interface/ der Mod, vermutlich Vanilla)" * (f not in s.lines))
-                app._dep_events = []
-                ctx = bugsearch.build_context_text("", [], [], s, event_part="\n".join(parts), facts=facts)
-                app.q.put(("bug_done", ([], hits, ctx, facts, None)))
-            except Exception as exc:  # noqa: BLE001
-                app.q.put(("error", f"Suche fehlgeschlagen: {exc}"))
-        threading.Thread(target=work, daemon=True).start()
+        search_places(app, refs, facts, "Im error.log genannt")
