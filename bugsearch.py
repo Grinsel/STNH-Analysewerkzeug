@@ -9,6 +9,8 @@ Das Ergebnis wird angezeigt und kann an die lokale KI oder an Claude weitergegeb
 """
 from __future__ import annotations
 
+import bisect
+import collections
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -81,6 +83,35 @@ def extract_terms(description: str) -> list[str]:
     return out[:24]
 
 
+# Wörter, mit denen man der KI etwas aufträgt. Sie sagen nichts über den Fehler.
+TASK_STOP = set("""
+analyse analysiere antwort auftrag beispiel bitte claude code datei dateien deutsch englisch entwickler erklärung finde frage fragen
+grund hinweis korrektur lokalisierung lösung mod mods nenne ordner prüfe prüfung quelle skript spiel stellaris stelle stellen stimmt suche
+text texte tooltip tooltips unterschied unterschiede ursache vanilla vergleich vergleiche vorschlag wann warum wert werte weshalb welche
+welcher welches wieso wort zeile zeilen ziel zusammenhang änderung änderungen überprüfe übersetzung
+bedingung bedingungen passt sagt stimmen überein voraussetzung voraussetzungen vorgesehen wirklich
+""".split())
+
+
+def task_terms(task: str, known: list[str] = ()) -> list[str]:
+    """Suchbegriffe aus dem Auftrag an die KI: Zitate und Namen. Übrige Wörter zählen nur, wenn sonst nichts da ist."""
+    have = {t.lower() for t in known}
+    task = EVENT_ID.sub(",", task)
+    task = re.sub(r"\b(?:" + "|".join(sorted(TASK_STOP, key=len, reverse=True)) + r")\b", ",", task, flags=re.I)
+    found = [t for t in extract_terms(task) if t.lower() not in have]
+    names = [t for t in found if t[0].isupper() or re.search(r"[\d_ ]", t)]
+    return (names or found)[:8]
+
+
+def merge_hits(first: list[Hit], second: list[Hit], extra: int = 4, limit: int = 25) -> list[Hit]:
+    """Treffer zur Beschreibung und zum Auftrag abwechselnd, vom Auftrag höchstens „extra“ Stück und nur deutliche."""
+    have = {h.key for h in first}
+    second = [h for h in second if h.key not in have and h.score >= second[0].score / 2][:extra]
+    out = [h for pair in zip(first, second) for h in pair]
+    n = min(len(first), len(second))
+    return (out + second[n:] + first[n:])[:limit]
+
+
 EVENT_ID = re.compile(r"\b([A-Za-z][A-Za-z0-9_]*\.\d+)\b")
 LOC_COMMAND = re.compile(r"\[([^\[\]]+)\]|\$([A-Za-z0-9_.|]+)\$")
 
@@ -89,7 +120,7 @@ TASK_LINE = re.compile(r"^\s*(?:Auftrag|Auftrag an die KI|KI)\s*:\s*(.+)$", re.M
 
 
 def split_task(description: str) -> tuple[str, list[str]]:
-    """Zeilen „Auftrag: …“ aus der Beschreibung lösen (gehen nur an die KI, nicht in Suche oder Bugreport)."""
+    """Zeilen „Auftrag: …“ aus der Beschreibung lösen (gehen an KI und Suche, nicht in den Bugreport)."""
     tasks = [t.strip() for t in TASK_LINE.findall(description)]
     return TASK_LINE.sub("", description).strip(), tasks
 
@@ -162,6 +193,27 @@ def file_order(p: Path) -> tuple:
     return tuple((i < len(p.parts) - 1, part.upper()) for i, part in enumerate(p.parts))
 
 
+def name_list(rel: str) -> bool:
+    """Listen mit Namen für Schiffe, Planeten und Anführer. Dort steht nie die Ursache."""
+    return "name_lists/" in rel or "random_names/" in rel
+
+
+def spread(hits: list[Hit], n: int) -> list[Hit]:
+    """n Treffer, zuerst aus Ordnern, die noch fehlen, dann aus neuen Dateien, dann der Rest. Sonst bleibt die Reihenfolge."""
+    out: list[Hit] = []
+    for part in (lambda f: f.rsplit("/", 1)[0], lambda f: f, None):
+        seen = {part(h.file) for h in out} if part else set()
+        for h in hits:
+            if len(out) >= n:
+                return out
+            if h in out or part and part(h.file) in seen:
+                continue
+            out.append(h)
+            if part:
+                seen.add(part(h.file))
+    return out
+
+
 class ModSearch:
     def __init__(self, mod_root: Path, index: scanner.LocIndex, game_root: Path | None = None):
         self.mod_root = Path(mod_root)
@@ -214,9 +266,10 @@ class ModSearch:
                     self._norm.append((key, e, _norm(clean), _norm(key), len(clean)))
         return self._norm
 
-    def search_loc(self, terms: list[str], limit: int = 25) -> list[Hit]:
+    def search_loc(self, terms: list[str], limit: int = 25, found: dict[str, set[str]] | None = None) -> list[Hit]:
         """Gewichtung nach Seltenheit: ein Begriff, der in wenigen Texten vorkommt (z. B. „Bioform“),
-        zählt viel mehr als ein häufiger (z. B. „negativ“)."""
+        zählt viel mehr als ein häufiger (z. B. „negativ“).
+        found: wird gefüllt mit Schlüssel -> Begriffe, die ihn gefunden haben (für search_script)."""
         import math
         entries = self._norm_entries()
         n_all = len(entries)
@@ -239,6 +292,10 @@ class ModSearch:
                 if len(entries[i][2]) <= len(s) + 3:
                     w *= 2          # Text ist genau dieser Begriff (z. B. „Bio-Forms“) -> sehr wahrscheinlich gemeint
                 score[i] = score.get(i, 0.0) + w
+        if found is not None:
+            for s, idx in matches.items():
+                for i in idx:
+                    found.setdefault(entries[i][0], set()).add(s)
         best: dict[str, Hit] = {}
         for i, sc in score.items():
             key, e, _, _, ln = entries[i]
@@ -253,18 +310,24 @@ class ModSearch:
         return sorted(best.values(), key=lambda h: -h.score)[:limit]
 
     # -- Schritt 3: Schlüssel -> Skript
-    def search_script(self, keys: list[str], progress=None, limit: int = 60) -> list[Hit]:
+    def search_script(self, keys: list[str], progress=None, limit: int = 60, found: dict[str, set[str]] | None = None) -> list[Hit]:
+        """Höchstens 4 Stellen je Schlüssel, möglichst aus verschiedenen Ordnern. Vorn steht, wo mehrere Begriffe
+        zusammenkommen (found aus search_loc), Namenslisten stehen ganz hinten."""
         self._load_files(progress)
         stems: dict[str, float] = {}
+        about: dict[str, set[str]] = {}
         for rank, k in enumerate(keys):
             for s in _stems(k):
+                about.setdefault(s, set()).update((found or {}).get(k, ()))
                 stems[s] = max(stems.get(s, 0), 10 - min(rank, 9) + (2 if s == k else 0))
         if not stems:
             return []
         rx = re.compile(r"(?<![\w.])(" + "|".join(re.escape(s) for s in sorted(stems, key=len, reverse=True))
                         + r")(?![\w])")
-        hits: list[Hit] = []
+        by_key: dict[str, list[Hit]] = {}
+        together: dict[tuple[str, int], int] = {}
         for rel, lines in self._files or []:
+            here: list[Hit] = []
             for no, line in enumerate(lines, 1):
                 code = line.split("#", 1)[0]
                 m = rx.search(code)
@@ -272,17 +335,40 @@ class ModSearch:
                     continue
                 tok = m.group(1)
                 s = stems.get(tok, 1)
-                if re.match(r"^\s*" + re.escape(tok) + r"\s*=\s*\{", code):
-                    s += 6                                 # Definition (oberste Ebene) wiegt mehr
-                hits.append(Hit("Skript", tok, line.strip()[:160], rel, no, s))
-        hits.sort(key=lambda h: (-h.score, h.file, h.line))
-        per_key: dict[str, int] = {}
+                if re.match(r"^\s*" + re.escape(tok) + r"\s*=\s*\{", code) and not name_list(rel):
+                    s += 6                                 # Definition wiegt mehr
+                here.append(Hit("Skript", tok, line.strip()[:160], rel, no, s))
+            for h in here:
+                by_key.setdefault(h.key, []).append(h)
+            if len({h.key for h in here}) > 1:
+                together.update(self._together(rel, here, about))
+        rank = lambda h: (name_list(h.file), -h.score - together.get((h.file, h.line), 0), -often[h.key, h.file], h.file, h.line)
+        often = collections.Counter((h.key, h.file) for hs in by_key.values() for h in hs)
         out = []
-        for h in hits:                                 # höchstens 4 Fundstellen je Schlüssel
-            per_key[h.key] = per_key.get(h.key, 0) + 1
-            if per_key[h.key] <= 4:
-                out.append(h)
+        for hs in by_key.values():
+            hs.sort(key=rank)
+            out += spread([h for h in hs if not name_list(h.file)], 4) or hs[:4]
+        out.sort(key=lambda h: rank(h)[:2])               # Gleichstand: Reihenfolge der Verteilung behalten
         return out[:limit]
+
+    def _together(self, rel: str, hits: list[Hit], about: dict[str, set[str]], near: int = 25) -> dict[tuple[str, int], int]:
+        """Zuschlag für Stellen, an denen ein weiterer gesuchter Begriff vorkommt: im selben Block höchstens „near“ Zeilen entfernt
+        viel, irgendwo in derselben Datei wenig. Schlüssel, die derselbe Begriff gefunden hat, zählen nicht als „mehrere“."""
+        everywhere = set().union(*(about.get(h.key, set()) for h in hits))
+        tops = [i for i, d in enumerate(self.depths[rel], 1) if d == 0]
+        block = [bisect.bisect_right(tops, h.line) if h.line not in tops else bisect.bisect_left(tops, h.line) + 1 for h in hits]
+        out = {}
+        for i, h in enumerate(hits):
+            own, seen = about.get(h.key, set()), set()
+            for step in (-1, 1):
+                j = i + step
+                while 0 <= j < len(hits) and abs(hits[j].line - h.line) <= near and block[j] == block[i]:
+                    if not about.get(hits[j].key, set()) <= own:
+                        seen |= about[hits[j].key] - own
+                    j += step
+            if own and everywhere - own:
+                out[(rel, h.line)] = 4 + min(len(seen), 3) if seen else 2
+        return out
 
     # -- Event-IDs direkt nachschlagen
     # -- Objekte per Debug-Schlüssel (Tradition, Gebäude, Technologie …)
@@ -578,7 +664,7 @@ def build_context_text(description: str, loc_hits: list[Hit], script_hits: list[
     parts.append("\n## Fundstellen im Skript")
     seen_blocks: set[tuple[str, int]] = set()
     followed: set[str] = {h.key for h in script_hits}
-    used = sum(len(p) for p in parts)
+    used = sum(len(p) + 1 for p in parts)
     refs: list[tuple[str, str, int]] = []
     for h in script_hits:
         block = search.block_at(h.file, h.line)
@@ -588,10 +674,13 @@ def build_context_text(description: str, loc_hits: list[Hit], script_hits: list[
         seen_blocks.add(sig)
         chunk = f"\n### {h.file} (Zeile {h.line}, Treffer: {h.key})\n```\n{block}\n```"
         if used + len(chunk) > max_chars * 0.75:
-            parts.append(f"- (weitere Fundstelle) {h.file}:{h.line}: {h.text}")
+            more = f"- (weitere Fundstelle) {h.file}:{h.line}: {h.text}"
+            if used + len(more) < max_chars:
+                parts.append(more)
+                used += len(more) + 1
             continue
         parts.append(chunk)
-        used += len(chunk)
+        used += len(chunk) + 1
         if h.score >= 10:                              # nur bei Definitionen Verweisen folgen
             refs += search.follow_refs(block, followed)
     if refs:
@@ -599,11 +688,12 @@ def build_context_text(description: str, loc_hits: list[Hit], script_hits: list[
         for name, rel, line in refs:
             block = search.block_at(rel, line, max_lines=40)
             chunk = f"\n### {name} – {rel} (Zeile {line})\n```\n{block}\n```"
-            if used + len(chunk) > max_chars:
-                parts.append(f"- {name}: {rel}:{line}")
-                continue
+            if used + len(chunk) >= max_chars:
+                chunk = f"- {name}: {rel}:{line}"
+                if used + len(chunk) >= max_chars:
+                    break
             parts.append(chunk)
-            used += len(chunk)
+            used += len(chunk) + 1
     return "\n".join(parts)
 
 

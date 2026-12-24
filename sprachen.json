@@ -467,17 +467,9 @@
   "en": "Search terms:",
   "fi": "Hakusanat:"
  },
- "Leer lassen = Begriffe werden aus der Beschreibung gezogen. Mit Komma trennen.": {
-  "en": "Leave empty = terms are taken from the description. Separate with commas.",
-  "fi": "Jätä tyhjäksi = sanat poimitaan kuvauksesta. Erota pilkuilla."
- },
  "Auftrag an die KI:": {
   "en": "Task for the AI:",
   "fi": "Tehtävä tekoälylle:"
- },
- "Optional, z. B. „Prüfe, ob die Technologien in der Option wirklich vergeben werden“. Geht nur an die KI (Analyse und Gegenprüfung) – nicht in die Suche und nicht in den Bugreport. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.": {
-  "en": "Optional, e.g. ‘Check whether the technologies in the option are really granted’. Only goes to the AI (analysis and cross-check) – not into the bug report. Keys named here are used in the search. Alternatively start a line in the description with ‘Auftrag:’.",
-  "fi": "Valinnainen, esim. ”Tarkista, annetaanko vaihtoehdon teknologiat todella”. Menee vain tekoälylle (analyysi ja ristiintarkistus) – ei vikaraporttiin. Tässä mainittuja avaimia käytetään haussa. Vaihtoehtoisesti aloita kuvauksen rivi sanalla ”Auftrag:”."
  },
  "Das ist ein komplexes Thema – direkt mit Claude, ohne lokale KI": {
   "en": "This is a complex topic – straight to Claude, without the local AI",
@@ -3978,5 +3970,13 @@
  "Bilder geprüft: {} fehlen sicher, {} bitte prüfen.": {
   "en": "Images checked: {} certainly missing, {} please check.",
   "fi": "Kuvat tarkistettu: {} puuttuu varmasti, {} tarkistettava."
+ },
+ "Leer lassen = Begriffe werden aus Beschreibung und Auftrag gezogen. Mit Komma trennen.": {
+  "en": "Leave empty = terms are taken from the description and the task. Separate with commas.",
+  "fi": "Jätä tyhjäksi = hakusanat otetaan kuvauksesta ja tehtävästä. Erota pilkuilla."
+ },
+ "Optional, z. B. „Prüfe, ob die Technologien in der Option wirklich vergeben werden“. Geht an die KI (Analyse und Gegenprüfung) und in die Suche, nicht in den Bugreport. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.": {
+  "en": "Optional, e.g. ‘Check whether the technologies in the option are really granted’. Goes to the AI (analysis and cross-check) and into the search, not into the bug report. Alternatively start a line in the description with ‘Auftrag:’.",
+  "fi": "Valinnainen, esim. ”Tarkista, annetaanko vaihtoehdon teknologiat todella”. Menee tekoälylle (analyysi ja ristiintarkistus) ja hakuun, ei vikaraporttiin. Vaihtoehtoisesti aloita kuvauksen rivi sanalla ”Auftrag:”."
  }
 }

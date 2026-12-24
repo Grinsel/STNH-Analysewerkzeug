@@ -28,6 +28,7 @@ Mehrere Bilder und die Zeile zur KI (G17 + E5) sind 1.30.0.
 Vorschläge (G14) sind 1.32.0.
 Fehlende Bilder (B5) sind 1.33.0.
 Die falsche Mod-Version nach dem Umschalten ist mit 1.33.1 behoben.
+Die bessere Suche für die lokale KI (G24) ist 1.34.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -745,3 +746,16 @@ Die acht Aufträge, je als eigener Pull Request, jeder baut auf dem davor auf:
   über und unter dem Hauptbildschirm berechnet das Werkzeug die richtige Stelle, und Windows führt das Fenster dort als sichtbar.
   **Frage:** Erscheint sie auf dem ersten Bildschirm? Bitte mit der Maus eine Sekunde still auf ↻ oder 🗑 stehen bleiben. Knöpfe mit Text haben keine
   Erklärung. Haben deine Bildschirme verschiedene Skalierungen (Windows → Anzeige), schreib bitte beide Werte dazu.
+
+**2. G24 Suche für die lokale KI (1.34.0), Zweig `suche-lokale-ki`**
+
+- **Nachgestellt:** Mit 1.33.1 landeten in deinem Prüffall dieselben vier Namenslisten im Prompt, `STNH_terraforming_links.txt` fehlte.
+- **Prüffall erfüllt:** Die Datei steht jetzt im Prompt. Auch der Suchbegriff „Proto-Bio-Masse“ allein findet sie.
+- **Auftrag:** Zitate und Namen daraus zählen mit, höchstens vier Treffer. Die Beschreibung bleibt also vorn. Wörter wie „prüfe“ oder „Tooltip“ zählen nicht.
+- **Verteilt:** weiter höchstens vier Stellen je Schlüssel, zuerst aus verschiedenen Ordnern. Namenslisten kommen nur noch vor, wenn es sonst nichts gibt.
+- **Zusammen gefunden:** Stellen mit mehreren gesuchten Begriffen stehen vorn, im selben Block mehr als nur in derselben Datei.
+- **Größe des Prompts,** gemessen an 60 zufälligen Fällen: Die Obergrenze ist nicht höher als vorher und wird jetzt genauer eingehalten. Ohne Auftrag bleibt
+  der Schnitt praktisch gleich (+1 %), mit Auftrag sind es +12 %, weil mehr gesucht wird. Beides liegt weit unter deinen 32.768 Token.
+- **Eine kleine Änderung nebenbei:** Hast du die Suchbegriffe nicht selbst geändert, bildet jede Suche sie neu. Sonst käme ein nachträglich
+  eingetippter Auftrag nicht an. Eigene Begriffe bleiben, dann zählt der Auftrag nicht mit.
+- **Grenze:** Gezeigt wird je Schlüssel ein Ausschnitt der Datei, nicht jede Zeile darin. Dafür ist G26 da.

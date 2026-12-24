@@ -60,7 +60,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.33.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.34.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -437,6 +437,7 @@ class App(tk.Tk):
         self._log_ids: dict[str, str] = {}                                   # Fall aus dem error.log: Kennung -> Meldung
         self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
         self._verdict, self._follow = "", False
+        self._auto_terms = ""                                                # Suchbegriffe, wie sie das Werkzeug zuletzt gebildet hat
         self.bug_hits: list[bugsearch.Hit] = []
         self.ai_target: tk.Text | None = None
         self.ai_done = None
@@ -946,7 +947,7 @@ class App(tk.Tk):
                                         command=self.start_bug_search)
         self.btn_bugsearch.pack(side="left")
         ttk.Label(left, style="Muted.TLabel",
-                  text="Leer lassen = Begriffe werden aus der Beschreibung gezogen. Mit Komma trennen."
+                  text="Leer lassen = Begriffe werden aus Beschreibung und Auftrag gezogen. Mit Komma trennen."
                   ).pack(anchor="w")
         trow = ttk.Frame(left)
         trow.pack(fill="x", pady=(8, 0))
@@ -956,7 +957,7 @@ class App(tk.Tk):
         self.var_task = _TextVar(self.txt_task)
         ttk.Label(left, style="Muted.TLabel", wraplength=int(600 * self.scale), justify="left",
                   text="Optional, z. B. „Prüfe, ob die Technologien in der Option wirklich vergeben werden“. "
-                       "Geht nur an die KI (Analyse und Gegenprüfung) – nicht in die Suche und nicht in den "
+                       "Geht an die KI (Analyse und Gegenprüfung) und in die Suche, nicht in den "
                        "Bugreport. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.").pack(anchor="w")
 
         self.var_complex = tk.BooleanVar(value=False)
@@ -1817,17 +1818,21 @@ class App(tk.Tk):
         named = "\n".join((desc, self.var_terms.get(), self.var_task.get()))    # Schlüssel zählen auch im Auftrag
         event_ids = bugsearch.find_event_ids(named)
         task_text = self.var_task.get()
-        terms = manual or [t for t in bugsearch.extract_terms(desc)
-                           if t.lower() not in {e.lower() for e in event_ids}]
+        found = [t for t in bugsearch.extract_terms(desc) if t.lower() not in {e.lower() for e in event_ids}]
+        if self.var_terms.get() == self._auto_terms or {t.lower() for t in manual} == {t.lower() for t in found}:
+            manual = []                                       # nicht von Hand geändert: neu bilden, der Auftrag kann neu sein
+        terms = manual or found
+        asked = [] if manual else bugsearch.task_terms("\n".join([task_text] + bugsearch.split_task(desc)[1]), found)
         auto = {t.lower() for t in bugsearch.extract_terms(desc)}
         manual_edit = any(t.lower() not in auto for t in manual)
         # Bildtext, Zitate oder eigene Suchbegriffe: Textsuche behält Gewicht, auch wenn ein Schlüssel genannt ist
         text_search = bool(manual_edit or bugsearch.screen_texts(desc) or re.search(r'[„"“»]', desc))
-        if not terms and not event_ids:
+        if not terms and not asked and not event_ids:
             messagebox.showinfo("Fehlersuche", "Bitte zuerst eine Fehlerbeschreibung oder Suchbegriffe eingeben.")
             return
         if not manual:
-            self.var_terms.set(", ".join(terms))
+            self._auto_terms = ", ".join(terms + asked)
+            self.var_terms.set(self._auto_terms)
         self.check_mod_version()
         mod, game = self._paths()
         self._set_busy(True, "Suche im Mod …")
@@ -1854,14 +1859,17 @@ class App(tk.Tk):
                     obj_facts = ch_facts + obj_facts
                 ev_part = "\n".join(p for p in (ev_part, ch_part, obj_part) if p)
                 self.q.put(("info", "Suche Anzeigetexte …"))
-                loc_hits = s.search_loc(terms) if terms else []
+                found_by: dict[str, set[str]] = {}
+                loc_hits = s.search_loc(terms, found=found_by) if terms else []
+                if asked:
+                    loc_hits = bugsearch.merge_hits(loc_hits, s.search_loc(asked, found=found_by))
                 if event_ids or obj_hits:             # Event/Objekt steht im Vordergrund, keine doppelten Texte
                     ev_keys = {h.key for h in ev_hits}
                     loc_hits = [h for h in loc_hits if h.key not in ev_keys][:8]
                     if keys and not text_search:      # sonst findet „Benea“ auch „Beneath the Waves“
                         loc_hits = [h for h in loc_hits if any(k in h.key.lower() for k in known)]
                 script_hits = s.search_script([h.key for h in loc_hits[:10]],
-                                              progress=lambda m: self.q.put(("info", m))) if loc_hits else []
+                                              progress=lambda m: self.q.put(("info", m)), found=found_by) if loc_hits else []
                 # Textabgleich Screenshot <-> Lokalisierung (exakt, ohne KI)
                 entries = []
                 for h in ev_hits + loc_hits:

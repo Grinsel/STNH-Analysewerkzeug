@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.34.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Fehlersuche: Auch Namen aus dem Feld „Auftrag an die KI“ werden im Mod gesucht. Ändert sich der Auftrag, bildet die nächste Suche die Begriffe neu, solange du sie nicht selbst geändert hast.",
+   "Stellen, an denen mehrere gesuchte Dinge zusammen vorkommen, stehen vorn. Die übrigen verteilen sich auf verschiedene Ordner.",
+   "Listen mit Schiffs- und Planetennamen verdrängen nicht mehr die Stellen, auf die es ankommt."
+  ],
+  "en": [
+   "Bug search: Names from the field ‘Task for the AI’ are now searched in the mod too. If the task changes, the next search builds the terms again, unless you edited them yourself.",
+   "Places where several of the searched things occur together come first. The others are spread over different folders.",
+   "Lists of ship and planet names no longer push out the places that matter."
+  ],
+  "fi": [
+   "Vianhaku: Myös kentän ”Tehtävä tekoälylle” nimet haetaan modista. Jos tehtävä muuttuu, seuraava haku muodostaa hakusanat uudelleen, ellet ole muokannut niitä itse.",
+   "Kohdat, joissa useampi haettu asia esiintyy yhdessä, ovat ensimmäisinä. Muut jakautuvat eri kansioihin.",
+   "Alusten ja planeettojen nimilistat eivät enää syrjäytä tärkeitä kohtia."
+  ]
+ },
+ {
   "version": "1.33.1",
   "datum": "24.12.2026",
   "de": [
