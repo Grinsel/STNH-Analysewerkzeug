@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.24.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Neu: Fünf Farbdesigns zur Auswahl: Hell, Hellgrau, Grau, Schwarz und Dunkelblau. Schwarz ist das bisherige Dunkel, deine Einstellung bleibt erhalten.",
+   "Bildlaufleisten und die Titelleisten der Zusatzfenster passen jetzt zum Design."
+  ],
+  "en": [
+   "New: five colour themes to choose from: light, light grey, grey, black and dark blue. Black is the former dark theme, your setting is kept.",
+   "Scroll bars and the title bars of extra windows now match the theme."
+  ],
+  "fi": [
+   "Uutta: viisi väriteemaa: vaalea, vaaleanharmaa, harmaa, musta ja tummansininen. Musta on entinen tumma teema, asetuksesi säilyy.",
+   "Vierityspalkit ja lisäikkunoiden otsikkopalkit sopivat nyt teemaan."
+  ]
+ },
+ {
   "version": "1.23.0",
   "datum": "24.12.2026",
   "de": [

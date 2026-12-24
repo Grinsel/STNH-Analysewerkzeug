@@ -11,14 +11,6 @@
   "en": "installed",
   "fi": "asennettu"
  },
- "☀ Hell": {
-  "en": "☀ Light",
-  "fi": "☀ Vaalea"
- },
- "🌙 Dunkel": {
-  "en": "🌙 Dark",
-  "fi": "🌙 Tumma"
- },
  "ℹ Version {} – was ist neu?": {
   "en": "ℹ Version {} – what’s new?",
   "fi": "ℹ Versio {} – mitä uutta?"
@@ -3450,5 +3442,29 @@
  "Details in debug\\fehler.log": {
   "en": "Details in debug\\fehler.log",
   "fi": "Lisätietoja: debug\\fehler.log"
+ },
+ "Design:": {
+  "en": "Theme:",
+  "fi": "Teema:"
+ },
+ "Hell": {
+  "en": "Light",
+  "fi": "Vaalea"
+ },
+ "Hellgrau": {
+  "en": "Light grey",
+  "fi": "Vaaleanharmaa"
+ },
+ "Grau": {
+  "en": "Grey",
+  "fi": "Harmaa"
+ },
+ "Schwarz": {
+  "en": "Black",
+  "fi": "Musta"
+ },
+ "Dunkelblau": {
+  "en": "Dark blue",
+  "fi": "Tummansininen"
  }
 }

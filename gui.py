@@ -55,7 +55,7 @@ import winhelp
 from lang import tr
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.23.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.24.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar oben im Fenster
 
@@ -83,7 +83,7 @@ DEFAULTS = {
         "beta-orga & debug": "orion1988", "discord": "carré"},
     "claude_timeout_s": 600,
     "claude_timeout_complex_s": 1800,   # Haken „Komplexes Thema“
-    "dark": True,
+    "theme": "black",            # light, lightgray, gray, black, blue
     "lang": "de",                # Oberfläche: de, en (britisch), fi
 }
 
@@ -121,13 +121,25 @@ KAT_EN = {
     "Job": "Job", "Traditionskategorie": "Tradition category", "Übersetzung": "Translation", "Datei": "File",
 }
 
+# Farbdesigns. „Schwarz“ ist das frühere Dunkel. DARK: Titelleiste und Zeilenfarben in der dunklen Fassung
+THEME_NAMES = {"light": "Hell", "lightgray": "Hellgrau", "gray": "Grau", "black": "Schwarz", "blue": "Dunkelblau"}
+DARK = ("gray", "black", "blue")
 THEMES = {
     "light": dict(bg="#f3f3f3", fg="#1b1b1b", field="#ffffff", border="#c8c8c8", sel="#cce4ff",
                   selfg="#000000", head="#e6e6e6", muted="#555555", accent="#1f4e79", hit="#ffe08a",
                   ok="#1e7e34", bad="#a71d2a", warn="#b35900", button="#e4e4e4", active="#d6d6d6"),
-    "dark": dict(bg="#1e1f22", fg="#e3e3e3", field="#2b2d31", border="#3b3d44", sel="#3d5a80",
-                 selfg="#ffffff", head="#2f3136", muted="#a0a0a0", accent="#79b8ff", hit="#6b5a00",
-                 ok="#3fb950", bad="#f85149", warn="#e3a33a", button="#33353b", active="#40434a"),
+    "lightgray": dict(bg="#d2d5d8", fg="#141414", field="#e3e5e8", border="#a5aab0", sel="#a6caf0",
+                      selfg="#000000", head="#c4c8cc", muted="#41454a", accent="#123f66", hit="#ffd766",
+                      ok="#125220", bad="#8a1220", warn="#713700", button="#c2c6ca", active="#b1b6bb"),
+    "gray": dict(bg="#3a3c40", fg="#f1f1f1", field="#46494e", border="#5f636a", sel="#4a6d99",
+                 selfg="#ffffff", head="#4c4f55", muted="#c3c6cb", accent="#a3cfff", hit="#776400",
+                 ok="#7ee08d", bad="#ffaba6", warn="#f4c377", button="#50545a", active="#5f646c"),
+    "black": dict(bg="#1e1f22", fg="#e3e3e3", field="#2b2d31", border="#3b3d44", sel="#3d5a80",
+                  selfg="#ffffff", head="#2f3136", muted="#a0a0a0", accent="#79b8ff", hit="#6b5a00",
+                  ok="#3fb950", bad="#f85149", warn="#e3a33a", button="#33353b", active="#40434a"),
+    "blue": dict(bg="#0b1424", fg="#dfe7f3", field="#121e33", border="#26385a", sel="#27528a",
+                 selfg="#ffffff", head="#172642", muted="#93a4bf", accent="#7db7ff", hit="#5c5200",
+                 ok="#45c463", bad="#ff7b74", warn="#e8ad4c", button="#1a2b4a", active="#25395f"),
 }
 
 
@@ -141,13 +153,19 @@ MODES = {"anfaenger": "Anfänger", "fortgeschritten": "Fortgeschritten", "expert
 def load_config() -> dict:
     cfg = dict(DEFAULTS)
     try:
-        cfg.update(json.loads(CONFIG_FILE.read_text(encoding="utf-8")))
+        saved = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+        if "theme" not in saved and "dark" in saved:    # bis 1.23 gab es nur Hell und Dunkel
+            saved["theme"] = "black" if saved["dark"] else "light"
+        cfg.update(saved)
+        cfg.pop("dark", None)
     except FileNotFoundError:
         cfg["mode"] = "anfaenger"                       # erster Start
     except (OSError, ValueError):
         pass
     if cfg["mode"] not in MODES:
         cfg["mode"] = "experte"
+    if cfg["theme"] not in THEMES:
+        cfg["theme"] = DEFAULTS["theme"]
     cfg.update(locate.settings(cfg))                    # sucht nur Ordner, die es unter dem eingetragenen Pfad nicht gibt
     return cfg
 
@@ -500,6 +518,8 @@ class App(tk.Tk):
         self.cases_page.fill()
         self.cmb_mode.configure(values=[tr(x) for x in MODES.values()])
         self.cmb_mode.set(tr(MODES[self.mode]))
+        self.cmb_theme.configure(values=[tr(x) for x in THEME_NAMES.values()])
+        self.cmb_theme.current(list(THEME_NAMES).index(self.cfg["theme"]))
         self.deps_page.fill()
         self.report_page.show_status()
         self.report_page.preview()
@@ -545,7 +565,11 @@ class App(tk.Tk):
     # ======================================================================
     @property
     def pal(self) -> dict:
-        return THEMES["dark" if self.cfg.get("dark") else "light"]
+        return THEMES[self.cfg["theme"]]
+
+    @property
+    def dark(self) -> bool:
+        return self.cfg["theme"] in DARK
 
     def apply_theme(self):
         p, s = self.pal, self.style
@@ -596,6 +620,8 @@ class App(tk.Tk):
         for orient in ("Vertical", "Horizontal"):
             s.configure(f"{orient}.TScrollbar", background=p["button"], troughcolor=p["bg"],
                         bordercolor=p["bg"], arrowcolor=p["fg"], lightcolor=p["button"], darkcolor=p["button"])
+            s.map(f"{orient}.TScrollbar", background=[("disabled", p["bg"]), ("active", p["active"])],
+                  arrowcolor=[("disabled", p["border"])])
         s.configure("TProgressbar", background=p["accent"], troughcolor=p["field"])
 
         for lb in getattr(self, "texts_extra", []):
@@ -612,33 +638,48 @@ class App(tk.Tk):
             ([self.audit_page.tree] if hasattr(self, "audit_page") else [])
         for tree in trees:
             for st, (_, light, dark, _) in STATUS_INFO.items():
-                tree.tag_configure(st, background=dark if self.cfg.get("dark") else light, foreground=p["fg"])
+                tree.tag_configure(st, background=dark if self.dark else light, foreground=p["fg"])
             tree.tag_configure("Text", foreground=p["accent"])
             tree.tag_configure("Skript", foreground=p["fg"])
             tree.tag_configure("Event", foreground=p["warn"])
             tree.tag_configure("Objekt", foreground=p["warn"])
             tree.tag_configure("Log", foreground=p["bad"])
-        self.btn_theme.configure(text="☀ Hell" if self.cfg.get("dark") else "🌙 Dunkel")
-        self._dark_titlebar()
+        self.cmb_theme.current(list(THEME_NAMES).index(self.cfg["theme"]))
+        for w in self._widgets(self):                        # schon einmal geöffnete Auswahllisten
+            if isinstance(w, ttk.Combobox) and self.tk.eval(f"winfo exists {w}.popdown.f.l") == "1":
+                self.tk.call(f"{w}.popdown.f.l", "configure", "-background", p["field"], "-foreground", p["fg"],
+                             "-selectbackground", p["sel"], "-selectforeground", p["selfg"])
+        for win in [self] + [w for w in self.winfo_children() if isinstance(w, tk.Toplevel)]:
+            self._dark_titlebar(win)
         self._on_engines(getattr(self, "_engines", ([], False)))
 
-    def _dark_titlebar(self):
+    @classmethod
+    def _widgets(cls, w):
+        for c in w.winfo_children():
+            yield c
+            yield from cls._widgets(c)
+
+    def _dark_titlebar(self, win):
         if sys.platform != "win32":
             return
         try:
             import ctypes
-            self.update_idletasks()
-            hwnd = ctypes.windll.user32.GetParent(self.winfo_id())
-            val = ctypes.c_int(1 if self.cfg.get("dark") else 0)
+            win.update_idletasks()
+            hwnd = ctypes.windll.user32.GetParent(win.winfo_id())
+            val = ctypes.c_int(1 if self.dark else 0)
             for attr in (20, 19):  # DWMWA_USE_IMMERSIVE_DARK_MODE (neu/alt)
                 ctypes.windll.dwmapi.DwmSetWindowAttribute(hwnd, attr, ctypes.byref(val), ctypes.sizeof(val))
         except (AttributeError, OSError):
             pass
 
-    def toggle_theme(self):
-        self.cfg["dark"] = not self.cfg.get("dark")
+    def set_theme(self, name: str):
+        self.cfg["theme"] = name
         save_config(self.cfg)
         self.apply_theme()
+        self.report_page.preview()                           # Ampel und Hinweise tragen ihre Farbe selbst
+        self.show_earlier()
+        if self.mode == "anfaenger":
+            self.beginner.relabel()
 
     # ======================================================================
     # Layout
@@ -653,8 +694,12 @@ class App(tk.Tk):
             ttk.Entry(top, textvariable=var).grid(row=row, column=1, sticky="ew", pady=2)
             ttk.Button(top, text="…", width=3, command=lambda v=var: self._pick(v)).grid(row=row, column=2, padx=4)
         top.columnconfigure(1, weight=1)
-        self.btn_theme = ttk.Button(top, text="🌙 Dunkel", command=self.toggle_theme)
-        self.btn_theme.grid(row=0, column=3, rowspan=2, padx=(10, 0), sticky="ns")
+        df = ttk.Frame(top)
+        df.grid(row=0, column=3, rowspan=2, padx=(10, 0))
+        ttk.Label(df, text="Design:").pack(anchor="w")
+        self.cmb_theme = ttk.Combobox(df, state="readonly", width=11, values=[tr(x) for x in THEME_NAMES.values()])
+        self.cmb_theme.bind("<<ComboboxSelected>>", lambda e: self.set_theme(list(THEME_NAMES)[self.cmb_theme.current()]))
+        self.cmb_theme.pack()
         # Sprache und Version
         lf = ttk.Frame(top)
         lf.grid(row=0, column=4, padx=(10, 0), sticky="ew")

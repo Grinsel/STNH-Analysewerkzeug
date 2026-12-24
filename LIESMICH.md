@@ -4,7 +4,7 @@
 
 Der Mod-Ordner wird **nur gelesen**, Fork bekommt also keine Änderungen zu sehen.
 Start: Doppelklick auf `Starten.bat` (oder `gui.py` in PyCharm ausführen). Nur Python-Standardbibliothek.
-Oben rechts schaltet **🌙 Dunkel / ☀ Hell** das Farbschema um (wird gespeichert).
+Oben rechts wählt **Design** die Farben: Hell, Hellgrau, Grau, Schwarz oder Dunkelblau (wird gespeichert).
 
 ## Reiter „🔎 Fehlersuche“ – Spielfehler aus einer Beschreibung finden
 
@@ -175,7 +175,7 @@ gelöscht werden.
   dafür Claude nehmen (sieht das Bild und durchsucht Vanilla selbst).
 
 ## Einstellungen (`einstellungen.json`, wird automatisch angelegt)
-`ollama_num_ctx` (Kontextlänge, Standard 32768), `claude_timeout_s` (Standard 600), Pfade, Modell, `dark`,
+`ollama_num_ctx` (Kontextlänge, Standard 32768), `claude_timeout_s` (Standard 600), Pfade, Modell, `theme`,
 `vision_model` (Bildmodell), `vision_url` (leer = dieser PC; sonst z. B. `http://192.168.1.20:11434` für einen
 zweiten Rechner mit eigenem Ollama), `ollama_keep_alive` (wie lange ein Modell nach Gebrauch im Grafikspeicher
 bleibt, Standard `3m`). Nach Änderungen das Werkzeug neu starten.

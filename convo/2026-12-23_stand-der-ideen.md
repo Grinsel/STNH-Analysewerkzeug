@@ -15,8 +15,7 @@ Verworfenem immer mit Grund.
 
 | Nr. | Punkt | Was | Stand |
 |---|---|---|---|
-| 1 | G7 | Mehr Farbdesigns: Hellgrau, dunkleres Grau, Schwarz (wie heute) und sehr dunkles Blau | neu, bisher nur Hell und Dunkel |
-| 2 | G8 | Einstellungen hinter einem Symbol: Sprache, Design, Ordner und Ähnliches an einer Stelle | neu, vor F5 |
+| 1 | G8 | Einstellungen hinter einem Symbol: Sprache, Design, Ordner und Ähnliches an einer Stelle | neu, vor F5 |
 
 ### Später
 
@@ -83,6 +82,7 @@ Verworfenem immer mit Grund.
 | G10 | Rückfrage: größeres Feld und eigenes Fenster mit Scrollen | 1.21.0 |
 | G11 | „Meldungen“: per Rechtsklick archivieren und löschen, auch mehrere und im Archiv, in den Windows-Papierkorb | 1.22.0 |
 | G9 | Absturzbericht für das Werkzeug: harte Abstürze, Hänger ab 15 Sekunden und Programmfehler, zum Kopieren | 1.23.0 |
+| G7 | Farbdesigns: Hell, Hellgrau, Grau, Schwarz (das bisherige Dunkel) und Dunkelblau | 1.24.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

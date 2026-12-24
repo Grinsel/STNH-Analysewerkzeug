@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: G7, G8)
+Status: offen (wartet auf Grinsel: G8)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -15,6 +15,7 @@ Der Fallordner (G6) ist 1.20.0.
 Die größere Rückfrage (G10) ist 1.21.0.
 Fälle löschen (G11) ist 1.22.0.
 Der Absturzbericht (G9) ist 1.23.0.
+Die Farbdesigns (G7) sind 1.24.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -403,3 +404,11 @@ Danke für die Tests und die genauen Fehlerberichte. Die sieben Aufträge kommen
 - **Privates:** Benutzernamen in Pfaden und der Ort des Werkzeugs sind ersetzt. Im Verlauf können Titel von Fällen stehen, darum der
   Hinweis zum Durchsehen.
 - **Dabei gefunden und behoben:** Nach einem Programmfehler beim Verarbeiten eines Ergebnisses kamen keine weiteren Ergebnisse mehr an.
+
+**6. G7 Farbdesigns (1.24.0), Zweig `farbdesigns`**
+
+- Auswahl **„Design“** statt des Knopfs Hell/Dunkel: Hellgrau, Grau, Schwarz (das bisherige Dunkel) und Dunkelblau. Das bisherige **Hell** habe
+  ich als fünftes behalten. Wer es heute benutzt, soll es nicht verlieren.
+- Die alte Einstellung wird übernommen.
+- Ein Test misst, ob alle Texte auf ihrem Hintergrund gut lesbar sind.
+- Nebenbei: Leere Bildlaufleisten waren im Dunkeln hell, und Zusatzfenster hatten eine helle Titelleiste. Beides passt jetzt.
