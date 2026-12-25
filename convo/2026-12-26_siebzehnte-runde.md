@@ -12,6 +12,7 @@ Vorschläge, Testplan und getippter Text dürfen nie verloren gehen. Ist etwas u
 
 1. **G90 Aus „Meldungen“ einen Vorschlag machen:** siehe unten.
 2. **G91 Tags besser vorschlagen:** siehe unten.
+3. **G92 Großprüfung für weitere Bereiche, zuerst Staatselemente:** siehe unten.
 
 ### Zu G90: Aus „Meldungen“ einen Vorschlag machen
 
@@ -35,5 +36,25 @@ Vorschläge, Testplan und getippter Text dürfen nie verloren gehen. Ist etwas u
 
 **Schon ausprobiert (Claude für Spock), nur nachgerechnet, nicht eingebaut:** Mit „Was / Wo“ sinkt die Zahl der Fälle mit „To be Categorized“ von 21 auf 18, mit der „Ursache“ dazu auf 11. Die Ursache bringt also am meisten. Sie nennt aber manchmal
 auch Dateien am Rand: Bei „Xindi fehlen auf der Karte 1400+“ kommt neben „Generation (Map)“ auch „Event“ heraus, das passt hier. Kommt durch die Ursache zu viel zusammen, soll „Was / Wo“ Vorrang haben.
+
+### Zu G92: Großprüfung für weitere Bereiche, zuerst Staatselemente
+
+**Anlass:** Das nächste Großprojekt von Spock sind die Staatselemente („Regierung reformieren“), 364 Stück in `common/governments/civics` ohne Ursprünge, 57 davon fest abgeschaltet. Ein einzelner Fall schafft das nicht: Die lokale KI hört nach 12 Schritten
+oder 480 Sekunden auf. Die Großprüfung (`sweep.py`) arbeitet in Häppchen und macht nach einem Neustart weiter, kennt bisher aber nur die Anführereigenschaften. Weitere Großprüfungen kommen später dazu.
+
+- **Neuer Bereich „Staatselemente“** neben `traits.py`, gleiche Bedienung, gleiches Anhalten und Weitermachen. Anführereigenschaften bleiben, wie sie sind, ihre Ergebnisse auch.
+- Der Aufbau soll so sein, dass ein weiterer Bereich später nur ein weiteres Modul ist. Steht in `sweep.py` noch etwas nur für Eigenschaften (zum Beispiel `world.traits`), bitte allgemein machen.
+- Abgeschaltete Staatselemente (`always = no`) werden nicht geprüft, aber gezählt.
+- **Ohne KI, sicher:** Text fehlt oder zeigt einen Schlüssel; auf Deutsch noch Englisch, auch bei den Modifikatoren, die im Tooltip erscheinen; der zugehörige Ratsposten (`common/governments/councilors`) hat fehlende Texte; der Text nennt ein Gebäude, das es
+  unter diesem Schlüssel nicht gibt oder das abgeschaltet ist. Gibt es in der Mod ein Gebäude mit demselben Namen und anderem Schlüssel, bitte dazuschreiben, dann ist es meist nur ein falscher Verweis.
+- **Mit der lokalen KI:** Passt der Text zur Wirkung? Hat das Staatselement überhaupt eine Wirkung? Passt es zu Star Trek, oder ist es ein Überbleibsel aus Vanilla?
+- **Claude als Prüfer, nur auf Knopfdruck:** Nach dem lokalen Lauf lassen sich Zeilen mit „Verdacht“ markieren und von Claude gegenprüfen. Vorher zeigt das Werkzeug, wie viele Anfragen das werden. Das Ergebnis steht in der Zeile. Ist das Kontingent leer,
+  bleibt der Rest stehen und lässt sich später fortsetzen. Von selbst fragt die Großprüfung Claude weiterhin nie. Gilt für alle Bereiche.
+
+**Prüffälle** (Claude für Spock, im Code der Beta 7e555e79 gefunden, nicht alle im Spiel bestätigt):
+
+- Zwölf Ratsposten ohne Text, zum Beispiel `councilor_merchant_guilds_custom_modifier_desc`
+- `mod_planet_administrators_upkeep_mult` steht auf Deutsch noch auf Englisch (Effiziente Bürokratie)
+- `civic_merchant_guilds` nennt `building_galactic_stock_exchange`, in der Mod heißt das Gebäude `building_galactic_exchange`
 
 **Danach bitte anhalten.** Am Ende bitte wieder die kurze Testliste.

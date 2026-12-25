@@ -19,6 +19,7 @@ Aufträge der siebzehnten Runde, Einzelheiten in `2026-12-26_siebzehnte-runde.md
 |---|---|---|
 | G90 | Aus „Meldungen“ mit Rechtsklick einen Vorschlag machen | freigegeben |
 | G91 | Tags auch aus „Was / Wo“ und „Ursache“ vorschlagen | freigegeben |
+| G92 | Großprüfung für weitere Bereiche, zuerst Staatselemente, Claude als Prüfer auf Knopfdruck | freigegeben |
 
 ### Später
 
