@@ -19,6 +19,7 @@ from tkinter import ttk
 import cases as cs
 import costs
 import places
+import precheck
 from lang import tr
 
 QUOTA = re.compile(r"\b(?:Kontingent|limit|quota|credit|billing|log ?in|authenticat\w*|401|429|529)|überlastet|nicht gefunden|nicht erreichbar", re.I)
@@ -210,7 +211,8 @@ class Batch(tk.Toplevel):
 
     def _search(self):
         self.step = "analyse"
-        if not self.app._bug_ctx_text:
+        ctx, ready = self.app._bug_ctx_text, self._way(self.todo[self.pos])[2]
+        if not ctx or (precheck.HEAD not in ctx and not ready):      # auch Fälle, die vor der Vorprüfung gesucht wurden
             self.app.start_bug_search()
 
     def _analyse(self):

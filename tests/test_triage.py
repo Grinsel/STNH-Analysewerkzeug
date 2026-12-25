@@ -275,6 +275,28 @@ class Window(AppCase):
     def test_name_of_the_way_in_1_64(self):
         self.assertEqual(cases.triage_of({"way": "lokal, Claude prüft"})["way"], CHECKED)
 
+    def test_numbered_steps_and_one_question_without_an_estimate(self):
+        app, win = self.app, self.open()
+        self.assertEqual(win.next_step(), 1)
+        win.toggle([self.ids[0]])
+        self.assertIn("1 Entwurf jetzt analysieren", win.btn_start.cget("text"))
+        self.assertEqual(win.next_step(), 1)                                                  # die übrigen sind noch nicht eingeschätzt
+        self.agree = False
+        win.start()
+        self.assertEqual((len(self.questions), win.winfo_exists(), self.log), (1, 1, []))
+        self.assertIn("Noch kein Entwurf ist eingeschätzt", self.questions[0])
+        self.triage_answer = "\n".join(f"E{n} | klein | nur lokal | x | -" for n in range(1, 5))
+        self.ask(win, "ollama")
+        win.looked = False                                                                    # frisch eingeschätzt, noch nichts angesehen
+        self.assertEqual(win.next_step(), 2)
+        win.tree.selection_set(self.ids[1])
+        app.update()
+        self.assertEqual(win.next_step(), 3)
+        self.assertIn("4 Entwürfe jetzt analysieren", win.btn_start.cget("text"))
+        win.toggle(self.ids)
+        app.update()
+        self.assertEqual((win.ways(), win.next_step()), ({}, 2))
+
     def test_own_choice_is_kept_and_saved(self):
         win = self.open()
         self.assertEqual(win.ways(), {})
@@ -287,6 +309,19 @@ class Window(AppCase):
         self.assertEqual(win.ways()[self.ids[2]], LOCAL)
         self.assertEqual((self.saved(0)["triage"], self.saved(2)["triage"]), ({"way": CLAUDE}, {"way": LOCAL}))
         self.assertIn("Fehler 0", self.saved(0)["desc"])
+
+    def test_sorting_by_the_tick(self):
+        win = self.open()
+        win.toggle([self.ids[2]])
+        win.toggle([self.ids[1]])
+        first = lambda: [self.ids.index(i) for i in win.tree.get_children()]
+        win.tree.table.click("on")
+        self.assertEqual(first(), [1, 2, 0, 3])
+        win.toggle([self.ids[1]])
+        self.app.update()
+        self.assertEqual(first(), [1, 2, 0, 3])                                               # beim Abwählen springt nichts weg
+        win.tree.table.click("on")
+        self.assertEqual(first(), [0, 1, 3, 2])
 
     def test_complex_topics_only_with_claude(self):
         cases.write_fields(self.app.CASES / f"{self.ids[0]}.json", complex=True)

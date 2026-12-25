@@ -17,6 +17,7 @@ from tkinter import ttk
 
 import caseflow
 import cases as cs
+import errorhelp
 import errorlog as el
 import places
 import report as rp
@@ -167,7 +168,7 @@ def draft(left: Left, errors: list[el.Entry], game: str, edition: str, version: 
     code = lambda t: "`" + t.replace("`", "'").replace("\n", " ")[:600] + "`"
     lines = [tr("Nach dem Spielen am") + time.strftime(" %d.%m.%Y, %H:%M", time.localtime(left.start)) + time.strftime("–%H:%M", time.localtime(left.end))]
     if errors:
-        lines += ["", tr("Neu im error.log:")] + ["- " + code(e.text) for e in errors[:FEW]] + ([f"- … (+{len(errors) - FEW})"] if len(errors) > FEW else [])
+        lines += ["", tr("Neu im error.log:")] + ["- " + code(e.text) + (f"\n  {tr('Bedeutung:')} {tr(told)}" if (told := errorhelp.explain(e.text)[0]) else "") for e in errors[:FEW]] + ([f"- … (+{len(errors) - FEW})"] if len(errors) > FEW else [])
     title = f"error.log: {errors[0].text.splitlines()[0]}"[:90] if errors else ""
     refs = list(dict.fromkeys(f for e in errors for f, _ in e.refs))
     return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": title or lines[0], "desc": "\n".join(lines), "status": "Entwurf",
@@ -215,12 +216,25 @@ class Window(tk.Toplevel):
                   "error.log: keine neuen Meldungen." if not n else f"error.log: {n} neue Meldungen. Markierte kommen in den Entwurf (Strg + Klick für mehrere).").pack(anchor="w", pady=(8, 2))
         self.tree = None
         if n:
-            self.tree = app._tree(f, (("n", "Anzahl", 70, False), ("text", "Meldung", 560, True)))
+            self.lbl_told = app._wrapped(ttk.Label(f, text="Eine Zeile anklicken: Bekannte Meldungen werden hier erklärt."))
+            self.lbl_told.pack(side="bottom", fill="x", pady=(6, 0))
+            self.tree = app._tree(f, (("n", "Anzahl", 70, False), ("text", "Meldung", 470, True), ("worth", "Lohnt sich ein Entwurf?", 230, False)))
+            told = [errorhelp.explain(e.text) for e in left.errors[:300]]
             for k, e in enumerate(left.errors[:300]):
-                self.tree.insert("", "end", iid=str(k), values=(e.count, e.text.split("\n")[0]))
-            self.tree.selection_set([str(k) for k in range(min(n, FEW))])
+                self.tree.insert("", "end", iid=str(k), values=(e.count, e.text.split("\n")[0], tr(told[k][1])))
+            self.tree.selection_set([str(k) for k, (_, worth) in enumerate(told) if worth != errorhelp.NO][:FEW])      # was sich nicht lohnt, ist nicht vorgewählt
+            self.tree.bind("<<TreeviewSelect>>", lambda e: self.explain())
         self.bind("<Escape>", lambda e: self.destroy())
         app.apply_theme()
+
+    def explain(self):
+        """Die zuletzt angeklickte Meldung in einfachen Worten."""
+        at = self.tree.focus() or next(iter(self.tree.selection()), "")
+        if not at:
+            return
+        told, worth = errorhelp.explain(self.left.errors[int(at)].text)
+        self.lbl_told.configure(text=f"{tr(told)} {tr('Lohnt sich ein Entwurf?')} {tr(worth)[:1].upper()}{tr(worth)[1:]}." if told else
+                                "Diese Meldung kennt das Werkzeug nicht. Sie steht so da, wie das Spiel sie geschrieben hat.")
 
     def make(self):
         """Entwurf anlegen, ohne den offenen Fall anzufassen."""

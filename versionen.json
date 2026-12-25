@@ -1,5 +1,117 @@
 [
  {
+  "version": "1.76.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Absturzbericht: Ist Windows während eines Laufs mit einem Bluescreen abgestürzt oder ging der PC einfach aus, steht das jetzt da, mit Code und Uhrzeit."
+  ],
+  "en": [
+   "Crash report: if Windows crashed with a blue screen during a run, or the PC simply went off, this is now stated, with code and time."
+  ],
+  "fi": [
+   "Kaatumisraportti: jos Windows kaatui siniseen ruutuun ajon aikana tai tietokone vain sammui, se kerrotaan nyt koodin ja kellonajan kanssa."
+  ]
+ },
+ {
+  "version": "1.75.0",
+  "datum": "25.12.2026",
+  "de": [
+   "„Nach dem Spielen“ erklärt bekannte Meldungen in einfachen Worten und sagt, ob sich ein Entwurf lohnt. Was sich nicht lohnt, ist nicht vorgewählt."
+  ],
+  "en": [
+   "\"After playing\" explains known messages in simple words and says whether a draft is worthwhile. What is not worthwhile is not preselected."
+  ],
+  "fi": [
+   "\"Pelaamisen jälkeen\" selittää tunnetut viestit yksinkertaisesti ja kertoo, kannattaako luonnos. Mikä ei kannata, ei ole esivalittuna."
+  ]
+ },
+ {
+  "version": "1.74.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Vorsortieren in drei nummerierten Schritten: einschätzen, Weg ansehen und ändern, analysieren. Der nächste ist hervorgehoben.",
+   "Der Knopf sagt, was er tut: „▶ 3 Entwürfe jetzt analysieren“. Ist noch nichts eingeschätzt, fragt er einmal nach."
+  ],
+  "en": [
+   "Presorting in three numbered steps: estimate, check and change the route, analyse. The next one is highlighted.",
+   "The button says what it does: \"▶ Analyse 3 drafts now\". If nothing has been estimated yet, it asks once."
+  ],
+  "fi": [
+   "Esilajittelu kolmessa numeroidussa vaiheessa: arvioi, tarkista ja muuta reittiä, analysoi. Seuraava on korostettu.",
+   "Painike kertoo, mitä se tekee: \"▶ Analysoi 3 luonnosta nyt\". Jos mitään ei ole vielä arvioitu, se kysyy kerran."
+  ]
+ },
+ {
+  "version": "1.73.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Steht direkt über einem gefundenen Objekt ein Kommentar der Entwickler, zeigen ihn die Fundstellen, und die KI bekommt ihn mit. „💬 Kommentar übersetzen“ übersetzt ihn lokal, das Original bleibt stehen.",
+   "Schreibt sich ein lokales Modell beim Vorsortieren, Übersetzen oder in der Großprüfung fest, bricht die Antwort jetzt nach einer Höchstlänge ab."
+  ],
+  "en": [
+   "If there is a comment by the developers directly above a found object, the findings show it and the AI gets it too. \"💬 Translate comment\" translates it locally, the original stays.",
+   "If a local model gets stuck writing during presorting, translating or the full check, the answer now stops at a maximum length."
+  ],
+  "fi": [
+   "Jos löydetyn kohteen yläpuolella on kehittäjien kommentti, löydöt näyttävät sen ja tekoälykin saa sen. \"💬 Käännä kommentti\" kääntää sen paikallisesti, alkuperäinen säilyy.",
+   "Jos paikallinen malli jää jumiin kirjoittamaan esilajittelussa, kääntämisessä tai laajassa tarkistuksessa, vastaus päättyy nyt enimmäispituuteen."
+  ]
+ },
+ {
+  "version": "1.72.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Vorprüfung ohne KI, Teil 2: Bei Textfehlern stehen die Texte des Falls in allen Sprachen da, mit Hinweis, wo noch der englische steht, und einem schon übersetzten Muster.",
+   "Steht derselbe Satz noch in anderen Texten, werden sie genannt und gezählt, samt den Forschungen und Gebäuden, die sie benutzen.",
+   "Für Forschungen, Traditionen, Staatselemente und Aufstiegsvorteile steht da, wo sie abgefragt werden und was sie dort bewirken."
+  ],
+  "en": [
+   "Pre-check without AI, part 2: for text errors, the texts of the case are shown in all languages, noting where the English one is still in place, plus an already translated pattern.",
+   "If the same sentence is also in other texts, they are named and counted, along with the technologies and buildings that use them.",
+   "For technologies, traditions, civics and ascension perks it shows where they are asked for and what they do there."
+  ],
+  "fi": [
+   "Esitarkistus ilman tekoälyä, osa 2: tekstivirheissä tapauksen tekstit näkyvät kaikilla kielillä, merkintänä missä on yhä englanninkielinen, sekä jo käännetty malli.",
+   "Jos sama lause on muissakin teksteissä, ne nimetään ja lasketaan, samoin niitä käyttävät teknologiat ja rakennukset.",
+   "Teknologioista, perinteistä, valtion piirteistä ja ylösnousemuseduista näkyy, missä niitä kysytään ja mitä ne siellä tekevät."
+  ]
+ },
+ {
+  "version": "1.71.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Vorprüfung ohne KI, Teil 1: „Im Mod suchen“ meldet Textbefehle wie [GetName…], die es nicht mehr gibt, weil die Mod ihre Datei ersetzt. Das steht als gesicherter Befund da.",
+   "Fragt ein Objekt des Falls in potential, allow und Ähnlichem nach einem eigenen Trigger, steht gleich dabei, was dahintersteckt.",
+   "Entwürfe, die vor dieser Version gesucht wurden, werden beim Analysieren mehrerer Entwürfe einmal neu gesucht."
+  ],
+  "en": [
+   "Pre-check without AI, part 1: \"Search the mod\" reports text commands like [GetName…] that no longer exist because the mod replaces their file. This is shown as a certain finding.",
+   "If an object in the case asks for one of the mod's own triggers in potential, allow and the like, what is behind it is shown right there.",
+   "Drafts that were searched before this version are searched once more when several drafts are analysed."
+  ],
+  "fi": [
+   "Esitarkistus ilman tekoälyä, osa 1: \"Etsi modista\" ilmoittaa tekstikomennot kuten [GetName…], joita ei enää ole, koska modi korvaa niiden tiedoston. Tämä näkyy varmana löytönä.",
+   "Jos tapauksen kohde kysyy modin omaa ehtoa kohdissa potential, allow tms., näkyy heti, mitä sen takana on.",
+   "Ennen tätä versiota haetut luonnokset haetaan kerran uudelleen, kun analysoidaan useita luonnoksia."
+  ]
+ },
+ {
+  "version": "1.70.1",
+  "datum": "25.12.2026",
+  "de": [
+   "Vorsortieren: Die Spalte „Dabei“ lässt sich sortieren, angekreuzte zuerst.",
+   "Bei reinen Textfehlern hängt „Aus Fehlersuche übernehmen“ keinen Spielstand mehr von selbst an. Ein schon angehängter bleibt."
+  ],
+  "en": [
+   "Presorting: the \"Included\" column can be sorted, ticked ones first.",
+   "For pure text errors, taking over from the bug search no longer attaches a save by itself. One that is already attached stays."
+  ],
+  "fi": [
+   "Esilajittelu: sarakkeen \"Mukana\" voi lajitella, valitut ensin.",
+   "Pelkissä tekstivirheissä virheenhausta tuominen ei enää liitä tallennusta itsestään. Jo liitetty pysyy."
+  ]
+ },
+ {
   "version": "1.70.0",
   "datum": "25.12.2026",
   "de": [

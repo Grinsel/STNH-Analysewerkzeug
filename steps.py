@@ -20,13 +20,14 @@ def next_step(described: bool, searched: bool, analysed: bool, complex_topic: bo
 class Heads:
     """Die Überschriften. show() hebt den nächsten Schritt hervor."""
 
-    def __init__(self):
+    def __init__(self, heads: dict[int, str] | None = None):
+        self.heads = heads or HEADS
         self.labels: dict[int, tuple[ttk.Label, ttk.Label]] = {}
         self.now = 0
 
     def add(self, parent, step: int) -> ttk.Frame:
         row = ttk.Frame(parent)
-        head = ttk.Label(row, text=HEADS[step], style="Step.TLabel")
+        head = ttk.Label(row, text=self.heads[step], style="Step.TLabel")
         head.pack(side="left")
         mark = ttk.Label(row, text=MARK, style="Muted.TLabel")
         self.labels[step] = (head, mark)

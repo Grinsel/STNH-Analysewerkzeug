@@ -136,6 +136,12 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G58 | Gleichen Spielstand nur einmal hochladen und speichern | 1.68.0 |
 | G55 | Testplan mit dem Finger bedienen: breite Leisten, Wischen | 1.69.0 |
 | G60 | Großprüfung mit der lokalen KI, erster Bereich: Anführereigenschaften | 1.70.0 |
+| G65 | Vorsortieren: Spalte „Dabei“ sortiert richtig | 1.70.1 |
+| G63 | Vorprüfung ohne KI: leere Textbefehle, Bedingungen, alle Sprachen, gleiche Sätze, wo etwas wirkt | 1.71.0, 1.72.0 |
+| G64 | Kommentar der Entwickler in den Fundstellen, lokal übersetzbar | 1.73.0 |
+| G62 | Vorsortieren mit nummerierten Schritten und klarem Knopf | 1.74.0 |
+| G66 | „Nach dem Spielen“ erklärt bekannte Meldungen | 1.75.0 |
+| G67 | Bluescreen im Absturzbericht erkennen | 1.76.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

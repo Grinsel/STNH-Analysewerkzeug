@@ -26,6 +26,11 @@ class Values(unittest.TestCase):
         self.assertEqual(self.order("a.txt : 10", "a.txt : 9", "B.txt : 1"), ["a.txt : 9", "a.txt : 10", "B.txt : 1"])
         self.assertEqual(self.order("Zebra", "ähnlich", "Apfel"), ["ähnlich", "Apfel", "Zebra"])
 
+    def test_cells_with_only_a_sign(self):
+        self.assertEqual(self.order("☐", "☑", "☐", "☑"), ["☑", "☑", "☐", "☐"])
+        self.assertEqual(self.order("✗", "✓"), ["✓", "✗"])
+        self.assertEqual(self.order("⚠ zweitens", "erstens"), ["erstens", "⚠ zweitens"])      # vor einem Wort zählt das Zeichen weiter nicht
+
     def test_three_clicks(self):
         self.assertEqual(tables.turn("a", None), ("a", False))
         self.assertEqual(tables.turn("a", ("a", False)), ("a", True))

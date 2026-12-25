@@ -125,6 +125,7 @@ def split_task(description: str) -> tuple[str, list[str]]:
     return TASK_LINE.sub("", description).strip(), tasks
 
 
+CODE_COMMENT = re.compile(r"[{}]|^#+\s*@?\"?\w[\w.:@]*\"?\s*(?:[<>!]?=)\s*\S")      # auskommentiertes Skript wie „# add = 5“
 READ_MARK = "— Aus Screenshot gelesen —"
 
 
@@ -624,7 +625,17 @@ class ModSearch:
         else:
             seg = lines[start: end + 1]
             first = start + 1
-        return "\n".join(f"{first + i:>6}  {l}" for i, l in enumerate(seg))
+        above = self.comment_above(rel, start + 1)            # was die Entwickler dazu geschrieben haben, gehört dazu
+        return "\n".join([f"{n:>6}  {l}" for n, l in above] + [f"{first + i:>6}  {l}" for i, l in enumerate(seg)])
+
+    def comment_above(self, rel: str, line: int, limit: int = 6) -> list[tuple[int, str]]:
+        """Kommentarzeilen direkt über einer Definition: (Zeile, Text). Trennlinien und auskommentierter Code zählen nicht."""
+        lines, out, no = self.lines.get(rel, []), [], line - 1
+        while no >= 1 and lines[no - 1].lstrip().startswith("#"):
+            out.append((no, lines[no - 1].strip()))
+            no -= 1
+        said = [(n, t) for n, t in reversed(out) if re.search(r"[^\W\d_]{3}", t) and not CODE_COMMENT.search(t)]
+        return said[-limit:]
 
 
 # --------------------------------------------------------------------------

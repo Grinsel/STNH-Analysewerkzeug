@@ -23,6 +23,8 @@ PAUSE = 1.0                                                 # Sekunden, bis neu 
 DATE = re.compile(r"(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d\d))?")
 NUMBER = re.compile(r"([+-]?\d+(?:[.,]\d+)?)\s*(KB|MB|GB|%)?")
 UNIT = {"KB": 1024, "MB": 1024 ** 2, "GB": 1024 ** 3}
+SIGNS = "☑✓●⚠✗☐"                                          # Zellen, in denen nur ein Zeichen steht: angekreuzt zuerst
+NOTHING = ("", "–")
 _all: "weakref.WeakSet[Table]" = weakref.WeakSet()
 
 
@@ -40,6 +42,8 @@ def value(text: str) -> tuple:
         return 0, (((y * 100 + mo) * 100 + d) * 100 + h) * 100 + mi
     if m := NUMBER.fullmatch(text):
         return 0, float(m.group(1).replace(",", ".")) * UNIT.get(m.group(2), 1)
+    if text and text[0] in SIGNS and not plain(text):
+        return 1, ((-1, SIGNS.index(text[0]), ""),)
     return 1, tuple((0, int(p), "") if p.isdecimal() else (1, 0, p) for p in re.split(r"(\d+)", plain(text)) if p)      # „Zeile 9“ vor „Zeile 10“
 
 
@@ -120,8 +124,8 @@ class Table:
             col, down = self.now
             cells = {i: self.text(i, col) for i in rows}
             stay = [i for i in rows if self.tree.tag_has(LAST, i)]
-            full = [i for i in rows if cells[i].strip() and i not in stay]
-            empty = [i for i in rows if not cells[i].strip() and i not in stay]
+            full = [i for i in rows if cells[i].strip() not in NOTHING and i not in stay]
+            empty = [i for i in rows if cells[i].strip() in NOTHING and i not in stay]
             rows = sorted(full, key=lambda i: value(cells[i]), reverse=down) + empty + stay
         if list(self.tree.get_children(parent)) != rows:
             self.tree.set_children(parent, *rows)
