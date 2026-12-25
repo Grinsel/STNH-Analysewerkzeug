@@ -30,6 +30,10 @@ Verworfenem immer mit Grund.
 
 | Punkt | Was | Stand |
 |---|---|---|
+| G51 | Fehlersuche auf kleinen Bildschirmen: größeres Feld „Auftrag an die KI“, nichts abgeschnitten | neu, siehe unten |
+| G52 | Verlauf und Debug-Verlauf als eigene Fenster, unten nur zwei kleine Knöpfe | neu, zusammen mit G51, siehe unten |
+| G53 | Reich im Bericht ohne die Nummer des Durchgangs: „Undine-Vorhut“ statt „Undine-Vorhut 3“ | neu, klein, siehe unten |
+| G54 | Viele Entwürfe vorsortieren: Was ist klein, was ist groß, was geht lokal, wo soll Claude prüfen? | neu, siehe `2026-12-25_zehnte-runde.md` |
 | G33 | Status der eigenen Beiträge im Bug-Forum halb automatisch übernehmen | neu, nur falls Discord einmal angebunden wird, siehe unten |
 | G35 | Schritt 4 aufteilen: 4a lokal, 4b Claude, 4c weitere KI | neu, zusammen mit G1, siehe unten |
 | G36 | Verbundene KIs geben sich ihre Ergebnisse gegenseitig weiter | neu, nach G35, siehe unten |
@@ -457,6 +461,47 @@ ersten Eintrag mit T. Anlass war „Ähnliche Fehler suchen“ mit 32 Zeilen.
 - **„Letzte Datei laden“** als Knopf, ohne die Datei erneut zu suchen.
 - **Vorschlag (Claude für Spock):** Nach dem Einlesen das Reich für alle Punkte ohne eigenes vorschlagen und bestätigen lassen. Achtung: Heute ordnet `groups()` nach Reich, damit fielen alle
   Überschriften der Liste zu einer einzigen Gruppe zusammen. Sie müssen erhalten bleiben.
+
+### Zu G51: Fehlersuche auf kleinen Bildschirmen
+
+**Wunsch von Spock (24.12.2026, Version 1.51.1):** Auf dem linken HD-Bildschirm ist das Feld „Auftrag an die KI“ viel zu klein zum Schreiben. Der Verlauf unten geht über die ganze Breite, er
+könnte nach rechts rücken oder sich auslagern lassen. Nach dem Zurückziehen auf den 4K-Bildschirm ist unten etwas verschoben.
+
+- **Auf Spocks Bildern zu sehen:** Auf HD hat das Feld eine sichtbare Zeile. Auf 4K ist „Das ist ein komplexes Thema“ halb abgeschnitten, und die Trefferliste fehlt ganz.
+- **Nachgestellt (Claude für Spock), unter Linux mit einem angehängten Bild:** Bei 1920 × 1032 ist die Trefferliste nicht zu sehen, bei 1536 × 820 auch das Auftragsfeld nicht. Der zweite Wert
+  entspricht etwa dem Platz auf Spocks linkem Bildschirm, denn die Vergrößerung (2,25) wird beim Start festgelegt (`self.scale` in `gui.py`) und gilt dann für alle Bildschirme.
+- **Ursache laut Code:** Links steht alles untereinander mit fester Höhe. Reicht der Platz nicht, wird unten abgeschnitten. Der Auftrag hat zwei Zeilen (`txt_task`), die Beschreibung sieben, und
+  mit einem Bild kommt die Vorschau dazu.
+- **Vorschlag (Claude für Spock):**
+  - Das Auftragsfeld wächst beim Schreiben mit und hat „⤢ Großes Fenster“ wie die Rückfrage.
+  - Links Trennlinien zum Ziehen zwischen Beschreibung, Auftrag und Treffern. Reicht der Platz trotzdem nicht, wird gescrollt, nie abgeschnitten.
+  - Hinweistexte und Bildvorschau lassen sich einklappen, auf kleinen Bildschirmen sind sie es von selbst.
+  - Die Zeile „Verlauf“ unten entfällt, siehe G52. Das schafft Platz über die ganze Breite.
+  - Beim Wechsel des Bildschirms wird die Anordnung neu berechnet. Bitte mit 1536 × 820, 1920 × 1032 und 3840 × 2001 prüfen, jeweils mit angehängtem Bild.
+- **Hängt zusammen mit** G34 (Fenster auslagern) und G52.
+
+### Zu G52: Verlauf und Debug-Verlauf als eigene Fenster
+
+**Wunsch von Spock (24.12.2026):** Statt des breiten Verlaufs unten nur zwei kleine Knöpfe rechts unten in der Ecke. Jeder öffnet ein eigenes Fenster, das man z. B. an den Rand des linken
+Bildschirms legen kann. Eines zeigt den Verlauf wie heute, das andere den Debug-Verlauf, damit auch er sieht, was im Hintergrund passiert.
+
+- **Stand heute (1.51.1):** Der Verlauf unten zeigt nur Statusmeldungen. Klicks, Filter, Listen, Rückfragen und Fälle stehen seit G47 in `debug\_laeufe`, im Werkzeug sieht man sie nicht.
+- **Vorschlag (Claude für Spock):**
+  - „Verlauf“: der heutige Inhalt, mit „Kopieren“. Die letzte Meldung steht weiter oben links, es geht also nichts verloren.
+  - „Debug-Verlauf“: der laufende Programmlauf live, nur lesen. Neues kommt unten dazu, beim Hochscrollen bleibt die Ansicht stehen. Filter nach Art (Knopf, Fall, KI, Liste …), Suche mit
+    Strg + F, „Kopieren“ und „Ordner öffnen“.
+  - Beide Fenster lassen sich an den Bildschirmrand andocken wie jedes Windows-Fenster und merken sich Monitor, Lage und Größe wie der Testplan. Waren sie beim Schließen offen, gehen sie beim
+    Start wieder auf.
+  - Der Absturzbericht (🩺) bleibt erreichbar, z. B. im Debug-Verlauf. Nach einem Fehler im Werkzeug fällt sein Knopf auf.
+
+### Zu G53: Reich ohne Nummer des Durchgangs
+
+**Wunsch von Spock (25.12.2026):** Beim Speichern steht jetzt „Undine-Vorhut 3“, weil es sein dritter Durchgang mit diesem Reich ist. Die Zahl gehört nicht zum Reich und soll im Bericht wegfallen.
+
+- **In seinen Spielständen und Fällen gesehen:** In sechs älteren Berichten steht „Undine-Vorhut 2“. In der Datei steht die Zahl **hinter** dem Zeichen, das den farbigen Namen beendet
+  (`…AUndine-Vorhut` + `\x11!` + ` 2`).
+- **Vorschlag (Claude für Spock):** Nur eine Zahl weglassen, die hinter diesem Endzeichen steht. So bleiben Reiche mit einer echten Zahl im Namen unverändert. Das Feld bleibt änderbar, schon
+  gemeldete Fälle bleiben, wie sie sind. In der Auswahl der Spielstände bleibt die Zahl sichtbar, dort hilft sie beim Unterscheiden.
 
 ### Zu G4: Grafikkarte, Treiber und Arbeitsspeicher
 
