@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.84.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Neuer Status „bereit“ zwischen „Entwurf“ und „gemeldet“, für fertige Berichte, die nur noch ins Forum müssen. Mit dem Link zum Beitrag wird daraus von selbst „gemeldet“."
+  ],
+  "en": [
+   "New status \"ready\" between \"draft\" and \"reported\", for finished reports that only need to be posted. With the link to the post it becomes \"reported\" by itself."
+  ],
+  "fi": [
+   "Uusi tila \"valmis\" luonnoksen ja ilmoitetun välissä, valmiille raporteille, jotka pitää enää lähettää. Viestin linkin myötä siitä tulee itsestään \"ilmoitettu\"."
+  ]
+ },
+ {
   "version": "1.83.0",
   "datum": "25.12.2026",
   "de": [

@@ -1,7 +1,7 @@
 # Vierzehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0. Beide Titel (G76) ist 1.83.0.
+Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0. Beide Titel (G76) ist 1.83.0. Status „bereit“ (G77) ist 1.84.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -70,3 +70,8 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - „Meldungen“, Fallauswahl und alle anderen Listen zeigen deinen Titel, auch nach dem Melden. Der englische steht in „Meldungen“ ganz rechts in der Spalte „Titel im Forum“. Suche und „Schon gemeldet?“ kennen beide.
 - Vorschau, F8, Paket und Forum nehmen den englischen.
 - Bei älteren, schon übersetzten Fällen kommt der deutsche Titel aus `bugreport.german` zurück. Die Datei ändert sich erst, wenn der Fall das nächste Mal gespeichert wird.
+**3. G77 Status „bereit“, Version 1.84.0:**
+
+- Steht im Filter, beim Sortieren und unter „Markierte auf:“ zwischen „Entwurf“ und „gemeldet“, auch im Bugreport und bei Vorschlägen. Mit dem Link wird daraus „gemeldet“.
+- Alle Stellen mit „Entwurf“ sind geprüft: Vorsortieren, mehrere analysieren, Zusammenlegen und „Alle automatisch gefundenen Entwürfe löschen“ lassen fertige Berichte in Ruhe und sagen, warum. „Schon gemeldet?“, die Warnung beim
+  Löschen und der Link statt des Spielstands zählen sie als noch nicht gemeldet. Einen einzelnen kannst du weiter von Hand analysieren.

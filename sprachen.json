@@ -6174,5 +6174,13 @@
  "leer = der Titel darüber, „🌐 Felder ins Englische“ übersetzt ihn hierher": {
   "en": "empty = the title above, \"🌐 Fields to English\" translates it into this field",
   "fi": "tyhjä = yllä oleva otsikko, \"🌐 Kentät englanniksi\" kääntää sen tähän"
+ },
+ "bereit": {
+  "en": "ready",
+  "fi": "valmis"
+ },
+ "schon bereit zum Melden": {
+  "en": "already ready to report",
+  "fi": "jo valmis ilmoitettavaksi"
  }
 }

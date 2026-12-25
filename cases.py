@@ -31,7 +31,8 @@ def result_of(analysis: str, verdict: str) -> str:
     return "" if not analysis else {"BESTÄTIGT": "belegt", "KORRIGIERT": "Claude"}.get(verdict, "unklar")
 
 
-STATUS = ("Entwurf", "gemeldet", "bestätigt", "behoben", "abgelehnt")
+STATUS = ("Entwurf", "bereit", "gemeldet", "bestätigt", "behoben", "abgelehnt")
+UNSENT = ("", *STATUS[:2])               # noch nicht im Forum. bereit = der Bericht ist fertig und muss nur noch eingefügt werden
 DISCORD_LINK = re.compile(r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/channels/\d+/\d+(?:/\d+)?/?")
 
 
@@ -238,7 +239,7 @@ class CaseIndex:
 def earlier(names: dict[str, str], cases: list[Case], own_id: str) -> list[tuple[Case, list[str]]]:
     """Andere Fälle zum selben Event oder Schlüssel, gemeldete zuerst, dann neueste."""
     found = [(c, [names[n] for n in names if n in c.names]) for c in cases if c.id != own_id]
-    return sorted((x for x in found if x[1]), key=lambda x: x[0].status in ("", "Entwurf"))
+    return sorted((x for x in found if x[1]), key=lambda x: x[0].status in UNSENT)
 
 
 def earlier_text(found: list[tuple[Case, list[str]]], limit: int = 3) -> str:
@@ -254,7 +255,7 @@ def more_cases(n: int) -> str:
 
 def delete_question(cases: list[Case], limit: int = 10, more: dict[str, str] | None = None) -> str:
     """Rückfrage vor dem Löschen: Titel aller Fälle, mit deutlicher Warnung bei gemeldeten."""
-    known = [c for c in cases if c.link or c.status not in ("", "Entwurf")]
+    known = [c for c in cases if c.link or c.status not in UNSENT]
     lines = ["Diese Fälle in den Papierkorb legen?", ""]
     lines += [f"• {c.day} – {c.title[:70]}{(more or {}).get(c.id, '')}" + (f"  [{tr(c.status)}]" if c.status else "") for c in cases[:limit]]
     lines += [more_cases(len(cases) - limit)] if len(cases) > limit else []

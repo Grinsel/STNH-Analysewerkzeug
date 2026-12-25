@@ -400,7 +400,7 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
         if s.link and not cs.DISCORD_LINK.fullmatch(s.link):
             self.app.var_info.set("Das ist kein Link zu einem Discord-Beitrag (https://discord.com/channels/…) – nicht gespeichert.")
             s.link = ""
-        elif s.link and s.status == "Entwurf":
+        elif s.link and s.status in cs.UNSENT:
             s.status = "gemeldet"
         if s.empty and not self.file:
             return

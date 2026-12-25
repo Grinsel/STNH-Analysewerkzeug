@@ -478,7 +478,7 @@ class ReportPage(stepkeys.StepKeys):
     def look_for_uploads(self):
         """Steckt ein angehängter Spielstand schon in einem Beitrag? Verglichen wird der Inhalt."""
         app, own = self.app, self.app.case_id(create=False)
-        reported = {c.id: c for c in app.known_cases if c.id != own and not c.kind and c.status not in ("", "Entwurf") and cs.DISCORD_LINK.fullmatch(c.link)
+        reported = {c.id: c for c in app.known_cases if c.id != own and not c.kind and c.status not in cs.UNSENT and cs.DISCORD_LINK.fullmatch(c.link)
                     and (not c.edition or c.edition == (self.edition or app.edition))}          # das Beta-Forum sieht nicht jeder
         self.known_saves = {}
         for p in self.saves if reported else []:
@@ -589,7 +589,7 @@ class ReportPage(stepkeys.StepKeys):
 
     def bring_shots(self):
         """War hier noch nie ein Bild, kommen die der Fehlersuche von selbst. Was jemand entfernt hat, kommt nicht wieder, Gemeldetes bleibt, wie es ist."""
-        if self.shots_used or self.shots or self.status not in ("", cs.STATUS[0]) or self.app.batch:
+        if self.shots_used or self.shots or self.status not in cs.UNSENT or self.app.batch:
             return
         for img in list(self.app.images):
             self.add_shot(img)
@@ -1014,7 +1014,7 @@ class ReportPage(stepkeys.StepKeys):
             self.app.var_info.set("Das ist kein Link zu einem Discord-Beitrag (https://discord.com/channels/…) – nicht gespeichert.")
             return
         self._saved_link = self.link
-        self.set_status("gemeldet" if self.link and self.status in ("", "Entwurf") else self.status)
+        self.set_status("gemeldet" if self.link and self.status in cs.UNSENT else self.status)
 
     def open_link(self):
         self.show_post(self.link)
