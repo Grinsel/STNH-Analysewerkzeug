@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.64.1",
+  "datum": "25.12.2026",
+  "de": [
+   "„Verlauf“ und „Debug-Verlauf“ zeigen nach dem Öffnen gleich das Ende und rollen bei Neuem mit, auch wenn du das Fenster kleiner ziehst."
+  ],
+  "en": [
+   "The log and the debug log show the end right after opening and follow new lines, even when you make the window smaller."
+  ],
+  "fi": [
+   "Loki ja virheenjäljitysloki näyttävät avattaessa heti lopun ja seuraavat uusia rivejä, myös kun pienennät ikkunaa."
+  ]
+ },
+ {
   "version": "1.64.0",
   "datum": "25.12.2026",
   "de": [

@@ -1,7 +1,7 @@
 # Elfte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel)
-Ergebnis: –
+Status: in Arbeit
+Ergebnis: Das Verlauf-Fenster ist 1.64.1.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -55,3 +55,14 @@ der Bereich soll also austauschbar sein.
 - **Ergebnis:** Eine Tabelle zum Sortieren und Filtern, gleiche Ursachen zusammengefasst, „sicher“ (ohne KI) und „Verdacht“ (KI) getrennt. Entwürfe entstehen nur aus dem, was Spock markiert.
 
 **Danach bitte anhalten.** Fertige Punkte in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte wieder die kurze Testliste.
+
+## 2026-12-25 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.64.0) auf.
+
+**1. Verlauf-Fenster steht beim Öffnen oben, Version 1.64.1:**
+
+- Deine Vermutung stimmt: `write` fragte nach der Lage, bevor das Fenster angeordnet war. Unter Windows fiel es nicht auf, weil das Einfärben der Titelleiste nebenbei alles anordnet. Ohne diesen Schritt ließ es sich
+  auch hier nachstellen, ein neuer Test macht das jetzt auf jedem System.
+- Dabei gefunden: Zog man das Fenster kleiner, rollte es ebenfalls nicht mehr mit. Auch behoben.
+- Unter Linux konnte ich es nicht selbst laufen lassen. Bitte dort `test_logwin` noch einmal starten.

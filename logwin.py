@@ -48,6 +48,10 @@ class Window(tk.Toplevel):
         self.txt = app._textbox(f)
         self.txt.configure(state="disabled", undo=False)
         self.txt.master.pack(fill="both", expand=True)
+        self.end, self.high = True, 0                        # steht die Ansicht am Ende? Und bei welcher Höhe zuletzt
+        bar = self.txt.cget("yscrollcommand")
+        self.txt.configure(yscrollcommand=lambda lo, hi: (self.tk.call(bar, lo, hi), self._rolled(float(hi))))
+        self.txt.bind("<Configure>", self._sized, add="+")
         ttk.Button(self.row, text="📋 Kopieren", command=lambda: app.copy_text(self.txt)).pack(side="right")
         self.build()
         places.remember(app, self, self.KEY, (int(self.SIZE[0] * s), int(self.SIZE[1] * s)))
@@ -65,6 +69,16 @@ class Window(tk.Toplevel):
         _remember(self.app, self.KEY, False)
         self.destroy()
 
+    def _rolled(self, low: float):
+        if self.txt.winfo_height() == self.high:             # sonst hat sich nur die Größe geändert, gerollt hat niemand
+            self.end = low >= 0.999
+
+    def _sized(self, e):
+        """Erst angeordnet weiß das Feld, wie viele Zeilen hineinpassen. Wer am Ende war, bleibt am Ende."""
+        self.high = e.height
+        if self.end:
+            self.txt.see("end")
+
     def follow(self):
         if self.winfo_exists():
             self.update_text()
@@ -75,13 +89,15 @@ class Window(tk.Toplevel):
 
     def write(self, new: str, start: str = "end-1c", cut: int = 0):
         """Ab start ersetzen, cut Zeilen oben weglassen. Unten bleibt unten."""
-        t, low = self.txt, self.txt.yview()[1] >= 0.999
+        t = self.txt
+        low = t.yview()[1] >= 0.999 if t.winfo_height() == self.high else self.end
         t.configure(state="normal")
         t.delete(start, "end")
         t.insert("end", new)
         if cut > 0:
             t.delete("1.0", f"{cut + 1}.0")
         t.configure(state="disabled")
+        self.end = low
         if low:
             t.see("end")
 

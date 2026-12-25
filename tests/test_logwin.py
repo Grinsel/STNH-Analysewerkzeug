@@ -3,6 +3,7 @@ import sys
 import tkinter as tk
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
@@ -47,6 +48,28 @@ class Windows(AppCase):
         app.update()
         self.assertEqual(win.txt.index("@0,0"), top)
         self.assertIn("neu", text(win))
+
+    def test_opened_late_it_starts_at_the_end(self):
+        """Wie unter Linux: Beim Füllen ist das Fenster noch nicht angeordnet."""
+        app = self.app
+        for n in range(300):
+            app.activity.note("Knopf", f"Nummer {n}")
+            app.txt_log.insert("end", f"\nMeldung {n}")
+        with mock.patch.object(app, "_dark_titlebar", lambda win: None):                      # ordnet unter Windows nebenbei alles an
+            for key in ("trace", "log"):
+                win = logwin.show(app, key)
+                win.deiconify()
+                app.update()
+                self.assertGreater(win.txt.yview()[1], 0.99, key)
+                app.activity.note("Knopf", "danach")
+                app.txt_log.insert("end", "\ndanach")
+                win.update_text()
+                app.update()
+                self.assertGreater(win.txt.yview()[1], 0.99, key)
+                win.geometry("700x200")                                                       # kleiner gezogen: das Ende bleibt zu sehen
+                app.update()
+                app.update()
+                self.assertGreater(win.txt.yview()[1], 0.99, key)
 
     def test_filter_and_errors(self):
         app = self.app
