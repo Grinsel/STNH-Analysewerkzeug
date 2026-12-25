@@ -5911,10 +5911,6 @@
   "en": "3. Analyse",
   "fi": "3. Analysoi"
  },
- "Klick auf ☑ wählt ab oder an. Weg ändern: Zeilen markieren, dann rechts wählen.": {
-  "en": "Click ☑ to leave out or include. Change the route: select rows, then choose on the right.",
-  "fi": "Napsauta ☑ jättääksesi pois tai ottaaksesi mukaan. Muuta reittiä: valitse rivit, sitten oikealta."
- },
  "▶ Entwürfe jetzt analysieren": {
   "en": "▶ Analyse drafts now",
   "fi": "▶ Analysoi luonnokset nyt"
@@ -6038,5 +6034,9 @@
  "Den Fundstellen fehlt die Vorprüfung: Es wird neu gesucht, danach beginnt die Analyse.": {
   "en": "The findings lack the pre-check: searching again, then the analysis starts.",
   "fi": "Löydöksistä puuttuu esitarkistus: haetaan uudelleen, sitten analyysi alkaa."
+ },
+ "Klick auf ☑ wählt ab oder an. Weg ändern: Zeilen markieren (Strg + A: alle), dann rechts wählen.": {
+  "en": "Click ☑ to leave out or include. Change the route: select rows (Ctrl + A: all), then choose on the right.",
+  "fi": "Napsauta ☑ jättääksesi pois tai ottaaksesi mukaan. Muuta reittiä: valitse rivit (Ctrl + A: kaikki), sitten oikealta."
  }
 }

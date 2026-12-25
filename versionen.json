@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.78.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Strg + A markiert in Tabellen alle sichtbaren Zeilen, überall, wo man mehrere markieren kann. In „Entwürfe vorsortieren“ geht das gleich nach dem Öffnen."
+  ],
+  "en": [
+   "Ctrl + A selects all visible rows in tables, wherever several can be selected. In \"Pre-sort drafts\" it works right after opening."
+  ],
+  "fi": [
+   "Ctrl + A valitsee taulukoissa kaikki näkyvät rivit, missä useita voi valita. \"Luonnosten esilajittelussa\" se toimii heti avaamisen jälkeen."
+  ]
+ },
+ {
   "version": "1.77.0",
   "datum": "25.12.2026",
   "de": [

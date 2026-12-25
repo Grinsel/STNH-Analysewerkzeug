@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.77.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.78.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -383,7 +383,7 @@ Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.
 „Nein“ bleibt ihr Ergebnis stehen. **Nicht mehr fragen** schaltet das ab, unter ⚙ Einstellungen lässt es sich wieder einschalten. Ist das Kontingent aufgebraucht, steht da, ab wann es weitergeht,
 wenn Claude Code es nennt. Geschätzt wird nichts.
 
-**Tabellen:** Ein Klick auf eine Überschrift sortiert aufsteigend (▲), der zweite absteigend (▼), der dritte stellt die alte Ordnung wieder her. Buchstaben tippen springt zum ersten passenden Eintrag,
+**Tabellen:** **Strg + A** markiert alle sichtbaren Zeilen, wo man mehrere markieren kann. Ein Klick auf eine Überschrift sortiert aufsteigend (▲), der zweite absteigend (▼), der dritte stellt die alte Ordnung wieder her. Buchstaben tippen springt zum ersten passenden Eintrag,
 zuerst in der sortierten Spalte. Bei den Abhängigkeiten bleibt die Reihenfolge, sie zeigt die Verschachtelung.
 **Suche in Texten:** **Strg + F** in jedem Textfeld, z. B. in den Fundstellen. Eingabe springt weiter, Umschalt + Eingabe zurück, Esc schließt. Ein markiertes Wort wird gleich übernommen.
 
@@ -471,7 +471,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **⚖ Vorsortieren …** (Reiter Meldungen), wenn viele Entwürfe ohne Analyse daliegen: Entwürfe markieren, klicken, dann **Lokal** oder **Mit Claude einschätzen**.
   - Die KI bekommt nur Titel, Beschreibung, Auftrag und die Zahl der Bilder. Mehrere Entwürfe gehen in eine Anfrage: lokal bis zu 8, bei Claude bis zu 20. Claude wird nur nach einer Rückfrage gefragt.
   - Ergebnis: **klein, mittel, groß** oder **unklar** (die Beschreibung reicht nicht), ein kurzer Grund und ein Weg: **nur lokal**, **lokal, Claude bei unklar** oder **gleich Claude**. Das ist eine Empfehlung, keine Ursache.
-  - ☑ wählt einen Entwurf ab oder an. Weg ändern: Zeilen markieren, oben rechts wählen. Unten steht, wie viele Anfragen an Claude es höchstens werden.
+  - ☑ wählt einen Entwurf ab oder an. Weg ändern: Zeilen markieren (Strg + A: alle), oben rechts wählen. Unten steht, wie viele Anfragen an Claude es höchstens werden.
   - Die drei Schritte sind nummeriert, der nächste ist hervorgehoben: einschätzen lassen, Weg ansehen und ändern, analysieren.
   - **▶ … Entwürfe jetzt analysieren** arbeitet alles nacheinander ab, jeden Entwurf auf seinem Weg. Nach dem Anhalten sind die übrigen markiert: noch einmal **⚖ Vorsortieren …** und Schritt 3, die Wege sind gespeichert.
   - „⚠ vermutlich dasselbe wie“ ist nur ein Hinweis, zusammengelegt wird nichts. „Komplexe Themen“ gehen immer an Claude.

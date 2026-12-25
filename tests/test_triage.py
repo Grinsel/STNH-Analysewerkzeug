@@ -310,6 +310,12 @@ class Window(AppCase):
         self.assertEqual((self.saved(0)["triage"], self.saved(2)["triage"]), ({"way": CLAUDE}, {"way": LOCAL}))
         self.assertIn("Fehler 0", self.saved(0)["desc"])
 
+    def test_ctrl_a_right_after_opening(self):
+        w = self.open()
+        self.assertTrue(w.bind("<Control-a>"))
+        w.tree.table.mark_all()
+        self.assertEqual(set(w.tree.selection()), set(self.ids))
+
     def test_sorting_by_the_tick(self):
         win = self.open()
         win.toggle([self.ids[2]])

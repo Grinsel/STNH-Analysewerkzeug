@@ -23,6 +23,7 @@ import costs
 import lang
 import places
 import steps
+import tables
 from lang import tr
 
 MARK = "VORSORTIEREN VON ENTWÜRFEN"              # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
@@ -181,7 +182,7 @@ class Window(tk.Toplevel):
         self.steps.add(f, 2).pack(fill="x")
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(2, 6))
-        ttk.Label(row, text="Klick auf ☑ wählt ab oder an. Weg ändern: Zeilen markieren, dann rechts wählen.", style="Muted.TLabel").pack(side="left")
+        ttk.Label(row, text="Klick auf ☑ wählt ab oder an. Weg ändern: Zeilen markieren (Strg + A: alle), dann rechts wählen.", style="Muted.TLabel").pack(side="left")
         self.cmb_way = ttk.Combobox(row, state="readonly", width=20, values=[tr(w) for w in WAYS])
         self.cmb_way.pack(side="right")
         self.cmb_way.bind("<<ComboboxSelected>>", lambda e: self.set_way(WAYS[self.cmb_way.current()]))
@@ -203,6 +204,7 @@ class Window(tk.Toplevel):
         self.tree.bind("<space>", lambda e: self.toggle(self.tree.selection()))
         self.raw = tk.Text(self)                             # was die KI gerade schreibt, bleibt unsichtbar
         self.bind("<Escape>", lambda e: self.destroy())
+        tables.mark_from_anywhere(self, self.tree)
         for c in chosen:
             self.tree.insert("", "end", iid=c.id)
             self.plan[c.id] = self._stored(c)

@@ -1,7 +1,7 @@
 # Dreizehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Bilder im Bugreport (G74) sind 1.76.1. Alte Fälle neu suchen (G70) ist 1.77.0.
+Ergebnis: Bilder im Bugreport (G74) sind 1.76.1. Alte Fälle neu suchen (G70) ist 1.77.0. Strg + A (G69) ist 1.78.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -78,3 +78,8 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Öffnest du währenddessen einen anderen Fall, kommen die neuen Fundstellen in den richtigen, die Analyse startet dann aber nicht. Auch „Abbrechen“ hält beides an.
 - Gehört der Fall zur anderen Fassung der Mod, wird nicht von selbst neu gesucht, sonst kämen Fundstellen aus der falschen Fassung hinein.
 - „Mit Claude analysieren“ und „Prompt kopieren“ sind wie bisher.
+**3. G69 Strg + A in Tabellen, Version 1.78.0:**
+
+- Gilt in jeder Tabelle, in der man mehrere Zeilen markieren kann. Was in einer zugeklappten Gruppe steckt oder ausgefiltert ist, bleibt unmarkiert.
+- In „Entwürfe vorsortieren“ geht es gleich nach dem Öffnen und auch, wenn zuletzt ein Knopf dran war. In Textfeldern markiert Strg + A weiter den Text.
+- Steht in der Anleitung und im Hinweis bei Schritt 2.
