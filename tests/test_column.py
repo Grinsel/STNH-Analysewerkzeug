@@ -66,6 +66,16 @@ class Layout(AppCase):
         self.assertFalse(app._hints_shown() or app._thumb_shown)
         self.assertTrue(self.whole(app.bug_tree))
 
+    def test_layout_never_ends_up_in_the_case(self):
+        """Der gespeicherte Fall ist derselbe, ob die Spalte schon angeordnet wurde oder nicht."""
+        app = self.app
+        app.txt_desc.insert("1.0", "Fehler")
+        before = app.case_data()
+        self.size(1536, 820)
+        app._fold("hints")
+        after = app.case_data()
+        self.assertEqual({k: v for k, v in after.items() if k != "when"}, {k: v for k, v in before.items() if k != "when"})
+
     def test_far_too_small_scrolls(self):
         app = self.app
         self.size(1100, 420)
