@@ -225,7 +225,7 @@ def mark_known(groups: list[Group], known: list) -> None:
     for g in groups:
         names = g.ids() | {p.key.lower(): p.key for p in g.places}
         own = [c for c in known if not c.kind]
-        found = cs.earlier(names, own, "") or [(c, []) for c in sorted(own, key=lambda c: c.status in ("", "Entwurf"))      # steht nur als Name in der Beschreibung
+        found = cs.earlier(names, own, "") or [(c, []) for c in sorted(own, key=lambda c: c.status in cs.UNSENT)      # steht nur als Name in der Beschreibung
                                                if any("_" in n and n.lower() in c.words for n in g.names)]
         g.known = f"{found[0][0].title[:60]} ({found[0][0].status or 'ohne Status'})" if found else ""
 

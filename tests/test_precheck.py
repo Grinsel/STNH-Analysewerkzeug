@@ -13,6 +13,7 @@ import batch  # noqa: E402
 import bugsearch  # noqa: E402
 import chain  # noqa: E402
 import gui  # noqa: E402
+import localtools  # noqa: E402
 import locate  # noqa: E402
 import precheck  # noqa: E402
 import scanner  # noqa: E402
@@ -329,7 +330,7 @@ class InTheTool(AppCase):
                 app._apart = apart
                 with self.assertRaises(Exception):
                     app._ollama_turn([], "m", None, None, lambda: False)
-        self.assertEqual(sent, [app.LONGEST, None])
+        self.assertEqual(sent, [app.LONGEST, 2 * localtools.ANSWER])
 
     def test_the_title_field_counts_too(self):
         app = self.app

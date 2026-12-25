@@ -2,6 +2,7 @@
 Tabellen sortieren und mit der Tastatur anspringen, für alle Listen des Werkzeugs gleich.
 
   Klick auf eine Überschrift   aufsteigend (▲), noch einmal absteigend (▼), dann wieder die Ausgangsordnung
+  Umschalt + Klick             nimmt eine weitere Spalte dazu (▲1 ▼2): erst nach der einen, bei Gleichem nach der anderen
   Buchstaben tippen            springt zum ersten Eintrag, der so beginnt; mehrere schnell getippte zählen zusammen („th_“), derselbe noch einmal geht weiter
   Strg + A                     markiert alle sichtbaren Zeilen, wo man mehrere markieren kann
 
@@ -17,9 +18,11 @@ import weakref
 from tkinter import ttk
 
 import lang
+import tips
 from lang import tr
 
 LAST = "last"                                               # Zeilen mit dieser Marke bleiben am Ende
+MOST = 3                                                    # Spalten, nach denen zugleich sortiert wird
 PAUSE = 1.0                                                 # Sekunden, bis neu getippt statt weitergetippt wird
 DATE = re.compile(r"(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d\d))?")
 NUMBER = re.compile(r"([+-]?\d+(?:[.,]\d+)?)\s*(KB|MB|GB|%)?")
@@ -57,10 +60,26 @@ def turn(col: str, now: tuple[str, bool] | None, home: tuple[str, bool] | None =
     return home if now[1] else (col, True)
 
 
+def turn_more(keys: list[tuple[str, bool]], col: str, home: tuple[str, bool] | None = None) -> list[tuple[str, bool]]:
+    """Umschalt + Klick: Die Spalte kommt dazu, dreht sich beim zweiten Mal um und fällt beim dritten wieder weg."""
+    out = list(keys)
+    n = next((i for i, (c, _) in enumerate(out) if c == col), None)
+    if n is None:
+        return (out + [(col, False)])[:MOST] if len(out) < MOST else out[:-1] + [(col, False)]
+    if out[n][1] and len(out) > 1:
+        del out[n]
+    else:
+        out[n] = (col, not out[n][1])
+    return out
+
+
 class Table:
+    HINT = "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“."
+
     def __init__(self, tree: ttk.Treeview, sort: bool = True):
         """sort=False: nur Springen, z. B. bei den Abhängigkeiten, deren Reihenfolge die Verschachtelung zeigt."""
-        self.tree, self.now, self.own = tree, None, None     # own: eigene Sortierung der Seite, bekommt die Spalte
+        self.tree, self.keys, self.own = tree, [], None      # keys: (Spalte, absteigend), die wichtigste zuerst. own: eigene Sortierung der Seite, bekommt (Spalte, dazunehmen?)
+        self.home: tuple[str, bool] | None = None            # Ausgangsordnung einer Seite, None = wie die Liste gefüllt wurde
         self.has_names = "tree" in str(tree.cget("show"))
         self.cols = (["#0"] if self.has_names else []) + list(tree["columns"])
         self.main = "#0" if self.has_names else next((c for c in tree["columns"] if tree.tk.getboolean(tree.column(c, "stretch"))), self.cols[0])      # dort sucht das Springen
@@ -70,6 +89,10 @@ class Table:
             for c in self.cols:
                 tree.heading(c, command=lambda c=c: self.click(c))
             self._insert, tree.insert = tree.insert, self.insert
+            tag = f"Table{id(self)}"                         # vor allem anderen: Mit Umschalt markiert Tk nur Zeilen, der Befehl der Überschrift kommt nie an
+            tree.bindtags((tag, *tree.bindtags()))
+            tree.bind_class(tag, "<Shift-ButtonPress-1>", self._more)
+            tips.HeadTip(tree, tag, self.HINT)
         tree.bind("<Key>", self.key, add="+")
         for seq in ("<Control-a>", "<Control-A>"):
             tree.bind(seq, lambda e: self.mark_all())
@@ -77,6 +100,16 @@ class Table:
         _all.add(self)
 
     # ---------- Sortieren ----------
+    @property
+    def now(self) -> tuple[str, bool] | None:
+        """Die wichtigste Ordnung."""
+        return self.keys[0] if self.keys else None
+
+    def step(self, col: str, more: bool = False):
+        """Ordnung nach einem Klick, ohne die Zeilen anzufassen."""
+        self.keys = turn_more(self.keys, col, self.home) if more and self.keys else [x for x in [turn(col, self.now if len(self.keys) < 2 or self.now[0] != col else None, self.home)] if x]
+        self.arrow()
+
     def insert(self, parent, index, iid=None, **kw):
         """Merkt sich die Ausgangsordnung und sortiert nach dem Füllen von selbst wieder."""
         if not parent and not self.tree.get_children():
@@ -87,24 +120,32 @@ class Table:
             self._job = self.tree.after_idle(self.apply)
         return row
 
-    def click(self, col: str):
+    def _more(self, e):
+        """Umschalt + Klick auf eine Überschrift. Auf den Zeilen erweitert er weiter die Auswahl."""
+        if self.tree.identify_region(e.x, e.y) != "heading":
+            return None
+        n = int(self.tree.identify_column(e.x)[1:] or 0)
+        self.click("#0" if n == 0 else self.tree["columns"][n - 1], more=True)
+        return "break"
+
+    def click(self, col: str, more: bool = False):
         self.tree.focus_set()                               # danach darf gleich getippt werden
         if self.own:
-            self.own(col)
+            self.own(col, more)
             return
-        self.now = turn(col, self.now)
-        self.arrow()
+        self.step(col, more)
         self.apply()
 
     def show(self, now: tuple[str, bool] | None):
         """Für Seiten mit eigener Sortierung: Pfeil setzen."""
-        self.now = now
+        self.keys = [now] if now else []
         self.arrow()
 
     def arrow(self):
         for c in self.cols:
             de = next((t for w, col, t in reversed(lang._heads) if w is self.tree and str(col) == c), "")
-            mark = (" ▼" if self.now[1] else " ▲") if self.now and self.now[0] == c else ""
+            at = next((n for n, (col, _) in enumerate(self.keys) if col == c), None)
+            mark = "" if at is None else (" ▼" if self.keys[at][1] else " ▲") + (str(at + 1) if len(self.keys) > 1 else "")
             self.tree.tk.call(self.tree._w, "heading", c, "-text", tr(de) + mark)       # an lang vorbei, der Pfeil gehört nicht zum Text
 
     def text(self, row: str, col: str) -> str:
@@ -124,8 +165,7 @@ class Table:
 
     def _sort(self, parent: str, rows):
         rows = sorted(rows, key=lambda i: self._order.get(i, 0))
-        if self.now:
-            col, down = self.now
+        for col, down in reversed(self.keys):               # erst nach der unwichtigsten: Gleiches behält beim nächsten Durchgang seine Reihenfolge
             cells = {i: self.text(i, col) for i in rows}
             stay = [i for i in rows if self.tree.tag_has(LAST, i)]
             full = [i for i in rows if cells[i].strip() not in NOTHING and i not in stay]

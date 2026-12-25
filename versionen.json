@@ -1,5 +1,118 @@
 [
  {
+  "version": "1.87.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Tabellen lassen sich nach mehreren Spalten sortieren: Umschalt + Klick auf eine weitere Überschrift nimmt sie dazu. Die Überschriften zeigen Reihenfolge und Richtung, zum Beispiel ▲1 und ▼2."
+  ],
+  "en": [
+   "Tables can be sorted by several columns: Shift + click on another heading adds it. The headings show order and direction, for example ▲1 and ▼2."
+  ],
+  "fi": [
+   "Taulukoita voi lajitella usean sarakkeen mukaan: Vaihto + napsautus toiseen otsikkoon lisää sen. Otsikot näyttävät järjestyksen ja suunnan, esimerkiksi ▲1 ja ▼2."
+  ]
+ },
+ {
+  "version": "1.86.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Große Fälle in mehreren Schritten: Hat der Auftrag mehrere Punkte, bearbeitet die lokale KI jeden einzeln mit den passenden Fundstellen und fasst am Ende zusammen. Vorher siehst du die Schritte und kannst sie ändern.",
+   "Jedes Zwischenergebnis ist sofort gespeichert, nach einem Abbruch oder Neustart geht es beim nächsten Schritt weiter. Unklare Punkte stehen als solche in der Zusammenfassung."
+  ],
+  "en": [
+   "Large cases in several steps: if the task has several points, the local AI works on each one separately with the matching findings and sums up at the end. You see the steps first and can change them.",
+   "Every interim result is saved at once, after a cancel or restart it continues with the next step. Unclear points are named as such in the summary."
+  ],
+  "fi": [
+   "Suuret tapaukset useassa vaiheessa: jos tehtävässä on useita kohtia, paikallinen tekoäly käsittelee jokaisen erikseen sopivilla löydöksillä ja kokoaa lopuksi. Näet vaiheet ensin ja voit muuttaa niitä.",
+   "Jokainen välitulos tallennetaan heti, keskeytyksen tai uudelleenkäynnistyksen jälkeen jatketaan seuraavasta vaiheesta. Epäselvät kohdat mainitaan yhteenvedossa."
+  ]
+ },
+ {
+  "version": "1.85.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Sprachübersicht ohne KI: Bei Textfehlern steht in den Fundstellen, wie viele Texte des Events in jeder Sprache noch englisch sind oder fehlen, und wie viele das Skript nennt.",
+   "„🌐 Sprachlücken …“ über den Fundstellen legt eine Datei mit den Lücken für den Bugreport an. Die lokale KI kann sie auf Wunsch übersetzen, ungeprüfte Übersetzungen sind gekennzeichnet."
+  ],
+  "en": [
+   "Language overview without AI: for text bugs, the findings show how many texts of the event are still English or missing in each language, and how many the script refers to.",
+   "\"🌐 Language gaps …\" above the findings creates a file with the gaps for the bug report. The local AI can translate them on request, unreviewed translations are marked."
+  ],
+  "fi": [
+   "Kielikatsaus ilman tekoälyä: tekstivirheissä löydökset näyttävät, montako tapahtuman tekstiä on kussakin kielessä vielä englanniksi tai puuttuu, ja moneenko skripti viittaa.",
+   "Löydösten yläpuolella \"🌐 Kieliaukot …\" luo aukoista tiedoston virheraporttiin. Paikallinen tekoäly voi pyynnöstä kääntää ne, tarkistamattomat käännökset on merkitty."
+  ]
+ },
+ {
+  "version": "1.84.2",
+  "datum": "25.12.2026",
+  "de": [
+   "Nach dem Zusammenlegen von Entwürfen zeigt der Testplan auf den Hauptfall."
+  ],
+  "en": [
+   "After merging drafts, the test plan points to the main case."
+  ],
+  "fi": [
+   "Luonnosten yhdistämisen jälkeen testisuunnitelma viittaa päätapaukseen."
+  ]
+ },
+ {
+  "version": "1.84.1",
+  "datum": "25.12.2026",
+  "de": [
+   "Bugreport: Auch Bilder, die du später in der Fehlersuche anhängst, kommen von selbst dazu, bis du die Liste dort selbst änderst."
+  ],
+  "en": [
+   "Bug report: pictures you attach later in the bug search are also added by themselves, until you change the list there yourself."
+  ],
+  "fi": [
+   "Virheraportti: myös myöhemmin virheenhakuun liittämäsi kuvat lisätään itsestään, kunnes muutat luetteloa siellä itse."
+  ]
+ },
+ {
+  "version": "1.84.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Neuer Status „bereit“ zwischen „Entwurf“ und „gemeldet“, für fertige Berichte, die nur noch ins Forum müssen. Mit dem Link zum Beitrag wird daraus von selbst „gemeldet“."
+  ],
+  "en": [
+   "New status \"ready\" between \"draft\" and \"reported\", for finished reports that only need to be posted. With the link to the post it becomes \"reported\" by itself."
+  ],
+  "fi": [
+   "Uusi tila \"valmis\" luonnoksen ja ilmoitetun välissä, valmiille raporteille, jotka pitää enää lähettää. Viestin linkin myötä siitä tulee itsestään \"ilmoitettu\"."
+  ]
+ },
+ {
+  "version": "1.83.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Deutscher und englischer Titel sind jetzt getrennt: In deinen Listen steht immer dein eigener, im Bericht und im Forum der englische. Die Suche findet beide."
+  ],
+  "en": [
+   "Your own title and the English one are now separate: your lists always show your own, the report and the forum use the English one. The search finds both."
+  ],
+  "fi": [
+   "Oma otsikkosi ja englanninkielinen ovat nyt erillään: luetteloissa näkyy aina omasi, raportissa ja foorumilla englanninkielinen. Haku löytää molemmat."
+  ]
+ },
+ {
+  "version": "1.82.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Lange Fälle gehen jetzt so gekürzt an die lokale KI, dass sie in ihren Kontext passen. Beschreibung, Befunde, Vorprüfung und die Texte des genannten Events bleiben drin. Was fehlt, steht in der Statuszeile.",
+   "Hat Ollama vom Fall fast nichts gelesen, sagt das Werkzeug das jetzt, statt „Belege fehlen“ zu melden."
+  ],
+  "en": [
+   "Long cases are now shortened for the local AI so that they fit its context. Description, findings, pre-check and the texts of the named event stay in. The status line says what is missing.",
+   "If Ollama read almost nothing of the case, the tool now says so instead of reporting \"evidence missing\"."
+  ],
+  "fi": [
+   "Pitkät tapaukset lyhennetään nyt paikalliselle tekoälylle niin, että ne mahtuvat sen kontekstiin. Kuvaus, löydökset, esitarkistus ja nimetyn tapahtuman tekstit säilyvät. Tilarivi kertoo, mitä puuttuu.",
+   "Jos Ollama ei lukenut tapauksesta juuri mitään, työkalu kertoo sen nyt eikä ilmoita \"todisteet puuttuvat\"."
+  ]
+ },
+ {
   "version": "1.81.1",
   "datum": "25.12.2026",
   "de": [

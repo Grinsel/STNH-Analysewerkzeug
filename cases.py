@@ -31,7 +31,8 @@ def result_of(analysis: str, verdict: str) -> str:
     return "" if not analysis else {"BESTÄTIGT": "belegt", "KORRIGIERT": "Claude"}.get(verdict, "unklar")
 
 
-STATUS = ("Entwurf", "gemeldet", "bestätigt", "behoben", "abgelehnt")
+STATUS = ("Entwurf", "bereit", "gemeldet", "bestätigt", "behoben", "abgelehnt")
+UNSENT = ("", *STATUS[:2])               # noch nicht im Forum. bereit = der Bericht ist fertig und muss nur noch eingefügt werden
 DISCORD_LINK = re.compile(r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/channels/\d+/\d+(?:/\d+)?/?")
 
 
@@ -102,6 +103,7 @@ class Case:
     way: str = ""               # empfohlener oder selbst gewählter Weg, siehe WAYS
     why: str = ""
     wait: str = ""              # siehe WAITS
+    forum: str = ""             # englischer Titel im Forum, leer = wie title
     into: str = ""              # Titel des Hauptfalls, in dem dieser aufgegangen ist (merge.py)
     words: frozenset = frozenset()                          # Wörter mit Unterstrich aus Titel und Beschreibung, klein: mögliche Schlüssel
 
@@ -115,11 +117,26 @@ class Case:
         return f"{m.group(3)}.{m.group(2)}.{m.group(1)}" if m else self.id
 
 
+def titles(rep: dict) -> tuple[str, str]:
+    """(eigener Titel, englischer für das Forum) aus dem Bugreport eines Falls. Vor 1.83.0 ersetzte die Übersetzung den eigenen, er steht dann in „german“."""
+    fields, german = rep.get("vars", {}), rep.get("german")
+    own, forum = str(fields.get("title") or ""), str(fields.get("title_en") or "")
+    before = str(german.get("title") or "").strip() if isinstance(german, dict) else ""
+    return (before, own) if before and own.strip() and not forum and before != own.strip() else (own, forum)
+
+
+def shots_own(rep: dict, images: list[str]) -> bool:
+    """Hat der Tester die Bilder im Bugreport selbst geändert? Vor 1.84.1 stand das nicht im Fall: Weicht die Liste von der Fehlersuche ab, gilt sie als geändert."""
+    if isinstance(rep.get("shots_own"), bool):
+        return rep["shots_own"]
+    return bool(rep.get("shots_used") or rep.get("shots")) and set(rep.get("shots", [])) != set(images)
+
+
 def case_names(d: dict) -> dict[str, str]:
     """Worum geht es im Fall? Nur ausdrücklich Genanntes, nicht jeder Treffer der Suche."""
     rep = d.get("bugreport", {})
     fields, texts = rep.get("vars", {}), rep.get("txt", {})
-    said = "\n".join(str(x) for x in (d.get("desc", ""), d.get("terms", ""), fields.get("title", ""), fields.get("recent_event", "")))
+    said = "\n".join(str(x) for x in (d.get("desc", ""), d.get("terms", ""), *titles(rep), fields.get("recent_event", "")))
     names = bugsearch.find_event_ids(said) + bugsearch.find_debug_keys(said)
     names += [h["key"] for h in d.get("hits", []) if h.get("art") == "Objekt"]
     if str(fields.get("what_where", "")).startswith("localisation/"):       # Textkorrekturen: „- `KEY` – …“
@@ -142,7 +159,7 @@ def select(known: list[Case], status: str, text: str = "", archive: bool = True,
     """Filter der Übersicht: Status, Suchtext (alle Wörter in Titel, Event oder Schlüssel) und Archiv."""
     words = text.lower().split()
     return [c for c in known if (status == every or c.status == ("" if status == none else status)) and (archive or not c.archived)
-            and all(w in f"{c.title} {' '.join(c.names.values())} {c.id}".lower() for w in words)]
+            and all(w in f"{c.title} {c.forum} {' '.join(c.names.values())} {c.id}".lower() for w in words)]
 
 
 def write_fields(f: Path, **fields) -> bool:
@@ -206,7 +223,8 @@ class CaseIndex:
             stamp = f.stat().st_mtime_ns
             if self._seen.get(f, (None,))[0] != stamp:
                 d = json.loads(f.read_text(encoding="utf-8"))
-                title = d.get("bugreport", {}).get("vars", {}).get("title") or d.get("title") or f.stem
+                own, forum = titles(d.get("bugreport", {}))
+                title = own or d.get("title") or f.stem
                 what = str(d.get("bugreport", {}).get("vars", {}).get("what_where", ""))
                 self._seen[f] = (stamp, Case(f.stem, title, d.get("status", ""), d.get("link", ""), d.get("verdict", ""),
                                              case_names(d), f,
@@ -214,8 +232,8 @@ class CaseIndex:
                                              case_files(d), what.startswith("localisation/"),
                                              d.get("bugreport", {}).get("edition", ""),
                                              result=d["result"] if d.get("result") in RESULTS else result_of(d.get("analysis", ""), d.get("verdict", "")),
-                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", ""),
-                                             into=str(d["merged_into"].get("title", "")) if isinstance(d.get("merged_into"), dict) else "", words=_words(f"{title}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
+                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", ""), forum=forum,
+                                             into=str(d["merged_into"].get("title", "")) if isinstance(d.get("merged_into"), dict) else "", words=_words(f"{title}\n{forum}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None
         return self._seen[f][1]
@@ -228,7 +246,7 @@ class CaseIndex:
 def earlier(names: dict[str, str], cases: list[Case], own_id: str) -> list[tuple[Case, list[str]]]:
     """Andere Fälle zum selben Event oder Schlüssel, gemeldete zuerst, dann neueste."""
     found = [(c, [names[n] for n in names if n in c.names]) for c in cases if c.id != own_id]
-    return sorted((x for x in found if x[1]), key=lambda x: x[0].status in ("", "Entwurf"))
+    return sorted((x for x in found if x[1]), key=lambda x: x[0].status in UNSENT)
 
 
 def earlier_text(found: list[tuple[Case, list[str]]], limit: int = 3) -> str:
@@ -244,7 +262,7 @@ def more_cases(n: int) -> str:
 
 def delete_question(cases: list[Case], limit: int = 10, more: dict[str, str] | None = None) -> str:
     """Rückfrage vor dem Löschen: Titel aller Fälle, mit deutlicher Warnung bei gemeldeten."""
-    known = [c for c in cases if c.link or c.status not in ("", "Entwurf")]
+    known = [c for c in cases if c.link or c.status not in UNSENT]
     lines = ["Diese Fälle in den Papierkorb legen?", ""]
     lines += [f"• {c.day} – {c.title[:70]}{(more or {}).get(c.id, '')}" + (f"  [{tr(c.status)}]" if c.status else "") for c in cases[:limit]]
     lines += [more_cases(len(cases) - limit)] if len(cases) > limit else []

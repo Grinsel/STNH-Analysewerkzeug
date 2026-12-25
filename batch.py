@@ -29,7 +29,7 @@ def split(chosen: list[cs.Case], engine: str, edition: str) -> tuple[list[cs.Cas
     """(die drankommen, übersprungene mit Grund). Älteste zuerst."""
     todo, skipped = [], []
     for c in sorted(chosen, key=lambda c: c.id):
-        why = ("ist ein Vorschlag" if c.kind else "liegt im Archiv" if c.archived else "schon gemeldet" if c.status not in ("", "Entwurf") else
+        why = ("ist ein Vorschlag" if c.kind else "liegt im Archiv" if c.archived else "schon gemeldet" if c.status not in cs.UNSENT else "schon bereit zum Melden" if c.status == cs.STATUS[1] else
                "gehört zur anderen Fassung der Mod" if c.edition and c.edition != edition else
                "keine Beschreibung" if not c.described else
                "komplexes Thema, nur mit Claude" if c.hard and engine == "ollama" else "")

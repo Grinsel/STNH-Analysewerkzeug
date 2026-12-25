@@ -41,7 +41,7 @@ def draft(f: Path) -> dict | None:
     """Was die KI von einem Entwurf zu sehen bekommt."""
     try:
         d = json.loads(f.read_text(encoding="utf-8"))
-        title = d.get("bugreport", {}).get("vars", {}).get("title") or d.get("title") or ""
+        title = cs.titles(d.get("bugreport", {}))[0] or d.get("title") or ""
         pics = {str(p) for p in [*d.get("images", []), *d.get("bugreport", {}).get("shots", [])] if p}
         return {"id": f.stem, "title": str(title), "desc": str(d.get("desc", "")).strip(), "task": str(d.get("task", "")).strip(), "pics": len(pics)}
     except (OSError, ValueError, AttributeError, TypeError):

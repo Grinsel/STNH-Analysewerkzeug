@@ -28,7 +28,7 @@ from lang import tr
 
 OLD = "ℹ Dieser Fall wurde zusammengelegt. Alles darunter ist davor entstanden. Bitte neu suchen und neu analysieren."
 OLD_CHECK = "## VORPRÜFUNG (vor dem Zusammenlegen, veraltet)"      # ohne die gültige Überschrift sucht „Lokal analysieren“ von selbst neu
-OWN_PC = ("title", "mod_version", "game_version", "save_start_version", "system", "gpu", "ram", "map", "game_mode", "area")      # Unterschiede hier sagen nichts über den Fehler
+OWN_PC = ("title", "title_en", "mod_version", "game_version", "save_start_version", "system", "gpu", "ram", "map", "game_mode", "area")      # Unterschiede hier sagen nichts über den Fehler
 LISTS = (("shots", "Bilder"), ("saves", "Spielstände"), ("files", "Dateien"))
 
 
@@ -105,7 +105,7 @@ def joined(main: str, data: dict[str, dict], titles: dict[str, str], files, when
         for k, v in other.get("vars", {}).items():
             if not str(v).strip() or _flat(str(fields.get(k, ""))) == _flat(str(v)):
                 continue
-            if not str(fields.get(k, "")).strip() and k != "title":
+            if not str(fields.get(k, "")).strip() and k not in ("title", "title_en"):
                 fields[k] = v
             elif k not in OWN_PC:
                 differs.append(f"{NAMES.get(k, k)}: {v}")
@@ -122,10 +122,11 @@ def joined(main: str, data: dict[str, dict], titles: dict[str, str], files, when
     # Bilder, Spielstände, Dateien
     d["images"] = d.get("images", []) + find.join(main, d.get("images", []), [(i, x.get("images", []) + [x.get("image", "")]) for i, x in rest])
     reports = {i: x.get("bugreport", {}) for i, x in data.items()}
-    if any(r.get("shots_used") or r.get("shots") for r in reports.values()):      # sonst kommen die Bilder der Fehlersuche ohnehin von selbst
-        shots = {i: r.get("shots", []) if r.get("shots_used") or r.get("shots") else data[i].get("images", []) for i, r in reports.items()}
+    own = {i: cs.shots_own(r, data[i].get("images", [])) for i, r in reports.items()}
+    rep["shots_own"] = any(own.values())
+    if rep["shots_own"] or any(r.get("shots") for r in reports.values()):          # sonst kommen die Bilder der Fehlersuche ohnehin von selbst
+        shots = {i: r.get("shots", []) if own[i] else list(dict.fromkeys(r.get("shots", []) + data[i].get("images", []))) for i, r in reports.items()}
         rep["shots"] = shots[main] + find.join(main, shots[main], [(i, shots[i]) for i, _ in rest])
-        rep["shots_used"] = True
     mine = rep.get("saves", [])
     extra = find.join(main, mine, [(i, reports[i].get("saves", [])) for i, _ in rest])
     links = {str(p): link for i, _ in rest for x, link in (reports[i].get("save_links") or {}).items() if (p := find.real(i, x)) and str(p) in extra}
@@ -140,6 +141,7 @@ def joined(main: str, data: dict[str, dict], titles: dict[str, str], files, when
         d["ctx"] = OLD + "\n\n" + d["ctx"].removeprefix(OLD).lstrip().replace(precheck.HEAD, OLD_CHECK)
     if isinstance(d.get("triage"), dict):
         d["triage"] = {k: v for k, v in d["triage"].items() if k not in ("same", "wait")}
+    d.pop("stages", None)                                    # Beschreibung und Auftrag sind andere
     d["merged"] = [*d.get("merged", []), *({"id": i, "title": titles.get(i, ""), "when": when or time.strftime("%Y-%m-%d %H:%M")} for i, _ in rest)]
     return d
 
@@ -201,13 +203,19 @@ def run(app, main: str, group: list[cs.Case]) -> str:
     for c in rest:
         cs.write_fields(c.file, merged_into={"id": main, "title": by[main].title})
     app.to_archive([c.file for c in rest])
+    note = ""
+    try:
+        moved = app.plan_points_to([c.id for c in rest], main)
+        note = "" if not moved else " Im Testplan zeigt 1 Punkt jetzt auf den Hauptfall." if moved == 1 else f" Im Testplan zeigen {moved} Punkte jetzt auf den Hauptfall."
+    except OSError as exc:
+        note = f" Der Testplan ließ sich nicht ändern: {exc}"
     if was_open in by:
         app._load_case(by[main].file)
     app.activity.note("Fall", f"zusammengelegt: {', '.join(c.id for c in rest)} -> {main}")
     app.refresh_cases()
     app.cases_page.fill()
     app.cases_page.tree.selection_set([main] if main in app.cases_page.shown else [])
-    app.var_info.set(f"{len(by)} Entwürfe zusammengelegt. Bitte den Hauptfall neu suchen und analysieren, „Lokal analysieren“ macht beides. Die anderen liegen im Archiv.")
+    app.var_info.set(f"{len(by)} Entwürfe zusammengelegt. Bitte den Hauptfall neu suchen und analysieren, „Lokal analysieren“ macht beides. Die anderen liegen im Archiv." + note)
     return ""
 
 

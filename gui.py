@@ -53,6 +53,7 @@ import errorlog
 import ingame
 import journal
 import lang
+import langgaps
 import localtools
 import locate
 import modnews
@@ -69,6 +70,7 @@ import settings
 import similar
 import steps
 import suggest
+import stages
 import sweep
 import tables
 import testplan
@@ -83,7 +85,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.81.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.87.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -514,7 +516,9 @@ class App(tk.Tk):
         self._apart = False                                                  # läuft gerade eine Anfrage ohne Fall?
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
+        self._gaps_shown = (False, False)                                    # stehen „Kommentar übersetzen“ und „Sprachlücken“ gerade da?
         self._then = None                                                    # was nach der laufenden Suche von selbst weitergeht: (Fall, Aufruf)
+        self._stages, self._stage_ctx = {}, ""                               # großer Fall: Stand der Schritte (stages.py)
         self._merged, self._merged_into = [], {}                             # zusammengelegt: was hier aufging, worin dieser Fall aufging (merge.py)
         self._auto_terms = ""                                                # Suchbegriffe, wie sie das Werkzeug zuletzt gebildet hat
         self.bug_hits: list[bugsearch.Hit] = []
@@ -1174,6 +1178,7 @@ class App(tk.Tk):
         self.bug_nb.pack(fill="both", expand=True)
         tip(ttk.Button(right, text="⧉", width=3, command=self.own_window), "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").place(
             in_=self.bug_nb, relx=1, y=0, anchor="ne")
+        self.btn_gaps = ttk.Button(right, text="🌐 Sprachlücken …", style="Small.TButton", command=lambda: langgaps.Window(self))      # erst zu sehen, wenn es welche gibt
         self.btn_comment = tip(ttk.Button(right, text="💬 Kommentar übersetzen", style="Small.TButton", command=self.translate_comments),
                                "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen")      # nur zu sehen, wenn es welche gibt
         self.txt_bug_ctx = self._textbox(self.bug_nb)
@@ -1435,6 +1440,12 @@ class App(tk.Tk):
                 self.btn_comment.place(in_=self.bug_nb, relx=1, x=-int(50 * self.scale), y=int(4 * self.scale), anchor="ne")
             else:
                 self.btn_comment.place_forget()
+        if (want, gaps := langgaps.HEAD in self._bug_ctx_text) != self._gaps_shown:
+            self._gaps_shown = (want, gaps)
+            if gaps:                                         # links neben „Kommentar übersetzen“, sonst an dessen Stelle
+                self.btn_gaps.place(in_=self.bug_nb, relx=1, x=-int(50 * self.scale) - (self.btn_comment.winfo_reqwidth() + int(6 * self.scale) if want else 0), y=int(4 * self.scale), anchor="ne")
+            else:
+                self.btn_gaps.place_forget()
         if self.lbl_title.cget("text") != (guess := self.guessed_title()):
             self.lbl_title.configure(text=guess)
         if not self._busy:
@@ -1769,8 +1780,8 @@ class App(tk.Tk):
         if old is not None:
             self.visible = [f for f in self.visible if self._scan_id(f) not in old]
         self.visible.sort(key=lambda f: (STATUS_INFO[f.status][3], f.file, f.line))
-        if self.tree.table.now:
-            self._sort_visible(*self.tree.table.now)
+        for col, down in reversed(self.tree.table.keys):
+            self._sort_visible(col, down)
         self._fill_tree()
         if self._loc_hint:
             self._loc_hint.update_for(len(self.visible), without)
@@ -1782,10 +1793,10 @@ class App(tk.Tk):
                              values=(tr(self._status_label(f.status)), f.key, tr(f.kategorie), tr(self.ingame.get(f.key, ("",))[0]), self.ingame_save.get(f.key, ""),
                                      f"{f.file} : {f.line}"))
 
-    def sort_by(self, col):
+    def sort_by(self, col, more: bool = False):
         """Aufsteigend, absteigend, dann wieder nach Status und Datei. Die Auswahl bleibt."""
         chosen = {id(f) for f in self.selected()}
-        self.tree.table.show(tables.turn(col, self.tree.table.now))
+        self.tree.table.step(col, more)
         self.apply_filter()
         if again := [str(i) for i, f in enumerate(self.visible[:20000]) if id(f) in chosen]:
             self.tree.selection_set(again)
@@ -2417,8 +2428,9 @@ class App(tk.Tk):
             f"**Version:** {self.version}" if self.version else "",
         ]).strip()
 
-    def analyse_bug(self, engine: str, review: str | None = None, ready: bool = False, searched: bool = False):
-        """review: Prüfer, None = wie eingestellt, leer = ohne Gegenprüfung.
+    def analyse_bug(self, engine: str, review: str | None = None, ready: bool = False, searched: bool = False, steps: dict | None = None):
+        """steps: Schritte eines großen Falls (stages.py), None = noch nicht gefragt, leer = alles in einer Anfrage.
+        review: Prüfer, None = wie eingestellt, leer = ohne Gegenprüfung.
         ready: Die lokale Analyse gibt es schon, nur Claudes Prüfung fehlt noch, weil das Kontingent leer war.
         searched: Gerade wurde neu gesucht. Fehlt die Vorprüfung trotzdem, geht es ohne sie weiter."""
         desc = self.txt_desc.get("1.0", "end").strip()
@@ -2451,6 +2463,11 @@ class App(tk.Tk):
             if self._busy:
                 self._then = (self.case_id(), lambda: self.analyse_bug(engine, review, ready, searched=True))
                 self.var_info.set("Den Fundstellen fehlt die Vorprüfung: Es wird neu gesucht, danach beginnt die Analyse.")
+                return
+        if engine == "ollama" and steps is None and not self.batch and not ready:
+            state = stages.fresh(desc, self.var_task.get().strip(), self._stages)
+            if len(state["steps"]) > 1:
+                stages.Window(self, state, lambda got: self.analyse_bug(engine, review, ready, searched, got or {}))
                 return
         no_check = "Ohne Gegenprüfung: Es ist kein lokales Modell da. Soll geprüft werden, wähle als Prüfer Claude." if engine == "claude" and review_on and rev_engine == "ollama" and no_local else ""
         review_on = review_on and not no_check
@@ -2504,6 +2521,9 @@ class App(tk.Tk):
                               "Hinweis: Kein Event und keine Auslösekette gefunden – besser den Schlüssel aus dem "
                               "Debug-Tooltip ergänzen oder Claude nehmen.")
 
+        current, start, seen = [prompt], [0], [evidence]     # Anfrage, Suchschritte davor und Belege des laufenden Schritts (bei kleinen Fällen: des ganzen Falls)
+        if steps:
+            rounds = 1                                       # eine Überarbeitung in einer einzigen Anfrage verlöre die Teilergebnisse
         no_place = "error.log und game.log" if self.report_page.multiplayer else "den Schlüssel aus dem Debug-Tooltip im Spiel"
 
         text_issue = chain.is_text_issue(desc, task, ctx)
@@ -2516,11 +2536,11 @@ class App(tk.Tk):
 
         def claims(analysis: str) -> list[str]:
             searched = [step for name, step in self._looks if name == "suche"] if look else None
-            return chain.check_claims(self.search, analysis, evidence + self._looked, searched)
+            return chain.check_claims(self.search, analysis, "\n".join(seen) + self._looked, searched)
 
         def enough(analysis: str) -> bool:
             """Zählt die Antwort der lokalen KI? Ohne nachzusehen nur bei einem Textfehler, dessen Beleg schon dasteht."""
-            return bool(self._looks) or (shown and not claims(analysis))
+            return len(self._looks) > start[0] or (shown and not claims(analysis))
 
         def guessed(why: str) -> str:
             return f"### Belege fehlen\n- Es fehlt: {why}\n- Als Nächstes prüfen: " + (", ".join(places[:4]) or no_place)
@@ -2541,7 +2561,7 @@ class App(tk.Tk):
             return f"\n\n## Selbst nachgesehen (Ergebnisse der Werkzeuge, verlässlich)\n{text}\n" if text else ""
 
         def again(complete, analysis: str, objections: str, must: bool = True) -> str:
-            return ask(complete, bugsearch.build_revision_prompt(prompt + looked(), analysis, objections), must)
+            return ask(complete, bugsearch.build_revision_prompt(current[0] + looked(), analysis, objections), must)
 
         def checked(complete, analysis: str) -> str:
             """Antwort der lokalen KI ohne KI prüfen; bei erfundenen Belegen einmal lokal nachbessern lassen."""
@@ -2566,6 +2586,36 @@ class App(tk.Tk):
                 analysis = guessed("eine Skriptzeile, die die Ursache zeigt. Die lokale KI hat auch auf Nachfrage keine genannt.")
             self.jlog("Prüfung ohne KI", "\n".join(f"- {c}" for c in self._claims) or "- keine Beanstandung mehr", case=case, title=title)
             return analysis
+
+        def in_steps(complete) -> str:
+            """Jeden offenen Punkt einzeln bearbeiten und sofort speichern, dann alles zusammenführen."""
+            put = lambda s: self.q.put(("ai_chunk", s))
+            todo, total = steps["steps"], len(steps["steps"])
+            whole = task
+            self.q.put(("callback", lambda st=json.loads(json.dumps(steps)): stages.keep(self, case, st)))       # auch geänderte Punkte überleben einen Abbruch
+            for n, s in enumerate(todo, 1):
+                put(f"\n\n═══ Schritt {n} von {total} ═══\n{s['text']}\n\n")
+                if s.get("answer"):
+                    put(s["answer"] + "\n")
+                    continue
+                self.q.put(("info", f"Schritt {n} von {total}: {s['text'][:80]} …"))
+                if self.search is None:
+                    self._ensure_index(*step_paths)
+                part = stages.findings(self.search, saves + self._stage_ctx, s["text"])
+                seen[:], start[0] = [evidence, part], len(self._looks)
+                current[0] = bugsearch.build_bug_prompt(desc, part, with_tools=False, task=stages.about(s["text"], n, total, whole), look=look, part=True)
+                answer = checked(complete, ask(complete, current[0]))
+                gap = bugsearch.missing_evidence(answer)
+                s.update(answer=gap or answer, state=stages.UNCLEAR if gap else stages.DONE)
+                self.q.put(("callback", lambda st=json.loads(json.dumps(steps)): stages.keep(self, case, st)))
+            put("\n\n═══ Zusammenfassung ═══\n")
+            self.q.put(("info", "Führe die Ergebnisse zusammen …"))
+            final = stages.join(desc, todo, lambda pr: complete(engine, pr))
+            put("\n\n═══ Ergebnis ═══\n" + final)
+            seen.extend(s["answer"] for s in todo)           # ihre Belege sind schon geprüft
+            current[0], self._claims = prompt, [] if bugsearch.missing_evidence(final) else claims(final)
+            self.q.put(("callback", lambda st=json.loads(json.dumps(steps)) | {"done": True}: stages.keep(self, case, st)))
+            return final
 
         def claude_may(why: str) -> bool:
             """Darf der Fall jetzt weiter an Claude? Gefragt wird erst hier, weil es vorher niemand weiß."""
@@ -2632,7 +2682,7 @@ class App(tk.Tk):
                 put(f"({blind})\n\n")
             if review_on:
                 put("═══ Analyse ═══\n")
-            analysis = have or checked(complete, ask(complete, prompt))
+            analysis = have or (in_steps(complete) if steps else checked(complete, ask(complete, prompt)))
             if have:
                 put(have)
             no_cause = lambda: engine == "ollama" and not self._replaced and bugsearch.missing_evidence(analysis)
@@ -2747,6 +2797,7 @@ class App(tk.Tk):
                 self._set_text(self.txt_bug_en, en)
             self._result = "Claude" if engine == "claude" and not v and final.strip() else cases.result_of(final, v)
             self.save_case()
+        self._stage_ctx, step_paths = self._bug_ctx_text, self._paths()
         self._paid = granted[0]
         self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job)
         run[0] = self._run
@@ -3197,6 +3248,16 @@ class App(tk.Tk):
             return
         testplan.Window(self, testplan.Plan(APP_DIR / "testplan.json"))
 
+    def plan_points_to(self, cases_: list[str], main: str) -> int:
+        """Verweise im Testplan nach dem Zusammenlegen umstellen, auch wenn sein Fenster zu ist."""
+        file, win = APP_DIR / "testplan.json", self._testplan if self._testplan and self._testplan.winfo_exists() else None
+        if not win and not (file.is_file() and any(c in testplan.read_text(file) for c in cases_)):
+            return 0
+        n = (win.plan if win else testplan.Plan(file)).point_to(cases_, main)
+        if n and win:
+            win.fill()
+        return n
+
     def new_suggestion(self):
         self._show_suggestion(None)
 
@@ -3341,7 +3402,7 @@ class App(tk.Tk):
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
              "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto, "suggestion": self._to_suggestion, "triage": self._triage,
-             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into)) if v},
+             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages)) if v},
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
 
@@ -3430,6 +3491,7 @@ class App(tk.Tk):
         self._log_ids, self._retested, self._auto = d.get("log_ids", {}), d.get("retested", ""), d.get("auto", "")
         self._to_suggestion = d.get("suggestion", "")
         self._triage = d["triage"] if isinstance(d.get("triage"), dict) else {}
+        self._stages = d["stages"] if isinstance(d.get("stages"), dict) else {}
         self._merged, self._merged_into = d.get("merged") or [], d["merged_into"] if isinstance(d.get("merged_into"), dict) else {}
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
         self.bug_tree.delete(*self.bug_tree.get_children())
@@ -3449,7 +3511,7 @@ class App(tk.Tk):
         self._set_text(self.txt_bug_de, d.get("report_de", ""))
         self._set_text(self.txt_bug_en, d.get("report_en", ""))
         if d.get("bugreport") and hasattr(self, "report_page"):
-            self.report_page.import_(d["bugreport"])
+            self.report_page.import_(d["bugreport"], d.get("images", []))
         self.report_page.load_status(d.get("status", ""), d.get("link", ""))
 
     def archive_case(self):
@@ -3577,7 +3639,7 @@ class App(tk.Tk):
         self._save_text, self._save_facts, self._save_states = "", [], None
         self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
         self._to_suggestion, self._triage = "", {}
-        self._merged, self._merged_into = [], {}
+        self._merged, self._merged_into, self._stages = [], {}, {}
         self._show_saves()
         self.deps_page.set_events([])
         self.check_mod_version()
@@ -3682,7 +3744,7 @@ class App(tk.Tk):
         mod, game = self._paths()
         vision = self.cfg.get("vision_model", "")
         same_server = self._vision_url() == self.cfg["ollama_url"].rstrip("/")
-        self._usage = {"in": 0, "out": 0, "cached": 0, "turns": 0}
+        self._usage, self._shortened = {"in": 0, "out": 0, "cached": 0, "turns": 0}, ""
         run = self._run = object()
         self._paid = self._paid or bool(self.batch)
         stopped = lambda: self._cancel or self._run is not run      # auch, wenn inzwischen eine neue Anfrage läuft
@@ -3725,7 +3787,7 @@ class App(tk.Tk):
                     ans = self._run_claude(pr, mod, game, resume)
                 finally:
                     self.files.tidy()
-            role = ("Großprüfung" if pr.startswith(sweep.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
+            role = ("Großprüfung" if pr.startswith(sweep.MARK) else "Sprachlücken" if pr.startswith(langgaps.MARK) else "Zusammenführung" if pr.startswith(stages.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
             u = self._usage
             meta = {"Dauer": f"{time.time() - t0:.0f} s",
@@ -3733,6 +3795,8 @@ class App(tk.Tk):
                                         u["cached"] - u0.get("cached", 0))}
             if eng == "ollama":
                 meta["Modell"] = model
+                if self._shortened:
+                    meta["Gekürzt"] = self._shortened
                 if u.get("tps"):
                     meta["Token/s"] = f"{u['tps']:.0f}"
                 if reader:
@@ -3770,7 +3834,7 @@ class App(tk.Tk):
         think = ("### Ursache" in prompt or "URTEIL:" in prompt) if "thinking" in self._abilities.get(model, ()) else None
         answer = localtools.converse(lambda messages, tools, th: self._ollama_turn(messages, model, tools, th, stopped), prompt,
                                      int(self.cfg.get("ollama_num_ctx", 32768)), reader, think,
-                                     lambda text: stopped() or self.q.put(("ai_chunk", text)), enough or (lambda answer: True))
+                                     lambda text: stopped() or self.q.put(("ai_chunk", text)), enough or (lambda answer: True), self._cut)
         if stopped():
             raise Cancelled()
         if not answer and (reader or think):
@@ -3778,18 +3842,24 @@ class App(tk.Tk):
         self._usage["gpu"] = self._ollama_gpu_share(model)
         return answer
 
+    def _cut(self, notes: list[str]):
+        """Nicht alles passte in den Kontext. Es steht gleich in der Statuszeile und am Ende noch einmal beim Ergebnis."""
+        text = "Für die lokale KI gekürzt, weggelassen oder kürzer: " + ", ".join(tr(n) for n in notes)
+        self._shortened = text
+        self.q.put(("info", text + "."))
+
     LONGEST = 3000                                       # Token je Antwort beim Vorsortieren, Übersetzen und in der Großprüfung
 
     def _ollama_turn(self, messages: list[dict], model: str, tools: list | None, think: bool | None, stopped) -> dict:
         """Eine Anfrage an Ollama. Die Antwort erscheint, während sie entsteht, beim Nachdenken nur ein Hinweis in der Statuszeile."""
         body = {"model": model, "stream": True, "messages": messages, "keep_alive": self.cfg.get("ollama_keep_alive", "3m"),
                 "options": {"num_ctx": int(self.cfg.get("ollama_num_ctx", 32768)), "temperature": 0.2}}
-        if self._apart:                                     # kurze, feste Antworten: Ein Modell, das sich festschreibt, hielte sonst die ganze Nacht auf
-            body["options"]["num_predict"] = self.LONGEST
+        # Ein Modell, das sich festschreibt, hielte sonst alles Weitere auf. Kurze, feste Antworten brauchen wenig, eine Analyse reichlich
+        body["options"]["num_predict"] = self.LONGEST if self._apart else 2 * localtools.ANSWER + (localtools.THINKING if think else 0)
         body |= ({"tools": tools} if tools else {}) | ({} if think is None else {"think": think})
         url = urllib.parse.urlsplit(self.cfg["ollama_url"].rstrip("/") + "/api/chat")
         conn = (http.client.HTTPSConnection if url.scheme == "https" else http.client.HTTPConnection)(url.netloc, timeout=900)
-        got = {"content": "", "thinking": "", "calls": [], "tokens": 0}
+        got = {"content": "", "thinking": "", "calls": [], "tokens": 0, "read": 0}
         t0, told, shown, sock = time.time(), 0, 0, None
         try:
             conn.connect()
@@ -3826,6 +3896,7 @@ class App(tk.Tk):
                     if part.get("done"):
                         self._usage["in"] += part.get("prompt_eval_count", 0) or 0
                         self._usage["out"] += part.get("eval_count", 0) or 0
+                        got["read"] = part.get("prompt_eval_count", 0) or 0
                         got["tokens"] = (part.get("prompt_eval_count", 0) or 0) + (part.get("eval_count", 0) or 0)
                         dur = (part.get("eval_duration", 0) or 0) / 1e9
                         if dur > 0:
@@ -3934,6 +4005,8 @@ class App(tk.Tk):
         usage = fmt_tokens(u["in"], u["out"], u["cached"]) + (f", {u['turns']} Schritte" if u["turns"] else "")
         extra = getattr(self, "_ai_status_extra", "")
         self._ai_status_extra = ""
+        if self._shortened:
+            extra += f" · {self._shortened}"
         if engine == "ollama":
             if u.get("tps"):
                 extra += f" · {u['tps']:.0f} Token/s"

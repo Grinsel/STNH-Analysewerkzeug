@@ -19,6 +19,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import chain
 import scanner
 
 HEAD = "## VORPRÜFUNG (ohne KI nachgeschlagen, verlässlich)"
@@ -722,6 +723,12 @@ def effects(s, keys: list[str], limit: int = 4) -> str:
 # Alles zusammen
 # --------------------------------------------------------------------------
 
+def languages_of(s, game: Path | None) -> Languages:
+    if getattr(s, "_languages", None) is None:
+        s._languages = Languages(s.mod_root, game)
+    return s._languages
+
+
 def run(s, index, objects: list[str], own: list[str], got: Asked, said: str, text_issue: bool, game: Path | None, say=lambda m: None) -> tuple[list[str], str]:
     """(gesicherte Befunde, Abschnitt für die Fundstellen). objects: Objekte des Falls, own: Schlüssel ihrer Texte und Events,
     got: siehe asked, said: Beschreibung und Auftrag. Texte, die nur ähnlich klingen, bleiben draußen: Sie führen in die Irre."""
@@ -750,8 +757,11 @@ def run(s, index, objects: list[str], own: list[str], got: Asked, said: str, tex
         parts.append("### Wo es wirkt: Abfragen in common\n" + text)
     if text_issue:
         say("Vorprüfung ohne KI: Sprachen und gleiche Sätze …")
-        if getattr(s, "_languages", None) is None:
-            s._languages = Languages(s.mod_root, game)
+        import langgaps                                      # erst hier: langgaps braucht dieses Modul
+        gaps = langgaps.collect(s, index, languages_of(s, game), said, got)
+        if text := langgaps.overview(gaps):
+            facts.append(langgaps.finding(gaps))
+            parts.append(text)
         if text := languages(index, s._languages, named):
             parts.append("### Die Texte in allen Sprachen\n" + text)
         if text := repeated(s, index, named):

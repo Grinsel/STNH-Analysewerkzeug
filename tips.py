@@ -32,14 +32,18 @@ class Tip:
         tk.Label(win, text=tr(self.text), bg=p["field"], fg=p["fg"], font=("Segoe UI", 9), padx=8, pady=4, justify="left",
                  wraplength=360).pack(padx=1, pady=1)
         win.update_idletasks()
-        x = min(w.winfo_rootx(), w.winfo_screenwidth() - win.winfo_reqwidth() - 4)
-        y = w.winfo_rooty() + w.winfo_height() + 4
+        left, y, top = self._place(w)
+        x = min(left, w.winfo_screenwidth() - win.winfo_reqwidth() - 4)
         if y + win.winfo_reqheight() > w.winfo_screenheight():      # unten kein Platz: darüber
-            y = w.winfo_rooty() - win.winfo_reqheight() - 4
+            y = top - win.winfo_reqheight() - 4
         # rechts oder links des Hauptbildschirms (zweiter Monitor) bleibt die Lage unter dem Knopf
-        win.geometry(f"+{x if 0 <= w.winfo_rootx() < w.winfo_screenwidth() else w.winfo_rootx()}+{y}")
+        win.geometry(f"+{x if 0 <= left < w.winfo_screenwidth() else left}+{y}")
         win.attributes("-topmost", True)
         win.deiconify()
+
+    def _place(self, w) -> tuple[int, int, int]:
+        """(links, unter dem Knopf, sein oberer Rand)"""
+        return w.winfo_rootx(), w.winfo_rooty() + w.winfo_height() + 4, w.winfo_rooty()
 
     def hide(self, _=None):
         if self._job:
@@ -51,6 +55,25 @@ class Tip:
         if self.win:
             self.win.destroy()
             self.win = None
+
+
+class HeadTip(Tip):
+    """Erklärung für die Überschriften einer Tabelle. Sie erscheint unter dem Mauszeiger, nur über der Kopfzeile."""
+
+    def __init__(self, tree, tag: str, text: str):
+        self.widget, self.text, self.win, self._job = tree, text, None, None
+        tree.bind_class(tag, "<Motion>", self._moved)
+        for ev in ("<Leave>", "<ButtonPress>", "<Destroy>", "<Unmap>"):
+            tree.bind_class(tag, ev, self.hide)
+
+    def _moved(self, e):
+        if self.widget.identify_region(e.x, e.y) != "heading":
+            self.hide()
+        elif not self.win and not self._job:
+            self._wait()
+
+    def _place(self, w) -> tuple[int, int, int]:
+        return w.winfo_pointerx() + 12, w.winfo_pointery() + 20, w.winfo_pointery() - 8
 
 
 def tip(widget, text: str):

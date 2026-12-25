@@ -307,7 +307,7 @@ class ToReport(Preview):
     TITLE = "Bericht aus dem ganzen Fall"
     HINT = ("Alle Runden des Falls werden zu einem Bericht zusammengefasst, auf Englisch. Spätere Korrekturen zählen, Antworten an dich fallen weg. "
             "Übernommen wird erst, wenn du zustimmst.")
-    FIELDS = (("title", "Titel", 1), ("problem", "Problem", 5), ("cause", "Mögliche Ursache", 5), ("fix", "Lösungsvorschlag", 5), ("area", "Zuständig", 1))
+    FIELDS = (("title_en", "Titel im Forum (englisch)", 1), ("problem", "Problem", 5), ("cause", "Mögliche Ursache", 5), ("fix", "Lösungsvorschlag", 5), ("area", "Zuständig", 1))
     NAMES = ("TITLE", "PROBLEM", "CAUSE", "FIX", "AREA", "CERTAINTY", "LEFT OUT")
 
     def __init__(self, app):
@@ -347,7 +347,7 @@ Belegt ist nur, was eine gezeigte Zeile, der Befund oder ein Test im Spiel zeigt
     def proposal(self, got: dict[str, str]) -> dict[str, str]:
         app, areas = self.app, self.app.cfg.get("zustaendig", {})
         sure = lambda what: bool(re.search(rf"\b{what}\W+proven\b", got["CERTAINTY"], re.I))
-        out = {"title": got["TITLE"].splitlines()[0].strip(" .*") if got["TITLE"] else "", "problem": got["PROBLEM"], "cause": got["CAUSE"], "fix": got["FIX"]}
+        out = {"title_en": got["TITLE"].splitlines()[0].strip(" .*") if got["TITLE"] else "", "problem": got["PROBLEM"], "cause": got["CAUSE"], "fix": got["FIX"]}
         # Dem Wort der KI allein wird nicht geglaubt: Eine Lösung ist erst nach einem Test sicher, eine Ursache nicht gegen das Urteil des Prüfers.
         # Die lokale KI darf eine Ursache nur belegt nennen, wenn die Gegenprüfung sie bestätigt hat
         doubt = app._verdict in ("TEILWEISE", "UNKLAR", "WIDERLEGT", cs.NO_EVIDENCE) or self.engine == "ollama" and app._verdict != "BESTÄTIGT"
@@ -425,7 +425,7 @@ Seine Gründe. Nennt er keine, bleibt der Abschnitt leer.
         last = next((x["answer"] for x in reversed(case_part(app, "claude")[2]) if CAUSE.search(x["answer"])), app._last_bug_analysis)
         part = lambda name: m.group(1).strip() if (m := re.search(rf"^#+\s*\**{name}\**[ \t]*:?[ \t]*$(.*?)(?=^#+\s|\Z)", last, re.S | re.M)) else ""
         self.cut, self.engine = [], ""
-        self.fill({"title": r.vars["title"].get().strip() or app._case_title(), "now": rep["problem"] or app.txt_desc.get("1.0", "end").strip(),
+        self.fill({"title": r.vars["title_en"].get().strip() or r.vars["title"].get().strip() or app._case_title(), "now": rep["problem"] or app.txt_desc.get("1.0", "end").strip(),
                    "idea": rep["fix"] or part("Lösung"), "why": rep["cause"] or part("Ursache")})
         self.var_info.set("Texte übernommen, wie sie sind. Bitte auf Englisch umschreiben, der Kanal ist englisch.")
 

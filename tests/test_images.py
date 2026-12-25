@@ -4,11 +4,14 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import bugsearch  # noqa: E402
 import casefiles  # noqa: E402
+import cases  # noqa: E402
+import pages  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 
@@ -89,13 +92,57 @@ class IntoTheReport(AppCase):
         a.set_image(self.pics[0])
         f = self.reopen()
         d = json.loads(f.read_text(encoding="utf-8"))
-        del d["bugreport"]["shots_used"]                     # Fall aus einer älteren Version
+        del d["bugreport"]["shots_own"]                     # Fall aus einer älteren Version
         for status, want in (("gemeldet", 0), ("Entwurf", 1), ("", 1)):
             f.write_text(json.dumps(d | {"status": status}), encoding="utf-8")
             a.main.select(a.page_bug)
             a._load_case(f)
             self.look()
             self.assertEqual(len(r.shots), want, status)
+
+    def test_later_ones_follow_until_the_list_is_changed(self):
+        a, r = self.app, self.app.report_page
+        a.set_image(self.pics[0])
+        self.look()
+        a.main.select(a.page_bug)
+        a.set_image(self.pics[1])
+        self.look()
+        self.assertEqual(r.shots, self.pics)
+        self.assertIn("1 Bild aus der Fehlersuche", a.var_info.get())
+        self.reopen()
+        third = self.pics[0].with_name("c.png")
+        third.write_bytes(b"c")
+        a.set_image(third)
+        self.look()
+        self.assertEqual(len(r.shots), 3)                    # auch nach dem Laden
+        r.lst_shots.selection_set(0)
+        r._remove(r.lst_shots, r.shots)
+        fourth = third.with_name("d.png")
+        fourth.write_bytes(b"d")
+        a.set_image(fourth)
+        self.look()
+        self.assertEqual(len(r.shots), 2)                    # jetzt bestimmt der Tester
+        self.reopen()
+        self.look()
+        self.assertEqual(len(r.shots), 2)
+
+    def test_own_file_and_reported(self):
+        a, r = self.app, self.app.report_page
+        a.set_image(self.pics[0])
+        self.look()
+        r.set_status("gemeldet")
+        a.set_image(self.pics[1])
+        self.look()
+        self.assertEqual(r.shots, self.pics[:1])
+        r.set_status("Entwurf")
+        with mock.patch.object(pages.filedialog, "askopenfilenames", return_value=[str(self.pics[1])]):
+            r.pick_shots()
+        self.assertTrue(r.shots_own)
+
+    def test_lists_from_before(self):
+        for rep, images, want in (({}, ["a"], False), ({"shots": ["a"]}, ["a"], False), ({"shots": ["a"], "shots_used": True}, ["a", "b"], True), ({"shots": [], "shots_used": True}, ["a"], True),
+                                  ({"shots": ["a"], "shots_own": False}, ["b"], False)):
+            self.assertEqual(cases.shots_own(rep, images), want, rep)
 
     def test_case_opened_while_the_report_is_showing(self):
         a = self.app

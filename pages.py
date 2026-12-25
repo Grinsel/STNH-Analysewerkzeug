@@ -42,7 +42,7 @@ tr_ = tr                    # in ReportPage.__init__ heißt ein Rahmen „tr“
 # ==========================================================================
 class ReportPage(stepkeys.StepKeys):
     # Oberfläche durchgehend deutsch – der Forumsbeitrag wird erst am Ende übersetzt
-    FIELDS = [("title", "Titel (kurz)"), ("mod_version", "Mod-Version"), ("game_version", "Spielversion"),
+    FIELDS = [("title", "Titel (kurz)"), ("title_en", "Titel im Forum (englisch)"), ("mod_version", "Mod-Version"), ("game_version", "Spielversion"),
               ("save_start_version", "Spielstand begonnen mit"), ("empire", "Reich"), ("year", "Jahr"),
               ("map", "Karte"), ("what_where", "Was / Wo"), ("recent_action", "Letzte Aktion"),
               ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem"),
@@ -50,7 +50,8 @@ class ReportPage(stepkeys.StepKeys):
     COMBOS = ("mod_version", "save_start_version", "area", "map", "system", "gpu")
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
     HINTS = {
-        "title": "kurz, z. B. Borg-Ende-Event zeigt keinen Reichsnamen (wird übersetzt)",
+        "title": "kurz, z. B. Borg-Ende-Event zeigt keinen Reichsnamen (so steht er in deinen Listen)",
+        "title_en": "leer = der Titel darüber, „🌐 Felder ins Englische“ übersetzt ihn hierher",
         "empire": "Name deines Reichs",
         "map": "wählen oder eintragen",
         "year": "Spieljahr",
@@ -67,7 +68,7 @@ class ReportPage(stepkeys.StepKeys):
         self.app = app
         self.saves: list[Path] = []
         self.shots: list[Path] = []
-        self.shots_used = False                         # war schon einmal ein Bild in der Liste? Dann bestimmt sie der Tester
+        self.shots_own = False                          # hat der Tester die Liste hier selbst geändert? Dann kommt nichts mehr von selbst dazu
         self.save_links: dict[Path, str] = {}           # angehakt: dieser Spielstand wird nicht hochgeladen, der Beitrag verweist auf den Link
         self.known_saves: dict[Path, tuple[cs.Case, str]] = {}      # Spielstand -> gemeldeter Fall mit demselben Inhalt und sein Link
         self.vars: dict[str, tk.StringVar] = {}
@@ -92,7 +93,7 @@ class ReportPage(stepkeys.StepKeys):
         # --- Kopfdaten
         grid = ttk.Frame(left)
         grid.pack(fill="x")
-        layout = [["title"], ["mod_version", "game_version", "save_start_version"], ["empire", "year", "map"],
+        layout = [["title"], ["title_en"], ["mod_version", "game_version", "save_start_version"], ["empire", "year", "map"],
                   ["what_where", "area"], ["recent_action", "recent_event"], ["system", "game_mode"], ["gpu", "ram"]]
         top = ttk.Frame(left)
         top.pack(fill="x", before=grid, pady=(0, 2))
@@ -342,7 +343,7 @@ class ReportPage(stepkeys.StepKeys):
     def _hw_look(self):
         """Vor jeder Vorschau: Haken nach dem Fehler setzen und die Angaben dieses PCs eintragen. Gelesen wird erst, wenn es gebraucht wird."""
         if self.hw_own is None:
-            said = (self.vars["title"].get(), self.vars["what_where"].get(), self.txt["problem"].get("1.0", "end"), self.app.txt_desc.get("1.0", "end"))
+            said = (self.vars["title"].get(), self.vars["title_en"].get(), self.vars["what_where"].get(), self.txt["problem"].get("1.0", "end"), self.app.txt_desc.get("1.0", "end"))
             want = self.kind in kinds.HARDWARE if self.kind else any(hardware.matters(x) for x in said)
             if want != self.var_hw.get():
                 self.var_hw.set(want)
@@ -416,6 +417,7 @@ class ReportPage(stepkeys.StepKeys):
         return lbl
 
     def _remove(self, lst: tk.Listbox, items: list):
+        self.shots_own = self.shots_own or items is self.shots and bool(lst.curselection())
         for i in reversed(lst.curselection()):
             lst.delete(i)
             items.pop(i)
@@ -477,7 +479,7 @@ class ReportPage(stepkeys.StepKeys):
     def look_for_uploads(self):
         """Steckt ein angehängter Spielstand schon in einem Beitrag? Verglichen wird der Inhalt."""
         app, own = self.app, self.app.case_id(create=False)
-        reported = {c.id: c for c in app.known_cases if c.id != own and not c.kind and c.status not in ("", "Entwurf") and cs.DISCORD_LINK.fullmatch(c.link)
+        reported = {c.id: c for c in app.known_cases if c.id != own and not c.kind and c.status not in cs.UNSENT and cs.DISCORD_LINK.fullmatch(c.link)
                     and (not c.edition or c.edition == (self.edition or app.edition))}          # das Beta-Forum sieht nicht jeder
         self.known_saves = {}
         for p in self.saves if reported else []:
@@ -571,13 +573,13 @@ class ReportPage(stepkeys.StepKeys):
     def add_shot(self, p: Path):
         if p.is_file() and p not in self.shots:
             self.shots.append(p)
-            self.shots_used = True
             self.lst_shots.insert("end", p.name)
             self.preview()
             self.app.sync_files()
 
     def pick_shots(self):
         for p in filedialog.askopenfilenames(filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp")]):
+            self.shots_own = True
             self.add_shot(Path(p))
 
     def shot_from_bug(self):
@@ -587,12 +589,14 @@ class ReportPage(stepkeys.StepKeys):
             messagebox.showinfo("Screenshot", "In der Fehlersuche ist kein Bild angehängt.")
 
     def bring_shots(self):
-        """War hier noch nie ein Bild, kommen die der Fehlersuche von selbst. Was jemand entfernt hat, kommt nicht wieder, Gemeldetes bleibt, wie es ist."""
-        if self.shots_used or self.shots or self.status not in ("", cs.STATUS[0]) or self.app.batch:
+        """Bilder der Fehlersuche kommen von selbst, auch später angehängte, bis jemand die Liste hier selbst ändert. So kommt Entferntes nicht wieder.
+        Gemeldetes bleibt, wie es ist."""
+        before = len(self.shots)
+        if self.shots_own or self.status not in cs.UNSENT or self.app.batch:
             return
         for img in list(self.app.images):
             self.add_shot(img)
-        if n := len(self.shots):
+        if n := len(self.shots) - before:
             self.app.var_info.set("1 Bild aus der Fehlersuche übernommen. ✕ nimmt es nur aus dem Bericht." if n == 1 else
                                   f"{n} Bilder aus der Fehlersuche übernommen. ✕ nimmt sie nur aus dem Bericht.")
 
@@ -603,9 +607,9 @@ class ReportPage(stepkeys.StepKeys):
     def clear_clicked(self):
         """Der Stand davor bleibt gespeichert, bis wieder etwas eingetragen wird."""
         self.app.autosave.flush()
-        used = self.shots_used
+        own = self.shots_own or bool(self.shots)
         self.clear()
-        self.shots_used = used                          # derselbe Fall: Geleertes füllt sich nicht von selbst wieder
+        self.shots_own = own                            # derselbe Fall: Geleertes füllt sich nicht von selbst wieder
         self.app.autosave.mark()
 
     def clear(self):
@@ -618,7 +622,7 @@ class ReportPage(stepkeys.StepKeys):
         self.save_links, self.known_saves = {}, {}
         self._show_uploads()
         self.shots.clear(); self.lst_shots.delete(0, "end")
-        self.shots_used = False
+        self.shots_own = False
         self.var_tested.set(False)
         self.files.clear()
         self._auto_start = self._auto_mode = self._hw_filled = False
@@ -674,19 +678,23 @@ class ReportPage(stepkeys.StepKeys):
         return {"vars": {k: v.get() for k, v in self.vars.items()}, "edition": self.edition, "hardware": self.hw_own, "kind": self.kind,
                 "txt": {k: t.get("1.0", "end").strip() for k, t in self.txt.items()},
                 "tested": self.var_tested.get(), "saves": [str(p) for p in self.saves], "save_links": {str(p): link for p, link in self.save_links.items() if p in self.saves},
-                "shots": [str(p) for p in self.shots], "shots_used": self.shots_used, "files": [str(p) for p in self.files],
+                "shots": [str(p) for p in self.shots], "shots_own": self.shots_own, "files": [str(p) for p in self.files],
                 "german": self._before_tr or {}}
 
-    def import_(self, d: dict):
+    def import_(self, d: dict, images: list[str] | None = None):
+        """images: Bilder der Fehlersuche, wie sie im Fall stehen."""
         self.clear()
         self.auto = {}
-        self.keep_german(d.get("german"))
+        german = d.get("german")
+        self.keep_german({("title_en" if k == "title" else k): ("" if k == "title" else v) for k, v in german.items()} if isinstance(german, dict) else None)
         self.edition = d.get("edition", "") if d.get("edition", "") in rp.EDITIONS else ""
         self.hw_own = d["hardware"] if isinstance(d.get("hardware"), bool) else None
         self._hw_filled = any(d.get("vars", {}).get(k) for k in ("gpu", "ram"))      # der PC, auf dem gespielt wurde
         for k, v in d.get("vars", {}).items():
             if k in self.vars:
                 self.vars[k].set(v)
+        for k, v in zip(("title", "title_en"), cs.titles(d)):       # vor 1.83.0 gab es nur einen
+            self.vars[k].set(v)
         for k, v in d.get("txt", {}).items():
             if k in self.txt:
                 self._set(self.txt[k], v)
@@ -700,7 +708,7 @@ class ReportPage(stepkeys.StepKeys):
         self._show_uploads()
         for p in d.get("shots", []):
             self.add_shot(self.app.kept(p))
-        self.shots_used = bool(d.get("shots_used") or d.get("shots"))       # auch, wenn es die Datei nicht mehr gibt
+        self.shots_own = cs.shots_own(d, images or [])
         self.files = [Path(p) for p in d.get("files", []) if Path(p).is_file()]
         self.set_kind(d.get("kind", ""))
 
@@ -756,7 +764,7 @@ class ReportPage(stepkeys.StepKeys):
             self.export(), ensure_ascii=False, indent=1)})
         app.save_case()
         if app.cmb_model.get().strip() and getattr(app, "_engines", ([], False))[0]:
-            self.translate(own_title="title" in self.typed())       # Forum ist englisch -> gleich übersetzen
+            self.translate(own_title="title_en" in self.typed())    # Forum ist englisch -> gleich übersetzen
 
     @staticmethod
     def _problem_from_screen(desc: str) -> str:
@@ -807,10 +815,13 @@ class ReportPage(stepkeys.StepKeys):
             self.preview()
 
     def translate(self, own_title: bool = False):
-        """own_title: Der Titel ist selbst getippt und wird nicht ungefragt ersetzt. Beim Klick auf „🌐 Felder ins Englische“ schon."""
+        """Der Titel bleibt, wie er ist, seine Übersetzung kommt in das Feld für das Forum.
+        own_title: Dort steht schon etwas Getipptes, das wird nicht ungefragt ersetzt. Beim Klick auf „🌐 Felder ins Englische“ schon."""
         app = self.app
         raw = {k: self.vars[k].get() for k in ("title", "what_where", "recent_action", "map") if k != "title" or not own_title}
         raw.update({k: self.txt[k].get("1.0", "end").strip() for k in ("summary", "problem", "cause", "fix")})
+        if "title" in raw:
+            raw["title_en"] = self.vars["title_en"].get()    # nur gemerkt, für „Deutsch zurück“
         store: list[str] = []
         marks: dict[str, list[str]] = {}
         fields = {}
@@ -819,6 +830,8 @@ class ReportPage(stepkeys.StepKeys):
             rest = re.sub(r"⟦\d+⟧", "", masked)
             if not re.search(r"[A-Za-zÄÖÜäöüß]{2,}", rest) or v.strip() in (*self.MAPS, self._idea):
                 continue                       # nur Code/Spieltext oder feste Auswahl -> bleibt wie es ist
+            if k == "title_en":
+                continue
             fields[k] = masked
             marks[k] = re.findall(r"⟦\d+⟧", masked)
         if not fields:
@@ -864,7 +877,7 @@ class ReportPage(stepkeys.StepKeys):
         """raw: die Felder, wie sie beim Start waren. Was seitdem geändert wurde, bleibt stehen."""
         skipped, now = [], {k: t.get("1.0", "end").strip() for k, t in self.txt.items()} | {k: v.get() for k, v in self.vars.items()}
         for k, tokens in marks.items():
-            if now[k] != raw[k]:
+            if now[k] != raw[k] or k == "title" and now["title_en"] != raw["title_en"]:
                 skipped.append(k)
                 continue
             val = out.get(k)
@@ -878,9 +891,9 @@ class ReportPage(stepkeys.StepKeys):
             if k in self.txt:
                 self._set(self.txt[k], val)
             else:
-                self.vars[k].set(val)
+                self.vars["title_en" if k == "title" else k].set(val)
         self.btn_tr.configure(state="normal")
-        self.keep_german({k: now[k] for k in raw})
+        self.keep_german({k: now[k] for k in raw if k != "title"})
         self.app.jlog("Bugreport übersetzt", meta={"nicht übersetzt": ", ".join(skipped)},
                       files={"uebersetzung_antwort.json": json.dumps(out, ensure_ascii=False, indent=1)})
         names = dict(self.FIELDS) | {"summary": "Kurzfassung", "problem": "Problem", "cause": "Ursache", "fix": "Lösung"}
@@ -901,6 +914,7 @@ class ReportPage(stepkeys.StepKeys):
         excerpts = {"game_log_excerpt.txt": ex} if ex else {}
         if not self.var_hw.get():
             v["gpu"] = v["ram"] = ""
+        v["title"] = v.pop("title_en") or v["title"]           # im Forum, bei der Taste und im Paket gilt der englische
         saves = {p: self._own_copy(p) for p in self.saves}      # hochgeladen wird der Stand beim Anhängen, nicht ein inzwischen überschriebener Autosave
         texts = {k: cs.private(t.get("1.0", "end")) for k, t in self.txt.items()}
         return rp.Report(**{k: cs.private(x) for k, x in v.items()}, **texts, edition=self.edition, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
@@ -1004,7 +1018,7 @@ class ReportPage(stepkeys.StepKeys):
             self.app.var_info.set("Das ist kein Link zu einem Discord-Beitrag (https://discord.com/channels/…) – nicht gespeichert.")
             return
         self._saved_link = self.link
-        self.set_status("gemeldet" if self.link and self.status in ("", "Entwurf") else self.status)
+        self.set_status("gemeldet" if self.link and self.status in cs.UNSENT else self.status)
 
     def open_link(self):
         self.show_post(self.link)
@@ -1876,7 +1890,7 @@ class NewsPage:
                 d = json.loads(f.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 continue
-            title = (d.get("bugreport", {}).get("vars", {}).get("title") or d.get("title") or f.stem)[:60]
+            title = (cs.titles(d.get("bugreport", {}))[0] or d.get("title") or f.stem)[:60]
             hits = d.get("hits", [])
             names = {h["key"] for h in hits if h.get("art") in ("Event", "Objekt")
                      or h.get("text") in ("vergebene Technologie",)}

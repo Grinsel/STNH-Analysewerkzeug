@@ -95,7 +95,7 @@ class Several(AppCase):
         self.assertEqual(page.tree.selection(), (self.ids[1],))              # das Unklare ist für Claude markiert
         page.sort_by("result")
         self.assertEqual(page.tree.selection(), (self.ids[1],))
-        self.assertEqual(page.tree.get_children()[2 if page._reverse is False else 0], self.ids[1])
+        self.assertEqual(page.tree.get_children()[2 if not page.tree.table.now[1] else 0], self.ids[1])
         self.assertEqual(self.questions, [])
 
     def test_open_case_and_typed_text_come_back(self):

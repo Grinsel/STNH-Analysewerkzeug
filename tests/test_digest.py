@@ -120,14 +120,14 @@ class Window(AppCase):
         self.assertLess(prompt.index("Stimmt das?"), prompt.index("Zeile 7"))
         self.assertIn("events/code", prompt)
         self.assertIn("Steht nicht im Fall: add_trait", w.txt["left"].get("1.0", "end"))
-        self.assertEqual({k for k, v in w.use.items() if v.get()}, {"title", "problem", "cause", "fix", "area"})
+        self.assertEqual({k for k, v in w.use.items() if v.get()}, {"title_en", "problem", "cause", "fix", "area"})
         self.assertIn("später widerlegt", w.txt["left"].get("1.0", "end"))
         self.assertEqual(self.app.report_page.vars["title"].get(), "")                       # nur Vorschau
         w.take()
-        self.assertEqual((self.field("title"), self.field("cause"), self.field("area")), ("Wrong trait key", f"{digest.ASSUMED}\ncommon/a.txt line 7", "events/code (russ)"))
+        self.assertEqual((self.field("title_en"), self.field("cause"), self.field("area")), ("Wrong trait key", f"{digest.ASSUMED}\ncommon/a.txt line 7", "events/code (russ)"))
         self.assertTrue(self.field("fix").startswith(digest.ASSUMED))                       # nie im Spiel getestet, also nur vermutet
         stored = json.loads((self.app.CASES / f"{self.app.case_id()}.json").read_text(encoding="utf-8"))
-        self.assertEqual(stored["bugreport"]["vars"]["title"], "Wrong trait key")
+        self.assertEqual(stored["bugreport"]["vars"]["title_en"], "Wrong trait key")
         self.assertEqual(self.app.txt_bug_ai.get("1.0", "end").strip(), "")
 
     def test_tested_fix_and_doubtful_cause(self):
@@ -144,11 +144,11 @@ class Window(AppCase):
         w = self.run_it("ollama")
         self.assertFalse(w.use["problem"].get())
         self.assertIn("selbst geschrieben", w.lbl["problem"].cget("text"))
-        r.vars["title"].set("inzwischen getippt")
+        r.vars["title_en"].set("inzwischen getippt")
         w.take()
-        self.assertEqual((r.vars["title"].get(), w.winfo_exists(), w.use["title"].get()), ("inzwischen getippt", 1, False))
+        self.assertEqual((r.vars["title_en"].get(), w.winfo_exists(), w.use["title_en"].get()), ("inzwischen getippt", 1, False))
         w.take()
-        self.assertEqual((r.vars["title"].get(), self.field("problem"), self.field("cause").splitlines()[-1]), ("inzwischen getippt", "selbst geschrieben", "common/a.txt line 7"))
+        self.assertEqual((r.vars["title_en"].get(), self.field("problem"), self.field("cause").splitlines()[-1]), ("inzwischen getippt", "selbst geschrieben", "common/a.txt line 7"))
 
     def test_goes_into_its_own_case(self):
         w = self.run_it("ollama")
@@ -157,7 +157,7 @@ class Window(AppCase):
         self.app.txt_desc.insert("1.0", "anderer Fall")
         w.take()
         self.assertEqual((self.app.report_page.vars["title"].get(), self.app.txt_desc.get("1.0", "end").strip()), ("", "anderer Fall"))
-        self.assertEqual(json.loads((self.app.CASES / f"{case}.json").read_text(encoding="utf-8"))["bugreport"]["vars"]["title"], "Wrong trait key")
+        self.assertEqual(json.loads((self.app.CASES / f"{case}.json").read_text(encoding="utf-8"))["bugreport"]["vars"]["title_en"], "Wrong trait key")
 
     def test_claude_only_after_yes(self):
         self.app.cfg["ask_costs"] = True

@@ -202,13 +202,15 @@ CALLS = 4                       # Aufrufe, die ein Modell auf einmal stellen dar
 
 
 def converse(turn, prompt: str, context: int, reader: Reader | None = None, think: bool | None = None, tell=lambda text: None,
-             enough=lambda answer: True) -> str:
+             enough=lambda answer: True, cut=lambda notes: None) -> str:
     """Gespräch mit der lokalen KI, bis die Antwort da ist. turn(Nachrichten, Werkzeuge, think) fragt das Modell einmal und gibt
     {"content", "thinking", "calls", "tokens"} zurück. think: None = Modell denkt nicht, sonst ob es diesmal nachdenken soll.
+    cut(Liste): Was aus Platzgründen nicht mitging.
     enough(Antwort): Reicht sie, obwohl das Modell nicht nachgesehen hat? Sonst wird es einmal dazu aufgefordert."""
     keep = ANSWER + (THINKING if think else 0)
-    if reader or think is not None:
-        prompt = fit(prompt, context - keep - (LOOKING if reader else 0))
+    prompt, notes = shorten(prompt, context - keep - (LOOKING if reader else 0))
+    if notes:
+        cut(notes)
     messages, used, tools, pushed = [{"role": "user", "content": prompt}], tokens(prompt), reader, False
     while True:
         if tools and (why := reader.used_up() or ("Platz" if context - keep - used < 500 else "")):
@@ -224,6 +226,9 @@ def converse(turn, prompt: str, context: int, reader: Reader | None = None, thin
             else:
                 raise
             continue
+        if len(messages) == 1 and 0 < got.get("read", 0) < len(prompt) / SWALLOWED:       # 0 = Ollama hat nichts gemeldet
+            raise RuntimeError(f"Die lokale KI hat vom Fall fast nichts gesehen: Geschickt wurden rund {tokens(prompt)} Token, Ollama meldet nur {got['read']} gelesene. "
+                               "Meist ist der Kontext in Ollama oder im Modell kleiner als eingestellt. Bitte ein anderes Modell oder Claude nehmen. Das Ergebnis wurde verworfen.")
         used = max(used, got["tokens"])
         if tools and not got["calls"] and (calls := written_calls(got["content"])):
             got = got | {"calls": calls, "content": ""}     # als Text geschrieben, oft mit erfundenem Ergebnis dahinter: weg damit
@@ -270,21 +275,89 @@ def _number(x, default: int) -> int:
 # --------------------------------------------------------------------------
 
 CHARS_PER_TOKEN = 2.2           # gemessen an Skript mit Einrückungen, eher zu vorsichtig
+PROSE = 2.8                     # Zeichen je Token in deutschen Sätzen
+SWALLOWED = 6                   # so viele Zeichen je gelesenem Token sind nicht möglich: Dann hat Ollama abgeschnitten
 ANSWER, THINKING = 3500, 9000   # Token, die für Antwort und Nachdenken frei bleiben
-BLOCK = re.compile(r"\n### (?:\S+ – )?((?:common|events|interface)/\S+) \(Zeile (\d+)[^\n]*\)\n```\n.*?\n```", re.S)
+CUT = "…[vom Suchprogramm gekürzt]"                         # steht so in den Regeln für die KI: kein Fehler im Spiel
+_PLACE = r"((?:common|events|interface)/\S+) \(Zeile (\d+)[^\n]*\)\n```\n.*?\n```"
+BLOCK = re.compile(r"\n### (?:\S+ – )?" + _PLACE, re.S)
+CALLER = re.compile(r"\n### Auslöser von \S+ – " + _PLACE, re.S)
+OTHER = re.compile(r"\n### (?!Event )(?:[^\n]* – )?" + _PLACE, re.S)
+LATER = re.compile(r"\n### (?:[^\n]* – )?" + _PLACE, re.S)    # auch Events, die das gesuchte Objekt auslöst
+LOOSE = re.compile(r"(?<=## Gefundene Anzeigetexte \(Lokalisierung\)\n)(?:- [^\n]*\n)+")
+NEEDS = re.compile(r"(\n## ABHÄNGIGKEITEN von [^\n]*\n)(.*?)(?=\n„keine Stelle|\n\n|\n## |\Z)", re.S)
+OWN_TEXTS = re.compile(r"(\n### Texte dieses Events)\n(.*?)(?=\n#{2,3} |\n\n|\nWichtige Hinweise|\Z)", re.S)
+SPARE = re.compile(r"(\n### Weitere Texte mit diesem Anfang[^\n]*)\n(.*?)(?=\n#{2,3} |\n\n|\nWichtige Hinweise|\Z)", re.S)
+LOC_ROW = re.compile(r'^(EN|DE) (\S+)  \((\S+):(\d+)\):\n   "(.*)"$', re.M)
 
 
 def tokens(text: str) -> int:
-    return int(len(text) / CHARS_PER_TOKEN)
+    """Geschätzt, eher zu viel: Ein Satz braucht weniger als Skript, Schlüssel und Pfade."""
+    prose = sum(len(line) + 1 for line in text.split("\n") if len(line) >= 60 and not re.search(r"[_=/§$\[{]", line))
+    return int(prose / PROSE + (len(text) - prose) / CHARS_PER_TOKEN)
+
+
+def _texts(part: str) -> list[tuple]:
+    """(Sprache, Schlüssel, Datei, Zeile, Text), aus der ausführlichen und aus der knappen Form."""
+    out, path = [], ""
+    for m in re.finditer(r'^Datei (\S+):$|^(EN|DE) (\S+):(\d+) "(.*)"$', part, re.M):
+        path = m[1] or path
+        out += [(m[2], m[3], path, m[4], m[5])] if m[2] else []
+    return out or LOC_ROW.findall(part)
+
+
+def _keys_only(m: re.Match) -> str:
+    keys = list(dict.fromkeys(key for _, key, *_ in _texts(m[2])))
+    return f"{m[1]}\n{len(keys)} Schlüssel, ihre Texte stehen aus Platzgründen nicht hier: " + ", ".join(keys[:30]) + (" …" if len(keys) > 30 else "") if keys else m[0]
+
+
+def _event_texts(prompt: str, limit: int, part: re.Pattern = OWN_TEXTS) -> str:
+    """Texte des genannten Events knapper: Datei nur einmal, jeder Text höchstens limit Zeichen (0 = ganz)."""
+    def shorter(m: re.Match) -> str:
+        files: dict[str, list[str]] = {}
+        for lang, key, path, no, text in _texts(m[2]):
+            files.setdefault(path, []).append(f'{lang} {key}:{no} "{text[:limit].rstrip() + " " + CUT if limit and len(text) > limit + len(CUT) else text}"')
+        return f"{m[1]}\n" + "\n".join(line for path, rows in files.items() for line in (f"Datei {path}:", *rows)) if files else m[0]
+    return part.sub(shorter, prompt)
+
+
+def shorten(prompt: str, max_tokens: int) -> tuple[str, list[str]]:
+    """(Prompt, was fehlt). Beschreibung, Auftrag, Regeln, gesicherte Befunde und Vorprüfung bleiben ganz, die Texte des genannten Events immer drin.
+    Zuerst fallen die Auslöser weg, dann die hintersten Fundstellen, zuletzt werden lange Texte kürzer."""
+    lost = {"Auslöser": 0, "Fundstellen": 0, "ähnlich klingende Texte": 0}
+    full = lambda: tokens(prompt) > max_tokens
+    for rx, what in ((CALLER, "Auslöser"), (BLOCK, "Fundstellen"), (LOOSE, "ähnlich klingende Texte"), (OTHER, "Fundstellen"), (LATER, "Fundstellen")):
+        found = list(rx.finditer(prompt)) if full() else []
+        while found and full():
+            m = found.pop()
+            if rx is LOOSE:
+                lost[what] += m[0].count("\n")
+                prompt = prompt[:m.start()] + "(aus Platzgründen weggelassen)\n" + prompt[m.end():]
+            else:
+                lost[what] += 1
+                prompt = prompt[:m.start()] + f"\n- ({'Auslöser' if rx is CALLER else 'weitere Fundstelle'}) {m[1]}:{m[2]}" + prompt[m.end():]
+    notes = [f"{n} {what}" for what, n in lost.items() if n]
+    if full():                                               # erst nur die Dateinamen, die sich wiederholen
+        prompt = _event_texts(_event_texts(prompt, 0), 0, SPARE)
+    whole = prompt
+    for limit in (300, 120, 60, 0):
+        if full() and SPARE.search(prompt):
+            prompt = _event_texts(whole, limit, SPARE) if limit else SPARE.sub(_keys_only, whole)
+            if prompt != whole and "unbenutzte Texte des Events" not in notes:
+                notes.append("unbenutzte Texte des Events")
+    if full():
+        prompt = NEEDS.sub(lambda m: m[1] + (m[2] if len(m[2]) < 1200 else m[2][:1200].rsplit("\n", 1)[0] + "\n- … (gekürzt)"), prompt)
+    whole = prompt
+    for limit in (600, 300, 150, 80):
+        if full():
+            prompt = _event_texts(whole, limit)
+            if prompt != whole and "lange Texte" not in notes and CUT in prompt[prompt.find("### Texte dieses Events"):]:
+                notes.append("lange Texte")
+    return prompt, notes
 
 
 def fit(prompt: str, max_tokens: int) -> str:
-    """Prompt auf max_tokens kürzen: Die hintersten Fundstellen werden zu einer Zeile, Auftrag und Regeln bleiben ganz."""
-    blocks = list(BLOCK.finditer(prompt))
-    while blocks and tokens(prompt) > max_tokens:
-        m = blocks.pop()
-        prompt = prompt[:m.start()] + f"\n- (weitere Fundstelle) {m[1]}:{m[2]}" + prompt[m.end():]
-    return prompt
+    return shorten(prompt, max_tokens)[0]
 
 
 def without_thoughts(answer: str) -> str:
