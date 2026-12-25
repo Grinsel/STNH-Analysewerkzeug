@@ -79,7 +79,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.66.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.67.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1098,7 +1098,10 @@ class App(tk.Tk):
         trow.pack(fill="both", expand=True, pady=(4, 0))
         side = ttk.Frame(trow)
         side.pack(side="left", anchor="n")
-        ttk.Label(side, text="Auftrag an die KI:").pack(anchor="w")
+        line = ttk.Frame(side)
+        line.pack(anchor="w", fill="x")
+        ttk.Label(line, text="Auftrag an die KI:").pack(side="left")
+        tip(ttk.Button(line, text="ⓘ", width=2, style="Small.TButton", command=self.show_always), "Was bei Textfehlern von selbst geprüft wird").pack(side="right", padx=(6, 0))
         ttk.Button(side, text="⤢ Großes Fenster", command=self.task_window).pack(anchor="w", pady=(4, 0))
         self.txt_task = self._textbox(trow, height=3, mono=False)
         self.txt_task.configure(width=30)
@@ -2910,6 +2913,29 @@ class App(tk.Tk):
 
     def task_window(self):
         self._big_window("task", self.txt_task, "Auftrag an die KI")
+
+    def show_always(self):
+        """Was bei Textfehlern ohne Auftrag geprüft wird. Nur zum Lesen, der Wortlaut kommt aus regeln.md."""
+        win = self._big.get("always")
+        if win and win.winfo_exists():
+            win.destroy()                                    # neu: Regeln und Fall können sich geändert haben
+        win = self._big["always"] = tk.Toplevel(self)
+        win.title("Von selbst geprüft")
+        places.remember(self, win, "always", (int(640 * self.scale), int(430 * self.scale)))
+        win.transient(self)
+        body = ttk.Frame(win, padding=14)
+        body.pack(fill="both", expand=True)
+        ttk.Button(body, text="Schließen", command=win.destroy).pack(side="bottom", anchor="e", pady=(10, 0))
+        self._wrapped(ttk.Label(body, text="Bei Textfehlern prüft die KI immer mit, auch ohne Auftrag:", style="Head.TLabel")).pack(fill="x")
+        rules = bugsearch.always_checked()
+        for rule in rules or ["In regeln.md steht dazu gerade nichts."]:
+            self._wrapped(ttk.Label(body, text="• " + tr(rule))).pack(fill="x", pady=(5, 0))
+        desc, tasks = bugsearch.split_task(self.txt_desc.get("1.0", "end").strip())
+        text = chain.is_text_issue(desc, "\n".join([self.var_task.get().strip(), *tasks]), self._bug_ctx_text)
+        self._wrapped(ttk.Label(body, style="Muted.TLabel", text="Der offene Fall gilt als Textfehler." if text else
+                                "Der offene Fall gilt nicht als Textfehler. Dafür müssen Beschreibung oder Auftrag von einem Text, Namen oder einer Übersetzung sprechen.")).pack(fill="x", pady=(12, 0))
+        win.bind("<Escape>", lambda e: win.destroy())
+        self.apply_theme()
 
     def _big_window(self, key: str, field: tk.Text, title: str, ask=None):
         """Dasselbe Feld in groß. Beide zeigen immer denselben Text."""

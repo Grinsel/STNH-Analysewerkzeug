@@ -808,6 +808,22 @@ def load_rules(text_issue: bool = True) -> str:
     return f"\nVerbindliche Regeln und Fakten (vom Tester gepflegt):\n{text}\n" if text else ""
 
 
+ALWAYS = "Nur bei Textfehlern: immer mitprüfen"             # so beginnt die Überschrift in regeln.md
+
+
+def always_checked() -> list[str]:
+    """Was die KI bei Textfehlern ohne Auftrag mitprüft, so wie es gerade in regeln.md steht. Je Punkt ein Text ohne Umbrüche."""
+    out, inside = [], False
+    for line in load_rules().splitlines():
+        if line.startswith("## "):
+            inside = line[3:].strip().startswith(ALWAYS)
+        elif inside and line.startswith("- "):
+            out.append(line[2:].strip())
+        elif inside and line.strip() and out:
+            out[-1] += " " + line.strip()
+    return out
+
+
 def _task_block(task: str, review: bool = False) -> str:
     if not task.strip():
         return ""

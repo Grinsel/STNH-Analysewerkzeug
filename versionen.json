@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.67.0",
+  "datum": "25.12.2026",
+  "de": [
+   "„ⓘ“ neben „Auftrag an die KI“ zeigt, was bei Textfehlern von selbst geprüft wird, und ob der offene Fall als Textfehler gilt."
+  ],
+  "en": [
+   "\"ⓘ\" next to \"Task for the AI\" shows what is checked automatically for text errors, and whether the open case counts as one."
+  ],
+  "fi": [
+   "\"ⓘ\" kohdan \"Tehtävä tekoälylle\" vieressä näyttää, mitä tekstivirheissä tarkistetaan itsestään ja lasketaanko avoin tapaus sellaiseksi."
+  ]
+ },
+ {
   "version": "1.66.0",
   "datum": "25.12.2026",
   "de": [

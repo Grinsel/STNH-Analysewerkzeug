@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.66.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.67.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -92,6 +92,8 @@ auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
    Event-ID oder Schlüssel, das Datum. Was gerade gilt, steht grau im leeren Feld.
 3. **Auftrag an die KI** (optional): eine gezielte Frage, z. B. „Prüfe, ob diese Technologien einem Reich, das
    nicht Borg ist, gegeben werden können“. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.
+   **Textfehler brauchen meist keinen Auftrag:** Geht es um einen Text, prüft die KI von selbst, ob Sprachen gemischt sind, ob der Text auch in anderen Sprachen fehlt, ob ein roher Schlüssel
+   dasteht und ob der deutsche Text zum englischen passt, und schlägt eine Übersetzung vor. **ⓘ** neben dem Feld zeigt die ganze Liste. Sie steht in `regeln.md` (Abschnitt „immer mitprüfen“) und lässt sich dort ändern.
    Das Feld wächst beim Schreiben mit, für lange Aufträge gibt es **⤢ Großes Fenster**.
    Namen aus dem Auftrag werden mit gesucht. Nenne also ruhig beide Seiten, z. B. „Warum nicht in Proto Bio-Masse?“.
    **🔎 Im Mod suchen** (ohne KI, wenige Sekunden). Unter **Fundstellen** steht danach, was gefunden wurde:

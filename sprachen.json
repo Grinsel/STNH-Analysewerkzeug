@@ -5510,5 +5510,53 @@
  "Titel:": {
   "en": "Title:",
   "fi": "Otsikko:"
+ },
+ "Was bei Textfehlern von selbst geprüft wird": {
+  "en": "What is checked automatically for text errors",
+  "fi": "Mitä tekstivirheissä tarkistetaan itsestään"
+ },
+ "Von selbst geprüft": {
+  "en": "Checked automatically",
+  "fi": "Tarkistetaan itsestään"
+ },
+ "Bei Textfehlern prüft die KI immer mit, auch ohne Auftrag:": {
+  "en": "For text errors the AI always checks this too, even without a task:",
+  "fi": "Tekstivirheissä tekoäly tarkistaa aina myös tämän, ilman tehtävääkin:"
+ },
+ "In regeln.md steht dazu gerade nichts.": {
+  "en": "regeln.md currently says nothing about this.",
+  "fi": "regeln.md ei tällä hetkellä sisällä tästä mitään."
+ },
+ "Der offene Fall gilt als Textfehler.": {
+  "en": "The open case counts as a text error.",
+  "fi": "Avoin tapaus lasketaan tekstivirheeksi."
+ },
+ "Der offene Fall gilt nicht als Textfehler. Dafür müssen Beschreibung oder Auftrag von einem Text, Namen oder einer Übersetzung sprechen.": {
+  "en": "The open case does not count as a text error. For that, the description or task must mention a text, a name or a translation.",
+  "fi": "Avointa tapausta ei lasketa tekstivirheeksi. Sitä varten kuvauksessa tai tehtävässä on puhuttava tekstistä, nimestä tai käännöksestä."
+ },
+ "Mischt der Text Sprachen, z. B. Deutsch und Englisch? Die betroffenen Wörter nennen.": {
+  "en": "Does the text mix languages, e.g. German and English? Name the words concerned.",
+  "fi": "Sekoittaako teksti kieliä, esim. saksaa ja englantia? Nimeä kyseiset sanat."
+ },
+ "Fehlt der Text nur auf Deutsch oder auch in anderen Sprachen? Nur Sprachen nennen, deren Datei nachgesehen wurde. Ist der Eintrag dort wortgleich mit dem englischen, gilt er als nicht übersetzt.": {
+  "en": "Is the text missing only in German or in other languages too? Only name languages whose file was checked. If the entry there is identical to the English one, it counts as not translated.",
+  "fi": "Puuttuuko teksti vain saksaksi vai myös muilla kielillä? Nimeä vain kielet, joiden tiedosto on tarkistettu. Jos merkintä on sanasta sanaan sama kuin englanninkielinen, sitä pidetään kääntämättömänä."
+ },
+ "Steht im Spiel ein roher Schlüssel oder ein automatisch gebildeter Name statt eines echten Textes?": {
+  "en": "Does the game show a raw key or an automatically built name instead of a real text?",
+  "fi": "Näkyykö pelissä raaka avain tai automaattisesti muodostettu nimi oikean tekstin sijaan?"
+ },
+ "Passt der deutsche Text inhaltlich zum englischen, und ist er gutes Deutsch? Fehlt der englische Text, das zuerst melden.": {
+  "en": "Does the German text match the English one in content, and is it good German? If the English text is missing, report that first.",
+  "fi": "Vastaako saksankielinen teksti sisällöltään englanninkielistä, ja onko se hyvää saksaa? Jos englanninkielinen teksti puuttuu, ilmoita siitä ensin."
+ },
+ "Fehlende oder falsche Texte mit Schlüssel und Datei nennen und eine Übersetzung vorschlagen. Befehle wie [..], $..$, £..£ und §-Farben bleiben dabei unverändert.": {
+  "en": "Name missing or wrong texts with key and file and suggest a translation. Commands such as [..], $..$, £..£ and § colours stay unchanged.",
+  "fi": "Nimeä puuttuvat tai väärät tekstit avaimineen ja tiedostoineen ja ehdota käännöstä. Komennot kuten [..], $..$, £..£ ja §-värit pysyvät muuttumattomina."
+ },
+ "Nur melden, was zum Fall gehört. Ist ein Punkt in Ordnung, genügt ein halber Satz oder nichts.": {
+  "en": "Only report what belongs to the case. If a point is fine, half a sentence or nothing is enough.",
+  "fi": "Ilmoita vain se, mikä kuuluu tapaukseen. Jos kohta on kunnossa, puoli lausetta tai ei mitään riittää."
  }
 }

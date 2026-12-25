@@ -1,7 +1,7 @@
 # Elfte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit
-Ergebnis: Das Verlauf-Fenster ist 1.64.1. Vorsortieren, Nachträge (G61) sind 1.65.0. Eigener Titel (G56) ist 1.66.0.
+Ergebnis: Das Verlauf-Fenster ist 1.64.1. Vorsortieren, Nachträge (G61) sind 1.65.0. Eigener Titel (G56) ist 1.66.0. Was automatisch geprüft wird (G57), ist 1.67.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -83,3 +83,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - „Aus Fehlersuche übernehmen“ füllt einen leeren Titel nach derselben Reihenfolge, aber nie nur mit einem Datum. Dann meldet die Ampel weiter „Titel fehlt“.
 - **Neu dabei:** Beim Übernehmen in den Bugreport übersetzt die lokale KI die Felder von selbst ins Englische. Ein selbst getippter Titel bleibt dabei jetzt stehen. Auf „🌐 Felder ins Englische“ wird er übersetzt.
 - Alte Fälle behalten ihren gespeicherten Titel, bis sie wieder gespeichert werden.
+**4. G57 Was automatisch geprüft wird, Version 1.67.0:**
+
+- „ⓘ“ neben „Auftrag an die KI“ öffnet die Liste. Sie kommt direkt aus `regeln.md`, Abschnitt „immer mitprüfen“: Änderst du dort etwas, ändert sich die Anzeige mit.
+- Darunter steht, ob der offene Fall gerade als Textfehler gilt. Nur dann gehen diese Regeln an die KI.
+- Absatz in der Anleitung bei „Auftrag an die KI“. Knöpfe mit Textbausteinen gibt es nicht.
+- Englisch und Finnisch sind übersetzt. Neue eigene Regeln erscheinen dort auf Deutsch, bis jemand sie in `sprachen.json` einträgt.
