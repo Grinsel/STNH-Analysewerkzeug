@@ -11,6 +11,7 @@ import tkinter as tk
 
 import deps
 import tables
+import widetable
 from lang import tr
 
 WIKI = "https://www.stnewhorizons.org/events.html?selectedEvent="
@@ -64,6 +65,7 @@ class DepsPage:
         self.tree.configure(yscrollcommand=sb.set)
         self.tree.pack(side="left", fill="both", expand=True)
         sb.pack(side="left", fill="y")
+        widetable.Wide(self.tree, app.scale)
         self.tree.bind("<<TreeviewOpen>>", lambda e: self._open(self.tree.focus()))
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._show_code())
         self.tree.tag_configure("group", font=("Segoe UI", 10, "bold"))

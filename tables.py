@@ -63,6 +63,7 @@ class Table:
         self.tree, self.now, self.own = tree, None, None     # own: eigene Sortierung der Seite, bekommt die Spalte
         self.has_names = "tree" in str(tree.cget("show"))
         self.cols = (["#0"] if self.has_names else []) + list(tree["columns"])
+        self.main = "#0" if self.has_names else next((c for c in tree["columns"] if tree.tk.getboolean(tree.column(c, "stretch"))), self.cols[0])      # dort sucht das Springen
         self._order: dict[str, int] = {}
         self._job, self._buffer, self._at = None, "", 0.0
         if sort:
@@ -164,8 +165,7 @@ class Table:
         while todo:
             rows.append(todo.pop(0))
             todo[:0] = tree.get_children(rows[-1])
-        main = next((c for c in tree["columns"] if tree.column(c, "stretch")), self.cols[0]) if not self.has_names else "#0"
-        for col in dict.fromkeys([self.now[0] if self.now else main, main]):       # steht dort nichts Passendes (z. B. ein Datum), die Hauptspalte
+        for col in dict.fromkeys([self.now[0] if self.now else self.main, self.main]):       # steht dort nichts Passendes (z. B. ein Datum), die Hauptspalte
             names = [plain(self.text(r, col)) for r in rows]
             want = plain(typed) or typed
             hits = [r for r, n in zip(rows, names) if n.startswith(want)]

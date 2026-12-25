@@ -311,7 +311,7 @@ class Window(tk.Toplevel):
         upper, lower = ttk.Frame(pan), ttk.Frame(pan)
         pan.add(upper, weight=1)
         pan.add(lower, weight=1)
-        self.tree = app._tree(upper, (("title", "Punkt", 430, True), ("state", "Stand", 150, False)), sort=False)
+        self.tree = app._tree(upper, (("title", "Punkt", 430, True), ("state", "Stand", 150, False)), sort=False, wide=False)      # schmal am Bildschirmrand soll „Stand“ zu sehen bleiben
         self.tree.configure(selectmode="browse", style="Touch.Treeview")
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._chosen())
         head = ttk.Frame(lower)

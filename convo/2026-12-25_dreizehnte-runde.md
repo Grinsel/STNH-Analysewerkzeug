@@ -1,7 +1,7 @@
 # Dreizehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Bilder im Bugreport (G74) sind 1.76.1. Alte Fälle neu suchen (G70) ist 1.77.0. Strg + A (G69) ist 1.78.0.
+Ergebnis: Bilder im Bugreport (G74) sind 1.76.1. Alte Fälle neu suchen (G70) ist 1.77.0. Strg + A (G69) ist 1.78.0. Rollbalken (G68) ist 1.79.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -83,3 +83,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Gilt in jeder Tabelle, in der man mehrere Zeilen markieren kann. Was in einer zugeklappten Gruppe steckt oder ausgefiltert ist, bleibt unmarkiert.
 - In „Entwürfe vorsortieren“ geht es gleich nach dem Öffnen und auch, wenn zuletzt ein Knopf dran war. In Textfeldern markiert Strg + A weiter den Text.
 - Steht in der Anleitung und im Hinweis bei Schritt 2.
+**4. G68 Waagerechter Rollbalken, Version 1.79.0:**
+
+- Die letzte Spalte wird jetzt so breit wie ihr längster Text. Passt das nicht ins Fenster, erscheint unten der Balken, sonst nicht. Es geht auch mit Umschalt + Mausrad.
+- Die Spalten davor behalten höchstens ihre vorgesehene Breite, sonst schöbe ein langer Titel alles andere aus dem Bild. Freier Platz geht zuerst an Spalten, deren Text noch abgeschnitten ist. Ziehst du eine Spalte
+  von Hand, bleibt sie so.
+- Gilt für alle Tabellen, auch „Log-Fehler“, „Events & Flags“ und „Abhängigkeiten“. Ausnahme ist der Testplan: Liegt er schmal am Bildschirmrand, soll „Stand“ zu sehen bleiben.
+- Der ganze Grund steht nach einem Klick weiter unter der Tabelle.

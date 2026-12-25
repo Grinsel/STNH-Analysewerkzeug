@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.79.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Tabellen haben unten einen Rollbalken, wenn eine Spalte nicht ganz hineinpasst, zum Beispiel „Grund“ in „Entwürfe vorsortieren“. Er ist nur zu sehen, wenn es etwas zu rollen gibt."
+  ],
+  "en": [
+   "Tables have a scroll bar at the bottom when a column does not fit completely, for example \"Reason\" in \"Presort drafts\". It only shows when there is something to scroll."
+  ],
+  "fi": [
+   "Taulukoissa on alareunassa vierityspalkki, kun sarake ei mahdu kokonaan, esimerkiksi \"Syy\" kohdassa \"Esilajittele luonnokset\". Se näkyy vain, kun on vieritettävää."
+  ]
+ },
+ {
   "version": "1.78.0",
   "datum": "25.12.2026",
   "de": [

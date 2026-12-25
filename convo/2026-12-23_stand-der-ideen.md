@@ -145,6 +145,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G74 | Bilder der Fehlersuche kommen von selbst in den Bugreport | 1.76.1 |
 | G70 | „Lokal analysieren“ sucht alte Fälle von selbst neu | 1.77.0 |
 | G69 | Strg + A markiert in Tabellen alle sichtbaren Zeilen | 1.78.0 |
+| G68 | Waagerechter Rollbalken in Tabellen | 1.79.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -76,13 +76,14 @@ import textfind
 import touch
 import triage
 import textpage
+import widetable
 import winhelp
 from emptyhint import EmptyHint
 from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.78.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.79.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -950,7 +951,8 @@ class App(tk.Tk):
         self.texts.append(t)
         return t
 
-    def _tree(self, parent, cols, sort: bool = True) -> ttk.Treeview:
+    def _tree(self, parent, cols, sort: bool = True, wide: bool = True) -> ttk.Treeview:
+        """wide=False: ohne waagerechten Rollbalken, die Spalten schrumpfen mit dem Fenster."""
         frame = ttk.Frame(parent)
         tree = ttk.Treeview(frame, columns=[c[0] for c in cols], show="headings", selectmode="extended")
         for cid, title, width, stretch in cols:
@@ -963,6 +965,8 @@ class App(tk.Tk):
         sb.pack(side="left", fill="y")
         frame.pack(fill="both", expand=True)
         tables.Table(tree, sort)
+        if wide:
+            widetable.Wide(tree, self.scale)
         return tree
 
     @staticmethod
