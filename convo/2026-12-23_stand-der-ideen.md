@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (Spock: testen und entscheiden, was als Nächstes kommt)
+Status: offen (elfte Runde beauftragt)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,7 +13,16 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Zurzeit nichts. Spock gibt neue Punkte frei.
+Beschrieben in `2026-12-25_elfte-runde.md`. Davor kommt dort noch ein kleiner Fehler am Verlauf-Fenster aus 1.62.0.
+
+| Punkt | Was | Stand |
+|---|---|---|
+| G61 | Vorsortieren: Claude nur bei unklar, ohne Kontingent lokal weiter, Zeitpunkt anzeigen | beauftragt |
+| G56 | Eigenes Titel-Feld für Fälle | beauftragt |
+| G57 | Zeigen, was bei Textfehlern automatisch geprüft wird | beauftragt |
+| G58 | Gleichen Spielstand nur einmal hochladen und speichern | beauftragt |
+| G55 | Testplan mit dem Finger bedienen | beauftragt |
+| G60 | Großprüfung mit der lokalen KI, zuerst Anführereigenschaften | beauftragt |
 
 ### Später
 
@@ -26,6 +35,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G2 | Werkzeug in weiteren Sprachen: Russisch, dann Spanisch und Französisch | neu, braucht G5 und je Sprache jemanden zum Gegenlesen |
 | G1 | Andere KI statt Claude, z. B. ChatGPT über Codex | neu |
 | G27 | Erweitertes Logging der Mod in `game.log` nutzen | neu, siehe unten |
+| G59 | Hilfe mit F1 zum offenen Reiter, mit Bildern und Pfeilen | neu, erst wenn sich die Oberfläche seltener ändert |
 
 ### Nur bei Bedarf
 

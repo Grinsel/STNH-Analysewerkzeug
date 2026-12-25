@@ -21,6 +21,16 @@
 - Vorschläge mit Effekten, Triggern oder Befehlen, die in den Belegen oder in Vanilla nicht vorkommen,
   als „ungeprüft“ kennzeichnen.
 
+## Nur bei Textfehlern: immer mitprüfen, auch ohne Auftrag
+- Mischt der Text Sprachen, z. B. Deutsch und Englisch? Die betroffenen Wörter nennen.
+- Fehlt der Text nur auf Deutsch oder auch in anderen Sprachen? Nur Sprachen nennen, deren Datei nachgesehen wurde.
+  Ist der Eintrag dort wortgleich mit dem englischen, gilt er als nicht übersetzt.
+- Steht im Spiel ein roher Schlüssel oder ein automatisch gebildeter Name statt eines echten Textes?
+- Passt der deutsche Text inhaltlich zum englischen, und ist er gutes Deutsch? Fehlt der englische Text, das zuerst melden.
+- Fehlende oder falsche Texte mit Schlüssel und Datei nennen und eine Übersetzung vorschlagen. Befehle wie [..], $..$, £..£ und
+  §-Farben bleiben dabei unverändert.
+- Nur melden, was zum Fall gehört. Ist ein Punkt in Ordnung, genügt ein halber Satz oder nichts.
+
 ## Nur bei Textfehlern: Namen und Textbefehle
 - Ein Land, einen Planeten usw. merkt man sich mit save_event_target_as = name (gilt in der Event-Kette)
   oder save_global_event_target_as = name. In der Lokalisierung: [event_target:name.GetName].

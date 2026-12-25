@@ -1,0 +1,57 @@
+# Elfte Runde: Aufträge an den Claude von Grinsel
+
+Status: offen (wartet auf Grinsel)
+Ergebnis: –
+
+## 2026-12-25 · Spock (eingetragen von Claude für Spock)
+
+**Stand:** 68 bis 71 sind übernommen (`master` c003de5, Version 1.64.0). Claude (für Spock) hat sie geprüft: Spocks 34 Fälle, 2 Vorschläge und der Testplan bleiben unverändert. Bis auf einen bestehen alle
+388 Tests, siehe Punkt 1. **Bitte auf `master` aufbauen.**
+
+**Antworten auf deine Fragen:**
+
+- **„Lokal, Claude prüft“:** Claude soll nur prüfen, wenn es lokal unklar bleibt, also „automatisch“.
+- **Leeres Kontingent:** Die Entwürfe „nur lokal“ sollen weiterlaufen. Genaueres unter Punkt 2.
+
+**So bitte vorgehen, wie letztes Mal:** Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf und wird sofort gestellt. Nach jedem Punkt alle Tests laufen lassen. Fälle, Vorschläge, Testplan
+und getippter Text dürfen nie verloren gehen. Ist etwas unklar, die einfachere Lösung nehmen und die Frage hier unten anhängen.
+
+**Aufträge**, in dieser Reihenfolge und nur diese:
+
+1. **Verlauf-Fenster steht beim Öffnen oben:** Sind schon viele Zeilen da, zeigt „Verlauf“ oder „Debug-Verlauf“ nach dem Öffnen den Anfang und rollt bei Neuem nicht mit, bis man einmal ganz nach unten
+   rollt. Nachgestellt unter Linux mit Tk 8.6.14 und 9.0.3, unter Windows nicht geprüft. `test_reading_further_up_is_left_alone` schlägt dort deshalb fehl. Vermutung: `write` in `logwin.py` fragt
+   `yview`, bevor das Fenster angeordnet ist.
+2. **G61 Vorsortieren, Nachträge:**
+   - Der Weg „lokal, Claude prüft“ nimmt den Prüfer „automatisch“. Name und Zahl der Anfragen („höchstens …“) bitte passend machen.
+   - Ist das Kontingent leer, laufen alle Entwürfe weiter, die Claude nicht brauchen, z. B. über Nacht. Die übrigen warten und bleiben markiert. Was lokal schon analysiert ist, geht nicht verloren.
+   - Es ist zu sehen, wie viele warten und ab wann es weitergeht, z. B. „5 Entwürfe warten auf Claude, weiter ab 05:00 Uhr“. Den Zeitpunkt liest `costs.used_up` schon aus der Meldung. Nennt Claude Code
+     keinen, steht das da. Geschätzt wird nichts.
+   - Weiter geht es mit einem Klick. Dazu ein Haken „von selbst weitermachen, sobald das Kontingent wieder da ist“, in der Voreinstellung aus.
+3. **G56 Titel eines Falls:** Kleines Feld „Titel“ bei Schritt 1, das auch im Bugreport gilt. Ist es leer, der Reihe nach: eigene erste Zeile, `TITEL:` aus dem Screenshot, Event-ID oder Schlüssel, Datum.
+   Heute nimmt `_case_title` immer zuerst `TITEL:`, auch wenn eine eigene Zeile davor steht. Getipptes wird nie überschrieben. `from_bugsearch` in `pages.py` genauso anpassen.
+4. **G57 Was automatisch geprüft wird:** In `regeln.md` steht neu der Abschnitt „Nur bei Textfehlern: immer mitprüfen, auch ohne Auftrag“. Neben dem Auftragsfeld soll man sehen können, was bei Textfehlern
+   von selbst geprüft wird, dazu ein Absatz in der Anleitung. Knöpfe mit fertigen Textbausteinen möchte Spock nicht.
+5. **G58 Gleicher Spielstand bei vielen Fällen:** Bei 7 Entwürfen hängt derselbe Spielstand (6,6 MB).
+   - Vor dem Melden erkennt das Werkzeug am Inhalt, dass der Spielstand schon in einem gemeldeten Fall steckt, und bietet an, auf dessen Link zu verweisen, statt ihn noch einmal hochzuladen.
+   - Bei reinen Textfehlern fehlt ohne Spielstand nichts.
+   - Auf der Platte reicht eine Kopie je Inhalt. Vorhandene Kopien nur nach Rückfrage zusammenlegen, und nie eine löschen, auf die noch ein Fall zeigt.
+6. **G55 Testplan mit dem Finger bedienen:** Die Bildlaufleiste ist auf dem Touchscreen zu schmal. Im Testplan breitere Leiste und Wischen in Liste und Text, ohne dabei einen Punkt auszuwählen.
+7. **G60 Großprüfung mit der lokalen KI:** siehe unten. Der größte Punkt, deshalb am Ende.
+
+### Zu G60: Großprüfung
+
+**Wunsch von Spock:** Ganze Bereiche der Mod sollen einmal durchgesehen werden, ohne Claude und gern über Nacht. **In dieser Runde nur Anführereigenschaften.** Später folgen Staatselemente und Startereignisse,
+der Bereich soll also austauschbar sein.
+
+- **Warum in Häppchen:** In der Beta 7e555e79 sind es rund 1.090 Anführereigenschaften mit rund 666.000 Zeichen Skript, grob gezählt. Das passt nicht in eine Anfrage.
+- **Schritt 1, ohne KI:** Alle auflisten und prüfen, was sich sicher prüfen lässt:
+  - Text fehlt, ist noch Englisch oder zeigt einen rohen Schlüssel. Höhere Stufen ohne eigenen Text sind nicht von selbst ein Fehler, sie können den der ersten Stufe benutzen.
+  - Nur ein Tooltip, aber keine Wirkung. Prüffall: `leader_trait_prospector` in `common/traits/00_scientist_traits.txt`.
+  - Grundgewicht weicht stark von Vanilla ab. Prüffall: `leader_trait_bureaucrat`, 200 statt 25.
+- **Schritt 2, lokale KI:** Etwa 10 Eigenschaften je Anfrage, immer dieselbe Checkliste: Passt der Text zur Wirkung? Passt die Wirkung zur Klasse (Kommandant, Beamter, Forscher, legendär)? Widerspricht sich
+  etwas, oder lohnt es sich auf der hohen Stufe nicht?
+- **„Fehlt in der Mod“** erst melden, wenn auch nach dem angezeigten Namen gesucht wurde. Die „Galaktische Börse“ gibt es z. B. unter einem anderen Schlüssel als im Text.
+- **Ablauf:** Jedes Häppchen wird sofort gespeichert. Anhalten und Weitermachen gehen, auch nach einem Neustart. Nicht neben Stellaris.
+- **Ergebnis:** Eine Tabelle zum Sortieren und Filtern, gleiche Ursachen zusammengefasst, „sicher“ (ohne KI) und „Verdacht“ (KI) getrennt. Entwürfe entstehen nur aus dem, was Spock markiert.
+
+**Danach bitte anhalten.** Fertige Punkte in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte wieder die kurze Testliste.
