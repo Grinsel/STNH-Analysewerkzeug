@@ -1171,8 +1171,8 @@ class App(tk.Tk):
         hints = sum(lb.winfo_reqheight() for lb, _ in self._hints) + int(10 * self.scale)
         picture = self.box_thumb.winfo_reqheight() if self.images else 0
         base = (hints if self._hints_shown() else 0) + (picture if self.box_thumb.winfo_manager() else 0)      # steckt schon in der Höhe
-        self._auto = {"thumb": room(picture - base), "hints": room(picture + hints - base)}
-        thumb, show = (fold.get(k, self._auto[k]) for k in ("thumb", "hints"))
+        self._folded = {"thumb": room(picture - base), "hints": room(picture + hints - base)}
+        thumb, show = (fold.get(k, self._folded[k]) for k in ("thumb", "hints"))
         self._thumb_shown = bool(thumb)
         if bool(self.images and thumb) != bool(self.box_thumb.winfo_manager()):
             if self.images and thumb:
@@ -1193,7 +1193,7 @@ class App(tk.Tk):
         fold = dict(fold) if isinstance(fold, dict) else {}
         now = self._thumb_shown if what == "thumb" else self._hints_shown()
         fold.pop(what, None)
-        if (not now) != getattr(self, "_auto", {}).get(what, True):
+        if (not now) != getattr(self, "_folded", {}).get(what, True):
             fold[what] = not now
         self.cfg["bug_fold"] = fold
         self.save_cfg()
