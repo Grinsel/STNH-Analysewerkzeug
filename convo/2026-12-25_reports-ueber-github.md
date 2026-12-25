@@ -13,7 +13,7 @@ KI, ähnlich aufgebaut wie das STNH-Wiki. Alle Tester und ihre Werkzeuge arbeite
 
 ### Entwurf
 
-1. **Ablage:** eigener Zweig `reports` ohne Programmcode. Ein Ordner je Report mit fester Nummer: `report.json` (Felder für Werkzeug und KI), `report.md` (lesbar), Bilder, kurzer Log-Auszug. Status: gemeldet, bestätigt,
+1. **Ablage:** eigenes Repo nur für Reports, ohne Programmcode. Ein Ordner je Report mit fester Nummer: `report.json` (Felder für Werkzeug und KI), `report.md` (lesbar), Bilder, kurzer Log-Auszug. Status: gemeldet, bestätigt,
    behoben, abgelehnt. Spielstände nur als Link oder auf Anfrage, sonst wird das Repo schnell riesig.
 2. **„Auf GitHub melden“ im Werkzeug:** Vorher zeigt es genau, was öffentlich wird, und sucht nach ähnlichen Reports. Benutzernamen in Pfaden entfernt es wie bisher. Vorschlag: Der Tester meldet sich mit dem eigenen
    GitHub-Konto an, der Report kommt als Pull Request. So braucht niemand Schreibrechte. Copy-and-paste nach Discord bleibt, bis das Team umsteigt.
@@ -26,7 +26,8 @@ KI, ähnlich aufgebaut wie das STNH-Wiki. Alle Tester und ihre Werkzeuge arbeite
 
 **An Spock:**
 
-- Zweig im Repo des Werkzeugs, wie Grinsel es vorschlägt, oder ein eigenes Repo nur für Reports? Ich empfehle ein eigenes: Dann sind die Rechte getrennt, und wer Reports annimmt, braucht keinen Zugriff auf den Code.
+- Grinsel dachte zuerst an einen Zweig im Repo des Werkzeugs und findet jetzt ein **eigenes Repo nur für Reports** besser: Dann sind die Rechte getrennt, und wer Reports annimmt, braucht keinen Zugriff auf den Code.
+  Bist du einverstanden? Und wem soll es gehören: dir, Grinsel oder dem STNH-Team?
 - Was fehlt dir in Discord am meisten, und welche Angaben sollen in der Übersicht sofort zu sehen sein?
 - Sollen auch Vorschläge dort landen oder erst einmal nur Fehler?
 - Was wird aus den Fällen, die schon in Discord gemeldet sind?
