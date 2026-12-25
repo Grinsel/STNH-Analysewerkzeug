@@ -12,15 +12,19 @@ import webbrowser
 from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
 
-import activity
 import bugsearch
 import cases as cs
+import digest
+import hardware
+import kinds
 import locate
 import modnews
+import places
 import logs
 import osinfo
 
 import report as rp
+import stepkeys
 import testmod as tm
 import versions as vs
 import winhelp
@@ -34,14 +38,14 @@ tr_ = tr                    # in ReportPage.__init__ heißt ein Rahmen „tr“
 # ==========================================================================
 # Bugreport
 # ==========================================================================
-class ReportPage:
+class ReportPage(stepkeys.StepKeys):
     # Oberfläche durchgehend deutsch – der Forumsbeitrag wird erst am Ende übersetzt
     FIELDS = [("title", "Titel (kurz)"), ("mod_version", "Mod-Version"), ("game_version", "Spielversion"),
               ("save_start_version", "Spielstand begonnen mit"), ("empire", "Reich"), ("year", "Jahr"),
               ("map", "Karte"), ("what_where", "Was / Wo"), ("recent_action", "Letzte Aktion"),
               ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem"),
-              ("game_mode", "Gespielt im")]
-    COMBOS = ("mod_version", "save_start_version", "area", "map", "system")
+              ("game_mode", "Gespielt im"), ("gpu", "Grafikkarte"), ("ram", "Arbeitsspeicher")]
+    COMBOS = ("mod_version", "save_start_version", "area", "map", "system", "gpu")
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
     HINTS = {
         "title": "kurz, z. B. Borg-Ende-Event zeigt keinen Reichsnamen (wird übersetzt)",
@@ -68,6 +72,10 @@ class ReportPage:
         self._mode_boxes: list[ttk.Combobox] = []       # Auswahl Einzelspieler/Mehrspieler, hier und im Anfänger-Modus
         self._auto_mode = False                         # aus dem Spielstand vorbelegt, nicht selbst gewählt
         self.auto: dict[str, str] = {}                  # von selbst eingetragen: Feld -> Wert, siehe typed()
+        self.var_hw = tk.BooleanVar(value=False)        # Grafikkarte und Arbeitsspeicher im Bericht
+        self.hw_own: bool | None = None                 # selbst angehakt oder abgewählt, None = richtet sich nach dem Fehler
+        self._hw_filled = False                         # nur einmal je Fall: Wer ein Feld leert, bekommt es nicht wieder gefüllt
+        self._hw_here: tuple[list[str], str] | None = None
         self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
@@ -80,14 +88,28 @@ class ReportPage:
         grid = ttk.Frame(left)
         grid.pack(fill="x")
         layout = [["title"], ["mod_version", "game_version", "save_start_version"], ["empire", "year", "map"],
-                  ["what_where", "area"], ["recent_action", "recent_event"], ["system", "game_mode"]]
+                  ["what_where", "area"], ["recent_action", "recent_event"], ["system", "game_mode"], ["gpu", "ram"]]
+        top = ttk.Frame(left)
+        top.pack(fill="x", before=grid, pady=(0, 2))
+        ttk.Label(top, text="Art des Fehlers:").pack(side="left", padx=(0, 4))
+        self.kind = ""                                  # Schlüssel aus kinds.NAMES, gehört zum Fall
+        self.unfolded = False
+        self._kind_boxes: list[ttk.Combobox] = []
+        self.kind_box(top).pack(side="left")
+        self.btn_fold = ttk.Button(top, command=self._fold)
+        self._cells: list[tuple[ttk.Frame, list[tuple[str, list]]]] = []       # Zeile -> (Feld, [(Baustein, Lage)])
+        self._shown: set[str] = set()
         self.combos: dict[str, ttk.Combobox] = {}
         labels = dict(self.FIELDS)
         for r, row in enumerate(layout):
             fr = ttk.Frame(grid)
             fr.grid(row=r, column=0, sticky="ew", pady=2)
+            self._cells.append((fr, []))
+            if "gpu" in row:
+                self.hw_box(fr).pack(side="left", padx=(0, 8))
             for key in row:
                 ttk.Label(fr, text=labels[key] + ":").pack(side="left", padx=(0, 4))
+                self._cells[-1][1].append((key, []))
                 keep = ("map",) if app.edition == locate.PUBLIC else ("save_start_version", "map")
                 v = tk.StringVar(value=app.cfg.get(f"rep_{key}", "") if key in keep else "")
                 self.vars[key] = v
@@ -106,6 +128,11 @@ class ReportPage:
                 v.trace_add("write", lambda *_: self.preview())
                 if key in self.HINTS:
                     self._placeholder(w, v, self.HINTS[key])
+        for fr, cells in self._cells:                   # Lage merken: je Feld seine Beschriftung und das Feld, bei der Grafikkarte auch der Haken
+            parts = [(w, w.pack_info()) for w in fr.pack_slaves()]
+            extra = len(parts) - 2 * len(cells)
+            for n, (_, mine) in enumerate(cells):
+                mine += parts[(extra + 2 * n if n else 0):extra + 2 * n + 2]
         grid.columnconfigure(0, weight=1)
         self.lbl_title = ttk.Label(left, style="Muted.TLabel")
         self.lbl_title.pack(anchor="w")
@@ -116,7 +143,7 @@ class ReportPage:
         sv = ttk.Frame(att)
         sv.pack(side="left", fill="both", expand=True, padx=(0, 6))
         ttk.Label(sv, text="Spielstände", style="Head.TLabel").pack(anchor="w")
-        self.lst_saves = tk.Listbox(sv, height=4, relief="flat", highlightthickness=0)
+        self.lst_saves = tk.Listbox(sv, height=3, relief="flat", highlightthickness=0)
         self.lst_saves.pack(fill="x")
         b = ttk.Frame(sv)
         b.pack(fill="x", pady=2)
@@ -126,7 +153,7 @@ class ReportPage:
         sh = ttk.Frame(att)
         sh.pack(side="left", fill="both", expand=True)
         ttk.Label(sh, text="Screenshots", style="Head.TLabel").pack(anchor="w")
-        self.lst_shots = tk.Listbox(sh, height=4, relief="flat", highlightthickness=0)
+        self.lst_shots = tk.Listbox(sh, height=3, relief="flat", highlightthickness=0)
         self.lst_shots.pack(fill="x")
         b = ttk.Frame(sh)
         b.pack(fill="x", pady=2)
@@ -156,8 +183,13 @@ class ReportPage:
         self.txt = {}
         for key, label in (("summary", "Kurzfassung / Frage an die Entwickler (steht immer ganz oben im Beitrag)"),
                            ("problem", "Problem"), ("cause", "Mögliche Ursache"), ("fix", "Lösungsvorschlag")):
-            ttk.Label(left, text=label, style="Head.TLabel").pack(anchor="w", pady=(6, 0))
-            t = app._textbox(left, height=2 if key == "summary" else 3, mono=(key == "fix"))
+            head = ttk.Frame(left)
+            head.pack(fill="x", pady=(6, 0))
+            ttk.Label(head, text=label, style="Head.TLabel").pack(side="left")
+            if key == "problem":
+                tip(ttk.Button(head, text="Σ Aus dem ganzen Fall …", command=lambda: digest.to_report(app)),
+                    "Eine KI fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, mit Vorschau").pack(side="right")
+            t = app._textbox(left, height=2, mono=(key == "fix"))      # Mindesthöhe, bei Platz wachsen sie
             t.master.pack(fill="both", expand=key != "summary")
             t.bind("<KeyRelease>", lambda e: self.preview())
             self.txt[key] = t
@@ -207,6 +239,8 @@ class ReportPage:
         ttk.Label(hr, text="Beitrag (Discord-Markdown)", style="Head.TLabel").pack(side="left")
         self.lbl_parts = ttk.Label(hr, text="", style="Muted.TLabel")
         self.lbl_parts.pack(side="left", padx=10)
+        tip(ttk.Button(hr, text="⧉", width=3, command=lambda: places.mirror(app, self.txt_prev, "own_preview", "Beitrag (Discord-Markdown)")),
+            "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").pack(side="right")
         self.part_btns = ttk.Frame(right)               # eigene Zeile, bricht bei vielen Nachrichten um
         self.part_btns.pack(fill="x", pady=(0, 4))
         self._part_buttons = []
@@ -219,11 +253,7 @@ class ReportPage:
         ttk.Button(st, text="↺ von vorn", command=self.reset_steps).pack(side="left", padx=4)
         self.btn_forum = ttk.Button(hr, text="↗ Forum", command=self.open_forum)     # nur öffentliche Fassung
         self._wait = 0                                  # Sekunden bis zum Ende der Forumssperre
-        self._hotkey: winhelp.Hotkey | None = None
-        self._bubble: tk.Toplevel | None = None
-        self._note = ""                                 # Hinweis im kleinen Fenster statt als Dialog hinter Discord
-        self.var_hotkey = tk.BooleanVar(value=False)
-        self.hotkey_name = str(app.cfg.get("discord_hotkey", "F8"))
+        self.init_keys(app)
         ttk.Checkbutton(st, text=f"⌨ Mit Taste {self.hotkey_name}", variable=self.var_hotkey,
                         command=self._toggle_hotkey).pack(side="left", padx=4)
         cs_row = ttk.Frame(right)
@@ -250,6 +280,78 @@ class ReportPage:
                        "Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → "
                        "Tags „Open“ + passender Tag → weitere Nachrichten als Antwort.").pack(anchor="w", pady=4)
         self.refresh_logs()
+
+    # ---------- Fehlerart ----------
+    def kind_box(self, parent) -> ttk.Combobox:
+        box = ttk.Combobox(parent, state="readonly", width=14)
+        box.bind("<<ComboboxSelected>>", lambda e: self.set_kind(list(kinds.NAMES)[box.current()]))
+        self._kind_boxes.append(box)
+        return box
+
+    def set_kind(self, kind: str):
+        self.kind, self.unfolded = kind if kind in kinds.NAMES else "", False
+        self._show_cells(fresh=True)
+        self.preview()
+
+    def _fold(self):
+        self.unfolded = not self.unfolded
+        self._show_cells(fresh=True)
+
+    def _show_cells(self, fresh: bool = False):
+        """Nur die nötigen Felder zeigen. fresh=False: höchstens etwas dazu, damit beim Tippen nichts verschwindet."""
+        every = {k for _, cells in self._cells for k, _ in cells}
+        want = kinds.shown(self.kind, set(self.typed()), every, self.unfolded)
+        want |= set() if fresh else self._shown
+        for box in self._kind_boxes:
+            box.configure(values=[tr(x) for x in kinds.NAMES.values()])
+            box.set(tr(kinds.NAMES[self.kind]))
+        hidden = len(every - want)
+        self.btn_fold.configure(text=f"▸ Weitere Felder ({hidden})" if hidden else "▾ Weniger Felder")
+        if self.kind and (hidden or self.unfolded):
+            self.btn_fold.pack(side="left", padx=8)
+        else:
+            self.btn_fold.pack_forget()
+        if want == self._shown:
+            return
+        self._shown = want
+        for fr, cells in self._cells:
+            for w in fr.pack_slaves():
+                w.pack_forget()
+            mine = [parts for key, parts in cells if key in want]
+            for parts in mine:
+                for w, info in parts:
+                    w.pack(**info)
+            fr.grid() if mine else fr.grid_remove()
+
+    # ---------- Grafikkarte und Arbeitsspeicher ----------
+    def hw_box(self, parent) -> ttk.Checkbutton:
+        return tip(ttk.Checkbutton(parent, text="In den Bericht:", variable=self.var_hw, command=self._hw_clicked),
+                   "Bei Abstürzen und Grafikfehlern von selbst angehakt")
+
+    def _hw_clicked(self):
+        self.hw_own = self.var_hw.get()
+        self.preview()
+
+    def _hw_look(self):
+        """Vor jeder Vorschau: Haken nach dem Fehler setzen und die Angaben dieses PCs eintragen. Gelesen wird erst, wenn es gebraucht wird."""
+        if self.hw_own is None:
+            said = (self.vars["title"].get(), self.vars["what_where"].get(), self.txt["problem"].get("1.0", "end"), self.app.txt_desc.get("1.0", "end"))
+            want = self.kind in kinds.HARDWARE if self.kind else any(hardware.matters(x) for x in said)
+            if want != self.var_hw.get():
+                self.var_hw.set(want)
+        if not self.var_hw.get() or self._hw_filled:
+            return
+        self._hw_filled = True                          # zuerst: Das Eintragen ruft die Vorschau wieder auf
+        if self._hw_here is None:
+            self._hw_here = hardware.cards(), hardware.memory()
+        cards, ram = self._hw_here
+        self.combos["gpu"].configure(values=cards)
+        # Welche von mehreren Karten das Spiel benutzt, ist nicht sicher: Es gilt die zuletzt gewählte, sonst bleibt das Feld leer
+        gpu = cards[0] if len(cards) == 1 else next((c for c in cards if c.split(",")[0] == self.app.cfg.get("gpu")), "")
+        for k, v in (("gpu", gpu), ("ram", ram)):
+            if v and not self.vars[k].get():
+                self.auto[k] = v
+                self.vars[k].set(v)
 
     # ---------- Einzelspieler oder Mehrspieler ----------
     GAME_MODES = {"single": "Einzelspieler", "multi": "Mehrspieler"}
@@ -448,9 +550,12 @@ class ReportPage:
         self.shots.clear(); self.lst_shots.delete(0, "end")
         self.var_tested.set(False)
         self.files.clear()
-        self._auto_start = self._auto_mode = False
+        self._auto_start = self._auto_mode = self._hw_filled = False
+        self.hw_own = None
         self.edition = ""
+        self.kind, self.unfolded = "", False
         self.auto = {k: v.get() for k, v in self.vars.items() if v.get()}       # bleibt vom vorigen Bericht stehen
+        self._show_cells(fresh=True)
         self.preview()
 
     def system_here(self) -> str:
@@ -463,6 +568,8 @@ class ReportPage:
     def _chosen(self, key: str):
         if key == "mod_version":
             self.edition = self.app.edition             # die Liste zeigt die Versionen der eingestellten Fassung
+        elif key == "gpu":
+            self.app.set_option("gpu", self.vars["gpu"].get().split(",")[0])
         self.preview()
 
     def fill_auto(self):
@@ -493,7 +600,7 @@ class ReportPage:
 
     # ---------- Speichern / Laden (Fälle) ----------
     def export(self) -> dict:
-        return {"vars": {k: v.get() for k, v in self.vars.items()}, "edition": self.edition,
+        return {"vars": {k: v.get() for k, v in self.vars.items()}, "edition": self.edition, "hardware": self.hw_own, "kind": self.kind,
                 "txt": {k: t.get("1.0", "end").strip() for k, t in self.txt.items()},
                 "tested": self.var_tested.get(), "saves": [str(p) for p in self.saves],
                 "shots": [str(p) for p in self.shots], "files": [str(p) for p in self.files],
@@ -504,6 +611,8 @@ class ReportPage:
         self.auto = {}
         self.keep_german(d.get("german"))
         self.edition = d.get("edition", "") if d.get("edition", "") in rp.EDITIONS else ""
+        self.hw_own = d["hardware"] if isinstance(d.get("hardware"), bool) else None
+        self._hw_filled = any(d.get("vars", {}).get(k) for k in ("gpu", "ram"))      # der PC, auf dem gespielt wurde
         for k, v in d.get("vars", {}).items():
             if k in self.vars:
                 self.vars[k].set(v)
@@ -517,7 +626,7 @@ class ReportPage:
         for p in d.get("shots", []):
             self.add_shot(self.app.kept(p))
         self.files = [Path(p) for p in d.get("files", []) if Path(p).is_file()]
-        self.preview()
+        self.set_kind(d.get("kind", ""))
 
     # ---------- Übernahme aus der Fehlersuche ----------
     def from_bugsearch(self):
@@ -712,12 +821,16 @@ class ReportPage:
         log = self._log_path()
         ex = self._game_log_excerpt()
         excerpts = {"game_log_excerpt.txt": ex} if ex else {}
+        if not self.var_hw.get():
+            v["gpu"] = v["ram"] = ""
         texts = {k: cs.private(t.get("1.0", "end")) for k, t in self.txt.items()}
         return rp.Report(**{k: cs.private(x) for k, x in v.items()}, **texts, edition=self.edition, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
                          fix_tested=self.var_tested.get(), saves=list(self.saves), screenshots=list(self.shots),
                          logs=[log] if log else [], files=list(self.files))
 
     def preview(self):
+        self._show_cells()
+        self._hw_look()
         r = self.build()
         self.var_full_title.set(r.full_title())
         n = len(r.title.strip()) + len(f"[{r.mod_version}] - ")
@@ -728,7 +841,7 @@ class ReportPage:
         import dataclasses
         left = rp.german_left(dataclasses.replace(r, boxed=False).body() + "\n" + r.title)   # Kasten nicht prüfen-blind
         p = self.app.pal
-        light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger")
+        light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger", self.var_hw.get(), kinds.NEEDS[self.kind])
         head, colour = {"rot": ("● Noch nicht melden", "bad"), "gelb": ("● Kann raus, besser wäre mehr", "warn"),
                         "grün": ("● Vollständig, kann gemeldet werden", "ok")}[light]
         self.lbl_light.configure(text=head, foreground=p[colour])
@@ -889,57 +1002,6 @@ class ReportPage:
             if left > 0:
                 self.app.after(1000, lambda: tick(left - 1))
         tick(wait)
-
-    # ---------- Tastenkürzel: weiter, ohne Discord zu verlassen ----------
-    def _toggle_hotkey(self):
-        if not self.var_hotkey.get():
-            self.hotkey_off()
-            return
-        app = self.app
-        self._hotkey = winhelp.Hotkey(self.hotkey_name, lambda: (activity.note("Taste", f"{self.hotkey_name} (gilt überall)"), app.q.put(("callback", self.next_step))))
-        if not self._hotkey.start():
-            self.hotkey_off()
-            messagebox.showinfo("Tastenkürzel", f"Die Taste {self.hotkey_name} ist belegt oder ungültig. Eine andere in "
-                                                "einstellungen.json eintragen (discord_hotkey), z. B. Strg+Alt+N.")
-            return
-        app.var_info.set(f"Taste {self.hotkey_name} ist aktiv: drücken, in Discord Strg + V, wieder drücken …")
-
-    def hotkey_off(self):
-        """Taste freigeben und Hinweisfenster schließen."""
-        if self._hotkey:
-            self._hotkey.stop()
-        self._hotkey = None
-        self.var_hotkey.set(False)
-        if self._bubble:
-            self._bubble.destroy()
-        self._bubble = None
-
-    def _tell(self, title: str, text: str):
-        """Hinweis für den Tester. Mit aktiver Taste kein Dialog: Er läge hinter Discord und würde die Taste blockieren."""
-        if self.var_hotkey.get():
-            self._note = text
-            self.app.var_info.set(text.split("\n")[0])
-        else:
-            messagebox.showinfo(title, text)
-
-    def _show_bubble(self, done: str, nxt: str):
-        """Kleiner Hinweis über allen Fenstern: was gerade kopiert ist. Nimmt Discord nicht den Fokus."""
-        if not self.var_hotkey.get():
-            return
-        p = self.app.pal
-        if self._bubble is None:
-            b = self._bubble = tk.Toplevel(self.app)
-            b.overrideredirect(True)
-            b.attributes("-topmost", True)
-            b.configure(bg=p["accent"])
-            b.lbl = tk.Label(b, justify="left", padx=14, pady=8, wraplength=int(420 * self.app.scale), bg=p["field"], fg=p["fg"])
-            b.lbl.pack(padx=2, pady=2)
-        then = (f"⏳ {self._wait} s warten" if self._wait else f"{self.hotkey_name}: " + tr(nxt)) if nxt else \
-            tr("Letzter Schritt – danach Tags „Open“ + Bereich setzen") + f"  ({self.hotkey_name}: " + tr("schließen") + ")"
-        lines = ([f"📋 {tr(done)}  →  {tr('Strg + V')}"] if done else []) + ([f"⚠ {tr(self._note)}"] if self._note else [])
-        self._bubble.lbl.configure(text="\n".join(lines + [tr(then)]))
-        self._bubble.update_idletasks()
-        self._bubble.geometry(f"+{self._bubble.winfo_screenwidth() - self._bubble.winfo_reqwidth() - 24}+24")
 
     def copy_part(self, part: str, n: int):
         """Kopiert Nachricht n; die nächste wird erst nach der Sperrzeit des Forums freigegeben."""

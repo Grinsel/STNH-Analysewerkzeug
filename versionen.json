@@ -1,5 +1,181 @@
 [
  {
+  "version": "1.60.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Alle Fenster merken sich Monitor, Lage und Größe, auch das Hauptfenster. Fehlt der Monitor, kommen sie auf den Hauptmonitor zurück",
+   "Neuer Knopf „⧉“ bei den Ergebnissen der Fehlersuche und bei der Vorschau des Bugreports: zeigt den Text im eigenen Fenster, z. B. auf dem zweiten Monitor. Er läuft dort immer mit"
+  ],
+  "en": [
+   "All windows remember their monitor, position and size, including the main window. If the monitor is missing, they return to the main monitor",
+   "New button “⧉” at the results of the bug search and at the preview of the bug report: shows the text in its own window, for example on the second monitor. It always stays up to date there"
+  ],
+  "fi": [
+   "Kaikki ikkunat muistavat näyttönsä, sijaintinsa ja kokonsa, myös pääikkuna. Jos näyttö puuttuu, ne palaavat päänäytölle",
+   "Uusi painike ”⧉” vianhaun tuloksissa ja vikailmoituksen esikatselussa: näyttää tekstin omassa ikkunassa, esimerkiksi toisella näytöllä. Se pysyy siellä aina ajan tasalla"
+  ]
+ },
+ {
+  "version": "1.59.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Nach dem Beenden von Stellaris zeigt eine kurze Übersicht neue Meldungen im error.log, den letzten Spielstand und neue Screenshots. „→ Entwurf anlegen“ macht daraus einen Fall, der offene bleibt, wie er ist",
+   "Abschaltbar im Fenster selbst und unter ⚙ Einstellungen. Das Werkzeug sieht nur nach, ob das Spiel läuft"
+  ],
+  "en": [
+   "After closing Stellaris, a short overview shows new messages in error.log, the last savegame and new screenshots. “→ Create draft” turns them into a case; the open case stays as it is",
+   "Can be switched off in the window itself and under ⚙ Settings. The tool only checks whether the game is running"
+  ],
+  "fi": [
+   "Stellariksen sulkemisen jälkeen lyhyt yhteenveto näyttää uudet viestit tiedostossa error.log, viimeisimmän tallennuksen ja uudet kuvakaappaukset. ”→ Luo luonnos” tekee niistä tapauksen, avoin tapaus pysyy ennallaan",
+   "Poistettavissa käytöstä ikkunassa itsessään ja kohdassa ⚙ Asetukset. Työkalu vain katsoo, onko peli käynnissä"
+  ]
+ },
+ {
+  "version": "1.58.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Bugreport: „Art des Fehlers“ (Text, Event, Absturz, Balance, Grafik) zeigt nur die Felder, die dafür nötig sind. „▸ Weitere Felder“ klappt den Rest auf, schon Ausgefülltes bleibt immer sichtbar",
+   "Die Ampel fragt je Fehlerart nur nach dem, was dort hilft, z. B. bei einem Textfehler nicht nach einem Spielstand. Ohne Auswahl ist alles wie bisher"
+  ],
+  "en": [
+   "Bug report: “Kind of bug” (text, event, crash, balance, graphics) shows only the fields needed for it. “▸ More fields” unfolds the rest; anything already filled in always stays visible",
+   "The traffic light only asks for what helps with that kind of bug, for example no savegame for a text bug. Without a choice everything is as before"
+  ],
+  "fi": [
+   "Vikailmoitus: ”Vian laji” (teksti, tapahtuma, kaatuminen, tasapaino, grafiikka) näyttää vain siihen tarvittavat kentät. ”▸ Lisää kenttiä” avaa loput, ja jo täytetty pysyy aina näkyvissä",
+   "Liikennevalo kysyy vain sitä, mistä kyseisessä viassa on apua, esimerkiksi tekstivirheessä ei tallennusta. Ilman valintaa kaikki on kuten ennen"
+  ]
+ },
+ {
+  "version": "1.57.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Nur Claude, keine lokale KI: Fehlt der lokale Prüfer oder fällt er aus, bleibt Claudes fertige Analyse erhalten. Bisher ging sie verloren, obwohl sie Kontingent gekostet hatte",
+   "Ohne lokales Bildmodell kann „Bild lesen“ das Bild an Claude geben, nur auf Klick und mit Rückfrage. „Lokal analysieren“ erklärt sich, wenn kein Modell da ist"
+  ],
+  "en": [
+   "Claude only, no local AI: if the local checker is missing or fails, Claude's finished analysis is kept. Until now it was lost although it had used up quota",
+   "Without a local vision model, “Read picture” can give the picture to Claude, only on a click and after asking. “Analyse locally” explains itself if there is no model"
+  ],
+  "fi": [
+   "Vain Claude, ei paikallista tekoälyä: jos paikallinen tarkistaja puuttuu tai ei toimi, Clauden valmis analyysi säilyy. Tähän asti se katosi, vaikka se oli kuluttanut kiintiötä",
+   "Ilman paikallista kuvamallia ”Lue kuva” voi antaa kuvan Claudelle, vain napsautuksesta ja kysymyksen jälkeen. ”Analysoi paikallisesti” kertoo syyn, jos mallia ei ole"
+  ]
+ },
+ {
+  "version": "1.56.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Vorschläge: „Now“, „Suggestion“ und „Why“ stehen im Beitrag als Kasten, abschaltbar mit „Texte als Kasten“. Geteilte Nachrichten haben immer geschlossene Kästen",
+   "Vorschläge: Titel und Beitrag lassen sich Schritt für Schritt kopieren, auch mit der Taste F8 wie beim Bugreport"
+  ],
+  "en": [
+   "Suggestions: “Now”, “Suggestion” and “Why” appear as boxes in the post; switch off with “Texts as boxes”. Split messages always have closed boxes",
+   "Suggestions: title and post can be copied step by step, also with the F8 key as in the bug report"
+  ],
+  "fi": [
+   "Ehdotukset: ”Now”, ”Suggestion” ja ”Why” näkyvät viestissä laatikoina, poistettavissa valinnalla ”Tekstit laatikoina”. Jaetuissa viesteissä laatikot ovat aina suljettuja",
+   "Ehdotukset: otsikon ja viestin voi kopioida vaihe vaiheelta, myös F8-näppäimellä kuten vikailmoituksessa"
+  ]
+ },
+ {
+  "version": "1.55.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Fehlersuche: „💡 Aus diesem Fall …“ macht aus einem Fall einen Vorschlag. Beschreibung, Analyse und Rückfragen werden auf „Wie ist es jetzt?“, „Was schlage ich vor?“ und „Warum?“ verteilt, lokal, mit Claude oder ohne KI",
+   "Vorher kommt eine Vorschau. Der Fall bleibt erhalten, und der Knopf öffnet danach den Vorschlag dazu"
+  ],
+  "en": [
+   "Bug search: “💡 From this case …” turns a case into a suggestion. Description, analysis and follow-up questions are spread over “How is it now?”, “What do I suggest?” and “Why?”, locally, with Claude or without AI",
+   "A preview comes first. The case is kept, and the button then opens its suggestion"
+  ],
+  "fi": [
+   "Vianhaku: ”💡 Tästä tapauksesta …” tekee tapauksesta ehdotuksen. Kuvaus, analyysi ja lisäkysymykset jaetaan kohtiin nykytila, ehdotus ja perustelu, paikallisesti, Claudella tai ilman tekoälyä",
+   "Ensin näytetään esikatselu. Tapaus säilyy, ja painike avaa sen jälkeen siihen liittyvän ehdotuksen"
+  ]
+ },
+ {
+  "version": "1.54.1",
+  "datum": "25.12.2026",
+  "de": [
+   "Wichtig: Ein gespeicherter Vorschlag war beim erneuten Öffnen leer, und sein erster Punkt ging beim Schließen verloren. Jetzt bleiben alle Texte erhalten"
+  ],
+  "en": [
+   "Important: a saved suggestion was empty when opened again, and its first item was lost when closing. All texts are kept now"
+  ],
+  "fi": [
+   "Tärkeää: tallennettu ehdotus oli tyhjä uudelleen avattaessa, ja sen ensimmäinen kohta katosi suljettaessa. Nyt kaikki tekstit säilyvät"
+  ]
+ },
+ {
+  "version": "1.54.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Bugreport: „Σ Aus dem ganzen Fall …“ fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, lokal oder mit Claude. Überholte Ursachen und Antworten an dich fallen weg",
+   "Vorher kommt eine Vorschau mit allem, was weggelassen wurde. Getippter Text wird nur ersetzt, wenn du ihn ankreuzt. Nur vermutete Ursachen und Lösungen sind im Bericht als „Assumption“ gekennzeichnet"
+  ],
+  "en": [
+   "Bug report: “Σ From the whole case …” summarises all rounds into title, problem, cause, fix and area, locally or with Claude. Replaced causes and answers to you are left out",
+   "A preview comes first and shows everything that was left out. Typed text is only replaced if you tick it. Causes and fixes that are only assumed are marked as “Assumption” in the report"
+  ],
+  "fi": [
+   "Vikailmoitus: ”Σ Koko tapauksesta …” tiivistää kaikki kierrokset otsikoksi, ongelmaksi, syyksi, korjaukseksi ja vastuualueeksi, paikallisesti tai Claudella. Korvatut syyt ja sinulle annetut vastaukset jätetään pois",
+   "Ensin näytetään esikatselu ja kaikki pois jätetty. Kirjoitettu teksti korvataan vain, jos valitset sen. Vain oletetut syyt ja korjaukset merkitään raporttiin sanalla ”Assumption”"
+  ]
+ },
+ {
+  "version": "1.53.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Bugreport: Grafikkarte mit Speicher und Treiber sowie Arbeitsspeicher werden bei Abstürzen und Grafikfehlern von selbst eingetragen, sonst auf Wunsch per Haken „In den Bericht“",
+   "Hat der PC mehrere Grafikkarten, stehen alle zur Auswahl, und die Wahl wird gemerkt. Seriennummern und Rechnernamen werden nicht gelesen"
+  ],
+  "en": [
+   "Bug report: graphics card with memory and driver as well as RAM are filled in automatically for crashes and graphics bugs, otherwise on request with the box “In the report”",
+   "If the PC has several graphics cards, all are offered and the choice is remembered. Serial numbers and computer names are not read"
+  ],
+  "fi": [
+   "Vikailmoitus: näytönohjain muisteineen ja ajureineen sekä keskusmuisti täytetään itsestään kaatumisissa ja grafiikkavirheissä, muuten halutessa valinnalla ”Raporttiin”",
+   "Jos koneessa on useita näytönohjaimia, kaikki ovat valittavissa ja valinta muistetaan. Sarjanumeroita ja tietokoneen nimeä ei lueta"
+  ]
+ },
+ {
+  "version": "1.52.0",
+  "datum": "24.12.2026",
+  "de": [
+   "Testplan: Das Reich lässt sich für alle Punkte ohne eigenes auf einmal eintragen, beim Einlesen oder später mit „Reich …“. Vorgeschlagen wird es aus dem Text der Liste. Die Überschriften bleiben als Gruppen",
+   "Testplan: „Gespeichert um …“ zeigt, dass jede Änderung von selbst gespeichert ist",
+   "Testplan: „Alles wieder offen“ für einen neuen Durchgang, der alte Stand mit Notizen wird vorher gesichert. „Letzte Datei neu einlesen“ ohne erneutes Suchen"
+  ],
+  "en": [
+   "Test plan: the empire can be entered for all items without one at once, when reading a list or later with “Empire …”. It is suggested from the text of the list. The headings stay as groups",
+   "Test plan: “Saved at …” shows that every change is saved automatically",
+   "Test plan: “Reopen all” for a new round, the old state with notes is backed up first. “Read last file again” without searching for it"
+  ],
+  "fi": [
+   "Testaussuunnitelma: valtakunnan voi syöttää kerralla kaikille kohdille, joilta se puuttuu, luettelon lukemisen yhteydessä tai myöhemmin painikkeella ”Valtakunta …”. Ehdotus tulee luettelon tekstistä. Otsikot säilyvät ryhminä",
+   "Testaussuunnitelma: ”Tallennettu klo …” näyttää, että jokainen muutos tallentuu itsestään",
+   "Testaussuunnitelma: ”Avaa kaikki uudelleen” uutta kierrosta varten, vanha tila muistiinpanoineen varmuuskopioidaan ensin. ”Lue viimeisin tiedosto uudelleen” ilman uutta etsimistä"
+  ]
+ },
+ {
+  "version": "1.51.2",
+  "datum": "24.12.2026",
+  "de": [
+   "Strg + F: Emojis im Text können das Werkzeug nicht mehr abstürzen lassen, und Treffer dahinter werden genau markiert",
+   "Testplan: Zeilen mit „Fehler: …“ stehen unter „Fehler wäre“ statt unter „Richtig wäre“, auch im Entwurf. Schon eingelesene Listen werden beim Öffnen berichtigt"
+  ],
+  "en": [
+   "Ctrl + F: emojis in the text can no longer crash the tool, and matches behind them are marked exactly",
+   "Test plan: lines with “Fehler: …” appear under “This would be a bug” instead of “Expected”, also in the draft. Lists read earlier are corrected when opened"
+  ],
+  "fi": [
+   "Ctrl + F: tekstin emojit eivät voi enää kaataa työkalua, ja niiden jälkeiset osumat merkitään tarkasti",
+   "Testaussuunnitelma: rivit ”Fehler: …” näkyvät kohdassa ”Tämä olisi vika” eivätkä kohdassa ”Oikein olisi”, myös luonnoksessa. Aiemmin luetut luettelot korjataan avattaessa"
+  ]
+ },
+ {
   "version": "1.51.1",
   "datum": "24.12.2026",
   "de": [

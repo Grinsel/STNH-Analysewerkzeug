@@ -34,6 +34,7 @@ from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
 
 import activity
+import aftergame
 import auditpage
 import beginner
 import bugsearch
@@ -44,6 +45,7 @@ import casespage
 import chain
 import costs
 import crash
+import digest
 import deps
 import depspage
 import errorlog
@@ -58,6 +60,7 @@ import loclang
 import logpage
 import logs
 import pages
+import places
 import scanner
 import settings
 import similar
@@ -73,7 +76,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.51.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.60.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -274,6 +277,25 @@ def fmt_tokens(tok_in: int, tok_out: int, cached: int = 0) -> str:
     return s
 
 
+READ_IMAGE = ("Das ist ein Screenshot aus dem Spiel Stellaris mit der Mod Star Trek New Horizons "
+              "(Spielsprache meist Deutsch). Lies ihn genau.\n"
+              "1. Event-ID: Wenn irgendwo 'Event ID' steht (Debug-Tooltip), gib sie exakt wieder, "
+              "z. B. STH_borg.1007. Sonst 'keine'.\n"
+              "2. Titel: Überschrift des Fensters wörtlich.\n"
+              "3. Text: den sichtbaren Fließtext wörtlich abschreiben, auch unvollständige Sätze.\n"
+              "4. Bedienelemente: alle sichtbaren Beschriftungen von Buttons, Reitern und Filtern, durch Komma "
+              "getrennt, wörtlich. Sonst 'keine'.\n"
+              "5. Auffällig: Was sieht fehlerhaft aus? Text: fehlende Wörter oder Namen, doppelte Leerzeichen, "
+              "rohe Schlüssel wie XYZ_desc, leere Felder, falsche Sprache. Oberfläche: abgeschnittene oder "
+              "überlappende Elemente, Fenster ragt über den Rand, leere oder fehlende Buttons. Rechtschreibung und "
+              "Grammatik NICHT bewerten. Höchstens drei kurze Sätze, jeden Punkt nur einmal, nichts erfinden. "
+              "Fällt nichts auf: 'nichts'.\n"
+              "6. Schlüssel: Steht im Tooltip 'Key:' oder ein interner Name mit Unterstrichen wie tr_might_5 "
+              "oder building_xyz (Debug-Modus), gib ihn exakt wieder. Sonst 'keine'.\n"
+              "Antworte nur in diesem Format:\nEVENT-ID: …\nTITEL: …\nTEXT: …\nBEDIENELEMENTE: …\n"
+              "SCHLÜSSEL: …\nAUFFÄLLIG: …")
+
+
 def split_answer(text: str) -> tuple[str, str]:
     m = re.search(r"^#+\s*Discord.*$", text, re.M | re.I)
     if not m:
@@ -446,9 +468,10 @@ class App(tk.Tk):
         self.mode = self.cfg["mode"]
         self._busy = False
         self.minsize(int(1000 * self.scale), int(600 * self.scale))
-        if sys.platform == "win32":
+        self.mirrors: dict[str, places.Mirror] = {}         # Texte im eigenen Fenster
+        if not places.remember(self, self, "main") and sys.platform == "win32":
             self.state("zoomed")
-        else:
+        elif sys.platform != "win32":
             self.geometry(f"{int(1500 * self.scale)}x{int(900 * self.scale)}")
 
         self.q: queue.Queue = queue.Queue()
@@ -467,7 +490,10 @@ class App(tk.Tk):
         self._bug_facts: list[str] = []
         self._save_text, self._save_facts, self._save_states = "", [], None   # Spielstände (einer oder zwei)
         self._claude_session = ""                                            # für Rückfragen
+        self._to_suggestion = ""                                             # Vorschlag, der aus diesem Fall entstanden ist
         self._retested = ""                                                  # Mod-Version des letzten Nachtests
+        self._made_shown = ""
+        self.key_owner = None                                                # Beitrag, zu dem die Taste F8 gerade gehört
         self._log_ids: dict[str, str] = {}                                   # Fall aus dem error.log: Kennung -> Meldung
         self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
         self._verdict, self._follow = "", False
@@ -499,6 +525,7 @@ class App(tk.Tk):
         self.after(150, self._note_start)
         self.after(200, self._first_version)
         self.after(300, self._show_ai_line)
+        self.after(2000, aftergame.Watch(self).run)
         self.after(1200, self.check_mod_version)
         self.protocol("WM_DELETE_WINDOW", self._on_close)
 
@@ -653,7 +680,7 @@ class App(tk.Tk):
         win = self._ver_win = tk.Toplevel(self)
         win.title("Versionsgeschichte")
         win.configure(bg=p["bg"])
-        win.geometry(f"{int(760 * self.scale)}x{int(620 * self.scale)}")
+        places.remember(self, win, "versions", (int(760 * self.scale), int(620 * self.scale)))
         win.transient(self)
         win.bind("<Escape>", lambda e: win.destroy())
         t = tk.Text(win, wrap="word", font=("Segoe UI", 10), relief="flat", padx=16, pady=12, borderwidth=0,
@@ -984,6 +1011,8 @@ class App(tk.Tk):
         head = self.steps.add(left, 1)
         head.pack(fill="x")
         ttk.Button(head, text="💡 Kein Fehler? Neuer Vorschlag", command=self.new_suggestion).pack(side="right")
+        self.btn_to_suggestion = ttk.Button(head, text="💡 Aus diesem Fall …", command=lambda: digest.to_suggestion(self))
+        self.btn_to_suggestion.pack(side="right", padx=6)
         ttk.Label(left, style="Muted.TLabel", wraplength=int(600 * self.scale), justify="left",
                   text="Tipp: Mit Win + H diktieren. Spielbegriffe so schreiben, wie sie im Spiel stehen "
                        "(deutsch oder englisch), gern in „Anführungszeichen“.").pack(anchor="w", pady=(0, 4))
@@ -1090,6 +1119,8 @@ class App(tk.Tk):
         self.txt_ask.master.pack(side="left", fill="x", expand=True, padx=6)
         self.bug_nb = ttk.Notebook(right)
         self.bug_nb.pack(fill="both", expand=True)
+        tip(ttk.Button(right, text="⧉", width=3, command=self.own_window), "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").place(
+            in_=self.bug_nb, relx=1, y=0, anchor="ne")
         self.txt_bug_ctx = self._textbox(self.bug_nb)
         self.txt_bug_ai = self._textbox(self.bug_nb, mono=False)
         self.bug_nb.add(self.txt_bug_ctx.master, text="Fundstellen")
@@ -1325,7 +1356,7 @@ class App(tk.Tk):
                                     self.txt_log.get("1.0", "end"))
         win = tk.Toplevel(self)
         win.title("Absturzbericht")
-        win.geometry(f"{int(900 * self.scale)}x{int(600 * self.scale)}")
+        places.remember(self, win, "crash", (int(900 * self.scale), int(600 * self.scale)))
         win.transient(self)
         body = ttk.Frame(win, padding=12)
         body.pack(fill="both", expand=True)
@@ -1869,9 +1900,10 @@ class App(tk.Tk):
         if self.mode == "anfaenger":
             return
         vision = self.cfg.get("vision_model", "")
-        models = getattr(self, "_engines", ([], False))[0]
-        if vision in models or self._vision_url() != self.cfg["ollama_url"].rstrip("/"):
+        if self.has_vision():
             self.read_image(paths)
+        elif self.engine_ready("claude"):                    # kostet Kontingent, darum nie von selbst
+            self.var_info.set("Bild angehängt. Ein lokales Bildmodell gibt es nicht: „Bild lesen“ gibt das Bild an Claude, „Mit Claude analysieren“ nimmt es ohnehin mit.")
         else:
             self.var_info.set(f"Bildmodell fehlt – PowerShell: ollama pull {vision}  (danach ↻ klicken)")
 
@@ -1903,6 +1935,9 @@ class App(tk.Tk):
             messagebox.showinfo("Bild lesen", "Bitte zuerst ein Bild anhängen.")
             return
         model = self.cfg.get("vision_model", "qwen3-vl:8b-instruct")
+        if not self.has_vision() and self.engine_ready("claude"):
+            self._read_with_claude(paths)
+            return
         send = [(p, self._shrink_image(p)) for p in paths]
         coder = self.cmb_model.get().strip()
         same_server = self._vision_url() == self.cfg["ollama_url"].rstrip("/")
@@ -1921,6 +1956,45 @@ class App(tk.Tk):
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Bild lesen fehlgeschlagen: {exc}\n\nIst das Bildmodell installiert? "
                                      f"PowerShell: ollama pull {model}"))
+        threading.Thread(target=work, daemon=True).start()
+
+    def has_vision(self) -> bool:
+        """Gibt es ein lokales Bildmodell? Auf einem anderen Rechner lässt es sich nicht nachsehen, dann gilt es als vorhanden."""
+        return self.cfg.get("vision_model", "") in getattr(self, "_engines", ([], False))[0] or self._vision_url() != self.cfg["ollama_url"].rstrip("/")
+
+    def _read_with_claude(self, paths: list[Path]):
+        """Ohne lokales Bildmodell liest Claude das Bild vor, nur nach Rückfrage."""
+        if not self.may_ask("claude", len(paths)):
+            return
+        self.sync_files()
+        case = self.case_id()
+        copies = self.files.copies(case)
+        send = [(p, copies.get(str(p), p)) for p in paths]
+        mod, _ = self._paths()
+        self._ai_case, self._extra_dirs, self._hard = "", sorted({str(p.parent) for _, p in send}), False
+        self.ai_target = self.ai_done = None                 # die Antwort gehört in die Beschreibung, nicht in „KI-Analyse“
+        self._usage = {"in": 0, "out": 0, "cached": 0, "turns": 0}
+        self._set_busy(True, "Claude liest das Bild …")
+        run = self._run = object()
+
+        def work():
+            try:
+                for path, shown in send:
+                    t0, used = time.time(), dict(self._usage)
+                    text = self._run_claude(f"{READ_IMAGE}\n\nBild (mit Read ansehen): {shown}\nÖffne keine anderen Dateien.", mod, None)
+                    if self._run is not run:
+                        return
+                    tok = (self._usage["in"] - used["in"], self._usage["out"] - used["out"])
+                    self.q.put(("for_case", (case, "image_read", (path, bugsearch.clean_reading(text, False), time.time() - t0, tok, path == send[-1][0]))))
+            except Exception as exc:  # noqa: BLE001
+                if self._run is not run:
+                    return                                   # abgebrochen
+                if isinstance(exc, Cancelled):
+                    self.q.put(("cancelled", "KI-Analyse abgebrochen."))
+                elif isinstance(exc, costs.UsedUp):
+                    self.q.put(("used_up", str(exc)))
+                else:
+                    self.q.put(("error", f"Bild lesen fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
 
     def _shrink_image(self, path: Path, max_side: int = 1600) -> Path:
@@ -1964,25 +2038,8 @@ class App(tk.Tk):
 
     def _run_ollama_vision(self, path: Path, model: str) -> str:
         import base64
-        prompt = ("Das ist ein Screenshot aus dem Spiel Stellaris mit der Mod Star Trek New Horizons "
-                  "(Spielsprache meist Deutsch). Lies ihn genau.\n"
-                  "1. Event-ID: Wenn irgendwo 'Event ID' steht (Debug-Tooltip), gib sie exakt wieder, "
-                  "z. B. STH_borg.1007. Sonst 'keine'.\n"
-                  "2. Titel: Überschrift des Fensters wörtlich.\n"
-                  "3. Text: den sichtbaren Fließtext wörtlich abschreiben, auch unvollständige Sätze.\n"
-                  "4. Bedienelemente: alle sichtbaren Beschriftungen von Buttons, Reitern und Filtern, durch Komma "
-                  "getrennt, wörtlich. Sonst 'keine'.\n"
-                  "5. Auffällig: Was sieht fehlerhaft aus? Text: fehlende Wörter oder Namen, doppelte Leerzeichen, "
-                  "rohe Schlüssel wie XYZ_desc, leere Felder, falsche Sprache. Oberfläche: abgeschnittene oder "
-                  "überlappende Elemente, Fenster ragt über den Rand, leere oder fehlende Buttons. Rechtschreibung und "
-                  "Grammatik NICHT bewerten. Höchstens drei kurze Sätze, jeden Punkt nur einmal, nichts erfinden. "
-                  "Fällt nichts auf: 'nichts'.\n"
-                  "6. Schlüssel: Steht im Tooltip 'Key:' oder ein interner Name mit Unterstrichen wie tr_might_5 "
-                  "oder building_xyz (Debug-Modus), gib ihn exakt wieder. Sonst 'keine'.\n"
-                  "Antworte nur in diesem Format:\nEVENT-ID: …\nTITEL: …\nTEXT: …\nBEDIENELEMENTE: …\n"
-                  "SCHLÜSSEL: …\nAUFFÄLLIG: …")
         body = json.dumps({"model": model, "stream": False, "keep_alive": self.cfg.get("ollama_keep_alive", "3m"),
-                           "messages": [{"role": "user", "content": prompt,
+                           "messages": [{"role": "user", "content": READ_IMAGE,
                                          "images": [base64.b64encode(path.read_bytes()).decode()]}],
                            "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 700}}).encode()
         req = urllib.request.Request(self._vision_url() + "/api/chat", data=body,
@@ -2227,6 +2284,12 @@ class App(tk.Tk):
         auto = reviewer == "automatisch"
         rev_engine = "claude" if reviewer == "Claude" else "ollama"
         rounds = max(1, int(self.cfg.get("review_rounds_claude" if rev_engine == "claude" else "review_rounds", 2)))
+        no_local = hasattr(self, "_engines") and not self._engines[0]
+        if engine == "ollama" and no_local:
+            self.notice("Fehlersuche", "Es ist kein lokales Modell da. Läuft Ollama? Mit Claude geht die Analyse auch ohne.")
+            return
+        no_check = "Ohne Gegenprüfung: Es ist kein lokales Modell da. Soll geprüft werden, wähle als Prüfer Claude." if engine == "claude" and review_on and rev_engine == "ollama" and no_local else ""
+        review_on = review_on and not no_check
         if engine != "copy" and not self.batch and not self.may_ask(engine, self.paid_requests(engine, review_on, rev_engine, auto, rounds)):
             return
         saves = self._mode_note() + self._save_part()
@@ -2261,7 +2324,7 @@ class App(tk.Tk):
         self._follow = False
         self.journal.start_round(self.case_id(), "Analyse", task)
 
-        self._escalated, self._ai_note = False, ""
+        self._escalated, self._ai_note = False, no_check
         granted = [engine == "claude" or rev_engine == "claude" or bool(self.batch)]       # schon gefragt? Sonst erst, wenn Claude wirklich gebraucht wird
         run_stopped = lambda: self._cancel or (run[0] is not None and self._run is not run[0])
         run = [None]
@@ -2359,6 +2422,17 @@ class App(tk.Tk):
                 self.q.put(("ai_chunk", f"\n\n({self._ai_note})\n"))
                 return ""
 
+        def by_local(complete, pr: str) -> str:
+            """Lokaler Prüfer. Leer, wenn er ausfällt: Claudes fertige und bezahlte Analyse soll dann nicht verloren gehen."""
+            try:
+                return complete("ollama", pr)
+            except Exception as exc:  # noqa: BLE001
+                if engine == "ollama" or run_stopped() or isinstance(exc, Cancelled):
+                    raise
+                self._ai_note = f"Ohne Gegenprüfung: Die lokale KI antwortet nicht ({str(exc)[:120]})."
+                self.q.put(("ai_chunk", f"\n\n({self._ai_note})\n"))
+                return ""
+
         def claude_fix(review: str) -> str:
             fixed = bugsearch.corrected_analysis(review)
             if fixed:
@@ -2402,8 +2476,11 @@ class App(tk.Tk):
                 put(f"\n\n═══ Gegenprüfung {r + 1} ({'Claude' if rev_engine == 'claude' else 'lokal'}) ═══\n")
                 ask_for = bugsearch.build_review_prompt(desc, full_ctx + (looked() if rev_engine == "ollama" else ""), analysis, task=task,
                                                         with_fix=rev_engine == "claude")
-                review = by_claude(complete, ask_for) if rev_engine == "claude" else complete(rev_engine, ask_for)
+                review = by_claude(complete, ask_for) if rev_engine == "claude" else by_local(complete, ask_for)
                 if not review and self._ai_note:
+                    if rev_engine == "ollama":        # gar nicht geprüft, also auch kein Urteil
+                        self._ai_verdict = ""
+                        return analysis
                     break
                 verdict = bugsearch.parse_verdict(review)
                 if verdict == "BESTÄTIGT":
@@ -2702,6 +2779,10 @@ class App(tk.Tk):
 
     def _show_ai_line(self):
         if self.mode != "anfaenger":
+            made = "↗ Vorschlag dazu öffnen" if suggest.find(self.SUGGESTIONS, self._to_suggestion) else "💡 Aus diesem Fall …"
+            if self._made_shown != made:
+                self._made_shown = made
+                self.btn_to_suggestion.configure(text=made)
             line = self.ai_line()
             if line != self.var_ai.get():
                 self.var_ai.set(line)
@@ -2721,7 +2802,7 @@ class App(tk.Tk):
             return
         win = self._ask_win = tk.Toplevel(self)
         win.title("Rückfrage an Claude")
-        win.geometry(f"{int(860 * self.scale)}x{int(560 * self.scale)}")
+        places.remember(self, win, "ask", (int(860 * self.scale), int(560 * self.scale)))
         win.minsize(int(420 * self.scale), int(240 * self.scale))
         win.transient(self)
         body = ttk.Frame(win, padding=12)
@@ -2750,6 +2831,16 @@ class App(tk.Tk):
         t.bind("<Control-Return>", send)
         win.bind("<Escape>", lambda e: win.destroy())
         t.focus_set()
+
+    def own_window(self):
+        """Den Text des gewählten Reiters (Fundstellen, KI-Analyse …) in ein eigenes Fenster holen."""
+        page = self.bug_nb.select()
+        t = next((t for t in self.texts if str(t.master) == page), None)
+        if t is None:
+            self.var_info.set("Ein eigenes Fenster gibt es für „Fundstellen“, „KI-Analyse“ und die anderen Texte.")
+            return
+        names = {str(self.txt_bug_ctx): "hits", str(self.txt_bug_ai): "analysis"}
+        places.mirror(self, t, "own_" + names.get(str(t), str(self.bug_nb.index(page))), self.bug_nb.tab(page, "text"))
 
     @staticmethod
     def _mirror(a: tk.Text, b: tk.Text):
@@ -3009,7 +3100,7 @@ class App(tk.Tk):
              "report_de": self.txt_bug_de.get("1.0", "end").strip(),
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
-             "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto,
+             "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto, "suggestion": self._to_suggestion,
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
 
@@ -3092,6 +3183,7 @@ class App(tk.Tk):
                 self.set_image(img, auto_read=False)
         self._bug_ctx_text = d.get("ctx", "")
         self._log_ids, self._retested, self._auto = d.get("log_ids", {}), d.get("retested", ""), d.get("auto", "")
+        self._to_suggestion = d.get("suggestion", "")
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
         self.bug_tree.delete(*self.bug_tree.get_children())
         for n, h in enumerate(self.bug_hits):
@@ -3237,6 +3329,7 @@ class App(tk.Tk):
         self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict, self._result = [], "", "", "", ""
         self._save_text, self._save_facts, self._save_states = "", [], None
         self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
+        self._to_suggestion = ""
         self._show_saves()
         self.deps_page.set_events([])
         self.check_mod_version()
@@ -3354,7 +3447,7 @@ class App(tk.Tk):
                 if not self._paid:
                     raise Cancelled()
             reader = None
-            if "### Ursache" in pr or "URTEIL:" in pr:
+            if ("### Ursache" in pr or "URTEIL:" in pr) and not pr.startswith(digest.MARK):
                 pr += lang.answer_note()
             t0, u0 = time.time(), dict(self._usage)
             if eng == "ollama":
@@ -3383,7 +3476,7 @@ class App(tk.Tk):
                     ans = self._run_claude(pr, mod, game, resume)
                 finally:
                     self.files.tidy()
-            role = ("Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
+            role = ("Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
             u = self._usage
             meta = {"Dauer": f"{time.time() - t0:.0f} s",
@@ -3599,7 +3692,7 @@ class App(tk.Tk):
         self._set_busy(False, f"KI-Analyse fertig ({'lokal' if engine == 'ollama' else 'Claude'}, "
                               f"{getattr(self, '_ai_secs', 0):.0f} s · {usage}){extra}")
         self.jlog("KI fertig", meta={"Ergebnis": self.var_info.get(), "Urteil": getattr(self, "_verdict", "")},
-                  files={"endergebnis.txt": final})
+                  files={"endergebnis.txt" if self.ai_target is self.txt_bug_ai else "antwort.txt": final})      # digest.py liest die Endergebnisse
         if self.ai_target is self.txt_bug_ai:
             self.journal.note_round(self.case_id(), ("Claude" if engine != "ollama" else "lokal")
                                     + (f", Urteil {self._verdict}" if self._verdict and not self._follow else ""))

@@ -167,6 +167,42 @@ class Asking(AppCase):
         self.run_it(lambda: self.app.analyse_bug("claude"), yes=False, never=True)
         self.assertTrue(self.app.cfg["ask_costs"])
 
+    # ---------- ohne lokale KI ----------
+    def test_claude_alone_with_a_local_checker(self):
+        """Bis 1.55 ging Claudes fertige, bezahlte Antwort verloren, wenn der eingestellte lokale Prüfer fehlte."""
+        app = self.app
+        for models in ([], ["m"]):                           # gar kein Modell, oder Ollama fällt mittendrin aus
+            with self.subTest(models):
+                app._engines, app._last_bug_analysis = (models, True), ""
+                self.choose("lokal")
+                self.says["local"] = lambda p: OSError("Verbindung verweigert")
+                self.run_it(lambda: app.analyse_bug("claude"))
+                self.assertEqual((app._last_bug_analysis, app._verdict, app._result, self.windows), (CAUSE, "", "Claude", []))
+                self.assertIn("Ohne Gegenprüfung", app.txt_bug_de.get("1.0", "end"))
+        self.assertEqual(len(self.claude), 2)
+
+    def test_local_button_without_a_model_explains_itself(self):
+        self.app._engines, said = ([], True), []
+        with mock.patch.object(self.app, "notice", lambda t, m: said.append(m)):
+            self.app.analyse_bug("ollama")
+        self.assertIn("Mit Claude geht", said[0])
+        self.assertFalse(self.app._busy)
+
+    def test_picture_goes_to_claude_only_after_yes(self):
+        app = self.app
+        app._engines, pic = (["m"], True), app.CASES.parent / "bild.png"
+        pic.write_bytes(b"png")
+        with mock.patch.object(app, "read_image", side_effect=AssertionError):
+            app.set_image(pic)                               # nie von selbst
+        self.assertIn("gibt das Bild an Claude", app.var_info.get())
+        self.says["claude"] = lambda p: "EVENT-ID: STH_x.1\nTITEL: Leer"
+        self.run_it(app.read_image, yes=False)
+        self.assertEqual(self.claude, [])
+        self.run_it(app.read_image)
+        self.assertIn("bild.png", self.claude[0])
+        self.assertIn("STH_x.1", app.txt_desc.get("1.0", "end"))
+        self.assertEqual(app.txt_bug_ai.get("1.0", "end").strip(), "")
+
     # ---------- Kontingent leer ----------
     def test_question_stays_when_used_up(self):
         app = self.app

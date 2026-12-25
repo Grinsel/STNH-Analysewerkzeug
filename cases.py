@@ -242,8 +242,10 @@ def event_candidates(hits: list, known, limit: int = 5) -> list[tuple[str, str]]
 STEPS = re.compile(r"^\s*(?:1[.)]|step 1\b)|\bsteps\b|\breproduc|\bnachstell|\bschritte?\b", re.I | re.M)
 
 
-def checklist(r: rp.Report, german: list[str], found: list | None = None, beginner: bool = False) -> tuple[str, list[str]]:
-    """(Farbe, Hinweise). rot = so nicht melden, gelb = besser ergänzen, grün = fertig. german: noch deutsche Zeilen."""
+def checklist(r: rp.Report, german: list[str], found: list | None = None, beginner: bool = False, hardware: bool = False,
+              needs: set[str] | None = None) -> tuple[str, list[str]]:
+    """(Farbe, Hinweise). rot = so nicht melden, gelb = besser ergänzen, grün = fertig. german: noch deutsche Zeilen. needs: siehe kinds.NEEDS."""
+    needs = {"save", "shot", "steps"} if needs is None else needs
     red, yellow = [], []
     loc = r.what_where.startswith("localisation/")          # Textkorrekturen brauchen keinen Spielstand
     if not r.title.strip():
@@ -261,14 +263,18 @@ def checklist(r: rp.Report, german: list[str], found: list | None = None, beginn
     if not loc:
         if not r.game_version.strip():
             yellow.append("Spielversion fehlt")
-        if not r.saves:
+        if "save" in needs and not r.saves:
             yellow.append("Spielstand fehlt")
-        if not r.screenshots:
+        if "shot" in needs and not r.screenshots:
             yellow.append("Screenshot fehlt")
-        if r.game_mode == "multi" and not r.logs:
+        if "log" in needs and not r.logs and r.game_mode != "multi":
+            yellow.append("error.log fehlt")
+        if r.game_mode == "multi" and not r.logs and needs & {"steps", "log"}:
             yellow.append("error.log fehlt. Im Mehrspieler gibt es keine Konsole und damit keine Event-ID, das Log hilft dort am meisten")
-        if not r.recent_action.strip() and not STEPS.search(r.problem):
+        if "steps" in needs and not r.recent_action.strip() and not STEPS.search(r.problem):
             yellow.append("Schritte zum Nachstellen fehlen: „Letzte Aktion“ ausfüllen oder im Problem nummerieren (1., 2., …)")
+    if hardware and not r.gpu.strip():
+        yellow.append("Grafikkarte fehlt. Hat der PC mehrere, bitte die wählen, auf der Stellaris läuft")
     if r.is_short() and not r.summary.strip() and not beginner:
         yellow.append("Beitrag ist gekürzt: Kurzfassung ausfüllen")
     if found:

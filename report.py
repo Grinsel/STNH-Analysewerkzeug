@@ -109,6 +109,14 @@ GAME_MODES = {"single": "Singleplayer", "multi": "Multiplayer"}
 PUBLIC_FORUM = "https://discord.com/channels/265897918752489472/1086291862945546300"      # stnh_bugs_forum
 
 
+def box(text: str) -> str:
+    """Als Kasten (Codeblock)."""
+    text = text.strip()
+    if "```" in text or "**" in text:                            # Markdown (Listen, fett) nicht einsperren
+        return text
+    return "```\n" + re.sub(r"`([^`\n]+)`", r"\1", text) + "\n```"        # `x` wäre im Kasten sichtbar
+
+
 @dataclass
 class Report:
     title: str = ""
@@ -118,6 +126,8 @@ class Report:
     game_mode: str = ""         # single oder multi, leer = nicht angegeben
     save_start_version: str = ""
     system: str = ""            # Betriebssystem, siehe osinfo.py
+    gpu: str = ""               # Grafikkarte mit Treiber und Arbeitsspeicher, siehe hardware.py; leer = nicht im Bericht
+    ram: str = ""
     what_where: str = ""
     map: str = ""
     year: str = ""
@@ -153,6 +163,8 @@ class Report:
             line("Mod Edition", EDITIONS.get(self.edition, "")),
             line("Game Mode", GAME_MODES.get(self.game_mode, "")),
             line("OS", self.system),
+            line("Graphics", self.gpu),
+            line("RAM", self.ram),
             line("Area", self.area),
             line("Empire / Year / Map", " / ".join(x for x in (clean_game_text(self.empire), self.year, self.map) if x)),
             line("What / Where", self.what_where),
@@ -163,10 +175,7 @@ class Report:
         return [h for h in head if h]
 
     def _box(self, text: str) -> str:
-        text = text.strip()
-        if not self.boxed or "```" in text or "**" in text:      # Markdown (Listen, fett) nicht einsperren
-            return text
-        return "```\n" + re.sub(r"`([^`\n]+)`", r"\1", text) + "\n```"   # `x` wäre im Kasten sichtbar
+        return box(text) if self.boxed else text.strip()
 
     def _fix(self) -> list[str]:
         if not self.fix.strip():
