@@ -1,7 +1,7 @@
 # Zwölfte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit
-Ergebnis: Sortieren (G65) ist 1.70.1.
+Ergebnis: Sortieren (G65) ist 1.70.1. Vorprüfung Teil 1 (G63 a und e) ist 1.71.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -65,3 +65,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Die anderen Spalten mitgeprüft: „Neu“ (●) bei den Log-Fehlern und „Link“ (✓) in „Meldungen“ sortierten schon richtig, dort ist die Zelle sonst leer. „–“ steht jetzt wie Leeres immer am Ende.
 - **Dazu deine Antwort zu G58:** Bei reinen Textfehlern hängt „Aus Fehlersuche übernehmen“ keinen Spielstand mehr an. Hast du eine Fehlerart gewählt, zählt die. Ein angehängter bleibt.
 - `test_always` verlangte eine Übersetzung jeder Regel. Nach deinen neuen Regeln wurde er dadurch rot, das war zu streng. Er prüft jetzt nur, dass alle Regeln auch auf Englisch angezeigt werden, zur Not auf Deutsch.
+**2. G63 Vorprüfung ohne KI, Teil 1: a) Textbefehle und e) Bedingungen, Version 1.71.0:**
+
+- **a)** Beide Prüffälle werden gefunden, auch der über `$refiner_type_plural_with_icon$`. In ganz `scripted_loc` fehlen so genau 444 Befehle, deine Zahl stimmt. Nennt der Fall nur `ap_mind_over_matter`, wird
+  `ap_mind_over_matter_desc` von selbst mitgeprüft.
+- Kennt weder Mod noch Grundspiel den Befehl, steht „vermutlich leer“ da. So fiel nebenbei `[GetRutlerTitle]` in `STH_dominion_story.361.desc` auf, vermutlich ein Tippfehler.
+- Geht es nicht um einen Textfehler, stehen solche Funde unter „Nebenbei“ und nicht bei den gesicherten Befunden. Sonst hielte die KI sie für die Ursache.
+- **e)** `building_maintenance_depot_1` führt über zwei Stufen zu `has_country_flag = undine_vanguard`. Geprüft werden `potential`, `possible`, `allow`, `destroy_trigger`, `show_tech_unlock_if` und Ähnliches,
+  bis zu fünf Stufen tief.
+- Die Suche dauert dadurch nur Sekundenbruchteile länger. Entwürfe aus älteren Versionen werden beim Analysieren mehrerer einmal neu gesucht. Einen einzelnen alten Fall bitte selbst noch einmal suchen.

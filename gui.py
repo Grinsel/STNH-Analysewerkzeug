@@ -63,6 +63,7 @@ import logwin
 import logs
 import pages
 import places
+import precheck
 import scanner
 import settings
 import similar
@@ -81,7 +82,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.70.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.71.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -2256,6 +2257,13 @@ class App(tk.Tk):
                             if e:
                                 entries.append((f"{h.key} ({lang})", e.text))
                 facts = bugsearch.compare_with_screen(desc, entries) + obj_facts
+                pre_part = ""                         # ein Fehler hier darf die Suche nicht verhindern
+                try:
+                    pre_facts, pre_part = precheck.run(s, self.index, dbg, [h.key for h in ev_hits if h.art == "Text"], [h.key for h in loc_hits if h.art == "Text"],
+                                                       named, chain.is_text_issue(desc, task_text), game, lambda m: self.q.put(("info", m)))
+                    facts = pre_facts + facts
+                except Exception as exc:  # noqa: BLE001
+                    self.q.put(("info", f"Vorprüfung nicht möglich: {exc}"))
                 # Spiel-Logs
                 self.q.put(("info", "Durchsuche Logs …"))
                 needles = event_ids + ch_events + dbg + [h.key for h in ev_hits + loc_hits[:6] if h.art in ("Text", "Event")]
@@ -2271,6 +2279,7 @@ class App(tk.Tk):
                 except Exception as exc:  # noqa: BLE001
                     self.q.put(("info", f"Abhängigkeiten nicht lesbar: {exc}"))
                 self._dep_events = dep_events
+                ev_part = "\n\n".join(p for p in (pre_part, ev_part) if p)
                 ctx = bugsearch.build_context_text(desc, loc_hits, script_hits, s, event_part=ev_part,
                                                    facts=facts, log_part=log_part)
                 log_as_hits = [bugsearch.Hit("Log", h.file, h.text, h.file, h.line, 0) for h in log_hits]

@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.71.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Vorprüfung ohne KI, Teil 1: „Im Mod suchen“ meldet Textbefehle wie [GetName…], die es nicht mehr gibt, weil die Mod ihre Datei ersetzt. Das steht als gesicherter Befund da.",
+   "Fragt ein Objekt des Falls in potential, allow und Ähnlichem nach einem eigenen Trigger, steht gleich dabei, was dahintersteckt.",
+   "Entwürfe, die vor dieser Version gesucht wurden, werden beim Analysieren mehrerer Entwürfe einmal neu gesucht."
+  ],
+  "en": [
+   "Pre-check without AI, part 1: \"Search the mod\" reports text commands like [GetName…] that no longer exist because the mod replaces their file. This is shown as a certain finding.",
+   "If an object in the case asks for one of the mod's own triggers in potential, allow and the like, what is behind it is shown right there.",
+   "Drafts that were searched before this version are searched once more when several drafts are analysed."
+  ],
+  "fi": [
+   "Esitarkistus ilman tekoälyä, osa 1: \"Etsi modista\" ilmoittaa tekstikomennot kuten [GetName…], joita ei enää ole, koska modi korvaa niiden tiedoston. Tämä näkyy varmana löytönä.",
+   "Jos tapauksen kohde kysyy modin omaa ehtoa kohdissa potential, allow tms., näkyy heti, mitä sen takana on.",
+   "Ennen tätä versiota haetut luonnokset haetaan kerran uudelleen, kun analysoidaan useita luonnoksia."
+  ]
+ },
+ {
   "version": "1.70.1",
   "datum": "25.12.2026",
   "de": [

@@ -5878,5 +5878,13 @@
  "Der Untertitel zeigt auf Deutsch keinen echten Text: {} = „{}“": {
   "en": "The subtitle shows no real text in German: {} = “{}”",
   "fi": "Alaotsikko ei näytä oikeaa tekstiä saksaksi: {} = ”{}”"
+ },
+ "Vorprüfung ohne KI: Textbefehle und Bedingungen …": {
+  "en": "Pre-check without AI: text commands and conditions …",
+  "fi": "Esitarkistus ilman tekoälyä: tekstikomennot ja ehdot …"
+ },
+ "Vorprüfung nicht möglich: {}": {
+  "en": "Pre-check not possible: {}",
+  "fi": "Esitarkistus ei onnistu: {}"
  }
 }
