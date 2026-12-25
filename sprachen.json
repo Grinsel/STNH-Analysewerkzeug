@@ -5226,5 +5226,29 @@
  "Ein eigenes Fenster gibt es für „Fundstellen“, „KI-Analyse“ und die anderen Texte.": {
   "en": "A separate window is available for “Places found”, “AI analysis” and the other texts.",
   "fi": "Oma ikkuna on saatavilla löydetyille kohdille, tekoälyn analyysille ja muille teksteille."
+ },
+ "Hinweistexte zeigen oder ausblenden": {
+  "en": "Show or hide the hints",
+  "fi": "Näytä tai piilota vihjeet"
+ },
+ "Vorschau des Bildes zeigen oder ausblenden": {
+  "en": "Show or hide the picture preview",
+  "fi": "Näytä tai piilota kuvan esikatselu"
+ },
+ "▾ Vorschau": {
+  "en": "▾ Preview",
+  "fi": "▾ Esikatselu"
+ },
+ "▸ Vorschau": {
+  "en": "▸ Preview",
+  "fi": "▸ Esikatselu"
+ },
+ "Schließen behält den Text.": {
+  "en": "Closing keeps the text.",
+  "fi": "Sulkeminen säilyttää tekstin."
+ },
+ "Auftrag an die KI": {
+  "en": "Task for the AI",
+  "fi": "Tehtävä tekoälylle"
  }
 }

@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.61.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Fehlersuche auf kleinen Bildschirmen: Links wird nichts mehr abgeschnitten. Reicht der Platz nicht, klappen erst die Hinweistexte und dann die Bildvorschau ein, danach wird gerollt.",
+   "„Auftrag an die KI“ ist größer, wächst beim Schreiben mit und hat „⤢ Großes Fenster“.",
+   "Trennlinien zwischen Beschreibung, Auftrag und Treffern lassen sich ziehen. Doppelklick stellt sie zurück."
+  ],
+  "en": [
+   "Bug search on small screens: nothing is cut off on the left any more. If space runs out, first the hints and then the picture preview fold away, after that the column scrolls.",
+   "\"Task for the AI\" is larger, grows while you type and has \"⤢ Large window\".",
+   "The dividers between description, task and hits can be dragged. Double-click resets them."
+  ],
+  "fi": [
+   "Virheenhaku pienillä näytöillä: vasemmalta ei enää leikkaudu mitään pois. Jos tila loppuu, ensin vihjeet ja sitten kuvan esikatselu taittuvat piiloon, ja sen jälkeen saraketta voi vierittää.",
+   "\"Tehtävä tekoälylle\" on suurempi, kasvaa kirjoittaessa ja siinä on \"⤢ Suuri ikkuna\".",
+   "Kuvauksen, tehtävän ja osumien välisiä jakoviivoja voi vetää. Kaksoisnapsautus palauttaa ne."
+  ]
+ },
+ {
   "version": "1.60.0",
   "datum": "25.12.2026",
   "de": [

@@ -1,7 +1,7 @@
 # Zehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel)
-Ergebnis: –
+Status: in Arbeit
+Ergebnis: Kleine Bildschirme (G51) sind 1.61.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -44,3 +44,18 @@ ist. Danach klickt er an, was lokal bleibt und wo auf jeden Fall eine KI wie Cla
   - Betreffen mehrere Entwürfe vermutlich dasselbe, weist die Tabelle darauf hin. Zusammengelegt wird nichts von selbst.
 
 **Danach bitte anhalten.** Fertige Punkte in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte wieder die kurze Testliste.
+
+## 2026-12-25 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. 57 bis 67 sind inzwischen in `master`, darauf baut der erste auf.
+
+**1. G51 Fehlersuche auf kleinen Bildschirmen, Version 1.61.0:**
+
+- **An 1.60.0 nachgestellt**, mit angehängtem Bild: dieselben Lücken wie bei dir. Auch bei 3840 × 2001 mit Vergrößerung 2,25 fehlten Auftrag und Trefferliste ganz.
+- **Jetzt** sind bei 1536 × 820, 1920 × 1032 und 3840 × 2001 (Vergrößerung 1) Beschreibung, Auftrag und mindestens vier Treffer ohne Rollen zu sehen. Mit Vergrößerung 2,25 kann die Spalte noch rollen. Sobald in G52
+  die Zeile „Verlauf“ entfällt, ist auch dort mehr Platz.
+- Das Auftragsfeld hat drei Zeilen statt zwei, wächst beim Schreiben bis zehn und hat „⤢ Großes Fenster“.
+- Wird es eng, klappen erst die Hinweistexte ein, dann die Bildvorschau. Mit „ⓘ“ und „▾ Vorschau“ geht das auch von Hand, und die Wahl bleibt.
+- Die gezogenen Linien merkt sich das Werkzeug. Doppelklick: wieder von selbst.
+- Kommt das Fenster auf einen anderen Bildschirm, wird neu angeordnet, auch beim Zurückziehen.
+- „Das ist ein komplexes Thema“ steht jetzt unter dem Hinweis zum Auftrag, direkt über der Trennlinie.
