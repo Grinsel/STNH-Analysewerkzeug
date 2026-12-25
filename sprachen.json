@@ -5347,10 +5347,6 @@
   "en": "Route of the selected:",
   "fi": "Valittujen reitti:"
  },
- "▶ Starten": {
-  "en": "▶ Start",
-  "fi": "▶ Aloita"
- },
  "Dabei": {
   "en": "Included",
   "fi": "Mukana"
@@ -5370,10 +5366,6 @@
  "vermutlich dasselbe wie:": {
   "en": "probably the same as:",
   "fi": "luultavasti sama kuin:"
- },
- "Klick auf ☑ oder die Leertaste wählt einen Entwurf ab oder an. Den Weg ändern: Zeilen markieren, dann oben rechts wählen.": {
-  "en": "Click ☑ or press space to leave a draft out or include it. To change the route: select rows, then choose at the top right.",
-  "fi": "Napsauta ☑ tai paina välilyöntiä jättääksesi luonnoksen pois tai ottaaksesi sen mukaan. Reitin muuttaminen: valitse rivit ja sitten reitti oikealta ylhäältä."
  },
  "Bitte zuerst eine oder mehrere Zeilen markieren.": {
   "en": "Please select one or more rows first.",
@@ -5410,10 +5402,6 @@
  "Die KI schätzt {} Entwürfe ein …": {
   "en": "The AI is estimating {} drafts …",
   "fi": "Tekoäly arvioi {} luonnosta …"
- },
- "Fertig. Bitte durchsehen, dann starten.": {
-  "en": "Done. Please check, then start.",
-  "fi": "Valmis. Tarkista ja aloita sitten."
  },
  "Ohne brauchbare Antwort: {}. Noch einmal klicken fragt nur nach diesen.": {
   "en": "No usable answer: {}. Clicking again only asks about these.",
@@ -5910,5 +5898,53 @@
  "Die lokale KI hat keine brauchbare Übersetzung geliefert.": {
   "en": "The local AI did not deliver a usable translation.",
   "fi": "Paikallinen tekoäly ei antanut kelvollista käännöstä."
+ },
+ "1. Einschätzen lassen": {
+  "en": "1. Get an estimate",
+  "fi": "1. Hanki arvio"
+ },
+ "2. Weg ansehen und ändern": {
+  "en": "2. Check and change the route",
+  "fi": "2. Tarkista ja muuta reittiä"
+ },
+ "3. Analysieren": {
+  "en": "3. Analyse",
+  "fi": "3. Analysoi"
+ },
+ "Klick auf ☑ wählt ab oder an. Weg ändern: Zeilen markieren, dann rechts wählen.": {
+  "en": "Click ☑ to leave out or include. Change the route: select rows, then choose on the right.",
+  "fi": "Napsauta ☑ jättääksesi pois tai ottaaksesi mukaan. Muuta reittiä: valitse rivit, sitten oikealta."
+ },
+ "▶ Entwürfe jetzt analysieren": {
+  "en": "▶ Analyse drafts now",
+  "fi": "▶ Analysoi luonnokset nyt"
+ },
+ "▶ 1 Entwurf jetzt analysieren": {
+  "en": "▶ Analyse 1 draft now",
+  "fi": "▶ Analysoi 1 luonnos nyt"
+ },
+ "▶ {} Entwürfe jetzt analysieren": {
+  "en": "▶ Analyse {} drafts now",
+  "fi": "▶ Analysoi {} luonnosta nyt"
+ },
+ "Eingeschätzt. Bitte ansehen, dann unten analysieren.": {
+  "en": "Estimated. Please check, then analyse below.",
+  "fi": "Arvioitu. Tarkista ja analysoi sitten alhaalta."
+ },
+ "Noch nicht eingeschätzt": {
+  "en": "Not estimated yet",
+  "fi": "Ei vielä arvioitu"
+ },
+ "Noch kein Entwurf ist eingeschätzt. Schritt 1 empfiehlt für jeden einen Weg, lokal kostet das nichts.": {
+  "en": "No draft has been estimated yet. Step 1 recommends a route for each, locally that costs nothing.",
+  "fi": "Yhtään luonnosta ei ole vielä arvioitu. Vaihe 1 suosittelee reittiä kullekin, paikallisesti se ei maksa mitään."
+ },
+ "Trotzdem jetzt analysieren?": {
+  "en": "Analyse now anyway?",
+  "fi": "Analysoidaanko silti nyt?"
+ },
+ "Oben bei Schritt 1 auf „Lokal einschätzen“ klicken.": {
+  "en": "Click “Estimate locally” in step 1 above.",
+  "fi": "Napsauta yllä vaiheessa 1 ”Arvioi paikallisesti”."
  }
 }

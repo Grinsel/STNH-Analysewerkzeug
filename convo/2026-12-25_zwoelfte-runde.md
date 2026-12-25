@@ -1,7 +1,7 @@
 # Zwölfte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit
-Ergebnis: Sortieren (G65) ist 1.70.1. Vorprüfung Teil 1 (G63 a und e) ist 1.71.0. Vorprüfung Teil 2 (G63 b, c, d) ist 1.72.0. Kommentar der Entwickler (G64) ist 1.73.0.
+Ergebnis: Sortieren (G65) ist 1.70.1. Vorprüfung Teil 1 (G63 a und e) ist 1.71.0. Vorprüfung Teil 2 (G63 b, c, d) ist 1.72.0. Kommentar der Entwickler (G64) ist 1.73.0. Vorsortieren verständlicher (G62) ist 1.74.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -90,3 +90,8 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - „💬 Kommentar übersetzen“ erscheint nur, wenn es einen noch nicht übersetzten Kommentar gibt. Wechselst du inzwischen den Fall, kommt die Übersetzung trotzdem in den richtigen.
 - **Dabei gefunden:** Beim ersten Ausprobieren kam vom lokalen Modell minutenlang nichts zurück, beim zweiten Mal dauerte es Sekunden. Vermutlich hatte es sich festgeschrieben. Das hätte auch eine Großprüfung über
   Nacht aufhalten können. Antworten beim Vorsortieren, Übersetzen und in der Großprüfung enden jetzt spätestens nach 3.000 Token.
+**4. G62 Vorsortieren verständlicher, Version 1.74.0:**
+
+- 1 Einschätzen lassen, 2 Weg ansehen und ändern, 3 Analysieren, hervorgehoben wie in der Fehlersuche. Schritt 3 ist dran, sobald du eine Zeile angesehen, abgewählt oder umgestellt hast.
+- Der Knopf zählt mit: „▶ 3 Entwürfe jetzt analysieren“. Ist nichts angekreuzt, ist er gesperrt.
+- Hat noch kein angekreuzter Entwurf eine Einschätzung, fragt er einmal nach und verweist auf Schritt 1. Danach nicht wieder, solange das Fenster offen ist. Bei Claude kommt wie bisher die Rückfrage zum Kontingent.

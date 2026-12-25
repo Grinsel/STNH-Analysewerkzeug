@@ -22,6 +22,7 @@ import cases as cs
 import costs
 import lang
 import places
+import steps
 from lang import tr
 
 MARK = "VORSORTIEREN VON ENTWÜRFEN"              # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
@@ -167,21 +168,28 @@ class Window(tk.Toplevel):
         f.pack(fill="both", expand=True)
         app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Die KI bekommt Titel, Beschreibung, Auftrag und die Zahl der Bilder, mehrere Entwürfe in einer Anfrage. "
                                "Es ist nur eine Empfehlung: Den Weg kannst du je Entwurf ändern.")).pack(fill="x")
+        self.steps, self.looked, self.warned = steps.Heads(self.STEPS), False, False
+        self.steps.add(f, 1).pack(fill="x", pady=(8, 0))
         row = ttk.Frame(f)
-        row.pack(fill="x", pady=8)
+        row.pack(fill="x", pady=(4, 8))
         self.btns = {"ollama": ttk.Button(row, text="🖥  Lokal einschätzen", command=lambda: self.ask("ollama")),
                      "claude": ttk.Button(row, text="☁  Mit Claude einschätzen", command=lambda: self.ask("claude"))}
         for b in self.btns.values():
             b.pack(side="left", padx=(0, 6))
         self.badge = ttk.Label(row, text="", style="Badge.TLabel")
         self.badge.pack(side="left", padx=8)
+        self.steps.add(f, 2).pack(fill="x")
+        row = ttk.Frame(f)
+        row.pack(fill="x", pady=(2, 6))
+        ttk.Label(row, text="Klick auf ☑ wählt ab oder an. Weg ändern: Zeilen markieren, dann rechts wählen.", style="Muted.TLabel").pack(side="left")
         self.cmb_way = ttk.Combobox(row, state="readonly", width=20, values=[tr(w) for w in WAYS])
         self.cmb_way.pack(side="right")
         self.cmb_way.bind("<<ComboboxSelected>>", lambda e: self.set_way(WAYS[self.cmb_way.current()]))
         ttk.Label(row, text="Weg der markierten:").pack(side="right", padx=(0, 4))
         low = ttk.Frame(f)
-        low.pack(side="bottom", fill="x", pady=(10, 0))
-        self.btn_start = ttk.Button(low, text="▶ Starten", style="Accent.TButton", command=self.start)
+        low.pack(side="bottom", fill="x", pady=(2, 0))
+        self.steps.add(f, 3).pack(side="bottom", fill="x", pady=(8, 0))
+        self.btn_start = ttk.Button(low, text="▶ Entwürfe jetzt analysieren", style="Accent.TButton", command=self.start)
         self.btn_start.pack(side="right")
         ttk.Button(low, text="Schließen", command=self.destroy).pack(side="right", padx=8)
         self.var_sum = tk.StringVar(self)
@@ -202,8 +210,15 @@ class Window(tk.Toplevel):
             self.show(c.id)
         app.apply_theme()
         self.count()
-        self.var_info.set("Klick auf ☑ oder die Leertaste wählt einen Entwurf ab oder an. Den Weg ändern: Zeilen markieren, dann oben rechts wählen.")
         self._look()
+
+    STEPS = {1: "1. Einschätzen lassen", 2: "2. Weg ansehen und ändern", 3: "3. Analysieren"}
+
+    def next_step(self) -> int:
+        """Erst einschätzen, dann ansehen. Wer eine Zeile angesehen, ab- oder umgewählt hat, kann starten."""
+        if any(not self.plan[i].get("size") and not self.plan[i].get("way") for i in self.todo):
+            return 1
+        return 3 if self.looked and self.ways() else 2
 
     # ---------- Zeilen ----------
     def _stored(self, c: cs.Case) -> dict:
@@ -227,6 +242,7 @@ class Window(tk.Toplevel):
 
     def _whole(self):
         """Der Grund der markierten Zeile ungekürzt, in der Spalte ist oft kein Platz."""
+        self.looked = self.looked or bool(self.tree.selection())
         if len(sel := self.tree.selection()) == 1 and not self.asking and (text := self.tree.set(sel[0], "why")):
             self.var_info.set(text)
 
@@ -236,7 +252,7 @@ class Window(tk.Toplevel):
 
     def toggle(self, ids):
         """Der erste entscheidet. Wer dabei ist, braucht einen Weg: ohne Einschätzung der billigste."""
-        ids = [i for i in ids if i in self.todo]
+        self.looked, ids = True, [i for i in ids if i in self.todo]
         on = bool(ids) and not self.on[ids[0]]
         for i in ids:
             self.on[i] = on
@@ -249,6 +265,7 @@ class Window(tk.Toplevel):
     def set_way(self, way: str):
         ids = [i for i in self.tree.selection() if i in self.todo]
         self.cmb_way.set("")
+        self.looked = True
         if not ids:
             self.var_info.set("Bitte zuerst eine oder mehrere Zeilen markieren.")
             return
@@ -272,6 +289,7 @@ class Window(tk.Toplevel):
 
     def count(self):
         got = list(self.ways().values())
+        self.btn_start.configure(text="▶ Entwürfe jetzt analysieren" if not got else "▶ 1 Entwurf jetzt analysieren" if len(got) == 1 else f"▶ {len(got)} Entwürfe jetzt analysieren")
         n = got.count(CHECKED) + got.count(CLAUDE)
         self.var_sum.set((f"Dabei: {len(got)} von {len(self.todo)}") + " · " + ("keine Anfrage an Claude" if not n else "höchstens 1 Anfrage an Claude" if n == 1 else
                                                                                   f"höchstens {n} Anfragen an Claude"))
@@ -280,8 +298,11 @@ class Window(tk.Toplevel):
     def _look(self):
         if self.winfo_exists():
             busy = self.app._busy
-            for b in (*self.btns.values(), self.btn_start):
+            for b in self.btns.values():
                 b.configure(state="disabled" if busy else "normal")
+            self.btn_start.configure(state="disabled" if busy or not self.ways() else "normal")
+            if not busy:
+                self.steps.show(self.next_step())
             if self.asking and not busy:                     # fertig, abgebrochen oder fehlgeschlagen
                 self.asking = False
                 self.badge.configure(text="")
@@ -340,7 +361,7 @@ class Window(tk.Toplevel):
         if not self.winfo_exists():
             return
         gone, vague = len(self.missing), sum(v.get("size") == UNCLEAR for v in self.plan.values())
-        self.var_info.set("\n".join(["Fertig. Bitte durchsehen, dann starten."]
+        self.var_info.set("\n".join(["Eingeschätzt. Bitte ansehen, dann unten analysieren."]
                                     + ([f"Ohne brauchbare Antwort: {gone}. Noch einmal klicken fragt nur nach diesen."] if gone else [])
                                     + ([f"Beschreibung reicht nicht: {vague}. Bitte ergänzen oder den Weg selbst wählen."] if vague else [])))
 
@@ -379,6 +400,11 @@ class Window(tk.Toplevel):
         if any(w != CLAUDE for w in ways.values()) and not app.engine_ready("ollama"):
             self.var_info.set("Ollama ist nicht bereit. Rechts oben auf ↻ klicken.")
             return
+        if not self.warned and not any(self.plan[i].get("size") for i in ways):
+            if not messagebox.askyesno("Noch nicht eingeschätzt", "Noch kein Entwurf ist eingeschätzt. Schritt 1 empfiehlt für jeden einen Weg, lokal kostet das nichts.\n\nTrotzdem jetzt analysieren?", default="no", parent=self):
+                self.var_info.set("Oben bei Schritt 1 auf „Lokal einschätzen“ klicken.")
+                return
+            self.warned = True                               # einmal reicht
         paid = any(w != LOCAL for w in ways.values())
         if paid and not app.engine_ready("claude"):
             self.var_info.set("Claude Code wurde nicht gefunden.")

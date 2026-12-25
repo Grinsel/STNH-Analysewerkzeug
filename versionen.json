@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.74.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Vorsortieren in drei nummerierten Schritten: einschätzen, Weg ansehen und ändern, analysieren. Der nächste ist hervorgehoben.",
+   "Der Knopf sagt, was er tut: „▶ 3 Entwürfe jetzt analysieren“. Ist noch nichts eingeschätzt, fragt er einmal nach."
+  ],
+  "en": [
+   "Presorting in three numbered steps: estimate, check and change the route, analyse. The next one is highlighted.",
+   "The button says what it does: \"▶ Analyse 3 drafts now\". If nothing has been estimated yet, it asks once."
+  ],
+  "fi": [
+   "Esilajittelu kolmessa numeroidussa vaiheessa: arvioi, tarkista ja muuta reittiä, analysoi. Seuraava on korostettu.",
+   "Painike kertoo, mitä se tekee: \"▶ Analysoi 3 luonnosta nyt\". Jos mitään ei ole vielä arvioitu, se kysyy kerran."
+  ]
+ },
+ {
   "version": "1.73.0",
   "datum": "25.12.2026",
   "de": [
