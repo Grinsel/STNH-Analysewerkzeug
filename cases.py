@@ -75,7 +75,9 @@ def clean_file(path: Path) -> bool:
 # --------------------------------------------------------------------------
 
 SIZES = ("klein", "mittel", "groß")
-WAYS = ("nur lokal", "lokal, Claude prüft", "gleich Claude")
+WAYS = ("nur lokal", "lokal, Claude bei unklar", "gleich Claude")
+OLD_WAYS = {"lokal, Claude prüft": WAYS[1]}                  # so hieß der Weg in 1.64
+WAITS = ("prüfen", "analysieren")                           # Kontingent war leer: Claude muss noch …
 
 
 @dataclass
@@ -99,6 +101,7 @@ class Case:
     size: str = ""              # Einschätzung der KI beim Vorsortieren (triage.py), siehe SIZES
     way: str = ""               # empfohlener oder selbst gewählter Weg, siehe WAYS
     why: str = ""
+    wait: str = ""              # siehe WAITS
     same: tuple = ()            # Kennungen von Entwürfen, die vermutlich dasselbe beschreiben
     words: frozenset = frozenset()                          # Wörter mit Unterstrich aus Titel und Beschreibung, klein: mögliche Schlüssel
 
@@ -168,7 +171,9 @@ def new_id(folder: Path) -> str:
 def triage_of(v) -> dict:
     """Einschätzung aus dem Fall. Unbekanntes und Fälle von früher ergeben leere Felder."""
     v = v if isinstance(v, dict) else {}
-    return {"size": v["size"] if v.get("size") in (*SIZES, "unklar") else "", "way": v["way"] if v.get("way") in WAYS else "", "why": str(v.get("why", "")),
+    text = lambda k: v[k] if isinstance(v.get(k), str) else ""
+    way = OLD_WAYS.get(text("way"), text("way"))
+    return {"size": text("size") if text("size") in (*SIZES, "unklar") else "", "way": way if way in WAYS else "", "wait": text("wait") if text("wait") in WAITS else "", "why": str(v.get("why", "")),
             "same": tuple(map(str, v["same"])) if isinstance(v.get("same"), list) else ()}
 
 

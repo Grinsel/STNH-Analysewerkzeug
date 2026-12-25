@@ -1,5 +1,101 @@
 [
  {
+  "version": "1.69.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Testplan mit dem Finger: breitere Bildlaufleisten, und Wischen rollt Liste und Text, ohne einen Punkt auszuwählen. Tippen wählt aus."
+  ],
+  "en": [
+   "Test plan by finger: wider scroll bars, and swiping scrolls the list and the text without selecting a point. Tapping selects."
+  ],
+  "fi": [
+   "Testisuunnitelma sormella: leveämmät vierityspalkit, ja pyyhkäisy vierittää luetteloa ja tekstiä valitsematta kohtaa. Napautus valitsee."
+  ]
+ },
+ {
+  "version": "1.68.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Derselbe Spielstand in mehreren Fällen: Hängt er schon an einem gemeldeten Beitrag, kannst du darauf verweisen, statt ihn noch einmal hochzuladen.",
+   "Gleiche Spielstände belegen den Platz auf der Platte nur noch einmal. Für vorhandene Kopien: ⚙ Einstellungen, „Gleiche Spielstände zusammenlegen“.",
+   "Hochgeladen wird immer der Spielstand vom Zeitpunkt des Anhängens, auch wenn das Spiel den Autosave inzwischen überschrieben hat.",
+   "Bei Textfehlern meldet die Ampel keinen fehlenden Spielstand mehr."
+  ],
+  "en": [
+   "The same save in several cases: if it is already attached to a reported post, you can link to that instead of uploading it again.",
+   "Identical saves take up disk space only once. For existing copies: ⚙ Settings, \"Merge identical saves\".",
+   "The save from the moment you attached it is always uploaded, even if the game has overwritten the autosave since.",
+   "For text errors the traffic light no longer reports a missing save."
+  ],
+  "fi": [
+   "Sama tallennus useassa tapauksessa: jos se on jo ilmoitetussa viestissä, voit linkittää siihen sen sijaan, että lähetät sen uudelleen.",
+   "Samanlaiset tallennukset vievät levytilaa vain kerran. Olemassa oleville kopioille: ⚙ Asetukset, \"Yhdistä samanlaiset tallennukset\".",
+   "Lähetetään aina liittämishetken tallennus, vaikka peli olisi sittemmin korvannut automaattitallennuksen.",
+   "Tekstivirheissä liikennevalo ei enää ilmoita puuttuvasta tallennuksesta."
+  ]
+ },
+ {
+  "version": "1.67.0",
+  "datum": "25.12.2026",
+  "de": [
+   "„ⓘ“ neben „Auftrag an die KI“ zeigt, was bei Textfehlern von selbst geprüft wird, und ob der offene Fall als Textfehler gilt."
+  ],
+  "en": [
+   "\"ⓘ\" next to \"Task for the AI\" shows what is checked automatically for text errors, and whether the open case counts as one."
+  ],
+  "fi": [
+   "\"ⓘ\" kohdan \"Tehtävä tekoälylle\" vieressä näyttää, mitä tekstivirheissä tarkistetaan itsestään ja lasketaanko avoin tapaus sellaiseksi."
+  ]
+ },
+ {
+  "version": "1.66.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Fehlersuche: eigenes Feld „Titel“ bei Schritt 1, dasselbe wie im Bugreport. Ist es leer, steht grau darin, was stattdessen gilt.",
+   "Ohne eigenen Titel zählt jetzt zuerst deine erste Zeile, dann der Titel aus dem Screenshot, dann Event-ID oder Schlüssel, zuletzt das Datum."
+  ],
+  "en": [
+   "Bug search: a separate \"Title\" field in step 1, the same as in the bug report. If it is empty, it shows in grey what applies instead.",
+   "Without your own title, your first line now counts first, then the title from the screenshot, then event ID or key, and finally the date."
+  ],
+  "fi": [
+   "Virheenhaku: oma \"Otsikko\"-kenttä vaiheessa 1, sama kuin vikaraportissa. Jos se on tyhjä, siinä näkyy harmaana, mikä pätee sen sijaan.",
+   "Ilman omaa otsikkoa käytetään ensin ensimmäistä riviäsi, sitten kuvakaappauksen otsikkoa, sitten tapahtuman tunnusta tai avainta ja viimeisenä päivämäärää."
+  ]
+ },
+ {
+  "version": "1.65.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Leeres Kontingent: Entwürfe, die Claude nicht brauchen, laufen weiter. Die übrigen warten, und es steht da, ab wann es weitergeht. Weiter geht es mit einem Klick, auf Wunsch auch von selbst.",
+   "Vorsortieren: Der mittlere Weg heißt jetzt „lokal, Claude bei unklar“. Claude wird nur gefragt, wenn die lokale Prüfung nicht eindeutig ist.",
+   "Was lokal schon analysiert ist, bleibt gespeichert. Claude holt später nur die Prüfung nach."
+  ],
+  "en": [
+   "Quota used up: drafts that do not need Claude keep running. The others wait, and it says when they can continue. One click continues, or automatically if you like.",
+   "Presorting: the middle route is now called \"local, Claude if unclear\". Claude is only asked when the local check is not conclusive.",
+   "What has already been analysed locally stays saved. Claude only adds the check later."
+  ],
+  "fi": [
+   "Kiintiö loppu: luonnokset, jotka eivät tarvitse Claudea, jatkuvat. Muut odottavat, ja näet milloin ne voivat jatkua. Jatko yhdellä napsautuksella tai halutessasi itsestään.",
+   "Esilajittelu: keskimmäinen reitti on nyt \"paikallinen, Claude jos epäselvää\". Claudelta kysytään vain, jos paikallinen tarkistus ei ole yksiselitteinen.",
+   "Paikallisesti jo analysoitu säilyy. Claude tekee myöhemmin vain tarkistuksen."
+  ]
+ },
+ {
+  "version": "1.64.1",
+  "datum": "25.12.2026",
+  "de": [
+   "„Verlauf“ und „Debug-Verlauf“ zeigen nach dem Öffnen gleich das Ende und rollen bei Neuem mit, auch wenn du das Fenster kleiner ziehst."
+  ],
+  "en": [
+   "The log and the debug log show the end right after opening and follow new lines, even when you make the window smaller."
+  ],
+  "fi": [
+   "Loki ja virheenjäljitysloki näyttävät avattaessa heti lopun ja seuraavat uusia rivejä, myös kun pienennät ikkunaa."
+  ]
+ },
+ {
   "version": "1.64.0",
   "datum": "25.12.2026",
   "de": [

@@ -1,7 +1,7 @@
 # Elfte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel)
-Ergebnis: –
+Status: in Arbeit
+Ergebnis: Das Verlauf-Fenster ist 1.64.1. Vorsortieren, Nachträge (G61) sind 1.65.0. Eigener Titel (G56) ist 1.66.0. Was automatisch geprüft wird (G57), ist 1.67.0. Gleicher Spielstand (G58) ist 1.68.0. Testplan mit dem Finger (G55) ist 1.69.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -55,3 +55,54 @@ der Bereich soll also austauschbar sein.
 - **Ergebnis:** Eine Tabelle zum Sortieren und Filtern, gleiche Ursachen zusammengefasst, „sicher“ (ohne KI) und „Verdacht“ (KI) getrennt. Entwürfe entstehen nur aus dem, was Spock markiert.
 
 **Danach bitte anhalten.** Fertige Punkte in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte wieder die kurze Testliste.
+
+## 2026-12-25 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.64.0) auf.
+
+**1. Verlauf-Fenster steht beim Öffnen oben, Version 1.64.1:**
+
+- Deine Vermutung stimmt: `write` fragte nach der Lage, bevor das Fenster angeordnet war. Unter Windows fiel es nicht auf, weil das Einfärben der Titelleiste nebenbei alles anordnet. Ohne diesen Schritt ließ es sich
+  auch hier nachstellen, ein neuer Test macht das jetzt auf jedem System.
+- Dabei gefunden: Zog man das Fenster kleiner, rollte es ebenfalls nicht mehr mit. Auch behoben.
+- Unter Linux konnte ich es nicht selbst laufen lassen. Bitte dort `test_logwin` noch einmal starten.
+**2. G61 Vorsortieren, Nachträge, Version 1.65.0:**
+
+- Der Weg heißt jetzt **„lokal, Claude bei unklar“** und nimmt den Prüfer „automatisch“. Gespeicherte Entwürfe mit dem alten Namen werden erkannt. Gezählt wird höchstens eine Anfrage je Entwurf.
+- **Kontingent leer:** „nur lokal“ läuft weiter. „Lokal, Claude bei unklar“ läuft ebenfalls weiter, nur was lokal unklar bleibt, wartet. „Gleich Claude“ wartet ganz. Nach der ersten Absage wird Claude in dieser Reihe
+  nicht noch einmal gefragt.
+- Das gilt auch für „Lokal analysieren“ mit Claude als Prüfer und für „Mit Claude analysieren“.
+- Beim Weitermachen wird die gespeicherte lokale Analyse nicht wiederholt, Claude prüft nur noch. „▶ Weitermachen“ nennt die Zahl der Anfragen und fragt nicht noch einmal.
+- **Von selbst weitermachen** (aus): nur, solange das Fenster offen ist, nach der genannten Uhrzeit, und erst wenn zwei Minuten lang niemand Maus oder Tastatur benutzt hat. Sonst würde das Werkzeug mitten im Tippen
+  gesperrt. Ohne Uhrzeit ist der Haken gesperrt.
+- Mit nachgemachten Absagen geprüft, nicht mit einem echten leeren Kontingent.
+**3. G56 Titel eines Falls, Version 1.66.0:**
+
+- Feld „Titel“ bei Schritt 1. Es ist dasselbe Feld wie im Bugreport, nicht nur eine Kopie. Ist es leer, steht grau darin, was gilt.
+- Reihenfolge ohne eigenen Titel wie gewünscht. Das Datum kommt mit Uhrzeit, sonst hießen mehrere Entwürfe eines Tages gleich.
+- „Aus Fehlersuche übernehmen“ füllt einen leeren Titel nach derselben Reihenfolge, aber nie nur mit einem Datum. Dann meldet die Ampel weiter „Titel fehlt“.
+- **Neu dabei:** Beim Übernehmen in den Bugreport übersetzt die lokale KI die Felder von selbst ins Englische. Ein selbst getippter Titel bleibt dabei jetzt stehen. Auf „🌐 Felder ins Englische“ wird er übersetzt.
+- Alte Fälle behalten ihren gespeicherten Titel, bis sie wieder gespeichert werden.
+**4. G57 Was automatisch geprüft wird, Version 1.67.0:**
+
+- „ⓘ“ neben „Auftrag an die KI“ öffnet die Liste. Sie kommt direkt aus `regeln.md`, Abschnitt „immer mitprüfen“: Änderst du dort etwas, ändert sich die Anzeige mit.
+- Darunter steht, ob der offene Fall gerade als Textfehler gilt. Nur dann gehen diese Regeln an die KI.
+- Absatz in der Anleitung bei „Auftrag an die KI“. Knöpfe mit Textbausteinen gibt es nicht.
+- Englisch und Finnisch sind übersetzt. Neue eigene Regeln erscheinen dort auf Deutsch, bis jemand sie in `sprachen.json` einträgt.
+**5. G58 Gleicher Spielstand bei vielen Fällen, Version 1.68.0:**
+
+- **Verlinken:** Steckt derselbe Inhalt in einem gemeldeten Fall mit Link, erscheint unter den Spielständen ein Haken „Nicht hochladen, nur verlinken“. Es fragt kein Fenster nach, nichts ist vorangehakt.
+  Verweist jener Fall selbst schon weiter, gilt der Beitrag, in dem die Datei wirklich hängt. Beta und öffentliche Fassung werden nicht vermischt, denn das Beta-Forum sieht nicht jeder.
+- **Platz auf der Platte:** Gleiche Spielstände teilen sich eine Datei (harter Link von Windows). Windows löscht den Inhalt erst, wenn kein Fall mehr darauf zeigt, das kann das Werkzeug also nicht falsch machen.
+  Mit der Datei des Spiels wird nie geteilt. Geht es auf einem Laufwerk nicht, wird wie bisher kopiert.
+- **Vorhandene Kopien:** ⚙ Einstellungen, „💾 Gleiche Spielstände zusammenlegen“, mit Anzahl, Größe und Rückfrage.
+- **Textfehler:** Ohne gewählte Fehlerart erkennt das Werkzeug sie wie bei der Analyse. Dann fehlt ohne Spielstand nichts.
+- **Dabei gefunden und behoben:** Hatte das Spiel einen Autosave überschrieben, kam bisher der **neue** Stand ins Paket, nicht der angehängte. Jetzt ist es der vom Zeitpunkt des Anhängens.
+- **Frage:** „Aus Fehlersuche übernehmen“ hängt den neuesten Spielstand von selbst an, auch bei Textfehlern. Soll das dort entfallen? Ich habe es so gelassen.
+**6. G55 Testplan mit dem Finger, Version 1.69.0:**
+
+- Die drei Bildlaufleisten im Testplan sind gut doppelt so breit.
+- **Dabei gefunden:** In einem schmalen Fenster verdrängte der Text seine Bildlaufleiste, sie war gar nicht zu sehen. Behoben.
+- **Wischen in der Liste** rollt und wählt nichts aus. Ausgewählt wird beim Loslassen, wenn du nicht gewischt hast. Mit der Maus verhält sich die Liste genauso.
+- **Wischen im Text und in der Notiz** rollt nur mit dem Finger. Die Maus markiert dort weiter Text zum Kopieren. Ob es ein Finger war, sagt Windows dem Werkzeug.
+- **Bitte unbedingt am Touchscreen testen:** Hier gibt es keinen. Erkennt Windows den Finger im Text nicht, markiert er dort wie bisher. Dann schreib es bitte, ich löse es anders.

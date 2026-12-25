@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.64.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.69.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -88,8 +88,12 @@ auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
    **Technologien nachsehen:** Nennt der Fall eine Technologie (Schlüssel wie `tech_…` oder den Namen aus dem Spiel in
    Anführungszeichen), steht als gesicherter Befund da, ob dein Reich sie erforscht hat. Dafür reicht es, wenn im Bugreport ein
    Spielstand angehängt ist, bei mehreren zählt der letzte.
+   **Titel** (ganz oben in Schritt 1, freiwillig): derselbe wie im Bugreport. Leer gilt der Reihe nach: deine erste eigene Zeile, der Titel aus dem Screenshot,
+   Event-ID oder Schlüssel, das Datum. Was gerade gilt, steht grau im leeren Feld.
 3. **Auftrag an die KI** (optional): eine gezielte Frage, z. B. „Prüfe, ob diese Technologien einem Reich, das
    nicht Borg ist, gegeben werden können“. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.
+   **Textfehler brauchen meist keinen Auftrag:** Geht es um einen Text, prüft die KI von selbst, ob Sprachen gemischt sind, ob der Text auch in anderen Sprachen fehlt, ob ein roher Schlüssel
+   dasteht und ob der deutsche Text zum englischen passt, und schlägt eine Übersetzung vor. **ⓘ** neben dem Feld zeigt die ganze Liste. Sie steht in `regeln.md` (Abschnitt „immer mitprüfen“) und lässt sich dort ändern.
    Das Feld wächst beim Schreiben mit, für lange Aufträge gibt es **⤢ Großes Fenster**.
    Namen aus dem Auftrag werden mit gesucht. Nenne also ruhig beide Seiten, z. B. „Warum nicht in Proto Bio-Masse?“.
    **🔎 Im Mod suchen** (ohne KI, wenige Sekunden). Unter **Fundstellen** steht danach, was gefunden wurde:
@@ -382,6 +386,7 @@ im eigenen Fenster. Er läuft dort mit, auch während eine KI schreibt, und das 
 - **Ja, passt**, **Nicht prüfbar** und **Später** springen zum nächsten offenen Punkt. Bei **Nein, Fehler** bleibt der Punkt stehen, damit du eine Notiz schreiben kannst.
 - **Nein, Fehler** legt außerdem einen Entwurf an, mit Uhrzeit, Bild und neuestem Spielstand. Also: im Spiel Win + Shift + S, Bereich wählen, dann auf „Nein, Fehler“ tippen. Der offene Fall
   bleibt, wie er ist, analysiert wird nichts. **↗ Entwurf öffnen** führt hin. Ein Bild wird nur einmal benutzt. Liegt noch ein altes in der Zwischenablage, bitte im Entwurf mit ✕ entfernen.
+- **Mit dem Finger:** Wischen rollt Liste, Text und Notiz, Tippen wählt einen Punkt aus. Die Bildlaufleisten sind dafür breiter.
 - Über dem Spiel ist das Fenster nur im Fenstermodus oder randlos zu sehen, nicht im echten Vollbild.
 - **Alles wieder offen** beginnt einen neuen Durchgang: Stand und Notizen werden geleert. Vorher wird alles in `testplan_<Datum>_<Uhrzeit>.json` gesichert. Entwürfe bleiben, wie sie sind.
 - Gespeichert wird nach jeder Änderung von selbst in `testplan.json` neben dem Werkzeug. Rechts über der Notiz steht, wann zuletzt.
@@ -439,12 +444,15 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   - Solange das Fenster läuft, ist der Rest gesperrt, sonst landete Getipptes im falschen Fall. Dein offener Fall kommt danach unverändert zurück.
   - **Modell** und **Prüfer** daneben gelten nur für „Lokal analysieren“ und nur für diese Reihe. Vorbelegt sind das Modell von oben rechts und der Prüfer „lokal“. Bei „automatisch“ und „Claude“
     kommt vorher eine Rückfrage, wie viele Anfragen es höchstens werden. Claude analysiert ohne Prüfer.
-  - **⏹ Nach diesem Fall anhalten** lässt den laufenden fertig werden. Ist das Kontingent leer oder scheitern zwei nacheinander, hält es von selbst an. Die
+  - **⏹ Nach diesem Fall anhalten** lässt den laufenden fertig werden. Scheitern zwei nacheinander, hält es von selbst an. Die
     fertigen sind gespeichert, die übrigen markiert: Ein Klick macht dort weiter.
+  - **Kontingent leer:** Was ohne Claude geht, läuft weiter. Die übrigen warten, und am Ende steht da, wie viele es sind und ab wann es weitergeht. Nennt Claude Code keine Uhrzeit, steht das da.
+    **▶ Weitermachen** setzt sie fort. Mit dem Haken **von selbst weitermachen** geschieht das nach der genannten Uhrzeit, wenn das Fenster offen ist und zwei Minuten lang niemand Maus oder Tastatur benutzt.
+    Was lokal schon analysiert ist, bleibt stehen, Claude holt nur die Prüfung nach. In der Spalte „Einschätzung“ steht so lange „wartet auf Claude“. Später geht es auch über **⚖ Vorsortieren …**.
   - Übersprungen werden gemeldete Fälle, Vorschläge, das Archiv, Fälle ohne Beschreibung und Fälle der anderen Fassung.
 - **⚖ Vorsortieren …** (Reiter Meldungen), wenn viele Entwürfe ohne Analyse daliegen: Entwürfe markieren, klicken, dann **Lokal** oder **Mit Claude einschätzen**.
   - Die KI bekommt nur Titel, Beschreibung, Auftrag und die Zahl der Bilder. Mehrere Entwürfe gehen in eine Anfrage: lokal bis zu 8, bei Claude bis zu 20. Claude wird nur nach einer Rückfrage gefragt.
-  - Ergebnis: **klein, mittel, groß** oder **unklar** (die Beschreibung reicht nicht), ein kurzer Grund und ein Weg: **nur lokal**, **lokal, Claude prüft** oder **gleich Claude**. Das ist eine Empfehlung, keine Ursache.
+  - Ergebnis: **klein, mittel, groß** oder **unklar** (die Beschreibung reicht nicht), ein kurzer Grund und ein Weg: **nur lokal**, **lokal, Claude bei unklar** oder **gleich Claude**. Das ist eine Empfehlung, keine Ursache.
   - ☑ wählt einen Entwurf ab oder an. Weg ändern: Zeilen markieren, oben rechts wählen. Unten steht, wie viele Anfragen an Claude es höchstens werden.
   - **▶ Starten** arbeitet alles nacheinander ab, jeden Entwurf auf seinem Weg. Nach dem Anhalten sind die übrigen markiert: noch einmal **⚖ Vorsortieren …** und **▶ Starten**, die Wege sind gespeichert.
   - „⚠ vermutlich dasselbe wie“ ist nur ein Hinweis, zusammengelegt wird nichts. „Komplexe Themen“ gehen immer an Claude.
@@ -481,6 +489,10 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   erhalten, auch wenn das Spiel einen Autosave überschreibt, und Claude darf sie lesen. Für die Dauer einer Anfrage liegt der
   Spielstand dort entpackt (rund 150 MB), danach wird er gelöscht. In den Bugreport kommt daraus nichts. Nimmst du einen
   Anhang heraus, verschwindet auch die Kopie.
+- **Derselbe Spielstand in vielen Fällen:** Er belegt den Platz nur einmal, die Fallordner teilen sich die Datei. Sie verschwindet erst mit dem letzten Fall, der sie braucht.
+  Kopien aus älteren Versionen legt **💾 Gleiche Spielstände zusammenlegen** (⚙ Einstellungen) nach einer Rückfrage zusammen.
+  Hängt der Spielstand schon an einem **gemeldeten** Fall mit Link, erscheint im Bugreport unter den Spielständen **Nicht hochladen, nur verlinken**. Angehakt steht im Beitrag der Link, und die Datei
+  kommt nicht ins Paket. Verglichen wird der Inhalt, nicht der Name.
 - **🗄** in der Fehlersuche verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.
 - **🗑** in der Fehlersuche verwirft den **offenen** Fall: nach einer Rückfrage in den Papierkorb, bei gemeldeten Fällen mit Warnung. War er noch
   nie gespeichert, werden nur die Felder geleert.

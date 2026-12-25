@@ -151,6 +151,7 @@ class Report:
     area: str = ""
     saves: list[Path] = field(default_factory=list)
     files: list[Path] = field(default_factory=list)      # weitere Anhänge (z. B. CSV einer Sammelmeldung)
+    save_links: dict[Path, str] = field(default_factory=dict)       # Spielstand -> Beitrag, in dem er schon steckt; wird nicht noch einmal hochgeladen
     screenshots: list[Path] = field(default_factory=list)
     logs: list[Path] = field(default_factory=list)
     excerpts: dict[str, str] = field(default_factory=dict)  # Textanhänge, z. B. game.log-Auszug
@@ -200,8 +201,8 @@ class Report:
 
     def _attachments(self, *extra: str) -> list[str]:
         att = [f"`{n}`" for n in extra]
-        if self.saves:
-            att.append("save " + ", ".join(f"`{p.name}`" for p in self.saves))
+        if new := [p for p in self.saves if p not in self.save_links]:
+            att.append("save " + ", ".join(f"`{p.name}`" for p in new))
         if self.logs:
             att.append(", ".join(f"`{p.name}`" for p in self.logs))
         if self.files:
@@ -210,7 +211,8 @@ class Report:
             att.append(", ".join(f"`{n}`" for n in self.excerpts))
         if self.screenshots:
             att.append(f"{len(self.screenshots)} screenshot(s)")
-        return ["", "**Attachments:** " + "; ".join(att)] if att else []
+        linked = [f"**Save:** `{p.name}` is the same file as in {self.save_links[p]}" for p in self.saves if p in self.save_links]
+        return ([""] if att or linked else []) + (["**Attachments:** " + "; ".join(att)] if att else []) + linked
 
     def body(self) -> str:
         """Vollständiger Bericht."""
@@ -367,7 +369,7 @@ def make_package(report: Report, base: Path, clean=None) -> Path:
     for i, p in enumerate(report.parts(), 1):
         text += [f"===== NACHRICHT {i} =====", p, ""]
     (folder / "bugreport.txt").write_text("\n".join(text), encoding="utf-8")
-    for src in report.saves + report.screenshots + report.files:
+    for src in [p for p in report.saves if p not in report.save_links] + report.screenshots + report.files:
         if src.is_file():
             shutil.copy2(src, folder / src.name)
     if report.is_short():

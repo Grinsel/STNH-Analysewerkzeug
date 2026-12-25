@@ -81,7 +81,7 @@ GRÖSSE, genau eines davon:
 
 WEG, genau einer davon:
 - {LOCAL}: ein kleines Modell auf dem eigenen PC reicht (meist bei klein)
-- {CHECKED}: das kleine Modell analysiert, Claude prüft gegen (meist bei mittel)
+- {CHECKED}: das kleine Modell analysiert, Claude hilft nur, wenn es unklar bleibt (meist bei mittel)
 - {CLAUDE}: gleich an Claude (meist bei groß)
 
 GRUND: höchstens 15 Wörter, {lang.ANSWER_IN[lang.current]}. Bei „unklar“: was in der Beschreibung fehlt.
@@ -139,10 +139,10 @@ def store(app, case: str, value: dict) -> bool:
     return f.is_file() and cs.write_fields(f, triage=value)
 
 
-def question(ways: dict[str, str], each: int) -> str:
+def question(ways: dict[str, str]) -> str:
     """Die eine Rückfrage für alles."""
     n = {w: sum(x == w for x in ways.values()) for w in WAYS}
-    total = n[CHECKED] * each + n[CLAUDE]
+    total = n[CHECKED] + n[CLAUDE]                          # „automatisch“ gibt je Entwurf höchstens einmal weiter
     lines = ["1 Entwurf analysieren?" if len(ways) == 1 else f"{len(ways)} Entwürfe nacheinander analysieren?", ""]
     lines += [f"• {tr(w)}: {n[w]}" for w in WAYS if n[w]]
     return "\n".join(lines + ["", costs.text(total)])
@@ -208,7 +208,7 @@ class Window(tk.Toplevel):
     # ---------- Zeilen ----------
     def _stored(self, c: cs.Case) -> dict:
         """Gespeicherte Einschätzung. „Das ist ein komplexes Thema“ hast du selbst angekreuzt, das geht nur mit Claude."""
-        v = {"size": c.size, "way": c.way, "why": c.why, "same": list(c.same)}
+        v = {"size": c.size, "way": c.way, "why": c.why, "same": list(c.same), "wait": c.wait}
         return self._hard(c, v)
 
     @staticmethod
@@ -221,6 +221,7 @@ class Window(tk.Toplevel):
         both = [x for x, o in self.todo.items() if x != i and set(o.names) & set(c.names)]      # nennen dasselbe Event oder denselben Schlüssel, ohne KI
         same = [self.todo[x].title[:40] for x in dict.fromkeys([*v.get("same", ()), *both]) if x in self.todo]
         why = [x for x in ("⚠ " + tr("vermutlich dasselbe wie:") + " " + ", ".join(same) if same else "", tr("komplexes Thema, nur mit Claude") if c.hard else "",
+                           tr("wartet auf Claude") if v.get("wait") else "",
                            v.get("why", "")) if x]
         self.tree.item(i, values=(c.title, ON if self.on[i] else OFF, d["pics"] if d else "", tr(v.get("size", "")) or "–", tr(v.get("way", "")) or "–", " · ".join(why)))
 
@@ -255,7 +256,7 @@ class Window(tk.Toplevel):
         for i in ids:
             if i not in stuck:
                 self.on[i] = True
-                self._keep(i, {"way": way})
+                self._keep(i, {"way": way, "wait": ""} if way != self.plan[i].get("way") else {"way": way})
                 self.show(i)
         self.count()
         self.var_info.set("Komplexe Themen gehen nur mit Claude. Das Häkchen dazu steht in der Fehlersuche." if stuck else "")
@@ -269,14 +270,9 @@ class Window(tk.Toplevel):
     def ways(self) -> dict[str, str]:
         return {i: self.plan[i]["way"] for i in self.todo if self.on[i] and self.plan[i].get("way")}
 
-    @property
-    def each(self) -> int:
-        """So oft prüft Claude höchstens je Entwurf."""
-        return max(1, int(self.app.cfg.get("review_rounds_claude", 1)))
-
     def count(self):
         got = list(self.ways().values())
-        n = got.count(CHECKED) * self.each + got.count(CLAUDE)
+        n = got.count(CHECKED) + got.count(CLAUDE)
         self.var_sum.set((f"Dabei: {len(got)} von {len(self.todo)}") + " · " + ("keine Anfrage an Claude" if not n else "höchstens 1 Anfrage an Claude" if n == 1 else
                                                                                   f"höchstens {n} Anfragen an Claude"))
 
@@ -387,9 +383,10 @@ class Window(tk.Toplevel):
         if paid and not app.engine_ready("claude"):
             self.var_info.set("Claude Code wurde nicht gefunden.")
             return
-        if paid and not messagebox.askyesno("Entwürfe analysieren", question(ways, self.each), default="no", parent=self):
+        if paid and not messagebox.askyesno("Entwürfe analysieren", question(ways), default="no", parent=self):
             return
-        how = {i: {LOCAL: ("ollama", "lokal"), CHECKED: ("ollama", "Claude"), CLAUDE: ("claude", "")}[w] for i, w in ways.items()}
+        how = {i: ("ollama", "Claude", True) if w == CHECKED and self.todo[i].wait == cs.WAITS[0] else
+               {LOCAL: ("ollama", "lokal"), CHECKED: ("ollama", "automatisch"), CLAUDE: ("claude", "")}[w] for i, w in ways.items()}
         page, model = self.page, self.page.cmb_model.get()
         self.destroy()
         batch.Batch(app, sorted(todo, key=lambda c: c.id), skipped, "ollama", page._analysed, model=model, how=how)

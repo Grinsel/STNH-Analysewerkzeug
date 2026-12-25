@@ -4,12 +4,17 @@ Fallordner: Kopien der Bilder und Spielstände eines Falls, damit die KI sie les
   fallordner/<Fall-ID>/           Bilder und Spielstände, kopiert, sobald sie zum Fall kommen
   fallordner/<Fall-ID>/inhalt.json   Name der Kopie -> Pfad der Vorlage
 
+Derselbe Spielstand hängt oft an vielen Fällen. Gleiche Inhalte belegen den Platz nur einmal: Die Ordner teilen sich eine Datei (harter Link).
+Jeder Fall behält seinen Eintrag, und der Inhalt verschwindet erst mit dem letzten. Mit der Vorlage wird nie geteilt, das Spiel überschreibt sie.
+
 Ein Spielstand (.sav) ist ein gepacktes Archiv. unpack legt für die Dauer einer KI-Anfrage den gamestate daneben
 (rund 150 MB), tidy räumt ihn wieder weg. Vorlagen werden nie verändert, in den Bugreport kommt aus diesem Ordner nichts.
 """
 from __future__ import annotations
 
+import filecmp
 import json
+import os
 import shutil
 import zipfile
 from pathlib import Path
@@ -17,6 +22,27 @@ from pathlib import Path
 UNPACKED = "_gamestate.txt"
 LIST = "inhalt.json"
 PICTURES = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif"}
+
+
+def same(a: Path, b: Path) -> bool:
+    """Gleicher Inhalt? Entscheidend sind die Bytes, nicht Name oder Datum."""
+    try:
+        return a.stat().st_size == b.stat().st_size and (os.path.samefile(a, b) or filecmp.cmp(a, b, shallow=False))
+    except OSError:
+        return False
+
+
+def _share(keep: Path, target: Path) -> bool:
+    """target zeigt danach auf dieselbe Datei wie keep. Klappt das nicht, bleibt alles, wie es ist."""
+    new = target.with_name(target.name + ".neu")
+    try:
+        new.unlink(missing_ok=True)
+        os.link(keep, new)
+        new.replace(target)                                  # ersetzt nur den Eintrag in diesem Ordner
+        return True
+    except OSError:                                          # z. B. ein Laufwerk ohne harte Links
+        new.unlink(missing_ok=True)
+        return False
 
 
 class CaseFiles:
@@ -66,7 +92,7 @@ class CaseFiles:
                     name = f"{p.stem}_{n}{p.suffix}"
             try:
                 d.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(p, d / name)
+                self._copy(p, d / name)
                 have[name] = src
             except OSError:
                 failed.append(p.name)
@@ -77,6 +103,51 @@ class CaseFiles:
             if not any(d.iterdir()):
                 d.rmdir()
         return failed
+
+    def _copy(self, src: Path, target: Path) -> None:
+        """Erst daneben, dann an die Stelle: Eine geteilte Datei darf nie überschrieben werden, sonst änderte sich auch der andere Fall."""
+        new = target.with_name(target.name + ".kopie")
+        try:
+            shutil.copy2(src, new)
+            twin = next((t for t in self.saves() if t != target and same(t, new)), None) if target.suffix.lower() == ".sav" else None
+            if not twin or not _share(twin, target):
+                new.replace(target)
+        finally:
+            new.unlink(missing_ok=True)
+
+    def saves(self) -> list[Path]:
+        """Kopien der Spielstände aller Fälle."""
+        return sorted(self.base.glob("*/*.sav"))
+
+    def cases_with(self, save: Path) -> list[str]:
+        """Fälle, in denen derselbe Spielstand steckt, älteste zuerst."""
+        return list(dict.fromkeys(p.parent.name for p in self.saves() if same(p, save)))
+
+    def doubles(self) -> list[tuple[Path, Path]]:
+        """(bleibt, Kopie mit gleichem Inhalt), nur was wirklich noch doppelt Platz belegt."""
+        out, kept = [], {}
+        for p in self.saves():
+            try:
+                st = p.stat()
+            except OSError:
+                continue
+            group = kept.setdefault(st.st_size, [])
+            if any(os.path.samefile(p, k) for k in group):
+                continue
+            if twin := next((k for k in group if same(k, p)), None):
+                out.append((twin, p))
+            else:
+                group.append(p)
+        return out
+
+    def merge(self) -> tuple[int, int]:
+        """Doppelte zusammenlegen. Ergebnis: (Anzahl, frei gewordene Bytes)."""
+        n = free = 0
+        for keep, p in self.doubles():
+            size = p.stat().st_size
+            if same(keep, p) and _share(keep, p):
+                n, free = n + 1, free + size
+        return n, free
 
     def has_saves(self, case_id: str) -> bool:
         return any(p.suffix.lower() == ".sav" for p in self.copies(case_id).values())

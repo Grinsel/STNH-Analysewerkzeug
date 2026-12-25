@@ -71,6 +71,7 @@ import suggest
 import tables
 import testplan
 import textfind
+import touch
 import triage
 import textpage
 import winhelp
@@ -79,7 +80,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.64.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.69.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -464,6 +465,7 @@ class App(tk.Tk):
         self._ai_case, self._loading = "", False
         self._ai_of, self._ai_text = "", ""                 # Fall, für den die KI gerade arbeitet, und ihre Antwort bis hierher
         self._last_status = self._ai_note = ""
+        self._unchecked = ""                                 # Meldung, wenn Claude nicht mehr prüfen konnte, weil das Kontingent leer ist
         self._paid = False                                   # hat der Tester der laufenden Anfrage zugestimmt?
         self._ai_verdict = self._ai_session = ""            # Urteil und Sitzung dieser Anfrage; in den Fall kommen sie erst am Ende
         self.title(f"STNH Werkzeug {VERSION} – Lokalisierung & Fehlersuche")
@@ -741,6 +743,7 @@ class App(tk.Tk):
         s.configure("Touch.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * self.scale), int(16 * self.scale)))      # auch mit dem Finger zu treffen
         s.configure("TouchOn.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * self.scale), int(16 * self.scale)), background=p["sel"], foreground=p["selfg"])
         s.map("TouchOn.TButton", background=[("active", p["sel"])])
+        s.configure(touch.BAR, arrowsize=int(30 * self.scale))
         s.configure("Touch.Treeview", rowheight=int(36 * self.scale), font=("Segoe UI", 11))
         s.configure("TMenubutton", background=p["button"], foreground=p["fg"], bordercolor=p["border"], arrowcolor=p["fg"],
                     lightcolor=p["button"], darkcolor=p["button"], padding=(10, 4))
@@ -1038,6 +1041,13 @@ class App(tk.Tk):
             self.column.labels.append(label)
         hint("Tipp: Mit Win + H diktieren. Spielbegriffe so schreiben, wie sie im Spiel stehen "
              "(deutsch oder englisch), gern in „Anführungszeichen“.", head, pady=(0, 4))
+        row = ttk.Frame(left)
+        row.pack(fill="x", pady=(0, 4))
+        ttk.Label(row, text="Titel:").pack(side="left")
+        self.var_title = tk.StringVar()                      # dasselbe Feld wie im Bugreport
+        self.ent_title = ttk.Entry(row, textvariable=self.var_title)
+        self.ent_title.pack(side="left", fill="x", expand=True, padx=(6, 0))
+        self.lbl_title = pages.ReportPage._placeholder(self.ent_title, self.var_title, "")      # grau: was gilt, solange es leer ist
         self.txt_desc = self._textbox(left, height=4, mono=False)
         self.txt_desc.master.pack(fill="both", expand=True, pady=(0, 4))
 
@@ -1090,7 +1100,10 @@ class App(tk.Tk):
         trow.pack(fill="both", expand=True, pady=(4, 0))
         side = ttk.Frame(trow)
         side.pack(side="left", anchor="n")
-        ttk.Label(side, text="Auftrag an die KI:").pack(anchor="w")
+        line = ttk.Frame(side)
+        line.pack(anchor="w", fill="x")
+        ttk.Label(line, text="Auftrag an die KI:").pack(side="left")
+        tip(ttk.Button(line, text="ⓘ", width=2, style="Small.TButton", command=self.show_always), "Was bei Textfehlern von selbst geprüft wird").pack(side="right", padx=(6, 0))
         ttk.Button(side, text="⤢ Großes Fenster", command=self.task_window).pack(anchor="w", pady=(4, 0))
         self.txt_task = self._textbox(trow, height=3, mono=False)
         self.txt_task.configure(width=30)
@@ -1406,6 +1419,8 @@ class App(tk.Tk):
     def _show_step(self):
         """Nächsten Schritt der Fehlersuche hervorheben. Während gearbeitet wird, bleibt die Markierung stehen."""
         self.column.follow()
+        if self.lbl_title.cget("text") != (guess := self.guessed_title()):
+            self.lbl_title.configure(text=guess)
         if not self._busy:
             self.steps.show(steps.next_step(bool(self.txt_desc.get("1.0", "end").strip() or self.images), bool(self._bug_ctx_text),
                                             bool(self._last_bug_analysis), self.var_complex.get()))
@@ -1560,7 +1575,7 @@ class App(tk.Tk):
         self._ai_of = ""
         self._set_busy(False, " ".join(msg.splitlines()[:2]))
         if self.batch:
-            self.batch.fail(msg)
+            self.batch.used_up(msg)
         else:
             messagebox.showwarning("Kontingent aufgebraucht", msg)
 
@@ -1932,6 +1947,23 @@ class App(tk.Tk):
         """Anhang eines gespeicherten Falls: die Vorlage, oder ihre Kopie im Fallordner, wenn es die Vorlage nicht mehr gibt."""
         p = Path(path or "?")
         return p if p.is_file() or not self.case_id(create=False) else self.files.copies(self._case_id).get(str(path), p)
+
+    def merge_saves(self):
+        """Doppelte Kopien von Spielständen teilen sich danach eine Datei. Kein Fall verliert etwas."""
+        parent = self._settings if self._settings and self._settings.winfo_exists() else self
+        double = self.files.doubles()
+        if not double:
+            messagebox.showinfo("Gleiche Spielstände", "Es gibt keine doppelten Kopien. Neue gleiche Spielstände belegen den Platz von selbst nur einmal.", parent=parent)
+            return
+        size = f"{sum(p.stat().st_size for _, p in double) / 1_048_576:.1f}".replace(".", ",")
+        if not messagebox.askyesno("Gleiche Spielstände", (("1 Kopie hat" if len(double) == 1 else f"{len(double)} Kopien haben") + " denselben Inhalt wie eine andere.\n\n"
+                                   f"Zusammenlegen macht {size} MB frei. Jeder Fall behält seinen Spielstand, gelöscht wird ein Inhalt erst mit dem letzten Fall, der ihn braucht."),
+                                   default="no", parent=parent):
+            return
+        n, free = self.files.merge()
+        self.activity.note("Fall", f"gleiche Spielstände zusammengelegt: {n}")
+        self.var_info.set(f"{n} von {len(double)} Kopien zusammengelegt, {f'{free / 1_048_576:.1f}'.replace('.', ',')} MB frei."
+                          + (" Bei den übrigen ging es auf diesem Laufwerk nicht." if n < len(double) else ""))
 
     def sync_files(self, again: list[Path] = ()):
         """Fallordner nachführen, wenn ein Bild oder Spielstand dazukommt oder entfernt wird."""
@@ -2350,8 +2382,9 @@ class App(tk.Tk):
             f"**Version:** {self.version}" if self.version else "",
         ]).strip()
 
-    def analyse_bug(self, engine: str, review: str | None = None):
-        """review: Prüfer, None = wie eingestellt, leer = ohne Gegenprüfung."""
+    def analyse_bug(self, engine: str, review: str | None = None, ready: bool = False):
+        """review: Prüfer, None = wie eingestellt, leer = ohne Gegenprüfung.
+        ready: Die lokale Analyse gibt es schon, nur Claudes Prüfung fehlt noch, weil das Kontingent leer war."""
         desc = self.txt_desc.get("1.0", "end").strip()
         if not desc:
             self.notice("Fehlersuche", "Bitte zuerst den Fehler beschreiben.")
@@ -2368,6 +2401,11 @@ class App(tk.Tk):
         auto = reviewer == "automatisch"
         rev_engine = "claude" if reviewer == "Claude" else "ollama"
         rounds = max(1, int(self.cfg.get("review_rounds_claude" if rev_engine == "claude" else "review_rounds", 2)))
+        rounds = 1 if ready else rounds
+        have = ""
+        if ready:
+            shown = re.sub(r"^═══ Analyse ═══\n", "", self.txt_bug_ai.get("1.0", "end").lstrip()).split("\n═══")[0]
+            have = self._last_bug_analysis or bugsearch.missing_evidence(shown) or "### Belege fehlen\n- Es fehlt: ein Beleg für die Ursache."
         no_local = hasattr(self, "_engines") and not self._engines[0]
         if engine == "ollama" and no_local:
             self.notice("Fehlersuche", "Es ist kein lokales Modell da. Läuft Ollama? Mit Claude geht die Analyse auch ohne.")
@@ -2408,7 +2446,7 @@ class App(tk.Tk):
         self._follow = False
         self.journal.start_round(self.case_id(), "Analyse", task)
 
-        self._escalated, self._ai_note = False, no_check
+        self._escalated, self._ai_note, self._unchecked = False, no_check, ""
         granted = [engine == "claude" or rev_engine == "claude" or bool(self.batch)]       # schon gefragt? Sonst erst, wenn Claude wirklich gebraucht wird
         run_stopped = lambda: self._cancel or (run[0] is not None and self._run is not run[0])
         run = [None]
@@ -2500,8 +2538,11 @@ class App(tk.Tk):
         def by_claude(complete, pr: str) -> str:
             """Claude als Prüfer. Leer, wenn sein Kontingent aufgebraucht ist: Die fertige Analyse soll dann nicht verloren gehen."""
             try:
+                if self.batch and self.batch.empty:          # in dieser Reihe schon leer: nicht bei jedem Entwurf wieder fragen
+                    raise costs.UsedUp(self.batch.empty)
                 return complete("claude", pr)
             except costs.UsedUp as exc:
+                self._unchecked = str(exc)
                 self._ai_note = f"{exc}\nDie Analyse steht unten, aber ohne Prüfung durch Claude."
                 self.q.put(("ai_chunk", f"\n\n({self._ai_note})\n"))
                 return ""
@@ -2549,7 +2590,9 @@ class App(tk.Tk):
                 put(f"({blind})\n\n")
             if review_on:
                 put("═══ Analyse ═══\n")
-            analysis = checked(complete, ask(complete, prompt))
+            analysis = have or checked(complete, ask(complete, prompt))
+            if have:
+                put(have)
             no_cause = lambda: engine == "ollama" and not self._replaced and bugsearch.missing_evidence(analysis)
             if no_cause():
                 return settle(complete, analysis)
@@ -2890,6 +2933,29 @@ class App(tk.Tk):
     def task_window(self):
         self._big_window("task", self.txt_task, "Auftrag an die KI")
 
+    def show_always(self):
+        """Was bei Textfehlern ohne Auftrag geprüft wird. Nur zum Lesen, der Wortlaut kommt aus regeln.md."""
+        win = self._big.get("always")
+        if win and win.winfo_exists():
+            win.destroy()                                    # neu: Regeln und Fall können sich geändert haben
+        win = self._big["always"] = tk.Toplevel(self)
+        win.title("Von selbst geprüft")
+        places.remember(self, win, "always", (int(640 * self.scale), int(430 * self.scale)))
+        win.transient(self)
+        body = ttk.Frame(win, padding=14)
+        body.pack(fill="both", expand=True)
+        ttk.Button(body, text="Schließen", command=win.destroy).pack(side="bottom", anchor="e", pady=(10, 0))
+        self._wrapped(ttk.Label(body, text="Bei Textfehlern prüft die KI immer mit, auch ohne Auftrag:", style="Head.TLabel")).pack(fill="x")
+        rules = bugsearch.always_checked()
+        for rule in rules or ["In regeln.md steht dazu gerade nichts."]:
+            self._wrapped(ttk.Label(body, text="• " + tr(rule))).pack(fill="x", pady=(5, 0))
+        desc, tasks = bugsearch.split_task(self.txt_desc.get("1.0", "end").strip())
+        text = chain.is_text_issue(desc, "\n".join([self.var_task.get().strip(), *tasks]), self._bug_ctx_text)
+        self._wrapped(ttk.Label(body, style="Muted.TLabel", text="Der offene Fall gilt als Textfehler." if text else
+                                "Der offene Fall gilt nicht als Textfehler. Dafür müssen Beschreibung oder Auftrag von einem Text, Namen oder einer Übersetzung sprechen.")).pack(fill="x", pady=(12, 0))
+        win.bind("<Escape>", lambda e: win.destroy())
+        self.apply_theme()
+
     def _big_window(self, key: str, field: tk.Text, title: str, ask=None):
         """Dasselbe Feld in groß. Beide zeigen immer denselben Text."""
         win = self._big.get(key)
@@ -3133,12 +3199,13 @@ class App(tk.Tk):
         return text
 
     def _case_title(self) -> str:
-        desc = self.txt_desc.get("1.0", "end").strip()
-        m = re.search(r"^TITEL:\s*(.+)$", desc, re.M)
-        if m:
-            return m.group(1).strip()
-        first = desc.split("— Aus Screenshot gelesen —")[0].strip().splitlines()
-        return (first[0] if first else "Fall")[:80]
+        """Der eingetragene Titel, sonst einer aus dem Fall."""
+        return self.var_title.get().strip()[:120] or self.guessed_title() or "Fall"
+
+    def guessed_title(self) -> str:
+        """Was gilt, solange das Feld „Titel“ leer ist."""
+        m = re.match(r"(\d{4})-(\d\d)-(\d\d)_(\d\d)(\d\d)", getattr(self, "_case_id", ""))
+        return bugsearch.guess_title(self.txt_desc.get("1.0", "end").strip(), self.var_terms.get(), f"{m[3]}.{m[2]}.{m[1]} {m[4]}:{m[5]}" if m else "")
 
     def case_id(self, create: bool = True) -> str:
         """ID des aktuellen Falls (Zeitstempel); wird beim ersten Arbeitsschritt angelegt."""

@@ -26,6 +26,20 @@ class Message(unittest.TestCase):
         stamp = int(time.mktime((2026, 12, 24, 23, 0, 0, 0, 0, -1)))
         self.assertIn("ab 24.12. um 23:00 Uhr.", costs.used_up(f"Claude AI usage limit reached|{stamp}"))
 
+    def test_when_it_goes_on(self):
+        at = lambda *t: time.mktime((*t, 0, 0, 0, -1))
+        now = at(2026, 12, 25, 2, 30)                                                         # ein Freitag
+        for said, want, line in (("resets 5am", at(2026, 12, 25, 5, 0), "weiter ab 05:00 Uhr"), ("resets 1am (Europe/Berlin)", at(2026, 12, 26, 1, 0), "weiter ab 01:00 Uhr"),
+                                 ("resets 2:28am", at(2026, 12, 25, 2, 28), "weiter ab 02:28 Uhr"), ("resets Mon 12:00am", at(2026, 12, 28, 0, 0), "weiter ab Montag um 00:00 Uhr"),
+                                 ("resets Fri 1am", at(2027, 1, 1, 1, 0), "weiter ab Freitag um 01:00 Uhr"), ("resets Jan 2 at 2pm", at(2027, 1, 2, 14, 0), "weiter ab 2.1. um 14:00 Uhr"),
+                                 ("resets Jan 2", None, "weiter ab 2.1."), ("", None, "Wann es weitergeht, sagt Claude Code nicht")):
+            with self.subTest(said):
+                msg = costs.used_up("You've hit your session limit · " + said)
+                self.assertEqual(costs.resume_at(msg, now), want)
+                self.assertTrue(costs.waiting(5, msg).endswith(line), costs.waiting(5, msg))
+        self.assertTrue(costs.waiting(5, msg).startswith("5 Entwürfe warten auf Claude"))
+        self.assertTrue(costs.waiting(1, msg).startswith("1 Entwurf wartet auf Claude"))
+
     def test_no_time_is_never_guessed(self):
         for said in ("Credit balance is too low", "You've hit your monthly spend limit · raise it at https://claude.ai/settings/usage"):
             with self.subTest(said):

@@ -125,6 +125,23 @@ def split_task(description: str) -> tuple[str, list[str]]:
     return TASK_LINE.sub("", description).strip(), tasks
 
 
+READ_MARK = "— Aus Screenshot gelesen —"
+
+
+def guess_title(description: str, terms: str = "", day: str = "") -> str:
+    """Titel, solange niemand einen eingetragen hat: eigene erste Zeile, dann TITEL: aus dem Screenshot, Event-ID oder Schlüssel, zuletzt das Datum."""
+    text = split_task(description)[0]
+    own = next((line.strip() for line in text.split(READ_MARK)[0].splitlines() if line.strip()), "")
+    m = re.search(r"^TITEL:[ \t]*(\S.*)$", own, re.M) or re.search(r"^TITEL:[ \t]*(\S.*)$", text, re.M)
+    read = m.group(1).strip(" .") if m else ""
+    if own and not own.startswith(("TITEL:", "EVENT-ID:", "SCHLÜSSEL:", "TEXT:")):
+        return own[:80]
+    if read and read.lower() not in ("keine", "keiner", "none", "unbekannt"):
+        return read[:80]
+    said = f"{text}\n{terms}"
+    return next(iter(find_event_ids(said) + find_debug_keys(said)), "")[:80] or day
+
+
 DEBUG_KEY_LINE = re.compile(r"^(?:SCHLÜSSEL|DEBUG-SCHLÜSSEL)\s*:\s*(.+)$", re.M)
 DEBUG_KEY_INLINE = re.compile(r"\bKey\s*[:=]\s*([A-Za-z][A-Za-z0-9_.\-]*_[A-Za-z0-9_.\-]+)")
 
@@ -789,6 +806,22 @@ def load_rules(text_issue: bool = True) -> str:
             kept.append(l)
     text = "\n".join(kept).strip()
     return f"\nVerbindliche Regeln und Fakten (vom Tester gepflegt):\n{text}\n" if text else ""
+
+
+ALWAYS = "Nur bei Textfehlern: immer mitprüfen"             # so beginnt die Überschrift in regeln.md
+
+
+def always_checked() -> list[str]:
+    """Was die KI bei Textfehlern ohne Auftrag mitprüft, so wie es gerade in regeln.md steht. Je Punkt ein Text ohne Umbrüche."""
+    out, inside = [], False
+    for line in load_rules().splitlines():
+        if line.startswith("## "):
+            inside = line[3:].strip().startswith(ALWAYS)
+        elif inside and line.startswith("- "):
+            out.append(line[2:].strip())
+        elif inside and line.strip() and out:
+            out[-1] += " " + line.strip()
+    return out
 
 
 def _task_block(task: str, review: bool = False) -> str:

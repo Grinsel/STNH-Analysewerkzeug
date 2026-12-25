@@ -5319,10 +5319,6 @@
   "en": "local only",
   "fi": "vain paikallinen"
  },
- "lokal, Claude prüft": {
-  "en": "local, Claude checks",
-  "fi": "paikallinen, Claude tarkistaa"
- },
  "gleich Claude": {
   "en": "straight to Claude",
   "fi": "suoraan Claudelle"
@@ -5442,5 +5438,165 @@
  "Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort auf „Vorsortieren …“ klicken, die Wege sind gespeichert.": {
   "en": "The remaining ones are selected in “Reports”. To continue, click “Presort …” there; the routes are saved.",
   "fi": "Loput on valittu kohdassa ”Ilmoitukset”. Jatka napsauttamalla siellä ”Esilajittele …”; reitit on tallennettu."
+ },
+ "lokal, Claude bei unklar": {
+  "en": "local, Claude if unclear",
+  "fi": "paikallinen, Claude jos epäselvää"
+ },
+ "1 Entwurf wartet auf Claude, weiter ab {}.": {
+  "en": "1 draft is waiting for Claude, continues from {}.",
+  "fi": "1 luonnos odottaa Claudea, jatkuu alkaen {}."
+ },
+ "{} Entwürfe warten auf Claude, weiter ab {}.": {
+  "en": "{} drafts are waiting for Claude, continuing from {}.",
+  "fi": "{} luonnosta odottaa Claudea, jatkuu alkaen {}."
+ },
+ "1 Entwurf wartet auf Claude. Wann es weitergeht, sagt Claude Code nicht.": {
+  "en": "1 draft is waiting for Claude. Claude Code does not say when it continues.",
+  "fi": "1 luonnos odottaa Claudea. Claude Code ei kerro, milloin se jatkuu."
+ },
+ "{} Entwürfe warten auf Claude. Wann es weitergeht, sagt Claude Code nicht.": {
+  "en": "{} drafts are waiting for Claude. Claude Code does not say when it continues.",
+  "fi": "{} luonnosta odottaa Claudea. Claude Code ei kerro, milloin ne jatkuvat."
+ },
+ "wartet auf Claude": {
+  "en": "waiting for Claude",
+  "fi": "odottaa Claudea"
+ },
+ "▶ Weitermachen (höchstens 1 Anfrage)": {
+  "en": "▶ Continue (at most 1 request)",
+  "fi": "▶ Jatka (enintään 1 pyyntö)"
+ },
+ "▶ Weitermachen (höchstens {} Anfragen)": {
+  "en": "▶ Continue (at most {} requests)",
+  "fi": "▶ Jatka (enintään {} pyyntöä)"
+ },
+ "▶ Weitermachen": {
+  "en": "▶ Continue",
+  "fi": "▶ Jatka"
+ },
+ "von selbst weitermachen, sobald das Kontingent wieder da ist": {
+  "en": "continue automatically as soon as the quota is back",
+  "fi": "jatka itsestään heti, kun kiintiö on taas käytettävissä"
+ },
+ "Die wartenden Entwürfe gibt es nicht mehr, oder sie sind schon gemeldet.": {
+  "en": "The waiting drafts no longer exist, or they have already been reported.",
+  "fi": "Odottavia luonnoksia ei enää ole, tai ne on jo ilmoitettu."
+ },
+ "Claude Code oder Ollama ist gerade nicht bereit. Im Werkzeug rechts oben auf ↻ klicken.": {
+  "en": "Claude Code or Ollama is not ready right now. Click ↻ at the top right of the tool.",
+  "fi": "Claude Code tai Ollama ei ole juuri nyt valmis. Napsauta työkalun oikeasta yläkulmasta ↻."
+ },
+ "1 Entwurf wartet auf Claude, weiter ab {} um {} Uhr.": {
+  "en": "1 draft is waiting for Claude, continues from {} at {}.",
+  "fi": "1 luonnos odottaa Claudea, jatkuu alkaen {} klo {}."
+ },
+ "1 Entwurf wartet auf Claude, weiter ab {} Uhr.": {
+  "en": "1 draft is waiting for Claude, continues from {}.",
+  "fi": "1 luonnos odottaa Claudea, jatkuu alkaen klo {}."
+ },
+ "{} Entwürfe warten auf Claude, weiter ab {} um {} Uhr.": {
+  "en": "{} drafts are waiting for Claude, continuing from {} at {}.",
+  "fi": "{} luonnosta odottaa Claudea, jatkuu alkaen {} klo {}."
+ },
+ "{} Entwürfe warten auf Claude, weiter ab {} Uhr.": {
+  "en": "{} drafts are waiting for Claude, continuing from {}.",
+  "fi": "{} luonnosta odottaa Claudea, jatkuu alkaen klo {}."
+ },
+ "analysiert, wartet auf Claude": {
+  "en": "analysed, waiting for Claude",
+  "fi": "analysoitu, odottaa Claudea"
+ },
+ "Titel:": {
+  "en": "Title:",
+  "fi": "Otsikko:"
+ },
+ "Was bei Textfehlern von selbst geprüft wird": {
+  "en": "What is checked automatically for text errors",
+  "fi": "Mitä tekstivirheissä tarkistetaan itsestään"
+ },
+ "Von selbst geprüft": {
+  "en": "Checked automatically",
+  "fi": "Tarkistetaan itsestään"
+ },
+ "Bei Textfehlern prüft die KI immer mit, auch ohne Auftrag:": {
+  "en": "For text errors the AI always checks this too, even without a task:",
+  "fi": "Tekstivirheissä tekoäly tarkistaa aina myös tämän, ilman tehtävääkin:"
+ },
+ "In regeln.md steht dazu gerade nichts.": {
+  "en": "regeln.md currently says nothing about this.",
+  "fi": "regeln.md ei tällä hetkellä sisällä tästä mitään."
+ },
+ "Der offene Fall gilt als Textfehler.": {
+  "en": "The open case counts as a text error.",
+  "fi": "Avoin tapaus lasketaan tekstivirheeksi."
+ },
+ "Der offene Fall gilt nicht als Textfehler. Dafür müssen Beschreibung oder Auftrag von einem Text, Namen oder einer Übersetzung sprechen.": {
+  "en": "The open case does not count as a text error. For that, the description or task must mention a text, a name or a translation.",
+  "fi": "Avointa tapausta ei lasketa tekstivirheeksi. Sitä varten kuvauksessa tai tehtävässä on puhuttava tekstistä, nimestä tai käännöksestä."
+ },
+ "Mischt der Text Sprachen, z. B. Deutsch und Englisch? Die betroffenen Wörter nennen.": {
+  "en": "Does the text mix languages, e.g. German and English? Name the words concerned.",
+  "fi": "Sekoittaako teksti kieliä, esim. saksaa ja englantia? Nimeä kyseiset sanat."
+ },
+ "Fehlt der Text nur auf Deutsch oder auch in anderen Sprachen? Nur Sprachen nennen, deren Datei nachgesehen wurde. Ist der Eintrag dort wortgleich mit dem englischen, gilt er als nicht übersetzt.": {
+  "en": "Is the text missing only in German or in other languages too? Only name languages whose file was checked. If the entry there is identical to the English one, it counts as not translated.",
+  "fi": "Puuttuuko teksti vain saksaksi vai myös muilla kielillä? Nimeä vain kielet, joiden tiedosto on tarkistettu. Jos merkintä on sanasta sanaan sama kuin englanninkielinen, sitä pidetään kääntämättömänä."
+ },
+ "Steht im Spiel ein roher Schlüssel oder ein automatisch gebildeter Name statt eines echten Textes?": {
+  "en": "Does the game show a raw key or an automatically built name instead of a real text?",
+  "fi": "Näkyykö pelissä raaka avain tai automaattisesti muodostettu nimi oikean tekstin sijaan?"
+ },
+ "Passt der deutsche Text inhaltlich zum englischen, und ist er gutes Deutsch? Fehlt der englische Text, das zuerst melden.": {
+  "en": "Does the German text match the English one in content, and is it good German? If the English text is missing, report that first.",
+  "fi": "Vastaako saksankielinen teksti sisällöltään englanninkielistä, ja onko se hyvää saksaa? Jos englanninkielinen teksti puuttuu, ilmoita siitä ensin."
+ },
+ "Fehlende oder falsche Texte mit Schlüssel und Datei nennen und eine Übersetzung vorschlagen. Befehle wie [..], $..$, £..£ und §-Farben bleiben dabei unverändert.": {
+  "en": "Name missing or wrong texts with key and file and suggest a translation. Commands such as [..], $..$, £..£ and § colours stay unchanged.",
+  "fi": "Nimeä puuttuvat tai väärät tekstit avaimineen ja tiedostoineen ja ehdota käännöstä. Komennot kuten [..], $..$, £..£ ja §-värit pysyvät muuttumattomina."
+ },
+ "Nur melden, was zum Fall gehört. Ist ein Punkt in Ordnung, genügt ein halber Satz oder nichts.": {
+  "en": "Only report what belongs to the case. If a point is fine, half a sentence or nothing is enough.",
+  "fi": "Ilmoita vain se, mikä kuuluu tapaukseen. Jos kohta on kunnossa, puoli lausetta tai ei mitään riittää."
+ },
+ "Nicht hochladen, nur verlinken: Derselbe Spielstand hängt schon an „{}“": {
+  "en": "Do not upload, just link: the same save is already attached to “{}”",
+  "fi": "Älä lähetä, vain linkitä: sama tallennus on jo liitetty kohteeseen ”{}”"
+ },
+ "Nicht hochladen, nur verlinken: Derselbe Spielstand hängt schon an einem Beitrag": {
+  "en": "Do not upload, just link: the same save is already attached to a post",
+  "fi": "Älä lähetä, vain linkitä: sama tallennus on jo liitetty johonkin viestiin"
+ },
+ "💾 Gleiche Spielstände zusammenlegen": {
+  "en": "💾 Merge identical saves",
+  "fi": "💾 Yhdistä samanlaiset tallennukset"
+ },
+ "Gleiche Spielstände": {
+  "en": "Identical saves",
+  "fi": "Samanlaiset tallennukset"
+ },
+ "Es gibt keine doppelten Kopien. Neue gleiche Spielstände belegen den Platz von selbst nur einmal.": {
+  "en": "There are no duplicate copies. New identical saves take up space only once anyway.",
+  "fi": "Kaksoiskappaleita ei ole. Uudet samanlaiset tallennukset vievät tilaa muutenkin vain kerran."
+ },
+ "1 Kopie hat denselben Inhalt wie eine andere.": {
+  "en": "1 copy has the same content as another one.",
+  "fi": "1 kopiolla on sama sisältö kuin toisella."
+ },
+ "{} Kopien haben denselben Inhalt wie eine andere.": {
+  "en": "{} copies have the same content as another one.",
+  "fi": "{} kopiolla on sama sisältö kuin toisella."
+ },
+ "Zusammenlegen macht {} MB frei. Jeder Fall behält seinen Spielstand, gelöscht wird ein Inhalt erst mit dem letzten Fall, der ihn braucht.": {
+  "en": "Merging frees {} MB. Every case keeps its save; content is only deleted together with the last case that needs it.",
+  "fi": "Yhdistäminen vapauttaa {} Mt. Jokainen tapaus säilyttää tallennuksensa; sisältö poistuu vasta viimeisen sitä tarvitsevan tapauksen mukana."
+ },
+ "{} von {} Kopien zusammengelegt, {} MB frei.": {
+  "en": "{} of {} copies merged, {} MB freed.",
+  "fi": "{}/{} kopiota yhdistetty, {} Mt vapautettu."
+ },
+ "{} von {} Kopien zusammengelegt, {} MB frei. Bei den übrigen ging es auf diesem Laufwerk nicht.": {
+  "en": "{} of {} copies merged, {} MB freed. The rest could not be merged on this drive.",
+  "fi": "{}/{} kopiota yhdistetty, {} Mt vapautettu. Muita ei voitu yhdistää tällä asemalla."
  }
 }
