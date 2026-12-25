@@ -111,7 +111,7 @@ class ReportPage(stepkeys.StepKeys):
                 ttk.Label(fr, text=labels[key] + ":").pack(side="left", padx=(0, 4))
                 self._cells[-1][1].append((key, []))
                 keep = ("map",) if app.edition == locate.PUBLIC else ("save_start_version", "map")
-                v = tk.StringVar(value=app.cfg.get(f"rep_{key}", "") if key in keep else "")
+                v = app.var_title if key == "title" else tk.StringVar(value=app.cfg.get(f"rep_{key}", "") if key in keep else "")      # der Titel steht auch in der Fehlersuche
                 self.vars[key] = v
                 self.auto[key] = v.get()
                 if key == "game_mode":
@@ -406,6 +406,7 @@ class ReportPage(stepkeys.StepKeys):
         w.bind("<FocusOut>", upd, add="+")
         lbl.bind("<Button-1>", lambda e: (w.focus_set(), upd()))
         w.after_idle(upd)
+        return lbl
 
     def _remove(self, lst: tk.Listbox, items: list):
         for i in reversed(lst.curselection()):
@@ -638,8 +639,9 @@ class ReportPage(stepkeys.StepKeys):
         ev = re.search(r"^EVENT-ID:\s*([A-Za-z]\w*\.\d+)", desc, re.M)
         if ev:
             self.vars["recent_event"].set(ev.group(1))
-        if m and not self.vars["title"].get():
-            self.vars["title"].set(m.group(1).strip(" ."))
+        if not self.vars["title"].get().strip() and (title := bugsearch.guess_title(desc, app.var_terms.get())):       # nie nur ein Datum
+            self.vars["title"].set(title)
+            self.auto["title"] = title
         if m and not self.vars["what_where"].get():
             self.vars["what_where"].set(f"Fenster „{m.group(1).strip(' .')}“")
         self._set(self.txt["problem"], own or self._problem_from_screen(desc))
@@ -679,7 +681,7 @@ class ReportPage(stepkeys.StepKeys):
             self.export(), ensure_ascii=False, indent=1)})
         app.save_case()
         if app.cmb_model.get().strip() and getattr(app, "_engines", ([], False))[0]:
-            self.translate()                      # Forum ist englisch -> gleich übersetzen
+            self.translate(own_title="title" in self.typed())       # Forum ist englisch -> gleich übersetzen
 
     @staticmethod
     def _problem_from_screen(desc: str) -> str:
@@ -729,9 +731,10 @@ class ReportPage(stepkeys.StepKeys):
             self.app.var_info.set("Deutsche Fassung wiederhergestellt.")
             self.preview()
 
-    def translate(self):
+    def translate(self, own_title: bool = False):
+        """own_title: Der Titel ist selbst getippt und wird nicht ungefragt ersetzt. Beim Klick auf „🌐 Felder ins Englische“ schon."""
         app = self.app
-        raw = {k: self.vars[k].get() for k in ("title", "what_where", "recent_action", "map")}
+        raw = {k: self.vars[k].get() for k in ("title", "what_where", "recent_action", "map") if k != "title" or not own_title}
         raw.update({k: self.txt[k].get("1.0", "end").strip() for k in ("summary", "problem", "cause", "fix")})
         store: list[str] = []
         marks: dict[str, list[str]] = {}

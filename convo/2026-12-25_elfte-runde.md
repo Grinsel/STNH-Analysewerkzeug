@@ -1,7 +1,7 @@
 # Elfte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit
-Ergebnis: Das Verlauf-Fenster ist 1.64.1. Vorsortieren, Nachträge (G61) sind 1.65.0.
+Ergebnis: Das Verlauf-Fenster ist 1.64.1. Vorsortieren, Nachträge (G61) sind 1.65.0. Eigener Titel (G56) ist 1.66.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -76,3 +76,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Von selbst weitermachen** (aus): nur, solange das Fenster offen ist, nach der genannten Uhrzeit, und erst wenn zwei Minuten lang niemand Maus oder Tastatur benutzt hat. Sonst würde das Werkzeug mitten im Tippen
   gesperrt. Ohne Uhrzeit ist der Haken gesperrt.
 - Mit nachgemachten Absagen geprüft, nicht mit einem echten leeren Kontingent.
+**3. G56 Titel eines Falls, Version 1.66.0:**
+
+- Feld „Titel“ bei Schritt 1. Es ist dasselbe Feld wie im Bugreport, nicht nur eine Kopie. Ist es leer, steht grau darin, was gilt.
+- Reihenfolge ohne eigenen Titel wie gewünscht. Das Datum kommt mit Uhrzeit, sonst hießen mehrere Entwürfe eines Tages gleich.
+- „Aus Fehlersuche übernehmen“ füllt einen leeren Titel nach derselben Reihenfolge, aber nie nur mit einem Datum. Dann meldet die Ampel weiter „Titel fehlt“.
+- **Neu dabei:** Beim Übernehmen in den Bugreport übersetzt die lokale KI die Felder von selbst ins Englische. Ein selbst getippter Titel bleibt dabei jetzt stehen. Auf „🌐 Felder ins Englische“ wird er übersetzt.
+- Alte Fälle behalten ihren gespeicherten Titel, bis sie wieder gespeichert werden.

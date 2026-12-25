@@ -43,7 +43,7 @@ class Journal:
             return d
         found = sorted((p for p in self.base.glob(case_id + "*") if p.is_dir()), key=lambda p: -len(p.name))
         title = self.titles.get(case_id, "")
-        slug = "" if title in ("", "Fall") else re.sub(r"[^\w\-]+", "_", title).strip("_")[:50].rstrip("_")
+        slug = "" if title in ("", "Fall") or re.fullmatch(r"[\d. :]+", title) else re.sub(r"[^\w\-]+", "_", title).strip("_")[:50].rstrip("_")
         want = self.base / (case_id + ("_" + slug if slug else ""))
         if not found:
             want.mkdir(parents=True, exist_ok=True)

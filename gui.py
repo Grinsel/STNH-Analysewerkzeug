@@ -79,7 +79,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.65.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.66.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1039,6 +1039,13 @@ class App(tk.Tk):
             self.column.labels.append(label)
         hint("Tipp: Mit Win + H diktieren. Spielbegriffe so schreiben, wie sie im Spiel stehen "
              "(deutsch oder englisch), gern in „Anführungszeichen“.", head, pady=(0, 4))
+        row = ttk.Frame(left)
+        row.pack(fill="x", pady=(0, 4))
+        ttk.Label(row, text="Titel:").pack(side="left")
+        self.var_title = tk.StringVar()                      # dasselbe Feld wie im Bugreport
+        self.ent_title = ttk.Entry(row, textvariable=self.var_title)
+        self.ent_title.pack(side="left", fill="x", expand=True, padx=(6, 0))
+        self.lbl_title = pages.ReportPage._placeholder(self.ent_title, self.var_title, "")      # grau: was gilt, solange es leer ist
         self.txt_desc = self._textbox(left, height=4, mono=False)
         self.txt_desc.master.pack(fill="both", expand=True, pady=(0, 4))
 
@@ -1407,6 +1414,8 @@ class App(tk.Tk):
     def _show_step(self):
         """Nächsten Schritt der Fehlersuche hervorheben. Während gearbeitet wird, bleibt die Markierung stehen."""
         self.column.follow()
+        if self.lbl_title.cget("text") != (guess := self.guessed_title()):
+            self.lbl_title.configure(text=guess)
         if not self._busy:
             self.steps.show(steps.next_step(bool(self.txt_desc.get("1.0", "end").strip() or self.images), bool(self._bug_ctx_text),
                                             bool(self._last_bug_analysis), self.var_complex.get()))
@@ -3145,12 +3154,13 @@ class App(tk.Tk):
         return text
 
     def _case_title(self) -> str:
-        desc = self.txt_desc.get("1.0", "end").strip()
-        m = re.search(r"^TITEL:\s*(.+)$", desc, re.M)
-        if m:
-            return m.group(1).strip()
-        first = desc.split("— Aus Screenshot gelesen —")[0].strip().splitlines()
-        return (first[0] if first else "Fall")[:80]
+        """Der eingetragene Titel, sonst einer aus dem Fall."""
+        return self.var_title.get().strip()[:120] or self.guessed_title() or "Fall"
+
+    def guessed_title(self) -> str:
+        """Was gilt, solange das Feld „Titel“ leer ist."""
+        m = re.match(r"(\d{4})-(\d\d)-(\d\d)_(\d\d)(\d\d)", getattr(self, "_case_id", ""))
+        return bugsearch.guess_title(self.txt_desc.get("1.0", "end").strip(), self.var_terms.get(), f"{m[3]}.{m[2]}.{m[1]} {m[4]}:{m[5]}" if m else "")
 
     def case_id(self, create: bool = True) -> str:
         """ID des aktuellen Falls (Zeitstempel); wird beim ersten Arbeitsschritt angelegt."""

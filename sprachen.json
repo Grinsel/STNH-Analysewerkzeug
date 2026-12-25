@@ -5506,5 +5506,9 @@
  "analysiert, wartet auf Claude": {
   "en": "analysed, waiting for Claude",
   "fi": "analysoitu, odottaa Claudea"
+ },
+ "Titel:": {
+  "en": "Title:",
+  "fi": "Otsikko:"
  }
 }
