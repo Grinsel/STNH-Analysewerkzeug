@@ -6278,5 +6278,69 @@
  "Die lokale KI übersetzt in kleinen Portionen. „Abbrechen“ hält an, Fertiges bleibt in der Datei.": {
   "en": "The local AI translates in small portions. \"Cancel\" stops it, what is finished stays in the file.",
   "fi": "Paikallinen tekoäly kääntää pienissä erissä. \"Peruuta\" pysäyttää, valmis jää tiedostoon."
+ },
+ "In mehreren Schritten analysieren": {
+  "en": "Analyse in several steps",
+  "fi": "Analysoi useassa vaiheessa"
+ },
+ "Der Fall hat mehrere Punkte": {
+  "en": "This case has several points",
+  "fi": "Tapauksessa on useita kohtia"
+ },
+ "Die lokale KI bearbeitet jeden Punkt einzeln, nur mit den passenden Fundstellen, und fasst am Ende alles zusammen. Das dauert länger, sie sieht dafür mehr. Du kannst die Punkte ändern oder abwählen. Jedes Ergebnis wird sofort gespeichert.": {
+  "en": "The local AI works on each point separately, only with the matching findings, and sums everything up at the end. This takes longer, but it sees more. You can change or deselect the points. Every result is saved at once.",
+  "fi": "Paikallinen tekoäly käsittelee jokaisen kohdan erikseen, vain sopivilla löydöksillä, ja kokoaa lopuksi kaiken. Se kestää kauemmin, mutta se näkee enemmän. Voit muuttaa kohtia tai jättää niitä pois. Jokainen tulos tallennetaan heti."
+ },
+ "Alles in einer Anfrage": {
+  "en": "Everything in one request",
+  "fi": "Kaikki yhdessä pyynnössä"
+ },
+ "＋ Schritt": {
+  "en": "＋ Step",
+  "fi": "＋ Vaihe"
+ },
+ "Von vorn": {
+  "en": "Start over",
+  "fi": "Alusta"
+ },
+ "Fertige Schritte sind gespeichert. Änderst du ihren Text, werden sie neu bearbeitet.": {
+  "en": "Finished steps are saved. If you change their text, they are worked on again.",
+  "fi": "Valmiit vaiheet on tallennettu. Jos muutat niiden tekstiä, ne käsitellään uudelleen."
+ },
+ "✓ fertig": {
+  "en": "✓ done",
+  "fi": "✓ valmis"
+ },
+ "✓ unklar": {
+  "en": "✓ unclear",
+  "fi": "✓ epäselvä"
+ },
+ "▶ Zusammenfassen": {
+  "en": "▶ Sum up",
+  "fi": "▶ Kokoa"
+ },
+ "▶ Weiter bei Schritt {} von {}": {
+  "en": "▶ Continue with step {} of {}",
+  "fi": "▶ Jatka vaiheesta {}/{}"
+ },
+ "▶ 1 Schritt analysieren": {
+  "en": "▶ Analyse 1 step",
+  "fi": "▶ Analysoi 1 vaihe"
+ },
+ "▶ {} Schritte analysieren": {
+  "en": "▶ Analyse {} steps",
+  "fi": "▶ Analysoi {} vaihetta"
+ },
+ "Inzwischen ist ein anderer Fall offen. Bitte dort neu starten.": {
+  "en": "Another case is open by now. Please start again there.",
+  "fi": "Toinen tapaus on nyt auki. Aloita siellä uudelleen."
+ },
+ "Schritt {} von {}: {} …": {
+  "en": "Step {} of {}: {} …",
+  "fi": "Vaihe {}/{}: {} …"
+ },
+ "Führe die Ergebnisse zusammen …": {
+  "en": "Merging the results …",
+  "fi": "Kootaan tulokset …"
  }
 }

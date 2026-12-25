@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.86.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Große Fälle in mehreren Schritten: Hat der Auftrag mehrere Punkte, bearbeitet die lokale KI jeden einzeln mit den passenden Fundstellen und fasst am Ende zusammen. Vorher siehst du die Schritte und kannst sie ändern.",
+   "Jedes Zwischenergebnis ist sofort gespeichert, nach einem Abbruch oder Neustart geht es beim nächsten Schritt weiter. Unklare Punkte stehen als solche in der Zusammenfassung."
+  ],
+  "en": [
+   "Large cases in several steps: if the task has several points, the local AI works on each one separately with the matching findings and sums up at the end. You see the steps first and can change them.",
+   "Every interim result is saved at once, after a cancel or restart it continues with the next step. Unclear points are named as such in the summary."
+  ],
+  "fi": [
+   "Suuret tapaukset useassa vaiheessa: jos tehtävässä on useita kohtia, paikallinen tekoäly käsittelee jokaisen erikseen sopivilla löydöksillä ja kokoaa lopuksi. Näet vaiheet ensin ja voit muuttaa niitä.",
+   "Jokainen välitulos tallennetaan heti, keskeytyksen tai uudelleenkäynnistyksen jälkeen jatketaan seuraavasta vaiheesta. Epäselvät kohdat mainitaan yhteenvedossa."
+  ]
+ },
+ {
   "version": "1.85.0",
   "datum": "25.12.2026",
   "de": [

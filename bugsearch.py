@@ -1064,8 +1064,9 @@ braucht. Eine fehlende Event-ID ist kein Mangel. error.log und game.log gibt es 
 
 
 def build_bug_prompt(description: str, context: str, with_tools: bool, images: list[str] = (), task: str = "",
-                     complex_topic: bool = False, look: bool = False) -> str:
-    """look: Die lokale KI darf selbst nachsehen (localtools)."""
+                     complex_topic: bool = False, look: bool = False, part: bool = False) -> str:
+    """part: nur ein Schritt eines großen Falls (stages.py), ohne Kurzfassung und Discord-Text.
+    look: Die lokale KI darf selbst nachsehen (localtools)."""
     text_issue = chain.is_text_issue(description, task, context)
     tools = ("\nDu darfst die Mod-Dateien im aktuellen Ordner und die Vanilla-Dateien mit Read/Grep/Glob "
              "selbst durchsuchen, um die Ursache zu bestätigen oder weiterzuverfolgen. Ändere keine Dateien.\n"
@@ -1078,7 +1079,7 @@ def build_bug_prompt(description: str, context: str, with_tools: bool, images: l
         tools += (f"\nDer Tester hat {len(images)} Bilder zum Fehler beigefügt:\n" + "\n".join(f"- {i}" for i in images)
                   + "\nSieh sie dir zuerst alle mit dem Read-Werkzeug an (Debug-Tooltips zeigen oft Event-ID und Scopes).\n")
     weak = "" if with_tools or look or text_issue or chain.has_script_evidence(context) else WEAK_EVIDENCE
-    return f"""Du bist Experte für Stellaris-Modding (Paradox-Skript: modifiers, static_modifiers, scripted_effects,
+    text = f"""Du bist Experte für Stellaris-Modding (Paradox-Skript: modifiers, static_modifiers, scripted_effects,
 triggers, Lokalisierung) und analysierst einen Fehler in der Mod "Star Trek New Horizons" (STNH).
 {load_rules(text_issue)}
 
@@ -1118,3 +1119,7 @@ Sonst nur: keine)
 (höchstens drei Sätze auf Englisch: das Ergebnis, dann falls noch etwas offen ist eine Frage an die Entwickler)
 ### Discord (English)
 """
+    if part:
+        text = text[:text.index("### Kurzfassung (English)\n(höchstens")]
+        text = re.sub(r"\n4\. Schreibe einen Bugreport.*?Zeilennummern\)\.\n", "\n", text, flags=re.S)
+    return text

@@ -1,7 +1,7 @@
 # Vierzehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0. Beide Titel (G76) ist 1.83.0. Status „bereit“ (G77) ist 1.84.0. Später angehängte Bilder (G78) ist 1.84.1. Testplan nach dem Zusammenlegen (G81) ist 1.84.2. Sprachübersicht (G80) ist 1.85.0.
+Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0. Beide Titel (G76) ist 1.83.0. Status „bereit“ (G77) ist 1.84.0. Später angehängte Bilder (G78) ist 1.84.1. Testplan nach dem Zusammenlegen (G81) ist 1.84.2. Sprachübersicht (G80) ist 1.85.0. Große Fälle in Schritten (G79) ist 1.86.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -92,3 +92,15 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Übersetzt wird höchstens zu acht in einer Anfrage, was nicht stimmt, wird einmal einzeln nachgefragt und bleibt sonst leer. Nach jeder Portion ist die Datei gespeichert, auch beim Abbrechen.
 - Mit `mistral` ausprobiert: 29 von 30 Texten kamen mit allen Farben und Umbrüchen zurück, in 25 Sekunden. Die Sprache selbst hat niemand geprüft.
 - Leere Einträge zeigen im Spiel nichts an. Darum steht oben in der Datei, dass man sie nicht ausliefern soll, und über jedem Eintrag der englische Text.
+**7. G79 Große Fälle in mehreren Schritten, Version 1.86.0:**
+
+- „Lokal analysieren“ zeigt vorher die Schritte, wenn der Auftrag eine Aufzählung, mehrere Fragen oder mindestens drei Zeilen hat, sonst, wenn die Beschreibung eine Aufzählung enthält. Ändern, abwählen, ergänzen, „Alles in einer
+  Anfrage“. Kleine Fälle, Claude und „Prompt kopieren“ laufen wie bisher.
+- Je Schritt gehen Befunde, Vorprüfung, das Event, nur die zum Punkt passenden Texte und eine eigene Suche nach diesem Punkt mit. Jede Antwort wird wie sonst ohne KI auf Belege geprüft.
+- Gespeichert wird nach jedem Schritt im Fall. Nach Abbrechen, Absturz oder Neustart steht beim nächsten Klick „▶ Weiter bei Schritt 3 von 6“. Geänderte Punkte werden neu bearbeitet.
+- Die letzte Anfrage schreibt Ursache, Lösung und den englischen Text. Textänderungen, Dateien und die Liste „Unklar geblieben“ trägt das Werkzeug selbst zusammen, damit nichts verloren geht. Ist die Zusammenfassung unbrauchbar, stehen
+  die Ergebnisse nummeriert untereinander.
+- Die Gegenprüfung prüft einmal die Zusammenfassung. An Claude geht nur etwas, wenn du ihn als Prüfer gewählt hast und zustimmst.
+- Bei mehreren Entwürfen nacheinander gibt es keine Schritte, weil dort niemand auf das Fenster antwortet.
+- Eine Analyse der lokalen KI hat jetzt eine großzügige Höchstlänge (7.000 Token, beim Nachdenken 16.000). `mistral` schrieb sich im Test einmal fest und hätte alles Weitere aufgehalten.
+- **Geprüft:** `STH_policy.999` mit drei Punkten lief mit `mistral` durch, 47 Sekunden, alle drei „unklar“: Das kleine Modell kann nicht nachsehen. Ob `qwen3.8:27b` so bessere Antworten gibt, kann ich hier nicht messen.
