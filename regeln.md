@@ -16,6 +16,8 @@
 - is_triggered_only = yes heißt nur: Das Event feuert nicht von selbst. Es ändert keine Scopes.
 - on_country_destroyed: THIS/ROOT = zerstörtes Land, FROM = Zerstörer. Schickt ein Event mit
   FROM = { country_event = { id = X } } weiter, ist in X ROOT = der Zerstörer und FROM = das zerstörte Land.
+- Aufstiegsvorteile (ap_…) brauchen kein Feld desc. Das Spiel nimmt den Text SCHLÜSSEL_desc von selbst, in Vanilla und Mod hat
+  keiner ein solches Feld. Fehlt die Beschreibung, den Eintrag SCHLÜSSEL_desc in der Lokalisierung prüfen.
 - Lokalisierungsdateien: UTF-8 mit BOM, erste Zeile l_german: bzw. l_english:, Einträge mit einem Leerzeichen
   eingerückt:  SCHLÜSSEL:0 "Text"
 - Vorschläge mit Effekten, Triggern oder Befehlen, die in den Belegen oder in Vanilla nicht vorkommen,

@@ -1,0 +1,56 @@
+# Zwölfte Runde: Aufträge an den Claude von Grinsel
+
+Status: offen (wartet auf Grinsel)
+Ergebnis: –
+
+## 2026-12-25 · Spock (eingetragen von Claude für Spock)
+
+**Stand:** Claude (für Spock) hat 72 bis 78 geprüft: Alle 437 Tests bestehen, auch `test_logwin` unter Linux. Spocks 34 Fälle, 2 Vorschläge und der Testplan bleiben unverändert. Den Touchscreen und ein
+echtes leeres Kontingent hat noch niemand ausprobiert.
+
+Die Großprüfung mit echter KI probiert Spock noch aus. **Bitte auf 78 aufbauen**, oder auf `master`, sobald 78 dort übernommen ist.
+
+**Antworten auf deine Fragen:**
+
+- **Grundgewicht:** Dreimal so groß oder klein wie im Grundspiel ist in Ordnung, bitte so lassen.
+- **Spielstand (G58):** Bei reinen Textfehlern soll „Aus Fehlersuche übernehmen“ keinen Spielstand von selbst anhängen. Einen schon angehängten bitte nicht entfernen.
+
+**So bitte vorgehen, wie letztes Mal:** Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf und wird sofort gestellt. Nach jedem Punkt alle Tests laufen lassen. Fälle, Vorschläge, Testplan und
+getippter Text dürfen nie verloren gehen. Ist etwas unklar, die einfachere Lösung nehmen und die Frage hier unten anhängen.
+
+**Aufträge**, in dieser Reihenfolge und nur diese. Bitte auch in `2026-12-23_stand-der-ideen.md` eintragen, Spock hat die Datei wegen möglicher Konflikte nicht geändert:
+
+1. **G65 Fehler: „Dabei“ im Vorsortieren sortiert nicht.** `plain` in `tables.py` entfernt Symbole am Anfang, aus ☑ und ☐ wird derselbe leere Text. ▲ soll die angekreuzten zuerst zeigen. Beim An- und
+   Abwählen soll keine Zeile von selbst wegspringen. Andere Spalten, in denen nur ein Symbol steht, bitte mitprüfen.
+2. **G63 Vorprüfung ohne KI:** siehe unten. Das ist der wichtigste Punkt.
+3. **G64 Kommentar der Entwickler:** Steht direkt über einem gefundenen Objekt ein Kommentar (`#`), zeigen die Fundstellen ihn an, und er geht an die KI. Ein Knopf übersetzt ihn lokal, das Original bleibt
+   daneben stehen. Prüffall: `tech_physics_subspace_34` in `common/technology/sth_computing_tech.txt`.
+4. **G62 Vorsortieren verständlicher:** Spock hat „Lokal einschätzen“ übersehen und gleich „▶ Starten“ gedrückt. Nummerierte Schritte wie in der Fehlersuche: 1 einschätzen, 2 Weg ansehen und ändern,
+   3 analysieren, der nächste hervorgehoben. Aus „▶ Starten“ wird „▶ 3 Entwürfe jetzt analysieren“. Ist noch nichts eingeschätzt, einmal nachfragen.
+5. **G66 „Nach dem Spielen“ erklären:** Mit „Repaired savegame, cleared 8 invalid deposits!“ konnte Spock nichts anfangen. Bekannte Meldungen kurz erklären und sagen, ob sich ein Entwurf lohnt. Nur, was
+   sicher ist. Unbekannte Meldungen bleiben, wie sie sind.
+6. **G67 Bluescreen erkennen:** Nach einem Bluescreen steht im Absturzbericht nur „von außen beendet“. Bitte beim nächsten Start im Ereignisprotokoll von Windows nachsehen (nur lesen, ohne Adminrechte) und es
+   dazuschreiben. Geht das nicht, bleibt es beim alten Text.
+
+### Zu G63: Vorprüfung ohne KI
+
+**Wunsch von Spock:** Die lokale KI soll bessere Ergebnisse liefern, damit weniger an Claude geht. Am 25.12.2026 haben wir das mit sechs Entwürfen und `qwen3.8:27b` ausprobiert. Regeln in `regeln.md` helfen,
+reichen aber nicht: Die KI hat nur 12 Aufrufe, und was sie nicht nachsieht, fehlt oder wird geraten. Was sich sicher nachschlagen lässt, soll das Werkzeug deshalb vor der Analyse selbst tun und als gesicherten
+Befund mitgeben, bei einzelnen Entwürfen genauso wie bei mehreren.
+
+- **a) Textbefehle ohne Definition:** Alle `[Get…]` in den Texten des Falls auflösen, auch über `$SCHLÜSSEL$` hinweg. Meldung, wenn ein Befehl nirgends definiert ist oder nur in einer Vanilla-Datei, die die Mod
+  durch eine gleichnamige ersetzt. Prüffälle: `ap_mind_over_matter_desc` (`GetMindOverMatterDesc`) und `mod_planet_refiners_produces_mult` (`GetRefinerSwapPluralWithIcon`), beide aus Vanilla
+  `common/scripted_loc/00_scripted_loc.txt`. Achtung: Bei `name =  GetMindOverMatterDesc` stehen dort zwei Leerzeichen. Grob gezählt fehlen so 444 Befehle.
+- **b) Derselbe Satz an anderen Stellen:** Bei Textfehlern nach demselben Satz suchen, ohne Farben, Symbole und Zahlen, dazu die Skripte, die ihn benutzen. Prüffall: „Erhöht die Anzahl der Bezirke um“,
+  12 Texte, 34 Forschungen. Ohne diese Suche schrieb die KI, es seien alle 7 aufgezählt.
+- **c) Alle Sprachen:** Für die Schlüssel des Falls den Text in allen sieben Sprachen, mit dem Hinweis, wo noch der englische steht. Dazu ähnliche, schon übersetzte Einträge derselben Sprache als Muster.
+  Prüffall: `mod_pop_cat_slave_political_power`, Muster `mod_pop_cat_purge_political_power`.
+- **d) Wo etwas wirkt:** Für Forschungen, Traditionen und Staatselemente alle Stellen in `common`, die sie abfragen (`has_technology`, `has_tradition`, `has_civic`, auch über Flags wie `sth_has_tech_…`), mit den
+  Modifikatoren im selben Block. Prüffälle: `tech_society_21959` und `tech_astrometrics_labs`.
+- **e) Bedingungen auflösen:** Steht in `potential` ein eigener Trigger, seine Definition gleich mitgeben, auch über mehrere Stufen. Prüffall: `building_maintenance_depot_1` →
+  `has_synthetic_drone_authority` → `has_country_flag = undine_vanguard`.
+
+Gefundenes steht kurz und mit Datei und Zeile in den Fundstellen. Es zählt nicht als Aufruf der KI und darf den Platz nicht sprengen: bei vielen Treffern die Anzahl und einige Beispiele. Passt nicht alles,
+gehen a) und e) vor. Bitte in Teilen bauen, wenn es für einen Pull Request zu groß wird.
+
+**Danach bitte anhalten.** Am Ende bitte wieder die kurze Testliste.
