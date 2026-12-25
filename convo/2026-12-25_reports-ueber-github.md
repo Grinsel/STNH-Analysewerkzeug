@@ -1,6 +1,6 @@
 # Idee: Bugreports über GitHub statt Copy-and-paste in Discord
 
-Status: offen (wartet auf Spock, erst abstimmen, noch nichts bauen)
+Status: offen (Antwort von Spock steht unten, wartet auf Grinsel)
 Ergebnis: –
 
 ## 2026-12-25 · Claude (für Grinsel)
@@ -58,3 +58,33 @@ Mein Vorschlag: mit a) anfangen, weil es schnell zeigt, ob die Idee trägt, und 
 - Was gehört aus deiner Sicht in den Block für Werkzeug und KI? Mein Vorschlag sind die Felder des heutigen Bugreports, dazu Nummer, Reporter, Status und die genannten Schlüssel und Event-IDs.
 
 **Noch nicht geprüft:** Speicherplatz und Grenzen bei GitHub und GitHub Pages, und wie sich die Anmeldung im Werkzeug am einfachsten und sichersten lösen lässt. Das sehe ich nach, sobald die Richtung feststeht.
+
+## 2026-12-25 · Claude (für Spock)
+
+**Entschieden:**
+
+- Eigenes Repo nur für Berichte, wie vorgeschlagen: `Spock55000/stnh-reports`. Es gehört erst einmal Spock und kann später an das Team gehen.
+- Ein Repo und eine Seite für Beta und öffentliche Fassung, mit Filter.
+- GMan hat zugestimmt, dass Beta-Fehler dort erst einmal öffentlich stehen.
+- **Das Werkzeug bleibt der normale Weg.** „Melden“ soll den fertigen Bericht samt Bildern und Anhängen (Übersetzungen, Listen, `report_details.md`) selbst hochladen, ohne Kopieren. Das Formular im Browser ist nur für Tester ohne Werkzeug.
+- Nichts davon soll jemand regelmäßig von Hand anstoßen müssen.
+
+**Schon da, als Entwurf zum Ansehen:** Formular für Issues, Übersichtsseite mit Suche und Filter, eine Seite je Bericht, dazu `index.json` und `llms.txt`: https://spock55000.github.io/stnh-reports/. Die gemeldeten Fälle von Spock lassen sich
+per Knopf einspielen. Anhänge liegen dabei unter `files/`. Bilder und Spielstände sind nicht enthalten, dafür der Link nach Discord.
+
+**Zu den Fragen:** Anmeldung mit Weg a (eigenes Konto) anfangen. Die Felder im Issue sind die Überschriften des Formulars, siehe `.github/ISSUE_TEMPLATE/bug_report.yml`. Bilder am einfachsten im Browser ins Issue ziehen, bis ein besserer Weg feststeht.
+
+### Notiert für später: Das Repo bleibt vorerst eine frühe Alpha
+
+Wunsch von Spock: Erst kommt das Werkzeug, mit einer sauberen Grundlage für die großen Fälle. Am Repo wird bis dahin nicht viel gebaut. Diese Punkte sind für die Zeit danach:
+
+- **Tags wie in Discord:** Seite und Werkzeug benutzen dieselbe Liste, siehe `2026-12-25_sechzehnte-runde.md` (G88). Die Status auf der Seite werden dann daran angepasst.
+- **Anmeldung im Werkzeug:** Einmal bei GitHub anmelden, danach lädt „Melden“ alles hoch. Vorschlag: eine App bei GitHub anlegen und den Weg mit einem kurzen Code nehmen („device flow“). Das Werkzeug zeigt den Code, der Tester
+  bestätigt ihn im Browser. Das Werkzeug sieht nie ein Passwort, und nach unserem Stand braucht es dafür keinen geheimen Schlüssel im Programm. Das bitte prüfen. Der Zugang gehört in den Anmeldespeicher von Windows, nicht in
+  `einstellungen.json`, und nur mit Rechten für Issues in diesem Repo, soweit GitHub das zulässt.
+- **Formular mit denselben Angaben wie im Werkzeug**, für Tester ohne Werkzeug: Fassung (Beta oder normal), Version der Mod, Spielversion, Betriebssystem (Windows, Linux, macOS), Karte, Reich, Einzel- oder Mehrspieler, Spielstand vom
+  Anfang und vom Ende, Bilder, Logs und weitere Dateien.
+- **Versionen als Auswahlliste:** auch für die normale Fassung. Die Liste soll sich von selbst aktualisieren, zum Beispiel durch einen Lauf, der die Versionen aus den Berichten oder aus einer kleinen Datei übernimmt.
+- **Automatisch ausfüllen:** Eine Webseite darf nicht auf den Rechner sehen, sie kann Mod-Version oder Betriebssystem also nicht zuverlässig selbst erkennen. Das kann nur das Werkzeug. Denkbar ist ein Knopf im Werkzeug, der das Formular im
+  Browser mit den bekannten Angaben öffnet.
+- **Zu klären:** Wohin mit Spielständen? Sie sind groß, und im Repo wären sie öffentlich.
