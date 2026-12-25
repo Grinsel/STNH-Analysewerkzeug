@@ -6342,5 +6342,9 @@
  "Führe die Ergebnisse zusammen …": {
   "en": "Merging the results …",
   "fi": "Kootaan tulokset …"
+ },
+ "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“.": {
+  "en": "Click sorts: ▲, ▼, then back to the start. Shift + click adds another column, for example first by \"Analysis\" and within that by \"Status\".",
+  "fi": "Napsautus lajittelee: ▲, ▼, sitten takaisin alkuun. Vaihto + napsautus lisää toisen sarakkeen, esimerkiksi ensin \"Analyysin\" ja sen sisällä \"Tilan\" mukaan."
  }
 }

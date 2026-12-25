@@ -85,7 +85,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.86.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.87.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1780,8 +1780,8 @@ class App(tk.Tk):
         if old is not None:
             self.visible = [f for f in self.visible if self._scan_id(f) not in old]
         self.visible.sort(key=lambda f: (STATUS_INFO[f.status][3], f.file, f.line))
-        if self.tree.table.now:
-            self._sort_visible(*self.tree.table.now)
+        for col, down in reversed(self.tree.table.keys):
+            self._sort_visible(col, down)
         self._fill_tree()
         if self._loc_hint:
             self._loc_hint.update_for(len(self.visible), without)
@@ -1793,10 +1793,10 @@ class App(tk.Tk):
                              values=(tr(self._status_label(f.status)), f.key, tr(f.kategorie), tr(self.ingame.get(f.key, ("",))[0]), self.ingame_save.get(f.key, ""),
                                      f"{f.file} : {f.line}"))
 
-    def sort_by(self, col):
+    def sort_by(self, col, more: bool = False):
         """Aufsteigend, absteigend, dann wieder nach Status und Datei. Die Auswahl bleibt."""
         chosen = {id(f) for f in self.selected()}
-        self.tree.table.show(tables.turn(col, self.tree.table.now))
+        self.tree.table.step(col, more)
         self.apply_filter()
         if again := [str(i) for i, f in enumerate(self.visible[:20000]) if id(f) in chosen]:
             self.tree.selection_set(again)

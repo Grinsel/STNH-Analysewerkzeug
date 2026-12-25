@@ -26,7 +26,6 @@ class CasesPage:
     def __init__(self, app, page: ttk.Frame):
         self.app = app
         self.shown: dict[str, cs.Case] = {}
-        self._sort, self._reverse = "day", True
         self._presort: triage.Window | None = None
         top = ttk.Frame(page)
         top.pack(fill="x", pady=(0, 6))
@@ -89,7 +88,8 @@ class CasesPage:
         ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel").pack(anchor="w", pady=(0, 4))
         self.tree = app._tree(page, [(c, t, w, c in ("title", "about")) for c, t, w in COLUMNS])
         self.tree.table.own = self.sort_by
-        self.tree.table.show((self._sort, self._reverse))
+        self.tree.table.home = ("day", True)                 # neueste oben
+        self.tree.table.show(self.tree.table.home)
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.open_case())
         self.tree.bind("<Return>", lambda e: self.open_case())
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._show_hint())
@@ -148,10 +148,12 @@ class CasesPage:
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
                "plan": lambda c: (cs.SIZES.index(c.size) if c.size in cs.SIZES else 9, cs.WAYS.index(c.way) if c.way in cs.WAYS else 9),
                "result": lambda c: cs.RESULTS.index(c.result) if c.result in cs.RESULTS else 9,
-               "where": lambda c: c.archived, "forum": lambda c: (not c.forum, c.forum.lower()), "retest": lambda c: self._hint_rank(c)}[self._sort]
+               "where": lambda c: c.archived, "forum": lambda c: (not c.forum, c.forum.lower()), "retest": lambda c: self._hint_rank(c)}
         if self.var_only.get():
             rows = [c for c in rows if c.id in self.hints]
-        for c in sorted(rows, key=key, reverse=self._reverse):
+        for col, down in reversed(self.tree.table.keys):    # erst nach der unwichtigsten Spalte, die Reihenfolge von Gleichem bleibt
+            rows = sorted(rows, key=key[col], reverse=down)
+        for c in rows:
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
             self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), tr(c.result), self._about(c), c.day,
@@ -238,9 +240,8 @@ class CasesPage:
         app.var_info.set("Antwort kopiert. Mit „↗ Beitrag“ den Beitrag öffnen und dort einfügen (Strg + V)." if ok else
                          "Antwort kopiert, der Fall ließ sich aber nicht speichern.")
 
-    def sort_by(self, col: str):
-        self._sort, self._reverse = tables.turn(col, (self._sort, self._reverse), ("day", True))
-        self.tree.table.show((self._sort, self._reverse))
+    def sort_by(self, col: str, more: bool = False):
+        self.tree.table.step(col, more)
         self.fill()
 
     def _chosen(self) -> list[cs.Case]:

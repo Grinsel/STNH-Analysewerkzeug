@@ -1,7 +1,9 @@
 """Tabellen sortieren und anspringen (tables.py), Suche in Texten (textfind.py). Start: python -m unittest discover tests"""
 import sys
+import time
 import tkinter as tk
 import unittest
+import unittest.mock
 from pathlib import Path
 from types import SimpleNamespace
 from tkinter import ttk
@@ -96,6 +98,78 @@ class InTheTool(AppCase):
             self.assertEqual(self.names(t), want)
         self.assertEqual(t.selection(), ("0",))
 
+    def test_second_column_with_shift(self):
+        t = self.tree([("b", 2), ("a", 1), ("c", 1), ("a", 2), ("", 1)])
+        rows = lambda: [(t.set(i, "name"), t.set(i, "n")) for i in t.get_children()]
+
+        def shift(col):
+            t.table.click(col, more=True)
+        t.table.click("n")
+        shift("name")
+        self.assertEqual((rows(), self.head(t, "n"), self.head(t, "name")), ([("a", "1"), ("c", "1"), ("", "1"), ("a", "2"), ("b", "2")], "Texte ▲1", "Titel ▲2"))
+        shift("name")
+        self.assertEqual((rows(), self.head(t, "name")), ([("c", "1"), ("a", "1"), ("", "1"), ("b", "2"), ("a", "2")], "Titel ▼2"))
+        shift("n")                                          # die erste dreht sich, die zweite bleibt
+        self.assertEqual((rows()[0], self.head(t, "n")), (("b", "2"), "Texte ▼1"))
+        t.insert("", "end", iid="neu", values=("z", 2))
+        self.app.update()
+        self.assertEqual(rows()[0], ("z", "2"))              # auch nach dem Nachfüllen
+        shift("name")
+        self.assertEqual((self.head(t, "n"), self.head(t, "name")), ("Texte ▼", "Titel"))     # beim dritten Mal fällt sie weg
+        shift("name")
+        t.table.click("name")                               # ein normaler Klick sortiert nur nach dieser Spalte
+        self.assertEqual((t.table.keys, self.head(t, "n")), ([("name", False)], "Texte"))
+
+    def test_order_of_more_columns(self):
+        more = tables.turn_more
+        self.assertEqual(more([("a", False)], "a"), [("a", True)])
+        self.assertEqual(more([("a", True)], "a"), [("a", False)])                            # allein fällt sie nicht weg
+        self.assertEqual(more([("a", True), ("b", True)], "a"), [("b", True)])
+        self.assertEqual(more([("a", False), ("b", False), ("c", False)], "d"), [("a", False), ("b", False), ("d", False)])
+
+    def test_pages_with_their_own_order(self):
+        app, page = self.app, self.app.cases_page
+        ids = []
+        for title, status in (("b", "gemeldet"), ("a", "Entwurf"), ("a", "gemeldet")):
+            app.new_case()
+            app.txt_desc.insert("1.0", title)
+            app.report_page.vars["title"].set(title)
+            app.save_case()
+            app.report_page.set_status(status)
+            ids.append(app.case_id())
+        page.sort_by("title")
+        page.sort_by("status", True)
+        self.assertEqual(list(page.tree.get_children()), [ids[1], ids[2], ids[0]])
+        page.sort_by("status", True)
+        self.assertEqual((list(page.tree.get_children()), self.head(page.tree, "status")), ([ids[2], ids[1], ids[0]], "Status ▼2"))
+        app.tree.table.click("key", more=True)
+        app.tree.table.click("ort", more=True)
+        self.assertEqual(app.tree.table.keys, [("key", False), ("ort", False)])
+
+    def test_a_real_click_on_the_heading(self):
+        w = tk.Toplevel(self.app)
+        w.geometry("400x200")
+        t = self.app._tree(w, (("name", "Titel", 200, True), ("n", "Texte", 100, False)))
+        t.insert("", "end", values=("a", 1))
+        w.update()
+        y = next(y for y in range(30) if t.identify_region(20, y) == "heading")
+        for x, state in ((20, 0), (t.winfo_width() - 30, 1)):
+            for kind in ("<ButtonPress-1>", "<ButtonRelease-1>"):
+                t.event_generate(kind, x=x, y=y + 3, state=state)
+            w.update()                                      # Tk sortiert erst danach
+        self.assertEqual(t.table.keys, [("name", False), ("n", False)])
+        t.event_generate("<ButtonPress-1>", x=20, y=y + 3)
+        t.event_generate("<ButtonRelease-1>", x=20, y=y + 3)
+        w.update()
+        self.assertEqual(len(t.table.keys), 1)
+        self.assertIn("Umschalt + Klick", tables.Table.HINT)
+        with unittest.mock.patch.object(tables.tips.HeadTip, "show") as show:                 # erst nach kurzem Warten über der Kopfzeile
+            t.event_generate("<Motion>", x=20, y=y + 3)
+            end = time.time() + 5
+            while not show.called and time.time() < end:
+                w.update()
+            self.assertTrue(show.called)
+
     def test_refilled_list_stays_sorted(self):
         t = self.tree([("b", 1), ("a", 2)])
         t.table.click("name")
@@ -136,7 +210,7 @@ class InTheTool(AppCase):
         for want in ("Titel ▲", "Titel ▼", "Titel"):
             page.tree.table.click("title")
             self.assertEqual(self.head(page.tree, "title"), want)
-        self.assertEqual((page._sort, page._reverse, self.head(page.tree, "day")), ("day", True, "Angelegt ▼"))
+        self.assertEqual((page.tree.table.now, self.head(page.tree, "day")), (("day", True), "Angelegt ▼"))
         self.app.set_language("en")
         try:
             self.assertRegex(self.head(page.tree, "day"), r"^Created.* ▼$")

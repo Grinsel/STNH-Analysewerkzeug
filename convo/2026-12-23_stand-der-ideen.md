@@ -156,6 +156,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G81 | Testplan zeigt nach dem Zusammenlegen auf den Hauptfall | 1.84.2 |
 | G80 | Sprachübersicht ohne KI, Datei mit den Lücken, lokale Übersetzung | 1.85.0 |
 | G79 | Große Fälle in mehreren Schritten für die lokale KI | 1.86.0 |
+| G82 | Tabellen nach mehreren Spalten sortieren | 1.87.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -86,7 +86,7 @@ class Window(tk.Toplevel):
 
     def __init__(self, app):
         super().__init__(app)
-        self.app, self.rows, self._sort = app, [], ("day", True)
+        self.app, self.rows = app, []
         self.title("Debug-Ordner aufräumen")
         places.remember(app, self, "debugclean", (int(860 * app.scale), int(560 * app.scale)))
         self.minsize(int(640 * app.scale), int(360 * app.scale))
@@ -105,7 +105,8 @@ class Window(tk.Toplevel):
         self.lbl.pack(side="bottom", anchor="w", pady=(6, 0))
         self.tree = app._tree(f, self.COLUMNS)
         self.tree.table.own = self.sort_by
-        self.tree.table.show(self._sort)
+        self.tree.table.home = ("day", True)
+        self.tree.table.show(self.tree.table.home)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.count())
         self.bind("<Escape>", lambda e: self.destroy())
         app.apply_theme()
@@ -123,20 +124,19 @@ class Window(tk.Toplevel):
 
     def fill(self, rows: list[Folder] | None = None):
         self.rows = self.rows if rows is None else rows
-        col, down = self._sort
         key = {"title": lambda f: f.title.lower(), "day": lambda f: f.path.name, "size": lambda f: f.size,
-               "case": lambda f: (f.open, f.known)}[col]
-        self.rows.sort(key=key, reverse=down)
+               "case": lambda f: (f.open, f.known)}
+        for col, down in reversed(self.tree.table.keys):
+            self.rows.sort(key=key[col], reverse=down)
         self.tree.delete(*self.tree.get_children())
         for i, f in enumerate(self.rows):
             mark = "◀ " + tr("aktuell") if f.open else tr("gespeichert") if f.known else "⚠ " + tr("kein Fall mehr")
             self.tree.insert("", "end", iid=str(i), values=(f.title, f.day, readable(f.size), mark))
         self.count()
 
-    def sort_by(self, col: str):
+    def sort_by(self, col: str, more: bool = False):
         chosen = [self.rows[int(i)] for i in self.tree.selection()]
-        self._sort = tables.turn(col, self._sort, ("day", True))
-        self.tree.table.show(self._sort)
+        self.tree.table.step(col, more)
         self.fill()
         self.tree.selection_set([str(i) for i, f in enumerate(self.rows) if f in chosen])
 

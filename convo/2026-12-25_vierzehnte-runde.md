@@ -1,7 +1,7 @@
 # Vierzehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0. Beide Titel (G76) ist 1.83.0. Status „bereit“ (G77) ist 1.84.0. Später angehängte Bilder (G78) ist 1.84.1. Testplan nach dem Zusammenlegen (G81) ist 1.84.2. Sprachübersicht (G80) ist 1.85.0. Große Fälle in Schritten (G79) ist 1.86.0.
+Status: offen (wartet auf Spock: Pull Requests 93 bis 100 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0. Beide Titel (G76) ist 1.83.0. Status „bereit“ (G77) ist 1.84.0. Später angehängte Bilder (G78) ist 1.84.1. Testplan nach dem Zusammenlegen (G81) ist 1.84.2. Sprachübersicht (G80) ist 1.85.0. Große Fälle in Schritten (G79) ist 1.86.0. Nach mehreren Spalten sortieren (G82) ist 1.87.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -104,3 +104,27 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Bei mehreren Entwürfen nacheinander gibt es keine Schritte, weil dort niemand auf das Fenster antwortet.
 - Eine Analyse der lokalen KI hat jetzt eine großzügige Höchstlänge (7.000 Token, beim Nachdenken 16.000). `mistral` schrieb sich im Test einmal fest und hätte alles Weitere aufgehalten.
 - **Geprüft:** `STH_policy.999` mit drei Punkten lief mit `mistral` durch, 47 Sekunden, alle drei „unklar“: Das kleine Modell kann nicht nachsehen. Ob `qwen3.8:27b` so bessere Antworten gibt, kann ich hier nicht messen.
+**8. G82 Nach mehreren Spalten sortieren, Version 1.87.0:**
+
+- Umschalt + Klick nimmt eine Spalte dazu, beim zweiten Mal dreht sie sich um, beim dritten fällt sie weg. Höchstens drei, eine vierte ersetzt die letzte. Ein normaler Klick sortiert wie bisher nur nach dieser Spalte.
+- Die Überschriften zeigen „▲1“ und „▼2“, bei nur einer Spalte weiter „▲“. Nach kurzem Warten über einer Überschrift erscheint der Hinweis dazu.
+- Gilt in allen Tabellen, die sich sortieren lassen, auch in „Meldungen“, „Lokalisierung“ und beim Aufräumen der Debug-Ordner. Leeres steht weiter am Ende.
+
+**Alle acht Aufträge sind fertig**, übersprungen wurde nichts. Jetzt halte ich an.
+
+**Bitte testen:**
+
+1. **Lange Fälle (93):** Den Entwurf zu `sth_start.1001` lokal analysieren. Unten links steht, was gekürzt wurde, und „Token ein“ liegt im Tausenderbereich.
+2. **Zwei Titel (94):** „🌐 Felder ins Englische“ klicken: Dein Titel bleibt, der englische steht darunter und in „Meldungen“ ganz rechts. Einen schon übersetzten älteren Fall ansehen: Der deutsche Titel ist wieder da.
+3. **bereit (95):** Einen fertigen Bericht auf „bereit“ stellen, danach den Link eintragen: Er wird „gemeldet“.
+4. **Spätere Bilder (96):** Nach dem Öffnen von „Bugreport“ noch ein Bild in der Fehlersuche anhängen und zurückwechseln.
+5. **Testplan (97):** Zwei Entwürfe aus dem Testplan zusammenlegen, dann am Punkt „↗ Entwurf öffnen“.
+6. **Sprachübersicht (98):** `sth_start.1001` mit einem Textfehler suchen: 106 Texte, 72 davon im Skript. Dann „🌐 Sprachlücken …“, eine Sprache mit wenigen Lücken (Deutsch) übersetzen lassen und die Datei lesen.
+7. **Schritte (99):** `STH_policy.999` mit den sechs Punkten als Aufzählung im Auftrag. Nach Schritt 2 abbrechen, das Werkzeug neu starten, weitermachen.
+8. **Der eigentliche Test (93, 99):** Sind die Antworten von `qwen3.8:27b` zu beiden Fällen jetzt brauchbar?
+9. **Sortieren (100):** In „Meldungen“ auf „Analyse“ klicken, dann mit Umschalt auf „Status“.
+
+**Fragen:**
+
+- Bei mehreren Entwürfen nacheinander gibt es keine Schritte. Soll das Werkzeug dort die gefundenen Punkte ohne Rückfrage einzeln bearbeiten? Das dauert je Entwurf mehrfach so lange, wäre aber etwas für die Nacht.
+- Die Sprachübersicht erscheint nur bei Textfehlern. Soll sie auch bei anderen Fehlern dastehen?
