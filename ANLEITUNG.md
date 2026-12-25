@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.75.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.76.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -440,6 +440,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   (`debug\absturz.log`), Hänger ab 15 Sekunden (`debug\haenger.log`), Programmfehler und den Verlauf. Durchsehen, dazuschreiben, was
   du gerade gemacht hast, kopieren oder speichern und weitergeben. Benutzernamen in Pfaden sind entfernt, versendet wird nichts.
   **🗑 Alte Einträge löschen** legt die drei Protokolle in den Papierkorb, was du oben dazugeschrieben hast, bleibt stehen.
+  Ist Windows selbst abgestürzt (Bluescreen) oder ging der PC ohne Herunterfahren aus, steht das mit Code und Uhrzeit dabei. Dafür liest das Werkzeug beim nächsten Start das Ereignisprotokoll von Windows, ohne Adminrechte.
   Nach einem Absturz fragt das Werkzeug beim nächsten Start danach. Das passiert auch, wenn Windows es beim Herunterfahren beendet.
 
 ## 6. Fälle

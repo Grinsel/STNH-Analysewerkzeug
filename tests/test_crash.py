@@ -5,10 +5,12 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+import bluescreen  # noqa: E402
 import crash  # noqa: E402
 import journal  # noqa: E402
 
@@ -41,6 +43,31 @@ class Crash(unittest.TestCase):
         self.child("os._exit(1)")
         crash.Run(self.debug, "x").leftovers()
         self.assertIn("von außen beendet", (self.debug / "absturz.log").read_text(encoding="utf-8"))
+
+    EVENT = ("<Event xmlns='x'><System><EventID>41</EventID><TimeCreated SystemTime='2026-12-25T04:27:04.0848050Z'/><Computer>MEIN-PC</Computer></System>"
+             "<EventData><Data Name='BugcheckCode'>{}</Data><Data Name='BugcheckParameter1'>0x3</Data></EventData></Event>")
+
+    def test_bluescreen_from_the_event_log(self):
+        for code, want in ((0x9F, "Bluescreen abgestürzt: Code 0x9F (DRIVER_POWER_STATE_FAILURE), Neustart am 25.12.2026 um "), (0x7777, "Code 0x7777, Neustart"), (0, "ohne Herunterfahren aus")):
+            self.assertIn(want, bluescreen.read(self.EVENT.format(code)))
+        self.assertNotIn("MEIN-PC", bluescreen.read(self.EVENT.format(1)))
+        for bad in ("", "<Event></Event>", "kein XML", self.EVENT.format("x")):
+            self.assertEqual(bluescreen.read(bad), "")
+
+    def test_bluescreen_is_in_the_report_and_only_since_the_start(self):
+        self.child("os._exit(1)")
+        asked = []
+        with mock.patch.object(bluescreen, "events", lambda since: asked.append(since) or self.EVENT.format(0x116)):
+            self.assertEqual(crash.Run(self.debug, "x").leftovers(), 1)
+        self.assertLess(abs(asked[0] - time.time()), 60)
+        text = crash.build(self.app, "1", "", "")
+        self.assertIn("Code 0x116 (VIDEO_TDR_FAILURE)", text)
+        self.assertNotIn("von außen beendet", text)
+
+    def test_nothing_readable_keeps_the_old_text(self):
+        with mock.patch.object(bluescreen.subprocess, "run", side_effect=OSError):
+            self.assertEqual(bluescreen.since(time.time()), "")
+        self.assertEqual(bluescreen.since(time.time() + 9e4), "")                             # echte Abfrage: in der Zukunft liegt nichts
 
     def test_second_window_is_no_crash(self):
         run = crash.Run(self.debug, "1")

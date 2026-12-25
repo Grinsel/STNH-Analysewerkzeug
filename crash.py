@@ -2,6 +2,7 @@
 Absturzbericht für das Werkzeug selbst. Es wird nichts versendet, alles bleibt im Ordner debug.
 
   debug/lauf_<Nummer>.txt   gibt es nur, solange das Werkzeug läuft. Bleibt sie liegen, wurde es nicht normal beendet.
+                            Steht im Ereignisprotokoll von Windows ein Bluescreen, kommt das dazu (bluescreen.py).
                             Bei einem harten Absturz schreibt Python noch hinein, wo es gerade war.
   debug/absturz.log         gesammelte harte Abstürze
   debug/haenger.log         das Fenster hat länger als HANG Sekunden nicht reagiert, und an welcher Stelle
@@ -21,6 +22,7 @@ import threading
 import time
 from pathlib import Path
 
+import bluescreen
 import cases as cs
 
 HANG = 15.0
@@ -70,12 +72,13 @@ class Run:
             if _running(f):
                 continue
             try:
-                text = f.read_text(encoding="utf-8", errors="replace").strip()
+                text, began = f.read_text(encoding="utf-8", errors="replace").strip(), f.stat().st_mtime
                 f.unlink()
             except OSError:
                 continue
             _append(self.debug / "absturz.log", f"=== {now()}  bemerkt: nicht normal beendet\n{text}\n"
-                    + ("" if "File \"" in text else "(keine Fehlerstelle: von außen beendet, z. B. Task-Manager, Abmelden, Stromausfall)"))
+                    + ("" if "File \"" in text else f"({why})" if (why := bluescreen.since(began)) else
+                       "(keine Fehlerstelle: von außen beendet, z. B. Task-Manager, Abmelden, Stromausfall)"))
             n += 1
         return n
 

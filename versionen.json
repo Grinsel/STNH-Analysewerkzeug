@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.76.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Absturzbericht: Ist Windows während eines Laufs mit einem Bluescreen abgestürzt oder ging der PC einfach aus, steht das jetzt da, mit Code und Uhrzeit."
+  ],
+  "en": [
+   "Crash report: if Windows crashed with a blue screen during a run, or the PC simply went off, this is now stated, with code and time."
+  ],
+  "fi": [
+   "Kaatumisraportti: jos Windows kaatui siniseen ruutuun ajon aikana tai tietokone vain sammui, se kerrotaan nyt koodin ja kellonajan kanssa."
+  ]
+ },
+ {
   "version": "1.75.0",
   "datum": "25.12.2026",
   "de": [

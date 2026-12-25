@@ -1,7 +1,7 @@
 # Zwölfte Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit
-Ergebnis: Sortieren (G65) ist 1.70.1. Vorprüfung Teil 1 (G63 a und e) ist 1.71.0. Vorprüfung Teil 2 (G63 b, c, d) ist 1.72.0. Kommentar der Entwickler (G64) ist 1.73.0. Vorsortieren verständlicher (G62) ist 1.74.0. „Nach dem Spielen“ erklären (G66) ist 1.75.0.
+Status: offen (wartet auf Spock: Pull Requests 79 bis 85 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Ergebnis: Sortieren (G65) ist 1.70.1. Vorprüfung Teil 1 (G63 a und e) ist 1.71.0. Vorprüfung Teil 2 (G63 b, c, d) ist 1.72.0. Kommentar der Entwickler (G64) ist 1.73.0. Vorsortieren verständlicher (G62) ist 1.74.0. „Nach dem Spielen“ erklären (G66) ist 1.75.0. Bluescreen (G67) ist 1.76.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -103,3 +103,30 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
   nicht passt.
 - „Eher nicht“ ist nicht mehr vorgewählt. Die Erklärung steht auch in der Beschreibung des Entwurfs.
 - Weitere Meldungen kommen als eine Zeile in `errorhelp.py` dazu. Schick gern die, mit denen du nichts anfangen kannst.
+**6. G67 Bluescreen erkennen, Version 1.76.0:**
+
+- Blieb ein Lauf ohne Fehlerstelle liegen, sieht das Werkzeug beim nächsten Start im Protokoll „System“ nach dem Ereignis 41 (Kernel-Power). Mit Code heißt es: „Windows ist seit dem Start dieses Laufs mit einem
+  Bluescreen abgestürzt: Code 0x9F (DRIVER_POWER_STATE_FAILURE), Neustart am …“. Bei Code 0 steht da, dass der PC ohne Herunterfahren ausging.
+- „Seit dem Start dieses Laufs“ ist Absicht: Beendet jemand das Werkzeug von Hand und kommt der Bluescreen erst Stunden später, lässt sich das nicht auseinanderhalten.
+- Gelesen wird ohne Adminrechte, in Sekundenbruchteilen und nur nach einem solchen Ende. Der Rechnername kommt nicht in den Bericht. Geht das Lesen nicht, bleibt der alte Text.
+- An einem echten Ereignis mit Code 0 geprüft, der Bluescreen selbst ist nachgestellt.
+
+**Alle sechs Aufträge sind fertig**, übersprungen wurde nichts. G63 steckt in zwei Pull Requests (80 und 81). Jetzt halte ich an.
+
+**Bitte testen:**
+
+1. **Dabei (79):** Im Vorsortieren auf „Dabei“ klicken: angekreuzte oben. Einen abwählen: Er bleibt an seiner Stelle.
+2. **Leere Textbefehle (80):** Einen Fall mit `ap_mind_over_matter` anlegen und suchen. Oben muss `[GetMindOverMatterDesc]` als gesicherter Befund stehen.
+3. **Bedingungen (80):** `building_maintenance_depot_1`: In der Vorprüfung muss `undine_vanguard` auftauchen.
+4. **Gleicher Satz (81):** Ein Fall zu „Erhöht die Anzahl der Bezirke um“ mit einem der Textschlüssel: 12 Texte, 34 Objekte.
+5. **Sprachen (81):** `mod_pop_cat_slave_political_power` ist nicht übersetzt.
+6. **Der eigentliche Test (80, 81):** Die sechs Entwürfe vom 25.12. mit `qwen3.8:27b` noch einmal analysieren. Werden die Antworten besser, geht weniger an Claude?
+7. **Kommentar (82):** `tech_physics_subspace_34`, dann „💬 Kommentar übersetzen“.
+8. **Vorsortieren (83):** Ohne Einschätzung einen Entwurf ankreuzen und analysieren: Es fragt einmal nach.
+9. **Nach dem Spielen (84):** Nach der nächsten Partie eine Meldung anklicken.
+10. **Absturzbericht (85):** Falls wieder ein Bluescreen kommt: beim nächsten Start in den Bericht sehen.
+
+**Fragen:**
+
+- Welche Meldungen aus „Nach dem Spielen“ verstehst du nicht? Dann nehme ich sie in die Erklärungen auf.
+- Einen einzelnen alten Fall muss man für die Vorprüfung selbst neu suchen. Soll „Lokal analysieren“ das künftig von selbst tun?
