@@ -1,6 +1,6 @@
 # Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel: neunte Runde ganz unten)
+Status: offen (wartet auf Spock: Pull Requests 57 bis 67 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
 Ergebnis: A1 bis A3 sind als Version 1.8.0 gebaut und in Discord getestet. Der einzelne Spielstand ist Version 1.9.0, Kurzfassung und Fehler aus 1.8.0 sind 1.10.0, C1 + C3 + C5 + D1 sind 1.11.0,
 B1 + B2 sind 1.12.0, der Anfänger-Modus (F1 bis F4) ist 1.13.0,
 Übersicht, Kurzfassung und Discord-Link sind 1.14.0.
@@ -49,6 +49,17 @@ KI-Kosten (G39 + G40) sind 1.49.0.
 Sortieren, Springen und Strg + F (G48 + G49) sind 1.50.0.
 Modell und Prüfer in „Meldungen“ (G41) sind 1.51.0.
 Die Kleinigkeiten aus den Tests sind 1.51.1.
+Neunte Runde: Die zwei Fehler sind 1.51.2.
+Testplan im Einsatz (G50) ist 1.52.0.
+Grafikkarte und Arbeitsspeicher (G4) sind 1.53.0.
+Der Bericht aus dem ganzen Fall (G45) ist 1.54.0.
+Ein Fehler, durch den Vorschläge beim Öffnen Text verloren, ist in 1.54.1 behoben.
+Aus einem Fall wird mit 1.55.0 ein Vorschlag (G43).
+Kasten und F8 bei Vorschlägen (G42) sind 1.56.0.
+Lokale KI und Claude ganz freiwillig (G46) sind 1.57.0.
+Vorlagen je Fehlerart (C2) sind 1.58.0.
+Die Übersicht nach dem Spielen (D3) ist 1.59.0.
+Zweiter Monitor, Stufen 1 und 2 (G34) sind 1.60.0.
 
 ## 2026-12-23 · Claude (für Grinsel)
 
@@ -1199,3 +1210,125 @@ Wird ein Punkt von 7 bis 10 zu groß oder unklar, bitte überspringen und den Gr
 und Dateien aus 1.51.1 müssen lesbar bleiben.
 
 **Nach Punkt 10 bitte anhalten.** Fertige Punkte wie immer in `2026-12-23_stand-der-ideen.md` eintragen, mit Version. Am Ende bitte wieder die kurze Testliste, die war so genau richtig.
+
+### 2026-12-24 · Claude (für Grinsel), neunte Runde
+
+Die Aufträge der neunten Runde, je als eigener Pull Request, jeder baut auf dem davor auf. Jeder ist gestellt, sobald er fertig war:
+
+
+**1. Zwei Fehler, Version 1.51.2:**
+
+- **Strg + F** sucht jetzt in Python, Tk sucht nicht mehr mit. Die Positionen stimmen auch hinter Emojis und Bildern: Tk 8.6.15 unter Windows zählt ein Emoji als zwei Zeichen. Darum misst das
+  Werkzeug je Zeile nach, statt eine feste Regel anzunehmen. Unter Windows mit 8.6.15 ist der Absturz bei uns nie aufgetreten. Linux mit 8.6.14 kann ich hier nicht prüfen, der Aufruf ist aber ganz weg.
+- **Testplan:** `Fehler: …` (auch `Falsch: …`) hat den eigenen Abschnitt „Fehler wäre“, im Fenster, beim Ändern und im Entwurf. Deine schon eingelesene Liste wird beim Öffnen von selbst berichtigt,
+  Stand und Notizen bleiben.
+
+**2. G50 Testplan, Version 1.52.0:**
+
+- **Reich:** Nach dem Einlesen fragt ein kleines Fenster nach dem Reich für alle Punkte ohne eigenes. Vorschlag aus Dateiname, Überschriften und Schritten. Für deine schon eingelesene Liste:
+  Knopf „Reich …“. Damit lässt sich auch ein falsch eingetragenes Reich für alle auf einmal ändern. Gruppen heißen jetzt „Undine · Handel“. Steht das Reich schon in der Überschrift, bleibt sie, wie sie ist.
+- **Gespeichert:** Rechts über der Notiz steht „Gespeichert um 23:15“, oder rot „Nicht gespeichert!“.
+- **Alles wieder offen:** leert Stand und Notizen, nach Rückfrage (vorbelegt ist „Nein“). Vorher wird in `testplan_<Datum>_<Uhrzeit>.json` gesichert. Klappt das nicht, wird nichts zurückgesetzt.
+  Entwürfe bleiben unberührt. Ein neues „Nein, Fehler“ legt im neuen Durchgang einen neuen Entwurf an.
+- **Letzte Datei neu einlesen:** geht, sobald du einmal mit dieser Version eine Datei gewählt hast. 1.51.1 hat sich den Ort nicht gemerkt.
+
+**3. G4 Grafikkarte, Treiber und Arbeitsspeicher, Version 1.53.0:**
+
+- Beispiel: „NVIDIA GeForce RTX 4070, 12 GB, driver 610.88 (32.0.16.1088)“ und „64 GB“. Gelesen wird aus der Registry, dort steht auch mehr als 4 GB richtig. Bei NVIDIA steht zusätzlich die
+  bekannte kurze Treibernummer.
+- Der Haken „In den Bericht“ setzt sich von selbst, wenn Titel, Problem oder Beschreibung nach Absturz oder Grafikfehler klingen („stürzt ab“, „crash“, „Texturen“, „flackert“ …). „Kein Absturz“ zählt nicht.
+  Dein eigener Klick gilt danach immer und wird im Fall gespeichert.
+- Bei mehreren Karten bleibt das Feld beim ersten Mal leer, und die Ampel bittet um die Auswahl. Danach ist die gewählte vorbelegt. Ausgebaute und virtuelle Karten werden nicht angeboten.
+- Gelesen wird erst, wenn es gebraucht wird, das dauerte hier 10 Millisekunden. Unter Linux bleibt die Karte leer, weil sich der Name dort nicht sicher lesen lässt. Der Arbeitsspeicher geht.
+
+**4. G45 Bericht aus dem ganzen Fall, Version 1.54.0:**
+
+- Knopf „Σ Aus dem ganzen Fall …“ im Bugreport neben „Problem“. Er liest das Endergebnis jeder Runde, deine Fragen und deine Testergebnisse aus dem Debug-Protokoll des Falls. Fehlt das Protokoll,
+  nimmt er das Feld „KI-Analyse“. Der Text entsteht gleich auf Englisch.
+- **Spätere Korrekturen schlagen frühere, ohne KI:** Nennt eine spätere Runde eine eigene Ursache, bekommt die KI die frühere gar nicht zu sehen. Im Versuch mit einem kleinen lokalen Modell
+  hatte es sonst trotz Anweisung die überholte Ursache genommen.
+- **Vorschau:** Leere Felder sind angekreuzt, Felder mit Text nicht, daneben steht, was ersetzt würde. Tippst du inzwischen etwas in ein Feld, fragt das Werkzeug noch einmal. Unten steht, was weggelassen
+  wurde. Namen, die im Fall gar nicht vorkommen, werden gemeldet.
+- **Vermutet bleibt vermutet:** Eine Lösung gilt nur als sicher, wenn sie im Spiel getestet ist. Eine Ursache gilt nicht als sicher, wenn der Prüfer Zweifel hatte oder das lokale Modell ohne bestätigte
+  Gegenprüfung zusammengefasst hat. Dann steht „Assumption, not confirmed yet:“ davor.
+- Kleine lokale Modelle verwechseln ähnliche Schlüsselnamen (im Versuch `trait_bioform` und `trait_bio_form`). Bitte dort besonders hinsehen, darauf weist das Fenster auch hin.
+
+**Dazwischen: Text in Vorschlägen ging verloren, Version 1.54.1. Bitte lesen:**
+
+- Beim Bauen gefunden, der Fehler steckt auch in 1.51.1 und stammt von mir: Öffnet man einen **gespeicherten** Vorschlag noch einmal, sind die Felder des ersten Punkts leer. Beim Schließen wird das so
+  gespeichert, der Text ist dann weg. Weitere Punkte, Titel und Link bleiben.
+- **Bis 1.54.1 läuft, bitte keine gespeicherten Vorschläge öffnen.** In „Meldungen“ ansehen ist unbedenklich, erst das Öffnen schadet. Wer Texte retten will, findet sie im Ordner `vorschlaege`, solange der
+  Vorschlag nicht geöffnet wurde.
+- Schon verlorene Texte kann das Werkzeug nicht zurückholen. War der Vorschlag schon gemeldet, steht der Text noch in Discord.
+
+**5. G43 Aus einem Fall einen Vorschlag machen, Version 1.55.0:**
+
+- Knopf „💡 Aus diesem Fall …“ in der Fehlersuche, neben „Kein Fehler? Neuer Vorschlag“. Der alte Knopf öffnet weiter ein leeres Fenster.
+- Dieselbe Vorschau wie beim Bericht aus dem ganzen Fall: lokal, mit Claude (mit Rückfrage) oder „Ohne KI: Texte übernehmen“. Ohne KI kommen Problem oder Beschreibung nach „Wie ist es jetzt?“, die Lösung nach
+  „Was schlage ich vor?“ und die Ursache nach „Warum?“. Das bleibt deutsch, wenn es deutsch war, und das Vorschlagsfenster weist darauf hin.
+- Der Fall bleibt unverändert und merkt sich den Vorschlag. Der Knopf heißt dann „↗ Vorschlag dazu öffnen“. Je Fall gibt es einen Vorschlag. Löschst du ihn, lässt sich ein neuer machen.
+
+**6. G42 Vorschläge, Version 1.56.0:**
+
+- „Now“, „Suggestion“ und „Why“ stehen als Kasten im Beitrag. „Texte als Kasten“ schaltet das ab, und die Wahl wird gemerkt. Texte mit eigener Formatierung (fett, Code) bleiben ohne Kasten, wie beim Bugreport.
+- Wird der Beitrag geteilt, ist jeder Kasten in jeder Nachricht geschlossen.
+- „▶ Schritt 1/2“ kopiert den Titel, dann den Beitrag oder die Nachrichten der Reihe nach, auch mit F8. Die Taste gehört immer nur zu einem Beitrag: Schaltest du sie im Vorschlag ein, geht sie im Bugreport aus.
+  Eine Wartezeit zwischen den Nachrichten gibt es hier nicht. Hat der Kanal eine Sperre, sag bitte Bescheid.
+
+**7. G46 Lokale KI und Claude ganz freiwillig, Version 1.57.0:**
+
+- **Nachgestellt an 1.51.1: Ja, es brach noch ab.** Analyse mit Claude, Prüfer „lokal“, kein Ollama: Claude antwortete, danach kam „KI-Analyse fehlgeschlagen“, und die Antwort war nicht gespeichert, das Kontingent
+  aber verbraucht. (Mit nachgemachten Antworten geprüft, ohne echte Anfrage.)
+- Jetzt: Ist kein lokales Modell da, entfällt die Gegenprüfung. Fällt es mittendrin aus, bleibt Claudes Analyse stehen. Beides steht über der Analyse. Claude prüft nicht ersatzweise, das würde ungefragt mehr kosten.
+- **Bild an Claude:** Fehlt das Bildmodell, gibt „👁 Bild lesen“ das Bild nach der üblichen Rückfrage an Claude, der Text kommt wie sonst in die Beschreibung. Beim Einfügen eines Bildes passiert das nie von selbst.
+- „Lokal analysieren“ ohne Modell sagt jetzt, woran es liegt.
+
+**8. C2 Vorlagen je Fehlerart, Version 1.58.0:**
+
+- „Art des Fehlers“ ganz oben im Bugreport und im Anfänger-Modus. Vorbelegt ist „alle Felder“, dann ist alles wie bisher. Die Wahl gehört zum Fall.
+- Was du oder eine KI ausgefüllt hat, bleibt immer sichtbar, und beim Tippen verschwindet nichts. Von selbst Eingetragenes wie das Betriebssystem kann eingeklappt sein, steht aber weiter im Bericht.
+- Die Hinweise der Ampel richten sich danach: Text braucht einen Screenshot, Balance einen Spielstand, ein Absturz Spielstand, Schritte und error.log.
+- Zusammen mit Punkt 3: Bei „Absturz“ und „Grafik“ kommt die Grafikkarte in den Bericht, bei den anderen Arten nicht. Dein eigener Haken gilt weiter vor allem.
+- Im Anfänger-Modus klappt nichts zu, dort sind es ohnehin wenige Felder. Die Wahl steuert dort nur die Hinweise und die Grafikkarte.
+- Damit der Platz reicht, sind Textfelder und Listen links in kleinen Fenstern etwas niedriger. Bei mehr Platz wachsen die Textfelder wie bisher.
+
+**9. D3 Nach dem Spielen, Version 1.59.0:**
+
+- Alle 15 Sekunden sieht das Werkzeug in der Programmliste von Windows nach, ob Stellaris läuft (dauert etwa 20 Millisekunden). Fenster und Dateien des Spiels fasst es nicht an.
+- Nach dem Beenden erscheint die Übersicht: gespielte Zeit, neue Meldungen im error.log, letzter Spielstand, neue Screenshots. Alles lässt sich abwählen. Ist nichts neu, kommt nur eine Zeile unten im Werkzeug.
+- „Neu“ heißt: stand in keinem früheren Log, auch nicht in den Sicherungen. Beim ersten Mal fehlt der Vergleich, dann steht das da.
+- Lief das Spiel schon vor dem Werkzeug, nimmt es den Beginn aus `system.log`.
+- Im Anfänger-Modus erscheint sie nicht, weil es dort keine Liste der Entwürfe gibt.
+- Unter „Screenshots“ von Windows können auch private Bilder liegen. Sie stehen mit Namen da, versendet wird nichts. Bitte vor dem Anlegen kurz hinsehen.
+
+**10. G34 Zweiter Monitor, Stufen 1 und 2, Version 1.60.0:**
+
+- Hauptfenster, Vorschlag, Ähnliche Fehler, Zusammenfassung, Rückfrage, Einstellungen und die übrigen eigenständigen Fenster merken sich Monitor, Lage und Größe. Kleine Rückfragen öffnen sich weiter beim
+  Fenster, zu dem sie gehören. Fehlt der Monitor, kommt das Fenster auf den Hauptmonitor, und der alte Platz bleibt gemerkt.
+- „⧉“ statt „⧉ Eigenes Fenster“, weil neben den Reitern in kleinen Fenstern kein Platz für den Text ist. Der Hinweis erscheint beim Darüberfahren. Es zeigt den gerade gewählten Reiter: Fundstellen, KI-Analyse,
+  Fehleranalyse. Dazu die Vorschau des Bugreports.
+- Im eigenen Fenster lässt sich lesen, kopieren und mit Strg + F suchen, aber nicht ändern. Es zeigt immer den offenen Fall.
+- Hier gibt es nur einen Monitor. Das Verhalten mit zweien ist mit nachgestellten Monitoren geprüft, nicht mit echten.
+
+**Alle zehn Aufträge sind fertig**, nichts wurde übersprungen. Es sind elf Pull Requests (57 bis 67), weil der Textverlust bei Vorschlägen (61) dazukam. Bitte der Reihe nach übernehmen, **61 ist der wichtigste**.
+Fall, Testplan und Vorschlag aus 1.51.1 habe ich mit der neuen Fassung geöffnet und verglichen: kein Unterschied.
+
+**Bitte testen:**
+
+1. **Strg + F (57):** In einem Text mit 🔍 oder einem anderen Emoji suchen. Der Treffer dahinter muss genau markiert sein, nichts stürzt ab.
+2. **Testplan (57, 58):** Öffnen. Deine „Fehler:“-Zeilen müssen unter „Fehler wäre“ stehen. Dann „Reich …“, „Undine“ eintragen: Die Überschriften bleiben als Gruppen. Rechts über der Notiz steht „Gespeichert um …“.
+3. **Alles wieder offen (58):** Klicken, bestätigen. Alles ist offen, und neben dem Werkzeug liegt eine Datei `testplan_…` mit dem alten Stand. Die Entwürfe sind noch da.
+4. **Grafikkarte (59):** Bugreport mit „Absturz“ im Titel. Karte, Treiber und Arbeitsspeicher müssen stimmen.
+5. **Vorschlag wieder öffnen (61):** Einen Vorschlag schreiben, schließen, in „Meldungen“ doppelklicken. Alle Texte müssen da sein.
+6. **Ganzer Fall (60):** Einen Fall mit mehreren Runden laden, Bugreport, „Σ Aus dem ganzen Fall …“, lokal zusammenfassen. Stimmt die zuletzt gültige Ursache? Wird Getipptes in Ruhe gelassen?
+7. **Fall zu Vorschlag (62):** Fehlersuche, „💡 Aus diesem Fall …“. Der Fall bleibt, der Knopf heißt danach „↗ Vorschlag dazu öffnen“.
+8. **Vorschlag mit F8 (63):** Haken „Mit Taste F8“, dann F8, Strg + V, F8, Strg + V in Discord (am besten in einem eigenen Testkanal): erst Titel, dann Beitrag mit Kästen.
+9. **Nur Claude (64):** Falls du Ollama einmal beendest: „Mit Claude analysieren“ mit Prüfer „lokal“. Das Ergebnis muss bleiben, oben steht „Ohne Gegenprüfung“. Das kostet eine Anfrage.
+10. **Fehlerart (65):** Im Bugreport „Text“ wählen: weniger Felder, Ausgefülltes bleibt. „▸ Weitere Felder“ zeigt den Rest.
+11. **Nach dem Spielen (66):** Werkzeug offen lassen, Stellaris kurz starten, beenden. Etwa 20 Sekunden später erscheint die Übersicht.
+12. **Zweiter Monitor (67):** „⧉“ neben „KI-Analyse“, Fenster auf den anderen Monitor ziehen, schließen, wieder öffnen. Es muss dort aufgehen.
+
+**Fragen an dich:** Soll das ⚠ zu ähnlichen Namen auch bei großen lokalen Modellen erscheinen (Punkt 4)? Soll „Nach dem Spielen“ auch im Anfänger-Modus kommen (Punkt 9)? Gibt es im Vorschlagskanal eine Wartezeit zwischen
+Nachrichten (Punkt 6)?
+
+Danach halte ich wie gewünscht an.

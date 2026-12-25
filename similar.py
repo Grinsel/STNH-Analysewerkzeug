@@ -21,6 +21,7 @@ from pathlib import Path
 from tkinter import ttk
 
 import cases as cs
+import places
 import report as rp
 from lang import tr
 
@@ -284,7 +285,7 @@ class Window(tk.Toplevel):
         super().__init__(app)
         self.app, self.groups = app, []
         self.title("Ähnliche Fehler suchen")
-        self.geometry(f"{int(1180 * app.scale)}x{int(660 * app.scale)}")
+        places.remember(app, self, "similar", (int(1180 * app.scale), int(660 * app.scale)))
         self.minsize(int(760 * app.scale), int(420 * app.scale))
         self.transient(app)
         f = ttk.Frame(self, padding=14)

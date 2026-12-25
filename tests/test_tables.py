@@ -167,6 +167,16 @@ class InTheTool(AppCase):
         bar.close()
         self.assertEqual((t.tag_ranges("find"), t.get("1.0", "end")), ((), before))
 
+    def test_places_behind_emojis_and_pictures(self):
+        t = self.app.txt_bug_ctx
+        self.app._set_text(t, "🔍 a🚀b Wort 🔍 WORT\nWort")
+        t.picture = tk.PhotoImage(master=t, width=2, height=2)
+        t.image_create("1.0", image=t.picture)
+        self.assertEqual([t.get(*h) for h in textfind.matches(t, "wort")], ["Wort", "WORT", "Wort"])
+        self.assertEqual([t.get(*h) for h in textfind.matches(t, "B w")], ["b W"])
+        self.assertEqual([t.get(*h) for h in textfind.matches(t, "🔍")], ["🔍", "🔍"])
+        self.assertEqual(textfind.matches(t, "a.b"), [])
+
     def test_text_may_change_while_the_bar_is_open(self):
         t = self.app.txt_bug_ai
         self.app._set_text(t, "a x a")

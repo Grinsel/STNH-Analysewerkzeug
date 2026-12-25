@@ -18,6 +18,7 @@ from tkinter import messagebox, ttk
 
 import lang
 import tables
+import places
 import winhelp
 from lang import tr
 
@@ -87,7 +88,7 @@ class Window(tk.Toplevel):
         super().__init__(app)
         self.app, self.rows, self._sort = app, [], ("day", True)
         self.title("Debug-Ordner aufräumen")
-        self.geometry(f"{int(860 * app.scale)}x{int(560 * app.scale)}")
+        places.remember(app, self, "debugclean", (int(860 * app.scale), int(560 * app.scale)))
         self.minsize(int(640 * app.scale), int(360 * app.scale))
         self.transient(app)
         f = ttk.Frame(self, padding=14)

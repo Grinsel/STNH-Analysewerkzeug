@@ -13,18 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-| Nr. | Punkt | Was | Stand |
-|---|---|---|---|
-| 1 | Fehler | Strg + F stürzt bei Emojis unter manchen Tk-Versionen ab; „Fehler:“ im Testplan landet unter „Richtig wäre“ | freigegeben, siehe Auftrag |
-| 2 | G50 | Testplan: Reich beim Einlesen, Anzeige „gespeichert“, „Alles wieder offen“, letzte Datei neu einlesen | freigegeben, siehe unten |
-| 3 | G4 | Grafikkarte, Treiber und Arbeitsspeicher, nur bei Grafikfehlern und Abstürzen | freigegeben, siehe unten |
-| 4 | G45 | Bericht aus dem ganzen Fall statt nur aus der letzten Antwort | freigegeben, siehe unten |
-| 5 | G43 | Aus einem Fall einen Vorschlag machen | freigegeben, siehe unten |
-| 6 | G42 | Vorschläge: Texte als Kasten und Einfügen mit F8, wie beim Bugreport | freigegeben, siehe unten |
-| 7 | G46 | Lokale KI und Claude ganz freiwillig | freigegeben, siehe unten |
-| 8 | C2 | Vorlagen je Fehlerart | freigegeben, siehe Auftrag |
-| 9 | D3 | Übersicht nach dem Spielen | freigegeben, siehe Auftrag |
-| 10 | G34 | Teile des Werkzeugs auf einen zweiten Monitor auslagern, Stufen 1 und 2 | freigegeben, siehe unten |
+Zurzeit nichts. Spock gibt neue Punkte frei.
 
 ### Später
 
@@ -129,6 +118,17 @@ Verworfenem immer mit Grund.
 | G48 + G49 | Alle Tabellen sortieren und per Buchstabe springen; Strg + F in jedem Textfeld | 1.50.0 |
 | G41 | „Meldungen“: Modell und Prüfer für die markierten Entwürfe wählen | 1.51.0 |
 | Kleinigkeiten | „Schon gemeldet?“ findet Namen in der Beschreibung; Einzahl; mehr Wörter für „fehlt“; Hinweis bei Modellen, die nicht nachsehen können | 1.51.1 |
+| Fehler | Strg + F ohne Absturz bei Emojis; „Fehler: …“ im Testplan mit eigenem Abschnitt „Fehler wäre“ | 1.51.2 |
+| G50 | Testplan: Reich für alle Punkte, „Gespeichert um …“, „Alles wieder offen“, letzte Datei neu einlesen | 1.52.0 |
+| G4 | Grafikkarte, Treiber und Arbeitsspeicher im Bericht, von selbst bei Abstürzen und Grafikfehlern | 1.53.0 |
+| G45 | Bericht aus dem ganzen Fall, mit Vorschau, Weggelassenem und Kennzeichnung von Vermutungen | 1.54.0 |
+| zusätzlich | Fehler behoben: Beim erneuten Öffnen eines Vorschlags ging sein erster Punkt verloren | 1.54.1 |
+| G43 | Aus einem Fall einen Vorschlag machen, mit oder ohne KI, mit Vorschau | 1.55.0 |
+| G42 | Vorschläge: Texte als Kasten, abschaltbar, Titel und Beitrag nacheinander mit F8 | 1.56.0 |
+| G46 | Lokale KI und Claude ganz freiwillig: keine verlorene Analyse ohne lokalen Prüfer, Bild an Claude, wenn ein Bildmodell fehlt | 1.57.0 |
+| C2 | Vorlagen je Fehlerart: nur die nötigen Felder, der Rest aufklappbar, passende Hinweise | 1.58.0 |
+| D3 | Übersicht nach dem Spielen: neue Log-Meldungen, letzter Spielstand, neue Screenshots, daraus ein Entwurf | 1.59.0 |
+| G34 | Zweiter Monitor, Stufen 1 und 2: Fenster merken sich ihren Platz, Texte im eigenen Fenster | 1.60.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

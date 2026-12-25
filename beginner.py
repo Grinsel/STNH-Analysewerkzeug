@@ -80,6 +80,8 @@ class BeginnerPage(ttk.Frame):
         row.pack(fill="x", pady=(8, 0))
         ttk.Label(row, text="Gespielt im", style="Head.TLabel").pack(side="left", padx=(0, 8))
         r.mode_box(row).pack(side="left")
+        ttk.Label(row, text="Art des Fehlers", style="Head.TLabel").pack(side="left", padx=(24, 8))
+        r.kind_box(row).pack(side="left")
         r.vars["game_mode"].trace_add("write", lambda *_: self._show_console())
         self.var_game_text = tk.StringVar()
         self._field(p, "Event-ID oder Text aus dem Spiel", self.var_game_text, "z. B. STH_borg.1007 oder die Überschrift des Fensters")
@@ -120,6 +122,16 @@ class BeginnerPage(ttk.Frame):
         ttk.Label(row, text="Betriebssystem:").pack(side="left", padx=(14, 4))
         self.cmb_system = ttk.Combobox(row, textvariable=r.vars["system"], width=30)
         self.cmb_system.pack(side="left")
+        row = ttk.Frame(p)
+        row.pack(fill="x", pady=(8, 0))
+        r.hw_box(row).pack(side="left", padx=(0, 8))
+        ttk.Label(row, text="Grafikkarte:").pack(side="left", padx=(0, 4))
+        self.cmb_gpu = ttk.Combobox(row, textvariable=r.vars["gpu"], width=60)
+        self.cmb_gpu.pack(side="left")
+        self.cmb_gpu.bind("<<ComboboxSelected>>", lambda e: r._chosen("gpu"))
+        ttk.Label(row, text="Arbeitsspeicher:").pack(side="left", padx=(14, 4))
+        ttk.Entry(row, textvariable=r.vars["ram"], width=8).pack(side="left")
+        r.var_hw.trace_add("write", lambda *_: app.mode == "anfaenger" and self.step == 2 and self.after_idle(self._show_report))
         self.lbl_light = ttk.Label(p, style="Head.TLabel")
         self.lbl_light.pack(anchor="w", pady=(10, 0))
         self.lbl_check = ttk.Label(p, style="Muted.TLabel", justify="left", wraplength=wrap)
@@ -127,7 +139,7 @@ class BeginnerPage(ttk.Frame):
         ttk.Label(p, text="So sieht der Beitrag aus", style="Head.TLabel").pack(anchor="w", pady=(10, 2))
         self.txt_prev = app._textbox(p, height=14)
         self.txt_prev.master.pack(fill="both", expand=True)
-        for key in ("empire", "year", "map", "system"):
+        for key in ("empire", "year", "map", "system", "gpu", "ram"):
             r.vars[key].trace_add("write", lambda *_: app.mode == "anfaenger" and self.step == 2 and self._show_report())
 
         # --- 4 Nach Discord
@@ -431,6 +443,7 @@ class BeginnerPage(ttk.Frame):
         r = self.app.report_page
         self.cmb_system.configure(values=r.combos["system"].cget("values"))
         r.preview()
+        self.cmb_gpu.configure(values=r.combos["gpu"].cget("values"))
         self.lbl_light.configure(text=r.lbl_light.cget("text"), foreground=r.lbl_light.cget("foreground"))
         self.lbl_check.configure(text=r.lbl_check.cget("text"))
         self.app._set_text(self.txt_prev, f"{r.var_full_title.get()}\n\n{r.txt_prev.get('1.0', 'end').strip()}")

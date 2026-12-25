@@ -4838,5 +4838,393 @@
  "Das Modell {} kann nicht selbst in den Dateien nachsehen, es kennt nur die Fundstellen. Darum geht der Fall danach an Claude.": {
   "en": "The model {} cannot look into the files itself, it only knows the places found. That is why the case goes to Claude afterwards.",
   "fi": "Malli {} ei voi itse katsoa tiedostoista, se tuntee vain löydetyt kohdat. Siksi tapaus menee sen jälkeen Claudelle."
+ },
+ "Fehler wäre:": {
+  "en": "This would be a bug:",
+  "fi": "Tämä olisi vika:"
+ },
+ "Fehler wäre": {
+  "en": "This would be a bug",
+  "fi": "Tämä olisi vika"
+ },
+ "Letzte Datei neu einlesen": {
+  "en": "Read last file again",
+  "fi": "Lue viimeisin tiedosto uudelleen"
+ },
+ "Reich …": {
+  "en": "Empire …",
+  "fi": "Valtakunta …"
+ },
+ "Alles wieder offen": {
+  "en": "Reopen all",
+  "fi": "Avaa kaikki uudelleen"
+ },
+ "Nicht gespeichert!": {
+  "en": "Not saved!",
+  "fi": "Ei tallennettu!"
+ },
+ "Gespeichert um {}": {
+  "en": "Saved at {}",
+  "fi": "Tallennettu klo {}"
+ },
+ "Gespeichert am {}": {
+  "en": "Saved on {}",
+  "fi": "Tallennettu {}"
+ },
+ "Es ist schon alles offen.": {
+  "en": "Everything is open already.",
+  "fi": "Kaikki on jo avoinna."
+ },
+ "Alles wieder offen. Der alte Stand mit Notizen liegt in {}.": {
+  "en": "Everything is open again. The old state with notes is in {}.",
+  "fi": "Kaikki on jälleen avoinna. Vanha tila muistiinpanoineen on tiedostossa {}."
+ },
+ "Reich eintragen": {
+  "en": "Enter empire",
+  "fi": "Syötä valtakunta"
+ },
+ "{} Punkte mit „{}“": {
+  "en": "{} items with “{}”",
+  "fi": "{} kohtaa, joissa ”{}”"
+ },
+ "{} Punkte ohne Reich": {
+  "en": "{} items without an empire",
+  "fi": "{} kohtaa ilman valtakuntaa"
+ },
+ "Für welche Punkte?": {
+  "en": "For which items?",
+  "fi": "Mille kohdille?"
+ },
+ "Eintragen": {
+  "en": "Enter",
+  "fi": "Syötä"
+ },
+ "So lassen": {
+  "en": "Leave as is",
+  "fi": "Jätä ennalleen"
+ },
+ "Alle Punkte wieder auf „offen“ stellen und ihre Notizen leeren? Betroffen: {}.\n\nDer jetzige Stand wird vorher gesichert. Schon angelegte Entwürfe bleiben, wie sie sind.": {
+  "en": "Set all items back to “open” and clear their notes? Affected: {}.\n\nThe current state is backed up first. Drafts already created stay as they are.",
+  "fi": "Palautetaanko kaikki kohdat tilaan ”avoinna” ja tyhjennetäänkö niiden muistiinpanot? Koskee: {}.\n\nNykyinen tila varmuuskopioidaan ensin. Jo luodut luonnokset pysyvät ennallaan."
+ },
+ "1 Punkt mit „{}“": {
+  "en": "1 item with “{}”",
+  "fi": "1 kohta, jossa ”{}”"
+ },
+ "1 Punkt ohne Reich": {
+  "en": "1 item without an empire",
+  "fi": "1 kohta ilman valtakuntaa"
+ },
+ "Reich eingetragen: {} ({}).": {
+  "en": "Empire entered: {} ({}).",
+  "fi": "Valtakunta syötetty: {} ({})."
+ },
+ "Reich entfernt ({}).": {
+  "en": "Empire removed ({}).",
+  "fi": "Valtakunta poistettu ({})."
+ },
+ "Grafikkarte": {
+  "en": "Graphics card",
+  "fi": "Näytönohjain"
+ },
+ "Arbeitsspeicher": {
+  "en": "RAM",
+  "fi": "Muisti"
+ },
+ "Grafikkarte:": {
+  "en": "Graphics card:",
+  "fi": "Näytönohjain:"
+ },
+ "Arbeitsspeicher:": {
+  "en": "RAM:",
+  "fi": "Muisti:"
+ },
+ "In den Bericht:": {
+  "en": "In the report:",
+  "fi": "Raporttiin:"
+ },
+ "Bei Abstürzen und Grafikfehlern von selbst angehakt": {
+  "en": "Ticked automatically for crashes and graphics bugs",
+  "fi": "Valitaan itsestään kaatumisissa ja grafiikkavirheissä"
+ },
+ "Grafikkarte fehlt. Hat der PC mehrere, bitte die wählen, auf der Stellaris läuft": {
+  "en": "Graphics card missing. If the PC has several, please choose the one Stellaris runs on",
+  "fi": "Näytönohjain puuttuu. Jos koneessa on useita, valitse se, jolla Stellaris toimii"
+ },
+ "Σ Aus dem ganzen Fall …": {
+  "en": "Σ From the whole case …",
+  "fi": "Σ Koko tapauksesta …"
+ },
+ "Eine KI fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, mit Vorschau": {
+  "en": "An AI summarises all rounds into title, problem, cause, fix and area, with a preview",
+  "fi": "Tekoäly tiivistää kaikki kierrokset otsikoksi, ongelmaksi, syyksi, korjaukseksi ja vastuualueeksi, esikatselun kera"
+ },
+ "Bericht aus dem ganzen Fall": {
+  "en": "Report from the whole case",
+  "fi": "Raportti koko tapauksesta"
+ },
+ "Alle Runden des Falls werden zu einem Bericht zusammengefasst, auf Englisch. Spätere Korrekturen zählen, Antworten an dich fallen weg. Übernommen wird erst, wenn du zustimmst.": {
+  "en": "All rounds of the case are summarised into one report, in English. Later corrections count, answers to you are left out. Nothing is applied until you agree.",
+  "fi": "Tapauksen kaikki kierrokset tiivistetään yhdeksi englanninkieliseksi raportiksi. Myöhemmät korjaukset ratkaisevat, sinulle annetut vastaukset jätetään pois. Mitään ei siirretä ennen hyväksyntääsi."
+ },
+ "🖥  Lokal zusammenfassen": {
+  "en": "🖥  Summarise locally",
+  "fi": "🖥  Tiivistä paikallisesti"
+ },
+ "☁  Mit Claude zusammenfassen": {
+  "en": "☁  Summarise with Claude",
+  "fi": "☁  Tiivistä Claudella"
+ },
+ "Angekreuztes übernehmen": {
+  "en": "Apply ticked items",
+  "fi": "Siirrä valitut"
+ },
+ "Weggelassen": {
+  "en": "Left out",
+  "fi": "Pois jätetty"
+ },
+ "Dieses Fenster gehört zu einem anderen Fall. Bitte dort öffnen.": {
+  "en": "This window belongs to another case. Please open it there.",
+  "fi": "Tämä ikkuna kuuluu toiseen tapaukseen. Avaa se siellä."
+ },
+ "Claude Code wurde nicht gefunden.": {
+  "en": "Claude Code was not found.",
+  "fi": "Claude Codea ei löytynyt."
+ },
+ "Es ist kein lokales Modell da. Läuft Ollama?": {
+  "en": "There is no local model. Is Ollama running?",
+  "fi": "Paikallista mallia ei ole. Onko Ollama käynnissä?"
+ },
+ "Die KI fasst zusammen …": {
+  "en": "The AI is summarising …",
+  "fi": "Tekoäly tiivistää …"
+ },
+ "Die Antwort hatte nicht die verlangte Form, sie steht unten. Bitte noch einmal versuchen.": {
+  "en": "The answer did not have the required form; it is shown below. Please try again.",
+  "fi": "Vastaus ei ollut vaaditussa muodossa, se näkyy alla. Yritä uudelleen."
+ },
+ "Bitte durchlesen. Übernommen wird nur, was angekreuzt ist.": {
+  "en": "Please read it through. Only ticked items are applied.",
+  "fi": "Lue läpi. Vain valitut kohdat siirretään."
+ },
+ "Steht schon so da.": {
+  "en": "Already there.",
+  "fi": "On jo paikallaan."
+ },
+ "Ankreuzen ersetzt: {}": {
+  "en": "Ticking replaces: {}",
+  "fi": "Valinta korvaa: {}"
+ },
+ "Es ist nichts angekreuzt.": {
+  "en": "Nothing is ticked.",
+  "fi": "Mitään ei ole valittu."
+ },
+ "Den Fall dazu gibt es nicht mehr.": {
+  "en": "The case for this no longer exists.",
+  "fi": "Tapausta ei enää ole."
+ },
+ "In ein Feld wurde inzwischen getippt. Bitte neu ankreuzen, wenn es ersetzt werden soll.": {
+  "en": "Something was typed into a field in the meantime. Please tick it again if it should be replaced.",
+  "fi": "Kenttään on sillä välin kirjoitettu. Valitse se uudelleen, jos se korvataan."
+ },
+ "Runde {} war zu lang und wurde gekürzt.": {
+  "en": "Round {} was too long and was shortened.",
+  "fi": "Kierros {} oli liian pitkä ja sitä lyhennettiin."
+ },
+ "Bericht aus dem ganzen Fall übernommen. Bitte gegenlesen.": {
+  "en": "Report from the whole case applied. Please proofread it.",
+  "fi": "Raportti koko tapauksesta siirretty. Tarkista se."
+ },
+ "In diesem Fall steht noch nichts.": {
+  "en": "There is nothing in this case yet.",
+  "fi": "Tässä tapauksessa ei ole vielä mitään."
+ },
+ "Ursache und Lösung aus Runde {}: überholt durch Runde {}.": {
+  "en": "Cause and fix from round {}: replaced by round {}.",
+  "fi": "Kierroksen {} syy ja korjaus: korvattu kierroksella {}."
+ },
+ "⚠ Steht nicht im Fall: {}": {
+  "en": "⚠ Not in the case: {}",
+  "fi": "⚠ Ei esiinny tapauksessa: {}"
+ },
+ "Vorschlag aus diesem Fall": {
+  "en": "Suggestion from this case",
+  "fi": "Ehdotus tästä tapauksesta"
+ },
+ "💡 Aus diesem Fall …": {
+  "en": "💡 From this case …",
+  "fi": "💡 Tästä tapauksesta …"
+ },
+ "↗ Vorschlag dazu öffnen": {
+  "en": "↗ Open its suggestion",
+  "fi": "↗ Avaa siihen liittyvä ehdotus"
+ },
+ "Kein Fehler, sondern eine Idee? Beschreibung, Analyse und Rückfragen werden auf die drei Felder des Vorschlags verteilt, mit KI auf Englisch. Der Fall bleibt erhalten und verweist danach auf den Vorschlag.": {
+  "en": "Not a bug but an idea? Description, analysis and follow-up questions are spread over the three fields of the suggestion, with AI in English. The case is kept and then refers to the suggestion.",
+  "fi": "Ei vika vaan idea? Kuvaus, analyysi ja lisäkysymykset jaetaan ehdotuksen kolmeen kenttään, tekoälyllä englanniksi. Tapaus säilyy ja viittaa sen jälkeen ehdotukseen."
+ },
+ "Ohne KI: Texte übernehmen": {
+  "en": "Without AI: take the texts",
+  "fi": "Ilman tekoälyä: siirrä tekstit"
+ },
+ "Texte übernommen, wie sie sind. Bitte auf Englisch umschreiben, der Kanal ist englisch.": {
+  "en": "Texts taken over as they are. Please rewrite them in English; the channel is English.",
+  "fi": "Tekstit siirretty sellaisinaan. Kirjoita ne englanniksi, kanava on englanninkielinen."
+ },
+ "⚠ Lokale Modelle verwechseln leicht ähnliche Namen. Bitte mit dem Fall vergleichen.": {
+  "en": "⚠ Local models easily mix up similar names. Please compare with the case.",
+  "fi": "⚠ Paikalliset mallit sekoittavat helposti samankaltaisia nimiä. Vertaa tapaukseen."
+ },
+ "Texte als Kasten": {
+  "en": "Texts as boxes",
+  "fi": "Tekstit laatikoina"
+ },
+ "✓ Alles kopiert – jetzt den Link zum Beitrag eintragen": {
+  "en": "✓ Everything copied – now enter the link to the post",
+  "fi": "✓ Kaikki kopioitu – syötä nyt linkki viestiin"
+ },
+ "Letzter Schritt – danach unten den Link eintragen": {
+  "en": "Last step – then enter the link below",
+  "fi": "Viimeinen vaihe – syötä sitten linkki alle"
+ },
+ "Bild angehängt. Ein lokales Bildmodell gibt es nicht: „Bild lesen“ gibt das Bild an Claude, „Mit Claude analysieren“ nimmt es ohnehin mit.": {
+  "en": "Picture attached. There is no local vision model: “Read picture” gives the picture to Claude, “Analyse with Claude” includes it anyway.",
+  "fi": "Kuva liitetty. Paikallista kuvamallia ei ole: ”Lue kuva” antaa kuvan Claudelle, ”Analysoi Claudella” ottaa sen joka tapauksessa mukaan."
+ },
+ "Claude liest das Bild …": {
+  "en": "Claude is reading the picture …",
+  "fi": "Claude lukee kuvaa …"
+ },
+ "Es ist kein lokales Modell da. Läuft Ollama? Mit Claude geht die Analyse auch ohne.": {
+  "en": "There is no local model. Is Ollama running? With Claude the analysis works without it.",
+  "fi": "Paikallista mallia ei ole. Onko Ollama käynnissä? Claudella analyysi onnistuu ilmankin."
+ },
+ "Ohne Gegenprüfung: Es ist kein lokales Modell da. Soll geprüft werden, wähle als Prüfer Claude.": {
+  "en": "No cross-check: there is no local model. If you want a check, choose Claude as the checker.",
+  "fi": "Ei ristiintarkistusta: paikallista mallia ei ole. Jos haluat tarkistuksen, valitse tarkistajaksi Claude."
+ },
+ "Ohne Gegenprüfung: Die lokale KI antwortet nicht ({}).": {
+  "en": "No cross-check: the local AI does not answer ({}).",
+  "fi": "Ei ristiintarkistusta: paikallinen tekoäly ei vastaa ({})."
+ },
+ "alle Felder": {
+  "en": "all fields",
+  "fi": "kaikki kentät"
+ },
+ "Art des Fehlers:": {
+  "en": "Kind of bug:",
+  "fi": "Vian laji:"
+ },
+ "Art des Fehlers": {
+  "en": "Kind of bug",
+  "fi": "Vian laji"
+ },
+ "Absturz": {
+  "en": "Crash",
+  "fi": "Kaatuminen"
+ },
+ "Balance": {
+  "en": "Balance",
+  "fi": "Tasapaino"
+ },
+ "Grafik": {
+  "en": "Graphics",
+  "fi": "Grafiikka"
+ },
+ "▸ Weitere Felder ({})": {
+  "en": "▸ More fields ({})",
+  "fi": "▸ Lisää kenttiä ({})"
+ },
+ "▾ Weniger Felder": {
+  "en": "▾ Fewer fields",
+  "fi": "▾ Vähemmän kenttiä"
+ },
+ "error.log fehlt": {
+  "en": "error.log missing",
+  "fi": "error.log puuttuu"
+ },
+ "Nach dem Spielen": {
+  "en": "After playing",
+  "fi": "Pelaamisen jälkeen"
+ },
+ "Stellaris ist beendet. Gespielt: {} h {} min.": {
+  "en": "Stellaris has closed. Played: {} h {} min.",
+  "fi": "Stellaris on suljettu. Pelattu: {} h {} min."
+ },
+ "→ Entwurf anlegen": {
+  "en": "→ Create draft",
+  "fi": "→ Luo luonnos"
+ },
+ "Nach dem Spielen zeigen": {
+  "en": "Show after playing",
+  "fi": "Näytä pelaamisen jälkeen"
+ },
+ "Letzter Spielstand:": {
+  "en": "Last savegame:",
+  "fi": "Viimeisin tallennus:"
+ },
+ "Neue Screenshots:": {
+  "en": "New screenshots:",
+  "fi": "Uudet kuvakaappaukset:"
+ },
+ "… und {} ältere": {
+  "en": "… and {} older ones",
+  "fi": "… ja {} vanhempaa"
+ },
+ "error.log: erste Auswertung. Ab der nächsten Partie zeigt das Werkzeug, was neu ist.": {
+  "en": "error.log: first evaluation. From the next game on, the tool shows what is new.",
+  "fi": "error.log: ensimmäinen tarkistus. Seuraavasta pelistä alkaen työkalu näyttää, mikä on uutta."
+ },
+ "error.log: keine neuen Meldungen.": {
+  "en": "error.log: no new messages.",
+  "fi": "error.log: ei uusia viestejä."
+ },
+ "error.log: {} neue Meldungen. Markierte kommen in den Entwurf (Strg + Klick für mehrere).": {
+  "en": "error.log: {} new messages. Selected ones go into the draft (Ctrl + click for several).",
+  "fi": "error.log: {} uutta viestiä. Valitut tulevat luonnokseen (Ctrl + napsautus useille)."
+ },
+ "Es ist nichts ausgewählt.": {
+  "en": "Nothing is selected.",
+  "fi": "Mitään ei ole valittu."
+ },
+ "Entwurf angelegt. Er steht oben in „Meldungen“.": {
+  "en": "Draft created. It is at the top of “Reports”.",
+  "fi": "Luonnos luotu. Se on ylimpänä kohdassa ”Ilmoitukset”."
+ },
+ "Entwurf angelegt. Er steht oben in „Meldungen“. Nicht kopiert: {}": {
+  "en": "Draft created. It is at the top of “Reports”. Not copied: {}",
+  "fi": "Luonnos luotu. Se on ylimpänä kohdassa ”Ilmoitukset”. Ei kopioitu: {}"
+ },
+ "Nach dem Spielen: nichts Neues, kein Spielstand und keine Screenshots seit dem Start.": {
+  "en": "After playing: nothing new, no savegame and no screenshots since the start.",
+  "fi": "Pelaamisen jälkeen: ei uutta, ei tallennusta eikä kuvakaappauksia aloituksen jälkeen."
+ },
+ "Stellaris ist beendet.": {
+  "en": "Stellaris has closed.",
+  "fi": "Stellaris on suljettu."
+ },
+ "Übersicht nach dem Spielen nicht möglich: {}": {
+  "en": "Overview after playing not possible: {}",
+  "fi": "Yhteenveto pelaamisen jälkeen ei onnistu: {}"
+ },
+ "Nach dem Spielen am": {
+  "en": "After playing on",
+  "fi": "Pelaamisen jälkeen"
+ },
+ "Neu im error.log:": {
+  "en": "New in error.log:",
+  "fi": "Uutta tiedostossa error.log:"
+ },
+ "Nach dem Beenden von Stellaris eine Übersicht zeigen": {
+  "en": "Show an overview after closing Stellaris",
+  "fi": "Näytä yhteenveto Stellariksen sulkemisen jälkeen"
+ },
+ "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor": {
+  "en": "Show this text in its own window, for example on the second monitor",
+  "fi": "Näytä tämä teksti omassa ikkunassa, esimerkiksi toisella näytöllä"
+ },
+ "Ein eigenes Fenster gibt es für „Fundstellen“, „KI-Analyse“ und die anderen Texte.": {
+  "en": "A separate window is available for “Places found”, “AI analysis” and the other texts.",
+  "fi": "Oma ikkuna on saatavilla löydetyille kohdille, tekoälyn analyysille ja muille teksteille."
  }
 }

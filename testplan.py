@@ -3,8 +3,8 @@ Testplan: Was ist in diesem Durchgang noch zu prüfen? Eigenes Fenster, zum Beis
 
   parse / merge   Textliste einlesen („[ ] 1.2 Handel“, darunter eingerückt die Beschreibung), Stand und Notizen bleiben dabei erhalten
   Plan            die Punkte in testplan.json, jede Änderung wird sofort gespeichert
-  place           gemerkte Lage des Fensters, oder der Hauptmonitor, wenn der Monitor fehlt
   draft           Entwurf aus einem Punkt mit Fehler
+  guess           Reich, um das es in einer Liste geht
   Window          Liste nach Reich, darunter Schritte, was richtig wäre, Notiz und große Knöpfe
 """
 from __future__ import annotations
@@ -23,18 +23,23 @@ import cases as cs
 import report as rp
 import winhelp
 from lang import tr
+from places import place
 from tips import tip
 
 OPEN, OK, BUG, SKIP, LATER = "offen", "ok", "fehler", "nicht", "später"
 STATES = {OPEN: "offen", OK: "✓ in Ordnung", BUG: "✗ Fehler", SKIP: "– nicht prüfbar", LATER: "⏳ später"}
 TODO = (OPEN, LATER)
 NO_EMPIRE = "Ohne Reich"
-FIELDS = ("no", "title", "empire", "steps", "expect")
+FIELDS = ("no", "title", "empire", "steps", "expect", "wrong")
 
 POINT = re.compile(r"\s*[-*•]?\s*\[([ xX])\]\s*(.*)")
 NUMBER = re.compile(r"((?:[A-Za-z]{1,2})?\d+(?:\.\d+)*[a-z]?)[.):]?\s+(.+)")
-KEY = re.compile(r"(Richtig(?: wäre)?|Erwartet|Reich|Notiz)\s*:\s*(.*)", re.I)
+KEY = re.compile(r"(Richtig(?: wäre)?|Erwartet|Fehler(?: wäre)?|Falsch(?: wäre)?|Reich|Notiz)\s*:\s*(.*)", re.I)
+WRONG = re.compile(r"^\s*(?:Fehler|Falsch)(?: wäre)?\s*:\s*", re.I | re.M)
 RULE = re.compile(r"[=\-_*~#\s]*")
+EMPIRES = re.compile(r"(?<!\w)(Undine|Borg|Föderation|Federation|Klingon\w*|Romulan\w*|Cardassia\w*|Dominion|Ferengi|Bajor\w*|Breen|Tholian\w*|Gorn|Andoria\w*|"
+                     r"Vulkani\w*|Vulcan\w*|Tellarit\w*|Trill|Hirogen|Krenim|Vidiia\w*|Kazon|Voth|Talaxia\w*|Haakonia\w*|Suliban|Xindi|Terran\w*|Orion\w*|Nausicaa\w*|"
+                     r"Tzenkethi|Talaria\w*|Sheliak|Son'a|Remaner|Reman\w*)(?!\w)", re.I)
 
 
 # --------------------------------------------------------------------------
@@ -62,12 +67,12 @@ def parse(text: str) -> tuple[list[dict], dict[str, str]]:
             close()
             n = NUMBER.fullmatch(m.group(2).strip())
             now = {"no": n.group(1) if n else "", "title": n.group(2).strip() if n else m.group(2).strip(), "empire": "", "head": head, "steps": "", "expect": "",
-                   "note": "", "state": OPEN if m.group(1) == " " else OK}
+                   "wrong": "", "note": "", "state": OPEN if m.group(1) == " " else OK}
             points.append(now)
             key = "steps"
         elif now is not None and line and raw[0] == " ":
             if k := KEY.fullmatch(line):
-                key = {"r": "expect", "e": "expect", "n": "note"}[k.group(1)[0].lower()] if k.group(1).lower() != "reich" else "empire"
+                key = {"r": "expect", "e": "expect", "f": "wrong", "n": "note"}[k.group(1)[0].lower()] if k.group(1).lower() != "reich" else "empire"
                 line = k.group(2)
             if key == "empire":
                 now["empire"], key = line, "steps"
@@ -86,6 +91,20 @@ def _loud(line: str) -> bool:
     """Sieht die Zeile nach einer Überschrift aus?"""
     s = line.strip()
     return s.startswith(("#", "=")) or s.endswith(":") or (s.isupper() and len(s) > 3)
+
+
+def guess(points: list[dict], texts: dict[str, str], name: str = "") -> str:
+    """Reich, um das es in der Liste geht, nur als Vorschlag. Dateiname und Überschriften zählen mehr als das, was in den Schritten vorkommt."""
+    own = [p["empire"] for p in points if p["empire"]]
+    if own:
+        return max(dict.fromkeys(own), key=own.count)
+    votes: dict[str, int] = {}
+    heads = {p["head"] for p in points} | set(texts)
+    for text, weight in ((name.replace("_", " "), 20), ("\n".join((*sorted(heads), *texts.values())), 5), ("\n".join(f"{p['title']}\n{p['steps']}" for p in points), 1)):
+        for word in EMPIRES.findall(text):
+            word = word[0].upper() + word[1:].lower()
+            votes[word] = votes.get(word, 0) + weight
+    return max(votes, key=votes.get, default="")
 
 
 def read_text(path: Path) -> str:
@@ -112,6 +131,9 @@ class Plan:
             try:
                 d = json.loads(self.file.read_text(encoding="utf-8"))
                 self.points = [{k: str(p.get(k) or "") for k in (*FIELDS, "head", "note", "state", "when", "case", "made", "id")} for p in d["points"]]
+                for p, raw in zip(self.points, d["points"]):
+                    if "wrong" not in raw and (m := WRONG.search(p["expect"])):      # bis 1.51.1 stand „Fehler: …“ mit unter „Richtig wäre“
+                        p["expect"], p["wrong"] = p["expect"][:m.start()].strip(), p["expect"][m.end():].strip()
                 self.texts = {str(k): str(v) for k, v in d.get("texts", {}).items()}
             except (OSError, ValueError, KeyError, TypeError, AttributeError):
                 keep = self.file.with_name(f"testplan_defekt_{time.strftime('%Y%m%d_%H%M%S')}.json")
@@ -156,7 +178,7 @@ class Plan:
                 have[same(p)] = self.add(**p)
                 new += 1
                 continue
-            fresh = {k: p[k] for k in ("empire", "head", "steps", "expect") if p[k]}
+            fresh = {k: p[k] for k in ("empire", "head", "steps", "expect", "wrong") if p[k]}
             if any(old[k] != v for k, v in fresh.items()):
                 old.update(fresh)
                 changed += 1
@@ -164,13 +186,40 @@ class Plan:
         self.save()
         return new, changed
 
+    @staticmethod
+    def group(p: dict) -> str:
+        """Name der Gruppe: Reich und Überschrift. Steht das Reich schon in der Überschrift, genügt sie."""
+        a, b = p["empire"], p["head"]
+        return f"{a} · {b}" if a and b and a.lower() not in b.lower() else b or a or NO_EMPIRE
+
     def groups(self) -> list[tuple[str, list[dict]]]:
-        """Nach Reich, ohne Reich nach Überschrift, in der Reihenfolge der Liste. „Ohne Reich“ steht am Ende."""
-        out: dict[str, list[dict]] = {t: [] for t in self.texts}
+        """Nach Reich, darin nach Überschrift, in der Reihenfolge der Liste. „Ohne Reich“ steht am Ende."""
+        out, empires = {}, list(dict.fromkeys(p["empire"] or p["head"] for p in self.points))
+        for p in sorted(self.points, key=lambda p: empires.index(p["empire"] or p["head"])):
+            out.setdefault(self.group(p), []).append(p)
+        used = {p["head"] for p in self.points}
+        out |= {t: [] for t in self.texts if t not in used and t not in out}
+        return sorted(out.items(), key=lambda g: g[0] == NO_EMPIRE)
+
+    def text(self, group: str) -> str:
+        """Freier Text zu einer Gruppe."""
+        return self.texts.get(next((p["head"] for p in self.points if self.group(p) == group), group), "")
+
+    def set_empire(self, old: str, new: str) -> int:
+        """Alle Punkte mit diesem Reich (leer = ohne) umstellen."""
+        hit = [p for p in self.points if p["empire"] == old]
+        for p in hit:
+            p["empire"] = new
+        return len(hit)
+
+    def reopen(self) -> str:
+        """Alles wieder offen, ohne Notizen und ohne Verweis auf die alten Entwürfe. Vorher wird der Stand gesichert; Ergebnis: Name dieser Datei."""
+        keep = self.file.with_name(f"testplan_{time.strftime('%Y%m%d_%H%M%S')}.json")
+        caseflow.write(keep, {"points": self.points, "texts": self.texts})
         for p in self.points:
-            out.setdefault(p["empire"] or p["head"] or NO_EMPIRE, []).append(p)
-        order = {n: i for i, n in enumerate(dict.fromkeys(p["empire"] or p["head"] or NO_EMPIRE for p in self.points))}
-        return sorted(out.items(), key=lambda g: (g[0] == NO_EMPIRE, order.get(g[0], len(order))))
+            p.update(state=OPEN, note="", when="", case="", made="")
+        self.save()
+        return keep.name
 
     def next_after(self, pid: str) -> str:
         """Nächster offener Punkt in der gezeigten Reihenfolge, danach wieder von vorn, zuletzt die auf später gelegten."""
@@ -187,6 +236,7 @@ class Plan:
 def describe(p: dict) -> str:
     """Beschreibung für die Fehlersuche."""
     return "\n".join(x for x in (f"Testpunkt {p['no']} {p['title']}".replace("  ", " "), p["steps"], f"Richtig wäre: {p['expect']}" if p["expect"] else "",
+                                 f"Fehler wäre: {p['wrong']}" if p["wrong"] else "",
                                  f"Im Spiel: {p['note']}" if p["note"] else "") if x)
 
 
@@ -194,25 +244,6 @@ def draft(p: dict, when: str, version: str, game: str, edition: str, system: str
     return {"when": when, "title": p["title"], "desc": describe(p), "status": "Entwurf",
             "bugreport": {"edition": edition, "vars": {"title": p["title"][:90], "mod_version": version, "game_version": game, "empire": p["empire"], "system": system},
                           "txt": {}}}
-
-
-# --------------------------------------------------------------------------
-# Lage des Fensters
-# --------------------------------------------------------------------------
-
-def place(geometry: str, monitors: list, size: tuple[int, int]) -> str:
-    """Gemerkte Lage, wenn die Titelleiste dort noch auf einem Monitor zu sehen ist, sonst mitten auf dem Hauptmonitor."""
-    m = re.fullmatch(r"(\d+)x(\d+)\+(-?\d+)\+(-?\d+)", geometry or "")
-    w, h = (int(m.group(1)), int(m.group(2))) if m else size
-    if m:
-        x, y = int(m.group(3)), int(m.group(4))
-        if not monitors or any(a <= x + w // 2 < c and b - 10 <= y < d - 40 for a, b, c, d, _ in monitors):
-            return geometry
-    if not monitors:
-        return f"{w}x{h}"
-    a, b, c, d, _ = monitors[0]
-    w, h = min(w, c - a), min(h, d - b - 40)
-    return f"{w}x{h}+{a + (c - a - w) // 2}+{b + (d - b - 40 - h) // 2}"
 
 
 # --------------------------------------------------------------------------
@@ -231,7 +262,7 @@ class Window(tk.Toplevel):
         self.now, self._job, self._filling = "", None, False
         self.title("Testplan")
         s = app.scale
-        self.minsize(int(540 * s), int(640 * s))
+        self.minsize(int(540 * s), int(690 * s))
         geo = app.cfg.get("testplan_window", "")
         self.geometry(place(geo, winhelp.monitors(), (int(760 * s), int(900 * s))))
         if app.cfg.get("testplan_zoomed") and place(geo, winhelp.monitors(), (1, 1)) == geo:
@@ -246,8 +277,15 @@ class Window(tk.Toplevel):
         ttk.Checkbutton(top, text="Immer im Vordergrund", variable=self.var_top, command=self.set_top).pack(side="left")
         self.var_todo = tk.BooleanVar(value=bool(app.cfg.get("testplan_todo")))
         ttk.Checkbutton(top, text="Nur offene", variable=self.var_todo, command=self.todo_only).pack(side="left", padx=12)
-        ttk.Button(top, text="Aus Datei …", command=self.read_file).pack(side="right")
+        ttk.Button(top, text="Aus Datei …", command=self.choose_file).pack(side="right")
         ttk.Button(top, text="＋ Punkt", command=lambda: Edit(self, None)).pack(side="right", padx=6)
+
+        more = ttk.Frame(f)
+        more.pack(fill="x", pady=(0, 8))
+        self.btn_last = ttk.Button(more, text="Letzte Datei neu einlesen", command=lambda: self.read_file(Path(app.cfg["testplan_file"])))
+        self.btn_last.pack(side="right")
+        ttk.Button(more, text="Reich …", command=lambda: self.plan.points and Empire(self)).pack(side="right", padx=6)
+        ttk.Button(more, text="Alles wieder offen", command=self.reopen).pack(side="left")
 
         low = ttk.Frame(f)                                   # von unten nach oben, damit die Knöpfe auch in kleinen Fenstern bleiben
         low.pack(side="bottom", fill="x", pady=(10, 0))
@@ -260,7 +298,11 @@ class Window(tk.Toplevel):
         ttk.Label(f, textvariable=self.var_info, style="Muted.TLabel").pack(side="bottom", anchor="w", pady=(6, 0))
         self.note = app._textbox(f, height=3, mono=False)
         self.note.master.pack(side="bottom", fill="x")
-        ttk.Label(f, text="Notiz", style="Head.TLabel").pack(side="bottom", anchor="w", pady=(8, 2))
+        line = ttk.Frame(f)
+        line.pack(side="bottom", fill="x", pady=(8, 2))
+        ttk.Label(line, text="Notiz", style="Head.TLabel").pack(side="left")
+        self.lbl_saved = ttk.Label(line, style="Muted.TLabel")
+        self.lbl_saved.pack(side="right")
         self.note.bind("<<Modified>>", self._typed)
 
         pan = ttk.PanedWindow(f, orient="vertical")
@@ -291,6 +333,7 @@ class Window(tk.Toplevel):
         self.set_top()
         app.apply_theme()
         self.fill()
+        self.show_saved()
         self.after(600, self._settled)
         if plan.broken:
             self.var_info.set(f"testplan.json war nicht lesbar und liegt jetzt als {plan.broken} daneben. Es geht mit einer leeren Liste weiter.")
@@ -350,6 +393,7 @@ class Window(tk.Toplevel):
             self.tree.see(want)
         else:
             self.show("")
+        self.btn_last.configure(state="normal" if self.app.cfg.get("testplan_file") else "disabled")
         done = sum(p["state"] not in TODO for p in self.plan.points)
         self.var_info.set(f"{done} von {len(self.plan.points)} geprüft, {sum(p['state'] == BUG for p in self.plan.points)} mit Fehler." if self.plan.points else
                           "Noch leer. Trage einen Punkt ein oder lies eine Textdatei ein, zum Beispiel mit Zeilen wie „[ ] 1.2 Handel“.")
@@ -369,13 +413,14 @@ class Window(tk.Toplevel):
         """Punkt zeigen, oder den freien Text einer Überschrift."""
         p = self.plan.get(pid)
         self.now = pid if p else ""
-        text = self.plan.texts.get(self.tree.item(pid, "text"), "") if pid and not p else ""
+        text = self.plan.text(self.tree.item(pid, "text")) if pid and not p else ""
         self.lbl.configure(text=self.name(p) if p else self.tree.set(pid, "title") if pid else "")
         self.txt.configure(state="normal")
         self.app._set_text(self.txt, p["steps"] if p else text)
-        if p and p["expect"]:
-            self.txt.insert("end", ("\n" if p["steps"] else "") + tr("Richtig wäre:") + "\n", "right")
-            self.txt.insert("end", p["expect"])
+        for k, head in (("expect", "Richtig wäre:"), ("wrong", "Fehler wäre:")):
+            if p and p[k]:
+                self.txt.insert("end", ("\n" if self.txt.get("1.0", "end-1c") else "") + tr(head) + "\n", "right")
+                self.txt.insert("end", p[k])
         self.txt.configure(state="disabled")
         self._filling = True
         self.note.configure(state="normal")
@@ -413,11 +458,29 @@ class Window(tk.Toplevel):
             self._note_to_case(p)
             self.save()
 
-    def save(self):
+    def save(self) -> bool:
         try:
             self.plan.save()
         except OSError as exc:
-            self.var_info.set(f"Der Testplan ließ sich nicht speichern: {exc}")
+            self.failed(exc)
+            return False
+        self.show_saved()
+        return True
+
+    def failed(self, exc: OSError):
+        self.lbl_saved.configure(text="Nicht gespeichert!", foreground=self.app.pal["bad"])
+        self.var_info.set(f"Der Testplan ließ sich nicht speichern: {exc}")
+
+    def show_saved(self):
+        """Wann der Stand zuletzt gespeichert wurde. Das geschieht nach jeder Änderung von selbst."""
+        try:
+            at = time.localtime(self.plan.file.stat().st_mtime)
+        except OSError:
+            self.lbl_saved.configure(text="")
+            return
+        today = time.strftime("%Y%m%d", at) == time.strftime("%Y%m%d")
+        self.lbl_saved.configure(text=f"Gespeichert um {time.strftime('%H:%M', at)}" if today else f"Gespeichert am {time.strftime('%d.%m. %H:%M', at)}",
+                                 foreground=self.app.pal["muted"])
 
     # ---------- Knöpfe ----------
     def answer(self, state: str):
@@ -537,12 +600,14 @@ class Window(tk.Toplevel):
             app.deiconify()
         app.lift()
 
-    def read_file(self):
+    def choose_file(self):
         f = filedialog.askopenfilename(parent=self, title="Textdatei mit Testpunkten", filetypes=[("Textdateien", "*.txt *.md"), ("Alle", "*.*")])
-        if not f:
-            return
+        if f:
+            self.read_file(Path(f))
+
+    def read_file(self, f: Path):
         try:
-            points, texts = parse(read_text(Path(f)))
+            points, texts = parse(read_text(f))
         except OSError as exc:
             self.var_info.set(f"Datei nicht lesbar: {exc}")
             return
@@ -550,9 +615,40 @@ class Window(tk.Toplevel):
             messagebox.showinfo("Testplan", "In der Datei steht kein Testpunkt. Ein Punkt ist eine Zeile wie „[ ] 1.2 Handel“, darunter eingerückt die Beschreibung.", parent=self)
             return
         self.keep_note()
-        new, changed = self.plan.merge(points, texts)
+        try:
+            new, changed = self.plan.merge(points, texts)
+        except OSError as exc:
+            self.fill()
+            self.failed(exc)
+            return
+        self._option("testplan_file", str(f))
         self.fill()
-        self.var_info.set(f"{Path(f).name}: {new} neu, {changed} geändert, {len(points) - new - changed} unverändert. Stand und Notizen bleiben.")
+        self.show_saved()
+        if new and any(not p["empire"] for p in points):
+            Empire(self)
+        self.var_info.set(f"{f.name}: {new} neu, {changed} geändert, {len(points) - new - changed} unverändert. Stand und Notizen bleiben.")
+
+    def reopen(self):
+        """Neuer Durchgang mit derselben Liste."""
+        n = sum(p["state"] != OPEN or bool(p["note"]) for p in self.plan.points)
+        if not n:
+            self.var_info.set("Es ist schon alles offen.")
+            return
+        if not messagebox.askyesno("Testplan", f"Alle Punkte wieder auf „offen“ stellen und ihre Notizen leeren? Betroffen: {n}.\n\nDer jetzige Stand wird vorher gesichert. Schon angelegte Entwürfe "
+                                   "bleiben, wie sie sind.", parent=self, icon="warning", default="no"):
+            return
+        self.keep_note()
+        try:
+            name = self.plan.reopen()
+        except OSError as exc:
+            self.fill()
+            self.failed(exc)
+            return
+        self.now = ""
+        self.app.activity.note("Testplan", f"alles wieder offen, gesichert als {name}")
+        self.fill()
+        self.show_saved()
+        self.var_info.set(f"Alles wieder offen. Der alte Stand mit Notizen liegt in {name}.")
 
     def remove(self):
         p = self.plan.get(self.now)
@@ -562,6 +658,47 @@ class Window(tk.Toplevel):
             self.now = ""
             self.save()
             self.fill(nxt)
+
+
+class Empire(tk.Toplevel):
+    """Reich für viele Punkte auf einmal: für alle ohne eigenes, oder ein schon eingetragenes berichtigen."""
+
+    def __init__(self, win: Window):
+        super().__init__(win)
+        app, plan, self.win = win.app, win.plan, win
+        self.title("Reich eintragen")
+        self.transient(win)
+        self.attributes("-topmost", win.var_top.get())
+        self.geometry(f"+{win.winfo_rootx() + 40}+{win.winfo_rooty() + 60}")
+        self.resizable(False, False)
+        f = ttk.Frame(self, padding=14)
+        f.pack(fill="both", expand=True)
+        have = [p["empire"] for p in plan.points]
+        self.known = sorted(dict.fromkeys(have), key=bool)       # ohne Reich zuerst
+        say = lambda e, n: tr(f"{n} Punkte mit „{e}“" if n > 1 else f"1 Punkt mit „{e}“") if e else tr(f"{n} Punkte ohne Reich" if n > 1 else "1 Punkt ohne Reich")
+        ttk.Label(f, text="Für welche Punkte?", style="Head.TLabel").pack(anchor="w", pady=(0, 2))
+        self.cmb = ttk.Combobox(f, values=[say(e, have.count(e)) for e in self.known], state="readonly", width=44)
+        self.cmb.current(0)
+        self.cmb.pack(fill="x")
+        ttk.Label(f, text="Reich", style="Head.TLabel").pack(anchor="w", pady=(10, 2))
+        self.var = tk.StringVar(self, guess(plan.points, plan.texts, Path(app.cfg.get("testplan_file") or "").stem))
+        entry = ttk.Combobox(f, textvariable=self.var, values=[e for e in self.known if e])
+        entry.pack(fill="x")
+        entry.focus_set()
+        row = ttk.Frame(f)
+        row.pack(fill="x", pady=(14, 0))
+        ttk.Button(row, text="Eintragen", style="Touch.TButton", command=self.save).pack(side="right")
+        ttk.Button(row, text="So lassen", style="Touch.TButton", command=self.destroy).pack(side="right", padx=8)
+        app.apply_theme()
+
+    def save(self):
+        win, old, new = self.win, self.known[self.cmb.current()], self.var.get().strip()
+        self.destroy()
+        win.keep_note()
+        n = win.plan.set_empire(old, new)
+        if win.save():
+            win.fill()
+            win.var_info.set(f"Reich eingetragen: {new} ({n})." if new else f"Reich entfernt ({n}).")
 
 
 class Edit(tk.Toplevel):
@@ -574,7 +711,7 @@ class Edit(tk.Toplevel):
         self.transient(win)
         self.attributes("-topmost", win.var_top.get())
         s = app.scale
-        self.geometry(f"{int(560 * s)}x{int(560 * s)}+{win.winfo_rootx() + 40}+{win.winfo_rooty() + 40}")
+        self.geometry(f"{int(560 * s)}x{int(660 * s)}+{win.winfo_rootx() + 40}+{win.winfo_rooty() + 40}")
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
         row = ttk.Frame(f)
@@ -582,7 +719,7 @@ class Edit(tk.Toplevel):
         ttk.Button(row, text="Speichern", style="Touch.TButton", command=self.save).pack(side="right")
         ttk.Button(row, text="Abbrechen", style="Touch.TButton", command=self.destroy).pack(side="right", padx=8)
         now = win.plan.get(win.now)
-        have = point or {"no": "", "title": "", "empire": now["empire"] if now else "", "steps": "", "expect": ""}
+        have = point or {"no": "", "title": "", "empire": now["empire"] if now else "", "steps": "", "expect": "", "wrong": ""}
         self.vars = {k: tk.StringVar(value=have[k]) for k in ("no", "title", "empire")}
         for k, text in (("no", "Nummer (freiwillig)"), ("title", "Was ist zu prüfen?"), ("empire", "Reich")):
             ttk.Label(f, text=text, style="Head.TLabel").pack(anchor="w", pady=(6, 2))
@@ -595,9 +732,9 @@ class Edit(tk.Toplevel):
             if k == "title":
                 w.focus_set()
         self.txt = {}
-        for k, text in (("steps", "Voraussetzung und Schritte"), ("expect", "Richtig wäre")):
+        for k, text in (("steps", "Voraussetzung und Schritte"), ("expect", "Richtig wäre"), ("wrong", "Fehler wäre")):
             ttk.Label(f, text=text, style="Head.TLabel").pack(anchor="w", pady=(6, 2))
-            t = self.txt[k] = app._textbox(f, height=4, mono=False)
+            t = self.txt[k] = app._textbox(f, height=3, mono=False)
             t.master.pack(fill="both", expand=True)
             t.insert("1.0", have[k])
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
