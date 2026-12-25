@@ -437,7 +437,16 @@ Seine Gründe. Nennt er keine, bleibt der Abschnitt leer.
         suggest.write(f, s)
         app._to_suggestion = f.stem
         app.jlog("Vorschlag aus dem Fall gemacht", meta={"Datei": f.name})
-        app.after_idle(lambda: app.open_suggestion(f))
+        app.after_idle(lambda: made(app, self.case, f))
+
+
+def made(app, case: str, f: Path):
+    """Der Vorschlag ist angelegt, der Fall gespeichert. Ein Entwurf bliebe sonst doppelt offen: einmal fragen, dann den Vorschlag zeigen."""
+    c = app.known.read(app.CASES / f"{case}.json")
+    if c and c.status in cs.UNSENT and messagebox.askyesno("Vorschlag angelegt", "Soll der Fall jetzt ins Archiv? Er bleibt dort mit allem Inhalt erhalten und verweist auf den Vorschlag.\n\n"
+                                                           "Bei „Nein“ bleibt er als Entwurf in der Liste."):
+        app.to_archive([c.file])
+    app.open_suggestion(f)
 
 
 def to_suggestion(app) -> ToSuggestion | None:

@@ -1,7 +1,7 @@
 # Siebzehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel)
-Ergebnis: –
+Status: in Arbeit (Grinsel)
+Ergebnis: Vorschlag aus „Meldungen“ (G90) ist 1.95.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -58,3 +58,15 @@ oder 480 Sekunden auf. Die Großprüfung (`sweep.py`) arbeitet in Häppchen und 
 - `civic_merchant_guilds` nennt `building_galactic_stock_exchange`, in der Mod heißt das Gebäude `building_galactic_exchange`
 
 **Danach bitte anhalten.** Am Ende bitte wieder die kurze Testliste.
+
+## 2026-12-26 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.94.0) auf.
+
+
+**1. G90 Aus „Meldungen“ einen Vorschlag machen, Version 1.95.0:**
+
+- Rechtsklick auf einen Fall, „💡 Vorschlag daraus machen …“. Der offene Fall wird gespeichert, der gewählte geöffnet, dann kommt die vorhandene Vorschau.
+- Gibt es schon einen Vorschlag dazu, heißt der Eintrag „↗ Vorschlag dazu öffnen“ und öffnet ihn direkt. Der Fall selbst bleibt dabei, wo er ist, auch im Archiv.
+- Die Frage nach dem Archiv kommt, sobald der Vorschlag angelegt ist, auch beim Knopf in der Fehlersuche. Gefragt wird nur bei Fällen, die noch nicht gemeldet sind.
+- Dein Prüffall (alles in der Beschreibung, Bugreport leer) ist als Test nachgebaut. „Ohne KI: Texte übernehmen“ setzt die ganze Beschreibung in „Wie ist es jetzt?“, mit KI wird sie aufgeteilt.

@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.95.0",
+  "datum": "26.12.2026",
+  "de": [
+   "„Meldungen“, Rechtsklick auf einen Fall: „💡 Vorschlag daraus machen …“. Danach fragt das Werkzeug, ob der Entwurf ins Archiv soll."
+  ],
+  "en": [
+   "\"Messages\", right-click on a case: \"💡 Turn into a suggestion …\". Afterwards the tool asks whether the draft should go to the archive."
+  ],
+  "fi": [
+   "Viestit-välilehdellä tapauksen hiiren oikea painike: \"💡 Tee tästä ehdotus …\". Sen jälkeen työkalu kysyy, siirretäänkö luonnos arkistoon."
+  ]
+ },
+ {
   "version": "1.94.0",
   "datum": "25.12.2026",
   "de": [
