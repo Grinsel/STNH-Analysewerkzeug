@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.82.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Lange Fälle gehen jetzt so gekürzt an die lokale KI, dass sie in ihren Kontext passen. Beschreibung, Befunde, Vorprüfung und die Texte des genannten Events bleiben drin. Was fehlt, steht in der Statuszeile.",
+   "Hat Ollama vom Fall fast nichts gelesen, sagt das Werkzeug das jetzt, statt „Belege fehlen“ zu melden."
+  ],
+  "en": [
+   "Long cases are now shortened for the local AI so that they fit its context. Description, findings, pre-check and the texts of the named event stay in. The status line says what is missing.",
+   "If Ollama read almost nothing of the case, the tool now says so instead of reporting \"evidence missing\"."
+  ],
+  "fi": [
+   "Pitkät tapaukset lyhennetään nyt paikalliselle tekoälylle niin, että ne mahtuvat sen kontekstiin. Kuvaus, löydökset, esitarkistus ja nimetyn tapahtuman tekstit säilyvät. Tilarivi kertoo, mitä puuttuu.",
+   "Jos Ollama ei lukenut tapauksesta juuri mitään, työkalu kertoo sen nyt eikä ilmoita \"todisteet puuttuvat\"."
+  ]
+ },
+ {
   "version": "1.81.1",
   "datum": "25.12.2026",
   "de": [

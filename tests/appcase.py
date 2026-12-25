@@ -45,7 +45,7 @@ class AppCase(unittest.TestCase):
     """Werkzeug mit eigenem Ordner und zwei leeren Mods, Beta und öffentliche Fassung. Das Fenster bleibt unsichtbar."""
 
     def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
+        tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)      # ein Hintergrundfaden schreibt vielleicht noch sein Protokoll
         self.addCleanup(tmp.cleanup)
         base = Path(tmp.name)
         self.mods = {}

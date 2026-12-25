@@ -149,6 +149,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G71 | Vorprüfung, Teil 3: Namen aus dem Spiel, verlorene Definition, verdeckte Effekte, Varianten | 1.80.0 |
 | G72 | Entwürfe mit derselben Ursache zusammenlegen | 1.81.0 |
 | G73 | „Vermutlich dasselbe“ nur bei gleicher Event-ID oder gleichem Schlüssel, gleiche Titel unterscheidbar | 1.81.1 |
+| G75 | Fundstellen für die lokale KI auf den Kontext kürzen, abgeschnittene Anfragen erkennen | 1.82.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

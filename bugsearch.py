@@ -12,6 +12,7 @@ from __future__ import annotations
 import bisect
 import collections
 import re
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -500,17 +501,23 @@ class ModSearch:
             for m in re.finditer(r"\b(?:title|desc|name|text|custom_tooltip)\s*=\s*\"?([A-Za-z0-9_.\-]+)\"?", block):
                 if m.group(1) in en or m.group(1) in de:
                     keys.add(m.group(1))
-            loc_lines, commands = [], set()
+            loc_lines, spare, commands = [], [], set()
+            lines = self.lines[rel]                         # der ganze Block, auch was oben nicht mehr gezeigt wird
+            first = next((i for i in range(no - 1, -1, -1) if self.depths[rel][i] == 0 and "{" in lines[i].split("#", 1)[0]), no - 1)
+            last = next((i for i in range(no, len(lines)) if self.depths[rel][i] == 0), len(lines))
+            used = set(re.findall(r"[\w.\-]+", "\n".join(l.split("#", 1)[0] for l in lines[first:last]).lower()))
             for k in sorted(keys):
                 for lang, store in (("EN", en), ("DE", de)):
                     e = store.get(k)
                     if e:
-                        loc_lines.append(f'{lang} {k}  ({e.file}:{e.line}):\n   "{e.text}"')
+                        (loc_lines if k.lower() in used else spare).append(f'{lang} {k}  ({e.file}:{e.line}):\n   "{e.text}"')
                         commands |= {(a or b) for a, b in LOC_COMMAND.findall(e.text)}
                         hits.append(Hit("Text", k, f"{lang}: {e.text[:150]}", e.file, e.line, 90))
             parts.append(f"\n## Event {eid} – {rel} (Zeile {no})\n```\n{block}\n```")
             if loc_lines:
                 parts.append("### Texte dieses Events\n" + "\n".join(loc_lines))
+            if spare:
+                parts.append("### Weitere Texte mit diesem Anfang, der Event-Block nennt sie nicht\n" + "\n".join(spare))
             if commands:
                 parts.append("### Dynamische Textbefehle in diesen Texten (werden im Spiel ersetzt – "
                              "wenn dort nichts erscheint, liefert der Befehl im aktuellen Scope nichts):\n"
@@ -523,7 +530,11 @@ class ModSearch:
                     code = line.split("#", 1)[0]
                     if crx.search(code) and not rx.match(line):
                         callers.append((crel, cno))
-            for crel, cno in callers[:4]:
+            if len(callers) > 4:                            # oft überall derselbe Aufruf: Anzahl und Beispiele reichen
+                files = Counter(crel for crel, _ in callers)
+                parts.append(f"\n### Auslöser: {len(callers)} Stellen rufen {eid} auf, die ersten zwei stehen unten\n" + "\n".join(
+                    f"- {f}: {n}, z. B. Zeile {next(no for r, no in callers if r == f)}" for f, n in files.most_common(8)) + (f"\n- … und {len(files) - 8} weitere Dateien" if len(files) > 8 else ""))
+            for crel, cno in callers[:4 if len(callers) <= 4 else 2]:
                 hits.append(Hit("Skript", eid, "löst Event aus", crel, cno, 80))
                 parts.append(f"\n### Auslöser von {eid} – {crel} (Zeile {cno})\n```\n"
                              f"{self.block_at(crel, cno, max_lines=40)}\n```")

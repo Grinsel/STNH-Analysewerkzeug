@@ -1,7 +1,7 @@
 # Vierzehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel, bitte erst nach der dreizehnten Runde anfangen)
-Ergebnis: –
+Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
+Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -48,3 +48,19 @@ laufen lassen. Fälle, Vorschläge, Testplan und getippter Text dürfen nie verl
 - Prüffälle: `STH_policy.999` (sechs Punkte, u. a. zu breiter Knopf, Fragezeichen, fehlende Texte) und `sth_start.1001`.
 
 **Danach bitte anhalten.** Am Ende bitte wieder die kurze Testliste.
+
+## 2026-12-25 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.81.1) auf.
+
+**1. G75 Zu lange Fundstellen, Version 1.82.0** (an der Beta 7e555e79 gemessen, ohne Spielstand):
+
+- `sth_start.1001`: Die Anfrage schrumpft bei 32.768 Token Kontext von geschätzt 33.000 auf 12.000 Token, `STH_policy.999` von 21.000 auf 13.000. Frei bleiben 3.500 Token für die Antwort, 9.000 zum Nachdenken und
+  6.000 zum Nachsehen.
+- Reihenfolge: Auslöser, hintere Fundstellen, nur ähnlich klingende Texte, Texte, die das Event selbst nicht nennt (dann nur noch ihr Schlüssel), Abhängigkeiten, zuletzt lange Texte. Regeln, Beschreibung, Auftrag, gesicherte
+  Befunde und Vorprüfung bleiben ganz.
+- Bei mehr als vier Auslösern stehen in den Fundstellen Anzahl, Dateien und zwei Beispiele, auch für Claude.
+- Es gilt für jede Anfrage an die lokale KI, auch für Gegenprüfung und Überarbeitung. Die Statuszeile zeigt es zu Beginn und am Ende, das Debug-Protokoll auch.
+- Meldet Ollama so wenige Token, dass der Text nicht angekommen sein kann, bricht die Analyse mit genau dieser Meldung ab. Das abschneidende Verhalten habe ich mit `mistral` nachgestellt.
+- Nebenbei: Selten schlug irgendein Test mit „Der Prozess kann nicht auf die Datei zugreifen“ fehl. Das lag am Aufräumen des Testordners, nicht am Werkzeug, und ist in `tests/appcase.py` behoben.
+- **Grenze:** Unter etwa 25.000 Token Kontext reicht auch das Kürzen nicht, allein die Regeln brauchen rund 5.000 und das Nachdenken 9.000.

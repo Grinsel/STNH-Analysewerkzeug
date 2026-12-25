@@ -83,7 +83,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.81.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.82.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -3682,7 +3682,7 @@ class App(tk.Tk):
         mod, game = self._paths()
         vision = self.cfg.get("vision_model", "")
         same_server = self._vision_url() == self.cfg["ollama_url"].rstrip("/")
-        self._usage = {"in": 0, "out": 0, "cached": 0, "turns": 0}
+        self._usage, self._shortened = {"in": 0, "out": 0, "cached": 0, "turns": 0}, ""
         run = self._run = object()
         self._paid = self._paid or bool(self.batch)
         stopped = lambda: self._cancel or self._run is not run      # auch, wenn inzwischen eine neue Anfrage läuft
@@ -3733,6 +3733,8 @@ class App(tk.Tk):
                                         u["cached"] - u0.get("cached", 0))}
             if eng == "ollama":
                 meta["Modell"] = model
+                if self._shortened:
+                    meta["Gekürzt"] = self._shortened
                 if u.get("tps"):
                     meta["Token/s"] = f"{u['tps']:.0f}"
                 if reader:
@@ -3770,13 +3772,19 @@ class App(tk.Tk):
         think = ("### Ursache" in prompt or "URTEIL:" in prompt) if "thinking" in self._abilities.get(model, ()) else None
         answer = localtools.converse(lambda messages, tools, th: self._ollama_turn(messages, model, tools, th, stopped), prompt,
                                      int(self.cfg.get("ollama_num_ctx", 32768)), reader, think,
-                                     lambda text: stopped() or self.q.put(("ai_chunk", text)), enough or (lambda answer: True))
+                                     lambda text: stopped() or self.q.put(("ai_chunk", text)), enough or (lambda answer: True), self._cut)
         if stopped():
             raise Cancelled()
         if not answer and (reader or think):
             raise RuntimeError("Das Modell hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.")
         self._usage["gpu"] = self._ollama_gpu_share(model)
         return answer
+
+    def _cut(self, notes: list[str]):
+        """Nicht alles passte in den Kontext. Es steht gleich in der Statuszeile und am Ende noch einmal beim Ergebnis."""
+        text = "Für die lokale KI gekürzt, weggelassen oder kürzer: " + ", ".join(tr(n) for n in notes)
+        self._shortened = text
+        self.q.put(("info", text + "."))
 
     LONGEST = 3000                                       # Token je Antwort beim Vorsortieren, Übersetzen und in der Großprüfung
 
@@ -3789,7 +3797,7 @@ class App(tk.Tk):
         body |= ({"tools": tools} if tools else {}) | ({} if think is None else {"think": think})
         url = urllib.parse.urlsplit(self.cfg["ollama_url"].rstrip("/") + "/api/chat")
         conn = (http.client.HTTPSConnection if url.scheme == "https" else http.client.HTTPConnection)(url.netloc, timeout=900)
-        got = {"content": "", "thinking": "", "calls": [], "tokens": 0}
+        got = {"content": "", "thinking": "", "calls": [], "tokens": 0, "read": 0}
         t0, told, shown, sock = time.time(), 0, 0, None
         try:
             conn.connect()
@@ -3826,6 +3834,7 @@ class App(tk.Tk):
                     if part.get("done"):
                         self._usage["in"] += part.get("prompt_eval_count", 0) or 0
                         self._usage["out"] += part.get("eval_count", 0) or 0
+                        got["read"] = part.get("prompt_eval_count", 0) or 0
                         got["tokens"] = (part.get("prompt_eval_count", 0) or 0) + (part.get("eval_count", 0) or 0)
                         dur = (part.get("eval_duration", 0) or 0) / 1e9
                         if dur > 0:
@@ -3934,6 +3943,8 @@ class App(tk.Tk):
         usage = fmt_tokens(u["in"], u["out"], u["cached"]) + (f", {u['turns']} Schritte" if u["turns"] else "")
         extra = getattr(self, "_ai_status_extra", "")
         self._ai_status_extra = ""
+        if self._shortened:
+            extra += f" · {self._shortened}"
         if engine == "ollama":
             if u.get("tps"):
                 extra += f" · {u['tps']:.0f} Token/s"

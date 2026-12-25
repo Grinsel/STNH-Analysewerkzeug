@@ -194,10 +194,21 @@ class Talk(unittest.TestCase):
             self.assertIn("1 Treffer", seen[1][-1]["content"])
             self.assertNotIn("ERFUNDEN", str(seen[1]))
 
-    def test_plain_model_gets_the_prompt_unchanged(self):
-        long = "### common/a.txt (Zeile 1, Treffer: x)\n```\nx\n```\n" * 5000
-        lt.converse(self.turn({"content": "ok"}), long, 32768)
-        self.assertEqual(self.asked[0][3]["content"], long)
+    def test_short_prompts_stay_and_long_ones_are_cut_for_every_model(self):
+        block, notes = "\n### common/a.txt (Zeile 1, Treffer: x)\n```\n" + "x = 1\n" * 40 + "```\n", []
+        lt.converse(self.turn({"content": "ok"}), block * 50, 32768, cut=notes.append)
+        self.assertEqual((self.asked[0][3]["content"], notes), (block * 50, []))
+        self.asked.clear()
+        lt.converse(self.turn({"content": "ok"}), block * 700, 32768, cut=notes.append)
+        self.assertLess(lt.tokens(self.asked[0][3]["content"]), 32768)
+        self.assertRegex(notes[0][0], r"^\d+ Fundstellen$")
+
+    def test_ollama_read_almost_nothing(self):
+        """Gemeldet: 58 Token bei 90.000 Zeichen. Das ist kein „Belege fehlen“."""
+        with self.assertRaisesRegex(RuntimeError, "meldet nur 58 gelesene"):
+            lt.converse(self.turn({"content": "### Belege fehlen", "read": 58}), "wort " * 5000, 32768)
+        for read in (0, 6000):                               # nichts gemeldet, oder alles gelesen
+            self.assertEqual(lt.converse(self.turn({"content": "ok", "read": read}), "wort " * 5000, 32768), "ok")
 
 
 class Room(unittest.TestCase):
@@ -209,6 +220,28 @@ class Room(unittest.TestCase):
         self.assertTrue(got.startswith("REGELN\n### common/x/0.txt") and got.endswith("AUFGABE"))
         self.assertIn("- (weitere Fundstelle) common/x/9.txt:9", got)
         self.assertEqual(lt.fit(prompt, 10 ** 6), prompt)
+
+    def test_what_goes_and_what_stays(self):
+        code = lambda name: f"\n### {name} (Zeile 5)\n```\n" + "a = 1\n" * 60 + "```"
+        text = lambda key, n: f'EN {key}  (localisation/english/x.yml:{n}):\n   "{"Wort " * 200}Ende"'
+        ctx = ("## GESICHERTER BEFUND\n- Befund\n## VORPRÜFUNG\nVorprüfung bleibt\n\n## ABHÄNGIGKEITEN von a.1 (x)\n" + "- setzt x\n" * 300 + "„keine Stelle gefunden“\n\n## Event a.1 – events/a.txt (Zeile 1)\n```\nid = a.1\n```"
+               "\n### Texte dieses Events\n" + "\n".join(text(f"a.1.{n}", n) for n in range(4)) + "\n### Weitere Texte mit diesem Anfang, der Event-Block nennt sie nicht\n" + "\n".join(text(f"a.1.x{n}", n) for n in range(40))
+               + "\n### Auslöser: 60 Stellen rufen a.1 auf" + code("Auslöser von a.1 – events/b.txt") + code("Folge-Event a.2 – events/c.txt")
+               + "\n## Gefundene Anzeigetexte (Lokalisierung)\n- klingt_nur (x:1): \"y\"\n\n## Fundstellen im Skript" + code("common/d.txt") + "\nWichtige Hinweise: AUFGABE")
+        sizes = []
+        for room, gone in ((20000, ("a = 1",)), (6000, ("a = 1", "klingt_nur")), (1500, ("klingt_nur", "Wort " * 100))):
+            got, notes = lt.shorten("BESCHREIBUNG\n" + ctx, room)
+            sizes.append(lt.tokens(got))
+            for x in ("BESCHREIBUNG", "- Befund", "Vorprüfung bleibt", "id = a.1", "60 Stellen rufen", "AUFGABE", "a.1.0", "a.1.3", "a.1.x7"):
+                self.assertIn(x, got, room)
+            for x in gone if room < 20000 else ():
+                self.assertNotIn(x, got, room)
+        self.assertEqual(sizes, sorted(sizes, reverse=True))
+        self.assertLessEqual(sizes[-1], 1500)
+        self.assertEqual(notes, ["1 Auslöser", "2 Fundstellen", "1 ähnlich klingende Texte", "unbenutzte Texte des Events", "lange Texte"])
+        self.assertIn("- (Auslöser) events/b.txt:5", got)
+        self.assertIn(lt.CUT, got)
+        self.assertEqual(lt.shorten("BESCHREIBUNG\n" + ctx, 10 ** 6), ("BESCHREIBUNG\n" + ctx, []))
 
     def test_thoughts_never_reach_the_answer(self):
         for text, want in (("<think>a\nb</think>\nAntwort", "Antwort"), ("a b</think>Antwort", "Antwort"), ("<think>nie fertig", ""), ("Antwort", "Antwort")):

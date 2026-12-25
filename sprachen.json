@@ -6130,5 +6130,37 @@
  "Fall aus dem Archiv zurückgeholt. Sein Inhalt steht auch in „{}“.": {
   "en": "Case brought back from the archive. Its content is also in \"{}\".",
   "fi": "Tapaus palautettu arkistosta. Sen sisältö on myös kohdassa \"{}\"."
+ },
+ "Für die lokale KI gekürzt, weggelassen oder kürzer: {}": {
+  "en": "Shortened for the local AI, left out or cut: {}",
+  "fi": "Lyhennetty paikalliselle tekoälylle, jätetty pois tai lyhyempi: {}"
+ },
+ "Für die lokale KI gekürzt, weggelassen oder kürzer: {}.": {
+  "en": "Shortened for the local AI, left out or cut: {}.",
+  "fi": "Lyhennetty paikalliselle tekoälylle, jätetty pois tai lyhyempi: {}."
+ },
+ "{} Auslöser": {
+  "en": "{} callers",
+  "fi": "{} laukaisijaa"
+ },
+ "{} Fundstellen": {
+  "en": "{} findings",
+  "fi": "{} löydöstä"
+ },
+ "{} ähnlich klingende Texte": {
+  "en": "{} similar-sounding texts",
+  "fi": "{} samankaltaista tekstiä"
+ },
+ "unbenutzte Texte des Events": {
+  "en": "unused texts of the event",
+  "fi": "tapahtuman käyttämättömät tekstit"
+ },
+ "lange Texte": {
+  "en": "long texts",
+  "fi": "pitkät tekstit"
+ },
+ "KI-Analyse fehlgeschlagen: Die lokale KI hat vom Fall fast nichts gesehen: Geschickt wurden rund {} Token, Ollama meldet nur {} gelesene. Meist ist der Kontext in Ollama oder im Modell kleiner als eingestellt. Bitte ein anderes Modell oder Claude nehmen. Das Ergebnis wurde verworfen.": {
+  "en": "AI analysis failed: the local AI saw almost nothing of the case: about {} tokens were sent, Ollama reports only {} read. Usually the context in Ollama or in the model is smaller than set here. Please use another model or Claude. The result was discarded.",
+  "fi": "Tekoälyanalyysi epäonnistui: paikallinen tekoäly ei nähnyt tapauksesta juuri mitään: lähetettiin noin {} tokenia, Ollama ilmoittaa lukeneensa vain {}. Yleensä konteksti on Ollamassa tai mallissa pienempi kuin asetettu. Käytä toista mallia tai Claudea. Tulos hylättiin."
  }
 }
