@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.85.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Sprachübersicht ohne KI: Bei Textfehlern steht in den Fundstellen, wie viele Texte des Events in jeder Sprache noch englisch sind oder fehlen, und wie viele das Skript nennt.",
+   "„🌐 Sprachlücken …“ über den Fundstellen legt eine Datei mit den Lücken für den Bugreport an. Die lokale KI kann sie auf Wunsch übersetzen, ungeprüfte Übersetzungen sind gekennzeichnet."
+  ],
+  "en": [
+   "Language overview without AI: for text bugs, the findings show how many texts of the event are still English or missing in each language, and how many the script refers to.",
+   "\"🌐 Language gaps …\" above the findings creates a file with the gaps for the bug report. The local AI can translate them on request, unreviewed translations are marked."
+  ],
+  "fi": [
+   "Kielikatsaus ilman tekoälyä: tekstivirheissä löydökset näyttävät, montako tapahtuman tekstiä on kussakin kielessä vielä englanniksi tai puuttuu, ja moneenko skripti viittaa.",
+   "Löydösten yläpuolella \"🌐 Kieliaukot …\" luo aukoista tiedoston virheraporttiin. Paikallinen tekoäly voi pyynnöstä kääntää ne, tarkistamattomat käännökset on merkitty."
+  ]
+ },
+ {
   "version": "1.84.2",
   "datum": "25.12.2026",
   "de": [

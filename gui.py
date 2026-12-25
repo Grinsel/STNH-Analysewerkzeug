@@ -53,6 +53,7 @@ import errorlog
 import ingame
 import journal
 import lang
+import langgaps
 import localtools
 import locate
 import modnews
@@ -83,7 +84,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.84.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.85.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -514,6 +515,7 @@ class App(tk.Tk):
         self._apart = False                                                  # läuft gerade eine Anfrage ohne Fall?
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
+        self._gaps_shown = (False, False)                                    # stehen „Kommentar übersetzen“ und „Sprachlücken“ gerade da?
         self._then = None                                                    # was nach der laufenden Suche von selbst weitergeht: (Fall, Aufruf)
         self._merged, self._merged_into = [], {}                             # zusammengelegt: was hier aufging, worin dieser Fall aufging (merge.py)
         self._auto_terms = ""                                                # Suchbegriffe, wie sie das Werkzeug zuletzt gebildet hat
@@ -1174,6 +1176,7 @@ class App(tk.Tk):
         self.bug_nb.pack(fill="both", expand=True)
         tip(ttk.Button(right, text="⧉", width=3, command=self.own_window), "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").place(
             in_=self.bug_nb, relx=1, y=0, anchor="ne")
+        self.btn_gaps = ttk.Button(right, text="🌐 Sprachlücken …", style="Small.TButton", command=lambda: langgaps.Window(self))      # erst zu sehen, wenn es welche gibt
         self.btn_comment = tip(ttk.Button(right, text="💬 Kommentar übersetzen", style="Small.TButton", command=self.translate_comments),
                                "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen")      # nur zu sehen, wenn es welche gibt
         self.txt_bug_ctx = self._textbox(self.bug_nb)
@@ -1435,6 +1438,12 @@ class App(tk.Tk):
                 self.btn_comment.place(in_=self.bug_nb, relx=1, x=-int(50 * self.scale), y=int(4 * self.scale), anchor="ne")
             else:
                 self.btn_comment.place_forget()
+        if (want, gaps := langgaps.HEAD in self._bug_ctx_text) != self._gaps_shown:
+            self._gaps_shown = (want, gaps)
+            if gaps:                                         # links neben „Kommentar übersetzen“, sonst an dessen Stelle
+                self.btn_gaps.place(in_=self.bug_nb, relx=1, x=-int(50 * self.scale) - (self.btn_comment.winfo_reqwidth() + int(6 * self.scale) if want else 0), y=int(4 * self.scale), anchor="ne")
+            else:
+                self.btn_gaps.place_forget()
         if self.lbl_title.cget("text") != (guess := self.guessed_title()):
             self.lbl_title.configure(text=guess)
         if not self._busy:
@@ -3735,7 +3744,7 @@ class App(tk.Tk):
                     ans = self._run_claude(pr, mod, game, resume)
                 finally:
                     self.files.tidy()
-            role = ("Großprüfung" if pr.startswith(sweep.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
+            role = ("Großprüfung" if pr.startswith(sweep.MARK) else "Sprachlücken" if pr.startswith(langgaps.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
             u = self._usage
             meta = {"Dauer": f"{time.time() - t0:.0f} s",

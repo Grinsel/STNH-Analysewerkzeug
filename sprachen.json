@@ -6194,5 +6194,89 @@
  "{} Der Testplan ließ sich nicht ändern: {}": {
   "en": "{} The test plan could not be changed: {}",
   "fi": "{} Testisuunnitelmaa ei voitu muuttaa: {}"
+ },
+ "🌐 Sprachlücken …": {
+  "en": "🌐 Language gaps …",
+  "fi": "🌐 Kieliaukot …"
+ },
+ "Sprachlücken": {
+  "en": "Language gaps",
+  "fi": "Kieliaukot"
+ },
+ "Lese die Texte aller Sprachen …": {
+  "en": "Reading the texts of all languages …",
+  "fi": "Luetaan kaikkien kielten tekstejä …"
+ },
+ "Klick auf ☑ nimmt eine Sprache heraus oder dazu.": {
+  "en": "Click ☑ to leave out or include a language.",
+  "fi": "Napsauta ☑ jättääksesi kielen pois tai ottaaksesi mukaan."
+ },
+ "📄 Datei mit den Lücken": {
+  "en": "📄 File with the gaps",
+  "fi": "📄 Tiedosto aukoista"
+ },
+ "🖥  Lücken übersetzen (lokal)": {
+  "en": "🖥  Translate gaps (local)",
+  "fi": "🖥  Käännä aukot (paikallinen)"
+ },
+ "🖥  {} Lücken übersetzen (lokal)": {
+  "en": "🖥  Translate {} gaps (local)",
+  "fi": "🖥  Käännä {} aukkoa (paikallinen)"
+ },
+ "Beide Knöpfe legen eine Datei an und hängen sie an den Bugreport. Die Mod bleibt, wie sie ist.": {
+  "en": "Both buttons create a file and attach it to the bug report. The mod stays as it is.",
+  "fi": "Molemmat painikkeet luovat tiedoston ja liittävät sen virheraporttiin. Modi pysyy ennallaan."
+ },
+ "nur Texte, die das Skript nennt": {
+  "en": "only texts the script refers to",
+  "fi": "vain tekstit, joihin skripti viittaa"
+ },
+ "vorhanden": {
+  "en": "present",
+  "fi": "olemassa"
+ },
+ "noch englisch": {
+  "en": "still English",
+  "fi": "vielä englanniksi"
+ },
+ "fehlt": {
+  "en": "missing",
+  "fi": "puuttuu"
+ },
+ "Die Texte ließen sich nicht lesen: {}": {
+  "en": "The texts could not be read: {}",
+  "fi": "Tekstejä ei voitu lukea: {}"
+ },
+ "In diesem Fall ist kein Event und kein Schlüssel genannt, zu dem es Texte gibt.": {
+  "en": "This case names no event and no key that has texts.",
+  "fi": "Tapauksessa ei nimetä tapahtumaa eikä avainta, jolla on tekstejä."
+ },
+ "{} Texte zu {}, {} davon nennt das Skript": {
+  "en": "{} texts for {}, the script refers to {} of them",
+  "fi": "{} tekstiä kohteelle {}, skripti viittaa niistä {}"
+ },
+ "Die Datei ließ sich nicht schreiben: {}": {
+  "en": "The file could not be written: {}",
+  "fi": "Tiedostoa ei voitu kirjoittaa: {}"
+ },
+ "{} Lücken gespeichert und an den Bugreport gehängt: {}": {
+  "en": "{} gaps saved and attached to the bug report: {}",
+  "fi": "{} aukkoa tallennettu ja liitetty virheraporttiin: {}"
+ },
+ "Übersetze Lücken … {}/{}": {
+  "en": "Translating gaps … {}/{}",
+  "fi": "Käännetään aukkoja … {}/{}"
+ },
+ "{} Lücken übersetzt, {} sind leer. Bitte gegenlesen, sie sind an den Bugreport gehängt: {}": {
+  "en": "{} gaps translated, {} are empty. Please proofread, they are attached to the bug report: {}",
+  "fi": "{} aukkoa käännetty, {} tyhjää. Oikolue, ne on liitetty virheraporttiin: {}"
+ },
+ "Es kam keine brauchbare Übersetzung.": {
+  "en": "There was no usable translation.",
+  "fi": "Käyttökelpoista käännöstä ei saatu."
+ },
+ "Die lokale KI übersetzt in kleinen Portionen. „Abbrechen“ hält an, Fertiges bleibt in der Datei.": {
+  "en": "The local AI translates in small portions. \"Cancel\" stops it, what is finished stays in the file.",
+  "fi": "Paikallinen tekoäly kääntää pienissä erissä. \"Peruuta\" pysäyttää, valmis jää tiedostoon."
  }
 }

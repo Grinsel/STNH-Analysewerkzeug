@@ -1,7 +1,7 @@
 # Vierzehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0. Beide Titel (G76) ist 1.83.0. Status „bereit“ (G77) ist 1.84.0. Später angehängte Bilder (G78) ist 1.84.1. Testplan nach dem Zusammenlegen (G81) ist 1.84.2.
+Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0. Beide Titel (G76) ist 1.83.0. Status „bereit“ (G77) ist 1.84.0. Später angehängte Bilder (G78) ist 1.84.1. Testplan nach dem Zusammenlegen (G81) ist 1.84.2. Sprachübersicht (G80) ist 1.85.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -84,3 +84,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 
 - Punkte, deren Entwurf in einem anderen aufgegangen ist, zeigen danach auf den Hauptfall, auch bei geschlossenem Testplan. Stand und Notizen bleiben. Unten steht, wie viele es waren.
 - Spätere Notizen am Punkt schreiben die Beschreibung des Hauptfalls nicht um. Früher Zusammengelegtes und gesicherte alte Durchgänge ändern sich nicht.
+**6. G80 Sprachübersicht ohne KI, Version 1.85.0** (an der Beta 7e555e79 geprüft):
+
+- `sth_start.1001`: 106 Texte, 72 nennt das Skript. Französisch, Polnisch, Spanisch und Portugiesisch je 106 noch englisch, Deutsch 11, Russisch vollständig. `STH_policy.999`: 25 Texte, dieselben vier Sprachen ganz englisch, Deutsch 4.
+- Die Tabelle steht in der Vorprüfung, das Ergebnis als Satz bei den gesicherten Befunden. Beides nur bei Textfehlern und ab fünf Texten, bis vier stehen sie ohnehin einzeln da. Das kostet bei der ersten Suche rund 2,5 Sekunden.
+- „🌐 Sprachlücken …“ über den Fundstellen: Sprachen an- und abwählen, auf Wunsch nur Texte, die das Skript nennt. „📄 Datei mit den Lücken“ hängt die Datei an den Bugreport, der andere Knopf zeigt die Anzahl und übersetzt.
+- Übersetzt wird höchstens zu acht in einer Anfrage, was nicht stimmt, wird einmal einzeln nachgefragt und bleibt sonst leer. Nach jeder Portion ist die Datei gespeichert, auch beim Abbrechen.
+- Mit `mistral` ausprobiert: 29 von 30 Texten kamen mit allen Farben und Umbrüchen zurück, in 25 Sekunden. Die Sprache selbst hat niemand geprüft.
+- Leere Einträge zeigen im Spiel nichts an. Darum steht oben in der Datei, dass man sie nicht ausliefern soll, und über jedem Eintrag der englische Text.

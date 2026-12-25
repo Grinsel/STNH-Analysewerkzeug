@@ -154,6 +154,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G77 | Status „bereit“ zwischen Entwurf und gemeldet | 1.84.0 |
 | G78 | Später angehängte Bilder kommen auch von selbst in den Bugreport | 1.84.1 |
 | G81 | Testplan zeigt nach dem Zusammenlegen auf den Hauptfall | 1.84.2 |
+| G80 | Sprachübersicht ohne KI, Datei mit den Lücken, lokale Übersetzung | 1.85.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

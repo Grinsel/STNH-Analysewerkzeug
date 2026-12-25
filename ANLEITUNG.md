@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.84.2 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.85.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -112,6 +112,9 @@ auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
    - **Eigene Trigger:** was hinter Bedingungen wie `has_synthetic_drone_authority = yes` steht, bis zur letzten Stufe.
    - **Wo es wirkt:** Für Forschungen, Traditionen, Staatselemente und Aufstiegsvorteile alle Abfragen in `common`, auch über Flags wie `sth_has_tech_…`, mit den Modifikatoren im selben Block.
    - **Nur bei Textfehlern:** die Texte des Falls in allen Sprachen, wo noch der englische steht und wie ein ähnlicher Eintrag schon übersetzt ist; dazu weitere Texte mit demselben Satz und wer sie benutzt.
+   - **Sprachübersicht** (bei Textfehlern, ab fünf Texten): alle Texte zu den genannten Events und Schlüsseln, je Sprache gezählt: vorhanden, noch englisch, fehlt. **🌐 Sprachlücken …** über den Fundstellen öffnet ein Fenster dazu:
+     Es legt eine Datei mit den Lücken an und hängt sie an den Bugreport. Auf Wunsch übersetzt die lokale KI sie vorher in kleinen Portionen. Stimmen danach Farben, Symbole, `$…$`, `[…]` oder Umbrüche nicht, bleibt der Eintrag leer.
+     In der Datei steht, dass die Übersetzungen nicht geprüft sind. Die Mod selbst ändert das Werkzeug nicht.
    **Unterreiter „Abhängigkeiten“** (neben den Fundstellen, ohne KI): Wer löst das Event aus, was braucht es, was setzt es,
    was löst es aus? Mit dem kleinen Pfeil eine Zeile aufklappen, dann stehen dort die Gegenstellen mit Datei und Zeile.
    - Ein Klick auf eine Zeile zeigt darunter die Codestelle.
