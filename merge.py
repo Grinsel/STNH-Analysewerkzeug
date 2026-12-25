@@ -21,6 +21,7 @@ from tkinter import ttk
 import bugsearch
 import cases as cs
 import caseflow
+import glance
 import places
 import precheck
 from casefiles import same
@@ -141,6 +142,8 @@ def joined(main: str, data: dict[str, dict], titles: dict[str, str], files, when
         d["ctx"] = OLD + "\n\n" + d["ctx"].removeprefix(OLD).lstrip().replace(precheck.HEAD, OLD_CHECK)
     if isinstance(d.get("triage"), dict):
         d["triage"] = {k: v for k, v in d["triage"].items() if k not in ("same", "wait")}
+    if kept := d.get("glance") or glance.build(d):           # der Stand davor ist höchstens noch ein Hinweis
+        d["glance"] = kept | {"level": glance.YELLOW if kept["level"] == glance.GREEN else kept["level"], "now": "Der Fall wurde zusammengelegt. Bitte neu suchen und analysieren.", "points": []}
     d.pop("stages", None)                                    # Beschreibung und Auftrag sind andere
     d["merged"] = [*d.get("merged", []), *({"id": i, "title": titles.get(i, ""), "when": when or time.strftime("%Y-%m-%d %H:%M")} for i, _ in rest)]
     return d

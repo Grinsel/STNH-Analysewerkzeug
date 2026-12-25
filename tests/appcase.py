@@ -4,6 +4,7 @@ import tempfile
 import tkinter as tk
 import unittest
 from pathlib import Path
+from tkinter import commondialog
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -67,6 +68,11 @@ class AppCase(unittest.TestCase):
             p = mock.patch.object(target, name, value)
             p.start()
             self.addCleanup(p.stop)
+        self.dialogs = []                                   # Meldungsfenster stehen nur hier: Ein echtes hielte den Lauf an und störte beim Arbeiten
+        answer = lambda s, **o: self.dialogs.append(s.options | o) or {"ok": "ok", "yesno": "no", "okcancel": "cancel", "yesnocancel": "cancel", "retrycancel": "cancel"}.get(str((s.options | o).get("type", "")), "")
+        p = mock.patch.object(commondialog.Dialog, "show", answer)
+        p.start()
+        self.addCleanup(p.stop)
         real = gui.load_config()
         with mock.patch.object(gui, "load_config", lambda: real | cfg):
             try:

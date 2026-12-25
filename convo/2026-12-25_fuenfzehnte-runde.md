@@ -1,7 +1,7 @@
 # Fünfzehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel)
-Ergebnis: –
+Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
+Ergebnis: Ergebnis auf einen Blick (G83) ist 1.88.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -37,3 +37,17 @@ laufen lassen. Fälle, Vorschläge, Testplan und getippter Text dürfen nie verl
 - Prüffall: `2026-12-25_005601` (Tradition Eugenik) soll Gelb zeigen.
 
 **Danach bitte anhalten.** Am Ende bitte wieder die kurze Testliste.
+
+## 2026-12-25 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.87.0) auf.
+
+**1. G83 Ergebnis auf einen Blick, Version 1.88.0:**
+
+- Der Kasten steht im Reiter „KI-Analyse“ über dem Text, mit drei Antworten von ein bis zwei Sätzen. Die lange Analyse bleibt darunter. Ein Klick auf die farbige Zeile klappt ihn ein.
+- „Was ist es?“ und „Was ist die Lösung?“ kommen aus den ersten Sätzen von Ursache und Lösung, „Was machst du jetzt?“ aus der Stufe. Eine KI wird dafür nicht gefragt.
+- Offene Punkte (höchstens fünf) sind die Aussagen, die die letzte Gegenprüfung „unbelegt“ oder „falsch“ nennt. Steht dort keine Liste, kommt ihre Korrektur in Kurzform.
+- Eigene Farben je Punkt gibt es bei Fällen, die in Schritten liefen (G79). Hat Claude mehrere Punkte in einer Antwort behandelt, lässt sich das nicht sicher trennen, dann gilt eine Farbe für alles.
+- Zeichen und Wort stehen immer dabei: ✓ bestätigt, ◐ Punkte offen, ? Belege fehlen, ✗ widerlegt oder abgebrochen. In „Meldungen“ sitzt links daneben eine farbige Marke, sortiert wird nach der Stufe.
+- Bricht ein neuer Versuch ab und es gab schon ein Ergebnis, bleibt dessen Farbe, und der Kasten sagt es. Rot wird nur ein Fall ohne früheres Ergebnis.
+- Den Prüffall `2026-12-25_005601` habe ich nicht, er liegt nur bei dir. Ein nachgebauter Fall mit Urteil „TEILWEISE“ und denselben drei `_delayed`-Aussagen zeigt Gelb mit den offenen Punkten.

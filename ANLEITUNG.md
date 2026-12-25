@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.87.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.88.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -126,7 +126,9 @@ auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
    **Wenig Platz:** Auf kleinen Bildschirmen klappen erst die Hinweistexte und dann die Bildvorschau von selbst ein, danach lässt sich
    die linke Spalte rollen. **ⓘ** und **▾ Vorschau** schalten beides von Hand. Die Linien zwischen Beschreibung, Auftrag und Treffern
    lassen sich ziehen, ein Doppelklick darauf stellt sie zurück.
-4. **Analysieren** (optional). Über den Ergebnissen steht, was dabei an die KI geht. Claude sieht alle Bilder des Falls, auch die nur im Bugreport.
+4. **Analysieren** (optional). Über dem Ergebnis steht ein farbiger Kasten: Was ist es? Was ist die Lösung? Was machst du jetzt? **✓ Grün:** Ursache gefunden und bestätigt. **◐ Gelb:** gefunden, einzelne Punkte sind offen
+   (sie stehen dabei), auch jede Analyse ohne Gegenprüfung. **? Orange:** Belege fehlen. **✗ Rot:** widerlegt oder abgebrochen, so nicht melden. Ein Klick auf die farbige Zeile klappt ihn ein. In den Bugreport kommt er nicht.
+   Über den Ergebnissen steht, was dabei an die KI geht. Claude sieht alle Bilder des Falls, auch die nur im Bugreport.
    Die lokale KI sieht keine Bilder, nur den vorgelesenen Text in der Beschreibung.
    - **🖥 Lokal analysieren** – kostenlos, gut zum Erklären der Ursache. Wurde der Fall mit einer älteren Version gesucht, sucht das Werkzeug zuerst von selbst neu.
      **Mehrere Punkte:** Enthält der Auftrag mehrere Fragen oder eine Aufzählung (sonst die Beschreibung), zeigt ein Fenster die Schritte. Du kannst sie ändern, abwählen, ergänzen oder doch alles in einer Anfrage schicken.

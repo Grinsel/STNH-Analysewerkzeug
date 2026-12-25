@@ -152,15 +152,21 @@ class InTheTool(AppCase):
         t = self.app._tree(w, (("name", "Titel", 200, True), ("n", "Texte", 100, False)))
         t.insert("", "end", values=("a", 1))
         w.update()
+        t.wide.layout()                                     # sonst stehen die Spalten noch nicht an ihrem Platz
+        w.update()
         y = next(y for y in range(30) if t.identify_region(20, y) == "heading")
         for x, state in ((20, 0), (t.winfo_width() - 30, 1)):
             for kind in ("<ButtonPress-1>", "<ButtonRelease-1>"):
                 t.event_generate(kind, x=x, y=y + 3, state=state)
-            w.update()                                      # Tk sortiert erst danach
+            end = time.time() + 5                           # Tk sortiert erst kurz danach
+            while not any(c == ("n" if state else "name") for c, _ in t.table.keys) and time.time() < end:
+                w.update()
         self.assertEqual(t.table.keys, [("name", False), ("n", False)])
         t.event_generate("<ButtonPress-1>", x=20, y=y + 3)
         t.event_generate("<ButtonRelease-1>", x=20, y=y + 3)
-        w.update()
+        end = time.time() + 5
+        while len(t.table.keys) > 1 and time.time() < end:
+            w.update()
         self.assertEqual(len(t.table.keys), 1)
         self.assertIn("Umschalt + Klick", tables.Table.HINT)
         with unittest.mock.patch.object(tables.tips.HeadTip, "show") as show:                 # erst nach kurzem Warten über der Kopfzeile

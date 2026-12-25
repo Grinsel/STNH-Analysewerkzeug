@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.88.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Ergebnis auf einen Blick: Über der KI-Analyse steht ein farbiger Kasten: Was ist es? Was ist die Lösung? Was machst du jetzt? Offene Punkte stehen als kurze Liste dabei.",
+   "Vier Stufen: ✓ grün, ◐ gelb, ? orange, ✗ rot. Dieselbe Farbe steht in „Meldungen“ in der Spalte „Analyse“. Ältere Fälle bekommen den Kasten ohne neue Anfrage."
+  ],
+  "en": [
+   "Result at a glance: above the AI analysis there is a coloured box: What is it? What is the fix? What do you do now? Open points are listed briefly.",
+   "Four levels: ✓ green, ◐ yellow, ? orange, ✗ red. The same colour is shown under \"Reports\" in the \"Analysis\" column. Older cases get the box without a new request."
+  ],
+  "fi": [
+   "Tulos yhdellä silmäyksellä: tekoälyanalyysin yläpuolella on värillinen laatikko: Mikä se on? Mikä on ratkaisu? Mitä teet nyt? Avoimet kohdat luetellaan lyhyesti.",
+   "Neljä tasoa: ✓ vihreä, ◐ keltainen, ? oranssi, ✗ punainen. Sama väri näkyy ilmoitusten sarakkeessa \"Analyysi\". Vanhemmat tapaukset saavat laatikon ilman uutta pyyntöä."
+  ]
+ },
+ {
   "version": "1.87.0",
   "datum": "25.12.2026",
   "de": [

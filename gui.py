@@ -53,6 +53,7 @@ import errorlog
 import ingame
 import journal
 import lang
+import glance
 import langgaps
 import localtools
 import locate
@@ -85,7 +86,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.87.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.88.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -509,6 +510,7 @@ class App(tk.Tk):
         self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
         self._verdict, self._follow = "", False
         self._auto = ""                                                      # vom Werkzeug gefundener Fall (similar.AUTO)
+        self._glance = {}                                                    # Ergebnis auf einen Blick (glance.py), gehört zum Fall
         self._result = ""                                                    # Kurzergebnis der Analyse für „Meldungen“ (cases.RESULTS)
         self.batch = None                                                    # läuft gerade eine Reihe von Entwürfen? (batch.py)
         self._versions_of: tuple = (None,)               # Mod-Versionen je Fassung, siehe foreign()
@@ -814,6 +816,9 @@ class App(tk.Tk):
             tree.tag_configure("Event", foreground=p["warn"])
             tree.tag_configure("Objekt", foreground=p["warn"])
             tree.tag_configure("Log", foreground=p["bad"])
+        self.glance_box.show(self.glance_box.data)
+        if hasattr(self, "cases_page"):
+            self.cases_page.dots.later()
         self._show_mod()
         self._relabel_settings()
         for w in self._widgets(self):                        # schon einmal geöffnete Auswahllisten
@@ -1183,6 +1188,7 @@ class App(tk.Tk):
                                "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen")      # nur zu sehen, wenn es welche gibt
         self.txt_bug_ctx = self._textbox(self.bug_nb)
         self.txt_bug_ai = self._textbox(self.bug_nb, mono=False)
+        self.glance_box = glance.Box(self, self.txt_bug_ai)
         self.bug_nb.add(self.txt_bug_ctx.master, text="Fundstellen")
         self.bug_nb.add(self.txt_bug_ai.master, text="KI-Analyse")
         self.txt_bug_de, self.txt_bug_en = self._report_tab(self.bug_nb, "Fehleranalyse")
@@ -1556,6 +1562,7 @@ class App(tk.Tk):
                 pass
         self.jlog("Abgebrochen", meta={"Status vorher": self.var_info.get()}, case=self._ai_of or ("_ohne_fall" if self._apart else ""),
                   title="Fall" if self._apart else self._case_title())
+        self._stopped()
         self._ai_of = ""
         self._set_busy(False, "Abgebrochen. (Eine laufende Suche oder ein Scan endet im Hintergrund von selbst.)")
 
@@ -1581,7 +1588,32 @@ class App(tk.Tk):
     def _on_translated(self, data):
         self.report_page._apply_translation(*data)
 
+    def _new_glance(self):
+        """Nach einer Analyse. Der Verlauf der KI steht schon im Textfeld."""
+        self._glance = {}
+        self._glance = glance.build(self.case_data())
+        self.glance_box.show(self._glance)
+
+    def _stopped(self, why: str = ""):
+        """Eine Analyse endete ohne Ergebnis. Gab es davor eines, gilt das weiter, sonst zeigt es der Kasten."""
+        case = self._ai_of
+        if not case or case == "_ohne_fall" or self.batch or getattr(self, "_follow", False):      # in einer Reihe steht der Grund in deren Fenster
+            if case and case == self.case_id(create=False):
+                self.glance_box.show(self._glance)
+            return
+        with caseflow.at(self, case) as place:
+            if place.gone:
+                return
+            if not self._glance or self._glance.get("stopped"):
+                self._glance = glance.stopped(why)
+            else:
+                self._glance = self._glance | {"now": "Der letzte Versuch brach ab, das hier ist das Ergebnis davor. " + self._glance.get("now", "").removeprefix("Der letzte Versuch brach ab, das hier ist das Ergebnis davor. ")}
+            if not place.other:
+                self.save_case()
+        self.glance_box.show(self._glance)
+
     def _on_cancelled(self, msg):
+        self._stopped()
         self._ai_of = ""
         self._set_busy(False, msg)
 
@@ -1590,6 +1622,7 @@ class App(tk.Tk):
 
     def _on_error(self, msg):
         self.activity.note("FEHLER", msg)
+        self._stopped(msg)
         self.journal.error(self._ai_of or getattr(self, "_case_id", ""), msg)
         self._ai_of, self._then = "", None
         self._set_busy(False, msg)
@@ -1601,6 +1634,7 @@ class App(tk.Tk):
     def _on_used_up(self, msg):
         """Kontingent leer. Eine getippte Frage bleibt im Feld stehen."""
         self.activity.note("KI", msg)
+        self._stopped(msg)
         self.journal.error(self._ai_of or getattr(self, "_case_id", ""), msg)
         self._ai_of = ""
         self._set_busy(False, " ".join(msg.splitlines()[:2]))
@@ -2796,6 +2830,7 @@ class App(tk.Tk):
             if en:
                 self._set_text(self.txt_bug_en, en)
             self._result = "Claude" if engine == "claude" and not v and final.strip() else cases.result_of(final, v)
+            self._new_glance()
             self.save_case()
         self._stage_ctx, step_paths = self._bug_ctx_text, self._paths()
         self._paid = granted[0]
@@ -3191,6 +3226,7 @@ class App(tk.Tk):
                 self._set_text(self.txt_bug_de, self._bug_report_de(desc, de))
                 if en:
                     self._set_text(self.txt_bug_en, en)
+                self._new_glance()
             self.save_case()
         self.run_ai("claude", follow, self.txt_bug_ai, self.badge_bug, done, job=job, append=True)
 
@@ -3397,7 +3433,7 @@ class App(tk.Tk):
              "save_text": self._save_text, "save_facts": self._save_facts, "facts": self._bug_facts,
              "claude_session": self._claude_session, "mod_version": self.version,
              "analysis": getattr(self, "_last_bug_analysis", ""), "verdict": getattr(self, "_verdict", ""),
-             "result": self._result,
+             "result": self._result, "glance": self._glance,
              "report_de": self.txt_bug_de.get("1.0", "end").strip(),
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
@@ -3504,6 +3540,8 @@ class App(tk.Tk):
         self._last_bug_analysis = d.get("analysis", "")
         self._verdict = d.get("verdict", "")
         self._result = d.get("result", "")
+        self._glance = d["glance"] if isinstance(d.get("glance"), dict) and d["glance"] else glance.build(d)
+        self.glance_box.show({} if case and case == self._ai_of else self._glance)
         self._save_states = None
         self._save_text, self._save_facts = d.get("save_text", ""), d.get("save_facts", [])
         self._bug_facts, self._claude_session = d.get("facts", []), d.get("claude_session", "")
@@ -3636,6 +3674,8 @@ class App(tk.Tk):
         self._complex_changed()
         self.clear_images()
         self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict, self._result = [], "", "", "", ""
+        self._glance = {}
+        self.glance_box.show({})
         self._save_text, self._save_facts, self._save_states = "", [], None
         self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
         self._to_suggestion, self._triage = "", {}
@@ -3737,6 +3777,8 @@ class App(tk.Tk):
         self._hard = self.var_complex.get()             # im Thread kein Zugriff auf Tk-Variablen
         if not append:
             self._set_text(target, "")
+            if of_case:
+                self.glance_box.show({})                     # kommt mit dem Ergebnis wieder
         self._set_busy(True, "KI-Analyse läuft …")
         if engine == "ollama" and stellaris_running():
             self.var_info.set("Hinweis: Stellaris läuft und belegt Grafikspeicher – die lokale KI kann dadurch "
