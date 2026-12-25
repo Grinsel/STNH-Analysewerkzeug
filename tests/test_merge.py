@@ -57,9 +57,9 @@ class Joined(unittest.TestCase):
     def test_attachments_by_content(self):
         a, twin, b = self.file("a.png"), self.file("x/a2.png", "a.png"), self.file("b.png")
         got = self.join({"images": [a]}, {"images": [twin, b], "image": b}, {"images": [str(self.base / "weg.png")]})
-        self.assertEqual((got["images"], got["bugreport"].get("shots_used")), ([a, b], None))
+        self.assertEqual((got["images"], got["bugreport"]["shots_own"]), ([a, b], False))
         got = self.join({"images": [a]}, {"bugreport": {"shots": [b]}})["bugreport"]
-        self.assertEqual((got["shots"], got["shots_used"]), ([a, b], True))
+        self.assertEqual((got["shots"], got["shots_own"]), ([a, b], True))
         got = self.join({"images": [a], "bugreport": {"shots": [], "shots_used": True}}, {"images": [b]})["bugreport"]
         self.assertEqual(got["shots"], [b])                  # was im Hauptfall entfernt wurde, kommt nicht wieder
 

@@ -122,10 +122,11 @@ def joined(main: str, data: dict[str, dict], titles: dict[str, str], files, when
     # Bilder, Spielstände, Dateien
     d["images"] = d.get("images", []) + find.join(main, d.get("images", []), [(i, x.get("images", []) + [x.get("image", "")]) for i, x in rest])
     reports = {i: x.get("bugreport", {}) for i, x in data.items()}
-    if any(r.get("shots_used") or r.get("shots") for r in reports.values()):      # sonst kommen die Bilder der Fehlersuche ohnehin von selbst
-        shots = {i: r.get("shots", []) if r.get("shots_used") or r.get("shots") else data[i].get("images", []) for i, r in reports.items()}
+    own = {i: cs.shots_own(r, data[i].get("images", [])) for i, r in reports.items()}
+    rep["shots_own"] = any(own.values())
+    if rep["shots_own"] or any(r.get("shots") for r in reports.values()):          # sonst kommen die Bilder der Fehlersuche ohnehin von selbst
+        shots = {i: r.get("shots", []) if own[i] else list(dict.fromkeys(r.get("shots", []) + data[i].get("images", []))) for i, r in reports.items()}
         rep["shots"] = shots[main] + find.join(main, shots[main], [(i, shots[i]) for i, _ in rest])
-        rep["shots_used"] = True
     mine = rep.get("saves", [])
     extra = find.join(main, mine, [(i, reports[i].get("saves", [])) for i, _ in rest])
     links = {str(p): link for i, _ in rest for x, link in (reports[i].get("save_links") or {}).items() if (p := find.real(i, x)) and str(p) in extra}

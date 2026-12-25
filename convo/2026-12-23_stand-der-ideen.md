@@ -152,6 +152,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G75 | Fundstellen für die lokale KI auf den Kontext kürzen, abgeschnittene Anfragen erkennen | 1.82.0 |
 | G76 | Deutschen und englischen Titel getrennt behalten | 1.83.0 |
 | G77 | Status „bereit“ zwischen Entwurf und gemeldet | 1.84.0 |
+| G78 | Später angehängte Bilder kommen auch von selbst in den Bugreport | 1.84.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -1,7 +1,7 @@
 # Vierzehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0. Beide Titel (G76) ist 1.83.0. Status „bereit“ (G77) ist 1.84.0.
+Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0. Beide Titel (G76) ist 1.83.0. Status „bereit“ (G77) ist 1.84.0. Später angehängte Bilder (G78) ist 1.84.1.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -75,3 +75,8 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Steht im Filter, beim Sortieren und unter „Markierte auf:“ zwischen „Entwurf“ und „gemeldet“, auch im Bugreport und bei Vorschlägen. Mit dem Link wird daraus „gemeldet“.
 - Alle Stellen mit „Entwurf“ sind geprüft: Vorsortieren, mehrere analysieren, Zusammenlegen und „Alle automatisch gefundenen Entwürfe löschen“ lassen fertige Berichte in Ruhe und sagen, warum. „Schon gemeldet?“, die Warnung beim
   Löschen und der Link statt des Spielstands zählen sie als noch nicht gemeldet. Einen einzelnen kannst du weiter von Hand analysieren.
+**4. G78 Später angehängte Bilder, Version 1.84.1:**
+
+- Beim Öffnen von „Bugreport“ kommt alles dazu, was in der Fehlersuche neu ist. Entfernst du dort ein Bild, wählst selbst eine Datei oder klickst auf „Leeren“, bleibt die Liste ab dann, wie sie ist.
+- „Aus Fehlersuche“ zählt nicht als eigene Änderung. Gemeldete Fälle bleiben, „bereit“ nimmt neue Bilder noch an.
+- Bei Fällen aus 1.76.1 bis 1.84.0 ist nicht gespeichert, ob du die Liste geändert hast. Fehlt dort ein Bild, holt das Werkzeug es nicht von selbst, es könnte entfernt worden sein.

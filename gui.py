@@ -83,7 +83,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.84.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.84.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -3449,7 +3449,7 @@ class App(tk.Tk):
         self._set_text(self.txt_bug_de, d.get("report_de", ""))
         self._set_text(self.txt_bug_en, d.get("report_en", ""))
         if d.get("bugreport") and hasattr(self, "report_page"):
-            self.report_page.import_(d["bugreport"])
+            self.report_page.import_(d["bugreport"], d.get("images", []))
         self.report_page.load_status(d.get("status", ""), d.get("link", ""))
 
     def archive_case(self):

@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.84.1",
+  "datum": "25.12.2026",
+  "de": [
+   "Bugreport: Auch Bilder, die du später in der Fehlersuche anhängst, kommen von selbst dazu, bis du die Liste dort selbst änderst."
+  ],
+  "en": [
+   "Bug report: pictures you attach later in the bug search are also added by themselves, until you change the list there yourself."
+  ],
+  "fi": [
+   "Virheraportti: myös myöhemmin virheenhakuun liittämäsi kuvat lisätään itsestään, kunnes muutat luetteloa siellä itse."
+  ]
+ },
+ {
   "version": "1.84.0",
   "datum": "25.12.2026",
   "de": [

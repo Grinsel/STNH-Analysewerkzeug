@@ -125,6 +125,13 @@ def titles(rep: dict) -> tuple[str, str]:
     return (before, own) if before and own.strip() and not forum and before != own.strip() else (own, forum)
 
 
+def shots_own(rep: dict, images: list[str]) -> bool:
+    """Hat der Tester die Bilder im Bugreport selbst geändert? Vor 1.84.1 stand das nicht im Fall: Weicht die Liste von der Fehlersuche ab, gilt sie als geändert."""
+    if isinstance(rep.get("shots_own"), bool):
+        return rep["shots_own"]
+    return bool(rep.get("shots_used") or rep.get("shots")) and set(rep.get("shots", [])) != set(images)
+
+
 def case_names(d: dict) -> dict[str, str]:
     """Worum geht es im Fall? Nur ausdrücklich Genanntes, nicht jeder Treffer der Suche."""
     rep = d.get("bugreport", {})
