@@ -45,6 +45,13 @@ class GameMode(unittest.TestCase):
             "mp_\x13empire_star\x13 \x13navy_size\x13 \x11ADominion\x11! 2", "\x13navy_size\x13 \x11PGorn\x11!", "mp_Bajor", "Mpire of Man", ""))]
         self.assertEqual(got, [("multi", "Dominion 2"), ("single", "Gorn"), ("multi", "Bajor"), ("single", "Mpire of Man"), ("", "")])
 
+    def test_number_of_the_run_is_not_part_of_the_name(self):
+        for name, shown, realm in (("\x13empire_star\x13 \x11AUndine-Vorhut\x11! 3", "Undine-Vorhut 3", "Undine-Vorhut"), ("mp_\x11ADominion\x11! 12", "Dominion 12", "Dominion"),
+                                   ("\x11ASektor 7\x11!", "Sektor 7", "Sektor 7"), ("\x11ASektor 7\x11! 2", "Sektor 7 2", "Sektor 7"),
+                                   ("Spezies 8472", "Spezies 8472", "Spezies 8472"), ("\x11AGorn\x11!", "Gorn", "Gorn"), ("", "", "")):
+            info = self.save(name)
+            self.assertEqual((info.empire, info.realm), (shown, realm))
+
     def test_multiplayer_asks_for_the_log_not_the_console(self):
         r = lambda **kw: cases.checklist(rp.Report(title="T", problem="P", mod_version="a", **kw), [])[1]
         self.assertTrue(any("error.log" in x for x in r(game_mode="multi")))

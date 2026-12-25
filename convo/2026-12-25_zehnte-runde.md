@@ -1,7 +1,7 @@
 # Zehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit
-Ergebnis: Kleine Bildschirme (G51) sind 1.61.0. Verlauf und Debug-Verlauf als Fenster (G52) sind 1.62.0.
+Ergebnis: Kleine Bildschirme (G51) sind 1.61.0. Verlauf und Debug-Verlauf als Fenster (G52) sind 1.62.0. Reich ohne Nummer des Durchgangs (G53) ist 1.63.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -66,3 +66,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. 57 bis 67 sind 
 - „Zeigen“ wählt: alles, Bedienung, Fenster und Rückfragen, Fall, KI, Listen, Meldungen, Spiel. Fehler sind rot und stehen in jeder Auswahl.
 - Der Absturzbericht (🩺) ist dorthin umgezogen. Nach einem Fehler oder Hänger steht am Knopf unten rechts „⚠“ in Rot, bis zum Neustart.
 - Beide Fenster merken sich ihren Platz und gehen beim Start wieder auf. Im Anfänger-Modus nicht, dort gab es den Verlauf auch bisher nicht.
+**3. G53 Reich ohne Nummer des Durchgangs, Version 1.63.0:**
+
+- Weg fällt nur eine Zahl **hinter** dem Endzeichen des farbigen Namens. „Sektor 7“ bleibt „Sektor 7“, im zweiten Durchgang wird aus „Sektor 7 2“ wieder „Sektor 7“.
+- Gilt beim Anhängen eines Spielstands im Bugreport, im Testplan und im Anfänger-Modus. In der Auswahl der Spielstände steht die Zahl weiter dabei. Vorhandene Fälle bleiben, wie sie sind.
+- An echten Spielständen nachgesehen (nur gelesen): Die Zahl steht bei farbigen Namen immer hinter dem Endzeichen.
+- **Bleibt so:** Reiche ohne farbigen Namen, z. B. „United Nations of Earth 2“. Dort lässt sich die Nummer nicht sicher von einer echten Zahl im Namen unterscheiden.

@@ -473,8 +473,8 @@ class ReportPage(stepkeys.StepKeys):
         self.saves.append(p)
         self.lst_saves.insert("end", f"{p.name}  ·  {info.empire}  ·  {info.date}  ·  {info.size_mb} MB")
         if not self.vars["empire"].get():
-            self.vars["empire"].set(info.empire)
-            self.auto["empire"] = info.empire
+            self.vars["empire"].set(info.realm)
+            self.auto["empire"] = info.realm
         if not self.vars["year"].get():
             self.vars["year"].set(info.year)
             self.auto["year"] = info.year

@@ -552,7 +552,7 @@ class Window(tk.Toplevel):
                 app.report_page.add_shot(pic)
             if save:
                 if info:
-                    app.report_page.vars["empire"].set(info.empire or app.report_page.vars["empire"].get())
+                    app.report_page.vars["empire"].set(info.realm or app.report_page.vars["empire"].get())
                 app.report_page.add_save(save)
         if not place.other:
             app.save_case()

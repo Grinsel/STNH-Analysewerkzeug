@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.63.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Im Bugreport steht das Reich ohne die Nummer des Durchgangs: „Undine-Vorhut“ statt „Undine-Vorhut 3“."
+  ],
+  "en": [
+   "The bug report names the empire without the number of the run: \"Undine Vanguard\" instead of \"Undine Vanguard 3\"."
+  ],
+  "fi": [
+   "Vikaraportissa valtakunnan nimi on ilman pelikerran numeroa: \"Undine Vanguard\" eikä \"Undine Vanguard 3\"."
+  ]
+ },
+ {
   "version": "1.62.0",
   "datum": "25.12.2026",
   "de": [
