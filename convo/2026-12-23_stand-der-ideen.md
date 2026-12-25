@@ -136,6 +136,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G58 | Gleichen Spielstand nur einmal hochladen und speichern | 1.68.0 |
 | G55 | Testplan mit dem Finger bedienen: breite Leisten, Wischen | 1.69.0 |
 | G60 | Großprüfung mit der lokalen KI, erster Bereich: Anführereigenschaften | 1.70.0 |
+| G65 | Vorsortieren: Spalte „Dabei“ sortiert richtig | 1.70.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

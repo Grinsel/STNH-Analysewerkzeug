@@ -109,6 +109,19 @@ class Uploads(AppCase):
             r.preview()
             self.assertEqual("Spielstand fehlt" in r.lbl_check.cget("text"), missing, desc)
 
+    def test_no_save_by_itself_for_text_errors(self):
+        app, r = self.app, self.app.report_page
+        with mock.patch.object(r, "add_newest_save") as newest, mock.patch.object(r, "translate"):
+            for desc, kind, calls in (("Der Text im Fenster fehlt", "", 0), ("Das Schiff fliegt nicht", "", 1), ("Das Schiff fliegt nicht", "text", 1), ("Der Text im Fenster fehlt", "event", 2)):
+                app.new_case()
+                app.txt_desc.insert("1.0", desc)
+                r.set_kind(kind)
+                r.from_bugsearch()
+                self.assertEqual(newest.call_count, calls, (desc, kind))
+            self.case("Der Text im Fenster fehlt")
+            r.from_bugsearch()
+            self.assertEqual(r.saves, [self.sav])                                             # ein angehängter bleibt
+
     def test_merge_only_after_yes(self):
         app = self.app
         with mock.patch.object(casefiles, "_share", lambda *a: False):

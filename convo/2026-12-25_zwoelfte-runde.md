@@ -1,7 +1,7 @@
 # Zwölfte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel)
-Ergebnis: –
+Status: in Arbeit
+Ergebnis: Sortieren (G65) ist 1.70.1.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -54,3 +54,14 @@ Gefundenes steht kurz und mit Datei und Zeile in den Fundstellen. Es zählt nich
 gehen a) und e) vor. Bitte in Teilen bauen, wenn es für einen Pull Request zu groß wird.
 
 **Danach bitte anhalten.** Am Ende bitte wieder die kurze Testliste.
+
+## 2026-12-25 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.70.0) auf.
+
+**1. G65 „Dabei“ sortiert nicht, Version 1.70.1:**
+
+- Steht in einer Zelle nur ein Zeichen, zählt jetzt das Zeichen: ☑ vor ☐, ✓ vor ✗. Beim An- und Abwählen bleibt jede Zeile, wo sie ist, sortiert wird erst beim nächsten Klick auf die Überschrift.
+- Die anderen Spalten mitgeprüft: „Neu“ (●) bei den Log-Fehlern und „Link“ (✓) in „Meldungen“ sortierten schon richtig, dort ist die Zelle sonst leer. „–“ steht jetzt wie Leeres immer am Ende.
+- **Dazu deine Antwort zu G58:** Bei reinen Textfehlern hängt „Aus Fehlersuche übernehmen“ keinen Spielstand mehr an. Hast du eine Fehlerart gewählt, zählt die. Ein angehängter bleibt.
+- `test_always` verlangte eine Übersetzung jeder Regel. Nach deinen neuen Regeln wurde er dadurch rot, das war zu streng. Er prüft jetzt nur, dass alle Regeln auch auf Englisch angezeigt werden, zur Not auf Deutsch.

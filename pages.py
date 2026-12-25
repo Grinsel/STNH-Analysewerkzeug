@@ -729,7 +729,7 @@ class ReportPage(stepkeys.StepKeys):
                 self._set(self.txt["summary"], idea)
         for img in app.images:
             self.add_shot(img)
-        if not self.saves:
+        if not self.saves and not self._text_issue():       # für einen falschen Text braucht niemand den Spielstand
             self.add_newest_save()
         if not self.vars["area"].get():
             files = [h.file for h in getattr(app, "bug_hits", [])[:8]]
@@ -891,6 +891,11 @@ class ReportPage(stepkeys.StepKeys):
                          fix_tested=self.var_tested.get(), saves=list(saves.values()), save_links={saves[p]: link for p, link in self.save_links.items() if p in saves}, screenshots=list(self.shots),
                          logs=[log] if log else [], files=list(self.files))
 
+    def _text_issue(self) -> bool:
+        """Reiner Textfehler? Eine gewählte Fehlerart geht vor."""
+        app = self.app
+        return self.kind == "text" if self.kind else chain.is_text_issue(app.txt_desc.get("1.0", "end"), app.var_task.get(), app._bug_ctx_text)
+
     def preview(self):
         self._show_cells()
         self._hw_look()
@@ -905,7 +910,7 @@ class ReportPage(stepkeys.StepKeys):
         left = rp.german_left(dataclasses.replace(r, boxed=False).body() + "\n" + r.title)   # Kasten nicht prüfen-blind
         p = self.app.pal
         needs = set(kinds.NEEDS[self.kind])
-        if not self.kind and chain.is_text_issue(self.app.txt_desc.get("1.0", "end"), self.app.var_task.get(), self.app._bug_ctx_text):
+        if not self.kind and self._text_issue():
             needs.discard("save")                       # ein falscher Text steht in der Mod, dafür braucht niemand den Spielstand
         light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger", self.var_hw.get(), needs)
         head, colour = {"rot": ("● Noch nicht melden", "bad"), "gelb": ("● Kann raus, besser wäre mehr", "warn"),

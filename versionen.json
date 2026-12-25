@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.70.1",
+  "datum": "25.12.2026",
+  "de": [
+   "Vorsortieren: Die Spalte „Dabei“ lässt sich sortieren, angekreuzte zuerst.",
+   "Bei reinen Textfehlern hängt „Aus Fehlersuche übernehmen“ keinen Spielstand mehr von selbst an. Ein schon angehängter bleibt."
+  ],
+  "en": [
+   "Presorting: the \"Included\" column can be sorted, ticked ones first.",
+   "For pure text errors, taking over from the bug search no longer attaches a save by itself. One that is already attached stays."
+  ],
+  "fi": [
+   "Esilajittelu: sarakkeen \"Mukana\" voi lajitella, valitut ensin.",
+   "Pelkissä tekstivirheissä virheenhausta tuominen ei enää liitä tallennusta itsestään. Jo liitetty pysyy."
+  ]
+ },
+ {
   "version": "1.70.0",
   "datum": "25.12.2026",
   "de": [

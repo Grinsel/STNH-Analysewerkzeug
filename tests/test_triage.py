@@ -288,6 +288,19 @@ class Window(AppCase):
         self.assertEqual((self.saved(0)["triage"], self.saved(2)["triage"]), ({"way": CLAUDE}, {"way": LOCAL}))
         self.assertIn("Fehler 0", self.saved(0)["desc"])
 
+    def test_sorting_by_the_tick(self):
+        win = self.open()
+        win.toggle([self.ids[2]])
+        win.toggle([self.ids[1]])
+        first = lambda: [self.ids.index(i) for i in win.tree.get_children()]
+        win.tree.table.click("on")
+        self.assertEqual(first(), [1, 2, 0, 3])
+        win.toggle([self.ids[1]])
+        self.app.update()
+        self.assertEqual(first(), [1, 2, 0, 3])                                               # beim Abwählen springt nichts weg
+        win.tree.table.click("on")
+        self.assertEqual(first(), [0, 1, 3, 2])
+
     def test_complex_topics_only_with_claude(self):
         cases.write_fields(self.app.CASES / f"{self.ids[0]}.json", complex=True)
         self.app.refresh_cases()
