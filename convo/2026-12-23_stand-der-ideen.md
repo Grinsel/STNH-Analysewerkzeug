@@ -17,7 +17,6 @@ Beschrieben in `2026-12-25_elfte-runde.md`. Davor kommt dort noch ein kleiner Fe
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G61 | Vorsortieren: Claude nur bei unklar, ohne Kontingent lokal weiter, Zeitpunkt anzeigen | beauftragt |
 | G56 | Eigenes Titel-Feld für Fälle | beauftragt |
 | G57 | Zeigen, was bei Textfehlern automatisch geprüft wird | beauftragt |
 | G58 | Gleichen Spielstand nur einmal hochladen und speichern | beauftragt |
@@ -139,6 +138,7 @@ Beschrieben in `2026-12-25_elfte-runde.md`. Davor kommt dort noch ein kleiner Fe
 | G52 | Verlauf und Debug-Verlauf als eigene Fenster, unten nur zwei kleine Knöpfe | 1.62.0 |
 | G53 | Reich im Bericht ohne die Nummer des Durchgangs | 1.63.0 |
 | G54 | Viele Entwürfe vorsortieren: Größe, Grund und Weg je Entwurf, dann alles nacheinander | 1.64.0 |
+| G61 | Vorsortieren: Claude nur bei unklar, ohne Kontingent lokal weiter, Zeitpunkt anzeigen, auf Wunsch von selbst weiter | 1.65.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

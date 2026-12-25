@@ -8,6 +8,7 @@ from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
+import batch  # noqa: E402
 import cases  # noqa: E402
 import costs  # noqa: E402
 import gui  # noqa: E402
@@ -50,7 +51,7 @@ E6 | klein | irgendwie | falscher Weg | -""", list("abcdef"))
 
     def test_unknown_values_in_a_case(self):
         for bad in (None, 5, "x", [], {"size": "riesig", "way": 3, "same": "abc"}):
-            self.assertEqual(cases.triage_of(bad), {"size": "", "way": "", "why": "", "same": ()})
+            self.assertEqual(cases.triage_of(bad), {"size": "", "way": "", "wait": "", "why": "", "same": ()})
 
 
 class Window(AppCase):
@@ -69,6 +70,8 @@ class Window(AppCase):
             self.ids.append(app.case_id())
         app.new_case()
         self.log, self.triage_answer, self.questions, self.agree = [], "", [], True
+        self.review = lambda who: "URTEIL: UNKLAR" if who == "lokal" and self.unclear == next(n for _, n in reversed(self.log) if n != "prüfen") else "URTEIL: BESTÄTIGT"
+        self.unclear = 1                                                                      # dieser Entwurf bleibt lokal unklar
         for name, fn in (("_run_ollama", lambda p, *a: self.answer("lokal", p)), ("_run_claude", lambda p, *a: self.answer("claude", p)),
                          ("_ollama_gpu_share", lambda *a: None), ("_ollama_unload", lambda *a: None)):
             self.patch(app, name, fn)
@@ -94,7 +97,10 @@ class Window(AppCase):
             return got
         if "strenger, skeptischer Gutachter" in prompt:
             self.log.append((who, "prüfen"))
-            return "URTEIL: BESTÄTIGT"
+            got = self.review(who)
+            if isinstance(got, Exception):
+                raise got
+            return got
         self.log.append((who, next(n for n in range(9) if f"Fehler {n} bei" in prompt)))
         return CAUSE
 
@@ -127,7 +133,6 @@ class Window(AppCase):
 
     def test_from_the_estimate_to_the_analysis(self):
         app = self.app
-        app.cfg["review_rounds_claude"] = 1
         win = self.open()
         self.triage_answer = self.FOUR
         self.ask(win, "ollama")
@@ -139,7 +144,7 @@ class Window(AppCase):
         self.assertIn("höchstens 2 Anfragen an Claude", win.var_sum.get())
         self.assertEqual((app.case_id(create=False), app.has_content()), ("", False))         # es entsteht kein leerer Fall
         page = app.cases_page
-        self.assertEqual(page.tree.set(self.ids[b], "plan"), "mittel · lokal, Claude prüft")
+        self.assertEqual(page.tree.set(self.ids[b], "plan"), "mittel · lokal, Claude bei unklar")
         page.sort_by("plan")
         self.assertEqual([self.ids.index(i) for i in page.tree.get_children()][:3], [a, b, c])
 
@@ -152,12 +157,12 @@ class Window(AppCase):
         win.start()
         self.wait(lambda: app.batch is None)
         self.assertEqual(len(self.questions), 2)                                              # eine Rückfrage für alles
-        self.assertEqual(sorted(self.log, key=str), sorted([("lokal", a), ("lokal", "prüfen"), ("lokal", b), ("claude", "prüfen"), ("claude", c)], key=str))
+        self.assertEqual(sorted(self.log, key=str), sorted([("lokal", a), ("lokal", "prüfen"), ("lokal", b), *[("lokal", "prüfen")] * 2, ("lokal", b), ("claude", "prüfen"), ("claude", c)], key=str))
         self.assertEqual([self.saved(x)["result"] for x in (a, b, c, d)], ["belegt", "belegt", "Claude", ""])
         self.assertEqual(self.saved(a)["triage"]["size"], "klein")                            # die Analyse lässt die Einschätzung stehen
 
     def test_stop_and_go_on_without_asking_the_ai_again(self):
-        app = self.app
+        app, self.unclear = self.app, None
         win = self.open()
         self.triage_answer = "\n".join(f"E{n} | klein | nur lokal | x | -" for n in range(1, 5))
         self.ask(win, "ollama")
@@ -173,6 +178,102 @@ class Window(AppCase):
         self.wait(lambda: app.batch is None)
         self.assertEqual([self.saved(i)["result"] for i in range(4)], ["belegt"] * 4)
         self.assertNotIn(("lokal", "vorsortieren"), self.log)
+
+    EMPTY = "You've hit your session limit · resets 5am"
+
+    def ways_set(self, ways):
+        """Entwürfe mit diesen Wegen, wie nach dem Einschätzen."""
+        for i, way in zip(self.ids, ways):
+            cases.write_fields(self.app.CASES / f"{i}.json", triage={"size": "klein", "way": way})
+        self.app.refresh_cases()
+        return self.open()
+
+    def batches(self):
+        return [w for w in self.app.winfo_children() if isinstance(w, batch.Batch)]
+
+    def test_used_up_everything_without_claude_goes_on(self):
+        """Entwurf 0 gleich Claude, 1 bleibt lokal unklar, 2 nur lokal, 3 gleich Claude."""
+        app, empty = self.app, [True]
+        real = self.answer
+        claude = mock.Mock(side_effect=lambda p, *a: (_ for _ in ()).throw(costs.UsedUp(costs.used_up(self.EMPTY))) if empty[0] else real("claude", p))
+        self.patch(app, "_run_claude", claude)
+        self.ways_set([CLAUDE, CHECKED, LOCAL, CLAUDE]).start()
+        self.wait(lambda: app.batch is None)
+        self.assertEqual(claude.call_count, 1)                                                # nach der ersten Absage nicht mehr gefragt
+        self.assertEqual([self.saved(i)["triage"].get("wait", "") for i in range(4)], ["analysieren", "prüfen", "", "analysieren"])
+        self.assertEqual((self.saved(1)["analysis"], self.saved(2)["result"], self.saved(0)["result"]), (CAUSE, "belegt", ""))
+        page = app.cases_page
+        self.assertEqual(set(page.tree.selection()), {self.ids[i] for i in (0, 1, 3)})
+        self.assertIn("wartet auf Claude", page.tree.set(self.ids[1], "plan"))
+        win, = self.batches()
+        self.assertEqual(win.var_wait.get(), "3 Entwürfe warten auf Claude, weiter ab 05:00 Uhr.")
+        self.assertIn("höchstens 3 Anfragen", win.btn_go.cget("text"))
+        self.assertFalse(win.var_alone.get())
+
+        empty[0], asked = False, len(self.questions)
+        self.log.clear()
+        app.txt_desc.insert("1.0", "inzwischen getippt")
+        self.assertTrue(win.go_on())
+        self.wait(lambda: app.batch is None)
+        self.assertEqual(self.log, [("claude", 0), ("claude", "prüfen"), ("claude", 3)])      # Entwurf 1 wird nicht noch einmal analysiert
+        self.assertEqual([self.saved(i)["result"] for i in range(4)], ["Claude", "belegt", "belegt", "Claude"])
+        self.assertEqual([self.saved(i)["triage"].get("wait", "") for i in range(4)], [""] * 4)
+        self.assertEqual(len(self.questions), asked)
+        self.assertIn("inzwischen getippt", app.txt_desc.get("1.0", "end"))
+
+    def test_the_local_result_without_evidence_waits_too(self):
+        app, empty = self.app, [True]
+        gap = "### Belege fehlen\n- Es fehlt: der Schlüssel XY"
+        self.patch(app, "_run_ollama", lambda p, *a: app.q.put(("ai_chunk", gap)) or gap)     # die Antwort erscheint wie im Betrieb im Feld „KI-Analyse“
+        prompts = []
+
+        def claude(p, *a):
+            if empty[0]:
+                raise costs.UsedUp(costs.used_up(self.EMPTY))
+            prompts.append(p)
+            return "URTEIL: WIDERLEGT\nKORRIGIERTE ANALYSE\n" + CAUSE
+        self.patch(app, "_run_claude", claude)
+        win = self.ways_set([CHECKED])
+        win.start()
+        self.wait(lambda: app.batch is None)
+        self.assertEqual((self.saved(0)["triage"]["wait"], self.saved(0)["result"]), ("prüfen", "Belege fehlen"))
+        empty[0] = False
+        page = app.cases_page
+        page.tree.selection_set(self.ids[0])
+        page.presort().start()                                                                # geht auch später über „Vorsortieren …“
+        self.wait(lambda: app.batch is None)
+        self.assertEqual(len(prompts), 1)
+        self.assertIn('"""### Belege fehlen\n- Es fehlt: der Schlüssel XY"""', prompts[0])
+        self.assertEqual(self.saved(0)["triage"].get("wait", ""), "")
+
+    def test_by_itself_only_with_the_tick_after_the_time_and_when_nobody_types(self):
+        app = self.app
+        self.patch(app, "_run_claude", mock.Mock(side_effect=costs.UsedUp(costs.used_up(self.EMPTY))))
+        self.ways_set([CLAUDE]).start()
+        self.wait(lambda: app.batch is None)
+        win, = self.batches()
+        went = mock.Mock(return_value=True)
+        self.patch(win, "go_on", went)
+        self.patch(win, "after", lambda *a: None)
+        idle = [True]
+        self.patch(win, "_idle", lambda: idle[0])
+        for tick, at, quiet, want in ((False, 0, True, 0), (True, time.time() + 999, True, 0), (True, 0, False, 0), (True, None, True, 0), (True, 1, True, 1)):
+            win.var_alone.set(tick)
+            win.at, idle[0] = at, quiet
+            win._watch()
+            self.assertEqual(went.call_count, want, (tick, at, quiet))
+
+    def test_no_time_no_tick(self):
+        app = self.app
+        self.patch(app, "_run_claude", mock.Mock(side_effect=costs.UsedUp(costs.used_up("Credit balance is too low"))))
+        self.ways_set([CLAUDE]).start()
+        self.wait(lambda: app.batch is None)
+        win, = self.batches()
+        self.assertEqual(str(win.chk_alone.cget("state")), "disabled")
+        self.assertIn("sagt Claude Code nicht", win.var_wait.get())
+
+    def test_name_of_the_way_in_1_64(self):
+        self.assertEqual(cases.triage_of({"way": "lokal, Claude prüft"})["way"], CHECKED)
 
     def test_own_choice_is_kept_and_saved(self):
         win = self.open()

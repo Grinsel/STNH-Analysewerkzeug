@@ -4,10 +4,15 @@ Mehrere Entwürfe nacheinander analysieren: erst lokal vorsortieren, dann die un
 Jeder Fall läuft durch dieselben Schritte wie von Hand: laden, wenn nötig im Mod suchen, analysieren, speichern. Solange liegt ein
 Fenster davor, das die übrige Oberfläche sperrt. Sonst landete Getipptes im falschen Fall. Danach kommt der vorher offene Fall
 mit allem zurück, was noch nicht gespeichert war.
+
+Ist das Kontingent leer, laufen die übrigen weiter, so weit es ohne Claude geht. Was auf Claude wartet, steht im Entwurf (Feld „triage“)
+und macht auf Klick weiter, oder auf Wunsch von selbst, sobald Claude Code es wieder zulässt.
 """
 from __future__ import annotations
 
+import json
 import re
+import time
 import tkinter as tk
 from tkinter import ttk
 
@@ -45,12 +50,31 @@ def question(todo: list[cs.Case], skipped: list, check: int = 0) -> str:
     return "\n".join(lines + (["Übersprungen wird 1 markierter Fall." if len(skipped) == 1 else f"Übersprungen werden {len(skipped)} markierte Fälle."] if skipped else []))
 
 
+def keep_wait(app, c: cs.Case, wait: str, way: str) -> None:
+    """Im Entwurf festhalten, was Claude noch tun muss. Leer = nichts mehr."""
+    here = c.id == app.case_id(create=False)
+    try:
+        old = app._triage if here else json.loads(c.file.read_text(encoding="utf-8")).get("triage")
+    except (OSError, ValueError, AttributeError):
+        return
+    old = old if isinstance(old, dict) else {}
+    new = {k: v for k, v in old.items() if k != "wait"} | ({"wait": wait, "way": cs.triage_of(old)["way"] or way} if wait else {})
+    if new == old:
+        return
+    if here:
+        app._triage = new
+        app.save_case()
+    else:
+        cs.write_fields(c.file, triage=new)
+
+
 class Batch(tk.Toplevel):
     """Fortschrittsfenster und Ablauf. Startet sofort."""
 
     def __init__(self, app, todo: list[cs.Case], skipped: list, engine: str, finished=lambda rest, unclear: None, review: str = "", model: str = "",
-                 how: dict[str, tuple[str, str]] | None = None):
-        """how: je Fall ein eigener Weg (KI, Prüfer), siehe triage.py. Sonst gilt für alle engine und review.
+                 how: dict[str, tuple] | None = None, alone: bool = False):
+        """how: je Fall ein eigener Weg (KI, Prüfer, nur noch prüfen), siehe triage.py. Sonst gilt für alle engine und review.
+        alone: Haken „von selbst weitermachen“, wenn diese Reihe selbst schon eine Fortsetzung ist.
         review: Prüfer, leer = ohne. model: lokales Modell nur für diese Reihe, leer = das eingestellte."""
         super().__init__(app)
         self.how = how or {}
@@ -59,6 +83,7 @@ class Batch(tk.Toplevel):
         self.todo, self.pos, self.stop, self.step, self.over = todo, -1, False, "next", False
         self.done: dict[str, str] = {}                      # Fall -> Ergebnis
         self.failed: list[str] = []
+        self.empty, self.waiting = "", {}                   # Meldung bei leerem Kontingent; Fall -> was Claude noch tun muss
         self.error, self.row = "", 0                        # Meldung des laufenden Falls, Fehler in Folge
         self.title("Mehrere Entwürfe analysieren")
         places.remember(app, self, "batch", (int(760 * app.scale), int(420 * app.scale)))
@@ -68,14 +93,21 @@ class Batch(tk.Toplevel):
         f.pack(fill="both", expand=True)
         self.var_head, self.var_now = tk.StringVar(), tk.StringVar()
         ttk.Label(f, textvariable=self.var_head, style="Head.TLabel").pack(anchor="w")
-        app._wrapped(ttk.Label(f, textvariable=app.var_info, style="Muted.TLabel")).pack(fill="x", pady=(2, 4))
+        self.var_wait = tk.StringVar(self)
+        self.lbl_wait = ttk.Label(f, textvariable=self.var_wait)
+        self.lbl_info = app._wrapped(ttk.Label(f, textvariable=app.var_info, style="Muted.TLabel"))
+        self.lbl_info.pack(fill="x", pady=(2, 4))
         self.bar = ttk.Progressbar(f, maximum=max(1, len(todo)))
         self.bar.pack(fill="x", pady=(0, 8))
         row = ttk.Frame(f)
         row.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn = ttk.Button(row, text="⏹ Nach diesem Fall anhalten", command=self.halt)
         self.btn.pack(side="right")
-        ttk.Label(row, textvariable=self.var_now, style="Muted.TLabel").pack(side="left")
+        self.btn_go = ttk.Button(row, text="▶ Weitermachen", style="Accent.TButton", command=self.go_on)      # erst zu sehen, wenn Entwürfe warten
+        self.var_alone = tk.BooleanVar(self, alone)
+        self.chk_alone = ttk.Checkbutton(f, text="von selbst weitermachen, sobald das Kontingent wieder da ist", variable=self.var_alone)
+        self.lbl_now = ttk.Label(row, textvariable=self.var_now, style="Muted.TLabel")
+        self.lbl_now.pack(side="left")
         self.list = app._tree(f, (("title", "Titel", 460, True), ("result", "Ergebnis", 230, True)), sort=False)
         for c in todo:
             self.list.insert("", "end", iid=c.id, values=(c.title, ""))
@@ -134,6 +166,19 @@ class Batch(tk.Toplevel):
         """Statt einer Fehlermeldung, die auf einen Klick wartet."""
         self.error = msg or "Fehler"
 
+    def used_up(self, msg: str):
+        """Das Kontingent ist leer. Die Reihe läuft weiter, so weit es ohne Claude geht."""
+        self.empty = self.error = msg or "Das Kontingent bei Claude ist aufgebraucht."
+
+    def _way(self, c: cs.Case) -> tuple[str, str, bool]:
+        engine, review, ready = (*self.how.get(c.id, (self.engine, self.review)), False)[:3]
+        return engine, review, ready
+
+    def _wait(self, c: cs.Case, what: str):
+        self.waiting[c.id] = what
+        keep_wait(self.app, c, what, cs.WAYS[2] if self._way(c)[0] == "claude" else cs.WAYS[1])
+        self.list.set(c.id, "result", tr("analysiert, wartet auf Claude") if what == cs.WAITS[0] else tr("wartet auf Claude"))
+
     def _tick(self):
         if not self.app._busy:
             try:
@@ -152,6 +197,11 @@ class Batch(tk.Toplevel):
             return
         c = self.todo[self.pos]
         self.error = ""
+        engine, _, ready = self._way(c)
+        if self.empty and (engine == "claude" or ready):
+            self._wait(c, cs.WAITS[0] if ready else cs.WAITS[1])
+            self.bar.configure(value=self.pos + 1)
+            return
         self.var_head.set(f"Entwurf {self.pos + 1} von {len(self.todo)}: {c.title[:80]}")
         self.list.set(c.id, "result", tr("läuft …"))
         self.list.see(c.id)
@@ -166,13 +216,18 @@ class Batch(tk.Toplevel):
     def _analyse(self):
         self.step = "result"
         if not self.error:
-            self.app._result = ""
-            engine, review = self.how.get(self.todo[self.pos].id, (self.engine, self.review))
-            self.app.analyse_bug(engine, review=review)
+            self.app._result = self.app._unchecked = ""
+            engine, review, ready = self._way(self.todo[self.pos])
+            self.app.analyse_bug(engine, review=review, ready=ready)
 
     def _result(self):
         c, got = self.todo[self.pos], self.app._result
-        if self.error or not got:                            # nichts gespeichert, der Entwurf ist wie vorher
+        if self.error and self.error == self.empty:          # Claude war dran und hat nichts geliefert
+            self._wait(c, cs.WAITS[0] if self._way(c)[2] else cs.WAITS[1])
+        elif got and self.app._unchecked:                    # die lokale Analyse ist gespeichert, nur die Prüfung fehlt
+            self.empty, self.row = self.app._unchecked, 0
+            self._wait(c, cs.WAITS[0])
+        elif self.error or not got:                          # nichts gespeichert, der Entwurf ist wie vorher
             self.failed.append(c.id)
             self.row += 1
             self.list.set(c.id, "result", "✗ " + tr(self.error or "keine Antwort").splitlines()[0][:160])
@@ -180,8 +235,7 @@ class Batch(tk.Toplevel):
                 self.stop = True                             # bei den übrigen ginge es genauso schief
         else:
             self.done[c.id], self.row = got, 0
-            if QUOTA.search(self.app._ai_note):              # Claude kann nicht mehr prüfen, die Analyse selbst ist gespeichert
-                self.stop = True
+            keep_wait(self.app, c, "", "")
             self.list.set(c.id, "result", tr(got))
         self.bar.configure(value=self.pos + 1)
         self.step = "next"
@@ -197,13 +251,74 @@ class Batch(tk.Toplevel):
         self._give_back()
         rest = [c.id for c in self.todo if c.id not in self.done]
         for i in rest:
-            if i not in self.failed:
+            if i not in self.failed and i not in self.waiting:
                 self.list.set(i, "result", tr("noch offen"))
         self.var_head.set(f"Fertig: {len(self.done)} von {len(self.todo)} analysiert." + (f" {len(rest)} sind noch übrig." if rest else ""))
         self.var_now.set("Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort auf „Vorsortieren …“ klicken, die Wege sind gespeichert." if rest and self.how else
                          "Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort noch einmal klicken." if rest else
                          "Was nicht belegt ist, ist in „Meldungen“ markiert." if self.engine == "ollama" else "")
         self.btn.configure(text="Schließen", state="normal")
+        if self.waiting:
+            self._offer()
         self.app.refresh_cases()
         self.app.var_info.set(self.var_head.get())
+        if self.waiting:                                     # auch noch zu sehen, wenn dieses Fenster hinten liegt
+            self.app.var_info.set(costs.waiting(len(self.waiting), self.empty) + ".")
         self.finished(rest, [i for i, r in self.done.items() if r in ("unklar", "Belege fehlen")])
+
+    # ---------- Warten auf Claude ----------
+    IDLE = 120                                               # Sekunden ohne Maus und Tastatur, bevor es von selbst losgeht
+
+    def _offer(self):
+        n = len(self.waiting)
+        self.var_head.set(f"Fertig: {len(self.done)} von {len(self.todo)} analysiert.")
+        self.var_wait.set(costs.waiting(n, self.empty) + ".")
+        self.lbl_now.pack_forget()                           # hier unten steht nur ein Knopf neben dem anderen
+        self.lbl_wait.pack(anchor="w", before=self.lbl_info)
+        self.btn_go.configure(text="▶ Weitermachen (höchstens 1 Anfrage)" if n == 1 else f"▶ Weitermachen (höchstens {n} Anfragen)")
+        self.btn_go.pack(side="right", padx=8)
+        self.at = costs.resume_at(self.empty)
+        if self.at is None:                                  # ohne Uhrzeit weiß niemand, wann es sich lohnt
+            self.var_alone.set(False)
+            self.chk_alone.configure(state="disabled")
+        self.chk_alone.pack(side="bottom", anchor="e", pady=(8, 0), before=self.list.master)
+        self._watch()
+
+    def _idle(self) -> bool:
+        """Niemand arbeitet gerade am PC: Beim Weitermachen ist das Werkzeug gesperrt, das darf niemanden beim Tippen treffen."""
+        try:
+            away = int(self.tk.call("tk", "inactive"))       # Millisekunden, -1 = unbekannt
+        except (tk.TclError, ValueError):
+            away = -1
+        return away >= self.IDLE * 1000 or (away < 0 and not self.app.autosave.dirty)
+
+    def _watch(self):
+        if not self.winfo_exists() or not self.waiting:
+            return
+        if self.var_alone.get() and self.at and time.time() > self.at + 60 and not self.app._busy and not self.app.batch and self._idle() and self.go_on():
+            return
+        self.after(5000, self._watch)
+
+    def go_on(self) -> bool:
+        """Die wartenden Entwürfe fortsetzen. Zugestimmt ist mit dem Klick oder dem Haken, die Zahl steht auf dem Knopf."""
+        app = self.app
+        if app._busy or app.batch:
+            self.var_wait.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
+            return False
+        app.report_page.link_entered()
+        app.keep_case()
+        app.refresh_cases()
+        now = {c.id: c for c in app.known_cases}
+        todo, skipped = split([now[i] for i in self.waiting if i in now], "claude", app.edition)
+        how = {c.id: ("ollama", "Claude", True) if self.waiting[c.id] == cs.WAITS[0] else ("claude", "") for c in todo}
+        if not todo:
+            self.var_wait.set("Die wartenden Entwürfe gibt es nicht mehr, oder sie sind schon gemeldet.")
+            return False
+        if not app.engine_ready("claude") or (any(h[0] == "ollama" for h in how.values()) and not app.engine_ready("ollama")):
+            self.var_wait.set("Claude Code oder Ollama ist gerade nicht bereit. Im Werkzeug rechts oben auf ↻ klicken.")
+            return False
+        alone, engine, finished, model = self.var_alone.get(), self.engine, self.finished, self.model
+        self.waiting = {}
+        self.destroy()
+        Batch(app, todo, skipped, engine, finished, model=model, how=how, alone=alone)
+        return True

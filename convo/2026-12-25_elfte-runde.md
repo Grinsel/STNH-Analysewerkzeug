@@ -1,7 +1,7 @@
 # Elfte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit
-Ergebnis: Das Verlauf-Fenster ist 1.64.1.
+Ergebnis: Das Verlauf-Fenster ist 1.64.1. Vorsortieren, Nachträge (G61) sind 1.65.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -66,3 +66,13 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
   auch hier nachstellen, ein neuer Test macht das jetzt auf jedem System.
 - Dabei gefunden: Zog man das Fenster kleiner, rollte es ebenfalls nicht mehr mit. Auch behoben.
 - Unter Linux konnte ich es nicht selbst laufen lassen. Bitte dort `test_logwin` noch einmal starten.
+**2. G61 Vorsortieren, Nachträge, Version 1.65.0:**
+
+- Der Weg heißt jetzt **„lokal, Claude bei unklar“** und nimmt den Prüfer „automatisch“. Gespeicherte Entwürfe mit dem alten Namen werden erkannt. Gezählt wird höchstens eine Anfrage je Entwurf.
+- **Kontingent leer:** „nur lokal“ läuft weiter. „Lokal, Claude bei unklar“ läuft ebenfalls weiter, nur was lokal unklar bleibt, wartet. „Gleich Claude“ wartet ganz. Nach der ersten Absage wird Claude in dieser Reihe
+  nicht noch einmal gefragt.
+- Das gilt auch für „Lokal analysieren“ mit Claude als Prüfer und für „Mit Claude analysieren“.
+- Beim Weitermachen wird die gespeicherte lokale Analyse nicht wiederholt, Claude prüft nur noch. „▶ Weitermachen“ nennt die Zahl der Anfragen und fragt nicht noch einmal.
+- **Von selbst weitermachen** (aus): nur, solange das Fenster offen ist, nach der genannten Uhrzeit, und erst wenn zwei Minuten lang niemand Maus oder Tastatur benutzt hat. Sonst würde das Werkzeug mitten im Tippen
+  gesperrt. Ohne Uhrzeit ist der Haken gesperrt.
+- Mit nachgemachten Absagen geprüft, nicht mit einem echten leeren Kontingent.

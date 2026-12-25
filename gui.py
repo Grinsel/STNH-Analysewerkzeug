@@ -79,7 +79,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.64.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.65.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -464,6 +464,7 @@ class App(tk.Tk):
         self._ai_case, self._loading = "", False
         self._ai_of, self._ai_text = "", ""                 # Fall, für den die KI gerade arbeitet, und ihre Antwort bis hierher
         self._last_status = self._ai_note = ""
+        self._unchecked = ""                                 # Meldung, wenn Claude nicht mehr prüfen konnte, weil das Kontingent leer ist
         self._paid = False                                   # hat der Tester der laufenden Anfrage zugestimmt?
         self._ai_verdict = self._ai_session = ""            # Urteil und Sitzung dieser Anfrage; in den Fall kommen sie erst am Ende
         self.title(f"STNH Werkzeug {VERSION} – Lokalisierung & Fehlersuche")
@@ -1560,7 +1561,7 @@ class App(tk.Tk):
         self._ai_of = ""
         self._set_busy(False, " ".join(msg.splitlines()[:2]))
         if self.batch:
-            self.batch.fail(msg)
+            self.batch.used_up(msg)
         else:
             messagebox.showwarning("Kontingent aufgebraucht", msg)
 
@@ -2350,8 +2351,9 @@ class App(tk.Tk):
             f"**Version:** {self.version}" if self.version else "",
         ]).strip()
 
-    def analyse_bug(self, engine: str, review: str | None = None):
-        """review: Prüfer, None = wie eingestellt, leer = ohne Gegenprüfung."""
+    def analyse_bug(self, engine: str, review: str | None = None, ready: bool = False):
+        """review: Prüfer, None = wie eingestellt, leer = ohne Gegenprüfung.
+        ready: Die lokale Analyse gibt es schon, nur Claudes Prüfung fehlt noch, weil das Kontingent leer war."""
         desc = self.txt_desc.get("1.0", "end").strip()
         if not desc:
             self.notice("Fehlersuche", "Bitte zuerst den Fehler beschreiben.")
@@ -2368,6 +2370,11 @@ class App(tk.Tk):
         auto = reviewer == "automatisch"
         rev_engine = "claude" if reviewer == "Claude" else "ollama"
         rounds = max(1, int(self.cfg.get("review_rounds_claude" if rev_engine == "claude" else "review_rounds", 2)))
+        rounds = 1 if ready else rounds
+        have = ""
+        if ready:
+            shown = re.sub(r"^═══ Analyse ═══\n", "", self.txt_bug_ai.get("1.0", "end").lstrip()).split("\n═══")[0]
+            have = self._last_bug_analysis or bugsearch.missing_evidence(shown) or "### Belege fehlen\n- Es fehlt: ein Beleg für die Ursache."
         no_local = hasattr(self, "_engines") and not self._engines[0]
         if engine == "ollama" and no_local:
             self.notice("Fehlersuche", "Es ist kein lokales Modell da. Läuft Ollama? Mit Claude geht die Analyse auch ohne.")
@@ -2408,7 +2415,7 @@ class App(tk.Tk):
         self._follow = False
         self.journal.start_round(self.case_id(), "Analyse", task)
 
-        self._escalated, self._ai_note = False, no_check
+        self._escalated, self._ai_note, self._unchecked = False, no_check, ""
         granted = [engine == "claude" or rev_engine == "claude" or bool(self.batch)]       # schon gefragt? Sonst erst, wenn Claude wirklich gebraucht wird
         run_stopped = lambda: self._cancel or (run[0] is not None and self._run is not run[0])
         run = [None]
@@ -2500,8 +2507,11 @@ class App(tk.Tk):
         def by_claude(complete, pr: str) -> str:
             """Claude als Prüfer. Leer, wenn sein Kontingent aufgebraucht ist: Die fertige Analyse soll dann nicht verloren gehen."""
             try:
+                if self.batch and self.batch.empty:          # in dieser Reihe schon leer: nicht bei jedem Entwurf wieder fragen
+                    raise costs.UsedUp(self.batch.empty)
                 return complete("claude", pr)
             except costs.UsedUp as exc:
+                self._unchecked = str(exc)
                 self._ai_note = f"{exc}\nDie Analyse steht unten, aber ohne Prüfung durch Claude."
                 self.q.put(("ai_chunk", f"\n\n({self._ai_note})\n"))
                 return ""
@@ -2549,7 +2559,9 @@ class App(tk.Tk):
                 put(f"({blind})\n\n")
             if review_on:
                 put("═══ Analyse ═══\n")
-            analysis = checked(complete, ask(complete, prompt))
+            analysis = have or checked(complete, ask(complete, prompt))
+            if have:
+                put(have)
             no_cause = lambda: engine == "ollama" and not self._replaced and bugsearch.missing_evidence(analysis)
             if no_cause():
                 return settle(complete, analysis)

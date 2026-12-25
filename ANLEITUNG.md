@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.64.1 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.65.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -439,12 +439,15 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   - Solange das Fenster läuft, ist der Rest gesperrt, sonst landete Getipptes im falschen Fall. Dein offener Fall kommt danach unverändert zurück.
   - **Modell** und **Prüfer** daneben gelten nur für „Lokal analysieren“ und nur für diese Reihe. Vorbelegt sind das Modell von oben rechts und der Prüfer „lokal“. Bei „automatisch“ und „Claude“
     kommt vorher eine Rückfrage, wie viele Anfragen es höchstens werden. Claude analysiert ohne Prüfer.
-  - **⏹ Nach diesem Fall anhalten** lässt den laufenden fertig werden. Ist das Kontingent leer oder scheitern zwei nacheinander, hält es von selbst an. Die
+  - **⏹ Nach diesem Fall anhalten** lässt den laufenden fertig werden. Scheitern zwei nacheinander, hält es von selbst an. Die
     fertigen sind gespeichert, die übrigen markiert: Ein Klick macht dort weiter.
+  - **Kontingent leer:** Was ohne Claude geht, läuft weiter. Die übrigen warten, und am Ende steht da, wie viele es sind und ab wann es weitergeht. Nennt Claude Code keine Uhrzeit, steht das da.
+    **▶ Weitermachen** setzt sie fort. Mit dem Haken **von selbst weitermachen** geschieht das nach der genannten Uhrzeit, wenn das Fenster offen ist und zwei Minuten lang niemand Maus oder Tastatur benutzt.
+    Was lokal schon analysiert ist, bleibt stehen, Claude holt nur die Prüfung nach. In der Spalte „Einschätzung“ steht so lange „wartet auf Claude“. Später geht es auch über **⚖ Vorsortieren …**.
   - Übersprungen werden gemeldete Fälle, Vorschläge, das Archiv, Fälle ohne Beschreibung und Fälle der anderen Fassung.
 - **⚖ Vorsortieren …** (Reiter Meldungen), wenn viele Entwürfe ohne Analyse daliegen: Entwürfe markieren, klicken, dann **Lokal** oder **Mit Claude einschätzen**.
   - Die KI bekommt nur Titel, Beschreibung, Auftrag und die Zahl der Bilder. Mehrere Entwürfe gehen in eine Anfrage: lokal bis zu 8, bei Claude bis zu 20. Claude wird nur nach einer Rückfrage gefragt.
-  - Ergebnis: **klein, mittel, groß** oder **unklar** (die Beschreibung reicht nicht), ein kurzer Grund und ein Weg: **nur lokal**, **lokal, Claude prüft** oder **gleich Claude**. Das ist eine Empfehlung, keine Ursache.
+  - Ergebnis: **klein, mittel, groß** oder **unklar** (die Beschreibung reicht nicht), ein kurzer Grund und ein Weg: **nur lokal**, **lokal, Claude bei unklar** oder **gleich Claude**. Das ist eine Empfehlung, keine Ursache.
   - ☑ wählt einen Entwurf ab oder an. Weg ändern: Zeilen markieren, oben rechts wählen. Unten steht, wie viele Anfragen an Claude es höchstens werden.
   - **▶ Starten** arbeitet alles nacheinander ab, jeden Entwurf auf seinem Weg. Nach dem Anhalten sind die übrigen markiert: noch einmal **⚖ Vorsortieren …** und **▶ Starten**, die Wege sind gespeichert.
   - „⚠ vermutlich dasselbe wie“ ist nur ein Hinweis, zusammengelegt wird nichts. „Komplexe Themen“ gehen immer an Claude.

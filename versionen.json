@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.65.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Leeres Kontingent: Entwürfe, die Claude nicht brauchen, laufen weiter. Die übrigen warten, und es steht da, ab wann es weitergeht. Weiter geht es mit einem Klick, auf Wunsch auch von selbst.",
+   "Vorsortieren: Der mittlere Weg heißt jetzt „lokal, Claude bei unklar“. Claude wird nur gefragt, wenn die lokale Prüfung nicht eindeutig ist.",
+   "Was lokal schon analysiert ist, bleibt gespeichert. Claude holt später nur die Prüfung nach."
+  ],
+  "en": [
+   "Quota used up: drafts that do not need Claude keep running. The others wait, and it says when they can continue. One click continues, or automatically if you like.",
+   "Presorting: the middle route is now called \"local, Claude if unclear\". Claude is only asked when the local check is not conclusive.",
+   "What has already been analysed locally stays saved. Claude only adds the check later."
+  ],
+  "fi": [
+   "Kiintiö loppu: luonnokset, jotka eivät tarvitse Claudea, jatkuvat. Muut odottavat, ja näet milloin ne voivat jatkua. Jatko yhdellä napsautuksella tai halutessasi itsestään.",
+   "Esilajittelu: keskimmäinen reitti on nyt \"paikallinen, Claude jos epäselvää\". Claudelta kysytään vain, jos paikallinen tarkistus ei ole yksiselitteinen.",
+   "Paikallisesti jo analysoitu säilyy. Claude tekee myöhemmin vain tarkistuksen."
+  ]
+ },
+ {
   "version": "1.64.1",
   "datum": "25.12.2026",
   "de": [

@@ -151,7 +151,7 @@ class CasesPage:
         for c in sorted(rows, key=key, reverse=self._reverse):
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
-            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), c.title + mark, " · ".join(tr(x) for x in (c.size, c.way) if x), tr(c.result), self._about(c), c.day,
+            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), c.title + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), tr(c.result), self._about(c), c.day,
                                                           "✓" if c.link else "", tr("Archiv") if c.archived else "",
                                                           self._hint_text(c)))
         self.tree.selection_set([i for i in chosen if i in self.shown])

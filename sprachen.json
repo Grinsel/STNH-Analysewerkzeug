@@ -5319,10 +5319,6 @@
   "en": "local only",
   "fi": "vain paikallinen"
  },
- "lokal, Claude prüft": {
-  "en": "local, Claude checks",
-  "fi": "paikallinen, Claude tarkistaa"
- },
  "gleich Claude": {
   "en": "straight to Claude",
   "fi": "suoraan Claudelle"
@@ -5442,5 +5438,73 @@
  "Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort auf „Vorsortieren …“ klicken, die Wege sind gespeichert.": {
   "en": "The remaining ones are selected in “Reports”. To continue, click “Presort …” there; the routes are saved.",
   "fi": "Loput on valittu kohdassa ”Ilmoitukset”. Jatka napsauttamalla siellä ”Esilajittele …”; reitit on tallennettu."
+ },
+ "lokal, Claude bei unklar": {
+  "en": "local, Claude if unclear",
+  "fi": "paikallinen, Claude jos epäselvää"
+ },
+ "1 Entwurf wartet auf Claude, weiter ab {}.": {
+  "en": "1 draft is waiting for Claude, continues from {}.",
+  "fi": "1 luonnos odottaa Claudea, jatkuu alkaen {}."
+ },
+ "{} Entwürfe warten auf Claude, weiter ab {}.": {
+  "en": "{} drafts are waiting for Claude, continuing from {}.",
+  "fi": "{} luonnosta odottaa Claudea, jatkuu alkaen {}."
+ },
+ "1 Entwurf wartet auf Claude. Wann es weitergeht, sagt Claude Code nicht.": {
+  "en": "1 draft is waiting for Claude. Claude Code does not say when it continues.",
+  "fi": "1 luonnos odottaa Claudea. Claude Code ei kerro, milloin se jatkuu."
+ },
+ "{} Entwürfe warten auf Claude. Wann es weitergeht, sagt Claude Code nicht.": {
+  "en": "{} drafts are waiting for Claude. Claude Code does not say when it continues.",
+  "fi": "{} luonnosta odottaa Claudea. Claude Code ei kerro, milloin ne jatkuvat."
+ },
+ "wartet auf Claude": {
+  "en": "waiting for Claude",
+  "fi": "odottaa Claudea"
+ },
+ "▶ Weitermachen (höchstens 1 Anfrage)": {
+  "en": "▶ Continue (at most 1 request)",
+  "fi": "▶ Jatka (enintään 1 pyyntö)"
+ },
+ "▶ Weitermachen (höchstens {} Anfragen)": {
+  "en": "▶ Continue (at most {} requests)",
+  "fi": "▶ Jatka (enintään {} pyyntöä)"
+ },
+ "▶ Weitermachen": {
+  "en": "▶ Continue",
+  "fi": "▶ Jatka"
+ },
+ "von selbst weitermachen, sobald das Kontingent wieder da ist": {
+  "en": "continue automatically as soon as the quota is back",
+  "fi": "jatka itsestään heti, kun kiintiö on taas käytettävissä"
+ },
+ "Die wartenden Entwürfe gibt es nicht mehr, oder sie sind schon gemeldet.": {
+  "en": "The waiting drafts no longer exist, or they have already been reported.",
+  "fi": "Odottavia luonnoksia ei enää ole, tai ne on jo ilmoitettu."
+ },
+ "Claude Code oder Ollama ist gerade nicht bereit. Im Werkzeug rechts oben auf ↻ klicken.": {
+  "en": "Claude Code or Ollama is not ready right now. Click ↻ at the top right of the tool.",
+  "fi": "Claude Code tai Ollama ei ole juuri nyt valmis. Napsauta työkalun oikeasta yläkulmasta ↻."
+ },
+ "1 Entwurf wartet auf Claude, weiter ab {} um {} Uhr.": {
+  "en": "1 draft is waiting for Claude, continues from {} at {}.",
+  "fi": "1 luonnos odottaa Claudea, jatkuu alkaen {} klo {}."
+ },
+ "1 Entwurf wartet auf Claude, weiter ab {} Uhr.": {
+  "en": "1 draft is waiting for Claude, continues from {}.",
+  "fi": "1 luonnos odottaa Claudea, jatkuu alkaen klo {}."
+ },
+ "{} Entwürfe warten auf Claude, weiter ab {} um {} Uhr.": {
+  "en": "{} drafts are waiting for Claude, continuing from {} at {}.",
+  "fi": "{} luonnosta odottaa Claudea, jatkuu alkaen {} klo {}."
+ },
+ "{} Entwürfe warten auf Claude, weiter ab {} Uhr.": {
+  "en": "{} drafts are waiting for Claude, continuing from {}.",
+  "fi": "{} luonnosta odottaa Claudea, jatkuu alkaen klo {}."
+ },
+ "analysiert, wartet auf Claude": {
+  "en": "analysed, waiting for Claude",
+  "fi": "analysoitu, odottaa Claudea"
  }
 }

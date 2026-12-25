@@ -179,12 +179,15 @@ class Several(AppCase):
         self.assertEqual((self.asked, len(claude), len(self.questions)), ([0, 1, 2], 3, 2))
         self.assertIn("höchstens 3 Anfragen", self.questions[1])
 
-    def test_used_up_reviewer_stops_but_keeps_the_analysis(self):
+    def test_used_up_reviewer_keeps_the_analysis_and_goes_on(self):
         page = self.app.cases_page
         page.cmb_review.current(page.REVIEWS.index("Claude"))
         with mock.patch.object(self.app, "_run_claude", mock.Mock(side_effect=costs.UsedUp(costs.used_up("You've hit your session limit · resets 3:45pm")))):
             self.run_all("ollama")
-        self.assertEqual((self.asked, self.saved(0)["analysis"]), ([0], CAUSE))
+            self.assertEqual(self.app._run_claude.call_count, 1)                              # danach wird Claude nicht mehr gefragt
+        self.assertEqual((self.asked, self.saved(0)["analysis"]), ([0, 1, 2], CAUSE))
+        self.assertEqual([self.saved(i)["triage"] for i in range(3)], [{"wait": "prüfen", "way": cases.WAYS[1]}] * 3)
+        self.assertEqual(set(page.tree.selection()), set(self.ids))
         self.assertIn("ab 15:45 Uhr", self.saved(0)["report_de"])
 
     def test_singular(self):

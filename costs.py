@@ -51,6 +51,38 @@ def used_up(message: str) -> str:
     return f"Das Kontingent bei Claude ist aufgebraucht.\n{when}\nClaude Code meldet: „{said}“"
 
 
+CLOCK = re.compile(r"Weiter geht es ab (?:(?P<date>\d{1,2})\.(?P<month>\d{1,2})\. ?|(?P<day>[A-Z][a-z]+tag|Mittwoch) ?)?(?:(?:um )?(?P<h>\d\d):(?P<m>\d\d) Uhr)?")
+
+
+def resume_at(message: str, now: float | None = None) -> float | None:
+    """Zeitpunkt aus dem Text von used_up. None, wenn Claude Code keine Uhrzeit nennt: Geschätzt wird nichts.
+    Claude Code nennt die Uhrzeit des PCs, die Zeitzone dahinter wird darum nicht umgerechnet."""
+    m = CLOCK.search(message or "")
+    if not m or not m["h"]:
+        return None
+    now = time.time() if now is None else now
+    t = time.localtime(now)
+    at = lambda year, month, day: time.mktime((year, month, day, int(m["h"]), int(m["m"]), 0, 0, 0, -1))
+    if m["date"]:
+        got = at(t.tm_year, int(m["month"]), int(m["date"]))
+        return got if got > now - 180 * 86400 else at(t.tm_year + 1, int(m["month"]), int(m["date"]))
+    days = (list(DAYS.values()).index(m["day"]) - t.tm_wday) % 7 if m["day"] in DAYS.values() else 0
+    got = at(t.tm_year, t.tm_mon, t.tm_mday + days)
+    if got > now - 300:                                      # eben erst vorbei: gleich
+        return got
+    return at(t.tm_year, t.tm_mon, t.tm_mday + (7 if m["day"] else 1))
+
+
+def waiting(n: int, message: str) -> str:
+    """Eine Zeile: wie viele warten, und ab wann es weitergeht."""
+    head = "1 Entwurf wartet auf Claude" if n == 1 else f"{n} Entwürfe warten auf Claude"
+    m = CLOCK.search(message or "")
+    when = m.group(0).removeprefix("Weiter geht es ").strip().rstrip(".") if m else ""
+    if m and m["date"] and not m["h"]:
+        when += "."                                          # „ab 1.12.“
+    return f"{head}, weiter {when}" if when else f"{head}. Wann es weitergeht, sagt Claude Code nicht"
+
+
 def text(n: int, parts: str = "") -> str:
     return ("Diese Anfrage geht an Claude. Das kostet Kontingent." if n == 1 else
             f"Dabei gehen höchstens {n} Anfragen an Claude. Das kostet Kontingent.") + (f"\n\n{parts}" if parts else "")
