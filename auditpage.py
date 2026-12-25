@@ -12,6 +12,7 @@ import audit
 import logpage
 import pictures
 import report as rp
+import sweep
 import tables
 from emptyhint import EmptyHint
 from lang import tr
@@ -34,6 +35,7 @@ class AuditPage:
         self.btn.pack(side="left")
         self.btn_pics = ttk.Button(top, text="🖼 Bilder prüfen", command=self.run_pictures)
         self.btn_pics.pack(side="left", padx=(6, 0))
+        ttk.Button(top, text="🔬 Großprüfung …", command=lambda: sweep.show(app)).pack(side="left", padx=(6, 0))
         self.cmb = ttk.Combobox(top, state="readonly", width=22)
         self.cmb.pack(side="left", padx=8)
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.fill())

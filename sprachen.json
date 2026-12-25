@@ -5598,5 +5598,285 @@
  "{} von {} Kopien zusammengelegt, {} MB frei. Bei den übrigen ging es auf diesem Laufwerk nicht.": {
   "en": "{} of {} copies merged, {} MB freed. The rest could not be merged on this drive.",
   "fi": "{}/{} kopiota yhdistetty, {} Mt vapautettu. Muita ei voitu yhdistää tällä asemalla."
+ },
+ "Nur ein Tooltip, keine Wirkung. Kein Modifikator, kein Effekt, und kein Skript außerhalb von common/traits fragt sie ab": {
+  "en": "Only a tooltip, no effect. No modifier, no effect, and no script outside common/traits checks for it",
+  "fi": "Vain työkaluvihje, ei vaikutusta. Ei muunninta eikä vaikutusta, eikä mikään skripti kansion common/traits ulkopuolella kysy sitä"
+ },
+ "Nur ein Tooltip, keine Wirkung. Kein Modifikator, kein Effekt, und kein Skript außerhalb von common/traits fragt sie ab. Ein Kommentar verweist auf {}, dort kommt sie nicht vor": {
+  "en": "Only a tooltip, no effect. No modifier, no effect, and no script outside common/traits checks for it. A comment refers to {}, but it does not appear there",
+  "fi": "Vain työkaluvihje, ei vaikutusta. Ei muunninta eikä vaikutusta, eikä mikään skripti kansion common/traits ulkopuolella kysy sitä. Kommentti viittaa kohteeseen {}, mutta siellä sitä ei ole"
+ },
+ "Nur ein Tooltip, keine Wirkung, im Grundspiel hat sie eine. Kein Modifikator, kein Effekt, und kein Skript außerhalb von common/traits fragt sie ab": {
+  "en": "Only a tooltip, no effect, but it has one in the base game. No modifier, no effect, and no script outside common/traits checks for it",
+  "fi": "Vain työkaluvihje, ei vaikutusta, mutta peruspelissä sillä on. Ei muunninta eikä vaikutusta, eikä mikään skripti kansion common/traits ulkopuolella kysy sitä"
+ },
+ "Nur ein Tooltip, keine Wirkung, im Grundspiel hat sie eine. Kein Modifikator, kein Effekt, und kein Skript außerhalb von common/traits fragt sie ab. Ein Kommentar verweist auf {}, dort kommt sie nicht vor": {
+  "en": "Only a tooltip, no effect, but it has one in the base game. No modifier, no effect, and no script outside common/traits checks for it. A comment refers to {}, but it does not appear there",
+  "fi": "Vain työkaluvihje, ei vaikutusta, mutta peruspelissä sillä on. Ei muunninta eikä vaikutusta, eikä mikään skripti kansion common/traits ulkopuolella kysy sitä. Kommentti viittaa kohteeseen {}, mutta siellä sitä ei ole"
+ },
+ "Nur ein Tooltip, keine Wirkung, kann Absicht sein: Sie wird nur per Skript vergeben. Kein Modifikator, kein Effekt, und kein Skript außerhalb von common/traits fragt sie ab": {
+  "en": "Only a tooltip, no effect, may be intended: it is only given by script. No modifier, no effect, and no script outside common/traits checks for it",
+  "fi": "Vain työkaluvihje, ei vaikutusta, voi olla tarkoituksellista: se annetaan vain skriptillä. Ei muunninta eikä vaikutusta, eikä mikään skripti kansion common/traits ulkopuolella kysy sitä"
+ },
+ "Nur ein Tooltip, keine Wirkung, kann Absicht sein: Sie wird nur per Skript vergeben. Kein Modifikator, kein Effekt, und kein Skript außerhalb von common/traits fragt sie ab. Ein Kommentar verweist auf {}, dort kommt sie nicht vor": {
+  "en": "Only a tooltip, no effect, may be intended: it is only given by script. No modifier, no effect, and no script outside common/traits checks for it. A comment refers to {}, but it does not appear there",
+  "fi": "Vain työkaluvihje, ei vaikutusta, voi olla tarkoituksellista: se annetaan vain skriptillä. Ei muunninta eikä vaikutusta, eikä mikään skripti kansion common/traits ulkopuolella kysy sitä. Kommentti viittaa kohteeseen {}, mutta siellä sitä ei ole"
+ },
+ "Keine Wirkung, auch kein Tooltip. Kein Modifikator, kein Effekt, und kein Skript außerhalb von common/traits fragt sie ab": {
+  "en": "No effect and no tooltip. No modifier, no effect, and no script outside common/traits checks for it",
+  "fi": "Ei vaikutusta eikä työkaluvihjettä. Ei muunninta eikä vaikutusta, eikä mikään skripti kansion common/traits ulkopuolella kysy sitä"
+ },
+ "Keine Wirkung, auch kein Tooltip. Kein Modifikator, kein Effekt, und kein Skript außerhalb von common/traits fragt sie ab. Ein Kommentar verweist auf {}, dort kommt sie nicht vor": {
+  "en": "No effect and no tooltip. No modifier, no effect, and no script outside common/traits checks for it. A comment refers to {}, but it does not appear there",
+  "fi": "Ei vaikutusta eikä työkaluvihjettä. Ei muunninta eikä vaikutusta, eikä mikään skripti kansion common/traits ulkopuolella kysy sitä. Kommentti viittaa kohteeseen {}, mutta siellä sitä ei ole"
+ },
+ "Keine Wirkung, auch kein Tooltip, im Grundspiel hat sie eine. Kein Modifikator, kein Effekt, und kein Skript außerhalb von common/traits fragt sie ab": {
+  "en": "No effect and no tooltip, but it has one in the base game. No modifier, no effect, and no script outside common/traits checks for it",
+  "fi": "Ei vaikutusta eikä työkaluvihjettä, mutta peruspelissä sillä on. Ei muunninta eikä vaikutusta, eikä mikään skripti kansion common/traits ulkopuolella kysy sitä"
+ },
+ "Keine Wirkung, auch kein Tooltip, im Grundspiel hat sie eine. Kein Modifikator, kein Effekt, und kein Skript außerhalb von common/traits fragt sie ab. Ein Kommentar verweist auf {}, dort kommt sie nicht vor": {
+  "en": "No effect and no tooltip, but it has one in the base game. No modifier, no effect, and no script outside common/traits checks for it. A comment refers to {}, but it does not appear there",
+  "fi": "Ei vaikutusta eikä työkaluvihjettä, mutta peruspelissä sillä on. Ei muunninta eikä vaikutusta, eikä mikään skripti kansion common/traits ulkopuolella kysy sitä. Kommentti viittaa kohteeseen {}, mutta siellä sitä ei ole"
+ },
+ "Keine Wirkung, auch kein Tooltip, kann Absicht sein: Sie wird nur per Skript vergeben. Kein Modifikator, kein Effekt, und kein Skript außerhalb von common/traits fragt sie ab": {
+  "en": "No effect and no tooltip, may be intended: it is only given by script. No modifier, no effect, and no script outside common/traits checks for it",
+  "fi": "Ei vaikutusta eikä työkaluvihjettä, voi olla tarkoituksellista: se annetaan vain skriptillä. Ei muunninta eikä vaikutusta, eikä mikään skripti kansion common/traits ulkopuolella kysy sitä"
+ },
+ "Keine Wirkung, auch kein Tooltip, kann Absicht sein: Sie wird nur per Skript vergeben. Kein Modifikator, kein Effekt, und kein Skript außerhalb von common/traits fragt sie ab. Ein Kommentar verweist auf {}, dort kommt sie nicht vor": {
+  "en": "No effect and no tooltip, may be intended: it is only given by script. No modifier, no effect, and no script outside common/traits checks for it. A comment refers to {}, but it does not appear there",
+  "fi": "Ei vaikutusta eikä työkaluvihjettä, voi olla tarkoituksellista: se annetaan vain skriptillä. Ei muunninta eikä vaikutusta, eikä mikään skripti kansion common/traits ulkopuolella kysy sitä. Kommentti viittaa kohteeseen {}, mutta siellä sitä ei ole"
+ },
+ "Der Name fehlt, im Spiel steht der rohe Schlüssel {}": {
+  "en": "The name is missing, the game shows the raw key {}",
+  "fi": "Nimi puuttuu, pelissä näkyy raaka avain {}"
+ },
+ "Der Name fehlt auf Deutsch: {}": {
+  "en": "The name is missing in German: {}",
+  "fi": "Nimi puuttuu saksaksi: {}"
+ },
+ "Der Name ist auf Deutsch noch Englisch: {}": {
+  "en": "The name is still English in German: {}",
+  "fi": "Nimi on saksaksi yhä englanniksi: {}"
+ },
+ "Der Name zeigt auf Englisch keinen echten Text: {} = „{}“": {
+  "en": "The name shows no real text in English: {} = “{}”",
+  "fi": "Nimi ei näytä oikeaa tekstiä englanniksi: {} = ”{}”"
+ },
+ "Der Name zeigt auf Deutsch keinen echten Text: {} = „{}“": {
+  "en": "The name shows no real text in German: {} = “{}”",
+  "fi": "Nimi ei näytä oikeaa tekstiä saksaksi: {} = ”{}”"
+ },
+ "Die Beschreibung fehlt, im Spiel steht der rohe Schlüssel {}": {
+  "en": "The description is missing, the game shows the raw key {}",
+  "fi": "Kuvaus puuttuu, pelissä näkyy raaka avain {}"
+ },
+ "Die Beschreibung fehlt auf Deutsch: {}": {
+  "en": "The description is missing in German: {}",
+  "fi": "Kuvaus puuttuu saksaksi: {}"
+ },
+ "Die Beschreibung ist auf Deutsch noch Englisch: {}": {
+  "en": "The description is still English in German: {}",
+  "fi": "Kuvaus on saksaksi yhä englanniksi: {}"
+ },
+ "Die Beschreibung zeigt auf Englisch keinen echten Text: {} = „{}“": {
+  "en": "The description shows no real text in English: {} = “{}”",
+  "fi": "Kuvaus ei näytä oikeaa tekstiä englanniksi: {} = ”{}”"
+ },
+ "Die Beschreibung zeigt auf Deutsch keinen echten Text: {} = „{}“": {
+  "en": "The description shows no real text in German: {} = “{}”",
+  "fi": "Kuvaus ei näytä oikeaa tekstiä saksaksi: {} = ”{}”"
+ },
+ "Der Tooltip fehlt, im Spiel steht der rohe Schlüssel {}": {
+  "en": "The tooltip is missing, the game shows the raw key {}",
+  "fi": "Työkaluvihje puuttuu, pelissä näkyy raaka avain {}"
+ },
+ "Der Tooltip fehlt auf Deutsch: {}": {
+  "en": "The tooltip is missing in German: {}",
+  "fi": "Työkaluvihje puuttuu saksaksi: {}"
+ },
+ "Der Tooltip ist auf Deutsch noch Englisch: {}": {
+  "en": "The tooltip is still English in German: {}",
+  "fi": "Työkaluvihje on saksaksi yhä englanniksi: {}"
+ },
+ "Der Tooltip zeigt auf Englisch keinen echten Text: {} = „{}“": {
+  "en": "The tooltip shows no real text in English: {} = “{}”",
+  "fi": "Työkaluvihje ei näytä oikeaa tekstiä englanniksi: {} = ”{}”"
+ },
+ "Der Tooltip zeigt auf Deutsch keinen echten Text: {} = „{}“": {
+  "en": "The tooltip shows no real text in German: {} = “{}”",
+  "fi": "Työkaluvihje ei näytä oikeaa tekstiä saksaksi: {} = ”{}”"
+ },
+ "Grundgewicht {}, im Grundspiel {}": {
+  "en": "Base weight {}, {} in the base game",
+  "fi": "Peruspaino {}, peruspelissä {}"
+ },
+ "Grundgewicht {}, im Grundspiel {} ({} statt {})": {
+  "en": "Base weight {}, {} in the base game ({} instead of {})",
+  "fi": "Peruspaino {}, peruspelissä {} ({} eikä {})"
+ },
+ "🔬 Großprüfung …": {
+  "en": "🔬 Full check …",
+  "fi": "🔬 Laaja tarkistus …"
+ },
+ "Großprüfung": {
+  "en": "Full check",
+  "fi": "Laaja tarkistus"
+ },
+ "Anführereigenschaften": {
+  "en": "Leader traits",
+  "fi": "Johtajien piirteet"
+ },
+ "Eigenschaft": {
+  "en": "Trait",
+  "fi": "Piirre"
+ },
+ "Schon ein Fall?": {
+  "en": "Already a case?",
+  "fi": "Onko jo tapaus?"
+ },
+ "Sicherheit:": {
+  "en": "Certainty:",
+  "fi": "Varmuus:"
+ },
+ "Art:": {
+  "en": "Type:",
+  "fi": "Laji:"
+ },
+ "Bereich:": {
+  "en": "Area:",
+  "fi": "Alue:"
+ },
+ "Verdacht": {
+  "en": "suspicion",
+  "fi": "epäily"
+ },
+ "Keine Wirkung": {
+  "en": "No effect",
+  "fi": "Ei vaikutusta"
+ },
+ "Grundgewicht": {
+  "en": "Base weight",
+  "fi": "Peruspaino"
+ },
+ "Text und Wirkung": {
+  "en": "Text and effect",
+  "fi": "Teksti ja vaikutus"
+ },
+ "Klasse": {
+  "en": "Class",
+  "fi": "Luokka"
+ },
+ "Widerspruch": {
+  "en": "Contradiction",
+  "fi": "Ristiriita"
+ },
+ "Hohe Stufe": {
+  "en": "Higher tier",
+  "fi": "Korkea taso"
+ },
+ "Sieht einen ganzen Bereich der Mod durch. „sicher“ steht so in den Dateien, dafür braucht es keine KI. „Verdacht“ kommt von der lokalen KI und kann falsch sein. Claude wird nie gefragt.": {
+  "en": "Goes through a whole area of the mod. “certain” is written like that in the files and needs no AI. “suspicion” comes from the local AI and may be wrong. Claude is never asked.",
+  "fi": "Käy läpi modin kokonaisen alueen. ”varma” lukee niin tiedostoissa, eikä siihen tarvita tekoälyä. ”epäily” tulee paikalliselta tekoälyltä ja voi olla väärä. Claudelta ei koskaan kysytä."
+ },
+ "▶ Prüfen, ohne KI": {
+  "en": "▶ Check, without AI",
+  "fi": "▶ Tarkista ilman tekoälyä"
+ },
+ "🖥 Mit der lokalen KI prüfen": {
+  "en": "🖥 Check with the local AI",
+  "fi": "🖥 Tarkista paikallisella tekoälyllä"
+ },
+ "⏹ Nach diesem Häppchen anhalten": {
+  "en": "⏹ Stop after this portion",
+  "fi": "⏹ Pysähdy tämän erän jälkeen"
+ },
+ "Noch nichts geprüft.": {
+  "en": "Nothing checked yet.",
+  "fi": "Mitään ei ole vielä tarkistettu."
+ },
+ "{} Einträge geprüft ohne KI, {} davon auch mit der lokalen KI.": {
+  "en": "{} entries checked without AI, {} of them also with the local AI.",
+  "fi": "{} kohdetta tarkistettu ilman tekoälyä, niistä {} myös paikallisella tekoälyllä."
+ },
+ "Der Stand ist von Mod-Version {}, jetzt gibt es {}. Neu geprüft wird nur, was sich geändert hat.": {
+  "en": "This result is from mod version {}, now there is {}. Only what has changed is checked again.",
+  "fi": "Tulos on modin versiosta {}, nyt on {}. Vain muuttuneet tarkistetaan uudelleen."
+ },
+ "Großprüfung: Lese alle Einträge …": {
+  "en": "Full check: reading all entries …",
+  "fi": "Laaja tarkistus: luetaan kaikki kohteet …"
+ },
+ "Großprüfung: {} sichere Funde in {} Einträgen.": {
+  "en": "Full check: {} certain findings in {} entries.",
+  "fi": "Laaja tarkistus: {} varmaa löytöä {} kohteessa."
+ },
+ "Hält nach dem laufenden Häppchen an …": {
+  "en": "Stopping after the current portion …",
+  "fi": "Pysähtyy nykyisen erän jälkeen …"
+ },
+ "Wartet, solange Stellaris läuft. Danach geht es von selbst weiter.": {
+  "en": "Waiting while Stellaris is running. It continues by itself afterwards.",
+  "fi": "Odottaa, kun Stellaris on käynnissä. Jatkuu sen jälkeen itsestään."
+ },
+ "Häppchen {} von {}. Gespeichert wird nach jedem.": {
+  "en": "Portion {} of {}. Saved after each one.",
+  "fi": "Erä {}/{}. Tallennetaan jokaisen jälkeen."
+ },
+ "Häppchen {} von {}, noch etwa {} Minuten. Gespeichert wird nach jedem.": {
+  "en": "Portion {} of {}, about {} minutes left. Saved after each one.",
+  "fi": "Erä {}/{}, noin {} minuuttia jäljellä. Tallennetaan jokaisen jälkeen."
+ },
+ "Angehalten. Übrig sind {} Einträge, ein Klick macht dort weiter.": {
+  "en": "Stopped. {} entries are left, one click continues there.",
+  "fi": "Pysäytetty. Jäljellä {} kohdetta, yksi napsautus jatkaa siitä."
+ },
+ "Fertig, aber zu {} Einträgen kam keine brauchbare Antwort. Ein Klick fragt nur nach diesen.": {
+  "en": "Done, but there was no usable answer for {} entries. One click only asks about these.",
+  "fi": "Valmis, mutta {} kohteesta ei saatu kelvollista vastausta. Yksi napsautus kysyy vain niistä."
+ },
+ "Fertig. Alle Einträge sind geprüft.": {
+  "en": "Done. All entries have been checked.",
+  "fi": "Valmis. Kaikki kohteet on tarkistettu."
+ },
+ "{} Entwürfe werden angelegt, einer je Zeile.": {
+  "en": "{} drafts will be created, one per row.",
+  "fi": "Luodaan {} luonnosta, yksi riviä kohti."
+ },
+ "Dafür gibt es schon einen Fall.": {
+  "en": "There is already a case for this.",
+  "fi": "Tästä on jo tapaus."
+ },
+ "{} sichere Zeilen, {} mit Verdacht. Mehrere auswählen: Strg oder Umschalt + Klick.": {
+  "en": "{} certain rows, {} suspicions. To select several: Ctrl or Shift + click.",
+  "fi": "{} varmaa riviä, {} epäilyä. Valitse useita: Ctrl tai Shift + napsautus."
+ },
+ "1 Entwurf angelegt. Er ist in „Meldungen“ markiert.": {
+  "en": "1 draft created. It is selected in “Reports”.",
+  "fi": "1 luonnos luotu. Se on valittu kohdassa ”Ilmoitukset”."
+ },
+ "{} Entwürfe angelegt. Sie sind in „Meldungen“ markiert.": {
+  "en": "{} drafts created. They are selected in “Reports”.",
+  "fi": "{} luonnosta luotu. Ne on valittu kohdassa ”Ilmoitukset”."
+ },
+ "Der Untertitel fehlt, im Spiel steht der rohe Schlüssel {}": {
+  "en": "The subtitle is missing, the game shows the raw key {}",
+  "fi": "Alaotsikko puuttuu, pelissä näkyy raaka avain {}"
+ },
+ "Der Untertitel fehlt auf Deutsch: {}": {
+  "en": "The subtitle is missing in German: {}",
+  "fi": "Alaotsikko puuttuu saksaksi: {}"
+ },
+ "Der Untertitel ist auf Deutsch noch Englisch: {}": {
+  "en": "The subtitle is still English in German: {}",
+  "fi": "Alaotsikko on saksaksi yhä englanniksi: {}"
+ },
+ "Der Untertitel zeigt auf Englisch keinen echten Text: {} = „{}“": {
+  "en": "The subtitle shows no real text in English: {} = “{}”",
+  "fi": "Alaotsikko ei näytä oikeaa tekstiä englanniksi: {} = ”{}”"
+ },
+ "Der Untertitel zeigt auf Deutsch keinen echten Text: {} = „{}“": {
+  "en": "The subtitle shows no real text in German: {} = “{}”",
+  "fi": "Alaotsikko ei näytä oikeaa tekstiä saksaksi: {} = ”{}”"
  }
 }

@@ -120,6 +120,13 @@ def clipboard_image(target: Path) -> bool:
     return "OK" in out and target.is_file()
 
 
+def stay_awake() -> None:
+    """Der PC geht nicht von selbst in den Standby, solange der aufrufende Thread lebt. Der Bildschirm darf ausgehen."""
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)      # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
+
+
 def running(name: str) -> bool:
     if sys.platform != "win32":
         return False

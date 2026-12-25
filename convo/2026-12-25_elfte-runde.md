@@ -1,7 +1,7 @@
 # Elfte Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit
-Ergebnis: Das Verlauf-Fenster ist 1.64.1. Vorsortieren, Nachträge (G61) sind 1.65.0. Eigener Titel (G56) ist 1.66.0. Was automatisch geprüft wird (G57), ist 1.67.0. Gleicher Spielstand (G58) ist 1.68.0. Testplan mit dem Finger (G55) ist 1.69.0.
+Status: offen (wartet auf Spock: Pull Requests 72 bis 78 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Ergebnis: Das Verlauf-Fenster ist 1.64.1. Vorsortieren, Nachträge (G61) sind 1.65.0. Eigener Titel (G56) ist 1.66.0. Was automatisch geprüft wird (G57), ist 1.67.0. Gleicher Spielstand (G58) ist 1.68.0. Testplan mit dem Finger (G55) ist 1.69.0. Großprüfung (G60) ist 1.70.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -106,3 +106,37 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Wischen in der Liste** rollt und wählt nichts aus. Ausgewählt wird beim Loslassen, wenn du nicht gewischt hast. Mit der Maus verhält sich die Liste genauso.
 - **Wischen im Text und in der Notiz** rollt nur mit dem Finger. Die Maus markiert dort weiter Text zum Kopieren. Ob es ein Finger war, sagt Windows dem Werkzeug.
 - **Bitte unbedingt am Touchscreen testen:** Hier gibt es keinen. Erkennt Windows den Finger im Text nicht, markiert er dort wie bisher. Dann schreib es bitte, ich löse es anders.
+**7. G60 Großprüfung, Version 1.70.0:**
+
+- Knopf „🔬 Großprüfung …“ in „Events & Flags“. Der Bereich ist austauschbar: Staatselemente oder Startereignisse brauchen später nur ein eigenes Modul wie `traits.py`.
+- **Ohne KI**, an der Beta auf Grinsels Rechner (älter als deine): 1.083 Eigenschaften in etwa 5 Sekunden, 61 Zeilen. Beide Prüffälle sind dabei:
+  - `leader_trait_prospector`: nur ein Tooltip, keine Wirkung, im Grundspiel hat sie eine. Der Kommentar verweist auf `paragon_events_2.txt`, dort kommt sie nicht vor.
+  - `leader_trait_bureaucrat`: 200 statt 25.
+  - Außerdem auffällig: Die Schwerpunkte der Delegierten in `100_delegate_traits.txt` (15 Eigenschaften mit je 3 Stufen) haben im Grundspiel eine Wirkung, in der Mod nicht. Die Abfragen dazu sind auskommentiert.
+- „Keine Wirkung“ heißt: kein Modifikator, kein Effekt, und kein Skript fragt sie ab. Wird sie nur vergeben, zählt das nicht als Wirkung. Kann es Absicht sein, steht das dabei.
+- **Mit der lokalen KI:** etwa 100 Häppchen. Stufen derselben Eigenschaft bleiben zusammen. Ein Verdacht zählt nur mit wörtlichem Zitat. „Hohe Stufe lohnt nicht“ wird nachgerechnet, „fehlt in der Mod“ erst nach
+  dem angezeigten Namen gesucht.
+- **Ehrlich gesagt:** Hier gibt es nur `mistral` (7B). Es brauchte rund 25 Minuten und meldete 14 Verdachtsfälle. Einer davon stimmt: Bei `leader_trait_fleeting` steht `leader_class` doppelt (nachgesehen,
+  ebenso bei `leader_trait_batleth` und `leader_trait_batleth_2`). Die übrigen überzeugten nicht, und zu 37 Einträgen kam keine brauchbare Antwort. Sinnvoll wird Schritt 2 erst mit einem größeren Modell wie deinem.
+  Bitte erst zehn Minuten laufen lassen, anhalten und ansehen, ob die Funde taugen, bevor du eine Nacht dafür hergibst.
+- Angehalten, fortgesetzt und nach einem Neustart weitergemacht habe ich mit echtem Modell. Das Warten auf Stellaris ist nur nachgestellt.
+
+**Alle sieben Aufträge sind fertig**, übersprungen wurde nichts. Jetzt halte ich an.
+
+**Bitte testen:**
+
+1. **Verlauf (72):** Debug-Verlauf erst nach einer Weile öffnen. Er muss am Ende stehen und mitrollen. Unter Linux bitte `test_logwin` starten.
+2. **Vorsortieren (73):** „Lokal, Claude bei unklar“ mit einem klaren Textfehler: Claude darf nicht gefragt werden.
+3. **Leeres Kontingent (73):** Falls es einmal vorkommt: Die lokalen Entwürfe laufen weiter, unten steht „… warten auf Claude, weiter ab …“. „▶ Weitermachen“ darf Analysiertes nicht wiederholen.
+4. **Titel (74):** Leer lassen und beschreiben: grau erscheint deine erste Zeile. Dann selbst einen Titel tippen, in den Bugreport gehen: Dort steht er auch.
+5. **Textfehler (75):** „ⓘ“ neben „Auftrag an die KI“.
+6. **Spielstand (76):** ⚙ Einstellungen, „Gleiche Spielstände zusammenlegen“. Danach einen der Fälle öffnen, der Spielstand muss noch da sein.
+7. **Verlinken (76):** Einen Spielstand anhängen, der schon an einem gemeldeten Fall hängt. Haken setzen: Im Beitrag steht der Link, im Paket fehlt die Datei.
+8. **Finger (77):** Im Testplan in der Liste und im Text wischen, dann einen Punkt antippen.
+9. **Großprüfung ohne KI (78):** „▶ Prüfen, ohne KI“, nach „prospector“ suchen, einen Entwurf anlegen.
+10. **Großprüfung mit KI (78):** Starten, anhalten, Werkzeug neu starten, weitermachen.
+
+**Fragen:**
+
+- Soll „Aus Fehlersuche übernehmen“ bei Textfehlern weiter den neuesten Spielstand anhängen?
+- Ab wann ist ein Grundgewicht auffällig? Gebaut ist: mindestens dreimal so groß oder klein wie im Grundspiel.

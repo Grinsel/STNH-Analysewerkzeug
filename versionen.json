@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.70.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Großprüfung (Events & Flags, „🔬 Großprüfung …“): sieht alle Anführereigenschaften der Mod durch, erst ohne KI, dann in Häppchen mit der lokalen KI. Claude wird nie gefragt.",
+   "Ohne KI geprüft werden Texte, fehlende Wirkung und stark abweichende Grundgewichte.",
+   "Jedes Häppchen wird sofort gespeichert. Anhalten und Weitermachen gehen auch nach einem Neustart, und solange Stellaris läuft, wartet sie.",
+   "Entwürfe entstehen nur aus den Zeilen, die du markierst."
+  ],
+  "en": [
+   "Full check (Events & flags, \"🔬 Full check …\"): goes through all leader traits of the mod, first without AI, then in portions with the local AI. Claude is never asked.",
+   "Checked without AI: texts, missing effects and base weights that differ strongly.",
+   "Every portion is saved at once. Stopping and continuing also work after a restart, and it waits while Stellaris is running.",
+   "Drafts are only created from the rows you select."
+  ],
+  "fi": [
+   "Laaja tarkistus (Tapahtumat ja liput, \"🔬 Laaja tarkistus …\"): käy läpi kaikki modin johtajien piirteet, ensin ilman tekoälyä, sitten erissä paikallisella tekoälyllä. Claudelta ei koskaan kysytä.",
+   "Ilman tekoälyä tarkistetaan tekstit, puuttuvat vaikutukset ja selvästi poikkeavat peruspainot.",
+   "Jokainen erä tallennetaan heti. Pysäyttäminen ja jatkaminen toimivat myös uudelleenkäynnistyksen jälkeen, ja se odottaa, kun Stellaris on käynnissä.",
+   "Luonnoksia syntyy vain valitsemistasi riveistä."
+  ]
+ },
+ {
   "version": "1.69.0",
   "datum": "25.12.2026",
   "de": [

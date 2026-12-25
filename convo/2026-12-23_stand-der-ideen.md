@@ -1,6 +1,6 @@
 # Stand der Ideen
 
-Status: offen (elfte Runde beauftragt)
+Status: offen (Spock: testen und entscheiden, was als Nächstes kommt)
 Ergebnis: Kleine Schritte, kein großer Umbau. F5 kommt ganz am Ende. A5, C4 und E2 sind gestrichen.
 
 ## 2026-12-23 · Claude (für Spock)
@@ -13,11 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Beschrieben in `2026-12-25_elfte-runde.md`. Davor kommt dort noch ein kleiner Fehler am Verlauf-Fenster aus 1.62.0.
-
-| Punkt | Was | Stand |
-|---|---|---|
-| G60 | Großprüfung mit der lokalen KI, zuerst Anführereigenschaften | beauftragt |
+Zurzeit nichts. Spock gibt neue Punkte frei.
 
 ### Später
 
@@ -139,6 +135,7 @@ Beschrieben in `2026-12-25_elfte-runde.md`. Davor kommt dort noch ein kleiner Fe
 | G57 | Zeigen, was bei Textfehlern automatisch geprüft wird | 1.67.0 |
 | G58 | Gleichen Spielstand nur einmal hochladen und speichern | 1.68.0 |
 | G55 | Testplan mit dem Finger bedienen: breite Leisten, Wischen | 1.69.0 |
+| G60 | Großprüfung mit der lokalen KI, erster Bereich: Anführereigenschaften | 1.70.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

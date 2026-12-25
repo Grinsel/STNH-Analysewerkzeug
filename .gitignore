@@ -8,6 +8,7 @@ testplan*.json
 bugreports/
 screenshots/
 staende/
+grosspruefung/
 prompts/
 *.sav
 *.log
