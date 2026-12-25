@@ -48,9 +48,12 @@ def question(todo: list[cs.Case], skipped: list, check: int = 0) -> str:
 class Batch(tk.Toplevel):
     """Fortschrittsfenster und Ablauf. Startet sofort."""
 
-    def __init__(self, app, todo: list[cs.Case], skipped: list, engine: str, finished=lambda rest, unclear: None, review: str = "", model: str = ""):
-        """review: Prüfer, leer = ohne. model: lokales Modell nur für diese Reihe, leer = das eingestellte."""
+    def __init__(self, app, todo: list[cs.Case], skipped: list, engine: str, finished=lambda rest, unclear: None, review: str = "", model: str = "",
+                 how: dict[str, tuple[str, str]] | None = None):
+        """how: je Fall ein eigener Weg (KI, Prüfer), siehe triage.py. Sonst gilt für alle engine und review.
+        review: Prüfer, leer = ohne. model: lokales Modell nur für diese Reihe, leer = das eingestellte."""
         super().__init__(app)
+        self.how = how or {}
         self.review, self.model, self.model_before = review, model, app.cmb_model.get()
         self.app, self.engine, self.finished = app, engine, finished
         self.todo, self.pos, self.stop, self.step, self.over = todo, -1, False, "next", False
@@ -164,7 +167,8 @@ class Batch(tk.Toplevel):
         self.step = "result"
         if not self.error:
             self.app._result = ""
-            self.app.analyse_bug(self.engine, review=self.review)
+            engine, review = self.how.get(self.todo[self.pos].id, (self.engine, self.review))
+            self.app.analyse_bug(engine, review=review)
 
     def _result(self):
         c, got = self.todo[self.pos], self.app._result
@@ -196,7 +200,8 @@ class Batch(tk.Toplevel):
             if i not in self.failed:
                 self.list.set(i, "result", tr("noch offen"))
         self.var_head.set(f"Fertig: {len(self.done)} von {len(self.todo)} analysiert." + (f" {len(rest)} sind noch übrig." if rest else ""))
-        self.var_now.set("Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort noch einmal klicken." if rest else
+        self.var_now.set("Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort auf „Vorsortieren …“ klicken, die Wege sind gespeichert." if rest and self.how else
+                         "Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort noch einmal klicken." if rest else
                          "Was nicht belegt ist, ist in „Meldungen“ markiert." if self.engine == "ollama" else "")
         self.btn.configure(text="Schließen", state="normal")
         self.app.refresh_cases()

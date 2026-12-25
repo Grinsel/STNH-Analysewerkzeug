@@ -71,6 +71,7 @@ import suggest
 import tables
 import testplan
 import textfind
+import triage
 import textpage
 import winhelp
 from emptyhint import EmptyHint
@@ -78,7 +79,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.63.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.64.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -492,6 +493,7 @@ class App(tk.Tk):
         self._bug_facts: list[str] = []
         self._save_text, self._save_facts, self._save_states = "", [], None   # Spielstände (einer oder zwei)
         self._claude_session = ""                                            # für Rückfragen
+        self._triage: dict = {}                                              # Einschätzung beim Vorsortieren (triage.py)
         self._to_suggestion = ""                                             # Vorschlag, der aus diesem Fall entstanden ist
         self._retested = ""                                                  # Mod-Version des letzten Nachtests
         self._made_shown = ""
@@ -504,6 +506,7 @@ class App(tk.Tk):
         self.batch = None                                                    # läuft gerade eine Reihe von Entwürfen? (batch.py)
         self._versions_of: tuple = (None,)               # Mod-Versionen je Fassung, siehe foreign()
         self._abilities: dict[str, set[str]] = {}                            # Modell -> was es kann (Ollama)
+        self._apart = False                                                  # läuft gerade eine Anfrage ohne Fall?
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
         self._auto_terms = ""                                                # Suchbegriffe, wie sie das Werkzeug zuletzt gebildet hat
@@ -1509,7 +1512,8 @@ class App(tk.Tk):
                 closer()
             except Exception:  # noqa: BLE001
                 pass
-        self.jlog("Abgebrochen", meta={"Status vorher": self.var_info.get()}, case=self._ai_of, title=self._case_title())
+        self.jlog("Abgebrochen", meta={"Status vorher": self.var_info.get()}, case=self._ai_of or ("_ohne_fall" if self._apart else ""),
+                  title="Fall" if self._apart else self._case_title())
         self._ai_of = ""
         self._set_busy(False, "Abgebrochen. (Eine laufende Suche oder ein Scan endet im Hintergrund von selbst.)")
 
@@ -3198,7 +3202,7 @@ class App(tk.Tk):
              "report_de": self.txt_bug_de.get("1.0", "end").strip(),
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
-             "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto, "suggestion": self._to_suggestion,
+             "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto, "suggestion": self._to_suggestion, "triage": self._triage,
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
 
@@ -3282,6 +3286,7 @@ class App(tk.Tk):
         self._bug_ctx_text = d.get("ctx", "")
         self._log_ids, self._retested, self._auto = d.get("log_ids", {}), d.get("retested", ""), d.get("auto", "")
         self._to_suggestion = d.get("suggestion", "")
+        self._triage = d["triage"] if isinstance(d.get("triage"), dict) else {}
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
         self.bug_tree.delete(*self.bug_tree.get_children())
         for n, h in enumerate(self.bug_hits):
@@ -3427,7 +3432,7 @@ class App(tk.Tk):
         self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict, self._result = [], "", "", "", ""
         self._save_text, self._save_facts, self._save_states = "", [], None
         self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
-        self._to_suggestion = ""
+        self._to_suggestion, self._triage = "", {}
         self._show_saves()
         self.deps_page.set_events([])
         self.check_mod_version()
@@ -3505,8 +3510,8 @@ class App(tk.Tk):
                                   foreground=p["warn"] if has_claude else p["bad"])
 
     def run_ai(self, engine: str, prompt: str, target: tk.Text, badge: ttk.Label, done, job=None,
-               append: bool = False):
-        """Startet eine KI-Anfrage im Hintergrund. job(complete) kann mehrere Anfragen verketten
+               append: bool = False, apart: bool = False):
+        """apart: Die Anfrage gehört zu keinem Fall, Claude bekommt keine Werkzeuge. Startet eine KI-Anfrage im Hintergrund. job(complete) kann mehrere Anfragen verketten
         (z. B. Analyse -> Gegenprüfung -> Überarbeitung) und gibt den Endtext zurück."""
         model = self.cmb_model.get().strip()
         self.cfg["ollama_model"] = model
@@ -3518,7 +3523,8 @@ class App(tk.Tk):
             badge.configure(text="☁ Claude Code", foreground=p["warn"])
         self.ai_target, self.ai_done = target, done
         of_case = target is self.txt_bug_ai             # sonst eine Frage ohne Fall, z. B. aus dem Reiter „Lokalisierung“
-        log_case, log_title = self.case_id(), self._case_title()
+        self._apart = apart
+        log_case, log_title = ("_ohne_fall", "Fall") if apart else (self.case_id(), self._case_title())
         self._ai_of, self._ai_session = (log_case, self._claude_session) if of_case else ("", "")
         self._ai_text = target.get("1.0", "end-1c") if append else ""
         self._hard = self.var_complex.get()             # im Thread kein Zugriff auf Tk-Variablen
@@ -3574,7 +3580,7 @@ class App(tk.Tk):
                     ans = self._run_claude(pr, mod, game, resume)
                 finally:
                     self.files.tidy()
-            role = ("Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
+            role = ("Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
             u = self._usage
             meta = {"Dauer": f"{time.time() - t0:.0f} s",
@@ -3703,7 +3709,8 @@ class App(tk.Tk):
         cmd = find_claude()
         if not cmd:
             raise RuntimeError("Claude Code wurde nicht gefunden. Installation siehe LIESMICH.md.")
-        args = cmd + ["-p", "--output-format", "json", "--allowedTools", "Read,Grep,Glob"]
+        args = cmd + ["-p", "--output-format", "json"] + (["--disallowedTools", "Read,Grep,Glob,Bash,Task,WebFetch,WebSearch"] if self._apart else
+                                                          ["--allowedTools", "Read,Grep,Glob"])
         if resume:
             args += ["--resume", resume]
         if game:
@@ -3789,6 +3796,11 @@ class App(tk.Tk):
                               "gerade Grafikspeicher?)")
         self._set_busy(False, f"KI-Analyse fertig ({'lokal' if engine == 'ollama' else 'Claude'}, "
                               f"{getattr(self, '_ai_secs', 0):.0f} s · {usage}){extra}")
+        if self._apart:                                      # gehört zu keinem Fall
+            done, self.ai_done = self.ai_done, None
+            if done:
+                done(final)
+            return
         self.jlog("KI fertig", meta={"Ergebnis": self.var_info.get(), "Urteil": getattr(self, "_verdict", "")},
                   files={"endergebnis.txt" if self.ai_target is self.txt_bug_ai else "antwort.txt": final})      # digest.py liest die Endergebnisse
         if self.ai_target is self.txt_bug_ai:

@@ -74,6 +74,10 @@ def clean_file(path: Path) -> bool:
 # Frühere Fälle
 # --------------------------------------------------------------------------
 
+SIZES = ("klein", "mittel", "groß")
+WAYS = ("nur lokal", "lokal, Claude prüft", "gleich Claude")
+
+
 @dataclass
 class Case:
     id: str
@@ -92,6 +96,10 @@ class Case:
     described: bool = True      # hat eine Beschreibung
     auto: str = ""              # vom Werkzeug gefunden (similar.py), nicht vom Tester
     hard: bool = False          # „Das ist ein komplexes Thema“
+    size: str = ""              # Einschätzung der KI beim Vorsortieren (triage.py), siehe SIZES
+    way: str = ""               # empfohlener oder selbst gewählter Weg, siehe WAYS
+    why: str = ""
+    same: tuple = ()            # Kennungen von Entwürfen, die vermutlich dasselbe beschreiben
     words: frozenset = frozenset()                          # Wörter mit Unterstrich aus Titel und Beschreibung, klein: mögliche Schlüssel
 
     @property
@@ -157,6 +165,13 @@ def new_id(folder: Path) -> str:
         t += 1
 
 
+def triage_of(v) -> dict:
+    """Einschätzung aus dem Fall. Unbekanntes und Fälle von früher ergeben leere Felder."""
+    v = v if isinstance(v, dict) else {}
+    return {"size": v["size"] if v.get("size") in (*SIZES, "unklar") else "", "way": v["way"] if v.get("way") in WAYS else "", "why": str(v.get("why", "")),
+            "same": tuple(map(str, v["same"])) if isinstance(v.get("same"), list) else ()}
+
+
 def _words(text: str) -> frozenset:
     return frozenset(w.lower().rstrip(".") for w in re.findall(r"[A-Za-z]\w*_[\w.]*", text))
 
@@ -181,7 +196,7 @@ class CaseIndex:
                                              case_files(d), what.startswith("localisation/"),
                                              d.get("bugreport", {}).get("edition", ""),
                                              result=d["result"] if d.get("result") in RESULTS else result_of(d.get("analysis", ""), d.get("verdict", "")),
-                                             described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", ""), words=_words(f"{title}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
+                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", ""), words=_words(f"{title}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None
         return self._seen[f][1]

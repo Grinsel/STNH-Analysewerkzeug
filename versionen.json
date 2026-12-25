@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.64.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Viele Entwürfe vorsortieren (Meldungen, „⚖ Vorsortieren …“): Eine KI schätzt ein, was klein, mittel oder groß ist, und empfiehlt je Entwurf einen Weg: nur lokal, lokal und Claude prüft, oder gleich Claude.",
+   "Den Weg kannst du ändern oder Entwürfe abwählen. „Starten“ arbeitet alles nacheinander ab, mit einer einzigen Rückfrage.",
+   "Neue Spalte „Einschätzung“ in „Meldungen“, zum Sortieren."
+  ],
+  "en": [
+   "Presort many drafts (Reports, \"⚖ Presort …\"): an AI estimates what is small, medium or large and recommends a route for each draft: local only, local with Claude checking, or straight to Claude.",
+   "You can change the route or leave drafts out. \"Start\" works through everything in turn, with a single question.",
+   "New column \"Estimate\" in \"Reports\", which can be sorted."
+  ],
+  "fi": [
+   "Esilajittele monta luonnosta (Ilmoitukset, \"⚖ Esilajittele …\"): tekoäly arvioi, mikä on pientä, keskikokoista tai suurta, ja suosittelee reittiä kullekin: vain paikallinen, paikallinen ja Claude tarkistaa, tai suoraan Claudelle.",
+   "Voit muuttaa reittiä tai jättää luonnoksia pois. \"Aloita\" käy kaiken läpi peräkkäin yhdellä kysymyksellä.",
+   "Uusi sarake \"Arvio\" kohdassa \"Ilmoitukset\", jonka mukaan voi lajitella."
+  ]
+ },
+ {
   "version": "1.63.0",
   "datum": "25.12.2026",
   "de": [

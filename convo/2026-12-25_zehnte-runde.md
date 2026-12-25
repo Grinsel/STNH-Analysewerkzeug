@@ -1,7 +1,7 @@
 # Zehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit
-Ergebnis: Kleine Bildschirme (G51) sind 1.61.0. Verlauf und Debug-Verlauf als Fenster (G52) sind 1.62.0. Reich ohne Nummer des Durchgangs (G53) ist 1.63.0.
+Status: offen (wartet auf Spock: Pull Requests 68 bis 71 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Ergebnis: Kleine Bildschirme (G51) sind 1.61.0. Verlauf und Debug-Verlauf als Fenster (G52) sind 1.62.0. Reich ohne Nummer des Durchgangs (G53) ist 1.63.0. Vorsortieren (G54) ist 1.64.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -72,3 +72,35 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. 57 bis 67 sind 
 - Gilt beim Anhängen eines Spielstands im Bugreport, im Testplan und im Anfänger-Modus. In der Auswahl der Spielstände steht die Zahl weiter dabei. Vorhandene Fälle bleiben, wie sie sind.
 - An echten Spielständen nachgesehen (nur gelesen): Die Zahl steht bei farbigen Namen immer hinter dem Endzeichen.
 - **Bleibt so:** Reiche ohne farbigen Namen, z. B. „United Nations of Earth 2“. Dort lässt sich die Nummer nicht sicher von einer echten Zahl im Namen unterscheiden.
+**4. G54 Vorsortieren, Version 1.64.0:**
+
+- „⚖ Vorsortieren …“ in „Meldungen“ öffnet die Tabelle für die markierten Entwürfe. Eingeschätzt wird erst auf Klick, lokal oder mit Claude.
+- In einer Anfrage gehen lokal bis zu 8, bei Claude bis zu 20 Entwürfe mit. Claude bekommt dabei keine Werkzeuge und kann nicht in den Dateien suchen, das spart Kontingent.
+- Neben klein, mittel und groß gibt es „unklar“, wenn die Beschreibung nicht reicht. Solche Entwürfe sind erst einmal nicht angekreuzt.
+- „lokal, Claude prüft“ heißt Prüfer „Claude“, „nur lokal“ heißt Prüfer „lokal“, „gleich Claude“ läuft ohne Prüfer. Das lokale Modell ist das, was in „Meldungen“ gewählt ist.
+- Der Hinweis auf dasselbe Problem kommt von der KI und zusätzlich ohne KI, wenn zwei Entwürfe dasselbe Event oder denselben Schlüssel nennen.
+- „Das ist ein komplexes Thema“ geht immer an Claude, wie bisher.
+- Einschätzung und Weg stehen im Entwurf und bleiben nach der Analyse erhalten. Erneut gefragt wird nur nach Entwürfen ohne Einschätzung. Haben alle eine, schätzt ein weiterer Klick alle neu ein.
+- **Ausprobiert** mit neun erfundenen Entwürfen und `mistral` auf Grinsels Rechner: 22 Sekunden, alle neun lesbar eingeschätzt. Mit echten Anfragen an Claude ist es nicht geprüft.
+
+**Berichtigt, bevor es jemand benutzt hat:** Die erste Fassung von 68 hätte beim Speichern ein falsches Kennzeichen in den Fall geschrieben, er hätte dann als „automatisch gefunden“ gegolten. In 68 bis 71 ist das behoben,
+und ein Test passt darauf auf. Hast du 68 vor der Berichtigung geholt (heute vor etwa 02:20 Uhr), bitte neu holen.
+
+**Alle vier Aufträge sind fertig**, übersprungen wurde nichts. Jetzt halte ich an.
+
+**Bitte testen:**
+
+1. **Kleiner Bildschirm (68):** Fehlersuche auf dem linken Bildschirm, mit angehängtem Bild. Beschreibung, Auftrag und Treffer müssen zu sehen sein. Danach auf den 4K-Bildschirm und zurück ziehen: Unten darf nichts abgeschnitten sein.
+2. **Auftrag (68):** Mehrere Zeilen schreiben, das Feld wächst mit. „⤢ Großes Fenster“ zeigt denselben Text.
+3. **Trennlinien (68):** Zwischen Beschreibung und Auftrag ziehen, Werkzeug neu starten: Die Höhe bleibt. Doppelklick stellt zurück.
+4. **Verlauf (69):** „Debug-Verlauf“ unten rechts öffnen, an den Rand des linken Bildschirms legen, Werkzeug neu starten. Es muss dort wieder aufgehen.
+5. **Debug-Verlauf (69):** Hochrollen und im Werkzeug etwas anklicken: Die Ansicht bleibt stehen. „Zeigen: KI“ blendet das Übrige aus.
+6. **Reich (70):** Den Spielstand der „Undine-Vorhut 3“ an einen neuen Fall hängen. Im Bericht steht „Undine-Vorhut“, in der Auswahl weiter die Zahl.
+7. **Vorsortieren (71):** Fünf bis zehn Entwürfe markieren, lokal einschätzen. Passen Größe und Weg? Einen Weg ändern, einen abwählen.
+8. **Starten (71):** Erst nur mit „nur lokal“, dann mit einem Entwurf „lokal, Claude prüft“ (kostet Kontingent). Es darf nur eine Rückfrage kommen.
+9. **Anhalten (71):** „Nach diesem Fall anhalten“, dann noch einmal „⚖ Vorsortieren …“. Die übrigen stehen mit ihrem Weg da.
+
+**Fragen:**
+
+- Heißt „lokal, Claude prüft“ für dich Prüfer „Claude“ (prüft immer) oder „automatisch“ (Claude nur, wenn es lokal unklar bleibt)? Gebaut ist „Claude“.
+- Soll bei leerem Kontingent die ganze Reihe anhalten wie bei G31, oder sollen die Entwürfe „nur lokal“ weiterlaufen? Gebaut ist: anhalten.
