@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.72.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Vorprüfung ohne KI, Teil 2: Bei Textfehlern stehen die Texte des Falls in allen Sprachen da, mit Hinweis, wo noch der englische steht, und einem schon übersetzten Muster.",
+   "Steht derselbe Satz noch in anderen Texten, werden sie genannt und gezählt, samt den Forschungen und Gebäuden, die sie benutzen.",
+   "Für Forschungen, Traditionen, Staatselemente und Aufstiegsvorteile steht da, wo sie abgefragt werden und was sie dort bewirken."
+  ],
+  "en": [
+   "Pre-check without AI, part 2: for text errors, the texts of the case are shown in all languages, noting where the English one is still in place, plus an already translated pattern.",
+   "If the same sentence is also in other texts, they are named and counted, along with the technologies and buildings that use them.",
+   "For technologies, traditions, civics and ascension perks it shows where they are asked for and what they do there."
+  ],
+  "fi": [
+   "Esitarkistus ilman tekoälyä, osa 2: tekstivirheissä tapauksen tekstit näkyvät kaikilla kielillä, merkintänä missä on yhä englanninkielinen, sekä jo käännetty malli.",
+   "Jos sama lause on muissakin teksteissä, ne nimetään ja lasketaan, samoin niitä käyttävät teknologiat ja rakennukset.",
+   "Teknologioista, perinteistä, valtion piirteistä ja ylösnousemuseduista näkyy, missä niitä kysytään ja mitä ne siellä tekevät."
+  ]
+ },
+ {
   "version": "1.71.0",
   "datum": "25.12.2026",
   "de": [

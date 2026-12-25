@@ -44,6 +44,18 @@ def worlds(base: Path) -> tuple[Path, Path]:
     write(mod, "common/buildings/b.txt", "building_depot_1 = {\n\tcost = 1\n\tpotential = {\n\t\texists = owner\n\t\towner = { has_drone_authority = yes }\n\t}\n\tdestroy_trigger = { NOT = { has_drone_authority = yes } }\n\ton_built = { not_a_condition = yes }\n}")
     write(mod, "common/scripted_triggers/s.txt", "has_drone_authority = {\n\thas_drone_uncached = yes\n}\nhas_drone_uncached = {\n\tOR = {\n\t\thas_country_flag = undine_vanguard # Kommentar\n\t\tround_and_round = no\n\t}\n}\n"
           "round_and_round = { has_drone_authority = yes }\nnot_a_condition = { always = yes }\ncan_study = { has_technology = tech_ok }")
+    for lang in LANGS:                                                                       # c) bis auf Russisch überall noch Englisch
+        loc(mod, "s", lang, mod_slave_power="$slave$ Political Power" if lang != "russian" else "Vlast $slave$", mod_purge_power={"english": "$purge$ Political Power", "german": "Politische Macht ($purge$)",
+            "french": "Poids politique"}.get(lang, "$purge$ Political Power"), **({} if lang == "polish" else {"word_only_here": "Astrometrics"}))
+    texts = {f"unlock_max_{n}_desc": f"§HStadt {n}§! \\nErhöht die Anzahl der Bezirke um §G+{n}%§!." for n in range(1, 4)}      # b)
+    loc(mod, "t", "german", **texts)
+    loc(mod, "t", "english", **{k: "§HCity§! \\nIncreases the number of districts by §G+2%§!." for k in texts})
+    write(mod, "common/technology/u.txt", "\n".join(f"tech_unlock_nr_{n} = {{\n\tdesc = unlock_max_{1 + n % 3}_desc\n}}" for n in range(5)))
+    write(mod, "common/technology/w.txt", "tech_works_here = {\n\tcost = 1\n}\ntech_does_nothing = {\n\tmodifier = { ship_speed_mult = 0.1 }\n}")      # d)
+    write(mod, "common/districts/d.txt", "district_lab = {\n\ttriggered_planet_modifier = {\n\t\tpotential = {\n\t\t\towner = { has_technology =  tech_works_here }\n\t\t}\n\t\tplanet_labs_mult = 0.02\n\t}\n"
+          "\ttriggered_planet_modifier = {\n\t\tpotential = { always = yes }\n\t\tother_thing_add = 5\n\t}\n}")
+    write(mod, "common/inline_scripts/x/more.txt", "triggered_planet_modifier = {\n\tpotential = { owner = { has_country_flag = sth_has_tech_works_here } }\n\tmodifier = { planet_max_districts_add = 1 }\n}")
+    write(mod, "common/ai_budget/i.txt", "ai_thing = {\n\tweight = 1\n\tpotential = { has_technology = tech_works_here }\n\tyard_speed_mult = 3\n}\n# has_technology = tech_works_here")
     return mod, game
 
 
@@ -95,6 +107,33 @@ class Checks(unittest.TestCase):
         self.assertIn("has_drone_uncached (common/scripted_triggers/s.txt:4): has_drone_uncached = { OR = { has_country_flag = undine_vanguard round_and_round = no } }", part)
         self.assertEqual(part.count("round_and_round (common"), 1)
         self.assertNotIn("not_a_condition", part)
+
+    def test_all_languages_and_a_translated_pattern(self):
+        _, part = self.run_("mod_slave_power ist nicht übersetzt")
+        self.assertEqual(part.count("noch der englische Text"), 5)
+        self.assertIn("russian: „Vlast $slave$“ (localisation/russian/s_l_russian.yml:2)", part)
+        self.assertIn("Muster german: mod_purge_power = „Politische Macht ($purge$)“", part)
+        self.assertNotIn("Muster spanish", part)                                              # dort gibt es selbst keines
+        _, part = self.run_("word_only_here Übersetzung")
+        self.assertIn("polish: FEHLT", part)
+        self.assertNotIn("noch der englische Text", part)                                     # ein einzelnes Wort darf gleich heißen
+
+    def test_the_same_sentence_elsewhere(self):
+        _, part = self.run_("Text unlock_max_2_desc ist falsch")
+        self.assertIn("„Erhöht die Anzahl der Bezirke um“ (german) steht in 3 Texten: unlock_max_1_desc, unlock_max_2_desc, unlock_max_3_desc", part)
+        self.assertIn("Benutzt von 5 Objekten im Skript: ", part)
+        self.assertIn("ist nicht geprüft", part)
+
+    def test_where_it_works(self):
+        _, part = self.run_("tech_works_here bringt nichts", text_issue=False)
+        self.assertIn("planet_labs_mult = 0.02 in district_lab (common/districts/d.txt:4)", part)
+        self.assertIn("planet_max_districts_add = 1 in inline_scripts/x/more (common/inline_scripts/x/more.txt:2)", part)      # über das Flag
+        self.assertIn("Außerdem abgefragt an 1 Stelle, ohne Modifikator im selben Block: ai_thing (common/ai_budget/i.txt:3)", part)
+        self.assertNotIn("other_thing_add", part)                                             # der Block daneben gehört nicht dazu
+        self.assertNotIn("alle Sprachen", part)
+        _, part = self.run_("tech_does_nothing bringt nichts", text_issue=False)
+        self.assertIn("ship_speed_mult = 0.1", part)
+        self.assertIn("fragt sie sonst niemand ab", part)
 
     def test_space_is_limited(self):
         self.assertIn(precheck.NOTHING, self.run_("nichts")[1])

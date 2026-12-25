@@ -5886,5 +5886,9 @@
  "Vorprüfung nicht möglich: {}": {
   "en": "Pre-check not possible: {}",
   "fi": "Esitarkistus ei onnistu: {}"
+ },
+ "Vorprüfung ohne KI: Sprachen und gleiche Sätze …": {
+  "en": "Pre-check without AI: languages and identical sentences …",
+  "fi": "Esitarkistus ilman tekoälyä: kielet ja samat lauseet …"
  }
 }

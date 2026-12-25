@@ -1,7 +1,7 @@
 # Zwölfte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit
-Ergebnis: Sortieren (G65) ist 1.70.1. Vorprüfung Teil 1 (G63 a und e) ist 1.71.0.
+Ergebnis: Sortieren (G65) ist 1.70.1. Vorprüfung Teil 1 (G63 a und e) ist 1.71.0. Vorprüfung Teil 2 (G63 b, c, d) ist 1.72.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -74,3 +74,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **e)** `building_maintenance_depot_1` führt über zwei Stufen zu `has_country_flag = undine_vanguard`. Geprüft werden `potential`, `possible`, `allow`, `destroy_trigger`, `show_tech_unlock_if` und Ähnliches,
   bis zu fünf Stufen tief.
 - Die Suche dauert dadurch nur Sekundenbruchteile länger. Entwürfe aus älteren Versionen werden beim Analysieren mehrerer einmal neu gesucht. Einen einzelnen alten Fall bitte selbst noch einmal suchen.
+**2. G63 Vorprüfung ohne KI, Teil 2: b), c) und d), Version 1.72.0:**
+
+- **b)** „Erhöht die Anzahl der Bezirke um“: 12 Texte und 34 Forschungen, wie von dir gezählt. Dahinter steht immer, dass die Wirkung dort nicht geprüft ist, damit die KI es nicht behauptet.
+- **c)** `mod_pop_cat_slave_political_power`: in fünf Sprachen noch Englisch, Russisch ist übersetzt. Als Muster nimmt das Werkzeug `mod_pop_slave_political_power`. Das passt noch besser als dein Vorschlag, der
+  englische Text ist derselbe. Einzelne Wörter und Eigennamen dürfen in allen Sprachen gleich heißen, sie gelten nicht als unübersetzt.
+- **d)** `tech_society_21959`: `planet_max_districts_add`, meist 1, einmal 8. `tech_astrometrics_labs`: 0,01 auf die drei Forschungsarten in zwei Bezirken. Auch Flags wie `sth_has_tech_…` und
+  `common/inline_scripts` zählen mit. Aufstiegsvorteile habe ich dazugenommen.
+- b) und c) laufen nur bei Textfehlern. Alles zusammen braucht höchstens 9.000 Zeichen, a) und e) stehen vorn, gekürzt wird hinten. Die Suche dauert weniger als eine Sekunde länger.
+- **Noch offen:** Ob die lokale KI damit wirklich bessere Antworten gibt, konnte ich mit dem kleinen Modell hier nicht sinnvoll messen. Am besten dieselben sechs Entwürfe wie am 25.12. noch einmal nehmen.
