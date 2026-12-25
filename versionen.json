@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.75.0",
+  "datum": "25.12.2026",
+  "de": [
+   "„Nach dem Spielen“ erklärt bekannte Meldungen in einfachen Worten und sagt, ob sich ein Entwurf lohnt. Was sich nicht lohnt, ist nicht vorgewählt."
+  ],
+  "en": [
+   "\"After playing\" explains known messages in simple words and says whether a draft is worthwhile. What is not worthwhile is not preselected."
+  ],
+  "fi": [
+   "\"Pelaamisen jälkeen\" selittää tunnetut viestit yksinkertaisesti ja kertoo, kannattaako luonnos. Mikä ei kannata, ei ole esivalittuna."
+  ]
+ },
+ {
   "version": "1.74.0",
   "datum": "25.12.2026",
   "de": [

@@ -5946,5 +5946,85 @@
  "Oben bei Schritt 1 auf „Lokal einschätzen“ klicken.": {
   "en": "Click “Estimate locally” in step 1 above.",
   "fi": "Napsauta yllä vaiheessa 1 ”Arvioi paikallisesti”."
+ },
+ "Beim Laden hat das Spiel Lagerstätten aus dem Spielstand entfernt, die es für ungültig hielt. Das hat es selbst erledigt.": {
+  "en": "When loading, the game removed deposits from the save that it considered invalid. It took care of that itself.",
+  "fi": "Ladattaessa peli poisti tallennuksesta esiintymiä, joita se piti virheellisinä. Se hoiti asian itse."
+ },
+ "Eine Flotte stand außerhalb jedes Systems. Das Spiel schickt sie von selbst nach Hause.": {
+  "en": "A fleet was outside any system. The game sends it home by itself.",
+  "fi": "Laivasto oli kaikkien järjestelmien ulkopuolella. Peli lähettää sen itse kotiin."
+ },
+ "In der genannten Mod-Datei (.mod) steht keine gültige Spielversion. Das betrifft nur diese Datei, nicht deine Partie.": {
+  "en": "The named mod file (.mod) contains no valid game version. That only concerns this file, not your game.",
+  "fi": "Mainitussa modin tiedostossa (.mod) ei ole kelvollista peliversiota. Se koskee vain tätä tiedostoa, ei peliäsi."
+ },
+ "Ein Hinweis für Modder: Ein automatisch gebildeter Wert wird im Skript nirgends benutzt.": {
+  "en": "A note for modders: an automatically built value is not used anywhere in script.",
+  "fi": "Huomautus modintekijöille: automaattisesti muodostettua arvoa ei käytetä missään skriptissä."
+ },
+ "Ein Skript wollte ein gemerktes Ziel löschen, das es nicht gab. Gelöscht wurde also nichts.": {
+  "en": "A script wanted to delete a remembered target that did not exist. So nothing was deleted.",
+  "fi": "Skripti halusi poistaa muistetun kohteen, jota ei ollut. Mitään ei siis poistettu."
+ },
+ "Ein Schiffsname ist dem Spiel zu lang.": {
+  "en": "A ship name is too long for the game.",
+  "fi": "Aluksen nimi on pelille liian pitkä."
+ },
+ "Das Spiel findet das genannte 3D-Modell nicht.": {
+  "en": "The game cannot find the named 3D model.",
+  "fi": "Peli ei löydä mainittua 3D-mallia."
+ },
+ "Die Namensliste in Klammern hat keinen Klassennamen für diese Schiffsgröße.": {
+  "en": "The name list in brackets has no class name for this ship size.",
+  "fi": "Hakasulkeissa olevassa nimiluettelossa ei ole luokkanimeä tälle aluskoolle."
+ },
+ "Für die genannte Spezies-Klasse fand das Spiel kein Porträt.": {
+  "en": "The game found no portrait for the named species class.",
+  "fi": "Peli ei löytänyt muotokuvaa mainitulle lajiluokalle."
+ },
+ "Ein Skript wollte einen Ratsposten besetzen, den die Regierung nicht hat.": {
+  "en": "A script wanted to fill a council position that the government does not have.",
+  "fi": "Skripti halusi täyttää neuvoston paikan, jota hallituksella ei ole."
+ },
+ "Ein Skript wollte an einer Sternenbasis einen Platz belegen, den sie nicht hat.": {
+  "en": "A script wanted to use a slot on a starbase that it does not have.",
+  "fi": "Skripti halusi käyttää tähtitukikohdan paikkaa, jota sillä ei ole."
+ },
+ "Ein Skript nennt einen Schiffsentwurf für eine Größe, die sich nicht entwerfen lässt.": {
+  "en": "A script names a ship design for a size that cannot be designed.",
+  "fi": "Skripti nimeää alussuunnitelman koolle, jota ei voi suunnitella."
+ },
+ "Ein Reich kann für den genannten Schiffsentwurf kein Teil der verlangten Art bauen.": {
+  "en": "An empire cannot build any part of the required kind for the named ship design.",
+  "fi": "Valtakunta ei voi rakentaa vaadittua osaa mainittuun alussuunnitelmaan."
+ },
+ "ja": {
+  "en": "yes",
+  "fi": "kyllä"
+ },
+ "eher nicht": {
+  "en": "rather not",
+  "fi": "tuskin"
+ },
+ "nur wenn dir im Spiel etwas auffällt": {
+  "en": "only if you notice something in the game",
+  "fi": "vain jos huomaat pelissä jotain"
+ },
+ "Lohnt sich ein Entwurf?": {
+  "en": "Is a draft worthwhile?",
+  "fi": "Kannattaako luonnos?"
+ },
+ "Bedeutung:": {
+  "en": "Meaning:",
+  "fi": "Merkitys:"
+ },
+ "Eine Zeile anklicken: Bekannte Meldungen werden hier erklärt.": {
+  "en": "Click a row: known messages are explained here.",
+  "fi": "Napsauta riviä: tunnetut viestit selitetään tässä."
+ },
+ "Diese Meldung kennt das Werkzeug nicht. Sie steht so da, wie das Spiel sie geschrieben hat.": {
+  "en": "The tool does not know this message. It is shown as the game wrote it.",
+  "fi": "Työkalu ei tunne tätä viestiä. Se on sellaisena kuin peli sen kirjoitti."
  }
 }

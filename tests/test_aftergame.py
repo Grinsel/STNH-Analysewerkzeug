@@ -12,6 +12,7 @@ from unittest import mock
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import aftergame as ag  # noqa: E402
+import errorhelp  # noqa: E402
 import errorlog as el  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -94,6 +95,22 @@ class InTheTool(AppCase):
         self.assertIn("Broken effect new_thing", d["desc"])
         self.assertEqual((d["status"], len(d["log_ids"]), len(d["images"]), len(d["bugreport"]["saves"]), d["bugreport"]["vars"]["empire"]), ("Entwurf", 2, 1, 1, "Undine-Reich"))
         self.assertEqual((app.txt_desc.get("1.0", "end").strip(), app.images, app.report_page.saves), ("offener Fall", [], []))
+
+    def test_known_messages_are_explained(self):
+        app, left = self.app, self.left()
+        log = put(app.CASES.parent / "e.log", "".join(f"[10:00:0{n}][x.cpp:{n}]: {t}\n" for n, t in enumerate((
+            "Fleet A is in interstellar space without MIA; sending MIA return home", "Repaired savegame, cleared 8 invalid deposits!", "Failed to find entity \"x_entity\" for planet y", "Etwas ganz Neues"))), time.time())
+        left.errors = sorted((e for g in el.read(log) for e in g.entries), key=lambda e: e.source)
+        w = ag.Window(app, left)
+        self.assertEqual([w.tree.set(i, "worth") for i in w.tree.get_children()], [errorhelp.NO, errorhelp.MAYBE, errorhelp.YES, ""])
+        self.assertEqual(w.tree.selection(), ("1", "2", "3"))                                 # was sich nicht lohnt, ist nicht vorgewählt
+        for row, want in (("1", "Lagerstätten aus dem Spielstand entfernt"), ("3", "kennt das Werkzeug nicht")):
+            w.tree.focus(row)
+            w.explain()
+            self.assertIn(want, w.lbl_told.cget("text"))
+        d = ag.draft(left, left.errors, "", "beta", "", "")
+        self.assertEqual(d["desc"].count("Bedeutung:"), 3)
+        w.destroy()
 
     def test_what_is_unticked_stays_out(self):
         w = ag.Window(self.app, self.left())

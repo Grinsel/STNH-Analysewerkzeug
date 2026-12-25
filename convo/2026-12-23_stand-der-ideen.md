@@ -140,6 +140,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G63 | Vorprüfung ohne KI: leere Textbefehle, Bedingungen, alle Sprachen, gleiche Sätze, wo etwas wirkt | 1.71.0, 1.72.0 |
 | G64 | Kommentar der Entwickler in den Fundstellen, lokal übersetzbar | 1.73.0 |
 | G62 | Vorsortieren mit nummerierten Schritten und klarem Knopf | 1.74.0 |
+| G66 | „Nach dem Spielen“ erklärt bekannte Meldungen | 1.75.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -1,7 +1,7 @@
 # Zwölfte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit
-Ergebnis: Sortieren (G65) ist 1.70.1. Vorprüfung Teil 1 (G63 a und e) ist 1.71.0. Vorprüfung Teil 2 (G63 b, c, d) ist 1.72.0. Kommentar der Entwickler (G64) ist 1.73.0. Vorsortieren verständlicher (G62) ist 1.74.0.
+Ergebnis: Sortieren (G65) ist 1.70.1. Vorprüfung Teil 1 (G63 a und e) ist 1.71.0. Vorprüfung Teil 2 (G63 b, c, d) ist 1.72.0. Kommentar der Entwickler (G64) ist 1.73.0. Vorsortieren verständlicher (G62) ist 1.74.0. „Nach dem Spielen“ erklären (G66) ist 1.75.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -95,3 +95,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - 1 Einschätzen lassen, 2 Weg ansehen und ändern, 3 Analysieren, hervorgehoben wie in der Fehlersuche. Schritt 3 ist dran, sobald du eine Zeile angesehen, abgewählt oder umgestellt hast.
 - Der Knopf zählt mit: „▶ 3 Entwürfe jetzt analysieren“. Ist nichts angekreuzt, ist er gesperrt.
 - Hat noch kein angekreuzter Entwurf eine Einschätzung, fragt er einmal nach und verweist auf Schritt 1. Danach nicht wieder, solange das Fenster offen ist. Bei Claude kommt wie bisher die Rückfrage zum Kontingent.
+**5. G66 „Nach dem Spielen“ erklären, Version 1.75.0:**
+
+- Neue Spalte „Lohnt sich ein Entwurf?“: ja, eher nicht, oder nur wenn dir im Spiel etwas auffällt. Ein Klick auf die Zeile zeigt die Erklärung darunter.
+- „Repaired savegame, cleared 8 invalid deposits!“: „Beim Laden hat das Spiel Lagerstätten aus dem Spielstand entfernt, die es für ungültig hielt. Das hat es selbst erledigt.“
+- 13 Arten von Meldungen sind dabei, die meisten aus einem echten Log. Erklärt wird nur, was die Meldung selbst sagt, nie eine Ursache. Ob sich ein Entwurf lohnt, ist meine Einschätzung, sag bitte Bescheid, wenn eine
+  nicht passt.
+- „Eher nicht“ ist nicht mehr vorgewählt. Die Erklärung steht auch in der Beschreibung des Entwurfs.
+- Weitere Meldungen kommen als eine Zeile in `errorhelp.py` dazu. Schick gern die, mit denen du nichts anfangen kannst.
