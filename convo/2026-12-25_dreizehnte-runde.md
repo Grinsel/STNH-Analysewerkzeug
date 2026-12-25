@@ -1,7 +1,7 @@
 # Dreizehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Bilder im Bugreport (G74) sind 1.76.1. Alte Fälle neu suchen (G70) ist 1.77.0. Strg + A (G69) ist 1.78.0. Rollbalken (G68) ist 1.79.0. Vorprüfung, Teil 3 (G71) ist 1.80.0. Zusammenlegen (G72) ist 1.81.0.
+Status: offen (wartet auf Spock: Pull Requests 86 bis 92 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Ergebnis: Bilder im Bugreport (G74) sind 1.76.1. Alte Fälle neu suchen (G70) ist 1.77.0. Strg + A (G69) ist 1.78.0. Rollbalken (G68) ist 1.79.0. Vorprüfung, Teil 3 (G71) ist 1.80.0. Zusammenlegen (G72) ist 1.81.0. „Vermutlich dasselbe“ (G73) ist 1.81.1.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -109,3 +109,28 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Über der alten Analyse und den alten Fundstellen steht der Hinweis. „Lokal analysieren“ sucht danach von selbst neu. Eigene Suchbegriffe bleiben, selbst gebildete entstehen neu aus der längeren Beschreibung.
 - Die anderen liegen unverändert im Archiv, unter „Ablage“ steht „→ Hauptfall“. Der Stand des Hauptfalls von vorher liegt im Debug-Ordner (`vor_dem_zusammenlegen.json`).
 - Nicht möglich bei Entwürfen aus verschiedenen Fassungen der Mod. Geht beim Kopieren oder Speichern etwas schief, bleibt alles, wie es war.
+**7. G73 „Vermutlich dasselbe“ genauer, Version 1.81.1:**
+
+- Der Hinweis steht nur noch da, wenn beide Entwürfe dieselbe Event-ID oder denselben Schlüssel nennen. Die KI wird danach nicht mehr gefragt, ihre alten Angaben zählen nicht mehr.
+- Haben zwei Fälle denselben Titel, steht dahinter, was sie unterscheidet, zum Beispiel „Eingehende Übertragung · sth_start.1001“. Das gilt in „Meldungen“, in der Fallauswahl, beim Vorsortieren, beim Analysieren mehrerer,
+  beim Zusammenlegen und in der Rückfrage vor dem Löschen. Der gespeicherte Titel bleibt.
+
+**Alle sieben Aufträge sind fertig**, übersprungen wurde nichts. Jetzt halte ich an.
+
+**Bitte testen:**
+
+1. **Bilder (86):** Einen Entwurf mit Bildern in der Fehlersuche öffnen, dann „Bugreport“: Sie stehen unter „Screenshots“. Eines entfernen, den Reiter wechseln: Es bleibt weg.
+2. **Alter Fall (87):** Einen Fall von vor 1.71.0 öffnen und einmal auf „Lokal analysieren“ klicken: Es sucht erst und analysiert dann.
+3. **Strg + A (88):** „Entwürfe vorsortieren“ öffnen, gleich Strg + A drücken, dann rechts einen Weg wählen.
+4. **Rollbalken (89):** Dasselbe Fenster schmal ziehen und nach rechts rollen, bis „Grund“ ganz zu lesen ist.
+5. **Name statt Schlüssel (90):** Den Fall „Aufstiegsvorteile - Verstand über Materie, Text fehlt“ neu suchen: Oben steht `[GetMindOverMatterDesc]` als Befund, darunter die Definition aus dem Grundspiel.
+6. **Verdeckter Effekt (90):** Den Fall „Bio-Verarbeitung“ neu suchen: `tr_harmony_undine_4` steht als Befund da, mit Zeile 1660.
+7. **Der eigentliche Test (90):** Beide Fälle mit `qwen3.8:27b` analysieren. Stimmt jetzt auch die Lösung?
+8. **Im Spiel (90):** Zeigen `tr_supremacy_great_game` und `tr_futility_borg_5` ihre Effekte wirklich nicht an?
+9. **Zusammenlegen (91):** Zwei Entwürfe mit derselben Ursache zusammenlegen und danach den anderen aus dem Archiv zurückholen.
+10. **Dasselbe (92):** Die drei Entwürfe zu `STH_policy.999`, `sth_start.1001` und `sth_start.1006` vorsortieren: kein Hinweis mehr, und die gleichen Titel sind unterscheidbar.
+
+**Fragen:**
+
+- Bilder, die du nach dem ersten Öffnen von „Bugreport“ in der Fehlersuche anhängst, kommen nicht von selbst dazu. Sollen sie das, solange du die Liste nicht selbst geändert hast?
+- Beim Zusammenlegen bleiben Verweise im Testplan auf den alten Fall stehen, er wird im Archiv gefunden. Sollen sie auf den Hauptfall zeigen?

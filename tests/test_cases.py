@@ -89,6 +89,14 @@ class Earlier(unittest.TestCase):
         os.utime(f, ns=(1, 1))
         self.assertEqual(ix.all()[0].status, "behoben")
 
+    def test_the_same_title_twice(self):
+        for n, (title, desc) in enumerate((("Borg name", "STH_borg.1 und tech_a_b"), ("borg  Name", "STH_borg.2 und tech_a_b"), ("Other", "STH_borg.3"), ("Leer", ""), ("Leer", ""))):
+            self.case(f"2026-12-0{n + 1}_100000", title=title, desc=desc)
+        known = cases.CaseIndex(self.dir).all()
+        more = cases.suffixes(known)
+        self.assertEqual(more, {"2026-12-01_100000": " · STH_borg.1", "2026-12-02_100000": " · STH_borg.2"})      # ohne Event und Schlüssel gibt es nichts zu zeigen
+        self.assertIn("Borg name · STH_borg.1", cases.delete_question(known, more=more))
+
     def test_overview_filter(self):
         self.case("2026-12-01_100000", desc="STH_borg.1007", title="Borg name", status="gemeldet", archive=True)
         self.case("2026-12-02_100000", title="Other name", status="Entwurf")

@@ -102,7 +102,6 @@ class Case:
     way: str = ""               # empfohlener oder selbst gewählter Weg, siehe WAYS
     why: str = ""
     wait: str = ""              # siehe WAITS
-    same: tuple = ()            # Kennungen von Entwürfen, die vermutlich dasselbe beschreiben
     into: str = ""              # Titel des Hauptfalls, in dem dieser aufgegangen ist (merge.py)
     words: frozenset = frozenset()                          # Wörter mit Unterstrich aus Titel und Beschreibung, klein: mögliche Schlüssel
 
@@ -174,8 +173,21 @@ def triage_of(v) -> dict:
     v = v if isinstance(v, dict) else {}
     text = lambda k: v[k] if isinstance(v.get(k), str) else ""
     way = OLD_WAYS.get(text("way"), text("way"))
-    return {"size": text("size") if text("size") in (*SIZES, "unklar") else "", "way": way if way in WAYS else "", "wait": text("wait") if text("wait") in WAITS else "", "why": str(v.get("why", "")),
-            "same": tuple(map(str, v["same"])) if isinstance(v.get("same"), list) else ()}
+    return {"size": text("size") if text("size") in (*SIZES, "unklar") else "", "way": way if way in WAYS else "", "wait": text("wait") if text("wait") in WAITS else "", "why": str(v.get("why", ""))}
+
+
+def suffixes(cases: list[Case]) -> dict[str, str]:
+    """Fall -> „ · STH_policy.999“, wenn ein anderer Fall denselben Titel hat. Der gespeicherte Titel bleibt, wie er ist."""
+    groups: dict[str, list[Case]] = {}
+    for c in cases:
+        groups.setdefault(" ".join(c.title.split()).casefold(), []).append(c)
+    out = {}
+    for group in groups.values():
+        for c in group if len(group) > 1 else ():
+            only = [v for k, v in c.names.items() if not all(k in o.names for o in group)]      # was ihn von den anderen unterscheidet
+            if name := next(iter(only or c.names.values()), ""):
+                out[c.id] = f" · {name}"
+    return out
 
 
 def _words(text: str) -> frozenset:
@@ -230,11 +242,11 @@ def more_cases(n: int) -> str:
     return "… und 1 weiterer Fall" if n == 1 else f"… und {n} weitere Fälle"
 
 
-def delete_question(cases: list[Case], limit: int = 10) -> str:
+def delete_question(cases: list[Case], limit: int = 10, more: dict[str, str] | None = None) -> str:
     """Rückfrage vor dem Löschen: Titel aller Fälle, mit deutlicher Warnung bei gemeldeten."""
     known = [c for c in cases if c.link or c.status not in ("", "Entwurf")]
     lines = ["Diese Fälle in den Papierkorb legen?", ""]
-    lines += [f"• {c.day} – {c.title[:70]}" + (f"  [{tr(c.status)}]" if c.status else "") for c in cases[:limit]]
+    lines += [f"• {c.day} – {c.title[:70]}{(more or {}).get(c.id, '')}" + (f"  [{tr(c.status)}]" if c.status else "") for c in cases[:limit]]
     lines += [more_cases(len(cases) - limit)] if len(cases) > limit else []
     if known:
         lines += ["", f"⚠ ACHTUNG: Davon schon gemeldet: {len(known)}.",

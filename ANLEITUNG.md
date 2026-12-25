@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.81.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.81.1 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -479,7 +479,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   - ☑ wählt einen Entwurf ab oder an. Weg ändern: Zeilen markieren (Strg + A: alle), oben rechts wählen. Unten steht, wie viele Anfragen an Claude es höchstens werden.
   - Die drei Schritte sind nummeriert, der nächste ist hervorgehoben: einschätzen lassen, Weg ansehen und ändern, analysieren.
   - **▶ … Entwürfe jetzt analysieren** arbeitet alles nacheinander ab, jeden Entwurf auf seinem Weg. Nach dem Anhalten sind die übrigen markiert: noch einmal **⚖ Vorsortieren …** und Schritt 3, die Wege sind gespeichert.
-  - „⚠ vermutlich dasselbe wie“ ist nur ein Hinweis, zusammengelegt wird nichts. „Komplexe Themen“ gehen immer an Claude.
+  - „⚠ vermutlich dasselbe wie“ steht da, wenn zwei Entwürfe dieselbe Event-ID oder denselben Schlüssel nennen. Zusammengelegt wird nichts von selbst, das geht in „Meldungen“ mit „⧉ Zusammenlegen …“. „Komplexe Themen“ gehen immer an Claude.
 - **🔁 Ähnliche Fehler suchen** (Fehlersuche, unten rechts bei Schritt 5, ohne KI): sucht in der ganzen Mod nach weiteren Fehlern derselben Art. Zurzeit gibt es
   eine Art: **Platzhalter in Texten, deren Ziel nie gespeichert wird**, z. B. `[ziel_x.GetName]` ohne `save_event_target_as = ziel_x`.
   - Das ist ein **Verdacht, kein Beweis**. Grau steht, was vermutlich harmlos ist oder wozu es schon einen Fall gibt.

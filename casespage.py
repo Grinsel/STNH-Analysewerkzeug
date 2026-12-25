@@ -154,7 +154,7 @@ class CasesPage:
         for c in sorted(rows, key=key, reverse=self._reverse):
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
-            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), c.title + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), tr(c.result), self._about(c), c.day,
+            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), tr(c.result), self._about(c), c.day,
                                                           "✓" if c.link else "", (tr("Archiv") if c.archived else "") + (f" → {c.into}" if c.into else ""),
                                                           self._hint_text(c)))
         self.tree.selection_set([i for i in chosen if i in self.shown])
@@ -327,7 +327,7 @@ class CasesPage:
         # „automatisch“ gibt je Fall höchstens einmal weiter
         each = max(1, int(app.cfg.get("review_rounds_claude", 1))) if review == "Claude" else 1
         if (engine == "claude" or paid) and not messagebox.askyesno("Mit Claude analysieren" if engine == "claude" else "Claude als Prüfer",
-                                                                    batch.question(todo, skipped, each if paid else 0), default="no"):
+                                                                    batch.question(todo, skipped, each if paid else 0, app.same_title), default="no"):
             return
         batch.Batch(app, todo, skipped, engine, self._analysed, "" if review == "ohne" else review, self.cmb_model.get() if engine == "ollama" else "")
 
@@ -393,7 +393,7 @@ class CasesPage:
         self.fill()
 
     def delete(self, sel: list[cs.Case]):
-        if not messagebox.askyesno("Fälle löschen", cs.delete_question(sel), icon="warning", default="no"):
+        if not messagebox.askyesno("Fälle löschen", cs.delete_question(sel, more=self.app.same_title), icon="warning", default="no"):
             return
         self.app.close_suggestion([c.file for c in sel])
         for i in self.app.delete_cases(sel):

@@ -83,7 +83,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.81.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.81.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -3226,6 +3226,8 @@ class App(tk.Tk):
 
     def refresh_cases(self):
         self.CASES.mkdir(exist_ok=True)
+        self.known_cases = self.known.all()
+        self.same_title = cases.suffixes(self.known_cases)
         # zuletzt bearbeitete Fälle oben; angezeigt werden Anlage- und Änderungszeit
         old, i = getattr(self, "_case_files", []), self.cmb_cases.current()
         chosen = old[i].stem if 0 <= i < len(old) else ""     # in der Liste gewählt, vielleicht noch nicht geladen
@@ -3239,7 +3241,7 @@ class App(tk.Tk):
             last = time.strftime("%d.%m. %H:%M", time.localtime(f.stat().st_mtime))
             if c := self.known.read(f):
                 vals.append((f"[{tr(c.status)}] " if c.status else "") + tr("zuletzt") + f" {last} · " + tr("angelegt")
-                            + f" {made} · {c.title[:60]}" + (f"  [{c.verdict}]" if c.verdict else "")
+                            + f" {made} · {self.label(c, 60)}" + (f"  [{c.verdict}]" if c.verdict else "")
                             + ("   ◀ " + tr("aktuell") if f.stem == cur else ""))
             else:
                 vals.append(tr("zuletzt") + f" {last} · " + tr("angelegt") + f" {made}")
@@ -3251,7 +3253,10 @@ class App(tk.Tk):
             self.cmb_cases.current(ids.index(show))
         else:
             self.cmb_cases.set("")
-        self.known_cases = self.known.all()
+
+    def label(self, c: cases.Case, limit: int = 200) -> str:
+        """Titel für eine Liste. Heißen zwei Fälle gleich, steht dahinter, worum es geht."""
+        return c.title[:limit] + self.same_title.get(c.id, "")
 
     def show_earlier(self) -> str:
         """Hinweis unter der Fallliste, wenn es zu diesem Event oder Schlüssel schon einen Fall gibt."""
@@ -3507,7 +3512,7 @@ class App(tk.Tk):
             link = r.link if cases.DISCORD_LINK.fullmatch(r.link) else saved.link        # gerade eingetippter Link zählt schon
             title = r.vars["title"].get().strip() or saved.title
             now = dataclasses.replace(saved, title=title, status=r.status or saved.status, link=link)
-            if messagebox.askyesno("Fall verwerfen", cases.delete_question([now]), icon="warning", default="no"):
+            if messagebox.askyesno("Fall verwerfen", cases.delete_question([now], more=self.same_title), icon="warning", default="no"):
                 self.delete_cases([now])
             return
         if not self.has_content():

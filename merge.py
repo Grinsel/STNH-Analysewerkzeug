@@ -227,7 +227,7 @@ class Window(tk.Toplevel):
         full = lambda i: (sum(bool(str(x).strip()) for x in self.data[i].get("bugreport", {}).get("txt", {}).values()), len(self.data[i].get("desc", "")))
         self.var_main = tk.StringVar(self, max(self.group, key=full))        # vorgewählt: der mit dem meisten Text im Bericht
         for c in group:
-            ttk.Radiobutton(f, text=f"{c.day} – {c.title[:110]}", value=c.id, variable=self.var_main, command=self.show).pack(anchor="w")
+            ttk.Radiobutton(f, text=f"{c.day} – {app.label(c, 110)}", value=c.id, variable=self.var_main, command=self.show).pack(anchor="w")
         row = ttk.Frame(f)
         row.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn = ttk.Button(row, text="Zusammenlegen", style="Accent.TButton", command=self.go)
@@ -247,7 +247,7 @@ class Window(tk.Toplevel):
         main = self.var_main.get()
         new = joined(main, self.data, {i: c.title for i, c in self.group.items()}, self.app.files)
         self.txt.configure(state="normal")
-        self.app._set_text(self.txt, summary(new, self.data[main], self.group[main].title, [f"{c.day} – {c.title}" for i, c in self.group.items() if i != main]))
+        self.app._set_text(self.txt, summary(new, self.data[main], self.group[main].title, [f"{c.day} – {self.app.label(c)}" for i, c in self.group.items() if i != main]))
         self.txt.configure(state="disabled")
 
     def go(self):

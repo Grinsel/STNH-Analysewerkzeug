@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.81.1",
+  "datum": "25.12.2026",
+  "de": [
+   "Entwürfe vorsortieren: „vermutlich dasselbe wie“ steht nur noch da, wenn beide Entwürfe dieselbe Event-ID oder denselben Schlüssel nennen.",
+   "Haben zwei Fälle denselben Titel, steht in den Listen die Event-ID oder der Schlüssel dahinter."
+  ],
+  "en": [
+   "Presort drafts: \"probably the same as\" now only appears if both drafts name the same event ID or the same key.",
+   "If two cases have the same title, the lists show the event ID or key behind it."
+  ],
+  "fi": [
+   "Esilajittele luonnokset: \"luultavasti sama kuin\" näkyy enää vain, jos molemmat luonnokset nimeävät saman tapahtumatunnuksen tai avaimen.",
+   "Jos kahdella tapauksella on sama otsikko, luetteloissa näkyy sen perässä tapahtumatunnus tai avain."
+  ]
+ },
+ {
   "version": "1.81.0",
   "datum": "25.12.2026",
   "de": [
