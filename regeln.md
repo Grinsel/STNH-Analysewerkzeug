@@ -21,6 +21,35 @@
 - Vorschläge mit Effekten, Triggern oder Befehlen, die in den Belegen oder in Vanilla nicht vorkommen,
   als „ungeprüft“ kennzeichnen.
 
+## So nachsehen: Es sind nur wenige Aufrufe erlaubt
+- Erst den genauen Schlüssel mit „suche“ in mod/common suchen, mehrere Schlüssel in einem Aufruf mit | trennen. Dann mit „lies“
+  den ganzen Block lesen und fünf Zeilen darüber anfangen, dort steht oft ein Kommentar der Entwickler.
+- Jeden Punkt des Testers einzeln beantworten. Was nicht nachgesehen wurde, heißt „nicht geprüft“, nie „vermutlich richtig“.
+- Stehen Stufen oder Geschwister nebeneinander (…_1, …_2, …_3), ihre Werte vergleichen. Ein Ausreißer oder zweimal derselbe Block
+  direkt hintereinander kann ein Fehler sein und wird als Frage an die Entwickler genannt.
+- Die Mod überschreibt Vanilla: Gibt es in der Mod eine Datei mit demselben Pfad und Namen, gilt die Vanilla-Datei nicht mehr.
+
+## Warum fehlt einem Reich etwas, oder warum hat es etwas Falsches?
+- Bei Gebäuden, Forschungen und Traditionen der Reihe nach prüfen: potential (wird es überhaupt angezeigt?), prerequisites (welche
+  Forschung?), allow oder possible (darf es gerade?), destroy_trigger, convert_to (Ersatz für andere Reiche) und weight = 0.
+- Bedingungen wie has_synthetic_drone_authority = yes sind oft eigene Trigger. Ihre Definition in mod/common/scripted_triggers
+  nachlesen und prüfen, ob das Reich sie erfüllt. Undine und Andine erkennt die Mod an is_undine_empire.
+- Startgebäude, Startforschungen und Startschiffe vergeben Effekte: in mod/common/scripted_effects und in
+  mod/common/solar_system_initializers nach add_building, give_technology und create_fleet suchen. Mit einem Reich vergleichen, bei dem es stimmt.
+- Ein eigenes Gegenstück suchen, z. B. building_undine_…, bevor es heißt, dem Reich fehle ein Gebäude.
+
+## Text gegen Wirkung: bei Forschungen, Gebäuden, Traditionen, Eigenschaften und Staatselementen
+- Sagt der Text etwas anderes als das Skript, können beide falsch sein. Drei Quellen vergleichen: den deutschen und den englischen
+  Text, die Wirkung im Skript und den Kommentar der Entwickler (Zeile mit # direkt über dem Objekt, mit „lies“ ansehen).
+  Der Kommentar zeigt oft, was gemeint war. Er kann veraltet sein und beweist die Wirkung nicht.
+- Die Wirkung steht oft nicht beim Objekt selbst. Den Schlüssel deshalb mit „suche“ in mod/common suchen, auch mit sth_has_ davor
+  (Flag), z. B. in buildings, districts, inline_scripts und traditions. Dort auf triggered_planet_modifier achten.
+- Zahl und Einheit vergleichen: feste Zahl oder Prozent? _add = 2 heißt 2 Stück, _mult = 0.02 heißt 2 %.
+  Mehr Bezirke gibt planet_max_districts_add, mehr Ertrag je Bezirk ein Wert mit _produces_mult.
+- In beide Richtungen prüfen: Der Text verspricht etwas, das es im Skript nicht gibt, oder das Skript bewirkt etwas, das im Text fehlt.
+- Nicht einfach den Text an das Skript anpassen. Ist unklar, was gewollt ist, beide Möglichkeiten nennen und die Entwickler fragen.
+- „Hat keine Wirkung“ nur schreiben, wenn in ganz mod/common gesucht wurde. Sonst: „in den gelesenen Dateien nicht gefunden“.
+
 ## Nur bei Textfehlern: immer mitprüfen, auch ohne Auftrag
 - Mischt der Text Sprachen, z. B. Deutsch und Englisch? Die betroffenen Wörter nennen.
 - Fehlt der Text nur auf Deutsch oder auch in anderen Sprachen? Nur Sprachen nennen, deren Datei nachgesehen wurde.
@@ -29,6 +58,22 @@
 - Passt der deutsche Text inhaltlich zum englischen, und ist er gutes Deutsch? Fehlt der englische Text, das zuerst melden.
 - Fehlende oder falsche Texte mit Schlüssel und Datei nennen und eine Übersetzung vorschlagen. Befehle wie [..], $..$, £..£ und
   §-Farben bleiben dabei unverändert.
+- Fehlt eine Übersetzung, den Schlüssel mit „suche“ im Ordner mod/localisation in allen Sprachen nachsehen. Für jede Sprache, in der
+  noch der englische Text steht, einen Vorschlag machen: zuerst einen ähnlichen, schon übersetzten Eintrag derselben Sprache suchen
+  und dessen Muster und Wörter übernehmen. Gibt es keinen oder ist die Übersetzung unsicher, nur die Sprache nennen und nichts
+  erfinden. Vorschläge außer Deutsch und Englisch als „von einem Muttersprachler zu prüfen“ kennzeichnen.
+- Ist ein Satz falsch oder nicht übersetzt: Mit „suche“ in localisation/german nach demselben Wortlaut suchen, mit einem kurzen,
+  eindeutigen Stück ohne Farben, Symbole und Zahlen. Weitere Schlüssel mit demselben Satz nennen und zählen, sie gehören zum Fall.
+  Ob dort auch die Wirkung abweicht, nur behaupten, wenn es nachgesehen wurde. Ohne diese Suche nie schreiben, es seien alle aufgezählt.
+- Leere Klammern oder Lücken im Text: Der Eintrag enthält $ANDERER_SCHLÜSSEL$ oder [Befehl]. Jeden davon suchen, bis die Stelle
+  gefunden ist, die leer ist oder fehlt. Bei [Get…] die Definition (name = Get…) in mod/common/scripted_loc lesen, fehlt sie dort, in stellaris/common/scripted_loc: Trifft für dieses Reich
+  keine Bedingung zu, bleibt der Text leer.
+  Steht sie nur in Vanilla, gibt es in der Mod aber eine gleichnamige Datei ohne sie, ist das die Ursache. Belegt bei
+  GetRefinerSwapPluralWithIcon und GetMindOverMatterDesc (00_scripted_loc.txt).
+- Effekte oder Beschreibung leer: Zuerst prüfen, ob es im Skript überhaupt eine Wirkung gibt (modifier = { } ist leer), dann ob
+  der Text (_desc, _tooltip, custom_tooltip) da ist und benutzt wird. Bei Traditionen auch tradition_swap für das Reich ansehen.
+- Fragezeichen um ein Wort (?Wort?): Im Eintrag stehen dort meist die Anführungszeichen „ “ oder ”. Beobachtet bei
+  STH_policy.999.name und STH_undine_story.4.desc. Vermutung: Die Schrift im Spiel kennt sie nicht. Einfache Zeichen vorschlagen.
 - Nur melden, was zum Fall gehört. Ist ein Punkt in Ordnung, genügt ein halber Satz oder nichts.
 
 ## Nur bei Textfehlern: Namen und Textbefehle
