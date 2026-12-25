@@ -21,6 +21,7 @@ import costs
 import places
 import precheck
 import stages
+import typos
 from lang import tr
 
 QUOTA = re.compile(r"\b(?:Kontingent|limit|quota|credit|billing|log ?in|authenticat\w*|401|429|529)|überlastet|nicht gefunden|nicht erreichbar", re.I)
@@ -300,7 +301,7 @@ class Batch(tk.Toplevel):
         else:
             self.done[c.id], self.row = got, 0
             keep_wait(self.app, c, "", "")
-            self.list.set(c.id, "result", tr(got))
+            self.list.set(c.id, "result", tr(got) + typos.note(self.app._typos))
         self.bar.configure(value=self.pos + 1)
         self.step = "next"
 

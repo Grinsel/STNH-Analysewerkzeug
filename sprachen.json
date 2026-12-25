@@ -6534,5 +6534,33 @@
  "angehalten bei Schritt {} von {}, dort geht es beim nächsten Mal weiter": {
   "en": "stopped at step {} of {}, it continues there next time",
   "fi": "pysäytetty vaiheeseen {}/{}, siitä jatketaan ensi kerralla"
+ },
+ "⚠ {} gibt es weder in der Mod noch im Grundspiel. Meintest du:": {
+  "en": "⚠ {} exists neither in the mod nor in the base game. Did you mean:",
+  "fi": "⚠ {} ei ole modissa eikä peruspelissä. Tarkoititko:"
+ },
+ "⚠ {} gibt es weder in der Mod noch im Grundspiel. Nichts heißt ähnlich.": {
+  "en": "⚠ {} exists neither in the mod nor in the base game. Nothing has a similar name.",
+  "fi": "⚠ {} ei ole modissa eikä peruspelissä. Mitään samannimistä ei ole."
+ },
+ "stimmt so": {
+  "en": "is correct",
+  "fi": "on oikein"
+ },
+ "Der Schlüssel ist richtig geschrieben und fehlt wirklich. Danach nicht mehr fragen": {
+  "en": "The key is spelled correctly and really is missing. Do not ask again",
+  "fi": "Avain on kirjoitettu oikein ja puuttuu todella. Älä kysy uudelleen"
+ },
+ "beim Übernehmen auch in Beschreibung und Auftrag ändern": {
+  "en": "also change it in description and task when taking it over",
+  "fi": "muuta otettaessa myös kuvaukseen ja tehtävään"
+ },
+ "{} gibt es nicht": {
+  "en": "{} does not exist",
+  "fi": "{} ei ole olemassa"
+ },
+ "ähnlich": {
+  "en": "similar",
+  "fi": "samankaltainen"
  }
 }

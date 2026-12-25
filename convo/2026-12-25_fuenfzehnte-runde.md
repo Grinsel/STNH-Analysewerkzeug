@@ -1,7 +1,7 @@
 # Fünfzehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Ergebnis auf einen Blick (G83) ist 1.88.0. Gegenprüfung mit Claudes Stellen (G84) ist 1.89.0. Schritte bei mehreren Entwürfen (G85) ist 1.90.0.
+Ergebnis: Ergebnis auf einen Blick (G83) ist 1.88.0. Gegenprüfung mit Claudes Stellen (G84) ist 1.89.0. Schritte bei mehreren Entwürfen (G85) ist 1.90.0. Tippfehler im Schlüssel (G86) ist 1.91.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -64,3 +64,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - In „Entwürfe vorsortieren“ steht derselbe Haken unten neben der Summe, mit der Zahl der Schritte für die gerade angekreuzten lokalen Entwürfe. Das Werkzeug merkt sich die Wahl.
 - Gezählt werden nur offene Schritte. Dazu kommt je Entwurf eine Zusammenfassung und wie sonst die Gegenprüfung.
 - „⏹ Nach diesem Fall anhalten“ hält bei großen Fällen schon nach dem laufenden Schritt. Beim Entwurf steht dann „angehalten bei Schritt 3 von 6“. Auch nach einem Absturz geht es dort weiter.
+**4. G86 Tippfehler im Schlüssel erkennen, Version 1.91.0** (an der Beta geprüft):
+
+- `building_maschine_fabrication_1` → `building_machine_fabrication_1`, `STH_polcy.999` → `STH_policy.999`, `ap_mind_over_mater` → `ap_mind_over_matter`. Heißt nichts ähnlich, steht das auch da.
+- Der Hinweis erscheint nach „Im Mod suchen“ unter den Suchbegriffen, mit einem Knopf je Name. Ein Klick übernimmt ihn in die Suche und sucht neu. Beschreibung und Auftrag ändern sich nur, wenn du den Haken darunter setzt.
+- „stimmt so“ blendet den Hinweis für diesen Fall aus. Die KI erfährt immer, dass es den Schlüssel nicht gibt, mit dem Zusatz „Tippfehler des Testers oder selbst der Fehler“.
+- Gesucht wird auch im Titel. Pfade, Dateinamen, Spielstände und `$…$` zählen nicht.
+- Bei mehreren Entwürfen steht der Hinweis hinter dem Ergebnis, gefragt wird nicht. Beim Öffnen des Entwurfs ist er mit den Knöpfen da.
+- Nur wenn etwas unbekannt ist, liest das Werkzeug einmal die Skripte des Grundspiels. Das dauert ein paar Sekunden, danach geht es sofort.

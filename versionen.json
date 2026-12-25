@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.91.0",
+  "datum": "25.12.2026",
+  "de": [
+   "„Meintest du …?“: Gibt es einen Schlüssel oder eine Event-ID aus dem Fall weder in der Mod noch im Grundspiel, schlägt die Suche bis zu drei ähnliche Namen vor. Ein Klick übernimmt einen in die Suche."
+  ],
+  "en": [
+   "\"Did you mean …?\": if a key or event ID from the case exists neither in the mod nor in the base game, the search suggests up to three similar names. One click takes one over into the search."
+  ],
+  "fi": [
+   "\"Tarkoititko …?\": jos tapauksen avainta tai tapahtumatunnusta ei ole modissa eikä peruspelissä, haku ehdottaa enintään kolmea samankaltaista nimeä. Napsautus siirtää nimen hakuun."
+  ]
+ },
+ {
   "version": "1.90.0",
   "datum": "25.12.2026",
   "de": [

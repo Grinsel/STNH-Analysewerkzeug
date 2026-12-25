@@ -79,6 +79,7 @@ import testplan
 import textfind
 import touch
 import triage
+import typos
 import textpage
 import widetable
 import winhelp
@@ -87,7 +88,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.90.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.91.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -513,6 +514,7 @@ class App(tk.Tk):
         self._auto = ""                                                      # vom Werkzeug gefundener Fall (similar.AUTO)
         self._glance = {}                                                    # Ergebnis auf einen Blick (glance.py), gehört zum Fall
         self._result = ""                                                    # Kurzergebnis der Analyse für „Meldungen“ (cases.RESULTS)
+        self._names: typos.Names | None = None                               # alle Namen aus Mod und Grundspiel, gehört zur Suche
         self.batch = None                                                    # läuft gerade eine Reihe von Entwürfen? (batch.py)
         self._versions_of: tuple = (None,)               # Mod-Versionen je Fassung, siehe foreign()
         self._abilities: dict[str, set[str]] = {}                            # Modell -> was es kann (Ollama)
@@ -520,6 +522,7 @@ class App(tk.Tk):
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
         self._gaps_shown = (False, False)                                    # stehen „Kommentar übersetzen“ und „Sprachlücken“ gerade da?
+        self._typos, self._typos_ok, self._found_typos = [], [], []          # „Meintest du …?“ und was der Tester so lassen will (typos.py)
         self._then = None                                                    # was nach der laufenden Suche von selbst weitergeht: (Fall, Aufruf)
         self._stages, self._stage_ctx = {}, ""                               # großer Fall: Stand der Schritte (stages.py)
         self._merged, self._merged_into = [], {}                             # zusammengelegt: was hier aufging, worin dieser Fall aufging (merge.py)
@@ -1110,6 +1113,8 @@ class App(tk.Tk):
         self.btn_bugsearch = ttk.Button(row, text="🔎  Im Mod suchen", style="Accent.TButton",
                                         command=self.start_bug_search)
         self.btn_bugsearch.pack(side="left")
+        self.typo_panel = typos.Panel(left, self.scale, self.take_name, self.leave_name)
+        self._typo_row = row
         hint("Leer lassen = Begriffe werden aus Beschreibung und Auftrag gezogen. Mit Komma trennen.", row)
         self.var_complex = tk.BooleanVar(value=False)
         ttk.Checkbutton(left, text="Das ist ein komplexes Thema – direkt mit Claude, ohne lokale KI",
@@ -2278,7 +2283,7 @@ class App(tk.Tk):
         mod, game = self._paths()
         self._set_busy(True, "Suche im Mod …")
         case = self.case_id()                                 # dorthin kommt das Ergebnis, auch wenn dann ein anderer Fall offen ist
-        states = self._save_states
+        states, typos_ok, self._found_typos = self._save_states, list(self._typos_ok), []
         attached = self.report_page.saves[-1:]
         if attached and self.case_id(create=False):           # die Kopie: Das Spiel überschreibt Autosaves
             attached = [self.files.copies(self.case_id()).get(str(attached[0]), attached[0])]
@@ -2335,6 +2340,15 @@ class App(tk.Tk):
                     facts = pre_facts + facts
                 except Exception as exc:  # noqa: BLE001
                     self.q.put(("info", f"Vorprüfung nicht möglich: {exc}"))
+                unknown = []                          # „Meintest du …?“, ein Fehler hier darf die Suche nicht verhindern
+                try:
+                    if self._names is None or self._names.s is not s:
+                        self._names = typos.Names(s, self.index, game)
+                    unknown = typos.look(self._names, f"{case_title}\n{named}", typos_ok)
+                    facts = facts + [typos.finding(t) for t in unknown]
+                except Exception as exc:  # noqa: BLE001
+                    self.q.put(("info", f"Schlüssel nicht prüfbar: {exc}"))
+                self._found_typos = unknown
                 # Spiel-Logs
                 self.q.put(("info", "Durchsuche Logs …"))
                 needles = event_ids + ch_events + dbg + [h.key for h in ev_hits + loc_hits[:6] if h.art in ("Text", "Event")]
@@ -2385,6 +2399,8 @@ class App(tk.Tk):
         for i, h in enumerate(self.bug_hits):
             self.bug_tree.insert("", "end", iid=str(i), tags=(h.art,),
                                  values=(tr(h.art), h.key, h.text if h.art == "Text" else tr(h.text), f"{h.file} : {h.line}"))
+        self._typos, self._found_typos = self._found_typos, []
+        self.show_typos()
         events = getattr(self, "_dep_events", [])
         self.deps_page.set_events(events)
         if events:
@@ -2404,6 +2420,36 @@ class App(tk.Tk):
             self.jlog("Schon gemeldet?", text)
         if self.mode == "anfaenger":
             self.beginner.found(loc_hits)
+
+    # ---------- „Meintest du …?“ ----------
+    def show_typos(self):
+        if self.typo_panel.show(self._typos):
+            self.typo_panel.pack(after=self._typo_row, fill="x", pady=(0, 6))
+        else:
+            self.typo_panel.pack_forget()
+
+    def take_name(self, word: str, name: str, everywhere: bool):
+        """Vorschlag in die Suche übernehmen und neu suchen. Beschreibung und Auftrag nur, wenn der Tester es angekreuzt hat."""
+        if self._busy:
+            self.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
+            return
+        rx = re.compile(rf"(?<![\w.]){re.escape(word)}(?!\w)", re.I)
+        if everywhere:
+            for t in (self.txt_desc, self.txt_task):
+                text = t.get("1.0", "end-1c")
+                if (new := rx.sub(name, text)) != text:
+                    self._set_text(t, new)
+        else:
+            self._typos_ok = [w for w in self._typos_ok if w != word] + [word]      # steht weiter in der Beschreibung, gefragt wird dazu nicht noch einmal
+        terms = self.var_terms.get()
+        self.var_terms.set(rx.sub(name, terms) if rx.search(terms) else ", ".join(x for x in (terms.strip(" ,"), name) if x))
+        self.start_bug_search()
+
+    def leave_name(self, word: str):
+        self._typos_ok = [w for w in self._typos_ok if w != word] + [word]
+        self._typos = [t for t in self._typos if t["word"] != word]
+        self.show_typos()
+        self.save_case()
 
     def show_bug_hit(self):
         sel = self.bug_tree.selection()
@@ -3456,7 +3502,7 @@ class App(tk.Tk):
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
              "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto, "suggestion": self._to_suggestion, "triage": self._triage,
-             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages)) if v},
+             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok)) if v},
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
 
@@ -3546,6 +3592,9 @@ class App(tk.Tk):
         self._to_suggestion = d.get("suggestion", "")
         self._triage = d["triage"] if isinstance(d.get("triage"), dict) else {}
         self._stages = d["stages"] if isinstance(d.get("stages"), dict) else {}
+        self._typos = [t for t in d.get("typos") or [] if isinstance(t, dict) and t.get("word") and isinstance(t.get("like"), list)]
+        self._typos_ok = [str(w) for w in d.get("typos_ok") or []]
+        self.show_typos()
         self._merged, self._merged_into = d.get("merged") or [], d["merged_into"] if isinstance(d.get("merged_into"), dict) else {}
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
         self.bug_tree.delete(*self.bug_tree.get_children())
@@ -3698,6 +3747,8 @@ class App(tk.Tk):
         self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
         self._to_suggestion, self._triage = "", {}
         self._merged, self._merged_into, self._stages = [], {}, {}
+        self._typos, self._typos_ok = [], []
+        self.show_typos()
         self._show_saves()
         self.deps_page.set_events([])
         self.check_mod_version()
