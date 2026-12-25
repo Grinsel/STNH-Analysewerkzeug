@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.84.1 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.84.2 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -460,7 +460,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   ändert den Status mehrerer Fälle auf einmal.
 - **Entwürfe zusammenlegen** (Reiter Meldungen): Haben mehrere Entwürfe dieselbe Ursache, markieren und **⧉ Zusammenlegen …** klicken (auch mit Rechtsklick). Die Vorschau zeigt, was herauskommt, ein + steht vor
   neuen Anhängen. Oben wählst du den Hauptfall, er behält Titel und Bericht. Beschreibungen, Aufträge, Bilder, Spielstände und Dateien der anderen kommen dazu, Gleiches nur einmal. Die anderen liegen danach
-  unverändert im Archiv, unter „Ablage“ steht, worin sie aufgegangen sind. Ein Klick auf „Fall öffnen“ holt sie zurück. Die alte Analyse bleibt lesbar, neu suchen und analysieren macht „Lokal analysieren“ in einem.
+  unverändert im Archiv, unter „Ablage“ steht, worin sie aufgegangen sind. Ein Klick auf „Fall öffnen“ holt sie zurück. Punkte im Testplan zeigen danach auf den Hauptfall. Die alte Analyse bleibt lesbar, neu suchen und analysieren macht „Lokal analysieren“ in einem.
 - **Mehrere Entwürfe nacheinander analysieren** (Reiter Meldungen): Entwürfe markieren, dann **🖥 Lokal analysieren**. Die lokale KI prüft auch selbst gegen,
   Claude wird dabei nie gefragt. In der Spalte **Analyse** steht danach:
   - **belegt**: Ursache gefunden, Gegenprüfung bestätigt. **unklar**: nicht eindeutig. **Belege fehlen**: keine Ursache gefunden.

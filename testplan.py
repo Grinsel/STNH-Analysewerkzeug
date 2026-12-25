@@ -222,6 +222,15 @@ class Plan:
         self.save()
         return keep.name
 
+    def point_to(self, cases: list[str], main: str) -> int:
+        """Punkte, deren Entwurf in einem anderen aufgegangen ist, zeigen danach auf diesen. Ergebnis: Anzahl."""
+        hit = [p for p in self.points if p["case"] in cases]
+        for p in hit:
+            p.update(case=main, made="")                     # Notizen schreiben die Beschreibung des Hauptfalls nicht um
+        if hit:
+            self.save()
+        return len(hit)
+
     def next_after(self, pid: str) -> str:
         """Nächster offener Punkt in der gezeigten Reihenfolge, danach wieder von vorn, zuletzt die auf später gelegten."""
         ids = [p["id"] for _, ps in self.groups() for p in ps]

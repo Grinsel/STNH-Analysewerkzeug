@@ -83,7 +83,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.84.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.84.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -3196,6 +3196,16 @@ class App(tk.Tk):
             self._testplan.lift()
             return
         testplan.Window(self, testplan.Plan(APP_DIR / "testplan.json"))
+
+    def plan_points_to(self, cases_: list[str], main: str) -> int:
+        """Verweise im Testplan nach dem Zusammenlegen umstellen, auch wenn sein Fenster zu ist."""
+        file, win = APP_DIR / "testplan.json", self._testplan if self._testplan and self._testplan.winfo_exists() else None
+        if not win and not (file.is_file() and any(c in testplan.read_text(file) for c in cases_)):
+            return 0
+        n = (win.plan if win else testplan.Plan(file)).point_to(cases_, main)
+        if n and win:
+            win.fill()
+        return n
 
     def new_suggestion(self):
         self._show_suggestion(None)

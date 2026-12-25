@@ -1,7 +1,7 @@
 # Vierzehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0. Beide Titel (G76) ist 1.83.0. Status „bereit“ (G77) ist 1.84.0. Später angehängte Bilder (G78) ist 1.84.1.
+Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0. Beide Titel (G76) ist 1.83.0. Status „bereit“ (G77) ist 1.84.0. Später angehängte Bilder (G78) ist 1.84.1. Testplan nach dem Zusammenlegen (G81) ist 1.84.2.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -80,3 +80,7 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Beim Öffnen von „Bugreport“ kommt alles dazu, was in der Fehlersuche neu ist. Entfernst du dort ein Bild, wählst selbst eine Datei oder klickst auf „Leeren“, bleibt die Liste ab dann, wie sie ist.
 - „Aus Fehlersuche“ zählt nicht als eigene Änderung. Gemeldete Fälle bleiben, „bereit“ nimmt neue Bilder noch an.
 - Bei Fällen aus 1.76.1 bis 1.84.0 ist nicht gespeichert, ob du die Liste geändert hast. Fehlt dort ein Bild, holt das Werkzeug es nicht von selbst, es könnte entfernt worden sein.
+**5. G81 Testplan nach dem Zusammenlegen, Version 1.84.2:**
+
+- Punkte, deren Entwurf in einem anderen aufgegangen ist, zeigen danach auf den Hauptfall, auch bei geschlossenem Testplan. Stand und Notizen bleiben. Unten steht, wie viele es waren.
+- Spätere Notizen am Punkt schreiben die Beschreibung des Hauptfalls nicht um. Früher Zusammengelegtes und gesicherte alte Durchgänge ändern sich nicht.

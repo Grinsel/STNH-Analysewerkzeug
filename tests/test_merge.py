@@ -12,6 +12,7 @@ import casefiles  # noqa: E402
 import cases as cs  # noqa: E402
 import merge  # noqa: E402
 import precheck  # noqa: E402
+import testplan  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 A, B, C = "2026-12-24_100000", "2026-12-24_110000", "2026-12-25_120000"
@@ -144,6 +145,33 @@ class InTheTool(AppCase):
         self.assertEqual(self.saved(b)["merged_into"]["id"], a)
         app.new_case()
         self.assertEqual((app._merged, app._merged_into), ([], {}))
+
+    def test_the_test_plan_points_to_the_main_case(self):
+        app = self.app
+        a, b, c = self.case("eins"), self.case("zwei"), self.case("drei")
+        file = app.CASES.parent / "testplan.json"
+        plan = testplan.Plan(file)
+        for case in (b, c, ""):
+            plan.add(title=f"Punkt {case}", case=case, made="zwei", note="getippt")
+        plan.save()
+        w = self.open(a, b)
+        w.var_main.set(a)
+        w.go()
+        points = testplan.Plan(file).points
+        self.assertEqual([(p["case"], p["made"], p["note"]) for p in points], [(a, "", "getippt"), (c, "zwei", "getippt"), ("", "zwei", "getippt")])
+        self.assertIn("1 Punkt jetzt auf den Hauptfall", app.var_info.get())
+        win = testplan.Window(app, testplan.Plan(file))      # jetzt mit offenem Fenster, das seinen Stand sonst später zurückschriebe
+        app._testplan = win
+        w = self.open(a, c)
+        w.var_main.set(a)
+        w.go()
+        self.assertEqual([p["case"] for p in win.plan.points], [a, a, ""])
+        self.assertEqual([p["case"] for p in testplan.Plan(file).points], [a, a, ""])
+        self.assertEqual(win.case_file(win.plan.points[1]), app.CASES / f"{a}.json")
+        file.write_text("kein Testplan", encoding="utf-8")
+        app._testplan = None
+        self.assertEqual(app.plan_points_to(["x"], a), 0)
+        self.assertTrue(file.is_file())
 
     def test_another_open_case_stays_open(self):
         a, b, c = self.case("eins"), self.case("zwei"), self.case("drei")

@@ -202,13 +202,19 @@ def run(app, main: str, group: list[cs.Case]) -> str:
     for c in rest:
         cs.write_fields(c.file, merged_into={"id": main, "title": by[main].title})
     app.to_archive([c.file for c in rest])
+    note = ""
+    try:
+        moved = app.plan_points_to([c.id for c in rest], main)
+        note = "" if not moved else " Im Testplan zeigt 1 Punkt jetzt auf den Hauptfall." if moved == 1 else f" Im Testplan zeigen {moved} Punkte jetzt auf den Hauptfall."
+    except OSError as exc:
+        note = f" Der Testplan ließ sich nicht ändern: {exc}"
     if was_open in by:
         app._load_case(by[main].file)
     app.activity.note("Fall", f"zusammengelegt: {', '.join(c.id for c in rest)} -> {main}")
     app.refresh_cases()
     app.cases_page.fill()
     app.cases_page.tree.selection_set([main] if main in app.cases_page.shown else [])
-    app.var_info.set(f"{len(by)} Entwürfe zusammengelegt. Bitte den Hauptfall neu suchen und analysieren, „Lokal analysieren“ macht beides. Die anderen liegen im Archiv.")
+    app.var_info.set(f"{len(by)} Entwürfe zusammengelegt. Bitte den Hauptfall neu suchen und analysieren, „Lokal analysieren“ macht beides. Die anderen liegen im Archiv." + note)
     return ""
 
 

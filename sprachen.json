@@ -6182,5 +6182,17 @@
  "schon bereit zum Melden": {
   "en": "already ready to report",
   "fi": "jo valmis ilmoitettavaksi"
+ },
+ "{} Im Testplan zeigt 1 Punkt jetzt auf den Hauptfall.": {
+  "en": "{} In the test plan, 1 item now points to the main case.",
+  "fi": "{} Testisuunnitelmassa 1 kohta viittaa nyt päätapaukseen."
+ },
+ "{} Im Testplan zeigen {} Punkte jetzt auf den Hauptfall.": {
+  "en": "{} In the test plan, {} items now point to the main case.",
+  "fi": "{} Testisuunnitelmassa {} kohtaa viittaa nyt päätapaukseen."
+ },
+ "{} Der Testplan ließ sich nicht ändern: {}": {
+  "en": "{} The test plan could not be changed: {}",
+  "fi": "{} Testisuunnitelmaa ei voitu muuttaa: {}"
  }
 }

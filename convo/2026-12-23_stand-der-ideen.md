@@ -153,6 +153,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G76 | Deutschen und englischen Titel getrennt behalten | 1.83.0 |
 | G77 | Status „bereit“ zwischen Entwurf und gemeldet | 1.84.0 |
 | G78 | Später angehängte Bilder kommen auch von selbst in den Bugreport | 1.84.1 |
+| G81 | Testplan zeigt nach dem Zusammenlegen auf den Hauptfall | 1.84.2 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.84.2",
+  "datum": "25.12.2026",
+  "de": [
+   "Nach dem Zusammenlegen von Entwürfen zeigt der Testplan auf den Hauptfall."
+  ],
+  "en": [
+   "After merging drafts, the test plan points to the main case."
+  ],
+  "fi": [
+   "Luonnosten yhdistämisen jälkeen testisuunnitelma viittaa päätapaukseen."
+  ]
+ },
+ {
   "version": "1.84.1",
   "datum": "25.12.2026",
   "de": [
