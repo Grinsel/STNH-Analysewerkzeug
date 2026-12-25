@@ -138,6 +138,20 @@ class Asking(AppCase):
         self.run_it(lambda: self.app.analyse_bug("claude"))
         self.assertRegex(self.asked[1], r"höchstens 2 Anfragen")
 
+    def test_local_check_sees_what_claude_read(self):
+        app = self.app
+        self.choose("lokal")
+        (Path(app.var_mod.get()) / "common").mkdir(exist_ok=True)
+        (Path(app.var_mod.get()) / "common" / "zz.txt").write_text("nur_hier_x = 1\n", encoding="utf-8")
+        self.says["claude"] = lambda p: "### Ursache\nnur_hier_x, common/zz.txt Zeile 1, dazu common/zz.txt Zeile 99\n### Lösung\nx"
+        self.says["local"] = lambda p: "URTEIL: BESTÄTIGT"
+        self.run_it(lambda: app.analyse_bug("claude"))
+        self.assertIn("1 | nur_hier_x = 1", self.local[-1])
+        self.assertNotIn("nur_hier_x = 1", self.claude[-1])                                   # Claude liest selbst
+        self.assertIn("gibt es Zeile 99 nicht", app.txt_bug_ai.get("1.0", "end"))
+        self.assertEqual(app._verdict, "TEILWEISE")          # abgenickt, obwohl eine Stelle nicht stimmt
+        self.assertTrue(any("Zeile 99" in x for x in app._glance["open"]))
+
     def test_automatic_asks_when_it_hands_over(self):
         self.choose("automatisch")
         self.says["claude"] = lambda p: "URTEIL: BESTÄTIGT"

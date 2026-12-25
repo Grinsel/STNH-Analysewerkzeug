@@ -20,6 +20,8 @@ import cases as cs
 import costs
 import places
 import precheck
+import stages
+import typos
 from lang import tr
 
 QUOTA = re.compile(r"\b(?:Kontingent|limit|quota|credit|billing|log ?in|authenticat\w*|401|429|529)|überlastet|nicht gefunden|nicht erreichbar", re.I)
@@ -38,6 +40,61 @@ def split(chosen: list[cs.Case], engine: str, edition: str) -> tuple[list[cs.Cas
         else:
             todo.append(c)
     return todo, skipped
+
+
+def steps_of(c: cs.Case) -> int:
+    """Offene Schritte, wenn der Entwurf mehrere Punkte hat (stages.py), sonst 0."""
+    try:
+        d = json.loads(c.file.read_text(encoding="utf-8"))
+        state = stages.fresh(str(d.get("desc", "")).strip(), str(d.get("task", "")).strip(), d.get("stages"))
+    except (OSError, ValueError, AttributeError, TypeError):
+        return 0
+    return max(1, len(state["steps"]) - stages.next_step(state)) if len(state["steps"]) > 1 else 0
+
+
+def steps_text(todo: list[cs.Case]) -> str:
+    """Leer, wenn kein Entwurf mehrere Punkte hat."""
+    found = [n for c in todo if (n := steps_of(c))]
+    if not found:
+        return ""
+    return ("1 Entwurf hat mehrere Punkte" if len(found) == 1 else f"{len(found)} Entwürfe haben mehrere Punkte") + f": zusammen {sum(found)} Schritte, dazu je eine Zusammenfassung."
+
+
+class Ask(tk.Toplevel):
+    """Vor einer lokalen Reihe mit großen Fällen: Punkte einzeln bearbeiten?"""
+
+    def __init__(self, app, todo: list[cs.Case], text: str, go):
+        super().__init__(app)
+        self.app, self.go = app, go
+        self.title("Mehrere Entwürfe analysieren")
+        self.transient(app)
+        self.resizable(False, False)
+        f = ttk.Frame(self, padding=16)
+        f.pack(fill="both", expand=True)
+        ttk.Label(f, text="1 Entwurf lokal analysieren?" if len(todo) == 1 else f"{len(todo)} Entwürfe lokal analysieren?", style="Head.TLabel").pack(anchor="w")
+        ttk.Label(f, text=text, wraplength=int(520 * app.scale), justify="left").pack(anchor="w", pady=(6, 8))
+        self.var = tk.BooleanVar(self, bool(app.cfg.get("batch_steps", True)))
+        ttk.Checkbutton(f, text="Punkte einzeln bearbeiten (gründlicher, dauert länger)", variable=self.var).pack(anchor="w")
+        row = ttk.Frame(f)
+        row.pack(fill="x", pady=(14, 0))
+        self.btn = ttk.Button(row, text="▶ Starten", style="Accent.TButton", command=self.start)
+        self.btn.pack(side="right")
+        ttk.Button(row, text="Abbrechen", command=self.destroy).pack(side="right", padx=8)
+        self.bind("<Escape>", lambda e: self.destroy())
+        app.apply_theme()
+        self.geometry(f"+{app.winfo_rootx() + 80}+{app.winfo_rooty() + 120}")
+
+    def start(self):
+        on = keep_choice(self.app, self.var.get())
+        self.destroy()
+        self.go(on)
+
+
+def keep_choice(app, on: bool) -> bool:
+    if app.cfg.get("batch_steps", True) != on:
+        app.cfg["batch_steps"] = on
+        app.save_cfg()
+    return on
 
 
 def question(todo: list[cs.Case], skipped: list, check: int = 0, more: dict[str, str] | None = None) -> str:
@@ -73,11 +130,13 @@ class Batch(tk.Toplevel):
     """Fortschrittsfenster und Ablauf. Startet sofort."""
 
     def __init__(self, app, todo: list[cs.Case], skipped: list, engine: str, finished=lambda rest, unclear: None, review: str = "", model: str = "",
-                 how: dict[str, tuple] | None = None, alone: bool = False):
-        """how: je Fall ein eigener Weg (KI, Prüfer, nur noch prüfen), siehe triage.py. Sonst gilt für alle engine und review.
+                 how: dict[str, tuple] | None = None, alone: bool = False, steps: bool = True):
+        """steps: Hat ein Entwurf mehrere Punkte, bearbeitet die lokale KI jeden einzeln (stages.py). Fertige Schritte stehen im Entwurf.
+        how: je Fall ein eigener Weg (KI, Prüfer, nur noch prüfen), siehe triage.py. Sonst gilt für alle engine und review.
         alone: Haken „von selbst weitermachen“, wenn diese Reihe selbst schon eine Fortsetzung ist.
         review: Prüfer, leer = ohne. model: lokales Modell nur für diese Reihe, leer = das eingestellte."""
         super().__init__(app)
+        self.steps = steps                                  # große Fälle Punkt für Punkt, ohne Rückfrage
         self.how = how or {}
         self.review, self.model, self.model_before = review, model, app.cmb_model.get()
         self.app, self.engine, self.finished = app, engine, finished
@@ -161,7 +220,7 @@ class Batch(tk.Toplevel):
             return
         self.stop = True
         self.btn.configure(state="disabled")
-        self.var_now.set("Hält nach dem laufenden Fall an …")
+        self.var_now.set("Hält nach dem laufenden Fall oder Schritt an …")
 
     def fail(self, msg: str):
         """Statt einer Fehlermeldung, die auf einen Klick wartet."""
@@ -220,7 +279,11 @@ class Batch(tk.Toplevel):
         if not self.error:
             self.app._result = self.app._unchecked = ""
             engine, review, ready = self._way(self.todo[self.pos])
-            self.app.analyse_bug(engine, review=review, ready=ready)
+            app, state = self.app, None
+            if self.steps and engine == "ollama" and not ready:
+                state = stages.fresh(app.txt_desc.get("1.0", "end").strip(), app.var_task.get().strip(), app._stages)
+                state = state if len(state["steps"]) > 1 else None
+            app.analyse_bug(engine, review=review, ready=ready, **({"steps": state} if state else {}))
 
     def _result(self):
         c, got = self.todo[self.pos], self.app._result
@@ -238,7 +301,7 @@ class Batch(tk.Toplevel):
         else:
             self.done[c.id], self.row = got, 0
             keep_wait(self.app, c, "", "")
-            self.list.set(c.id, "result", tr(got))
+            self.list.set(c.id, "result", tr(got) + typos.note(self.app._typos))
         self.bar.configure(value=self.pos + 1)
         self.step = "next"
 
@@ -319,8 +382,8 @@ class Batch(tk.Toplevel):
         if not app.engine_ready("claude") or (any(h[0] == "ollama" for h in how.values()) and not app.engine_ready("ollama")):
             self.var_wait.set("Claude Code oder Ollama ist gerade nicht bereit. Im Werkzeug rechts oben auf ↻ klicken.")
             return False
-        alone, engine, finished, model = self.var_alone.get(), self.engine, self.finished, self.model
+        alone, engine, finished, model, steps = self.var_alone.get(), self.engine, self.finished, self.model, self.steps
         self.waiting = {}
         self.destroy()
-        Batch(app, todo, skipped, engine, finished, model=model, how=how, alone=alone)
+        Batch(app, todo, skipped, engine, finished, model=model, how=how, alone=alone, steps=steps)
         return True

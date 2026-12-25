@@ -157,6 +157,11 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G80 | Sprachübersicht ohne KI, Datei mit den Lücken, lokale Übersetzung | 1.85.0 |
 | G79 | Große Fälle in mehreren Schritten für die lokale KI | 1.86.0 |
 | G82 | Tabellen nach mehreren Spalten sortieren | 1.87.0 |
+| G83 | Ergebnis auf einen Blick: farbiger Kasten und Farbe in „Meldungen“ | 1.88.0 |
+| G84 | Gegenprüfung sieht die Stellen, die Claude gelesen hat | 1.89.0 |
+| G85 | Schritte auch beim Analysieren mehrerer Entwürfe | 1.90.0 |
+| G86 | Tippfehler in Schlüsseln und Event-IDs erkennen | 1.91.0 |
+| G87 | Einfache Rechtschreibprüfung für Deutsch und Englisch | 1.92.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

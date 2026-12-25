@@ -95,6 +95,8 @@ class Case:
     localisation: bool = False  # reine Textkorrektur
     edition: str = ""           # beta oder public, leer bei älteren Fällen
     kind: str = ""              # suggestion = Vorschlag (suggest.py), sonst ein Fehler
+    level: str = ""             # Stufe des Ergebnisses, siehe glance.LEVELS
+    level_word: str = ""        # dasselbe als Zeichen und Wort
     result: str = ""            # Ergebnis der letzten Analyse, siehe RESULTS
     described: bool = True      # hat eine Beschreibung
     auto: str = ""              # vom Werkzeug gefunden (similar.py), nicht vom Tester
@@ -223,6 +225,7 @@ class CaseIndex:
             stamp = f.stat().st_mtime_ns
             if self._seen.get(f, (None,))[0] != stamp:
                 d = json.loads(f.read_text(encoding="utf-8"))
+                import glance                                # erst hier: glance braucht dieses Modul
                 own, forum = titles(d.get("bugreport", {}))
                 title = own or d.get("title") or f.stem
                 what = str(d.get("bugreport", {}).get("vars", {}).get("what_where", ""))
@@ -232,7 +235,7 @@ class CaseIndex:
                                              case_files(d), what.startswith("localisation/"),
                                              d.get("bugreport", {}).get("edition", ""),
                                              result=d["result"] if d.get("result") in RESULTS else result_of(d.get("analysis", ""), d.get("verdict", "")),
-                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", ""), forum=forum,
+                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", ""), forum=forum, level=glance.level(d), level_word=glance.word(d),
                                              into=str(d["merged_into"].get("title", "")) if isinstance(d.get("merged_into"), dict) else "", words=_words(f"{title}\n{forum}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None

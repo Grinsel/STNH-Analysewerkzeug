@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.87.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.92.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -104,6 +104,11 @@ auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
    Mechanikfehlern meldet es auch Auffälligkeiten im Skript, z. B. leere Zweige in `random_list`. Das sind Hinweise
    auf die Stelle, nicht jeder ist ein Fehler. Fehlt die Auslösekette, rät die lokale KI eher → Schlüssel ergänzen
    oder Claude nehmen.
+   **Rechtschreibung:** Unbekannte Wörter in Titel, Beschreibung und Bugreport sind rot unterstrichen, sobald beim Tippen eine Pause ist. **Rechtsklick** zeigt Vorschläge und **Wort merken**. Geändert wird nichts von selbst.
+   Schlüssel, Event-IDs, Pfade, Textbefehle, Text in Anführungszeichen und alle Wörter aus den Texten der Mod bleiben ohne Strich. Deutsch prüft das Wörterbuch von Windows, Englisch auch, wenn es eingerichtet ist, sonst der
+   Wortschatz des Spiels. Ohne KI, ohne Internet. Abschalten unter ⚙ Einstellungen.
+   **„Meintest du …?“** Steht im Fall ein Schlüssel oder eine Event-ID, die es weder in der Mod noch im Grundspiel gibt, erscheinen unter den Suchbegriffen bis zu drei ähnliche Namen. Ein Klick übernimmt einen in die Suche und sucht neu.
+   Beschreibung und Auftrag ändern sich nur mit dem Haken darunter. **stimmt so** heißt: richtig geschrieben, der Schlüssel fehlt wirklich.
    **VORPRÜFUNG** (ohne KI, bei jeder Suche): Das Werkzeug schlägt selbst nach, was sich sicher nachschlagen lässt, und gibt es der KI mit. Es kostet keinen ihrer Aufrufe.
    - **Namen aus dem Spiel:** Steht im Titel, in der ersten Zeile oder in Anführungszeichen ein Name wie „Verstand über Materie“, findet das Werkzeug den Schlüssel dazu. Findet es keinen, zeigt die Vorprüfung keine Texte.
    - **Leere Textbefehle:** `[Get…]` in den Texten des Falls, auch über `$SCHLÜSSEL$` hinweg, deren Definition fehlt oder nur in einer Datei des Grundspiels steht, die die Mod ersetzt. Die verlorene Definition steht dabei, und ob es ihre Texte in der Mod noch gibt.
@@ -126,12 +131,15 @@ auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
    **Wenig Platz:** Auf kleinen Bildschirmen klappen erst die Hinweistexte und dann die Bildvorschau von selbst ein, danach lässt sich
    die linke Spalte rollen. **ⓘ** und **▾ Vorschau** schalten beides von Hand. Die Linien zwischen Beschreibung, Auftrag und Treffern
    lassen sich ziehen, ein Doppelklick darauf stellt sie zurück.
-4. **Analysieren** (optional). Über den Ergebnissen steht, was dabei an die KI geht. Claude sieht alle Bilder des Falls, auch die nur im Bugreport.
+4. **Analysieren** (optional). Über dem Ergebnis steht ein farbiger Kasten: Was ist es? Was ist die Lösung? Was machst du jetzt? **✓ Grün:** Ursache gefunden und bestätigt. **◐ Gelb:** gefunden, einzelne Punkte sind offen
+   (sie stehen dabei), auch jede Analyse ohne Gegenprüfung. **? Orange:** Belege fehlen. **✗ Rot:** widerlegt oder abgebrochen, so nicht melden. Ein Klick auf die farbige Zeile klappt ihn ein. In den Bugreport kommt er nicht.
+   Nennt eine Analyse Datei und Zeile, liest das Werkzeug die Stelle ohne KI nach und gibt sie der lokalen Gegenprüfung mit. Was es nicht gibt, steht im Verlauf und zählt als nicht belegt.
+   Über den Ergebnissen steht, was dabei an die KI geht. Claude sieht alle Bilder des Falls, auch die nur im Bugreport.
    Die lokale KI sieht keine Bilder, nur den vorgelesenen Text in der Beschreibung.
    - **🖥 Lokal analysieren** – kostenlos, gut zum Erklären der Ursache. Wurde der Fall mit einer älteren Version gesucht, sucht das Werkzeug zuerst von selbst neu.
      **Mehrere Punkte:** Enthält der Auftrag mehrere Fragen oder eine Aufzählung (sonst die Beschreibung), zeigt ein Fenster die Schritte. Du kannst sie ändern, abwählen, ergänzen oder doch alles in einer Anfrage schicken.
      Jeder Punkt wird einzeln mit den passenden Fundstellen bearbeitet und sofort gespeichert, am Ende kommt eine Zusammenfassung. Nach einem Abbruch noch einmal auf „Lokal analysieren“ klicken: Es geht beim nächsten Schritt weiter.
-     Bei mehreren Entwürfen nacheinander gibt es keine Schritte, dort wartet niemand auf einen Klick.
+     Bei mehreren Entwürfen nacheinander laufen die gefundenen Punkte ohne Rückfrage einzeln. Vor dem Start steht dabei, wie viele Schritte es sind, der Haken **Punkte einzeln bearbeiten** schaltet es ab. Anhalten geht nach jedem Schritt.
      Passt ein langer Fall nicht in den Kontext des Modells (`ollama_num_ctx` in `einstellungen.json`), fallen erst Auslöser und hintere Fundstellen weg, zuletzt werden lange Texte gekürzt. Was fehlt, steht in der Statuszeile.
    - **☁ Mit Claude analysieren** – Claude sucht selbst in Mod und Vanilla und schlägt eine Lösung vor (kostet Token).
    - **Gegenprüfung**: Prüfer **automatisch** empfohlen – lokal prüfen, Claude nur, wenn die lokale Prüfung nicht

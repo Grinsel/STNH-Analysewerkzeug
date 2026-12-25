@@ -9,6 +9,7 @@ from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
+import batch  # noqa: E402
 import bugsearch  # noqa: E402
 import chain  # noqa: E402
 import gui  # noqa: E402
@@ -90,7 +91,10 @@ class InTheTool(AppCase):
         if prompt.startswith(stages.MARK):
             self.asked.append("Summe")
             return "### Ursache\nBeides, events/x.txt Zeile 1\n### Lösung\nx\n### Discord (English)\nPost"
-        n = int(re.search(r"Schritt (\d+) von", prompt)[1])
+        if not (m := re.search(r"Schritt (\d+) von", prompt)):
+            self.asked.append("klein")
+            return GOOD.format(0)
+        n = int(m[1])
         self.asked.append(n)
         self.prompt = prompt
         if len(self.asked) >= self.stop:
@@ -181,6 +185,66 @@ class InTheTool(AppCase):
         self.assertEqual((app._stages, app.txt_desc.get("1.0", "end").strip()), ({}, "anderer Fall"))
         d = json.loads((app.CASES / f"{first}.json").read_text(encoding="utf-8"))
         self.assertTrue(d["stages"]["done"] and "Beides" in d["analysis"])
+
+    def series(self, start=lambda w: w.start()):
+        """Reihe über „Meldungen“ starten. Ergebnis: Rückfrage davor oder None."""
+        app = self.app
+        app.save_case()
+        first = app.case_id()
+        app.new_case()
+        app.txt_desc.insert("1.0", "STH_x.1 zeigt den falschen Text")                        # ein kleiner Fall
+        app.save_case()
+        self.ids = [first, app.case_id()]
+        app.new_case()
+        page = app.cases_page
+        page.fill()
+        page.cmb_review.current(0)
+        page.tree.selection_set(self.ids)
+        page.analyse("ollama")
+        w = next((w for w in app.winfo_children() if isinstance(w, batch.Ask)), None)
+        if w:
+            self.shown = " ".join(str(x.cget("text")) for x in w.winfo_children()[0].winfo_children() if x.winfo_class() == "TLabel")
+            start(w)
+        self.win = app.batch
+        self.wait(lambda: app.batch is None)
+        return w
+
+    def stored(self, i):
+        return json.loads((self.app.CASES / f"{self.ids[i]}.json").read_text(encoding="utf-8"))
+
+    def test_series_goes_point_by_point(self):
+        with mock.patch.object(stages, "Window", side_effect=AssertionError("keine Rückfrage in der Reihe")):
+            self.assertIsNotNone(self.series())
+        self.assertIn("1 Entwurf hat mehrere Punkte: zusammen 3 Schritte", self.shown)
+        self.assertEqual(self.asked, [1, 2, 3, "Summe", "klein"])
+        self.assertTrue(self.stored(0)["stages"]["done"])
+        self.assertNotIn("stages", self.stored(1))
+
+    def test_series_without_points_when_switched_off(self):
+        self.series(lambda w: (w.var.set(False), w.start()))
+        self.assertEqual(self.asked, ["klein", "klein"])
+        self.assertFalse(self.app.cfg["batch_steps"])
+
+    def test_series_stops_after_a_step_and_goes_on_there(self):
+        app, ollama = self.app, self.ollama
+
+        def halt(p, *a):
+            got = ollama(p, *a)
+            if self.asked[-1] == 2:
+                app.batch.stop = True
+            return got
+        with mock.patch.object(app, "_run_ollama", halt):
+            self.series()
+        self.assertEqual(self.asked, [1, 2])
+        self.assertIn("angehalten bei Schritt 3 von 3", self.win.list.set(self.ids[0], "result"))
+        self.assertEqual([bool(s["answer"]) for s in self.stored(0)["stages"]["steps"]], [True, True, False])
+        self.asked = []
+        app.refresh_cases()
+        c = app.known.read(app.CASES / f"{self.ids[0]}.json")
+        self.assertEqual(batch.steps_of(c), 1)
+        batch.Batch(app, [c], [], "ollama")
+        self.wait(lambda: app.batch is None)
+        self.assertEqual(self.asked, [3, "Summe"])
 
     def test_small_cases_and_claude_as_before(self):
         app = self.app

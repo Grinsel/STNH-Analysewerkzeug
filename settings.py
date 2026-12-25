@@ -79,8 +79,15 @@ class Settings(tk.Toplevel):
         ttk.Checkbutton(f, text="Nach dem Beenden von Stellaris eine Übersicht zeigen", variable=self.var_after,
                         command=lambda: app.set_option("after_game", bool(self.var_after.get()))).grid(row=12, column=0, columnspan=4, sticky="w", pady=(6, 0))
 
+        self.var_spell = tk.BooleanVar(self, bool(app.cfg.get("spell", True)))
+        ttk.Checkbutton(f, text="Unbekannte Wörter in Titel, Beschreibung und Bugreport unterstreichen (Rechtsklick zeigt Vorschläge)", variable=self.var_spell,
+                        command=self._spell).grid(row=13, column=0, columnspan=4, sticky="w", pady=(6, 0))
+        self.lbl_spell = ttk.Label(f, style="Muted.TLabel", wraplength=int(800 * app.scale), justify="left")
+        self.lbl_spell.grid(row=14, column=0, columnspan=4, sticky="w", padx=(22, 0))
+        self._spell_state()
+
         row = ttk.Frame(f)
-        row.grid(row=13, column=0, columnspan=4, sticky="ew", pady=(18, 0))
+        row.grid(row=15, column=0, columnspan=4, sticky="ew", pady=(18, 0))
         app.version_button(row).pack(side="left")
         ttk.Button(row, text="🩺 Absturzbericht", command=app.show_crash_report).pack(side="left", padx=8)
         ttk.Button(row, text="🧹 Debug-Ordner aufräumen", command=lambda: debugclean.Window(app)).pack(side="left")
@@ -89,6 +96,19 @@ class Settings(tk.Toplevel):
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
         self.relabel()
+
+    def _spell(self):
+        app = self.app
+        app.set_option("spell", bool(self.var_spell.get()))
+        app.spell.start() if app.spell.on else app.spell.stop()
+        self._spell_state()
+
+    def _spell_state(self):
+        words = self.app.spell.words
+        self.lbl_spell.configure(text="" if words is None or not self.app.spell.on else
+                                 "Das geht hier nicht: Windows hat kein deutsches Wörterbuch (Windows-Einstellungen, Sprache, Deutsch, Rechtschreibprüfung)." if not words.able else
+                                 "Wörterbücher: Deutsch von Windows, Englisch aus den Texten des Spiels. Gemerkte Wörter stehen nur in den Einstellungen des Werkzeugs."
+                                 if not any(x.startswith("en") for x in words.books) else "Wörterbücher: Deutsch und Englisch von Windows. Gemerkte Wörter stehen nur in den Einstellungen des Werkzeugs.")
 
     def relabel(self):
         """Nach einem Wechsel von Sprache oder Design."""

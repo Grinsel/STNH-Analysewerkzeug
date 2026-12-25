@@ -188,6 +188,8 @@ class Window(tk.Toplevel):
         ttk.Button(low, text="Schließen", command=self.destroy).pack(side="right", padx=8)
         self.var_sum = tk.StringVar(self)
         ttk.Label(low, textvariable=self.var_sum).pack(side="left")
+        self.var_steps, self.many = tk.BooleanVar(self, bool(app.cfg.get("batch_steps", True))), {c.id: batch.steps_of(c) for c in chosen}
+        self.chk_steps = ttk.Checkbutton(low, variable=self.var_steps)      # nur zu sehen, wenn ein lokaler Entwurf mehrere Punkte hat
         self.var_info = tk.StringVar(self)
         app._wrapped(ttk.Label(f, textvariable=self.var_info, style="Muted.TLabel")).pack(side="bottom", fill="x", pady=(6, 0))
         self.tree = app._tree(f, (("title", "Titel", 330, True), ("on", "Dabei", 60, False), ("pics", "Bilder", 60, False), ("size", "Größe", 80, False),
@@ -285,6 +287,12 @@ class Window(tk.Toplevel):
     def count(self):
         got = list(self.ways().values())
         self.btn_start.configure(text="▶ Entwürfe jetzt analysieren" if not got else "▶ 1 Entwurf jetzt analysieren" if len(got) == 1 else f"▶ {len(got)} Entwürfe jetzt analysieren")
+        steps = sum(self.many.get(i, 0) for i, w in self.ways().items() if w != CLAUDE)
+        self.chk_steps.configure(text=f"Punkte einzeln bearbeiten: {steps} Schritte")
+        if steps:
+            self.chk_steps.pack(side="left", padx=(16, 0))
+        else:
+            self.chk_steps.pack_forget()
         n = got.count(CHECKED) + got.count(CLAUDE)
         self.var_sum.set((f"Dabei: {len(got)} von {len(self.todo)}") + " · " + ("keine Anfrage an Claude" if not n else "höchstens 1 Anfrage an Claude" if n == 1 else
                                                                                   f"höchstens {n} Anfragen an Claude"))
@@ -370,7 +378,7 @@ class Window(tk.Toplevel):
         now = {c.id: c for c in app.known_cases}
         for i in list(self.todo):
             if i in now:
-                self.todo[i] = now[i]
+                self.todo[i], self.many[i] = now[i], batch.steps_of(now[i])
                 self.plan[i] = self._hard(now[i], self.plan[i])
                 self.show(i)
             else:
@@ -408,6 +416,6 @@ class Window(tk.Toplevel):
             return
         how = {i: ("ollama", "Claude", True) if w == CHECKED and self.todo[i].wait == cs.WAITS[0] else
                {LOCAL: ("ollama", "lokal"), CHECKED: ("ollama", "automatisch"), CLAUDE: ("claude", "")}[w] for i, w in ways.items()}
-        page, model = self.page, self.page.cmb_model.get()
+        page, model, steps = self.page, self.page.cmb_model.get(), batch.keep_choice(app, self.var_steps.get())
         self.destroy()
-        batch.Batch(app, sorted(todo, key=lambda c: c.id), skipped, "ollama", page._analysed, model=model, how=how)
+        batch.Batch(app, sorted(todo, key=lambda c: c.id), skipped, "ollama", page._analysed, model=model, how=how, steps=steps)

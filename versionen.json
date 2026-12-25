@@ -1,5 +1,73 @@
 [
  {
+  "version": "1.92.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Einfache Rechtschreibprüfung für Deutsch und Englisch: Unbekannte Wörter in Titel, Beschreibung und Bugreport sind rot unterstrichen, Rechtsklick zeigt Vorschläge und „Wort merken“. Ohne KI und Internet, in den Einstellungen abschaltbar."
+  ],
+  "en": [
+   "Simple spell check for German and English: unknown words in title, description and bug report are underlined in red, right-click shows suggestions and \"Remember word\". No AI and no internet, can be switched off in the settings."
+  ],
+  "fi": [
+   "Yksinkertainen oikeinkirjoituksen tarkistus saksalle ja englannille: tuntemattomat sanat otsikossa, kuvauksessa ja virheraportissa alleviivataan punaisella, hiiren oikea painike näyttää ehdotukset ja \"Muista sana\". Ilman tekoälyä ja internetiä, voi poistaa käytöstä asetuksissa."
+  ]
+ },
+ {
+  "version": "1.91.0",
+  "datum": "25.12.2026",
+  "de": [
+   "„Meintest du …?“: Gibt es einen Schlüssel oder eine Event-ID aus dem Fall weder in der Mod noch im Grundspiel, schlägt die Suche bis zu drei ähnliche Namen vor. Ein Klick übernimmt einen in die Suche."
+  ],
+  "en": [
+   "\"Did you mean …?\": if a key or event ID from the case exists neither in the mod nor in the base game, the search suggests up to three similar names. One click takes one over into the search."
+  ],
+  "fi": [
+   "\"Tarkoititko …?\": jos tapauksen avainta tai tapahtumatunnusta ei ole modissa eikä peruspelissä, haku ehdottaa enintään kolmea samankaltaista nimeä. Napsautus siirtää nimen hakuun."
+  ]
+ },
+ {
+  "version": "1.90.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Auch beim Analysieren mehrerer Entwürfe bearbeitet die lokale KI große Fälle Punkt für Punkt. Vor dem Start steht dabei, wie viele Schritte es sind, mit einem Haken zum Abschalten. Nach einem Abbruch geht es beim nächsten Schritt weiter."
+  ],
+  "en": [
+   "When analysing several drafts, the local AI now also works on large cases point by point. Before the start you see how many steps there are, with a tick to switch it off. After a stop it continues with the next step."
+  ],
+  "fi": [
+   "Myös useita luonnoksia analysoitaessa paikallinen tekoäly käsittelee suuret tapaukset kohta kohdalta. Ennen aloitusta näkyy vaiheiden määrä ja valinta sen poistamiseen. Keskeytyksen jälkeen jatketaan seuraavasta vaiheesta."
+  ]
+ },
+ {
+  "version": "1.89.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Die lokale Gegenprüfung sieht jetzt auch die Stellen, die Claude gelesen hat: Nennt eine Analyse Datei und Zeile, liest das Werkzeug sie nach und gibt sie mit. Gibt es eine Stelle nicht, steht das dabei."
+  ],
+  "en": [
+   "The local cross-check now also sees the places Claude read: if an analysis names a file and line, the tool looks it up and passes it on. If a place does not exist, it says so."
+  ],
+  "fi": [
+   "Paikallinen ristiintarkistus näkee nyt myös Clauden lukemat kohdat: jos analyysi nimeää tiedoston ja rivin, työkalu lukee sen ja välittää eteenpäin. Jos kohtaa ei ole, se kerrotaan."
+  ]
+ },
+ {
+  "version": "1.88.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Ergebnis auf einen Blick: Über der KI-Analyse steht ein farbiger Kasten: Was ist es? Was ist die Lösung? Was machst du jetzt? Offene Punkte stehen als kurze Liste dabei.",
+   "Vier Stufen: ✓ grün, ◐ gelb, ? orange, ✗ rot. Dieselbe Farbe steht in „Meldungen“ in der Spalte „Analyse“. Ältere Fälle bekommen den Kasten ohne neue Anfrage."
+  ],
+  "en": [
+   "Result at a glance: above the AI analysis there is a coloured box: What is it? What is the fix? What do you do now? Open points are listed briefly.",
+   "Four levels: ✓ green, ◐ yellow, ? orange, ✗ red. The same colour is shown under \"Reports\" in the \"Analysis\" column. Older cases get the box without a new request."
+  ],
+  "fi": [
+   "Tulos yhdellä silmäyksellä: tekoälyanalyysin yläpuolella on värillinen laatikko: Mikä se on? Mikä on ratkaisu? Mitä teet nyt? Avoimet kohdat luetellaan lyhyesti.",
+   "Neljä tasoa: ✓ vihreä, ◐ keltainen, ? oranssi, ✗ punainen. Sama väri näkyy ilmoitusten sarakkeessa \"Analyysi\". Vanhemmat tapaukset saavat laatikon ilman uutta pyyntöä."
+  ]
+ },
+ {
   "version": "1.87.0",
   "datum": "25.12.2026",
   "de": [

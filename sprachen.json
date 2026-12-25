@@ -4247,10 +4247,6 @@
   "en": "⏹ Stop after this case",
   "fi": "⏹ Pysäytä tämän tapauksen jälkeen"
  },
- "Hält nach dem laufenden Fall an …": {
-  "en": "Stopping after the current case …",
-  "fi": "Pysähtyy nykyisen tapauksen jälkeen …"
- },
  "Entwurf {} von {}: {}": {
   "en": "Draft {} of {}: {}",
   "fi": "Luonnos {}/{}: {}"
@@ -6346,5 +6342,253 @@
  "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“.": {
   "en": "Click sorts: ▲, ▼, then back to the start. Shift + click adds another column, for example first by \"Analysis\" and within that by \"Status\".",
   "fi": "Napsautus lajittelee: ▲, ▼, sitten takaisin alkuun. Vaihto + napsautus lisää toisen sarakkeen, esimerkiksi ensin \"Analyysin\" ja sen sisällä \"Tilan\" mukaan."
+ },
+ "Punkte offen": {
+  "en": "points open",
+  "fi": "kohtia avoinna"
+ },
+ "widerlegt": {
+  "en": "refuted",
+  "fi": "kumottu"
+ },
+ "abgebrochen": {
+  "en": "aborted",
+  "fi": "keskeytetty"
+ },
+ "Ursache gefunden und bestätigt": {
+  "en": "Cause found and confirmed",
+  "fi": "Syy löytynyt ja vahvistettu"
+ },
+ "Ursache gefunden, einzelne Punkte sind offen": {
+  "en": "Cause found, some points are open",
+  "fi": "Syy löytynyt, joitakin kohtia on avoinna"
+ },
+ "Belege fehlen, noch keine Ursache": {
+  "en": "Evidence missing, no cause yet",
+  "fi": "Todisteet puuttuvat, ei vielä syytä"
+ },
+ "Widerlegt, so nicht melden": {
+  "en": "Refuted, do not report like this",
+  "fi": "Kumottu, älä ilmoita näin"
+ },
+ "Abgebrochen": {
+  "en": "Aborted",
+  "fi": "Keskeytetty"
+ },
+ "Grün": {
+  "en": "Green",
+  "fi": "Vihreä"
+ },
+ "Gelb": {
+  "en": "Yellow",
+  "fi": "Keltainen"
+ },
+ "Orange": {
+  "en": "Orange",
+  "fi": "Oranssi"
+ },
+ "Rot": {
+  "en": "Red",
+  "fi": "Punainen"
+ },
+ "Was ist es?": {
+  "en": "What is it?",
+  "fi": "Mikä se on?"
+ },
+ "Was ist die Lösung?": {
+  "en": "What is the fix?",
+  "fi": "Mikä on ratkaisu?"
+ },
+ "Was machst du jetzt?": {
+  "en": "What do you do now?",
+  "fi": "Mitä teet nyt?"
+ },
+ "Noch offen:": {
+  "en": "Still open:",
+  "fi": "Vielä avoinna:"
+ },
+ "Punkt {}:": {
+  "en": "Point {}:",
+  "fi": "Kohta {}:"
+ },
+ "In der Analyse steht keine.": {
+  "en": "The analysis names none.",
+  "fi": "Analyysissa ei ole sellaista."
+ },
+ "Noch offen. Es fehlt: {}": {
+  "en": "Still open. Missing: {}",
+  "fi": "Vielä avoinna. Puuttuu: {}"
+ },
+ "Noch offen. Die KI hat keinen Beleg für eine Ursache gefunden.": {
+  "en": "Still open. The AI found no evidence for a cause.",
+  "fi": "Vielä avoinna. Tekoäly ei löytänyt todistetta syystä."
+ },
+ "Ohne Ursache gibt es noch keine.": {
+  "en": "Without a cause there is none yet.",
+  "fi": "Ilman syytä sitä ei vielä ole."
+ },
+ "Noch nicht melden. Als Nächstes prüfen: {}": {
+  "en": "Do not report yet. Check next: {}",
+  "fi": "Älä ilmoita vielä. Tarkista seuraavaksi: {}"
+ },
+ "Noch nicht melden. Beschreibung oder Schlüssel ergänzen und noch einmal analysieren, oder Claude fragen.": {
+  "en": "Do not report yet. Add to the description or the key and analyse again, or ask Claude.",
+  "fi": "Älä ilmoita vielä. Täydennä kuvausta tai avainta ja analysoi uudelleen, tai kysy Claudelta."
+ },
+ "Nicht melden. Die Gegenprüfung hält die Ursache für falsch: Einwände unten ansehen und neu analysieren, am besten mit Claude.": {
+  "en": "Do not report. The cross-check considers the cause wrong: read the objections below and analyse again, preferably with Claude.",
+  "fi": "Älä ilmoita. Ristiintarkistus pitää syytä vääränä: lue vastaväitteet alta ja analysoi uudelleen, mieluiten Claudella."
+ },
+ "Claudes Fassung hat niemand mehr geprüft: im Spiel testen, dann in den Bugreport übernehmen.": {
+  "en": "Nobody checked Claude's version again: test it in the game, then take it over into the bug report.",
+  "fi": "Clauden versiota ei ole tarkistettu uudelleen: testaa pelissä, siirrä sitten virheraporttiin."
+ },
+ "Es gab keine Gegenprüfung: im Spiel testen oder noch einmal mit Prüfer analysieren, dann melden.": {
+  "en": "There was no cross-check: test it in the game or analyse again with a checker, then report.",
+  "fi": "Ristiintarkistusta ei tehty: testaa pelissä tai analysoi uudelleen tarkistajan kanssa, ilmoita sitten."
+ },
+ "Die offenen Punkte im Spiel oder in den Dateien prüfen. Was stimmt, kann in den Bugreport.": {
+  "en": "Check the open points in the game or in the files. What is right can go into the bug report.",
+  "fi": "Tarkista avoimet kohdat pelissä tai tiedostoissa. Oikeat voi siirtää virheraporttiin."
+ },
+ "Die Gegenprüfung war nicht eindeutig: Einwände unten lesen und im Spiel testen, dann melden.": {
+  "en": "The cross-check was not conclusive: read the objections below and test in the game, then report.",
+  "fi": "Ristiintarkistus ei ollut yksiselitteinen: lue vastaväitteet alta ja testaa pelissä, ilmoita sitten."
+ },
+ "Kurz im Spiel nachsehen, dann in den Bugreport übernehmen und melden.": {
+  "en": "Have a quick look in the game, then take it over into the bug report and report it.",
+  "fi": "Katso nopeasti pelissä, siirrä sitten virheraporttiin ja ilmoita."
+ },
+ "Die Analyse ist fehlgeschlagen: {}": {
+  "en": "The analysis failed: {}",
+  "fi": "Analyysi epäonnistui: {}"
+ },
+ "Die Analyse wurde abgebrochen, es gibt kein Ergebnis.": {
+  "en": "The analysis was aborted, there is no result.",
+  "fi": "Analyysi keskeytettiin, tulosta ei ole."
+ },
+ "Noch keine.": {
+  "en": "None yet.",
+  "fi": "Ei vielä."
+ },
+ "Nicht melden, noch einmal analysieren.": {
+  "en": "Do not report, analyse again.",
+  "fi": "Älä ilmoita, analysoi uudelleen."
+ },
+ "Der letzte Versuch brach ab, das hier ist das Ergebnis davor. {}": {
+  "en": "The last attempt was aborted, this is the result before it. {}",
+  "fi": "Viimeinen yritys keskeytyi, tämä on sitä edeltävä tulos. {}"
+ },
+ "Der Fall wurde zusammengelegt. Bitte neu suchen und analysieren.": {
+  "en": "The case was merged. Please search and analyse again.",
+  "fi": "Tapaus yhdistettiin. Hae ja analysoi uudelleen."
+ },
+ "{} (unklar geblieben)": {
+  "en": "{} (remained unclear)",
+  "fi": "{} (jäi epäselväksi)"
+ },
+ "{} (falsch)": {
+  "en": "{} (wrong)",
+  "fi": "{} (väärin)"
+ },
+ "Die Datei {} gibt es weder in der Mod noch im Grundspiel.": {
+  "en": "The file {} exists neither in the mod nor in the base game.",
+  "fi": "Tiedostoa {} ei ole modissa eikä peruspelissä."
+ },
+ "In {} gibt es Zeile {} nicht, die Datei hat {}.": {
+  "en": "In {} there is no line {}, the file has {}.",
+  "fi": "Tiedostossa {} ei ole riviä {}, tiedostossa on {} riviä."
+ },
+ "1 Entwurf hat mehrere Punkte: zusammen {} Schritte, dazu je eine Zusammenfassung.": {
+  "en": "1 draft has several points: {} steps in total, plus one summary.",
+  "fi": "1 luonnoksessa on useita kohtia: yhteensä {} vaihetta ja yhteenveto."
+ },
+ "{} Entwürfe haben mehrere Punkte: zusammen {} Schritte, dazu je eine Zusammenfassung.": {
+  "en": "{} drafts have several points: {} steps in total, plus one summary each.",
+  "fi": "{} luonnoksessa on useita kohtia: yhteensä {} vaihetta ja kustakin yhteenveto."
+ },
+ "1 Entwurf lokal analysieren?": {
+  "en": "Analyse 1 draft locally?",
+  "fi": "Analysoidaanko 1 luonnos paikallisesti?"
+ },
+ "{} Entwürfe lokal analysieren?": {
+  "en": "Analyse {} drafts locally?",
+  "fi": "Analysoidaanko {} luonnosta paikallisesti?"
+ },
+ "Punkte einzeln bearbeiten (gründlicher, dauert länger)": {
+  "en": "Work on points separately (more thorough, takes longer)",
+  "fi": "Käsittele kohdat erikseen (perusteellisempi, kestää kauemmin)"
+ },
+ "▶ Starten": {
+  "en": "▶ Start",
+  "fi": "▶ Aloita"
+ },
+ "Punkte einzeln bearbeiten: {} Schritte": {
+  "en": "Work on points separately: {} steps",
+  "fi": "Käsittele kohdat erikseen: {} vaihetta"
+ },
+ "Hält nach dem laufenden Fall oder Schritt an …": {
+  "en": "Stops after the current case or step …",
+  "fi": "Pysähtyy nykyisen tapauksen tai vaiheen jälkeen …"
+ },
+ "angehalten bei Schritt {} von {}, dort geht es beim nächsten Mal weiter": {
+  "en": "stopped at step {} of {}, it continues there next time",
+  "fi": "pysäytetty vaiheeseen {}/{}, siitä jatketaan ensi kerralla"
+ },
+ "⚠ {} gibt es weder in der Mod noch im Grundspiel. Meintest du:": {
+  "en": "⚠ {} exists neither in the mod nor in the base game. Did you mean:",
+  "fi": "⚠ {} ei ole modissa eikä peruspelissä. Tarkoititko:"
+ },
+ "⚠ {} gibt es weder in der Mod noch im Grundspiel. Nichts heißt ähnlich.": {
+  "en": "⚠ {} exists neither in the mod nor in the base game. Nothing has a similar name.",
+  "fi": "⚠ {} ei ole modissa eikä peruspelissä. Mitään samannimistä ei ole."
+ },
+ "stimmt so": {
+  "en": "is correct",
+  "fi": "on oikein"
+ },
+ "Der Schlüssel ist richtig geschrieben und fehlt wirklich. Danach nicht mehr fragen": {
+  "en": "The key is spelled correctly and really is missing. Do not ask again",
+  "fi": "Avain on kirjoitettu oikein ja puuttuu todella. Älä kysy uudelleen"
+ },
+ "beim Übernehmen auch in Beschreibung und Auftrag ändern": {
+  "en": "also change it in description and task when taking it over",
+  "fi": "muuta otettaessa myös kuvaukseen ja tehtävään"
+ },
+ "{} gibt es nicht": {
+  "en": "{} does not exist",
+  "fi": "{} ei ole olemassa"
+ },
+ "ähnlich": {
+  "en": "similar",
+  "fi": "samankaltainen"
+ },
+ "Unbekannte Wörter in Titel, Beschreibung und Bugreport unterstreichen (Rechtsklick zeigt Vorschläge)": {
+  "en": "Underline unknown words in title, description and bug report (right-click shows suggestions)",
+  "fi": "Alleviivaa tuntemattomat sanat otsikossa, kuvauksessa ja virheraportissa (hiiren oikea painike näyttää ehdotukset)"
+ },
+ "Das geht hier nicht: Windows hat kein deutsches Wörterbuch (Windows-Einstellungen, Sprache, Deutsch, Rechtschreibprüfung).": {
+  "en": "Not possible here: Windows has no German dictionary (Windows settings, language, German, spell checking).",
+  "fi": "Ei onnistu täällä: Windowsissa ei ole saksan sanakirjaa (Windowsin asetukset, kieli, saksa, oikeinkirjoitus)."
+ },
+ "Wörterbücher: Deutsch von Windows, Englisch aus den Texten des Spiels. Gemerkte Wörter stehen nur in den Einstellungen des Werkzeugs.": {
+  "en": "Dictionaries: German from Windows, English from the game's texts. Remembered words are only stored in the tool's settings.",
+  "fi": "Sanakirjat: saksa Windowsista, englanti pelin teksteistä. Muistetut sanat ovat vain työkalun asetuksissa."
+ },
+ "Wörterbücher: Deutsch und Englisch von Windows. Gemerkte Wörter stehen nur in den Einstellungen des Werkzeugs.": {
+  "en": "Dictionaries: German and English from Windows. Remembered words are only stored in the tool's settings.",
+  "fi": "Sanakirjat: saksa ja englanti Windowsista. Muistetut sanat ovat vain työkalun asetuksissa."
+ },
+ "Kein Vorschlag": {
+  "en": "No suggestion",
+  "fi": "Ei ehdotusta"
+ },
+ "Wort merken": {
+  "en": "Remember word",
+  "fi": "Muista sana"
+ },
+ "„{}“ ist gemerkt und wird nicht mehr unterstrichen.": {
+  "en": "\"{}\" is remembered and will no longer be underlined.",
+  "fi": "\"{}\" on muistettu eikä sitä enää alleviivata."
  }
 }
