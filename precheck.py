@@ -1,7 +1,10 @@
 """
 Vorprüfung ohne KI: Was sich sicher nachschlagen lässt, steht schon vor der Analyse in den Fundstellen. Es zählt nicht als Aufruf der KI.
 
+  asked        welche Objekte gemeint sind: Namen aus dem Spiel im Titel und in Anführungszeichen, Varianten (tradition_swap)
   commands     [Get…] in den Texten des Falls: Gibt es den Befehl noch, oder hat die Mod seine Datei ersetzt?
+  definitions  der verlorene Befehl, wie er im Grundspiel steht, und ob es seine Texte in der Mod noch gibt
+  hidden       Modifikatoren, die der Spieler nicht sieht, weil ein leerer custom_tooltip ihre Liste ersetzt
   conditions   eigene Trigger in potential, allow …: was wirklich dahintersteht, über mehrere Stufen
   languages    die Texte des Falls in allen Sprachen, wo noch der englische steht, und schon übersetzte Muster
   repeated     derselbe Satz in anderen Texten, dazu die Skripte, die sie benutzen
@@ -13,7 +16,7 @@ from __future__ import annotations
 
 import difflib
 import re
-from collections import Counter
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import scanner
@@ -39,8 +42,147 @@ def text_keys(index, said: str, keys: list[str], limit: int = 12) -> list[str]:
     for lang in ("german", "english"):
         low |= index.lower.get(lang, {})
     named = [low[k.lower()] for k in KEY.findall(said) if k.lower() in low]
-    named += [low[f"{k.lower()}{tail}"] for k in KEY.findall(said) for tail in ("_desc", "_tooltip") if f"{k.lower()}{tail}" in low]
-    return list(dict.fromkeys(named + [low.get(k.lower(), k) for k in keys]))[:limit]
+    named += [low[f"{k.lower()}{tail}"] for k in KEY.findall(said) for tail in ("_desc", "_delayed", "_tooltip") if f"{k.lower()}{tail}" in low]
+    return list(dict.fromkeys(named + [low[k.lower()] for k in keys if k.lower() in low]))[:limit]
+
+
+# --------------------------------------------------------------------------
+# Welche Objekte gemeint sind
+# --------------------------------------------------------------------------
+
+QUOTED = re.compile(r"„([^“”\"\n]+)[“”\"]|“([^”\n]+)”|\"([^\"\n]+)\"|»([^«\n]+)«")
+SPLIT = re.compile(r"\s[-–—]\s|[,;:()/]|[.!?](?:\s|$)")
+NO_OBJECT = ("common/scripted_", "common/inline_scripts/", "common/on_actions/", "common/defines/", "common/game_rules/", "common/game_concepts/")
+SWAPS = ("common/traditions/", "common/ascension_perks/")
+FEW = 3                                          # so viele Objekte gleichen Namens werden alle untersucht, sonst nur genannt
+
+
+@dataclass
+class Asked:
+    objects: list[str] = field(default_factory=list)      # Objekte, die neben den genannten Schlüsseln untersucht werden
+    keys: list[str] = field(default_factory=list)         # Schlüssel, deren Texte gemeint sind
+    above: list[str] = field(default_factory=list)        # nur dabei, weil ihre Variante genannt ist
+    swaps: list[str] = field(default_factory=list)        # genannte Varianten
+    notes: list[str] = field(default_factory=list)        # „Name“ -> Schlüssel, für die Fundstellen
+
+
+def _plain(text: str) -> str:
+    return " ".join(re.sub(r"§.|£[^£ ]*£?|\\n", " ", text).split()).strip(" .").casefold()
+
+
+def swaps(s) -> dict[str, list[tuple[str, int, int, str]]]:
+    """Variante -> [(Datei, erste, letzte Zeile, Objekt darüber)]"""
+    if getattr(s, "_swaps", None) is None:
+        s._swaps = {}
+        for rel, lines in s.lines.items():
+            for no, line in enumerate(lines, 1) if rel.startswith(SWAPS) else ():
+                if re.match(r"\s*tradition_swap\s*=", _code(line)):
+                    end = _end(lines, no)
+                    if name := next((v for k, v, _, _ in children(lines, no, end) if k == "name" and v), ""):
+                        s._swaps.setdefault(name, []).append((rel, no, end, _owner(s, rel, no)))
+    return s._swaps
+
+
+def _place(s, key: str) -> tuple[str, int] | None:
+    return s.defs.get(key) or getattr(s, "keyed", {}).get(key)
+
+
+def _names(s, index) -> dict[str, list[str]]:
+    """Name im Spiel -> Schlüssel der Objekte, die so heißen."""
+    if getattr(s, "_named", None) is None:
+        s._named = {}
+        keys = [k for store in (s.defs, getattr(s, "keyed", {})) for k, (rel, _) in store.items() if rel.startswith("common/") and not rel.startswith(NO_OBJECT)]
+        for lang in ("german", "english"):
+            store = index.entries.get(lang, {})
+            for k in dict.fromkeys([*keys, *swaps(s)]):
+                if k not in store:
+                    continue
+                text = store[k].text
+                if (m := re.fullmatch(r"\$([^$|]+)\$", text.strip())) and m.group(1) in store:
+                    text = store[m.group(1)].text
+                if len(text) <= 80 and len(name := _plain(text)) >= 4 and k not in s._named.setdefault(name, []):
+                    s._named[name].append(k)
+    return s._named
+
+
+def _phrases(line: str) -> list[tuple[str, int, int]]:
+    """Alle Wortfolgen einer Zeile, die längsten zuerst. Ein einzelnes Wort zählt nur, wenn es für sich steht oder einen Bindestrich hat."""
+    out, start = [], 0
+    for m in [*SPLIT.finditer(line), None]:
+        a, b = start, m.start() if m else len(line)
+        start = m.end() if m else b
+        words = [(a + w.start(), a + w.end()) for w in re.finditer(r"\S+", line[a:b])]
+        for i in range(len(words)):
+            for j in range(i, min(len(words), i + 8)):
+                text = line[words[i][0]:words[j][1]].strip("„“”\"»«'")
+                if j > i or len(words) == 1 or "-" in text:
+                    out.append((text, words[i][0], words[j][1]))
+    return sorted(out, key=lambda x: x[1] - x[2])
+
+
+def quoted(s, index, text: str, limit: int = 3) -> list[str]:
+    """Schlüssel der Texte, in denen ein zitierter Satz wörtlich vorkommt. Kurze Zitate stünden in zu vielen."""
+    wanted = [q for m in QUOTED.finditer(text) if len(q := _plain(next(x for x in m.groups() if x))) >= 20 and len(q.split()) >= 4][:4]
+    out: list[str] = []
+    for lang in ("german", "english") if wanted else ():
+        hits: dict[str, list[str]] = {q: [] for q in wanted}
+        rare = {q: max(q.split(), key=len) for q in wanted}  # erst das längste Wort suchen, das geht schnell
+        for k, e in index.entries.get(lang, {}).items():
+            text = e.text.casefold()
+            for q in wanted:
+                if rare[q] in text and q in _plain(e.text):
+                    hits[q].append(k)
+        out += [k for keys in hits.values() if len(keys) <= 12 for k in keys[:limit] if k not in out]
+    return out[:limit * 2]
+
+
+def asked(s, index, said: str, title: str = "") -> Asked:
+    """said: Beschreibung, Suchbegriffe und Auftrag. title: der eingetragene Titel des Falls."""
+    got, names, varied = Asked(), _names(s, index), swaps(s)
+    low = {k.lower(): k for k in varied}
+
+    def add(key: str):
+        if key not in got.keys:
+            got.keys.append(key)
+        if key in varied:
+            got.swaps += [key] if key not in got.swaps else []
+            for *_, parent in varied[key][:2]:
+                if parent and parent not in got.objects:
+                    got.objects.append(parent)
+                    got.above.append(parent)
+        if _place(s, key):
+            got.objects += [key] if key not in got.objects else []
+            got.above = [k for k in got.above if k != key]
+
+    for tok in dict.fromkeys(KEY.findall(said)):             # genannte Varianten: Sie sind kein eigenes Objekt
+        if tok.lower() in low:
+            add(low[tok.lower()])
+    first = next((x for x in said.splitlines() if x.strip()), "")
+    lines = [title, first, *re.findall(r"^TITEL:\s*(.+)$", said, re.M)]
+    found: list[str] = []
+    for line in dict.fromkeys(x.strip() for x in lines if x.strip()):
+        taken: list[tuple[int, int]] = []
+        for text, a, b in _phrases(line[:200]):
+            if _plain(text) in names and not any(a < y and b > x for x, y in taken):
+                taken.append((a, b))
+                found.append(text)
+    found += [q for m in QUOTED.finditer(f"{title}\n{said}") if _plain(q := next(x for x in m.groups() if x)) in names]
+    told = set()
+    for text in found:
+        if _plain(text) in told or len(told) >= 4:
+            continue
+        told.add(_plain(text))
+        keys = names[_plain(text)]
+        where = lambda k: f"{k} ({':'.join(map(str, _place(s, k) or varied[k][0][:2]))})"
+        if len(keys) == 1:
+            got.notes.append(f"- „{text}“ ist {where(keys[0])}.")
+        else:
+            got.notes.append(f"- „{text}“ heißen {len(keys)} Objekte: " + ", ".join(map(where, keys[:6])) + (f" und {len(keys) - 6} weitere" if len(keys) > 6 else "")
+                             + ". Welches gemeint ist, sagt der Fall nicht.")
+        for k in keys if len(keys) <= FEW else ():
+            add(k)
+    got.keys += [k for k in quoted(s, index, f"{title}\n{said}") if k not in got.keys]
+    return got
 
 
 # --------------------------------------------------------------------------
@@ -135,6 +277,31 @@ def commands(index, known: Commands, keys: list[str]) -> list[str]:
             for c, (why, ways, langs) in found.items()][:8]
 
 
+def definitions(index, known: Commands, mod: Path, game: Path, names: list[str], limit: int = 3) -> str:
+    """Verlorene Befehle, wie das Grundspiel sie definiert. Sonst erfindet die KI den Inhalt."""
+    out = []
+    for name in names:
+        if name.lower() not in known.lost or len(out) >= limit:
+            continue
+        file, no = known.lost[name.lower()]
+        try:
+            lines = (Path(game) / file).read_text(encoding="utf-8-sig", errors="replace").splitlines()
+        except OSError:
+            continue
+        a = next((i for i in range(no, max(0, no - 6), -1) if "defined_text" in _code(lines[i - 1])), no)
+        b = _end(lines, a)
+        shown = [f"{i:>6}  {lines[i - 1]}" for i in range(a, min(b, a + 39) + 1)] + (["  … (gekürzt)"] if b > a + 39 else [])
+        texts = []
+        for key in dict.fromkeys(k for x in range(a, b + 1) for k in re.findall(r"\b(?:localization_key|default)\s*=\s*\"?([\w.\-]+)", _code(lines[x - 1]))):
+            have = {lang: index.entries.get(lang, {}).get(key) for lang in ("english", "german")}
+            own = [{"english": "EN", "german": "DE"}[x] for x, e in have.items() if e and e.source == "mod"]
+            old = next((e for e in have.values() if e), None)
+            texts.append(f"{key}: " + (f"in der Mod vorhanden ({'/'.join(own)})" if own else "FEHLT in der Mod und im Grundspiel" if not old else
+                                       "FEHLT in der Mod. Das Grundspiel hat ihn in einer Datei, die die Mod ersetzt" if (Path(mod) / old.file).is_file() else "nur im Grundspiel, gilt aber weiter"))
+        out.append(f"{name} ({file}:{a}):\n```\n" + "\n".join(shown) + "\n```\nTexte, auf die er verweist:\n" + "\n".join(f"- {t}" for t in texts[:12]))
+    return "\n\n".join(out)
+
+
 # --------------------------------------------------------------------------
 # Kommentare der Entwickler
 # --------------------------------------------------------------------------
@@ -193,6 +360,28 @@ def _end(lines: list[str], start: int) -> int:
     return len(lines)
 
 
+def children(lines: list[str], a: int, b: int) -> list[tuple[str, str, int, list[str]]]:
+    """Einträge direkt im Block der Zeilen a bis b: (Name, Wert, Zeile, Inhalt). Ein Block hat keinen Wert, ein Wert keinen Inhalt."""
+    toks, nos = scanner.tokenize("\n".join(lines[a - 1:b]))
+    out, depth, i = [], 0, 0
+    while i < len(toks):
+        if depth == 1 and i + 2 < len(toks) and toks[i + 1] == "=" and toks[i] not in "{}":
+            if toks[i + 2] != "{":
+                out.append((toks[i], scanner.unquote(toks[i + 2]), a + nos[i] - 1, []))
+                i += 3
+                continue
+            j, deep = i + 3, 1
+            while j < len(toks) and deep:
+                deep += (toks[j] == "{") - (toks[j] == "}")
+                j += 1
+            out.append((toks[i], "", a + nos[i] - 1, toks[i + 3:j - 1]))
+            i = j
+            continue
+        depth += (toks[i] == "{") - (toks[i] == "}")
+        i += 1
+    return out
+
+
 def _flat(lines: list[str], a: int, b: int, limit: int = 500) -> str:
     text = " ".join(" ".join(_code(x).split()) for x in lines[a - 1:b] if _code(x).strip())
     return text if len(text) <= limit else text[:limit].rstrip() + " …"
@@ -248,6 +437,66 @@ def conditions(s, keys: list[str], room: int = 4500) -> str:
                     text = f"- {key}: {name} ({s.defs[name][0]}:{s.defs[name][1]}) ist ein eigener Trigger, aus Platzgründen nicht ausgeschrieben."
                 out.append(text)
     return "\n".join(out[:12])
+
+
+# --------------------------------------------------------------------------
+# Varianten und verdeckte Effekte
+# --------------------------------------------------------------------------
+
+def _below(s, key: str) -> list[tuple[str, str, int, int]]:
+    """Varianten eines Objekts: (Name, Datei, erste, letzte Zeile)."""
+    return [(name, rel, a, b) for name, places in swaps(s).items() for rel, a, b, parent in places if parent == key]
+
+
+def _when(lines: list[str], a: int, b: int) -> str:
+    inner = next((c for k, _, _, c in children(lines, a, b) if k == "trigger"), None)
+    return f"gilt, wenn {' '.join(inner)[:160]}" if inner else "ohne eigene Bedingung"
+
+
+def variants(s, index, got: Asked, objects: list[str]) -> str:
+    """Traditionen und Aufstiegsvorteile: Was gehört zusammen, und wie heißt der Text der Beschreibung?"""
+    have = lambda key: "/".join(short for lang, short in (("english", "EN"), ("german", "DE")) if key.lower() in index.lower.get(lang, {}))
+    out = []
+
+    def described(key: str, rel: str):
+        tail = "_delayed" if rel.startswith("common/traditions/") else "_desc"
+        langs = have(key + tail)
+        out.append(f"  Ihre Beschreibung ist der Text {key}{tail} ({'vorhanden: ' + langs if langs else 'FEHLT'})."
+                   + (f" Einen Text {key}_desc zeigt das Spiel nur, wo ein custom_tooltip darauf verweist." if tail == "_delayed" else ""))
+    for name in got.swaps[:4]:
+        for rel, a, b, parent in swaps(s)[name][:2]:
+            out.append(f"- {name} ist eine Variante (tradition_swap) von {parent} ({rel}:{a}), {_when(s.lines[rel], a, b)}. Inhalt: {_flat(s.lines[rel], a, b, 600)}")
+        described(name, rel)
+    for key in [k for k in objects if k not in got.above][:4]:
+        at = _place(s, key)
+        if not at or not at[0].startswith(SWAPS):
+            continue
+        below = _below(s, key)
+        out.append(f"- {key} ({at[0]}:{at[1]})" + (f" hat {len(below)} {'Variante' if len(below) == 1 else 'Varianten'} (tradition_swap), die sein Aussehen und seine Wirkung ersetzen können: "
+                   + "; ".join(f"{n} (Zeile {a}, {_when(s.lines[rel], a, b)})" for n, rel, a, b in below[:8]) if below else " hat keine Varianten (tradition_swap)") + ".")
+        described(key, at[0])
+    return "\n".join(out)
+
+
+def hidden(s, index, got: Asked, objects: list[str]) -> list[str]:
+    """custom_tooltip ersetzt die Liste der Effekte. Ist sein Text leer, sieht der Spieler von den Modifikatoren nichts."""
+    spots = [(n, *place[:3]) for n in got.swaps for place in swaps(s)[n]]
+    for key in objects:
+        if key not in got.above and (at := _place(s, key)) and at[0].startswith(SWAPS):
+            spots += [(key, at[0], at[1], _end(s.lines[at[0]], at[1])), *_below(s, key)]
+    out = []
+    for name, rel, a, b in dict.fromkeys(spots):
+        inside = children(s.lines[rel], a, b)
+        tip = next(((v, no) for k, v, no, _ in inside if k == "custom_tooltip" and v), None)
+        mods = [f"{c[i]} = {c[i + 2]}" for k, _, _, c in inside if k == "modifier" for i in range(len(c) - 2) if c[i + 1] == "=" and c[i + 2] not in "{}"]
+        if not tip or not mods:
+            continue
+        texts = [e.text for lang in ("english", "german") if (e := index.entries.get(lang, {}).get(tip[0]))]
+        if texts and all(not re.sub(r"\\[nt]|§.|\s", "", t) for t in texts):
+            out.append(f"{name} ({rel}:{a}): Diese Modifikatoren zeigt das Spiel nicht an: {', '.join(mods[:6])}" + (f" und {len(mods) - 6} weitere" if len(mods) > 6 else "")
+                       + f". In Zeile {tip[1]} ersetzt custom_tooltip = {tip[0]} die automatische Liste der Effekte (so beschreibt es 99_README_TRADITIONS.txt im Grundspiel), und dieser Text ist leer. "
+                         "custom_tooltip_with_modifiers ergänzte die Liste, statt sie zu ersetzen. Ob es Absicht ist, ist nicht geprüft.")
+    return out[:6]
 
 
 # --------------------------------------------------------------------------
@@ -473,18 +722,26 @@ def effects(s, keys: list[str], limit: int = 4) -> str:
 # Alles zusammen
 # --------------------------------------------------------------------------
 
-def run(s, index, objects: list[str], own: list[str], loose: list[str], said: str, text_issue: bool, game: Path | None, say=lambda m: None) -> tuple[list[str], str]:
+def run(s, index, objects: list[str], own: list[str], got: Asked, said: str, text_issue: bool, game: Path | None, say=lambda m: None) -> tuple[list[str], str]:
     """(gesicherte Befunde, Abschnitt für die Fundstellen). objects: Objekte des Falls, own: Schlüssel ihrer Texte und Events,
-    loose: Texte, die nur ähnlich klingen, said: Beschreibung und Auftrag."""
+    got: siehe asked, said: Beschreibung und Auftrag. Texte, die nur ähnlich klingen, bleiben draußen: Sie führen in die Irre."""
     say("Vorprüfung ohne KI: Textbefehle und Bedingungen …")
     if getattr(s, "_commands", None) is None:
         s._commands = Commands(s.mod_root, game)
-    named = text_keys(index, said, own + [k + tail for k in objects for tail in ("", "_desc")])
-    facts = commands(index, s._commands, named)
-    aside = [x for x in commands(index, s._commands, [k for k in loose if k not in named][:12]) if x not in facts]
+    meant = list(dict.fromkeys(got.keys + [k for k in objects if k not in got.above]))
+    named = text_keys(index, said, [k + tail for k in meant for tail in ("", "_desc", "_delayed")] + own)
+    facts, aside = commands(index, s._commands, named), []
+    lost = definitions(index, s._commands, s.mod_root, game, re.findall(r"^Textbefehl \[(\w+)\]", "\n".join(facts), re.M)) if game else ""
+    facts += hidden(s, index, got, objects)
     if not text_issue:                                       # sonst hielte die KI das für die Ursache eines ganz anderen Fehlers
-        facts, aside = [], facts + aside
+        facts, aside = [], facts
     parts = []
+    if got.notes:
+        parts.append("### Namen aus dem Fall\n" + "\n".join(got.notes))
+    if lost and text_issue:
+        parts.append("### Verlorene Textbefehle, so stehen sie im Grundspiel\nDamit einer wieder geht, muss sein Block in einer Datei der Mod unter common/scripted_loc stehen.\n" + lost)
+    if text := variants(s, index, got, objects):
+        parts.append("### Traditionen und Aufstiegsvorteile\n" + text)
     if text := comments(s, objects):
         parts.append(COMMENTS + "\n" + text)
     if text := conditions(s, objects):
@@ -495,13 +752,12 @@ def run(s, index, objects: list[str], own: list[str], loose: list[str], said: st
         say("Vorprüfung ohne KI: Sprachen und gleiche Sätze …")
         if getattr(s, "_languages", None) is None:
             s._languages = Languages(s.mod_root, game)
-        about = named or loose[:2]
-        if text := languages(index, s._languages, about):
+        if text := languages(index, s._languages, named):
             parts.append("### Die Texte in allen Sprachen\n" + text)
-        if text := repeated(s, index, named + loose[:4]):
+        if text := repeated(s, index, named):
             parts.append("### Derselbe Satz an anderen Stellen\n" + text)
     if aside:
-        parts.append("### Nebenbei: leere Textbefehle, die mit dem gemeldeten Fehler nichts zu tun haben müssen\n" + "\n".join(f"- {x}" for x in aside[:5]))
+        parts.append("### Nebenbei: Auffälligkeiten in Texten, die mit dem gemeldeten Fehler nichts zu tun haben müssen\n" + "\n".join(f"- {x}" for x in aside[:5]))
     return facts, _fit(parts, "Siehe GESICHERTER BEFUND." if facts else NOTHING)
 
 

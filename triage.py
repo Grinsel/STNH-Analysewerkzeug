@@ -23,6 +23,7 @@ import costs
 import lang
 import places
 import steps
+import tables
 from lang import tr
 
 MARK = "VORSORTIEREN VON ENTWÜRFEN"              # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
@@ -86,13 +87,12 @@ WEG, genau einer davon:
 - {CLAUDE}: gleich an Claude (meist bei groß)
 
 GRUND: höchstens 15 Wörter, {lang.ANSWER_IN[lang.current]}. Bei „unklar“: was in der Beschreibung fehlt.
-GLEICH: Nummern anderer Entwürfe, die vermutlich dasselbe Problem beschreiben, sonst -
 
 Antworte nur mit einer Zeile je Entwurf, in genau dieser Form und ohne weiteren Text:
-E1 | GRÖSSE | WEG | GRUND | GLEICH
+E1 | GRÖSSE | WEG | GRUND
 Zum Beispiel:
-E1 | klein | {LOCAL} | nur ein fehlender Name | -
-E2 | groß | {CLAUDE} | tritt nur manchmal auf, mehrere Events beteiligt | E5
+E1 | klein | {LOCAL} | nur ein fehlender Name
+E2 | groß | {CLAUDE} | tritt nur manchmal auf, mehrere Events beteiligt
 
 Die Entwürfe ({len(drafts)}):
 
@@ -110,7 +110,7 @@ def _way(text: str) -> str:
 
 
 def read(answer: str, ids: list[str]) -> dict[str, dict]:
-    """Fall -> {size, way, why, same}. Was nicht der Form entspricht, fehlt, geraten wird nichts."""
+    """Fall -> {size, way, why}. Was nicht der Form entspricht, fehlt, geraten wird nichts."""
     out: dict[str, dict] = {}
     for m in LINE.finditer(answer):
         n, parts = int(m.group(1)), [p.strip(" *`") for p in m.group(2).strip().strip("|").split("|")]
@@ -119,14 +119,8 @@ def read(answer: str, ids: list[str]) -> dict[str, dict]:
         way = _way(parts[1])
         if not way and size != UNCLEAR:
             continue
-        same = [int(x) for x in re.findall(r"E\s?(\d+)", parts[3])] if len(parts) > 3 else []
         why = " ".join(parts[2].split()) if len(parts) > 2 else ""
-        out[ids[n - 1]] = {"size": size, "way": "" if size == UNCLEAR else way, "why": why[:WHY],
-                           "same": [ids[i - 1] for i in dict.fromkeys(same) if 1 <= i <= len(ids) and i != n]}
-    for i, v in list(out.items()):                           # gilt immer in beide Richtungen
-        for other in v["same"]:
-            if other in out and i not in out[other]["same"]:
-                out[other]["same"].append(i)
+        out[ids[n - 1]] = {"size": size, "way": "" if size == UNCLEAR else way, "why": why[:WHY]}
     return out
 
 
@@ -181,7 +175,7 @@ class Window(tk.Toplevel):
         self.steps.add(f, 2).pack(fill="x")
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(2, 6))
-        ttk.Label(row, text="Klick auf ☑ wählt ab oder an. Weg ändern: Zeilen markieren, dann rechts wählen.", style="Muted.TLabel").pack(side="left")
+        ttk.Label(row, text="Klick auf ☑ wählt ab oder an. Weg ändern: Zeilen markieren (Strg + A: alle), dann rechts wählen.", style="Muted.TLabel").pack(side="left")
         self.cmb_way = ttk.Combobox(row, state="readonly", width=20, values=[tr(w) for w in WAYS])
         self.cmb_way.pack(side="right")
         self.cmb_way.bind("<<ComboboxSelected>>", lambda e: self.set_way(WAYS[self.cmb_way.current()]))
@@ -203,6 +197,7 @@ class Window(tk.Toplevel):
         self.tree.bind("<space>", lambda e: self.toggle(self.tree.selection()))
         self.raw = tk.Text(self)                             # was die KI gerade schreibt, bleibt unsichtbar
         self.bind("<Escape>", lambda e: self.destroy())
+        tables.mark_from_anywhere(self, self.tree)
         for c in chosen:
             self.tree.insert("", "end", iid=c.id)
             self.plan[c.id] = self._stored(c)
@@ -223,7 +218,7 @@ class Window(tk.Toplevel):
     # ---------- Zeilen ----------
     def _stored(self, c: cs.Case) -> dict:
         """Gespeicherte Einschätzung. „Das ist ein komplexes Thema“ hast du selbst angekreuzt, das geht nur mit Claude."""
-        v = {"size": c.size, "way": c.way, "why": c.why, "same": list(c.same), "wait": c.wait}
+        v = {"size": c.size, "way": c.way, "why": c.why, "wait": c.wait}
         return self._hard(c, v)
 
     @staticmethod
@@ -233,12 +228,12 @@ class Window(tk.Toplevel):
     def show(self, i: str):
         c, v = self.todo[i], self.plan[i]
         d = draft(c.file)
-        both = [x for x, o in self.todo.items() if x != i and set(o.names) & set(c.names)]      # nennen dasselbe Event oder denselben Schlüssel, ohne KI
-        same = [self.todo[x].title[:40] for x in dict.fromkeys([*v.get("same", ()), *both]) if x in self.todo]
+        both = [x for x, o in self.todo.items() if x != i and set(o.names) & set(c.names)]      # nennen dasselbe Event oder denselben Schlüssel. Was die KI für dasselbe hält, stimmte zu oft nicht
+        same = [self.app.label(self.todo[x], 40) for x in both]
         why = [x for x in ("⚠ " + tr("vermutlich dasselbe wie:") + " " + ", ".join(same) if same else "", tr("komplexes Thema, nur mit Claude") if c.hard else "",
                            tr("wartet auf Claude") if v.get("wait") else "",
                            v.get("why", "")) if x]
-        self.tree.item(i, values=(c.title, ON if self.on[i] else OFF, d["pics"] if d else "", tr(v.get("size", "")) or "–", tr(v.get("way", "")) or "–", " · ".join(why)))
+        self.tree.item(i, values=(self.app.label(c), ON if self.on[i] else OFF, d["pics"] if d else "", tr(v.get("size", "")) or "–", tr(v.get("way", "")) or "–", " · ".join(why)))
 
     def _whole(self):
         """Der Grund der markierten Zeile ungekürzt, in der Spalte ist oft kein Platz."""

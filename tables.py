@@ -3,6 +3,7 @@ Tabellen sortieren und mit der Tastatur anspringen, für alle Listen des Werkzeu
 
   Klick auf eine Überschrift   aufsteigend (▲), noch einmal absteigend (▼), dann wieder die Ausgangsordnung
   Buchstaben tippen            springt zum ersten Eintrag, der so beginnt; mehrere schnell getippte zählen zusammen („th_“), derselbe noch einmal geht weiter
+  Strg + A                     markiert alle sichtbaren Zeilen, wo man mehrere markieren kann
 
 Zahlen, Größen und Daten sortieren nach ihrem Wert, Leeres steht immer am Ende. In Listen mit Gruppen wird innerhalb der Gruppe sortiert.
 """
@@ -62,6 +63,7 @@ class Table:
         self.tree, self.now, self.own = tree, None, None     # own: eigene Sortierung der Seite, bekommt die Spalte
         self.has_names = "tree" in str(tree.cget("show"))
         self.cols = (["#0"] if self.has_names else []) + list(tree["columns"])
+        self.main = "#0" if self.has_names else next((c for c in tree["columns"] if tree.tk.getboolean(tree.column(c, "stretch"))), self.cols[0])      # dort sucht das Springen
         self._order: dict[str, int] = {}
         self._job, self._buffer, self._at = None, "", 0.0
         if sort:
@@ -69,6 +71,8 @@ class Table:
                 tree.heading(c, command=lambda c=c: self.click(c))
             self._insert, tree.insert = tree.insert, self.insert
         tree.bind("<Key>", self.key, add="+")
+        for seq in ("<Control-a>", "<Control-A>"):
+            tree.bind(seq, lambda e: self.mark_all())
         tree.table = self
         _all.add(self)
 
@@ -130,6 +134,20 @@ class Table:
         if list(self.tree.get_children(parent)) != rows:
             self.tree.set_children(parent, *rows)
 
+    # ---------- Alles markieren ----------
+    def mark_all(self):
+        """Alle sichtbaren Zeilen: Was in einer zugeklappten Gruppe steckt, bleibt unberührt."""
+        tree = self.tree
+        if str(tree.cget("selectmode")) != "extended":
+            return None
+        rows, todo = [], list(tree.get_children())
+        while todo:
+            rows.append(row := todo.pop(0))
+            if tree.item(row, "open"):
+                todo[:0] = tree.get_children(row)
+        tree.selection_set(rows)
+        return "break"
+
     # ---------- Springen ----------
     def key(self, e):
         c = e.char
@@ -147,8 +165,7 @@ class Table:
         while todo:
             rows.append(todo.pop(0))
             todo[:0] = tree.get_children(rows[-1])
-        main = next((c for c in tree["columns"] if tree.column(c, "stretch")), self.cols[0]) if not self.has_names else "#0"
-        for col in dict.fromkeys([self.now[0] if self.now else main, main]):       # steht dort nichts Passendes (z. B. ein Datum), die Hauptspalte
+        for col in dict.fromkeys([self.now[0] if self.now else self.main, self.main]):       # steht dort nichts Passendes (z. B. ein Datum), die Hauptspalte
             names = [plain(self.text(r, col)) for r in rows]
             want = plain(typed) or typed
             hits = [r for r, n in zip(rows, names) if n.startswith(want)]
@@ -166,6 +183,18 @@ class Table:
                 tree.see(hits[0])
                 return True
         return False
+
+
+def mark_from_anywhere(win: tk.Toplevel, tree: ttk.Treeview):
+    """Strg + A gilt im ganzen Fenster dieser einen Tabelle, ohne vorher hineinzuklicken. In Textfeldern markiert es weiter den Text."""
+    def pressed(e):
+        if isinstance(e.widget, (tk.Text, tk.Entry)) and str(e.widget.cget("state")) != "readonly":      # ttk.Entry ist auch ein tk.Entry
+            return None
+        return tree.table.mark_all()
+    for seq in ("<Control-a>", "<Control-A>"):
+        win.bind(seq, pressed)
+    tree.focus_set()
+    return pressed
 
 
 def relabel() -> None:

@@ -67,6 +67,7 @@ class ReportPage(stepkeys.StepKeys):
         self.app = app
         self.saves: list[Path] = []
         self.shots: list[Path] = []
+        self.shots_used = False                         # war schon einmal ein Bild in der Liste? Dann bestimmt sie der Tester
         self.save_links: dict[Path, str] = {}           # angehakt: dieser Spielstand wird nicht hochgeladen, der Beitrag verweist auf den Link
         self.known_saves: dict[Path, tuple[cs.Case, str]] = {}      # Spielstand -> gemeldeter Fall mit demselben Inhalt und sein Link
         self.vars: dict[str, tk.StringVar] = {}
@@ -570,6 +571,7 @@ class ReportPage(stepkeys.StepKeys):
     def add_shot(self, p: Path):
         if p.is_file() and p not in self.shots:
             self.shots.append(p)
+            self.shots_used = True
             self.lst_shots.insert("end", p.name)
             self.preview()
             self.app.sync_files()
@@ -584,6 +586,16 @@ class ReportPage(stepkeys.StepKeys):
         if not self.app.images:
             messagebox.showinfo("Screenshot", "In der Fehlersuche ist kein Bild angehängt.")
 
+    def bring_shots(self):
+        """War hier noch nie ein Bild, kommen die der Fehlersuche von selbst. Was jemand entfernt hat, kommt nicht wieder, Gemeldetes bleibt, wie es ist."""
+        if self.shots_used or self.shots or self.status not in ("", cs.STATUS[0]) or self.app.batch:
+            return
+        for img in list(self.app.images):
+            self.add_shot(img)
+        if n := len(self.shots):
+            self.app.var_info.set("1 Bild aus der Fehlersuche übernommen. ✕ nimmt es nur aus dem Bericht." if n == 1 else
+                                  f"{n} Bilder aus der Fehlersuche übernommen. ✕ nimmt sie nur aus dem Bericht.")
+
     def typed(self) -> dict[str, str]:
         """Felder mit eigenem Inhalt. Was das Werkzeug von selbst eingetragen hat, zählt nicht."""
         return {k: v.get().strip() for k, v in self.vars.items() if v.get().strip() and v.get() != self.auto.get(k)}
@@ -591,7 +603,9 @@ class ReportPage(stepkeys.StepKeys):
     def clear_clicked(self):
         """Der Stand davor bleibt gespeichert, bis wieder etwas eingetragen wird."""
         self.app.autosave.flush()
+        used = self.shots_used
         self.clear()
+        self.shots_used = used                          # derselbe Fall: Geleertes füllt sich nicht von selbst wieder
         self.app.autosave.mark()
 
     def clear(self):
@@ -604,6 +618,7 @@ class ReportPage(stepkeys.StepKeys):
         self.save_links, self.known_saves = {}, {}
         self._show_uploads()
         self.shots.clear(); self.lst_shots.delete(0, "end")
+        self.shots_used = False
         self.var_tested.set(False)
         self.files.clear()
         self._auto_start = self._auto_mode = self._hw_filled = False
@@ -659,7 +674,7 @@ class ReportPage(stepkeys.StepKeys):
         return {"vars": {k: v.get() for k, v in self.vars.items()}, "edition": self.edition, "hardware": self.hw_own, "kind": self.kind,
                 "txt": {k: t.get("1.0", "end").strip() for k, t in self.txt.items()},
                 "tested": self.var_tested.get(), "saves": [str(p) for p in self.saves], "save_links": {str(p): link for p, link in self.save_links.items() if p in self.saves},
-                "shots": [str(p) for p in self.shots], "files": [str(p) for p in self.files],
+                "shots": [str(p) for p in self.shots], "shots_used": self.shots_used, "files": [str(p) for p in self.files],
                 "german": self._before_tr or {}}
 
     def import_(self, d: dict):
@@ -685,6 +700,7 @@ class ReportPage(stepkeys.StepKeys):
         self._show_uploads()
         for p in d.get("shots", []):
             self.add_shot(self.app.kept(p))
+        self.shots_used = bool(d.get("shots_used") or d.get("shots"))       # auch, wenn es die Datei nicht mehr gibt
         self.files = [Path(p) for p in d.get("files", []) if Path(p).is_file()]
         self.set_kind(d.get("kind", ""))
 

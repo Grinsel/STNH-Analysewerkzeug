@@ -13,6 +13,7 @@ import batch  # noqa: E402
 import bugsearch  # noqa: E402
 import chain  # noqa: E402
 import gui  # noqa: E402
+import locate  # noqa: E402
 import precheck  # noqa: E402
 import scanner  # noqa: E402
 from appcase import AppCase  # noqa: E402
@@ -74,8 +75,10 @@ class Checks(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def run_(self, said, text_issue=True, own=(), loose=()):
-        return precheck.run(self.s, self.index, chain.resolve_keys(self.s, said), list(own), list(loose), said, text_issue, self.game)
+    def run_(self, said, text_issue=True, own=(), title=""):
+        got = precheck.asked(self.s, self.index, said, title)
+        objects = list(dict.fromkeys(chain.resolve_keys(self.s, said) + got.objects))
+        return precheck.run(self.s, self.index, objects, list(own), got, said, text_issue, self.game)
 
     def test_command_from_a_replaced_file(self):
         """Prüffälle: der Befehl steht nur in einer Datei des Grundspiels, die die Mod ersetzt, auch über $…$ hinweg."""
@@ -99,9 +102,9 @@ class Checks(unittest.TestCase):
         facts, part = self.run_("ap_mind geht nicht", text_issue=False)
         self.assertEqual(facts, [])
         self.assertIn("Nebenbei", part)
-        facts, part = self.run_("ein Text fehlt", loose=["ap_mind_desc"])                     # klang nur ähnlich
+        facts, part = self.run_("ein Text fehlt")                                             # kein Schlüssel: lieber gar keine Texte
         self.assertEqual(facts, [])
-        self.assertIn("GetMindDesc", part)
+        self.assertIn(precheck.NOTHING, part)
 
     def test_conditions_down_to_the_last_step(self):
         _, part = self.run_("building_depot_1 fehlt", text_issue=False)
@@ -157,6 +160,90 @@ class Checks(unittest.TestCase):
         self.assertLess(len(long), precheck.ROOM + 300)
         self.assertIn("### a", long)
         self.assertNotIn("### c", long)
+
+
+class Asked(unittest.TestCase):
+    """Name im Spiel statt Schlüssel, verlorene Definition, verdeckte Effekte, Varianten (nach den Prüffällen aus dem Auftrag)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.mod, cls.game = mod, game = Path(cls.tmp.name) / "m", Path(cls.tmp.name) / "g"
+        write(game, "common/scripted_loc/00_loc.txt", "defined_text = {\n\tname =  GetMindDesc\n\ttext = {\n\t\ttrigger = { is_robot = yes }\n\t\tlocalization_key = ap_mind_robot\n\t}\n\tdefault = ap_mind_human\n}\ndefined_text = { name = GetOther }")
+        write(mod, "common/scripted_loc/00_loc.txt", "defined_text = { name = GetOwn }")
+        loc(game, "same", "english", ap_mind_human="Human")
+        loc(mod, "same", "english", other_text="x")                      # ersetzt die Datei des Grundspiels
+        loc(mod, "e", "english", EMPTY=r"\n", SHOWN="Shown", ap_mind="Mind over Matter", ap_mind_desc="[GetMindDesc]", ap_mind_robot="Robot", tr_big_dream="Dream", tr_big_dream_delayed="d", tr_bio_4="Bio Processing",
+            tr_bio_4_delayed="d", tech_kemo_1="Kemocite", tr_other_4="Bio Processing", tr_only_seen="Seen", concept_perk="Perks", **{f"building_many_{n}": "Many Houses" for n in range(5)})
+        loc(mod, "e", "german", EMPTY="", ap_mind="Verstand über Materie", ap_mind_desc="[GetMindDesc]", ap_mind_robot="Robot", tr_big_dream="Traum", tr_big_dream_delayed="d", tr_bio_4="§HBio-Verarbeitung§!",
+            tr_bio_4_delayed="d", tech_kemo_1="Kemocit-Veredelung", tr_other_4="Bio-Verarbeitung", tr_only_seen="Gesehen", concept_perk="Aufstiegsvorteile", understood="Verstanden.",
+            long_text="§HAchtung!§! Die Bewohner dieser Welt verlangen sofort mehr Nahrung.", **{f"building_many_{n}": "Viele Häuser" for n in range(5)})
+        write(mod, "common/ascension_perks/a.txt", "ap_mind = {\n\tmodifier = { a_mult = 1 }\n}")
+        write(mod, "common/technology/t.txt", "tech_kemo_1 = { cost = 1 }")
+        write(mod, "common/game_concepts/c.txt", "concept_perk = { icon = x }")
+        write(mod, "common/buildings/b.txt", "\n".join(f"building_many_{n} = {{ cost = 1 }}" for n in range(5)))
+        write(mod, "common/traditions/t.txt", "tr_big_dream = {\n\tcustom_tooltip = SHOWN\n\tmodifier = { stab_add = 3 }\n\ttradition_swap = {\n\t\tname = tr_bio_4\n\t\ttrigger = { is_undine = yes }\n\t\tcustom_tooltip = EMPTY # weg\n"
+              "\t\tmodifier = {\n\t\t\tslave_happiness = 0.3\n\t\t}\n\t}\n\tai_weight = { factor = 5 }\n}\ntr_other_4 = {\n\tcustom_tooltip_with_modifiers = EMPTY\n\tmodifier = { b_mult = 1 }\n}\n"
+              "tr_only_seen = {\n\tpossible = { custom_tooltip = EMPTY }\n\tmodifier = { c_mult = 1 }\n}\ntr_no_effect = {\n\tcustom_tooltip = EMPTY\n}")
+        cls.index = scanner.build_loc_index(mod, game)
+        cls.s = bugsearch.ModSearch(mod, cls.index, game)
+        chain._index(cls.s)
+
+    run_ = Checks.run_
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_names_from_the_game(self):
+        ask = lambda said, title="": precheck.asked(self.s, self.index, said, title)
+        for title, want in (("Aufstiegsvorteile - Verstand über Materie, Text fehlt", "ap_mind"), ("Kemocit-Veredelung ohne Bild", "tech_kemo_1"), ("Text missing: Mind over Matter", "ap_mind")):
+            self.assertEqual((ask("Der Text fehlt", title).objects, ask(title).objects), ([want], [want]), title)
+        self.assertEqual(ask("Hier fehlt was bei „Verstand über Materie“").keys, ["ap_mind"])
+        self.assertEqual(ask("x\nTITEL: Verstand über Materie").keys, ["ap_mind"])
+        self.assertEqual(ask("Der Traum fehlt und die Aufstiegsvorteile auch").keys, [])          # ein Wort mitten im Satz und ein Lexikon-Begriff
+        self.assertIn("- „Verstand über Materie“ ist ap_mind (common/ascension_perks/a.txt:1).", self.run_("Text fehlt", title="Verstand über Materie")[1])
+
+    def test_one_name_for_several_objects(self):
+        got = precheck.asked(self.s, self.index, "„Bio-Verarbeitung“ ist leer")
+        self.assertEqual((set(got.keys), set(got.objects), got.above), ({"tr_bio_4", "tr_other_4"}, {"tr_big_dream", "tr_other_4"}, ["tr_big_dream"]))
+        self.assertIn("heißen 2 Objekte", got.notes[0])
+        got = precheck.asked(self.s, self.index, "„Viele Häuser“ ist leer")
+        self.assertEqual(got.objects, [])                                                     # zu viele: nur nennen
+        self.assertIn("heißen 5 Objekte: building_many_0", got.notes[0])
+
+    def test_quoted_sentence_but_nothing_that_only_sounds_alike(self):
+        self.assertEqual(precheck.asked(self.s, self.index, "Da steht „Die Bewohner dieser Welt verlangen sofort mehr Nahrung“").keys, ["long_text"])
+        facts, part = self.run_("Der Text ist nicht verstanden worden und fehlt")
+        self.assertEqual((facts, part), ([], f"{precheck.HEAD}\n\n{precheck.NOTHING}"))
+
+    def test_the_lost_definition_comes_along(self):
+        (fact,), part = self.run_("Text fehlt", title="Verstand über Materie")
+        self.assertIn("Textbefehl [GetMindDesc]", fact)
+        self.assertIn("GetMindDesc (common/scripted_loc/00_loc.txt:1):\n```\n     1  defined_text = {\n     2  \tname =  GetMindDesc", part)
+        self.assertIn("     8  }\n```", part)
+        self.assertNotIn("GetOther", part)
+        self.assertIn("- ap_mind_robot: in der Mod vorhanden (EN/DE)", part)
+        self.assertIn("- ap_mind_human: FEHLT in der Mod. Das Grundspiel hat ihn in einer Datei, die die Mod ersetzt", part)
+
+    def test_effects_nobody_sees(self):
+        (fact,), _ = self.run_("tr_bio_4 Text fehlt")
+        self.assertIn("tr_bio_4 (common/traditions/t.txt:4): Diese Modifikatoren zeigt das Spiel nicht an: slave_happiness = 0.3. In Zeile 7 ersetzt custom_tooltip = EMPTY", fact)
+        self.assertEqual(len(self.run_("tr_big_dream Text fehlt")[0]), 1)                         # das Objekt darüber selbst ist in Ordnung, seine Variante nicht
+        for key in ("tr_other_4", "tr_only_seen", "tr_no_effect"):
+            self.assertEqual(self.run_(f"{key} Text fehlt")[0], [], key)
+        facts, part = self.run_("tr_bio_4 geht nicht", text_issue=False)
+        self.assertEqual(facts, [])
+        self.assertIn("Nebenbei", part)
+
+    def test_variants_belong_together(self):
+        _, part = self.run_("tr_bio_4 Text fehlt")
+        self.assertIn("- tr_bio_4 ist eine Variante (tradition_swap) von tr_big_dream (common/traditions/t.txt:4), gilt, wenn is_undine = yes.", part)
+        self.assertIn("Ihre Beschreibung ist der Text tr_bio_4_delayed (vorhanden: EN/DE)", part)
+        self.assertNotIn("Text tr_big_dream_delayed", part)
+        _, part = self.run_("tr_big_dream Text fehlt")
+        self.assertIn("hat 1 Variante (tradition_swap), die sein Aussehen und seine Wirkung ersetzen können: tr_bio_4 (Zeile 4, gilt, wenn is_undine = yes)", part)
+        self.assertIn("Ihre Beschreibung ist der Text ap_mind_desc", self.run_("ap_mind")[1] + self.run_("x", title="Mind over Matter")[1])
 
 
 class InTheTool(AppCase):
@@ -244,6 +331,17 @@ class InTheTool(AppCase):
                     app._ollama_turn([], "m", None, None, lambda: False)
         self.assertEqual(sent, [app.LONGEST, None])
 
+    def test_the_title_field_counts_too(self):
+        app = self.app
+        loc(Path(app.var_mod.get()), "name", "german", building_depot_1="Großes Raumdepot")
+        app.new_case()
+        app.txt_desc.insert("1.0", "Der Text fehlt")
+        app.report_page.vars["title"].set("Gebäude - Großes Raumdepot, Text fehlt")
+        app.start_bug_search()
+        self.wait(lambda: not app._busy)
+        self.assertIn("## Objekt building_depot_1", app._bug_ctx_text)
+        self.assertIn("„Großes Raumdepot“ ist building_depot_1", app._bug_ctx_text)
+
     def test_a_failure_does_not_stop_the_search(self):
         with mock.patch.object(precheck, "run", side_effect=ValueError("x")):
             self.assertIn("building_depot_1", self.search("building_depot_1 lässt sich nicht bauen"))
@@ -259,6 +357,55 @@ class InTheTool(AppCase):
             self.wait(lambda: app.batch is None)
         app.open_case_file(case.file)
         self.assertNotIn("alte Fundstellen", app._bug_ctx_text)
+
+    def old_case(self):
+        """Offener Fall aus der Zeit vor der Vorprüfung, dazu eine Attrappe für die lokale KI."""
+        app = self.app
+        app._engines, self.asked = (["m"], False), []
+        self.search("building_depot_1 lässt sich nicht bauen")
+        app._bug_ctx_text = "alte Fundstellen"
+        p = mock.patch.object(app, "run_ai", lambda engine, prompt, *a, **k: self.asked.append(prompt))
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_a_single_old_case_is_searched_first(self):
+        app = self.app
+        self.old_case()
+        app.var_terms.set("Raumdock, eigener Begriff")
+        app.analyse_bug("ollama")
+        self.assertEqual((app._busy, self.asked), (True, []))
+        self.wait(lambda: self.asked)
+        self.assertIn(precheck.HEAD, self.asked[0])
+        self.assertNotIn("alte Fundstellen", self.asked[0])
+        self.assertEqual(app.var_terms.get(), "Raumdock, eigener Begriff")
+        app.analyse_bug("ollama")                            # jetzt ist sie da: gleich analysieren
+        self.assertEqual((len(self.asked), app._busy), (2, False))
+
+    def test_without_a_precheck_it_does_not_search_forever(self):
+        self.old_case()
+        with mock.patch.object(precheck, "run", side_effect=ValueError("x")) as run:
+            self.app.analyse_bug("ollama")
+            self.wait(lambda: self.asked)
+            self.assertEqual(run.call_count, 1)
+
+    def test_cancel_other_case_and_other_edition(self):
+        app = self.app
+        self.old_case()
+        app.analyse_bug("ollama")
+        app.cancel()
+        self.assertIsNone(app._then)
+        self.wait(lambda: precheck.HEAD in app._bug_ctx_text)
+        app._bug_ctx_text = "alte Fundstellen"
+        app.analyse_bug("ollama")
+        first = app.case_id()
+        app.new_case()                                       # die Fundstellen kommen in den alten Fall, die Analyse startet nicht im neuen
+        self.wait(lambda: not app._busy)
+        self.assertEqual((self.asked, app._then), ([], None))
+        self.assertIn(precheck.HEAD, json.loads((app.CASES / f"{first}.json").read_text(encoding="utf-8"))["ctx"])
+        app._load_case(app.CASES / f"{first}.json")
+        app._bug_ctx_text, app.report_page.edition = "alte Fundstellen", locate.PUBLIC
+        app.analyse_bug("ollama")
+        self.assertEqual((len(self.asked), app._busy), (1, False))
 
 
 if __name__ == "__main__":

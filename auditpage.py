@@ -14,6 +14,7 @@ import pictures
 import report as rp
 import sweep
 import tables
+import widetable
 from emptyhint import EmptyHint
 from lang import tr
 
@@ -69,6 +70,7 @@ class AuditPage:
         self.tree.pack(side="left", fill="both", expand=True)
         sb.pack(side="left", fill="y")
         tables.Table(self.tree)
+        widetable.Wide(self.tree, app.scale)
         self.hint = EmptyHint(self.tree, self.var_new, self.fill)
         self.tree.tag_configure("group", font=("Segoe UI", 10, "bold"))
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())

@@ -10,6 +10,7 @@ import bugsearch
 import errorlog as el
 import report as rp
 import tables
+import widetable
 from emptyhint import EmptyHint
 from lang import tr
 
@@ -79,6 +80,7 @@ class LogPage:
         self.tree.pack(side="left", fill="both", expand=True)
         sb.pack(side="left", fill="y")
         tables.Table(self.tree)
+        widetable.Wide(self.tree, app.scale)
         self.hint = EmptyHint(self.tree, self.var_new, self.fill)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         self.txt = app._textbox(pan, height=9)

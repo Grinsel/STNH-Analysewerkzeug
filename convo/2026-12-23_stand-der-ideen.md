@@ -142,6 +142,13 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G62 | Vorsortieren mit nummerierten Schritten und klarem Knopf | 1.74.0 |
 | G66 | „Nach dem Spielen“ erklärt bekannte Meldungen | 1.75.0 |
 | G67 | Bluescreen im Absturzbericht erkennen | 1.76.0 |
+| G74 | Bilder der Fehlersuche kommen von selbst in den Bugreport | 1.76.1 |
+| G70 | „Lokal analysieren“ sucht alte Fälle von selbst neu | 1.77.0 |
+| G69 | Strg + A markiert in Tabellen alle sichtbaren Zeilen | 1.78.0 |
+| G68 | Waagerechter Rollbalken in Tabellen | 1.79.0 |
+| G71 | Vorprüfung, Teil 3: Namen aus dem Spiel, verlorene Definition, verdeckte Effekte, Varianten | 1.80.0 |
+| G72 | Entwürfe mit derselben Ursache zusammenlegen | 1.81.0 |
+| G73 | „Vermutlich dasselbe“ nur bei gleicher Event-ID oder gleichem Schlüssel, gleiche Titel unterscheidbar | 1.81.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

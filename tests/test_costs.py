@@ -10,6 +10,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import costs  # noqa: E402
 import gui  # noqa: E402
+import precheck  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 CAUSE = "### Ursache\nZeile 1 in common/a.txt\n### Lösung\nx\n### Discord (English)\nEnglish"
@@ -70,7 +71,7 @@ class Asking(AppCase):
             p.start()
             self.addCleanup(p.stop)
         app.txt_desc.insert("1.0", "foo_bar_x hat den falschen Namen")
-        app._bug_ctx_text = "## Skript\ncommon/a.txt Zeile 1"
+        app._bug_ctx_text = f"{precheck.HEAD}\n## Skript\ncommon/a.txt Zeile 1"
         self.asked = []
 
     def reply(self, who, prompt):

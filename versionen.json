@@ -1,5 +1,105 @@
 [
  {
+  "version": "1.81.1",
+  "datum": "25.12.2026",
+  "de": [
+   "Entwürfe vorsortieren: „vermutlich dasselbe wie“ steht nur noch da, wenn beide Entwürfe dieselbe Event-ID oder denselben Schlüssel nennen.",
+   "Haben zwei Fälle denselben Titel, steht in den Listen die Event-ID oder der Schlüssel dahinter."
+  ],
+  "en": [
+   "Presort drafts: \"probably the same as\" now only appears if both drafts name the same event ID or the same key.",
+   "If two cases have the same title, the lists show the event ID or key behind it."
+  ],
+  "fi": [
+   "Esilajittele luonnokset: \"luultavasti sama kuin\" näkyy enää vain, jos molemmat luonnokset nimeävät saman tapahtumatunnuksen tai avaimen.",
+   "Jos kahdella tapauksella on sama otsikko, luetteloissa näkyy sen perässä tapahtumatunnus tai avain."
+  ]
+ },
+ {
+  "version": "1.81.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Mehrere Entwürfe mit derselben Ursache lassen sich in „Meldungen“ zu einem zusammenlegen, mit Vorschau. Nichts geht verloren: Die anderen kommen unverändert ins Archiv und verweisen auf den Hauptfall."
+  ],
+  "en": [
+   "Several drafts with the same cause can be merged into one under \"Reports\", with a preview. Nothing is lost: the others go to the archive unchanged and point to the main case."
+  ],
+  "fi": [
+   "Useita saman syyn luonnoksia voi yhdistää yhdeksi, esikatselun kanssa. Mitään ei katoa: muut siirtyvät muuttumattomina arkistoon ja viittaavat päätapaukseen."
+  ]
+ },
+ {
+  "version": "1.80.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Die Vorprüfung versteht jetzt Namen aus dem Spiel: Steht im Titel oder in Anführungszeichen „Verstand über Materie“, findet sie den Schlüssel dazu. Findet sie keinen, zeigt sie keine unpassenden Texte mehr.",
+   "Fehlt ein Textbefehl, weil die Mod eine Datei ersetzt, steht seine Definition aus dem Grundspiel dabei und ob es die Texte dazu noch gibt.",
+   "Traditionen und Aufstiegsvorteile: Die Vorprüfung meldet Effekte, die der Spieler nicht sieht, und zeigt Varianten zusammen mit ihrem Objekt."
+  ],
+  "en": [
+   "The pre-check now understands names from the game: if the title or quotation marks contain \"Mind over Matter\", it finds the key. If it finds none, it no longer shows unrelated texts.",
+   "If a text command is missing because the mod replaces a file, its definition from the base game is included, and whether its texts still exist.",
+   "Traditions and ascension perks: the pre-check reports effects the player cannot see, and shows variants together with their object."
+  ],
+  "fi": [
+   "Esitarkistus ymmärtää nyt pelin nimiä: jos otsikossa tai lainausmerkeissä on \"Mind over Matter\", se löytää avaimen. Jos avainta ei löydy, se ei enää näytä asiaan kuulumattomia tekstejä.",
+   "Jos tekstikomento puuttuu, koska modi korvaa tiedoston, mukana on sen määritelmä peruspelistä ja tieto siitä, ovatko sen tekstit vielä olemassa.",
+   "Perinteet ja ylösnousemusedut: esitarkistus ilmoittaa vaikutuksista, joita pelaaja ei näe, ja näyttää muunnelmat yhdessä kohteensa kanssa."
+  ]
+ },
+ {
+  "version": "1.79.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Tabellen haben unten einen Rollbalken, wenn eine Spalte nicht ganz hineinpasst, zum Beispiel „Grund“ in „Entwürfe vorsortieren“. Er ist nur zu sehen, wenn es etwas zu rollen gibt."
+  ],
+  "en": [
+   "Tables have a scroll bar at the bottom when a column does not fit completely, for example \"Reason\" in \"Presort drafts\". It only shows when there is something to scroll."
+  ],
+  "fi": [
+   "Taulukoissa on alareunassa vierityspalkki, kun sarake ei mahdu kokonaan, esimerkiksi \"Syy\" kohdassa \"Esilajittele luonnokset\". Se näkyy vain, kun on vieritettävää."
+  ]
+ },
+ {
+  "version": "1.78.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Strg + A markiert in Tabellen alle sichtbaren Zeilen, überall, wo man mehrere markieren kann. In „Entwürfe vorsortieren“ geht das gleich nach dem Öffnen."
+  ],
+  "en": [
+   "Ctrl + A selects all visible rows in tables, wherever several can be selected. In \"Pre-sort drafts\" it works right after opening."
+  ],
+  "fi": [
+   "Ctrl + A valitsee taulukoissa kaikki näkyvät rivit, missä useita voi valita. \"Luonnosten esilajittelussa\" se toimii heti avaamisen jälkeen."
+  ]
+ },
+ {
+  "version": "1.77.0",
+  "datum": "25.12.2026",
+  "de": [
+   "„Lokal analysieren“ sucht bei einem älteren Fall von selbst neu, wenn in den Fundstellen die Vorprüfung fehlt, und analysiert dann. Eigene Suchbegriffe bleiben."
+  ],
+  "en": [
+   "\"Analyse locally\" searches again by itself for an older case if the pre-check is missing from the findings, and then analyses. Your own search terms are kept."
+  ],
+  "fi": [
+   "\"Analysoi paikallisesti\" hakee vanhemman tapauksen itse uudelleen, jos löydöksistä puuttuu esitarkistus, ja analysoi sitten. Omat hakusanat säilyvät."
+  ]
+ },
+ {
+  "version": "1.76.1",
+  "datum": "25.12.2026",
+  "de": [
+   "Bugreport: Bilder aus der Fehlersuche stehen jetzt von selbst unter „Screenshots“, solange dort noch nie eines war. Entferntes kommt nicht wieder."
+  ],
+  "en": [
+   "Bug report: pictures from the bug search now appear under \"Screenshots\" by themselves, as long as there has never been one there. Removed ones do not come back."
+  ],
+  "fi": [
+   "Virheraportti: virheenhaun kuvat ilmestyvät nyt itsestään kohtaan \"Kuvakaappaukset\", jos siellä ei ole vielä ollut yhtään. Poistetut eivät palaa."
+  ]
+ },
+ {
   "version": "1.76.0",
   "datum": "25.12.2026",
   "de": [

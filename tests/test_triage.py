@@ -32,7 +32,7 @@ E5 | riesig | nur lokal | falsche Größe | -
 E6 | klein | irgendwie | falscher Weg | -""", list("abcdef"))
         self.assertEqual({k: (v["size"], v["way"]) for k, v in got.items()},
                          {"a": ("klein", LOCAL), "b": ("groß", CLAUDE), "c": ("mittel", CHECKED), "d": ("unklar", "")})
-        self.assertEqual((got["b"]["same"], got["c"]["same"], got["a"]["same"]), (["c"], ["b"], []))
+        self.assertNotIn("same", got["b"])                   # so antworteten Modelle vor 1.81.1, das zählt nicht mehr
         self.assertEqual(got["a"]["why"], "fehlt: „Energy“")
         self.assertEqual(triage.read("Das kann ich nicht.", ["a"]), {})
 
@@ -51,7 +51,7 @@ E6 | klein | irgendwie | falscher Weg | -""", list("abcdef"))
 
     def test_unknown_values_in_a_case(self):
         for bad in (None, 5, "x", [], {"size": "riesig", "way": 3, "same": "abc"}):
-            self.assertEqual(cases.triage_of(bad), {"size": "", "way": "", "wait": "", "why": "", "same": ()})
+            self.assertEqual(cases.triage_of(bad), {"size": "", "way": "", "wait": "", "why": ""})
 
 
 class Window(AppCase):
@@ -139,7 +139,6 @@ class Window(AppCase):
         self.assertEqual(self.log, [("lokal", "vorsortieren")])                              # alle vier in einer Anfrage
         a, b, c, d = range(4)                                                                 # älteste zuerst
         self.assertEqual([self.saved(x)["triage"].get("way", "") for x in (a, b, c, d)], [LOCAL, CHECKED, CLAUDE, ""])
-        self.assertEqual(self.saved(c)["triage"]["same"], [self.ids[a]])
         self.assertEqual([win.on[self.ids[x]] for x in (a, b, c, d)], [True, True, True, False])
         self.assertIn("höchstens 2 Anfragen an Claude", win.var_sum.get())
         self.assertEqual((app.case_id(create=False), app.has_content()), ("", False))         # es entsteht kein leerer Fall
@@ -309,6 +308,34 @@ class Window(AppCase):
         self.assertEqual(win.ways()[self.ids[2]], LOCAL)
         self.assertEqual((self.saved(0)["triage"], self.saved(2)["triage"]), ({"way": CLAUDE}, {"way": LOCAL}))
         self.assertIn("Fehler 0", self.saved(0)["desc"])
+
+    def test_ctrl_a_right_after_opening(self):
+        w = self.open()
+        self.assertTrue(w.bind("<Control-a>"))
+        w.tree.table.mark_all()
+        self.assertEqual(set(w.tree.selection()), set(self.ids))
+
+    def test_the_same_only_with_the_same_key(self):
+        app, ids = self.app, []
+        for text in ("Eingehende Übertragung\nSTH_policy.999 ohne Bild", "Eingehende Übertragung\nsth_start.1001 ohne Bild", "Etwas anderes\nsth_start.1001 ohne Bild"):
+            app.new_case()
+            app.txt_desc.insert("1.0", text)
+            app.save_case()
+            ids.append(app.case_id())
+        cases.write_fields(app.CASES / f"{ids[0]}.json", triage={"size": "klein", "way": LOCAL, "same": [ids[1]]})       # was die KI früher meinte
+        app.refresh_cases()
+        w = self.open(ids)
+        why = [w.tree.set(i, "why") for i in ids]
+        self.assertEqual(why[0], "")
+        self.assertIn("vermutlich dasselbe wie: Etwas anderes", why[1])
+        self.assertIn("Eingehende Übertragung · sth_start.1001", why[2])
+        want = ["Eingehende Übertragung · STH_policy.999", "Eingehende Übertragung · sth_start.1001", "Etwas anderes"]
+        self.assertEqual([w.tree.set(i, "title") for i in ids], want)
+        page = app.cases_page
+        self.assertEqual([page.tree.set(i, "title").split("   ")[0] for i in ids], want)
+        self.assertTrue(any("· STH_policy.999" in v for v in app.cmb_cases.cget("values")))
+        self.assertEqual(self.app.known.read(app.CASES / f"{ids[0]}.json").title, "Eingehende Übertragung")
+        self.assertNotIn("GLEICH", triage.prompt([]))
 
     def test_sorting_by_the_tick(self):
         win = self.open()

@@ -76,13 +76,14 @@ import textfind
 import touch
 import triage
 import textpage
+import widetable
 import winhelp
 from emptyhint import EmptyHint
 from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.76.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.81.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -513,6 +514,8 @@ class App(tk.Tk):
         self._apart = False                                                  # läuft gerade eine Anfrage ohne Fall?
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
+        self._then = None                                                    # was nach der laufenden Suche von selbst weitergeht: (Fall, Aufruf)
+        self._merged, self._merged_into = [], {}                             # zusammengelegt: was hier aufging, worin dieser Fall aufging (merge.py)
         self._auto_terms = ""                                                # Suchbegriffe, wie sie das Werkzeug zuletzt gebildet hat
         self.bug_hits: list[bugsearch.Hit] = []
         self.ai_target: tk.Text | None = None
@@ -949,7 +952,8 @@ class App(tk.Tk):
         self.texts.append(t)
         return t
 
-    def _tree(self, parent, cols, sort: bool = True) -> ttk.Treeview:
+    def _tree(self, parent, cols, sort: bool = True, wide: bool = True) -> ttk.Treeview:
+        """wide=False: ohne waagerechten Rollbalken, die Spalten schrumpfen mit dem Fenster."""
         frame = ttk.Frame(parent)
         tree = ttk.Treeview(frame, columns=[c[0] for c in cols], show="headings", selectmode="extended")
         for cid, title, width, stretch in cols:
@@ -962,6 +966,8 @@ class App(tk.Tk):
         sb.pack(side="left", fill="y")
         frame.pack(fill="both", expand=True)
         tables.Table(tree, sort)
+        if wide:
+            widetable.Wide(tree, self.scale)
         return tree
 
     @staticmethod
@@ -1509,7 +1515,7 @@ class App(tk.Tk):
         state = "disabled" if busy else "normal"
         for b in (self.btn_scan, self.btn_local, self.btn_claude, self.btn_bugsearch,
                   self.btn_bug_local, self.btn_bug_claude, self.btn_clip, self.btn_read_img, self.btn_saves,
-                  self.btn_ask, self.btn_similar, *([self.cases_page.btn, self.cases_page.btn_many_local, self.cases_page.btn_many_claude] if hasattr(self, "cases_page") else []),
+                  self.btn_ask, self.btn_similar, *([self.cases_page.btn, self.cases_page.btn_many_local, self.cases_page.btn_many_claude, self.cases_page.btn_merge] if hasattr(self, "cases_page") else []),
                   *([self.audit_page.btn, self.audit_page.btn_pics, self.audit_page.btn_case] if hasattr(self, "audit_page") else []),
                   *([self.log_page.btn, self.log_page.btn_case] if hasattr(self, "log_page") else []),
                   *([self.news_page.btn] if hasattr(self, "news_page") else []),
@@ -1531,7 +1537,7 @@ class App(tk.Tk):
 
     def cancel(self):
         """Laufende KI-Anfrage stoppen; die Oberfläche wird in jedem Fall wieder freigegeben."""
-        self._cancel, self._run = True, None
+        self._cancel, self._run, self._then = True, None, None
         for closer in (lambda: self._sock and self._sock.shutdown(socket.SHUT_RDWR), lambda: self._proc and self._proc.kill()):
             try:
                 closer()
@@ -1555,6 +1561,9 @@ class App(tk.Tk):
                 self.var_info.set("Den Fall dazu gibt es nicht mehr. Das Ergebnis ist verworfen.")
                 return
             getattr(self, f"_on_{kind}")(data)
+        then, self._then = (self._then, None) if kind == "bug_done" else (None, self._then)
+        if then and then[0] == case and not place.other and not self._busy:
+            self.after_idle(then[1])
         if place.other:
             self.var_info.set(f"{self.var_info.get()} · Gehört zum Fall „{place.other[:60]}“ und ist dort gespeichert.")
 
@@ -1571,7 +1580,7 @@ class App(tk.Tk):
     def _on_error(self, msg):
         self.activity.note("FEHLER", msg)
         self.journal.error(self._ai_of or getattr(self, "_case_id", ""), msg)
-        self._ai_of = ""
+        self._ai_of, self._then = "", None
         self._set_busy(False, msg)
         if self.batch:
             self.batch.fail(msg)
@@ -2203,6 +2212,7 @@ class App(tk.Tk):
         named = "\n".join((desc, self.var_terms.get(), self.var_task.get()))    # Schlüssel zählen auch im Auftrag
         event_ids = bugsearch.find_event_ids(named)
         task_text = self.var_task.get()
+        case_title = self.report_page.vars["title"].get().strip()
         found = [t for t in bugsearch.extract_terms(desc) if t.lower() not in {e.lower() for e in event_ids}]
         if self.var_terms.get() == self._auto_terms or {t.lower() for t in manual} == {t.lower() for t in found}:
             manual = []                                       # nicht von Hand geändert: neu bilden, der Auftrag kann neu sein
@@ -2237,6 +2247,13 @@ class App(tk.Tk):
                 keys = chain.resolve_keys(s, named)          # exakt genannte Schlüssel, Schreibweise egal
                 known = {k.lower() for k in keys}
                 dbg = keys + [k for k in dbg if k.lower() not in known]
+                got = precheck.Asked()                       # Namen aus dem Spiel und Varianten; ein Fehler hier darf die Suche nicht verhindern
+                try:
+                    got = precheck.asked(s, self.index, named, case_title)
+                except Exception as exc:  # noqa: BLE001
+                    self.q.put(("info", f"Vorprüfung nicht möglich: {exc}"))
+                varied = {k.lower() for k in got.swaps}      # eine Variante ist kein eigenes Objekt
+                dbg = list(dict.fromkeys([k for k in dbg if k.lower() not in varied or k in s.defs] + got.objects))[:8]
                 self.q.put(("info", "Verfolge Auslösekette …"))
                 ch_hits, ch_part, ch_facts, ch_events = chain.search_chain(s, dbg)
                 obj_hits, obj_part, obj_facts = s.search_objects(dbg)
@@ -2267,7 +2284,7 @@ class App(tk.Tk):
                 facts = bugsearch.compare_with_screen(desc, entries) + obj_facts
                 pre_part = ""                         # ein Fehler hier darf die Suche nicht verhindern
                 try:
-                    pre_facts, pre_part = precheck.run(s, self.index, dbg, [h.key for h in ev_hits if h.art == "Text"], [h.key for h in loc_hits if h.art == "Text"],
+                    pre_facts, pre_part = precheck.run(s, self.index, dbg, [h.key for h in ev_hits if h.art == "Text"], got,
                                                        named, chain.is_text_issue(desc, task_text), game, lambda m: self.q.put(("info", m)))
                     facts = pre_facts + facts
                 except Exception as exc:  # noqa: BLE001
@@ -2400,9 +2417,10 @@ class App(tk.Tk):
             f"**Version:** {self.version}" if self.version else "",
         ]).strip()
 
-    def analyse_bug(self, engine: str, review: str | None = None, ready: bool = False):
+    def analyse_bug(self, engine: str, review: str | None = None, ready: bool = False, searched: bool = False):
         """review: Prüfer, None = wie eingestellt, leer = ohne Gegenprüfung.
-        ready: Die lokale Analyse gibt es schon, nur Claudes Prüfung fehlt noch, weil das Kontingent leer war."""
+        ready: Die lokale Analyse gibt es schon, nur Claudes Prüfung fehlt noch, weil das Kontingent leer war.
+        searched: Gerade wurde neu gesucht. Fehlt die Vorprüfung trotzdem, geht es ohne sie weiter."""
         desc = self.txt_desc.get("1.0", "end").strip()
         if not desc:
             self.notice("Fehlersuche", "Bitte zuerst den Fehler beschreiben.")
@@ -2428,6 +2446,12 @@ class App(tk.Tk):
         if engine == "ollama" and no_local:
             self.notice("Fehlersuche", "Es ist kein lokales Modell da. Läuft Ollama? Mit Claude geht die Analyse auch ohne.")
             return
+        if engine == "ollama" and not self.batch and not searched and precheck.HEAD not in self._bug_ctx_text and self.report_page.edition in ("", self.edition):
+            self.start_bug_search()                          # Fall aus der Zeit vor der Vorprüfung; ein Suchlauf der Reihe steht in batch.py
+            if self._busy:
+                self._then = (self.case_id(), lambda: self.analyse_bug(engine, review, ready, searched=True))
+                self.var_info.set("Den Fundstellen fehlt die Vorprüfung: Es wird neu gesucht, danach beginnt die Analyse.")
+                return
         no_check = "Ohne Gegenprüfung: Es ist kein lokales Modell da. Soll geprüft werden, wähle als Prüfer Claude." if engine == "claude" and review_on and rev_engine == "ollama" and no_local else ""
         review_on = review_on and not no_check
         if engine != "copy" and not self.batch and not self.may_ask(engine, self.paid_requests(engine, review_on, rev_engine, auto, rounds)):
@@ -3202,6 +3226,8 @@ class App(tk.Tk):
 
     def refresh_cases(self):
         self.CASES.mkdir(exist_ok=True)
+        self.known_cases = self.known.all()
+        self.same_title = cases.suffixes(self.known_cases)
         # zuletzt bearbeitete Fälle oben; angezeigt werden Anlage- und Änderungszeit
         old, i = getattr(self, "_case_files", []), self.cmb_cases.current()
         chosen = old[i].stem if 0 <= i < len(old) else ""     # in der Liste gewählt, vielleicht noch nicht geladen
@@ -3215,7 +3241,7 @@ class App(tk.Tk):
             last = time.strftime("%d.%m. %H:%M", time.localtime(f.stat().st_mtime))
             if c := self.known.read(f):
                 vals.append((f"[{tr(c.status)}] " if c.status else "") + tr("zuletzt") + f" {last} · " + tr("angelegt")
-                            + f" {made} · {c.title[:60]}" + (f"  [{c.verdict}]" if c.verdict else "")
+                            + f" {made} · {self.label(c, 60)}" + (f"  [{c.verdict}]" if c.verdict else "")
                             + ("   ◀ " + tr("aktuell") if f.stem == cur else ""))
             else:
                 vals.append(tr("zuletzt") + f" {last} · " + tr("angelegt") + f" {made}")
@@ -3227,7 +3253,10 @@ class App(tk.Tk):
             self.cmb_cases.current(ids.index(show))
         else:
             self.cmb_cases.set("")
-        self.known_cases = self.known.all()
+
+    def label(self, c: cases.Case, limit: int = 200) -> str:
+        """Titel für eine Liste. Heißen zwei Fälle gleich, steht dahinter, worum es geht."""
+        return c.title[:limit] + self.same_title.get(c.id, "")
 
     def show_earlier(self) -> str:
         """Hinweis unter der Fallliste, wenn es zu diesem Event oder Schlüssel schon einen Fall gibt."""
@@ -3312,6 +3341,7 @@ class App(tk.Tk):
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
              "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto, "suggestion": self._to_suggestion, "triage": self._triage,
+             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into)) if v},
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
 
@@ -3347,7 +3377,9 @@ class App(tk.Tk):
             f = Path(shutil.move(str(f), str(self.CASES / f.name)))
         self._load_case(f)
         self.main.select(self.page_rep)
-        if back:
+        if back and self._merged_into:
+            self.var_info.set(f"Fall aus dem Archiv zurückgeholt. Sein Inhalt steht auch in „{self._merged_into.get('title', '')}“.")
+        elif back:
             self.var_info.set("Fall aus dem Archiv zurückgeholt und geladen.")
 
     def _load_case(self, f: Path):
@@ -3357,6 +3389,8 @@ class App(tk.Tk):
             self._fill_case(f)
         finally:
             self._loading = False
+        if self.main.select() == str(self.page_rep):          # der Reiter ist schon offen, er wechselt also nicht mehr
+            self.report_page.bring_shots()
 
     def _fill_case(self, f: Path):
         d = json.loads(f.read_text(encoding="utf-8"))
@@ -3396,6 +3430,7 @@ class App(tk.Tk):
         self._log_ids, self._retested, self._auto = d.get("log_ids", {}), d.get("retested", ""), d.get("auto", "")
         self._to_suggestion = d.get("suggestion", "")
         self._triage = d["triage"] if isinstance(d.get("triage"), dict) else {}
+        self._merged, self._merged_into = d.get("merged") or [], d["merged_into"] if isinstance(d.get("merged_into"), dict) else {}
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
         self.bug_tree.delete(*self.bug_tree.get_children())
         for n, h in enumerate(self.bug_hits):
@@ -3477,7 +3512,7 @@ class App(tk.Tk):
             link = r.link if cases.DISCORD_LINK.fullmatch(r.link) else saved.link        # gerade eingetippter Link zählt schon
             title = r.vars["title"].get().strip() or saved.title
             now = dataclasses.replace(saved, title=title, status=r.status or saved.status, link=link)
-            if messagebox.askyesno("Fall verwerfen", cases.delete_question([now]), icon="warning", default="no"):
+            if messagebox.askyesno("Fall verwerfen", cases.delete_question([now], more=self.same_title), icon="warning", default="no"):
                 self.delete_cases([now])
             return
         if not self.has_content():
@@ -3542,6 +3577,7 @@ class App(tk.Tk):
         self._save_text, self._save_facts, self._save_states = "", [], None
         self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
         self._to_suggestion, self._triage = "", {}
+        self._merged, self._merged_into = [], {}
         self._show_saves()
         self.deps_page.set_events([])
         self.check_mod_version()
@@ -4007,6 +4043,7 @@ class App(tk.Tk):
             self.check_mod_version()
             self.report_page.fill_auto()
             self.report_page.refresh_logs()
+            self.report_page.bring_shots()
             self.report_page.preview()
         if hasattr(self, "testmod_page"):
             self.testmod_page.refresh()

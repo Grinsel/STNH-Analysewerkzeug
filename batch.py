@@ -40,11 +40,11 @@ def split(chosen: list[cs.Case], engine: str, edition: str) -> tuple[list[cs.Cas
     return todo, skipped
 
 
-def question(todo: list[cs.Case], skipped: list, check: int = 0) -> str:
+def question(todo: list[cs.Case], skipped: list, check: int = 0, more: dict[str, str] | None = None) -> str:
     """Rückfrage vor Claude: Anzahl und Titel. check: Claude prüft nur, höchstens so oft je Entwurf."""
     one = len(todo) == 1
     lines = [("1 Entwurf lokal analysieren und Claude prüfen lassen?" if one else f"{len(todo)} Entwürfe lokal analysieren und Claude prüfen lassen?") if check else
-             "1 Entwurf von Claude analysieren lassen?" if one else f"{len(todo)} Entwürfe nacheinander von Claude analysieren lassen?", ""] + [f"• {c.day} – {c.title[:70]}" for c in todo[:10]]
+             "1 Entwurf von Claude analysieren lassen?" if one else f"{len(todo)} Entwürfe nacheinander von Claude analysieren lassen?", ""] + [f"• {c.day} – {c.title[:70]}{(more or {}).get(c.id, '')}" for c in todo[:10]]
     lines += [cs.more_cases(len(todo) - 10)] if len(todo) > 10 else []
     lines += ["", (costs.text(1) if check * len(todo) == 1 else costs.text(check * len(todo))) if check else
               "Je Entwurf geht eine Anfrage an Claude, ohne Gegenprüfung. Das kostet Kontingent."]
@@ -111,9 +111,9 @@ class Batch(tk.Toplevel):
         self.lbl_now.pack(side="left")
         self.list = app._tree(f, (("title", "Titel", 460, True), ("result", "Ergebnis", 230, True)), sort=False)
         for c in todo:
-            self.list.insert("", "end", iid=c.id, values=(c.title, ""))
+            self.list.insert("", "end", iid=c.id, values=(app.label(c), ""))
         for c, why in skipped:
-            self.list.insert("", "end", values=(c.title, tr("übersprungen") + ": " + tr(why)))
+            self.list.insert("", "end", values=(app.label(c), tr("übersprungen") + ": " + tr(why)))
         app.apply_theme()
         self.protocol("WM_DELETE_WINDOW", self.halt)
         self._keep()
@@ -203,7 +203,7 @@ class Batch(tk.Toplevel):
             self._wait(c, cs.WAITS[0] if ready else cs.WAITS[1])
             self.bar.configure(value=self.pos + 1)
             return
-        self.var_head.set(f"Entwurf {self.pos + 1} von {len(self.todo)}: {c.title[:80]}")
+        self.var_head.set(f"Entwurf {self.pos + 1} von {len(self.todo)}: {self.app.label(c, 80)}")
         self.list.set(c.id, "result", tr("läuft …"))
         self.list.see(c.id)
         self.app._load_case(c.file)

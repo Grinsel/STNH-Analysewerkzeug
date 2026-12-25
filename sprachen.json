@@ -5911,10 +5911,6 @@
   "en": "3. Analyse",
   "fi": "3. Analysoi"
  },
- "Klick auf ☑ wählt ab oder an. Weg ändern: Zeilen markieren, dann rechts wählen.": {
-  "en": "Click ☑ to leave out or include. Change the route: select rows, then choose on the right.",
-  "fi": "Napsauta ☑ jättääksesi pois tai ottaaksesi mukaan. Muuta reittiä: valitse rivit, sitten oikealta."
- },
  "▶ Entwürfe jetzt analysieren": {
   "en": "▶ Analyse drafts now",
   "fi": "▶ Analysoi luonnokset nyt"
@@ -6026,5 +6022,113 @@
  "Diese Meldung kennt das Werkzeug nicht. Sie steht so da, wie das Spiel sie geschrieben hat.": {
   "en": "The tool does not know this message. It is shown as the game wrote it.",
   "fi": "Työkalu ei tunne tätä viestiä. Se on sellaisena kuin peli sen kirjoitti."
+ },
+ "1 Bild aus der Fehlersuche übernommen. ✕ nimmt es nur aus dem Bericht.": {
+  "en": "1 picture taken over from the bug search. ✕ only removes it from the report.",
+  "fi": "1 kuva otettu virheenhausta. ✕ poistaa sen vain raportista."
+ },
+ "{} Bilder aus der Fehlersuche übernommen. ✕ nimmt sie nur aus dem Bericht.": {
+  "en": "{} pictures taken over from the bug search. ✕ only removes them from the report.",
+  "fi": "{} kuvaa otettu virheenhausta. ✕ poistaa ne vain raportista."
+ },
+ "Den Fundstellen fehlt die Vorprüfung: Es wird neu gesucht, danach beginnt die Analyse.": {
+  "en": "The findings lack the pre-check: searching again, then the analysis starts.",
+  "fi": "Löydöksistä puuttuu esitarkistus: haetaan uudelleen, sitten analyysi alkaa."
+ },
+ "Klick auf ☑ wählt ab oder an. Weg ändern: Zeilen markieren (Strg + A: alle), dann rechts wählen.": {
+  "en": "Click ☑ to leave out or include. Change the route: select rows (Ctrl + A: all), then choose on the right.",
+  "fi": "Napsauta ☑ jättääksesi pois tai ottaaksesi mukaan. Muuta reittiä: valitse rivit (Ctrl + A: kaikki), sitten oikealta."
+ },
+ "⧉ Zusammenlegen …": {
+  "en": "⧉ Merge …",
+  "fi": "⧉ Yhdistä …"
+ },
+ "Zusammenlegen …": {
+  "en": "Merge …",
+  "fi": "Yhdistä …"
+ },
+ "Zusammenlegen": {
+  "en": "Merge",
+  "fi": "Yhdistä"
+ },
+ "Entwürfe zusammenlegen": {
+  "en": "Merge drafts",
+  "fi": "Yhdistä luonnokset"
+ },
+ "Hauptfall": {
+  "en": "Main case",
+  "fi": "Päätapaus"
+ },
+ "Er behält Titel und Bericht. Von den anderen kommt dazu, was dort noch nicht steht. Sie selbst kommen unverändert ins Archiv.": {
+  "en": "It keeps its title and report. From the others, whatever is not there yet is added. They themselves go to the archive unchanged.",
+  "fi": "Se säilyttää otsikkonsa ja raporttinsa. Muista lisätään se, mitä siinä ei vielä ole. Ne itse siirtyvät muuttumattomina arkistoon."
+ },
+ "So sieht er danach aus": {
+  "en": "What it will look like",
+  "fi": "Miltä se sen jälkeen näyttää"
+ },
+ "BESCHREIBUNG": {
+  "en": "DESCRIPTION",
+  "fi": "KUVAUS"
+ },
+ "AUFTRAG AN DIE KI": {
+  "en": "TASK FOR THE AI",
+  "fi": "TEHTÄVÄ TEKOÄLYLLE"
+ },
+ "BUGREPORT": {
+  "en": "BUG REPORT",
+  "fi": "VIRHERAPORTTI"
+ },
+ "ANHÄNGE (+ = kommt dazu)": {
+  "en": "ATTACHMENTS (+ = will be added)",
+  "fi": "LIITTEET (+ = lisätään)"
+ },
+ "INS ARCHIV": {
+  "en": "TO THE ARCHIVE",
+  "fi": "ARKISTOON"
+ },
+ "Bilder in der Fehlersuche": {
+  "en": "Pictures in the bug search",
+  "fi": "Kuvat virheenhaussa"
+ },
+ "Dateien": {
+  "en": "Files",
+  "fi": "Tiedostot"
+ },
+ "Zusammenlegen geht nur mit Entwürfen. Gemeldete Fälle, Vorschläge und Archiviertes bitte nicht mit markieren.": {
+  "en": "Only drafts can be merged. Please do not select reported cases, suggestions or archived ones.",
+  "fi": "Vain luonnoksia voi yhdistää. Älä valitse ilmoitettuja tapauksia, ehdotuksia tai arkistoituja."
+ },
+ "Bitte mindestens zwei Entwürfe markieren, zum Beispiel mit Strg + Klick.": {
+  "en": "Please select at least two drafts, for example with Ctrl + click.",
+  "fi": "Valitse vähintään kaksi luonnosta, esimerkiksi Ctrl + napsautus."
+ },
+ "Die markierten Entwürfe gehören zu verschiedenen Fassungen der Mod (Beta und öffentlich).": {
+  "en": "The selected drafts belong to different editions of the mod (beta and public).",
+  "fi": "Valitut luonnokset kuuluvat modin eri versioihin (beta ja julkinen)."
+ },
+ "Einen der Entwürfe gibt es nicht mehr. Bitte schließen und neu markieren.": {
+  "en": "One of the drafts no longer exists. Please close and select again.",
+  "fi": "Yhtä luonnoksista ei enää ole. Sulje ja valitse uudelleen."
+ },
+ "{} Entwürfe zusammengelegt. Bitte den Hauptfall neu suchen und analysieren, „Lokal analysieren“ macht beides. Die anderen liegen im Archiv.": {
+  "en": "{} drafts merged. Please search and analyse the main case again, \"Analyse locally\" does both. The others are in the archive.",
+  "fi": "{} luonnosta yhdistetty. Hae ja analysoi päätapaus uudelleen, \"Analysoi paikallisesti\" tekee molemmat. Muut ovat arkistossa."
+ },
+ "Nichts geändert, ein Fall ließ sich nicht lesen: {}": {
+  "en": "Nothing changed, a case could not be read: {}",
+  "fi": "Mitään ei muutettu, tapausta ei voitu lukea: {}"
+ },
+ "Nichts geändert, diese Anhänge ließen sich nicht kopieren: {}": {
+  "en": "Nothing changed, these attachments could not be copied: {}",
+  "fi": "Mitään ei muutettu, näitä liitteitä ei voitu kopioida: {}"
+ },
+ "Nichts geändert, der Hauptfall ließ sich nicht speichern: {}": {
+  "en": "Nothing changed, the main case could not be saved: {}",
+  "fi": "Mitään ei muutettu, päätapausta ei voitu tallentaa: {}"
+ },
+ "Fall aus dem Archiv zurückgeholt. Sein Inhalt steht auch in „{}“.": {
+  "en": "Case brought back from the archive. Its content is also in \"{}\".",
+  "fi": "Tapaus palautettu arkistosta. Sen sisältö on myös kohdassa \"{}\"."
  }
 }

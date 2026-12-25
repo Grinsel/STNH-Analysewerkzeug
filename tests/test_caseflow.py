@@ -10,6 +10,7 @@ from unittest import mock
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import gui  # noqa: E402
+import precheck  # noqa: E402
 import pages  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -95,7 +96,7 @@ class Flow(AppCase):
     # ---------- Antworten ----------
     def start(self, engine="ollama"):
         a, app = self.case("Fall A foo_bar_x falsch"), self.app
-        app._bug_ctx_text = "## Skript\ncommon/a.txt"
+        app._bug_ctx_text = f"{precheck.HEAD}\n## Skript\ncommon/a.txt"
         app.analyse_bug(engine)
         self.wait(self.asked.is_set)
         return a

@@ -1,7 +1,7 @@
 # Dreizehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel)
-Ergebnis: –
+Status: offen (wartet auf Spock: Pull Requests 86 bis 92 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Ergebnis: Bilder im Bugreport (G74) sind 1.76.1. Alte Fälle neu suchen (G70) ist 1.77.0. Strg + A (G69) ist 1.78.0. Rollbalken (G68) ist 1.79.0. Vorprüfung, Teil 3 (G71) ist 1.80.0. Zusammenlegen (G72) ist 1.81.0. „Vermutlich dasselbe“ (G73) ist 1.81.1.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -61,3 +61,76 @@ Anlass sind die beiden Entwürfe, die mit 1.76.0 „unklar“ blieben.
 - Die anderen Fälle kommen unverändert ins Archiv, mit einem Verweis auf den Hauptfall. So lässt sich alles zurückholen.
 
 **Danach bitte anhalten.** Am Ende bitte wieder die kurze Testliste.
+
+## 2026-12-25 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.76.0) auf.
+
+**1. G74 Bilder im Bugreport, Version 1.76.1:**
+
+- Beim Öffnen des Reiters „Bugreport“ kommen die Bilder der Fehlersuche von selbst unter „Screenshots“, wenn dort noch nie eines war. Unten links steht, wie viele es sind.
+- Der Fall merkt sich, dass die Liste schon einmal gefüllt war. Entferntes kommt deshalb nicht wieder, auch nicht nach dem Neustart oder nach „Leeren“.
+- Gemeldete Fälle bleiben, wie sie sind. Bei älteren Entwürfen mit leerer Liste weiß das Werkzeug nicht, ob jemand sie geleert hat. Dort kommen die Bilder einmal hinein.
+- Bilder, die du danach in der Fehlersuche anhängst, holst du wie bisher mit „Aus Fehlersuche“.
+**2. G70 Alten Fall von selbst neu suchen, Version 1.77.0:**
+
+- Fehlt in den Fundstellen die Vorprüfung, sucht „Lokal analysieren“ zuerst neu und analysiert danach, ohne zweiten Klick. Von Hand geänderte Suchbegriffe bleiben.
+- Öffnest du währenddessen einen anderen Fall, kommen die neuen Fundstellen in den richtigen, die Analyse startet dann aber nicht. Auch „Abbrechen“ hält beides an.
+- Gehört der Fall zur anderen Fassung der Mod, wird nicht von selbst neu gesucht, sonst kämen Fundstellen aus der falschen Fassung hinein.
+- „Mit Claude analysieren“ und „Prompt kopieren“ sind wie bisher.
+**3. G69 Strg + A in Tabellen, Version 1.78.0:**
+
+- Gilt in jeder Tabelle, in der man mehrere Zeilen markieren kann. Was in einer zugeklappten Gruppe steckt oder ausgefiltert ist, bleibt unmarkiert.
+- In „Entwürfe vorsortieren“ geht es gleich nach dem Öffnen und auch, wenn zuletzt ein Knopf dran war. In Textfeldern markiert Strg + A weiter den Text.
+- Steht in der Anleitung und im Hinweis bei Schritt 2.
+**4. G68 Waagerechter Rollbalken, Version 1.79.0:**
+
+- Die letzte Spalte wird jetzt so breit wie ihr längster Text. Passt das nicht ins Fenster, erscheint unten der Balken, sonst nicht. Es geht auch mit Umschalt + Mausrad.
+- Die Spalten davor behalten höchstens ihre vorgesehene Breite, sonst schöbe ein langer Titel alles andere aus dem Bild. Freier Platz geht zuerst an Spalten, deren Text noch abgeschnitten ist. Ziehst du eine Spalte
+  von Hand, bleibt sie so.
+- Gilt für alle Tabellen, auch „Log-Fehler“, „Events & Flags“ und „Abhängigkeiten“. Ausnahme ist der Testplan: Liegt er schmal am Bildschirmrand, soll „Stand“ zu sehen bleiben.
+- Der ganze Grund steht nach einem Klick weiter unter der Tabelle.
+**5. G71 Vorprüfung, Teil 3, Version 1.80.0** (geprüft an der Beta 7e555e79):
+
+- **a) Name statt Schlüssel:** Gesucht wird im Feld „Titel“, in der ersten Zeile der Beschreibung, in `TITEL:` und in Anführungszeichen. „Verstand über Materie“ → `ap_mind_over_matter`, „Kemocit-Veredelung“ →
+  `tech_engineering_mineral_588`. „Bio-Verarbeitung“ heißen zwei Objekte: `tr_harmony_undine_4` und `tr_supremacy_undine_4`. Bis drei werden alle untersucht, bei mehr werden sie nur genannt. Deutsch und Englisch gehen.
+  Ein einzelnes Wort zählt nur, wenn es für sich steht oder einen Bindestrich hat. Findet sich nichts, zeigt die Vorprüfung keine Texte mehr. Neu dabei: Ein zitierter Satz ab vier Wörtern findet seinen Text, wenn
+  er wörtlich vorkommt.
+- **b) Verlorene Definition:** Der ganze Block steht mit Zeilennummern da. Bei `GetMindOverMatterDesc` sind beide Texte (`…_organic`, `…_machine`) in der Mod noch vorhanden, auf Deutsch und Englisch.
+- **c) Verdeckte Effekte:** `tr_harmony_undine_4` wird gemeldet (Zeile 1660), ebenso `tr_supremacy_great_game` und `tr_futility_borg_5`. In der ganzen Mod sind es sechs, die anderen drei: `tr_dominance_1`,
+  `tr_dominance_2` und `ap_galactic_contender`. Ob es Absicht ist, weiß das Werkzeug nicht, das steht auch dabei. Bei `tr_supremacy_great_game` deutet ein Kommentar im Skript auf eine besondere Umsetzung hin.
+- **d) Varianten:** Variante und Objekt darüber stehen zusammen da, mit der Bedingung. Dazu der richtige Name der Beschreibung: `…_delayed` bei Traditionen, `…_desc` bei Aufstiegsvorteilen.
+- **Nicht geprüft:** ob `qwen3.8:27b` damit die richtige Lösung nennt. Das Modell gibt es hier nicht.
+**6. G72 Fälle zusammenlegen, Version 1.81.0:**
+
+- In „Meldungen“ Entwürfe markieren, dann „⧉ Zusammenlegen …“ oder Rechtsklick. Vorgewählt ist der Hauptfall mit dem meisten Text im Bericht. Vor neuen Anhängen steht in der Vorschau ein +.
+- Verglichen wird absatzweise, bei Anhängen nach dem Inhalt der Datei. Hat das Spiel einen Autosave inzwischen überschrieben, kommt die Kopie von damals mit.
+- Leere Felder im Bericht des Hauptfalls füllen die anderen, zum Beispiel „Reich“. Steht dort etwas anderes, kommt die Angabe in die Beschreibung, nichts wird verworfen.
+- Über der alten Analyse und den alten Fundstellen steht der Hinweis. „Lokal analysieren“ sucht danach von selbst neu. Eigene Suchbegriffe bleiben, selbst gebildete entstehen neu aus der längeren Beschreibung.
+- Die anderen liegen unverändert im Archiv, unter „Ablage“ steht „→ Hauptfall“. Der Stand des Hauptfalls von vorher liegt im Debug-Ordner (`vor_dem_zusammenlegen.json`).
+- Nicht möglich bei Entwürfen aus verschiedenen Fassungen der Mod. Geht beim Kopieren oder Speichern etwas schief, bleibt alles, wie es war.
+**7. G73 „Vermutlich dasselbe“ genauer, Version 1.81.1:**
+
+- Der Hinweis steht nur noch da, wenn beide Entwürfe dieselbe Event-ID oder denselben Schlüssel nennen. Die KI wird danach nicht mehr gefragt, ihre alten Angaben zählen nicht mehr.
+- Haben zwei Fälle denselben Titel, steht dahinter, was sie unterscheidet, zum Beispiel „Eingehende Übertragung · sth_start.1001“. Das gilt in „Meldungen“, in der Fallauswahl, beim Vorsortieren, beim Analysieren mehrerer,
+  beim Zusammenlegen und in der Rückfrage vor dem Löschen. Der gespeicherte Titel bleibt.
+
+**Alle sieben Aufträge sind fertig**, übersprungen wurde nichts. Jetzt halte ich an.
+
+**Bitte testen:**
+
+1. **Bilder (86):** Einen Entwurf mit Bildern in der Fehlersuche öffnen, dann „Bugreport“: Sie stehen unter „Screenshots“. Eines entfernen, den Reiter wechseln: Es bleibt weg.
+2. **Alter Fall (87):** Einen Fall von vor 1.71.0 öffnen und einmal auf „Lokal analysieren“ klicken: Es sucht erst und analysiert dann.
+3. **Strg + A (88):** „Entwürfe vorsortieren“ öffnen, gleich Strg + A drücken, dann rechts einen Weg wählen.
+4. **Rollbalken (89):** Dasselbe Fenster schmal ziehen und nach rechts rollen, bis „Grund“ ganz zu lesen ist.
+5. **Name statt Schlüssel (90):** Den Fall „Aufstiegsvorteile - Verstand über Materie, Text fehlt“ neu suchen: Oben steht `[GetMindOverMatterDesc]` als Befund, darunter die Definition aus dem Grundspiel.
+6. **Verdeckter Effekt (90):** Den Fall „Bio-Verarbeitung“ neu suchen: `tr_harmony_undine_4` steht als Befund da, mit Zeile 1660.
+7. **Der eigentliche Test (90):** Beide Fälle mit `qwen3.8:27b` analysieren. Stimmt jetzt auch die Lösung?
+8. **Im Spiel (90):** Zeigen `tr_supremacy_great_game` und `tr_futility_borg_5` ihre Effekte wirklich nicht an?
+9. **Zusammenlegen (91):** Zwei Entwürfe mit derselben Ursache zusammenlegen und danach den anderen aus dem Archiv zurückholen.
+10. **Dasselbe (92):** Die drei Entwürfe zu `STH_policy.999`, `sth_start.1001` und `sth_start.1006` vorsortieren: kein Hinweis mehr, und die gleichen Titel sind unterscheidbar.
+
+**Fragen:**
+
+- Bilder, die du nach dem ersten Öffnen von „Bugreport“ in der Fehlersuche anhängst, kommen nicht von selbst dazu. Sollen sie das, solange du die Liste nicht selbst geändert hast?
+- Beim Zusammenlegen bleiben Verweise im Testplan auf den alten Fall stehen, er wird im Archiv gefunden. Sollen sie auf den Hauptfall zeigen?

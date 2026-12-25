@@ -47,6 +47,35 @@ class InTheTool(AppCase):
             t.insert("", "end", iid=str(i), values=r)
         return t
 
+    def test_ctrl_a_marks_every_visible_row(self):
+        t = self.tree([("a", 1), ("b", 2), ("c", 3)])
+        inner = [t.insert("1", "end", values=("b1", 0)), t.insert("1", "end", values=("b2", 0))]
+        self.assertEqual(t.table.mark_all(), "break")
+        self.assertEqual(t.selection(), ("0", "1", "2"))
+        t.item("1", open=True)
+        t.table.mark_all()
+        self.assertEqual(set(t.selection()), {"0", "1", "2", *inner})
+        t.selection_set("0")
+        t.configure(selectmode="browse")                    # hier gibt es nur eine Zeile
+        self.assertIsNone(t.table.mark_all())
+        self.assertEqual(t.selection(), ("0",))
+        self.assertTrue(t.bind("<Control-a>") and t.bind("<Control-A>"))
+
+    def test_ctrl_a_in_the_whole_window_but_not_in_text_fields(self):
+        w = tk.Toplevel(self.app)
+        t = self.app._tree(w, (("name", "Titel", 100, True),))
+        rows = tuple(t.insert("", "end", values=(x,)) for x in "ab")
+        text, entry, box, button = tk.Text(w), ttk.Entry(w), ttk.Combobox(w, state="readonly"), ttk.Button(w)
+        pressed = tables.mark_from_anywhere(w, t)            # ohne echte Taste: Dafür müsste der Test den Fokus an sich reißen
+        for x in (text, entry):
+            self.assertIsNone(pressed(SimpleNamespace(widget=x)))
+            self.assertEqual(t.selection(), ())
+        for x in (box, button, w):
+            t.selection_set(())
+            self.assertEqual(pressed(SimpleNamespace(widget=x)), "break")
+            self.assertEqual(t.selection(), rows)
+        self.assertTrue(w.bind("<Control-a>"))
+
     def names(self, t, parent=""):
         return [t.set(i, t["columns"][0]) for i in t.get_children(parent)]
 
