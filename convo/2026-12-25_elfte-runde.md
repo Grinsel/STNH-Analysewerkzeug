@@ -1,7 +1,7 @@
 # Elfte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit
-Ergebnis: Das Verlauf-Fenster ist 1.64.1. Vorsortieren, Nachträge (G61) sind 1.65.0. Eigener Titel (G56) ist 1.66.0. Was automatisch geprüft wird (G57), ist 1.67.0. Gleicher Spielstand (G58) ist 1.68.0.
+Ergebnis: Das Verlauf-Fenster ist 1.64.1. Vorsortieren, Nachträge (G61) sind 1.65.0. Eigener Titel (G56) ist 1.66.0. Was automatisch geprüft wird (G57), ist 1.67.0. Gleicher Spielstand (G58) ist 1.68.0. Testplan mit dem Finger (G55) ist 1.69.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -99,3 +99,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Textfehler:** Ohne gewählte Fehlerart erkennt das Werkzeug sie wie bei der Analyse. Dann fehlt ohne Spielstand nichts.
 - **Dabei gefunden und behoben:** Hatte das Spiel einen Autosave überschrieben, kam bisher der **neue** Stand ins Paket, nicht der angehängte. Jetzt ist es der vom Zeitpunkt des Anhängens.
 - **Frage:** „Aus Fehlersuche übernehmen“ hängt den neuesten Spielstand von selbst an, auch bei Textfehlern. Soll das dort entfallen? Ich habe es so gelassen.
+**6. G55 Testplan mit dem Finger, Version 1.69.0:**
+
+- Die drei Bildlaufleisten im Testplan sind gut doppelt so breit.
+- **Dabei gefunden:** In einem schmalen Fenster verdrängte der Text seine Bildlaufleiste, sie war gar nicht zu sehen. Behoben.
+- **Wischen in der Liste** rollt und wählt nichts aus. Ausgewählt wird beim Loslassen, wenn du nicht gewischt hast. Mit der Maus verhält sich die Liste genauso.
+- **Wischen im Text und in der Notiz** rollt nur mit dem Finger. Die Maus markiert dort weiter Text zum Kopieren. Ob es ein Finger war, sagt Windows dem Werkzeug.
+- **Bitte unbedingt am Touchscreen testen:** Hier gibt es keinen. Erkennt Windows den Finger im Text nicht, markiert er dort wie bisher. Dann schreib es bitte, ich löse es anders.

@@ -21,6 +21,7 @@ from tkinter import filedialog, messagebox, ttk
 import caseflow
 import cases as cs
 import report as rp
+import touch
 import winhelp
 from lang import tr
 from places import place
@@ -326,6 +327,7 @@ class Window(tk.Toplevel):
         self.txt.configure(font=("Segoe UI", 12))
         self.txt.tag_configure("right", font=("Segoe UI", 12, "bold"), spacing1=8)
 
+        self.swipes = [touch.Swipe(w, app.scale) for w in (self.tree, self.txt, self.note)]
         for t in (self.note, self.txt):
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
         self.bind("<Configure>", lambda e: e.widget is self and self._moved())

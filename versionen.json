@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.69.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Testplan mit dem Finger: breitere Bildlaufleisten, und Wischen rollt Liste und Text, ohne einen Punkt auszuwählen. Tippen wählt aus."
+  ],
+  "en": [
+   "Test plan by finger: wider scroll bars, and swiping scrolls the list and the text without selecting a point. Tapping selects."
+  ],
+  "fi": [
+   "Testisuunnitelma sormella: leveämmät vierityspalkit, ja pyyhkäisy vierittää luetteloa ja tekstiä valitsematta kohtaa. Napautus valitsee."
+  ]
+ },
+ {
   "version": "1.68.0",
   "datum": "25.12.2026",
   "de": [
