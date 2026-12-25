@@ -17,7 +17,6 @@ Beschrieben in `2026-12-25_elfte-runde.md`. Davor kommt dort noch ein kleiner Fe
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G58 | Gleichen Spielstand nur einmal hochladen und speichern | beauftragt |
 | G55 | Testplan mit dem Finger bedienen | beauftragt |
 | G60 | Großprüfung mit der lokalen KI, zuerst Anführereigenschaften | beauftragt |
 
@@ -139,6 +138,7 @@ Beschrieben in `2026-12-25_elfte-runde.md`. Davor kommt dort noch ein kleiner Fe
 | G61 | Vorsortieren: Claude nur bei unklar, ohne Kontingent lokal weiter, Zeitpunkt anzeigen, auf Wunsch von selbst weiter | 1.65.0 |
 | G56 | Eigenes Titel-Feld für Fälle, dasselbe wie im Bugreport | 1.66.0 |
 | G57 | Zeigen, was bei Textfehlern automatisch geprüft wird | 1.67.0 |
+| G58 | Gleichen Spielstand nur einmal hochladen und speichern | 1.68.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

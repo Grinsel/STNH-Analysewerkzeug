@@ -1,7 +1,7 @@
 # Elfte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit
-Ergebnis: Das Verlauf-Fenster ist 1.64.1. Vorsortieren, Nachträge (G61) sind 1.65.0. Eigener Titel (G56) ist 1.66.0. Was automatisch geprüft wird (G57), ist 1.67.0.
+Ergebnis: Das Verlauf-Fenster ist 1.64.1. Vorsortieren, Nachträge (G61) sind 1.65.0. Eigener Titel (G56) ist 1.66.0. Was automatisch geprüft wird (G57), ist 1.67.0. Gleicher Spielstand (G58) ist 1.68.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -89,3 +89,13 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Darunter steht, ob der offene Fall gerade als Textfehler gilt. Nur dann gehen diese Regeln an die KI.
 - Absatz in der Anleitung bei „Auftrag an die KI“. Knöpfe mit Textbausteinen gibt es nicht.
 - Englisch und Finnisch sind übersetzt. Neue eigene Regeln erscheinen dort auf Deutsch, bis jemand sie in `sprachen.json` einträgt.
+**5. G58 Gleicher Spielstand bei vielen Fällen, Version 1.68.0:**
+
+- **Verlinken:** Steckt derselbe Inhalt in einem gemeldeten Fall mit Link, erscheint unter den Spielständen ein Haken „Nicht hochladen, nur verlinken“. Es fragt kein Fenster nach, nichts ist vorangehakt.
+  Verweist jener Fall selbst schon weiter, gilt der Beitrag, in dem die Datei wirklich hängt. Beta und öffentliche Fassung werden nicht vermischt, denn das Beta-Forum sieht nicht jeder.
+- **Platz auf der Platte:** Gleiche Spielstände teilen sich eine Datei (harter Link von Windows). Windows löscht den Inhalt erst, wenn kein Fall mehr darauf zeigt, das kann das Werkzeug also nicht falsch machen.
+  Mit der Datei des Spiels wird nie geteilt. Geht es auf einem Laufwerk nicht, wird wie bisher kopiert.
+- **Vorhandene Kopien:** ⚙ Einstellungen, „💾 Gleiche Spielstände zusammenlegen“, mit Anzahl, Größe und Rückfrage.
+- **Textfehler:** Ohne gewählte Fehlerart erkennt das Werkzeug sie wie bei der Analyse. Dann fehlt ohne Spielstand nichts.
+- **Dabei gefunden und behoben:** Hatte das Spiel einen Autosave überschrieben, kam bisher der **neue** Stand ins Paket, nicht der angehängte. Jetzt ist es der vom Zeitpunkt des Anhängens.
+- **Frage:** „Aus Fehlersuche übernehmen“ hängt den neuesten Spielstand von selbst an, auch bei Textfehlern. Soll das dort entfallen? Ich habe es so gelassen.

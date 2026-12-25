@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.68.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Derselbe Spielstand in mehreren Fällen: Hängt er schon an einem gemeldeten Beitrag, kannst du darauf verweisen, statt ihn noch einmal hochzuladen.",
+   "Gleiche Spielstände belegen den Platz auf der Platte nur noch einmal. Für vorhandene Kopien: ⚙ Einstellungen, „Gleiche Spielstände zusammenlegen“.",
+   "Hochgeladen wird immer der Spielstand vom Zeitpunkt des Anhängens, auch wenn das Spiel den Autosave inzwischen überschrieben hat.",
+   "Bei Textfehlern meldet die Ampel keinen fehlenden Spielstand mehr."
+  ],
+  "en": [
+   "The same save in several cases: if it is already attached to a reported post, you can link to that instead of uploading it again.",
+   "Identical saves take up disk space only once. For existing copies: ⚙ Settings, \"Merge identical saves\".",
+   "The save from the moment you attached it is always uploaded, even if the game has overwritten the autosave since.",
+   "For text errors the traffic light no longer reports a missing save."
+  ],
+  "fi": [
+   "Sama tallennus useassa tapauksessa: jos se on jo ilmoitetussa viestissä, voit linkittää siihen sen sijaan, että lähetät sen uudelleen.",
+   "Samanlaiset tallennukset vievät levytilaa vain kerran. Olemassa oleville kopioille: ⚙ Asetukset, \"Yhdistä samanlaiset tallennukset\".",
+   "Lähetetään aina liittämishetken tallennus, vaikka peli olisi sittemmin korvannut automaattitallennuksen.",
+   "Tekstivirheissä liikennevalo ei enää ilmoita puuttuvasta tallennuksesta."
+  ]
+ },
+ {
   "version": "1.67.0",
   "datum": "25.12.2026",
   "de": [

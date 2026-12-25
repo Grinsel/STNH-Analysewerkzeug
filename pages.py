@@ -13,7 +13,9 @@ from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
 
 import bugsearch
+import casefiles
 import cases as cs
+import chain
 import digest
 import hardware
 import kinds
@@ -65,6 +67,8 @@ class ReportPage(stepkeys.StepKeys):
         self.app = app
         self.saves: list[Path] = []
         self.shots: list[Path] = []
+        self.save_links: dict[Path, str] = {}           # angehakt: dieser Spielstand wird nicht hochgeladen, der Beitrag verweist auf den Link
+        self.known_saves: dict[Path, tuple[cs.Case, str]] = {}      # Spielstand -> gemeldeter Fall mit demselben Inhalt und sein Link
         self.vars: dict[str, tk.StringVar] = {}
         self._parts: list[str] = []
         self._system: str | None = None
@@ -160,6 +164,8 @@ class ReportPage(stepkeys.StepKeys):
         ttk.Button(b, text="Dateien …", command=self.pick_shots).pack(side="left")
         ttk.Button(b, text="Aus Fehlersuche", command=self.shot_from_bug).pack(side="left", padx=4)
         tip(ttk.Button(b, text="✕", width=3, command=lambda: self._remove(self.lst_shots, self.shots)), "Markierte Bilder entfernen").pack(side="left")
+        self._att_row, self.var_upload = att, tk.BooleanVar(value=False)
+        self.chk_upload = ttk.Checkbutton(left, variable=self.var_upload, command=self._link_saves)      # nur zu sehen, wenn es etwas zu verweisen gibt
         lg = ttk.Frame(left)
         lg.pack(fill="x", pady=(4, 0))
         self.var_log = tk.BooleanVar(value=True)
@@ -412,6 +418,7 @@ class ReportPage(stepkeys.StepKeys):
         for i in reversed(lst.curselection()):
             lst.delete(i)
             items.pop(i)
+        self.look_for_uploads()
         self.preview()
         self.app.sync_files()
 
@@ -460,6 +467,51 @@ class ReportPage(stepkeys.StepKeys):
                                else "(kein Event im Fall)")
         return text
 
+    # ---------- Derselbe Spielstand in einem gemeldeten Fall ----------
+    def _own_copy(self, p: Path) -> Path:
+        """Die Kopie im Fallordner: der Stand beim Anhängen. Autosaves überschreibt das Spiel."""
+        case = self.app.case_id(create=False)
+        return self.app.files.copies(case).get(str(p), p) if case else p
+
+    def look_for_uploads(self):
+        """Steckt ein angehängter Spielstand schon in einem Beitrag? Verglichen wird der Inhalt."""
+        app, own = self.app, self.app.case_id(create=False)
+        reported = {c.id: c for c in app.known_cases if c.id != own and not c.kind and c.status not in ("", "Entwurf") and cs.DISCORD_LINK.fullmatch(c.link)
+                    and (not c.edition or c.edition == (self.edition or app.edition))}          # das Beta-Forum sieht nicht jeder
+        self.known_saves = {}
+        for p in self.saves if reported else []:
+            if c := next((reported[i] for i in app.files.cases_with(self._own_copy(p)) if i in reported), None):
+                self.known_saves[p] = (c, self._first_post(c, p))
+        self.save_links = {p: link for p, link in self.save_links.items() if p in self.saves}
+        self._show_uploads()
+
+    def _first_post(self, c: cs.Case, p: Path) -> str:
+        """Verweist jener Fall selbst schon weiter, zählt der Beitrag, in dem die Datei wirklich hängt."""
+        try:
+            links = json.loads(c.file.read_text(encoding="utf-8"))["bugreport"].get("save_links") or {}
+            for src, link in links.items():
+                if cs.DISCORD_LINK.fullmatch(link) and casefiles.same(self.app.files.copies(c.id).get(src, Path(src)), self._own_copy(p)):
+                    return link
+        except (OSError, ValueError, KeyError, AttributeError, TypeError):
+            pass
+        return c.link
+
+    def _show_uploads(self):
+        if not self.known_saves and not self.save_links:
+            self.chk_upload.pack_forget()
+            return
+        titles = list(dict.fromkeys(c.title[:50] for c, _ in self.known_saves.values()))
+        self.chk_upload.configure(text=f"Nicht hochladen, nur verlinken: Derselbe Spielstand hängt schon an „{titles[0]}“" if titles else
+                                  "Nicht hochladen, nur verlinken: Derselbe Spielstand hängt schon an einem Beitrag")
+        self.var_upload.set(bool(self.save_links))
+        self.chk_upload.pack(fill="x", pady=(2, 0), after=self._att_row)
+
+    def _link_saves(self):
+        self.save_links = ({p: link for p, (_, link) in self.known_saves.items()} or self.save_links) if self.var_upload.get() else {}
+        self.app.save_case()
+        self.preview()
+        self._show_uploads()
+
     def _log_path(self) -> Path | None:
         if not self.var_log.get() or not self.cmb_log.get():
             return None
@@ -483,6 +535,7 @@ class ReportPage(stepkeys.StepKeys):
         if not self.vars["game_version"].get() and info.version:
             self.vars["game_version"].set(info.version.split()[-1])
             self.auto["game_version"] = info.version.split()[-1]
+        self.look_for_uploads()
         copy = self.app.files.base in p.parents         # im Fallordner fehlen die älteren Spielstände der Kampagne
         if not copy and (not self.vars["save_start_version"].get() or getattr(self, "_auto_start", False)):
             start = vs.version_at(Path(self.app.var_mod.get()), vs.campaign_start_time(p))
@@ -548,6 +601,8 @@ class ReportPage(stepkeys.StepKeys):
         for t in self.txt.values():
             t.delete("1.0", "end")
         self.saves.clear(); self.lst_saves.delete(0, "end")
+        self.save_links, self.known_saves = {}, {}
+        self._show_uploads()
         self.shots.clear(); self.lst_shots.delete(0, "end")
         self.var_tested.set(False)
         self.files.clear()
@@ -603,7 +658,7 @@ class ReportPage(stepkeys.StepKeys):
     def export(self) -> dict:
         return {"vars": {k: v.get() for k, v in self.vars.items()}, "edition": self.edition, "hardware": self.hw_own, "kind": self.kind,
                 "txt": {k: t.get("1.0", "end").strip() for k, t in self.txt.items()},
-                "tested": self.var_tested.get(), "saves": [str(p) for p in self.saves],
+                "tested": self.var_tested.get(), "saves": [str(p) for p in self.saves], "save_links": {str(p): link for p, link in self.save_links.items() if p in self.saves},
                 "shots": [str(p) for p in self.shots], "files": [str(p) for p in self.files],
                 "german": self._before_tr or {}}
 
@@ -624,6 +679,10 @@ class ReportPage(stepkeys.StepKeys):
         for p in d.get("saves", []):
             if (f := self.app.kept(p)).is_file():
                 self.add_save(f)
+                links = d.get("save_links")
+                if isinstance(links, dict) and cs.DISCORD_LINK.fullmatch(str(links.get(p, ""))):
+                    self.save_links[f] = links[p]
+        self._show_uploads()
         for p in d.get("shots", []):
             self.add_shot(self.app.kept(p))
         self.files = [Path(p) for p in d.get("files", []) if Path(p).is_file()]
@@ -826,9 +885,10 @@ class ReportPage(stepkeys.StepKeys):
         excerpts = {"game_log_excerpt.txt": ex} if ex else {}
         if not self.var_hw.get():
             v["gpu"] = v["ram"] = ""
+        saves = {p: self._own_copy(p) for p in self.saves}      # hochgeladen wird der Stand beim Anhängen, nicht ein inzwischen überschriebener Autosave
         texts = {k: cs.private(t.get("1.0", "end")) for k, t in self.txt.items()}
         return rp.Report(**{k: cs.private(x) for k, x in v.items()}, **texts, edition=self.edition, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
-                         fix_tested=self.var_tested.get(), saves=list(self.saves), screenshots=list(self.shots),
+                         fix_tested=self.var_tested.get(), saves=list(saves.values()), save_links={saves[p]: link for p, link in self.save_links.items() if p in saves}, screenshots=list(self.shots),
                          logs=[log] if log else [], files=list(self.files))
 
     def preview(self):
@@ -844,7 +904,10 @@ class ReportPage(stepkeys.StepKeys):
         import dataclasses
         left = rp.german_left(dataclasses.replace(r, boxed=False).body() + "\n" + r.title)   # Kasten nicht prüfen-blind
         p = self.app.pal
-        light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger", self.var_hw.get(), kinds.NEEDS[self.kind])
+        needs = set(kinds.NEEDS[self.kind])
+        if not self.kind and chain.is_text_issue(self.app.txt_desc.get("1.0", "end"), self.app.var_task.get(), self.app._bug_ctx_text):
+            needs.discard("save")                       # ein falscher Text steht in der Mod, dafür braucht niemand den Spielstand
+        light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger", self.var_hw.get(), needs)
         head, colour = {"rot": ("● Noch nicht melden", "bad"), "gelb": ("● Kann raus, besser wäre mehr", "warn"),
                         "grün": ("● Vollständig, kann gemeldet werden", "ok")}[light]
         self.lbl_light.configure(text=head, foreground=p[colour])

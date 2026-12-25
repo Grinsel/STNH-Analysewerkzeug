@@ -1,9 +1,12 @@
 """Tests für den Fallordner. Start: python -m unittest discover tests"""
+import os
+import shutil
 import sys
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -70,6 +73,59 @@ class Files(unittest.TestCase):
         self.files.tidy()
         self.assertEqual(self.names(), ["auto.sav", "inhalt.json", "kaputt.sav"])
         self.assertNotIn("Entpackte", self.files.note(CASE))
+
+    # ---------- gleicher Spielstand in vielen Fällen ----------
+    B, C = "2026-12-24_130000", "2026-12-24_140000"
+
+    def copy(self, case):
+        return next(p for p in self.files.copies(case).values() if p.suffix == ".sav")
+
+    def test_same_content_takes_the_space_once(self):
+        other = self.root / "x" / "anders benannt.sav"
+        other.parent.mkdir()
+        other.write_bytes(self.sav.read_bytes())
+        for case, src in ((CASE, self.sav), (self.B, other), (self.C, self.sav)):
+            self.assertEqual(self.files.sync(case, [src]), [])
+        a, b, c = map(self.copy, (CASE, self.B, self.C))
+        self.assertTrue(os.path.samefile(a, b) and os.path.samefile(a, c))
+        self.assertFalse(os.path.samefile(a, self.sav))                                       # nie mit der Vorlage geteilt
+        self.assertEqual(self.files.doubles(), [])
+        self.assertEqual(self.files.cases_with(other), [CASE, self.B, self.C])
+        self.assertFalse(list(self.files.base.glob("*/*.neu")) + list(self.files.base.glob("*/*.kopie")))
+
+    def test_a_shared_file_is_never_overwritten(self):
+        for case in (CASE, self.B):
+            self.files.sync(case, [self.sav])
+        self.save("neu")
+        self.files.sync(self.B, [self.sav], again=[self.sav])
+        self.assertEqual((self.files.unpack(CASE)[0].read_text(), self.files.unpack(self.B)[0].read_text()), ("alt", "neu"))
+
+    def test_removing_it_from_one_case_leaves_the_others(self):
+        for case in (CASE, self.B, self.C):
+            self.files.sync(case, [self.sav])
+        self.files.sync(CASE, [])
+        shutil.rmtree(self.files.dir(self.B))
+        self.assertEqual(self.files.unpack(self.C)[0].read_text(), "alt")
+
+    def test_merging_older_copies(self):
+        for case, text in ((CASE, "alt"), (self.B, "alt"), (self.C, "neu")):                  # wie vor 1.68 angelegt
+            self.save(text)
+            with mock.patch.object(casefiles, "_share", lambda *a: False):
+                self.files.sync(case, [self.sav])
+        self.assertFalse(os.path.samefile(self.copy(CASE), self.copy(self.B)))
+        size = self.copy(self.B).stat().st_size
+        self.assertEqual(self.files.doubles(), [(self.copy(CASE), self.copy(self.B))])
+        self.assertEqual(self.files.merge(), (1, size))
+        self.assertTrue(os.path.samefile(self.copy(CASE), self.copy(self.B)))
+        self.assertEqual([self.files.unpack(c)[0].read_text() for c in (CASE, self.B, self.C)], ["alt", "alt", "neu"])
+        self.assertEqual(self.files.merge(), (0, 0))
+
+    def test_a_drive_without_links_just_copies(self):
+        with mock.patch.object(casefiles.os, "link", side_effect=OSError):
+            for case in (CASE, self.B):
+                self.assertEqual(self.files.sync(case, [self.sav]), [])
+            self.assertEqual(self.files.merge(), (0, 0))
+        self.assertEqual(self.files.unpack(self.B)[0].read_text(), "alt")
 
     def test_only_case_ids(self):
         for bad in ("", "..", "../x", "a/b"):

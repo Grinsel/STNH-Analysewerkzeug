@@ -79,7 +79,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.67.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.68.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1945,6 +1945,23 @@ class App(tk.Tk):
         """Anhang eines gespeicherten Falls: die Vorlage, oder ihre Kopie im Fallordner, wenn es die Vorlage nicht mehr gibt."""
         p = Path(path or "?")
         return p if p.is_file() or not self.case_id(create=False) else self.files.copies(self._case_id).get(str(path), p)
+
+    def merge_saves(self):
+        """Doppelte Kopien von Spielständen teilen sich danach eine Datei. Kein Fall verliert etwas."""
+        parent = self._settings if self._settings and self._settings.winfo_exists() else self
+        double = self.files.doubles()
+        if not double:
+            messagebox.showinfo("Gleiche Spielstände", "Es gibt keine doppelten Kopien. Neue gleiche Spielstände belegen den Platz von selbst nur einmal.", parent=parent)
+            return
+        size = f"{sum(p.stat().st_size for _, p in double) / 1_048_576:.1f}".replace(".", ",")
+        if not messagebox.askyesno("Gleiche Spielstände", (("1 Kopie hat" if len(double) == 1 else f"{len(double)} Kopien haben") + " denselben Inhalt wie eine andere.\n\n"
+                                   f"Zusammenlegen macht {size} MB frei. Jeder Fall behält seinen Spielstand, gelöscht wird ein Inhalt erst mit dem letzten Fall, der ihn braucht."),
+                                   default="no", parent=parent):
+            return
+        n, free = self.files.merge()
+        self.activity.note("Fall", f"gleiche Spielstände zusammengelegt: {n}")
+        self.var_info.set(f"{n} von {len(double)} Kopien zusammengelegt, {f'{free / 1_048_576:.1f}'.replace('.', ',')} MB frei."
+                          + (" Bei den übrigen ging es auf diesem Laufwerk nicht." if n < len(double) else ""))
 
     def sync_files(self, again: list[Path] = ()):
         """Fallordner nachführen, wenn ein Bild oder Spielstand dazukommt oder entfernt wird."""

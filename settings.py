@@ -84,6 +84,7 @@ class Settings(tk.Toplevel):
         app.version_button(row).pack(side="left")
         ttk.Button(row, text="🩺 Absturzbericht", command=app.show_crash_report).pack(side="left", padx=8)
         ttk.Button(row, text="🧹 Debug-Ordner aufräumen", command=lambda: debugclean.Window(app)).pack(side="left")
+        ttk.Button(row, text="💾 Gleiche Spielstände zusammenlegen", command=app.merge_saves).pack(side="left", padx=8)
         ttk.Button(row, text="Schließen", style="Accent.TButton", command=self.close).pack(side="right")
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())

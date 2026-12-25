@@ -5558,5 +5558,45 @@
  "Nur melden, was zum Fall gehört. Ist ein Punkt in Ordnung, genügt ein halber Satz oder nichts.": {
   "en": "Only report what belongs to the case. If a point is fine, half a sentence or nothing is enough.",
   "fi": "Ilmoita vain se, mikä kuuluu tapaukseen. Jos kohta on kunnossa, puoli lausetta tai ei mitään riittää."
+ },
+ "Nicht hochladen, nur verlinken: Derselbe Spielstand hängt schon an „{}“": {
+  "en": "Do not upload, just link: the same save is already attached to “{}”",
+  "fi": "Älä lähetä, vain linkitä: sama tallennus on jo liitetty kohteeseen ”{}”"
+ },
+ "Nicht hochladen, nur verlinken: Derselbe Spielstand hängt schon an einem Beitrag": {
+  "en": "Do not upload, just link: the same save is already attached to a post",
+  "fi": "Älä lähetä, vain linkitä: sama tallennus on jo liitetty johonkin viestiin"
+ },
+ "💾 Gleiche Spielstände zusammenlegen": {
+  "en": "💾 Merge identical saves",
+  "fi": "💾 Yhdistä samanlaiset tallennukset"
+ },
+ "Gleiche Spielstände": {
+  "en": "Identical saves",
+  "fi": "Samanlaiset tallennukset"
+ },
+ "Es gibt keine doppelten Kopien. Neue gleiche Spielstände belegen den Platz von selbst nur einmal.": {
+  "en": "There are no duplicate copies. New identical saves take up space only once anyway.",
+  "fi": "Kaksoiskappaleita ei ole. Uudet samanlaiset tallennukset vievät tilaa muutenkin vain kerran."
+ },
+ "1 Kopie hat denselben Inhalt wie eine andere.": {
+  "en": "1 copy has the same content as another one.",
+  "fi": "1 kopiolla on sama sisältö kuin toisella."
+ },
+ "{} Kopien haben denselben Inhalt wie eine andere.": {
+  "en": "{} copies have the same content as another one.",
+  "fi": "{} kopiolla on sama sisältö kuin toisella."
+ },
+ "Zusammenlegen macht {} MB frei. Jeder Fall behält seinen Spielstand, gelöscht wird ein Inhalt erst mit dem letzten Fall, der ihn braucht.": {
+  "en": "Merging frees {} MB. Every case keeps its save; content is only deleted together with the last case that needs it.",
+  "fi": "Yhdistäminen vapauttaa {} Mt. Jokainen tapaus säilyttää tallennuksensa; sisältö poistuu vasta viimeisen sitä tarvitsevan tapauksen mukana."
+ },
+ "{} von {} Kopien zusammengelegt, {} MB frei.": {
+  "en": "{} of {} copies merged, {} MB freed.",
+  "fi": "{}/{} kopiota yhdistetty, {} Mt vapautettu."
+ },
+ "{} von {} Kopien zusammengelegt, {} MB frei. Bei den übrigen ging es auf diesem Laufwerk nicht.": {
+  "en": "{} of {} copies merged, {} MB freed. The rest could not be merged on this drive.",
+  "fi": "{}/{} kopiota yhdistetty, {} Mt vapautettu. Muita ei voitu yhdistää tällä asemalla."
  }
 }
