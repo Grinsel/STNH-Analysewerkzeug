@@ -116,7 +116,8 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - „Keine Wirkung“ heißt: kein Modifikator, kein Effekt, und kein Skript fragt sie ab. Wird sie nur vergeben, zählt das nicht als Wirkung. Kann es Absicht sein, steht das dabei.
 - **Mit der lokalen KI:** etwa 100 Häppchen. Stufen derselben Eigenschaft bleiben zusammen. Ein Verdacht zählt nur mit wörtlichem Zitat. „Hohe Stufe lohnt nicht“ wird nachgerechnet, „fehlt in der Mod“ erst nach
   dem angezeigten Namen gesucht.
-- **Ehrlich gesagt:** Hier gibt es nur `mistral` (7B). Es brauchte rund eine Viertelstunde und meldete 14 Verdachtsfälle, von denen keiner überzeugte. Sinnvoll wird Schritt 2 erst mit einem größeren Modell wie deinem.
+- **Ehrlich gesagt:** Hier gibt es nur `mistral` (7B). Es brauchte rund 25 Minuten und meldete 14 Verdachtsfälle. Einer davon stimmt: Bei `leader_trait_fleeting` steht `leader_class` doppelt (nachgesehen,
+  ebenso bei `leader_trait_batleth` und `leader_trait_batleth_2`). Die übrigen überzeugten nicht, und zu 37 Einträgen kam keine brauchbare Antwort. Sinnvoll wird Schritt 2 erst mit einem größeren Modell wie deinem.
   Bitte erst zehn Minuten laufen lassen, anhalten und ansehen, ob die Funde taugen, bevor du eine Nacht dafür hergibst.
 - Angehalten, fortgesetzt und nach einem Neustart weitergemacht habe ich mit echtem Modell. Das Warten auf Stellaris ist nur nachgestellt.
 
