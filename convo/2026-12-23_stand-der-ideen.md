@@ -143,6 +143,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G66 | „Nach dem Spielen“ erklärt bekannte Meldungen | 1.75.0 |
 | G67 | Bluescreen im Absturzbericht erkennen | 1.76.0 |
 | G74 | Bilder der Fehlersuche kommen von selbst in den Bugreport | 1.76.1 |
+| G70 | „Lokal analysieren“ sucht alte Fälle von selbst neu | 1.77.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -82,7 +82,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.76.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.77.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -513,6 +513,7 @@ class App(tk.Tk):
         self._apart = False                                                  # läuft gerade eine Anfrage ohne Fall?
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
+        self._then = None                                                    # was nach der laufenden Suche von selbst weitergeht: (Fall, Aufruf)
         self._auto_terms = ""                                                # Suchbegriffe, wie sie das Werkzeug zuletzt gebildet hat
         self.bug_hits: list[bugsearch.Hit] = []
         self.ai_target: tk.Text | None = None
@@ -1531,7 +1532,7 @@ class App(tk.Tk):
 
     def cancel(self):
         """Laufende KI-Anfrage stoppen; die Oberfläche wird in jedem Fall wieder freigegeben."""
-        self._cancel, self._run = True, None
+        self._cancel, self._run, self._then = True, None, None
         for closer in (lambda: self._sock and self._sock.shutdown(socket.SHUT_RDWR), lambda: self._proc and self._proc.kill()):
             try:
                 closer()
@@ -1555,6 +1556,9 @@ class App(tk.Tk):
                 self.var_info.set("Den Fall dazu gibt es nicht mehr. Das Ergebnis ist verworfen.")
                 return
             getattr(self, f"_on_{kind}")(data)
+        then, self._then = (self._then, None) if kind == "bug_done" else (None, self._then)
+        if then and then[0] == case and not place.other and not self._busy:
+            self.after_idle(then[1])
         if place.other:
             self.var_info.set(f"{self.var_info.get()} · Gehört zum Fall „{place.other[:60]}“ und ist dort gespeichert.")
 
@@ -1571,7 +1575,7 @@ class App(tk.Tk):
     def _on_error(self, msg):
         self.activity.note("FEHLER", msg)
         self.journal.error(self._ai_of or getattr(self, "_case_id", ""), msg)
-        self._ai_of = ""
+        self._ai_of, self._then = "", None
         self._set_busy(False, msg)
         if self.batch:
             self.batch.fail(msg)
@@ -2400,9 +2404,10 @@ class App(tk.Tk):
             f"**Version:** {self.version}" if self.version else "",
         ]).strip()
 
-    def analyse_bug(self, engine: str, review: str | None = None, ready: bool = False):
+    def analyse_bug(self, engine: str, review: str | None = None, ready: bool = False, searched: bool = False):
         """review: Prüfer, None = wie eingestellt, leer = ohne Gegenprüfung.
-        ready: Die lokale Analyse gibt es schon, nur Claudes Prüfung fehlt noch, weil das Kontingent leer war."""
+        ready: Die lokale Analyse gibt es schon, nur Claudes Prüfung fehlt noch, weil das Kontingent leer war.
+        searched: Gerade wurde neu gesucht. Fehlt die Vorprüfung trotzdem, geht es ohne sie weiter."""
         desc = self.txt_desc.get("1.0", "end").strip()
         if not desc:
             self.notice("Fehlersuche", "Bitte zuerst den Fehler beschreiben.")
@@ -2428,6 +2433,12 @@ class App(tk.Tk):
         if engine == "ollama" and no_local:
             self.notice("Fehlersuche", "Es ist kein lokales Modell da. Läuft Ollama? Mit Claude geht die Analyse auch ohne.")
             return
+        if engine == "ollama" and not self.batch and not searched and precheck.HEAD not in self._bug_ctx_text and self.report_page.edition in ("", self.edition):
+            self.start_bug_search()                          # Fall aus der Zeit vor der Vorprüfung; ein Suchlauf der Reihe steht in batch.py
+            if self._busy:
+                self._then = (self.case_id(), lambda: self.analyse_bug(engine, review, ready, searched=True))
+                self.var_info.set("Den Fundstellen fehlt die Vorprüfung: Es wird neu gesucht, danach beginnt die Analyse.")
+                return
         no_check = "Ohne Gegenprüfung: Es ist kein lokales Modell da. Soll geprüft werden, wähle als Prüfer Claude." if engine == "claude" and review_on and rev_engine == "ollama" and no_local else ""
         review_on = review_on and not no_check
         if engine != "copy" and not self.batch and not self.may_ask(engine, self.paid_requests(engine, review_on, rev_engine, auto, rounds)):

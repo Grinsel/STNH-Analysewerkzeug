@@ -13,6 +13,7 @@ import batch  # noqa: E402
 import bugsearch  # noqa: E402
 import chain  # noqa: E402
 import gui  # noqa: E402
+import locate  # noqa: E402
 import precheck  # noqa: E402
 import scanner  # noqa: E402
 from appcase import AppCase  # noqa: E402
@@ -259,6 +260,55 @@ class InTheTool(AppCase):
             self.wait(lambda: app.batch is None)
         app.open_case_file(case.file)
         self.assertNotIn("alte Fundstellen", app._bug_ctx_text)
+
+    def old_case(self):
+        """Offener Fall aus der Zeit vor der Vorprüfung, dazu eine Attrappe für die lokale KI."""
+        app = self.app
+        app._engines, self.asked = (["m"], False), []
+        self.search("building_depot_1 lässt sich nicht bauen")
+        app._bug_ctx_text = "alte Fundstellen"
+        p = mock.patch.object(app, "run_ai", lambda engine, prompt, *a, **k: self.asked.append(prompt))
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_a_single_old_case_is_searched_first(self):
+        app = self.app
+        self.old_case()
+        app.var_terms.set("Raumdock, eigener Begriff")
+        app.analyse_bug("ollama")
+        self.assertEqual((app._busy, self.asked), (True, []))
+        self.wait(lambda: self.asked)
+        self.assertIn(precheck.HEAD, self.asked[0])
+        self.assertNotIn("alte Fundstellen", self.asked[0])
+        self.assertEqual(app.var_terms.get(), "Raumdock, eigener Begriff")
+        app.analyse_bug("ollama")                            # jetzt ist sie da: gleich analysieren
+        self.assertEqual((len(self.asked), app._busy), (2, False))
+
+    def test_without_a_precheck_it_does_not_search_forever(self):
+        self.old_case()
+        with mock.patch.object(precheck, "run", side_effect=ValueError("x")) as run:
+            self.app.analyse_bug("ollama")
+            self.wait(lambda: self.asked)
+            self.assertEqual(run.call_count, 1)
+
+    def test_cancel_other_case_and_other_edition(self):
+        app = self.app
+        self.old_case()
+        app.analyse_bug("ollama")
+        app.cancel()
+        self.assertIsNone(app._then)
+        self.wait(lambda: precheck.HEAD in app._bug_ctx_text)
+        app._bug_ctx_text = "alte Fundstellen"
+        app.analyse_bug("ollama")
+        first = app.case_id()
+        app.new_case()                                       # die Fundstellen kommen in den alten Fall, die Analyse startet nicht im neuen
+        self.wait(lambda: not app._busy)
+        self.assertEqual((self.asked, app._then), ([], None))
+        self.assertIn(precheck.HEAD, json.loads((app.CASES / f"{first}.json").read_text(encoding="utf-8"))["ctx"])
+        app._load_case(app.CASES / f"{first}.json")
+        app._bug_ctx_text, app.report_page.edition = "alte Fundstellen", locate.PUBLIC
+        app.analyse_bug("ollama")
+        self.assertEqual((len(self.asked), app._busy), (1, False))
 
 
 if __name__ == "__main__":

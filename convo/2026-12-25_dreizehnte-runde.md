@@ -1,7 +1,7 @@
 # Dreizehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Bilder im Bugreport (G74) sind 1.76.1.
+Ergebnis: Bilder im Bugreport (G74) sind 1.76.1. Alte Fälle neu suchen (G70) ist 1.77.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -72,3 +72,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Der Fall merkt sich, dass die Liste schon einmal gefüllt war. Entferntes kommt deshalb nicht wieder, auch nicht nach dem Neustart oder nach „Leeren“.
 - Gemeldete Fälle bleiben, wie sie sind. Bei älteren Entwürfen mit leerer Liste weiß das Werkzeug nicht, ob jemand sie geleert hat. Dort kommen die Bilder einmal hinein.
 - Bilder, die du danach in der Fehlersuche anhängst, holst du wie bisher mit „Aus Fehlersuche“.
+**2. G70 Alten Fall von selbst neu suchen, Version 1.77.0:**
+
+- Fehlt in den Fundstellen die Vorprüfung, sucht „Lokal analysieren“ zuerst neu und analysiert danach, ohne zweiten Klick. Von Hand geänderte Suchbegriffe bleiben.
+- Öffnest du währenddessen einen anderen Fall, kommen die neuen Fundstellen in den richtigen, die Analyse startet dann aber nicht. Auch „Abbrechen“ hält beides an.
+- Gehört der Fall zur anderen Fassung der Mod, wird nicht von selbst neu gesucht, sonst kämen Fundstellen aus der falschen Fassung hinein.
+- „Mit Claude analysieren“ und „Prompt kopieren“ sind wie bisher.

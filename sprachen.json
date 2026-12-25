@@ -6034,5 +6034,9 @@
  "{} Bilder aus der Fehlersuche übernommen. ✕ nimmt sie nur aus dem Bericht.": {
   "en": "{} pictures taken over from the bug search. ✕ only removes them from the report.",
   "fi": "{} kuvaa otettu virheenhausta. ✕ poistaa ne vain raportista."
+ },
+ "Den Fundstellen fehlt die Vorprüfung: Es wird neu gesucht, danach beginnt die Analyse.": {
+  "en": "The findings lack the pre-check: searching again, then the analysis starts.",
+  "fi": "Löydöksistä puuttuu esitarkistus: haetaan uudelleen, sitten analyysi alkaa."
  }
 }

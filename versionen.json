@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.77.0",
+  "datum": "25.12.2026",
+  "de": [
+   "„Lokal analysieren“ sucht bei einem älteren Fall von selbst neu, wenn in den Fundstellen die Vorprüfung fehlt, und analysiert dann. Eigene Suchbegriffe bleiben."
+  ],
+  "en": [
+   "\"Analyse locally\" searches again by itself for an older case if the pre-check is missing from the findings, and then analyses. Your own search terms are kept."
+  ],
+  "fi": [
+   "\"Analysoi paikallisesti\" hakee vanhemman tapauksen itse uudelleen, jos löydöksistä puuttuu esitarkistus, ja analysoi sitten. Omat hakusanat säilyvät."
+  ]
+ },
+ {
   "version": "1.76.1",
   "datum": "25.12.2026",
   "de": [
