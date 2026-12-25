@@ -1,0 +1,50 @@
+# Vierzehnte Runde: Aufträge an den Claude von Grinsel
+
+Status: offen (wartet auf Grinsel, bitte erst nach der dreizehnten Runde anfangen)
+Ergebnis: –
+
+## 2026-12-25 · Spock (eingetragen von Claude für Spock)
+
+**So bitte vorgehen, wie letztes Mal:** Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf und wird sofort gestellt. Der erste baut auf dem letzten der dreizehnten Runde auf. Nach jedem Punkt alle Tests
+laufen lassen. Fälle, Vorschläge, Testplan und getippter Text dürfen nie verloren gehen. Ist etwas unklar, die einfachere Lösung nehmen und die Frage hier unten anhängen.
+
+**Aufträge**, in dieser Reihenfolge und nur diese. Bitte auch in `2026-12-23_stand-der-ideen.md` eintragen:
+
+1. **G75 Zu lange Fundstellen:** Ein Entwurf zu `sth_start.1001` hatte rund 90.000 Zeichen Fundstellen, dazu die Angaben zum Spielstand. Bei 32.768 Token Kontext meldete Ollama nur „58 Token ein“, die KI hat vom Fall also
+   fast nichts gesehen und antwortete „Belege fehlen“. Für Claude wird bei 15.000 Zeichen gekürzt (`analyse_bug` in `gui.py`), für die lokale KI gar nicht. Bitte vor der Anfrage auf den eingestellten Kontext kürzen, mit
+   Platz für Antwort und Nachsehen. Beschreibung, Auftrag, gesicherte Befunde, Vorprüfung und die Texte des genannten Events bleiben immer drin. Zuerst fallen die vielen gleichen Auslöser weg, das Event wird an rund 60
+   Stellen aufgerufen: Anzahl und einige Beispiele reichen. Gekürztes steht in der Statuszeile. Meldet Ollama deutlich weniger Token, als geschickt wurden, soll das Werkzeug das sagen statt „Belege fehlen“.
+2. **G76 Beide Titel behalten:** Der Titel im Bugreport ist zugleich der Titel in der Liste. Nach „🌐 Felder ins Englische“ verliert Spock deshalb den Überblick. Bitte den deutschen und den englischen Titel getrennt
+   speichern. In „Meldungen“ und in der Fallauswahl steht immer der deutsche, auch nach dem Melden, der englische Forum-Titel in einer eigenen Spalte oder beim Draufzeigen. Suche und „Schon gemeldet?“ finden beide. Im
+   Bericht, bei F8 und im Forum gilt der englische. Bei älteren Fällen, die schon übersetzt sind, steht der deutsche noch in `bugreport.german`.
+3. **G77 Status „bereit“:** Neuer Status zwischen „Entwurf“ und „gemeldet“ für Berichte, die fertig sind und nur noch eingefügt werden müssen. Er steht im Filter, beim Sortieren nach Status an dieser Stelle und unter „Markierte
+   auf:“. Mit dem Link zum Beitrag wird daraus von selbst „gemeldet“. Bitte alle Stellen prüfen, die heute auf „Entwurf“ abfragen, z. B. Vorsortieren und mehrere Entwürfe analysieren. Bestehende Fälle bleiben, wie sie sind.
+4. **G78 Später angehängte Bilder:** Antwort auf deine Frage zu G74: Ja. Bilder, die nach dem ersten Öffnen von „Bugreport“ in der Fehlersuche dazukommen, sollen auch von selbst in den Bericht, solange der Tester die Liste dort
+   nicht selbst geändert hat. Entferntes kommt weiter nicht zurück, gemeldete Fälle bleiben, wie sie sind.
+5. **G81 Testplan nach dem Zusammenlegen:** Antwort auf deine Frage zu G72: Ja, die Verweise im Testplan sollen auf den Hauptfall zeigen.
+6. **G80 Sprachübersicht ohne KI:** siehe unten.
+7. **G79 Große Fälle in mehreren Schritten:** siehe unten.
+8. **G82 Nach mehreren Spalten sortieren:** In „Meldungen“ möchte Spock z. B. nach „Analyse“ und darin nach „Status“ sortieren. Umschalt + Klick auf eine weitere Überschrift soll die zweite Ordnung dazunehmen, ein normaler
+   Klick sortiert wie bisher nur nach dieser Spalte. Die Überschriften zeigen Reihenfolge und Richtung, z. B. „▲1“ und „▼2“. Bitte in allen Tabellen, die sich sortieren lassen, und mit Hinweis beim Draufzeigen.
+
+### Zu G80: Sprachübersicht ohne KI
+
+**Anlass:** Die Vorprüfung zeigt vier Schlüssel in allen Sprachen. Bei `sth_start.1001` sind es aber 106 Texte, und auf Französisch, Polnisch, Spanisch und Portugiesisch sind alle noch englisch. Das fiel erst beim Nachzählen auf.
+
+- Zu den Events und Schlüsseln des Falls alle Texte in allen sieben Sprachen zählen: vorhanden, noch englisch, fehlt. Das Ergebnis steht als kleine Tabelle in den Fundstellen und geht als gesicherter Befund an die KI.
+- Dazu sagen, wie viele der Texte im Skript wirklich benutzt werden (dort 72 von 106). Einzelne Wörter und Eigennamen, die überall gleich heißen dürfen, zählen wie bisher nicht mit.
+- Auf Knopfdruck eine Datei mit den Lücken, je Sprache ein Block im Format der Lokalisierung, als Anhang für den Bugreport.
+- Auf einen zweiten Knopfdruck übersetzt die lokale KI die Lücken in kleinen Portionen. Vorher zeigen, wie viele Texte es sind. Farben, Symbole, `$…$`, `[…]` und Zeilenumbrüche müssen danach mit dem Original übereinstimmen, sonst
+  bleibt der Eintrag leer. In der Datei steht, dass die Übersetzungen mit KI erstellt und nicht geprüft sind.
+
+### Zu G79: Große Fälle in mehreren Schritten
+
+**Wunsch von Spock:** Die lokale KI soll auch größere Fälle schaffen. G75 verhindert nur, dass sie gar nichts sieht.
+
+- Enthält ein Auftrag mehrere Fragen oder Punkte, wird jeder einzeln bearbeitet, mit nur den passenden Fundstellen. Am Ende fasst eine letzte Anfrage die Ergebnisse zu einer Analyse zusammen.
+- Vorher zeigt das Werkzeug die Schritte an, man kann sie ändern, weglassen oder doch alles in einer Anfrage schicken. Kleine Fälle laufen wie bisher.
+- Jedes Zwischenergebnis wird sofort gespeichert. Nach Abbrechen, Absturz oder Neustart geht es beim nächsten Schritt weiter.
+- Ist ein Schritt unklar, steht das in der Zusammenfassung, die übrigen Ergebnisse bleiben gültig. An Claude geht dabei nichts ohne Rückfrage.
+- Prüffälle: `STH_policy.999` (sechs Punkte, u. a. zu breiter Knopf, Fragezeichen, fehlende Texte) und `sth_start.1001`.
+
+**Danach bitte anhalten.** Am Ende bitte wieder die kurze Testliste.
