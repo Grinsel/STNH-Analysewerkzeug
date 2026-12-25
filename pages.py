@@ -106,6 +106,7 @@ class ReportPage(stepkeys.StepKeys):
         self._cells: list[tuple[ttk.Frame, list[tuple[str, list]]]] = []       # Zeile -> (Feld, [(Baustein, Lage)])
         self._shown: set[str] = set()
         self.combos: dict[str, ttk.Combobox] = {}
+        self.entries: dict[str, ttk.Entry] = {}
         labels = dict(self.FIELDS)
         for r, row in enumerate(layout):
             fr = ttk.Frame(grid)
@@ -130,6 +131,7 @@ class ReportPage(stepkeys.StepKeys):
                     w.bind("<<ComboboxSelected>>", lambda e, k=key: self._chosen(k))
                 else:
                     w = ttk.Entry(fr, textvariable=v, width=14 if len(row) > 1 else 60)
+                self.entries[key] = w
                 w.pack(side="left", fill="x", expand=True, padx=(0, 10))
                 v.trace_add("write", lambda *_: self.preview())
                 if key in self.HINTS:

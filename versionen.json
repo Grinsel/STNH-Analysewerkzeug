@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.92.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Einfache Rechtschreibprüfung für Deutsch und Englisch: Unbekannte Wörter in Titel, Beschreibung und Bugreport sind rot unterstrichen, Rechtsklick zeigt Vorschläge und „Wort merken“. Ohne KI und Internet, in den Einstellungen abschaltbar."
+  ],
+  "en": [
+   "Simple spell check for German and English: unknown words in title, description and bug report are underlined in red, right-click shows suggestions and \"Remember word\". No AI and no internet, can be switched off in the settings."
+  ],
+  "fi": [
+   "Yksinkertainen oikeinkirjoituksen tarkistus saksalle ja englannille: tuntemattomat sanat otsikossa, kuvauksessa ja virheraportissa alleviivataan punaisella, hiiren oikea painike näyttää ehdotukset ja \"Muista sana\". Ilman tekoälyä ja internetiä, voi poistaa käytöstä asetuksissa."
+  ]
+ },
+ {
   "version": "1.91.0",
   "datum": "25.12.2026",
   "de": [

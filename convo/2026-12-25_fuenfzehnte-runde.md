@@ -1,7 +1,7 @@
 # Fünfzehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Ergebnis auf einen Blick (G83) ist 1.88.0. Gegenprüfung mit Claudes Stellen (G84) ist 1.89.0. Schritte bei mehreren Entwürfen (G85) ist 1.90.0. Tippfehler im Schlüssel (G86) ist 1.91.0.
+Status: offen (wartet auf Spock: Pull Requests 101 bis 105 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Ergebnis: Ergebnis auf einen Blick (G83) ist 1.88.0. Gegenprüfung mit Claudes Stellen (G84) ist 1.89.0. Schritte bei mehreren Entwürfen (G85) ist 1.90.0. Tippfehler im Schlüssel (G86) ist 1.91.0. Rechtschreibprüfung (G87) ist 1.92.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -72,3 +72,28 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Gesucht wird auch im Titel. Pfade, Dateinamen, Spielstände und `$…$` zählen nicht.
 - Bei mehreren Entwürfen steht der Hinweis hinter dem Ergebnis, gefragt wird nicht. Beim Öffnen des Entwurfs ist er mit den Knöpfen da.
 - Nur wenn etwas unbekannt ist, liest das Werkzeug einmal die Skripte des Grundspiels. Das dauert ein paar Sekunden, danach geht es sofort.
+**5. G87 Einfache Rechtschreibprüfung, Version 1.92.0:**
+
+- **Keine Zusatzinstallation, kein Internet:** Deutsch prüft das Wörterbuch, das in Windows steckt. Das englische fehlt in einem deutschen Windows oft. Dann gilt der Wortschatz der englischen Texte von Mod und Grundspiel,
+  rund 73.000 Wörter. Von 1.449 englischen Wörtern aus der Oberfläche dieses Werkzeugs fehlten darin gut zwanzig, die meisten davon sind jetzt ergänzt.
+- **Bremst nicht:** Geprüft wird erst in einer Tipppause und in kleinen Portionen. Die Oberfläche stand dabei höchstens 19 Millisekunden still. Nach dem Start dauert es ein paar Sekunden, bis der Wortschatz gelesen ist.
+- Unterstrichen wird in Titel, Beschreibung und im Bugreport in Titel, „Titel im Forum“, „Was / Wo“, „Letzte Aktion“ und den vier Textfeldern. Das Wort an der Schreibmarke wartet, bis du weitertippst.
+- Ohne Strich bleiben Schlüssel, Event-IDs, Pfade, Textbefehle, Text in Anführungszeichen, Abkürzungen in Großbuchstaben, der aus dem Screenshot gelesene Block und alle Wörter aus den Texten der Mod.
+- „Wort merken“ schreibt nur in die Einstellungen des Werkzeugs, nicht in das Wörterbuch von Windows. Abschalten geht unter ⚙ Einstellungen, dort steht auch, welche Wörterbücher benutzt werden.
+- **Grenze:** Steht ein Tippfehler auch in den Spieltexten, gilt er als richtig. Grammatik prüft das Werkzeug nicht. Unter Linux gibt es die Prüfung nicht, das Werkzeug läuft dort ohne sie.
+
+**Alle fünf Aufträge sind fertig**, übersprungen wurde nichts. Jetzt halte ich an.
+
+**Bitte testen:**
+
+1. **Kasten (101):** `2026-12-25_005601` öffnen, Reiter „KI-Analyse“: Gelb, mit den offenen Punkten. Passen die drei kurzen Antworten?
+2. **Farben (101):** In „Meldungen“ nach „Analyse“ sortieren. Lesbar in deinem Farbdesign?
+3. **Gegenprüfung (102):** Denselben Fall noch einmal mit Claude und Prüfer „lokal“ analysieren. Nennt sie die drei `_delayed`-Texte jetzt belegt?
+4. **Reihe mit Schritten (103):** Zwei Entwürfe markieren, einer davon mit mehreren Punkten, „🖥 Lokal analysieren“. Nach einem Schritt anhalten, dann noch einmal starten.
+5. **Tippfehler (104):** `2026-12-25_003943` neu suchen: „Meintest du: building_machine_fabrication_1“.
+6. **Rechtschreibung (105):** Ein paar Tage eingeschaltet lassen. Stört etwas, das richtig ist?
+
+**Fragen:**
+
+- Bei einer Reihe aus kleinen Entwürfen startet die lokale Analyse weiter ohne Rückfrage. Soll sie immer vorher fragen?
+- Welche Wörter unterstreicht die Rechtschreibprüfung zu Unrecht? Dann nehme ich sie fest auf.

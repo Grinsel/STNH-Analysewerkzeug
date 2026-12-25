@@ -161,6 +161,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G84 | Gegenprüfung sieht die Stellen, die Claude gelesen hat | 1.89.0 |
 | G85 | Schritte auch beim Analysieren mehrerer Entwürfe | 1.90.0 |
 | G86 | Tippfehler in Schlüsseln und Event-IDs erkennen | 1.91.0 |
+| G87 | Einfache Rechtschreibprüfung für Deutsch und Englisch | 1.92.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

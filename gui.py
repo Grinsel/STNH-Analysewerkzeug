@@ -69,6 +69,7 @@ import places
 import precheck
 import scanner
 import settings
+import spell
 import similar
 import steps
 import suggest
@@ -88,7 +89,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.91.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.92.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -543,6 +544,7 @@ class App(tk.Tk):
         self.autosave = caseflow.AutoSave(self)
         self.after(self.autosave.EVERY, self.autosave.run)
         self.after(100, self._poll)
+        self.after(1500, self.spell.start)                    # erst, wenn das Fenster steht
         self.set_mode(self.mode)
         self.after(150, self._note_start)
         self.after(200, self._first_version)
@@ -951,6 +953,11 @@ class App(tk.Tk):
         self.news_page = pages.NewsPage(self, self.page_news)
         self.text_page = textpage.TextPage(self, self.page_text)
         self.beginner = beginner.BeginnerPage(self)
+        self.spell = spell.Watch(self)
+        for t in (self.txt_desc, *self.report_page.txt.values()):
+            self.spell.text(t)
+        for e in (self.ent_title, *(self.report_page.entries[k] for k in ("title", "title_en", "what_where", "recent_action"))):
+            self.spell.entry(e)
         self.main.bind("<<NotebookTabChanged>>", lambda e: self._tab_changed())
 
     def _textbox(self, parent, height=20, mono=True) -> tk.Text:

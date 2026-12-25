@@ -6562,5 +6562,33 @@
  "ähnlich": {
   "en": "similar",
   "fi": "samankaltainen"
+ },
+ "Unbekannte Wörter in Titel, Beschreibung und Bugreport unterstreichen (Rechtsklick zeigt Vorschläge)": {
+  "en": "Underline unknown words in title, description and bug report (right-click shows suggestions)",
+  "fi": "Alleviivaa tuntemattomat sanat otsikossa, kuvauksessa ja virheraportissa (hiiren oikea painike näyttää ehdotukset)"
+ },
+ "Das geht hier nicht: Windows hat kein deutsches Wörterbuch (Windows-Einstellungen, Sprache, Deutsch, Rechtschreibprüfung).": {
+  "en": "Not possible here: Windows has no German dictionary (Windows settings, language, German, spell checking).",
+  "fi": "Ei onnistu täällä: Windowsissa ei ole saksan sanakirjaa (Windowsin asetukset, kieli, saksa, oikeinkirjoitus)."
+ },
+ "Wörterbücher: Deutsch von Windows, Englisch aus den Texten des Spiels. Gemerkte Wörter stehen nur in den Einstellungen des Werkzeugs.": {
+  "en": "Dictionaries: German from Windows, English from the game's texts. Remembered words are only stored in the tool's settings.",
+  "fi": "Sanakirjat: saksa Windowsista, englanti pelin teksteistä. Muistetut sanat ovat vain työkalun asetuksissa."
+ },
+ "Wörterbücher: Deutsch und Englisch von Windows. Gemerkte Wörter stehen nur in den Einstellungen des Werkzeugs.": {
+  "en": "Dictionaries: German and English from Windows. Remembered words are only stored in the tool's settings.",
+  "fi": "Sanakirjat: saksa ja englanti Windowsista. Muistetut sanat ovat vain työkalun asetuksissa."
+ },
+ "Kein Vorschlag": {
+  "en": "No suggestion",
+  "fi": "Ei ehdotusta"
+ },
+ "Wort merken": {
+  "en": "Remember word",
+  "fi": "Muista sana"
+ },
+ "„{}“ ist gemerkt und wird nicht mehr unterstrichen.": {
+  "en": "\"{}\" is remembered and will no longer be underlined.",
+  "fi": "\"{}\" on muistettu eikä sitä enää alleviivata."
  }
 }
