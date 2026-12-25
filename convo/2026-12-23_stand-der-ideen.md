@@ -158,6 +158,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G79 | Große Fälle in mehreren Schritten für die lokale KI | 1.86.0 |
 | G82 | Tabellen nach mehreren Spalten sortieren | 1.87.0 |
 | G83 | Ergebnis auf einen Blick: farbiger Kasten und Farbe in „Meldungen“ | 1.88.0 |
+| G84 | Gegenprüfung sieht die Stellen, die Claude gelesen hat | 1.89.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

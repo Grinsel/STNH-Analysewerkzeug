@@ -6494,5 +6494,13 @@
  "{} (falsch)": {
   "en": "{} (wrong)",
   "fi": "{} (väärin)"
+ },
+ "Die Datei {} gibt es weder in der Mod noch im Grundspiel.": {
+  "en": "The file {} exists neither in the mod nor in the base game.",
+  "fi": "Tiedostoa {} ei ole modissa eikä peruspelissä."
+ },
+ "In {} gibt es Zeile {} nicht, die Datei hat {}.": {
+  "en": "In {} there is no line {}, the file has {}.",
+  "fi": "Tiedostossa {} ei ole riviä {}, tiedostossa on {} riviä."
  }
 }

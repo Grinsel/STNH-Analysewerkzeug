@@ -1,7 +1,7 @@
 # Fünfzehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Ergebnis auf einen Blick (G83) ist 1.88.0.
+Ergebnis: Ergebnis auf einen Blick (G83) ist 1.88.0. Gegenprüfung mit Claudes Stellen (G84) ist 1.89.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -51,3 +51,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Zeichen und Wort stehen immer dabei: ✓ bestätigt, ◐ Punkte offen, ? Belege fehlen, ✗ widerlegt oder abgebrochen. In „Meldungen“ sitzt links daneben eine farbige Marke, sortiert wird nach der Stufe.
 - Bricht ein neuer Versuch ab und es gab schon ein Ergebnis, bleibt dessen Farbe, und der Kasten sagt es. Rot wird nur ein Fall ohne früheres Ergebnis.
 - Den Prüffall `2026-12-25_005601` habe ich nicht, er liegt nur bei dir. Ein nachgebauter Fall mit Urteil „TEILWEISE“ und denselben drei `_delayed`-Aussagen zeigt Gelb mit den offenen Punkten.
+**2. G84 Gegenprüfung sieht, was Claude gelesen hat, Version 1.89.0:**
+
+- Vor der lokalen Gegenprüfung sucht das Werkzeug alle Angaben mit Datei und Zeile aus der Analyse, liest sie aus der Mod, sonst aus dem Grundspiel, und gibt sie mit je drei Zeilen davor und dahinter mit. Höchstens 14 Stellen und
+  9.000 Zeichen, bei kleinem Kontext weniger. Beim Kürzen (G75) bleiben sie drin.
+- Fehlt die Datei oder die Zeile, steht das im Verlauf, unter „nicht belegt“ und im Kasten (G83). Aus einem „BESTÄTIGT“ wird dann „TEILWEISE“.
+- Steht an der Stelle keiner der Namen, die die Analyse daneben nennt, erfährt das der Prüfer, samt der Zeile, in der der Name wirklich steht. Eine verrutschte Zeilennummer allein zählt nicht als widerlegt.
+- Nennt die Analyse nur einen Schlüssel ohne Datei und Zeile, liest das Werkzeug nichts nach. Claude bekommt nichts zusätzlich, es sieht selbst nach.

@@ -107,7 +107,7 @@ def build(d: dict) -> dict:
         out |= {"now": "Nicht melden. Die Gegenprüfung hält die Ursache für falsch: Einwände unten ansehen und neu analysieren, am besten mit Claude.", "open": open_points(ai)[:OPEN]}
     elif at == YELLOW:
         found = [p["text"] + " (unklar geblieben)" for p in points if p["level"] == ORANGE] + open_points(ai) if verdict != "KORRIGIERT" else [p["text"] + " (unklar geblieben)" for p in points if p["level"] == ORANGE]
-        out["open"] = found[:OPEN]
+        out["open"] = list(dict.fromkeys([short(x, 180) for x in d.get("claims", []) if "gibt es" in x] + found))[:OPEN]
         out["now"] = ("Claudes Fassung hat niemand mehr geprüft: im Spiel testen, dann in den Bugreport übernehmen." if verdict == "KORRIGIERT" else
                       "Es gab keine Gegenprüfung: im Spiel testen oder noch einmal mit Prüfer analysieren, dann melden." if not verdict else
                       "Die offenen Punkte im Spiel oder in den Dateien prüfen. Was stimmt, kann in den Bugreport." if out["open"] else

@@ -43,6 +43,7 @@ import caseflow
 import cases
 import casespage
 import chain
+import cited
 import column
 import costs
 import crash
@@ -86,7 +87,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.88.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.89.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1591,7 +1592,7 @@ class App(tk.Tk):
     def _new_glance(self):
         """Nach einer Analyse. Der Verlauf der KI steht schon im Textfeld."""
         self._glance = {}
-        self._glance = glance.build(self.case_data())
+        self._glance = glance.build(self.case_data() | {"claims": list(getattr(self, "_claims", []))})
         self.glance_box.show(self._glance)
 
     def _stopped(self, why: str = ""):
@@ -2594,6 +2595,20 @@ class App(tk.Tk):
             text = self._looked if len(self._looked) <= limit else self._looked[:limit] + "\n… (gekürzt)"
             return f"\n\n## Selbst nachgesehen (Ergebnisse der Werkzeuge, verlässlich)\n{text}\n" if text else ""
 
+        def quoted(analysis: str) -> str:
+            """Stellen, die die Analyse nennt, für den lokalen Prüfer. Was es davon nicht gibt, steht auch im Verlauf und zählt als nicht belegt."""
+            try:
+                files = list(getattr(self.search, "lines", None) or ())
+                text, wrong = cited.collect(analysis, step_paths[0], step_paths[1], files, min(9000, int(self.cfg.get("ollama_num_ctx", 32768)) // 3))
+            except Exception as exc:  # noqa: BLE001 – ohne das Nachlesen geht die Prüfung wie früher
+                self.q.put(("info", f"Genannte Stellen nicht lesbar: {exc}"))
+                return ""
+            if wrong:
+                self.q.put(("ai_chunk", "(Nachgelesen, ohne KI: " + " ".join(wrong) + ")\n"))
+                told = "\n".join(self._claims)
+                self._claims += [w for w in wrong if w not in told and not any(f"Die Datei {f}" in w and f in told for f in re.findall(r"[\w./\-]+\.\w{3,4}\b", w))]
+            return text
+
         def again(complete, analysis: str, objections: str, must: bool = True) -> str:
             return ask(complete, bugsearch.build_revision_prompt(current[0] + looked(), analysis, objections), must)
 
@@ -2727,7 +2742,7 @@ class App(tk.Tk):
             verdict = "UNKLAR"
             for r in range(rounds):
                 put(f"\n\n═══ Gegenprüfung {r + 1} ({'Claude' if rev_engine == 'claude' else 'lokal'}) ═══\n")
-                ask_for = bugsearch.build_review_prompt(desc, full_ctx + (looked() if rev_engine == "ollama" else ""), analysis, task=task,
+                ask_for = bugsearch.build_review_prompt(desc, full_ctx + (looked() + quoted(analysis) if rev_engine == "ollama" else ""), analysis, task=task,
                                                         with_fix=rev_engine == "claude")
                 review = by_claude(complete, ask_for) if rev_engine == "claude" else by_local(complete, ask_for)
                 if not review and self._ai_note:

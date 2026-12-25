@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.89.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Die lokale Gegenprüfung sieht jetzt auch die Stellen, die Claude gelesen hat: Nennt eine Analyse Datei und Zeile, liest das Werkzeug sie nach und gibt sie mit. Gibt es eine Stelle nicht, steht das dabei."
+  ],
+  "en": [
+   "The local cross-check now also sees the places Claude read: if an analysis names a file and line, the tool looks it up and passes it on. If a place does not exist, it says so."
+  ],
+  "fi": [
+   "Paikallinen ristiintarkistus näkee nyt myös Clauden lukemat kohdat: jos analyysi nimeää tiedoston ja rivin, työkalu lukee sen ja välittää eteenpäin. Jos kohtaa ei ole, se kerrotaan."
+  ]
+ },
+ {
   "version": "1.88.0",
   "datum": "25.12.2026",
   "de": [
