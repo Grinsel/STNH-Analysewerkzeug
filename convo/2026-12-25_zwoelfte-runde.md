@@ -1,7 +1,7 @@
 # Zwölfte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit
-Ergebnis: Sortieren (G65) ist 1.70.1. Vorprüfung Teil 1 (G63 a und e) ist 1.71.0. Vorprüfung Teil 2 (G63 b, c, d) ist 1.72.0.
+Ergebnis: Sortieren (G65) ist 1.70.1. Vorprüfung Teil 1 (G63 a und e) ist 1.71.0. Vorprüfung Teil 2 (G63 b, c, d) ist 1.72.0. Kommentar der Entwickler (G64) ist 1.73.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -83,3 +83,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
   `common/inline_scripts` zählen mit. Aufstiegsvorteile habe ich dazugenommen.
 - b) und c) laufen nur bei Textfehlern. Alles zusammen braucht höchstens 9.000 Zeichen, a) und e) stehen vorn, gekürzt wird hinten. Die Suche dauert weniger als eine Sekunde länger.
 - **Noch offen:** Ob die lokale KI damit wirklich bessere Antworten gibt, konnte ich mit dem kleinen Modell hier nicht sinnvoll messen. Am besten dieselben sechs Entwürfe wie am 25.12. noch einmal nehmen.
+**3. G64 Kommentar der Entwickler, Version 1.73.0:**
+
+- Er steht in der Vorprüfung ganz oben und zusätzlich mit Zeilennummer über dem Codeblock. Trennlinien und auskommentierter Code zählen nicht, eine Leerzeile dazwischen trennt.
+- `tech_physics_subspace_34`: Der Kommentar verspricht „+2 research district“, die Vorprüfung zeigt darunter, dass die Forschung in Wahrheit `… = 0.01` in den Forschungsbezirken bewirkt. Beides steht jetzt nebeneinander.
+- „💬 Kommentar übersetzen“ erscheint nur, wenn es einen noch nicht übersetzten Kommentar gibt. Wechselst du inzwischen den Fall, kommt die Übersetzung trotzdem in den richtigen.
+- **Dabei gefunden:** Beim ersten Ausprobieren kam vom lokalen Modell minutenlang nichts zurück, beim zweiten Mal dauerte es Sekunden. Vermutlich hatte es sich festgeschrieben. Das hätte auch eine Großprüfung über
+  Nacht aufhalten können. Antworten beim Vorsortieren, Übersetzen und in der Großprüfung enden jetzt spätestens nach 3.000 Token.

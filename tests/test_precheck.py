@@ -1,4 +1,5 @@
 """Vorprüfung ohne KI (precheck.py). Start: python -m unittest discover tests"""
+import json
 import sys
 import tempfile
 import time
@@ -55,6 +56,7 @@ def worlds(base: Path) -> tuple[Path, Path]:
     write(mod, "common/districts/d.txt", "district_lab = {\n\ttriggered_planet_modifier = {\n\t\tpotential = {\n\t\t\towner = { has_technology =  tech_works_here }\n\t\t}\n\t\tplanet_labs_mult = 0.02\n\t}\n"
           "\ttriggered_planet_modifier = {\n\t\tpotential = { always = yes }\n\t\tother_thing_add = 5\n\t}\n}")
     write(mod, "common/inline_scripts/x/more.txt", "triggered_planet_modifier = {\n\tpotential = { owner = { has_country_flag = sth_has_tech_works_here } }\n\tmodifier = { planet_max_districts_add = 1 }\n}")
+    write(mod, "common/technology/c.txt", "# tech_old_one = {\n# }\n##########\n### Sensors - +2 research district\n# Lab utility II\ntech_with_comment = {\n\tcost = 1\n}\n# gehört nicht dazu\n\ntech_no_comment = {\n\tcost = 1\n}\n# cost = 5\ntech_old_code = {\n\tcost = 1\n}")
     write(mod, "common/ai_budget/i.txt", "ai_thing = {\n\tweight = 1\n\tpotential = { has_technology = tech_works_here }\n\tyard_speed_mult = 3\n}\n# has_technology = tech_works_here")
     return mod, game
 
@@ -135,6 +137,20 @@ class Checks(unittest.TestCase):
         self.assertIn("ship_speed_mult = 0.1", part)
         self.assertIn("fragt sie sonst niemand ab", part)
 
+    def test_comment_of_the_developers(self):
+        _, part = self.run_("tech_with_comment tech_no_comment tech_old_code", text_issue=False)
+        self.assertIn("- tech_with_comment (common/technology/c.txt:4): „Sensors - +2 research district Lab utility II“", part)
+        self.assertEqual(len(precheck.said(part)), 1)                                         # keine Trennlinie, kein alter Code, keine Leerzeile dazwischen
+        self.assertTrue(self.s.block_at("common/technology/c.txt", 7).startswith("     4  ### Sensors - +2 research district\n     5  # Lab utility II\n     6  tech_with_comment"))
+        self.assertTrue(self.s.block_at("common/technology/c.txt", 12).startswith("    11  tech_no_comment"))
+
+    def test_translation_goes_below_the_original(self):
+        _, part = self.run_("tech_with_comment", text_issue=False)
+        self.assertIn("1. Sensors - +2 research district", precheck.translation_prompt(part, "auf Deutsch"))
+        new = precheck.translated(part, "Gerne!\n1. „Sensoren, +2 Forschungsbezirk“")
+        self.assertIn("Lab utility II“\n" + precheck.TRANSLATED + "Sensoren, +2 Forschungsbezirk", new)
+        self.assertEqual((precheck.said(new), precheck.translated(part, "Das kann ich nicht"), precheck.said("")), ([], part, []))
+
     def test_space_is_limited(self):
         self.assertIn(precheck.NOTHING, self.run_("nichts")[1])
         long = precheck._fit(["### a\n" + "x\n" * 3000, "### b\n" + "y\n" * 3000, "### c\n" + "z\n" * 3000])
@@ -176,6 +192,57 @@ class InTheTool(AppCase):
         self.assertIn("Textbefehl [GetMindDesc]", ctx.split(precheck.HEAD)[0])                # oben bei den gesicherten Befunden
         self.assertTrue(any("GetMindDesc" in f for f in app._bug_facts))
         self.assertIn("undine_vanguard", self.search("building_depot_1 lässt sich nicht bauen"))
+
+    def test_button_translates_into_the_case_it_was_started_for(self):
+        app = self.app
+        app._engines, app._abilities = (["m"], False), {}
+        self.search("building_depot_1 lässt sich nicht bauen")
+        app._show_step()
+        self.assertEqual(app.btn_comment.winfo_manager(), "")
+        self.search("tech_with_comment bringt nichts")
+        app._show_step()
+        self.assertEqual(app.btn_comment.winfo_manager(), "place")
+        case = app.case_id()
+
+        def ollama(*a):
+            time.sleep(.2)
+            return "1. Übersetzt"
+        with mock.patch.object(app, "_run_ollama", ollama), mock.patch.object(gui, "stellaris_running", lambda: False), mock.patch.object(app, "_ollama_unload", lambda *a: None), \
+                mock.patch.object(app, "_run_claude", side_effect=AssertionError):
+            app.translate_comments()
+            app.save_case()
+            app.new_case()
+            app.txt_desc.insert("1.0", "ein anderer Fall")
+            self.wait(lambda: not app._busy)
+            app.update()
+        self.assertEqual((app.txt_desc.get("1.0", "end").strip(), app._bug_ctx_text), ("ein anderer Fall", ""))
+        app.open_case_file(app.CASES / f"{case}.json")
+        self.assertIn(precheck.TRANSLATED + "Übersetzt", app._bug_ctx_text)
+        app._show_step()
+        self.assertEqual(app.btn_comment.winfo_manager(), "")
+
+    def test_answers_outside_a_case_have_an_end(self):
+        app, sent = self.app, []
+
+        class Conn:
+            sock = None
+
+            def __init__(self, *a, **k): pass
+
+            def connect(self): pass
+
+            def close(self): pass
+
+            def request(self, method, path, body, head): sent.append(json.loads(body)["options"].get("num_predict"))
+
+            def getresponse(self): raise OSError("Ende")
+        app._usage = {"in": 0, "out": 0}
+        with mock.patch.object(gui.http.client, "HTTPConnection", Conn):
+            for apart in (True, False):
+                app._apart = apart
+                with self.assertRaises(Exception):
+                    app._ollama_turn([], "m", None, None, lambda: False)
+        self.assertEqual(sent, [app.LONGEST, None])
 
     def test_a_failure_does_not_stop_the_search(self):
         with mock.patch.object(precheck, "run", side_effect=ValueError("x")):

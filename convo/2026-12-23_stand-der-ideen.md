@@ -138,6 +138,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G60 | Großprüfung mit der lokalen KI, erster Bereich: Anführereigenschaften | 1.70.0 |
 | G65 | Vorsortieren: Spalte „Dabei“ sortiert richtig | 1.70.1 |
 | G63 | Vorprüfung ohne KI: leere Textbefehle, Bedingungen, alle Sprachen, gleiche Sätze, wo etwas wirkt | 1.71.0, 1.72.0 |
+| G64 | Kommentar der Entwickler in den Fundstellen, lokal übersetzbar | 1.73.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -136,6 +136,48 @@ def commands(index, known: Commands, keys: list[str]) -> list[str]:
 
 
 # --------------------------------------------------------------------------
+# Kommentare der Entwickler
+# --------------------------------------------------------------------------
+
+COMMENTS = "### Kommentar der Entwickler direkt über dem Objekt (zeigt oft, was gemeint war, kann veraltet sein)"
+SAID = re.compile(r"^- (\S+) \(([^()\n]+:\d+)\): „(.*)“$", re.M)
+TRANSLATED = "  Übersetzt von der lokalen KI: "
+
+
+def comments(s, objects: list[str]) -> str:
+    out = []
+    for key in objects:
+        at = s.defs.get(key) or getattr(s, "keyed", {}).get(key)
+        if at and (said := s.comment_above(*at)):
+            out.append(f"- {key} ({at[0]}:{said[0][0]}): „{' '.join(t.strip('# ') for _, t in said)[:600]}“")
+    return "\n".join(out)
+
+
+def said(ctx: str) -> list[re.Match]:
+    """Kommentare in den Fundstellen, die noch nicht übersetzt sind."""
+    start = ctx.find(COMMENTS)
+    if start < 0:
+        return []
+    end = ctx.find("\n\n", start)
+    return [m for m in SAID.finditer(ctx, start, end if end > 0 else len(ctx)) if not ctx[m.end():].startswith("\n" + TRANSLATED)]
+
+
+def translation_prompt(ctx: str, into: str) -> str:
+    lines = "\n".join(f"{n}. {m.group(3)}" for n, m in enumerate(said(ctx), 1))
+    return (f"Übersetze diese Kommentare aus dem Skript einer Stellaris-Mod {into}. Zahlen, Schlüssel und Befehle bleiben unverändert. Ergänze und erkläre nichts.\n"
+            f"Antworte nur mit denselben nummerierten Zeilen.\n\n{lines}")
+
+
+def translated(ctx: str, answer: str) -> str:
+    """Fundstellen mit den Übersetzungen unter dem jeweiligen Original."""
+    got = {int(n): t.strip().strip("„“\"") for n, t in re.findall(r"^\W*(\d+)[.):]\s*(\S.*)$", answer, re.M)}
+    for n, m in reversed(list(enumerate(said(ctx), 1))):     # von hinten, sonst verschieben sich die Stellen
+        if got.get(n):
+            ctx = ctx[:m.end()] + "\n" + TRANSLATED + got[n] + ctx[m.end():]
+    return ctx
+
+
+# --------------------------------------------------------------------------
 # e) Bedingungen
 # --------------------------------------------------------------------------
 
@@ -443,6 +485,8 @@ def run(s, index, objects: list[str], own: list[str], loose: list[str], said: st
     if not text_issue:                                       # sonst hielte die KI das für die Ursache eines ganz anderen Fehlers
         facts, aside = [], facts + aside
     parts = []
+    if text := comments(s, objects):
+        parts.append(COMMENTS + "\n" + text)
     if text := conditions(s, objects):
         parts.append("### Eigene Trigger in den Bedingungen\n" + text)
     if text := effects(s, objects):

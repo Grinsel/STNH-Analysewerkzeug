@@ -82,7 +82,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.72.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.73.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1168,6 +1168,8 @@ class App(tk.Tk):
         self.bug_nb.pack(fill="both", expand=True)
         tip(ttk.Button(right, text="⧉", width=3, command=self.own_window), "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").place(
             in_=self.bug_nb, relx=1, y=0, anchor="ne")
+        self.btn_comment = tip(ttk.Button(right, text="💬 Kommentar übersetzen", style="Small.TButton", command=self.translate_comments),
+                               "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen")      # nur zu sehen, wenn es welche gibt
         self.txt_bug_ctx = self._textbox(self.bug_nb)
         self.txt_bug_ai = self._textbox(self.bug_nb, mono=False)
         self.bug_nb.add(self.txt_bug_ctx.master, text="Fundstellen")
@@ -1421,6 +1423,12 @@ class App(tk.Tk):
     def _show_step(self):
         """Nächsten Schritt der Fehlersuche hervorheben. Während gearbeitet wird, bleibt die Markierung stehen."""
         self.column.follow()
+        want = lang.current != "en" and bool(precheck.said(self._bug_ctx_text))      # die Kommentare sind englisch
+        if want != bool(self.btn_comment.winfo_manager()):
+            if want:
+                self.btn_comment.place(in_=self.bug_nb, relx=1, x=-int(50 * self.scale), y=int(4 * self.scale), anchor="ne")
+            else:
+                self.btn_comment.place_forget()
         if self.lbl_title.cget("text") != (guess := self.guessed_title()):
             self.lbl_title.configure(text=guess)
         if not self._busy:
@@ -3004,6 +3012,30 @@ class App(tk.Tk):
         win.bind("<Escape>", lambda e: win.destroy())
         t.focus_set()
 
+    def translate_comments(self):
+        """Kommentare der Entwickler mit der lokalen KI übersetzen. Das Ergebnis kommt in den Fall, für den es gestartet wurde."""
+        if self._busy:
+            return
+        if not self.engine_ready("ollama"):
+            self.var_info.set("Zum Übersetzen fehlt ein lokales Modell. Läuft Ollama?")
+            return
+        case, raw = self.case_id(), tk.Text(self)
+        self._ai_case, self._extra_dirs, self._paid = "", [], False
+
+        def done(answer: str):
+            raw.destroy()
+            with caseflow.at(self, case) as place:
+                if place.gone:
+                    return
+                new = precheck.translated(self._bug_ctx_text, answer)
+                found = new != self._bug_ctx_text
+                if found:
+                    self._bug_ctx_text = new
+                    self._set_text(self.txt_bug_ctx, new)
+                    self.save_case()
+            self.var_info.set("Kommentar übersetzt. Er steht in den Fundstellen unter dem Original." if found else "Die lokale KI hat keine brauchbare Übersetzung geliefert.")
+        self.run_ai("ollama", precheck.translation_prompt(self._bug_ctx_text, lang.ANSWER_IN[lang.current]), raw, ttk.Label(self), done, apart=True)
+
     def own_window(self):
         """Den Text des gewählten Reiters (Fundstellen, KI-Analyse …) in ein eigenes Fenster holen."""
         page = self.bug_nb.select()
@@ -3710,10 +3742,14 @@ class App(tk.Tk):
         self._usage["gpu"] = self._ollama_gpu_share(model)
         return answer
 
+    LONGEST = 3000                                       # Token je Antwort beim Vorsortieren, Übersetzen und in der Großprüfung
+
     def _ollama_turn(self, messages: list[dict], model: str, tools: list | None, think: bool | None, stopped) -> dict:
         """Eine Anfrage an Ollama. Die Antwort erscheint, während sie entsteht, beim Nachdenken nur ein Hinweis in der Statuszeile."""
         body = {"model": model, "stream": True, "messages": messages, "keep_alive": self.cfg.get("ollama_keep_alive", "3m"),
                 "options": {"num_ctx": int(self.cfg.get("ollama_num_ctx", 32768)), "temperature": 0.2}}
+        if self._apart:                                     # kurze, feste Antworten: Ein Modell, das sich festschreibt, hielte sonst die ganze Nacht auf
+            body["options"]["num_predict"] = self.LONGEST
         body |= ({"tools": tools} if tools else {}) | ({} if think is None else {"think": think})
         url = urllib.parse.urlsplit(self.cfg["ollama_url"].rstrip("/") + "/api/chat")
         conn = (http.client.HTTPSConnection if url.scheme == "https" else http.client.HTTPConnection)(url.netloc, timeout=900)

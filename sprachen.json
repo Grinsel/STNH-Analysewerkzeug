@@ -5890,5 +5890,25 @@
  "Vorprüfung ohne KI: Sprachen und gleiche Sätze …": {
   "en": "Pre-check without AI: languages and identical sentences …",
   "fi": "Esitarkistus ilman tekoälyä: kielet ja samat lauseet …"
+ },
+ "💬 Kommentar übersetzen": {
+  "en": "💬 Translate comment",
+  "fi": "💬 Käännä kommentti"
+ },
+ "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen": {
+  "en": "Translate the developers' comments in the findings locally, the original stays",
+  "fi": "Käännä kehittäjien kommentit paikallisesti, alkuperäinen säilyy"
+ },
+ "Zum Übersetzen fehlt ein lokales Modell. Läuft Ollama?": {
+  "en": "A local model is needed for translating. Is Ollama running?",
+  "fi": "Kääntämiseen tarvitaan paikallinen malli. Onko Ollama käynnissä?"
+ },
+ "Kommentar übersetzt. Er steht in den Fundstellen unter dem Original.": {
+  "en": "Comment translated. It is in the findings below the original.",
+  "fi": "Kommentti käännetty. Se on löydöissä alkuperäisen alla."
+ },
+ "Die lokale KI hat keine brauchbare Übersetzung geliefert.": {
+  "en": "The local AI did not deliver a usable translation.",
+  "fi": "Paikallinen tekoäly ei antanut kelvollista käännöstä."
  }
 }

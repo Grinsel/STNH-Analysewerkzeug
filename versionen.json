@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.73.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Steht direkt über einem gefundenen Objekt ein Kommentar der Entwickler, zeigen ihn die Fundstellen, und die KI bekommt ihn mit. „💬 Kommentar übersetzen“ übersetzt ihn lokal, das Original bleibt stehen.",
+   "Schreibt sich ein lokales Modell beim Vorsortieren, Übersetzen oder in der Großprüfung fest, bricht die Antwort jetzt nach einer Höchstlänge ab."
+  ],
+  "en": [
+   "If there is a comment by the developers directly above a found object, the findings show it and the AI gets it too. \"💬 Translate comment\" translates it locally, the original stays.",
+   "If a local model gets stuck writing during presorting, translating or the full check, the answer now stops at a maximum length."
+  ],
+  "fi": [
+   "Jos löydetyn kohteen yläpuolella on kehittäjien kommentti, löydöt näyttävät sen ja tekoälykin saa sen. \"💬 Käännä kommentti\" kääntää sen paikallisesti, alkuperäinen säilyy.",
+   "Jos paikallinen malli jää jumiin kirjoittamaan esilajittelussa, kääntämisessä tai laajassa tarkistuksessa, vastaus päättyy nyt enimmäispituuteen."
+  ]
+ },
+ {
   "version": "1.72.0",
   "datum": "25.12.2026",
   "de": [
