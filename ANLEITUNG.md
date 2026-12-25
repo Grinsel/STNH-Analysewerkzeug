@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.79.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.80.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -105,7 +105,9 @@ auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
    auf die Stelle, nicht jeder ist ein Fehler. Fehlt die Auslösekette, rät die lokale KI eher → Schlüssel ergänzen
    oder Claude nehmen.
    **VORPRÜFUNG** (ohne KI, bei jeder Suche): Das Werkzeug schlägt selbst nach, was sich sicher nachschlagen lässt, und gibt es der KI mit. Es kostet keinen ihrer Aufrufe.
-   - **Leere Textbefehle:** `[Get…]` in den Texten des Falls, auch über `$SCHLÜSSEL$` hinweg, deren Definition fehlt oder nur in einer Datei des Grundspiels steht, die die Mod ersetzt.
+   - **Namen aus dem Spiel:** Steht im Titel, in der ersten Zeile oder in Anführungszeichen ein Name wie „Verstand über Materie“, findet das Werkzeug den Schlüssel dazu. Findet es keinen, zeigt die Vorprüfung keine Texte.
+   - **Leere Textbefehle:** `[Get…]` in den Texten des Falls, auch über `$SCHLÜSSEL$` hinweg, deren Definition fehlt oder nur in einer Datei des Grundspiels steht, die die Mod ersetzt. Die verlorene Definition steht dabei, und ob es ihre Texte in der Mod noch gibt.
+   - **Traditionen und Aufstiegsvorteile:** Varianten (`tradition_swap`) zusammen mit ihrem Objekt, dazu Effekte, die der Spieler nicht sieht, weil ein leerer `custom_tooltip` ihre Liste ersetzt.
    - **Kommentar der Entwickler** (`#` direkt über dem Objekt): zeigt oft, was gemeint war, kann aber veraltet sein. **💬 Kommentar übersetzen** über den Fundstellen übersetzt ihn mit der lokalen KI, das Original bleibt darüber stehen.
    - **Eigene Trigger:** was hinter Bedingungen wie `has_synthetic_drone_authority = yes` steht, bis zur letzten Stufe.
    - **Wo es wirkt:** Für Forschungen, Traditionen, Staatselemente und Aufstiegsvorteile alle Abfragen in `common`, auch über Flags wie `sth_has_tech_…`, mit den Modifikatoren im selben Block.

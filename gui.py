@@ -83,7 +83,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.79.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.80.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -2211,6 +2211,7 @@ class App(tk.Tk):
         named = "\n".join((desc, self.var_terms.get(), self.var_task.get()))    # Schlüssel zählen auch im Auftrag
         event_ids = bugsearch.find_event_ids(named)
         task_text = self.var_task.get()
+        case_title = self.report_page.vars["title"].get().strip()
         found = [t for t in bugsearch.extract_terms(desc) if t.lower() not in {e.lower() for e in event_ids}]
         if self.var_terms.get() == self._auto_terms or {t.lower() for t in manual} == {t.lower() for t in found}:
             manual = []                                       # nicht von Hand geändert: neu bilden, der Auftrag kann neu sein
@@ -2245,6 +2246,13 @@ class App(tk.Tk):
                 keys = chain.resolve_keys(s, named)          # exakt genannte Schlüssel, Schreibweise egal
                 known = {k.lower() for k in keys}
                 dbg = keys + [k for k in dbg if k.lower() not in known]
+                got = precheck.Asked()                       # Namen aus dem Spiel und Varianten; ein Fehler hier darf die Suche nicht verhindern
+                try:
+                    got = precheck.asked(s, self.index, named, case_title)
+                except Exception as exc:  # noqa: BLE001
+                    self.q.put(("info", f"Vorprüfung nicht möglich: {exc}"))
+                varied = {k.lower() for k in got.swaps}      # eine Variante ist kein eigenes Objekt
+                dbg = list(dict.fromkeys([k for k in dbg if k.lower() not in varied or k in s.defs] + got.objects))[:8]
                 self.q.put(("info", "Verfolge Auslösekette …"))
                 ch_hits, ch_part, ch_facts, ch_events = chain.search_chain(s, dbg)
                 obj_hits, obj_part, obj_facts = s.search_objects(dbg)
@@ -2275,7 +2283,7 @@ class App(tk.Tk):
                 facts = bugsearch.compare_with_screen(desc, entries) + obj_facts
                 pre_part = ""                         # ein Fehler hier darf die Suche nicht verhindern
                 try:
-                    pre_facts, pre_part = precheck.run(s, self.index, dbg, [h.key for h in ev_hits if h.art == "Text"], [h.key for h in loc_hits if h.art == "Text"],
+                    pre_facts, pre_part = precheck.run(s, self.index, dbg, [h.key for h in ev_hits if h.art == "Text"], got,
                                                        named, chain.is_text_issue(desc, task_text), game, lambda m: self.q.put(("info", m)))
                     facts = pre_facts + facts
                 except Exception as exc:  # noqa: BLE001

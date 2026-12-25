@@ -1,7 +1,7 @@
 # Dreizehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Bilder im Bugreport (G74) sind 1.76.1. Alte Fälle neu suchen (G70) ist 1.77.0. Strg + A (G69) ist 1.78.0. Rollbalken (G68) ist 1.79.0.
+Ergebnis: Bilder im Bugreport (G74) sind 1.76.1. Alte Fälle neu suchen (G70) ist 1.77.0. Strg + A (G69) ist 1.78.0. Rollbalken (G68) ist 1.79.0. Vorprüfung, Teil 3 (G71) ist 1.80.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -90,3 +90,14 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
   von Hand, bleibt sie so.
 - Gilt für alle Tabellen, auch „Log-Fehler“, „Events & Flags“ und „Abhängigkeiten“. Ausnahme ist der Testplan: Liegt er schmal am Bildschirmrand, soll „Stand“ zu sehen bleiben.
 - Der ganze Grund steht nach einem Klick weiter unter der Tabelle.
+**5. G71 Vorprüfung, Teil 3, Version 1.80.0** (geprüft an der Beta 7e555e79):
+
+- **a) Name statt Schlüssel:** Gesucht wird im Feld „Titel“, in der ersten Zeile der Beschreibung, in `TITEL:` und in Anführungszeichen. „Verstand über Materie“ → `ap_mind_over_matter`, „Kemocit-Veredelung“ →
+  `tech_engineering_mineral_588`. „Bio-Verarbeitung“ heißen zwei Objekte: `tr_harmony_undine_4` und `tr_supremacy_undine_4`. Bis drei werden alle untersucht, bei mehr werden sie nur genannt. Deutsch und Englisch gehen.
+  Ein einzelnes Wort zählt nur, wenn es für sich steht oder einen Bindestrich hat. Findet sich nichts, zeigt die Vorprüfung keine Texte mehr. Neu dabei: Ein zitierter Satz ab vier Wörtern findet seinen Text, wenn
+  er wörtlich vorkommt.
+- **b) Verlorene Definition:** Der ganze Block steht mit Zeilennummern da. Bei `GetMindOverMatterDesc` sind beide Texte (`…_organic`, `…_machine`) in der Mod noch vorhanden, auf Deutsch und Englisch.
+- **c) Verdeckte Effekte:** `tr_harmony_undine_4` wird gemeldet (Zeile 1660), ebenso `tr_supremacy_great_game` und `tr_futility_borg_5`. In der ganzen Mod sind es sechs, die anderen drei: `tr_dominance_1`,
+  `tr_dominance_2` und `ap_galactic_contender`. Ob es Absicht ist, weiß das Werkzeug nicht, das steht auch dabei. Bei `tr_supremacy_great_game` deutet ein Kommentar im Skript auf eine besondere Umsetzung hin.
+- **d) Varianten:** Variante und Objekt darüber stehen zusammen da, mit der Bedingung. Dazu der richtige Name der Beschreibung: `…_delayed` bei Traditionen, `…_desc` bei Aufstiegsvorteilen.
+- **Nicht geprüft:** ob `qwen3.8:27b` damit die richtige Lösung nennt. Das Modell gibt es hier nicht.

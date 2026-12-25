@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.80.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Die Vorprüfung versteht jetzt Namen aus dem Spiel: Steht im Titel oder in Anführungszeichen „Verstand über Materie“, findet sie den Schlüssel dazu. Findet sie keinen, zeigt sie keine unpassenden Texte mehr.",
+   "Fehlt ein Textbefehl, weil die Mod eine Datei ersetzt, steht seine Definition aus dem Grundspiel dabei und ob es die Texte dazu noch gibt.",
+   "Traditionen und Aufstiegsvorteile: Die Vorprüfung meldet Effekte, die der Spieler nicht sieht, und zeigt Varianten zusammen mit ihrem Objekt."
+  ],
+  "en": [
+   "The pre-check now understands names from the game: if the title or quotation marks contain \"Mind over Matter\", it finds the key. If it finds none, it no longer shows unrelated texts.",
+   "If a text command is missing because the mod replaces a file, its definition from the base game is included, and whether its texts still exist.",
+   "Traditions and ascension perks: the pre-check reports effects the player cannot see, and shows variants together with their object."
+  ],
+  "fi": [
+   "Esitarkistus ymmärtää nyt pelin nimiä: jos otsikossa tai lainausmerkeissä on \"Mind over Matter\", se löytää avaimen. Jos avainta ei löydy, se ei enää näytä asiaan kuulumattomia tekstejä.",
+   "Jos tekstikomento puuttuu, koska modi korvaa tiedoston, mukana on sen määritelmä peruspelistä ja tieto siitä, ovatko sen tekstit vielä olemassa.",
+   "Perinteet ja ylösnousemusedut: esitarkistus ilmoittaa vaikutuksista, joita pelaaja ei näe, ja näyttää muunnelmat yhdessä kohteensa kanssa."
+  ]
+ },
+ {
   "version": "1.79.0",
   "datum": "25.12.2026",
   "de": [
