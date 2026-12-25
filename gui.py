@@ -87,7 +87,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.89.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.90.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -2647,6 +2647,9 @@ class App(tk.Tk):
                 if s.get("answer"):
                     put(s["answer"] + "\n")
                     continue
+                if self.batch and self.batch.stop:           # angehalten: Was fertig ist, steht im Entwurf
+                    self.batch.fail(f"angehalten bei Schritt {n} von {total}, dort geht es beim nächsten Mal weiter")
+                    raise Cancelled()
                 self.q.put(("info", f"Schritt {n} von {total}: {s['text'][:80]} …"))
                 if self.search is None:
                     self._ensure_index(*step_paths)

@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.89.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.90.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -134,7 +134,7 @@ auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
    - **🖥 Lokal analysieren** – kostenlos, gut zum Erklären der Ursache. Wurde der Fall mit einer älteren Version gesucht, sucht das Werkzeug zuerst von selbst neu.
      **Mehrere Punkte:** Enthält der Auftrag mehrere Fragen oder eine Aufzählung (sonst die Beschreibung), zeigt ein Fenster die Schritte. Du kannst sie ändern, abwählen, ergänzen oder doch alles in einer Anfrage schicken.
      Jeder Punkt wird einzeln mit den passenden Fundstellen bearbeitet und sofort gespeichert, am Ende kommt eine Zusammenfassung. Nach einem Abbruch noch einmal auf „Lokal analysieren“ klicken: Es geht beim nächsten Schritt weiter.
-     Bei mehreren Entwürfen nacheinander gibt es keine Schritte, dort wartet niemand auf einen Klick.
+     Bei mehreren Entwürfen nacheinander laufen die gefundenen Punkte ohne Rückfrage einzeln. Vor dem Start steht dabei, wie viele Schritte es sind, der Haken **Punkte einzeln bearbeiten** schaltet es ab. Anhalten geht nach jedem Schritt.
      Passt ein langer Fall nicht in den Kontext des Modells (`ollama_num_ctx` in `einstellungen.json`), fallen erst Auslöser und hintere Fundstellen weg, zuletzt werden lange Texte gekürzt. Was fehlt, steht in der Statuszeile.
    - **☁ Mit Claude analysieren** – Claude sucht selbst in Mod und Vanilla und schlägt eine Lösung vor (kostet Token).
    - **Gegenprüfung**: Prüfer **automatisch** empfohlen – lokal prüfen, Claude nur, wenn die lokale Prüfung nicht

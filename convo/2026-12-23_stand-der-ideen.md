@@ -159,6 +159,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G82 | Tabellen nach mehreren Spalten sortieren | 1.87.0 |
 | G83 | Ergebnis auf einen Blick: farbiger Kasten und Farbe in „Meldungen“ | 1.88.0 |
 | G84 | Gegenprüfung sieht die Stellen, die Claude gelesen hat | 1.89.0 |
+| G85 | Schritte auch beim Analysieren mehrerer Entwürfe | 1.90.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

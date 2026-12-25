@@ -1,7 +1,7 @@
 # Fünfzehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Ergebnis auf einen Blick (G83) ist 1.88.0. Gegenprüfung mit Claudes Stellen (G84) ist 1.89.0.
+Ergebnis: Ergebnis auf einen Blick (G83) ist 1.88.0. Gegenprüfung mit Claudes Stellen (G84) ist 1.89.0. Schritte bei mehreren Entwürfen (G85) ist 1.90.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -58,3 +58,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Fehlt die Datei oder die Zeile, steht das im Verlauf, unter „nicht belegt“ und im Kasten (G83). Aus einem „BESTÄTIGT“ wird dann „TEILWEISE“.
 - Steht an der Stelle keiner der Namen, die die Analyse daneben nennt, erfährt das der Prüfer, samt der Zeile, in der der Name wirklich steht. Eine verrutschte Zeilennummer allein zählt nicht als widerlegt.
 - Nennt die Analyse nur einen Schlüssel ohne Datei und Zeile, liest das Werkzeug nichts nach. Claude bekommt nichts zusätzlich, es sieht selbst nach.
+**3. G85 Schritte auch bei mehreren Entwürfen, Version 1.90.0:**
+
+- Hat ein markierter Entwurf mehrere Punkte, fragt „🖥 Lokal analysieren“ in „Meldungen“ einmal vor dem Start: wie viele Entwürfe, wie viele Schritte, Haken „Punkte einzeln bearbeiten“. Sonst startet die Reihe wie bisher sofort.
+- In „Entwürfe vorsortieren“ steht derselbe Haken unten neben der Summe, mit der Zahl der Schritte für die gerade angekreuzten lokalen Entwürfe. Das Werkzeug merkt sich die Wahl.
+- Gezählt werden nur offene Schritte. Dazu kommt je Entwurf eine Zusammenfassung und wie sonst die Gegenprüfung.
+- „⏹ Nach diesem Fall anhalten“ hält bei großen Fällen schon nach dem laufenden Schritt. Beim Entwurf steht dann „angehalten bei Schritt 3 von 6“. Auch nach einem Absturz geht es dort weiter.

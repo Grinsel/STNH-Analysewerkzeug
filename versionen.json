@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.90.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Auch beim Analysieren mehrerer Entwürfe bearbeitet die lokale KI große Fälle Punkt für Punkt. Vor dem Start steht dabei, wie viele Schritte es sind, mit einem Haken zum Abschalten. Nach einem Abbruch geht es beim nächsten Schritt weiter."
+  ],
+  "en": [
+   "When analysing several drafts, the local AI now also works on large cases point by point. Before the start you see how many steps there are, with a tick to switch it off. After a stop it continues with the next step."
+  ],
+  "fi": [
+   "Myös useita luonnoksia analysoitaessa paikallinen tekoäly käsittelee suuret tapaukset kohta kohdalta. Ennen aloitusta näkyy vaiheiden määrä ja valinta sen poistamiseen. Keskeytyksen jälkeen jatketaan seuraavasta vaiheesta."
+  ]
+ },
+ {
   "version": "1.89.0",
   "datum": "25.12.2026",
   "de": [

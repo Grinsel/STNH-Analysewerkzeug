@@ -333,7 +333,11 @@ class CasesPage:
         if (engine == "claude" or paid) and not messagebox.askyesno("Mit Claude analysieren" if engine == "claude" else "Claude als Prüfer",
                                                                     batch.question(todo, skipped, each if paid else 0, app.same_title), default="no"):
             return
-        batch.Batch(app, todo, skipped, engine, self._analysed, "" if review == "ohne" else review, self.cmb_model.get() if engine == "ollama" else "")
+        go = lambda steps: batch.Batch(app, todo, skipped, engine, self._analysed, "" if review == "ohne" else review, self.cmb_model.get() if engine == "ollama" else "", steps=steps)
+        if engine == "ollama" and (text := batch.steps_text(todo)):
+            batch.Ask(app, todo, text, go)
+        else:
+            go(True)
 
     def _analysed(self, rest: list[str], unclear: list[str]):
         """Übrige markieren, damit ein Klick weitermacht. Sind alle durch: was unklar blieb, für Claude."""

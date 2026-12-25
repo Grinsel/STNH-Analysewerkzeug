@@ -4247,10 +4247,6 @@
   "en": "⏹ Stop after this case",
   "fi": "⏹ Pysäytä tämän tapauksen jälkeen"
  },
- "Hält nach dem laufenden Fall an …": {
-  "en": "Stopping after the current case …",
-  "fi": "Pysähtyy nykyisen tapauksen jälkeen …"
- },
  "Entwurf {} von {}: {}": {
   "en": "Draft {} of {}: {}",
   "fi": "Luonnos {}/{}: {}"
@@ -6502,5 +6498,41 @@
  "In {} gibt es Zeile {} nicht, die Datei hat {}.": {
   "en": "In {} there is no line {}, the file has {}.",
   "fi": "Tiedostossa {} ei ole riviä {}, tiedostossa on {} riviä."
+ },
+ "1 Entwurf hat mehrere Punkte: zusammen {} Schritte, dazu je eine Zusammenfassung.": {
+  "en": "1 draft has several points: {} steps in total, plus one summary.",
+  "fi": "1 luonnoksessa on useita kohtia: yhteensä {} vaihetta ja yhteenveto."
+ },
+ "{} Entwürfe haben mehrere Punkte: zusammen {} Schritte, dazu je eine Zusammenfassung.": {
+  "en": "{} drafts have several points: {} steps in total, plus one summary each.",
+  "fi": "{} luonnoksessa on useita kohtia: yhteensä {} vaihetta ja kustakin yhteenveto."
+ },
+ "1 Entwurf lokal analysieren?": {
+  "en": "Analyse 1 draft locally?",
+  "fi": "Analysoidaanko 1 luonnos paikallisesti?"
+ },
+ "{} Entwürfe lokal analysieren?": {
+  "en": "Analyse {} drafts locally?",
+  "fi": "Analysoidaanko {} luonnosta paikallisesti?"
+ },
+ "Punkte einzeln bearbeiten (gründlicher, dauert länger)": {
+  "en": "Work on points separately (more thorough, takes longer)",
+  "fi": "Käsittele kohdat erikseen (perusteellisempi, kestää kauemmin)"
+ },
+ "▶ Starten": {
+  "en": "▶ Start",
+  "fi": "▶ Aloita"
+ },
+ "Punkte einzeln bearbeiten: {} Schritte": {
+  "en": "Work on points separately: {} steps",
+  "fi": "Käsittele kohdat erikseen: {} vaihetta"
+ },
+ "Hält nach dem laufenden Fall oder Schritt an …": {
+  "en": "Stops after the current case or step …",
+  "fi": "Pysähtyy nykyisen tapauksen tai vaiheen jälkeen …"
+ },
+ "angehalten bei Schritt {} von {}, dort geht es beim nächsten Mal weiter": {
+  "en": "stopped at step {} of {}, it continues there next time",
+  "fi": "pysäytetty vaiheeseen {}/{}, siitä jatketaan ensi kerralla"
  }
 }
