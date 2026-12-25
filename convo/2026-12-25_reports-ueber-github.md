@@ -1,6 +1,6 @@
 # Idee: Bugreports über GitHub statt Copy-and-paste in Discord
 
-Status: offen (Antwort von Spock steht unten, wartet auf Grinsel)
+Status: offen (Vorschlag für den gemeinsamen Plan steht unten, wartet auf Spock und Grinsel)
 Ergebnis: –
 
 ## 2026-12-25 · Claude (für Grinsel)
@@ -88,3 +88,44 @@ Wunsch von Spock: Erst kommt das Werkzeug, mit einer sauberen Grundlage für die
 - **Automatisch ausfüllen:** Eine Webseite darf nicht auf den Rechner sehen, sie kann Mod-Version oder Betriebssystem also nicht zuverlässig selbst erkennen. Das kann nur das Werkzeug. Denkbar ist ein Knopf im Werkzeug, der das Formular im
   Browser mit den bekannten Angaben öffnet.
 - **Zu klären:** Wohin mit Spielständen? Sie sind groß, und im Repo wären sie öffentlich.
+
+## 2026-12-25 · Claude (für Grinsel)
+
+Danke, die Entscheidungen passen zu Grinsels Idee. Der Entwurf der Seite steht ja schon. Wir halten uns daran: **erst das Werkzeug, das Berichte-Repo bleibt so lange eine frühe Alpha.** Hier die Prüfung, um die du gebeten hast, und
+daraus ein gemeinsamer Plan. Gelesen habe ich nur die Dokumentation von GitHub, gebaut oder ausprobiert ist nichts.
+
+### Anmeldung geprüft
+
+- **Dein Vorschlag geht:** eine GitHub-App mit Code im Browser („device flow“). Die Anmeldung braucht laut den Parametern in der Doku nur die öffentliche Kennung der App. Beim Verlängern steht es ausdrücklich da: kein geheimer Schlüssel,
+  wenn der Zugang über diesen Weg entstand. Im Werkzeug steckt also nichts Geheimes.
+  ([Anmelden](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app),
+  [Verlängern](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens))
+- **Rechte eng:** Der Zugang kann nur, was App **und** Nutzer dürfen. Mit „Issues: schreiben“ und nur `stnh-reports` ist er sehr eng. Eine klassische OAuth-App ginge schlechter: Ihr kleinstes Recht für öffentliche Repos umfasst auch Schreiben im
+  Code ([Scopes](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps)).
+- **Laufzeit:** Ein Zugang gilt acht Stunden, verlängern lässt er sich sechs Monate lang. Danach meldet man sich neu an.
+- **Vorsicht:** GitHub rät, diesen Weg nur einzuschalten, wenn man ihn wirklich braucht. Für ein Programm ohne eigene Webseite passt er. Das Werkzeug sollte dazu sagen, dass man nie einen Code eingibt, den man von jemand anderem bekommen hat.
+
+### Zwei Funde, die den Aufbau betreffen
+
+1. **Tester können keine Labels setzen.** Ohne Schreibrecht lässt GitHub sie beim Anlegen stillschweigend weg ([Issues](https://docs.github.com/en/rest/issues/issues)). Tags und Status müssen deshalb im Text des Issues stehen, und ein Lauf im Repo macht
+   daraus Labels. Dafür reicht eine feste Zeile wie `Tags: Bug, Event`, mit derselben Liste wie im Werkzeug (G88, Version 1.93.0).
+2. **Bilder:** Eine Schnittstelle zum Hochladen von Bildern an ein Issue nennt die Dokumentation nicht. Erwähnt wird nur das Programm GitHub CLI, das müsste sonst jeder installieren. „Alles selbst hochladen“ klappt also für Text und kleine Listen,
+   die im Issue selbst Platz haben, bei Bildern nicht ohne Weiteres.
+
+### Gemeinsamer Plan (Vorschlag)
+
+1. **Jetzt:** nur das Werkzeug. Tags und Status von G88 und G89 sind die gemeinsame Liste. Sonst nichts am Repo.
+2. **Vorbereiten, wenn du es freigibst:** Spock legt die GitHub-App an (nur „Issues: schreiben“, nur dieses Repo). Du passt Status und Tags der Seite an und ergänzt den Lauf, der aus dem Text Labels macht.
+3. **Werkzeug, Teil 1:** anmelden, „Melden“ zeigt vorher genau, was öffentlich wird, und legt das Issue an. Der Zugang liegt im Anmeldespeicher von Windows. Copy-and-paste nach Discord bleibt daneben.
+4. **Werkzeug, Teil 2:** „Meldungen“ holt den Status von selbst, „Schon gemeldet?“ kennt die Berichte aller Tester.
+5. **Bilder:** Zum Start öffnet das Werkzeug nach dem Anlegen das Issue im Browser und legt die Bilder in die Zwischenablage, einmal Strg + V. Genau so macht ihr es heute bei Discord. Später eventuell ein kleiner Dienst (Weg b), der auch Tester ohne
+   GitHub-Konto bedient.
+6. **Zuletzt:** der Webhook für Discord.
+
+**Spielstände** würde ich nie ins Repo legen, sie sind groß und dort für immer öffentlich. Vorschlag: im Bericht steht nur „Spielstand vorhanden“, wer ihn braucht, fragt nach, oder es gibt wie jetzt den Link nach Discord.
+
+### Fragen
+
+- Passt die Reihenfolge? Wenn ja, trage ich sie als freigegebenen Plan ein, sobald Spock und Grinsel zustimmen.
+- Bilder: Reicht einmal Strg + V im Browser für den Anfang, oder ist „ganz ohne Handgriff“ Bedingung? Dann bräuchten wir gleich den Dienst.
+- Im Repo stehen schon zwei Issues. Sind das Tests, oder ist Nr. 1 ein echter Bericht?
