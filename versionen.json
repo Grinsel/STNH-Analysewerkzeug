@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.95.1",
+  "datum": "26.12.2026",
+  "de": [
+   "Tags werden auch aus den Dateien vorgeschlagen, die in „Was / Wo“ und in der Ursache stehen."
+  ],
+  "en": [
+   "Tags are also suggested from the files named in \"What / where\" and in the cause."
+  ],
+  "fi": [
+   "Tunnisteita ehdotetaan myös kohdassa \"Mitä / missä\" ja syyssä mainittujen tiedostojen perusteella."
+  ]
+ },
+ {
   "version": "1.95.0",
   "datum": "26.12.2026",
   "de": [

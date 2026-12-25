@@ -1,7 +1,7 @@
 # Siebzehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Grinsel)
-Ergebnis: Vorschlag aus „Meldungen“ (G90) ist 1.95.0.
+Ergebnis: Vorschlag aus „Meldungen“ (G90) ist 1.95.0. Bessere Tags (G91) sind 1.95.1.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -70,3 +70,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Gibt es schon einen Vorschlag dazu, heißt der Eintrag „↗ Vorschlag dazu öffnen“ und öffnet ihn direkt. Der Fall selbst bleibt dabei, wo er ist, auch im Archiv.
 - Die Frage nach dem Archiv kommt, sobald der Vorschlag angelegt ist, auch beim Knopf in der Fehlersuche. Gefragt wird nur bei Fällen, die noch nicht gemeldet sind.
 - Dein Prüffall (alles in der Beschreibung, Bugreport leer) ist als Test nachgebaut. „Ohne KI: Texte übernehmen“ setzt die ganze Beschreibung in „Wie ist es jetzt?“, mit KI wird sie aufgeteilt.
+
+**2. G91 Tags besser vorschlagen, Version 1.95.1:**
+
+- Dateien aus „Was / Wo“ zählen jetzt wie die Treffer der Fehlersuche, auch `map/…` und `gfx/…`. Dateien aus der Ursache kommen dahinter dazu.
+- Wird es zu viel (vier Tags neben „Open“), fällt zuerst weg, was nur aus der Ursache stammt. „Was / Wo“ und die Fehlersuche haben also immer Vorrang.
+- Eigene Tags und gemeldete Fälle bleiben, wie sie sind. Deine Zahlen (21, 18, 11) kann ich ohne deine Fälle nicht nachrechnen, die Regeln sind als Tests nachgebaut.

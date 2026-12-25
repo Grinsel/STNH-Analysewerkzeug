@@ -304,7 +304,8 @@ class ReportPage(stepkeys.StepKeys):
     def tag_proposal(self) -> list[str]:
         app = self.app
         files = [h.file for h in getattr(app, "bug_hits", []) if h.art in ("Event", "Objekt")][:12]
-        return tags.suggest(tags.names(app.cfg), self.kind, files, self.vars["recent_event"].get().strip(), self.vars["what_where"].get().strip())
+        return tags.suggest(tags.names(app.cfg), self.kind, files, self.vars["recent_event"].get().strip(), self.vars["what_where"].get().strip(),
+                            self.txt["cause"].get("1.0", "end"))
 
     def chosen_tags(self) -> list[str]:
         """Was gilt: die eigene Wahl, sonst der Vorschlag."""
