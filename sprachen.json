@@ -6026,5 +6026,13 @@
  "Diese Meldung kennt das Werkzeug nicht. Sie steht so da, wie das Spiel sie geschrieben hat.": {
   "en": "The tool does not know this message. It is shown as the game wrote it.",
   "fi": "Työkalu ei tunne tätä viestiä. Se on sellaisena kuin peli sen kirjoitti."
+ },
+ "1 Bild aus der Fehlersuche übernommen. ✕ nimmt es nur aus dem Bericht.": {
+  "en": "1 picture taken over from the bug search. ✕ only removes it from the report.",
+  "fi": "1 kuva otettu virheenhausta. ✕ poistaa sen vain raportista."
+ },
+ "{} Bilder aus der Fehlersuche übernommen. ✕ nimmt sie nur aus dem Bericht.": {
+  "en": "{} pictures taken over from the bug search. ✕ only removes them from the report.",
+  "fi": "{} kuvaa otettu virheenhausta. ✕ poistaa ne vain raportista."
  }
 }

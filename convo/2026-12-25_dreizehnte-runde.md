@@ -1,7 +1,7 @@
 # Dreizehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel)
-Ergebnis: –
+Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
+Ergebnis: Bilder im Bugreport (G74) sind 1.76.1.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -61,3 +61,14 @@ Anlass sind die beiden Entwürfe, die mit 1.76.0 „unklar“ blieben.
 - Die anderen Fälle kommen unverändert ins Archiv, mit einem Verweis auf den Hauptfall. So lässt sich alles zurückholen.
 
 **Danach bitte anhalten.** Am Ende bitte wieder die kurze Testliste.
+
+## 2026-12-25 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.76.0) auf.
+
+**1. G74 Bilder im Bugreport, Version 1.76.1:**
+
+- Beim Öffnen des Reiters „Bugreport“ kommen die Bilder der Fehlersuche von selbst unter „Screenshots“, wenn dort noch nie eines war. Unten links steht, wie viele es sind.
+- Der Fall merkt sich, dass die Liste schon einmal gefüllt war. Entferntes kommt deshalb nicht wieder, auch nicht nach dem Neustart oder nach „Leeren“.
+- Gemeldete Fälle bleiben, wie sie sind. Bei älteren Entwürfen mit leerer Liste weiß das Werkzeug nicht, ob jemand sie geleert hat. Dort kommen die Bilder einmal hinein.
+- Bilder, die du danach in der Fehlersuche anhängst, holst du wie bisher mit „Aus Fehlersuche“.

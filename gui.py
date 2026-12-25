@@ -82,7 +82,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.76.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.76.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -3357,6 +3357,8 @@ class App(tk.Tk):
             self._fill_case(f)
         finally:
             self._loading = False
+        if self.main.select() == str(self.page_rep):          # der Reiter ist schon offen, er wechselt also nicht mehr
+            self.report_page.bring_shots()
 
     def _fill_case(self, f: Path):
         d = json.loads(f.read_text(encoding="utf-8"))
@@ -4007,6 +4009,7 @@ class App(tk.Tk):
             self.check_mod_version()
             self.report_page.fill_auto()
             self.report_page.refresh_logs()
+            self.report_page.bring_shots()
             self.report_page.preview()
         if hasattr(self, "testmod_page"):
             self.testmod_page.refresh()

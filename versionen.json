@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.76.1",
+  "datum": "25.12.2026",
+  "de": [
+   "Bugreport: Bilder aus der Fehlersuche stehen jetzt von selbst unter „Screenshots“, solange dort noch nie eines war. Entferntes kommt nicht wieder."
+  ],
+  "en": [
+   "Bug report: pictures from the bug search now appear under \"Screenshots\" by themselves, as long as there has never been one there. Removed ones do not come back."
+  ],
+  "fi": [
+   "Virheraportti: virheenhaun kuvat ilmestyvät nyt itsestään kohtaan \"Kuvakaappaukset\", jos siellä ei ole vielä ollut yhtään. Poistetut eivät palaa."
+  ]
+ },
+ {
   "version": "1.76.0",
   "datum": "25.12.2026",
   "de": [
