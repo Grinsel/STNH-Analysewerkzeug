@@ -42,7 +42,7 @@ tr_ = tr                    # in ReportPage.__init__ heißt ein Rahmen „tr“
 # ==========================================================================
 class ReportPage(stepkeys.StepKeys):
     # Oberfläche durchgehend deutsch – der Forumsbeitrag wird erst am Ende übersetzt
-    FIELDS = [("title", "Titel (kurz)"), ("mod_version", "Mod-Version"), ("game_version", "Spielversion"),
+    FIELDS = [("title", "Titel (kurz)"), ("title_en", "Titel im Forum (englisch)"), ("mod_version", "Mod-Version"), ("game_version", "Spielversion"),
               ("save_start_version", "Spielstand begonnen mit"), ("empire", "Reich"), ("year", "Jahr"),
               ("map", "Karte"), ("what_where", "Was / Wo"), ("recent_action", "Letzte Aktion"),
               ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem"),
@@ -50,7 +50,8 @@ class ReportPage(stepkeys.StepKeys):
     COMBOS = ("mod_version", "save_start_version", "area", "map", "system", "gpu")
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
     HINTS = {
-        "title": "kurz, z. B. Borg-Ende-Event zeigt keinen Reichsnamen (wird übersetzt)",
+        "title": "kurz, z. B. Borg-Ende-Event zeigt keinen Reichsnamen (so steht er in deinen Listen)",
+        "title_en": "leer = der Titel darüber, „🌐 Felder ins Englische“ übersetzt ihn hierher",
         "empire": "Name deines Reichs",
         "map": "wählen oder eintragen",
         "year": "Spieljahr",
@@ -92,7 +93,7 @@ class ReportPage(stepkeys.StepKeys):
         # --- Kopfdaten
         grid = ttk.Frame(left)
         grid.pack(fill="x")
-        layout = [["title"], ["mod_version", "game_version", "save_start_version"], ["empire", "year", "map"],
+        layout = [["title"], ["title_en"], ["mod_version", "game_version", "save_start_version"], ["empire", "year", "map"],
                   ["what_where", "area"], ["recent_action", "recent_event"], ["system", "game_mode"], ["gpu", "ram"]]
         top = ttk.Frame(left)
         top.pack(fill="x", before=grid, pady=(0, 2))
@@ -342,7 +343,7 @@ class ReportPage(stepkeys.StepKeys):
     def _hw_look(self):
         """Vor jeder Vorschau: Haken nach dem Fehler setzen und die Angaben dieses PCs eintragen. Gelesen wird erst, wenn es gebraucht wird."""
         if self.hw_own is None:
-            said = (self.vars["title"].get(), self.vars["what_where"].get(), self.txt["problem"].get("1.0", "end"), self.app.txt_desc.get("1.0", "end"))
+            said = (self.vars["title"].get(), self.vars["title_en"].get(), self.vars["what_where"].get(), self.txt["problem"].get("1.0", "end"), self.app.txt_desc.get("1.0", "end"))
             want = self.kind in kinds.HARDWARE if self.kind else any(hardware.matters(x) for x in said)
             if want != self.var_hw.get():
                 self.var_hw.set(want)
@@ -680,13 +681,16 @@ class ReportPage(stepkeys.StepKeys):
     def import_(self, d: dict):
         self.clear()
         self.auto = {}
-        self.keep_german(d.get("german"))
+        german = d.get("german")
+        self.keep_german({("title_en" if k == "title" else k): ("" if k == "title" else v) for k, v in german.items()} if isinstance(german, dict) else None)
         self.edition = d.get("edition", "") if d.get("edition", "") in rp.EDITIONS else ""
         self.hw_own = d["hardware"] if isinstance(d.get("hardware"), bool) else None
         self._hw_filled = any(d.get("vars", {}).get(k) for k in ("gpu", "ram"))      # der PC, auf dem gespielt wurde
         for k, v in d.get("vars", {}).items():
             if k in self.vars:
                 self.vars[k].set(v)
+        for k, v in zip(("title", "title_en"), cs.titles(d)):       # vor 1.83.0 gab es nur einen
+            self.vars[k].set(v)
         for k, v in d.get("txt", {}).items():
             if k in self.txt:
                 self._set(self.txt[k], v)
@@ -756,7 +760,7 @@ class ReportPage(stepkeys.StepKeys):
             self.export(), ensure_ascii=False, indent=1)})
         app.save_case()
         if app.cmb_model.get().strip() and getattr(app, "_engines", ([], False))[0]:
-            self.translate(own_title="title" in self.typed())       # Forum ist englisch -> gleich übersetzen
+            self.translate(own_title="title_en" in self.typed())    # Forum ist englisch -> gleich übersetzen
 
     @staticmethod
     def _problem_from_screen(desc: str) -> str:
@@ -807,10 +811,13 @@ class ReportPage(stepkeys.StepKeys):
             self.preview()
 
     def translate(self, own_title: bool = False):
-        """own_title: Der Titel ist selbst getippt und wird nicht ungefragt ersetzt. Beim Klick auf „🌐 Felder ins Englische“ schon."""
+        """Der Titel bleibt, wie er ist, seine Übersetzung kommt in das Feld für das Forum.
+        own_title: Dort steht schon etwas Getipptes, das wird nicht ungefragt ersetzt. Beim Klick auf „🌐 Felder ins Englische“ schon."""
         app = self.app
         raw = {k: self.vars[k].get() for k in ("title", "what_where", "recent_action", "map") if k != "title" or not own_title}
         raw.update({k: self.txt[k].get("1.0", "end").strip() for k in ("summary", "problem", "cause", "fix")})
+        if "title" in raw:
+            raw["title_en"] = self.vars["title_en"].get()    # nur gemerkt, für „Deutsch zurück“
         store: list[str] = []
         marks: dict[str, list[str]] = {}
         fields = {}
@@ -819,6 +826,8 @@ class ReportPage(stepkeys.StepKeys):
             rest = re.sub(r"⟦\d+⟧", "", masked)
             if not re.search(r"[A-Za-zÄÖÜäöüß]{2,}", rest) or v.strip() in (*self.MAPS, self._idea):
                 continue                       # nur Code/Spieltext oder feste Auswahl -> bleibt wie es ist
+            if k == "title_en":
+                continue
             fields[k] = masked
             marks[k] = re.findall(r"⟦\d+⟧", masked)
         if not fields:
@@ -864,7 +873,7 @@ class ReportPage(stepkeys.StepKeys):
         """raw: die Felder, wie sie beim Start waren. Was seitdem geändert wurde, bleibt stehen."""
         skipped, now = [], {k: t.get("1.0", "end").strip() for k, t in self.txt.items()} | {k: v.get() for k, v in self.vars.items()}
         for k, tokens in marks.items():
-            if now[k] != raw[k]:
+            if now[k] != raw[k] or k == "title" and now["title_en"] != raw["title_en"]:
                 skipped.append(k)
                 continue
             val = out.get(k)
@@ -878,9 +887,9 @@ class ReportPage(stepkeys.StepKeys):
             if k in self.txt:
                 self._set(self.txt[k], val)
             else:
-                self.vars[k].set(val)
+                self.vars["title_en" if k == "title" else k].set(val)
         self.btn_tr.configure(state="normal")
-        self.keep_german({k: now[k] for k in raw})
+        self.keep_german({k: now[k] for k in raw if k != "title"})
         self.app.jlog("Bugreport übersetzt", meta={"nicht übersetzt": ", ".join(skipped)},
                       files={"uebersetzung_antwort.json": json.dumps(out, ensure_ascii=False, indent=1)})
         names = dict(self.FIELDS) | {"summary": "Kurzfassung", "problem": "Problem", "cause": "Ursache", "fix": "Lösung"}
@@ -901,6 +910,7 @@ class ReportPage(stepkeys.StepKeys):
         excerpts = {"game_log_excerpt.txt": ex} if ex else {}
         if not self.var_hw.get():
             v["gpu"] = v["ram"] = ""
+        v["title"] = v.pop("title_en") or v["title"]           # im Forum, bei der Taste und im Paket gilt der englische
         saves = {p: self._own_copy(p) for p in self.saves}      # hochgeladen wird der Stand beim Anhängen, nicht ein inzwischen überschriebener Autosave
         texts = {k: cs.private(t.get("1.0", "end")) for k, t in self.txt.items()}
         return rp.Report(**{k: cs.private(x) for k, x in v.items()}, **texts, edition=self.edition, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
@@ -1876,7 +1886,7 @@ class NewsPage:
                 d = json.loads(f.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 continue
-            title = (d.get("bugreport", {}).get("vars", {}).get("title") or d.get("title") or f.stem)[:60]
+            title = (cs.titles(d.get("bugreport", {}))[0] or d.get("title") or f.stem)[:60]
             hits = d.get("hits", [])
             names = {h["key"] for h in hits if h.get("art") in ("Event", "Objekt")
                      or h.get("text") in ("vergebene Technologie",)}

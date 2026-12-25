@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.82.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.83.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -230,7 +230,7 @@ wieder rückgängig machen und nicht als Lösung melden.
    Unten steht, was weggelassen wurde. Wo schon etwas steht, ist der Haken aus. Was dort vorher stand, liegt danach im Debug-Protokoll des Falls (`bugreport_vorher.json`).
 4. **Anhänge**: Spielstände, Screenshots, error.log, **game.log-Auszug** (Zeilen mit der Event-ID, automatisch).
    Bilder aus der Fehlersuche kommen beim ersten Öffnen des Reiters von selbst dazu. Spätere holst du mit „Aus Fehlersuche“. ✕ nimmt ein Bild nur aus dem Bericht, in der Fehlersuche bleibt es.
-5. **🌐 Felder ins Englische** – Code, `Schlüssel` und Spieltexte in „…“ bleiben unverändert.
+5. **🌐 Felder ins Englische** – Code, `Schlüssel` und Spieltexte in „…“ bleiben unverändert. Dein Titel bleibt stehen, der englische kommt in das Feld „Titel im Forum (englisch)“. Er gilt im Beitrag, deine Listen zeigen weiter deinen.
    **↶ Deutsch zurück** holt die deutsche Fassung wieder. Die Warnung „Noch deutsch“ zeigt Reste.
 6. Problem und Ursache stehen im Forum als Kasten (Haken „Problem und Ursache als Kasten“).
 7. **Ampel** (rechts über dem Beitrag): **rot** = es fehlt etwas Nötiges (Titel, Problem, Mod-Version) oder es steht noch

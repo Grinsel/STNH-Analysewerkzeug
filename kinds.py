@@ -7,7 +7,7 @@ from __future__ import annotations
 
 NAMES = {"": "alle Felder", "text": "Text", "event": "Event", "crash": "Absturz", "balance": "Balance", "graphics": "Grafik"}
 
-ALWAYS = {"title", "mod_version", "area"}
+ALWAYS = {"title", "title_en", "mod_version", "area"}
 FIELDS = {"text": ALWAYS | {"what_where", "recent_event"},
           "event": ALWAYS | {"game_version", "save_start_version", "empire", "year", "what_where", "recent_action", "recent_event", "game_mode"},
           "crash": ALWAYS | {"game_version", "save_start_version", "year", "map", "recent_action", "system", "game_mode", "gpu", "ram"},

@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.83.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Deutscher und englischer Titel sind jetzt getrennt: In deinen Listen steht immer dein eigener, im Bericht und im Forum der englische. Die Suche findet beide."
+  ],
+  "en": [
+   "Your own title and the English one are now separate: your lists always show your own, the report and the forum use the English one. The search finds both."
+  ],
+  "fi": [
+   "Oma otsikkosi ja englanninkielinen ovat nyt erillään: luetteloissa näkyy aina omasi, raportissa ja foorumilla englanninkielinen. Haku löytää molemmat."
+  ]
+ },
+ {
   "version": "1.82.0",
   "datum": "25.12.2026",
   "de": [

@@ -1,7 +1,7 @@
 # Vierzehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0.
+Ergebnis: Zu lange Fundstellen (G75) ist 1.82.0. Beide Titel (G76) ist 1.83.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -64,3 +64,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Meldet Ollama so wenige Token, dass der Text nicht angekommen sein kann, bricht die Analyse mit genau dieser Meldung ab. Das abschneidende Verhalten habe ich mit `mistral` nachgestellt.
 - Nebenbei: Selten schlug irgendein Test mit „Der Prozess kann nicht auf die Datei zugreifen“ fehl. Das lag am Aufräumen des Testordners, nicht am Werkzeug, und ist in `tests/appcase.py` behoben.
 - **Grenze:** Unter etwa 25.000 Token Kontext reicht auch das Kürzen nicht, allein die Regeln brauchen rund 5.000 und das Nachdenken 9.000.
+**2. G76 Beide Titel behalten, Version 1.83.0:**
+
+- Im Bugreport gibt es ein zweites Feld „Titel im Forum (englisch)“. „🌐 Felder ins Englische“ und „Σ Aus dem ganzen Fall …“ füllen dieses Feld, dein Titel darüber bleibt. Ist es leer, gilt überall dein Titel.
+- „Meldungen“, Fallauswahl und alle anderen Listen zeigen deinen Titel, auch nach dem Melden. Der englische steht in „Meldungen“ ganz rechts in der Spalte „Titel im Forum“. Suche und „Schon gemeldet?“ kennen beide.
+- Vorschau, F8, Paket und Forum nehmen den englischen.
+- Bei älteren, schon übersetzten Fällen kommt der deutsche Titel aus `bugreport.german` zurück. Die Datei ändert sich erst, wenn der Fall das nächste Mal gespeichert wird.

@@ -1307,10 +1307,6 @@
   "en": "Responsible",
   "fi": "Vastuuhenkilö"
  },
- "kurz, z. B. Borg-Ende-Event zeigt keinen Reichsnamen (wird übersetzt)": {
-  "en": "short, e.g. Borg ending event shows no empire name",
-  "fi": "lyhyt, esim. Borg-loppueventti ei näytä imperiumin nimeä (käännetään)"
- },
  "Name deines Reichs": {
   "en": "name of your empire",
   "fi": "imperiumisi nimi"
@@ -6162,5 +6158,21 @@
  "KI-Analyse fehlgeschlagen: Die lokale KI hat vom Fall fast nichts gesehen: Geschickt wurden rund {} Token, Ollama meldet nur {} gelesene. Meist ist der Kontext in Ollama oder im Modell kleiner als eingestellt. Bitte ein anderes Modell oder Claude nehmen. Das Ergebnis wurde verworfen.": {
   "en": "AI analysis failed: the local AI saw almost nothing of the case: about {} tokens were sent, Ollama reports only {} read. Usually the context in Ollama or in the model is smaller than set here. Please use another model or Claude. The result was discarded.",
   "fi": "Tekoälyanalyysi epäonnistui: paikallinen tekoäly ei nähnyt tapauksesta juuri mitään: lähetettiin noin {} tokenia, Ollama ilmoittaa lukeneensa vain {}. Yleensä konteksti on Ollamassa tai mallissa pienempi kuin asetettu. Käytä toista mallia tai Claudea. Tulos hylättiin."
+ },
+ "Titel im Forum (englisch)": {
+  "en": "Title in the forum (English)",
+  "fi": "Otsikko foorumilla (englanti)"
+ },
+ "Titel im Forum": {
+  "en": "Title in the forum",
+  "fi": "Otsikko foorumilla"
+ },
+ "kurz, z. B. Borg-Ende-Event zeigt keinen Reichsnamen (so steht er in deinen Listen)": {
+  "en": "short, e.g. Borg end event shows no empire name (this is how your lists show it)",
+  "fi": "lyhyt, esim. Borgien loppu-tapahtuma ei näytä imperiumin nimeä (näin se näkyy luetteloissasi)"
+ },
+ "leer = der Titel darüber, „🌐 Felder ins Englische“ übersetzt ihn hierher": {
+  "en": "empty = the title above, \"🌐 Fields to English\" translates it into this field",
+  "fi": "tyhjä = yllä oleva otsikko, \"🌐 Kentät englanniksi\" kääntää sen tähän"
  }
 }

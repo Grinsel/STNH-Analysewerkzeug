@@ -28,7 +28,7 @@ from lang import tr
 
 OLD = "ℹ Dieser Fall wurde zusammengelegt. Alles darunter ist davor entstanden. Bitte neu suchen und neu analysieren."
 OLD_CHECK = "## VORPRÜFUNG (vor dem Zusammenlegen, veraltet)"      # ohne die gültige Überschrift sucht „Lokal analysieren“ von selbst neu
-OWN_PC = ("title", "mod_version", "game_version", "save_start_version", "system", "gpu", "ram", "map", "game_mode", "area")      # Unterschiede hier sagen nichts über den Fehler
+OWN_PC = ("title", "title_en", "mod_version", "game_version", "save_start_version", "system", "gpu", "ram", "map", "game_mode", "area")      # Unterschiede hier sagen nichts über den Fehler
 LISTS = (("shots", "Bilder"), ("saves", "Spielstände"), ("files", "Dateien"))
 
 
@@ -105,7 +105,7 @@ def joined(main: str, data: dict[str, dict], titles: dict[str, str], files, when
         for k, v in other.get("vars", {}).items():
             if not str(v).strip() or _flat(str(fields.get(k, ""))) == _flat(str(v)):
                 continue
-            if not str(fields.get(k, "")).strip() and k != "title":
+            if not str(fields.get(k, "")).strip() and k not in ("title", "title_en"):
                 fields[k] = v
             elif k not in OWN_PC:
                 differs.append(f"{NAMES.get(k, k)}: {v}")

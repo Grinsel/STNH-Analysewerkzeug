@@ -19,7 +19,7 @@ from lang import tr
 
 ALL, NONE, AUTO = "alle", "ohne Status", "automatisch gefunden"
 COLUMNS = (("status", "Status", 110), ("kind", "Art", 175), ("title", "Titel", 300), ("plan", "Einschätzung", 190), ("result", "Analyse", 110), ("about", "Event / Schlüssel", 170), ("day", "Angelegt", 100),
-           ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190))
+           ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190), ("forum", "Titel im Forum", 260))
 
 
 class CasesPage:
@@ -148,7 +148,7 @@ class CasesPage:
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
                "plan": lambda c: (cs.SIZES.index(c.size) if c.size in cs.SIZES else 9, cs.WAYS.index(c.way) if c.way in cs.WAYS else 9),
                "result": lambda c: cs.RESULTS.index(c.result) if c.result in cs.RESULTS else 9,
-               "where": lambda c: c.archived, "retest": lambda c: self._hint_rank(c)}[self._sort]
+               "where": lambda c: c.archived, "forum": lambda c: (not c.forum, c.forum.lower()), "retest": lambda c: self._hint_rank(c)}[self._sort]
         if self.var_only.get():
             rows = [c for c in rows if c.id in self.hints]
         for c in sorted(rows, key=key, reverse=self._reverse):
@@ -156,7 +156,7 @@ class CasesPage:
             self.shown[c.id] = c
             self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), tr(c.result), self._about(c), c.day,
                                                           "✓" if c.link else "", (tr("Archiv") if c.archived else "") + (f" → {c.into}" if c.into else ""),
-                                                          self._hint_text(c)))
+                                                          self._hint_text(c), c.forum))
         self.tree.selection_set([i for i in chosen if i in self.shown])
         count = {s: sum(c.status == s for c in known) for s in cs.STATUS}
         self.var_info.set(f"{len(rows)} von {len(known)} Fällen · " + " · ".join(f"{s} ({n})" for s, n in count.items()))

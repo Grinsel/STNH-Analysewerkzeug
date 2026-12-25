@@ -102,6 +102,7 @@ class Case:
     way: str = ""               # empfohlener oder selbst gewählter Weg, siehe WAYS
     why: str = ""
     wait: str = ""              # siehe WAITS
+    forum: str = ""             # englischer Titel im Forum, leer = wie title
     into: str = ""              # Titel des Hauptfalls, in dem dieser aufgegangen ist (merge.py)
     words: frozenset = frozenset()                          # Wörter mit Unterstrich aus Titel und Beschreibung, klein: mögliche Schlüssel
 
@@ -115,11 +116,19 @@ class Case:
         return f"{m.group(3)}.{m.group(2)}.{m.group(1)}" if m else self.id
 
 
+def titles(rep: dict) -> tuple[str, str]:
+    """(eigener Titel, englischer für das Forum) aus dem Bugreport eines Falls. Vor 1.83.0 ersetzte die Übersetzung den eigenen, er steht dann in „german“."""
+    fields, german = rep.get("vars", {}), rep.get("german")
+    own, forum = str(fields.get("title") or ""), str(fields.get("title_en") or "")
+    before = str(german.get("title") or "").strip() if isinstance(german, dict) else ""
+    return (before, own) if before and own.strip() and not forum and before != own.strip() else (own, forum)
+
+
 def case_names(d: dict) -> dict[str, str]:
     """Worum geht es im Fall? Nur ausdrücklich Genanntes, nicht jeder Treffer der Suche."""
     rep = d.get("bugreport", {})
     fields, texts = rep.get("vars", {}), rep.get("txt", {})
-    said = "\n".join(str(x) for x in (d.get("desc", ""), d.get("terms", ""), fields.get("title", ""), fields.get("recent_event", "")))
+    said = "\n".join(str(x) for x in (d.get("desc", ""), d.get("terms", ""), *titles(rep), fields.get("recent_event", "")))
     names = bugsearch.find_event_ids(said) + bugsearch.find_debug_keys(said)
     names += [h["key"] for h in d.get("hits", []) if h.get("art") == "Objekt"]
     if str(fields.get("what_where", "")).startswith("localisation/"):       # Textkorrekturen: „- `KEY` – …“
@@ -142,7 +151,7 @@ def select(known: list[Case], status: str, text: str = "", archive: bool = True,
     """Filter der Übersicht: Status, Suchtext (alle Wörter in Titel, Event oder Schlüssel) und Archiv."""
     words = text.lower().split()
     return [c for c in known if (status == every or c.status == ("" if status == none else status)) and (archive or not c.archived)
-            and all(w in f"{c.title} {' '.join(c.names.values())} {c.id}".lower() for w in words)]
+            and all(w in f"{c.title} {c.forum} {' '.join(c.names.values())} {c.id}".lower() for w in words)]
 
 
 def write_fields(f: Path, **fields) -> bool:
@@ -206,7 +215,8 @@ class CaseIndex:
             stamp = f.stat().st_mtime_ns
             if self._seen.get(f, (None,))[0] != stamp:
                 d = json.loads(f.read_text(encoding="utf-8"))
-                title = d.get("bugreport", {}).get("vars", {}).get("title") or d.get("title") or f.stem
+                own, forum = titles(d.get("bugreport", {}))
+                title = own or d.get("title") or f.stem
                 what = str(d.get("bugreport", {}).get("vars", {}).get("what_where", ""))
                 self._seen[f] = (stamp, Case(f.stem, title, d.get("status", ""), d.get("link", ""), d.get("verdict", ""),
                                              case_names(d), f,
@@ -214,8 +224,8 @@ class CaseIndex:
                                              case_files(d), what.startswith("localisation/"),
                                              d.get("bugreport", {}).get("edition", ""),
                                              result=d["result"] if d.get("result") in RESULTS else result_of(d.get("analysis", ""), d.get("verdict", "")),
-                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", ""),
-                                             into=str(d["merged_into"].get("title", "")) if isinstance(d.get("merged_into"), dict) else "", words=_words(f"{title}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
+                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", ""), forum=forum,
+                                             into=str(d["merged_into"].get("title", "")) if isinstance(d.get("merged_into"), dict) else "", words=_words(f"{title}\n{forum}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None
         return self._seen[f][1]
