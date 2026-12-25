@@ -1,5 +1,37 @@
 [
  {
+  "version": "1.94.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Neue Status passend zum Bug-Forum: angenommen, in Entwicklung behoben, bitte nachtesten, so gewollt, Bedienfehler. Beim Draufzeigen steht der Name aus dem Forum dabei.",
+   "Fälle mit „bitte nachtesten“ stehen von selbst unter „Bitte nachtesten?“. Deine Antwort ändert den Status mit."
+  ],
+  "en": [
+   "New statuses matching the bug forum: accepted, fixed in development, please retest, works as intended, user error. Pointing at one shows its name in the forum.",
+   "Cases with \"please retest\" appear by themselves under \"Please retest?\". Your answer changes the status too."
+  ],
+  "fi": [
+   "Uudet tilat virhefoorumin mukaan: hyväksytty, korjattu kehityksessä, testaa uudelleen, toimii tarkoitetusti, käyttövirhe. Osoitettaessa näkyy tilan nimi foorumilla.",
+   "Tapaukset, joiden tila on \"testaa uudelleen\", näkyvät itsestään uudelleentestattavissa. Vastauksesi muuttaa myös tilan."
+  ]
+ },
+ {
+  "version": "1.93.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Tags wie im Bug-Forum: Der Bugreport schlägt passende vor, du kannst sie ändern. Der letzte Schritt vor dem Forum nennt genau die Tags, die du dort anklickst.",
+   "„Meldungen“ zeigt die Tags in einer Spalte, mit Filter und für mehrere markierte Fälle auf einmal. Die Liste lässt sich in den Einstellungen ändern."
+  ],
+  "en": [
+   "Tags as in the bug forum: the bug report suggests suitable ones, you can change them. The last step before the forum names exactly the tags to click there.",
+   "\"Reports\" shows the tags in a column, with a filter and for several selected cases at once. The list can be changed in the settings."
+  ],
+  "fi": [
+   "Tunnisteet kuten virhefoorumilla: virheraportti ehdottaa sopivia, voit muuttaa niitä. Viimeinen vaihe ennen foorumia nimeää tarkalleen siellä napsautettavat tunnisteet.",
+   "Ilmoitukset-välilehti näyttää tunnisteet sarakkeessa, suodattimella ja usealle valitulle tapaukselle kerralla. Luetteloa voi muuttaa asetuksissa."
+  ]
+ },
+ {
   "version": "1.92.0",
   "datum": "25.12.2026",
   "de": [

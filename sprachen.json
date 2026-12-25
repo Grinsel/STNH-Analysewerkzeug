@@ -1091,10 +1091,6 @@
   "en": "⏳ wait {} s",
   "fi": "⏳ odota {} s"
  },
- "Letzter Schritt – danach Tags „Open“ + Bereich setzen": {
-  "en": "Last step – then set the tags ‘Open’ + area",
-  "fi": "Viimeinen vaihe – aseta sitten tunnisteet ”Open” + alue"
- },
  "schließen": {
   "en": "close",
   "fi": "sulje"
@@ -1246,10 +1242,6 @@
  "📦  Paket-Ordner erstellen (Text + alle Anhänge) und öffnen": {
   "en": "📦  Create package folder (text + all attachments) and open it",
   "fi": "📦  Luo pakettikansio (teksti + kaikki liitteet) ja avaa se"
- },
- "Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → Tags „Open“ + passender Tag → weitere Nachrichten als Antwort.": {
-  "en": "In the forum: paste the search words into ‘Search and Create Post’ (check for duplicates) → paste the title → paste message 1 → paste the attachments (Ctrl + V) → tags ‘Open’ + matching tag → further messages as replies.",
-  "fi": "Foorumilla: liitä hakusanat kenttään ”Search and Create Post” (tarkista kaksoiskappaleet) → liitä otsikko → liitä viesti 1 → liitä liitteet (Ctrl + V) → tunnisteet ”Open” + sopiva tunniste → muut viestit vastauksina."
  },
  "Savegame-Start-Version {} (Kampagne begonnen um {}, laut Git-Verlauf)": {
   "en": "Save start version {} (campaign started around {}, according to the Git history)",
@@ -2530,10 +2522,6 @@
  "gekürzt – bitte das Feld „Kurzfassung“ ausfüllen": {
   "en": "shortened – please fill in the ‘Summary’ field",
   "fi": "lyhennetty – täytä kenttä ”Tiivistelmä”"
- },
- "✓ Alles kopiert – Tags „Open“ + Bereich setzen, Link zum Beitrag unten eintragen": {
-  "en": "✓ All copied – set tags ‘Open’ + area, enter the link to the post below",
-  "fi": "✓ Kaikki kopioitu – aseta tunnisteet ”Open” + alue, lisää viestin linkki alle"
  },
  "● Noch nicht melden": {
   "en": "● Do not report yet",
@@ -6590,5 +6578,133 @@
  "„{}“ ist gemerkt und wird nicht mehr unterstrichen.": {
   "en": "\"{}\" is remembered and will no longer be underlined.",
   "fi": "\"{}\" on muistettu eikä sitä enää alleviivata."
+ },
+ "Tags:": {
+  "en": "Tags:",
+  "fi": "Tunnisteet:"
+ },
+ "Tag:": {
+  "en": "Tag:",
+  "fi": "Tunniste:"
+ },
+ "Tags": {
+  "en": "Tags",
+  "fi": "Tunnisteet"
+ },
+ "🏷 Ändern …": {
+  "en": "🏷 Change …",
+  "fi": "🏷 Muuta …"
+ },
+ "🏷 Tags …": {
+  "en": "🏷 Tags …",
+  "fi": "🏷 Tunnisteet …"
+ },
+ "Tags …": {
+  "en": "Tags …",
+  "fi": "Tunnisteet …"
+ },
+ "Welche Tags der Beitrag im Forum bekommt": {
+  "en": "Which tags the post gets in the forum",
+  "fi": "Mitkä tunnisteet viesti saa foorumilla"
+ },
+ "Tags für alle markierten Fälle setzen oder wegnehmen": {
+  "en": "Set or remove tags for all selected cases",
+  "fi": "Aseta tai poista tunnisteita kaikilta valituilta tapauksilta"
+ },
+ "Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort.": {
+  "en": "In the forum: paste the search words into \"Search and Create Post\" (check for duplicates) → paste the title → paste message 1 → paste the attachments (Ctrl + V) → click the tags, the last step names them → further messages as replies.",
+  "fi": "Foorumilla: liitä hakusanat kohtaan \"Search and Create Post\" (tarkista kaksoiskappaleet) → liitä otsikko → liitä viesti 1 → liitä liitteet (Ctrl + V) → napsauta tunnisteita, viimeinen vaihe nimeää ne → muut viestit vastauksina."
+ },
+ "Tags für diesen Beitrag": {
+  "en": "Tags for this post",
+  "fi": "Tämän viestin tunnisteet"
+ },
+ "Tags für 1 Fall": {
+  "en": "Tags for 1 case",
+  "fi": "Tunnisteet 1 tapaukselle"
+ },
+ "Tags für {} Fälle": {
+  "en": "Tags for {} cases",
+  "fi": "Tunnisteet {} tapaukselle"
+ },
+ "Vorschlag nehmen": {
+  "en": "Use suggestion",
+  "fi": "Käytä ehdotusta"
+ },
+ "Discord erlaubt höchstens {} Tags je Beitrag, „{}“ zählt mit. Bitte {} weniger.": {
+  "en": "Discord allows at most {} tags per post, \"{}\" counts too. Please {} fewer.",
+  "fi": "Discord sallii enintään {} tunnistetta viestiä kohden, \"{}\" lasketaan mukaan. Poista {}."
+ },
+ "Letzter Schritt – danach diese Tags anklicken: {}": {
+  "en": "Last step – then click these tags: {}",
+  "fi": "Viimeinen vaihe – napsauta sitten näitä tunnisteita: {}"
+ },
+ "✓ Alles kopiert – Tags anklicken: {}. Dann unten den Link eintragen": {
+  "en": "✓ Everything copied – click these tags: {}. Then enter the link below",
+  "fi": "✓ Kaikki kopioitu – napsauta tunnisteita: {}. Lisää sitten linkki alle"
+ },
+ "Vorschläge haben im Forum eigene Tags, hier geht es nur um Fehler.": {
+  "en": "Suggestions have their own tags in the forum, this is only about bugs.",
+  "fi": "Ehdotuksilla on foorumilla omat tunnisteensa, tässä on kyse vain virheistä."
+ },
+ "{} Fälle ließen sich nicht ändern.": {
+  "en": "{} cases could not be changed.",
+  "fi": "{} tapausta ei voitu muuttaa."
+ },
+ "1 Fall geändert.": {
+  "en": "1 case changed.",
+  "fi": "1 tapaus muutettu."
+ },
+ "{} Fälle geändert.": {
+  "en": "{} cases changed.",
+  "fi": "{} tapausta muutettu."
+ },
+ "Tags im Bug-Forum, mit Komma getrennt:": {
+  "en": "Tags in the bug forum, separated by commas:",
+  "fi": "Virhefoorumin tunnisteet pilkuilla erotettuina:"
+ },
+ "Standard": {
+  "en": "Default",
+  "fi": "Oletus"
+ },
+ "Letzter Schritt": {
+  "en": "Last step",
+  "fi": "Viimeinen vaihe"
+ },
+ "angenommen": {
+  "en": "accepted",
+  "fi": "hyväksytty"
+ },
+ "in Entwicklung behoben": {
+  "en": "fixed in development",
+  "fi": "korjattu kehityksessä"
+ },
+ "bitte nachtesten": {
+  "en": "please retest",
+  "fi": "testaa uudelleen"
+ },
+ "so gewollt": {
+  "en": "works as intended",
+  "fi": "toimii tarkoitetusti"
+ },
+ "Bedienfehler": {
+  "en": "user error",
+  "fi": "käyttövirhe"
+ },
+ "im Forum:": {
+  "en": "in the forum:",
+  "fi": "foorumilla:"
+ },
+ "gibt es im Forum nicht": {
+  "en": "does not exist in the forum",
+  "fi": "ei ole foorumilla"
+ },
+ "im Forum erbeten": {
+  "en": "requested in the forum",
+  "fi": "pyydetty foorumilla"
+ },
+ "Die Entwickler bitten um einen Nachtest (Pending Beta Testing). Mit „Behoben“ oder „Noch da“ antworten, der Status ändert sich mit.": {
+  "en": "The developers ask for a retest (Pending Beta Testing). Answer with \"Fixed\" or \"Still there\", the status changes with it.",
+  "fi": "Kehittäjät pyytävät uudelleentestausta (Pending Beta Testing). Vastaa \"Korjattu\" tai \"Yhä olemassa\", tila muuttuu samalla."
  }
 }

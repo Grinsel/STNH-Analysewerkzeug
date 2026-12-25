@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 
 import modnews
 
-OPEN = ("gemeldet", "bestätigt")
+OPEN = ("gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", "bitte nachtesten")
 
 
 @dataclass
@@ -19,6 +19,7 @@ class Hint:
     now: str
     direct: list[str] = field(default_factory=list)     # Event, Objekt oder Text des Falls selbst: „Name (Datei)“
     files: list[str] = field(default_factory=list)      # sonst geänderte Dateien des Falls
+    asked: bool = False                                 # Status „bitte nachtesten“: Die Entwickler haben darum gebeten
 
 
 def find_commit(commits: list[tuple[str, str, str]], version: str) -> str:

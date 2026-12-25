@@ -9,6 +9,7 @@ import debugclean
 import lang
 import locate
 import places
+import tags
 from lang import tr
 from tips import tip
 
@@ -86,8 +87,18 @@ class Settings(tk.Toplevel):
         self.lbl_spell.grid(row=14, column=0, columnspan=4, sticky="w", padx=(22, 0))
         self._spell_state()
 
+        line = ttk.Frame(f)
+        line.grid(row=15, column=0, columnspan=4, sticky="ew", pady=(10, 0))
+        ttk.Label(line, text="Tags im Bug-Forum, mit Komma getrennt:").pack(side="left")
+        self.var_tags = tk.StringVar(self, ", ".join(tags.names(app.cfg)))
+        e = ttk.Entry(line, textvariable=self.var_tags)
+        ttk.Button(line, text="Standard", command=lambda: (self.var_tags.set(", ".join(tags.DEFAULT)), self._tags())).pack(side="right")
+        e.pack(side="left", fill="x", expand=True, padx=6)
+        for ev in ("<Return>", "<FocusOut>"):
+            e.bind(ev, lambda _: self._tags())
+
         row = ttk.Frame(f)
-        row.grid(row=15, column=0, columnspan=4, sticky="ew", pady=(18, 0))
+        row.grid(row=16, column=0, columnspan=4, sticky="ew", pady=(18, 0))
         app.version_button(row).pack(side="left")
         ttk.Button(row, text="🩺 Absturzbericht", command=app.show_crash_report).pack(side="left", padx=8)
         ttk.Button(row, text="🧹 Debug-Ordner aufräumen", command=lambda: debugclean.Window(app)).pack(side="left")
@@ -96,6 +107,15 @@ class Settings(tk.Toplevel):
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
         self.relabel()
+
+    def _tags(self):
+        """Schon vergebene Tags in den Fällen bleiben, auch wenn einer aus der Liste fällt."""
+        app, new = self.app, tags.parse(self.var_tags.get())
+        if (new or list(tags.DEFAULT)) != tags.names(app.cfg):
+            app.set_option("tags", [] if new == list(tags.DEFAULT) else new)
+            app.report_page.show_tags()
+            app.cases_page.fill()
+        self.var_tags.set(", ".join(tags.names(app.cfg)))
 
     def _spell(self):
         app = self.app
@@ -143,4 +163,5 @@ class Settings(tk.Toplevel):
     def close(self):
         for key in self.rows:                               # auch das Feld, in dem der Mauszeiger noch steht
             self.apply(key)
+        self._tags()
         self.destroy()

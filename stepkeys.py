@@ -15,7 +15,7 @@ from lang import tr
 
 
 class StepKeys:
-    LAST = "Letzter Schritt – danach Tags „Open“ + Bereich setzen"
+    LAST = "Letzter Schritt"                           # was danach zu tun ist, sagt die Seite selbst
 
     def init_keys(self, app):
         self._wait = 0                                  # Sekunden bis zum Ende der Forumssperre

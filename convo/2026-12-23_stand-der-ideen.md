@@ -162,6 +162,8 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G85 | Schritte auch beim Analysieren mehrerer Entwürfe | 1.90.0 |
 | G86 | Tippfehler in Schlüsseln und Event-IDs erkennen | 1.91.0 |
 | G87 | Einfache Rechtschreibprüfung für Deutsch und Englisch | 1.92.0 |
+| G88 | Tags wie im Bug-Forum, mit Vorschlag, Spalte und Filter | 1.93.0 |
+| G89 | Status passend zum Bug-Forum | 1.94.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

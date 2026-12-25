@@ -31,7 +31,10 @@ def result_of(analysis: str, verdict: str) -> str:
     return "" if not analysis else {"BESTÄTIGT": "belegt", "KORRIGIERT": "Claude"}.get(verdict, "unklar")
 
 
-STATUS = ("Entwurf", "bereit", "gemeldet", "bestätigt", "behoben", "abgelehnt")
+STATUS = ("Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", "bitte nachtesten", "so gewollt", "Bedienfehler", "behoben", "abgelehnt")
+RETEST = "bitte nachtesten"              # im Forum „Pending Beta Testing“, steht in „Meldungen“ von selbst unter „Bitte nachtesten?“
+FORUM = {"gemeldet": "Open", "angenommen": "To be Fixed", "in Entwicklung behoben": "Fixed in Dev", RETEST: "Pending Beta Testing", "so gewollt": "Working as Intended", "Bedienfehler": "User Error",
+         "behoben": "Closed", "abgelehnt": "Closed"}      # Name im Bug-Forum auf Discord
 UNSENT = ("", *STATUS[:2])               # noch nicht im Forum. bereit = der Bericht ist fertig und muss nur noch eingefügt werden
 DISCORD_LINK = re.compile(r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/channels/\d+/\d+(?:/\d+)?/?")
 
@@ -105,6 +108,7 @@ class Case:
     way: str = ""               # empfohlener oder selbst gewählter Weg, siehe WAYS
     why: str = ""
     wait: str = ""              # siehe WAITS
+    tags: tuple = ()            # Tags fürs Forum, nur selbst gewählte oder schon gemeldete
     forum: str = ""             # englischer Titel im Forum, leer = wie title
     into: str = ""              # Titel des Hauptfalls, in dem dieser aufgegangen ist (merge.py)
     words: frozenset = frozenset()                          # Wörter mit Unterstrich aus Titel und Beschreibung, klein: mögliche Schlüssel
@@ -134,6 +138,21 @@ def shots_own(rep: dict, images: list[str]) -> bool:
     return bool(rep.get("shots_used") or rep.get("shots")) and set(rep.get("shots", [])) != set(images)
 
 
+def in_forum(status: str) -> str:
+    """Hinweis beim Draufzeigen."""
+    return "" if not status else f"{tr(status)} · {tr('im Forum:')} {FORUM[status]}" if status in FORUM else f"{tr(status)} · {tr('gibt es im Forum nicht')}"
+
+
+def forum_list() -> str:
+    return "\n".join(in_forum(s) for s in STATUS)
+
+
+def tags_of(rep: dict) -> list[str] | None:
+    """Tags aus dem Bugreport eines Falls. None = nie gewählt (auch bei Fällen vor 1.93.0)."""
+    got = rep.get("tags")
+    return list(dict.fromkeys(str(t) for t in got if str(t).strip())) if isinstance(got, list) else None
+
+
 def case_names(d: dict) -> dict[str, str]:
     """Worum geht es im Fall? Nur ausdrücklich Genanntes, nicht jeder Treffer der Suche."""
     rep = d.get("bugreport", {})
@@ -157,11 +176,11 @@ def case_files(d: dict) -> frozenset:
 
 
 def select(known: list[Case], status: str, text: str = "", archive: bool = True, none: str = "ohne Status",
-           every: str = "alle") -> list[Case]:
-    """Filter der Übersicht: Status, Suchtext (alle Wörter in Titel, Event oder Schlüssel) und Archiv."""
+           every: str = "alle", tag: str = "") -> list[Case]:
+    """Filter der Übersicht: Status, Suchtext (alle Wörter in Titel, Tags, Event oder Schlüssel), Archiv und Tag."""
     words = text.lower().split()
-    return [c for c in known if (status == every or c.status == ("" if status == none else status)) and (archive or not c.archived)
-            and all(w in f"{c.title} {c.forum} {' '.join(c.names.values())} {c.id}".lower() for w in words)]
+    return [c for c in known if (status == every or c.status == ("" if status == none else status)) and (archive or not c.archived) and (not tag or tag in c.tags)
+            and all(w in f"{c.title} {c.forum} {' '.join(c.tags)} {' '.join(c.names.values())} {c.id}".lower() for w in words)]
 
 
 def write_fields(f: Path, **fields) -> bool:
@@ -175,6 +194,15 @@ def write_fields(f: Path, **fields) -> bool:
         return True
     except (OSError, ValueError, TypeError):
         return False
+
+
+def write_report(f: Path, **fields) -> bool:
+    """Wie write_fields, für Angaben im Bugreport eines Falls."""
+    try:
+        rep = json.loads(f.read_text(encoding="utf-8")).get("bugreport")
+    except (OSError, ValueError, AttributeError):
+        return False
+    return write_fields(f, bugreport=(rep if isinstance(rep, dict) else {}) | fields)
 
 
 def new_id(folder: Path) -> str:
@@ -235,7 +263,7 @@ class CaseIndex:
                                              case_files(d), what.startswith("localisation/"),
                                              d.get("bugreport", {}).get("edition", ""),
                                              result=d["result"] if d.get("result") in RESULTS else result_of(d.get("analysis", ""), d.get("verdict", "")),
-                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", ""), forum=forum, level=glance.level(d), level_word=glance.word(d),
+                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", ""), forum=forum, tags=tuple(tags_of(d.get("bugreport", {})) or ()), level=glance.level(d), level_word=glance.word(d),
                                              into=str(d["merged_into"].get("title", "")) if isinstance(d.get("merged_into"), dict) else "", words=_words(f"{title}\n{forum}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None
