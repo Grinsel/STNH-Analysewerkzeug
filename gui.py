@@ -31,7 +31,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from tkinter import ttk, filedialog, messagebox
+from tkinter import ttk, filedialog, font as tkfont, messagebox
 
 import activity
 import aftergame
@@ -43,6 +43,7 @@ import caseflow
 import cases
 import casespage
 import chain
+import column
 import costs
 import crash
 import digest
@@ -58,6 +59,7 @@ import modnews
 import savediff
 import loclang
 import logpage
+import logwin
 import logs
 import pages
 import places
@@ -69,6 +71,7 @@ import suggest
 import tables
 import testplan
 import textfind
+import triage
 import textpage
 import winhelp
 from emptyhint import EmptyHint
@@ -76,7 +79,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.60.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.64.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -490,6 +493,7 @@ class App(tk.Tk):
         self._bug_facts: list[str] = []
         self._save_text, self._save_facts, self._save_states = "", [], None   # Spielstände (einer oder zwei)
         self._claude_session = ""                                            # für Rückfragen
+        self._triage: dict = {}                                              # Einschätzung beim Vorsortieren (triage.py)
         self._to_suggestion = ""                                             # Vorschlag, der aus diesem Fall entstanden ist
         self._retested = ""                                                  # Mod-Version des letzten Nachtests
         self._made_shown = ""
@@ -502,6 +506,7 @@ class App(tk.Tk):
         self.batch = None                                                    # läuft gerade eine Reihe von Entwürfen? (batch.py)
         self._versions_of: tuple = (None,)               # Mod-Versionen je Fassung, siehe foreign()
         self._abilities: dict[str, set[str]] = {}                            # Modell -> was es kann (Ollama)
+        self._apart = False                                                  # läuft gerade eine Anfrage ohne Fall?
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
         self._auto_terms = ""                                                # Suchbegriffe, wie sie das Werkzeug zuletzt gebildet hat
@@ -527,6 +532,7 @@ class App(tk.Tk):
         self.after(300, self._show_ai_line)
         self.after(2000, aftergame.Watch(self).run)
         self.after(1200, self.check_mod_version)
+        self.after(400, lambda: self.mode != "anfaenger" and logwin.reopen(self))
         self.protocol("WM_DELETE_WINDOW", self._on_close)
 
     # ======================================================================
@@ -729,6 +735,8 @@ class App(tk.Tk):
                     lightcolor=p["button"], darkcolor=p["button"], padding=(10, 4), focuscolor=p["button"])
         s.map("TButton", background=[("disabled", p["bg"]), ("active", p["active"])],
               foreground=[("disabled", p["muted"])])
+        s.configure("Small.TButton", font=("Segoe UI", 8), padding=(int(8 * self.scale), int(1 * self.scale)))
+        s.configure("SmallBad.TButton", font=("Segoe UI", 8, "bold"), padding=(int(8 * self.scale), int(1 * self.scale)), foreground=p["bad"])
         s.configure("Accent.TButton", font=f_bold)
         s.configure("Touch.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * self.scale), int(16 * self.scale)))      # auch mit dem Finger zu treffen
         s.configure("TouchOn.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * self.scale), int(16 * self.scale)), background=p["sel"], foreground=p["selfg"])
@@ -760,6 +768,8 @@ class App(tk.Tk):
         s.map("TNotebook.Tab", background=[("selected", p["field"])], foreground=[("selected", p["fg"])])
         s.configure("Big.TNotebook.Tab", font=f_bold, padding=(18, 7))
         s.configure("TPanedwindow", background=p["bg"])
+        s.configure("Grip.TFrame", background=p["border"])
+        self.column.canvas.configure(bg=p["bg"])
         s.configure("Sash", sashthickness=int(6 * self.scale), gripcount=0, background=p["border"])
         for orient in ("Vertical", "Horizontal"):
             s.configure(f"{orient}.TScrollbar", background=p["button"], troughcolor=p["bg"],
@@ -875,16 +885,17 @@ class App(tk.Tk):
         ttk.Label(bar, text="Lokales Modell:").pack(side="right")
         tip(ttk.Button(bar, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen").pack(side="right", padx=4)
 
-        # Verlauf der Statusmeldungen (scrollbar, kopierbar)
-        logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 8))
+        # Verlauf und Debug-Verlauf haben eigene Fenster (logwin.py). Hier unten stehen nur ihre Knöpfe.
+        logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 6))
         logf.pack(side="bottom", fill="x")
-        ttk.Label(logf, text="Verlauf", style="Muted.TLabel").pack(side="left", anchor="n", padx=(0, 6))
-        self.txt_log = self._textbox(logf, height=3)
-        self.txt_log.master.pack(side="left", fill="x", expand=True)
-        side = ttk.Frame(logf)
-        side.pack(side="left", anchor="n", padx=6)
-        tip(ttk.Button(side, text="📋", width=3, command=lambda: self.copy_text(self.txt_log)), "Verlauf kopieren").pack()
-        tip(ttk.Button(side, text="🩺", width=3, command=self.show_crash_report), "Absturzbericht: Fehler im Werkzeug selbst").pack()
+        self.log_windows: dict[str, logwin.Window] = {}
+        self.tool_failed = False                             # Programmfehler in diesem Lauf: der Knopf fällt auf
+        self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "trace")),
+                             "Was gerade im Hintergrund passiert, dazu der Absturzbericht")
+        self.btn_trace.pack(side="right")
+        tip(ttk.Button(logf, text="Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "log")),
+            "Alle Meldungen seit dem Start").pack(side="right", padx=6)
+        self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Verlauf“
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
 
         self.main = ttk.Notebook(self, style="Big.TNotebook")
@@ -990,6 +1001,8 @@ class App(tk.Tk):
         pan.add(left, weight=1)
         pan.add(right, weight=1)
 
+        self.column = column.Column(left, self.scale, self.cfg.get("bug_column"), self._column_drawn)
+        first, second, third = self.column.parts             # Beschreibung | Auftrag | Treffer
         cr = ttk.Frame(left)
         cr.pack(fill="x", pady=(0, 6))
         ttk.Label(cr, text="Gespeicherte Fälle:").pack(side="left")
@@ -1007,19 +1020,29 @@ class App(tk.Tk):
         self.var_earlier = tk.StringVar()
         self.lbl_earlier = ttk.Label(left, textvariable=self.var_earlier, wraplength=int(600 * self.scale), justify="left")
         self._cases_row = cr
+        self.column.pack(fill="both", expand=True)
+        left = first
         self.steps = steps.Heads()                           # 1 bis 5, der nächste ist hervorgehoben
         head = self.steps.add(left, 1)
         head.pack(fill="x")
         ttk.Button(head, text="💡 Kein Fehler? Neuer Vorschlag", command=self.new_suggestion).pack(side="right")
         self.btn_to_suggestion = ttk.Button(head, text="💡 Aus diesem Fall …", command=lambda: digest.to_suggestion(self))
         self.btn_to_suggestion.pack(side="right", padx=6)
-        ttk.Label(left, style="Muted.TLabel", wraplength=int(600 * self.scale), justify="left",
-                  text="Tipp: Mit Win + H diktieren. Spielbegriffe so schreiben, wie sie im Spiel stehen "
-                       "(deutsch oder englisch), gern in „Anführungszeichen“.").pack(anchor="w", pady=(0, 4))
-        self.txt_desc = self._textbox(left, height=7, mono=False)
-        self.txt_desc.master.pack(fill="x")
+        self.btn_hints = tip(ttk.Button(head, text="ⓘ", width=3, command=lambda: self._fold("hints")), "Hinweistexte zeigen oder ausblenden")
+        self.btn_hints.pack(side="right")
+        self._hints: list[tuple[ttk.Label, dict]] = []       # Hinweistext und wo er hinkommt
 
-        self.steps.add(left, 2).pack(fill="x", pady=(6, 0))
+        def hint(text: str, after, **pack):
+            label = ttk.Label(after.master, style="Muted.TLabel", justify="left", text=text)
+            self._hints.append((label, {"after": after, "anchor": "w", **pack}))
+            self.column.labels.append(label)
+        hint("Tipp: Mit Win + H diktieren. Spielbegriffe so schreiben, wie sie im Spiel stehen "
+             "(deutsch oder englisch), gern in „Anführungszeichen“.", head, pady=(0, 4))
+        self.txt_desc = self._textbox(left, height=4, mono=False)
+        self.txt_desc.master.pack(fill="both", expand=True, pady=(0, 4))
+
+        left = second
+        self.steps.add(left, 2).pack(fill="x", pady=(4, 0))
         img_row = ttk.Frame(left)
         img_row.pack(fill="x", pady=(2, 0))
         self.btn_clip = ttk.Button(img_row, text="📋 Bild aus Zwischenablage", command=self.image_from_clipboard)
@@ -1033,14 +1056,15 @@ class App(tk.Tk):
         self.btns_image = [tip(ttk.Button(img_row, text="◀", width=3, command=lambda: self.next_image(-1)), "Bild davor"),
                            tip(ttk.Button(img_row, text="▶", width=3, command=lambda: self.next_image(1)), "Nächstes Bild")]
         ttk.Label(img_row, textvariable=self.var_image_no, style="Muted.TLabel").pack(side="right")
+        self.btn_thumb = tip(ttk.Button(img_row, text="▾ Vorschau", command=lambda: self._fold("thumb")), "Vorschau des Bildes zeigen oder ausblenden")
         self._img_row, self.box_thumb = img_row, ttk.Frame(left)      # Vorschau, ohne Bild ausgeblendet: spart Platz
         self.lbl_thumb = ttk.Label(self.box_thumb)
         self.lbl_thumb.pack(anchor="w", pady=(4, 0))
         ttk.Label(self.box_thumb, textvariable=self.var_image, style="Muted.TLabel").pack(anchor="w")
-        ttk.Label(left, style="Muted.TLabel", wraplength=int(600 * self.scale), justify="left",
-                  text="Ablauf: Im Spiel Win + Shift + S → Bereich wählen → hier „Bild aus Zwischenablage“. "
-                       "Das lokale Bildmodell liest Event-ID und Text heraus und schreibt sie in die "
-                       "Beschreibung. Danach „Im Mod suchen“.").pack(anchor="w", pady=(2, 0))
+        self._thumb_shown = True
+        hint("Ablauf: Im Spiel Win + Shift + S → Bereich wählen → hier „Bild aus Zwischenablage“. "
+             "Das lokale Bildmodell liest Event-ID und Text heraus und schreibt sie in die "
+             "Beschreibung. Danach „Im Mod suchen“.", img_row, pady=(2, 0))
 
         sv = ttk.Frame(left)
         sv.pack(fill="x", pady=(8, 0))
@@ -1058,27 +1082,35 @@ class App(tk.Tk):
         self.btn_bugsearch = ttk.Button(row, text="🔎  Im Mod suchen", style="Accent.TButton",
                                         command=self.start_bug_search)
         self.btn_bugsearch.pack(side="left")
-        ttk.Label(left, style="Muted.TLabel",
-                  text="Leer lassen = Begriffe werden aus Beschreibung und Auftrag gezogen. Mit Komma trennen."
-                  ).pack(anchor="w")
-        trow = ttk.Frame(left)
-        trow.pack(fill="x", pady=(8, 0))
-        ttk.Label(trow, text="Auftrag an die KI:").pack(side="left", anchor="n")
-        self.txt_task = self._textbox(trow, height=2, mono=False)
-        self.txt_task.master.pack(side="left", fill="x", expand=True, padx=6)
-        self.var_task = _TextVar(self.txt_task)
-        ttk.Label(left, style="Muted.TLabel", wraplength=int(600 * self.scale), justify="left",
-                  text="Optional, z. B. „Prüfe, ob die Technologien in der Option wirklich vergeben werden“. "
-                       "Geht an die KI (Analyse und Gegenprüfung) und in die Suche, nicht in den "
-                       "Bugreport. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.").pack(anchor="w")
-
+        hint("Leer lassen = Begriffe werden aus Beschreibung und Auftrag gezogen. Mit Komma trennen.", row)
         self.var_complex = tk.BooleanVar(value=False)
         ttk.Checkbutton(left, text="Das ist ein komplexes Thema – direkt mit Claude, ohne lokale KI",
-                        variable=self.var_complex, command=self._complex_changed).pack(anchor="w", pady=(6, 0))
-        ttk.Label(left, text="Treffer", style="Head.TLabel").pack(anchor="w", pady=(8, 2))
+                        variable=self.var_complex, command=self._complex_changed).pack(side="bottom", anchor="w", pady=(6, 4))
+        trow = ttk.Frame(left)
+        trow.pack(fill="both", expand=True, pady=(4, 0))
+        side = ttk.Frame(trow)
+        side.pack(side="left", anchor="n")
+        ttk.Label(side, text="Auftrag an die KI:").pack(anchor="w")
+        ttk.Button(side, text="⤢ Großes Fenster", command=self.task_window).pack(anchor="w", pady=(4, 0))
+        self.txt_task = self._textbox(trow, height=3, mono=False)
+        self.txt_task.configure(width=30)
+        self.txt_task.log_name = "Auftrag an die KI"
+        self.txt_task.master.pack(side="left", fill="both", expand=True, padx=6)
+        self.column.grow.append((self.txt_task, 3, 10))
+        self.var_task = _TextVar(self.txt_task)
+        hint("Optional, z. B. „Prüfe, ob die Technologien in der Option wirklich vergeben werden“. "
+             "Geht an die KI (Analyse und Gegenprüfung) und in die Suche, nicht in den "
+             "Bugreport. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.", trow)
+
+        left = third
+        ttk.Label(left, text="Treffer", style="Head.TLabel").pack(anchor="w", pady=(4, 2))
         self.bug_tree = self._tree(left, [("art", "Art", 70, False), ("key", "Schlüssel", 260, True),
                                           ("text", "Text / Codezeile", 330, True), ("ort", "Datei : Zeile", 300, True)])
         self.bug_tree.bind("<<TreeviewSelect>>", lambda e: self.show_bug_hit())
+        self.bug_tree.configure(height=4)                    # so viele Zeilen sind immer zu sehen, meist sind es mehr
+        line = lambda t: tkfont.Font(font=t.cget("font")).metrics("linespace")
+        self.column.wish = lambda least: [least[0] + 3 * line(self.txt_desc), least[1], least[2]]
+        self.column.spare = self._spare
 
         self.steps.add(right, 4).pack(fill="x", pady=(0, 2))
         self.btn_bug_local, self.btn_bug_claude, self.badge_bug = self._ai_buttons(
@@ -1115,7 +1147,7 @@ class App(tk.Tk):
         self.txt_ask = self._textbox(ask, height=4, mono=False)
         self.txt_ask.configure(width=30)                     # wächst mit; breiter verdrängt er in schmalen Fenstern den Bildlauf
         self.txt_ask.bind("<Control-Return>", lambda e: self._ask_key())
-        self._ask_win = None
+        self._big: dict[str, tk.Toplevel] = {}               # dasselbe Feld in groß
         self.txt_ask.master.pack(side="left", fill="x", expand=True, padx=6)
         self.bug_nb = ttk.Notebook(right)
         self.bug_nb.pack(fill="both", expand=True)
@@ -1131,6 +1163,50 @@ class App(tk.Tk):
         page_deps = ttk.Frame(self.bug_nb, padding=(6, 0))
         self.bug_nb.add(page_deps, text="Abhängigkeiten")       # hinten anhängen: 0 und 1 werden über die Nummer gewählt
         self.deps_page = depspage.DepsPage(self, page_deps)
+
+    # ---------- Linke Spalte: was bei wenig Platz eingeklappt wird ----------
+    def _column_drawn(self, heights: list[int]):
+        self.cfg["bug_column"] = heights
+        self.save_cfg()
+
+    def _hints_shown(self) -> bool:
+        return bool(self._hints[0][0].winfo_manager())
+
+    def _spare(self, room):
+        """Erst die Hinweise weg, dann die Bildvorschau. Was von Hand gewählt ist (cfg["bug_fold"]), bleibt so."""
+        fold = self.cfg.get("bug_fold")
+        fold = fold if isinstance(fold, dict) else {}
+        hints = sum(lb.winfo_reqheight() for lb, _ in self._hints) + int(10 * self.scale)
+        picture = self.box_thumb.winfo_reqheight() if self.images else 0
+        base = (hints if self._hints_shown() else 0) + (picture if self.box_thumb.winfo_manager() else 0)      # steckt schon in der Höhe
+        self._folded = {"thumb": room(picture - base), "hints": room(picture + hints - base)}
+        thumb, show = (fold.get(k, self._folded[k]) for k in ("thumb", "hints"))
+        self._thumb_shown = bool(thumb)
+        if bool(self.images and thumb) != bool(self.box_thumb.winfo_manager()):
+            if self.images and thumb:
+                self.box_thumb.pack(after=self._img_row, fill="x")
+            else:
+                self.box_thumb.pack_forget()
+        self.btn_thumb.configure(text="▾ Vorschau" if thumb else "▸ Vorschau")
+        if bool(show) != self._hints_shown():
+            for label, where in self._hints:
+                if show:
+                    label.pack(**where)
+                else:
+                    label.pack_forget()
+
+    def _fold(self, what: str):
+        """Von Hand ein- oder ausklappen. Entspricht die Wahl dem, was von selbst käme, gilt wieder „von selbst“."""
+        fold = self.cfg.get("bug_fold")
+        fold = dict(fold) if isinstance(fold, dict) else {}
+        now = self._thumb_shown if what == "thumb" else self._hints_shown()
+        fold.pop(what, None)
+        if (not now) != getattr(self, "_folded", {}).get(what, True):
+            fold[what] = not now
+        self.cfg["bug_fold"] = fold
+        self.save_cfg()
+        self.column._last = None
+        self.column.follow()
 
     # ---------- Seite: Lokalisierung ----------
     def _build_loc_page(self, page):
@@ -1329,6 +1405,7 @@ class App(tk.Tk):
 
     def _show_step(self):
         """Nächsten Schritt der Fehlersuche hervorheben. Während gearbeitet wird, bleibt die Markierung stehen."""
+        self.column.follow()
         if not self._busy:
             self.steps.show(steps.next_step(bool(self.txt_desc.get("1.0", "end").strip() or self.images), bool(self._bug_ctx_text),
                                             bool(self._last_bug_analysis), self.var_complex.get()))
@@ -1336,7 +1413,10 @@ class App(tk.Tk):
     # ---------- Absturzbericht ----------
     def watch(self, run: crash.Run, ended_badly: int):
         """Lebenszeichen geben, damit Hänger auffallen, und nach einem Absturz den Bericht anbieten."""
-        run.on_hang = lambda secs: self.q.put(("info", f"Das Werkzeug hat {secs:.0f} Sekunden nicht reagiert. Einzelheiten: 🩺 Absturzbericht."))
+        def slow(secs: float):
+            self.q.put(("callback", self.show_failure))
+            self.q.put(("info", f"Das Werkzeug hat {secs:.0f} Sekunden nicht reagiert. Einzelheiten: Debug-Verlauf, 🩺 Absturzbericht."))
+        run.on_hang = slow
 
         def alive():
             run.beat()
@@ -1432,7 +1512,8 @@ class App(tk.Tk):
                 closer()
             except Exception:  # noqa: BLE001
                 pass
-        self.jlog("Abgebrochen", meta={"Status vorher": self.var_info.get()}, case=self._ai_of, title=self._case_title())
+        self.jlog("Abgebrochen", meta={"Status vorher": self.var_info.get()}, case=self._ai_of or ("_ohne_fall" if self._apart else ""),
+                  title="Fall" if self._apart else self._case_title())
         self._ai_of = ""
         self._set_busy(False, "Abgebrochen. (Eine laufende Suche oder ein Scan endet im Hintergrund von selbst.)")
 
@@ -1884,10 +1965,13 @@ class App(tk.Tk):
             b.pack(side="left") if n > 1 else b.pack_forget()
         if path is None:
             self.box_thumb.pack_forget()
+            self.btn_thumb.pack_forget()
             self.lbl_thumb.configure(image="")
             self._thumb = None
             return
-        self.box_thumb.pack(after=self._img_row, fill="x")
+        self.btn_thumb.pack(side="right", padx=6)
+        if self._thumb_shown:
+            self.box_thumb.pack(after=self._img_row, fill="x")
         try:  # Vorschaubild (Tk liest PNG/GIF selbst)
             img = tk.PhotoImage(file=str(path))
             factor = max(1, int(max(img.width() / (420 * self.scale), img.height() / (180 * self.scale))) + 1)
@@ -2796,39 +2880,51 @@ class App(tk.Tk):
         return "break"                                       # sonst käme noch ein Zeilenumbruch in die Frage
 
     def ask_window(self):
+        def ask() -> bool:
+            if self._busy:
+                return False
+            self.ask_claude()
+            return self._busy                                # nur wenn die Frage wirklich unterwegs ist
+        self._big_window("ask", self.txt_ask, "Rückfrage an Claude", ask)
+
+    def task_window(self):
+        self._big_window("task", self.txt_task, "Auftrag an die KI")
+
+    def _big_window(self, key: str, field: tk.Text, title: str, ask=None):
         """Dasselbe Feld in groß. Beide zeigen immer denselben Text."""
-        if self._ask_win and self._ask_win.winfo_exists():
-            self._ask_win.lift()
+        win = self._big.get(key)
+        if win and win.winfo_exists():
+            win.lift()
             return
-        win = self._ask_win = tk.Toplevel(self)
-        win.title("Rückfrage an Claude")
-        places.remember(self, win, "ask", (int(860 * self.scale), int(560 * self.scale)))
+        win = self._big[key] = tk.Toplevel(self)
+        win.title(title)
+        places.remember(self, win, key, (int(860 * self.scale), int(560 * self.scale)))
         win.minsize(int(420 * self.scale), int(240 * self.scale))
         win.transient(self)
         body = ttk.Frame(win, padding=12)
         body.pack(fill="both", expand=True)
         row = ttk.Frame(body)
         row.pack(side="bottom", fill="x", pady=(10, 0))
-        btn = ttk.Button(row, text="☁ Fragen", style="Accent.TButton")
-        btn.pack(side="right")
+        if ask:
+            btn = ttk.Button(row, text="☁ Fragen", style="Accent.TButton")
+            btn.pack(side="right")
         ttk.Button(row, text="Schließen", command=win.destroy).pack(side="right", padx=8)
-        ttk.Label(row, text="Strg + Enter = fragen. Schließen behält den Text.", style="Muted.TLabel").pack(side="left")
+        ttk.Label(row, text="Strg + Enter = fragen. Schließen behält den Text." if ask else "Schließen behält den Text.", style="Muted.TLabel").pack(side="left")
         t = self._textbox(body, mono=False)
         t.master.pack(fill="both", expand=True)
         win.bind("<Destroy>", lambda e: e.widget is t and t in self.texts and self.texts.remove(t))
         self.apply_theme()
-        self._mirror(self.txt_ask, t)
-        self._mirror(t, self.txt_ask)
-        t.insert("1.0", self.txt_ask.get("1.0", "end-1c"))
+        t.insert("1.0", field.get("1.0", "end-1c"))
+        self._mirror(field, t)
+        self._mirror(t, field)
 
         def send(*_):
-            if not self._busy:
-                self.ask_claude()
-                if self._busy:                               # nur wenn die Frage wirklich unterwegs ist
-                    win.destroy()
+            if ask():
+                win.destroy()
             return "break"
-        btn.configure(command=send)
-        t.bind("<Control-Return>", send)
+        if ask:
+            btn.configure(command=send)
+            t.bind("<Control-Return>", send)
         win.bind("<Escape>", lambda e: win.destroy())
         t.focus_set()
 
@@ -3061,10 +3157,16 @@ class App(tk.Tk):
         self.journal.log(case, step, text, files, meta, copy)
         self.activity.note("Schritt", f"{step}  (Fall {case})")
 
+    def show_failure(self):
+        """Nach einem Fehler im Werkzeug fällt der Knopf unten rechts auf, dort liegt der Absturzbericht."""
+        self.tool_failed = True
+        self.btn_trace.configure(text="⚠ Debug-Verlauf", style="SmallBad.TButton")
+
     def report_callback_exception(self, exc, val, tb):
         self.activity.note("FEHLER", f"{exc.__name__}: {val}  (Einzelheiten in debug/fehler.log)")
         self.journal.error(getattr(self, "_case_id", ""), "".join(traceback.format_exception(exc, val, tb)))
         try:
+            self.show_failure()
             self._set_busy(False)            # nie im „läuft …“-Zustand hängen bleiben
             self.var_info.set(f"Programmfehler: {val} – Details in debug\\fehler.log")
         except tk.TclError:
@@ -3100,7 +3202,7 @@ class App(tk.Tk):
              "report_de": self.txt_bug_de.get("1.0", "end").strip(),
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
-             "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto, "suggestion": self._to_suggestion,
+             "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto, "suggestion": self._to_suggestion, "triage": self._triage,
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
 
@@ -3184,6 +3286,7 @@ class App(tk.Tk):
         self._bug_ctx_text = d.get("ctx", "")
         self._log_ids, self._retested, self._auto = d.get("log_ids", {}), d.get("retested", ""), d.get("auto", "")
         self._to_suggestion = d.get("suggestion", "")
+        self._triage = d["triage"] if isinstance(d.get("triage"), dict) else {}
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
         self.bug_tree.delete(*self.bug_tree.get_children())
         for n, h in enumerate(self.bug_hits):
@@ -3329,7 +3432,7 @@ class App(tk.Tk):
         self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict, self._result = [], "", "", "", ""
         self._save_text, self._save_facts, self._save_states = "", [], None
         self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
-        self._to_suggestion = ""
+        self._to_suggestion, self._triage = "", {}
         self._show_saves()
         self.deps_page.set_events([])
         self.check_mod_version()
@@ -3407,8 +3510,8 @@ class App(tk.Tk):
                                   foreground=p["warn"] if has_claude else p["bad"])
 
     def run_ai(self, engine: str, prompt: str, target: tk.Text, badge: ttk.Label, done, job=None,
-               append: bool = False):
-        """Startet eine KI-Anfrage im Hintergrund. job(complete) kann mehrere Anfragen verketten
+               append: bool = False, apart: bool = False):
+        """apart: Die Anfrage gehört zu keinem Fall, Claude bekommt keine Werkzeuge. Startet eine KI-Anfrage im Hintergrund. job(complete) kann mehrere Anfragen verketten
         (z. B. Analyse -> Gegenprüfung -> Überarbeitung) und gibt den Endtext zurück."""
         model = self.cmb_model.get().strip()
         self.cfg["ollama_model"] = model
@@ -3420,7 +3523,8 @@ class App(tk.Tk):
             badge.configure(text="☁ Claude Code", foreground=p["warn"])
         self.ai_target, self.ai_done = target, done
         of_case = target is self.txt_bug_ai             # sonst eine Frage ohne Fall, z. B. aus dem Reiter „Lokalisierung“
-        log_case, log_title = self.case_id(), self._case_title()
+        self._apart = apart
+        log_case, log_title = ("_ohne_fall", "Fall") if apart else (self.case_id(), self._case_title())
         self._ai_of, self._ai_session = (log_case, self._claude_session) if of_case else ("", "")
         self._ai_text = target.get("1.0", "end-1c") if append else ""
         self._hard = self.var_complex.get()             # im Thread kein Zugriff auf Tk-Variablen
@@ -3476,7 +3580,7 @@ class App(tk.Tk):
                     ans = self._run_claude(pr, mod, game, resume)
                 finally:
                     self.files.tidy()
-            role = ("Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
+            role = ("Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
             u = self._usage
             meta = {"Dauer": f"{time.time() - t0:.0f} s",
@@ -3605,7 +3709,8 @@ class App(tk.Tk):
         cmd = find_claude()
         if not cmd:
             raise RuntimeError("Claude Code wurde nicht gefunden. Installation siehe LIESMICH.md.")
-        args = cmd + ["-p", "--output-format", "json", "--allowedTools", "Read,Grep,Glob"]
+        args = cmd + ["-p", "--output-format", "json"] + (["--disallowedTools", "Read,Grep,Glob,Bash,Task,WebFetch,WebSearch"] if self._apart else
+                                                          ["--allowedTools", "Read,Grep,Glob"])
         if resume:
             args += ["--resume", resume]
         if game:
@@ -3691,6 +3796,11 @@ class App(tk.Tk):
                               "gerade Grafikspeicher?)")
         self._set_busy(False, f"KI-Analyse fertig ({'lokal' if engine == 'ollama' else 'Claude'}, "
                               f"{getattr(self, '_ai_secs', 0):.0f} s · {usage}){extra}")
+        if self._apart:                                      # gehört zu keinem Fall
+            done, self.ai_done = self.ai_done, None
+            if done:
+                done(final)
+            return
         self.jlog("KI fertig", meta={"Ergebnis": self.var_info.get(), "Urteil": getattr(self, "_verdict", "")},
                   files={"endergebnis.txt" if self.ai_target is self.txt_bug_ai else "antwort.txt": final})      # digest.py liest die Endergebnisse
         if self.ai_target is self.txt_bug_ai:
@@ -3811,6 +3921,7 @@ def main():
     run.start()
     try:
         app = App()
+        threading.excepthook = lambda a: a.exc_value and (errors.error("", trace(a.exc_value)), app.q.put(("callback", app.show_failure)))
         app.watch(run, ended_badly)
         app.mainloop()
     except Exception as exc:  # noqa: BLE001 – ohne Konsole verschwände das Werkzeug sonst ohne ein Wort

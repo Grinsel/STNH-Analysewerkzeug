@@ -13,10 +13,11 @@ import modnews
 import retest
 import suggest
 import tables
+import triage
 from lang import tr
 
 ALL, NONE, AUTO = "alle", "ohne Status", "automatisch gefunden"
-COLUMNS = (("status", "Status", 110), ("kind", "Art", 175), ("title", "Titel", 400), ("result", "Analyse", 110), ("about", "Event / Schlüssel", 220), ("day", "Angelegt", 100),
+COLUMNS = (("status", "Status", 110), ("kind", "Art", 175), ("title", "Titel", 300), ("plan", "Einschätzung", 190), ("result", "Analyse", 110), ("about", "Event / Schlüssel", 170), ("day", "Angelegt", 100),
            ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190))
 
 
@@ -25,6 +26,7 @@ class CasesPage:
         self.app = app
         self.shown: dict[str, cs.Case] = {}
         self._sort, self._reverse = "day", True
+        self._presort: triage.Window | None = None
         top = ttk.Frame(page)
         top.pack(fill="x", pady=(0, 6))
         ttk.Label(top, text="Status:").pack(side="left")
@@ -61,6 +63,8 @@ class CasesPage:
         self.cmb_review.pack(side="left", padx=(4, 16))
         self.btn_many_claude = ttk.Button(many, text="☁  Mit Claude analysieren", command=lambda: self.analyse("claude"))
         self.btn_many_claude.pack(side="left")
+        self.btn_triage = ttk.Button(many, text="⚖ Vorsortieren …", command=self.presort)
+        self.btn_triage.pack(side="left", padx=(16, 0))
         ttk.Label(many, text="Ohne Prüfer. Mehrere markieren: Strg oder Umschalt + Klick.", style="Muted.TLabel").pack(side="left", padx=10)
         # Bitte nachtesten: gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben
         self.hints: dict[str, retest.Hint] = {}
@@ -139,6 +143,7 @@ class CasesPage:
         rows = cs.select([c for c in known if c.auto] if only == AUTO else known, ALL if only == AUTO else only, self.var_search.get(), self.var_archive.get(), NONE, ALL)
         key = {"status": lambda c: cs.STATUS.index(c.status) if c.status in cs.STATUS else 9, "title": lambda c: c.title.lower(), "kind": self._kind,
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
+               "plan": lambda c: (cs.SIZES.index(c.size) if c.size in cs.SIZES else 9, cs.WAYS.index(c.way) if c.way in cs.WAYS else 9),
                "result": lambda c: cs.RESULTS.index(c.result) if c.result in cs.RESULTS else 9,
                "where": lambda c: c.archived, "retest": lambda c: self._hint_rank(c)}[self._sort]
         if self.var_only.get():
@@ -146,7 +151,7 @@ class CasesPage:
         for c in sorted(rows, key=key, reverse=self._reverse):
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
-            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), c.title + mark, tr(c.result), self._about(c), c.day,
+            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), c.title + mark, " · ".join(tr(x) for x in (c.size, c.way) if x), tr(c.result), self._about(c), c.day,
                                                           "✓" if c.link else "", tr("Archiv") if c.archived else "",
                                                           self._hint_text(c)))
         self.tree.selection_set([i for i in chosen if i in self.shown])
@@ -254,6 +259,27 @@ class CasesPage:
     def auto_drafts(self) -> list[cs.Case]:
         """Nur Entwürfe: Was schon gemeldet ist, bleibt."""
         return [c for c in self.app.known_cases if c.auto and c.status == "Entwurf" and not c.archived]
+
+    # ---------- Vorsortieren ----------
+    def presort(self) -> triage.Window | None:
+        """Markierte Entwürfe erst einschätzen, dann jeden auf seinem Weg analysieren (triage.py)."""
+        app = self.app
+        if self._presort and self._presort.winfo_exists():
+            self._presort.lift()
+            return self._presort
+        app.report_page.link_entered()
+        app.keep_case()                                     # sonst fehlte dem offenen Entwurf das zuletzt Getippte
+        app.refresh_cases()
+        now = {c.id: c for c in app.known_cases}
+        sel = [now.get(c.id, c) for c in self._chosen()]
+        if not sel or app._busy:
+            return None
+        todo, skipped = batch.split(sel, "claude", app.edition)
+        if not todo:
+            app.var_info.set("Keiner der markierten Fälle lässt sich so analysieren: " + ", ".join(dict.fromkeys(tr(w) for _, w in skipped)) + ".")
+            return None
+        self._presort = triage.Window(app, self, todo)
+        return self._presort
 
     # ---------- Mehrere analysieren ----------
     def analyse(self, engine: str):

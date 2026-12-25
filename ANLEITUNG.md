@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.60.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.64.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -90,6 +90,7 @@ auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
    Spielstand angehängt ist, bei mehreren zählt der letzte.
 3. **Auftrag an die KI** (optional): eine gezielte Frage, z. B. „Prüfe, ob diese Technologien einem Reich, das
    nicht Borg ist, gegeben werden können“. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.
+   Das Feld wächst beim Schreiben mit, für lange Aufträge gibt es **⤢ Großes Fenster**.
    Namen aus dem Auftrag werden mit gesucht. Nenne also ruhig beide Seiten, z. B. „Warum nicht in Proto Bio-Masse?“.
    **🔎 Im Mod suchen** (ohne KI, wenige Sekunden). Unter **Fundstellen** steht danach, was gefunden wurde:
    Event mit Texten, Auslöser, vergebene Technologien samt `potential`, Log-Zeilen und
@@ -107,6 +108,9 @@ auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
    - Die vollständige Liste liegt je Fall als `abhaengigkeiten_<Event>.csv` im Debug-Ordner.
    - Gelesen werden die unveränderte Beta und Vanilla, nicht deine Testmod.
    **Mehrere Bilder:** Jedes neue Bild kommt dazu. ◀ ▶ blättert, ✕ nimmt das gezeigte heraus, **👁 Bild lesen** liest das gezeigte vor.
+   **Wenig Platz:** Auf kleinen Bildschirmen klappen erst die Hinweistexte und dann die Bildvorschau von selbst ein, danach lässt sich
+   die linke Spalte rollen. **ⓘ** und **▾ Vorschau** schalten beides von Hand. Die Linien zwischen Beschreibung, Auftrag und Treffern
+   lassen sich ziehen, ein Doppelklick darauf stellt sie zurück.
 4. **Analysieren** (optional). Über den Ergebnissen steht, was dabei an die KI geht. Claude sieht alle Bilder des Falls, auch die nur im Bugreport.
    Die lokale KI sieht keine Bilder, nur den vorgelesenen Text in der Beschreibung.
    - **🖥 Lokal analysieren** – kostenlos, gut zum Erklären der Ursache.
@@ -407,7 +411,11 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **📂 Debug** in der Fehlersuche öffnet den Ordner des aktuellen Falls.
 - **🧹 Debug-Ordner aufräumen** (unter ⚙ Einstellungen): Liste aller Ordner mit Titel, Datum und Größe. „⚠ kein Fall mehr“ heißt, dass es den
   Fall dazu nicht mehr gibt. Ausgewählte kommen nach einer Rückfrage in den Papierkorb. Der offene Fall und `fehler.log` bleiben immer.
-- **🩺 Absturzbericht** (unten rechts neben dem Verlauf): für Fehler im Werkzeug selbst. Er zeigt die letzten harten Abstürze
+- **Debug-Verlauf** (kleiner Knopf unten rechts): dasselbe Protokoll live in einem eigenen Fenster, nur zum Lesen. „Zeigen“ wählt eine Art, z. B.
+  Fall oder KI, Fehler stehen immer dabei. Strg + F sucht, „📂 Ordner öffnen“ führt zu den Dateien. Wer hochrollt, liest in Ruhe weiter.
+- **Verlauf** (daneben): alle Statusmeldungen seit dem Start. Beide Fenster merken sich ihren Platz und gehen beim nächsten Start wieder auf,
+  wenn sie beim Beenden offen waren.
+- **🩺 Absturzbericht** (im Debug-Verlauf, nach einem Fehler im Werkzeug steht „⚠“ am Knopf): für Fehler im Werkzeug selbst. Er zeigt die letzten harten Abstürze
   (`debug\absturz.log`), Hänger ab 15 Sekunden (`debug\haenger.log`), Programmfehler und den Verlauf. Durchsehen, dazuschreiben, was
   du gerade gemacht hast, kopieren oder speichern und weitergeben. Benutzernamen in Pfaden sind entfernt, versendet wird nichts.
   **🗑 Alte Einträge löschen** legt die drei Protokolle in den Papierkorb, was du oben dazugeschrieben hast, bleibt stehen.
@@ -434,6 +442,12 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   - **⏹ Nach diesem Fall anhalten** lässt den laufenden fertig werden. Ist das Kontingent leer oder scheitern zwei nacheinander, hält es von selbst an. Die
     fertigen sind gespeichert, die übrigen markiert: Ein Klick macht dort weiter.
   - Übersprungen werden gemeldete Fälle, Vorschläge, das Archiv, Fälle ohne Beschreibung und Fälle der anderen Fassung.
+- **⚖ Vorsortieren …** (Reiter Meldungen), wenn viele Entwürfe ohne Analyse daliegen: Entwürfe markieren, klicken, dann **Lokal** oder **Mit Claude einschätzen**.
+  - Die KI bekommt nur Titel, Beschreibung, Auftrag und die Zahl der Bilder. Mehrere Entwürfe gehen in eine Anfrage: lokal bis zu 8, bei Claude bis zu 20. Claude wird nur nach einer Rückfrage gefragt.
+  - Ergebnis: **klein, mittel, groß** oder **unklar** (die Beschreibung reicht nicht), ein kurzer Grund und ein Weg: **nur lokal**, **lokal, Claude prüft** oder **gleich Claude**. Das ist eine Empfehlung, keine Ursache.
+  - ☑ wählt einen Entwurf ab oder an. Weg ändern: Zeilen markieren, oben rechts wählen. Unten steht, wie viele Anfragen an Claude es höchstens werden.
+  - **▶ Starten** arbeitet alles nacheinander ab, jeden Entwurf auf seinem Weg. Nach dem Anhalten sind die übrigen markiert: noch einmal **⚖ Vorsortieren …** und **▶ Starten**, die Wege sind gespeichert.
+  - „⚠ vermutlich dasselbe wie“ ist nur ein Hinweis, zusammengelegt wird nichts. „Komplexe Themen“ gehen immer an Claude.
 - **🔁 Ähnliche Fehler suchen** (Fehlersuche, unten rechts bei Schritt 5, ohne KI): sucht in der ganzen Mod nach weiteren Fehlern derselben Art. Zurzeit gibt es
   eine Art: **Platzhalter in Texten, deren Ziel nie gespeichert wird**, z. B. `[ziel_x.GetName]` ohne `save_event_target_as = ziel_x`.
   - Das ist ein **Verdacht, kein Beweis**. Grau steht, was vermutlich harmlos ist oder wozu es schon einen Fall gibt.

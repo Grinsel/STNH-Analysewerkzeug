@@ -36,6 +36,7 @@ class SaveInfo:
     name: str = ""
     mods: list[str] = field(default_factory=list)
     size_mb: float = 0.0
+    run: str = ""               # „2“ beim zweiten Durchgang mit demselben Reich
 
     @property
     def game_mode(self) -> str:
@@ -52,6 +53,12 @@ class SaveInfo:
         name = self.name.removeprefix("mp_")
         parts = [p for p in name.split() if "_" not in p]
         return " ".join(parts).strip() or name.strip()
+
+    @property
+    def realm(self) -> str:
+        """Das Reich für den Bericht: ohne die Nummer des Durchgangs, die gehört nicht zum Namen."""
+        name = self.empire
+        return name.removesuffix(" " + self.run).rstrip() if self.run else name
 
 
 def clean_game_text(s: str) -> str:
@@ -74,6 +81,8 @@ def read_save(path: Path) -> SaveInfo:
         m = re.search(rf'^{key}="([^"]*)"', meta, re.M)
         if m:
             setattr(info, key, clean_game_text(m.group(1)))
+            if key == "name" and (n := re.search(r"\x11!\s*(\d+)\s*$", m.group(1))):       # hinter dem Ende des farbigen Namens. „Sektor 7“ hat sie davor
+                info.run = n.group(1)
     m = re.search(r"mods=\s*\{([^}]*)\}", meta)
     if m:
         info.mods = re.findall(r'"([^"]+)"', m.group(1))

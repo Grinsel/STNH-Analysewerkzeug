@@ -1,5 +1,75 @@
 [
  {
+  "version": "1.64.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Viele Entwürfe vorsortieren (Meldungen, „⚖ Vorsortieren …“): Eine KI schätzt ein, was klein, mittel oder groß ist, und empfiehlt je Entwurf einen Weg: nur lokal, lokal und Claude prüft, oder gleich Claude.",
+   "Den Weg kannst du ändern oder Entwürfe abwählen. „Starten“ arbeitet alles nacheinander ab, mit einer einzigen Rückfrage.",
+   "Neue Spalte „Einschätzung“ in „Meldungen“, zum Sortieren."
+  ],
+  "en": [
+   "Presort many drafts (Reports, \"⚖ Presort …\"): an AI estimates what is small, medium or large and recommends a route for each draft: local only, local with Claude checking, or straight to Claude.",
+   "You can change the route or leave drafts out. \"Start\" works through everything in turn, with a single question.",
+   "New column \"Estimate\" in \"Reports\", which can be sorted."
+  ],
+  "fi": [
+   "Esilajittele monta luonnosta (Ilmoitukset, \"⚖ Esilajittele …\"): tekoäly arvioi, mikä on pientä, keskikokoista tai suurta, ja suosittelee reittiä kullekin: vain paikallinen, paikallinen ja Claude tarkistaa, tai suoraan Claudelle.",
+   "Voit muuttaa reittiä tai jättää luonnoksia pois. \"Aloita\" käy kaiken läpi peräkkäin yhdellä kysymyksellä.",
+   "Uusi sarake \"Arvio\" kohdassa \"Ilmoitukset\", jonka mukaan voi lajitella."
+  ]
+ },
+ {
+  "version": "1.63.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Im Bugreport steht das Reich ohne die Nummer des Durchgangs: „Undine-Vorhut“ statt „Undine-Vorhut 3“."
+  ],
+  "en": [
+   "The bug report names the empire without the number of the run: \"Undine Vanguard\" instead of \"Undine Vanguard 3\"."
+  ],
+  "fi": [
+   "Vikaraportissa valtakunnan nimi on ilman pelikerran numeroa: \"Undine Vanguard\" eikä \"Undine Vanguard 3\"."
+  ]
+ },
+ {
+  "version": "1.62.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Verlauf und Debug-Verlauf haben eigene Fenster, z. B. für den zweiten Bildschirm. Unten rechts stehen nur noch zwei kleine Knöpfe, das schafft Platz.",
+   "Der Debug-Verlauf zeigt live, was im Hintergrund passiert, mit Auswahl nach Art. Dort liegt jetzt auch der Absturzbericht.",
+   "Waren die Fenster beim Beenden offen, gehen sie beim nächsten Start wieder auf."
+  ],
+  "en": [
+   "The log and the debug log have their own windows, e.g. for the second screen. Only two small buttons remain at the bottom right, which makes room.",
+   "The debug log shows live what happens in the background, with a choice by type. The crash report is now there too.",
+   "If the windows were open when you quit, they open again at the next start."
+  ],
+  "fi": [
+   "Lokilla ja virheenjäljityslokilla on omat ikkunat, esim. toista näyttöä varten. Oikeaan alakulmaan jää vain kaksi pientä painiketta, mikä vapauttaa tilaa.",
+   "Virheenjäljitysloki näyttää reaaliajassa, mitä taustalla tapahtuu, ja sen voi rajata lajin mukaan. Kaatumisraportti on nyt myös siellä.",
+   "Jos ikkunat olivat auki lopetettaessa, ne avautuvat uudelleen seuraavalla käynnistyskerralla."
+  ]
+ },
+ {
+  "version": "1.61.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Fehlersuche auf kleinen Bildschirmen: Links wird nichts mehr abgeschnitten. Reicht der Platz nicht, klappen erst die Hinweistexte und dann die Bildvorschau ein, danach wird gerollt.",
+   "„Auftrag an die KI“ ist größer, wächst beim Schreiben mit und hat „⤢ Großes Fenster“.",
+   "Trennlinien zwischen Beschreibung, Auftrag und Treffern lassen sich ziehen. Doppelklick stellt sie zurück."
+  ],
+  "en": [
+   "Bug search on small screens: nothing is cut off on the left any more. If space runs out, first the hints and then the picture preview fold away, after that the column scrolls.",
+   "\"Task for the AI\" is larger, grows while you type and has \"⤢ Large window\".",
+   "The dividers between description, task and hits can be dragged. Double-click resets them."
+  ],
+  "fi": [
+   "Virheenhaku pienillä näytöillä: vasemmalta ei enää leikkaudu mitään pois. Jos tila loppuu, ensin vihjeet ja sitten kuvan esikatselu taittuvat piiloon, ja sen jälkeen saraketta voi vierittää.",
+   "\"Tehtävä tekoälylle\" on suurempi, kasvaa kirjoittaessa ja siinä on \"⤢ Suuri ikkuna\".",
+   "Kuvauksen, tehtävän ja osumien välisiä jakoviivoja voi vetää. Kaksoisnapsautus palauttaa ne."
+  ]
+ },
+ {
   "version": "1.60.0",
   "datum": "25.12.2026",
   "de": [

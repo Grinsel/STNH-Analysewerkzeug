@@ -3387,10 +3387,6 @@
   "en": "Crash report",
   "fi": "Kaatumisraportti"
  },
- "Das Werkzeug hat {} Sekunden nicht reagiert. Einzelheiten: 🩺 Absturzbericht.": {
-  "en": "The tool did not respond for {} seconds. Details: 🩺 Crash report.",
-  "fi": "Työkalu ei vastannut {} sekuntiin. Lisätietoja: 🩺 Kaatumisraportti."
- },
  "Das Werkzeug wurde beim letzten Mal nicht normal beendet.": {
   "en": "The tool did not end normally last time.",
   "fi": "Työkalu ei viimeksi sulkeutunut normaalisti."
@@ -5226,5 +5222,225 @@
  "Ein eigenes Fenster gibt es für „Fundstellen“, „KI-Analyse“ und die anderen Texte.": {
   "en": "A separate window is available for “Places found”, “AI analysis” and the other texts.",
   "fi": "Oma ikkuna on saatavilla löydetyille kohdille, tekoälyn analyysille ja muille teksteille."
+ },
+ "Hinweistexte zeigen oder ausblenden": {
+  "en": "Show or hide the hints",
+  "fi": "Näytä tai piilota vihjeet"
+ },
+ "Vorschau des Bildes zeigen oder ausblenden": {
+  "en": "Show or hide the picture preview",
+  "fi": "Näytä tai piilota kuvan esikatselu"
+ },
+ "▾ Vorschau": {
+  "en": "▾ Preview",
+  "fi": "▾ Esikatselu"
+ },
+ "▸ Vorschau": {
+  "en": "▸ Preview",
+  "fi": "▸ Esikatselu"
+ },
+ "Schließen behält den Text.": {
+  "en": "Closing keeps the text.",
+  "fi": "Sulkeminen säilyttää tekstin."
+ },
+ "Auftrag an die KI": {
+  "en": "Task for the AI",
+  "fi": "Tehtävä tekoälylle"
+ },
+ "Debug-Verlauf": {
+  "en": "Debug log",
+  "fi": "Virheenjäljitysloki"
+ },
+ "⚠ Debug-Verlauf": {
+  "en": "⚠ Debug log",
+  "fi": "⚠ Virheenjäljitysloki"
+ },
+ "Was gerade im Hintergrund passiert, dazu der Absturzbericht": {
+  "en": "What is happening in the background, plus the crash report",
+  "fi": "Mitä taustalla tapahtuu, sekä kaatumisraportti"
+ },
+ "Alle Meldungen seit dem Start": {
+  "en": "All messages since the start",
+  "fi": "Kaikki viestit käynnistyksestä lähtien"
+ },
+ "Zeigen:": {
+  "en": "Show:",
+  "fi": "Näytä:"
+ },
+ "Bedienung": {
+  "en": "Clicks and keys",
+  "fi": "Napsautukset ja näppäimet"
+ },
+ "Fenster und Rückfragen": {
+  "en": "Windows and questions",
+  "fi": "Ikkunat ja kysymykset"
+ },
+ "Listen": {
+  "en": "Lists",
+  "fi": "Luettelot"
+ },
+ "Spiel": {
+  "en": "Game",
+  "fi": "Peli"
+ },
+ "KI": {
+  "en": "AI",
+  "fi": "Tekoäly"
+ },
+ "📂 Ordner öffnen": {
+  "en": "📂 Open folder",
+  "fi": "📂 Avaa kansio"
+ },
+ "Hier liegt ein Protokoll je Programmlauf": {
+  "en": "One log per program run is kept here",
+  "fi": "Täällä on yksi loki ohjelman käynnistystä kohti"
+ },
+ "alles": {
+  "en": "everything",
+  "fi": "kaikki"
+ },
+ "Meldungen": {
+  "en": "Messages",
+  "fi": "Viestit"
+ },
+ "Das Werkzeug hat {} Sekunden nicht reagiert. Einzelheiten: Debug-Verlauf, 🩺 Absturzbericht.": {
+  "en": "The tool did not respond for {} seconds. Details: Debug log, 🩺 Crash report.",
+  "fi": "Työkalu ei vastannut {} sekuntiin. Lisätietoja: Virheenjäljitysloki, 🩺 Kaatumisraportti."
+ },
+ "Einschätzung": {
+  "en": "Estimate",
+  "fi": "Arvio"
+ },
+ "⚖ Vorsortieren …": {
+  "en": "⚖ Presort …",
+  "fi": "⚖ Esilajittele …"
+ },
+ "nur lokal": {
+  "en": "local only",
+  "fi": "vain paikallinen"
+ },
+ "lokal, Claude prüft": {
+  "en": "local, Claude checks",
+  "fi": "paikallinen, Claude tarkistaa"
+ },
+ "gleich Claude": {
+  "en": "straight to Claude",
+  "fi": "suoraan Claudelle"
+ },
+ "Entwürfe vorsortieren": {
+  "en": "Presort drafts",
+  "fi": "Esilajittele luonnokset"
+ },
+ "Entwürfe analysieren": {
+  "en": "Analyse drafts",
+  "fi": "Analysoi luonnokset"
+ },
+ "Die KI bekommt Titel, Beschreibung, Auftrag und die Zahl der Bilder, mehrere Entwürfe in einer Anfrage. Es ist nur eine Empfehlung: Den Weg kannst du je Entwurf ändern.": {
+  "en": "The AI gets title, description, task and the number of pictures, several drafts in one request. It is only a recommendation: you can change the route for each draft.",
+  "fi": "Tekoäly saa otsikon, kuvauksen, tehtävän ja kuvien määrän, useita luonnoksia yhdessä pyynnössä. Se on vain suositus: voit muuttaa jokaisen luonnoksen reittiä."
+ },
+ "🖥  Lokal einschätzen": {
+  "en": "🖥  Estimate locally",
+  "fi": "🖥  Arvioi paikallisesti"
+ },
+ "☁  Mit Claude einschätzen": {
+  "en": "☁  Estimate with Claude",
+  "fi": "☁  Arvioi Claudella"
+ },
+ "Weg der markierten:": {
+  "en": "Route of the selected:",
+  "fi": "Valittujen reitti:"
+ },
+ "▶ Starten": {
+  "en": "▶ Start",
+  "fi": "▶ Aloita"
+ },
+ "Dabei": {
+  "en": "Included",
+  "fi": "Mukana"
+ },
+ "Bilder": {
+  "en": "Pictures",
+  "fi": "Kuvat"
+ },
+ "Weg": {
+  "en": "Route",
+  "fi": "Reitti"
+ },
+ "Grund": {
+  "en": "Reason",
+  "fi": "Syy"
+ },
+ "vermutlich dasselbe wie:": {
+  "en": "probably the same as:",
+  "fi": "luultavasti sama kuin:"
+ },
+ "Klick auf ☑ oder die Leertaste wählt einen Entwurf ab oder an. Den Weg ändern: Zeilen markieren, dann oben rechts wählen.": {
+  "en": "Click ☑ or press space to leave a draft out or include it. To change the route: select rows, then choose at the top right.",
+  "fi": "Napsauta ☑ tai paina välilyöntiä jättääksesi luonnoksen pois tai ottaaksesi sen mukaan. Reitin muuttaminen: valitse rivit ja sitten reitti oikealta ylhäältä."
+ },
+ "Bitte zuerst eine oder mehrere Zeilen markieren.": {
+  "en": "Please select one or more rows first.",
+  "fi": "Valitse ensin yksi tai useampi rivi."
+ },
+ "Komplexe Themen gehen nur mit Claude. Das Häkchen dazu steht in der Fehlersuche.": {
+  "en": "Complex topics only work with Claude. The checkbox for it is on the bug search page.",
+  "fi": "Monimutkaiset aiheet onnistuvat vain Claudella. Valintaruutu on virheenhaussa."
+ },
+ "Ein Entwurf ließ sich nicht speichern. Gibt es ihn noch?": {
+  "en": "A draft could not be saved. Does it still exist?",
+  "fi": "Luonnosta ei voitu tallentaa. Onko se vielä olemassa?"
+ },
+ "Dabei: {} von {}": {
+  "en": "Included: {} of {}",
+  "fi": "Mukana: {}/{}"
+ },
+ "keine Anfrage an Claude": {
+  "en": "no request to Claude",
+  "fi": "ei pyyntöjä Claudelle"
+ },
+ "höchstens 1 Anfrage an Claude": {
+  "en": "at most 1 request to Claude",
+  "fi": "enintään 1 pyyntö Claudelle"
+ },
+ "höchstens {} Anfragen an Claude": {
+  "en": "at most {} requests to Claude",
+  "fi": "enintään {} pyyntöä Claudelle"
+ },
+ "Die KI schätzt 1 Entwurf ein …": {
+  "en": "The AI is estimating 1 draft …",
+  "fi": "Tekoäly arvioi 1 luonnosta …"
+ },
+ "Die KI schätzt {} Entwürfe ein …": {
+  "en": "The AI is estimating {} drafts …",
+  "fi": "Tekoäly arvioi {} luonnosta …"
+ },
+ "Fertig. Bitte durchsehen, dann starten.": {
+  "en": "Done. Please check, then start.",
+  "fi": "Valmis. Tarkista ja aloita sitten."
+ },
+ "Ohne brauchbare Antwort: {}. Noch einmal klicken fragt nur nach diesen.": {
+  "en": "No usable answer: {}. Clicking again only asks about these.",
+  "fi": "Ilman kelvollista vastausta: {}. Uusi napsautus kysyy vain näistä."
+ },
+ "Beschreibung reicht nicht: {}. Bitte ergänzen oder den Weg selbst wählen.": {
+  "en": "Description not sufficient: {}. Please add to it or choose the route yourself.",
+  "fi": "Kuvaus ei riitä: {}. Täydennä sitä tai valitse reitti itse."
+ },
+ "Es ist kein Entwurf angekreuzt, der sich analysieren lässt.": {
+  "en": "No draft that can be analysed is ticked.",
+  "fi": "Yhtään analysoitavaa luonnosta ei ole valittu."
+ },
+ "1 Entwurf analysieren?": {
+  "en": "Analyse 1 draft?",
+  "fi": "Analysoidaanko 1 luonnos?"
+ },
+ "{} Entwürfe nacheinander analysieren?": {
+  "en": "Analyse {} drafts one after another?",
+  "fi": "Analysoidaanko {} luonnosta peräkkäin?"
+ },
+ "Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort auf „Vorsortieren …“ klicken, die Wege sind gespeichert.": {
+  "en": "The remaining ones are selected in “Reports”. To continue, click “Presort …” there; the routes are saved.",
+  "fi": "Loput on valittu kohdassa ”Ilmoitukset”. Jatka napsauttamalla siellä ”Esilajittele …”; reitit on tallennettu."
  }
 }

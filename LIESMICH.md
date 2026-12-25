@@ -169,7 +169,7 @@ gelöscht werden.
   ```
 
 ## Weitere Hinweise
-- **Verlauf** unten im Fenster: alle Statusmeldungen mit Uhrzeit, scrollbar, 📋 kopiert alles.
+- **Verlauf** und **Debug-Verlauf** (kleine Knöpfe unten rechts): Statusmeldungen und Programmablauf in eigenen Fenstern, 📋 kopiert alles.
 - **Prompt kopieren** speichert den Prompt zusätzlich als TXT in `prompts\` (zum Hineinziehen in die Claude-App).
 - **Oberflächen-Screenshots** (Menüs, Buttons): Das Bildmodell listet alle Beschriftungen unter BEDIENELEMENTE;
   gesucht wird damit auch in `interface\*.gui` der Mod. Fenster, die STNH nicht ändert, liegen nur in Vanilla –
