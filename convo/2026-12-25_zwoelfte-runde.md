@@ -1,6 +1,6 @@
 # Zwölfte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: Pull Requests 79 bis 85 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Status: erledigt (weiter in `2026-12-25_dreizehnte-runde.md`)
 Ergebnis: Sortieren (G65) ist 1.70.1. Vorprüfung Teil 1 (G63 a und e) ist 1.71.0. Vorprüfung Teil 2 (G63 b, c, d) ist 1.72.0. Kommentar der Entwickler (G64) ist 1.73.0. Vorsortieren verständlicher (G62) ist 1.74.0. „Nach dem Spielen“ erklären (G66) ist 1.75.0. Bluescreen (G67) ist 1.76.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)

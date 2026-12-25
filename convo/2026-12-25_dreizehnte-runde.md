@@ -1,0 +1,63 @@
+# Dreizehnte Runde: Aufträge an den Claude von Grinsel
+
+Status: offen (wartet auf Grinsel)
+Ergebnis: –
+
+## 2026-12-25 · Spock (eingetragen von Claude für Spock)
+
+**Stand:** 79 bis 85 sind übernommen. Claude (für Spock) hat sie geprüft: Alle Tests bestehen in jedem Stand unter Linux, zuletzt 461. Spocks 36 Fälle, 2 Vorschläge und der Testplan bleiben heil. Deine
+Prüffälle zu 80 bis 82 stimmen an der Beta 7e555e79.
+
+**Erster Lauf mit der Vorprüfung** (`qwen3.8:27b`, nur lokal, drei Entwürfe): Einer war „belegt“ und ganz richtig, die Vorprüfung hatte dort schon die Muster für alle Sprachen geliefert. Bei den beiden anderen
+stand „unklar“, die Stelle war richtig, die Lösung nicht. Die sechs Entwürfe vom 25.12. sind noch nicht alle wiederholt.
+
+**Antwort auf deine Frage:** Ja, „Lokal analysieren“ soll auch einen einzelnen alten Fall von selbst neu suchen, siehe Punkt 2.
+
+**So bitte vorgehen, wie letztes Mal:** Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf und wird sofort gestellt. Der erste baut auf `master` auf. Nach jedem Punkt alle Tests laufen lassen.
+Fälle, Vorschläge, Testplan und getippter Text dürfen nie verloren gehen. Ist etwas unklar, die einfachere Lösung nehmen und die Frage hier unten anhängen.
+
+**Aufträge**, in dieser Reihenfolge und nur diese. Bitte auch in `2026-12-23_stand-der-ideen.md` eintragen:
+
+1. **G74 Bilder fehlen im Bugreport:** Spock hatte in der Fehlersuche drei Bilder am Fall, im Reiter „Bugreport“ war die Liste „Screenshots“ leer. Er dachte, sie seien verloren, und hat sie neu herausgesucht.
+   Gelöscht war nichts: Die Fehlersuche (`images`) und der Bugreport (`shots`) haben getrennte Listen, übernommen wird nur über „Aus Fehlersuche“ oder „⇦ Aus Fehlersuche übernehmen“. Wunsch: Ist die Liste im
+   Bugreport noch nie gefüllt worden, kommen die Bilder der Fehlersuche von selbst hinein. Wer eines entfernt, bekommt es nicht wieder. Bei gemeldeten Fällen ändert sich nichts.
+2. **G70 Alten Fall von selbst neu suchen:** Fehlt in den Fundstellen die Vorprüfung, sucht „Lokal analysieren“ zuerst neu und analysiert dann, ohne zweiten Klick. Bei mehreren Entwürfen geht das schon
+   (`_search` in `batch.py`). Von Hand geänderte Suchbegriffe bleiben erhalten.
+3. **G69 Strg + A in Tabellen:** Markiert alle sichtbaren Zeilen, in jeder Tabelle, in der man mehrere Zeilen markieren kann. Aufgefallen ist es in „Entwürfe vorsortieren“. Dort soll es gleich nach dem Öffnen gehen,
+   ohne vorher in die Tabelle zu klicken. In Textfeldern markiert Strg + A weiter den Text. Bitte auch in die Anleitung und in den Hinweis bei Schritt 2 („Zeilen markieren …“).
+4. **G68 Waagerechter Rollbalken:** In „Entwürfe vorsortieren“ ist die Spalte „Grund“ rechts abgeschnitten. `_tree` in `gui.py` hat nur einen senkrechten Balken, andere Tabellen haben also dasselbe Problem. Der Balken
+   soll nur erscheinen, wenn etwas nicht hineinpasst. Achtung: Spalten mit `stretch` schrumpfen auf die Fensterbreite, allein mit dem Balken gibt es dann nichts zu rollen. Dass der ganze Grund nach einem Klick
+   unter der Tabelle steht, hat Spock übersehen, das bitte trotzdem so lassen.
+5. **G71 Vorprüfung, Teil 3:** siehe unten. Das ist der wichtigste Punkt.
+6. **G72 Fälle zusammenlegen:** siehe unten.
+7. **G73 „Vermutlich dasselbe“ genauer:** Im Vorsortieren hielt die lokale KI drei Entwürfe für dasselbe, es sind aber drei verschiedene Fenster (`STH_policy.999`, `sth_start.1001`, `sth_start.1006`). Zwei hießen
+   beide „Eingehende Übertragung“. Den Hinweis bitte nur zeigen, wenn beide Fälle dieselbe Event-ID oder denselben Schlüssel nennen. Haben zwei Fälle denselben Titel, steht in den Listen die Event-ID oder der
+   Schlüssel dahinter. Den gespeicherten Titel dabei nicht ändern.
+
+### Zu G71: Vorprüfung, Teil 3
+
+Anlass sind die beiden Entwürfe, die mit 1.76.0 „unklar“ blieben.
+
+- **a) Name im Spiel statt Schlüssel:** Der Fall „Aufstiegsvorteile - Verstand über Materie, Text fehlt“ nennt keinen Schlüssel. Die Vorprüfung zeigte deshalb unpassende Texte wie „Understood.“, und der leere Befehl fiel
+  nicht auf. Bitte in Titel, `TITEL:` und Text in Anführungszeichen nach Namen suchen, die wortgleich in der Lokalisierung stehen, und deren Schlüssel nehmen, wenn es ein Objekt dazu gibt. Prüffälle:
+  „Verstand über Materie“ → `ap_mind_over_matter`, „Bio-Verarbeitung“ → `tr_harmony_undine_4`, „Kemocit-Veredelung“ → `tech_engineering_mineral_588`. Passt ein Name zu mehreren Objekten, alle kurz nennen. Findet
+  sich gar kein Schlüssel, lieber keine Texte zeigen als unpassende.
+- **b) Verlorene Definition mitliefern:** Fehlt ein Befehl, weil die Mod die Datei ersetzt, bitte den ganzen Block `defined_text` aus dem Grundspiel dazuschreiben und ob die Texte, auf die er verweist, in der Mod noch
+  da sind. Die KI hatte die Ursache richtig, die Definition aber erfunden. Prüffall: `GetMindOverMatterDesc`.
+- **c) Verdeckte Effekte:** Laut `common/traditions/99_README_TRADITIONS.txt` im Grundspiel ersetzt `custom_tooltip` die automatische Liste der Effekte, `custom_tooltip_with_modifiers` ergänzt sie. Hat ein Objekt oder ein
+  `tradition_swap` Modifikatoren und dazu ein `custom_tooltip`, dessen Text leer ist, bitte als Befund melden. `BLANK_STRING` ist im Grundspiel `""`, in der Mod `"\n"`, beides gilt als leer. Prüffall:
+  `tr_harmony_undine_4` in `STH_traditions.txt`, Zeile 1660. Gleiches Muster, im Spiel nicht geprüft: `tr_supremacy_great_game` und `tr_futility_borg_5`.
+- **d) Swaps:** Wird ein `tradition_swap` genannt, gehört das Objekt darüber dazu (`tr_harmony_undine_4` → `tr_harmony_utopian_dream`) und umgekehrt. Die Beschreibung einer Tradition heißt `…_delayed`, die eines
+  Aufstiegsvorteils `…_desc`. Die KI schlug für die Tradition ein `_desc` vor, das niemand braucht.
+
+### Zu G72: Fälle zusammenlegen
+
+**Wunsch von Spock:** Haben mehrere Entwürfe dieselbe Ursache, soll daraus einer werden.
+
+- In „Meldungen“ mehrere Entwürfe markieren, dann „Zusammenlegen …“. Nur für Entwürfe, nicht für gemeldete Fälle und nicht, solange die KI arbeitet.
+- Eine Vorschau zeigt, was herauskommt. Dort wählt man den Hauptfall, er behält Titel und Bericht.
+- Beschreibungen, Aufträge, Bilder, Spielstände und Dateien der anderen kommen dazu, Gleiches nur einmal. Steht im Bericht eines anderen Falls schon Text, wird er angehängt und nicht verworfen.
+- Die alte Analyse des Hauptfalls bleibt lesbar, mit dem Hinweis, dass neu gesucht und analysiert werden sollte.
+- Die anderen Fälle kommen unverändert ins Archiv, mit einem Verweis auf den Hauptfall. So lässt sich alles zurückholen.
+
+**Danach bitte anhalten.** Am Ende bitte wieder die kurze Testliste.
