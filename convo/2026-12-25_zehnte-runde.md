@@ -1,7 +1,7 @@
 # Zehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit
-Ergebnis: Kleine Bildschirme (G51) sind 1.61.0.
+Ergebnis: Kleine Bildschirme (G51) sind 1.61.0. Verlauf und Debug-Verlauf als Fenster (G52) sind 1.62.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -59,3 +59,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. 57 bis 67 sind 
 - Die gezogenen Linien merkt sich das Werkzeug. Doppelklick: wieder von selbst.
 - Kommt das Fenster auf einen anderen Bildschirm, wird neu angeordnet, auch beim Zurückziehen.
 - „Das ist ein komplexes Thema“ steht jetzt unter dem Hinweis zum Auftrag, direkt über der Trennlinie.
+**2. G52 Verlauf und Debug-Verlauf, Version 1.62.0:**
+
+- Unten rechts stehen nur noch „Verlauf“ und „Debug-Verlauf“. Damit passt links auch bei 3840 × 2001 mit Vergrößerung 2,25 alles ohne Rollen, samt Hinweisen und Bildvorschau.
+- „Debug-Verlauf“ zeigt live dasselbe, was in `debug\_laeufe` geschrieben wird, die letzten 5000 Zeilen dieses Laufs. Getippter Text steht wie bisher nicht darin, Benutzernamen in Pfaden sind entfernt.
+- „Zeigen“ wählt: alles, Bedienung, Fenster und Rückfragen, Fall, KI, Listen, Meldungen, Spiel. Fehler sind rot und stehen in jeder Auswahl.
+- Der Absturzbericht (🩺) ist dorthin umgezogen. Nach einem Fehler oder Hänger steht am Knopf unten rechts „⚠“ in Rot, bis zum Neustart.
+- Beide Fenster merken sich ihren Platz und gehen beim Start wieder auf. Im Anfänger-Modus nicht, dort gab es den Verlauf auch bisher nicht.

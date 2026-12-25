@@ -1,0 +1,128 @@
+"""Verlauf und Debug-Verlauf in eigenen Fenstern (logwin.py). Start: python -m unittest discover tests"""
+import sys
+import tkinter as tk
+import unittest
+from pathlib import Path
+
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
+
+import activity  # noqa: E402
+import logwin  # noqa: E402
+from appcase import AppCase  # noqa: E402
+
+text = lambda win: win.txt.get("1.0", "end-1c")
+
+
+class Windows(AppCase):
+    def test_messages_show_the_same_as_the_log(self):
+        app = self.app
+        app.var_info.set("eins")
+        win = logwin.show(app, "log")
+        same = lambda: self.assertEqual(text(win), app.txt_log.get("1.0", "end-1c"))
+        same()
+        for msg in ("Lese … 100/3800", "Lese … 200/3800", "Lese … 3800/3800", "fertig", "fertig"):
+            app.var_info.set(msg)
+            win.update_text()
+            same()
+        self.assertEqual(text(win).count("Lese"), 1)
+        self.assertEqual(str(win.txt.cget("state")), "disabled")
+        app.txt_log.delete("1.0", "end")
+        win.update_text()
+        same()
+
+    def test_reading_further_up_is_left_alone(self):
+        app = self.app
+        win = logwin.show(app, "trace")
+        win.deiconify()
+        for n in range(200):
+            app.activity.note("Knopf", f"Nummer {n}")
+        win.update_text()
+        app.update()
+        self.assertGreater(win.txt.yview()[1], 0.99)
+        win.txt.yview_moveto(0.2)
+        app.update()
+        top = win.txt.index("@0,0")
+        app.activity.note("Knopf", "neu")
+        win.update_text()
+        app.update()
+        self.assertEqual(win.txt.index("@0,0"), top)
+        self.assertIn("neu", text(win))
+
+    def test_filter_and_errors(self):
+        app = self.app
+        app.activity.note("Knopf", "KNOPFTEXT")
+        app.activity.note("KI", "KITEXT")
+        app.activity.note(logwin.ERROR, "FEHLERTEXT")
+        win = logwin.show(app, "trace")
+        self.assertTrue(all(x in text(win) for x in ("KNOPFTEXT", "KITEXT", "FEHLERTEXT")))
+        win.cmb.current(list(logwin.KINDS).index("KI"))
+        win.refill()
+        self.assertEqual([x in text(win) for x in ("KNOPFTEXT", "KITEXT", "FEHLERTEXT")], [False, True, True])
+        line = next(i for i, x in enumerate(text(win).split("\n"), 1) if "FEHLERTEXT" in x)
+        self.assertEqual([str(x) for x in win.txt.tag_ranges("bad")], [f"{line}.0", f"{line}.{len(win.txt.get(f'{line}.0', f'{line}.end'))}"])
+
+    def test_no_user_names_and_a_limit(self):
+        app = self.app
+        app.activity.note("Fall", r"C:\Users\Maxine\Documents\x.txt")
+        win = logwin.show(app, "trace")
+        self.assertNotIn("Maxine", text(win))
+        win.KEEP = 50
+        for n in range(80):
+            app.activity.note("Fall", f"z{n}")
+        win.update_text()
+        rows = text(win).split("\n")
+        self.assertEqual((len(rows), rows[-1][-3:]), (50, "z79"))
+
+    def test_open_ones_come_back_closed_ones_do_not(self):
+        app = self.app
+        a, b = logwin.show(app, "log"), logwin.show(app, "trace")
+        self.assertIs(logwin.show(app, "log"), a)
+        self.assertEqual(app.cfg["log_windows"], ["log", "trace"])
+        a.close()
+        self.assertEqual(app.cfg["log_windows"], ["trace"])
+        b.destroy()                                                                           # so endet es mit dem Werkzeug
+        app.update()
+        self.assertEqual(app.cfg["log_windows"], ["trace"])
+        logwin.reopen(app)
+        self.assertTrue(app.log_windows["trace"].winfo_exists())
+        self.assertFalse(app.log_windows["log"].winfo_exists())
+        self.assertNotIn(b.txt, app.texts)
+        for bad in (5, None, ["x", 3], {"a": 1}):
+            app.cfg["log_windows"] = bad
+            self.assertEqual(logwin._listed(app), [])
+
+    def test_a_failure_makes_the_button_stand_out(self):
+        app = self.app
+        self.assertEqual(str(app.btn_trace.cget("style")), "Small.TButton")
+        try:
+            raise ValueError("kaputt")
+        except ValueError as exc:
+            app.report_callback_exception(type(exc), exc, exc.__traceback__)
+        self.assertEqual(str(app.btn_trace.cget("style")), "SmallBad.TButton")
+        win = logwin.show(app, "trace")
+        self.assertEqual(str(win.btn_crash.cget("style")), "Accent.TButton")
+        before = {w for w in app.winfo_children() if isinstance(w, tk.Toplevel)}
+        win.btn_crash.invoke()
+        report, = {w for w in app.winfo_children() if isinstance(w, tk.Toplevel)} - before
+        self.assertIn("kaputt", next(t for t in app.texts if t.winfo_toplevel() is report).get("1.0", "end"))
+
+
+class Since(unittest.TestCase):
+    def test_only_new_lines(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            log = activity.Log(Path(tmp) / "x")
+            log.note("a", "1")
+            log.note("b", "2")
+            got, n = log.since(0)
+            self.assertEqual(([k for k, _ in got], n), (["a", "b"], 2))
+            self.assertEqual(log.since(n), ([], 2))
+            for i in range(activity.SHOWN + 10):
+                log.note("c", str(i))
+            got, n = log.since(2)
+            self.assertEqual((len(got), n), (activity.SHOWN, activity.SHOWN + 12))
+            log.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.62.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Verlauf und Debug-Verlauf haben eigene Fenster, z. B. für den zweiten Bildschirm. Unten rechts stehen nur noch zwei kleine Knöpfe, das schafft Platz.",
+   "Der Debug-Verlauf zeigt live, was im Hintergrund passiert, mit Auswahl nach Art. Dort liegt jetzt auch der Absturzbericht.",
+   "Waren die Fenster beim Beenden offen, gehen sie beim nächsten Start wieder auf."
+  ],
+  "en": [
+   "The log and the debug log have their own windows, e.g. for the second screen. Only two small buttons remain at the bottom right, which makes room.",
+   "The debug log shows live what happens in the background, with a choice by type. The crash report is now there too.",
+   "If the windows were open when you quit, they open again at the next start."
+  ],
+  "fi": [
+   "Lokilla ja virheenjäljityslokilla on omat ikkunat, esim. toista näyttöä varten. Oikeaan alakulmaan jää vain kaksi pientä painiketta, mikä vapauttaa tilaa.",
+   "Virheenjäljitysloki näyttää reaaliajassa, mitä taustalla tapahtuu, ja sen voi rajata lajin mukaan. Kaatumisraportti on nyt myös siellä.",
+   "Jos ikkunat olivat auki lopetettaessa, ne avautuvat uudelleen seuraavalla käynnistyskerralla."
+  ]
+ },
+ {
   "version": "1.61.0",
   "datum": "25.12.2026",
   "de": [

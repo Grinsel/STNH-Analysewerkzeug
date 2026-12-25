@@ -19,7 +19,6 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G52 | Verlauf und Debug-Verlauf als eigene Fenster, unten nur zwei kleine Knöpfe | neu, zusammen mit G51, siehe unten |
 | G53 | Reich im Bericht ohne die Nummer des Durchgangs: „Undine-Vorhut“ statt „Undine-Vorhut 3“ | neu, klein, siehe unten |
 | G54 | Viele Entwürfe vorsortieren: Was ist klein, was ist groß, was geht lokal, wo soll Claude prüfen? | neu, siehe `2026-12-25_zehnte-runde.md` |
 | G33 | Status der eigenen Beiträge im Bug-Forum halb automatisch übernehmen | neu, nur falls Discord einmal angebunden wird, siehe unten |
@@ -129,6 +128,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | D3 | Übersicht nach dem Spielen: neue Log-Meldungen, letzter Spielstand, neue Screenshots, daraus ein Entwurf | 1.59.0 |
 | G34 | Zweiter Monitor, Stufen 1 und 2: Fenster merken sich ihren Platz, Texte im eigenen Fenster | 1.60.0 |
 | G51 | Fehlersuche auf kleinen Bildschirmen: nichts abgeschnitten, Trennlinien, Auftragsfeld wächst mit | 1.61.0 |
+| G52 | Verlauf und Debug-Verlauf als eigene Fenster, unten nur zwei kleine Knöpfe | 1.62.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

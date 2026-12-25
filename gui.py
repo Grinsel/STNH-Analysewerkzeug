@@ -59,6 +59,7 @@ import modnews
 import savediff
 import loclang
 import logpage
+import logwin
 import logs
 import pages
 import places
@@ -77,7 +78,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.61.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.62.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -528,6 +529,7 @@ class App(tk.Tk):
         self.after(300, self._show_ai_line)
         self.after(2000, aftergame.Watch(self).run)
         self.after(1200, self.check_mod_version)
+        self.after(400, lambda: self.mode != "anfaenger" and logwin.reopen(self))
         self.protocol("WM_DELETE_WINDOW", self._on_close)
 
     # ======================================================================
@@ -730,6 +732,8 @@ class App(tk.Tk):
                     lightcolor=p["button"], darkcolor=p["button"], padding=(10, 4), focuscolor=p["button"])
         s.map("TButton", background=[("disabled", p["bg"]), ("active", p["active"])],
               foreground=[("disabled", p["muted"])])
+        s.configure("Small.TButton", font=("Segoe UI", 8), padding=(int(8 * self.scale), int(1 * self.scale)))
+        s.configure("SmallBad.TButton", font=("Segoe UI", 8, "bold"), padding=(int(8 * self.scale), int(1 * self.scale)), foreground=p["bad"])
         s.configure("Accent.TButton", font=f_bold)
         s.configure("Touch.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * self.scale), int(16 * self.scale)))      # auch mit dem Finger zu treffen
         s.configure("TouchOn.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * self.scale), int(16 * self.scale)), background=p["sel"], foreground=p["selfg"])
@@ -878,16 +882,17 @@ class App(tk.Tk):
         ttk.Label(bar, text="Lokales Modell:").pack(side="right")
         tip(ttk.Button(bar, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen").pack(side="right", padx=4)
 
-        # Verlauf der Statusmeldungen (scrollbar, kopierbar)
-        logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 8))
+        # Verlauf und Debug-Verlauf haben eigene Fenster (logwin.py). Hier unten stehen nur ihre Knöpfe.
+        logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 6))
         logf.pack(side="bottom", fill="x")
-        ttk.Label(logf, text="Verlauf", style="Muted.TLabel").pack(side="left", anchor="n", padx=(0, 6))
-        self.txt_log = self._textbox(logf, height=3)
-        self.txt_log.master.pack(side="left", fill="x", expand=True)
-        side = ttk.Frame(logf)
-        side.pack(side="left", anchor="n", padx=6)
-        tip(ttk.Button(side, text="📋", width=3, command=lambda: self.copy_text(self.txt_log)), "Verlauf kopieren").pack()
-        tip(ttk.Button(side, text="🩺", width=3, command=self.show_crash_report), "Absturzbericht: Fehler im Werkzeug selbst").pack()
+        self.log_windows: dict[str, logwin.Window] = {}
+        self.tool_failed = False                             # Programmfehler in diesem Lauf: der Knopf fällt auf
+        self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "trace")),
+                             "Was gerade im Hintergrund passiert, dazu der Absturzbericht")
+        self.btn_trace.pack(side="right")
+        tip(ttk.Button(logf, text="Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "log")),
+            "Alle Meldungen seit dem Start").pack(side="right", padx=6)
+        self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Verlauf“
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
 
         self.main = ttk.Notebook(self, style="Big.TNotebook")
@@ -1405,7 +1410,10 @@ class App(tk.Tk):
     # ---------- Absturzbericht ----------
     def watch(self, run: crash.Run, ended_badly: int):
         """Lebenszeichen geben, damit Hänger auffallen, und nach einem Absturz den Bericht anbieten."""
-        run.on_hang = lambda secs: self.q.put(("info", f"Das Werkzeug hat {secs:.0f} Sekunden nicht reagiert. Einzelheiten: 🩺 Absturzbericht."))
+        def slow(secs: float):
+            self.q.put(("callback", self.show_failure))
+            self.q.put(("info", f"Das Werkzeug hat {secs:.0f} Sekunden nicht reagiert. Einzelheiten: Debug-Verlauf, 🩺 Absturzbericht."))
+        run.on_hang = slow
 
         def alive():
             run.beat()
@@ -3145,10 +3153,16 @@ class App(tk.Tk):
         self.journal.log(case, step, text, files, meta, copy)
         self.activity.note("Schritt", f"{step}  (Fall {case})")
 
+    def show_failure(self):
+        """Nach einem Fehler im Werkzeug fällt der Knopf unten rechts auf, dort liegt der Absturzbericht."""
+        self.tool_failed = True
+        self.btn_trace.configure(text="⚠ Debug-Verlauf", style="SmallBad.TButton")
+
     def report_callback_exception(self, exc, val, tb):
         self.activity.note("FEHLER", f"{exc.__name__}: {val}  (Einzelheiten in debug/fehler.log)")
         self.journal.error(getattr(self, "_case_id", ""), "".join(traceback.format_exception(exc, val, tb)))
         try:
+            self.show_failure()
             self._set_busy(False)            # nie im „läuft …“-Zustand hängen bleiben
             self.var_info.set(f"Programmfehler: {val} – Details in debug\\fehler.log")
         except tk.TclError:
@@ -3895,6 +3909,7 @@ def main():
     run.start()
     try:
         app = App()
+        threading.excepthook = lambda a: a.exc_value and (errors.error("", trace(a.exc_value)), app.q.put(("callback", app.show_failure)))
         app.watch(run, ended_badly)
         app.mainloop()
     except Exception as exc:  # noqa: BLE001 – ohne Konsole verschwände das Werkzeug sonst ohne ein Wort

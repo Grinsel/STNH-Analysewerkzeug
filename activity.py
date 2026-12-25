@@ -9,6 +9,7 @@ und Länge. Geschrieben wird im Hintergrund, und jeder Fehler hier bleibt folgen
 """
 from __future__ import annotations
 
+import collections
 import functools
 import queue
 import re
@@ -23,6 +24,7 @@ import lang
 from cases import private
 
 KEEP_RUNS, PART = 20, 1_000_000         # so viele Läufe bleiben liegen; ein Lauf belegt höchstens zwei Teile zu je 1 MB
+SHOWN = 5000                            # Zeilen im Fenster „Debug-Verlauf“
 LOOK = 400                              # Millisekunden nach einer Bedienung, dann hat sich die Liste meist geändert
 CASE = re.compile(r"\d{4}-\d\d-\d\d_\d{6}")
 KEYS = re.compile(r"F\d{1,2}|Escape|Return|Delete|Tab")
@@ -36,6 +38,8 @@ current: "Log | None" = None            # Protokoll des laufenden Programms
 class Log:
     def __init__(self, folder: Path):
         self.file = Path(folder) / f"{time.strftime('%Y-%m-%d_%H%M%S')}.log"
+        self._recent: collections.deque = collections.deque(maxlen=SHOWN)      # für das Fenster „Debug-Verlauf“
+        self._count, self._lock = 0, threading.Lock()
         self._q: queue.SimpleQueue = queue.SimpleQueue()
         self._thread = threading.Thread(target=self._write, daemon=True)
         self._thread.start()
@@ -44,7 +48,17 @@ class Log:
         """Aus jedem Thread aufrufbar, kehrt sofort zurück."""
         now = time.time()
         text = re.sub(r"\s*\n\s*", " / ", str(text))[:600]
-        self._q.put(f"{time.strftime('%H:%M:%S', time.localtime(now))}.{int(now % 1 * 1000):03d}  {kind:<12}{text}\n")
+        line = f"{time.strftime('%H:%M:%S', time.localtime(now))}.{int(now % 1 * 1000):03d}  {kind:<12}{text}\n"
+        self._q.put(line)
+        with self._lock:
+            self._recent.append((kind, line))
+            self._count += 1
+
+    def since(self, seen: int) -> tuple[list[tuple[str, str]], int]:
+        """(Art, Zeile) nach den ersten seen Zeilen dieses Laufs, dazu die neue Anzahl. Aufgehoben werden die letzten SHOWN."""
+        with self._lock:
+            new = min(self._count - seen, len(self._recent))
+            return (list(self._recent)[-new:] if new > 0 else []), self._count
 
     def look_soon(self, w) -> None:
         look_soon(w)

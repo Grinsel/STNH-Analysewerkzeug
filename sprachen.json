@@ -3387,10 +3387,6 @@
   "en": "Crash report",
   "fi": "Kaatumisraportti"
  },
- "Das Werkzeug hat {} Sekunden nicht reagiert. Einzelheiten: 🩺 Absturzbericht.": {
-  "en": "The tool did not respond for {} seconds. Details: 🩺 Crash report.",
-  "fi": "Työkalu ei vastannut {} sekuntiin. Lisätietoja: 🩺 Kaatumisraportti."
- },
  "Das Werkzeug wurde beim letzten Mal nicht normal beendet.": {
   "en": "The tool did not end normally last time.",
   "fi": "Työkalu ei viimeksi sulkeutunut normaalisti."
@@ -5250,5 +5246,65 @@
  "Auftrag an die KI": {
   "en": "Task for the AI",
   "fi": "Tehtävä tekoälylle"
+ },
+ "Debug-Verlauf": {
+  "en": "Debug log",
+  "fi": "Virheenjäljitysloki"
+ },
+ "⚠ Debug-Verlauf": {
+  "en": "⚠ Debug log",
+  "fi": "⚠ Virheenjäljitysloki"
+ },
+ "Was gerade im Hintergrund passiert, dazu der Absturzbericht": {
+  "en": "What is happening in the background, plus the crash report",
+  "fi": "Mitä taustalla tapahtuu, sekä kaatumisraportti"
+ },
+ "Alle Meldungen seit dem Start": {
+  "en": "All messages since the start",
+  "fi": "Kaikki viestit käynnistyksestä lähtien"
+ },
+ "Zeigen:": {
+  "en": "Show:",
+  "fi": "Näytä:"
+ },
+ "Bedienung": {
+  "en": "Clicks and keys",
+  "fi": "Napsautukset ja näppäimet"
+ },
+ "Fenster und Rückfragen": {
+  "en": "Windows and questions",
+  "fi": "Ikkunat ja kysymykset"
+ },
+ "Listen": {
+  "en": "Lists",
+  "fi": "Luettelot"
+ },
+ "Spiel": {
+  "en": "Game",
+  "fi": "Peli"
+ },
+ "KI": {
+  "en": "AI",
+  "fi": "Tekoäly"
+ },
+ "📂 Ordner öffnen": {
+  "en": "📂 Open folder",
+  "fi": "📂 Avaa kansio"
+ },
+ "Hier liegt ein Protokoll je Programmlauf": {
+  "en": "One log per program run is kept here",
+  "fi": "Täällä on yksi loki ohjelman käynnistystä kohti"
+ },
+ "alles": {
+  "en": "everything",
+  "fi": "kaikki"
+ },
+ "Meldungen": {
+  "en": "Messages",
+  "fi": "Viestit"
+ },
+ "Das Werkzeug hat {} Sekunden nicht reagiert. Einzelheiten: Debug-Verlauf, 🩺 Absturzbericht.": {
+  "en": "The tool did not respond for {} seconds. Details: Debug log, 🩺 Crash report.",
+  "fi": "Työkalu ei vastannut {} sekuntiin. Lisätietoja: Virheenjäljitysloki, 🩺 Kaatumisraportti."
  }
 }
