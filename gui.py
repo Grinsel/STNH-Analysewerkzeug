@@ -83,7 +83,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.80.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.81.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -515,6 +515,7 @@ class App(tk.Tk):
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
         self._then = None                                                    # was nach der laufenden Suche von selbst weitergeht: (Fall, Aufruf)
+        self._merged, self._merged_into = [], {}                             # zusammengelegt: was hier aufging, worin dieser Fall aufging (merge.py)
         self._auto_terms = ""                                                # Suchbegriffe, wie sie das Werkzeug zuletzt gebildet hat
         self.bug_hits: list[bugsearch.Hit] = []
         self.ai_target: tk.Text | None = None
@@ -1514,7 +1515,7 @@ class App(tk.Tk):
         state = "disabled" if busy else "normal"
         for b in (self.btn_scan, self.btn_local, self.btn_claude, self.btn_bugsearch,
                   self.btn_bug_local, self.btn_bug_claude, self.btn_clip, self.btn_read_img, self.btn_saves,
-                  self.btn_ask, self.btn_similar, *([self.cases_page.btn, self.cases_page.btn_many_local, self.cases_page.btn_many_claude] if hasattr(self, "cases_page") else []),
+                  self.btn_ask, self.btn_similar, *([self.cases_page.btn, self.cases_page.btn_many_local, self.cases_page.btn_many_claude, self.cases_page.btn_merge] if hasattr(self, "cases_page") else []),
                   *([self.audit_page.btn, self.audit_page.btn_pics, self.audit_page.btn_case] if hasattr(self, "audit_page") else []),
                   *([self.log_page.btn, self.log_page.btn_case] if hasattr(self, "log_page") else []),
                   *([self.news_page.btn] if hasattr(self, "news_page") else []),
@@ -3335,6 +3336,7 @@ class App(tk.Tk):
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
              "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto, "suggestion": self._to_suggestion, "triage": self._triage,
+             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into)) if v},
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
 
@@ -3370,7 +3372,9 @@ class App(tk.Tk):
             f = Path(shutil.move(str(f), str(self.CASES / f.name)))
         self._load_case(f)
         self.main.select(self.page_rep)
-        if back:
+        if back and self._merged_into:
+            self.var_info.set(f"Fall aus dem Archiv zurückgeholt. Sein Inhalt steht auch in „{self._merged_into.get('title', '')}“.")
+        elif back:
             self.var_info.set("Fall aus dem Archiv zurückgeholt und geladen.")
 
     def _load_case(self, f: Path):
@@ -3421,6 +3425,7 @@ class App(tk.Tk):
         self._log_ids, self._retested, self._auto = d.get("log_ids", {}), d.get("retested", ""), d.get("auto", "")
         self._to_suggestion = d.get("suggestion", "")
         self._triage = d["triage"] if isinstance(d.get("triage"), dict) else {}
+        self._merged, self._merged_into = d.get("merged") or [], d["merged_into"] if isinstance(d.get("merged_into"), dict) else {}
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
         self.bug_tree.delete(*self.bug_tree.get_children())
         for n, h in enumerate(self.bug_hits):
@@ -3567,6 +3572,7 @@ class App(tk.Tk):
         self._save_text, self._save_facts, self._save_states = "", [], None
         self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
         self._to_suggestion, self._triage = "", {}
+        self._merged, self._merged_into = [], {}
         self._show_saves()
         self.deps_page.set_events([])
         self.check_mod_version()

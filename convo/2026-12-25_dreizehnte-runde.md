@@ -1,7 +1,7 @@
 # Dreizehnte Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Pull Requests werden der Reihe nach gestellt)
-Ergebnis: Bilder im Bugreport (G74) sind 1.76.1. Alte Fälle neu suchen (G70) ist 1.77.0. Strg + A (G69) ist 1.78.0. Rollbalken (G68) ist 1.79.0. Vorprüfung, Teil 3 (G71) ist 1.80.0.
+Ergebnis: Bilder im Bugreport (G74) sind 1.76.1. Alte Fälle neu suchen (G70) ist 1.77.0. Strg + A (G69) ist 1.78.0. Rollbalken (G68) ist 1.79.0. Vorprüfung, Teil 3 (G71) ist 1.80.0. Zusammenlegen (G72) ist 1.81.0.
 
 ## 2026-12-25 · Spock (eingetragen von Claude für Spock)
 
@@ -101,3 +101,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
   `tr_dominance_2` und `ap_galactic_contender`. Ob es Absicht ist, weiß das Werkzeug nicht, das steht auch dabei. Bei `tr_supremacy_great_game` deutet ein Kommentar im Skript auf eine besondere Umsetzung hin.
 - **d) Varianten:** Variante und Objekt darüber stehen zusammen da, mit der Bedingung. Dazu der richtige Name der Beschreibung: `…_delayed` bei Traditionen, `…_desc` bei Aufstiegsvorteilen.
 - **Nicht geprüft:** ob `qwen3.8:27b` damit die richtige Lösung nennt. Das Modell gibt es hier nicht.
+**6. G72 Fälle zusammenlegen, Version 1.81.0:**
+
+- In „Meldungen“ Entwürfe markieren, dann „⧉ Zusammenlegen …“ oder Rechtsklick. Vorgewählt ist der Hauptfall mit dem meisten Text im Bericht. Vor neuen Anhängen steht in der Vorschau ein +.
+- Verglichen wird absatzweise, bei Anhängen nach dem Inhalt der Datei. Hat das Spiel einen Autosave inzwischen überschrieben, kommt die Kopie von damals mit.
+- Leere Felder im Bericht des Hauptfalls füllen die anderen, zum Beispiel „Reich“. Steht dort etwas anderes, kommt die Angabe in die Beschreibung, nichts wird verworfen.
+- Über der alten Analyse und den alten Fundstellen steht der Hinweis. „Lokal analysieren“ sucht danach von selbst neu. Eigene Suchbegriffe bleiben, selbst gebildete entstehen neu aus der längeren Beschreibung.
+- Die anderen liegen unverändert im Archiv, unter „Ablage“ steht „→ Hauptfall“. Der Stand des Hauptfalls von vorher liegt im Debug-Ordner (`vor_dem_zusammenlegen.json`).
+- Nicht möglich bei Entwürfen aus verschiedenen Fassungen der Mod. Geht beim Kopieren oder Speichern etwas schief, bleibt alles, wie es war.

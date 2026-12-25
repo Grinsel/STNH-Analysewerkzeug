@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.81.0",
+  "datum": "25.12.2026",
+  "de": [
+   "Mehrere Entwürfe mit derselben Ursache lassen sich in „Meldungen“ zu einem zusammenlegen, mit Vorschau. Nichts geht verloren: Die anderen kommen unverändert ins Archiv und verweisen auf den Hauptfall."
+  ],
+  "en": [
+   "Several drafts with the same cause can be merged into one under \"Reports\", with a preview. Nothing is lost: the others go to the archive unchanged and point to the main case."
+  ],
+  "fi": [
+   "Useita saman syyn luonnoksia voi yhdistää yhdeksi, esikatselun kanssa. Mitään ei katoa: muut siirtyvät muuttumattomina arkistoon ja viittaavat päätapaukseen."
+  ]
+ },
+ {
   "version": "1.80.0",
   "datum": "25.12.2026",
   "de": [

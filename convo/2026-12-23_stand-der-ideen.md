@@ -147,6 +147,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G69 | Strg + A markiert in Tabellen alle sichtbaren Zeilen | 1.78.0 |
 | G68 | Waagerechter Rollbalken in Tabellen | 1.79.0 |
 | G71 | Vorprüfung, Teil 3: Namen aus dem Spiel, verlorene Definition, verdeckte Effekte, Varianten | 1.80.0 |
+| G72 | Entwürfe mit derselben Ursache zusammenlegen | 1.81.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -103,6 +103,7 @@ class Case:
     why: str = ""
     wait: str = ""              # siehe WAITS
     same: tuple = ()            # Kennungen von Entwürfen, die vermutlich dasselbe beschreiben
+    into: str = ""              # Titel des Hauptfalls, in dem dieser aufgegangen ist (merge.py)
     words: frozenset = frozenset()                          # Wörter mit Unterstrich aus Titel und Beschreibung, klein: mögliche Schlüssel
 
     @property
@@ -201,7 +202,8 @@ class CaseIndex:
                                              case_files(d), what.startswith("localisation/"),
                                              d.get("bugreport", {}).get("edition", ""),
                                              result=d["result"] if d.get("result") in RESULTS else result_of(d.get("analysis", ""), d.get("verdict", "")),
-                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", ""), words=_words(f"{title}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
+                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), auto=d.get("auto", ""),
+                                             into=str(d["merged_into"].get("title", "")) if isinstance(d.get("merged_into"), dict) else "", words=_words(f"{title}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None
         return self._seen[f][1]

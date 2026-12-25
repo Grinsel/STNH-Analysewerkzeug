@@ -10,6 +10,7 @@ import batch
 import cases as cs
 import locate
 import modnews
+import merge
 import retest
 import suggest
 import tables
@@ -65,6 +66,8 @@ class CasesPage:
         self.btn_many_claude.pack(side="left")
         self.btn_triage = ttk.Button(many, text="⚖ Vorsortieren …", command=self.presort)
         self.btn_triage.pack(side="left", padx=(16, 0))
+        self.btn_merge = ttk.Button(many, text="⧉ Zusammenlegen …", command=self.join)
+        self.btn_merge.pack(side="left", padx=(6, 0))
         ttk.Label(many, text="Ohne Prüfer. Mehrere markieren: Strg oder Umschalt + Klick.", style="Muted.TLabel").pack(side="left", padx=10)
         # Bitte nachtesten: gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben
         self.hints: dict[str, retest.Hint] = {}
@@ -152,7 +155,7 @@ class CasesPage:
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
             self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), c.title + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), tr(c.result), self._about(c), c.day,
-                                                          "✓" if c.link else "", tr("Archiv") if c.archived else "",
+                                                          "✓" if c.link else "", (tr("Archiv") if c.archived else "") + (f" → {c.into}" if c.into else ""),
                                                           self._hint_text(c)))
         self.tree.selection_set([i for i in chosen if i in self.shown])
         count = {s: sum(c.status == s for c in known) for s in cs.STATUS}
@@ -281,6 +284,23 @@ class CasesPage:
         self._presort = triage.Window(app, self, todo)
         return self._presort
 
+    # ---------- Zusammenlegen ----------
+    def join(self) -> merge.Window | None:
+        """Markierte Entwürfe mit derselben Ursache zu einem machen, erst mit Vorschau (merge.py)."""
+        app = self.app
+        if app._busy or app.batch:
+            app.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
+            return None
+        app.report_page.link_entered()
+        app.keep_case()                                     # sonst fehlte dem offenen Entwurf das zuletzt Getippte
+        app.refresh_cases()
+        now = {c.id: c for c in app.known_cases}
+        group, why = merge.fitting([now.get(i, self.shown[i]) for i in self.tree.selection() if i in self.shown])
+        if why:
+            app.var_info.set(why)
+            return None
+        return merge.Window(app, group)
+
     # ---------- Mehrere analysieren ----------
     def analyse(self, engine: str):
         """Markierte Entwürfe nacheinander, bei Claude erst nach einer Rückfrage."""
@@ -350,6 +370,7 @@ class CasesPage:
         m.add_command(label=tr("Fall öffnen"), command=self.open_case, state="normal" if one and not busy else "disabled")
         m.add_command(label=tr("↗ Beitrag"), command=self.open_link, state="normal" if one and sel[0].link else "disabled")
         m.add_separator()
+        m.add_command(label="⧉ " + tr("Zusammenlegen …") + (f" ({len(sel)})" if len(sel) > 1 else ""), command=self.join, state="normal" if len(sel) > 1 and not busy else "disabled")
         rest = [c for c in sel if not c.archived]
         m.add_command(label=tr("Ins Archiv") + (f" ({len(rest)})" if len(rest) > 1 else ""), command=lambda: self.archive(rest),
                       state="normal" if rest and not busy else "disabled")
