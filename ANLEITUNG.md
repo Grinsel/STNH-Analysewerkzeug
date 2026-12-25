@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.93.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.94.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -468,7 +468,9 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - Du kannst den Fall wechseln, während die KI, die Suche oder die Übersetzung läuft: Das Ergebnis kommt in den Fall, für den es gestartet wurde.
 - Gespeichert wird automatisch: kurz nach dem Tippen, nach der Suche, nach der Analyse, nach der Übersetzung, beim Paket, beim Laden eines anderen Falls und beim Schließen
   (`faelle\<Anlagezeit>.json`). Die Liste zeigt „zuletzt“ und „angelegt“, der geladene Fall ist **◀ aktuell**.
-- Vorn in der Liste steht der **Status**: Entwurf, bereit, gemeldet, bestätigt, behoben, abgelehnt. **bereit** heißt: Der Bericht ist fertig und muss nur noch
+- Vorn in der Liste steht der **Status**: Entwurf, bereit, gemeldet (Open), bestätigt, angenommen (To be Fixed), in Entwicklung behoben (Fixed in Dev), bitte nachtesten (Pending Beta Testing), so gewollt (Working as Intended),
+  Bedienfehler (User Error), behoben und abgelehnt (Closed). In Klammern steht der Name im Forum, er erscheint auch beim Draufzeigen. **bitte nachtesten** steht von selbst unter „Bitte nachtesten?“: „Behoben“ stellt den Fall auf behoben,
+  „Noch da“ zurück auf bestätigt. **bereit** heißt: Der Bericht ist fertig und muss nur noch
   eingefügt werden. Vorsortieren, mehrere analysieren und Zusammenlegen lassen ihn in Ruhe, mit dem Link wird er „gemeldet“. Ältere Fälle haben keinen, bis du
   im Reiter Bugreport einen wählst.
 - **Reiter 📋 Meldungen**: alle Fälle samt Archiv in einer Tabelle. Oben nach Status filtern oder suchen, Klick auf eine

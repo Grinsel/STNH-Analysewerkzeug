@@ -11,6 +11,7 @@ import cases as cs
 import glance
 import locate
 import modnews
+import report as rp
 import merge
 import retest
 import suggest
@@ -18,10 +19,10 @@ import tables
 import tags
 import triage
 from lang import tr
-from tips import tip
+from tips import CellTip, tip
 
 ALL, NONE, AUTO = "alle", "ohne Status", "automatisch gefunden"
-COLUMNS = (("status", "Status", 110), ("kind", "Art", 175), ("title", "Titel", 300), ("plan", "Einschätzung", 190), ("result", "Analyse", 135), ("about", "Event / Schlüssel", 170), ("tags", "Tags", 190), ("day", "Angelegt", 100),
+COLUMNS = (("status", "Status", 165), ("kind", "Art", 175), ("title", "Titel", 300), ("plan", "Einschätzung", 190), ("result", "Analyse", 135), ("about", "Event / Schlüssel", 170), ("tags", "Tags", 190), ("day", "Angelegt", 100),
            ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190), ("forum", "Titel im Forum", 260))
 
 
@@ -50,7 +51,8 @@ class CasesPage:
         ttk.Button(top, text="💡 Neuer Vorschlag", command=app.new_suggestion).pack(side="left")
         ttk.Button(top, text="↗ Beitrag", command=self.open_link).pack(side="right")
         ttk.Button(top, text="Fall öffnen", style="Accent.TButton", command=self.open_case).pack(side="right", padx=6)
-        self.cmb_set = ttk.Combobox(top, state="readonly", width=12)
+        self.cmb_set = ttk.Combobox(top, state="readonly", width=21, height=len(cs.STATUS))
+        self.tip_set = tip(self.cmb_set, "")._tip             # nennt die Namen aus dem Forum
         self.cmb_set.pack(side="right", padx=(4, 16))
         self.cmb_set.bind("<<ComboboxSelected>>", lambda e: self.set_status())
         ttk.Label(top, text="Markierte auf:").pack(side="right")
@@ -102,6 +104,7 @@ class CasesPage:
         self.tree.bind("<Return>", lambda e: self.open_case())
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._show_hint())
         self.tree.bind("<Button-3>", self._menu)
+        CellTip(self.tree, "status", lambda i: cs.in_forum(self.shown[i].status) if i in self.shown else "")
         self.dots = glance.Dots(self.tree, "result", int(10 * app.scale), lambda i: glance.COLOURS[self.shown[i].level][int(app.dark)] if i in self.shown and self.shown[i].level else "")
         self.var_hint = tk.StringVar()
         ttk.Label(page, textvariable=self.var_hint, wraplength=1500, justify="left").pack(anchor="w", pady=(4, 0))
@@ -113,6 +116,7 @@ class CasesPage:
         self.cmb.configure(values=[tr(x) for x in self.filters])
         self.cmb.current(max(i, 0))
         self.cmb_set.configure(values=[tr(x) for x in cs.STATUS])
+        self.tip_set.text = cs.forum_list()
         self.cmb_set.set("")
         i = self.cmb_review.current()
         self.cmb_review.configure(values=[tr(x) for x in self.REVIEWS])
@@ -153,11 +157,12 @@ class CasesPage:
         self.tree.delete(*self.tree.get_children())
         only = self.filters[self.cmb.current()]
         rows = cs.select([c for c in known if c.auto] if only == AUTO else known, ALL if only == AUTO else only, self.var_search.get(), self.var_archive.get(), NONE, ALL, self._tag_filter(known))
-        key = {"status": lambda c: cs.STATUS.index(c.status) if c.status in cs.STATUS else 9, "title": lambda c: c.title.lower(), "kind": self._kind,
+        key = {"status": lambda c: cs.STATUS.index(c.status) if c.status in cs.STATUS else 99, "title": lambda c: c.title.lower(), "kind": self._kind,
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
                "plan": lambda c: (cs.SIZES.index(c.size) if c.size in cs.SIZES else 9, cs.WAYS.index(c.way) if c.way in cs.WAYS else 9),
                "result": lambda c: glance.LEVELS.index(c.level) if c.level in glance.LEVELS else 9,
                "where": lambda c: c.archived, "tags": lambda c: (not c.tags, ", ".join(c.tags).lower()), "forum": lambda c: (not c.forum, c.forum.lower()), "retest": lambda c: self._hint_rank(c)}
+        self._ask_hints(known)
         if self.var_only.get():
             rows = [c for c in rows if c.id in self.hints]
         for col, down in reversed(self.tree.table.keys):    # erst nach der unwichtigsten Spalte, die Reihenfolge von Gleichem bleibt
@@ -171,7 +176,7 @@ class CasesPage:
         self.tree.selection_set([i for i in chosen if i in self.shown])
         self.dots.later()
         count = {s: sum(c.status == s for c in known) for s in cs.STATUS}
-        self.var_info.set(f"{len(rows)} von {len(known)} Fällen · " + " · ".join(f"{s} ({n})" for s, n in count.items()))
+        self.var_info.set(f"{len(rows)} von {len(known)} Fällen · " + " · ".join(f"{s} ({n})" for s, n in count.items() if n or s in cs.STATUS[:3]))
 
     # ---------- Tags ----------
     def _tag_filter(self, known: list[cs.Case]) -> str:
@@ -231,12 +236,29 @@ class CasesPage:
             self.var_only.set(False)
             self.row_retest.pack_forget()
 
+    def _ask_hints(self, known: list[cs.Case]):
+        """Fälle mit dem Status „bitte nachtesten“ gehören immer dazu, auch ohne Vergleich der Dateien und ohne Klick."""
+        if not self.row_retest.winfo_manager():              # öffentliche Fassung
+            return
+        asked = {c.id: c for c in known if c.status == cs.RETEST and not c.archived and c.edition != locate.PUBLIC}
+        for i, h in list(self.hints.items()):
+            h.asked = i in asked
+            if not (h.asked or h.direct or h.files):         # der Status ist inzwischen ein anderer
+                del self.hints[i]
+        for i, c in asked.items():
+            if i not in self.hints:
+                self.hints[i] = retest.Hint(c.since, rp.mod_hash(self.app.version), asked=True)
+        if self.hints:
+            self.chk_only.configure(state="normal")
+
     def _hint_rank(self, c: cs.Case) -> int:
         h = self.hints.get(c.id)
-        return 2 if h is None else 0 if h.direct else 1
+        return 3 if h is None else 0 if h.asked else 1 if h.direct else 2
 
     def _hint_text(self, c: cs.Case) -> str:
-        return ("", tr("nur die Datei geändert"), tr("selbst geändert"))[2 - self._hint_rank(c)]
+        h = self.hints.get(c.id)
+        changed = "" if h is None else tr("selbst geändert") if h.direct else tr("nur die Datei geändert") if h.files else ""
+        return ", ".join(x for x in (tr("im Forum erbeten") if h and h.asked else "", changed) if x)
 
     def run_retest(self):
         app = self.app
@@ -258,6 +280,7 @@ class CasesPage:
 
     def _retest_done(self, hints: dict[str, retest.Hint], now: str, skipped: int):
         self.hints = hints
+        self._ask_hints(self.app.known_cases)
         self.chk_only.configure(state="normal")
         self.var_only.set(bool(hints))
         self.var_retest.set(("1 Fall bitte" if len(hints) == 1 else f"{len(hints)} Fälle bitte ") + f" mit Version {now or '?'} nachtesten."
@@ -270,7 +293,7 @@ class CasesPage:
         h = self.hints[sel[0]] if len(sel) == 1 else None
         for b in (self.btn_fixed, self.btn_still):
             b.configure(state="normal" if h else "disabled")
-        self.var_hint.set("" if h is None else f"Geändert seit {h.since}: " + ", ".join((h.direct + h.files)[:8])
+        self.var_hint.set("" if h is None else "Die Entwickler bitten um einen Nachtest (Pending Beta Testing). Mit „Behoben“ oder „Noch da“ antworten, der Status ändert sich mit." if not h.direct + h.files else f"Geändert seit {h.since}: " + ", ".join((h.direct + h.files)[:8])
                           + (f" (+{len(h.direct + h.files) - 8})" if len(h.direct + h.files) > 8 else ""))
 
     def answer(self, fixed: bool):
@@ -281,15 +304,16 @@ class CasesPage:
         app, c = self.app, sel[0]
         h = self.hints[c.id]
         app.copy_str(retest.answer(h, fixed))
+        new = "behoben" if fixed else "bestätigt" if c.status == cs.RETEST else ""      # nachgetestet und noch da: Die Bitte ist erledigt, der Fehler nicht
         if c.id == app.case_id(create=False):
             app._retested = h.now
-            if fixed:
-                app.report_page.set_status("behoben")
+            if new:
+                app.report_page.set_status(new)
             else:
                 app.save_case()
             ok = True
         else:
-            ok = cs.write_fields(c.file, retested=h.now, **({"status": "behoben"} if fixed else {}))
+            ok = cs.write_fields(c.file, retested=h.now, **({"status": new} if new else {}))
         if ok:
             del self.hints[c.id]
         app.refresh_cases()

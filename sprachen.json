@@ -6670,5 +6670,41 @@
  "Letzter Schritt": {
   "en": "Last step",
   "fi": "Viimeinen vaihe"
+ },
+ "angenommen": {
+  "en": "accepted",
+  "fi": "hyväksytty"
+ },
+ "in Entwicklung behoben": {
+  "en": "fixed in development",
+  "fi": "korjattu kehityksessä"
+ },
+ "bitte nachtesten": {
+  "en": "please retest",
+  "fi": "testaa uudelleen"
+ },
+ "so gewollt": {
+  "en": "works as intended",
+  "fi": "toimii tarkoitetusti"
+ },
+ "Bedienfehler": {
+  "en": "user error",
+  "fi": "käyttövirhe"
+ },
+ "im Forum:": {
+  "en": "in the forum:",
+  "fi": "foorumilla:"
+ },
+ "gibt es im Forum nicht": {
+  "en": "does not exist in the forum",
+  "fi": "ei ole foorumilla"
+ },
+ "im Forum erbeten": {
+  "en": "requested in the forum",
+  "fi": "pyydetty foorumilla"
+ },
+ "Die Entwickler bitten um einen Nachtest (Pending Beta Testing). Mit „Behoben“ oder „Noch da“ antworten, der Status ändert sich mit.": {
+  "en": "The developers ask for a retest (Pending Beta Testing). Answer with \"Fixed\" or \"Still there\", the status changes with it.",
+  "fi": "Kehittäjät pyytävät uudelleentestausta (Pending Beta Testing). Vastaa \"Korjattu\" tai \"Yhä olemassa\", tila muuttuu samalla."
  }
 }

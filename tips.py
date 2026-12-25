@@ -76,6 +76,26 @@ class HeadTip(Tip):
         return w.winfo_pointerx() + 12, w.winfo_pointery() + 20, w.winfo_pointery() - 8
 
 
+class CellTip(HeadTip):
+    """Erklärung zu den Zellen einer Spalte. text(Zeile) -> Hinweis oder leer"""
+
+    def __init__(self, tree, column: str, text):
+        self.column, self.of, self.row = column, text, ""
+        tag = f"Cell{id(self)}"
+        tree.bindtags((*tree.bindtags(), tag))
+        super().__init__(tree, tag, "")
+
+    def _moved(self, e):
+        t = self.widget
+        n = int(t.identify_column(e.x)[1:] or 0) if t.identify_region(e.x, e.y) == "cell" else 0
+        row = t.identify_row(e.y) if n and t["columns"][n - 1] == self.column else ""
+        if row != self.row:
+            self.hide()
+            self.row, self.text = row, self.of(row) if row else ""
+        if self.text and not self.win and not self._job:
+            self._wait()
+
+
 def tip(widget, text: str):
     """Erklärung anhängen. Gibt den Knopf zurück, damit .pack() oder .grid() gleich folgen kann."""
     widget._tip = Tip(widget, text)

@@ -277,7 +277,8 @@ class ReportPage(stepkeys.StepKeys):
         cs_row = ttk.Frame(right)
         cs_row.pack(fill="x", pady=(0, 4))
         ttk.Label(cs_row, text="Status des Falls:").pack(side="left")
-        self.cmb_status = ttk.Combobox(cs_row, state="readonly", width=12, values=[tr_(x) for x in cs.STATUS])
+        self.cmb_status = ttk.Combobox(cs_row, state="readonly", width=21, height=len(cs.STATUS), values=[tr_(x) for x in cs.STATUS])
+        self.tip_status = tip(self.cmb_status, "")._tip
         self.cmb_status.pack(side="left", padx=4)
         self.cmb_status.bind("<<ComboboxSelected>>", lambda e: self.set_status(cs.STATUS[self.cmb_status.current()]))
         ttk.Label(cs_row, text="Link zum Beitrag:").pack(side="left", padx=(8, 0))
@@ -1032,6 +1033,7 @@ class ReportPage(stepkeys.StepKeys):
             box.set(tr(self.GAME_MODES.get(self.vars["game_mode"].get(), "")))
         self.cmb_status.configure(values=[tr(x) for x in cs.STATUS])
         self.cmb_status.set(tr(self.status) if self.status else "")
+        self.tip_status.text = cs.in_forum(self.status) or cs.forum_list()
 
     def load_status(self, status: str, link: str):
         """Aus einem gespeicherten Fall. Alte Fälle haben keinen Status und bekommen auch keinen untergeschoben."""

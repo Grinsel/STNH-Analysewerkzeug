@@ -31,7 +31,10 @@ def result_of(analysis: str, verdict: str) -> str:
     return "" if not analysis else {"BESTÄTIGT": "belegt", "KORRIGIERT": "Claude"}.get(verdict, "unklar")
 
 
-STATUS = ("Entwurf", "bereit", "gemeldet", "bestätigt", "behoben", "abgelehnt")
+STATUS = ("Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", "bitte nachtesten", "so gewollt", "Bedienfehler", "behoben", "abgelehnt")
+RETEST = "bitte nachtesten"              # im Forum „Pending Beta Testing“, steht in „Meldungen“ von selbst unter „Bitte nachtesten?“
+FORUM = {"gemeldet": "Open", "angenommen": "To be Fixed", "in Entwicklung behoben": "Fixed in Dev", RETEST: "Pending Beta Testing", "so gewollt": "Working as Intended", "Bedienfehler": "User Error",
+         "behoben": "Closed", "abgelehnt": "Closed"}      # Name im Bug-Forum auf Discord
 UNSENT = ("", *STATUS[:2])               # noch nicht im Forum. bereit = der Bericht ist fertig und muss nur noch eingefügt werden
 DISCORD_LINK = re.compile(r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/channels/\d+/\d+(?:/\d+)?/?")
 
@@ -133,6 +136,15 @@ def shots_own(rep: dict, images: list[str]) -> bool:
     if isinstance(rep.get("shots_own"), bool):
         return rep["shots_own"]
     return bool(rep.get("shots_used") or rep.get("shots")) and set(rep.get("shots", [])) != set(images)
+
+
+def in_forum(status: str) -> str:
+    """Hinweis beim Draufzeigen."""
+    return "" if not status else f"{tr(status)} · {tr('im Forum:')} {FORUM[status]}" if status in FORUM else f"{tr(status)} · {tr('gibt es im Forum nicht')}"
+
+
+def forum_list() -> str:
+    return "\n".join(in_forum(s) for s in STATUS)
 
 
 def tags_of(rep: dict) -> list[str] | None:
