@@ -96,7 +96,7 @@ class AutoSave:
         terms = app.var_terms.get().strip()
         return (text(app.txt_desc), "" if terms == app._auto_terms else terms, app.var_task.get(), app.var_complex.get(),
                 tuple(map(str, app.images)), tuple(sorted(r.typed().items())), tuple(text(t) for t in r.txt.values()),
-                tuple(map(str, r.saves + r.shots + r.files)), r.var_tested.get(), r.hw_own, r.kind, app.beginner._typed() if app.mode == "anfaenger" else ())
+                tuple(map(str, r.saves + r.shots + r.files)), r.var_tested.get(), r.hw_own, r.kind, tuple(r.tags or ()), app.beginner._typed() if app.mode == "anfaenger" else ())
 
     def mark(self) -> None:
         """Der jetzige Stand gilt als gespeichert."""

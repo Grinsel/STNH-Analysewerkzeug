@@ -128,6 +128,8 @@ def joined(main: str, data: dict[str, dict], titles: dict[str, str], files, when
     if rep["shots_own"] or any(r.get("shots") for r in reports.values()):          # sonst kommen die Bilder der Fehlersuche ohnehin von selbst
         shots = {i: r.get("shots", []) if own[i] else list(dict.fromkeys(r.get("shots", []) + data[i].get("images", []))) for i, r in reports.items()}
         rep["shots"] = shots[main] + find.join(main, shots[main], [(i, shots[i]) for i, _ in rest])
+    if chosen := [t for r in reports.values() for t in cs.tags_of(r) or []]:
+        rep["tags"] = list(dict.fromkeys((cs.tags_of(rep) or []) + chosen))
     mine = rep.get("saves", [])
     extra = find.join(main, mine, [(i, reports[i].get("saves", [])) for i, _ in rest])
     links = {str(p): link for i, _ in rest for x, link in (reports[i].get("save_links") or {}).items() if (p := find.real(i, x)) and str(p) in extra}

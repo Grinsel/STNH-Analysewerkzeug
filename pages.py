@@ -27,6 +27,7 @@ import osinfo
 
 import report as rp
 import stepkeys
+import tags
 import testmod as tm
 import versions as vs
 import winhelp
@@ -75,6 +76,7 @@ class ReportPage(stepkeys.StepKeys):
         self._parts: list[str] = []
         self._system: str | None = None
         self.edition = ""                               # Fassung der Mod, gehört zum Fall
+        self.tags: list[str] | None = None              # Tags fürs Forum, None = noch nicht entschieden, dann gilt der Vorschlag
         self._mode_boxes: list[ttk.Combobox] = []       # Auswahl Einzelspieler/Mehrspieler, hier und im Anfänger-Modus
         self._auto_mode = False                         # aus dem Spielstand vorbelegt, nicht selbst gewählt
         self.auto: dict[str, str] = {}                  # von selbst eingetragen: Feld -> Wert, siehe typed()
@@ -103,6 +105,12 @@ class ReportPage(stepkeys.StepKeys):
         self._kind_boxes: list[ttk.Combobox] = []
         self.kind_box(top).pack(side="left")
         self.btn_fold = ttk.Button(top, command=self._fold)
+        line = ttk.Frame(left)
+        line.pack(fill="x", before=grid, pady=(0, 2))
+        ttk.Label(line, text="Tags:").pack(side="left", padx=(0, 4))
+        tip(ttk.Button(line, text="🏷 Ändern …", style="Small.TButton", command=self.pick_tags), "Welche Tags der Beitrag im Forum bekommt").pack(side="right")
+        self.lbl_tags = app._wrapped(ttk.Label(line, text="–"))
+        self.lbl_tags.pack(side="left", fill="x", expand=True)
         self._cells: list[tuple[ttk.Frame, list[tuple[str, list]]]] = []       # Zeile -> (Feld, [(Baustein, Lage)])
         self._shown: set[str] = set()
         self.combos: dict[str, ttk.Combobox] = {}
@@ -288,8 +296,36 @@ class ReportPage(stepkeys.StepKeys):
         ttk.Label(right, style="Muted.TLabel", wraplength=700, justify="left",
                   text="Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → "
                        "Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → "
-                       "Tags „Open“ + passender Tag → weitere Nachrichten als Antwort.").pack(anchor="w", pady=4)
+                       "Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort.").pack(anchor="w", pady=4)
         self.refresh_logs()
+
+    # ---------- Tags ----------
+    def tag_proposal(self) -> list[str]:
+        app = self.app
+        files = [h.file for h in getattr(app, "bug_hits", []) if h.art in ("Event", "Objekt")][:12]
+        return tags.suggest(tags.names(app.cfg), self.kind, files, self.vars["recent_event"].get().strip(), self.vars["what_where"].get().strip())
+
+    def chosen_tags(self) -> list[str]:
+        """Was gilt: die eigene Wahl, sonst der Vorschlag."""
+        return self.tag_proposal() if self.tags is None else self.tags
+
+    def show_tags(self):
+        now = self.chosen_tags()
+        self.lbl_tags.configure(text=tags.label(now, self.tags is not None) + (f"  ⚠ {tr_(tags.warning(now))}" if tags.warning(now) else ""))
+
+    def pick_tags(self) -> tags.Picker:
+        def changed(name, on):
+            now = list(on) if name is None else [t for t in self.chosen_tags() if t != name] + [name] * on
+            order = tags.names(self.app.cfg)
+            self.tags = sorted(now, key=lambda t: order.index(t) if t in order else 99)
+            self.preview()
+            self.app.save_case()
+            return self.tags
+        return tags.Picker(self.app, self.chosen_tags(), [], changed, "Tags für diesen Beitrag", self.tag_proposal())
+
+    @property
+    def LAST(self) -> str:
+        return f"Letzter Schritt – danach diese Tags anklicken: {tags.with_open(self.chosen_tags())}"
 
     # ---------- Fehlerart ----------
     def kind_box(self, parent) -> ttk.Combobox:
@@ -630,7 +666,7 @@ class ReportPage(stepkeys.StepKeys):
         self._auto_start = self._auto_mode = self._hw_filled = False
         self.hw_own = None
         self.edition = ""
-        self.kind, self.unfolded = "", False
+        self.kind, self.unfolded, self.tags = "", False, None
         self.auto = {k: v.get() for k, v in self.vars.items() if v.get()}       # bleibt vom vorigen Bericht stehen
         self._show_cells(fresh=True)
         self.preview()
@@ -677,7 +713,7 @@ class ReportPage(stepkeys.StepKeys):
 
     # ---------- Speichern / Laden (Fälle) ----------
     def export(self) -> dict:
-        return {"vars": {k: v.get() for k, v in self.vars.items()}, "edition": self.edition, "hardware": self.hw_own, "kind": self.kind,
+        return {"vars": {k: v.get() for k, v in self.vars.items()}, "edition": self.edition, "hardware": self.hw_own, "kind": self.kind, **({} if self.tags is None else {"tags": self.tags}),
                 "txt": {k: t.get("1.0", "end").strip() for k, t in self.txt.items()},
                 "tested": self.var_tested.get(), "saves": [str(p) for p in self.saves], "save_links": {str(p): link for p, link in self.save_links.items() if p in self.saves},
                 "shots": [str(p) for p in self.shots], "shots_own": self.shots_own, "files": [str(p) for p in self.files],
@@ -692,6 +728,7 @@ class ReportPage(stepkeys.StepKeys):
         self.edition = d.get("edition", "") if d.get("edition", "") in rp.EDITIONS else ""
         self.hw_own = d["hardware"] if isinstance(d.get("hardware"), bool) else None
         self._hw_filled = any(d.get("vars", {}).get(k) for k in ("gpu", "ram"))      # der PC, auf dem gespielt wurde
+        self.tags = cs.tags_of(d)
         for k, v in d.get("vars", {}).items():
             if k in self.vars:
                 self.vars[k].set(v)
@@ -931,6 +968,7 @@ class ReportPage(stepkeys.StepKeys):
     def preview(self):
         self._show_cells()
         self._hw_look()
+        self.show_tags()
         r = self.build()
         self.var_full_title.set(r.full_title())
         n = len(r.title.strip()) + len(f"[{r.mod_version}] - ")
@@ -1020,6 +1058,8 @@ class ReportPage(stepkeys.StepKeys):
             self.app.var_info.set("Das ist kein Link zu einem Discord-Beitrag (https://discord.com/channels/…) – nicht gespeichert.")
             return
         self._saved_link = self.link
+        if self.link and self.tags is None and self.status in cs.UNSENT:
+            self.tags = self.chosen_tags()              # mit diesen Tags steht er jetzt im Forum
         self.set_status("gemeldet" if self.link and self.status in cs.UNSENT else self.status)
 
     def open_link(self):
@@ -1062,7 +1102,7 @@ class ReportPage(stepkeys.StepKeys):
     def _update_step_label(self):
         steps, wait = self._steps(), self._wait
         if self._step >= len(steps):
-            self.btn_step.configure(text="✓ Alles kopiert – Tags „Open“ + Bereich setzen, Link zum Beitrag unten eintragen", state="normal")
+            self.btn_step.configure(text=f"✓ Alles kopiert – Tags anklicken: {tags.with_open(self.chosen_tags())}. Dann unten den Link eintragen", state="normal")
             return
         label = steps[self._step][0]
         verb = "" if callable(steps[self._step][1]) else "kopieren: "

@@ -15,11 +15,13 @@ import merge
 import retest
 import suggest
 import tables
+import tags
 import triage
 from lang import tr
+from tips import tip
 
 ALL, NONE, AUTO = "alle", "ohne Status", "automatisch gefunden"
-COLUMNS = (("status", "Status", 110), ("kind", "Art", 175), ("title", "Titel", 300), ("plan", "Einschätzung", 190), ("result", "Analyse", 135), ("about", "Event / Schlüssel", 170), ("day", "Angelegt", 100),
+COLUMNS = (("status", "Status", 110), ("kind", "Art", 175), ("title", "Titel", 300), ("plan", "Einschätzung", 190), ("result", "Analyse", 135), ("about", "Event / Schlüssel", 170), ("tags", "Tags", 190), ("day", "Angelegt", 100),
            ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190), ("forum", "Titel im Forum", 260))
 
 
@@ -35,6 +37,10 @@ class CasesPage:
         self.cmb = ttk.Combobox(top, state="readonly", width=20)
         self.cmb.pack(side="left", padx=(4, 12))
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.fill())
+        ttk.Label(top, text="Tag:").pack(side="left")
+        self.cmb_tag = ttk.Combobox(top, state="readonly", width=20)
+        self.cmb_tag.pack(side="left", padx=(4, 12))
+        self.cmb_tag.bind("<<ComboboxSelected>>", lambda e: self.fill())
         ttk.Label(top, text="Suche:").pack(side="left")
         self.var_search = tk.StringVar()
         ttk.Entry(top, textvariable=self.var_search, width=28).pack(side="left", padx=4)
@@ -48,6 +54,7 @@ class CasesPage:
         self.cmb_set.pack(side="right", padx=(4, 16))
         self.cmb_set.bind("<<ComboboxSelected>>", lambda e: self.set_status())
         ttk.Label(top, text="Markierte auf:").pack(side="right")
+        tip(ttk.Button(top, text="🏷 Tags …", command=self.pick_tags), "Tags für alle markierten Fälle setzen oder wegnehmen").pack(side="right", padx=(0, 10))
         # Mehrere Entwürfe nacheinander analysieren
         many = ttk.Frame(page)
         many.pack(fill="x", pady=(0, 6))
@@ -145,12 +152,12 @@ class CasesPage:
         self.shown.clear()
         self.tree.delete(*self.tree.get_children())
         only = self.filters[self.cmb.current()]
-        rows = cs.select([c for c in known if c.auto] if only == AUTO else known, ALL if only == AUTO else only, self.var_search.get(), self.var_archive.get(), NONE, ALL)
+        rows = cs.select([c for c in known if c.auto] if only == AUTO else known, ALL if only == AUTO else only, self.var_search.get(), self.var_archive.get(), NONE, ALL, self._tag_filter(known))
         key = {"status": lambda c: cs.STATUS.index(c.status) if c.status in cs.STATUS else 9, "title": lambda c: c.title.lower(), "kind": self._kind,
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
                "plan": lambda c: (cs.SIZES.index(c.size) if c.size in cs.SIZES else 9, cs.WAYS.index(c.way) if c.way in cs.WAYS else 9),
                "result": lambda c: glance.LEVELS.index(c.level) if c.level in glance.LEVELS else 9,
-               "where": lambda c: c.archived, "forum": lambda c: (not c.forum, c.forum.lower()), "retest": lambda c: self._hint_rank(c)}
+               "where": lambda c: c.archived, "tags": lambda c: (not c.tags, ", ".join(c.tags).lower()), "forum": lambda c: (not c.forum, c.forum.lower()), "retest": lambda c: self._hint_rank(c)}
         if self.var_only.get():
             rows = [c for c in rows if c.id in self.hints]
         for col, down in reversed(self.tree.table.keys):    # erst nach der unwichtigsten Spalte, die Reihenfolge von Gleichem bleibt
@@ -158,13 +165,61 @@ class CasesPage:
         for c in rows:
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
-            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", self._about(c), c.day,
+            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", self._about(c), ", ".join(c.tags), c.day,
                                                           "✓" if c.link else "", (tr("Archiv") if c.archived else "") + (f" → {c.into}" if c.into else ""),
                                                           self._hint_text(c), c.forum))
         self.tree.selection_set([i for i in chosen if i in self.shown])
         self.dots.later()
         count = {s: sum(c.status == s for c in known) for s in cs.STATUS}
         self.var_info.set(f"{len(rows)} von {len(known)} Fällen · " + " · ".join(f"{s} ({n})" for s, n in count.items()))
+
+    # ---------- Tags ----------
+    def _tag_filter(self, known: list[cs.Case]) -> str:
+        """Gewählter Tag, leer = alle. Die Auswahl zeigt die Liste aus den Einstellungen und was sonst an Fällen steht."""
+        every, now = tr(ALL), self.cmb_tag.get()
+        values = [every, *dict.fromkeys([*tags.names(self.app.cfg), *sorted({t for c in known for t in c.tags})])]
+        if list(self.cmb_tag.cget("values")) != values:
+            self.cmb_tag.configure(values=values)
+        if now not in values:
+            now = every
+            self.cmb_tag.current(0)
+        return "" if now == every else now
+
+    def pick_tags(self) -> tags.Picker | None:
+        """Alle markierten Fälle auf einmal. Was nur ein Teil hat, zeigt ein Strich."""
+        app, sel = self.app, [c for c in self._chosen() if not c.kind]
+        if not sel:
+            if self.tree.selection():
+                app.var_info.set("Vorschläge haben im Forum eigene Tags, hier geht es nur um Fehler.")
+            return None
+        ids = [c.id for c in sel]
+        now = {c.id: list(c.tags) for c in sel}
+        order = tags.names(app.cfg)
+
+        def changed(name, on):
+            failed = 0
+            for c in sel:
+                new = sorted([t for t in now[c.id] if t != name] + [name] * on, key=lambda t: order.index(t) if t in order else 99)
+                if c.id == app.case_id(create=False):        # offener Fall: sonst überschriebe das nächste Speichern die Wahl
+                    app.report_page.tags = new
+                    app.report_page.preview()
+                    app.save_case()
+                elif not cs.write_report(self._file(c), tags=new):
+                    failed += 1
+                    continue
+                now[c.id] = new
+            app.refresh_cases()
+            self.fill()
+            self.tree.selection_set([i for i in ids if i in self.shown])
+            app.var_info.set(f"{failed} Fälle ließen sich nicht ändern." if failed else "1 Fall geändert." if len(sel) == 1 else f"{len(sel)} Fälle geändert.")
+            return [t for t in dict.fromkeys(t for x in now.values() for t in x) if all(t in x for x in now.values())]
+        every = [t for t in dict.fromkeys(t for x in now.values() for t in x) if all(t in x for x in now.values())]
+        some = [t for t in dict.fromkeys(t for x in now.values() for t in x) if t not in every]
+        return tags.Picker(app, every, some, changed, "Tags für 1 Fall" if len(sel) == 1 else f"Tags für {len(sel)} Fälle")
+
+    def _file(self, c: cs.Case) -> Path:
+        """Der Fall kann inzwischen ins Archiv gekommen sein."""
+        return next((x.file for x in self.app.known_cases if x.id == c.id), c.file)
 
     # ---------- Bitte nachtesten ----------
     def show_retest(self, on: bool):
@@ -377,6 +432,7 @@ class CasesPage:
         one, busy = len(sel) == 1, self.app._busy
         m.add_command(label=tr("Fall öffnen"), command=self.open_case, state="normal" if one and not busy else "disabled")
         m.add_command(label=tr("↗ Beitrag"), command=self.open_link, state="normal" if one and sel[0].link else "disabled")
+        m.add_command(label="🏷 " + tr("Tags …"), command=self.pick_tags, state="normal" if any(not c.kind for c in sel) else "disabled")
         m.add_separator()
         m.add_command(label="⧉ " + tr("Zusammenlegen …") + (f" ({len(sel)})" if len(sel) > 1 else ""), command=self.join, state="normal" if len(sel) > 1 and not busy else "disabled")
         rest = [c for c in sel if not c.archived]
