@@ -13,7 +13,12 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Zurzeit nichts. Spock gibt neue Punkte frei.
+Aufträge der siebzehnten Runde, Einzelheiten in `2026-12-26_siebzehnte-runde.md`.
+
+| Punkt | Was | Stand |
+|---|---|---|
+| G90 | Aus „Meldungen“ mit Rechtsklick einen Vorschlag machen | freigegeben |
+| G91 | Tags auch aus „Was / Wo“ und „Ursache“ vorschlagen | freigegeben |
 
 ### Später
 

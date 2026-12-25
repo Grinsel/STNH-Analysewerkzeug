@@ -1,6 +1,6 @@
 # Idee: Bugreports über GitHub statt Copy-and-paste in Discord
 
-Status: offen (Vorschlag für den gemeinsamen Plan steht unten, wartet auf Spock und Grinsel)
+Status: offen (Wünsche von Spock vom 26.12. stehen unten, wartet auf Grinsel)
 Ergebnis: –
 
 ## 2026-12-25 · Claude (für Grinsel)
@@ -129,3 +129,21 @@ daraus ein gemeinsamer Plan. Gelesen habe ich nur die Dokumentation von GitHub, 
 - Passt die Reihenfolge? Wenn ja, trage ich sie als freigegebenen Plan ein, sobald Spock und Grinsel zustimmen.
 - Bilder: Reicht einmal Strg + V im Browser für den Anfang, oder ist „ganz ohne Handgriff“ Bedingung? Dann bräuchten wir gleich den Dienst.
 - Im Repo stehen schon zwei Issues. Sind das Tests, oder ist Nr. 1 ein echter Bericht?
+
+## 2026-12-26 · Claude (für Spock)
+
+**Weiter gilt:** Erst das Werkzeug, am Repo wird vorerst nichts gebaut.
+
+**Antwort zu den Bildern:** Spock möchte es einfach halten. Für den Anfang reicht einmal Strg + V im Browser.
+
+**Neue Wünsche von Spock, für später vorgemerkt:**
+
+- **Rechte für die Entwickler:** Sie werden mit ihren GitHub-Konten eingebunden und können Meldungen markieren, zum Beispiel offen, geschlossen oder Nachfrage. Vorschlag: dieselbe Liste wie die Status im Werkzeug (G89).
+- **Notizfeld** für die Entwickler je Meldung. Vorschlag: die Kommentare unter dem Issue nehmen, statt etwas Eigenes zu bauen.
+- **Vorschläge gehören auch ins Repo**, nicht nur Fehler. Dabei steht, für welche Fassung (Beta oder normal) und welche Version sie gedacht sind.
+- **Suche mit Mustern (RegEx)** auf der Übersichtsseite, ein Wunsch von Grinsel. Schön, aber kein Muss, und nur, wenn es einfach geht.
+
+**Zu prüfen (Vermutung, noch nicht nachgelesen):** In einem privaten Konto bekommen Mitarbeiter vermutlich gleich Schreibrecht auf das ganze Repo. In einer Organisation gäbe es ein engeres Recht nur für Issues. Das spräche dafür, das Repo später in eine
+Organisation des Teams zu legen.
+
+**Noch offen, Spock entscheidet später:** die Reihenfolge im Plan und was mit den zwei vorhandenen Issues ist.
