@@ -68,6 +68,7 @@ import settings
 import similar
 import steps
 import suggest
+import sweep
 import tables
 import testplan
 import textfind
@@ -80,7 +81,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.69.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.70.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -3647,7 +3648,7 @@ class App(tk.Tk):
                     ans = self._run_claude(pr, mod, game, resume)
                 finally:
                     self.files.tidy()
-            role = ("Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
+            role = ("Großprüfung" if pr.startswith(sweep.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
             u = self._usage
             meta = {"Dauer": f"{time.time() - t0:.0f} s",
