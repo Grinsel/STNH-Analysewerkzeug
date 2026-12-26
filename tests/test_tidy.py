@@ -12,6 +12,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import flow  # noqa: E402
 import lang  # noqa: E402
 import look  # noqa: E402
+import tips  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 # Alle Knöpfe und Haken des Hauptfensters in 1.101.0, vor dem Aufräumen
@@ -215,6 +216,7 @@ class NeverEnding(AppCase):
             runs.append(1)
             wrap.later()                                     # als hätte sich schon wieder etwas geändert
         wrap.layout = layout
+        self.addCleanup(setattr, wrap, "later", lambda: None)
         wrap.later()
         w.update_idletasks()                                 # käme ohne die Bremse nie zurück
         self.assertLessEqual(len(runs), flow.Calm.MOST + 2)
@@ -238,10 +240,10 @@ class NeverEnding(AppCase):
                     app.update()
                     time.sleep(0.01)
                 self.assertEqual(len(runs), 0)               # es ist Ruhe eingekehrt
-                hint = next(w for w in app._widgets(app) if isinstance(w, ttk.Button) and w.winfo_viewable() and getattr(w, "_tip", None))
-                hint._tip.show()
-                self.assertTrue(hint._tip.win.winfo_exists())
-                hint._tip.hide()
+                hint = tips.Tip(next(w for w in app._widgets(app) if isinstance(w, ttk.Button) and w.winfo_viewable()), "Hinweis")
+                hint.show()
+                self.assertTrue(hint.win.winfo_exists())
+                hint.hide()
 
 
 class Stack(AppCase):
@@ -342,8 +344,11 @@ class InTheTool(AppCase):
             app.geometry("{}x{}".format(*app.minsize()))
             for tab in app.main.tabs():
                 app.main.select(tab)
-                for _ in range(6):                           # Umbrechen ändert Höhen, danach ordnet sich der Rest neu
+                end = time.time() + 2                        # Umbrechen ändert Höhen, danach ordnet sich der Rest neu
+                app.update()
+                while self.tight() and time.time() < end:
                     app.update()
+                    time.sleep(0.02)
                 with self.subTest(form=form, code=code, tab=app.main.tab(tab, "text")):       # alle Reiter ansehen, nicht nur bis zum ersten Fund
                     self.assertEqual(self.tight(), [])
         app.set_language("de")

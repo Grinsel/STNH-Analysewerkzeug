@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.106.1",
+  "datum": "26.12.2026",
+  "de": [
+   "Behoben: Nach einem Wechsel von Sprache oder Form konnte das Werkzeug einfrieren, vor allem im Anfänger-Modus."
+  ],
+  "en": [
+   "Fixed: After changing the language or shape the tool could freeze, mostly in beginner mode."
+  ],
+  "fi": [
+   "Korjattu: Kielen tai muodon vaihtamisen jälkeen työkalu saattoi jumittua, varsinkin aloittelijatilassa."
+  ]
+ },
+ {
   "version": "1.106.0",
   "datum": "26.12.2026",
   "de": [
