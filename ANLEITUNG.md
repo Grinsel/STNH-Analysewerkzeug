@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.108.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.109.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -389,12 +389,15 @@ Sicherungen aus `logs\backup`.
 - **Nur neue**: geht ab der zweiten geprüften Mod-Version. Nach jeder neuen Beta also einmal prüfen.
   Ist eine Liste nur wegen dieses Hakens leer, steht das dort, mit dem Knopf **Alle zeigen**. Das gilt auch für Lokalisierung und Log-Fehler.
 - **→ Fall anlegen** macht aus der gewählten Zeile einen Fall mit Codestelle, **CSV-Export** speichert die sichtbaren Zeilen.
-- **🔬 MIDAS – Großprüfung …** sieht einen ganzen Bereich durch: alle **Anführereigenschaften** (rund 1.080), alle **Staatselemente** ohne Ursprünge (rund 300) oder die **Ratsposten**, die zu keinem Staatselement gehören (rund 40). Abgeschaltete werden nur gezählt.
+- **🔬 MIDAS – Großprüfung …** sieht einen ganzen Bereich durch: alle **Anführereigenschaften** (rund 1.080), alle **Staatselemente** ohne Ursprünge (rund 300) oder die **Ratsposten**, die zu keinem Staatselement gehören (rund 40). Abgeschaltete werden nur gezählt. Dazu kommt der Bereich **Verweise in Texten**.
   - **▶ Prüfen, ohne KI** (wenige Sekunden) findet, was sicher ist: Text fehlt, ist auf Deutsch noch Englisch oder zeigt einen Schlüssel; eine Eigenschaft hat keine Wirkung; das Grundgewicht ist
     mindestens dreimal so groß oder klein wie im Grundspiel. Höhere Stufen ohne eigenen Text zählen nicht, sie benutzen den der ersten.
     Bei Staatselementen: Texte, Namen der Modifikatoren im Tooltip, Texte des Ratspostens und Gebäude, die der Text nennt, die es aber nicht gibt oder die abgeschaltet sind.
     Staatselemente ganz ohne Wirkung stehen als **Verdacht** da, denn die Wirkung kann in einem Event oder einer Technologie stecken. Dabei steht, ob es einen Tooltip gibt und ob das Grundspiel eine Wirkung hat.
     Bei Ratsposten dasselbe für Texte, Modifikatoren und Gebäude. Die Posten der Herrscher zählen mit. Posten mit Staatselement stehen bei den Staatselementen.
+  - **Verweise in Texten** kommt ganz ohne KI aus. Texte zeigen oft auf andere Dinge: `['building:building_x']` auf ein Gebäude, `['concept_x']` auf einen Begriff, `$schlüssel$` auf einen anderen Text. Das Werkzeug sieht nach, ob es das Ziel gibt
+    und ob es abgeschaltet ist, und nennt, was vielleicht gemeint war. Eine Zeile ist ein Ziel, auch wenn es in vielen Texten vorkommt. **sicher** sind nur Texte, die STNH selbst geschrieben oder geändert hat und die wohl jemand zu sehen bekommt.
+    **Verdacht** steht bei Texten, die unverändert aus dem Grundspiel stammen oder vermutlich nirgends erscheinen. Platzhalter, die das Spiel selbst füllt, zählen nicht.
   - **🖥 Mit der lokalen KI prüfen** fragt in etwa 100 Häppchen: Passt der Text zur Wirkung? Passt die Wirkung zur Klasse? Widerspricht sich etwas? Lohnt sich die hohe Stufe? Bei Staatselementen etwa 30 Häppchen: Passt der Text zur Wirkung? Gibt es überhaupt eine? Ist es ein Überbleibsel aus Vanilla? Bei Ratsposten 4 Häppchen. Es gilt das Modell aus der oberen Reihe.
     Solange ist das Werkzeug beschäftigt, am besten also über Nacht. Der PC geht dabei nicht von selbst in den Standby. Läuft Stellaris, wartet die Prüfung.
   - Jedes Häppchen wird sofort gespeichert. **⏹ Nach diesem Häppchen anhalten** oder das Fenster schließen, später noch einmal klicken: Es geht beim Rest weiter, auch nach einem Neustart.

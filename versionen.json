@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.109.0",
+  "datum": "26.12.2026",
+  "de": [
+   "MIDAS hat einen neuen Bereich „Verweise in Texten“: Ohne KI sieht das Werkzeug nach, ob Texte auf Dinge zeigen, die es nicht gibt oder die abgeschaltet sind, und nennt, was vielleicht gemeint war."
+  ],
+  "en": [
+   "MIDAS has a new area “References in texts”: Without AI the tool checks whether texts point to things that do not exist or are disabled, and names what may have been meant."
+  ],
+  "fi": [
+   "MIDAKSESSA on uusi alue ”Viittaukset teksteissä”: Työkalu tarkistaa ilman tekoälyä, viittaavatko tekstit asioihin, joita ei ole tai jotka ovat pois käytöstä, ja kertoo, mitä ehkä tarkoitettiin."
+  ]
+ },
+ {
   "version": "1.108.0",
   "datum": "26.12.2026",
   "de": [

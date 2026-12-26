@@ -31,12 +31,13 @@ import councilors
 import lang
 import places
 import report as rp
+import textrefs
 import traits
 import winhelp
 from lang import tr
 from sweepbase import MAYBE, SURE
 
-AREAS = {"traits": traits, "civics": civics, "councilors": councilors}
+AREAS = {"traits": traits, "civics": civics, "councilors": councilors, "texts": textrefs}
 MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
 AUTO = "sweep"                                   # Kennzeichen im gespeicherten Fall
 SAYS = ("bestätigt", "widerlegt", "unklar")      # Urteil von Claude zu einem Verdacht
@@ -424,11 +425,11 @@ class Window(tk.Toplevel):
     def tell_state(self, extra: str = ""):
         st, version, self.extra = self.state_, rp.mod_hash(self.app.version), extra
         done = sum(1 for i in st.items.values())
-        text = [f"{st.total} Einträge geprüft ohne KI, {done} davon auch mit der lokalen KI."] if st.version else ["Noch nichts geprüft."]
+        text = [f"{st.total} Einträge geprüft ohne KI, {done} davon auch mit der lokalen KI." if self.area.CHECKS else f"{st.total} Einträge geprüft ohne KI. Mehr braucht es in diesem Bereich nicht."] if st.version else ["Noch nichts geprüft."]
         if st.version and not st.sure:
             text.append("Ohne KI wurde hier nichts gefunden.")
         if st.version and st.skipped:
-            text.append(f"Abgeschaltet und deshalb nicht geprüft: {st.skipped}.")
+            text.append(tr(getattr(self.area, "SKIPPED", "Abgeschaltet und deshalb nicht geprüft: {}.")).replace("{}", str(st.skipped)))
         if st.version and version and st.version != version:
             text.append(f"Der Stand ist von Mod-Version {st.version}, jetzt gibt es {version}. Neu geprüft wird nur, was sich geändert hat.")
         self.var_state.set("\n".join(text + ([extra] if extra else [])))
@@ -437,8 +438,8 @@ class Window(tk.Toplevel):
     def _look(self):
         if self.winfo_exists():
             busy = self.app._busy
-            for b in (self.btn_sure, self.btn_ai):
-                b.configure(state="disabled" if busy else "normal")
+            self.btn_sure.configure(state="disabled" if busy else "normal")
+            self.btn_ai.configure(state="disabled" if busy or not self.area.CHECKS else "normal")
             self.cmb_area.configure(state="disabled" if busy else "readonly")
             self.btn_stop.configure(state="normal" if self.running and not self.stop else "disabled")
             self.after(300, self._look)

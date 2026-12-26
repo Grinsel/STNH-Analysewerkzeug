@@ -7646,5 +7646,69 @@
  "In „Meldungen“ zeigt sie der Knopf rechts über der Tabelle.": {
   "en": "In “Messages” the button at the top right of the table shows them.",
   "fi": "Kohdassa ”Viestit” ne näyttää taulukon yläpuolella oikealla oleva painike."
+ },
+ "Verweise in Texten": {
+  "en": "References in texts",
+  "fi": "Viittaukset teksteissä"
+ },
+ "Gibt es nicht": {
+  "en": "Does not exist",
+  "fi": "Ei ole olemassa"
+ },
+ "Abgeschaltet": {
+  "en": "Disabled",
+  "fi": "Pois käytöstä"
+ },
+ "Text fehlt": {
+  "en": "Text missing",
+  "fi": "Teksti puuttuu"
+ },
+ "Auf Deutsch falsch": {
+  "en": "Wrong in German",
+  "fi": "Väärin saksaksi"
+ },
+ "Der Text verweist auf {}, das gibt es nicht": {
+  "en": "The text links to {}, which does not exist",
+  "fi": "Teksti viittaa kohteeseen {}, jota ei ole"
+ },
+ "Der Text verweist auf {}, das ist abgeschaltet (always = no)": {
+  "en": "The text links to {}, which is disabled (always = no)",
+  "fi": "Teksti viittaa kohteeseen {}, joka on pois käytöstä (always = no)"
+ },
+ "Gemeint ist vielleicht {}": {
+  "en": "Maybe {} is meant",
+  "fi": "Ehkä tarkoitetaan {}"
+ },
+ "Der Text ist unverändert aus dem Grundspiel": {
+  "en": "The text is unchanged from the base game",
+  "fi": "Teksti on muuttamaton peruspelistä"
+ },
+ "Vermutlich ist er nirgends zu sehen": {
+  "en": "It is probably never shown",
+  "fi": "Se ei luultavasti näy missään"
+ },
+ "Auf Deutsch steht ${}$, auf Englisch ${}$": {
+  "en": "German has ${}$, English has ${}$",
+  "fi": "Saksaksi ${}$, englanniksi ${}$"
+ },
+ "${}$ gibt es nicht": {
+  "en": "${}$ does not exist",
+  "fi": "${}$ ei ole olemassa"
+ },
+ "Der Text bindet ${}$ ein, das gibt es nicht": {
+  "en": "The text embeds ${}$, which does not exist",
+  "fi": "Teksti sisältää ${}$, jota ei ole"
+ },
+ "Im Spiel fehlt die Stelle oder zeigt den Schlüssel": {
+  "en": "In the game that part is missing or shows the key",
+  "fi": "Pelissä kohta puuttuu tai näyttää avaimen"
+ },
+ "{} Einträge geprüft ohne KI. Mehr braucht es in diesem Bereich nicht.": {
+  "en": "{} entries checked without AI. This area needs nothing more.",
+  "fi": "{} kohtaa tarkistettu ilman tekoälyä. Tämä alue ei tarvitse muuta."
+ },
+ "Verweise, die sich nicht prüfen lassen, weil ihre Art unbekannt ist oder erst das Spiel sie einsetzt: {}.": {
+  "en": "References that cannot be checked because their type is unknown or only the game fills them in: {}.",
+  "fi": "Viittaukset, joita ei voi tarkistaa, koska niiden laji on tuntematon tai vasta peli täyttää ne: {}."
  }
 }
