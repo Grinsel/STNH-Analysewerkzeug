@@ -278,6 +278,7 @@ class Look:
         s.configure("TPanedwindow", background=p["bg"])
         s.configure("Grip.TFrame", background=p["border"])
         app.column.canvas.configure(bg=p["bg"])
+        app.report_page.scroll.canvas.configure(bg=p["bg"])
         s.configure("Sash", sashthickness=int(6 * app.scale), gripcount=0, background=p["border"])
         for orient in ("Vertical", "Horizontal"):
             s.configure(f"{orient}.TScrollbar", background=p["button"], troughcolor=p["bg"],
