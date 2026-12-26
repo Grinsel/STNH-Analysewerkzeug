@@ -39,6 +39,7 @@ import aftergame
 import auditpage
 import beginner
 import benchpage
+import brand
 import bugsearch
 import casefiles
 import caseflow
@@ -94,7 +95,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.106.5"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.107.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -126,6 +127,7 @@ DEFAULTS = {
     "claude_timeout_complex_s": 1800,   # Haken „Komplexes Thema“
     "theme": "black",            # Farbe und Form, siehe look.py
     "form": "classic",
+    "icon": "cross",             # Zeichen der Fenster, siehe brand.py
     "lang": "de",                # Oberfläche: de, en (britisch), fi
 }
 
@@ -470,7 +472,8 @@ class App(tk.Tk):
         self._unchecked = ""                                 # Meldung, wenn Claude nicht mehr prüfen konnte, weil das Kontingent leer ist
         self._paid = False                                   # hat der Tester der laufenden Anfrage zugestimmt?
         self._ai_verdict = self._ai_session = ""            # Urteil und Sitzung dieser Anfrage; in den Fall kommen sie erst am Ende
-        self.title(f"STNH Werkzeug {VERSION} – Lokalisierung & Fehlersuche")
+        self.title(f"A.R.G.U.S. {VERSION} – Lokalisierung & Fehlersuche")
+        brand.dress(self, brand.chosen(self.cfg), every=True)
         self.scale = self.winfo_fpixels("1i") / 96.0
         widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
@@ -796,6 +799,12 @@ class App(tk.Tk):
                 ctypes.windll.dwmapi.DwmSetWindowAttribute(hwnd, attr, ctypes.byref(val), ctypes.sizeof(val))
         except (AttributeError, OSError):
             pass
+
+    def set_icon(self, which: str):
+        self.cfg["icon"] = which
+        save_config(self.cfg)
+        brand.dress(self, brand.chosen(self.cfg), every=True)
+        self.header.draw()
 
     def set_theme(self, name: str = "", form: str = ""):
         """Farbe, Form oder beides."""
@@ -4223,6 +4232,7 @@ class App(tk.Tk):
 
 
 def main():
+    brand.own_place()
     if sys.platform == "win32":
         try:
             import ctypes
@@ -4243,7 +4253,7 @@ def main():
     except Exception as exc:  # noqa: BLE001 – ohne Konsole verschwände das Werkzeug sonst ohne ein Wort
         errors.error("", trace(exc))
         try:
-            messagebox.showerror("STNH Werkzeug", f"Das Werkzeug musste beendet werden: {exc}\n\nDetails in debug\\fehler.log")
+            messagebox.showerror(brand.NAME, f"Das Werkzeug musste beendet werden: {exc}\n\nDetails in debug\\fehler.log")
         except tk.TclError:
             pass
     finally:

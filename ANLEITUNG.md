@@ -1,6 +1,6 @@
-# STNH Werkzeug – Anleitung
+# A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.106.5 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.107.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -9,6 +9,9 @@ Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korre
 Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
 
 ---
+
+Das Werkzeug heißt **A.R.G.U.S.** (Automated Report Generator & Unified Scanner), seine Großprüfung **MIDAS** (Mod Issue Detection & Analysis System). Ordner, Einstellungen, Fälle und Startdatei heißen weiter wie bisher.
+Unter **⚙ Einstellungen** wählst du das **Icon** (Fadenkreuz oder Ring). **🔗 Verknüpfung auf dem Desktop anlegen** legt eine mit diesem Icon an, sie startet dasselbe wie `Starten.bat`. Nach einem Wechsel des Icons noch einmal klicken, dann bekommt sie das neue.
 
 ## 1. Start
 
@@ -386,7 +389,7 @@ Sicherungen aus `logs\backup`.
 - **Nur neue**: geht ab der zweiten geprüften Mod-Version. Nach jeder neuen Beta also einmal prüfen.
   Ist eine Liste nur wegen dieses Hakens leer, steht das dort, mit dem Knopf **Alle zeigen**. Das gilt auch für Lokalisierung und Log-Fehler.
 - **→ Fall anlegen** macht aus der gewählten Zeile einen Fall mit Codestelle, **CSV-Export** speichert die sichtbaren Zeilen.
-- **🔬 Großprüfung …** sieht einen ganzen Bereich durch: alle **Anführereigenschaften** (rund 1.080), alle **Staatselemente** ohne Ursprünge (rund 300) oder die **Ratsposten**, die zu keinem Staatselement gehören (rund 40). Abgeschaltete werden nur gezählt.
+- **🔬 MIDAS – Großprüfung …** sieht einen ganzen Bereich durch: alle **Anführereigenschaften** (rund 1.080), alle **Staatselemente** ohne Ursprünge (rund 300) oder die **Ratsposten**, die zu keinem Staatselement gehören (rund 40). Abgeschaltete werden nur gezählt.
   - **▶ Prüfen, ohne KI** (wenige Sekunden) findet, was sicher ist: Text fehlt, ist auf Deutsch noch Englisch oder zeigt einen Schlüssel; eine Eigenschaft hat keine Wirkung; das Grundgewicht ist
     mindestens dreimal so groß oder klein wie im Grundspiel. Höhere Stufen ohne eigenen Text zählen nicht, sie benutzen den der ersten.
     Bei Staatselementen: Texte, Namen der Modifikatoren im Tooltip, Texte des Ratspostens und Gebäude, die der Text nennt, die es aber nicht gibt oder die abgeschaltet sind.

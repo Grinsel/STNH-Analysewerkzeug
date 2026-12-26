@@ -23,6 +23,7 @@ import time
 from pathlib import Path
 
 import bluescreen
+import brand
 import cases as cs
 
 HANG = 15.0
@@ -176,7 +177,7 @@ def clean(text: str, app_dir: Path) -> str:
 
 def build(app_dir: Path, version: str, system: str, tk_version: str, history: str = "") -> str:
     debug = Path(app_dir) / "debug"
-    out = [f"STNH Werkzeug {version} – Absturzbericht vom {now()}",
+    out = [f"{brand.NAME} {version} – Absturzbericht vom {now()}",
            f"System: {system or 'unbekannt'} · Python {platform.python_version()} ({platform.architecture()[0]}) · Tk {tk_version}"]
     for title, name in LOGS:
         out.append(f"{SECTION}{title} (die letzten, neueste unten)\n{last_entries(debug / name) or 'keine'}")

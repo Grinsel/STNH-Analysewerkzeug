@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from tkinter import messagebox, ttk
 
+import brand
 import cases as cs
 import civics
 import costs
@@ -337,7 +338,8 @@ class Window(tk.Toplevel):
         super().__init__(app)
         self.app, self.found, self.world = app, [], None
         self.stop = False
-        self.title("Großprüfung")
+        self.title("MIDAS – Großprüfung")
+        brand.dress(self, "midas")
         s = app.scale
         places.remember(app, self, "sweep", (int(1280 * s), int(720 * s)))
         self.minsize(int(860 * s), int(460 * s))

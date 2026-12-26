@@ -140,7 +140,7 @@ BEFORE = [
     "🔁 Ähnliche Fehler suchen",
     "🔎  Im Mod suchen",
     "🔎  Suchen",
-    "🔬 Großprüfung …",
+    "🔬 MIDAS – Großprüfung …",
     "🖥  Lokal analysieren",
     "🖥 Lokal übersetzen",
     "🖼 Bilder prüfen",

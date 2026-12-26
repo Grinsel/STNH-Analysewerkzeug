@@ -123,7 +123,7 @@ class Crash(unittest.TestCase):
         shown = "Ich habe nur gescannt.\n" + build()
         (self.debug / "fehler.log").unlink()
         text = crash.refresh(shown, build())
-        self.assertTrue(text.startswith("Ich habe nur gescannt.\nSTNH Werkzeug 1"))
+        self.assertTrue(text.startswith("Ich habe nur gescannt.\nARGUS 1"))
         self.assertNotIn("alter Fehler", text)
         self.assertEqual(text.count("#####"), 3)
 

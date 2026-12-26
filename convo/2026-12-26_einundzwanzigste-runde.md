@@ -1,7 +1,7 @@
 # Einundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tests nachgebessert: 1.106.5.
+Ergebnis: Tests nachgebessert: 1.106.5. Name ARGUS (G114) ist 1.107.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -194,3 +194,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 
 
 **Tests, 1.106.5:** Beide Kleinigkeiten sind behoben, Einzelheiten in `2026-12-26_nachpruefung-1.106.4.md`.
+
+**G114 · Name ARGUS, 1.107.0**
+
+- Alles dazu steht in `brand.py`, die Bilder liegen im neuen Ordner `icons`.
+- **Name:** Fenstertitel und Kopfzeile A.R.G.U.S., im Fließtext ARGUS. Die Großprüfung heißt „MIDAS – Großprüfung“, `sweep.MARK` ist unverändert.
+- **Langformen und Gruß:** ⚙ Einstellungen, „ℹ Über ARGUS“.
+- **Icon:** „Fadenkreuz“ oder „Ring“ mit Vorschau, wirkt sofort und gilt für alle Fenster. Die Großprüfung hat ihr eigenes.
+- **Taskleiste:** Das Werkzeug meldet sich bei Windows mit eigener Kennung an (`STNH.ARGUS`). Mit eigenen Augen gesehen habe ich es nicht, weil auf Grinsels Rechner keine Fenster-Tests laufen. **Bitte kurz ansehen**, auch das Icon in der Kopfzeile bei „Rund“.
+- **Verknüpfung:** Sie heißt „ARGUS (STNH)“. Das Anlegen habe ich unter Windows in einem Testordner ausprobiert. Nach einem Wechsel des Icons noch einmal klicken.

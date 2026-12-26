@@ -1,7 +1,7 @@
 {
- "STNH Werkzeug {} – Lokalisierung & Fehlersuche": {
-  "en": "STNH Tool {} – localisation & bug hunting",
-  "fi": "STNH-työkalu {} – lokalisointi ja vianetsintä"
+ "A.R.G.U.S. {} – Lokalisierung & Fehlersuche": {
+  "en": "A.R.G.U.S. {} – localisation & bug hunting",
+  "fi": "A.R.G.U.S. {} – lokalisointi ja vianetsintä"
  },
  "Versionsgeschichte": {
   "en": "Version history",
@@ -5671,13 +5671,17 @@
   "en": "Base weight {}, {} in the base game ({} instead of {})",
   "fi": "Peruspaino {}, peruspelissä {} ({} eikä {})"
  },
- "🔬 Großprüfung …": {
-  "en": "🔬 Full check …",
-  "fi": "🔬 Laaja tarkistus …"
+ "🔬 MIDAS – Großprüfung …": {
+  "en": "🔬 MIDAS – Full check …",
+  "fi": "🔬 MIDAS – Laaja tarkistus …"
  },
  "Großprüfung": {
   "en": "Full check",
   "fi": "Laaja tarkistus"
+ },
+ "MIDAS – Großprüfung": {
+  "en": "MIDAS – Full check",
+  "fi": "MIDAS – Laaja tarkistus"
  },
  "Anführereigenschaften": {
   "en": "Leader traits",
@@ -7566,5 +7570,53 @@
  "Bitte vor dem Senden prüfen: Dein Benutzername steht noch in {}.\n\nEs kann auch ein gewöhnliches Wort sein. Das Werkzeug ändert diese Dateien nicht.": {
   "en": "Please check before sending: Your user name is still in {}.\n\nIt may also be an ordinary word. The tool does not change these files.",
   "fi": "Tarkista ennen lähettämistä: Käyttäjänimesi on vielä tiedostoissa {}.\n\nSe voi olla myös tavallinen sana. Työkalu ei muuta näitä tiedostoja."
+ },
+ "Icon": {
+  "en": "Icon",
+  "fi": "Kuvake"
+ },
+ "Fadenkreuz": {
+  "en": "Crosshair",
+  "fi": "Tähtäin"
+ },
+ "Ring": {
+  "en": "Ring",
+  "fi": "Rengas"
+ },
+ "ℹ Über ARGUS": {
+  "en": "ℹ About ARGUS",
+  "fi": "ℹ Tietoja ARGUKSESTA"
+ },
+ "Über ARGUS": {
+  "en": "About ARGUS",
+  "fi": "Tietoja ARGUKSESTA"
+ },
+ "🔗 Verknüpfung auf dem Desktop anlegen": {
+  "en": "🔗 Create desktop shortcut",
+  "fi": "🔗 Luo pikakuvake työpöydälle"
+ },
+ "Verknüpfung wird angelegt …": {
+  "en": "Creating shortcut …",
+  "fi": "Luodaan pikakuvaketta …"
+ },
+ "Angelegt: {}": {
+  "en": "Created: {}",
+  "fi": "Luotu: {}"
+ },
+ "Die Verknüpfung ließ sich nicht anlegen: {}": {
+  "en": "The shortcut could not be created: {}",
+  "fi": "Pikakuvaketta ei voitu luoda: {}"
+ },
+ "das ganze Werkzeug": {
+  "en": "the whole tool",
+  "fi": "koko työkalu"
+ },
+ "die Großprüfung": {
+  "en": "the full check",
+  "fi": "laaja tarkistus"
+ },
+ "bester Beta-Tester 🖖": {
+  "en": "best beta tester 🖖",
+  "fi": "paras beetatestaaja 🖖"
  }
 }

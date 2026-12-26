@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.107.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Das Werkzeug heißt jetzt A.R.G.U.S. (Automated Report Generator & Unified Scanner), die Großprüfung MIDAS. Ordner, Fälle und Einstellungen bleiben, wie sie sind.",
+   "Neu unter ⚙ Einstellungen: ein Icon zur Auswahl (Fadenkreuz oder Ring) und ein Knopf, der eine Verknüpfung auf dem Desktop anlegt."
+  ],
+  "en": [
+   "The tool is now called A.R.G.U.S. (Automated Report Generator & Unified Scanner), the full check MIDAS. Folders, cases and settings stay as they are.",
+   "New under ⚙ Settings: a choice of icons (crosshair or ring) and a button that creates a desktop shortcut."
+  ],
+  "fi": [
+   "Työkalun nimi on nyt A.R.G.U.S. (Automated Report Generator & Unified Scanner), laajan tarkistuksen MIDAS. Kansiot, tapaukset ja asetukset pysyvät ennallaan.",
+   "Uutta kohdassa ⚙ Asetukset: valittava kuvake (tähtäin tai rengas) ja painike, joka luo pikakuvakkeen työpöydälle."
+  ]
+ },
+ {
   "version": "1.106.5",
   "datum": "26.12.2026",
   "de": [
