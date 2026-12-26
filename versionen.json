@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.114.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Behoben: Einige Fenster hatten im dunklen Design eine weiße Titelleiste.",
+   "Behoben: Bei Auswahlpunkten sah der gewählte leer aus und der andere gefüllt. Jetzt ist es richtig herum, und die Punkte sind größer."
+  ],
+  "en": [
+   "Fixed: Some windows had a white title bar in dark designs.",
+   "Fixed: With radio buttons the chosen one looked empty and the other one filled. Now it is the right way round, and the dots are larger."
+  ],
+  "fi": [
+   "Korjattu: Joillakin ikkunoilla oli tummassa ulkoasussa valkoinen otsikkopalkki.",
+   "Korjattu: Valintanapeissa valittu näytti tyhjältä ja toinen täytetyltä. Nyt ne ovat oikein päin, ja pisteet ovat suurempia."
+  ]
+ },
+ {
   "version": "1.114.0",
   "datum": "26.12.2026",
   "de": [

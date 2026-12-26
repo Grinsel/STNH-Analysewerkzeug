@@ -13,10 +13,15 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Aufträge der einundzwanzigsten Runde, Einzelheiten in `2026-12-26_einundzwanzigste-runde.md`. G100 steht in `2026-12-26_neunzehnte-runde.md`.
+Aufträge der zweiundzwanzigsten Runde, Einzelheiten in `2026-12-27_zweiundzwanzigste-runde.md`. G110 steht in `2026-12-26_einundzwanzigste-runde.md`.
 
 | Punkt | Was | Stand |
 |---|---|---|
+| G118 | Verlauf mit dem Entwickler, mit Art der Nachricht und Status | beauftragt |
+| G116 | Icons scharf, mit Fadenkreuz | beauftragt |
+| G117 | Einstellungen nach Bereichen sortieren | beauftragt |
+| G120 | Nebenbefund als eigener Fall | beauftragt |
+| G121 | „Meldungen“ sieht selbst nach neuen Fällen | beauftragt |
 | G110 | Aus dem Werkzeug ins Berichte-Repo melden | wartet auf die GitHub-App von Spock |
 
 ### Später
@@ -191,6 +196,7 @@ Aufträge der einundzwanzigsten Runde, Einzelheiten in `2026-12-26_einundzwanzig
 | G100 | Testpläne der Entwickler direkt aus dem Berichte-Repo holen (`online.py`) | 1.112.0 |
 | G112 | Fall aus dem Berichte-Repo holen oder einen vorhandenen ergänzen (`pullcase.py`) | 1.113.0 |
 | G115 | Kurze Anleitung: So legt eine KI einen Fall an (`FAELLE_FUER_KI.md`) | 1.114.0 |
+| G119 | Dunkle Titelleiste in allen Fenstern, Auswahlpunkte richtig herum gefüllt | 1.114.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

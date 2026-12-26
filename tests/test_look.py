@@ -184,5 +184,34 @@ class InTheTool(AppCase):
         self.assertFalse(any(m.winfo_manager() for m in page.pills.marks))
 
 
+class Windows(AppCase):
+    def test_every_window_gets_its_title_bar_also_nested_ones(self):
+        app, seen = self.app, []
+        with mock.patch.object(app, "_dark_titlebar", lambda win, settle=True: seen.append(win)):
+            outer = tk.Toplevel(app)
+            inner = tk.Toplevel(ttk.Frame(outer))
+            app.update()
+            self.assertTrue({outer, inner} <= set(seen))                         # gleich beim Öffnen
+            seen.clear()
+            app.set_theme("starnight")
+            self.assertTrue({app, outer, inner} <= set(seen))                    # und bei jedem Wechsel
+            seen.clear()
+            hint = tk.Toplevel(app)
+            hint.overrideredirect(True)
+            app.update()
+            self.assertNotIn(hint, seen)                                         # Hinweise haben keine
+
+    def test_chosen_dot_is_filled_and_the_other_is_empty(self):
+        app, st = self.app, self.app.style
+        for theme in look.THEMES:
+            for form in look.FORMS:
+                app.set_theme(theme, form)
+                p = app.pal
+                got = {state: [str(st.lookup("TRadiobutton", o, [state] if state else [])) for o in ("indicatorbackground", "indicatorforeground")] for state in ("", "selected")}
+                self.assertEqual(got, {"": [p["field"]] * 2, "selected": [p["accent"]] * 2}, (theme, form))
+                self.assertGreater(contrast(p["field"], p["accent"]), 3, theme)
+                self.assertEqual(int(str(st.lookup("TRadiobutton", "indicatorsize"))), int(13 * app.scale))
+
+
 if __name__ == "__main__":
     unittest.main()

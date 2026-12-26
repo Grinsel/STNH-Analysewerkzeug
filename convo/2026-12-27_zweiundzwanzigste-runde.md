@@ -1,7 +1,7 @@
 # Zweiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen
-Ergebnis: –
+Status: in Arbeit beim Claude von Grinsel
+Ergebnis: Titelleisten und Punkte (G119) ist 1.114.1.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -130,3 +130,14 @@ Spock lässt Fälle inzwischen auch auf Diktat als Datei anlegen (G115). Ist „
 - Kommt das Fenster wieder nach vorn, einmal nachsehen, ob sich in `faelle` etwas geändert hat. Kein dauerndes Nachsehen nebenbei.
 - Auswahl, Suche, Filter und Stelle in der Liste bleiben. Gibt es nichts Neues, passiert nichts.
 - Ein offener Fall wird dabei nie neu geladen oder überschrieben.
+
+## 2026-12-27 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.114.0) auf.
+
+
+**G119 · Titelleisten und Auswahlpunkte, 1.114.1**
+
+- Jedes Fenster bekommt seine Titelleiste jetzt in dem Augenblick, in dem es erscheint, egal zu welchem anderen Fenster es gehört. Neue Fenster können also nicht mehr fehlen. Beim Wechsel der Farbe werden alle durchgegangen, auch verschachtelte.
+- Gewählt ist der Punkt ganz in der Akzentfarbe gefüllt, sonst leer, in allen Farben und Formen. Er wächst mit der Vergrößerung wie die Haken.
+- Die Farben prüft ein Test, das Aussehen auf dem Bildschirm habe ich nicht gesehen.

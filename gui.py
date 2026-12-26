@@ -96,7 +96,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.114.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.114.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -476,6 +476,7 @@ class App(tk.Tk):
         self._ai_verdict = self._ai_session = ""            # Urteil und Sitzung dieser Anfrage; in den Fall kommen sie erst am Ende
         self.title(f"A.R.G.U.S. {VERSION} – Lokalisierung & Fehlersuche")
         brand.dress(self, brand.chosen(self.cfg), every=True)
+        self.bind_class("Toplevel", "<Map>", self._new_window, add="+")
         self.scale = self.winfo_fpixels("1i") / 96.0
         widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
@@ -776,7 +777,7 @@ class App(tk.Tk):
             if isinstance(w, ttk.Combobox) and self.tk.eval(f"winfo exists {w}.popdown.f.l") == "1":
                 self.tk.call(f"{w}.popdown.f.l", "configure", "-background", p["field"], "-foreground", p["fg"],
                              "-selectbackground", p["sel"], "-selectforeground", p["selfg"])
-        for win in [self] + [w for w in self.winfo_children() if isinstance(w, tk.Toplevel)]:
+        for win in self.windows():
             self._dark_titlebar(win)
         self._on_engines(getattr(self, "_engines", ([], False)))
 
@@ -791,12 +792,22 @@ class App(tk.Tk):
             yield c
             yield from cls._widgets(c)
 
-    def _dark_titlebar(self, win):
+    def windows(self) -> list:
+        """Alle Fenster, auch die, die zu einem anderen Fenster gehören."""
+        return [self] + [w for w in self._widgets(self) if isinstance(w, tk.Toplevel)]
+
+    def _new_window(self, e):
+        """Jedes Fenster, sobald es erscheint. So kann kein neues vergessen werden."""
+        if isinstance(e.widget, tk.Toplevel) and not e.widget.wm_overrideredirect():
+            self._dark_titlebar(e.widget, False)
+
+    def _dark_titlebar(self, win, settle: bool = True):
         if sys.platform != "win32":
             return
         try:
             import ctypes
-            win.update_idletasks()
+            if settle:
+                win.update_idletasks()
             hwnd = ctypes.windll.user32.GetParent(win.winfo_id())
             val = ctypes.c_int(1 if self.dark else 0)
             for attr in (20, 19):  # DWMWA_USE_IMMERSIVE_DARK_MODE (neu/alt)

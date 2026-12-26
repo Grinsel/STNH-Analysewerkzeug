@@ -258,6 +258,11 @@ class Look:
                     indicatorforeground=p["fg"], indicatorsize=int(13 * app.scale))
         s.map("TCheckbutton", background=[("active", p["bg"])],
               indicatorbackground=[("selected", p["sel"]), ("active", p["active"])])
+        # Gewählt ist ganz gefüllt, nicht gewählt ist leer. Ohne eigene Farben nähme „clam“ Weiß für den leeren, im Dunkeln sähe es genau falsch herum aus
+        s.configure("TRadiobutton", background=p["bg"], foreground=p["fg"], indicatorbackground=p["field"], indicatorforeground=p["field"], indicatorsize=int(13 * app.scale),
+                    upperbordercolor=p["muted"], lowerbordercolor=p["muted"])
+        s.map("TRadiobutton", background=[("active", p["bg"])], foreground=[("disabled", p["muted"])],
+              indicatorbackground=[("selected", p["accent"]), ("active", p["active"])], indicatorforeground=[("selected", p["accent"]), ("active", p["active"])])
         s.configure("TEntry", fieldbackground=p["field"], foreground=p["fg"], insertcolor=p["fg"])
         s.configure("TCombobox", fieldbackground=p["field"], foreground=p["fg"], background=p["button"],
                     arrowcolor=p["fg"])
