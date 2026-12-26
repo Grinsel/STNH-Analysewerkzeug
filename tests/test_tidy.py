@@ -246,6 +246,42 @@ class NeverEnding(AppCase):
                 hint.hide()
 
 
+    def test_rows_that_were_hidden_while_everything_changed(self):
+        """Wie ein Rollbereich auf einem verdeckten Reiter."""
+        w = tk.Toplevel(self.app)
+        w.geometry("260x300")
+        book = ttk.Notebook(w)
+        book.pack(fill="both", expand=True)
+        page = ttk.Frame(book)
+        book.add(page, text="a")
+        book.add(ttk.Frame(book), text="b")
+        roll = flow.Scroll(page)
+        roll.pack(fill="both", expand=True)
+        fr = ttk.Frame(roll.body)
+        fr.pack(fill="x")
+        buttons = [ttk.Button(fr, text=f"Kurz {n}") for n in range(3)]
+        for b in buttons:
+            b.pack(side="left")
+        flow.Wrap(fr)
+
+        def settle():
+            end = time.time() + 0.4
+            while time.time() < end:
+                w.update()
+                time.sleep(0.01)
+        settle()
+        book.select(1)
+        settle()
+        for b in buttons:
+            b.configure(text="Ein ziemlich langer Knopf")
+        flow.renew(w)
+        settle()
+        book.select(0)
+        settle()
+        self.assertEqual(len({b.winfo_y() for b in buttons}), 3)
+        self.assertTrue(all(b.winfo_width() >= b.winfo_reqwidth() and b.winfo_y() + b.winfo_height() <= fr.winfo_height() for b in buttons))
+
+
 class Stack(AppCase):
     def test_only_what_grows_gives_way(self):
         w = tk.Toplevel(self.app)
@@ -286,6 +322,17 @@ class Scroll(AppCase):
         size("300x120")
         self.assertTrue(s.scrolls())
         self.assertGreaterEqual(s.body.winfo_height(), s.body.winfo_reqheight())
+        size("300x900")
+        more = [ttk.Entry(s.body) for _ in range(60)]        # wächst, während das Fenster gleich bleibt
+        for x in more:
+            x.pack(fill="x")
+        size("300x900")
+        self.assertTrue(s.scrolls())
+        self.assertGreaterEqual(s.body.winfo_height(), s.body.winfo_reqheight())
+        self.assertTrue(more[-1].winfo_ismapped())
+        for x in more:
+            x.destroy()
+        size("300x120")
         s._focus(mock.Mock(widget=rows[-1]))
         w.update()
         self.assertLessEqual(rows[-1].winfo_rooty() + rows[-1].winfo_height(), s.canvas.winfo_rooty() + s.canvas.winfo_height() + 1)
@@ -350,7 +397,8 @@ class InTheTool(AppCase):
                     app.update()
                     time.sleep(0.02)
                 with self.subTest(form=form, code=code, tab=app.main.tab(tab, "text")):       # alle Reiter ansehen, nicht nur bis zum ersten Fund
-                    self.assertEqual(self.tight(), [])
+                    waits = [str(w.row)[-40:] for w in flow.Hidden.of(app).rows if w.row.winfo_viewable()]
+                    self.assertEqual((self.tight(), waits), ([], []))
         app.set_language("de")
 
     def test_cancel_only_while_something_runs(self):

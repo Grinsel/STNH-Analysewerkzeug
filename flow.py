@@ -98,6 +98,38 @@ class Flow(Calm, ttk.Frame):
             self.configure(height=high)
 
 
+class Hidden:
+    """Verdeckte Reihen eines Fensters, die noch rechnen müssen. Wird irgendetwas im Fenster sichtbar, sieht es nach, welche jetzt an der Reihe sind.
+    Die Reihe selbst erfährt davon nicht immer: In einem Rollbereich auf einem verdeckten Reiter bleibt sie für Tk die ganze Zeit eingeblendet."""
+
+    def __init__(self, top: tk.Misc):
+        self.top, self.rows, self.job = top, set(), None
+        top.bind("<Map>", lambda e: self.soon(), add="+")    # kommt auch für alles, was darin liegt
+
+    @classmethod
+    def of(cls, w: tk.Misc) -> "Hidden":
+        top = w.winfo_toplevel()
+        if not hasattr(top, "hidden_rows"):
+            top.hidden_rows = cls(top)
+        return top.hidden_rows
+
+    def soon(self) -> None:
+        if self.rows and self.job is None:
+            self.job = self.top.after_idle(self.look)
+
+    def look(self) -> None:
+        self.job = None
+        for wrap in list(self.rows):
+            try:
+                seen = wrap.row.winfo_viewable()
+            except tk.TclError:                              # gibt es nicht mehr
+                self.rows.discard(wrap)
+                continue
+            if seen:
+                self.rows.discard(wrap)
+                wrap.later()
+
+
 class Wrap(Calm):
     """Eine gewöhnliche Reihe (pack, links und rechts), die umbricht, sobald sie zu schmal wird. Solange alles passt, rührt sie nichts an."""
     SIMPLE = (ttk.Button, ttk.Label, ttk.Checkbutton, ttk.Combobox, ttk.Entry, ttk.Menubutton, ttk.Progressbar)
@@ -107,7 +139,6 @@ class Wrap(Calm):
         self.items: list[tuple[tk.Widget, dict]] = []        # nur im Umbruch belegt: was wie gepackt war
         self._job, self._seen = None, set()
         row.bind("<Configure>", lambda e: self.later(), add="+")
-        row.bind("<Map>", lambda e: self.later(), add="+")
         row.wrap = self
         self.later()
 
@@ -146,6 +177,7 @@ class Wrap(Calm):
         row = self.row
         try:
             if not row.winfo_viewable():                     # vorher steht die Breite nicht fest: Inhalt und Reihe schöben sich gegenseitig hin und her
+                Hidden.of(row).rows.add(self)
                 return
             pad = [int(str(x)) for x in row.tk.splitlist(row.cget("padding"))] or [0]
             left_, top, right_, bottom = (pad * 4)[:4] if len(pad) != 3 else (*pad, pad[1])
@@ -209,10 +241,14 @@ class Scroll(Calm, ttk.Frame):
         self.bar = ttk.Scrollbar(self, orient="vertical", command=self.canvas.yview)
         self.canvas.configure(yscrollcommand=self.bar.set)
         self.canvas.pack(side="left", fill="both", expand=True)
-        self.body = ttk.Frame(self.canvas, padding=padding)
-        self.item = self.canvas.create_window(0, 0, anchor="nw", window=self.body)
+        # Die Hülle ist so hoch wie der Inhalt, wenigstens so hoch wie der Platz. Das führt Tk selbst nach und meldet es, wenn der Inhalt später wächst
+        self.hull = ttk.Frame(self.canvas)
+        self.hull.columnconfigure(0, weight=1)
+        self.body = ttk.Frame(self.hull, padding=padding)
+        self.body.grid(row=0, column=0, sticky="nsew")
+        self.item = self.canvas.create_window(0, 0, anchor="nw", window=self.hull)
         self._job = self._last = self._want = None
-        for w in (self.canvas, self.body):
+        for w in (self.canvas, self.hull, self.body):
             w.bind("<Configure>", lambda e: self.later(), add="+")
         top = self.winfo_toplevel()
         for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
@@ -231,7 +267,8 @@ class Scroll(Calm, ttk.Frame):
         if wide <= 1 or (wide, high, need) == self._last:
             return
         self._last = wide, high, need
-        self.canvas.itemconfigure(self.item, width=wide, height=max(high, need))
+        self.hull.rowconfigure(0, weight=1, minsize=high)
+        self.canvas.itemconfigure(self.item, width=wide)
         self.canvas.configure(scrollregion=(0, 0, wide, max(high, need)))
         if need > high and not self.scrolls():
             self.bar.pack(side="right", fill="y", before=self.canvas)
