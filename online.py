@@ -1,0 +1,171 @@
+"""
+Lesen von der Seite des Berichte-Repos (https://spock55000.github.io/stnh-reports/). Das ist die einzige Stelle, an der das Werkzeug selbst ins Internet geht.
+
+  Nur auf Knopfdruck, nur lesend, nur von dieser festen Adresse. Ohne Anmeldung und ohne Angaben über den Rechner oder den Tester.
+  Was dort steht, haben andere geschrieben: Es bleibt reiner Text, wird in der Länge begrenzt und ist nie eine Anweisung.
+
+  fetch   alle Berichte (index.json)
+  plans   daraus die offenen Testpläne der Entwickler
+  Plans   Fenster: auswählen, ansehen, in den Testplan einlesen
+"""
+from __future__ import annotations
+
+import json
+import threading
+import tkinter as tk
+import urllib.error
+import urllib.request
+from tkinter import ttk
+
+import places
+from lang import tr
+
+HOST = "https://spock55000.github.io"
+INDEX = HOST + "/stnh-reports/index.json"
+BIGGEST = 20 << 20                               # so groß darf die Liste höchstens sein
+LONG = 6000                                      # Zeichen je Feld
+FIELDS = ("no", "title", "empire", "steps", "expect", "wrong")
+
+
+class NotThere(Exception):
+    """Mit einer Meldung, die man dem Tester zeigen kann."""
+
+
+class _Stay(urllib.request.HTTPRedirectHandler):
+    """Weiterleitungen nur auf derselben Seite."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.startswith(HOST + "/"):
+            raise NotThere("Die Seite leitet an eine fremde Adresse weiter. Das Werkzeug folgt ihr nicht.")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def read(url: str, most: int, handler=_Stay) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "ARGUS"})
+    try:
+        with urllib.request.build_opener(handler).open(req, timeout=20) as r:
+            data = r.read(most + 1)
+    except urllib.error.HTTPError as exc:
+        raise NotThere(f"Die Seite antwortet mit einem Fehler ({exc.code}). Bitte später noch einmal versuchen.") from exc
+    except (OSError, ValueError) as exc:         # auch URLError und Zeitüberschreitung
+        raise NotThere("Die Seite ist nicht zu erreichen. Gibt es gerade eine Verbindung ins Internet?") from exc
+    if len(data) > most:
+        raise NotThere("Die Datei ist größer als erwartet und wurde nicht geladen.")
+    return data
+
+
+def fetch() -> list[dict]:
+    try:
+        rows = json.loads(read(INDEX, BIGGEST).decode("utf-8-sig"))
+    except ValueError as exc:
+        raise NotThere("Die Seite hat etwas geschickt, das sich nicht lesen lässt.") from exc
+    if not isinstance(rows, list):
+        raise NotThere("Die Seite hat etwas geschickt, das sich nicht lesen lässt.")
+    return [r for r in rows if isinstance(r, dict) and isinstance(r.get("number"), int) and not isinstance(r.get("number"), bool)]
+
+
+def text(v, most: int = LONG) -> str:
+    """Fremder Text: ohne Steuerzeichen, begrenzt."""
+    if not isinstance(v, str):
+        return ""
+    v = "".join(c for c in v.replace("\r\n", "\n") if c in "\n\t" or c.isprintable()).strip()
+    return v if len(v) <= most else v[:most].rstrip() + " …"
+
+
+# --------------------------------------------------------------------------
+# Testpläne
+# --------------------------------------------------------------------------
+
+def plans(rows: list[dict]) -> list[dict]:
+    """Offene Testpläne, die neuesten zuerst."""
+    out = [r for r in rows if r.get("kind") == "test plan" and not r.get("closed") and points(r)]
+    return sorted(out, key=lambda r: -r["number"])
+
+
+def title(r: dict) -> str:
+    return " ".join(text(r.get("title"), 160).split()) or "–"
+
+
+def points(r: dict) -> list[dict]:
+    """Punkte, wie testplan.Plan sie braucht. Ergebnisse anderer Tester bleiben draußen."""
+    out = []
+    for p in r.get("points") if isinstance(r.get("points"), list) else []:
+        if isinstance(p, dict) and (name := " ".join(text(p.get("title"), 200).split())):
+            out.append({k: text(p.get(k)) for k in FIELDS} | {"title": name, "no": text(p.get("no"), 12), "empire": " ".join(text(p.get("empire"), 60).split()),
+                                                             "head": f"Plan {r['number']}: {title(r)}", "note": "", "state": "offen", "plan": str(r["number"])})
+    return out
+
+
+def shown(r: dict) -> str:
+    """Vorschau."""
+    out = [f"{title(r)}  (#{r['number']})", ""] + ([text(r.get("summary")), ""] if text(r.get("summary")) else [])
+    for p in points(r):
+        out.append(f"{p['no']}  {p['title']}".strip() + (f"  ({p['empire']})" if p["empire"] else ""))
+        for k, head in (("steps", ""), ("expect", "Richtig wäre:"), ("wrong", "Fehler wäre:")):
+            if p[k]:
+                out += ["    " + x for x in ((tr(head) + " " if head else "") + p[k]).split("\n")]
+        out.append("")
+    return "\n".join(out).rstrip()
+
+
+class Plans(tk.Toplevel):
+    def __init__(self, win, get=fetch):
+        """win: testplan.Window"""
+        super().__init__(win)
+        self.win, self.app, self.rows = win, win.app, []
+        app, s = win.app, win.app.scale
+        self.title("Pläne der Entwickler")
+        self.transient(win)
+        self.attributes("-topmost", win.var_top.get())
+        places.remember(app, self, "plans", (int(760 * s), int(560 * s)))
+        self.minsize(int(520 * s), int(380 * s))
+        f = ttk.Frame(self, padding=14)
+        f.pack(fill="both", expand=True)
+        self.lbl = app._wrapped(ttk.Label(f, text="Lade die Testpläne …"))
+        self.lbl.pack(fill="x", pady=(0, 6))
+        low = ttk.Frame(f)
+        low.pack(side="bottom", fill="x", pady=(10, 0))
+        self.btn = ttk.Button(low, text="In den Testplan einlesen", style="Accent.TButton", command=self.take, state="disabled")
+        self.btn.pack(side="right")
+        ttk.Button(low, text="Schließen", command=self.destroy).pack(side="right", padx=8)
+        self.txt = app._textbox(f, height=10, mono=False)
+        self.txt.master.pack(side="bottom", fill="both", expand=True, pady=(8, 0))
+        self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
+        self.tree = app._tree(f, (("no", "Nr.", 60, False), ("title", "Titel", 330, True), ("edition", "Fassung", 100, False), ("version", "Mod-Version", 110, False), ("n", "Punkte", 70, False)))
+        self.tree.configure(height=4)
+        self.tree.bind("<<TreeviewSelect>>", lambda e: self.look())
+        self.bind("<Escape>", lambda e: self.destroy())
+        app.apply_theme()
+
+        def work():
+            try:
+                rows, why = plans(get()), ""
+            except NotThere as exc:
+                rows, why = [], str(exc)
+            app.q.put(("callback", lambda: self.winfo_exists() and self.fill(rows, why)))
+        threading.Thread(target=work, daemon=True).start()
+
+    def fill(self, rows: list[dict], why: str = ""):
+        self.rows = rows
+        self.lbl.configure(text=why or ("Diese Pläne haben Entwickler ausgestellt. Stand und Notizen in deinem Testplan bleiben, deine eigenen Punkte ändern sich nicht." if rows else
+                                        "Zurzeit gibt es keine offenen Testpläne der Entwickler."))
+        for i, r in enumerate(rows):
+            edition = {"beta": "Beta", "release": "Öffentliche Fassung"}.get(r.get("edition"), "")
+            self.tree.insert("", "end", iid=str(i), values=(r["number"], title(r), tr(edition) if edition else "", text(r.get("mod_version"), 30), len(points(r))))
+        if rows:
+            self.tree.selection_set("0")
+        self.look()
+
+    def chosen(self) -> list[dict]:
+        return [self.rows[int(i)] for i in self.tree.selection()]
+
+    def look(self):
+        sel = self.chosen()
+        self.btn.configure(state="normal" if sel else "disabled")
+        self.app._set_text(self.txt, "\n\n\n".join(shown(r) for r in sel))
+
+    def take(self):
+        sel = self.chosen()
+        if sel:
+            self.win.take([p for r in sel for p in points(r)], {f"Plan {r['number']}: {title(r)}": text(r.get("summary")) for r in sel if text(r.get("summary"))})
+            self.destroy()

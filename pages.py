@@ -1155,7 +1155,7 @@ class ReportPage(stepkeys.StepKeys):
         """Mit dem Link zum Beitrag ist der Fall gemeldet."""
         if self.link == self._saved_link:
             return
-        if self.link and not cs.DISCORD_LINK.fullmatch(self.link):
+        if self.link and not cs.DISCORD_LINK.fullmatch(self.link) and not cs.REPORT_LINK.fullmatch(self.link):
             self.app.var_info.set("Das ist kein Link zu einem Discord-Beitrag (https://discord.com/channels/…) – nicht gespeichert.")
             return
         self._saved_link = self.link
@@ -1171,6 +1171,8 @@ class ReportPage(stepkeys.StepKeys):
         if cs.DISCORD_LINK.fullmatch(link):
             if not winhelp.open_in_discord(link):
                 webbrowser.open(link)
+        elif cs.REPORT_LINK.fullmatch(link):
+            webbrowser.open(link)
         else:
             self.app.var_info.set("Kein Link zum Beitrag eingetragen. In Discord: Rechtsklick auf den Beitrag → Link kopieren.")
 

@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.109.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.114.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -406,6 +406,8 @@ Sicherungen aus `logs\backup`.
   - **☁ Von Claude gegenprüfen**: Zeilen mit „Verdacht“ markieren und klicken. Vorher steht da, wie viele Anfragen das werden (bis zu fünf Zeilen je Anfrage). Claude sieht selbst in den Dateien nach, das Urteil steht
     in der Spalte „Claude“, der Grund unten. Widerlegtes wird grau. Ist das Kontingent leer, bleibt der Rest markiert und lässt sich später fortsetzen. Von selbst fragt die Großprüfung Claude nie.
   - Eine Zeile ist eine Ursache. Zeilen markieren und **Entwürfe anlegen**: ein Entwurf je Zeile. Wofür es schon einen Fall gibt, steht grau da.
+  - **Als ein Sammelfall …** legt alle markierten Funde in einen einzigen Fall, eine Zeile je Fund mit Datei und Zeile, auf Deutsch in der Beschreibung und auf Englisch im Bericht. Den Titel kannst du ändern. Du kannst sie auch an einen
+    bestehenden Fall anhängen: Was dort schon steht, kommt nicht doppelt. Ist der Fall schon gemeldet, bekommst du dazu einen kurzen englischen Nachtrag zum Kopieren. Jeder Fund im Sammelfall gilt danach in der Großprüfung als bekannt.
 
 ### 4.3 Mod-Versionen (Reiter 🔄, nur Beta)
 
@@ -435,7 +437,10 @@ im eigenen Fenster. Er läuft dort mit, auch während eine KI schreibt, und das 
 
 **✅ Testplan** oben rechts öffnet ein eigenes Fenster mit den Punkten, die du in diesem Durchgang prüfen willst. Es kann auf einem anderen Monitor liegen, auch wenn das Werkzeug verkleinert ist.
 
-- **Aus Datei …** liest eine Textliste: je Punkt eine Zeile `[ ] 1.2 Handel` (`[x]` = schon in Ordnung), darunter eingerückt die Beschreibung. Zeilen mit `Richtig: …`, `Fehler: …`, `Reich: …` und `Notiz: …`
+- **🌐 Pläne der Entwickler …** holt offene Testpläne von der [Seite des Berichte-Repos](https://spock55000.github.io/stnh-reports/): auswählen, ansehen, einlesen. Stand und Notizen bleiben, wenn du einen Plan später noch einmal holst. Deine eigenen Punkte ändert ein Plan nie,
+  auch wenn sie genauso heißen. Am Punkt steht, aus welchem Plan er stammt. Ergebnisse schickt das Werkzeug nicht zurück.
+  Dabei geht das Werkzeug selbst ins Internet, aber nur nach deinem Klick, nur lesend und nur zu dieser einen Seite, ohne Anmeldung und ohne Angaben über dich oder deinen PC.
+- **Aus Datei …** liest eine Textliste: je Punkt eine Zeile `[ ] 1.2 Handel` (`[x]` = schon in Ordnung), darunter eingerückt die Beschreibung. Zeilen mit `Richtig: …`, `Fehler: …`, `Reich: …` und `Notiz: …` (auf Englisch `Expected: …`, `Wrong: …`, `Empire: …`)
   kommen an ihren Platz. Nicht eingerückte Zeilen davor sind die Überschrift. Was sich nicht zuordnen lässt, zeigt ein Klick auf die Überschrift.
 - **Reich …** trägt das Reich für alle Punkte ohne eigenes ein, auch für eine schon eingelesene Liste. Beim Einlesen kommt die Frage von selbst, mit einem Vorschlag aus dem Text.
 - **Letzte Datei neu einlesen** oder dieselbe Datei noch einmal wählen: Geänderte Texte kommen herein, Stand und Notizen bleiben, gelöscht wird nichts.
@@ -582,6 +587,17 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   Kopien aus älteren Versionen legt **💾 Gleiche Spielstände zusammenlegen** (⚙ Einstellungen) nach einer Rückfrage zusammen.
   Hängt der Spielstand schon an einem **gemeldeten** Fall mit Link, erscheint im Bugreport unter den Spielständen **Nicht hochladen, nur verlinken**. Angehakt steht im Beitrag der Link, und die Datei
   kommt nicht ins Paket. Verglichen wird der Inhalt, nicht der Name.
+- **Eine KI legt den Fall an:** Hast du Claude, ChatGPT oder eine andere KI, die auf deinem PC Dateien schreiben darf, kannst du ihr einen Fund einfach erzählen, auch wenn das Werkzeug zu ist. Zeig ihr dazu die Datei `FAELLE_FUER_KI.md` im Ordner des Werkzeugs, darin steht genau, wie es geht.
+  Der neue Entwurf erscheint in „Meldungen“, sobald du zu diesem Reiter wechselst. Ein Konto oder eine Anmeldung im Werkzeug braucht es dafür nicht.
+- **🌐 Fall holen …** (oben in „Meldungen“) öffnet einen Bericht aus dem [Berichte-Repo](https://spock55000.github.io/stnh-reports/) als eigenen Fall: Nummer oder Link eintragen, ansehen, **Fall anlegen**. Titel, Texte, Tags, Version, Karte, Reich, Status und Link kommen mit.
+  - Anhänge und Bilder lädt das Werkzeug erst, wenn du zustimmst. Vorher stehen Name und Größe da. Geladen wird nur von GitHub und nur, was als Bild, Text, Archiv oder Spielstand bekannt ist.
+  - Gibt es zu diesem Bericht schon einen Fall, wird er auf Wunsch **ergänzt**: Er bekommt nur, was ihm fehlt, deine Texte bleiben.
+  - Der Text stammt von anderen. Das steht auch im Fall dabei, damit eine KI ihn nicht für eine Anweisung hält. Gelesen wird nur, geschickt wird nichts.
+- **💬 Vom Entwickler …** (Fehlersuche, neben „Rückfrage an Claude“, oder Rechtsklick in „Meldungen“): Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text hier ein. Speichern geht ohne KI. Der Fall bekommt so einen Verlauf aus Rückfragen und Antworten.
+  - **☁ Mit Claude prüfen** schreibt dir eine kurze Erklärung und eine englische Antwort für Discord. Was das Team entscheiden muss, zum Beispiel ab welchem Jahr etwas sinnvoll ist, kennzeichnet Claude als Vorschlag. Die Antwort kannst du ändern.
+  - **📋 Antwort kopieren** legt sie in die Zwischenablage, danach gilt die Rückfrage als beantwortet. Von selbst wird nichts verschickt.
+  - In „Meldungen“ steht 💬 vor Fällen mit offener Rückfrage, der Filter **offene Rückfrage** zeigt nur diese. Der Status des Falls ändert sich dadurch nicht. Der Name des Entwicklers bleibt auf deinem PC, er kommt in kein Paket und in keine Anfrage.
+  - Ändert Claude dabei Ursache oder Lösung, fragt das Werkzeug bei gemeldeten Fällen, ob es Analyse und Bericht ersetzen soll. Die alte Fassung bleibt im Debug-Protokoll des Falls.
 - **🗄** in der Fehlersuche verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.
 - **🗑** in der Fehlersuche verwirft den **offenen** Fall: nach einer Rückfrage in den Papierkorb, bei gemeldeten Fällen mit Warnung. War er noch
   nie gespeichert, werden nur die Felder geleert.

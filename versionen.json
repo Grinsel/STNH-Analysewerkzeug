@@ -1,5 +1,79 @@
 [
  {
+  "version": "1.114.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neu: Die Datei FAELLE_FUER_KI.md erklärt deiner KI, wie sie aus deiner Erzählung einen Entwurf für das Werkzeug anlegt. Das geht auch, wenn das Werkzeug zu ist."
+  ],
+  "en": [
+   "New: The file FAELLE_FUER_KI.md explains to your AI how to turn what you tell it into a draft for the tool. This also works while the tool is closed."
+  ],
+  "fi": [
+   "Uutta: Tiedosto FAELLE_FUER_KI.md kertoo tekoälyllesi, miten se tekee kertomastasi luonnoksen työkaluun. Se toimii myös työkalun ollessa suljettuna."
+  ]
+ },
+ {
+  "version": "1.113.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neu in „Meldungen“: „🌐 Fall holen …“ öffnet einen Bericht aus dem Berichte-Repo als eigenen Fall, auf Wunsch mit Anhängen. Einen vorhandenen Fall ergänzt es nur, deine Texte bleiben."
+  ],
+  "en": [
+   "New in “Messages”: “🌐 Get case …” opens a report from the reports repo as your own case, with attachments if you like. An existing case is only completed, your texts stay."
+  ],
+  "fi": [
+   "Uutta kohdassa ”Viestit”: ”🌐 Hae tapaus …” avaa raporttivaraston raportin omana tapauksenasi, halutessasi liitteineen. Olemassa olevaa tapausta vain täydennetään, tekstisi säilyvät."
+  ]
+ },
+ {
+  "version": "1.112.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neu im Testplan: „🌐 Pläne der Entwickler …“ holt offene Testpläne von der Seite des Berichte-Repos. Das geschieht nur auf Knopfdruck und nur lesend.",
+   "Testlisten aus einer Datei dürfen jetzt auch „Expected:“, „Wrong:“ und „Empire:“ enthalten."
+  ],
+  "en": [
+   "New in the test plan: “🌐 Plans from the developers …” gets open test plans from the page of the reports repo. Only when you click it, and read only.",
+   "Test lists from a file may now also contain “Expected:”, “Wrong:” and “Empire:”."
+  ],
+  "fi": [
+   "Uutta testisuunnitelmassa: ”🌐 Kehittäjien suunnitelmat …” hakee avoimet testisuunnitelmat raporttisivulta. Vain painiketta painettaessa ja vain lukien.",
+   "Tiedoston testiluetteloissa voi nyt olla myös ”Expected:”, ”Wrong:” ja ”Empire:”."
+  ]
+ },
+ {
+  "version": "1.111.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neu: „💬 Vom Entwickler …“. Rückfragen der Entwickler stehen jetzt als Verlauf im Fall. Claude kann sie prüfen und eine englische Antwort für Discord schreiben, du kopierst sie.",
+   "In „Meldungen“ zeigt 💬, wo noch jemand auf eine Antwort wartet.",
+   "Bei gemeldeten Fällen ersetzt eine Rückfrage die Analyse nur noch nach deinem Ja."
+  ],
+  "en": [
+   "New: “💬 From developer …”. Questions from the developers are now kept as a history in the case. Claude can check them and write an English answer for Discord, which you copy.",
+   "In “Messages” 💬 shows where somebody is still waiting for an answer.",
+   "For reported cases a question only replaces the analysis after you say yes."
+  ],
+  "fi": [
+   "Uutta: ”💬 Kehittäjältä …”. Kehittäjien kysymykset tallentuvat nyt tapaukseen historiana. Claude voi tarkistaa ne ja kirjoittaa englanninkielisen vastauksen Discordiin, jonka kopioit.",
+   "Kohdassa ”Viestit” 💬 näyttää, missä joku odottaa vielä vastausta.",
+   "Ilmoitetuissa tapauksissa kysymys korvaa analyysin vain, kun hyväksyt sen."
+  ]
+ },
+ {
+  "version": "1.110.0",
+  "datum": "26.12.2026",
+  "de": [
+   "In MIDAS lassen sich mehrere Funde zu einem Sammelfall machen oder an einen bestehenden Fall hängen. Ist der schon gemeldet, gibt es einen kurzen Nachtrag zum Kopieren."
+  ],
+  "en": [
+   "In MIDAS you can turn several findings into one collective case or add them to an existing case. If that one has already been reported, you get a short addition to copy."
+  ],
+  "fi": [
+   "MIDAKSESSA useita löydöksiä voi koota yhdeksi koontitapaukseksi tai lisätä olemassa olevaan tapaukseen. Jos se on jo ilmoitettu, saat lyhyen kopioitavan lisäyksen."
+  ]
+ },
+ {
   "version": "1.109.0",
   "datum": "26.12.2026",
   "de": [

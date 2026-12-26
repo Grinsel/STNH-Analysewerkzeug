@@ -53,6 +53,7 @@ import costs
 import crash
 import digest
 import deps
+import devtalk
 import depspage
 import errorlog
 import flow
@@ -95,7 +96,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.109.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.114.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -520,6 +521,8 @@ class App(tk.Tk):
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
         self._gaps_shown = (False, False)                                    # stehen „Kommentar übersetzen“ und „Sprachlücken“ gerade da?
+        self._report = ""                                                    # Bericht im Berichte-Repo, aus dem der Fall stammt (pullcase.py)
+        self._dialog: list[dict] = []                                        # Rückfragen der Entwickler (devtalk.py)
         self._typos, self._typos_ok, self._found_typos = [], [], []          # „Meintest du …?“ und was der Tester so lassen will (typos.py)
         self._then = None                                                    # was nach der laufenden Suche von selbst weitergeht: (Fall, Aufruf)
         self._stages, self._stage_ctx = {}, ""                               # großer Fall: Stand der Schritte (stages.py)
@@ -1140,6 +1143,8 @@ class App(tk.Tk):
         self.btn_ask = ttk.Button(side, text="☁ Fragen", command=self.ask_claude)
         self.btn_ask.pack(fill="x")
         ttk.Button(side, text="⤢ Großes Fenster", command=self.ask_window).pack(fill="x", pady=(4, 0))
+        self._devtalk = None
+        tip(ttk.Button(side, text="💬 Vom Entwickler …", command=self.dev_talk), "Rückfragen der Entwickler festhalten, prüfen und beantworten").pack(fill="x", pady=(4, 0))
         self.txt_ask = self._textbox(ask, height=4, mono=False)
         self.txt_ask.configure(width=30)                     # wächst mit; breiter verdrängt er in schmalen Fenstern den Bildlauf
         self.txt_ask.bind("<Control-Return>", lambda e: self._ask_key())
@@ -3230,14 +3235,23 @@ class App(tk.Tk):
         if not self._bug_ctx_text and not self._claude_session:
             messagebox.showinfo("Rückfrage", "Bitte zuerst „Im Mod suchen“ ausführen.")
             return
-        if not self.may_ask("claude"):
-            return
         rules = ("\n\nDu darfst dafür die Mod- und Vanilla-Dateien mit Read/Grep/Glob durchsuchen. Ändere keine Dateien. "
                  "Trenne Belegtes von Vermutungen und erfinde nichts. Ändert sich durch deine Antwort die Ursache oder "
                  "die Lösung, gib die vollständige Analyse noch einmal mit den Überschriften ### Ursache, ### Lösung, "
                  "### Textänderungen, ### Dateien, ### Kurzfassung (English) und ### Discord (English) aus. Sonst antworte kurz "
                  + lang.ANSWER_IN[lang.current] + ".")
-        follow = f"Rückfrage des Testers zum selben Fall:\n\"\"\"{question}\"\"\"" + rules
+
+        def after(final: str) -> str:
+            if self.txt_ask.get("1.0", "end").strip() == question:         # inzwischen kann schon die nächste dastehen
+                self._set_text(self.txt_ask, "")
+            return final
+        self.follow_up(question, "Rückfrage des Testers", rules, after)
+
+    def follow_up(self, question: str, who: str, rules: str, after) -> bool:
+        """Weitere Frage zum offenen Fall. after(Antwort) gibt zurück, worin eine neue Analyse stecken könnte. Ergebnis: Wurde gefragt?"""
+        if not self.may_ask("claude"):
+            return False
+        follow = f"{who} zum selben Fall:\n\"\"\"{question}\"\"\"" + rules
         state = self._case_state()
         follow += state
         if self._save_text:
@@ -3247,7 +3261,7 @@ class App(tk.Tk):
         fresh = bugsearch.build_bug_prompt(desc, self._mode_note() + self._save_part() + self._bug_ctx_text[:15000], with_tools=True)
         if getattr(self, "_last_bug_analysis", ""):
             fresh += "\n\nBisherige Analyse (kann falsch sein):\n\"\"\"" + self._last_bug_analysis + "\"\"\""
-        fresh += state + f"\n\nRückfrage des Testers:\n\"\"\"{question}\"\"\"" + rules
+        fresh += state + f"\n\n{who}:\n\"\"\"{question}\"\"\"" + rules
         session = self._claude_session
         self._extra_dirs = self._state_dirs()
         self.sync_files()
@@ -3271,17 +3285,48 @@ class App(tk.Tk):
             return complete("claude", fresh)
 
         def done(final: str):
-            if self.txt_ask.get("1.0", "end").strip() == question:         # inzwischen kann schon die nächste dastehen
-                self._set_text(self.txt_ask, "")
+            final = after(final)
             if re.search(r"^#+\s*Ursache", final, re.M) and re.search(r"^#+\s*Lösung", final, re.M):
-                self._last_bug_analysis, self._verdict, self._result = final, "", "Claude"
-                de, en = split_answer(final)
-                self._set_text(self.txt_bug_de, self._bug_report_de(desc, de))
-                if en:
-                    self._set_text(self.txt_bug_en, en)
-                self._new_glance()
+                if self.report_page.status in cases.UNSENT:
+                    self._take_analysis(final)
+                else:                                        # erst, wenn der offene Fall wieder dasteht
+                    case = self.case_id()
+                    self.after(50, lambda: self._offer_analysis(case, final))
             self.save_case()
         self.run_ai("claude", follow, self.txt_bug_ai, self.badge_bug, done, job=job, append=True)
+        return True
+
+    def _take_analysis(self, final: str):
+        old = {"analyse_vorher.md": self._last_bug_analysis, "bericht_vorher.md": self.txt_bug_en.get("1.0", "end").strip(), "erklaerung_vorher.md": self.txt_bug_de.get("1.0", "end").strip()}
+        if any(old.values()):
+            self.jlog("Analyse durch eine Rückfrage ersetzt", files={k: v for k, v in old.items() if v})
+        self._last_bug_analysis, self._verdict, self._result = final, "", "Claude"
+        de, en = split_answer(final)
+        self._set_text(self.txt_bug_de, self._bug_report_de(bugsearch.split_task(self.txt_desc.get("1.0", "end").strip())[0], de))
+        if en:
+            self._set_text(self.txt_bug_en, en)
+        self._new_glance()
+
+    def _offer_analysis(self, case: str, final: str):
+        if not devtalk.replace_question(self):
+            self.var_info.set("Die bisherige Analyse bleibt. Die neue steht unter „KI-Analyse“ im Verlauf.")
+            return
+        with caseflow.at(self, case) as place:
+            if place.gone:
+                return
+            self._take_analysis(final)
+        if not place.other:
+            self.save_case()
+
+    def dev_talk(self):
+        """Rückfragen der Entwickler zum offenen Fall."""
+        if self._devtalk and self._devtalk.winfo_exists():
+            if self._devtalk.case == self.case_id(create=False):
+                self._devtalk.lift()
+                return self._devtalk
+            self._devtalk.close()
+        self._devtalk = devtalk.Window(self)
+        return self._devtalk
 
     # ---------- Ablauf-Protokoll ----------
     def _note_start(self):
@@ -3491,7 +3536,7 @@ class App(tk.Tk):
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
              "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto, "suggestion": self._to_suggestion, "triage": self._triage,
-             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok)) if v},
+             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok), ("dialog", self._dialog), ("report", self._report)) if v},
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
 
@@ -3583,6 +3628,7 @@ class App(tk.Tk):
         self._stages = d["stages"] if isinstance(d.get("stages"), dict) else {}
         self._typos = [t for t in d.get("typos") or [] if isinstance(t, dict) and t.get("word") and isinstance(t.get("like"), list)]
         self._typos_ok = [str(w) for w in d.get("typos_ok") or []]
+        self._dialog, self._report = devtalk.clean(d.get("dialog")), str(d.get("report") or "")
         self.show_typos()
         self._merged, self._merged_into = d.get("merged") or [], d["merged_into"] if isinstance(d.get("merged_into"), dict) else {}
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
@@ -3738,7 +3784,7 @@ class App(tk.Tk):
         self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
         self._to_suggestion, self._triage = "", {}
         self._merged, self._merged_into, self._stages = [], {}, {}
-        self._typos, self._typos_ok = [], []
+        self._typos, self._typos_ok, self._dialog, self._report = [], [], [], ""
         self.show_typos()
         self._show_saves()
         self.deps_page.set_events([])
@@ -3889,7 +3935,7 @@ class App(tk.Tk):
                     ans = self._run_claude(pr, mod, game, resume)
                 finally:
                     self.files.tidy()
-            role = ("Großprüfung" if pr.startswith(sweep.MARK) else "Sprachlücken" if pr.startswith(langgaps.MARK) else "Zusammenführung" if pr.startswith(stages.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
+            role = ("Großprüfung" if pr.startswith(sweep.MARK) else "Sprachlücken" if pr.startswith(langgaps.MARK) else "Zusammenführung" if pr.startswith(stages.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr or devtalk.WHO in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
             u = self._usage
             meta = {"Dauer": f"{time.time() - t0:.0f} s",

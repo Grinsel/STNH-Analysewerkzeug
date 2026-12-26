@@ -17,11 +17,6 @@ Aufträge der einundzwanzigsten Runde, Einzelheiten in `2026-12-26_einundzwanzig
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G109 | Mehrere Funde zu einem Sammelfall | beauftragt |
-| G111 | Rückfragen der Entwickler im Fall | beauftragt |
-| G100 | Testpläne der Entwickler direkt aus dem Berichte-Repo holen | beauftragt |
-| G112 | Fall aus dem Berichte-Repo holen | beauftragt |
-| G115 | Kurze Anleitung: So legt eine KI einen Fall an | beauftragt |
 | G110 | Aus dem Werkzeug ins Berichte-Repo melden | wartet auf die GitHub-App von Spock |
 
 ### Später
@@ -191,6 +186,11 @@ Aufträge der einundzwanzigsten Runde, Einzelheiten in `2026-12-26_einundzwanzig
 | G114 | Neuer Name A.R.G.U.S., die Großprüfung heißt MIDAS, Icons zur Auswahl, Verknüpfung auf dem Desktop (`brand.py`) | 1.107.0 |
 | G107 | Archiv in „Meldungen“ ausgeblendet, ein Knopf nennt die Zahl und zeigt es | 1.108.0 |
 | G108 | Verweise in Texten prüfen, ohne KI, eigener Bereich der Großprüfung (`textrefs.py`) | 1.109.0 |
+| G109 | Mehrere Funde der Großprüfung zu einem Sammelfall, auch an einen bestehenden (`collect.py`) | 1.110.0 |
+| G111 | Rückfragen der Entwickler als Verlauf im Fall, mit englischer Antwort zum Kopieren (`devtalk.py`) | 1.111.0 |
+| G100 | Testpläne der Entwickler direkt aus dem Berichte-Repo holen (`online.py`) | 1.112.0 |
+| G112 | Fall aus dem Berichte-Repo holen oder einen vorhandenen ergänzen (`pullcase.py`) | 1.113.0 |
+| G115 | Kurze Anleitung: So legt eine KI einen Fall an (`FAELLE_FUER_KI.md`) | 1.114.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
