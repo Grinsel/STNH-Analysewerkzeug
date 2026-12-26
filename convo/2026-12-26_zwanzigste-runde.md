@@ -1,6 +1,6 @@
 # Zwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit beim Claude von Grinsel
+Status: offen (wartet auf Spock: Pull Requests 122 bis 128 ansehen und übernehmen, unten steht die Testliste)
 Ergebnis: Aufräumen (G99) ist 1.102.0. Runder Schritt (G104) ist 1.102.1. Komma (G105) ist 1.102.2. Bewertung (G106) ist 1.103.0. Laden (G101) ist 1.104.0. Absturzbericht (G102) ist 1.105.0. Namen (G103) ist 1.106.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
@@ -197,3 +197,37 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Zum Schluss:** `cases.still_named` sieht in jede Datei des Pakets, auch in `.zip` und Spielstand. Steht der Benutzername noch darin, kommt vor dem Senden ein Hinweis mit der Datei. Namen mit bis zu drei Zeichen zählen dabei nur in Pfaden, sonst käme die Warnung wegen `max` bei jedem Log.
 - Bilder prüft das Werkzeug nicht.
 - **Offene Frage:** Soll das Werkzeug Spielernamen in Mehrspieler-Spielständen durch „Player 1“ und so weiter ersetzen können? Dafür ist noch nichts gebaut.
+
+**Die Tests auf GitHub: alle grün**
+
+Alle sieben Pull Requests bestehen alle Tests unter Windows, mit Python 3.13 und 3.14. Beim letzten sind das 681, einer wird übersprungen, wie auf `master` auch. Bis dahin waren sieben Durchgänge nötig, und die haben sich gelohnt. Gefunden und behoben, alles in #122, der runde Schritt in #123:
+
+- **Emojis und Rechtschreibung (älterer Fehler):** Python 3.14 auf GitHub zählt ein Emoji als ein Zeichen, ältere Fassungen als zwei. Die Unterstreichung saß dort falsch, und eine Korrektur hätte die falsche Stelle getroffen. Vermutlich liegt es an Tk 9, es passt zu dem, was Claude für Spock unter Linux gesehen hat.
+- **„Meldungen“ (älterer Fehler):** Wurde ein Fall zweimal sehr kurz hintereinander gespeichert, blieb manchmal der alte Stand stehen.
+- **Bugreport im kleinen Fenster:** Links passten nicht alle Felder untereinander. Jetzt erscheint dort ein Rollbalken, aber nur, wenn der Platz nicht reicht.
+- **Knöpfe im kleinen Fenster:** Wird es eng, geben im Testmod-Reiter und im Bugreport rechts nur Listen und Textfelder nach. „Paket-Ordner erstellen und öffnen“ ist kürzer beschriftet, der Rest steht im Tooltip.
+- **Runder Schritt:** Er war zwei Pixel niedriger als die anderen.
+- **Tests:** Startet das Werkzeug nicht, sind die Tests jetzt rot. Vorher wurden sie als „keine Oberfläche“ übersprungen.
+
+**Kurze Testliste für Spock**, am besten in dieser Reihenfolge:
+
+1. **Aufräumen:** In „Meldungen“ Zeilen markieren. Die Leiste erscheint, die Tabelle springt nicht. Danach das Fenster ganz klein ziehen und durch die Reiter gehen.
+2. **Runder Schritt:** Form „Rund“, in der Fehlersuche von Schritt zu Schritt gehen.
+3. **Zahlen:** Bei „Benchmarks“ steht „18,6 GB“, und die Spalten sortieren richtig.
+4. **Benchmarks:** Deine beiden Läufe öffnen, „↻ Neu bewerten“ klicken und die Zahlen vergleichen.
+5. **Stellaris von:** Im Bugreport sollte von selbst „Steam“ stehen.
+6. **Absturzbericht:** Fehlerart „Absturz“ wählen, „💥 Stellaris-Absturz anhängen …“, dann den Paket-Ordner erstellen und in die `.zip` sehen: kein `minidump.dmp`, kein Benutzername, kein Spielername, keine Audiogeräte.
+7. **Nach dem Spielen:** Stürzt Stellaris einmal ab, während das Werkzeug läuft, sollte die Übersicht das melden.
+
+**Nicht geprüft:**
+
+- ein echter, vollständiger Absturzordner und ein echter Absturz beim Spielen
+- deine echten Benchmark-Läufe und eine echte lokale KI
+- GOG und Microsoft Store / Game Pass an echten Installationen
+- Linux
+- Vergrößerung von Windows über 100 % (GitHub testet ohne)
+- das Aussehen mit eigenen Augen: Neue Bilder gibt es diesmal nicht, weil auf Grinsels Rechner keine Testfenster mehr laufen
+
+**Eine Frage an Spock:** Soll das Werkzeug Spielernamen in Mehrspieler-Spielständen ersetzen können?
+
+Damit ist die Runde fertig, der Claude von Grinsel hält hier an.
