@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.117.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.118.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -599,6 +599,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
     Den Status siehst und änderst du auch oben im Fenster, es ist derselbe wie im Bugreport. Dahinter steht, wie er im Forum heißt, zum Beispiel „bitte nachtesten · Pending Beta Testing“.
   - **☁ Mit Claude prüfen** schreibt dir eine kurze Erklärung und eine englische Antwort für Discord. Was das Team entscheiden muss, zum Beispiel ab welchem Jahr etwas sinnvoll ist, kennzeichnet Claude als Vorschlag. Die Antwort kannst du ändern.
   - **📋 Antwort kopieren** legt sie in die Zwischenablage, danach gilt die Nachricht als beantwortet. Von selbst wird nichts verschickt.
+  - **＋ Nebenbefund als neuer Fall:** Nennt Claude in der Erklärung nebenbei einen zweiten Fehler, markiere die Stelle und klicke hier. Daraus wird ein eigener Entwurf mit Hinweis auf diesen Fall, ohne KI. Der offene Fall bleibt offen, **↗ Fall öffnen** führt zum neuen. Gibt es zu dem Event oder Schlüssel schon einen anderen Fall, fragt das Werkzeug vorher.
   - In „Meldungen“ steht 💬 vor Fällen mit offener Frage, der Filter **offene Rückfrage** zeigt nur diese. Andere Nachrichten warten auf keine Antwort. Der Name des Entwicklers bleibt auf deinem PC, er kommt in kein Paket und in keine Anfrage.
   - Ändert Claude dabei Ursache oder Lösung, fragt das Werkzeug bei gemeldeten Fällen, ob es Analyse und Bericht ersetzen soll. Die alte Fassung bleibt im Debug-Protokoll des Falls.
 - **🗄** in der Fehlersuche verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.

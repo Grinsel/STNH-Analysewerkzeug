@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.118.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu im Verlauf mit dem Entwickler: „＋ Nebenbefund als neuer Fall“ macht aus dem markierten Text der Erklärung einen eigenen Entwurf, ohne KI."
+  ],
+  "en": [
+   "New in the history with the developer: “＋ Side finding as new case” turns the selected text of the explanation into its own draft, without AI."
+  ],
+  "fi": [
+   "Uutta keskustelussa kehittäjän kanssa: ”＋ Sivuhavainto uudeksi tapaukseksi” tekee selityksen valitusta tekstistä oman luonnoksen, ilman tekoälyä."
+  ]
+ },
+ {
   "version": "1.117.0",
   "datum": "27.12.2026",
   "de": [

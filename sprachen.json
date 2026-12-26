@@ -8206,5 +8206,33 @@
  "Was in jeder Version dazugekommen ist": {
   "en": "What was added in each version",
   "fi": "Mitä kussakin versiossa on lisätty"
+ },
+ "＋ Nebenbefund als neuer Fall": {
+  "en": "＋ Side finding as new case",
+  "fi": "＋ Sivuhavainto uudeksi tapaukseksi"
+ },
+ "Macht aus dem markierten Text der Erklärung einen eigenen Entwurf, ohne KI": {
+  "en": "Turns the selected text of the explanation into its own draft, without AI",
+  "fi": "Tekee selityksen valitusta tekstistä oman luonnoksen, ilman tekoälyä"
+ },
+ "↗ Fall öffnen": {
+  "en": "↗ Open case",
+  "fi": "↗ Avaa tapaus"
+ },
+ "Bitte zuerst in „Erklärung für dich“ den Text zum Nebenbefund markieren.": {
+  "en": "Please first select the text about the side finding in “Explanation for you”.",
+  "fi": "Valitse ensin sivuhavainnon teksti kohdasta ”Selitys sinulle”."
+ },
+ "Nebenbefund": {
+  "en": "Side finding",
+  "fi": "Sivuhavainto"
+ },
+ "Dazu gibt es schon einen anderen Fall:\n\n{}\n\nTrotzdem einen neuen Fall anlegen?": {
+  "en": "There already is another case about this:\n\n{}\n\nCreate a new case anyway?",
+  "fi": "Tästä on jo toinen tapaus:\n\n{}\n\nLuodaanko silti uusi tapaus?"
+ },
+ "Entwurf angelegt: {}": {
+  "en": "Draft created: {}",
+  "fi": "Luonnos luotu: {}"
  }
 }

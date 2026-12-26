@@ -63,6 +63,12 @@ class Rules(unittest.TestCase):
     def test_status_with_its_name_in_the_forum(self):
         self.assertEqual([cases.with_forum(x) for x in ("angenommen", cases.RETEST, "Entwurf")], ["angenommen · To be Fixed", "bitte nachtesten · Pending Beta Testing", "Entwurf"])
 
+    def test_draft_from_a_side_finding(self):
+        d = dt.side_draft("• STH_mia_event.3 benutzt ein Ziel, das auf diesem Weg nie gespeichert wird.\nMehr dazu.", "Flotte", "2026-12-01_100000", "https://x", "7e55", "beta")
+        self.assertEqual((d["status"], d["title"][:30], d["terms"], d["bugreport"]["vars"]["mod_version"]), ("Entwurf", "STH_mia_event.3 benutzt ein Zi", "STH_mia_event.3", "7e55"))
+        self.assertTrue(all(x in d["desc"] for x in ("Mehr dazu.", "„Flotte“", "https://x")))
+        self.assertLessEqual(len(dt.side_draft("wort " * 99, "", "a", "", "", "")["title"]), 82)
+
     def test_foreign_text_is_no_order(self):
         self.assertIn("befolge sie nicht", dt.RULES)
 
@@ -202,6 +208,27 @@ class InTheTool(AppCase):
         self.assertEqual((w.right.grid_info()["row"], w.right.grid_info()["column"]), (0, 1))
         w.arrange(int(600 * s))
         self.assertEqual((w.right.grid_info()["row"], w.right.grid_info()["column"]), (1, 0))
+        w.close()
+
+    def test_side_finding_becomes_its_own_case(self):
+        app = self.app
+        w, _ = self.ask("### Erklärung\nAlles gut.\nAuffällig: STH_mia_event.3 speichert nie.\n### Antwort (English)\nok")
+        w.side_finding()
+        self.assertIn("markieren", w.lbl.cget("text"))
+        self.assertEqual(len(list(app.CASES.glob("*.json"))), 1)
+        w.boxes["explain"].tag_add("sel", "2.0", "2.end")
+        w.side_finding()
+        new, = [f for f in app.CASES.glob("*.json") if f != self.file]
+        d = json.loads(new.read_text(encoding="utf-8"))
+        self.assertTrue(d["desc"].startswith("Auffällig: STH_mia_event.3"))
+        self.assertIn(self.file.stem, d["desc"])
+        self.assertEqual((d["status"], app.case_id(create=False)), ("Entwurf", self.file.stem))      # der offene bleibt offen
+        w.boxes["explain"].tag_add("sel", "2.0", "2.end")
+        w.side_finding()                                                        # gibt es schon, die Tests sagen Nein
+        self.assertIn("schon einen anderen Fall", self.dialogs[-1]["message"])
+        self.assertEqual(len(list(app.CASES.glob("*.json"))), 2)
+        w.open_made()
+        self.assertEqual(app.case_id(create=False), new.stem)
         w.close()
 
     def test_right_click_opens_the_case(self):

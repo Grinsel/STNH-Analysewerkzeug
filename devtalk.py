@@ -17,7 +17,9 @@ import caseflow
 import cases as cs
 import flow
 import places
+import report as rp
 from lang import tr
+from tips import tip
 
 ASKED = "offene Rückfrage"                       # Filter in „Meldungen“
 SIGN = "💬"
@@ -218,9 +220,16 @@ class Window(tk.Toplevel):
         self.btn_copy.pack(side="left", padx=6)
         self.btn_done = ttk.Button(low, command=self.toggle)
         self.btn_done.pack(side="left")
+        self.btn_side = tip(ttk.Button(low, text="＋ Nebenbefund als neuer Fall", command=self.side_finding), "Macht aus dem markierten Text der Erklärung einen eigenen Entwurf, ohne KI")
+        self.btn_side.pack(side="left", padx=6)
         ttk.Button(low, text="Schließen", command=self.close).pack(side="right")
-        self.lbl = app._wrapped(ttk.Label(f, style="Muted.TLabel"))
-        self.lbl.pack(side="bottom", fill="x", pady=(6, 0))
+        told = ttk.Frame(f)
+        told.loose = True                                    # „Fall öffnen“ kommt und geht
+        told.pack(side="bottom", fill="x", pady=(6, 0))
+        self.made = None                                     # zuletzt angelegter Nebenbefund
+        self.btn_open = ttk.Button(told, text="↗ Fall öffnen", style="Small.TButton", command=self.open_made)
+        self.lbl = app._wrapped(ttk.Label(told, style="Muted.TLabel"))
+        self.lbl.pack(side="left", fill="x", expand=True)
 
         self.mid = ttk.Frame(f)
         self.mid.pack(fill="both", expand=True)
@@ -482,9 +491,52 @@ class Window(tk.Toplevel):
         if app.follow_up(q, WHO, RULES + kind, after, before(self.items, at)):
             self.lbl.configure(text="Claude prüft …")
 
+    # ---------- Nebenbefund ----------
+    def side_finding(self):
+        """Markierter Text der Erklärung -> eigener Entwurf. Der offene Fall bleibt offen."""
+        app, t = self.app, self.boxes["explain"]
+        text = t.get("sel.first", "sel.last").strip() if t.tag_ranges("sel") else ""
+        if not text:
+            self.lbl.configure(text="Bitte zuerst in „Erklärung für dich“ den Text zum Nebenbefund markieren.")
+            return
+        d = side_draft(text, app._case_title() if app.case_id(create=False) == self.case else c.title if (c := self._case()) else "", self.case, self.link, rp.mod_hash(app.version), app.edition)
+        others = cs.earlier(cs.case_names(d), [c for c in app.known_cases if not c.kind], self.case)
+        if others and not messagebox.askyesno("Nebenbefund", "Dazu gibt es schon einen anderen Fall:\n\n" + "\n".join(f"• {c.title[:90]} ({', '.join(names[:2])})" for c, names in others[:4])
+                                              + "\n\nTrotzdem einen neuen Fall anlegen?", default="no", parent=self):
+            return
+        try:
+            app.CASES.mkdir(exist_ok=True)
+            f = app.CASES / f"{cs.new_id(app.CASES)}.json"
+            caseflow.write(f, d)
+        except OSError as exc:
+            self.lbl.configure(text=f"Nicht gespeichert: {exc}")
+            return
+        app.activity.note("Fall", f"Nebenbefund angelegt: {f.stem}")
+        app.refresh_cases()
+        app.cases_page.fill()
+        self.made = f
+        self.lbl.configure(text=f"Entwurf angelegt: {d['title']}")
+        self.btn_open.pack(side="right", padx=(8, 0), before=self.lbl)
+
+    def open_made(self):
+        if self.made and self.made.is_file() and not self.app._busy:
+            self.keep()
+            self.app.open_case_file(self.made)
+            self.app.lift()
+
     def close(self):
         self.keep()
         self.destroy()
+
+
+def side_draft(text: str, title: str, case: str, link: str, version: str, edition: str) -> dict:
+    """Entwurf aus einem Nebenbefund, mit Hinweis auf den Fall, in dem er aufgefallen ist."""
+    first = next((x for x in (re.sub(r"^[•\s]+", "", line).strip() for line in text.split("\n")) if x), "")
+    name = first if len(first) <= 80 else first[:80].rsplit(" ", 1)[0] + " …"
+    found = cs.case_names({"desc": text})
+    return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": name, "status": "Entwurf", "terms": ", ".join(list(found.values())[:5]),
+            "desc": f"{text}\n\nNebenbefund aus dem Fall „{title or case}“ ({case})." + (f" Beitrag dazu: {link}" if link else ""),
+            "bugreport": {"edition": edition, "vars": {"title": name, "mod_version": version}, "txt": {}}}
 
 
 def replace_question(app) -> bool:

@@ -1,7 +1,7 @@
 # Zweiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Titelleisten und Punkte (G119) ist 1.114.1. Verlauf (G118) ist 1.115.0. Icons (G116) ist 1.116.0. Einstellungen (G117) ist 1.117.0.
+Ergebnis: Titelleisten und Punkte (G119) ist 1.114.1. Verlauf (G118) ist 1.115.0. Icons (G116) ist 1.116.0. Einstellungen (G117) ist 1.117.0. Nebenbefund (G120) ist 1.118.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -171,3 +171,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Statt der Schalter** aus dem Bild stehen rechts die gewohnten Haken. Schalter kennt Tk nicht, sie müssten eigens gemalt werden. Möchtest du sie trotzdem, sag Bescheid.
 - „Über ARGUS“ ist kein eigenes Fenster mehr, sondern der letzte Bereich.
 - Was gerade in einem Feld getippt ist, gilt auch, wenn man den Bereich wechselt.
+
+**G120 · Nebenbefund als eigener Fall, 1.118.0**
+
+- Der Knopf steht unten im Verlauf mit dem Entwickler. Der Titel ist die erste Zeile des markierten Textes, höchstens 80 Zeichen. Event-IDs und Schlüssel daraus stehen gleich als Suchbegriffe da.
+- Gibt es dazu schon einen anderen Fall, auch im Archiv, fragt das Werkzeug vorher und nennt ihn.
+- Danach erscheint „↗ Fall öffnen“. Von selbst wechselt nichts.
