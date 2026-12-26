@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.111.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.112.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -437,7 +437,10 @@ im eigenen Fenster. Er läuft dort mit, auch während eine KI schreibt, und das 
 
 **✅ Testplan** oben rechts öffnet ein eigenes Fenster mit den Punkten, die du in diesem Durchgang prüfen willst. Es kann auf einem anderen Monitor liegen, auch wenn das Werkzeug verkleinert ist.
 
-- **Aus Datei …** liest eine Textliste: je Punkt eine Zeile `[ ] 1.2 Handel` (`[x]` = schon in Ordnung), darunter eingerückt die Beschreibung. Zeilen mit `Richtig: …`, `Fehler: …`, `Reich: …` und `Notiz: …`
+- **🌐 Pläne der Entwickler …** holt offene Testpläne von der [Seite des Berichte-Repos](https://spock55000.github.io/stnh-reports/): auswählen, ansehen, einlesen. Stand und Notizen bleiben, wenn du einen Plan später noch einmal holst. Deine eigenen Punkte ändert ein Plan nie,
+  auch wenn sie genauso heißen. Am Punkt steht, aus welchem Plan er stammt. Ergebnisse schickt das Werkzeug nicht zurück.
+  Dabei geht das Werkzeug selbst ins Internet, aber nur nach deinem Klick, nur lesend und nur zu dieser einen Seite, ohne Anmeldung und ohne Angaben über dich oder deinen PC.
+- **Aus Datei …** liest eine Textliste: je Punkt eine Zeile `[ ] 1.2 Handel` (`[x]` = schon in Ordnung), darunter eingerückt die Beschreibung. Zeilen mit `Richtig: …`, `Fehler: …`, `Reich: …` und `Notiz: …` (auf Englisch `Expected: …`, `Wrong: …`, `Empire: …`)
   kommen an ihren Platz. Nicht eingerückte Zeilen davor sind die Überschrift. Was sich nicht zuordnen lässt, zeigt ein Klick auf die Überschrift.
 - **Reich …** trägt das Reich für alle Punkte ohne eigenes ein, auch für eine schon eingelesene Liste. Beim Einlesen kommt die Frage von selbst, mit einem Vorschlag aus dem Text.
 - **Letzte Datei neu einlesen** oder dieselbe Datei noch einmal wählen: Geänderte Texte kommen herein, Stand und Notizen bleiben, gelöscht wird nichts.

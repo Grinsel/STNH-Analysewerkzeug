@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.112.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neu im Testplan: „🌐 Pläne der Entwickler …“ holt offene Testpläne von der Seite des Berichte-Repos. Das geschieht nur auf Knopfdruck und nur lesend.",
+   "Testlisten aus einer Datei dürfen jetzt auch „Expected:“, „Wrong:“ und „Empire:“ enthalten."
+  ],
+  "en": [
+   "New in the test plan: “🌐 Plans from the developers …” gets open test plans from the page of the reports repo. Only when you click it, and read only.",
+   "Test lists from a file may now also contain “Expected:”, “Wrong:” and “Empire:”."
+  ],
+  "fi": [
+   "Uutta testisuunnitelmassa: ”🌐 Kehittäjien suunnitelmat …” hakee avoimet testisuunnitelmat raporttisivulta. Vain painiketta painettaessa ja vain lukien.",
+   "Tiedoston testiluetteloissa voi nyt olla myös ”Expected:”, ”Wrong:” ja ”Empire:”."
+  ]
+ },
+ {
   "version": "1.111.0",
   "datum": "26.12.2026",
   "de": [

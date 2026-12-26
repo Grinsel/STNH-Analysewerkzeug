@@ -7878,5 +7878,73 @@
  "Die bisherige Analyse bleibt. Die neue steht unter „KI-Analyse“ im Verlauf.": {
   "en": "The previous analysis stays. The new one is in the history under “AI analysis”.",
   "fi": "Aiempi analyysi säilyy. Uusi on historiassa kohdassa ”Tekoälyanalyysi”."
+ },
+ "🌐 Pläne der Entwickler …": {
+  "en": "🌐 Plans from the developers …",
+  "fi": "🌐 Kehittäjien suunnitelmat …"
+ },
+ "Pläne der Entwickler": {
+  "en": "Plans from the developers",
+  "fi": "Kehittäjien suunnitelmat"
+ },
+ "Holt offene Testpläne von der Seite des Berichte-Repos, nur lesend": {
+  "en": "Gets open test plans from the page of the reports repo, read only",
+  "fi": "Hakee avoimet testisuunnitelmat raporttisivulta, vain luku"
+ },
+ "Lade die Testpläne …": {
+  "en": "Loading the test plans …",
+  "fi": "Ladataan testisuunnitelmia …"
+ },
+ "In den Testplan einlesen": {
+  "en": "Read into the test plan",
+  "fi": "Lue testisuunnitelmaan"
+ },
+ "Nr.": {
+  "en": "No.",
+  "fi": "Nro"
+ },
+ "Punkte": {
+  "en": "Points",
+  "fi": "Kohdat"
+ },
+ "Fassung": {
+  "en": "Edition",
+  "fi": "Versio"
+ },
+ "Diese Pläne haben Entwickler ausgestellt. Stand und Notizen in deinem Testplan bleiben, deine eigenen Punkte ändern sich nicht.": {
+  "en": "These plans were issued by developers. State and notes in your test plan stay, your own points do not change.",
+  "fi": "Kehittäjät ovat laatineet nämä suunnitelmat. Testisuunnitelmasi tila ja muistiinpanot säilyvät, omat kohtasi eivät muutu."
+ },
+ "Zurzeit gibt es keine offenen Testpläne der Entwickler.": {
+  "en": "There are no open test plans from the developers at the moment.",
+  "fi": "Kehittäjillä ei ole tällä hetkellä avoimia testisuunnitelmia."
+ },
+ "Aus Plan {} der Entwickler.": {
+  "en": "From plan {} of the developers.",
+  "fi": "Kehittäjien suunnitelmasta {}."
+ },
+ "{} neu, {} geändert, {} unverändert. Stand und Notizen bleiben.": {
+  "en": "{} new, {} changed, {} unchanged. State and notes stay.",
+  "fi": "{} uutta, {} muutettu, {} ennallaan. Tila ja muistiinpanot säilyvät."
+ },
+ "Die Seite leitet an eine fremde Adresse weiter. Das Werkzeug folgt ihr nicht.": {
+  "en": "The page redirects to a foreign address. The tool does not follow it.",
+  "fi": "Sivu ohjaa vieraaseen osoitteeseen. Työkalu ei seuraa sitä."
+ },
+ "Die Seite antwortet mit einem Fehler ({}). Bitte später noch einmal versuchen.": {
+  "en": "The page answers with an error ({}). Please try again later.",
+  "fi": "Sivu vastaa virheellä ({}). Yritä myöhemmin uudelleen."
+ },
+ "Die Seite ist nicht zu erreichen. Gibt es gerade eine Verbindung ins Internet?": {
+  "en": "The page cannot be reached. Is there an internet connection?",
+  "fi": "Sivuun ei saada yhteyttä. Onko internetyhteys kunnossa?"
+ },
+ "Die Datei ist größer als erwartet und wurde nicht geladen.": {
+  "en": "The file is larger than expected and was not loaded.",
+  "fi": "Tiedosto on odotettua suurempi, eikä sitä ladattu."
+ },
+ "Die Seite hat etwas geschickt, das sich nicht lesen lässt.": {
+  "en": "The page sent something that cannot be read.",
+  "fi": "Sivu lähetti jotain, mitä ei voi lukea."
  }
 }

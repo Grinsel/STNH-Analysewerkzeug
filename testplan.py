@@ -20,6 +20,8 @@ from tkinter import filedialog, messagebox, ttk
 
 import caseflow
 import cases as cs
+import flow
+import online
 import report as rp
 import touch
 import winhelp
@@ -35,7 +37,8 @@ FIELDS = ("no", "title", "empire", "steps", "expect", "wrong")
 
 POINT = re.compile(r"\s*[-*•]?\s*\[([ xX])\]\s*(.*)")
 NUMBER = re.compile(r"((?:[A-Za-z]{1,2})?\d+(?:\.\d+)*[a-z]?)[.):]?\s+(.+)")
-KEY = re.compile(r"(Richtig(?: wäre)?|Erwartet|Fehler(?: wäre)?|Falsch(?: wäre)?|Reich|Notiz)\s*:\s*(.*)", re.I)
+KEY = re.compile(r"(Richtig(?: wäre)?|Erwartet|Expected|Fehler(?: wäre)?|Falsch(?: wäre)?|Wrong|Reich|Empire|Notiz|Note)\s*:\s*(.*)", re.I)
+KEYS = {"richtig": "expect", "erwartet": "expect", "expected": "expect", "fehler": "wrong", "falsch": "wrong", "wrong": "wrong", "reich": "empire", "empire": "empire", "notiz": "note", "note": "note"}
 WRONG = re.compile(r"^\s*(?:Fehler|Falsch)(?: wäre)?\s*:\s*", re.I | re.M)
 RULE = re.compile(r"[=\-_*~#\s]*")
 EMPIRES = re.compile(r"(?<!\w)(Undine|Borg|Föderation|Federation|Klingon\w*|Romulan\w*|Cardassia\w*|Dominion|Ferengi|Bajor\w*|Breen|Tholian\w*|Gorn|Andoria\w*|"
@@ -73,7 +76,7 @@ def parse(text: str) -> tuple[list[dict], dict[str, str]]:
             key = "steps"
         elif now is not None and line and raw[0] == " ":
             if k := KEY.fullmatch(line):
-                key = {"r": "expect", "e": "expect", "f": "wrong", "n": "note"}[k.group(1)[0].lower()] if k.group(1).lower() != "reich" else "empire"
+                key = KEYS[k.group(1).split()[0].lower()]
                 line = k.group(2)
             if key == "empire":
                 now["empire"], key = line, "steps"
@@ -131,7 +134,7 @@ class Plan:
         if self.file.is_file():
             try:
                 d = json.loads(self.file.read_text(encoding="utf-8"))
-                self.points = [{k: str(p.get(k) or "") for k in (*FIELDS, "head", "note", "state", "when", "case", "made", "id")} for p in d["points"]]
+                self.points = [{k: str(p.get(k) or "") for k in (*FIELDS, "head", "note", "state", "when", "case", "made", "id", "plan")} for p in d["points"]]
                 for p, raw in zip(self.points, d["points"]):
                     if "wrong" not in raw and (m := WRONG.search(p["expect"])):      # bis 1.51.1 stand „Fehler: …“ mit unter „Richtig wäre“
                         p["expect"], p["wrong"] = p["expect"][:m.start()].strip(), p["expect"][m.end():].strip()
@@ -162,14 +165,15 @@ class Plan:
         return next((p for p in self.points if p["id"] == pid), None)
 
     def add(self, **fields) -> dict:
-        p = {k: "" for k in (*FIELDS, "head", "note", "when", "case", "made", "id")} | {"state": OPEN} | fields
+        p = {k: "" for k in (*FIELDS, "head", "note", "when", "case", "made", "id", "plan")} | {"state": OPEN} | fields
         self.points.append(p)
         self._number()
         return p
 
     def merge(self, points: list[dict], texts: dict[str, str]) -> tuple[int, int]:
-        """(neu, geändert). Derselbe Punkt (Nummer und Titel) behält Stand und Notiz, nichts wird gelöscht."""
-        same = lambda p: (p["no"].lower(), p["title"].lower())
+        """(neu, geändert). Derselbe Punkt (Plan der Entwickler, Nummer und Titel) behält Stand und Notiz, nichts wird gelöscht. Eigene Punkte haben keinen
+        Plan, darum ändert ein Plan sie nie, auch wenn beide „1.1 Handel“ heißen."""
+        same = lambda p: (p.get("plan", ""), p["no"].lower(), p["title"].lower())
         have, new, changed = {}, 0, 0
         for p in self.points:
             have.setdefault(same(p), p)
@@ -296,6 +300,10 @@ class Window(tk.Toplevel):
         self.btn_last.pack(side="right")
         ttk.Button(more, text="Reich …", command=lambda: self.plan.points and Empire(self)).pack(side="right", padx=6)
         ttk.Button(more, text="Alles wieder offen", command=self.reopen).pack(side="left")
+        self.btn_plans = tip(ttk.Button(more, text="🌐 Pläne der Entwickler …", command=lambda: online.Plans(self)), "Holt offene Testpläne von der Seite des Berichte-Repos, nur lesend")
+        self.btn_plans.pack(side="right")
+        flow.Wrap(top, s)                                    # im schmalen Fenster brechen die Reihen um
+        flow.Wrap(more, s)
 
         low = ttk.Frame(f)                                   # von unten nach oben, damit die Knöpfe auch in kleinen Fenstern bleiben
         low.pack(side="bottom", fill="x", pady=(10, 0))
@@ -428,6 +436,8 @@ class Window(tk.Toplevel):
         self.lbl.configure(text=self.name(p) if p else self.tree.set(pid, "title") if pid else "")
         self.txt.configure(state="normal")
         self.app._set_text(self.txt, p["steps"] if p else text)
+        if p and p.get("plan"):
+            self.txt.insert("end", ("\n\n" if p["steps"] else "") + tr(f"Aus Plan {p['plan']} der Entwickler."))
         for k, head in (("expect", "Richtig wäre:"), ("wrong", "Fehler wäre:")):
             if p and p[k]:
                 self.txt.insert("end", ("\n" if self.txt.get("1.0", "end-1c") else "") + tr(head) + "\n", "right")
@@ -625,19 +635,26 @@ class Window(tk.Toplevel):
         if not points:
             messagebox.showinfo("Testplan", "In der Datei steht kein Testpunkt. Ein Punkt ist eine Zeile wie „[ ] 1.2 Handel“, darunter eingerückt die Beschreibung.", parent=self)
             return
+        if self.take(points, texts, f.name):
+            self._option("testplan_file", str(f))
+            self.btn_last.configure(state="normal")
+
+    def take(self, points: list[dict], texts: dict[str, str], name: str = "") -> bool:
+        """Punkte aufnehmen, aus einer Datei oder aus einem Plan der Entwickler."""
         self.keep_note()
         try:
             new, changed = self.plan.merge(points, texts)
         except OSError as exc:
             self.fill()
             self.failed(exc)
-            return
-        self._option("testplan_file", str(f))
+            return False
         self.fill()
         self.show_saved()
-        if new and any(not p["empire"] for p in points):
+        if name and new and any(not p["empire"] for p in points):
             Empire(self)
-        self.var_info.set(f"{f.name}: {new} neu, {changed} geändert, {len(points) - new - changed} unverändert. Stand und Notizen bleiben.")
+        told = f"{new} neu, {changed} geändert, {len(points) - new - changed} unverändert. Stand und Notizen bleiben."
+        self.var_info.set(f"{name}: {told}" if name else told)
+        return True
 
     def reopen(self):
         """Neuer Durchgang mit derselben Liste."""

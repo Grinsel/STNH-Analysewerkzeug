@@ -1,7 +1,7 @@
 # Einundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tests nachgebessert: 1.106.5. Name ARGUS (G114) ist 1.107.0. Archiv (G107) ist 1.108.0. Verweise (G108) ist 1.109.0. Sammelfälle (G109) ist 1.110.0. Rückfragen (G111) ist 1.111.0.
+Ergebnis: Tests nachgebessert: 1.106.5. Name ARGUS (G114) ist 1.107.0. Archiv (G107) ist 1.108.0. Verweise (G108) ist 1.109.0. Sammelfälle (G109) ist 1.110.0. Rückfragen (G111) ist 1.111.0. Testpläne (G100) ist 1.112.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -242,3 +242,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Der Name steht nur im Fall. Er kommt weder in die Anfrage noch in ein Paket.
 - Beim Zusammenlegen kommen alle Rückfragen nach Datum sortiert in den Hauptfall.
 - **Mit dem echten Claude nicht geprüft**, nur mit nachgestellten Antworten. Hält sich Claude nicht an die Form, steht die ganze Antwort unter „Erklärung für dich“.
+
+**G100 · Testpläne der Entwickler, 1.112.0**
+
+- **Nachgesehen am 26.12.:** `index.json` hat zu jedem Bericht das Feld `points`, die Punkte bekommen laut `tools/plans.py` weiter `no`, `title`, `empire`, `steps`, `expect`, `wrong` und `results`. **Online ist gerade kein Testplan**, alle 30 Einträge sind `bug`. Das Abrufen habe ich echt ausprobiert, das Einlesen nur mit nachgestellten Plänen.
+- Ein Punkt wird an Plan, Nummer und Titel erkannt. Eigene Punkte und zwei Pläne mit gleich benannten Punkten kommen sich nicht in die Quere.
+- Alles, was ins Internet geht, steht in `online.py`: feste Adresse, nur nach einem Klick, höchstens 20 MB, keine Weiterleitung auf eine andere Seite, als Kennung nur „ARGUS“.
+- Offen heißt: Der Bericht ist nicht geschlossen.
