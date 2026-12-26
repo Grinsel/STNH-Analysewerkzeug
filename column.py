@@ -46,7 +46,9 @@ class Column(ttk.Frame):
         self.canvas.pack(side="left", fill="both", expand=True)
         self.parts = [ttk.Frame(self.canvas) for _ in range(self.PARTS)]
         self.grips = [ttk.Frame(self.canvas, style="Grip.TFrame", cursor="sb_v_double_arrow") for _ in range(self.PARTS - 1)]
-        self._items = [self.canvas.create_window(0, 0, anchor="nw", window=w) for w in self.parts + self.grips]
+        # Gleich eine feste Breite, _place setzt später die richtige. Sonst bestimmt der Inhalt sie, solange die Spalte nie zu sehen war, und umbrechende
+        # Hinweise schieben sie ohne Ende hin und her
+        self._items = [self.canvas.create_window(0, 0, anchor="nw", window=w, width=int(500 * scale)) for w in self.parts + self.grips]
         for i, g in enumerate(self.grips):
             g.bind("<ButtonPress-1>", lambda e, i=i: self._grab(e, i))
             g.bind("<B1-Motion>", self._drag)

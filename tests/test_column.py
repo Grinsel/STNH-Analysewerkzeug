@@ -35,6 +35,11 @@ class Layout(AppCase):
             self.app.update()
             time.sleep(0.01)
 
+    def test_the_width_is_fixed_before_it_was_ever_seen(self):
+        app = self.app
+        for canvas, item in [(app.column.canvas, i) for i in app.column._items] + [(app.report_page.scroll.canvas, app.report_page.scroll.item)]:
+            self.assertGreater(int(float(str(canvas.itemcget(item, "width")))), 100)
+
     def settled(self):
         """Höhe des ersten Teils, sobald sie sich nicht mehr ändert. Ein langsamer Rechner braucht dafür länger."""
         now, old, end = self.app.column.heights[0], None, time.time() + 10

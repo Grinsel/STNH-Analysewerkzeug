@@ -246,7 +246,7 @@ class Scroll(Calm, ttk.Frame):
         self.hull.columnconfigure(0, weight=1)
         self.body = ttk.Frame(self.hull, padding=padding)
         self.body.grid(row=0, column=0, sticky="nsew")
-        self.item = self.canvas.create_window(0, 0, anchor="nw", window=self.hull)
+        self.item = self.canvas.create_window(0, 0, anchor="nw", window=self.hull, width=round(500 * scale))      # layout setzt die richtige. Ohne feste Breite schöben umbrechende Hinweise sie hin und her
         self._job = self._last = self._want = None
         for w in (self.canvas, self.hull, self.body):
             w.bind("<Configure>", lambda e: self.later(), add="+")

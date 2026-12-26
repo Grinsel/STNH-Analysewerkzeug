@@ -45,6 +45,7 @@ import caseflow
 import cases
 import casespage
 import chain
+import cleaner
 import cited
 import column
 import costs
@@ -93,7 +94,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.106.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.106.4"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -456,6 +457,7 @@ class App(tk.Tk):
         lang.install()
         lang.current = self.cfg.get("lang", "de") if self.cfg.get("lang") in lang.LANGS else "de"
         super().__init__()
+        cleaner.start(self)                                  # vor dem ersten Hintergrund-Thread
         self.activity = activity.install(self, APP_DIR / "debug" / "_laeufe")     # was wurde bedient? Je Programmlauf
         self.bind("<Destroy>", lambda e: e.widget is self and self.activity.close(), add="+")
         self.journal = journal.Journal(APP_DIR, VERSION)        # Debug-Protokoll je Fall (Ordner debug)

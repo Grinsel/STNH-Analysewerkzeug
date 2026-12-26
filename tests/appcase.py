@@ -1,5 +1,6 @@
 """Gemeinsamer Aufbau für Tests, die das ganze Werkzeug brauchen."""
 import functools
+import gc
 import sys
 import tempfile
 import tkinter as tk
@@ -97,3 +98,4 @@ class AppCase(unittest.TestCase):
         for job in self.app.tk.splitlist(self.app.tk.call("after", "info")):
             self.app.tk.call("after", "cancel", job)                       # sonst meldet Tk für jeden offenen Zeitgeber einen Fehler
         self.app.destroy()
+        gc.collect()                                        # von selbst räumt Python nicht mehr auf, siehe cleaner.py

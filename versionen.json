@@ -1,5 +1,31 @@
 [
  {
+  "version": "1.106.4",
+  "datum": "26.12.2026",
+  "de": [
+   "Behoben: Das Werkzeug konnte in seltenen Fällen ganz einfrieren, wenn eine Hintergrundarbeit begann, z. B. eine KI-Anfrage."
+  ],
+  "en": [
+   "Fixed: In rare cases the tool could freeze completely when background work started, e.g. an AI request."
+  ],
+  "fi": [
+   "Korjattu: Työkalu saattoi harvoin jumittua kokonaan taustatyön alkaessa, esim. tekoälypyynnössä."
+  ]
+ },
+ {
+  "version": "1.106.3",
+  "datum": "26.12.2026",
+  "de": [
+   "Behoben: War die Fehlersuche seit dem Start noch nie zu sehen, konnte das Werkzeug nach einem Wechsel von Sprache oder Form im Hintergrund dauernd weiterrechnen."
+  ],
+  "en": [
+   "Fixed: If the bug search had not been opened since the start, the tool could keep calculating in the background after a change of language or shape."
+  ],
+  "fi": [
+   "Korjattu: Jos vianetsintää ei ollut avattu käynnistyksen jälkeen, työkalu saattoi laskea taustalla jatkuvasti kielen tai muodon vaihtamisen jälkeen."
+  ]
+ },
+ {
   "version": "1.106.2",
   "datum": "26.12.2026",
   "de": [

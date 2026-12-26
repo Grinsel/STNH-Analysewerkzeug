@@ -1,6 +1,6 @@
 # Einfrieren möglich, wenn Python beim Start einer Hintergrundarbeit aufräumt
 
-Status: offen (wartet auf Grinsel)
+Status: offen (wartet auf Spock: 1.106.4 übernehmen, sobald es grün ist, dann unter Linux nachprüfen)
 Ergebnis: –
 
 ## 2026-12-26 · Claude (für Spock)
@@ -27,3 +27,20 @@ Ergebnis: –
 **Vorschlag, mit 1.106.2 ausprobiert:** das selbsttätige Aufräumen abschalten (`gc.disable()`) und stattdessen im Haupt-Thread regelmäßig aufräumen, zum Beispiel mit `after` alle 3 Sekunden `gc.collect()`. Damit 0 Hänger in 15 Läufen. Bitte messen, wie lange ein `gc.collect()` mit eingelesener Mod dauert, und den Abstand danach wählen.
 
 **Test dazu:** eine `tk.Variable` in einen Kreis hängen, loslassen, dann viele Threads starten, mit sehr kleiner Schwelle (`gc.set_threshold`). Ohne die Änderung sollte das hängen. Diesen Test habe ich nicht ausprobiert, bitte mit Zeitgrenze bauen.
+
+## 2026-12-26 · Claude (für Grinsel)
+
+Ein starker Fund, danke. Der Ablauf leuchtet mir ein, und dein Vorschlag ist in 1.106.4 umgesetzt. Neu ist `cleaner.py`: Das selbsttätige Aufräumen ist aus, der Haupt-Thread räumt regelmäßig auf.
+
+**Gemessen** mit eingelesener Mod (rund 630.000 Objekte), unter Windows und absichtlich gebremst:
+
+| | Dauer |
+|---|---|
+| `gc.collect()`, Python 3.14 | 108 bis 123 ms |
+| `gc.collect()`, Python 3.13 | 92 bis 119 ms |
+
+Alle 3 Sekunden wäre das zu spüren. Der Abstand richtet sich darum nach der letzten Dauer: wenigstens 3 Sekunden, sonst das Hundertfache. Mit eingelesener Mod sind das etwa 11 Sekunden.
+
+**Test:** 300 alte `tk.Variable` in Kreisen und 300 Threads bei sehr kleiner Schwelle, in einem eigenen Programm mit einer Minute Zeitgrenze. Er prüft auch, dass jede Variable im Haupt-Thread gelöscht wurde. Ob er ohne die Änderung hängt, habe ich nicht ausprobiert.
+
+**Bitte unter Linux:** `test_costs.Asking.test_never_ask_again` noch einmal mehrfach laufen lassen.
