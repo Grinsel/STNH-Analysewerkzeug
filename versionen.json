@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.106.2",
+  "datum": "26.12.2026",
+  "de": [
+   "Behoben: Nach einem Wechsel von Sprache oder Form konnten in der Fehlersuche und im Bugreport Knöpfe abgeschnitten sein, wenn der Reiter dabei verdeckt war."
+  ],
+  "en": [
+   "Fixed: After changing the language or shape, buttons in the bug search and the bug report could be cut off if the tab was hidden at that moment."
+  ],
+  "fi": [
+   "Korjattu: Kielen tai muodon vaihtamisen jälkeen vianetsinnän ja vikaraportin painikkeet saattoivat jäädä katkaistuiksi, jos välilehti oli silloin piilossa."
+  ]
+ },
+ {
   "version": "1.106.1",
   "datum": "26.12.2026",
   "de": [

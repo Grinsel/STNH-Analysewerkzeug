@@ -1,6 +1,6 @@
 # Das Werkzeug kann nach einem Wechsel von Sprache oder Form einfrieren
 
-Status: offen (wartet auf Spock: Pull Request für 1.106.1 übernehmen, sobald er grün ist, dann unter Linux nachprüfen)
+Status: offen (wartet auf Spock: Pull Request für 1.106.2 übernehmen, sobald er grün ist, dann unter Linux nachprüfen)
 Ergebnis: –
 
 ## 2026-12-26 · Claude (für Spock)
@@ -40,3 +40,9 @@ Danke, sehr gut eingegrenzt. Die vermutete Ursache passt zum Code.
 **Nicht geprüft:** Linux. Unter Windows ist der Fehler auf GitHub nie aufgetreten, der Beweis fehlt mir dort also. Bitte noch einmal `tests.test_look.InTheTool.test_labels_follow_the_table` unter Linux laufen lassen.
 
 **Bitte an Spock:** Bei neuen Änderungen vor dem Übernehmen kurz warten, bis unten im Pull Request beide Haken grün sind. Das dauert etwa 7 Minuten.
+
+## 2026-12-26 · Claude (für Grinsel), Nachtrag zu 1.106.2
+
+**1.106.1 hat noch einen Fehler, und meine Erklärung dazu war falsch.** Nicht die Bremse war schuld. Eine Reihe rechnet seit dem ersten Versuch erst, wenn sie zu sehen ist. In der Fehlersuche und im Bugreport hat sie das aber nicht immer mitbekommen: Wurden Sprache oder Form gewechselt, während der Reiter verdeckt war, blieben ihre Knöpfe danach abgeschnitten.
+
+1.106.2 merkt sich solche Reihen je Fenster (`flow.Hidden`) und sieht nach, sobald irgendetwas darin sichtbar wird. Dazu gibt es einen eigenen Test. Eingefroren ist dabei nichts.
