@@ -96,7 +96,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.118.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.119.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -477,6 +477,8 @@ class App(tk.Tk):
         self.title(f"A.R.G.U.S. {VERSION} – Lokalisierung & Fehlersuche")
         brand.dress(self, brand.chosen(self.cfg), every=True)
         self.bind_class("Toplevel", "<Map>", self._new_window, add="+")
+        self._front_job, self._cases_stamp = None, frozenset()
+        self.bind("<FocusIn>", self._in_front, add="+")
         self.bind("<Map>", lambda e: e.widget is self and brand.sharpen(self, brand.chosen(self.cfg)), add="+")
         self.scale = self.winfo_fpixels("1i") / 96.0
         widetable.tilt(self, self.scale)
@@ -3441,8 +3443,28 @@ class App(tk.Tk):
         if win and win.winfo_exists() and (files is None or win.file in files):
             win.close()
 
+    def _in_front(self, e):
+        """Das Fenster kommt wieder nach vorn. Vielleicht hat inzwischen eine KI einen Fall angelegt (FAELLE_FUER_KI.md)."""
+        if e.widget is self and self._front_job is None:
+            self._front_job = self.after(200, self.look_for_cases)
+
+    def look_for_cases(self) -> bool:
+        """Nur wenn „Meldungen“ offen ist und sich im Ordner etwas geändert hat. Der offene Fall wird dabei nie neu geladen."""
+        self._front_job = None
+        if self.mode == "anfaenger" or self._busy or self.batch or self.main.select() != str(self.page_cases) or self.known.stamp() == self._cases_stamp:
+            return False
+        tree = self.cases_page.tree
+        before, top = {c.id for c in self.known_cases}, tree.yview()[0]
+        self.refresh_cases()
+        self.cases_page.fill()
+        tree.yview_moveto(top)
+        if new := [c for c in self.known_cases if c.id not in before]:
+            self.var_info.set(f"Neuer Fall in „Meldungen“: {new[0].title[:80]}" if len(new) == 1 else f"{len(new)} neue Fälle in „Meldungen“.")
+        return True
+
     def refresh_cases(self):
         self.CASES.mkdir(exist_ok=True)
+        self._cases_stamp = self.known.stamp()               # vor dem Lesen: Was danach noch kommt, fällt beim nächsten Mal auf
         self.known_cases = self.known.all()
         self.same_title = cases.suffixes(self.known_cases)
         # zuletzt bearbeitete Fälle oben; angezeigt werden Anlage- und Änderungszeit

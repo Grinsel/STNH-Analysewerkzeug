@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.119.0",
+  "datum": "27.12.2026",
+  "de": [
+   "„Meldungen“ zeigt neue Fälle jetzt von selbst, sobald du das Fenster wieder nach vorn holst, zum Beispiel wenn deine KI inzwischen einen angelegt hat."
+  ],
+  "en": [
+   "“Messages” now shows new cases by itself as soon as you bring the window to the front, e.g. when your AI has created one in the meantime."
+  ],
+  "fi": [
+   "”Viestit” näyttää uudet tapaukset nyt itse, kun tuot ikkunan taas eteen, esimerkiksi kun tekoälysi on sillä välin luonut sellaisen."
+  ]
+ },
+ {
   "version": "1.118.0",
   "datum": "27.12.2026",
   "de": [

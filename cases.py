@@ -352,6 +352,17 @@ class CaseIndex:
             return None
         return self._seen[f][1]
 
+    def stamp(self) -> frozenset:
+        """Woran man merkt, dass sich im Ordner etwas geändert hat. Gelesen wird dafür kein Fall."""
+        out = set()
+        for d in (self.folder, self.folder / "_archiv"):
+            try:
+                with os.scandir(d) as found:
+                    out |= {(e.path, (st := e.stat()).st_mtime_ns, st.st_size) for e in found if e.name.endswith(".json")}
+            except OSError:                                  # gibt es nicht
+                pass
+        return frozenset(out)
+
     def all(self) -> list[Case]:
         files = list(self.folder.glob("*.json")) + list((self.folder / "_archiv").glob("*.json"))
         return [c for f in sorted(files, key=lambda f: f.stem, reverse=True) if (c := self.read(f))]

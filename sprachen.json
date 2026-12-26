@@ -8234,5 +8234,13 @@
  "Entwurf angelegt: {}": {
   "en": "Draft created: {}",
   "fi": "Luonnos luotu: {}"
+ },
+ "Neuer Fall in „Meldungen“: {}": {
+  "en": "New case in “Messages”: {}",
+  "fi": "Uusi tapaus kohdassa ”Viestit”: {}"
+ },
+ "{} neue Fälle in „Meldungen“.": {
+  "en": "{} new cases in “Messages”.",
+  "fi": "{} uutta tapausta kohdassa ”Viestit”."
  }
 }
