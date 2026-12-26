@@ -292,8 +292,8 @@ class Look:
         px = lambda *v: tuple(round(x * min(k, 1.5)) for x in v)      # bei starker Vergrößerung nicht ganz mit, sonst passen die Reihen nicht mehr ins Fenster
         round_ = self.form == ROUND                          # „Eckig“ hat dasselbe Thema, der Aufbau muss also auch zurück
         s.layout("NextStep.TLabel", [("Look.call", {"sticky": "nswe", "children": [("Label.padding", {"sticky": "nswe", "children": [("Label.label", {"sticky": "nswe"})]})]})] if round_ else s.layout("TLabel"))
-        s.configure("NextStep.TLabel", foreground=CALL_INK, background=p["bg"] if round_ else CALL, padding=(6, 0) if round_ else (6, 1))
-        s.configure("Step.TLabel", padding=(0, max(1, round(k)) if round_ else 1))      # so hoch wie mit der runden Fläche
+        s.configure("NextStep.TLabel", foreground=CALL_INK, background=p["bg"] if round_ else CALL, padding=(6, 1))
+        s.configure("Step.TLabel", padding=(0, max(1, round(k)) if round_ else 1))      # so hoch wie mit der runden Fläche: Dort ist der Rand des Bildes round(k) breit, hier sind es Rahmen (1) und dieser Abstand
         s.map("TButton", background=[], foreground=[("disabled", p["muted"])])
         s.configure("TButton", padding=px(8, 3), background=p["bg"])
         s.configure("Small.TButton", padding=px(7, 1))

@@ -42,9 +42,11 @@ class CasesPage:
         find.pack(side="left", fill="x", expand=True)
         self.filters = (ALL, *cs.STATUS, NONE, AUTO)
         self.cmb = ttk.Combobox(find, state="readonly", width=20)
+        self.cmb.log_name = "Status"                         # fürs Protokoll: Die Beschriftung entsteht erst danach
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.fill())
         find.add(ttk.Label(find, text="Status:"), self.cmb)
         self.cmb_tag = ttk.Combobox(find, state="readonly", width=18)
+        self.cmb_tag.log_name = "Tag"
         self.cmb_tag.bind("<<ComboboxSelected>>", lambda e: self.fill())
         find.add(ttk.Label(find, text="Tag:"), self.cmb_tag)
         self.var_search = tk.StringVar()
@@ -58,6 +60,7 @@ class CasesPage:
         many.pack(fill="x", pady=(0, 6))
         self.var_marked = tk.StringVar()
         self.cmb_set = ttk.Combobox(many, state="readonly", width=21, height=len(cs.STATUS))
+        self.cmb_set.log_name = "Status setzen"
         self.tip_set = tip(self.cmb_set, "")._tip             # nennt die Namen aus dem Forum
         self.cmb_set.bind("<<ComboboxSelected>>", lambda e: self.set_status())
         many.add(ttk.Label(many, textvariable=self.var_marked, style="Head.TLabel"))
@@ -66,8 +69,10 @@ class CasesPage:
         self.btn_many_local = ttk.Button(many, text="🖥  Lokal analysieren", command=lambda: self.analyse("ollama"))
         self.model = ""                                     # leer = wie oben eingestellt
         self.cmb_model = ttk.Combobox(many, state="readonly", width=20)
+        self.cmb_model.log_name = "Modell"
         self.cmb_model.bind("<<ComboboxSelected>>", lambda e: self._model_chosen())
         self.cmb_review = ttk.Combobox(many, state="readonly", width=11)
+        self.cmb_review.log_name = "Prüfer"
         many.add(self.btn_many_local, ttk.Label(many, text="Modell:"), self.cmb_model, ttk.Label(many, text="Prüfer:"), self.cmb_review)
         self.btn_many_claude = tip(ttk.Button(many, text="☁  Mit Claude analysieren", command=lambda: self.analyse("claude")), "Ohne Prüfer")
         self.btn_triage = ttk.Button(many, text="⚖ Vorsortieren …", command=self.presort)
