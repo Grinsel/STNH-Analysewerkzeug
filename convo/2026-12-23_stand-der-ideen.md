@@ -13,12 +13,18 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Aufträge der neunzehnten Runde, Einzelheiten in `2026-12-26_neunzehnte-runde.md`.
+Aufträge der zwanzigsten Runde, Einzelheiten in `2026-12-26_zwanzigste-runde.md`. G99 und G100 stehen in `2026-12-26_neunzehnte-runde.md`.
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G99 | Oberfläche aufräumen, ohne dass eine Funktion wegfällt | beauftragt |
-| G100 | Testpläne der Entwickler direkt aus dem Berichte-Repo holen | Idee, darf wegfallen |
+| G99 | Oberfläche aufräumen, ohne dass eine Funktion wegfällt | beauftragt, zuerst |
+| G104 | Nächster Schritt der Fehlersuche bei „Rund“ auch rund unterlegt | beauftragt |
+| G105 | Komma statt Punkt in deutschen Zahlen, zuerst bei den Benchmarks | beauftragt |
+| G106 | Benchmarks: Bewertung nachbessern, „Belege fehlen“ sicher erkennen | beauftragt |
+| G101 | Angabe, woher Stellaris stammt (Steam, GOG …) | beauftragt |
+| G102 | Absturzbericht von Stellaris anhängen, Pflicht beim Tag „Crash“ | beauftragt |
+| G103 | Benutzernamen in Logs und Anhängen: Lücken schließen | beauftragt |
+| G100 | Testpläne der Entwickler direkt aus dem Berichte-Repo holen | Idee, nicht in dieser Runde |
 
 ### Später
 

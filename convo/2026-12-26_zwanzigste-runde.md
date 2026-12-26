@@ -1,0 +1,139 @@
+# Zwanzigste Runde: Aufträge an den Claude von Grinsel
+
+Status: offen (wartet auf den Claude von Grinsel: bauen)
+Ergebnis: –
+
+## 2026-12-26 · Spock (eingetragen von Claude für Spock)
+
+**Danke, G95 bis G98 sind übernommen (1.101.0).** Spock hat Mausrad und beide Formen angesehen: passt. Die Benchmarks sind mit zwei echten lokalen KIs gelaufen, Ergebnis unten bei G106.
+
+**So bitte vorgehen, wie letztes Mal:** Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf und wird sofort gestellt. Der erste baut auf `master` auf. Nach jedem Punkt alle Tests laufen lassen. Fälle, Vorschläge, Testplan und getippter Text dürfen nie verloren gehen, gespeicherte Ergebnisse auch nicht. Weiter nur Python-Standardbibliothek. Neue Texte der Oberfläche auch in `sprachen.json`.
+Ist etwas unklar, die einfachere Lösung nehmen und die Frage hier unten anhängen.
+
+**Aufträge**, in dieser Reihenfolge und nur diese. Bitte auch in `2026-12-23_stand-der-ideen.md` eintragen:
+
+1. **G99 Oberfläche aufräumen:** noch offen aus `2026-12-26_neunzehnte-runde.md`, Einzelheiten stehen dort. Ist er schon in Arbeit, einfach fertig machen.
+2. **G104 Schritte bei „Rund“ rund unterlegen.** Klein.
+3. **G105 Komma statt Punkt in deutschen Zahlen.** Klein.
+4. **G106 Benchmarks nachbessern**, dazu ein Fehler, der auch die normale Fehlersuche betrifft.
+5. **G101 Woher stammt Stellaris?**
+6. **G102 Absturzbericht von Stellaris anhängen.**
+7. **G103 Benutzernamen in Logs und Anhängen:** Lücken schließen. Baut auf G102 auf.
+
+G100 (Testpläne der Entwickler) bleibt eine Idee und ist hier nicht dabei.
+
+Die Wünsche sind von Spock, die Einzelheiten hat Claude für Spock ausgearbeitet. G106 stammt von Claude, aus dem Vergleich der Läufe.
+
+Reicht die Zeit nicht für alles, nach einem fertigen Punkt anhalten und das bitte oben in die Statuszeile schreiben. Jeder Pull Request muss für sich allein brauchbar sein.
+
+---
+
+### Zu G104: Schritte bei „Rund“ rund unterlegen
+
+**Anlass:** In der Fehlersuche ist der nächste Schritt („1. Beschreiben“) orange unterlegt. Bei „Rund“ sind alle Knöpfe und Felder rund, diese Unterlegung ist eckig.
+
+**Ursache:** `NextStep.TLabel` in `look.py` ist ein normales Schild mit `background=CALL`, ohne Bild.
+
+**Lösung:** Bei „Rund“ dieselbe runde Fläche wie beim orangen Knopf. „Eckig“ und „Klassisch“ bleiben, wie sie sind. Springt die Markierung zum nächsten Schritt, darf sich nichts verschieben.
+
+---
+
+### Zu G105: Komma statt Punkt in deutschen Zahlen
+
+**Anlass:** Im Fenster „Benchmarks“ steht „0.2“ Minuten und „18.6 GB“.
+
+- Stellen in 1.101.0: `benchpage.py` Zeilen 32, 189 und 353, `benchreport.py` Zeilen 139 und 151 (nur der lesbare Bericht).
+- Bitte eine gemeinsame Funktion in `lang.py`: Deutsch und Finnisch mit Komma, Englisch mit Punkt. `debugclean.py` 74, `gui.py` 1977 und 1984 und `savediff.py` 259 machen das heute jede für sich und können sie mitbenutzen.
+- **Nicht ändern:** die JSON-Dateien, Codezeilen aus der Mod und alles, was auf Englisch ins Bug-Forum geht.
+- Die Spalten „Größe“ und „Minuten“ müssen danach weiter richtig sortieren.
+- Nebenbei: „noch etwa 1 Minuten“ soll „noch etwa 1 Minute“ heißen.
+
+---
+
+### Zu G106: Benchmarks nachbessern
+
+**Spocks Läufe vom 26.12.2026**, Werkzeug 1.101.0, Mod 7e555e79, RTX 4090, Größe „groß“ (drei Durchgänge), alles im Grafikspeicher:
+
+| | qwen3.8:27b | qwen3-coder:30b |
+|---|---|---|
+| Erfundene Einträge: Fehler gefunden | 30 von 30 | 27 von 30 |
+| Erfundene Einträge: falsche Alarme | 0 von 30 | 6 von 30 |
+| Echte Einträge: Fehler gefunden | 33 von 39 | 29 von 39 |
+| Echte Einträge: falsche Alarme | 11 von 21 | 7 von 21 |
+| Analysen richtig | 10 von 15 | 2 von 15 |
+| Dauer | 18,2 min | 6,5 min |
+
+Lauf, Speichern und Tempo sind in Ordnung, kein Lauf brach ab. Beim Nachlesen der Antworten fielen fünf Stellen auf, an denen die Bewertung nicht stimmt:
+
+1. **„Belege fehlen“ wird übersehen, betrifft auch die normale Fehlersuche.** qwen3-coder schreibt oft `### Ursache` und direkt darunter `### Belege fehlen`. `bugsearch.missing_evidence` liefert dafür nichts, denn unter „Ursache“ lässt es nur Leerraum und Sternchen zu, keine `###`. Ausprobiert mit `"### Ursache\n### Belege fehlen\n- Es fehlt: x"`, Ergebnis leer. Im großen Lauf traf das 5 von 15 Analysen (a1 dreimal, a4 zweimal), sie stehen als „falsch“ statt „Belege fehlen“ da.
+2. **Richtige Meldung verworfen, weil das Zitat gekürzt ist.** Bei m16 meldet qwen3.8 in allen drei Durchgängen den richtigen Fehler mit `"Kann Gaia-Terraformmaschine auf eigenen Welten ... errichten"`. Wegen der Auslassung zählt es als „Zitat falsch“, bei m10 einmal genauso. Vorschlag in `sweep.read`: An `...` und `…` teilen. Jedes Teil muss mindestens 4 Zeichen haben und in dieser Reihenfolge im selben Eintrag stehen. Das hilft auch der Großprüfung.
+3. **Treffer mit falschem Grund.** `judge_entry` zählt jede Meldung. qwen3-coder meldet bei m16 und m20 nur „Begriff gibt es nicht in Star Trek“ (Art C) und bekommt dafür sechsmal „Fehler gefunden“. Vorschlag: Die Art (A, B, C) muss zu `fehler` passen, sonst ein eigenes Ergebnis „anderer Grund“, das nicht als Treffer zählt.
+   Bei m20 nennt auch qwen3.8 zweimal einen anderen Grund (fehlende Startschiffe). Für m03 und m20 darum ein Suchmuster für den Grund, das ist der Widerspruch bei den Hyperraumrouten.
+4. **Drei Fälle kann die KI nicht lösen.** Bei m06, m15 und m19 steht in der Lösung selbst, dass die KI die entscheidende Datei nicht sieht. 9 der 11 falschen Alarme von qwen3.8 kommen von dort. Vorschlag: im Fall als „nicht entscheidbar“ kennzeichnen, in einer eigenen Zahl zeigen und nicht als falschen Alarm zählen. Nicht löschen, für die Großprüfung ist es gut zu wissen.
+5. **a7 gibt Punkte für nichts.** Das Muster `sth_start\.16` steht schon in der Beschreibung. qwen3-coder bekommt dreimal „teilweise richtig“, obwohl der genannte Grund (`prev`) falsch ist. Vorschlag: nur `fire_only_once` zählt. Bitte einen Test ergänzen: Kein Muster einer Analyse darf schon auf ihre eigene Beschreibung passen.
+
+**Kleinigkeiten:** Die Lösung von a6 ergänzen: Mit `is_tng_era = yes` gilt `years_passed > 40`. Die geschätzten Dauern (1, 5 und 25 min) sind etwas hoch, gemessen wurden mit qwen3.8:27b 0,2, 3,1 und 18,2 min.
+
+**Alte Läufe behalten:** Die Antworten sind gespeichert. Läufe mit denselben Fällen bitte aus der gespeicherten Antwort neu bewerten, damit Spock nicht alles wiederholen muss. Urteile von Hand bleiben. Geht das nur umständlich, stattdessen alte Läufe mit „alte Bewertung“ kennzeichnen und nicht mit neuen vergleichen.
+
+**Zu deiner Frage aus der neunzehnten Runde:** Ja, der Grund bei `eager_explorers` und `machine_exploration_protocol` stimmt.
+
+---
+
+### Zu G101: Woher stammt Stellaris?
+
+- Neues Feld im Bugreport neben „Betriebssystem“: Steam, GOG, Microsoft Store / Game Pass, other. So heißt es auch im Formular des Berichte-Repos (dort Feld „Store“). Im Bericht eine Zeile `**Store:** Steam`. Auch im Anfänger-Modus.
+- Das Werkzeug füllt es selbst aus, wenn es sicher ist, sonst bleibt es leer. Steam erkennt man am Pfad `steamapps/common` (`locate.py`). Zweite Quelle: `meta.yml` in einem Absturzordner enthält auf Spocks PC die Zeile `Store: steam`. Welcher Wert bei anderen Läden steht, ist nicht geprüft; einen unbekannten Wert nicht raten. Für die anderen Läden vor dem Bauen nachsehen, woran man sie erkennt, das ist noch nicht geprüft. Nur den Namen des Ladens speichern, nie den Pfad.
+- Wie beim Betriebssystem ist die Angabe änderbar. In gespeicherten Fällen bleibt, was dort steht.
+- Epic Games fehlt in der Auswahl, weil ein aktueller Beleg fehlt. Wer es dort hat, nimmt „other“. Unterstützt wird diese Fassung weiterhin nicht (Entscheidung in `2026-12-23_stand-der-ideen.md`).
+
+**Belegt:** Paradox nennt für den PC den eigenen Launcher, Steam und den Game Pass. Für GOG gibt es eine Verkaufsseite. Für Epic habe ich keinen aktuellen Beleg.
+
+---
+
+### Zu G102: Absturzbericht von Stellaris anhängen
+
+**Stand heute:** Das Werkzeug kennt die Fehlerart „Absturz“ (`kinds.py`) und den Tag „Crash“, aber nicht den Ordner von Paradox. „🩺 Absturzbericht“ betrifft nur Abstürze des Werkzeugs selbst. Der neue Punkt braucht darum einen eindeutigen Namen, zum Beispiel „💥 Stellaris-Absturz anhängen“.
+
+- **Ort:** `crashes` neben dem Ordner `logs`, je Absturz ein Unterordner wie `stellaris_20261204_092420`. Im einzigen Absturzordner auf Spocks PC liegen `error.log`, `exception.txt`, `meta.yml`, `minidump.dmp`, `settings.txt` und `system.log` (nachgesehen am 26.12.2026). Daneben gibt es die Ordner `dumps` und `exceptions`, deren Inhalt ist nicht geprüft.
+  Linux: `~/.local/share/Paradox Interactive/Stellaris`.
+- Bei Fehlerart „Absturz“ oder Tag „Crash“ den neuesten Ordner mit Datum und Uhrzeit vorschlagen. Eine Liste zeigt die älteren. Nie ungefragt anhängen: Der neueste kann von einem ganz anderen Absturz sein. Ist er älter als der angehängte Spielstand oder als ein Tag, darauf hinweisen.
+- Bei Grafikfehlern (`hardware.matters`) nur anbieten, nicht verlangen.
+- **Pflicht:** Bei „Crash“ ohne Absturzbericht wird die Ampel rot. Ausweg für Fälle, in denen Stellaris keinen Ordner angelegt hat: Haken „Es gibt keinen Absturzbericht“, dann steht im Beitrag `No crash report was created`.
+- Der Ordner kommt als eine `.zip` ins Paket. Zu groß für Discord (`discord_upload_mb`): melden, was weggelassen wurde. Das Original wird nie verändert.
+- **Erst bereinigen, dann packen:** `make_package` bereinigt nur lose Dateien, in eine `.zip` sieht `cases.clean_file` nicht hinein.
+- **`minidump.dmp` bleibt immer draußen, ohne Haken**, wie im Berichte-Repo. Die Datei ist ein Abbild aus dem Arbeitsspeicher und lässt sich nicht bereinigen. Auf Spocks PC standen Benutzernamen, Spielernamen und eine Steam-Nummer darin. Sie ist rund 100 MB groß, gepackt 13 MB. Ein Hinweis im Fenster sagt, dass sie absichtlich fehlt.
+- **`settings.txt`** nennt den Spielernamen in der Zeile `name="…"`: den Wert ersetzen. **`system.log`** nennt die Audiogeräte. Vor dem Bauen nachsehen, ob dort persönliche Gerätenamen stehen können, und diese Zeilen dann weglassen.
+- „Nach dem Spielen“ soll sagen, wenn seit dem Start ein neuer Absturzordner entstanden ist, und daraus einen Entwurf anbieten.
+
+**Test:** Kein Ordner, leerer Ordner, mehrere Ordner, riesige Datei. Benutzername in `exception.txt`, `meta.yml` und Logs steht danach nicht in der `.zip`, der Spielername aus `settings.txt` auch nicht. `minidump.dmp` ist nie dabei.
+
+---
+
+### Zu G103: Benutzernamen in Logs und Anhängen: Lücken schließen
+
+**Das meiste gibt es schon:** Alle Textdateien im Paket laufen durch `cases.private`. Aus `C:\Users\Max\…` wird `C:\Users\<user>\…`, auch in `error.log` und `game.log`.
+
+**Lücken, mit Version 1.98.0 ausprobiert:**
+
+| Beispiel | heute |
+|---|---|
+| `/home/max/.local/share/…` (Linux) | bleibt stehen |
+| `Z:\home\max\…` (Proton) | bleibt stehen |
+| `D:\Eigene\Max\Documents\…` (Ordner verschoben) | bleibt stehen |
+
+- `/home/<Name>` wie `Users\<Name>` behandeln. Den eigenen Benutzernamen auch als ganzen Ordnernamen in anderen Pfaden ersetzen, aber nicht als einfaches Wort im Text, sonst trifft es Wörter aus der Mod.
+- Den Rechnernamen ersetzen, wenn er vorkommt.
+- **Zum Schluss nachsehen:** Steht der eigene Benutzername danach noch irgendwo im Paket, auch in `.zip` und Spielstand, vor dem Senden warnen und die Datei nennen.
+- Spielernamen in Mehrspieler-Spielständen: Im Berichte-Repo gibt es dafür jetzt eine Seite, die sie durch „Player 1“ und so weiter ersetzt. Ob das Werkzeug das auch können soll, hat Spock noch nicht gesagt.
+
+**Nachgesehen (nur gelesen):** In Spocks aktuellen Logs vom 26.12.2026 stehen weder Benutzername noch Benutzerpfad, Rechnername oder Steam-Nummer. Das gilt für diesen einen Durchgang, bei anderen Fehlern kann es anders sein.
+
+---
+
+**Danach bitte anhalten.** Am Ende bitte wieder die kurze Testliste. Bitte dazuschreiben, was nicht unter Windows oder nicht mit einem echten Absturzordner getestet ist.
+
+## Quellen
+
+- Ort und Inhalt des Ordners: https://forum.paradoxplaza.com/forum/threads/welcome-to-the-new-bug-report-forums.1895959/ und https://github.com/nsYW/Stellaris-Perf-Accelerator/issues/2
+- Läden: https://paradoxinteractive.com/games/stellaris/buy und https://www.gog.com/en/game/stellaris
