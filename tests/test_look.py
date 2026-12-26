@@ -94,6 +94,8 @@ class InTheTool(AppCase):
                 app.update_idletasks()
                 high.append([head.master.winfo_reqheight() for head, _ in app.steps.labels.values()])
             self.assertEqual(len({tuple(h) for h in high}), 1, (form, high))
+            a, b = (ttk.Label(app, text="1. Beschreiben", style=s).winfo_reqheight() for s in ("Step.TLabel", "NextStep.TLabel"))
+            self.assertEqual(a, b, form)                                        # auch ohne den Hinweis daneben
         app.set_theme("starnight", look.SQUARE)
         self.assertNotIn("Look.call", layout())
 
