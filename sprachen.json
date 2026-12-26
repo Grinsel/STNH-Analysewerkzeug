@@ -7770,5 +7770,113 @@
  "Nicht gespeichert: {}": {
   "en": "Not saved: {}",
   "fi": "Ei tallennettu: {}"
+ },
+ "offene Rückfrage": {
+  "en": "open question",
+  "fi": "avoin kysymys"
+ },
+ "💬 Vom Entwickler …": {
+  "en": "💬 From developer …",
+  "fi": "💬 Kehittäjältä …"
+ },
+ "💬 Rückfrage vom Entwickler …": {
+  "en": "💬 Question from developer …",
+  "fi": "💬 Kehittäjän kysymys …"
+ },
+ "Rückfragen der Entwickler festhalten, prüfen und beantworten": {
+  "en": "Keep, check and answer questions from the developers",
+  "fi": "Tallenna, tarkista ja vastaa kehittäjien kysymyksiin"
+ },
+ "Rückfragen vom Entwickler": {
+  "en": "Questions from the developer",
+  "fi": "Kehittäjän kysymykset"
+ },
+ "☁ Mit Claude prüfen": {
+  "en": "☁ Check with Claude",
+  "fi": "☁ Tarkista Claudella"
+ },
+ "📋 Antwort kopieren": {
+  "en": "📋 Copy answer",
+  "fi": "📋 Kopioi vastaus"
+ },
+ "Von": {
+  "en": "From",
+  "fi": "Keneltä"
+ },
+ "beantwortet": {
+  "en": "answered",
+  "fi": "vastattu"
+ },
+ "＋ Neue Rückfrage": {
+  "en": "＋ New question",
+  "fi": "＋ Uusi kysymys"
+ },
+ "Name (freiwillig, bleibt auf diesem PC):": {
+  "en": "Name (optional, stays on this PC):",
+  "fi": "Nimi (vapaaehtoinen, jää tälle koneelle):"
+ },
+ "Datum:": {
+  "en": "Date:",
+  "fi": "Päiväys:"
+ },
+ "Text des Entwicklers": {
+  "en": "Text of the developer",
+  "fi": "Kehittäjän teksti"
+ },
+ "Erklärung für dich": {
+  "en": "Explanation for you",
+  "fi": "Selitys sinulle"
+ },
+ "Antwort auf Englisch, für Discord": {
+  "en": "Answer in English, for Discord",
+  "fi": "Vastaus englanniksi, Discordiin"
+ },
+ "Wieder öffnen": {
+  "en": "Reopen",
+  "fi": "Avaa uudelleen"
+ },
+ "✓ Beantwortet": {
+  "en": "✓ Answered",
+  "fi": "✓ Vastattu"
+ },
+ "Den Fall gibt es nicht mehr.": {
+  "en": "The case no longer exists.",
+  "fi": "Tapausta ei enää ole."
+ },
+ "Antwort: {} von {} Zeichen.": {
+  "en": "Answer: {} of {} characters.",
+  "fi": "Vastaus: {}/{} merkkiä."
+ },
+ "Antwort: {} von {} Zeichen. Das ist zu lang für eine Nachricht in Discord.": {
+  "en": "Answer: {} of {} characters. That is too long for one Discord message.",
+  "fi": "Vastaus: {}/{} merkkiä. Se on liian pitkä yhteen Discord-viestiin."
+ },
+ "Kopiert. Die Rückfrage gilt jetzt als beantwortet.": {
+  "en": "Copied. The question now counts as answered.",
+  "fi": "Kopioitu. Kysymys on nyt merkitty vastatuksi."
+ },
+ "Bitte zuerst den Text des Entwicklers einfügen.": {
+  "en": "Please paste the text of the developer first.",
+  "fi": "Liitä ensin kehittäjän teksti."
+ },
+ "Dafür muss der Fall offen sein. Bitte in „Meldungen“ öffnen.": {
+  "en": "The case has to be open for that. Please open it in “Messages”.",
+  "fi": "Tapauksen on oltava auki. Avaa se kohdassa ”Viestit”."
+ },
+ "Claude prüft …": {
+  "en": "Claude is checking …",
+  "fi": "Claude tarkistaa …"
+ },
+ "Neue Analyse": {
+  "en": "New analysis",
+  "fi": "Uusi analyysi"
+ },
+ "Claude hat Ursache oder Lösung geändert. Der Fall ist schon gemeldet.\n\nBisherige Analyse und Bericht ersetzen? Die alte Fassung bleibt im Debug-Protokoll des Falls.": {
+  "en": "Claude changed the cause or the solution. The case has already been reported.\n\nReplace the previous analysis and report? The old version stays in the debug log of the case.",
+  "fi": "Claude muutti syytä tai ratkaisua. Tapaus on jo ilmoitettu.\n\nKorvataanko aiempi analyysi ja raportti? Vanha versio säilyy tapauksen virheenkorjauslokissa."
+ },
+ "Die bisherige Analyse bleibt. Die neue steht unter „KI-Analyse“ im Verlauf.": {
+  "en": "The previous analysis stays. The new one is in the history under “AI analysis”.",
+  "fi": "Aiempi analyysi säilyy. Uusi on historiassa kohdassa ”Tekoälyanalyysi”."
  }
 }

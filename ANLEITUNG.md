@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.110.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.111.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -584,6 +584,11 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   Kopien aus älteren Versionen legt **💾 Gleiche Spielstände zusammenlegen** (⚙ Einstellungen) nach einer Rückfrage zusammen.
   Hängt der Spielstand schon an einem **gemeldeten** Fall mit Link, erscheint im Bugreport unter den Spielständen **Nicht hochladen, nur verlinken**. Angehakt steht im Beitrag der Link, und die Datei
   kommt nicht ins Paket. Verglichen wird der Inhalt, nicht der Name.
+- **💬 Vom Entwickler …** (Fehlersuche, neben „Rückfrage an Claude“, oder Rechtsklick in „Meldungen“): Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text hier ein. Speichern geht ohne KI. Der Fall bekommt so einen Verlauf aus Rückfragen und Antworten.
+  - **☁ Mit Claude prüfen** schreibt dir eine kurze Erklärung und eine englische Antwort für Discord. Was das Team entscheiden muss, zum Beispiel ab welchem Jahr etwas sinnvoll ist, kennzeichnet Claude als Vorschlag. Die Antwort kannst du ändern.
+  - **📋 Antwort kopieren** legt sie in die Zwischenablage, danach gilt die Rückfrage als beantwortet. Von selbst wird nichts verschickt.
+  - In „Meldungen“ steht 💬 vor Fällen mit offener Rückfrage, der Filter **offene Rückfrage** zeigt nur diese. Der Status des Falls ändert sich dadurch nicht. Der Name des Entwicklers bleibt auf deinem PC, er kommt in kein Paket und in keine Anfrage.
+  - Ändert Claude dabei Ursache oder Lösung, fragt das Werkzeug bei gemeldeten Fällen, ob es Analyse und Bericht ersetzen soll. Die alte Fassung bleibt im Debug-Protokoll des Falls.
 - **🗄** in der Fehlersuche verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.
 - **🗑** in der Fehlersuche verwirft den **offenen** Fall: nach einer Rückfrage in den Papierkorb, bei gemeldeten Fällen mit Warnung. War er noch
   nie gespeichert, werden nur die Felder geleert.

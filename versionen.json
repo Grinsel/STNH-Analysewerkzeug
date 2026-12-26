@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.111.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neu: „💬 Vom Entwickler …“. Rückfragen der Entwickler stehen jetzt als Verlauf im Fall. Claude kann sie prüfen und eine englische Antwort für Discord schreiben, du kopierst sie.",
+   "In „Meldungen“ zeigt 💬, wo noch jemand auf eine Antwort wartet.",
+   "Bei gemeldeten Fällen ersetzt eine Rückfrage die Analyse nur noch nach deinem Ja."
+  ],
+  "en": [
+   "New: “💬 From developer …”. Questions from the developers are now kept as a history in the case. Claude can check them and write an English answer for Discord, which you copy.",
+   "In “Messages” 💬 shows where somebody is still waiting for an answer.",
+   "For reported cases a question only replaces the analysis after you say yes."
+  ],
+  "fi": [
+   "Uutta: ”💬 Kehittäjältä …”. Kehittäjien kysymykset tallentuvat nyt tapaukseen historiana. Claude voi tarkistaa ne ja kirjoittaa englanninkielisen vastauksen Discordiin, jonka kopioit.",
+   "Kohdassa ”Viestit” 💬 näyttää, missä joku odottaa vielä vastausta.",
+   "Ilmoitetuissa tapauksissa kysymys korvaa analyysin vain, kun hyväksyt sen."
+  ]
+ },
+ {
   "version": "1.110.0",
   "datum": "26.12.2026",
   "de": [

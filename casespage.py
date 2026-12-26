@@ -8,6 +8,7 @@ from tkinter import messagebox, ttk
 
 import batch
 import cases as cs
+import devtalk
 import digest
 import flow
 import glance
@@ -40,7 +41,7 @@ class CasesPage:
         ttk.Button(top, text="Fall öffnen", style="Accent.TButton", command=self.open_case).pack(side="right", anchor="n", padx=6)
         find = flow.Flow(top, app.scale)
         find.pack(side="left", fill="x", expand=True)
-        self.filters = (ALL, *cs.STATUS, NONE, AUTO)
+        self.filters = (ALL, *cs.STATUS, NONE, AUTO, devtalk.ASKED)
         self.cmb = ttk.Combobox(find, state="readonly", width=20)
         self.cmb.log_name = "Status"                         # fürs Protokoll: Die Beschriftung entsteht erst danach
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.fill())
@@ -165,7 +166,8 @@ class CasesPage:
         self.shown.clear()
         self.tree.delete(*self.tree.get_children())
         only = self.filters[self.cmb.current()]
-        rows = cs.select([c for c in known if c.auto] if only == AUTO else known, ALL if only == AUTO else only, self.var_search.get(), True, NONE, ALL, self._tag_filter(known))
+        special = {AUTO: lambda c: c.auto, devtalk.ASKED: lambda c: c.asked}.get(only)
+        rows = cs.select([c for c in known if special(c)] if special else known, ALL if special else only, self.var_search.get(), True, NONE, ALL, self._tag_filter(known))
         key = {"status": lambda c: cs.STATUS.index(c.status) if c.status in cs.STATUS else 99, "title": lambda c: c.title.lower(), "kind": self._kind,
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
                "plan": lambda c: (cs.SIZES.index(c.size) if c.size in cs.SIZES else 9, cs.WAYS.index(c.way) if c.way in cs.WAYS else 9),
@@ -183,7 +185,7 @@ class CasesPage:
         for c in rows:
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
-            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", self._about(c), ", ".join(c.tags), c.day,
+            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), (devtalk.SIGN + " " if c.asked else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", self._about(c), ", ".join(c.tags), c.day,
                                                           "✓" if c.link else "", (tr("Archiv") if c.archived else "") + (f" → {c.into}" if c.into else ""),
                                                           self._hint_text(c), c.forum))
         self.tree.selection_set([i for i in chosen if i in self.shown])
@@ -499,6 +501,7 @@ class CasesPage:
         idea = one and not sel[0].kind and suggest.find(self.app.SUGGESTIONS, self._idea_of(sel[0]))
         m.add_command(label=tr("↗ Vorschlag dazu öffnen" if idea else "💡 Vorschlag daraus machen …"), command=(lambda: self.app.open_suggestion(idea)) if idea else self.to_suggestion,
                       state="normal" if one and not sel[0].kind and not busy else "disabled")
+        m.add_command(label=tr("💬 Rückfrage vom Entwickler …"), command=self.dev_talk, state="normal" if one and not sel[0].kind and not busy else "disabled")
         m.add_separator()
         m.add_command(label="⧉ " + tr("Zusammenlegen …") + (f" ({len(sel)})" if len(sel) > 1 else ""), command=self.join, state="normal" if len(sel) > 1 and not busy else "disabled")
         rest = [c for c in sel if not c.archived]
@@ -511,6 +514,14 @@ class CasesPage:
             m.add_command(label="🗑 " + tr("Alle automatisch gefundenen Entwürfe löschen …") + f" ({len(auto)})", command=lambda: self.delete(auto),
                           state="disabled" if busy else "normal")
         return m
+
+    def dev_talk(self):
+        """Fall öffnen, dann das Fenster mit seinen Rückfragen."""
+        app, sel = self.app, self._chosen()
+        if len(sel) == 1 and not sel[0].kind and not app._busy:
+            if sel[0].id != app.case_id(create=False):
+                app.open_case_file(sel[0].file)
+            app.dev_talk()
 
     def _idea_of(self, c: cs.Case) -> str:
         """Kennung des Vorschlags zu diesem Fall. Beim offenen Fall zählt, was das Fenster weiß."""

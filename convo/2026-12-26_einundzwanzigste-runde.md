@@ -1,7 +1,7 @@
 # Einundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tests nachgebessert: 1.106.5. Name ARGUS (G114) ist 1.107.0. Archiv (G107) ist 1.108.0. Verweise (G108) ist 1.109.0. Sammelfälle (G109) ist 1.110.0.
+Ergebnis: Tests nachgebessert: 1.106.5. Name ARGUS (G114) ist 1.107.0. Archiv (G107) ist 1.108.0. Verweise (G108) ist 1.109.0. Sammelfälle (G109) ist 1.110.0. Rückfragen (G111) ist 1.111.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -233,3 +233,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Gemeldeter Fall:** Danach erscheint ein englischer Nachtrag zum Kopieren, bei Bedarf in mehreren Nachrichten.
 - **„Schon ein Fall?“** erkennt jeden Fund im Sammelfall. Für deine drei von Hand angelegten: Die Funde einmal anhängen. Steht der Schlüssel dort schon im Text, merkt sich der Fall nur die Kennung und schreibt nichts doppelt.
 - Über 300 Funde steht am Ende nur noch die Zahl der übrigen.
+
+**G111 · Rückfragen der Entwickler, 1.111.0**
+
+- „💬 Vom Entwickler …“ steht in der Fehlersuche unter „☁ Fragen“ und im Rechtsklick in „Meldungen“. Der Verlauf liegt im Fall unter `dialog`.
+- Der Weg zu Claude ist derselbe wie bei „Rückfrage an Claude“ (`gui.follow_up`), auch mit gespeicherter Sitzung. Neu ist, wer fragt, dass fremder Text keine Anweisung ist, und die feste Form der Antwort.
+- **Gemeldete Fälle:** Eine neue Analyse ersetzt die alte nur nach einer Frage. Das gilt jetzt auch für deine eigenen Rückfragen an Claude. Die alte Fassung liegt danach im Debug-Protokoll des Falls.
+- Der Name steht nur im Fall. Er kommt weder in die Anfrage noch in ein Paket.
+- Beim Zusammenlegen kommen alle Rückfragen nach Datum sortiert in den Hauptfall.
+- **Mit dem echten Claude nicht geprüft**, nur mit nachgestellten Antworten. Hält sich Claude nicht an die Form, steht die ganze Antwort unter „Erklärung für dich“.
