@@ -218,7 +218,8 @@ class InTheTool(AppCase):
         with mock.patch.object(merge.caseflow, "write", full):
             w.go()
         self.assertIn("voll", w.var_info.get())
-        self.assertEqual((self.saved(a), self.saved(b), app.case_id()), (*old, b))
+        timeless = lambda d: {k: v for k, v in d.items() if k != "when"}                       # der offene Fall wird dabei gespeichert, vielleicht schon in der nächsten Minute
+        self.assertEqual(([timeless(self.saved(x)) for x in (a, b)], app.case_id()), ([timeless(d) for d in old], b))
 
 
 if __name__ == "__main__":
