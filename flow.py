@@ -241,10 +241,14 @@ class Scroll(Calm, ttk.Frame):
         self.bar = ttk.Scrollbar(self, orient="vertical", command=self.canvas.yview)
         self.canvas.configure(yscrollcommand=self.bar.set)
         self.canvas.pack(side="left", fill="both", expand=True)
-        self.body = ttk.Frame(self.canvas, padding=padding)
-        self.item = self.canvas.create_window(0, 0, anchor="nw", window=self.body)
+        # Die Hülle ist so hoch wie der Inhalt, wenigstens so hoch wie der Platz. Das führt Tk selbst nach und meldet es, wenn der Inhalt später wächst
+        self.hull = ttk.Frame(self.canvas)
+        self.hull.columnconfigure(0, weight=1)
+        self.body = ttk.Frame(self.hull, padding=padding)
+        self.body.grid(row=0, column=0, sticky="nsew")
+        self.item = self.canvas.create_window(0, 0, anchor="nw", window=self.hull)
         self._job = self._last = self._want = None
-        for w in (self.canvas, self.body):
+        for w in (self.canvas, self.hull, self.body):
             w.bind("<Configure>", lambda e: self.later(), add="+")
         top = self.winfo_toplevel()
         for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
@@ -263,7 +267,8 @@ class Scroll(Calm, ttk.Frame):
         if wide <= 1 or (wide, high, need) == self._last:
             return
         self._last = wide, high, need
-        self.canvas.itemconfigure(self.item, width=wide, height=max(high, need))
+        self.hull.rowconfigure(0, weight=1, minsize=high)
+        self.canvas.itemconfigure(self.item, width=wide)
         self.canvas.configure(scrollregion=(0, 0, wide, max(high, need)))
         if need > high and not self.scrolls():
             self.bar.pack(side="right", fill="y", before=self.canvas)

@@ -322,6 +322,17 @@ class Scroll(AppCase):
         size("300x120")
         self.assertTrue(s.scrolls())
         self.assertGreaterEqual(s.body.winfo_height(), s.body.winfo_reqheight())
+        size("300x900")
+        more = [ttk.Entry(s.body) for _ in range(60)]        # wächst, während das Fenster gleich bleibt
+        for x in more:
+            x.pack(fill="x")
+        size("300x900")
+        self.assertTrue(s.scrolls())
+        self.assertGreaterEqual(s.body.winfo_height(), s.body.winfo_reqheight())
+        self.assertTrue(more[-1].winfo_ismapped())
+        for x in more:
+            x.destroy()
+        size("300x120")
         s._focus(mock.Mock(widget=rows[-1]))
         w.update()
         self.assertLessEqual(rows[-1].winfo_rooty() + rows[-1].winfo_height(), s.canvas.winfo_rooty() + s.canvas.winfo_height() + 1)
