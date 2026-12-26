@@ -31,11 +31,15 @@ def work():
     return [[n] for n in range(200)]
 
 def storm():
+    on = gc.isenabled()                 # nach cleaner.start aus
     for _ in range(300):
+        gc.disable()                    # nicht schon hier aufräumen, erst im neuen Thread
         v = Old(root)
         v.me = v
         del v
         t = threading.Thread(target=work)
+        if on:
+            gc.enable()
         t.start()
         t.join()
     gc.collect()

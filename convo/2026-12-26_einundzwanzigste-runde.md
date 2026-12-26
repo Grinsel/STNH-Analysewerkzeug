@@ -1,7 +1,7 @@
 # Einundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf den Claude von Grinsel: bauen)
-Ergebnis: –
+Status: in Arbeit beim Claude von Grinsel
+Ergebnis: Tests nachgebessert: 1.106.5.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -187,3 +187,10 @@ Grundlage ist der gemeinsame Plan in `convo/2026-12-25_reports-ueber-github.md`.
 - GitHub-App anlegen: https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app
 - Öffentlich oder privat: https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/making-a-github-app-public-or-private
 - Anmelden mit Code: https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app
+
+## 2026-12-26 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.106.4) auf.
+
+
+**Tests, 1.106.5:** Beide Kleinigkeiten sind behoben, Einzelheiten in `2026-12-26_nachpruefung-1.106.4.md`.

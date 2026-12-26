@@ -36,7 +36,8 @@ def _at_the_left() -> None:
     def new_top(self, *a, **k):
         top(self, *a, **k)
         geometry(self, "+0+0")
-        self.after_idle(lambda: self.winfo_exists() and self.tk.call("lower", self._w))
+        # Nur Tcl, kein Befehl von Python: Den löscht tkinter mit dem Fenster, der Auftrag bliebe aber stehen und träfe später vielleicht einen fremden
+        self.tk.eval(f"after idle {{if {{[winfo exists {self._w}]}} {{lower {self._w}}}}}")
     tk.Wm.wm_deiconify = tk.Wm.deiconify = deiconify
     tk.Tk.__init__, tk.Toplevel.__init__ = new_root, new_top
 

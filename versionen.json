@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.106.5",
+  "datum": "26.12.2026",
+  "de": [
+   "Nur an den Tests des Werkzeugs geändert, für dich ist alles wie vorher."
+  ],
+  "en": [
+   "Only the tests of the tool changed, everything stays as it was for you."
+  ],
+  "fi": [
+   "Vain työkalun testit muuttuivat, sinulle kaikki on ennallaan."
+  ]
+ },
+ {
   "version": "1.106.4",
   "datum": "26.12.2026",
   "de": [
