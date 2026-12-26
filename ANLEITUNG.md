@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.99.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.100.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -454,6 +454,10 @@ Läuft das Werkzeug beim Spielen nebenher, zeigt es nach dem Beenden von Stellar
 - **Anhalten und fortsetzen** geht jederzeit, auch nach einem Neustart. Gespeichert wird nach jeder Aufgabe, in `benchmarks/ergebnisse`.
 - **Nie neben Stellaris:** Läuft das Spiel, startet nichts. Startest du es währenddessen, bricht die Aufgabe sofort ab. Danach geht es erst auf einen Klick weiter.
 - Ist ein Fehler in einer neuen Mod-Version behoben, steht dort „überholt seit …“, und der Fall zählt nicht.
+- **Vergleichen:** Mehrere Läufe markieren (Strg oder Umschalt + Klick), dann zeigt der Reiter **Vergleich** Balken für Treffer und Dauer und je Fall, wer ihn gelöst hat. Es zählen nur Fälle, die alle Läufe gemeinsam haben.
+- **Bericht speichern …** zeigt erst alles, was hineinkommt: Ergebnisse, Modell, Bauteile des Rechners, Tempo und Versionen. Antworten der KI, Namen und Pfade stehen nie darin. Den Modellnamen kannst du ändern. Gespeichert wird eine JSON-Datei
+  und daneben ein lesbarer Text. Verschickt wird nichts: Wer einen Bericht weitergeben möchte, legt ihn in `benchmarks/berichte`.
+- **Berichte einlesen …** nimmt Berichte von anderen dazu. Was in `benchmarks/berichte` liegt, erscheint von selbst.
 
 ## 5. Debug-Protokoll
 

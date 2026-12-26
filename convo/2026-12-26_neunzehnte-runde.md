@@ -1,7 +1,7 @@
 # Neunzehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit beim Claude von Grinsel (G95 und G96 sind als Pull Request gestellt)
-Ergebnis: Mausrad zur Seite (G95) ist 1.98.1. Benchmarks, Teil 1 (G96) sind 1.99.0.
+Status: in Arbeit beim Claude von Grinsel (G95 bis G97 sind als Pull Request gestellt)
+Ergebnis: Mausrad zur Seite (G95) ist 1.98.1. Benchmarks, Teil 1 (G96) sind 1.99.0. Benchmarks, Teil 2 (G97) sind 1.100.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -265,3 +265,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 Fragen an Spock:
 
 1. Die Begründungen der 20 Staatselemente habe ich geschrieben, die Urteile sind deine. Stimmt der Grund bei `eager_explorers` und `machine_exploration_protocol`? Ich nenne den Widerspruch zwischen deutschem und englischem Tooltip bei den Hyperraumrouten.
+
+**G97 · Benchmarks, Teil 2, 1.100.0**
+
+- Neu ist `benchreport.py`. Ein Bericht entsteht aus einer festen Liste von Feldern, beim Einlesen gilt dieselbe Liste. Der Test legt in den Rohdaten überall einen Benutzernamen, Rechnernamen, Pfade und eine Ollama-Adresse ab, im Bericht steht davon nichts.
+- Vergleich im Reiter daneben: Markierte Läufe, oder alle gezeigten, wenn weniger als zwei markiert sind. Gezählt werden nur Fälle, die alle in derselben Fassung beantwortet haben. Bei „groß“ gilt ein Fall als gelöst, wenn er öfter als in der Hälfte der Male stimmte, die Zahl steht dahinter.
+- Eingelesene Berichte liegen in `benchmarks/ergebnisse/eingelesen`, unter einem Namen, den das Werkzeug vergibt. Eigene Läufe bleiben davon unberührt.
+- Die Dauer steht in der Tabelle in Minuten, damit sie sich sortieren lässt.

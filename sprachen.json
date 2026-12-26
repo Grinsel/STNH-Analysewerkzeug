@@ -7154,5 +7154,201 @@
  "Geschätzte Dauer je Modell mit qwen3.8:27b auf einer RTX 4090: {} min. Gewählte Modelle: {}.": {
   "en": "Estimated duration per model with qwen3.8:27b on an RTX 4090: {} min. Models selected: {}.",
   "fi": "Arvioitu kesto mallia kohti mallilla qwen3.8:27b ja RTX 4090 -kortilla: {} min. Valittuja malleja: {}."
+ },
+ "eigener": {
+  "en": "own",
+  "fi": "oma"
+ },
+ "eingelesen": {
+  "en": "imported",
+  "fi": "tuotu"
+ },
+ "Minuten": {
+  "en": "Minutes",
+  "fi": "Minuutit"
+ },
+ "Herkunft": {
+  "en": "Origin",
+  "fi": "Alkuperä"
+ },
+ "Gelöst von": {
+  "en": "Solved by",
+  "fi": "Ratkaisivat"
+ },
+ "Nicht gelöst von": {
+  "en": "Not solved by",
+  "fi": "Eivät ratkaisseet"
+ },
+ "Zeige Größe": {
+  "en": "Show size",
+  "fi": "Näytä koko"
+ },
+ "Mehrere auswählen (Strg oder Umschalt + Klick) vergleicht sie.": {
+  "en": "Select several (Ctrl or Shift + click) to compare them.",
+  "fi": "Valitse useita (Ctrl tai Vaihto + napsautus) vertaillaksesi niitä."
+ },
+ "Berichte einlesen …": {
+  "en": "Import reports …",
+  "fi": "Tuo raportteja …"
+ },
+ "Berichte einlesen": {
+  "en": "Import reports",
+  "fi": "Tuo raportteja"
+ },
+ "Bericht speichern …": {
+  "en": "Save report …",
+  "fi": "Tallenna raportti …"
+ },
+ "Bericht speichern": {
+  "en": "Save report",
+  "fi": "Tallenna raportti"
+ },
+ "Aufgaben eines Laufs": {
+  "en": "Tasks of one run",
+  "fi": "Yhden ajon tehtävät"
+ },
+ "Vergleich": {
+  "en": "Comparison",
+  "fi": "Vertailu"
+ },
+ "Antworten stehen nicht in Berichten.": {
+  "en": "Reports do not contain the answers.",
+  "fi": "Raportit eivät sisällä vastauksia."
+ },
+ "Zum Vergleichen braucht es mindestens zwei Läufe.": {
+  "en": "At least two runs are needed for a comparison.",
+  "fi": "Vertailuun tarvitaan vähintään kaksi ajoa."
+ },
+ "Diese Läufe haben keinen Fall gemeinsam. Wähle oben weniger aus.": {
+  "en": "These runs have no case in common. Select fewer above.",
+  "fi": "Näillä ajoilla ei ole yhteisiä tapauksia. Valitse yltä vähemmän."
+ },
+ "Verglichen werden {} Läufe an den {} Fällen, die alle in derselben Fassung haben.": {
+  "en": "Comparing {} runs on the {} cases that all of them have in the same version.",
+  "fi": "Vertaillaan {} ajoa niillä {} tapauksella, jotka kaikilla on samassa versiossa."
+ },
+ "Verglichen werden {} Läufe an den {} Fällen, die alle in derselben Fassung haben. Alles andere zählt hier nicht mit.": {
+  "en": "Comparing {} runs on the {} cases that all of them have in the same version. Everything else does not count here.",
+  "fi": "Vertaillaan {} ajoa niillä {} tapauksella, jotka kaikilla on samassa versiossa. Muuta ei lasketa tässä."
+ },
+ "Achtung: Kontext, Temperatur oder das Nachsehen waren nicht überall gleich eingestellt.": {
+  "en": "Note: context, temperature or looking things up were not set the same everywhere.",
+  "fi": "Huomaa: konteksti, lämpötila tai tiedostojen katselu eivät olleet kaikkialla samoin asetettu."
+ },
+ "{} Berichte eingelesen.": {
+  "en": "Reports imported: {}.",
+  "fi": "Raportteja tuotu: {}."
+ },
+ "Übersprungen": {
+  "en": "Skipped",
+  "fi": "Ohitettu"
+ },
+ "Genau das kommt in den Bericht, mehr nicht. Antworten der KI bleiben auf deinem Rechner. Gespeichert wird eine JSON-Datei zum Einlesen und daneben derselbe Inhalt als Text. Verschickt wird nichts.": {
+  "en": "Exactly this goes into the report, nothing more. The AI's answers stay on your PC. A JSON file for importing is saved, and next to it the same content as text. Nothing is sent.",
+  "fi": "Raporttiin tulee täsmälleen tämä, ei muuta. Tekoälyn vastaukset jäävät tietokoneellesi. Tallennetaan JSON-tiedosto tuontia varten ja sen viereen sama sisältö tekstinä. Mitään ei lähetetä."
+ },
+ "Modellname im Bericht": {
+  "en": "Model name in the report",
+  "fi": "Mallin nimi raportissa"
+ },
+ "Speichern …": {
+  "en": "Save …",
+  "fi": "Tallenna …"
+ },
+ "Speichern ging nicht: {}": {
+  "en": "Could not save: {}",
+  "fi": "Tallennus ei onnistunut: {}"
+ },
+ "Das ist kein Bericht der Benchmarks.": {
+  "en": "This is not a benchmark report.",
+  "fi": "Tämä ei ole vertailutestin raportti."
+ },
+ "Dem Bericht fehlen Modell oder Ergebnisse.": {
+  "en": "The report has no model or no results.",
+  "fi": "Raportista puuttuu malli tai tulokset."
+ },
+ "Die Datei ist zu groß für einen Bericht.": {
+  "en": "The file is too large for a report.",
+  "fi": "Tiedosto on liian suuri raportiksi."
+ },
+ "Die Datei ist nicht lesbar oder beschädigt.": {
+  "en": "The file cannot be read or is damaged.",
+  "fi": "Tiedostoa ei voi lukea tai se on vioittunut."
+ },
+ "Der Bericht hat ein anderes Format, vermutlich aus einer neueren Fassung des Werkzeugs.": {
+  "en": "The report has a different format, probably from a newer version of the tool.",
+  "fi": "Raportin muoto on toinen, luultavasti työkalun uudemmasta versiosta."
+ },
+ "Fälle nach richtigen Antworten von drei": {
+  "en": "Cases by correct answers out of three",
+  "fi": "Tapaukset oikeiden vastausten mukaan kolmesta"
+ },
+ "Unterbrochen": {
+  "en": "Interrupted",
+  "fi": "Keskeytetty"
+ },
+ "Von Hand geändert": {
+  "en": "Changed by hand",
+  "fi": "Muutettu käsin"
+ },
+ "Überholt und ausgelassen": {
+  "en": "Outdated and left out",
+  "fi": "Vanhentuneet, jätetty pois"
+ },
+ "Prüfsumme": {
+  "en": "Checksum",
+  "fi": "Tarkistussumma"
+ },
+ "Temperatur": {
+  "en": "Temperature",
+  "fi": "Lämpötila"
+ },
+ "Kontext": {
+  "en": "Context",
+  "fi": "Konteksti"
+ },
+ "Rechner": {
+  "en": "PC",
+  "fi": "Tietokone"
+ },
+ "Prozessor": {
+  "en": "Processor",
+  "fi": "Suoritin"
+ },
+ "Tempo": {
+  "en": "Speed",
+  "fi": "Nopeus"
+ },
+ "Lesen": {
+  "en": "Reading",
+  "fi": "Luku"
+ },
+ "Schreiben": {
+  "en": "Writing",
+  "fi": "Kirjoitus"
+ },
+ "Zusammen": {
+  "en": "Total",
+  "fi": "Yhteensä"
+ },
+ "Fassungen": {
+  "en": "Versions",
+  "fi": "Versiot"
+ },
+ "Werkzeug": {
+  "en": "Tool",
+  "fi": "Työkalu"
+ },
+ "Format des Berichts": {
+  "en": "Report format",
+  "fi": "Raportin muoto"
+ },
+ "Ergebnisse": {
+  "en": "Results",
+  "fi": "Tulokset"
+ },
+ "Fälle": {
+  "en": "Cases",
+  "fi": "Tapaukset"
  }
 }
