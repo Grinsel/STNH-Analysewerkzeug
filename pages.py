@@ -210,7 +210,11 @@ class ReportPage(stepkeys.StepKeys):
                            ("problem", "Problem"), ("cause", "Mögliche Ursache"), ("fix", "Lösungsvorschlag")):
             head = ttk.Frame(left)
             head.pack(fill="x", pady=(6, 0))
-            ttk.Label(head, text=label, style="Head.TLabel").pack(side="left")
+            lbl = ttk.Label(head, text=label, style="Head.TLabel")
+            if key == "summary":                             # der längste Text, auf Finnisch zu breit für eine Zeile
+                app._wrapped(lbl).pack(side="left", fill="x", expand=True)
+            else:
+                lbl.pack(side="left")
             if key == "problem":
                 tip(ttk.Button(head, text="Σ Aus dem ganzen Fall …", command=lambda: digest.to_report(app)),
                     "Eine KI fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, mit Vorschau").pack(side="right")
@@ -306,6 +310,7 @@ class ReportPage(stepkeys.StepKeys):
                   text="Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → "
                        "Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → "
                        "Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort.")).pack(fill="x", pady=4)
+        flow.stack(right, round(40 * app.scale))
         self.refresh_logs()
 
     # ---------- Tags ----------
@@ -1195,6 +1200,12 @@ class ReportPage(stepkeys.StepKeys):
         return steps
 
     def _update_step_label(self):
+        before = str(self.btn_step.cget("text"))
+        self._write_step_label()
+        if str(self.btn_step.cget("text")) != before:
+            flow.free(self.btn_step.master)                  # der neue Text kann breiter sein
+
+    def _write_step_label(self):
         steps, wait = self._steps(), self._wait
         if self._step >= len(steps):
             self.btn_step.configure(text=f"✓ Alles kopiert – Tags anklicken: {tags.with_open(self.chosen_tags())}. Dann unten den Link eintragen", state="normal")
@@ -1356,7 +1367,7 @@ class TestmodPage:
 
         # --- Vorschläge der KI-Analyse
         ttk.Label(left, text="Vorschläge der KI-Analyse (aktueller Fall)", style="Head.TLabel").pack(anchor="w")
-        # Alle drei Listen teilen sich den übrigen Platz, sonst fehlen im kleinen Fenster unten die Knöpfe
+        # Alle drei Listen teilen sich den übrigen Platz, siehe flow.stack
         self.lst_sugg = tk.Listbox(left, height=2, relief="flat", highlightthickness=0,
                                    selectmode="extended", exportselection=False)
         self.lst_sugg.pack(fill="both", expand=True)
@@ -1407,10 +1418,11 @@ class TestmodPage:
         self.lst_loc = tk.Listbox(left, height=2, relief="flat", highlightthickness=0,
                                   selectmode="extended", exportselection=False)
         b3 = ttk.Frame(left)
-        b3.pack(side="bottom", fill="x", pady=2)             # vor der Liste: Wird es eng, gibt sie nach und nicht der Knopf
         self.lst_loc.pack(fill="both", expand=True)
+        b3.pack(fill="x", pady=2)
         self.lst_loc.bind("<<ListboxSelect>>", lambda e: self._loc_pick())
         ttk.Button(b3, text="Herausnehmen", command=self.remove_loc).pack(side="left")
+        flow.stack(left, round(18 * app.scale))
         self.app.texts_extra = getattr(self.app, "texts_extra", []) + [self.lst_loc, self.lst_sugg]
 
         # --- Testergebnis
