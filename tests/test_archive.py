@@ -17,7 +17,7 @@ class InTheTool(AppCase):
         for cid, title, where in (("2026-12-01_100000", "Borg fehlt", ""), ("2026-12-02_100000", "Borg alt", "_archiv"), ("2026-12-03_100000", "Klingonen", "_archiv")):
             d = self.app.CASES / where
             d.mkdir(parents=True, exist_ok=True)
-            (d / f"{cid}.json").write_text(json.dumps({"when": "2026-12-01 10:00", "title": title, "desc": "x STH_borg.1007", "status": "Entwurf"}), encoding="utf-8")
+            (d / f"{cid}.json").write_text(json.dumps({"when": "2026-12-01 10:00", "title": title, "desc": "x", "status": "Entwurf"}), encoding="utf-8")
         self.page = self.app.cases_page
         self.app.refresh_cases()
         self.page.fill()
