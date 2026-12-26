@@ -7710,5 +7710,65 @@
  "Verweise, die sich nicht prüfen lassen, weil ihre Art unbekannt ist oder erst das Spiel sie einsetzt: {}.": {
   "en": "References that cannot be checked because their type is unknown or only the game fills them in: {}.",
   "fi": "Viittaukset, joita ei voi tarkistaa, koska niiden laji on tuntematon tai vasta peli täyttää ne: {}."
+ },
+ "Sammelfall": {
+  "en": "Collective case",
+  "fi": "Koontitapaus"
+ },
+ "Als ein Sammelfall …": {
+  "en": "As one collective case …",
+  "fi": "Yhdeksi koontitapaukseksi …"
+ },
+ "Neuer Fall mit dem Titel:": {
+  "en": "New case with the title:",
+  "fi": "Uusi tapaus otsikolla:"
+ },
+ "An diesen Fall anhängen:": {
+  "en": "Add to this case:",
+  "fi": "Lisää tähän tapaukseen:"
+ },
+ "Anlegen": {
+  "en": "Create",
+  "fi": "Luo"
+ },
+ "Anhängen": {
+  "en": "Add",
+  "fi": "Lisää"
+ },
+ "Das kommt in den Fall": {
+  "en": "This goes into the case",
+  "fi": "Tämä lisätään tapaukseen"
+ },
+ "Der Fall kennt schon alles davon.": {
+  "en": "The case already knows all of this.",
+  "fi": "Tapaus sisältää jo kaiken tämän."
+ },
+ "Der Fall ist schon gemeldet. Danach gibt es einen kurzen Nachtrag zum Kopieren.": {
+  "en": "The case has already been reported. Afterwards you get a short addition to copy.",
+  "fi": "Tapaus on jo ilmoitettu. Sen jälkeen saat lyhyen kopioitavan lisäyksen."
+ },
+ "Der Fall lässt sich nicht lesen.": {
+  "en": "The case cannot be read.",
+  "fi": "Tapausta ei voi lukea."
+ },
+ "Sammelfall angelegt. Er ist in „Meldungen“ markiert.": {
+  "en": "Collective case created. It is selected in “Messages”.",
+  "fi": "Koontitapaus luotu. Se on valittuna kohdassa ”Viestit”."
+ },
+ "An den Fall angehängt.": {
+  "en": "Added to the case.",
+  "fi": "Lisätty tapaukseen."
+ },
+ "Nachtrag für Discord": {
+  "en": "Addition for Discord",
+  "fi": "Lisäys Discordiin"
+ },
+ "Der Fall ist schon gemeldet. Diesen Text kannst du im Beitrag als Antwort einfügen.": {
+  "en": "The case has already been reported. You can paste this text into the post as a reply.",
+  "fi": "Tapaus on jo ilmoitettu. Voit liittää tämän tekstin viestiin vastauksena."
+ },
+ "Nicht gespeichert: {}": {
+  "en": "Not saved: {}",
+  "fi": "Ei tallennettu: {}"
  }
 }

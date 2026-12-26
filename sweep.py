@@ -26,6 +26,7 @@ from tkinter import messagebox, ttk
 import brand
 import cases as cs
 import civics
+import collect
 import costs
 import councilors
 import lang
@@ -384,6 +385,8 @@ class Window(tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn_make = ttk.Button(low, text="Entwürfe anlegen", command=self.make, state="disabled")
         self.btn_make.pack(side="left")
+        self.btn_one = ttk.Button(low, text="Als ein Sammelfall …", command=self.collect, state="disabled")
+        self.btn_one.pack(side="left", padx=(6, 0))
         self.btn_claude = ttk.Button(low, text="☁ Von Claude gegenprüfen", command=self.run_claude, state="disabled")
         self.btn_claude.pack(side="left", padx=6)
         self.var_count = tk.StringVar(self)
@@ -657,6 +660,7 @@ class Window(tk.Toplevel):
         sel = self.chosen()
         new = [g for g in sel if not g.known]
         self.btn_make.configure(state="normal" if new and not self.app._busy else "disabled")
+        self.btn_one.configure(state="normal" if new and not self.app._busy else "disabled")
         ask = self.doubtful()
         self.btn_claude.configure(text=f"☁ Von Claude gegenprüfen (Anfragen: {self.requests(len(ask))})" if ask else "☁ Von Claude gegenprüfen", state="normal" if ask and not self.app._busy else "disabled")
         count = {x: sum(g.level == x for g in self.found) for x in (SURE, MAYBE)}
@@ -665,6 +669,17 @@ class Window(tk.Toplevel):
         g = sel[0] if len(sel) == 1 else None
         said = g and next((r["claude"] for r in g.rows if r.get("claude")), None)
         self.app._set_text(self.txt, "" if g is None else (f"Claude: {tr(said['says'])}. {said['why']}\n\n" if said else "") + "\n".join(f"{r['key']}  ({r['place']})\n   {tr(r['note'])}" + (f"\n   Zitat: {r['quote']}" if r.get("quote") else "") + (f"\n   {tr('Die lokale KI meldet dasselbe')}: {r['also']}" if r.get("also") else "") for r in g.rows[:40]))
+
+    def collect(self):
+        """Alle markierten Funde in einen Fall, neu oder an einen bestehenden."""
+        new = [g for g in self.chosen() if not g.known]
+        if new and not self.app._busy:
+            collect.Window(self, self.app, self.area, new, self._collected)
+
+    def _collected(self, cid: str):
+        if self.winfo_exists():
+            self.regroup()
+        self.app.cases_page.show_auto([cid])
 
     def make(self):
         app, new = self.app, [g for g in self.chosen() if not g.known]

@@ -1,7 +1,7 @@
 # Einundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tests nachgebessert: 1.106.5. Name ARGUS (G114) ist 1.107.0. Archiv (G107) ist 1.108.0. Verweise (G108) ist 1.109.0.
+Ergebnis: Tests nachgebessert: 1.106.5. Name ARGUS (G114) ist 1.107.0. Archiv (G107) ist 1.108.0. Verweise (G108) ist 1.109.0. Sammelfälle (G109) ist 1.110.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -225,3 +225,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Nicht geprüft:** 13 Verweise mit unbekannter Art oder einem Platzhalter darin. Das Fenster nennt die Zahl.
 - Bei der Beta können die Zahlen anders sein, ich habe sie nicht.
 - „Vermutlich zu sehen“ heißt: Ein Skript oder ein anderer Text nennt den Schlüssel, oder er gehört zu etwas, das es gibt. Texte ganz in Großbuchstaben holt das Spiel selbst, die gelten immer als benutzt.
+
+**G109 · Sammelfälle, 1.110.0**
+
+- „Als ein Sammelfall …“ steht in der Großprüfung neben „Entwürfe anlegen“. Der vorgeschlagene Titel nennt Bereich, Ursache und Anzahl, zum Beispiel „Verweise in Texten: Auf Deutsch falsch, 12 Funde“.
+- **An einen bestehenden Fall anhängen** geht im selben Fenster, auch an einen, der gerade offen ist. Getipptes bleibt erhalten.
+- **Gemeldeter Fall:** Danach erscheint ein englischer Nachtrag zum Kopieren, bei Bedarf in mehreren Nachrichten.
+- **„Schon ein Fall?“** erkennt jeden Fund im Sammelfall. Für deine drei von Hand angelegten: Die Funde einmal anhängen. Steht der Schlüssel dort schon im Text, merkt sich der Fall nur die Kennung und schreibt nichts doppelt.
+- Über 300 Funde steht am Ende nur noch die Zahl der übrigen.

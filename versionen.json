@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.110.0",
+  "datum": "26.12.2026",
+  "de": [
+   "In MIDAS lassen sich mehrere Funde zu einem Sammelfall machen oder an einen bestehenden Fall hängen. Ist der schon gemeldet, gibt es einen kurzen Nachtrag zum Kopieren."
+  ],
+  "en": [
+   "In MIDAS you can turn several findings into one collective case or add them to an existing case. If that one has already been reported, you get a short addition to copy."
+  ],
+  "fi": [
+   "MIDAKSESSA useita löydöksiä voi koota yhdeksi koontitapaukseksi tai lisätä olemassa olevaan tapaukseen. Jos se on jo ilmoitettu, saat lyhyen kopioitavan lisäyksen."
+  ]
+ },
+ {
   "version": "1.109.0",
   "datum": "26.12.2026",
   "de": [
