@@ -99,7 +99,7 @@ class InTheTool(AppCase):
 
     def test_switching_collects_no_pictures(self):
         app = self.app
-        count = lambda: len(app.tk.splitlist(app.tk.call("image", "names")))
+        count = lambda: sum(str(n).startswith("pyimage") for n in app.tk.splitlist(app.tk.call("image", "names")))      # nur eigene, Tk 9 bringt selbst welche mit
         app.set_theme("starnight", look.ROUND)
         app.update()
         first = count()

@@ -100,8 +100,8 @@ class Words:
 
 
 def _units(text: str) -> int:
-    """Länge, wie Tk sie zählt: Ein Emoji sind dort zwei Zeichen."""
-    return len(text.encode("utf-16-le")) // 2
+    """Länge, wie Tk sie zählt: Ein Emoji sind dort bis Tk 8.6 zwei Zeichen, ab Tk 9 eines."""
+    return len(text) if tk.TkVersion >= 9 else len(text.encode("utf-16-le")) // 2
 
 
 class Watch:

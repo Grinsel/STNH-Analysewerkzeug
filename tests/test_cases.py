@@ -1,5 +1,6 @@
 """Tests für Ampel, „Schon gemeldet?“, Status und Bereinigung. Start: python -m unittest discover tests"""
 import json
+import os
 import re
 import sys
 import tempfile
@@ -80,8 +81,14 @@ class Earlier(unittest.TestCase):
             self.case(ids[-1], archive=i % 2 == 1)
         self.assertEqual(len(set(ids)), 4)
 
+    def test_saved_twice_at_the_same_time(self):
+        f, ix = self.dir / "2026-01-01_100000.json", cases.CaseIndex(self.dir)
+        for status in ("Entwurf", "gemeldet"):
+            f.write_text(json.dumps({"title": "t", "status": status}), encoding="utf-8")
+            os.utime(f, (1_700_000_000, 1_700_000_000))                         # die Uhr des Laufwerks ist grob
+            self.assertEqual(ix.read(f).status, status)
+
     def test_changed_case_is_read_again(self):
-        import os
         ix = cases.CaseIndex(self.dir)
         f = self.case("2026-12-01_100000", status="Entwurf")
         self.assertEqual(ix.all()[0].status, "Entwurf")
