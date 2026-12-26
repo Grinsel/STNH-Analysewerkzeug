@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.98.1 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.99.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -440,6 +440,20 @@ Läuft das Werkzeug beim Spielen nebenher, zeigt es nach dem Beenden von Stellar
 - **Lohnt sich ein Entwurf?** Bekannte Meldungen erklärt das Werkzeug in einfachen Worten, wenn du die Zeile anklickst. Es sagt nur, was die Meldung selbst sagt. Unbekannte bleiben ohne Erklärung.
 - **→ Entwurf anlegen** macht daraus einen Fall in „Meldungen“. Der offene Fall bleibt, wie er ist.
 - Abschalten: Haken im Fenster oder unter **⚙ Einstellungen**. Im Anfänger-Modus erscheint sie nicht. Am Spiel ändert das Werkzeug nichts, es sieht nur nach, ob es läuft.
+
+## 4d. Benchmarks: Wie gut ist welche lokale KI?
+
+**📊 Benchmarks** oben neben „Lokales Modell“ (Stufen Fortgeschritten und Experte) prüft deine lokalen Modelle mit Fällen, deren Lösung feststeht.
+
+- **Größe** wählen, Modelle ankreuzen, **▶ Start**. Die Modelle laufen nacheinander.
+    - **klein:** 20 erfundene Einträge, ohne Mod. Auf jedem Rechner gleich, darum am besten zum Vergleichen.
+    - **mittel:** dazu 20 echte Staatselemente und drei Analysen.
+    - **groß:** dazu zwei weitere Analysen, alles dreimal. Zeigt, wie zuverlässig ein Modell ist.
+- **Bewertet wird ohne KI**, Claude wird nie gefragt. Eine Gesamtnote gibt es nicht: Gefundene Fehler, falsche Alarme und Zeit stehen nebeneinander. „Zitat falsch“ zählt Behauptungen, die sich nicht belegen ließen.
+- Eine Aufgabe anklicken zeigt unten Antwort und Lösung. Bei einer Analyse kannst du das **Urteil ändern**, denn Suchmuster können sich irren. Es steht dann „von Hand“ dabei.
+- **Anhalten und fortsetzen** geht jederzeit, auch nach einem Neustart. Gespeichert wird nach jeder Aufgabe, in `benchmarks/ergebnisse`.
+- **Nie neben Stellaris:** Läuft das Spiel, startet nichts. Startest du es währenddessen, bricht die Aufgabe sofort ab. Danach geht es erst auf einen Klick weiter.
+- Ist ein Fehler in einer neuen Mod-Version behoben, steht dort „überholt seit …“, und der Fall zählt nicht.
 
 ## 5. Debug-Protokoll
 
