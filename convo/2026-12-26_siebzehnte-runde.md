@@ -1,6 +1,6 @@
 # Siebzehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: Pull Requests 111 bis 113 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Status: offen (wartet auf Spock: testen). Die Pull Requests sind übernommen, die Fragen am Ende sind beantwortet.
 Ergebnis: Vorschlag aus „Meldungen“ (G90) ist 1.95.0. Bessere Tags (G91) sind 1.95.1. Staatselemente und Claude als Prüfer (G92) sind 1.96.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
@@ -106,3 +106,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 
 - Staatselemente ganz ohne Wirkung kann das Werkzeug auch ohne KI finden, so wie bei den Eigenschaften. Soll das als „sicher“ in die Liste, oder bleibt es wie bestellt eine Frage an die KI?
 - 38 Ratsposten gehören zu keinem Staatselement (Forschung, Verteidigung und so weiter). Sollen die ein eigener Bereich werden?
+
+## 2026-12-26 · Spock (eingetragen von Claude für Spock)
+
+Antworten auf die zwei Fragen, der Auftrag dazu steht in `2026-12-26_achtzehnte-runde.md`:
+
+- Staatselemente ganz ohne Wirkung: ohne KI finden, aber als „Verdacht“, nicht als „sicher“ (G93).
+- Ratsposten ohne Staatselement: ja, als eigener Bereich, nach den Staatselementen (G94).
