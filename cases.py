@@ -4,14 +4,19 @@
   CaseIndex   liest faelle/*.json und das Archiv: Titel, Status, Link, Event-IDs und Schlüssel je Fall
   earlier     Schon gemeldet? Frühere Fälle mit derselben Event-ID oder demselben Schlüssel
   checklist   Ampel: Was fehlt dem Bericht noch?
-  private     Windows-Benutzernamen in Pfaden ersetzen, bevor etwas das Werkzeug verlässt
+  private     Benutzernamen in Pfaden und den Rechnernamen ersetzen, bevor etwas das Werkzeug verlässt
+  still_named sieht zum Schluss nach, ob der Benutzername noch irgendwo im Paket steht
 """
 from __future__ import annotations
 
+import io
 import json
 import os
+import platform
 import re
 import time
+import zipfile
+import zlib
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -46,16 +51,37 @@ DISCORD_LINK = re.compile(r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/chan
 HIDDEN = "<user>"
 KEEP = {"public", "default", "all users", "default user", HIDDEN}
 USER_DIR = re.compile(r"([\\/]Users[\\/]+)([^\\/:*?\"<>|\r\n]+)(?=[\\/])", re.I)
+HOME_DIR = re.compile(r"((?<![\w.\-])[\\/]+home[\\/]+)([^\\/:*?\"<>|\s]+)(?=[\\/])", re.I)            # Linux, über Proton auch als Z:\home\…
+FULL_PATH = re.compile(r"(?:(?<![A-Za-z0-9])[A-Za-z]:(?=[\\/])|(?<![\w.\-<>/\\])(?=/\w|\\{2,4}\w))(?:[^:*?\"<>|\r\n]|<user>)*")          # C:\…, /…, \\Rechner\…
 TEXT_FILES = {".log", ".txt", ".md", ".csv", ".yml", ".json"}
 
 
-def private(text: str, user: str | None = None) -> str:
-    """C:\\Users\\Max\\… -> C:\\Users\\<user>\\… Nur in Pfaden: Der Name allein könnte auch ein Wort aus der Mod sein."""
-    text = USER_DIR.sub(lambda m: m.group(0) if m.group(2).lower() in KEEP else m.group(1) + HIDDEN, text)
-    user = user or os.environ.get("USERNAME") or Path.home().name
-    if user and user.lower() not in KEEP:                   # Pfad endet mit dem Namen
-        text = re.sub(r"([\\/]Users[\\/]+)" + re.escape(user) + r"(?![\w.\-])", lambda m: m.group(1) + HIDDEN, text, flags=re.I)
+def private(text: str, user: str | None = None, pc: str | None = None) -> str:
+    """C:\\Users\\Max\\… -> C:\\Users\\<user>\\…, ebenso /home/max/… Der eigene Name auch als Ordner in jedem anderen vollen Pfad.
+    Nur in Pfaden: Der Name allein könnte auch ein Wort aus der Mod sein."""
+    user, pc = me() if user is None else user, computer() if pc is None else pc
+    low = text.lower()
+    mine = bool(user) and user.lower() not in KEEP and user.lower() in low
+    if mine:
+        own = re.compile(r"(?<=[\\/])" + re.escape(user) + r"(?=[\\/]|$)", re.I)
+        text = FULL_PATH.sub(lambda m: own.sub(HIDDEN, m.group(0)), text)
+    for one in (USER_DIR, HOME_DIR):
+        text = one.sub(lambda m: m.group(0) if m.group(2).lower() in KEEP else m.group(1) + HIDDEN, text)
+    if mine:                                                # erst jetzt, sonst bliebe von „Max Muster“ der Nachname stehen
+        text = re.sub(r"([\\/]Users[\\/]+|(?<![\w.\-])[\\/]+home[\\/]+)" + re.escape(user) + r"(?![\w.\-])", lambda m: m.group(1) + HIDDEN, text, flags=re.I)     # Pfad endet mit dem Namen
+    if pc and pc.lower() in low:
+        # DESKTOP-AB12 ist eindeutig. Heißt der Rechner „Enterprise“, zählt nur die Freigabe im Netz: \\Enterprise\…
+        odd = re.search(r"[\d_\-]", pc) and len(pc) > 3
+        text = re.sub((r"(?<![\w\-])" if odd else r"(?<=\\\\)") + re.escape(pc) + r"(?![\w\-])", "<pc>", text, flags=re.I)
     return text
+
+
+def me() -> str:
+    return os.environ.get("USERNAME") or os.environ.get("USER") or Path.home().name
+
+
+def computer() -> str:
+    return os.environ.get("COMPUTERNAME") or platform.node()
 
 
 def decoded(raw: bytes):
@@ -74,6 +100,51 @@ def clean_file(path: Path) -> bool:
         return False
     path.write_bytes(encode(new))
     return True
+
+
+PICTURES = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif"}
+PIECE = 1 << 22
+
+
+def _names(fh, user: str) -> bool:
+    """Steht der Name noch darin? In einem Pfad zählt er immer, als einzelnes Wort erst ab vier Zeichen: „max“ steht in jedem Log."""
+    hits = []
+    for enc in ("utf-8", "utf-16-le"):
+        name, gap = re.escape(user.lower().encode(enc)), b"\0?" if enc == "utf-16-le" else b""
+        path = rb"[\\/]" + gap + name + rb"(?=[\\/])|[\\/]" + gap + name + rb"(?![\w.\-])"
+        hits.append((user.lower().encode(enc), re.compile(path + (rb"|(?<![\w\-])" + name + rb"(?![\w\-])" if len(user) > 3 and not gap else b""))))
+    rest = b""
+    while piece := fh.read(PIECE):
+        now = rest + piece.lower()
+        if any(raw in now and rx.search(now) for raw, rx in hits):
+            return True
+        rest = now[-200:]
+    return False
+
+
+def still_named(folder: Path, user: str | None = None) -> list[str]:
+    """Dateien im Paket, in denen der eigene Benutzername noch steht. Sieht auch in .zip und Spielstände. Bilder kann niemand so lesen."""
+    user = me() if user is None else user
+    out = []
+    if not user or user.lower() in KEEP:
+        return out
+    for f in sorted(folder.iterdir()):
+        if not f.is_file() or f.suffix.lower() in PICTURES:
+            continue
+        try:
+            if zipfile.is_zipfile(f):
+                with zipfile.ZipFile(f) as z:
+                    for name in z.namelist():
+                        with z.open(name) as fh:
+                            if _names(io.BytesIO(name.encode("utf-8")), user) or _names(fh, user):
+                                out.append(f"{f.name} ({name})")
+            else:
+                with f.open("rb") as fh:
+                    if _names(fh, user):
+                        out.append(f.name)
+        except (OSError, zipfile.BadZipFile, RuntimeError, NotImplementedError, zlib.error):
+            continue                                        # unlesbar oder verschlüsselt
+    return out
 
 
 # --------------------------------------------------------------------------

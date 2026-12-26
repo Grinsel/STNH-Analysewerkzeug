@@ -211,6 +211,18 @@ class InTheTool(AppCase):
         r.drop_crash()
         self.assertEqual(r.files, [])
 
+    def test_warning_when_the_name_is_still_in_the_package(self):
+        r = self.app.report_page
+        r.vars["title"].set("T")
+        r._make_package()
+        self.assertEqual(self.dialogs, [])
+        extra = self.app.CASES.parent / "liste.bin"
+        extra.write_bytes(b"D:/Eigene/Benutzerin7/x")
+        r.files = [extra]
+        with mock.patch.dict(os.environ, USERNAME="Benutzerin7"):
+            r._make_package()
+        self.assertIn("liste.bin", self.dialogs[-1]["message"])
+
     def test_after_the_game(self):
         import aftergame as ag
         app, now = self.app, time.time()

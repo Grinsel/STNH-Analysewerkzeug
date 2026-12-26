@@ -17,7 +17,6 @@ Aufträge der zwanzigsten Runde, Einzelheiten in `2026-12-26_zwanzigste-runde.md
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G103 | Benutzernamen in Logs und Anhängen: Lücken schließen | beauftragt |
 | G100 | Testpläne der Entwickler direkt aus dem Berichte-Repo holen | Idee, nicht in dieser Runde |
 
 ### Später
@@ -183,6 +182,7 @@ Aufträge der zwanzigsten Runde, Einzelheiten in `2026-12-26_zwanzigste-runde.md
 | G106 | Benchmarks: Bewertung nachgebessert, alte Läufe neu bewerten, „Belege fehlen“ sicher erkannt | 1.103.0 |
 | G101 | Angabe im Bericht, woher Stellaris stammt (`**Store:**`) | 1.104.0 |
 | G102 | Absturzbericht von Stellaris anhängen, Pflicht beim Tag „Crash“, bereinigt und als eine `.zip` (`gamecrash.py`) | 1.105.0 |
+| G103 | Benutzernamen in Logs und Anhängen: auch Linux, verschobene Ordner und Rechnername, zum Schluss Warnung mit Dateiname | 1.106.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

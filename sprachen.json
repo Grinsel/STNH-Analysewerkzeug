@@ -7558,5 +7558,9 @@
  "Stellaris ist abgestürzt. Als Art des Fehlers „Absturz“ wählen, dann lässt sich der Absturzbericht anhängen.": {
   "en": "Stellaris crashed. Choose “Crash” as the kind of bug, then you can attach the crash report.",
   "fi": "Stellaris kaatui. Valitse virheen lajiksi ”Kaatuminen”, niin voit liittää kaatumisraportin."
+ },
+ "Bitte vor dem Senden prüfen: Dein Benutzername steht noch in {}.\n\nEs kann auch ein gewöhnliches Wort sein. Das Werkzeug ändert diese Dateien nicht.": {
+  "en": "Please check before sending: Your user name is still in {}.\n\nIt may also be an ordinary word. The tool does not change these files.",
+  "fi": "Tarkista ennen lähettämistä: Käyttäjänimesi on vielä tiedostoissa {}.\n\nSe voi olla myös tavallinen sana. Työkalu ei muuta näitä tiedostoja."
  }
 }

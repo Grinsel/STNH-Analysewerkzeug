@@ -1305,6 +1305,8 @@ class ReportPage(stepkeys.StepKeys):
                              "forum_beitrag.md": ("\n\n----- nächste Nachricht -----\n\n").join(r.parts())})
         limit = float(self.app.cfg.get("discord_upload_mb", 50))
         self.app.var_info.set(f"Bugreport-Paket: {folder}")
+        if named := cs.still_named(folder):
+            self._tell("Bugreport", f"Bitte vor dem Senden prüfen: Dein Benutzername steht noch in {', '.join(named)}.\n\nEs kann auch ein gewöhnliches Wort sein. Das Werkzeug ändert diese Dateien nicht.")
         return folder, r, [p.name for p in rp.attachments(folder) if p.stat().st_size > limit * 1_048_576]
 
     def package(self):

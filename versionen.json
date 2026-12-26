@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.106.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Benutzernamen werden jetzt auch in Linux-Pfaden (/home/…) und in verschobenen Ordnern wie D:\\Eigene\\Name entfernt, der Rechnername ebenfalls.",
+   "Neu: Steht dein Benutzername danach noch irgendwo im Paket, auch in .zip oder Spielstand, warnt das Werkzeug vor dem Senden und nennt die Datei."
+  ],
+  "en": [
+   "User names are now also removed from Linux paths (/home/…) and from moved folders like D:\\Own\\Name, and so is the name of the computer.",
+   "New: If your user name is still somewhere in the package, even in a .zip or save, the tool warns you before sending and names the file."
+  ],
+  "fi": [
+   "Käyttäjänimet poistetaan nyt myös Linux-poluista (/home/…) ja siirretyistä kansioista kuten D:\\Omat\\Nimi, samoin tietokoneen nimi.",
+   "Uutta: Jos käyttäjänimesi on vielä jossain paketissa, myös .zip-tiedostossa tai tallennuksessa, työkalu varoittaa ennen lähettämistä ja nimeää tiedoston."
+  ]
+ },
+ {
   "version": "1.105.0",
   "datum": "26.12.2026",
   "de": [

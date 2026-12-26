@@ -1,7 +1,7 @@
 # Zwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Aufräumen (G99) ist 1.102.0. Runder Schritt (G104) ist 1.102.1. Komma (G105) ist 1.102.2. Bewertung (G106) ist 1.103.0. Laden (G101) ist 1.104.0. Absturzbericht (G102) ist 1.105.0.
+Ergebnis: Aufräumen (G99) ist 1.102.0. Runder Schritt (G104) ist 1.102.1. Komma (G105) ist 1.102.2. Bewertung (G106) ist 1.103.0. Laden (G101) ist 1.104.0. Absturzbericht (G102) ist 1.105.0. Namen (G103) ist 1.106.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -188,3 +188,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Spielername:** In `settings.txt` wird er immer ersetzt, in den anderen Dateien als ganzes Wort ab vier Zeichen. Kürzere sind zu oft ein gewöhnliches Wort.
 - Ältere Spielversionen legen die Dateien in einen Unterordner `logs`. Auch das geht.
 - **Mit einem echten, vollständigen Absturzordner ist es nicht geprüft.** Den Aufbau kenne ich aus dem Brief, dazu die Zeilen aus einem echten `system.log`. Bitte einmal mit deinem Ordner ausprobieren und in die `.zip` sehen.
+
+**G103 · Benutzernamen in Logs und Anhängen, 1.106.0**
+
+- Alle drei Beispiele aus der Tabelle werden jetzt ersetzt. `/home/<Name>` gilt für jeden Namen, der eigene Benutzername außerdem als ganzer Ordner in jedem vollen Pfad.
+- Pfade innerhalb der Mod wie `common/max/a.txt` bleiben stehen, einzelne Wörter auch.
+- **Rechnername:** Mit Ziffer oder Bindestrich, etwa `DESKTOP-AB12`, wird er überall zu `<pc>`. Heißt der Rechner wie ein gewöhnliches Wort, zum Beispiel „Enterprise“, nur in Netzwerkpfaden wie `\\Enterprise\…`. Sonst träfe es Texte aus der Mod.
+- **Zum Schluss:** `cases.still_named` sieht in jede Datei des Pakets, auch in `.zip` und Spielstand. Steht der Benutzername noch darin, kommt vor dem Senden ein Hinweis mit der Datei. Namen mit bis zu drei Zeichen zählen dabei nur in Pfaden, sonst käme die Warnung wegen `max` bei jedem Log.
+- Bilder prüft das Werkzeug nicht.
+- **Offene Frage:** Soll das Werkzeug Spielernamen in Mehrspieler-Spielständen durch „Player 1“ und so weiter ersetzen können? Dafür ist noch nichts gebaut.

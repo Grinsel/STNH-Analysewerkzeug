@@ -5,6 +5,7 @@ import re
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,7 +26,50 @@ class Private(unittest.TestCase):
                 (r"C:\Users\Public\x und C:\Users\<user>\y", r"C:\Users\Public\x und C:\Users\<user>\y"),
                 ("max = 50000 # Users", "max = 50000 # Users"),
                 (r"C:\Users\maximal", r"C:\Users\maximal")):
-            self.assertEqual(cases.private(text, "max"), want)
+            self.assertEqual(cases.private(text, "max", ""), want)
+
+    def test_linux_proton_and_moved_folders(self):
+        for text, want in (
+                ("/home/max/.local/share/x", "/home/<user>/.local/share/x"),
+                ("open /home/anna/x", "open /home/<user>/x"),                               # auch der Name von jemand anderem
+                (r"Z:\home\max\x", r"Z:\home\<user>\x"),
+                (r'"Z:\\home\\max\\x"', r'"Z:\\home\\<user>\\x"'),
+                ("Ordner /home/max", "Ordner /home/<user>"),
+                (r"D:\Eigene\Max\Documents\a.txt", r"D:\Eigene\<user>\Documents\a.txt"),
+                (r"D:\Eigene\Max", r"D:\Eigene\<user>"),
+                (r"D:\Max\Users\Max\a", r"D:\<user>\Users\<user>\a"),
+                (r"D:\Eigene\Maximal\a", r"D:\Eigene\Maximal\a"),
+                ("common/max/a.txt line: 3, max = 5", "common/max/a.txt line: 3, max = 5"),       # Ordner und Wörter der Mod
+                ("https://example.com/home/max/x", "https://example.com/home/max/x")):
+            self.assertEqual(cases.private(text, "max", ""), want)
+
+    def test_name_of_the_computer(self):
+        for pc, text, want in (
+                ("DESKTOP-AB12", "Host desktop-ab12 ok, DESKTOP-AB123", "Host <pc> ok, DESKTOP-AB123"),
+                ("Enterprise", r"Die Enterprise fliegt, \\Enterprise\Spiele\a", r"Die Enterprise fliegt, \\<pc>\Spiele\a"),
+                ("", "nichts", "nichts")):
+            self.assertEqual(cases.private(text, "max", pc), want)
+
+    def test_last_look_into_every_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "ok.log").write_text("Spockler und Users/<user>/x", encoding="utf-8")
+            (d / "wort.log").write_text("Hallo SPOCK!", encoding="utf-8")
+            (d / "zwei.txt").write_text(r"D:\Spock\x", encoding="utf-16")
+            (d / "bild.png").write_bytes(b"Spock")
+            for name, inside in (("a.sav", {"meta": "x", "gamestate": "x" * (cases.PIECE - 3) + " Spock "}), ("b.zip", {"error.log": "nichts"})):
+                with zipfile.ZipFile(d / name, "w", zipfile.ZIP_DEFLATED) as z:
+                    for n, text in inside.items():
+                        z.writestr(n, text)
+            self.assertEqual(cases.still_named(d, "Spock"), ["a.sav (gamestate)", "wort.log", "zwei.txt"])
+            self.assertEqual(cases.still_named(d, "Public"), [])
+
+    def test_a_short_name_counts_only_in_a_path(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "a.log"
+            for text, want in (("max = 5", []), ("x/max/y", ["a.log"]), ("x/maximum/y", [])):
+                f.write_text(text, encoding="utf-8")
+                self.assertEqual(cases.still_named(Path(d), "Max"), want)
 
     def test_package_is_clean_and_original_untouched(self):
         with tempfile.TemporaryDirectory() as d:
