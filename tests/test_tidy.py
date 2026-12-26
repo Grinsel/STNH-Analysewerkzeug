@@ -1,5 +1,6 @@
 """Aufgeräumte Oberfläche (flow.py): Nichts ist verschwunden, nichts abgeschnitten. Start: python -m unittest discover tests"""
 import sys
+import time
 import tkinter as tk
 import unittest
 from pathlib import Path
@@ -195,6 +196,52 @@ class Rows(AppCase):
         self.settle(w)
         self.assertEqual((bool(a.winfo_ismapped()), bool(b.winfo_ismapped()), bool(c.winfo_ismapped())), (False, True, True))
         self.assertNotEqual(b.winfo_y(), c.winfo_y())
+
+
+class NeverEnding(AppCase):
+    """Zwei Teile, die sich gegenseitig ändern, dürfen das Fenster nicht anhalten."""
+
+    def test_two_parts_that_never_agree(self):
+        w = tk.Toplevel(self.app)
+        w.geometry("300x200")
+        fr = ttk.Frame(w)
+        fr.pack(fill="x")
+        for n in range(2):
+            ttk.Button(fr, text=f"Knopf {n}").pack(side="left")
+        wrap, runs = flow.Wrap(fr), []
+
+        def layout():
+            wrap._job = None
+            runs.append(1)
+            wrap.later()                                     # als hätte sich schon wieder etwas geändert
+        wrap.layout = layout
+        wrap.later()
+        w.update_idletasks()                                 # käme ohne die Bremse nie zurück
+        self.assertLessEqual(len(runs), flow.Calm.MOST + 2)
+
+    def test_language_and_form_before_the_search_was_ever_seen(self):
+        app, runs = self.app, []
+        real = flow.Wrap.layout
+        with mock.patch.object(flow.Wrap, "layout", lambda s: (runs.append(s), real(s))):
+            app.set_mode("anfaenger")
+            app.deiconify()
+            app.update()
+            for change in (lambda: app.set_language("en"), lambda: app.set_theme(form=look.ROUND), lambda: app.set_theme(form=look.CLASSIC), lambda: app.set_language("de")):
+                change()
+                end = time.time() + 0.5
+                while time.time() < end:
+                    app.update()
+                    time.sleep(0.01)
+                runs.clear()
+                end = time.time() + 0.5
+                while time.time() < end:
+                    app.update()
+                    time.sleep(0.01)
+                self.assertEqual(len(runs), 0)               # es ist Ruhe eingekehrt
+                hint = next(w for w in app._widgets(app) if isinstance(w, ttk.Button) and w.winfo_viewable() and getattr(w, "_tip", None))
+                hint._tip.show()
+                self.assertTrue(hint._tip.win.winfo_exists())
+                hint._tip.hide()
 
 
 class Stack(AppCase):
