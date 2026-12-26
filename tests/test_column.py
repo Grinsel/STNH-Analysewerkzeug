@@ -35,6 +35,14 @@ class Layout(AppCase):
             self.app.update()
             time.sleep(0.01)
 
+    def settled(self):
+        """Höhe des ersten Teils, sobald sie sich nicht mehr ändert. Ein langsamer Rechner braucht dafür länger."""
+        now, old, end = self.app.column.heights[0], None, time.time() + 10
+        while now != old and time.time() < end:
+            self.wait()
+            old, now = now, self.app.column.heights[0]
+        return now
+
     def picture(self):
         app = self.app
         app._auto_read = lambda *a: None
@@ -109,7 +117,7 @@ class Layout(AppCase):
     def test_dragging_is_kept_and_double_click_resets(self):
         app, c = self.app, self.app.column
         self.size(1920, 1300)
-        was = c.heights[0]
+        was = self.settled()
         c._grab(SimpleNamespace(y_root=100), 0)
         c._drag(SimpleNamespace(y_root=160))
         c._drop(None)
@@ -119,7 +127,7 @@ class Layout(AppCase):
         c._drop(None)
         self.assertEqual(c.heights[0], c.parts[0].winfo_reqheight())
         c._reset(0)
-        self.assertEqual((c.heights[0], app.cfg["bug_column"]), (was, [0, 0]))
+        self.assertEqual((self.settled(), app.cfg["bug_column"]), (was, [0, 0]))
 
     def test_folding_by_hand_wins(self):
         app = self.app
