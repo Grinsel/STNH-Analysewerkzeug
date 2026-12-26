@@ -238,7 +238,8 @@ class InTheTool(AppCase):
                 app.main.select(tab)
                 for _ in range(3):
                     app.update()
-                self.assertEqual(self.tight(), [], (form, code, app.main.tab(tab, "text")))
+                with self.subTest(form=form, code=code, tab=app.main.tab(tab, "text")):       # alle Reiter ansehen, nicht nur bis zum ersten Fund
+                    self.assertEqual(self.tight(), [])
         app.set_language("de")
 
     def test_cancel_only_while_something_runs(self):

@@ -59,6 +59,13 @@ class Which(unittest.TestCase):
         self.assertIn("Bezirk", books["de-DE"].suggest("Bezirkk"))
 
 
+class Counting(unittest.TestCase):
+    def test_an_emoji_counts_as_tk_counts_it(self):
+        for version, want in ((8.6, 4), (9.0, 3)):
+            with mock.patch.object(spell.tk, "TkVersion", version):
+                self.assertEqual(spell._units("a🙂ü"), want)
+
+
 class InTheTool(AppCase):
     def setUp(self):
         super().setUp()
