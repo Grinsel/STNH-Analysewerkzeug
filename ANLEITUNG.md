@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.114.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.119.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -11,7 +11,7 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
 ---
 
 Das Werkzeug heißt **A.R.G.U.S.** (Automated Report Generator & Unified Scanner), seine Großprüfung **MIDAS** (Mod Issue Detection & Analysis System). Ordner, Einstellungen, Fälle und Startdatei heißen weiter wie bisher.
-Unter **⚙ Einstellungen** wählst du das **Icon** (Fadenkreuz oder Ring). **🔗 Verknüpfung auf dem Desktop anlegen** legt eine mit diesem Icon an, sie startet dasselbe wie `Starten.bat`. Nach einem Wechsel des Icons noch einmal klicken, dann bekommt sie das neue.
+Unter **⚙ Einstellungen → Aussehen** wählst du das **Icon** (Fadenkreuz oder Ring). **🔗 Verknüpfung anlegen** legt eine auf dem Desktop mit diesem Icon an, sie startet dasselbe wie `Starten.bat`. Wechselst du später das Icon, bekommt die Verknüpfung es mit.
 
 ## 1. Start
 
@@ -19,7 +19,8 @@ Unter **⚙ Einstellungen** wählst du das **Icon** (Fadenkreuz oder Ring). **�
 - Knopf nur mit Symbol? Maus kurz darauf stehen lassen, dann steht da, was er tut.
 - **Obere Reihe**: links der Ordner der Mod (Maus darauf: ganzer Pfad), rechts lokales Modell, **📊 Benchmarks**, **Stufe**, **✅ Testplan**, **⚙ Einstellungen** und die Versionsnummer.
   Wird es eng, bricht jede Reihe mit Knöpfen um. Es fehlt nie etwas.
-- **⚙ Einstellungen** oben rechts, in jeder Stufe: Sprache, Farbe, Form und Ordner (Mod, Stellaris, Logs, Spielstände). ✓ = gefunden.
+- **⚙ Einstellungen** oben rechts, in jeder Stufe. Links wählst du den Bereich: **Allgemein** (Sprache, Fassung der Mod, Rechtschreibung, Übersicht nach dem Spielen), **Aussehen** (Farbe, Form, Icon, Verknüpfung), **Ordner** (Mod, Stellaris, Logs, Spielstände; ✓ = gefunden), **KI**, **Meldungen** (Archiv, Tags), **Wartung** und **Über ARGUS**.
+  Alles wirkt sofort. Steht ⚠ hinter „Ordner“, wurde einer nicht gefunden. Ein Klick auf den Mod-Ordner oben links öffnet gleich diesen Bereich.
 - **Farbe und Form** (unter ⚙), beides wirkt sofort und lässt sich frei kombinieren. Farben: Hell, Hellgrau, Grau, Schwarz, Dunkelblau, **Sternentag** und **Sternennacht**. Formen: **Klassisch** (wie früher), **Eckig** und **Rund**, die beiden mit Kopfzeile,
   orangem Knopf für das Wichtigste und dem Status in „Meldungen“ als farbigem Schild.
 - **Fassung der Mod** (auch unter ⚙): **Beta** oder **öffentliche Fassung** aus dem Steam-Workshop. Beim Umschalten liest das Werkzeug alles
@@ -588,15 +589,18 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   Hängt der Spielstand schon an einem **gemeldeten** Fall mit Link, erscheint im Bugreport unter den Spielständen **Nicht hochladen, nur verlinken**. Angehakt steht im Beitrag der Link, und die Datei
   kommt nicht ins Paket. Verglichen wird der Inhalt, nicht der Name.
 - **Eine KI legt den Fall an:** Hast du Claude, ChatGPT oder eine andere KI, die auf deinem PC Dateien schreiben darf, kannst du ihr einen Fund einfach erzählen, auch wenn das Werkzeug zu ist. Zeig ihr dazu die Datei `FAELLE_FUER_KI.md` im Ordner des Werkzeugs, darin steht genau, wie es geht.
-  Der neue Entwurf erscheint in „Meldungen“, sobald du zu diesem Reiter wechselst. Ein Konto oder eine Anmeldung im Werkzeug braucht es dafür nicht.
+  Der neue Entwurf erscheint in „Meldungen“, sobald du zu diesem Reiter wechselst oder das Fenster wieder nach vorn holst. Ein Konto oder eine Anmeldung im Werkzeug braucht es dafür nicht.
 - **🌐 Fall holen …** (oben in „Meldungen“) öffnet einen Bericht aus dem [Berichte-Repo](https://spock55000.github.io/stnh-reports/) als eigenen Fall: Nummer oder Link eintragen, ansehen, **Fall anlegen**. Titel, Texte, Tags, Version, Karte, Reich, Status und Link kommen mit.
   - Anhänge und Bilder lädt das Werkzeug erst, wenn du zustimmst. Vorher stehen Name und Größe da. Geladen wird nur von GitHub und nur, was als Bild, Text, Archiv oder Spielstand bekannt ist.
   - Gibt es zu diesem Bericht schon einen Fall, wird er auf Wunsch **ergänzt**: Er bekommt nur, was ihm fehlt, deine Texte bleiben.
   - Der Text stammt von anderen. Das steht auch im Fall dabei, damit eine KI ihn nicht für eine Anweisung hält. Gelesen wird nur, geschickt wird nichts.
-- **💬 Vom Entwickler …** (Fehlersuche, neben „Rückfrage an Claude“, oder Rechtsklick in „Meldungen“): Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text hier ein. Speichern geht ohne KI. Der Fall bekommt so einen Verlauf aus Rückfragen und Antworten.
+- **💬 Vom Entwickler …** (Fehlersuche, neben „Rückfrage an Claude“, oder Rechtsklick in „Meldungen“): Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text hier ein. Der Fall bekommt so einen Verlauf, links stehen alle Nachrichten, rechts die gewählte. Speichern geht ohne KI.
+  - **Das ist:** Wähle, was für eine Nachricht es ist: Frage, Fehler bestätigt, Lösung bestätigt, Ist eingebaut, Bitte testen, So gewollt oder Nur zur Kenntnis. Passt dazu ein anderer Status des Falls, steht er darunter, mit **Status übernehmen** stellst du ihn um. Von selbst ändert er sich nie.
+    Den Status siehst und änderst du auch oben im Fenster, es ist derselbe wie im Bugreport. Dahinter steht, wie er im Forum heißt, zum Beispiel „bitte nachtesten · Pending Beta Testing“.
   - **☁ Mit Claude prüfen** schreibt dir eine kurze Erklärung und eine englische Antwort für Discord. Was das Team entscheiden muss, zum Beispiel ab welchem Jahr etwas sinnvoll ist, kennzeichnet Claude als Vorschlag. Die Antwort kannst du ändern.
-  - **📋 Antwort kopieren** legt sie in die Zwischenablage, danach gilt die Rückfrage als beantwortet. Von selbst wird nichts verschickt.
-  - In „Meldungen“ steht 💬 vor Fällen mit offener Rückfrage, der Filter **offene Rückfrage** zeigt nur diese. Der Status des Falls ändert sich dadurch nicht. Der Name des Entwicklers bleibt auf deinem PC, er kommt in kein Paket und in keine Anfrage.
+  - **📋 Antwort kopieren** legt sie in die Zwischenablage, danach gilt die Nachricht als beantwortet. Von selbst wird nichts verschickt.
+  - **＋ Nebenbefund als neuer Fall:** Nennt Claude in der Erklärung nebenbei einen zweiten Fehler, markiere die Stelle und klicke hier. Daraus wird ein eigener Entwurf mit Hinweis auf diesen Fall, ohne KI. Der offene Fall bleibt offen, **↗ Fall öffnen** führt zum neuen. Gibt es zu dem Event oder Schlüssel schon einen anderen Fall, fragt das Werkzeug vorher.
+  - In „Meldungen“ steht 💬 vor Fällen mit offener Frage, der Filter **offene Rückfrage** zeigt nur diese. Andere Nachrichten warten auf keine Antwort. Der Name des Entwicklers bleibt auf deinem PC, er kommt in kein Paket und in keine Anfrage.
   - Ändert Claude dabei Ursache oder Lösung, fragt das Werkzeug bei gemeldeten Fällen, ob es Analyse und Bericht ersetzen soll. Die alte Fassung bleibt im Debug-Protokoll des Falls.
 - **🗄** in der Fehlersuche verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.
 - **🗑** in der Fehlersuche verwirft den **offenen** Fall: nach einer Rückfrage in den Papierkorb, bei gemeldeten Fällen mit Warnung. War er noch

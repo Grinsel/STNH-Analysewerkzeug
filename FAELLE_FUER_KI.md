@@ -65,7 +65,7 @@ Alle anderen Felder weglassen, das Werkzeug ergänzt sie. **`status` kennt noch 
 
 ## Ist das Werkzeug gerade offen?
 
-Das stört nicht. Der neue Fall erscheint in „Meldungen“, sobald der Tester zu diesem Reiter wechselt. Ist der Reiter schon offen, einmal zu einem anderen und zurück wechseln.
+Das stört nicht. Der neue Fall erscheint in „Meldungen“, sobald der Tester zu diesem Reiter wechselt oder, wenn der Reiter schon offen ist, das Fenster wieder nach vorn holt.
 Schreibe die Datei in einem Zug fertig. Eine halb geschriebene kann das Werkzeug nicht lesen und zeigt sie erst, wenn sie vollständig ist.
 
 Danach macht der Tester im Werkzeug weiter: Fall öffnen, „Im Mod suchen“, analysieren, Bericht prüfen.

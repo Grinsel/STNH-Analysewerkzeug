@@ -1,6 +1,7 @@
 """Archivierte Fälle in „Meldungen“ (casespage.py). Start: python -m unittest discover tests"""
 import json
 import sys
+import time
 import unittest
 from pathlib import Path
 
@@ -54,6 +55,67 @@ class InTheTool(AppCase):
         self.assertEqual(self.rows(), 0)
         self.assertIn("Knopf rechts über der Tabelle", self.app.var_info.get())
         self.assertEqual(self.page.btn_away.cget("text"), "3 im Archiv ausgeblendet, zeigen")
+
+
+class NewOnes(AppCase):
+    """„Meldungen“ sieht nach, sobald das Fenster wieder nach vorn kommt."""
+
+    def setUp(self):
+        super().setUp()
+        self.app.CASES.mkdir(exist_ok=True)
+        for n in range(40):
+            self.write(f"2026-12-01_1000{n:02}", f"Fall {n}")
+        self.app.main.select(self.app.page_cases)
+        self.app.update()
+
+    def write(self, cid, title):
+        (self.app.CASES / f"{cid}.json").write_text(json.dumps({"when": "2026-12-01 10:00", "title": title, "desc": "x", "status": "Entwurf"}), encoding="utf-8")
+
+    def test_new_file_appears_and_the_view_stays(self):
+        app, page = self.app, self.app.cases_page
+        page.var_search.set("Fall")
+        page.tree.selection_set("2026-12-01_100005")
+        page.tree.yview_moveto(.5)
+        top = page.tree.yview()[0]
+        self.assertFalse(app.look_for_cases())                                  # nichts Neues, nichts passiert
+        app.txt_desc.insert("1.0", "getippt")
+        self.write("2026-12-02_100000", "Fall von der KI")
+        self.write("2026-12-02_100001", "Anderes")
+        self.assertTrue(app.look_for_cases())
+        rows = page.tree.get_children()
+        self.assertTrue("2026-12-02_100000" in rows and "2026-12-02_100001" not in rows)      # die Suche gilt weiter
+        self.assertEqual((page.tree.selection(), page.var_search.get(), app.txt_desc.get("1.0", "end").strip()), (("2026-12-01_100005",), "Fall", "getippt"))
+        self.assertAlmostEqual(page.tree.yview()[0], top, delta=.05)
+        self.assertIn("2 neue Fälle", app.var_info.get())
+        self.assertFalse(app.look_for_cases())
+
+    def test_open_case_is_never_loaded_again(self):
+        app = self.app
+        f = app.CASES / "2026-12-01_100003.json"
+        app._load_case(f)
+        app.main.select(app.page_cases)
+        app.update()
+        app._set_text(app.txt_desc, "eben getippt")
+        self.write(f.stem, "Von außen geändert")
+        self.assertTrue(app.look_for_cases())
+        self.assertEqual(app.txt_desc.get("1.0", "end").strip(), "eben getippt")
+
+    def test_only_when_messages_are_open(self):
+        app = self.app
+        app.main.select(app.page_bug)
+        app.update()
+        self.write("2026-12-02_100000", "Neu")
+        self.assertFalse(app.look_for_cases())
+
+    def test_window_coming_to_the_front_is_enough(self):
+        app = self.app
+        self.write("2026-12-02_100000", "Neu")
+        app.event_generate("<FocusIn>")
+        end = time.time() + 3
+        while "2026-12-02_100000" not in app.cases_page.tree.get_children() and time.time() < end:
+            app.update()
+            time.sleep(.02)
+        self.assertIn("2026-12-02_100000", app.cases_page.tree.get_children())
 
 
 if __name__ == "__main__":

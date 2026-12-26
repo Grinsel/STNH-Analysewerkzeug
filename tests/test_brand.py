@@ -1,6 +1,8 @@
 """Name, Zeichen und Verknüpfung (brand.py). Start: python -m unittest discover tests"""
+import struct
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -18,8 +20,30 @@ from appcase import AppCase  # noqa: E402
 class Files(unittest.TestCase):
     def test_every_picture_is_there(self):
         for which in brand.FILES:
-            for end, start in ((".ico", b"\0\0\1\0"), (".png", b"\x89PNG"), ("-klein.png", b"\x89PNG")):
-                self.assertTrue(brand.path(which, end).read_bytes().startswith(start), (which, end))
+            ico = brand.path(which, ".ico").read_bytes()
+            count = struct.unpack("<HHH", ico[:6])[2]
+            self.assertEqual({ico[6 + 16 * i] or 256 for i in range(count)}, set(brand.SIZES))
+            small = brand.path(which, "-tk.ico").read_bytes()
+            self.assertEqual({small[6 + 16 * i] for i in range(struct.unpack("<HHH", small[:6])[2])}, {16, 32})
+            for n in brand.SIZES:
+                raw = brand.path(which, f"-{n}.png").read_bytes()
+                self.assertEqual(struct.unpack(">II", raw[16:24]), (n, n))      # genau so groß, wie der Name sagt
+
+    @unittest.skipUnless(sys.platform == "win32", "nur Windows")
+    def test_windows_gets_a_picture_of_its_own_for_every_scaling(self):
+        for percent, want in ((100, (16, 32)), (125, (20, 40)), (150, (24, 48)), (200, (32, 64)), (225, (36, 72))):
+            got = brand.wanted(96 * percent // 100)
+            self.assertEqual(got, want)
+            self.assertTrue(set(got) <= set(brand.SIZES))
+        self.assertTrue(brand._icon(brand._windows(), brand.path("ring", ".ico"), 72))
+
+    def test_a_shortcut_is_only_changed_never_made(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(brand, "desktop", lambda: Path(d)), mock.patch.object(brand, "shortcut", return_value="x") as made:
+            self.assertFalse(brand.relink("ring"))
+            made.assert_not_called()
+            (Path(d) / brand.LINK).write_bytes(b"")
+            self.assertTrue(brand.relink("ring"))
+            made.assert_called_once_with("ring")
 
     def test_unknown_choice(self):
         self.assertEqual([brand.chosen(c) for c in ({}, {"icon": "ring"}, {"icon": "midas"}, {"icon": 3})], ["cross", "ring", "cross", "cross"])
@@ -50,14 +74,33 @@ class InTheTool(AppCase):
         self.assertIn("A.R.G.U.S.", texts)
         self.assertEqual(sum(app.header.type(i) == "image" for i in app.header.find_all()), 1)
         w = settings.Settings(app)
-        w.cmb_icon.current(1)
-        w.cmb_icon.event_generate("<<ComboboxSelected>>")
-        app.update_idletasks()
+        w.open("look")
+        w.btn_icons["ring"].invoke()
         self.assertEqual((app.cfg["icon"], gui.load_config()["icon"]), ("ring", "ring"))
-        self.assertTrue(str(w.lbl_icon.cget("image")))
-        about = brand.About(app, w)
-        self.assertEqual(sum(bool(str(x.cget("image"))) for x in about.winfo_children()[0].winfo_children() if "image" in x.keys()), 2)
+        self.assertEqual([str(b.cget("style")) for b in w.btn_icons.values()], ["TButton", "Accent.TButton"])
+        self.assertTrue(all(str(b.cget("image")) for b in w.btn_icons.values()))
+        words = [str(x.cget("text")) for x in app._widgets(w.pages["about"]) if "text" in x.keys()]
+        self.assertTrue(all(any(long in t for t in words) for _, long, _ in brand.LONG))
         w.close()
+
+    def test_header_takes_a_drawn_size(self):
+        for size, want in ((32, 32), (33, 32), (45, 48), (72, 72), (900, 256)):
+            self.assertEqual(brand.small(self.app, "cross", size).width(), want)
+
+    def test_every_open_window_changes_at_once_and_midas_keeps_its_own(self):
+        app, got = self.app, []
+        w = sweep.Window(app)
+        with mock.patch.object(brand, "sharpen", lambda win, which: got.append((win, getattr(win, "brand_icon", which)))):
+            app.set_icon("ring")
+        self.assertIn((app, "ring"), got)
+        self.assertIn((w, "midas"), got)
+        w.destroy()
+
+    @unittest.skipUnless(sys.platform == "win32", "nur Windows")
+    def test_windows_takes_it(self):
+        self.app.deiconify()
+        self.app.update()
+        self.assertTrue(brand.sharpen(self.app, "cross"))
 
     def test_starts_without_pictures(self):
         with mock.patch.object(brand, "FOLDER", Path("gibt/es/nicht")):

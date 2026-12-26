@@ -220,6 +220,11 @@ def in_forum(status: str) -> str:
     return "" if not status else f"{tr(status)} · {tr('im Forum:')} {FORUM[status]}" if status in FORUM else f"{tr(status)} · {tr('gibt es im Forum nicht')}"
 
 
+def with_forum(status: str) -> str:
+    """„angenommen · To be Fixed“: der eigene Name und der im Forum. Gespeichert wird immer nur der eigene."""
+    return tr(status) + (f" · {FORUM[status]}" if status in FORUM else "")
+
+
 def forum_list() -> str:
     return "\n".join(in_forum(s) for s in STATUS)
 
@@ -346,6 +351,17 @@ class CaseIndex:
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None
         return self._seen[f][1]
+
+    def stamp(self) -> frozenset:
+        """Woran man merkt, dass sich im Ordner etwas geändert hat. Gelesen wird dafür kein Fall."""
+        out = set()
+        for d in (self.folder, self.folder / "_archiv"):
+            try:
+                with os.scandir(d) as found:
+                    out |= {(e.path, (st := e.stat()).st_mtime_ns, st.st_size) for e in found if e.name.endswith(".json")}
+            except OSError:                                  # gibt es nicht
+                pass
+        return frozenset(out)
 
     def all(self) -> list[Case]:
         files = list(self.folder.glob("*.json")) + list((self.folder / "_archiv").glob("*.json"))

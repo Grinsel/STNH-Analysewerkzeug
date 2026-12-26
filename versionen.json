@@ -1,5 +1,89 @@
 [
  {
+  "version": "1.119.0",
+  "datum": "27.12.2026",
+  "de": [
+   "„Meldungen“ zeigt neue Fälle jetzt von selbst, sobald du das Fenster wieder nach vorn holst, zum Beispiel wenn deine KI inzwischen einen angelegt hat."
+  ],
+  "en": [
+   "“Messages” now shows new cases by itself as soon as you bring the window to the front, e.g. when your AI has created one in the meantime."
+  ],
+  "fi": [
+   "”Viestit” näyttää uudet tapaukset nyt itse, kun tuot ikkunan taas eteen, esimerkiksi kun tekoälysi on sillä välin luonut sellaisen."
+  ]
+ },
+ {
+  "version": "1.118.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu im Verlauf mit dem Entwickler: „＋ Nebenbefund als neuer Fall“ macht aus dem markierten Text der Erklärung einen eigenen Entwurf, ohne KI."
+  ],
+  "en": [
+   "New in the history with the developer: “＋ Side finding as new case” turns the selected text of the explanation into its own draft, without AI."
+  ],
+  "fi": [
+   "Uutta keskustelussa kehittäjän kanssa: ”＋ Sivuhavainto uudeksi tapaukseksi” tekee selityksen valitusta tekstistä oman luonnoksen, ilman tekoälyä."
+  ]
+ },
+ {
+  "version": "1.117.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Die Einstellungen sind jetzt in Bereiche sortiert: links wählen, rechts steht nur, was dazugehört. Kein Punkt fällt weg, alles Eingestellte gilt weiter."
+  ],
+  "en": [
+   "The settings are now sorted into sections: choose on the left, on the right you only see what belongs to it. Nothing was removed and all your settings still apply."
+  ],
+  "fi": [
+   "Asetukset on nyt jaettu osioihin: valitse vasemmalta, oikealla näkyy vain siihen kuuluva. Mitään ei poistettu, ja kaikki asetuksesi ovat voimassa."
+  ]
+ },
+ {
+  "version": "1.116.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Die Icons sind jetzt auch bei Vergrößerung scharf und zeigen in jeder Größe das Fadenkreuz. Ein Wechsel erscheint sofort in allen Fenstern und auf deiner Verknüpfung."
+  ],
+  "en": [
+   "The icons are now sharp with display scaling too and show the crosshair in every size. A change appears at once in all windows and on your shortcut."
+  ],
+  "fi": [
+   "Kuvakkeet ovat nyt teräviä myös suurennettuna ja näyttävät tähtäimen joka koossa. Vaihto näkyy heti kaikissa ikkunoissa ja pikakuvakkeessasi."
+  ]
+ },
+ {
+  "version": "1.115.0",
+  "datum": "27.12.2026",
+  "de": [
+   "„💬 Vom Entwickler …“ zeigt jetzt den ganzen Verlauf links und die gewählte Nachricht rechts. Zu jeder wählst du, was sie ist, zum Beispiel „Lösung bestätigt“, und das Werkzeug schlägt den passenden Status vor.",
+   "Überall, wo du einen Status wählst, steht jetzt auch sein Name im Forum, zum Beispiel „angenommen · To be Fixed“."
+  ],
+  "en": [
+   "“💬 From developer …” now shows the whole history on the left and the chosen message on the right. For each you choose what it is, e.g. “Fix confirmed”, and the tool suggests the fitting status.",
+   "Wherever you choose a status, its name in the forum is now shown too, e.g. “accepted · To be Fixed”."
+  ],
+  "fi": [
+   "”💬 Kehittäjältä …” näyttää nyt koko historian vasemmalla ja valitun viestin oikealla. Valitset jokaiselle, mikä se on, esim. ”Korjaus vahvistettu”, ja työkalu ehdottaa sopivaa tilaa.",
+   "Kaikkialla, missä valitset tilan, näkyy nyt myös sen nimi foorumilla, esim. ”To be Fixed”."
+  ]
+ },
+ {
+  "version": "1.114.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Behoben: Einige Fenster hatten im dunklen Design eine weiße Titelleiste.",
+   "Behoben: Bei Auswahlpunkten sah der gewählte leer aus und der andere gefüllt. Jetzt ist es richtig herum, und die Punkte sind größer."
+  ],
+  "en": [
+   "Fixed: Some windows had a white title bar in dark designs.",
+   "Fixed: With radio buttons the chosen one looked empty and the other one filled. Now it is the right way round, and the dots are larger."
+  ],
+  "fi": [
+   "Korjattu: Joillakin ikkunoilla oli tummassa ulkoasussa valkoinen otsikkopalkki.",
+   "Korjattu: Valintanapeissa valittu näytti tyhjältä ja toinen täytetyltä. Nyt ne ovat oikein päin, ja pisteet ovat suurempia."
+  ]
+ },
+ {
   "version": "1.114.0",
   "datum": "26.12.2026",
   "de": [

@@ -1,7 +1,7 @@
 # Zweiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen
-Ergebnis: –
+Status: offen (wartet auf Spock: Pull Requests 142 bis 147 ansehen und übernehmen, unten steht die Testliste)
+Ergebnis: Titelleisten und Punkte (G119) ist 1.114.1. Verlauf (G118) ist 1.115.0. Icons (G116) ist 1.116.0. Einstellungen (G117) ist 1.117.0. Nebenbefund (G120) ist 1.118.0. Neue Fälle (G121) ist 1.119.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -130,3 +130,70 @@ Spock lässt Fälle inzwischen auch auf Diktat als Datei anlegen (G115). Ist „
 - Kommt das Fenster wieder nach vorn, einmal nachsehen, ob sich in `faelle` etwas geändert hat. Kein dauerndes Nachsehen nebenbei.
 - Auswahl, Suche, Filter und Stelle in der Liste bleiben. Gibt es nichts Neues, passiert nichts.
 - Ein offener Fall wird dabei nie neu geladen oder überschrieben.
+
+## 2026-12-27 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.114.0) auf.
+
+
+**G119 · Titelleisten und Auswahlpunkte, 1.114.1**
+
+- Jedes Fenster bekommt seine Titelleiste jetzt in dem Augenblick, in dem es erscheint, egal zu welchem anderen Fenster es gehört. Neue Fenster können also nicht mehr fehlen. Beim Wechsel der Farbe werden alle durchgegangen, auch verschachtelte.
+- Gewählt ist der Punkt ganz in der Akzentfarbe gefüllt, sonst leer, in allen Farben und Formen. Er wächst mit der Vergrößerung wie die Haken.
+- Die Farben prüft ein Test, das Aussehen auf dem Bildschirm habe ich nicht gesehen.
+
+**G118 · Verlauf mit dem Entwickler, 1.115.0**
+
+- Aufgeteilt wie im Bild: links die Nachrichten, rechts die gewählte, oben Status und „↗ Beitrag“. Unter 820 Pixeln Breite (mal Vergrößerung) steht der Verlauf oben. Die Nachrichten gehen auch mit den Pfeiltasten.
+- **Art:** gespeichert als `art` je Nachricht, ohne Angabe „Frage“. `clean` und `together` nehmen sie mit.
+- **Status:** `devtalk.fits` schlägt nur vor, was weiter ist als der jetzige. Abgeschlossene Fälle (behoben, so gewollt, abgelehnt, Bedienfehler) bekommen keinen Vorschlag.
+- **Name im Forum:** `cases.with_forum`, an allen drei Stellen. In „Meldungen“ steht in der Spalte „Status“ weiter nur der eigene Name.
+- **Leeres Formular:** grauer Hinweis im Feld, „＋ Neue Nachricht“ ist solange gesperrt.
+- **Erklärung:** fett und Code werden angezeigt statt der Zeichen, auch Überschriften und Punkte. Dafür lässt sich die Erklärung nicht mehr ändern, nur noch markieren und kopieren. Gespeichert bleibt sie mit den Zeichen.
+- **Claude ohne alte Sitzung** bekommt die früheren Nachrichten und deine Antworten mit, ohne Namen und als fremder Text gekennzeichnet.
+- Bei „Lösung bestätigt“ und den anderen ohne Frage weiß Claude, wie du die Nachricht eingeordnet hast.
+
+**G116 · Icons scharf, 1.116.0**
+
+- Umgesetzt wie vorgeschlagen (`brand.sharpen`): Nach `wm iconbitmap` lädt das Werkzeug aus der `.ico` genau die Größen, die Windows bei dieser Vergrößerung nennt, und setzt sie mit `WM_SETICON`. Das geschieht jedes Mal, wenn ein Fenster erscheint, und beim Wechsel für alle offenen.
+- **Geprüft unter Windows:** Bei 100, 125, 150, 200 und 225 % fragt Windows nach 16/32, 20/40, 24/48, 32/64 und 36/72 Pixeln. Für jede davon gibt es ein eigenes Bild.
+- Im Werkzeug wird nichts mehr umgerechnet, `brand.small` nimmt das Bild mit der nächsten Größe.
+- **Verknüpfung:** Gibt es sie auf dem Desktop schon, bekommt sie beim Wechsel das neue Icon. Angelegt wird sie nur auf Knopfdruck.
+- In den Einstellungen steht nach einem Wechsel, dass ein Neustart hilft, falls die Taskleiste das alte Bild festhält.
+- Die alten Bilder (`-klein.png` und die großen `.png`) sind weg, dafür liegen in `icons` die neuen.
+- **Ob es wirklich scharf ist, bitte ansehen.** Das Werkzeug meldet sich bei Windows wie bisher mit der Vergrößerung des Hauptmonitors an. Auf einem anderen Bildschirm mit eigener Vergrößerung rechnet Windows das ganze Fenster um, auch das Icon.
+
+**G117 · Einstellungen sortiert, 1.117.0**
+
+- Aufbau und Inhalt wie in deiner Tabelle, das Icon als Bild zum Anklicken. Links geht es auch mit den Pfeiltasten, danach mit Tab in den Bereich.
+- Das Fenster ist so groß wie der größte Bereich und bleibt beim Wechseln gleich. Den letzten Bereich merkt es sich (`settings_page`).
+- Fehlt ein Ordner, steht ⚠ hinter „Ordner“. Ein Klick auf den Mod-Ordner oben links öffnet gleich diesen Bereich. Andere Stellen nennen die Einstellungen nur im Text, dort gibt es nichts zu klicken.
+- **Statt der Schalter** aus dem Bild stehen rechts die gewohnten Haken. Schalter kennt Tk nicht, sie müssten eigens gemalt werden. Möchtest du sie trotzdem, sag Bescheid.
+- „Über ARGUS“ ist kein eigenes Fenster mehr, sondern der letzte Bereich.
+- Was gerade in einem Feld getippt ist, gilt auch, wenn man den Bereich wechselt.
+
+**G120 · Nebenbefund als eigener Fall, 1.118.0**
+
+- Der Knopf steht unten im Verlauf mit dem Entwickler. Der Titel ist die erste Zeile des markierten Textes, höchstens 80 Zeichen. Event-IDs und Schlüssel daraus stehen gleich als Suchbegriffe da.
+- Gibt es dazu schon einen anderen Fall, auch im Archiv, fragt das Werkzeug vorher und nennt ihn.
+- Danach erscheint „↗ Fall öffnen“. Von selbst wechselt nichts.
+
+**G121 · „Meldungen“ sieht selbst nach, 1.119.0**
+
+- Kommt das Fenster nach vorn und ist „Meldungen“ offen, vergleicht das Werkzeug Namen, Zeit und Größe der Dateien. Erst wenn sich etwas geändert hat, liest es neu. Sonst passiert nichts, nebenbei läuft nichts.
+- Auswahl, Suche, Filter und Stelle in der Liste bleiben. Die Statuszeile nennt, was neu ist.
+- Der offene Fall wird nie neu geladen, auch wenn seine Datei von außen geändert wurde. Beim nächsten Speichern gilt dann der Stand im Werkzeug.
+- `FAELLE_FUER_KI.md` ist angepasst.
+
+**Kurze Testliste für Spock**, am besten in dieser Reihenfolge:
+
+1. **Icons:** Bei 225 % Taskleiste, Titelleiste und Kopfzeile ansehen, dann in ⚙ Einstellungen → Aussehen wechseln. Kommt es sofort an, auch auf der Verknüpfung?
+2. **Einstellungen:** Alle Bereiche durchgehen. Ist alles noch da, und findest du es?
+3. **Titelleisten:** „Als ein Sammelfall …“ und „Pläne der Entwickler“ im dunklen Design öffnen, dabei die Auswahlpunkte ansehen.
+4. **Verlauf:** Bei dem Fall mit `TH_mia_fleet_1` die beiden Nachrichten ohne Frage eintragen, „Lösung bestätigt“ wählen und den Status übernehmen.
+5. **Nebenbefund:** Dort den Satz zu `STH_mia_event.3` markieren und einen eigenen Fall daraus machen.
+6. **Neue Fälle:** „Meldungen“ offen lassen, Claude einen Fund diktieren, das Fenster wieder nach vorn holen.
+
+**Nicht geprüft:** alles, was man mit eigenen Augen sehen muss, also Schärfe, Abstände und Farben. Außerdem mehrere Bildschirme mit verschiedener Vergrößerung und Linux.
+
+Damit ist die Runde fertig. G110 und G27 warten weiter auf Spock, der Claude von Grinsel hält hier an.

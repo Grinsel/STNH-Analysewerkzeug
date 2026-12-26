@@ -13,7 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Aufträge der einundzwanzigsten Runde, Einzelheiten in `2026-12-26_einundzwanzigste-runde.md`. G100 steht in `2026-12-26_neunzehnte-runde.md`.
+Aufträge der zweiundzwanzigsten Runde, Einzelheiten in `2026-12-27_zweiundzwanzigste-runde.md`. G110 steht in `2026-12-26_einundzwanzigste-runde.md`.
 
 | Punkt | Was | Stand |
 |---|---|---|
@@ -191,6 +191,12 @@ Aufträge der einundzwanzigsten Runde, Einzelheiten in `2026-12-26_einundzwanzig
 | G100 | Testpläne der Entwickler direkt aus dem Berichte-Repo holen (`online.py`) | 1.112.0 |
 | G112 | Fall aus dem Berichte-Repo holen oder einen vorhandenen ergänzen (`pullcase.py`) | 1.113.0 |
 | G115 | Kurze Anleitung: So legt eine KI einen Fall an (`FAELLE_FUER_KI.md`) | 1.114.0 |
+| G119 | Dunkle Titelleiste in allen Fenstern, Auswahlpunkte richtig herum gefüllt | 1.114.1 |
+| G118 | Verlauf mit dem Entwickler: Art der Nachricht, passender Status, Name im Forum überall | 1.115.0 |
+| G116 | Icons scharf bei jeder Vergrößerung, mit Fadenkreuz in jeder Größe | 1.116.0 |
+| G117 | Einstellungen in Bereiche sortiert, der letzte wird gemerkt | 1.117.0 |
+| G120 | Nebenbefund aus der Erklärung als eigener Entwurf | 1.118.0 |
+| G121 | „Meldungen“ sieht nach neuen Fällen, wenn das Fenster nach vorn kommt | 1.119.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
