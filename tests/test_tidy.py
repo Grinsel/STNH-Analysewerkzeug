@@ -132,7 +132,7 @@ BEFORE = [
     "📋 Bild aus Zwischenablage",
     "📋 Kopieren",
     "📋 Prompt kopieren",
-    "📦  Paket-Ordner erstellen (Text + alle Anhänge) und öffnen",
+    "📦  Paket-Ordner erstellen und öffnen",
     "🔁 Bitte nachtesten?",
     "🔁 Ähnliche Fehler suchen",
     "🔎  Im Mod suchen",
@@ -244,7 +244,8 @@ class InTheTool(AppCase):
                 continue
             need = 60 if isinstance(w, ttk.Entry) else w.winfo_reqwidth()
             if w.winfo_x() < 0 or w.winfo_x() + w.winfo_width() > p.winfo_width() + 1 or w.winfo_width() < need - 2 or w.winfo_height() < w.winfo_reqheight() - 2:
-                bad.append((str(w.cget("text"))[:40] if "text" in w.keys() else type(w).__name__, str(w)[-40:]))
+                bad.append((str(w.cget("text"))[:40] if "text" in w.keys() else type(w).__name__, str(w)[-40:],
+                            f"{w.winfo_width()} x {w.winfo_height()}, nötig {w.winfo_reqwidth()} x {w.winfo_reqheight()}, Rahmen {p.winfo_width()} x {p.winfo_height()}"))
         return bad
 
     def test_nothing_is_cut_off_in_the_smallest_window(self):
