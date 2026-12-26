@@ -1,7 +1,7 @@
 # Zwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Aufräumen (G99) ist 1.102.0.
+Ergebnis: Aufräumen (G99) ist 1.102.0. Runder Schritt (G104) ist 1.102.1.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -150,3 +150,7 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Die kleinste Fensterhöhe ist 650 statt 600 Pixel, mit Kopfzeile 690. Darunter fehlten im Reiter Testmod unten Knöpfe.
 - Der Haken heißt kurz „Komplexes Thema“, der Rest steht im Tooltip.
 - Nebenbei: Bei der öffentlichen Fassung startete das Werkzeug für jede Frage nach der Version ein Git, obwohl es dort keinen Verlauf gibt. Das entfällt.
+
+**G104 · Nächster Schritt bei „Rund“, 1.102.1**
+
+- Dieselbe runde Fläche wie beim orangen Knopf. „Eckig“ und „Klassisch“ bleiben, wie sie waren. Ein Test springt durch alle Schritte und vergleicht die Höhen.

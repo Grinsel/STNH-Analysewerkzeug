@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.102.1",
+  "datum": "26.12.2026",
+  "de": [
+   "Bei „Rund“ ist der nächste Schritt der Fehlersuche jetzt auch rund unterlegt"
+  ],
+  "en": [
+   "With “Round”, the next step of the bug hunt now has a round background too"
+  ],
+  "fi": [
+   "Muodossa ”Pyöreä” myös vianetsinnän seuraavan vaiheen tausta on nyt pyöreä"
+  ]
+ },
+ {
   "version": "1.102.0",
   "datum": "26.12.2026",
   "de": [

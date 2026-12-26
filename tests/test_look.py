@@ -80,6 +80,23 @@ class InTheTool(AppCase):
         app.update_idletasks()
         self.assertEqual((self.state(), app.btn_local.winfo_reqheight(), app.header.winfo_manager()), (before, high, ""))
 
+    def test_the_next_step_is_round_and_nothing_moves(self):
+        app = self.app
+        layout = lambda: str(app.style.layout("NextStep.TLabel"))
+        app.set_theme("starnight", look.ROUND)
+        app.update_idletasks()
+        self.assertIn("Look.call", layout())
+        for form in look.FORMS:
+            app.set_theme("starnight", form)
+            high = []
+            for n in (1, 3, 4, 5, 1):
+                app.steps.show(n)
+                app.update_idletasks()
+                high.append([head.master.winfo_reqheight() for head, _ in app.steps.labels.values()])
+            self.assertEqual(len({tuple(h) for h in high}), 1, (form, high))
+        app.set_theme("starnight", look.SQUARE)
+        self.assertNotIn("Look.call", layout())
+
     def test_switching_collects_no_pictures(self):
         app = self.app
         count = lambda: len(app.tk.splitlist(app.tk.call("image", "names")))
