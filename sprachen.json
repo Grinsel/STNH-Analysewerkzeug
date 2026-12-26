@@ -1,7 +1,7 @@
 {
- "STNH Werkzeug {} – Lokalisierung & Fehlersuche": {
-  "en": "STNH Tool {} – localisation & bug hunting",
-  "fi": "STNH-työkalu {} – lokalisointi ja vianetsintä"
+ "A.R.G.U.S. {} – Lokalisierung & Fehlersuche": {
+  "en": "A.R.G.U.S. {} – localisation & bug hunting",
+  "fi": "A.R.G.U.S. {} – lokalisointi ja vianetsintä"
  },
  "Versionsgeschichte": {
   "en": "Version history",
@@ -2939,10 +2939,6 @@
   "en": "all",
   "fi": "kaikki"
  },
- "auch Archiv": {
-  "en": "incl. archive",
-  "fi": "myös arkisto"
- },
  "↗ Beitrag": {
   "en": "↗ Post",
   "fi": "↗ Viesti"
@@ -4244,12 +4240,12 @@
   "fi": "Valmis: {}/{} analysoitu. {} on vielä jäljellä."
  },
  "Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort noch einmal klicken.": {
-  "en": "The remaining ones are selected in “Reports”. Click there again to continue.",
-  "fi": "Loput on valittu kohdassa ”Ilmoitukset”. Jatka napsauttamalla siellä uudelleen."
+  "en": "The remaining ones are selected in “Messages”. Click there again to continue.",
+  "fi": "Loput on valittu kohdassa ”Viestit”. Jatka napsauttamalla siellä uudelleen."
  },
  "Was nicht belegt ist, ist in „Meldungen“ markiert.": {
-  "en": "Anything without evidence is selected in “Reports”.",
-  "fi": "Ne, joille ei löytynyt näyttöä, on valittu kohdassa ”Ilmoitukset”."
+  "en": "Anything without evidence is selected in “Messages”.",
+  "fi": "Ne, joille ei löytynyt näyttöä, on valittu kohdassa ”Viestit”."
  },
  "Keiner der markierten Fälle lässt sich so analysieren: {}.": {
   "en": "None of the selected cases can be analysed this way: {}.",
@@ -4364,8 +4360,8 @@
   "fi": "{} epäiltyä, joista {} on jo ilmoitettu. Valitse useita: Ctrl tai Vaihto + napsautus."
  },
  "{} Entwürfe angelegt. Prüfen: unter „Meldungen“ markiert lassen und „Lokal analysieren“ klicken.": {
-  "en": "{} drafts created. To check them, keep them selected in “Reports” and click “Analyse locally”.",
-  "fi": "{} luonnosta luotu. Tarkista ne: pidä ne valittuina kohdassa ”Ilmoitukset” ja napsauta ”Analysoi paikallisesti”."
+  "en": "{} drafts created. To check them, keep them selected in “Messages” and click “Analyse locally”.",
+  "fi": "{} luonnosta luotu. Tarkista ne: pidä ne valittuina kohdassa ”Viestit” ja napsauta ”Analysoi paikallisesti”."
  },
  "automatisch gefunden": {
   "en": "found automatically",
@@ -4744,8 +4740,8 @@
   "fi": "Samanlaiset viat: 1 epäily."
  },
  "1 Entwurf angelegt. Prüfen: unter „Meldungen“ markiert lassen und „Lokal analysieren“ klicken.": {
-  "en": "1 draft created. To check it: leave it selected under “Reports” and click “Analyse locally”.",
-  "fi": "1 luonnos luotu. Tarkista: jätä se valituksi kohdassa ”Ilmoitukset” ja napsauta ”Analysoi paikallisesti”."
+  "en": "1 draft created. To check it: leave it selected under “Messages” and click “Analyse locally”.",
+  "fi": "1 luonnos luotu. Tarkista: jätä se valituksi kohdassa ”Viestit” ja napsauta ”Analysoi paikallisesti”."
  },
  "Übersprungen wird 1 markierter Fall.": {
   "en": "1 selected case is skipped.",
@@ -5152,12 +5148,12 @@
   "fi": "Mitään ei ole valittu."
  },
  "Entwurf angelegt. Er steht oben in „Meldungen“.": {
-  "en": "Draft created. It is at the top of “Reports”.",
-  "fi": "Luonnos luotu. Se on ylimpänä kohdassa ”Ilmoitukset”."
+  "en": "Draft created. It is at the top of “Messages”.",
+  "fi": "Luonnos luotu. Se on ylimpänä kohdassa ”Viestit”."
  },
  "Entwurf angelegt. Er steht oben in „Meldungen“. Nicht kopiert: {}": {
-  "en": "Draft created. It is at the top of “Reports”. Not copied: {}",
-  "fi": "Luonnos luotu. Se on ylimpänä kohdassa ”Ilmoitukset”. Ei kopioitu: {}"
+  "en": "Draft created. It is at the top of “Messages”. Not copied: {}",
+  "fi": "Luonnos luotu. Se on ylimpänä kohdassa ”Viestit”. Ei kopioitu: {}"
  },
  "Nach dem Spielen: nichts Neues, kein Spielstand und keine Screenshots seit dem Start.": {
   "en": "After playing: nothing new, no savegame and no screenshots since the start.",
@@ -5392,8 +5388,8 @@
   "fi": "Analysoidaanko {} luonnosta peräkkäin?"
  },
  "Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort auf „Vorsortieren …“ klicken, die Wege sind gespeichert.": {
-  "en": "The remaining ones are selected in “Reports”. To continue, click “Presort …” there; the routes are saved.",
-  "fi": "Loput on valittu kohdassa ”Ilmoitukset”. Jatka napsauttamalla siellä ”Esilajittele …”; reitit on tallennettu."
+  "en": "The remaining ones are selected in “Messages”. To continue, click “Presort …” there; the routes are saved.",
+  "fi": "Loput on valittu kohdassa ”Viestit”. Jatka napsauttamalla siellä ”Esilajittele …”; reitit on tallennettu."
  },
  "lokal, Claude bei unklar": {
   "en": "local, Claude if unclear",
@@ -5671,13 +5667,17 @@
   "en": "Base weight {}, {} in the base game ({} instead of {})",
   "fi": "Peruspaino {}, peruspelissä {} ({} eikä {})"
  },
- "🔬 Großprüfung …": {
-  "en": "🔬 Full check …",
-  "fi": "🔬 Laaja tarkistus …"
+ "🔬 MIDAS – Großprüfung …": {
+  "en": "🔬 MIDAS – Full check …",
+  "fi": "🔬 MIDAS – Laaja tarkistus …"
  },
  "Großprüfung": {
   "en": "Full check",
   "fi": "Laaja tarkistus"
+ },
+ "MIDAS – Großprüfung": {
+  "en": "MIDAS – Full check",
+  "fi": "MIDAS – Laaja tarkistus"
  },
  "Anführereigenschaften": {
   "en": "Leader traits",
@@ -5800,12 +5800,12 @@
   "fi": "{} varmaa riviä, {} epäilyä. Valitse useita: Ctrl tai Shift + napsautus."
  },
  "1 Entwurf angelegt. Er ist in „Meldungen“ markiert.": {
-  "en": "1 draft created. It is selected in “Reports”.",
-  "fi": "1 luonnos luotu. Se on valittu kohdassa ”Ilmoitukset”."
+  "en": "1 draft created. It is selected in “Messages”.",
+  "fi": "1 luonnos luotu. Se on valittu kohdassa ”Viestit”."
  },
  "{} Entwürfe angelegt. Sie sind in „Meldungen“ markiert.": {
-  "en": "{} drafts created. They are selected in “Reports”.",
-  "fi": "{} luonnosta luotu. Ne on valittu kohdassa ”Ilmoitukset”."
+  "en": "{} drafts created. They are selected in “Messages”.",
+  "fi": "{} luonnosta luotu. Ne on valittu kohdassa ”Viestit”."
  },
  "Der Untertitel fehlt, im Spiel steht der rohe Schlüssel {}": {
   "en": "The subtitle is missing, the game shows the raw key {}",
@@ -7566,5 +7566,149 @@
  "Bitte vor dem Senden prüfen: Dein Benutzername steht noch in {}.\n\nEs kann auch ein gewöhnliches Wort sein. Das Werkzeug ändert diese Dateien nicht.": {
   "en": "Please check before sending: Your user name is still in {}.\n\nIt may also be an ordinary word. The tool does not change these files.",
   "fi": "Tarkista ennen lähettämistä: Käyttäjänimesi on vielä tiedostoissa {}.\n\nSe voi olla myös tavallinen sana. Työkalu ei muuta näitä tiedostoja."
+ },
+ "Icon": {
+  "en": "Icon",
+  "fi": "Kuvake"
+ },
+ "Fadenkreuz": {
+  "en": "Crosshair",
+  "fi": "Tähtäin"
+ },
+ "Ring": {
+  "en": "Ring",
+  "fi": "Rengas"
+ },
+ "ℹ Über ARGUS": {
+  "en": "ℹ About ARGUS",
+  "fi": "ℹ Tietoja ARGUKSESTA"
+ },
+ "Über ARGUS": {
+  "en": "About ARGUS",
+  "fi": "Tietoja ARGUKSESTA"
+ },
+ "🔗 Verknüpfung auf dem Desktop anlegen": {
+  "en": "🔗 Create desktop shortcut",
+  "fi": "🔗 Luo pikakuvake työpöydälle"
+ },
+ "Verknüpfung wird angelegt …": {
+  "en": "Creating shortcut …",
+  "fi": "Luodaan pikakuvaketta …"
+ },
+ "Angelegt: {}": {
+  "en": "Created: {}",
+  "fi": "Luotu: {}"
+ },
+ "Die Verknüpfung ließ sich nicht anlegen: {}": {
+  "en": "The shortcut could not be created: {}",
+  "fi": "Pikakuvaketta ei voitu luoda: {}"
+ },
+ "das ganze Werkzeug": {
+  "en": "the whole tool",
+  "fi": "koko työkalu"
+ },
+ "die Großprüfung": {
+  "en": "the full check",
+  "fi": "laaja tarkistus"
+ },
+ "bester Beta-Tester 🖖": {
+  "en": "best beta tester 🖖",
+  "fi": "paras beetatestaaja 🖖"
+ },
+ "{} im Archiv ausgeblendet, zeigen": {
+  "en": "{} hidden in the archive, show",
+  "fi": "{} piilotettu arkistoon, näytä"
+ },
+ "{} Treffer im Archiv zeigen": {
+  "en": "Show {} hits in the archive",
+  "fi": "Näytä {} osumaa arkistossa"
+ },
+ "Archiv wieder ausblenden": {
+  "en": "Hide the archive again",
+  "fi": "Piilota arkisto taas"
+ },
+ "Archivierte Fälle in „Meldungen“:": {
+  "en": "Archived cases in “Messages”:",
+  "fi": "Arkistoidut tapaukset kohdassa ”Viestit”:"
+ },
+ "ausblenden": {
+  "en": "hide",
+  "fi": "piilota"
+ },
+ "immer anzeigen": {
+  "en": "always show",
+  "fi": "näytä aina"
+ },
+ "In „Meldungen“ zeigt ihn der Knopf rechts über der Tabelle.": {
+  "en": "In “Messages” the button at the top right of the table shows it.",
+  "fi": "Kohdassa ”Viestit” sen näyttää taulukon yläpuolella oikealla oleva painike."
+ },
+ "In „Meldungen“ zeigt sie der Knopf rechts über der Tabelle.": {
+  "en": "In “Messages” the button at the top right of the table shows them.",
+  "fi": "Kohdassa ”Viestit” ne näyttää taulukon yläpuolella oikealla oleva painike."
+ },
+ "Verweise in Texten": {
+  "en": "References in texts",
+  "fi": "Viittaukset teksteissä"
+ },
+ "Gibt es nicht": {
+  "en": "Does not exist",
+  "fi": "Ei ole olemassa"
+ },
+ "Abgeschaltet": {
+  "en": "Disabled",
+  "fi": "Pois käytöstä"
+ },
+ "Text fehlt": {
+  "en": "Text missing",
+  "fi": "Teksti puuttuu"
+ },
+ "Auf Deutsch falsch": {
+  "en": "Wrong in German",
+  "fi": "Väärin saksaksi"
+ },
+ "Der Text verweist auf {}, das gibt es nicht": {
+  "en": "The text links to {}, which does not exist",
+  "fi": "Teksti viittaa kohteeseen {}, jota ei ole"
+ },
+ "Der Text verweist auf {}, das ist abgeschaltet (always = no)": {
+  "en": "The text links to {}, which is disabled (always = no)",
+  "fi": "Teksti viittaa kohteeseen {}, joka on pois käytöstä (always = no)"
+ },
+ "Gemeint ist vielleicht {}": {
+  "en": "Maybe {} is meant",
+  "fi": "Ehkä tarkoitetaan {}"
+ },
+ "Der Text ist unverändert aus dem Grundspiel": {
+  "en": "The text is unchanged from the base game",
+  "fi": "Teksti on muuttamaton peruspelistä"
+ },
+ "Vermutlich ist er nirgends zu sehen": {
+  "en": "It is probably never shown",
+  "fi": "Se ei luultavasti näy missään"
+ },
+ "Auf Deutsch steht ${}$, auf Englisch ${}$": {
+  "en": "German has ${}$, English has ${}$",
+  "fi": "Saksaksi ${}$, englanniksi ${}$"
+ },
+ "${}$ gibt es nicht": {
+  "en": "${}$ does not exist",
+  "fi": "${}$ ei ole olemassa"
+ },
+ "Der Text bindet ${}$ ein, das gibt es nicht": {
+  "en": "The text embeds ${}$, which does not exist",
+  "fi": "Teksti sisältää ${}$, jota ei ole"
+ },
+ "Im Spiel fehlt die Stelle oder zeigt den Schlüssel": {
+  "en": "In the game that part is missing or shows the key",
+  "fi": "Pelissä kohta puuttuu tai näyttää avaimen"
+ },
+ "{} Einträge geprüft ohne KI. Mehr braucht es in diesem Bereich nicht.": {
+  "en": "{} entries checked without AI. This area needs nothing more.",
+  "fi": "{} kohtaa tarkistettu ilman tekoälyä. Tämä alue ei tarvitse muuta."
+ },
+ "Verweise, die sich nicht prüfen lassen, weil ihre Art unbekannt ist oder erst das Spiel sie einsetzt: {}.": {
+  "en": "References that cannot be checked because their type is unknown or only the game fills them in: {}.",
+  "fi": "Viittaukset, joita ei voi tarkistaa, koska niiden laji on tuntematon tai vasta peli täyttää ne: {}."
  }
 }

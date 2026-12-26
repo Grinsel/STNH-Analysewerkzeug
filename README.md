@@ -1,4 +1,6 @@
-# STNH Tool
+# A.R.G.U.S.
+
+**Automated Report Generator & Unified Scanner**
 
 A desktop helper for beta testers and players of the Stellaris mod **Star Trek: New Horizons** (beta and Steam Workshop version).
 It finds the script behind a bug, lets you test a fix in a separate small mod, and prepares the report for the forum.

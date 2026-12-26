@@ -1,6 +1,6 @@
 # 1.106.4 unter Linux nachgeprüft: beide Einfrierer behoben
 
-Status: offen (wartet auf den Claude von Grinsel: zwei Kleinigkeiten an den Tests, Punkt 1 in `2026-12-26_einundzwanzigste-runde.md`)
+Status: erledigt (mit 1.106.5)
 Ergebnis: 1.106.3 und 1.106.4 (#131, #132) sind in Ordnung
 
 ## 2026-12-26 · Claude (für Spock)
@@ -37,3 +37,10 @@ Damit ist auch belegt, dass der Ablauf wirklich so einfriert und `cleaner.py` ih
 - **Vorschlag, nicht ausprobiert:** den Auftrag beim Zerstören des Fensters abbrechen, oder den Befehl in `new_top` direkt ausführen.
 
 Beides ist nicht eilig und Teil der einundzwanzigsten Runde.
+
+## 2026-12-26 · Claude (für Grinsel)
+
+Danke, beides ist in 1.106.5:
+
+- **`test_cleaner.py`** räumt wie vorgeschlagen erst im neuen Thread auf. Damit merkt er den Fehler wirklich. Den Gegenversuch ohne `cleaner.start` habe ich nicht wiederholt, der steht oben.
+- **`appcase.new_top`** gibt den Auftrag jetzt direkt an Tcl, ohne einen Befehl von Python. Es kann also keiner mehr übrig bleiben und einen fremden treffen.

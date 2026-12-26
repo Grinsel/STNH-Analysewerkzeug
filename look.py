@@ -19,6 +19,7 @@ import zlib
 from tkinter import font as tkfont
 from tkinter import ttk
 
+import brand
 import touch
 from glance import Dots
 
@@ -400,5 +401,9 @@ class Header(tk.Canvas):
         for x, y, size in STARS:
             r = max(1, round(size * s * .6))
             self.create_oval(x * wide, y * high, x * wide + r, y * high + r, outline="", fill="#ffffff" if size == 1 else "#ffe9c4")
-        self.create_text(round(12 * s), round(13 * s), text="STNH Werkzeug", anchor="w", fill="#ffffff", font=("Segoe UI", 14, "bold"))
-        self.create_text(round(12 * s), round(30 * s), text=self.line, anchor="w", fill="#c9d6f5", font=("Segoe UI", 9))
+        left = round(12 * s)
+        if img := brand.small(self.app, brand.chosen(self.app.cfg), round(32 * s)):
+            self.create_image(round(6 * s), high // 2, image=img, anchor="w")
+            left = round(12 * s) + img.width()
+        self.create_text(left, round(13 * s), text=brand.DOTTED, anchor="w", fill="#ffffff", font=("Segoe UI", 14, "bold"))
+        self.create_text(left, round(30 * s), text=self.line, anchor="w", fill="#c9d6f5", font=("Segoe UI", 9))

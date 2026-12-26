@@ -1,5 +1,60 @@
 [
  {
+  "version": "1.109.0",
+  "datum": "26.12.2026",
+  "de": [
+   "MIDAS hat einen neuen Bereich „Verweise in Texten“: Ohne KI sieht das Werkzeug nach, ob Texte auf Dinge zeigen, die es nicht gibt oder die abgeschaltet sind, und nennt, was vielleicht gemeint war."
+  ],
+  "en": [
+   "MIDAS has a new area “References in texts”: Without AI the tool checks whether texts point to things that do not exist or are disabled, and names what may have been meant."
+  ],
+  "fi": [
+   "MIDAKSESSA on uusi alue ”Viittaukset teksteissä”: Työkalu tarkistaa ilman tekoälyä, viittaavatko tekstit asioihin, joita ei ole tai jotka ovat pois käytöstä, ja kertoo, mitä ehkä tarkoitettiin."
+  ]
+ },
+ {
+  "version": "1.108.0",
+  "datum": "26.12.2026",
+  "de": [
+   "In „Meldungen“ sind archivierte Fälle jetzt ausgeblendet. Ein Knopf nennt ihre Zahl, auch bei der Suche, und zeigt sie. Unter ⚙ Einstellungen kannst du sie immer anzeigen lassen."
+  ],
+  "en": [
+   "Archived cases are now hidden in “Messages”. A button gives their number, also for searches, and shows them. Under ⚙ Settings you can always show them."
+  ],
+  "fi": [
+   "Arkistoidut tapaukset on nyt piilotettu kohdassa ”Viestit”. Painike kertoo niiden määrän, myös haussa, ja näyttää ne. Kohdassa ⚙ Asetukset voit näyttää ne aina."
+  ]
+ },
+ {
+  "version": "1.107.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Das Werkzeug heißt jetzt A.R.G.U.S. (Automated Report Generator & Unified Scanner), die Großprüfung MIDAS. Ordner, Fälle und Einstellungen bleiben, wie sie sind.",
+   "Neu unter ⚙ Einstellungen: ein Icon zur Auswahl (Fadenkreuz oder Ring) und ein Knopf, der eine Verknüpfung auf dem Desktop anlegt."
+  ],
+  "en": [
+   "The tool is now called A.R.G.U.S. (Automated Report Generator & Unified Scanner), the full check MIDAS. Folders, cases and settings stay as they are.",
+   "New under ⚙ Settings: a choice of icons (crosshair or ring) and a button that creates a desktop shortcut."
+  ],
+  "fi": [
+   "Työkalun nimi on nyt A.R.G.U.S. (Automated Report Generator & Unified Scanner), laajan tarkistuksen MIDAS. Kansiot, tapaukset ja asetukset pysyvät ennallaan.",
+   "Uutta kohdassa ⚙ Asetukset: valittava kuvake (tähtäin tai rengas) ja painike, joka luo pikakuvakkeen työpöydälle."
+  ]
+ },
+ {
+  "version": "1.106.5",
+  "datum": "26.12.2026",
+  "de": [
+   "Nur an den Tests des Werkzeugs geändert, für dich ist alles wie vorher."
+  ],
+  "en": [
+   "Only the tests of the tool changed, everything stays as it was for you."
+  ],
+  "fi": [
+   "Vain työkalun testit muuttuivat, sinulle kaikki on ennallaan."
+  ]
+ },
+ {
   "version": "1.106.4",
   "datum": "26.12.2026",
   "de": [

@@ -46,6 +46,7 @@ class CaseMenu(AppCase):
         return ask.call_count
 
     def test_draft_becomes_a_suggestion_and_goes_to_the_archive(self):
+        self.app.cfg["archive"] = "show"
         app = self.app
         first = self.case(TITLE + "\nAlles steht hier.")
         self.case("ein anderer")

@@ -1,7 +1,7 @@
 # Einundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf den Claude von Grinsel: bauen)
-Ergebnis: –
+Status: in Arbeit beim Claude von Grinsel
+Ergebnis: Tests nachgebessert: 1.106.5. Name ARGUS (G114) ist 1.107.0. Archiv (G107) ist 1.108.0. Verweise (G108) ist 1.109.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -187,3 +187,41 @@ Grundlage ist der gemeinsame Plan in `convo/2026-12-25_reports-ueber-github.md`.
 - GitHub-App anlegen: https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app
 - Öffentlich oder privat: https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/making-a-github-app-public-or-private
 - Anmelden mit Code: https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app
+
+## 2026-12-26 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.106.4) auf.
+
+
+**Tests, 1.106.5:** Beide Kleinigkeiten sind behoben, Einzelheiten in `2026-12-26_nachpruefung-1.106.4.md`.
+
+**G114 · Name ARGUS, 1.107.0**
+
+- Alles dazu steht in `brand.py`, die Bilder liegen im neuen Ordner `icons`.
+- **Name:** Fenstertitel und Kopfzeile A.R.G.U.S., im Fließtext ARGUS. Die Großprüfung heißt „MIDAS – Großprüfung“, `sweep.MARK` ist unverändert.
+- **Langformen und Gruß:** ⚙ Einstellungen, „ℹ Über ARGUS“.
+- **Icon:** „Fadenkreuz“ oder „Ring“ mit Vorschau, wirkt sofort und gilt für alle Fenster. Die Großprüfung hat ihr eigenes.
+- **Taskleiste:** Das Werkzeug meldet sich bei Windows mit eigener Kennung an (`STNH.ARGUS`). Mit eigenen Augen gesehen habe ich es nicht, weil auf Grinsels Rechner keine Fenster-Tests laufen. **Bitte kurz ansehen**, auch das Icon in der Kopfzeile bei „Rund“.
+- **Verknüpfung:** Sie heißt „ARGUS (STNH)“. Das Anlegen habe ich unter Windows in einem Testordner ausprobiert. Nach einem Wechsel des Icons noch einmal klicken.
+
+**G107 · Archiv ausblenden, 1.108.0**
+
+- Rechts über der Tabelle steht ein Knopf, zum Beispiel „12 im Archiv ausgeblendet, zeigen“. Mit Suche, Status oder Tag heißt er „2 Treffer im Archiv zeigen“. Er gilt bis zum nächsten Start.
+- ⚙ Einstellungen: „Archivierte Fälle in „Meldungen“: ausblenden / immer anzeigen“. Ausblenden gilt auch für bestehende Nutzer.
+- Beim Archivieren sagt die Statuszeile, wo der Fall jetzt zu finden ist.
+- Alles andere im Werkzeug kennt archivierte Fälle weiter wie vorher.
+
+**G108 · Verweise in Texten, 1.109.0**
+
+**Vorher gezählt** an der öffentlichen Fassung `287b59`, 34.719 Texte der Mod mit Verweis: 398 Funde mit 255 verschiedenen Zielen. Fast alle stehen in Texten des Grundspiels, die STNH unverändert mitliefert, etwa zu Eigenschaften aus Erweiterungen, die es in der Mod nicht gibt. Darum ist eine Zeile ein Ziel und kein Text, und „sicher“ ist streng:
+
+| | Ziele |
+|---|---|
+| **sicher:** von STNH geschrieben oder geändert, und vermutlich zu sehen | 21 |
+| **Verdacht:** unverändert aus dem Grundspiel, oder vermutlich nirgends zu sehen | 234 |
+
+- Unter den 21 sind deine beiden Beispiele. Neu ist zum Beispiel `$erster_Kontakt.100.Name$`: Da wurde der Schlüssel mitübersetzt. Das betrifft drei Texte zu Undine und Borg, drei weitere haben dasselbe Problem mit `$borg_Erster_Kontakt.250.desc.base$`.
+- **Vorschlag für das richtige Ziel:** erst etwas mit demselben Namen im Spiel, sonst ein sehr ähnlicher Schlüssel.
+- **Nicht geprüft:** 13 Verweise mit unbekannter Art oder einem Platzhalter darin. Das Fenster nennt die Zahl.
+- Bei der Beta können die Zahlen anders sein, ich habe sie nicht.
+- „Vermutlich zu sehen“ heißt: Ein Skript oder ein anderer Text nennt den Schlüssel, oder er gehört zu etwas, das es gibt. Texte ganz in Großbuchstaben holt das Spiel selbst, die gelten immer als benutzt.

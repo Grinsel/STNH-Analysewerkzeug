@@ -1,10 +1,14 @@
 """Fenster „Einstellungen“ (⚙): Sprache, Farbe, Form und Ordner an einer Stelle, in allen Stufen dasselbe."""
 from __future__ import annotations
 
+import subprocess
+import sys
+import threading
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, ttk
 
+import brand
 import debugclean
 import lang
 import locate
@@ -15,6 +19,8 @@ from lang import tr
 from tips import tip
 
 EDITIONS = {locate.BETA: "Beta", locate.PUBLIC: "Öffentliche Fassung (Steam-Workshop)"}
+
+ARCHIVE = {"hide": "ausblenden", "show": "immer anzeigen"}
 
 # Name, Einstellung, woran man den richtigen Ordner erkennt
 FOLDERS = (("STNH (Ordner mit common, events, localisation)", "mod_root", "localisation"), ("Stellaris", "game_root", "common"),
@@ -51,6 +57,13 @@ class Settings(tk.Toplevel):
         self.cmb_form = ttk.Combobox(both, state="readonly", width=16)
         self.cmb_form.pack(side="left")
         self.cmb_form.bind("<<ComboboxSelected>>", lambda e: app.set_theme(form=list(look.FORMS)[self.cmb_form.current()]))
+
+        ttk.Label(both, text="Icon").pack(side="left", padx=(20, 8))
+        self.lbl_icon = ttk.Label(both)
+        self.lbl_icon.pack(side="left", padx=(0, 6))
+        self.cmb_icon = ttk.Combobox(both, state="readonly", width=12)
+        self.cmb_icon.pack(side="left")
+        self.cmb_icon.bind("<<ComboboxSelected>>", lambda e: (app.set_icon(list(brand.ICONS)[self.cmb_icon.current()]), self.relabel()))
 
         ttk.Label(f, text="Fassung der Mod").grid(row=2, column=0, sticky="w", pady=4)
         self.cmb_edition = ttk.Combobox(f, state="readonly", width=38)
@@ -94,8 +107,15 @@ class Settings(tk.Toplevel):
         self.lbl_spell.grid(row=14, column=0, columnspan=4, sticky="w", padx=(22, 0))
         self._spell_state()
 
+        old = ttk.Frame(f)
+        old.grid(row=15, column=0, columnspan=4, sticky="w", pady=(10, 0))
+        ttk.Label(old, text="Archivierte Fälle in „Meldungen“:").pack(side="left")
+        self.cmb_archive = ttk.Combobox(old, state="readonly", width=18)
+        self.cmb_archive.pack(side="left", padx=6)
+        self.cmb_archive.bind("<<ComboboxSelected>>", lambda e: self._archive())
+
         line = ttk.Frame(f)
-        line.grid(row=15, column=0, columnspan=4, sticky="ew", pady=(10, 0))
+        line.grid(row=16, column=0, columnspan=4, sticky="ew", pady=(10, 0))
         ttk.Label(line, text="Tags im Bug-Forum, mit Komma getrennt:").pack(side="left")
         self.var_tags = tk.StringVar(self, ", ".join(tags.names(app.cfg)))
         e = ttk.Entry(line, textvariable=self.var_tags)
@@ -105,15 +125,49 @@ class Settings(tk.Toplevel):
             e.bind(ev, lambda _: self._tags())
 
         row = ttk.Frame(f)
-        row.grid(row=16, column=0, columnspan=4, sticky="ew", pady=(18, 0))
+        row.grid(row=17, column=0, columnspan=4, sticky="ew", pady=(18, 0))
         app.version_button(row).pack(side="left")
         ttk.Button(row, text="🩺 Absturzbericht", command=app.show_crash_report).pack(side="left", padx=8)
         ttk.Button(row, text="🧹 Debug-Ordner aufräumen", command=lambda: debugclean.Window(app)).pack(side="left")
         ttk.Button(row, text="💾 Gleiche Spielstände zusammenlegen", command=app.merge_saves).pack(side="left", padx=8)
         ttk.Button(row, text="Schließen", style="Accent.TButton", command=self.close).pack(side="right")
+        more = ttk.Frame(f)
+        more.grid(row=18, column=0, columnspan=4, sticky="ew", pady=(8, 0))
+        self.btn_about = ttk.Button(more, text="ℹ Über ARGUS", command=lambda: brand.About(app, self))
+        self.btn_about.pack(side="left")
+        self.btn_link = ttk.Button(more, text="🔗 Verknüpfung auf dem Desktop anlegen", command=self._shortcut)
+        if sys.platform == "win32":
+            self.btn_link.pack(side="left", padx=8)
+        self.lbl_link = app._wrapped(ttk.Label(more, style="Muted.TLabel"))
+        self.lbl_link.pack(side="left", fill="x", expand=True)
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
         self.relabel()
+
+    def _archive(self):
+        page = self.app.cases_page
+        page.away_shown = False
+        self.app.set_option("archive", list(ARCHIVE)[self.cmb_archive.current()])
+        page.fill()
+
+    def _shortcut(self):
+        """Nur auf Knopfdruck. powershell braucht einen Augenblick."""
+        self.btn_link.configure(state="disabled")
+        self.lbl_link.configure(text="Verknüpfung wird angelegt …")
+        which = brand.chosen(self.app.cfg)
+
+        def work():
+            try:
+                told = f"Angelegt: {brand.shortcut(which)}"
+            except (OSError, subprocess.SubprocessError) as exc:
+                told = f"Die Verknüpfung ließ sich nicht anlegen: {exc}"
+            self.app.q.put(("callback", lambda: self._linked(told)))
+        threading.Thread(target=work, daemon=True).start()
+
+    def _linked(self, told: str):
+        if self.winfo_exists():
+            self.btn_link.configure(state="normal")
+            self.lbl_link.configure(text=told)
 
     def _tags(self):
         """Schon vergebene Tags in den Fällen bleiben, auch wenn einer aus der Liste fällt."""
@@ -143,6 +197,11 @@ class Settings(tk.Toplevel):
         for box, names, key in ((self.cmb, look.THEME_NAMES, "theme"), (self.cmb_form, look.FORMS, "form")):
             box.configure(values=[tr(x) for x in names.values()])
             box.current(list(names).index(self.app.cfg[key]))
+        self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
+        self.cmb_archive.current(self.app.cfg.get("archive") == "show")
+        self.cmb_icon.configure(values=[tr(x) for x in brand.ICONS.values()])
+        self.cmb_icon.current(list(brand.ICONS).index(brand.chosen(self.app.cfg)))
+        self.lbl_icon.configure(image=brand.small(self.app, brand.chosen(self.app.cfg), round(32 * self.app.scale)) or "")
         self.found = [ed for ed in EDITIONS if ed in self.app.editions()]
         self.cmb_edition.configure(values=[tr(EDITIONS[ed]) for ed in self.found])
         self.cmb_edition.set(tr(EDITIONS[self.app.edition]))

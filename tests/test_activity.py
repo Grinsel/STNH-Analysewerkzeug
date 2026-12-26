@@ -37,13 +37,13 @@ class InTheTool(AppCase):
 
     def test_buttons_boxes_and_choices(self):
         app = self.app
-        self.button(app.page_cases, "auch Archiv").invoke()
+        self.button(app.page_rep, "game.log-Auszug").invoke()
         app.cases_page.cmb.current(1)
         app.cases_page.cmb.event_generate("<<ComboboxSelected>>")
         app.new_case()
         self.button(app.page_bug, "Neuer Fall").invoke()
         got = self.lines()
-        self.assertRegex(got, r"Haken +auch Archiv = aus  \[.*Meldungen")
+        self.assertRegex(got, r"Haken +game.log-Auszug = aus  \[.*Bugreport")
         self.assertRegex(got, r"Auswahl +Status = Entwurf  \[.*Meldungen")
         self.assertRegex(got, r"Knopf +＋ Neuer Fall  \[.*Fehlersuche")
 

@@ -112,6 +112,7 @@ class InTheTool(AppCase):
         return page.join()
 
     def test_from_the_list_to_the_archive_and_back(self):
+        self.app.cfg["archive"] = "show"
         app = self.app
         a, b = self.case("Name fehlt", "a.png", title="Hauptsache"), self.case("Auch bei Undine", "b.png", title="Nebensache")
         app.txt_desc.insert("end", ", eben getippt")         # b ist offen

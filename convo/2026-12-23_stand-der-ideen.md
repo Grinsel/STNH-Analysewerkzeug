@@ -13,11 +13,16 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Aufträge der zwanzigsten Runde, Einzelheiten in `2026-12-26_zwanzigste-runde.md`. G99 und G100 stehen in `2026-12-26_neunzehnte-runde.md`.
+Aufträge der einundzwanzigsten Runde, Einzelheiten in `2026-12-26_einundzwanzigste-runde.md`. G100 steht in `2026-12-26_neunzehnte-runde.md`.
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G100 | Testpläne der Entwickler direkt aus dem Berichte-Repo holen | Idee, nicht in dieser Runde |
+| G109 | Mehrere Funde zu einem Sammelfall | beauftragt |
+| G111 | Rückfragen der Entwickler im Fall | beauftragt |
+| G100 | Testpläne der Entwickler direkt aus dem Berichte-Repo holen | beauftragt |
+| G112 | Fall aus dem Berichte-Repo holen | beauftragt |
+| G115 | Kurze Anleitung: So legt eine KI einen Fall an | beauftragt |
+| G110 | Aus dem Werkzeug ins Berichte-Repo melden | wartet auf die GitHub-App von Spock |
 
 ### Später
 
@@ -183,6 +188,9 @@ Aufträge der zwanzigsten Runde, Einzelheiten in `2026-12-26_zwanzigste-runde.md
 | G101 | Angabe im Bericht, woher Stellaris stammt (`**Store:**`) | 1.104.0 |
 | G102 | Absturzbericht von Stellaris anhängen, Pflicht beim Tag „Crash“, bereinigt und als eine `.zip` (`gamecrash.py`) | 1.105.0 |
 | G103 | Benutzernamen in Logs und Anhängen: auch Linux, verschobene Ordner und Rechnername, zum Schluss Warnung mit Dateiname | 1.106.0 |
+| G114 | Neuer Name A.R.G.U.S., die Großprüfung heißt MIDAS, Icons zur Auswahl, Verknüpfung auf dem Desktop (`brand.py`) | 1.107.0 |
+| G107 | Archiv in „Meldungen“ ausgeblendet, ein Knopf nennt die Zahl und zeigt es | 1.108.0 |
+| G108 | Verweise in Texten prüfen, ohne KI, eigener Bereich der Großprüfung (`textrefs.py`) | 1.109.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
