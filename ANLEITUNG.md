@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.95.1 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.96.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -375,14 +375,17 @@ Sicherungen aus `logs\backup`.
 - **Nur neue**: geht ab der zweiten geprüften Mod-Version. Nach jeder neuen Beta also einmal prüfen.
   Ist eine Liste nur wegen dieses Hakens leer, steht das dort, mit dem Knopf **Alle zeigen**. Das gilt auch für Lokalisierung und Log-Fehler.
 - **→ Fall anlegen** macht aus der gewählten Zeile einen Fall mit Codestelle, **CSV-Export** speichert die sichtbaren Zeilen.
-- **🔬 Großprüfung …** sieht einen ganzen Bereich durch, zurzeit alle **Anführereigenschaften** (rund 1.080). Claude wird dabei nie gefragt.
+- **🔬 Großprüfung …** sieht einen ganzen Bereich durch: alle **Anführereigenschaften** (rund 1.080) oder alle **Staatselemente** ohne Ursprünge (rund 300, abgeschaltete werden nur gezählt).
   - **▶ Prüfen, ohne KI** (wenige Sekunden) findet, was sicher ist: Text fehlt, ist auf Deutsch noch Englisch oder zeigt einen Schlüssel; eine Eigenschaft hat keine Wirkung; das Grundgewicht ist
     mindestens dreimal so groß oder klein wie im Grundspiel. Höhere Stufen ohne eigenen Text zählen nicht, sie benutzen den der ersten.
-  - **🖥 Mit der lokalen KI prüfen** fragt in etwa 100 Häppchen: Passt der Text zur Wirkung? Passt die Wirkung zur Klasse? Widerspricht sich etwas? Lohnt sich die hohe Stufe? Es gilt das Modell von oben rechts.
+    Bei Staatselementen: Texte, Namen der Modifikatoren im Tooltip, Texte des Ratspostens und Gebäude, die der Text nennt, die es aber nicht gibt oder die abgeschaltet sind.
+  - **🖥 Mit der lokalen KI prüfen** fragt in etwa 100 Häppchen: Passt der Text zur Wirkung? Passt die Wirkung zur Klasse? Widerspricht sich etwas? Lohnt sich die hohe Stufe? Bei Staatselementen etwa 30 Häppchen: Passt der Text zur Wirkung? Gibt es überhaupt eine? Ist es ein Überbleibsel aus Vanilla? Es gilt das Modell von oben rechts.
     Solange ist das Werkzeug beschäftigt, am besten also über Nacht. Der PC geht dabei nicht von selbst in den Standby. Läuft Stellaris, wartet die Prüfung.
   - Jedes Häppchen wird sofort gespeichert. **⏹ Nach diesem Häppchen anhalten** oder das Fenster schließen, später noch einmal klicken: Es geht beim Rest weiter, auch nach einem Neustart.
     Nach einer neuen Mod-Version wird nur geprüft, was sich geändert hat.
   - **sicher** steht so in den Dateien, kann aber Absicht sein. **Verdacht** kommt von der KI und ist oft falsch, je kleiner das Modell, desto öfter. Behauptungen ohne wörtliches Zitat fallen von selbst weg.
+  - **☁ Von Claude gegenprüfen**: Zeilen mit „Verdacht“ markieren und klicken. Vorher steht da, wie viele Anfragen das werden (bis zu fünf Zeilen je Anfrage). Claude sieht selbst in den Dateien nach, das Urteil steht
+    in der Spalte „Claude“, der Grund unten. Widerlegtes wird grau. Ist das Kontingent leer, bleibt der Rest markiert und lässt sich später fortsetzen. Von selbst fragt die Großprüfung Claude nie.
   - Eine Zeile ist eine Ursache. Zeilen markieren und **Entwürfe anlegen**: ein Entwurf je Zeile. Wofür es schon einen Fall gibt, steht grau da.
 
 ### 4.3 Mod-Versionen (Reiter 🔄, nur Beta)

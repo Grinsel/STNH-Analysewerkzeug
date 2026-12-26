@@ -1,9 +1,11 @@
 """
-Großprüfung: einen ganzen Bereich der Mod durchsehen, erst ohne KI, dann in Häppchen mit der lokalen KI. Claude wird nie gefragt.
+Großprüfung: einen ganzen Bereich der Mod durchsehen, erst ohne KI, dann in Häppchen mit der lokalen KI. Von selbst wird Claude nie gefragt,
+nur auf Knopfdruck zu markierten Zeilen mit „Verdacht“.
 
-  AREAS     die Bereiche. Ein neuer braucht ein Modul wie traits.py: NAME, build, sure, CHECKS, CONTEXT, tell, excused
+  AREAS     die Bereiche. Ein neuer ist ein weiteres Modul, was es braucht, steht in sweepbase.py
   packs     Häppchen: Stufen derselben Eigenschaft bleiben zusammen
   read      Antwort der KI. Was sie nicht wörtlich belegen kann oder nachweislich nicht stimmt, zählt nicht
+  second    Antwort von Claude auf die Gegenprüfung
   State     Zwischenstand auf der Platte (grosspruefung/<Fassung>_<Bereich>.json), nach jedem Häppchen gespeichert
   Window    Tabelle, Filter, Start und Halt. Entwürfe entstehen nur aus dem, was markiert ist
 
@@ -19,9 +21,11 @@ import time
 import tkinter as tk
 from dataclasses import dataclass, field
 from pathlib import Path
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 import cases as cs
+import civics
+import costs
 import lang
 import places
 import report as rp
@@ -29,10 +33,12 @@ import traits
 import winhelp
 from lang import tr
 
-AREAS = {"traits": traits}
+AREAS = {"traits": traits, "civics": civics}
 MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
 AUTO = "sweep"                                   # Kennzeichen im gespeicherten Fall
 SURE, MAYBE = "sicher", "Verdacht"
+SAYS = ("bestätigt", "widerlegt", "unklar")      # Urteil von Claude zu einem Verdacht
+CHECK = 5                                        # Zeilen je Anfrage an Claude: Es sieht zu jeder selbst in den Dateien nach
 SIZE, MOST = 10, 13                              # Einträge je Häppchen; mehr nur, um Stufen nicht zu trennen
 LINE = re.compile(r"^\W*P\s?(\d+)\W*\|(.+)$", re.M)
 GONE = re.compile(r"\b(?:fehlt|fehlen|existiert nicht|gibt es nicht|nicht vorhanden|missing|does not exist|puuttuu)\b", re.I)
@@ -112,32 +118,71 @@ def read(area, world, pack: list, answer: str) -> dict[str, list[dict]]:
     return out
 
 
+def second_prompt(area, world, pack: list) -> str:
+    """pack: Zeilen der Tabelle. Claude darf in Mod und Grundspiel lesen."""
+    items = []
+    for n, g in enumerate(pack, 1):
+        said = "\n".join(f"- {r['key']} ({r['place']}): {r['note']} Zitat: {r.get('quote', '')}" for r in g.rows[:6])
+        items.append(f"## P{n}\nBehauptung ({g.kind}):\n{said}\n\nEintrag:\n" + "\n\n".join(area.tell(world, world.items[r["key"]]) for r in g.rows[:3]))
+    return f"""{MARK}, Gegenprüfung: {area.NAME}
+
+Eine kleine lokale KI hat Einträge der Stellaris-Mod „Star Trek: New Horizons“ geprüft. Viele ihrer Behauptungen sind falsch. Prüfe jede streng nach.
+Der Arbeitsordner ist die Mod, das Grundspiel liegt daneben. Sieh mit Grep und Read nach, statt zu raten: Die Wirkung kann in Events, Bausteinen (inline_scripts) oder anderen Dateien stehen.
+{area.CONTEXT}
+
+Urteile:
+BESTÄTIGT: Es ist wirklich ein Fehler, du kannst ihn mit Datei und Zeile belegen.
+WIDERLEGT: Es stimmt nicht, oder es ist normal und so gewollt.
+UNKLAR: Aus den Dateien nicht zu entscheiden.
+
+Antworte am Ende nur mit einer Zeile je Punkt, in genau dieser Form:
+P1 | BESTÄTIGT | Grund in höchstens 40 Wörtern, mit Datei und Zeile
+
+Schreibe jeden Grund {lang.ANSWER_IN[lang.current]}.
+
+Die Punkte ({len(pack)}):
+
+""" + "\n\n".join(items)
+
+
+def second(pack: list, answer: str) -> list[tuple]:
+    """[(Zeile, Urteil, Grund)]. Wozu nichts Brauchbares dasteht, das bleibt offen."""
+    out = {}
+    for m in LINE.finditer(answer):
+        n, parts = int(m.group(1)), [p.strip() for p in m.group(2).strip().strip("|").split("|", 1)]
+        said = next((s for s in SAYS if parts[0].strip("*() ").lower().startswith(s)), "")
+        if 1 <= n <= len(pack) and said:
+            out[n] = (pack[n - 1], said, " ".join(parts[1].split())[:500] if len(parts) > 1 else "")
+    return list(out.values())
+
+
 # --------------------------------------------------------------------------
 # Zwischenstand
 # --------------------------------------------------------------------------
 
 class State:
     def __init__(self, file: Path):
-        self.file, self.sure, self.items, self.version, self.total = Path(file), [], {}, "", 0
+        self.file, self.sure, self.items, self.version, self.total, self.skipped = Path(file), [], {}, "", 0, 0
         try:
             d = json.loads(self.file.read_text(encoding="utf-8"))
             self.sure, self.items = [x for x in d["sure"] if isinstance(x, dict)], {k: v for k, v in d["items"].items() if isinstance(v, dict)}
             self.version, self.total = str(d.get("version", "")), int(d.get("total", 0))
+            self.skipped = int(d.get("skipped", 0))
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             self.sure, self.items = [], {}
 
     def save(self) -> None:
         self.file.parent.mkdir(parents=True, exist_ok=True)
         new = self.file.with_suffix(".tmp")
-        new.write_text(json.dumps({"version": self.version, "total": self.total, "sure": self.sure, "items": self.items}, ensure_ascii=False, indent=1), encoding="utf-8")
+        new.write_text(json.dumps({"version": self.version, "total": self.total, "skipped": self.skipped, "sure": self.sure, "items": self.items}, ensure_ascii=False, indent=1), encoding="utf-8")
         new.replace(self.file)
 
     def checked(self, area, world, version: str) -> None:
         """Ergebnis der Prüfung ohne KI. Was es nicht mehr gibt, fällt auch bei der KI weg."""
-        self.sure = [{"kind": f.kind, "key": f.key, "cause": f.cause, "note": f.note, "english": f.english, "place": f"{world.traits[f.key].file}:{world.traits[f.key].line}",
-                      "name": area.said(world, "german", world.traits[f.key].base) or area.said(world, "english", world.traits[f.key].base)} for f in area.sure(world)]
-        self.items = {k: v for k, v in self.items.items() if k in world.traits}
-        self.version, self.total = version, len(world.traits)
+        self.sure = [{"kind": f.kind, "key": f.key, "cause": f.cause, "note": f.note, "english": f.english, "place": f.place or f"{world.items[f.key].file}:{world.items[f.key].line}",
+                      "name": area.said(world, "german", world.items[f.key].base) or area.said(world, "english", world.items[f.key].base)} for f in area.sure(world)]
+        self.items = {k: v for k, v in self.items.items() if k in world.items}
+        self.version, self.total, self.skipped = version, len(world.items), world.skipped
         self.save()
 
     @staticmethod
@@ -146,13 +191,20 @@ class State:
 
     def todo(self, area, world) -> list:
         """Noch nicht geprüft, oder seitdem geändert."""
-        return [t for t in sorted(world.traits.values(), key=lambda t: (t.file, world.traits[t.base].line, t.tier, t.line)) if self.items.get(t.key, {}).get("mark") != self.mark(area, world, t)]
+        return [t for t in sorted(world.items.values(), key=lambda t: (t.file, world.items[t.base].line, t.tier, t.line)) if self.items.get(t.key, {}).get("mark") != self.mark(area, world, t)]
 
     def add(self, area, world, got: dict[str, list[dict]], model: str) -> None:
         for key, found in got.items():
-            t = world.traits[key]
+            t = world.items[key]
             self.items[key] = {"mark": self.mark(area, world, t), "model": model, "base": t.base, "place": f"{t.file}:{t.line}", "found": found,
                                "name": area.said(world, "german", t.base) or area.said(world, "english", t.base)}
+        self.save()
+
+    def judged(self, got: list[tuple]) -> None:
+        """Urteile von Claude dort festhalten, wo der Verdacht steht. Wird der Eintrag neu geprüft, fallen sie mit ihm weg."""
+        for g, said, why in got:
+            for r in g.rows:
+                r["claude"] = r["found"]["claude"] = {"says": said, "why": why}
         self.save()
 
 
@@ -170,6 +222,12 @@ class Group:
         names = list(dict.fromkeys(r["name"] or r["key"] for r in self.rows))
         return names[0] + (f"  (+{len(names) - 1})" if len(names) > 1 else "")
 
+    @property
+    def says(self) -> str:
+        """Urteil von Claude, leer, solange auch nur ein Teil der Zeile ungeprüft ist."""
+        got = [r.get("claude") or {} for r in self.rows]
+        return got[0].get("says", "") if all(got) else ""
+
     def ids(self) -> dict[str, str]:
         return {f"{AUTO} {self.level} {self.kind} {self.cause}".lower(): self.rows[0]["key"]}
 
@@ -183,7 +241,7 @@ def groups(area, state: State) -> list[Group]:
             if f.get("check") in area.CHECKS:
                 kind, _, english = area.CHECKS[f["check"]]
                 out.setdefault((MAYBE, kind, item["base"]), Group(MAYBE, kind, item["base"])).rows.append(
-                    {"key": key, "name": item.get("name", ""), "note": f["why"], "place": item.get("place", ""), "english": english, "quote": f["quote"]})
+                    {"key": key, "name": item.get("name", ""), "note": f["why"], "place": item.get("place", ""), "english": english, "quote": f["quote"], "claude": f.get("claude"), "found": f})
     return sorted(out.values(), key=lambda g: (g.level != SURE, g.kind, g.title.lower()))
 
 
@@ -196,10 +254,10 @@ def draft(area, g: Group, version: str, edition: str) -> dict:
     sure, first, many = g.level == SURE, g.rows[0], len(g.rows) > 1
     shown = g.rows[:15]
     desc = [f"{g.kind}: {g.title}", "", "Von der Großprüfung ohne KI gefunden, steht so in den Dateien." if sure else
-            "Verdacht der lokalen KI aus der Großprüfung, noch nicht bestätigt.", ""]
+            "Verdacht der lokalen KI aus der Großprüfung" + (f", von Claude gegengeprüft: {g.says}. {first['claude']['why']}" if g.says else ", noch nicht bestätigt."), ""]
     desc += [f"- {r['key']} ({r['place']}): {r['note']}" + (f" Zitat: {r['quote']}" if r.get("quote") else "") for r in shown]
     desc += [f"- dazu {len(g.rows) - len(shown)} weitere"] if len(g.rows) > len(shown) else []
-    problem = [f"{area.ENGLISH}{'s' if many else ''}: " + ("found by a script check." if sure else "suspicion raised by a small local AI, not confirmed yet.")]
+    problem = [f"{area.ENGLISH}{'s' if many else ''}: " + ("found by a script check." if sure else "suspicion raised by a small local AI, confirmed by a second AI." if g.says == SAYS[0] else "suspicion raised by a small local AI, not confirmed yet.")]
     problem += [f"- `{r['key']}` ({r['place']}): {r['english']}" for r in shown] + ([f"- and {len(g.rows) - len(shown)} more"] if len(g.rows) > len(shown) else [])
     file, _, line = first["place"].rpartition(":")
     return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": desc[0], "desc": "\n".join(desc).strip(), "status": "Entwurf", "auto": AUTO, "log_ids": g.ids(),
@@ -225,7 +283,7 @@ def create(area, chosen: list[Group], folder: Path, version: str, edition: str) 
 # --------------------------------------------------------------------------
 
 class Window(tk.Toplevel):
-    COLUMNS = (("level", "Sicherheit", 90, False), ("kind", "Art", 140, False), ("name", "Eigenschaft", 300, True), ("n", "Anzahl", 65, False), ("note", "Bemerkung", 470, True), ("known", "Schon ein Fall?", 170, True))
+    COLUMNS = (("level", "Sicherheit", 90, False), ("kind", "Art", 140, False), ("name", "Name", 270, True), ("n", "Anzahl", 65, False), ("note", "Bemerkung", 420, True), ("claude", "Claude", 90, False), ("known", "Schon ein Fall?", 170, True))
     ALL = "alle"
     WAIT = 15                                    # Sekunden zwischen zwei Blicken, ob Stellaris noch läuft
 
@@ -240,7 +298,7 @@ class Window(tk.Toplevel):
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
         app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Sieht einen ganzen Bereich der Mod durch. „sicher“ steht so in den Dateien, dafür braucht es keine KI. „Verdacht“ kommt von der lokalen KI und kann falsch sein. "
-                               "Claude wird nie gefragt.")).pack(fill="x")
+                               "Claude prüft nur nach, was du markierst, und nur auf Knopfdruck.")).pack(fill="x")
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(8, 4))
         ttk.Label(row, text="Bereich:").pack(side="left")
@@ -277,6 +335,8 @@ class Window(tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn_make = ttk.Button(low, text="Entwürfe anlegen", command=self.make, state="disabled")
         self.btn_make.pack(side="left")
+        self.btn_claude = ttk.Button(low, text="☁ Von Claude gegenprüfen", command=self.run_claude, state="disabled")
+        self.btn_claude.pack(side="left", padx=6)
         self.var_count = tk.StringVar(self)
         ttk.Label(low, textvariable=self.var_count, style="Muted.TLabel").pack(side="left", padx=10)
         ttk.Button(low, text="Schließen", command=self.close).pack(side="right")
@@ -306,7 +366,7 @@ class Window(tk.Toplevel):
         name = list(AREAS)[self.cmb_area.current()]
         self.state_ = State(self.app.app_dir / "grosspruefung" / f"{self.app.edition}_{name}.json")
         self.world = None
-        kinds = list(dict.fromkeys([self.area.TEXT, self.area.WIRKUNG, self.area.GEWICHT] + [c[0] for c in self.area.CHECKS.values()]))
+        kinds = list(dict.fromkeys([*self.area.KINDS] + [c[0] for c in self.area.CHECKS.values()]))
         self.kinds = [self.ALL, *kinds]
         self.cmb_kind.configure(values=[tr(k) for k in self.kinds])
         self.cmb_kind.current(0)
@@ -314,9 +374,11 @@ class Window(tk.Toplevel):
         self.tell_state()
 
     def tell_state(self, extra: str = ""):
-        st, version = self.state_, rp.mod_hash(self.app.version)
+        st, version, self.extra = self.state_, rp.mod_hash(self.app.version), extra
         done = sum(1 for i in st.items.values())
         text = [f"{st.total} Einträge geprüft ohne KI, {done} davon auch mit der lokalen KI."] if st.version else ["Noch nichts geprüft."]
+        if st.version and st.skipped:
+            text.append(f"Abgeschaltet und deshalb nicht geprüft: {st.skipped}.")
         if st.version and version and st.version != version:
             text.append(f"Der Stand ist von Mod-Version {st.version}, jetzt gibt es {version}. Neu geprüft wird nur, was sich geändert hat.")
         self.var_state.set("\n".join(text + ([extra] if extra else [])))
@@ -434,12 +496,69 @@ class Window(tk.Toplevel):
         app._ai_case, app._extra_dirs = "", []
         app.run_ai("ollama", "", self.raw, self.badge, self._ai_done, job=job, apart=True)
 
+    # ---------- Schritt 3: Claude, nur auf Knopfdruck ----------
+    def doubtful(self) -> list[Group]:
+        """Markierte Zeilen mit Verdacht, zu denen es noch kein Urteil gibt."""
+        return [g for g in self.chosen() if g.level == MAYBE and not g.says]
+
+    @staticmethod
+    def requests(n: int) -> int:
+        return -(-n // CHECK)
+
+    def run_claude(self):
+        app, area, rows = self.app, self.area, self.doubtful()
+        if not rows or not self._ready():
+            return
+        if not app.engine_ready("claude"):
+            self.tell_state("Claude Code wurde nicht gefunden.")
+            return
+        n = self.requests(len(rows))
+        if not messagebox.askyesno("Von Claude gegenprüfen", f"Markierte Zeilen mit Verdacht: {len(rows)}\nAnfragen an Claude: {n}\n\nDas kostet Kontingent. Claude sieht dabei in den Dateien von Mod und Grundspiel nach. "
+                                   "Nach jeder Anfrage wird gespeichert.", default="no", parent=self):
+            return
+        self.stop, wanted = False, [self._id(g) for g in rows]
+        self.empty = ""
+
+        def job(complete) -> str:
+            world = self._build()                            # kann nach einer neuen Mod-Version Einträge streichen
+            left = [g for g in groups(area, self.state_) if self._id(g) in wanted and not g.says]
+            parts = [left[i:i + CHECK] for i in range(0, len(left), CHECK)]
+            for k, pack in enumerate(parts, 1):
+                if self.stop or app._cancel:
+                    break
+                text = f"Claude prüft: Anfrage {k} von {len(parts)}."
+                app.q.put(("callback", lambda text=text: self.winfo_exists() and self.tell_state(text)))
+                try:
+                    answer = complete("claude", second_prompt(area, world, pack))
+                except costs.UsedUp as exc:                  # was fertig ist, steht schon im Zwischenstand
+                    self.empty = str(exc)
+                    break
+                self.state_.judged(second(pack, answer))
+                app.q.put(("callback", self._more))
+            return ""
+        app._ai_case, app._extra_dirs, app._paid = "", [], True      # gefragt wurde gerade
+        app.run_ai("claude", "", self.raw, self.badge, lambda _: self._claude_done(wanted), job=job, apart=True, reads=True)
+
+    def _claude_done(self, wanted: list[str]):
+        if not self.winfo_exists():
+            return
+        self.badge.configure(text="")
+        self.regroup()
+        left = [i for i in wanted if i in self.rows and not self.rows[i].says]
+        done = [g.says for i, g in self.rows.items() if i in wanted and g.says]
+        self.tree.selection_set(left or [i for i in wanted if i in self.rows])
+        text = f"Claude: {done.count(SAYS[0])} bestätigt, {done.count(SAYS[1])} widerlegt, {done.count(SAYS[2])} unklar."
+        if left:
+            text += f" Übrig sind {len(left)}, sie sind markiert. Ein Klick auf „☁ Von Claude gegenprüfen“ macht dort weiter."
+        self.tell_state("\n".join(x for x in (tr(self.empty), tr(text)) if x))
+        self.show()
+
     def _more(self):
         """Ein Häppchen ist fertig."""
         self.raw.winfo_exists() and self.raw.delete("1.0", "end")
         if self.winfo_exists():
             self.regroup()
-            self.tell_state(self.var_state.get().splitlines()[-1] if len(self.var_state.get().splitlines()) > 1 else "")
+            self.tell_state(self.extra)
 
     def _ai_done(self, silent: str):
         if not self.winfo_exists():
@@ -473,7 +592,8 @@ class Window(tk.Toplevel):
         self.tree.delete(*self.tree.get_children())
         self.rows = {self._id(g): g for g in self.found if self.visible(g)}
         for i, g in self.rows.items():
-            self.tree.insert("", "end", iid=i, tags=("off",) if g.known else (), values=(tr(g.level), tr(g.kind), g.title, len(g.rows), tr(g.rows[0]["note"]), g.known))
+            self.tree.insert("", "end", iid=i, tags=("off",) if g.known or g.says == SAYS[1] else (),
+                             values=(tr(g.level), tr(g.kind), g.title, len(g.rows), tr(g.rows[0]["note"]), tr(g.says), g.known))
         self.tree.selection_set([i for i in chosen if i in self.rows])
         self.tree.yview_moveto(top)
         self.show()
@@ -485,11 +605,14 @@ class Window(tk.Toplevel):
         sel = self.chosen()
         new = [g for g in sel if not g.known]
         self.btn_make.configure(state="normal" if new and not self.app._busy else "disabled")
+        ask = self.doubtful()
+        self.btn_claude.configure(text=f"☁ Von Claude gegenprüfen (Anfragen: {self.requests(len(ask))})" if ask else "☁ Von Claude gegenprüfen", state="normal" if ask and not self.app._busy else "disabled")
         count = {x: sum(g.level == x for g in self.found) for x in (SURE, MAYBE)}
         self.var_count.set(("1 Entwurf wird angelegt." if len(new) == 1 else f"{len(new)} Entwürfe werden angelegt, einer je Zeile.") if new else "Dafür gibt es schon einen Fall." if sel else
                            f"{count[SURE]} sichere Zeilen, {count[MAYBE]} mit Verdacht. Mehrere auswählen: Strg oder Umschalt + Klick.")
         g = sel[0] if len(sel) == 1 else None
-        self.app._set_text(self.txt, "" if g is None else "\n".join(f"{r['key']}  ({r['place']})\n   {tr(r['note'])}" + (f"\n   Zitat: {r['quote']}" if r.get("quote") else "") for r in g.rows[:40]))
+        said = g and next((r["claude"] for r in g.rows if r.get("claude")), None)
+        self.app._set_text(self.txt, "" if g is None else (f"Claude: {tr(said['says'])}. {said['why']}\n\n" if said else "") + "\n".join(f"{r['key']}  ({r['place']})\n   {tr(r['note'])}" + (f"\n   Zitat: {r['quote']}" if r.get("quote") else "") for r in g.rows[:40]))
 
     def make(self):
         app, new = self.app, [g for g in self.chosen() if not g.known]
