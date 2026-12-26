@@ -88,9 +88,10 @@ class ReportPage(stepkeys.StepKeys):
         self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
-        left = ttk.Frame(pan, padding=(0, 0, 8, 0))
+        self.scroll = flow.Scroll(pan, app.scale, (0, 0, 8, 0))      # im kleinen Fenster passen die Felder nicht alle untereinander
+        left = self.scroll.body
         right = ttk.Frame(pan, padding=(8, 0, 0, 0))
-        pan.add(left, weight=1)
+        pan.add(self.scroll, weight=1)
         pan.add(right, weight=1)
 
         # --- Kopfdaten

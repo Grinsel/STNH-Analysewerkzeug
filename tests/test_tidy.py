@@ -4,6 +4,7 @@ import tkinter as tk
 import unittest
 from pathlib import Path
 from tkinter import ttk
+from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
@@ -217,6 +218,32 @@ class Stack(AppCase):
         self.assertLess(lst.winfo_height(), lst.winfo_reqheight())
 
 
+class Scroll(AppCase):
+    def test_only_when_it_does_not_fit(self):
+        w = tk.Toplevel(self.app)
+        s = flow.Scroll(w)
+        s.pack(fill="both", expand=True)
+        rows = [ttk.Entry(s.body) for _ in range(12)]
+        for x in rows:
+            x.pack(fill="x")
+
+        def size(g):
+            w.geometry(g)
+            for _ in range(5):
+                w.update()
+        size("300x900")
+        self.assertFalse(s.scrolls())
+        self.assertEqual(s.body.winfo_height(), s.canvas.winfo_height())
+        size("300x120")
+        self.assertTrue(s.scrolls())
+        self.assertGreaterEqual(s.body.winfo_height(), s.body.winfo_reqheight())
+        s._focus(mock.Mock(widget=rows[-1]))
+        w.update()
+        self.assertLessEqual(rows[-1].winfo_rooty() + rows[-1].winfo_height(), s.canvas.winfo_rooty() + s.canvas.winfo_height() + 1)
+        size("300x900")
+        self.assertFalse(s.scrolls())
+
+
 class InTheTool(AppCase):
     def names(self):
         out = set()
@@ -230,6 +257,13 @@ class InTheTool(AppCase):
         self.assertEqual([x for x in BEFORE if x not in names], [])
         self.assertEqual([x for x in STARTS if not any(n.startswith(x) for n in names)], [])
 
+    @staticmethod
+    def up(w, top):
+        """Von w bis unter top. Ist davon etwas mit Absicht ausgeblendet, fehlt kein Platz."""
+        while w is not top:
+            yield w
+            w = w.master
+
     def tight(self):
         bad = []
         for w in self.app._widgets(self.app):
@@ -237,8 +271,11 @@ class InTheTool(AppCase):
                 continue
             p = w.nametowidget(w.winfo_parent())
             if not w.winfo_viewable():                       # ganz ohne Platz zeigt Tk es gar nicht erst
-                if w.winfo_manager() in ("pack", "grid") and p.winfo_viewable():
-                    bad.append(("ohne Platz", str(w)[-40:]))
+                top = w
+                while top.master is not None and not top.master.winfo_viewable():
+                    top = top.master                         # vielleicht fehlt schon die ganze Zeile
+                if top.winfo_manager() in ("pack", "grid") and all(x.winfo_manager() for x in self.up(w, top)) and ("ohne Platz", str(top)[-40:]) not in bad:
+                    bad.append(("ohne Platz", str(top)[-40:]))
                 continue
             if isinstance(p, ttk.Entry) or isinstance(w, ttk.Label) and not str(w.cget("text")).strip():      # Platzhalter in Feldern, leere Zeilen
                 continue
