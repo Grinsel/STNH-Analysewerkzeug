@@ -219,7 +219,7 @@ class Window(tk.Toplevel):
 
     # ---------- Zeilen ----------
     def _stored(self, c: cs.Case) -> dict:
-        """Gespeicherte Einschätzung. „Das ist ein komplexes Thema“ hast du selbst angekreuzt, das geht nur mit Claude."""
+        """Gespeicherte Einschätzung. „Komplexes Thema“ hast du selbst angekreuzt, das geht nur mit Claude."""
         v = {"size": c.size, "way": c.way, "why": c.why, "wait": c.wait}
         return self._hard(c, v)
 

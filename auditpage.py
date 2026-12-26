@@ -53,7 +53,7 @@ class AuditPage:
         ttk.Button(top, text="CSV-Export", command=self.export).pack(side="right", padx=6)
         self.var_info = tk.StringVar(value="Prüft alle Events, Flags und Ziele der Mod, ohne KI. „bitte prüfen“ ist ein Hinweis, kein Beweis: "
                                            "Manches setzt oder startet das Spiel selbst, oder jemand startet es mit der Konsole.")
-        ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel", wraplength=1400, justify="left").pack(anchor="w", pady=(0, 6))
+        app._wrapped(ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
         pan = ttk.PanedWindow(page, orient="vertical")
         pan.pack(fill="both", expand=True)
         fr = ttk.Frame(pan)

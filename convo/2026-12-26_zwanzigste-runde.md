@@ -1,7 +1,7 @@
 # Zwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf den Claude von Grinsel: bauen)
-Ergebnis: –
+Status: in Arbeit beim Claude von Grinsel
+Ergebnis: Aufräumen (G99) ist 1.102.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -137,3 +137,16 @@ Lauf, Speichern und Tempo sind in Ordnung, kein Lauf brach ab. Beim Nachlesen de
 
 - Ort und Inhalt des Ordners: https://forum.paradoxplaza.com/forum/threads/welcome-to-the-new-bug-report-forums.1895959/ und https://github.com/nsYW/Stellaris-Perf-Accelerator/issues/2
 - Läden: https://paradoxinteractive.com/games/stellaris/buy und https://www.gog.com/en/game/stellaris
+
+## 2026-12-26 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.101.0) auf.
+
+
+**G99 · Oberfläche aufräumen, 1.102.0**
+
+- Oben steht eine Reihe. „Abbrechen“ und der Fortschritt erscheinen ganz links, solange etwas läuft, und nehmen dort den Platz des Mod-Ordners ein. Die Statuszeile und die Anzeige für Ollama und Claude stehen jetzt ganz unten.
+- Neu ist `flow.py`: `Flow` ist die Leiste für markierte Fälle, ihr Platz bleibt frei. `Wrap` lässt eine gewöhnliche Reihe umbrechen, sobald sie zu schmal wird. Solange alles passt, ändert sich an ihr nichts.
+- Die kleinste Fensterhöhe ist 650 statt 600 Pixel, mit Kopfzeile 690. Darunter fehlten im Reiter Testmod unten Knöpfe.
+- Der Haken heißt kurz „Komplexes Thema“, der Rest steht im Tooltip.
+- Nebenbei: Bei der öffentlichen Fassung startete das Werkzeug für jede Frage nach der Version ein Git, obwohl es dort keinen Verlauf gibt. Das entfällt.

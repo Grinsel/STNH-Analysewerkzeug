@@ -103,7 +103,7 @@ class Case:
     result: str = ""            # Ergebnis der letzten Analyse, siehe RESULTS
     described: bool = True      # hat eine Beschreibung
     auto: str = ""              # vom Werkzeug gefunden (similar.py), nicht vom Tester
-    hard: bool = False          # „Das ist ein komplexes Thema“
+    hard: bool = False          # Haken „Komplexes Thema“
     size: str = ""              # Einschätzung der KI beim Vorsortieren (triage.py), siehe SIZES
     way: str = ""               # empfohlener oder selbst gewählter Weg, siehe WAYS
     why: str = ""

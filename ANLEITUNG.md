@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.101.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.102.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -12,8 +12,10 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
 
 ## 1. Start
 
-- `Starten.bat` doppelklicken. Oben in der Titelleiste steht die Versionsnummer.
+- `Starten.bat` doppelklicken. Die Versionsnummer steht in der Titelleiste und ganz rechts oben.
 - Knopf nur mit Symbol? Maus kurz darauf stehen lassen, dann steht da, was er tut.
+- **Obere Reihe**: links der Ordner der Mod (Maus darauf: ganzer Pfad), rechts lokales Modell, **📊 Benchmarks**, **Stufe**, **✅ Testplan**, **⚙ Einstellungen** und die Versionsnummer.
+  Wird es eng, bricht jede Reihe mit Knöpfen um. Es fehlt nie etwas.
 - **⚙ Einstellungen** oben rechts, in jeder Stufe: Sprache, Farbe, Form und Ordner (Mod, Stellaris, Logs, Spielstände). ✓ = gefunden.
 - **Farbe und Form** (unter ⚙), beides wirkt sofort und lässt sich frei kombinieren. Farben: Hell, Hellgrau, Grau, Schwarz, Dunkelblau, **Sternentag** und **Sternennacht**. Formen: **Klassisch** (wie früher), **Eckig** und **Rund**, die beiden mit Kopfzeile,
   orangem Knopf für das Wichtigste und dem Status in „Meldungen“ als farbigem Schild.
@@ -37,12 +39,12 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
   Testmod, **Experte** = alles. Umschalten geht jederzeit, der offene Fall bleibt.
 - Beim ersten Start sucht das Werkzeug Stellaris, STNH, Logs und Spielstände selbst und beginnt im
   Anfänger-Modus. Nur was es nicht findet, fragt es ab.
-- **ℹ Version … – was ist neu?** zeigt alle Versionen mit ihren Änderungen.
-- Rechts oben: **Ollama bereit** (lokale KI) und **Claude Code** (Claude-Prüfung). Grün bzw. gelb heißt verfügbar.
+- **Versionsnummer** ganz rechts oben anklicken: alle Versionen mit ihren Änderungen.
+- Ganz unten steht, was das Werkzeug gerade tut (Statuszeile). Rechts daneben: **Ollama bereit** (lokale KI) und **Claude Code** (Claude-Prüfung). Grün bzw. gelb heißt verfügbar.
 - Während **Stellaris läuft**, ist die lokale KI sehr langsam (das Spiel belegt Grafikspeicher). Zum Analysieren
   das Spiel schließen oder Claude nehmen. Die Statuszeile zeigt nach jeder Analyse Token/s und den Anteil im
   Grafikspeicher.
-- **⏹ Abbrechen** stoppt eine laufende KI-Anfrage und gibt die Oberfläche wieder frei.
+- **⏹ Abbrechen** stoppt eine laufende KI-Anfrage und gibt die Oberfläche wieder frei. Der Knopf erscheint links oben, solange etwas läuft.
 
 Reiter in der Reihenfolge der Arbeit: **Fehlersuche → Lokalisierung → Log-Fehler → Events & Flags → Texte & Vorschau → Testmod → Bugreport**, dazu
 **Meldungen** (Übersicht aller Fälle) und **Mod-Versionen**.
@@ -165,7 +167,7 @@ daneben („976 from = … | 977 to = …“). Höchstens 2.000 Zeichen je Datei
 
 **Welche KI?** Text- und Tooltip-Fehler: lokal, Prüfer „automatisch“. Mechanik, Abstürze, Performance: gleich Claude.
 
-**Haken „Das ist ein komplexes Thema“** (über den Treffern), z. B. für Rechenfehler:
+**Haken „Komplexes Thema“** (über den Treffern), z. B. für Rechenfehler:
 - Vorher setzen. Die lokale KI ist dann gesperrt, „Mit Claude analysieren“ geht auch ohne „Im Mod suchen“.
 - Claude soll den Rechenweg durch die Skripte verfolgen, mit Vanilla vergleichen, Zahlenbeispiele rechnen und nach
   Gegenbelegen suchen. Zeitlimit 30 statt 10 Minuten.
@@ -383,7 +385,7 @@ Sicherungen aus `logs\backup`.
     Bei Staatselementen: Texte, Namen der Modifikatoren im Tooltip, Texte des Ratspostens und Gebäude, die der Text nennt, die es aber nicht gibt oder die abgeschaltet sind.
     Staatselemente ganz ohne Wirkung stehen als **Verdacht** da, denn die Wirkung kann in einem Event oder einer Technologie stecken. Dabei steht, ob es einen Tooltip gibt und ob das Grundspiel eine Wirkung hat.
     Bei Ratsposten dasselbe für Texte, Modifikatoren und Gebäude. Die Posten der Herrscher zählen mit. Posten mit Staatselement stehen bei den Staatselementen.
-  - **🖥 Mit der lokalen KI prüfen** fragt in etwa 100 Häppchen: Passt der Text zur Wirkung? Passt die Wirkung zur Klasse? Widerspricht sich etwas? Lohnt sich die hohe Stufe? Bei Staatselementen etwa 30 Häppchen: Passt der Text zur Wirkung? Gibt es überhaupt eine? Ist es ein Überbleibsel aus Vanilla? Bei Ratsposten 4 Häppchen. Es gilt das Modell von oben rechts.
+  - **🖥 Mit der lokalen KI prüfen** fragt in etwa 100 Häppchen: Passt der Text zur Wirkung? Passt die Wirkung zur Klasse? Widerspricht sich etwas? Lohnt sich die hohe Stufe? Bei Staatselementen etwa 30 Häppchen: Passt der Text zur Wirkung? Gibt es überhaupt eine? Ist es ein Überbleibsel aus Vanilla? Bei Ratsposten 4 Häppchen. Es gilt das Modell aus der oberen Reihe.
     Solange ist das Werkzeug beschäftigt, am besten also über Nacht. Der PC geht dabei nicht von selbst in den Standby. Läuft Stellaris, wartet die Prüfung.
   - Jedes Häppchen wird sofort gespeichert. **⏹ Nach diesem Häppchen anhalten** oder das Fenster schließen, später noch einmal klicken: Es geht beim Rest weiter, auch nach einem Neustart.
     Nach einer neuen Mod-Version wird nur geprüft, was sich geändert hat.
@@ -499,8 +501,8 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   eingefügt werden. Vorsortieren, mehrere analysieren und Zusammenlegen lassen ihn in Ruhe, mit dem Link wird er „gemeldet“. Ältere Fälle haben keinen, bis du
   im Reiter Bugreport einen wählst.
 - **Reiter 📋 Meldungen**: alle Fälle samt Archiv in einer Tabelle. Oben nach Status filtern oder suchen, Klick auf eine
-  Überschrift sortiert. Doppelklick öffnet den Fall (ein archivierter kommt dabei zurück in die Liste). **Markierte auf …**
-  ändert den Status mehrerer Fälle auf einmal.
+  Überschrift sortiert. Doppelklick öffnet den Fall (ein archivierter kommt dabei zurück in die Liste). 
+  Sind Fälle markiert, erscheint darüber eine Leiste mit allem, was für sie geht: **Status setzen**, **🏷 Tags …**, Analysieren, Vorsortieren und Zusammenlegen.
 - **Entwürfe zusammenlegen** (Reiter Meldungen): Haben mehrere Entwürfe dieselbe Ursache, markieren und **⧉ Zusammenlegen …** klicken (auch mit Rechtsklick). Die Vorschau zeigt, was herauskommt, ein + steht vor
   neuen Anhängen. Oben wählst du den Hauptfall, er behält Titel und Bericht. Beschreibungen, Aufträge, Bilder, Spielstände und Dateien der anderen kommen dazu, Gleiches nur einmal. Die anderen liegen danach
   unverändert im Archiv, unter „Ablage“ steht, worin sie aufgegangen sind. Ein Klick auf „Fall öffnen“ holt sie zurück. Punkte im Testplan zeigen danach auf den Hauptfall. Die alte Analyse bleibt lesbar, neu suchen und analysieren macht „Lokal analysieren“ in einem.
@@ -510,7 +512,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
     **Claude**: von Claude analysiert, ohne Gegenprüfung. Ein Klick auf die Überschrift sortiert.
   - Was nicht belegt ist, ist am Ende gleich markiert. **☁ Mit Claude analysieren** fragt vorher und nennt die Anzahl. Je Entwurf geht eine Anfrage raus.
   - Solange das Fenster läuft, ist der Rest gesperrt, sonst landete Getipptes im falschen Fall. Dein offener Fall kommt danach unverändert zurück.
-  - **Modell** und **Prüfer** daneben gelten nur für „Lokal analysieren“ und nur für diese Reihe. Vorbelegt sind das Modell von oben rechts und der Prüfer „lokal“. Bei „automatisch“ und „Claude“
+  - **Modell** und **Prüfer** daneben gelten nur für „Lokal analysieren“ und nur für diese Reihe. Vorbelegt sind das Modell aus der oberen Reihe und der Prüfer „lokal“. Bei „automatisch“ und „Claude“
     kommt vorher eine Rückfrage, wie viele Anfragen es höchstens werden. Claude analysiert ohne Prüfer.
   - **⏹ Nach diesem Fall anhalten** lässt den laufenden fertig werden. Scheitern zwei nacheinander, hält es von selbst an. Die
     fertigen sind gespeichert, die übrigen markiert: Ein Klick macht dort weiter.
@@ -584,7 +586,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 
 ## Versionen
 
-Die Versionsgeschichte steht im Werkzeug hinter dem Knopf **ℹ Version …** (Datei `versionen.json`).
+Die Versionsgeschichte steht im Werkzeug hinter der Versionsnummer rechts oben (Datei `versionen.json`).
 Ältere Programmstände liegen in `_sicherung_1.2` bis `_sicherung_1.5`, ab 1.6 im Git-Verlauf.
 
 Aufbau der Nummer, z. B. 1.7.2:

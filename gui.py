@@ -53,6 +53,7 @@ import digest
 import deps
 import depspage
 import errorlog
+import flow
 import ingame
 import journal
 import lang
@@ -92,7 +93,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.101.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.102.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -472,7 +473,6 @@ class App(tk.Tk):
         widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
         self._busy = False
-        self.minsize(int(1000 * self.scale), int(600 * self.scale))
         self.mirrors: dict[str, places.Mirror] = {}         # Texte im eigenen Fenster
         if not places.remember(self, self, "main") and sys.platform == "win32":
             self.state("zoomed")
@@ -610,7 +610,7 @@ class App(tk.Tk):
             self.beginner.keep_typed()
         self.mode = self.cfg["mode"] = mode
         save_config(self.cfg)
-        full = (self.top_row, self.info_row, self.log_row, self.main)
+        full = (self.top_row, self.log_row, self.main)
         for w in (*full, self.beginner):
             w.pack_forget()
         if mode == "anfaenger":                              # ohne KI: Ollama wird weder gesucht noch gestartet
@@ -618,7 +618,6 @@ class App(tk.Tk):
             self.beginner.enter()
             return
         self.top_row.pack(fill="x")
-        self.info_row.pack(fill="x")
         self.log_row.pack(side="bottom", fill="x")
         self.main.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         self.main.tab(self.page_test, state="normal" if mode == "experte" else "hidden")
@@ -653,6 +652,7 @@ class App(tk.Tk):
         save_config(self.cfg)
         self._mark_language()
         self.header.show(self._header_line())
+        flow.renew(self)
         self.cmb_reviewer.configure(values=[tr(x) for x in self.REVIEWERS])
         self.cmb_reviewer.current(self.REVIEWERS.index(rev))
         tables.relabel()
@@ -731,6 +731,7 @@ class App(tk.Tk):
         p = self.pal
         self.look.apply()
         self.header.show(self._header_line())
+        self.minsize(int(1000 * self.scale), int((650 + look.Header.HIGH * self.look.modern) * self.scale))
         for lb in getattr(self, "texts_extra", []):
             lb.configure(bg=p["field"], fg=p["fg"], selectbackground=p["sel"], selectforeground=p["selfg"])
         for t in self.texts:
@@ -760,6 +761,7 @@ class App(tk.Tk):
             self.cases_page.dots.later()
             self.cases_page.pills.later()
         self._show_mod()
+        flow.renew(self)
         self._relabel_settings()
         for w in self._widgets(self):                        # schon einmal geöffnete Auswahllisten
             if isinstance(w, ttk.Combobox) and self.tk.eval(f"winfo exists {w}.popdown.f.l") == "1":
@@ -807,47 +809,40 @@ class App(tk.Tk):
     # Layout
     # ======================================================================
     def _build(self):
-        top = self.top_row = ttk.Frame(self, padding=(10, 8))
+        # Eine einzige Reihe. Was gerade läuft, steht links, die Statuszeile ganz unten
+        top = self.top_row = ttk.Frame(self, padding=(10, 8, 10, 6))
         top.pack(fill="x")
+        near, far = int(4 * self.scale), int(12 * self.scale)
         self.var_mod = tk.StringVar(value=self.cfg["mod_root"])
         self.var_game = tk.StringVar(value=self.cfg["game_root"])
         self._flags = {code: lang.flag(self, code, int(14 * self.scale)) for code in lang.LANGS}   # Referenz halten
         self._settings = self._testplan = None
         self.gears: list[ttk.Button] = []
+        tip(ttk.Button(top, text=VERSION, style="Small.TButton", command=self.show_versions), "Was ist neu?").pack(side="right", padx=(near, 0))
         self.gear(top).pack(side="right")
-        self.version_button(top).pack(side="right", padx=8)
-        ttk.Button(top, text="✅ Testplan", command=self.show_testplan).pack(side="right")
-        lf = ttk.Frame(top)
-        lf.pack(side="right", padx=8)
-        ttk.Label(lf, text="Stufe:").pack(side="left", padx=(0, 4))
-        self.lbl_mod = ttk.Label(top)                        # Ordner ändern: ⚙ Einstellungen
-        self.lbl_mod.pack(side="left")
-        self.var_mod.trace_add("write", lambda *_: self._show_mod())
-        self.cmb_mode = ttk.Combobox(lf, state="readonly", width=15, values=[tr(x) for x in MODES.values()])
+        ttk.Button(top, text="✅ Testplan", command=self.show_testplan).pack(side="right", padx=near)
+        self.cmb_mode = ttk.Combobox(top, state="readonly", width=14, values=[tr(x) for x in MODES.values()])
         self.cmb_mode.bind("<<ComboboxSelected>>", lambda e: self._mode_chosen())
-        self.cmb_mode.pack(side="left")
-
-        bar = self.info_row = ttk.Frame(self, padding=(10, 0, 10, 6))
-        bar.pack(fill="x")
+        self.cmb_mode.pack(side="right")
+        ttk.Label(top, text="Stufe:").pack(side="right", padx=(far, near))
+        tip(ttk.Button(top, text="📊 Benchmarks", command=lambda: benchpage.show(self)), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung").pack(side="right")
+        tip(ttk.Button(top, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen").pack(side="right", padx=near)
+        self.cmb_model = ttk.Combobox(top, width=20, values=[self.cfg["ollama_model"]])
+        self.cmb_model.set(self.cfg["ollama_model"])
+        self.cmb_model.pack(side="right")
+        tip(self.cmb_model, "Lokales Modell")
+        ttk.Label(top, text="Modell:").pack(side="right", padx=(far, near))
+        self.lbl_mod = ttk.Label(top)                        # Ordner ändern: ⚙ Einstellungen
+        self.tip_mod = tip(self.lbl_mod, "")._tip             # der ganze Pfad
+        self.lbl_mod.pack(side="left", fill="x", expand=True)
+        self.var_mod.trace_add("write", lambda *_: self._show_mod())
         self.var_info = tk.StringVar(value="Bereit.")
-        ttk.Label(bar, textvariable=self.var_info, style="Muted.TLabel").pack(side="left")
-        self.progress = ttk.Progressbar(bar, mode="indeterminate", length=int(160 * self.scale))
-        self.progress.pack(side="left", padx=10)
-        self.btn_cancel = ttk.Button(bar, text="⏹ Abbrechen", command=self.cancel, state="disabled")
-        self.btn_cancel.pack(side="left")
+        self.btn_cancel = ttk.Button(top, text="⏹ Abbrechen", command=self.cancel, state="disabled")      # beide nur zu sehen, solange etwas läuft
+        self.progress = ttk.Progressbar(top, mode="indeterminate", length=int(20 * self.scale))
+        flow.Wrap(top, self.scale)
         self._cancel = False
         self._sock = None        # Verbindung der laufenden Ollama-Anfrage
         self._proc = None        # laufender Claude-Prozess
-        self.lbl_claude = ttk.Label(bar, text="Claude: ?", style="Badge.TLabel")
-        self.lbl_claude.pack(side="right")
-        self.lbl_ollama = ttk.Label(bar, text="Ollama: ?", style="Badge.TLabel")
-        self.lbl_ollama.pack(side="right")
-        self.cmb_model = ttk.Combobox(bar, width=24, values=[self.cfg["ollama_model"]])
-        self.cmb_model.set(self.cfg["ollama_model"])
-        self.cmb_model.pack(side="right", padx=4)
-        ttk.Label(bar, text="Lokales Modell:").pack(side="right")
-        tip(ttk.Button(bar, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen").pack(side="right", padx=4)
-        tip(ttk.Button(bar, text="📊 Benchmarks", command=lambda: benchpage.show(self)), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung").pack(side="right", padx=4)
 
         # Verlauf und Debug-Verlauf haben eigene Fenster (logwin.py). Hier unten stehen nur ihre Knöpfe.
         logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 6))
@@ -859,6 +854,11 @@ class App(tk.Tk):
         self.btn_trace.pack(side="right")
         tip(ttk.Button(logf, text="Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "log")),
             "Alle Meldungen seit dem Start").pack(side="right", padx=6)
+        self.lbl_claude = ttk.Label(logf, text="Claude: ?", style="Badge.TLabel")
+        self.lbl_claude.pack(side="right")
+        self.lbl_ollama = ttk.Label(logf, text="Ollama: ?", style="Badge.TLabel")
+        self.lbl_ollama.pack(side="right")
+        self._wrapped(ttk.Label(logf, textvariable=self.var_info, style="Muted.TLabel")).pack(side="left", fill="x", expand=True)
         self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Verlauf“
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
 
@@ -899,6 +899,7 @@ class App(tk.Tk):
             self.spell.text(t)
         for e in (self.ent_title, *(self.report_page.entries[k] for k in ("title", "title_en", "what_where", "recent_action"))):
             self.spell.entry(e)
+        flow.everywhere(self.main, self.scale)
         self.main.bind("<<NotebookTabChanged>>", lambda e: self._tab_changed())
 
     def _textbox(self, parent, height=20, mono=True) -> tk.Text:
@@ -1050,7 +1051,7 @@ class App(tk.Tk):
         self.btn_saves = ttk.Button(sv, text="💾 Spielstände auswerten …", command=self.compare_saves)
         self.btn_saves.pack(side="left")
         self.var_saves = tk.StringVar(value=self.SAVES_HINT)
-        ttk.Label(sv, textvariable=self.var_saves, style="Muted.TLabel").pack(side="left", padx=8)
+        self._wrapped(ttk.Label(sv, textvariable=self.var_saves, style="Muted.TLabel")).pack(side="left", fill="x", expand=True, padx=8)
 
         self.steps.add(left, 3).pack(fill="x", pady=(8, 0))
         row = ttk.Frame(left)
@@ -1065,13 +1066,13 @@ class App(tk.Tk):
         self._typo_row = row
         hint("Leer lassen = Begriffe werden aus Beschreibung und Auftrag gezogen. Mit Komma trennen.", row)
         self.var_complex = tk.BooleanVar(value=False)
-        ttk.Checkbutton(left, text="Das ist ein komplexes Thema – direkt mit Claude, ohne lokale KI",
-                        variable=self.var_complex, command=self._complex_changed).pack(side="bottom", anchor="w", pady=(6, 4))
+        tip(ttk.Checkbutton(left, text="Komplexes Thema", variable=self.var_complex, command=self._complex_changed), "Direkt mit Claude, ohne lokale KI").pack(side="bottom", anchor="w", pady=(6, 4))
         trow = ttk.Frame(left)
         trow.pack(fill="both", expand=True, pady=(4, 0))
         side = ttk.Frame(trow)
         side.pack(side="left", anchor="n")
         line = ttk.Frame(side)
+        line.loose = True                                    # gibt die Breite daneben vor
         line.pack(anchor="w", fill="x")
         ttk.Label(line, text="Auftrag an die KI:").pack(side="left")
         tip(ttk.Button(line, text="ⓘ", width=2, style="Small.TButton", command=self.show_always), "Was bei Textfehlern von selbst geprüft wird").pack(side="right", padx=(6, 0))
@@ -1111,8 +1112,7 @@ class App(tk.Tk):
         self.cmb_reviewer.current(self.REVIEWERS.index(eng) if eng in self.REVIEWERS else 0)
         self.cmb_reviewer.bind("<<ComboboxSelected>>", lambda e: self._save_review_cfg())
         self.cmb_reviewer.pack(side="left", padx=4)
-        ttk.Label(rev, text="  automatisch = lokal prüfen, Claude nur wenn uneindeutig",
-                  style="Muted.TLabel").pack(side="left")
+        self._wrapped(ttk.Label(rev, text="automatisch = lokal prüfen, Claude nur wenn uneindeutig", style="Muted.TLabel")).pack(side="left", fill="x", expand=True, padx=(6, 0))
         self.var_ai = tk.StringVar()                         # was beim nächsten Klick an die KI geht
         self._wrapped(ttk.Label(right, textvariable=self.var_ai, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
         last = self.steps.add(right, 5)
@@ -1246,7 +1246,7 @@ class App(tk.Tk):
         row.pack(fill="x", pady=(0, 4))
         ttk.Label(row, text="„Im Spiel?“ laut Spielstand:").pack(side="left")
         self.cmb_save = ttk.Combobox(row, width=52)
-        self.cmb_save.pack(side="left", padx=6)
+        self.cmb_save.pack(side="left", fill="x", expand=True, padx=6)
         self.cmb_save.bind("<<ComboboxSelected>>", lambda e: self._save_chosen())
         self._fill_saves()
         self.tree = self._tree(left, [("status", "Status", 110, False), ("key", "Schlüssel", 230, True),
@@ -1370,7 +1370,8 @@ class App(tk.Tk):
             self.lbl_mod.configure(text="\n".join(["Öffentliche Fassung"] + ([hint] if hint else [])),
                                    foreground=self.pal["warn" if hint else "muted"])
             return
-        self.lbl_mod.configure(text=f"Mod: {path}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
+        self.tip_mod.text = path
+        self.lbl_mod.configure(text=f"Mod: {Path(path).name}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
                                foreground=self.pal["muted" if ok else "warn"])
 
     def _pick(self, var: tk.StringVar):
@@ -1499,11 +1500,20 @@ class App(tk.Tk):
             self.btn_cancel.configure(state="normal" if busy else "disabled")
         if busy:
             self._cancel = False
+            flow.free(self.top_row)
+            if hasattr(self, "main"):
+                self.lbl_mod.pack_forget()                   # der Platz links gehört dann „Abbrechen“
+                self.btn_cancel.pack(side="left")
+                self.progress.pack(side="left", fill="x", expand=True, padx=int(10 * self.scale))
             self.progress.configure(mode="indeterminate")
             self.progress.start(12)
         else:
             self.progress.stop()
             self.progress.configure(mode="determinate", value=0)
+            flow.free(self.top_row)
+            self.btn_cancel.pack_forget()
+            self.progress.pack_forget()
+            self.lbl_mod.pack(side="left", fill="x", expand=True)
         if msg:
             self.var_info.set(msg)
 
@@ -2013,6 +2023,7 @@ class App(tk.Tk):
         n = len(self.images)
         self.var_image_no.set(f"Bild {self.images.index(path) + 1} von {n}" if path in self.images and n > 1 else "")
         for b in self.btns_image:
+            flow.free(self._img_row)
             b.pack(side="left") if n > 1 else b.pack_forget()
         if path is None:
             self.box_thumb.pack_forget()

@@ -467,10 +467,6 @@
   "en": "Task for the AI:",
   "fi": "Tehtävä tekoälylle:"
  },
- "Das ist ein komplexes Thema – direkt mit Claude, ohne lokale KI": {
-  "en": "This is a complex topic – straight to Claude, without the local AI",
-  "fi": "Tämä on monimutkainen aihe – suoraan Claudelle, ilman paikallista tekoälyä"
- },
  "Treffer": {
   "en": "Hits",
   "fi": "Osumat"
@@ -2951,10 +2947,6 @@
   "en": "Open case",
   "fi": "Avaa tapaus"
  },
- "Markierte auf:": {
-  "en": "Set selected to:",
-  "fi": "Aseta valitut:"
- },
  "{} von {} Fällen": {
   "en": "{} of {} cases",
   "fi": "{} / {} tapausta"
@@ -4255,10 +4247,6 @@
   "en": "Anything without evidence is selected in “Reports”.",
   "fi": "Ne, joille ei löytynyt näyttöä, on valittu kohdassa ”Ilmoitukset”."
  },
- "Markierte Entwürfe:": {
-  "en": "Selected drafts:",
-  "fi": "Valitut luonnokset:"
- },
  "Keiner der markierten Fälle lässt sich so analysieren: {}.": {
   "en": "None of the selected cases can be analysed this way: {}.",
   "fi": "Yhtäkään valituista tapauksista ei voi analysoida näin: {}."
@@ -4722,10 +4710,6 @@
  "ohne": {
   "en": "none",
   "fi": "ei mitään"
- },
- "Ohne Prüfer. Mehrere markieren: Strg oder Umschalt + Klick.": {
-  "en": "No checker. Select several: Ctrl or Shift + click.",
-  "fi": "Ilman tarkistajaa. Valitse useita: Ctrl tai Vaihto + napsautus."
  },
  "Zeigt gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben. Das ist keine Analyse und braucht keine KI.": {
   "en": "Shows reported cases whose files have changed since the report. This is not an analysis and needs no AI.",
@@ -7378,5 +7362,37 @@
  "Rund": {
   "en": "Round",
   "fi": "Pyöreä"
+ },
+ "Lokales Modell": {
+  "en": "Local model",
+  "fi": "Paikallinen malli"
+ },
+ "Was ist neu?": {
+  "en": "What's new?",
+  "fi": "Mitä uutta?"
+ },
+ "Status setzen": {
+  "en": "Set status",
+  "fi": "Aseta tila"
+ },
+ "{} markiert": {
+  "en": "{} selected",
+  "fi": "{} valittu"
+ },
+ "Ohne Prüfer": {
+  "en": "Without a reviewer",
+  "fi": "Ilman tarkastajaa"
+ },
+ "Fälle markieren (mehrere: Strg oder Umschalt + Klick), dann erscheinen hier Status setzen, Tags, Analysieren, Vorsortieren und Zusammenlegen.": {
+  "en": "Select cases (several: Ctrl or Shift + click), then set status, tags, analyse, presort and merge appear here.",
+  "fi": "Valitse tapauksia (useita: Ctrl tai Vaihto + napsautus), niin tähän ilmestyvät tilan asetus, tunnisteet, analysointi, esilajittelu ja yhdistäminen."
+ },
+ "Komplexes Thema": {
+  "en": "Complex topic",
+  "fi": "Monimutkainen aihe"
+ },
+ "Direkt mit Claude, ohne lokale KI": {
+  "en": "Straight to Claude, without the local AI",
+  "fi": "Suoraan Claudelle, ilman paikallista tekoälyä"
  }
 }

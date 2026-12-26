@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.102.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Aufgeräumt: oben eine Reihe statt zwei. „Abbrechen“ und der Fortschritt erscheinen links oben, solange etwas läuft, die Statuszeile steht ganz unten, die Versionsnummer rechts oben zeigt alle Änderungen",
+   "„Meldungen“: Die Leiste für Status, Tags, Analysieren, Vorsortieren und Zusammenlegen erscheint, sobald Fälle markiert sind",
+   "Wird das Fenster schmal, brechen Knöpfe und Hinweise um, statt abgeschnitten zu sein",
+   "Behoben: Bei der öffentlichen Fassung startete das Werkzeug ständig unnötig Git"
+  ],
+  "en": [
+   "Tidied up: one row at the top instead of two. “Cancel” and the progress appear at the top left while something is running, the status line is at the very bottom, the version number at the top right shows all changes",
+   "“Reports”: the bar for status, tags, analysing, presorting and merging appears as soon as cases are selected",
+   "When the window gets narrow, buttons and hints wrap instead of being cut off",
+   "Fixed: with the public edition, the tool kept starting Git for no reason"
+  ],
+  "fi": [
+   "Siistitty: ylhäällä yksi rivi kahden sijaan. ”Keskeytä” ja edistyminen näkyvät vasemmalla ylhäällä, kun jotain on käynnissä, tilarivi on aivan alhaalla, ja oikean yläkulman versionumero näyttää kaikki muutokset",
+   "Ilmoitukset: tilan, tunnisteiden, analysoinnin, esilajittelun ja yhdistämisen palkki ilmestyy, kun tapauksia on valittu",
+   "Kun ikkuna kapenee, painikkeet ja vihjeet rivittyvät eivätkä katkea",
+   "Korjattu: julkisen version kanssa työkalu käynnisti Gitin jatkuvasti turhaan"
+  ]
+ },
+ {
   "version": "1.101.0",
   "datum": "26.12.2026",
   "de": [

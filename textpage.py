@@ -44,9 +44,9 @@ class TextPage:
         ent = ttk.Entry(top, textvariable=self.var_q)
         ent.pack(side="left", fill="x", expand=True, padx=6)
         ent.bind("<Return>", lambda e: self.search())
-        ttk.Label(page, style="Muted.TLabel", wraplength=1400, justify="left",
+        app._wrapped(ttk.Label(page, style="Muted.TLabel",
                   text="Text so eingeben, wie er im Spiel steht (z. B. Trace Fleet Deployments), oder einen Schlüssel. "
-                       "Alles ohne KI – nur „Lokal übersetzen“ benutzt das lokale Modell.").pack(anchor="w", pady=(4, 6))
+                       "Alles ohne KI – nur „Lokal übersetzen“ benutzt das lokale Modell.")).pack(fill="x", pady=(4, 6))
 
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)

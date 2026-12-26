@@ -1,6 +1,7 @@
 """Reiter „Bugreport“ und „Testmod“ der Oberfläche."""
 from __future__ import annotations
 
+import flow
 import json
 import os
 import re
@@ -250,9 +251,10 @@ class ReportPage(stepkeys.StepKeys):
 
         self.lbl_light = ttk.Label(right, text="", style="Head.TLabel")          # Ampel: was fehlt noch?
         self.lbl_light.pack(anchor="w", pady=(6, 0))
-        self.lbl_check = ttk.Label(right, text="", style="Muted.TLabel", wraplength=700, justify="left")
-        self.lbl_check.pack(anchor="w")
+        self.lbl_check = app._wrapped(ttk.Label(right, text="", style="Muted.TLabel"))
+        self.lbl_check.pack(fill="x")
         hr = ttk.Frame(right)
+        hr.loose = True                                      # der Knopf „↗ Forum“ kommt und geht
         hr.pack(fill="x", pady=(8, 2))
         ttk.Label(hr, text="Beitrag (Discord-Markdown)", style="Head.TLabel").pack(side="left")
         self.lbl_parts = ttk.Label(hr, text="", style="Muted.TLabel")
@@ -294,10 +296,10 @@ class ReportPage(stepkeys.StepKeys):
         self.txt_prev.master.pack(fill="both", expand=True)
         ttk.Button(right, text="📦  Paket-Ordner erstellen (Text + alle Anhänge) und öffnen", style="Accent.TButton",
                    command=self.package).pack(fill="x", pady=(6, 0))
-        ttk.Label(right, style="Muted.TLabel", wraplength=700, justify="left",
+        app._wrapped(ttk.Label(right, style="Muted.TLabel",
                   text="Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → "
                        "Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → "
-                       "Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort.").pack(anchor="w", pady=4)
+                       "Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort.")).pack(fill="x", pady=4)
         self.refresh_logs()
 
     # ---------- Tags ----------
@@ -355,6 +357,7 @@ class ReportPage(stepkeys.StepKeys):
             box.set(tr(kinds.NAMES[self.kind]))
         hidden = len(every - want)
         self.btn_fold.configure(text=f"▸ Weitere Felder ({hidden})" if hidden else "▾ Weniger Felder")
+        flow.free(self.btn_fold.master)
         if self.kind and (hidden or self.unfolded):
             self.btn_fold.pack(side="left", padx=8)
         else:
@@ -363,6 +366,7 @@ class ReportPage(stepkeys.StepKeys):
             return
         self._shown = want
         for fr, cells in self._cells:
+            flow.free(fr)
             for w in fr.pack_slaves():
                 w.pack_forget()
             mine = [parts for key, parts in cells if key in want]
@@ -1250,8 +1254,8 @@ class TestmodPage:
         self.var_state = tk.StringVar()
         ttk.Label(top, textvariable=self.var_state, style="Head.TLabel").pack(side="left")
         ttk.Button(top, text="Testmod einrichten", command=self.setup).pack(side="right")
-        self.lbl_how = ttk.Label(page, style="Muted.TLabel", wraplength=1400, justify="left")
-        self.lbl_how.pack(anchor="w", pady=(4, 8))
+        self.lbl_how = app._wrapped(ttk.Label(page, style="Muted.TLabel"))
+        self.lbl_how.pack(fill="x", pady=(4, 8))
         self.show_edition()
 
         pan = ttk.PanedWindow(page, orient="horizontal")
@@ -1263,21 +1267,22 @@ class TestmodPage:
 
         # --- Vorschläge der KI-Analyse
         ttk.Label(left, text="Vorschläge der KI-Analyse (aktueller Fall)", style="Head.TLabel").pack(anchor="w")
-        self.lst_sugg = tk.Listbox(left, height=4, relief="flat", highlightthickness=0,
+        # Alle drei Listen teilen sich den übrigen Platz, sonst fehlen im kleinen Fenster unten die Knöpfe
+        self.lst_sugg = tk.Listbox(left, height=2, relief="flat", highlightthickness=0,
                                    selectmode="extended", exportselection=False)
-        self.lst_sugg.pack(fill="x")
+        self.lst_sugg.pack(fill="both", expand=True)
         sb = ttk.Frame(left)
         sb.pack(fill="x", pady=(2, 6))
         ttk.Button(sb, text="In die Felder laden", command=self.sugg_to_fields).pack(side="left")
         ttk.Button(sb, text="Markierte als Textkorrektur speichern", command=self.sugg_save).pack(side="left", padx=4)
         self.var_sugg_info = tk.StringVar()
-        ttk.Label(sb, textvariable=self.var_sugg_info, style="Muted.TLabel").pack(side="left", padx=6)
+        app._wrapped(ttk.Label(sb, textvariable=self.var_sugg_info, style="Muted.TLabel")).pack(side="left", fill="x", expand=True, padx=6)
 
         # --- Dateien
         ttk.Label(left, text="Geänderte Dateien", style="Head.TLabel").pack(anchor="w")
         self.tree = app._tree(left, [("rel", "Datei", 330, True), ("state", "Status", 150, False),
                                      ("test", "Test", 150, False), ("note", "Notiz", 200, True)])
-        self.tree.configure(height=4)
+        self.tree.configure(height=2)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_diff())
         b = ttk.Frame(left)
         b.pack(fill="x", pady=2)
@@ -1309,10 +1314,10 @@ class TestmodPage:
         ttk.Button(lb, text="Original aus STNH laden", command=self.load_loc).pack(side="left")
         ttk.Button(lb, text="Textkorrektur speichern", command=self.save_loc).pack(side="left", padx=6)
         self.var_src = tk.StringVar(value="")
-        ttk.Label(lb, textvariable=self.var_src, style="Muted.TLabel").pack(side="left", padx=6)
-        self.lst_loc = tk.Listbox(left, height=4, relief="flat", highlightthickness=0,
+        app._wrapped(ttk.Label(lb, textvariable=self.var_src, style="Muted.TLabel")).pack(side="left", fill="x", expand=True, padx=6)
+        self.lst_loc = tk.Listbox(left, height=2, relief="flat", highlightthickness=0,
                                   selectmode="extended", exportselection=False)
-        self.lst_loc.pack(fill="x")
+        self.lst_loc.pack(fill="both", expand=True)
         self.lst_loc.bind("<<ListboxSelect>>", lambda e: self._loc_pick())
         b3 = ttk.Frame(left)
         b3.pack(fill="x", pady=2)
@@ -1337,13 +1342,13 @@ class TestmodPage:
         ttk.Checkbutton(rp_, text="Fehlversuche kurz erwähnen", variable=self.var_fails,
                         command=lambda: app.cfg.update(report_failed_attempts=self.var_fails.get())).pack(
             side="left", padx=8)
-        ttk.Label(right, style="Muted.TLabel", wraplength=600, justify="left",
+        app._wrapped(ttk.Label(right, style="Muted.TLabel", wraplength=600, justify="left",
                   text="Ohne Markierung kommen alle Änderungen dieses Falls mit „✓ funktioniert“ in den Bericht. "
                        "Fehlversuche (✗) erscheinen als eine Zeile „Tried without success“ – das erspart den "
-                       "Entwicklern, dasselbe noch einmal zu probieren.").pack(anchor="w", pady=(2, 0))
+                       "Entwicklern, dasselbe noch einmal zu probieren.")).pack(fill="x", pady=(2, 0))
 
-        ttk.Label(right, text="Lösung laut KI-Analyse (Skriptänderungen selbst in die Kopie eintragen)",
-                  style="Head.TLabel").pack(anchor="w", pady=(10, 0))
+        app._wrapped(ttk.Label(right, text="Lösung laut KI-Analyse (Skriptänderungen selbst in die Kopie eintragen)",
+                               style="Head.TLabel")).pack(fill="x", pady=(10, 0))
         self.txt_sol = app._textbox(right, height=8)
         self.txt_sol.master.pack(fill="x")
         ttk.Label(right, text="Unterschied zum Original", style="Head.TLabel").pack(anchor="w", pady=(10, 0))
@@ -1882,8 +1887,7 @@ class NewsPage:
         self.var_search.trace_add("write", lambda *_: self.fill())
         self.var_sum = tk.StringVar(value="Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht "
                                           "offen sein. Es zählen Versionen, die Fork schon geholt hat.")
-        ttk.Label(page, textvariable=self.var_sum, style="Muted.TLabel", wraplength=1400, justify="left").pack(
-            anchor="w", pady=(0, 6))
+        app._wrapped(ttk.Label(page, textvariable=self.var_sum, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
         left, right = ttk.Frame(pan, padding=(0, 0, 8, 0)), ttk.Frame(pan, padding=(8, 0, 0, 0))

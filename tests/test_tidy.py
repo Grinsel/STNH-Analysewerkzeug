@@ -1,0 +1,284 @@
+"""Aufgeräumte Oberfläche (flow.py): Nichts ist verschwunden, nichts abgeschnitten. Start: python -m unittest discover tests"""
+import sys
+import tkinter as tk
+import unittest
+from pathlib import Path
+from tkinter import ttk
+
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
+
+import flow  # noqa: E402
+import lang  # noqa: E402
+import look  # noqa: E402
+from appcase import AppCase  # noqa: E402
+
+# Alle Knöpfe und Haken des Hauptfensters in 1.101.0, vor dem Aufräumen
+STARTS = ("📋 Nachricht 1 (", "▶ Schritt 1/")                  # der Rest hängt vom Fall ab
+BEFORE = [
+    "Alle zeigen",
+    "Andere …",
+    "Anderen Spielstand wählen …",
+    "Ansehen",
+    "Anzeigen",
+    "Aus Fehlersuche",
+    "Beschreibung fehlt",
+    "Beta",
+    "CSV",
+    "CSV-Export",
+    "DE fehlt",
+    "Datei-Fehler",
+    "Dateien …",
+    "Debug-Verlauf",
+    "Doppelt",
+    "Fall öffnen",
+    "Fehlt EN + DE",
+    "Fehlversuche kurz erwähnen",
+    "Gegenprüfung durch zweiten Durchgang",
+    "Herausnehmen",
+    "In den Bericht:",
+    "In die Felder laden",
+    "Laden",
+    "Langer Bericht: kurzer Beitrag, Rest als Datei",
+    "Leeren",
+    "Lösung in der Testmod getestet",
+    "Markierte als Textkorrektur speichern",
+    "Mehr Funktionen …",
+    "Neuester",
+    "Nur mit Skriptstelle",
+    "Nur neue",
+    "Ordner wählen …",
+    "Original aus STNH laden",
+    "Platzhaltertext",
+    "Problem und Ursache als Kasten",
+    "Schreibweise",
+    "Testmod einrichten",
+    "Textkorrektur speichern",
+    "Unübersetzt",
+    "Verlauf",
+    "Verweis ins Leere",
+    "Weiter ▶",
+    "Wählen …",
+    "auch Archiv",
+    "auch Nebensächliches",
+    "auch Reste aus Vanilla",
+    "error.log anhängen:",
+    "game.log-Auszug",
+    "nur diese",
+    "nur fehlende / unübersetzte",
+    "nur was meine Fälle oder die Testmod betrifft",
+    "Öffentliche Fassung (Steam-Workshop)",
+    "Öffnen",
+    "Übernehmen",
+    "Σ Aus dem ganzen Fall …",
+    "„Fehlt EN + DE“ nur mit Beleg",
+    "→ Bugreport",
+    "→ Bugreport (getestete Lösung)",
+    "→ Fall anlegen",
+    "→ Sammelbericht",
+    "↗",
+    "↗ Beitrag",
+    "↗ Forum",
+    "↗ stnh_bugs_forum in Discord öffnen",
+    "↶ Deutsch zurück",
+    "↺ Original",
+    "↺ ungetestet",
+    "↺ von vorn",
+    "↻",
+    "⇦ Aus Fehlersuche übernehmen",
+    "⌨ Mit Taste F8",
+    "⏹ Abbrechen",
+    "ⓘ",
+    "▶",
+    "▶  Auswerten",
+    "▶  Prüfen",
+    "▶  Scannen",
+    "▶  Was ist neu?",
+    "▾ Vorschau",
+    "▾ Weniger Felder",
+    "◀",
+    "◀ Zurück",
+    "☁  Mit Claude analysieren",
+    "☁ Fragen",
+    "⚖ Vorsortieren …",
+    "⚙ Einstellungen",
+    "✅ Testplan",
+    "✓ Behoben: Antwort kopieren",
+    "✓ funktioniert",
+    "✓ im Spiel geprüft",
+    "✕",
+    "✗ Noch da: Antwort kopieren",
+    "✗ funktioniert nicht",
+    "⤢ Großes Fenster",
+    "⧉",
+    "⧉ Zusammenlegen …",
+    "＋ In die Sammlung",
+    "＋ Neuer Bericht",
+    "＋ Neuer Fall",
+    "🌐 Felder ins Englische (lokal)",
+    "🌐 Sprachlücken …",
+    "🌐 Wiki",
+    "🏷 Tags …",
+    "🏷 Ändern …",
+    "👁 Bild lesen",
+    "👁 Vorschau",
+    "💡 Aus diesem Fall …",
+    "💡 Kein Fehler? Neuer Vorschlag",
+    "💡 Neuer Vorschlag",
+    "💬 Kommentar übersetzen",
+    "💾 Spielstände auswerten …",
+    "📂 Debug",
+    "📊 Benchmarks",
+    "📋",
+    "📋 Bild aus Zwischenablage",
+    "📋 Kopieren",
+    "📋 Prompt kopieren",
+    "📦  Paket-Ordner erstellen (Text + alle Anhänge) und öffnen",
+    "🔁 Bitte nachtesten?",
+    "🔁 Ähnliche Fehler suchen",
+    "🔎  Im Mod suchen",
+    "🔎  Suchen",
+    "🔬 Großprüfung …",
+    "🖥  Lokal analysieren",
+    "🖥 Lokal übersetzen",
+    "🖼 Bilder prüfen",
+    "🖼 Datei …",
+    "🗄",
+    "🗑"
+]
+
+
+class Rows(AppCase):
+    def row(self, width):
+        w = tk.Toplevel(self.app)
+        w.geometry(f"{width}x200")
+        fr = ttk.Frame(w)
+        fr.pack(fill="x")
+        return w, fr
+
+    def settle(self, w):
+        for _ in range(4):
+            w.update()
+
+    def test_a_full_row_breaks_and_comes_back(self):
+        w, fr = self.row(1200)
+        label, box = ttk.Label(fr, text="Suche:"), ttk.Entry(fr, width=30)
+        buttons = [ttk.Button(fr, text=f"Ein langer Knopf {n}") for n in range(4)]
+        label.pack(side="left")
+        box.pack(side="left", padx=4)
+        for b in buttons[:3]:
+            b.pack(side="left")
+        buttons[3].pack(side="right")
+        flow.Wrap(fr)
+        self.settle(w)
+        before = [(x.winfo_x(), x.winfo_y(), x.winfo_width()) for x in (label, box, *buttons)]
+        self.assertEqual({x.winfo_manager() for x in buttons}, {"pack"})                       # genug Platz: unberührt
+        w.geometry("330x200")
+        self.settle(w)
+        self.assertTrue(all(x.winfo_x() >= 0 and x.winfo_x() + x.winfo_width() <= fr.winfo_width() and x.winfo_y() + x.winfo_height() <= fr.winfo_height() for x in (label, box, *buttons)))
+        self.assertLess(abs((label.winfo_y() + label.winfo_height() / 2) - (box.winfo_y() + box.winfo_height() / 2)), 3)      # Beschriftung bleibt bei ihrem Feld
+        self.assertGreater(len({x.winfo_y() for x in buttons}), 1)
+        w.geometry("1200x200")
+        self.settle(w)
+        self.assertEqual([(x.winfo_x(), x.winfo_y(), x.winfo_width()) for x in (label, box, *buttons)], before)
+
+    def test_something_new_in_a_broken_row(self):
+        w, fr = self.row(200)
+        a, b, c = (ttk.Button(fr, text=f"Ein langer Knopf {n}") for n in range(3))
+        a.pack(side="left")
+        b.pack(side="left")
+        flow.Wrap(fr)
+        self.settle(w)
+        flow.free(fr)
+        c.pack(side="left")
+        a.pack_forget()
+        self.settle(w)
+        self.assertEqual((bool(a.winfo_ismapped()), bool(b.winfo_ismapped()), bool(c.winfo_ismapped())), (False, True, True))
+        self.assertNotEqual(b.winfo_y(), c.winfo_y())
+
+
+class InTheTool(AppCase):
+    def names(self):
+        out = set()
+        for w in self.app._widgets(self.app):
+            if isinstance(w, (ttk.Button, ttk.Checkbutton)):
+                out.add(str(lang._shown.get(w, w.cget("text"))))
+        return out
+
+    def test_every_button_is_still_there(self):
+        names = self.names()
+        self.assertEqual([x for x in BEFORE if x not in names], [])
+        self.assertEqual([x for x in STARTS if not any(n.startswith(x) for n in names)], [])
+
+    def tight(self):
+        bad = []
+        for w in self.app._widgets(self.app):
+            if not isinstance(w, (ttk.Button, ttk.Label, ttk.Checkbutton, ttk.Entry)) or w.winfo_toplevel() is not self.app:
+                continue
+            p = w.nametowidget(w.winfo_parent())
+            if not w.winfo_viewable():                       # ganz ohne Platz zeigt Tk es gar nicht erst
+                if w.winfo_manager() == "pack" and p.winfo_viewable():
+                    bad.append(("ohne Platz", str(w)[-40:]))
+                continue
+            if isinstance(p, ttk.Entry) or isinstance(w, ttk.Label) and not str(w.cget("text")).strip():      # Platzhalter in Feldern, leere Zeilen
+                continue
+            need = 60 if isinstance(w, ttk.Entry) else w.winfo_reqwidth()
+            if w.winfo_x() < 0 or w.winfo_x() + w.winfo_width() > p.winfo_width() + 1 or w.winfo_width() < need - 2 or w.winfo_height() < w.winfo_reqheight() - 2:
+                bad.append((str(w.cget("text"))[:40] if "text" in w.keys() else type(w).__name__, str(w)[-40:]))
+        return bad
+
+    def test_nothing_is_cut_off_in_the_smallest_window(self):
+        app = self.app
+        app.deiconify()
+        app._on_engines((["qwen3.8:27b"], True))
+        for form, code in ((look.ROUND, "de"), (look.CLASSIC, "fi")):
+            app.set_language(code)
+            app.set_theme(form=form)
+            app.geometry("{}x{}".format(*app.minsize()))
+            for tab in app.main.tabs():
+                app.main.select(tab)
+                for _ in range(3):
+                    app.update()
+                self.assertEqual(self.tight(), [], (form, code, app.main.tab(tab, "text")))
+        app.set_language("de")
+
+    def test_cancel_only_while_something_runs(self):
+        app = self.app
+        app.deiconify()
+        app.update()
+        self.assertFalse(app.btn_cancel.winfo_ismapped() or app.progress.winfo_ismapped())
+        for _ in range(2):
+            app._set_busy(True, "Läuft")
+            app.update()
+            self.assertTrue(app.btn_cancel.winfo_ismapped() and app.progress.winfo_ismapped())
+            self.assertEqual(str(app.btn_cancel.cget("state")), "normal")
+            self.assertLess(app.btn_cancel.winfo_x(), 40)                                      # ganz links, sofort zu finden
+            app._set_busy(False)
+            app.update()
+            self.assertFalse(app.btn_cancel.winfo_ismapped())
+            self.assertTrue(app.lbl_mod.winfo_ismapped())
+
+    def test_bar_for_selected_rows_does_not_move_the_table(self):
+        app, page = self.app, self.app.cases_page
+        app.CASES.mkdir(exist_ok=True)
+        for n in range(3):
+            (app.CASES / f"2026-12-1{n}_120000.json").write_text('{"when": "2026-12-10 12:00", "title": "t", "desc": "x", "status": "Entwurf"}', encoding="utf-8")
+        app.deiconify()
+        app.main.select(app.page_cases)
+        app.refresh_cases()
+        page.fill()
+        for _ in range(3):
+            app.update()
+        at = page.tree.winfo_rooty()
+        self.assertFalse(page.cmb_set.winfo_ismapped())
+        self.assertTrue(page.bar.hint.winfo_ismapped())
+        page.tree.selection_set(page.tree.get_children()[:2])
+        app.update()
+        self.assertTrue(all(w.winfo_ismapped() for w in (page.cmb_set, page.btn_many_local, page.btn_many_claude, page.btn_triage, page.btn_merge, page.cmb_model, page.cmb_review)))
+        self.assertEqual((page.tree.winfo_rooty(), page.var_marked.get()), (at, "2 markiert"))
+        page.tree.selection_set(())
+        app.update()
+        self.assertEqual((page.tree.winfo_rooty(), bool(page.cmb_set.winfo_ismapped())), (at, False))
+
+
+if __name__ == "__main__":
+    unittest.main()
