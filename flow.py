@@ -1,11 +1,32 @@
 """Leiste, die umbricht: Was nicht mehr in die Reihe passt, kommt in die nächste. In einer Reihe sind alle Knöpfe gleich hoch."""
 from __future__ import annotations
 
+import time
 import tkinter as tk
 from tkinter import ttk
 
 
-class Flow(ttk.Frame):
+class Calm:
+    """Rechnet, sobald nichts anderes zu tun ist, aber nie ohne Ende. Ändern sich zwei Teile gegenseitig immer wieder, geht es nach MOST Malen
+    nur noch gelegentlich weiter: update_idletasks wartet, bis nichts mehr zu tun ist, und käme sonst nie zurück. Dann stünde das Fenster still."""
+    MOST, REST = 40, 250                                     # so oft je Sekunde; danach Millisekunden Pause
+    _job, _since, _count = None, 0.0, 0
+
+    def later(self) -> None:
+        if self._job is not None:
+            return
+        now = time.monotonic()
+        if now - self._since > 1:
+            self._since, self._count = now, 0
+        self._count += 1
+        run = self.watched()
+        self._job = run.after_idle(self.layout) if self._count <= self.MOST else run.after(self.REST, self.layout)
+
+    def watched(self) -> tk.Misc:
+        return self
+
+
+class Flow(Calm, ttk.Frame):
     GAP, NEAR, LINE = 12, 4, 4                               # zwischen Gruppen, in einer Gruppe, zwischen Reihen
 
     def __init__(self, parent, scale: float = 1.0):
@@ -28,10 +49,6 @@ class Flow(ttk.Frame):
         if on != self.on:
             self.on = on
             self.layout()
-
-    def later(self) -> None:
-        if self._job is None:
-            self._job = self.after_idle(self.layout)
 
     def rows(self, room: int) -> list[list[tuple]]:
         out, used = [[]], 0
@@ -75,7 +92,7 @@ class Flow(ttk.Frame):
             self.configure(height=high)
 
 
-class Wrap:
+class Wrap(Calm):
     """Eine gewöhnliche Reihe (pack, links und rechts), die umbricht, sobald sie zu schmal wird. Solange alles passt, rührt sie nichts an."""
     SIMPLE = (ttk.Button, ttk.Label, ttk.Checkbutton, ttk.Combobox, ttk.Entry, ttk.Menubutton, ttk.Progressbar)
 
@@ -84,6 +101,7 @@ class Wrap:
         self.items: list[tuple[tk.Widget, dict]] = []        # nur im Umbruch belegt: was wie gepackt war
         self._job, self._seen = None, set()
         row.bind("<Configure>", lambda e: self.later(), add="+")
+        row.bind("<Map>", lambda e: self.later(), add="+")
         row.wrap = self
         self.later()
 
@@ -93,9 +111,8 @@ class Wrap:
         kids = row.pack_slaves()
         return type(row) is ttk.Frame and not hasattr(row, "wrap") and not getattr(row, "loose", False) and len(kids) > 1 and all(isinstance(w, cls.SIMPLE) and w.pack_info()["side"] in ("left", "right") for w in kids)
 
-    def later(self) -> None:
-        if self._job is None:
-            self._job = self.row.after_idle(self.layout)
+    def watched(self) -> tk.Misc:
+        return self.row
 
     @staticmethod
     def _pads(info: dict) -> tuple[int, int]:
@@ -122,6 +139,8 @@ class Wrap:
         self._job = None
         row = self.row
         try:
+            if not row.winfo_viewable():                     # vorher steht die Breite nicht fest: Inhalt und Reihe schöben sich gegenseitig hin und her
+                return
             pad = [int(str(x)) for x in row.tk.splitlist(row.cget("padding"))] or [0]
             left_, top, right_, bottom = (pad * 4)[:4] if len(pad) != 3 else (*pad, pad[1])
             room = row.winfo_width() - left_ - right_
@@ -175,7 +194,7 @@ class Wrap:
             row.configure(height=high)
 
 
-class Scroll(ttk.Frame):
+class Scroll(Calm, ttk.Frame):
     """Rahmen, der rollt, wenn sein Inhalt höher ist als der Platz. Sonst ist er so hoch wie der Platz, und vom Rollbalken ist nichts zu sehen. Der Inhalt kommt in body."""
 
     def __init__(self, parent, scale: float = 1.0, padding=0):
@@ -193,10 +212,6 @@ class Scroll(ttk.Frame):
         for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
             top.bind(seq, self._wheel, add="+")
         top.bind("<FocusIn>", self._focus, add="+")
-
-    def later(self) -> None:
-        if self._job is None:
-            self._job = self.after_idle(self.layout)
 
     def layout(self) -> None:
         self._job = None
