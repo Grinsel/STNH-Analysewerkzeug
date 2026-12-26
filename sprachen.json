@@ -1041,7 +1041,7 @@
  },
  "Suchwörter (Duplikate prüfen)": {
   "en": "search words (check for duplicates)",
-  "fi": "hakusanat (tarkista kaksoiskappaleet)"
+  "fi": "hakusanat (etsi vastaavat)"
  },
  "Titel": {
   "en": "Title",
@@ -1235,9 +1235,13 @@
   "en": "↺ start over",
   "fi": "↺ alusta"
  },
- "📦  Paket-Ordner erstellen (Text + alle Anhänge) und öffnen": {
-  "en": "📦  Create package folder (text + all attachments) and open it",
-  "fi": "📦  Luo pakettikansio (teksti + kaikki liitteet) ja avaa se"
+ "📦  Paket-Ordner erstellen und öffnen": {
+  "en": "📦  Create and open package folder",
+  "fi": "📦  Luo ja avaa pakettikansio"
+ },
+ "Der Ordner enthält den Text und alle Anhänge": {
+  "en": "The folder contains the text and all attachments",
+  "fi": "Kansio sisältää tekstin ja kaikki liitteet"
  },
  "Savegame-Start-Version {} (Kampagne begonnen um {}, laut Git-Verlauf)": {
   "en": "Save start version {} (campaign started around {}, according to the Git history)",

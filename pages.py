@@ -304,8 +304,8 @@ class ReportPage(stepkeys.StepKeys):
         self.show_status()
         self.txt_prev = app._textbox(right, height=16)
         self.txt_prev.master.pack(fill="both", expand=True)
-        ttk.Button(right, text="📦  Paket-Ordner erstellen (Text + alle Anhänge) und öffnen", style="Accent.TButton",
-                   command=self.package).pack(fill="x", pady=(6, 0))
+        tip(ttk.Button(right, text="📦  Paket-Ordner erstellen und öffnen", style="Accent.TButton", command=self.package),
+            "Der Ordner enthält den Text und alle Anhänge").pack(fill="x", pady=(6, 0))
         app._wrapped(ttk.Label(right, style="Muted.TLabel",
                   text="Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → "
                        "Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → "
