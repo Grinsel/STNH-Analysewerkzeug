@@ -135,6 +135,7 @@ class BeginnerPage(ttk.Frame):
         self.cmb_gpu.bind("<<ComboboxSelected>>", lambda e: r._chosen("gpu"))
         ttk.Label(row, text="Arbeitsspeicher:").pack(side="left", padx=(14, 4))
         ttk.Entry(row, textvariable=r.vars["ram"], width=8).pack(side="left")
+        r.crash_row(p, row)
         r.var_hw.trace_add("write", lambda *_: app.mode == "anfaenger" and self.step == 2 and self.after_idle(self._show_report))
         self.lbl_light = ttk.Label(p, style="Head.TLabel")
         self.lbl_light.pack(anchor="w", pady=(10, 0))

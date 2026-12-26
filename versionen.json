@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.105.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neu: „💥 Stellaris-Absturz anhängen …“ im Bugreport und im Anfänger-Modus. Der Absturzbericht von Stellaris kommt als .zip in den Bericht, ohne Benutzername, Spielername und Audiogeräte.",
+   "Beim Tag „Crash“ gehört der Absturzbericht dazu. Hat Stellaris keinen angelegt, gibt es dafür einen Haken.",
+   "„Nach dem Spielen“ meldet, wenn Stellaris abgestürzt ist, und macht daraus auf Wunsch einen Entwurf."
+  ],
+  "en": [
+   "New: “💥 Attach Stellaris crash …” in the bug report and in beginner mode. The crash report from Stellaris goes into the report as a .zip, without user name, player name and audio devices.",
+   "With the tag “Crash” the crash report is expected. If Stellaris did not create one, there is a tick box for that.",
+   "“After playing” tells you when Stellaris crashed and turns it into a draft if you like."
+  ],
+  "fi": [
+   "Uutta: ”💥 Liitä Stellariksen kaatuminen …” virheraportissa ja aloittelijatilassa. Stellariksen kaatumisraportti tulee raporttiin .zip-tiedostona, ilman käyttäjänimeä, pelaajan nimeä ja äänilaitteita.",
+   "Tunnisteen ”Crash” kanssa tarvitaan kaatumisraportti. Jos Stellaris ei luonut sellaista, sille on valintaruutu.",
+   "”Pelaamisen jälkeen” kertoo, jos Stellaris kaatui, ja tekee siitä halutessasi luonnoksen."
+  ]
+ },
+ {
   "version": "1.104.0",
   "datum": "26.12.2026",
   "de": [

@@ -11,7 +11,7 @@ import os
 import threading
 import time
 import tkinter as tk
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from tkinter import ttk
 
@@ -19,6 +19,7 @@ import caseflow
 import cases as cs
 import errorhelp
 import errorlog as el
+import gamecrash
 import places
 import report as rp
 import winhelp
@@ -42,10 +43,11 @@ class Left:
     save: Path | None = None
     info: rp.SaveInfo | None = None
     shots: list[Path] = field(default_factory=list)
+    crash: gamecrash.Crash | None = None                       # der neueste seit dem Start
 
     @property
     def empty(self) -> bool:
-        return not (self.errors or self.save or self.shots)
+        return not (self.errors or self.save or self.shots or self.crash)
 
 
 def picture_folders(log_dir: Path) -> list[Path]:
@@ -97,6 +99,7 @@ def collect(start: float, end: float, log_dir: Path, save_root: Path, stands: el
     save = next(iter(rp.newest_saves(save_root, 1)), None)
     if save and save.stat().st_mtime >= start:
         left.save, left.info = save, rp.read_save(save)
+    left.crash = next((c for c in gamecrash.listed(log_dir) if c.at >= start), None)
     left.shots = new_shots(picture_folders(log_dir) if folders is None else folders, start, end)
     return left
 
@@ -155,7 +158,7 @@ def show(app, left: Left):
     if left.empty:
         app.var_info.set("Nach dem Spielen: nichts Neues, kein Spielstand und keine Screenshots seit dem Start.")
     elif app.mode == "anfaenger":                              # dort gibt es keine Liste der Entwürfe
-        app.var_info.set("Stellaris ist beendet.")
+        app.var_info.set("Stellaris ist abgestürzt. Als Art des Fehlers „Absturz“ wählen, dann lässt sich der Absturzbericht anhängen." if left.crash else "Stellaris ist beendet.")
     else:
         Window(app, left)
 
@@ -169,11 +172,13 @@ def draft(left: Left, errors: list[el.Entry], game: str, edition: str, version: 
     lines = [tr("Nach dem Spielen am") + time.strftime(" %d.%m.%Y, %H:%M", time.localtime(left.start)) + time.strftime("–%H:%M", time.localtime(left.end))]
     if errors:
         lines += ["", tr("Neu im error.log:")] + ["- " + code(e.text) + (f"\n  {tr('Bedeutung:')} {tr(told)}" if (told := errorhelp.explain(e.text)[0]) else "") for e in errors[:FEW]] + ([f"- … (+{len(errors) - FEW})"] if len(errors) > FEW else [])
+    if left.crash:
+        lines += ["", tr("Stellaris ist abgestürzt:") + " " + left.crash.when]
     title = f"error.log: {errors[0].text.splitlines()[0]}"[:90] if errors else ""
     refs = list(dict.fromkeys(f for e in errors for f, _ in e.refs))
-    return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": title or lines[0], "desc": "\n".join(lines), "status": "Entwurf",
+    return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": f"{tr('Stellaris ist abgestürzt:')} {left.crash.when}" if left.crash else title or lines[0], "desc": "\n".join(lines), "status": "Entwurf",
             "log_ids": {"log " + e.id: e.text.split("\n")[0][:80] for e in errors[:300]},
-            "bugreport": {"edition": edition, "vars": {"title": title, "what_where": "error.log" + (f", {refs[0]}" if refs else "") if errors else "",
+            "bugreport": {"edition": edition, "kind": "crash" if left.crash else "", "vars": {"title": title, "what_where": "error.log" + (f", {refs[0]}" if refs else "") if errors else "",
                                                        "mod_version": left.version or version, "game_version": game, "system": system}, "txt": {}}}
 
 
@@ -199,6 +204,9 @@ class Window(tk.Toplevel):
         self.var_on = tk.BooleanVar(self, True)
         ttk.Checkbutton(low, text="Nach dem Spielen zeigen", variable=self.var_on, command=lambda: app.set_option(OPTION, bool(self.var_on.get()))).pack(side="left")
 
+        self.var_crash = tk.BooleanVar(self, bool(left.crash))
+        if left.crash:
+            ttk.Checkbutton(f, variable=self.var_crash, text="💥 " + tr("Stellaris ist abgestürzt:") + f" {left.crash.when}. " + tr("Absturzbericht anhängen")).pack(anchor="w", pady=(8, 0))
         self.var_save, self.var_shots = tk.BooleanVar(self, bool(left.save)), []
         if left.save:
             i = left.info
@@ -242,13 +250,14 @@ class Window(tk.Toplevel):
         errors = [left.errors[int(i)] for i in self.tree.selection()] if self.tree else []
         files = [p for v, p in self.var_shots if v.get() and p.is_file()]
         save = left.save if self.var_save.get() and left.save and left.save.is_file() else None
-        if not (errors or files or save):
+        crash = left.crash if self.var_crash.get() else None
+        if not (errors or files or save or crash):
             app.var_info.set("Es ist nichts ausgewählt.")
             return
         app.CASES.mkdir(exist_ok=True)
         cid = cs.new_id(app.CASES)
         try:
-            caseflow.write(app.CASES / f"{cid}.json", draft(left, errors, rp.game_version(Path(app.var_game.get())), app.edition, rp.mod_hash(app.version), app.report_page.system_here()))
+            caseflow.write(app.CASES / f"{cid}.json", draft(replace(left, crash=crash), errors, rp.game_version(Path(app.var_game.get())), app.edition, rp.mod_hash(app.version), app.report_page.system_here()))
         except OSError as exc:
             app.var_info.set(f"Der Entwurf ließ sich nicht anlegen: {exc}")
             return
@@ -259,12 +268,12 @@ class Window(tk.Toplevel):
                 failed = app.files.sync(cid, files + ([save] if save else []))
             except OSError as exc:
                 failed = [str(exc)]
-            app.q.put(("callback", lambda: attach(app, cid, files, save, failed)))
+            app.q.put(("callback", lambda: attach(app, cid, files, save, failed, crash)))
         threading.Thread(target=work, daemon=True).start()
         self.destroy()
 
 
-def attach(app, cid: str, pics: list[Path], save: Path | None, failed: list[str]):
+def attach(app, cid: str, pics: list[Path], save: Path | None, failed: list[str], crash: gamecrash.Crash | None = None):
     with caseflow.at(app, cid) as place:                       # er kann inzwischen offen oder gelöscht sein
         if place.gone:
             return
@@ -278,3 +287,5 @@ def attach(app, cid: str, pics: list[Path], save: Path | None, failed: list[str]
     app.refresh_cases()
     app.cases_page.fill()
     app.var_info.set("Entwurf angelegt. Er steht oben in „Meldungen“." + (f" Nicht kopiert: {', '.join(failed)}" if failed else ""))
+    if crash:
+        gamecrash.attach(app, crash, cid)

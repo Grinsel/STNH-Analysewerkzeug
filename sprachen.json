@@ -7470,5 +7470,93 @@
  "Stellaris von": {
   "en": "Stellaris from",
   "fi": "Stellaris-kauppa"
+ },
+ "Absturzbericht wird bereinigt und gepackt …": {
+  "en": "Cleaning and packing the crash report …",
+  "fi": "Kaatumisraporttia puhdistetaan ja pakataan …"
+ },
+ "Der Absturzbericht ließ sich nicht packen.": {
+  "en": "The crash report could not be packed.",
+  "fi": "Kaatumisraporttia ei voitu pakata."
+ },
+ "Der Absturzbericht ließ sich nicht packen. Es fehlt: {}": {
+  "en": "The crash report could not be packed. Missing: {}",
+  "fi": "Kaatumisraporttia ei voitu pakata. Puuttuu: {}"
+ },
+ "Absturzbericht angehängt.": {
+  "en": "Crash report attached.",
+  "fi": "Kaatumisraportti liitetty."
+ },
+ "Absturzbericht angehängt. Weggelassen: {}": {
+  "en": "Crash report attached. Left out: {}",
+  "fi": "Kaatumisraportti liitetty. Jätetty pois: {}"
+ },
+ "Stellaris-Absturz anhängen": {
+  "en": "Attach Stellaris crash",
+  "fi": "Liitä Stellariksen kaatuminen"
+ },
+ "💥 Stellaris-Absturz anhängen …": {
+  "en": "💥 Attach Stellaris crash …",
+  "fi": "💥 Liitä Stellariksen kaatuminen …"
+ },
+ "Stellaris-Absturz": {
+  "en": "Stellaris crash",
+  "fi": "Stellariksen kaatuminen"
+ },
+ "Welcher Absturz gehört zu diesem Fehler? Der neueste steht oben.": {
+  "en": "Which crash belongs to this bug? The newest is at the top.",
+  "fi": "Mikä kaatuminen kuuluu tähän virheeseen? Uusin on ylimpänä."
+ },
+ "💥 Anhängen": {
+  "en": "💥 Attach",
+  "fi": "💥 Liitä"
+ },
+ "Benutzername, Spielername und Audiogeräte werden entfernt.": {
+  "en": "User name, player name and audio devices are removed.",
+  "fi": "Käyttäjänimi, pelaajan nimi ja äänilaitteet poistetaan."
+ },
+ "minidump.dmp fehlt absichtlich: Darin steht der Arbeitsspeicher, auch mit Namen, und das lässt sich nicht bereinigen.": {
+  "en": "minidump.dmp is left out on purpose: It holds the memory, including names, and cannot be cleaned.",
+  "fi": "minidump.dmp jätetään pois tarkoituksella: Se sisältää muistin, myös nimiä, eikä sitä voi puhdistaa."
+ },
+ "Zeitpunkt": {
+  "en": "Time",
+  "fi": "Ajankohta"
+ },
+ "Dieser Absturz ist älter als der angehängte Spielstand.": {
+  "en": "This crash is older than the attached save.",
+  "fi": "Tämä kaatuminen on vanhempi kuin liitetty tallennus."
+ },
+ "Dieser Absturz ist älter als ein Tag.": {
+  "en": "This crash is more than a day old.",
+  "fi": "Tämä kaatuminen on yli päivän vanha."
+ },
+ "Absturzbericht aus diesem Fall entfernen": {
+  "en": "Remove the crash report from this case",
+  "fi": "Poista kaatumisraportti tästä tapauksesta"
+ },
+ "Es gibt keinen Absturzbericht": {
+  "en": "There is no crash report",
+  "fi": "Kaatumisraporttia ei ole"
+ },
+ "Es gibt keinen Absturzbericht von Stellaris. Gesucht wurde im Ordner „crashes“ neben dem Ordner „logs“.": {
+  "en": "There is no crash report from Stellaris. The search covered the folder “crashes” next to the folder “logs”.",
+  "fi": "Stellariksen kaatumisraporttia ei ole. Etsittiin kansiosta ”crashes” kansion ”logs” vierestä."
+ },
+ "Absturzbericht von Stellaris fehlt: „💥 Stellaris-Absturz anhängen“ klicken. Hat Stellaris keinen angelegt, „Es gibt keinen Absturzbericht“ ankreuzen": {
+  "en": "Crash report from Stellaris is missing: Click “💥 Attach Stellaris crash”. If Stellaris did not create one, tick “There is no crash report”",
+  "fi": "Stellariksen kaatumisraportti puuttuu: Napsauta ”💥 Liitä Stellariksen kaatuminen”. Jos Stellaris ei luonut sellaista, valitse ”Kaatumisraporttia ei ole”"
+ },
+ "Stellaris ist abgestürzt:": {
+  "en": "Stellaris crashed:",
+  "fi": "Stellaris kaatui:"
+ },
+ "Absturzbericht anhängen": {
+  "en": "Attach crash report",
+  "fi": "Liitä kaatumisraportti"
+ },
+ "Stellaris ist abgestürzt. Als Art des Fehlers „Absturz“ wählen, dann lässt sich der Absturzbericht anhängen.": {
+  "en": "Stellaris crashed. Choose “Crash” as the kind of bug, then you can attach the crash report.",
+  "fi": "Stellaris kaatui. Valitse virheen lajiksi ”Kaatuminen”, niin voit liittää kaatumisraportin."
  }
 }

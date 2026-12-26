@@ -58,19 +58,21 @@ def private(text: str, user: str | None = None) -> str:
     return text
 
 
+def decoded(raw: bytes):
+    """(Text, Funktion zurück zu Bytes). Auch was kein gültiger Text ist, übersteht den Weg hin und zurück."""
+    enc, err = ("utf-16", "surrogatepass") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else ("utf-8", "surrogateescape")
+    return raw.decode(enc, err), lambda text: text.encode(enc, err)
+
+
 def clean_file(path: Path) -> bool:
     """Textdatei im Paket bereinigen (nie das Original). Alle übrigen Zeichen bleiben, wie sie sind."""
     if path.suffix.lower() not in TEXT_FILES:
         return False
-    raw = path.read_bytes()
-    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):               # UTF-16
-        old, enc, err = raw.decode("utf-16", "surrogatepass"), "utf-16", "surrogatepass"
-    else:
-        old, enc, err = raw.decode("utf-8", "surrogateescape"), "utf-8", "surrogateescape"
+    old, encode = decoded(path.read_bytes())
     new = private(old)
     if new == old:
         return False
-    path.write_bytes(new.encode(enc, err))
+    path.write_bytes(encode(new))
     return True
 
 
@@ -327,8 +329,9 @@ STEPS = re.compile(r"^\s*(?:1[.)]|step 1\b)|\bsteps\b|\breproduc|\bnachstell|\bs
 
 
 def checklist(r: rp.Report, german: list[str], found: list | None = None, beginner: bool = False, hardware: bool = False,
-              needs: set[str] | None = None) -> tuple[str, list[str]]:
-    """(Farbe, Hinweise). rot = so nicht melden, gelb = besser ergänzen, grün = fertig. german: noch deutsche Zeilen. needs: siehe kinds.NEEDS."""
+              needs: set[str] | None = None, crash: bool = False) -> tuple[str, list[str]]:
+    """(Farbe, Hinweise). rot = so nicht melden, gelb = besser ergänzen, grün = fertig. german: noch deutsche Zeilen. needs: siehe kinds.NEEDS.
+    crash: Es geht um einen Absturz, aber der Bericht von Stellaris fehlt noch."""
     needs = {"save", "shot", "steps"} if needs is None else needs
     red, yellow = [], []
     loc = r.what_where.startswith("localisation/")          # Textkorrekturen brauchen keinen Spielstand
@@ -338,6 +341,8 @@ def checklist(r: rp.Report, german: list[str], found: list | None = None, beginn
         red.append("Problem fehlt")
     if not r.mod_version.strip():
         red.append("Mod-Version fehlt")
+    if crash:
+        red.append("Absturzbericht von Stellaris fehlt: „💥 Stellaris-Absturz anhängen“ klicken. Hat Stellaris keinen angelegt, „Es gibt keinen Absturzbericht“ ankreuzen")
     if german:
         red.append("Noch deutsch. Das Forum ist englisch, bitte umschreiben. Texte aus dem Spiel in Anführungszeichen dürfen bleiben:"
                    if beginner else

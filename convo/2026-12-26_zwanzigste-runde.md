@@ -1,7 +1,7 @@
 # Zwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Aufräumen (G99) ist 1.102.0. Runder Schritt (G104) ist 1.102.1. Komma (G105) ist 1.102.2. Bewertung (G106) ist 1.103.0. Laden (G101) ist 1.104.0.
+Ergebnis: Aufräumen (G99) ist 1.102.0. Runder Schritt (G104) ist 1.102.1. Komma (G105) ist 1.102.2. Bewertung (G106) ist 1.103.0. Laden (G101) ist 1.104.0. Absturzbericht (G102) ist 1.105.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -178,3 +178,13 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Aus `meta.yml` des neuesten Absturzes zählt nur `steam`. Andere Werte sind mir nicht bekannt und werden nicht geraten.
 - **Nur Steam ist belegt.** GOG und Game Pass beruhen auf Beschreibungen im Netz, nicht auf einer echten Installation:
   https://gog.com/forum/general/galaxy_how_does_it_identify_an_installed_game und https://learn.microsoft.com/en-us/gaming/gdk/docs/features/common/game-config/microsoftgameconfig-overview
+
+**G102 · Absturzbericht von Stellaris, 1.105.0**
+
+- Neu ist `gamecrash.py`. Der Knopf „💥 Stellaris-Absturz anhängen …“ steht unter den Anhängen, auch im Anfänger-Modus. Zu sehen ist er nur bei Abstürzen und Grafikfehlern.
+- Bereinigt und gepackt wird schon beim Anhängen. Die `.zip` gehört danach zum Fall und bleibt, auch wenn Stellaris den Ordner löscht.
+- Eingepackt werden nur `.txt`, `.yml` und `.log`. `minidump.dmp` ist nie dabei. Unbekannte, unlesbare und zu große Dateien fehlen ebenfalls, das Werkzeug nennt sie.
+- **Audiogeräte:** Windows lässt diese Namen frei vergeben, etwa „Kopfhörer von …“. Alle Zeilen mit `Audio device` fallen weg, `Audio driver` bleibt.
+- **Spielername:** In `settings.txt` wird er immer ersetzt, in den anderen Dateien als ganzes Wort ab vier Zeichen. Kürzere sind zu oft ein gewöhnliches Wort.
+- Ältere Spielversionen legen die Dateien in einen Unterordner `logs`. Auch das geht.
+- **Mit einem echten, vollständigen Absturzordner ist es nicht geprüft.** Den Aufbau kenne ich aus dem Brief, dazu die Zeilen aus einem echten `system.log`. Bitte einmal mit deinem Ordner ausprobieren und in die `.zip` sehen.
