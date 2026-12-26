@@ -1,7 +1,7 @@
 # Achtzehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsel)
-Ergebnis: –
+Status: in Arbeit bei Grinsel (G93 ist gestellt, G94 folgt)
+Ergebnis: Staatselemente ohne Wirkung (G93) sind 1.97.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -56,3 +56,18 @@ Das sind die Antworten auf die zwei Fragen am Ende der siebzehnten Runde.
 - Bei Namen, Beschreibungen, Tooltips, Modifikatoren und genannten Gebäuden hat Claude für Spock mit den vorhandenen Prüfungen nichts gefunden. Null Funde ohne KI wären hier also möglich und kein Zeichen, dass etwas nicht geht.
 
 **Danach bitte anhalten.** Am Ende bitte wieder die kurze Testliste.
+
+## 2026-12-26 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.96.0) auf.
+
+
+### G93 Staatselemente ohne Wirkung ohne KI finden: fertig in 1.97.0
+
+- „▶ Prüfen, ohne KI“ meldet sie mit Art „Keine Wirkung“ und Sicherheit „Verdacht“. An der echten Mod sind es genau deine Zahlen: 37 von 305, 24 davon in `01_special_civics.txt`, 15 mit Tooltip.
+- In der Bemerkung steht: ob es einen Tooltip gibt, ob das Grundspiel eine Wirkung hat, was geprüft ist und dass die Wirkung an anderer Stelle stecken kann. **Im Grundspiel wirken vier davon:** `civic_awakened_machine`, `civic_lethargic_leadership`,
+  `civic_great_khans_vision` und `civic_hive_idyllic_bloom`. Dort lohnt sich der Blick zuerst.
+- Je Staatselement bleibt es eine Zeile. Meldet die lokale KI dasselbe, steht das unten im Text dabei. Ein Urteil von Claude aus 1.96.0 gilt weiter.
+- „☁ Von Claude gegenprüfen“ geht auch hier. Das Urteil bleibt beim neuen Einlesen erhalten, bis sich das Staatselement ändert.
+- Entwurf und Anfrage an Claude sagen jetzt, ob der Verdacht vom Werkzeug oder von der lokalen KI kommt. Anführereigenschaften bleiben, wie sie waren.
+- Ob ein Tooltip wirklich eine Wirkung **verspricht**, kann das Werkzeug nicht lesen. Es sagt nur, dass einer da ist.

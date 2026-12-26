@@ -17,7 +17,6 @@ Aufträge der achtzehnten Runde, Einzelheiten in `2026-12-26_achtzehnte-runde.md
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G93 | Großprüfung: Staatselemente ohne Wirkung auch ohne KI finden, als „Verdacht“ | freigegeben |
 | G94 | Großprüfung: neuer Bereich „Ratsposten“ für Posten ohne Staatselement | freigegeben |
 
 ### Später
@@ -172,6 +171,7 @@ Aufträge der achtzehnten Runde, Einzelheiten in `2026-12-26_achtzehnte-runde.md
 | G90 | Aus „Meldungen“ mit Rechtsklick einen Vorschlag machen | 1.95.0 |
 | G91 | Tags auch aus „Was / Wo“ und „Ursache“ vorschlagen | 1.95.1 |
 | G92 | Großprüfung für Staatselemente, Claude als Prüfer auf Knopfdruck | 1.96.0 |
+| G93 | Großprüfung: Staatselemente ohne Wirkung auch ohne KI finden, als „Verdacht“ | 1.97.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

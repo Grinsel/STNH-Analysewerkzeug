@@ -19,6 +19,7 @@ import traits  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 BUILD = civics.build
+WORDS = json.loads((Path(__file__).resolve().parent.parent / "sprachen.json").read_text(encoding="utf-8"))
 MOD = """
 civic_merchant_guilds = { description = "civic_tooltip_guilds" potential = { ethics = { NOT = { value = a } } } random_weight = { base = 2 } }
 civic_bureaucracy = { modifier = { planet_administrators_upkeep_mult = -0.2 envoys_add = 1 potential = { years = 5 } } }
@@ -66,7 +67,67 @@ class WithoutAi(unittest.TestCase):
         self.w = world(self.root)
 
     def notes(self, key):
-        return [f"{f.kind}: {f.note}" for f in civics.sure(self.w) if f.key == key]
+        return [f"{f.kind}: {f.note}" for f in civics.sure(self.w) if f.key == key and f.level == sweep.SURE]
+
+    def idle(self):
+        return {f.key: f.note for f in civics.sure(self.w) if f.kind == civics.WIRKUNG}
+
+    def test_no_effect_is_only_a_suspicion(self):
+        got = self.idle()
+        self.assertEqual(set(got), {"civic_cult", "civic_only_named"})                        # abgefragt, mit Ratsposten oder Modifikator: nicht dabei
+        self.assertIn("Im Grundspiel ist auch keine zu finden", got["civic_cult"])
+        self.assertIn("Im Grundspiel gibt es das Staatselement nicht", got["civic_only_named"])
+        self.assertIn("auch kein Tooltip", got["civic_cult"])
+        self.assertIn("an anderer Stelle", got["civic_cult"])
+        self.assertTrue(all(f.level == (sweep.MAYBE if f.kind == civics.WIRKUNG else sweep.SURE) for f in civics.sure(self.w)))
+        for sub, text in (("events", "has_valid_civic = civic_cult"), ("common/governments/councilors", "councilor_x = { civic = civic_cult }")):
+            with tempfile.TemporaryDirectory() as tmp:                                        # im Grundspiel fragt ein Event danach, oder es gibt einen Ratsposten
+                (Path(tmp) / sub).mkdir(parents=True)
+                (Path(tmp) / sub / "v.txt").write_text(text, encoding="utf-8")
+                self.w = world(Path(tmp))
+                self.assertIn("Im Grundspiel hat es eine", self.idle()["civic_cult"])
+        self.w.items["civic_cult"].body.append(("description", "guild_tip"))
+        self.assertIn("Ein Tooltip ist da", self.idle()["civic_cult"])
+
+    def test_every_note_is_translated(self):
+        for before in (set(), {"civic_cult"}):
+            for tip in ([], [("description", "guild_tip")]):
+                self.w.before = before
+                for key in ("civic_cult", "civic_only_named"):
+                    c = self.w.items[key]
+                    c.body = tip
+                    self.assertIn(civics._no_effect(self.w, c).note, WORDS)
+
+    def test_one_row_even_if_the_local_ai_says_the_same(self):
+        file = self.root / "beta_civics.json"
+        st = sweep.State(file)
+        found = {"check": "B", "quote": "civic_cult", "why": "bewirkt nichts", "claude": {"says": "bestätigt", "why": "a.txt:1"}}
+        st.add(civics, self.w, {"civic_cult": [found]}, "m")                                  # Stand aus 1.96.0, von Claude schon geprüft
+        st.checked(civics, self.w, "a")
+        row = lambda: [g for g in sweep.groups(civics, sweep.State(file)) if g.kind == civics.WIRKUNG and g.rows[0]["key"] == "civic_cult"]
+        g, = row()
+        self.assertEqual((g.level, g.own, len(g.rows), g.says), (sweep.MAYBE, True, 1, "bestätigt"))
+        self.assertEqual(list(g.ids()), ["sweep verdacht keine wirkung civic_cult"])          # ein Fall aus 1.96.0 wird wiedererkannt
+        d = sweep.draft(civics, g, "v", "beta")
+        self.assertIn("ohne KI gefunden, von Claude gegengeprüft: bestätigt. a.txt:1", d["desc"])
+        self.assertIn("Die lokale KI meldet dasselbe: bewirkt nichts", d["desc"])
+        self.assertIn("raised by a script check, confirmed by an AI.", d["bugreport"]["txt"]["problem"])
+        asked = sweep.second_prompt(civics, self.w, [g])
+        self.assertIn("## P1\nVom Werkzeug ohne KI gefunden (Keine Wirkung)", asked)
+
+    def test_what_claude_said_stays_until_the_entry_changes(self):
+        file = self.root / "beta_civics.json"
+        st = sweep.State(file)
+        st.checked(civics, self.w, "a")
+        g = next(g for g in sweep.groups(civics, st) if g.cause == "civic_cult")
+        st.judged([(g, "widerlegt", "steht in e.txt:5")])
+        says = lambda s: next(g.says for g in sweep.groups(civics, s) if g.cause == "civic_cult")
+        again = sweep.State(file)
+        again.checked(civics, self.w, "b")                                                    # neu eingelesen, nichts geändert
+        self.assertEqual((says(again), says(sweep.State(file))), ("widerlegt", "widerlegt"))
+        self.w.texts["german"]["civic_cult_desc"].text = "Neu"
+        again.checked(civics, self.w, "c")
+        self.assertEqual(says(again), "")
 
     def test_no_origins_and_nothing_that_is_switched_off(self):
         self.assertEqual((set(self.w.items), self.w.skipped), ({"civic_merchant_guilds", "civic_bureaucracy", "civic_own_tooltip", "civic_cult", "civic_asked", "civic_only_named", "civic_deep"}, 2))
@@ -140,7 +201,8 @@ class Claude(AppCase):
         win.state_.checked(civics, w, "aaaa1111")
         win.state_.add(civics, w, {k: [{"check": "A", "quote": k, "why": "passt nicht"}] for k in list(w.items)[:5]}, "m")
         win.regroup()
-        self.doubt = [i for i, g in win.rows.items() if g.level == sweep.MAYBE]
+        self.doubt = [i for i, g in win.rows.items() if g.level == sweep.MAYBE and not g.own]
+        self.own = [i for i, g in win.rows.items() if g.level == sweep.MAYBE and g.own]
 
     def never(self, *a):
         raise AssertionError("die lokale KI wurde gefragt")
@@ -153,8 +215,8 @@ class Claude(AppCase):
             raise got
         return got
 
-    def go(self):
-        self.win.run_claude()
+    def go(self, start=None):
+        (start or self.win.run_claude)()
         end = time.time() + 30
 
         def poll():
@@ -166,13 +228,16 @@ class Claude(AppCase):
 
     def test_only_marked_doubts_and_only_after_the_question(self):
         win = self.win
-        self.assertEqual(len(self.doubt), 5)
+        self.assertEqual((len(self.doubt), len(self.own)), (5, 2))
         win.tree.selection_set([i for i, g in win.rows.items() if g.level == sweep.SURE])
         self.app.update()
         self.assertEqual(str(win.btn_claude.cget("state")), "disabled")
         win.tree.selection_set(list(win.rows))
         self.app.update()
-        self.assertEqual((str(win.btn_claude.cget("state")), "3" in win.btn_claude.cget("text")), ("normal", True))
+        self.assertEqual((str(win.btn_claude.cget("state")), "3" in win.btn_claude.cget("text")), ("normal", False))
+        win.tree.selection_set(self.doubt)
+        self.app.update()
+        self.assertIn("3", win.btn_claude.cget("text"))
         self.yes = False
         self.go()
         self.assertEqual(self.asked, [])
@@ -189,6 +254,17 @@ class Claude(AppCase):
         self.assertIn("von Claude gegengeprüft: bestätigt. a.txt:1", d["desc"])
         self.assertIn("confirmed by a second AI", d["bugreport"]["txt"]["problem"])
         json.dumps(d)
+
+    def test_also_what_the_tool_found_itself(self):
+        win = self.win
+        win.tree.selection_set(self.own)
+        self.go()
+        self.assertEqual(len(self.asked), 1)
+        self.assertIn("Vom Werkzeug ohne KI gefunden", self.asked[0])
+        self.assertEqual([win.tree.set(i, "claude") for i in self.own], ["bestätigt"] * 2)
+        self.go(win.run)                                     # noch einmal ohne KI: Das Urteil bleibt
+        self.assertEqual([win.rows[i].says for i in self.own], ["bestätigt"] * 2)
+        self.assertIn("mit Verdacht", self.app.var_info.get())
 
     def test_no_quota_left(self):
         win, good = self.win, self.answer

@@ -2,7 +2,7 @@
 Bereich „Staatselemente“ der Großprüfung (sweep.py), im Spiel unter „Regierung reformieren“. Ursprünge gehören nicht dazu.
 
   collect   alle Staatselemente aus common/governments/civics; abgeschaltete (always = no) werden nur gezählt
-  sure      was sich ohne KI sicher sagen lässt: Texte, Namen der Modifikatoren, Ratsposten, genannte Gebäude
+  sure      was sich ohne KI sagen lässt: Texte, Namen der Modifikatoren, Ratsposten, genannte Gebäude. Ganz ohne Wirkung ist nur ein Verdacht
   tell      ein Staatselement als Text für die KI, mit Ratsposten, Herkunft und den Skripten, die danach fragen
 """
 from __future__ import annotations
@@ -13,12 +13,12 @@ from pathlib import Path
 
 import scanner
 import sweepbase
-from sweepbase import NUMBER, TEXT, Finding, Item, check_text, parse, said, short, variables
+from sweepbase import MAYBE, NUMBER, TEXT, Finding, Item, check_text, parse, said, short, variables
 
 NAME, ENGLISH = "Staatselemente", "Civic"
 FOLDER, SEATS, BUILDINGS = "common/governments/civics/", "common/governments/councilors/", "common/buildings/"
-POSTEN, MODIFIKATOR, GEBAEUDE = "Ratsposten", "Modifikator", "Gebäude"
-KINDS = (TEXT, MODIFIKATOR, POSTEN, GEBAEUDE)
+POSTEN, MODIFIKATOR, GEBAEUDE, WIRKUNG = "Ratsposten", "Modifikator", "Gebäude", "Keine Wirkung"
+KINDS = (TEXT, MODIFIKATOR, POSTEN, GEBAEUDE, WIRKUNG)
 GATES = ("playable", "potential", "possible")
 NOISE = {*GATES, "ai_playable", "random_weight", "ai_weight", "icon", "picture", "alternate_civic_version", "pickable_at_start", "modification", "max_once_global", "flags", "description", "negative_description",
          "leader_class", "is_leader_possible", "ai_hiring_weight", "ai_priority", "civic", "optional"}
@@ -38,6 +38,7 @@ class World(sweepbase.World):
     used: dict[str, list[str]] = field(default_factory=dict)            # Staatselement -> Dateien, die danach fragen
     vanilla: dict[str, str] = field(default_factory=dict)               # Staatselemente, die es im Grundspiel auch gibt -> englische Beschreibung dort
     buildings: dict[str, bool] = field(default_factory=dict)            # Gebäude -> abgeschaltet?
+    before: set[str] = field(default_factory=set)                       # Staatselemente, die im Grundspiel etwas bewirken
 
 
 def closed(body: list, gates=GATES) -> bool:
@@ -55,15 +56,46 @@ def collect(files: dict[str, list[str]], folder: str = FOLDER) -> dict[str, Item
     return out
 
 
+def seats_of(files: dict[str, list[str]]) -> dict[str, list[Item]]:
+    out: dict[str, list[Item]] = {}
+    for seat in collect(files, SEATS).values():
+        for civic in seat.get("civic"):
+            out.setdefault(civic, []).append(seat)
+    return out
+
+
+def askers(files: dict[str, list[str]], known) -> dict[str, list[str]]:
+    """Staatselement -> Dateien, die danach fragen."""
+    out: dict[str, list[str]] = {}
+    for rel, lines in files.items():
+        if rel.endswith(".txt") and not rel.startswith(ONLY_AI):
+            for line in lines:
+                if "civic_" in line:
+                    for civic in ASKED.findall(line.split("#", 1)[0]):
+                        if civic in known and rel not in out.setdefault(civic, []):
+                            out[civic].append(rel)
+    return out
+
+
+def _worked_before(root: Path, keys: set[str]) -> set[str]:
+    """Welche davon im Grundspiel etwas bewirken. Gelesen wird das Grundspiel selbst, die Mod ersetzt viele seiner Dateien."""
+    files = {}
+    for sub in ("common", "events") if keys else ():
+        for p in sorted((root / sub).rglob("*.txt")):
+            text = p.read_text(encoding="utf-8-sig", errors="replace")
+            if "civic_" in text:
+                files[p.relative_to(root).as_posix()] = text.splitlines()
+    seats, used = seats_of(files), askers(files, keys)
+    return {k for k, c in collect(files).items() if k in keys and (acts(c) or seats.get(k) or used.get(k))}
+
+
 def build(ix, index, game_root: Path) -> World:
     """ix: deps.Index, index: scanner.LocIndex."""
     mod = {rel: lines for rel, lines in ix.lines.items() if rel not in ix.vanilla}
     every = {k: c for k, c in collect(mod).items() if ("is_origin", "yes") not in c.body}
     w = World({k: c for k, c in every.items() if not closed(c.body)}, index.entries, ix.lines, variables(ix.lines))
     w.skipped = len(every) - len(w.items)
-    for seat in collect(ix.lines, SEATS).values():
-        for civic in seat.get("civic"):
-            w.seats.setdefault(civic, []).append(seat)
+    w.seats = seats_of(ix.lines)
     w.buildings = {k: closed(b.body, ("potential", "possible", "allow")) for k, b in collect(ix.lines, BUILDINGS).items()}
     for p in sorted((Path(game_root) / FOLDER).glob("*.txt")):
         w.vanilla |= {key: "" for key, *_ in parse(p.read_text(encoding="utf-8-sig", errors="replace"))}
@@ -71,13 +103,8 @@ def build(ix, index, game_root: Path) -> World:
         for line in p.read_text(encoding="utf-8-sig", errors="replace").splitlines():
             if line.lstrip().startswith("civic_") and (m := scanner.LOC_LINE.match(line)) and (key := m.group(2).removesuffix("_desc")) != m.group(2) and key in w.vanilla:
                 w.vanilla[key] = m.group(3)
-    for rel, lines in ix.lines.items():
-        if rel.endswith(".txt") and not rel.startswith(ONLY_AI):
-            for line in lines:
-                if "civic_" in line:
-                    for civic in ASKED.findall(line.split("#", 1)[0]):
-                        if civic in w.items and rel not in w.used.setdefault(civic, []):
-                            w.used[civic].append(rel)
+    w.used = askers(ix.lines, w.items)
+    w.before = _worked_before(Path(game_root), {k for k, c in w.items.items() if k in w.vanilla and idle(w, c)})
     return w
 
 
@@ -146,6 +173,15 @@ def _wrong_building(w: World, ref: str) -> tuple[str, str]:
             f"the text refers to `{ref}`, " + ("which does not exist" if gone else "which is disabled (always = no)") + (f". `{twin[0]}` has the same name, probably just a wrong reference" if twin else ""))
 
 
+def _no_effect(w: World, c: Item) -> Finding:
+    """Nur ein Verdacht. Ursache ist der Schlüssel wie bei den Funden der KI (Frage B), so bleibt es eine Zeile."""
+    tip = bool(tooltips(c))
+    game = ("Im Grundspiel hat es eine", "It has one in the base game") if c.key in w.before else ("Im Grundspiel ist auch keine zu finden", "None in the base game either") if c.key in w.vanilla else ("Im Grundspiel gibt es das Staatselement nicht", "The civic is not in the base game")
+    return Finding(WIRKUNG, c.key, c.key, ("Ein Tooltip ist da, aber keine Wirkung zu finden. " if tip else "Keine Wirkung zu finden, auch kein Tooltip. ") + game[0]
+                   + ". Geprüft: kein Modifikator, kein Ratsposten, und kein Skript fragt danach, außer für Namen und das Verhalten der KI-Reiche. Die Wirkung kann trotzdem an anderer Stelle stecken, zum Beispiel in einem Event oder einer Technologie",
+                   ("has a tooltip but no effect was found" if tip else "no effect and no tooltip was found") + f". {game[1]}. No modifier, no council position, and no script checks for it. The effect may still be elsewhere, e.g. in an event or a technology", level=MAYBE)
+
+
 def sure(w: World) -> list[Finding]:
     out: list[Finding] = []
     for c in w.items.values():
@@ -170,6 +206,8 @@ def sure(w: World) -> list[Finding]:
             note, english = _wrong_building(w, ref)
             if note:
                 out.append(Finding(GEBAEUDE, c.key, f"gebäude {ref}", note, english))
+        if idle(w, c):
+            out.append(_no_effect(w, c))
     seen: set[tuple] = set()                                 # derselbe Modifikator im Staatselement und im Ratsposten
     return [f for f in out if (f.key, f.cause) not in seen and not seen.add((f.key, f.cause))]
 
@@ -219,9 +257,14 @@ def tell(w: World, c: Item) -> str:
     return "\n".join(out + (["Bedeutung: " + "; ".join(named[:10])] if named else []))
 
 
+def acts(c: Item) -> bool:
+    """Bewirkt der Eintrag selbst etwas?"""
+    return bool(modifiers(c)) or any(k not in NOISE and k not in ("modifier", "swap_type") for k, _ in c.body)
+
+
 def idle(w: World, c: Item) -> bool:
     """Nichts gefunden, was im Spiel etwas bewirkt."""
-    return not (modifiers(c) or w.seats.get(c.key) or w.used.get(c.key) or any(k not in NOISE and k not in ("modifier", "swap_type") for k, _ in c.body))
+    return not (acts(c) or w.seats.get(c.key) or w.used.get(c.key))
 
 
 def excused(w: World, c: Item, letter: str) -> bool:

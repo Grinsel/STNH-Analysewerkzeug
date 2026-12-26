@@ -6,7 +6,7 @@ Ein Bereich ist ein Modul wie traits.py oder civics.py und wird nur in sweep.ARE
   KINDS              Arten der Funde ohne KI, für den Filter
   CHECKS, CONTEXT    Fragen an die lokale KI: Kennbuchstabe -> (Art, Frage, Titel im Bericht), dazu was sie wissen muss
   build(ix, index, game_root) -> World
-  sure(world) -> [Finding]
+  sure(world) -> [Finding]                 was sich ohne KI finden lässt. Finding.level sagt, ob es sicher ist oder nur ein Verdacht
   tell(world, item)  ein Eintrag als Text für die KI. Ändert er sich, wird der Eintrag neu geprüft
   excused(world, item, Kennbuchstabe)      Behauptung der KI, die nachweislich nicht stimmt
 """
@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 import scanner
 
 TEXT = "Text"
+SURE, MAYBE = "sicher", "Verdacht"
 NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
 
 
@@ -58,6 +59,7 @@ class Finding:
     note: str
     english: str = ""                            # für den Bericht
     place: str = ""                              # Datei:Zeile, wenn es nicht im Eintrag selbst steht
+    level: str = SURE                            # MAYBE: ohne KI gefunden, kann aber anders gemeint sein
 
 
 def parse(text: str) -> list[tuple[str, object, int, int]]:
