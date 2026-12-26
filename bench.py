@@ -278,7 +278,8 @@ class Engine:
         for n, (tid, r, ids) in enumerate(todo, 1):
             if self.halt or self.stopped():
                 return
-            rest = f", noch etwa {max(1, round(sum(spent) / len(spent) * (len(todo) - n + 1) / 60))} Minuten" if spent else ""
+            left = max(1, round(sum(spent) / len(spent) * (len(todo) - n + 1) / 60)) if spent else 0
+            rest = "" if not left else ", noch etwa 1 Minute" if left == 1 else f", noch etwa {left} Minuten"
             self.say(f"{model}: Aufgabe {n} von {len(todo)}{rest}. Gespeichert wird nach jeder.")
             extra = fixed | {"seed": options["seed"] + r - 1}
             result = self._analyse(self.cases[ids[0]], model, extra) if ids[0][0] == "a" else self._entries([self.cases[i] for i in ids], model, extra)

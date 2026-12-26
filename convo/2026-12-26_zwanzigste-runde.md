@@ -1,7 +1,7 @@
 # Zwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Aufräumen (G99) ist 1.102.0. Runder Schritt (G104) ist 1.102.1.
+Ergebnis: Aufräumen (G99) ist 1.102.0. Runder Schritt (G104) ist 1.102.1. Komma (G105) ist 1.102.2.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -154,3 +154,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 **G104 · Nächster Schritt bei „Rund“, 1.102.1**
 
 - Dieselbe runde Fläche wie beim orangen Knopf. „Eckig“ und „Klassisch“ bleiben, wie sie waren. Ein Test springt durch alle Schritte und vergleicht die Höhen.
+
+**G105 · Komma in Zahlen, 1.102.2**
+
+- Die gemeinsame Funktion ist `lang.num`. Benchmarks, lesbarer Bericht, Debug-Ordner und „Gleiche Spielstände“ benutzen sie. Die Temperatur im lesbaren Bericht auch.
+- `savediff.py` habe ich gelassen: Die Spielstand-Auswertung ist immer deutsch, egal welche Sprache gewählt ist, und schreibt schon Kommas.
+- „noch etwa 1 Minute“ stimmt jetzt auch auf Englisch und Finnisch.

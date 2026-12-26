@@ -17,7 +17,7 @@ import bench
 import benchcases as bc
 import cases as cs
 import sweep
-from lang import tr
+from lang import num, tr
 
 NAME, VERSION = "stnh-benchmark", 1
 MOST = 1_000_000                                 # Bytes, ein echter Bericht hat rund 30.000
@@ -136,8 +136,8 @@ def readable(d: dict) -> str:
         out.append(line("Überholt und ausgelassen", *d["outdated"]))
     if d["size"] != bc.SMALL:
         out += ["", tr(SKEWED)]
-    size = f"{m['bytes'] / 1e9:.1f} GB" if m["bytes"] else ""
-    out += ["", f"## {tr('Modell')}", "", line("Name", m["name"]), line("Prüfsumme", m["digest"]), line("Größe", size, m["params"], m["quant"]), line("Kontext", o["num_ctx"]), line("Temperatur", o["temperature"]), line("Seed", o["seed"]),
+    size = f"{num(m['bytes'] / 1e9)} GB" if m["bytes"] else ""
+    out += ["", f"## {tr('Modell')}", "", line("Name", m["name"]), line("Prüfsumme", m["digest"]), line("Größe", size, m["params"], m["quant"]), line("Kontext", o["num_ctx"]), line("Temperatur", None if o["temperature"] is None else num(o["temperature"], None)), line("Seed", o["seed"]),
             line("Ollama", d["ollama"]), "", f"## {tr('Rechner')}", "", line("Grafikkarte", *pc["gpu"]), line("Arbeitsspeicher", pc["ram"]), line("Prozessor", pc["cpu"]), line("Betriebssystem", pc["system"]),
             "", f"## {tr('Tempo')}", "", line("Laden", _secs(d["load_s"])), line("Lesen", _secs(sum(t["read_s"] or 0 for t in d["tasks"].values()))), line("Schreiben", _secs(sum(t["write_s"] or 0 for t in d["tasks"].values()))),
             line("Zusammen", _secs(z["secs"])), line("Token/s", f"{z['tps']:.0f}"), line("Im Grafikspeicher", "" if d["gpu"] is None else f"{d['gpu']:.0f} %"),
@@ -148,7 +148,7 @@ def readable(d: dict) -> str:
 
 
 def _secs(v) -> str:
-    return "" if v is None else f"{v:.1f} s"
+    return "" if v is None else f"{num(v)} s"
 
 
 def save(d: dict, file: Path) -> None:

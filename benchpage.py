@@ -13,7 +13,7 @@ import benchcases as bc
 import benchreport as br
 import places
 import report as rp
-from lang import tr
+from lang import num, tr
 
 AUTO = "automatisch"
 HAND = (AUTO, bc.RIGHT, bc.PARTLY, bc.WRONG, bc.GAP)
@@ -29,7 +29,7 @@ KINDS = {"k": "erfunden", "m": "echt", "a": "Analyse"}
 
 
 def lasting(secs: float) -> str:
-    return f"{secs / 60:.1f} min" if secs >= 60 else f"{secs:.0f} s"
+    return f"{num(secs / 60)} min" if secs >= 60 else f"{secs:.0f} s"
 
 
 class Window(tk.Toplevel):
@@ -186,7 +186,7 @@ class Window(tk.Toplevel):
             can = app._abilities.get(name, set())
             fits = bench.suits(name, can, app.cfg.get("vision_model", ""))
             note = "schreibt keine Texte oder ist für Bilder gedacht" if not fits else "kann nicht selbst in den Dateien nachsehen" if can and "tools" not in can else ""
-            self.models.insert("", "end", iid=name, values=("☑" if fits else "☐", name, f"{i['bytes'] / 1e9:.1f} GB", i["quant"], tr(note)))
+            self.models.insert("", "end", iid=name, values=("☑" if fits else "☐", name, f"{num(i['bytes'] / 1e9)} GB", i["quant"], tr(note)))
         if not got:
             self.var_state.set("Es ist kein lokales Modell da. Läuft Ollama?")
         self.estimate()
@@ -350,7 +350,7 @@ class Window(tk.Toplevel):
             self.tree.insert("", "end", iid=i, tags=() if d["done"] else ("open",), values=(
                 d["model"]["name"], tr(d["size"]), tr(f"{z['found']} von {z['faults']}"), tr(f"{z['alarms']} von {z['fine']}"), z["quotes"],
                 (tr(f"{z['right']} von {z['analyses']}") + (f" (+{z['partly']} {tr('teilweise')})" if z["partly"] else "")) if z["analyses"] else "–",
-                f"{z['secs'] / 60:.1f}", f"{z['tps']:.0f}" if z["tps"] else "", f"{d['gpu']:.0f} %" if d.get("gpu") is not None else "", self.card(d), d["mod"], tr(self.state_of(r)), d["when"], tr(OWN if self.own(r) else FOREIGN)))
+                num(z["secs"] / 60), f"{z['tps']:.0f}" if z["tps"] else "", f"{d['gpu']:.0f} %" if d.get("gpu") is not None else "", self.card(d), d["mod"], tr(self.state_of(r)), d["when"], tr(OWN if self.own(r) else FOREIGN)))
         self.tree.selection_set([i for i in chosen if i in self.runs])
 
     @staticmethod

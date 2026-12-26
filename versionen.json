@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.102.2",
+  "datum": "26.12.2026",
+  "de": [
+   "Deutsche und finnische Zahlen mit Komma statt Punkt, auch im Fenster „Benchmarks“ und im lesbaren Bericht"
+  ],
+  "en": [
+   "Numbers follow the chosen language everywhere: a comma in German and Finnish, a point in English"
+  ],
+  "fi": [
+   "Suomen- ja saksankielisissä luvuissa on pilkku pisteen sijaan, myös vertailutesteissä ja luettavassa raportissa"
+  ]
+ },
+ {
   "version": "1.102.1",
   "datum": "26.12.2026",
   "de": [

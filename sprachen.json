@@ -7394,5 +7394,9 @@
  "Direkt mit Claude, ohne lokale KI": {
   "en": "Straight to Claude, without the local AI",
   "fi": "Suoraan Claudelle, ilman paikallista tekoälyä"
+ },
+ "{}: Aufgabe {} von {}, noch etwa 1 Minute. Gespeichert wird nach jeder.": {
+  "en": "{}: task {} of {}, about 1 minute left. Saved after each one.",
+  "fi": "{}: tehtävä {} / {}, jäljellä noin 1 minuutti. Tallennetaan jokaisen jälkeen."
  }
 }

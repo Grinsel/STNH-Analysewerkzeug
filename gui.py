@@ -93,7 +93,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.102.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.102.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1984,14 +1984,14 @@ class App(tk.Tk):
         if not double:
             messagebox.showinfo("Gleiche Spielstände", "Es gibt keine doppelten Kopien. Neue gleiche Spielstände belegen den Platz von selbst nur einmal.", parent=parent)
             return
-        size = f"{sum(p.stat().st_size for _, p in double) / 1_048_576:.1f}".replace(".", ",")
+        size = lang.num(sum(p.stat().st_size for _, p in double) / 1_048_576)
         if not messagebox.askyesno("Gleiche Spielstände", (("1 Kopie hat" if len(double) == 1 else f"{len(double)} Kopien haben") + " denselben Inhalt wie eine andere.\n\n"
                                    f"Zusammenlegen macht {size} MB frei. Jeder Fall behält seinen Spielstand, gelöscht wird ein Inhalt erst mit dem letzten Fall, der ihn braucht."),
                                    default="no", parent=parent):
             return
         n, free = self.files.merge()
         self.activity.note("Fall", f"gleiche Spielstände zusammengelegt: {n}")
-        self.var_info.set(f"{n} von {len(double)} Kopien zusammengelegt, {f'{free / 1_048_576:.1f}'.replace('.', ',')} MB frei."
+        self.var_info.set(f"{n} von {len(double)} Kopien zusammengelegt, {lang.num(free / 1_048_576)} MB frei."
                           + (" Bei den übrigen ging es auf diesem Laufwerk nicht." if n < len(double) else ""))
 
     def sync_files(self, again: list[Path] = ()):

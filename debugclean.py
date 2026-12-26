@@ -71,7 +71,7 @@ def remove(chosen: list[Folder], base: Path, open_id: str = "") -> list[Folder]:
 
 def readable(size: int) -> str:
     if size >= 104_858:
-        return f"{size / 1_048_576:.1f} MB".replace(".", "." if lang.current == "en" else ",")
+        return f"{lang.num(size / 1_048_576)} MB"
     return f"{max(1, round(size / 1024))} KB" if size else "0 KB"
 
 
