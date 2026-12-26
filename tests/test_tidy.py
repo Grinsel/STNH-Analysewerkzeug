@@ -196,6 +196,27 @@ class Rows(AppCase):
         self.assertNotEqual(b.winfo_y(), c.winfo_y())
 
 
+class Stack(AppCase):
+    def test_only_what_grows_gives_way(self):
+        w = tk.Toplevel(self.app)
+        w.geometry("300x400")
+        box = ttk.Frame(w)
+        box.pack(fill="both", expand=True)
+        a, lst, b = ttk.Button(box, text="oben"), tk.Listbox(box, height=10), ttk.Button(box, text="unten")
+        a.pack(anchor="w")
+        lst.pack(fill="both", expand=True)
+        b.pack(fill="x", pady=(6, 0))
+        flow.stack(box, 20)
+        for size in ("300x400", "300x110"):
+            w.geometry(size)
+            for _ in range(4):
+                w.update()
+            self.assertEqual((a.winfo_height(), b.winfo_height()), (a.winfo_reqheight(), b.winfo_reqheight()), size)
+            self.assertLessEqual(b.winfo_y() + b.winfo_height(), box.winfo_height())
+            self.assertGreaterEqual(lst.winfo_height(), 20)
+        self.assertLess(lst.winfo_height(), lst.winfo_reqheight())
+
+
 class InTheTool(AppCase):
     def names(self):
         out = set()
@@ -216,7 +237,7 @@ class InTheTool(AppCase):
                 continue
             p = w.nametowidget(w.winfo_parent())
             if not w.winfo_viewable():                       # ganz ohne Platz zeigt Tk es gar nicht erst
-                if w.winfo_manager() == "pack" and p.winfo_viewable():
+                if w.winfo_manager() in ("pack", "grid") and p.winfo_viewable():
                     bad.append(("ohne Platz", str(w)[-40:]))
                 continue
             if isinstance(p, ttk.Entry) or isinstance(w, ttk.Label) and not str(w.cget("text")).strip():      # Platzhalter in Feldern, leere Zeilen
@@ -236,7 +257,7 @@ class InTheTool(AppCase):
             app.geometry("{}x{}".format(*app.minsize()))
             for tab in app.main.tabs():
                 app.main.select(tab)
-                for _ in range(3):
+                for _ in range(6):                           # Umbrechen ändert Höhen, danach ordnet sich der Rest neu
                     app.update()
                 with self.subTest(form=form, code=code, tab=app.main.tab(tab, "text")):       # alle Reiter ansehen, nicht nur bis zum ersten Fund
                     self.assertEqual(self.tight(), [])
