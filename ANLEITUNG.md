@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.112.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.113.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -587,6 +587,10 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   Kopien aus älteren Versionen legt **💾 Gleiche Spielstände zusammenlegen** (⚙ Einstellungen) nach einer Rückfrage zusammen.
   Hängt der Spielstand schon an einem **gemeldeten** Fall mit Link, erscheint im Bugreport unter den Spielständen **Nicht hochladen, nur verlinken**. Angehakt steht im Beitrag der Link, und die Datei
   kommt nicht ins Paket. Verglichen wird der Inhalt, nicht der Name.
+- **🌐 Fall holen …** (oben in „Meldungen“) öffnet einen Bericht aus dem [Berichte-Repo](https://spock55000.github.io/stnh-reports/) als eigenen Fall: Nummer oder Link eintragen, ansehen, **Fall anlegen**. Titel, Texte, Tags, Version, Karte, Reich, Status und Link kommen mit.
+  - Anhänge und Bilder lädt das Werkzeug erst, wenn du zustimmst. Vorher stehen Name und Größe da. Geladen wird nur von GitHub und nur, was als Bild, Text, Archiv oder Spielstand bekannt ist.
+  - Gibt es zu diesem Bericht schon einen Fall, wird er auf Wunsch **ergänzt**: Er bekommt nur, was ihm fehlt, deine Texte bleiben.
+  - Der Text stammt von anderen. Das steht auch im Fall dabei, damit eine KI ihn nicht für eine Anweisung hält. Gelesen wird nur, geschickt wird nichts.
 - **💬 Vom Entwickler …** (Fehlersuche, neben „Rückfrage an Claude“, oder Rechtsklick in „Meldungen“): Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text hier ein. Speichern geht ohne KI. Der Fall bekommt so einen Verlauf aus Rückfragen und Antworten.
   - **☁ Mit Claude prüfen** schreibt dir eine kurze Erklärung und eine englische Antwort für Discord. Was das Team entscheiden muss, zum Beispiel ab welchem Jahr etwas sinnvoll ist, kennzeichnet Claude als Vorschlag. Die Antwort kannst du ändern.
   - **📋 Antwort kopieren** legt sie in die Zwischenablage, danach gilt die Rückfrage als beantwortet. Von selbst wird nichts verschickt.

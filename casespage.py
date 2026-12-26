@@ -17,6 +17,7 @@ import look
 import modnews
 import report as rp
 import merge
+import pullcase
 import retest
 import suggest
 import tables
@@ -55,6 +56,7 @@ class CasesPage:
         self.var_search.trace_add("write", lambda *_: self.fill())
         self.away_shown = False                              # Archiv bis zum nächsten Start zeigen, auch wenn es sonst ausgeblendet ist
         find.add(ttk.Button(find, text="💡 Neuer Vorschlag", command=app.new_suggestion))
+        find.add(tip(ttk.Button(find, text="🌐 Fall holen …", command=lambda: pullcase.Window(app)), "Einen Fall aus dem Berichte-Repo holen, nur lesend"))
         # Was sich auf markierte Zeilen bezieht. Der Platz bleibt frei, damit die Tabelle nicht springt
         many = self.bar = flow.Flow(page, app.scale)
         many.pack(fill="x", pady=(0, 6))

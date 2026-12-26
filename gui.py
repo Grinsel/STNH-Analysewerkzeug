@@ -96,7 +96,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.112.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.113.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -521,6 +521,7 @@ class App(tk.Tk):
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
         self._gaps_shown = (False, False)                                    # stehen „Kommentar übersetzen“ und „Sprachlücken“ gerade da?
+        self._report = ""                                                    # Bericht im Berichte-Repo, aus dem der Fall stammt (pullcase.py)
         self._dialog: list[dict] = []                                        # Rückfragen der Entwickler (devtalk.py)
         self._typos, self._typos_ok, self._found_typos = [], [], []          # „Meintest du …?“ und was der Tester so lassen will (typos.py)
         self._then = None                                                    # was nach der laufenden Suche von selbst weitergeht: (Fall, Aufruf)
@@ -3535,7 +3536,7 @@ class App(tk.Tk):
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
              "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto, "suggestion": self._to_suggestion, "triage": self._triage,
-             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok), ("dialog", self._dialog)) if v},
+             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok), ("dialog", self._dialog), ("report", self._report)) if v},
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
 
@@ -3627,7 +3628,7 @@ class App(tk.Tk):
         self._stages = d["stages"] if isinstance(d.get("stages"), dict) else {}
         self._typos = [t for t in d.get("typos") or [] if isinstance(t, dict) and t.get("word") and isinstance(t.get("like"), list)]
         self._typos_ok = [str(w) for w in d.get("typos_ok") or []]
-        self._dialog = devtalk.clean(d.get("dialog"))
+        self._dialog, self._report = devtalk.clean(d.get("dialog")), str(d.get("report") or "")
         self.show_typos()
         self._merged, self._merged_into = d.get("merged") or [], d["merged_into"] if isinstance(d.get("merged_into"), dict) else {}
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
@@ -3783,7 +3784,7 @@ class App(tk.Tk):
         self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
         self._to_suggestion, self._triage = "", {}
         self._merged, self._merged_into, self._stages = [], {}, {}
-        self._typos, self._typos_ok, self._dialog = [], [], []
+        self._typos, self._typos_ok, self._dialog, self._report = [], [], [], ""
         self.show_typos()
         self._show_saves()
         self.deps_page.set_events([])

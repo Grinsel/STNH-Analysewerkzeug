@@ -120,6 +120,8 @@ def joined(main: str, data: dict[str, dict], titles: dict[str, str], files, when
             texts[k] = _add(texts.get(k, ""), v)
         d["log_ids"] = {**x.get("log_ids", {}), **d.get("log_ids", {})}
     d["terms"] = ", ".join(dict.fromkeys(t for own in terms for t in own))
+    if source := next((x["report"] for x in data.values() if x.get("report")), ""):
+        d.setdefault("report", source)
     if talk := devtalk.together(*(x.get("dialog") for x in data.values())):
         d["dialog"] = talk
     d["complex"] = any(bool(x.get("complex")) for x in data.values())

@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.113.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neu in „Meldungen“: „🌐 Fall holen …“ öffnet einen Bericht aus dem Berichte-Repo als eigenen Fall, auf Wunsch mit Anhängen. Einen vorhandenen Fall ergänzt es nur, deine Texte bleiben."
+  ],
+  "en": [
+   "New in “Messages”: “🌐 Get case …” opens a report from the reports repo as your own case, with attachments if you like. An existing case is only completed, your texts stay."
+  ],
+  "fi": [
+   "Uutta kohdassa ”Viestit”: ”🌐 Hae tapaus …” avaa raporttivaraston raportin omana tapauksenasi, halutessasi liitteineen. Olemassa olevaa tapausta vain täydennetään, tekstisi säilyvät."
+  ]
+ },
+ {
   "version": "1.112.0",
   "datum": "26.12.2026",
   "de": [

@@ -1,7 +1,7 @@
 # Einundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tests nachgebessert: 1.106.5. Name ARGUS (G114) ist 1.107.0. Archiv (G107) ist 1.108.0. Verweise (G108) ist 1.109.0. Sammelfälle (G109) ist 1.110.0. Rückfragen (G111) ist 1.111.0. Testpläne (G100) ist 1.112.0.
+Ergebnis: Tests nachgebessert: 1.106.5. Name ARGUS (G114) ist 1.107.0. Archiv (G107) ist 1.108.0. Verweise (G108) ist 1.109.0. Sammelfälle (G109) ist 1.110.0. Rückfragen (G111) ist 1.111.0. Testpläne (G100) ist 1.112.0. Fall holen (G112) ist 1.113.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -249,3 +249,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Ein Punkt wird an Plan, Nummer und Titel erkannt. Eigene Punkte und zwei Pläne mit gleich benannten Punkten kommen sich nicht in die Quere.
 - Alles, was ins Internet geht, steht in `online.py`: feste Adresse, nur nach einem Klick, höchstens 20 MB, keine Weiterleitung auf eine andere Seite, als Kennung nur „ARGUS“.
 - Offen heißt: Der Bericht ist nicht geschlossen.
+
+**G112 · Fall aus dem Berichte-Repo holen, 1.113.0**
+
+- „🌐 Fall holen …“ steht oben in „Meldungen“. Echt ausprobiert mit Bericht 22, samt seiner zwei Anhänge. Die Felder in `index.json` heißen noch wie beschrieben.
+- **Status** wird nach `labels.json` übersetzt. „Seen“, „Question“ und „Duplicate“ haben dort kein Gegenstück, sie werden „gemeldet“.
+- **Link:** Steht ein Discord-Link im Bericht, bekommt ihn der Fall, sonst den zu GitHub. „↗ Beitrag“ öffnet jetzt auch den. Der Bericht selbst steht zusätzlich im Feld `report`, daran erkennt das Werkzeug den Fall wieder.
+- **Anhänge** nur von `github.com` und dessen Dateiservern, nur Bilder, Texte, `.zip` und `.sav`, höchstens 100 MB je Datei und 300 MB zusammen. Alles andere wird genannt, nicht geladen. Dateinamen werden bereinigt.
+- **Vorhandener Fall:** Nur leere Felder werden gefüllt. Der Status bleibt, wie er ist.
+- Vorschläge holt der Knopf nicht, er sagt es dann. Testpläne gehören in das Fenster „Testplan“, auch das steht dort.

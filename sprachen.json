@@ -7946,5 +7946,101 @@
  "Die Seite hat etwas geschickt, das sich nicht lesen lässt.": {
   "en": "The page sent something that cannot be read.",
   "fi": "Sivu lähetti jotain, mitä ei voi lukea."
+ },
+ "Einen Fall aus dem Berichte-Repo holen, nur lesend": {
+  "en": "Get a case from the reports repo, read only",
+  "fi": "Hae tapaus raporttivarastosta, vain luku"
+ },
+ "🌐 Fall holen …": {
+  "en": "🌐 Get case …",
+  "fi": "🌐 Hae tapaus …"
+ },
+ "Fall aus dem Berichte-Repo holen": {
+  "en": "Get a case from the reports repo",
+  "fi": "Hae tapaus raporttivarastosta"
+ },
+ "Nummer oder Link des Berichts:": {
+  "en": "Number or link of the report:",
+  "fi": "Raportin numero tai linkki:"
+ },
+ "🌐 Suchen": {
+  "en": "🌐 Search",
+  "fi": "🌐 Hae"
+ },
+ "Gelesen wird nur die öffentliche Seite des Berichte-Repos, ohne Anmeldung.": {
+  "en": "Only the public page of the reports repo is read, without signing in.",
+  "fi": "Vain raporttivaraston julkista sivua luetaan, ilman kirjautumista."
+ },
+ "Fall anlegen": {
+  "en": "Create case",
+  "fi": "Luo tapaus"
+ },
+ "Fall ergänzen": {
+  "en": "Complete case",
+  "fi": "Täydennä tapaus"
+ },
+ "Das ist keine Nummer und kein Link zu einem Bericht. Beispiel: 22": {
+  "en": "That is neither a number nor a link to a report. Example: 22",
+  "fi": "Tämä ei ole numero eikä raportin linkki. Esimerkki: 22"
+ },
+ "Einen Bericht mit der Nummer {} gibt es dort nicht.": {
+  "en": "There is no report with the number {} there.",
+  "fi": "Siellä ei ole raporttia numerolla {}."
+ },
+ "Das ist ein Testplan. Er lässt sich im Fenster „Testplan“ holen.": {
+  "en": "That is a test plan. You can get it in the window “Test plan”.",
+  "fi": "Se on testisuunnitelma. Sen voi hakea ikkunassa ”Testisuunnitelma”."
+ },
+ "Das ist ein Vorschlag und kein Fehlerbericht.": {
+  "en": "That is a suggestion and not a bug report.",
+  "fi": "Se on ehdotus eikä virheraportti."
+ },
+ "Größe unbekannt": {
+  "en": "size unknown",
+  "fi": "koko tuntematon"
+ },
+ "Bleibt draußen, weil Art oder Adresse unbekannt sind:": {
+  "en": "Left out because type or address are unknown:",
+  "fi": "Jätetään pois, koska laji tai osoite on tuntematon:"
+ },
+ "Dazu gibt es schon einen Fall: „{}“. Er bekommt nur, was ihm fehlt. Deine Texte bleiben.": {
+  "en": "There already is a case for this: “{}”. It only gets what is missing. Your texts stay.",
+  "fi": "Tästä on jo tapaus: ”{}”. Se saa vain puuttuvat tiedot. Tekstisi säilyvät."
+ },
+ "Der Text stammt von anderen. Bitte vor dem Übernehmen ansehen.": {
+  "en": "The text was written by others. Please read it before you take it over.",
+  "fi": "Teksti on muiden kirjoittama. Lue se ennen käyttöönottoa."
+ },
+ "Zu diesem Bericht gibt es schon einen Fall:\n\n• {}\n\nFehlende Angaben und Anhänge ergänzen? Deine Texte ändern sich nicht.": {
+  "en": "There already is a case for this report:\n\n• {}\n\nAdd missing details and attachments? Your texts do not change.",
+  "fi": "Tästä raportista on jo tapaus:\n\n• {}\n\nLisätäänkö puuttuvat tiedot ja liitteet? Tekstisi eivät muutu."
+ },
+ "Anhänge laden": {
+  "en": "Load attachments",
+  "fi": "Lataa liitteet"
+ },
+ "Diese Anhänge von GitHub laden?\n\n{}\n\nBei „Nein“ kommt der Fall ohne sie.": {
+  "en": "Load these attachments from GitHub?\n\n{}\n\nWith “No” the case comes without them.",
+  "fi": "Ladataanko nämä liitteet GitHubista?\n\n{}\n\nJos vastaat ”Ei”, tapaus tulee ilman niitä."
+ },
+ "Lade die Anhänge …": {
+  "en": "Loading the attachments …",
+  "fi": "Ladataan liitteitä …"
+ },
+ "Fall ergänzt, neue Angaben: {}.": {
+  "en": "Case completed, new details: {}.",
+  "fi": "Tapaus täydennetty, uusia tietoja: {}."
+ },
+ "Fall aus dem Berichte-Repo angelegt und geöffnet.": {
+  "en": "Case from the reports repo created and opened.",
+  "fi": "Raporttivaraston tapaus luotu ja avattu."
+ },
+ "Fall ergänzt, neue Angaben: {}. Nicht geladen: {}": {
+  "en": "Case completed, new details: {}. Not loaded: {}",
+  "fi": "Tapaus täydennetty, uusia tietoja: {}. Ei ladattu: {}"
+ },
+ "Fall aus dem Berichte-Repo angelegt und geöffnet. Nicht geladen: {}": {
+  "en": "Case from the reports repo created and opened. Not loaded: {}",
+  "fi": "Raporttivaraston tapaus luotu ja avattu. Ei ladattu: {}"
  }
 }
