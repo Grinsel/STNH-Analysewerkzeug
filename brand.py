@@ -6,7 +6,7 @@ Name und Zeichen des Werkzeugs. Nur was man sieht: Ordner, Einstellungen, Fälle
             Vergrößerung groß, und sie werden unscharf
   small     Bild für Kopfzeile und Einstellungen, in der nächsten vorhandenen Größe
   shortcut  Verknüpfung auf dem Desktop, nur auf Knopfdruck
-  About     Fenster „Über ARGUS“ mit den Langformen
+  about     Langformen und Gruß, unter ⚙ Einstellungen
 Fehlt eine Bilddatei, bleibt das Zeichen von Python. Das Werkzeug startet trotzdem.
 """
 from __future__ import annotations
@@ -192,19 +192,12 @@ def shortcut(which: str) -> str:
 # Über ARGUS
 # --------------------------------------------------------------------------
 
-class About(tk.Toplevel):
-    def __init__(self, app, parent=None):
-        super().__init__(parent or app)
-        self.title("Über ARGUS")
-        self.transient(parent or app)
-        self.resizable(False, False)
-        f = ttk.Frame(self, padding=(20, 16))
-        f.pack(fill="both", expand=True)
-        for n, (name, words, what) in enumerate(LONG):
-            img = small(app, chosen(app.cfg) if n == 0 else "midas", round(48 * app.scale)) if n < 2 else None
-            ttk.Label(f, **({"image": img} if img else {})).grid(row=2 * n, column=0, rowspan=2, padx=(0, 14), pady=(0, 12))
-            ttk.Label(f, text=name, style="Head.TLabel").grid(row=2 * n, column=1, sticky="sw")
-            ttk.Label(f, text=f"{words}  ·  {tr(what)}").grid(row=2 * n + 1, column=1, sticky="nw", pady=(0, 12))
-        ttk.Button(f, text="Schließen", style="Accent.TButton", command=self.destroy).grid(row=2 * len(LONG), column=1, sticky="e")
-        self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+def about(parent, app) -> None:
+    """Langformen und Gruß, für die Einstellungen."""
+    f = ttk.Frame(parent)
+    f.pack(fill="x", pady=(4, 0))
+    for n, (name, words, what) in enumerate(LONG):
+        img = small(app, chosen(app.cfg) if n == 0 else "midas", round(48 * app.scale)) if n < 2 else None
+        ttk.Label(f, **({"image": img} if img else {})).grid(row=2 * n, column=0, rowspan=2, padx=(0, 14), pady=(0, 12))
+        ttk.Label(f, text=name, style="Head.TLabel").grid(row=2 * n, column=1, sticky="sw")
+        ttk.Label(f, text=f"{words}  ·  {tr(what)}").grid(row=2 * n + 1, column=1, sticky="nw", pady=(0, 12))

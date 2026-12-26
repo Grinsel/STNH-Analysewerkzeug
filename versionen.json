@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.117.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Die Einstellungen sind jetzt in Bereiche sortiert: links wählen, rechts steht nur, was dazugehört. Kein Punkt fällt weg, alles Eingestellte gilt weiter."
+  ],
+  "en": [
+   "The settings are now sorted into sections: choose on the left, on the right you only see what belongs to it. Nothing was removed and all your settings still apply."
+  ],
+  "fi": [
+   "Asetukset on nyt jaettu osioihin: valitse vasemmalta, oikealla näkyy vain siihen kuuluva. Mitään ei poistettu, ja kaikki asetuksesi ovat voimassa."
+  ]
+ },
+ {
   "version": "1.116.0",
   "datum": "27.12.2026",
   "de": [

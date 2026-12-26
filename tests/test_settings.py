@@ -3,11 +3,14 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from tkinter import ttk
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import gui  # noqa: E402
+import look  # noqa: E402
 import settings  # noqa: E402
+from appcase import AppCase  # noqa: E402
 
 
 class Folders(unittest.TestCase):
@@ -22,6 +25,70 @@ class Folders(unittest.TestCase):
 
     def test_every_folder_has_a_default(self):
         self.assertEqual([key for _, key, _ in settings.FOLDERS if key not in gui.DEFAULTS], [])
+
+
+class InTheTool(AppCase):
+    def window(self, page=""):
+        self.app.deiconify()                                                    # zu einem unsichtbaren Hauptfenster gehört auch kein sichtbares
+        self.app.show_settings(page)
+        w = self.app._settings
+        self.app.update()
+        return w
+
+    def test_only_one_section_at_a_time_and_the_size_stays(self):
+        w = self.window("general")
+        size = w.winfo_width(), w.winfo_height()
+        for i, key in enumerate(settings.PAGES):
+            w.nav.selection_clear(0, "end")
+            w.nav.selection_set(i)
+            w.nav.event_generate("<<ListboxSelect>>")
+            self.app.update()
+            self.assertEqual([k for k, p in w.pages.items() if p.winfo_manager()], [key])
+            self.assertEqual((w.winfo_width(), w.winfo_height()), size, key)
+        w.close()
+        self.assertEqual(gui.load_config()["settings_page"], "about")
+        self.assertEqual(self.window().now, "about")                            # beim nächsten Mal wieder dort
+
+    def test_nothing_is_cut_off(self):
+        for form, code in ((look.ROUND, "de"), (look.CLASSIC, "fi"), (look.SQUARE, "en")):
+            self.app.set_theme(form=form)
+            self.app.set_language(code)
+            w = self.window()
+            for key in settings.PAGES:
+                w.open(key)
+                self.app.update()
+                bad = [str(x) for x in self.app._widgets(w.pages[key]) if x.winfo_viewable() and not isinstance(x, ttk.Entry)
+                       and (x.winfo_width() < x.winfo_reqwidth() - 2 or x.winfo_height() < x.winfo_reqheight() - 2)]
+                self.assertEqual(bad, [], (form, code, key))
+        self.app.set_language("de")
+
+    def test_every_option_of_before_is_still_there(self):
+        w = self.window()
+        for name in ("picker", "cmb", "cmb_form", "btn_icons", "btn_link", "cmb_edition", "var_look", "var_costs", "var_after", "var_spell", "var_tags", "cmb_archive"):
+            self.assertTrue(hasattr(w, name), name)
+        self.assertEqual(set(w.rows), {key for _, key, _ in settings.FOLDERS})
+        texts = [str(x.cget("text")) for x in self.app._widgets(w) if isinstance(x, ttk.Button)]
+        for name in ("Absturzbericht", "Debug-Ordner aufräumen", "Gleiche Spielstände", "was ist neu"):
+            self.assertTrue(any(name in t for t in texts), name)
+        w.var_after.set(False)
+        w.close()
+
+    def test_missing_folder_shows_in_the_list_and_what_was_typed_counts(self):
+        w = self.window("folders")
+        self.assertIn("⚠", w.nav.get(list(settings.PAGES).index("folders")))    # die Ordner der Tests gibt es nicht alle
+        for var, _, sub in w.rows.values():
+            d = self.app.CASES.parent / f"gut_{len(sub)}" / (sub or "x")
+            d.mkdir(parents=True, exist_ok=True)
+            var.set(str(d.parent))
+        w.open("ai")                                                            # Verlassen übernimmt das Getippte
+        self.assertNotIn("⚠", w.nav.get(list(settings.PAGES).index("folders")))
+        self.assertEqual(self.app.cfg["log_dir"], w.rows["log_dir"][0].get())
+        w.close()
+
+    def test_click_on_the_mod_folder_opens_the_right_section(self):
+        self.app.lbl_mod.event_generate("<Button-1>")
+        self.assertEqual(self.app._settings.now, "folders")
+        self.app._settings.close()
 
 
 if __name__ == "__main__":

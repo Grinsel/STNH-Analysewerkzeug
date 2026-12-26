@@ -1,7 +1,7 @@
 # Zweiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Titelleisten und Punkte (G119) ist 1.114.1. Verlauf (G118) ist 1.115.0. Icons (G116) ist 1.116.0.
+Ergebnis: Titelleisten und Punkte (G119) ist 1.114.1. Verlauf (G118) ist 1.115.0. Icons (G116) ist 1.116.0. Einstellungen (G117) ist 1.117.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -162,3 +162,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - In den Einstellungen steht nach einem Wechsel, dass ein Neustart hilft, falls die Taskleiste das alte Bild festhält.
 - Die alten Bilder (`-klein.png` und die großen `.png`) sind weg, dafür liegen in `icons` die neuen.
 - **Ob es wirklich scharf ist, bitte ansehen.** Das Werkzeug meldet sich bei Windows wie bisher mit der Vergrößerung des Hauptmonitors an. Auf einem anderen Bildschirm mit eigener Vergrößerung rechnet Windows das ganze Fenster um, auch das Icon.
+
+**G117 · Einstellungen sortiert, 1.117.0**
+
+- Aufbau und Inhalt wie in deiner Tabelle, das Icon als Bild zum Anklicken. Links geht es auch mit den Pfeiltasten, danach mit Tab in den Bereich.
+- Das Fenster ist so groß wie der größte Bereich und bleibt beim Wechseln gleich. Den letzten Bereich merkt es sich (`settings_page`).
+- Fehlt ein Ordner, steht ⚠ hinter „Ordner“. Ein Klick auf den Mod-Ordner oben links öffnet gleich diesen Bereich. Andere Stellen nennen die Einstellungen nur im Text, dort gibt es nichts zu klicken.
+- **Statt der Schalter** aus dem Bild stehen rechts die gewohnten Haken. Schalter kennt Tk nicht, sie müssten eigens gemalt werden. Möchtest du sie trotzdem, sag Bescheid.
+- „Über ARGUS“ ist kein eigenes Fenster mehr, sondern der letzte Bereich.
+- Was gerade in einem Feld getippt ist, gilt auch, wenn man den Bereich wechselt.

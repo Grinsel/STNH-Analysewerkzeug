@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.116.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.117.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -11,7 +11,7 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
 ---
 
 Das Werkzeug heißt **A.R.G.U.S.** (Automated Report Generator & Unified Scanner), seine Großprüfung **MIDAS** (Mod Issue Detection & Analysis System). Ordner, Einstellungen, Fälle und Startdatei heißen weiter wie bisher.
-Unter **⚙ Einstellungen** wählst du das **Icon** (Fadenkreuz oder Ring). **🔗 Verknüpfung auf dem Desktop anlegen** legt eine mit diesem Icon an, sie startet dasselbe wie `Starten.bat`. Wechselst du später das Icon, bekommt die Verknüpfung es mit.
+Unter **⚙ Einstellungen → Aussehen** wählst du das **Icon** (Fadenkreuz oder Ring). **🔗 Verknüpfung anlegen** legt eine auf dem Desktop mit diesem Icon an, sie startet dasselbe wie `Starten.bat`. Wechselst du später das Icon, bekommt die Verknüpfung es mit.
 
 ## 1. Start
 
@@ -19,7 +19,8 @@ Unter **⚙ Einstellungen** wählst du das **Icon** (Fadenkreuz oder Ring). **�
 - Knopf nur mit Symbol? Maus kurz darauf stehen lassen, dann steht da, was er tut.
 - **Obere Reihe**: links der Ordner der Mod (Maus darauf: ganzer Pfad), rechts lokales Modell, **📊 Benchmarks**, **Stufe**, **✅ Testplan**, **⚙ Einstellungen** und die Versionsnummer.
   Wird es eng, bricht jede Reihe mit Knöpfen um. Es fehlt nie etwas.
-- **⚙ Einstellungen** oben rechts, in jeder Stufe: Sprache, Farbe, Form und Ordner (Mod, Stellaris, Logs, Spielstände). ✓ = gefunden.
+- **⚙ Einstellungen** oben rechts, in jeder Stufe. Links wählst du den Bereich: **Allgemein** (Sprache, Fassung der Mod, Rechtschreibung, Übersicht nach dem Spielen), **Aussehen** (Farbe, Form, Icon, Verknüpfung), **Ordner** (Mod, Stellaris, Logs, Spielstände; ✓ = gefunden), **KI**, **Meldungen** (Archiv, Tags), **Wartung** und **Über ARGUS**.
+  Alles wirkt sofort. Steht ⚠ hinter „Ordner“, wurde einer nicht gefunden. Ein Klick auf den Mod-Ordner oben links öffnet gleich diesen Bereich.
 - **Farbe und Form** (unter ⚙), beides wirkt sofort und lässt sich frei kombinieren. Farben: Hell, Hellgrau, Grau, Schwarz, Dunkelblau, **Sternentag** und **Sternennacht**. Formen: **Klassisch** (wie früher), **Eckig** und **Rund**, die beiden mit Kopfzeile,
   orangem Knopf für das Wichtigste und dem Status in „Meldungen“ als farbigem Schild.
 - **Fassung der Mod** (auch unter ⚙): **Beta** oder **öffentliche Fassung** aus dem Steam-Workshop. Beim Umschalten liest das Werkzeug alles

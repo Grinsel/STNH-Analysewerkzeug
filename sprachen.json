@@ -4095,10 +4095,6 @@
   "en": "{} debug folders moved to the recycle bin. {} could not be deleted.",
   "fi": "{} debug-kansiota siirretty roskakoriin. {} ei voitu poistaa."
  },
- "Lokale KI darf selbst in Mod, Stellaris und Fallordner nachsehen (nur lesen)": {
-  "en": "Local AI may look things up in the mod, Stellaris and the case folder itself (read only)",
-  "fi": "Paikallinen tekoäly saa itse katsoa modista, Stellariksesta ja tapauskansiosta (vain luku)"
- },
  "Lesen darf sie auch Mod, Stellaris und Fallordner.": {
   "en": "It may also read mod, Stellaris and case folder.",
   "fi": "Se saa myös lukea modia, Stellarista ja tapauskansiota."
@@ -4602,10 +4598,6 @@
  "Nicht mehr fragen (ändern unter ⚙ Einstellungen)": {
   "en": "Do not ask again (change under ⚙ Settings)",
   "fi": "Älä kysy enää (muuta kohdassa ⚙ Asetukset)"
- },
- "Vor jeder Anfrage an Claude fragen, sie kostet Kontingent": {
-  "en": "Ask before every request to Claude, it uses up your quota",
-  "fi": "Kysy ennen jokaista pyyntöä Claudelle, se kuluttaa kiintiötä"
  },
  "Nicht gestartet, Claude wurde nicht gefragt.": {
   "en": "Not started, Claude was not asked.",
@@ -5174,10 +5166,6 @@
  "Neu im error.log:": {
   "en": "New in error.log:",
   "fi": "Uutta tiedostossa error.log:"
- },
- "Nach dem Beenden von Stellaris eine Übersicht zeigen": {
-  "en": "Show an overview after closing Stellaris",
-  "fi": "Näytä yhteenveto Stellariksen sulkemisen jälkeen"
  },
  "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor": {
   "en": "Show this text in its own window, for example on the second monitor",
@@ -6531,10 +6519,6 @@
   "en": "similar",
   "fi": "samankaltainen"
  },
- "Unbekannte Wörter in Titel, Beschreibung und Bugreport unterstreichen (Rechtsklick zeigt Vorschläge)": {
-  "en": "Underline unknown words in title, description and bug report (right-click shows suggestions)",
-  "fi": "Alleviivaa tuntemattomat sanat otsikossa, kuvauksessa ja virheraportissa (hiiren oikea painike näyttää ehdotukset)"
- },
  "Das geht hier nicht: Windows hat kein deutsches Wörterbuch (Windows-Einstellungen, Sprache, Deutsch, Rechtschreibprüfung).": {
   "en": "Not possible here: Windows has no German dictionary (Windows settings, language, German, spell checking).",
   "fi": "Ei onnistu täällä: Windowsissa ei ole saksan sanakirjaa (Windowsin asetukset, kieli, saksa, oikeinkirjoitus)."
@@ -6638,10 +6622,6 @@
  "{} Fälle geändert.": {
   "en": "{} cases changed.",
   "fi": "{} tapausta muutettu."
- },
- "Tags im Bug-Forum, mit Komma getrennt:": {
-  "en": "Tags in the bug forum, separated by commas:",
-  "fi": "Virhefoorumin tunnisteet pilkuilla erotettuina:"
  },
  "Standard": {
   "en": "Default",
@@ -7579,17 +7559,9 @@
   "en": "Ring",
   "fi": "Rengas"
  },
- "ℹ Über ARGUS": {
-  "en": "ℹ About ARGUS",
-  "fi": "ℹ Tietoja ARGUKSESTA"
- },
  "Über ARGUS": {
   "en": "About ARGUS",
   "fi": "Tietoja ARGUKSESTA"
- },
- "🔗 Verknüpfung auf dem Desktop anlegen": {
-  "en": "🔗 Create desktop shortcut",
-  "fi": "🔗 Luo pikakuvake työpöydälle"
  },
  "Verknüpfung wird angelegt …": {
   "en": "Creating shortcut …",
@@ -7626,10 +7598,6 @@
  "Archiv wieder ausblenden": {
   "en": "Hide the archive again",
   "fi": "Piilota arkisto taas"
- },
- "Archivierte Fälle in „Meldungen“:": {
-  "en": "Archived cases in “Messages”:",
-  "fi": "Arkistoidut tapaukset kohdassa ”Viestit”:"
  },
  "ausblenden": {
   "en": "hide",
@@ -8126,5 +8094,117 @@
  "Zeigt die Taskleiste noch das alte Icon, hilft ein Neustart des Werkzeugs.": {
   "en": "If the taskbar still shows the old icon, restart the tool.",
   "fi": "Jos tehtäväpalkki näyttää vielä vanhan kuvakkeen, käynnistä työkalu uudelleen."
+ },
+ "Bereich": {
+  "en": "Section",
+  "fi": "Osio"
+ },
+ "Allgemein": {
+  "en": "General",
+  "fi": "Yleiset"
+ },
+ "Aussehen": {
+  "en": "Appearance",
+  "fi": "Ulkoasu"
+ },
+ "Wartung": {
+  "en": "Maintenance",
+  "fi": "Ylläpito"
+ },
+ "Gilt für das Werkzeug. Berichte fürs Forum bleiben englisch.": {
+  "en": "For the tool. Reports for the forum stay English.",
+  "fi": "Koskee työkalua. Foorumin raportit pysyvät englanninkielisinä."
+ },
+ "Welche du gerade spielst und prüfst": {
+  "en": "The one you are playing and checking",
+  "fi": "Se, jota pelaat ja tarkistat"
+ },
+ "Unbekannte Wörter unterstreichen": {
+  "en": "Underline unknown words",
+  "fi": "Alleviivaa tuntemattomat sanat"
+ },
+ "In Titel, Beschreibung und Bugreport. Rechtsklick zeigt Vorschläge.": {
+  "en": "In title, description and bug report. Right-click shows suggestions.",
+  "fi": "Otsikossa, kuvauksessa ja virheraportissa. Hiiren oikea painike näyttää ehdotukset."
+ },
+ "Übersicht nach dem Spielen": {
+  "en": "Overview after playing",
+  "fi": "Yhteenveto pelaamisen jälkeen"
+ },
+ "Zeigt nach dem Beenden von Stellaris, was die Partie hinterlassen hat.": {
+  "en": "After Stellaris closes, shows what the game left behind.",
+  "fi": "Näyttää Stellariksen sulkemisen jälkeen, mitä pelistä jäi."
+ },
+ "Gilt für Fenster, Taskleiste und Kopfzeile": {
+  "en": "For windows, taskbar and header",
+  "fi": "Koskee ikkunoita, tehtäväpalkkia ja otsikkoa"
+ },
+ "Desktop": {
+  "en": "Desktop",
+  "fi": "Työpöytä"
+ },
+ "Verknüpfung mit dem gewählten Icon. Sie startet dasselbe wie Starten.bat.": {
+  "en": "Shortcut with the chosen icon. It starts the same as Starten.bat.",
+  "fi": "Pikakuvake valitulla kuvakkeella. Se käynnistää saman kuin Starten.bat."
+ },
+ "🔗 Verknüpfung anlegen": {
+  "en": "🔗 Create shortcut",
+  "fi": "🔗 Luo pikakuvake"
+ },
+ "Lokale KI darf selbst nachsehen": {
+  "en": "Local AI may look things up itself",
+  "fi": "Paikallinen tekoäly saa itse katsoa tietoja"
+ },
+ "In Mod, Stellaris und Fallordner. Sie liest nur.": {
+  "en": "In mod, Stellaris and case folder. It only reads.",
+  "fi": "Modissa, Stellariksessa ja tapauskansiossa. Se vain lukee."
+ },
+ "Vor jeder Anfrage an Claude fragen": {
+  "en": "Ask before every request to Claude",
+  "fi": "Kysy ennen jokaista pyyntöä Claudelle"
+ },
+ "Jede Anfrage kostet Kontingent.": {
+  "en": "Every request costs quota.",
+  "fi": "Jokainen pyyntö kuluttaa kiintiötä."
+ },
+ "Archivierte Fälle in „Meldungen“": {
+  "en": "Archived cases in “Messages”",
+  "fi": "Arkistoidut tapaukset kohdassa ”Viestit”"
+ },
+ "Ausgeblendet nennt ein Knopf über der Tabelle ihre Zahl und zeigt sie.": {
+  "en": "When hidden, a button above the table gives their number and shows them.",
+  "fi": "Piilotettuina taulukon yläpuolinen painike kertoo niiden määrän ja näyttää ne."
+ },
+ "Tags im Bug-Forum": {
+  "en": "Tags in the bug forum",
+  "fi": "Virhefoorumin tunnisteet"
+ },
+ "Mit Komma getrennt. Schon vergebene Tags in deinen Fällen bleiben.": {
+  "en": "Separated by commas. Tags already given in your cases stay.",
+  "fi": "Pilkuilla erotettuna. Tapauksissasi jo olevat tunnisteet säilyvät."
+ },
+ "Für Fehler im Werkzeug selbst. Du kannst ihn kopieren und schicken.": {
+  "en": "For errors in the tool itself. You can copy and send it.",
+  "fi": "Työkalun omia virheitä varten. Voit kopioida ja lähettää sen."
+ },
+ "Debug-Ordner": {
+  "en": "Debug folder",
+  "fi": "Virheenkorjauskansio"
+ },
+ "Alte Protokolle löschen, nach einer Vorschau.": {
+  "en": "Delete old logs, after a preview.",
+  "fi": "Poista vanhat lokit esikatselun jälkeen."
+ },
+ "Gleiche Spielstände belegen danach nur einmal Platz. Kein Fall verliert etwas.": {
+  "en": "Identical saves then take up space only once. No case loses anything.",
+  "fi": "Samat tallennukset vievät sitten tilaa vain kerran. Mikään tapaus ei menetä mitään."
+ },
+ "Version": {
+  "en": "Version",
+  "fi": "Versio"
+ },
+ "Was in jeder Version dazugekommen ist": {
+  "en": "What was added in each version",
+  "fi": "Mitä kussakin versiossa on lisätty"
  }
 }

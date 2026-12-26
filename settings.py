@@ -1,4 +1,4 @@
-"""Fenster „Einstellungen“ (⚙): Sprache, Farbe, Form und Ordner an einer Stelle, in allen Stufen dasselbe."""
+"""Fenster „Einstellungen“ (⚙): links Bereiche, rechts was dazugehört, in allen Stufen dasselbe."""
 from __future__ import annotations
 
 import subprocess
@@ -31,118 +31,199 @@ def folder_ok(path: str, sub: str = "") -> bool:
     return bool(path.strip()) and (Path(path) / sub).is_dir()
 
 
+# Bereiche, links in dieser Reihenfolge
+PAGES = {"general": "Allgemein", "look": "Aussehen", "folders": "Ordner", "ai": "KI", "cases": "Meldungen", "care": "Wartung", "about": "Über ARGUS"}
+
+
 class Settings(tk.Toplevel):
-    def __init__(self, app):
+    """Links die Bereiche, rechts nur das, was dazugehört. Alles wirkt sofort."""
+
+    def __init__(self, app, page: str = ""):
         super().__init__(app)
-        self.app = app
+        self.app, s = app, app.scale
         self.title("Einstellungen")
         self.transient(app)
-        self.resizable(True, False)
-        self.minsize(int(860 * app.scale), 0)
+        self.resizable(False, False)
         places.remember(app, self, "settings")
-        f = ttk.Frame(self, padding=(20, 14))
+        f = ttk.Frame(self, padding=(14, 14))
         f.pack(fill="both", expand=True)
-        f.columnconfigure(1, weight=1)
+        low = ttk.Frame(f)
+        low.pack(side="bottom", fill="x", pady=(12, 0))
+        ttk.Button(low, text="Schließen", style="Accent.TButton", command=self.close).pack(side="right")
+        self.nav = tk.Listbox(f, width=17, height=len(PAGES), relief="flat", highlightthickness=0, borderwidth=0, activestyle="none", exportselection=False, font=("Segoe UI", 12))
+        self.nav.pack(side="left", fill="y", padx=(0, 16))
+        self.nav.log_name = "Bereich"
+        self.nav.bind("<<ListboxSelect>>", lambda e: self.nav.curselection() and self.open(list(PAGES)[self.nav.curselection()[0]]))
+        app.texts_extra.append(self.nav)
+        self.nav.bind("<Destroy>", lambda e: self.nav in app.texts_extra and app.texts_extra.remove(self.nav))
+        self.stage = ttk.Frame(f)
+        self.stage.pack(side="left", fill="both", expand=True)
+        self.stage.grid_rowconfigure(0, weight=1)
+        self.stage.grid_columnconfigure(0, weight=1)
+        self.pages: dict[str, ttk.Frame] = {}
+        self.notes: list[ttk.Label] = []
+        for key, name in PAGES.items():
+            self.pages[key] = ttk.Frame(self.stage)
+            ttk.Label(self.pages[key], text=name, style="Title.TLabel").pack(anchor="w", pady=(0, 6))
+            getattr(self, "_page_" + key)(self.pages[key])
+        self.protocol("WM_DELETE_WINDOW", self.close)
+        self.bind("<Escape>", lambda e: self.close())
+        self.now = ""
+        self.open(page if page in PAGES else app.cfg.get("settings_page") if app.cfg.get("settings_page") in PAGES else "general")
+        app.apply_theme()                                    # ruft auch relabel
+        self.relabel()
+        self.nav.focus_set()
 
-        ttk.Label(f, text="Sprache").grid(row=0, column=0, sticky="w", pady=4, padx=(0, 14))
-        self.picker = lang.Picker(f, app._flags, app.set_language, lambda: app.pal)
-        self.picker.grid(row=0, column=1, sticky="w")
-        ttk.Label(f, text="Farbe").grid(row=1, column=0, sticky="w", pady=4)
-        both = ttk.Frame(f)
-        both.grid(row=1, column=1, sticky="w")
-        self.cmb = ttk.Combobox(both, state="readonly", width=16)
-        self.cmb.pack(side="left")
-        self.cmb.bind("<<ComboboxSelected>>", lambda e: app.set_theme(list(look.THEMES)[self.cmb.current()]))
-        ttk.Label(both, text="Form").pack(side="left", padx=(20, 8))
-        self.cmb_form = ttk.Combobox(both, state="readonly", width=16)
-        self.cmb_form.pack(side="left")
-        self.cmb_form.bind("<<ComboboxSelected>>", lambda e: app.set_theme(form=list(look.FORMS)[self.cmb_form.current()]))
+    # ---------- Bereiche ----------
+    def open(self, key: str):
+        if key != self.now:
+            if self.now:
+                self._leave()
+                self.pages[self.now].grid_remove()
+            self.now = key
+            self.pages[key].grid(row=0, column=0, sticky="nsew")
+            if self.app.cfg.get("settings_page") != key:
+                self.app.set_option("settings_page", key)
+        self.nav.selection_clear(0, "end")
+        self.nav.selection_set(list(PAGES).index(key))
+        self.nav.activate(list(PAGES).index(key))
 
-        ttk.Label(both, text="Icon").pack(side="left", padx=(20, 8))
-        self.lbl_icon = ttk.Label(both)
-        self.lbl_icon.pack(side="left", padx=(0, 6))
-        self.cmb_icon = ttk.Combobox(both, state="readonly", width=12)
-        self.cmb_icon.pack(side="left")
-        self.cmb_icon.bind("<<ComboboxSelected>>", lambda e: (app.set_icon(list(brand.ICONS)[self.cmb_icon.current()]), self.relabel(), self.lbl_link.configure(text="Zeigt die Taskleiste noch das alte Icon, hilft ein Neustart des Werkzeugs.")))
+    def _fit(self):
+        """So groß wie der größte Bereich, dann ändert sich beim Wechseln nichts."""
+        self.stage.grid_propagate(True)
+        for w in self.pages.values():
+            w.grid(row=0, column=0, sticky="nsew")
+        self.update_idletasks()
+        wide, high = max(w.winfo_reqwidth() for w in self.pages.values()), max(w.winfo_reqheight() for w in self.pages.values())
+        for k, w in self.pages.items():
+            if k != self.now:
+                w.grid_remove()
+        self.stage.configure(width=wide, height=high)
+        self.stage.grid_propagate(False)
 
-        ttk.Label(f, text="Fassung der Mod").grid(row=2, column=0, sticky="w", pady=4)
-        self.cmb_edition = ttk.Combobox(f, state="readonly", width=38)
-        self.cmb_edition.grid(row=2, column=1, sticky="w")
-        self.cmb_edition.bind("<<ComboboxSelected>>", lambda e: self._choose_edition())
-        self.lbl_misfit = ttk.Label(f, wraplength=int(800 * app.scale), justify="left")
-        self.lbl_misfit.grid(row=3, column=1, columnspan=3, sticky="w")
+    def item(self, page: ttk.Frame, title: str, note: str = "", under: bool = False) -> ttk.Frame:
+        """Eine Zeile: links Name und Erklärung, rechts (oder darunter) Platz für die Bedienung. Ergebnis: dieser Platz."""
+        s = self.app.scale
+        row = ttk.Frame(page)
+        row.pack(fill="x")
+        ttk.Separator(page).pack(fill="x", pady=(8, 8))
+        words = ttk.Frame(row)
+        place = ttk.Frame(row)
+        if under:
+            words.pack(fill="x")
+            place.pack(fill="x", pady=(4, 0))
+        else:
+            place.pack(side="right", padx=(16, 0))
+            words.pack(side="left", fill="x", expand=True)
+        ttk.Label(words, text=title).pack(anchor="w")
+        lbl = ttk.Label(words, text=note, style="Muted.TLabel", wraplength=int((680 if under else 400) * s), justify="left")
+        if note:
+            lbl.pack(anchor="w")
+        place.note = lbl
+        return place
 
-        ttk.Label(f, text="Ordner", style="Head.TLabel").grid(row=4, column=0, columnspan=4, sticky="w", pady=(16, 2))
-        self.rows: dict[str, tuple[tk.StringVar, ttk.Label, str]] = {}
-        for n, (text, key, sub) in enumerate(FOLDERS, 5):
-            var = {"mod_root": app.var_mod, "game_root": app.var_game}.get(key) or tk.StringVar(self, app.cfg[key])
-            ttk.Label(f, text=text).grid(row=n, column=0, sticky="w", pady=3, padx=(0, 14))
-            e = ttk.Entry(f, textvariable=var)
-            e.grid(row=n, column=1, sticky="ew")
-            for ev in ("<Return>", "<FocusOut>"):
-                e.bind(ev, lambda _, k=key: self.apply(k))
-            tip(ttk.Button(f, text="…", width=3, command=lambda k=key: self.pick(k)), "Ordner wählen").grid(row=n, column=2, padx=6)
-            mark = ttk.Label(f, width=3)
-            mark.grid(row=n, column=3)
-            self.rows[key] = (var, mark, sub)
-        ttk.Label(f, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").grid(
-            row=9, column=1, columnspan=3, sticky="w", pady=(2, 0))
+    def _switch(self, page, title: str, note: str, key: str, default: bool = True, command=None) -> tk.BooleanVar:
+        var = tk.BooleanVar(self, bool(self.app.cfg.get(key, default)))
+        box = ttk.Checkbutton(self.item(page, title, note), variable=var, command=command or (lambda: self.app.set_option(key, bool(var.get()))))
+        box.log_name = title
+        box.pack()
+        return var
 
-        self.var_look = tk.BooleanVar(self, bool(app.cfg.get("local_tools", True)))
-        ttk.Checkbutton(f, text="Lokale KI darf selbst in Mod, Stellaris und Fallordner nachsehen (nur lesen)", variable=self.var_look,
-                        command=lambda: app.set_option("local_tools", bool(self.var_look.get()))).grid(row=10, column=0, columnspan=4, sticky="w", pady=(14, 0))
+    def _box(self, place, width: int, choose) -> ttk.Combobox:
+        box = ttk.Combobox(place, state="readonly", width=width)
+        box.pack()
+        box.bind("<<ComboboxSelected>>", lambda e: choose(box.current()))
+        return box
 
-        self.var_costs = tk.BooleanVar(self, bool(app.cfg.get("ask_costs", True)))
-        ttk.Checkbutton(f, text="Vor jeder Anfrage an Claude fragen, sie kostet Kontingent", variable=self.var_costs,
-                        command=lambda: app.set_option("ask_costs", bool(self.var_costs.get()))).grid(row=11, column=0, columnspan=4, sticky="w", pady=(6, 0))
-
-        self.var_after = tk.BooleanVar(self, bool(app.cfg.get("after_game", True)))
-        ttk.Checkbutton(f, text="Nach dem Beenden von Stellaris eine Übersicht zeigen", variable=self.var_after,
-                        command=lambda: app.set_option("after_game", bool(self.var_after.get()))).grid(row=12, column=0, columnspan=4, sticky="w", pady=(6, 0))
-
-        self.var_spell = tk.BooleanVar(self, bool(app.cfg.get("spell", True)))
-        ttk.Checkbutton(f, text="Unbekannte Wörter in Titel, Beschreibung und Bugreport unterstreichen (Rechtsklick zeigt Vorschläge)", variable=self.var_spell,
-                        command=self._spell).grid(row=13, column=0, columnspan=4, sticky="w", pady=(6, 0))
-        self.lbl_spell = ttk.Label(f, style="Muted.TLabel", wraplength=int(800 * app.scale), justify="left")
-        self.lbl_spell.grid(row=14, column=0, columnspan=4, sticky="w", padx=(22, 0))
+    def _page_general(self, page):
+        app = self.app
+        place = self.item(page, "Sprache", "Gilt für das Werkzeug. Berichte fürs Forum bleiben englisch.")
+        self.picker = lang.Picker(place, app._flags, app.set_language, lambda: app.pal)
+        self.picker.pack()
+        place = self.item(page, "Fassung der Mod", "Welche du gerade spielst und prüfst")
+        self.cmb_edition = self._box(place, 34, lambda i: self._choose_edition())
+        self.lbl_misfit = ttk.Label(page, wraplength=int(680 * app.scale), justify="left")
+        self.lbl_misfit.pack(anchor="w")
+        self.var_spell = self._switch(page, "Unbekannte Wörter unterstreichen", "In Titel, Beschreibung und Bugreport. Rechtsklick zeigt Vorschläge.", "spell", command=self._spell)
+        self.lbl_spell = ttk.Label(page, style="Muted.TLabel", wraplength=int(680 * app.scale), justify="left")
+        self.lbl_spell.pack(anchor="w", pady=(0, 6))
+        self.var_after = self._switch(page, "Übersicht nach dem Spielen", "Zeigt nach dem Beenden von Stellaris, was die Partie hinterlassen hat.", "after_game")
         self._spell_state()
 
-        old = ttk.Frame(f)
-        old.grid(row=15, column=0, columnspan=4, sticky="w", pady=(10, 0))
-        ttk.Label(old, text="Archivierte Fälle in „Meldungen“:").pack(side="left")
-        self.cmb_archive = ttk.Combobox(old, state="readonly", width=18)
-        self.cmb_archive.pack(side="left", padx=6)
-        self.cmb_archive.bind("<<ComboboxSelected>>", lambda e: self._archive())
+    def _page_look(self, page):
+        app = self.app
+        self.cmb = self._box(self.item(page, "Farbe"), 18, lambda i: app.set_theme(list(look.THEMES)[i]))
+        self.cmb_form = self._box(self.item(page, "Form"), 18, lambda i: app.set_theme(form=list(look.FORMS)[i]))
+        place = self.item(page, "Icon", "Gilt für Fenster, Taskleiste und Kopfzeile")
+        self.btn_icons: dict[str, ttk.Button] = {}
+        for which, name in brand.ICONS.items():
+            img = brand.small(app, which, round(64 * app.scale))
+            b = self.btn_icons[which] = ttk.Button(place, text=name, compound="top", command=lambda w=which: self._icon(w), **({"image": img} if img else {}))
+            b.pack(side="left", padx=(6, 0))
+        place = self.item(page, "Desktop", "Verknüpfung mit dem gewählten Icon. Sie startet dasselbe wie Starten.bat.")
+        self.btn_link = ttk.Button(place, text="🔗 Verknüpfung anlegen", command=self._shortcut)
+        if sys.platform == "win32":
+            self.btn_link.pack()
+        self.lbl_link = ttk.Label(page, style="Muted.TLabel", wraplength=int(680 * app.scale), justify="left")
+        self.lbl_link.pack(anchor="w")
 
-        line = ttk.Frame(f)
-        line.grid(row=16, column=0, columnspan=4, sticky="ew", pady=(10, 0))
-        ttk.Label(line, text="Tags im Bug-Forum, mit Komma getrennt:").pack(side="left")
+    def _page_folders(self, page):
+        app = self.app
+        self.rows: dict[str, tuple[tk.StringVar, ttk.Label, str]] = {}
+        for text, key, sub in FOLDERS:
+            var = {"mod_root": app.var_mod, "game_root": app.var_game}.get(key) or tk.StringVar(self, app.cfg[key])
+            place = self.item(page, text, under=True)
+            mark = ttk.Label(place, width=3)
+            mark.pack(side="left")
+            tip(ttk.Button(place, text="…", width=3, command=lambda k=key: self.pick(k)), "Ordner wählen").pack(side="right", padx=(6, 0))
+            e = ttk.Entry(place, textvariable=var, width=70)
+            e.log_name = text
+            e.pack(side="left", fill="x", expand=True)
+            for ev in ("<Return>", "<FocusOut>"):
+                e.bind(ev, lambda _, k=key: self.apply(k))
+            self.rows[key] = (var, mark, sub)
+        ttk.Label(page, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").pack(anchor="w")
+
+    def _page_ai(self, page):
+        self.var_look = self._switch(page, "Lokale KI darf selbst nachsehen", "In Mod, Stellaris und Fallordner. Sie liest nur.", "local_tools")
+        self.var_costs = self._switch(page, "Vor jeder Anfrage an Claude fragen", "Jede Anfrage kostet Kontingent.", "ask_costs")
+
+    def _page_cases(self, page):
+        app = self.app
+        self.cmb_archive = self._box(self.item(page, "Archivierte Fälle in „Meldungen“", "Ausgeblendet nennt ein Knopf über der Tabelle ihre Zahl und zeigt sie."), 18, lambda i: self._archive())
+        place = self.item(page, "Tags im Bug-Forum", "Mit Komma getrennt. Schon vergebene Tags in deinen Fällen bleiben.", under=True)
         self.var_tags = tk.StringVar(self, ", ".join(tags.names(app.cfg)))
-        e = ttk.Entry(line, textvariable=self.var_tags)
-        ttk.Button(line, text="Standard", command=lambda: (self.var_tags.set(", ".join(tags.DEFAULT)), self._tags())).pack(side="right")
-        e.pack(side="left", fill="x", expand=True, padx=6)
+        ttk.Button(place, text="Standard", command=lambda: (self.var_tags.set(", ".join(tags.DEFAULT)), self._tags())).pack(side="right", padx=(6, 0))
+        e = ttk.Entry(place, textvariable=self.var_tags)
+        e.log_name = "Tags im Bug-Forum"
+        e.pack(side="left", fill="x", expand=True)
         for ev in ("<Return>", "<FocusOut>"):
             e.bind(ev, lambda _: self._tags())
 
-        row = ttk.Frame(f)
-        row.grid(row=17, column=0, columnspan=4, sticky="ew", pady=(18, 0))
-        app.version_button(row).pack(side="left")
-        ttk.Button(row, text="🩺 Absturzbericht", command=app.show_crash_report).pack(side="left", padx=8)
-        ttk.Button(row, text="🧹 Debug-Ordner aufräumen", command=lambda: debugclean.Window(app)).pack(side="left")
-        ttk.Button(row, text="💾 Gleiche Spielstände zusammenlegen", command=app.merge_saves).pack(side="left", padx=8)
-        ttk.Button(row, text="Schließen", style="Accent.TButton", command=self.close).pack(side="right")
-        more = ttk.Frame(f)
-        more.grid(row=18, column=0, columnspan=4, sticky="ew", pady=(8, 0))
-        self.btn_about = ttk.Button(more, text="ℹ Über ARGUS", command=lambda: brand.About(app, self))
-        self.btn_about.pack(side="left")
-        self.btn_link = ttk.Button(more, text="🔗 Verknüpfung auf dem Desktop anlegen", command=self._shortcut)
-        if sys.platform == "win32":
-            self.btn_link.pack(side="left", padx=8)
-        self.lbl_link = app._wrapped(ttk.Label(more, style="Muted.TLabel"))
-        self.lbl_link.pack(side="left", fill="x", expand=True)
-        self.protocol("WM_DELETE_WINDOW", self.close)
-        self.bind("<Escape>", lambda e: self.close())
+    def _page_care(self, page):
+        app = self.app
+        for title, note, text, command in (("Absturzbericht", "Für Fehler im Werkzeug selbst. Du kannst ihn kopieren und schicken.", "🩺 Absturzbericht", app.show_crash_report),
+                                           ("Debug-Ordner", "Alte Protokolle löschen, nach einer Vorschau.", "🧹 Debug-Ordner aufräumen", lambda: debugclean.Window(app)),
+                                           ("Spielstände", "Gleiche Spielstände belegen danach nur einmal Platz. Kein Fall verliert etwas.", "💾 Gleiche Spielstände zusammenlegen", app.merge_saves)):
+            ttk.Button(self.item(page, title, note), text=text, command=command).pack()
+
+    def _page_about(self, page):
+        app = self.app
+        app.version_button(self.item(page, "Version", "Was in jeder Version dazugekommen ist")).pack()
+        brand.about(page, app)
+
+    def _icon(self, which: str):
+        self.app.set_icon(which)
         self.relabel()
+        self.lbl_link.configure(text="Zeigt die Taskleiste noch das alte Icon, hilft ein Neustart des Werkzeugs.")
+
+    def _leave(self):
+        """Was in einem Feld steht, das den Zeiger noch hat, gilt auch."""
+        if self.now == "folders":
+            for key in self.rows:
+                self.apply(key)
+        elif self.now == "cases":
+            self._tags()
 
     def _archive(self):
         page = self.app.cases_page
@@ -199,16 +280,24 @@ class Settings(tk.Toplevel):
             box.current(list(names).index(self.app.cfg[key]))
         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
         self.cmb_archive.current(self.app.cfg.get("archive") == "show")
-        self.cmb_icon.configure(values=[tr(x) for x in brand.ICONS.values()])
-        self.cmb_icon.current(list(brand.ICONS).index(brand.chosen(self.app.cfg)))
-        self.lbl_icon.configure(image=brand.small(self.app, brand.chosen(self.app.cfg), round(32 * self.app.scale)) or "")
+        for which, b in self.btn_icons.items():
+            b.configure(style="Accent.TButton" if which == brand.chosen(self.app.cfg) else "TButton")
         self.found = [ed for ed in EDITIONS if ed in self.app.editions()]
         self.cmb_edition.configure(values=[tr(EDITIONS[ed]) for ed in self.found])
         self.cmb_edition.set(tr(EDITIONS[self.app.edition]))
         self.lbl_misfit.configure(text=self.app.misfit(), foreground=self.app.pal["warn"])
+        fine = True
         for var, mark, sub in self.rows.values():
             ok = folder_ok(var.get(), sub)
+            fine = fine and ok
             mark.configure(text="✓" if ok else "✗", foreground=self.app.pal["ok" if ok else "bad"])
+        at = list(PAGES).index(self.now)
+        self.nav.delete(0, "end")
+        for key, name in PAGES.items():
+            self.nav.insert("end", f" {tr(name)}" + ("  ⚠" if key == "folders" and not fine else ""))
+        self.nav.selection_set(at)
+        self.nav.activate(at)
+        self._fit()
 
     def _choose_edition(self):
         self.app.set_edition(self.found[self.cmb_edition.current()])

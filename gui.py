@@ -96,7 +96,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.116.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.117.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -865,7 +865,8 @@ class App(tk.Tk):
         self.cmb_model.pack(side="right")
         tip(self.cmb_model, "Lokales Modell")
         ttk.Label(top, text="Modell:").pack(side="right", padx=(far, near))
-        self.lbl_mod = ttk.Label(top)                        # Ordner ändern: ⚙ Einstellungen
+        self.lbl_mod = ttk.Label(top, cursor="hand2")        # Ordner ändern: ⚙ Einstellungen, ein Klick öffnet gleich den Bereich
+        self.lbl_mod.bind("<Button-1>", lambda e: self.show_settings("folders"))
         self.tip_mod = tip(self.lbl_mod, "")._tip             # der ganze Pfad
         self.lbl_mod.pack(side="left", fill="x", expand=True)
         self.var_mod.trace_add("write", lambda *_: self._show_mod())
@@ -1314,11 +1315,14 @@ class App(tk.Tk):
     def version_button(self, parent) -> ttk.Button:
         return ttk.Button(parent, text=f"ℹ Version {VERSION} – was ist neu?", command=self.show_versions)
 
-    def show_settings(self):
+    def show_settings(self, page: str = ""):
+        """page: Bereich, siehe settings.PAGES. Leer = der zuletzt gezeigte."""
         if self._settings and self._settings.winfo_exists():
+            if page:
+                self._settings.open(page)
             self._settings.lift()
             return
-        self._settings = settings.Settings(self)
+        self._settings = settings.Settings(self, page)
         self._dark_titlebar(self._settings)
 
     def _relabel_settings(self):

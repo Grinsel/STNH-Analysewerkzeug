@@ -17,7 +17,6 @@ Aufträge der zweiundzwanzigsten Runde, Einzelheiten in `2026-12-27_zweiundzwanz
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G117 | Einstellungen nach Bereichen sortieren | beauftragt |
 | G120 | Nebenbefund als eigener Fall | beauftragt |
 | G121 | „Meldungen“ sieht selbst nach neuen Fällen | beauftragt |
 | G110 | Aus dem Werkzeug ins Berichte-Repo melden | wartet auf die GitHub-App von Spock |
@@ -197,6 +196,7 @@ Aufträge der zweiundzwanzigsten Runde, Einzelheiten in `2026-12-27_zweiundzwanz
 | G119 | Dunkle Titelleiste in allen Fenstern, Auswahlpunkte richtig herum gefüllt | 1.114.1 |
 | G118 | Verlauf mit dem Entwickler: Art der Nachricht, passender Status, Name im Forum überall | 1.115.0 |
 | G116 | Icons scharf bei jeder Vergrößerung, mit Fadenkreuz in jeder Größe | 1.116.0 |
+| G117 | Einstellungen in Bereiche sortiert, der letzte wird gemerkt | 1.117.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

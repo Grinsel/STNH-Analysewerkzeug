@@ -72,13 +72,13 @@ class InTheTool(AppCase):
         self.assertIn("A.R.G.U.S.", texts)
         self.assertEqual(sum(app.header.type(i) == "image" for i in app.header.find_all()), 1)
         w = settings.Settings(app)
-        w.cmb_icon.current(1)
-        w.cmb_icon.event_generate("<<ComboboxSelected>>")
-        app.update_idletasks()
+        w.open("look")
+        w.btn_icons["ring"].invoke()
         self.assertEqual((app.cfg["icon"], gui.load_config()["icon"]), ("ring", "ring"))
-        self.assertTrue(str(w.lbl_icon.cget("image")))
-        about = brand.About(app, w)
-        self.assertEqual(sum(bool(str(x.cget("image"))) for x in about.winfo_children()[0].winfo_children() if "image" in x.keys()), 2)
+        self.assertEqual([str(b.cget("style")) for b in w.btn_icons.values()], ["TButton", "Accent.TButton"])
+        self.assertTrue(all(str(b.cget("image")) for b in w.btn_icons.values()))
+        words = [str(x.cget("text")) for x in app._widgets(w.pages["about"]) if "text" in x.keys()]
+        self.assertTrue(all(any(long in t for t in words) for _, long, _ in brand.LONG))
         w.close()
 
     def test_header_takes_a_drawn_size(self):
