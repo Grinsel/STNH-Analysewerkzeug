@@ -2939,10 +2939,6 @@
   "en": "all",
   "fi": "kaikki"
  },
- "auch Archiv": {
-  "en": "incl. archive",
-  "fi": "myös arkisto"
- },
  "↗ Beitrag": {
   "en": "↗ Post",
   "fi": "↗ Viesti"
@@ -4244,12 +4240,12 @@
   "fi": "Valmis: {}/{} analysoitu. {} on vielä jäljellä."
  },
  "Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort noch einmal klicken.": {
-  "en": "The remaining ones are selected in “Reports”. Click there again to continue.",
-  "fi": "Loput on valittu kohdassa ”Ilmoitukset”. Jatka napsauttamalla siellä uudelleen."
+  "en": "The remaining ones are selected in “Messages”. Click there again to continue.",
+  "fi": "Loput on valittu kohdassa ”Viestit”. Jatka napsauttamalla siellä uudelleen."
  },
  "Was nicht belegt ist, ist in „Meldungen“ markiert.": {
-  "en": "Anything without evidence is selected in “Reports”.",
-  "fi": "Ne, joille ei löytynyt näyttöä, on valittu kohdassa ”Ilmoitukset”."
+  "en": "Anything without evidence is selected in “Messages”.",
+  "fi": "Ne, joille ei löytynyt näyttöä, on valittu kohdassa ”Viestit”."
  },
  "Keiner der markierten Fälle lässt sich so analysieren: {}.": {
   "en": "None of the selected cases can be analysed this way: {}.",
@@ -4364,8 +4360,8 @@
   "fi": "{} epäiltyä, joista {} on jo ilmoitettu. Valitse useita: Ctrl tai Vaihto + napsautus."
  },
  "{} Entwürfe angelegt. Prüfen: unter „Meldungen“ markiert lassen und „Lokal analysieren“ klicken.": {
-  "en": "{} drafts created. To check them, keep them selected in “Reports” and click “Analyse locally”.",
-  "fi": "{} luonnosta luotu. Tarkista ne: pidä ne valittuina kohdassa ”Ilmoitukset” ja napsauta ”Analysoi paikallisesti”."
+  "en": "{} drafts created. To check them, keep them selected in “Messages” and click “Analyse locally”.",
+  "fi": "{} luonnosta luotu. Tarkista ne: pidä ne valittuina kohdassa ”Viestit” ja napsauta ”Analysoi paikallisesti”."
  },
  "automatisch gefunden": {
   "en": "found automatically",
@@ -4744,8 +4740,8 @@
   "fi": "Samanlaiset viat: 1 epäily."
  },
  "1 Entwurf angelegt. Prüfen: unter „Meldungen“ markiert lassen und „Lokal analysieren“ klicken.": {
-  "en": "1 draft created. To check it: leave it selected under “Reports” and click “Analyse locally”.",
-  "fi": "1 luonnos luotu. Tarkista: jätä se valituksi kohdassa ”Ilmoitukset” ja napsauta ”Analysoi paikallisesti”."
+  "en": "1 draft created. To check it: leave it selected under “Messages” and click “Analyse locally”.",
+  "fi": "1 luonnos luotu. Tarkista: jätä se valituksi kohdassa ”Viestit” ja napsauta ”Analysoi paikallisesti”."
  },
  "Übersprungen wird 1 markierter Fall.": {
   "en": "1 selected case is skipped.",
@@ -5152,12 +5148,12 @@
   "fi": "Mitään ei ole valittu."
  },
  "Entwurf angelegt. Er steht oben in „Meldungen“.": {
-  "en": "Draft created. It is at the top of “Reports”.",
-  "fi": "Luonnos luotu. Se on ylimpänä kohdassa ”Ilmoitukset”."
+  "en": "Draft created. It is at the top of “Messages”.",
+  "fi": "Luonnos luotu. Se on ylimpänä kohdassa ”Viestit”."
  },
  "Entwurf angelegt. Er steht oben in „Meldungen“. Nicht kopiert: {}": {
-  "en": "Draft created. It is at the top of “Reports”. Not copied: {}",
-  "fi": "Luonnos luotu. Se on ylimpänä kohdassa ”Ilmoitukset”. Ei kopioitu: {}"
+  "en": "Draft created. It is at the top of “Messages”. Not copied: {}",
+  "fi": "Luonnos luotu. Se on ylimpänä kohdassa ”Viestit”. Ei kopioitu: {}"
  },
  "Nach dem Spielen: nichts Neues, kein Spielstand und keine Screenshots seit dem Start.": {
   "en": "After playing: nothing new, no savegame and no screenshots since the start.",
@@ -5392,8 +5388,8 @@
   "fi": "Analysoidaanko {} luonnosta peräkkäin?"
  },
  "Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort auf „Vorsortieren …“ klicken, die Wege sind gespeichert.": {
-  "en": "The remaining ones are selected in “Reports”. To continue, click “Presort …” there; the routes are saved.",
-  "fi": "Loput on valittu kohdassa ”Ilmoitukset”. Jatka napsauttamalla siellä ”Esilajittele …”; reitit on tallennettu."
+  "en": "The remaining ones are selected in “Messages”. To continue, click “Presort …” there; the routes are saved.",
+  "fi": "Loput on valittu kohdassa ”Viestit”. Jatka napsauttamalla siellä ”Esilajittele …”; reitit on tallennettu."
  },
  "lokal, Claude bei unklar": {
   "en": "local, Claude if unclear",
@@ -5804,12 +5800,12 @@
   "fi": "{} varmaa riviä, {} epäilyä. Valitse useita: Ctrl tai Shift + napsautus."
  },
  "1 Entwurf angelegt. Er ist in „Meldungen“ markiert.": {
-  "en": "1 draft created. It is selected in “Reports”.",
-  "fi": "1 luonnos luotu. Se on valittu kohdassa ”Ilmoitukset”."
+  "en": "1 draft created. It is selected in “Messages”.",
+  "fi": "1 luonnos luotu. Se on valittu kohdassa ”Viestit”."
  },
  "{} Entwürfe angelegt. Sie sind in „Meldungen“ markiert.": {
-  "en": "{} drafts created. They are selected in “Reports”.",
-  "fi": "{} luonnosta luotu. Ne on valittu kohdassa ”Ilmoitukset”."
+  "en": "{} drafts created. They are selected in “Messages”.",
+  "fi": "{} luonnosta luotu. Ne on valittu kohdassa ”Viestit”."
  },
  "Der Untertitel fehlt, im Spiel steht der rohe Schlüssel {}": {
   "en": "The subtitle is missing, the game shows the raw key {}",
@@ -7618,5 +7614,37 @@
  "bester Beta-Tester 🖖": {
   "en": "best beta tester 🖖",
   "fi": "paras beetatestaaja 🖖"
+ },
+ "{} im Archiv ausgeblendet, zeigen": {
+  "en": "{} hidden in the archive, show",
+  "fi": "{} piilotettu arkistoon, näytä"
+ },
+ "{} Treffer im Archiv zeigen": {
+  "en": "Show {} hits in the archive",
+  "fi": "Näytä {} osumaa arkistossa"
+ },
+ "Archiv wieder ausblenden": {
+  "en": "Hide the archive again",
+  "fi": "Piilota arkisto taas"
+ },
+ "Archivierte Fälle in „Meldungen“:": {
+  "en": "Archived cases in “Messages”:",
+  "fi": "Arkistoidut tapaukset kohdassa ”Viestit”:"
+ },
+ "ausblenden": {
+  "en": "hide",
+  "fi": "piilota"
+ },
+ "immer anzeigen": {
+  "en": "always show",
+  "fi": "näytä aina"
+ },
+ "In „Meldungen“ zeigt ihn der Knopf rechts über der Tabelle.": {
+  "en": "In “Messages” the button at the top right of the table shows it.",
+  "fi": "Kohdassa ”Viestit” sen näyttää taulukon yläpuolella oikealla oleva painike."
+ },
+ "In „Meldungen“ zeigt sie der Knopf rechts über der Tabelle.": {
+  "en": "In “Messages” the button at the top right of the table shows them.",
+  "fi": "Kohdassa ”Viestit” ne näyttää taulukon yläpuolella oikealla oleva painike."
  }
 }

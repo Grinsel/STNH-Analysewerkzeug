@@ -1,7 +1,7 @@
 # Einundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tests nachgebessert: 1.106.5. Name ARGUS (G114) ist 1.107.0.
+Ergebnis: Tests nachgebessert: 1.106.5. Name ARGUS (G114) ist 1.107.0. Archiv (G107) ist 1.108.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -203,3 +203,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Icon:** „Fadenkreuz“ oder „Ring“ mit Vorschau, wirkt sofort und gilt für alle Fenster. Die Großprüfung hat ihr eigenes.
 - **Taskleiste:** Das Werkzeug meldet sich bei Windows mit eigener Kennung an (`STNH.ARGUS`). Mit eigenen Augen gesehen habe ich es nicht, weil auf Grinsels Rechner keine Fenster-Tests laufen. **Bitte kurz ansehen**, auch das Icon in der Kopfzeile bei „Rund“.
 - **Verknüpfung:** Sie heißt „ARGUS (STNH)“. Das Anlegen habe ich unter Windows in einem Testordner ausprobiert. Nach einem Wechsel des Icons noch einmal klicken.
+
+**G107 · Archiv ausblenden, 1.108.0**
+
+- Rechts über der Tabelle steht ein Knopf, zum Beispiel „12 im Archiv ausgeblendet, zeigen“. Mit Suche, Status oder Tag heißt er „2 Treffer im Archiv zeigen“. Er gilt bis zum nächsten Start.
+- ⚙ Einstellungen: „Archivierte Fälle in „Meldungen“: ausblenden / immer anzeigen“. Ausblenden gilt auch für bestehende Nutzer.
+- Beim Archivieren sagt die Statuszeile, wo der Fall jetzt zu finden ist.
+- Alles andere im Werkzeug kennt archivierte Fälle weiter wie vorher.

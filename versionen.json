@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.108.0",
+  "datum": "26.12.2026",
+  "de": [
+   "In „Meldungen“ sind archivierte Fälle jetzt ausgeblendet. Ein Knopf nennt ihre Zahl, auch bei der Suche, und zeigt sie. Unter ⚙ Einstellungen kannst du sie immer anzeigen lassen."
+  ],
+  "en": [
+   "Archived cases are now hidden in “Messages”. A button gives their number, also for searches, and shows them. Under ⚙ Settings you can always show them."
+  ],
+  "fi": [
+   "Arkistoidut tapaukset on nyt piilotettu kohdassa ”Viestit”. Painike kertoo niiden määrän, myös haussa, ja näyttää ne. Kohdassa ⚙ Asetukset voit näyttää ne aina."
+  ]
+ },
+ {
   "version": "1.107.0",
   "datum": "26.12.2026",
   "de": [

@@ -95,7 +95,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.107.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.108.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -128,6 +128,7 @@ DEFAULTS = {
     "theme": "black",            # Farbe und Form, siehe look.py
     "form": "classic",
     "icon": "cross",             # Zeichen der Fenster, siehe brand.py
+    "archive": "hide",           # archivierte Fälle in „Meldungen“: hide = ausblenden, show = immer anzeigen
     "lang": "de",                # Oberfläche: de, en (britisch), fi
 }
 
@@ -3642,7 +3643,9 @@ class App(tk.Tk):
         self.activity.note("Fall", f"ins Archiv: {', '.join(moved) or 'keiner'}")
         self.cmb_cases.set("")
         self.refresh_cases()
-        self.var_info.set("1 Fall ins Archiv verschoben (faelle\\_archiv)." if len(moved) == 1 else f"{len(moved)} Fälle ins Archiv verschoben (faelle\\_archiv).")
+        hidden = not self.cases_page.archive_shown
+        self.var_info.set(("1 Fall ins Archiv verschoben (faelle\\_archiv)." if len(moved) == 1 else f"{len(moved)} Fälle ins Archiv verschoben (faelle\\_archiv).")
+                          + (" In „Meldungen“ zeigt ihn der Knopf rechts über der Tabelle." if hidden and len(moved) == 1 else " In „Meldungen“ zeigt sie der Knopf rechts über der Tabelle." if hidden else ""))
 
     def delete_cases(self, targets: list[cases.Case]) -> list[str]:
         """Fälle samt Fallordner in den Papierkorb legen. Debug-Protokoll und Bugreport-Ordner bleiben. Ergebnis: gelöschte Fall-IDs."""

@@ -61,7 +61,6 @@ BEFORE = [
     "Verweis ins Leere",
     "Weiter ▶",
     "Wählen …",
-    "auch Archiv",
     "auch Nebensächliches",
     "auch Reste aus Vanilla",
     "error.log anhängen:",

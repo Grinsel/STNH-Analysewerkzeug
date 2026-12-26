@@ -17,7 +17,6 @@ Aufträge der einundzwanzigsten Runde, Einzelheiten in `2026-12-26_einundzwanzig
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G107 | Archiv in „Meldungen“ ausblenden | beauftragt |
 | G108 | Alle Verweise in Texten prüfen, ohne KI | beauftragt |
 | G109 | Mehrere Funde zu einem Sammelfall | beauftragt |
 | G111 | Rückfragen der Entwickler im Fall | beauftragt |
@@ -191,6 +190,7 @@ Aufträge der einundzwanzigsten Runde, Einzelheiten in `2026-12-26_einundzwanzig
 | G102 | Absturzbericht von Stellaris anhängen, Pflicht beim Tag „Crash“, bereinigt und als eine `.zip` (`gamecrash.py`) | 1.105.0 |
 | G103 | Benutzernamen in Logs und Anhängen: auch Linux, verschobene Ordner und Rechnername, zum Schluss Warnung mit Dateiname | 1.106.0 |
 | G114 | Neuer Name A.R.G.U.S., die Großprüfung heißt MIDAS, Icons zur Auswahl, Verknüpfung auf dem Desktop (`brand.py`) | 1.107.0 |
+| G107 | Archiv in „Meldungen“ ausgeblendet, ein Knopf nennt die Zahl und zeigt es | 1.108.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

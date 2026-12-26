@@ -52,8 +52,7 @@ class CasesPage:
         self.var_search = tk.StringVar()
         find.add(ttk.Label(find, text="Suche:"), ttk.Entry(find, textvariable=self.var_search, width=26))
         self.var_search.trace_add("write", lambda *_: self.fill())
-        self.var_archive = tk.BooleanVar(value=True)
-        find.add(ttk.Checkbutton(find, text="auch Archiv", variable=self.var_archive, command=self.fill))
+        self.away_shown = False                              # Archiv bis zum nächsten Start zeigen, auch wenn es sonst ausgeblendet ist
         find.add(ttk.Button(find, text="💡 Neuer Vorschlag", command=app.new_suggestion))
         # Was sich auf markierte Zeilen bezieht. Der Platz bleibt frei, damit die Tabelle nicht springt
         many = self.bar = flow.Flow(page, app.scale)
@@ -99,7 +98,12 @@ class CasesPage:
         self.btn_fixed.pack(side="right", padx=6)
         app._wrapped(ttk.Label(row, textvariable=self.var_retest, style="Muted.TLabel")).pack(side="left", fill="x", expand=True)
         self.var_info = tk.StringVar()
-        app._wrapped(ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel")).pack(fill="x", pady=(0, 4))
+        told = ttk.Frame(page)
+        told.loose = True                                    # der Knopf zum Archiv kommt und geht
+        told.pack(fill="x", pady=(0, 4))
+        self.btn_away = ttk.Button(told, style="Small.TButton", command=self.toggle_archive)
+        self.lbl_info = app._wrapped(ttk.Label(told, textvariable=self.var_info, style="Muted.TLabel"))
+        self.lbl_info.pack(side="left", fill="x", expand=True)
         self.tree = app._tree(page, [(c, t, w, c in ("title", "about")) for c, t, w in COLUMNS])
         self.tree.table.own = self.sort_by
         self.tree.table.home = ("day", True)                 # neueste oben
@@ -161,7 +165,7 @@ class CasesPage:
         self.shown.clear()
         self.tree.delete(*self.tree.get_children())
         only = self.filters[self.cmb.current()]
-        rows = cs.select([c for c in known if c.auto] if only == AUTO else known, ALL if only == AUTO else only, self.var_search.get(), self.var_archive.get(), NONE, ALL, self._tag_filter(known))
+        rows = cs.select([c for c in known if c.auto] if only == AUTO else known, ALL if only == AUTO else only, self.var_search.get(), True, NONE, ALL, self._tag_filter(known))
         key = {"status": lambda c: cs.STATUS.index(c.status) if c.status in cs.STATUS else 99, "title": lambda c: c.title.lower(), "kind": self._kind,
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
                "plan": lambda c: (cs.SIZES.index(c.size) if c.size in cs.SIZES else 9, cs.WAYS.index(c.way) if c.way in cs.WAYS else 9),
@@ -170,6 +174,10 @@ class CasesPage:
         self._ask_hints(known)
         if self.var_only.get():
             rows = [c for c in rows if c.id in self.hints]
+        away = sum(c.archived for c in rows)
+        if not self.archive_shown:
+            rows = [c for c in rows if not c.archived]
+        self._show_away(away, only != ALL or bool(self.var_search.get().strip()) or self.cmb_tag.current() > 0 or self.var_only.get())
         for col, down in reversed(self.tree.table.keys):    # erst nach der unwichtigsten Spalte, die Reihenfolge von Gleichem bleibt
             rows = sorted(rows, key=key[col], reverse=down)
         for c in rows:
@@ -183,6 +191,25 @@ class CasesPage:
         self.pills.later()
         count = {s: sum(c.status == s for c in known) for s in cs.STATUS}
         self.var_info.set(f"{len(rows)} von {len(known)} Fällen · " + " · ".join(f"{s} ({n})" for s, n in count.items() if n or s in cs.STATUS[:3]))
+
+    # ---------- Archiv ----------
+    @property
+    def archive_shown(self) -> bool:
+        return self.away_shown or self.app.cfg.get("archive") == "show"
+
+    def _show_away(self, n: int, searched: bool):
+        """Was im Archiv liegt, wird nie verschwiegen: Der Knopf nennt die Zahl und zeigt es."""
+        text = ("" if self.app.cfg.get("archive") == "show" else "Archiv wieder ausblenden" if self.away_shown else
+                "" if not n else f"{n} Treffer im Archiv zeigen" if searched else f"{n} im Archiv ausgeblendet, zeigen")
+        self.btn_away.configure(text=text)
+        if text and not self.btn_away.winfo_manager():
+            self.btn_away.pack(side="right", padx=(8, 0), before=self.lbl_info)
+        elif not text:
+            self.btn_away.pack_forget()
+
+    def toggle_archive(self):
+        self.away_shown = not self.away_shown
+        self.fill()
 
     # ---------- Tags ----------
     def _tag_filter(self, known: list[cs.Case]) -> str:
@@ -507,7 +534,8 @@ class CasesPage:
         if len(ideas) < len(sel):
             self.app.to_archive([c.file for c in sel if not c.kind])
         else:
-            self.app.var_info.set("1 Vorschlag ins Archiv verschoben." if len(moved) == 1 else f"{len(moved)} Vorschläge ins Archiv verschoben.")
+            self.app.var_info.set(("1 Vorschlag ins Archiv verschoben." if len(moved) == 1 else f"{len(moved)} Vorschläge ins Archiv verschoben.")
+                                  + ("" if self.archive_shown else " In „Meldungen“ zeigt ihn der Knopf rechts über der Tabelle." if len(moved) == 1 else " In „Meldungen“ zeigt sie der Knopf rechts über der Tabelle."))
         self.fill()
 
     def delete(self, sel: list[cs.Case]):
