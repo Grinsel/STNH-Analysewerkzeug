@@ -117,6 +117,7 @@ class Layout(AppCase):
     def test_dragging_is_kept_and_double_click_resets(self):
         app, c = self.app, self.app.column
         self.size(1920, 1300)
+        c._reset(0)                                                                            # derselbe Weg wie am Ende: Je nach Breite ist ein Hinweis eine Zeile länger
         was = self.settled()
         c._grab(SimpleNamespace(y_root=100), 0)
         c._drag(SimpleNamespace(y_root=160))
