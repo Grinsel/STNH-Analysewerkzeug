@@ -175,6 +175,70 @@ class Wrap:
             row.configure(height=high)
 
 
+class Scroll(ttk.Frame):
+    """Rahmen, der rollt, wenn sein Inhalt höher ist als der Platz. Sonst ist er so hoch wie der Platz, und vom Rollbalken ist nichts zu sehen. Der Inhalt kommt in body."""
+
+    def __init__(self, parent, scale: float = 1.0, padding=0):
+        super().__init__(parent)
+        self.canvas = tk.Canvas(self, highlightthickness=0, borderwidth=0, yscrollincrement=round(20 * scale))
+        self.bar = ttk.Scrollbar(self, orient="vertical", command=self.canvas.yview)
+        self.canvas.configure(yscrollcommand=self.bar.set)
+        self.canvas.pack(side="left", fill="both", expand=True)
+        self.body = ttk.Frame(self.canvas, padding=padding)
+        self.item = self.canvas.create_window(0, 0, anchor="nw", window=self.body)
+        self._job = self._last = None
+        for w in (self.canvas, self.body):
+            w.bind("<Configure>", lambda e: self.later(), add="+")
+        top = self.winfo_toplevel()
+        for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+            top.bind(seq, self._wheel, add="+")
+        top.bind("<FocusIn>", self._focus, add="+")
+
+    def later(self) -> None:
+        if self._job is None:
+            self._job = self.after_idle(self.layout)
+
+    def layout(self) -> None:
+        self._job = None
+        try:
+            wide, high, need = self.canvas.winfo_width(), self.canvas.winfo_height(), self.body.winfo_reqheight()
+            if int(self.canvas.cget("width")) != self.body.winfo_reqwidth():
+                self.canvas.configure(width=self.body.winfo_reqwidth())      # so breit möchte der Inhalt sein, das zählt beim Verteilen
+        except tk.TclError:                                  # Fenster ist schon zu
+            return
+        if wide <= 1 or (wide, high, need) == self._last:
+            return
+        self._last = wide, high, need
+        self.canvas.itemconfigure(self.item, width=wide, height=max(high, need))
+        self.canvas.configure(scrollregion=(0, 0, wide, max(high, need)))
+        if need > high and not self.scrolls():
+            self.bar.pack(side="right", fill="y", before=self.canvas)
+        elif need <= high and self.scrolls():
+            self.bar.pack_forget()
+            self.canvas.yview_moveto(0)
+
+    def scrolls(self) -> bool:
+        return bool(self.bar.winfo_manager())
+
+    def _inside(self, w) -> bool:
+        return isinstance(w, tk.Misc) and self.scrolls() and str(w).startswith(str(self.body) + ".")      # die Liste einer Auswahl ist für Python nur ein Name
+
+    def _wheel(self, e):
+        if not self._inside(e.widget) or isinstance(e.widget, (tk.Text, tk.Listbox, ttk.Treeview)) and tuple(e.widget.yview()) != (0.0, 1.0):
+            return                                           # ein volles Feld rollt selbst
+        self.canvas.yview_scroll(-3 if e.num == 4 or getattr(e, "delta", 0) > 0 else 3, "units")
+
+    def _focus(self, e):
+        """Mit Tab erreicht, aber außer Sicht: hinrollen."""
+        if not self._inside(e.widget):
+            return
+        high, top = self.canvas.winfo_height(), e.widget.winfo_rooty() - self.canvas.winfo_rooty()
+        low = top + e.widget.winfo_height()
+        if top < 0 or low > high:
+            now = self.canvas.canvasy(0)
+            self.canvas.yview_moveto((now + (top if top < 0 or low - top > high else low - high)) / max(1, self.body.winfo_height()))
+
+
 def free(row: tk.Misc) -> None:
     """Bevor in einer Reihe etwas dazukommt oder verschwindet. Danach rechnet sie neu."""
     if hasattr(row, "wrap"):
