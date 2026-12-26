@@ -1,7 +1,7 @@
 # Zwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Aufräumen (G99) ist 1.102.0. Runder Schritt (G104) ist 1.102.1. Komma (G105) ist 1.102.2.
+Ergebnis: Aufräumen (G99) ist 1.102.0. Runder Schritt (G104) ist 1.102.1. Komma (G105) ist 1.102.2. Bewertung (G106) ist 1.103.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -160,3 +160,13 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Die gemeinsame Funktion ist `lang.num`. Benchmarks, lesbarer Bericht, Debug-Ordner und „Gleiche Spielstände“ benutzen sie. Die Temperatur im lesbaren Bericht auch.
 - `savediff.py` habe ich gelassen: Die Spielstand-Auswertung ist immer deutsch, egal welche Sprache gewählt ist, und schreibt schon Kommas.
 - „noch etwa 1 Minute“ stimmt jetzt auch auf Englisch und Finnisch.
+
+**G106 · Benchmarks nachbessern, 1.103.0**
+
+- Alle fünf Stellen sind geändert wie vorgeschlagen. Neue Spalten: „Anderer Grund“ und „Nicht entscheidbar“ (wie oft die KI dort trotzdem etwas meldet). Nicht entscheidbare Fälle stehen auch nicht im Vergleich.
+- Im Fall heißen die neuen Felder `offen` (m06, m15, m19) und `grund` (m03, m20). Das Muster für den Grund sucht Hyperraum oder Subraum in Zitat und Begründung.
+- Meldet die KI zu einem Eintrag mehrere Fehler derselben Art, sieht der Benchmark jetzt alle an. Vorher zählte nur der erste, bei m20 wäre so der richtige verloren gegangen. Die Großprüfung zeigt weiter nur den ersten.
+- **Alte Läufe:** „↻ Neu bewerten“ rechnet sie aus den gespeicherten Antworten um. Urteile von Hand bleiben, das frühere Urteil steht als `before` in der Datei. Für „mittel“ und „groß“ müssen die Staatselemente noch dieselben sein wie in den Fällen, sonst bleibt der Lauf bei „alte Bewertung“. Diese Läufe stehen nie neben neuen im Vergleich.
+- Die Prüfsumme eines Falls umfasst nur noch die Aufgabe, nicht die Lösung. Eine bessere Lösung oder ein besseres Suchmuster macht Läufe künftig nicht mehr unvergleichbar. Ändert sich ein Urteil, `JUDGED` in `benchcases.py` erhöhen.
+- **Mit deinen Läufen habe ich es nicht prüfen können**, ich habe nur die Beispiele aus dem Brief. Bitte einmal „↻ Neu bewerten“ klicken und die Zahlen vergleichen.
+- Nach deinem Vorschlag muss die Art genau passen. Meldet ein Modell bei einem Eintrag ohne Wirkung (Art B) stattdessen „Text und Skript passen nicht“ (Art A), zählt das jetzt als „anderer Grund“. Sind das bei deinen Läufen viele, sag Bescheid, dann lasse ich A und B dort gelten.

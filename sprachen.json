@@ -7135,10 +7135,6 @@
   "en": "Local AI settings",
   "fi": "Paikallisen tekoälyn asetukset"
  },
- "Geschätzte Dauer je Modell mit qwen3.8:27b auf einer RTX 4090: {} min. Gewählte Modelle: {}.": {
-  "en": "Estimated duration per model with qwen3.8:27b on an RTX 4090: {} min. Models selected: {}.",
-  "fi": "Arvioitu kesto mallia kohti mallilla qwen3.8:27b ja RTX 4090 -kortilla: {} min. Valittuja malleja: {}."
- },
  "eigener": {
   "en": "own",
   "fi": "oma"
@@ -7398,5 +7394,77 @@
  "{}: Aufgabe {} von {}, noch etwa 1 Minute. Gespeichert wird nach jeder.": {
   "en": "{}: task {} of {}, about 1 minute left. Saved after each one.",
   "fi": "{}: tehtävä {} / {}, jäljellä noin 1 minuutti. Tallennetaan jokaisen jälkeen."
+ },
+ "Geschätzte Dauer je Modell mit qwen3.8:27b auf einer RTX 4090: {}. Gewählte Modelle: {}.": {
+  "en": "Estimated duration per model with qwen3.8:27b on an RTX 4090: {}. Models selected: {}.",
+  "fi": "Arvioitu kesto mallia kohti mallilla qwen3.8:27b ja RTX 4090 -kortilla: {}. Valittuja malleja: {}."
+ },
+ "alte Bewertung": {
+  "en": "old scoring",
+  "fi": "vanha arviointi"
+ },
+ "Anderer Grund": {
+  "en": "Other reason",
+  "fi": "Muu syy"
+ },
+ "anderer Grund": {
+  "en": "other reason",
+  "fi": "muu syy"
+ },
+ "Anderer Grund genannt": {
+  "en": "Other reason given",
+  "fi": "Muu syy mainittu"
+ },
+ "Nicht entscheidbar": {
+  "en": "Undecidable",
+  "fi": "Ei ratkaistavissa"
+ },
+ "nicht entscheidbar": {
+  "en": "undecidable",
+  "fi": "ei ratkaistavissa"
+ },
+ "nicht entscheidbar, gemeldet": {
+  "en": "undecidable, reported",
+  "fi": "ei ratkaistavissa, ilmoitettu"
+ },
+ "nicht entscheidbar, nichts gemeldet": {
+  "en": "undecidable, nothing reported",
+  "fi": "ei ratkaistavissa, ei ilmoitettu"
+ },
+ "Nicht entscheidbar, trotzdem gemeldet": {
+  "en": "Undecidable, reported anyway",
+  "fi": "Ei ratkaistavissa, silti ilmoitettu"
+ },
+ "Bewertung": {
+  "en": "Scoring",
+  "fi": "Arviointi"
+ },
+ "nach älteren Regeln, nicht mit neueren Läufen vergleichbar": {
+  "en": "by older rules, not comparable with newer runs",
+  "fi": "vanhojen sääntöjen mukaan, ei vertailtavissa uudempiin ajoihin"
+ },
+ "↻ Neu bewerten": {
+  "en": "↻ Score again",
+  "fi": "↻ Arvioi uudelleen"
+ },
+ "Bewertet gespeicherte Antworten nach den heutigen Regeln, ohne KI. Urteile von Hand bleiben.": {
+  "en": "Scores saved answers by today's rules, without AI. Verdicts set by hand stay.",
+  "fi": "Arvioi tallennetut vastaukset nykyisten sääntöjen mukaan, ilman tekoälyä. Käsin annetut arviot säilyvät."
+ },
+ "Benchmark: Lese die Texte der Mod für die neue Bewertung …": {
+  "en": "Benchmark: reading the mod's texts for the new scoring …",
+  "fi": "Vertailutesti: luetaan modin tekstejä uutta arviointia varten …"
+ },
+ "Neu bewertet: {} von {} Läufen.": {
+  "en": "Scored again: {} of {} runs.",
+  "fi": "Arvioitu uudelleen: {} / {} ajoa."
+ },
+ "Die übrigen behalten die alte Bewertung: Ihre Fälle gibt es in dieser Mod-Version nicht mehr so.": {
+  "en": "The others keep the old scoring: their cases no longer exist like that in this mod version.",
+  "fi": "Muut säilyttävät vanhan arvioinnin: niiden tapauksia ei enää ole samanlaisina tässä modiversiossa."
+ },
+ "Läufe mit alter Bewertung fehlen hier. „Neu bewerten“ holt sie dazu.": {
+  "en": "Runs with the old scoring are left out here. “Score again” adds them.",
+  "fi": "Vanhan arvioinnin ajot puuttuvat tästä. ”Arvioi uudelleen” tuo ne mukaan."
  }
 }

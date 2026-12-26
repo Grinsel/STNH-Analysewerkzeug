@@ -4,6 +4,7 @@
  "schluessel": "civic_river_2",
  "fehler": "",
  "loesung": "Dass Umsiedeln keine Einigkeit kostet, steht in den Bevölkerungsklassen. Die Skripte sind beim Eintrag genannt, ihren Inhalt sieht die KI nicht.",
+ "offen": true,
  "geprueft": [
   "7e555e79"
  ],

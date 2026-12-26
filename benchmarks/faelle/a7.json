@@ -8,9 +8,6 @@
  "muster": [
   [
    "fire_only_once"
-  ],
-  [
-   "sth_start\\.16\\b"
   ]
  ],
  "bedingungen": [

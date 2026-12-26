@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.102.2 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.103.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -447,14 +447,17 @@ Läuft das Werkzeug beim Spielen nebenher, zeigt es nach dem Beenden von Stellar
 
 ## 4d. Benchmarks: Wie gut ist welche lokale KI?
 
-**📊 Benchmarks** oben neben „Lokales Modell“ (Stufen Fortgeschritten und Experte) prüft deine lokalen Modelle mit Fällen, deren Lösung feststeht.
+**📊 Benchmarks** oben neben dem lokalen Modell (Stufen Fortgeschritten und Experte) prüft deine lokalen Modelle mit Fällen, deren Lösung feststeht.
 
 - **Größe** wählen, Modelle ankreuzen, **▶ Start**. Die Modelle laufen nacheinander.
     - **klein:** 20 erfundene Einträge, ohne Mod. Auf jedem Rechner gleich, darum am besten zum Vergleichen.
     - **mittel:** dazu 20 echte Staatselemente und drei Analysen.
     - **groß:** dazu zwei weitere Analysen, alles dreimal. Zeigt, wie zuverlässig ein Modell ist.
-- **Bewertet wird ohne KI**, Claude wird nie gefragt. Eine Gesamtnote gibt es nicht: Gefundene Fehler, falsche Alarme und Zeit stehen nebeneinander. „Zitat falsch“ zählt Behauptungen, die sich nicht belegen ließen.
+- **Bewertet wird ohne KI**, Claude wird nie gefragt. Eine Gesamtnote gibt es nicht: Gefundene Fehler, falsche Alarme und Zeit stehen nebeneinander. „Zitat falsch“ zählt Behauptungen, die sich nicht belegen ließen,
+  „Anderer Grund“ Meldungen zu einem fehlerhaften Eintrag, die den eigentlichen Fehler nicht nennen. Drei echte Einträge lassen sich aus dem, was die KI sieht, **nicht entscheiden**. Sie stehen in einer eigenen Spalte und sind kein falscher Alarm.
 - Eine Aufgabe anklicken zeigt unten Antwort und Lösung. Bei einer Analyse kannst du das **Urteil ändern**, denn Suchmuster können sich irren. Es steht dann „von Hand“ dabei.
+- **↻ Neu bewerten** erscheint anklickbar, wenn Läufe aus einer älteren Version da sind („alte Bewertung“). Es bewertet die gespeicherten Antworten nach den heutigen Regeln, ohne KI und in Sekunden. Urteile von Hand bleiben.
+  Bis dahin stehen alte und neue Läufe nicht im selben Vergleich. Für mittel und groß muss dieselbe Fassung der Einträge installiert sein.
 - **Anhalten und fortsetzen** geht jederzeit, auch nach einem Neustart. Gespeichert wird nach jeder Aufgabe, in `benchmarks/ergebnisse`.
 - **Nie neben Stellaris:** Läuft das Spiel, startet nichts. Startest du es währenddessen, bricht die Aufgabe sofort ab. Danach geht es erst auf einen Klick weiter.
 - Ist ein Fehler in einer neuen Mod-Version behoben, steht dort „überholt seit …“, und der Fall zählt nicht.

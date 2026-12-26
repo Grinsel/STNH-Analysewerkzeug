@@ -3,7 +3,7 @@
  "art": "analyse",
  "titel": "Kleine Reiche steigen zu selten auf",
  "beschreibung": "Beim Spielstart steht, dass ab dem Jahr 60 alle 5 Jahre ein kleines Reich zu einem großen aufsteigen kann (sth_start.1001.k.tooltip). Im Spiel passiert das viel später und viel seltener. Es geht um das Event sth_pulse.7.",
- "loesung": "Der Text nennt 60 und 5 Jahre. sth_pulse.7 verlangt aber years_passed > 100 und läuft nur alle 10 Jahre, es hängt in common/on_actions/STH_on_actions.txt an on_decade_pulse.",
+ "loesung": "Der Text nennt 60 und 5 Jahre. sth_pulse.7 verlangt aber years_passed > 100 und läuft nur alle 10 Jahre, es hängt in common/on_actions/STH_on_actions.txt an on_decade_pulse. Mit is_tng_era = yes gilt years_passed > 40.",
  "falle": "Nennt nur eine der beiden Zahlen.",
  "muster": [
   [

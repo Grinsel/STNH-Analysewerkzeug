@@ -14,7 +14,7 @@ class Gap(unittest.TestCase):
     def test_recognised(self):
         want = "### Belege fehlen\n" + GAP
         for text in (f"### Belege fehlen\n{GAP}", f"**Belege fehlen:**\n{GAP}", f"Ich sehe es nicht.\n\n## Belege fehlen\n{GAP}\n",
-                     f"### Ursache\nBelege reichen nicht.\n{GAP}",
+                     f"### Ursache\nBelege reichen nicht.\n{GAP}", f"### Ursache\n### Belege fehlen\n{GAP}", f"### **Ursache**\n\n#### **Belege fehlen:**\n{GAP}\n### Lösung\nX",
                      f"### Belege fehlen\n{GAP}\n\n### Lösung\nÄndere X.\n### Discord (English)\nThe cause is X."):
             self.assertEqual(bugsearch.missing_evidence(text), want, text)
 

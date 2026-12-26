@@ -17,7 +17,6 @@ Aufträge der zwanzigsten Runde, Einzelheiten in `2026-12-26_zwanzigste-runde.md
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G106 | Benchmarks: Bewertung nachbessern, „Belege fehlen“ sicher erkennen | beauftragt |
 | G101 | Angabe, woher Stellaris stammt (Steam, GOG …) | beauftragt |
 | G102 | Absturzbericht von Stellaris anhängen, Pflicht beim Tag „Crash“ | beauftragt |
 | G103 | Benutzernamen in Logs und Anhängen: Lücken schließen | beauftragt |
@@ -183,6 +182,7 @@ Aufträge der zwanzigsten Runde, Einzelheiten in `2026-12-26_zwanzigste-runde.md
 | G99 | Oberfläche aufgeräumt: eine Reihe oben, Leiste für markierte Fälle, Reihen brechen um statt abzuschneiden | 1.102.0 |
 | G104 | Nächster Schritt der Fehlersuche bei „Rund“ rund unterlegt | 1.102.1 |
 | G105 | Komma statt Punkt in deutschen und finnischen Zahlen, eine Funktion dafür (`lang.num`) | 1.102.2 |
+| G106 | Benchmarks: Bewertung nachgebessert, alte Läufe neu bewerten, „Belege fehlen“ sicher erkannt | 1.103.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

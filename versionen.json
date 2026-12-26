@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.103.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Behoben: „Belege fehlen“ wird auch erkannt, wenn die lokale KI es als eigene Überschrift gleich unter „Ursache“ schreibt",
+   "Großprüfung und Benchmarks: Ein mit „…“ gekürztes Zitat zählt, wenn alle Teile in dieser Reihenfolge im Eintrag stehen",
+   "Benchmarks bewerten genauer: Ein Treffer braucht den richtigen Grund, und Einträge, die die KI nicht entscheiden kann, stehen in einer eigenen Spalte. „↻ Neu bewerten“ rechnet alte Läufe aus den gespeicherten Antworten um"
+  ],
+  "en": [
+   "Fixed: “Belege fehlen” (evidence missing) is also recognised when the local AI writes it as its own heading right below the cause",
+   "Full check and benchmarks: a quote shortened with “…” counts if all its parts are in the entry in that order",
+   "Benchmarks score more precisely: a hit needs the right reason, and entries the AI cannot decide are in a column of their own. “↻ Score again” converts old runs from their saved answers"
+  ],
+  "fi": [
+   "Korjattu: ”Belege fehlen” (todisteet puuttuvat) tunnistetaan myös, kun paikallinen tekoäly kirjoittaa sen omaksi otsikokseen heti syyn alle",
+   "Suurtarkistus ja vertailutestit: merkillä ”…” lyhennetty lainaus kelpaa, jos kaikki sen osat ovat merkinnässä samassa järjestyksessä",
+   "Vertailutestit arvioivat tarkemmin: osuma vaatii oikean syyn, ja merkinnät, joita tekoäly ei voi ratkaista, ovat omassa sarakkeessaan. ”↻ Arvioi uudelleen” laskee vanhat ajot tallennetuista vastauksista"
+  ]
+ },
+ {
   "version": "1.102.2",
   "datum": "26.12.2026",
   "de": [

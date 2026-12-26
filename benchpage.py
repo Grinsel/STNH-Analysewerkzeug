@@ -14,15 +14,17 @@ import benchreport as br
 import places
 import report as rp
 from lang import num, tr
+from tips import tip
 
 AUTO = "automatisch"
 HAND = (AUTO, bc.RIGHT, bc.PARTLY, bc.WRONG, bc.GAP)
 ABOUT = {bc.SMALL: "20 erfundene Einträge, ohne Mod. Taugt das Modell überhaupt? Auf jedem Rechner gleich.",
          bc.MIDDLE: "Klein, dazu 20 echte Staatselemente und drei Analysen. Der normale Vergleich.",
          bc.BIG: "Mittel, dazu zwei weitere Analysen, alles dreimal. Wie zuverlässig ist das Modell?"}
-MINUTES = {bc.SMALL: 1, bc.MIDDLE: 5, bc.BIG: 25}         # geschätzt mit qwen3.8:27b auf einer RTX 4090
+SECONDS = {bc.SMALL: 12, bc.MIDDLE: 186, bc.BIG: 1092}    # gemessen von Spock mit qwen3.8:27b auf einer RTX 4090, 26.12.2026
 SKEWED = br.SKEWED
-FINISHED, OPEN = "fertig", "angefangen"
+ASIDE = "Läufe mit alter Bewertung fehlen hier. „Neu bewerten“ holt sie dazu."
+FINISHED, DATED = "fertig", "alte Bewertung"
 OWN, FOREIGN = "eigener", "eingelesen"
 ALL = "alle"
 KINDS = {"k": "erfunden", "m": "echt", "a": "Analyse"}
@@ -34,7 +36,7 @@ def lasting(secs: float) -> str:
 
 class Window(tk.Toplevel):
     MODELS = (("use", "Dabei", 60, False), ("name", "Modell", 280, True), ("size", "Größe", 90, False), ("quant", "Quantisierung", 110, False), ("note", "Hinweis", 330, True))
-    RUNS = (("model", "Modell", 200, True), ("size", "Größe", 70, False), ("found", "Fehler gefunden", 125, False), ("alarms", "Falsche Alarme", 120, False), ("quotes", "Zitat falsch", 95, False),
+    RUNS = (("model", "Modell", 200, True), ("size", "Größe", 70, False), ("found", "Fehler gefunden", 125, False), ("alarms", "Falsche Alarme", 120, False), ("others", "Anderer Grund", 110, False), ("unclear", "Nicht entscheidbar", 130, False), ("quotes", "Zitat falsch", 95, False),
             ("right", "Analysen richtig", 160, False), ("secs", "Minuten", 75, False), ("tps", "Token/s", 70, False), ("gpu", "Im Grafikspeicher", 130, False), ("card", "Grafikkarte", 220, True),
             ("mod", "Mod-Version", 95, False), ("state", "Stand", 80, False), ("when", "Datum", 130, False), ("from", "Herkunft", 95, False))
     BOTH = (("case", "Fall", 270, True), ("kind", "Art", 90, False), ("yes", "Gelöst von", 330, True), ("no", "Nicht gelöst von", 330, True))
@@ -92,6 +94,9 @@ class Window(tk.Toplevel):
         ttk.Button(find, text="Berichte einlesen …", command=self.load_reports).pack(side="right")
         self.btn_save = ttk.Button(find, text="Bericht speichern …", command=self.save_report, state="disabled")
         self.btn_save.pack(side="right", padx=6)
+        self.btn_again = tip(ttk.Button(find, text="↻ Neu bewerten", command=self.judge_again, state="disabled"),
+                             "Bewertet gespeicherte Antworten nach den heutigen Regeln, ohne KI. Urteile von Hand bleiben.")
+        self.btn_again.pack(side="right")
         self.tree = app._tree(top, self.RUNS)
         self.tree.configure(height=5)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_run())
@@ -155,6 +160,7 @@ class Window(tk.Toplevel):
         self.btn_go.configure(state="normal" if not busy and any(self.own(r) and not r.d["done"] for r in self.selected()) else "disabled")
         self.btn_stop.configure(state="normal" if e and not e.halt else "disabled")
         self.btn_save.configure(state="normal" if (r := self.one()) and self.own(r) and r.d["done"] else "disabled")
+        self.btn_again.configure(state="normal" if not busy and any(self.own(r) and r.dated for r in self.runs.values()) else "disabled")
         self.after(300, self._look)
 
     def _build_both(self, page: ttk.Frame):
@@ -206,7 +212,7 @@ class Window(tk.Toplevel):
 
     def estimate(self):
         n, about = len(self.chosen_models()), [ABOUT[self.size]]
-        about.append(f"Geschätzte Dauer je Modell mit qwen3.8:27b auf einer RTX 4090: {MINUTES[self.size]} min. Gewählte Modelle: {n}.")
+        about.append(f"Geschätzte Dauer je Modell mit qwen3.8:27b auf einer RTX 4090: {lasting(SECONDS[self.size])}. Gewählte Modelle: {n}.")
         if self.size != bc.SMALL:
             about.append(SKEWED)
         self.var_about.set("\n".join(tr(x) for x in about))
@@ -233,12 +239,16 @@ class Window(tk.Toplevel):
         cases = bc.of_size(self.cases, size)
         if size == bc.SMALL:
             return self._begin(models, size, cases, None)
+        self._with_mod("Benchmark: Sehe nach, welche Fälle es in dieser Mod-Version noch gibt …", lambda mod: self._begin(models, size, cases, mod))
+
+    def _with_mod(self, text: str, then):
+        """Mod im Hintergrund einlesen, danach then(Mod) im Fenster."""
         app = self.app
         paths = app._paths()
         if paths[1] is None:
             self.var_state.set("Dafür muss unter ⚙ Einstellungen der Stellaris-Ordner stimmen.")
             return
-        app._set_busy(True, "Benchmark: Sehe nach, welche Fälle es in dieser Mod-Version noch gibt …")
+        app._set_busy(True, text)
         token = app._run = object()
 
         def work():
@@ -254,8 +264,27 @@ class Window(tk.Toplevel):
             app._run = None
             app._set_busy(False)
             if self.winfo_exists():
-                self._begin(models, size, cases, mod)
+                then(mod)
         threading.Thread(target=work, daemon=True).start()
+
+    # ---------- Neu bewerten ----------
+    def judge_again(self):
+        old = [r for r in self.runs.values() if self.own(r) and r.dated]
+        if not old or self.app._busy:
+            return
+        if any(i[0] == "m" for r in old for i in r.d["cases"]):      # die Zitate stehen in den Texten der Mod
+            self._with_mod("Benchmark: Lese die Texte der Mod für die neue Bewertung …", lambda mod: self._judge_again(old, mod))
+        else:
+            self._judge_again(old, None)
+
+    def _judge_again(self, old: list[bench.Run], mod: "bc.Mod | None"):
+        try:
+            n = sum(r.judge_again(self.cases, mod) for r in old)
+        except OSError as exc:
+            self.var_state.set(f"Speichern ging nicht: {exc}")
+            return
+        self.refresh()
+        self.var_state.set("\n".join([tr(f"Neu bewertet: {n} von {len(old)} Läufen.")] + ([tr("Die übrigen behalten die alte Bewertung: Ihre Fälle gibt es in dieser Mod-Version nicht mehr so.")] if n < len(old) else [])))
 
     def _begin(self, models: list[str], size: str, cases: list[bc.Case], mod: "bc.Mod | None"):
         there = [c for c in cases if bc.valid(c, mod)]
@@ -334,7 +363,7 @@ class Window(tk.Toplevel):
         return r.file is not None
 
     def state_of(self, r: bench.Run) -> str:
-        return FINISHED if r.d["done"] else f"{len(r.d['tasks'])} von {len(r.plan())}"
+        return DATED if r.dated else FINISHED if r.d["done"] else f"{len(r.d['tasks'])} von {len(r.plan())}"
 
     def fill(self):
         chosen = self.tree.selection()
@@ -348,7 +377,7 @@ class Window(tk.Toplevel):
         for i, r in self.runs.items():
             d, z = r.d, bench.summary(r)
             self.tree.insert("", "end", iid=i, tags=() if d["done"] else ("open",), values=(
-                d["model"]["name"], tr(d["size"]), tr(f"{z['found']} von {z['faults']}"), tr(f"{z['alarms']} von {z['fine']}"), z["quotes"],
+                d["model"]["name"], tr(d["size"]), tr(f"{z['found']} von {z['faults']}"), tr(f"{z['alarms']} von {z['fine']}"), z["others"], tr(f"{z['claimed']} von {z['unclear']}") if z["unclear"] else "–", z["quotes"],
                 (tr(f"{z['right']} von {z['analyses']}") + (f" (+{z['partly']} {tr('teilweise')})" if z["partly"] else "")) if z["analyses"] else "–",
                 num(z["secs"] / 60), f"{z['tps']:.0f}" if z["tps"] else "", f"{d['gpu']:.0f} %" if d.get("gpu") is not None else "", self.card(d), d["mod"], tr(self.state_of(r)), d["when"], tr(OWN if self.own(r) else FOREIGN)))
         self.tree.selection_set([i for i in chosen if i in self.runs])
@@ -383,8 +412,8 @@ class Window(tk.Toplevel):
         self.var_sum.set("\n".join(tr(x) for x in text))
         for tid, n, c, got, task in r.verdicts():
             case, v = self.cases.get(c), bench.verdict(got)
-            want = "" if case is None else case.data.get("richtig", "Ursache finden") if c[0] == "a" else "Fehler" if got["fault"] else "in Ordnung"
-            self.tasks.insert("", "end", iid=f"{tid}|{c}", tags=("good" if v in bc.GOOD else "bad",), values=(
+            want = "" if case is None else "nicht entscheidbar" if case.data.get("offen") else case.data.get("richtig", "Ursache finden") if c[0] == "a" else "Fehler" if got["fault"] else "in Ordnung"
+            self.tasks.insert("", "end", iid=f"{tid}|{c}", tags=("good" if v in bc.GOOD else "open" if v in bc.OPEN else "bad",), values=(
                 tr(case.title) if case else c, n, tr(KINDS[c[0]]), tr(want), tr(v) + (f" ({tr('von Hand')})" if got.get("hand") else ""), lasting(task["secs"] or 0) if c[0] == "a" else ""))
         for c, version in d["outdated"].items():
             self.tasks.insert("", "end", iid=f"-|{c}", tags=("open",), values=(tr(self.cases[c].title) if c in self.cases else c, "", tr(KINDS[c[0]]), "", tr(f"überholt seit {version}"), ""))
@@ -443,11 +472,13 @@ class Window(tk.Toplevel):
 
     def compare(self):
         runs = [r for r in (self.selected() if len(self.selected()) > 1 else self.runs.values()) if r.d["tasks"]]
+        aside = [r for r in runs if r.dated] if any(not r.dated for r in runs) else []      # alte und neue Bewertung nie nebeneinander
+        runs = [r for r in runs if r not in aside]
         same = br.common(runs)
         self.both.delete(*self.both.get_children())
         self._bars = []
         if len(runs) < 2:
-            self.var_both.set("Zum Vergleichen braucht es mindestens zwei Läufe.")
+            self.var_both.set("\n".join(tr(x) for x in ["Zum Vergleichen braucht es mindestens zwei Läufe."] + [ASIDE] * bool(aside)))
         elif not same:
             self.var_both.set("Diese Läufe haben keinen Fall gemeinsam. Wähle oben weniger aus.")
         else:
@@ -457,6 +488,8 @@ class Window(tk.Toplevel):
                 text.append("Achtung: Kontext, Temperatur oder das Nachsehen waren nicht überall gleich eingestellt.")
             if any(c[0] == "m" for c in same):
                 text.append(SKEWED)
+            if aside:
+                text.append(ASIDE)
             self.var_both.set("\n".join(tr(x) for x in text))
             longest = max(br.seconds(r, same) for r in runs) or 1
             for r in runs:
