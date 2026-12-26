@@ -1,5 +1,31 @@
 [
  {
+  "version": "1.98.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Großprüfung: neuer Bereich „Ratsposten“ für alle Posten, die zu keinem Staatselement gehören, auch die der Herrscher."
+  ],
+  "en": [
+   "Full check: new area \"Council position\" for all positions that do not belong to a civic, including those of the rulers."
+  ],
+  "fi": [
+   "Laaja tarkistus: uusi osa-alue \"Neuvostopaikka\" kaikille paikoille, jotka eivät kuulu mihinkään valtioelementtiin, myös hallitsijoiden paikoille."
+  ]
+ },
+ {
+  "version": "1.97.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Großprüfung: Staatselemente ohne Wirkung werden auch ohne KI gefunden. Sie stehen als „Verdacht“ da und lassen sich von Claude gegenprüfen."
+  ],
+  "en": [
+   "Full check: civics without any effect are now found without AI as well. They are listed as \"suspicion\" and Claude can double-check them."
+  ],
+  "fi": [
+   "Laaja tarkistus: valtioelementit, joilla ei ole vaikutusta, löytyvät nyt myös ilman tekoälyä. Ne näkyvät epäilyinä, ja Claude voi tarkistaa ne."
+  ]
+ },
+ {
   "version": "1.96.0",
   "datum": "26.12.2026",
   "de": [

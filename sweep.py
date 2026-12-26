@@ -9,7 +9,7 @@ nur auf Knopfdruck zu markierten Zeilen mit „Verdacht“.
   State     Zwischenstand auf der Platte (grosspruefung/<Fassung>_<Bereich>.json), nach jedem Häppchen gespeichert
   Window    Tabelle, Filter, Start und Halt. Entwürfe entstehen nur aus dem, was markiert ist
 
-„sicher“ heißt: steht so in den Dateien. „Verdacht“ heißt: Eine kleine KI hält es für möglich.
+„sicher“ heißt: steht so in den Dateien. „Verdacht“ heißt: Eine kleine KI hält es für möglich, oder das Werkzeug hat etwas ohne KI gefunden, das anders gemeint sein kann.
 """
 from __future__ import annotations
 
@@ -26,17 +26,18 @@ from tkinter import messagebox, ttk
 import cases as cs
 import civics
 import costs
+import councilors
 import lang
 import places
 import report as rp
 import traits
 import winhelp
 from lang import tr
+from sweepbase import MAYBE, SURE
 
-AREAS = {"traits": traits, "civics": civics}
+AREAS = {"traits": traits, "civics": civics, "councilors": councilors}
 MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
 AUTO = "sweep"                                   # Kennzeichen im gespeicherten Fall
-SURE, MAYBE = "sicher", "Verdacht"
 SAYS = ("bestätigt", "widerlegt", "unklar")      # Urteil von Claude zu einem Verdacht
 CHECK = 5                                        # Zeilen je Anfrage an Claude: Es sieht zu jeder selbst in den Dateien nach
 SIZE, MOST = 10, 13                              # Einträge je Häppchen; mehr nur, um Stufen nicht zu trennen
@@ -122,11 +123,11 @@ def second_prompt(area, world, pack: list) -> str:
     """pack: Zeilen der Tabelle. Claude darf in Mod und Grundspiel lesen."""
     items = []
     for n, g in enumerate(pack, 1):
-        said = "\n".join(f"- {r['key']} ({r['place']}): {r['note']} Zitat: {r.get('quote', '')}" for r in g.rows[:6])
-        items.append(f"## P{n}\nBehauptung ({g.kind}):\n{said}\n\nEintrag:\n" + "\n\n".join(area.tell(world, world.items[r["key"]]) for r in g.rows[:3]))
+        said = "\n".join(f"- {r['key']} ({r['place']}): {r['note']}" + (f" Zitat: {r['quote']}" if r.get("quote") else "") for r in g.rows[:6])
+        items.append(f"## P{n}\n{'Vom Werkzeug ohne KI gefunden' if g.own else 'Behauptung der lokalen KI'} ({g.kind}):\n{said}\n\nEintrag:\n" + "\n\n".join(area.tell(world, world.items[r["key"]]) for r in g.rows[:3]))
     return f"""{MARK}, Gegenprüfung: {area.NAME}
 
-Eine kleine lokale KI hat Einträge der Stellaris-Mod „Star Trek: New Horizons“ geprüft. Viele ihrer Behauptungen sind falsch. Prüfe jede streng nach.
+Es geht um Verdachtsfälle in der Stellaris-Mod „Star Trek: New Horizons“. Bei jedem steht, woher er kommt: von einer kleinen lokalen KI, viele ihrer Behauptungen sind falsch, oder vom Werkzeug selbst, das ohne KI nur an bestimmten Stellen nachsieht. Prüfe jeden streng nach.
 Der Arbeitsordner ist die Mod, das Grundspiel liegt daneben. Sieh mit Grep und Read nach, statt zu raten: Die Wirkung kann in Events, Bausteinen (inline_scripts) oder anderen Dateien stehen.
 {area.CONTEXT}
 
@@ -178,9 +179,16 @@ class State:
         new.replace(self.file)
 
     def checked(self, area, world, version: str) -> None:
-        """Ergebnis der Prüfung ohne KI. Was es nicht mehr gibt, fällt auch bei der KI weg."""
-        self.sure = [{"kind": f.kind, "key": f.key, "cause": f.cause, "note": f.note, "english": f.english, "place": f.place or f"{world.items[f.key].file}:{world.items[f.key].line}",
+        """Ergebnis der Prüfung ohne KI. Was es nicht mehr gibt, fällt auch bei der KI weg. Urteile von Claude bleiben, solange der Eintrag derselbe ist."""
+        same = lambda f: (f.get("kind"), f.get("key"), f.get("cause"), f.get("mark"))
+        judged = {same(f): f["claude"] for f in self.sure if f.get("claude")}
+        self.sure = [{"level": f.level, "kind": f.kind, "key": f.key, "cause": f.cause, "note": f.note, "english": f.english, "place": f.place or f"{world.items[f.key].file}:{world.items[f.key].line}",
                       "name": area.said(world, "german", world.items[f.key].base) or area.said(world, "english", world.items[f.key].base)} for f in area.sure(world)]
+        for f in self.sure:
+            if f["level"] == MAYBE:
+                f["mark"] = self.mark(area, world, world.items[f["key"]])
+                if said := judged.get(same(f)):
+                    f["claude"] = said
         self.items = {k: v for k, v in self.items.items() if k in world.items}
         self.version, self.total, self.skipped = version, len(world.items), world.skipped
         self.save()
@@ -223,6 +231,11 @@ class Group:
         return names[0] + (f"  (+{len(names) - 1})" if len(names) > 1 else "")
 
     @property
+    def own(self) -> bool:
+        """Ohne KI gefunden, vom Werkzeug selbst."""
+        return "quote" not in self.rows[0]
+
+    @property
     def says(self) -> str:
         """Urteil von Claude, leer, solange auch nur ein Teil der Zeile ungeprüft ist."""
         got = [r.get("claude") or {} for r in self.rows]
@@ -234,12 +247,22 @@ class Group:
 
 def groups(area, state: State) -> list[Group]:
     out: dict[tuple, Group] = {}
+    own: dict[tuple, dict] = {}                              # Verdacht ohne KI: Meldet ihn die lokale KI auch, bleibt es bei der einen Zeile
     for f in state.sure:
-        out.setdefault((SURE, f["kind"], f["cause"]), Group(SURE, f["kind"], f["cause"])).rows.append(f)
+        level = f.get("level", SURE)                         # fehlt in Ständen bis 1.96.0
+        row = {**f, "found": f}
+        out.setdefault((level, f["kind"], f["cause"]), Group(level, f["kind"], f["cause"])).rows.append(row)
+        if level == MAYBE:
+            own[f["kind"], f["key"]] = row
     for key, item in state.items.items():
         for f in item.get("found", []):
             if f.get("check") in area.CHECKS:
                 kind, _, english = area.CHECKS[f["check"]]
+                if row := own.get((kind, key)):
+                    row["also"] = f"{f['why']} Zitat: {f['quote']}"
+                    if item.get("mark") == row.get("mark"):
+                        row["claude"] = row.get("claude") or f.get("claude")
+                    continue
                 out.setdefault((MAYBE, kind, item["base"]), Group(MAYBE, kind, item["base"])).rows.append(
                     {"key": key, "name": item.get("name", ""), "note": f["why"], "place": item.get("place", ""), "english": english, "quote": f["quote"], "claude": f.get("claude"), "found": f})
     return sorted(out.values(), key=lambda g: (g.level != SURE, g.kind, g.title.lower()))
@@ -254,10 +277,11 @@ def draft(area, g: Group, version: str, edition: str) -> dict:
     sure, first, many = g.level == SURE, g.rows[0], len(g.rows) > 1
     shown = g.rows[:15]
     desc = [f"{g.kind}: {g.title}", "", "Von der Großprüfung ohne KI gefunden, steht so in den Dateien." if sure else
-            "Verdacht der lokalen KI aus der Großprüfung" + (f", von Claude gegengeprüft: {g.says}. {first['claude']['why']}" if g.says else ", noch nicht bestätigt."), ""]
-    desc += [f"- {r['key']} ({r['place']}): {r['note']}" + (f" Zitat: {r['quote']}" if r.get("quote") else "") for r in shown]
+            ("Verdacht aus der Großprüfung, ohne KI gefunden" if g.own else "Verdacht der lokalen KI aus der Großprüfung") + (f", von Claude gegengeprüft: {g.says}. {first['claude']['why']}" if g.says else ", noch nicht bestätigt."), ""]
+    desc += [f"- {r['key']} ({r['place']}): {r['note']}" + (f" Zitat: {r['quote']}" if r.get("quote") else "") + (f"\n  Die lokale KI meldet dasselbe: {r['also']}" if r.get("also") else "") for r in shown]
     desc += [f"- dazu {len(g.rows) - len(shown)} weitere"] if len(g.rows) > len(shown) else []
-    problem = [f"{area.ENGLISH}{'s' if many else ''}: " + ("found by a script check." if sure else "suspicion raised by a small local AI, confirmed by a second AI." if g.says == SAYS[0] else "suspicion raised by a small local AI, not confirmed yet.")]
+    source = "found by a script check" if sure else "suspicion raised by " + ("a script check" if g.own else "a small local AI") + (f", confirmed by {'an' if g.own else 'a second'} AI" if g.says == SAYS[0] else ", not confirmed yet")
+    problem = [f"{area.ENGLISH}{'s' if many else ''}: {source}."]
     problem += [f"- `{r['key']}` ({r['place']}): {r['english']}" for r in shown] + ([f"- and {len(g.rows) - len(shown)} more"] if len(g.rows) > len(shown) else [])
     file, _, line = first["place"].rpartition(":")
     return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": desc[0], "desc": "\n".join(desc).strip(), "status": "Entwurf", "auto": AUTO, "log_ids": g.ids(),
@@ -297,7 +321,7 @@ class Window(tk.Toplevel):
         self.minsize(int(860 * s), int(460 * s))
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
-        app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Sieht einen ganzen Bereich der Mod durch. „sicher“ steht so in den Dateien, dafür braucht es keine KI. „Verdacht“ kommt von der lokalen KI und kann falsch sein. "
+        app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Sieht einen ganzen Bereich der Mod durch. „sicher“ steht so in den Dateien, dafür braucht es keine KI. „Verdacht“ kommt meist von der lokalen KI und kann falsch sein. "
                                "Claude prüft nur nach, was du markierst, und nur auf Knopfdruck.")).pack(fill="x")
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(8, 4))
@@ -377,6 +401,8 @@ class Window(tk.Toplevel):
         st, version, self.extra = self.state_, rp.mod_hash(self.app.version), extra
         done = sum(1 for i in st.items.values())
         text = [f"{st.total} Einträge geprüft ohne KI, {done} davon auch mit der lokalen KI."] if st.version else ["Noch nichts geprüft."]
+        if st.version and not st.sure:
+            text.append("Ohne KI wurde hier nichts gefunden.")
         if st.version and st.skipped:
             text.append(f"Abgeschaltet und deshalb nicht geprüft: {st.skipped}.")
         if st.version and version and st.version != version:
@@ -432,7 +458,8 @@ class Window(tk.Toplevel):
         threading.Thread(target=work, daemon=True).start()
 
     def _done(self):
-        self.app._set_busy(False, f"Großprüfung: {len(self.state_.sure)} sichere Funde in {self.state_.total} Einträgen.")
+        sure = sum(f["level"] == SURE for f in self.state_.sure)
+        self.app._set_busy(False, f"Großprüfung ohne KI: {sure} sichere Funde und {len(self.state_.sure) - sure} mit Verdacht in {self.state_.total} Einträgen.")
         if self.winfo_exists():
             self.regroup()
             self.tell_state()
@@ -612,7 +639,7 @@ class Window(tk.Toplevel):
                            f"{count[SURE]} sichere Zeilen, {count[MAYBE]} mit Verdacht. Mehrere auswählen: Strg oder Umschalt + Klick.")
         g = sel[0] if len(sel) == 1 else None
         said = g and next((r["claude"] for r in g.rows if r.get("claude")), None)
-        self.app._set_text(self.txt, "" if g is None else (f"Claude: {tr(said['says'])}. {said['why']}\n\n" if said else "") + "\n".join(f"{r['key']}  ({r['place']})\n   {tr(r['note'])}" + (f"\n   Zitat: {r['quote']}" if r.get("quote") else "") for r in g.rows[:40]))
+        self.app._set_text(self.txt, "" if g is None else (f"Claude: {tr(said['says'])}. {said['why']}\n\n" if said else "") + "\n".join(f"{r['key']}  ({r['place']})\n   {tr(r['note'])}" + (f"\n   Zitat: {r['quote']}" if r.get("quote") else "") + (f"\n   {tr('Die lokale KI meldet dasselbe')}: {r['also']}" if r.get("also") else "") for r in g.rows[:40]))
 
     def make(self):
         app, new = self.app, [g for g in self.chosen() if not g.known]

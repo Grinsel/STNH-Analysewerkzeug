@@ -2,7 +2,7 @@
 Bereich „Staatselemente“ der Großprüfung (sweep.py), im Spiel unter „Regierung reformieren“. Ursprünge gehören nicht dazu.
 
   collect   alle Staatselemente aus common/governments/civics; abgeschaltete (always = no) werden nur gezählt
-  sure      was sich ohne KI sicher sagen lässt: Texte, Namen der Modifikatoren, Ratsposten, genannte Gebäude
+  sure      was sich ohne KI sagen lässt: Texte, Namen der Modifikatoren, Ratsposten, genannte Gebäude. Ganz ohne Wirkung ist nur ein Verdacht
   tell      ein Staatselement als Text für die KI, mit Ratsposten, Herkunft und den Skripten, die danach fragen
 """
 from __future__ import annotations
@@ -13,15 +13,16 @@ from pathlib import Path
 
 import scanner
 import sweepbase
-from sweepbase import NUMBER, TEXT, Finding, Item, check_text, parse, said, short, variables
+from sweepbase import MAYBE, NUMBER, TEXT, Finding, Item, check_text, parse, said, short, variables
 
 NAME, ENGLISH = "Staatselemente", "Civic"
 FOLDER, SEATS, BUILDINGS = "common/governments/civics/", "common/governments/councilors/", "common/buildings/"
-POSTEN, MODIFIKATOR, GEBAEUDE = "Ratsposten", "Modifikator", "Gebäude"
-KINDS = (TEXT, MODIFIKATOR, POSTEN, GEBAEUDE)
+POSTEN, MODIFIKATOR, GEBAEUDE, WIRKUNG = "Ratsposten", "Modifikator", "Gebäude", "Keine Wirkung"
+KINDS = (TEXT, MODIFIKATOR, POSTEN, GEBAEUDE, WIRKUNG)
 GATES = ("playable", "potential", "possible")
 NOISE = {*GATES, "ai_playable", "random_weight", "ai_weight", "icon", "picture", "alternate_civic_version", "pickable_at_start", "modification", "max_once_global", "flags", "description", "negative_description",
          "leader_class", "is_leader_possible", "ai_hiring_weight", "ai_priority", "civic", "optional"}
+SEAT_TOOLTIPS = ("custom_tooltip", "custom_tooltip_with_modifiers", "conditional_tooltip", "custom_unlock_title")
 CONDITIONS = {"potential", "trigger", "possible", "limit"}   # darin stehen Abfragen, keine Modifikatoren
 NO_MODIFIER = {"mult", "weight", "factor", "days", "key"}
 ASKED = re.compile(r"\b(?:has_\w*civic\w*|[A-Z][A-Z0-9_]*)\s*=\s*\"?(civic_\w+)")
@@ -38,6 +39,7 @@ class World(sweepbase.World):
     used: dict[str, list[str]] = field(default_factory=dict)            # Staatselement -> Dateien, die danach fragen
     vanilla: dict[str, str] = field(default_factory=dict)               # Staatselemente, die es im Grundspiel auch gibt -> englische Beschreibung dort
     buildings: dict[str, bool] = field(default_factory=dict)            # Gebäude -> abgeschaltet?
+    before: set[str] = field(default_factory=set)                       # Staatselemente, die im Grundspiel etwas bewirken
 
 
 def closed(body: list, gates=GATES) -> bool:
@@ -55,29 +57,65 @@ def collect(files: dict[str, list[str]], folder: str = FOLDER) -> dict[str, Item
     return out
 
 
+def buildings_of(files: dict[str, list[str]]) -> dict[str, bool]:
+    """Gebäude -> abgeschaltet?"""
+    return {k: closed(b.body, ("potential", "possible", "allow")) for k, b in collect(files, BUILDINGS).items()}
+
+
+def vanilla_texts(root: Path, folder: str, prefix: str) -> dict[str, str]:
+    """Was es im Grundspiel in diesem Ordner gibt -> englische Beschreibung dort."""
+    out = {key: "" for p in sorted((root / folder).glob("*.txt")) for key, *_ in parse(p.read_text(encoding="utf-8-sig", errors="replace"))}
+    for p in sorted((root / "localisation" / "english").rglob("*.yml")):
+        for line in p.read_text(encoding="utf-8-sig", errors="replace").splitlines():
+            if line.lstrip().startswith(prefix) and (m := scanner.LOC_LINE.match(line)) and (key := m.group(2).removesuffix("_desc")) != m.group(2) and key in out:
+                out[key] = m.group(3)
+    return out
+
+
+def seats_of(files: dict[str, list[str]]) -> dict[str, list[Item]]:
+    out: dict[str, list[Item]] = {}
+    for seat in collect(files, SEATS).values():
+        for civic in seat.get("civic"):
+            out.setdefault(civic, []).append(seat)
+    return out
+
+
+def askers(files: dict[str, list[str]], known) -> dict[str, list[str]]:
+    """Staatselement -> Dateien, die danach fragen."""
+    out: dict[str, list[str]] = {}
+    for rel, lines in files.items():
+        if rel.endswith(".txt") and not rel.startswith(ONLY_AI):
+            for line in lines:
+                if "civic_" in line:
+                    for civic in ASKED.findall(line.split("#", 1)[0]):
+                        if civic in known and rel not in out.setdefault(civic, []):
+                            out[civic].append(rel)
+    return out
+
+
+def _worked_before(root: Path, keys: set[str]) -> set[str]:
+    """Welche davon im Grundspiel etwas bewirken. Gelesen wird das Grundspiel selbst, die Mod ersetzt viele seiner Dateien."""
+    files = {}
+    for sub in ("common", "events") if keys else ():
+        for p in sorted((root / sub).rglob("*.txt")):
+            text = p.read_text(encoding="utf-8-sig", errors="replace")
+            if "civic_" in text:
+                files[p.relative_to(root).as_posix()] = text.splitlines()
+    seats, used = seats_of(files), askers(files, keys)
+    return {k for k, c in collect(files).items() if k in keys and (acts(c) or seats.get(k) or used.get(k))}
+
+
 def build(ix, index, game_root: Path) -> World:
     """ix: deps.Index, index: scanner.LocIndex."""
     mod = {rel: lines for rel, lines in ix.lines.items() if rel not in ix.vanilla}
     every = {k: c for k, c in collect(mod).items() if ("is_origin", "yes") not in c.body}
     w = World({k: c for k, c in every.items() if not closed(c.body)}, index.entries, ix.lines, variables(ix.lines))
     w.skipped = len(every) - len(w.items)
-    for seat in collect(ix.lines, SEATS).values():
-        for civic in seat.get("civic"):
-            w.seats.setdefault(civic, []).append(seat)
-    w.buildings = {k: closed(b.body, ("potential", "possible", "allow")) for k, b in collect(ix.lines, BUILDINGS).items()}
-    for p in sorted((Path(game_root) / FOLDER).glob("*.txt")):
-        w.vanilla |= {key: "" for key, *_ in parse(p.read_text(encoding="utf-8-sig", errors="replace"))}
-    for p in sorted((Path(game_root) / "localisation" / "english").rglob("*.yml")):
-        for line in p.read_text(encoding="utf-8-sig", errors="replace").splitlines():
-            if line.lstrip().startswith("civic_") and (m := scanner.LOC_LINE.match(line)) and (key := m.group(2).removesuffix("_desc")) != m.group(2) and key in w.vanilla:
-                w.vanilla[key] = m.group(3)
-    for rel, lines in ix.lines.items():
-        if rel.endswith(".txt") and not rel.startswith(ONLY_AI):
-            for line in lines:
-                if "civic_" in line:
-                    for civic in ASKED.findall(line.split("#", 1)[0]):
-                        if civic in w.items and rel not in w.used.setdefault(civic, []):
-                            w.used[civic].append(rel)
+    w.seats = seats_of(ix.lines)
+    w.buildings = buildings_of(ix.lines)
+    w.vanilla = vanilla_texts(Path(game_root), FOLDER, "civic_")
+    w.used = askers(ix.lines, w.items)
+    w.before = _worked_before(Path(game_root), {k for k, c in w.items.items() if k in w.vanilla and idle(w, c)})
     return w
 
 
@@ -129,7 +167,7 @@ def named_buildings(w: World, key: str, depth: int = 0) -> list[str]:
     return list(dict.fromkeys(out))
 
 
-def _wrong_building(w: World, ref: str) -> tuple[str, str]:
+def wrong_building(w: World, ref: str) -> tuple[str, str]:
     """(Bemerkung, englisch), leer, wenn mit dem Verweis alles stimmt."""
     if ref not in w.buildings:
         ref = ref.removesuffix("_plural")
@@ -146,12 +184,25 @@ def _wrong_building(w: World, ref: str) -> tuple[str, str]:
             f"the text refers to `{ref}`, " + ("which does not exist" if gone else "which is disabled (always = no)") + (f". `{twin[0]}` has the same name, probably just a wrong reference" if twin else ""))
 
 
+def check_name(w: World, c: Item) -> list[Finding]:
+    """„Tal Shiar“ und „Carpe Diem“ heißen auf Deutsch auch so: Ein gleicher Name ist nur mit englischen Wörtern wie „of“ sicher ein Fehler."""
+    english = set(re.findall(r"[a-z]+", (w.text("english", c.key) or "").lower())) & scanner.EN_STOPWORDS
+    return [f for f in check_text(w, c, c.key, "Der Name", True) if english or not f.cause.startswith("englisch ")]
+
+
+def _no_effect(w: World, c: Item) -> Finding:
+    """Nur ein Verdacht. Ursache ist der Schlüssel wie bei den Funden der KI (Frage B), so bleibt es eine Zeile."""
+    tip = bool(tooltips(c))
+    game = ("Im Grundspiel hat es eine", "It has one in the base game") if c.key in w.before else ("Im Grundspiel ist auch keine zu finden", "None in the base game either") if c.key in w.vanilla else ("Im Grundspiel gibt es das Staatselement nicht", "The civic is not in the base game")
+    return Finding(WIRKUNG, c.key, c.key, ("Ein Tooltip ist da, aber keine Wirkung zu finden. " if tip else "Keine Wirkung zu finden, auch kein Tooltip. ") + game[0]
+                   + ". Geprüft: kein Modifikator, kein Ratsposten, und kein Skript fragt danach, außer für Namen und das Verhalten der KI-Reiche. Die Wirkung kann trotzdem an anderer Stelle stecken, zum Beispiel in einem Event oder einer Technologie",
+                   ("has a tooltip but no effect was found" if tip else "no effect and no tooltip was found") + f". {game[1]}. No modifier, no council position, and no script checks for it. The effect may still be elsewhere, e.g. in an event or a technology", level=MAYBE)
+
+
 def sure(w: World) -> list[Finding]:
     out: list[Finding] = []
     for c in w.items.values():
-        # „Tal Shiar“ und „Carpe Diem“ heißen auf Deutsch auch so: Ein gleicher Name ist nur mit englischen Wörtern wie „of“ sicher ein Fehler
-        english = set(re.findall(r"[a-z]+", (w.text("english", c.key) or "").lower())) & scanner.EN_STOPWORDS
-        out += [f for f in check_text(w, c, c.key, "Der Name", True) if english or not f.cause.startswith("englisch ")] + check_text(w, c, c.key + "_desc", "Die Beschreibung", True)
+        out += check_name(w, c) + check_text(w, c, c.key + "_desc", "Die Beschreibung", True)
         for key in tooltips(c):
             out += check_text(w, c, key, "Der Tooltip", True)
         for name in shown_modifiers(c):
@@ -160,16 +211,18 @@ def sure(w: World) -> list[Finding]:
         for seat in w.seats.get(c.key, []):
             place = f"{seat.file}:{seat.line}"
             out += check_text(w, c, seat.key, "Der Name des Ratspostens", True, POSTEN, place)
-            for key in tooltips(seat, ("custom_tooltip", "custom_tooltip_with_modifiers", "conditional_tooltip", "custom_unlock_title")):
+            for key in tooltips(seat, SEAT_TOOLTIPS):
                 out += check_text(w, c, key, "Ein Tooltip des Ratspostens", True, POSTEN, place)
             for name in shown_modifiers(seat):
                 if key := modifier_key(w, name):
                     out += check_text(w, c, key, "Der Name eines Modifikators", False, MODIFIKATOR, place)
         refs = [b for key in (c.key + "_desc", *tooltips(c), *(k for seat in w.seats.get(c.key, []) for k in tooltips(seat))) for b in named_buildings(w, key)]
         for ref in dict.fromkeys(refs):
-            note, english = _wrong_building(w, ref)
+            note, english = wrong_building(w, ref)
             if note:
                 out.append(Finding(GEBAEUDE, c.key, f"gebäude {ref}", note, english))
+        if idle(w, c):
+            out.append(_no_effect(w, c))
     seen: set[tuple] = set()                                 # derselbe Modifikator im Staatselement und im Ratsposten
     return [f for f in out if (f.key, f.cause) not in seen and not seen.add((f.key, f.cause))]
 
@@ -190,38 +243,48 @@ Normal und kein Fehler: Der Text nennt nicht jede Wirkung. Nennt der Text etwas,
 Allgemeine Wörter wie Rat, Handel, Einheit, Kaserne oder Priester passen zu Star Trek."""
 
 
-def tell(w: World, c: Item) -> str:
-    cut = lambda s, n: s if len(s) <= n else s[:n].rstrip() + " …"
-    out = [f"Schlüssel: {c.key}"]
+def cut(text: str, n: int) -> str:
+    return text if len(text) <= n else text[:n].rstrip() + " …"
 
-    def text(what: str, key: str, n: int = 350):
+
+def head(w: World, c: Item, tips: list[str]) -> list[str]:
+    """Texte und Herkunft."""
+    out = [f"Schlüssel: {c.key}"]
+    for what, key, n in (("Name", c.key, 350), ("Beschreibung", c.key + "_desc", 350), *(("Tooltip", t, 500) for t in tips[:3])):
         for lang, word in (("english", "EN"), ("german", "DE")):
             if t := said(w, lang, key):
                 out.append(f"{what} {word}: {cut(t, n)}")
-    text("Name", c.key)
-    text("Beschreibung", c.key + "_desc")
-    for key in tooltips(c)[:3]:
-        text("Tooltip", key, 500)
     same = (w.text("english", c.key + "_desc") or "").strip() == w.vanilla.get(c.key, "").strip()
-    out.append("Herkunft: " + (("Grundspiel, " + ("Beschreibung unverändert" if same else "Beschreibung für die Mod geändert")) if c.key in w.vanilla else "nur in dieser Mod"))
+    return out + ["Herkunft: " + (("Grundspiel, " + ("Beschreibung unverändert" if same else "Beschreibung für die Mod geändert")) if c.key in w.vanilla else "nur in dieser Mod")]
+
+
+def tail(w: World, c: Item, names: list[str]) -> list[str]:
+    """Wer danach fragt, das Skript und was die Modifikatoren heißen."""
+    used = sorted(w.used.get(c.key, []))
+    out = [f"Andere Skripte fragen danach: {', '.join(used[:5])}" + (" und weitere" if len(used) > 5 else "")] if used else []
+    if script := short(c.body, NOISE):
+        out += ["Skript:", cut(script, 1200)]
+    named = [f"{n} = {t}" for n in dict.fromkeys(names) if (key := modifier_key(w, n)) and (t := said(w, "english", key))]
+    return out + (["Bedeutung: " + "; ".join(named[:10])] if named else [])
+
+
+def tell(w: World, c: Item) -> str:
+    out = head(w, c, tooltips(c))
     names = modifiers(c)
     for seat in w.seats.get(c.key, [])[:2]:
         out.append(f"Ratsposten: {said(w, 'english', seat.key) or seat.key}: " + cut(short([(k, v) for k, v in seat.body if k.endswith("modifier")]).replace("\n", " ") or "ohne Modifikator", 400))
         names = names + modifiers(seat)
-    used = sorted(w.used.get(c.key, []))
-    if used:
-        out.append(f"Andere Skripte fragen danach: {', '.join(used[:5])}" + (" und weitere" if len(used) > 5 else ""))
-    elif idle(w, c):
-        out.append(IDLE)
-    if script := short(c.body, NOISE):
-        out += ["Skript:", cut(script, 1200)]
-    named = [f"{n} = {t}" for n in dict.fromkeys(names) if (key := modifier_key(w, n)) and (t := said(w, "english", key))]
-    return "\n".join(out + (["Bedeutung: " + "; ".join(named[:10])] if named else []))
+    return "\n".join(out + ([IDLE] if idle(w, c) else []) + tail(w, c, names))
+
+
+def acts(c: Item) -> bool:
+    """Bewirkt der Eintrag selbst etwas?"""
+    return bool(modifiers(c)) or any(k not in NOISE and k not in ("modifier", "swap_type") for k, _ in c.body)
 
 
 def idle(w: World, c: Item) -> bool:
     """Nichts gefunden, was im Spiel etwas bewirkt."""
-    return not (modifiers(c) or w.seats.get(c.key) or w.used.get(c.key) or any(k not in NOISE and k not in ("modifier", "swap_type") for k, _ in c.body))
+    return not (acts(c) or w.seats.get(c.key) or w.used.get(c.key))
 
 
 def excused(w: World, c: Item, letter: str) -> bool:
