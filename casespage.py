@@ -8,6 +8,7 @@ from tkinter import messagebox, ttk
 
 import batch
 import cases as cs
+import digest
 import glance
 import locate
 import modnews
@@ -457,6 +458,9 @@ class CasesPage:
         m.add_command(label=tr("Fall öffnen"), command=self.open_case, state="normal" if one and not busy else "disabled")
         m.add_command(label=tr("↗ Beitrag"), command=self.open_link, state="normal" if one and sel[0].link else "disabled")
         m.add_command(label="🏷 " + tr("Tags …"), command=self.pick_tags, state="normal" if any(not c.kind for c in sel) else "disabled")
+        idea = one and not sel[0].kind and suggest.find(self.app.SUGGESTIONS, self._idea_of(sel[0]))
+        m.add_command(label=tr("↗ Vorschlag dazu öffnen" if idea else "💡 Vorschlag daraus machen …"), command=(lambda: self.app.open_suggestion(idea)) if idea else self.to_suggestion,
+                      state="normal" if one and not sel[0].kind and not busy else "disabled")
         m.add_separator()
         m.add_command(label="⧉ " + tr("Zusammenlegen …") + (f" ({len(sel)})" if len(sel) > 1 else ""), command=self.join, state="normal" if len(sel) > 1 and not busy else "disabled")
         rest = [c for c in sel if not c.archived]
@@ -469,6 +473,21 @@ class CasesPage:
             m.add_command(label="🗑 " + tr("Alle automatisch gefundenen Entwürfe löschen …") + f" ({len(auto)})", command=lambda: self.delete(auto),
                           state="disabled" if busy else "normal")
         return m
+
+    def _idea_of(self, c: cs.Case) -> str:
+        """Kennung des Vorschlags zu diesem Fall. Beim offenen Fall zählt, was das Fenster weiß."""
+        return self.app._to_suggestion if c.id == self.app.case_id(create=False) else c.suggestion
+
+    def to_suggestion(self) -> digest.ToSuggestion | None:
+        """Fall öffnen, dann dieselbe Vorschau wie „💡 Aus diesem Fall …“."""
+        app, sel = self.app, self._chosen()
+        if len(sel) != 1 or sel[0].kind or app._busy:
+            return None
+        if sel[0].id != app.case_id(create=False):
+            app.open_case_file(sel[0].file)
+            if sel[0].id != app.case_id(create=False):       # ging nicht auf, der Grund steht unten im Fenster
+                return None
+        return digest.to_suggestion(app)
 
     def archive(self, sel: list[cs.Case]):
         ideas = [c.file for c in sel if c.kind]

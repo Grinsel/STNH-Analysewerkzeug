@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.94.0 · Stand 25.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.95.1 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -242,7 +242,7 @@ wieder rückgängig machen und nicht als Lösung melden.
    den Haken „Lösung in der Testmod getestet“.
    **Σ Aus dem ganzen Fall …** (neben „Problem“) nimmt alle Runden statt nur die letzte Antwort: lokal oder mit Claude zusammenfassen, in der Vorschau lesen und ändern, ankreuzen, übernehmen.
    Unten steht, was weggelassen wurde. Wo schon etwas steht, ist der Haken aus. Was dort vorher stand, liegt danach im Debug-Protokoll des Falls (`bugreport_vorher.json`).
-   **Tags** (oben im Bugreport): Das Werkzeug schlägt passende aus Fehlerart, Dateien und Event vor, ohne KI. Mit **🏷 Ändern …** wählst du selbst, deine Wahl bleibt. Discord erlaubt fünf je Beitrag, „Open“ zählt mit.
+   **Tags** (oben im Bugreport): Das Werkzeug schlägt passende aus Fehlerart, Event, „Was / Wo“, Ursache und den gefundenen Dateien vor, ohne KI. Mit **🏷 Ändern …** wählst du selbst, deine Wahl bleibt. Discord erlaubt fünf je Beitrag, „Open“ zählt mit.
    In „Meldungen“ gibt es dazu eine Spalte und einen Filter, **🏷 Tags …** ändert alle markierten Fälle auf einmal. Die Liste der Tags steht unter ⚙ Einstellungen.
 4. **Anhänge**: Spielstände, Screenshots, error.log, **game.log-Auszug** (Zeilen mit der Event-ID, automatisch).
    Bilder aus der Fehlersuche kommen beim Öffnen des Reiters von selbst dazu, auch später angehängte. Änderst du die Liste hier selbst, bleibt sie so, weitere holst du dann mit „Aus Fehlersuche“. ✕ nimmt ein Bild nur aus dem Bericht, in der Fehlersuche bleibt es.
@@ -519,6 +519,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - Im Vorschlag kopiert **▶ Schritt …** erst den Titel, dann den Beitrag. Mit dem Haken **⌨ Mit Taste F8** geht das, ohne Discord zu verlassen. **Texte als Kasten** lässt sich abschalten.
 - **💡 Aus diesem Fall …** (Fehlersuche) macht aus dem offenen Fall einen Vorschlag: Eine KI (lokal oder Claude) verteilt Beschreibung, Analyse und Rückfragen auf die drei Felder, auf Englisch.
   **Ohne KI: Texte übernehmen** kopiert sie nur. Erst die Vorschau lesen und ändern, dann übernehmen. Der Fall bleibt erhalten, danach öffnet derselbe Knopf den Vorschlag dazu.
+  Dasselbe geht in „Meldungen“ mit Rechtsklick auf einen Fall: **💡 Vorschlag daraus machen …**. Ist der Fall noch ein Entwurf, fragt das Werkzeug danach einmal, ob er ins Archiv soll.
 - **Rechtsklick** in „Meldungen“: Fälle **ins Archiv** verschieben oder **löschen**, auch mehrere auf einmal (Strg oder Umschalt
   + Klick). Gelöschte Fälle liegen samt Fallordner im Windows-Papierkorb. Vorher kommt eine Rückfrage mit allen Titeln, bei
   gemeldeten Fällen mit Warnung. Debug-Protokoll und Bugreport-Ordner bleiben.

@@ -33,14 +33,22 @@ def parse(text: str) -> list[str]:
     return list(dict.fromkeys(x for x in (" ".join(p.split()) for p in text.split(",")) if x and x != OPEN))
 
 
-def suggest(known: list[str], kind: str = "", files=(), event: str = "", what: str = "") -> list[str]:
-    """known: Liste aus den Einstellungen. Hat das Team einen Tag umbenannt, zählt das erste Wort."""
+PATH = re.compile(r"(?<!\w)(?:common|events|gfx|interface|localisation|map)/[\w./\-]+", re.I)
+
+
+def paths(text: str) -> list[str]:
+    """Dateien der Mod, die in einem Text genannt sind."""
+    return [p.rstrip(".-") for p in PATH.findall(text.replace("\\", "/"))]
+
+
+def topics(kind: str = "", files=(), event: str = "") -> list[str]:
+    """Themen, wie sie in DEFAULT heißen."""
     files = [f.replace("\\", "/") for f in files if f]
     has = lambda rx: any(re.search(rx, f, re.I) for f in files)
     want = []
     if kind == "crash":
         want.append("Crash")
-    if kind == "text" or what.startswith("localisation/") or has(r"^localisation/"):
+    if kind == "text" or has(r"^localisation/"):
         want.append("Localization (Text)")
     if event or kind == "event" or has(r"^events/"):
         want.append("Event")
@@ -54,6 +62,14 @@ def suggest(known: list[str], kind: str = "", files=(), event: str = "", what: s
         want.append("3D (Models)")
     if has(r"\.dds$|\.gfx$|^gfx/interface/"):
         want.append("2D (Icons)")
+    return want
+
+
+def suggest(known: list[str], kind: str = "", files=(), event: str = "", what: str = "", cause: str = "") -> list[str]:
+    """known: Liste aus den Einstellungen. Hat das Team einen Tag umbenannt, zählt das erste Wort. files: Treffer der Fehlersuche.
+    what: „Was / Wo“, zählt wie ein Treffer. cause: nennt manchmal auch Dateien am Rand, füllt deshalb nur auf, was noch Platz hat."""
+    want = topics(kind, [*files, *paths(what)], event)
+    want += [t for t in topics(files=paths(cause)) if t not in want]
     first = lambda s: re.split(r"[\s(/&]", s.casefold())[0]
     out = []
     for w in ["Bug", *(want or ["To be Categorized"])]:

@@ -6706,5 +6706,17 @@
  "Die Entwickler bitten um einen Nachtest (Pending Beta Testing). Mit „Behoben“ oder „Noch da“ antworten, der Status ändert sich mit.": {
   "en": "The developers ask for a retest (Pending Beta Testing). Answer with \"Fixed\" or \"Still there\", the status changes with it.",
   "fi": "Kehittäjät pyytävät uudelleentestausta (Pending Beta Testing). Vastaa \"Korjattu\" tai \"Yhä olemassa\", tila muuttuu samalla."
+ },
+ "💡 Vorschlag daraus machen …": {
+  "en": "💡 Turn into a suggestion …",
+  "fi": "💡 Tee tästä ehdotus …"
+ },
+ "Vorschlag angelegt": {
+  "en": "Suggestion created",
+  "fi": "Ehdotus luotu"
+ },
+ "Soll der Fall jetzt ins Archiv? Er bleibt dort mit allem Inhalt erhalten und verweist auf den Vorschlag.\n\nBei „Nein“ bleibt er als Entwurf in der Liste.": {
+  "en": "Move the case to the archive now? It keeps all its content there and refers to the suggestion.\n\nWith \"No\" it stays in the list as a draft.",
+  "fi": "Siirretäänkö tapaus nyt arkistoon? Se säilyy siellä kaikkine sisältöineen ja viittaa ehdotukseen.\n\nJos valitset \"Ei\", se jää luetteloon luonnoksena."
  }
 }

@@ -25,6 +25,15 @@ class Suggesting(unittest.TestCase):
         everything = ask("text", ["events/a", "interface/a.gui", "common/buildings/a", "map/a", "a.mesh", "a.dds"], "x")
         self.assertEqual((len(everything), tags.warning(everything)), (4, ""))                # mit „Open“ genau fünf
 
+    def test_files_named_in_the_report(self):
+        ask = lambda *a, **k: tags.suggest(list(tags.DEFAULT), *a, **k)[1:]
+        for what, want in (("events/a.txt, line 3", "Event"), ("map/setup_scenarios/a.txt", "Generation (Map)"), ("siehe common\\buildings\\a.txt.", "Economy"), ("interface/a.gui, line 9", "UI (Interface)"),
+                           ("gfx/interface/icons/a.dds", "2D (Icons)"), ("gfx/models/a.mesh", "3D (Models)"), ("Borg-Ende", "To be Categorized"), ("mein_events/a.txt", "To be Categorized")):
+            self.assertEqual((ask(what=what), ask(cause=what)), ([want], [want]), what)
+        self.assertEqual(ask(what="map/a.txt", cause="In events/b.txt, line 4 fehlt der Aufruf."), ["Generation (Map)", "Event"])
+        full = ask(what="map/a.txt", cause="localisation/german/a.yml, events/b.txt, interface/c.gui, common/buildings/d.txt")
+        self.assertEqual((full[0], len(full)), ("Generation (Map)", 3))                       # „Was / Wo“ fällt nie der Ursache zum Opfer
+
     def test_renamed_tags(self):
         self.assertEqual(tags.suggest(["Bug", "Localization & Text", "Neu"], "text"), ["Bug", "Localization & Text"])
         self.assertEqual(tags.suggest(["Ganz anders"], "text"), [])
@@ -54,6 +63,10 @@ class InTheTool(AppCase):
         app, r = self.app, self.app.report_page
         self.case()
         app.bug_hits = [bugsearch.Hit("Event", "x.1", "", "events/a.txt", 1, 1)]
+        r._set(r.txt["cause"], "interface/a.gui, line 3")
+        r.preview()
+        self.assertEqual(r.chosen_tags(), ["Bug", "Event", "UI (Interface)"])
+        r._set(r.txt["cause"], "")
         r.preview()
         self.assertEqual((r.chosen_tags(), "(Vorschlag)" in r.lbl_tags.cget("text")), (["Bug", "Event"], True))
         app.save_case()
