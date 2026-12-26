@@ -1317,10 +1317,10 @@ class TestmodPage:
         app._wrapped(ttk.Label(lb, textvariable=self.var_src, style="Muted.TLabel")).pack(side="left", fill="x", expand=True, padx=6)
         self.lst_loc = tk.Listbox(left, height=2, relief="flat", highlightthickness=0,
                                   selectmode="extended", exportselection=False)
+        b3 = ttk.Frame(left)
+        b3.pack(side="bottom", fill="x", pady=2)             # vor der Liste: Wird es eng, gibt sie nach und nicht der Knopf
         self.lst_loc.pack(fill="both", expand=True)
         self.lst_loc.bind("<<ListboxSelect>>", lambda e: self._loc_pick())
-        b3 = ttk.Frame(left)
-        b3.pack(fill="x", pady=2)
         ttk.Button(b3, text="Herausnehmen", command=self.remove_loc).pack(side="left")
         self.app.texts_extra = getattr(self.app, "texts_extra", []) + [self.lst_loc, self.lst_sugg]
 
