@@ -61,7 +61,7 @@ class CasesPage:
         many = self.bar = flow.Flow(page, app.scale)
         many.pack(fill="x", pady=(0, 6))
         self.var_marked = tk.StringVar()
-        self.cmb_set = ttk.Combobox(many, state="readonly", width=21, height=len(cs.STATUS))
+        self.cmb_set = ttk.Combobox(many, state="readonly", width=38, height=len(cs.STATUS))
         self.cmb_set.log_name = "Status setzen"
         self.tip_set = tip(self.cmb_set, "")._tip             # nennt die Namen aus dem Forum
         self.cmb_set.bind("<<ComboboxSelected>>", lambda e: self.set_status())
@@ -127,7 +127,7 @@ class CasesPage:
         i = self.cmb.current() if chosen is None else chosen
         self.cmb.configure(values=[tr(x) for x in self.filters])
         self.cmb.current(max(i, 0))
-        self.cmb_set.configure(values=[tr(x) for x in cs.STATUS])
+        self.cmb_set.configure(values=[cs.with_forum(x) for x in cs.STATUS])
         self.tip_set.text = cs.forum_list()
         self.cmb_set.set("")
         i = self.cmb_review.current()

@@ -1,7 +1,7 @@
 # Zweiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Titelleisten und Punkte (G119) ist 1.114.1.
+Ergebnis: Titelleisten und Punkte (G119) ist 1.114.1. Verlauf (G118) ist 1.115.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -141,3 +141,14 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Jedes Fenster bekommt seine Titelleiste jetzt in dem Augenblick, in dem es erscheint, egal zu welchem anderen Fenster es gehört. Neue Fenster können also nicht mehr fehlen. Beim Wechsel der Farbe werden alle durchgegangen, auch verschachtelte.
 - Gewählt ist der Punkt ganz in der Akzentfarbe gefüllt, sonst leer, in allen Farben und Formen. Er wächst mit der Vergrößerung wie die Haken.
 - Die Farben prüft ein Test, das Aussehen auf dem Bildschirm habe ich nicht gesehen.
+
+**G118 · Verlauf mit dem Entwickler, 1.115.0**
+
+- Aufgeteilt wie im Bild: links die Nachrichten, rechts die gewählte, oben Status und „↗ Beitrag“. Unter 820 Pixeln Breite (mal Vergrößerung) steht der Verlauf oben. Die Nachrichten gehen auch mit den Pfeiltasten.
+- **Art:** gespeichert als `art` je Nachricht, ohne Angabe „Frage“. `clean` und `together` nehmen sie mit.
+- **Status:** `devtalk.fits` schlägt nur vor, was weiter ist als der jetzige. Abgeschlossene Fälle (behoben, so gewollt, abgelehnt, Bedienfehler) bekommen keinen Vorschlag.
+- **Name im Forum:** `cases.with_forum`, an allen drei Stellen. In „Meldungen“ steht in der Spalte „Status“ weiter nur der eigene Name.
+- **Leeres Formular:** grauer Hinweis im Feld, „＋ Neue Nachricht“ ist solange gesperrt.
+- **Erklärung:** fett und Code werden angezeigt statt der Zeichen, auch Überschriften und Punkte. Dafür lässt sich die Erklärung nicht mehr ändern, nur noch markieren und kopieren. Gespeichert bleibt sie mit den Zeichen.
+- **Claude ohne alte Sitzung** bekommt die früheren Nachrichten und deine Antworten mit, ohne Namen und als fremder Text gekennzeichnet.
+- Bei „Lösung bestätigt“ und den anderen ohne Frage weiß Claude, wie du die Nachricht eingeordnet hast.

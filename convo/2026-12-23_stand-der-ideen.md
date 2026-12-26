@@ -17,7 +17,6 @@ Aufträge der zweiundzwanzigsten Runde, Einzelheiten in `2026-12-27_zweiundzwanz
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G118 | Verlauf mit dem Entwickler, mit Art der Nachricht und Status | beauftragt |
 | G116 | Icons scharf, mit Fadenkreuz | beauftragt |
 | G117 | Einstellungen nach Bereichen sortieren | beauftragt |
 | G120 | Nebenbefund als eigener Fall | beauftragt |
@@ -197,6 +196,7 @@ Aufträge der zweiundzwanzigsten Runde, Einzelheiten in `2026-12-27_zweiundzwanz
 | G112 | Fall aus dem Berichte-Repo holen oder einen vorhandenen ergänzen (`pullcase.py`) | 1.113.0 |
 | G115 | Kurze Anleitung: So legt eine KI einen Fall an (`FAELLE_FUER_KI.md`) | 1.114.0 |
 | G119 | Dunkle Titelleiste in allen Fenstern, Auswahlpunkte richtig herum gefüllt | 1.114.1 |
+| G118 | Verlauf mit dem Entwickler: Art der Nachricht, passender Status, Name im Forum überall | 1.115.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

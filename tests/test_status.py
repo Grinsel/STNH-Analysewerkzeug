@@ -48,8 +48,8 @@ class InTheTool(AppCase):
         self.assertEqual(list(page.tree.get_children()), ids[::-1])
         for s in NEW:
             self.assertIn(s, page.cmb.cget("values"))
-            self.assertIn(s, page.cmb_set.cget("values"))
-            self.assertIn(s, app.report_page.cmb_status.cget("values"))
+            self.assertIn(cases.with_forum(s), page.cmb_set.cget("values"))
+            self.assertIn(cases.with_forum(s), app.report_page.cmb_status.cget("values"))
         page.cmb.current(page.filters.index("so gewollt"))
         page.fill()
         self.assertEqual([page.tree.set(i, "status") for i in page.tree.get_children()], ["so gewollt"])

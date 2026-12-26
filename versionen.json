@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.115.0",
+  "datum": "27.12.2026",
+  "de": [
+   "„💬 Vom Entwickler …“ zeigt jetzt den ganzen Verlauf links und die gewählte Nachricht rechts. Zu jeder wählst du, was sie ist, zum Beispiel „Lösung bestätigt“, und das Werkzeug schlägt den passenden Status vor.",
+   "Überall, wo du einen Status wählst, steht jetzt auch sein Name im Forum, zum Beispiel „angenommen · To be Fixed“."
+  ],
+  "en": [
+   "“💬 From developer …” now shows the whole history on the left and the chosen message on the right. For each you choose what it is, e.g. “Fix confirmed”, and the tool suggests the fitting status.",
+   "Wherever you choose a status, its name in the forum is now shown too, e.g. “accepted · To be Fixed”."
+  ],
+  "fi": [
+   "”💬 Kehittäjältä …” näyttää nyt koko historian vasemmalla ja valitun viestin oikealla. Valitset jokaiselle, mikä se on, esim. ”Korjaus vahvistettu”, ja työkalu ehdottaa sopivaa tilaa.",
+   "Kaikkialla, missä valitset tilan, näkyy nyt myös sen nimi foorumilla, esim. ”To be Fixed”."
+  ]
+ },
+ {
   "version": "1.114.1",
   "datum": "27.12.2026",
   "de": [

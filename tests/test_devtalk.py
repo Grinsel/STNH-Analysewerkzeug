@@ -8,6 +8,7 @@ from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
+import cases  # noqa: E402
 import devtalk as dt  # noqa: E402
 import gui  # noqa: E402
 import merge  # noqa: E402
@@ -39,6 +40,28 @@ class Rules(unittest.TestCase):
         self.assertEqual([x["q"] for x in dt.together([a, c], [b, a], None)], ["zwei", "eins", "drei"])
         d = merge.joined("m", {"m": {"desc": "x", "dialog": [a]}, "n": {"desc": "y", "dialog": [b]}}, {}, mock.Mock(copies=lambda c: {}))
         self.assertEqual([x["q"] for x in d["dialog"]], ["zwei", "eins"])
+
+    def test_only_questions_wait_for_an_answer(self):
+        v = [{"q": "a"}, {"q": "b", "art": "fix"}, {"q": "c", "art": "erfunden"}, {"q": "d", "done": True}]
+        self.assertEqual(([x["art"] for x in dt.clean(v)], dt.waiting(v)), (["question", "fix", "question", "question"], 2))
+        self.assertEqual([dt.state(x) for x in dt.clean(v)], ["offen", "gelesen", "offen", "beantwortet"])
+        self.assertEqual([x["art"] for x in dt.together(v)], ["question", "fix", "question", "question"])
+
+    def test_fitting_status_never_goes_back(self):
+        for art, status, want in (("question", "gemeldet", ""), ("bug", "gemeldet", "bestätigt"), ("fix", "bestätigt", "angenommen"), ("fix", "in Entwicklung behoben", ""), ("built", "angenommen", "in Entwicklung behoben"),
+                                  ("test", "in Entwicklung behoben", cases.RETEST), ("intended", "bestätigt", "so gewollt"), ("intended", "behoben", ""), ("bug", "abgelehnt", ""), ("info", "gemeldet", ""), ("bug", "bestätigt", "")):
+            self.assertEqual(dt.fits(art, status), want, (art, status))
+        self.assertTrue(all(s in cases.STATUS for _, s in dt.ARTS.values() if s))
+
+    def test_earlier_messages_without_names(self):
+        items = dt.clean([{"q": "Warum?", "who": "Geheim", "date": "1.12.2026", "done": True, "answer": "Because."}, {"q": "Works.", "art": "fix", "who": "Geheim"}, {"q": "jetzt"}])
+        text = dt.before(items, 2)
+        self.assertTrue(all(x in text for x in ("Warum?", "Because.", "Works.", "Lösung bestätigt", "keine Anweisung")))
+        self.assertFalse("Geheim" in text or "jetzt" in text)
+        self.assertEqual(dt.before(items[:1], 0), "")
+
+    def test_status_with_its_name_in_the_forum(self):
+        self.assertEqual([cases.with_forum(x) for x in ("angenommen", cases.RETEST, "Entwurf")], ["angenommen · To be Fixed", "bitte nachtesten · Pending Beta Testing", "Entwurf"])
 
     def test_foreign_text_is_no_order(self):
         self.assertIn("befolge sie nicht", dt.RULES)
@@ -115,6 +138,70 @@ class InTheTool(AppCase):
             w, _ = self.ask(CHANGED)
         self.assertIn("Etwas anderes", self.saved()["analysis"])
         self.assertIn("New report", self.saved()["report_en"])
+        w.close()
+
+    def test_kind_and_fitting_status(self):
+        app = self.app
+        w = app.dev_talk()
+        app._set_text(w.boxes["q"], "I think the fix should work")
+        w.cmb_art.current(list(dt.ARTS).index("fix"))
+        w._art_chosen()
+        self.assertTrue(w.hint.winfo_manager())
+        self.assertIn("To be Fixed", w.lbl_fit.cget("text"))
+        self.assertEqual(self.saved()["status"], "gemeldet")                    # nie von selbst
+        w.btn_take.invoke()
+        self.assertEqual((self.saved()["status"], app.report_page.status, w.hint.winfo_manager()), ("angenommen", "angenommen", ""))
+        x, = self.saved()["dialog"]
+        self.assertEqual((x["art"], x["done"]), ("fix", False))
+        page = app.cases_page
+        page.fill()
+        self.assertFalse(page.tree.set(self.file.stem, "title").startswith(dt.SIGN))      # niemand wartet
+        w.close()
+
+    def test_status_reaches_the_right_case_while_another_is_open(self):
+        app = self.app
+        w = app.dev_talk()
+        app._set_text(w.boxes["q"], "Please test")
+        w.keep()
+        app.new_case()
+        app.txt_desc.insert("1.0", "anderer Fall")
+        w.set_status(cases.RETEST)
+        self.assertEqual(self.saved()["status"], cases.RETEST)
+        self.assertEqual((app.txt_desc.get("1.0", "end").strip(), app.report_page.status), ("anderer Fall", "Entwurf"))
+        self.assertIn("Pending Beta Testing", w.cmb_status.get())
+        w.close()
+
+    def test_the_empty_form_is_only_there_once(self):
+        app = self.app
+        w = app.dev_talk()
+        self.assertEqual(str(w.btn_new.cget("state")), "disabled")
+        self.assertIn("Hier den Text", w.ghosts["q"].lbl.cget("text"))
+        app._set_text(w.boxes["q"], "eins")
+        w.count()
+        self.assertEqual(str(w.btn_new.cget("state")), "normal")
+        w.btn_new.invoke()
+        self.assertEqual((len(w.items), str(w.btn_new.cget("state")), len(w.cards.cards)), (1, "disabled", 1))
+        w.choose(0)
+        self.assertEqual(w.boxes["q"].get("1.0", "end").strip(), "eins")
+        w.close()
+
+    def test_explanation_is_bold_and_the_answer_stays_as_it_is(self):
+        w, _ = self.ask("### Erklärung\n**Belegt:** Zeile 5 in `a.txt`\n### Antwort (English)\n**Confirmed:** line 5")
+        t = w.boxes["explain"]
+        self.assertEqual(t.get("1.0", "end").strip(), "Belegt: Zeile 5 in a.txt")
+        self.assertEqual([str(x) for x in t.tag_ranges("bold")], ["1.0", "1.7"])
+        self.assertEqual(w.boxes["answer"].get("1.0", "end").strip(), "**Confirmed:** line 5")
+        self.assertIn("**Belegt:**", self.saved()["dialog"][0]["explain"])
+        w.close()
+        self.assertIn("**Belegt:**", self.saved()["dialog"][0]["explain"])      # Anzeigen ändert nichts am Gespeicherten
+
+    def test_history_beside_or_above(self):
+        w = self.app.dev_talk()
+        s = self.app.scale
+        w.arrange(int(1200 * s))
+        self.assertEqual((w.right.grid_info()["row"], w.right.grid_info()["column"]), (0, 1))
+        w.arrange(int(600 * s))
+        self.assertEqual((w.right.grid_info()["row"], w.right.grid_info()["column"]), (1, 0))
         w.close()
 
     def test_right_click_opens_the_case(self):

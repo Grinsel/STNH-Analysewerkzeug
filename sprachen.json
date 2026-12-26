@@ -7787,10 +7787,6 @@
   "en": "Keep, check and answer questions from the developers",
   "fi": "Tallenna, tarkista ja vastaa kehittäjien kysymyksiin"
  },
- "Rückfragen vom Entwickler": {
-  "en": "Questions from the developer",
-  "fi": "Kehittäjän kysymykset"
- },
  "☁ Mit Claude prüfen": {
   "en": "☁ Check with Claude",
   "fi": "☁ Tarkista Claudella"
@@ -7807,21 +7803,9 @@
   "en": "answered",
   "fi": "vastattu"
  },
- "＋ Neue Rückfrage": {
-  "en": "＋ New question",
-  "fi": "＋ Uusi kysymys"
- },
- "Name (freiwillig, bleibt auf diesem PC):": {
-  "en": "Name (optional, stays on this PC):",
-  "fi": "Nimi (vapaaehtoinen, jää tälle koneelle):"
- },
  "Datum:": {
   "en": "Date:",
   "fi": "Päiväys:"
- },
- "Text des Entwicklers": {
-  "en": "Text of the developer",
-  "fi": "Kehittäjän teksti"
  },
  "Erklärung für dich": {
   "en": "Explanation for you",
@@ -7850,10 +7834,6 @@
  "Antwort: {} von {} Zeichen. Das ist zu lang für eine Nachricht in Discord.": {
   "en": "Answer: {} of {} characters. That is too long for one Discord message.",
   "fi": "Vastaus: {}/{} merkkiä. Se on liian pitkä yhteen Discord-viestiin."
- },
- "Kopiert. Die Rückfrage gilt jetzt als beantwortet.": {
-  "en": "Copied. The question now counts as answered.",
-  "fi": "Kopioitu. Kysymys on nyt merkitty vastatuksi."
  },
  "Bitte zuerst den Text des Entwicklers einfügen.": {
   "en": "Please paste the text of the developer first.",
@@ -8042,5 +8022,105 @@
  "Fall aus dem Berichte-Repo angelegt und geöffnet. Nicht geladen: {}": {
   "en": "Case from the reports repo created and opened. Not loaded: {}",
   "fi": "Raporttivaraston tapaus luotu ja avattu. Ei ladattu: {}"
+ },
+ "Verlauf mit dem Entwickler": {
+  "en": "History with the developer",
+  "fi": "Keskustelu kehittäjän kanssa"
+ },
+ "Frage": {
+  "en": "Question",
+  "fi": "Kysymys"
+ },
+ "Fehler bestätigt": {
+  "en": "Bug confirmed",
+  "fi": "Virhe vahvistettu"
+ },
+ "Lösung bestätigt": {
+  "en": "Fix confirmed",
+  "fi": "Korjaus vahvistettu"
+ },
+ "Ist eingebaut": {
+  "en": "Is built in",
+  "fi": "On lisätty"
+ },
+ "Bitte testen": {
+  "en": "Please test",
+  "fi": "Testaa"
+ },
+ "So gewollt": {
+  "en": "Intended",
+  "fi": "Tarkoituksellista"
+ },
+ "Nur zur Kenntnis": {
+  "en": "Just for information",
+  "fi": "Vain tiedoksi"
+ },
+ "gelesen": {
+  "en": "read",
+  "fi": "luettu"
+ },
+ "derselbe Status wie im Bugreport": {
+  "en": "the same status as in the bug report",
+  "fi": "sama tila kuin virheraportissa"
+ },
+ "＋ Neue Nachricht": {
+  "en": "＋ New message",
+  "fi": "＋ Uusi viesti"
+ },
+ "Nachricht des Entwicklers": {
+  "en": "Message of the developer",
+  "fi": "Kehittäjän viesti"
+ },
+ "Das ist:": {
+  "en": "This is:",
+  "fi": "Tämä on:"
+ },
+ "Name (bleibt auf diesem PC):": {
+  "en": "Name (stays on this PC):",
+  "fi": "Nimi (jää tälle koneelle):"
+ },
+ "Status übernehmen": {
+  "en": "Use this status",
+  "fi": "Käytä tätä tilaa"
+ },
+ "Dazu passt der Status „{}“.": {
+  "en": "The status “{}” fits this.",
+  "fi": "Tähän sopii tila ”{}”."
+ },
+ "Hier den Text aus Discord einfügen": {
+  "en": "Paste the text from Discord here",
+  "fi": "Liitä Discordin teksti tähän"
+ },
+ "Status geändert: {}": {
+  "en": "Status changed: {}",
+  "fi": "Tila muutettu: {}"
+ },
+ "Leer. „☁ Mit Claude prüfen“ schreibt hier eine Erklärung.": {
+  "en": "Empty. “☁ Check with Claude” writes an explanation here.",
+  "fi": "Tyhjä. ”☁ Tarkista Claudella” kirjoittaa tähän selityksen."
+ },
+ "Leer. „☁ Mit Claude prüfen“ geht auch hier, ist aber nicht nötig.": {
+  "en": "Empty. “☁ Check with Claude” works here too, but is not needed.",
+  "fi": "Tyhjä. ”☁ Tarkista Claudella” toimii myös tässä, mutta ei ole tarpeen."
+ },
+ "Leer.": {
+  "en": "Empty.",
+  "fi": "Tyhjä."
+ },
+ "Leer. Diese Nachricht braucht keine Antwort.": {
+  "en": "Empty. This message needs no answer.",
+  "fi": "Tyhjä. Tämä viesti ei tarvitse vastausta."
+ },
+ "Kopiert. Die Nachricht gilt jetzt als beantwortet.": {
+  "en": "Copied. The message now counts as answered.",
+  "fi": "Kopioitu. Viesti on nyt merkitty vastatuksi."
+ },
+ "Entwickler": {
+  "en": "Developer",
+  "fi": "Kehittäjä"
+ },
+ "Nachrichten": {
+  "en": "Messages",
+  "fi": "Viestit"
  }
 }

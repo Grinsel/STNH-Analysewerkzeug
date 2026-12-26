@@ -96,7 +96,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.114.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.115.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -754,6 +754,8 @@ class App(tk.Tk):
             ([self.text_page.tree] if hasattr(self, "text_page") else []) + ([self.log_page.tree] if hasattr(self, "log_page") else []) + \
             ([self.cases_page.tree] if hasattr(self, "cases_page") else []) + \
             ([self.audit_page.tree] if hasattr(self, "audit_page") else [])
+        if self._devtalk and self._devtalk.winfo_exists():
+            self._devtalk.fill()                             # die Nachrichten tragen ihre Farben selbst
         if self._testplan and self._testplan.winfo_exists():
             t = self._testplan.tree
             for tag, colour in (("head", "accent"), (testplan.OK, "ok"), (testplan.BUG, "bad"), (testplan.SKIP, "muted"), (testplan.LATER, "warn")):
@@ -842,7 +844,7 @@ class App(tk.Tk):
         self.var_mod = tk.StringVar(value=self.cfg["mod_root"])
         self.var_game = tk.StringVar(value=self.cfg["game_root"])
         self._flags = {code: lang.flag(self, code, int(14 * self.scale)) for code in lang.LANGS}   # Referenz halten
-        self._settings = self._testplan = None
+        self._settings = self._testplan = self._devtalk = None
         self.gears: list[ttk.Button] = []
         tip(ttk.Button(top, text=VERSION, style="Small.TButton", command=self.show_versions), "Was ist neu?").pack(side="right", padx=(near, 0))
         self.gear(top).pack(side="right")
@@ -1154,7 +1156,6 @@ class App(tk.Tk):
         self.btn_ask = ttk.Button(side, text="☁ Fragen", command=self.ask_claude)
         self.btn_ask.pack(fill="x")
         ttk.Button(side, text="⤢ Großes Fenster", command=self.ask_window).pack(fill="x", pady=(4, 0))
-        self._devtalk = None
         tip(ttk.Button(side, text="💬 Vom Entwickler …", command=self.dev_talk), "Rückfragen der Entwickler festhalten, prüfen und beantworten").pack(fill="x", pady=(4, 0))
         self.txt_ask = self._textbox(ask, height=4, mono=False)
         self.txt_ask.configure(width=30)                     # wächst mit; breiter verdrängt er in schmalen Fenstern den Bildlauf
@@ -3258,8 +3259,9 @@ class App(tk.Tk):
             return final
         self.follow_up(question, "Rückfrage des Testers", rules, after)
 
-    def follow_up(self, question: str, who: str, rules: str, after) -> bool:
-        """Weitere Frage zum offenen Fall. after(Antwort) gibt zurück, worin eine neue Analyse stecken könnte. Ergebnis: Wurde gefragt?"""
+    def follow_up(self, question: str, who: str, rules: str, after, earlier: str = "") -> bool:
+        """Weitere Frage zum offenen Fall. after(Antwort) gibt zurück, worin eine neue Analyse stecken könnte. earlier: was früher geschrieben wurde,
+        für den Fall, dass es die Sitzung nicht mehr gibt. Ergebnis: Wurde gefragt?"""
         if not self.may_ask("claude"):
             return False
         follow = f"{who} zum selben Fall:\n\"\"\"{question}\"\"\"" + rules
@@ -3272,7 +3274,7 @@ class App(tk.Tk):
         fresh = bugsearch.build_bug_prompt(desc, self._mode_note() + self._save_part() + self._bug_ctx_text[:15000], with_tools=True)
         if getattr(self, "_last_bug_analysis", ""):
             fresh += "\n\nBisherige Analyse (kann falsch sein):\n\"\"\"" + self._last_bug_analysis + "\"\"\""
-        fresh += state + f"\n\n{who}:\n\"\"\"{question}\"\"\"" + rules
+        fresh += state + earlier + f"\n\n{who}:\n\"\"\"{question}\"\"\"" + rules
         session = self._claude_session
         self._extra_dirs = self._state_dirs()
         self.sync_files()

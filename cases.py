@@ -220,6 +220,11 @@ def in_forum(status: str) -> str:
     return "" if not status else f"{tr(status)} · {tr('im Forum:')} {FORUM[status]}" if status in FORUM else f"{tr(status)} · {tr('gibt es im Forum nicht')}"
 
 
+def with_forum(status: str) -> str:
+    """„angenommen · To be Fixed“: der eigene Name und der im Forum. Gespeichert wird immer nur der eigene."""
+    return tr(status) + (f" · {FORUM[status]}" if status in FORUM else "")
+
+
 def forum_list() -> str:
     return "\n".join(in_forum(s) for s in STATUS)
 
