@@ -1,7 +1,7 @@
 # Siebzehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (Grinsel)
-Ergebnis: Vorschlag aus „Meldungen“ (G90) ist 1.95.0. Bessere Tags (G91) sind 1.95.1.
+Status: offen (wartet auf Spock: Pull Requests 111 bis 113 der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Ergebnis: Vorschlag aus „Meldungen“ (G90) ist 1.95.0. Bessere Tags (G91) sind 1.95.1. Staatselemente und Claude als Prüfer (G92) sind 1.96.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -76,3 +76,33 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Dateien aus „Was / Wo“ zählen jetzt wie die Treffer der Fehlersuche, auch `map/…` und `gfx/…`. Dateien aus der Ursache kommen dahinter dazu.
 - Wird es zu viel (vier Tags neben „Open“), fällt zuerst weg, was nur aus der Ursache stammt. „Was / Wo“ und die Fehlersuche haben also immer Vorrang.
 - Eigene Tags und gemeldete Fälle bleiben, wie sie sind. Deine Zahlen (21, 18, 11) kann ich ohne deine Fälle nicht nachrechnen, die Regeln sind als Tests nachgebaut.
+
+**3. G92 Großprüfung für Staatselemente, Version 1.96.0:**
+
+- „Bereich“ hat jetzt „Staatselemente“. Bei mir (Beta 287b59) sind das 364: 305 werden geprüft, 59 sind abgeschaltet und werden nur gezählt. Du hattest 57, vermutlich liegt es an der anderen Mod-Version.
+- **Deine Prüffälle findet der Lauf ohne KI alle:** `mod_planet_administrators_upkeep_mult`, `building_galactic_stock_exchange` (mit dem Hinweis auf `building_galactic_exchange`) und die Ratsposten. Von den zwölf ohne Text zeigt er zehn, die anderen beiden
+  gehören zu abgeschalteten Staatselementen.
+- Bei Modifikatoren ohne jeden Text behauptet das Werkzeug nichts, zum Beispiel `envoys_add`: Solche Namen bildet das Spiel teilweise selbst. Ein gleicher Name auf Deutsch und Englisch zählt nur mit englischen Wörtern wie „of“, sonst stünde „Tal Shiar“ da.
+- **Lokale KI:** etwa 30 Häppchen. Sie sieht auch den Ratsposten, welche Skripte nach dem Staatselement fragen, und ob es aus dem Grundspiel stammt und die Beschreibung dort gleich ist. „Keine Wirkung“ zählt nur, wenn das Werkzeug selbst auch keine findet,
+  „Aus Vanilla“ nur bei Staatselementen, die es im Grundspiel gibt.
+- **Claude als Prüfer:** Zeilen mit „Verdacht“ markieren, „☁ Von Claude gegenprüfen“. Die Zahl der Anfragen steht auf dem Knopf und in der Rückfrage, bis zu fünf Zeilen je Anfrage. Claude darf dabei in Mod und Grundspiel lesen. Das Urteil steht in der Spalte
+  „Claude“ und später im Entwurf, der Grund unten. Ist das Kontingent leer, bleibt der Rest markiert. Gilt für beide Bereiche.
+- Anführereigenschaften: an der echten Mod mit der alten Fassung verglichen, alle 1.083 Einträge und 99 Funde sind gleich. Gespeicherte Ergebnisse gelten also weiter.
+- Ein weiterer Bereich ist jetzt ein Modul und eine Zeile in `sweep.AREAS`. Was es braucht, steht oben in `sweepbase.py`.
+
+**Nicht geprüft:** Der Lauf mit einem echten lokalen Modell und mit echtem Claude über die Staatselemente. Beides ist nur mit nachgestellten Antworten getestet. Wie gut die KI „passt zu Star Trek“ beurteilt, zeigt erst dein Lauf.
+
+**Alle drei Aufträge sind fertig.** Jetzt halte ich an.
+
+**Bitte testen:**
+
+1. **Vorschlag (111):** In „Meldungen“ Rechtsklick auf „Anführer bekommen beim Aufstieg …“, „💡 Vorschlag daraus machen …“, übernehmen, Frage nach dem Archiv.
+2. **Tags (112):** Ein paar der 21 Fälle öffnen, die nur „To be Categorized“ hatten. Stimmt „Xindi fehlen auf der Karte 1400+“?
+3. **Ohne KI (113):** Großprüfung, Bereich „Staatselemente“, „▶ Prüfen, ohne KI“. Sind unter „Gebäude“ falsche Treffer dabei?
+4. **Lokale KI (113):** Ein paar Häppchen laufen lassen, anhalten, neu starten, weitermachen.
+5. **Claude (113):** Zwei Zeilen mit „Verdacht“ markieren und gegenprüfen lassen. Passt die Zahl der Anfragen?
+
+**Fragen:**
+
+- Staatselemente ganz ohne Wirkung kann das Werkzeug auch ohne KI finden, so wie bei den Eigenschaften. Soll das als „sicher“ in die Liste, oder bleibt es wie bestellt eine Frage an die KI?
+- 38 Ratsposten gehören zu keinem Staatselement (Forschung, Verteidigung und so weiter). Sollen die ein eigener Bereich werden?

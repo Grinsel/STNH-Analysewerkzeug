@@ -13,89 +13,26 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import scanner
+import sweepbase
+from sweepbase import NUMBER, TEXT, Finding, Item, check_text, parse, said, short, values, variables
 
 NAME, ENGLISH = "Anführereigenschaften", "Leader trait"
 FOLDER = "common/traits/"
 CLASSES = {"commander": "Kommandant", "official": "Beamter", "scientist": "Forscher", "legend": "legendär"}
-TEXT, WIRKUNG, GEWICHT = "Text", "Keine Wirkung", "Grundgewicht"
+WIRKUNG, GEWICHT = "Keine Wirkung", "Grundgewicht"
+KINDS = (TEXT, WIRKUNG, GEWICHT)
 FAR = 3.0                                        # so viel mehr oder weniger als im Grundspiel gilt als starke Abweichung
 # Blöcke und Angaben, die im Spiel etwas bewirken. Wer nichts davon hat, zeigt höchstens Text an
 EFFECTS = re.compile(r"modifier$|^on_gained_effect$|^(?:immortal_leaders|ftl_inhibitor|can_retreat|assembly_score|fleet_specialization_tag)$")
 TOOLTIPS = ("custom_tooltip", "custom_tooltip_with_modifiers", "custom_subtitle")
 # Für die Frage „Passt der Text zur Wirkung?“ unwichtig, kostet nur Platz in der Anfrage
 NOISE = {"inline_script", "icon", "selectable_weight", "ai_weight", "trade_acceptance_weight", "opposites", "leader_potential_add", "sorting_priority", "allowed_archetypes"}
-NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
 # Eine Abfrage kann die Wirkung sein: has_trait = x, oder x als Parameter eines Auslösers. Wer sie nur vergibt (add_trait, 4 = x), zählt nicht
 ASKED = re.compile(r"\b(?:has_\w*trait\w*|[A-Z][A-Z0-9_]*)\s*=\s*\"?([A-Za-z_]\w*)")
 MENTION = re.compile(r"#.*?\b([\w\-]+\.txt)\b")
 
 
-@dataclass
-class Trait:
-    key: str
-    file: str
-    line: int
-    end: int
-    body: list = field(default_factory=list)     # [(Name, Wert oder Liste)]
-    base: str = ""                               # erste Stufe
-    tier: int = 1
-
-    def get(self, name: str) -> list:
-        return [v for k, v in self.body if k == name]
-
-
-def parse(text: str) -> list[tuple[str, object, int, int]]:
-    """Oberste Einträge einer Datei: (Name, Wert oder Liste, erste Zeile, letzte Zeile)."""
-    toks, lines = scanner.tokenize(text)
-    pos = 0
-
-    def block() -> list:
-        nonlocal pos
-        out = []
-        while pos < len(toks) and toks[pos] != "}":
-            key = toks[pos]
-            pos += 1
-            if key == "{":                                   # Block ohne Namen
-                out.append(("", block()))
-                pos += 1
-            elif pos < len(toks) and toks[pos] in ("=", "<", ">", "<=", ">=", "!=", "=="):
-                op = toks[pos]
-                pos += 1
-                if pos >= len(toks):
-                    break
-                if toks[pos] == "{":
-                    pos += 1
-                    out.append((scanner.unquote(key), block()))
-                    pos += 1
-                else:
-                    out.append((scanner.unquote(key), ("" if op == "=" else op + " ") + scanner.unquote(toks[pos])))
-                    pos += 1
-            else:
-                out.append(("", scanner.unquote(key)))
-        return out
-    top = []
-    while pos < len(toks):
-        if toks[pos] in "{}":
-            pos += 1
-            continue
-        start = pos
-        one, before = [], pos
-        key = toks[pos]
-        pos += 1
-        if pos < len(toks) and toks[pos] == "=":
-            pos += 1
-            if pos < len(toks) and toks[pos] == "{":
-                pos += 1
-                one = block()
-                end = min(pos, len(toks) - 1)
-                pos += 1
-                top.append((scanner.unquote(key), one, lines[start], lines[end]))
-            elif pos < len(toks):
-                top.append((scanner.unquote(key), scanner.unquote(toks[pos]), lines[start], lines[pos]))
-                pos += 1
-        pos = max(pos, before + 1)
-    return top
+Trait = Item
 
 
 def for_leaders(body) -> bool:
@@ -130,17 +67,6 @@ def collect(files: dict[str, list[str]]) -> dict[str, Trait]:
     return out
 
 
-def variables(files: dict[str, list[str]]) -> dict[str, str]:
-    """@name -> Wert, wie in common/scripted_variables festgelegt."""
-    out = {}
-    for rel, lines in files.items():
-        if rel.startswith("common/scripted_variables/"):
-            for line in lines:
-                if m := re.match(r"\s*(@\w+)\s*=\s*([^\s#]+)", line):
-                    out.setdefault(m.group(1), m.group(2))
-    return out
-
-
 def weight(t: Trait, known: dict[str, str]) -> tuple[str, float | None]:
     """(so steht es da, Zahl). None, wenn kein Grundgewicht dasteht oder es sich nicht ausrechnen lässt."""
     for v in t.get("selectable_weight"):
@@ -151,20 +77,14 @@ def weight(t: Trait, known: dict[str, str]) -> tuple[str, float | None]:
 
 
 @dataclass
-class World:
-    """Alles, was die Prüfungen nachschlagen."""
-    traits: dict[str, Trait]
-    texts: dict[str, dict]                       # Sprache -> Schlüssel -> LocEntry
-    lines: dict[str, list[str]]                  # alle Skripte von Mod und Grundspiel, wie sie das Spiel lädt
-    vars: dict[str, str]
-    old: dict[str, Trait]                        # Eigenschaften des Grundspiels
-    old_vars: dict[str, str]
-    used: dict[str, str] = field(default_factory=dict)      # Eigenschaft -> Stelle, die sie außerhalb von common/traits nennt
-    low: dict[str, set[str]] = field(default_factory=dict)
+class World(sweepbase.World):
+    old: dict[str, Trait] = field(default_factory=dict)      # Eigenschaften des Grundspiels
+    old_vars: dict[str, str] = field(default_factory=dict)
+    used: dict[str, str] = field(default_factory=dict)       # Eigenschaft -> Stelle, die sie außerhalb von common/traits nennt
 
-    def text(self, lang: str, key: str) -> str | None:
-        e = self.texts.get(lang, {}).get(key)
-        return e.text if e else None
+    @property
+    def traits(self) -> dict[str, Trait]:
+        return self.items
 
 
 def build(ix, index, game_root: Path) -> World:
@@ -174,7 +94,7 @@ def build(ix, index, game_root: Path) -> World:
     for sub in ("common/traits", "common/scripted_variables"):
         for p in sorted((Path(game_root) / sub).glob("*.txt")):
             game[p.relative_to(game_root).as_posix()] = p.read_text(encoding="utf-8-sig", errors="replace").splitlines()
-    w = World(collect(mod), index.entries, ix.lines, variables(ix.lines), collect(game), variables(game))
+    w = World(collect(mod), index.entries, ix.lines, variables(ix.lines), old=collect(game), old_vars=variables(game))
     names = {t.lower(): t for t in w.traits}
     for rel, lines in ix.lines.items():
         if rel.startswith((FOLDER, "common/name_lists/", "common/random_names/")) or not rel.endswith(".txt"):
@@ -185,16 +105,6 @@ def build(ix, index, game_root: Path) -> World:
                     if (key := names.get(said.lower())) and key not in w.used:
                         w.used[key] = f"{rel}:{no}"
     return w
-
-
-@dataclass
-class Finding:
-    kind: str
-    key: str                                     # Eigenschaft
-    cause: str                                   # gleiche Ursache = eine Zeile in der Tabelle
-    note: str
-    english: str = ""                            # für den Bericht
-    sure: bool = True
 
 
 def tooltip_keys(t: Trait) -> list[str]:
@@ -229,25 +139,10 @@ def _promised(w: World, t: Trait) -> str:
 def sure(w: World) -> list[Finding]:
     out: list[Finding] = []
     en, de = (lambda k: w.text("english", k)), (lambda k: w.text("german", k))
+    check = lambda t, key, what, must: out.extend(check_text(w, t, key, what, must))
     families: dict[str, list[Trait]] = {}
     for t in w.traits.values():
         families.setdefault(t.base, []).append(t)
-
-    def check(t: Trait, key: str, what: str, must: bool):
-        """Ein Text: fehlt er, ist er Englisch, zeigt er einen Schlüssel?"""
-        a, b = en(key), de(key)
-        if a is None and b is None:
-            if must:
-                out.append(Finding(TEXT, t.key, f"fehlt {key}", f"{what} fehlt, im Spiel steht der rohe Schlüssel {key}", f"`{key}` has no text, the game shows the raw key"))
-            return
-        if b is None:
-            out.append(Finding(TEXT, t.key, f"deutsch fehlt {key}", f"{what} fehlt auf Deutsch: {key}", f"`{key}` has no German text"))
-        elif a is not None and a == b and not scanner._is_trivial(key, "", a):
-            out.append(Finding(TEXT, t.key, f"englisch {key}", f"{what} ist auf Deutsch noch Englisch: {key}", f"German text of `{key}` is still English"))
-        for lang, text in (("Englisch", a), ("Deutsch", b)):
-            if text and (text.strip().lower() == key.lower() or re.fullmatch(r"[a-z]+(?:_[a-z0-9]+){2,}", text.strip()) or scanner.AUTONAME.match(text.strip())):
-                out.append(Finding(TEXT, t.key, f"roh {key}", f"{what} zeigt auf {lang} keinen echten Text: {key} = „{text[:60]}“", f"`{key}` shows \"{text[:60]}\" instead of a real text"))
-                break
     for base, family in families.items():
         first = w.traits[base]
         check(first, base, "Der Name", True)
@@ -299,54 +194,8 @@ CONTEXT = """Es geht um Eigenschaften von Anführern. Klassen: Kommandant (comma
 Wo eine Wirkung gilt: modifier und fleet_modifier = dort, wo der Anführer eingesetzt ist; planet_modifier = als Gouverneur; sector_modifier = im ganzen Sektor; councilor_modifier = im Rat, das geht mit jeder Klasse; self_modifier = beim Anführer selbst.
 Werte mit _mult sind Anteile: 0.05 heißt +5 %. Bei Kosten, Unterhalt (upkeep) und Zeit ist ein negativer Wert gut.
 Normal und kein Fehler: Höhere Stufen haben andere Werte und eigene Tooltips. „-10 %“ im Text und -0.1 im Skript sind dasselbe. Der Text nennt nicht jede Wirkung. „friendly territory“ und „friendly systems“ meinen dasselbe. Was in [ ] steht, ersetzt das Spiel."""
-VALUE = re.compile(r"\$@(\w+)(?:\|[^$]*)?\$")
-CODE = re.compile(r"§.|£[^£\s]*£?|\\n|\\t")
-
-
-def said(w: World, lang: str, key: str, depth: int = 0) -> str:
-    """Text, wie er im Spiel ungefähr dasteht: Verweise eingesetzt, Farben weg."""
-    text = w.text(lang, key)
-    if text is None:
-        return ""
-    if not w.low:
-        w.low.update({x: {k.lower() for k in v} for x, v in w.texts.items()})
-    text = VALUE.sub(lambda m: w.vars.get("@" + m.group(1), m.group(1)), text)      # $@x_amt|1$ zeigt den Wert der Skriptvariablen
-    if depth < 4:
-        text = scanner.VAR_REF.sub(lambda m: said(w, lang, m.group(1), depth + 1) if w.text(lang, m.group(1)) is not None else m.group(1), text)
-    return " ".join(CODE.sub(" ", text).split())
-
-
-def _short(body, depth: int = 0) -> str:
-    """Block in einer Zeile, ohne was für die Fragen nichts hergibt."""
-    if isinstance(body, str):
-        return body
-    out = []
-    for k, v in body:
-        if depth == 0 and k in NOISE:
-            continue
-        inner = _short(v, depth + 1)
-        out.append(f"{k} = {{ {inner} }}" if k and isinstance(v, list) else f"{k} = {inner}" if k else inner if isinstance(v, str) else f"{{ {inner} }}")
-    return ("\n" if depth == 0 else " ").join(out)
-
-
 def classes(t: Trait) -> list[str]:
     return [CLASSES.get(x, x) for v in t.get("leader_class") for x in ([v] if isinstance(v, str) else [y for _, y in v if isinstance(y, str)])]
-
-
-def values(t: Trait) -> dict[str, float]:
-    """Alle Modifikatoren mit ihrer Zahl: „planet_modifier/x_mult“ -> 0.1"""
-    out: dict[str, float] = {}
-
-    def walk(body, where):
-        for k, v in body:
-            if isinstance(v, list):
-                walk(v, where)
-            elif NUMBER.fullmatch(v) and k not in ("mult", "weight", "factor"):
-                out[f"{where}/{k}"] = out.get(f"{where}/{k}", 0) + float(v)
-    for k, v in t.body:
-        if k.endswith("modifier") and isinstance(v, list):
-            walk(v, k)
-    return out
 
 
 def tell(w: World, t: Trait) -> str:
@@ -354,10 +203,10 @@ def tell(w: World, t: Trait) -> str:
     out = [f"Schlüssel: {t.key}" + (f" (Stufe {t.tier} von {t.base})" if t.base != t.key else ""), "Klassen: " + (", ".join(classes(t)) or "nicht genannt")]
     for what, keys in (("Name", [t.key, t.base]), ("Beschreibung", [t.key + "_desc", t.base + "_desc"]), *(("Tooltip", [k]) for k in tooltip_keys(t)[:3])):
         key = next((k for k in keys if w.text("english", k) is not None or w.text("german", k) is not None), "")
-        for lang, short in (("english", "EN"), ("german", "DE")):
+        for lang, word in (("english", "EN"), ("german", "DE")):
             if key and (text := said(w, lang, key)):
-                out.append(f"{what} {short}: {cut(text, 350)}")
-    out += ["Skript:", cut(_short(t.body), 1600)]
+                out.append(f"{what} {word}: {cut(text, 350)}")
+    out += ["Skript:", cut(short(t.body, NOISE), 1600)]
     names = {k.split("/")[1] for k in values(t)}
     named = [f"{n} = {text}" for n in sorted(names) if (text := next((x for k in (f"mod_{n}", f"MOD_{n.upper()}") if (x := said(w, "english", k))), "") or "")]
     return "\n".join(out + (["Bedeutung: " + "; ".join(named[:10])] if named else []))

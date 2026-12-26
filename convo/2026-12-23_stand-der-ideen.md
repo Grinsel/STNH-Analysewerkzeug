@@ -13,11 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Aufträge der siebzehnten Runde, Einzelheiten in `2026-12-26_siebzehnte-runde.md`.
-
-| Punkt | Was | Stand |
-|---|---|---|
-| G92 | Großprüfung für weitere Bereiche, zuerst Staatselemente, Claude als Prüfer auf Knopfdruck | freigegeben |
+Zurzeit nichts. Spock gibt neue Punkte frei.
 
 ### Später
 
@@ -170,6 +166,7 @@ Aufträge der siebzehnten Runde, Einzelheiten in `2026-12-26_siebzehnte-runde.md
 | G89 | Status passend zum Bug-Forum | 1.94.0 |
 | G90 | Aus „Meldungen“ mit Rechtsklick einen Vorschlag machen | 1.95.0 |
 | G91 | Tags auch aus „Was / Wo“ und „Ursache“ vorschlagen | 1.95.1 |
+| G92 | Großprüfung für Staatselemente, Claude als Prüfer auf Knopfdruck | 1.96.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

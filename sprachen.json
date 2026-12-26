@@ -5743,10 +5743,6 @@
   "en": "Higher tier",
   "fi": "Korkea taso"
  },
- "Sieht einen ganzen Bereich der Mod durch. „sicher“ steht so in den Dateien, dafür braucht es keine KI. „Verdacht“ kommt von der lokalen KI und kann falsch sein. Claude wird nie gefragt.": {
-  "en": "Goes through a whole area of the mod. “certain” is written like that in the files and needs no AI. “suspicion” comes from the local AI and may be wrong. Claude is never asked.",
-  "fi": "Käy läpi modin kokonaisen alueen. ”varma” lukee niin tiedostoissa, eikä siihen tarvita tekoälyä. ”epäily” tulee paikalliselta tekoälyltä ja voi olla väärä. Claudelta ei koskaan kysytä."
- },
  "▶ Prüfen, ohne KI": {
   "en": "▶ Check, without AI",
   "fi": "▶ Tarkista ilman tekoälyä"
@@ -6718,5 +6714,129 @@
  "Soll der Fall jetzt ins Archiv? Er bleibt dort mit allem Inhalt erhalten und verweist auf den Vorschlag.\n\nBei „Nein“ bleibt er als Entwurf in der Liste.": {
   "en": "Move the case to the archive now? It keeps all its content there and refers to the suggestion.\n\nWith \"No\" it stays in the list as a draft.",
   "fi": "Siirretäänkö tapaus nyt arkistoon? Se säilyy siellä kaikkine sisältöineen ja viittaa ehdotukseen.\n\nJos valitset \"Ei\", se jää luetteloon luonnoksena."
+ },
+ "Staatselemente": {
+  "en": "Civics",
+  "fi": "Valtioelementit"
+ },
+ "Ratsposten": {
+  "en": "Council position",
+  "fi": "Neuvostopaikka"
+ },
+ "Aus Vanilla": {
+  "en": "From vanilla",
+  "fi": "Peruspelistä"
+ },
+ "☁ Von Claude gegenprüfen": {
+  "en": "☁ Let Claude double-check",
+  "fi": "☁ Anna Clauden tarkistaa"
+ },
+ "☁ Von Claude gegenprüfen (Anfragen: {})": {
+  "en": "☁ Let Claude double-check (requests: {})",
+  "fi": "☁ Anna Clauden tarkistaa (pyyntöjä: {})"
+ },
+ "Von Claude gegenprüfen": {
+  "en": "Let Claude double-check",
+  "fi": "Anna Clauden tarkistaa"
+ },
+ "Markierte Zeilen mit Verdacht: {}\nAnfragen an Claude: {}\n\nDas kostet Kontingent. Claude sieht dabei in den Dateien von Mod und Grundspiel nach. Nach jeder Anfrage wird gespeichert.": {
+  "en": "Selected suspicious rows: {}\nRequests to Claude: {}\n\nThis uses up quota. Claude looks into the files of the mod and the base game. Results are saved after every request.",
+  "fi": "Valittuja epäilyrivejä: {}\nPyyntöjä Claudelle: {}\n\nTämä kuluttaa kiintiötä. Claude katsoo modin ja peruspelin tiedostoja. Tulokset tallennetaan jokaisen pyynnön jälkeen."
+ },
+ "Abgeschaltet und deshalb nicht geprüft: {}.": {
+  "en": "Switched off and therefore not checked: {}.",
+  "fi": "Pois käytöstä, siksi tarkistamatta: {}."
+ },
+ "Claude prüft: Anfrage {} von {}.": {
+  "en": "Claude is checking: request {} of {}.",
+  "fi": "Claude tarkistaa: pyyntö {}/{}."
+ },
+ "Claude: {} bestätigt, {} widerlegt, {} unklar.": {
+  "en": "Claude: {} confirmed, {} refuted, {} unclear.",
+  "fi": "Claude: {} vahvistettu, {} kumottu, {} epäselvää."
+ },
+ "Claude: {} bestätigt, {} widerlegt, {} unklar. Übrig sind {}, sie sind markiert. Ein Klick auf „☁ Von Claude gegenprüfen“ macht dort weiter.": {
+  "en": "Claude: {} confirmed, {} refuted, {} unclear. {} are left, they are selected. A click on \"☁ Let Claude double-check\" continues there.",
+  "fi": "Claude: {} vahvistettu, {} kumottu, {} epäselvää. Jäljellä {}, ne on valittu. Napsautus \"☁ Anna Clauden tarkistaa\" jatkaa siitä."
+ },
+ "Sieht einen ganzen Bereich der Mod durch. „sicher“ steht so in den Dateien, dafür braucht es keine KI. „Verdacht“ kommt von der lokalen KI und kann falsch sein. Claude prüft nur nach, was du markierst, und nur auf Knopfdruck.": {
+  "en": "Looks through a whole area of the mod. \"certain\" is in the files exactly like that, no AI needed. \"suspicion\" comes from the local AI and can be wrong. Claude only double-checks what you select, and only at the push of a button.",
+  "fi": "Käy läpi modin kokonaisen osa-alueen. \"varma\" on tiedostoissa juuri niin, tekoälyä ei tarvita. \"epäily\" tulee paikalliselta tekoälyltä ja voi olla väärä. Claude tarkistaa vain valitsemasi rivit ja vain napin painalluksesta."
+ },
+ "Der Text nennt das Gebäude „{}“ ({}), das gibt es unter diesem Schlüssel nicht": {
+  "en": "The text names the building \"{}\" ({}), which does not exist under this key",
+  "fi": "Teksti mainitsee rakennuksen \"{}\" ({}), jota ei ole tällä avaimella"
+ },
+ "Der Text nennt das Gebäude „{}“ ({}), das gibt es unter diesem Schlüssel nicht. Denselben Namen hat {}, vermutlich ist nur der Verweis falsch": {
+  "en": "The text names the building \"{}\" ({}), which does not exist under this key. {} has the same name, probably only the reference is wrong",
+  "fi": "Teksti mainitsee rakennuksen \"{}\" ({}), jota ei ole tällä avaimella. Sama nimi on rakennuksella {}, luultavasti vain viittaus on väärä"
+ },
+ "Der Text nennt das Gebäude „{}“ ({}), das ist abgeschaltet (always = no)": {
+  "en": "The text names the building \"{}\" ({}), which is switched off (always = no)",
+  "fi": "Teksti mainitsee rakennuksen \"{}\" ({}), joka on pois käytöstä (always = no)"
+ },
+ "Der Text nennt das Gebäude „{}“ ({}), das ist abgeschaltet (always = no). Denselben Namen hat {}, vermutlich ist nur der Verweis falsch": {
+  "en": "The text names the building \"{}\" ({}), which is switched off (always = no). {} has the same name, probably only the reference is wrong",
+  "fi": "Teksti mainitsee rakennuksen \"{}\" ({}), joka on pois käytöstä (always = no). Sama nimi on rakennuksella {}, luultavasti vain viittaus on väärä"
+ },
+ "Der Name des Ratspostens fehlt, im Spiel steht der rohe Schlüssel {}": {
+  "en": "The name of the council position is missing, the game shows the raw key {}",
+  "fi": "Neuvostopaikan nimi puuttuu, pelissä näkyy raaka avain {}"
+ },
+ "Der Name des Ratspostens ist auf Deutsch noch Englisch: {}": {
+  "en": "The name of the council position is still English in German: {}",
+  "fi": "Neuvostopaikan nimi on saksaksi yhä englanniksi: {}"
+ },
+ "Der Name des Ratspostens fehlt auf Deutsch: {}": {
+  "en": "The name of the council position is missing in German: {}",
+  "fi": "Neuvostopaikan nimi puuttuu saksaksi: {}"
+ },
+ "Der Name des Ratspostens zeigt auf Englisch keinen echten Text: {} = „{}“": {
+  "en": "The name of the council position shows no real text in English: {} = \"{}\"",
+  "fi": "Neuvostopaikan nimi ei näytä oikeaa tekstiä englanniksi: {} = \"{}\""
+ },
+ "Der Name des Ratspostens zeigt auf Deutsch keinen echten Text: {} = „{}“": {
+  "en": "The name of the council position shows no real text in German: {} = \"{}\"",
+  "fi": "Neuvostopaikan nimi ei näytä oikeaa tekstiä saksaksi: {} = \"{}\""
+ },
+ "Ein Tooltip des Ratspostens fehlt, im Spiel steht der rohe Schlüssel {}": {
+  "en": "A tooltip of the council position is missing, the game shows the raw key {}",
+  "fi": "Neuvostopaikan työkaluvihje puuttuu, pelissä näkyy raaka avain {}"
+ },
+ "Ein Tooltip des Ratspostens ist auf Deutsch noch Englisch: {}": {
+  "en": "A tooltip of the council position is still English in German: {}",
+  "fi": "Neuvostopaikan työkaluvihje on saksaksi yhä englanniksi: {}"
+ },
+ "Ein Tooltip des Ratspostens fehlt auf Deutsch: {}": {
+  "en": "A tooltip of the council position is missing in German: {}",
+  "fi": "Neuvostopaikan työkaluvihje puuttuu saksaksi: {}"
+ },
+ "Ein Tooltip des Ratspostens zeigt auf Englisch keinen echten Text: {} = „{}“": {
+  "en": "A tooltip of the council position shows no real text in English: {} = \"{}\"",
+  "fi": "Neuvostopaikan työkaluvihje ei näytä oikeaa tekstiä englanniksi: {} = \"{}\""
+ },
+ "Ein Tooltip des Ratspostens zeigt auf Deutsch keinen echten Text: {} = „{}“": {
+  "en": "A tooltip of the council position shows no real text in German: {} = \"{}\"",
+  "fi": "Neuvostopaikan työkaluvihje ei näytä oikeaa tekstiä saksaksi: {} = \"{}\""
+ },
+ "Der Name eines Modifikators fehlt, im Spiel steht der rohe Schlüssel {}": {
+  "en": "The name of a modifier is missing, the game shows the raw key {}",
+  "fi": "Modifierin nimi puuttuu, pelissä näkyy raaka avain {}"
+ },
+ "Der Name eines Modifikators ist auf Deutsch noch Englisch: {}": {
+  "en": "The name of a modifier is still English in German: {}",
+  "fi": "Modifierin nimi on saksaksi yhä englanniksi: {}"
+ },
+ "Der Name eines Modifikators fehlt auf Deutsch: {}": {
+  "en": "The name of a modifier is missing in German: {}",
+  "fi": "Modifierin nimi puuttuu saksaksi: {}"
+ },
+ "Der Name eines Modifikators zeigt auf Englisch keinen echten Text: {} = „{}“": {
+  "en": "The name of a modifier shows no real text in English: {} = \"{}\"",
+  "fi": "Modifierin nimi ei näytä oikeaa tekstiä englanniksi: {} = \"{}\""
+ },
+ "Der Name eines Modifikators zeigt auf Deutsch keinen echten Text: {} = „{}“": {
+  "en": "The name of a modifier shows no real text in German: {} = \"{}\"",
+  "fi": "Modifierin nimi ei näytä oikeaa tekstiä saksaksi: {} = \"{}\""
  }
 }

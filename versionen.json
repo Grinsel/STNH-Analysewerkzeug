@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.96.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Großprüfung: neuer Bereich „Staatselemente“ mit Texten, Modifikatoren, Ratsposten und genannten Gebäuden. Abgeschaltete werden nur gezählt.",
+   "Großprüfung: Zeilen mit „Verdacht“ markieren und mit „☁ Von Claude gegenprüfen“ prüfen lassen. Vorher steht da, wie viele Anfragen das werden."
+  ],
+  "en": [
+   "Full check: new area \"Civics\" with texts, modifiers, council positions and the buildings they name. Switched-off ones are only counted.",
+   "Full check: select rows with \"suspicion\" and use \"☁ Let Claude double-check\". The number of requests is shown beforehand."
+  ],
+  "fi": [
+   "Suurtarkistus: uusi osa-alue \"Valtioelementit\": tekstit, modifierit, neuvostopaikat ja mainitut rakennukset. Pois käytöstä olevat vain lasketaan.",
+   "Suurtarkistus: valitse epäilyrivit ja käytä \"☁ Anna Clauden tarkistaa\". Pyyntöjen määrä näytetään etukäteen."
+  ]
+ },
+ {
   "version": "1.95.1",
   "datum": "26.12.2026",
   "de": [
