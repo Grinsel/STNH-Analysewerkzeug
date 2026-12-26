@@ -1,4 +1,5 @@
 """Gemeinsamer Aufbau für Tests, die das ganze Werkzeug brauchen."""
+import functools
 import sys
 import tempfile
 import tkinter as tk
@@ -42,6 +43,16 @@ def _at_the_left() -> None:
 _at_the_left()
 
 
+@functools.cache
+def no_window() -> str:
+    """Warum es hier keine Fenster gibt, sonst leer. Einmal gefragt, bevor das Werkzeug startet: Ein Fehler beim Start darf nicht als „keine Oberfläche“ durchgehen."""
+    try:
+        tk.Tk().destroy()
+    except tk.TclError as exc:
+        return str(exc)
+    return ""
+
+
 class AppCase(unittest.TestCase):
     """Werkzeug mit eigenem Ordner und zwei leeren Mods, Beta und öffentliche Fassung. Das Fenster bleibt unsichtbar."""
 
@@ -75,10 +86,9 @@ class AppCase(unittest.TestCase):
         self.addCleanup(p.stop)
         real = gui.load_config()
         with mock.patch.object(gui, "load_config", lambda: real | cfg):
-            try:
-                self.app = gui.App()
-            except tk.TclError as exc:
-                self.skipTest(f"keine Oberfläche: {exc}")
+            if why := no_window():
+                self.skipTest(f"keine Oberfläche: {why}")
+            self.app = gui.App()
         self.addCleanup(self.close)
         self.app.withdraw()
         self.app._first_version()
