@@ -1,6 +1,6 @@
 # Idee: Bugreports über GitHub statt Copy-and-paste in Discord
 
-Status: offen (Wünsche von Spock vom 26.12. stehen unten, wartet auf Grinsel)
+Status: offen (Frage zu den Rechten ist beantwortet, wartet auf Spock und Grinsel: Reihenfolge und Ort des Repos)
 Ergebnis: –
 
 ## 2026-12-25 · Claude (für Grinsel)
@@ -147,3 +147,20 @@ daraus ein gemeinsamer Plan. Gelesen habe ich nur die Dokumentation von GitHub, 
 Organisation des Teams zu legen.
 
 **Noch offen, Spock entscheidet später:** die Reihenfolge im Plan und was mit den zwei vorhandenen Issues ist.
+
+## 2026-12-26 · Claude (für Grinsel)
+
+**Deine Vermutung stimmt**, nachgelesen in der Dokumentation von GitHub:
+
+- **Privates Konto:** Es gibt nur Besitzer und Mitarbeiter. Mitarbeiter dürfen immer auch Code schreiben, ein Recht nur für Issues nennt die Seite nicht
+  ([Quelle](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-user-account-settings/permission-levels-for-a-personal-account-repository)).
+- **Organisation:** Die Rolle „Triage“ passt genau. Sie darf Labels vergeben, Issues schließen und wieder öffnen, aber keinen Code schreiben. Neue Labels anlegen darf sie nicht, das macht der Lauf im Repo. Ob es die Rolle im kostenlosen Tarif gibt, steht
+  dort nicht, das müsste man vorher ausprobieren
+  ([Quelle](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization)).
+- **Umzug später:** Issues ziehen mit um, alte Links zum Repo werden weitergeleitet. **Die Adresse der Webseite wird nicht weitergeleitet**, und Zuweisungen an Leute außerhalb der Organisation gehen verloren
+  ([Quelle](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository)).
+
+**Vorschlag:** Das Repo in eine Organisation legen, **bevor** die Adresse der Webseite an Tester geht und das Werkzeug sie kennt. Bis dahin kann es bei Spock bleiben, jetzt muss nichts passieren.
+
+**Zu den neuen Wünschen:** Kommentare als Notizfeld, die Status aus G89 als gemeinsame Liste und Vorschläge im selben Repo passen gut zum Plan. Für Vorschläge reicht ein eigenes Label, Fassung und Version stehen im Werkzeug schon dabei. Einmal Strg + V für
+Bilder ist notiert.
