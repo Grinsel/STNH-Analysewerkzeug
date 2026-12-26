@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.104.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neues Feld „Stellaris von“ im Bugreport, auch für Anfänger: Steam, GOG, Microsoft Store / Game Pass oder other. Das Werkzeug füllt es aus, wenn es sicher ist"
+  ],
+  "en": [
+   "New field “Stellaris from” in the bug report, for beginners too: Steam, GOG, Microsoft Store / Game Pass or other. The tool fills it in when it is sure"
+  ],
+  "fi": [
+   "Uusi kenttä ”Stellaris-kauppa” vikailmoituksessa, myös aloittelijoille: Steam, GOG, Microsoft Store / Game Pass tai other. Työkalu täyttää sen, kun se on varma"
+  ]
+ },
+ {
   "version": "1.103.0",
   "datum": "26.12.2026",
   "de": [

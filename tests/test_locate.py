@@ -81,5 +81,33 @@ class Locate(unittest.TestCase):
             self.assertEqual(locate.settings({"mod_root": "", "game_root": ""}), {"game_root": str(self.dir)})
 
 
+class Store(unittest.TestCase):
+    def test_only_when_it_is_sure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make = lambda name, *files: ((root / name).mkdir(parents=True), [(root / name / f).write_text("x", encoding="utf-8") for f in files], root / name)[2]
+            self.assertEqual(locate.store(make("SteamLibrary/steamapps/common/Stellaris", "MicrosoftGame.config")), "Steam")
+            self.assertEqual(locate.store(make("GOG Games/Stellaris", "goggame-1508702879.info")), "GOG")
+            self.assertEqual(locate.store(make("XboxGames/Stellaris/Content", "MicrosoftGame.config")), "Microsoft Store / Game Pass")
+            for d in (make("Epic Games/Stellaris"), make("beides", "goggame-1.info", "MicrosoftGame.config"), root / "fehlt", None):
+                self.assertEqual(locate.store(d), "")
+            self.assertTrue({"Steam", "GOG", "Microsoft Store / Game Pass"} < set(locate.STORES))
+
+    def test_the_newest_crash_folder_helps(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp)
+            self.assertEqual(locate.store(None, docs), "")
+            for day, text, want in (("20250101_100000", "Version: 4\nStore: steam\n", "Steam"), ("20260101_100000", "Store: gamepass\n", ""), ("20260201_100000", 'Store: "Steam"\n', "Steam"), ("20260301_100000", "", "")):
+                d = docs / "crashes" / f"stellaris_{day}"
+                d.mkdir(parents=True)
+                (d / "meta.yml").write_text(text, encoding="utf-8")
+                self.assertEqual(locate.store(None, docs), want, day)                          # ein unbekannter Wert wird nicht geraten
+
+    def test_it_stands_in_the_report(self):
+        import report
+        self.assertIn("**Store:** GOG", report.Report(title="T", store="GOG").body())
+        self.assertNotIn("**Store:**", report.Report(title="T").body())
+
+
 if __name__ == "__main__":
     unittest.main()

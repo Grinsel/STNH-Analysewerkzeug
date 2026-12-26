@@ -47,9 +47,9 @@ class ReportPage(stepkeys.StepKeys):
     FIELDS = [("title", "Titel (kurz)"), ("title_en", "Titel im Forum (englisch)"), ("mod_version", "Mod-Version"), ("game_version", "Spielversion"),
               ("save_start_version", "Spielstand begonnen mit"), ("empire", "Reich"), ("year", "Jahr"),
               ("map", "Karte"), ("what_where", "Was / Wo"), ("recent_action", "Letzte Aktion"),
-              ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem"),
+              ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem"), ("store", "Stellaris von"),
               ("game_mode", "Gespielt im"), ("gpu", "Grafikkarte"), ("ram", "Arbeitsspeicher")]
-    COMBOS = ("mod_version", "save_start_version", "area", "map", "system", "gpu")
+    COMBOS = ("mod_version", "save_start_version", "area", "map", "system", "store", "gpu")
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
     HINTS = {
         "title": "kurz, z. B. Borg-Ende-Event zeigt keinen Reichsnamen (so steht er in deinen Listen)",
@@ -76,6 +76,7 @@ class ReportPage(stepkeys.StepKeys):
         self.vars: dict[str, tk.StringVar] = {}
         self._parts: list[str] = []
         self._system: str | None = None
+        self._store: tuple[str, str] | None = None      # (Spielordner, Laden)
         self.edition = ""                               # Fassung der Mod, gehört zum Fall
         self.tags: list[str] | None = None              # Tags fürs Forum, None = noch nicht entschieden, dann gilt der Vorschlag
         self._mode_boxes: list[ttk.Combobox] = []       # Auswahl Einzelspieler/Mehrspieler, hier und im Anfänger-Modus
@@ -97,7 +98,7 @@ class ReportPage(stepkeys.StepKeys):
         grid = ttk.Frame(left)
         grid.pack(fill="x")
         layout = [["title"], ["title_en"], ["mod_version", "game_version", "save_start_version"], ["empire", "year", "map"],
-                  ["what_where", "area"], ["recent_action", "recent_event"], ["system", "game_mode"], ["gpu", "ram"]]
+                  ["what_where", "area"], ["recent_action", "recent_event"], ["system", "store", "game_mode"], ["gpu", "ram"]]
         top = ttk.Frame(left)
         top.pack(fill="x", before=grid, pady=(0, 2))
         ttk.Label(top, text="Art des Fehlers:").pack(side="left", padx=(0, 4))
@@ -685,6 +686,14 @@ class ReportPage(stepkeys.StepKeys):
             self._system = osinfo.detect(game if game.is_dir() else None)
         return self._system
 
+    def store_here(self) -> str:
+        """Laden, aus dem Stellaris stammt, einmal je Spielordner ermittelt."""
+        game = self.app.var_game.get()
+        if self._store is None or self._store[0] != game:
+            logs = Path(self.app.cfg.get("log_dir") or "?")
+            self._store = game, locate.store(Path(game) if game else None, logs.parent if logs.is_dir() else None)
+        return self._store[1]
+
     def _chosen(self, key: str):
         if key == "mod_version":
             self.edition = self.app.edition             # die Liste zeigt die Versionen der eingestellten Fassung
@@ -709,6 +718,10 @@ class ReportPage(stepkeys.StepKeys):
             self.vars["system"].set(here)
             self.auto["system"] = here
         self.combos["system"].configure(values=list(dict.fromkeys([x for x in (here, *osinfo.CHOICES) if x])))
+        if not self.vars["store"].get() and (shop := self.store_here()):
+            self.vars["store"].set(shop)
+            self.auto["store"] = shop
+        self.combos["store"].configure(values=locate.STORES)
         versions = vs.recent_versions(Path(app.var_mod.get()), 6)
         vals = [h for h, _ in versions]
         self.combos["mod_version"].configure(values=vals)

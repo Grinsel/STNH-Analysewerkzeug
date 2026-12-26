@@ -119,9 +119,13 @@ class BeginnerPage(ttk.Frame):
             ttk.Entry(row, textvariable=r.vars[key], width=w).pack(side="left", padx=(0, 14))
         ttk.Label(row, text="Karte:").pack(side="left", padx=(0, 4))
         ttk.Combobox(row, textvariable=r.vars["map"], values=r.MAPS, width=24).pack(side="left")
-        ttk.Label(row, text="Betriebssystem:").pack(side="left", padx=(14, 4))
+        row = ttk.Frame(p)
+        row.pack(fill="x", pady=(8, 0))
+        ttk.Label(row, text="Betriebssystem:").pack(side="left", padx=(0, 4))
         self.cmb_system = ttk.Combobox(row, textvariable=r.vars["system"], width=30)
         self.cmb_system.pack(side="left")
+        ttk.Label(row, text="Stellaris von:").pack(side="left", padx=(14, 4))
+        ttk.Combobox(row, textvariable=r.vars["store"], values=locate.STORES, width=26).pack(side="left")
         row = ttk.Frame(p)
         row.pack(fill="x", pady=(8, 0))
         r.hw_box(row).pack(side="left", padx=(0, 8))
@@ -139,7 +143,7 @@ class BeginnerPage(ttk.Frame):
         ttk.Label(p, text="So sieht der Beitrag aus", style="Head.TLabel").pack(anchor="w", pady=(10, 2))
         self.txt_prev = app._textbox(p, height=14)
         self.txt_prev.master.pack(fill="both", expand=True)
-        for key in ("empire", "year", "map", "system", "gpu", "ram"):
+        for key in ("empire", "year", "map", "system", "store", "gpu", "ram"):
             r.vars[key].trace_add("write", lambda *_: app.mode == "anfaenger" and self.step == 2 and self._show_report())
 
         # --- 4 Nach Discord

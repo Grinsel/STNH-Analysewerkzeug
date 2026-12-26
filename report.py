@@ -135,6 +135,7 @@ class Report:
     game_mode: str = ""         # single oder multi, leer = nicht angegeben
     save_start_version: str = ""
     system: str = ""            # Betriebssystem, siehe osinfo.py
+    store: str = ""             # woher das Spiel stammt, siehe locate.store
     gpu: str = ""               # Grafikkarte mit Treiber und Arbeitsspeicher, siehe hardware.py; leer = nicht im Bericht
     ram: str = ""
     what_where: str = ""
@@ -173,6 +174,7 @@ class Report:
             line("Mod Edition", EDITIONS.get(self.edition, "")),
             line("Game Mode", GAME_MODES.get(self.game_mode, "")),
             line("OS", self.system),
+            line("Store", self.store),
             line("Graphics", self.gpu),
             line("RAM", self.ram),
             line("Area", self.area),

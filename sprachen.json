@@ -7466,5 +7466,9 @@
  "Läufe mit alter Bewertung fehlen hier. „Neu bewerten“ holt sie dazu.": {
   "en": "Runs with the old scoring are left out here. “Score again” adds them.",
   "fi": "Vanhan arvioinnin ajot puuttuvat tästä. ”Arvioi uudelleen” tuo ne mukaan."
+ },
+ "Stellaris von": {
+  "en": "Stellaris from",
+  "fi": "Stellaris-kauppa"
  }
 }

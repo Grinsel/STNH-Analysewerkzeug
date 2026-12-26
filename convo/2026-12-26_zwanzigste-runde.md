@@ -1,7 +1,7 @@
 # Zwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Aufräumen (G99) ist 1.102.0. Runder Schritt (G104) ist 1.102.1. Komma (G105) ist 1.102.2. Bewertung (G106) ist 1.103.0.
+Ergebnis: Aufräumen (G99) ist 1.102.0. Runder Schritt (G104) ist 1.102.1. Komma (G105) ist 1.102.2. Bewertung (G106) ist 1.103.0. Laden (G101) ist 1.104.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -170,3 +170,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Die Prüfsumme eines Falls umfasst nur noch die Aufgabe, nicht die Lösung. Eine bessere Lösung oder ein besseres Suchmuster macht Läufe künftig nicht mehr unvergleichbar. Ändert sich ein Urteil, `JUDGED` in `benchcases.py` erhöhen.
 - **Mit deinen Läufen habe ich es nicht prüfen können**, ich habe nur die Beispiele aus dem Brief. Bitte einmal „↻ Neu bewerten“ klicken und die Zahlen vergleichen.
 - Nach deinem Vorschlag muss die Art genau passen. Meldet ein Modell bei einem Eintrag ohne Wirkung (Art B) stattdessen „Text und Skript passen nicht“ (Art A), zählt das jetzt als „anderer Grund“. Sind das bei deinen Läufen viele, sag Bescheid, dann lasse ich A und B dort gelten.
+
+**G101 · Woher stammt Stellaris?, 1.104.0**
+
+- Das Feld heißt „Stellaris von“, im Beitrag steht `**Store:** Steam`. Die Erkennung ist `locate.store`.
+- **Steam:** am Ordner `steamapps/common`, das geht vor allem anderen. **GOG:** an einer Datei `goggame-….info` im Spielordner. **Microsoft Store / Game Pass:** an `MicrosoftGame.config` im Spielordner. Passen GOG und Microsoft zugleich, bleibt das Feld leer.
+- Aus `meta.yml` des neuesten Absturzes zählt nur `steam`. Andere Werte sind mir nicht bekannt und werden nicht geraten.
+- **Nur Steam ist belegt.** GOG und Game Pass beruhen auf Beschreibungen im Netz, nicht auf einer echten Installation:
+  https://gog.com/forum/general/galaxy_how_does_it_identify_an_installed_game und https://learn.microsoft.com/en-us/gaming/gdk/docs/features/common/game-config/microsoftgameconfig-overview
