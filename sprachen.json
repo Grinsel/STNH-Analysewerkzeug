@@ -7350,5 +7350,33 @@
  "Fälle": {
   "en": "Cases",
   "fi": "Tapaukset"
+ },
+ "Sternentag": {
+  "en": "Starry Day",
+  "fi": "Tähtipäivä"
+ },
+ "Sternennacht": {
+  "en": "Starry Night",
+  "fi": "Tähtiyö"
+ },
+ "Farbe": {
+  "en": "Colour",
+  "fi": "Väri"
+ },
+ "Form": {
+  "en": "Shape",
+  "fi": "Muoto"
+ },
+ "Klassisch": {
+  "en": "Classic",
+  "fi": "Klassinen"
+ },
+ "Eckig": {
+  "en": "Square",
+  "fi": "Kulmikas"
+ },
+ "Rund": {
+  "en": "Round",
+  "fi": "Pyöreä"
  }
 }

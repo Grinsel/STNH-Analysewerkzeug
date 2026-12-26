@@ -17,7 +17,6 @@ Aufträge der neunzehnten Runde, Einzelheiten in `2026-12-26_neunzehnte-runde.md
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G98 | Zwei neue Formen („Eckig“, „Rund“) und zwei neue Farben | beauftragt, Bilder von Spock noch nicht bestätigt |
 | G99 | Oberfläche aufräumen, ohne dass eine Funktion wegfällt | beauftragt |
 | G100 | Testpläne der Entwickler direkt aus dem Berichte-Repo holen | Idee, darf wegfallen |
 
@@ -177,6 +176,7 @@ Aufträge der neunzehnten Runde, Einzelheiten in `2026-12-26_neunzehnte-runde.md
 | G95 | Mausrad zur Seite: Tabellen rollen rund 60 Pixel × Vergrößerung je Raste statt einen | 1.98.1 |
 | G96 | Benchmarks für lokale KIs, Teil 1: 45 Fälle in drei Größen, Lauf, Bewertung ohne KI (enthält G44) | 1.99.0 |
 | G97 | Benchmarks, Teil 2: Läufe vergleichen, Bericht speichern und einlesen | 1.100.0 |
+| G98 | Zwei neue Formen („Eckig“, „Rund“) und zwei neue Farben („Sternentag“, „Sternennacht“), alles Aussehen in `look.py` | 1.101.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

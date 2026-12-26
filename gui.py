@@ -65,6 +65,7 @@ import savediff
 import loclang
 import logpage
 import logwin
+import look
 import logs
 import pages
 import places
@@ -91,7 +92,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.100.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.101.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -121,7 +122,8 @@ DEFAULTS = {
         "beta-orga & debug": "orion1988", "discord": "carré"},
     "claude_timeout_s": 600,
     "claude_timeout_complex_s": 1800,   # Haken „Komplexes Thema“
-    "theme": "black",            # light, lightgray, gray, black, blue
+    "theme": "black",            # Farbe und Form, siehe look.py
+    "form": "classic",
     "lang": "de",                # Oberfläche: de, en (britisch), fi
 }
 
@@ -159,27 +161,6 @@ KAT_EN = {
     "Job": "Job", "Traditionskategorie": "Tradition category", "Übersetzung": "Translation", "Datei": "File",
 }
 
-# Farbdesigns. „Schwarz“ ist das frühere Dunkel. DARK: Titelleiste und Zeilenfarben in der dunklen Fassung
-THEME_NAMES = {"light": "Hell", "lightgray": "Hellgrau", "gray": "Grau", "black": "Schwarz", "blue": "Dunkelblau"}
-DARK = ("gray", "black", "blue")
-THEMES = {
-    "light": dict(bg="#f3f3f3", fg="#1b1b1b", field="#ffffff", border="#c8c8c8", sel="#cce4ff",
-                  selfg="#000000", head="#e6e6e6", muted="#555555", accent="#1f4e79", hit="#ffe08a",
-                  ok="#1e7e34", bad="#a71d2a", warn="#b35900", button="#e4e4e4", active="#d6d6d6"),
-    "lightgray": dict(bg="#d2d5d8", fg="#141414", field="#e3e5e8", border="#a5aab0", sel="#a6caf0",
-                      selfg="#000000", head="#c4c8cc", muted="#41454a", accent="#123f66", hit="#ffd766",
-                      ok="#125220", bad="#8a1220", warn="#713700", button="#c2c6ca", active="#b1b6bb"),
-    "gray": dict(bg="#3a3c40", fg="#f1f1f1", field="#46494e", border="#5f636a", sel="#4a6d99",
-                 selfg="#ffffff", head="#4c4f55", muted="#c3c6cb", accent="#a3cfff", hit="#776400",
-                 ok="#7ee08d", bad="#ffaba6", warn="#f4c377", button="#50545a", active="#5f646c"),
-    "black": dict(bg="#1e1f22", fg="#e3e3e3", field="#2b2d31", border="#3b3d44", sel="#3d5a80",
-                  selfg="#ffffff", head="#2f3136", muted="#a0a0a0", accent="#79b8ff", hit="#6b5a00",
-                  ok="#3fb950", bad="#f85149", warn="#e3a33a", button="#33353b", active="#40434a"),
-    "blue": dict(bg="#0b1424", fg="#dfe7f3", field="#121e33", border="#26385a", sel="#27528a",
-                 selfg="#ffffff", head="#172642", muted="#93a4bf", accent="#7db7ff", hit="#5c5200",
-                 ok="#45c463", bad="#ff7b74", warn="#e8ad4c", button="#1a2b4a", active="#25395f"),
-}
-
 
 # --------------------------------------------------------------------------
 # Hilfsfunktionen
@@ -198,13 +179,16 @@ def load_config() -> dict:
         cfg.pop("dark", None)
     except FileNotFoundError:
         cfg["mode"] = "anfaenger"                       # erster Start
+        cfg["theme"], cfg["form"] = "starnight", look.ROUND
         cfg["ask_edition"] = len(locate.editions(locate.documents())) > 1      # beide Fassungen da: einmal fragen
     except (OSError, ValueError):
         pass
     if cfg["mode"] not in MODES:
         cfg["mode"] = "experte"
-    if cfg["theme"] not in THEMES:
+    if cfg["theme"] not in look.THEMES:
         cfg["theme"] = DEFAULTS["theme"]
+    if cfg["form"] not in look.FORMS:
+        cfg["form"] = look.CLASSIC
     cfg.update(locate.settings(cfg))                    # sucht nur Ordner, die es unter dem eingetragenen Pfad nicht gibt
     return cfg
 
@@ -544,6 +528,7 @@ class App(tk.Tk):
             self.style.theme_use("clam")
         except tk.TclError:
             pass
+        self.look, self.header = look.Look(self), look.Header(self)
         self._build()
         self.apply_theme()
         self._mark_language()
@@ -667,6 +652,7 @@ class App(tk.Tk):
         self.cfg["lang"] = lang.current
         save_config(self.cfg)
         self._mark_language()
+        self.header.show(self._header_line())
         self.cmb_reviewer.configure(values=[tr(x) for x in self.REVIEWERS])
         self.cmb_reviewer.current(self.REVIEWERS.index(rev))
         tables.relabel()
@@ -735,76 +721,16 @@ class App(tk.Tk):
     # ======================================================================
     @property
     def pal(self) -> dict:
-        return THEMES[self.cfg["theme"]]
+        return look.THEMES[self.cfg["theme"]]
 
     @property
     def dark(self) -> bool:
-        return self.cfg["theme"] in DARK
+        return self.cfg["theme"] in look.DARK
 
     def apply_theme(self):
-        p, s = self.pal, self.style
-        f_ui, f_bold = ("Segoe UI", 10), ("Segoe UI", 10, "bold")
-        self.configure(bg=p["bg"])
-        s.configure(".", background=p["bg"], foreground=p["fg"], fieldbackground=p["field"], font=f_ui,
-                    bordercolor=p["border"], lightcolor=p["bg"], darkcolor=p["bg"], troughcolor=p["field"],
-                    selectbackground=p["sel"], selectforeground=p["selfg"], insertcolor=p["fg"])
-        s.configure("TFrame", background=p["bg"])
-        s.configure("TLabel", background=p["bg"], foreground=p["fg"])
-        s.configure("Muted.TLabel", foreground=p["muted"])
-        s.configure("Hint.TLabel", foreground=p["muted"], background=p["field"])   # Platzhalter in Eingabefeldern
-        s.configure("Head.TLabel", font=f_bold, foreground=p["accent"])
-        s.configure("Step.TLabel", font=f_bold, foreground=p["accent"], padding=(0, 1))
-        s.configure("NextStep.TLabel", font=f_bold, foreground=p["bg"], background=p["accent"], padding=(6, 1))
-        s.configure("Title.TLabel", font=("Segoe UI", 16, "bold"))
-        s.configure("Badge.TLabel", font=f_bold, padding=(8, 2))
-        s.configure("TButton", background=p["button"], foreground=p["fg"], bordercolor=p["border"],
-                    lightcolor=p["button"], darkcolor=p["button"], padding=(10, 4), focuscolor=p["button"])
-        s.map("TButton", background=[("disabled", p["bg"]), ("active", p["active"])],
-              foreground=[("disabled", p["muted"])])
-        s.configure("Small.TButton", font=("Segoe UI", 8), padding=(int(8 * self.scale), int(1 * self.scale)))
-        s.configure("SmallBad.TButton", font=("Segoe UI", 8, "bold"), padding=(int(8 * self.scale), int(1 * self.scale)), foreground=p["bad"])
-        s.configure("Accent.TButton", font=f_bold)
-        s.configure("Touch.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * self.scale), int(16 * self.scale)))      # auch mit dem Finger zu treffen
-        s.configure("TouchOn.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * self.scale), int(16 * self.scale)), background=p["sel"], foreground=p["selfg"])
-        s.map("TouchOn.TButton", background=[("active", p["sel"])])
-        s.configure(touch.BAR, arrowsize=int(30 * self.scale))
-        s.configure("Touch.Treeview", rowheight=int(36 * self.scale), font=("Segoe UI", 11))
-        s.configure("TMenubutton", background=p["button"], foreground=p["fg"], bordercolor=p["border"], arrowcolor=p["fg"],
-                    lightcolor=p["button"], darkcolor=p["button"], padding=(10, 4))
-        s.map("TMenubutton", background=[("active", p["active"])])
-        s.configure("TCheckbutton", background=p["bg"], foreground=p["fg"], indicatorbackground=p["field"],
-                    indicatorforeground=p["fg"], indicatorsize=int(13 * self.scale))
-        s.map("TCheckbutton", background=[("active", p["bg"])],
-              indicatorbackground=[("selected", p["sel"]), ("active", p["active"])])
-        s.configure("TEntry", fieldbackground=p["field"], foreground=p["fg"], insertcolor=p["fg"])
-        s.configure("TCombobox", fieldbackground=p["field"], foreground=p["fg"], background=p["button"],
-                    arrowcolor=p["fg"])
-        s.map("TCombobox", fieldbackground=[("readonly", p["field"])], foreground=[("readonly", p["fg"])])
-        self.option_add("*TCombobox*Listbox.background", p["field"])
-        self.option_add("*TCombobox*Listbox.foreground", p["fg"])
-        self.option_add("*TCombobox*Listbox.selectBackground", p["sel"])
-        s.configure("Treeview", background=p["field"], fieldbackground=p["field"], foreground=p["fg"],
-                    rowheight=int(24 * self.scale), bordercolor=p["border"])
-        s.map("Treeview", background=[("selected", p["sel"])], foreground=[("selected", p["selfg"])])
-        s.configure("Treeview.Heading", background=p["head"], foreground=p["fg"], font=f_bold,
-                    bordercolor=p["border"], lightcolor=p["head"], darkcolor=p["head"])
-        s.map("Treeview.Heading", background=[("active", p["active"])])
-        s.configure("TNotebook", background=p["bg"], bordercolor=p["border"], tabmargins=(2, 4, 2, 0))
-        s.configure("TNotebook.Tab", background=p["head"], foreground=p["muted"], padding=(14, 5),
-                    bordercolor=p["border"], lightcolor=p["head"])
-        s.map("TNotebook.Tab", background=[("selected", p["field"])], foreground=[("selected", p["fg"])])
-        s.configure("Big.TNotebook.Tab", font=f_bold, padding=(18, 7))
-        s.configure("TPanedwindow", background=p["bg"])
-        s.configure("Grip.TFrame", background=p["border"])
-        self.column.canvas.configure(bg=p["bg"])
-        s.configure("Sash", sashthickness=int(6 * self.scale), gripcount=0, background=p["border"])
-        for orient in ("Vertical", "Horizontal"):
-            s.configure(f"{orient}.TScrollbar", background=p["button"], troughcolor=p["bg"],
-                        bordercolor=p["bg"], arrowcolor=p["fg"], lightcolor=p["button"], darkcolor=p["button"])
-            s.map(f"{orient}.TScrollbar", background=[("disabled", p["bg"]), ("active", p["active"])],
-                  arrowcolor=[("disabled", p["border"])])
-        s.configure("TProgressbar", background=p["accent"], troughcolor=p["field"])
-
+        p = self.pal
+        self.look.apply()
+        self.header.show(self._header_line())
         for lb in getattr(self, "texts_extra", []):
             lb.configure(bg=p["field"], fg=p["fg"], selectbackground=p["sel"], selectforeground=p["selfg"])
         for t in self.texts:
@@ -832,6 +758,7 @@ class App(tk.Tk):
         self.glance_box.show(self.glance_box.data)
         if hasattr(self, "cases_page"):
             self.cases_page.dots.later()
+            self.cases_page.pills.later()
         self._show_mod()
         self._relabel_settings()
         for w in self._widgets(self):                        # schon einmal geöffnete Auswahllisten
@@ -841,6 +768,11 @@ class App(tk.Tk):
         for win in [self] + [w for w in self.winfo_children() if isinstance(w, tk.Toplevel)]:
             self._dark_titlebar(win)
         self._on_engines(getattr(self, "_engines", ([], False)))
+
+    def _header_line(self) -> str:
+        """Fassung, Mod- und Spielversion für die Kopfzeile."""
+        mod, game = pages.rp.mod_hash(read_beta_version(Path(self.cfg["mod_root"]))), pages.rp.game_version(Path(self.cfg["game_root"]))
+        return " · ".join(x for x in (f"{tr('Beta') if self.edition == locate.BETA else tr('Öffentliche Fassung')} {mod}" if mod else "", f"Stellaris {game}" if game else "") if x)
 
     @classmethod
     def _widgets(cls, w):
@@ -861,8 +793,9 @@ class App(tk.Tk):
         except (AttributeError, OSError):
             pass
 
-    def set_theme(self, name: str):
-        self.cfg["theme"] = name
+    def set_theme(self, name: str = "", form: str = ""):
+        """Farbe, Form oder beides."""
+        self.cfg["theme"], self.cfg["form"] = name or self.cfg["theme"], form or self.cfg["form"]
         save_config(self.cfg)
         self.apply_theme()
         self.report_page.preview()                           # Ampel und Hinweise tragen ihre Farbe selbst
@@ -969,7 +902,7 @@ class App(tk.Tk):
         self.main.bind("<<NotebookTabChanged>>", lambda e: self._tab_changed())
 
     def _textbox(self, parent, height=20, mono=True) -> tk.Text:
-        frame = ttk.Frame(parent)
+        frame = self.look.frame(parent)
         t = tk.Text(frame, wrap="word", font=("Consolas", 10) if mono else ("Segoe UI", 10), height=height,
                     relief="flat", padx=8, pady=6, undo=True, borderwidth=0)
         sb = ttk.Scrollbar(frame, orient="vertical", command=t.yview)
@@ -982,7 +915,7 @@ class App(tk.Tk):
 
     def _tree(self, parent, cols, sort: bool = True, wide: bool = True) -> ttk.Treeview:
         """wide=False: ohne waagerechten Rollbalken, die Spalten schrumpfen mit dem Fenster."""
-        frame = ttk.Frame(parent)
+        frame = self.look.frame(parent)
         tree = ttk.Treeview(frame, columns=[c[0] for c in cols], show="headings", selectmode="extended")
         for cid, title, width, stretch in cols:
             tree.heading(cid, text=title)
@@ -1351,7 +1284,7 @@ class App(tk.Tk):
         if self._settings and self._settings.winfo_exists():
             self._settings.lift()
             return
-        self._settings = settings.Settings(self, THEME_NAMES)
+        self._settings = settings.Settings(self)
         self._dark_titlebar(self._settings)
 
     def _relabel_settings(self):
@@ -1384,6 +1317,7 @@ class App(tk.Tk):
         if key in ("mod_root", "game_root"):
             self.index = self.search = None                  # gelesene Dateien gehören zum alten Ordner
             self.version = ""
+            self.header.show(self._header_line())
             self.check_mod_version()
             self._refresh_loc_langs()
             if key == "mod_root":
@@ -3332,7 +3266,7 @@ class App(tk.Tk):
         note, c = self.activity.note, self.cfg
         note("Start", f"Werkzeug {VERSION}, Python {sys.version.split()[0]}, Tk {self.tk.call('info', 'patchlevel')}, {self.report_page.system_here()}")
         note("Start", f"Mod-Version {pages.rp.mod_hash(self.version) or '?'} ({'öffentliche Fassung' if self.edition == locate.PUBLIC else 'Beta'}), Ordner {c['mod_root']}")
-        note("Start", f"Stufe {MODES[self.mode]}, Sprache {lang.current}, Design {c['theme']}")
+        note("Start", f"Stufe {MODES[self.mode]}, Sprache {lang.current}, Design {c['theme']}, {c['form']}")
         note("Start", f"lokales Modell {c['ollama_model']}, Bildmodell {c.get('vision_model', '')}, Gegenprüfung {'an' if self.var_review.get() else 'aus'}, "
                       f"Prüfer {self.reviewer()}")
         for i, (x, y, right, bottom, main) in enumerate(winhelp.monitors(), 1):

@@ -1,7 +1,7 @@
 # Neunzehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit beim Claude von Grinsel (G95 bis G97 sind als Pull Request gestellt)
-Ergebnis: Mausrad zur Seite (G95) ist 1.98.1. Benchmarks, Teil 1 (G96) sind 1.99.0. Benchmarks, Teil 2 (G97) sind 1.100.0.
+Status: in Arbeit beim Claude von Grinsel (G95 bis G98 sind als Pull Request gestellt)
+Ergebnis: Mausrad zur Seite (G95) ist 1.98.1. Benchmarks, Teil 1 (G96) sind 1.99.0. Benchmarks, Teil 2 (G97) sind 1.100.0. Formen und Farben (G98) sind 1.101.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -272,3 +272,13 @@ Fragen an Spock:
 - Vergleich im Reiter daneben: Markierte Läufe, oder alle gezeigten, wenn weniger als zwei markiert sind. Gezählt werden nur Fälle, die alle in derselben Fassung beantwortet haben. Bei „groß“ gilt ein Fall als gelöst, wenn er öfter als in der Hälfte der Male stimmte, die Zahl steht dahinter.
 - Eingelesene Berichte liegen in `benchmarks/ergebnisse/eingelesen`, unter einem Namen, den das Werkzeug vergibt. Eigene Läufe bleiben davon unberührt.
 - Die Dauer steht in der Tabelle in Minuten, damit sie sich sortieren lässt.
+
+**G98 · Formen und Farben, 1.101.0**
+
+- Alles Aussehen steht jetzt in `look.py`. Zum Ändern: `RADIUS`, `PAD`, `CALL` (Orange), `THEMES` und `PILLS` ganz oben.
+- „Eckig“ und „Rund“ sind ein eigenes Thema von ttk neben dem bisherigen. „Klassisch“ bleibt dadurch genau, wie es war, auch nach dem Umschalten. Ein Test vergleicht alle Werte davor und danach.
+- Beim Umschalten bekommen dieselben Bilder einen neuen Inhalt, es werden nicht mehr.
+- Schilder: Klick, Strg, Umschalt, Doppelklick, Rechtsklick und Mausrad gehen an die Tabelle darunter durch.
+- „bereit“ ist hellblau wie auf deinem Bild.
+- Bei starker Vergrößerung wachsen die Innenabstände der Knöpfe nur bis zum 1,5-fachen mit, sonst passen die Reihen nicht mehr ins Fenster.
+- Bilder unter Windows: `convo/bilder/2026-12-26_design/` mit `windows-rund.png`, `windows-eckig.png` und `windows-klassisch.png`, alle drei zeigen „Meldungen“. Aufgenommen ohne Vergrößerung, 2,25 habe ich nur nachgestellt.
