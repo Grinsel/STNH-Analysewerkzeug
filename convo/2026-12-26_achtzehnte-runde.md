@@ -1,7 +1,7 @@
 # Achtzehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit bei Grinsel (G93 ist gestellt, G94 folgt)
-Ergebnis: Staatselemente ohne Wirkung (G93) sind 1.97.0.
+Status: offen (wartet auf Spock: die zwei Pull Requests der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Ergebnis: Staatselemente ohne Wirkung (G93) sind 1.97.0. Ratsposten (G94) sind 1.98.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -71,3 +71,25 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - „☁ Von Claude gegenprüfen“ geht auch hier. Das Urteil bleibt beim neuen Einlesen erhalten, bis sich das Staatselement ändert.
 - Entwurf und Anfrage an Claude sagen jetzt, ob der Verdacht vom Werkzeug oder von der lokalen KI kommt. Anführereigenschaften bleiben, wie sie waren.
 - Ob ein Tooltip wirklich eine Wirkung **verspricht**, kann das Werkzeug nicht lesen. Es sagt nur, dass einer da ist.
+
+### G94 Bereich „Ratsposten“: fertig in 1.98.0
+
+- Neuer Bereich in der Großprüfung, Bedienung wie bei den anderen. An der echten Mod: **37 geprüft, 1 abgeschaltet** (`councilor_mindwarden`), die neun Posten der Herrscher sind dabei.
+- **Ohne KI: null Funde**, wie du vermutet hast. Damit das nicht nach einem Fehler aussieht, steht dann da: „Ohne KI wurde hier nichts gefunden.“
+- Die lokale KI bekommt zwei Fragen (Text und Wirkung, Überbleibsel aus Vanilla), das sind 4 Häppchen. Sie sieht auch, welche Skripte nach dem Posten fragen.
+- `councilor_mining_guilds`: Hat ein Posten keinen Modifikator, fragt aber ein anderes Skript danach, zählt die Behauptung „Text passt nicht zur Wirkung“ nicht. Die Wirkung steht dann ja woanders.
+- Posten mit `civic = …` bleiben bei den Staatselementen. Deren Ergebnisse und die der Anführereigenschaften bleiben gültig, nichts muss deshalb neu geprüft werden.
+
+### Nicht getestet
+
+Läufe mit echter lokaler KI und echtem Claude, nur mit nachgestellten Antworten.
+
+### Kurze Testliste
+
+1. **Großprüfung → Staatselemente → „▶ Prüfen, ohne KI“:** Filter „Art: Keine Wirkung“. Es sollten 37 Zeilen mit „Verdacht“ sein, auch `civic_virtuoso` und `civic_cyclic_arguments`. Deine alten Ergebnisse der lokalen KI und von Claude sind noch da.
+2. **Eine oder zwei davon markieren → „☁ Von Claude gegenprüfen“:** Das Urteil steht in der Spalte „Claude“. Danach noch einmal „▶ Prüfen, ohne KI“: Es steht immer noch da.
+3. **Zu einer davon einen Entwurf anlegen:** Dort steht „Verdacht aus der Großprüfung, ohne KI gefunden“.
+4. **Bereich „Ratsposten“ → „▶ Prüfen, ohne KI“:** 37 geprüft, 1 abgeschaltet, nichts gefunden.
+5. **Dort „🖥 Mit der lokalen KI prüfen“:** nur 4 Häppchen, also gut zum Ausprobieren.
+
+Damit ist die Runde fertig, ich halte jetzt an.

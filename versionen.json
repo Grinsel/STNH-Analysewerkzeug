@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.98.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Großprüfung: neuer Bereich „Ratsposten“ für alle Posten, die zu keinem Staatselement gehören, auch die der Herrscher."
+  ],
+  "en": [
+   "Full check: new area \"Council position\" for all positions that do not belong to a civic, including those of the rulers."
+  ],
+  "fi": [
+   "Laaja tarkistus: uusi osa-alue \"Neuvostopaikka\" kaikille paikoille, jotka eivät kuulu mihinkään valtioelementtiin, myös hallitsijoiden paikoille."
+  ]
+ },
+ {
   "version": "1.97.0",
   "datum": "26.12.2026",
   "de": [

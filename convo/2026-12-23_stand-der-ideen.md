@@ -13,11 +13,7 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Aufträge der achtzehnten Runde, Einzelheiten in `2026-12-26_achtzehnte-runde.md`.
-
-| Punkt | Was | Stand |
-|---|---|---|
-| G94 | Großprüfung: neuer Bereich „Ratsposten“ für Posten ohne Staatselement | freigegeben |
+Zurzeit nichts. Spock gibt neue Punkte frei.
 
 ### Später
 
@@ -172,6 +168,7 @@ Aufträge der achtzehnten Runde, Einzelheiten in `2026-12-26_achtzehnte-runde.md
 | G91 | Tags auch aus „Was / Wo“ und „Ursache“ vorschlagen | 1.95.1 |
 | G92 | Großprüfung für Staatselemente, Claude als Prüfer auf Knopfdruck | 1.96.0 |
 | G93 | Großprüfung: Staatselemente ohne Wirkung auch ohne KI finden, als „Verdacht“ | 1.97.0 |
+| G94 | Großprüfung: neuer Bereich „Ratsposten“ für Posten ohne Staatselement | 1.98.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

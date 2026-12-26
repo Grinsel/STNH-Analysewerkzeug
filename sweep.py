@@ -26,6 +26,7 @@ from tkinter import messagebox, ttk
 import cases as cs
 import civics
 import costs
+import councilors
 import lang
 import places
 import report as rp
@@ -34,7 +35,7 @@ import winhelp
 from lang import tr
 from sweepbase import MAYBE, SURE
 
-AREAS = {"traits": traits, "civics": civics}
+AREAS = {"traits": traits, "civics": civics, "councilors": councilors}
 MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
 AUTO = "sweep"                                   # Kennzeichen im gespeicherten Fall
 SAYS = ("bestätigt", "widerlegt", "unklar")      # Urteil von Claude zu einem Verdacht
@@ -400,6 +401,8 @@ class Window(tk.Toplevel):
         st, version, self.extra = self.state_, rp.mod_hash(self.app.version), extra
         done = sum(1 for i in st.items.values())
         text = [f"{st.total} Einträge geprüft ohne KI, {done} davon auch mit der lokalen KI."] if st.version else ["Noch nichts geprüft."]
+        if st.version and not st.sure:
+            text.append("Ohne KI wurde hier nichts gefunden.")
         if st.version and st.skipped:
             text.append(f"Abgeschaltet und deshalb nicht geprüft: {st.skipped}.")
         if st.version and version and st.version != version:

@@ -6833,27 +6833,27 @@
  },
  "Ein Tooltip ist da, aber keine Wirkung zu finden. Im Grundspiel hat es eine. Geprüft: kein Modifikator, kein Ratsposten, und kein Skript fragt danach, außer für Namen und das Verhalten der KI-Reiche. Die Wirkung kann trotzdem an anderer Stelle stecken, zum Beispiel in einem Event oder einer Technologie": {
   "en": "There is a tooltip, but no effect to be found. It has one in the base game. Checked: no modifier, no council position, and no script asks for it, except for names and the behaviour of AI empires. The effect can still be somewhere else, for example in an event or a technology",
-  "fi": "Työkaluvihje on olemassa, mutta vaikutusta ei löydy. Peruspelissä sillä on vaikutus. Tarkistettu: ei muunninta, ei neuvoston virkaa, eikä mikään skripti kysy sitä, paitsi nimiä ja tekoälyvaltakuntien käytöstä varten. Vaikutus voi silti olla muualla, esimerkiksi tapahtumassa tai teknologiassa"
+  "fi": "Työkaluvihje on olemassa, mutta vaikutusta ei löydy. Peruspelissä sillä on vaikutus. Tarkistettu: ei muunninta, ei neuvostopaikkaa, eikä mikään skripti kysy sitä, paitsi nimiä ja tekoälyvaltakuntien käytöstä varten. Vaikutus voi silti olla muualla, esimerkiksi tapahtumassa tai teknologiassa"
  },
  "Ein Tooltip ist da, aber keine Wirkung zu finden. Im Grundspiel ist auch keine zu finden. Geprüft: kein Modifikator, kein Ratsposten, und kein Skript fragt danach, außer für Namen und das Verhalten der KI-Reiche. Die Wirkung kann trotzdem an anderer Stelle stecken, zum Beispiel in einem Event oder einer Technologie": {
   "en": "There is a tooltip, but no effect to be found. None to be found in the base game either. Checked: no modifier, no council position, and no script asks for it, except for names and the behaviour of AI empires. The effect can still be somewhere else, for example in an event or a technology",
-  "fi": "Työkaluvihje on olemassa, mutta vaikutusta ei löydy. Peruspelistäkään sitä ei löydy. Tarkistettu: ei muunninta, ei neuvoston virkaa, eikä mikään skripti kysy sitä, paitsi nimiä ja tekoälyvaltakuntien käytöstä varten. Vaikutus voi silti olla muualla, esimerkiksi tapahtumassa tai teknologiassa"
+  "fi": "Työkaluvihje on olemassa, mutta vaikutusta ei löydy. Peruspelistäkään sitä ei löydy. Tarkistettu: ei muunninta, ei neuvostopaikkaa, eikä mikään skripti kysy sitä, paitsi nimiä ja tekoälyvaltakuntien käytöstä varten. Vaikutus voi silti olla muualla, esimerkiksi tapahtumassa tai teknologiassa"
  },
  "Ein Tooltip ist da, aber keine Wirkung zu finden. Im Grundspiel gibt es das Staatselement nicht. Geprüft: kein Modifikator, kein Ratsposten, und kein Skript fragt danach, außer für Namen und das Verhalten der KI-Reiche. Die Wirkung kann trotzdem an anderer Stelle stecken, zum Beispiel in einem Event oder einer Technologie": {
   "en": "There is a tooltip, but no effect to be found. The civic does not exist in the base game. Checked: no modifier, no council position, and no script asks for it, except for names and the behaviour of AI empires. The effect can still be somewhere else, for example in an event or a technology",
-  "fi": "Työkaluvihje on olemassa, mutta vaikutusta ei löydy. Valtioelementtiä ei ole peruspelissä. Tarkistettu: ei muunninta, ei neuvoston virkaa, eikä mikään skripti kysy sitä, paitsi nimiä ja tekoälyvaltakuntien käytöstä varten. Vaikutus voi silti olla muualla, esimerkiksi tapahtumassa tai teknologiassa"
+  "fi": "Työkaluvihje on olemassa, mutta vaikutusta ei löydy. Valtioelementtiä ei ole peruspelissä. Tarkistettu: ei muunninta, ei neuvostopaikkaa, eikä mikään skripti kysy sitä, paitsi nimiä ja tekoälyvaltakuntien käytöstä varten. Vaikutus voi silti olla muualla, esimerkiksi tapahtumassa tai teknologiassa"
  },
  "Keine Wirkung zu finden, auch kein Tooltip. Im Grundspiel hat es eine. Geprüft: kein Modifikator, kein Ratsposten, und kein Skript fragt danach, außer für Namen und das Verhalten der KI-Reiche. Die Wirkung kann trotzdem an anderer Stelle stecken, zum Beispiel in einem Event oder einer Technologie": {
   "en": "No effect to be found, and no tooltip either. It has one in the base game. Checked: no modifier, no council position, and no script asks for it, except for names and the behaviour of AI empires. The effect can still be somewhere else, for example in an event or a technology",
-  "fi": "Vaikutusta ei löydy, eikä myöskään työkaluvihjettä. Peruspelissä sillä on vaikutus. Tarkistettu: ei muunninta, ei neuvoston virkaa, eikä mikään skripti kysy sitä, paitsi nimiä ja tekoälyvaltakuntien käytöstä varten. Vaikutus voi silti olla muualla, esimerkiksi tapahtumassa tai teknologiassa"
+  "fi": "Vaikutusta ei löydy, eikä myöskään työkaluvihjettä. Peruspelissä sillä on vaikutus. Tarkistettu: ei muunninta, ei neuvostopaikkaa, eikä mikään skripti kysy sitä, paitsi nimiä ja tekoälyvaltakuntien käytöstä varten. Vaikutus voi silti olla muualla, esimerkiksi tapahtumassa tai teknologiassa"
  },
  "Keine Wirkung zu finden, auch kein Tooltip. Im Grundspiel ist auch keine zu finden. Geprüft: kein Modifikator, kein Ratsposten, und kein Skript fragt danach, außer für Namen und das Verhalten der KI-Reiche. Die Wirkung kann trotzdem an anderer Stelle stecken, zum Beispiel in einem Event oder einer Technologie": {
   "en": "No effect to be found, and no tooltip either. None to be found in the base game either. Checked: no modifier, no council position, and no script asks for it, except for names and the behaviour of AI empires. The effect can still be somewhere else, for example in an event or a technology",
-  "fi": "Vaikutusta ei löydy, eikä myöskään työkaluvihjettä. Peruspelistäkään sitä ei löydy. Tarkistettu: ei muunninta, ei neuvoston virkaa, eikä mikään skripti kysy sitä, paitsi nimiä ja tekoälyvaltakuntien käytöstä varten. Vaikutus voi silti olla muualla, esimerkiksi tapahtumassa tai teknologiassa"
+  "fi": "Vaikutusta ei löydy, eikä myöskään työkaluvihjettä. Peruspelistäkään sitä ei löydy. Tarkistettu: ei muunninta, ei neuvostopaikkaa, eikä mikään skripti kysy sitä, paitsi nimiä ja tekoälyvaltakuntien käytöstä varten. Vaikutus voi silti olla muualla, esimerkiksi tapahtumassa tai teknologiassa"
  },
  "Keine Wirkung zu finden, auch kein Tooltip. Im Grundspiel gibt es das Staatselement nicht. Geprüft: kein Modifikator, kein Ratsposten, und kein Skript fragt danach, außer für Namen und das Verhalten der KI-Reiche. Die Wirkung kann trotzdem an anderer Stelle stecken, zum Beispiel in einem Event oder einer Technologie": {
   "en": "No effect to be found, and no tooltip either. The civic does not exist in the base game. Checked: no modifier, no council position, and no script asks for it, except for names and the behaviour of AI empires. The effect can still be somewhere else, for example in an event or a technology",
-  "fi": "Vaikutusta ei löydy, eikä myöskään työkaluvihjettä. Valtioelementtiä ei ole peruspelissä. Tarkistettu: ei muunninta, ei neuvoston virkaa, eikä mikään skripti kysy sitä, paitsi nimiä ja tekoälyvaltakuntien käytöstä varten. Vaikutus voi silti olla muualla, esimerkiksi tapahtumassa tai teknologiassa"
+  "fi": "Vaikutusta ei löydy, eikä myöskään työkaluvihjettä. Valtioelementtiä ei ole peruspelissä. Tarkistettu: ei muunninta, ei neuvostopaikkaa, eikä mikään skripti kysy sitä, paitsi nimiä ja tekoälyvaltakuntien käytöstä varten. Vaikutus voi silti olla muualla, esimerkiksi tapahtumassa tai teknologiassa"
  },
  "Sieht einen ganzen Bereich der Mod durch. „sicher“ steht so in den Dateien, dafür braucht es keine KI. „Verdacht“ kommt meist von der lokalen KI und kann falsch sein. Claude prüft nur nach, was du markierst, und nur auf Knopfdruck.": {
   "en": "Looks through a whole area of the mod. \"certain\" is in the files exactly like that, no AI needed. \"suspicion\" mostly comes from the local AI and can be wrong. Claude only double-checks what you select, and only at the push of a button.",
@@ -6866,5 +6866,9 @@
  "Die lokale KI meldet dasselbe": {
   "en": "The local AI reports the same",
   "fi": "Paikallinen tekoäly ilmoittaa samaa"
+ },
+ "Ohne KI wurde hier nichts gefunden.": {
+  "en": "Nothing was found here without AI.",
+  "fi": "Ilman tekoälyä täältä ei löytynyt mitään."
  }
 }
