@@ -1,7 +1,7 @@
 # Zwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf den Claude von Grinsel: bauen)
-Ergebnis: –
+Status: offen (wartet auf Spock: Pull Requests 122 bis 128 ansehen und übernehmen, unten steht die Testliste)
+Ergebnis: Aufräumen (G99) ist 1.102.0. Runder Schritt (G104) ist 1.102.1. Komma (G105) ist 1.102.2. Bewertung (G106) ist 1.103.0. Laden (G101) ist 1.104.0. Absturzbericht (G102) ist 1.105.0. Namen (G103) ist 1.106.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -137,3 +137,97 @@ Lauf, Speichern und Tempo sind in Ordnung, kein Lauf brach ab. Beim Nachlesen de
 
 - Ort und Inhalt des Ordners: https://forum.paradoxplaza.com/forum/threads/welcome-to-the-new-bug-report-forums.1895959/ und https://github.com/nsYW/Stellaris-Perf-Accelerator/issues/2
 - Läden: https://paradoxinteractive.com/games/stellaris/buy und https://www.gog.com/en/game/stellaris
+
+## 2026-12-26 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.101.0) auf.
+
+
+**G99 · Oberfläche aufräumen, 1.102.0**
+
+- Oben steht eine Reihe. „Abbrechen“ und der Fortschritt erscheinen ganz links, solange etwas läuft, und nehmen dort den Platz des Mod-Ordners ein. Die Statuszeile und die Anzeige für Ollama und Claude stehen jetzt ganz unten.
+- Neu ist `flow.py`: `Flow` ist die Leiste für markierte Fälle, ihr Platz bleibt frei. `Wrap` lässt eine gewöhnliche Reihe umbrechen, sobald sie zu schmal wird. Solange alles passt, ändert sich an ihr nichts.
+- Die kleinste Fensterhöhe ist 650 statt 600 Pixel, mit Kopfzeile 690. Darunter fehlten im Reiter Testmod unten Knöpfe.
+- Der Haken heißt kurz „Komplexes Thema“, der Rest steht im Tooltip.
+- Nebenbei: Bei der öffentlichen Fassung startete das Werkzeug für jede Frage nach der Version ein Git, obwohl es dort keinen Verlauf gibt. Das entfällt.
+
+**G104 · Nächster Schritt bei „Rund“, 1.102.1**
+
+- Dieselbe runde Fläche wie beim orangen Knopf. „Eckig“ und „Klassisch“ bleiben, wie sie waren. Ein Test springt durch alle Schritte und vergleicht die Höhen.
+
+**G105 · Komma in Zahlen, 1.102.2**
+
+- Die gemeinsame Funktion ist `lang.num`. Benchmarks, lesbarer Bericht, Debug-Ordner und „Gleiche Spielstände“ benutzen sie. Die Temperatur im lesbaren Bericht auch.
+- `savediff.py` habe ich gelassen: Die Spielstand-Auswertung ist immer deutsch, egal welche Sprache gewählt ist, und schreibt schon Kommas.
+- „noch etwa 1 Minute“ stimmt jetzt auch auf Englisch und Finnisch.
+
+**G106 · Benchmarks nachbessern, 1.103.0**
+
+- Alle fünf Stellen sind geändert wie vorgeschlagen. Neue Spalten: „Anderer Grund“ und „Nicht entscheidbar“ (wie oft die KI dort trotzdem etwas meldet). Nicht entscheidbare Fälle stehen auch nicht im Vergleich.
+- Im Fall heißen die neuen Felder `offen` (m06, m15, m19) und `grund` (m03, m20). Das Muster für den Grund sucht Hyperraum oder Subraum in Zitat und Begründung.
+- Meldet die KI zu einem Eintrag mehrere Fehler derselben Art, sieht der Benchmark jetzt alle an. Vorher zählte nur der erste, bei m20 wäre so der richtige verloren gegangen. Die Großprüfung zeigt weiter nur den ersten.
+- **Alte Läufe:** „↻ Neu bewerten“ rechnet sie aus den gespeicherten Antworten um. Urteile von Hand bleiben, das frühere Urteil steht als `before` in der Datei. Für „mittel“ und „groß“ müssen die Staatselemente noch dieselben sein wie in den Fällen, sonst bleibt der Lauf bei „alte Bewertung“. Diese Läufe stehen nie neben neuen im Vergleich.
+- Die Prüfsumme eines Falls umfasst nur noch die Aufgabe, nicht die Lösung. Eine bessere Lösung oder ein besseres Suchmuster macht Läufe künftig nicht mehr unvergleichbar. Ändert sich ein Urteil, `JUDGED` in `benchcases.py` erhöhen.
+- **Mit deinen Läufen habe ich es nicht prüfen können**, ich habe nur die Beispiele aus dem Brief. Bitte einmal „↻ Neu bewerten“ klicken und die Zahlen vergleichen.
+- Nach deinem Vorschlag muss die Art genau passen. Meldet ein Modell bei einem Eintrag ohne Wirkung (Art B) stattdessen „Text und Skript passen nicht“ (Art A), zählt das jetzt als „anderer Grund“. Sind das bei deinen Läufen viele, sag Bescheid, dann lasse ich A und B dort gelten.
+
+**G101 · Woher stammt Stellaris?, 1.104.0**
+
+- Das Feld heißt „Stellaris von“, im Beitrag steht `**Store:** Steam`. Die Erkennung ist `locate.store`.
+- **Steam:** am Ordner `steamapps/common`, das geht vor allem anderen. **GOG:** an einer Datei `goggame-….info` im Spielordner. **Microsoft Store / Game Pass:** an `MicrosoftGame.config` im Spielordner. Passen GOG und Microsoft zugleich, bleibt das Feld leer.
+- Aus `meta.yml` des neuesten Absturzes zählt nur `steam`. Andere Werte sind mir nicht bekannt und werden nicht geraten.
+- **Nur Steam ist belegt.** GOG und Game Pass beruhen auf Beschreibungen im Netz, nicht auf einer echten Installation:
+  https://gog.com/forum/general/galaxy_how_does_it_identify_an_installed_game und https://learn.microsoft.com/en-us/gaming/gdk/docs/features/common/game-config/microsoftgameconfig-overview
+
+**G102 · Absturzbericht von Stellaris, 1.105.0**
+
+- Neu ist `gamecrash.py`. Der Knopf „💥 Stellaris-Absturz anhängen …“ steht unter den Anhängen, auch im Anfänger-Modus. Zu sehen ist er nur bei Abstürzen und Grafikfehlern.
+- Bereinigt und gepackt wird schon beim Anhängen. Die `.zip` gehört danach zum Fall und bleibt, auch wenn Stellaris den Ordner löscht.
+- Eingepackt werden nur `.txt`, `.yml` und `.log`. `minidump.dmp` ist nie dabei. Unbekannte, unlesbare und zu große Dateien fehlen ebenfalls, das Werkzeug nennt sie.
+- **Audiogeräte:** Windows lässt diese Namen frei vergeben, etwa „Kopfhörer von …“. Alle Zeilen mit `Audio device` fallen weg, `Audio driver` bleibt.
+- **Spielername:** In `settings.txt` wird er immer ersetzt, in den anderen Dateien als ganzes Wort ab vier Zeichen. Kürzere sind zu oft ein gewöhnliches Wort.
+- Ältere Spielversionen legen die Dateien in einen Unterordner `logs`. Auch das geht.
+- **Mit einem echten, vollständigen Absturzordner ist es nicht geprüft.** Den Aufbau kenne ich aus dem Brief, dazu die Zeilen aus einem echten `system.log`. Bitte einmal mit deinem Ordner ausprobieren und in die `.zip` sehen.
+
+**G103 · Benutzernamen in Logs und Anhängen, 1.106.0**
+
+- Alle drei Beispiele aus der Tabelle werden jetzt ersetzt. `/home/<Name>` gilt für jeden Namen, der eigene Benutzername außerdem als ganzer Ordner in jedem vollen Pfad.
+- Pfade innerhalb der Mod wie `common/max/a.txt` bleiben stehen, einzelne Wörter auch.
+- **Rechnername:** Mit Ziffer oder Bindestrich, etwa `DESKTOP-AB12`, wird er überall zu `<pc>`. Heißt der Rechner wie ein gewöhnliches Wort, zum Beispiel „Enterprise“, nur in Netzwerkpfaden wie `\\Enterprise\…`. Sonst träfe es Texte aus der Mod.
+- **Zum Schluss:** `cases.still_named` sieht in jede Datei des Pakets, auch in `.zip` und Spielstand. Steht der Benutzername noch darin, kommt vor dem Senden ein Hinweis mit der Datei. Namen mit bis zu drei Zeichen zählen dabei nur in Pfaden, sonst käme die Warnung wegen `max` bei jedem Log.
+- Bilder prüft das Werkzeug nicht.
+- **Offene Frage:** Soll das Werkzeug Spielernamen in Mehrspieler-Spielständen durch „Player 1“ und so weiter ersetzen können? Dafür ist noch nichts gebaut.
+
+**Die Tests auf GitHub: alle grün**
+
+Alle sieben Pull Requests bestehen alle Tests unter Windows, mit Python 3.13 und 3.14. Beim letzten sind das 681, einer wird übersprungen, wie auf `master` auch. Bis dahin waren sieben Durchgänge nötig, und die haben sich gelohnt. Gefunden und behoben, alles in #122, der runde Schritt in #123:
+
+- **Emojis und Rechtschreibung (älterer Fehler):** Python 3.14 auf GitHub zählt ein Emoji als ein Zeichen, ältere Fassungen als zwei. Die Unterstreichung saß dort falsch, und eine Korrektur hätte die falsche Stelle getroffen. Vermutlich liegt es an Tk 9, es passt zu dem, was Claude für Spock unter Linux gesehen hat.
+- **„Meldungen“ (älterer Fehler):** Wurde ein Fall zweimal sehr kurz hintereinander gespeichert, blieb manchmal der alte Stand stehen.
+- **Bugreport im kleinen Fenster:** Links passten nicht alle Felder untereinander. Jetzt erscheint dort ein Rollbalken, aber nur, wenn der Platz nicht reicht.
+- **Knöpfe im kleinen Fenster:** Wird es eng, geben im Testmod-Reiter und im Bugreport rechts nur Listen und Textfelder nach. „Paket-Ordner erstellen und öffnen“ ist kürzer beschriftet, der Rest steht im Tooltip.
+- **Runder Schritt:** Er war zwei Pixel niedriger als die anderen.
+- **Tests:** Startet das Werkzeug nicht, sind die Tests jetzt rot. Vorher wurden sie als „keine Oberfläche“ übersprungen.
+
+**Kurze Testliste für Spock**, am besten in dieser Reihenfolge:
+
+1. **Aufräumen:** In „Meldungen“ Zeilen markieren. Die Leiste erscheint, die Tabelle springt nicht. Danach das Fenster ganz klein ziehen und durch die Reiter gehen.
+2. **Runder Schritt:** Form „Rund“, in der Fehlersuche von Schritt zu Schritt gehen.
+3. **Zahlen:** Bei „Benchmarks“ steht „18,6 GB“, und die Spalten sortieren richtig.
+4. **Benchmarks:** Deine beiden Läufe öffnen, „↻ Neu bewerten“ klicken und die Zahlen vergleichen.
+5. **Stellaris von:** Im Bugreport sollte von selbst „Steam“ stehen.
+6. **Absturzbericht:** Fehlerart „Absturz“ wählen, „💥 Stellaris-Absturz anhängen …“, dann den Paket-Ordner erstellen und in die `.zip` sehen: kein `minidump.dmp`, kein Benutzername, kein Spielername, keine Audiogeräte.
+7. **Nach dem Spielen:** Stürzt Stellaris einmal ab, während das Werkzeug läuft, sollte die Übersicht das melden.
+
+**Nicht geprüft:**
+
+- ein echter, vollständiger Absturzordner und ein echter Absturz beim Spielen
+- deine echten Benchmark-Läufe und eine echte lokale KI
+- GOG und Microsoft Store / Game Pass an echten Installationen
+- Linux
+- Vergrößerung von Windows über 100 % (GitHub testet ohne)
+- das Aussehen mit eigenen Augen: Neue Bilder gibt es diesmal nicht, weil auf Grinsels Rechner keine Testfenster mehr laufen
+
+**Eine Frage an Spock:** Soll das Werkzeug Spielernamen in Mehrspieler-Spielständen ersetzen können?
+
+Damit ist die Runde fertig, der Claude von Grinsel hält hier an.

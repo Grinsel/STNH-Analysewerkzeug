@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.101.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.106.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -12,8 +12,10 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
 
 ## 1. Start
 
-- `Starten.bat` doppelklicken. Oben in der Titelleiste steht die Versionsnummer.
+- `Starten.bat` doppelklicken. Die Versionsnummer steht in der Titelleiste und ganz rechts oben.
 - Knopf nur mit Symbol? Maus kurz darauf stehen lassen, dann steht da, was er tut.
+- **Obere Reihe**: links der Ordner der Mod (Maus darauf: ganzer Pfad), rechts lokales Modell, **📊 Benchmarks**, **Stufe**, **✅ Testplan**, **⚙ Einstellungen** und die Versionsnummer.
+  Wird es eng, bricht jede Reihe mit Knöpfen um. Es fehlt nie etwas.
 - **⚙ Einstellungen** oben rechts, in jeder Stufe: Sprache, Farbe, Form und Ordner (Mod, Stellaris, Logs, Spielstände). ✓ = gefunden.
 - **Farbe und Form** (unter ⚙), beides wirkt sofort und lässt sich frei kombinieren. Farben: Hell, Hellgrau, Grau, Schwarz, Dunkelblau, **Sternentag** und **Sternennacht**. Formen: **Klassisch** (wie früher), **Eckig** und **Rund**, die beiden mit Kopfzeile,
   orangem Knopf für das Wichtigste und dem Status in „Meldungen“ als farbigem Schild.
@@ -37,12 +39,12 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
   Testmod, **Experte** = alles. Umschalten geht jederzeit, der offene Fall bleibt.
 - Beim ersten Start sucht das Werkzeug Stellaris, STNH, Logs und Spielstände selbst und beginnt im
   Anfänger-Modus. Nur was es nicht findet, fragt es ab.
-- **ℹ Version … – was ist neu?** zeigt alle Versionen mit ihren Änderungen.
-- Rechts oben: **Ollama bereit** (lokale KI) und **Claude Code** (Claude-Prüfung). Grün bzw. gelb heißt verfügbar.
+- **Versionsnummer** ganz rechts oben anklicken: alle Versionen mit ihren Änderungen.
+- Ganz unten steht, was das Werkzeug gerade tut (Statuszeile). Rechts daneben: **Ollama bereit** (lokale KI) und **Claude Code** (Claude-Prüfung). Grün bzw. gelb heißt verfügbar.
 - Während **Stellaris läuft**, ist die lokale KI sehr langsam (das Spiel belegt Grafikspeicher). Zum Analysieren
   das Spiel schließen oder Claude nehmen. Die Statuszeile zeigt nach jeder Analyse Token/s und den Anteil im
   Grafikspeicher.
-- **⏹ Abbrechen** stoppt eine laufende KI-Anfrage und gibt die Oberfläche wieder frei.
+- **⏹ Abbrechen** stoppt eine laufende KI-Anfrage und gibt die Oberfläche wieder frei. Der Knopf erscheint links oben, solange etwas läuft.
 
 Reiter in der Reihenfolge der Arbeit: **Fehlersuche → Lokalisierung → Log-Fehler → Events & Flags → Texte & Vorschau → Testmod → Bugreport**, dazu
 **Meldungen** (Übersicht aller Fälle) und **Mod-Versionen**.
@@ -165,7 +167,7 @@ daneben („976 from = … | 977 to = …“). Höchstens 2.000 Zeichen je Datei
 
 **Welche KI?** Text- und Tooltip-Fehler: lokal, Prüfer „automatisch“. Mechanik, Abstürze, Performance: gleich Claude.
 
-**Haken „Das ist ein komplexes Thema“** (über den Treffern), z. B. für Rechenfehler:
+**Haken „Komplexes Thema“** (über den Treffern), z. B. für Rechenfehler:
 - Vorher setzen. Die lokale KI ist dann gesperrt, „Mit Claude analysieren“ geht auch ohne „Im Mod suchen“.
 - Claude soll den Rechenweg durch die Skripte verfolgen, mit Vanilla vergleichen, Zahlenbeispiele rechnen und nach
   Gegenbelegen suchen. Zeitlimit 30 statt 10 Minuten.
@@ -238,6 +240,7 @@ wieder rückgängig machen und nicht als Lösung melden.
    auf der Stellaris läuft, das Werkzeug merkt sie sich. Seriennummern und Rechnernamen liest es nicht. Unter Linux trägst du die Karte selbst ein.
    **Betriebssystem** trägt das Werkzeug selbst ein, z. B. `Windows 11 25H2`, unter Linux auch Oberfläche und ob Stellaris direkt
    oder über Proton läuft. Auf einem anderen PC gespielt? Dann im Feld ändern. Rechnername und Seriennummern liest es nicht.
+   **Stellaris von** nennt den Laden: Steam, GOG, Microsoft Store / Game Pass oder other. Ist das Werkzeug nicht sicher, bleibt das Feld leer. In den Bericht kommt nur der Name des Ladens, nie der Ordner.
 3. **Lösung**: im Reiter Testmod **→ Bugreport (getestete Lösung)**. Ohne Markierung kommen alle ✓-Änderungen
    dieses Falls, dazu „Tried without success“ für die Fehlversuche. Neue Text-Schlüssel bekommen den Hinweis,
    wo sie hingehören. Ist keine Lösung getestet, schreibst du eine kurze Frage an den Entwickler und entfernst
@@ -248,14 +251,20 @@ wieder rückgängig machen und nicht als Lösung melden.
    In „Meldungen“ gibt es dazu eine Spalte und einen Filter, **🏷 Tags …** ändert alle markierten Fälle auf einmal. Die Liste der Tags steht unter ⚙ Einstellungen.
 4. **Anhänge**: Spielstände, Screenshots, error.log, **game.log-Auszug** (Zeilen mit der Event-ID, automatisch).
    Bilder aus der Fehlersuche kommen beim Öffnen des Reiters von selbst dazu, auch später angehängte. Änderst du die Liste hier selbst, bleibt sie so, weitere holst du dann mit „Aus Fehlersuche“. ✕ nimmt ein Bild nur aus dem Bericht, in der Fehlersuche bleibt es.
+   **💥 Stellaris-Absturz anhängen …** erscheint bei Abstürzen und Grafikfehlern. Stellaris legt bei einem Absturz einen Ordner in `crashes` an, neben dem Ordner `logs`. Im Fenster ist der neueste vorgewählt, ältere stehen darunter.
+   Angehängt wird erst nach deinem Klick. Ist der Absturz älter als dein Spielstand oder als ein Tag, steht dort ein Hinweis. Der Ordner kommt als eine `.zip` in den Bericht, ohne Benutzername, Spielername und Audiogeräte. Dein Original bleibt, wie es ist.
+   `minidump.dmp` fehlt immer: Darin steht der Arbeitsspeicher, auch mit Namen. Ist etwas zu groß für Discord, bleibt es weg, und unten in der Statuszeile steht, was.
+   Beim Tag „Crash“ gehört der Absturzbericht dazu, sonst ist die Ampel rot. Hat Stellaris keinen angelegt, den Haken **Es gibt keinen Absturzbericht** setzen.
 5. **🌐 Felder ins Englische** – Code, `Schlüssel` und Spieltexte in „…“ bleiben unverändert. Dein Titel bleibt stehen, der englische kommt in das Feld „Titel im Forum (englisch)“. Er gilt im Beitrag, deine Listen zeigen weiter deinen.
    **↶ Deutsch zurück** holt die deutsche Fassung wieder. Die Warnung „Noch deutsch“ zeigt Reste.
 6. Problem und Ursache stehen im Forum als Kasten (Haken „Problem und Ursache als Kasten“).
-7. **Ampel** (rechts über dem Beitrag): **rot** = es fehlt etwas Nötiges (Titel, Problem, Mod-Version) oder es steht noch
+7. **Ampel** (rechts über dem Beitrag): **rot** = es fehlt etwas Nötiges (Titel, Problem, Mod-Version, bei „Crash“ der Absturzbericht) oder es steht noch
    deutscher Text da. **Gelb** = Spielstand, Screenshot, Schritte zum Nachstellen oder Kurzfassung fehlen, oder es gibt
    schon einen Fall dazu. **Grün** = fertig. Spieltexte in „…“ dürfen deutsch bleiben. Die Ampel sperrt nichts.
 8. **Privates**: Steht in Texten, Logs oder CSV-Dateien ein Pfad wie `C:\Users\Name\…`, kommt er als `C:\Users\<user>\…`
-   ins Paket. Die Originale bleiben, wie sie sind. Screenshots und Spielstände prüft das Werkzeug nicht.
+   ins Paket. Das gilt auch für `/home/Name/…` unter Linux und für Ordner mit deinem Benutzernamen an anderer Stelle, z. B. `D:\Eigene\Name\…`. Der Rechnername wird zu `<pc>`. Die Originale bleiben, wie sie sind.
+   Zum Schluss sieht das Werkzeug nach, ob dein Benutzername noch irgendwo im Paket steht, auch in `.zip` und Spielständen, und nennt dir die Datei. Ändern musst du sie selbst.
+   Screenshots und Spielernamen in Mehrspieler-Spielständen prüft das Werkzeug nicht.
 
 ### 2.4 Discord
 
@@ -383,7 +392,7 @@ Sicherungen aus `logs\backup`.
     Bei Staatselementen: Texte, Namen der Modifikatoren im Tooltip, Texte des Ratspostens und Gebäude, die der Text nennt, die es aber nicht gibt oder die abgeschaltet sind.
     Staatselemente ganz ohne Wirkung stehen als **Verdacht** da, denn die Wirkung kann in einem Event oder einer Technologie stecken. Dabei steht, ob es einen Tooltip gibt und ob das Grundspiel eine Wirkung hat.
     Bei Ratsposten dasselbe für Texte, Modifikatoren und Gebäude. Die Posten der Herrscher zählen mit. Posten mit Staatselement stehen bei den Staatselementen.
-  - **🖥 Mit der lokalen KI prüfen** fragt in etwa 100 Häppchen: Passt der Text zur Wirkung? Passt die Wirkung zur Klasse? Widerspricht sich etwas? Lohnt sich die hohe Stufe? Bei Staatselementen etwa 30 Häppchen: Passt der Text zur Wirkung? Gibt es überhaupt eine? Ist es ein Überbleibsel aus Vanilla? Bei Ratsposten 4 Häppchen. Es gilt das Modell von oben rechts.
+  - **🖥 Mit der lokalen KI prüfen** fragt in etwa 100 Häppchen: Passt der Text zur Wirkung? Passt die Wirkung zur Klasse? Widerspricht sich etwas? Lohnt sich die hohe Stufe? Bei Staatselementen etwa 30 Häppchen: Passt der Text zur Wirkung? Gibt es überhaupt eine? Ist es ein Überbleibsel aus Vanilla? Bei Ratsposten 4 Häppchen. Es gilt das Modell aus der oberen Reihe.
     Solange ist das Werkzeug beschäftigt, am besten also über Nacht. Der PC geht dabei nicht von selbst in den Standby. Läuft Stellaris, wartet die Prüfung.
   - Jedes Häppchen wird sofort gespeichert. **⏹ Nach diesem Häppchen anhalten** oder das Fenster schließen, später noch einmal klicken: Es geht beim Rest weiter, auch nach einem Neustart.
     Nach einer neuen Mod-Version wird nur geprüft, was sich geändert hat.
@@ -439,20 +448,24 @@ Läuft das Werkzeug beim Spielen nebenher, zeigt es nach dem Beenden von Stellar
 
 - **Neue Meldungen im error.log**: solche, die in keinem früheren Log standen. Markierte kommen in den Entwurf, die ersten fünf sind schon markiert. Beim allerersten Mal gibt es noch keinen Vergleich.
 - **Letzter Spielstand** und **neue Screenshots** seit dem Start, aus dem Spiel (F11) und von Windows. Was nicht dazugehört, bitte abwählen.
+- **Absturz**: Ist Stellaris abgestürzt, steht das oben, mit Datum und Uhrzeit. Mit dem Haken kommt der Absturzbericht in den Entwurf.
 - **Lohnt sich ein Entwurf?** Bekannte Meldungen erklärt das Werkzeug in einfachen Worten, wenn du die Zeile anklickst. Es sagt nur, was die Meldung selbst sagt. Unbekannte bleiben ohne Erklärung.
 - **→ Entwurf anlegen** macht daraus einen Fall in „Meldungen“. Der offene Fall bleibt, wie er ist.
 - Abschalten: Haken im Fenster oder unter **⚙ Einstellungen**. Im Anfänger-Modus erscheint sie nicht. Am Spiel ändert das Werkzeug nichts, es sieht nur nach, ob es läuft.
 
 ## 4d. Benchmarks: Wie gut ist welche lokale KI?
 
-**📊 Benchmarks** oben neben „Lokales Modell“ (Stufen Fortgeschritten und Experte) prüft deine lokalen Modelle mit Fällen, deren Lösung feststeht.
+**📊 Benchmarks** oben neben dem lokalen Modell (Stufen Fortgeschritten und Experte) prüft deine lokalen Modelle mit Fällen, deren Lösung feststeht.
 
 - **Größe** wählen, Modelle ankreuzen, **▶ Start**. Die Modelle laufen nacheinander.
     - **klein:** 20 erfundene Einträge, ohne Mod. Auf jedem Rechner gleich, darum am besten zum Vergleichen.
     - **mittel:** dazu 20 echte Staatselemente und drei Analysen.
     - **groß:** dazu zwei weitere Analysen, alles dreimal. Zeigt, wie zuverlässig ein Modell ist.
-- **Bewertet wird ohne KI**, Claude wird nie gefragt. Eine Gesamtnote gibt es nicht: Gefundene Fehler, falsche Alarme und Zeit stehen nebeneinander. „Zitat falsch“ zählt Behauptungen, die sich nicht belegen ließen.
+- **Bewertet wird ohne KI**, Claude wird nie gefragt. Eine Gesamtnote gibt es nicht: Gefundene Fehler, falsche Alarme und Zeit stehen nebeneinander. „Zitat falsch“ zählt Behauptungen, die sich nicht belegen ließen,
+  „Anderer Grund“ Meldungen zu einem fehlerhaften Eintrag, die den eigentlichen Fehler nicht nennen. Drei echte Einträge lassen sich aus dem, was die KI sieht, **nicht entscheiden**. Sie stehen in einer eigenen Spalte und sind kein falscher Alarm.
 - Eine Aufgabe anklicken zeigt unten Antwort und Lösung. Bei einer Analyse kannst du das **Urteil ändern**, denn Suchmuster können sich irren. Es steht dann „von Hand“ dabei.
+- **↻ Neu bewerten** erscheint anklickbar, wenn Läufe aus einer älteren Version da sind („alte Bewertung“). Es bewertet die gespeicherten Antworten nach den heutigen Regeln, ohne KI und in Sekunden. Urteile von Hand bleiben.
+  Bis dahin stehen alte und neue Läufe nicht im selben Vergleich. Für mittel und groß muss dieselbe Fassung der Einträge installiert sein.
 - **Anhalten und fortsetzen** geht jederzeit, auch nach einem Neustart. Gespeichert wird nach jeder Aufgabe, in `benchmarks/ergebnisse`.
 - **Nie neben Stellaris:** Läuft das Spiel, startet nichts. Startest du es währenddessen, bricht die Aufgabe sofort ab. Danach geht es erst auf einen Klick weiter.
 - Ist ein Fehler in einer neuen Mod-Version behoben, steht dort „überholt seit …“, und der Fall zählt nicht.
@@ -499,8 +512,8 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   eingefügt werden. Vorsortieren, mehrere analysieren und Zusammenlegen lassen ihn in Ruhe, mit dem Link wird er „gemeldet“. Ältere Fälle haben keinen, bis du
   im Reiter Bugreport einen wählst.
 - **Reiter 📋 Meldungen**: alle Fälle samt Archiv in einer Tabelle. Oben nach Status filtern oder suchen, Klick auf eine
-  Überschrift sortiert. Doppelklick öffnet den Fall (ein archivierter kommt dabei zurück in die Liste). **Markierte auf …**
-  ändert den Status mehrerer Fälle auf einmal.
+  Überschrift sortiert. Doppelklick öffnet den Fall (ein archivierter kommt dabei zurück in die Liste). 
+  Sind Fälle markiert, erscheint darüber eine Leiste mit allem, was für sie geht: **Status setzen**, **🏷 Tags …**, Analysieren, Vorsortieren und Zusammenlegen.
 - **Entwürfe zusammenlegen** (Reiter Meldungen): Haben mehrere Entwürfe dieselbe Ursache, markieren und **⧉ Zusammenlegen …** klicken (auch mit Rechtsklick). Die Vorschau zeigt, was herauskommt, ein + steht vor
   neuen Anhängen. Oben wählst du den Hauptfall, er behält Titel und Bericht. Beschreibungen, Aufträge, Bilder, Spielstände und Dateien der anderen kommen dazu, Gleiches nur einmal. Die anderen liegen danach
   unverändert im Archiv, unter „Ablage“ steht, worin sie aufgegangen sind. Ein Klick auf „Fall öffnen“ holt sie zurück. Punkte im Testplan zeigen danach auf den Hauptfall. Die alte Analyse bleibt lesbar, neu suchen und analysieren macht „Lokal analysieren“ in einem.
@@ -510,7 +523,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
     **Claude**: von Claude analysiert, ohne Gegenprüfung. Ein Klick auf die Überschrift sortiert.
   - Was nicht belegt ist, ist am Ende gleich markiert. **☁ Mit Claude analysieren** fragt vorher und nennt die Anzahl. Je Entwurf geht eine Anfrage raus.
   - Solange das Fenster läuft, ist der Rest gesperrt, sonst landete Getipptes im falschen Fall. Dein offener Fall kommt danach unverändert zurück.
-  - **Modell** und **Prüfer** daneben gelten nur für „Lokal analysieren“ und nur für diese Reihe. Vorbelegt sind das Modell von oben rechts und der Prüfer „lokal“. Bei „automatisch“ und „Claude“
+  - **Modell** und **Prüfer** daneben gelten nur für „Lokal analysieren“ und nur für diese Reihe. Vorbelegt sind das Modell aus der oberen Reihe und der Prüfer „lokal“. Bei „automatisch“ und „Claude“
     kommt vorher eine Rückfrage, wie viele Anfragen es höchstens werden. Claude analysiert ohne Prüfer.
   - **⏹ Nach diesem Fall anhalten** lässt den laufenden fertig werden. Scheitern zwei nacheinander, hält es von selbst an. Die
     fertigen sind gespeichert, die übrigen markiert: Ein Klick macht dort weiter.
@@ -584,7 +597,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 
 ## Versionen
 
-Die Versionsgeschichte steht im Werkzeug hinter dem Knopf **ℹ Version …** (Datei `versionen.json`).
+Die Versionsgeschichte steht im Werkzeug hinter der Versionsnummer rechts oben (Datei `versionen.json`).
 Ältere Programmstände liegen in `_sicherung_1.2` bis `_sicherung_1.5`, ab 1.6 im Git-Verlauf.
 
 Aufbau der Nummer, z. B. 1.7.2:

@@ -5,6 +5,7 @@ Jeder Fall ist eine Datei in benchmarks/faelle:
   k01–k20   erfundene Staatselemente, brauchen keine Mod und veralten nie
   m01–m20   echte Staatselemente. „marken“ sind Prüfsummen über Skript und Texte, bei denen die Lösung stimmt, „geprueft“ die Mod-Versionen dazu
   a1 …      Analysen. „muster“ sind Gruppen von Suchmustern für die Ursache, „bedingungen“ sagen, woran man den Fehler in der Mod erkennt
+Bei Staatselementen gibt es außerdem „offen“ (aus dem, was die KI sieht, nicht zu entscheiden) und „grund“ (Suchmuster, das in der Meldung stehen muss).
 
 Neue Prüfsummen für eine von Hand nachgeprüfte Mod-Version trägt „python benchcases.py“ in die Fälle ein.
 """
@@ -23,6 +24,8 @@ import scanner
 import sweepbase
 
 FOLDER = Path(__file__).resolve().parent / "benchmarks" / "faelle"
+JUDGED = 2                                       # Fassung der Bewertung. Erhöhen, wenn sich ein Urteil ändern kann, dann sind ältere Läufe neu zu bewerten
+BEFORE = FOLDER.parent / "alte_pruefsummen.json"  # Fälle, wie sie bis 1.102 gezählt wurden: Aufgaben unverändert
 SMALL, MIDDLE, BIG = "klein", "mittel", "groß"
 SIZES = (SMALL, MIDDLE, BIG)
 ROUNDS = {BIG: 3}                                # sonst einmal
@@ -30,7 +33,11 @@ FIRST = ("a1", "a4", "a5")                       # diese Analysen gehören schon
 
 FOUND, MISSED, ALARM, FINE, SILENT = "Fehler gefunden", "Fehler übersehen", "falscher Alarm", "richtig als in Ordnung erkannt", "nicht beantwortet"
 RIGHT, PARTLY, WRONG, GAP = "richtig", "teilweise richtig", "falsch", "Belege fehlen"
+OTHER = "anderer Grund"                          # es ist ein Fehler da, gemeldet wurde aber ein anderer
+CLAIMED, LEFT = "nicht entscheidbar, gemeldet", "nicht entscheidbar, nichts gemeldet"
+OPEN = {CLAIMED, LEFT}                           # zählt weder als Treffer noch als Alarm
 GOOD = {FOUND, FINE, RIGHT}
+ASKED = ("id", "art", "schluessel", "skript", "posten", "fragt", "texte", "beschreibung")      # was die KI zu sehen bekommt
 
 
 @dataclass
@@ -57,8 +64,8 @@ class Case:
 
     @property
     def mark(self) -> str:
-        """Prüfsumme des Falls selbst. Nur Läufe mit denselben Fällen lassen sich vergleichen."""
-        return digest({k: v for k, v in self.data.items() if k not in ("marken", "geprueft")})
+        """Prüfsumme der Aufgabe, ohne Lösung und Bewertung. Nur Läufe mit denselben Fällen lassen sich vergleichen."""
+        return digest({k: v for k, v in self.data.items() if k in ASKED})
 
 
 def digest(x) -> str:
@@ -157,10 +164,17 @@ def valid(c: Case, mod: Mod | None) -> bool:
 # --------------------------------------------------------------------------
 
 def judge_entry(c: Case, found: list[dict] | None) -> str:
-    """found: was sweep.read zu diesem Eintrag übrig ließ, None ohne Antwort. Es zählt nur, ob ein Fehler gemeldet wurde."""
+    """found: was sweep.read zu diesem Eintrag übrig ließ, None ohne Antwort. Ein Treffer ist es nur mit der richtigen Art und, wo der Fall einen nennt, mit dem richtigen Grund."""
     if found is None:
         return SILENT
-    return (FOUND if found else MISSED) if c.data["fehler"] else (ALARM if found else FINE)
+    if c.data.get("offen"):
+        return CLAIMED if found else LEFT
+    if not c.data["fehler"]:
+        return ALARM if found else FINE
+    if not found:
+        return MISSED
+    fits = lambda f: f["check"] == c.data["fehler"] and re.search(c.data.get("grund", ""), f"{f['quote']} {f['why']}", re.I)
+    return FOUND if any(fits(f) for f in found) else OTHER
 
 
 def cause(answer: str) -> str:

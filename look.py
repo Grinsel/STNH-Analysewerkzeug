@@ -278,6 +278,7 @@ class Look:
         s.configure("TPanedwindow", background=p["bg"])
         s.configure("Grip.TFrame", background=p["border"])
         app.column.canvas.configure(bg=p["bg"])
+        app.report_page.scroll.canvas.configure(bg=p["bg"])
         s.configure("Sash", sashthickness=int(6 * app.scale), gripcount=0, background=p["border"])
         for orient in ("Vertical", "Horizontal"):
             s.configure(f"{orient}.TScrollbar", background=p["button"], troughcolor=p["bg"],
@@ -290,7 +291,12 @@ class Look:
         """Was bei „Eckig“ und „Rund“ anders ist als bei „Klassisch“."""
         p, s, k = self.app.pal, self.style, self.app.scale
         px = lambda *v: tuple(round(x * min(k, 1.5)) for x in v)      # bei starker Vergrößerung nicht ganz mit, sonst passen die Reihen nicht mehr ins Fenster
-        s.configure("NextStep.TLabel", foreground=CALL_INK, background=CALL)
+        round_ = self.form == ROUND                          # „Eckig“ hat dasselbe Thema, der Aufbau muss also auch zurück
+        s.layout("NextStep.TLabel", [("Look.call", {"sticky": "nswe", "children": [("Label.padding", {"sticky": "nswe", "children": [("Label.label", {"sticky": "nswe"})]})]})] if round_ else s.layout("TLabel"))
+        # Alle Schritte gleich hoch: Ein gewöhnliches Schild hat oben und unten einen Rahmen von 2, die runde Fläche stattdessen den Rand des Bildes
+        line = max(1, round(k))
+        s.configure("NextStep.TLabel", foreground=CALL_INK, background=p["bg"] if round_ else CALL, padding=(6, 2) if round_ else (6, 1))
+        s.configure("Step.TLabel", padding=(0, line if round_ else 1))
         s.map("TButton", background=[], foreground=[("disabled", p["muted"])])
         s.configure("TButton", padding=px(8, 3), background=p["bg"])
         s.configure("Small.TButton", padding=px(7, 1))
@@ -366,9 +372,10 @@ STARS = ((.03, .2, 1), (.075, .9, 1), (.197, .22, 1), (.237, .1, 1), (.316, .07,
 
 class Header(tk.Canvas):
     """Name, Mod-Version und Spielversion auf Nachtblau. Nur bei „Eckig“ und „Rund“."""
+    HIGH = 40
 
     def __init__(self, app):
-        super().__init__(app, highlightthickness=0, borderwidth=0, bg=SKY[0], height=round(46 * app.scale))
+        super().__init__(app, highlightthickness=0, borderwidth=0, bg=SKY[0], height=round(self.HIGH * app.scale))
         self.app, self.line = app, ""
         self.bind("<Configure>", lambda e: self.draw())
 
@@ -393,5 +400,5 @@ class Header(tk.Canvas):
         for x, y, size in STARS:
             r = max(1, round(size * s * .6))
             self.create_oval(x * wide, y * high, x * wide + r, y * high + r, outline="", fill="#ffffff" if size == 1 else "#ffe9c4")
-        self.create_text(round(12 * s), round(15 * s), text="STNH Werkzeug", anchor="w", fill="#ffffff", font=("Segoe UI", 14, "bold"))
-        self.create_text(round(12 * s), round(34 * s), text=self.line, anchor="w", fill="#c9d6f5", font=("Segoe UI", 9))
+        self.create_text(round(12 * s), round(13 * s), text="STNH Werkzeug", anchor="w", fill="#ffffff", font=("Segoe UI", 14, "bold"))
+        self.create_text(round(12 * s), round(30 * s), text=self.line, anchor="w", fill="#c9d6f5", font=("Segoe UI", 9))

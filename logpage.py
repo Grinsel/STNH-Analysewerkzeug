@@ -63,7 +63,7 @@ class LogPage:
         self.btn_case.pack(side="right")
         self.var_info = tk.StringVar(value="Zeigt die Fehler, die Stellaris selbst ins error.log schreibt. Gleiche Meldungen stehen "
                                            "nur einmal da. Ein Fall entsteht erst, wenn du auf „→ Fall anlegen“ klickst.")
-        ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel", wraplength=1400, justify="left").pack(anchor="w", pady=(0, 6))
+        app._wrapped(ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
         pan = ttk.PanedWindow(page, orient="vertical")
         pan.pack(fill="both", expand=True)
         fr = ttk.Frame(pan)

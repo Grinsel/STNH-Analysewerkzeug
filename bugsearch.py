@@ -1047,8 +1047,8 @@ def missing_evidence(answer: str) -> str:
         return ""
     if m.group(0).lstrip("#* \t\n").startswith("Belege"):
         text = answer[m.end():]
-    else:                                              # ältere Form: „### Ursache“ und darunter „Belege reichen nicht“
-        below = re.match(r"[\s*]*Belege (?:fehlen|reichen nicht)\b[*:.\s]*", answer[m.end():])
+    else:                                              # „### Ursache“ und gleich darunter „Belege reichen nicht“, auch als eigene Überschrift
+        below = re.match(r"[#\s*]*Belege (?:fehlen|reichen nicht)\b[*:.\s]*", answer[m.end():])
         if not re.match(r"#+\s*\**Ursache", m.group(0)) or not below:
             return ""
         text = answer[m.end() + below.end():]

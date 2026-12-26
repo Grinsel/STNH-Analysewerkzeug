@@ -17,14 +17,14 @@ import bench
 import benchcases as bc
 import cases as cs
 import sweep
-from lang import tr
+from lang import num, tr
 
 NAME, VERSION = "stnh-benchmark", 1
 MOST = 1_000_000                                 # Bytes, ein echter Bericht hat rund 30.000
 LONG = 120                                       # Zeichen je Text
 OUTSIDE = re.compile(r"\w+://\S*|\\\\[^\s\\]+\S*|\b[A-Za-z]:[\\/]\S*|(?<!\w)/(?:home|Users|root|mnt)/\S*|\b\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?\b|\blocalhost\b(?::\d+)?", re.I)
 HAND = (bc.RIGHT, bc.PARTLY, bc.WRONG, bc.GAP)
-AUTO = (bc.FOUND, bc.MISSED, bc.ALARM, bc.FINE, bc.SILENT, *HAND)
+AUTO = (bc.FOUND, bc.MISSED, bc.ALARM, bc.FINE, bc.SILENT, bc.OTHER, bc.CLAIMED, bc.LEFT, *HAND)
 
 
 class Broken(ValueError):
@@ -54,7 +54,7 @@ def _texts(v) -> list[str]:
     return [t for x in v[:4] if (t := _text(x))] if isinstance(v, list) else []
 
 
-FIELDS = {"when": _text, "size": _text, "tool": _text, "mod": _text, "edition": _text, "ollama": _text, "stops": _number, "load_s": _number, "gpu": _number, "run": _text,
+FIELDS = {"when": _text, "size": _text, "tool": _text, "mod": _text, "edition": _text, "ollama": _text, "stops": _number, "judged": _number, "load_s": _number, "gpu": _number, "run": _text,
           "model": {"name": _text, "digest": _text, "bytes": _number, "params": _text, "quant": _text},
           "options": {"num_ctx": _number, "temperature": _number, "seed": _number, "answers": _text, "local_tools": lambda v: v is True},
           "machine": {"gpu": _texts, "ram": _text, "cpu": _text, "system": _text}}
@@ -123,7 +123,8 @@ def readable(d: dict) -> str:
     z, m, o, pc = bench.summary(run), d["model"], d["options"], d["machine"]
     line = lambda name, *v: f"- **{tr(name)}:** " + ", ".join(str(x) for x in v if x not in ("", None))
     out = [f"# Benchmark: {m['name']}, {tr(d['size'])}", "", line("Datum", d["when"]), line("Fälle", len(d["cases"])),
-           line("Fehler gefunden", tr(f"{z['found']} von {z['faults']}")), line("Falsche Alarme", tr(f"{z['alarms']} von {z['fine']}")), line("Zitat falsch", z["quotes"]), line("nicht beantwortet", z["silent"])]
+           line("Fehler gefunden", tr(f"{z['found']} von {z['faults']}")), line("Falsche Alarme", tr(f"{z['alarms']} von {z['fine']}")), *([line("Anderer Grund genannt", z["others"])] if z["others"] else []),
+           *([line("Nicht entscheidbar, trotzdem gemeldet", tr(f"{z['claimed']} von {z['unclear']}"))] if z["unclear"] else []), line("Zitat falsch", z["quotes"]), line("nicht beantwortet", z["silent"])]
     if z["analyses"]:
         out.append(line("Analysen richtig", tr(f"{z['right']} von {z['analyses']}"), z["partly"] and f"{tr('teilweise richtig')}: {z['partly']}" or ""))
     if z["steady"]:
@@ -132,12 +133,14 @@ def readable(d: dict) -> str:
     hand = [f"{c} ({n}): {g['auto']} → {g['hand']}" for _, n, c, g, _ in run.verdicts() if g.get("hand")]
     if hand:
         out.append(line("Von Hand geändert", *hand))
+    if run.dated:
+        out.append(line("Bewertung", tr("nach älteren Regeln, nicht mit neueren Läufen vergleichbar")))
     if d["outdated"]:
         out.append(line("Überholt und ausgelassen", *d["outdated"]))
     if d["size"] != bc.SMALL:
         out += ["", tr(SKEWED)]
-    size = f"{m['bytes'] / 1e9:.1f} GB" if m["bytes"] else ""
-    out += ["", f"## {tr('Modell')}", "", line("Name", m["name"]), line("Prüfsumme", m["digest"]), line("Größe", size, m["params"], m["quant"]), line("Kontext", o["num_ctx"]), line("Temperatur", o["temperature"]), line("Seed", o["seed"]),
+    size = f"{num(m['bytes'] / 1e9)} GB" if m["bytes"] else ""
+    out += ["", f"## {tr('Modell')}", "", line("Name", m["name"]), line("Prüfsumme", m["digest"]), line("Größe", size, m["params"], m["quant"]), line("Kontext", o["num_ctx"]), line("Temperatur", None if o["temperature"] is None else num(o["temperature"], None)), line("Seed", o["seed"]),
             line("Ollama", d["ollama"]), "", f"## {tr('Rechner')}", "", line("Grafikkarte", *pc["gpu"]), line("Arbeitsspeicher", pc["ram"]), line("Prozessor", pc["cpu"]), line("Betriebssystem", pc["system"]),
             "", f"## {tr('Tempo')}", "", line("Laden", _secs(d["load_s"])), line("Lesen", _secs(sum(t["read_s"] or 0 for t in d["tasks"].values()))), line("Schreiben", _secs(sum(t["write_s"] or 0 for t in d["tasks"].values()))),
             line("Zusammen", _secs(z["secs"])), line("Token/s", f"{z['tps']:.0f}"), line("Im Grafikspeicher", "" if d["gpu"] is None else f"{d['gpu']:.0f} %"),
@@ -148,7 +151,7 @@ def readable(d: dict) -> str:
 
 
 def _secs(v) -> str:
-    return "" if v is None else f"{v:.1f} s"
+    return "" if v is None else f"{num(v)} s"
 
 
 def save(d: dict, file: Path) -> None:
@@ -219,10 +222,10 @@ def others(folders: list[Path], own: list[bench.Run]) -> list[bench.Run]:
 # --------------------------------------------------------------------------
 
 def common(runs: list[bench.Run]) -> set[str]:
-    """Fälle, die alle Läufe in genau derselben Fassung beantwortet haben."""
+    """Fälle, die alle Läufe in genau derselben Fassung beantwortet haben. Was sich nicht entscheiden lässt, vergleicht nichts."""
     sets = []
     for r in runs:
-        done = {c for _, _, c, _, _ in r.verdicts()}
+        done = {c for _, _, c, g, _ in r.verdicts() if g["auto"] not in bc.OPEN}
         sets.append({(c, r.d["cases"][c]) for c in done})
     return {c for c, _ in set.intersection(*sets)} if sets else set()
 

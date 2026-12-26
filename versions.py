@@ -194,7 +194,7 @@ def _mini(mod_root: Path) -> MiniGit | None:
 
 
 def _git(mod_root: Path, *args) -> str:
-    exe = find_git()
+    exe = find_git() if (Path(mod_root) / ".git").exists() else ""      # ohne Verlauf (Steam-Fassung) gar nicht erst ein Programm starten
     if not exe:
         return ""
     flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0

@@ -9,6 +9,7 @@ from tkinter import messagebox, ttk
 import batch
 import cases as cs
 import digest
+import flow
 import glance
 import locate
 import look
@@ -35,51 +36,52 @@ class CasesPage:
         self._presort: triage.Window | None = None
         top = ttk.Frame(page)
         top.pack(fill="x", pady=(0, 6))
-        ttk.Label(top, text="Status:").pack(side="left")
+        ttk.Button(top, text="↗ Beitrag", command=self.open_link).pack(side="right", anchor="n")
+        ttk.Button(top, text="Fall öffnen", style="Accent.TButton", command=self.open_case).pack(side="right", anchor="n", padx=6)
+        find = flow.Flow(top, app.scale)
+        find.pack(side="left", fill="x", expand=True)
         self.filters = (ALL, *cs.STATUS, NONE, AUTO)
-        self.cmb = ttk.Combobox(top, state="readonly", width=20)
-        self.cmb.pack(side="left", padx=(4, 12))
+        self.cmb = ttk.Combobox(find, state="readonly", width=20)
+        self.cmb.log_name = "Status"                         # fürs Protokoll: Die Beschriftung entsteht erst danach
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.fill())
-        ttk.Label(top, text="Tag:").pack(side="left")
-        self.cmb_tag = ttk.Combobox(top, state="readonly", width=20)
-        self.cmb_tag.pack(side="left", padx=(4, 12))
+        find.add(ttk.Label(find, text="Status:"), self.cmb)
+        self.cmb_tag = ttk.Combobox(find, state="readonly", width=18)
+        self.cmb_tag.log_name = "Tag"
         self.cmb_tag.bind("<<ComboboxSelected>>", lambda e: self.fill())
-        ttk.Label(top, text="Suche:").pack(side="left")
+        find.add(ttk.Label(find, text="Tag:"), self.cmb_tag)
         self.var_search = tk.StringVar()
-        ttk.Entry(top, textvariable=self.var_search, width=28).pack(side="left", padx=4)
+        find.add(ttk.Label(find, text="Suche:"), ttk.Entry(find, textvariable=self.var_search, width=26))
         self.var_search.trace_add("write", lambda *_: self.fill())
         self.var_archive = tk.BooleanVar(value=True)
-        ttk.Checkbutton(top, text="auch Archiv", variable=self.var_archive, command=self.fill).pack(side="left", padx=10)
-        ttk.Button(top, text="💡 Neuer Vorschlag", command=app.new_suggestion).pack(side="left")
-        ttk.Button(top, text="↗ Beitrag", command=self.open_link).pack(side="right")
-        ttk.Button(top, text="Fall öffnen", style="Accent.TButton", command=self.open_case).pack(side="right", padx=6)
-        self.cmb_set = ttk.Combobox(top, state="readonly", width=21, height=len(cs.STATUS))
-        self.tip_set = tip(self.cmb_set, "")._tip             # nennt die Namen aus dem Forum
-        self.cmb_set.pack(side="right", padx=(4, 16))
-        self.cmb_set.bind("<<ComboboxSelected>>", lambda e: self.set_status())
-        ttk.Label(top, text="Markierte auf:").pack(side="right")
-        tip(ttk.Button(top, text="🏷 Tags …", command=self.pick_tags), "Tags für alle markierten Fälle setzen oder wegnehmen").pack(side="right", padx=(0, 10))
-        # Mehrere Entwürfe nacheinander analysieren
-        many = ttk.Frame(page)
+        find.add(ttk.Checkbutton(find, text="auch Archiv", variable=self.var_archive, command=self.fill))
+        find.add(ttk.Button(find, text="💡 Neuer Vorschlag", command=app.new_suggestion))
+        # Was sich auf markierte Zeilen bezieht. Der Platz bleibt frei, damit die Tabelle nicht springt
+        many = self.bar = flow.Flow(page, app.scale)
         many.pack(fill="x", pady=(0, 6))
-        ttk.Label(many, text="Markierte Entwürfe:").pack(side="left")
+        self.var_marked = tk.StringVar()
+        self.cmb_set = ttk.Combobox(many, state="readonly", width=21, height=len(cs.STATUS))
+        self.cmb_set.log_name = "Status setzen"
+        self.tip_set = tip(self.cmb_set, "")._tip             # nennt die Namen aus dem Forum
+        self.cmb_set.bind("<<ComboboxSelected>>", lambda e: self.set_status())
+        many.add(ttk.Label(many, textvariable=self.var_marked, style="Head.TLabel"))
+        many.add(ttk.Label(many, text="Status setzen:"), self.cmb_set)
+        many.add(tip(ttk.Button(many, text="🏷 Tags …", command=self.pick_tags), "Tags für alle markierten Fälle setzen oder wegnehmen"))
         self.btn_many_local = ttk.Button(many, text="🖥  Lokal analysieren", command=lambda: self.analyse("ollama"))
-        self.btn_many_local.pack(side="left", padx=(6, 6))
-        ttk.Label(many, text="Modell:").pack(side="left")
-        self.model = ""                                     # leer = wie oben rechts eingestellt
-        self.cmb_model = ttk.Combobox(many, state="readonly", width=24)
-        self.cmb_model.pack(side="left", padx=(4, 8))
+        self.model = ""                                     # leer = wie oben eingestellt
+        self.cmb_model = ttk.Combobox(many, state="readonly", width=20)
+        self.cmb_model.log_name = "Modell"
         self.cmb_model.bind("<<ComboboxSelected>>", lambda e: self._model_chosen())
-        ttk.Label(many, text="Prüfer:").pack(side="left")
         self.cmb_review = ttk.Combobox(many, state="readonly", width=11)
-        self.cmb_review.pack(side="left", padx=(4, 16))
-        self.btn_many_claude = ttk.Button(many, text="☁  Mit Claude analysieren", command=lambda: self.analyse("claude"))
-        self.btn_many_claude.pack(side="left")
+        self.cmb_review.log_name = "Prüfer"
+        many.add(self.btn_many_local, ttk.Label(many, text="Modell:"), self.cmb_model, ttk.Label(many, text="Prüfer:"), self.cmb_review)
+        self.btn_many_claude = tip(ttk.Button(many, text="☁  Mit Claude analysieren", command=lambda: self.analyse("claude")), "Ohne Prüfer")
         self.btn_triage = ttk.Button(many, text="⚖ Vorsortieren …", command=self.presort)
-        self.btn_triage.pack(side="left", padx=(16, 0))
         self.btn_merge = ttk.Button(many, text="⧉ Zusammenlegen …", command=self.join)
-        self.btn_merge.pack(side="left", padx=(6, 0))
-        ttk.Label(many, text="Ohne Prüfer. Mehrere markieren: Strg oder Umschalt + Klick.", style="Muted.TLabel").pack(side="left", padx=10)
+        for b in (self.btn_many_claude, self.btn_triage, self.btn_merge):
+            many.add(b)
+        many.hint = ttk.Label(many, style="Muted.TLabel", justify="left",
+                              text="Fälle markieren (mehrere: Strg oder Umschalt + Klick), dann erscheinen hier Status setzen, Tags, Analysieren, Vorsortieren und Zusammenlegen.")
+        many.show(False)
         # Bitte nachtesten: gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben
         self.hints: dict[str, retest.Hint] = {}
         self._top = many
@@ -91,26 +93,26 @@ class CasesPage:
         self.chk_only = ttk.Checkbutton(row, text="nur diese", variable=self.var_only, command=self.fill, state="disabled")
         self.chk_only.pack(side="left", padx=8)
         self.var_retest = tk.StringVar(value="Zeigt gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben. Das ist keine Analyse und braucht keine KI.")
-        ttk.Label(row, textvariable=self.var_retest, style="Muted.TLabel").pack(side="left")
         self.btn_still = ttk.Button(row, text="✗ Noch da: Antwort kopieren", command=lambda: self.answer(False), state="disabled")
         self.btn_still.pack(side="right")
         self.btn_fixed = ttk.Button(row, text="✓ Behoben: Antwort kopieren", command=lambda: self.answer(True), state="disabled")
         self.btn_fixed.pack(side="right", padx=6)
+        app._wrapped(ttk.Label(row, textvariable=self.var_retest, style="Muted.TLabel")).pack(side="left", fill="x", expand=True)
         self.var_info = tk.StringVar()
-        ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel").pack(anchor="w", pady=(0, 4))
+        app._wrapped(ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel")).pack(fill="x", pady=(0, 4))
         self.tree = app._tree(page, [(c, t, w, c in ("title", "about")) for c, t, w in COLUMNS])
         self.tree.table.own = self.sort_by
         self.tree.table.home = ("day", True)                 # neueste oben
         self.tree.table.show(self.tree.table.home)
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.open_case())
         self.tree.bind("<Return>", lambda e: self.open_case())
-        self.tree.bind("<<TreeviewSelect>>", lambda e: self._show_hint())
+        self.tree.bind("<<TreeviewSelect>>", lambda e: (self._show_hint(), self._show_bar()))
         self.tree.bind("<Button-3>", self._menu)
         CellTip(self.tree, "status", lambda i: cs.in_forum(self.shown[i].status) if i in self.shown else "")
         self.dots = glance.Dots(self.tree, "result", int(10 * app.scale), lambda i: glance.COLOURS[self.shown[i].level][int(app.dark)] if i in self.shown and self.shown[i].level else "")
         self.pills = look.Pills(app, self.tree, "status", lambda i: (self.shown[i].status, tr(self.shown[i].status)) if i in self.shown else ("", ""))
         self.var_hint = tk.StringVar()
-        ttk.Label(page, textvariable=self.var_hint, wraplength=1500, justify="left").pack(anchor="w", pady=(4, 0))
+        app._wrapped(ttk.Label(page, textvariable=self.var_hint)).pack(fill="x", pady=(4, 0))
         self.relabel(0)
 
     def relabel(self, chosen: int | None = None):
@@ -291,6 +293,12 @@ class CasesPage:
                             + (f" {skipped} übersprungen: Mod-Version der Meldung nicht im Git-Verlauf." if skipped else ""))
         self.app._set_busy(False, "Nachtesten: 1 Fall betroffen." if len(hints) == 1 else f"Nachtesten: {len(hints)} Fälle betroffen.")
         self.fill()
+
+    def _show_bar(self):
+        n = len(self.tree.selection())
+        if n:                                                # sonst stünde kurz „0 markiert“ da
+            self.var_marked.set(f"{n} markiert")
+        self.bar.show(bool(n))
 
     def _show_hint(self):
         sel = [i for i in self.tree.selection() if i in self.hints]

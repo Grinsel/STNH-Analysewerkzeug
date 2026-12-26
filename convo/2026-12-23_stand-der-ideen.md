@@ -17,13 +17,6 @@ Aufträge der zwanzigsten Runde, Einzelheiten in `2026-12-26_zwanzigste-runde.md
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G99 | Oberfläche aufräumen, ohne dass eine Funktion wegfällt | beauftragt, zuerst |
-| G104 | Nächster Schritt der Fehlersuche bei „Rund“ auch rund unterlegt | beauftragt |
-| G105 | Komma statt Punkt in deutschen Zahlen, zuerst bei den Benchmarks | beauftragt |
-| G106 | Benchmarks: Bewertung nachbessern, „Belege fehlen“ sicher erkennen | beauftragt |
-| G101 | Angabe, woher Stellaris stammt (Steam, GOG …) | beauftragt |
-| G102 | Absturzbericht von Stellaris anhängen, Pflicht beim Tag „Crash“ | beauftragt |
-| G103 | Benutzernamen in Logs und Anhängen: Lücken schließen | beauftragt |
 | G100 | Testpläne der Entwickler direkt aus dem Berichte-Repo holen | Idee, nicht in dieser Runde |
 
 ### Später
@@ -183,6 +176,13 @@ Aufträge der zwanzigsten Runde, Einzelheiten in `2026-12-26_zwanzigste-runde.md
 | G96 | Benchmarks für lokale KIs, Teil 1: 45 Fälle in drei Größen, Lauf, Bewertung ohne KI (enthält G44) | 1.99.0 |
 | G97 | Benchmarks, Teil 2: Läufe vergleichen, Bericht speichern und einlesen | 1.100.0 |
 | G98 | Zwei neue Formen („Eckig“, „Rund“) und zwei neue Farben („Sternentag“, „Sternennacht“), alles Aussehen in `look.py` | 1.101.0 |
+| G99 | Oberfläche aufgeräumt: eine Reihe oben, Leiste für markierte Fälle, Reihen brechen um statt abzuschneiden | 1.102.0 |
+| G104 | Nächster Schritt der Fehlersuche bei „Rund“ rund unterlegt | 1.102.1 |
+| G105 | Komma statt Punkt in deutschen und finnischen Zahlen, eine Funktion dafür (`lang.num`) | 1.102.2 |
+| G106 | Benchmarks: Bewertung nachgebessert, alte Läufe neu bewerten, „Belege fehlen“ sicher erkannt | 1.103.0 |
+| G101 | Angabe im Bericht, woher Stellaris stammt (`**Store:**`) | 1.104.0 |
+| G102 | Absturzbericht von Stellaris anhängen, Pflicht beim Tag „Crash“, bereinigt und als eine `.zip` (`gamecrash.py`) | 1.105.0 |
+| G103 | Benutzernamen in Logs und Anhängen: auch Linux, verschobene Ordner und Rechnername, zum Schluss Warnung mit Dateiname | 1.106.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

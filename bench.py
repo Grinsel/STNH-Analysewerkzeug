@@ -77,7 +77,7 @@ class Run:
         file, n = folder / f"{base}.json", 2
         while file.exists():
             file, n = folder / f"{base}_{n}.json", n + 1
-        d = {"format": FORMAT, "id": file.stem, "when": time.strftime("%Y-%m-%d %H:%M"), "size": size, "model": {"name": model, **info}, "cases": {c.id: c.mark for c in cases},
+        d = {"format": FORMAT, "id": file.stem, "when": time.strftime("%Y-%m-%d %H:%M"), "size": size, "model": {"name": model, **info}, "judged": bc.JUDGED, "cases": {c.id: c.mark for c in cases},
              "outdated": {i: about.get("mod", "") for i in outdated}, "tasks": {}, "stops": 0, "load_s": None, "gpu": None, "done": False, "error": "", **about}
         run = cls(d, file)
         run.save()
@@ -135,6 +135,34 @@ class Run:
         """[(Kennung, Durchgang, Fall, Bewertung, Aufgabe)] für alles, was fertig ist."""
         return [(tid, r, c, task["got"][c], task) for tid, r, ids in self.plan() if (task := self.d["tasks"].get(tid)) for c in ids if c in task["got"]]
 
+    # ---------- Neu bewerten ----------
+    @property
+    def dated(self) -> bool:
+        """Noch nach älteren Regeln bewertet?"""
+        return (self.d.get("judged") or 1) < bc.JUDGED
+
+    def judge_again(self, cases: dict[str, bc.Case], mod: bc.Mod | None) -> bool:
+        """Dieselben Antworten nach den Regeln von heute. Geht nur mit genau denselben Aufgaben, für echte Einträge braucht es deren Texte aus der Mod. Urteile von Hand bleiben."""
+        ids = list(self.d["cases"])
+        if any(i not in cases or self.d["cases"][i] not in (cases[i].mark, before().get(i)) or i[0] == "m" and not bc.valid(cases[i], mod) for i in ids):
+            return False
+        small, new = bc.world([c for c in cases.values() if c.own]), {}
+        for tid, _, part in self.plan():
+            if task := self.d["tasks"].get(tid):
+                if not isinstance(task.get("answer"), str):
+                    return False
+                pack = [cases[i] for i in part]
+                new[tid] = {pack[0].id: {"auto": bc.judge_analysis(pack[0], task["answer"])}} if pack[0].analysis else judged(pack, small if pack[0].own else mod.world, task["answer"])
+        for tid, got in new.items():
+            was = self.d["tasks"][tid]["got"]
+            for i, g in got.items():
+                if i in was:
+                    g |= {"before": was[i].get("before") or was[i]["auto"]} | ({"hand": was[i]["hand"]} if was[i].get("hand") else {})
+            self.d["tasks"][tid]["got"] = got
+        self.d["cases"], self.d["judged"] = {i: cases[i].mark for i in ids}, bc.JUDGED
+        self.save()
+        return True
+
     def by_hand(self, tid: str, case: str, verdict: str) -> None:
         """Urteil von Hand. Leer = wieder das automatische, das immer gespeichert bleibt."""
         got = self.d["tasks"][tid]["got"][case]
@@ -142,6 +170,22 @@ class Run:
         if verdict and verdict != got["auto"]:
             got["hand"] = verdict
         self.save()
+
+
+def before() -> dict[str, str]:
+    """Fall -> Prüfsumme bis 1.102. Damals zählte auch die Lösung mit."""
+    try:
+        return json.loads(bc.BEFORE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def judged(pack: list[bc.Case], w: civics.World, answer: str) -> dict[str, dict]:
+    """Urteile über ein Häppchen mit Einträgen."""
+    dropped: list = []
+    got = sweep.read(civics, w, [w.items[c.key] for c in pack], answer, dropped, every=True)
+    return {c.id: {"auto": bc.judge_entry(c, got.get(c.key)), "fault": bool(c.data["fehler"]), "says": [f"{f['check']}: {f['why']}" for f in got.get(c.key, [])],
+                   "dropped": [why for key, why in dropped if key == c.key]} for c in pack}
 
 
 def verdict(got: dict) -> str:
@@ -154,11 +198,14 @@ def summary(run: Run, only: set[str] | None = None) -> dict:
     count, looks, per_case = collections.Counter(), collections.Counter(), collections.Counter()
     for c, v, _ in done:
         (looks if c[0] == "a" else count)[v] += 1
-        per_case[c] += v in bc.GOOD
+        if v not in bc.OPEN:
+            per_case[c] += v in bc.GOOD
     entries = [g for c, _, g in done if c[0] != "a"]
+    unclear = count[bc.CLAIMED] + count[bc.LEFT]
     tasks = run.d["tasks"].values()
     wrote = sum(t.get("write_s") or 0 for t in tasks)
-    return {"found": count[bc.FOUND], "faults": sum(g["fault"] for g in entries), "alarms": count[bc.ALARM], "fine": sum(not g["fault"] for g in entries),
+    return {"found": count[bc.FOUND], "faults": sum(g["fault"] for g in entries), "alarms": count[bc.ALARM], "fine": sum(not g["fault"] for g in entries) - unclear,
+            "others": count[bc.OTHER], "claimed": count[bc.CLAIMED], "unclear": unclear,
             "silent": count[bc.SILENT] + looks[bc.SILENT], "quotes": sum(g["dropped"].count(sweep.QUOTE) for g in entries),
             "right": looks[bc.RIGHT], "partly": looks[bc.PARTLY], "gaps": looks[bc.GAP], "analyses": sum(looks.values()),
             "secs": sum(t.get("secs") or 0 for t in tasks), "tps": sum(t.get("out") or 0 for t in tasks) / wrote if wrote else 0.0,
@@ -278,7 +325,8 @@ class Engine:
         for n, (tid, r, ids) in enumerate(todo, 1):
             if self.halt or self.stopped():
                 return
-            rest = f", noch etwa {max(1, round(sum(spent) / len(spent) * (len(todo) - n + 1) / 60))} Minuten" if spent else ""
+            left = max(1, round(sum(spent) / len(spent) * (len(todo) - n + 1) / 60)) if spent else 0
+            rest = "" if not left else ", noch etwa 1 Minute" if left == 1 else f", noch etwa {left} Minuten"
             self.say(f"{model}: Aufgabe {n} von {len(todo)}{rest}. Gespeichert wird nach jeder.")
             extra = fixed | {"seed": options["seed"] + r - 1}
             result = self._analyse(self.cases[ids[0]], model, extra) if ids[0][0] == "a" else self._entries([self.cases[i] for i in ids], model, extra)
@@ -313,10 +361,7 @@ class Engine:
         w = self.small if pack[0].own else self._mod()
         items = [w.items[c.key] for c in pack]
         out = self._ask(sweep.prompt(civics, w, items, "de"), model, extra)
-        dropped: list = []
-        got = sweep.read(civics, w, items, out["answer"], dropped)
-        out["got"] = {c.id: {"auto": bc.judge_entry(c, got.get(c.key)), "fault": bool(c.data["fehler"]), "says": [f"{f['check']}: {f['why']}" for f in got.get(c.key, [])],
-                             "dropped": [why for key, why in dropped if key == c.key]} for c in pack}
+        out["got"] = judged(pack, w, out["answer"])
         return out
 
     def _analyse(self, c: bc.Case, model: str, extra: dict) -> dict:

@@ -1,11 +1,13 @@
 """Reiter „Bugreport“ und „Testmod“ der Oberfläche."""
 from __future__ import annotations
 
+import flow
 import json
 import os
 import re
 import sys
 import threading
+import time
 import tkinter as tk
 import urllib.request
 import webbrowser
@@ -17,6 +19,7 @@ import casefiles
 import cases as cs
 import chain
 import digest
+import gamecrash
 import hardware
 import kinds
 import locate
@@ -46,9 +49,9 @@ class ReportPage(stepkeys.StepKeys):
     FIELDS = [("title", "Titel (kurz)"), ("title_en", "Titel im Forum (englisch)"), ("mod_version", "Mod-Version"), ("game_version", "Spielversion"),
               ("save_start_version", "Spielstand begonnen mit"), ("empire", "Reich"), ("year", "Jahr"),
               ("map", "Karte"), ("what_where", "Was / Wo"), ("recent_action", "Letzte Aktion"),
-              ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem"),
+              ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem"), ("store", "Stellaris von"),
               ("game_mode", "Gespielt im"), ("gpu", "Grafikkarte"), ("ram", "Arbeitsspeicher")]
-    COMBOS = ("mod_version", "save_start_version", "area", "map", "system", "gpu")
+    COMBOS = ("mod_version", "save_start_version", "area", "map", "system", "store", "gpu")
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
     HINTS = {
         "title": "kurz, z. B. Borg-Ende-Event zeigt keinen Reichsnamen (so steht er in deinen Listen)",
@@ -75,6 +78,7 @@ class ReportPage(stepkeys.StepKeys):
         self.vars: dict[str, tk.StringVar] = {}
         self._parts: list[str] = []
         self._system: str | None = None
+        self._store: tuple[str, str] | None = None      # (Spielordner, Laden)
         self.edition = ""                               # Fassung der Mod, gehört zum Fall
         self.tags: list[str] | None = None              # Tags fürs Forum, None = noch nicht entschieden, dann gilt der Vorschlag
         self._mode_boxes: list[ttk.Combobox] = []       # Auswahl Einzelspieler/Mehrspieler, hier und im Anfänger-Modus
@@ -87,16 +91,17 @@ class ReportPage(stepkeys.StepKeys):
         self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
-        left = ttk.Frame(pan, padding=(0, 0, 8, 0))
+        self.scroll = flow.Scroll(pan, app.scale, (0, 0, 8, 0))      # im kleinen Fenster passen die Felder nicht alle untereinander
+        left = self.scroll.body
         right = ttk.Frame(pan, padding=(8, 0, 0, 0))
-        pan.add(left, weight=1)
+        pan.add(self.scroll, weight=1)
         pan.add(right, weight=1)
 
         # --- Kopfdaten
         grid = ttk.Frame(left)
         grid.pack(fill="x")
         layout = [["title"], ["title_en"], ["mod_version", "game_version", "save_start_version"], ["empire", "year", "map"],
-                  ["what_where", "area"], ["recent_action", "recent_event"], ["system", "game_mode"], ["gpu", "ram"]]
+                  ["what_where", "area"], ["recent_action", "recent_event"], ["system", "store", "game_mode"], ["gpu", "ram"]]
         top = ttk.Frame(left)
         top.pack(fill="x", before=grid, pady=(0, 2))
         ttk.Label(top, text="Art des Fehlers:").pack(side="left", padx=(0, 4))
@@ -192,6 +197,9 @@ class ReportPage(stepkeys.StepKeys):
         self.var_glog_info = tk.StringVar()
         ttk.Label(lg, textvariable=self.var_glog_info, style="Muted.TLabel").pack(side="left", padx=4)
         self._glog_cache: tuple = ((), 0.0, "")
+        self.var_no_crash = tk.BooleanVar(value=False)
+        self._crash_rows: list[tuple] = []              # hier und im Anfänger-Modus
+        self.crash_row(left, lg)
         self.app.texts_extra = getattr(self.app, "texts_extra", []) + [self.lst_saves, self.lst_shots]
         self.files: list[Path] = []
         self.var_files = tk.StringVar()
@@ -203,7 +211,11 @@ class ReportPage(stepkeys.StepKeys):
                            ("problem", "Problem"), ("cause", "Mögliche Ursache"), ("fix", "Lösungsvorschlag")):
             head = ttk.Frame(left)
             head.pack(fill="x", pady=(6, 0))
-            ttk.Label(head, text=label, style="Head.TLabel").pack(side="left")
+            lbl = ttk.Label(head, text=label, style="Head.TLabel")
+            if key == "summary":                             # der längste Text, auf Finnisch zu breit für eine Zeile
+                app._wrapped(lbl).pack(side="left", fill="x", expand=True)
+            else:
+                lbl.pack(side="left")
             if key == "problem":
                 tip(ttk.Button(head, text="Σ Aus dem ganzen Fall …", command=lambda: digest.to_report(app)),
                     "Eine KI fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, mit Vorschau").pack(side="right")
@@ -250,9 +262,10 @@ class ReportPage(stepkeys.StepKeys):
 
         self.lbl_light = ttk.Label(right, text="", style="Head.TLabel")          # Ampel: was fehlt noch?
         self.lbl_light.pack(anchor="w", pady=(6, 0))
-        self.lbl_check = ttk.Label(right, text="", style="Muted.TLabel", wraplength=700, justify="left")
-        self.lbl_check.pack(anchor="w")
+        self.lbl_check = app._wrapped(ttk.Label(right, text="", style="Muted.TLabel"))
+        self.lbl_check.pack(fill="x")
         hr = ttk.Frame(right)
+        hr.loose = True                                      # der Knopf „↗ Forum“ kommt und geht
         hr.pack(fill="x", pady=(8, 2))
         ttk.Label(hr, text="Beitrag (Discord-Markdown)", style="Head.TLabel").pack(side="left")
         self.lbl_parts = ttk.Label(hr, text="", style="Muted.TLabel")
@@ -292,12 +305,13 @@ class ReportPage(stepkeys.StepKeys):
         self.show_status()
         self.txt_prev = app._textbox(right, height=16)
         self.txt_prev.master.pack(fill="both", expand=True)
-        ttk.Button(right, text="📦  Paket-Ordner erstellen (Text + alle Anhänge) und öffnen", style="Accent.TButton",
-                   command=self.package).pack(fill="x", pady=(6, 0))
-        ttk.Label(right, style="Muted.TLabel", wraplength=700, justify="left",
+        tip(ttk.Button(right, text="📦  Paket-Ordner erstellen und öffnen", style="Accent.TButton", command=self.package),
+            "Der Ordner enthält den Text und alle Anhänge").pack(fill="x", pady=(6, 0))
+        app._wrapped(ttk.Label(right, style="Muted.TLabel",
                   text="Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → "
                        "Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → "
-                       "Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort.").pack(anchor="w", pady=4)
+                       "Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort.")).pack(fill="x", pady=4)
+        flow.stack(right, round(40 * app.scale))
         self.refresh_logs()
 
     # ---------- Tags ----------
@@ -355,6 +369,7 @@ class ReportPage(stepkeys.StepKeys):
             box.set(tr(kinds.NAMES[self.kind]))
         hidden = len(every - want)
         self.btn_fold.configure(text=f"▸ Weitere Felder ({hidden})" if hidden else "▾ Weniger Felder")
+        flow.free(self.btn_fold.master)
         if self.kind and (hidden or self.unfolded):
             self.btn_fold.pack(side="left", padx=8)
         else:
@@ -363,6 +378,7 @@ class ReportPage(stepkeys.StepKeys):
             return
         self._shown = want
         for fr, cells in self._cells:
+            flow.free(fr)
             for w in fr.pack_slaves():
                 w.pack_forget()
             mine = [parts for key, parts in cells if key in want]
@@ -476,6 +492,69 @@ class ReportPage(stepkeys.StepKeys):
         self.cmb_log.configure(values=opts)
         if opts and not self.cmb_log.get():
             self.cmb_log.set(opts[0])
+
+    # ---------- Absturzbericht von Stellaris ----------
+    def crash_row(self, parent, after) -> ttk.Frame:
+        """Zu sehen nur, wenn es um einen Absturz oder Grafikfehler geht oder schon einer angehängt ist."""
+        row = ttk.Frame(parent)
+        ttk.Button(row, text="💥 Stellaris-Absturz anhängen …", command=self.pick_crash).pack(side="left")
+        lbl = ttk.Label(row)
+        drop = tip(ttk.Button(row, text="✕", width=3, command=self.drop_crash), "Absturzbericht aus diesem Fall entfernen")
+        chk = ttk.Checkbutton(row, text="Es gibt keinen Absturzbericht", variable=self.var_no_crash, command=self._crash_changed)
+        self._crash_rows.append((row, after, lbl, drop, chk))
+        return row
+
+    def crash_need(self) -> str:
+        """must = Absturz, may = könnte helfen, leer = geht es hier nicht darum."""
+        if any(t.casefold().startswith("crash") for t in self.chosen_tags()) or self.kind == "crash" and self.tags is None:
+            return "must"
+        return "may" if self.var_hw.get() or self.kind == "graphics" or gamecrash.attached(self.files) else ""
+
+    def _show_crash(self):
+        need, have = self.crash_need(), gamecrash.attached(self.files)
+        for row, after, lbl, drop, chk in self._crash_rows:
+            if not need:
+                row.pack_forget()
+                continue
+            for w in (lbl, drop, chk):
+                w.pack_forget()
+            if have:
+                lbl.configure(text="✓ " + ", ".join(time.strftime("%d.%m.%Y, %H:%M", time.localtime(gamecrash.when(p.name))) for p in have))
+                lbl.pack(side="left", padx=(8, 4))
+                drop.pack(side="left")
+            elif need == "must" or self.var_no_crash.get():
+                chk.pack(side="left", padx=8)
+            if not row.winfo_manager():
+                row.pack(fill="x", pady=(4, 0), after=after)
+
+    def _crash_changed(self):
+        self.preview()
+        if self.app.mode == "anfaenger" and self.app.beginner.step == 2:
+            self.app.beginner._show_report()
+
+    def pick_crash(self):
+        found = gamecrash.listed(Path(self.app.cfg.get("log_dir") or "?"))
+        if not found:
+            self._tell("Stellaris-Absturz", "Es gibt keinen Absturzbericht von Stellaris. Gesucht wurde im Ordner „crashes“ neben dem Ordner „logs“.")
+            return None
+        times = []
+        for p in self.saves:
+            try:
+                times.append(self._own_copy(p).stat().st_mtime)
+            except OSError:
+                pass
+        return gamecrash.Window(self.app, found, times)
+
+    def add_crash(self, path: Path):
+        """Je Fall einer: Ein anderer ersetzt den bisherigen."""
+        self.files = [p for p in self.files if not gamecrash.attached([p])] + [path]
+        self.var_no_crash.set(False)
+        self._crash_changed()
+
+    def drop_crash(self):
+        self.files = [p for p in self.files if not gamecrash.attached([p])]
+        self._crash_changed()
+        self.app.save_case()
 
     def use_log(self, path: Path):
         """Dieses error.log anhängen (Fall aus dem Reiter Log-Fehler)."""
@@ -666,6 +745,7 @@ class ReportPage(stepkeys.StepKeys):
         self.shots_own = False
         self.var_tested.set(False)
         self.files.clear()
+        self.var_no_crash.set(False)
         self._auto_start = self._auto_mode = self._hw_filled = False
         self.hw_own = None
         self.edition = ""
@@ -680,6 +760,14 @@ class ReportPage(stepkeys.StepKeys):
             game = Path(self.app.var_game.get())
             self._system = osinfo.detect(game if game.is_dir() else None)
         return self._system
+
+    def store_here(self) -> str:
+        """Laden, aus dem Stellaris stammt, einmal je Spielordner ermittelt."""
+        game = self.app.var_game.get()
+        if self._store is None or self._store[0] != game:
+            logs = Path(self.app.cfg.get("log_dir") or "?")
+            self._store = game, locate.store(Path(game) if game else None, logs.parent if logs.is_dir() else None)
+        return self._store[1]
 
     def _chosen(self, key: str):
         if key == "mod_version":
@@ -705,6 +793,10 @@ class ReportPage(stepkeys.StepKeys):
             self.vars["system"].set(here)
             self.auto["system"] = here
         self.combos["system"].configure(values=list(dict.fromkeys([x for x in (here, *osinfo.CHOICES) if x])))
+        if not self.vars["store"].get() and (shop := self.store_here()):
+            self.vars["store"].set(shop)
+            self.auto["store"] = shop
+        self.combos["store"].configure(values=locate.STORES)
         versions = vs.recent_versions(Path(app.var_mod.get()), 6)
         vals = [h for h, _ in versions]
         self.combos["mod_version"].configure(values=vals)
@@ -717,6 +809,7 @@ class ReportPage(stepkeys.StepKeys):
     # ---------- Speichern / Laden (Fälle) ----------
     def export(self) -> dict:
         return {"vars": {k: v.get() for k, v in self.vars.items()}, "edition": self.edition, "hardware": self.hw_own, "kind": self.kind, **({} if self.tags is None else {"tags": self.tags}),
+                **({"no_crash": True} if self.var_no_crash.get() else {}),
                 "txt": {k: t.get("1.0", "end").strip() for k, t in self.txt.items()},
                 "tested": self.var_tested.get(), "saves": [str(p) for p in self.saves], "save_links": {str(p): link for p, link in self.save_links.items() if p in self.saves},
                 "shots": [str(p) for p in self.shots], "shots_own": self.shots_own, "files": [str(p) for p in self.files],
@@ -752,6 +845,7 @@ class ReportPage(stepkeys.StepKeys):
             self.add_shot(self.app.kept(p))
         self.shots_own = cs.shots_own(d, images or [])
         self.files = [Path(p) for p in d.get("files", []) if Path(p).is_file()]
+        self.var_no_crash.set(d.get("no_crash") is True)
         self.set_kind(d.get("kind", ""))
 
     # ---------- Übernahme aus der Fehlersuche ----------
@@ -961,7 +1055,8 @@ class ReportPage(stepkeys.StepKeys):
         texts = {k: cs.private(t.get("1.0", "end")) for k, t in self.txt.items()}
         return rp.Report(**{k: cs.private(x) for k, x in v.items()}, **texts, edition=self.edition, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
                          fix_tested=self.var_tested.get(), saves=list(saves.values()), save_links={saves[p]: link for p, link in self.save_links.items() if p in saves}, screenshots=list(self.shots),
-                         logs=[log] if log else [], files=list(self.files))
+                         logs=[log] if log else [], files=list(self.files),
+                         no_crash=self.var_no_crash.get() and self.crash_need() == "must" and not gamecrash.attached(self.files))
 
     def _text_issue(self) -> bool:
         """Reiner Textfehler? Eine gewählte Fehlerart geht vor."""
@@ -972,6 +1067,7 @@ class ReportPage(stepkeys.StepKeys):
         self._show_cells()
         self._hw_look()
         self.show_tags()
+        self._show_crash()
         r = self.build()
         self.var_full_title.set(r.full_title())
         n = len(r.title.strip()) + len(f"[{r.mod_version}] - ")
@@ -985,7 +1081,8 @@ class ReportPage(stepkeys.StepKeys):
         needs = set(kinds.NEEDS[self.kind])
         if not self.kind and self._text_issue():
             needs.discard("save")                       # ein falscher Text steht in der Mod, dafür braucht niemand den Spielstand
-        light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger", self.var_hw.get(), needs)
+        light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger", self.var_hw.get(), needs,
+                                   self.crash_need() == "must" and not gamecrash.attached(self.files) and not self.var_no_crash.get())
         head, colour = {"rot": ("● Noch nicht melden", "bad"), "gelb": ("● Kann raus, besser wäre mehr", "warn"),
                         "grün": ("● Vollständig, kann gemeldet werden", "ok")}[light]
         self.lbl_light.configure(text=head, foreground=p[colour])
@@ -1104,6 +1201,12 @@ class ReportPage(stepkeys.StepKeys):
         return steps
 
     def _update_step_label(self):
+        before = str(self.btn_step.cget("text"))
+        self._write_step_label()
+        if str(self.btn_step.cget("text")) != before:
+            flow.free(self.btn_step.master)                  # der neue Text kann breiter sein
+
+    def _write_step_label(self):
         steps, wait = self._steps(), self._wait
         if self._step >= len(steps):
             self.btn_step.configure(text=f"✓ Alles kopiert – Tags anklicken: {tags.with_open(self.chosen_tags())}. Dann unten den Link eintragen", state="normal")
@@ -1214,6 +1317,8 @@ class ReportPage(stepkeys.StepKeys):
                              "forum_beitrag.md": ("\n\n----- nächste Nachricht -----\n\n").join(r.parts())})
         limit = float(self.app.cfg.get("discord_upload_mb", 50))
         self.app.var_info.set(f"Bugreport-Paket: {folder}")
+        if named := cs.still_named(folder):
+            self._tell("Bugreport", f"Bitte vor dem Senden prüfen: Dein Benutzername steht noch in {', '.join(named)}.\n\nEs kann auch ein gewöhnliches Wort sein. Das Werkzeug ändert diese Dateien nicht.")
         return folder, r, [p.name for p in rp.attachments(folder) if p.stat().st_size > limit * 1_048_576]
 
     def package(self):
@@ -1250,8 +1355,8 @@ class TestmodPage:
         self.var_state = tk.StringVar()
         ttk.Label(top, textvariable=self.var_state, style="Head.TLabel").pack(side="left")
         ttk.Button(top, text="Testmod einrichten", command=self.setup).pack(side="right")
-        self.lbl_how = ttk.Label(page, style="Muted.TLabel", wraplength=1400, justify="left")
-        self.lbl_how.pack(anchor="w", pady=(4, 8))
+        self.lbl_how = app._wrapped(ttk.Label(page, style="Muted.TLabel"))
+        self.lbl_how.pack(fill="x", pady=(4, 8))
         self.show_edition()
 
         pan = ttk.PanedWindow(page, orient="horizontal")
@@ -1263,21 +1368,22 @@ class TestmodPage:
 
         # --- Vorschläge der KI-Analyse
         ttk.Label(left, text="Vorschläge der KI-Analyse (aktueller Fall)", style="Head.TLabel").pack(anchor="w")
-        self.lst_sugg = tk.Listbox(left, height=4, relief="flat", highlightthickness=0,
+        # Alle drei Listen teilen sich den übrigen Platz, siehe flow.stack
+        self.lst_sugg = tk.Listbox(left, height=2, relief="flat", highlightthickness=0,
                                    selectmode="extended", exportselection=False)
-        self.lst_sugg.pack(fill="x")
+        self.lst_sugg.pack(fill="both", expand=True)
         sb = ttk.Frame(left)
         sb.pack(fill="x", pady=(2, 6))
         ttk.Button(sb, text="In die Felder laden", command=self.sugg_to_fields).pack(side="left")
         ttk.Button(sb, text="Markierte als Textkorrektur speichern", command=self.sugg_save).pack(side="left", padx=4)
         self.var_sugg_info = tk.StringVar()
-        ttk.Label(sb, textvariable=self.var_sugg_info, style="Muted.TLabel").pack(side="left", padx=6)
+        app._wrapped(ttk.Label(sb, textvariable=self.var_sugg_info, style="Muted.TLabel")).pack(side="left", fill="x", expand=True, padx=6)
 
         # --- Dateien
         ttk.Label(left, text="Geänderte Dateien", style="Head.TLabel").pack(anchor="w")
         self.tree = app._tree(left, [("rel", "Datei", 330, True), ("state", "Status", 150, False),
                                      ("test", "Test", 150, False), ("note", "Notiz", 200, True)])
-        self.tree.configure(height=4)
+        self.tree.configure(height=2)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_diff())
         b = ttk.Frame(left)
         b.pack(fill="x", pady=2)
@@ -1309,14 +1415,15 @@ class TestmodPage:
         ttk.Button(lb, text="Original aus STNH laden", command=self.load_loc).pack(side="left")
         ttk.Button(lb, text="Textkorrektur speichern", command=self.save_loc).pack(side="left", padx=6)
         self.var_src = tk.StringVar(value="")
-        ttk.Label(lb, textvariable=self.var_src, style="Muted.TLabel").pack(side="left", padx=6)
-        self.lst_loc = tk.Listbox(left, height=4, relief="flat", highlightthickness=0,
+        app._wrapped(ttk.Label(lb, textvariable=self.var_src, style="Muted.TLabel")).pack(side="left", fill="x", expand=True, padx=6)
+        self.lst_loc = tk.Listbox(left, height=2, relief="flat", highlightthickness=0,
                                   selectmode="extended", exportselection=False)
-        self.lst_loc.pack(fill="x")
-        self.lst_loc.bind("<<ListboxSelect>>", lambda e: self._loc_pick())
         b3 = ttk.Frame(left)
+        self.lst_loc.pack(fill="both", expand=True)
         b3.pack(fill="x", pady=2)
+        self.lst_loc.bind("<<ListboxSelect>>", lambda e: self._loc_pick())
         ttk.Button(b3, text="Herausnehmen", command=self.remove_loc).pack(side="left")
+        flow.stack(left, round(18 * app.scale))
         self.app.texts_extra = getattr(self.app, "texts_extra", []) + [self.lst_loc, self.lst_sugg]
 
         # --- Testergebnis
@@ -1337,13 +1444,13 @@ class TestmodPage:
         ttk.Checkbutton(rp_, text="Fehlversuche kurz erwähnen", variable=self.var_fails,
                         command=lambda: app.cfg.update(report_failed_attempts=self.var_fails.get())).pack(
             side="left", padx=8)
-        ttk.Label(right, style="Muted.TLabel", wraplength=600, justify="left",
+        app._wrapped(ttk.Label(right, style="Muted.TLabel", wraplength=600, justify="left",
                   text="Ohne Markierung kommen alle Änderungen dieses Falls mit „✓ funktioniert“ in den Bericht. "
                        "Fehlversuche (✗) erscheinen als eine Zeile „Tried without success“ – das erspart den "
-                       "Entwicklern, dasselbe noch einmal zu probieren.").pack(anchor="w", pady=(2, 0))
+                       "Entwicklern, dasselbe noch einmal zu probieren.")).pack(fill="x", pady=(2, 0))
 
-        ttk.Label(right, text="Lösung laut KI-Analyse (Skriptänderungen selbst in die Kopie eintragen)",
-                  style="Head.TLabel").pack(anchor="w", pady=(10, 0))
+        app._wrapped(ttk.Label(right, text="Lösung laut KI-Analyse (Skriptänderungen selbst in die Kopie eintragen)",
+                               style="Head.TLabel")).pack(fill="x", pady=(10, 0))
         self.txt_sol = app._textbox(right, height=8)
         self.txt_sol.master.pack(fill="x")
         ttk.Label(right, text="Unterschied zum Original", style="Head.TLabel").pack(anchor="w", pady=(10, 0))
@@ -1882,8 +1989,7 @@ class NewsPage:
         self.var_search.trace_add("write", lambda *_: self.fill())
         self.var_sum = tk.StringVar(value="Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht "
                                           "offen sein. Es zählen Versionen, die Fork schon geholt hat.")
-        ttk.Label(page, textvariable=self.var_sum, style="Muted.TLabel", wraplength=1400, justify="left").pack(
-            anchor="w", pady=(0, 6))
+        app._wrapped(ttk.Label(page, textvariable=self.var_sum, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
         left, right = ttk.Frame(pan, padding=(0, 0, 8, 0)), ttk.Frame(pan, padding=(8, 0, 0, 0))

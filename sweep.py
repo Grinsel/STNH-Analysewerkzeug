@@ -98,8 +98,22 @@ def known_name(world, text: str) -> bool:
     return text.strip().lower() in world.low["shown"]
 
 
-def read(area, world, pack: list, answer: str, dropped: list | None = None) -> dict[str, list[dict]]:
-    """Schlüssel -> Verdachtsfälle. Wozu nichts Brauchbares dasteht, der Schlüssel fehlt. dropped: bekommt (Schlüssel, Grund) jeder Behauptung, die nicht zählt."""
+def quoted(quote: str, text: str) -> bool:
+    """Steht das Zitat dort? Mit „…“ gekürzt müssen alle Teile da sein, in dieser Reihenfolge und jedes mit mindestens 4 Zeichen."""
+    if len(quote) >= 4 and quote in text:
+        return True
+    parts = [p for x in re.split(r"\.{3,}|…", quote) if (p := x.strip(" []()"))]
+    at = 0
+    for p in parts:
+        if len(p) < 4 or (found := text.find(p, at)) < 0:
+            return False
+        at = found + len(p)
+    return bool(parts)
+
+
+def read(area, world, pack: list, answer: str, dropped: list | None = None, every: bool = False) -> dict[str, list[dict]]:
+    """Schlüssel -> Verdachtsfälle. Wozu nichts Brauchbares dasteht, der Schlüssel fehlt. dropped: bekommt (Schlüssel, Grund) jeder Behauptung, die nicht zählt.
+    every: auch mehrere derselben Art zu einem Eintrag."""
     dropped = [] if dropped is None else dropped
     out: dict[str, list[dict]] = {}
     flat = lambda s: " ".join(re.sub(r"[\"„“”`]", "", s).split()).lower()
@@ -113,7 +127,7 @@ def read(area, world, pack: list, answer: str, dropped: list | None = None) -> d
         elif letter in area.CHECKS and len(parts) >= 3:
             found = out.setdefault(t.key, [])                # beantwortet ist es, auch wenn die Behauptung gleich durchfällt
             quote, why = parts[1].strip(" \"„“”`"), " ".join(parts[2].split())[:240]
-            if len(flat(quote)) < 4 or flat(quote) not in flat(area.tell(world, t)):
+            if not quoted(flat(quote), flat(area.tell(world, t))):
                 dropped.append((t.key, QUOTE))
                 continue
             if area.excused(world, t, letter):
@@ -122,7 +136,7 @@ def read(area, world, pack: list, answer: str, dropped: list | None = None) -> d
             if GONE.search(why) and any(known_name(world, q) for q in QUOTED.findall(why)):
                 dropped.append((t.key, EXCUSED))
                 continue                                     # „X fehlt“, dabei gibt es X unter einem anderen Schlüssel
-            if not any(f["check"] == letter for f in found):
+            if every or not any(f["check"] == letter for f in found):
                 found.append({"check": letter, "quote": quote[:200], "why": why})
     return out
 

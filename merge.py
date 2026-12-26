@@ -29,7 +29,7 @@ from lang import tr
 
 OLD = "ℹ Dieser Fall wurde zusammengelegt. Alles darunter ist davor entstanden. Bitte neu suchen und neu analysieren."
 OLD_CHECK = "## VORPRÜFUNG (vor dem Zusammenlegen, veraltet)"      # ohne die gültige Überschrift sucht „Lokal analysieren“ von selbst neu
-OWN_PC = ("title", "title_en", "mod_version", "game_version", "save_start_version", "system", "gpu", "ram", "map", "game_mode", "area")      # Unterschiede hier sagen nichts über den Fehler
+OWN_PC = ("title", "title_en", "mod_version", "game_version", "save_start_version", "system", "store", "gpu", "ram", "map", "game_mode", "area")      # Unterschiede hier sagen nichts über den Fehler
 LISTS = (("shots", "Bilder"), ("saves", "Spielstände"), ("files", "Dateien"))
 
 

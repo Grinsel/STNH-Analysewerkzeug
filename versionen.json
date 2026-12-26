@@ -1,5 +1,120 @@
 [
  {
+  "version": "1.106.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Benutzernamen werden jetzt auch in Linux-Pfaden (/home/…) und in verschobenen Ordnern wie D:\\Eigene\\Name entfernt, der Rechnername ebenfalls.",
+   "Neu: Steht dein Benutzername danach noch irgendwo im Paket, auch in .zip oder Spielstand, warnt das Werkzeug vor dem Senden und nennt die Datei."
+  ],
+  "en": [
+   "User names are now also removed from Linux paths (/home/…) and from moved folders like D:\\Own\\Name, and so is the name of the computer.",
+   "New: If your user name is still somewhere in the package, even in a .zip or save, the tool warns you before sending and names the file."
+  ],
+  "fi": [
+   "Käyttäjänimet poistetaan nyt myös Linux-poluista (/home/…) ja siirretyistä kansioista kuten D:\\Omat\\Nimi, samoin tietokoneen nimi.",
+   "Uutta: Jos käyttäjänimesi on vielä jossain paketissa, myös .zip-tiedostossa tai tallennuksessa, työkalu varoittaa ennen lähettämistä ja nimeää tiedoston."
+  ]
+ },
+ {
+  "version": "1.105.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neu: „💥 Stellaris-Absturz anhängen …“ im Bugreport und im Anfänger-Modus. Der Absturzbericht von Stellaris kommt als .zip in den Bericht, ohne Benutzername, Spielername und Audiogeräte.",
+   "Beim Tag „Crash“ gehört der Absturzbericht dazu. Hat Stellaris keinen angelegt, gibt es dafür einen Haken.",
+   "„Nach dem Spielen“ meldet, wenn Stellaris abgestürzt ist, und macht daraus auf Wunsch einen Entwurf."
+  ],
+  "en": [
+   "New: “💥 Attach Stellaris crash …” in the bug report and in beginner mode. The crash report from Stellaris goes into the report as a .zip, without user name, player name and audio devices.",
+   "With the tag “Crash” the crash report is expected. If Stellaris did not create one, there is a tick box for that.",
+   "“After playing” tells you when Stellaris crashed and turns it into a draft if you like."
+  ],
+  "fi": [
+   "Uutta: ”💥 Liitä Stellariksen kaatuminen …” virheraportissa ja aloittelijatilassa. Stellariksen kaatumisraportti tulee raporttiin .zip-tiedostona, ilman käyttäjänimeä, pelaajan nimeä ja äänilaitteita.",
+   "Tunnisteen ”Crash” kanssa tarvitaan kaatumisraportti. Jos Stellaris ei luonut sellaista, sille on valintaruutu.",
+   "”Pelaamisen jälkeen” kertoo, jos Stellaris kaatui, ja tekee siitä halutessasi luonnoksen."
+  ]
+ },
+ {
+  "version": "1.104.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neues Feld „Stellaris von“ im Bugreport, auch für Anfänger: Steam, GOG, Microsoft Store / Game Pass oder other. Das Werkzeug füllt es aus, wenn es sicher ist"
+  ],
+  "en": [
+   "New field “Stellaris from” in the bug report, for beginners too: Steam, GOG, Microsoft Store / Game Pass or other. The tool fills it in when it is sure"
+  ],
+  "fi": [
+   "Uusi kenttä ”Stellaris-kauppa” vikailmoituksessa, myös aloittelijoille: Steam, GOG, Microsoft Store / Game Pass tai other. Työkalu täyttää sen, kun se on varma"
+  ]
+ },
+ {
+  "version": "1.103.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Behoben: „Belege fehlen“ wird auch erkannt, wenn die lokale KI es als eigene Überschrift gleich unter „Ursache“ schreibt",
+   "Großprüfung und Benchmarks: Ein mit „…“ gekürztes Zitat zählt, wenn alle Teile in dieser Reihenfolge im Eintrag stehen",
+   "Benchmarks bewerten genauer: Ein Treffer braucht den richtigen Grund, und Einträge, die die KI nicht entscheiden kann, stehen in einer eigenen Spalte. „↻ Neu bewerten“ rechnet alte Läufe aus den gespeicherten Antworten um"
+  ],
+  "en": [
+   "Fixed: “Belege fehlen” (evidence missing) is also recognised when the local AI writes it as its own heading right below the cause",
+   "Full check and benchmarks: a quote shortened with “…” counts if all its parts are in the entry in that order",
+   "Benchmarks score more precisely: a hit needs the right reason, and entries the AI cannot decide are in a column of their own. “↻ Score again” converts old runs from their saved answers"
+  ],
+  "fi": [
+   "Korjattu: ”Belege fehlen” (todisteet puuttuvat) tunnistetaan myös, kun paikallinen tekoäly kirjoittaa sen omaksi otsikokseen heti syyn alle",
+   "Suurtarkistus ja vertailutestit: merkillä ”…” lyhennetty lainaus kelpaa, jos kaikki sen osat ovat merkinnässä samassa järjestyksessä",
+   "Vertailutestit arvioivat tarkemmin: osuma vaatii oikean syyn, ja merkinnät, joita tekoäly ei voi ratkaista, ovat omassa sarakkeessaan. ”↻ Arvioi uudelleen” laskee vanhat ajot tallennetuista vastauksista"
+  ]
+ },
+ {
+  "version": "1.102.2",
+  "datum": "26.12.2026",
+  "de": [
+   "Deutsche und finnische Zahlen mit Komma statt Punkt, auch im Fenster „Benchmarks“ und im lesbaren Bericht"
+  ],
+  "en": [
+   "Numbers follow the chosen language everywhere: a comma in German and Finnish, a point in English"
+  ],
+  "fi": [
+   "Suomen- ja saksankielisissä luvuissa on pilkku pisteen sijaan, myös vertailutesteissä ja luettavassa raportissa"
+  ]
+ },
+ {
+  "version": "1.102.1",
+  "datum": "26.12.2026",
+  "de": [
+   "Bei „Rund“ ist der nächste Schritt der Fehlersuche jetzt auch rund unterlegt"
+  ],
+  "en": [
+   "With “Round”, the next step of the bug hunt now has a round background too"
+  ],
+  "fi": [
+   "Muodossa ”Pyöreä” myös vianetsinnän seuraavan vaiheen tausta on nyt pyöreä"
+  ]
+ },
+ {
+  "version": "1.102.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Aufgeräumt: oben eine Reihe statt zwei. „Abbrechen“ und der Fortschritt erscheinen links oben, solange etwas läuft, die Statuszeile steht ganz unten, die Versionsnummer rechts oben zeigt alle Änderungen",
+   "„Meldungen“: Die Leiste für Status, Tags, Analysieren, Vorsortieren und Zusammenlegen erscheint, sobald Fälle markiert sind",
+   "Wird das Fenster schmal, brechen Knöpfe und Hinweise um, statt abgeschnitten zu sein",
+   "Behoben: Bei der öffentlichen Fassung startete das Werkzeug ständig unnötig Git"
+  ],
+  "en": [
+   "Tidied up: one row at the top instead of two. “Cancel” and the progress appear at the top left while something is running, the status line is at the very bottom, the version number at the top right shows all changes",
+   "“Reports”: the bar for status, tags, analysing, presorting and merging appears as soon as cases are selected",
+   "When the window gets narrow, buttons and hints wrap instead of being cut off",
+   "Fixed: with the public edition, the tool kept starting Git for no reason"
+  ],
+  "fi": [
+   "Siistitty: ylhäällä yksi rivi kahden sijaan. ”Keskeytä” ja edistyminen näkyvät vasemmalla ylhäällä, kun jotain on käynnissä, tilarivi on aivan alhaalla, ja oikean yläkulman versionumero näyttää kaikki muutokset",
+   "Ilmoitukset: tilan, tunnisteiden, analysoinnin, esilajittelun ja yhdistämisen palkki ilmestyy, kun tapauksia on valittu",
+   "Kun ikkuna kapenee, painikkeet ja vihjeet rivittyvät eivätkä katkea",
+   "Korjattu: julkisen version kanssa työkalu käynnisti Gitin jatkuvasti turhaan"
+  ]
+ },
+ {
   "version": "1.101.0",
   "datum": "26.12.2026",
   "de": [

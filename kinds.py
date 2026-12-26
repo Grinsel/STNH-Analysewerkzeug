@@ -10,9 +10,9 @@ NAMES = {"": "alle Felder", "text": "Text", "event": "Event", "crash": "Absturz"
 ALWAYS = {"title", "title_en", "mod_version", "area"}
 FIELDS = {"text": ALWAYS | {"what_where", "recent_event"},
           "event": ALWAYS | {"game_version", "save_start_version", "empire", "year", "what_where", "recent_action", "recent_event", "game_mode"},
-          "crash": ALWAYS | {"game_version", "save_start_version", "year", "map", "recent_action", "system", "game_mode", "gpu", "ram"},
+          "crash": ALWAYS | {"game_version", "save_start_version", "year", "map", "recent_action", "system", "store", "game_mode", "gpu", "ram"},
           "balance": ALWAYS | {"game_version", "empire", "year", "what_where"},
-          "graphics": ALWAYS | {"game_version", "what_where", "system", "gpu", "ram"}}
+          "graphics": ALWAYS | {"game_version", "what_where", "system", "store", "gpu", "ram"}}
 
 # Was in der Ampel als Lücke zählt
 NEEDS = {"": {"save", "shot", "steps"}, "text": {"shot"}, "event": {"save", "shot", "steps"}, "crash": {"save", "steps", "log"}, "balance": {"save"}, "graphics": {"shot", "steps"}}

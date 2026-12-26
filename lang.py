@@ -53,6 +53,12 @@ def load() -> None:
     _templates.sort(key=lambda t: -len(t[2].replace("{}", "")))      # genauestes Muster zuerst
 
 
+def num(value: float, digits: int | None = 1) -> str:
+    """Zahl zum Anzeigen: Deutsch und Finnisch mit Komma, Englisch mit Punkt. digits=None: nur so viele Stellen wie nötig. Nicht für Dateien und nicht fürs Bug-Forum."""
+    text = f"{value:g}" if digits is None else f"{value:.{digits}f}"
+    return text if current == "en" else text.replace(".", ",")
+
+
 def _fill(target: str, values: list[str]) -> str:
     """{} der Reihe nach, {0} {1} … für andere Reihenfolge."""
     it = iter(values)

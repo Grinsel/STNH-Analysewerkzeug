@@ -135,6 +135,7 @@ class Report:
     game_mode: str = ""         # single oder multi, leer = nicht angegeben
     save_start_version: str = ""
     system: str = ""            # Betriebssystem, siehe osinfo.py
+    store: str = ""             # woher das Spiel stammt, siehe locate.store
     gpu: str = ""               # Grafikkarte mit Treiber und Arbeitsspeicher, siehe hardware.py; leer = nicht im Bericht
     ram: str = ""
     what_where: str = ""
@@ -155,6 +156,7 @@ class Report:
     screenshots: list[Path] = field(default_factory=list)
     logs: list[Path] = field(default_factory=list)
     excerpts: dict[str, str] = field(default_factory=dict)  # Textanhänge, z. B. game.log-Auszug
+    no_crash: bool = False                                  # Absturz, aber Stellaris hat keinen Bericht angelegt
     boxed: bool = True                                      # Problem und Ursache als Kasten (Codeblock)
     short: bool = False                                     # langer Bericht: eine Nachricht, der Rest als Datei
 
@@ -173,8 +175,10 @@ class Report:
             line("Mod Edition", EDITIONS.get(self.edition, "")),
             line("Game Mode", GAME_MODES.get(self.game_mode, "")),
             line("OS", self.system),
+            line("Store", self.store),
             line("Graphics", self.gpu),
             line("RAM", self.ram),
+            line("Crash report", "No crash report was created" if self.no_crash else ""),
             line("Area", self.area),
             line("Empire / Year / Map", " / ".join(x for x in (clean_game_text(self.empire), self.year, self.map) if x)),
             line("What / Where", self.what_where),

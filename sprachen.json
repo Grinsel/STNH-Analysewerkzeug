@@ -467,10 +467,6 @@
   "en": "Task for the AI:",
   "fi": "Tehtävä tekoälylle:"
  },
- "Das ist ein komplexes Thema – direkt mit Claude, ohne lokale KI": {
-  "en": "This is a complex topic – straight to Claude, without the local AI",
-  "fi": "Tämä on monimutkainen aihe – suoraan Claudelle, ilman paikallista tekoälyä"
- },
  "Treffer": {
   "en": "Hits",
   "fi": "Osumat"
@@ -1045,7 +1041,7 @@
  },
  "Suchwörter (Duplikate prüfen)": {
   "en": "search words (check for duplicates)",
-  "fi": "hakusanat (tarkista kaksoiskappaleet)"
+  "fi": "hakusanat (etsi vastaavat)"
  },
  "Titel": {
   "en": "Title",
@@ -1239,9 +1235,13 @@
   "en": "↺ start over",
   "fi": "↺ alusta"
  },
- "📦  Paket-Ordner erstellen (Text + alle Anhänge) und öffnen": {
-  "en": "📦  Create package folder (text + all attachments) and open it",
-  "fi": "📦  Luo pakettikansio (teksti + kaikki liitteet) ja avaa se"
+ "📦  Paket-Ordner erstellen und öffnen": {
+  "en": "📦  Create and open package folder",
+  "fi": "📦  Luo ja avaa pakettikansio"
+ },
+ "Der Ordner enthält den Text und alle Anhänge": {
+  "en": "The folder contains the text and all attachments",
+  "fi": "Kansio sisältää tekstin ja kaikki liitteet"
  },
  "Savegame-Start-Version {} (Kampagne begonnen um {}, laut Git-Verlauf)": {
   "en": "Save start version {} (campaign started around {}, according to the Git history)",
@@ -2951,10 +2951,6 @@
   "en": "Open case",
   "fi": "Avaa tapaus"
  },
- "Markierte auf:": {
-  "en": "Set selected to:",
-  "fi": "Aseta valitut:"
- },
  "{} von {} Fällen": {
   "en": "{} of {} cases",
   "fi": "{} / {} tapausta"
@@ -4255,10 +4251,6 @@
   "en": "Anything without evidence is selected in “Reports”.",
   "fi": "Ne, joille ei löytynyt näyttöä, on valittu kohdassa ”Ilmoitukset”."
  },
- "Markierte Entwürfe:": {
-  "en": "Selected drafts:",
-  "fi": "Valitut luonnokset:"
- },
  "Keiner der markierten Fälle lässt sich so analysieren: {}.": {
   "en": "None of the selected cases can be analysed this way: {}.",
   "fi": "Yhtäkään valituista tapauksista ei voi analysoida näin: {}."
@@ -4722,10 +4714,6 @@
  "ohne": {
   "en": "none",
   "fi": "ei mitään"
- },
- "Ohne Prüfer. Mehrere markieren: Strg oder Umschalt + Klick.": {
-  "en": "No checker. Select several: Ctrl or Shift + click.",
-  "fi": "Ilman tarkistajaa. Valitse useita: Ctrl tai Vaihto + napsautus."
  },
  "Zeigt gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben. Das ist keine Analyse und braucht keine KI.": {
   "en": "Shows reported cases whose files have changed since the report. This is not an analysis and needs no AI.",
@@ -7151,10 +7139,6 @@
   "en": "Local AI settings",
   "fi": "Paikallisen tekoälyn asetukset"
  },
- "Geschätzte Dauer je Modell mit qwen3.8:27b auf einer RTX 4090: {} min. Gewählte Modelle: {}.": {
-  "en": "Estimated duration per model with qwen3.8:27b on an RTX 4090: {} min. Models selected: {}.",
-  "fi": "Arvioitu kesto mallia kohti mallilla qwen3.8:27b ja RTX 4090 -kortilla: {} min. Valittuja malleja: {}."
- },
  "eigener": {
   "en": "own",
   "fi": "oma"
@@ -7378,5 +7362,209 @@
  "Rund": {
   "en": "Round",
   "fi": "Pyöreä"
+ },
+ "Lokales Modell": {
+  "en": "Local model",
+  "fi": "Paikallinen malli"
+ },
+ "Was ist neu?": {
+  "en": "What's new?",
+  "fi": "Mitä uutta?"
+ },
+ "Status setzen": {
+  "en": "Set status",
+  "fi": "Aseta tila"
+ },
+ "{} markiert": {
+  "en": "{} selected",
+  "fi": "{} valittu"
+ },
+ "Ohne Prüfer": {
+  "en": "Without a reviewer",
+  "fi": "Ilman tarkastajaa"
+ },
+ "Fälle markieren (mehrere: Strg oder Umschalt + Klick), dann erscheinen hier Status setzen, Tags, Analysieren, Vorsortieren und Zusammenlegen.": {
+  "en": "Select cases (several: Ctrl or Shift + click), then set status, tags, analyse, presort and merge appear here.",
+  "fi": "Valitse tapauksia (useita: Ctrl tai Vaihto + napsautus), niin tähän ilmestyvät tilan asetus, tunnisteet, analysointi, esilajittelu ja yhdistäminen."
+ },
+ "Komplexes Thema": {
+  "en": "Complex topic",
+  "fi": "Monimutkainen aihe"
+ },
+ "Direkt mit Claude, ohne lokale KI": {
+  "en": "Straight to Claude, without the local AI",
+  "fi": "Suoraan Claudelle, ilman paikallista tekoälyä"
+ },
+ "{}: Aufgabe {} von {}, noch etwa 1 Minute. Gespeichert wird nach jeder.": {
+  "en": "{}: task {} of {}, about 1 minute left. Saved after each one.",
+  "fi": "{}: tehtävä {} / {}, jäljellä noin 1 minuutti. Tallennetaan jokaisen jälkeen."
+ },
+ "Geschätzte Dauer je Modell mit qwen3.8:27b auf einer RTX 4090: {}. Gewählte Modelle: {}.": {
+  "en": "Estimated duration per model with qwen3.8:27b on an RTX 4090: {}. Models selected: {}.",
+  "fi": "Arvioitu kesto mallia kohti mallilla qwen3.8:27b ja RTX 4090 -kortilla: {}. Valittuja malleja: {}."
+ },
+ "alte Bewertung": {
+  "en": "old scoring",
+  "fi": "vanha arviointi"
+ },
+ "Anderer Grund": {
+  "en": "Other reason",
+  "fi": "Muu syy"
+ },
+ "anderer Grund": {
+  "en": "other reason",
+  "fi": "muu syy"
+ },
+ "Anderer Grund genannt": {
+  "en": "Other reason given",
+  "fi": "Muu syy mainittu"
+ },
+ "Nicht entscheidbar": {
+  "en": "Undecidable",
+  "fi": "Ei ratkaistavissa"
+ },
+ "nicht entscheidbar": {
+  "en": "undecidable",
+  "fi": "ei ratkaistavissa"
+ },
+ "nicht entscheidbar, gemeldet": {
+  "en": "undecidable, reported",
+  "fi": "ei ratkaistavissa, ilmoitettu"
+ },
+ "nicht entscheidbar, nichts gemeldet": {
+  "en": "undecidable, nothing reported",
+  "fi": "ei ratkaistavissa, ei ilmoitettu"
+ },
+ "Nicht entscheidbar, trotzdem gemeldet": {
+  "en": "Undecidable, reported anyway",
+  "fi": "Ei ratkaistavissa, silti ilmoitettu"
+ },
+ "Bewertung": {
+  "en": "Scoring",
+  "fi": "Arviointi"
+ },
+ "nach älteren Regeln, nicht mit neueren Läufen vergleichbar": {
+  "en": "by older rules, not comparable with newer runs",
+  "fi": "vanhojen sääntöjen mukaan, ei vertailtavissa uudempiin ajoihin"
+ },
+ "↻ Neu bewerten": {
+  "en": "↻ Score again",
+  "fi": "↻ Arvioi uudelleen"
+ },
+ "Bewertet gespeicherte Antworten nach den heutigen Regeln, ohne KI. Urteile von Hand bleiben.": {
+  "en": "Scores saved answers by today's rules, without AI. Verdicts set by hand stay.",
+  "fi": "Arvioi tallennetut vastaukset nykyisten sääntöjen mukaan, ilman tekoälyä. Käsin annetut arviot säilyvät."
+ },
+ "Benchmark: Lese die Texte der Mod für die neue Bewertung …": {
+  "en": "Benchmark: reading the mod's texts for the new scoring …",
+  "fi": "Vertailutesti: luetaan modin tekstejä uutta arviointia varten …"
+ },
+ "Neu bewertet: {} von {} Läufen.": {
+  "en": "Scored again: {} of {} runs.",
+  "fi": "Arvioitu uudelleen: {} / {} ajoa."
+ },
+ "Die übrigen behalten die alte Bewertung: Ihre Fälle gibt es in dieser Mod-Version nicht mehr so.": {
+  "en": "The others keep the old scoring: their cases no longer exist like that in this mod version.",
+  "fi": "Muut säilyttävät vanhan arvioinnin: niiden tapauksia ei enää ole samanlaisina tässä modiversiossa."
+ },
+ "Läufe mit alter Bewertung fehlen hier. „Neu bewerten“ holt sie dazu.": {
+  "en": "Runs with the old scoring are left out here. “Score again” adds them.",
+  "fi": "Vanhan arvioinnin ajot puuttuvat tästä. ”Arvioi uudelleen” tuo ne mukaan."
+ },
+ "Stellaris von": {
+  "en": "Stellaris from",
+  "fi": "Stellaris-kauppa"
+ },
+ "Absturzbericht wird bereinigt und gepackt …": {
+  "en": "Cleaning and packing the crash report …",
+  "fi": "Kaatumisraporttia puhdistetaan ja pakataan …"
+ },
+ "Der Absturzbericht ließ sich nicht packen.": {
+  "en": "The crash report could not be packed.",
+  "fi": "Kaatumisraporttia ei voitu pakata."
+ },
+ "Der Absturzbericht ließ sich nicht packen. Es fehlt: {}": {
+  "en": "The crash report could not be packed. Missing: {}",
+  "fi": "Kaatumisraporttia ei voitu pakata. Puuttuu: {}"
+ },
+ "Absturzbericht angehängt.": {
+  "en": "Crash report attached.",
+  "fi": "Kaatumisraportti liitetty."
+ },
+ "Absturzbericht angehängt. Weggelassen: {}": {
+  "en": "Crash report attached. Left out: {}",
+  "fi": "Kaatumisraportti liitetty. Jätetty pois: {}"
+ },
+ "Stellaris-Absturz anhängen": {
+  "en": "Attach Stellaris crash",
+  "fi": "Liitä Stellariksen kaatuminen"
+ },
+ "💥 Stellaris-Absturz anhängen …": {
+  "en": "💥 Attach Stellaris crash …",
+  "fi": "💥 Liitä Stellariksen kaatuminen …"
+ },
+ "Stellaris-Absturz": {
+  "en": "Stellaris crash",
+  "fi": "Stellariksen kaatuminen"
+ },
+ "Welcher Absturz gehört zu diesem Fehler? Der neueste steht oben.": {
+  "en": "Which crash belongs to this bug? The newest is at the top.",
+  "fi": "Mikä kaatuminen kuuluu tähän virheeseen? Uusin on ylimpänä."
+ },
+ "💥 Anhängen": {
+  "en": "💥 Attach",
+  "fi": "💥 Liitä"
+ },
+ "Benutzername, Spielername und Audiogeräte werden entfernt.": {
+  "en": "User name, player name and audio devices are removed.",
+  "fi": "Käyttäjänimi, pelaajan nimi ja äänilaitteet poistetaan."
+ },
+ "minidump.dmp fehlt absichtlich: Darin steht der Arbeitsspeicher, auch mit Namen, und das lässt sich nicht bereinigen.": {
+  "en": "minidump.dmp is left out on purpose: It holds the memory, including names, and cannot be cleaned.",
+  "fi": "minidump.dmp jätetään pois tarkoituksella: Se sisältää muistin, myös nimiä, eikä sitä voi puhdistaa."
+ },
+ "Zeitpunkt": {
+  "en": "Time",
+  "fi": "Ajankohta"
+ },
+ "Dieser Absturz ist älter als der angehängte Spielstand.": {
+  "en": "This crash is older than the attached save.",
+  "fi": "Tämä kaatuminen on vanhempi kuin liitetty tallennus."
+ },
+ "Dieser Absturz ist älter als ein Tag.": {
+  "en": "This crash is more than a day old.",
+  "fi": "Tämä kaatuminen on yli päivän vanha."
+ },
+ "Absturzbericht aus diesem Fall entfernen": {
+  "en": "Remove the crash report from this case",
+  "fi": "Poista kaatumisraportti tästä tapauksesta"
+ },
+ "Es gibt keinen Absturzbericht": {
+  "en": "There is no crash report",
+  "fi": "Kaatumisraporttia ei ole"
+ },
+ "Es gibt keinen Absturzbericht von Stellaris. Gesucht wurde im Ordner „crashes“ neben dem Ordner „logs“.": {
+  "en": "There is no crash report from Stellaris. The search covered the folder “crashes” next to the folder “logs”.",
+  "fi": "Stellariksen kaatumisraporttia ei ole. Etsittiin kansiosta ”crashes” kansion ”logs” vierestä."
+ },
+ "Absturzbericht von Stellaris fehlt: „💥 Stellaris-Absturz anhängen“ klicken. Hat Stellaris keinen angelegt, „Es gibt keinen Absturzbericht“ ankreuzen": {
+  "en": "Crash report from Stellaris is missing: Click “💥 Attach Stellaris crash”. If Stellaris did not create one, tick “There is no crash report”",
+  "fi": "Stellariksen kaatumisraportti puuttuu: Napsauta ”💥 Liitä Stellariksen kaatuminen”. Jos Stellaris ei luonut sellaista, valitse ”Kaatumisraporttia ei ole”"
+ },
+ "Stellaris ist abgestürzt:": {
+  "en": "Stellaris crashed:",
+  "fi": "Stellaris kaatui:"
+ },
+ "Absturzbericht anhängen": {
+  "en": "Attach crash report",
+  "fi": "Liitä kaatumisraportti"
+ },
+ "Stellaris ist abgestürzt. Als Art des Fehlers „Absturz“ wählen, dann lässt sich der Absturzbericht anhängen.": {
+  "en": "Stellaris crashed. Choose “Crash” as the kind of bug, then you can attach the crash report.",
+  "fi": "Stellaris kaatui. Valitse virheen lajiksi ”Kaatuminen”, niin voit liittää kaatumisraportin."
+ },
+ "Bitte vor dem Senden prüfen: Dein Benutzername steht noch in {}.\n\nEs kann auch ein gewöhnliches Wort sein. Das Werkzeug ändert diese Dateien nicht.": {
+  "en": "Please check before sending: Your user name is still in {}.\n\nIt may also be an ordinary word. The tool does not change these files.",
+  "fi": "Tarkista ennen lähettämistä: Käyttäjänimesi on vielä tiedostoissa {}.\n\nSe voi olla myös tavallinen sana. Työkalu ei muuta näitä tiedostoja."
  }
 }

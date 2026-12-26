@@ -47,6 +47,30 @@ def is_game(d: Path) -> bool:
     return (d / "common" / "defines").is_dir() and (d / "localisation").is_dir() and (d / "launcher-settings.json").is_file()
 
 
+STORES = ("Steam", "GOG", "Microsoft Store / Game Pass", "other")       # so heißt es im Formular der Berichte
+
+
+def store(game_root: Path | None, stellaris_docs: Path | None = None) -> str:
+    """Woher stammt Stellaris? Leer, wenn es nicht sicher ist. Zurück kommt nur der Name des Ladens, nie ein Pfad."""
+    d = Path(game_root) if game_root else None
+    if d and d.is_dir():
+        if "/steamapps/common/" in d.as_posix().lower() + "/":
+            return STORES[0]
+        gog = any(True for _ in d.glob("goggame-*.info"))               # legt das Installationsprogramm von GOG in jeden Spielordner
+        xbox = (d / "MicrosoftGame.config").is_file()                   # hat jedes Spiel aus dem Microsoft Store
+        if gog != xbox:
+            return STORES[1] if gog else STORES[2]
+    for meta in sorted((stellaris_docs / "crashes").glob("*/meta.yml"), reverse=True)[:1] if stellaris_docs else []:      # der neueste Absturz
+        try:
+            with meta.open(encoding="utf-8", errors="replace") as f:
+                m = re.search(r"^\s*Store:\s*[\"']?(\w+)", f.read(20_000), re.M | re.I)
+        except OSError:
+            continue
+        if m and m.group(1).lower() == "steam":                         # wie andere Läden dort heißen, ist nicht bekannt
+            return STORES[0]
+    return ""
+
+
 def steam_libraries() -> list[Path]:
     steam = _registry(r"Software\Valve\Steam", "SteamPath")
     roots = ([Path(steam)] if steam else []) + [Path(r"C:\Program Files (x86)\Steam"), Path.home() / ".steam" / "steam"]

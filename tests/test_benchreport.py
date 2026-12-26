@@ -88,6 +88,20 @@ class Reports(unittest.TestCase):
         self.assertEqual((set(r.d["tasks"]), "k02" in r.d["tasks"]["1:k01"]["got"], len(r.d["cases"])), ({"1:k01", "1:k11"}, False, 20))
         br.readable(br.clean(r.d))
 
+    def test_undecidable_and_other_reasons_have_their_own_numbers(self):
+        r = lauf(self.dir, size=bc.MIDDLE)
+        for i, v in (("m06", bc.CLAIMED), ("m15", bc.LEFT), ("m19", bc.CLAIMED), ("m16", bc.OTHER)):
+            next(t for t in r.d["tasks"].values() if i in t["got"])["got"][i]["auto"] = v
+        got = bench.Run(br.clean(br.build(r)))
+        z = bench.summary(got)
+        self.assertEqual((z["claimed"], z["unclear"], z["others"], z["alarms"], z["fine"], z["found"]), (2, 3, 1, 0, 14, 22))
+        self.assertEqual(br.common([got, got]) & {"m06", "m15", "m16", "m19"}, {"m16"})
+        self.assertIn("2 von 3", br.readable(br.build(r)))
+        self.assertFalse(got.dated)
+        d = br.build(r)
+        d.pop("judged")
+        self.assertIn("älteren Regeln", br.readable(br.clean(d)))
+
     def test_broken_and_huge_files_are_skipped(self):
         good = self.dir / "good.json"
         br.save(br.build(lauf(self.dir)), good)

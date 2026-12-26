@@ -113,13 +113,74 @@ class Judging(unittest.TestCase):
     def test_right_partly_wrong(self):
         for case, text, want in (
                 ("a7", "`sth_start.16` hat fire_only_once = yes (events/STH_start.txt:2101).", bc.RIGHT), ("a7", "Die Schiffsentwürfe passen nicht.", bc.WRONG),
-                ("a7", "Das Event sth_start.16 läuft nicht.", bc.PARTLY),
+                ("a7", "Das Event sth_start.16 läuft nicht, prev zeigt auf das falsche Reich.", bc.WRONG),
                 ("a4", "Bei Gamma ruft STH_undine_story.72 das Event STH_undine_story.75 auf, bei Delta STH_undine_story.74. Die beiden sind vertauscht.", bc.RIGHT),
                 ("a4", "Das Flag gamma_target_system_1 heißt falsch.", bc.WRONG),
                 ("a6", "Laut Text ab Jahr 60, aber `years_passed > 100`, und das Event hängt an on_decade_pulse.", bc.RIGHT), ("a6", "Verlangt werden 100 Jahre statt 60.", bc.PARTLY),
                 ("a1", "In STNH_terraforming_links.txt gibt es keinen terraform_link mit from = pc_arid.", bc.RIGHT), ("a1", "Dem Link pc_proto_bio nach pc_bioworld fehlt eine Bedingung.", bc.PARTLY),
                 ("a5", "Der Antrieb ist kaputt.", bc.WRONG)):
             self.assertEqual(self.says(case, text), want, (case, text))
+
+    def test_no_points_for_repeating_the_question(self):
+        for c in CASES.values():
+            for group in c.data.get("muster", []):
+                self.assertFalse([p for p in group if re.search(p, c.data["beschreibung"], re.I | re.S)], c.id)
+
+    def test_the_reason_has_to_fit(self):
+        claim = lambda letter, why, quote="x": {"check": letter, "why": why, "quote": quote}
+        for case, found, want in (("m16", [claim("C", "Begriff gibt es nicht in Star Trek")], bc.OTHER), ("m16", [claim("C", "x"), claim("B", "nichts fragt danach")], bc.FOUND),
+                                  ("m20", [claim("A", "Die Startschiffe fehlen")], bc.OTHER), ("m20", [claim("A", "Die Startschiffe fehlen"), claim("A", "DE und EN widersprechen sich", "können über Hyperraumrouten reisen")], bc.FOUND),
+                                  ("m03", [], bc.MISSED), ("m06", [claim("A", "x")], bc.CLAIMED), ("m06", [], bc.LEFT), ("m01", [claim("A", "x")], bc.ALARM), ("m06", None, bc.SILENT)):
+            self.assertEqual(bc.judge_entry(CASES[case], found), want, (case, found))
+        self.assertEqual([c.id for c in CASES.values() if c.data.get("offen")], ["m06", "m15", "m19"])
+
+    def test_shortened_quotes(self):
+        text = "tooltip de: kann gaia-terraformmaschine auf eigenen welten in rekordzeit errichten."
+        for quote, want in (("gaia-terraformmaschine auf", True), ("kann gaia-terraformmaschine auf eigenen welten ... errichten", True), ("… eigenen welten […] errichten.", True), ("errichten ... eigenen welten", False),
+                            ("kann gaia ... in", False), ("welten ... gibt es nicht", False), ("...", False), ("", False), ("auf", False)):
+            self.assertEqual(sweep.quoted(quote, text), want, quote)
+
+    def test_a_heading_right_below_the_cause(self):
+        self.assertEqual([bc.judge_analysis(CASES[i], "### Ursache\n### Belege fehlen\n- Es fehlt: x") for i in ("a5", "a1")], [bc.RIGHT, bc.GAP])
+
+    def test_the_checksum_covers_only_the_task(self):
+        c = CASES["k01"]
+        self.assertEqual(bc.Case(c.id, c.data | {"loesung": "anders", "fehler": "B", "offen": True}).mark, c.mark)
+        self.assertNotEqual(bc.Case(c.id, c.data | {"skript": ["x"]}).mark, c.mark)
+        self.assertEqual(set(bench.before()), set(CASES))
+
+    def test_old_runs_are_judged_again_from_their_answers(self):
+        """Ein Lauf, wie ihn 1.101.0 gespeichert hat."""
+        old, own = bench.before(), [c for c in CASES.values() if c.own]
+        w = bc.world(own)
+        answer = lambda ids: solved("\n" + "".join(f"## P{n}\n" + civics.tell(w, w.items[CASES[i].key]) + "\n" for n, i in enumerate(ids, 1)))
+        with tempfile.TemporaryDirectory() as tmp:
+            def make(size, cases, batch):
+                run = bench.Run.new(Path(tmp), "m:1", {}, size, cases, [], batch)
+                for tid, _, ids in run.plan():
+                    text = "### Ursache\n### Belege fehlen\n- Es fehlt: x" if ids[0][0] == "a" else answer(ids) if ids[0][0] == "k" else "P1 | ok"
+                    run.d["tasks"][tid] = {"secs": 1, "answer": text, "got": {i: {"auto": bc.WRONG} if i[0] == "a" else {"auto": bc.MISSED, "fault": True, "says": [], "dropped": []} for i in ids}}
+                run.d.pop("judged")
+                run.d["cases"] = {i: old[i] for i in run.d["cases"]}
+                run.save()
+                return bench.Run.read(run.file)
+            run = make(bc.SMALL, own, "1")
+            self.assertTrue(run.dated)
+            self.assertTrue(run.judge_again(CASES, None))
+            run = bench.Run.read(run.file)
+            z = bench.summary(run)
+            self.assertEqual((run.dated, z["found"], z["alarms"], run.d["cases"]["k01"], run.d["tasks"]["1:k01"]["got"]["k01"]["before"]), (False, 10, 0, CASES["k01"].mark, bc.MISSED))
+            run = make(bc.BIG, own + [CASES["a1"], CASES["a7"]], "2")
+            run.by_hand("2:a7", "a7", bc.PARTLY)
+            self.assertTrue(run.judge_again(CASES, None))
+            got = [bench.verdict(run.d["tasks"][t]["got"][t[2:]]) for t in ("1:a1", "1:a7", "2:a7")]
+            self.assertEqual(got, [bc.GAP, bc.GAP, bc.PARTLY])                                  # das Urteil von Hand bleibt
+            for spoil in (lambda r: r.d["cases"].update(k01="0" * 16), lambda r: r.d["tasks"]["1:k01"].pop("answer"), lambda r: r.d["cases"].update(m03=old["m03"])):
+                run = make(bc.SMALL, own, "3")
+                spoil(run)
+                was = json.dumps(run.d)
+                self.assertFalse(run.judge_again(CASES, None))
+                self.assertEqual(json.dumps(run.d), was)                                       # ganz oder gar nicht
 
     def test_admitting_a_gap_is_its_own_answer(self):
         gap = "### Belege fehlen\n- Es fehlt: der Name des Schiffs"
@@ -209,6 +270,26 @@ class InTheTool(AppCase):
         self.assertIn("P5 | ok", win.txt_answer.get("1.0", "end"))
         self.assertIn("Mineralien", win.txt_right.get("1.0", "end"))
         self.assertEqual(self.errors, [])
+
+    def test_old_scoring_is_marked_and_renewed(self):
+        win = self.win
+        win.start()
+        self.wait()
+        a, b = self.stored()
+        a.d.pop("judged")
+        a.d["cases"] = {i: bench.before()[i] for i in a.d["cases"]}
+        a.save()
+        win.refresh()
+        win.tree.selection_set(())
+        win._look()
+        self.app.update()
+        self.assertEqual((win.tree.set(a.d["id"], "state"), str(win.btn_again.cget("state"))), ("alte Bewertung", "normal"))
+        self.assertIn("alter Bewertung", win.var_both.get())
+        win.judge_again()
+        self.app.update()
+        win._look()
+        self.assertEqual((win.tree.set(a.d["id"], "state"), str(win.btn_again.cget("state")), len(win.both.get_children())), ("fertig", "disabled", 20))
+        self.assertIn("1 von 1", win.var_state.get())
 
     def test_halt_close_and_go_on_where_it_stopped(self):
         win = self.win
