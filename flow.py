@@ -186,7 +186,7 @@ class Scroll(ttk.Frame):
         self.canvas.pack(side="left", fill="both", expand=True)
         self.body = ttk.Frame(self.canvas, padding=padding)
         self.item = self.canvas.create_window(0, 0, anchor="nw", window=self.body)
-        self._job = self._last = None
+        self._job = self._last = self._want = None
         for w in (self.canvas, self.body):
             w.bind("<Configure>", lambda e: self.later(), add="+")
         top = self.winfo_toplevel()
@@ -201,9 +201,10 @@ class Scroll(ttk.Frame):
     def layout(self) -> None:
         self._job = None
         try:
-            wide, high, need = self.canvas.winfo_width(), self.canvas.winfo_height(), self.body.winfo_reqheight()
-            if int(self.canvas.cget("width")) != self.body.winfo_reqwidth():
-                self.canvas.configure(width=self.body.winfo_reqwidth())      # so breit möchte der Inhalt sein, das zählt beim Verteilen
+            wide, high, need, want = self.canvas.winfo_width(), self.canvas.winfo_height(), self.body.winfo_reqheight(), self.body.winfo_reqwidth()
+            if want != self._want:                           # selbst gemerkt: Ab Tk 9 nennt cget hier auch „10c“
+                self._want = want
+                self.canvas.configure(width=want)            # so breit möchte der Inhalt sein, das zählt beim Verteilen
         except tk.TclError:                                  # Fenster ist schon zu
             return
         if wide <= 1 or (wide, high, need) == self._last:
