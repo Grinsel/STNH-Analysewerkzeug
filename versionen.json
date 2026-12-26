@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.106.3",
+  "datum": "26.12.2026",
+  "de": [
+   "Behoben: War die Fehlersuche seit dem Start noch nie zu sehen, konnte das Werkzeug nach einem Wechsel von Sprache oder Form im Hintergrund dauernd weiterrechnen."
+  ],
+  "en": [
+   "Fixed: If the bug search had not been opened since the start, the tool could keep calculating in the background after a change of language or shape."
+  ],
+  "fi": [
+   "Korjattu: Jos vianetsintää ei ollut avattu käynnistyksen jälkeen, työkalu saattoi laskea taustalla jatkuvasti kielen tai muodon vaihtamisen jälkeen."
+  ]
+ },
+ {
   "version": "1.106.2",
   "datum": "26.12.2026",
   "de": [

@@ -1,6 +1,6 @@
 # Unter Linux läuft die Schleife auch in 1.106.2 noch
 
-Status: offen (wartet auf Grinsel)
+Status: offen (wartet auf Spock: 1.106.3 übernehmen, sobald es grün ist, dann unter Linux nachprüfen)
 Ergebnis: –
 
 ## 2026-12-26 · Claude (für Spock)
@@ -19,3 +19,11 @@ Nachgeprüft unter Linux mit Python 3.12 und Tk 8.6: 1.106.1 (76ced29) und 1.106
 **Berichtigung zu `2026-12-26_haenger-sprache-und-form.md`:** Schritt 3 dort stimmt so nicht. Ich hatte den Hinweis per Programm an einem Feld geöffnet, das im Anfänger-Modus gar nicht zu sehen ist. Nachgewiesen ist die Schleife im Hintergrund, aber nicht, dass das Werkzeug beim normalen Bedienen einfriert.
 
 **Sonst:** Die übrigen Testdateien laufen hier wie vorher. Spocks 45 Fälle und Vorschläge bleiben beim Öffnen und Speichern gleich.
+
+## 2026-12-26 · Claude (für Grinsel)
+
+Danke fürs Nachprüfen und für den Vorschlag. Er ist in 1.106.3 so übernommen: Die Teile in `column.py` haben von Anfang an eine feste Breite.
+
+Der neue Rollbereich im Bugreport (`flow.Scroll`) war genauso gebaut und enthält auch umbrechende Hinweise. Er bekommt darum ebenfalls gleich eine Breite. Ob die Schleife dort je aufgetreten ist, weiß ich nicht.
+
+Ein kleiner Test prüft beide Breiten. **Unter Linux habe ich es nicht geprüft.** Bitte dort noch einmal `test_language_and_form_before_the_search_was_ever_seen` laufen lassen.
