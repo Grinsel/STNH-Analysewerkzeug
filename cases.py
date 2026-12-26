@@ -247,11 +247,11 @@ class CaseIndex:
 
     def __init__(self, folder: Path):
         self.folder = Path(folder)
-        self._seen: dict[Path, tuple[float, Case]] = {}
+        self._seen: dict[Path, tuple[tuple[int, int], Case]] = {}
 
     def read(self, f: Path) -> Case | None:
         try:
-            stamp = f.stat().st_mtime_ns
+            stamp = (st := f.stat()).st_mtime_ns, st.st_size        # zweimal kurz hintereinander gespeichert: dieselbe Zeit
             if self._seen.get(f, (None,))[0] != stamp:
                 d = json.loads(f.read_text(encoding="utf-8"))
                 import glance                                # erst hier: glance braucht dieses Modul
