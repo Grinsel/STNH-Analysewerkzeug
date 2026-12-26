@@ -185,10 +185,11 @@ def free(row: tk.Misc) -> None:
 def stack(box: tk.Misc, least: int = 0) -> None:
     """Untereinander Gepacktes neu ordnen: Wird es eng, geben nur die Teile nach, die auch wachsen dürfen, bis auf least Pixel.
     pack nähme den Platz den untersten weg, und das sind meist Knöpfe."""
-    for n, w in enumerate(box.pack_slaves()):
-        info = w.pack_info()
-        fill, grows = str(info["fill"]), str(info["expand"]) == "1"
+    parts = [(w, w.pack_info()) for w in box.pack_slaves()]
+    for w, _ in parts:                                       # erst alle lösen: pack und grid zugleich in einem Rahmen verbietet Tk
         w.pack_forget()
+    for n, (w, info) in enumerate(parts):
+        fill, grows = str(info["fill"]), str(info["expand"]) == "1"
         w.grid(row=n, column=0, padx=info["padx"], pady=info["pady"], sticky=("we" if fill in ("x", "both") else "w" if str(info["anchor"]) == "w" else "") + ("ns" if fill in ("y", "both") else ""))
         box.rowconfigure(n, weight=int(grows), minsize=least if grows else 0)
     box.columnconfigure(0, weight=1)
