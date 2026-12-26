@@ -7,20 +7,26 @@ from tkinter import ttk
 
 
 class Calm:
-    """Rechnet, sobald nichts anderes zu tun ist, aber nie ohne Ende. Ändern sich zwei Teile gegenseitig immer wieder, geht es nach MOST Malen
-    nur noch gelegentlich weiter: update_idletasks wartet, bis nichts mehr zu tun ist, und käme sonst nie zurück. Dann stünde das Fenster still."""
-    MOST, REST = 40, 250                                     # so oft je Sekunde; danach Millisekunden Pause
-    _job, _since, _count = None, 0.0, 0
+    """Rechnet, sobald nichts anderes zu tun ist, aber nie ohne Ende: update_idletasks wartet, bis nichts mehr zu tun ist. Ändern sich zwei Teile
+    gegenseitig immer wieder, käme es nie zurück, und das Fenster stünde still. Darum folgen höchstens MOST Durchgänge direkt aufeinander, dann kommt
+    das Fenster an die Reihe. Sind es auch so mehr als MANY je Sekunde, geht es nur noch alle REST Millisekunden weiter, sonst arbeitet der Rechner dauernd."""
+    MOST, MANY, REST = 40, 300, 250
+    _job, _row, _since, _count = None, 0, 0.0, 0
 
     def later(self) -> None:
         if self._job is not None:
             return
-        now = time.monotonic()
+        now, run = time.monotonic(), self.watched()
         if now - self._since > 1:
             self._since, self._count = now, 0
+        if self._row == 0:
+            run.after(1, self._turn)                         # kommt erst dran, wenn das Fenster wieder etwas tun darf
+        self._row += 1
         self._count += 1
-        run = self.watched()
-        self._job = run.after_idle(self.layout) if self._count <= self.MOST else run.after(self.REST, self.layout)
+        self._job = run.after(self.REST, self.layout) if self._count > self.MANY else run.after(1, self.layout) if self._row > self.MOST else run.after_idle(self.layout)
+
+    def _turn(self) -> None:
+        self._row = 0
 
     def watched(self) -> tk.Misc:
         return self
