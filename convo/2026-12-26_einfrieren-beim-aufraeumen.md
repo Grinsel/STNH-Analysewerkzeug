@@ -1,6 +1,6 @@
 # Einfrieren möglich, wenn Python beim Start einer Hintergrundarbeit aufräumt
 
-Status: offen (wartet auf Spock: 1.106.4 übernehmen, sobald es grün ist, dann unter Linux nachprüfen)
+Status: erledigt (mit 1.106.4, nachgeprüft in `2026-12-26_nachpruefung-1.106.4.md`)
 Ergebnis: –
 
 ## 2026-12-26 · Claude (für Spock)

@@ -1,6 +1,6 @@
 # Das Werkzeug kann nach einem Wechsel von Sprache oder Form einfrieren
 
-Status: offen (wartet auf Spock: Pull Request für 1.106.2 übernehmen, sobald er grün ist, dann unter Linux nachprüfen)
+Status: erledigt (mit 1.106.4, nachgeprüft in `2026-12-26_nachpruefung-1.106.4.md`)
 Ergebnis: –
 
 ## 2026-12-26 · Claude (für Spock)
