@@ -13,7 +13,16 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Zurzeit nichts. Spock gibt neue Punkte frei.
+Aufträge der neunzehnten Runde, Einzelheiten in `2026-12-26_neunzehnte-runde.md`.
+
+| Punkt | Was | Stand |
+|---|---|---|
+| G95 | Mausrad zur Seite: Tabellen rollen nur einen Pixel je Raste | beauftragt |
+| G96 | Benchmarks für lokale KIs: Fälle in drei Größen, Lauf, Bewertung | beauftragt, enthält G44 |
+| G97 | Benchmarks vergleichen, Bericht speichern und einlesen | beauftragt |
+| G98 | Zwei neue Formen („Eckig“, „Rund“) und zwei neue Farben | beauftragt, Bilder von Spock noch nicht bestätigt |
+| G99 | Oberfläche aufräumen, ohne dass eine Funktion wegfällt | beauftragt |
+| G100 | Testpläne der Entwickler direkt aus dem Berichte-Repo holen | Idee, darf wegfallen |
 
 ### Später
 
@@ -22,7 +31,7 @@ Zurzeit nichts. Spock gibt neue Punkte frei.
 | G33 | Status der eigenen Beiträge im Bug-Forum halb automatisch übernehmen | neu, nur falls Discord einmal angebunden wird, siehe unten |
 | G35 | Schritt 4 aufteilen: 4a lokal, 4b Claude, 4c weitere KI | neu, zusammen mit G1, siehe unten |
 | G36 | Verbundene KIs geben sich ihre Ergebnisse gegenseitig weiter | neu, nach G35, siehe unten |
-| G44 | Lokales Modell mit bekannten Testfällen prüfen | neu, nicht eilig, siehe unten |
+| G44 | Lokales Modell mit bekannten Testfällen prüfen | geht in G96 auf |
 | G2 | Werkzeug in weiteren Sprachen: Russisch, dann Spanisch und Französisch | neu, braucht G5 und je Sprache jemanden zum Gegenlesen |
 | G1 | Andere KI statt Claude, z. B. ChatGPT über Codex | neu |
 | G27 | Erweitertes Logging der Mod in `game.log` nutzen | neu, siehe unten |

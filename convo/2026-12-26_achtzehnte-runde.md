@@ -1,6 +1,6 @@
 # Achtzehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: die zwei Pull Requests der Reihe nach übernehmen, testen, danach neue Punkte freigeben)
+Status: offen (wartet auf Spock: testen). Die zwei Pull Requests sind übernommen.
 Ergebnis: Staatselemente ohne Wirkung (G93) sind 1.97.0. Ratsposten (G94) sind 1.98.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
