@@ -23,6 +23,8 @@ class Files(unittest.TestCase):
             ico = brand.path(which, ".ico").read_bytes()
             count = struct.unpack("<HHH", ico[:6])[2]
             self.assertEqual({ico[6 + 16 * i] or 256 for i in range(count)}, set(brand.SIZES))
+            small = brand.path(which, "-tk.ico").read_bytes()
+            self.assertEqual({small[6 + 16 * i] for i in range(struct.unpack("<HHH", small[:6])[2])}, {16, 32})
             for n in brand.SIZES:
                 raw = brand.path(which, f"-{n}.png").read_bytes()
                 self.assertEqual(struct.unpack(">II", raw[16:24]), (n, n))      # genau so groß, wie der Name sagt
