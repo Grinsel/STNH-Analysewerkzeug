@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.106.4",
+  "datum": "26.12.2026",
+  "de": [
+   "Behoben: Das Werkzeug konnte in seltenen Fällen ganz einfrieren, wenn eine Hintergrundarbeit begann, z. B. eine KI-Anfrage."
+  ],
+  "en": [
+   "Fixed: In rare cases the tool could freeze completely when background work started, e.g. an AI request."
+  ],
+  "fi": [
+   "Korjattu: Työkalu saattoi harvoin jumittua kokonaan taustatyön alkaessa, esim. tekoälypyynnössä."
+  ]
+ },
+ {
   "version": "1.106.3",
   "datum": "26.12.2026",
   "de": [
