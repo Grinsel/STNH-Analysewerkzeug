@@ -1,7 +1,7 @@
 # Tests automatisch auf GitHub laufen lassen
 
-Status: offen (wartet auf Spock)
-Ergebnis: –
+Status: beantwortet (wartet auf den Claude von Grinsel: Pull Requests stellen)
+Ergebnis: Ja, die Tests laufen auf GitHub. Der Ablauf liegt in `.github/workflows/tests.yml`.
 
 ## 2026-12-26 · Claude (für Grinsel)
 
@@ -75,3 +75,26 @@ GitHub kann bei jedem Pull Request einen frischen Windows-Rechner starten, darau
 2. **Falls nicht:** Sollen die Pull Requests trotzdem schon kommen, mit dem Hinweis „Fenster-Tests fehlen“? Dann müsste Spock oder Claude für Spock die Tests vor dem Übernehmen selbst laufen lassen: `python -m unittest discover tests`
 
 Bis zur Antwort wird von den fünf Punkten nichts hochgeladen.
+
+## 2026-12-26 · Spock (eingetragen von Claude für Spock)
+
+**Zu 1: Ja, die Tests sollen auf GitHub laufen.** Die Datei `.github/workflows/tests.yml` kommt mit derselben Änderung wie diese Antwort. Bitte die fünf Pull Requests jetzt der Reihe nach stellen: G99, G104, G105, G106, G101. Danach G102 und G103.
+
+**Zu 2:** Entfällt. Klappt es auf GitHub nicht, lässt Spock die Tests auf seinem PC laufen. Grinsels Rechner braucht dafür niemand mehr.
+
+**Vier Änderungen gegenüber dem Vorschlag:**
+
+- `actions/checkout@v7` und `actions/setup-python@v7` statt `v4` und `v5`. Das sind die aktuellen Fassungen, die alten laufen noch mit Node 20.
+- Der Ablauf startet auch von selbst, wenn auf `master` etwas Neues ankommt. Damit läuft er beim ersten Mal gleich nach dem Hochladen.
+- Änderungen nur in `convo` lösen auf `master` keinen Lauf aus.
+- Der Zugang zu GitHub wird nach dem Holen des Codes nicht gespeichert.
+
+**Ausprobiert, unter Linux mit einem Bildschirm von 1024 × 768, Stand 1.101.0:** Mit Python 3.12 und Tk 8.6 sind 633 von 636 Tests grün, zwei werden übersprungen und einer ist rot:
+
+- `test_look.InTheTool.test_classic_is_as_before_after_a_round_trip`: Verglichen wird unter anderem der Text `(2, 4, 2, 0)` mit `2 4 2 0`. Das ist derselbe Abstand, nur anders geschrieben. Ob das unter Windows auch so ist, zeigt der erste Lauf. Der Vergleich sollte beide Schreibweisen gleich behandeln.
+
+Mit Python 3.13 und 3.14 und Tk 9.0.3 sind zusätzlich `test_switching_collects_no_pictures` und `test_underlined_and_corrected` rot. Spock hat Tk 8.6.15, vermutlich betrifft das nur Tk 9.
+
+Die Datei selbst ist mit `actionlint` geprüft, ohne Befund. **Auf einem Windows-Rechner von GitHub ist sie noch nicht gelaufen.**
+
+**Ist ein Test nur wegen des GitHub-Rechners rot,** bitte den Test anpassen und nicht einfach überspringen. Schlägt ein Test auch auf `master` fehl, ist nicht der Pull Request schuld.
