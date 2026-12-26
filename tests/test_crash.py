@@ -83,15 +83,20 @@ class Crash(unittest.TestCase):
         self.addCleanup(run.stop)
         time.sleep(.5)
         self.assertFalse((self.debug / "haenger.log").exists())             # vor dem ersten Lebenszeichen zählt nichts
+        log = lambda: (self.debug / "haenger.log").read_text(encoding="utf-8") if (self.debug / "haenger.log").exists() else ""
         run.beat()
-        time.sleep(.8)
-        for _ in range(12):
-            run.beat()
-            time.sleep(.03)
-        text = (self.debug / "haenger.log").read_text(encoding="utf-8")
+        end = time.time() + 20                                              # auf einem ausgelasteten PC dauert alles länger
+        while "reagiert seit" not in log() and time.time() < end:
+            time.sleep(.05)
+        time.sleep(.5)                                                      # hängt weiter: kein zweiter Eintrag
+        text = log()
         self.assertEqual(text.count("reagiert seit"), 1)
         self.assertIn("test_hang_is_noted_once_and_ends", text)             # die Stelle, an der das Fenster stand
-        self.assertIn("reagiert wieder", text)
+        self.assertNotIn("reagiert wieder", text)
+        while not seen and time.time() < end:
+            run.beat()
+            time.sleep(.03)
+        self.assertIn("reagiert wieder", log())
         self.assertEqual(len(seen), 1)
 
     def test_report_has_no_user_names(self):
