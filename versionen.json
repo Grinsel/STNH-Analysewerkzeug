@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.114.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neu: Die Datei FAELLE_FUER_KI.md erklärt deiner KI, wie sie aus deiner Erzählung einen Entwurf für das Werkzeug anlegt. Das geht auch, wenn das Werkzeug zu ist."
+  ],
+  "en": [
+   "New: The file FAELLE_FUER_KI.md explains to your AI how to turn what you tell it into a draft for the tool. This also works while the tool is closed."
+  ],
+  "fi": [
+   "Uutta: Tiedosto FAELLE_FUER_KI.md kertoo tekoälyllesi, miten se tekee kertomastasi luonnoksen työkaluun. Se toimii myös työkalun ollessa suljettuna."
+  ]
+ },
+ {
   "version": "1.113.0",
   "datum": "26.12.2026",
   "de": [

@@ -1,7 +1,7 @@
 # Einundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tests nachgebessert: 1.106.5. Name ARGUS (G114) ist 1.107.0. Archiv (G107) ist 1.108.0. Verweise (G108) ist 1.109.0. Sammelfälle (G109) ist 1.110.0. Rückfragen (G111) ist 1.111.0. Testpläne (G100) ist 1.112.0. Fall holen (G112) ist 1.113.0.
+Status: offen (wartet auf Spock: Pull Requests 137 bis 141 ansehen und übernehmen, unten steht die Testliste)
+Ergebnis: Tests nachgebessert: 1.106.5. Name ARGUS (G114) ist 1.107.0. Archiv (G107) ist 1.108.0. Verweise (G108) ist 1.109.0. Sammelfälle (G109) ist 1.110.0. Rückfragen (G111) ist 1.111.0. Testpläne (G100) ist 1.112.0. Fall holen (G112) ist 1.113.0. Anleitung für KIs (G115) ist 1.114.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -258,3 +258,29 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Anhänge** nur von `github.com` und dessen Dateiservern, nur Bilder, Texte, `.zip` und `.sav`, höchstens 100 MB je Datei und 300 MB zusammen. Alles andere wird genannt, nicht geladen. Dateinamen werden bereinigt.
 - **Vorhandener Fall:** Nur leere Felder werden gefüllt. Der Status bleibt, wie er ist.
 - Vorschläge holt der Knopf nicht, er sagt es dann. Testpläne gehören in das Fenster „Testplan“, auch das steht dort.
+
+**G115 · Anleitung für KIs, 1.114.0**
+
+- Die Datei heißt `FAELLE_FUER_KI.md` und liegt im Ordner des Werkzeugs. Ein Test legt das Beispiel daraus als Fall an, während das Werkzeug offen ist, öffnet und speichert ihn und vergleicht. Er prüft auch, dass alle genannten Felder und Status noch stimmen.
+- **Bei offenem Werkzeug:** „Meldungen“ zeigt den neuen Fall, sobald man zu dem Reiter wechselt. Ist der Reiter schon offen, einmal weg und zurück. Von selbst nachsehen tut er nicht.
+
+**Kurze Testliste für Spock**, am besten in dieser Reihenfolge:
+
+1. **ARGUS:** Icon in Taskleiste und Kopfzeile ansehen, unter ⚙ Einstellungen zwischen „Fadenkreuz“ und „Ring“ wechseln, Verknüpfung anlegen und damit starten.
+2. **Archiv:** In „Meldungen“ suchen und auf „… Treffer im Archiv zeigen“ klicken.
+3. **MIDAS, Verweise in Texten:** „▶ Prüfen, ohne KI“ mit der Beta. Wie viele sind „sicher“?
+4. **Sammelfall:** Dort mehrere Zeilen markieren, „Als ein Sammelfall …“. Danach die drei von Hand angelegten Sammelfälle auf demselben Weg ergänzen.
+5. **Rückfrage:** An einem gemeldeten Fall „💬 Vom Entwickler …“, eine echte Frage einfügen, „☁ Mit Claude prüfen“, Antwort ansehen.
+6. **Fall holen:** In „Meldungen“ „🌐 Fall holen …“ mit einer Nummer aus dem Berichte-Repo.
+7. **Testplan:** „🌐 Pläne der Entwickler …“, sobald einer online ist. Vorher sagt das Fenster, dass es keinen gibt.
+8. **KI-Anleitung:** Claude `FAELLE_FUER_KI.md` geben und einen Fund erzählen.
+
+**Nicht geprüft:**
+
+- die Beta: Alle Zahlen zu G108 stammen von der öffentlichen Fassung `287b59`
+- echte Antworten von Claude auf eine Rückfrage
+- ein echter Testplan, zurzeit ist keiner online
+- Bilder in Berichten, zurzeit hat keiner welche
+- Linux, und alles, was man mit eigenen Augen sehen muss: Icons, Abstände, Farben
+
+Damit ist die Runde fertig. G110 und G27 warten auf Spock, der Claude von Grinsel hält hier an.

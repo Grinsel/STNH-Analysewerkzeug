@@ -17,7 +17,6 @@ Aufträge der einundzwanzigsten Runde, Einzelheiten in `2026-12-26_einundzwanzig
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G115 | Kurze Anleitung: So legt eine KI einen Fall an | beauftragt |
 | G110 | Aus dem Werkzeug ins Berichte-Repo melden | wartet auf die GitHub-App von Spock |
 
 ### Später
@@ -191,6 +190,7 @@ Aufträge der einundzwanzigsten Runde, Einzelheiten in `2026-12-26_einundzwanzig
 | G111 | Rückfragen der Entwickler als Verlauf im Fall, mit englischer Antwort zum Kopieren (`devtalk.py`) | 1.111.0 |
 | G100 | Testpläne der Entwickler direkt aus dem Berichte-Repo holen (`online.py`) | 1.112.0 |
 | G112 | Fall aus dem Berichte-Repo holen oder einen vorhandenen ergänzen (`pullcase.py`) | 1.113.0 |
+| G115 | Kurze Anleitung: So legt eine KI einen Fall an (`FAELLE_FUER_KI.md`) | 1.114.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
