@@ -55,8 +55,21 @@ def no_window() -> str:
     return ""
 
 
+def graphic_objects() -> int:
+    """Grafikobjekte, die Windows diesem Programm gerade zählt. Bei 10.000 ist Schluss, dann endet es ohne ein Wort."""
+    if sys.platform != "win32":
+        return 0
+    import ctypes
+    k = ctypes.WinDLL("kernel32")
+    k.GetCurrentProcess.restype = ctypes.c_void_p
+    u = ctypes.WinDLL("user32")
+    u.GetGuiResources.argtypes = [ctypes.c_void_p, ctypes.c_uint]
+    return u.GetGuiResources(k.GetCurrentProcess(), 0)
+
+
 class AppCase(unittest.TestCase):
     """Werkzeug mit eigenem Ordner und zwei leeren Mods, Beta und öffentliche Fassung. Das Fenster bleibt unsichtbar."""
+    objects: list[int] = []                                 # Grafikobjekte nach jedem geschlossenen Werkzeug
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)      # ein Hintergrundfaden schreibt vielleicht noch sein Protokoll
@@ -100,3 +113,4 @@ class AppCase(unittest.TestCase):
             self.app.tk.call("after", "cancel", job)                       # sonst meldet Tk für jeden offenen Zeitgeber einen Fehler
         self.app.destroy()
         gc.collect()                                        # von selbst räumt Python nicht mehr auf, siehe cleaner.py
+        AppCase.objects.append(graphic_objects())
