@@ -73,7 +73,8 @@ def dress(win: tk.Tk | tk.Toplevel, which: str, every: bool = False) -> bool:
         win.brand_icon = which
     try:
         if sys.platform == "win32":
-            win.wm_iconbitmap(**{"default" if every else "bitmap": str(path(which, ".ico"))})
+            # Tk lädt immer alle Bilder einer .ico und braucht nur zwei. In dieser stehen nur die, sonst belegte jedes Fenster unnötig Grafikobjekte
+            win.wm_iconbitmap(**{"default" if every else "bitmap": str(path(which, "-tk.ico"))})
             return True
         if images := [img for n in (256, 128, 64, 48, 32, 16) if (img := _picture(win, path(which, f"-{n}.png")))]:
             win.wm_iconphoto(every, *images)
