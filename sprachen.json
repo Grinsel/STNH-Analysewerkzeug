@@ -8122,5 +8122,9 @@
  "Nachrichten": {
   "en": "Messages",
   "fi": "Viestit"
+ },
+ "Zeigt die Taskleiste noch das alte Icon, hilft ein Neustart des Werkzeugs.": {
+  "en": "If the taskbar still shows the old icon, restart the tool.",
+  "fi": "Jos tehtäväpalkki näyttää vielä vanhan kuvakkeen, käynnistä työkalu uudelleen."
  }
 }

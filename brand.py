@@ -2,7 +2,9 @@
 Name und Zeichen des Werkzeugs. Nur was man sieht: Ordner, Einstellungen, Fälle und Startdatei heißen weiter wie immer.
 
   dress     Zeichen für alle Fenster, ein einzelnes kann ein eigenes haben (MIDAS, die Großprüfung)
-  small     kleines Bild für Kopfzeile und Einstellungen
+  sharpen   dasselbe noch einmal in der Größe, die Windows wirklich braucht. Tk nimmt immer nur die Bilder mit 16 und 32 Pixeln, die zieht Windows bei
+            Vergrößerung groß, und sie werden unscharf
+  small     Bild für Kopfzeile und Einstellungen, in der nächsten vorhandenen Größe
   shortcut  Verknüpfung auf dem Desktop, nur auf Knopfdruck
   About     Fenster „Über ARGUS“ mit den Langformen
 Fehlt eine Bilddatei, bleibt das Zeichen von Python. Das Werkzeug startet trotzdem.
@@ -27,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 FOLDER = HERE / "icons"
 ICONS = {"cross": "Fadenkreuz", "ring": "Ring"}
 FILES = {"cross": "argus-fadenkreuz", "ring": "argus-ring", "midas": "midas"}
+SIZES = (16, 20, 24, 28, 32, 36, 40, 48, 56, 60, 64, 72, 80, 96, 128, 144, 192, 256)      # jede ist eigens gezeichnet, umgerechnet wird nichts
 APP_ID = "STNH.ARGUS"                            # unter Windows: eigener Platz in der Taskleiste statt des Zeichens von Python
 LINK = "ARGUS (STNH).lnk"
 
@@ -66,27 +69,69 @@ def _picture(root: tk.Misc, file: Path) -> tk.PhotoImage | None:
 
 def dress(win: tk.Tk | tk.Toplevel, which: str, every: bool = False) -> bool:
     """every: gilt für alle Fenster, auch spätere, die kein eigenes Zeichen haben."""
+    if not every:
+        win.brand_icon = which
     try:
         if sys.platform == "win32":
             win.wm_iconbitmap(**{"default" if every else "bitmap": str(path(which, ".ico"))})
             return True
-        if img := _picture(win, path(which, ".png")):
-            win.wm_iconphoto(every, img)
+        if images := [img for n in (256, 128, 64, 48, 32, 16) if (img := _picture(win, path(which, f"-{n}.png")))]:
+            win.wm_iconphoto(every, *images)
             return True
     except tk.TclError:
         pass
     return False
 
 
+def _windows():
+    """user32 mit den Angaben, die 64 Bit braucht. Eine eigene Kopie: Die gemeinsame benutzen auch andere Stellen."""
+    import ctypes
+    from ctypes import wintypes as w
+    u = ctypes.WinDLL("user32", use_last_error=True)
+    u.GetParent.argtypes, u.GetParent.restype = [w.HWND], w.HWND
+    u.GetDpiForWindow.argtypes, u.GetDpiForWindow.restype = [w.HWND], w.UINT
+    u.GetSystemMetricsForDpi.argtypes = [ctypes.c_int, w.UINT]
+    u.LoadImageW.argtypes, u.LoadImageW.restype = [w.HINSTANCE, w.LPCWSTR, w.UINT, ctypes.c_int, ctypes.c_int, w.UINT], w.HANDLE
+    u.SendMessageW.argtypes, u.SendMessageW.restype = [w.HWND, w.UINT, w.WPARAM, w.LPARAM], ctypes.c_ssize_t
+    return u
+
+
+def wanted(dpi: int, user32=None) -> tuple[int, int]:
+    """(Titelleiste, Taskleiste) in Pixeln, die Windows bei dieser Auflösung nimmt."""
+    u = user32 or _windows()
+    return u.GetSystemMetricsForDpi(49, dpi), u.GetSystemMetricsForDpi(11, dpi)       # SM_CXSMICON, SM_CXICON
+
+
+_loaded: dict[tuple[str, int], int] = {}         # Icons von Windows gelten für den ganzen Programmlauf
+
+
+def _icon(u, file: Path, size: int) -> int:
+    key = (str(file), size)
+    if key not in _loaded:
+        _loaded[key] = u.LoadImageW(None, str(file), 1, size, size, 0x10) or 0        # IMAGE_ICON, LR_LOADFROMFILE
+    return _loaded[key]
+
+
+def sharpen(win: tk.Tk | tk.Toplevel, which: str) -> bool:
+    """Klappt es nicht, bleibt das Zeichen, das dress gesetzt hat."""
+    if sys.platform != "win32":
+        return False
+    try:
+        u = _windows()
+        hwnd = u.GetParent(win.winfo_id())
+        file, done = path(getattr(win, "brand_icon", which), ".ico"), False
+        for kind, size in enumerate(wanted(u.GetDpiForWindow(hwnd) or 96, u)):        # ICON_SMALL = 0, ICON_BIG = 1
+            if icon := _icon(u, file, size):
+                u.SendMessageW(hwnd, 0x80, kind, icon)                                # WM_SETICON
+                done = True
+        return done
+    except (AttributeError, OSError, ValueError, tk.TclError):
+        return False
+
+
 def small(root: tk.Misc, which: str, size: int) -> tk.PhotoImage | None:
-    """Ungefähr size Pixel hoch. Tk kann nur mit ganzen Zahlen vergrößern und verkleinern."""
-    whole = _picture(root, path(which, "-klein.png"))
-    if whole is None:
-        return None
-    part, kept = max(1, round(size * 4 / whole.height())), _kept(root)
-    if (which, part) not in kept:
-        kept[which, part] = whole.zoom(part).subsample(4) if part != 4 else whole
-    return kept[which, part]
+    """Das Bild, dessen Größe size am nächsten kommt."""
+    return _picture(root, path(which, f"-{min(SIZES, key=lambda n: (abs(n - size), n))}.png"))
 
 
 # --------------------------------------------------------------------------
@@ -107,6 +152,29 @@ def starter() -> tuple[str, str]:
     if py := shutil.which("pythonw"):
         return py, script
     return str(Path(sys.executable).with_name("pythonw.exe")), script
+
+
+def desktop() -> Path | None:
+    """Ordner des Desktops, auch wenn er in OneDrive liegt."""
+    if sys.platform != "win32":
+        return None
+    try:
+        import ctypes
+        got = ctypes.create_unicode_buffer(260)
+        return Path(got.value) if ctypes.WinDLL("shell32").SHGetFolderPathW(None, 0x10, None, 0, got) == 0 and got.value else None      # CSIDL_DESKTOPDIRECTORY
+    except (AttributeError, OSError):
+        return None
+
+
+def relink(which: str) -> bool:
+    """Gibt es die Verknüpfung schon, bekommt sie das neue Zeichen. Angelegt wird hier keine."""
+    d = desktop()
+    if not d or not (d / LINK).is_file():
+        return False
+    try:
+        return bool(shortcut(which))
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def shortcut(which: str) -> str:

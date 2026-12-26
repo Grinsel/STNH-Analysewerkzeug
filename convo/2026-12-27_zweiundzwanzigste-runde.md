@@ -1,7 +1,7 @@
 # Zweiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Titelleisten und Punkte (G119) ist 1.114.1. Verlauf (G118) ist 1.115.0.
+Ergebnis: Titelleisten und Punkte (G119) ist 1.114.1. Verlauf (G118) ist 1.115.0. Icons (G116) ist 1.116.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -152,3 +152,13 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Erklärung:** fett und Code werden angezeigt statt der Zeichen, auch Überschriften und Punkte. Dafür lässt sich die Erklärung nicht mehr ändern, nur noch markieren und kopieren. Gespeichert bleibt sie mit den Zeichen.
 - **Claude ohne alte Sitzung** bekommt die früheren Nachrichten und deine Antworten mit, ohne Namen und als fremder Text gekennzeichnet.
 - Bei „Lösung bestätigt“ und den anderen ohne Frage weiß Claude, wie du die Nachricht eingeordnet hast.
+
+**G116 · Icons scharf, 1.116.0**
+
+- Umgesetzt wie vorgeschlagen (`brand.sharpen`): Nach `wm iconbitmap` lädt das Werkzeug aus der `.ico` genau die Größen, die Windows bei dieser Vergrößerung nennt, und setzt sie mit `WM_SETICON`. Das geschieht jedes Mal, wenn ein Fenster erscheint, und beim Wechsel für alle offenen.
+- **Geprüft unter Windows:** Bei 100, 125, 150, 200 und 225 % fragt Windows nach 16/32, 20/40, 24/48, 32/64 und 36/72 Pixeln. Für jede davon gibt es ein eigenes Bild.
+- Im Werkzeug wird nichts mehr umgerechnet, `brand.small` nimmt das Bild mit der nächsten Größe.
+- **Verknüpfung:** Gibt es sie auf dem Desktop schon, bekommt sie beim Wechsel das neue Icon. Angelegt wird sie nur auf Knopfdruck.
+- In den Einstellungen steht nach einem Wechsel, dass ein Neustart hilft, falls die Taskleiste das alte Bild festhält.
+- Die alten Bilder (`-klein.png` und die großen `.png`) sind weg, dafür liegen in `icons` die neuen.
+- **Ob es wirklich scharf ist, bitte ansehen.** Das Werkzeug meldet sich bei Windows wie bisher mit der Vergrößerung des Hauptmonitors an. Auf einem anderen Bildschirm mit eigener Vergrößerung rechnet Windows das ganze Fenster um, auch das Icon.

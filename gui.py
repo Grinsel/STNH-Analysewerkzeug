@@ -96,7 +96,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.115.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.116.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -477,6 +477,7 @@ class App(tk.Tk):
         self.title(f"A.R.G.U.S. {VERSION} – Lokalisierung & Fehlersuche")
         brand.dress(self, brand.chosen(self.cfg), every=True)
         self.bind_class("Toplevel", "<Map>", self._new_window, add="+")
+        self.bind("<Map>", lambda e: e.widget is self and brand.sharpen(self, brand.chosen(self.cfg)), add="+")
         self.scale = self.winfo_fpixels("1i") / 96.0
         widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
@@ -802,6 +803,7 @@ class App(tk.Tk):
         """Jedes Fenster, sobald es erscheint. So kann kein neues vergessen werden."""
         if isinstance(e.widget, tk.Toplevel) and not e.widget.wm_overrideredirect():
             self._dark_titlebar(e.widget, False)
+            brand.sharpen(e.widget, brand.chosen(self.cfg))
 
     def _dark_titlebar(self, win, settle: bool = True):
         if sys.platform != "win32":
@@ -821,7 +823,10 @@ class App(tk.Tk):
         self.cfg["icon"] = which
         save_config(self.cfg)
         brand.dress(self, brand.chosen(self.cfg), every=True)
+        for win in self.windows():                           # auch schon offene, sonst zeigte die Taskleiste das alte
+            brand.sharpen(win, brand.chosen(self.cfg))
         self.header.draw()
+        threading.Thread(target=brand.relink, args=(brand.chosen(self.cfg),), daemon=True).start()
 
     def set_theme(self, name: str = "", form: str = ""):
         """Farbe, Form oder beides."""

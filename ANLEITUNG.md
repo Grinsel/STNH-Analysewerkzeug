@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.115.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.116.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -11,7 +11,7 @@ Die KI hilft beim Suchen und Erklären, sie entscheidet nichts.
 ---
 
 Das Werkzeug heißt **A.R.G.U.S.** (Automated Report Generator & Unified Scanner), seine Großprüfung **MIDAS** (Mod Issue Detection & Analysis System). Ordner, Einstellungen, Fälle und Startdatei heißen weiter wie bisher.
-Unter **⚙ Einstellungen** wählst du das **Icon** (Fadenkreuz oder Ring). **🔗 Verknüpfung auf dem Desktop anlegen** legt eine mit diesem Icon an, sie startet dasselbe wie `Starten.bat`. Nach einem Wechsel des Icons noch einmal klicken, dann bekommt sie das neue.
+Unter **⚙ Einstellungen** wählst du das **Icon** (Fadenkreuz oder Ring). **🔗 Verknüpfung auf dem Desktop anlegen** legt eine mit diesem Icon an, sie startet dasselbe wie `Starten.bat`. Wechselst du später das Icon, bekommt die Verknüpfung es mit.
 
 ## 1. Start
 

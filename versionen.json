@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.116.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Die Icons sind jetzt auch bei Vergrößerung scharf und zeigen in jeder Größe das Fadenkreuz. Ein Wechsel erscheint sofort in allen Fenstern und auf deiner Verknüpfung."
+  ],
+  "en": [
+   "The icons are now sharp with display scaling too and show the crosshair in every size. A change appears at once in all windows and on your shortcut."
+  ],
+  "fi": [
+   "Kuvakkeet ovat nyt teräviä myös suurennettuna ja näyttävät tähtäimen joka koossa. Vaihto näkyy heti kaikissa ikkunoissa ja pikakuvakkeessasi."
+  ]
+ },
+ {
   "version": "1.115.0",
   "datum": "27.12.2026",
   "de": [

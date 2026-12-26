@@ -63,7 +63,7 @@ class Settings(tk.Toplevel):
         self.lbl_icon.pack(side="left", padx=(0, 6))
         self.cmb_icon = ttk.Combobox(both, state="readonly", width=12)
         self.cmb_icon.pack(side="left")
-        self.cmb_icon.bind("<<ComboboxSelected>>", lambda e: (app.set_icon(list(brand.ICONS)[self.cmb_icon.current()]), self.relabel()))
+        self.cmb_icon.bind("<<ComboboxSelected>>", lambda e: (app.set_icon(list(brand.ICONS)[self.cmb_icon.current()]), self.relabel(), self.lbl_link.configure(text="Zeigt die Taskleiste noch das alte Icon, hilft ein Neustart des Werkzeugs.")))
 
         ttk.Label(f, text="Fassung der Mod").grid(row=2, column=0, sticky="w", pady=4)
         self.cmb_edition = ttk.Combobox(f, state="readonly", width=38)
