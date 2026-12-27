@@ -1,7 +1,7 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel)
-Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173) 1.157.1 (G177) 1.158.0 (G171) 1.159.0 (G170)
+Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173) 1.157.1 (G177) 1.158.0 (G171) 1.159.0 (G170) 1.160.0 (G179)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -219,3 +219,14 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Vorgewählt sind nur sichere und bestätigte. Wer Unbestätigtes dazunimmt, bekommt einen Fall mit dem Schild „Unbestätigt“, wie in G166. Widerlegtes und Bekanntes fehlt.
 - **Vorhandener Fall:** Hat ein offener Sammelfall schon mindestens zwei Funde derselben Art, aus demselben Bereich und mit derselben Zuständigkeit, steht dort „anhängen“. Umstellen auf „neuer Fall“ geht.
 - Vorschläge gelten je Bereich. Mehrere Bereiche auf einmal fasst das Werkzeug nicht zusammen.
+
+### G179 MIDAS: weniger falsche Alarme, mehr sichere Funde (1.160.0)
+
+Nachgerechnet an der Mod, die auf Grinsels PC installiert ist. Sie kann etwas älter sein als f97c0bb9.
+
+- **Abgeschaltete Eigenschaften:** 45 fallen weg, genau die Zahl aus eurer Auswertung. Bedingung: „randomized = no“, keine Wirkung, und kein Skript nennt sie, für alle Stufen. „Keine Wirkung“ sinkt von 54 auf 9 Zeilen, „Aufstieg“ von 110 auf 65. Sie gehen auch nicht mehr an die KI, die Anzahl steht oben unter „Abgeschaltet“.
+- **Doppelter Wert** (sicher): 9 Funde bei 5 Eigenschaften, zum Beispiel `trait_rear_admiral` mit `planet_army_build_speed_mult` 0.05 und 0.1 im selben Block.
+- **Falsche Vorstufe** (Verdacht): 1 Fund, `leader_trait_resource_crew_bias_3`. Stufen ohne Nummer wie `trait_rear_admiral` prüft die Regel nicht, damit fehlen auch die fünf gewollten Ausnahmen.
+- **Wirkung aus Events und Skriptwerten:** Bei 214 Eigenschaften liest die KI jetzt bis zu zwei kurze Ausschnitte mit. Urteile und fertige Ergebnisse bleiben gültig. Noch einmal gefragt wird nur, wo ein Verdacht offen ist und es jetzt mehr zu wissen gibt.
+- **Zeilennummern** unveränderter Einträge wandern bei „Prüfen, ohne KI“ mit.
+- Ob die sechs falschen Verdachtsfälle damit verschwinden, zeigt erst ein echter Lauf mit deiner lokalen KI.

@@ -8,6 +8,7 @@ Ein Bereich ist ein Modul wie traits.py oder civics.py und wird nur in sweep.ARE
   build(ix, index, game_root) -> World
   sure(world) -> [Finding]                 was sich ohne KI finden lässt. Finding.level sagt, ob es sicher ist oder nur ein Verdacht
   tell(world, item)  ein Eintrag als Text für die KI. Ändert er sich, wird der Eintrag neu geprüft
+  more(world, item)  freiwillig: was andere Dateien mit dem Eintrag machen, auch für die KI. Ändert es sich, kommt nur ein offener Verdacht noch einmal dran
   excused(world, item, Kennbuchstabe)      Behauptung der KI, die nachweislich nicht stimmt
 Sind CHECKS leer, gibt es in diesem Bereich nichts für die lokale KI. SKIPPED sagt, was World.skipped hier zählt.
 """

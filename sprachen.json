@@ -11294,5 +11294,21 @@
  "anhängen": {
   "en": "append",
   "fi": "liitä"
+ },
+ "Doppelter Wert": {
+  "en": "Duplicate value",
+  "fi": "Kaksinkertainen arvo"
+ },
+ "Falsche Vorstufe": {
+  "en": "Wrong previous tier",
+  "fi": "Väärä edeltävä taso"
+ },
+ "In {} steht {} mehrmals, mit verschiedenen Werten: {}": {
+  "en": "{} contains {} more than once, with different values: {}",
+  "fi": "Lohkossa {} on {} useammin kuin kerran, eri arvoilla: {}"
+ },
+ "replace_traits nennt {}, die Stufe davor heißt aber {}. Beim Aufstieg bliebe sie stehen": {
+  "en": "replace_traits names {}, but the tier before is {}. It would stay when levelling up",
+  "fi": "replace_traits nimeää {}, mutta edeltävä taso on {}. Se jäisi jäljelle tason noustessa"
  }
 }

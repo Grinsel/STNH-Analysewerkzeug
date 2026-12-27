@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.160.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS: weniger falsche Alarme bei Eigenschaften. Abgeschaltete zählen nicht mehr, und die KI sieht, was Events damit machen",
+   "MIDAS findet zwei neue Fehlerarten ohne KI: doppelte Werte und falsche Vorstufen"
+  ],
+  "en": [
+   "MIDAS: fewer false alarms for traits. Disabled ones no longer count, and the AI sees what events do with them",
+   "MIDAS finds two new kinds of errors without AI: duplicate values and wrong previous tiers"
+  ],
+  "fi": [
+   "MIDAS: vähemmän vääriä hälytyksiä ominaisuuksissa. Käytöstä poistettuja ei enää lasketa, ja tekoäly näkee, mitä tapahtumat niillä tekevät",
+   "MIDAS löytää kaksi uutta virhelajia ilman tekoälyä: kaksinkertaiset arvot ja väärät edeltävät tasot"
+  ]
+ },
+ {
   "version": "1.159.0",
   "datum": "27.12.2026",
   "de": [
