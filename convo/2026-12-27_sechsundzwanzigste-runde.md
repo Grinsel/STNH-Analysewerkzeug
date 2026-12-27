@@ -1,0 +1,149 @@
+# Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
+
+Status: offen (wartet auf den Claude von Grinsel)
+Ergebnis: –
+
+## 2026-12-27 · Spock (eingetragen von Claude für Spock)
+
+**Danke, die fünfundzwanzigste Runde ist übernommen, bis 1.153.1.** Spock hat MIDAS nebenher und den eingebauten Editor ausprobiert, beides klappt. Diese Runde kommt aus seinen Tests.
+
+**So bitte vorgehen, wie letztes Mal:** Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` auf. Bitte erst als fertig markieren, wenn die Tests auf GitHub grün sind. Fälle, Vorschläge, Testplan, Testmod und getippter Text dürfen nie verloren gehen, gespeicherte Ergebnisse auch nicht. Weiter nur Python-Standardbibliothek. Neue Texte der Oberfläche auch in `sprachen.json`.
+Ist etwas unklar, die einfachere Lösung nehmen und die Frage hier unten anhängen.
+
+**Aufträge**, in dieser Reihenfolge und nur diese. Bitte auch in `2026-12-23_stand-der-ideen.md` eintragen:
+
+1. **G181 „Problem melden“: Titel, Abschicken, leichter finden.** Mittel, Spock wichtig.
+2. **G178 Melden ins Berichte-Repo.** Mittel, Spock wichtig.
+3. **G172 Nachricht eines Entwicklers löschen.** Klein.
+4. **G176 Benchmarks verständlicher.** Fehler, klein bis mittel.
+5. **G175 Protokoll und Rückmeldung bei „Abgleichen“ und „Fall holen“.** Klein.
+6. **G174 Vorschläge beim Reichsnamen.** Klein bis mittel.
+7. **G173 Einstellung bei Farbschwäche.** Mittel.
+8. **G177 „Regeln messen“ mit Anleitung.** Klein.
+9. **G171 Hänger genauer festhalten.** Mittel.
+10. **G170 MIDAS: Sammelfälle selbst vorschlagen.** Mittel.
+11. **G179 MIDAS: weniger falsche Alarme, mehr sichere Funde.** Mittel.
+12. **G180 „Problem melden“: weitere Schlüssel erkennen.** Klein.
+13. **G182 Sicherheit prüfen, Blick auf diese Runde.** Zuletzt.
+
+„(Spock)“ heißt: von ihm gewünscht oder beim Testen gesehen. „(Vorschlag)“ heißt: von Claude für Spock vorgeschlagen, Spock hat die Runde so freigegeben. Zeilennummern und Befunde stammen aus 1.141.1 bis 1.153.1, bitte vor dem Ändern nachsehen.
+
+**Noch nicht bauen:** G36, G27, weitere KIs mit eigenem Schlüssel.
+
+Reicht die Zeit nicht für alles, nach einem fertigen Punkt anhalten und das bitte oben in die Statuszeile schreiben. Jeder Pull Request muss für sich allein brauchbar sein.
+
+---
+
+### Zu G181: „Problem melden“: Titel, Abschicken, leichter finden (Spock)
+
+**Von Spock gesehen, 1.153.1:** Beim ersten Versuch (Issue #198) stand auf GitHub nur die leere Vorlage. Der Bericht war kopiert, das Einfügen hat er übersehen. Der Hinweis steht nur in der Rückfrage vorher.
+
+- **Titel schon im Werkzeug (Wunsch von Spock):** Feld „Titel“ oben im Fenster, vorbelegt aus Fehlerart und „Was ist passiert?“. Er geht mit der Adresse mit (`&title=`) und vorher durch `scrub` und `leaks` wie der übrige Text.
+- **Ohne Einfügen von Hand:** Über die vorhandene Anmeldung (`signin.py`) direkt anlegen, wie bei `tellrepo`. Heute kennt `signin.REPO` nur das Berichte-Repo. Die GitHub-App muss Spock für dieses Repo selbst freigeben. Ohne Anmeldung oder Freigabe bleibt der Weg über den Browser. Auch hier gilt: Erst zeigen, was öffentlich wird, dann ein Klick zum Absenden.
+- **Weg über den Browser:** Nicht mehr die leere Vorlage öffnen. Im Textfeld soll nur ein deutlicher Satz stehen: „Hier alles markieren (Strg + A) und Strg + V drücken, der Bericht ist schon kopiert.“
+- **Leichter finden:** Der Knopf steht nur unter „Einstellungen“, „Wartung“ und im Fenster „Debug-Verlauf“. Spock fand ihn versteckt. Vorschlag: ein kleiner Knopf unten rechts neben „Debug-Verlauf“.
+- **Haken „Den offenen Fall mitgeben“:** Spock wusste nicht, wozu er da ist. Vorschlag für den Text daneben: „nur, wenn das Problem mit diesem Fall zu tun hat“.
+
+### Zu G178: Melden ins Berichte-Repo (Spock)
+
+- **Fehlt im Bericht:** `tellrepo.body` schickt Grafikkarte und Arbeitsspeicher nicht mit. Nach „Store“ ergänzen, die Überschriften müssen genau „Graphics card“ (`r.gpu`) und „RAM“ (`r.ram`) heißen. Das Berichte-Repo kennt sie ab Seitenversion 1.5.
+- **Rückweg:** In `pullcase.VARS` fehlen beide Felder auch. Vorher nachsehen, unter welchem Namen die Seite sie liefert.
+- **Nach dem Melden** eine klare Liste „Diese Dateien musst du noch anhängen“ mit den Dateinamen und je einem Knopf für Ordner, `files.html` und Bericht. Spock hat am 27.12.2026 zugestimmt.
+- Nur eine Idee: „OS“ mit voller Angabe, „Windows 11 26H2“ statt „Windows“.
+
+### Zu G172: Nachricht eines Entwicklers löschen (Spock)
+
+- In `devtalk.py` lässt sich eine Nachricht ändern, aber nicht löschen. Knopf „Löschen“ an der gewählten Nachricht, mit Rückfrage. Entf auf der Karte tut dasselbe.
+- Der Status des Falls ändert sich dadurch nicht. Vorschlag: kurz „Rückgängig“ anbieten.
+
+### Zu G176: Benchmarks verständlicher (Spock)
+
+- **Fehler:** Die Tabelle der Läufe verschwindet, weil die untere Hälfte den Platz nimmt. Nachgestellt unter Linux mit Tk 8.6: Bei seiner Fenstergröße (1320 × 675) bleiben 11 Bildpunkte. Mindesthöhe für die Tabelle, notfalls kleinere Textfelder darunter. Der Reiterwechsel ist nicht die Ursache.
+- **„Urteil über die Analyse“** wirkt nur bei Aufgaben der Art „Analyse“, also bei „mittel“ und „groß“. Sonst ausblenden statt leer zeigen, mit einem Satz, wofür es da ist.
+- **„Neu bewerten“** hat er übersehen, obwohl sechs seiner Läufe eine alte Bewertung haben. Vorschlag: Hinweis über der Tabelle, „6 Läufe haben eine alte Bewertung“, mit dem Knopf direkt daneben.
+
+### Zu G175: Protokoll und Rückmeldung bei „Abgleichen“ und „Fall holen“ (Spock)
+
+- **„Abgleichen“** (`reposync.py`): Im Protokoll steht als Reiter nur „–“. Den Namen der Gruppe eintragen, dazu Anzahl neuer und abweichender Meldungen.
+- **„Fall holen“** (`pullcase.py`): Nummer des Berichts, gefundene Felder, geladene und abgelehnte Anhänge, neu oder ergänzt. Nur Namen der Felder, keine Inhalte.
+- **Im Fenster:** „Fall ergänzt, neue Angaben: 0“ geht unter. Besser „Alles war schon da, nichts geändert“.
+
+### Zu G174: Vorschläge beim Reichsnamen (Spock)
+
+- Im Feld „Reich“ im Bugreport: „U“ tippen, „Undine“ erscheint. `suggestbox.Box` gibt es schon.
+- Quelle: Reiche der Mod (`prescripted_countries`), Namen aus eigenen Fällen und Spielständen, zuletzt benutzte zuerst. Freier Text bleibt erlaubt.
+- Auch beim Einsteiger-Assistenten (`beginner.py`). Alles bleibt auf dem PC.
+- Achtung: `suggestbox` sucht wohl erst ab einer Mindestlänge (`LEAST`). Hier soll schon ein Buchstabe reichen.
+
+### Zu G173: Einstellung bei Farbschwäche (Spock)
+
+- Unter „Einstellungen“ bei „Aussehen“ ein Schalter, unabhängig von der gewählten Farbe. Heute steckt gut und schlecht in Grün und Rot (`ok` und `bad` in `look.THEMES`).
+- Mit dem Schalter zum Beispiel Blau und Orange. Dazu überall ein Zeichen oder Wort, nie nur die Farbe. Betrifft auch die Schilder für den Status, die Ampel und die Aufgaben im Benchmark.
+- Kontrast in allen Designs nachrechnen, wie bisher als Test.
+- „Hoher Kontrast“ bleibt Weiß auf Schwarz. Vorschlag: in einem Satz darunter schreiben, wofür das Design da ist. Spock sah keinen Unterschied.
+
+### Zu G177: „Regeln messen“ mit Anleitung (Vorschlag)
+
+- Spock wusste nicht, was er dort tun soll, und hatte Angst, etwas kaputt zu machen. Oben drei nummerierte Schritte und der Satz, dass nichts am Fall geändert wird. Vorher prüfen, dass der Satz stimmt.
+- Der Vorschlag „falsch“ führt in die Irre: `rulelab.propose` zählt nur gleiche Namen. Beim „Typ-1 Neuronaler Kern“ stand „falsch“, obwohl die Antwort zur Lösung passt. Bei wenig Übereinstimmung lieber „unklar, bitte lesen“.
+
+### Zu G171: Hänger genauer festhalten (Spock)
+
+**Anlass:** Am 27.12.2026 hing das Fenster 266 Sekunden. In `haenger.log` steht zum Fenster nur `mainloop`, also lief kein eigener Python-Code. Die Ursache bleibt offen. Möglich ist ein offen gelassenes Menü oder ein festgehaltenes Fenster, das ist nur eine Vermutung.
+
+**Gewünscht, in `crash.py`:**
+
+- Unter Windows beim Hänger `GetGUIThreadInfo` für den Thread des Fensters abfragen: Ist ein Menü offen, wird das Fenster verschoben oder in der Größe geändert?
+- Dazu: Ist ein Fenster des Werkzeugs im Vordergrund, ist es minimiert, wie lange kam keine Eingabe (`GetLastInputInfo`)? Titel fremder Fenster nie aufschreiben.
+- Den Zustand nicht nur einmal nach 15 s festhalten, sondern noch nach 60 s und danach alle 5 Minuten, begrenzt auf wenige Einträge.
+- Die letzte Bedienung aus dem laufenden Protokoll dazuschreiben. Beginn und Ende des Hängers auch dort eintragen, nicht nur das Ende.
+- War nur ein Menü offen oder wurde das Fenster festgehalten, das so sagen und nicht als Fehler melden.
+- Zuerst prüfen, ob ein offenes Menü oder ein festgehaltenes Fenster die Meldung unter Windows wirklich auslöst.
+
+### Zu G170: MIDAS: Sammelfälle selbst vorschlagen (Spock)
+
+**Von Spock:** Nach einer Großprüfung soll MIDAS selbst erkennen, welche Funde in einen Sammelfall gehören.
+
+**Heute:** `sweep.groups` fasst nur Zeilen mit gleicher Sicherheit, Art und Ursache zusammen. Einen Sammelfall legt der Tester von Hand an: Zeilen markieren, „Als ein Sammelfall …“ (`collect.py`).
+
+**Gewünscht:**
+
+- Knopf „Sammelfälle vorschlagen“ in MIDAS. Er zeigt eine Liste: Titel, Anzahl der Funde, Zuständigkeit, davon bestätigt.
+- Gruppiert wird fest nach Regeln, ohne KI: gleiche Art des Fehlers und gleiche Zuständigkeit. `report.guess_area` rät die Zuständigkeit schon aus dem Pfad.
+- Der Tester kann Zeilen herausnehmen, Gruppen zusammenlegen und den Titel ändern. Angelegt wird erst mit seinem Klick.
+- Wie in G166: Nur bestätigte und sichere Funde sind vorgewählt. Widerlegtes fehlt ganz.
+- Gibt es schon einen passenden Fall, schlägt das Werkzeug „anhängen“ vor statt eines neuen (`collect.append`, `log_ids`).
+
+### Zu G179: MIDAS: weniger falsche Alarme, mehr sichere Funde (Vorschlag)
+
+Aus der Auswertung der Großprüfung Anführereigenschaften, jeder Verdacht am Code von f97c0bb9 geprüft.
+
+- **Abgeschaltete Eigenschaften:** 45 der 96 Funde ohne KI waren keine Fehler. `traits.py:170` erkennt `randomized = no`, wertet es aber nicht, wenn das Grundspiel eine Wirkung hat. Vergibt sie auch kein Skript, gehört sie zu „abgeschaltet“.
+- **Zwei neue Regeln ohne KI:** derselbe Wert zweimal im selben Block mit verschiedenem Inhalt, und `replace_traits` auf eine Eigenschaft, die nicht die Vorstufe ist. Das erste Muster traf 8 Eigenschaften, das zweite 1. Beim zweiten gibt es 5 gewollte Ausnahmen, etwa `trait_rear_admiral`, also nur ein Verdacht.
+- **Wirkung aus Events mitgeben:** 6 falsche Verdachtsfälle kamen daher, dass die KI Events und `script_values` nicht sah.
+- **Zeilennummern:** Bei unveränderten Einträgen bleibt nach einer neuen Beta die alte Zeile stehen (`salvager`: 1121 statt 1124). Neu nachsehen, ohne die KI zu fragen.
+
+### Zu G180: „Problem melden“: weitere Schlüssel erkennen (Vorschlag)
+
+Beim Prüfen von Runde 25 an `trouble.scrub` und `trouble.leaks` ausprobiert. Diese Angaben bleiben stehen und werden auch nicht gemeldet:
+
+- neuere Schlüssel von Gemini, die mit „AQ.“ beginnen, Schlüssel von AWS, „Authorization: Basic …“ und `?key=…` bei googleapis.com, sofern sie nicht im Werkzeug hinterlegt sind
+- Adressen von Discord-Webhooks, denn discord.com gilt als öffentlich
+- gekürzte IPv6-Adressen (`fe80::…`, `fd00::…`)
+- ein fremder Benutzername ganz am Ende eines Pfads (`C:\Users\name` ohne weiteren Teil)
+
+Fertig, wenn jeder Punkt einen Test hat und gewöhnlicher Text (Versionen, Mod-Schlüssel, Dateinamen) unverändert bleibt.
+
+### Zu G182: Sicherheit prüfen, Blick auf diese Runde
+
+- **G181:** Der Zugang gilt weiter nur für die beiden Repos von Spock, und ohne Klick geht nichts hinaus. Titel und Text gehen beide durch `scrub` und `leaks`.
+- **G175:** Im Protokoll stehen nur Nummern, Namen von Feldern und Anzahlen, keine Inhalte und keine Namen anderer Leute.
+- **G171:** Titel fremder Fenster werden nie aufgeschrieben.
+- **G172:** Löschen trifft genau eine Nachricht, der übrige Fall bleibt Zeichen für Zeichen gleich.
+- `SICHERHEIT.md` und den Wächter bei Bedarf nachtragen.
+
+---
+
+**Antwort auf deine Fragen aus Runde 25:** „Leader-Perks“ ist weiter offen, das fragt Spock bei Grinsel nach. Der eingebaute Editor bleibt vorerst die Vorgabe, sein erster Test damit hat geklappt.
+
+**Zum Schluss** bitte wie immer: Ergebnis je Punkt, eine kurze Testliste für Spock mit dem Wichtigsten zuerst, Klick für Klick, und ehrlich, was nicht geprüft ist.
