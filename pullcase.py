@@ -373,4 +373,4 @@ class Window(tk.Toplevel):
             self.destroy()
         app.open_case_file(f)
         app.sync_files()
-        app.var_info.set("Alles war schon da, nichts geändert." if nothing else (f"Fall ergänzt, neue Angaben: {len(n)}." if c else "Fall aus dem Berichte-Repo angelegt und geöffnet.") + (f" Nicht geladen: {', '.join(failed)}" if failed else ""))
+        app.var_info.set("Alles war schon da, nichts geändert." if nothing else (f"Fall ergänzt, neue Angaben: {len(n)}." if c else "Fall aus dem Berichte-Repo angelegt und geöffnet.") + (f" Anhänge, die sich nicht laden ließen: {len(failed)}. Sie stehen noch am Bericht." if failed else ""))      # Dateinamen von anderen kämen sonst ins Protokoll

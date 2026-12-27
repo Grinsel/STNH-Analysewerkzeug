@@ -1,7 +1,7 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel)
-Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173) 1.157.1 (G177) 1.158.0 (G171) 1.159.0 (G170) 1.160.0 (G179) 1.160.1 (G180)
+Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173) 1.157.1 (G177) 1.158.0 (G171) 1.159.0 (G170) 1.160.0 (G179) 1.160.1 (G180) 1.160.2 (G182)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -236,3 +236,38 @@ Nachgerechnet an der Mod, die auf Grinsels PC installiert ist. Sie kann etwas ä
 - Alle vier Punkte werden herausgenommen und beim letzten Blick gemeldet: Schlüssel mit „AQ.“, von AWS, „Authorization: Basic“ und `?key=…`, Webhooks von Discord, gekürzte IPv6-Adressen, ein Benutzername ganz am Ende eines Pfads. Dazu ähnliche Angaben in Adressen wie `token=` und `secret=`.
 - Jeder Punkt hat einen Test. Ein zweiter prüft, dass gewöhnlicher Text stehen bleibt: Versionen, Mod-Schlüssel, Dateinamen, „Basic information“, `a::b`.
 - Auch gegen eigens gebaute lange Texte gemessen, nichts davon wird langsam.
+
+### G182 Sicherheit, Blick auf diese Runde (1.160.2)
+
+- **G181:** Der Zugang gilt nur für deine beiden Repos, andere Adressen lehnt das Werkzeug ab. Titel und Text gehen durch `scrub` und `leaks`, und vor dem Absenden steht der genaue Titel in der Rückfrage. Ein Test prüft, dass ohne Ja nichts hinausgeht.
+- **G175, gefunden und behoben:** Wer im Fenster „Abgleichen“ eine Zeile markierte, schrieb Titel und Namen des Melders ins Protokoll. Dort steht jetzt nur die Nummer. Auch Dateinamen nicht geladener Anhänge fehlen jetzt. Beides stand nur auf dem eigenen PC und ging in keinen Bericht ein.
+- **G171:** `winstate.py` fragt Windows gar nicht erst nach Titel oder Programm eines fremden Fensters, ein Test passt darauf auf.
+- **G172:** Ein Test vergleicht den ganzen Fall vor und nach dem Löschen.
+- `SICHERHEIT.md` und der Wächter sind nachgetragen.
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **GitHub-App freigeben (G181):** GitHub → deine App → Repository access → `STNH-Analysewerkzeug` dazunehmen, Recht „Issues: Read and write“. Dann im Werkzeug unten rechts „🛠 Problem melden“, „Bei GitHub anmelden“, etwas eintippen, „🌐 Auf GitHub melden …“. In der Rückfrage muss dein Titel stehen. Danach öffnet sich der Bericht.
+2. **Dasselbe ohne Anmeldung:** „Abmelden“, noch einmal melden. Im Browser stehen Titel und ein Satz, Strg + A, Strg + V.
+3. **Benchmarks (G176):** Fenster so niedrig ziehen wie bei deinem Fund. Die Tabelle der Läufe muss zu sehen bleiben. Darüber steht „6 Läufe haben eine alte Bewertung.“, daneben „↻ Neu bewerten“.
+4. **Farbschwäche (G173):** ⚙ Einstellungen, Aussehen, Haken setzen, durch „Meldungen“, Ampel und Benchmarks gehen. Reicht der Unterschied?
+5. **MIDAS, Anführereigenschaften (G179, G170):** „▶ Prüfen, ohne KI“. Oben steht die Zahl der abgeschalteten. Dann „💡 Sammelfälle vorschlagen …“, einen Fund herausnehmen, „Markierte anlegen“.
+6. **Melden ins Berichte-Repo (G178):** einen Fall mit Spielstand melden. Danach steht dort „Diese Dateien musst du noch anhängen“ mit drei Knöpfen.
+7. **Reich (G174):** im Bugreport ins leere Feld klicken, dann „U“ tippen.
+8. **Nachricht löschen (G172):** 💬 Entwickler …, „🗑 Löschen“, dann „↶ Rückgängig“.
+9. **Fall holen (G175)** mit einem Bericht, den du schon hast: „Alles war schon da, nichts geändert.“
+10. **Regeln messen (G177):** Sind die drei Schritte verständlich?
+
+### Nicht geprüft
+
+- Kein echter Bericht ging an GitHub, weder direkt noch über den Browser. Die Freigabe der App kann nur Spock testen.
+- Keine echte Anfrage an eine KI. Ob die falschen Verdachtsfälle aus G179 weniger werden, zeigt erst ein Lauf mit deiner lokalen KI.
+- Das Aussehen hat niemand auf einem echten Bildschirm angesehen. Die Farben sind nachgerechnet, nicht von jemandem mit Farbschwäche beurteilt.
+- Der Hänger vom 27.12. ließ sich nicht nachstellen.
+- Die MIDAS-Zahlen stammen von der Mod auf Grinsels PC, nicht von f97c0bb9.
+
+### Fragen
+
+- **An Spock, zu G181:** Über den Browser fehlt jetzt das Label „bug“. Stört dich das?
+- **An Spock, zu G170:** Soll ein Vorschlag auch Funde aus mehreren Bereichen zusammenfassen dürfen, zum Beispiel alle fehlenden Texte?
+- **An Grinsel, zu G164:** „Leader-Perks“ ist weiter offen.

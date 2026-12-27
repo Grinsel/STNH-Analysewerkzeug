@@ -257,6 +257,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G170 | MIDAS: Sammelfälle selbst vorschlagen | 1.159.0 |
 | G179 | MIDAS: weniger falsche Alarme, mehr sichere Funde | 1.160.0 |
 | G180 | „Problem melden“: weitere Schlüssel erkennen | 1.160.1 |
+| G182 | Sicherheit geprüft, Blick auf Runde 26 | 1.160.2 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

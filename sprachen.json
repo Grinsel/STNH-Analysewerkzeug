@@ -7883,14 +7883,6 @@
   "en": "Case from the reports repo created and opened.",
   "fi": "Raporttivaraston tapaus luotu ja avattu."
  },
- "Fall ergänzt, neue Angaben: {}. Nicht geladen: {}": {
-  "en": "Case completed, new details: {}. Not loaded: {}",
-  "fi": "Tapaus täydennetty, uusia tietoja: {}. Ei ladattu: {}"
- },
- "Fall aus dem Berichte-Repo angelegt und geöffnet. Nicht geladen: {}": {
-  "en": "Case from the reports repo created and opened. Not loaded: {}",
-  "fi": "Raporttivaraston tapaus luotu ja avattu. Ei ladattu: {}"
- },
  "Verlauf mit dem Entwickler": {
   "en": "History with the developer",
   "fi": "Keskustelu kehittäjän kanssa"
@@ -11310,5 +11302,13 @@
  "replace_traits nennt {}, die Stufe davor heißt aber {}. Beim Aufstieg bliebe sie stehen": {
   "en": "replace_traits names {}, but the tier before is {}. It would stay when levelling up",
   "fi": "replace_traits nimeää {}, mutta edeltävä taso on {}. Se jäisi jäljelle tason noustessa"
+ },
+ "Fall ergänzt, neue Angaben: {}. Anhänge, die sich nicht laden ließen: {}. Sie stehen noch am Bericht.": {
+  "en": "Case extended, new details: {}. Attachments that could not be loaded: {}. They are still at the report.",
+  "fi": "Tapausta täydennetty, uusia tietoja: {}. Liitteitä, joita ei voitu ladata: {}. Ne ovat yhä raportissa."
+ },
+ "Fall aus dem Berichte-Repo angelegt und geöffnet. Anhänge, die sich nicht laden ließen: {}. Sie stehen noch am Bericht.": {
+  "en": "Case from the report repo created and opened. Attachments that could not be loaded: {}. They are still at the report.",
+  "fi": "Tapaus luotu raporttireposta ja avattu. Liitteitä, joita ei voitu ladata: {}. Ne ovat yhä raportissa."
  }
 }

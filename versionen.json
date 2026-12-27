@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.160.2",
+  "datum": "27.12.2026",
+  "de": [
+   "Sicherheit: Alles Neue dieser Runde geprüft. Namen von Meldern und Dateinamen aus dem Berichte-Repo stehen nicht mehr im Protokoll"
+  ],
+  "en": [
+   "Security: everything new in this round was checked. Names of reporters and file names from the report repo are no longer in the log"
+  ],
+  "fi": [
+   "Turvallisuus: kaikki tämän kierroksen uusi tarkistettiin. Ilmoittajien nimet ja raporttirepon tiedostonimet eivät enää ole lokissa"
+  ]
+ },
+ {
   "version": "1.160.1",
   "datum": "27.12.2026",
   "de": [

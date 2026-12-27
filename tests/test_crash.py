@@ -175,6 +175,12 @@ class Crash(unittest.TestCase):
         self.assertIn("das Fenster wird festgehalten", notes[0])
         self.assertEqual((text.count("=== "), len(seen)), (1, 1))
 
+    def test_never_the_title_of_another_window(self):
+        """Weder Titel noch Programm: Danach darf winstate.py gar nicht erst fragen."""
+        code = (ROOT / "winstate.py").read_text(encoding="utf-8")
+        for name in ("GetWindowText", "GetClassName", "ModuleFileName", "ProcessImageName", "SendMessage"):
+            self.assertNotIn(name, code)
+
     @unittest.skipUnless(sys.platform == "win32", "nur Windows")
     def test_what_windows_says_about_this_process(self):
         got = winstate.look(threading.get_native_id())

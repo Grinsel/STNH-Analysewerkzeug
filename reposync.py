@@ -265,6 +265,7 @@ class Window(tk.Toplevel):
         self.lbl_rest.pack(side="left", fill="x", expand=True, padx=8)
         self.only = app._tree(self.pages[2], (("title", "Titel", 380, True), ("status", "Status", 165, False), ("day", "Angelegt", 95, False), ("like", "Vielleicht dasselbe wie", 300, True)), name="repo-only", picks=("status",), count=True)
         for t in (self.new, self.differs, self.only):
+            t.log_ids = True                                 # Titel und Namen der Melder bleiben aus dem Protokoll
             t.bind("<<TreeviewSelect>>", lambda e: self.look())
         self.only.bind("<Double-1>", lambda e: self.only.identify_row(e.y) and self.open_case())
         self.bind("<Escape>", lambda e: self.destroy())

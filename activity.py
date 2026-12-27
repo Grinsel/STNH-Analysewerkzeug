@@ -144,9 +144,9 @@ def _where(w) -> str:
 
 
 def _rows(tree: ttk.Treeview, ids) -> str:
-    """Markierte Zeilen. Titel von Fällen sind getippter Text, dort steht die Fall-ID."""
+    """Markierte Zeilen. Titel von Fällen sind getippter Text, dort steht die Fall-ID. log_ids an der Tabelle: Auch hier nur die Kennung, der Rest stammt von anderen."""
     def row(i):
-        if CASE.match(i) or str(tree["columns"][0]) == "title":
+        if CASE.match(i) or str(tree["columns"][0]) == "title" or getattr(tree, "log_ids", False):
             return i
         return " | ".join(str(v) for v in [tree.item(i, "text"), *tree.item(i, "values")] if v not in ("", None))[:90]
     return f"{len(ids)} markiert" + (": " + "; ".join(row(i) for i in ids[:5]) + (" …" if len(ids) > 5 else "") if ids else "")
