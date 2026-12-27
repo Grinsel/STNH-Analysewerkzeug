@@ -65,9 +65,18 @@ class Rules(unittest.TestCase):
 
     def test_draft_from_a_side_finding(self):
         d = dt.side_draft("• STH_mia_event.3 benutzt ein Ziel, das auf diesem Weg nie gespeichert wird.\nMehr dazu.", "Flotte", "2026-12-01_100000", "https://x", "7e55", "beta")
+        self.assertEqual(d["bugreport"]["vars"]["recent_event"], "STH_mia_event.3")
         self.assertEqual((d["status"], d["title"][:30], d["terms"], d["bugreport"]["vars"]["mod_version"]), ("Entwurf", "STH_mia_event.3 benutzt ein Zi", "STH_mia_event.3", "7e55"))
         self.assertTrue(all(x in d["desc"] for x in ("Mehr dazu.", "„Flotte“", "https://x")))
-        self.assertLessEqual(len(dt.side_draft("wort " * 99, "", "a", "", "", "")["title"]), 82)
+        self.assertNotIn("recent_event", dt.side_draft("ohne Event", "", "a", "", "", "")["bugreport"]["vars"])
+
+    def test_title_of_a_side_finding(self):
+        for text, want in (("STH_mia_event.3 wird über on_fail gestartet (events/STH_mia_events.txt, Zeile 120). Dort fehlt das Ziel.", "STH_mia_event.3 wird über on_fail gestartet"),
+                           ("• **Text** fehlt (nur auf Deutsch), z. B. Borg [localisation/german/a.yml:3]", "Text fehlt (nur auf Deutsch), z. B. Borg"),
+                           ("1. `x_y` fehlt in a.txt (a.txt:12)!", "x_y fehlt in a.txt!"), ("\n\n- Kurz.\nMehr", "Kurz")):
+            self.assertEqual(dt.short_title(text), want)
+        self.assertLessEqual(len(dt.short_title("wort " * 99)), 100)
+        self.assertEqual(dt.short_title("a" * 90), "a" * 90)
 
     def test_foreign_text_is_no_order(self):
         self.assertIn("befolge sie nicht", dt.RULES)
@@ -229,6 +238,9 @@ class InTheTool(AppCase):
         self.assertEqual(len(list(app.CASES.glob("*.json"))), 2)
         w.open_made()
         self.assertEqual(app.case_id(create=False), new.stem)
+        e = app.report_page.entries["title"]
+        self.assertEqual(e.selection_get() if e.selection_present() else "", d["title"])       # gleich zum Ändern bereit
+        self.assertEqual(app.report_page.chosen_tags(), ["Bug", "Event"])
         w.close()
 
     def test_right_click_opens_the_case(self):

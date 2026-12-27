@@ -72,8 +72,8 @@ def suggest(known: list[str], kind: str = "", files=(), event: str = "", what: s
     want += [t for t in topics(files=paths(cause)) if t not in want]
     first = lambda s: re.split(r"[\s(/&]", s.casefold())[0]
     out = []
-    for w in ["Bug", *(want or ["To be Categorized"])]:
-        real = next((k for k in known if k.casefold() == w.casefold()), None) or next((k for k in known if first(k) == first(w) and first(w) != "to"), None)
+    for w in ["Bug", *want]:                                 # kein Thema erkannt: nur „Bug“. „To be Categorized“ wählt man bei Bedarf von Hand
+        real = next((k for k in known if k.casefold() == w.casefold()), None) or next((k for k in known if first(k) == first(w)), None)
         if real and real not in out:
             out.append(real)
     return out[:MOST - 1]

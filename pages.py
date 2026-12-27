@@ -452,6 +452,13 @@ class ReportPage(stepkeys.StepKeys):
         return self.vars["game_mode"].get() == "multi"
 
     # ---------- Hilfen ----------
+    def edit_title(self):
+        """Eingabe in den Titel, alles markiert: Tippen ersetzt ihn, die Pfeiltasten ändern ihn."""
+        e = self.entries["title"]
+        e.focus_set()
+        e.selection_range(0, "end")
+        e.icursor("end")
+
     @staticmethod
     def _placeholder(w, var: tk.StringVar, text: str):
         """Grauer Hinweistext im leeren Feld – verschwindet beim Hineinklicken, wird nie Teil des Werts."""

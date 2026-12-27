@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -261,3 +261,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - „Fertig“ und die Eingabetaste übernehmen, was angekreuzt ist. Esc und das X schließen nur.
 - Bei mehreren markierten Fällen ändert „Fertig“ allein nichts. „Vorschlag nehmen“ gibt dort jedem Fall ohne Tags seinen eigenen. Wer schon Tags hat, bleibt ganz, wie er ist.
 - Ein einzelner markierter Fall ohne Tags zeigt in „Meldungen“ jetzt auch gleich seinen Vorschlag.
+
+**G131 · Besserer Titel, 1.119.2**
+
+- Titel ist der erste Satz, höchstens 100 Zeichen, ohne Klammern mit Dateien. Dein Beispiel endet jetzt bei „… wird über on_fail gestartet“. Der volle Text steht weiter in der Beschreibung.
+- Nach „↗ Fall öffnen“ steht die Eingabe im Titel, alles markiert.
+- Die erste Event-ID im Text wird „Letztes Event“.
+- „To be Categorized“ kommt nur noch von Hand. In alten Fällen, in denen es schon gewählt ist, bleibt es.

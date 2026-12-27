@@ -18,7 +18,7 @@ LINK = "https://discord.com/channels/1/2/3"
 class Suggesting(unittest.TestCase):
     def test_only_from_what_is_in_the_case(self):
         ask = lambda *a, **k: tags.suggest(list(tags.DEFAULT), *a, **k)
-        for got, want in ((ask(), ["Bug", "To be Categorized"]), (ask("crash"), ["Bug", "Crash"]), (ask("text", ["events/a.txt"]), ["Bug", "Localization (Text)", "Event"]), (ask(event="STH_x.1"), ["Bug", "Event"]),
+        for got, want in ((ask(), ["Bug"]), (ask("crash"), ["Bug", "Crash"]), (ask("text", ["events/a.txt"]), ["Bug", "Localization (Text)", "Event"]), (ask(event="STH_x.1"), ["Bug", "Event"]),
                           (ask(files=["interface/a.gui"]), ["Bug", "UI (Interface)"]), (ask(files=["common/pop_jobs/a.txt"]), ["Bug", "Economy"]), (ask(files=["common\\solar_system_initializers\\a.txt"]), ["Bug", "Generation (Map)"]),
                           (ask(files=["gfx/models/a.mesh"]), ["Bug", "3D (Models)"]), (ask(files=["gfx/interface/icons/a.dds"]), ["Bug", "2D (Icons)"]), (ask(what="localisation/german/x.yml"), ["Bug", "Localization (Text)"])):
             self.assertEqual(got, want)
@@ -28,8 +28,8 @@ class Suggesting(unittest.TestCase):
     def test_files_named_in_the_report(self):
         ask = lambda *a, **k: tags.suggest(list(tags.DEFAULT), *a, **k)[1:]
         for what, want in (("events/a.txt, line 3", "Event"), ("map/setup_scenarios/a.txt", "Generation (Map)"), ("siehe common\\buildings\\a.txt.", "Economy"), ("interface/a.gui, line 9", "UI (Interface)"),
-                           ("gfx/interface/icons/a.dds", "2D (Icons)"), ("gfx/models/a.mesh", "3D (Models)"), ("Borg-Ende", "To be Categorized"), ("mein_events/a.txt", "To be Categorized")):
-            self.assertEqual((ask(what=what), ask(cause=what)), ([want], [want]), what)
+                           ("gfx/interface/icons/a.dds", "2D (Icons)"), ("gfx/models/a.mesh", "3D (Models)"), ("Borg-Ende", ""), ("mein_events/a.txt", "")):
+            self.assertEqual((ask(what=what), ask(cause=what)), ([want] * bool(want),) * 2, what)
         self.assertEqual(ask(what="map/a.txt", cause="In events/b.txt, line 4 fehlt der Aufruf."), ["Generation (Map)", "Event"])
         full = ask(what="map/a.txt", cause="localisation/german/a.yml, events/b.txt, interface/c.gui, common/buildings/d.txt")
         self.assertEqual((full[0], len(full)), ("Generation (Map)", 3))                       # „Was / Wo“ fällt nie der Ursache zum Opfer
@@ -104,7 +104,7 @@ class InTheTool(AppCase):
         i = self.case()
         r.var_link.set(LINK)
         r.link_entered()
-        self.assertEqual((self.saved(i)["tags"], r.status), (["Bug", "To be Categorized"], "gemeldet"))
+        self.assertEqual((self.saved(i)["tags"], r.status), (["Bug"], "gemeldet"))
         old = self.case()
         r.set_status("gemeldet")                             # ein älterer Fall ohne Tags bleibt, wie er ist
         r.var_link.set(LINK)

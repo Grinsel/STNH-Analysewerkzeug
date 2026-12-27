@@ -13,11 +13,13 @@ import time
 import tkinter as tk
 from tkinter import messagebox, ttk
 
+import bugsearch
 import caseflow
 import cases as cs
 import flow
 import places
 import report as rp
+import tags
 from lang import tr
 from tips import tip
 
@@ -523,20 +525,32 @@ class Window(tk.Toplevel):
             self.keep()
             self.app.open_case_file(self.made)
             self.app.lift()
+            self.app.report_page.edit_title()
 
     def close(self):
         self.keep()
         self.destroy()
 
 
+TITLE = 100                                      # Zeichen, länger liest im Forum niemand
+SENTENCE = re.compile(r"(?<=\w{3}[.!?])(?<!bzw\.)(?<!ggf\.)(?<!usw\.)(?<!evtl\.)\s+(?=[A-ZÄÖÜ„“\"])")
+FILE = re.compile(r"[\w-]+\.(?:txt|ya?ml|gui|gfx|asset|dds|mesh|csv|log)\b", re.I)
+
+
+def short_title(text: str) -> str:
+    """Der erste Satz, ohne Klammern, in denen nur steht, in welcher Datei es ist."""
+    first = next((x for x in (re.sub(r"^(?:[•*#\s-]|\d+[.)]\s)+", "", line).strip() for line in text.split("\n")) if x), "")
+    first = re.sub(r"\s*[(\[]([^()\[\]]*)[)\]]", lambda m: "" if tags.PATH.search(m[1].replace("\\", "/")) or FILE.search(m[1]) else m[0], first)
+    first = SENTENCE.split(first)[0].replace("**", "").replace("`", "").strip().rstrip(".:;,").strip()
+    return first if len(first) <= TITLE else first[:TITLE - 2].rsplit(" ", 1)[0].rstrip(".:;,") + " …"
+
+
 def side_draft(text: str, title: str, case: str, link: str, version: str, edition: str) -> dict:
     """Entwurf aus einem Nebenbefund, mit Hinweis auf den Fall, in dem er aufgefallen ist."""
-    first = next((x for x in (re.sub(r"^[•\s]+", "", line).strip() for line in text.split("\n")) if x), "")
-    name = first if len(first) <= 80 else first[:80].rsplit(" ", 1)[0] + " …"
-    found = cs.case_names({"desc": text})
+    name, found, events = short_title(text), cs.case_names({"desc": text}), bugsearch.find_event_ids(text)
     return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": name, "status": "Entwurf", "terms": ", ".join(list(found.values())[:5]),
             "desc": f"{text}\n\nNebenbefund aus dem Fall „{title or case}“ ({case})." + (f" Beitrag dazu: {link}" if link else ""),
-            "bugreport": {"edition": edition, "vars": {"title": name, "mod_version": version}, "txt": {}}}
+            "bugreport": {"edition": edition, "vars": {"title": name, "mod_version": version, **({"recent_event": events[0]} if events else {})}, "txt": {}}}
 
 
 def replace_question(app) -> bool:

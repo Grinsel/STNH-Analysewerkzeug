@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.119.2",
+  "datum": "27.12.2026",
+  "de": [
+   "Ein Fall aus einem Nebenbefund bekommt einen besseren Titel und gleich sein Event. „To be Categorized“ wird nicht mehr von selbst vorgeschlagen."
+  ],
+  "en": [
+   "A case made from a side finding gets a better title and its event right away. “To be Categorized” is no longer suggested automatically."
+  ],
+  "fi": [
+   "Sivuhavainnosta tehty tapaus saa paremman otsikon ja heti tapahtumansa. ”To be Categorized” ei enää tule ehdotukseksi itsestään."
+  ]
+ },
+ {
   "version": "1.119.1",
   "datum": "27.12.2026",
   "de": [
