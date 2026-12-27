@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.155.2",
+  "datum": "27.12.2026",
+  "de": [
+   "Benchmarks: Die Tabelle der Läufe bleibt auch in einem niedrigen Fenster zu sehen",
+   "Benchmarks: „Neu bewerten“ steht mit einem Hinweis über der Tabelle, das Urteil von Hand erscheint nur bei Analysen"
+  ],
+  "en": [
+   "Benchmarks: the table of runs stays visible even in a low window",
+   "Benchmarks: “Rate again” is above the table with a note, the verdict by hand appears only for analyses"
+  ],
+  "fi": [
+   "Suorituskykytestit: ajojen taulukko pysyy näkyvissä myös matalassa ikkunassa",
+   "Suorituskykytestit: ”Arvioi uudelleen” on taulukon yläpuolella huomautuksen kera, käsin annettava arvio näkyy vain analyyseissä"
+  ]
+ },
+ {
   "version": "1.155.1",
   "datum": "27.12.2026",
   "de": [

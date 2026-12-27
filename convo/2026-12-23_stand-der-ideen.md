@@ -248,6 +248,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G181 | „Problem melden“: Titel, direkt abschicken, Knopf unten rechts | 1.154.0 |
 | G178 | Melden ins Berichte-Repo: Grafikkarte, Arbeitsspeicher, Liste der fehlenden Dateien | 1.155.0 |
 | G172 | Nachricht eines Entwicklers löschen | 1.155.1 |
+| G176 | Benchmarks: Tabelle der Läufe bleibt sichtbar, Hinweis auf alte Bewertungen | 1.155.2 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

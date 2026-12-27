@@ -1,7 +1,7 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel)
-Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172)
+Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -173,3 +173,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - „🗑 Löschen“ über der gewählten Nachricht, Entf auf ihrer Karte tut dasselbe. Beides fragt vorher und zeigt, welche Nachricht gemeint ist.
 - „↶ Rückgängig“ holt sie zurück, solange das Fenster offen ist. Status und übriger Fall bleiben gleich, ein Test vergleicht die ganze Datei.
 - Prüft Claude gerade eine Nachricht und du löschst eine davor, findet die Antwort trotzdem die richtige.
+
+### G176 Benchmarks verständlicher (1.155.2)
+
+- **Fehler behoben:** Mindestens drei Läufe sind immer zu sehen. Wird es eng, geben Aufgaben und Textfelder darunter nach. Ein Test prüft 1320 × 675 und die kleinste Größe 900 × 600.
+- **Urteil von Hand** erscheint nur bei Aufgaben der Art „Analyse“, mit der Frage „Trifft die Analyse die Lösung? Dein Urteil zählt statt dem automatischen“.
+- **Neu bewerten** steht mit „6 Läufe haben eine alte Bewertung.“ über der Tabelle und verschwindet, wenn es nichts zu tun gibt. Läufe, bei denen es nicht geht, zählen danach nicht mehr mit, bis du das Fenster neu öffnest.

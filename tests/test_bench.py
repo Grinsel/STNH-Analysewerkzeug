@@ -9,6 +9,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from types import SimpleNamespace
+from tkinter import ttk
 from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
@@ -286,12 +287,12 @@ class InTheTool(AppCase):
         win.tree.selection_set(())
         win._look()
         self.app.update()
-        self.assertEqual((win.tree.set(a.d["id"], "state"), str(win.btn_again.cget("state"))), ("alte Bewertung", "normal"))
+        self.assertEqual((win.tree.set(a.d["id"], "state"), str(win.btn_again.cget("state")), win.old.winfo_manager(), win.lbl_old.cget("text")), ("alte Bewertung", "normal", "pack", "Ein Lauf hat eine alte Bewertung."))
         self.assertIn("alter Bewertung", win.var_both.get())
         win.judge_again()
         self.app.update()
         win._look()
-        self.assertEqual((win.tree.set(a.d["id"], "state"), str(win.btn_again.cget("state")), len(win.both.get_children())), ("fertig", "disabled", 20))
+        self.assertEqual((win.tree.set(a.d["id"], "state"), win.old.winfo_manager(), len(win.both.get_children())), ("fertig", "", 20))
         self.assertIn("1 von 1", win.var_state.get())
 
     def test_halt_close_and_go_on_where_it_stopped(self):
@@ -397,6 +398,7 @@ class InTheTool(AppCase):
         win.tasks.selection_set(["2:a5|a5"])
         app.update()
         self.assertIn("fire_only_once", win.txt_answer.get("1.0", "end"))
+        self.assertEqual(win.hand.winfo_manager(), "pack")
         win.cmb_hand.current(benchpage.HAND.index(bc.PARTLY))
         win.judge()
         got = self.stored()[0].d["tasks"]["2:a5"]["got"]["a5"]
@@ -405,6 +407,25 @@ class InTheTool(AppCase):
         win.cmb_hand.current(0)
         win.judge()
         self.assertNotIn("hand", self.stored()[0].d["tasks"]["2:a5"]["got"]["a5"])
+        win.tasks.selection_set([i for i in win.tasks.get_children() if i.endswith("|k01")][:1])
+        app.update()
+        self.assertEqual(win.hand.winfo_manager(), "")                                         # bei einem Eintrag gibt es nichts zu urteilen
+
+    def test_the_runs_never_vanish(self):
+        """Bei 1320 x 675 blieben von der Tabelle der Läufe elf Bildpunkte."""
+        win, s = self.win, self.app.scale
+        row = int(ttk.Style(win).lookup("Treeview", "rowheight") or 20)
+        for wide, high in ((1320, 675), (900, 600), (1320, 860), (1320, 675)):
+            win.geometry(f"{int(wide * s)}x{int(high * s)}")
+            end = time.time() + 5
+            while time.time() < end:
+                self.app.update()
+                time.sleep(.01)
+                if win.winfo_height() >= int(min(high, 600) * s) and win.tree.winfo_height() >= 3 * row and win.tasks.winfo_height() >= 2 * row:
+                    break
+            self.assertGreaterEqual(win.tree.winfo_height(), 3 * row, (wide, high))
+            self.assertGreaterEqual(win.tasks.winfo_height(), 2 * row, (wide, high))
+            self.assertGreaterEqual(win.txt_right.winfo_height(), 40 * s, (wide, high))
 
     def test_broken_results_do_no_harm(self):
         folder = self.app.app_dir / "benchmarks" / "ergebnisse"

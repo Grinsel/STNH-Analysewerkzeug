@@ -6927,10 +6927,6 @@
   "en": "The AI's answer next to the solution",
   "fi": "Tekoälyn vastaus ja ratkaisu rinnakkain"
  },
- "Urteil über die Analyse": {
-  "en": "Verdict on the analysis",
-  "fi": "Arvio analyysista"
- },
  "Dazu hat die KI nichts geschrieben.": {
   "en": "The AI wrote nothing about this.",
   "fi": "Tekoäly ei kirjoittanut tästä mitään."
@@ -11178,5 +11174,17 @@
  "Die Nachricht ist wieder da.": {
   "en": "The message is back.",
   "fi": "Viesti on palautettu."
+ },
+ "Trifft die Analyse die Lösung? Dein Urteil zählt statt dem automatischen": {
+  "en": "Does the analysis hit the solution? Your verdict counts instead of the automatic one",
+  "fi": "Osuuko analyysi ratkaisuun? Arviosi ratkaisee automaattisen sijaan"
+ },
+ "Ein Lauf hat eine alte Bewertung.": {
+  "en": "One run has an old rating.",
+  "fi": "Yhdellä ajolla on vanha arvio."
+ },
+ "{} Läufe haben eine alte Bewertung.": {
+  "en": "{} runs have an old rating.",
+  "fi": "{} ajolla on vanha arvio."
  }
 }
