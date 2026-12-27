@@ -1549,10 +1549,11 @@ class TestmodPage:
                                style="Head.TLabel")).pack(fill="x", pady=(10, 0))
         self.txt_sol = app._textbox(right, height=8)
         self.txt_sol.tag_configure("bold", font=("Consolas", 10, "bold"))
-        self.txt_sol.master.pack(fill="x")
+        self.txt_sol.master.pack(fill="both", expand=True)
         ttk.Label(right, text="Unterschied zum Original", style="Head.TLabel").pack(anchor="w", pady=(10, 0))
         self.txt_diff = app._textbox(right)
         self.txt_diff.master.pack(fill="both", expand=True)
+        flow.stack(right, round(36 * app.scale))             # wird es eng, geben die beiden Textfelder nach
         self.show_edition()
         self.refresh()
 

@@ -19,7 +19,7 @@ from appcase import AppCase  # noqa: E402
 STARTS = ("📋 Nachricht 1 (", "▶ Schritt 1/")                  # der Rest hängt vom Fall ab
 BEFORE = [
     "Alle zeigen",
-    "Andere …",
+    "Andere Datei …",
     "Anderen Spielstand wählen …",
     "Ansehen",
     "Anzeigen",
@@ -69,8 +69,8 @@ BEFORE = [
     "nur fehlende / unübersetzte",
     "nur was meine Fälle oder die Testmod betrifft",
     "Öffentliche Fassung (Steam-Workshop)",
-    "Öffnen",
-    "Übernehmen",
+    "✎ Bearbeiten",
+    "✎ Kopie anlegen und bearbeiten",
     "Σ Aus dem ganzen Fall …",
     "„Fehlt EN + DE“ nur mit Beleg",
     "→ Bugreport",
