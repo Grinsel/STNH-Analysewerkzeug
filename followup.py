@@ -1,7 +1,7 @@
 """
 Nachmeldungen: was zu einem schon gemeldeten Fall später dazukommt, ohne den Fall oder seinen Bericht zu ändern.
 
-  Der Fall bekommt eine Liste „adds“, je Nachmeldung: day, version, said (wie eingetippt), text (englisch, so geht es hinaus), where, files (Bilder und Spielstände),
+  Der Fall bekommt eine Liste „adds“, je Nachmeldung: day, version, said (wie eingetippt), english (davon die Übersetzung), text (so geht es hinaus), where, files (Bilder und Spielstände),
   copied (lag schon in der Zwischenablage), forum und repo (steht wirklich dort), by (leer = von Hand, MIDAS = aus einem Sammelfall).
   Kopiert heißt nicht gesendet: Für das Forum setzt der Tester den Haken selbst, für das Berichte-Repo setzt ihn das Werkzeug, wenn GitHub den Kommentar angenommen hat.
 
@@ -48,7 +48,7 @@ def clean(v) -> list[dict]:
     out = []
     for x in v if isinstance(v, list) else []:
         if isinstance(x, dict) and any(str(x.get(k) or "").strip() for k in ("said", "text")):
-            out.append({k: str(x.get(k) or "") for k in ("day", "version", "said", "text", "where", "by")} | {k: x.get(k) is True for k in ("copied", "forum", "repo")}
+            out.append({k: str(x.get(k) or "") for k in ("day", "version", "said", "english", "text", "where", "by")} | {k: x.get(k) is True for k in ("copied", "forum", "repo")}
                        | {"files": [str(p) for p in x["files"]] if isinstance(x.get("files"), list) else []})
     return out
 
@@ -116,8 +116,9 @@ class Out(signwin.Signing, tk.Toplevel):
     def __init__(self, app, case: str, account: signin.Account | None = None):
         super().__init__(app)
         self.app, self.case, self.account = app, case, account or signin.Account()
-        self.made = ""                                       # was die Vorschau zuletzt von selbst bekam
-        self.of = None                                       # Text, zu dem die Vorschau gehört
+        self.made = ""                                       # was die Vorschau zuletzt von selbst bekam. Steht dort etwas anderes, hat jemand sie geändert
+        self.done = "", ""                                   # (Eingetipptes, seine Übersetzung)
+        self.attached: list[str] = []
         self.title(self.HEAD)
         s = app.scale
         places.remember(app, self, self.KEY, (int(self.SIZE[0] * s), int(self.SIZE[1] * s)))
@@ -172,7 +173,7 @@ class Out(signwin.Signing, tk.Toplevel):
         ttk.Label(top, text="So geht es hinaus, auf Englisch", style="Head.TLabel").pack(side="left")
         self.btn_tr = tip(ttk.Button(top, text="🌐 Ins Englische", style="Small.TButton", command=self.translate), "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind")
         self.btn_tr.pack(side="right")
-        self.btn_again = tip(ttk.Button(top, text="↻ Vorschau neu", style="Small.TButton", command=self.again), "Verwirft deine Änderungen an der Vorschau und nimmt den Text von oben")
+        self.btn_again = tip(ttk.Button(top, text="↻ Vorschau neu", style="Small.TButton", command=self.show), "Verwirft deine Änderungen an der Vorschau und nimmt den Text von oben")
         self.lbl_hint = app._wrapped(ttk.Label(f))
         self.lbl_hint.pack(side="bottom", fill="x", pady=(4, 0))
         self.box = app._textbox(f, height=7, mono=False)
@@ -223,28 +224,29 @@ class Out(signwin.Signing, tk.Toplevel):
     def text(self) -> str:
         return self.box.get("1.0", "end").strip()
 
-    def show(self, text: str, made: str | None = None, of=None):
-        """made: was davon das Werkzeug geschrieben hat, None = alles."""
-        self.app._set_text(self.box, text)
-        self.made, self.of = text.strip() if made is None else made, self.typed() if of is None else of
+    def said(self) -> str:
+        """Das Eingetippte, übersetzt, wenn es dazu eine Übersetzung gibt."""
+        now = self.typed()
+        return self.done[1] if now and self.done[0] == now and self.done[1] else now
+
+    def show(self, text: str | None = None):
+        """Ohne text: was sich aus den Feldern ergibt."""
+        self.made = self.compose()
+        self.app._set_text(self.box, self.made if text is None else text)
         self.look()
 
     def follow(self):
-        """Die Vorschau geht mit, solange niemand sie geändert oder übersetzt hat."""
-        if self.text() == self.made:
-            if self.compose() != self.made:
-                self.show(self.compose())
-                return
-            self.of = self.typed()
-        self.look()
-
-    def again(self):
-        self.show(self.compose())
+        """Die Vorschau geht mit, solange niemand sie geändert hat."""
+        if self.text() == self.made and self.compose() != self.made:
+            self.show()
+        else:
+            self.look()
 
     def look(self):
         super().look()
         app, text, now = self.app, self.text(), self.typed()
-        raw, old = bool(now) and text == self.made, bool(now) and text != self.made and self.of != now
+        own = text != self.made
+        raw, old = bool(now) and not own and self.said() == now, own and self.compose() not in ("", self.made)
         if old and not self.btn_again.winfo_manager():
             self.btn_again.pack(side="right", padx=(0, 6))
         elif not old:
@@ -270,9 +272,36 @@ class Out(signwin.Signing, tk.Toplevel):
         if self.no and not self.line.winfo_manager():
             self.line.pack(side="bottom", fill="x", pady=(8, 0), before=self.ticks)
         self.btn_post.configure(state="normal" if self.link else "disabled")
+        self.lbl_files.configure(text=", ".join(Path(p).name for p in self.attached) or "Bild und Spielstand sind freiwillig.")
+        self.btn_bare.configure(state="normal" if self.attached else "disabled")
+
+    # ---------- Bild und Spielstand ----------
+    def pin_row(self, f):
+        app = self.app
+        self.pins = ttk.Frame(f)
+        self.pins.pack(fill="x", pady=(6, 0))
+        ttk.Button(self.pins, text="🖼 Bild …", style="Small.TButton", command=self.pick_image).pack(side="left")
+        ttk.Button(self.pins, text="💾 Spielstand …", style="Small.TButton", command=self.pick_save).pack(side="left", padx=6)
+        self.btn_bare = ttk.Button(self.pins, text="Anhänge herausnehmen", style="Small.TButton", command=lambda: self.attach(None))
+        self.btn_bare.pack(side="right")
+        self.lbl_files = app._wrapped(ttk.Label(self.pins, style="Muted.TLabel"))
+        self.lbl_files.pack(side="left", fill="x", expand=True)
 
     def files(self) -> list[Path]:
-        return []
+        kept = self.app.files.copies(self.case) if self.attached else {}
+        return [p for x in self.attached if (p := kept.get(x) or Path(x)).is_file()]
+
+    def pick_image(self):
+        self.attach(filedialog.askopenfilenames(parent=self, filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp")]))
+
+    def pick_save(self):
+        self.attach(filedialog.askopenfilenames(parent=self, initialdir=str(self.app.save_root), filetypes=[("Spielstand", f"*{SAV}")]))
+
+    def attach(self, more):
+        """more = None nimmt alle heraus."""
+        self.attached = [] if more is None else list(dict.fromkeys(self.attached + [str(Path(p)) for p in more]))
+        self.keep()
+        self.look()
 
     # ---------- Übersetzen ----------
     def translate(self):
@@ -297,7 +326,8 @@ class Out(signwin.Signing, tk.Toplevel):
                 return
             self.busy = False
             if got and self.text() == self.made and self.typed() == now:      # inzwischen Getipptes gilt
-                self.show(self.compose(got), made="", of=now)
+                self.done = now, got
+                self.show()
                 self.keep()
                 self.lbl.configure(text="Übersetzt. Bitte lesen, bevor du es weitergibst.")
             else:
@@ -369,7 +399,7 @@ class Out(signwin.Signing, tk.Toplevel):
 class Window(Out):
     def __init__(self, app, case: str, last: bool = False, account: signin.Account | None = None):
         """last: gleich die zuletzt dazugekommene zeigen, zum Beispiel aus MIDAS"""
-        self.items, self.at, self.attached = [], -1, []
+        self.items, self.at = [], -1
         super().__init__(app, case, account)
         self.items = self.load()
         first = len(self.items) - 1 if last else next((i for i, x in enumerate(self.items) if is_open(x, self.link)), -1)
@@ -413,61 +443,20 @@ class Window(Out):
             ttk.Label(line, text=text).pack(side="left")
             ent = ttk.Entry(line, textvariable=var, width=wide)
             ent.pack(side="left", padx=(4, 12))
-            ent.bind("<KeyRelease>", lambda e: self.after_idle(self.framed))
+            ent.bind("<KeyRelease>", lambda e: self.after_idle(self.follow))
         flow.Wrap(line, s)
-        self.pins = ttk.Frame(f)
-        self.pins.pack(fill="x", pady=(6, 0))
-        ttk.Button(self.pins, text="🖼 Bild …", style="Small.TButton", command=self.pick_image).pack(side="left")
-        ttk.Button(self.pins, text="💾 Spielstand …", style="Small.TButton", command=self.pick_save).pack(side="left", padx=6)
-        self.btn_bare = ttk.Button(self.pins, text="Anhänge herausnehmen", style="Small.TButton", command=lambda: self.attach(None))
-        self.btn_bare.pack(side="right")
-        self.lbl_files = app._wrapped(ttk.Label(self.pins, style="Muted.TLabel"))
-        self.lbl_files.pack(side="left", fill="x", expand=True)
+        self.pin_row(f)
 
     # ---------- Felder ----------
     def typed(self) -> str:
         return self.txt.get("1.0", "end").strip()
 
-    def compose(self, said: str = "") -> str:
-        said = said or self.typed()
+    def compose(self) -> str:
+        said = self.said()
         return message(said, self.var_version.get().strip(), self.var_where.get().strip()) if said else ""
-
-    def frame_of(self) -> tuple[str, str]:
-        """Erste Zeile und Stelle: Sie gehen auch dann mit, wenn der Text dazwischen schon übersetzt ist."""
-        where = self.var_where.get().strip()
-        return head(self.var_version.get().strip()), f"- Where: `{where}`" if where else ""
-
-    def framed(self):
-        (top, end), (was_top, was_end) = self.frame_of(), self.frame
-        self.frame = top, end
-        if self.text() != self.made and (top, end) != (was_top, was_end):
-            lines = [x for x in self.text().split("\n") if not was_end or x != was_end]
-            if lines and lines[0] == was_top:
-                lines[0] = top
-            self.show("\n".join(lines + [end] * bool(end)), made=self.compose() if self.typed() else "", of=self.of)
-        else:
-            self.follow()
-
-    def files(self) -> list[Path]:
-        kept = self.app.files.copies(self.case) if self.attached else {}
-        return [p for x in self.attached if (p := kept.get(x) or Path(x)).is_file()]
-
-    def pick_image(self):
-        self.attach(filedialog.askopenfilenames(parent=self, filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp")]))
-
-    def pick_save(self):
-        self.attach(filedialog.askopenfilenames(parent=self, initialdir=str(self.app.save_root), filetypes=[("Spielstand", f"*{SAV}")]))
-
-    def attach(self, more):
-        """more = None nimmt alle heraus."""
-        self.attached = [] if more is None else list(dict.fromkeys(self.attached + [str(Path(p)) for p in more]))
-        self.keep()
-        self.look()
 
     def look(self):
         super().look()
-        self.lbl_files.configure(text=", ".join(Path(p).name for p in self.attached) or "Bild und Spielstand sind freiwillig.")
-        self.btn_bare.configure(state="normal" if self.attached else "disabled")
         self.btn_drop.configure(state="normal" if self.at >= 0 else "disabled")
         self.btn_new.configure(state="normal" if self.at >= 0 or self.typed() else "disabled")
 
@@ -498,10 +487,9 @@ class Window(Out):
         self.var_forum.set(x.get("forum", False))
         self.var_repo.set(x.get("repo", False))
         self.attached, self.unsure = list(x.get("files", ())), False
-        self.frame = self.frame_of()
         self.app._set_text(self.txt, x.get("said", ""))
-        made = self.compose()
-        self.show(x.get("text") or made, made=made if x.get("said") or not x else "")
+        self.done = x.get("said", ""), x.get("english", "")
+        self.show(x.get("text") or None)
         self.fill()
 
     def new(self):
@@ -511,7 +499,7 @@ class Window(Out):
 
     def keep(self) -> bool:
         """Was in den Feldern steht, in den Fall. Ergebnis: Gibt es eine Nachmeldung, zu der sie gehören?"""
-        now = {"said": self.typed(), "text": self.text(), "version": self.var_version.get().strip(), "day": self.var_day.get().strip() or devtalk.today(), "where": self.var_where.get().strip(), "files": list(self.attached),
+        now = {"said": self.typed(), "english": "" if self.said() == self.typed() else self.said(), "text": self.text(), "version": self.var_version.get().strip(), "day": self.var_day.get().strip() or devtalk.today(), "where": self.var_where.get().strip(), "files": list(self.attached),
                "forum": self.var_forum.get(), "repo": self.var_repo.get()}
         if not now["said"] and not now["text"]:
             return False
