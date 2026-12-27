@@ -323,6 +323,11 @@ class InTheTool(AppCase):
         app.show_settings("ai")
         win = app._settings
         w = win.clouds["gemini"]
+        self.assertEqual({k: v.cget("text") for k, v in win.ways.items() if k != "claude"}, {"local": "Ollama antwortet nicht", "gemini": "kein Schlüssel", "paste": "geht immer", "paste2": "geht immer"})
+        app._engines = (["a", "b"], False)
+        win._ways()
+        self.assertEqual(win.ways["local"].cget("text"), "bereit, 2 Modelle")
+        self.assertEqual(self.fake.asked, [])                                                 # die Übersicht fragt niemanden
         self.assertEqual((str(w["ent"].cget("show")), str(w["test"].cget("state"))), ("•", "disabled"))
         w["ent"].insert(0, "kurz")
         win._cloud_key(P)
@@ -331,6 +336,7 @@ class InTheTool(AppCase):
         w["ent"].insert(0, SECRET)
         win._cloud_key(P)
         self.assertEqual((cloud.key(P), w["ent"].get(), str(w["test"].cget("state"))), (SECRET, "", "normal"))
+        self.assertEqual(win.ways["gemini"].cget("text"), "Schlüssel hinterlegt")
         win._cloud_model(P, 1)
         self.assertEqual(cloud.model(P, gui.load_config()).id, P.models[1].id)
         app.cfg["ask_costs_gemini"] = False

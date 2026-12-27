@@ -14,6 +14,7 @@ import brand
 import cloud
 import costs
 import debugclean
+import flow
 import lang
 import locate
 import look
@@ -214,13 +215,47 @@ class Settings(tk.Toplevel):
         self.stands.pack(fill="x")
         ttk.Label(page, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").pack(anchor="w")
 
+    HOW = "1. In der Fehlersuche „📋 Prompt kopieren“ öffnen und „für den Browser“ wählen.\n2. Im Browser bei ChatGPT einfügen, Bilder zum Fehler dazu ins Eingabefeld ziehen.\n3. Die ganze Antwort kopieren und mit „📥 Antwort einer KI einfügen …“ in den Fall holen."
+
     def _page_ai(self, page):
+        self.roll = flow.Scroll(page, self.app.scale, (0, 0, int(20 * self.app.scale), 0))        # der Bereich ist höher als die anderen, das Fenster soll nicht mitwachsen
+        self.roll.pack(fill="both", expand=True)
+        page = self.roll.body
+        ttk.Label(page, text="Welche KI geht auf welchem Weg?", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
+        table = ttk.Frame(page)
+        table.pack(fill="x")
+        self.ways: dict[str, ttk.Label] = {}
+        far = next(iter(cloud.PROVIDERS.values()))
+        rows = (("KI", "Von", "Weg im Werkzeug", "Kosten", "Zustand"), ("Lokale KI", "eigener PC", "Knopf „Lokal analysieren“, über Ollama", "keine", "local"),
+                ("Claude", "Anthropic", "Knopf „Mit Claude analysieren“, über Claude Code", "Kontingent", "claude"), (far.name, far.company, f"Knopf „Mit {far.name} analysieren“, mit eigenem Schlüssel", "je nach Konto", far.id),
+                ("ChatGPT", "OpenAI", "„Prompt kopieren → für den Browser“, Antwort einfügen", "je nach Konto", "paste"), ("Andere", "–", "wie ChatGPT", "je nach Konto", "paste2"))
+        for y, row in enumerate(rows):
+            for x, text in enumerate(row):
+                lbl = ttk.Label(table, text=text if not y or x < 4 else "", font=("Segoe UI", 9, "bold") if not y else ("Segoe UI", 9), wraplength=int((250 if x == 2 else 130) * self.app.scale), justify="left")
+                lbl.grid(row=y, column=x, sticky="nw", padx=(0, int(12 * self.app.scale)), pady=1)
+                if y and x == 4:
+                    self.ways[text] = lbl
+        row = ttk.Frame(page)
+        row.pack(fill="x", pady=(6, 0))
+        ttk.Button(row, text="ChatGPT: So geht es", command=lambda: messagebox.showinfo("ChatGPT: So geht es", self.HOW, parent=self)).pack(side="left")
+        ttk.Separator(page).pack(fill="x", pady=(8, 8))
+        self._ways()
         self.var_look = self._switch(page, "Lokale KI darf selbst nachsehen", "In Mod, Stellaris und Fallordner. Sie liest nur.", "local_tools")
         self.var_costs = self._switch(page, "Vor jeder Anfrage an Claude fragen", "Jede Anfrage kostet Kontingent.", "ask_costs")
         ttk.Label(page, text="Weitere KI", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
         self.clouds: dict[str, dict] = {}
         for p in cloud.PROVIDERS.values():
             self._cloud(page, p)
+        self.roll.canvas.configure(height=int(300 * self.app.scale))
+
+    def _ways(self):
+        """Zustand je KI. Gefragt wird dafür keine."""
+        app = self.app
+        n = len(getattr(app, "_engines", ([], False))[0])
+        said = {"local": (f"bereit, {n} Modelle" if n != 1 else "bereit, 1 Modell") if n else "Ollama antwortet nicht", "claude": "gefunden" if app.engine_ready("claude") else "nicht gefunden", "paste": "geht immer", "paste2": "geht immer"}
+        said |= {p: "Schlüssel hinterlegt" if cloud.ready(p) else "kein Schlüssel" for p in cloud.PROVIDERS}
+        for key, lbl in self.ways.items():
+            lbl.configure(text=said[key], foreground=app.pal["muted" if said[key] in ("Ollama antwortet nicht", "nicht gefunden", "kein Schlüssel") else "ok"])
 
     def _cloud(self, page, p: cloud.Provider):
         """Eine KI im Internet: Schlüssel, Modell, Verbindung prüfen. Das Feld zeigt den gespeicherten Schlüssel nie."""
@@ -259,6 +294,7 @@ class Settings(tk.Toplevel):
         self.clouds[p.id] = {"ent": ent, "drop": drop, "cmb": cmb, "test": test, "lbl": lbl, "ask": var, "told": ""}
 
     def _cloud_show(self):
+        self._ways()
         for engine, w in self.clouds.items():
             p, has_key = cloud.PROVIDERS[engine], cloud.ready(engine)
             w["cmb"].configure(values=[m.id + (f" ({tr(m.note)})" if m.note else "") for m in p.models])

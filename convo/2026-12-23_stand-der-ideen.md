@@ -230,6 +230,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G152 | Weiterarbeiten, während MIDAS läuft | 1.142.0 |
 | G153 | Antwort eines Entwicklers kommt an den richtigen Platz | 1.143.0 |
 | G154 | „Neues Spiel nötig“, Karten im Vergleich | 1.144.0 |
+| G155 | Übersicht: welche KI geht auf welchem Weg? | 1.144.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

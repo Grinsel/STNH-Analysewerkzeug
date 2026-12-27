@@ -9998,5 +9998,97 @@
  "Zum Nachtesten ein neues Spiel starten.": {
   "en": "Start a new game to retest.",
   "fi": "Aloita uusi peli testataksesi uudelleen."
+ },
+ "Welche KI geht auf welchem Weg?": {
+  "en": "Which AI works in which way?",
+  "fi": "Mikä tekoäly toimii milläkin tavalla?"
+ },
+ "Weg im Werkzeug": {
+  "en": "Way in the tool",
+  "fi": "Tapa työkalussa"
+ },
+ "Kosten": {
+  "en": "Cost",
+  "fi": "Hinta"
+ },
+ "Zustand": {
+  "en": "State",
+  "fi": "Tila"
+ },
+ "eigener PC": {
+  "en": "your own PC",
+  "fi": "oma tietokone"
+ },
+ "keine": {
+  "en": "none",
+  "fi": "ei mitään"
+ },
+ "Kontingent": {
+  "en": "quota",
+  "fi": "kiintiö"
+ },
+ "je nach Konto": {
+  "en": "depends on the account",
+  "fi": "tilin mukaan"
+ },
+ "Knopf „Lokal analysieren“, über Ollama": {
+  "en": "Button “Analyse locally”, via Ollama",
+  "fi": "Paikallisen analyysin painike, Ollaman kautta"
+ },
+ "Knopf „Mit Claude analysieren“, über Claude Code": {
+  "en": "Button “Analyse with Claude”, via Claude Code",
+  "fi": "Claude-analyysin painike, Claude Coden kautta"
+ },
+ "Knopf „Mit {} analysieren“, mit eigenem Schlüssel": {
+  "en": "Button “Analyse with {}”, with your own key",
+  "fi": "{}-analyysin painike, omalla avaimella"
+ },
+ "„Prompt kopieren → für den Browser“, Antwort einfügen": {
+  "en": "“Copy prompt → for the browser”, paste the answer",
+  "fi": "Kopioi kehote selaimeen, liitä vastaus"
+ },
+ "Andere": {
+  "en": "Others",
+  "fi": "Muut"
+ },
+ "wie ChatGPT": {
+  "en": "like ChatGPT",
+  "fi": "kuten ChatGPT"
+ },
+ "ChatGPT: So geht es": {
+  "en": "ChatGPT: how it works",
+  "fi": "ChatGPT: näin se toimii"
+ },
+ "1. In der Fehlersuche „📋 Prompt kopieren“ öffnen und „für den Browser“ wählen.\n2. Im Browser bei ChatGPT einfügen, Bilder zum Fehler dazu ins Eingabefeld ziehen.\n3. Die ganze Antwort kopieren und mit „📥 Antwort einer KI einfügen …“ in den Fall holen.": {
+  "en": "1. In the troubleshooting tab open “📋 Copy prompt” and choose “for the browser”.\n2. Paste it into ChatGPT in the browser and drag images of the bug into the input field.\n3. Copy the whole answer and bring it into the case with “📥 Paste an AI’s answer …”.",
+  "fi": "1. Avaa vianetsinnässä kehotteen kopiointi ja valitse selain.\n2. Liitä se ChatGPT:hen selaimessa ja vedä virheen kuvat syöttökenttään.\n3. Kopioi koko vastaus ja tuo se tapaukseen toiminnolla ”📥 Liitä tekoälyn vastaus …”."
+ },
+ "bereit, {} Modelle": {
+  "en": "ready, {} models",
+  "fi": "valmis, {} mallia"
+ },
+ "bereit, 1 Modell": {
+  "en": "ready, 1 model",
+  "fi": "valmis, 1 malli"
+ },
+ "Ollama antwortet nicht": {
+  "en": "Ollama does not answer",
+  "fi": "Ollama ei vastaa"
+ },
+ "gefunden": {
+  "en": "found",
+  "fi": "löytyi"
+ },
+ "geht immer": {
+  "en": "always works",
+  "fi": "toimii aina"
+ },
+ "Schlüssel hinterlegt": {
+  "en": "key stored",
+  "fi": "avain tallennettu"
+ },
+ "kein Schlüssel": {
+  "en": "no key",
+  "fi": "ei avainta"
  }
 }

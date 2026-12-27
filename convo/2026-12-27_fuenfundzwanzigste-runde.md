@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -303,3 +303,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Beim Nachtesten und im Testplan** kommt der Satz mit der Version, mit der der Spielstand begann. Ist sie unbekannt, steht nur „Zum Nachtesten ein neues Spiel starten.“
 
 **Nicht geprüft:** deine genannten Vergleiche (7e555e79 und f97c0bb9). Auf Grinsels PC hat die Mod keinen Git-Verlauf. Der Vergleich ist mit einem kleinen nachgebauten Verlauf getestet.
+
+### G155 Welche KI geht auf welchem Weg? (1.144.1)
+
+- Die Tabelle steht oben unter ⚙ Einstellungen, „KI“, mit deinen Spalten und Zeilen. Der Zustand kommt aus dem, was das Werkzeug schon weiß, gefragt wird keine KI.
+- Knopf „ChatGPT: So geht es“ mit drei Schritten.
+- Der Bereich rollt jetzt, damit das Fenster nicht höher wird als bisher.

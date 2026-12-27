@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.144.1",
+  "datum": "27.12.2026",
+  "de": [
+   "⚙ Einstellungen, „KI“: Eine Übersicht zeigt, welche KI auf welchem Weg geht und ob sie bereit ist, mit einer kurzen Anleitung für ChatGPT"
+  ],
+  "en": [
+   "⚙ Settings, “AI”: an overview shows which AI works in which way and whether it is ready, with short instructions for ChatGPT"
+  ],
+  "fi": [
+   "⚙ Asetukset, tekoäly: yleiskuva näyttää, mikä tekoäly toimii milläkin tavalla ja onko se valmis, sekä lyhyen ohjeen ChatGPT:lle"
+  ]
+ },
+ {
   "version": "1.144.0",
   "datum": "27.12.2026",
   "de": [
