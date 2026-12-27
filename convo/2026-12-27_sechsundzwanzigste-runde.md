@@ -1,7 +1,7 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel)
-Ergebnis: 1.154.0 (G181) 1.155.0 (G178)
+Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -167,3 +167,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Nach dem Melden** zeigt dasselbe Fenster „Diese Dateien musst du noch anhängen“ mit den Namen und Knöpfen für Ordner, `files.html` und Bericht. Spielstände und Logs tragen den Hinweis „zuerst über die Seite“. Von selbst öffnet sich nichts mehr, außer der Bericht, wenn es keine Dateien gibt.
 - **Dazu gefunden:** Wer das Fenster während des Meldens schloss, verlor die Nummer. Der Fall galt dann nicht als gemeldet und ließ sich zweimal melden. Jetzt bleibt es so lange offen.
 - „OS“ mit voller Angabe ist nicht gebaut: Das Formular im Berichte-Repo kennt nur „Windows“, „Linux“ und „macOS“.
+
+### G172 Nachricht eines Entwicklers löschen (1.155.1)
+
+- „🗑 Löschen“ über der gewählten Nachricht, Entf auf ihrer Karte tut dasselbe. Beides fragt vorher und zeigt, welche Nachricht gemeint ist.
+- „↶ Rückgängig“ holt sie zurück, solange das Fenster offen ist. Status und übriger Fall bleiben gleich, ein Test vergleicht die ganze Datei.
+- Prüft Claude gerade eine Nachricht und du löschst eine davor, findet die Antwort trotzdem die richtige.

@@ -11150,5 +11150,33 @@
  "↗ Spielernamen herausnehmen": {
   "en": "↗ Remove player names",
   "fi": "↗ Poista pelaajien nimet"
+ },
+ "🗑 Löschen": {
+  "en": "🗑 Delete",
+  "fi": "🗑 Poista"
+ },
+ "↶ Rückgängig": {
+  "en": "↶ Undo",
+  "fi": "↶ Kumoa"
+ },
+ "Nachricht löschen": {
+  "en": "Delete message",
+  "fi": "Poista viesti"
+ },
+ "Diese eine Nachricht mit Erklärung und Antwort löschen. Der Status des Falls bleibt.": {
+  "en": "Delete this one message with its explanation and answer. The status of the case stays.",
+  "fi": "Poista tämä yksi viesti selityksineen ja vastauksineen. Tapauksen tila säilyy."
+ },
+ "Diese Nachricht löschen, mit Erklärung und Antwort?\n\n{}, {}:\n{}{}\n\nDer Status des Falls ändert sich dadurch nicht.": {
+  "en": "Delete this message, with its explanation and answer?\n\n{}, {}:\n{}{}\n\nThis does not change the status of the case.",
+  "fi": "Poistetaanko tämä viesti selityksineen ja vastauksineen?\n\n{}, {}:\n{}{}\n\nTapauksen tila ei muutu tästä."
+ },
+ "Nachricht gelöscht. „Rückgängig“ geht, solange dieses Fenster offen ist.": {
+  "en": "Message deleted. “Undo” works as long as this window is open.",
+  "fi": "Viesti poistettu. ”Kumoa” toimii niin kauan kuin tämä ikkuna on auki."
+ },
+ "Die Nachricht ist wieder da.": {
+  "en": "The message is back.",
+  "fi": "Viesti on palautettu."
  }
 }

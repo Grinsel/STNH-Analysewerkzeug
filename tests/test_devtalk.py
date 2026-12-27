@@ -159,6 +159,42 @@ class InTheTool(AppCase):
         self.assertTrue(page.tree.set(self.file.stem, "title").startswith(dt.OPEN))
         self.assertNotIn("Dev", app.report_page.build().body())
 
+    def three(self):
+        app = self.app
+        app._dialog = [{"q": f"Message {n}", "who": f"Dev {n}", "date": "27.12.2026", "art": dt.QUESTION, "explain": f"E{n}", "answer": f"A{n}", "done": n == 1} for n in range(3)]
+        app.save_case()
+        return app.dev_talk()
+
+    def test_delete_exactly_one_and_bring_it_back(self):
+        w = self.three()
+        before = self.saved()
+        w.choose(1)
+        w.drop()                                                                              # die Rückfrage im Test sagt Nein
+        self.assertEqual((self.saved()["dialog"], "Message 1" in self.dialogs[-1]["message"]), (before["dialog"], True))
+        with mock.patch("tkinter.messagebox.askyesno", lambda *a, **k: True):
+            w.drop()
+        now = self.saved()
+        self.assertEqual([x["q"] for x in now["dialog"]], ["Message 0", "Message 2"])
+        self.assertEqual({k: v for k, v in now.items() if k not in ("dialog", "when")}, {k: v for k, v in before.items() if k not in ("dialog", "when")})      # der übrige Fall bleibt gleich, auch der Status
+        self.assertEqual(w.boxes["q"].get("1.0", "end-1c"), "Message 2")
+        w.bring_back()
+        self.assertEqual(self.saved()["dialog"], before["dialog"])
+        self.assertFalse(w.btn_back.winfo_manager())
+        w.close()
+
+    def test_delete_the_last_one_with_the_key(self):
+        w = self.three()
+        with mock.patch("tkinter.messagebox.askyesno", lambda *a, **k: True):
+            for _ in range(3):
+                card = w.cards.cards[0]
+                self.assertTrue(card.bind("<Delete>"))
+                w.choose(0)
+                w.drop()
+        self.assertEqual((self.saved().get("dialog") or [], str(w.btn_drop.cget("state")), w.boxes["q"].get("1.0", "end-1c")), ([], "disabled", ""))
+        w.drop()                                                                              # nichts gewählt: nichts passiert
+        w.close()
+        self.assertEqual(self.saved().get("dialog") or [], [])
+
     def test_answer_is_copied_and_counts_as_answered(self):
         w, prompt = self.ask(ANSWER)
         self.assertNotIn("Geheimname", prompt)

@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.155.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Eine einzelne Nachricht im Verlauf mit dem Entwickler lässt sich löschen, mit „Rückgängig“"
+  ],
+  "en": [
+   "A single message in the history with the developer can be deleted, with “Undo”"
+  ],
+  "fi": [
+   "Yksittäisen viestin voi poistaa kehittäjän kanssa käydystä keskustelusta, ja sen voi kumota"
+  ]
+ },
+ {
   "version": "1.155.0",
   "datum": "27.12.2026",
   "de": [
