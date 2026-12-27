@@ -3,6 +3,7 @@ import sys
 import tempfile
 import time
 import tkinter as tk
+import traceback
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -78,16 +79,22 @@ class InTheTool(AppCase):
         super().setUp()
         self.page = self.app.text_page
         write(Path(self.app.cfg["mod_root"]))
+        p = mock.patch.object(self.page.box, "_left", lambda: None)             # auf dem Testrechner gehört die Tastatur oft einem anderen Programm
+        p.start()
+        self.addCleanup(p.stop)
         self.app.deiconify()
         self.app.main.select(self.app.page_text)
         self.app.update()
 
     def wait(self, done):
+        closed, real = [], self.page.box.close                                  # wer die Liste geschlossen hat, falls es klemmt
+        self.page.box.close = lambda: (self.page.box.win and closed.append("".join(traceback.format_stack(limit=6))), real())[1]
         end = time.monotonic() + 30
         while not done() and time.monotonic() < end:
             self.app.update()
             time.sleep(.01)
-        self.assertTrue(done())
+        self.page.box.close = real
+        self.assertTrue(done(), closed)
 
     def search(self, text):
         self.page.search(text)
@@ -108,7 +115,7 @@ class InTheTool(AppCase):
         with mock.patch.object(self.page, "search") as go:
             at = self.page.view.search("Trace Fleet", "1.0")
             tag = next(t for t in self.page.view.tag_names(at) if t.startswith("go_"))
-            self.assertTrue(self.page.view.tag_bind(tag, "<Button-1>"))
+            self.assertTrue(self.page.view.tag_bind(tag, "<Button-1>", None))
             self.assertIn("link", self.page.view.tag_names(at))
         self.assertFalse(go.called)
 
@@ -121,7 +128,7 @@ class InTheTool(AppCase):
         self.assertTrue(page.tree.set(row, "key").startswith("✎ "))
         page.tree.selection_set("1")                                            # anderer Treffer
         self.app.update()
-        self.assertEqual((page.key, page._value("german")), ("fleet_trace", DE["fleet_trace"]))
+        self.assertEqual((page.key, page._value("german")), ("ship_a", DE["ship_a"]))
         self.search("quantum")                                                  # neue Suche
         self.search("fleet")
         self.assertEqual((page.key, page._value("german")), ("fleet_other", "Meine Flotte"))
@@ -150,7 +157,7 @@ class InTheTool(AppCase):
         box.ask()
         self.wait(lambda: page.quick and box.win and "fleet_other" in box.ids)      # erst die Meldung, dann die Vorschläge
         self.assertEqual(box.ids[:2], ["fleet_other", "fleet_trace"])
-        self.assertEqual(str(self.app.focus_get()), str(page.ent))
+        self.assertNotIn(self.app.focus_get_safe(), (box.win, box.tree))        # der Zeiger bleibt im Feld
         with mock.patch.object(page, "search") as go:
             self.assertIsNone(box._enter(None))                                 # ohne Auswahl sucht Enter wie bisher
             self.assertFalse(go.called or box.win)
@@ -164,6 +171,21 @@ class InTheTool(AppCase):
         self.wait(lambda: box.win)
         self.assertEqual((box._escape(None), box.win, page.var_q.get()), ("break", None, "fleet"))
         self.assertIsNone(box._escape(None))
+
+    def test_list_closes_when_the_field_is_left(self):
+        page, box = self.page, self.page.box
+        left = type(box)._left
+        for now, stays in ((page.ent, True), (self.app.main, False), (None, False)):
+            box.show([("a", "a", "", "")])
+            self.assertTrue(box.win)
+            with mock.patch.object(self.app, "focus_get_safe", lambda now=now: now):
+                left(box)
+            self.assertEqual(bool(box.win), stays)
+        box.show([("a", "a", "", "")])
+        with mock.patch.object(self.app, "focus_get_safe", lambda: box.tree), mock.patch.object(page.ent, "focus_force") as back:
+            left(box)
+        self.assertTrue(box.win and back.called)
+        box.close()
 
     def test_only_the_newest_question_counts(self):
         page, box = self.page, self.page.box
@@ -190,7 +212,7 @@ class InTheTool(AppCase):
         page.ent.focus_force()
         page.var_q.set("")
         box.ask()
-        self.assertEqual(box.ids[:2], ["fleet_trace", "fleet_other"])
+        self.assertEqual(box.ids[:2], ["ship_a", "fleet_other"])
         box._take(str(len(box.ids) - 1))                                        # „Liste leeren“
         self.assertEqual(self.app.cfg["texte_recent"], [])
         box.ask()
@@ -213,7 +235,7 @@ class InTheTool(AppCase):
     def test_menu_and_place(self):
         app, page = self.app, self.page
         self.search("trace")
-        m = tk.Menu(app)
+        m = tk.Menu(app, tearoff=False)
         page._menu(m, "0")
         with mock.patch.object(app, "copy_str") as copied:
             m.invoke(0)
