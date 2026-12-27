@@ -225,6 +225,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G145 | Gemini anbinden, Teil 2: die Oberfläche | 1.140.0 |
 | G146 | Benchmarks auch mit Gemini | 1.141.0 |
 | G147 | Sicherheit geprüft, Blick auf Runde 24 | 1.141.1 |
+| G150 | Senkrechter Rollbalken überall ganz zu sehen | 1.141.2 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

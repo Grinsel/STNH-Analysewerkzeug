@@ -21,6 +21,7 @@ import zlib
 from pathlib import Path
 from tkinter import messagebox, ttk
 
+import bars
 import caseflow
 import cases as cs
 import guard
@@ -286,10 +287,7 @@ class Window(tk.Toplevel):
         for cid, text, w in self.COLUMNS:
             self.tree.heading(cid, text=text)
             self.tree.column(cid, width=int(w * s), stretch=cid == "hint")
-        sb = ttk.Scrollbar(fr, orient="vertical", command=self.tree.yview)
-        self.tree.configure(yscrollcommand=sb.set)
-        self.tree.pack(side="left", fill="both", expand=True)
-        sb.pack(side="left", fill="y")
+        bars.upright(self.tree)
         fr.pack(fill="both", expand=True)
         tables.Table(self.tree, name="vanilla")
         widetable.Wide(self.tree, s)

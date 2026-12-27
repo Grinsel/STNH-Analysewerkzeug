@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.141.2",
+  "datum": "27.12.2026",
+  "de": [
+   "Tabellen und Textfelder: Der senkrechte Rollbalken ist jetzt überall ganz zu sehen, auch in schmalen Fenstern. Er wächst mit der Vergrößerung, und der Griff hebt sich besser ab"
+  ],
+  "en": [
+   "Tables and text fields: the vertical scroll bar is now always fully visible, even in narrow windows. It grows with the zoom level, and its handle stands out better"
+  ],
+  "fi": [
+   "Taulukot ja tekstikentät: pystysuora vierityspalkki näkyy nyt aina kokonaan, myös kapeissa ikkunoissa. Se kasvaa suurennuksen mukana, ja sen kahva erottuu paremmin"
+  ]
+ },
+ {
   "version": "1.141.1",
   "datum": "27.12.2026",
   "de": [

@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf den Claude von Grinsel)
-Ergebnis: –
+Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
+Ergebnis: 1.141.2 (G150)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -254,3 +254,15 @@ Für alle vier gilt der Aufbau aus `sweepbase.py`: erst ohne KI, dann in Häppch
 ---
 
 **Zum Schluss** bitte wie immer: Ergebnis je Punkt, eine kurze Testliste für Spock mit dem Wichtigsten zuerst, und ehrlich, was nicht geprüft ist.
+
+## 2026-12-27 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.141.1) auf.
+
+
+### G150 Senkrechter Rollbalken (1.141.2)
+
+- Deine Ursache stimmt: Die Tabelle nahm sich den Platz zuerst. Das Anlegen steht jetzt an einer Stelle, `bars.upright`, und der Balken kommt dort zuerst. Alle genannten Stellen benutzen sie.
+- Der Balken ist 14 Pixel breit mal Vergrößerung, senkrecht und waagerecht. Der Testplan behält seinen breiteren für den Finger.
+- Der Griff hat eine eigene Farbe zwischen Knopf und gedämpfter Schrift, je Design berechnet.
+- Neuer Test: jede Tabelle in jedem Reiter, Fenster 1000 × 660, „Rund“ und „Klassisch“.

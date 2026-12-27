@@ -6,6 +6,7 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, messagebox
 
+import bars
 import bugsearch
 import errorlog as el
 import report as rp
@@ -75,10 +76,7 @@ class LogPage:
         for cid, text, w in cols:
             self.tree.heading(cid, text=text)
             self.tree.column(cid, width=int(w * app.scale), stretch=False)
-        sb = ttk.Scrollbar(fr, orient="vertical", command=self.tree.yview)
-        self.tree.configure(yscrollcommand=sb.set)
-        self.tree.pack(side="left", fill="both", expand=True)
-        sb.pack(side="left", fill="y")
+        bars.upright(self.tree)
         tables.Table(self.tree, name="log")
         widetable.Wide(self.tree, app.scale)
         self.hint = EmptyHint(self.tree, self.var_new, self.fill)

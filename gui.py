@@ -36,6 +36,7 @@ from tkinter import ttk, filedialog, font as tkfont, messagebox
 import activity
 import aftergame
 import auditpage
+import bars
 import beginner
 import benchpage
 import brand
@@ -102,7 +103,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.141.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.141.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -757,10 +758,7 @@ class App(tk.Tk):
         win.bind("<Escape>", lambda e: win.destroy())
         t = tk.Text(win, wrap="word", font=("Segoe UI", 10), relief="flat", padx=16, pady=12, borderwidth=0,
                     bg=p["field"], fg=p["fg"], highlightthickness=0)
-        sb = ttk.Scrollbar(win, orient="vertical", command=t.yview)
-        t.configure(yscrollcommand=sb.set)
-        sb.pack(side="right", fill="y")
-        t.pack(fill="both", expand=True)
+        bars.upright(t)
         t.tag_configure("head", font=("Segoe UI", 12, "bold"), foreground=p["accent"], spacing1=12, spacing3=4)
         t.tag_configure("item", lmargin1=int(8 * self.scale), lmargin2=int(24 * self.scale), spacing3=3)
         for v in data:
@@ -995,10 +993,7 @@ class App(tk.Tk):
         frame = self.look.frame(parent)
         t = tk.Text(frame, wrap="word", font=("Consolas", 10) if mono else ("Segoe UI", 10), height=height,
                     relief="flat", padx=8, pady=6, undo=True, borderwidth=0)
-        sb = ttk.Scrollbar(frame, orient="vertical", command=t.yview)
-        t.configure(yscrollcommand=sb.set)
-        t.pack(side="left", fill="both", expand=True)
-        sb.pack(side="left", fill="y")
+        bars.upright(t)
         t.tag_configure("head", font=("Segoe UI", 10, "bold"))
         self.texts.append(t)
         return t
@@ -1014,10 +1009,7 @@ class App(tk.Tk):
             tree.heading(cid, text=title)
             tree.column(cid, width=int(width * self.scale), minwidth=int(60 * self.scale), stretch=stretch,
                         anchor="w" if stretch or width > self.SHORT or cid in left else "center")
-        sb = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
-        tree.configure(yscrollcommand=sb.set)
-        tree.pack(side="left", fill="both", expand=True)
-        sb.pack(side="left", fill="y")
+        bars.upright(tree)
         frame.pack(fill="both", expand=True)
         tables.Table(tree, sort, name)
         if wide:

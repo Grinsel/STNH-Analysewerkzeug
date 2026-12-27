@@ -9,6 +9,7 @@ from pathlib import Path
 from tkinter import ttk, messagebox
 import tkinter as tk
 
+import bars
 import deps
 import tables
 import widetable
@@ -61,10 +62,7 @@ class DepsPage:
         for cid, w in cols[1:]:
             self.tree.column(cid, width=int(w * app.scale), stretch=cid != "wo")
         tables.Table(self.tree, sort=False, name="deps")
-        sb = ttk.Scrollbar(fr, orient="vertical", command=self.tree.yview)
-        self.tree.configure(yscrollcommand=sb.set)
-        self.tree.pack(side="left", fill="both", expand=True)
-        sb.pack(side="left", fill="y")
+        bars.upright(self.tree)
         widetable.Wide(self.tree, app.scale)
         self.tree.bind("<<TreeviewOpen>>", lambda e: self._open(self.tree.focus()))
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._show_code())
