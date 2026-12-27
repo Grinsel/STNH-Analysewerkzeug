@@ -59,6 +59,7 @@ import devtalk
 import depspage
 import errorlog
 import flow
+import followup
 import ingame
 import journal
 import lang
@@ -108,7 +109,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.160.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.161.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -566,6 +567,7 @@ class App(tk.Tk):
         self._sent = False                                                   # selbst dorthin gemeldet (tellrepo.py)
         self._report = ""                                                    # Bericht im Berichte-Repo, aus dem der Fall stammt (pullcase.py)
         self._dialog: list[dict] = []                                        # Rückfragen der Entwickler (devtalk.py)
+        self._adds: list[dict] = []                                          # Nachmeldungen nach dem Melden (followup.py)
         self._typos, self._typos_ok, self._found_typos = [], [], []          # „Meintest du …?“ und was der Tester so lassen will (typos.py)
         self._then = None                                                    # was nach der laufenden Suche von selbst weitergeht: (Fall, Aufruf)
         self._stages, self._stage_ctx = {}, ""                               # großer Fall: Stand der Schritte (stages.py)
@@ -1595,6 +1597,7 @@ class App(tk.Tk):
             self.steps.show(steps.next_step(bool(self.txt_desc.get("1.0", "end").strip() or self.images), bool(self._bug_ctx_text),
                                             bool(self._last_bug_analysis), self.var_complex.get(), self.reported))
         self._show_talk()
+        self.report_page.show_after()
 
     # ---------- Absturzbericht ----------
     def watch(self, run: crash.Run, ended_badly: int):
@@ -2226,7 +2229,7 @@ class App(tk.Tk):
         if self._loading or not hasattr(self, "report_page"):
             return
         r = self.report_page
-        wanted = list(dict.fromkeys(self.images + r.shots + r.saves))
+        wanted = list(dict.fromkeys(self.images + r.shots + r.saves + [Path(p) for x in self._adds for p in x["files"]]))
         if not wanted and not self.case_id(create=False):
             return
         try:
@@ -3997,7 +4000,7 @@ class App(tk.Tk):
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
              "log_ids": self._log_ids, "retested": self._retested, "new_game": self.var_new_game.get(), "auto": self._auto, **({"proof": self._proof} if self._auto else {}), "suggestion": self._to_suggestion, "triage": self._triage,
-             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok), ("dialog", self._dialog), ("answers", self._answers), ("report", self._report), ("sent", self._sent)) if v},
+             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok), ("dialog", self._dialog), ("adds", self._adds), ("answers", self._answers), ("report", self._report), ("sent", self._sent)) if v},
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
 
@@ -4093,6 +4096,7 @@ class App(tk.Tk):
         self._typos_ok = [str(w) for w in d.get("typos_ok") or []]
         self._dialog, self._report = devtalk.clean(d.get("dialog")), str(d.get("report") or "")
         self._sent = d.get("sent") is True
+        self._adds = followup.clean(d.get("adds"))
         self._answers = [x for x in d.get("answers") or [] if isinstance(x, dict)]
         self.show_typos()
         self._merged, self._merged_into = d.get("merged") or [], d["merged_into"] if isinstance(d.get("merged_into"), dict) else {}
@@ -4253,7 +4257,7 @@ class App(tk.Tk):
         self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
         self._to_suggestion, self._triage = "", {}
         self._merged, self._merged_into, self._stages = [], {}, {}
-        self._typos, self._typos_ok, self._dialog, self._answers, self._report, self._sent = [], [], [], [], "", False
+        self._typos, self._typos_ok, self._dialog, self._adds, self._answers, self._report, self._sent = [], [], [], [], [], "", False
         self.show_typos()
         self._show_saves()
         self.deps_page.set_events([])
@@ -4793,7 +4797,7 @@ class App(tk.Tk):
         self.text_page.keep_typed()
         for win in [w for w in self.winfo_children() if isinstance(w, paste_box.Window)]:
             win.keep()
-        for win in [w for w in self.winfo_children() if isinstance(w, troublewin.Window)]:
+        for win in [w for w in self.winfo_children() if isinstance(w, (troublewin.Window, followup.Out))]:
             win.keep()
         for win in [w for w in self.winfo_children() if isinstance(w, scriptedit.Window)]:
             win.leave()                                      # Ungespeichertes liegt beim nächsten Öffnen wieder bereit

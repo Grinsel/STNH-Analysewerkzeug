@@ -1,0 +1,570 @@
+"""
+Nachmeldungen: was zu einem schon gemeldeten Fall später dazukommt, ohne den Fall oder seinen Bericht zu ändern.
+
+  Der Fall bekommt eine Liste „adds“, je Nachmeldung: day, version, said (wie eingetippt), text (englisch, so geht es hinaus), where, files (Bilder und Spielstände),
+  copied (lag schon in der Zwischenablage), forum und repo (steht wirklich dort), by (leer = von Hand, MIDAS = aus einem Sammelfall).
+  Kopiert heißt nicht gesendet: Für das Forum setzt der Tester den Haken selbst, für das Berichte-Repo setzt ihn das Werkzeug, wenn GitHub den Kommentar angenommen hat.
+
+  Out      unterer Teil des Fensters: englische Vorschau, übersetzen, kopieren, ins Repo, Haken
+  Window   die Nachmeldungen eines Falls. Er gehört zu diesem Fall, auch wenn inzwischen ein anderer offen ist
+"""
+from __future__ import annotations
+
+import json
+import re
+import threading
+import tkinter as tk
+import webbrowser
+from pathlib import Path
+from tkinter import filedialog, messagebox, ttk
+
+import caseflow
+import cases as cs
+import devtalk
+import english
+import flow
+import places
+import pullcase
+import report as rp
+import signin
+import signwin
+import winhelp
+from lang import tr
+from tips import tip
+
+SIGN = "➕"
+OPEN, GONE = "Nachmeldung offen", "nachgetragen"        # Filter in „Meldungen“
+MIDAS = "midas"
+BUTTON = f"{SIGN} Nachmeldung …"
+SAV = ".sav"
+
+
+# --------------------------------------------------------------------------
+# Was im Fall steht
+# --------------------------------------------------------------------------
+
+def clean(v) -> list[dict]:
+    """Aus einem gespeicherten Fall. Ältere haben keine Nachmeldungen."""
+    out = []
+    for x in v if isinstance(v, list) else []:
+        if isinstance(x, dict) and any(str(x.get(k) or "").strip() for k in ("said", "text")):
+            out.append({k: str(x.get(k) or "") for k in ("day", "version", "said", "text", "where", "by")} | {k: x.get(k) is True for k in ("copied", "forum", "repo")}
+                       | {"files": [str(p) for p in x["files"]] if isinstance(x.get("files"), list) else []})
+    return out
+
+
+def is_open(x: dict, link: str = "") -> bool:
+    """Fehlt sie noch? Es zählt der Ort, an dem der Fall steht: Mit einem Beitrag in Discord das Forum, sonst genügt auch das Berichte-Repo."""
+    return not x["forum"] and (not x["repo"] or cs.DISCORD_LINK.fullmatch(link) is not None)
+
+
+def waiting(v, link: str = "") -> int:
+    return sum(is_open(x, link) for x in clean(v))
+
+
+def standing(n: int, still: int) -> str:
+    """Zelle in „Meldungen“"""
+    return f"{SIGN} {still} {tr('offen')}" if still else f"✓ {n}" if n else ""
+
+
+def button(n: int) -> str:
+    return f"{SIGN} Nachmeldung ({n})" if n else BUTTON
+
+
+def head(version: str) -> str:
+    return "**Addendum**" + (f" ({version})" if version else "") + ":"
+
+
+def points(text: str) -> str:
+    """Jede Zeile wird ein Punkt der Liste."""
+    return "\n".join(x if re.match(r"[-*•] ", x) else f"- {x}" for line in text.splitlines() if (x := line.strip()))
+
+
+def message(said: str, version: str, where: str = "") -> str:
+    return "\n".join(x for x in (head(version), points(said), f"- Where: `{where}`" if where else "") if x)
+
+
+def add(d: dict, text: str, version: str, by: str = "") -> dict:
+    """Neue Nachmeldung in den Daten eines Falls, für Texte, die das Werkzeug selbst zusammenstellt."""
+    return d | {"adds": [*clean(d.get("adds")), clean([{"day": devtalk.today(), "version": version, "text": f"{head(version)}\n{text}", "by": by}])[0]]}
+
+
+def issue(app, link: str, report: str) -> int:
+    """Nummer des Berichts im Berichte-Repo, 0 = es gibt keinen."""
+    for x in (report, link):
+        if cs.REPORT_LINK.fullmatch(x):
+            return int(re.search(r"/(\d+)/?$", x)[1])
+        if x and (got := app.repo.links.get(x.rstrip("/").lower())):
+            return got["no"]
+    return 0
+
+
+def join(*parts: str) -> str:
+    """Mehrere Sätze in der Anzeigesprache hintereinander."""
+    return " ".join(tr(p) for p in parts if p)
+
+
+# --------------------------------------------------------------------------
+# Fenster
+# --------------------------------------------------------------------------
+
+class Out(signwin.Signing, tk.Toplevel):
+    """Alles, was mit dem fertigen Text geschieht. Wer davon erbt, baut oben seine Felder (fields) und sagt, was hineingehört (typed, compose, keep)."""
+    LESS = True
+    KEY, HEAD, SIZE = "followup", "Nachmeldung", (860, 760)
+
+    def __init__(self, app, case: str, account: signin.Account | None = None):
+        super().__init__(app)
+        self.app, self.case, self.account = app, case, account or signin.Account()
+        self.made = ""                                       # was die Vorschau zuletzt von selbst bekam
+        self.of = None                                       # Text, zu dem die Vorschau gehört
+        self.title(self.HEAD)
+        s = app.scale
+        places.remember(app, self, self.KEY, (int(self.SIZE[0] * s), int(self.SIZE[1] * s)))
+        self.minsize(int(620 * s), int(560 * s))
+        f = ttk.Frame(self, padding=14)
+        f.pack(fill="both", expand=True)
+        top = ttk.Frame(f)
+        top.pack(fill="x")
+        self.btn_post = ttk.Button(top, text="↗ Beitrag", command=self.post)
+        self.btn_post.pack(side="right", anchor="n")
+        self.lbl_case = app._wrapped(ttk.Label(top, text=self.name(), style="Head.TLabel"))
+        self.lbl_case.pack(side="left", fill="x", expand=True)
+        self.foot(f)
+        self.fields(f)
+        self.preview(f)
+        self.protocol("WM_DELETE_WINDOW", self.close)
+        self.bind("<Escape>", lambda e: self.close())
+        app.apply_theme()
+
+    # ---------- Aufbau ----------
+    def foot(self, f):
+        """Von unten nach oben, damit in einem niedrigen Fenster zuerst die Textfelder kleiner werden."""
+        app = self.app
+        low = ttk.Frame(f)
+        low.pack(side="bottom", fill="x", pady=(8, 0))
+        ttk.Button(low, text="Schließen", command=self.close).pack(side="right", anchor="n")
+        self.lbl = app._wrapped(ttk.Label(low))
+        self.lbl.pack(side="left", fill="x", expand=True)
+        self.sign_line(f)
+        self.sign_code(f)
+        ticks = ttk.Frame(f)
+        ticks.pack(side="bottom", fill="x", pady=(6, 0))
+        self.var_forum, self.var_repo = tk.BooleanVar(self), tk.BooleanVar(self)
+        ttk.Checkbutton(ticks, text="steht im Forum", variable=self.var_forum, command=self.ticked).pack(side="left")
+        self.chk_repo = ttk.Checkbutton(ticks, text="steht im Berichte-Repo", variable=self.var_repo, command=self.ticked)
+        self.chk_repo.pack(side="left", padx=12)
+        self.ticks = ticks
+        flow.Wrap(ticks, app.scale)
+        self.bar = ttk.Frame(f)
+        self.bar.pack(side="bottom", fill="x", pady=(8, 0))
+        self.copies = ttk.Frame(self.bar)
+        self.copies.pack(side="left")
+        self.btns: list[ttk.Button] = []
+        self.btn_files = tip(ttk.Button(self.bar, text="📎 Anhänge kopieren", command=self.copy_files), "In Discord mit Strg + V einfügen")
+        self.btn_repo = tip(ttk.Button(self.bar, text="🌐 Ins Berichte-Repo", command=self.send), "Öffentlich, als Kommentar unter deinem Bericht auf GitHub")
+
+    def preview(self, f):
+        app = self.app
+        top = ttk.Frame(f)
+        top.loose = True                                     # „Vorschau neu“ kommt und geht
+        top.pack(fill="x", pady=(8, 2))
+        ttk.Label(top, text="So geht es hinaus, auf Englisch", style="Head.TLabel").pack(side="left")
+        self.btn_tr = tip(ttk.Button(top, text="🌐 Ins Englische", style="Small.TButton", command=self.translate), "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind")
+        self.btn_tr.pack(side="right")
+        self.btn_again = tip(ttk.Button(top, text="↻ Vorschau neu", style="Small.TButton", command=self.again), "Verwirft deine Änderungen an der Vorschau und nimmt den Text von oben")
+        self.lbl_hint = app._wrapped(ttk.Label(f))
+        self.lbl_hint.pack(side="bottom", fill="x", pady=(4, 0))
+        self.box = app._textbox(f, height=7, mono=False)
+        self.box.master.pack(fill="both", expand=True)
+        self.box.bind("<Destroy>", lambda e: self.box in app.texts and app.texts.remove(self.box))
+        for ev in ("<KeyRelease>", "<<Paste>>", "<<Cut>>", "<<Undo>>"):
+            self.box.bind(ev, lambda e: self.after_idle(self.look), add="+")
+
+    # ---------- Der Fall ----------
+    def there(self) -> bool:
+        """Ist es der offene Fall?"""
+        return self.app.case_id(create=False) == self.case
+
+    def _case(self) -> cs.Case | None:
+        return next((c for c in self.app.known_cases if c.id == self.case), None)
+
+    def name(self) -> str:
+        return self.app._case_title() if self.there() else c.title if (c := self._case()) else self.case
+
+    @property
+    def link(self) -> str:
+        return self.app.report_page.link if self.there() else c.link if (c := self._case()) else ""
+
+    @property
+    def no(self) -> int:
+        return issue(self.app, self.link, self.app._report if self.there() else c.report if (c := self._case()) else "")
+
+    def write(self, change) -> bool:
+        """change(app) läuft im richtigen Fall, danach ist er gespeichert."""
+        app = self.app
+        with caseflow.at(app, self.case) as place:
+            if place.gone:
+                self.lbl.configure(text="Den Fall gibt es nicht mehr.")
+                return False
+            change(app)
+            app.sync_files()
+        if not place.other:
+            app.save_case()
+        app.refresh_cases()
+        app.cases_page.fill()
+        return True
+
+    def post(self):
+        if self.link:
+            self.app.report_page.show_post(self.link)
+
+    # ---------- Vorschau ----------
+    def text(self) -> str:
+        return self.box.get("1.0", "end").strip()
+
+    def show(self, text: str, made: str | None = None, of=None):
+        """made: was davon das Werkzeug geschrieben hat, None = alles."""
+        self.app._set_text(self.box, text)
+        self.made, self.of = text.strip() if made is None else made, self.typed() if of is None else of
+        self.look()
+
+    def follow(self):
+        """Die Vorschau geht mit, solange niemand sie geändert oder übersetzt hat."""
+        if self.text() == self.made:
+            if self.compose() != self.made:
+                self.show(self.compose())
+                return
+            self.of = self.typed()
+        self.look()
+
+    def again(self):
+        self.show(self.compose())
+
+    def look(self):
+        super().look()
+        app, text, now = self.app, self.text(), self.typed()
+        raw, old = bool(now) and text == self.made, bool(now) and text != self.made and self.of != now
+        if old and not self.btn_again.winfo_manager():
+            self.btn_again.pack(side="right", padx=(0, 6))
+        elif not old:
+            self.btn_again.pack_forget()
+        model, german = english.model(app), rp.german_left(text)
+        self.btn_tr.configure(state="normal" if raw and model and not self.busy else "disabled")
+        said = ("Der Text oben hat sich seitdem geändert." if old else
+                "" if not text or not raw and not german else
+                join("Noch nicht übersetzt." if raw else "⚠ Ein Teil ist noch deutsch.", "„🌐 Ins Englische“ macht das mit der lokalen KI." if raw and model else "Forum und Repo sind englisch, bitte hier selbst übersetzen."))
+        self.lbl_hint.configure(text=said, foreground=app.pal["warn"] if german or old else app.pal["muted"])
+        parts = rp.split_message(cs.private(text)) if text else []
+        if len(parts) != len(self.btns):
+            for b in self.btns:
+                b.destroy()
+            self.btns = [ttk.Button(self.copies, text="📋 Kopieren" if len(parts) == 1 else f"📋 Nachricht {n}", style="Accent.TButton", command=lambda n=n: self.copy(n - 1)) for n in range(1, len(parts) + 1)]
+            for b in self.btns:
+                b.pack(side="left", padx=(0, 6))
+        self.btn_files.pack(side="left", padx=(0, 6)) if self.files() else self.btn_files.pack_forget()
+        for w, on in ((self.btn_repo, bool(self.no)), (self.chk_repo, bool(self.no) or self.var_repo.get())):
+            if on != bool(w.winfo_manager()):
+                w.pack(side="left", padx=(0, 6)) if on else w.pack_forget()
+        self.btn_repo.configure(state="normal" if text and self.account.login and not self.busy else "disabled")
+        if self.no and not self.line.winfo_manager():
+            self.line.pack(side="bottom", fill="x", pady=(8, 0), before=self.ticks)
+        self.btn_post.configure(state="normal" if self.link else "disabled")
+
+    def files(self) -> list[Path]:
+        return []
+
+    # ---------- Übersetzen ----------
+    def translate(self):
+        app, now = self.app, self.typed()
+        if self.busy or not now:
+            return
+        if app._busy or app.batch:
+            self.lbl.configure(text=app.why_busy())
+            return
+        name, store = english.model(app), []
+        masked = english.mask(now, store)
+        if not english.worth(masked):
+            self.lbl.configure(text="Nichts zu übersetzen.")
+            return
+        cfg, able = dict(app.cfg), app._abilities.get(name, ())
+        self.busy = True
+        self.lbl.configure(text=f"Übersetze mit {name} …")
+        self.look()
+
+        def done(got: str, why: str):
+            if not self.winfo_exists():
+                return
+            self.busy = False
+            if got and self.text() == self.made and self.typed() == now:      # inzwischen Getipptes gilt
+                self.show(self.compose(got), made="", of=now)
+                self.keep()
+                self.lbl.configure(text="Übersetzt. Bitte lesen, bevor du es weitergibst.")
+            else:
+                self.lbl.configure(text=f"Übersetzen fehlgeschlagen: {why}" if why else "Inzwischen hat sich der Text geändert. Bitte noch einmal übersetzen." if got else "Die lokale KI hat keine brauchbare Übersetzung geliefert.")
+                self.look()
+
+        def work():
+            try:
+                got, why = english.unmask(english.ask(cfg, name, able, {"text": masked}).get("text"), english.marks(masked), store), ""
+            except Exception as exc:  # noqa: BLE001
+                got, why = "", str(exc)
+            app.q.put(("callback", lambda: done(got, why)))
+        threading.Thread(target=work, daemon=True).start()
+
+    # ---------- Hinaus ----------
+    def copy(self, n: int):
+        parts = rp.split_message(cs.private(self.text()))
+        if n >= len(parts) or not self.keep():
+            return
+        self.app.copy_str(parts[n])
+        self.sent("copied")
+        self.lbl.configure(text=join("Kopiert, aber noch nicht gesendet. Im Beitrag einfügen (Strg + V), danach hier „steht im Forum“ anhaken.", "Es sind mehrere Nachrichten." if len(parts) > 1 else ""))
+
+    def copy_files(self):
+        ok = winhelp.copy_files(self.files()[:rp.MAX_FILES], self.winfo_id())
+        self.lbl.configure(text="Anhänge kopiert, jetzt in Discord einfügen (Strg + V)." if ok else "Die Anhänge ließen sich nicht kopieren.")
+
+    def send(self):
+        """Als Kommentar unter den Bericht, derselbe Weg wie beim Melden: ohne private Namen in Pfaden, ohne Befehle an das Repo."""
+        import tellrepo
+        no = self.no
+        if self.busy or not no or not self.text() or not self.keep():
+            return
+        body = tellrepo.calm(cs.private(self.text()))
+        ask = ["⚠ Vielleicht steht das schon dort."] * (self.var_repo.get() or self.unsure) + ["⚠ Dein Benutzername kommt im Text vor."] * tellrepo.named(body) + ["⚠ Ein Teil ist noch deutsch."] * bool(rp.german_left(body))
+        if not messagebox.askyesno("Ins Berichte-Repo", "\n\n".join([f"Diesen Text öffentlich unter Bericht Nr. {no} schreiben, unter deinem GitHub-Namen?", *ask, body[:700] + (" …" if len(body) > 700 else "")]),
+                                   icon="warning" if ask else "question", default="no" if ask else "yes", parent=self):
+            return
+        self.sending = True
+        self.lbl.configure(text="Sende …")
+        self._work(lambda: self.account.comment(no, body), lambda _, exc: self._sent(no, exc))
+
+    def _sent(self, no: int, exc):
+        self.sending = False
+        if exc:
+            self.unsure = self.unsure or isinstance(exc, signin.Unsure)
+            self.lbl.configure(text=str(exc))
+            return
+        self.unsure = False
+        self.var_repo.set(True)
+        self.sent("repo")
+        self.app.activity.note("Fall", f"Nachtrag ins Berichte-Repo: Nr. {no}")
+        self.lbl.configure(text=join(f"Steht jetzt unter Bericht Nr. {no}.", "Bild und Spielstand bitte dort im Browser anhängen, die Seite geht gerade auf." if self.files() else ""))
+        if self.files():
+            webbrowser.open(f"{pullcase.REPO}/issues/{no}")
+
+    def ticked(self):
+        self.sent("forum", self.var_forum.get())
+        self.sent("repo", self.var_repo.get())
+
+    def close(self):
+        if self.sending:                                     # sonst wüsste niemand, ob es angekommen ist
+            return
+        self.keep()
+        self.closed = True
+        self.destroy()
+
+
+class Window(Out):
+    def __init__(self, app, case: str, last: bool = False, account: signin.Account | None = None):
+        """last: gleich die zuletzt dazugekommene zeigen, zum Beispiel aus MIDAS"""
+        self.items, self.at, self.attached = [], -1, []
+        super().__init__(app, case, account)
+        self.items = self.load()
+        first = len(self.items) - 1 if last else next((i for i, x in enumerate(self.items) if is_open(x, self.link)), -1)
+        self.choose(first)
+        if first < 0:
+            self.txt.focus_set()
+
+    def load(self) -> list[dict]:
+        if self.there():
+            return clean(self.app._adds)
+        try:
+            c = self._case()
+            return clean(json.loads(c.file.read_text(encoding="utf-8")).get("adds")) if c else []
+        except (OSError, ValueError, AttributeError):
+            return []
+
+    def fields(self, f):
+        app, s = self.app, self.app.scale
+        app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Für Neues zu einem Fall, der schon gemeldet ist. Der Bericht und der Status bleiben, wie sie sind. Von selbst geht nichts hinaus.")).pack(fill="x", pady=(2, 6))
+        self.tree = app._tree(f, (("day", "Tag", 100, False), ("version", "Mod-Version", 110, False), ("text", "Nachmeldung", 330, True), ("forum", "Im Forum", 90, False), ("repo", "Im Repo", 90, False)), sort=False, name="followups")
+        self.tree.configure(height=3, selectmode="browse")
+        self.tree.master.pack_configure(expand=False)
+        self.tree.bind("<<TreeviewSelect>>", lambda e: self.picked())
+        self.tree.bind("<Delete>", lambda e: self.drop())
+        row = ttk.Frame(f)
+        row.pack(fill="x", pady=(6, 0))
+        ttk.Label(row, text="Was ist neu?", style="Head.TLabel").pack(side="left")
+        self.btn_drop = ttk.Button(row, text="🗑 Löschen", style="Small.TButton", command=self.drop)
+        self.btn_drop.pack(side="right")
+        self.btn_new = ttk.Button(row, text="＋ Noch eine", style="Small.TButton", command=self.new)
+        self.btn_new.pack(side="right", padx=6)
+        self.txt = app._textbox(f, height=4, mono=False)
+        self.txt.master.pack(fill="x", pady=(2, 0))
+        self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
+        for ev in ("<KeyRelease>", "<<Paste>>", "<<Cut>>", "<<Undo>>"):
+            self.txt.bind(ev, lambda e: self.after_idle(self.follow), add="+")
+        line = ttk.Frame(f)
+        line.pack(fill="x", pady=(6, 0))
+        self.var_version, self.var_day, self.var_where = tk.StringVar(self), tk.StringVar(self), tk.StringVar(self)
+        for text, var, wide in (("Mod-Version:", self.var_version, 12), ("Datum:", self.var_day, 11), ("Stelle, wenn bekannt:", self.var_where, 34)):
+            ttk.Label(line, text=text).pack(side="left")
+            ent = ttk.Entry(line, textvariable=var, width=wide)
+            ent.pack(side="left", padx=(4, 12))
+            ent.bind("<KeyRelease>", lambda e: self.after_idle(self.framed))
+        flow.Wrap(line, s)
+        self.pins = ttk.Frame(f)
+        self.pins.pack(fill="x", pady=(6, 0))
+        ttk.Button(self.pins, text="🖼 Bild …", style="Small.TButton", command=self.pick_image).pack(side="left")
+        ttk.Button(self.pins, text="💾 Spielstand …", style="Small.TButton", command=self.pick_save).pack(side="left", padx=6)
+        self.btn_bare = ttk.Button(self.pins, text="Anhänge herausnehmen", style="Small.TButton", command=lambda: self.attach(None))
+        self.btn_bare.pack(side="right")
+        self.lbl_files = app._wrapped(ttk.Label(self.pins, style="Muted.TLabel"))
+        self.lbl_files.pack(side="left", fill="x", expand=True)
+
+    # ---------- Felder ----------
+    def typed(self) -> str:
+        return self.txt.get("1.0", "end").strip()
+
+    def compose(self, said: str = "") -> str:
+        said = said or self.typed()
+        return message(said, self.var_version.get().strip(), self.var_where.get().strip()) if said else ""
+
+    def frame_of(self) -> tuple[str, str]:
+        """Erste Zeile und Stelle: Sie gehen auch dann mit, wenn der Text dazwischen schon übersetzt ist."""
+        where = self.var_where.get().strip()
+        return head(self.var_version.get().strip()), f"- Where: `{where}`" if where else ""
+
+    def framed(self):
+        (top, end), (was_top, was_end) = self.frame_of(), self.frame
+        self.frame = top, end
+        if self.text() != self.made and (top, end) != (was_top, was_end):
+            lines = [x for x in self.text().split("\n") if not was_end or x != was_end]
+            if lines and lines[0] == was_top:
+                lines[0] = top
+            self.show("\n".join(lines + [end] * bool(end)), made=self.compose() if self.typed() else "", of=self.of)
+        else:
+            self.follow()
+
+    def files(self) -> list[Path]:
+        kept = self.app.files.copies(self.case) if self.attached else {}
+        return [p for x in self.attached if (p := kept.get(x) or Path(x)).is_file()]
+
+    def pick_image(self):
+        self.attach(filedialog.askopenfilenames(parent=self, filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp")]))
+
+    def pick_save(self):
+        self.attach(filedialog.askopenfilenames(parent=self, initialdir=str(self.app.save_root), filetypes=[("Spielstand", f"*{SAV}")]))
+
+    def attach(self, more):
+        """more = None nimmt alle heraus."""
+        self.attached = [] if more is None else list(dict.fromkeys(self.attached + [str(Path(p)) for p in more]))
+        self.keep()
+        self.look()
+
+    def look(self):
+        super().look()
+        self.lbl_files.configure(text=", ".join(Path(p).name for p in self.attached) or "Bild und Spielstand sind freiwillig.")
+        self.btn_bare.configure(state="normal" if self.attached else "disabled")
+        self.btn_drop.configure(state="normal" if self.at >= 0 else "disabled")
+        self.btn_new.configure(state="normal" if self.at >= 0 or self.typed() else "disabled")
+
+    # ---------- Liste ----------
+    def fill(self):
+        t = self.tree
+        t.delete(*t.get_children())
+        for i, x in enumerate(self.items):
+            words = " ".join((x["said"] or x["text"].partition("\n")[2] or x["text"]).split())
+            t.insert("", "end", iid=str(i), values=(x["day"], x["version"], words[:120], "✓" if x["forum"] else tr("kopiert") if x["copied"] else tr("nein"), "✓" if x["repo"] else tr("nein") if self.no else "–"))
+        if self.at >= 0:
+            t.selection_set(str(self.at))
+            t.see(str(self.at))
+
+    def picked(self):
+        got = self.tree.selection()
+        if got and int(got[0]) != self.at:
+            to = int(got[0])
+            self.keep()
+            self.choose(to)
+
+    def choose(self, i: int):
+        x = self.items[i] if 0 <= i < len(self.items) else {}
+        self.at = i if x else -1
+        self.var_version.set(x.get("version", "") or ("" if x else rp.mod_hash(self.app.version)))
+        self.var_day.set(x.get("day") or devtalk.today())
+        self.var_where.set(x.get("where", ""))
+        self.var_forum.set(x.get("forum", False))
+        self.var_repo.set(x.get("repo", False))
+        self.attached, self.unsure = list(x.get("files", ())), False
+        self.frame = self.frame_of()
+        self.app._set_text(self.txt, x.get("said", ""))
+        made = self.compose()
+        self.show(x.get("text") or made, made=made if x.get("said") or not x else "")
+        self.fill()
+
+    def new(self):
+        self.keep()
+        self.choose(-1)
+        self.txt.focus_set()
+
+    def keep(self) -> bool:
+        """Was in den Feldern steht, in den Fall. Ergebnis: Gibt es eine Nachmeldung, zu der sie gehören?"""
+        now = {"said": self.typed(), "text": self.text(), "version": self.var_version.get().strip(), "day": self.var_day.get().strip() or devtalk.today(), "where": self.var_where.get().strip(), "files": list(self.attached),
+               "forum": self.var_forum.get(), "repo": self.var_repo.get()}
+        if not now["said"] and not now["text"]:
+            return False
+        old = self.items[self.at] if self.at >= 0 else {}
+        if old and all(old[k] == v for k, v in now.items()):
+            return True
+        x = clean([old | now])[0]
+        if old:
+            self.items[self.at] = x
+        else:
+            self.items.append(x)
+            self.at = len(self.items) - 1
+        return self.save()
+
+    def save(self) -> bool:
+        ok = self.write(lambda app: setattr(app, "_adds", [dict(x) for x in self.items]))
+        self.fill()
+        return ok
+
+    def sent(self, how: str, on: bool = True):
+        if self.keep() and self.items[self.at][how] != on:
+            self.items[self.at][how] = on
+            self.save()
+
+    def drop(self):
+        if self.at < 0:
+            return
+        x = self.items[self.at]
+        words = " ".join((x["said"] or x["text"]).split())
+        if not messagebox.askyesno("Nachmeldung löschen", f"Diese Nachmeldung löschen?\n\n{x['day']}: {words[:200]}{' …' if len(words) > 200 else ''}\n\nWas schon im Forum oder im Repo steht, bleibt dort.", icon="warning", default="no", parent=self):
+            return
+        self.items.pop(self.at)
+        at, self.at = min(self.at, len(self.items) - 1), -1
+        self.save()
+        self.choose(at)
+
+
+def settle(app, case: str) -> bool:
+    """Offene Fenster zu diesem Fall sichern und schließen, bevor das Werkzeug selbst etwas dazulegt. False = eines sendet gerade."""
+    for w in [w for w in app.winfo_children() if isinstance(w, Out) and w.case == case]:
+        w.close()
+        if w.winfo_exists():
+            return False
+    return True
+
+
+def show(app, case: str, last: bool = False) -> Window | None:
+    """Ein Fenster je Fall. Nur für gemeldete: In einen Entwurf gehört Neues direkt hinein."""
+    c = next((c for c in app.known_cases if c.id == case), None)
+    if not (app.reported if app.case_id(create=False) == case else c and not c.kind and (c.link or c.status not in cs.UNSENT)):
+        app.var_info.set("Nachmeldungen gibt es erst für gemeldete Fälle. In einen Entwurf schreibst du Neues direkt hinein.")
+        return None
+    for w in [w for w in app.winfo_children() if isinstance(w, Window) and w.case == case]:
+        w.lift()
+        return w
+    return Window(app, case, last)

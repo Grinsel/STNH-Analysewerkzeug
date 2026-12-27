@@ -14,6 +14,7 @@ from tkinter import ttk
 
 import cases as cs
 import collect
+import followup
 import places
 import report as rp
 from lang import tr
@@ -231,7 +232,7 @@ class Window(tk.Toplevel):
                 failed = f"Nicht gespeichert: {exc}"
                 break
             made.append(cid)
-            notes += [sent] if sent else []
+            notes += [cid] if sent else []
             self.list = [x for x in self.list if x is not b]
         app.refresh_cases()
         if made:
@@ -239,5 +240,7 @@ class Window(tk.Toplevel):
             app.cases_page.show_auto(made)
         self.fill()
         self.lbl.configure(text=failed or ("1 Fall angelegt oder ergänzt. Er ist in „Meldungen“ markiert." if len(made) == 1 else f"{len(made)} Fälle angelegt oder ergänzt. Sie sind in „Meldungen“ markiert."))
-        for sent in notes:
-            collect.Addendum(app, sent)
+        if len(notes) == 1:
+            followup.show(app, notes[0], last=True)
+        elif notes:                                          # nicht für jeden ein Fenster
+            app.var_info.set(f"{len(notes)} Nachmeldungen liegen bereit. In „Meldungen“ stehen sie in der Spalte „Nachmeldung“.")

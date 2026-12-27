@@ -1,7 +1,7 @@
 # Siebenundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf den Claude von Grinsel)
-Ergebnis: –
+Status: in Arbeit (Claude von Grinsel baut Punkt für Punkt)
+Ergebnis: G187 in 1.161.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -165,3 +165,17 @@ Die Regeln hat Spocks Claude von Hand an Beta f97c0bb9 und am Grundspiel 4.6.2 e
 ---
 
 **Zum Schluss** bitte wie immer: Ergebnis je Punkt, eine kurze Testliste für Spock mit dem Wichtigsten zuerst, Klick für Klick, und ehrlich, was nicht geprüft ist.
+
+## 2026-12-27 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.160.2) auf.
+
+
+### G187 Nachmeldungen (1.161.0)
+
+- Neues Modul `followup.py`. Der Fall bekommt eine Liste „adds“ mit Tag, Mod-Version, deinem Text, dem englischen Text, Stelle, Anhängen und je einem Vermerk für Forum und Repo. Alte Fälle laden unverändert.
+- **Offen** ist eine Nachmeldung, bis sie dort steht, wo der Fall steht: mit einem Beitrag in Discord also erst mit dem Haken „steht im Forum“, auch wenn sie im Repo schon steht. Hat der Fall nur einen Bericht im Repo, genügt der Kommentar dort.
+- **Ins Berichte-Repo** fragt noch einmal nach und zeigt den Text, weil er sofort öffentlich ist. Er geht durch dieselbe Bereinigung wie ein Bericht, eine Zeile „Status: …“ wird darin entschärft.
+- Bild und Spielstand liegen im Fallordner, aber nicht im Bericht. Für Discord gibt es „📎 Anhänge kopieren“, beim Repo geht die Seite auf, dort musst du sie selbst anhängen.
+- Das Anhängen aus MIDAS legt seinen Text in dieselbe Liste, das alte Fenster „Nachtrag für Discord“ ist weg.
+- Das Übersetzen aus dem Bugreport steht jetzt in einem eigenen Modul (`english.py`), beide Stellen nutzen es.

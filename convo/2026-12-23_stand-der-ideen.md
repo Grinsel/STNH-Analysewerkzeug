@@ -258,6 +258,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G179 | MIDAS: weniger falsche Alarme, mehr sichere Funde | 1.160.0 |
 | G180 | „Problem melden“: weitere Schlüssel erkennen | 1.160.1 |
 | G182 | Sicherheit geprüft, Blick auf Runde 26 | 1.160.2 |
+| G187 | „➕ Nachmeldung …“ an gemeldeten Fällen: Text, Stelle, Bild, Spielstand, englische Vorschau, kopieren oder als Kommentar ins Berichte-Repo, mit Vermerk je Ort. Spalte und Filter in „Meldungen“, auch für das Anhängen aus MIDAS | 1.161.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

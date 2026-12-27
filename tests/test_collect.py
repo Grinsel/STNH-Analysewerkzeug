@@ -8,6 +8,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import cases  # noqa: E402
 import collect  # noqa: E402
+import followup  # noqa: E402
 import report as rp  # noqa: E402
 import sweep  # noqa: E402
 import textrefs  # noqa: E402
@@ -59,7 +60,7 @@ class Rules(unittest.TestCase):
         self.assertTrue(collect._named("`mod_b`. Ende mod_b.", "mod_b"))
 
     def test_long_addition_is_split_for_discord(self):
-        parts = collect.addendum(textrefs, [group("X", *(f"schluessel_nummer_{n}" for n in range(80)))])
+        parts = rp.split_message(collect.addendum(textrefs, [group("X", *(f"schluessel_nummer_{n}" for n in range(80)))]))
         self.assertGreater(len(parts), 1)
         self.assertTrue(all(rp.msg_len(p) <= 2000 for p in parts))
         self.assertEqual(sum(p.count("- `") for p in parts), 80)
@@ -107,10 +108,12 @@ class InTheTool(AppCase):
         w.show()
         self.assertIn("schon gemeldet", w.lbl.cget("text"))
         w.btn.invoke()
-        a, = [x for x in self.app.winfo_children() if isinstance(x, collect.Addendum)]
+        a, = [x for x in self.app.winfo_children() if isinstance(x, followup.Window)]
         a.btns[0].invoke()
         self.assertIn("More of the same", self.app.clipboard_get())
-        a.destroy()
+        x, = json.loads((self.app.CASES / "2026-12-01_100000.json").read_text(encoding="utf-8"))["adds"]
+        self.assertEqual((x["by"], x["forum"]), (followup.MIDAS, False))
+        a.close()
         w = collect.Window(self.app, self.app, textrefs, FOUND)
         w.cmb.current(0)
         w.var_new.set(False)

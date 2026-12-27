@@ -7623,10 +7623,6 @@
   "en": "The case already knows all of this.",
   "fi": "Tapaus sisältää jo kaiken tämän."
  },
- "Der Fall ist schon gemeldet. Danach gibt es einen kurzen Nachtrag zum Kopieren.": {
-  "en": "The case has already been reported. Afterwards you get a short addition to copy.",
-  "fi": "Tapaus on jo ilmoitettu. Sen jälkeen saat lyhyen kopioitavan lisäyksen."
- },
  "Der Fall lässt sich nicht lesen.": {
   "en": "The case cannot be read.",
   "fi": "Tapausta ei voi lukea."
@@ -7638,14 +7634,6 @@
  "An den Fall angehängt.": {
   "en": "Added to the case.",
   "fi": "Lisätty tapaukseen."
- },
- "Nachtrag für Discord": {
-  "en": "Addition for Discord",
-  "fi": "Lisäys Discordiin"
- },
- "Der Fall ist schon gemeldet. Diesen Text kannst du im Beitrag als Antwort einfügen.": {
-  "en": "The case has already been reported. You can paste this text into the post as a reply.",
-  "fi": "Tapaus on jo ilmoitettu. Voit liittää tämän tekstin viestiin vastauksena."
  },
  "Nicht gespeichert: {}": {
   "en": "Not saved: {}",
@@ -11322,5 +11310,233 @@
  "Nur bei dir": {
   "en": "Only yours",
   "fi": "Vain sinulla"
+ },
+ "{} Nachmeldungen liegen bereit. In „Meldungen“ stehen sie in der Spalte „Nachmeldung“.": {
+  "en": "{} follow-ups are ready. “Reports” shows them in the column “Follow-up”.",
+  "fi": "{} lisäilmoitusta on valmiina. ”Ilmoitukset” näyttää ne sarakkeessa ”Lisäilmoitus”."
+ },
+ "Nachmeldung": {
+  "en": "Follow-up",
+  "fi": "Lisäilmoitus"
+ },
+ "➕ Nachmeldung": {
+  "en": "➕ Follow-up",
+  "fi": "➕ Lisäilmoitus"
+ },
+ "➕ Nachmeldung …": {
+  "en": "➕ Follow-up …",
+  "fi": "➕ Lisäilmoitus …"
+ },
+ "Nachmeldung offen": {
+  "en": "follow-up open",
+  "fi": "lisäilmoitus avoinna"
+ },
+ "nachgetragen": {
+  "en": "added",
+  "fi": "lisätty"
+ },
+ "Neues zu einem gemeldeten Fall festhalten und weitergeben, ohne den Bericht zu ändern": {
+  "en": "Record and pass on something new about a reported case without changing the report",
+  "fi": "Kirjaa ja välitä uutta tietoa ilmoitetusta tapauksesta muuttamatta raporttia"
+ },
+ "Neues zu diesem Fall festhalten und weitergeben, ohne den Bericht zu ändern": {
+  "en": "Record and pass on something new about this case without changing the report",
+  "fi": "Kirjaa ja välitä uutta tietoa tästä tapauksesta muuttamatta raporttia"
+ },
+ "Zu diesem Fall wird gerade etwas gesendet.": {
+  "en": "Something is being sent for this case right now.",
+  "fi": "Tästä tapauksesta lähetetään juuri jotakin."
+ },
+ "Der Fall ist schon gemeldet. Danach liegt eine Nachmeldung zum Weitergeben bereit.": {
+  "en": "The case has already been reported. Afterwards a follow-up is ready to pass on.",
+  "fi": "Tapaus on jo ilmoitettu. Sen jälkeen lisäilmoitus on valmiina välitettäväksi."
+ },
+ "1 Nachmeldung ist noch nicht hinausgegangen.": {
+  "en": "1 follow-up has not gone out yet.",
+  "fi": "1 lisäilmoitusta ei ole vielä lähetetty."
+ },
+ "{} Nachmeldungen sind noch nicht hinausgegangen.": {
+  "en": "{} follow-ups have not gone out yet.",
+  "fi": "{} lisäilmoitusta ei ole vielä lähetetty."
+ },
+ "In Discord mit Strg + V einfügen": {
+  "en": "Paste in Discord with Ctrl + V",
+  "fi": "Liitä Discordiin näppäimillä Ctrl + V"
+ },
+ "Öffentlich, als Kommentar unter deinem Bericht auf GitHub": {
+  "en": "Public, as a comment below your report on GitHub",
+  "fi": "Julkisesti, kommenttina raporttisi alle GitHubissa"
+ },
+ "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind": {
+  "en": "Translates with the local AI. Code and game texts in quotation marks stay as they are",
+  "fi": "Kääntää paikallisella tekoälyllä. Koodi ja lainausmerkeissä olevat pelitekstit säilyvät ennallaan"
+ },
+ "Verwirft deine Änderungen an der Vorschau und nimmt den Text von oben": {
+  "en": "Discards your changes to the preview and uses the text from above",
+  "fi": "Hylkää muutoksesi esikatseluun ja käyttää yllä olevaa tekstiä"
+ },
+ "Der Text oben hat sich seitdem geändert.": {
+  "en": "The text above has changed since then.",
+  "fi": "Yllä oleva teksti on muuttunut sen jälkeen."
+ },
+ "Nachmeldungen gibt es erst für gemeldete Fälle. In einen Entwurf schreibst du Neues direkt hinein.": {
+  "en": "Follow-ups are only for reported cases. In a draft you simply add what is new.",
+  "fi": "Lisäilmoituksia voi tehdä vain ilmoitetuista tapauksista. Luonnokseen voit kirjoittaa uuden suoraan."
+ },
+ "steht im Berichte-Repo": {
+  "en": "is in the report repo",
+  "fi": "on raporttirepossa"
+ },
+ "steht im Forum": {
+  "en": "is in the forum",
+  "fi": "on foorumilla"
+ },
+ "Übersetze mit {} …": {
+  "en": "Translating with {} …",
+  "fi": "Käännetään mallilla {} …"
+ },
+ "Ins Berichte-Repo": {
+  "en": "To the report repo",
+  "fi": "Raporttirepoon"
+ },
+ "🌐 Ins Berichte-Repo": {
+  "en": "🌐 To the report repo",
+  "fi": "🌐 Raporttirepoon"
+ },
+ "＋ Noch eine": {
+  "en": "＋ Another one",
+  "fi": "＋ Vielä yksi"
+ },
+ "Stelle, wenn bekannt:": {
+  "en": "Place, if known:",
+  "fi": "Paikka, jos tiedossa:"
+ },
+ "Anhänge herausnehmen": {
+  "en": "Remove attachments",
+  "fi": "Poista liitteet"
+ },
+ "Nachmeldung löschen": {
+  "en": "Delete follow-up",
+  "fi": "Poista lisäilmoitus"
+ },
+ "Diese Nachmeldung löschen?\n\n{}: {}{}\n\nWas schon im Forum oder im Repo steht, bleibt dort.": {
+  "en": "Delete this follow-up?\n\n{}: {}{}\n\nWhat is already in the forum or in the repo stays there.",
+  "fi": "Poistetaanko tämä lisäilmoitus?\n\n{}: {}{}\n\nSe, mikä on jo foorumilla tai repossa, säilyy siellä."
+ },
+ "📎 Anhänge kopieren": {
+  "en": "📎 Copy attachments",
+  "fi": "📎 Kopioi liitteet"
+ },
+ "🌐 Ins Englische": {
+  "en": "🌐 Into English",
+  "fi": "🌐 Englanniksi"
+ },
+ "↻ Vorschau neu": {
+  "en": "↻ New preview",
+  "fi": "↻ Uusi esikatselu"
+ },
+ "Nichts zu übersetzen.": {
+  "en": "Nothing to translate.",
+  "fi": "Ei mitään käännettävää."
+ },
+ "Kopiert, aber noch nicht gesendet. Im Beitrag einfügen (Strg + V), danach hier „steht im Forum“ anhaken.": {
+  "en": "Copied, but not sent yet. Paste it into the post (Ctrl + V), then tick “is in the forum” here.",
+  "fi": "Kopioitu, mutta ei vielä lähetetty. Liitä se viestiketjuun (Ctrl + V) ja merkitse sitten tähän ”on foorumilla”."
+ },
+ "Es sind mehrere Nachrichten.": {
+  "en": "There are several messages.",
+  "fi": "Viestejä on useita."
+ },
+ "Anhänge kopiert, jetzt in Discord einfügen (Strg + V).": {
+  "en": "Attachments copied, now paste them in Discord (Ctrl + V).",
+  "fi": "Liitteet kopioitu, liitä ne nyt Discordiin (Ctrl + V)."
+ },
+ "Die Anhänge ließen sich nicht kopieren.": {
+  "en": "The attachments could not be copied.",
+  "fi": "Liitteitä ei voitu kopioida."
+ },
+ "⚠ Ein Teil ist noch deutsch.": {
+  "en": "⚠ Part of it is still German.",
+  "fi": "⚠ Osa on vielä saksaksi."
+ },
+ "Steht jetzt unter Bericht Nr. {}.": {
+  "en": "It is now below report no. {}.",
+  "fi": "Se on nyt raportin nro {} alla."
+ },
+ "Bild und Spielstand bitte dort im Browser anhängen, die Seite geht gerade auf.": {
+  "en": "Please attach the picture and the save game there in the browser, the page is just opening.",
+  "fi": "Liitä kuva ja tallennus siellä selaimessa, sivu avautuu juuri."
+ },
+ "Tag": {
+  "en": "Day",
+  "fi": "Päivä"
+ },
+ "Im Forum": {
+  "en": "In the forum",
+  "fi": "Foorumilla"
+ },
+ "kopiert": {
+  "en": "copied",
+  "fi": "kopioitu"
+ },
+ "Bild und Spielstand sind freiwillig.": {
+  "en": "Picture and save game are optional.",
+  "fi": "Kuva ja tallennus ovat vapaaehtoisia."
+ },
+ "So geht es hinaus, auf Englisch": {
+  "en": "This is what goes out, in English",
+  "fi": "Näin se lähtee, englanniksi"
+ },
+ "Noch nicht übersetzt.": {
+  "en": "Not translated yet.",
+  "fi": "Ei vielä käännetty."
+ },
+ "„🌐 Ins Englische“ macht das mit der lokalen KI.": {
+  "en": "“🌐 Into English” does that with the local AI.",
+  "fi": "”🌐 Englanniksi” tekee sen paikallisella tekoälyllä."
+ },
+ "Forum und Repo sind englisch, bitte hier selbst übersetzen.": {
+  "en": "Forum and repo are in English, please translate it here yourself.",
+  "fi": "Foorumi ja repo ovat englanniksi, käännä teksti tässä itse."
+ },
+ "Übersetzt. Bitte lesen, bevor du es weitergibst.": {
+  "en": "Translated. Please read it before you pass it on.",
+  "fi": "Käännetty. Lue se ennen kuin välität sen eteenpäin."
+ },
+ "⚠ Vielleicht steht das schon dort.": {
+  "en": "⚠ It may already be there.",
+  "fi": "⚠ Se on ehkä jo siellä."
+ },
+ "⚠ Dein Benutzername kommt im Text vor.": {
+  "en": "⚠ Your user name appears in the text.",
+  "fi": "⚠ Käyttäjänimesi esiintyy tekstissä."
+ },
+ "Diesen Text öffentlich unter Bericht Nr. {} schreiben, unter deinem GitHub-Namen?": {
+  "en": "Post this text publicly below report no. {}, under your GitHub name?",
+  "fi": "Julkaistaanko tämä teksti raportin nro {} alla GitHub-nimelläsi?"
+ },
+ "Für Neues zu einem Fall, der schon gemeldet ist. Der Bericht und der Status bleiben, wie sie sind. Von selbst geht nichts hinaus.": {
+  "en": "For anything new about a case that has already been reported. The report and the status stay as they are. Nothing goes out by itself.",
+  "fi": "Uusia tietoja varten tapauksesta, joka on jo ilmoitettu. Raportti ja tila säilyvät ennallaan. Mitään ei lähde itsestään."
+ },
+ "Inzwischen hat sich der Text geändert. Bitte noch einmal übersetzen.": {
+  "en": "The text has changed in the meantime. Please translate it again.",
+  "fi": "Teksti on sillä välin muuttunut. Käännä se uudelleen."
+ },
+ "Mod-Version:": {
+  "en": "Mod version:",
+  "fi": "Modin versio:"
+ },
+ "🖼 Bild …": {
+  "en": "🖼 Picture …",
+  "fi": "🖼 Kuva …"
+ },
+ "💾 Spielstand …": {
+  "en": "💾 Save game …",
+  "fi": "💾 Tallennus …"
+ },
+ "Sende …": {
+  "en": "Sending …",
+  "fi": "Lähetetään …"
  }
 }

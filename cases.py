@@ -194,6 +194,8 @@ class Case:
     report: str = ""            # Bericht im Berichte-Repo, aus dem der Fall stammt (pullcase.py)
     asked: int = 0              # Rückfragen der Entwickler, die auf eine Antwort warten (devtalk.py)
     sent: bool = False          # selbst ins Berichte-Repo gemeldet, nicht von dort geholt
+    adds: int = 0               # Nachmeldungen (followup.py)
+    adds_open: int = 0          # … davon noch nicht dort, wo der Fall steht
     talks: int = 0              # Nachrichten im Verlauf mit dem Entwickler
     into: str = ""              # Titel des Hauptfalls, in dem dieser aufgegangen ist (merge.py)
     words: frozenset = frozenset()                          # Wörter mit Unterstrich aus Titel und Beschreibung, klein: mögliche Schlüssel
@@ -343,7 +345,8 @@ class CaseIndex:
             stamp = (st := f.stat()).st_mtime_ns, st.st_size        # zweimal kurz hintereinander gespeichert: dieselbe Zeit
             if self._seen.get(f, (None,))[0] != stamp:
                 d = json.loads(f.read_text(encoding="utf-8"))
-                import devtalk                               # erst hier: Beide brauchen dieses Modul
+                import devtalk                               # erst hier: Alle brauchen dieses Modul
+                import followup
                 import glance
                 import proof
                 sent = str(d.get("status", "")), str(d.get("link", ""))
@@ -357,7 +360,7 @@ class CaseIndex:
                                              case_files(d), what.startswith("localisation/"),
                                              d.get("bugreport", {}).get("edition", ""),
                                              result=d["result"] if d.get("result") in RESULTS else result_of(d.get("analysis", ""), d.get("verdict", "")),
-                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), unproven=unproven, proof=proof.of(d), held=unproven and not proof.of(d), new_game=bool(d.get("new_game")), begun=str(d.get("bugreport", {}).get("vars", {}).get("save_start_version") or "").strip(), empire=" ".join(str(d.get("bugreport", {}).get("vars", {}).get("empire") or "").split())[:120], suggestion=str(d.get("suggestion") or ""), auto=d.get("auto", ""), forum=forum, tags=tuple(tags_of(d.get("bugreport", {})) or ()), level=glance.level(d), level_word=glance.word(d), asked=devtalk.waiting(d.get("dialog")), talks=len(devtalk.clean(d.get("dialog"))), report=str(d.get("report") or ""), sent=d.get("sent") is True,
+                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), unproven=unproven, proof=proof.of(d), held=unproven and not proof.of(d), new_game=bool(d.get("new_game")), begun=str(d.get("bugreport", {}).get("vars", {}).get("save_start_version") or "").strip(), empire=" ".join(str(d.get("bugreport", {}).get("vars", {}).get("empire") or "").split())[:120], suggestion=str(d.get("suggestion") or ""), auto=d.get("auto", ""), forum=forum, tags=tuple(tags_of(d.get("bugreport", {})) or ()), level=glance.level(d), level_word=glance.word(d), asked=devtalk.waiting(d.get("dialog")), talks=len(devtalk.clean(d.get("dialog"))), adds=len(followup.clean(d.get("adds"))), adds_open=followup.waiting(d.get("adds"), sent[1]), report=str(d.get("report") or ""), sent=d.get("sent") is True,
                                              into=str(d["merged_into"].get("title", "")) if isinstance(d.get("merged_into"), dict) else "", words=_words(f"{title}\n{forum}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None

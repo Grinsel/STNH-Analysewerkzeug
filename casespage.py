@@ -13,6 +13,7 @@ import cases as cs
 import devtalk
 import digest
 import flow
+import followup
 import glance
 import locate
 import look
@@ -34,7 +35,7 @@ from tips import CellTip, tip
 ALL, NONE, AUTO = "alle", "ohne Status", "automatisch gefunden"
 ARCHIVE = "Archiv"
 IN_REPO, ME = "im Repo", "ich"
-COLUMNS = (("status", "Status", 165), ("kind", "Art", 175), ("title", "Titel", 300), ("plan", "Einschätzung", 190), ("result", "Analyse", 135), ("about", "Event / Schlüssel", 170), ("tags", "Tags", 190), ("day", "Angelegt", 100),
+COLUMNS = (("status", "Status", 165), ("kind", "Art", 175), ("title", "Titel", 300), ("plan", "Einschätzung", 190), ("result", "Analyse", 135), ("adds", "Nachmeldung", 125), ("about", "Event / Schlüssel", 170), ("tags", "Tags", 190), ("day", "Angelegt", 100),
            ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190), ("repo", "Repo-Nr.", 80), ("who", "Von", 110), ("forum", "Titel im Forum", 260))
 
 
@@ -51,7 +52,7 @@ class CasesPage:
         ttk.Button(top, text="Fall öffnen", style="Accent.TButton", command=self.open_case).pack(side="right", anchor="n", padx=6)
         find = flow.Flow(top, app.scale)
         find.pack(side="left", fill="x", expand=True)
-        self.filters = (ALL, *cs.STATUS, NONE, AUTO, devtalk.ASKED)
+        self.filters = (ALL, *cs.STATUS, NONE, AUTO, devtalk.ASKED, followup.OPEN)
         self.cmb = ttk.Combobox(find, state="readonly", width=20)
         self.cmb.log_name = "Status"                         # fürs Protokoll: Die Beschriftung entsteht erst danach
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.fill())
@@ -81,6 +82,8 @@ class CasesPage:
         many.add(tip(ttk.Button(many, text="🏷 Tags …", command=self.pick_tags), "Tags für alle markierten Fälle setzen oder wegnehmen"))
         self.btn_talk = tip(ttk.Button(many, text=devtalk.button(0), command=self.dev_talk, state="disabled"), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten")
         many.add(self.btn_talk)
+        self.btn_add = tip(ttk.Button(many, text=followup.BUTTON, command=self.add_more, state="disabled"), "Neues zu einem gemeldeten Fall festhalten und weitergeben, ohne den Bericht zu ändern")
+        many.add(self.btn_add)
         self.btn_many_local = ttk.Button(many, text="🖥  Lokal analysieren", command=lambda: self.analyse("ollama"))
         self.model = ""                                     # leer = wie oben eingestellt
         self.cmb_model = ttk.Combobox(many, state="readonly", width=20)
@@ -125,7 +128,7 @@ class CasesPage:
         t.own, t.refill, t.every, t.parts = self.sort_by, self.fill, lambda col: self._all[col == "where"], self._parts
         t.names = lambda col, v: v if col == "tags" or col == "who" and v != ME else tr(v)
         t.order = {"status": cs.STATUS, "plan": (*cs.SIZES, *cs.WAYS)}
-        t.offer("status", "kind", "title", "plan", "result", "tags", "where", "retest", "repo", "who")
+        t.offer("status", "kind", "title", "plan", "result", "adds", "tags", "where", "retest", "repo", "who")
         self.tree.table.home = ("day", True)                 # neueste oben
         self.tree.table.show(self.tree.table.home)
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.open_case())
@@ -193,7 +196,7 @@ class CasesPage:
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
                "plan": lambda c: (cs.SIZES.index(c.size) if c.size in cs.SIZES else 9, cs.WAYS.index(c.way) if c.way in cs.WAYS else 9),
                "result": lambda c: glance.LEVELS.index(c.level) if c.level in glance.LEVELS else 9,
-               "where": lambda c: c.archived, "tags": lambda c: (not c.tags, ", ".join(c.tags).lower()), "forum": lambda c: (not c.forum, c.forum.lower()), "retest": lambda c: self._hint_rank(c),
+               "adds": lambda c: (-c.adds_open, -c.adds), "where": lambda c: c.archived, "tags": lambda c: (not c.tags, ", ".join(c.tags).lower()), "forum": lambda c: (not c.forum, c.forum.lower()), "retest": lambda c: self._hint_rank(c),
                "repo": lambda c: r["no"] if (r := app.repo.of(c)) else 10 ** 9, "who": lambda c: self._who(c).lower()}
         self._ask_hints(known)
         if self.var_only.get():
@@ -212,7 +215,7 @@ class CasesPage:
         for c in rows:
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
-            self.tree.insert("", "end", iid=c.id, values=(self._status(c), tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", self._about(c), ", ".join(c.tags), c.day,
+            self.tree.insert("", "end", iid=c.id, values=(self._status(c), tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", followup.standing(c.adds, c.adds_open), self._about(c), ", ".join(c.tags), c.day,
                                                           "✓" if c.link else "", (tr(ARCHIVE) if c.archived else "") + (f" → {c.into}" if c.into else ""),
                                                           self._hint_text(c), f"#{r['no']}" if (r := app.repo.of(c)) else "", tr(self._who(c)) if self._who(c) == ME else self._who(c), c.forum))
         self.tree.selection_set([i for i in chosen if i in self.shown])
@@ -253,16 +256,18 @@ class CasesPage:
     def _parts(self, c: cs.Case, col: str) -> list[str]:
         """Werte einer Zelle zum Filtern, deutsch."""
         got = {"status": lambda: [c.status], "kind": lambda: [self._kind(c)] + [AUTO] * c.unproven, "title": lambda: [devtalk.ASKED] * bool(c.asked) + [devtalk.TALKED] * bool(c.talks), "plan": lambda: [c.size, c.way, "wartet auf Claude" if c.wait else ""],
-               "result": lambda: [c.level_word if c.level else ""], "tags": lambda: list(c.tags), "where": lambda: [ARCHIVE if c.archived else ""], "retest": lambda: self._hint_parts(c), "repo": lambda: [IN_REPO] if self.app.repo.of(c) else [], "who": lambda: [self._who(c)]}[col]()
+               "result": lambda: [c.level_word if c.level else ""], "adds": lambda: [followup.OPEN if c.adds_open else followup.GONE] * bool(c.adds), "tags": lambda: list(c.tags), "where": lambda: [ARCHIVE if c.archived else ""], "retest": lambda: self._hint_parts(c), "repo": lambda: [IN_REPO] if self.app.repo.of(c) else [], "who": lambda: [self._who(c)]}[col]()
         return [x for x in got if x]
 
-    QUICK = {AUTO: ("kind", AUTO), devtalk.ASKED: ("title", devtalk.ASKED), NONE: ("status", "")}      # was die Auswahlliste „Status“ sonst noch anbietet
+    QUICK = {AUTO: ("kind", AUTO), devtalk.ASKED: ("title", devtalk.ASKED), followup.OPEN: ("adds", followup.OPEN), NONE: ("status", "")}      # was die Auswahlliste „Status“ sonst noch anbietet
+
+    BOX = ("status", "kind", "title", "adds")                # Spalten, die diese Auswahlliste filtert
 
     def _read_boxes(self):
         """Die beiden Auswahllisten oben sind eine Abkürzung für die Filter der Spalten. Hat jemand dort etwas gewählt, gilt es."""
         want, i, tag = self.tree.table.filters, self.cmb.current(), self.cmb_tag.get()
         if i >= 0 and i != self._boxes[0]:
-            for col in ("status", "kind", "title"):
+            for col in self.BOX:
                 want.pop(col, None)
             if self.filters[i] != ALL:
                 col, v = self.QUICK.get(self.filters[i], ("status", self.filters[i]))
@@ -275,8 +280,8 @@ class CasesPage:
     def _show_boxes(self, known: list[cs.Case]):
         """Und umgekehrt: Sie zeigen, was gilt. Passt es nicht in eine Zeile, steht dort „mehrere“."""
         want, several = self.tree.table.filters, tr("mehrere")
-        now = [(col, v) for col in ("status", "kind", "title") for v in want.get(col, ())]
-        at = next((i for i, x in enumerate(self.filters) if [self.QUICK.get(x, ("status", x))] == now), 0 if not any(c in want for c in ("status", "kind", "title")) else -1)
+        now = [(col, v) for col in self.BOX for v in want.get(col, ())]
+        at = next((i for i, x in enumerate(self.filters) if [self.QUICK.get(x, ("status", x))] == now), 0 if not any(c in want for c in self.BOX) else -1)
         if at >= 0:
             self.cmb.current(at)
         else:
@@ -420,6 +425,7 @@ class CasesPage:
             self.var_marked.set(f"{n} markiert")
             one = self.shown.get(self.tree.selection()[0]) if n == 1 else None
             self.btn_talk.configure(text=devtalk.button(one.talks if one else 0), state="normal" if one and not one.kind else "disabled")
+            self.btn_add.configure(text=followup.button(one.adds if one else 0), state="normal" if one and self._reported(one) else "disabled")
         self.bar.show(bool(n))
 
     @staticmethod
@@ -605,6 +611,8 @@ class CasesPage:
         m.add_command(label=tr("↗ Vorschlag dazu öffnen" if idea else "💡 Vorschlag daraus machen …"), command=(lambda: self.app.open_suggestion(idea)) if idea else self.to_suggestion,
                       state="normal" if one and not sel[0].kind and not busy else "disabled")
         m.add_command(label=tr(devtalk.button(sel[0].talks if one else 0)), command=self.dev_talk, state="normal" if one and not sel[0].kind and not busy else "disabled")
+        if one and self._reported(sel[0]):                   # im Entwurf gehört Neues in den Bericht selbst
+            m.add_command(label=tr(followup.button(sel[0].adds)), command=self.add_more, state="disabled" if busy else "normal")
         m.add_separator()
         m.add_command(label="⧉ " + tr("Zusammenlegen …") + (f" ({len(sel)})" if len(sel) > 1 else ""), command=self.join, state="normal" if len(sel) > 1 and not busy else "disabled")
         rest = [c for c in sel if not c.archived]
@@ -635,6 +643,14 @@ class CasesPage:
             if sel[0].id != app.case_id(create=False):
                 app.open_case_file(sel[0].file)
             app.dev_talk()
+
+    def _reported(self, c: cs.Case) -> bool:
+        """Beim offenen Fall zählt, was das Fenster weiß."""
+        return not c.kind and (self.app.reported if c.id == self.app.case_id(create=False) else bool(c.link) or c.status not in cs.UNSENT)
+
+    def add_more(self) -> followup.Window | None:
+        sel = self._chosen()
+        return followup.show(self.app, sel[0].id) if len(sel) == 1 else None
 
     def _idea_of(self, c: cs.Case) -> str:
         """Kennung des Vorschlags zu diesem Fall. Beim offenen Fall zählt, was das Fenster weiß."""
