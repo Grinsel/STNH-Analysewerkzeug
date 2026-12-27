@@ -237,6 +237,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G157 | Testmod: verständlicher Ablauf in fünf Schritten | 1.146.0 |
 | G158 | Testmod: Editor in den Einstellungen wählen | 1.146.1 |
 | G159 | Testmod: eingebauter Editor | 1.147.0 |
+| G160 | Testmod: Vorschläge der KI einbauen (offener Teil von E4) | 1.148.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

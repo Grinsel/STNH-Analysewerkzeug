@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -371,3 +371,13 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Nichts geht verloren:** Sicherung vor dem ersten Speichern je Sitzung, Rückfrage beim Schließen und wenn ein anderes Programm gespeichert hat, Entwurf gut eine Sekunde nach dem letzten Tastendruck.
 - **Nur die Testmod:** Vor jedem Speichern wird der Ort neu geprüft (`TestMod.own`), auch über Verknüpfungen. Dafür gibt es einen Test.
 - **Lange Dateien:** gefärbt wird nur, was zu sehen ist. Ein Test öffnet 19.000 Zeilen und misst das Tippen.
+
+### G160 Vorschläge der KI einbauen (1.148.0)
+
+- Knopf im Editor mit lokaler KI, Claude und Gemini, mit der üblichen Rückfrage. Die KI bekommt die Analyse und den Block um die Stelle des Falls, oder das, was du markiert hast. Der Prompt der normalen Analyse ist unverändert.
+- Vorher und Nachher, „✓ Einbauen“ und „Verwerfen“. Eingebaut wird nur ins Textfeld, Strg + Z nimmt es als Ganzes zurück. Tippst du inzwischen weiter, wird die Stelle neu gesucht.
+- Steht der bisherige Text nicht genau einmal da, ist „Einbauen“ gesperrt und der Editor springt zur vermuteten Stelle.
+- Einwände ohne KI: erfundene Dateien, neue Namen, die weder in der Mod noch im Grundspiel vorkommen, und Klammern. `chain.check_claims` passte dafür nicht, es prüft eine ganze Analyse gegen ihre Belege. Nachgeschlagen wird im selben Verzeichnis wie bei „Meintest du …?“.
+- „⤵ Markiertes einfügen“ übernimmt Code aus der Lösung ohne neue Anfrage.
+- Die Notiz der Testmod nennt die KI, aber nur, wenn die Änderung beim Speichern noch dasteht. „Funktioniert“ setzt nur der Tester.
+- Betrifft ein Vorschlag eine andere Datei der Mod, sagt das Werkzeug, dass du sie zuerst holen musst.

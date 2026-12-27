@@ -10518,5 +10518,117 @@
  "Vor dieser Zeile fehlt wohl eine schließende Klammer, geöffnet in Zeile {}.": {
   "en": "A closing bracket is probably missing before this line, opened in line {}.",
   "fi": "Ennen tätä riviä puuttuu luultavasti sulkeva sulku, avattu rivillä {}."
+ },
+ "✨ Änderung vorschlagen lassen": {
+  "en": "✨ Have a change suggested",
+  "fi": "✨ Pyydä muutosehdotus"
+ },
+ "Eine KI schreibt die Lösung der Analyse als Änderung an dieser Stelle. Eingebaut wird sie erst, wenn du es willst": {
+  "en": "An AI writes the fix from the analysis as a change at this place. It is only built in when you want it",
+  "fi": "Tekoäly kirjoittaa analyysin ratkaisun muutoksena tähän kohtaan. Se lisätään vasta, kun haluat"
+ },
+ "⤵ Markiertes einfügen": {
+  "en": "⤵ Insert selection",
+  "fi": "⤵ Lisää valittu"
+ },
+ "Fügt den markierten Text an der Schreibmarke ein, ohne KI": {
+  "en": "Inserts the selected text at the cursor, without AI",
+  "fi": "Lisää valitun tekstin kohdistimen kohdalle, ilman tekoälyä"
+ },
+ "✓ Einbauen": {
+  "en": "✓ Build in",
+  "fi": "✓ Lisää"
+ },
+ "Verwerfen": {
+  "en": "Discard",
+  "fi": "Hylkää"
+ },
+ "Dafür braucht der offene Fall eine Analyse mit einer Lösung.": {
+  "en": "For this the open case needs an analysis with a fix.",
+  "fi": "Tätä varten avoin tapaus tarvitsee analyysin, jossa on ratkaisu."
+ },
+ "Diese KI ist gerade nicht bereit.": {
+  "en": "This AI is not ready right now.",
+  "fi": "Tämä tekoäly ei ole juuri nyt valmis."
+ },
+ "Nicht gestartet, die KI wurde nicht gefragt.": {
+  "en": "Not started, the AI was not asked.",
+  "fi": "Ei käynnistetty, tekoälyltä ei kysytty."
+ },
+ "Die KI schreibt einen Vorschlag. Du kannst weiterarbeiten.": {
+  "en": "The AI is writing a suggestion. You can keep working.",
+  "fi": "Tekoäly kirjoittaa ehdotusta. Voit jatkaa työskentelyä."
+ },
+ "Die KI schlägt keine Änderung vor.": {
+  "en": "The AI does not suggest a change.",
+  "fi": "Tekoäly ei ehdota muutosta."
+ },
+ "In der Antwort steht keine Änderung, die sich auswerten lässt. Sie steht im Debug-Ordner.": {
+  "en": "The answer contains no change that can be read. It is in the debug folder.",
+  "fi": "Vastauksessa ei ole tulkittavaa muutosta. Se on debug-kansiossa."
+ },
+ "1 Vorschlag. Bitte prüfen, die KI kann sich irren.": {
+  "en": "1 suggestion. Please check it, the AI can be wrong.",
+  "fi": "1 ehdotus. Tarkista se, tekoäly voi erehtyä."
+ },
+ "{} Vorschläge. Bitte prüfen, die KI kann sich irren.": {
+  "en": "{} suggestions. Please check them, the AI can be wrong.",
+  "fi": "{} ehdotusta. Tarkista ne, tekoäly voi erehtyä."
+ },
+ "Vorschlag {} von {}": {
+  "en": "Suggestion {} of {}",
+  "fi": "Ehdotus {}/{}"
+ },
+ "Vorher:": {
+  "en": "Before:",
+  "fi": "Ennen:"
+ },
+ "Nachher:": {
+  "en": "After:",
+  "fi": "Jälkeen:"
+ },
+ "(nichts, die Zeilen fallen weg)": {
+  "en": "(nothing, the lines are removed)",
+  "fi": "(ei mitään, rivit poistuvat)"
+ },
+ "Eingebaut, aber noch nicht gespeichert. Strg + Z nimmt es zurück.": {
+  "en": "Built in, but not saved yet. Ctrl + Z takes it back.",
+  "fi": "Lisätty, mutta ei vielä tallennettu. Ctrl + Z peruu sen."
+ },
+ "Bitte zuerst oben rechts in der Lösung den Code markieren.": {
+  "en": "Please select the code in the fix at the top right first.",
+  "fi": "Valitse ensin koodi oikeasta yläkulmasta ratkaisusta."
+ },
+ "einer KI": {
+  "en": "an AI",
+  "fi": "tekoäly"
+ },
+ "Inzwischen ist ein anderer Fall offen. Bitte zuerst den Fall öffnen, zu dem diese Datei gehört.": {
+  "en": "Another case is open meanwhile. Please open the case this file belongs to first.",
+  "fi": "Toinen tapaus on nyt auki. Avaa ensin tapaus, johon tämä tiedosto kuuluu."
+ },
+ "Betrifft eine andere Datei: {}. Hol sie zuerst in die Testmod.": {
+  "en": "Concerns another file: {}. Get it into the test mod first.",
+  "fi": "Koskee toista tiedostoa: {}. Hae se ensin testimodiin."
+ },
+ "Der bisherige Text steht {}-mal in der Datei. Bitte selbst ändern.": {
+  "en": "The previous text appears {} times in the file. Please change it yourself.",
+  "fi": "Aiempi teksti esiintyy tiedostossa {} kertaa. Muuta itse."
+ },
+ "Der bisherige Text steht so nicht in der Datei. Bitte selbst ändern.": {
+  "en": "The previous text is not in the file like this. Please change it yourself.",
+  "fi": "Aiempaa tekstiä ei ole tiedostossa tällaisena. Muuta itse."
+ },
+ "Ob es die neuen Namen gibt, ließ sich nicht nachsehen. Bitte erst „Im Mod suchen“ ausführen: {}": {
+  "en": "It was not possible to look up whether the new names exist. Please run “Search in mod” first: {}",
+  "fi": "Uusien nimien olemassaoloa ei voitu tarkistaa. Suorita ensin haku modista: {}"
+ },
+ "„{}“ kommt sonst nirgends vor, weder in der Mod noch im Grundspiel.": {
+  "en": "“{}” does not appear anywhere else, neither in the mod nor in the base game.",
+  "fi": "”{}” ei esiinny missään muualla, ei modissa eikä peruspelissä."
+ },
+ "Danach passen die Klammern nicht mehr, Zeile {}.": {
+  "en": "The brackets no longer match afterwards, line {}.",
+  "fi": "Sen jälkeen sulut eivät enää täsmää, rivi {}."
  }
 }

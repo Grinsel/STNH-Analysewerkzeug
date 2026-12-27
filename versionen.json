@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.148.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Editor: „✨ Änderung vorschlagen lassen“ fragt eine KI nach der Änderung für die Stelle aus dem Fall. Vorher und Nachher stehen nebeneinander, eingebaut wird sie erst auf Klick",
+   "Das Werkzeug prüft jeden Vorschlag ohne KI: Passt die Stelle genau, gibt es die Namen, stimmen die Klammern?",
+   "Code aus der Lösung der Analyse lässt sich markieren und ohne neue Anfrage einfügen"
+  ],
+  "en": [
+   "Editor: “✨ Have a change suggested” asks an AI for the change at the place from the case. Before and after are shown, it is only built in when you click",
+   "The tool checks every suggestion without AI: does the place match exactly, do the names exist, do the brackets match?",
+   "Code from the fix of the analysis can be selected and inserted without a new request"
+  ],
+  "fi": [
+   "Editori: ”✨ Pyydä muutosehdotus” kysyy tekoälyltä muutosta tapauksen kohtaan. Ennen ja jälkeen näytetään, ja muutos lisätään vasta napsautuksesta",
+   "Työkalu tarkistaa jokaisen ehdotuksen ilman tekoälyä: täsmääkö kohta, ovatko nimet olemassa, täsmäävätkö sulut?",
+   "Analyysin ratkaisun koodin voi valita ja lisätä ilman uutta pyyntöä"
+  ]
+ },
+ {
   "version": "1.147.0",
   "datum": "27.12.2026",
   "de": [

@@ -13,8 +13,10 @@ from pathlib import Path
 from tkinter import messagebox, simpledialog, ttk
 
 import bars
+import cloud
 import devtalk
 import places
+import proposals
 import scriptfile as sf
 from lang import tr
 from tips import tip
@@ -31,8 +33,14 @@ class Window(tk.Toplevel):
         super().__init__(app)
         self.app, self.tm, self.rel, self.saved, self.doc = app, tm, rel, saved, doc
         self.drafts = sf.Drafts(app.app_dir / "testmod_entwuerfe", tm.root, rel)
+        self.case = app.case_id(create=False)                # zu diesem Fall gehören Lösung und Fundstellen
         self.backed = False                                  # gibt es in dieser Sitzung schon eine Sicherung?
         self.original: list[str] = []
+        self.raw = tk.Text(self)                             # was die KI gerade schreibt, bleibt unsichtbar
+        self.badge = ttk.Label(self)
+        self.offers: list[proposals.Change] = []
+        self.at_offer, self.engine = 0, ""
+        self.origins: list[tuple[str, str]] = []             # (von welcher KI, eingebauter Text)
         self._jobs: dict[str, str] = {}
         self._run = 0                                        # Kennung des letzten Vergleichs
         self.spots = self._spots()
@@ -54,6 +62,10 @@ class Window(tk.Toplevel):
         self.btn_spot.pack(side="left", padx=(6, 0))
         self.extra = ttk.Frame(top)                          # Platz für weitere Knöpfe
         self.extra.pack(side="left", padx=(6, 0))
+        self.btn_ai = tip(ttk.Menubutton(self.extra, text="✨ Änderung vorschlagen lassen"), "Eine KI schreibt die Lösung der Analyse als Änderung an dieser Stelle. Eingebaut wird sie erst, wenn du es willst")
+        self.btn_ai.pack(side="left")
+        self.menu_ai = tk.Menu(self.btn_ai, tearoff=False, postcommand=self._fill_menu)
+        self.btn_ai.configure(menu=self.menu_ai)
         self.lbl_at = ttk.Label(top, style="Muted.TLabel")
         self.lbl_at.pack(side="right")
         self.lbl = app._wrapped(ttk.Label(f))
@@ -88,6 +100,9 @@ class Window(tk.Toplevel):
         self.sol = part("Lösung laut KI-Analyse", 12)
         self.sol.tag_configure("bold", font=("Consolas", 10, "bold"))
         self.dif = part("Unterschied zum Original (- alt, + neu)", 12)
+        self.btn_code = tip(ttk.Button(self.sol.master.master, text="⤵ Markiertes einfügen", style="Small.TButton", command=self.insert_code), "Fügt den markierten Text an der Schreibmarke ein, ohne KI")
+        self.btn_code.pack(side="bottom", anchor="w", pady=(4, 0), before=self.sol.master)
+        self._build_proposals(right)
         self.sol.bind("<Key>", self._readonly)
         self.dif.bind("<Key>", self._readonly)
         t.bind("<Destroy>", lambda e: t in app.texts and app.texts.remove(t))
@@ -489,6 +504,8 @@ class Window(tk.Toplevel):
         self.txt.edit_modified(False)
         self.drafts.drop()
         self._title()
+        for who in dict.fromkeys(w for w, new in self.origins if new.strip() and new.strip() in text):      # wieder Zurückgenommenes zählt nicht
+            self.tm.add_note(self.rel, f"Änderung vorgeschlagen von {who}")
         odd = [] if self.file.suffix.lower() in (".yml", ".yaml", ".csv", ".md", ".json", ".log") else sf.brackets(text)
         if odd:
             self.tell(f"Gespeichert. ⚠ Zeile {odd[0][0]}: {tr(odd[0][1])}", "warn")
@@ -509,6 +526,163 @@ class Window(tk.Toplevel):
     def leave(self):
         """Das Werkzeug geht zu: Ungespeichertes liegt beim nächsten Öffnen wieder bereit."""
         self.keep()
+
+
+    # ---------- Vorschläge der KI ----------
+    def _build_proposals(self, right: ttk.PanedWindow):
+        self.right = right
+        f = self.prop = ttk.Frame(right, padding=(10, 0, 0, 0))      # kommt und geht
+        top = ttk.Frame(f)
+        top.pack(fill="x", pady=(0, 2))
+        self.lbl_prop = ttk.Label(top, style="Head.TLabel")
+        self.lbl_prop.pack(side="left")
+        ttk.Button(top, text="▶", width=3, command=lambda: self.turn(1)).pack(side="right")
+        ttk.Button(top, text="◀", width=3, command=lambda: self.turn(-1)).pack(side="right", padx=2)
+        low = ttk.Frame(f)
+        low.pack(side="bottom", fill="x", pady=(4, 6))
+        self.btn_take = ttk.Button(low, text="✓ Einbauen", style="Accent.TButton", command=self.take)
+        self.btn_take.pack(side="left")
+        ttk.Button(low, text="Verwerfen", command=self.drop).pack(side="left", padx=6)
+        self.lbl_odd = self.app._wrapped(ttk.Label(f, foreground=self.app.pal["warn"]))
+        self.lbl_odd.pack(side="bottom", fill="x", pady=(4, 0))
+        self.box = self.app._textbox(f, height=12)
+        self.box.master.pack(fill="both", expand=True)
+        self.box.bind("<Key>", self._readonly)
+        self.box.bind("<Destroy>", lambda e: self.box in self.app.texts and self.app.texts.remove(self.box))
+
+    def _fill_menu(self):
+        app, m, p = self.app, self.menu_ai, self.app.pal
+        m.delete(0, "end")
+        m.configure(bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"], disabledforeground=p["muted"])
+        for engine, name in (("ollama", tr("Lokale KI")), ("claude", "Claude"), *((x.id, x.name) for x in cloud.PROVIDERS.values())):
+            if engine in ("ollama", "claude") or cloud.ready(engine):
+                m.add_command(label=name, command=lambda e=engine: self.suggest(e), state="normal" if app.engine_ready(engine) else "disabled")
+
+    def suggest(self, engine: str) -> bool:
+        """Eine Anfrage, nach der üblichen Rückfrage. Gefragt wird nur nach der Stelle, die der Fall nennt oder die markiert ist."""
+        app, t = self.app, self.txt
+        analysis = str(getattr(app, "_last_bug_analysis", "") or "")
+        if self.locked or not analysis.strip():
+            self.tell("Dafür braucht der offene Fall eine Analyse mit einer Lösung.", "warn")
+            return False
+        if app.case_id(create=False) != self.case:
+            self.tell("Inzwischen ist ein anderer Fall offen. Bitte zuerst den Fall öffnen, zu dem diese Datei gehört.", "warn")
+            return False
+        if app.hindered():
+            self.tell(app.why_busy(), "warn")
+            return False
+        if not app.engine_ready(engine):
+            self.tell("Diese KI ist gerade nicht bereit.", "warn")
+            return False
+        lines = self.text.split("\n")
+        if t.tag_ranges("sel"):
+            first, last = int(t.index("sel.first").split(".")[0]), int(t.index("sel.last").split(".")[0])
+            last = min(last, first + proposals.MOST)
+        else:
+            first, last = proposals.piece(lines, int(t.index("insert").split(".")[0]))
+        if not app.may_ask(engine):
+            self.tell("Nicht gestartet, die KI wurde nicht gefragt.")
+            return False
+        text = proposals.prompt(self.rel, analysis, lines[first - 1:last], first)
+        mod, game = app._paths()
+        rel = self.rel
+        self.engine = engine
+
+        def job(complete) -> str:
+            answer = complete(engine, text)
+            found = proposals.parse(answer)
+            try:
+                known = proposals.knows(app, mod, game) if found else None
+            except (OSError, ValueError, AttributeError, KeyError):
+                known = None
+            files = set(getattr(app.search, "lines", None) or ()) | {rel}
+            job.found = [proposals.check(c, rel, lines, files, known) for c in found]
+            return answer
+        job.found = []
+        app._ai_case, app._extra_dirs = "", []
+        self.tell("Die KI schreibt einen Vorschlag. Du kannst weiterarbeiten.")
+        app.run_ai(engine, "", self.raw, self.badge, lambda answer: self.winfo_exists() and self.offer(job.found, answer), job=job, apart=True)
+        return True
+
+    def offer(self, found: list, answer: str = ""):
+        self.offers, self.at_offer = found, 0
+        if not found:
+            self._hide_offers()
+            self.tell("Die KI schlägt keine Änderung vor." if "KEINE ÄNDERUNG" in answer.upper() else "In der Antwort steht keine Änderung, die sich auswerten lässt. Sie steht im Debug-Ordner.", "warn")
+            return
+        self.right.insert(0, self.prop, weight=2)
+        self.show_offer()
+        self.tell("1 Vorschlag. Bitte prüfen, die KI kann sich irren." if len(found) == 1 else f"{len(found)} Vorschläge. Bitte prüfen, die KI kann sich irren.")
+
+    def _hide_offers(self):
+        if str(self.prop) in [str(x) for x in self.right.panes()]:
+            self.right.forget(self.prop)
+
+    def show_offer(self):
+        c, w, p = self.offers[self.at_offer], self.box, self.app.pal
+        if c.line:                                           # inzwischen wurde vielleicht weitergetippt
+            found = proposals.places(self.text.split("\n"), c.old)
+            c.line = found[0] if len(found) == 1 else 0
+        self.lbl_prop.configure(text=f"Vorschlag {self.at_offer + 1} von {len(self.offers)}")
+        w.delete("1.0", "end")
+        w.tag_configure("new", foreground=p["ok"])
+        w.tag_configure("old", foreground=p["bad"])
+        w.insert("end", tr("Vorher:") + "\n", "head")
+        w.insert("end", c.old.strip("\n") + "\n\n", "old")
+        w.insert("end", tr("Nachher:") + "\n", "head")
+        w.insert("end", c.new.strip("\n") or tr("(nichts, die Zeilen fallen weg)"), "new")
+        self.lbl_odd.configure(text="\n".join("⚠ " + tr(x) for x in c.objections), foreground=p["warn"])
+        self.btn_take.configure(state="normal" if c.line else "disabled")
+        if c.line or c.near:
+            self.jump(c.line or c.near)
+
+    def turn(self, step: int):
+        if self.offers:
+            self.at_offer = (self.at_offer + step) % len(self.offers)
+            self.show_offer()
+
+    def take(self):
+        """In das Textfeld, gespeichert wird erst mit „Speichern“. Strg + Z nimmt den Vorschlag als Ganzes zurück."""
+        c, t = self.offers[self.at_offer], self.txt
+        self.show_offer()                                    # sucht die Stelle noch einmal
+        if not c.line or self.locked:
+            return
+        last = c.line + len(c.old.strip("\n").split("\n")) - 1
+        new = c.new.strip("\n")
+        if new.strip():
+            self.as_one(lambda: t.replace(f"{c.line}.0", f"{last}.end", new))
+        else:
+            self.as_one(lambda: t.delete(f"{c.line}.0", f"{last + 1}.0"))
+        self.origins.append((self.app.engine_name(self.engine), c.new))
+        self.changed()
+        self.jump(c.line)
+        self.drop()
+        self.tell("Eingebaut, aber noch nicht gespeichert. Strg + Z nimmt es zurück.")
+
+    def drop(self):
+        """Diesen Vorschlag weglegen."""
+        if self.offers:
+            self.offers.pop(self.at_offer)
+        if self.offers:
+            self.at_offer %= len(self.offers)
+            self.show_offer()
+        else:
+            self._hide_offers()
+
+    def insert_code(self):
+        """Markierter Text aus der Lösung an die Schreibmarke."""
+        w, t = self.sol, self.txt
+        text = w.get("sel.first", "sel.last") if w.tag_ranges("sel") else ""
+        if not text.strip():
+            self.tell("Bitte zuerst oben rechts in der Lösung den Code markieren.", "warn")
+            return
+        if self.locked:
+            return
+        self.as_one(lambda: t.insert("insert", text))
+        by = next((str(x.get("by") or "") for x in reversed(self.app._answers) if text.strip() in str(x.get("text") or "")), "")
+        self.origins.append((by or tr("einer KI"), text))
+        self.changed()
+        t.focus_set()
 
 
 def show(app, tm, rel: str, line: int = 0, saved=lambda: None) -> Window:

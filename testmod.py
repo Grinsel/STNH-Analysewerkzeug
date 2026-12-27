@@ -125,6 +125,13 @@ class TestMod:
         b = mine.read_text(encoding="utf-8-sig", errors="replace").splitlines()
         return "\n".join(difflib.unified_diff(a, b, f"STNH/{rel}", f"fix/{rel}", lineterm="", n=2))
 
+    def add_note(self, rel: str, text: str) -> None:
+        """An die Notiz einer Datei anhängen, was noch nicht dasteht."""
+        data = self._load()
+        if (meta := data["files"].get(rel)) is not None and text not in (old := str(meta.get("note") or "")):
+            meta["note"] = " · ".join(x for x in (old, text) if x)
+            self._save(data)
+
     # ---------- Texte (Lokalisierung) ----------
     def set_loc(self, key: str, texts: dict[str, str], case: str = "") -> None:
         """texts: {"german": "…", "english": "…"} – leere Texte werden übersprungen.
