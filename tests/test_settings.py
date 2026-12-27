@@ -79,7 +79,7 @@ class InTheTool(AppCase):
         w = self.window("look")
         app, buttons = self.app, w.btn_looks
         self.assertEqual(set(buttons), {("theme", t) for t in look.THEMES} | {("form", f) for f in look.FORMS})
-        pictures = {k: str(b.cget("image")) for k, b in buttons.items()}
+        pictures = {k: str(b.cget("image")[0]) for k, b in buttons.items()}
         self.assertEqual((len(set(pictures.values())), all(int(app.tk.call("image", "width", x)) > 100 for x in pictures.values())), (len(buttons), True))
         with mock.patch.object(sample, "draw", wraps=sample.draw) as drawn:
             buttons["form", look.SQUARE].invoke()
@@ -97,7 +97,7 @@ class InTheTool(AppCase):
         self.assertEqual([k for k, b in buttons.items() if str(b.cget("style")) == "Pick.TButton"], [("theme", "contrast"), ("form", look.SQUARE)])
         w.close()
         again = self.window("look")
-        self.assertEqual({k: str(b.cget("image")) for k, b in again.btn_looks.items()}, pictures)      # dieselben Bilder, keine neuen
+        self.assertEqual({k: str(b.cget("image")[0]) for k, b in again.btn_looks.items()}, pictures)      # dieselben Bilder, keine neuen
         again.close()
 
     def test_missing_folder_shows_in_the_list_and_what_was_typed_counts(self):
