@@ -132,6 +132,7 @@ class Table:
         self.order: dict[str, tuple] = {}                    # Spalte -> Werte in ihrer eigenen Reihenfolge
         self.names = lambda col, v: v                        # Wert -> Anzeige
         self.refill = self.apply
+        self.extra = lambda menu, row: None                  # eigene Punkte einer Seite oben im Menü einer Zeile
         self.bar = self.open_pick = self.lbl = None
         self.total = lambda: len(self.every(""))             # für „12 von 43 sichtbar“
         self.striped, self._soon = True, None
@@ -525,6 +526,7 @@ class Table:
             if row not in tree.selection():
                 tree.selection_set(row)
             m = new_menu(tree)
+            self.extra(m, row)
             self.add_copy(m, row, self.column_at(e.x))
         else:
             return None

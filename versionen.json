@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.137.0",
+  "datum": "27.12.2026",
+  "de": [
+   "„Texte & Vorschau“: Beim Tippen erscheinen Vorschläge aus Schlüsseln, deutschen und englischen Texten. Ein leeres Feld zeigt, was du zuletzt angesehen hast",
+   "Eine getippte Korrektur geht nicht mehr verloren, wenn du einen anderen Treffer anklickst oder neu suchst. Sie bleibt auch nach einem Neustart, ein ✎ am Treffer zeigt sie an",
+   "Rechts steht am Anfang, wofür der Reiter da ist. Wird nichts gefunden, kommen ähnliche Schreibweisen",
+   "Rechtsklick auf einen Treffer kopiert oder übernimmt ihn in die Fehlersuche. „Kommt vor in“ öffnet die Stelle. Mit dem Haken und leerem Feld kommen alle fehlenden Texte"
+  ],
+  "en": [
+   "“Texts & preview”: suggestions from keys, German and English texts appear while typing. An empty field shows what you looked at last",
+   "A typed correction is no longer lost when you click another hit or search again. It also stays after a restart, a ✎ on the hit marks it",
+   "At first the right side explains what the tab is for. If nothing is found, similar spellings are offered",
+   "Right-click on a hit copies it or uses it in bug hunting. “Occurs in” opens the place. With the tick and an empty field you get all missing texts"
+  ],
+  "fi": [
+   "”Tekstit ja esikatselu”: kirjoittaessa näkyy ehdotuksia avaimista sekä saksan- ja englanninkielisistä teksteistä. Tyhjä kenttä näyttää viimeksi katsotut",
+   "Kirjoitettu korjaus ei enää katoa, kun napsautat toista osumaa tai haet uudelleen. Se säilyy myös uudelleenkäynnistyksen jälkeen, ja ✎ osuman kohdalla merkitsee sen",
+   "Oikealla kerrotaan aluksi, mihin välilehti on tarkoitettu. Jos mitään ei löydy, tarjotaan samankaltaisia kirjoitusasuja",
+   "Osuman hiiren oikea painike kopioi sen tai käyttää sitä vianetsinnässä. ”Esiintyy kohdassa” avaa paikan. Kun ruutu on valittuna ja kenttä tyhjä, näet kaikki puuttuvat tekstit"
+  ]
+ },
+ {
   "version": "1.136.0",
   "datum": "27.12.2026",
   "de": [

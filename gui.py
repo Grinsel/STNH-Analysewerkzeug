@@ -101,7 +101,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.136.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.137.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -504,6 +504,7 @@ class App(tk.Tk):
         self._parts = None                                 # (gelesene Spielstände, Gründe dagegen, Schlüssel) vom letzten Scan
         self.visible: list[scanner.Finding] = []
         self.index: scanner.LocIndex | None = None
+        self._index_lock = threading.Lock()
         self.search: bugsearch.ModSearch | None = None
         self.version = ""
         self.analyses: dict[str, tuple[str, str]] = {}
@@ -1721,12 +1722,13 @@ class App(tk.Tk):
         return mod, (game if game.is_dir() else None)
 
     def _ensure_index(self, mod: Path, game: Path | None):
-        """Lokalisierungsindex laden (im Hintergrund-Thread aufrufen)."""
-        if self.index is None:
-            self.q.put(("info", "Lese Lokalisierung …"))
-            self.index = scanner.build_loc_index(mod, game)
-        if self.search is None:
-            self.search = bugsearch.ModSearch(mod, self.index, game)
+        """Lokalisierungsindex laden (im Hintergrund-Thread aufrufen). Zwei zugleich: Der zweite wartet und liest nicht noch einmal."""
+        with self._index_lock:
+            if self.index is None:
+                self.q.put(("info", "Lese Lokalisierung …"))
+                self.index = scanner.build_loc_index(mod, game)
+            if self.search is None:
+                self.search = bugsearch.ModSearch(mod, self.index, game)
         if not self.version:
             self.version = read_beta_version(mod)
 
@@ -2530,7 +2532,21 @@ class App(tk.Tk):
         sel = self.bug_tree.selection()
         if not sel or not self.search:
             return
-        h = self.bug_hits[int(sel[0])]
+        self._show_hit(self.bug_hits[int(sel[0])])
+
+    def show_place(self, file: str, line: int, name: str = ""):
+        """Eine Stelle im Skript der Mod in der Fehlersuche zeigen, nur zum Lesen. Der offene Fall ändert sich nicht."""
+        self.main.select(self.page_bug)
+        self._show_hit(bugsearch.Hit("Skript", name or file.split("/")[-1], "", file, line, 0))
+
+    def add_term(self, name: str):
+        """Zu den Suchbegriffen der Fehlersuche dazunehmen, ohne gleich zu suchen."""
+        terms = [x.strip() for x in self.var_terms.get().split(",") if x.strip()]
+        self.var_terms.set(", ".join(terms + [name] * (name not in terms)))
+        self.main.select(self.page_bug)
+        self.var_info.set(f"In den Suchbegriffen: {name}")
+
+    def _show_hit(self, h):
         t = self.txt_bug_ctx
         t.delete("1.0", "end")
         t.insert("end", f"{h.key}\n", "head")
@@ -4396,6 +4412,7 @@ class App(tk.Tk):
             return
         self.report_page.link_entered()
         self.close_suggestion()
+        self.text_page.keep_typed()
         if self._testplan and self._testplan.winfo_exists():
             self._testplan.close()
         try:

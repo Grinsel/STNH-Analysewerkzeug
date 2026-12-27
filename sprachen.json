@@ -1607,10 +1607,6 @@
   "en": "Hits: {}",
   "fi": "{} osumaa"
  },
- "Kein Text gefunden. Tipp: nur zwei, drei Wörter ohne Zahlen und Namen eingeben – diese setzt das Spiel erst ein.": {
-  "en": "No text found. Tip: enter just two or three words without numbers and names – the game inserts those later.",
-  "fi": "Tekstiä ei löytynyt. Vinkki: anna vain kaksi tai kolme sanaa ilman numeroita ja nimiä – peli lisää ne vasta myöhemmin."
- },
  "In der Sammlung: {} ({} Texte). Zum Prüfen das Spiel neu starten.": {
   "en": "In the collection: {} ({} texts). Restart the game to check.",
   "fi": "Kokoelmassa: {} ({} tekstiä). Käynnistä peli uudelleen tarkistaaksesi."
@@ -1626,10 +1622,6 @@
  "{} Text(e) im Bugreport": {
   "en": "{} text(s) in the bug report",
   "fi": "{} tekstiä vikaraportissa"
- },
- "Links einen Text suchen und anklicken.": {
-  "en": "Search for a text on the left and click it.",
-  "fi": "Hae teksti vasemmalta ja napsauta sitä."
  },
  "Texte": {
   "en": "Texts",
@@ -1686,10 +1678,6 @@
  "nur fehlende / unübersetzte": {
   "en": "only missing / untranslated",
   "fi": "vain puuttuvat / kääntämättömät"
- },
- "Text so eingeben, wie er im Spiel steht (z. B. Trace Fleet Deployments), oder einen Schlüssel. Alles ohne KI – nur „Lokal übersetzen“ benutzt das lokale Modell.": {
-  "en": "Enter the text as it appears in the game (e.g. Trace Fleet Deployments), or a key. All without AI – only ‘Translate locally’ uses the local model.",
-  "fi": "Kirjoita teksti niin kuin se pelissä näkyy (esim. Trace Fleet Deployments) tai avain. Kaikki ilman tekoälyä – vain ”Käännä paikallisesti” käyttää paikallista mallia."
  },
  "Sammlung (liegt in der Testmod, STNH bleibt unverändert)": {
   "en": "Collection (stored in the test mod, STNH is not changed)",
@@ -9382,5 +9370,93 @@
  "Der alte Ordner gilt weiter, nichts ist weg. {}": {
   "en": "The old folder is still in use, nothing is lost. {}",
   "fi": "Vanha kansio on yhä käytössä, mitään ei ole kadonnut. {}"
+ },
+ "Falsche oder fehlende Texte finden und melden": {
+  "en": "Find and report wrong or missing texts",
+  "fi": "Etsi ja ilmoita väärät tai puuttuvat tekstit"
+ },
+ "1. Links einen Text eingeben, der dir im Spiel aufgefallen ist, oder seinen Schlüssel.": {
+  "en": "1. On the left, enter a text you noticed in the game, or its key.",
+  "fi": "1. Kirjoita vasemmalle teksti, jonka huomasit pelissä, tai sen avain."
+ },
+ "2. Hier rechts siehst du dann, wie er im Spiel aussieht und wo er vorkommt.": {
+  "en": "2. Here on the right you then see what it looks like in the game and where it occurs.",
+  "fi": "2. Täällä oikealla näet sitten, miltä se näyttää pelissä ja missä se esiintyy."
+ },
+ "3. Links unten die Korrektur eintippen. Angefangenes bleibt erhalten, auch nach einem Neustart.": {
+  "en": "3. Type the correction at the bottom left. Unfinished work is kept, even after a restart.",
+  "fi": "3. Kirjoita korjaus vasempaan alakulmaan. Keskeneräinen säilyy myös uudelleenkäynnistyksen jälkeen."
+ },
+ "4. „＋ In die Sammlung“ legt sie in deine Testmod. „→ Bugreport“ meldet am Ende alle zusammen.": {
+  "en": "4. “＋ To collection” puts it in your test mod. “→ Bug report” reports them all together at the end.",
+  "fi": "4. ”＋ Kokoelmaan” lisää sen testimodiisi. ”→ Vikailmoitus” ilmoittaa lopuksi kaikki yhdessä."
+ },
+ "Zum Ausprobieren:": {
+  "en": "To try it out:",
+  "fi": "Kokeiltavaksi:"
+ },
+ "Kein Text gefunden": {
+  "en": "No text found",
+  "fi": "Tekstiä ei löytynyt"
+ },
+ "Tipp: nur zwei, drei Wörter ohne Zahlen und Namen eingeben. Diese setzt das Spiel erst ein.": {
+  "en": "Tip: enter only two or three words without numbers and names. The game fills those in itself.",
+  "fi": "Vinkki: kirjoita vain kaksi tai kolme sanaa ilman numeroita ja nimiä. Peli lisää ne itse."
+ },
+ "Dafür muss unter ⚙ Einstellungen der Ordner der Mod stimmen.": {
+  "en": "For this, the mod folder under ⚙ Settings must be correct.",
+  "fi": "Tätä varten modin kansion on oltava oikein kohdassa ⚙ Asetukset."
+ },
+ "Die Texte werden gerade eingelesen …": {
+  "en": "The texts are being read …",
+  "fi": "Tekstejä luetaan parhaillaan …"
+ },
+ "Texte eingelesen.": {
+  "en": "Texts read.",
+  "fi": "Tekstit luettu."
+ },
+ "Liste leeren": {
+  "en": "Clear list",
+  "fi": "Tyhjennä luettelo"
+ },
+ "{} fehlende oder unübersetzte Texte": {
+  "en": "{} missing or untranslated texts",
+  "fi": "{} puuttuvaa tai kääntämätöntä tekstiä"
+ },
+ "{} fehlende oder unübersetzte Texte, die ersten {} stehen in der Liste": {
+  "en": "{} missing or untranslated texts, the first {} are in the list",
+  "fi": "{} puuttuvaa tai kääntämätöntä tekstiä, luettelossa ovat ensimmäiset {}"
+ },
+ "Erst die Übersetzung abwarten oder abbrechen.": {
+  "en": "Wait for the translation or cancel it first.",
+  "fi": "Odota käännöstä tai peruuta se ensin."
+ },
+ "Schlüssel kopieren": {
+  "en": "Copy key",
+  "fi": "Kopioi avain"
+ },
+ "Deutschen Text kopieren": {
+  "en": "Copy German text",
+  "fi": "Kopioi saksankielinen teksti"
+ },
+ "Englischen Text kopieren": {
+  "en": "Copy English text",
+  "fi": "Kopioi englanninkielinen teksti"
+ },
+ "In der Fehlersuche verwenden": {
+  "en": "Use in bug hunting",
+  "fi": "Käytä vianetsinnässä"
+ },
+ "In den Suchbegriffen: {}": {
+  "en": "In the search terms: {}",
+  "fi": "Hakusanoissa: {}"
+ },
+ "Korrektur: {}  (angefangen, noch nicht in der Sammlung)": {
+  "en": "Correction: {}  (started, not in the collection yet)",
+  "fi": "Korjaus: {}  (aloitettu, ei vielä kokoelmassa)"
+ },
+ "Text so eingeben, wie er im Spiel steht, oder einen Schlüssel. Mit dem Haken und leerem Feld kommen alle fehlenden. Alles ohne KI – nur „Lokal übersetzen“ benutzt das lokale Modell.": {
+  "en": "Enter the text as it appears in the game, or a key. With the tick and an empty field you get all missing ones. All without AI – only ‘Translate locally’ uses the local model.",
+  "fi": "Kirjoita teksti niin kuin se pelissä näkyy tai avain. Kun ruutu on valittuna ja kenttä tyhjä, näet kaikki puuttuvat. Kaikki ilman tekoälyä – vain ”Käännä paikallisesti” käyttää paikallista mallia."
  }
 }

@@ -161,6 +161,23 @@ class Info:
     places: list[tuple[str, int, str]] = field(default_factory=list)   # (Datei, Zeile, Codezeile)
 
 
+WORST = ("fehlt EN + DE", "EN fehlt", "DE fehlt", "unübersetzt")
+
+
+def status_of(index: "scanner.LocIndex", key: str) -> str:
+    e = index.entries.get("english", {}).get(key)
+    d = index.entries.get("german", {}).get(key)
+    if e is None and d is None:
+        return "fehlt EN + DE"
+    if d is None:
+        return "DE fehlt"
+    if e is None:
+        return "EN fehlt"
+    if e.text == d.text:
+        return "gleich (Eigenname?)" if scanner._is_trivial(key, d.file, e.text) and " " not in e.text.strip() else "unübersetzt"
+    return "übersetzt"
+
+
 class Catalog:
     """Verzeichnis für die Vorschau. Aufbau im Hintergrund-Thread, danach nur noch lesen."""
 
@@ -361,18 +378,14 @@ class Catalog:
         return [f[2] for f in found[:limit]]
 
     def status(self, key: str) -> str:
-        e = self.index.entries.get("english", {}).get(key)
-        d = self.index.entries.get("german", {}).get(key)
-        if e is None and d is None:
-            return "fehlt EN + DE"
-        if d is None:
-            return "DE fehlt"
-        if e is None:
-            return "EN fehlt"
-        if e.text == d.text:
-            return "gleich (Eigenname?)" if scanner._is_trivial(key, d.file, e.text) and " " not in e.text.strip() \
-                else "unübersetzt"
-        return "übersetzt"
+        return status_of(self.index, key)
+
+    def problems(self) -> list[tuple[str, str, str, str]]:
+        """Alles, was fehlt oder unübersetzt ist, das Schlimmste zuerst. Zeilen wie bei search_text."""
+        en, de = self.index.entries.get("english", {}), self.index.entries.get("german", {})
+        rows = [(st, key, d.text if (d := de.get(key)) else "", e.text if (e := en.get(key)) else "") for key in dict.fromkeys([*en, *de]) if (st := self.status(key)) in WORST]
+        rows += [(WORST[0], key, "", "") for key in self.parts if self.raw("english", key) is None and self.raw("german", key) is None]
+        return sorted(rows, key=lambda r: (WORST.index(r[0]), r[1].lower()))
 
     # ---------- Zuordnung ----------
     def _owner(self, key: str) -> tuple[str, str, int] | None:

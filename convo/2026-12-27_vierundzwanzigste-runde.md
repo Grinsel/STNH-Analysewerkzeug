@@ -1,7 +1,7 @@
 # Vierundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Grinsels Claude arbeitet die Punkte der Reihe nach ab)
-Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0. G148 in 1.136.0.
+Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0. G148 in 1.136.0. G149 in 1.137.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -236,3 +236,10 @@ Der Wächter kennt 46 Stellen, die in eine Datei schreiben (`WRITES`), je mit ei
 - **Umziehen:** Jede Kopie wird mit ihrer Prüfsumme verglichen. Erst wenn alle stimmen, gilt der neue Ordner, und erst danach gehen die alten in den Papierkorb. Schlägt etwas fehl, verschwinden nur die neuen Kopien.
 - **Fremde Zip-Dateien** erkennt das Werkzeug am Inhalt, nicht am Namen: Die Angaben im Zip müssen genau passen, und alle Dateien müssen aus den fünf gesicherten Ordnern stammen. Schon gesicherte Stände gelten weiter.
 - **Zusätzlich** gesperrt sind Ordner, die nur über eine Verknüpfung in Mod oder Spiel führen.
+
+**G149 (1.137.0), erledigt.**
+
+- **Fehler behoben:** Getipptes gehört jetzt zum Schlüssel (`textdrafts.py`, Datei `staende/textentwuerfe.json`). Es bleibt, bis es in der Sammlung ist oder „↺ Original“ es zurücknimmt. Nimmt man einen Text wieder aus der Sammlung, bleibt er als angefangen stehen. Läuft gerade „Lokal übersetzen“, lässt sich kein anderer Treffer wählen, denn die Antwort lief sonst in das falsche Feld.
+- **Vorschläge:** `suggestbox.py` geht für jedes Eingabefeld, `textquick.py` sucht. Es läuft immer nur eine Suche, danach gleich die neueste. Sind die Texte noch nicht eingelesen, sagt das die Liste und füllt sich danach von selbst. Bei leerem Feld stehen angefangene Korrekturen vor den zuletzt angesehenen.
+- **„Kommt vor in“** zeigt die Stelle in der Fehlersuche, dort wo sonst der Ausschnitt zu einem Treffer steht. Der offene Fall ändert sich dabei nicht.
+- **Alle fehlenden:** Die Liste zeigt höchstens 2.000 und nennt die ganze Zahl.

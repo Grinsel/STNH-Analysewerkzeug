@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.136.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.137.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -19,7 +19,7 @@ Unter **⚙ Einstellungen → Aussehen** wählst du das **Icon** (Fadenkreuz ode
 - Knopf nur mit Symbol? Maus kurz darauf stehen lassen, dann steht da, was er tut.
 - **Obere Reihe**: links der Ordner der Mod (Maus darauf: ganzer Pfad), rechts lokales Modell, **📊 Benchmarks**, **Stufe**, **✅ Testplan**, **⚙ Einstellungen** und die Versionsnummer.
   Wird es eng, bricht jede Reihe mit Knöpfen um. Es fehlt nie etwas.
-- **⚙ Einstellungen** oben rechts, in jeder Stufe. Links wählst du den Bereich: **Allgemein** (Sprache, Fassung der Mod, Rechtschreibung, Übersicht nach dem Spielen), **Aussehen** (Farbe, Form, Icon, Verknüpfung), **Ordner** (Mod, Stellaris, Logs, Spielstände; ✓ = gefunden), **KI**, **Meldungen** (Archiv, Tags), **Wartung** und **Über A.R.G.U.S.**.
+- **⚙ Einstellungen** oben rechts, in jeder Stufe. Links wählst du den Bereich: **Allgemein** (Sprache, Fassung der Mod, Rechtschreibung, Übersicht nach dem Spielen), **Aussehen** (Farbe und Form an kleinen Bildern, Icon, Größe von 80 bis 150 %, Verknüpfung, alles zurück auf Standard), **Ordner** (Mod, Stellaris, Logs, Spielstände, gesicherte Stellaris-Stände; ✓ = gefunden), **KI**, **Meldungen** (Archiv, Tags), **Wartung** und **Über A.R.G.U.S.**. **🔎 Einrichtung prüfen** unter „Wartung“ zeigt mit ✓ und ✗, ob alles läuft, und sagt, was fehlt.
   Alles wirkt sofort. Steht ⚠ hinter „Ordner“, wurde einer nicht gefunden. Ein Klick auf den Mod-Ordner oben links öffnet gleich diesen Bereich.
 - **Farbe und Form** (unter ⚙), beides wirkt sofort und lässt sich frei kombinieren. Farben: Hell, Hellgrau, Grau, Schwarz, Dunkelblau, **Sternentag** und **Sternennacht**. Formen: **Klassisch** (wie früher), **Eckig** und **Rund**, die beiden mit Kopfzeile,
   orangem Knopf für das Wichtigste und dem Status in „Meldungen“ als farbigem Schild.
@@ -338,14 +338,15 @@ steht, wie viele Befunde neu und wie viele behoben sind. Nach jeder neuen Beta a
 Für Texte, die dir beim Spielen auffallen, z. B. „Trace Fleet Deployments“ im Spionagemenü. Suche und Vorschau
 laufen ohne KI und ohne Spiel. Die erste Suche nach dem Start dauert länger, weil die Mod eingelesen wird.
 
-1. **Suchen**: Text so eingeben, wie er im Spiel steht, oder einen Schlüssel. Findet das Werkzeug nichts, zwei, drei
-   Wörter ohne Zahlen und Namen nehmen – die setzt das Spiel erst ein.
+1. **Suchen**: Text so eingeben, wie er im Spiel steht, oder einen Schlüssel. Beim Tippen kommen Vorschläge: mit den Pfeiltasten und Enter
+   oder per Klick öffnen, Esc schließt die Liste. Findet das Werkzeug nichts, zeigt es ähnliche Schreibweisen. Sonst zwei, drei
+   Wörter ohne Zahlen und Namen nehmen, die setzt das Spiel erst ein. Mit dem Haken „nur fehlende“ und leerem Feld kommen alle fehlenden Texte.
 2. **Vorschau** (rechts): was es ist, Icon oder Eventbild, wo es zu sehen ist, bei Bauteilen Slotgröße, Schiffsklassen und
    nötige Technologie, dazu alle zugehörigen Texte in Spielfarben und die Fundstellen. ⚠ beim Bild heißt: Das angegebene
-   Icon ist nicht definiert oder die Datei fehlt.
+   Icon ist nicht definiert oder die Datei fehlt. Ein Klick auf eine Fundstelle zeigt sie in der Fehlersuche.
 3. **Korrigieren** (links): Deutsch oder Englisch ändern, die Vorschau läuft mit. **🖥 Lokal übersetzen** macht einen
    Vorschlag mit den Begriffen, die STNH schon benutzt – immer lesen. Fehlt ein Spielbefehl (`[…]`, `$…$`, `£…£`, `§`),
-   warnt das Werkzeug.
+   warnt das Werkzeug. Angefangenes bleibt erhalten, auch nach einem Neustart, am Treffer steht dann ✎.
 4. **＋ In die Sammlung**: Die Korrektur liegt damit in der Testmod. Neue Schlüssel nur nach Rückfrage.
 5. Spiel neu starten, ansehen, Texte in der Sammlung markieren, **✓ im Spiel geprüft**.
 6. **→ Bugreport**: macht aus den markierten (oder allen) Texten **einen** Bericht an zoom, in einem eigenen Fall. Lange
@@ -415,7 +416,7 @@ Sicherungen aus `logs\backup`.
 
 **▶ Was ist neu?** vergleicht zwei Beta-Versionen aus dem Git-Verlauf (nur lesen, Fork muss nicht offen sein).
 - **🪐 Stellaris-Fassungen vergleichen …** (Reiter Mod-Versionen) zeigt, was ein Update des Grundspiels für die Mod heißt:
-  - **📦 Stand sichern** vor dem Update drücken, danach ist der alte Stand weg. Das Werkzeug erinnert mit einer Zeile daran. Gesichert werden nur Textdateien, gepackt rund 15 MB. Der Spielordner wird nur gelesen, die Datei bleibt auf deinem PC.
+  - **📦 Stand sichern** vor dem Update drücken, danach ist der alte Stand weg. Das Werkzeug erinnert mit einer Zeile daran. Gesichert werden nur Textdateien, gepackt rund 15 MB. Der Spielordner wird nur gelesen, die Datei bleibt auf deinem PC. Wo die Stände liegen, steht im selben Fenster, **Ordner ändern …** zieht sie auf Wunsch um.
   - Danach zwei Fassungen wählen und **▶ Vergleichen**. Oben steht, was die Mod überschreibt und sich geändert hat, dann Weggefallenes, das die Mod noch benutzt. Der Rest ist zugeklappt.
   - Jeder Treffer ist ein Hinweis, kein Fehler. **＋ Fall aus markierten Treffern** macht daraus einen Entwurf mit Namen und Pfaden, ohne den Code des Spiels.
 Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.
@@ -523,7 +524,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   wenn sie beim Beenden offen waren.
 - **🩺 Absturzbericht** (im Debug-Verlauf, nach einem Fehler im Werkzeug steht „⚠“ am Knopf): für Fehler im Werkzeug selbst. Er zeigt die letzten harten Abstürze
   (`debug\absturz.log`), Hänger ab 15 Sekunden (`debug\haenger.log`), Programmfehler und den Verlauf. Durchsehen, dazuschreiben, was
-  du gerade gemacht hast, kopieren oder speichern und weitergeben. Benutzernamen in Pfaden sind entfernt, versendet wird nichts.
+  du gerade gemacht hast, kopieren oder speichern und weitergeben. Oben steht in einem Satz die vermutliche Ursache. Benutzernamen in Pfaden sind entfernt, versendet wird nichts.
   **🗑 Alte Einträge löschen** legt die drei Protokolle in den Papierkorb, was du oben dazugeschrieben hast, bleibt stehen.
   Ist Windows selbst abgestürzt (Bluescreen) oder ging der PC ohne Herunterfahren aus, steht das mit Code und Uhrzeit dabei. Dafür liest das Werkzeug beim nächsten Start das Ereignisprotokoll von Windows, ohne Adminrechte.
   Nach einem Absturz fragt das Werkzeug beim nächsten Start danach. Das passiert auch, wenn Windows es beim Herunterfahren beendet.

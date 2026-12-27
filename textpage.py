@@ -9,6 +9,9 @@ from pathlib import Path
 from tkinter import ttk, messagebox
 
 import preview as pv
+import suggestbox
+import textdrafts
+import textquick
 from lang import tr
 
 STATUS_TAG = {"fehlt EN + DE": "FEHLT_BEIDE", "DE fehlt": "FEHLT_DE", "EN fehlt": "FEHLT_BESCHREIBUNG",
@@ -18,6 +21,11 @@ STATUS_EN = {"fehlt EN + DE": "missing in English and German", "DE fehlt": "Germ
              "gleich (Eigenname?)": "German entry is identical to the English text",
              "übersetzt": "wording corrected"}
 LANGS = (("german", "DE"), ("english", "EN"))
+MANY = 2000                  # so viele Zeilen zeigt „alle fehlenden“ höchstens
+RECENT = 8                   # so viele zuletzt angesehene Schlüssel
+EXAMPLE = "Trace Fleet Deployments"
+STEPS = ("1. Links einen Text eingeben, der dir im Spiel aufgefallen ist, oder seinen Schlüssel.", "2. Hier rechts siehst du dann, wie er im Spiel aussieht und wo er vorkommt.",
+         "3. Links unten die Korrektur eintippen. Angefangenes bleibt erhalten, auch nach einem Neustart.", "4. „＋ In die Sammlung“ legt sie in deine Testmod. „→ Bugreport“ meldet am Ende alle zusammen.")
 INLINE_LIMIT = 1300          # so viele Zeichen Korrekturen stehen direkt im Beitrag, mehr kommt als Datei
 
 
@@ -32,6 +40,11 @@ class TextPage:
         self._icons: dict[str, tk.PhotoImage | None] = {}
         self._picture: tuple[str, tk.PhotoImage | None, str] = ("", None, "")
         self._after = None
+        self.quick: textquick.Quick | None = None      # für die Vorschläge beim Tippen
+        self._reading = False
+        self._translating = ""                         # Schlüssel, für den die lokale KI gerade übersetzt
+        self.base = {"german": "", "english": ""}      # was ohne eigene Eingabe in den Feldern stünde: Text der Mod oder der Sammlung
+        self.drafts = textdrafts.Store(app.CASES.parent / "staende" / "textentwuerfe.json")
 
         top = ttk.Frame(page)
         top.pack(fill="x")
@@ -41,11 +54,12 @@ class TextPage:
         self.var_prob = tk.BooleanVar(value=False)
         ttk.Checkbutton(top, text="nur fehlende / unübersetzte", variable=self.var_prob).pack(side="right", padx=8)
         self.var_q = tk.StringVar()
-        ent = ttk.Entry(top, textvariable=self.var_q)
+        ent = self.ent = ttk.Entry(top, textvariable=self.var_q)
         ent.pack(side="left", fill="x", expand=True, padx=6)
         ent.bind("<Return>", lambda e: self.search())
+        self.box = suggestbox.Box(app, ent, self._suggest, lambda key: self.search(key, exact=True), self._recent, self._forget)
         app._wrapped(ttk.Label(page, style="Muted.TLabel",
-                  text="Text so eingeben, wie er im Spiel steht (z. B. Trace Fleet Deployments), oder einen Schlüssel. "
+                  text="Text so eingeben, wie er im Spiel steht, oder einen Schlüssel. Mit dem Haken und leerem Feld kommen alle fehlenden. "
                        "Alles ohne KI – nur „Lokal übersetzen“ benutzt das lokale Modell.")).pack(fill="x", pady=(4, 6))
 
         pan = ttk.PanedWindow(page, orient="horizontal")
@@ -83,7 +97,7 @@ class TextPage:
             ttk.Label(r, text=label, width=9).pack(side="left", anchor="n")
             t = app._textbox(r, height=3, mono=False)
             t.master.pack(side="left", fill="x", expand=True)
-            t.bind("<KeyRelease>", lambda e: self._later())
+            t.bind("<KeyRelease>", lambda e: (self._keep(), self._later()))
             self.txt[lang] = t
         eb = ttk.Frame(edit)
         eb.pack(fill="x", pady=4)
@@ -98,6 +112,7 @@ class TextPage:
                                      ("de", "Deutsch", 240, True), ("en", "Englisch", 240, True)], name="texts", picks=("status",), count=True)
         self.tree.configure(height=6, selectmode="browse")
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._picked())
+        self.tree.table.extra = self._menu
 
         ttk.Label(right, text="Vorschau", style="Head.TLabel").pack(anchor="w", pady=(0, 2))
         self.view = app._textbox(right, mono=False)
@@ -113,8 +128,97 @@ class TextPage:
         v.tag_configure("cmd", font=("Consolas", 9), foreground="#c9a0ff", underline=True)
         v.tag_configure("bad", foreground="#f85149")
         v.tag_configure("code", font=("Consolas", 9), foreground="#c9d1d9")
-        v.insert("1.0", tr("Links einen Text suchen und anklicken."))
+        v.tag_configure("link", foreground="#79b8ff", underline=True)
+        v.tag_bind("link", "<Enter>", lambda e: v.configure(cursor="hand2"))
+        v.tag_bind("link", "<Leave>", lambda e: v.configure(cursor=""))
+        self._welcome()
         self.refresh()
+
+    # ---------- Hilfe rechts ----------
+    def _clear(self):
+        """Vorschau leeren, auch die Verweise darin."""
+        v = self.view
+        v.delete("1.0", "end")
+        v.configure(cursor="")
+        for tag in v.tag_names():
+            if tag.startswith("go_"):
+                v.tag_delete(tag)
+
+    def _link(self, text: str, command, style: str = ""):
+        v = self.view
+        tag = f"go_{len(v.tag_names())}"
+        v.insert("end", text, (style, "link", tag))
+        v.tag_bind(tag, "<Button-1>", lambda e: command())
+
+    def _welcome(self):
+        """Solange nichts gewählt ist: wofür der Reiter da ist."""
+        self._clear()
+        v = self.view
+        v.insert("end", tr("Falsche oder fehlende Texte finden und melden") + "\n", "title")
+        for x in STEPS:
+            v.insert("end", tr(x) + "\n")
+        v.insert("end", "\n" + tr("Zum Ausprobieren:") + " ")
+        self._link(EXAMPLE, lambda: self.search(EXAMPLE))
+        v.insert("end", "\n")
+
+    def _nothing(self, q: str, like: list[tuple[str, str]]):
+        self.key, self.info = "", None
+        self._empty_fields()
+        self._clear()
+        v = self.view
+        v.insert("end", tr("Kein Text gefunden") + "\n", "title")
+        if like:
+            v.insert("end", tr("Meintest du …?") + "\n", "role")
+            for key, text in like:
+                self._link(text[:120], lambda key=key: self.search(key, exact=True))
+                v.insert("end", f"   {key}\n" if text != key.lower() else "\n", "key")
+        v.insert("end", "\n" + tr("Tipp: nur zwei, drei Wörter ohne Zahlen und Namen eingeben. Diese setzt das Spiel erst ein.") + "\n", "fact")
+
+    def _empty_fields(self):
+        for lang, _ in LANGS:
+            self.orig[lang] = self.base[lang] = ""
+            self.app._set_text(self.txt[lang], "")
+        self.var_head.set("Korrektur")
+
+    # ---------- Vorschläge beim Tippen ----------
+    def _suggest(self, text: str):
+        """Im Hintergrund. Zeilen für suggestbox oder eine Meldung."""
+        app, index = self.app, self.app.index
+        if index is None or not self.quick or self.quick.index is not index:
+            mod, game = Path(app.cfg["mod_root"]), Path(app.cfg["game_root"])
+            if not (mod / "localisation").is_dir():
+                return "Dafür muss unter ⚙ Einstellungen der Ordner der Mod stimmen."
+            if not self._reading:
+                self._reading = True
+                threading.Thread(target=self._read, args=(mod, game if game.is_dir() else None), daemon=True).start()
+            return "Die Texte werden gerade eingelesen …"
+        return [self._row(index, key) for key in self.quick.find(text)]
+
+    def _read(self, mod: Path, game: Path | None):
+        try:
+            self.app._ensure_index(mod, game)
+            self.quick = textquick.Quick(self.app.index)
+        finally:
+            self._reading = False
+            self.app.q.put(("callback", self._ready))
+
+    def _ready(self):
+        self.app.var_info.set("Texte eingelesen.")
+        if self.box.win and self.quick:                      # die Liste steht noch mit der Meldung da
+            self.box.ask()
+
+    def _row(self, index, key: str) -> tuple[str, str, str, str]:
+        e, d = (index.entries.get(x, {}).get(key) if index else None for x in ("english", "german"))
+        text = (e or d).text if e or d else ""
+        return key, ("✎ " if key in self.drafts.texts else "") + key, textquick.SIGNS.sub("", text).replace("\\n", " ")[:120], tr(pv.status_of(index, key)) if index else ""
+
+    def _recent(self):
+        """Angefangenes zuerst, dann zuletzt Angesehenes."""
+        keys = dict.fromkeys([*reversed(self.drafts.texts), *(k for k in self.app.cfg.get("texte_recent") or [] if isinstance(k, str))])
+        return [self._row(self.app.index, k) for k in list(keys)[:suggestbox.MOST]]
+
+    def _forget(self):
+        self.app.set_option("texte_recent", [])
 
     # ---------- Suche ----------
     def _catalog(self) -> pv.Catalog:
@@ -130,12 +234,14 @@ class TextPage:
     def search(self, query: str = "", exact: bool = False):
         app = self.app
         q = (query or self.var_q.get()).strip().strip("„“\"")
-        if len(q) < 2:
+        everything = not q and self.var_prob.get()
+        if len(q) < 2 and not everything:
             messagebox.showinfo("Texte", "Bitte einen Text oder Schlüssel eingeben (mindestens zwei Zeichen).")
             return
         if getattr(app, "_busy", False):
             app.var_info.set("Es läuft gerade noch etwas – bitte kurz warten.")
             return
+        self.box.close()
         self.var_q.set(q)
         app.check_mod_version()
         self._mod, self._game = app._paths()
@@ -145,9 +251,18 @@ class TextPage:
         def work():
             try:
                 cat = self._catalog()
+                if everything:
+                    res = cat.problems()
+                    app.q.put(("callback", lambda: self._found(res[:MANY], len(res))))
+                    return
                 res = [(cat.status(q), q, cat.raw("german", q) or "", cat.raw("english", q) or "")] if exact \
                     else cat.search_text(q, only)
-                app.q.put(("callback", lambda: self._found(res)))
+                like = []
+                if not res:
+                    if not self.quick or self.quick.index is not app.index:
+                        self.quick = textquick.Quick(app.index)
+                    like = self.quick.like(q)
+                app.q.put(("callback", lambda: self._found(res, 0, q, like)))
             except Exception as exc:  # noqa: BLE001
                 app.q.put(("error", f"Textsuche fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
@@ -164,37 +279,90 @@ class TextPage:
         if self.info:
             self.render()
         else:
-            self.view.delete("1.0", "end")
-            self.view.insert("1.0", tr("Links einen Text suchen und anklicken."))
+            self._welcome()
 
-    def _found(self, res):
+    def _found(self, res, every: int = 0, q: str = "", like=()):
+        """every: So viele gibt es wirklich, wenn nur ein Teil in der Liste steht."""
+        self._keep()
         self._res = res
         self.tree.delete(*self.tree.get_children())
         for i, (st, key, de, en) in enumerate(res):
             self.tree.insert("", "end", iid=str(i), tags=(STATUS_TAG.get(st, ""),),
-                             values=(tr(st), key, de.replace("\\n", " ")[:160], en.replace("\\n", " ")[:160]))
-        self.app._set_busy(False, f"{len(res)} Treffer" + (" (nur die besten gezeigt)" if len(res) >= 300 else "")
-                           if res else "Kein Text gefunden. Tipp: nur zwei, drei Wörter ohne Zahlen und Namen "
-                                       "eingeben – diese setzt das Spiel erst ein.")
+                             values=(tr(st), self._marked(key), de.replace("\\n", " ")[:160], en.replace("\\n", " ")[:160]))
+        self.app._set_busy(False, (f"{every} fehlende oder unübersetzte Texte" + (f", die ersten {len(res)} stehen in der Liste" if every > len(res) else "")) if every else
+                           f"{len(res)} Treffer" + (" (nur die besten gezeigt)" if len(res) >= 300 else "") if res else "Kein Text gefunden")
         if res:
             self.tree.selection_set("0")
             self.tree.focus("0")
+        else:
+            self._nothing(q, list(like))
+
+    def _marked(self, key: str) -> str:
+        return ("✎ " if key in self.drafts.texts else "") + key
+
+    def _key_of(self, row: str) -> str:
+        return self._res[int(row)][1]
 
     def _picked(self):
         sel = self.tree.selection()
-        if sel and self.cat:
-            self.show(str(self.tree.set(sel[0], "key")))
+        if not sel or not self.cat:
+            return
+        key = self._key_of(sel[0])
+        if self._translating and self.app._busy and key != self._translating:      # die Antwort läuft gerade in das Feld „Deutsch“
+            self.tree.selection_set([str(i) for i, r in enumerate(self._res) if r[1] == self._translating])
+            self.app.var_info.set("Erst die Übersetzung abwarten oder abbrechen.")
+            return
+        self.show(key)
+
+    def _menu(self, m: tk.Menu, row: str):
+        """Eigene Punkte oben im Rechtsklick auf einen Treffer."""
+        app = self.app
+        _, key, de, en = self._res[int(row)]
+        m.add_command(label=tr("Schlüssel kopieren"), command=lambda: app.copy_str(key))
+        for name, text in (("Deutschen Text kopieren", de), ("Englischen Text kopieren", en)):
+            m.add_command(label=tr(name), command=lambda text=text: app.copy_str(text), state="normal" if text else "disabled")
+        m.add_command(label=tr("In der Fehlersuche verwenden"), command=lambda: app.add_term(key))
+        m.add_separator()
+
+    # ---------- Angefangenes ----------
+    def _keep(self):
+        """Was getippt und noch nicht in der Sammlung ist, gleich merken. Gespeichert wird kurz danach."""
+        if not self.key or self._translating and self.app._busy:
+            return                                           # während der Übersetzung schreibt die KI in das Feld
+        now = {lang: self._value(lang) for lang, _ in LANGS}
+        if self.drafts.put(self.key, {lang: t for lang, t in now.items() if t != self._flat(self.base[lang])}):
+            for i, r in enumerate(getattr(self, "_res", [])):
+                if r[1] == self.key and self.tree.exists(str(i)):
+                    self.tree.set(str(i), "key", self._marked(self.key))
+            self._heading()
+
+    @staticmethod
+    def _flat(text: str) -> str:
+        """Wie _value: So käme der Text unverändert aus dem Feld zurück."""
+        return text.strip("\n").replace("\r", "").replace("\n", "\\n")
+
+    def keep_typed(self):
+        self._keep()
+        self.drafts.save()
+
+    def _heading(self):
+        mine = self.tm.exists and self.key in self.tm.loc_entries()
+        self.var_head.set(f"Korrektur: {self.key}" + ("  (angefangen, noch nicht in der Sammlung)" if self.key in self.drafts.texts else "  (steht schon in der Testmod)" if mine else ""))
 
     # ---------- Anzeige ----------
     def show(self, key: str):
         cat = self.cat
+        self.keep_typed()                                    # was beim vorigen Treffer steht
         self.key = key
+        recent = [key] + [k for k in self.app.cfg.get("texte_recent") or [] if k != key]
+        self.app.set_option("texte_recent", recent[:RECENT])
         self.info = cat.info(key)
         mine = self.tm.loc_entries().get(key, {}) if self.tm.exists else {}
         for lang, _ in LANGS:
             self.orig[lang] = cat.raw(lang, key) or ""
-            self.app._set_text(self.txt[lang], mine.get(lang) or self.orig[lang])
-        self.var_head.set(f"Korrektur: {key}" + ("  (steht schon in der Testmod)" if mine else ""))
+            self.base[lang] = mine.get(lang) or self.orig[lang]
+            self.app._set_text(self.txt[lang], self.drafts.texts.get(key, {}).get(lang, self.base[lang]))
+        self._heading()
         self._load_picture()
         self.render()
 
@@ -258,10 +426,11 @@ class TextPage:
 
     def render(self):
         self._after = None
+        self.drafts.save()
         i, v = self.info, self.view
         if not i or not self.cat:
             return
-        v.delete("1.0", "end")
+        self._clear()
         v.insert("end", f"{tr(i.kind)}\n", "title")
         name, img, note = self._picture
         if img:
@@ -287,7 +456,11 @@ class TextPage:
         if i.places:
             v.insert("end", tr("Kommt vor in") + "\n", "role")
             for rel, no, line in i.places:
-                v.insert("end", f"{rel} : {no}\n", "key")
+                if self.cat.s is self.app.search:
+                    self._link(f"{rel} : {no}", lambda rel=rel, no=no: self.app.show_place(rel, no, self.key), "key")
+                    v.insert("end", "\n")
+                else:
+                    v.insert("end", f"{rel} : {no}\n", "key")
                 v.insert("end", f"    {line}\n", "code")
         v.insert("end", "\n" + tr("Lila unterstrichen = setzt das Spiel erst zur Laufzeit ein. "
                                 "Nachbildung: Schrift und Aufteilung sind im Spiel anders.") + "\n", "fact")
@@ -295,6 +468,7 @@ class TextPage:
     def reset(self):
         for lang, _ in LANGS:
             self.app._set_text(self.txt[lang], self.orig[lang])
+        self._keep()
         self.render()
 
     # ---------- Übersetzen ----------
@@ -305,15 +479,23 @@ class TextPage:
             return
         key, before = self.key, self.txt["german"].get("1.0", "end-1c")
         target = self.txt["german"]
+        self._keep()
+        self._translating = key
+
+        def back():
+            self._translating = ""
+            if self.key == key:
+                self.app._set_text(target, before)
 
         def job(complete):
             try:
                 return complete("ollama", pv.translation_prompt(self.cat, key, en, self.info))
             except Exception:
-                self.app.q.put(("callback", lambda: self.key == key and self.app._set_text(target, before)))
+                self.app.q.put(("callback", back))
                 raise
 
         def done(text: str):
+            self._translating = ""
             if self.key != key:
                 return
             text = re.sub(r"(?s)<think>.*?</think>", "", text).strip().strip("`").strip()
@@ -322,6 +504,7 @@ class TextPage:
                 text = text[1:-1]
             text = text.replace("\n", "\\n")
             self.app._set_text(target, text)
+            self._keep()
             bad = pv.check_translation(en, text)
             self.app.var_info.set("⚠ Übersetzung prüfen – Spielbefehle stimmen nicht: " + bad if bad else
                                   "Übersetzungsvorschlag steht im Feld „Deutsch“ – bitte lesen und erst dann übernehmen.")
@@ -395,6 +578,9 @@ class TextPage:
         other = t.meta("loc", self.key).get("case", "")
         self.app.jlog("Texte: Korrektur gesammelt", "\n".join(f"{l}: {x}" for l, x in texts.items()),
                       meta={"Schlüssel": self.key})
+        self.base = {l: t.loc_entries().get(self.key, {}).get(l) or self.orig[l] for l, _ in LANGS}
+        self._keep()                                         # jetzt steht es in der Sammlung
+        self._heading()
         self.refresh()
         self.render()
         self.app.var_info.set(
@@ -406,6 +592,10 @@ class TextPage:
         if keys and messagebox.askyesno("Sammlung", "Aus der Sammlung und der Testmod nehmen?\n" + "\n".join(keys[:15])):
             for k in keys:
                 self.tm.remove_loc(k)
+            if self.key in keys:                             # was noch im Feld steht, ist damit wieder nur angefangen
+                self.base = dict(self.orig)
+                self._keep()
+                self._heading()
             self.app.jlog("Texte: herausgenommen", meta={"Schlüssel": ", ".join(keys)})
             self.refresh()
 
