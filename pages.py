@@ -337,7 +337,8 @@ class ReportPage(stepkeys.StepKeys):
             self.preview()
             self.app.save_case()
             return self.tags
-        return tags.Picker(self.app, self.chosen_tags(), [], changed, "Tags für diesen Beitrag", self.tag_proposal())
+        return tags.Picker(self.app, self.chosen_tags(), [], changed, "Tags für diesen Beitrag", self.tag_proposal(),
+                           done=lambda: self.tags is None and self.chosen_tags() and changed(None, self.chosen_tags()))
 
     @property
     def LAST(self) -> str:

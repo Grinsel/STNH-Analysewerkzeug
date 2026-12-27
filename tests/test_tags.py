@@ -136,6 +136,42 @@ class InTheTool(AppCase):
         page.var_search.set("event")
         self.assertEqual(page.tree.get_children(), (ids[0],))
 
+    def test_done_takes_what_is_ticked(self):
+        app, r = self.app, self.app.report_page
+        i = self.case()
+        r.set_kind("text")
+        w = r.pick_tags()
+        w.destroy()                                          # wie Esc und das X
+        self.assertNotIn("tags", self.saved(i))              # nur geschlossen
+        r.pick_tags().finish()
+        self.assertEqual(self.saved(i)["tags"], ["Bug", "Localization (Text)"])
+        page = app.cases_page
+        page.fill()
+        self.assertEqual(page.tree.set(i, "tags"), "Bug, Localization (Text)")
+
+    def test_every_marked_case_gets_its_own_proposal(self):
+        app, r, page = self.app, self.app.report_page, self.app.cases_page
+        ids = []
+        for kind, chosen in (("crash", None), ("text", None), ("text", ["Economy"]), ("event", None)):
+            app.new_case()
+            app.txt_desc.insert("1.0", kind)
+            r.set_kind(kind)
+            r.tags = chosen
+            app.save_case()
+            ids.append(app.case_id())
+        app.refresh_cases()
+        page.fill()
+        page.tree.selection_set(ids[:3])
+        page.pick_tags().finish()                            # bei mehreren ändert „Fertig“ allein nichts
+        self.assertEqual(["tags" in self.saved(i) for i in ids], [False, False, True, False])
+        w = page.pick_tags()
+        [b for x in w.winfo_children()[0].winfo_children() for b in x.winfo_children() if "Vorschlag" in str(b.cget("text"))][0].invoke()
+        self.assertEqual([self.saved(i).get("tags") for i in ids], [["Bug", "Crash"], ["Bug", "Localization (Text)"], ["Economy"], None])
+        page.tree.selection_set(ids[3])                      # einer allein, zugleich der offene
+        page.pick_tags().finish()
+        app.save_case()
+        self.assertEqual(self.saved(ids[3])["tags"], ["Bug", "Event"])
+
     def test_list_in_the_settings(self):
         app = self.app
         i = self.case(chosen=["Event"])

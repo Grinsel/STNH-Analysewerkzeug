@@ -5,7 +5,7 @@ Tags wie im Bug-Forum auf Discord.
   suggest   Vorschlag aus dem, was schon im Fall steht, ohne KI
   Picker    kleines Fenster zum Ankreuzen, für den Bugreport und für mehrere markierte Fälle
 
-Namen von Tags werden nie übersetzt. Ein Vorschlag steht erst im Fall, wenn der Tester ihn ändert, übernimmt oder den Beitrag einträgt.
+Namen von Tags werden nie übersetzt. Ein Vorschlag steht erst im Fall, wenn der Tester ihn ändert, mit „Fertig“ übernimmt oder den Beitrag einträgt.
 """
 from __future__ import annotations
 
@@ -79,17 +79,26 @@ def suggest(known: list[str], kind: str = "", files=(), event: str = "", what: s
     return out[:MOST - 1]
 
 
+def of_case(known: list[str], d: dict) -> list[str]:
+    """Vorschlag zu einem gespeicherten Fall, aus denselben Angaben wie beim offenen."""
+    rep = d.get("bugreport") if isinstance(d.get("bugreport"), dict) else {}
+    fields, texts = rep.get("vars") or {}, rep.get("txt") or {}
+    files = [str(h.get("file", "")) for h in d.get("hits") or [] if h.get("art") in ("Event", "Objekt")][:12]
+    return suggest(known, str(rep.get("kind") or ""), files, str(fields.get("recent_event") or "").strip(), str(fields.get("what_where") or "").strip(), str(texts.get("cause") or ""))
+
+
 def warning(chosen: list[str]) -> str:
     n = len(chosen) + 1
     return "" if n <= MOST else f"Discord erlaubt höchstens {MOST} Tags je Beitrag, „{OPEN}“ zählt mit. Bitte {n - MOST} weniger."
 
 
 class Picker(tk.Toplevel):
-    def __init__(self, app, chosen: list[str], some: list[str], changed, head: str, proposal: list[str] | None = None):
+    def __init__(self, app, chosen: list[str], some: list[str], changed, head: str, proposal: list[str] | None = None, each=None, done=None):
         """chosen: angekreuzt. some: nur bei einem Teil der Fälle gesetzt. changed(Tag, an) nach jedem Klick, Rückgabe: jetzt angekreuzte Tags.
-        proposal: Vorschlag des Werkzeugs, None = es gibt keinen."""
+        proposal: Vorschlag des Werkzeugs, None = es gibt keinen. each(): bei mehreren Fällen, gibt jedem seinen eigenen.
+        done(): „Fertig“, übernimmt auch einen Vorschlag, an dem nichts geändert wurde. Esc und das X schließen nur."""
         super().__init__(app)
-        self.app, self.changed, self.vars = app, changed, {}
+        self.app, self.changed, self.vars, self.done = app, changed, {}, done
         self.title("Tags")
         self.transient(app)
         self.resizable(False, False)
@@ -108,14 +117,22 @@ class Picker(tk.Toplevel):
         self.lbl.pack(anchor="w", pady=(8, 0))
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(10, 0))
-        ttk.Button(row, text="Fertig", style="Accent.TButton", command=self.destroy).pack(side="right")
+        ttk.Button(row, text="Fertig", style="Accent.TButton", command=self.finish).pack(side="right")
         if proposal is not None:
             ttk.Button(row, text="Vorschlag nehmen", command=lambda: self.show(self.changed(None, proposal))).pack(side="left")
+        elif each is not None:
+            ttk.Button(row, text="Vorschlag nehmen", command=lambda: (each(), self.destroy())).pack(side="left")
+            ttk.Label(f, text="„Vorschlag nehmen“ gibt jedem Fall ohne Tags seinen eigenen Vorschlag. Vorhandene Tags bleiben.", style="Muted.TLabel", wraplength=int(420 * app.scale), justify="left").pack(anchor="w", pady=(8, 0))
         self.bind("<Escape>", lambda e: self.destroy())
-        self.bind("<Return>", lambda e: self.destroy())
+        self.bind("<Return>", lambda e: self.finish())
         app.apply_theme()
         self.geometry(f"+{app.winfo_pointerx() - 40}+{max(0, app.winfo_pointery() - 60)}")
         self.show(chosen)
+
+    def finish(self):
+        if self.done:
+            self.done()
+        self.destroy()
 
     def toggle(self, name: str, on: bool):
         self.show(self.changed(name, on))

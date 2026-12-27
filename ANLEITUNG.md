@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.119.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.119.1 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -251,8 +251,8 @@ wieder rückgängig machen und nicht als Lösung melden.
    den Haken „Lösung in der Testmod getestet“.
    **Σ Aus dem ganzen Fall …** (neben „Problem“) nimmt alle Runden statt nur die letzte Antwort: lokal oder mit Claude zusammenfassen, in der Vorschau lesen und ändern, ankreuzen, übernehmen.
    Unten steht, was weggelassen wurde. Wo schon etwas steht, ist der Haken aus. Was dort vorher stand, liegt danach im Debug-Protokoll des Falls (`bugreport_vorher.json`).
-   **Tags** (oben im Bugreport): Das Werkzeug schlägt passende aus Fehlerart, Event, „Was / Wo“, Ursache und den gefundenen Dateien vor, ohne KI. Mit **🏷 Ändern …** wählst du selbst, deine Wahl bleibt. Discord erlaubt fünf je Beitrag, „Open“ zählt mit.
-   In „Meldungen“ gibt es dazu eine Spalte und einen Filter, **🏷 Tags …** ändert alle markierten Fälle auf einmal. Die Liste der Tags steht unter ⚙ Einstellungen.
+   **Tags** (oben im Bugreport): Das Werkzeug schlägt passende aus Fehlerart, Event, „Was / Wo“, Ursache und den gefundenen Dateien vor, ohne KI. Mit **🏷 Ändern …** wählst du selbst, deine Wahl bleibt. **Fertig** übernimmt, was angekreuzt ist, auch den unveränderten Vorschlag. Esc schließt nur. Discord erlaubt fünf je Beitrag, „Open“ zählt mit.
+   In „Meldungen“ gibt es dazu eine Spalte und einen Filter, **🏷 Tags …** ändert alle markierten Fälle auf einmal. **Vorschlag nehmen** gibt dort jedem Fall ohne Tags seinen eigenen Vorschlag, vorhandene Tags bleiben. Die Liste der Tags steht unter ⚙ Einstellungen.
 4. **Anhänge**: Spielstände, Screenshots, error.log, **game.log-Auszug** (Zeilen mit der Event-ID, automatisch).
    Bilder aus der Fehlersuche kommen beim Öffnen des Reiters von selbst dazu, auch später angehängte. Änderst du die Liste hier selbst, bleibt sie so, weitere holst du dann mit „Aus Fehlersuche“. ✕ nimmt ein Bild nur aus dem Bericht, in der Fehlersuche bleibt es.
    **💥 Stellaris-Absturz anhängen …** erscheint bei Abstürzen und Grafikfehlern. Stellaris legt bei einem Absturz einen Ordner in `crashes` an, neben dem Ordner `logs`. Im Fenster ist der neueste vorgewählt, ältere stehen darunter.

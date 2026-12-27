@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.119.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Behoben: Vorgeschlagene Tags gingen verloren, wenn man das Fenster nur mit „Fertig“ schloss. In „Meldungen“ gibt „Vorschlag nehmen“ jetzt mehreren alten Fällen auf einmal ihre Tags."
+  ],
+  "en": [
+   "Fixed: suggested tags were lost when you only closed the window with “Done”. In “Messages”, “Use suggestion” now gives several old cases their tags at once."
+  ],
+  "fi": [
+   "Korjattu: ehdotetut tunnisteet katosivat, jos ikkunan vain sulki painikkeella ”Valmis”. Kohdassa ”Viestit” ”Käytä ehdotusta” antaa nyt usealle vanhalle tapaukselle tunnisteet kerralla."
+  ]
+ },
+ {
   "version": "1.119.0",
   "datum": "27.12.2026",
   "de": [

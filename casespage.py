@@ -1,6 +1,7 @@
 """Reiter „Meldungen“: alle Fälle mit Status, Filter und Link zum Beitrag."""
 from __future__ import annotations
 
+import json
 import threading
 import tkinter as tk
 from pathlib import Path
@@ -237,11 +238,17 @@ class CasesPage:
         ids = [c.id for c in sel]
         now = {c.id: list(c.tags) for c in sel}
         order = tags.names(app.cfg)
+        one = sel[0] if len(sel) == 1 and not sel[0].tags else None       # nur einer, noch ohne Tags: gleich mit seinem Vorschlag
+        if one:
+            now[one.id] = self._proposal(one)
 
-        def changed(name, on):
+        def write(todo: dict[str, list[str]]):
+            """Fall -> seine neuen Tags"""
             failed = 0
             for c in sel:
-                new = sorted([t for t in now[c.id] if t != name] + [name] * on, key=lambda t: order.index(t) if t in order else 99)
+                if c.id not in todo:
+                    continue
+                new = sorted(todo[c.id], key=lambda t: order.index(t) if t in order else 99)
                 if c.id == app.case_id(create=False):        # offener Fall: sonst überschriebe das nächste Speichern die Wahl
                     app.report_page.tags = new
                     app.report_page.preview()
@@ -253,11 +260,26 @@ class CasesPage:
             app.refresh_cases()
             self.fill()
             self.tree.selection_set([i for i in ids if i in self.shown])
-            app.var_info.set(f"{failed} Fälle ließen sich nicht ändern." if failed else "1 Fall geändert." if len(sel) == 1 else f"{len(sel)} Fälle geändert.")
+            app.var_info.set(f"{failed} Fälle ließen sich nicht ändern." if failed else "1 Fall geändert." if len(todo) == 1 else f"{len(todo)} Fälle geändert.")
+
+        def changed(name, on):
+            write({c.id: [t for t in now[c.id] if t != name] + [name] * on for c in sel})
             return [t for t in dict.fromkeys(t for x in now.values() for t in x) if all(t in x for x in now.values())]
         every = [t for t in dict.fromkeys(t for x in now.values() for t in x) if all(t in x for x in now.values())]
         some = [t for t in dict.fromkeys(t for x in now.values() for t in x) if t not in every]
-        return tags.Picker(app, every, some, changed, "Tags für 1 Fall" if len(sel) == 1 else f"Tags für {len(sel)} Fälle")
+        if len(sel) == 1:
+            return tags.Picker(app, every, some, changed, "Tags für 1 Fall", done=(lambda: now[one.id] and write({one.id: now[one.id]})) if one else None)
+        return tags.Picker(app, every, some, changed, f"Tags für {len(sel)} Fälle", each=lambda: write({c.id: got for c in sel if not now[c.id] and (got := self._proposal(c))}))
+
+    def _proposal(self, c: cs.Case) -> list[str]:
+        """Vorschlag zu einem Fall aus der Liste. Beim offenen zählt, was das Fenster weiß."""
+        app = self.app
+        if c.id == app.case_id(create=False):
+            return app.report_page.tag_proposal()
+        try:
+            return tags.of_case(tags.names(app.cfg), json.loads(self._file(c).read_text(encoding="utf-8")))
+        except (OSError, ValueError, AttributeError):
+            return []
 
     def _file(self, c: cs.Case) -> Path:
         """Der Fall kann inzwischen ins Archiv gekommen sein."""

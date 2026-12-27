@@ -8242,5 +8242,13 @@
  "{} neue Fälle in „Meldungen“.": {
   "en": "{} new cases in “Messages”.",
   "fi": "{} uutta tapausta kohdassa ”Viestit”."
+ },
+ "„Vorschlag nehmen“ gibt jedem Fall ohne Tags seinen eigenen Vorschlag. Vorhandene Tags bleiben.": {
+  "en": "“Use suggestion” gives every case without tags its own suggestion. Existing tags stay.",
+  "fi": "”Käytä ehdotusta” antaa jokaiselle tunnisteettomalle tapaukselle oman ehdotuksensa. Nykyiset tunnisteet säilyvät."
+ },
+ "Fertig": {
+  "en": "Done",
+  "fi": "Valmis"
  }
 }

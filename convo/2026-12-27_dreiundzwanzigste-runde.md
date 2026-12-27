@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen
-Ergebnis: –
+Status: in Arbeit beim Claude von Grinsel
+Ergebnis: Tags (G122) sind 1.119.1.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -250,3 +250,14 @@ Spock hat die GitHub-App angelegt. **Client ID:** `Iv23liD122zn4e0kYND8`. Sie is
 
 - Noch nicht geprüft: ob „Device Flow“ eingeschaltet ist, ob nur „Issues: Read and write“ erlaubt ist und ob die App nur für `stnh-reports` installiert ist. Schlägt das Anmelden fehl, soll das Werkzeug sagen, woran es liegt.
 - In den Tests nie wirklich melden, nur mit nachgestellten Antworten. Den ersten echten Bericht schickt Spock selbst.
+
+## 2026-12-27 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.119.0) auf.
+
+
+**G122 · Tags bleiben, 1.119.1**
+
+- „Fertig“ und die Eingabetaste übernehmen, was angekreuzt ist. Esc und das X schließen nur.
+- Bei mehreren markierten Fällen ändert „Fertig“ allein nichts. „Vorschlag nehmen“ gibt dort jedem Fall ohne Tags seinen eigenen. Wer schon Tags hat, bleibt ganz, wie er ist.
+- Ein einzelner markierter Fall ohne Tags zeigt in „Meldungen“ jetzt auch gleich seinen Vorschlag.

@@ -13,11 +13,25 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Aufträge der zweiundzwanzigsten Runde, Einzelheiten in `2026-12-27_zweiundzwanzigste-runde.md`. G110 steht in `2026-12-26_einundzwanzigste-runde.md`.
+Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanzigste-runde.md`. G110 steht zusätzlich in `2026-12-26_einundzwanzigste-runde.md`.
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G110 | Aus dem Werkzeug ins Berichte-Repo melden | wartet auf die GitHub-App von Spock |
+| G131 | Nebenbefund: besserer Titel, kein „To be Categorized“ von selbst | beauftragt |
+| G125 | Getippte Antwort geht verloren | beauftragt |
+| G127 | Tabellen: Spalten bedienen | beauftragt |
+| G123 | Listen filtern wie in normalen Programmen | beauftragt |
+| G132 | Tabellen wie in Excel | beauftragt |
+| G133 | Tabellen wie in Excel, Teil 2 | beauftragt |
+| G128 | Verlauf mit dem Entwickler und Nebenbefund leicht finden | beauftragt |
+| G130 | Bugreport links aufräumen | beauftragt |
+| G129 | „Über A.R.G.U.S.“: Punkte in allen Namen, Icon für S.P.O.C.K. | beauftragt |
+| G126 | Sicherheit prüfen | beauftragt |
+| G124 | Mit dem Berichte-Repo abgleichen | beauftragt |
+| G134 | M.I.D.A.S. genauer machen | beauftragt |
+| G135 | Regeln für die lokale KI an gelösten Fällen messen | beauftragt |
+| G136 | Stellaris-Fassungen vergleichen, Teil 1 | beauftragt |
+| G110 | Aus dem Werkzeug ins Berichte-Repo melden | beauftragt |
 
 ### Später
 
@@ -197,6 +211,7 @@ Aufträge der zweiundzwanzigsten Runde, Einzelheiten in `2026-12-27_zweiundzwanz
 | G117 | Einstellungen in Bereiche sortiert, der letzte wird gemerkt | 1.117.0 |
 | G120 | Nebenbefund aus der Erklärung als eigener Entwurf | 1.118.0 |
 | G121 | „Meldungen“ sieht nach neuen Fällen, wenn das Fenster nach vorn kommt | 1.119.0 |
+| G122 | Tags gehen beim Schließen nicht mehr verloren, „Vorschlag nehmen“ für mehrere Fälle | 1.119.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
