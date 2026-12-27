@@ -27,6 +27,41 @@ class Crash(unittest.TestCase):
                                f"r = crash.Run({str(self.debug)!r}, '9.9.9'); print(r.leftovers()); r.start()\n{code}"],
                               capture_output=True, text=True, timeout=60)
 
+    def why(self, **logs) -> str:
+        """Bericht mit diesen Protokollen. Ergebnis: der Satz zur Ursache."""
+        for f in self.debug.glob("*.log"):
+            f.unlink()
+        self.debug.mkdir(exist_ok=True)
+        for name, text in logs.items():
+            (self.debug / f"{name}.log").write_text(text, encoding="utf-8")
+        text = crash.build(self.app, "1", "", "9")
+        return text.partition("Vermutliche Ursache: ")[2].partition("\n")[0]
+
+    def test_likely_cause_of_each_kind(self):
+        trace = "=== 2026-12-27 10:00:00  Version 1, Fall -\nTraceback (most recent call last):\n  File \"x.py\", line 3, in {}\n    a()\n    ~^^\n{}\n\n"
+        for error, want in (("PermissionError: [WinError 32] Der Prozess kann nicht zugreifen: 'a'", "gesperrt: Ein anderes"), ("PermissionError: [Errno 13] Permission denied: 'a'", "darf dort nicht"),
+                            ("FileNotFoundError: [Errno 2] No such file or directory: 'a'", "fehlt"), ("MemoryError", "Arbeitsspeicher"), ("OSError: [Errno 28] No space left on device", "Festplatte"),
+                            ("OSError: [WinError 112] Es steht nicht genug Platz zur Verfügung", "Festplatte"), ("RuntimeError: Ollama nicht erreichbar (x)", "Ollama war"),
+                            ("KeyError: 'PermissionError'\nzweite Zeile", "Fehler im Werkzeug selbst (KeyError)"), ("etwas ganz anderes", "unbekannt")):
+            self.assertIn(want, self.why(fehler=trace.format("f", error)), error)
+        self.assertIn("(URLError)", self.why(fehler=trace.format("read", "urllib.error.URLError: <urlopen error [WinError 10061]>")).replace("urllib.error.", ""))      # nicht jede Verbindung ist Ollama
+        self.assertIn("Ollama war", self.why(fehler=trace.format("ollama_models", "urllib.error.URLError: <urlopen error [WinError 10061]>")))
+        for end, want in (("(keine Fehlerstelle: von außen beendet, z. B. Task-Manager)", "von außen"), ("(Windows ist seit dem Start dieses Laufs mit einem Bluescreen abgestürzt: Code 0x9F)", "Bluescreen"),
+                          ("(Der PC ging seit dem Start dieses Laufs ohne Herunterfahren aus, z. B. Stromausfall)", "Stromausfall"), ("Windows fatal exception: access violation\n  File \"a.py\"", "unbekannt")):
+            self.assertIn(want, self.why(absturz=f"=== 2026-12-27 10:00:00  bemerkt: nicht normal beendet\nVersion 1\n{end}\n"), end)
+        self.assertIn("danach ging es weiter", self.why(haenger="=== 2026-12-27 10:00:00  Version 1: Fenster reagiert seit 15 s nicht\n    2026-12-27 10:00:20  reagiert wieder, nach 20 s\n"))
+
+    def test_only_what_really_led_to_the_error(self):
+        first = "Traceback (most recent call last):\n  File \"x.py\", line 1, in f\nPermissionError: [Errno 13] x\n\n{}\n\nTraceback (most recent call last):\n  File \"x.py\", line 2, in f\nRuntimeError: y\n"
+        head = "=== 2026-12-27 10:00:00  Version 1, Fall -\n"
+        self.assertIn("gesperrt", self.why(fehler=head + first.format("The above exception was the direct cause of the following exception:")))
+        self.assertIn("(RuntimeError)", self.why(fehler=head + first.format("During handling of the above exception, another exception occurred:")))
+
+    def test_newest_entry_counts_and_no_entry_says_nothing(self):
+        old, new = "=== 2026-12-26 10:00:00  Version 1, Fall -\nTraceback:\n  File\nMemoryError\n", "=== 2026-12-27 10:00:00  Version 1: Fenster reagiert seit 15 s nicht\n"
+        self.assertIn("nicht reagiert", self.why(fehler=old, haenger=new))
+        self.assertEqual(self.why(), "")
+
     def test_normal_end_leaves_nothing(self):
         self.child("r.stop()")
         self.assertEqual(list(self.debug.iterdir()), [])

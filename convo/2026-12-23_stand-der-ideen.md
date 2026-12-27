@@ -216,6 +216,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G138 | Farbe und Form mit Vorschaubildern wählen, Farbe „Hoher Kontrast“ | 1.133.0 |
 | G139 | Größe der Oberfläche einstellen, mit Neustart auf Knopfdruck | 1.134.0 |
 | G140 | Aussehen auf Standard zurücksetzen | 1.134.1 |
+| G141 | Absturzbericht nennt die vermutliche Ursache | 1.134.2 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

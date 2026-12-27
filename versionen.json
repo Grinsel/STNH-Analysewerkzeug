@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.134.2",
+  "datum": "27.12.2026",
+  "de": [
+   "Absturzbericht: Oben steht die vermutliche Ursache zum neuesten Eintrag in einem Satz, zum Beispiel „Die Festplatte ist voll“. Ist nichts erkennbar, steht dort „unbekannt“"
+  ],
+  "en": [
+   "Crash report: the likely cause of the newest entry is now at the top in one sentence, for example that the disk is full. If nothing can be recognised it says “unbekannt” (unknown)"
+  ],
+  "fi": [
+   "Kaatumisraportti: uusimman merkinnän todennäköinen syy näkyy nyt ylhäällä yhtenä lauseena, esimerkiksi että levy on täynnä. Jos mitään ei tunnisteta, siinä lukee ”unbekannt” (tuntematon)"
+  ]
+ },
+ {
   "version": "1.134.1",
   "datum": "27.12.2026",
   "de": [

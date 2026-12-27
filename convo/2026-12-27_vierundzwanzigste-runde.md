@@ -1,7 +1,7 @@
 # Vierundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Grinsels Claude arbeitet die Punkte der Reihe nach ab)
-Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1.
+Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -222,3 +222,5 @@ Der Wächter kennt 46 Stellen, die in eine Datei schreiben (`WRITES`), je mit ei
 - **Neustart:** Das neue Werkzeug startet erst, wenn das alte ganz zu ist. Es ruft nur sich selbst auf.
 
 **G140 (1.134.1), erledigt.** Der Knopf steht oben rechts unter „Aussehen“. Standard ist, was ein neuer Tester beim ersten Start sieht: „Sternennacht“, „Rund“, Fadenkreuz, 100 %. Von Hand gezogene Spalten bleiben, weil sie nicht in der Liste standen. Dafür gibt es schon einen Punkt im Rechtsklick auf die Überschrift.
+
+**G141 (1.134.2), erledigt.** Neu ist `whycrash.py`. Bei Programmfehlern zählt die letzte Zeile des Fehlers, dazu nur das, was ihn laut Python ausgelöst hat. „Ollama nicht erreichbar“ steht nur da, wenn die Anfrage wirklich an Ollama ging. Ein harter Absturz mit „access violation“ bleibt „unbekannt“, denn dahinter kann vieles stecken. Wie der ganze Bericht ist der Satz immer deutsch.
