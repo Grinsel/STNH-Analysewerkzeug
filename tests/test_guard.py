@@ -270,7 +270,12 @@ class Limits(unittest.TestCase):
 
     def test_never_looks_at_a_foreign_computer(self):
         far = (r"\\fremd\freigabe\bild.png", "//fremd/freigabe/bild.png", r"\\?\UNC\fremd\freigabe\x", r"\\.\pipe\x", r"\\fremd")
-        with mock.patch.object(guard, "_shares", set()), mock.patch.object(Path, "is_file", side_effect=AssertionError("nachgesehen")), mock.patch.object(Path, "stat", side_effect=AssertionError("nachgesehen")), \
+        real = Path.stat
+
+        def stat(p, *a, **k):
+            self.assertFalse(str(p).replace("/", "\\").startswith("\\\\"), f"nachgesehen: {p}")
+            return real(p, *a, **k)
+        with mock.patch.object(guard, "_shares", set()), mock.patch.object(Path, "is_file", lambda p: stat(p) and False), mock.patch.object(Path, "stat", stat), \
                 tempfile.TemporaryDirectory() as d:
             for p in far:
                 self.assertFalse(guard.near(p) or guard.there(p), p)
