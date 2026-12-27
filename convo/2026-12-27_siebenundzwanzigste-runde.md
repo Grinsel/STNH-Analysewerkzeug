@@ -1,7 +1,7 @@
 # Siebenundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel baut Punkt für Punkt)
-Ergebnis: G187 in 1.161.0.
+Ergebnis: G187 in 1.161.0. G184 in 1.162.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -179,3 +179,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Bild und Spielstand liegen im Fallordner, aber nicht im Bericht. Für Discord gibt es „📎 Anhänge kopieren“, beim Repo geht die Seite auf, dort musst du sie selbst anhängen.
 - Das Anhängen aus MIDAS legt seinen Text in dieselbe Liste, das alte Fenster „Nachtrag für Discord“ ist weg.
 - Das Übersetzen aus dem Bugreport steht jetzt in einem eigenen Modul (`english.py`), beide Stellen nutzen es.
+
+### G184 Status „Tester sagt: behoben“ (1.162.0)
+
+- Der Status steht nach „bitte nachtesten“ und lässt sich überall wählen, filtern und anzeigen. Im Forum heißt er weiter „Pending Beta Testing“.
+- „✓ Behoben“ unter „Bitte nachtesten?“ setzt ihn. „✗ Noch da“ macht daraus wieder „bestätigt“. Alte Fälle bleiben unverändert.
+- Alle Listen aus deinem Brief sind nachgezogen. Der Abgleich ordnet ihn zwischen „bitte nachtesten“ und „behoben“ ein und versteht „tester says fixed“ aus dem Repo.
+- Dein Hellgrün `#a6e3a1` ist auch bei Rot- und Grünschwäche von allen anderen Schildern zu unterscheiden, nachgerechnet. Eine eigene Ersatzfarbe braucht es nicht.
+- Das Berichte-Repo kennt den Status schon (`labels.json`, dein Commit fb79125), Name und Schreibweise stimmen überein.

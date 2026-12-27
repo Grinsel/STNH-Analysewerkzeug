@@ -36,9 +36,10 @@ def result_of(analysis: str, verdict: str) -> str:
     return "" if not analysis else {"BESTÄTIGT": "belegt", "KORRIGIERT": "Claude"}.get(verdict, "unklar")
 
 
-STATUS = ("Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", "bitte nachtesten", "so gewollt", "Bedienfehler", "behoben", "abgelehnt")
+STATUS = ("Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", "bitte nachtesten", "Tester sagt: behoben", "so gewollt", "Bedienfehler", "behoben", "abgelehnt")
 RETEST = "bitte nachtesten"              # im Forum „Pending Beta Testing“, steht in „Meldungen“ von selbst unter „Bitte nachtesten?“
-FORUM = {"gemeldet": "Open", "angenommen": "To be Fixed", "in Entwicklung behoben": "Fixed in Dev", RETEST: "Pending Beta Testing", "so gewollt": "Working as Intended", "Bedienfehler": "User Error",
+TESTED = "Tester sagt: behoben"          # nachgetestet und weg, das Team hat noch nicht abgeschlossen. „behoben“ setzt nur das Team
+FORUM = {"gemeldet": "Open", "angenommen": "To be Fixed", "in Entwicklung behoben": "Fixed in Dev", RETEST: "Pending Beta Testing", TESTED: "Pending Beta Testing", "so gewollt": "Working as Intended", "Bedienfehler": "User Error",
          "behoben": "Closed", "abgelehnt": "Closed"}      # Name im Bug-Forum auf Discord
 UNSENT = ("", *STATUS[:2])               # noch nicht im Forum. bereit = der Bericht ist fertig und muss nur noch eingefügt werden
 REPORT_LINK = re.compile(r"https://github\.com/Spock55000/stnh-reports/issues/\d+/?")      # Bericht im Berichte-Repo, siehe pullcase.py

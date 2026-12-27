@@ -452,7 +452,7 @@ class CasesPage:
         app, c = self.app, sel[0]
         h = self.hints[c.id]
         app.copy_str(retest.answer(h, fixed))
-        new = "behoben" if fixed else "bestätigt" if c.status == cs.RETEST else ""      # nachgetestet und noch da: Die Bitte ist erledigt, der Fehler nicht
+        new = cs.TESTED if fixed else "bestätigt" if c.status in (cs.RETEST, cs.TESTED) else ""      # nachgetestet und noch da: Die Bitte ist erledigt, der Fehler nicht
         if c.id == app.case_id(create=False):
             app._retested = h.now
             if new:

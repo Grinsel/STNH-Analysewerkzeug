@@ -14,7 +14,7 @@ from pathlib import Path
 
 YES, NO, OPEN = "bestätigt", "widerlegt", "unklar"
 DEV, TEST, CLAUDE = SOURCES = ("Entwickler", "Test im Spiel", "Claude")      # bei Widerspruch gilt, was weiter vorn steht
-RIGHT = ("bestätigt", "angenommen", "in Entwicklung behoben", "behoben")
+RIGHT = ("bestätigt", "angenommen", "in Entwicklung behoben", "Tester sagt: behoben", "behoben")
 WRONG = ("abgelehnt", "so gewollt")
 OWN = "ohne KI"                                  # statt eines Modells
 ENOUGH = 20                                      # erst ab so vielen geprüften Funden steht Prozent da

@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.162.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neuer Status „Tester sagt: behoben“ mit hellgrünem Schild: Du hast nachgetestet und der Fehler ist weg. „behoben“ bleibt für den Abschluss durch das Team",
+   "„✓ Behoben“ unter „Bitte nachtesten?“ setzt jetzt diesen Status. Ältere Fälle bleiben, wie sie sind"
+  ],
+  "en": [
+   "New status “tester says fixed” with a light green label: you have retested and the bug is gone. “fixed” stays for when the team closes it",
+   "“✓ Fixed” under “Please retest?” now sets this status. Older cases stay as they are"
+  ],
+  "fi": [
+   "Uusi tila ”testaaja: korjattu” vaaleanvihreällä merkillä: olet testannut uudelleen ja vika on poissa. ”korjattu” jää tiimin päätökselle",
+   "”✓ Korjattu” kohdassa ”Testaatko uudelleen?” asettaa nyt tämän tilan. Vanhat tapaukset säilyvät ennallaan"
+  ]
+ },
+ {
   "version": "1.161.0",
   "datum": "27.12.2026",
   "de": [

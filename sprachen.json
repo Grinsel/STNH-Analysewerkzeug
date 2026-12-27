@@ -11538,5 +11538,13 @@
  "Sende …": {
   "en": "Sending …",
   "fi": "Lähetetään …"
+ },
+ "Tester sagt: behoben": {
+  "en": "tester says fixed",
+  "fi": "testaaja: korjattu"
+ },
+ "Du hast es nachgetestet, jetzt ist das Team dran.": {
+  "en": "You have retested it, now it is the team's turn.",
+  "fi": "Olet testannut sen uudelleen, nyt on tiimin vuoro."
  }
 }
