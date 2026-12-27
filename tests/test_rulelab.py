@@ -140,7 +140,7 @@ class InTheTool(AppCase):
         app.cmb_model.configure(values=["m:1"])
         app.cmb_model.set("m:1")
         started = []
-        with mock.patch.object(self.page, "_with_mod", lambda text, then: then(mock.Mock(version="v", world=mock.Mock(items={}), block=lambda *a: ""))), mock.patch.object(self.page, "_launch", started.append), mock.patch.object(self.page, "_free", lambda: True):
+        with mock.patch.object(self.page, "_with_mod", lambda text, then: then(mock.Mock(version="v"))), mock.patch.object(bc, "valid", lambda c, mod: False), mock.patch.object(self.page, "_launch", started.append), mock.patch.object(self.page, "_free", lambda: True):
             w.run()
         (now, draft), = started
         self.assertEqual((now.d["cases"], set(now.d["cases"])), (draft.d["cases"], {"a20261201100000", "a20261201100001"}))      # dieselben Fälle
