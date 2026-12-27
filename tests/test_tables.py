@@ -381,7 +381,7 @@ class Filters(AppCase):
 
     def test_every_list_that_should(self):
         a = self.app
-        for t, cols in ((a.cases_page.tree, 10), (a.tree, 3), (a.bug_tree, 1), (a.text_page.tree, 1), (a.news_page.tree, 3)):
+        for t, cols in ((a.cases_page.tree, 10), (a.tree, 3), (a.bug_tree, 1), (a.text_page.tree, 1), (a.news_page.tree, 4)):
             self.assertEqual(len(t.table.picks), cols)
             for c in t.table.picks:
                 self.assertTrue(str(t.heading(c, "image")))
