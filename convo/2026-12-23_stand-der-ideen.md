@@ -222,6 +222,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G149 | „Texte & Vorschau“: Vorschläge beim Tippen, nichts Getipptes geht verloren, leichter zu bedienen | 1.137.0 |
 | G143 | „Antwort einfügen“ für ChatGPT und andere KIs im Browser | 1.138.0 |
 | G144 | Gemini anbinden, Teil 1: die Verbindung | 1.139.0 |
+| G145 | Gemini anbinden, Teil 2: die Oberfläche | 1.140.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

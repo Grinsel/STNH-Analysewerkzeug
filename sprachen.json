@@ -9654,5 +9654,121 @@
  "Für {} gekürzt, weggelassen oder kürzer: {}": {
   "en": "Shortened for {}, left out or shorter: {}",
   "fi": "Lyhennetty ({}), jätetty pois tai lyhyempi: {}"
+ },
+ "Weitere KI": {
+  "en": "Other AI",
+  "fi": "Muu tekoäly"
+ },
+ "Mit deinem eigenen Schlüssel von {}. Danach gibt es in der Fehlersuche den Knopf „Mit {} analysieren“. Der Schlüssel liegt nur im Anmeldespeicher von Windows.": {
+  "en": "With your own key from {}. Then bug hunting has the button “Analyse with {}”. The key is only kept in the Windows Credential Manager.",
+  "fi": "Omalla avaimellasi: {}. Sen jälkeen vianetsinnässä on painike ”Analysoi: {}”. Avain on vain Windowsin tunnistetietojen hallinnassa."
+ },
+ "☁  Mit {} analysieren": {
+  "en": "☁  Analyse with {}",
+  "fi": "☁  Analysoi: {}"
+ },
+ "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur": {
+  "en": "With your own key. Looks into the mod and base game itself, only reads",
+  "fi": "Omalla avaimellasi. Katsoo itse modista ja peruspelistä, vain lukee"
+ },
+ "Schlüssel:": {
+  "en": "Key:",
+  "fi": "Avain:"
+ },
+ "Schlüssel löschen": {
+  "en": "Delete key",
+  "fi": "Poista avain"
+ },
+ "↗ Schlüssel holen": {
+  "en": "↗ Get a key",
+  "fi": "↗ Hanki avain"
+ },
+ "Öffnet die Seite des Anbieters im Browser. Mit dem Google-Konto anmelden, „Create API key“ wählen und den Schlüssel hierher kopieren": {
+  "en": "Opens the provider’s page in the browser. Sign in with your Google account, choose “Create API key” and copy the key here",
+  "fi": "Avaa palveluntarjoajan sivun selaimessa. Kirjaudu Google-tililläsi, valitse ”Create API key” ja kopioi avain tähän"
+ },
+ "Verbindung testen": {
+  "en": "Test connection",
+  "fi": "Testaa yhteys"
+ },
+ "↗ Preise": {
+  "en": "↗ Prices",
+  "fi": "↗ Hinnat"
+ },
+ "↗ Bedingungen": {
+  "en": "↗ Terms",
+  "fi": "↗ Ehdot"
+ },
+ "Vor jeder Anfrage an {} fragen": {
+  "en": "Ask before every request to {}",
+  "fi": "Kysy ennen jokaista pyyntöä: {}"
+ },
+ "Ausschnitte der Mod gehen an {}. Was {} damit darf, hängt vom Land und davon ab, ob die Abrechnung eingeschaltet ist, siehe „Bedingungen“. Für Programme, die man Nutzern in der EU, der Schweiz und Großbritannien gibt, erlauben sie nur die bezahlte Fassung. Bitte dort die Abrechnung einschalten. Arbeitest du mit einer nicht öffentlichen Beta, lies das bitte vorher.": {
+  "en": "Excerpts of the mod go to {}. What {} may do with them depends on the country and on whether billing is switched on, see “Terms”. For programs given to users in the EU, Switzerland and the United Kingdom they only allow the paid version. Please switch on billing there. If you work with a beta that is not public, please read this first.",
+  "fi": "Osia modista lähetetään: {}. Se, mitä {} saa tehdä niillä, riippuu maasta ja siitä, onko laskutus käytössä, katso ”Ehdot”. EU:ssa, Sveitsissä ja Isossa-Britanniassa oleville käyttäjille annettavissa ohjelmissa sallitaan vain maksullinen versio. Ota laskutus siellä käyttöön. Jos käytät ei-julkista betaa, lue tämä ensin."
+ },
+ "✓ Schlüssel hinterlegt": {
+  "en": "✓ Key stored",
+  "fi": "✓ Avain tallennettu"
+ },
+ "Nicht eingerichtet. Das Werkzeug geht auch ohne.": {
+  "en": "Not set up. The tool works without it too.",
+  "fi": "Ei käytössä. Työkalu toimii ilmankin."
+ },
+ "Den Schlüssel für {} aus dem Anmeldespeicher von Windows löschen? Bei {} selbst bleibt er gültig, bis du ihn dort löschst.": {
+  "en": "Delete the key for {} from the Windows Credential Manager? At {} itself it stays valid until you delete it there.",
+  "fi": "Poistetaanko avain ({}) Windowsin tunnistetietojen hallinnasta? Palvelussa {} se pysyy voimassa, kunnes poistat sen siellä."
+ },
+ "Frage nach …": {
+  "en": "Asking …",
+  "fi": "Kysytään …"
+ },
+ "✓ {} antwortet, nach {} s": {
+  "en": "✓ {} answers, after {} s",
+  "fi": "✓ {} vastaa {} s kuluttua"
+ },
+ "sparsam": {
+  "en": "economical",
+  "fi": "säästeliäs"
+ },
+ "nur mit Abrechnung": {
+  "en": "only with billing",
+  "fi": "vain laskutuksella"
+ },
+ "{} wurde nicht gefragt. Die eingefügte Antwort ist nicht gegengeprüft.": {
+  "en": "{} was not asked. The pasted answer has not been cross-checked.",
+  "fi": "Ei kysytty: {}. Liitettyä vastausta ei ole ristiintarkistettu."
+ },
+ "Hinweis: {} sieht den Screenshot nicht, nur die Beschreibung.": {
+  "en": "Note: {} does not see the screenshot, only the description.",
+  "fi": "Huomaa: {} ei näe kuvakaappausta, vain kuvauksen."
+ },
+ "Ohne Gegenprüfung: {}": {
+  "en": "Without cross-check: {}",
+  "fi": "Ilman ristiintarkistusta: {}"
+ },
+ "{} hat keinen Beleg gefunden.": {
+  "en": "{} found no evidence.",
+  "fi": "{} ei löytänyt todisteita."
+ },
+ "Claude wurde nicht gefragt. Es bleibt beim Ergebnis von oben.": {
+  "en": "Claude was not asked. The result above stands.",
+  "fi": "Claudelta ei kysytty. Yllä oleva tulos jää voimaan."
+ },
+ "Sie sieht selbst in den Dateien nach, und jeder Schritt zählt als Anfrage. Oft sind es weniger.": {
+  "en": "It looks into the files itself, and every step counts as a request. Often it is fewer.",
+  "fi": "Se katsoo itse tiedostoista, ja jokainen vaihe lasketaan pyynnöksi. Usein niitä on vähemmän."
+ },
+ "Nicht gestartet, {} wurde nicht gefragt.": {
+  "en": "Not started, {} was not asked.",
+  "fi": "Ei käynnistetty, ei kysytty: {}."
+ },
+ "Schlüssel hinterlegt, nicht gefragt": {
+  "en": "key stored, not asked",
+  "fi": "avain tallennettu, ei kysytty"
+ },
+ "An {} gehen dieselben Angaben. Lesen darf es auch Mod, Stellaris und Fallordner.": {
+  "en": "The same information goes to {}. It may also read the mod, Stellaris and the case folder.",
+  "fi": "Samat tiedot menevät: {}. Se saa lukea myös modia, Stellarista ja tapauksen kansiota."
  }
 }

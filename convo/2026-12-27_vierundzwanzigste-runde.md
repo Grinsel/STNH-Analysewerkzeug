@@ -1,7 +1,7 @@
 # Vierundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Grinsels Claude arbeitet die Punkte der Reihe nach ab)
-Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0. G148 in 1.136.0. G149 in 1.137.0. G143 in 1.138.0. G144 in 1.139.0.
+Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0. G148 in 1.136.0. G149 in 1.137.0. G143 in 1.138.0. G144 in 1.139.0. G145 in 1.140.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -261,3 +261,11 @@ Der Wächter kennt 46 Stellen, die in eine Datei schreiben (`WRITES`), je mit ei
 - **Beim Testen gefunden:** „Abbrechen“ wirkte unter Windows nicht sofort. Das Fenster war zwar frei, die Verbindung blieb aber offen, bis das nächste Zeichen kam, auch bei Ollama. Jetzt wird sie wirklich geschlossen.
 - **Der Schlüssel** wird in einem Test in allen Dateien, Meldungen, Protokollen und im Absturzbericht gesucht.
 - **Nicht geprüft:** eine echte Anfrage an Gemini. Wo Google die `thought_signature` im Format von OpenAI ablegt, stand nicht auf den Seiten, die ich lesen konnte. Hier gilt die Angabe aus dem Auftrag.
+
+**G145 (1.140.0), erledigt.**
+
+- **Gezählt wird ehrlich:** Sieht Gemini selbst nach, ist jeder Schritt eine eigene Anfrage bei Google. Eine Analyse nennt darum „höchstens 14 Anfragen“, meist sind es weniger. Als Prüfer ist es eine.
+- **Als Prüfer** bekommt Gemini dieselben Belege wie der lokale Prüfer und gibt ein Urteil ab. Fällt es aus, zum Beispiel weil die Grenze erreicht ist, bleibt die fertige Analyse stehen, mit dem Grund dabei.
+- **Einwände der Prüfung ohne KI** führen bei Gemini nicht von selbst zu einer zweiten, bezahlten Runde. Sie stehen am Ergebnis.
+- **Feste „claude“-Stellen:** Ich bin alle durchgegangen. Vorsortieren, Großprüfung, Zusammenfassung, Bilder, Rückfragen, Reihen und „Regeln messen“ kennen weiter nur lokal und Claude. In der Reihe von Entwürfen und bei „automatisch“ wird Gemini nie gefragt.
+- **Das Feld** zeigt einen gespeicherten Schlüssel nie an, auch nicht verdeckt. Im Bedienprotokoll steht nur, wie viele Zeichen eingegeben wurden.

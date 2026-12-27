@@ -41,6 +41,7 @@ class Rows(unittest.TestCase):
         got = self.rows()
         self.assertEqual({r.mark for r in got.values()} - {c.GOOD}, set(), got)
         self.assertEqual(len(got), 13)
+        self.assertEqual([self.rows(cloud=[("Gemini", x)])["Gemini"].mark for x in (True, False)], [c.GOOD, c.NONE])
         self.assertIn("2026-12-27", got["Stand der Mod"].value)
         self.assertIn("2 Modelle", got["Ollama"].value)
 

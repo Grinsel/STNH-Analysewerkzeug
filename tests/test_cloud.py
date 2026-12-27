@@ -17,6 +17,7 @@ import costs  # noqa: E402
 import crash  # noqa: E402
 import gui  # noqa: E402
 import localtools  # noqa: E402
+import precheck  # noqa: E402
 import signin  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -243,6 +244,102 @@ class InTheTool(AppCase):
         self.run_it()
         self.assertEqual((self.got, len(self.asked)), (["Noch eine"], 2))
         self.assertEqual(self.app._answers[-1] | {"date": ""}, {"by": "Gemini", "model": P.models[0].id, "date": "", "text": "Noch eine"})
+
+    def analyse(self, engine, reviewer, on=True, yes=True):
+        app = self.app
+        app.cloud_changed()
+        app.txt_desc.delete("1.0", "end")
+        app.txt_desc.insert("1.0", "foo_bar_x hat den falschen Namen")
+        app._bug_ctx_text = f"{precheck.HEAD}\n## Skript\ncommon/a.txt Zeile 1"
+        app.var_review.set(on)
+        app.cmb_reviewer.current(app.REVIEWERS.index(reviewer))
+        end, started = time.time() + 20, []
+
+        def poll():
+            for w in app.winfo_children():
+                if isinstance(w, costs.Question) and w.winfo_exists():
+                    self.asked.append((w.title(), str(w.winfo_children()[0].winfo_children()[0].cget("text"))))
+                    w.answer(yes)
+            app.quit() if started and not app._busy or time.time() > end else app.after(10, poll)
+        app.after(10, poll)
+        app.after(1, lambda: (app.analyse_bug(engine), started.append(1)))
+        app.mainloop()
+        self.assertFalse(app._busy)
+
+    CAUSE = "### Ursache\ncommon/a.txt Zeile 1 nennt foo_bar_x\n### Lösung\nx\n### Discord (English)\nHi"
+    LOOK = staticmethod(lambda: calls(call("a", "suche", '{"text": "foo_bar_x"}', sign="S")))
+
+    def test_analysis_with_gemini(self):
+        app = self.app
+        self.fake.answers = [self.LOOK(), text(self.CAUSE)]
+        self.analyse("gemini", "lokal", on=False)
+        self.assertRegex(self.asked[0][1], r"höchstens 14 Anfragen an Gemini")      # jeder Schritt zählt
+        self.assertEqual((app._last_bug_analysis, app._answers[-1]["by"], app._verdict), (self.CAUSE, "Gemini", ""))
+        self.assertIn("🔍 suche", app.txt_bug_ai.get("1.0", "end"))
+        self.fake.answers = []
+        self.analyse("gemini", "lokal", on=False, yes=False)
+        self.assertIn("Gemini wurde nicht gefragt", app.var_info.get())
+        self.assertEqual(app._last_bug_analysis, self.CAUSE)
+
+    def test_gemini_checks_the_local_ai(self):
+        app = self.app
+        app._engines, app._abilities = (["m"], True), {}
+        with mock.patch.object(app, "_run_ollama", lambda *a: self.CAUSE), mock.patch.object(gui, "stellaris_running", lambda: False):
+            self.fake.answers = [text("URTEIL: BESTÄTIGT")]
+            self.analyse("ollama", "Gemini")
+            self.assertEqual((len(self.asked), app._verdict, len(self.fake.asked)), (1, "BESTÄTIGT", 1))
+            self.fake.answers = [(429, "voll")]
+            self.analyse("ollama", "Gemini")
+        self.assertEqual((app._last_bug_analysis, app._verdict), (self.CAUSE, ""))      # die fertige Analyse bleibt
+        self.assertIn("Grenze bei Gemini", app.txt_bug_de.get("1.0", "end"))
+
+    def test_automatic_goes_to_claude_and_never_to_gemini(self):
+        app = self.app
+        app._engines, app._abilities = (["m"], True), {}
+        said = lambda p, *a: "URTEIL: UNKLAR" if "strenger, skeptischer Gutachter" in p else self.CAUSE
+        with mock.patch.object(app, "_run_ollama", said), mock.patch.object(gui, "stellaris_running", lambda: False), mock.patch.object(gui, "find_claude", lambda: None):
+            self.analyse("ollama", "automatisch")
+        self.assertEqual((self.fake.asked, self.asked), ([], []))
+
+    def test_button_and_reviewer_only_with_a_key(self):
+        app = self.app
+        shown = lambda: any(app.btn_cloud["gemini"] in g for g in app.ai_row.groups)
+        app.cloud_changed()
+        self.assertEqual((shown(), "Gemini" in app.REVIEWERS), (True, True))
+        app.cmb_reviewer.current(3)
+        cloud._vaults["gemini"].drop()
+        app.cloud_changed()
+        self.assertEqual((shown(), app.REVIEWERS, app.reviewer()), (False, ("lokal", "automatisch", "Claude"), "lokal"))
+
+    def test_settings(self):
+        app = self.app
+        cloud._vaults["gemini"].drop()
+        app.show_settings("ai")
+        win = app._settings
+        w = win.clouds["gemini"]
+        self.assertEqual((str(w["ent"].cget("show")), str(w["test"].cget("state"))), ("•", "disabled"))
+        w["ent"].insert(0, "kurz")
+        win._cloud_key(P)
+        self.assertIn("✗", w["lbl"].cget("text"))
+        w["ent"].delete(0, "end")
+        w["ent"].insert(0, SECRET)
+        win._cloud_key(P)
+        self.assertEqual((cloud.key(P), w["ent"].get(), str(w["test"].cget("state"))), (SECRET, "", "normal"))
+        win._cloud_model(P, 1)
+        self.assertEqual(cloud.model(P, gui.load_config()).id, P.models[1].id)
+        app.cfg["ask_costs_gemini"] = False
+        self.fake.answers = [text("ok")]
+        win._cloud_test(P)
+        end = time.time() + 20
+        while "antwortet" not in w["lbl"].cget("text") and time.time() < end:
+            app.update()
+            time.sleep(.01)
+        self.assertIn(P.models[1].id, w["lbl"].cget("text"))
+        self.assertEqual(self.fake.asked[0]["model"], P.models[1].id)
+        with mock.patch("settings.messagebox.askyesno", return_value=True):
+            win._cloud_drop(P)
+        self.assertFalse(cloud.ready("gemini"))
+        win.close()
 
     def test_key_is_nowhere_to_be_found(self):
         app = self.app

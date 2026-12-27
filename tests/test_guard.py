@@ -51,6 +51,7 @@ PLACES = {
     "pages.ReportPage.show_post": (START, "nur Adressen, die DISCORD_LINK oder REPORT_LINK ganz erfüllen"),
     "pages.ReportPage._open": (START, "öffnet den eigenen Paket-Ordner"),
     "pages.TestmodPage._open": (START, "Datei der Testmod, aber nur Text und Bilder (guard.is_text), sonst ihr Ordner"),
+    "settings.Settings._cloud": (START, "feste Seiten des Anbieters: Schlüssel, Preise, Bedingungen (cloud.PROVIDERS)"),
     "tellrepo.Window.__init__": (START, "feste Seite von GitHub zum Eingeben des Codes"),
     "tellrepo.Window._sent": (START, "der eben angelegte Bericht, feste Adresse mit einer Zahl"),
     "zoom.again": (START, "das Werkzeug selbst: dasselbe Python, dieselbe Datei neben dem Programm, keine weiteren Angaben"),

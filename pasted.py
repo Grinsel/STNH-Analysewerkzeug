@@ -41,11 +41,10 @@ def source(name: str) -> str:
 
 
 class Window(tk.Toplevel):
-    REVIEW = ("nein", "lokal", "Claude")
-
     def __init__(self, app):
         super().__init__(app)
         self.app, self.case = app, app.case_id()
+        self.review = ("nein", *(x for x in app.REVIEWERS if x != "automatisch"))
         s = app.scale
         self.title("Antwort einfügen")
         places.remember(app, self, "paste", (int(760 * s), int(620 * s)))
@@ -69,7 +68,7 @@ class Window(tk.Toplevel):
         self.btn.pack(side="right")
         ttk.Button(low, text="Abbrechen", command=self.close).pack(side="right", padx=8)
         ttk.Label(low, text="Danach gegenprüfen:").pack(side="left", padx=(0, 6))
-        self.cmb = ttk.Combobox(low, state="readonly", width=10, values=[tr(x) for x in self.REVIEW])
+        self.cmb = ttk.Combobox(low, state="readonly", width=10, values=[tr(x) for x in self.review])
         self.cmb.current(0)
         self.cmb.pack(side="left")
         self.lbl = app._wrapped(ttk.Label(f, style="Muted.TLabel"))
@@ -106,7 +105,7 @@ class Window(tk.Toplevel):
         if str(self.btn.cget("state")) == "disabled":
             return
         app.set_option("paste_from", self.var_who.get())
-        if app.analyse_bug("paste", review=("", "lokal", "Claude")[self.cmb.current()], pasted=(source(self.var_who.get() or self.var_name.get()), self.text)):
+        if app.analyse_bug("paste", review=("", *self.review[1:])[self.cmb.current()], pasted=(source(self.var_who.get() or self.var_name.get()), self.text)):
             self.done()
 
     def done(self):

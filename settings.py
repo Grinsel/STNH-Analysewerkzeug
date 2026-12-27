@@ -4,11 +4,15 @@ from __future__ import annotations
 import subprocess
 import sys
 import threading
+import time
 import tkinter as tk
+import webbrowser
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 import brand
+import cloud
+import costs
 import debugclean
 import lang
 import locate
@@ -19,6 +23,7 @@ import standfolder
 import tags
 import zoom
 from lang import tr
+from online import NotThere
 from tips import tip
 
 EDITIONS = {locate.BETA: "Beta", locate.PUBLIC: "Öffentliche Fassung (Steam-Workshop)"}
@@ -212,6 +217,110 @@ class Settings(tk.Toplevel):
     def _page_ai(self, page):
         self.var_look = self._switch(page, "Lokale KI darf selbst nachsehen", "In Mod, Stellaris und Fallordner. Sie liest nur.", "local_tools")
         self.var_costs = self._switch(page, "Vor jeder Anfrage an Claude fragen", "Jede Anfrage kostet Kontingent.", "ask_costs")
+        ttk.Label(page, text="Weitere KI", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
+        self.clouds: dict[str, dict] = {}
+        for p in cloud.PROVIDERS.values():
+            self._cloud(page, p)
+
+    def _cloud(self, page, p: cloud.Provider):
+        """Eine KI im Internet: Schlüssel, Modell, Verbindung prüfen. Das Feld zeigt den gespeicherten Schlüssel nie."""
+        app, s = self.app, self.app.scale
+        place = self.item(page, p.name, f"Mit deinem eigenen Schlüssel von {p.company}. Danach gibt es in der Fehlersuche den Knopf „Mit {p.name} analysieren“. Der Schlüssel liegt nur im Anmeldespeicher von Windows.", under=True)
+        row = ttk.Frame(place)
+        row.pack(fill="x")
+        ttk.Label(row, text="Schlüssel:").pack(side="left")
+        ent = ttk.Entry(row, show="•", width=34)
+        ent.log_name = f"Schlüssel für {p.name}"             # im Protokoll steht nur die Länge
+        ent.pack(side="left", fill="x", expand=True, padx=6)
+        ent.bind("<Return>", lambda e: self._cloud_key(p))
+        ttk.Button(row, text="Speichern", command=lambda: self._cloud_key(p)).pack(side="left")
+        drop = ttk.Button(row, text="Schlüssel löschen", command=lambda: self._cloud_drop(p))
+        drop.pack(side="left", padx=(6, 0))
+        tip(ttk.Button(row, text="↗ Schlüssel holen", command=lambda: webbrowser.open(p.key_page)), "Öffnet die Seite des Anbieters im Browser. Mit dem Google-Konto anmelden, „Create API key“ wählen und den Schlüssel hierher kopieren").pack(side="left", padx=(6, 0))
+        row = ttk.Frame(place)
+        row.pack(fill="x", pady=(6, 0))
+        ttk.Label(row, text="Modell:").pack(side="left")
+        cmb = ttk.Combobox(row, state="readonly", width=34)
+        cmb.log_name = f"Modell von {p.name}"
+        cmb.pack(side="left", padx=6)
+        cmb.bind("<<ComboboxSelected>>", lambda e: self._cloud_model(p, cmb.current()))
+        test = ttk.Button(row, text="Verbindung testen", command=lambda: self._cloud_test(p))
+        test.pack(side="left")
+        ttk.Button(row, text="↗ Preise", command=lambda: webbrowser.open(p.prices)).pack(side="left", padx=6)
+        ttk.Button(row, text="↗ Bedingungen", command=lambda: webbrowser.open(p.terms)).pack(side="left")
+        var = tk.BooleanVar(self, bool(app.cfg.get(costs.OPTIONS[p.id], True)))
+        ttk.Checkbutton(place, text=f"Vor jeder Anfrage an {p.name} fragen", variable=var, command=lambda: app.set_option(costs.OPTIONS[p.id], bool(var.get()))).pack(anchor="w", pady=(6, 0))
+        lbl = ttk.Label(place, wraplength=int(680 * s), justify="left")
+        lbl.pack(anchor="w", pady=(4, 0))
+        ttk.Label(place, style="Muted.TLabel", wraplength=int(680 * s), justify="left",
+                  text=f"Ausschnitte der Mod gehen an {p.company}. Was {p.company} damit darf, hängt vom Land und davon ab, ob die Abrechnung eingeschaltet ist, siehe „Bedingungen“. "
+                       "Für Programme, die man Nutzern in der EU, der Schweiz und Großbritannien gibt, erlauben sie nur die bezahlte Fassung. Bitte dort die Abrechnung einschalten. "
+                       "Arbeitest du mit einer nicht öffentlichen Beta, lies das bitte vorher.").pack(anchor="w", pady=(4, 0))
+        self.clouds[p.id] = {"ent": ent, "drop": drop, "cmb": cmb, "test": test, "lbl": lbl, "ask": var, "told": ""}
+
+    def _cloud_show(self):
+        for engine, w in self.clouds.items():
+            p, has_key = cloud.PROVIDERS[engine], cloud.ready(engine)
+            w["cmb"].configure(values=[m.id + (f" ({tr(m.note)})" if m.note else "") for m in p.models])
+            w["cmb"].current(p.models.index(cloud.model(p, self.app.cfg)))
+            for b in ("drop", "test"):
+                w[b].configure(state="normal" if has_key else "disabled")
+            w["ask"].set(bool(self.app.cfg.get(costs.OPTIONS[engine], True)))
+            w["lbl"].configure(text=w["told"] or ("✓ Schlüssel hinterlegt" if has_key else "Nicht eingerichtet. Das Werkzeug geht auch ohne."), foreground=self.app.pal["ok" if has_key and not w["told"].startswith("✗") else "bad" if w["told"].startswith("✗") else "muted"])
+
+    def _cloud_key(self, p: cloud.Provider):
+        w = self.clouds[p.id]
+        if not w["ent"].get().strip():
+            return
+        try:
+            cloud.keep(p, w["ent"].get())
+            w["told"] = ""
+        except (cloud.Failed, NotThere) as exc:
+            w["told"] = f"✗ {tr(str(exc))}"
+        if cloud.ready(p.id):
+            w["ent"].delete(0, "end")                        # steht jetzt nur noch im Anmeldespeicher
+        self._cloud_done()
+
+    def _cloud_drop(self, p: cloud.Provider):
+        if messagebox.askyesno("Schlüssel löschen", f"Den Schlüssel für {p.name} aus dem Anmeldespeicher von Windows löschen? Bei {p.company} selbst bleibt er gültig, bis du ihn dort löschst.", parent=self, default="no"):
+            cloud.forget(p)
+            self.clouds[p.id]["told"] = ""
+            self._cloud_done()
+
+    def _cloud_model(self, p: cloud.Provider, n: int):
+        chosen = self.app.cfg.get("cloud_models")
+        self.app.set_option("cloud_models", (chosen if isinstance(chosen, dict) else {}) | {p.id: p.models[n].id})
+        self.clouds[p.id]["told"] = ""
+        self._cloud_done()
+
+    def _cloud_done(self):
+        self._cloud_show()
+        self.app.cloud_changed()
+
+    def _cloud_test(self, p: cloud.Provider):
+        """Eine winzige Anfrage, nach der üblichen Rückfrage."""
+        app, w = self.app, self.clouds[p.id]
+        if not costs.allowed(app, costs.text(1, "", p.id), p.id):
+            return
+        model, secret = cloud.model(p, app.cfg).id, cloud.key(p)
+        w["test"].configure(state="disabled")
+        w["told"] = "Frage nach …"
+        w["lbl"].configure(text=w["told"])
+
+        def end(told: str):
+            w["told"] = told
+            if self.winfo_exists():
+                self._cloud_show()
+
+        def work():
+            began = time.monotonic()
+            try:
+                cloud.turn(p, secret, model, [{"role": "user", "content": "Antworte nur mit dem Wort ok."}])
+                told = tr(f"✓ {model} antwortet, nach {lang.num(time.monotonic() - began)} s")
+            except RuntimeError as exc:
+                told = f"✗ {tr(str(exc))}"
+            app.q.put(("callback", lambda: end(told)))
+        threading.Thread(target=work, daemon=True).start()
 
     def _page_cases(self, page):
         app = self.app
@@ -342,6 +451,7 @@ class Settings(tk.Toplevel):
             img = sample.show(self.app, f"{key} {value}", *((value, cfg["form"]) if key == "theme" else (cfg["theme"], value)))
             b.configure(image=img, style="Pick.TButton" if value == cfg[key] else "Choice.TButton")
         self._zoomed()
+        self._cloud_show()
         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
         self.cmb_archive.current(self.app.cfg.get("archive") == "show")
         for which, b in self.btn_icons.items():

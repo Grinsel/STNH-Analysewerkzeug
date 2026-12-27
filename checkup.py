@@ -22,6 +22,7 @@ from pathlib import Path
 from tkinter import ttk
 
 import cases as cs
+import cloud
 import lang
 import locate
 import places
@@ -53,6 +54,7 @@ class Setup:
     cases: Path
     beta: str                                    # Version der Mod, wie sie im Hauptmenü steht
     claude: bool
+    cloud: list[tuple[str, bool]] = field(default_factory=list)      # KI im Internet, Schlüssel hinterlegt?
     spell: bool = True                           # eingeschaltet?
     books: list[str] = field(default_factory=list)
 
@@ -127,6 +129,8 @@ def models(s: Setup):
 
 def rest(s: Setup):
     yield Row(GOOD, "Claude Code", "gefunden, nicht gefragt") if s.claude else Row(NONE, "Claude Code", "nicht eingerichtet")
+    for name, has_key in s.cloud:
+        yield Row(GOOD, name, "Schlüssel hinterlegt, nicht gefragt") if has_key else Row(NONE, name, "nicht eingerichtet")
     if not s.spell:
         yield Row(NONE, "Wörterbücher", "ausgeschaltet")
     elif any(b.startswith("de") for b in s.books):
@@ -200,7 +204,7 @@ class Window(tk.Toplevel):
             b.configure(state="disabled")
         self.show()
         words = app.spell.words
-        s, run = Setup(dict(app.cfg), app.cmb_model.get().strip(), app.app_dir, app.CASES, app.version_now(), self.claude, app.spell.on, sorted(words.books) if words else []), self.run
+        s, run = Setup(dict(app.cfg), app.cmb_model.get().strip(), app.app_dir, app.CASES, app.version_now(), self.claude, [(p.name, cloud.ready(p.id)) for p in cloud.PROVIDERS.values()], app.spell.on, sorted(words.books) if words else []), self.run
 
         def work():
             for r in rows(s):

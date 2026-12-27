@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.140.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Gemini lässt sich einrichten: ⚙ Einstellungen, „KI“, „Weitere KI“. Nötig ist ein eigener Schlüssel von Google, er liegt nur im Anmeldespeicher von Windows",
+   "Danach gibt es „☁ Mit Gemini analysieren“ in der Fehlersuche und „Gemini“ als Prüfer. Vor jeder Anfrage kommt eine eigene Rückfrage. „automatisch“ geht weiter nur an Claude",
+   "Wer nichts einrichtet, sieht keinen neuen Knopf"
+  ],
+  "en": [
+   "Gemini can be set up: ⚙ Settings, “AI”, “Other AI”. You need your own key from Google, it is only kept in the Windows Credential Manager",
+   "Then there is “☁ Analyse with Gemini” in bug hunting and “Gemini” as a checker. Its own question comes before every request. “automatic” still only goes to Claude",
+   "If you set up nothing, you see no new button"
+  ],
+  "fi": [
+   "Geminin voi ottaa käyttöön: ⚙ Asetukset, ”Tekoäly”, ”Muu tekoäly”. Tarvitset oman Google-avaimen, joka on vain Windowsin tunnistetietojen hallinnassa",
+   "Sen jälkeen vianetsinnässä on ”☁ Analysoi: Gemini” ja tarkistajana ”Gemini”. Ennen jokaista pyyntöä kysytään erikseen. ”automaattinen” menee edelleen vain Claudelle",
+   "Jos et ota mitään käyttöön, et näe uutta painiketta"
+  ]
+ },
+ {
   "version": "1.139.0",
   "datum": "27.12.2026",
   "de": [
