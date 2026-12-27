@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.127.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu in „Meldungen“: „🔄 Abgleichen“ zeigt, was im Berichte-Repo neu ist, wo der Status anders ist und was dort fehlt. Nur lesend, übernommen wird erst nach deinem Klick. Dazu die Spalten „Repo-Nr.“ und „Von“."
+  ],
+  "en": [
+   "New in “Messages”: “🔄 Compare” shows what is new in the reports repo, where the status differs and what is missing there. Read-only, nothing is taken over until you click. Plus the columns “Repo no.” and “By”."
+  ],
+  "fi": [
+   "Uutta kohdassa ”Viestit”: ”🔄 Vertaa” näyttää, mitä uutta raporttirepossa on, missä tila eroaa ja mitä sieltä puuttuu. Vain luku, mitään ei oteta käyttöön ennen napsautustasi. Lisäksi sarakkeet ”Repon nro” ja ”Kuka”."
+  ]
+ },
+ {
   "version": "1.126.0",
   "datum": "27.12.2026",
   "de": [

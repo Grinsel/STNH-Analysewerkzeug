@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1. Sicherheit (G126) ist 1.126.0.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1. Sicherheit (G126) ist 1.126.0. Abgleich (G124, Teil 1) ist 1.127.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -342,3 +342,13 @@ Geprüft habe ich alle Stellen, die Programme starten, fremde Dateien lesen, lö
 **Bitte testen:** eine Analyse und eine Rückfrage mit dem echten Claude. Die Schalter habe ich nur an der Hilfe von Claude Code geprüft, nicht mit einer Anfrage, denn die kostet Kontingent. Deine eigenen Einstellungen von Claude Code, zum Beispiel ein fest gewähltes Modell, gelten in neueren Fassungen für das Werkzeug nicht mehr.
 
 **Bitte gegenprüfen**, wie du es vorgeschlagen hast.
+
+**G124 · Mit dem Berichte-Repo abgleichen, Teil 1, 1.127.0**
+
+- An der echten `index.json` nachgesehen: 30 Berichte, alle Feldnamen stimmen. `status` ist dort zurzeit überall `open`, das gilt als „gemeldet“.
+- „Von wann ist die Seite?“ lässt sich ablesen, es steht oben im Fenster.
+- „Haken“ sind markierte Zeilen, wie in den anderen Listen. „Später“ gilt nur für das offene Fenster.
+- Entscheidungen, Nummern und Namen liegen in `staende/repo.json`, nicht im Fall. So kann der Name in keine KI-Anfrage und kein Paket geraten.
+- „Von“ heißt bei eigenen Fällen „ich“, bei geholten steht der Name. Dein Name steht im Repo auch bei Berichten, die der Bot eingelesen hat.
+- „Nur bei dir“ zählt gemeldete Fälle. Wie viele Entwürfe, Vorschläge und archivierte es außerdem gibt, steht darunter.
+- „Bei dir zuletzt geändert“ ist das Datum der Datei. Wann genau du einen Status gesetzt hast, merkt sich das Werkzeug bisher nicht.

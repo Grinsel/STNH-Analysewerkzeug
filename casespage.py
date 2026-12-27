@@ -20,6 +20,7 @@ import modnews
 import report as rp
 import merge
 import pullcase
+import reposync
 import retest
 import suggest
 import tables
@@ -30,8 +31,9 @@ from tips import CellTip, tip
 
 ALL, NONE, AUTO = "alle", "ohne Status", "automatisch gefunden"
 ARCHIVE = "Archiv"
+IN_REPO, ME = "im Repo", "ich"
 COLUMNS = (("status", "Status", 165), ("kind", "Art", 175), ("title", "Titel", 300), ("plan", "Einschätzung", 190), ("result", "Analyse", 135), ("about", "Event / Schlüssel", 170), ("tags", "Tags", 190), ("day", "Angelegt", 100),
-           ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190), ("forum", "Titel im Forum", 260))
+           ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190), ("repo", "Repo-Nr.", 80), ("who", "Von", 110), ("forum", "Titel im Forum", 260))
 
 
 class CasesPage:
@@ -62,6 +64,8 @@ class CasesPage:
         self.away_shown = False                              # Archiv bis zum nächsten Start zeigen, auch wenn es sonst ausgeblendet ist
         find.add(ttk.Button(find, text="💡 Neuer Vorschlag", command=app.new_suggestion))
         find.add(tip(ttk.Button(find, text="🌐 Fall holen …", command=lambda: pullcase.Window(app)), "Einen Fall aus dem Berichte-Repo holen, nur lesend"))
+        self.btn_sync = tip(ttk.Button(find, text="🔄 Abgleichen", command=lambda: reposync.Window(app)), "Was ist neu im Berichte-Repo, wo ist der Status anders? Nur lesend")
+        find.add(self.btn_sync)
         # Was sich auf markierte Zeilen bezieht. Der Platz bleibt frei, damit die Tabelle nicht springt
         many = self.bar = flow.Flow(page, app.scale)
         many.pack(fill="x", pady=(0, 6))
@@ -117,9 +121,9 @@ class CasesPage:
         self.tree = app._tree(page, [(c, t, w, c in ("title", "about")) for c, t, w in COLUMNS], name="cases", left=("result",))
         t = self.tree.table
         t.own, t.refill, t.every, t.parts = self.sort_by, self.fill, lambda col: self._all[col == "where"], self._parts
-        t.names = lambda col, v: v if col == "tags" else tr(v)
+        t.names = lambda col, v: v if col == "tags" or col == "who" and v != ME else tr(v)
         t.order = {"status": cs.STATUS, "plan": (*cs.SIZES, *cs.WAYS)}
-        t.offer("status", "kind", "title", "plan", "result", "tags", "where", "retest")
+        t.offer("status", "kind", "title", "plan", "result", "tags", "where", "retest", "repo", "who")
         self.tree.table.home = ("day", True)                 # neueste oben
         self.tree.table.show(self.tree.table.home)
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.open_case())
@@ -187,7 +191,8 @@ class CasesPage:
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
                "plan": lambda c: (cs.SIZES.index(c.size) if c.size in cs.SIZES else 9, cs.WAYS.index(c.way) if c.way in cs.WAYS else 9),
                "result": lambda c: glance.LEVELS.index(c.level) if c.level in glance.LEVELS else 9,
-               "where": lambda c: c.archived, "tags": lambda c: (not c.tags, ", ".join(c.tags).lower()), "forum": lambda c: (not c.forum, c.forum.lower()), "retest": lambda c: self._hint_rank(c)}
+               "where": lambda c: c.archived, "tags": lambda c: (not c.tags, ", ".join(c.tags).lower()), "forum": lambda c: (not c.forum, c.forum.lower()), "retest": lambda c: self._hint_rank(c),
+               "repo": lambda c: r["no"] if (r := app.repo.of(c)) else 10 ** 9, "who": lambda c: self._who(c).lower()}
         self._ask_hints(known)
         if self.var_only.get():
             rows = [c for c in rows if c.id in self.hints]
@@ -207,7 +212,7 @@ class CasesPage:
             self.shown[c.id] = c
             self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", self._about(c), ", ".join(c.tags), c.day,
                                                           "✓" if c.link else "", (tr(ARCHIVE) if c.archived else "") + (f" → {c.into}" if c.into else ""),
-                                                          self._hint_text(c), c.forum))
+                                                          self._hint_text(c), f"#{r['no']}" if (r := app.repo.of(c)) else "", tr(self._who(c)) if self._who(c) == ME else self._who(c), c.forum))
         self.tree.selection_set([i for i in chosen if i in self.shown])
         self.tree.table.arrow()
         self.tree.table.told()
@@ -220,6 +225,13 @@ class CasesPage:
     @property
     def archive_shown(self) -> bool:
         return self.away_shown or self.app.cfg.get("archive") == "show"
+
+    def _who(self, c: cs.Case) -> str:
+        """Von wem ist die Meldung? Der Name aus dem Repo steht nur hier in der Liste, nie im Fall."""
+        return ((self.app.repo.of(c) or {}).get("who") or "–") if c.report else "" if c.kind else ME
+
+    def show_news(self, n: int):
+        self.btn_sync.configure(text=f"🔄 Abgleichen ({n})" if n else "🔄 Abgleichen")
 
     def _show_away(self, n: int, searched: bool):
         """Was im Archiv liegt, wird nie verschwiegen: Der Knopf nennt die Zahl und zeigt es."""
@@ -239,7 +251,7 @@ class CasesPage:
     def _parts(self, c: cs.Case, col: str) -> list[str]:
         """Werte einer Zelle zum Filtern, deutsch."""
         got = {"status": lambda: [c.status], "kind": lambda: [self._kind(c)], "title": lambda: [devtalk.ASKED] * bool(c.asked) + [devtalk.TALKED] * bool(c.talks), "plan": lambda: [c.size, c.way, "wartet auf Claude" if c.wait else ""],
-               "result": lambda: [c.level_word if c.level else ""], "tags": lambda: list(c.tags), "where": lambda: [ARCHIVE if c.archived else ""], "retest": lambda: self._hint_parts(c)}[col]()
+               "result": lambda: [c.level_word if c.level else ""], "tags": lambda: list(c.tags), "where": lambda: [ARCHIVE if c.archived else ""], "retest": lambda: self._hint_parts(c), "repo": lambda: [IN_REPO] if self.app.repo.of(c) else [], "who": lambda: [self._who(c)]}[col]()
         return [x for x in got if x]
 
     QUICK = {AUTO: ("kind", AUTO), devtalk.ASKED: ("title", devtalk.ASKED), NONE: ("status", "")}      # was die Auswahlliste „Status“ sonst noch anbietet

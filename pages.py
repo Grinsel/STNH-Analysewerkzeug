@@ -30,6 +30,7 @@ import modnews
 import places
 import logs
 import osinfo
+import pullcase
 
 import report as rp
 import stepkeys
@@ -1079,8 +1080,12 @@ class ReportPage(stepkeys.StepKeys):
         needs = set(kinds.NEEDS[self.kind])
         if not self.kind and self._text_issue():
             needs.discard("save")                       # ein falscher Text steht in der Mod, dafür braucht niemand den Spielstand
+        about = cs.case_names({"desc": self.app.txt_desc.get("1.0", "end"), "terms": self.app.var_terms.get(), "bugreport": {"vars": {k: v.get() for k, v in self.vars.items()}}})
+        there = self.app.repo.like(set(about), self.link) if self.status in cs.UNSENT else None      # vor dem Melden: Kennt das Berichte-Repo es schon?
         light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger", self.var_hw.get(), needs,
                                    self.crash_need() == "must" and not gamecrash.attached(self.files) and not self.var_no_crash.get())
+        if there:
+            notes, light = [*notes, f"Das Berichte-Repo kennt dazu schon Nr. {there['no']}: {there['title'][:80]} ({pullcase.REPO}/issues/{there['no']})"], "gelb" if light == "grün" else light
         head, colour = {"rot": ("● Noch nicht melden", "bad"), "gelb": ("● Kann raus, besser wäre mehr", "warn"),
                         "grün": ("● Vollständig, kann gemeldet werden", "ok")}[light]
         self.lbl_light.configure(text=head, foreground=p[colour])

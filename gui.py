@@ -75,6 +75,7 @@ import logs
 import pages
 import places
 import precheck
+import reposync
 import scanner
 import settings
 import spell
@@ -97,7 +98,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.126.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.127.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1035,6 +1036,7 @@ class App(tk.Tk):
         self.cmb_cases.pack(side="left", padx=4, fill="x", expand=True)
         self.cmb_cases.log_value = lambda: self._case_files[i].stem if 0 <= (i := self.cmb_cases.current()) < len(self._case_files) else "keiner"
         self.known = cases.CaseIndex(self.CASES)
+        self.repo = reposync.Store(APP_DIR / "staende" / "repo.json")
         self.known_cases: list[cases.Case] = []
         self.refresh_cases()
         self.var_earlier = tk.StringVar()
@@ -4417,6 +4419,8 @@ def main():
         app = App()
         threading.excepthook = lambda a: a.exc_value and (errors.error("", trace(a.exc_value)), app.q.put(("callback", app.show_failure)))
         app.watch(run, ended_badly)
+        if app.cfg.get("repo_at_start") is True:
+            app.after(4000, lambda: reposync.at_start(app))
         app.mainloop()
     except Exception as exc:  # noqa: BLE001 – ohne Konsole verschwände das Werkzeug sonst ohne ein Wort
         errors.error("", trace(exc))

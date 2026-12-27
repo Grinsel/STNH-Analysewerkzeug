@@ -8430,5 +8430,149 @@
  "Über A.R.G.U.S.": {
   "en": "About A.R.G.U.S.",
   "fi": "Tietoja: A.R.G.U.S."
+ },
+ "Repo-Nr.": {
+  "en": "Repo no.",
+  "fi": "Repon nro"
+ },
+ "im Repo": {
+  "en": "in the repo",
+  "fi": "repossa"
+ },
+ "ich": {
+  "en": "me",
+  "fi": "minä"
+ },
+ "🔄 Abgleichen": {
+  "en": "🔄 Compare",
+  "fi": "🔄 Vertaa"
+ },
+ "🔄 Abgleichen ({})": {
+  "en": "🔄 Compare ({})",
+  "fi": "🔄 Vertaa ({})"
+ },
+ "Was ist neu im Berichte-Repo, wo ist der Status anders? Nur lesend": {
+  "en": "What is new in the reports repo, where does the status differ? Read-only",
+  "fi": "Mitä uutta raporttirepossa on, missä tila eroaa? Vain luku"
+ },
+ "Mit dem Berichte-Repo abgleichen": {
+  "en": "Compare with the reports repo",
+  "fi": "Vertaa raporttirepoon"
+ },
+ "🔄 Neu laden": {
+  "en": "🔄 Reload",
+  "fi": "🔄 Lataa uudelleen"
+ },
+ "Markierte holen": {
+  "en": "Fetch selected",
+  "fi": "Hae valitut"
+ },
+ "Sie werden eigene Fälle. Der Text stammt von anderen.": {
+  "en": "They become your own cases. The text was written by others.",
+  "fi": "Niistä tulee omia tapauksiasi. Teksti on muiden kirjoittama."
+ },
+ "Vielleicht dasselbe wie": {
+  "en": "Maybe the same as",
+  "fi": "Ehkä sama kuin"
+ },
+ "Der vom Repo": {
+  "en": "The repo’s",
+  "fi": "Repon tila"
+ },
+ "Meiner bleibt": {
+  "en": "Keep mine",
+  "fi": "Pidä oma"
+ },
+ "Später": {
+  "en": "Later",
+  "fi": "Myöhemmin"
+ },
+ "Bei dir": {
+  "en": "Yours",
+  "fi": "Sinulla"
+ },
+ "Im Repo": {
+  "en": "In the repo",
+  "fi": "Repossa"
+ },
+ "zuletzt geändert": {
+  "en": "last changed",
+  "fi": "viimeksi muutettu"
+ },
+ "seit": {
+  "en": "since",
+  "fi": "alkaen"
+ },
+ "meiner": {
+  "en": "mine",
+  "fi": "oma"
+ },
+ "der vom Repo": {
+  "en": "the repo’s",
+  "fi": "repon tila"
+ },
+ "Vorschlag ist der weitere Stand. Steht dort nichts, schließen sich die beiden aus. Ohne Klick ändert sich nichts. Nach „Meiner bleibt“ fragt das Werkzeug erst wieder, wenn sich eine Seite ändert.": {
+  "en": "The suggestion is the more advanced status. If it is empty, the two exclude each other. Nothing changes without a click. After “Keep mine” the tool only asks again when one side changes.",
+  "fi": "Ehdotus on pidemmällä oleva tila. Jos se on tyhjä, tilat sulkevat toisensa pois. Mikään ei muutu ilman napsautusta. ”Pidä oma” -valinnan jälkeen työkalu kysyy uudelleen vasta, kun jompikumpi muuttuu."
+ },
+ "Lade die Berichte …": {
+  "en": "Loading the reports …",
+  "fi": "Ladataan raportteja …"
+ },
+ "Gelesen wird nur die öffentliche Seite des Berichte-Repos, ohne Anmeldung. Stand der Seite: {}.": {
+  "en": "Only the public page of the reports repo is read, without signing in. Page as of: {}.",
+  "fi": "Vain raporttirepon julkinen sivu luetaan, ilman kirjautumista. Sivun tila: {}."
+ },
+ "Neu im Repo ({})": {
+  "en": "New in the repo ({})",
+  "fi": "Uutta repossa ({})"
+ },
+ "Anderer Status ({})": {
+  "en": "Different status ({})",
+  "fi": "Eri tila ({})"
+ },
+ "Nur bei dir ({})": {
+  "en": "Only yours ({})",
+  "fi": "Vain sinulla ({})"
+ },
+ "Entwürfe, Vorschläge und Archiviertes zählen hier nicht: {}.": {
+  "en": "Drafts, suggestions and archived ones do not count here: {}.",
+  "fi": "Luonnoksia, ehdotuksia ja arkistoituja ei lasketa tässä: {}."
+ },
+ "Sehe nach, welche Anhänge es gibt …": {
+  "en": "Checking which attachments there are …",
+  "fi": "Tarkistetaan, mitä liitteitä on …"
+ },
+ "Zu den gewählten Berichten gehören {} Anhänge von GitHub, zusammen {} MB. Mit laden?\n\nBei „Nein“ kommen die Fälle ohne sie.": {
+  "en": "The selected reports have {} attachments on GitHub, {} MB in total. Load them too?\n\nWith “No” the cases come without them.",
+  "fi": "Valituissa raporteissa on {} liitettä GitHubissa, yhteensä {} Mt. Ladataanko nekin?\n\n”Ei” tuo tapaukset ilman niitä."
+ },
+ "1 entschieden.": {
+  "en": "1 decided.",
+  "fi": "1 päätetty."
+ },
+ "{} entschieden.": {
+  "en": "{} decided.",
+  "fi": "{} päätetty."
+ },
+ "1 Fall angelegt.": {
+  "en": "1 case created.",
+  "fi": "1 tapaus luotu."
+ },
+ "{} Fälle angelegt.": {
+  "en": "{} cases created.",
+  "fi": "{} tapausta luotu."
+ },
+ "Das Berichte-Repo kennt dazu schon Nr. {}: {} ({})": {
+  "en": "The reports repo already has no. {} about this: {} ({})",
+  "fi": "Raporttirepossa on jo nro {} tästä: {} ({})"
+ },
+ "Beim Start nach neuen Meldungen sehen": {
+  "en": "Look for new reports at startup",
+  "fi": "Etsi uusia raportteja käynnistettäessä"
+ },
+ "Liest einmal still die öffentliche Seite des Berichte-Repos. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.": {
+  "en": "Quietly reads the public page of the reports repo once. The “🔄 Compare” button then shows a number.",
+  "fi": "Lukee kerran hiljaa raporttirepon julkisen sivun. Painikkeessa ”🔄 Vertaa” näkyy sitten luku."
  }
 }
