@@ -1,7 +1,7 @@
 # Siebenundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel baut Punkt für Punkt)
-Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0. G188 in 1.164.1. G190 in 1.165.0. G189 R1 und R2 in 1.166.0. G189 R3 bis R7 in 1.167.0.
+Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0. G188 in 1.164.1. G190 in 1.165.0. G189 R1 und R2 in 1.166.0. G189 R3 bis R7 in 1.167.0. G189 R8 und R9 in 1.168.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -240,3 +240,27 @@ Gemessen an Grinsels Fassung 287b59. Das Grundspiel allein ergibt bei allen Rege
 - Ganz abgeschaltete Eigenschaften (`always = no`) zählen bei R4 nicht, das hat mit der Klasse nichts zu tun.
 - R6 ist vorsichtig: Sobald eine einzige Wirkung im Rat, auf Planeten, beim Anführer selbst oder über ein Skript gilt, meldet die Regel nichts. Beamte führen keine Flotten und Armeen, Forscher keine Armeen.
 - R5 sieht nur, was im selben Block feststeht. Wechselt das Skript zu einem anderen Anführer oder zum Reich, fängt es von vorn an.
+
+### G189, dritter Teil: R8 und R9 (1.168.0)
+
+- **R8 findet zwei Kombinationen**, im Grundspiel keine: Beamte und Forscher **im Rat eines Gestaltreichs**. Dort haben alle Unterklassen ohne Ratsbezug in `ai_weight` den Faktor 0 (`is_councilor = yes`), und die Unterklassen für den Rat schließen Gestaltreiche aus. Das passt zu deinen 34 Einträgen, bewiesen ist der Zusammenhang damit nicht. Es bleibt bei „Verdacht“.
+- Gerechnet wird für einen gewöhnlichen Anführer. Besondere Unterklassen, zum Beispiel für bajoranische Geistliche oder Ingenieure, zählen dabei nicht. Das Gewicht gilt nur für die KI, Spieler wählen selbst.
+- **R9** ist der Knopf „Rat im Spielstand …“ in MIDAS bei den Anführereigenschaften. Im Spielstand steht keine Mod-Version, nur der Name der Mod. Darum gilt ein Spielstand als passend, wenn er mit dieser Mod und **nach** der letzten Änderung an den Dateien der Mod gespeichert ist.
+- An drei Spielständen von Grinsel ausprobiert, je etwa 0,1 Sekunden: Borg 3 von 3 ohne Unterklasse, alle anderen Reiche 0 von 109. Das ist dasselbe Muster wie bei dir. Die Spielstände sind älter als die installierte Mod, das Fenster selbst böte sie also nicht an.
+
+**Gebäude, Technologien, Staatselemente: was sich dort ohne KI fragen lässt** (nur aufgeschrieben, nichts gebaut):
+
+| Bereich | Frage | Einstufung |
+|---|---|---|
+| Gebäude | Gibt `potential` oder `allow` etwas vor, das kein Planet und kein Reich erfüllen kann, zum Beispiel zwei Bedingungen, die sich ausschließen? | Verdacht |
+| Gebäude | Setzt ein Skript (`add_building`, Startsysteme) ein Gebäude auf eine Planetenklasse, die es selbst nicht erlaubt? Entspricht R1 | sicher, wenn die Klasse feststeht |
+| Gebäude | Hat die Ausbaustufe (`upgrades`) strengere Bedingungen als die Stufe davor, sodass sie stehen bleibt? Entspricht R3 | Verdacht |
+| Gebäude | Gibt es Arbeitsplätze, die die erlaubte Reichsart gar nicht besetzen kann? Entspricht R6 | Verdacht |
+| Technologien | Verlangt eine Technologie eine andere, die dieses Reich nie bekommt? | Verdacht |
+| Technologien | Schaltet sie nur Dinge frei, die ihre eigene Bedingung ausschließen? | Verdacht |
+| Technologien | Vergibt ein Skript eine Technologie, die es nicht gibt? Entspricht R2 | sicher |
+| Staatselemente | Schließen sich `potential` und `possible` gegenseitig aus? | Verdacht |
+| Staatselemente | Gibt ein vorgefertigtes Reich ein Staatselement, das seine Regierungsform oder Ethik verbietet? Entspricht R1 | sicher |
+| Staatselemente | Verspricht es einen Ratsposten oder ein Gebäude, das für diese Reichsart gesperrt ist? | Verdacht |
+
+Am ehesten lohnen sich aus meiner Sicht die drei mit „sicher“, denn sie nutzen dieselbe Suche wie R1 und R2. Welche davon möchtest du?

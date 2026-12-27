@@ -128,6 +128,55 @@ def _choice(traits: dict[str, Item], weight) -> list[Finding]:
     return out
 
 
+GESTALT = {"Gestaltbewusstsein": COMMON | {"is_gestalt": "yes", "is_assimilator": "no", "is_undine_empire": "no"}}
+SPECIAL = re.compile(r"is_?\w*_?leader", re.I)              # is_medical_leader, isBajoranReligiousLeader …: trifft nur auf besondere Anführer zu
+
+
+def weighed(t: Item, facts: dict[str, str], known: set[str], vars_: dict[str, str]) -> bool:
+    """Hat die KI für diese Unterklasse noch ein Gewicht über 0? Was sich nicht sagen lässt, zählt als ja."""
+    for v in t.get("ai_weight"):
+        if isinstance(v, str):
+            return vars_.get(v, v) not in ("0", "0.0")
+        for k, x in v:
+            if k in ("weight", "base") and isinstance(x, str) and vars_.get(x, x) in ("0", "0.0"):
+                return False
+            if k == "modifier" and isinstance(x, list) and any(a == "factor" and isinstance(b, str) and vars_.get(b, b) in ("0", "0.0") for a, b in x):
+                if holds([(a, b) for a, b in x if a != "factor"], facts, set(), known) is True:
+                    return False
+    return True
+
+
+def seats(traits: dict[str, Item], vars_: dict[str, str]) -> dict[tuple[str, str, bool], str]:
+    """(Reich, Klasse, im Rat?) -> eine Unterklasse dieser Klasse, wenn für einen gewöhnlichen Anführer keine mit Gewicht übrig bleibt."""
+    subs = {k: t for k, t in traits.items() if one(t, "leader_trait_type") == SUBCLASS}
+    asked = {k for t in subs.values() for b in t.get("leader_potential_add") + t.get("ai_weight") if isinstance(b, list) for k in _asked(b) if SPECIAL.fullmatch(k) and k != "is_pool_leader"}
+    out = {}
+    for empire, facts in (EMPIRES | GESTALT).items():
+        for cls in CLASSES:
+            mine = [t for t in subs.values() if cls in many(t, "leader_class")]
+            for seat in (True, False):
+                now = facts | dict.fromkeys(asked, "no") | {"is_councilor": "yes" if seat else "no"}
+                there = [t for t in mine if can(t, now, cls, set(), set(traits))]      # gar keine: Das meldet schon _choice
+                if there and not any(weighed(t, now | {"leader_class": cls}, set(traits), vars_) for t in there):
+                    out[empire, cls, seat] = mine[0].key
+    return out
+
+
+def _asked(body) -> list[str]:
+    return [x for k, v in body for x in ([k] + _asked(v) if isinstance(v, list) else [k])]
+
+
+def _seats(traits: dict[str, Item], vars_: dict[str, str], old, old_vars: dict[str, str]) -> list[Finding]:
+    same = seats(old, old_vars) if isinstance(old, dict) else {}
+    out = []
+    for (empire, cls, seat), key in seats(traits, vars_).items():
+        if (empire, cls, seat) not in same:
+            where, en = ("im Rat", "on the council") if seat else ("ohne Sitz im Rat", "without a council seat")
+            out.append(Finding(AUFSTIEG, key, f"gewicht {empire} {cls} {seat}", f"{empire}, {NAMES[cls]} {where}: Für die KI hat keine passende Unterklasse ein Gewicht über 0. Vielleicht bekommen sie auf Stufe 4 keine.",
+                               f"for the AI no subclass is left with a weight above 0: {cls}s {en} ({empire})", level=MAYBE))
+    return out
+
+
 def _never(traits: dict[str, Item], mentioned: set[str], old) -> list[Finding]:
     """Eigenschaften, die niemand je bekommen kann."""
     out, subs = [], {k: t for k, t in traits.items() if one(t, "leader_trait_type") == SUBCLASS}
@@ -172,6 +221,6 @@ def mentions(lines: dict[str, list[str]], traits: dict[str, Item]) -> set[str]:
     return out
 
 
-def sure(traits: dict[str, Item], lines: dict[str, list[str]], weight, old=()) -> list[Finding]:
+def sure(traits: dict[str, Item], lines: dict[str, list[str]], weight, old=(), vars_: dict[str, str] | None = None, old_vars: dict[str, str] | None = None) -> list[Finding]:
     """weight(Eigenschaft) -> Grundgewicht, None = unbekannt. old: Eigenschaften, die es im Grundspiel auch gibt"""
-    return _chains(traits) + _choice(traits, weight) + _never(traits, mentions(lines, traits), old)
+    return _chains(traits) + _choice(traits, weight) + _seats(traits, vars_ or {}, old, old_vars or {}) + _never(traits, mentions(lines, traits), old)

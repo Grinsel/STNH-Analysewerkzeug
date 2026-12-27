@@ -30,6 +30,7 @@ import bundles
 import collect
 import costs
 import councilors
+import councilstat
 import lang
 import origins
 import places
@@ -434,6 +435,7 @@ class Window(tk.Toplevel):
         hit = ttk.Frame(f)
         hit.pack(fill="x", pady=(4, 0))
         tip(ttk.Button(hit, text="Trefferquote …", style="Small.TButton", command=lambda: Rates(self)), "Wie oft stimmen die Funde? Je Modell und Art der Frage").pack(side="right", anchor="n")
+        self.btn_council = tip(ttk.Button(hit, text="Rat im Spielstand …", style="Small.TButton", command=self.council), "Wie viele Ratsmitglieder ab Stufe 4 haben keine Unterklasse? Nur lesen")
         self.var_rate = tk.StringVar(self)
         self.rate = ttk.Frame(hit)
         self.rate.pack(side="left", fill="x", expand=True)
@@ -505,6 +507,11 @@ class Window(tk.Toplevel):
         self.cmb_kind.current(0)
         self.regroup()
         self.tell_state()
+        self.btn_council.pack(side="right", anchor="n", padx=(0, 6)) if name == "traits" else self.btn_council.pack_forget()
+
+    def council(self):
+        old = next((w for w in self.winfo_children() if isinstance(w, councilstat.Window)), None)
+        old.lift() if old else councilstat.Window(self.app, self)
 
     def tell_state(self, extra: str = ""):
         st, version, self.extra = self.state_, rp.mod_hash(self.app.version), extra

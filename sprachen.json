@@ -11882,5 +11882,81 @@
  "Wird hier vergeben, wo nur {} gemeint sind, gilt aber nur für {}": {
   "en": "Is given here where only {} are meant, but it is only for {}",
   "fi": "Annetaan tässä, missä tarkoitetaan vain ryhmää {}, mutta se on vain ryhmälle {}"
+ },
+ "Gestaltbewusstsein": {
+  "en": "Gestalt consciousness",
+  "fi": "Kollektiivitietoisuus"
+ },
+ "{}, {} im Rat: Für die KI hat keine passende Unterklasse ein Gewicht über 0. Vielleicht bekommen sie auf Stufe 4 keine.": {
+  "en": "{}, {} on the council: for the AI no fitting subclass has a weight above 0. Maybe they get none at level 4.",
+  "fi": "{}, {} neuvostossa: tekoälylle millään sopivalla alaluokalla ei ole painoa yli 0. Ehkä he eivät saa tasolla 4 mitään."
+ },
+ "{}, {} ohne Sitz im Rat: Für die KI hat keine passende Unterklasse ein Gewicht über 0. Vielleicht bekommen sie auf Stufe 4 keine.": {
+  "en": "{}, {} without a council seat: for the AI no fitting subclass has a weight above 0. Maybe they get none at level 4.",
+  "fi": "{}, {} ilman neuvostopaikkaa: tekoälylle millään sopivalla alaluokalla ei ole painoa yli 0. Ehkä he eivät saa tasolla 4 mitään."
+ },
+ "Wie viele Ratsmitglieder ab Stufe 4 haben keine Unterklasse? Nur lesen": {
+  "en": "How many council members from level 4 have no subclass? Read only",
+  "fi": "Kuinka monella neuvoston jäsenellä tasosta 4 alkaen ei ole alaluokkaa? Vain luku"
+ },
+ "Rat im Spielstand …": {
+  "en": "Council in a save game …",
+  "fi": "Neuvosto tallennuksessa …"
+ },
+ "Rat im Spielstand": {
+  "en": "Council in a save game",
+  "fi": "Neuvosto tallennuksessa"
+ },
+ "In diesem Spielstand steht kein Rat.": {
+  "en": "There is no council in this save game.",
+  "fi": "Tässä tallennuksessa ei ole neuvostoa."
+ },
+ "Der Spielstand lässt sich nicht lesen.": {
+  "en": "The save game cannot be read.",
+  "fi": "Tallennusta ei voi lukea."
+ },
+ "▶ Zählen": {
+  "en": "▶ Count",
+  "fi": "▶ Laske"
+ },
+ "Lese den Spielstand …": {
+  "en": "Reading the save game …",
+  "fi": "Luetaan tallennusta …"
+ },
+ "Im Rat ab Stufe 4": {
+  "en": "Council from level 4",
+  "fi": "Neuvostossa tasosta 4"
+ },
+ "ohne Unterklasse": {
+  "en": "no subclass",
+  "fi": "ilman alaluokkaa"
+ },
+ "Anteil": {
+  "en": "Share",
+  "fi": "Osuus"
+ },
+ "Klassen": {
+  "en": "Classes",
+  "fi": "Luokat"
+ },
+ "Spielstand:": {
+  "en": "Save game:",
+  "fi": "Tallennus:"
+ },
+ "Kein Spielstand passt zur installierten Fassung. Er muss mit dieser Mod gespeichert sein, seit du sie zuletzt aktualisiert hast.": {
+  "en": "No save game fits the installed version. It must have been saved with this mod since you last updated it.",
+  "fi": "Mikään tallennus ei sovi asennettuun versioon. Sen täytyy olla tallennettu tällä modilla viimeisimmän päivityksen jälkeen."
+ },
+ "{} von {} Ratsmitgliedern ab Stufe 4 haben keine Unterklasse, in {} von {} Reichen.": {
+  "en": "{} of {} council members from level 4 have no subclass, in {} of {} empires.",
+  "fi": "{}/{} neuvoston jäsenellä tasosta 4 alkaen ei ole alaluokkaa, {}/{} valtakunnassa."
+ },
+ "Kein Ratsmitglied hat schon Stufe 4.": {
+  "en": "No council member has reached level 4 yet.",
+  "fi": "Yksikään neuvoston jäsen ei ole vielä tasolla 4."
+ },
+ "Ab Stufe 4 müsste jeder Anführer eine Unterklasse haben. Hier steht, wie viele Ratsmitglieder eines Reichs keine haben. Die Zahl stimmt, ob es ein Fehler ist, entscheidet das Team.": {
+  "en": "From level 4 every leader should have a subclass. This shows how many council members of an empire have none. The number is right, whether it is a bug is for the team to decide.",
+  "fi": "Tasosta 4 alkaen jokaisella johtajalla pitäisi olla alaluokka. Tässä näkyy, kuinka monella valtakunnan neuvoston jäsenellä sitä ei ole. Luku pitää paikkansa, mutta tiimi päättää, onko se vika."
  }
 }

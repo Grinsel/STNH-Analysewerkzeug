@@ -250,7 +250,7 @@ def sure(w: World) -> list[Finding]:
             out.append(Finding(GEWICHT, t.key, f"gewicht {said} {was_said} {n} {o}", f"Grundgewicht {n}, im Grundspiel {o}{named}", f"base weight is {n}, {o} in the base game" + (f" (`{said}` instead of `{was_said}`)" if named else "")))
     out += classfit.sure(w, w.every, w.given, w.known, w.copied)
     out += classfit.doubt(w, w.every, w.old, w.later)
-    out += levelup.sure(w.traits, w.lines, lambda t: weight(t, w.vars)[1], w.old)
+    out += levelup.sure(w.traits, w.lines, lambda t: weight(t, w.vars)[1], w.old, w.vars, w.old_vars)
     return out
 
 

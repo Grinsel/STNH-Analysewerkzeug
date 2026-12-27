@@ -65,5 +65,29 @@ class Levels(unittest.TestCase):
         self.assertIn(("leader_trait_z", "nie"), found(wrong))
 
 
+class Weights(unittest.TestCase):
+    """R8: Für eine Kombination aus Klasse, Reichsart und Ratssitz bleibt keine Unterklasse mit einem Gewicht über 0."""
+    AWAY = "ai_weight = { modifier = { is_councilor = yes factor = @none } modifier = { is_councilor = no factor = 2 } }"
+    SCRIPT = f"""
+subclass_guide = {{ leader_trait_type = subclass leader_class = {{ official }} leader_potential_add = {{ isBajoranReligiousLeader = yes }} }}
+subclass_governor = {{ leader_trait_type = subclass leader_class = {{ official }} {AWAY} }}
+subclass_speaker = {{ leader_trait_type = subclass leader_class = {{ official }} leader_potential_add = {{ NAND = {{ exists = owner owner = {{ is_gestalt = yes }} }} }} }}
+subclass_admiral = {{ leader_trait_type = subclass leader_class = {{ commander }} ai_weight = {{ modifier = {{ has_civic = x factor = 0 }} }} }}
+"""
+
+    def seats(self, script):
+        return lu.seats(tr.collect({"common/traits/a.txt": script.splitlines()}), {"@none": "0"})
+
+    def test_only_officials_on_the_council_of_a_gestalt_empire(self):
+        got = self.seats(self.SCRIPT)
+        self.assertEqual({k for k in got if k[0] != "Undine"}, {("Gestaltbewusstsein", "official", True)})      # was offen ist (has_civic), zählt zugunsten der Mod
+        self.assertEqual(self.seats(self.SCRIPT.replace("factor = @none", "factor = 0.1")), {})
+        files = {"common/traits/a.txt": self.SCRIPT.splitlines()}
+        items = tr.collect(files)
+        note = lambda old: [f.note for f in lu.sure(items, files, lambda t: None, old, {"@none": "0"}, {"@none": "0"}) if f.cause.startswith("gewicht")]
+        self.assertTrue(note({})[0].startswith("Gestaltbewusstsein, Beamte im Rat: "))
+        self.assertEqual(note(items), [])                                                      # im Grundspiel genauso
+
+
 if __name__ == "__main__":
     unittest.main()

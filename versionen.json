@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.168.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS meldet als Verdacht, wenn für eine Klasse, eine Reichsart und den Sitz im Rat keine Unterklasse übrig bleibt, die die KI wählen würde",
+   "Neu in MIDAS bei den Anführereigenschaften: „Rat im Spielstand …“ zählt je Reich die Ratsmitglieder ab Stufe 4 ohne Unterklasse. Nur lesen, und nur in Spielständen, die zur installierten Fassung passen"
+  ],
+  "en": [
+   "MIDAS reports as a suspicion if, for a class, a kind of empire and a council seat, no subclass is left that the AI would choose",
+   "New in MIDAS for leader traits: “Council in a save game …” counts, for each empire, the council members from level 4 without a subclass. Read only, and only in save games that fit the installed version"
+  ],
+  "fi": [
+   "MIDAS ilmoittaa epäilynä, jos tietylle luokalle, valtakuntatyypille ja neuvostopaikalle ei jää alaluokkaa, jonka tekoäly valitsisi",
+   "Uutta MIDASissa johtajien ominaisuuksissa: ”Neuvosto tallennuksessa …” laskee valtakunnittain neuvoston jäsenet, joilla ei tasosta 4 alkaen ole alaluokkaa. Vain luku, ja vain tallennuksista, jotka sopivat asennettuun versioon"
+  ]
+ },
+ {
   "version": "1.167.0",
   "datum": "27.12.2026",
   "de": [
