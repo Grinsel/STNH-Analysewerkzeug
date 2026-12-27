@@ -126,7 +126,8 @@ class Wide:
         head = tkfont.Font(tree, font=style.lookup("Treeview.Heading", "font") or "TkHeadingFont")
         texts: dict[str, set[str]] = {c: set() for c in self.cols}
         data = [c for c in self.cols if c != "#0"]
-        out = {c: head.measure(tree.heading(c, "text")) + self.pad for c in self.cols}
+        arrow = round(16 * self.scale)                       # Platz für das ▾
+        out = {c: head.measure(tree.heading(c, "text")) + self.pad + arrow * (c in tree.table.picks) for c in self.cols}
         for row, deep in self._rows():
             for c, v in zip(data, tree.item(row, "values") or ()):
                 texts[c].add(str(v))

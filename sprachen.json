@@ -8279,8 +8279,40 @@
   "en": "Reset widths",
   "fi": "Palauta leveydet"
  },
- "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr.": {
-  "en": "Click sorts: ▲, ▼, then back to the start. Shift + click adds another column, for example first by \"Analysis\" and within that by \"Status\". Drag the line to change the width, double-click it to fit. Right-click shows more.",
-  "fi": "Napsautus lajittelee: ▲, ▼, sitten takaisin alkuun. Vaihto + napsautus lisää toisen sarakkeen, esimerkiksi ensin \"Analyysin\" ja sen sisällä \"Tilan\" mukaan. Vedä viivaa muuttaaksesi leveyttä, kaksoisnapsautus sovittaa sen. Oikea painike näyttää lisää."
+ "▾ Filtern …": {
+  "en": "▾ Filter …",
+  "fi": "▾ Suodata …"
+ },
+ "Filter löschen": {
+  "en": "Clear filter",
+  "fi": "Poista suodatin"
+ },
+ "Alle Filter löschen": {
+  "en": "Clear all filters",
+  "fi": "Poista kaikki suodattimet"
+ },
+ "Kein Eintrag passt zu diesen Filtern.": {
+  "en": "No entry matches these filters.",
+  "fi": "Mikään merkintä ei vastaa näitä suodattimia."
+ },
+ "nichts": {
+  "en": "nothing",
+  "fi": "ei mitään"
+ },
+ "mehrere": {
+  "en": "several",
+  "fi": "useita"
+ },
+ "Filter": {
+  "en": "Filter",
+  "fi": "Suodatin"
+ },
+ "Keine": {
+  "en": "None",
+  "fi": "Ei mitään"
+ },
+ "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr. ▾ filtert.": {
+  "en": "Click sorts: ▲, ▼, then back to the start. Shift + click adds another column, for example first by \"Analysis\" and within that by \"Status\". Drag the line to change the width, double-click it to fit. Right-click shows more. ▾ filters.",
+  "fi": "Napsautus lajittelee: ▲, ▼, sitten takaisin alkuun. Vaihto + napsautus lisää toisen sarakkeen, esimerkiksi ensin \"Analyysin\" ja sen sisällä \"Tilan\" mukaan. Vedä viivaa muuttaaksesi leveyttä, kaksoisnapsautus sovittaa sen. Oikea painike näyttää lisää. ▾ suodattaa."
  }
 }

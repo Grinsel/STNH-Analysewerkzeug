@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.121.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu: Listen filtern. Das kleine ▾ an einer Überschrift zeigt alle Werte mit Haken und Anzahl, zum Beispiel „angenommen“ und „behoben“ zusammen oder nur den Tag „Event“. Über der Liste steht, was gerade gefiltert ist."
+  ],
+  "en": [
+   "New: filter lists. The small ▾ on a heading shows all values with a tick and their number, e.g. “accepted” and “fixed” together or only the tag “Event”. Above the list you see what is being filtered."
+  ],
+  "fi": [
+   "Uutta: luetteloiden suodatus. Otsikon pieni ▾ näyttää kaikki arvot valintaruutuineen ja määrineen, esimerkiksi ”hyväksytty” ja ”korjattu” yhdessä tai vain tunniste ”Event”. Luettelon yläpuolella näkyy, mitä suodatetaan."
+  ]
+ },
+ {
   "version": "1.120.0",
   "datum": "27.12.2026",
   "de": [

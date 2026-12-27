@@ -129,6 +129,7 @@ class Look:
         self.images: dict[str, tk.PhotoImage] = {}
         self.pills: dict[tuple, tk.PhotoImage] = {}
         self.line: tk.PhotoImage | None = None               # Trennlinie zwischen den Überschriften einer Tabelle
+        self.arrows = {on: tk.PhotoImage(master=app, width=round(11 * app.scale), height=round(8 * app.scale)) for on in (False, True)}      # ▾, ohne und mit Filter
 
     @property
     def form(self) -> str:
@@ -201,6 +202,12 @@ class Look:
             cell, *rest = st.layout("Treeview.Heading")
             st.layout("Treeview.Heading", [cell, ("Head.line", {"side": "right", "sticky": "ns"}), *rest])
             st.theme_use(before)
+        for on, img in self.arrows.items():                  # ▾ zum Filtern, eingeschaltet als Trichter in der Farbe des Themas
+            w, h, colour = img.width(), img.height(), p["accent"] if on else p["muted"]
+            for y in range(h):
+                half = max(w / 2 * (1 - y / (h * .7)), w / 9 if on else 0)
+                if half >= .5:
+                    img.put(colour, to=(round(w / 2 - half), y, max(round(w / 2 + half), round(w / 2 - half) + 1), y + 1))
         self.line.put("#%02x%02x%02x" % mix(rgb(p["head"]), rgb(p["muted"]), .6), to=(0, 0, wide, 8))
 
     def _layouts(self):

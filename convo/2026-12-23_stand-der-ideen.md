@@ -17,7 +17,6 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G123 | Listen filtern wie in normalen Programmen | beauftragt |
 | G132 | Tabellen wie in Excel | beauftragt |
 | G133 | Tabellen wie in Excel, Teil 2 | beauftragt |
 | G128 | Verlauf mit dem Entwickler und Nebenbefund leicht finden | beauftragt |
@@ -212,6 +211,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G131 | Nebenbefund mit besserem Titel und Event, kein „To be Categorized“ von selbst | 1.119.2 |
 | G125 | Getippte Antwort bleibt, die von Claude wird angeboten | 1.119.3 |
 | G127 | Tabellen: Trennlinien, Doppelklick passt Breite an, Breiten werden gemerkt | 1.120.0 |
+| G123 | Listen filtern an der Überschrift, mehrere Werte und Spalten zugleich | 1.121.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

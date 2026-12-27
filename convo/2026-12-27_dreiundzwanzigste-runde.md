@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -281,3 +281,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Mittig stehen Angaben fester Länge bis 180 Pixel Spaltenbreite, zum Beispiel Status, Art, Angelegt, Link, Ablage und Zahlen. Titel und längere Texte stehen links. „Analyse“ bleibt links, weil dort die Ampel sitzt.
 - Breiten sind je Tabelle gespeichert und unabhängig von der Vergrößerung.
 - Im Rechtsklick kommt mit G123 der Filter dazu.
+
+**G123 · Listen filtern, 1.121.0**
+
+- ▾ an der Überschrift, Rechtsklick auf sie zeigt „▾ Filtern …“ ganz oben. Jeder Haken wirkt sofort. Ab elf Werten gibt es ein Suchfeld, „Alle“ und „Keine“ gelten dann nur für die gefundenen.
+- Die Zahl je Wert rechnet die Filter der anderen Spalten schon ein, wie in Excel.
+- **Meldungen:** Status, Art, Titel (für offene Rückfragen), Einschätzung, Analyse, Tags, Ablage, Nachtesten. Die beiden Auswahllisten oben bleiben als Abkürzung und zeigen immer dasselbe. Wer an „Ablage“ das Archiv wählt, sieht es auch, wenn es sonst ausgeblendet ist.
+- **Lokalisierung:** Kategorie, Im Spiel, Spielstand. Für den Status gibt es dort schon die Haken über der Liste, ein zweiter Filter hätte sich mit ihnen widersprochen.
+- Nur sichtbare Zeilen sind markiert. „Status setzen“, Strg + A und Zusammenlegen treffen also nie etwas Verstecktes.
+- Bei einem Sprachwechsel fallen die Filter weg, außer in Meldungen und Lokalisierung.

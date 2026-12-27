@@ -1,4 +1,5 @@
 """Tabellen sortieren und anspringen (tables.py), Suche in Texten (textfind.py). Start: python -m unittest discover tests"""
+import json
 import sys
 import time
 import tkinter as tk
@@ -12,6 +13,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import audit  # noqa: E402
 import similar  # noqa: E402
+import tablefilter  # noqa: E402
 import tables  # noqa: E402
 import textfind  # noqa: E402
 from appcase import AppCase  # noqa: E402
@@ -307,6 +309,132 @@ class InTheTool(AppCase):
         t.tag_add("sel", "1.8", "1.11")
         bar = textfind.open_bar(self.app, t)
         self.assertEqual((bar.var.get(), bar.lbl.cget("text")), ("foo", "2 von 2"))
+
+
+class Filters(AppCase):
+    ROWS = (("alt", "Bug"), ("neu", "Event"), ("mitte", "Event"), ("ohne", ""))
+
+    def tree(self):
+        top = tk.Toplevel(self.app)
+        t = self.app._tree(top, (("name", "Titel", 200, True), ("kind", "Art", 100, False)), picks=("kind",))
+        self.refill(t)
+        return t
+
+    def refill(self, t):
+        t.delete(*t.get_children())
+        for i, r in enumerate(self.ROWS):
+            t.insert("", "end", iid=str(i), values=r)
+        self.app.update()
+
+    def names(self, t):
+        return [t.set(i, "name") for i in t.get_children()]
+
+    def test_one_of_a_column_and_all_columns_together(self):
+        row = {"a": ["x", "y"], "b": []}.get
+        for want, fits in (({}, True), ({"a": {"y"}}, True), ({"a": {"z"}}, False), ({"a": {"x"}, "b": {""}}, True), ({"a": {"x"}, "b": {"q"}}, False), ({"a": set()}, False)):
+            self.assertEqual(tablefilter.fits(row, want), fits, want)
+
+    def test_filter_stays_when_the_list_is_filled_again(self):
+        t = self.tree()
+        t.table.click("name")
+        self.assertEqual(t.table.counts("kind"), {"Bug": 1, "Event": 2, "": 1})
+        t.selection_set("0", "1")
+        t.table.pick("kind", {"Event"})
+        self.assertEqual((self.names(t), t.selection()), (["mitte", "neu"], ("1",)))            # Ausgeblendetes ist nicht mehr markiert
+        self.refill(t)
+        self.assertEqual(self.names(t), ["mitte", "neu"])
+        t.table.mark_all()
+        self.assertEqual(set(t.selection()), {"1", "2"})
+        self.assertEqual(t.table.rows(), ["0", "1", "2", "3"])
+        self.assertTrue(t.table.bar.winfo_manager())
+        t.table.pick("kind", set())
+        self.assertEqual(self.names(t), [])
+        self.assertIn("Kein Eintrag", " ".join(str(w.cget("text")) for w in t.table.bar.line.winfo_children()))
+        self.refill(t)                                       # auch eine ganz ausgeblendete Liste lässt sich neu füllen
+        t.table.clear()
+        self.assertEqual((self.names(t), t.table.bar.winfo_manager()), (["alt", "mitte", "neu", "ohne"], ""))
+
+    def test_window_with_ticks(self):
+        t = self.tree()
+        w = t.table.open_filter("kind")
+        self.assertEqual(list(w.boxes), ["Bug", "Event", ""])
+        w.every(False)
+        w.boxes["Event"].set(True)
+        w.changed()
+        self.assertEqual((self.names(t), t.table.filters), (["neu", "mitte"], {"kind": {"Event"}}))
+        w.every(True)
+        self.assertEqual(t.table.filters, {})                # alles angekreuzt ist kein Filter
+        w.destroy()
+
+    def test_arrow_is_not_the_name(self):
+        t = self.tree()
+        t.master.master.geometry("500x200")
+        self.app.update()
+        t.wide.layout()
+        self.app.update()
+        y = next(y for y in range(40) if t.identify_region(20, y) == "heading") + 3
+        right = next(x for x in range(300, 0, -1) if t.table.column_at(x) == "kind" and t.identify_region(x, y) == "heading") if t.table.column_at(300) == "kind" else int(t.column("name", "width")) + int(t.column("kind", "width")) - 8
+        self.assertEqual((t.table.on_arrow(right, y), t.table.on_arrow(20, y)), ("kind", ""))
+        self.assertIn("▾ Filtern …", [t.table.head_menu("kind").entrycget(0, "label")])
+        self.assertEqual(t.table.menu().index("end"), 1)     # beide Spalten, auch ohne Maus
+
+    def test_every_list_that_should(self):
+        a = self.app
+        for t, cols in ((a.cases_page.tree, 8), (a.tree, 3), (a.bug_tree, 1), (a.text_page.tree, 1), (a.news_page.tree, 3)):
+            self.assertEqual(len(t.table.picks), cols)
+            for c in t.table.picks:
+                self.assertTrue(str(t.heading(c, "image")))
+        self.assertEqual(a.deps_page.tree.table.picks, ())
+
+
+class InMessages(AppCase):
+    def setUp(self):
+        super().setUp()
+        app = self.app
+        app.CASES.mkdir(exist_ok=True)
+        (app.CASES / "_archiv").mkdir()
+        for n, (status, tags_, where) in enumerate((("gemeldet", ["Event"], ""), ("angenommen", ["Bug", "Event"], ""), ("behoben", [], ""), ("gemeldet", ["Bug"], "_archiv"))):
+            (app.CASES / where / f"2026-12-01_10000{n}.json").write_text(json.dumps({"title": f"F{n}", "desc": "x", "status": status, "bugreport": {"tags": tags_}, "dialog": [{"q": "Why?"}] if n == 1 else []}), encoding="utf-8")
+        app.refresh_cases()
+        self.page = app.cases_page
+        self.page.fill()
+
+    def shown(self):
+        return sorted(self.page.tree.set(i, "title")[-2:] for i in self.page.tree.get_children())
+
+    def test_several_values_and_columns(self):
+        page, t = self.page, self.page.tree.table
+        self.assertEqual(t.counts("status"), {"gemeldet": 1, "angenommen": 1, "behoben": 1})   # der im Archiv ist gerade nicht zu sehen
+        t.pick("status", {"angenommen", "behoben"})
+        self.assertEqual((self.shown(), page.cmb.get()), (["F1", "F2"], "mehrere"))
+        self.assertEqual(t.counts("tags"), {"Bug": 1, "Event": 1, "": 1})
+        t.pick("tags", {"Event"})
+        self.assertEqual((self.shown(), page.cmb_tag.get()), (["F1"], "Event"))
+        page.fill()
+        self.assertEqual(self.shown(), ["F1"])
+        page.relabel()
+        page.fill()
+        self.assertEqual(self.shown(), ["F1"])                                                # ein Sprachwechsel wirft nichts weg
+        t.clear()
+        self.assertEqual((self.shown(), page.cmb.current(), page.cmb_tag.current()), (["F0", "F1", "F2"], 0, 0))
+
+    def test_boxes_above_and_columns_agree(self):
+        page, t = self.page, self.page.tree.table
+        page.cmb.current(page.filters.index("offene Rückfrage"))
+        page.fill()
+        self.assertEqual((self.shown(), t.filters), (["F1"], {"title": {"offene Rückfrage"}}))
+        page.cmb.current(page.filters.index("gemeldet"))
+        page.fill()
+        self.assertEqual((self.shown(), t.filters), (["F0"], {"status": {"gemeldet"}}))
+        t.pick("status", {"behoben"})
+        self.assertEqual(page.cmb.get(), "behoben")
+        page.cmb.current(0)
+        page.fill()
+        self.assertEqual(t.filters, {})
+
+    def test_archive_shows_when_asked_for(self):
+        self.page.tree.table.pick("where", {"Archiv"})
+        self.assertEqual(self.shown(), ["F3"])
 
 
 if __name__ == "__main__":

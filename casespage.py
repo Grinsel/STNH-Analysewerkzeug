@@ -28,6 +28,7 @@ from lang import tr
 from tips import CellTip, tip
 
 ALL, NONE, AUTO = "alle", "ohne Status", "automatisch gefunden"
+ARCHIVE = "Archiv"
 COLUMNS = (("status", "Status", 165), ("kind", "Art", 175), ("title", "Titel", 300), ("plan", "Einschätzung", 190), ("result", "Analyse", 135), ("about", "Event / Schlüssel", 170), ("tags", "Tags", 190), ("day", "Angelegt", 100),
            ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190), ("forum", "Titel im Forum", 260))
 
@@ -36,6 +37,8 @@ class CasesPage:
     def __init__(self, app, page: ttk.Frame):
         self.app = app
         self.shown: dict[str, cs.Case] = {}
+        self._all: tuple[list, list] = ([], [])              # was ohne Filter der Spalten in der Liste stünde: ohne und mit Archiv
+        self._boxes: tuple[int, str] = (0, "")               # was die beiden Auswahllisten zuletzt gezeigt haben
         self._presort: triage.Window | None = None
         top = ttk.Frame(page)
         top.pack(fill="x", pady=(0, 6))
@@ -109,7 +112,11 @@ class CasesPage:
         self.lbl_info = app._wrapped(ttk.Label(told, textvariable=self.var_info, style="Muted.TLabel"))
         self.lbl_info.pack(side="left", fill="x", expand=True)
         self.tree = app._tree(page, [(c, t, w, c in ("title", "about")) for c, t, w in COLUMNS], name="cases", left=("result",))
-        self.tree.table.own = self.sort_by
+        t = self.tree.table
+        t.own, t.refill, t.every, t.parts = self.sort_by, self.fill, lambda col: self._all[col == "where"], self._parts
+        t.names = lambda col, v: v if col == "tags" else tr(v)
+        t.order = {"status": cs.STATUS, "plan": (*cs.SIZES, *cs.WAYS)}
+        t.offer("status", "kind", "title", "plan", "result", "tags", "where", "retest")
         self.tree.table.home = ("day", True)                 # neueste oben
         self.tree.table.show(self.tree.table.home)
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.open_case())
@@ -128,6 +135,7 @@ class CasesPage:
         i = self.cmb.current() if chosen is None else chosen
         self.cmb.configure(values=[tr(x) for x in self.filters])
         self.cmb.current(max(i, 0))
+        self._boxes = (self.cmb.current(), self._boxes[1])
         self.cmb_set.configure(values=[cs.with_forum(x) for x in cs.STATUS])
         self.tip_set.text = cs.forum_list()
         self.cmb_set.set("")
@@ -168,9 +176,9 @@ class CasesPage:
         chosen = self.tree.selection()                      # bleibt markiert, z. B. beim Sortieren vor „Mit Claude analysieren“
         self.shown.clear()
         self.tree.delete(*self.tree.get_children())
-        only = self.filters[self.cmb.current()]
-        special = {AUTO: lambda c: c.auto, devtalk.ASKED: lambda c: c.asked}.get(only)
-        rows = cs.select([c for c in known if special(c)] if special else known, ALL if special else only, self.var_search.get(), True, NONE, ALL, self._tag_filter(known))
+        self._read_boxes()
+        want = self.tree.table.filters
+        rows = cs.select(known, ALL, self.var_search.get(), every=ALL)
         key = {"status": lambda c: cs.STATUS.index(c.status) if c.status in cs.STATUS else 99, "title": lambda c: c.title.lower(), "kind": self._kind,
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
                "plan": lambda c: (cs.SIZES.index(c.size) if c.size in cs.SIZES else 9, cs.WAYS.index(c.way) if c.way in cs.WAYS else 9),
@@ -179,19 +187,26 @@ class CasesPage:
         self._ask_hints(known)
         if self.var_only.get():
             rows = [c for c in rows if c.id in self.hints]
+        self._all = [c for c in rows if self.archive_shown or not c.archived], rows
+        rows = [c for c in rows if self.tree.table.passes(c)]
         away = sum(c.archived for c in rows)
-        if not self.archive_shown:
+        if not self.archive_shown and ARCHIVE not in want.get("where", ()):       # wer nach dem Archiv filtert, will es sehen
             rows = [c for c in rows if not c.archived]
-        self._show_away(away, only != ALL or bool(self.var_search.get().strip()) or self.cmb_tag.current() > 0 or self.var_only.get())
+        else:
+            away = away if self.archive_shown else 0
+        self._show_away(away, bool(want) or bool(self.var_search.get().strip()) or self.var_only.get())
+        self._show_boxes(known)
         for col, down in reversed(self.tree.table.keys):    # erst nach der unwichtigsten Spalte, die Reihenfolge von Gleichem bleibt
             rows = sorted(rows, key=key[col], reverse=down)
         for c in rows:
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
             self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), (devtalk.SIGN + " " if c.asked else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", self._about(c), ", ".join(c.tags), c.day,
-                                                          "✓" if c.link else "", (tr("Archiv") if c.archived else "") + (f" → {c.into}" if c.into else ""),
+                                                          "✓" if c.link else "", (tr(ARCHIVE) if c.archived else "") + (f" → {c.into}" if c.into else ""),
                                                           self._hint_text(c), c.forum))
         self.tree.selection_set([i for i in chosen if i in self.shown])
+        self.tree.table.arrow()
+        self.tree.table.told()
         self.dots.later()
         self.pills.later()
         count = {s: sum(c.status == s for c in known) for s in cs.STATUS}
@@ -216,18 +231,47 @@ class CasesPage:
         self.away_shown = not self.away_shown
         self.fill()
 
-    # ---------- Tags ----------
-    def _tag_filter(self, known: list[cs.Case]) -> str:
-        """Gewählter Tag, leer = alle. Die Auswahl zeigt die Liste aus den Einstellungen und was sonst an Fällen steht."""
-        every, now = tr(ALL), self.cmb_tag.get()
+    # ---------- Filter ----------
+    def _parts(self, c: cs.Case, col: str) -> list[str]:
+        """Werte einer Zelle zum Filtern, deutsch."""
+        got = {"status": lambda: [c.status], "kind": lambda: [self._kind(c)], "title": lambda: [devtalk.ASKED] if c.asked else [], "plan": lambda: [c.size, c.way, "wartet auf Claude" if c.wait else ""],
+               "result": lambda: [c.level_word if c.level else ""], "tags": lambda: list(c.tags), "where": lambda: [ARCHIVE if c.archived else ""], "retest": lambda: self._hint_parts(c)}[col]()
+        return [x for x in got if x]
+
+    QUICK = {AUTO: ("kind", AUTO), devtalk.ASKED: ("title", devtalk.ASKED), NONE: ("status", "")}      # was die Auswahlliste „Status“ sonst noch anbietet
+
+    def _read_boxes(self):
+        """Die beiden Auswahllisten oben sind eine Abkürzung für die Filter der Spalten. Hat jemand dort etwas gewählt, gilt es."""
+        want, i, tag = self.tree.table.filters, self.cmb.current(), self.cmb_tag.get()
+        if i >= 0 and i != self._boxes[0]:
+            for col in ("status", "kind", "title"):
+                want.pop(col, None)
+            if self.filters[i] != ALL:
+                col, v = self.QUICK.get(self.filters[i], ("status", self.filters[i]))
+                want[col] = {v}
+        if tag != self._boxes[1]:
+            want.pop("tags", None)
+            if tag and tag != tr(ALL):
+                want["tags"] = {tag}
+
+    def _show_boxes(self, known: list[cs.Case]):
+        """Und umgekehrt: Sie zeigen, was gilt. Passt es nicht in eine Zeile, steht dort „mehrere“."""
+        want, several = self.tree.table.filters, tr("mehrere")
+        now = [(col, v) for col in ("status", "kind", "title") for v in want.get(col, ())]
+        at = next((i for i, x in enumerate(self.filters) if [self.QUICK.get(x, ("status", x))] == now), 0 if not any(c in want for c in ("status", "kind", "title")) else -1)
+        if at >= 0:
+            self.cmb.current(at)
+        else:
+            self.cmb.set(several)
+        every = tr(ALL)
         values = [every, *dict.fromkeys([*tags.names(self.app.cfg), *sorted({t for c in known for t in c.tags})])]
         if list(self.cmb_tag.cget("values")) != values:
             self.cmb_tag.configure(values=values)
-        if now not in values:
-            now = every
-            self.cmb_tag.current(0)
-        return "" if now == every else now
+        mine = want.get("tags")
+        self.cmb_tag.set(every if mine is None else next(iter(mine)) if len(mine) == 1 and "" not in mine else several)
+        self._boxes = self.cmb.current(), self.cmb_tag.get()
 
+    # ---------- Tags ----------
     def pick_tags(self) -> tags.Picker | None:
         """Alle markierten Fälle auf einmal. Was nur ein Teil hat, zeigt ein Strich."""
         app, sel = self.app, [c for c in self._chosen() if not c.kind]
@@ -314,10 +358,13 @@ class CasesPage:
         h = self.hints.get(c.id)
         return 3 if h is None else 0 if h.asked else 1 if h.direct else 2
 
-    def _hint_text(self, c: cs.Case) -> str:
+    def _hint_parts(self, c: cs.Case) -> list[str]:
         h = self.hints.get(c.id)
-        changed = "" if h is None else tr("selbst geändert") if h.direct else tr("nur die Datei geändert") if h.files else ""
-        return ", ".join(x for x in (tr("im Forum erbeten") if h and h.asked else "", changed) if x)
+        changed = "" if h is None else "selbst geändert" if h.direct else "nur die Datei geändert" if h.files else ""
+        return [x for x in ("im Forum erbeten" if h and h.asked else "", changed) if x]
+
+    def _hint_text(self, c: cs.Case) -> str:
+        return ", ".join(tr(x) for x in self._hint_parts(c))
 
     def run_retest(self):
         app = self.app
@@ -403,7 +450,7 @@ class CasesPage:
         self.app.main.select(self.app.page_cases)
         self.var_search.set("")
         self.var_only.set(False)
-        self.cmb.current(self.filters.index(AUTO))
+        self.tree.table.filters = {"kind": {AUTO}}
         self.fill()
         self.tree.selection_set([i for i in ids if i in self.shown])
 

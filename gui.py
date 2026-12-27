@@ -96,7 +96,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.120.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.121.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -673,7 +673,7 @@ class App(tk.Tk):
         self._refresh_loc_langs()
         self._fill_saves(keep=True)
         self._fill_tree()
-        for iid in self.bug_tree.get_children():
+        for iid in self.bug_tree.table.rows():
             self.bug_tree.set(iid, "art", tr(self.bug_hits[int(iid)].art))
         self.refresh_cases()
         self.testmod_page.refresh()
@@ -952,8 +952,8 @@ class App(tk.Tk):
 
     SHORT = 180                                              # bis zu dieser Breite stehen Angaben fester Länge mittig: Status, Art, Datum, Zahlen
 
-    def _tree(self, parent, cols, sort: bool = True, wide: bool = True, name: str = "", left: tuple = ()) -> ttk.Treeview:
-        """wide=False: ohne waagerechten Rollbalken, die Spalten schrumpfen mit dem Fenster. name: für gemerkte Breiten. left: Spalten, die trotzdem links stehen."""
+    def _tree(self, parent, cols, sort: bool = True, wide: bool = True, name: str = "", left: tuple = (), picks: tuple = ()) -> ttk.Treeview:
+        """wide=False: ohne waagerechten Rollbalken, die Spalten schrumpfen mit dem Fenster. name: für gemerkte Breiten. left: Spalten, die trotzdem links stehen. picks: Spalten zum Filtern."""
         frame = self.look.frame(parent)
         tree = ttk.Treeview(frame, columns=[c[0] for c in cols], show="headings", selectmode="extended")
         for cid, title, width, stretch in cols:
@@ -968,6 +968,8 @@ class App(tk.Tk):
         tables.Table(tree, sort, name)
         if wide:
             widetable.Wide(tree, self.scale)
+        if picks:
+            tree.table.offer(*picks)
         return tree
 
     @staticmethod
@@ -1128,7 +1130,7 @@ class App(tk.Tk):
         left = third
         ttk.Label(left, text="Treffer", style="Head.TLabel").pack(anchor="w", pady=(4, 2))
         self.bug_tree = self._tree(left, [("art", "Art", 70, False), ("key", "Schlüssel", 260, True),
-                                          ("text", "Text / Codezeile", 330, True), ("ort", "Datei : Zeile", 300, True)], name="hits")
+                                          ("text", "Text / Codezeile", 330, True), ("ort", "Datei : Zeile", 300, True)], name="hits", picks=("art",))
         self.bug_tree.bind("<<TreeviewSelect>>", lambda e: self.show_bug_hit())
         self.bug_tree.configure(height=4)                    # so viele Zeilen sind immer zu sehen, meist sind es mehr
         line = lambda t: tkfont.Font(font=t.cget("font")).metrics("linespace")
@@ -1290,8 +1292,11 @@ class App(tk.Tk):
         self._fill_saves()
         self.tree = self._tree(left, [("status", "Status", 110, False), ("key", "Schlüssel", 230, True),
                                       ("kat", "Kategorie", 130, True), ("spiel", "Im Spiel?", 165, False), ("save", "Spielstand", 140, False),
-                                      ("ort", "Datei : Zeile", 330, True)], name="localisation")
-        self.tree.table.own = self.sort_by
+                                      ("ort", "Datei : Zeile", 330, True)], name="localisation", picks=("kat", "spiel", "save"))
+        t, self._listed = self.tree.table, []                # _listed: alles, was ohne Filter der Spalten in der Liste stünde. Für den Status gibt es die Haken darüber
+        t.own, t.refill, t.every = self.sort_by, self.apply_filter, lambda col: self._listed
+        t.parts = lambda f, col: [x for x in ({"kat": f.kategorie, "spiel": self.ingame.get(f.key, ("",))[0], "save": self.ingame_save.get(f.key, "")}[col],) if x]
+        t.names = lambda col, v: tr(v)
         self._loc_hint = EmptyHint(self.tree, self.var_scan_new, self.apply_filter)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_detail())
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.preview_loc())
@@ -1762,7 +1767,7 @@ class App(tk.Tk):
 
     def _save_chosen(self):
         self._show_parts()
-        self._fill_tree()
+        self.apply_filter()                                  # sortiert und filtert vielleicht nach „Im Spiel?“
         yes = sum(a == ingame.YES for a, _ in self.ingame.values())
         self.var_info.set(f"{yes} von {len(self.ingame)} Bauteilen ohne Text sind in dieser Auswahl belegt.")
 
@@ -1820,12 +1825,14 @@ class App(tk.Tk):
         without = len(self.visible)
         if old is not None:
             self.visible = [f for f in self.visible if self._scan_id(f) not in old]
+        self._listed, self.visible = self.visible, [f for f in self.visible if self.tree.table.passes(f)]
         self.visible.sort(key=lambda f: (STATUS_INFO[f.status][3], f.file, f.line))
         for col, down in reversed(self.tree.table.keys):
             self._sort_visible(col, down)
         self._fill_tree()
         if self._loc_hint:
-            self._loc_hint.update_for(len(self.visible), without)
+            self._loc_hint.update_for(len(self._listed), without)
+        self.tree.table.told()
 
     def _fill_tree(self):
         self.tree.delete(*self.tree.get_children())

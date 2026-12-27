@@ -5,6 +5,7 @@ Tabellen sortieren und mit der Tastatur anspringen, für alle Listen des Werkzeu
   Umschalt + Klick             nimmt eine weitere Spalte dazu (▲1 ▼2): erst nach der einen, bei Gleichem nach der anderen
   Buchstaben tippen            springt zum ersten Eintrag, der so beginnt; mehrere schnell getippte zählen zusammen („th_“), derselbe noch einmal geht weiter
   Rechtsklick auf Überschrift  Menü zu dieser Spalte, siehe Table.head_menu
+  ▾ an einer Überschrift       filtert nach den Werten dieser Spalte, siehe tablefilter.py. Strg + Umschalt + L zeigt alles auch ohne Maus
   Strg + A                     markiert alle sichtbaren Zeilen, wo man mehrere markieren kann
 
 Zahlen, Größen und Daten sortieren nach ihrem Wert, Leeres steht immer am Ende. In Listen mit Gruppen wird innerhalb der Gruppe sortiert.
@@ -19,6 +20,7 @@ import weakref
 from tkinter import ttk
 
 import lang
+import tablefilter
 import tips
 from lang import tr
 
@@ -80,7 +82,7 @@ def new_menu(parent) -> tk.Menu:
 
 
 class Table:
-    HINT = "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr."
+    HINT = "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr. ▾ filtert."
 
     def __init__(self, tree: ttk.Treeview, sort: bool = True, name: str = ""):
         """sort=False: nur Springen, z. B. bei den Abhängigkeiten, deren Reihenfolge die Verschachtelung zeigt. name: darunter merkt sich das Werkzeug Breiten und mehr."""
@@ -92,6 +94,16 @@ class Table:
         self.main = "#0" if self.has_names else next((c for c in tree["columns"] if tree.tk.getboolean(tree.column(c, "stretch"))), self.cols[0])      # dort sucht das Springen
         self._order: dict[str, int] = {}
         self._job, self._buffer, self._at = None, "", 0.0
+        # Filtern (tablefilter.py): Spalten, die es anbieten. Eine Seite mit eigener Sortierung setzt dazu every, parts und refill
+        self.picks: tuple[str, ...] = ()
+        self.filters: dict[str, set[str]] = {}               # Spalte -> gewählte Werte, „“ = leer
+        self.out: list[str] = []                             # Zeilen, die ein Filter gerade ausblendet
+        self.every = lambda col: self.rows()                 # was ohne Spaltenfilter in der Liste stünde
+        self.parts = lambda row, col: [t] if (t := self.text(row, col).strip()) not in NOTHING else []
+        self.order: dict[str, tuple] = {}                    # Spalte -> Werte in ihrer eigenen Reihenfolge
+        self.names = lambda col, v: v                        # Wert -> Anzeige
+        self.refill = self.apply
+        self.bar = self.open_pick = None
         tag = f"Table{id(self)}"                             # vor allem anderen: Mit Umschalt markiert Tk nur Zeilen, der Befehl der Überschrift kommt nie an
         tree.bindtags((tag, *tree.bindtags()))
         tree.bind_class(tag, "<ButtonPress-3>", self._right)
@@ -101,7 +113,11 @@ class Table:
             for c in self.cols:
                 tree.heading(c, command=lambda c=c: self.click(c))
             self._insert, tree.insert = tree.insert, self.insert
+            self._delete, tree.delete = tree.delete, self.delete
             tree.bind_class(tag, "<Shift-ButtonPress-1>", self._more)
+            tree.bind_class(tag, "<ButtonPress-1>", self._arrow)
+            for seq in ("<Control-Shift-L>", "<Control-Shift-l>"):
+                tree.bind(seq, self._keys_menu)
             tips.HeadTip(tree, tag, self.HINT)
         tree.bind("<Key>", self.key, add="+")
         for seq in ("<Control-a>", "<Control-A>"):
@@ -122,13 +138,111 @@ class Table:
 
     def insert(self, parent, index, iid=None, **kw):
         """Merkt sich die Ausgangsordnung und sortiert nach dem Füllen von selbst wieder."""
-        if not parent and not self.tree.get_children():
+        if not parent and not self.out and not self.tree.get_children():
             self._order.clear()
         row = self._insert(parent, index, iid, **kw)
         self._order[row] = len(self._order)
-        if self.now and not self.own and not self._job:
+        if (self.now or self.filters) and not self.own and not self._job:
             self._job = self.tree.after_idle(self.apply)
         return row
+
+    def delete(self, *rows):
+        """Wird die Liste geleert, gehen auch die ausgeblendeten Zeilen, sonst gäbe es ihre Namen beim Füllen doppelt."""
+        self._delete(*rows)
+        if self.out and not self.tree.get_children():
+            self._delete(*self.out)
+            self.out = []
+
+    def rows(self) -> list[str]:
+        """Alle Zeilen der obersten Ebene, auch ausgeblendete, in der Ausgangsordnung."""
+        return sorted([*self.tree.get_children(), *self.out], key=lambda i: self._order.get(i, 0))
+
+    # ---------- Filtern ----------
+    def offer(self, *cols: str):
+        """Diese Spalten bekommen ein ▾."""
+        self.picks = cols
+        self.bar = tablefilter.Bar(self)
+        self.arrow()
+
+    def title(self, col: str) -> str:
+        return next((t for w, c, t in reversed(lang._heads) if w is self.tree and str(c) == col), "")
+
+    def label(self, col: str, v: str) -> str:
+        return str(self.names(col, v)) if v else tr(tablefilter.EMPTY)
+
+    def passes(self, row, but: str = "") -> bool:
+        return tablefilter.fits(lambda col: self.parts(row, col), self.filters, but)
+
+    def sorted_values(self, col: str, values) -> list[str]:
+        own = self.order.get(col, ())
+        return sorted(values, key=lambda v: (v == "", own.index(v) if v in own else len(own), value(self.label(col, v))))
+
+    def counts(self, col: str) -> dict[str, int]:
+        """Wert -> wie viele Zeilen ihn haben. Was die anderen Spalten schon ausblenden, zählt nicht mit. Gewählte bleiben immer dabei."""
+        n = {v: 0 for v in self.filters.get(col, ())}
+        for row in self.every(col):
+            if self.passes(row, but=col):
+                for v in dict.fromkeys(self.parts(row, col) or [""]):
+                    n[v] = n.get(v, 0) + 1
+        return {v: n[v] for v in self.sorted_values(col, n)}
+
+    def pick(self, col: str, want: set[str] | None):
+        """Diese Werte zeigen. None = alle."""
+        if want is None:
+            self.filters.pop(col, None)
+        else:
+            self.filters[col] = set(want)
+        self.refresh()
+
+    def clear(self):
+        self.filters.clear()
+        self.refresh()
+
+    def refresh(self):
+        self.refill()
+        self.arrow()
+        self.told()
+
+    def told(self):
+        """Zeile über der Liste nachführen."""
+        if self.bar:
+            self.bar.show(len(self.tree.get_children()))
+
+    def open_filter(self, col: str) -> "tablefilter.Pick":
+        if self.open_pick and self.open_pick.winfo_exists():
+            self.open_pick.destroy()
+        return tablefilter.Pick(self, col)
+
+    def on_arrow(self, x: int, y: int) -> str:
+        """Spalte, deren ▾ hier liegt, sonst leer."""
+        if not self.picks or self.tree.identify_region(x, y) != "heading" or (col := self.column_at(x)) not in self.picks:
+            return ""
+        reach = round(24 * self.tree._root().scale)
+        return col if any(self.tree.identify_region(x + d, y) != "heading" or self.column_at(x + d) != col for d in range(1, reach, 2)) else ""
+
+    def _arrow(self, e):
+        if not (col := self.on_arrow(e.x, e.y)):
+            return None
+        self.tree.after_idle(lambda: self.open_filter(col))
+        return "break"
+
+    def _keys_menu(self, _e):
+        """Ohne Maus: alle Spalten mit ihrem Menü."""
+        tree, m = self.tree, self.menu()
+        if m.index("end") is not None:
+            try:
+                m.tk_popup(tree.winfo_rootx() + 20, tree.winfo_rooty() + 30)
+            finally:
+                m.grab_release()
+        return "break"
+
+    def menu(self) -> tk.Menu:
+        m = new_menu(self.tree)
+        for c in self.cols:
+            sub = self.head_menu(c)
+            if sub.index("end") is not None:
+                m.add_cascade(label=tr(self.title(c)) or c, menu=sub)
+        return m
 
     def column_at(self, x: int) -> str:
         n = int(self.tree.identify_column(x)[1:] or 0)
@@ -155,6 +269,10 @@ class Table:
 
     def head_menu(self, col: str) -> tk.Menu:
         m, wide = new_menu(self.tree), getattr(self.tree, "wide", None)
+        if col in self.picks:
+            m.add_command(label=tr("▾ Filtern …"), command=lambda: self.open_filter(col))
+            m.add_command(label=tr("Filter löschen"), command=lambda: self.pick(col, None), state="normal" if col in self.filters else "disabled")
+            m.add_separator()
         if wide:
             m.add_command(label=tr("Breite anpassen"), command=lambda: wide.fit(col))
             m.add_command(label=tr("Alle Breiten anpassen"), command=wide.fit)
@@ -180,12 +298,16 @@ class Table:
             at = next((n for n, (col, _) in enumerate(self.keys) if col == c), None)
             mark = "" if at is None else (" ▼" if self.keys[at][1] else " ▲") + (str(at + 1) if len(self.keys) > 1 else "")
             self.tree.tk.call(self.tree._w, "heading", c, "-text", tr(de) + mark)       # an lang vorbei, der Pfeil gehört nicht zum Text
+            if c in self.picks and (look := getattr(self.tree._root(), "look", None)):
+                self.tree.tk.call(self.tree._w, "heading", c, "-image", look.arrows[c in self.filters])
 
     def text(self, row: str, col: str) -> str:
         return str(self.tree.item(row, "text") if col == "#0" else self.tree.set(row, col))
 
     def apply(self):
         self._job = None
+        if self.out or self.filters and not self.own:
+            self._sift()
         tree, top = self.tree, self.tree.get_children()
         inside = [i for i in top if tree.get_children(i)]
         pure = all(not any(str(v).strip() for v in tree.item(i, "values") or ()) for i in inside)      # reine Gruppenzeilen behalten ihre Reihenfolge
@@ -195,6 +317,17 @@ class Table:
             self._sort(i, tree.get_children(i))
         if sel := tree.selection():
             tree.see(sel[0])
+        self.told()
+
+    def _sift(self):
+        """Zeilen ausblenden, die nicht zu den Filtern passen. Eine ausgeblendete ist auch nicht mehr markiert."""
+        rows = self.rows()
+        stay = [i for i in rows if self.passes(i)]
+        gone = set(rows) - set(stay)
+        if lost := [i for i in self.tree.selection() if i in gone]:
+            self.tree.selection_remove(lost)
+        self.out = [i for i in rows if i in gone]
+        self.tree.set_children("", *stay)
 
     def _sort(self, parent: str, rows):
         rows = sorted(rows, key=lambda i: self._order.get(i, 0))
@@ -274,6 +407,10 @@ def relabel() -> None:
     """Nach einem Sprachwechsel stehen die Überschriften ohne Pfeil da."""
     for t in list(_all):
         try:
+            if t.filters and not t.own:                      # gefiltert wurde nach Wörtern in der alten Sprache
+                t.filters.clear()
+                t.apply()
             t.arrow()
+            t.told()
         except tk.TclError:                                  # Fenster ist schon zu
             _all.discard(t)

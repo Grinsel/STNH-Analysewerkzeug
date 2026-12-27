@@ -2007,7 +2007,7 @@ class NewsPage:
         pan.add(right, weight=2)
         self.tree = app._tree(left, [("kind", "Art", 70, False), ("name", "Name", 280, True),
                                      ("state", "Änderung", 110, False), ("file", "Datei", 280, True),
-                                     ("hint", "Betrifft", 260, True)], name="versions")
+                                     ("hint", "Betrifft", 260, True)], name="versions", picks=("kind", "state", "hint"))
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         ttk.Label(right, text="Unterschied (- alt, + neu)", style="Head.TLabel").pack(anchor="w")
         self.txt = app._textbox(right)

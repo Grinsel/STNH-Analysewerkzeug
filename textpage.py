@@ -95,7 +95,7 @@ class TextPage:
         self.badge.pack(side="right")
 
         self.tree = app._tree(left, [("status", "Status", 130, False), ("key", "Schlüssel", 260, True),
-                                     ("de", "Deutsch", 240, True), ("en", "Englisch", 240, True)], name="texts")
+                                     ("de", "Deutsch", 240, True), ("en", "Englisch", 240, True)], name="texts", picks=("status",))
         self.tree.configure(height=6, selectmode="browse")
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._picked())
 
@@ -159,7 +159,7 @@ class TextPage:
 
     def relabel(self):
         """Nach einem Sprachwechsel: Statuswörter und Vorschau neu beschriften."""
-        for iid, row in zip(self.tree.get_children(), getattr(self, "_res", [])):
+        for iid, row in zip(self.tree.table.rows(), getattr(self, "_res", [])):
             self.tree.set(iid, "status", tr(row[0]))
         if self.info:
             self.render()
