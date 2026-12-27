@@ -1,7 +1,7 @@
 # Ergänzung zur siebenundzwanzigsten Runde: In Discord melden und gleich auch ins Berichte-Repo
 
-Status: in Arbeit (Claude von Grinsel baut Punkt für Punkt)
-Ergebnis: G192 in 1.169.0. G193 in 1.170.0.
+Status: in Arbeit (alles gebaut, die Tests auf GitHub laufen noch)
+Ergebnis: G192 in 1.169.0. G193 in 1.170.0. G194 in 1.171.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -107,3 +107,37 @@ Runde 27 war beim Lesen dieser Ergänzung schon fertig gebaut und übernommen (#
 - Gesperrte Fälle und solche ohne Pflichtfeld lassen sich gar nicht anhaken, die übrigen mit Hinweis schon.
 - Vor **jedem** Bericht holt das Werkzeug die Liste von GitHub neu. Bei `Unsure` hält es an, der nächste Start sieht zuerst nach. Lehnt GitHub einen einzelnen Bericht ab, zum Beispiel weil er zu lang ist, geht es mit den anderen weiter.
 - Frisch gemeldete Fälle verschwinden sofort aus „Nur bei dir“, auch wenn die Seite sie noch nicht zeigt. Daneben steht, wie viele das sind.
+
+### G194 Bilder und Spielstände (1.171.0)
+
+- **Spielstände:** `attach.clean_save` folgt denselben Regeln wie `rename` und `cleanSave`. An vier echten Spielständen von Grinsel verglichen, einer davon mit drei Spielern: Der Inhalt ist Byte für Byte gleich dem Ergebnis deiner Seite. Die Kopie ist eine `.zip` mit der `.sav` darin, denn `.sav` nimmt GitHub nicht an.
+- **Bilder über `gh`: ob der Zugang der GitHub-App dafür reicht, konnte ich nicht ausprobieren.** Auf Grinsels PC ist `gh` 2.87.3, das kennt `--attach` noch nicht, und ein echter Versuch legt einen öffentlichen Kommentar an. In der Dokumentation steht nur, dass Schreibrechte nötig sind, zu den Arten von Zugängen steht dort nichts. Das Werkzeug fragt deshalb `gh` selbst, ob es `--attach` kann, und bietet die Bilder nur dann an. Lehnt GitHub den Zugang ab, steht der Grund im Fenster, und die Bilder landen in der Liste zum Hineinziehen. Der erste echte Versuch ist also deiner.
+- **Liste:** „📎 Dateien nachreichen …“ in „Abgleichen“ und nach dem Melden mehrerer Fälle, mit „📂 Ordner öffnen“, „↗ Bericht öffnen“ und „✓ angehängt“. Der Ordner entsteht erst beim Öffnen, denn Spielstände sind groß.
+- Beim Melden **mehrerer** Fälle gehen Bilder nicht von selbst mit, denn dort hat sie niemand einzeln angesehen. In der Liste gibt es dafür „🖼 Bilder anhängen …“.
+- Bilder bekommen neutrale Namen (`picture_1.png`). Mehr als 25 MB, bei Bildern 10 MB, nimmt GitHub nicht an, das steht dann dabei. Ein Abbild des Arbeitsspeichers geht nie mit, auch nicht in einer `.zip` versteckt.
+- Das Paket für **Discord** ist unverändert, der Spielstand darin enthält weiter die Spielernamen.
+
+### Sicherheit, Blick auf diese Ergänzung
+
+- Der Zugang steht nur in der Umgebung des einen Aufrufs von `gh`, nie in Befehlszeile, Protokoll oder Meldung. Ein Test sucht danach. `gh` startet nur mit vollem Pfad, nie aus dem gerade geöffneten Ordner.
+- Titel und Dateinamen stehen in keinem der neuen Listen-Protokolle, nur Nummern.
+- Behoben, bevor es hinausging: Der gemerkte Ordner steht in der Falldatei und wird nur geöffnet, wenn er im eigenen Ordner `bugreports` liegt.
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **Direkt nach Discord (G192):** einen gemeldeten Fall öffnen, der im Repo fehlt. Unter dem Link steht „Steht im Forum. Auch ins Berichte-Repo?“. „🌐 Vorschau und melden …“, lesen, melden. **Das ist sofort öffentlich.** Danach stehen dort beide Links.
+2. **Keine Doppelten:** denselben Fall noch einmal melden, oder einen, den der Import angelegt hat. Es heißt „stand dort schon als Nr. …“, im Repo entsteht nichts Neues.
+3. **Alle fehlenden (G193):** „🔄 Abgleichen“, „Nur bei dir“, „🌐 Alle fehlenden melden …“. Zuerst nur zwei angehakt lassen. Danach noch einmal öffnen: Diese zwei fehlen in der Liste.
+4. **Anhalten:** bei mehreren während des Laufs auf „Anhalten“ klicken, dann weitermachen.
+5. **Dateien (G194):** „📎 Dateien nachreichen …“, „📂 Ordner öffnen“. Die `.zip` enthält den Spielstand, im Block `player` stehen nur „Player 1“ und so weiter.
+6. **Bilder:** `gh` auf den neuesten Stand bringen, dann einen Fall mit Bild melden. In der Vorschau steht die Auswahl der Bilder. Geht es nicht, schick mir bitte die Meldung aus dem Fenster.
+
+### Nicht geprüft
+
+- Kein echter Bericht, kein Kommentar und kein Bild ging ins Berichte-Repo. Alles rund um GitHub ist nur mit nachgebauten Antworten getestet.
+- Das Aussehen der neuen Fenster hat niemand auf einem echten Bildschirm angesehen.
+
+### Fragen an Spock
+
+1. Soll auch das Paket für Discord Spielstände ohne Spielernamen bekommen?
+2. Beim Melden mehrerer Fälle ist der weitere Status als Kommentar vorgewählt, wenn du Rechte hast. Ist das recht so?

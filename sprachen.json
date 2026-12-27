@@ -12114,5 +12114,121 @@
  "Öffentlich, für jeden im Internet und unter deinem GitHub-Namen. Ein Klick auf eine Zeile zeigt darunter genau den Text.": {
   "en": "Public, for everyone on the internet and under your GitHub name. A click on a row shows exactly the text below.",
   "fi": "Julkista, kaikille internetissä ja GitHub-nimelläsi. Rivin napsautus näyttää alla täsmälleen tekstin."
+ },
+ "📎 Dateien nachreichen …": {
+  "en": "📎 Add files later …",
+  "fi": "📎 Lisää tiedostoja jälkikäteen …"
+ },
+ "📎 Dateien nachreichen ({}) …": {
+  "en": "📎 Add files later ({}) …",
+  "fi": "📎 Lisää tiedostoja jälkikäteen ({}) …"
+ },
+ "Dateien nachreichen": {
+  "en": "Add files later",
+  "fi": "Lisää tiedostoja jälkikäteen"
+ },
+ "Bei einigen fehlen noch Dateien.": {
+  "en": "Some still need files.",
+  "fi": "Joistakin puuttuu vielä tiedostoja."
+ },
+ "angehängt": {
+  "en": "attached",
+  "fi": "liitetty"
+ },
+ "✓ angehängt": {
+  "en": "✓ attached",
+  "fi": "✓ liitetty"
+ },
+ "Der Status kam nicht an.": {
+  "en": "The status did not get through.",
+  "fi": "Tila ei mennyt perille."
+ },
+ "Die Dateien ließen sich nicht zusammenstellen.": {
+  "en": "The files could not be put together.",
+  "fi": "Tiedostoja ei voitu koota."
+ },
+ "Die Bilder ließen sich nicht anhängen, sie stehen unten in der Liste.": {
+  "en": "The pictures could not be attached, they are in the list below.",
+  "fi": "Kuvia ei voitu liittää, ne ovat alla olevassa luettelossa."
+ },
+ "Das Programm gh hat nicht geantwortet.": {
+  "en": "The program gh did not answer.",
+  "fi": "Ohjelma gh ei vastannut."
+ },
+ "gh meldet einen Fehler.": {
+  "en": "gh reports an error.",
+  "fi": "gh ilmoittaa virheestä."
+ },
+ "🖼 Bilder anhängen …": {
+  "en": "🖼 Attach pictures …",
+  "fi": "🖼 Liitä kuvia …"
+ },
+ "Bilder anhängen": {
+  "en": "Attach pictures",
+  "fi": "Liitä kuvia"
+ },
+ "Bitte zuerst über die Seite schicken, sie nimmt Spielernamen heraus: {}.": {
+  "en": "Please send these through the page first, it removes player names: {}.",
+  "fi": "Lähetä nämä ensin sivun kautta, se poistaa pelaajien nimet: {}."
+ },
+ "Nicht dabei: {}.": {
+  "en": "Not included: {}.",
+  "fi": "Ei mukana: {}."
+ },
+ "Stelle die Dateien zusammen und nehme Spielernamen heraus …": {
+  "en": "Putting the files together and removing player names …",
+  "fi": "Kootaan tiedostoja ja poistetaan pelaajien nimiä …"
+ },
+ "🌐 Öffentlich an Bericht Nr. {} anhängen": {
+  "en": "🌐 Attach publicly to report no. {}",
+  "fi": "🌐 Liitä julkisesti raporttiin nro {}"
+ },
+ "Sende die Bilder …": {
+  "en": "Sending the pictures …",
+  "fi": "Lähetetään kuvia …"
+ },
+ "Bilder angehängt.": {
+  "en": "Pictures attached.",
+  "fi": "Kuvat liitetty."
+ },
+ "Es fehlt nichts mehr.": {
+  "en": "Nothing is missing any more.",
+  "fi": "Mitään ei enää puutu."
+ },
+ "Zu diesem Fall gibt es keine Bilder, die GitHub annimmt.": {
+  "en": "This case has no pictures that GitHub accepts.",
+  "fi": "Tässä tapauksessa ei ole kuvia, jotka GitHub hyväksyy."
+ },
+ "Die Bilder sind zu groß für GitHub.": {
+  "en": "The pictures are too large for GitHub.",
+  "fi": "Kuvat ovat liian suuria GitHubille."
+ },
+ "Das ging nicht, vielleicht ist trotzdem etwas angekommen. Bitte im Bericht nachsehen und sonst von Hand anhängen.": {
+  "en": "That did not work, but something may have arrived anyway. Please check the report and otherwise attach by hand.",
+  "fi": "Se ei onnistunut, mutta jotain on voinut silti mennä perille. Tarkista raportti ja liitä muuten käsin."
+ },
+ "Hier fehlen im Berichte-Repo noch Dateien. Ordner öffnen, Bericht öffnen und die Dateien im Browser in einen Kommentar ziehen. Danach „angehängt“ anklicken.": {
+  "en": "Files are still missing here in the report repo. Open the folder, open the report and drag the files into a comment in the browser. Then click “attached”.",
+  "fi": "Näistä puuttuu raporttirepossa vielä tiedostoja. Avaa kansio, avaa raportti ja vedä tiedostot selaimessa kommenttiin. Napsauta sitten ”liitetty”."
+ },
+ "Diese Bilder werden mit angehängt. Auf Bildern können Namen stehen, bitte ansehen.": {
+  "en": "These pictures will be attached. Pictures can show names, please have a look.",
+  "fi": "Nämä kuvat liitetään mukaan. Kuvissa voi näkyä nimiä, katso ne läpi."
+ },
+ "👁 Ansehen": {
+  "en": "👁 View",
+  "fi": "👁 Katso"
+ },
+ "zu groß für GitHub": {
+  "en": "too large for GitHub",
+  "fi": "liian suuri GitHubille"
+ },
+ "Abbild des Arbeitsspeichers, geht nie mit": {
+  "en": "image of the memory, never goes along",
+  "fi": "muistivedos, ei lähde koskaan mukaan"
+ },
+ "Bild {}": {
+  "en": "Picture {}",
+  "fi": "Kuva {}"
  }
 }

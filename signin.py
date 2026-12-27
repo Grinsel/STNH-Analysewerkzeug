@@ -239,10 +239,21 @@ class Account:
                         404: "GitHub findet das Berichte-Repo mit dieser Anmeldung nicht. Ist die GitHub-App dort installiert? Das kann nur Spock einrichten.",
                         410: "Im Berichte-Repo sind Berichte gerade abgeschaltet."}.get(code, f"GitHub antwortet mit einem Fehler ({code}). Bitte später noch einmal versuchen."))
 
+    def _may(self, *names: str) -> bool:
+        got = self.ask(API).get("permissions")
+        return isinstance(got, dict) and any(got.get(k) is True for k in names)
+
     def trusted(self) -> bool:
         """Darf dieser Mensch im Repo einen Status setzen? Nur wer dort Rechte hat."""
-        got = self.ask(API).get("permissions")
-        return isinstance(got, dict) and any(got.get(k) is True for k in ("triage", "push", "maintain", "admin"))
+        return self._may("triage", "push", "maintain", "admin")
+
+    def may_push(self) -> bool:
+        """Schreibrechte: Nur damit nimmt GitHub Bilder über die Schnittstelle an."""
+        return self._may("push", "maintain", "admin")
+
+    def key(self) -> str:
+        """Der Zugang selbst, nur für den einen Aufruf von gh (attach.Cli)."""
+        return self._token()
 
     def issues(self) -> list[dict]:
         """Alle Berichte im Berichte-Repo, auch geschlossene, frisch von GitHub. NotThere, wenn auch nur eine Seite fehlt: Eine halbe Liste sähe aus, als gäbe es etwas nicht."""

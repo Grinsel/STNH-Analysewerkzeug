@@ -261,12 +261,13 @@ class InTheTool(AppCase):
     def test_which_files_are_still_missing(self):
         folder = self.app.app_dir / "quelle"
         folder.mkdir()
-        for name in ("a.sav", "liste.csv"):
+        for name in ("a.sav", "liste.csv", "bild.png"):
             (folder / name).write_bytes(b"x")
         r = self.app.report_page
-        r.saves, r.files = [folder / "a.sav"], [folder / "liste.csv"]
+        r.saves, r.files, r.shots = [folder / "a.sav"], [folder / "liste.csv"], [folder / "bild.png"]
         w = t.Window(self.app, self.account)
-        self.assertEqual(w.files(), 2)
+        self.wait(w)
+        self.assertEqual((w.files(), w.choice), (3, None))                      # ohne gh keine Auswahl der Bilder, alles wie bisher
         w.sending = True
         w.close()                                                               # während des Meldens bleibt es offen
         self.assertTrue(w.winfo_exists())
@@ -276,14 +277,40 @@ class InTheTool(AppCase):
             w.send()
             self.wait(w)
             text = w.box.get("1.0", "end-1c")
-            self.assertRegex(text, r"(?m)^\d\. a\.sav   \(zuerst über die Seite\)$")
+            self.assertRegex(text, r"(?m)^\d\. a\.sav   \(zuerst über die Seite\)$")      # kein echter Spielstand: hier nicht bereinigt
             self.assertRegex(text, r"(?m)^\d\. liste\.csv$")
+            self.assertRegex(text, r"(?m)^\d\. picture_1\.png$")
             self.assertEqual((self.opened, shown), ([], []))                     # erst auf Klick
-            for b in w.todo.winfo_children():
+            for b in w.todo.winfo_children()[:3]:
                 b.invoke()
-        self.assertEqual((len(shown), self.opened), (1, [t.FILES, t.pullcase.REPO + "/issues/77"]))
+        self.assertEqual((len(shown), self.opened), (1, [t.attach.PAGE, t.pullcase.REPO + "/issues/77"]))
         self.assertTrue((shown[0] / "a.sav").is_file())
+        self.assertEqual((self.saved()["due"]["no"], len(self.saved()["due"]["names"]), self.saved()["due"]["done"]), (77, 3, False))
+        w.chk_done.invoke()
+        self.assertTrue(self.saved()["due"]["done"])
         w.close()
+
+    def test_pictures_go_along_when_gh_can(self):
+        folder = self.app.app_dir / "quelle"
+        folder.mkdir()
+        for name in ("a.png", "b.png"):
+            (folder / name).write_bytes(name.encode())
+        self.app.report_page.shots = [folder / "a.png", folder / "b.png"]
+        self.account.may_push, sent = lambda: True, []
+        for fails in ("", "kaputt"):
+            self.app._report, self.sent[:] = "", []
+            cli = mock.Mock(can=lambda: True, send=lambda no, pics, key: sent.append((no, [p.read_bytes() for p in pics], key)) or fails)
+            with mock.patch.object(t.attach, "Cli", lambda: cli):
+                w = t.Window(self.app, self.account)
+            self.wait(w)
+            w.choice.vars[folder / "b.png"].set(False)
+            with mock.patch.object(t.messagebox, "askyesno", lambda *a, **k: True):
+                w.send()
+            self.wait(w)
+            self.assertEqual(sent[-1], (77, [b"a.png"], "ghu_geheim"))
+            self.assertEqual(self.saved().get("due", {}).get("names", []), ["picture_1.png"] if fails else [])      # klappt es nicht, steht es in der Liste. Abgewähltes nie
+            self.assertEqual("kaputt" in w.lbl_warn.cget("text"), bool(fails))
+            w.close()
 
     def test_signing_in_and_out(self):
         self.account.vault.kept = None

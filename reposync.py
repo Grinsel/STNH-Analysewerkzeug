@@ -267,6 +267,7 @@ class Window(tk.Toplevel):
         self.btn_tell.pack(side="left", padx=6)
         self.btn_all = ttk.Button(bar, text="🌐 Alle fehlenden melden …", command=self.tell_all, state="disabled")
         self.btn_all.pack(side="left")
+        self.btn_files = ttk.Button(bar, command=self.files)      # nur, wenn bei einem Bericht noch Dateien fehlen
         self.lbl_rest = app._wrapped(ttk.Label(bar, style="Muted.TLabel"))
         self.lbl_rest.pack(side="left", fill="x", expand=True, padx=8)
         self.only = app._tree(self.pages[2], (("title", "Titel", 380, True), ("status", "Status", 165, False), ("day", "Angelegt", 95, False), ("like", "Vielleicht dasselbe wie", 300, True)), name="repo-only", picks=("status",), count=True)
@@ -334,6 +335,11 @@ class Window(tk.Toplevel):
             self.nb.add(self.pages[i], text=f"{name} ({n})")
         self.lbl_rest.configure(text=" ".join(tr(x) for x in (f"Schon gemeldet, auf der Seite in ein paar Minuten zu sehen: {d.soon}." if d.soon else "", f"Entwürfe, Vorschläge und Archiviertes zählen hier nicht: {d.rest}." if d.rest else "") if x))
         app.cases_page.show_news(d.news)
+        if n := sum(bool(c.due) for c in app.known_cases):
+            self.btn_files.configure(text=f"📎 Dateien nachreichen ({n}) …")
+            self.btn_files.pack(side="left", padx=6, before=self.lbl_rest)
+        else:
+            self.btn_files.pack_forget()
         self.look()
 
     def look(self):
@@ -482,6 +488,10 @@ class Window(tk.Toplevel):
             return
         if self.open_case():
             tellrepo.show(self.app)
+
+    def files(self):
+        import attach
+        attach.Window(self.app, self, self.account)
 
     def posts(self) -> list[cs.Case]:
         """Was dort fehlt und einen Beitrag im Forum hat."""

@@ -51,6 +51,13 @@ PLACES = {
     "winhelp.open_in_discord": (START, "discord://, der Link ist vorher geprüft (cases.DISCORD_LINK, nur Ziffern)"),
     "depspage.DepsPage.export": (START, "öffnet den eigenen Debug-Ordner"),
     "depspage.DepsPage.wiki": (START, "feste Adresse des STNH-Wikis, dahinter die Event-ID"),
+    "attach.Cli._run": (START, "GitHub CLI mit vollem Pfad, Aufruf als Liste: nur „issue comment“ im Berichte-Repo mit eigenen Bildern. Der Zugang steht in der Umgebung, nie in der Befehlszeile"),
+    "attach.Window.__init__": (START, "feste Seite files.html, auf Klick"),
+    "attach.Window.report": (START, "der eigene Bericht im Berichte-Repo, feste Adresse mit einer Zahl, auf Klick"),
+    "attach.view": (START, "zeigt ein eigenes Bild (nur .png, .jpg, .gif auf diesem PC), auf Klick"),
+    "attach.clean_save": (GONE, "eigene Zwischendateien neben der bereinigten Kopie, das Original wird nur gelesen"),
+    "attach.gather.fits": (GONE, "eigene Kopie im neuen Ordner, die für GitHub zu groß ist"),
+    "tellrepo.Window.send.job": (GONE, "eigene Kopien der Bilder im neuen Ordner, wenn sie schon angehängt sind"),
     "followup.Out._sent": (START, "der eigene Bericht im Berichte-Repo, feste Adresse mit einer Zahl, nach dem eigenen Kommentar mit Anhängen"),
     "gui.App.open_debug": (START, "öffnet den eigenen Debug-Ordner"),
     "gui.App.copy_prompt": (START, "öffnet den eigenen Ordner mit den Prompts"),
@@ -121,6 +128,8 @@ PLACES = {
 # Schreiben und Überschreiben
 WRITES = {
     "activity.Log._write": "hängt an das eigene Protokoll in debug/_laeufe an",
+    "attach.clean_save": "bereinigte Kopie eines Spielstands im neuen eigenen Ordner",
+    "attach.gather": "immer ein neuer eigener Ordner",
     "auditpage.AuditPage.export": "Datei, die man im Speichern-Fenster von Windows selbst wählt",
     "bench.Run.save": "eigene Zwischendatei, ersetzt erst danach das Ergebnis",
     "benchcases.main": "nur von Hand in der Eingabeaufforderung, Prüfsummen in den mitgelieferten Fällen",

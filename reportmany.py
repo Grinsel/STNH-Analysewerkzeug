@@ -12,6 +12,7 @@ import tkinter as tk
 from dataclasses import dataclass
 from tkinter import ttk
 
+import attach
 import caseflow
 import casereport
 import cases as cs
@@ -41,6 +42,7 @@ class Item:
     stop: bool = False                           # so geht er gar nicht hinaus
     on: bool = False
     state: str = ""                              # was daraus wurde
+    files: tuple = ()                            # Namen der Anhänge, sie gehen nicht von selbst mit
 
     @property
     def order(self) -> str:
@@ -72,7 +74,7 @@ def prepare(app, c: cs.Case) -> Item:
         hints.append("Dein Benutzername kommt im Text vor.")
     if like := app.repo.like(set(cs.case_names({"desc": text})), link):
         hints.append(f"Das gibt es dort vielleicht schon: Nr. {like['no']}")
-    return Item(c, head, text, link, tuple(hints), stop, not hints)
+    return Item(c, head, text, link, tuple(hints), stop, not hints, files=tuple(attach.names(r)))
 
 
 class Window(signwin.Signing, tk.Toplevel):
@@ -103,6 +105,7 @@ class Window(signwin.Signing, tk.Toplevel):
         self.btn.pack(side="right", anchor="n")
         self.btn_halt = ttk.Button(low, text="Anhalten", command=self.stop_it, state="disabled")
         self.btn_halt.pack(side="right", padx=8, anchor="n")
+        self.btn_files = ttk.Button(low, text="📎 Dateien nachreichen …", command=lambda: attach.Window(app, self, self.account))      # kommt, wenn es etwas nachzureichen gibt
         ttk.Button(low, text="Schließen", command=self.close).pack(side="right", anchor="n")
         self.lbl = app._wrapped(ttk.Label(low))
         self.lbl.pack(side="left", fill="x", expand=True)
@@ -206,8 +209,10 @@ class Window(signwin.Signing, tk.Toplevel):
         self.running = False
         made = sum(bool(x.state) for x in self.items)
         self.app.activity.note("Fall", f"mehrere ins Berichte-Repo: {self.done} von {self.count}")
-        self.lbl.configure(text=why or followup.join(f"Fertig: {self.done} von {self.count}.", "Bilder und Spielstände bitte selbst anhängen." if made else ""))
+        self.lbl.configure(text=why or followup.join(f"Fertig: {self.done} von {self.count}.", "Bei einigen fehlen noch Dateien." if made and any(c.due for c in self.app.known_cases) else ""))
         self.look()
+        if not self.btn_files.winfo_manager() and any(c.due for c in self.app.known_cases):
+            self.btn_files.pack(side="right", padx=8, anchor="n")
         if self.parent.winfo_exists():
             self.parent.fill()
 
@@ -257,7 +262,7 @@ class Window(signwin.Signing, tk.Toplevel):
             self.end("Angehalten. Bei diesem Bericht ist unklar, ob er angekommen ist. Beim nächsten Start sieht das Werkzeug zuerst nach und legt keinen zweiten an." if isinstance(exc, signin.Unsure) else followup.join("Angehalten.", str(exc)))
             return
         no, new, late = got
-        if not self.keep(x, no):
+        if not self.keep(x, no, new):
             self.end(f"Angehalten. Der Bericht Nr. {no} steht im Repo, aber der Fall ließ sich nicht speichern.")
             return
         self.settle(x, f"Nr. {no}, Status fehlt" if late else f"Nr. {no}" if new else f"stand schon dort, Nr. {no}")
@@ -267,18 +272,19 @@ class Window(signwin.Signing, tk.Toplevel):
         if self.winfo_exists() and self.running:
             self.next()
 
-    def keep(self, x: Item, no: int) -> bool:
+    def keep(self, x: Item, no: int, new: bool = True) -> bool:
         """Die Adresse sofort in den Fall. Der Link zum Forum bleibt."""
         app, url = self.app, f"{pullcase.REPO}/issues/{no}"
+        due = attach.due(no, list(x.files)) if new else {}
         app.activity.note("Fall", f"ins Berichte-Repo gemeldet: Nr. {no}")
         if app.case_id(create=False) == x.case.id:           # offen: sonst überschriebe das nächste Speichern die Adresse
             with caseflow.at(app, x.case.id):
-                app._report, app._sent = url, True
+                app._report, app._sent, app._due = url, True, due
             app.save_case()
             ok = True
         else:
             c = self.now(x)
-            ok = c is not None and cs.write_fields(c.file, report=url, sent=True)
+            ok = c is not None and cs.write_fields(c.file, report=url, sent=True, due=due)
         app.refresh_cases()
         app.cases_page.fill()
         return ok

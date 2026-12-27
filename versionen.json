@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.171.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Spielstände für das Berichte-Repo: Das Werkzeug legt gleich eine Kopie ohne Spielernamen an, gepackt, wie GitHub sie annimmt. Das Original bleibt unberührt",
+   "„📎 Dateien nachreichen …“ im Abgleich zeigt alle Berichte, bei denen noch Dateien fehlen, mit Haken „angehängt“",
+   "Bilder hängt das Werkzeug selbst an, wenn eine neue Fassung von GitHub CLI da ist und du im Repo schreiben darfst. Jedes lässt sich vorher ansehen und abwählen"
+  ],
+  "en": [
+   "Save games for the report repo: the tool now makes a copy without player names right away, packed the way GitHub accepts it. The original is not touched",
+   "“📎 Add files later …” in the comparison shows all reports that still need files, with a tick “attached”",
+   "The tool attaches pictures itself if a recent version of GitHub CLI is there and you may write in the repo. Each one can be viewed and left out beforehand"
+  ],
+  "fi": [
+   "Tallennukset raporttirepoon: työkalu tekee heti kopion ilman pelaajien nimiä, pakattuna GitHubin hyväksymään muotoon. Alkuperäiseen ei kosketa",
+   "”📎 Lisää tiedostoja jälkikäteen …” vertailussa näyttää kaikki raportit, joista puuttuu vielä tiedostoja, ja rastin ”liitetty”",
+   "Työkalu liittää kuvat itse, jos GitHub CLI:n uusi versio on asennettu ja saat kirjoittaa repoon. Jokaisen voi katsoa ja jättää pois etukäteen"
+  ]
+ },
+ {
   "version": "1.170.0",
   "datum": "28.12.2026",
   "de": [

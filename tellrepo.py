@@ -6,16 +6,20 @@ Aus dem Werkzeug ins Berichte-Repo melden: Vorschau, Anmeldung, Absenden (signin
   calm     fremde Überschriften, Befehle an das Repo und @Namen in einem Feld entschärfen
   Window   zeigt genau, was öffentlich wird. Erst ein weiterer Klick legt den Bericht an
 
-GitHub nennt keinen Weg, Dateien über die Schnittstelle anzuhängen. Danach steht darum im Fenster, welche Dateien noch fehlen, mit Knöpfen für Ordner, Seite und Bericht.
+Bilder gehen mit, wenn das Programm gh da ist und der Mensch im Repo schreiben darf (attach.py). Für alles andere steht danach im Fenster, welche Dateien noch fehlen,
+mit Knöpfen für Ordner, Seite und Bericht.
 """
 from __future__ import annotations
 
+import dataclasses
 import re
 import tkinter as tk
 import webbrowser
 from tkinter import messagebox, ttk
 
+import attach
 import cases as cs
+import followup
 import places
 import proof
 import pullcase
@@ -25,8 +29,6 @@ import signwin
 from lang import tr
 from online import NotThere
 
-FILES = "https://spock55000.github.io/stnh-reports/files.html"      # nimmt Namen aus Spielständen und Logs
-PLAYERS = (".sav", ".log")
 TITLE, BODY = 200, 60000                         # Zeichen, GitHub erlaubt 256 und 65536
 MODES = {"single": "Singleplayer", "multi": "Multiplayer"}
 CHANNEL = {"beta": "beta", "public": "release"}
@@ -129,7 +131,9 @@ class Window(signwin.Signing, tk.Toplevel):
         ttk.Button(low, text="Schließen", command=self.close).pack(side="right", padx=8)
         self.lbl = app._wrapped(ttk.Label(low))
         self.lbl.pack(side="left", fill="x", expand=True)
-        self.may = False
+        self.may, self.cli = False, attach.Cli()
+        self.choice: attach.Choice | None = None
+        self.under = f
         self.var_status = tk.BooleanVar(self, True)          # nur zu sehen, wenn der Status schon weiter ist und der Mensch dort Rechte hat
         self.chk_status = ttk.Checkbutton(f, variable=self.var_status)
         self.lbl_warn = app._wrapped(ttk.Label(f, foreground=app.pal["warn"]))
@@ -153,14 +157,22 @@ class Window(signwin.Signing, tk.Toplevel):
         return "" if self.status in ("", "gemeldet") else reposync.SHOWN.get(self.status, "")
 
     def ask_may(self):
-        """Still nachsehen, ob dieser Mensch dort einen Status setzen darf. Gefragt wird nur, wenn es etwas zu setzen gibt."""
-        if self.order and self.account.login and not self.busy:
+        """Still nachsehen, was dieser Mensch dort darf: einen Status setzen, Bilder anhängen. Gefragt wird nur, wenn es etwas davon gibt."""
+        shots = [p for p in self.r.screenshots if p.suffix.lower() in attach.PICTURES]
+        if (self.order or shots) and self.account.login and not self.busy:
+            def job():
+                return bool(self.order) and self.account.trusted(), bool(shots) and attach.ready(self.account, self.cli)
+
             def done(got, exc):
-                self.may = got is True
+                self.may, pictures = got or (False, False)
+                if pictures and not self.choice:
+                    self.choice = attach.Choice(self.under, self.app, shots)
+                    self.choice.pack(side="bottom", fill="x", pady=(6, 0), before=self.lbl_warn)
+                    self.app.apply_theme()
                 if self.may:
                     self.chk_status.configure(text=f"Danach als Kommentar mitgeben: Status: {self.order}")
                     self.chk_status.pack(side="bottom", anchor="w", pady=(6, 0), before=self.lbl_warn)
-            self._work(self.account.trusted, done)
+            self._work(job, done)
 
     def _signed(self, me, exc):
         super()._signed(me, exc)
@@ -216,19 +228,36 @@ class Window(signwin.Signing, tk.Toplevel):
         self.sending = True
         status = f"Status: {self.order}" if self.may and self.order and self.var_status.get() else ""
 
+        shots = self.choice.chosen() if self.choice else None
+        r = self.r if shots is None else dataclasses.replace(self.r, screenshots=shots)      # Abgewähltes geht gar nicht hinaus, auch nicht später
+        base = self.app.app_dir / "bugreports"
+
         def job():
             no, new = post(self.account, self.head, self.text, self.link)
+            late, kit = [], None
             if new and status:
                 try:
                     self.account.comment(no, status)
                 except NotThere as exc:                      # der Bericht steht, das zählt
-                    return no, new, str(exc)
-            return no, new, ""
+                    late.append(followup.join("Der Status kam nicht an.", str(exc)))
+            if new and attach.names(r):
+                try:
+                    kit = attach.gather(r, base, no)
+                    if shots and kit.pictures:
+                        if why := self.cli.send(no, kit.pictures, self.account.key()):
+                            late.append(followup.join("Die Bilder ließen sich nicht anhängen, sie stehen unten in der Liste.", why))
+                        else:
+                            for p in kit.pictures:
+                                p.unlink(missing_ok=True)    # im Ordner liegt nur, was noch fehlt
+                            kit.pictures = []
+                except (OSError, NotThere) as exc:
+                    late.append(followup.join("Die Dateien ließen sich nicht zusammenstellen.", str(exc)))
+            return no, new, late, kit
         self._work(job, self._sent)
 
     def _sent(self, got, exc):
         self.sending = False
-        no, new, late = got or (0, False, "")
+        no, new, late, kit = got or (0, False, [], None)
         if exc:
             self.unsure = self.unsure or isinstance(exc, signin.Unsure)
             self.lbl.configure(text=str(exc))
@@ -238,6 +267,8 @@ class Window(signwin.Signing, tk.Toplevel):
         with caseflow.at(app, self.case) as place:           # vielleicht ist inzwischen ein anderer Fall offen
             if not place.gone:
                 app._report, app._sent = url, True
+                if new:
+                    app._due = attach.due(no, [p.name for p in kit.files] if kit else attach.names(self.r), kit.folder if kit else None)
                 page = app.report_page
                 if not page.link:
                     page.var_link.set(url)
@@ -251,35 +282,34 @@ class Window(signwin.Signing, tk.Toplevel):
         app.activity.note("Fall", f"ins Berichte-Repo gemeldet: Nr. {no}" if new else f"stand schon im Berichte-Repo: Nr. {no}")
         self.unsure = False
         self.chk_status.pack_forget()
-        self.lbl_warn.configure(text=f"Der Status kam nicht an: {late}" if late else "")
+        self.lbl_warn.configure(text="\n".join(late))
+        if self.choice:
+            self.choice.pack_forget()
         self.lbl.configure(text=f"Gemeldet als Nr. {no}. Der Link steht im Fall." if new else f"Dieser Beitrag stand dort schon als Nr. {no}. Es wurde kein zweiter Bericht angelegt, der Link steht jetzt im Fall.")
         if not new:
             return
-        if self.files():
-            self.still(url)
+        if kit and (kit.files or kit.left):
+            self.still(url, kit)
         else:
             webbrowser.open(url)
 
-    def still(self, url: str):
+    def still(self, url: str, kit: attach.Kit):
         """Was noch von Hand angehängt werden muss: statt der Vorschau, die ist jetzt erledigt."""
         app = self.app
-        made = app.report_page._make_package() if app.case_id(create=False) == self.case else None
-        folder = made[0] if made else rp.make_package(self.r, app.app_dir / "bugreports", cs.clean_file)      # inzwischen ist ein anderer Fall offen
-        found = rp.attachments(folder)
-        named = [f for f in found if f.suffix.lower() in PLAYERS]
-        out = [f"{n}. {f.name}" + (f"   ({tr('zuerst über die Seite')})" if f in named else "") for n, f in enumerate(found, 1)]
-        out += ["", tr("Zieh die Dateien aus dem Ordner im Browser in einen Kommentar unter dem Bericht.")]
-        if named:
-            out.append(tr("Spielstände und Logs bitte zuerst über die Seite schicken, sie nimmt Spielernamen heraus."))
+        out = [f"{n}. {f.name}" + (f"   ({tr('zuerst über die Seite')})" if f.name in kit.page else "") for n, f in enumerate(kit.files, 1)] + ["", tr(attach.told(kit))]
         self.lbl_head.configure(text="Diese Dateien musst du noch anhängen:")
         self.box.configure(state="normal")                   # gesperrt nähme es den neuen Text nicht an
         app._set_text(self.box, "\n".join(out))
         self.box.configure(state="disabled")
         row = self.todo = ttk.Frame(self.box.master.master)
-        ttk.Button(row, text="📂 Ordner öffnen", command=lambda: app.report_page._open(folder)).pack(side="left")
-        if named:
-            ttk.Button(row, text="↗ Spielernamen herausnehmen", command=lambda: webbrowser.open(FILES)).pack(side="left", padx=(8, 0))
+        ttk.Button(row, text="📂 Ordner öffnen", command=lambda: app.report_page._open(kit.folder)).pack(side="left")
+        if kit.page:
+            ttk.Button(row, text="↗ Spielernamen herausnehmen", command=lambda: webbrowser.open(attach.PAGE)).pack(side="left", padx=(8, 0))
         ttk.Button(row, text="↗ Bericht öffnen", command=lambda: webbrowser.open(url)).pack(side="left", padx=8)
+        self.var_done = tk.BooleanVar(self, False)
+        self.chk_done = ttk.Checkbutton(row, text="angehängt", variable=self.var_done, command=lambda: attach.store(app, self.case, attach.due(int(url.rpartition("/")[2]), [p.name for p in kit.files], kit.folder) | {"done": self.var_done.get()}))
+        if kit.files:
+            self.chk_done.pack(side="left")
         row.pack(fill="x", pady=(8, 0), before=self.box.master)
 
 
