@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1. Sicherheit (G126) ist 1.126.0. Abgleich (G124, Teil 1) ist 1.127.0.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1. Sicherheit (G126) ist 1.126.0. Abgleich (G124, Teil 1) ist 1.127.0. M.I.D.A.S. (G134) ist 1.128.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -352,3 +352,14 @@ Geprüft habe ich alle Stellen, die Programme starten, fremde Dateien lesen, lö
 - „Von“ heißt bei eigenen Fällen „ich“, bei geholten steht der Name. Dein Name steht im Repo auch bei Berichten, die der Bot eingelesen hat.
 - „Nur bei dir“ zählt gemeldete Fälle. Wie viele Entwürfe, Vorschläge und archivierte es außerdem gibt, steht darunter.
 - „Bei dir zuletzt geändert“ ist das Datum der Datei. Wann genau du einen Status gesetzt hast, merkt sich das Werkzeug bisher nicht.
+
+**G134 · M.I.D.A.S. genauer, 1.128.0**
+
+An einer echten Beta nachgerechnet (287b59, 305 Staatselemente, ohne KI): Von 37 Verdachtsfällen „Keine Wirkung“ bleiben 14.
+
+- **Wirkung statt Abfrage:** Steht die Abfrage nur in einem Text, einem Bild, einem Tooltip oder im Verhalten der KI-Reiche, zählt sie nicht. Das gilt für alle drei Bereiche. In einem Eintrag steht dann „Nur für eine Anzeige fragt danach“.
+- **Start des Reichs:** Die lokale KI sieht jetzt, was ein Reich mit dem Staatselement bekommt, aus den Startskripten und bei fest vorgegebenen Reichen. Die Talosianer bekommen dort `trait_survivor_talos`, genau das verspricht ihr Tooltip. Dieser Verdacht ist weg.
+- **Nicht fragen,** wenn kein Tooltip etwas verspricht oder Skript und Beschreibung wie im Grundspiel sind.
+- **Mehrere Zeilen zu einem Sammelfall** gibt es schon seit einer früheren Runde: Zeilen markieren, „Als ein Sammelfall …“. Jeder Fund steht darin mit Datei und Zeile.
+- **Benchmarks:** Neue Spalte „Frage“ mit „wie heute“ oder „frühere“, beim Vergleich steht ein Hinweis dabei. Alte Läufe bleiben lesbar und gelten als „alte Bewertung“, bis du „Neu bewerten“ drückst.
+- **Bitte einmal** `python benchcases.py` laufen lassen, wenn 7e555e79 installiert ist. Bei einzelnen echten Fällen kann sich die Prüfsumme geändert haben. Hier ist eine andere Beta installiert.

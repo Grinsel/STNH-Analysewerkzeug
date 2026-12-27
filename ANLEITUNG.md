@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.127.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.128.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -395,7 +395,7 @@ Sicherungen aus `logs\backup`.
   - **▶ Prüfen, ohne KI** (wenige Sekunden) findet, was sicher ist: Text fehlt, ist auf Deutsch noch Englisch oder zeigt einen Schlüssel; eine Eigenschaft hat keine Wirkung; das Grundgewicht ist
     mindestens dreimal so groß oder klein wie im Grundspiel. Höhere Stufen ohne eigenen Text zählen nicht, sie benutzen den der ersten.
     Bei Staatselementen: Texte, Namen der Modifikatoren im Tooltip, Texte des Ratspostens und Gebäude, die der Text nennt, die es aber nicht gibt oder die abgeschaltet sind.
-    Staatselemente ganz ohne Wirkung stehen als **Verdacht** da, denn die Wirkung kann in einem Event oder einer Technologie stecken. Dabei steht, ob es einen Tooltip gibt und ob das Grundspiel eine Wirkung hat.
+    Staatselemente ganz ohne Wirkung stehen als **Verdacht** da, denn die Wirkung kann in einem Event oder einer Technologie stecken. Gemeldet wird das nur, wenn der Tooltip etwas verspricht und nicht alles wie im Grundspiel ist. Fragt ein Skript nur für einen Text, ein Bild oder das Verhalten der KI-Reiche danach, zählt das nicht als Wirkung. Dabei steht, ob das Grundspiel eine Wirkung hat.
     Bei Ratsposten dasselbe für Texte, Modifikatoren und Gebäude. Die Posten der Herrscher zählen mit. Posten mit Staatselement stehen bei den Staatselementen.
   - **Verweise in Texten** kommt ganz ohne KI aus. Texte zeigen oft auf andere Dinge: `['building:building_x']` auf ein Gebäude, `['concept_x']` auf einen Begriff, `$schlüssel$` auf einen anderen Text. Das Werkzeug sieht nach, ob es das Ziel gibt
     und ob es abgeschaltet ist, und nennt, was vielleicht gemeint war. Eine Zeile ist ein Ziel, auch wenn es in vielen Texten vorkommt. **sicher** sind nur Texte, die STNH selbst geschrieben oder geändert hat und die wohl jemand zu sehen bekommt.

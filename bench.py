@@ -172,6 +172,11 @@ class Run:
         self.save()
 
 
+def question() -> str:
+    """Prüfsumme der Frage an die KI. Ändert sie sich, sind ältere Läufe weiter lesbar, aber als „frühere Frage“ zu erkennen."""
+    return bc.digest([sweep.prompt(civics, bc.world([]), [], "de"), civics.IDLE, civics.NO_PROMISE])
+
+
 def before() -> dict[str, str]:
     """Fall -> Prüfsumme bis 1.102. Damals zählte auch die Lösung mit."""
     try:

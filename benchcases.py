@@ -24,7 +24,7 @@ import scanner
 import sweepbase
 
 FOLDER = Path(__file__).resolve().parent / "benchmarks" / "faelle"
-JUDGED = 2                                       # Fassung der Bewertung. Erhöhen, wenn sich ein Urteil ändern kann, dann sind ältere Läufe neu zu bewerten
+JUDGED = 3                                       # Fassung der Bewertung. Erhöhen, wenn sich ein Urteil ändern kann, dann sind ältere Läufe neu zu bewerten
 BEFORE = FOLDER.parent / "alte_pruefsummen.json"  # Fälle, wie sie bis 1.102 gezählt wurden: Aufgaben unverändert
 SMALL, MIDDLE, BIG = "klein", "mittel", "groß"
 SIZES = (SMALL, MIDDLE, BIG)

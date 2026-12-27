@@ -31,6 +31,7 @@ ONLY_AI = ("common/personalities/", "common/ai_budget/", "common/economic_plans/
 CONCEPT = re.compile(r"['\"]building:(building_\w+)")      # ['building:building_x'] verlinkt ein Gebäude im Text
 NO_BUILDING = re.compile(r"_(?:desc|tooltip|tt|effects?)$")                  # solche Verweise sind weitere Texte, keine Gebäude
 IDLE = "Wirkung: Das Skript hat keinen Modifikator und keinen Ratsposten, und kein anderes Skript fragt danach"
+NO_PROMISE = "Der Text verspricht keine Wirkung, oder alles ist wie im Grundspiel: Frage B entfällt"
 
 
 @dataclass
@@ -40,6 +41,9 @@ class World(sweepbase.World):
     vanilla: dict[str, str] = field(default_factory=dict)               # Staatselemente, die es im Grundspiel auch gibt -> englische Beschreibung dort
     buildings: dict[str, bool] = field(default_factory=dict)            # Gebäude -> abgeschaltet?
     before: set[str] = field(default_factory=set)                       # Staatselemente, die im Grundspiel etwas bewirken
+    shown: dict[str, list[str]] = field(default_factory=dict)           # Staatselement -> Dateien, die nur für eine Anzeige danach fragen
+    start: dict[str, list[str]] = field(default_factory=dict)           # Staatselement -> was das Reich damit beim Start bekommt
+    same: set[str] = field(default_factory=set)                         # Staatselemente, an denen die Mod nichts geändert hat
 
 
 def closed(body: list, gates=GATES) -> bool:
@@ -80,17 +84,87 @@ def seats_of(files: dict[str, list[str]]) -> dict[str, list[Item]]:
     return out
 
 
-def askers(files: dict[str, list[str]], known) -> dict[str, list[str]]:
-    """Staatselement -> Dateien, die danach fragen."""
+def askers(files: dict[str, list[str]], known, shown: dict[str, list[str]] | None = None) -> dict[str, list[str]]:
+    """Staatselement -> Dateien, in denen etwas davon abhängt. shown: bekommt die Dateien, in denen es nur um eine Anzeige oder das Verhalten der KI-Reiche geht."""
     out: dict[str, list[str]] = {}
     for rel, lines in files.items():
         if rel.endswith(".txt") and not rel.startswith(ONLY_AI):
-            for line in lines:
+            asked: dict[int, list[str]] = {}
+            for no, line in enumerate(lines, 1):
                 if "civic_" in line:
-                    for civic in ASKED.findall(line.split("#", 1)[0]):
-                        if civic in known and rel not in out.setdefault(civic, []):
-                            out[civic].append(rel)
+                    if hit := [c for c in ASKED.findall(line.split("#", 1)[0]) if c in known]:
+                        asked[no] = hit
+            real = sweepbase.acting(lines, set(asked)) if asked else set()
+            for no, found in asked.items():
+                for civic in found:
+                    where = out if no in real else shown
+                    if where is not None and rel not in where.setdefault(civic, []):
+                        where[civic].append(rel)
+    if shown is not None:
+        for civic in out:
+            shown.pop(civic, None)
     return out
+
+
+STARTS = re.compile(r"initiali[sz]|start_of_game|game_start|on_actions/|create_\w+_country", re.I)
+PRESET = "vorgegebenes Reich"
+GIVEN = {"set_country_flag", "set_timed_country_flag", "set_planet_flag", "give_technology", "add_research_option", "add_trait", "add_trait_no_notify", "add_modifier", "force_add_civic", "add_resource", "create_leader", "add_deposit", "add_building",
+         "create_pop_group", "create_pop", "create_ship", "create_fleet"}
+
+
+def given_at_start(files: dict[str, list[str]], known) -> dict[str, list[str]]:
+    """Staatselement -> was ein Reich damit gleich beim Start bekommt: Flaggen, Technologien, Eigenschaften und mehr."""
+    out: dict[str, list[str]] = {}
+
+    def asked(body) -> set[str]:
+        """Bedingungen, die erfüllt sein müssen, also nichts aus NOT und NOR."""
+        got = set()
+        for k, v in body:
+            if isinstance(v, list):
+                got |= asked(v) if k not in ("NOT", "NOR", "NAND") else set()
+            elif re.fullmatch(r"has_\w*civic\w*", k) and v in known:
+                got.add(v)
+        return got
+
+    def gifts(body) -> list[str]:
+        got = []
+        for k, v in body:
+            if k in GIVEN:
+                got.append(f"{k} = {v}" if isinstance(v, str) else f"{k} = {{ {short(v, (), 1)} }}")
+            elif isinstance(v, list) and k not in ("limit", "trigger", "if", "else_if", "else"):
+                got += gifts(v)
+        return got
+
+    def preset(body, made):
+        """Ein fest vorgegebenes Reich: Eigenschaften seiner Art und was es beim Anlegen bekommt."""
+        name = next((v for k, v in made if k == "name" and isinstance(v, str)), "?")
+        traits_ = [f"trait = {x}" for k, v in body if k == "create_species" and isinstance(v, list) for kk, vv in v if kk == "traits" and isinstance(vv, list) for _, x in vv if isinstance(x, str)]
+        got = traits_ + [g for k, v in made if k == "effect" and isinstance(v, list) for g in gifts(v)] + gifts([x for x in body if x[0] in GIVEN])
+        for k, v in made:
+            if k == "civics" and isinstance(v, list):
+                for _, civic in v:
+                    if isinstance(civic, str) and civic in known and got:
+                        text = f"{PRESET} {name}: " + ", ".join(list(dict.fromkeys(got))[:12])
+                        if text not in out.setdefault(civic, []):
+                            out[civic].append(text)
+
+    def walk(body, rel):
+        for k, v in body:
+            if k == "create_country" and isinstance(v, list):
+                preset(body, v)
+        for k, v in body:
+            if isinstance(v, list):
+                if who := {c for name, cond in v if name == "limit" and isinstance(cond, list) for c in asked(cond)}:
+                    for civic in who:
+                        for g in gifts([x for x in v if x[0] != "limit"]):
+                            if g not in out.setdefault(civic, []):
+                                out[civic].append(g[:160])
+                walk(v, rel)
+    for rel, lines in files.items():
+        if rel.endswith(".txt") and STARTS.search(rel) and any("civic_" in x for x in lines):
+            for _, body, *_ in parse("\n".join(lines)):
+                walk(body if isinstance(body, list) else [], rel)
+    return {k: v for k, v in out.items() if v}
 
 
 def _worked_before(root: Path, keys: set[str]) -> set[str]:
@@ -105,6 +179,12 @@ def _worked_before(root: Path, keys: set[str]) -> set[str]:
     return {k for k, c in collect(files).items() if k in keys and (acts(c) or seats.get(k) or used.get(k))}
 
 
+def unchanged(w: World, root: Path) -> set[str]:
+    """Skript und Beschreibung wie im Grundspiel."""
+    old = collect({p.relative_to(root).as_posix(): p.read_text(encoding="utf-8-sig", errors="replace").splitlines() for p in sorted((root / FOLDER).glob("*.txt"))})
+    return {k for k, c in w.items.items() if k in old and short(c.body) == short(old[k].body) and (w.text("english", k + "_desc") or "").strip() == w.vanilla.get(k, "").strip()}
+
+
 def build(ix, index, game_root: Path) -> World:
     """ix: deps.Index, index: scanner.LocIndex."""
     mod = {rel: lines for rel, lines in ix.lines.items() if rel not in ix.vanilla}
@@ -114,7 +194,9 @@ def build(ix, index, game_root: Path) -> World:
     w.seats = seats_of(ix.lines)
     w.buildings = buildings_of(ix.lines)
     w.vanilla = vanilla_texts(Path(game_root), FOLDER, "civic_")
-    w.used = askers(ix.lines, w.items)
+    w.used = askers(ix.lines, w.items, w.shown)
+    w.start = given_at_start(ix.lines, w.items)
+    w.same = unchanged(w, Path(game_root))
     w.before = _worked_before(Path(game_root), {k for k, c in w.items.items() if k in w.vanilla and idle(w, c)})
     return w
 
@@ -190,13 +272,23 @@ def check_name(w: World, c: Item) -> list[Finding]:
     return [f for f in check_text(w, c, c.key, "Der Name", True) if english or not f.cause.startswith("englisch ")]
 
 
+def promises(w: World, c: Item) -> bool:
+    """Verspricht ein Tooltip überhaupt etwas, und hat die Mod hier etwas geändert? Sonst fehlt auch keine Wirkung."""
+    return c.key not in w.same and any(said(w, lang, t) for t in tooltips(c) for lang in ("english", "german"))
+
+
+def given(w: World, c: Item) -> bool:
+    """Bekommt ein vorgegebenes Reich beim Start genau die Eigenschaft, die der Tooltip nennt?"""
+    tips = " ".join(said(w, "english", t) for t in tooltips(c)).lower()
+    return any((name := said(w, "english", t).lower()) and name in tips for x in w.start.get(c.key, ()) for t in re.findall(r"\btrait = (\w+)", x))
+
+
 def _no_effect(w: World, c: Item) -> Finding:
     """Nur ein Verdacht. Ursache ist der Schlüssel wie bei den Funden der KI (Frage B), so bleibt es eine Zeile."""
-    tip = bool(tooltips(c))
     game = ("Im Grundspiel hat es eine", "It has one in the base game") if c.key in w.before else ("Im Grundspiel ist auch keine zu finden", "None in the base game either") if c.key in w.vanilla else ("Im Grundspiel gibt es das Staatselement nicht", "The civic is not in the base game")
-    return Finding(WIRKUNG, c.key, c.key, ("Ein Tooltip ist da, aber keine Wirkung zu finden. " if tip else "Keine Wirkung zu finden, auch kein Tooltip. ") + game[0]
+    return Finding(WIRKUNG, c.key, c.key, "Ein Tooltip ist da, aber keine Wirkung zu finden. " + game[0]
                    + ". Geprüft: kein Modifikator, kein Ratsposten, und kein Skript fragt danach, außer für Namen und das Verhalten der KI-Reiche. Die Wirkung kann trotzdem an anderer Stelle stecken, zum Beispiel in einem Event oder einer Technologie",
-                   ("has a tooltip but no effect was found" if tip else "no effect and no tooltip was found") + f". {game[1]}. No modifier, no council position, and no script checks for it. The effect may still be elsewhere, e.g. in an event or a technology", level=MAYBE)
+                   f"has a tooltip but no effect was found. {game[1]}. No modifier, no council position, and no script checks for it. The effect may still be elsewhere, e.g. in an event or a technology", level=MAYBE)
 
 
 def sure(w: World) -> list[Finding]:
@@ -221,7 +313,7 @@ def sure(w: World) -> list[Finding]:
             note, english = wrong_building(w, ref)
             if note:
                 out.append(Finding(GEBAEUDE, c.key, f"gebäude {ref}", note, english))
-        if idle(w, c):
+        if idle(w, c) and promises(w, c) and not given(w, c):
             out.append(_no_effect(w, c))
     seen: set[tuple] = set()                                 # derselbe Modifikator im Staatselement und im Ratsposten
     return [f for f in out if (f.key, f.cause) not in seen and not seen.add((f.key, f.cause))]
@@ -234,7 +326,7 @@ def sure(w: World) -> list[Finding]:
 # Kennbuchstabe -> (Art in der Tabelle, Frage, Titel im Bericht)
 CHECKS = {
     "A": ("Text und Wirkung", "Widerspricht der Text (Name, Beschreibung, Tooltip) der Wirkung im Skript oder im Ratsposten? Zum Beispiel anderer Rohstoff, anderes Vorzeichen, andere Zahl.", "text does not match the effect"),
-    "B": ("Keine Wirkung", "Steht beim Eintrag, dass kein anderes Skript danach fragt und das eigene nichts bewirkt, obwohl der Text eine Wirkung verspricht?", "no effect found"),
+    "B": ("Keine Wirkung", "Steht beim Eintrag, dass kein anderes Skript danach fragt und das eigene nichts bewirkt, obwohl der Text eine Wirkung verspricht? Nennt der Eintrag etwas, das ein Reich beim Start bekommt, zählt das als Wirkung.", "no effect found"),
     "C": ("Aus Vanilla", "Nur bei Herkunft Grundspiel: Nennt der Text Dinge, die es in Star Trek nicht gibt, ist er also ein Überbleibsel aus dem normalen Stellaris?", "leftover from vanilla, does not fit Star Trek"),
 }
 CONTEXT = """Es geht um Staatselemente (civics) eines Sternenreichs. Sie wirken über modifier (gilt im ganzen Reich), über einen Ratsposten (Wert je Stufe des Anführers) oder über andere Skripte, die nach dem Staatselement fragen.
@@ -274,7 +366,13 @@ def tell(w: World, c: Item) -> str:
     for seat in w.seats.get(c.key, [])[:2]:
         out.append(f"Ratsposten: {said(w, 'english', seat.key) or seat.key}: " + cut(short([(k, v) for k, v in seat.body if k.endswith("modifier")]).replace("\n", " ") or "ohne Modifikator", 400))
         names = names + modifiers(seat)
-    return "\n".join(out + ([IDLE] if idle(w, c) else []) + tail(w, c, names))
+    nothing = idle(w, c)
+    out += [IDLE] if nothing else []
+    out += [NO_PROMISE] if nothing and not promises(w, c) else []
+    out += [f"Nur für eine Anzeige fragt danach: {', '.join(sorted(got)[:3])}"] if (got := w.shown.get(c.key)) else []
+    got = [x for x in w.start.get(c.key, ()) if nothing or not x.startswith(PRESET)]      # ein vorgegebenes Reich hilft nur weiter, wo sonst nichts zu finden ist
+    out += ["Beim Start bekommt das Reich damit: " + cut("; ".join(got), 600)] if got else []
+    return "\n".join(out + tail(w, c, names))
 
 
 def acts(c: Item) -> bool:
@@ -289,4 +387,4 @@ def idle(w: World, c: Item) -> bool:
 
 def excused(w: World, c: Item, letter: str) -> bool:
     """Behauptungen, die sich nachrechnen lassen und nicht stimmen."""
-    return letter == "B" and not idle(w, c) or letter == "C" and c.key not in w.vanilla
+    return letter == "B" and not (idle(w, c) and promises(w, c)) or letter == "C" and c.key not in w.vanilla

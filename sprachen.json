@@ -8574,5 +8574,17 @@
  "Liest einmal still die öffentliche Seite des Berichte-Repos. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.": {
   "en": "Quietly reads the public page of the reports repo once. The “🔄 Compare” button then shows a number.",
   "fi": "Lukee kerran hiljaa raporttirepon julkisen sivun. Painikkeessa ”🔄 Vertaa” näkyy sitten luku."
+ },
+ "wie heute": {
+  "en": "as today",
+  "fi": "kuten nyt"
+ },
+ "frühere": {
+  "en": "earlier",
+  "fi": "aiempi"
+ },
+ "Achtung: Nicht alle Läufe haben der KI dieselbe Frage gestellt, siehe Spalte „Frage“.": {
+  "en": "Note: not all runs asked the AI the same question, see the “Question” column.",
+  "fi": "Huomaa: kaikki ajot eivät esittäneet tekoälylle samaa kysymystä, katso sarake ”Kysymys”."
  }
 }

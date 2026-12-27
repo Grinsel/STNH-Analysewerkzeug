@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.128.0",
+  "datum": "27.12.2026",
+  "de": [
+   "M.I.D.A.S. ist genauer: „Keine Wirkung“ meldet es nur noch, wenn der Tooltip etwas verspricht und die Mod daran etwas geändert hat. Eine Abfrage, die nur eine Anzeige steuert, zählt nicht als Wirkung, und die KI erfährt, was ein Reich beim Start bekommt."
+  ],
+  "en": [
+   "M.I.D.A.S. is more precise: it only reports “No effect” if the tooltip promises something and the mod changed it. A check that only controls a display does not count as an effect, and the AI is told what an empire gets at the start."
+  ],
+  "fi": [
+   "M.I.D.A.S. on tarkempi: se ilmoittaa ”Ei vaikutusta” vain, jos työkaluvihje lupaa jotain ja modi on muuttanut sitä. Ehto, joka ohjaa vain näyttöä, ei ole vaikutus, ja tekoäly saa tietää, mitä imperiumi saa alussa."
+  ]
+ },
+ {
   "version": "1.127.0",
   "datum": "27.12.2026",
   "de": [

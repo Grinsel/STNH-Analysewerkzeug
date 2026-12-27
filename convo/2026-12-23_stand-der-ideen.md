@@ -17,7 +17,6 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G134 | M.I.D.A.S. genauer machen | beauftragt |
 | G135 | Regeln für die lokale KI an gelösten Fällen messen | beauftragt |
 | G136 | Stellaris-Fassungen vergleichen, Teil 1 | beauftragt |
 | G110 | Aus dem Werkzeug ins Berichte-Repo melden | beauftragt |
@@ -212,6 +211,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G129 | „Über A.R.G.U.S.“: Punkte in allen Namen, Icon für S.P.O.C.K. | 1.125.1 |
 | G126 | Sicherheit gründlich geprüft, Wächter in den Tests, `SICHERHEIT.md` | 1.126.0 |
 | G124 | Mit dem Berichte-Repo abgleichen, Teil 1: nur lesen (Teil 2 folgt mit G110) | 1.127.0 |
+| G134 | M.I.D.A.S. genauer: Wirkung statt Abfrage, Start des Reichs, nur fragen, wo etwas versprochen wird | 1.128.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -116,6 +116,30 @@ def parse(text: str) -> list[tuple[str, object, int, int]]:
     return top
 
 
+# Darin steht nur, was der Spieler zu sehen bekommt oder wie sich die KI-Reiche verhalten. Wer hier nach etwas fragt, bewirkt nichts
+DISPLAY = {"desc", "title", "triggered_desc", "triggered_name", "conditional_tooltip", "tooltip", "text", "localization_key", "picture", "picture_event_data", "icon", "portrait", "room", "show_sound", "custom_gui",
+           "ai_weight", "ai_chance", "ai_will_do", "ai_allow", "ai_priority", "random_weight", "ai_playable"}
+BRACES = re.compile(r'"[^"]*"|([\w.:@|-]+)\s*(?:=|[<>]=?)\s*\{|([{}])')
+
+
+def acting(lines: list[str], wanted: set[int]) -> set[int]:
+    """Welche dieser Zeilen (ab 1) stehen an einer Stelle, an der wirklich etwas passiert? Wo nur eine Anzeige davon abhängt, zählt es nicht."""
+    out, stack, hidden, last = set(), [], 0, max(wanted, default=0)
+    for no, line in enumerate(lines[:last], 1):
+        for m in BRACES.finditer(line.split("#", 1)[0]):
+            if m[1] is not None or m[2] == "{":
+                show = (m[1] or "").lower() in DISPLAY
+                stack.append(show)
+                hidden += show
+                if show and no in wanted:                    # „desc = { trigger = { has_civic = x } … }“ in einer Zeile
+                    wanted = wanted - {no}
+            elif m[2] == "}" and stack:
+                hidden -= stack.pop()
+        if no in wanted and not hidden:
+            out.add(no)
+    return out
+
+
 def variables(files: dict[str, list[str]]) -> dict[str, str]:
     """@name -> Wert, wie in common/scripted_variables festgelegt."""
     out = {}

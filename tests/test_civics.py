@@ -15,6 +15,7 @@ import costs  # noqa: E402
 import gui  # noqa: E402
 import scanner  # noqa: E402
 import sweep  # noqa: E402
+import sweepbase  # noqa: E402
 import traits  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -24,9 +25,9 @@ MOD = """
 civic_merchant_guilds = { description = "civic_tooltip_guilds" potential = { ethics = { NOT = { value = a } } } random_weight = { base = 2 } }
 civic_bureaucracy = { modifier = { planet_administrators_upkeep_mult = -0.2 envoys_add = 1 potential = { years = 5 } } }
 civic_own_tooltip = { modifier = { planet_administrators_upkeep_mult = -0.2 } custom_tooltip = guild_tip }
-civic_cult = { modifier = { } }
+civic_cult = { modifier = { } description = guild_tip }
 civic_asked = { }
-civic_only_named = { }
+civic_only_named = { description = guild_tip }
 civic_off = { potential = { always = no } }
 civic_off_too = { possible = { always = no } modifier = { a = 1 } }
 civic_deep = { potential = { OR = { always = no a = yes } } modifier = { a = 1 } }
@@ -77,7 +78,6 @@ class WithoutAi(unittest.TestCase):
         self.assertEqual(set(got), {"civic_cult", "civic_only_named"})                        # abgefragt, mit Ratsposten oder Modifikator: nicht dabei
         self.assertIn("Im Grundspiel ist auch keine zu finden", got["civic_cult"])
         self.assertIn("Im Grundspiel gibt es das Staatselement nicht", got["civic_only_named"])
-        self.assertIn("auch kein Tooltip", got["civic_cult"])
         self.assertIn("an anderer Stelle", got["civic_cult"])
         self.assertTrue(all(f.level == (sweep.MAYBE if f.kind == civics.WIRKUNG else sweep.SURE) for f in civics.sure(self.w)))
         for sub, text in (("events", "has_valid_civic = civic_cult"), ("common/governments/councilors", "councilor_x = { civic = civic_cult }")):
@@ -86,12 +86,55 @@ class WithoutAi(unittest.TestCase):
                 (Path(tmp) / sub / "v.txt").write_text(text, encoding="utf-8")
                 self.w = world(Path(tmp))
                 self.assertIn("Im Grundspiel hat es eine", self.idle()["civic_cult"])
-        self.w.items["civic_cult"].body.append(("description", "guild_tip"))
         self.assertIn("Ein Tooltip ist da", self.idle()["civic_cult"])
+
+    def test_nothing_promised_nothing_missing(self):
+        c = self.w.items["civic_cult"]
+        self.assertFalse(civics.excused(self.w, c, "B"))
+        c.body = [("modifier", [])]                                                           # kein Tooltip
+        self.assertEqual(set(self.idle()), {"civic_only_named"})
+        self.assertIn(civics.NO_PROMISE, civics.tell(self.w, c))
+        self.assertTrue(civics.excused(self.w, c, "B"))
+        c = self.w.items["civic_only_named"]
+        self.w.same.add(c.key)                                                                # alles wie im Grundspiel
+        self.assertEqual((self.idle(), civics.excused(self.w, c, "B")), ({}, True))
+
+    def test_only_shown_is_no_effect(self):
+        lines = """a = { limit = { has_civic = civic_x } }
+desc = { trigger = { has_civic = civic_x } text = y }
+b = { ai_weight = { modifier = { has_civic = civic_x } } }
+option = {
+    trigger = { has_civic = civic_x }
+    custom_tooltip = { fail_text = t has_civic = civic_x }
+    conditional_tooltip = {
+        trigger = { has_civic = civic_x } # }
+    }
+    name = "}"
+    allow = { has_civic = civic_x }
+}""".splitlines()
+        self.assertEqual(sweepbase.acting(lines, {1, 2, 3, 5, 6, 8, 11}), {1, 5, 6, 11})
+        shown = {}
+        self.assertEqual(civics.askers({"events/a.txt": lines, "events/b.txt": lines[1:3]}, {"civic_x"}, shown), {"civic_x": ["events/a.txt"]})
+        self.assertEqual(shown, {})
+        self.assertEqual((civics.askers({"events/b.txt": lines[1:3]}, {"civic_x"}, shown), shown), ({}, {"civic_x": ["events/b.txt"]}))
+
+    def test_what_a_country_gets_at_the_start(self):
+        start = """x = { if = { limit = { has_civic = civic_a NOT = { has_civic = civic_b } } set_country_flag = rich give_technology = { tech = t1 } } }"""
+        preset = """home = { planet = { init_effect = { create_species = { name = T traits = { trait = trait_tough } }
+            create_country = { name = Talos civics = { civic = civic_c } effect = { set_country_flag = old } } } } }"""
+        got = civics.given_at_start({"common/scripted_effects/01_start_of_game_effects.txt": [start], "common/solar_system_initializers/x_initialisers.txt": preset.splitlines(), "events/e.txt": [start]}, {"civic_a", "civic_b", "civic_c"})
+        self.assertEqual(got, {"civic_a": ["set_country_flag = rich", "give_technology = { tech = t1 }"], "civic_c": ["vorgegebenes Reich Talos: trait = trait_tough, set_country_flag = old"]})
+        c = self.w.items["civic_only_named"]
+        self.w.start[c.key] = got["civic_c"]
+        self.assertIn("trait_tough", civics.tell(self.w, c))
+        self.assertIn(c.key, self.idle())                                                     # irgendetwas beim Start genügt nicht
+        for lang in ("english", "german"):
+            self.w.texts[lang]["trait_tough"] = scanner.LocEntry("trait_tough", "Tip", "l.yml", 1, "mod")
+        self.assertNotIn(c.key, self.idle())                                                  # der Tooltip nennt genau diese Eigenschaft
 
     def test_every_note_is_translated(self):
         for before in (set(), {"civic_cult"}):
-            for tip in ([], [("description", "guild_tip")]):
+            for tip in ([("description", "guild_tip")],):
                 self.w.before = before
                 for key in ("civic_cult", "civic_only_named"):
                     c = self.w.items[key]
