@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.131.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu im Bugreport: „🌐 Ins Berichte-Repo melden …“. Einmal mit einem Code bei GitHub anmelden, die Vorschau ansehen, absenden. Danach steht der Link im Fall. Der Weg nach Discord bleibt."
+  ],
+  "en": [
+   "New in the bug report: “🌐 Report to the reports repo …”. Sign in to GitHub once with a code, check the preview, send. The link is then in the case. The way to Discord stays."
+  ],
+  "fi": [
+   "Uutta virheraportissa: ”🌐 Ilmoita raporttirepoon …”. Kirjaudu kerran GitHubiin koodilla, katso esikatselu, lähetä. Sen jälkeen linkki on tapauksessa. Tie Discordiin säilyy."
+  ]
+ },
+ {
   "version": "1.130.0",
   "datum": "27.12.2026",
   "de": [

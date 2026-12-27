@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1. Sicherheit (G126) ist 1.126.0. Abgleich (G124, Teil 1) ist 1.127.0. M.I.D.A.S. (G134) ist 1.128.0. Regeln messen (G135) ist 1.129.0. Stellaris-Fassungen (G136, Teil 1) sind 1.130.0.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1. Sicherheit (G126) ist 1.126.0. Abgleich (G124, Teil 1) ist 1.127.0. M.I.D.A.S. (G134) ist 1.128.0. Regeln messen (G135) ist 1.129.0. Stellaris-Fassungen (G136, Teil 1) sind 1.130.0. Melden (G110) ist 1.131.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -384,3 +384,14 @@ An einem echten Stellaris v4.6.2 ausprobiert: Sichern dauert dort rund eine Seku
 - Verglichen wird wie in „Mod-Versionen“ nach Definitionen. Was nur in eine andere Datei umgezogen ist, gilt nicht als weggefallen, und ein Name in einem Kommentar zählt nicht als benutzt.
 - Ein echtes Update konnte ich nicht vergleichen, nur ein nachgestelltes. Mit der installierten Mod dauerte das rund zwölf Sekunden.
 - Im Entwurf stehen Namen, Pfade und der Bezug zur Mod, nie der Code des Spiels.
+
+**G110 · Ins Berichte-Repo melden, 1.131.0**
+
+- **Noch nie wirklich gelaufen.** Angemeldet und gemeldet wurde nur mit nachgestellten Antworten, wie du es wolltest. Den ersten echten Bericht schickst du.
+- **Schlägt das Anmelden fehl,** sagt das Werkzeug, woran es liegt: „Device Flow“ aus, App nicht installiert, Recht „Issues“ fehlt, Code abgelaufen.
+- Ein „Client secret“ braucht es nirgends. Läuft der Zugang ab, erneuert ihn das Werkzeug damit, was GitHub ihm bei der Anmeldung gegeben hat.
+- **Der Text** hat dieselben Überschriften wie das Formular. Steht in einem Feld selbst eine Überschrift, „Status: …“ oder ein @Name, wird das entschärft. Sonst könnte ein Bericht das Repo etwas tun lassen oder jemanden benachrichtigen.
+- **Stand der Lösung** steht als erster Satz unter „Suggested fix“: „Tested in a local patch mod.“ oder „Not tested in-game.“
+- **Anhänge** wie besprochen: Danach öffnen sich der Bericht und der Ordner. Im Formular gibt es das Feld nach dem Absenden nicht mehr, darum gehören sie in einen Kommentar.
+- Kommt keine Antwort, sagt das Werkzeug, dass es vielleicht trotzdem angekommen ist, und fragt vor einem zweiten Versuch.
+- Gibt es schon einen Beitrag in Discord, steht sein Link im Bericht. Der Abgleich erkennt den Fall dann von selbst.

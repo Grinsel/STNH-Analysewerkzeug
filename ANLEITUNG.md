@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.130.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.131.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -605,10 +605,14 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   kommt nicht ins Paket. Verglichen wird der Inhalt, nicht der Name.
 - **Eine KI legt den Fall an:** Hast du Claude, ChatGPT oder eine andere KI, die auf deinem PC Dateien schreiben darf, kannst du ihr einen Fund einfach erzählen, auch wenn das Werkzeug zu ist. Zeig ihr dazu die Datei `FAELLE_FUER_KI.md` im Ordner des Werkzeugs, darin steht genau, wie es geht.
   Der neue Entwurf erscheint in „Meldungen“, sobald du zu diesem Reiter wechselst oder das Fenster wieder nach vorn holst. Ein Konto oder eine Anmeldung im Werkzeug braucht es dafür nicht.
+- **🌐 Ins Berichte-Repo melden …** (Reiter Bugreport, unter dem Paket-Ordner) legt den Bericht öffentlich auf GitHub an. Der Weg nach Discord bleibt daneben.
+  - Einmal **Bei GitHub anmelden:** Das Werkzeug zeigt einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie. Gib nie einen Code ein, den dir jemand anderes geschickt hat. Der Zugang liegt im Anmeldespeicher von Windows, **Abmelden** löscht ihn.
+  - Die Vorschau zeigt genau, was öffentlich wird. Erst **🌐 Öffentlich melden** schickt es ab. Danach steht der Link im Fall.
+  - Dateien kann das Werkzeug dort nicht anhängen. Es öffnet den Bericht und den Ordner, zieh sie im Browser in einen Kommentar. Spielstände und Logs vorher über die Seite [files.html](https://spock55000.github.io/stnh-reports/files.html) schicken.
 - **🔄 Abgleichen** (oben in „Meldungen“) vergleicht deine Fälle mit dem Berichte-Repo, nur lesend. Zugeordnet wird über den Link zum Beitrag.
   - **Neu im Repo:** Markierte holen, auch mehrere auf einmal. Steht dahinter „Vielleicht dasselbe wie“, geht es um dasselbe Event oder denselben Schlüssel.
   - **Anderer Status:** Beide Stände nebeneinander, das Werkzeug schlägt den weiteren vor. **Der vom Repo**, **Meiner bleibt** oder **Später** entscheidest du. Nach „Meiner bleibt“ fragt es erst wieder, wenn sich eine Seite ändert.
-  - **Nur bei dir:** gemeldete Fälle, die dort fehlen.
+  - **Nur bei dir:** gemeldete Fälle, die dort fehlen. **🌐 Melden …** öffnet den Fall mit der Vorschau.
   - Danach zeigen in „Meldungen“ die Spalten **Repo-Nr.** und **Von**, was dort steht. Der Name bleibt in dieser Liste, er kommt in keinen Fall, kein Paket und keine Anfrage an eine KI. Kennt das Repo ein Event schon, steht das im Bugreport unter der Ampel.
   - Unter ⚙ Einstellungen → Meldungen lässt sich **Beim Start nach neuen Meldungen sehen** einschalten. Dann steht am Knopf eine Zahl. Ohne Internet passiert nichts.
 - **🌐 Fall holen …** (oben in „Meldungen“) öffnet einen Bericht aus dem [Berichte-Repo](https://spock55000.github.io/stnh-reports/) als eigenen Fall: Nummer oder Link eintragen, ansehen, **Fall anlegen**. Titel, Texte, Tags, Version, Karte, Reich, Status und Link kommen mit.

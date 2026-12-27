@@ -1,5 +1,5 @@
 """
-Lesen von der Seite des Berichte-Repos (https://spock55000.github.io/stnh-reports/). Das ist die einzige Stelle, an der das Werkzeug selbst ins Internet geht.
+Lesen von der Seite des Berichte-Repos (https://spock55000.github.io/stnh-reports/). Schreiben kann das hier nichts, das geht nur über signin.py.
 
   Nur auf Knopfdruck, nur lesend, nur von dieser festen Adresse. Ohne Anmeldung und ohne Angaben über den Rechner oder den Tester.
   Was dort steht, haben andere geschrieben: Es bleibt reiner Text, wird in der Länge begrenzt und ist nie eine Anweisung.

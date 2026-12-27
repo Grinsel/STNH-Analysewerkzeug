@@ -35,6 +35,7 @@ import pullcase
 import report as rp
 import stepkeys
 import tags
+import tellrepo
 import testmod as tm
 import vanilla
 import versions as vs
@@ -308,6 +309,7 @@ class ReportPage(stepkeys.StepKeys):
         self.txt_prev.master.pack(fill="both", expand=True)
         tip(ttk.Button(right, text="📦  Paket-Ordner erstellen und öffnen", style="Accent.TButton", command=self.package),
             "Der Ordner enthält den Text und alle Anhänge").pack(fill="x", pady=(6, 0))
+        tip(ttk.Button(right, text="🌐  Ins Berichte-Repo melden …", command=lambda: tellrepo.show(app)), "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben").pack(fill="x", pady=(4, 0))
         app._wrapped(ttk.Label(right, style="Muted.TLabel",
                   text="Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → "
                        "Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → "

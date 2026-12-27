@@ -47,6 +47,8 @@ PLACES = {
     "pages.ReportPage.show_post": (START, "nur Adressen, die DISCORD_LINK oder REPORT_LINK ganz erfüllen"),
     "pages.ReportPage._open": (START, "öffnet den eigenen Paket-Ordner"),
     "pages.TestmodPage._open": (START, "Datei der Testmod, aber nur Text und Bilder (guard.is_text), sonst ihr Ordner"),
+    "tellrepo.Window.__init__": (START, "feste Seite von GitHub zum Eingeben des Codes"),
+    "tellrepo.Window._sent": (START, "der eben angelegte Bericht, feste Adresse mit einer Zahl"),
     # Netz
     "bench.ask_json": (NET, "Ollama, Adresse aus den eigenen Einstellungen"),
     "gui.ollama_models": (NET, "Ollama"),
@@ -60,6 +62,8 @@ PLACES = {
     "online.read": (NET, "liest von der Seite des Berichte-Repos, nur auf Klick, begrenzt"),
     "pullcase._OnlyGithub": (NET, "lässt keine Weiterleitung auf eine fremde Seite zu"),
     "pullcase.measure": (NET, "fragt die Größe eines Anhangs bei GitHub, Adressen vorher geprüft (pullcase.SAFE)"),
+    "signin._Never": (NET, "folgt keiner Weiterleitung, sonst ginge der Zugang mit"),
+    "signin.send": (NET, "Anmeldung bei GitHub und Anfragen an dieses eine Repo, nur auf Klick (signin.Account.ask prüft die Adresse)"),
     # Löschen und Verschieben
     "activity.Log._write": (GONE, "alte eigene Protokolle in debug/_laeufe"),
     "bench.Run.save": (GONE, "ersetzt das eigene Ergebnis, erst vollständig geschrieben"),

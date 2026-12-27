@@ -241,6 +241,8 @@ class Window(tk.Toplevel):
         bar.pack(side="bottom", fill="x", pady=(8, 0))
         self.btn_open = ttk.Button(bar, text="Fall öffnen", command=self.open_case, state="disabled")
         self.btn_open.pack(side="left")
+        self.btn_tell = ttk.Button(bar, text="🌐 Melden …", command=self.tell, state="disabled")
+        self.btn_tell.pack(side="left", padx=6)
         self.lbl_rest = app._wrapped(ttk.Label(bar, style="Muted.TLabel"))
         self.lbl_rest.pack(side="left", fill="x", expand=True, padx=8)
         self.only = app._tree(self.pages[2], (("title", "Titel", 380, True), ("status", "Status", 165, False), ("day", "Angelegt", 95, False), ("like", "Vielleicht dasselbe wie", 300, True)), name="repo-only", picks=("status",), count=True)
@@ -316,7 +318,8 @@ class Window(tk.Toplevel):
         self.btn_theirs.configure(style="Accent.TButton" if want == {THEIRS} else "TButton")
         self.btn_mine.configure(style="Accent.TButton" if want == {MINE} else "TButton")
         self.btn_post.configure(state=on(len(sel) == 1))
-        self.btn_open.configure(state=on(len(self.only.selection()) == 1 and not busy))
+        for b in (self.btn_open, self.btn_tell):
+            b.configure(state=on(len(self.only.selection()) == 1 and not busy))
 
     def chosen(self) -> list[Differs]:
         marked = set(self.differs.selection())
@@ -397,6 +400,14 @@ class Window(tk.Toplevel):
         if c and not self.app._busy:
             self.app.open_case_file(c.file)
             self.app.lift()
+            return True
+        return False
+
+    def tell(self):
+        """Fall öffnen und die Vorschau zeigen. Gemeldet wird erst dort."""
+        import tellrepo
+        if self.open_case():
+            tellrepo.show(self.app)
 
 
 def _changed(f: Path) -> str:

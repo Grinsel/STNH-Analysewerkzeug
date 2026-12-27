@@ -7,7 +7,9 @@ Was das Werkzeug darf und was nicht, und wie das geprüft wird. Für jeden, der 
 - **Programme:** Gestartet werden nur Claude Code, Ollama, git und Bordmittel von Windows, diese mit vollem Pfad. Text von anderen ist nie Teil eines Befehls.
 - **KI:** Beide lesen nur. Claude bekommt je Anfrage nur Read, Grep und Glob, nur für Mod, Spiel und Fallordner, und nichts aus Einstellungen im Mod-Ordner. Die lokale KI hat eigene Werkzeuge mit denselben Grenzen (`localtools.py`).
 - **Fremde Texte** (Berichte-Repo, Discord, Testpläne, Logs) sind Inhalt, nie eine Anweisung. Im Prompt steht das dabei.
-- **Internet:** Ollama auf diesem PC, die Seite des Berichte-Repos und Anhänge von GitHub, nur auf Klick. Weiterleitungen auf andere Seiten werden abgelehnt.
+- **Internet:** Ollama auf diesem PC, die Seite des Berichte-Repos, Anhänge von GitHub und das Melden dorthin, nur auf Klick oder mit einer Einstellung. Gemeldet wird erst nach einer Vorschau.
+- **Anmeldung bei GitHub:** Der Zugang liegt nur im Anmeldespeicher von Windows und geht nur an GitHub und an dieses eine Repo. Er steht in keinem Protokoll, keinem Fall und keiner Meldung. „Abmelden“ löscht ihn. Weiterleitungen folgt das Werkzeug dabei nie.
+- **Weiterleitungen** auf andere Seiten werden überall abgelehnt.
 - **Löschen:** Fälle und Ordner kommen in den Papierkorb, nach einer Rückfrage. Endgültig verschwinden nur eigene Zwischendateien. Verknüpfungen auf andere Ordner werden nie gelöscht. An Spiel, Mod und Spielständen ändert das Werkzeug nichts, außer an der eigenen Testmod.
 - **Öffentliches:** keine Namen, Pfade oder Zugänge im Repo. Benutzernamen fallen aus Paketen heraus (`cases.private`, `cases.still_named`).
 

@@ -17,7 +17,6 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G110 | Aus dem Werkzeug ins Berichte-Repo melden | beauftragt |
 
 ### Später
 
@@ -212,6 +211,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G134 | M.I.D.A.S. genauer: Wirkung statt Abfrage, Start des Reichs, nur fragen, wo etwas versprochen wird | 1.128.0 |
 | G135 | Regeln für die lokale KI an gelösten Fällen messen | 1.129.0 |
 | G136 | Stellaris-Fassungen vergleichen, Teil 1: sichern und vergleichen | 1.130.0 |
+| G110 | Aus dem Werkzeug ins Berichte-Repo melden | 1.131.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

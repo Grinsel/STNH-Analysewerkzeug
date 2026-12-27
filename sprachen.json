@@ -8838,5 +8838,193 @@
  "Sehe nach, ob die Mod Weggefallenes noch benutzt …": {
   "en": "Checking whether the mod still uses removed things …",
   "fi": "Tarkistetaan, käyttääkö modi yhä poistettuja …"
+ },
+ "🌐  Ins Berichte-Repo melden …": {
+  "en": "🌐  Report to the reports repo …",
+  "fi": "🌐  Ilmoita raporttirepoon …"
+ },
+ "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben": {
+  "en": "Public on GitHub, with a preview first. The way to Discord stays as it is",
+  "fi": "Julkisesti GitHubissa, ensin esikatselu. Tie Discordiin säilyy ennallaan"
+ },
+ "Ins Berichte-Repo melden": {
+  "en": "Report to the reports repo",
+  "fi": "Ilmoita raporttirepoon"
+ },
+ "🌐 Melden …": {
+  "en": "🌐 Report …",
+  "fi": "🌐 Ilmoita …"
+ },
+ "Genau das wird öffentlich, für jeden im Internet und unter deinem GitHub-Namen:": {
+  "en": "Exactly this becomes public, for everyone on the internet and under your GitHub name:",
+  "fi": "Juuri tämä tulee julkiseksi, kaikille internetissä ja GitHub-nimelläsi:"
+ },
+ "Diesen Code im Browser eingeben:": {
+  "en": "Enter this code in the browser:",
+  "fi": "Syötä tämä koodi selaimessa:"
+ },
+ "Gib nie einen Code ein, den du von jemand anderem bekommen hast. Dieser hier gilt nur für dieses Fenster.": {
+  "en": "Never enter a code someone else gave you. This one is only for this window.",
+  "fi": "Älä koskaan syötä koodia, jonka joku muu antoi sinulle. Tämä koskee vain tätä ikkunaa."
+ },
+ "🌐 Öffentlich melden": {
+  "en": "🌐 Report publicly",
+  "fi": "🌐 Ilmoita julkisesti"
+ },
+ "Dafür fehlt noch: {}.": {
+  "en": "Still missing: {}.",
+  "fi": "Vielä puuttuu: {}."
+ },
+ "⚠ Ein Teil ist noch deutsch. Das Repo ist englisch, „🌐 Felder ins Englische“ übersetzt.": {
+  "en": "⚠ Part of it is still German. The repo is in English; “🌐 Fields to English” translates.",
+  "fi": "⚠ Osa on vielä saksaksi. Repo on englanninkielinen, ”🌐 Kentät englanniksi” kääntää."
+ },
+ "⚠ Dein Benutzername kommt im Text vor. Bitte nachsehen, es kann auch ein gewöhnliches Wort sein.": {
+  "en": "⚠ Your user name appears in the text. Please check, it may also be an ordinary word.",
+  "fi": "⚠ Käyttäjänimesi esiintyy tekstissä. Tarkista, se voi olla myös tavallinen sana."
+ },
+ "⚠ Dieser Fall steht schon im Repo: {}": {
+  "en": "⚠ This case is already in the repo: {}",
+  "fi": "⚠ Tämä tapaus on jo repossa: {}"
+ },
+ "⚠ Das gibt es dort vielleicht schon: Nr. {}, {} ({})": {
+  "en": "⚠ This may already be there: no. {}, {} ({})",
+  "fi": "⚠ Tämä saattaa jo olla siellä: nro {}, {} ({})"
+ },
+ "{} Anhänge gehen nicht von selbst mit. Danach öffnen sich der Bericht und der Ordner mit den Dateien.": {
+  "en": "{} attachments do not go along by themselves. Afterwards the report and the folder with the files open.",
+  "fi": "{} liitettä ei lähde mukaan itsestään. Sen jälkeen raportti ja tiedostokansio avautuvat."
+ },
+ "Angemeldet als {}.": {
+  "en": "Signed in as {}.",
+  "fi": "Kirjautuneena: {}."
+ },
+ "Nicht angemeldet. Das Werkzeug zeigt dir einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie.": {
+  "en": "Not signed in. The tool shows you a code that you enter at GitHub in the browser. It never sees your password.",
+  "fi": "Et ole kirjautunut. Työkalu näyttää koodin, jonka syötät GitHubissa selaimessa. Se ei koskaan näe salasanaasi."
+ },
+ "Abmelden": {
+  "en": "Sign out",
+  "fi": "Kirjaudu ulos"
+ },
+ "Bei GitHub anmelden": {
+  "en": "Sign in to GitHub",
+  "fi": "Kirjaudu GitHubiin"
+ },
+ "Abgemeldet. Der Zugang ist von diesem PC gelöscht. Bei GitHub lässt er sich unter Settings → Applications widerrufen.": {
+  "en": "Signed out. The access is deleted from this PC. At GitHub you can revoke it under Settings → Applications.",
+  "fi": "Kirjauduit ulos. Käyttöoikeus on poistettu tältä tietokoneelta. GitHubissa sen voi perua kohdassa Settings → Applications."
+ },
+ "Hole einen Code …": {
+  "en": "Getting a code …",
+  "fi": "Haetaan koodia …"
+ },
+ "Warte auf die Eingabe im Browser …": {
+  "en": "Waiting for the code to be entered in the browser …",
+  "fi": "Odotetaan koodin syöttämistä selaimessa …"
+ },
+ "Angemeldet. Der Zugang liegt im Anmeldespeicher von Windows.": {
+  "en": "Signed in. The access is kept in the Windows Credential Manager.",
+  "fi": "Kirjauduttu. Käyttöoikeus on Windowsin tunnistetietojen hallinnassa."
+ },
+ "Noch einmal melden": {
+  "en": "Report again",
+  "fi": "Ilmoita uudelleen"
+ },
+ "Dieser Fall steht schon im Repo, oder es ist unklar, ob er angekommen ist.\n\nWirklich noch einen Bericht anlegen?": {
+  "en": "This case is already in the repo, or it is unclear whether it arrived.\n\nReally create another report?",
+  "fi": "Tämä tapaus on jo repossa, tai on epäselvää, saapuiko se.\n\nLuodaanko varmasti toinen raportti?"
+ },
+ "Melde …": {
+  "en": "Reporting …",
+  "fi": "Ilmoitetaan …"
+ },
+ "Gemeldet als Nr. {}. Der Link steht im Fall.": {
+  "en": "Reported as no. {}. The link is in the case.",
+  "fi": "Ilmoitettu numerolla {}. Linkki on tapauksessa."
+ },
+ "Gemeldet als Nr. {}. Der Link steht im Fall. Zieh die Dateien aus dem Ordner im Browser in einen Kommentar. Spielstände und Logs vorher über {} schicken, das nimmt Spielernamen heraus.": {
+  "en": "Reported as no. {}. The link is in the case. Drag the files from the folder into a comment in the browser. Send saves and logs through {} first, it takes out player names.",
+  "fi": "Ilmoitettu numerolla {}. Linkki on tapauksessa. Vedä tiedostot kansiosta kommenttiin selaimessa. Käytä tallennukset ja lokit ensin sivun {} kautta, se poistaa pelaajien nimet."
+ },
+ "Bitte zuerst einen Fall öffnen oder beschreiben.": {
+  "en": "Please open or describe a case first.",
+  "fi": "Avaa tai kuvaile ensin tapaus."
+ },
+ "Anmeldung abgebrochen.": {
+  "en": "Sign-in cancelled.",
+  "fi": "Kirjautuminen peruttu."
+ },
+ "GitHub ist nicht zu erreichen. Gibt es gerade eine Verbindung ins Internet?": {
+  "en": "GitHub cannot be reached. Is there an internet connection right now?",
+  "fi": "GitHubiin ei saada yhteyttä. Onko internetyhteys käytössä?"
+ },
+ "GitHub hat nicht geantwortet. Vielleicht ist es trotzdem angekommen, bitte zuerst im Repo nachsehen.": {
+  "en": "GitHub did not answer. It may have arrived anyway; please check the repo first.",
+  "fi": "GitHub ei vastannut. Se saattoi silti saapua, tarkista ensin repo."
+ },
+ "Für diese GitHub-App ist das Anmelden mit einem Code nicht eingeschaltet („Enable Device Flow“). Das kann nur Spock ändern.": {
+  "en": "Signing in with a code is not enabled for this GitHub App (“Enable Device Flow”). Only Spock can change that.",
+  "fi": "Koodilla kirjautuminen ei ole käytössä tässä GitHub-sovelluksessa (”Enable Device Flow”). Vain Spock voi muuttaa sen."
+ },
+ "GitHub kennt diese App nicht. Stimmt die Client ID noch?": {
+  "en": "GitHub does not know this app. Is the client ID still right?",
+  "fi": "GitHub ei tunne tätä sovellusta. Onko Client ID yhä oikein?"
+ },
+ "Der Code ist abgelaufen. Bitte noch einmal anmelden.": {
+  "en": "The code has expired. Please sign in again.",
+  "fi": "Koodi on vanhentunut. Kirjaudu uudelleen."
+ },
+ "Die Anmeldung wurde im Browser abgelehnt.": {
+  "en": "The sign-in was declined in the browser.",
+  "fi": "Kirjautuminen hylättiin selaimessa."
+ },
+ "Die Anmeldung ist abgelaufen. Bitte noch einmal anmelden.": {
+  "en": "The sign-in has expired. Please sign in again.",
+  "fi": "Kirjautuminen on vanhentunut. Kirjaudu uudelleen."
+ },
+ "GitHub hat keinen Code geschickt. Bitte später noch einmal versuchen.": {
+  "en": "GitHub sent no code. Please try again later.",
+  "fi": "GitHub ei lähettänyt koodia. Yritä myöhemmin uudelleen."
+ },
+ "GitHub hat die Anmeldung nicht angenommen. Bitte noch einmal versuchen.": {
+  "en": "GitHub did not accept the sign-in. Please try again.",
+  "fi": "GitHub ei hyväksynyt kirjautumista. Yritä uudelleen."
+ },
+ "GitHub hat die Anmeldung nicht bestätigt. Bitte noch einmal versuchen.": {
+  "en": "GitHub did not confirm the sign-in. Please try again.",
+  "fi": "GitHub ei vahvistanut kirjautumista. Yritä uudelleen."
+ },
+ "Der Anmeldespeicher von Windows hat den Zugang nicht angenommen. Er gilt nur, bis du das Werkzeug schließt.": {
+  "en": "The Windows Credential Manager did not accept the access. It is only valid until you close the tool.",
+  "fi": "Windowsin tunnistetietojen hallinta ei hyväksynyt käyttöoikeutta. Se on voimassa vain, kunnes suljet työkalun."
+ },
+ "Bitte zuerst bei GitHub anmelden.": {
+  "en": "Please sign in to GitHub first.",
+  "fi": "Kirjaudu ensin GitHubiin."
+ },
+ "GitHub erlaubt das nicht. Entweder hat die GitHub-App nicht das Recht „Issues: Read and write“, oder es waren gerade zu viele Anfragen.": {
+  "en": "GitHub does not allow this. Either the GitHub App lacks the permission “Issues: Read and write”, or there were too many requests just now.",
+  "fi": "GitHub ei salli tätä. Joko GitHub-sovellukselta puuttuu oikeus ”Issues: Read and write”, tai pyyntöjä oli juuri liikaa."
+ },
+ "GitHub findet das Berichte-Repo mit dieser Anmeldung nicht. Ist die GitHub-App dort installiert? Das kann nur Spock einrichten.": {
+  "en": "GitHub cannot find the reports repo with this sign-in. Is the GitHub App installed there? Only Spock can set that up.",
+  "fi": "GitHub ei löydä raporttirepoa tällä kirjautumisella. Onko GitHub-sovellus asennettu sinne? Vain Spock voi tehdä sen."
+ },
+ "Im Berichte-Repo sind Berichte gerade abgeschaltet.": {
+  "en": "Reports are currently switched off in the reports repo.",
+  "fi": "Raportit ovat juuri nyt pois käytöstä raporttirepossa."
+ },
+ "GitHub hat den Bericht nicht angenommen, vielleicht ist er zu lang.": {
+  "en": "GitHub did not accept the report, maybe it is too long.",
+  "fi": "GitHub ei hyväksynyt raporttia, ehkä se on liian pitkä."
+ },
+ "GitHub antwortet mit einem Fehler ({}). Bitte später noch einmal versuchen.": {
+  "en": "GitHub answers with an error ({}). Please try again later.",
+  "fi": "GitHub vastaa virheellä ({}). Yritä myöhemmin uudelleen."
+ },
+ "GitHub hat keine Nummer genannt. Bitte im Repo nachsehen, ob der Bericht da ist.": {
+  "en": "GitHub gave no number. Please check in the repo whether the report is there.",
+  "fi": "GitHub ei antanut numeroa. Tarkista reposta, onko raportti siellä."
  }
 }
