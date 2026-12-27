@@ -11310,5 +11310,17 @@
  "Fall aus dem Berichte-Repo angelegt und geöffnet. Anhänge, die sich nicht laden ließen: {}. Sie stehen noch am Bericht.": {
   "en": "Case from the report repo created and opened. Attachments that could not be loaded: {}. They are still at the report.",
   "fi": "Tapaus luotu raporttireposta ja avattu. Liitteitä, joita ei voitu ladata: {}. Ne ovat yhä raportissa."
+ },
+ "Neu im Repo": {
+  "en": "New in the repo",
+  "fi": "Uutta repossa"
+ },
+ "Anderer Status": {
+  "en": "Different status",
+  "fi": "Eri tila"
+ },
+ "Nur bei dir": {
+  "en": "Only yours",
+  "fi": "Vain sinulla"
  }
 }
