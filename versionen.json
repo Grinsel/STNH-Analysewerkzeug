@@ -5,17 +5,20 @@
   "de": [
    "„🔄 Abgleichen“, „Nur bei dir“: „🌐 Alle fehlenden melden …“ gibt mehrere Fälle auf einmal ins Berichte-Repo. Jeder Text ist vorher zu lesen, wo etwas auffällt, ist der Haken nicht gesetzt",
    "Es läuft der Reihe nach, mit Fortschritt und „Anhalten“. Ein Abbruch kostet nichts und ergibt keine doppelten Berichte",
-   "Gemeldete Fälle bleiben beim Öffnen genau, wie sie sind: Felder, die leer sind, füllt ein Spielstand nicht mehr nach"
+   "Gemeldete Fälle bleiben beim Öffnen genau, wie sie sind: Felder, die leer sind, füllt ein Spielstand nicht mehr nach",
+   "Behoben: Ein von Hand gesetzter Haken bei Grafikkarte und Arbeitsspeicher galt nach dem Wiederöffnen des Falls nicht mehr"
   ],
   "en": [
    "“🔄 Compare”, “Only with you”: “🌐 Report all missing …” puts several cases into the report repo at once. Every text can be read beforehand, and where something looks odd the tick is not set",
    "It runs one after the other, with progress and “Stop”. Breaking off costs nothing and creates no duplicate reports",
-   "Reported cases stay exactly as they are when opened: empty fields are no longer filled in from a save game"
+   "Reported cases stay exactly as they are when opened: empty fields are no longer filled in from a save game",
+   "Fixed: a tick set by hand for graphics card and memory no longer counted after reopening the case"
   ],
   "fi": [
    "”🔄 Vertaa”, ”Vain sinulla”: ”🌐 Ilmoita kaikki puuttuvat …” vie useita tapauksia kerralla raporttirepoon. Jokaisen tekstin voi lukea etukäteen, ja jos jokin herättää huomiota, rastia ei ole",
    "Se etenee yksi kerrallaan, edistyminen ja ”Pysäytä” näkyvissä. Keskeytys ei haittaa eikä synnytä kaksoisraportteja",
-   "Ilmoitetut tapaukset säilyvät avattaessa täsmälleen ennallaan: tallennus ei enää täytä tyhjiä kenttiä"
+   "Ilmoitetut tapaukset säilyvät avattaessa täsmälleen ennallaan: tallennus ei enää täytä tyhjiä kenttiä",
+   "Korjattu: käsin asetettu rasti näytönohjaimelle ja muistille ei enää pätenyt, kun tapaus avattiin uudelleen"
   ]
  },
  {

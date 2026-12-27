@@ -869,6 +869,7 @@ class ReportPage(stepkeys.StepKeys):
         self.keep_german({("title_en" if k == "title" else k): ("" if k == "title" else v) for k, v in german.items()} if isinstance(german, dict) else None)
         self.edition = d.get("edition", "") if d.get("edition", "") in rp.EDITIONS else ""
         self.hw_own = d["hardware"] if isinstance(d.get("hardware"), bool) else None
+        self.var_hw.set(bool(self.hw_own))                  # sonst gälte noch der Haken des vorigen Falls. Ohne eigene Wahl entscheidet gleich _hw_look
         self._hw_filled = fixed or any(d.get("vars", {}).get(k) for k in ("gpu", "ram"))      # der PC, auf dem gespielt wurde
         self.tags = cs.tags_of(d)
         for k, v in d.get("vars", {}).items():

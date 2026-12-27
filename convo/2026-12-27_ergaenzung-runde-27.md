@@ -103,6 +103,7 @@ Runde 27 war beim Lesen dieser Ergänzung schon fertig gebaut und übernommen (#
 
 - **Trennen ging:** Der neue Weg `casereport.py` liest den Bericht aus der Falldatei, ohne den Fall zu öffnen. Der Reiter „Bugreport“ nutzt für das Zusammensetzen jetzt denselben Code. Ein Test vergleicht beide Wege an fünf verschiedenen Fällen, der Text ist gleich.
 - **Dabei gefunden:** Beim Öffnen eines gemeldeten Falls füllte der angehängte Spielstand leere Felder nach (Reich, Jahr, Spielart), auch wenn du sie geleert hattest. Der Bericht in der Oberfläche sagte dann mehr als der gemeldete. Gemeldete Fälle bleiben jetzt, wie sie sind. Bei Entwürfen füllt er weiter nach.
+- **Zweiter Fund derselben Prüfung:** Hattest du Grafikkarte und Arbeitsspeicher von Hand angehakt, galt der Haken nach dem Wiederöffnen des Falls nicht mehr, und die Angaben fehlten im Bericht. Behoben.
 - „🌐 Melden …“ öffnet bei mehreren markierten Zeilen dieselbe Liste, nur mit diesen.
 - Gesperrte Fälle und solche ohne Pflichtfeld lassen sich gar nicht anhaken, die übrigen mit Hinweis schon.
 - Vor **jedem** Bericht holt das Werkzeug die Liste von GitHub neu. Bei `Unsure` hält es an, der nächste Start sieht zuerst nach. Lehnt GitHub einen einzelnen Bericht ab, zum Beispiel weil er zu lang ist, geht es mit den anderen weiter.
