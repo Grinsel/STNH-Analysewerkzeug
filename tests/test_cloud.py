@@ -12,6 +12,7 @@ from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
+import bugsearch  # noqa: E402
 import cloud  # noqa: E402
 import costs  # noqa: E402
 import crash  # noqa: E402
@@ -96,6 +97,23 @@ class Fake:
             p = mock.patch.object(target, name, value)
             p.start()
             test.addCleanup(p.stop)
+
+
+def short(t, end):
+    """Wie text(), nur endet die Antwort zu früh."""
+    return [d | {"choices": [d["choices"][0] | ({"finish_reason": end} if "finish_reason" in d["choices"][0] else {})]} for d in text(*([t] if t else []), usage=BIG)]
+
+
+class Ending(unittest.TestCase):
+    def test_reasons(self):
+        for end, answered, want in (("stop", True, ""), ("", True, ""), ("tool_calls", True, ""), ("length", True, "abgeschnitten"), ("LENGTH", False, "Länge verbraucht"), ("content_filter", True, "Schluss fehlt"),
+                                    ("content_filter: SAFETY", False, "Filter")):
+            got = cloud.ending("Gemini", end, answered)
+            self.assertTrue(want in got if want else got == "", (end, got))
+
+    def test_a_cut_off_verdict_counts_for_nothing(self):
+        for said in ("URTEIL: BESTÄTIGT", "**URTEIL:** **WIDERLEGT**\nBEGRÜNDUNG: weil"):
+            self.assertEqual(bugsearch.parse_verdict(cloud.unclear(said)), "UNKLAR", said)
 
 
 class Talk(unittest.TestCase):
@@ -298,6 +316,22 @@ class InTheTool(AppCase):
             self.analyse("ollama", "Gemini")
         self.assertEqual((app._last_bug_analysis, app._verdict), (self.CAUSE, ""))      # die fertige Analyse bleibt
         self.assertIn("Grenze bei Gemini", app.txt_bug_de.get("1.0", "end"))
+
+    def test_an_answer_that_ends_too_early(self):
+        app = self.app
+        self.fake.answers = [self.LOOK(), short(self.CAUSE, "length")]
+        self.analyse("gemini", "lokal", on=False)
+        self.assertEqual(len(self.fake.asked), 2)                                             # von selbst wird nicht neu gefragt
+        self.assertIn("### Ursache", app._last_bug_analysis)                                  # der Text bleibt
+        self.assertIn("abgeschnitten", app.txt_bug_de.get("1.0", "end"))
+        self.assertIn("abgeschnitten", app.txt_bug_ai.get("1.0", "end"))
+        self.assertNotIn("abgeschnitten", app._answers[-1]["text"])
+        app._engines, app._abilities = (["m"], True), {}
+        with mock.patch.object(app, "_run_ollama", lambda *a: self.CAUSE), mock.patch.object(gui, "stellaris_running", lambda: False):
+            self.fake.answers = [short("URTEIL: BESTÄTIGT", "length")]
+            self.analyse("ollama", "Gemini")
+        self.assertNotEqual(app._verdict, "BESTÄTIGT")
+        self.assertNotIn("abgeschnitten, der Schluss fehlt.\n\n", app.txt_bug_de.get("1.0", "3.0"))      # das Gutachten war kurz, nicht die Analyse
 
     def test_automatic_goes_to_claude_and_never_to_gemini(self):
         app = self.app

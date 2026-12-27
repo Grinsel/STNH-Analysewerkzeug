@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -309,3 +309,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Die Tabelle steht oben unter ⚙ Einstellungen, „KI“, mit deinen Spalten und Zeilen. Der Zustand kommt aus dem, was das Werkzeug schon weiß, gefragt wird keine KI.
 - Knopf „ChatGPT: So geht es“ mit drei Schritten.
 - Der Bereich rollt jetzt, damit das Fenster nicht höher wird als bisher.
+
+### G156 Abgeschnittene Antwort (1.144.2)
+
+- `finish_reason` wird jetzt ausgewertet. Bei `length` steht der Hinweis in „KI-Analyse“, oben in der Fehleranalyse und unten in der Meldung. Der Text bleibt, neu gefragt wird nicht.
+- Ein abgeschnittenes Gutachten zählt als „unklar“, auch wenn „BESTÄTIGT“ schon dastand.
+- `content_filter` und eine leere Antwort haben eigene Sätze.
+- **Lokale KI:** Dort fehlte es ebenso, `done_reason` wird jetzt genauso behandelt. In MIDAS erscheint der Hinweis nicht, dort wird nach fehlenden Antworten ohnehin noch einmal gefragt.

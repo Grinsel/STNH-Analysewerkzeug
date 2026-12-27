@@ -10090,5 +10090,21 @@
  "kein Schlüssel": {
   "en": "no key",
   "fi": "ei avainta"
+ },
+ "Die Antwort ist abgeschnitten, der Schluss fehlt.": {
+  "en": "The answer is cut off, the end is missing.",
+  "fi": "Vastaus on katkennut, loppu puuttuu."
+ },
+ "{} hat die erlaubte Länge verbraucht, ohne eine Antwort zu schreiben. Bitte noch einmal versuchen oder ein anderes Modell wählen.": {
+  "en": "{} used up the allowed length without writing an answer. Please try again or choose another model.",
+  "fi": "{} käytti sallitun pituuden kirjoittamatta vastausta. Yritä uudelleen tai valitse toinen malli."
+ },
+ "{} hat die Antwort mittendrin gesperrt, der Schluss fehlt. Das liegt nicht an deinem Fall. Hilfreich ist oft eine andere KI.": {
+  "en": "{} blocked the answer midway, the end is missing. This is not caused by your case. Another AI often helps.",
+  "fi": "{} esti vastauksen kesken, loppu puuttuu. Se ei johdu tapauksestasi. Toinen tekoäly auttaa usein."
+ },
+ "{} hat die Antwort gesperrt, sein Filter hat etwas im Text beanstandet. Das liegt nicht an deinem Fall. Hilfreich ist oft eine andere KI.": {
+  "en": "{} blocked the answer, its filter objected to something in the text. This is not caused by your case. Another AI often helps.",
+  "fi": "{} esti vastauksen, sen suodatin ei hyväksynyt jotakin tekstissä. Se ei johdu tapauksestasi. Toinen tekoäly auttaa usein."
  }
 }

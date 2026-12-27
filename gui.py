@@ -103,7 +103,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.144.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.144.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -549,6 +549,7 @@ class App(tk.Tk):
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
         self._gaps_shown = (False, False)                                    # stehen „Kommentar übersetzen“ und „Sprachlücken“ gerade da?
+        self._ending = self._unfinished = ""                                 # siehe run_ai
         self._pasted_by = ""                                                 # von welcher KI die zuletzt eingefügte Antwort stammt
         self._answers: list[dict] = []                                       # letzte Antwort je KI, damit sie sich später vergleichen lassen (rulelab.py)
         self._sent = False                                                   # selbst dorthin gemeldet (tellrepo.py)
@@ -3151,6 +3152,8 @@ class App(tk.Tk):
                       + "\n\n" + de)
             if blind:
                 de = tr(blind) + "\n\n" + de
+            if self._unfinished:
+                de = "⚠ " + tr(self._unfinished) + "\n\n" + de
             if self._ai_note:
                 de = tr(self._ai_note) + "\n\n" + de
                 self.var_info.set(self._ai_note.splitlines()[0] + " · " + self.var_info.get())
@@ -4324,6 +4327,7 @@ class App(tk.Tk):
         vision = self.cfg.get("vision_model", "")
         same_server = self._vision_url() == self.cfg["ollama_url"].rstrip("/")
         self._usage, self._shortened = {"in": 0, "out": 0, "cached": 0, "turns": 0}, ""
+        self._ending, self._unfinished = "", ""              # endete die letzte Antwort zu früh, und gilt das für die Analyse?
         run = self._run = object()
         self._paid = self._paid | ({"claude"} if self.batch else set())      # vor einer Reihe wird nur nach Claude gefragt
         stopped = lambda: self._cancel or self._run is not run      # auch, wenn inzwischen eine neue Anfrage läuft
@@ -4339,7 +4343,7 @@ class App(tk.Tk):
             reader = None
             if ("### Ursache" in pr or "URTEIL:" in pr) and not pr.startswith(digest.MARK):
                 pr += lang.answer_note()
-            t0, u0 = time.time(), dict(self._usage)
+            t0, u0, self._ending = time.time(), dict(self._usage), ""
             used = model if eng == "ollama" else cloud.model(cloud.PROVIDERS[eng], self.cfg).id if eng in cloud.PROVIDERS else ""
             if eng == "ollama" or eng in cloud.PROVIDERS:
                 if look:
@@ -4377,6 +4381,12 @@ class App(tk.Tk):
                     self.files.tidy()
             role = ("Regelentwurf" if pr.startswith(rulelab.MARK) else "Großprüfung" if pr.startswith(sweep.MARK) else "Sprachlücken" if pr.startswith(langgaps.MARK) else "Zusammenführung" if pr.startswith(stages.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr or devtalk.WHO in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
+            if self._ending:                                 # der Text bleibt, aber es muss dabeistehen
+                self.q.put(("ai_chunk", f"\n\n({tr(self._ending)})\n"))
+            if role == "Gegenprüfung" and self._ending:
+                ans = cloud.unclear(ans)
+            elif role != "Gegenprüfung":
+                self._unfinished = self._ending if role == "Überarbeitung" else self._unfinished or self._ending
             if of_case and role in ("Analyse", "Überarbeitung"):
                 self.q.put(("for_case", (log_case, "ai_said", (self.engine_name(eng), used, ans))))
             u = self._usage
@@ -4387,6 +4397,8 @@ class App(tk.Tk):
                 meta["Modell"] = used
                 if self._shortened:
                     meta["Gekürzt"] = self._shortened
+                if self._ending:
+                    meta["Zu früh zu Ende"] = self._ending
                 if u.get("tps"):
                     meta["Token/s"] = f"{u['tps']:.0f}"
                 if reader:
@@ -4422,13 +4434,20 @@ class App(tk.Tk):
         """extra: weitere „options“ für Ollama. Lokale KI fragen. Mit reader darf sie selbst nachsehen, der Gedankengang denkender Modelle kommt nicht in die Antwort."""
         stopped = stopped or (lambda: self._cancel)
         think = ("### Ursache" in prompt or "URTEIL:" in prompt) if "thinking" in self._abilities.get(model, ()) else None
-        answer = localtools.converse(lambda messages, tools, th: self._ollama_turn(messages, model, tools, th, stopped, extra), prompt,
+        last = [""]
+
+        def ask(messages, tools, th):
+            got = self._ollama_turn(messages, model, tools, th, stopped, extra)
+            last[0] = str(got.get("end") or "")
+            return got
+        answer = localtools.converse(ask, prompt,
                                      int(self.cfg.get("ollama_num_ctx", 32768)), reader, think,
                                      lambda text: stopped() or self.q.put(("ai_chunk", text)), enough or (lambda answer: True), self._cut)
         if stopped():
             raise Cancelled()
+        self._ending = cloud.ending("Die lokale KI", last[0], bool(answer))
         if not answer and (reader or think):
-            raise NoAnswer("Das Modell hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.")
+            raise NoAnswer(self._ending or "Das Modell hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.")
         self._usage["gpu"] = self._ollama_gpu_share(model)
         return answer
 
@@ -4441,7 +4460,7 @@ class App(tk.Tk):
         def opened(sock):
             if sock is not None or self._sock is mine[0]:
                 self._sock = mine[0] = sock
-        mine = [None]
+        mine, last = [None], [""]
 
         def ask(messages, tools, _think):
             self.q.put(("info", f"{p.name} arbeitet …"))
@@ -4450,11 +4469,13 @@ class App(tk.Tk):
                 raise Cancelled()
             for k, v in (("in", got["read"]), ("out", got["wrote"]), ("cached", got["cached"]), ("turns", 1)):
                 self._usage[k] += v
+            last[0] = str(got.get("end") or "")
             return got
         answer = localtools.converse(ask, prompt, min(cloud.ROOM, cloud.model(p, self.cfg).context), reader, None, lambda text: stopped() or self.q.put(("ai_chunk", text)),
                                      enough or (lambda answer: True), lambda notes: self._cut(notes, p.name), p.name)
+        self._ending = cloud.ending(p.name, last[0], bool(answer))
         if not answer:
-            raise NoAnswer(f"{p.name} hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.")
+            raise NoAnswer(self._ending or f"{p.name} hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.")
         return answer
 
     def _cut(self, notes: list[str], who: str = ""):
@@ -4510,6 +4531,7 @@ class App(tk.Tk):
                             self.q.put(("info", "KI-Analyse läuft …"))
                         self.q.put(("ai_chunk", chunk))
                     if part.get("done"):
+                        got["end"] = part.get("done_reason") or ""
                         self._usage["in"] += part.get("prompt_eval_count", 0) or 0
                         self._usage["out"] += part.get("eval_count", 0) or 0
                         got["read"] = part.get("prompt_eval_count", 0) or 0
@@ -4632,6 +4654,8 @@ class App(tk.Tk):
         self._ai_status_extra = ""
         if self._shortened:
             extra += f" · {self._shortened}"
+        if self._unfinished and not self._apart:             # die Großprüfung fragt nach Fehlendem selbst noch einmal
+            extra += f" · ⚠ {self._unfinished}"
         if engine == "ollama":
             if u.get("tps"):
                 extra += f" · {u['tps']:.0f} Token/s"

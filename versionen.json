@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.144.2",
+  "datum": "27.12.2026",
+  "de": [
+   "Abgeschnittene Antworten: Hört Gemini oder die lokale KI mitten im Text auf, steht das jetzt dabei. Ein abgeschnittenes Gutachten zählt als „unklar“",
+   "Sperrt der Filter eines Anbieters eine Antwort, sagt das Werkzeug das verständlich"
+  ],
+  "en": [
+   "Cut-off answers: if Gemini or the local AI stops in the middle of the text, this is now stated. A cut-off review counts as “unclear”",
+   "If a provider’s filter blocks an answer, the tool says so in plain words"
+  ],
+  "fi": [
+   "Katkenneet vastaukset: jos Gemini tai paikallinen tekoäly lopettaa kesken, se kerrotaan nyt. Katkennut arvio on ”epäselvä”",
+   "Jos palveluntarjoajan suodatin estää vastauksen, työkalu kertoo sen ymmärrettävästi"
+  ]
+ },
+ {
   "version": "1.144.1",
   "datum": "27.12.2026",
   "de": [

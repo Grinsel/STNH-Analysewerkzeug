@@ -98,6 +98,9 @@ def model(p: Provider, cfg: dict) -> Model:
     return next((m for m in p.models if m.id == wish), p.models[0])
 
 
+CUT = "Die Antwort ist abgeschnitten, der Schluss fehlt."
+
+
 # --------------------------------------------------------------------------
 # Anfragen
 # --------------------------------------------------------------------------
@@ -145,6 +148,21 @@ def failure(p: Provider, code: int, raw: str, secret: str, name: str = "") -> Ex
     if code >= 500:
         return Failed(f"{p.name} ist gerade überlastet oder gestört ({code}). Bitte später noch einmal versuchen.{told}")
     return Failed(f"{p.company} hat die Anfrage nicht angenommen ({code}).{told}")
+
+
+def ending(name: str, end: str, answered: bool) -> str:
+    """Satz, wenn eine Antwort nicht von selbst zu Ende war. end: was der Anbieter oder Ollama als Grund nennt."""
+    end = end.lower()
+    if end in ("length", "max_tokens"):
+        return CUT if answered else f"{name} hat die erlaubte Länge verbraucht, ohne eine Antwort zu schreiben. Bitte noch einmal versuchen oder ein anderes Modell wählen."
+    if "content_filter" in end or end in ("safety", "prohibited_content", "recitation"):
+        return (f"{name} hat die Antwort mittendrin gesperrt, der Schluss fehlt." if answered else f"{name} hat die Antwort gesperrt, sein Filter hat etwas im Text beanstandet.") + " Das liegt nicht an deinem Fall. Hilfreich ist oft eine andere KI."
+    return ""
+
+
+def unclear(review: str) -> str:
+    """Ein abgeschnittenes Gutachten bestätigt nichts und widerlegt nichts."""
+    return re.sub(r"(URTEIL:\s*\**\s*)(?:BESTÄTIGT|TEILWEISE|WIDERLEGT)", r"\1UNKLAR", review, flags=re.I)
 
 
 class Parts:
@@ -218,6 +236,8 @@ def turn(p: Provider, secret: str, name: str, messages: list[dict], tools: list 
             size = 0
             for raw in r:
                 size += len(raw)
+                if size > MOST:
+                    got.end = "length"
                 if stopped() or size > MOST:
                     break
                 line = raw.decode("utf-8", "replace").strip()
