@@ -21,7 +21,6 @@ import flow
 import places
 import report as rp
 import tags
-from spell import _units
 from lang import tr
 from tips import tip
 
@@ -109,7 +108,7 @@ def polish(t: tk.Text) -> None:
     t.tag_configure("md_code", font=("Consolas", 10))
     t.tag_configure("md_sign", elide=True)
     for n, line in enumerate(t.get("1.0", "end-1c").split("\n"), 1):
-        at = lambda i: f"{n}.0+{_units(line[:i])}c"
+        at = lambda i: f"{n}.0+{len(line[:i])}c"
         for m in MARKED.finditer(line):
             a, b = m.span()
             if m[3]:
