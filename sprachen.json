@@ -11312,8 +11312,8 @@
   "fi": "Vain sinulla"
  },
  "{} Nachmeldungen liegen bereit. In „Meldungen“ stehen sie in der Spalte „Nachmeldung“.": {
-  "en": "{} follow-ups are ready. “Reports” shows them in the column “Follow-up”.",
-  "fi": "{} lisäilmoitusta on valmiina. ”Ilmoitukset” näyttää ne sarakkeessa ”Lisäilmoitus”."
+  "en": "{} follow-ups are ready. “Messages” shows them in the column “Follow-up”.",
+  "fi": "{} lisäilmoitusta on valmiina. ”Viestit” näyttää ne sarakkeessa ”Lisäilmoitus”."
  },
  "Nachmeldung": {
   "en": "Follow-up",

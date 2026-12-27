@@ -8,13 +8,13 @@
    "Funde, die du aus MIDAS an einen gemeldeten Fall hängst, liegen jetzt als Nachmeldung am Fall und gehen nicht mehr verloren"
   ],
   "en": [
-   "New: “➕ Follow-up …” on every reported case, in the bug report and in “Reports”. Use it to record what comes up later and pass it on to the forum or as a comment to the report repo. The report itself stays as it is",
-   "Copied is not sent: a follow-up only counts as done once you tick “is in the forum”. A new column in “Reports” shows what is still open",
+   "New: “➕ Follow-up …” on every reported case, in the bug report and in “Messages”. Use it to record what comes up later and pass it on to the forum or as a comment to the report repo. The report itself stays as it is",
+   "Copied is not sent: a follow-up only counts as done once you tick “is in the forum”. A new column in “Messages” shows what is still open",
    "Findings from MIDAS that you attach to a reported case are now kept with the case as a follow-up and no longer get lost"
   ],
   "fi": [
-   "Uutta: ”➕ Lisäilmoitus …” jokaisessa ilmoitetussa tapauksessa, vikaraportissa ja ”Ilmoituksissa”. Sillä kirjaat myöhemmin ilmenneet asiat ja välität ne foorumille tai kommenttina raporttirepoon. Itse raportti säilyy ennallaan",
-   "Kopioitu ei ole lähetetty: lisäilmoitus on valmis vasta, kun merkitset ”on foorumilla”. Uusi sarake ”Ilmoituksissa” näyttää, mikä on vielä avoinna",
+   "Uutta: ”➕ Lisäilmoitus …” jokaisessa ilmoitetussa tapauksessa, vikaraportissa ja ”Viesteissä”. Sillä kirjaat myöhemmin ilmenneet asiat ja välität ne foorumille tai kommenttina raporttirepoon. Itse raportti säilyy ennallaan",
+   "Kopioitu ei ole lähetetty: lisäilmoitus on valmis vasta, kun merkitset ”on foorumilla”. Uusi sarake ”Viesteissä” näyttää, mikä on vielä avoinna",
    "MIDAS-löydöt, jotka liität ilmoitettuun tapaukseen, säilyvät nyt tapauksessa lisäilmoituksena eivätkä enää katoa"
   ]
  },
