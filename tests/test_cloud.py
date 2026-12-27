@@ -50,8 +50,11 @@ def call(ident, name, args, no=0, sign=""):
     return {"index": no, "id": ident, "type": "function", "function": {"name": name, "arguments": args}} | ({"extra_content": {"google": {"thought_signature": sign}}} if sign else {})
 
 
-def calls(*cs):
-    return [{"choices": [{"delta": {"role": "assistant", "tool_calls": [c]}}]} for c in cs] + [{"choices": [{"delta": {}, "finish_reason": "tool_calls"}], "usage": {"prompt_tokens": 100, "completion_tokens": 5}}]
+BIG = {"prompt_tokens": 50000, "completion_tokens": 50, "total_tokens": 50050}      # ein ganzer Fall. Meldet der Anbieter viel weniger, gilt die Antwort nicht
+
+
+def calls(*cs, usage=None):
+    return [{"choices": [{"delta": {"role": "assistant", "tool_calls": [c]}}]} for c in cs] + [{"choices": [{"delta": {}, "finish_reason": "tool_calls"}], "usage": usage or {"prompt_tokens": 100, "completion_tokens": 5}}]
 
 
 class Fake:
@@ -267,11 +270,11 @@ class InTheTool(AppCase):
         self.assertFalse(app._busy)
 
     CAUSE = "### Ursache\ncommon/a.txt Zeile 1 nennt foo_bar_x\n### Lösung\nx\n### Discord (English)\nHi"
-    LOOK = staticmethod(lambda: calls(call("a", "suche", '{"text": "foo_bar_x"}', sign="S")))
+    LOOK = staticmethod(lambda: calls(call("a", "suche", '{"text": "foo_bar_x"}', sign="S"), usage=BIG))
 
     def test_analysis_with_gemini(self):
         app = self.app
-        self.fake.answers = [self.LOOK(), text(self.CAUSE)]
+        self.fake.answers = [self.LOOK(), text(self.CAUSE, usage=BIG)]
         self.analyse("gemini", "lokal", on=False)
         self.assertRegex(self.asked[0][1], r"höchstens 14 Anfragen an Gemini")      # jeder Schritt zählt
         self.assertEqual((app._last_bug_analysis, app._answers[-1]["by"], app._verdict), (self.CAUSE, "Gemini", ""))
@@ -285,7 +288,7 @@ class InTheTool(AppCase):
         app = self.app
         app._engines, app._abilities = (["m"], True), {}
         with mock.patch.object(app, "_run_ollama", lambda *a: self.CAUSE), mock.patch.object(gui, "stellaris_running", lambda: False):
-            self.fake.answers = [text("URTEIL: BESTÄTIGT")]
+            self.fake.answers = [text("URTEIL: BESTÄTIGT", usage=BIG)]
             self.analyse("ollama", "Gemini")
             self.assertEqual((len(self.asked), app._verdict, len(self.fake.asked)), (1, "BESTÄTIGT", 1))
             self.fake.answers = [(429, "voll")]
