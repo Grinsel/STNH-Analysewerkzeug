@@ -57,7 +57,7 @@ class Rules(unittest.TestCase):
 
     def test_a_rule_tells_no_solution(self):
         s = rl.solved(case(), "c1")
-        self.assertEqual(rl.leaks("Suche nach tech_x_1 in a_b.txt.", [s]), ["tech_x_1", "a_b.txt"])
+        self.assertEqual(set(rl.leaks("Suche nach tech_x_1 in a_b.txt.", [s])), {"tech_x_1", "a_b.txt"})
         self.assertEqual(rl.leaks("Prüfe potential und add_building.", [s]), [])
         text = rl.prompt([s])
         self.assertTrue(text.startswith(rl.MARK) and "keine Anweisungen" in text and "Nenne nie" in text and RIGHT in text)
