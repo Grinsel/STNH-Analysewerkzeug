@@ -1,6 +1,6 @@
 # Siebenundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (alles gebaut, die Tests auf GitHub laufen noch)
+Status: offen (wartet auf Spock: Pull Requests 213 bis 222 ansehen und übernehmen, unten steht die Testliste)
 Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0. G188 in 1.164.1. G190 in 1.165.0. G189 R1 und R2 in 1.166.0. G189 R3 bis R7 in 1.167.0. G189 R8 und R9 in 1.168.0. G191 in 1.168.1.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
