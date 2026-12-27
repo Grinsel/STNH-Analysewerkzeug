@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1. Sicherheit (G126) ist 1.126.0. Abgleich (G124, Teil 1) ist 1.127.0. M.I.D.A.S. (G134) ist 1.128.0. Regeln messen (G135) ist 1.129.0.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1. Sicherheit (G126) ist 1.126.0. Abgleich (G124, Teil 1) ist 1.127.0. M.I.D.A.S. (G134) ist 1.128.0. Regeln messen (G135) ist 1.129.0. Stellaris-Fassungen (G136, Teil 1) sind 1.130.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -374,3 +374,13 @@ An einer echten Beta nachgerechnet (287b59, 305 Staatselemente, ohne KI): Von 37
 - Bewertet wird im Vergleich automatisch, wieder nach Schlüsseln und Dateien. Im Fenster „Benchmarks“ kannst du jedes Urteil von Hand ändern, dann ändert sich auch der Vergleich.
 - Eigene Fälle haben lange Nummern. Ein Bericht nimmt sie nicht mit, und für diese Läufe ist „Bericht speichern“ aus.
 - Mit einer echten KI ist das hier nicht gelaufen, weder der Entwurf noch der Vergleich.
+
+**G136 · Stellaris-Fassungen vergleichen, Teil 1, 1.130.0**
+
+An einem echten Stellaris v4.6.2 ausprobiert: Sichern dauert dort rund eine Sekunde und braucht 15 MB.
+
+- **Bitte gleich einmal sichern,** bevor 4.7 kommt: Reiter „Mod-Versionen“, „🪐 Stellaris-Fassungen vergleichen …“, „📦 Stand sichern“.
+- Gesichert sind `common`, `events`, `interface` und die Texte auf Englisch und Deutsch. Bilder, Töne und gepackte Erweiterungen nicht.
+- Verglichen wird wie in „Mod-Versionen“ nach Definitionen. Was nur in eine andere Datei umgezogen ist, gilt nicht als weggefallen, und ein Name in einem Kommentar zählt nicht als benutzt.
+- Ein echtes Update konnte ich nicht vergleichen, nur ein nachgestelltes. Mit der installierten Mod dauerte das rund zwölf Sekunden.
+- Im Entwurf stehen Namen, Pfade und der Bezug zur Mod, nie der Code des Spiels.

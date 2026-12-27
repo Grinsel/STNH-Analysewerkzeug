@@ -99,7 +99,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.129.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.130.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -4432,6 +4432,8 @@ def main():
         app = App()
         threading.excepthook = lambda a: a.exc_value and (errors.error("", trace(a.exc_value)), app.q.put(("callback", app.show_failure)))
         app.watch(run, ended_badly)
+        if app.mode != "anfaenger":
+            app.after(6000, lambda: app._busy or app.news_page.lbl_game.cget("text") and app.var_info.set(app.news_page.lbl_game.cget("text")))
         if app.cfg.get("repo_at_start") is True:
             app.after(4000, lambda: reposync.at_start(app))
         app.mainloop()

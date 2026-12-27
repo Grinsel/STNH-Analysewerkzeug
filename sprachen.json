@@ -8742,5 +8742,101 @@
  "nein": {
   "en": "no",
   "fi": "ei"
+ },
+ "🪐 Stellaris-Fassungen vergleichen …": {
+  "en": "🪐 Compare Stellaris versions …",
+  "fi": "🪐 Vertaa Stellaris-versioita …"
+ },
+ "Was hat sich im Grundspiel geändert, und betrifft es die Mod?": {
+  "en": "What changed in the base game, and does it concern the mod?",
+  "fi": "Mikä muuttui peruspelissä, ja koskeeko se modia?"
+ },
+ "⚠ Stellaris {} ist noch nicht gesichert. Nach dem nächsten Update lässt es sich nicht mehr vergleichen.": {
+  "en": "⚠ Stellaris {} is not saved yet. After the next update it can no longer be compared.",
+  "fi": "⚠ Stellaris {} ei ole vielä tallennettu. Seuraavan päivityksen jälkeen sitä ei voi enää verrata."
+ },
+ "Stellaris-Fassungen vergleichen": {
+  "en": "Compare Stellaris versions",
+  "fi": "Vertaa Stellaris-versioita"
+ },
+ "📦 Stand sichern": {
+  "en": "📦 Save this version",
+  "fi": "📦 Tallenna tämä versio"
+ },
+ "＋ Fall aus markierten Treffern": {
+  "en": "＋ Case from selected hits",
+  "fi": "＋ Tapaus valituista osumista"
+ },
+ "Bezug zur Mod": {
+  "en": "Relation to the mod",
+  "fi": "Yhteys modiin"
+ },
+ "Überschreibt die Mod": {
+  "en": "Overridden by the mod",
+  "fi": "Modin korvaamat"
+ },
+ "Benutzt die Mod noch, im Grundspiel weggefallen": {
+  "en": "Still used by the mod, removed from the base game",
+  "fi": "Modin yhä käyttämät, peruspelistä poistetut"
+ },
+ "Übrige Änderungen": {
+  "en": "Other changes",
+  "fi": "Muut muutokset"
+ },
+ "⚠ {} ist noch nicht gesichert. Nach dem nächsten Update ist dieser Stand weg. Gepackt braucht er etwa {} MB.": {
+  "en": "⚠ {} is not saved yet. After the next update this version is gone. Packed it takes about {} MB.",
+  "fi": "⚠ {} ei ole vielä tallennettu. Seuraavan päivityksen jälkeen tämä versio on poissa. Pakattuna se vie noin {} Mt."
+ },
+ "{} ist gesichert.": {
+  "en": "{} is saved.",
+  "fi": "{} on tallennettu."
+ },
+ "Gesichert: {}, {} MB. Die Datei bleibt auf diesem PC.": {
+  "en": "Saved: {}, {} MB. The file stays on this PC.",
+  "fi": "Tallennettu: {}, {} Mt. Tiedosto pysyy tällä tietokoneella."
+ },
+ "Stand löschen": {
+  "en": "Delete saved version",
+  "fi": "Poista tallennettu versio"
+ },
+ "Den gesicherten Stand {} in den Papierkorb legen?\n\nIst diese Fassung nicht mehr installiert, lässt er sich nicht neu anlegen.": {
+  "en": "Move the saved version {} to the recycle bin?\n\nIf this version is no longer installed, it cannot be created again.",
+  "fi": "Siirretäänkö tallennettu versio {} roskakoriin?\n\nJos tätä versiota ei ole enää asennettu, sitä ei voi luoda uudelleen."
+ },
+ "Bitte zwei verschiedene Stände wählen.": {
+  "en": "Please choose two different versions.",
+  "fi": "Valitse kaksi eri versiota."
+ },
+ "{} → {}: {} Dateien geändert. Jeder Treffer ist ein Hinweis und kein Fehler.": {
+  "en": "{} → {}: {} files changed. Every hit is a hint, not a bug.",
+  "fi": "{} → {}: {} tiedostoa muuttunut. Jokainen osuma on vihje, ei virhe."
+ },
+ "1 Entwurf angelegt. Er steht in „Meldungen“.": {
+  "en": "1 draft created. It is in “Messages”.",
+  "fi": "1 luonnos luotu. Se on kohdassa ”Viestit”."
+ },
+ "Das ging nicht: {}": {
+  "en": "That did not work: {}",
+  "fi": "Se ei onnistunut: {}"
+ },
+ "Sichere das Grundspiel … {}/{}": {
+  "en": "Saving the base game … {}/{}",
+  "fi": "Tallennetaan peruspeliä … {}/{}"
+ },
+ "Sichere das Grundspiel …": {
+  "en": "Saving the base game …",
+  "fi": "Tallennetaan peruspeliä …"
+ },
+ "Vergleiche die Fassungen …": {
+  "en": "Comparing the versions …",
+  "fi": "Verrataan versioita …"
+ },
+ "Sehe nach, was die Mod überschreibt …": {
+  "en": "Checking what the mod overrides …",
+  "fi": "Tarkistetaan, mitä modi korvaa …"
+ },
+ "Sehe nach, ob die Mod Weggefallenes noch benutzt …": {
+  "en": "Checking whether the mod still uses removed things …",
+  "fi": "Tarkistetaan, käyttääkö modi yhä poistettuja …"
  }
 }

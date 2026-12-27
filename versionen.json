@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.130.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu im Reiter „Mod-Versionen“: Stellaris-Fassungen vergleichen. Vor einem Update den Stand sichern, danach zeigt das Werkzeug, was sich im Grundspiel geändert hat und was davon die Mod betrifft."
+  ],
+  "en": [
+   "New in the “Mod versions” tab: compare Stellaris versions. Save the current version before an update; afterwards the tool shows what changed in the base game and what concerns the mod."
+  ],
+  "fi": [
+   "Uutta välilehdellä ”Modin versiot”: Stellaris-versioiden vertailu. Tallenna nykyinen versio ennen päivitystä; sen jälkeen työkalu näyttää, mikä peruspelissä muuttui ja mikä koskee modia."
+  ]
+ },
+ {
   "version": "1.129.0",
   "datum": "27.12.2026",
   "de": [

@@ -13,7 +13,8 @@ grosspruefung/
 prompts/
 *.sav
 *.log
-# Dateien aus der Mod (dürfen nicht weitergegeben werden)
+# Dateien aus der Mod und aus Stellaris (dürfen nicht weitergegeben werden)
+grundspiel/
 testmod_archiv/
 # Alte Programmstände und Zwischendateien
 _sicherung_*/

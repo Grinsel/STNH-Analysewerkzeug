@@ -34,6 +34,8 @@ PLACES = {
     "gui.stellaris_running": (START, "tasklist von Windows, fester Aufruf"),
     "gui.App._start_ollama": (START, "nur die Ollama-App aus ihrem festen Ordner oder „ollama serve“"),
     "gui.App._run_claude": (START, "Claude Code mit den Grenzen aus guard.claude, der Text geht über stdin, nie als Teil des Befehls"),
+    "vanilla.Stands.save": (GONE, "eigene Zwischendatei im Ordner grundspiel, erst vollständig geschrieben"),
+    "vanilla.Window.drop": (GONE, "Papierkorb, nach Rückfrage, ein eigener gesicherter Stand"),
     "versions._git": (START, "git, nur log, mit den Schaltern aus guard.GIT"),
     "winhelp.clipboard_image": (START, "powershell mit festem Text, der Pfad geht als Umgebungsvariable mit"),
     "winhelp.open_in_discord": (START, "discord://, der Link ist vorher geprüft (cases.DISCORD_LINK, nur Ziffern)"),

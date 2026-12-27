@@ -36,6 +36,7 @@ import report as rp
 import stepkeys
 import tags
 import testmod as tm
+import vanilla
 import versions as vs
 import winhelp
 from lang import tr
@@ -1996,6 +1997,12 @@ class NewsPage:
         self.var_sum = tk.StringVar(value="Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht "
                                           "offen sein. Es zählen Versionen, die Fork schon geholt hat.")
         app._wrapped(ttk.Label(page, textvariable=self.var_sum, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
+        row = ttk.Frame(page)
+        row.pack(fill="x", pady=(0, 6))
+        tip(ttk.Button(row, text="🪐 Stellaris-Fassungen vergleichen …", command=lambda: vanilla.show(app)), "Was hat sich im Grundspiel geändert, und betrifft es die Mod?").pack(side="left")
+        self.lbl_game = app._wrapped(ttk.Label(row))
+        self.lbl_game.pack(side="left", fill="x", expand=True, padx=8)
+        app.after_idle(self.remind)
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
         left, right = ttk.Frame(pan, padding=(0, 0, 8, 0)), ttk.Frame(pan, padding=(8, 0, 0, 0))
@@ -2009,6 +2016,12 @@ class NewsPage:
         ttk.Label(right, text="Unterschied (- alt, + neu)", style="Head.TLabel").pack(anchor="w")
         self.txt = app._textbox(right)
         self.txt.master.pack(fill="both", expand=True)
+
+    def remind(self):
+        """Eine Zeile, solange die installierte Fassung von Stellaris nicht gesichert ist: Nach dem nächsten Update wäre ihr Stand weg."""
+        missing = vanilla.Stands(self.app.app_dir / "grundspiel").missing(self.app._paths()[1])
+        self.lbl_game.configure(text=f"⚠ Stellaris {missing} ist noch nicht gesichert. Nach dem nächsten Update lässt es sich nicht mehr vergleichen." if missing else "")
+        return missing
 
     def forget(self):
         """Vergleich gehört zu einem anderen Mod-Ordner."""
