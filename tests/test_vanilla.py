@@ -101,7 +101,7 @@ class InTheTool(AppCase):
             w.fill_stands()
             w.run()
             wait()
-            self.assertEqual([len(w.tree.get_children(g)) for g in v.GROUPS], [3, 1, 5])
+            self.assertEqual([len(w.tree.get_children(g)) for g in v.GROUPS], [3, 1, 6])        # was umzog, steht mit alter und neuer Stelle da
             self.assertFalse(w.tree.item(v.REST, "open"))
             w.tree.selection_set(w.tree.get_children(v.USED))
             w.show()
