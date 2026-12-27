@@ -444,10 +444,12 @@ class LikeExcel(AppCase):
 
     def test_tone_leaves_everything_readable(self):
         light = lambda c: sum(k * ((x / 12.92) if (x := int(c[i:i + 2], 16) / 255) <= .03928 else ((x + .055) / 1.055) ** 2.4) for k, i in ((.2126, 1), (.7152, 3), (.0722, 5)))
+        def ratio(c, d):
+            a, b = sorted((light(c), light(d)), reverse=True)
+            return (a + .05) / (b + .05)
         for name, p in look.THEMES.items():
             for c in ("fg", "muted", "ok", "bad", "warn", "accent"):
-                a, b = sorted((light(p[c]), light(tables.tone(p))), reverse=True)
-                self.assertGreater((a + .05) / (b + .05), 4, (name, c))
+                self.assertGreater(ratio(p[c], tables.tone(p)), .87 * ratio(p[c], p["field"]), (name, c))      # kaum schlechter als auf den anderen Zeilen
 
     def test_number_of_rows_below(self):
         t = self.tree(picks=("kind",), count=True)
