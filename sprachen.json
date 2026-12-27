@@ -11998,5 +11998,121 @@
  "Im Berichte-Repo stehen mehr Berichte, als das Werkzeug durchsehen kann.": {
   "en": "There are more reports in the report repo than the tool can look through.",
   "fi": "Raporttirepossa on enemmän raportteja kuin työkalu voi käydä läpi."
+ },
+ "🌐 Alle fehlenden melden …": {
+  "en": "🌐 Report all missing …",
+  "fi": "🌐 Ilmoita kaikki puuttuvat …"
+ },
+ "Dafür braucht ein Fall den Link zu seinem Beitrag in Discord.": {
+  "en": "For this a case needs the link to its post in Discord.",
+  "fi": "Tähän tapaus tarvitsee linkin Discord-viestiketjuunsa."
+ },
+ "Schon gemeldet, auf der Seite in ein paar Minuten zu sehen: {}.": {
+  "en": "Already reported, visible on the page in a few minutes: {}.",
+  "fi": "Jo ilmoitettu, näkyy sivulla muutaman minuutin kuluttua: {}."
+ },
+ "Ein Teil ist noch deutsch.": {
+  "en": "Part of it is still German.",
+  "fi": "Osa on vielä saksaksi."
+ },
+ "Dein Benutzername kommt im Text vor.": {
+  "en": "Your user name appears in the text.",
+  "fi": "Käyttäjänimesi esiintyy tekstissä."
+ },
+ "Das gibt es dort vielleicht schon: Nr. {}": {
+  "en": "This may already be there: no. {}",
+  "fi": "Tämä on siellä ehkä jo: nro {}"
+ },
+ "Mehrere ins Berichte-Repo melden": {
+  "en": "Report several to the report repo",
+  "fi": "Ilmoita useita raporttirepoon"
+ },
+ "Anhalten": {
+  "en": "Stop",
+  "fi": "Pysäytä"
+ },
+ "Einen weiteren Status als „gemeldet“ danach als Kommentar mitgeben": {
+  "en": "Add a status beyond “reported” as a comment afterwards",
+  "fi": "Lisää sen jälkeen kommenttina tila, joka on pidemmällä kuin ”ilmoitettu”"
+ },
+ "Hält nach diesem Bericht an …": {
+  "en": "Stopping after this report …",
+  "fi": "Pysähtyy tämän raportin jälkeen …"
+ },
+ "Angehalten: {} von {}. Ein Klick macht beim Rest weiter.": {
+  "en": "Stopped: {} of {}. One click continues with the rest.",
+  "fi": "Pysäytetty: {}/{}. Napsautus jatkaa lopuista."
+ },
+ "Melde {} von {} …": {
+  "en": "Reporting {} of {} …",
+  "fi": "Ilmoitetaan {}/{} …"
+ },
+ "nicht angenommen": {
+  "en": "not accepted",
+  "fi": "ei hyväksytty"
+ },
+ "Angehalten. Der Bericht Nr. {} steht im Repo, aber der Fall ließ sich nicht speichern.": {
+  "en": "Stopped. Report no. {} is in the repo, but the case could not be saved.",
+  "fi": "Pysäytetty. Raportti nro {} on repossa, mutta tapausta ei voitu tallentaa."
+ },
+ "Nr. {}, Status fehlt": {
+  "en": "no. {}, status missing",
+  "fi": "nro {}, tila puuttuu"
+ },
+ "Nr. {}": {
+  "en": "no. {}",
+  "fi": "nro {}"
+ },
+ "Melden": {
+  "en": "Report",
+  "fi": "Ilmoita"
+ },
+ "Es fehlt keiner: Jeder gemeldete Fall mit Beitrag im Forum steht schon im Repo.": {
+  "en": "None is missing: every reported case with a post in the forum is already in the repo.",
+  "fi": "Yhtään ei puutu: jokainen ilmoitettu tapaus, jolla on viestiketju foorumilla, on jo repossa."
+ },
+ "🌐 1 öffentlich melden": {
+  "en": "🌐 Report 1 publicly",
+  "fi": "🌐 Ilmoita 1 julkisesti"
+ },
+ "🌐 {} öffentlich melden": {
+  "en": "🌐 Report {} publicly",
+  "fi": "🌐 Ilmoita {} julkisesti"
+ },
+ "steht schon im Repo": {
+  "en": "already in the repo",
+  "fi": "jo repossa"
+ },
+ "gibt es nicht mehr": {
+  "en": "no longer exists",
+  "fi": "ei enää ole"
+ },
+ "Angehalten. Bei diesem Bericht ist unklar, ob er angekommen ist. Beim nächsten Start sieht das Werkzeug zuerst nach und legt keinen zweiten an.": {
+  "en": "Stopped. It is unclear whether this report arrived. Next time the tool looks first and does not create a second one.",
+  "fi": "Pysäytetty. On epäselvää, menikö tämä raportti perille. Seuraavalla kerralla työkalu tarkistaa ensin eikä luo toista."
+ },
+ "Angehalten.": {
+  "en": "Stopped.",
+  "fi": "Pysäytetty."
+ },
+ "stand schon dort, Nr. {}": {
+  "en": "was already there, no. {}",
+  "fi": "oli jo siellä, nro {}"
+ },
+ "Dieser Bericht wird noch gesendet. Danach lässt sich das Fenster schließen.": {
+  "en": "This report is still being sent. After that the window can be closed.",
+  "fi": "Tätä raporttia lähetetään vielä. Sen jälkeen ikkunan voi sulkea."
+ },
+ "Fertig: {} von {}.": {
+  "en": "Done: {} of {}.",
+  "fi": "Valmis: {}/{}."
+ },
+ "Bilder und Spielstände bitte selbst anhängen.": {
+  "en": "Please attach pictures and save games yourself.",
+  "fi": "Liitä kuvat ja tallennukset itse."
+ },
+ "Öffentlich, für jeden im Internet und unter deinem GitHub-Namen. Ein Klick auf eine Zeile zeigt darunter genau den Text.": {
+  "en": "Public, for everyone on the internet and under your GitHub name. A click on a row shows exactly the text below.",
+  "fi": "Julkista, kaikille internetissä ja GitHub-nimelläsi. Rivin napsautus näyttää alla täsmälleen tekstin."
  }
 }

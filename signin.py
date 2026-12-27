@@ -52,6 +52,10 @@ class Unsure(NotThere):
     """Abgeschickt, aber ohne Antwort: Vielleicht ist es angekommen."""
 
 
+class Refused(NotThere):
+    """GitHub nimmt genau diesen Bericht nicht an. Mit anderen kann es weitergehen."""
+
+
 class _Never(urllib.request.HTTPRedirectHandler):
     """Weiterleitungen gar nicht: Der Zugang ginge sonst mit."""
 
@@ -229,9 +233,11 @@ class Account:
             raise SignIn(WHY["bad_refresh_token"])
         if code in (403, 404, 410) and url.startswith(TOOL_API):
             raise Closed("GitHub nimmt den Bericht so nicht an. Vielleicht hat Spock die GitHub-App für dieses Repo noch nicht freigegeben. Über den Browser geht es trotzdem.")
+        if code == 422:
+            raise Refused("GitHub hat den Bericht nicht angenommen, vielleicht ist er zu lang.")
         raise NotThere({403: "GitHub erlaubt das nicht. Entweder hat die GitHub-App nicht das Recht „Issues: Read and write“, oder es waren gerade zu viele Anfragen.",
                         404: "GitHub findet das Berichte-Repo mit dieser Anmeldung nicht. Ist die GitHub-App dort installiert? Das kann nur Spock einrichten.",
-                        410: "Im Berichte-Repo sind Berichte gerade abgeschaltet.", 422: "GitHub hat den Bericht nicht angenommen, vielleicht ist er zu lang."}.get(code, f"GitHub antwortet mit einem Fehler ({code}). Bitte später noch einmal versuchen."))
+                        410: "Im Berichte-Repo sind Berichte gerade abgeschaltet."}.get(code, f"GitHub antwortet mit einem Fehler ({code}). Bitte später noch einmal versuchen."))
 
     def trusted(self) -> bool:
         """Darf dieser Mensch im Repo einen Status setzen? Nur wer dort Rechte hat."""

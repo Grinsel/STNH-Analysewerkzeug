@@ -1,7 +1,7 @@
 # Ergänzung zur siebenundzwanzigsten Runde: In Discord melden und gleich auch ins Berichte-Repo
 
 Status: in Arbeit (Claude von Grinsel baut Punkt für Punkt)
-Ergebnis: G192 in 1.169.0.
+Ergebnis: G192 in 1.169.0. G193 in 1.170.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -98,3 +98,12 @@ Runde 27 war beim Lesen dieser Ergänzung schon fertig gebaut und übernommen (#
 - **Keine Doppelten:** Vor dem Senden holt das Werkzeug alle Berichte von GitHub, alle Seiten, ohne Pull Requests, und vergleicht das Feld `### Discord`. Fehlt auch nur eine Seite, wird nicht gemeldet. Verglichen werden die Nummern in der Adresse, ein Link mit `ptb.` oder mit der ersten Nachricht gilt als derselbe Beitrag.
 - **Kleine Änderung am Bericht:** Das Feld `### Discord` steht jetzt immer in der Form `https://discord.com/channels/…`. Dein Import sucht nur nach dieser Schreibweise, ein Link mit `ptb.` wäre ihm sonst entgangen.
 - Der weitere Status ist als Haken vorgewählt, zu sehen nur mit Rechten im Repo. Kommt er nicht an, steht das da, der Bericht bleibt.
+
+### G193 Alle fehlenden auf einmal (1.170.0)
+
+- **Trennen ging:** Der neue Weg `casereport.py` liest den Bericht aus der Falldatei, ohne den Fall zu öffnen. Der Reiter „Bugreport“ nutzt für das Zusammensetzen jetzt denselben Code. Ein Test vergleicht beide Wege an fünf verschiedenen Fällen, der Text ist gleich.
+- **Dabei gefunden:** Beim Öffnen eines gemeldeten Falls füllte der angehängte Spielstand leere Felder nach (Reich, Jahr, Spielart), auch wenn du sie geleert hattest. Der Bericht in der Oberfläche sagte dann mehr als der gemeldete. Gemeldete Fälle bleiben jetzt, wie sie sind. Bei Entwürfen füllt er weiter nach.
+- „🌐 Melden …“ öffnet bei mehreren markierten Zeilen dieselbe Liste, nur mit diesen.
+- Gesperrte Fälle und solche ohne Pflichtfeld lassen sich gar nicht anhaken, die übrigen mit Hinweis schon.
+- Vor **jedem** Bericht holt das Werkzeug die Liste von GitHub neu. Bei `Unsure` hält es an, der nächste Start sieht zuerst nach. Lehnt GitHub einen einzelnen Bericht ab, zum Beispiel weil er zu lang ist, geht es mit den anderen weiter.
+- Frisch gemeldete Fälle verschwinden sofort aus „Nur bei dir“, auch wenn die Seite sie noch nicht zeigt. Daneben steht, wie viele das sind.

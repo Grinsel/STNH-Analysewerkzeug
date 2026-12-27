@@ -15,6 +15,7 @@ from tkinter import ttk, filedialog, messagebox
 
 import bugsearch
 import casefiles
+import casereport
 import cases as cs
 import chain
 import devtalk
@@ -438,7 +439,7 @@ class ReportPage(stepkeys.StepKeys):
         """Vor jeder Vorschau: Haken nach dem Fehler setzen und die Angaben dieses PCs eintragen. Gelesen wird erst, wenn es gebraucht wird."""
         if self.hw_own is None:
             said = (self.vars["title"].get(), self.vars["title_en"].get(), self.vars["what_where"].get(), self.txt["problem"].get("1.0", "end"), self.app.txt_desc.get("1.0", "end"))
-            want = self.kind in kinds.HARDWARE if self.kind else any(hardware.matters(x) for x in said)
+            want = casereport.wants_hardware(self.kind, None, said)
             if want != self.var_hw.get():
                 self.var_hw.set(want)
         if not self.var_hw.get() or self._hw_filled:
@@ -860,15 +861,15 @@ class ReportPage(stepkeys.StepKeys):
                 "shots": [str(p) for p in self.shots], "shots_own": self.shots_own, "files": [str(p) for p in self.files],
                 "german": self._before_tr or {}}
 
-    def import_(self, d: dict, images: list[str] | None = None):
-        """images: Bilder der Fehlersuche, wie sie im Fall stehen."""
+    def import_(self, d: dict, images: list[str] | None = None, fixed: bool = False):
+        """images: Bilder der Fehlersuche, wie sie im Fall stehen. fixed: schon gemeldet, dann bleibt leer, was leer ist (siehe casereport.py)."""
         self.clear()
         self.auto = {}
         german = d.get("german")
         self.keep_german({("title_en" if k == "title" else k): ("" if k == "title" else v) for k, v in german.items()} if isinstance(german, dict) else None)
         self.edition = d.get("edition", "") if d.get("edition", "") in rp.EDITIONS else ""
         self.hw_own = d["hardware"] if isinstance(d.get("hardware"), bool) else None
-        self._hw_filled = any(d.get("vars", {}).get(k) for k in ("gpu", "ram"))      # der PC, auf dem gespielt wurde
+        self._hw_filled = fixed or any(d.get("vars", {}).get(k) for k in ("gpu", "ram"))      # der PC, auf dem gespielt wurde
         self.tags = cs.tags_of(d)
         for k, v in d.get("vars", {}).items():
             if k in self.vars:
@@ -885,6 +886,10 @@ class ReportPage(stepkeys.StepKeys):
                 links = d.get("save_links")
                 if isinstance(links, dict) and cs.DISCORD_LINK.fullmatch(str(links.get(p, ""))):
                     self.save_links[f] = links[p]
+        if fixed:                                            # ein Spielstand füllt sonst Reich, Jahr und Spielart nach
+            for k, v in ({k: "" for k in self.vars} | {k: v for k, v in d.get("vars", {}).items() if k in self.vars} | dict(zip(("title", "title_en"), cs.titles(d)))).items():
+                if self.vars[k].get() != v:
+                    self.vars[k].set(v)
         self._show_uploads()
         for p in d.get("shots", []):
             self.add_shot(self.app.kept(p))
@@ -1069,15 +1074,12 @@ class ReportPage(stepkeys.StepKeys):
         log = self._log_path()
         ex = self._game_log_excerpt()
         excerpts = {"game_log_excerpt.txt": ex} if ex else {}
-        if not self.var_hw.get():
-            v["gpu"] = v["ram"] = ""
-        v["title"] = v.pop("title_en") or v["title"]           # im Forum, bei der Taste und im Paket gilt der englische
         saves = {p: self._own_copy(p) for p in self.saves}      # hochgeladen wird der Stand beim Anhängen, nicht ein inzwischen überschriebener Autosave
-        texts = {k: cs.private(t.get("1.0", "end")) for k, t in self.txt.items()}
-        return rp.Report(**{k: cs.private(x) for k, x in v.items()}, **texts, edition=self.edition, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
+        texts = {k: t.get("1.0", "end") for k, t in self.txt.items()}
+        return casereport.compose(v, texts, self.var_hw.get(), edition=self.edition, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
                          fix_tested=self.var_tested.get(), saves=list(saves.values()), save_links={saves[p]: link for p, link in self.save_links.items() if p in saves}, screenshots=list(self.shots),
                          logs=[log] if log else [], files=list(self.files),
-                         unproven=self.app.unproven, guessed=self._guessed(texts["cause"]), no_crash=self.var_no_crash.get() and self.crash_need() == "must" and not gamecrash.attached(self.files))
+                         unproven=self.app.unproven, guessed=self._guessed(cs.private(texts["cause"])), no_crash=self.var_no_crash.get() and self.crash_need() == "must" and not gamecrash.attached(self.files))
 
     def _text_issue(self) -> bool:
         """Reiner Textfehler? Eine gewählte Fehlerart geht vor."""
@@ -1227,10 +1229,7 @@ class ReportPage(stepkeys.StepKeys):
 
     def _guessed(self, cause: str) -> bool:
         """Stammt die Ursache im Bericht aus einer Analyse, die niemand bestätigt hat?"""
-        flat = lambda t: " ".join(re.sub(r"[*`#]", "", t).split()).lower()
-        said = flat(self.app._last_bug_analysis)
-        parts = [p for x in re.split(r"\n\s*\n|\n", cause) if len(p := flat(x)) > 25]
-        return self.app._result == "unklar" and any(p in said for p in parts)
+        return casereport.guessed(cause, self.app._last_bug_analysis, self.app._result)
 
     def show_new_game(self):
         self.lbl_new_game.configure(text=newgame.advice(self.app.var_new_game.get(), self.vars["save_start_version"].get().strip(), rp.mod_hash(self.app.version)))
