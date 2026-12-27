@@ -108,7 +108,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.153.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.154.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -957,6 +957,8 @@ class App(tk.Tk):
         self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "trace")),
                              "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden")
         self.btn_trace.pack(side="right")
+        tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
+            "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.").pack(side="right", padx=(6, 0))
         tip(ttk.Button(logf, text="Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "log")),
             "Alle Meldungen seit dem Start").pack(side="right", padx=6)
         self.lbl_claude = ttk.Label(logf, text="Claude: ?", style="Badge.TLabel")

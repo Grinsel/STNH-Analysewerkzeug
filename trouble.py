@@ -1,10 +1,12 @@
 """
 „Problem mit A.R.G.U.S. melden“: ein Bericht über das Werkzeug selbst, für Spock und für jede KI, die den Fehler dann sucht. Ohne Oberfläche, siehe
-troublewin.py. Verschickt wird nichts.
+troublewin.py. Verschickt wird hier nichts.
 
   build      der ganze Bericht mit gleichbleibenden Überschriften (HEADS). Dieselben stehen in .github/ISSUE_TEMPLATE/werkzeug.md
   scrub      nimmt heraus, was nie hinausgeht: Schlüssel, Anmeldungen, Benutzer- und Rechnername, volle Pfade, Adressen aus dem eigenen Netz
   leaks      sieht zum Schluss noch einmal nach, auch in dem, was der Tester dazugeschrieben hat
+  title      Überschrift auf GitHub, aus Art und „Was ist passiert?“
+  address    das leere Formular mit Titel und einem Satz, was zu tun ist
   mark_of    Kennung aus Fehlerart und Stelle: Gleiche Fehler haben dieselbe
   emergency  derselbe Bericht als Datei in debug, wenn das Werkzeug gar nicht startet. Braucht nur die Standardbibliothek
 """
@@ -16,13 +18,15 @@ import platform
 import re
 import sys
 import time
+import urllib.parse
 from pathlib import Path
 
 HEADS = ("Version", "Kind of problem", "What I wanted to do", "What happened", "What I expected", "Fingerprint", "Error report", "Setup check", "Settings", "AI", "Last steps", "Open case", "Last AI request")
 KINDS = {"crash": "Absturz", "error": "Fehlermeldung", "wrong": "falsches Ergebnis", "hang": "hängt", "unclear": "unverständlich", "wish": "Wunsch"}
 SETTINGS = ("mode", "lang", "theme", "form", "zoom", "icon", "ollama_model", "vision_model", "ollama_num_ctx", "local_tools", "review", "review_engine", "review_rounds", "loc_lang", "editor")      # nur diese, nie die ganze Datei
 STEPS = {"Knopf", "Haken", "Auswahl", "Taste", "Reiter", "Fenster", "Start", "KI", "FEHLER"}      # was im Ende des Verlaufs stehen darf. Meldungen, Rückfragen und Fälle nennen Titel
-ISSUE = "https://github.com/Spock55000/STNH-Analysewerkzeug/issues/new?template=werkzeug.md"
+ISSUE = "https://github.com/Spock55000/STNH-Analysewerkzeug/issues/new"
+HEAD, TITLE = "[A.R.G.U.S.]", 120                # Anfang und Länge des Titels
 MOST = 60000                                     # Zeichen, mehr nimmt GitHub in einem Bericht nicht an
 
 SECRET = re.compile(r"\bAIza[\w\-]{20,}|\bgh[pousr]_\w{16,}|\bgithub_pat_\w{16,}|\bsk-[\w\-]{16,}|\bya29\.[\w\-.]{16,}|(?i:\bbearer\s+)[\w\-.=]{12,}")
@@ -126,6 +130,23 @@ def _calm(text: str, boxed: bool) -> str:
         fence = "`" * max(3, 1 + max((len(m) for m in re.findall(r"`+", text)), default=0))
         return f"{fence}text\n{text}\n{fence}"
     return re.sub(r"(?m)^(\s*)(#{1,6}\s)", r"\1\\\2", text.replace("<!--", "< !--"))
+
+
+def title(kind: str, got: str) -> str:
+    """kind: Name der Art. Dazu der erste Satz von „Was ist passiert?“"""
+    first = next((x.strip(" -*#>\t") for x in re.split(r"[\n]|(?<=[.!?])\s", got[:2000]) if x.strip(" -*#>\t")), "")
+    return f"{kind}: {first}" if first else kind
+
+
+def headline(typed: str) -> str:
+    """So steht er auf GitHub: eine Zeile mit festem Anfang, damit Spock ihn erkennt."""
+    text = " ".join(typed.split()).removeprefix(HEAD).strip()
+    return f"{HEAD} {text if len(text) <= TITLE else text[:TITLE].rstrip() + ' …'}".strip()
+
+
+def address(head: str, hint: str) -> str:
+    """Titel und ein Satz gehen mit der Adresse mit, der Bericht nie: Er ist dafür zu lang und stünde sonst im Verlauf des Browsers."""
+    return f"{ISSUE}?{urllib.parse.urlencode({'title': head, 'body': hint}, quote_via=urllib.parse.quote)}"
 
 
 def read(text: str) -> dict[str, str]:

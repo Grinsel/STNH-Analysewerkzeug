@@ -15,23 +15,29 @@ import cloud
 import crash
 import pasted
 import places
+import signin
+import signwin
 import trouble
 import winhelp
 from lang import tr
 
 DRAFT = "trouble_draft"
 FIELDS = (("want", "Was wolltest du tun?"), ("got", "Was ist passiert?"), ("hoped", "Was hättest du erwartet?"))
-EXTRAS = (("case", "Den offenen Fall mitgeben"), ("ask", "Die letzte Anfrage an eine KI mit der Antwort"))
+EXTRAS = (("case", "Den offenen Fall mitgeben (nur, wenn das Problem mit diesem Fall zu tun hat)"), ("ask", "Die letzte Anfrage an eine KI mit der Antwort"))
+HINT = "Hier alles markieren (Strg + A) und Strg + V drücken, der Bericht ist schon kopiert."
 
 
-class Window(tk.Toplevel):
-    def __init__(self, app, version: str, kind: str = ""):
+class Window(signwin.Signing, tk.Toplevel):
+    LESS = True
+
+    def __init__(self, app, version: str, kind: str = "", account: signin.Account | None = None):
         super().__init__(app)
         self.app, self.version, s = app, version, app.scale
+        self.account, self.sent = account or signin.Account(), 0
         self.checks, self.by_hand, self.pictures, self._job = "", False, [], None
         self.title("Problem mit A.R.G.U.S. melden")
-        places.remember(app, self, "trouble", (int(900 * s), int(720 * s)))
-        self.minsize(int(640 * s), int(520 * s))
+        places.remember(app, self, "trouble", (int(900 * s), int(780 * s)))
+        self.minsize(int(640 * s), int(600 * s))
         kept = app.cfg.get(DRAFT)
         kept = kept if isinstance(kept, dict) else {}
         f = ttk.Frame(self, padding=14)
@@ -44,6 +50,15 @@ class Window(tk.Toplevel):
         self.cmb.current(list(trouble.KINDS).index(kind or (kept.get("kind") if kept.get("kind") in trouble.KINDS else "error")))
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.changed())
         self.cmb.pack(side="left", padx=8)
+        row = ttk.Frame(f)
+        row.pack(fill="x", pady=(6, 0))
+        ttk.Label(row, text="Titel").pack(side="left")
+        self.own_title = str(kept.get("title") or "")        # leer: Das Werkzeug schreibt ihn aus Art und „Was ist passiert?“
+        self.var_title = tk.StringVar(self, self.own_title)
+        self.ent = ttk.Entry(row, textvariable=self.var_title)
+        self.ent.pack(side="left", fill="x", expand=True, padx=(8, 0))
+        for event in ("<KeyRelease>", "<<Paste>>", "<<Cut>>"):
+            self.ent.bind(event, lambda e: self.after_idle(self._titled), add="+")
         self.boxes: dict[str, tk.Text] = {}
         for key, label in FIELDS:
             ttk.Label(f, text=label).pack(anchor="w", pady=(6, 1))
@@ -53,24 +68,30 @@ class Window(tk.Toplevel):
             t.bind("<KeyRelease>", lambda e: self.changed(), add="+")
             t.bind("<<Paste>>", lambda e: self.after_idle(self.changed), add="+")
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
-        row = ttk.Frame(f)
-        row.pack(fill="x", pady=(8, 0))
         self.extra: dict[str, tk.BooleanVar] = {}
         for key, label in EXTRAS:
             self.extra[key] = tk.BooleanVar(self, False)     # immer erst aus
+            row = ttk.Frame(f)
+            row.pack(fill="x", pady=(8 if key == "case" else 0, 0))
             ttk.Checkbutton(row, text=label, variable=self.extra[key], command=self.changed, state="normal" if self._has(key) else "disabled").pack(side="left", padx=(0, 12))
         self.btn_pic = ttk.Button(row, text="🖼 Bild dazu …", style="Small.TButton", command=self.add_picture)
-        self.btn_pic.pack(side="left")
+        self.btn_pic.pack(side="right")
         app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Bei einem falschen Ergebnis der KI bitte die Anfrage mitgeben: Ohne sie lässt sich der Fehler kaum nachvollziehen. Sie enthält deinen Fall und Ausschnitte der Mod.")).pack(fill="x", pady=(2, 6))
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
-        ttk.Button(low, text="📋 Kopieren", style="Accent.TButton", command=self.copy).pack(side="right")
-        ttk.Button(low, text="💾 Speichern …", command=self.save).pack(side="right", padx=6)
-        ttk.Button(low, text="↗ Auf GitHub melden …", command=self.github).pack(side="right")
+        self.btn_send = ttk.Button(low, text="🌐 Auf GitHub melden …", style="Accent.TButton", command=self.github)
+        self.btn_send.pack(side="right")
+        ttk.Button(low, text="📋 Kopieren", command=self.copy).pack(side="right", padx=6)
+        ttk.Button(low, text="💾 Speichern …", command=self.save).pack(side="right")
         self.btn_old = ttk.Button(low, text="🗑 Alte Einträge löschen", command=self.clear, state="normal" if crash.old_logs(app.app_dir) else "disabled")
         self.btn_old.pack(side="left")
         self.lbl = app._wrapped(ttk.Label(f, style="Muted.TLabel"))
         self.lbl.pack(side="bottom", fill="x", pady=(6, 0))
+        foot = ttk.Frame(f)
+        foot.pack(side="bottom", fill="x", pady=(6, 0))
+        self.sign_line(foot)
+        self.line.pack(fill="x")
+        self.sign_code(foot)
         head = ttk.Frame(f)
         head.pack(fill="x")
         ttk.Label(head, text="Das geht hinaus", style="Head.TLabel").pack(side="left")
@@ -83,6 +104,7 @@ class Window(tk.Toplevel):
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
         app.apply_theme()
+        self.look()
         self.fill()
         self._check()
         self.boxes["want"].focus_set()
@@ -105,8 +127,22 @@ class Window(tk.Toplevel):
     def typed(self) -> dict[str, str]:
         return {k: t.get("1.0", "end-1c").strip() for k, t in self.boxes.items()}
 
+    @property
+    def kind(self) -> str:
+        return list(trouble.KINDS)[max(0, self.cmb.current())]
+
+    def _titled(self):
+        """Selbst geschrieben. Ein leeres Feld heißt: wieder der Vorschlag."""
+        self.own_title = self.var_title.get().strip()
+        self.keep()
+
+    @property
+    def head(self) -> str:
+        """Der Titel, wie er hinausgeht."""
+        return trouble.headline(trouble.scrub(self.var_title.get().strip() or tr(trouble.KINDS[self.kind]), **self._own()))
+
     def parts(self) -> dict[str, str]:
-        app, now, kind = self.app, self.typed(), list(trouble.KINDS)[max(0, self.cmb.current())]
+        app, now, kind = self.app, self.typed(), self.kind
         system = app.report_page.system_here()
         newest = crash.last_entries(app.app_dir / "debug" / "fehler.log", 1, trouble.MOST)
         edition = f"Mod {app.version_now() or '?'} ({app.edition})"
@@ -143,6 +179,8 @@ class Window(tk.Toplevel):
     def fill(self, anyway: bool = False):
         """Vorschau neu, außer der Tester hat selbst darin geschrieben."""
         self._job = None
+        if not self.own_title and str(self.tk.call("focus")) != str(self.ent):
+            self.var_title.set(trouble.scrub(trouble.title(tr(trouble.KINDS[self.kind]), self.typed()["got"]), **self._own())[:trouble.TITLE])
         if self.by_hand and not anyway:
             self.btn_new.pack(side="right")
             return
@@ -167,8 +205,8 @@ class Window(tk.Toplevel):
 
     # ---------- Hinaus ----------
     def ready(self) -> bool:
-        """Zum Schluss noch einmal nachsehen, auch in dem, was von Hand dazukam."""
-        found = trouble.leaks(self.text, **self._own())
+        """Zum Schluss noch einmal nachsehen, auch im Titel und in dem, was von Hand dazukam."""
+        found = trouble.leaks(f"{self.head}\n{self.text}", **self._own())
         return not found or messagebox.askyesno("Bitte noch einmal ansehen", "Im Text steht noch:\n\n" + "\n".join(f"• {tr(x)}" for x in found) + "\n\nTrotzdem weiter?", parent=self, icon="warning", default="no")
 
     def copy(self) -> bool:
@@ -212,12 +250,45 @@ class Window(tk.Toplevel):
         self.tell("Gespeichert.")
 
     def github(self):
+        """Angemeldet: gleich anlegen. Sonst über den Browser. Beides erst nach einem Ja, und nur mit dem, was in der Vorschau steht."""
+        if self.busy:
+            return
+        if (self.sent or self.unsure) and not messagebox.askyesno("Noch einmal melden", "Dieses Problem ist schon gemeldet, oder es ist unklar, ob es angekommen ist.\n\nWirklich noch einen Bericht anlegen?", icon="warning", default="no", parent=self):
+            return
+        me = self.account.login
+        if not me:
+            self.browser()
+            return
+        head, text = self.head, self.text
+        if not self.ready() or not messagebox.askyesno("Auf GitHub melden", f"Öffentlich, für jeden im Internet und unter deinem Namen „{me}“:\n\n{head}\n\nDazu der Text aus der Vorschau. Jetzt melden?", parent=self, default="no"):
+            return
+        typed = self.typed() | {"title": self.own_title}
+        self.lbl.configure(text="Melde …")
+        self._work(lambda: self.account.report(head, text, signin.TOOL_API), lambda no, exc: self._sent(no, exc, typed))
+
+    def _sent(self, no, exc, typed: dict):
+        if isinstance(exc, signin.Closed):
+            self.lbl.configure(text=str(exc))
+            self.browser()
+            return
+        if exc:
+            self.unsure = self.unsure or isinstance(exc, signin.Unsure)
+            self.lbl.configure(text=str(exc))
+            return
+        self.sent = typed                                    # der Entwurf ist erledigt, solange nichts Neues dazukommt
+        self.keep()
+        self.app.activity.note("Fenster", f"Problem mit dem Werkzeug gemeldet: Nr. {no}")
+        self.lbl.configure(text=f"Gemeldet als Nr. {no}. Die Bilder bitte selbst im Browser in einen Kommentar ziehen." if self.pictures else f"Gemeldet als Nr. {no}.")
+        webbrowser.open(f"https://github.com/{signin.TOOL}/issues/{int(no)}")
+
+    def browser(self):
         """Nur das Formular öffnen. Den Text fügt der Tester selbst ein und schickt ihn selbst ab."""
-        if not messagebox.askyesno("Auf GitHub melden", "Der Bericht ist dort öffentlich, jeder kann ihn lesen. Du brauchst ein Konto bei GitHub.\n\nDer Text wird kopiert, dann öffnet sich das Formular im Browser. "
-                                   "Dort alles markieren (Strg + A), einfügen (Strg + V) und selbst abschicken.\n\nWeiter?", parent=self, default="no"):
+        if not messagebox.askyesno("Auf GitHub melden", "Der Bericht ist dort öffentlich, jeder kann ihn lesen. Du brauchst ein Konto bei GitHub.\n\nDer Bericht wird kopiert, dann öffnet sich GitHub im Browser. Der Titel steht dort schon. "
+                                   "In das große Textfeld klicken, alles markieren (Strg + A), einfügen (Strg + V) und selbst abschicken.\n\nWeiter?", parent=self, default="no"):
             return
         if self.copy():
-            webbrowser.open(trouble.ISSUE)
+            webbrowser.open(trouble.address(self.head, tr(HINT)))
+            self.tell("Kopiert. Im Browser jetzt in das große Textfeld klicken, Strg + A, dann Strg + V.")
 
     def clear(self):
         if self.app._clear_crash_logs(self):
@@ -226,10 +297,11 @@ class Window(tk.Toplevel):
 
     # ---------- Nichts geht verloren ----------
     def keep(self):
-        now = self.typed()
-        self.app.cfg[DRAFT] = now | {"kind": list(trouble.KINDS)[max(0, self.cmb.current())]} if any(now.values()) else {}
+        now = self.typed() | {"title": self.own_title}
+        self.app.cfg[DRAFT] = now | {"kind": self.kind} if any(now.values()) and now != self.sent else {}
 
     def close(self):
+        self.closed = True
         self.keep()
         self.app.set_option(DRAFT, self.app.cfg[DRAFT])
         self.destroy()

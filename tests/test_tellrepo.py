@@ -94,8 +94,13 @@ class Signing(unittest.TestCase):
         with self.assertRaises(signin.SignIn):
             a.report("t", "b")
         self.assertIsNone(a.vault.kept)
-        with self.assertRaises(NotThere):
-            signin.Account(Memory(dict(IN))).ask("https://api.github.com/user/repos")      # der Zugang geht nirgends sonst hin
+        for far in ("https://api.github.com/user/repos", signin.API + "x/issues", signin.TOOL_API + "/../../x", "https://boese.example/" + signin.TOOL_API):
+            with self.assertRaisesRegex(NotThere, "keinem der beiden"):
+                signin.Account(Memory(dict(IN))).ask(far)                          # der Zugang geht nirgends sonst hin
+        self.answers((404, {}), (201, {"number": 5}))
+        with self.assertRaises(signin.Closed):
+            signin.Account(Memory(dict(IN))).report("t", "b", signin.TOOL_API)
+        self.assertEqual(signin.Account(Memory(dict(IN))).report("t", "b", signin.TOOL_API), 5)
 
     def test_unsure_when_the_answer_is_lost(self):
         for exc, sure in ((TimeoutError(), False), (urllib.error.URLError(TimeoutError()), False), (ConnectionResetError(), False), (urllib.error.URLError(socket.gaierror()), True), (urllib.error.URLError(ConnectionRefusedError()), True)):

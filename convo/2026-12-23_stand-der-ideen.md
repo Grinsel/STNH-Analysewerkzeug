@@ -245,6 +245,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G164 | MIDAS: Stufenaufstieg der Anführer | 1.152.0 |
 | G169 | „Problem mit A.R.G.U.S. melden“ | 1.153.0 |
 | G165 | Sicherheit geprüft, Blick auf Runde 25 | 1.153.1 |
+| G181 | „Problem melden“: Titel, direkt abschicken, Knopf unten rechts | 1.154.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

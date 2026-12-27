@@ -1,5 +1,5 @@
 """
-Bei GitHub anmelden und ins Berichte-Repo schreiben. Nur auf Klick, nur an dieses eine Repo.
+Bei GitHub anmelden und dort Berichte anlegen. Nur auf Klick, nur in den beiden Repos von Spock (OURS).
 
   begin, wait   Anmeldung mit einem Code, den der Tester im Browser bei GitHub eingibt („device flow“). Kein Passwort und nichts Geheimes im Werkzeug
   Vault         der Zugang im Anmeldespeicher von Windows. Er steht nie in einer Datei des Werkzeugs, in einem Protokoll oder in einem Fall
@@ -22,7 +22,10 @@ from online import NotThere
 
 CLIENT = "Iv23liD122zn4e0kYND8"                  # Kennung der GitHub-App von Spock. Sie ist öffentlich, ein „Client secret“ gibt es hier nicht
 REPO = "Spock55000/stnh-reports"
+TOOL = "Spock55000/STNH-Analysewerkzeug"         # Berichte über das Werkzeug selbst (troublewin.py)
 API = f"https://api.github.com/repos/{REPO}"
+TOOL_API = f"https://api.github.com/repos/{TOOL}"
+OURS = (API, TOOL_API)
 CODE, TOKEN, ME = "https://github.com/login/device/code", "https://github.com/login/oauth/access_token", "https://api.github.com/user"
 PLACE = "https://github.com/login/device"        # nur diese Seite wird geöffnet, egal was die Antwort nennt
 TARGET = "ARGUS (STNH) GitHub"                   # so heißt der Eintrag im Anmeldespeicher
@@ -38,6 +41,10 @@ WHY = {"device_flow_disabled": "Für diese GitHub-App ist das Anmelden mit einem
 
 class SignIn(NotThere):
     """Es braucht eine neue Anmeldung."""
+
+
+class Closed(NotThere):
+    """Die GitHub-App darf in diesem Repo nicht schreiben. Der Weg über den Browser geht trotzdem."""
 
 
 class Unsure(NotThere):
@@ -210,14 +217,16 @@ class Account:
         raise SignIn(WHY["bad_refresh_token"])
 
     def ask(self, url: str, data: dict | None = None) -> dict:
-        if url != API and not url.startswith(API + "/"):            # der Zugang geht nie woandershin
-            raise NotThere("Diese Adresse gehört nicht zum Berichte-Repo.")
+        if not any(url == x or url.startswith(x + "/") for x in OURS) or "/." in url:      # der Zugang geht nie woandershin
+            raise NotThere("Diese Adresse gehört zu keinem der beiden Repos.")
         code, d = send(url, data, self._token())
         if code in (200, 201):
             return d
         if code == 401:
             self.sign_out()
             raise SignIn(WHY["bad_refresh_token"])
+        if code in (403, 404, 410) and url.startswith(TOOL_API):
+            raise Closed("GitHub nimmt den Bericht so nicht an. Vielleicht hat Spock die GitHub-App für dieses Repo noch nicht freigegeben. Über den Browser geht es trotzdem.")
         raise NotThere({403: "GitHub erlaubt das nicht. Entweder hat die GitHub-App nicht das Recht „Issues: Read and write“, oder es waren gerade zu viele Anfragen.",
                         404: "GitHub findet das Berichte-Repo mit dieser Anmeldung nicht. Ist die GitHub-App dort installiert? Das kann nur Spock einrichten.",
                         410: "Im Berichte-Repo sind Berichte gerade abgeschaltet.", 422: "GitHub hat den Bericht nicht angenommen, vielleicht ist er zu lang."}.get(code, f"GitHub antwortet mit einem Fehler ({code}). Bitte später noch einmal versuchen."))
@@ -230,9 +239,9 @@ class Account:
     def comment(self, no: int, text: str) -> None:
         self.ask(f"{API}/issues/{int(no)}/comments", {"body": text})
 
-    def report(self, title: str, body: str) -> int:
+    def report(self, title: str, body: str, api: str = API) -> int:
         """Bericht anlegen. Ergebnis: seine Nummer."""
-        d = self.ask(API + "/issues", {"title": title, "body": body})
+        d = self.ask(api + "/issues", {"title": title, "body": body})
         if not isinstance(d.get("number"), int):
             raise Unsure("GitHub hat keine Nummer genannt. Bitte im Repo nachsehen, ob der Bericht da ist.")
         return d["number"]

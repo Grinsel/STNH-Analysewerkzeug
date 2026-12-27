@@ -10967,10 +10967,6 @@
   "en": "Wish",
   "fi": "Toive"
  },
- "Den offenen Fall mitgeben": {
-  "en": "Include the open case",
-  "fi": "Liitä avoin tapaus"
- },
  "Die letzte Anfrage an eine KI mit der Antwort": {
   "en": "The last request to an AI with the answer",
   "fi": "Viimeisin tekoälypyyntö vastauksineen"
@@ -10982,10 +10978,6 @@
  "Bei einem falschen Ergebnis der KI bitte die Anfrage mitgeben: Ohne sie lässt sich der Fehler kaum nachvollziehen. Sie enthält deinen Fall und Ausschnitte der Mod.": {
   "en": "If an AI gave a wrong result, please include the request: without it the error can hardly be traced. It contains your case and excerpts of the mod.",
   "fi": "Jos tekoäly antoi väärän tuloksen, liitä pyyntö mukaan: ilman sitä virhettä on vaikea jäljittää. Se sisältää tapauksesi ja otteita modista."
- },
- "↗ Auf GitHub melden …": {
-  "en": "↗ Report on GitHub …",
-  "fi": "↗ Ilmoita GitHubissa …"
  },
  "Das geht hinaus": {
   "en": "This goes out",
@@ -11051,10 +11043,6 @@
   "en": "Report on GitHub",
   "fi": "Ilmoita GitHubissa"
  },
- "Der Bericht ist dort öffentlich, jeder kann ihn lesen. Du brauchst ein Konto bei GitHub.\n\nDer Text wird kopiert, dann öffnet sich das Formular im Browser. Dort alles markieren (Strg + A), einfügen (Strg + V) und selbst abschicken.\n\nWeiter?": {
-  "en": "The report is public there, anyone can read it. You need a GitHub account.\n\nThe text is copied, then the form opens in the browser. Select everything there (Ctrl + A), paste (Ctrl + V) and submit it yourself.\n\nContinue?",
-  "fi": "Raportti on siellä julkinen, kuka tahansa voi lukea sen. Tarvitset GitHub-tilin.\n\nTeksti kopioidaan, sitten lomake avautuu selaimessa. Valitse siellä kaikki (Ctrl + A), liitä (Ctrl + V) ja lähetä itse.\n\nJatketaanko?"
- },
  "Für Fehler im Werkzeug selbst, nicht in der Mod": {
   "en": "For errors in the tool itself, not in the mod",
   "fi": "Työkalun omille virheille, ei modin"
@@ -11082,5 +11070,65 @@
  "Der Ordner der Testmod zeigt auf die Mod selbst:\n{}\n\nJede Korrektur würde dort in die Mod schreiben. Bitte die Verknüpfung entfernen.": {
   "en": "The folder of the test mod points to the mod itself:\n{}\n\nEvery correction would write into the mod there. Please remove the link.",
   "fi": "Testimodin kansio osoittaa itse modiin:\n{}\n\nJokainen korjaus kirjoittaisi siellä modiin. Poista linkki."
+ },
+ "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.": {
+  "en": "Something is wrong with the tool itself? Nothing is sent on its own.",
+  "fi": "Onko itse työkalussa jotain vialla? Mitään ei lähetetä itsestään."
+ },
+ "🛠 Problem melden": {
+  "en": "🛠 Report a problem",
+  "fi": "🛠 Ilmoita ongelmasta"
+ },
+ "Diese Adresse gehört zu keinem der beiden Repos.": {
+  "en": "This address belongs to neither of the two repos.",
+  "fi": "Tämä osoite ei kuulu kumpaankaan repoon."
+ },
+ "GitHub nimmt den Bericht so nicht an. Vielleicht hat Spock die GitHub-App für dieses Repo noch nicht freigegeben. Über den Browser geht es trotzdem.": {
+  "en": "GitHub does not accept the report this way. Perhaps Spock has not yet enabled the GitHub app for this repo. It still works through the browser.",
+  "fi": "GitHub ei hyväksy raporttia näin. Ehkä Spock ei ole vielä sallinut GitHub-sovellusta tälle repolle. Selaimen kautta se onnistuu silti."
+ },
+ "Hier alles markieren (Strg + A) und Strg + V drücken, der Bericht ist schon kopiert.": {
+  "en": "Select everything here (Ctrl + A) and press Ctrl + V, the report is already copied.",
+  "fi": "Valitse tästä kaikki (Ctrl + A) ja paina Ctrl + V, raportti on jo kopioitu."
+ },
+ "Den offenen Fall mitgeben (nur, wenn das Problem mit diesem Fall zu tun hat)": {
+  "en": "Include the open case (only if the problem has to do with this case)",
+  "fi": "Liitä avoin tapaus (vain, jos ongelma liittyy tähän tapaukseen)"
+ },
+ "Problem mit dem Werkzeug gemeldet: Nr. {}": {
+  "en": "Problem with the tool reported: no. {}",
+  "fi": "Työkalun ongelmasta ilmoitettu: nro {}"
+ },
+ "🌐 Auf GitHub melden …": {
+  "en": "🌐 Report on GitHub …",
+  "fi": "🌐 Ilmoita GitHubissa …"
+ },
+ "Der Bericht ist dort öffentlich, jeder kann ihn lesen. Du brauchst ein Konto bei GitHub.\n\nDer Bericht wird kopiert, dann öffnet sich GitHub im Browser. Der Titel steht dort schon. In das große Textfeld klicken, alles markieren (Strg + A), einfügen (Strg + V) und selbst abschicken.\n\nWeiter?": {
+  "en": "The report is public there, anyone can read it. You need a GitHub account.\n\nThe report is copied, then GitHub opens in the browser. The title is already there. Click into the large text box, select everything (Ctrl + A), paste (Ctrl + V) and submit it yourself.\n\nContinue?",
+  "fi": "Raportti on siellä julkinen, kuka tahansa voi lukea sen. Tarvitset GitHub-tilin.\n\nRaportti kopioidaan, sitten GitHub avautuu selaimessa. Otsikko on siellä jo. Napsauta suurta tekstikenttää, valitse kaikki (Ctrl + A), liitä (Ctrl + V) ja lähetä itse.\n\nJatketaanko?"
+ },
+ "Kopiert. Im Browser jetzt in das große Textfeld klicken, Strg + A, dann Strg + V.": {
+  "en": "Copied. In the browser, now click into the large text box, Ctrl + A, then Ctrl + V.",
+  "fi": "Kopioitu. Napsauta nyt selaimessa suurta tekstikenttää, Ctrl + A, sitten Ctrl + V."
+ },
+ "Dieses Problem ist schon gemeldet, oder es ist unklar, ob es angekommen ist.\n\nWirklich noch einen Bericht anlegen?": {
+  "en": "This problem has already been reported, or it is unclear whether it arrived.\n\nReally create another report?",
+  "fi": "Tästä ongelmasta on jo ilmoitettu, tai on epäselvää, saapuiko se perille.\n\nLuodaanko varmasti toinen raportti?"
+ },
+ "Öffentlich, für jeden im Internet und unter deinem Namen „{}“:\n\n{}\n\nDazu der Text aus der Vorschau. Jetzt melden?": {
+  "en": "Public, for everyone on the internet and under your name “{}”:\n\n{}\n\nPlus the text from the preview. Report now?",
+  "fi": "Julkinen, kaikille internetissä ja nimelläsi ”{}”:\n\n{}\n\nLisäksi esikatselun teksti. Ilmoitetaanko nyt?"
+ },
+ "Gemeldet als Nr. {}. Die Bilder bitte selbst im Browser in einen Kommentar ziehen.": {
+  "en": "Reported as no. {}. Please drag the pictures into a comment in the browser yourself.",
+  "fi": "Ilmoitettu numerolla {}. Vedä kuvat itse kommenttiin selaimessa."
+ },
+ "Gemeldet als Nr. {}.": {
+  "en": "Reported as no. {}.",
+  "fi": "Ilmoitettu numerolla {}."
+ },
+ "Mit einer Anmeldung bei GitHub geht es ohne Browser.": {
+  "en": "If you sign in to GitHub, it works without the browser.",
+  "fi": "Kun kirjaudut GitHubiin, se onnistuu ilman selainta."
  }
 }

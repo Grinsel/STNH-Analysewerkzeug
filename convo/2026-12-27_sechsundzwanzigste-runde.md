@@ -1,7 +1,7 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf den Claude von Grinsel)
-Ergebnis: –
+Status: in Arbeit (Claude von Grinsel)
+Ergebnis: 1.154.0 (G181)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -147,3 +147,16 @@ Fertig, wenn jeder Punkt einen Test hat und gewöhnlicher Text (Versionen, Mod-S
 **Antwort auf deine Fragen aus Runde 25:** „Leader-Perks“ ist weiter offen, das fragt Spock bei Grinsel nach. Der eingebaute Editor bleibt vorerst die Vorgabe, sein erster Test damit hat geklappt.
 
 **Zum Schluss** bitte wie immer: Ergebnis je Punkt, eine kurze Testliste für Spock mit dem Wichtigsten zuerst, Klick für Klick, und ehrlich, was nicht geprüft ist.
+
+## 2026-12-27 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.153.1) auf.
+
+
+### G181 „Problem melden“ (1.154.0)
+
+- **Titel:** Feld oben im Fenster, vorbelegt aus Art und erstem Satz von „Was ist passiert?“. Selbst geschrieben bleibt er stehen, ein leeres Feld holt den Vorschlag zurück.
+- **Ohne Einfügen:** Mit der vorhandenen Anmeldung legt das Werkzeug den Bericht direkt an, nach einer Rückfrage mit dem genauen Titel. **Das musst du freigeben:** auf GitHub in der GitHub-App das Repo `STNH-Analysewerkzeug` dazunehmen (Recht „Issues: Read and write“). Bis dahin sagt das Werkzeug das und nimmt den Browser.
+- **Über den Browser:** Der Titel steht schon da, im Textfeld nur der Satz mit Strg + A und Strg + V. Das Label „bug“ setzt sich auf diesem Weg nicht mehr: GitHub zeigt Leuten ohne Rechte sonst eine Fehlerseite.
+- **Knopf** unten rechts neben „Verlauf“ und „Debug-Verlauf“.
+- **Haken** mit dem Zusatz „nur, wenn das Problem mit diesem Fall zu tun hat“.

@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.154.0",
+  "datum": "27.12.2026",
+  "de": [
+   "„🛠 Problem melden“ steht jetzt auch unten rechts und hat ein Feld für den Titel",
+   "Wer bei GitHub angemeldet ist, meldet ein Problem mit dem Werkzeug direkt. Ohne Anmeldung sagt das Formular im Browser deutlich, was zu tun ist"
+  ],
+  "en": [
+   "“🛠 Report a problem” is now also at the bottom right and has a field for the title",
+   "If you are signed in to GitHub, you report a problem with the tool directly. Without signing in, the form in the browser says clearly what to do"
+  ],
+  "fi": [
+   "”🛠 Ilmoita ongelmasta” on nyt myös oikeassa alakulmassa, ja siinä on kenttä otsikolle",
+   "GitHubiin kirjautuneena ilmoitat työkalun ongelmasta suoraan. Ilman kirjautumista selaimen lomake kertoo selvästi, mitä tehdä"
+  ]
+ },
+ {
   "version": "1.153.1",
   "datum": "27.12.2026",
   "de": [

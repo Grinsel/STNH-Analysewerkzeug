@@ -10,7 +10,6 @@ GitHub nennt keinen Weg, Dateien über die Schnittstelle anzuhängen. Danach öf
 from __future__ import annotations
 
 import re
-import threading
 import tkinter as tk
 import webbrowser
 from tkinter import messagebox, ttk
@@ -21,8 +20,8 @@ import proof
 import pullcase
 import report as rp
 import signin
+import signwin
 from lang import tr
-from online import NotThere
 
 FILES = "https://spock55000.github.io/stnh-reports/files.html"      # nimmt Namen aus Spielständen und Logs
 TITLE, BODY = 200, 60000                         # Zeichen, GitHub erlaubt 256 und 65536
@@ -71,11 +70,11 @@ def named(text: str) -> bool:
     return len(me) > 2 and me.lower() not in cs.KEEP and re.search(rf"(?<![\w]){re.escape(me)}(?![\w])", text, re.I) is not None
 
 
-class Window(tk.Toplevel):
+class Window(signwin.Signing, tk.Toplevel):
     def __init__(self, app, account: signin.Account | None = None):
         super().__init__(app)
         app.report_page.link_entered()
-        self.app, self.case, self.account, self.busy, self.closed, self.unsure = app, app.case_id(), account or signin.Account(), False, False, False
+        self.app, self.case, self.account = app, app.case_id(), account or signin.Account()
         self.r = app.report_page.build()
         page = app.report_page
         self.head, self.text = title(self.r), body(self.r, page.chosen_tags(), page.link)
@@ -87,21 +86,9 @@ class Window(tk.Toplevel):
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
         app._wrapped(ttk.Label(f, text="Genau das wird öffentlich, für jeden im Internet und unter deinem GitHub-Namen:", style="Head.TLabel")).pack(fill="x")
-        line = ttk.Frame(f)
-        line.pack(fill="x", pady=(8, 0))
-        self.lbl_me = app._wrapped(ttk.Label(line))
-        self.btn_sign = ttk.Button(line, command=self.sign)
-        self.btn_sign.pack(side="right", anchor="n")
-        self.lbl_me.pack(side="left", fill="x", expand=True, padx=(0, 8))
-        self.code = ttk.Frame(f)                             # kommt nur beim Anmelden
-        ttk.Label(self.code, text="Diesen Code im Browser eingeben:").pack(anchor="w")
-        row = ttk.Frame(self.code)
-        row.pack(fill="x")
-        self.lbl_code = ttk.Label(row, font=("Consolas", 22, "bold"))
-        self.lbl_code.pack(side="left")
-        ttk.Button(row, text="📋 Kopieren", command=lambda: app.copy_str(str(self.lbl_code.cget("text")))).pack(side="left", padx=12)
-        ttk.Button(row, text="↗ github.com/login/device", command=lambda: webbrowser.open(signin.PLACE)).pack(side="left")
-        app._wrapped(ttk.Label(self.code, style="Muted.TLabel", text="Gib nie einen Code ein, den du von jemand anderem bekommen hast. Dieser hier gilt nur für dieses Fenster.")).pack(fill="x")
+        self.sign_line(f)
+        self.line.pack(fill="x", pady=(8, 0))
+        self.sign_code(f)
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn = ttk.Button(low, text="🌐 Öffentlich melden", style="Accent.TButton", command=self.send)
@@ -153,51 +140,8 @@ class Window(tk.Toplevel):
         return app._report or (f"{pullcase.REPO}/issues/{got['no']}" if got else "")
 
     def look(self):
-        me = self.account.login
-        self.lbl_me.configure(text=f"Angemeldet als {me}." if me else "Nicht angemeldet. Das Werkzeug zeigt dir einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie.")
-        self.btn_sign.configure(text="Abmelden" if me else "Bei GitHub anmelden", state="disabled" if self.busy else "normal")
-        self.btn.configure(state="normal" if me and not self.busy and not missing(self.r) else "disabled")
-
-    def _work(self, job, done):
-        self.busy = True
-        self.look()
-
-        def run():
-            try:
-                got, exc = job(), None
-            except NotThere as e:
-                got, exc = None, e
-
-            def back():
-                if self.winfo_exists():
-                    self.busy = False
-                    done(got, exc)
-                    self.look()
-            self.app.q.put(("callback", back))
-        threading.Thread(target=run, daemon=True).start()
-
-    # ---------- Anmelden ----------
-    def sign(self):
-        if self.account.login:
-            self.account.sign_out()
-            self.lbl.configure(text="Abgemeldet. Der Zugang ist von diesem PC gelöscht. Bei GitHub lässt er sich unter Settings → Applications widerrufen.")
-            self.look()
-            return
-        self.lbl.configure(text="Hole einen Code …")
-        self._work(signin.begin, self._coded)
-
-    def _coded(self, got, exc):
-        if exc:
-            self.lbl.configure(text=str(exc))
-            return
-        self.lbl_code.configure(text=got["code"])
-        self.code.pack(fill="x", pady=(8, 0), before=self.box.master)
-        self.lbl.configure(text="Warte auf die Eingabe im Browser …")
-        self.after_idle(lambda: self._work(lambda: self.account.finish(signin.wait(got, lambda: self.closed)), self._signed))
-
-    def _signed(self, me, exc):
-        self.code.pack_forget()
-        self.lbl.configure(text=str(exc) if exc else "Angemeldet. Der Zugang liegt im Anmeldespeicher von Windows.")
+        super().look()
+        self.btn.configure(state="normal" if self.account.login and not self.busy and not missing(self.r) else "disabled")
 
     # ---------- Melden ----------
     def send(self):
