@@ -256,6 +256,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G171 | Hänger genauer festhalten | 1.158.0 |
 | G170 | MIDAS: Sammelfälle selbst vorschlagen | 1.159.0 |
 | G179 | MIDAS: weniger falsche Alarme, mehr sichere Funde | 1.160.0 |
+| G180 | „Problem melden“: weitere Schlüssel erkennen | 1.160.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

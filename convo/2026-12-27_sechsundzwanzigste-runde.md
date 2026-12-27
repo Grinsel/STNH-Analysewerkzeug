@@ -1,7 +1,7 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel)
-Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173) 1.157.1 (G177) 1.158.0 (G171) 1.159.0 (G170) 1.160.0 (G179)
+Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173) 1.157.1 (G177) 1.158.0 (G171) 1.159.0 (G170) 1.160.0 (G179) 1.160.1 (G180)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -230,3 +230,9 @@ Nachgerechnet an der Mod, die auf Grinsels PC installiert ist. Sie kann etwas ä
 - **Wirkung aus Events und Skriptwerten:** Bei 214 Eigenschaften liest die KI jetzt bis zu zwei kurze Ausschnitte mit. Urteile und fertige Ergebnisse bleiben gültig. Noch einmal gefragt wird nur, wo ein Verdacht offen ist und es jetzt mehr zu wissen gibt.
 - **Zeilennummern** unveränderter Einträge wandern bei „Prüfen, ohne KI“ mit.
 - Ob die sechs falschen Verdachtsfälle damit verschwinden, zeigt erst ein echter Lauf mit deiner lokalen KI.
+
+### G180 Weitere Schlüssel erkennen (1.160.1)
+
+- Alle vier Punkte werden herausgenommen und beim letzten Blick gemeldet: Schlüssel mit „AQ.“, von AWS, „Authorization: Basic“ und `?key=…`, Webhooks von Discord, gekürzte IPv6-Adressen, ein Benutzername ganz am Ende eines Pfads. Dazu ähnliche Angaben in Adressen wie `token=` und `secret=`.
+- Jeder Punkt hat einen Test. Ein zweiter prüft, dass gewöhnlicher Text stehen bleibt: Versionen, Mod-Schlüssel, Dateinamen, „Basic information“, `a::b`.
+- Auch gegen eigens gebaute lange Texte gemessen, nichts davon wird langsam.

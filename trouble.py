@@ -29,11 +29,20 @@ ISSUE = "https://github.com/Spock55000/STNH-Analysewerkzeug/issues/new"
 HEAD, TITLE = "[A.R.G.U.S.]", 120                # Anfang und Länge des Titels
 MOST = 60000                                     # Zeichen, mehr nimmt GitHub in einem Bericht nicht an
 
-SECRET = re.compile(r"\bAIza[\w\-]{20,}|\bgh[pousr]_\w{16,}|\bgithub_pat_\w{16,}|\bsk-[\w\-]{16,}|\bya29\.[\w\-.]{16,}|(?i:\bbearer\s+)[\w\-.=]{12,}")
+SECRET = re.compile(r"\bAIza[\w\-]{20,}|\bAQ\.[\w\-]{20,}|\bgh[pousr]_\w{16,}|\bgithub_pat_\w{16,}|\bsk-[\w\-]{16,}|\bya29\.[\w\-.]{16,}|\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"
+                    r"|(?i:\bbearer\s+)[\w\-.=+/~]{12,}|(?i:\bauthorization[\"']?\s{0,3}[:=]\s{0,3}[\"']?\w{1,20}[ \t]+)[\w\-.=+/~]{6,}"
+                    r"|(?i:\bbasic[ \t]+)(?=[A-Za-z+/]{0,200}[\d=])[A-Za-z0-9+/]{12,}={0,2}(?![\w])"      # „Basic information“ ist gewöhnlicher Text
+                    r"|(?i:(?<=[?&])(?:key|api_?key|token|access_token|auth|secret|password|sig|signature)=)[^\s&\"'<>#]{6,}"
+                    r"|(?i:\baws_?secret_?access_?key\b[\"']?\s{0,3}[=:]\s{0,3}[\"']?)[\w+/=]{20,}")
+# Mit so einer Adresse kann jeder in den Kanal schreiben
+HOOK = re.compile(r"\bhttps?://(?:[\w\-]{1,30}\.)?discord(?:app)?\.com/api/(?:v\d{1,2}/)?webhooks/[^\s\"'<>)]*", re.I)
 # Auch, was schon halb bereinigt ist (C:\\Users\\<user>\\…), und Namen wie O'Brien
 ROOT = re.compile(r"(?:\\\\\\\\|\\\\|(?<![:\w])//(?=[\w.\-]+[\\/])|\b[A-Za-z]:[\\/]+|(?<![\w/.<])/(?:home|Users|root|mnt|media|opt|usr|var|tmp|srv|run|private|Volumes)/)(?:[^\n\"'<>|*?„“]|(?<=\w)'(?=\w)|<\w{1,12}>)*[\\/]")
 MAIL = re.compile(r"(?<![\w.+\-])[\w.+\-]{1,64}@[\w\-]{1,63}(?:\.[\w\-]{1,63}){1,8}")
-IP = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?(?![\w.])|(?<![\w:])(?:[0-9a-f]{1,4}:){4,7}[0-9a-f]{1,4}(?![\w:])", re.I)
+IP = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?(?![\w.])|(?<![\w:])(?:[0-9a-f]{1,4}:){4,7}[0-9a-f]{1,4}(?![\w:])"
+                r"|(?<![\w:.])(?:f[cde][0-9a-f]{2}|2[0-9a-f]{3}|3[0-9a-f]{3})(?::[0-9a-f]{1,4}){0,6}::(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){0,6})?(?:%\w{1,15})?(?![\w:])", re.I)
+# „C:\\Users\\name“ ohne weiteren Teil: Dahinter steht kein Schrägstrich mehr, ROOT nimmt darum nur den Anfang heraus
+HOME = re.compile(r"((?:\b[A-Za-z]:|(?<![\w.]))[\\/]{1,4}(?:Users|Benutzer|home)[\\/]{1,4})(?!<)([^\\/\n\"'<>|*?:„“,;)\]]{1,60})(?=$|[\n\"'<>|*?:„“,;)\]])", re.I | re.M)
 URL = re.compile(r"\bhttps?://([\w.\-]+|\[[0-9a-f:]+\])(?::\d+)?[^\s\"'<>)]*", re.I)
 PUBLIC = ("github.com", "discord.com", "googleapis.com", "ai.google.dev", "ollama.com", "python.org", "claude.com", "anthropic.com")
 HERE = ("localhost", "127.0.0.1", "0.0.0.0")
@@ -55,7 +64,9 @@ def scrub(text: str, names=None, addresses=(), secrets=()) -> str:
     for s in secrets:
         if s and len(s) > 5:
             text = text.replace(s, "<secret>")
+    text = HOOK.sub("<secret>", text)
     text = SECRET.sub("<secret>", text)
+    text = HOME.sub(r"\1<user>", text)
     text = URL.sub(lambda m: m[0] if m[1].lower() in HERE or any(m[1].lower() == p or m[1].lower().endswith("." + p) for p in PUBLIC) else "<address>", text)
     text = ROOT.sub("<path>/", text)                         # nur der Dateiname bleibt
     text = MAIL.sub("<mail>", text)
@@ -71,11 +82,11 @@ def scrub(text: str, names=None, addresses=(), secrets=()) -> str:
 def leaks(text: str, names=None, addresses=(), secrets=()) -> list[str]:
     """Was trotz allem noch dasteht. Leer, wenn nichts gefunden wurde."""
     out = []
-    if SECRET.search(text) or any(s and len(s) > 5 and s in text for s in secrets):
+    if SECRET.search(text) or HOOK.search(text) or any(s and len(s) > 5 and s in text for s in secrets):
         out.append("ein Schlüssel oder eine Anmeldung")
     if any(re.search(rf"(?<![^\W_]){re.escape(n)}(?![^\W_])", text, re.I) for n in (me() if names is None else names)):
         out.append("dein Benutzername oder der Name deines Rechners")
-    if ROOT.search(text):
+    if ROOT.search(text) or HOME.search(text):
         out.append("ein voller Pfad")
     if MAIL.search(text):
         out.append("eine E-Mail-Adresse")

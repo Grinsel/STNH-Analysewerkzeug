@@ -37,6 +37,23 @@ class Text(unittest.TestCase):
             self.assertEqual(tb.leaks(got, **OWN), [], got)
         self.assertNotIn("ganz-eigener", tb.scrub("x ganz-eigener-schluessel y", **OWN))
 
+    def test_more_kinds_of_keys_and_addresses(self):
+        """Aus der Prüfung von Runde 25: Das blieb stehen und wurde auch nicht gemeldet."""
+        for said, kind in (("AQ.Ab8RN6" + "x7Kq" * 8, "Schlüssel"), ("AKIAIOSFODNN7EXAMPLE", "Schlüssel"), ("aws_secret_access_key = wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY", "Schlüssel"), ("Authorization: Basic dXNlcjpwYXNz", "Schlüssel"),
+                           ('"authorization": "Basic dXNlcjpwYXNzd29ydA=="', "Schlüssel"), ("basic dXNlcjpwYXNzd29yZA==", "Schlüssel"), ("https://generativelanguage.googleapis.com/v1/x?key=geheim123&alt=json", "Schlüssel"), ("https://discord.com/api/webhooks/123/geheim-DEF", "Schlüssel"),
+                           ("https://ptb.discord.com/api/v10/webhooks/1/geheim", "Schlüssel"), ("fe80::1ff:fe23:4567:890a%eth0", "Netz"), ("[fd00::12]:11434", "Netz"), ("2001:db8::1", "Netz"), ("C:\\Users\\fremder", "Pfad"), ("C:\\Users\\Eva Fremder, sagt er", "Pfad"),
+                           ("'C:\\\\Users\\\\fremder'", "Pfad"), ("/home/fremder", "Pfad"), ("file:///C:/Users/fremder", "Pfad")):
+            self.assertTrue(any(kind in x for x in tb.leaks(f"davor {said} danach" if kind != "Pfad" else f"davor {said}", [])), said)      # ohne Bereinigen fällt es auf
+            got = tb.scrub(f"davor {said}", [])
+            self.assertEqual(tb.leaks(got, []), [], got)
+            for x in ("geheim", "fremder", "dxnl", "wjal", "akia", "x7kq", "fe80", "fd00", "2001"):
+                self.assertNotIn(x, got.lower(), said)
+
+    def test_ordinary_text_stays(self):
+        for said in ("Basic information about traits", "basic requirements_not_met", "basic_income_from_trade_1", "a::b std::vector", "trait::x", "12::30", "key=value", "Taste: key = a", "common/x.txt?key", "https://discord.com/channels/1/2/3", "AQ. Ende", "common/Users/a",
+                     "Users/name im Text", "planet_modifier = { a = 0.1 }", "https://github.com/a/b?tab=readme", "7e555e79", "f97c0bb9 (beta)", "STH_borg_story.1007", "Python 3.13.1", "00_AKIA_traits.txt", "Der Bearer der Nachricht"):
+            self.assertEqual((tb.scrub(said, []), tb.leaks(said, [])), (said, []), said)
+
     def test_what_helps_stays(self):
         for said in ("common/traits/a.txt Zeile 12", "events/b.txt:7", "Version 1.152.0, 10.0.26300, Tk 8.6.15", "http://localhost:11434/api/tags", "https://github.com/Spock55000/STNH-Analysewerkzeug", "12:30:15.123  Knopf", "qwen3:27b", "a // b"):
             self.assertEqual(tb.scrub(said, **OWN), said)

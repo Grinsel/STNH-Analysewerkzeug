@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.160.1",
+  "datum": "27.12.2026",
+  "de": [
+   "„Problem melden“ erkennt mehr Schlüssel, Webhooks von Discord, gekürzte IPv6-Adressen und fremde Benutzernamen am Ende eines Pfads"
+  ],
+  "en": [
+   "“Report a problem” recognises more keys, Discord webhooks, shortened IPv6 addresses and other user names at the end of a path"
+  ],
+  "fi": [
+   "”Ilmoita ongelmasta” tunnistaa lisää avaimia, Discordin webhookit, lyhennetyt IPv6-osoitteet ja vieraat käyttäjänimet polun lopussa"
+  ]
+ },
+ {
   "version": "1.160.0",
   "datum": "27.12.2026",
   "de": [
