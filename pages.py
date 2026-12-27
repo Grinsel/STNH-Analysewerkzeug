@@ -2021,8 +2021,9 @@ class NewsPage:
 
     def remind(self):
         """Eine Zeile, solange die installierte Fassung von Stellaris nicht gesichert ist: Nach dem nächsten Update wäre ihr Stand weg."""
-        missing = vanilla.Stands(self.app.app_dir / "grundspiel").missing(self.app._paths()[1])
-        self.lbl_game.configure(text=f"⚠ Stellaris {missing} ist noch nicht gesichert. Nach dem nächsten Update lässt es sich nicht mehr vergleichen." if missing else "")
+        stands = vanilla.stands(self.app)
+        missing = stands.missing(self.app._paths()[1])
+        self.lbl_game.configure(text=f"⚠ Gesicherte Stellaris-Stände: {vanilla.LOST}" if stands.lost else f"⚠ Stellaris {missing} ist noch nicht gesichert. Nach dem nächsten Update lässt es sich nicht mehr vergleichen." if missing else "")
         return missing
 
     def forget(self):

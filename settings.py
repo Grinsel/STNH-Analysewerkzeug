@@ -15,6 +15,7 @@ import locate
 import look
 import places
 import sample
+import standfolder
 import tags
 import zoom
 from lang import tr
@@ -203,6 +204,8 @@ class Settings(tk.Toplevel):
             for ev in ("<Return>", "<FocusOut>"):
                 e.bind(ev, lambda _, k=key: self.apply(k))
             self.rows[key] = (var, mark, sub)
+        self.stands = standfolder.Place(self.item(page, "Gesicherte Stellaris-Stände", under=True), app, self._stands_moved)
+        self.stands.pack(fill="x")
         ttk.Label(page, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").pack(anchor="w")
 
     def _page_ai(self, page):
@@ -259,6 +262,12 @@ class Settings(tk.Toplevel):
         if not self.app.working:
             self.close()
             self.app.start_again()
+
+    def _stands_moved(self):
+        win = getattr(self.app, "_vanilla", None)            # das Fenster zum Vergleichen zeigt dieselben Stände
+        if win and win.winfo_exists():
+            win.fill_stands()
+            win.place_.refresh()
 
     def _reset(self):
         if messagebox.askyesno("Aussehen zurücksetzen", "Farbe, Form, Icon, Größe und die Plätze aller Fenster auf Standard zurücksetzen?\n\nAlles andere bleibt: Ordner, KI, Tags, Fälle, Vorschläge und gemerkte Filter.", parent=self, default="no"):

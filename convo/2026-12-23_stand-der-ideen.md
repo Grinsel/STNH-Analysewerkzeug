@@ -218,6 +218,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G140 | Aussehen auf Standard zurücksetzen | 1.134.1 |
 | G141 | Absturzbericht nennt die vermutliche Ursache | 1.134.2 |
 | G142 | „Läuft alles?“: Einrichtung auf Knopfdruck prüfen | 1.135.0 |
+| G148 | Gesicherte Stellaris-Stände: sehen, wo sie liegen, und den Ordner wählen | 1.136.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

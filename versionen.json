@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.136.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Gesicherte Stellaris-Stände: Im Fenster „Stellaris-Fassungen vergleichen“ und unter ⚙ Einstellungen, „Ordner“ steht jetzt, wo sie liegen, wie viele es sind und wie viel Platz sie brauchen",
+   "Der Ordner lässt sich ändern. Vorhandene Stände kommen auf Wunsch mit: Erst wird alles kopiert und geprüft, dann gehen die alten in den Papierkorb",
+   "Fehlt der gewählte Ordner, etwa eine externe Festplatte, sagt das Werkzeug genau das"
+  ],
+  "en": [
+   "Saved Stellaris states: the window “Compare Stellaris versions” and ⚙ Settings, “Folders” now show where they are, how many there are and how much space they take",
+   "The folder can be changed. Existing states come along if you like: everything is copied and checked first, then the old ones go to the recycle bin",
+   "If the chosen folder is missing, for example an external drive, the tool says exactly that"
+  ],
+  "fi": [
+   "Tallennetut Stellaris-tilat: Stellaris-versioiden vertailuikkuna ja ⚙ Asetukset, ”Kansiot” näyttävät nyt, missä ne ovat, montako niitä on ja paljonko tilaa ne vievät",
+   "Kansion voi vaihtaa. Olemassa olevat tilat tulevat halutessasi mukaan: ensin kaikki kopioidaan ja tarkistetaan, sitten vanhat siirretään roskakoriin",
+   "Jos valittu kansio puuttuu, esimerkiksi ulkoinen levy, työkalu kertoo juuri sen"
+  ]
+ },
+ {
   "version": "1.135.0",
   "datum": "27.12.2026",
   "de": [

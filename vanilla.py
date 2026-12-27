@@ -1,7 +1,8 @@
 """
 Stellaris-Fassungen vergleichen: Was hat sich im Grundspiel geändert, und was heißt das für die Mod?
 
-  Stands     gesicherte Stände in grundspiel/, je Fassung ein gepacktes Zip mit den Textdateien. Der Spielordner wird nur gelesen
+  Stands     gesicherte Stände, je Fassung ein gepacktes Zip mit den Textdateien. Der Spielordner wird nur gelesen
+  stands     die eine Stelle, die sagt, wo sie liegen: neben dem Werkzeug in grundspiel/ oder in dem Ordner, den man wählt (standfolder.py)
   Between    zwei Stände oder ein Stand und das installierte Spiel, passend für modnews.compare: verglichen wird nach Definitionen, nicht nach Zeilen
   sort_out   drei Gruppen: was die Mod überschreibt, was sie noch benutzt und es nicht mehr gibt, und der Rest
   Window     sichern, vergleichen, ansehen. Ein Fall entsteht nur auf Klick
@@ -26,6 +27,7 @@ import guard
 import modnews
 import places
 import report as rp
+import standfolder
 import tables
 import widetable
 import winhelp
@@ -33,6 +35,8 @@ from lang import num, tr
 
 FOLDERS = ("common", "events", "interface", "localisation/english", "localisation/german")
 META = "stand.json"
+HOME = "grundspiel"                              # neben dem Werkzeug, solange nichts anderes gewählt ist
+LOST = "Dieser Ordner ist gerade nicht da. Liegt er auf einer externen Festplatte, bitte anschließen."
 INSTALLED = "installiert"
 OVER, USED, REST = "Überschreibt die Mod", "Benutzt die Mod noch, im Grundspiel weggefallen", "Übrige Änderungen"
 GROUPS = (OVER, USED, REST)
@@ -61,6 +65,8 @@ class Stand:
         with zipfile.ZipFile(file) as z:
             meta = json.loads(guard.member(z, META, guard.SMALL))
             self.sums = {i.filename: i.CRC for i in z.infolist() if i.filename != META}
+        if set(meta) != {"version", "build", "date", "files"} or meta["files"] != len(self.sums) or not all(n.startswith(FOLDERS) for n in self.sums):
+            raise ValueError("kein eigener Stand")           # im gewählten Ordner können fremde Zip-Dateien liegen
         self.version, self.build, self.date = str(meta["version"]), str(meta["build"]), str(meta["date"])
 
     @property
@@ -85,8 +91,13 @@ class Game:
 
 
 class Stands:
-    def __init__(self, folder: Path):
-        self.folder = folder
+    def __init__(self, folder: Path, chosen: bool = False):
+        """chosen: selbst gewählt. Fehlt er dann, ist vielleicht nur die Festplatte nicht angeschlossen."""
+        self.folder, self.chosen = folder, chosen
+
+    @property
+    def lost(self) -> bool:
+        return self.chosen and not self.folder.is_dir()
 
     def all(self) -> list[Stand]:
         """Neueste zuerst. Was sich nicht lesen lässt, fehlt einfach."""
@@ -99,11 +110,15 @@ class Stands:
         return sorted(out, key=lambda s: (s.date, s.file.name), reverse=True)
 
     def missing(self, game: Path | None) -> str:
-        """Fassung des installierten Spiels, wenn es davon noch keinen Stand gibt."""
+        """Fassung des installierten Spiels, wenn es davon noch keinen Stand gibt. Leer auch, wenn sich das gerade nicht sagen lässt."""
+        if self.lost:
+            return ""
         version, build = build_of(game) if game else ("", "")
         return version if version and all(s.build != build for s in self.all()) else ""
 
     def save(self, game: Path, say=lambda text: None) -> Path:
+        if self.lost:                                        # nie still einen neuen anlegen
+            raise OSError(tr(LOST))
         version, build = build_of(game)
         files, date = files_of(game), time.strftime("%Y-%m-%d")
         if not version or not files:
@@ -125,6 +140,11 @@ class Stands:
         finally:
             new.unlink(missing_ok=True)
         return target
+
+
+def stands(app) -> Stands:
+    chosen = str(app.cfg.get("stands_dir") or "").strip()
+    return Stands(Path(chosen), True) if chosen else Stands(app.app_dir / HOME)
 
 
 class Between:
@@ -218,7 +238,7 @@ class Window(tk.Toplevel):
 
     def __init__(self, app):
         super().__init__(app)
-        self.app, self.stands, self.rows, self.found, self.names = app, Stands(app.app_dir / "grundspiel"), {}, {}, ("", "")
+        self.app, self.rows, self.found, self.names = app, {}, {}, ("", "")
         self.title("Stellaris-Fassungen vergleichen")
         s = app.scale
         places.remember(app, self, "vanilla", (int(1180 * s), int(700 * s)))
@@ -231,6 +251,8 @@ class Window(tk.Toplevel):
         self.btn_save.pack(side="right", anchor="n")
         self.lbl_now = app._wrapped(ttk.Label(row))
         self.lbl_now.pack(side="left", fill="x", expand=True, padx=(0, 10))
+        self.place_ = standfolder.Place(f, app, self.fill_stands)
+        self.place_.pack(fill="x", pady=(8, 0))
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(8, 6))
         ttk.Label(row, text="Von:").pack(side="left")
@@ -284,6 +306,10 @@ class Window(tk.Toplevel):
     def game(self) -> Path | None:
         return self.app._paths()[1]
 
+    @property
+    def stands(self) -> Stands:
+        return stands(self.app)
+
     # ---------- Stände ----------
     def fill_stands(self):
         self.saved = self.stands.all()
@@ -292,7 +318,9 @@ class Window(tk.Toplevel):
         for c, values in ((self.cmb_old, old), (self.cmb_new, new)):
             c.configure(values=values)
             c.current(0) if values else c.set("")
-        if missing := self.stands.missing(self.game):
+        if self.stands.lost:
+            text = f"⚠ {tr(LOST)}"
+        elif missing := self.stands.missing(self.game):
             size = sum(p.stat().st_size for p in files_of(self.game).values()) / 1_048_576
             text = f"⚠ {missing} ist noch nicht gesichert. Nach dem nächsten Update ist dieser Stand weg. Gepackt braucht er etwa {num(size / 5, 0)} MB."
         else:
@@ -302,7 +330,7 @@ class Window(tk.Toplevel):
 
     def look(self):
         busy, i, j = self.app._busy, self.cmb_old.current(), self.cmb_new.current()
-        self.btn_save.configure(state="normal" if self.game and not busy else "disabled", style="Accent.TButton" if self.stands.missing(self.game) else "TButton")
+        self.btn_save.configure(state="normal" if self.game and not busy and not self.stands.lost else "disabled", style="Accent.TButton" if self.stands.missing(self.game) else "TButton")
         self.btn_drop.configure(state="normal" if i >= 0 and not busy else "disabled")
         self.btn.configure(state="normal" if i >= 0 and j >= 0 and not busy else "disabled")
 
@@ -325,6 +353,7 @@ class Window(tk.Toplevel):
 
     def _saved(self, file: Path):
         self.fill_stands()
+        self.place_.refresh()
         self.app.news_page.remind()
         self.lbl.configure(text=f"Gesichert: {file.name}, {num(file.stat().st_size / 1_048_576)} MB. Die Datei bleibt auf diesem PC.")
 
@@ -333,6 +362,7 @@ class Window(tk.Toplevel):
         if messagebox.askyesno("Stand löschen", f"Den gesicherten Stand {s.label} in den Papierkorb legen?\n\nIst diese Fassung nicht mehr installiert, lässt er sich nicht neu anlegen.", icon="warning", default="no", parent=self):
             winhelp.recycle([s.file])
             self.fill_stands()
+            self.place_.refresh()
 
     # ---------- Vergleich ----------
     def run(self):

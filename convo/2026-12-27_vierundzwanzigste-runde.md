@@ -1,7 +1,7 @@
 # Vierundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Grinsels Claude arbeitet die Punkte der Reihe nach ab)
-Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0.
+Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0. G148 in 1.136.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -230,3 +230,9 @@ Der Wächter kennt 46 Stellen, die in eine Datei schreiben (`WRITES`), je mit ei
 - „–“ steht für „nicht eingerichtet“ und zählt nicht als Fehler: Claude, ein fehlendes Bildmodell, Git bei der öffentlichen Fassung und Ollama, wenn es nicht installiert ist. Ist es installiert und antwortet nicht, steht dort ✗.
 - Von Ollama wird nur die Liste der Modelle gelesen. Claude Code wird nur gesucht, nicht gestartet.
 - Unter 2 GB freiem Platz gibt es ein ✗. Die Zahl steht als `SPACE` oben in der Datei.
+
+**G148 (1.136.0), erledigt.** Wo die Stände liegen, sagt nur noch `vanilla.stands`. Zeigen und Wechseln stehen in `standfolder.py`.
+
+- **Umziehen:** Jede Kopie wird mit ihrer Prüfsumme verglichen. Erst wenn alle stimmen, gilt der neue Ordner, und erst danach gehen die alten in den Papierkorb. Schlägt etwas fehl, verschwinden nur die neuen Kopien.
+- **Fremde Zip-Dateien** erkennt das Werkzeug am Inhalt, nicht am Namen: Die Angaben im Zip müssen genau passen, und alle Dateien müssen aus den fünf gesicherten Ordnern stammen. Schon gesicherte Stände gelten weiter.
+- **Zusätzlich** gesperrt sind Ordner, die nur über eine Verknüpfung in Mod oder Spiel führen.

@@ -4,12 +4,14 @@ import sys
 import tempfile
 import time
 import unittest
+import zipfile
 from pathlib import Path
 from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import modnews  # noqa: E402
+import standfolder as sf  # noqa: E402
 import vanilla as v  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -76,7 +78,108 @@ class Compare(unittest.TestCase):
         self.assertIn("grundspiel/", (Path(v.__file__).parent / ".gitignore").read_text(encoding="utf-8").splitlines())
 
 
+class Move(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.stands, self.new = v.Stands(self.root / "alt"), self.root / "neu"
+        self.new.mkdir()
+        for version in ("v4.6", "v4.7"):
+            self.stands.save(write(self.root / version, OLD, version))
+        self.files = [s.file for s in self.stands.all()]
+
+    def test_every_copy_is_checked_and_nothing_replaced(self):
+        name = self.files[0].name
+        (self.new / name).write_bytes(b"fremd")
+        made = sf.copy(self.files, self.new)
+        self.assertEqual((len(made), (self.new / name).read_bytes()), (2, b"fremd"))
+        self.assertEqual({s.version for s in v.Stands(self.new).all()}, {"v4.6", "v4.7"})
+        self.assertEqual(sf.copy(self.files, self.new), [])                     # liegt schon alles da
+        self.assertTrue(all(f.is_file() for f in self.files))
+        self.assertFalse(list(self.new.glob("*.neu")))
+
+    def test_a_fault_leaves_the_old_folder_as_it_was(self):
+        real, calls = sf.shutil.copyfile, []
+
+        def second_breaks(a, b):
+            calls.append(a)
+            real(a, b)
+            if len(calls) == 2:
+                Path(b).write_bytes(b"kaputt")
+        with mock.patch.object(sf.shutil, "copyfile", second_breaks), self.assertRaises(OSError):
+            sf.copy(self.files, self.new)
+        self.assertEqual((list(self.new.iterdir()), len(self.stands.all())), ([], 2))
+        with mock.patch.object(sf.shutil, "disk_usage", return_value=mock.Mock(free=10)), self.assertRaises(OSError) as why:
+            sf.copy(self.files, self.new)
+        self.assertIn("zu wenig Platz", str(why.exception))
+        self.assertEqual(list(self.new.iterdir()), [])
+
+    def test_foreign_archives_are_not_ours(self):
+        for n, members in enumerate(({"x.txt": "a"}, {v.META: json.dumps({"version": "1", "build": "1", "date": "2026-01-01", "files": 1}), "fremd/x.txt": "a"},
+                                     {v.META: json.dumps({"version": "1", "build": "1", "date": "2026-01-01"})}, {v.META: "[]"})):
+            with zipfile.ZipFile(self.stands.folder / f"fremd{n}.zip", "w") as z:
+                for name, text in members.items():
+                    z.writestr(name, text)
+        self.assertEqual(sorted(s.file for s in self.stands.all()), sorted(self.files))
+
+    def test_missing_chosen_folder_is_said_and_never_made(self):
+        s = v.Stands(self.root / "platte" / "stände", True)
+        self.assertEqual((s.lost, s.all(), s.missing(self.root / "v4.6")), (True, [], ""))
+        with self.assertRaises(OSError):
+            s.save(self.root / "v4.6")
+        self.assertFalse(s.folder.exists() or s.folder.parent.exists())
+        self.assertFalse(v.Stands(self.root / "nie").lost)                      # der eigene Ordner entsteht erst beim ersten Sichern
+
+    def test_not_in_the_mod_the_game_or_their_data(self):
+        r = self.root
+        for name in ("mod/a", "spiel/b", "Stellaris/logs", "Stellaris/save games", "Stellaris/x", "steam/workshop/content/1", "frei", "spiel2"):
+            (r / name).mkdir(parents=True)
+        cfg = {"mod_root": str(r / "mod"), "game_root": str(r / "spiel"), "log_dir": str(r / "Stellaris" / "logs"), "save_root": str(r / "Stellaris" / "save games"), "mod_public": ""}
+        with mock.patch.object(sf.locate, "documents", lambda: []):
+            got = {name: bool(sf.forbidden(r / name, cfg)) for name in ("mod", "mod/a", "spiel", "spiel/b", "Stellaris/x", "Stellaris", "steam/workshop/content/1", "frei", "spiel2")}
+        self.assertEqual([n for n, no in got.items() if not no], ["frei", "spiel2"])
+
+
 class InTheTool(AppCase):
+    def test_change_the_folder(self):
+        app = self.app
+        app.app_dir = app.CASES.parent
+        base = app.CASES.parent
+        game, new = write(base / "spiel", OLD, "v4.6.2"), base / "platte"
+        new.mkdir()
+        v.stands(app).save(game)
+        app.show_settings("folders")
+        place, gone = app._settings.stands, []
+
+        def wait(done):
+            end = time.time() + 20
+            while not done() and time.time() < end:
+                app.update()
+                time.sleep(.01)
+            self.assertTrue(done())
+        wait(lambda: "1 Stand" in place.lbl.cget("text"))
+        self.assertIn(str(base / v.HOME), place.lbl.cget("text"))
+        with mock.patch.object(app, "_paths", lambda: (base, game)), mock.patch.object(sf.locate, "documents", lambda: []), \
+                mock.patch.object(sf.winhelp, "recycle", lambda files: gone.extend(files) or [f.unlink() for f in files] or True), mock.patch.object(sf.filedialog, "askdirectory", lambda **k: str(new)):
+            with mock.patch.object(sf.messagebox, "askyesnocancel", return_value=None):
+                place.choose()
+            self.assertEqual(app.cfg["stands_dir"], "")
+            with mock.patch.object(sf.messagebox, "askyesnocancel", return_value=True), mock.patch.object(sf, "copy", side_effect=OSError("voll")):
+                place.choose()
+                wait(lambda: not app._busy)
+            self.assertEqual((app.cfg["stands_dir"], gone), ("", []))           # ging schief: alles wie vorher
+            with mock.patch.object(sf.messagebox, "askyesnocancel", return_value=True):
+                place.choose()
+                wait(lambda: not app._busy)
+            self.assertEqual((app.cfg["stands_dir"], len(gone), len(v.stands(app).all())), (str(new), 1, 1))
+            new.rename(base / "abgezogen")
+            app.news_page.remind()
+            self.assertIn("externen Festplatte", app.news_page.lbl_game.cget("text"))
+            place.refresh()
+            wait(lambda: "externen Festplatte" in place.lbl.cget("text"))
+        app._settings.close()
+
     def test_save_compare_and_make_a_case(self):
         app = self.app
         app.app_dir = app.CASES.parent

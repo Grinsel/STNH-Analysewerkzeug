@@ -9270,5 +9270,117 @@
  "Das ist ein Fehler im Werkzeug. Bitte diesen Text kopieren und melden.": {
   "en": "This is an error in the tool. Please copy this text and report it.",
   "fi": "Tämä on virhe työkalussa. Kopioi tämä teksti ja ilmoita siitä."
+ },
+ "Gesicherte Stellaris-Stände": {
+  "en": "Saved Stellaris states",
+  "fi": "Tallennetut Stellaris-tilat"
+ },
+ "Dieser Ordner ist gerade nicht da. Liegt er auf einer externen Festplatte, bitte anschließen.": {
+  "en": "This folder is not there at the moment. If it is on an external drive, please connect it.",
+  "fi": "Tätä kansiota ei nyt löydy. Jos se on ulkoisella levyllä, liitä levy."
+ },
+ "⚠ Gesicherte Stellaris-Stände: {}": {
+  "en": "⚠ Saved Stellaris states: {}",
+  "fi": "⚠ Tallennetut Stellaris-tilat: {}"
+ },
+ "Ordner ändern …": {
+  "en": "Change folder …",
+  "fi": "Vaihda kansio …"
+ },
+ "Ordner ändern": {
+  "en": "Change folder",
+  "fi": "Vaihda kansio"
+ },
+ "Noch kein Stand gesichert": {
+  "en": "No state saved yet",
+  "fi": "Yhtään tilaa ei ole vielä tallennettu"
+ },
+ "1 Stand, {}": {
+  "en": "1 state, {}",
+  "fi": "1 tila, {}"
+ },
+ "{} Stände, {}": {
+  "en": "{} states, {}",
+  "fi": "{} tilaa, {}"
+ },
+ "Das ist ein Ordner im Steam-Workshop. Steam räumt dort selbst auf.": {
+  "en": "This folder is in the Steam Workshop. Steam cleans up there itself.",
+  "fi": "Tämä kansio on Steam Workshopissa. Steam siivoaa siellä itse."
+ },
+ "Das ist ein Ordner in der Mod. Dort ändert das Werkzeug nichts.": {
+  "en": "This folder is in the mod. The tool changes nothing there.",
+  "fi": "Tämä kansio on modissa. Työkalu ei muuta siellä mitään."
+ },
+ "Das ist ein Ordner im Spiel. Dort ändert das Werkzeug nichts.": {
+  "en": "This folder is in the game. The tool changes nothing there.",
+  "fi": "Tämä kansio on pelissä. Työkalu ei muuta siellä mitään."
+ },
+ "Das ist ein Ordner mit Daten von Stellaris. Dort ändert das Werkzeug nichts.": {
+  "en": "This folder holds data of Stellaris. The tool changes nothing there.",
+  "fi": "Tässä kansiossa on Stellariksen tietoja. Työkalu ei muuta siellä mitään."
+ },
+ "Dort ist zu wenig Platz: frei sind {}, gebraucht werden {}.": {
+  "en": "There is too little space: {} are free, {} are needed.",
+  "fi": "Tilaa on liian vähän: vapaana {}, tarvitaan {}."
+ },
+ "Kopiere die gesicherten Stände … {}/{}": {
+  "en": "Copying the saved states … {}/{}",
+  "fi": "Kopioidaan tallennettuja tiloja … {}/{}"
+ },
+ "Kopiere die gesicherten Stände …": {
+  "en": "Copying the saved states …",
+  "fi": "Kopioidaan tallennettuja tiloja …"
+ },
+ "Die Kopie von {} stimmt nicht mit der Vorlage überein.": {
+  "en": "The copy of {} does not match the original.",
+  "fi": "Kopio tiedostosta {} ei vastaa alkuperäistä."
+ },
+ "Gerade läuft noch etwas. Bitte danach noch einmal.": {
+  "en": "Something is still running. Please try again afterwards.",
+  "fi": "Jokin on vielä käynnissä. Yritä sen jälkeen uudelleen."
+ },
+ "Ordner für gesicherte Stellaris-Stände": {
+  "en": "Folder for saved Stellaris states",
+  "fi": "Kansio tallennetuille Stellaris-tiloille"
+ },
+ "In diesen Ordner lässt sich nichts schreiben.": {
+  "en": "Nothing can be written to this folder.",
+  "fi": "Tähän kansioon ei voi kirjoittaa."
+ },
+ "Der bisherige Ordner ist gerade nicht da: {}": {
+  "en": "The previous folder is not there at the moment: {}",
+  "fi": "Aiempaa kansiota ei nyt löydy: {}"
+ },
+ "Trotzdem wechseln? Was dort gesichert ist, bleibt dort und lässt sich später wieder auswählen.": {
+  "en": "Change anyway? What is saved there stays there and can be chosen again later.",
+  "fi": "Vaihdetaanko silti? Siellä oleva säilyy ja sen voi valita myöhemmin uudelleen."
+ },
+ "Die vorhandenen Stände mitnehmen? Es sind {}, zusammen {}.": {
+  "en": "Take the existing states along? There are {}, {} in total.",
+  "fi": "Otetaanko olemassa olevat tilat mukaan? Niitä on {}, yhteensä {}."
+ },
+ "Ja: Sie werden kopiert und geprüft, die alten kommen danach in den Papierkorb.": {
+  "en": "Yes: they are copied and checked, then the old ones go to the recycle bin.",
+  "fi": "Kyllä: ne kopioidaan ja tarkistetaan, sitten vanhat siirretään roskakoriin."
+ },
+ "Nein: Sie bleiben, wo sie sind.": {
+  "en": "No: they stay where they are.",
+  "fi": "Ei: ne jäävät paikoilleen."
+ },
+ "Der neue Ordner gilt.": {
+  "en": "The new folder is in use.",
+  "fi": "Uusi kansio on käytössä."
+ },
+ "Alles umgezogen und geprüft.": {
+  "en": "Everything moved and checked.",
+  "fi": "Kaikki siirretty ja tarkistettu."
+ },
+ "Kopiert und geprüft. Die alten Dateien ließen sich nicht löschen, sie liegen noch im alten Ordner.": {
+  "en": "Copied and checked. The old files could not be deleted, they are still in the old folder.",
+  "fi": "Kopioitu ja tarkistettu. Vanhoja tiedostoja ei voitu poistaa, ne ovat yhä vanhassa kansiossa."
+ },
+ "Der alte Ordner gilt weiter, nichts ist weg. {}": {
+  "en": "The old folder is still in use, nothing is lost. {}",
+  "fi": "Vanha kansio on yhä käytössä, mitään ei ole kadonnut. {}"
  }
 }
