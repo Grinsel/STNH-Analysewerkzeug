@@ -126,6 +126,17 @@ class TheText(unittest.TestCase):
         import re
         return {k: v.strip() for k, v in zip(*[iter(re.split(r"^### (.+)$", text, flags=re.M)[1:])] * 2)}
 
+    def test_no_line_begins_like_a_field_or_an_order(self):
+        """Leerraum am Anfang verbarg das vorher, und zweimal angewendet kam etwas anderes heraus."""
+        for space in ("", " ", "\t", "   ", "\xa0", "\u3000", "\u2028", "\x85", "\x1f", "\ufeff"):
+            for line in ("### Cause", "# Problem ##", "Status: fixed", "**Tags**: a", "fixed in : 1.2"):
+                for x in (space + line, f"a\n{space}{line}\n\nb", f"a\r\n\r\n{space}{line}"):
+                    got = t.calm(x)
+                    self.assertEqual(t.calm(got), got, repr(x))
+                    self.assertNotRegex(got, r"(?im)^\W*?#{1,6}\s|^[\s*]*(status|tags|fixed in)", repr(x))
+        self.assertIn("@<!-- -->name", t.calm("`@name"))      # ein einzelnes ` ist noch kein Code
+        self.assertEqual(t.calm("`@name` bleibt"), "`@name` bleibt")
+
     def test_same_headings_as_the_form(self):
         got = self.heads(t.body(self.report(), ["Bug", "Event"], "https://discord.com/channels/1/2"))
         self.assertEqual((got["Mod version"], got["Stellaris version"], got["Tags"], got["OS"], got["Game mode"], got["Save game"], got["Discord"]),

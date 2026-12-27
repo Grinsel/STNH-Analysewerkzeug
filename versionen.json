@@ -1,5 +1,216 @@
 [
  {
+  "version": "1.141.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Sicherheit: Pfade aus Falldateien und aus Antworten einer KI öffnet das Werkzeug nur noch auf deinem PC und in den Ordnern aus deinen Einstellungen"
+  ],
+  "en": [
+   "Security: the tool now only opens paths from case files and from AI answers on your PC and in the folders from your settings"
+  ],
+  "fi": [
+   "Turvallisuus: työkalu avaa tapaustiedostojen ja tekoälyn vastausten polut enää vain omalla tietokoneellasi ja asetustesi kansioissa"
+  ]
+ },
+ {
+  "version": "1.141.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Benchmarks: Eine eingerichtete KI im Internet (Gemini) kann dieselben Fälle lösen. Vor dem Start steht dabei, wie viele Fälle und höchstens wie viele Anfragen es werden",
+   "Ist die Grenze beim Anbieter erreicht, hält der Lauf an. „Fortsetzen“ macht später dort weiter, Fertiges bleibt"
+  ],
+  "en": [
+   "Benchmarks: an AI on the internet that you have set up (Gemini) can solve the same cases. Before the start it shows how many cases and at most how many requests there will be",
+   "If the provider’s limit is reached, the run stops. “Continue” goes on from there later, finished work is kept"
+  ],
+  "fi": [
+   "Vertailut: käyttöön otettu internetissä oleva tekoäly (Gemini) voi ratkaista samat tapaukset. Ennen aloitusta näytetään tapausten ja pyyntöjen enimmäismäärä",
+   "Jos palveluntarjoajan raja tulee vastaan, ajo pysähtyy. ”Jatka” jatkaa siitä myöhemmin, valmis säilyy"
+  ]
+ },
+ {
+  "version": "1.140.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Gemini lässt sich einrichten: ⚙ Einstellungen, „KI“, „Weitere KI“. Nötig ist ein eigener Schlüssel von Google, er liegt nur im Anmeldespeicher von Windows",
+   "Danach gibt es „☁ Mit Gemini analysieren“ in der Fehlersuche und „Gemini“ als Prüfer. Vor jeder Anfrage kommt eine eigene Rückfrage. „automatisch“ geht weiter nur an Claude",
+   "Wer nichts einrichtet, sieht keinen neuen Knopf"
+  ],
+  "en": [
+   "Gemini can be set up: ⚙ Settings, “AI”, “Other AI”. You need your own key from Google, it is only kept in the Windows Credential Manager",
+   "Then there is “☁ Analyse with Gemini” in bug hunting and “Gemini” as a checker. Its own question comes before every request. “automatic” still only goes to Claude",
+   "If you set up nothing, you see no new button"
+  ],
+  "fi": [
+   "Geminin voi ottaa käyttöön: ⚙ Asetukset, ”Tekoäly”, ”Muu tekoäly”. Tarvitset oman Google-avaimen, joka on vain Windowsin tunnistetietojen hallinnassa",
+   "Sen jälkeen vianetsinnässä on ”☁ Analysoi: Gemini” ja tarkistajana ”Gemini”. Ennen jokaista pyyntöä kysytään erikseen. ”automaattinen” menee edelleen vain Claudelle",
+   "Jos et ota mitään käyttöön, et näe uutta painiketta"
+  ]
+ },
+ {
+  "version": "1.139.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Vorbereitung für Gemini: Das Werkzeug kann eine KI im Internet mit eigenem Schlüssel fragen. Sie darf wie die lokale KI nur suchen und lesen. Zu bedienen ist das ab der nächsten Version",
+   "„Abbrechen“ trennt die Verbindung zur KI jetzt wirklich sofort. Unter Windows rechnete Ollama sonst noch weiter, bis das nächste Zeichen kam"
+  ],
+  "en": [
+   "Preparation for Gemini: the tool can ask an AI on the internet with your own key. Like the local AI it may only search and read. You can use it from the next version on",
+   "“Cancel” now really cuts the connection to the AI at once. On Windows, Ollama otherwise kept computing until the next character arrived"
+  ],
+  "fi": [
+   "Valmistelu Geminille: työkalu voi kysyä internetissä olevalta tekoälyltä omalla avaimellasi. Paikallisen tekoälyn tavoin se saa vain hakea ja lukea. Käytettävissä seuraavasta versiosta alkaen",
+   "”Peruuta” katkaisee yhteyden tekoälyyn nyt todella heti. Windowsissa Ollama jatkoi muuten laskemista, kunnes seuraava merkki saapui"
+  ]
+ },
+ {
+  "version": "1.138.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neuer Knopf „📥 Antwort einfügen …“: Antworten von ChatGPT, Gemini und anderen aus dem Browser kommen in den Fall. Sie werden ohne KI geprüft, auf Wunsch prüft danach die lokale KI oder Claude",
+   "„📋 Prompt kopieren“ gibt es jetzt für Claude Code und für den Browser. Die Fassung für den Browser verlangt nichts, was die KI dort nicht kann, und enthält keinen Benutzernamen",
+   "Die vorige Analyse bleibt erhalten: Rechtsklick in „KI-Analyse“ zeigt die letzte Antwort jeder KI"
+  ],
+  "en": [
+   "New button “📥 Paste answer …”: answers from ChatGPT, Gemini and others in the browser come into the case. They are checked without AI, and on request the local AI or Claude checks them afterwards",
+   "“📋 Copy prompt” now comes for Claude Code and for the browser. The browser version asks for nothing the AI cannot do there and contains no user name",
+   "The previous analysis is kept: right-click in “AI analysis” shows the last answer of each AI"
+  ],
+  "fi": [
+   "Uusi painike ”📥 Liitä vastaus …”: ChatGPT:n, Geminin ja muiden vastaukset selaimesta tulevat tapaukseen. Ne tarkistetaan ilman tekoälyä, ja halutessasi paikallinen tekoäly tai Claude tarkistaa ne sen jälkeen",
+   "”📋 Kopioi kehote” on nyt sekä Claude Codelle että selaimeen. Selainversio ei pyydä mitään, mihin tekoäly ei siellä pysty, eikä sisällä käyttäjänimeä",
+   "Edellinen analyysi säilyy: hiiren oikea painike kohdassa ”Tekoälyanalyysi” näyttää kunkin tekoälyn viimeisen vastauksen"
+  ]
+ },
+ {
+  "version": "1.137.0",
+  "datum": "27.12.2026",
+  "de": [
+   "„Texte & Vorschau“: Beim Tippen erscheinen Vorschläge aus Schlüsseln, deutschen und englischen Texten. Ein leeres Feld zeigt, was du zuletzt angesehen hast",
+   "Eine getippte Korrektur geht nicht mehr verloren, wenn du einen anderen Treffer anklickst oder neu suchst. Sie bleibt auch nach einem Neustart, ein ✎ am Treffer zeigt sie an",
+   "Rechts steht am Anfang, wofür der Reiter da ist. Wird nichts gefunden, kommen ähnliche Schreibweisen",
+   "Rechtsklick auf einen Treffer kopiert oder übernimmt ihn in die Fehlersuche. „Kommt vor in“ öffnet die Stelle. Mit dem Haken und leerem Feld kommen alle fehlenden Texte"
+  ],
+  "en": [
+   "“Texts & preview”: suggestions from keys, German and English texts appear while typing. An empty field shows what you looked at last",
+   "A typed correction is no longer lost when you click another hit or search again. It also stays after a restart, a ✎ on the hit marks it",
+   "At first the right side explains what the tab is for. If nothing is found, similar spellings are offered",
+   "Right-click on a hit copies it or uses it in bug hunting. “Occurs in” opens the place. With the tick and an empty field you get all missing texts"
+  ],
+  "fi": [
+   "”Tekstit ja esikatselu”: kirjoittaessa näkyy ehdotuksia avaimista sekä saksan- ja englanninkielisistä teksteistä. Tyhjä kenttä näyttää viimeksi katsotut",
+   "Kirjoitettu korjaus ei enää katoa, kun napsautat toista osumaa tai haet uudelleen. Se säilyy myös uudelleenkäynnistyksen jälkeen, ja ✎ osuman kohdalla merkitsee sen",
+   "Oikealla kerrotaan aluksi, mihin välilehti on tarkoitettu. Jos mitään ei löydy, tarjotaan samankaltaisia kirjoitusasuja",
+   "Osuman hiiren oikea painike kopioi sen tai käyttää sitä vianetsinnässä. ”Esiintyy kohdassa” avaa paikan. Kun ruutu on valittuna ja kenttä tyhjä, näet kaikki puuttuvat tekstit"
+  ]
+ },
+ {
+  "version": "1.136.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Gesicherte Stellaris-Stände: Im Fenster „Stellaris-Fassungen vergleichen“ und unter ⚙ Einstellungen, „Ordner“ steht jetzt, wo sie liegen, wie viele es sind und wie viel Platz sie brauchen",
+   "Der Ordner lässt sich ändern. Vorhandene Stände kommen auf Wunsch mit: Erst wird alles kopiert und geprüft, dann gehen die alten in den Papierkorb",
+   "Fehlt der gewählte Ordner, etwa eine externe Festplatte, sagt das Werkzeug genau das"
+  ],
+  "en": [
+   "Saved Stellaris states: the window “Compare Stellaris versions” and ⚙ Settings, “Folders” now show where they are, how many there are and how much space they take",
+   "The folder can be changed. Existing states come along if you like: everything is copied and checked first, then the old ones go to the recycle bin",
+   "If the chosen folder is missing, for example an external drive, the tool says exactly that"
+  ],
+  "fi": [
+   "Tallennetut Stellaris-tilat: Stellaris-versioiden vertailuikkuna ja ⚙ Asetukset, ”Kansiot” näyttävät nyt, missä ne ovat, montako niitä on ja paljonko tilaa ne vievät",
+   "Kansion voi vaihtaa. Olemassa olevat tilat tulevat halutessasi mukaan: ensin kaikki kopioidaan ja tarkistetaan, sitten vanhat siirretään roskakoriin",
+   "Jos valittu kansio puuttuu, esimerkiksi ulkoinen levy, työkalu kertoo juuri sen"
+  ]
+ },
+ {
+  "version": "1.135.0",
+  "datum": "27.12.2026",
+  "de": [
+   "⚙ Einstellungen, „Wartung“: „Läuft alles?“ prüft Ordner, Git, Ollama und Modelle, Claude Code, Wörterbücher, Platz und Fälle. Zu jedem ✗ steht dabei, was zu tun ist. Es kostet nichts und geht im Hintergrund"
+  ],
+  "en": [
+   "⚙ Settings, “Maintenance”: “Is everything working?” checks folders, Git, Ollama and models, Claude Code, dictionaries, space and cases. Every ✗ says what to do. It costs nothing and runs in the background"
+  ],
+  "fi": [
+   "⚙ Asetukset, ”Ylläpito”: ”Toimiiko kaikki?” tarkistaa kansiot, Gitin, Ollaman ja mallit, Claude Coden, sanakirjat, levytilan ja tapaukset. Jokaisen ✗:n kohdalla kerrotaan, mitä tehdä. Se ei maksa mitään ja toimii taustalla"
+  ]
+ },
+ {
+  "version": "1.134.2",
+  "datum": "27.12.2026",
+  "de": [
+   "Absturzbericht: Oben steht die vermutliche Ursache zum neuesten Eintrag in einem Satz, zum Beispiel „Die Festplatte ist voll“. Ist nichts erkennbar, steht dort „unbekannt“"
+  ],
+  "en": [
+   "Crash report: the likely cause of the newest entry is now at the top in one sentence, for example that the disk is full. If nothing can be recognised it says “unbekannt” (unknown)"
+  ],
+  "fi": [
+   "Kaatumisraportti: uusimman merkinnän todennäköinen syy näkyy nyt ylhäällä yhtenä lauseena, esimerkiksi että levy on täynnä. Jos mitään ei tunnisteta, siinä lukee ”unbekannt” (tuntematon)"
+  ]
+ },
+ {
+  "version": "1.134.1",
+  "datum": "27.12.2026",
+  "de": [
+   "⚙ Einstellungen, „Aussehen“: „Auf Standard zurücksetzen“ für Farbe, Form, Icon, Größe und Fensterplätze, nach einer Rückfrage"
+  ],
+  "en": [
+   "⚙ Settings, “Appearance”: “Reset to default” for colour, shape, icon, size and window positions, after asking"
+  ],
+  "fi": [
+   "⚙ Asetukset, ”Ulkoasu”: ”Palauta oletukset” värille, muodolle, kuvakkeelle, koolle ja ikkunoiden paikoille, kysymyksen jälkeen"
+  ]
+ },
+ {
+  "version": "1.134.0",
+  "datum": "27.12.2026",
+  "de": [
+   "⚙ Einstellungen, „Aussehen“: Größe der Oberfläche von 80 bis 150 %, zusätzlich zur Vergrößerung von Windows. Angeboten wird nur, was auf den Bildschirm passt",
+   "„Jetzt neu starten“ speichert vorher alles, wie beim Schließen"
+  ],
+  "en": [
+   "⚙ Settings, “Appearance”: size of the interface from 80 to 150 %, in addition to the scaling set in Windows. Only sizes that fit on the screen are offered",
+   "“Restart now” saves everything first, as when closing"
+  ],
+  "fi": [
+   "⚙ Asetukset, ”Ulkoasu”: käyttöliittymän koko 80–150 %, Windowsin skaalauksen lisäksi. Tarjolla on vain näytölle mahtuvat koot",
+   "”Käynnistä uudelleen nyt” tallentaa ensin kaiken, kuten suljettaessa"
+  ]
+ },
+ {
+  "version": "1.133.0",
+  "datum": "27.12.2026",
+  "de": [
+   "⚙ Einstellungen, „Aussehen“: Farbe und Form wählt man jetzt an kleinen Bildern, die zeigen, wie das Werkzeug danach aussieht",
+   "Neue Farbe „Hoher Kontrast“: Schwarz, Weiß und Gelb"
+  ],
+  "en": [
+   "⚙ Settings, “Appearance”: colour and shape are now chosen from small pictures that show how the tool will look",
+   "New colour “High contrast”: black, white and yellow"
+  ],
+  "fi": [
+   "⚙ Asetukset, ”Ulkoasu”: väri ja muoto valitaan nyt pienistä kuvista, jotka näyttävät, miltä työkalu sen jälkeen näyttää",
+   "Uusi väri ”Suuri kontrasti”: musta, valkoinen ja keltainen"
+  ]
+ },
+ {
+  "version": "1.132.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Beim Melden ins Berichte-Repo: Auch eine eingerückte Zeile wie „  ### Cause“ oder „ Status: …“ bleibt gewöhnlicher Text und kann im Bericht nichts durcheinanderbringen",
+   "Der Wächter in den Tests kennt jetzt auch jede Stelle, die in eine Datei schreibt"
+  ],
+  "en": [
+   "When reporting to the reports repo: an indented line such as “  ### Cause” or “ Status: …” now stays plain text too and cannot upset the report",
+   "The guard in the tests now also knows every place that writes to a file"
+  ],
+  "fi": [
+   "Raportoitaessa raporttivarastoon myös sisennetty rivi, kuten ”  ### Cause” tai ” Status: …”, pysyy tavallisena tekstinä eikä sotke raporttia",
+   "Testien vartija tuntee nyt myös jokaisen kohdan, joka kirjoittaa tiedostoon"
+  ]
+ },
+ {
   "version": "1.132.0",
   "datum": "27.12.2026",
   "de": [

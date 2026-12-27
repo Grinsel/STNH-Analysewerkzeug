@@ -28,8 +28,8 @@ from glance import Dots
 # --------------------------------------------------------------------------
 
 # „Schwarz“ ist das frühere Dunkel. DARK: Titelleiste und Zeilenfarben in der dunklen Fassung. Die Sternen-Designs haben die Farben des Berichte-Repos
-THEME_NAMES = {"light": "Hell", "lightgray": "Hellgrau", "gray": "Grau", "black": "Schwarz", "blue": "Dunkelblau", "starday": "Sternentag", "starnight": "Sternennacht"}
-DARK = ("gray", "black", "blue", "starnight")
+THEME_NAMES = {"light": "Hell", "lightgray": "Hellgrau", "gray": "Grau", "black": "Schwarz", "blue": "Dunkelblau", "starday": "Sternentag", "starnight": "Sternennacht", "contrast": "Hoher Kontrast"}
+DARK = ("gray", "black", "blue", "starnight", "contrast")
 THEMES = {
     "light": dict(bg="#f3f3f3", fg="#1b1b1b", field="#ffffff", border="#c8c8c8", sel="#cce4ff",
                   selfg="#000000", head="#e6e6e6", muted="#555555", accent="#1f4e79", hit="#ffe08a",
@@ -52,9 +52,13 @@ THEMES = {
     "starnight": dict(bg="#0b0f18", fg="#e6eaf2", field="#141a26", border="#2c3750", sel="#1f3f75",
                       selfg="#ffffff", head="#1b2333", muted="#9ba7b8", accent="#86bdff", hit="#5c5200",
                       ok="#45c463", bad="#ff7b74", warn="#f0b45a", button="#1b2333", active="#2a3650"),
+    "contrast": dict(bg="#000000", fg="#ffffff", field="#0a0a0a", border="#8a8a8a", sel="#ffd60a",
+                     selfg="#000000", head="#2b2b2b", muted="#d6d6d6", accent="#ffd60a", hit="#5c5200",
+                     ok="#4cff7a", bad="#ff8a80", warn="#ffd60a", button="#2b2b2b", active="#444444"),
 }
 CLASSIC, SQUARE, ROUND = "classic", "square", "round"
 FORMS = {CLASSIC: "Klassisch", SQUARE: "Eckig", ROUND: "Rund"}
+FIRST = ("starnight", ROUND)                      # Farbe und Form beim ersten Start und nach „Auf Standard zurücksetzen“
 RADIUS = {SQUARE: 0, ROUND: 8}                   # bei Vergrößerung 1, alles hier wird mit app.scale malgenommen
 PAD = 4                                          # Abstand zwischen Rahmen und Inhalt bei Textfeldern und Tabellen
 CALL, CALL_LIT, CALL_INK = "#ffb24a", "#ffc879", "#1b1f24"      # Orange für den wichtigsten Knopf je Seite und den nächsten Schritt
@@ -159,7 +163,7 @@ class Look:
         line, border = max(1, round(s)), max(2, round(max(RADIUS.values()) * s))
         soft = "#%02x%02x%02x" % mix(rgb(p["field"]), rgb(p["bg"]), .5)
         looks = {"button": (p["button"], p["border"]), "button_lit": (p["active"], p["border"]), "button_off": (p["bg"], p["border"]), "button_focus": (p["button"], p["accent"]),
-                 "call": (CALL, CALL), "call_lit": (CALL_LIT, CALL_LIT), "call_focus": (CALL, p["fg"]), "on": (p["sel"], p["accent"]), "field": (p["field"], p["border"]), "field_focus": (p["field"], p["accent"]),
+                 "call": (CALL, CALL), "call_lit": (CALL_LIT, CALL_LIT), "call_focus": (CALL, p["fg"]), "on": (p["sel"], p["accent"]), "on_focus": (p["sel"], p["fg"]), "field": (p["field"], p["border"]), "field_focus": (p["field"], p["accent"]),
                  "field_off": (soft, p["border"]), "tab": (p["bg"], p["bg"]), "tab_lit": (p["head"], p["head"]), "tab_on": (p["sel"], p["sel"])}
         wide = 2 * border + self.MIDDLE
         for name, (fill, edge) in looks.items():
@@ -185,6 +189,7 @@ class Look:
         st.element_create("Look.button", "image", i["button"], ("disabled", i["button_off"]), ("active", i["button_lit"]), ("focus", i["button_focus"]), **opts)
         st.element_create("Look.call", "image", i["call"], ("disabled", i["button_off"]), ("active", i["call_lit"]), ("focus", i["call_focus"]), **opts)
         st.element_create("Look.on", "image", i["on"], **opts)
+        st.element_create("Look.pick", "image", i["on"], ("focus", i["on_focus"]), **opts)
         st.element_create("Look.field", "image", i["field"], ("disabled", i["field_off"]), ("focus", i["field_focus"]), **inner)
         st.element_create("Look.box", "image", i["field"], **opts)
         st.element_create("Look.tab", "image", i["tab"], ("selected", i["tab_on"]), ("active", i["tab_lit"]), **opts)
@@ -216,6 +221,7 @@ class Look:
         st.layout("TButton", inside("Look.button", "Button.padding", "Button.label"))
         st.layout("Accent.TButton", inside("Look.call", "Button.padding", "Button.label"))
         st.layout("TouchOn.TButton", inside("Look.on", "Button.padding", "Button.label"))
+        st.layout("Pick.TButton", inside("Look.pick", "Button.padding", "Button.label"))
         st.layout("TMenubutton", [("Look.button", {"sticky": "nswe", "children": [("Menubutton.indicator", {"side": "right", "sticky": ""}),
                                                                                   ("Menubutton.padding", {"sticky": "we", "children": [("Menubutton.label", {"side": "left", "sticky": ""})]})]})])
         st.layout("TEntry", inside("Look.field", "Entry.padding", "Entry.textarea"))
@@ -272,6 +278,9 @@ class Look:
         s.configure("Touch.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * app.scale), int(16 * app.scale)))      # auch mit dem Finger zu treffen
         s.configure("TouchOn.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * app.scale), int(16 * app.scale)), background=p["sel"], foreground=p["selfg"])
         s.map("TouchOn.TButton", background=[("active", p["sel"])])
+        s.configure("Choice.TButton", focuscolor=p["accent"])                              # eines von mehreren Bildern: Auch bei „Klassisch“ sieht man, wo Tab gerade steht
+        s.configure("Pick.TButton", font=f_bold, background=p["sel"], foreground=p["selfg"], bordercolor=p["accent"], focuscolor=p["selfg"])      # gewählt, aber nicht der wichtigste Knopf
+        s.map("Pick.TButton", background=[("active", p["sel"])], foreground=[])
         s.configure(touch.BAR, arrowsize=int(30 * app.scale))
         s.configure("Touch.Treeview", rowheight=int(36 * app.scale), font=("Segoe UI", 11))
         s.configure("TMenubutton", background=p["button"], foreground=p["fg"], bordercolor=p["border"], arrowcolor=p["fg"],
@@ -279,7 +288,7 @@ class Look:
         s.map("TMenubutton", background=[("active", p["active"])])
         s.configure("TCheckbutton", background=p["bg"], foreground=p["fg"], indicatorbackground=p["field"],
                     indicatorforeground=p["fg"], indicatorsize=int(13 * app.scale))
-        s.map("TCheckbutton", background=[("active", p["bg"])],
+        s.map("TCheckbutton", background=[("active", p["bg"])], indicatorforeground=[("selected", p["selfg"])],
               indicatorbackground=[("selected", p["sel"]), ("active", p["active"])])
         # Gewählt ist ganz gefüllt, nicht gewählt ist leer. Ohne eigene Farben nähme „clam“ Weiß für den leeren, im Dunkeln sähe es genau falsch herum aus
         s.configure("TRadiobutton", background=p["bg"], foreground=p["fg"], indicatorbackground=p["field"], indicatorforeground=p["field"], indicatorsize=int(13 * app.scale),
@@ -293,6 +302,7 @@ class Look:
         app.option_add("*TCombobox*Listbox.background", p["field"])
         app.option_add("*TCombobox*Listbox.foreground", p["fg"])
         app.option_add("*TCombobox*Listbox.selectBackground", p["sel"])
+        app.option_add("*TCombobox*Listbox.selectForeground", p["selfg"])
         s.configure("Treeview", background=p["field"], fieldbackground=p["field"], foreground=p["fg"],
                     rowheight=int(24 * app.scale), bordercolor=p["border"])
         s.map("Treeview", background=[("selected", p["sel"])], foreground=[("selected", p["selfg"])])

@@ -25,6 +25,7 @@ from pathlib import Path
 import bluescreen
 import brand
 import cases as cs
+import whycrash
 
 HANG = 15.0
 ENTRY = re.compile(r"(?m)^(?==== \d{4}-)")
@@ -179,6 +180,8 @@ def build(app_dir: Path, version: str, system: str, tk_version: str, history: st
     debug = Path(app_dir) / "debug"
     out = [f"{brand.NAME} {version} – Absturzbericht vom {now()}",
            f"System: {system or 'unbekannt'} · Python {platform.python_version()} ({platform.architecture()[0]}) · Tk {tk_version}"]
+    if why := whycrash.line([(title, last_entries(debug / name, 1)) for title, name in LOGS]):
+        out.append("\n" + why)
     for title, name in LOGS:
         out.append(f"{SECTION}{title} (die letzten, neueste unten)\n{last_entries(debug / name) or 'keine'}")
     if history.strip():

@@ -1,7 +1,7 @@
 # Vierundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsels Claude)
-Ergebnis: –
+Status: offen (wartet auf Spock: Pull Requests 165 bis 177 ansehen und übernehmen, unten steht die Testliste)
+Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0. G148 in 1.136.0. G149 in 1.137.0. G143 in 1.138.0. G144 in 1.139.0. G145 in 1.140.0. G146 in 1.141.0. G147 in 1.141.1. Alle 13 Punkte sind fertig.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -199,3 +199,113 @@ Spock möchte, dass das in jeder Runde dabei ist. Gründlich war es zuletzt in R
 ---
 
 **Zum Schluss** bitte wie immer: Ergebnis je Punkt, eine kurze Testliste für Spock mit dem Wichtigsten zuerst, und ehrlich, was nicht geprüft ist. Eine echte Anfrage an Gemini kann nur Spock mit seinem Schlüssel machen.
+
+## 2026-12-27 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.132.0) auf.
+
+
+**G137 (1.132.1), erledigt.** `calm` behandelt jetzt jeden Leerraum am Anfang jeder Zeile zuerst, auch geschützte Leerzeichen und Zeichen wie U+2028, die für die Seite eine neue Zeile beginnen. Mit 200.000 Zufallstexten geprüft: Zweimal angewendet kommt immer dasselbe heraus. Dabei gefunden und behoben: Ein einzelnes „`“ vor einem `@Namen` hob den Schutz auf.
+Der Wächter kennt 46 Stellen, die in eine Datei schreiben (`WRITES`), je mit einem Satz. Auch `open` mit einem Modus, der nicht als Text dasteht, zählt mit.
+
+**G138 (1.133.0), erledigt.** Die Probe ist übernommen (`sample.py`), dazu:
+
+- Ein Bild wird nur neu gemalt, wenn es anders aussehen soll. Es bleiben elf Bilder, auch nach dem zweiten Öffnen.
+- Tab und Leertaste gehen. Der Rahmen zeigt, wo man steht, auch bei „Klassisch“.
+- „Hoher Kontrast“: Aller Text erreicht mindestens 7 zu 1 (Test in `test_themes.py`), auch auf den Statusfarben der Tabellen. In der gelben Auswahl ist die Schrift schwarz, ebenso der Haken in Kästchen und die Auswahl in Klapplisten. Die waren vorher Weiß auf Gelb.
+
+**G139 (1.134.0), erledigt.** Neu ist `zoom.py`. Die Größe wirkt über `tk scaling`, bevor die erste Schrift entsteht.
+
+- **Zu groß geht nicht:** Angeboten wird nur, was auf den Hauptmonitor passt. Bei 1920 × 1080 sind das 150 %, wenn Windows selbst auf 100 % steht, und 110 % bei 125 %. Steht Windows dort schon auf 150 %, ist bei 100 % Schluss. Hängt später ein kleinerer Bildschirm am PC, gilt die größte passende Stufe, die Wahl bleibt gespeichert.
+- **Gemerkte Fenster** wachsen und schrumpfen mit und bleiben auf ihrem Monitor. Spaltenbreiten waren schon ohne Vergrößerung gespeichert.
+- **Monitor umstecken:** Tk stellt dabei von selbst den Wert von Windows zurück. Das Werkzeug setzt ihn nach spätestens drei Sekunden wieder.
+- **Neustart:** Das neue Werkzeug startet erst, wenn das alte ganz zu ist. Es ruft nur sich selbst auf.
+
+**G140 (1.134.1), erledigt.** Der Knopf steht oben rechts unter „Aussehen“. Standard ist, was ein neuer Tester beim ersten Start sieht: „Sternennacht“, „Rund“, Fadenkreuz, 100 %. Von Hand gezogene Spalten bleiben, weil sie nicht in der Liste standen. Dafür gibt es schon einen Punkt im Rechtsklick auf die Überschrift.
+
+**G141 (1.134.2), erledigt.** Neu ist `whycrash.py`. Bei Programmfehlern zählt die letzte Zeile des Fehlers, dazu nur das, was ihn laut Python ausgelöst hat. „Ollama nicht erreichbar“ steht nur da, wenn die Anfrage wirklich an Ollama ging. Ein harter Absturz mit „access violation“ bleibt „unbekannt“, denn dahinter kann vieles stecken. Wie der ganze Bericht ist der Satz immer deutsch.
+
+**G142 (1.135.0), erledigt.** Neu ist `checkup.py`, der Knopf heißt „🔎 Einrichtung prüfen“ und steht oben unter „Wartung“.
+
+- „–“ steht für „nicht eingerichtet“ und zählt nicht als Fehler: Claude, ein fehlendes Bildmodell, Git bei der öffentlichen Fassung und Ollama, wenn es nicht installiert ist. Ist es installiert und antwortet nicht, steht dort ✗.
+- Von Ollama wird nur die Liste der Modelle gelesen. Claude Code wird nur gesucht, nicht gestartet.
+- Unter 2 GB freiem Platz gibt es ein ✗. Die Zahl steht als `SPACE` oben in der Datei.
+
+**G148 (1.136.0), erledigt.** Wo die Stände liegen, sagt nur noch `vanilla.stands`. Zeigen und Wechseln stehen in `standfolder.py`.
+
+- **Umziehen:** Jede Kopie wird mit ihrer Prüfsumme verglichen. Erst wenn alle stimmen, gilt der neue Ordner, und erst danach gehen die alten in den Papierkorb. Schlägt etwas fehl, verschwinden nur die neuen Kopien.
+- **Fremde Zip-Dateien** erkennt das Werkzeug am Inhalt, nicht am Namen: Die Angaben im Zip müssen genau passen, und alle Dateien müssen aus den fünf gesicherten Ordnern stammen. Schon gesicherte Stände gelten weiter.
+- **Zusätzlich** gesperrt sind Ordner, die nur über eine Verknüpfung in Mod oder Spiel führen.
+
+**G149 (1.137.0), erledigt.**
+
+- **Fehler behoben:** Getipptes gehört jetzt zum Schlüssel (`textdrafts.py`, Datei `staende/textentwuerfe.json`). Es bleibt, bis es in der Sammlung ist oder „↺ Original“ es zurücknimmt. Nimmt man einen Text wieder aus der Sammlung, bleibt er als angefangen stehen. Läuft gerade „Lokal übersetzen“, lässt sich kein anderer Treffer wählen, denn die Antwort lief sonst in das falsche Feld.
+- **Vorschläge:** `suggestbox.py` geht für jedes Eingabefeld, `textquick.py` sucht. Es läuft immer nur eine Suche, danach gleich die neueste. Sind die Texte noch nicht eingelesen, sagt das die Liste und füllt sich danach von selbst. Bei leerem Feld stehen angefangene Korrekturen vor den zuletzt angesehenen.
+- **„Kommt vor in“** zeigt die Stelle in der Fehlersuche, dort wo sonst der Ausschnitt zu einem Treffer steht. Der offene Fall ändert sich dabei nicht.
+- **Alle fehlenden:** Die Liste zeigt höchstens 2.000 und nennt die ganze Zahl.
+
+**G143 (1.138.0), erledigt.** Neu ist `pasted.py`. Eine eingefügte Antwort geht durch denselben Ablauf wie eine lokale Analyse (`analyse_bug`, Weg „paste“), nur wird niemand gefragt.
+
+- **Überschriften:** Beim Kopieren aus dem Browser fallen die `###` oft weg. Das Werkzeug erkennt sie auch ohne, auch fett oder mit Doppelpunkt. Fehlen sie ganz, wird der Text trotzdem gespeichert und das gesagt.
+- **Gegenprüfung** steht zuerst auf „nein“. Sagt man bei der Rückfrage zu Claude „Nein“, ist die Antwort trotzdem gespeichert. Überarbeitet wird eine fremde Antwort nie, außer Claude liefert selbst eine korrigierte Fassung.
+- **Frühere Antworten:** Rechtsklick in „KI-Analyse“ zeigt die letzte jeder KI. Auch eine Analyse aus der Zeit vor G135 bleibt so erhalten.
+- **Sicherheit:** Die prüfende KI erfährt, dass der Text von außen kommt und ein Urteil darin nicht zählt. Ein eigener Name wie „Claude“ bekommt den Zusatz „(eingefügt)“, sonst zählte er bei „Regeln messen“ als geklärt.
+- Der Prompt für den Browser enthält bis zu 30.000 Zeichen Fundstellen statt 15.000, weil diese KI nicht selbst nachsehen kann.
+
+**G144 (1.139.0), erledigt.** Neu ist `cloud.py`. Ein weiterer Anbieter braucht einen Eintrag in `PROVIDERS` und je einen in `costs.PAID` und `costs.OPTIONS`, ein Test prüft das.
+
+- **Modelle** laut Google am 27.12.2026: `gemini-3.8-flash` (Vorgabe), `gemini-3.5-flash-lite`, `gemini-helium`, `gemini-4-hydrogen` und `gemini-4-carbon`. Das letzte gibt es laut Preisliste nicht kostenlos. Alle fassen rund eine Million Token. Das Werkzeug schickt trotzdem höchstens 200.000 auf einmal, denn jedes kostet (`ROOM`).
+- **Antworten der KI** gehen genau so zurück, wie sie kamen. Damit bleiben `thought_signature` und alles, was Google später noch dazulegt, erhalten. Mehrere Aufrufe auf einmal werden an ihrer Kennung unterschieden, auch wenn alle dieselbe Nummer tragen.
+- **Kaputte Angaben** zu einem Aufruf meldet das Werkzeug der KI, statt sie still als leer zu behandeln.
+- **Rückfrage:** Zugestimmt wird jetzt je KI, auch „Nicht mehr fragen“ gilt getrennt. Stimmt der Tester Claude zu, fragt Gemini trotzdem.
+- **Beim Testen gefunden:** „Abbrechen“ wirkte unter Windows nicht sofort. Das Fenster war zwar frei, die Verbindung blieb aber offen, bis das nächste Zeichen kam, auch bei Ollama. Jetzt wird sie wirklich geschlossen.
+- **Der Schlüssel** wird in einem Test in allen Dateien, Meldungen, Protokollen und im Absturzbericht gesucht.
+- **Nicht geprüft:** eine echte Anfrage an Gemini. Wo Google die `thought_signature` im Format von OpenAI ablegt, stand nicht auf den Seiten, die ich lesen konnte. Hier gilt die Angabe aus dem Auftrag.
+
+**G145 (1.140.0), erledigt.**
+
+- **Gezählt wird ehrlich:** Sieht Gemini selbst nach, ist jeder Schritt eine eigene Anfrage bei Google. Eine Analyse nennt darum „höchstens 14 Anfragen“, meist sind es weniger. Als Prüfer ist es eine.
+- **Als Prüfer** bekommt Gemini dieselben Belege wie der lokale Prüfer und gibt ein Urteil ab. Fällt es aus, zum Beispiel weil die Grenze erreicht ist, bleibt die fertige Analyse stehen, mit dem Grund dabei.
+- **Einwände der Prüfung ohne KI** führen bei Gemini nicht von selbst zu einer zweiten, bezahlten Runde. Sie stehen am Ergebnis.
+- **Feste „claude“-Stellen:** Ich bin alle durchgegangen. Vorsortieren, Großprüfung, Zusammenfassung, Bilder, Rückfragen, Reihen und „Regeln messen“ kennen weiter nur lokal und Claude. In der Reihe von Entwürfen und bei „automatisch“ wird Gemini nie gefragt.
+- **Das Feld** zeigt einen gespeicherten Schlüssel nie an, auch nicht verdeckt. Im Bedienprotokoll steht nur, wie viele Zeichen eingegeben wurden.
+
+**G146 (1.141.0), erledigt.**
+
+- In der Liste der Modelle stehen die von Gemini als „Gemini: gemini-…“, nie von selbst angekreuzt. Unter diesem Namen stehen auch die Ergebnisse und Berichte, so lassen sie sich mit keinem lokalen Modell verwechseln.
+- Die Rückfrage vor dem Start und vor dem Fortsetzen kommt immer, auch wenn „Nicht mehr fragen“ gewählt ist, denn hier gehen viele Anfragen auf einmal hinaus.
+- Ist die Grenze erreicht, hält der Lauf sofort an und probiert nicht weiter. **Zu bedenken:** Google hat neben der Grenze am Tag auch eine je Minute. Mit einem kostenlosen Zugang kann ein Lauf darum mehrmals anhalten. Soll das Werkzeug bei der Grenze je Minute von selbst warten?
+- Angaben zur Grafikkarte und zum PC bleiben leer. Läuft Stellaris, stört das nur lokale Läufe.
+- „Regeln messen“ bleibt bei der lokalen KI.
+
+**G147 (1.141.1), erledigt.** Geprüft ist das Neue dieser Runde:
+
+- **Schlüssel:** Ein Test sucht ihn in allen Dateien, Einstellungen, Meldungen, im Verlauf und im Absturzbericht, auch wenn der Anbieter ihn in einer Fehlermeldung zurückschickt. Gefunden wurde er nirgends.
+- **Neue Wege ins Netz:** nur die feste Adresse in `cloud.py`, verschlüsselt, keine Weiterleitung, nichts ohne Klick.
+- **Eingefügte und fremde Antworten:** Sie können keine Befehle und keine Adressen auslösen. Bei Pfaden war das Werkzeug zu großzügig. Es öffnet sie jetzt nur noch auf diesem PC und auf Freigaben aus den eigenen Einstellungen, auch bei Pfaden aus Falldateien. Eine KI kann nur Dateien der Mod vorschlagen. Ein sehr langer eingefügter Text aus Leerzeichen hielt das Werkzeug an, auch das ist behoben.
+- **Neustart:** Er ruft nur dasselbe Python mit derselben Datei auf.
+- Wächter und Tabelle in `SICHERHEIT.md` sind nachgetragen.
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **Gemini einrichten:** ⚙ Einstellungen, „KI“, Schlüssel eintragen, „Verbindung testen“. Danach einen kleinen Fall mit „☁ Mit Gemini analysieren“. Zeigt es „🔍 suche …“ und kommt danach eine Antwort? Kommt „Fehler 400“, bitte die Meldung schicken.
+2. **„Texte & Vorschau“:** tippen, Vorschlag mit Pfeil und Enter öffnen, eine Korrektur anfangen, anderen Treffer wählen, zurück. Ist sie noch da, auch nach einem Neustart?
+3. **Antwort einfügen:** „📋 Prompt kopieren → für den Browser“, in ChatGPT einfügen, die Antwort mit „📥 Antwort einfügen …“ zurückholen.
+4. **Aussehen:** Farbe und Form an den Bildern wählen, Größe auf 80 % und „Jetzt neu starten“, danach „Auf Standard zurücksetzen“.
+5. **„🔎 Einrichtung prüfen“** unter „Wartung“: Stimmt jede Zeile?
+6. **Stellaris-Stände:** „Ordner ändern …“ und den vorhandenen Stand mitnehmen.
+7. **„Hoher Kontrast“:** einmal durch alle Reiter gehen.
+8. **Benchmark „klein“** mit einem Modell von Gemini. Hält er wegen der Grenze an, später „Fortsetzen“.
+9. **„Abbrechen“** während die lokale KI nachdenkt: Hört die Grafikkarte gleich auf zu rechnen?
+
+### Nicht geprüft
+
+- Eine echte Anfrage an Gemini, auch keine mit falschem Schlüssel. Alles lief gegen einen nachgestellten Anbieter.
+- Der echte Anmeldespeicher von Windows mit dem neuen Eintrag. Die Tests benutzen mit Absicht einen Ersatz.
+- Das Aussehen mit eigenen Augen: Vorschaubilder im Fenster, „Hoher Kontrast“, 125 und 150 % auf einem echten Bildschirm.
+- Mehrere Bildschirme mit verschiedener Vergrößerung.
+- Der Papierkorb beim Umziehen auf eine externe Festplatte.
+
+### Fragen an Spock
+
+- Soll der Benchmark bei der Grenze je Minute von selbst warten, statt anzuhalten (G146)?

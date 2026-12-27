@@ -12,6 +12,7 @@ import tkinter as tk
 from tkinter import ttk
 
 import winhelp
+import zoom
 
 
 def place(geometry: str, monitors: list, size: tuple[int, int]) -> str:
@@ -37,7 +38,11 @@ def remember(app, win, key: str, size: tuple[int, int] | None = None) -> bool:
     app.cfg["windows"] = stored
     old = stored.get(key) if isinstance(stored.get(key), dict) else {}
     geo = str(old.get("geometry", ""))
-    monitors = winhelp.monitors() if geo else []
+    monitors = winhelp.monitors()
+    geo = zoom.grown(geo, zoom.factor(app, old.get("scale")), monitors)
+    if size and monitors:
+        a, b, c, d = monitors[0][:4]
+        size = min(size[0], c - a), min(size[1], d - b - zoom.TITLE)
     at = place(geo, monitors, size or (1, 1)) if re.fullmatch(r"\d+x\d+\+-?\d+\+-?\d+", geo) else ""
     if at:
         win.geometry(at if size else re.sub(r"^\d+x\d+", "", at))
@@ -55,7 +60,7 @@ def remember(app, win, key: str, size: tuple[int, int] | None = None) -> bool:
         """Erst eine Änderung von Hand zählt. Wer nur ersatzweise auf dem Hauptmonitor steht, behält seinen gemerkten Platz."""
         if e.widget is win and seen[0] and (now := (win.geometry(), win.state())) != seen[0] and now[1] in ("normal", "zoomed"):
             seen[0] = now
-            stored[key] = {"geometry": now[0], "zoomed": now[1] == "zoomed"}
+            stored[key] = {"geometry": now[0], "zoomed": now[1] == "zoomed", "scale": round(app.scale, 3)}
 
     def gone(e):
         if e.widget is win and win is not app:

@@ -370,6 +370,6 @@ class Window(tk.Toplevel):
                 app.q.put(("callback", lambda: finish(True)))      # abgebrochen oder Ollama ist weg: Was da ist, bleibt
                 raise
             return ""
-        app._ai_case, app._extra_dirs, app._paid = "", [], False
+        app._ai_case, app._extra_dirs, app._paid = "", [], set()
         app.run_ai("ollama", "", self.raw, self.badge, lambda _: finish(False), job=job, apart=True)
         self.var_info.set("Die lokale KI übersetzt in kleinen Portionen. „Abbrechen“ hält an, Fertiges bleibt in der Datei.")

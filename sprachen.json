@@ -1607,10 +1607,6 @@
   "en": "Hits: {}",
   "fi": "{} osumaa"
  },
- "Kein Text gefunden. Tipp: nur zwei, drei Wörter ohne Zahlen und Namen eingeben – diese setzt das Spiel erst ein.": {
-  "en": "No text found. Tip: enter just two or three words without numbers and names – the game inserts those later.",
-  "fi": "Tekstiä ei löytynyt. Vinkki: anna vain kaksi tai kolme sanaa ilman numeroita ja nimiä – peli lisää ne vasta myöhemmin."
- },
  "In der Sammlung: {} ({} Texte). Zum Prüfen das Spiel neu starten.": {
   "en": "In the collection: {} ({} texts). Restart the game to check.",
   "fi": "Kokoelmassa: {} ({} tekstiä). Käynnistä peli uudelleen tarkistaaksesi."
@@ -1626,10 +1622,6 @@
  "{} Text(e) im Bugreport": {
   "en": "{} text(s) in the bug report",
   "fi": "{} tekstiä vikaraportissa"
- },
- "Links einen Text suchen und anklicken.": {
-  "en": "Search for a text on the left and click it.",
-  "fi": "Hae teksti vasemmalta ja napsauta sitä."
  },
  "Texte": {
   "en": "Texts",
@@ -1686,10 +1678,6 @@
  "nur fehlende / unübersetzte": {
   "en": "only missing / untranslated",
   "fi": "vain puuttuvat / kääntämättömät"
- },
- "Text so eingeben, wie er im Spiel steht (z. B. Trace Fleet Deployments), oder einen Schlüssel. Alles ohne KI – nur „Lokal übersetzen“ benutzt das lokale Modell.": {
-  "en": "Enter the text as it appears in the game (e.g. Trace Fleet Deployments), or a key. All without AI – only ‘Translate locally’ uses the local model.",
-  "fi": "Kirjoita teksti niin kuin se pelissä näkyy (esim. Trace Fleet Deployments) tai avain. Kaikki ilman tekoälyä – vain ”Käännä paikallisesti” käyttää paikallista mallia."
  },
  "Sammlung (liegt in der Testmod, STNH bleibt unverändert)": {
   "en": "Collection (stored in the test mod, STNH is not changed)",
@@ -6847,10 +6835,6 @@
   "en": "How well do the local AIs work? Cases with a known answer",
   "fi": "Kuinka hyvin paikalliset tekoälyt toimivat? Tapauksia, joiden ratkaisu tunnetaan"
  },
- "Prüft deine lokalen KIs mit Fällen, deren Lösung feststeht. Bewertet wird ohne KI, Claude wird nie gefragt. Es gibt absichtlich keine Gesamtnote: Treffer, falsche Alarme und Zeit stehen nebeneinander.": {
-  "en": "Tests your local AIs with cases whose answer is known. Scoring uses no AI, and Claude is never asked. There is deliberately no overall grade: hits, false alarms and time are shown side by side.",
-  "fi": "Testaa paikalliset tekoälysi tapauksilla, joiden ratkaisu tunnetaan. Arviointi tehdään ilman tekoälyä, eikä Claudelta kysytä koskaan. Kokonaisarvosanaa ei tarkoituksella anneta: osumat, väärät hälytykset ja aika näkyvät rinnakkain."
- },
  "▶ Start": {
   "en": "▶ Start",
   "fi": "▶ Aloita"
@@ -8123,10 +8107,6 @@
   "en": "Desktop",
   "fi": "Työpöytä"
  },
- "Verknüpfung mit dem gewählten Icon. Sie startet dasselbe wie Starten.bat.": {
-  "en": "Shortcut with the chosen icon. It starts the same as Starten.bat.",
-  "fi": "Pikakuvake valitulla kuvakkeella. Se käynnistää saman kuin Starten.bat."
- },
  "🔗 Verknüpfung anlegen": {
   "en": "🔗 Create shortcut",
   "fi": "🔗 Luo pikakuvake"
@@ -9058,5 +9038,765 @@
  "Abgeschickt. Die Seite zeigt es in ein paar Minuten: {}": {
   "en": "Sent. The page will show it in a few minutes: {}",
   "fi": "Lähetetty. Sivu näyttää sen muutaman minuutin kuluttua: {}"
+ },
+ "Hoher Kontrast": {
+  "en": "High contrast",
+  "fi": "Suuri kontrasti"
+ },
+ "Zusätzlich zur Vergrößerung von Windows": {
+  "en": "In addition to the scaling set in Windows",
+  "fi": "Windowsin skaalauksen lisäksi"
+ },
+ "Zusätzlich zur Vergrößerung von Windows. Mehr passt nicht auf diesen Bildschirm.": {
+  "en": "In addition to the scaling set in Windows. More does not fit on this screen.",
+  "fi": "Windowsin skaalauksen lisäksi. Suurempi ei mahdu tälle näytölle."
+ },
+ "Gilt nach einem Neustart des Werkzeugs.": {
+  "en": "Takes effect after restarting the tool.",
+  "fi": "Tulee voimaan, kun työkalu käynnistetään uudelleen."
+ },
+ "Jetzt neu starten": {
+  "en": "Restart now",
+  "fi": "Käynnistä uudelleen nyt"
+ },
+ "Gerade läuft noch etwas. Neu starten geht danach.": {
+  "en": "Something is still running. You can restart afterwards.",
+  "fi": "Jokin on vielä käynnissä. Voit käynnistää uudelleen sen jälkeen."
+ },
+ "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat": {
+  "en": "Shortcut with the chosen icon, starts like Starten.bat",
+  "fi": "Pikakuvake valitulla kuvakkeella, käynnistyy kuten Starten.bat"
+ },
+ "Auf Standard zurücksetzen": {
+  "en": "Reset to default",
+  "fi": "Palauta oletukset"
+ },
+ "Aussehen zurücksetzen": {
+  "en": "Reset appearance",
+  "fi": "Palauta ulkoasu"
+ },
+ "Farbe, Form, Icon, Größe und die Plätze aller Fenster auf Standard zurücksetzen?": {
+  "en": "Reset colour, shape, icon, size and the positions of all windows to default?",
+  "fi": "Palautetaanko väri, muoto, kuvake, koko ja kaikkien ikkunoiden paikat oletuksiksi?"
+ },
+ "Alles andere bleibt: Ordner, KI, Tags, Fälle, Vorschläge und gemerkte Filter.": {
+  "en": "Everything else stays: folders, AI, tags, cases, suggestions and saved filters.",
+  "fi": "Kaikki muu säilyy: kansiot, tekoäly, tunnisteet, tapaukset, ehdotukset ja tallennetut suodattimet."
+ },
+ "Läuft alles?": {
+  "en": "Is everything working?",
+  "fi": "Toimiiko kaikki?"
+ },
+ "Ordner, Git, KI, Wörterbücher, Platz und Fälle. Liest nur und kostet nichts.": {
+  "en": "Folders, Git, AI, dictionaries, space and cases. Only reads and costs nothing.",
+  "fi": "Kansiot, Git, tekoäly, sanakirjat, levytila ja tapaukset. Vain lukee eikä maksa mitään."
+ },
+ "🔎 Einrichtung prüfen": {
+  "en": "🔎 Check the setup",
+  "fi": "🔎 Tarkista asetukset"
+ },
+ "📋 Als Text kopieren": {
+  "en": "📋 Copy as text",
+  "fi": "📋 Kopioi tekstinä"
+ },
+ "Noch einmal prüfen": {
+  "en": "Check again",
+  "fi": "Tarkista uudelleen"
+ },
+ "Prüfe … Du kannst solange weiterarbeiten.": {
+  "en": "Checking … You can keep working meanwhile.",
+  "fi": "Tarkistetaan … Voit jatkaa työskentelyä sillä välin."
+ },
+ "Alles in Ordnung. „–“ heißt nur: nicht eingerichtet.": {
+  "en": "Everything is fine. “–” only means: not set up.",
+  "fi": "Kaikki kunnossa. ”–” tarkoittaa vain: ei otettu käyttöön."
+ },
+ "1 Punkt braucht dich.": {
+  "en": "1 item needs you.",
+  "fi": "1 kohta tarvitsee sinua."
+ },
+ "{} Punkte brauchen dich.": {
+  "en": "{} items need you.",
+  "fi": "{} kohtaa tarvitsee sinua."
+ },
+ "nicht eingetragen": {
+  "en": "not entered",
+  "fi": "ei annettu"
+ },
+ "Einmal das Spiel starten, dann legt es den Ordner an. Sonst unter ⚙ Einstellungen, „Ordner“ wählen.": {
+  "en": "Start the game once, then it creates the folder. Otherwise choose it under ⚙ Settings, “Folders”.",
+  "fi": "Käynnistä peli kerran, niin se luo kansion. Muuten valitse se kohdasta ⚙ Asetukset, ”Kansiot”."
+ },
+ "Unter ⚙ Einstellungen, „Ordner“ den richtigen wählen.": {
+  "en": "Choose the right one under ⚙ Settings, “Folders”.",
+  "fi": "Valitse oikea kohdasta ⚙ Asetukset, ”Kansiot”."
+ },
+ "nicht gefunden": {
+  "en": "not found",
+  "fi": "ei löytynyt"
+ },
+ "Git für Windows oder Fork installieren. Ohne Git kennt das Werkzeug keine Änderungen zwischen zwei Mod-Versionen.": {
+  "en": "Install Git for Windows or Fork. Without Git the tool does not know the changes between two mod versions.",
+  "fi": "Asenna Git for Windows tai Fork. Ilman Gitiä työkalu ei tunne kahden modiversion välisiä muutoksia."
+ },
+ "nicht eingerichtet, für die öffentliche Fassung nicht nötig": {
+  "en": "not set up, not needed for the public version",
+  "fi": "ei käytössä, ei tarvita julkiselle versiolle"
+ },
+ "Stand der Mod": {
+  "en": "State of the mod",
+  "fi": "Modin tila"
+ },
+ "{} vom {}": {
+  "en": "{} from {}",
+  "fi": "{}, {}"
+ },
+ "nicht lesbar": {
+  "en": "not readable",
+  "fi": "ei luettavissa"
+ },
+ "In diesem Ordner liegt keine vollständige Mod. Neu herunterladen oder den Ordner ändern.": {
+  "en": "There is no complete mod in this folder. Download it again or change the folder.",
+  "fi": "Tässä kansiossa ei ole täydellistä modia. Lataa se uudelleen tai vaihda kansio."
+ },
+ "antwortet nicht": {
+  "en": "does not answer",
+  "fi": "ei vastaa"
+ },
+ "Ollama starten, danach oben im Hauptfenster auf ↻ klicken.": {
+  "en": "Start Ollama, then click ↻ at the top of the main window.",
+  "fi": "Käynnistä Ollama ja napsauta sitten ↻ pääikkunan yläosassa."
+ },
+ "nicht eingerichtet, die lokale KI geht dann nicht": {
+  "en": "not set up, the local AI does not work then",
+  "fi": "ei käytössä, paikallinen tekoäly ei silloin toimi"
+ },
+ "antwortet nach {} ms, {} Modelle": {
+  "en": "answers after {} ms, {} models",
+  "fi": "vastaa {} ms kuluttua, {} mallia"
+ },
+ "Gewähltes Modell": {
+  "en": "Chosen model",
+  "fi": "Valittu malli"
+ },
+ "{} fehlt": {
+  "en": "{} is missing",
+  "fi": "{} puuttuu"
+ },
+ "Oben im Hauptfenster ein vorhandenes wählen oder in der Eingabeaufforderung „ollama pull“ mit diesem Namen eingeben.": {
+  "en": "Choose an existing one at the top of the main window, or enter “ollama pull” with this name in the command prompt.",
+  "fi": "Valitse olemassa oleva pääikkunan yläosasta tai kirjoita komentokehotteeseen ”ollama pull” ja tämä nimi."
+ },
+ "Bildmodell": {
+  "en": "Image model",
+  "fi": "Kuvamalli"
+ },
+ "der eingetragene PC antwortet nicht": {
+  "en": "the entered PC does not answer",
+  "fi": "annettu tietokone ei vastaa"
+ },
+ "Den anderen PC einschalten und dort Ollama starten.": {
+  "en": "Switch on the other PC and start Ollama there.",
+  "fi": "Käynnistä toinen tietokone ja siinä Ollama."
+ },
+ "nicht eingerichtet, Screenshots liest dann nur Claude": {
+  "en": "not set up, only Claude can then read screenshots",
+  "fi": "ei käytössä, vain Claude voi silloin lukea kuvakaappauksia"
+ },
+ "gefunden, nicht gefragt": {
+  "en": "found, not asked",
+  "fi": "löytyi, ei kysytty"
+ },
+ "nicht eingerichtet": {
+  "en": "not set up",
+  "fi": "ei käytössä"
+ },
+ "Wörterbücher": {
+  "en": "Dictionaries",
+  "fi": "Sanakirjat"
+ },
+ "ausgeschaltet": {
+  "en": "switched off",
+  "fi": "pois päältä"
+ },
+ "Windows hat kein deutsches, Tippfehler werden nicht unterstrichen": {
+  "en": "Windows has no German one, typing errors are not underlined",
+  "fi": "Windowsissa ei ole saksankielistä, kirjoitusvirheitä ei alleviivata"
+ },
+ "Freier Platz": {
+  "en": "Free space",
+  "fi": "Vapaa tila"
+ },
+ "Platz schaffen, zum Beispiel mit „Debug-Ordner aufräumen“ und „Gleiche Spielstände zusammenlegen“ unter „Wartung“.": {
+  "en": "Free up space, for example with “Clean up debug folder” and “Merge identical save games” under “Maintenance”.",
+  "fi": "Vapauta tilaa, esimerkiksi kohdan ”Ylläpito” toiminnoilla debug-kansion siivous ja samojen tallennusten yhdistäminen."
+ },
+ "Nachsehen, ob das Laufwerk noch da ist.": {
+  "en": "Check whether the drive is still there.",
+  "fi": "Tarkista, onko asema vielä paikalla."
+ },
+ "{} von {} nicht lesbar: {}": {
+  "en": "{} of {} not readable: {}",
+  "fi": "{}/{} ei luettavissa: {}"
+ },
+ "Die Dateien nicht löschen, sondern eine Kopie aufheben und melden.": {
+  "en": "Do not delete the files, keep a copy and report it.",
+  "fi": "Älä poista tiedostoja, vaan säilytä kopio ja ilmoita asiasta."
+ },
+ "{}, alle lesbar": {
+  "en": "{}, all readable",
+  "fi": "{}, kaikki luettavissa"
+ },
+ "Prüfung": {
+  "en": "Check",
+  "fi": "Tarkistus"
+ },
+ "Das ist ein Fehler im Werkzeug. Bitte diesen Text kopieren und melden.": {
+  "en": "This is an error in the tool. Please copy this text and report it.",
+  "fi": "Tämä on virhe työkalussa. Kopioi tämä teksti ja ilmoita siitä."
+ },
+ "Gesicherte Stellaris-Stände": {
+  "en": "Saved Stellaris states",
+  "fi": "Tallennetut Stellaris-tilat"
+ },
+ "Dieser Ordner ist gerade nicht da. Liegt er auf einer externen Festplatte, bitte anschließen.": {
+  "en": "This folder is not there at the moment. If it is on an external drive, please connect it.",
+  "fi": "Tätä kansiota ei nyt löydy. Jos se on ulkoisella levyllä, liitä levy."
+ },
+ "⚠ Gesicherte Stellaris-Stände: {}": {
+  "en": "⚠ Saved Stellaris states: {}",
+  "fi": "⚠ Tallennetut Stellaris-tilat: {}"
+ },
+ "Ordner ändern …": {
+  "en": "Change folder …",
+  "fi": "Vaihda kansio …"
+ },
+ "Ordner ändern": {
+  "en": "Change folder",
+  "fi": "Vaihda kansio"
+ },
+ "Noch kein Stand gesichert": {
+  "en": "No state saved yet",
+  "fi": "Yhtään tilaa ei ole vielä tallennettu"
+ },
+ "1 Stand, {}": {
+  "en": "1 state, {}",
+  "fi": "1 tila, {}"
+ },
+ "{} Stände, {}": {
+  "en": "{} states, {}",
+  "fi": "{} tilaa, {}"
+ },
+ "Das ist ein Ordner im Steam-Workshop. Steam räumt dort selbst auf.": {
+  "en": "This folder is in the Steam Workshop. Steam cleans up there itself.",
+  "fi": "Tämä kansio on Steam Workshopissa. Steam siivoaa siellä itse."
+ },
+ "Das ist ein Ordner in der Mod. Dort ändert das Werkzeug nichts.": {
+  "en": "This folder is in the mod. The tool changes nothing there.",
+  "fi": "Tämä kansio on modissa. Työkalu ei muuta siellä mitään."
+ },
+ "Das ist ein Ordner im Spiel. Dort ändert das Werkzeug nichts.": {
+  "en": "This folder is in the game. The tool changes nothing there.",
+  "fi": "Tämä kansio on pelissä. Työkalu ei muuta siellä mitään."
+ },
+ "Das ist ein Ordner mit Daten von Stellaris. Dort ändert das Werkzeug nichts.": {
+  "en": "This folder holds data of Stellaris. The tool changes nothing there.",
+  "fi": "Tässä kansiossa on Stellariksen tietoja. Työkalu ei muuta siellä mitään."
+ },
+ "Dort ist zu wenig Platz: frei sind {}, gebraucht werden {}.": {
+  "en": "There is too little space: {} are free, {} are needed.",
+  "fi": "Tilaa on liian vähän: vapaana {}, tarvitaan {}."
+ },
+ "Kopiere die gesicherten Stände … {}/{}": {
+  "en": "Copying the saved states … {}/{}",
+  "fi": "Kopioidaan tallennettuja tiloja … {}/{}"
+ },
+ "Kopiere die gesicherten Stände …": {
+  "en": "Copying the saved states …",
+  "fi": "Kopioidaan tallennettuja tiloja …"
+ },
+ "Die Kopie von {} stimmt nicht mit der Vorlage überein.": {
+  "en": "The copy of {} does not match the original.",
+  "fi": "Kopio tiedostosta {} ei vastaa alkuperäistä."
+ },
+ "Gerade läuft noch etwas. Bitte danach noch einmal.": {
+  "en": "Something is still running. Please try again afterwards.",
+  "fi": "Jokin on vielä käynnissä. Yritä sen jälkeen uudelleen."
+ },
+ "Ordner für gesicherte Stellaris-Stände": {
+  "en": "Folder for saved Stellaris states",
+  "fi": "Kansio tallennetuille Stellaris-tiloille"
+ },
+ "In diesen Ordner lässt sich nichts schreiben.": {
+  "en": "Nothing can be written to this folder.",
+  "fi": "Tähän kansioon ei voi kirjoittaa."
+ },
+ "Der bisherige Ordner ist gerade nicht da: {}": {
+  "en": "The previous folder is not there at the moment: {}",
+  "fi": "Aiempaa kansiota ei nyt löydy: {}"
+ },
+ "Trotzdem wechseln? Was dort gesichert ist, bleibt dort und lässt sich später wieder auswählen.": {
+  "en": "Change anyway? What is saved there stays there and can be chosen again later.",
+  "fi": "Vaihdetaanko silti? Siellä oleva säilyy ja sen voi valita myöhemmin uudelleen."
+ },
+ "Die vorhandenen Stände mitnehmen? Es sind {}, zusammen {}.": {
+  "en": "Take the existing states along? There are {}, {} in total.",
+  "fi": "Otetaanko olemassa olevat tilat mukaan? Niitä on {}, yhteensä {}."
+ },
+ "Ja: Sie werden kopiert und geprüft, die alten kommen danach in den Papierkorb.": {
+  "en": "Yes: they are copied and checked, then the old ones go to the recycle bin.",
+  "fi": "Kyllä: ne kopioidaan ja tarkistetaan, sitten vanhat siirretään roskakoriin."
+ },
+ "Nein: Sie bleiben, wo sie sind.": {
+  "en": "No: they stay where they are.",
+  "fi": "Ei: ne jäävät paikoilleen."
+ },
+ "Der neue Ordner gilt.": {
+  "en": "The new folder is in use.",
+  "fi": "Uusi kansio on käytössä."
+ },
+ "Alles umgezogen und geprüft.": {
+  "en": "Everything moved and checked.",
+  "fi": "Kaikki siirretty ja tarkistettu."
+ },
+ "Kopiert und geprüft. Die alten Dateien ließen sich nicht löschen, sie liegen noch im alten Ordner.": {
+  "en": "Copied and checked. The old files could not be deleted, they are still in the old folder.",
+  "fi": "Kopioitu ja tarkistettu. Vanhoja tiedostoja ei voitu poistaa, ne ovat yhä vanhassa kansiossa."
+ },
+ "Der alte Ordner gilt weiter, nichts ist weg. {}": {
+  "en": "The old folder is still in use, nothing is lost. {}",
+  "fi": "Vanha kansio on yhä käytössä, mitään ei ole kadonnut. {}"
+ },
+ "Falsche oder fehlende Texte finden und melden": {
+  "en": "Find and report wrong or missing texts",
+  "fi": "Etsi ja ilmoita väärät tai puuttuvat tekstit"
+ },
+ "1. Links einen Text eingeben, der dir im Spiel aufgefallen ist, oder seinen Schlüssel.": {
+  "en": "1. On the left, enter a text you noticed in the game, or its key.",
+  "fi": "1. Kirjoita vasemmalle teksti, jonka huomasit pelissä, tai sen avain."
+ },
+ "2. Hier rechts siehst du dann, wie er im Spiel aussieht und wo er vorkommt.": {
+  "en": "2. Here on the right you then see what it looks like in the game and where it occurs.",
+  "fi": "2. Täällä oikealla näet sitten, miltä se näyttää pelissä ja missä se esiintyy."
+ },
+ "3. Links unten die Korrektur eintippen. Angefangenes bleibt erhalten, auch nach einem Neustart.": {
+  "en": "3. Type the correction at the bottom left. Unfinished work is kept, even after a restart.",
+  "fi": "3. Kirjoita korjaus vasempaan alakulmaan. Keskeneräinen säilyy myös uudelleenkäynnistyksen jälkeen."
+ },
+ "4. „＋ In die Sammlung“ legt sie in deine Testmod. „→ Bugreport“ meldet am Ende alle zusammen.": {
+  "en": "4. “＋ To collection” puts it in your test mod. “→ Bug report” reports them all together at the end.",
+  "fi": "4. ”＋ Kokoelmaan” lisää sen testimodiisi. ”→ Vikailmoitus” ilmoittaa lopuksi kaikki yhdessä."
+ },
+ "Zum Ausprobieren:": {
+  "en": "To try it out:",
+  "fi": "Kokeiltavaksi:"
+ },
+ "Kein Text gefunden": {
+  "en": "No text found",
+  "fi": "Tekstiä ei löytynyt"
+ },
+ "Tipp: nur zwei, drei Wörter ohne Zahlen und Namen eingeben. Diese setzt das Spiel erst ein.": {
+  "en": "Tip: enter only two or three words without numbers and names. The game fills those in itself.",
+  "fi": "Vinkki: kirjoita vain kaksi tai kolme sanaa ilman numeroita ja nimiä. Peli lisää ne itse."
+ },
+ "Dafür muss unter ⚙ Einstellungen der Ordner der Mod stimmen.": {
+  "en": "For this, the mod folder under ⚙ Settings must be correct.",
+  "fi": "Tätä varten modin kansion on oltava oikein kohdassa ⚙ Asetukset."
+ },
+ "Die Texte werden gerade eingelesen …": {
+  "en": "The texts are being read …",
+  "fi": "Tekstejä luetaan parhaillaan …"
+ },
+ "Texte eingelesen.": {
+  "en": "Texts read.",
+  "fi": "Tekstit luettu."
+ },
+ "Liste leeren": {
+  "en": "Clear list",
+  "fi": "Tyhjennä luettelo"
+ },
+ "{} fehlende oder unübersetzte Texte": {
+  "en": "{} missing or untranslated texts",
+  "fi": "{} puuttuvaa tai kääntämätöntä tekstiä"
+ },
+ "{} fehlende oder unübersetzte Texte, die ersten {} stehen in der Liste": {
+  "en": "{} missing or untranslated texts, the first {} are in the list",
+  "fi": "{} puuttuvaa tai kääntämätöntä tekstiä, luettelossa ovat ensimmäiset {}"
+ },
+ "Erst die Übersetzung abwarten oder abbrechen.": {
+  "en": "Wait for the translation or cancel it first.",
+  "fi": "Odota käännöstä tai peruuta se ensin."
+ },
+ "Schlüssel kopieren": {
+  "en": "Copy key",
+  "fi": "Kopioi avain"
+ },
+ "Deutschen Text kopieren": {
+  "en": "Copy German text",
+  "fi": "Kopioi saksankielinen teksti"
+ },
+ "Englischen Text kopieren": {
+  "en": "Copy English text",
+  "fi": "Kopioi englanninkielinen teksti"
+ },
+ "In der Fehlersuche verwenden": {
+  "en": "Use in bug hunting",
+  "fi": "Käytä vianetsinnässä"
+ },
+ "In den Suchbegriffen: {}": {
+  "en": "In the search terms: {}",
+  "fi": "Hakusanoissa: {}"
+ },
+ "Korrektur: {}  (angefangen, noch nicht in der Sammlung)": {
+  "en": "Correction: {}  (started, not in the collection yet)",
+  "fi": "Korjaus: {}  (aloitettu, ei vielä kokoelmassa)"
+ },
+ "Text so eingeben, wie er im Spiel steht, oder einen Schlüssel. Mit dem Haken und leerem Feld kommen alle fehlenden. Alles ohne KI – nur „Lokal übersetzen“ benutzt das lokale Modell.": {
+  "en": "Enter the text as it appears in the game, or a key. With the tick and an empty field you get all missing ones. All without AI – only ‘Translate locally’ uses the local model.",
+  "fi": "Kirjoita teksti niin kuin se pelissä näkyy tai avain. Kun ruutu on valittuna ja kenttä tyhjä, näet kaikki puuttuvat. Kaikki ilman tekoälyä – vain ”Käännä paikallisesti” käyttää paikallista mallia."
+ },
+ "für Claude Code": {
+  "en": "for Claude Code",
+  "fi": "Claude Codelle"
+ },
+ "für den Browser (ChatGPT, Gemini und andere)": {
+  "en": "for the browser (ChatGPT, Gemini and others)",
+  "fi": "selaimeen (ChatGPT, Gemini ja muut)"
+ },
+ "📥 Antwort einfügen …": {
+  "en": "📥 Paste answer …",
+  "fi": "📥 Liitä vastaus …"
+ },
+ "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen": {
+  "en": "Bring an answer from the browser into this case and check it without AI",
+  "fi": "Tuo vastaus selaimesta tähän tapaukseen ja tarkista se ilman tekoälyä"
+ },
+ "Antwort einfügen": {
+  "en": "Paste answer",
+  "fi": "Liitä vastaus"
+ },
+ "Hier die ganze Antwort aus dem Browser einfügen (Strg + V). Sie wird gespeichert wie eine Analyse und ohne KI geprüft. Steht im Fall schon eine Analyse, bleibt auch sie erhalten.": {
+  "en": "Paste the whole answer from the browser here (Ctrl + V). It is saved like an analysis and checked without AI. If the case already has an analysis, that one is kept too.",
+  "fi": "Liitä koko vastaus selaimesta tähän (Ctrl + V). Se tallennetaan kuten analyysi ja tarkistetaan ilman tekoälyä. Jos tapauksessa on jo analyysi, sekin säilyy."
+ },
+ "Stammt von:": {
+  "en": "Comes from:",
+  "fi": "Peräisin:"
+ },
+ "andere:": {
+  "en": "other:",
+  "fi": "muu:"
+ },
+ "Danach gegenprüfen:": {
+  "en": "Then cross-check:",
+  "fi": "Tarkista sen jälkeen:"
+ },
+ "Gerade läuft noch etwas. Übernehmen geht danach.": {
+  "en": "Something is still running. You can take it over afterwards.",
+  "fi": "Jokin on vielä käynnissä. Voit ottaa sen käyttöön sen jälkeen."
+ },
+ "Zu lang: höchstens {} Zeichen, hier sind es {}.": {
+  "en": "Too long: at most {} characters, here there are {}.",
+  "fi": "Liian pitkä: enintään {} merkkiä, tässä on {}."
+ },
+ "Die erwarteten Überschriften fehlen (### Ursache, ### Lösung). Der Text ist trotzdem gespeichert, nur manches lässt sich so nicht prüfen oder übernehmen.": {
+  "en": "The expected headings are missing (### Ursache, ### Lösung). The text is saved anyway, but some things cannot be checked or taken over this way.",
+  "fi": "Odotetut otsikot puuttuvat (### Ursache, ### Lösung). Teksti tallennetaan silti, mutta kaikkea ei voi näin tarkistaa tai ottaa käyttöön."
+ },
+ "Die Überschriften sind da.": {
+  "en": "The headings are there.",
+  "fi": "Otsikot ovat paikallaan."
+ },
+ "Inzwischen ist ein anderer Fall offen. Bitte zuerst den Fall öffnen, zu dem die Antwort gehört.": {
+  "en": "Another case is open now. Please open the case the answer belongs to first.",
+  "fi": "Toinen tapaus on nyt auki. Avaa ensin tapaus, johon vastaus kuuluu."
+ },
+ "Den eingefügten Text verwerfen?": {
+  "en": "Discard the pasted text?",
+  "fi": "Hylätäänkö liitetty teksti?"
+ },
+ "Antworten der KIs: {}": {
+  "en": "Answers of the AIs: {}",
+  "fi": "Tekoälyjen vastaukset: {}"
+ },
+ "Antworten aller KIs zeigen …": {
+  "en": "Show the answers of all AIs …",
+  "fi": "Näytä kaikkien tekoälyjen vastaukset …"
+ },
+ "Claude wurde nicht gefragt. Die eingefügte Antwort ist nicht gegengeprüft.": {
+  "en": "Claude was not asked. The pasted answer has not been cross-checked.",
+  "fi": "Claudelta ei kysytty. Liitettyä vastausta ei ole ristiintarkistettu."
+ },
+ "Eingefügte Antwort von {}.": {
+  "en": "Pasted answer from {}.",
+  "fi": "Liitetty vastaus: {}."
+ },
+ "Eingefügte Antwort wird geprüft …": {
+  "en": "Checking the pasted answer …",
+  "fi": "Tarkistetaan liitettyä vastausta …"
+ },
+ "Antwort von {} übernommen": {
+  "en": "Answer from {} taken over",
+  "fi": "Vastaus otettu käyttöön: {}"
+ },
+ "früher": {
+  "en": "earlier",
+  "fi": "aiemmin"
+ },
+ "eingefügt": {
+  "en": "pasted",
+  "fi": "liitetty"
+ },
+ "andere KI": {
+  "en": "other AI",
+  "fi": "muu tekoäly"
+ },
+ "Prompt kopiert. Im Browser einfügen. Die Antwort kommt mit „📥 Antwort einfügen …“ hierher.": {
+  "en": "Prompt copied. Paste it in the browser. The answer comes here with “📥 Paste answer …”.",
+  "fi": "Kehote kopioitu. Liitä se selaimeen. Vastaus tuodaan tänne toiminnolla ”📥 Liitä vastaus …”."
+ },
+ "Prompt kopiert. Im Browser einfügen, dazu die Bilder ins Eingabefeld ziehen. Die Antwort kommt mit „📥 Antwort einfügen …“ hierher.": {
+  "en": "Prompt copied. Paste it in the browser and drag the images into the input field. The answer comes here with “📥 Paste answer …”.",
+  "fi": "Kehote kopioitu. Liitä se selaimeen ja vedä kuvat syöttökenttään. Vastaus tuodaan tänne toiminnolla ”📥 Liitä vastaus …”."
+ },
+ "Belege fehlen: Die KI hat keine Ursache gefunden. Unten steht, was als Nächstes zu prüfen ist. Das kommt nicht in den Bugreport.": {
+  "en": "Evidence missing: The AI found no cause. Below is what to check next. This does not go into the bug report.",
+  "fi": "Todisteet puuttuvat: Tekoäly ei löytänyt syytä. Alla on, mitä tarkistaa seuraavaksi. Tämä ei mene vikailmoitukseen."
+ },
+ "Diese Anfrage geht an {}. {}": {
+  "en": "This request goes to {}. {}",
+  "fi": "Tämä pyyntö menee palveluun {}. {}"
+ },
+ "Dabei gehen höchstens {} Anfragen an {}. {}": {
+  "en": "At most {} requests go to {}. {}",
+  "fi": "Enintään {} pyyntöä menee palveluun {}. {}"
+ },
+ "Das kostet Kontingent.": {
+  "en": "This uses up quota.",
+  "fi": "Tämä kuluttaa kiintiötä."
+ },
+ "Das zählt auf deine Grenze bei Google und kann Geld kosten. Ausschnitte der Mod gehen dabei an Google.": {
+  "en": "This counts towards your limit at Google and can cost money. Excerpts of the mod go to Google.",
+  "fi": "Tämä lasketaan Google-rajaasi ja voi maksaa. Osia modista lähetetään Googlelle."
+ },
+ "{} fragen?": {
+  "en": "Ask {}?",
+  "fi": "Kysytäänkö: {}?"
+ },
+ "Ja, {} fragen": {
+  "en": "Yes, ask {}",
+  "fi": "Kyllä, kysy: {}"
+ },
+ "Das sieht nicht nach einem Schlüssel aus. Bitte ganz und ohne Leerzeichen einfügen.": {
+  "en": "This does not look like a key. Please paste all of it, without spaces.",
+  "fi": "Tämä ei näytä avaimelta. Liitä se kokonaan ja ilman välilyöntejä."
+ },
+ "{} nimmt den Schlüssel nicht an ({}). Bitte unter ⚙ Einstellungen, „KI“ neu eintragen.": {
+  "en": "{} does not accept the key ({}). Please enter it again under ⚙ Settings, “AI”.",
+  "fi": "{} ei hyväksy avainta ({}). Anna se uudelleen kohdassa ⚙ Asetukset, ”Tekoäly”."
+ },
+ "{} erlaubt das mit diesem Schlüssel nicht (403). Vielleicht braucht das Konto eine Bestätigung oder die Abrechnung.": {
+  "en": "{} does not allow this with this key (403). The account may need verification or billing.",
+  "fi": "{} ei salli tätä tällä avaimella (403). Tili saattaa tarvita vahvistuksen tai laskutuksen."
+ },
+ "{} meldet: „{}“": {
+  "en": "{} reports: “{}”",
+  "fi": "{} ilmoittaa: ”{}”"
+ },
+ "Die Grenze bei {} ist erreicht.": {
+  "en": "The limit at {} has been reached.",
+  "fi": "Raja on täynnä: {}."
+ },
+ "Wie viele Anfragen dir zustehen, steht nur in deinem Konto bei {}.": {
+  "en": "How many requests you have is only shown in your account at {}.",
+  "fi": "Käytettävissä olevien pyyntöjen määrä näkyy vain tililläsi: {}."
+ },
+ "Das Modell {} gibt es bei {} nicht mehr oder nicht für dein Konto (404).": {
+  "en": "The model {} no longer exists at {} or not for your account (404).",
+  "fi": "Mallia {} ei enää ole palvelussa {} tai se ei ole tilisi käytössä (404)."
+ },
+ "{} wollte auf eine andere Adresse weiterleiten ({}). Das lehnt das Werkzeug ab, sonst ginge der Schlüssel mit.": {
+  "en": "{} wanted to redirect to another address ({}). The tool refuses this, otherwise the key would go along.",
+  "fi": "{} halusi ohjata toiseen osoitteeseen ({}). Työkalu ei salli sitä, muuten avain menisi mukana."
+ },
+ "{} ist gerade überlastet oder gestört ({}). Bitte später noch einmal versuchen.": {
+  "en": "{} is overloaded or disrupted at the moment ({}). Please try again later.",
+  "fi": "{} on juuri nyt ylikuormittunut tai häiriössä ({}). Yritä myöhemmin uudelleen."
+ },
+ "{} hat die Anfrage nicht angenommen ({}).": {
+  "en": "{} did not accept the request ({}).",
+  "fi": "{} ei hyväksynyt pyyntöä ({})."
+ },
+ "{} hat zu lange nichts geschickt. Bitte noch einmal versuchen.": {
+  "en": "{} has not sent anything for too long. Please try again.",
+  "fi": "{} ei ole lähettänyt mitään liian pitkään aikaan. Yritä uudelleen."
+ },
+ "{} ist nicht zu erreichen. Gibt es gerade eine Verbindung ins Internet?": {
+  "en": "{} cannot be reached. Is there an internet connection at the moment?",
+  "fi": "{} ei ole tavoitettavissa. Onko internetyhteys kunnossa?"
+ },
+ "Für {} ist kein Schlüssel hinterlegt. Eintragen unter ⚙ Einstellungen, „KI“.": {
+  "en": "No key is stored for {}. Enter it under ⚙ Settings, “AI”.",
+  "fi": "Avainta ei ole tallennettu: {}. Lisää se kohdassa ⚙ Asetukset, ”Tekoäly”."
+ },
+ "{} arbeitet …": {
+  "en": "{} is working …",
+  "fi": "{} työskentelee …"
+ },
+ "{} hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.": {
+  "en": "{} did not write an answer. Please try again or choose another model.",
+  "fi": "{} ei kirjoittanut vastausta. Yritä uudelleen tai valitse toinen malli."
+ },
+ "Für {} gekürzt, weggelassen oder kürzer: {}": {
+  "en": "Shortened for {}, left out or shorter: {}",
+  "fi": "Lyhennetty ({}), jätetty pois tai lyhyempi: {}"
+ },
+ "Weitere KI": {
+  "en": "Other AI",
+  "fi": "Muu tekoäly"
+ },
+ "Mit deinem eigenen Schlüssel von {}. Danach gibt es in der Fehlersuche den Knopf „Mit {} analysieren“. Der Schlüssel liegt nur im Anmeldespeicher von Windows.": {
+  "en": "With your own key from {}. Then bug hunting has the button “Analyse with {}”. The key is only kept in the Windows Credential Manager.",
+  "fi": "Omalla avaimellasi: {}. Sen jälkeen vianetsinnässä on painike ”Analysoi: {}”. Avain on vain Windowsin tunnistetietojen hallinnassa."
+ },
+ "☁  Mit {} analysieren": {
+  "en": "☁  Analyse with {}",
+  "fi": "☁  Analysoi: {}"
+ },
+ "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur": {
+  "en": "With your own key. Looks into the mod and base game itself, only reads",
+  "fi": "Omalla avaimellasi. Katsoo itse modista ja peruspelistä, vain lukee"
+ },
+ "Schlüssel:": {
+  "en": "Key:",
+  "fi": "Avain:"
+ },
+ "Schlüssel löschen": {
+  "en": "Delete key",
+  "fi": "Poista avain"
+ },
+ "↗ Schlüssel holen": {
+  "en": "↗ Get a key",
+  "fi": "↗ Hanki avain"
+ },
+ "Öffnet die Seite des Anbieters im Browser. Mit dem Google-Konto anmelden, „Create API key“ wählen und den Schlüssel hierher kopieren": {
+  "en": "Opens the provider’s page in the browser. Sign in with your Google account, choose “Create API key” and copy the key here",
+  "fi": "Avaa palveluntarjoajan sivun selaimessa. Kirjaudu Google-tililläsi, valitse ”Create API key” ja kopioi avain tähän"
+ },
+ "Verbindung testen": {
+  "en": "Test connection",
+  "fi": "Testaa yhteys"
+ },
+ "↗ Preise": {
+  "en": "↗ Prices",
+  "fi": "↗ Hinnat"
+ },
+ "↗ Bedingungen": {
+  "en": "↗ Terms",
+  "fi": "↗ Ehdot"
+ },
+ "Vor jeder Anfrage an {} fragen": {
+  "en": "Ask before every request to {}",
+  "fi": "Kysy ennen jokaista pyyntöä: {}"
+ },
+ "Ausschnitte der Mod gehen an {}. Was {} damit darf, hängt vom Land und davon ab, ob die Abrechnung eingeschaltet ist, siehe „Bedingungen“. Für Programme, die man Nutzern in der EU, der Schweiz und Großbritannien gibt, erlauben sie nur die bezahlte Fassung. Bitte dort die Abrechnung einschalten. Arbeitest du mit einer nicht öffentlichen Beta, lies das bitte vorher.": {
+  "en": "Excerpts of the mod go to {}. What {} may do with them depends on the country and on whether billing is switched on, see “Terms”. For programs given to users in the EU, Switzerland and the United Kingdom they only allow the paid version. Please switch on billing there. If you work with a beta that is not public, please read this first.",
+  "fi": "Osia modista lähetetään: {}. Se, mitä {} saa tehdä niillä, riippuu maasta ja siitä, onko laskutus käytössä, katso ”Ehdot”. EU:ssa, Sveitsissä ja Isossa-Britanniassa oleville käyttäjille annettavissa ohjelmissa sallitaan vain maksullinen versio. Ota laskutus siellä käyttöön. Jos käytät ei-julkista betaa, lue tämä ensin."
+ },
+ "✓ Schlüssel hinterlegt": {
+  "en": "✓ Key stored",
+  "fi": "✓ Avain tallennettu"
+ },
+ "Nicht eingerichtet. Das Werkzeug geht auch ohne.": {
+  "en": "Not set up. The tool works without it too.",
+  "fi": "Ei käytössä. Työkalu toimii ilmankin."
+ },
+ "Den Schlüssel für {} aus dem Anmeldespeicher von Windows löschen? Bei {} selbst bleibt er gültig, bis du ihn dort löschst.": {
+  "en": "Delete the key for {} from the Windows Credential Manager? At {} itself it stays valid until you delete it there.",
+  "fi": "Poistetaanko avain ({}) Windowsin tunnistetietojen hallinnasta? Palvelussa {} se pysyy voimassa, kunnes poistat sen siellä."
+ },
+ "Frage nach …": {
+  "en": "Asking …",
+  "fi": "Kysytään …"
+ },
+ "✓ {} antwortet, nach {} s": {
+  "en": "✓ {} answers, after {} s",
+  "fi": "✓ {} vastaa {} s kuluttua"
+ },
+ "sparsam": {
+  "en": "economical",
+  "fi": "säästeliäs"
+ },
+ "nur mit Abrechnung": {
+  "en": "only with billing",
+  "fi": "vain laskutuksella"
+ },
+ "{} wurde nicht gefragt. Die eingefügte Antwort ist nicht gegengeprüft.": {
+  "en": "{} was not asked. The pasted answer has not been cross-checked.",
+  "fi": "Ei kysytty: {}. Liitettyä vastausta ei ole ristiintarkistettu."
+ },
+ "Hinweis: {} sieht den Screenshot nicht, nur die Beschreibung.": {
+  "en": "Note: {} does not see the screenshot, only the description.",
+  "fi": "Huomaa: {} ei näe kuvakaappausta, vain kuvauksen."
+ },
+ "Ohne Gegenprüfung: {}": {
+  "en": "Without cross-check: {}",
+  "fi": "Ilman ristiintarkistusta: {}"
+ },
+ "{} hat keinen Beleg gefunden.": {
+  "en": "{} found no evidence.",
+  "fi": "{} ei löytänyt todisteita."
+ },
+ "Claude wurde nicht gefragt. Es bleibt beim Ergebnis von oben.": {
+  "en": "Claude was not asked. The result above stands.",
+  "fi": "Claudelta ei kysytty. Yllä oleva tulos jää voimaan."
+ },
+ "Sie sieht selbst in den Dateien nach, und jeder Schritt zählt als Anfrage. Oft sind es weniger.": {
+  "en": "It looks into the files itself, and every step counts as a request. Often it is fewer.",
+  "fi": "Se katsoo itse tiedostoista, ja jokainen vaihe lasketaan pyynnöksi. Usein niitä on vähemmän."
+ },
+ "Nicht gestartet, {} wurde nicht gefragt.": {
+  "en": "Not started, {} was not asked.",
+  "fi": "Ei käynnistetty, ei kysytty: {}."
+ },
+ "Schlüssel hinterlegt, nicht gefragt": {
+  "en": "key stored, not asked",
+  "fi": "avain tallennettu, ei kysytty"
+ },
+ "An {} gehen dieselben Angaben. Lesen darf es auch Mod, Stellaris und Fallordner.": {
+  "en": "The same information goes to {}. It may also read the mod, Stellaris and the case folder.",
+  "fi": "Samat tiedot menevät: {}. Se saa lukea myös modia, Stellarista ja tapauksen kansiota."
+ },
+ "im Internet, mit deinem Schlüssel": {
+  "en": "on the internet, with your key",
+  "fi": "internetissä, omalla avaimellasi"
+ },
+ "Eine KI im Internet braucht dafür höchstens {} Anfragen je Modell.": {
+  "en": "An AI on the internet needs at most {} requests per model for this.",
+  "fi": "Internetissä oleva tekoäly tarvitsee tähän enintään {} pyyntöä mallia kohti."
+ },
+ "An {} gehen {} Fälle, dafür höchstens {} Anfragen. Oft sind es weniger.": {
+  "en": "{1} cases go to {0}, with at most {2} requests. Often it is fewer.",
+  "fi": "{0}: {1} tapausta, enintään {2} pyyntöä. Usein niitä on vähemmän."
+ },
+ "Ausschnitte der Mod gehen dabei an {}, und es kann Geld kosten. Wie viele Anfragen dir am Tag frei stehen, zeigt {} nur in deinem Konto. Ist die Grenze erreicht, hält der Lauf an und lässt sich später fortsetzen.": {
+  "en": "Excerpts of the mod go to {}, and it can cost money. How many requests you have per day is only shown by {} in your account. If the limit is reached, the run stops and can be continued later.",
+  "fi": "Osia modista lähetetään: {}, ja se voi maksaa. Päivittäisten pyyntöjen määrän näyttää vain {} tililläsi. Jos raja tulee vastaan, ajo pysähtyy ja sitä voi jatkaa myöhemmin."
+ },
+ "Benchmark im Internet": {
+  "en": "Benchmark on the internet",
+  "fi": "Vertailu internetissä"
+ },
+ "Alles Fertige ist gespeichert. Später den Lauf auswählen und „Fortsetzen“ klicken.": {
+  "en": "Everything finished is saved. Later, select the run and click “Continue”.",
+  "fi": "Kaikki valmis on tallennettu. Valitse ajo myöhemmin ja napsauta ”Jatka”."
+ },
+ "Nicht alles ging: {}": {
+  "en": "Not everything worked: {}",
+  "fi": "Kaikki ei onnistunut: {}"
+ },
+ "Prüft deine lokalen KIs mit Fällen, deren Lösung feststeht, auf Wunsch auch eine eingerichtete KI im Internet. Bewertet wird ohne KI, Claude wird nie gefragt. Es gibt absichtlich keine Gesamtnote: Treffer, falsche Alarme und Zeit stehen nebeneinander.": {
+  "en": "Checks your local AIs with cases whose solution is known, and if you like also an AI on the internet that you have set up. Scoring works without AI, Claude is never asked. There is deliberately no overall grade: hits, false alarms and time stand side by side.",
+  "fi": "Tarkistaa paikalliset tekoälysi tapauksilla, joiden ratkaisu tunnetaan, ja halutessasi myös käyttöön ottamasi internetissä olevan tekoälyn. Pisteytys toimii ilman tekoälyä, Claudelta ei koskaan kysytä. Kokonaisarvosanaa ei tarkoituksella ole: osumat, väärät hälytykset ja aika ovat rinnakkain."
  }
 }

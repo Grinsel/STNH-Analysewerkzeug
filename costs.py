@@ -2,7 +2,7 @@
 KI-Kosten: Rückfrage vor jeder Anfrage, die Kontingent kostet, und eine verständliche Meldung, wenn es aufgebraucht ist.
 
   PAID       Dienste, die Kontingent kosten. Eine weitere KI dieser Art kommt nur hier dazu
-  Question   Fenster mit „Nicht mehr fragen“, umkehrbar unter ⚙ Einstellungen (Option ask_costs)
+  Question   Fenster mit „Nicht mehr fragen“, umkehrbar unter ⚙ Einstellungen (OPTIONS)
   used_up    erkennt an der Meldung von Claude Code, dass das Kontingent leer ist, samt Uhrzeit, wenn sie dabeisteht
 """
 from __future__ import annotations
@@ -13,8 +13,9 @@ import time
 import tkinter as tk
 from tkinter import ttk
 
-PAID = {"claude": "Claude"}
+PAID = {"claude": "Claude", "gemini": "Gemini"}
 OPTION = "ask_costs"
+OPTIONS = {"claude": OPTION, "gemini": "ask_costs_gemini"}      # je KI eine eigene: „Nicht mehr fragen“ gilt nie für eine andere
 
 
 class UsedUp(RuntimeError):
@@ -83,20 +84,21 @@ def waiting(n: int, message: str) -> str:
     return f"{head}, weiter {when}" if when else f"{head}. Wann es weitergeht, sagt Claude Code nicht"
 
 
-def text(n: int, parts: str = "") -> str:
-    return ("Diese Anfrage geht an Claude. Das kostet Kontingent." if n == 1 else
-            f"Dabei gehen höchstens {n} Anfragen an Claude. Das kostet Kontingent.") + (f"\n\n{parts}" if parts else "")
+def text(n: int, parts: str = "", who: str = "claude") -> str:
+    name = PAID[who]
+    price = "Das kostet Kontingent." if who == "claude" else "Das zählt auf deine Grenze bei Google und kann Geld kosten. Ausschnitte der Mod gehen dabei an Google."
+    return (f"Diese Anfrage geht an {name}. {price}" if n == 1 else f"Dabei gehen höchstens {n} Anfragen an {name}. {price}") + (f"\n\n{parts}" if parts else "")
 
 
 class Question(tk.Toplevel):
     """Ja oder Nein, mit „Nicht mehr fragen“. done(antwort) wird genau einmal aufgerufen."""
 
-    def __init__(self, app, message: str, done):
+    def __init__(self, app, message: str, done, who: str = "claude"):
         focus = app.focus_get_safe()
         parent = focus.winfo_toplevel() if focus is not None else app
         super().__init__(parent)
-        self.app, self.done = app, done
-        self.title("Claude fragen?")
+        self.app, self.done, self.who = app, done, who
+        self.title(f"{PAID[who]} fragen?")
         self.resizable(False, False)
         if parent.winfo_viewable():
             self.transient(parent)
@@ -109,7 +111,7 @@ class Question(tk.Toplevel):
         row.pack(fill="x", pady=(16, 0))
         self.btn_no = ttk.Button(row, text="Nein", command=lambda: self.answer(False))
         self.btn_no.pack(side="right")
-        self.btn_yes = ttk.Button(row, text="Ja, Claude fragen", style="Accent.TButton", command=lambda: self.answer(True))
+        self.btn_yes = ttk.Button(row, text=f"Ja, {PAID[who]} fragen", style="Accent.TButton", command=lambda: self.answer(True))
         self.btn_yes.pack(side="right", padx=8)
         self.protocol("WM_DELETE_WINDOW", lambda: self.answer(False))
         self.bind("<Escape>", lambda e: self.answer(False))
@@ -132,33 +134,33 @@ class Question(tk.Toplevel):
         if done is None:
             return
         if yes and self.var_never.get():                     # nur zusammen mit Ja, sonst hieße „nie fragen“ ungewollt „immer ja“
-            self.app.set_option(OPTION, False)
+            self.app.set_option(OPTIONS[self.who], False)
         self.after_cancel(self._job)
         self.grab_release()
         self.destroy()
         done(yes)
 
 
-def allowed(app, message: str) -> bool:
+def allowed(app, message: str, who: str = "claude") -> bool:
     """Aus der Oberfläche: fragt und wartet auf die Antwort."""
-    if not app.cfg.get(OPTION, True):
+    if not app.cfg.get(OPTIONS[who], True):
         return True
     got = []
-    win = Question(app, message, got.append)
+    win = Question(app, message, got.append, who)
     app.wait_window(win)
     return bool(got and got[0])
 
 
-def allowed_from_thread(app, message: str, stopped) -> bool:
-    """Aus dem Hintergrund, wenn sich erst mitten in einer Analyse zeigt, dass Claude gebraucht wird."""
-    if not app.cfg.get(OPTION, True):
+def allowed_from_thread(app, message: str, stopped, who: str = "claude") -> bool:
+    """Aus dem Hintergrund, wenn sich erst mitten in einer Analyse zeigt, dass diese KI gebraucht wird."""
+    if not app.cfg.get(OPTIONS[who], True):
         return True
     got, ready, win = [], threading.Event(), []
 
     def answered(yes: bool):
         got.append(yes)
         ready.set()
-    app.q.put(("callback", lambda: win.append(Question(app, message, answered))))
+    app.q.put(("callback", lambda: win.append(Question(app, message, answered, who))))
     while not ready.wait(.2):
         if stopped():
             app.q.put(("callback", lambda: win and win[0].winfo_exists() and win[0].answer(False)))

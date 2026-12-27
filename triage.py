@@ -328,7 +328,7 @@ class Window(tk.Toplevel):
         if engine in costs.PAID and not costs.allowed(app, costs.text(len(parts))):
             self.var_info.set("Nicht gestartet, Claude wurde nicht gefragt.")
             return
-        app._paid = engine in costs.PAID
+        app._paid = {engine} & set(costs.PAID)
         texts = [prompt(p) for p in parts]
         self.missing: list[str] = []
 

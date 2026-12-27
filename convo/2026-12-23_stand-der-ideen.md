@@ -212,6 +212,19 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G135 | Regeln für die lokale KI an gelösten Fällen messen | 1.129.0 |
 | G136 | Stellaris-Fassungen vergleichen, Teil 1: sichern und vergleichen | 1.130.0 |
 | G110 | Aus dem Werkzeug ins Berichte-Repo melden | 1.131.0 |
+| G137 | Leerraum am Zeilenanfang beim Melden, Wächter kennt auch Schreibstellen | 1.132.1 |
+| G138 | Farbe und Form mit Vorschaubildern wählen, Farbe „Hoher Kontrast“ | 1.133.0 |
+| G139 | Größe der Oberfläche einstellen, mit Neustart auf Knopfdruck | 1.134.0 |
+| G140 | Aussehen auf Standard zurücksetzen | 1.134.1 |
+| G141 | Absturzbericht nennt die vermutliche Ursache | 1.134.2 |
+| G142 | „Läuft alles?“: Einrichtung auf Knopfdruck prüfen | 1.135.0 |
+| G148 | Gesicherte Stellaris-Stände: sehen, wo sie liegen, und den Ordner wählen | 1.136.0 |
+| G149 | „Texte & Vorschau“: Vorschläge beim Tippen, nichts Getipptes geht verloren, leichter zu bedienen | 1.137.0 |
+| G143 | „Antwort einfügen“ für ChatGPT und andere KIs im Browser | 1.138.0 |
+| G144 | Gemini anbinden, Teil 1: die Verbindung | 1.139.0 |
+| G145 | Gemini anbinden, Teil 2: die Oberfläche | 1.140.0 |
+| G146 | Benchmarks auch mit Gemini | 1.141.0 |
+| G147 | Sicherheit geprüft, Blick auf Runde 24 | 1.141.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

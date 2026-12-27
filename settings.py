@@ -4,18 +4,26 @@ from __future__ import annotations
 import subprocess
 import sys
 import threading
+import time
 import tkinter as tk
+import webbrowser
 from pathlib import Path
-from tkinter import filedialog, ttk
+from tkinter import filedialog, messagebox, ttk
 
 import brand
+import cloud
+import costs
 import debugclean
 import lang
 import locate
 import look
 import places
+import sample
+import standfolder
 import tags
+import zoom
 from lang import tr
+from online import NotThere
 from tips import tip
 
 EDITIONS = {locate.BETA: "Beta", locate.PUBLIC: "Öffentliche Fassung (Steam-Workshop)"}
@@ -72,6 +80,7 @@ class Settings(tk.Toplevel):
         self.open(page if page in PAGES else app.cfg.get("settings_page") if app.cfg.get("settings_page") in PAGES else "general")
         app.apply_theme()                                    # ruft auch relabel
         self.relabel()
+        self._watch()
         self.nav.focus_set()
 
     # ---------- Bereiche ----------
@@ -152,18 +161,37 @@ class Settings(tk.Toplevel):
 
     def _page_look(self, page):
         app = self.app
-        self.cmb = self._box(self.item(page, "Farbe"), 18, lambda i: app.set_theme(list(look.THEMES)[i]))
-        self.cmb_form = self._box(self.item(page, "Form"), 18, lambda i: app.set_theme(form=list(look.FORMS)[i]))
-        place = self.item(page, "Icon", "Gilt für Fenster, Taskleiste und Kopfzeile")
+        self.btn_reset = ttk.Button(page, text="Auf Standard zurücksetzen", command=self._reset)
+        self.btn_reset.place(relx=1, rely=0, anchor="ne")
+        self.btn_looks: dict[tuple[str, str], ttk.Button] = {}
+        for key, title, names in (("theme", "Farbe", look.THEME_NAMES), ("form", "Form", look.FORMS)):
+            place = self.item(page, title, under=True)
+            for n, (value, name) in enumerate(names.items()):
+                b = self.btn_looks[key, value] = ttk.Button(place, text=name, compound="top", command=lambda k=key, v=value: self._look(k, v))
+                b.grid(row=n // 4, column=n % 4, padx=(0, 6), pady=(0, 6))
+        side = ttk.Frame(place)                              # neben der Form, sonst wird das Fenster bei 150 % zu hoch
+        side.grid(row=0, column=3, sticky="ne", padx=(int(24 * app.scale), 0))
+        line = ttk.Frame(side)
+        line.pack(fill="x")
+        ttk.Label(line, text="Icon").pack(side="left")
+        self.btn_link = tip(ttk.Button(line, text="🔗 Verknüpfung anlegen", style="Small.TButton", command=self._shortcut), "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat")
+        if sys.platform == "win32":
+            self.btn_link.pack(side="right")                 # in derselben Zeile, sonst passt das Fenster bei 1080 Zeilen und 150 % nicht mehr
+        place = ttk.Frame(side)
+        place.pack()
         self.btn_icons: dict[str, ttk.Button] = {}
         for which, name in brand.ICONS.items():
-            img = brand.small(app, which, round(64 * app.scale))
+            img = brand.small(app, which, round(48 * app.scale))
             b = self.btn_icons[which] = ttk.Button(place, text=name, compound="top", command=lambda w=which: self._icon(w), **({"image": img} if img else {}))
             b.pack(side="left", padx=(6, 0))
-        place = self.item(page, "Desktop", "Verknüpfung mit dem gewählten Icon. Sie startet dasselbe wie Starten.bat.")
-        self.btn_link = ttk.Button(place, text="🔗 Verknüpfung anlegen", command=self._shortcut)
-        if sys.platform == "win32":
-            self.btn_link.pack()
+        self.lbl_zoom = (place := self.item(page, "Größe", "Zusätzlich zur Vergrößerung von Windows")).note
+        self.btn_again = ttk.Button(place, text="Jetzt neu starten", command=self._again)
+        a, b, c, d = zoom.area(app)
+        self.levels = [n for n in zoom.LEVELS if n <= zoom.most((c - a, d - b), app.natural)]
+        self.cmb_zoom = ttk.Combobox(place, state="readonly", width=7, values=[f"{n} %" for n in self.levels])
+        self.cmb_zoom.log_name = "Größe"
+        self.cmb_zoom.pack(side="right")
+        self.cmb_zoom.bind("<<ComboboxSelected>>", lambda e: (app.set_option("zoom", self.levels[self.cmb_zoom.current()]), self._zoomed()))
         self.lbl_link = ttk.Label(page, style="Muted.TLabel", wraplength=int(680 * app.scale), justify="left")
         self.lbl_link.pack(anchor="w")
 
@@ -182,11 +210,117 @@ class Settings(tk.Toplevel):
             for ev in ("<Return>", "<FocusOut>"):
                 e.bind(ev, lambda _, k=key: self.apply(k))
             self.rows[key] = (var, mark, sub)
+        self.stands = standfolder.Place(self.item(page, "Gesicherte Stellaris-Stände", under=True), app, self._stands_moved)
+        self.stands.pack(fill="x")
         ttk.Label(page, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").pack(anchor="w")
 
     def _page_ai(self, page):
         self.var_look = self._switch(page, "Lokale KI darf selbst nachsehen", "In Mod, Stellaris und Fallordner. Sie liest nur.", "local_tools")
         self.var_costs = self._switch(page, "Vor jeder Anfrage an Claude fragen", "Jede Anfrage kostet Kontingent.", "ask_costs")
+        ttk.Label(page, text="Weitere KI", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
+        self.clouds: dict[str, dict] = {}
+        for p in cloud.PROVIDERS.values():
+            self._cloud(page, p)
+
+    def _cloud(self, page, p: cloud.Provider):
+        """Eine KI im Internet: Schlüssel, Modell, Verbindung prüfen. Das Feld zeigt den gespeicherten Schlüssel nie."""
+        app, s = self.app, self.app.scale
+        place = self.item(page, p.name, f"Mit deinem eigenen Schlüssel von {p.company}. Danach gibt es in der Fehlersuche den Knopf „Mit {p.name} analysieren“. Der Schlüssel liegt nur im Anmeldespeicher von Windows.", under=True)
+        row = ttk.Frame(place)
+        row.pack(fill="x")
+        ttk.Label(row, text="Schlüssel:").pack(side="left")
+        ent = ttk.Entry(row, show="•", width=34)
+        ent.log_name = f"Schlüssel für {p.name}"             # im Protokoll steht nur die Länge
+        ent.pack(side="left", fill="x", expand=True, padx=6)
+        ent.bind("<Return>", lambda e: self._cloud_key(p))
+        ttk.Button(row, text="Speichern", command=lambda: self._cloud_key(p)).pack(side="left")
+        drop = ttk.Button(row, text="Schlüssel löschen", command=lambda: self._cloud_drop(p))
+        drop.pack(side="left", padx=(6, 0))
+        tip(ttk.Button(row, text="↗ Schlüssel holen", command=lambda: webbrowser.open(p.key_page)), "Öffnet die Seite des Anbieters im Browser. Mit dem Google-Konto anmelden, „Create API key“ wählen und den Schlüssel hierher kopieren").pack(side="left", padx=(6, 0))
+        row = ttk.Frame(place)
+        row.pack(fill="x", pady=(6, 0))
+        ttk.Label(row, text="Modell:").pack(side="left")
+        cmb = ttk.Combobox(row, state="readonly", width=34)
+        cmb.log_name = f"Modell von {p.name}"
+        cmb.pack(side="left", padx=6)
+        cmb.bind("<<ComboboxSelected>>", lambda e: self._cloud_model(p, cmb.current()))
+        test = ttk.Button(row, text="Verbindung testen", command=lambda: self._cloud_test(p))
+        test.pack(side="left")
+        ttk.Button(row, text="↗ Preise", command=lambda: webbrowser.open(p.prices)).pack(side="left", padx=6)
+        ttk.Button(row, text="↗ Bedingungen", command=lambda: webbrowser.open(p.terms)).pack(side="left")
+        var = tk.BooleanVar(self, bool(app.cfg.get(costs.OPTIONS[p.id], True)))
+        ttk.Checkbutton(place, text=f"Vor jeder Anfrage an {p.name} fragen", variable=var, command=lambda: app.set_option(costs.OPTIONS[p.id], bool(var.get()))).pack(anchor="w", pady=(6, 0))
+        lbl = ttk.Label(place, wraplength=int(680 * s), justify="left")
+        lbl.pack(anchor="w", pady=(4, 0))
+        ttk.Label(place, style="Muted.TLabel", wraplength=int(680 * s), justify="left",
+                  text=f"Ausschnitte der Mod gehen an {p.company}. Was {p.company} damit darf, hängt vom Land und davon ab, ob die Abrechnung eingeschaltet ist, siehe „Bedingungen“. "
+                       "Für Programme, die man Nutzern in der EU, der Schweiz und Großbritannien gibt, erlauben sie nur die bezahlte Fassung. Bitte dort die Abrechnung einschalten. "
+                       "Arbeitest du mit einer nicht öffentlichen Beta, lies das bitte vorher.").pack(anchor="w", pady=(4, 0))
+        self.clouds[p.id] = {"ent": ent, "drop": drop, "cmb": cmb, "test": test, "lbl": lbl, "ask": var, "told": ""}
+
+    def _cloud_show(self):
+        for engine, w in self.clouds.items():
+            p, has_key = cloud.PROVIDERS[engine], cloud.ready(engine)
+            w["cmb"].configure(values=[m.id + (f" ({tr(m.note)})" if m.note else "") for m in p.models])
+            w["cmb"].current(p.models.index(cloud.model(p, self.app.cfg)))
+            for b in ("drop", "test"):
+                w[b].configure(state="normal" if has_key else "disabled")
+            w["ask"].set(bool(self.app.cfg.get(costs.OPTIONS[engine], True)))
+            w["lbl"].configure(text=w["told"] or ("✓ Schlüssel hinterlegt" if has_key else "Nicht eingerichtet. Das Werkzeug geht auch ohne."), foreground=self.app.pal["ok" if has_key and not w["told"].startswith("✗") else "bad" if w["told"].startswith("✗") else "muted"])
+
+    def _cloud_key(self, p: cloud.Provider):
+        w = self.clouds[p.id]
+        if not w["ent"].get().strip():
+            return
+        try:
+            cloud.keep(p, w["ent"].get())
+            w["told"] = ""
+        except (cloud.Failed, NotThere) as exc:
+            w["told"] = f"✗ {tr(str(exc))}"
+        if cloud.ready(p.id):
+            w["ent"].delete(0, "end")                        # steht jetzt nur noch im Anmeldespeicher
+        self._cloud_done()
+
+    def _cloud_drop(self, p: cloud.Provider):
+        if messagebox.askyesno("Schlüssel löschen", f"Den Schlüssel für {p.name} aus dem Anmeldespeicher von Windows löschen? Bei {p.company} selbst bleibt er gültig, bis du ihn dort löschst.", parent=self, default="no"):
+            cloud.forget(p)
+            self.clouds[p.id]["told"] = ""
+            self._cloud_done()
+
+    def _cloud_model(self, p: cloud.Provider, n: int):
+        chosen = self.app.cfg.get("cloud_models")
+        self.app.set_option("cloud_models", (chosen if isinstance(chosen, dict) else {}) | {p.id: p.models[n].id})
+        self.clouds[p.id]["told"] = ""
+        self._cloud_done()
+
+    def _cloud_done(self):
+        self._cloud_show()
+        self.app.cloud_changed()
+
+    def _cloud_test(self, p: cloud.Provider):
+        """Eine winzige Anfrage, nach der üblichen Rückfrage."""
+        app, w = self.app, self.clouds[p.id]
+        if not costs.allowed(app, costs.text(1, "", p.id), p.id):
+            return
+        model, secret = cloud.model(p, app.cfg).id, cloud.key(p)
+        w["test"].configure(state="disabled")
+        w["told"] = "Frage nach …"
+        w["lbl"].configure(text=w["told"])
+
+        def end(told: str):
+            w["told"] = told
+            if self.winfo_exists():
+                self._cloud_show()
+
+        def work():
+            began = time.monotonic()
+            try:
+                cloud.turn(p, secret, model, [{"role": "user", "content": "Antworte nur mit dem Wort ok."}])
+                told = tr(f"✓ {model} antwortet, nach {lang.num(time.monotonic() - began)} s")
+            except RuntimeError as exc:
+                told = f"✗ {tr(str(exc))}"
+            app.q.put(("callback", lambda: end(told)))
+        threading.Thread(target=work, daemon=True).start()
 
     def _page_cases(self, page):
         app = self.app
@@ -203,7 +337,8 @@ class Settings(tk.Toplevel):
 
     def _page_care(self, page):
         app = self.app
-        for title, note, text, command in (("Absturzbericht", "Für Fehler im Werkzeug selbst. Du kannst ihn kopieren und schicken.", "🩺 Absturzbericht", app.show_crash_report),
+        for title, note, text, command in (("Läuft alles?", "Ordner, Git, KI, Wörterbücher, Platz und Fälle. Liest nur und kostet nichts.", "🔎 Einrichtung prüfen", app.show_checkup),
+                                           ("Absturzbericht", "Für Fehler im Werkzeug selbst. Du kannst ihn kopieren und schicken.", "🩺 Absturzbericht", app.show_crash_report),
                                            ("Debug-Ordner", "Alte Protokolle löschen, nach einer Vorschau.", "🧹 Debug-Ordner aufräumen", lambda: debugclean.Window(app)),
                                            ("Spielstände", "Gleiche Spielstände belegen danach nur einmal Platz. Kein Fall verliert etwas.", "💾 Gleiche Spielstände zusammenlegen", app.merge_saves)):
             ttk.Button(self.item(page, title, note), text=text, command=command).pack()
@@ -212,6 +347,41 @@ class Settings(tk.Toplevel):
         app = self.app
         app.version_button(self.item(page, "Version", "Was in jeder Version dazugekommen ist")).pack()
         brand.about(page, app)
+
+    def _look(self, key: str, value: str):
+        self.app.set_theme(**{"name" if key == "theme" else "form": value})      # ruft auch relabel
+
+    def _zoomed(self):
+        """Der Knopf erscheint, wenn die gewählte Größe noch nicht gilt."""
+        app = self.app
+        wish = app.cfg.get("zoom") if app.cfg.get("zoom") in zoom.LEVELS else 100
+        self.cmb_zoom.current(self.levels.index(min(wish, self.levels[-1])))
+        self.lbl_zoom.configure(text="Gilt nach einem Neustart des Werkzeugs." if min(wish, self.levels[-1]) != app.zoom else
+                                "Zusätzlich zur Vergrößerung von Windows" + ("" if self.levels[-1] == zoom.LEVELS[-1] else ". Mehr passt nicht auf diesen Bildschirm."))
+        if min(wish, self.levels[-1]) != app.zoom:
+            self.btn_again.pack(side="right", padx=(6, 0), before=self.cmb_zoom)
+        else:
+            self.btn_again.pack_forget()
+
+    def _watch(self):
+        """Solange etwas läuft, startet nichts neu."""
+        self.btn_again.configure(state="disabled" if self.app.working else "normal")
+        self.after(500, self._watch)
+
+    def _again(self):
+        if not self.app.working:
+            self.close()
+            self.app.start_again()
+
+    def _stands_moved(self):
+        win = getattr(self.app, "_vanilla", None)            # das Fenster zum Vergleichen zeigt dieselben Stände
+        if win and win.winfo_exists():
+            win.fill_stands()
+            win.place_.refresh()
+
+    def _reset(self):
+        if messagebox.askyesno("Aussehen zurücksetzen", "Farbe, Form, Icon, Größe und die Plätze aller Fenster auf Standard zurücksetzen?\n\nAlles andere bleibt: Ordner, KI, Tags, Fälle, Vorschläge und gemerkte Filter.", parent=self, default="no"):
+            self.app.reset_look()
 
     def _icon(self, which: str):
         self.app.set_icon(which)
@@ -276,13 +446,16 @@ class Settings(tk.Toplevel):
     def relabel(self):
         """Nach einem Wechsel von Sprache, Farbe oder Form."""
         self.picker.show()
-        for box, names, key in ((self.cmb, look.THEME_NAMES, "theme"), (self.cmb_form, look.FORMS, "form")):
-            box.configure(values=[tr(x) for x in names.values()])
-            box.current(list(names).index(self.app.cfg[key]))
+        cfg = self.app.cfg
+        for (key, value), b in self.btn_looks.items():       # Farben in der Form von jetzt, Formen in der Farbe von jetzt
+            img = sample.show(self.app, f"{key} {value}", *((value, cfg["form"]) if key == "theme" else (cfg["theme"], value)))
+            b.configure(image=img, style="Pick.TButton" if value == cfg[key] else "Choice.TButton")
+        self._zoomed()
+        self._cloud_show()
         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
         self.cmb_archive.current(self.app.cfg.get("archive") == "show")
         for which, b in self.btn_icons.items():
-            b.configure(style="Accent.TButton" if which == brand.chosen(self.app.cfg) else "TButton")
+            b.configure(style="Pick.TButton" if which == brand.chosen(self.app.cfg) else "Choice.TButton")
         self.found = [ed for ed in EDITIONS if ed in self.app.editions()]
         self.cmb_edition.configure(values=[tr(EDITIONS[ed]) for ed in self.found])
         self.cmb_edition.set(tr(EDITIONS[self.app.edition]))

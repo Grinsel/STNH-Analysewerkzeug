@@ -11,9 +11,24 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import cloud  # noqa: E402
 import gui  # noqa: E402
 import hardware  # noqa: E402
 import locate  # noqa: E402
+import signin  # noqa: E402
+
+
+class NoKey(signin.Vault):
+    """Statt des echten Anmeldespeichers: Ein Test darf dort nichts lesen und nichts ablegen."""
+
+    def read(self):
+        return self.kept
+
+    def write(self, d):
+        self.kept = d
+
+    def drop(self):
+        self.kept = None
 
 
 def _at_the_left() -> None:
@@ -86,7 +101,7 @@ class AppCase(unittest.TestCase):
         cfg = {k: str(base / k) for k in ("game_root", "log_dir", "save_root")}
         cfg |= {"mod_root": self.mods[locate.BETA], "mod_beta": self.mods[locate.BETA], "mod_public": self.mods[locate.PUBLIC],
                 "mode": "experte", "ask_costs": False, "last_mod_version": "aaaa1111", "last_mod_version_public": "bbbb2222"}
-        for target, name, value in ((gui, "APP_DIR", base), (gui, "CONFIG_FILE", base / "e.json"), (gui.App, "CASES", base / "faelle"),
+        for target, name, value in ((cloud, "_vaults", {k: NoKey("Test") for k in cloud.PROVIDERS}), (gui, "APP_DIR", base), (gui, "CONFIG_FILE", base / "e.json"), (gui.App, "CASES", base / "faelle"),
                                     (gui.App, "SUGGESTIONS", base / "vorschlaege"), (gui.App, "refresh_engines", lambda s: None),
                                     (hardware, "cards", lambda: ["Karte A, 12 GB, driver 1"]), (hardware, "memory", lambda: "64 GB"),
                                     (gui.App, "state", lambda s, *a: "normal"), (gui.locate, "settings", lambda c: {}),

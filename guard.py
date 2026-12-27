@@ -6,6 +6,7 @@ Grenzen an einer Stelle: Was darf ein gestartetes Programm, was darf aus fremden
   claude        Schalter für Claude Code: nur lesen, nur in den genannten Ordnern, ohne Einstellungen aus dem Mod-Ordner
   member        eine Datei aus einem Zip lesen, aber nur bis zu einer Grenze
   GIT           Schalter für git: Einstellungen aus einem fremden Verlauf starten nichts
+  near, there   Pfad aus einer Falldatei oder der Antwort einer KI: Nur dieser PC und die Freigaben aus den eigenen Einstellungen, nie ein fremder Rechner
   is_text       Lässt sich die Datei gefahrlos mit ihrem Programm öffnen?
 
 Welche Stellen des Werkzeugs etwas starten, laden oder löschen, steht mit Begründung in tests/test_guard.py. Eine neue macht den Test rot.
@@ -79,6 +80,40 @@ def member(z: zipfile.ZipFile, name: str, most: int = LARGE) -> bytes:
     if z.getinfo(name).file_size > most:
         raise KeyError(f"{name} ist größer als erwartet")
     return z.read(name)
+
+
+_shares: set[str] = set()
+
+
+def _share(path) -> str:
+    """„\\\\rechner\\freigabe“ in Kleinbuchstaben, leer bei einem Pfad auf diesem PC."""
+    parts = str(path).replace("/", "\\")
+    if not parts.startswith("\\\\"):
+        return ""
+    names = [x for x in parts.split("\\") if x]
+    if names[:1] == ["?"] and len(names) > 1 and re.fullmatch(r"[A-Za-z]:", names[1]):      # \\?\C:\… ist nur eine andere Schreibweise
+        return ""
+    names = names[2:] if [x.upper() for x in names[:2]] == ["?", "UNC"] else names
+    return "\\\\" + "\\".join(names[:2]).lower()
+
+
+def trust(*paths) -> None:
+    """Freigaben, die man selbst eingestellt hat, zum Beispiel Spielstände auf einem eigenen Netzlaufwerk."""
+    _shares.update(s for p in paths if p and (s := _share(p)))
+
+
+def near(path) -> bool:
+    """Darf das Werkzeug dort überhaupt nachsehen? Schon das Nachsehen meldet diesen PC bei einem fremden Rechner."""
+    s = _share(path)
+    return not s or s in _shares
+
+
+def there(path) -> bool:
+    """Wie Path.is_file, aber nur, wo near es erlaubt."""
+    try:
+        return near(path) and Path(path).is_file()
+    except (OSError, ValueError):
+        return False
 
 
 def is_text(p: Path) -> bool:
