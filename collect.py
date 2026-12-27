@@ -4,7 +4,7 @@ Sammelfall: mehrere Funde der Großprüfung (sweep.py) in einem Fall, statt je Z
   draft    neuer Sammelfall, Beschreibung deutsch, Bericht englisch, eine Zeile je Fund mit Datei und Zeile
   append   Funde an einen bestehenden Fall hängen. Was dort schon steht, kommt nicht doppelt
   put      schreibt beides, auch für bundles.py
-  addendum kurzer englischer Nachtrag für einen Fall, der schon gemeldet ist
+  addendum englischer Text für einen Fall, der schon gemeldet ist. Er liegt danach als Nachmeldung am Fall (followup.py)
   Window   Titel und Ziel wählen, dann anlegen
 Der Fall merkt sich jeden Fund mit seiner Kennung (log_ids). Daran erkennt ihn „Schon ein Fall?“ später wieder.
 """
@@ -19,6 +19,7 @@ from tkinter import ttk
 import bars
 import caseflow
 import cases as cs
+import followup
 import places
 import proof
 import report as rp
@@ -27,7 +28,7 @@ from sweepbase import SURE
 
 MOST = 300                                       # so viele Zeilen stehen im Fall, der Rest wird gezählt
 KIND_EN = {"Text": "text", "Modifikator": "modifier", "Gebäude": "building", "Ratsposten": "council position", "Keine Wirkung": "no effect", "Gibt es nicht": "missing target",
-           "Abgeschaltet": "disabled target", "Text fehlt": "missing text", "Auf Deutsch falsch": "wrong in German", "Grundgewicht": "base weight", "Doppelter Wert": "duplicate value", "Falsche Vorstufe": "wrong previous tier"}
+           "Abgeschaltet": "disabled target", "Text fehlt": "missing text", "Auf Deutsch falsch": "wrong in German", "Grundgewicht": "base weight", "Doppelter Wert": "duplicate value", "Falsche Vorstufe": "wrong previous tier", "Passt nicht zur Klasse": "wrong leader class"}
 
 
 def rows(found: list) -> list[dict]:
@@ -35,11 +36,15 @@ def rows(found: list) -> list[dict]:
 
 
 def titles(area, found: list) -> tuple[str, str]:
-    """Vorschlag, deutsch und englisch: Bereich, Ursache, Anzahl."""
+    """Vorschlag, deutsch und englisch: Bereich, Ursache, Anzahl. Trifft eine Ursache mehrere Einträge, stehen beide Zahlen da."""
     kinds, n = list(dict.fromkeys(g.kind for g in found)), len(rows(found))
     one = kinds[0] if len(kinds) == 1 else ""
-    return (f"{area.NAME}: " + (f"{one}, " if one else "") + (f"{n} Funde" if n != 1 else "1 Fund"),
-            f"{area.ENGLISH}: " + (f"{KIND_EN.get(one, 'same cause')}, " if one else "") + (f"{n} findings" if n != 1 else "1 finding"))
+    m = len(found)
+    de = f"{n} Funde" if n != 1 else "1 Fund"
+    en = f"{n} findings" if n != 1 else "1 finding"
+    if m != n:
+        de, en = (f"{m} Ursachen" if m != 1 else "1 Ursache") + f", {n} Einträge", (f"{m} causes" if m != 1 else "1 cause") + f", {n} entries"
+    return f"{area.NAME}: " + (f"{one}, " if one else "") + de, f"{area.ENGLISH}: " + (f"{KIND_EN.get(one, 'same cause')}, " if one else "") + en
 
 
 def german(r: dict) -> str:
@@ -114,14 +119,14 @@ def append(d: dict, found: list, day: str = "") -> dict:
     return d
 
 
-def addendum(area, found: list) -> list[str]:
-    """Nachrichten für Discord."""
+def addendum(area, found: list) -> str:
+    """Text einer Nachmeldung (followup.py) zu einem Fall, der schon gemeldet ist."""
     n = len(rows(found))
-    return rp.split_message(f"**More of the same** ({area.ENGLISH.lower()}, {n} more):\n" + "\n".join(_lines(found, english, "- and {} more")))
+    return f"More of the same ({area.ENGLISH.lower()}, {n} more):\n" + "\n".join(_lines(found, english, "- and {} more"))
 
 
-def put(app, area, found: list, title: str, c: cs.Case | None, resp: str = "") -> tuple[str, list[str]]:
-    """Neuer Sammelfall (c = None) oder an c anhängen. Ergebnis: (Kennung, Nachtrag für Discord, falls schon gemeldet)"""
+def put(app, area, found: list, title: str, c: cs.Case | None, resp: str = "") -> tuple[str, bool]:
+    """Neuer Sammelfall (c = None) oder an c anhängen. Ergebnis: (Kennung, liegt eine Nachmeldung bereit?)"""
     if not c:
         app.CASES.mkdir(exist_ok=True)
         cid, d = cs.new_id(app.CASES), draft(area, found, title, rp.mod_hash(app.version), app.edition, "sweep")
@@ -129,13 +134,17 @@ def put(app, area, found: list, title: str, c: cs.Case | None, resp: str = "") -
         if who:
             d["bugreport"]["vars"]["area"] = f"{resp} ({who})"
         caseflow.write(app.CASES / f"{cid}.json", d)
-        return cid, []
+        return cid, False
+    if not followup.settle(app, c.id):
+        raise ValueError("Zu diesem Fall ist noch ein Fenster offen. Bitte zuerst dort fertig werden.")
     app.report_page.link_entered()
     app.keep_case()                                          # im offenen Fall kann noch etwas Getipptes stehen
     d = json.loads(c.file.read_text(encoding="utf-8"))
     left = fresh(d, found)
-    sent = addendum(area, left) if left and c.status not in cs.UNSENT else []
+    sent = bool(left) and c.status not in cs.UNSENT
     d = append(d, left)
+    if sent:
+        d = followup.add(d, addendum(area, left), rp.mod_hash(app.version), followup.MIDAS)
     if was_open := app.case_id(create=False) == c.id:
         app.new_case(keep=False)                             # gespeichert ist er schon, sonst schriebe er später den alten Stand zurück
     try:
@@ -229,7 +238,7 @@ class Window(tk.Toplevel):
                 d = self._read(c)
                 left = fresh(d, self.found)
                 text = "\n".join(german(r) for r in rows(left))
-                say = ("Der Fall kennt schon alles davon." if not left else "Der Fall ist schon gemeldet. Danach gibt es einen kurzen Nachtrag zum Kopieren." if c.status not in cs.UNSENT else "")
+                say = ("Der Fall kennt schon alles davon." if not left else "Der Fall ist schon gemeldet. Danach liegt eine Nachmeldung zum Weitergeben bereit." if c.status not in cs.UNSENT else "")
                 ready = bool(left)
             except (OSError, ValueError):
                 text, say, ready = "", "Der Fall lässt sich nicht lesen.", False
@@ -256,31 +265,4 @@ class Window(tk.Toplevel):
         self.done(cid)
         app.var_info.set("Sammelfall angelegt. Er ist in „Meldungen“ markiert." if not c else "An den Fall angehängt.")
         if sent:
-            Addendum(app, sent)
-
-
-class Addendum(tk.Toplevel):
-    """Nachtrag für einen gemeldeten Fall. Verschickt wird nichts von selbst."""
-
-    def __init__(self, app, parts: list[str]):
-        super().__init__(app)
-        self.title("Nachtrag für Discord")
-        s = app.scale
-        places.remember(app, self, "addendum", (int(700 * s), int(420 * s)))
-        f = ttk.Frame(self, padding=14)
-        f.pack(fill="both", expand=True)
-        app._wrapped(ttk.Label(f, text="Der Fall ist schon gemeldet. Diesen Text kannst du im Beitrag als Antwort einfügen.")).pack(fill="x", pady=(0, 6))
-        low = ttk.Frame(f)
-        low.pack(side="bottom", fill="x", pady=(10, 0))
-        self.btns = []
-        for n, part in enumerate(parts, 1):
-            b = ttk.Button(low, text="📋 Kopieren" if len(parts) == 1 else f"📋 Nachricht {n}", command=lambda p=part: app.copy_str(p))
-            b.pack(side="left", padx=(0, 6))
-            self.btns.append(b)
-        ttk.Button(low, text="Schließen", command=self.destroy).pack(side="right")
-        self.txt = app._textbox(f, height=10)
-        self.txt.master.pack(fill="both", expand=True)
-        self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
-        app._set_text(self.txt, "\n\n".join(parts))
-        self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+            followup.show(app, cid, last=True)

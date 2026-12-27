@@ -10,6 +10,8 @@ from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
+import cases as cs  # noqa: E402
+import retested  # noqa: E402
 import testplan as tp  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -85,6 +87,21 @@ class Points(unittest.TestCase):
         again = tp.Plan(self.file)
         self.assertEqual((again.points[0]["state"], again.points[0]["note"], again.points[0]["expect"]), (tp.BUG, "leer", "Startbildschirm mit allen Texten"))
         self.assertEqual(again.get(own["id"])["title"], "Eigener")
+
+    def test_a_line_names_the_case(self):
+        a, b, c = tp.parse("[ ] 1.2 Xindi\n    Neues Spiel.\n    Fall: 2026-12-25_232901\n    Mehr Text\n[ ] 2 b\n    Fall: C:\\geheim\\x.json\n[ ] 3 c\n    Fall: tritt nur manchmal auf\n")[0]
+        self.assertEqual((a["linked"], a["steps"]), ("2026-12-25_232901", "Neues Spiel.\nMehr Text"))
+        self.assertEqual([(x["linked"], "Fall:" in x["steps"]) for x in (b, c)], [("", True)] * 2)      # nur eine Kennung verknüpft, alles andere bleibt Text
+        plan = tp.Plan(self.file)
+        plan.merge([a], {})
+        self.assertEqual(plan.merge(*tp.parse("[ ] 1.2 Xindi\n    Neues Spiel.\n")), (0, 1))
+        self.assertEqual(tp.Plan(self.file).points[0]["linked"], "2026-12-25_232901")            # ohne die Zeile bleibt die Verknüpfung
+
+    def test_a_list_only_sets_what_belongs_to_a_point(self):
+        """Welchen Entwurf ein Punkt angelegt und was er an einem Fall geändert hat, weiß nur das Werkzeug."""
+        p = tp.parse("[ ] 1 a\n    case: ../../x\n    made: y\n    turned: behoben\n    was: gemeldet\n    said: 5\n    state: ok\n")[0][0]
+        self.assertEqual(({k for k in p if k in ("case", "made", "turned", "was", "said", "since")}, p["linked"], p["state"]), (set(), "", tp.OPEN))
+        self.assertIn("../../x", p["steps"])
 
     def test_order_by_empire_and_next(self):
         plan = tp.Plan(self.file)
@@ -174,6 +191,102 @@ class InTheTool(AppCase):
         self.app.after(20, poll)
         self.app.mainloop()
         return cid, json.loads((self.app.CASES / f"{cid}.json").read_text(encoding="utf-8"))
+
+    # ---------- Verknüpfter Fall ----------
+    def reported(self, cid="2026-12-25_232901", title="Xindi fehlen am Anfang", **more):
+        self.app.CASES.mkdir(exist_ok=True)
+        f = self.app.CASES / f"{cid}.json"
+        f.write_text(json.dumps({"when": "2026-12-25 23:29", "title": title, "desc": "Alt", "status": cs.RETEST, "link": "https://discord.com/channels/1/2/3", "bugreport": {"vars": {"title": title, "map": "3K Map", "mod_version": "alt00000"}}} | more), encoding="utf-8")
+        self.app.refresh_cases()
+        return f
+
+    def link(self, *points, case="2026-12-25_232901"):
+        for p in points:
+            p["linked"] = case
+        self.win.fill(points[0]["id"])
+
+    def test_fits_makes_the_case_light_green(self):
+        win, (a, b, *_) = self.win, self.win.plan.points
+        f = self.reported()
+        read = lambda: json.loads(f.read_text(encoding="utf-8"))
+        b["state"] = tp.OPEN
+        self.link(a, b)
+        win.show(a["id"])
+        win.answer(tp.OK)
+        self.assertEqual((read()["status"], "noch 1 anderer" in win.var_info.get()), (cs.RETEST, True))      # erst wenn alle passen
+        win.show(b["id"])
+        win.answer(tp.OK)
+        d = read()
+        self.assertEqual((d["status"], d["retested"], len(d["adds"]), d["adds"][0]["copied"]), (cs.TESTED, "aaaa1111", 1, False))
+        win.show(b["id"])
+        self.assertTrue(win.btn_add.winfo_manager())                                          # der Nachtrag liegt bereit
+        win.answer(tp.SKIP)
+        d = read()
+        self.assertEqual((d["status"], "adds" in d, "retests" in d, d["retested"]), (cs.RETEST, False, False, "alt00000"))      # alles wieder wie vorher
+        win.show(b["id"])
+        win.answer(tp.OK)
+        cs.write_fields(f, status="behoben")
+        self.app.refresh_cases()
+        win.show(a["id"])
+        win.answer(tp.LATER)
+        self.assertEqual(read()["status"], "behoben")                                         # inzwischen hat ihn jemand geändert
+        self.assertEqual(len(list(self.app.CASES.glob("*.json"))), 1)
+
+    def test_does_not_fit_opens_the_retest_instead_of_a_second_case(self):
+        win, p = self.win, self.win.plan.points[0]
+        f = self.reported()
+        self.link(p)
+        win.note.insert("1.0", "Xindi fehlen noch")
+        win.answer(tp.BUG)
+        w, = [x for x in self.app.winfo_children() if isinstance(x, retested.Window)]
+        self.assertEqual((w.version(), w.typed(), w.rows[0].var_works.get()), ("aaaa1111", "Xindi fehlen noch", "no"))
+        self.assertEqual(len(list(self.app.CASES.glob("*.json"))), 1)
+        self.assertTrue(w.record())
+        self.assertEqual((json.loads(f.read_text(encoding="utf-8"))["status"], p["turned"], p["was"]), ("bestätigt", "bestätigt", cs.RETEST))
+        w.close()
+        win.show(p["id"])
+        win.answer(tp.LATER)
+        self.assertEqual(json.loads(f.read_text(encoding="utf-8"))["status"], cs.RETEST)
+        win.show(p["id"])
+        win.answer(tp.BUG)
+        w, = [x for x in self.app.winfo_children() if isinstance(x, retested.Window)]
+        w.another()                                                                           # doch ein anderer Fehler: wie bisher ein Entwurf
+        self.assertEqual(len(list(self.app.CASES.glob("*.json"))), 2)
+        self.assertEqual(json.loads(f.read_text(encoding="utf-8"))["status"], cs.RETEST)
+
+    def test_asks_before_a_new_draft_and_never_links_by_itself(self):
+        win, p = self.win, self.win.plan.points[0]
+        self.reported(title="Startbildschirm: Start als Undine ist leer")
+        p["title"] = "Start als Undine"
+        win.show(p["id"])
+        self.bug()                                                                            # die Tests sagen Nein
+        self.assertIn("Startbildschirm", self.dialogs[-1]["message"])
+        self.assertEqual((p["linked"], len(list(self.app.CASES.glob("*.json")))), ("", 2))
+
+    def test_choose_a_case_and_let_go(self):
+        win, p = self.win, self.win.plan.points[0]
+        self.reported()
+        self.reported("2026-12-26_100000", "Entwurf", status="Entwurf", link="")
+        d = tp.Link(win, p)
+        self.assertEqual(d.tree.get_children(), ("2026-12-25_232901",))                      # nur gemeldete
+        d.var.set("gibt es nicht")
+        self.assertEqual((d.tree.get_children(), str(d.btn.cget("state"))), ((), "disabled"))
+        d.var.set("xindi")
+        d.tree.selection_set("2026-12-25_232901")
+        d.save()
+        self.assertEqual(tp.Plan(win.plan.file).points[0]["linked"], "2026-12-25_232901")
+        self.app.update()
+        self.assertIn("Xindi", win.lbl_link.cget("text"))
+        tp.Link(win, p).btn_off.invoke()
+        self.assertEqual(p["linked"], "")
+
+    def test_a_list_cannot_invent_cases(self):
+        self.reported()
+        win = self.win
+        win.take(*tp.parse("[ ] 8 a\n    Fall: 2026-12-25_232901\n[ ] 9 b\n    Fall: 2020-01-01_000000\n"))
+        got = {p["no"]: p["linked"] for p in win.plan.points}
+        self.assertEqual((got["8"], got["9"]), ("2026-12-25_232901", ""))
+        self.assertIn("gibt es hier nicht", win.var_info.get())
 
     # ---------- Entwurf ----------
     def test_bug_makes_a_draft_and_leaves_the_open_case_alone(self):

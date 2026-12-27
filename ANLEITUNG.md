@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.160.2 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.168.1 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -409,17 +409,20 @@ Sicherungen aus `logs\backup`.
     Solange ist das Werkzeug beschäftigt, am besten also über Nacht. Der PC geht dabei nicht von selbst in den Standby. Läuft Stellaris, wartet die Prüfung.
   - Jedes Häppchen wird sofort gespeichert. **⏹ Nach diesem Häppchen anhalten** oder das Fenster schließen, später noch einmal klicken: Es geht beim Rest weiter, auch nach einem Neustart.
     Nach einer neuen Mod-Version wird nur geprüft, was sich geändert hat.
+  - **Ist es logisch?** Bei den Anführereigenschaften sieht MIDAS auch nach, wer eine bekommt: **Passt nicht zur Klasse** heißt, ein Skript legt zum Beispiel einen Forscher mit einer Eigenschaft an, die nur Beamte haben dürfen. **Gibt es nicht** heißt, eine Eigenschaft wird vergeben, ist aber nirgends definiert. Eine Zeile je Eigenschaft und Klasse, mit allen Stellen. Als Verdacht kommen dazu: eine höhere Stufe, die für weniger Klassen gilt, eine Bedingung, die eine erlaubte Klasse immer ausschließt, eine Wirkung, die einer erlaubten Klasse nichts nützt, ein Symbol für die falsche Klasse und ein Skript, das eine Eigenschaft nach einem Klassenwechsel vergibt. Was im Grundspiel genauso ist, fehlt.
+  - **Rat im Spielstand …** (rechts oben, nur bei den Anführereigenschaften) zählt in einem Spielstand je Reich, wie viele Ratsmitglieder ab Stufe 4 keine Unterklasse haben. Zur Auswahl stehen nur Spielstände, die mit der installierten Fassung gespeichert sind. Gelesen wird erst nach dem Klick auf **▶ Zählen**. Die Zahl stimmt, ob es ein Fehler ist, entscheidet das Team.
   - **sicher** steht so in den Dateien, kann aber Absicht sein. **Verdacht** kommt meist von der lokalen KI und ist oft falsch, je kleiner das Modell, desto öfter. Behauptungen ohne wörtliches Zitat fallen von selbst weg.
   - **☁ Von Claude gegenprüfen**: Zeilen mit „Verdacht“ markieren und klicken. Vorher steht da, wie viele Anfragen das werden (bis zu fünf Zeilen je Anfrage). Claude sieht selbst in den Dateien nach, das Urteil steht
-    in der Spalte „Geprüft“, der Grund unten. Widerlegtes wird grau. Ist das Kontingent leer, bleibt der Rest markiert und lässt sich später fortsetzen. Von selbst fragt die Großprüfung Claude nie.
+    in der Spalte „Urteil“, der Grund unten. Widerlegtes wird grau. Ist das Kontingent leer, bleibt der Rest markiert und lässt sich später fortsetzen. Von selbst fragt die Großprüfung Claude nie.
+  - **Urteil:** Diese Spalte ist nie leer: „sicher“, „bestätigt“, „widerlegt“ oder „unklar“ mit der Quelle dahinter (Entwickler, Test im Spiel, Claude), sonst „wartet auf Urteil“. Ein Urteil kommt nie von der lokalen KI, sie findet nur. Rechts neben der Trefferquote steht, wie viele Verdachtsfälle noch warten. Ein Klick darauf zeigt genau diese.
   - **Trefferquote:** Unter dem Stand steht, wie viele geprüfte Funde der lokalen KI gestimmt haben, zum Beispiel „13 von 21“. **Trefferquote …** zeigt das je Modell und Art der Frage. Prozent erscheint erst ab 20 geprüften Funden. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks.
-  - **✎ Urteil eintragen …** ist für Funde, die außerhalb von MIDAS geprüft wurden, oder um ein Urteil zu ändern. Urteile bleiben, auch wenn der Eintrag später neu geprüft wird.
+  - **✎ Urteil eintragen …** ist für Funde, die außerhalb von MIDAS geprüft wurden, oder um ein Urteil zu ändern. Auch ein sicherer Fund lässt sich so als **kein Fehler** ablegen, zum Beispiel eine Hilfseigenschaft. Er fehlt danach in den Vorschlägen und kommt erst wieder, wenn sich der Eintrag ändert. Urteile bleiben, auch wenn der Eintrag später neu geprüft wird.
   - **Unbestätigtes geht nicht hinaus:** Ein Fall aus einem Verdacht trägt das Schild „Unbestätigt“. Kopieren für Discord, Melden ins Berichte-Repo und der Status „bereit“ sind gesperrt, bis Claude den Fund bestätigt oder du ihn im Spiel gesehen hast. **Trotzdem melden …** geht nach einer Rückfrage, dann steht es ganz oben im Bericht. Fälle, die du selbst angelegt hast, sind nie gesperrt.
   - **Weiterarbeiten, während MIDAS läuft:** Fälle öffnen, bearbeiten, anlegen, melden, Status, Tags, Verlauf mit Entwicklern, Testplan und Testmod gehen weiter. Gesperrt ist nur, was KI oder Suche braucht, und der Wechsel des Mod-Ordners. Ein Klick darauf nennt unten den Grund. Oben links steht, wie weit MIDAS ist, ein Klick holt das Fenster nach vorn.
   - Eine Zeile ist eine Ursache. Zeilen markieren und **Entwürfe anlegen**: ein Entwurf je Zeile. Wofür es schon einen Fall gibt, steht grau da.
-  - **💡 Sammelfälle vorschlagen …** (rechts neben der Suche) fasst neue Funde nach festen Regeln zusammen, ohne KI: gleiche Art des Fehlers und gleiche Zuständigkeit. Vorgewählt sind nur sichere und bestätigte, Widerlegtes fehlt. Du kannst Funde herausnehmen oder dazunehmen, Vorschläge zusammenlegen und den Titel ändern. Gibt es schon einen passenden Sammelfall, schlägt das Werkzeug vor, dort anzuhängen. Angelegt wird nur, was du markierst.
+  - **💡 Sammelfälle vorschlagen …** (rechts neben der Suche) fasst neue Funde nach festen Regeln zusammen, ohne KI: gleiche Art des Fehlers und gleiche Zuständigkeit. Vorgewählt sind nur sichere und bestätigte, Widerlegtes fehlt. Nennt ein anderer Fall denselben Eintrag schon, steht er in der Spalte **Vielleicht schon in** und der Fund ist nicht vorgewählt. Sieh dort nach, bevor du ihn dazunimmst: Derselbe Name kann auch einen anderen Fehler haben. „7 Ursachen, 65 Einträge“ heißt, dass 7 Fehler zusammen 65 Einträge treffen. Du kannst Funde herausnehmen oder dazunehmen, Vorschläge zusammenlegen und den Titel ändern. Gibt es schon einen passenden Sammelfall, schlägt das Werkzeug vor, dort anzuhängen. Angelegt wird nur, was du markierst.
   - **Als ein Sammelfall …** legt alle markierten Funde in einen einzigen Fall, eine Zeile je Fund mit Datei und Zeile, auf Deutsch in der Beschreibung und auf Englisch im Bericht. Den Titel kannst du ändern. Du kannst sie auch an einen
-    bestehenden Fall anhängen: Was dort schon steht, kommt nicht doppelt. Ist der Fall schon gemeldet, bekommst du dazu einen kurzen englischen Nachtrag zum Kopieren. Jeder Fund im Sammelfall gilt danach in der Großprüfung als bekannt.
+    bestehenden Fall anhängen: Was dort schon steht, kommt nicht doppelt. Ist der Fall schon gemeldet, liegt danach eine englische Nachmeldung bereit (➕, Kapitel 6). Jeder Fund im Sammelfall gilt danach in der Großprüfung als bekannt.
 
 ### 4.3 Mod-Versionen (Reiter 🔄, nur Beta)
 
@@ -470,6 +473,11 @@ im eigenen Fenster. Er läuft dort mit, auch während eine KI schreibt, und das 
 - **Ja, passt**, **Nicht prüfbar** und **Später** springen zum nächsten offenen Punkt. Bei **Nein, Fehler** bleibt der Punkt stehen, damit du eine Notiz schreiben kannst.
 - **Nein, Fehler** legt außerdem einen Entwurf an, mit Uhrzeit, Bild und neuestem Spielstand. Also: im Spiel Win + Shift + S, Bereich wählen, dann auf „Nein, Fehler“ tippen. Der offene Fall
   bleibt, wie er ist, analysiert wird nichts. **↗ Entwurf öffnen** führt hin. Ein Bild wird nur einmal benutzt. Liegt noch ein altes in der Zwischenablage, bitte im Entwurf mit ✕ entfernen.
+- **🔗 Fall verknüpfen …** ist für Punkte, die einen schon gemeldeten Fall nachprüfen. In einer Textliste geht es auch mit der Zeile `Fall: 2026-12-25_232901` (die Kennung ist der Dateiname des Falls).
+  - **Ja, passt** trägt dort einen Nachtest ein, der Fall wird „Tester sagt: behoben“. Gehören mehrere Punkte zum selben Fall, erst wenn alle passen. Der Nachtrag liegt danach bereit (**➕ Nachtrag …**), gesendet wird er nur von dir.
+  - **Nein, Fehler** öffnet „Nachgetestet“ mit „weiterhin vorhanden“ und deiner Notiz, statt einen zweiten Fall anzulegen. **Das ist ein anderer Fehler** legt doch einen Entwurf an.
+  - Änderst du die Antwort, bekommt der Fall seinen vorigen Status zurück, wenn ihn seitdem niemand geändert hat.
+  - Ist nichts verknüpft, der Punkt klingt aber nach einem gemeldeten Fall, fragt das Werkzeug vor dem neuen Entwurf. Von selbst verknüpft es nie.
 - **Mit dem Finger:** Wischen rollt Liste, Text und Notiz, Tippen wählt einen Punkt aus. Die Bildlaufleisten sind dafür breiter.
 - Über dem Spiel ist das Fenster nur im Fenstermodus oder randlos zu sehen, nicht im echten Vollbild.
 - **Alles wieder offen** beginnt einen neuen Durchgang: Stand und Notizen werden geleert. Vorher wird alles in `testplan_<Datum>_<Uhrzeit>.json` gesichert. Entwürfe bleiben, wie sie sind.
@@ -549,9 +557,8 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - Du kannst den Fall wechseln, während die KI, die Suche oder die Übersetzung läuft: Das Ergebnis kommt in den Fall, für den es gestartet wurde.
 - Gespeichert wird automatisch: kurz nach dem Tippen, nach der Suche, nach der Analyse, nach der Übersetzung, beim Paket, beim Laden eines anderen Falls und beim Schließen
   (`faelle\<Anlagezeit>.json`). Die Liste zeigt „zuletzt“ und „angelegt“, der geladene Fall ist **◀ aktuell**.
-- Vorn in der Liste steht der **Status**: Entwurf, bereit, gemeldet (Open), bestätigt, angenommen (To be Fixed), in Entwicklung behoben (Fixed in Dev), bitte nachtesten (Pending Beta Testing), so gewollt (Working as Intended),
-  Bedienfehler (User Error), behoben und abgelehnt (Closed). In Klammern steht der Name im Forum, er erscheint auch beim Draufzeigen. **bitte nachtesten** steht von selbst unter „Bitte nachtesten?“: „Behoben“ stellt den Fall auf behoben,
-  „Noch da“ zurück auf bestätigt. **bereit** heißt: Der Bericht ist fertig und muss nur noch
+- Vorn in der Liste steht der **Status**: Entwurf, bereit, gemeldet (Open), bestätigt, angenommen (To be Fixed), in Entwicklung behoben (Fixed in Dev), bitte nachtesten (Pending Beta Testing), Tester sagt: behoben (im Forum ebenfalls Pending Beta Testing), so gewollt (Working as Intended),
+  Bedienfehler (User Error), behoben und abgelehnt (Closed). In Klammern steht der Name im Forum, er erscheint auch beim Draufzeigen. **bitte nachtesten** steht von selbst unter „Bitte nachtesten?“: Ist es weg, macht „🔁 Nachgetestet …“ daraus **Tester sagt: behoben** (hellgrün), sonst wieder bestätigt. „behoben“ ist für den Abschluss durch das Team und lässt sich weiter von Hand wählen. **bereit** heißt: Der Bericht ist fertig und muss nur noch
   eingefügt werden. Vorsortieren, mehrere analysieren und Zusammenlegen lassen ihn in Ruhe, mit dem Link wird er „gemeldet“. Ältere Fälle haben keinen, bis du
   im Reiter Bugreport einen wählst.
 - **Reiter 📋 Meldungen**: alle Fälle in einer Tabelle. Archivierte sind ausgeblendet, der Knopf rechts über der Tabelle nennt ihre Zahl und zeigt sie bis zum nächsten Start, auch Treffer der Suche. Unter ⚙ Einstellungen lassen sie sich **immer anzeigen**. Oben nach Status filtern oder suchen, an jeder passenden Überschrift mit **▾** auch nach mehreren Werten zugleich. Die Auswahllisten oben zeigen dasselbe, passt es nicht hinein, steht dort „mehrere“. Offene Rückfragen filterst du auch an „Titel“. Klick auf eine
@@ -606,9 +613,12 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   gemeldeten Fällen mit Warnung. Debug-Protokoll und Bugreport-Ordner bleiben.
 - **🔁 Bitte nachtesten?** (Reiter Meldungen, nur Beta, nach jeder neuen Version): zeigt gemeldete und bestätigte Fälle, deren Dateien sich
   seit der Meldung geändert haben. „selbst geändert“ heißt: genau dieses Event, Objekt oder dieser Text. „nur die Datei geändert“
-  heißt: etwas anderes in derselben Datei. Im Spiel nachtesten, dann **✓ Behoben** oder **✗ Noch da** klicken: Die englische Antwort
-  liegt in der Zwischenablage, mit **↗ Beitrag** öffnen und einfügen. „Behoben“ stellt auch den Status um. Der Fall erscheint erst
-  wieder, wenn sich danach noch einmal etwas ändert.
+  heißt: etwas anderes in derselben Datei. Im Spiel nachtesten, dann **🔁 Nachgetestet …**. Der Fall erscheint erst wieder, wenn sich danach noch einmal etwas ändert.
+- **🔁 Nachgetestet …** (Bugreport und „Meldungen“, dort auch im Rechtsklick, nur bei gemeldeten Fällen) hält das Ergebnis eines Nachtests fest, ganz ohne KI:
+  - Mod-Version prüfen, Karte wählen (leer, wenn sie egal ist), bei Bedarf „in einem neuen Spiel“ anhaken und **✓ Ist behoben** oder **✗ Problem ist weiterhin vorhanden** wählen. **＋ Noch eine Karte** gibt eine zweite Zeile mit eigenem Ergebnis.
+  - Darunter, was neu oder anders ist, auf Wunsch mit Bild oder Spielstand. Der englische Nachtrag setzt sich von selbst zusammen.
+  - **✓ Eintragen**, **📋 Kopieren** und **🌐 Ins Berichte-Repo** halten das Ergebnis am Fall fest. Neben „✓ Eintragen“ steht vorher, welcher Status daraus wird: Ist alles behoben, „Tester sagt: behoben“. War der Fall schon weiter und das Problem ist noch da, wieder „bestätigt“.
+  - Oben stehen alle Nachtests und welche Karte mit dieser Beta noch fehlt. Wird der Fall später doch analysiert, erfährt auch die KI davon.
 - **Schon gemeldet?** Nach der Suche und beim Laden erscheint unter der Liste ein Hinweis, wenn ein anderer Fall (auch
   aus dem Archiv) dieselbe Event-ID oder denselben Schlüssel nennt. Geprüft werden nur deine eigenen Fälle, nicht das Forum.
 - **Fallordner** (`fallordner\<Fall-ID>`): Bilder und Spielstände werden kopiert, sobald du sie anhängst. So bleibt der Stand
@@ -626,6 +636,11 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   - Die Vorschau zeigt genau, was öffentlich wird. Erst **🌐 Öffentlich melden** schickt es ab. Danach steht der Link im Fall.
   - Dateien kann das Werkzeug dort nicht anhängen. Nach dem Melden steht im Fenster, **welche Dateien du noch anhängen musst**, mit Knöpfen für Ordner und Bericht. Zieh sie im Browser in einen Kommentar. Spielstände und Logs vorher über die Seite [files.html](https://spock55000.github.io/stnh-reports/files.html) schicken, auch dafür ist ein Knopf da.
   - Grafikkarte und Arbeitsspeicher gehen mit, wenn sie im Bugreport stehen.
+- **➕ Nachmeldung …** (Bugreport und „Meldungen“, dort auch im Rechtsklick, nur bei gemeldeten Fällen): Dir ist später noch etwas aufgefallen? Schreib es unter „Was ist neu?“, auf Wunsch mit Stelle, Bild oder Spielstand. Der Bericht und der Status bleiben, wie sie sind.
+  - Darunter steht der englische Text, du kannst ihn ändern. **🌐 Ins Englische** übersetzt mit der lokalen KI. Ohne lokale KI steht dein Text unübersetzt da.
+  - **📋 Kopieren** ist für das Forum. Kopiert heißt noch nicht gesendet: Hake danach **steht im Forum** an. **🌐 Ins Berichte-Repo** gibt es, wenn der Fall dort einen Bericht hat. Nach einer Rückfrage steht der Text dort als Kommentar, und das Werkzeug setzt den Haken selbst.
+  - Was schon längst im Forum steht, kannst du hier eintragen und gleich anhaken.
+  - In „Meldungen“ zeigt die Spalte **Nachmeldung**, was noch offen ist, zum Beispiel „➕ 1 offen“. Danach lässt sich filtern, auch oben unter „Status“. Hängst du aus MIDAS Funde an einen gemeldeten Fall, liegt der Text dafür ebenfalls hier.
 - **🔄 Abgleichen** (oben in „Meldungen“) vergleicht deine Fälle mit dem Berichte-Repo, nur lesend. Zugeordnet wird über den Link zum Beitrag.
   - **Neu im Repo:** Markierte holen, auch mehrere auf einmal. Steht dahinter „Vielleicht dasselbe wie“, geht es um dasselbe Event oder denselben Schlüssel.
   - **Anderer Status:** Beide Stände nebeneinander, das Werkzeug schlägt den weiteren vor. **Der vom Repo**, **Meiner bleibt** oder **Später** entscheidest du. Nach „Meiner bleibt“ fragt es erst wieder, wenn sich eine Seite ändert.

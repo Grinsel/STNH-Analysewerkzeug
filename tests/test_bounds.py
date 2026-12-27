@@ -9,11 +9,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import classfit  # noqa: E402
 import devtalk  # noqa: E402
+import english  # noqa: E402
 import newgame  # noqa: E402
 import proposals  # noqa: E402
 import scriptfile  # noqa: E402
 import testmod  # noqa: E402
+import testplan  # noqa: E402
 import trouble  # noqa: E402
 import weapons  # noqa: E402
 
@@ -91,7 +94,8 @@ class NeverStuck(unittest.TestCase):
                           "Zäune": lambda: proposals.parse("DATEI: x\nBISHER:\n" + "```\n" * n), "Punkte": lambda: trouble.scrub("a." * n, ["max"]), "Mails": lambda: trouble.scrub("a.b-" * n, ["max"]), "Pfade": lambda: trouble.scrub("C:\\a b " * n, ["max"]),
                           "Schlüssel": lambda: trouble.scrub("basic " + "aB" * n + " key=" + "?key=" * n + "AQ." * n, ["max"]), "Adressen": lambda: trouble.scrub("fe80:" * n + "fd00::" * n, ["max"]), "Ordner": lambda: trouble.scrub("C:\\Users\\a " * n + "/home/" * n, ["max"]),
                           "Kennung": lambda: trouble.mark_of('File "' + "a" * n + '" line 3, in x\nValueError'), "Klammern": lambda: scriptfile.brackets("{" * n), "Karte": lambda: newgame.scenario("a = {\n" + "system = { id = 1 " * n, "a = {\n"),
-                          "Tabelle": lambda: weapons.table("key;a\n" + ";" * n), "Nachricht": lambda: devtalk.missing("a.b" * n, ["a.b"])}.items():
+                          "Tabelle": lambda: weapons.table("key;a\n" + ";" * n), "Nachricht": lambda: devtalk.missing("a.b" * n, ["a.b"]), "Anführungszeichen": lambda: english.mask("„" * n + "»" * n + "`" * n, []),
+                          "Testliste": lambda: testplan.parse(" " * n + "[\n" + "- " * n), "Skript": lambda: classfit.given({"events/a.txt": ["a = { " * n + "add_trait = x"]})}.items():
             t0 = time.perf_counter()
             run()
             self.assertLess(time.perf_counter() - t0, 2, name)

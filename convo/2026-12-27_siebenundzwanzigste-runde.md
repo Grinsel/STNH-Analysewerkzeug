@@ -1,7 +1,7 @@
 # Siebenundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf den Claude von Grinsel)
-Ergebnis: –
+Status: offen (wartet auf Spock: Pull Requests 213 bis 222 ansehen und übernehmen, unten steht die Testliste)
+Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0. G188 in 1.164.1. G190 in 1.165.0. G189 R1 und R2 in 1.166.0. G189 R3 bis R7 in 1.167.0. G189 R8 und R9 in 1.168.0. G191 in 1.168.1.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -165,3 +165,134 @@ Die Regeln hat Spocks Claude von Hand an Beta f97c0bb9 und am Grundspiel 4.6.2 e
 ---
 
 **Zum Schluss** bitte wie immer: Ergebnis je Punkt, eine kurze Testliste für Spock mit dem Wichtigsten zuerst, Klick für Klick, und ehrlich, was nicht geprüft ist.
+
+## 2026-12-27 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.160.2) auf.
+
+
+### G187 Nachmeldungen (1.161.0)
+
+- Neues Modul `followup.py`. Der Fall bekommt eine Liste „adds“ mit Tag, Mod-Version, deinem Text, dem englischen Text, Stelle, Anhängen und je einem Vermerk für Forum und Repo. Alte Fälle laden unverändert.
+- **Offen** ist eine Nachmeldung, bis sie dort steht, wo der Fall steht: mit einem Beitrag in Discord also erst mit dem Haken „steht im Forum“, auch wenn sie im Repo schon steht. Hat der Fall nur einen Bericht im Repo, genügt der Kommentar dort.
+- **Ins Berichte-Repo** fragt noch einmal nach und zeigt den Text, weil er sofort öffentlich ist. Er geht durch dieselbe Bereinigung wie ein Bericht, eine Zeile „Status: …“ wird darin entschärft.
+- Bild und Spielstand liegen im Fallordner, aber nicht im Bericht. Für Discord gibt es „📎 Anhänge kopieren“, beim Repo geht die Seite auf, dort musst du sie selbst anhängen.
+- Das Anhängen aus MIDAS legt seinen Text in dieselbe Liste, das alte Fenster „Nachtrag für Discord“ ist weg.
+- Das Übersetzen aus dem Bugreport steht jetzt in einem eigenen Modul (`english.py`), beide Stellen nutzen es.
+
+### G184 Status „Tester sagt: behoben“ (1.162.0)
+
+- Der Status steht nach „bitte nachtesten“ und lässt sich überall wählen, filtern und anzeigen. Im Forum heißt er weiter „Pending Beta Testing“.
+- „✓ Behoben“ unter „Bitte nachtesten?“ setzt ihn. „✗ Noch da“ macht daraus wieder „bestätigt“. Alte Fälle bleiben unverändert.
+- Alle Listen aus deinem Brief sind nachgezogen. Der Abgleich ordnet ihn zwischen „bitte nachtesten“ und „behoben“ ein und versteht „tester says fixed“ aus dem Repo.
+- Dein Hellgrün `#a6e3a1` ist auch bei Rot- und Grünschwäche von allen anderen Schildern zu unterscheiden, nachgerechnet. Eine eigene Ersatzfarbe braucht es nicht.
+- Das Berichte-Repo kennt den Status schon (`labels.json`, dein Commit fb79125), Name und Schreibweise stimmen überein.
+
+### G185 „🔁 Nachgetestet …“ (1.163.0)
+
+- Neues Modul `retested.py`, unten dasselbe Fenster wie bei der Nachmeldung. Der Nachtrag sieht genau so aus wie in deinem Beispiel, `still there` steht immer zuletzt. Ein Test sucht darin mit dem Muster aus `tools/build.py`: Beide Zeilen werden erkannt, und was jemand frei unter „Was ist neu?“ schreibt, zählt nie mit.
+- Neben „✓ Eintragen“ steht vorher, welcher Status daraus wird. Kopieren und Senden tragen ebenfalls ein. Schließt man ohne Eintragen, kommt eine Rückfrage.
+- **Eine Regel mehr als in deiner Tabelle:** Ist mit derselben Beta eine andere Karte noch kaputt, macht ein „behoben“ für diese Karte den Fall nicht hellgrün. Und hat das Team schon abgeschlossen (behoben, so gewollt, Bedienfehler, abgelehnt), ändert „geht bei mir“ daran nichts.
+- Die Zeile `Status: …` kommt nur bei Rechten im Repo dazu und nur, wenn der Nachtest den Status wirklich ändert. Sie steht nicht im Textfeld, sondern daneben, darum kann kein Text sie einschleusen. Eine selbst getippte wird entschärft.
+- Karten, die fehlen: alle drei bekannten, die aus dem Bericht und selbst eingetippte. War die Karte beim Fall nie ein Thema, steht nichts da.
+- „in einem neuen Spiel“ nicht angehakt heißt nur, dass nichts dazu im Nachtrag steht.
+
+### G186 Testplan und Fall koppeln (1.164.0)
+
+- Am Punkt gibt es „🔗 Fall verknüpfen …“ mit Suche in den gemeldeten Fällen, oder in der Liste die Zeile `Fall: 2026-12-25_232901`. Angenommen wird nur eine Kennung in genau dieser Form, die es bei dir gibt. Alles andere bleibt gewöhnlicher Text.
+- „✓ Ja, passt“ trägt einen Nachtest ein, ohne Karte, denn die kennt der Punkt nicht. Der Nachtrag liegt am Punkt und in „Meldungen“ bereit.
+- Wird die Antwort geändert, verschwindet auch der vorbereitete Nachtrag, solange er noch nirgends kopiert oder gesendet war.
+- Die Frage „Gehört das zu diesem Fall …?“ kommt bei fast gleichem Titel oder demselben Event oder Schlüssel.
+- Punkt, Fall, alter und neuer Status stehen im Protokoll.
+
+### G188 „wartet auf Urteil“ (1.164.1)
+
+- Deine Ursachen stimmen alle drei. Die Zeile zählt jetzt nur noch Urteile, daneben steht als Knopf „7 Verdachtsfälle warten auf ein Urteil“. Ein Klick zeigt genau diese, andere Filter gelten dabei nicht. Für jedes lokale Modell gibt es den Knopf ebenfalls.
+- Die Spalte heißt „Urteil“ und ist nie leer. Die Quelle steht in Klammern dahinter. Was nur im Buch steht, zählt mit, auch für „Entwürfe anlegen“ und Sammelfälle: Was die Entwickler widerlegt haben, wird kein Entwurf mehr.
+- Hat die lokale KI nichts zu tun, steht dort dein Satz mit der Zahl.
+- Ein Test vergleicht für beide Quellen die Zahl oben mit den Zeilen darunter.
+
+### G190 Bekanntes auch bei neuen Regeln (1.165.0)
+
+- Nennt ein Fall denselben Schlüssel in Titel, Beschreibung, Suchbegriffen oder Kennungen, steht er in der neuen Spalte „Vielleicht schon in“. Der Fund ist dann nicht vorgewählt, „↗ Fall öffnen“ führt hin. Als bekannt gilt er dadurch nicht.
+- „✎ Urteil eintragen …“ geht jetzt auch bei sicheren Funden: „kein Fehler“ oder „doch ein Fehler“, vorbelegt mit der neuen Quelle „Tester“. Danach fehlt der Fund in Vorschlägen und Entwürfen. In der Trefferquote zählt er nicht mit, die gilt nur für Verdachtsfälle.
+- **Wichtig:** Dafür braucht jeder Fund eine Kennung seines Eintrags. Ältere Stände haben sie bei sicheren Funden noch nicht, also einmal „▶ Prüfen, ohne KI“ starten.
+- Titel: „7 Ursachen, 65 Einträge“, bei gleicher Zahl weiter „9 Funde“. In der Tabelle stehen beide Zahlen als eigene Spalten.
+
+### G189, erster Teil: R1 und R2 (1.166.0)
+
+- Neues Modul `classfit.py`. **R1 trifft deine Liste genau:** 172 Stellen mit 201 Eigenschaften, verglichen mit der Tabelle aus deinem Berichte-Repo nach Datei, Klasse und Eigenschaft, kein Unterschied. Bei 27 Stellen weicht nur die Zeilennummer ab, denn auf Grinsels PC liegt die Fassung 287b59 und nicht f97c0bb9. In der Tabelle werden daraus 58 Zeilen.
+- **R2:** Der Testfall `leader_trait_curator` ist als Test nachgebaut (auskommentierte Definition, dazu eine ersetzte Datei des Grundspiels). In Grinsels Fassung vergibt ihn niemand, an der echten Beta konnte ich das also nicht prüfen. Gefunden sind dort vier andere, alle in Dateien, die aus dem Grundspiel übernommen sind, darum nur als Verdacht: `leader_trait_charismatic`, `leader_trait_admiral_hells_heart`, `leader_trait_brainslug`, `leader_trait_virtual`.
+- Die Prüfung dauert für alles zusammen etwa 5 Sekunden.
+
+### G189, zweiter Teil: R3 bis R7 (1.167.0)
+
+Gemessen an Grinsels Fassung 287b59. Das Grundspiel allein ergibt bei allen Regeln null Treffer.
+
+| Regel | Zeilen | Was gefunden wurde |
+|---|---|---|
+| R3 | 2 | `leader_trait_nervous_2`, `leader_trait_sydnicate_3` |
+| R4 | 1 | `leader_trait_doctor_3`: gilt auch für Beamte, verlangt aber eine Unterklasse, die nur Forscher haben |
+| R5 | 6 Stellen | alle nachgelesen und richtig, zum Beispiel wird Martok in `STH_hero_mechanics.txt:837` Beamter und bekommt danach zwei Eigenschaften für Kommandanten |
+| R6 | 0 | nach den Ausnahmen bleibt nichts übrig |
+| R7 | 0 | – |
+
+- Ganz abgeschaltete Eigenschaften (`always = no`) zählen bei R4 nicht, das hat mit der Klasse nichts zu tun.
+- R6 ist vorsichtig: Sobald eine einzige Wirkung im Rat, auf Planeten, beim Anführer selbst oder über ein Skript gilt, meldet die Regel nichts. Beamte führen keine Flotten und Armeen, Forscher keine Armeen.
+- R5 sieht nur, was im selben Block feststeht. Wechselt das Skript zu einem anderen Anführer oder zum Reich, fängt es von vorn an.
+
+### G189, dritter Teil: R8 und R9 (1.168.0)
+
+- **R8 findet zwei Kombinationen**, im Grundspiel keine: Beamte und Forscher **im Rat eines Gestaltreichs**. Dort haben alle Unterklassen ohne Ratsbezug in `ai_weight` den Faktor 0 (`is_councilor = yes`), und die Unterklassen für den Rat schließen Gestaltreiche aus. Das passt zu deinen 34 Einträgen, bewiesen ist der Zusammenhang damit nicht. Es bleibt bei „Verdacht“.
+- Gerechnet wird für einen gewöhnlichen Anführer. Besondere Unterklassen, zum Beispiel für bajoranische Geistliche oder Ingenieure, zählen dabei nicht. Das Gewicht gilt nur für die KI, Spieler wählen selbst.
+- **R9** ist der Knopf „Rat im Spielstand …“ in MIDAS bei den Anführereigenschaften. Im Spielstand steht keine Mod-Version, nur der Name der Mod. Darum gilt ein Spielstand als passend, wenn er mit dieser Mod und **nach** der letzten Änderung an den Dateien der Mod gespeichert ist.
+- An drei Spielständen von Grinsel ausprobiert, je etwa 0,1 Sekunden: Borg 3 von 3 ohne Unterklasse, alle anderen Reiche 0 von 109. Das ist dasselbe Muster wie bei dir. Die Spielstände sind älter als die installierte Mod, das Fenster selbst böte sie also nicht an.
+
+**Gebäude, Technologien, Staatselemente: was sich dort ohne KI fragen lässt** (nur aufgeschrieben, nichts gebaut):
+
+| Bereich | Frage | Einstufung |
+|---|---|---|
+| Gebäude | Gibt `potential` oder `allow` etwas vor, das kein Planet und kein Reich erfüllen kann, zum Beispiel zwei Bedingungen, die sich ausschließen? | Verdacht |
+| Gebäude | Setzt ein Skript (`add_building`, Startsysteme) ein Gebäude auf eine Planetenklasse, die es selbst nicht erlaubt? Entspricht R1 | sicher, wenn die Klasse feststeht |
+| Gebäude | Hat die Ausbaustufe (`upgrades`) strengere Bedingungen als die Stufe davor, sodass sie stehen bleibt? Entspricht R3 | Verdacht |
+| Gebäude | Gibt es Arbeitsplätze, die die erlaubte Reichsart gar nicht besetzen kann? Entspricht R6 | Verdacht |
+| Technologien | Verlangt eine Technologie eine andere, die dieses Reich nie bekommt? | Verdacht |
+| Technologien | Schaltet sie nur Dinge frei, die ihre eigene Bedingung ausschließen? | Verdacht |
+| Technologien | Vergibt ein Skript eine Technologie, die es nicht gibt? Entspricht R2 | sicher |
+| Staatselemente | Schließen sich `potential` und `possible` gegenseitig aus? | Verdacht |
+| Staatselemente | Gibt ein vorgefertigtes Reich ein Staatselement, das seine Regierungsform oder Ethik verbietet? Entspricht R1 | sicher |
+| Staatselemente | Verspricht es einen Ratsposten oder ein Gebäude, das für diese Reichsart gesperrt ist? | Verdacht |
+
+Am ehesten lohnen sich aus meiner Sicht die drei mit „sicher“, denn sie nutzen dieselbe Suche wie R1 und R2. Welche davon möchtest du?
+
+### G191 Sicherheit, Blick auf diese Runde (1.168.1)
+
+- **G187, G185:** Kommentare gehen nur an `stnh-reports`, nur nach einer Rückfrage mit dem Text, und durch dieselbe Bereinigung wie ein Bericht. Eine Zeile `Status: …` oder `Fixed in: …` im Text wird entschärft, auch wenn sie jemand von Hand in die Vorschau tippt. Die echte Statuszeile hängt das Werkzeug erst danach an, allein aus der Auswahl im Fenster. Tests dazu gibt es für beide Fenster.
+- Beim Öffnen von „Nachgetestet“ fragt das Werkzeug GitHub, ob du dort Rechte hast, wenn du angemeldet bist und der Fall einen Bericht hat. Das ist nur lesend, geschieht aber ohne eigenen Klick. Steht in `SICHERHEIT.md`.
+- **G186:** Aus einer Textliste zählt nur eine Kennung der Form `2026-12-25_232901`, die es bei dir gibt. Sie wird nie zu einem Pfad. Was das Werkzeug sich selbst am Punkt merkt, kann eine Liste nicht setzen.
+- **Gefunden und behoben:** Ein Anhang in einer Falldatei konnte auf einen fremden Rechner zeigen, und das neue Fenster hätte dort nachgesehen. Und ein Text aus zehntausenden öffnenden Anführungszeichen hielt das Übersetzen lange auf, das war schon vor dieser Runde so.
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **Nachgetestet (G185):** eine Kopie des Xindi-Falls öffnen, im Bugreport „🔁 Nachgetestet …“. „3K Map“, neues Spiel, „✓ Ist behoben“. „＋ Noch eine Karte“, „1400+ Map“, „✗ Problem ist weiterhin vorhanden“. Unten steht der Nachtrag wie in deinem Beispiel und daneben, welcher Status daraus wird. „📋 Kopieren“: Der Fall steht danach auf „bestätigt“, eine KI läuft nicht.
+2. **Nachmeldung (G187):** an einem gemeldeten Fall „➕ Nachmeldung …“, etwas eintippen, „🌐 Ins Englische“, „📋 Kopieren“, schließen. In „Meldungen“ steht „➕ 1 offen“. Werkzeug neu starten, wieder öffnen, „steht im Forum“ anhaken.
+3. **Dasselbe ins Berichte-Repo:** bei einem Fall mit Bericht dort anmelden, „🌐 Ins Berichte-Repo“. In der Rückfrage steht genau der Text. **Das ist sofort öffentlich**, nimm am besten einen Fall, bei dem der Kommentar stimmt.
+4. **Status (G184):** Wie sieht das Hellgrün in „Meldungen“ aus? Danach „🔄 Abgleichen“: Der Fall darf dort nicht als „behoben“ gelten.
+5. **Testplan (G186):** Punkt 1.2 wählen, „🔗 Fall verknüpfen …“, Xindi-Fall. „Nein, Fehler“ öffnet „Nachgetestet“, es entsteht kein zweiter Fall. Dann „Ja, passt“: Der Fall wird hellgrün.
+6. **MIDAS, Anführereigenschaften (G189):** „▶ Prüfen, ohne KI“, nach der Art „Passt nicht zur Klasse“ filtern. In f97c0bb9 müssen es 172 Stellen mit 201 Einträgen sein, und unter „Gibt es nicht“ steht `leader_trait_curator`. Weicht etwas ab, schick mir bitte die Liste.
+7. **Rat im Spielstand (G189, R9):** Knopf rechts oben, einen Spielstand wählen, „▶ Zählen“. Bei Undine, Borg, Pralor und Cravic müssten deine Zahlen herauskommen.
+8. **Urteil (G188):** „7 Verdachtsfälle warten auf ein Urteil“ anklicken, es bleiben genau diese Zeilen. „🖥 Mit der lokalen KI prüfen“ sagt danach, dass sie fertig ist.
+9. **Sammelfälle (G190):** „💡 Sammelfälle vorschlagen …“, „Doppelter Wert“. Die fünf Eigenschaften aus deinem Entwurf sind nicht vorgewählt. Dann `leader_trait_tempImmortal` als „kein Fehler“ ablegen.
+
+### Nicht geprüft
+
+- Kein echter Kommentar ging ans Berichte-Repo, kein echter Status wurde dort gesetzt.
+- Keine echte Übersetzung und keine Anfrage an eine KI.
+- Das Aussehen der neuen Fenster hat niemand auf einem echten Bildschirm angesehen.
+- Alle Zahlen zu MIDAS stammen von Grinsels Fassung 287b59, nicht von f97c0bb9.
+
+### Fragen an Spock
+
+1. **G185:** Ist ein Fall schon „so gewollt“, „abgelehnt“ oder „behoben“, ändert „geht bei mir“ nichts am Status. Ist das in deinem Sinn?
+2. **G187:** Eine Nachmeldung gilt erst als erledigt, wenn sie im Forum steht, auch wenn sie im Repo schon steht. Oder soll einer von beiden Orten genügen?
+3. **G189:** Welche der Fragen zu Gebäuden, Technologien und Staatselementen soll ich bauen?

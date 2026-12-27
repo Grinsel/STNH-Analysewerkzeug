@@ -3055,14 +3055,6 @@
   "en": "only these",
   "fi": "vain nämä"
  },
- "✗ Noch da: Antwort kopieren": {
-  "en": "✗ Still there: copy reply",
-  "fi": "✗ Yhä olemassa: kopioi vastaus"
- },
- "✓ Behoben: Antwort kopieren": {
-  "en": "✓ Fixed: copy reply",
-  "fi": "✓ Korjattu: kopioi vastaus"
- },
  "Nachtesten": {
   "en": "Retest",
   "fi": "Uusi testi"
@@ -3098,14 +3090,6 @@
  "Geändert seit {}: {}": {
   "en": "Changed since {}: {}",
   "fi": "Muuttunut version {} jälkeen: {}"
- },
- "Antwort kopiert. Mit „↗ Beitrag“ den Beitrag öffnen und dort einfügen (Strg + V).": {
-  "en": "Reply copied. Open the post with ‘↗ Post’ and paste it there (Ctrl + V).",
-  "fi": "Vastaus kopioitu. Avaa viesti painikkeella ”↗ Viesti” ja liitä se siihen (Ctrl + V)."
- },
- "Antwort kopiert, der Fall ließ sich aber nicht speichern.": {
-  "en": "Reply copied, but the case could not be saved.",
-  "fi": "Vastaus kopioitu, mutta tapausta ei voitu tallentaa."
  },
  "Neue Beta-Version {} (vorher {}) – Reiter „Mod-Versionen“ zeigt, was neu ist, Reiter „Meldungen“, was du bitte nachtestest.": {
   "en": "New beta version {} (previously {}) – the ‘Mod versions’ tab shows what is new, the ‘Reports’ tab what to retest.",
@@ -6591,10 +6575,6 @@
   "en": "requested in the forum",
   "fi": "pyydetty foorumilla"
  },
- "Die Entwickler bitten um einen Nachtest (Pending Beta Testing). Mit „Behoben“ oder „Noch da“ antworten, der Status ändert sich mit.": {
-  "en": "The developers ask for a retest (Pending Beta Testing). Answer with \"Fixed\" or \"Still there\", the status changes with it.",
-  "fi": "Kehittäjät pyytävät uudelleentestausta (Pending Beta Testing). Vastaa \"Korjattu\" tai \"Yhä olemassa\", tila muuttuu samalla."
- },
  "💡 Vorschlag daraus machen …": {
   "en": "💡 Turn into a suggestion …",
   "fi": "💡 Tee tästä ehdotus …"
@@ -7623,10 +7603,6 @@
   "en": "The case already knows all of this.",
   "fi": "Tapaus sisältää jo kaiken tämän."
  },
- "Der Fall ist schon gemeldet. Danach gibt es einen kurzen Nachtrag zum Kopieren.": {
-  "en": "The case has already been reported. Afterwards you get a short addition to copy.",
-  "fi": "Tapaus on jo ilmoitettu. Sen jälkeen saat lyhyen kopioitavan lisäyksen."
- },
  "Der Fall lässt sich nicht lesen.": {
   "en": "The case cannot be read.",
   "fi": "Tapausta ei voi lukea."
@@ -7638,14 +7614,6 @@
  "An den Fall angehängt.": {
   "en": "Added to the case.",
   "fi": "Lisätty tapaukseen."
- },
- "Nachtrag für Discord": {
-  "en": "Addition for Discord",
-  "fi": "Lisäys Discordiin"
- },
- "Der Fall ist schon gemeldet. Diesen Text kannst du im Beitrag als Antwort einfügen.": {
-  "en": "The case has already been reported. You can paste this text into the post as a reply.",
-  "fi": "Tapaus on jo ilmoitettu. Voit liittää tämän tekstin viestiin vastauksena."
  },
  "Nicht gespeichert: {}": {
   "en": "Not saved: {}",
@@ -7956,12 +7924,12 @@
   "fi": "Tila muutettu: {}"
  },
  "Leer. „☁ Mit Claude prüfen“ schreibt hier eine Erklärung.": {
-  "en": "Empty. “☁ Check with Claude” writes an explanation here.",
-  "fi": "Tyhjä. ”☁ Tarkista Claudella” kirjoittaa tähän selityksen."
+  "en": "Empty. “☁ Let Claude double-check” writes an explanation here.",
+  "fi": "Tyhjä. ”☁ Anna Clauden tarkistaa” kirjoittaa tähän selityksen."
  },
  "Leer. „☁ Mit Claude prüfen“ geht auch hier, ist aber nicht nötig.": {
-  "en": "Empty. “☁ Check with Claude” works here too, but is not needed.",
-  "fi": "Tyhjä. ”☁ Tarkista Claudella” toimii myös tässä, mutta ei ole tarpeen."
+  "en": "Empty. “☁ Let Claude double-check” works here too, but is not needed.",
+  "fi": "Tyhjä. ”☁ Anna Clauden tarkistaa” toimii myös tässä, mutta ei ole tarpeen."
  },
  "Leer.": {
   "en": "Empty.",
@@ -10075,26 +10043,6 @@
   "en": "Enter verdict",
   "fi": "Kirjaa arvio"
  },
- "Für Funde, die außerhalb von MIDAS geprüft wurden": {
-  "en": "For findings that were checked outside MIDAS",
-  "fi": "Löydöksille, jotka on tarkistettu MIDASin ulkopuolella"
- },
- "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft.": {
-  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted, {} not checked yet.",
-  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta."
- },
- "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft, {} unklar.": {
-  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted, {} not checked yet, {} unclear.",
-  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta, {} epäselvää."
- },
- "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft.": {
-  "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted, {} not checked yet.",
-  "fi": "Ilman tekoälyä löydetyt epäilyt: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta."
- },
- "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft, {} unklar.": {
-  "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted, {} not checked yet, {} unclear.",
-  "fi": "Ilman tekoälyä löydetyt epäilyt: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta, {} epäselvää."
- },
  "Die Datei mit den Urteilen (grosspruefung/urteile.json) ist nicht lesbar. Neue Urteile werden nicht dauerhaft gespeichert.": {
   "en": "The file with the verdicts (grosspruefung/urteile.json) cannot be read. New verdicts are not saved permanently.",
   "fi": "Arvioiden tiedostoa (grosspruefung/urteile.json) ei voi lukea. Uusia arvioita ei tallenneta pysyvästi."
@@ -10126,10 +10074,6 @@
  "Die Quote sagt, wie viele Funde stimmen. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks. Als geprüft zählt ein Urteil von Claude, ein Test im Spiel oder eine Antwort der Entwickler. Widersprechen sie sich, gelten die Entwickler vor dem Test und der Test vor Claude.": {
   "en": "The rate says how many findings are right. How many bugs the AI misses is only shown by the benchmarks. A verdict by Claude, a test in the game or an answer from the developers counts as checked. If they disagree, the developers come before the test and the test before Claude.",
   "fi": "Osuus kertoo, kuinka moni löydös pitää paikkansa. Vain vertailutestit kertovat, kuinka monta virhettä tekoäly jättää huomaamatta. Tarkistetuksi lasketaan Clauden arvio, testi pelissä tai kehittäjien vastaus. Jos ne ovat ristiriidassa, kehittäjät menevät testin edelle ja testi Clauden edelle."
- },
- "ungeprüft": {
-  "en": "not checked",
-  "fi": "tarkistamatta"
  },
  "Quote": {
   "en": "Rate",
@@ -11322,5 +11266,697 @@
  "Nur bei dir": {
   "en": "Only yours",
   "fi": "Vain sinulla"
+ },
+ "{} Nachmeldungen liegen bereit. In „Meldungen“ stehen sie in der Spalte „Nachmeldung“.": {
+  "en": "{} follow-ups are ready. “Messages” shows them in the column “Follow-up”.",
+  "fi": "{} lisäilmoitusta on valmiina. ”Viestit” näyttää ne sarakkeessa ”Lisäilmoitus”."
+ },
+ "Nachmeldung": {
+  "en": "Follow-up",
+  "fi": "Lisäilmoitus"
+ },
+ "➕ Nachmeldung": {
+  "en": "➕ Follow-up",
+  "fi": "➕ Lisäilmoitus"
+ },
+ "➕ Nachmeldung …": {
+  "en": "➕ Follow-up …",
+  "fi": "➕ Lisäilmoitus …"
+ },
+ "Nachmeldung offen": {
+  "en": "follow-up open",
+  "fi": "lisäilmoitus avoinna"
+ },
+ "nachgetragen": {
+  "en": "added",
+  "fi": "lisätty"
+ },
+ "Neues zu einem gemeldeten Fall festhalten und weitergeben, ohne den Bericht zu ändern": {
+  "en": "Record and pass on something new about a reported case without changing the report",
+  "fi": "Kirjaa ja välitä uutta tietoa ilmoitetusta tapauksesta muuttamatta raporttia"
+ },
+ "Neues zu diesem Fall festhalten und weitergeben, ohne den Bericht zu ändern": {
+  "en": "Record and pass on something new about this case without changing the report",
+  "fi": "Kirjaa ja välitä uutta tietoa tästä tapauksesta muuttamatta raporttia"
+ },
+ "Der Fall ist schon gemeldet. Danach liegt eine Nachmeldung zum Weitergeben bereit.": {
+  "en": "The case has already been reported. Afterwards a follow-up is ready to pass on.",
+  "fi": "Tapaus on jo ilmoitettu. Sen jälkeen lisäilmoitus on valmiina välitettäväksi."
+ },
+ "1 Nachmeldung ist noch nicht hinausgegangen.": {
+  "en": "1 follow-up has not gone out yet.",
+  "fi": "1 lisäilmoitusta ei ole vielä lähetetty."
+ },
+ "{} Nachmeldungen sind noch nicht hinausgegangen.": {
+  "en": "{} follow-ups have not gone out yet.",
+  "fi": "{} lisäilmoitusta ei ole vielä lähetetty."
+ },
+ "In Discord mit Strg + V einfügen": {
+  "en": "Paste in Discord with Ctrl + V",
+  "fi": "Liitä Discordiin näppäimillä Ctrl + V"
+ },
+ "Öffentlich, als Kommentar unter deinem Bericht auf GitHub": {
+  "en": "Public, as a comment below your report on GitHub",
+  "fi": "Julkisesti, kommenttina raporttisi alle GitHubissa"
+ },
+ "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind": {
+  "en": "Translates with the local AI. Code and game texts in quotation marks stay as they are",
+  "fi": "Kääntää paikallisella tekoälyllä. Koodi ja lainausmerkeissä olevat pelitekstit säilyvät ennallaan"
+ },
+ "Verwirft deine Änderungen an der Vorschau und nimmt den Text von oben": {
+  "en": "Discards your changes to the preview and uses the text from above",
+  "fi": "Hylkää muutoksesi esikatseluun ja käyttää yllä olevaa tekstiä"
+ },
+ "Der Text oben hat sich seitdem geändert.": {
+  "en": "The text above has changed since then.",
+  "fi": "Yllä oleva teksti on muuttunut sen jälkeen."
+ },
+ "Nachmeldungen gibt es erst für gemeldete Fälle. In einen Entwurf schreibst du Neues direkt hinein.": {
+  "en": "Follow-ups are only for reported cases. In a draft you simply add what is new.",
+  "fi": "Lisäilmoituksia voi tehdä vain ilmoitetuista tapauksista. Luonnokseen voit kirjoittaa uuden suoraan."
+ },
+ "steht im Berichte-Repo": {
+  "en": "is in the report repo",
+  "fi": "on raporttirepossa"
+ },
+ "steht im Forum": {
+  "en": "is in the forum",
+  "fi": "on foorumilla"
+ },
+ "Übersetze mit {} …": {
+  "en": "Translating with {} …",
+  "fi": "Käännetään mallilla {} …"
+ },
+ "Ins Berichte-Repo": {
+  "en": "To the report repo",
+  "fi": "Raporttirepoon"
+ },
+ "🌐 Ins Berichte-Repo": {
+  "en": "🌐 To the report repo",
+  "fi": "🌐 Raporttirepoon"
+ },
+ "＋ Noch eine": {
+  "en": "＋ Another one",
+  "fi": "＋ Vielä yksi"
+ },
+ "Stelle, wenn bekannt:": {
+  "en": "Place, if known:",
+  "fi": "Paikka, jos tiedossa:"
+ },
+ "Anhänge herausnehmen": {
+  "en": "Remove attachments",
+  "fi": "Poista liitteet"
+ },
+ "Nachmeldung löschen": {
+  "en": "Delete follow-up",
+  "fi": "Poista lisäilmoitus"
+ },
+ "Diese Nachmeldung löschen?\n\n{}: {}{}\n\nWas schon im Forum oder im Repo steht, bleibt dort.": {
+  "en": "Delete this follow-up?\n\n{}: {}{}\n\nWhat is already in the forum or in the repo stays there.",
+  "fi": "Poistetaanko tämä lisäilmoitus?\n\n{}: {}{}\n\nSe, mikä on jo foorumilla tai repossa, säilyy siellä."
+ },
+ "📎 Anhänge kopieren": {
+  "en": "📎 Copy attachments",
+  "fi": "📎 Kopioi liitteet"
+ },
+ "🌐 Ins Englische": {
+  "en": "🌐 Into English",
+  "fi": "🌐 Englanniksi"
+ },
+ "↻ Vorschau neu": {
+  "en": "↻ New preview",
+  "fi": "↻ Uusi esikatselu"
+ },
+ "Nichts zu übersetzen.": {
+  "en": "Nothing to translate.",
+  "fi": "Ei mitään käännettävää."
+ },
+ "Kopiert, aber noch nicht gesendet. Im Beitrag einfügen (Strg + V), danach hier „steht im Forum“ anhaken.": {
+  "en": "Copied, but not sent yet. Paste it into the post (Ctrl + V), then tick “is in the forum” here.",
+  "fi": "Kopioitu, mutta ei vielä lähetetty. Liitä se viestiketjuun (Ctrl + V) ja merkitse sitten tähän ”on foorumilla”."
+ },
+ "Es sind mehrere Nachrichten.": {
+  "en": "There are several messages.",
+  "fi": "Viestejä on useita."
+ },
+ "Anhänge kopiert, jetzt in Discord einfügen (Strg + V).": {
+  "en": "Attachments copied, now paste them in Discord (Ctrl + V).",
+  "fi": "Liitteet kopioitu, liitä ne nyt Discordiin (Ctrl + V)."
+ },
+ "Die Anhänge ließen sich nicht kopieren.": {
+  "en": "The attachments could not be copied.",
+  "fi": "Liitteitä ei voitu kopioida."
+ },
+ "⚠ Ein Teil ist noch deutsch.": {
+  "en": "⚠ Part of it is still German.",
+  "fi": "⚠ Osa on vielä saksaksi."
+ },
+ "Steht jetzt unter Bericht Nr. {}.": {
+  "en": "It is now below report no. {}.",
+  "fi": "Se on nyt raportin nro {} alla."
+ },
+ "Bild und Spielstand bitte dort im Browser anhängen, die Seite geht gerade auf.": {
+  "en": "Please attach the picture and the save game there in the browser, the page is just opening.",
+  "fi": "Liitä kuva ja tallennus siellä selaimessa, sivu avautuu juuri."
+ },
+ "Tag": {
+  "en": "Day",
+  "fi": "Päivä"
+ },
+ "Im Forum": {
+  "en": "In the forum",
+  "fi": "Foorumilla"
+ },
+ "kopiert": {
+  "en": "copied",
+  "fi": "kopioitu"
+ },
+ "Bild und Spielstand sind freiwillig.": {
+  "en": "Picture and save game are optional.",
+  "fi": "Kuva ja tallennus ovat vapaaehtoisia."
+ },
+ "So geht es hinaus, auf Englisch": {
+  "en": "This is what goes out, in English",
+  "fi": "Näin se lähtee, englanniksi"
+ },
+ "Noch nicht übersetzt.": {
+  "en": "Not translated yet.",
+  "fi": "Ei vielä käännetty."
+ },
+ "„🌐 Ins Englische“ macht das mit der lokalen KI.": {
+  "en": "“🌐 Into English” does that with the local AI.",
+  "fi": "”🌐 Englanniksi” tekee sen paikallisella tekoälyllä."
+ },
+ "Forum und Repo sind englisch, bitte hier selbst übersetzen.": {
+  "en": "Forum and repo are in English, please translate it here yourself.",
+  "fi": "Foorumi ja repo ovat englanniksi, käännä teksti tässä itse."
+ },
+ "Übersetzt. Bitte lesen, bevor du es weitergibst.": {
+  "en": "Translated. Please read it before you pass it on.",
+  "fi": "Käännetty. Lue se ennen kuin välität sen eteenpäin."
+ },
+ "⚠ Vielleicht steht das schon dort.": {
+  "en": "⚠ It may already be there.",
+  "fi": "⚠ Se on ehkä jo siellä."
+ },
+ "⚠ Dein Benutzername kommt im Text vor.": {
+  "en": "⚠ Your user name appears in the text.",
+  "fi": "⚠ Käyttäjänimesi esiintyy tekstissä."
+ },
+ "Diesen Text öffentlich unter Bericht Nr. {} schreiben, unter deinem GitHub-Namen?": {
+  "en": "Post this text publicly below report no. {}, under your GitHub name?",
+  "fi": "Julkaistaanko tämä teksti raportin nro {} alla GitHub-nimelläsi?"
+ },
+ "Für Neues zu einem Fall, der schon gemeldet ist. Der Bericht und der Status bleiben, wie sie sind. Von selbst geht nichts hinaus.": {
+  "en": "For anything new about a case that has already been reported. The report and the status stay as they are. Nothing goes out by itself.",
+  "fi": "Uusia tietoja varten tapauksesta, joka on jo ilmoitettu. Raportti ja tila säilyvät ennallaan. Mitään ei lähde itsestään."
+ },
+ "Inzwischen hat sich der Text geändert. Bitte noch einmal übersetzen.": {
+  "en": "The text has changed in the meantime. Please translate it again.",
+  "fi": "Teksti on sillä välin muuttunut. Käännä se uudelleen."
+ },
+ "Mod-Version:": {
+  "en": "Mod version:",
+  "fi": "Modin versio:"
+ },
+ "🖼 Bild …": {
+  "en": "🖼 Picture …",
+  "fi": "🖼 Kuva …"
+ },
+ "💾 Spielstand …": {
+  "en": "💾 Save game …",
+  "fi": "💾 Tallennus …"
+ },
+ "Sende …": {
+  "en": "Sending …",
+  "fi": "Lähetetään …"
+ },
+ "Tester sagt: behoben": {
+  "en": "tester says fixed",
+  "fi": "testaaja: korjattu"
+ },
+ "Du hast es nachgetestet, jetzt ist das Team dran.": {
+  "en": "You have retested it, now it is the team's turn.",
+  "fi": "Olet testannut sen uudelleen, nyt on tiimin vuoro."
+ },
+ "🔁 Nachgetestet …": {
+  "en": "🔁 Retested …",
+  "fi": "🔁 Testattu uudelleen …"
+ },
+ "Nachgetestet": {
+  "en": "Retested",
+  "fi": "Testattu uudelleen"
+ },
+ "Ergebnis eines Nachtests festhalten, ohne KI. Der Status ändert sich mit": {
+  "en": "Record the result of a retest, without AI. The status changes with it",
+  "fi": "Kirjaa uusintatestin tulos ilman tekoälyä. Tila muuttuu samalla"
+ },
+ "Die Entwickler bitten um einen Nachtest (Pending Beta Testing). Mit „🔁 Nachgetestet …“ antworten, der Status ändert sich mit.": {
+  "en": "The developers ask for a retest (Pending Beta Testing). Answer with “🔁 Retested …”, the status changes with it.",
+  "fi": "Kehittäjät pyytävät uusintatestiä (Pending Beta Testing). Vastaa painikkeella ”🔁 Testattu uudelleen …”, tila muuttuu samalla."
+ },
+ "Zu diesem Fall ist noch ein Fenster offen. Bitte zuerst dort fertig werden.": {
+  "en": "A window for this case is still open. Please finish there first.",
+  "fi": "Tästä tapauksesta on vielä ikkuna auki. Tee se ensin loppuun."
+ },
+ "Diese Karte weglassen": {
+  "en": "Leave this map out",
+  "fi": "Jätä tämä kartta pois"
+ },
+ "Hält das Ergebnis am Fall fest und ändert den Status. Kopieren und Senden tragen es ebenfalls ein": {
+  "en": "Records the result with the case and changes the status. Copying and sending record it as well",
+  "fi": "Kirjaa tuloksen tapaukseen ja muuttaa tilan. Myös kopiointi ja lähetys kirjaavat sen"
+ },
+ "Bitte die Mod-Version eintragen.": {
+  "en": "Please enter the mod version.",
+  "fi": "Kirjoita modin versio."
+ },
+ "Nachtesten gibt es erst für gemeldete Fälle.": {
+  "en": "Retesting is only for reported cases.",
+  "fi": "Uusintatestaus on vain ilmoitetuille tapauksille."
+ },
+ "in einem neuen Spiel": {
+  "en": "in a new game",
+  "fi": "uudessa pelissä"
+ },
+ "Leer lassen, wenn die Karte egal ist": {
+  "en": "Leave empty if the map does not matter",
+  "fi": "Jätä tyhjäksi, jos kartalla ei ole väliä"
+ },
+ "＋ Noch eine Karte": {
+  "en": "＋ Another map",
+  "fi": "＋ Vielä yksi kartta"
+ },
+ "Bitte je Karte „behoben“ oder „weiterhin vorhanden“ wählen.": {
+  "en": "Please choose “fixed” or “still there” for each map.",
+  "fi": "Valitse jokaiselle kartalle ”korjattu” tai ”yhä olemassa”."
+ },
+ "Eingetragen. Zum Weitergeben kopieren oder ins Repo senden. Der Nachtrag liegt auch unter „➕ Nachmeldung“.": {
+  "en": "Recorded. Copy it or send it to the repo to pass it on. The reply is also under “➕ Follow-up”.",
+  "fi": "Kirjattu. Välitä se kopioimalla tai lähettämällä repoon. Teksti on myös kohdassa ”➕ Lisäilmoitus”."
+ },
+ "Nachtest löschen": {
+  "en": "Delete retest",
+  "fi": "Poista uusintatesti"
+ },
+ "Diesen Nachtest löschen?\n\n{}, {}, {}\n\nDer Status und schon Gesendetes ändern sich dadurch nicht.": {
+  "en": "Delete this retest?\n\n{}, {}, {}\n\nThe status and what has already been sent do not change.",
+  "fi": "Poistetaanko tämä uusintatesti?\n\n{}, {}, {}\n\nTila ja jo lähetetyt viestit eivät muutu."
+ },
+ "Nachtest eintragen": {
+  "en": "Record retest",
+  "fi": "Kirjaa uusintatesti"
+ },
+ "Der Nachtest ist noch nicht eingetragen. Jetzt eintragen?": {
+  "en": "The retest has not been recorded yet. Record it now?",
+  "fi": "Uusintatestiä ei ole vielä kirjattu. Kirjataanko se nyt?"
+ },
+ "Nein schließt das Fenster, ohne etwas zu ändern.": {
+  "en": "No closes the window without changing anything.",
+  "fi": "Ei sulkee ikkunan muuttamatta mitään."
+ },
+ "Er war schon „behoben“, der Bericht im Repo ist dann geschlossen.": {
+  "en": "It was already “fixed”, so the report in the repo is closed.",
+  "fi": "Se oli jo ”korjattu”, joten raportti repossa on suljettu."
+ },
+ "Im Repo kommt dazu: {}": {
+  "en": "Added in the repo: {}",
+  "fi": "Repoon lisätään: {}"
+ },
+ "Mit dieser Beta noch nicht getestet: {}": {
+  "en": "Not tested with this beta yet: {}",
+  "fi": "Ei vielä testattu tällä betalla: {}"
+ },
+ "Eine Karte steht doppelt da.": {
+  "en": "One map is listed twice.",
+  "fi": "Yksi kartta on kahdesti."
+ },
+ "✓ Ist behoben": {
+  "en": "✓ Is fixed",
+  "fi": "✓ On korjattu"
+ },
+ "✗ Problem ist weiterhin vorhanden": {
+  "en": "✗ Problem is still there",
+  "fi": "✗ Ongelma on yhä olemassa"
+ },
+ "Womit getestet?": {
+  "en": "Tested with what?",
+  "fi": "Millä testattu?"
+ },
+ "Was ist neu oder anders? Darf leer bleiben": {
+  "en": "What is new or different? May stay empty",
+  "fi": "Mitä uutta tai erilaista? Voi jäädä tyhjäksi"
+ },
+ "Der Fall wird danach „{}“.": {
+  "en": "The case will then be “{}”.",
+  "fi": "Tapauksen tilaksi tulee ”{}”."
+ },
+ "Der Status bleibt „{}“.": {
+  "en": "The status stays “{}”.",
+  "fi": "Tila säilyy: ”{}”."
+ },
+ "Status: „{}“.": {
+  "en": "Status: “{}”.",
+  "fi": "Tila: ”{}”."
+ },
+ "✓ Eintragen": {
+  "en": "✓ Record",
+  "fi": "✓ Kirjaa"
+ },
+ "✓ Eingetragen": {
+  "en": "✓ Recorded",
+  "fi": "✓ Kirjattu"
+ },
+ "neues Spiel": {
+  "en": "new game",
+  "fi": "uusi peli"
+ },
+ "Karte:": {
+  "en": "Map:",
+  "fi": "Kartta:"
+ },
+ "Das ist ein anderer Fehler": {
+  "en": "This is a different bug",
+  "fi": "Tämä on eri vika"
+ },
+ "Der Nachtest ist schon eingetragen.": {
+  "en": "The retest has already been recorded.",
+  "fi": "Uusintatesti on jo kirjattu."
+ },
+ "Prüft dieser Punkt einen Fall nach, den du schon gemeldet hast?": {
+  "en": "Does this point retest a case you have already reported?",
+  "fi": "Testaako tämä kohta uudelleen tapauksen, jonka olet jo ilmoittanut?"
+ },
+ "➕ Nachtrag …": {
+  "en": "➕ Reply …",
+  "fi": "➕ Vastaus …"
+ },
+ "Den vorbereiteten Nachtrag ansehen, kopieren oder ins Repo senden": {
+  "en": "Look at the prepared reply, copy it or send it to the repo",
+  "fi": "Katso valmisteltua vastausta, kopioi se tai lähetä repoon"
+ },
+ "Gehört das zu diesem Fall, den du schon gemeldet hast?\n\n• {}\n\nJa trägt es dort als Nachtest ein. Nein legt einen neuen Entwurf an.": {
+  "en": "Does this belong to a case you have already reported?\n\n• {}\n\nYes records it there as a retest. No creates a new draft.",
+  "fi": "Kuuluuko tämä tapaukseen, jonka olet jo ilmoittanut?\n\n• {}\n\nKyllä kirjaa sen sinne uusintatestinä. Ei luo uuden luonnoksen."
+ },
+ "🔗 Ändern …": {
+  "en": "🔗 Change …",
+  "fi": "🔗 Muuta …"
+ },
+ "🔗 Fall verknüpfen …": {
+  "en": "🔗 Link a case …",
+  "fi": "🔗 Linkitä tapaus …"
+ },
+ "Den verknüpften Fall gibt es nicht mehr.": {
+  "en": "The linked case no longer exists.",
+  "fi": "Linkitettyä tapausta ei enää ole."
+ },
+ "Zum Fall gehören noch {} andere Punkte. Er ändert sich erst, wenn alle passen.": {
+  "en": "{} other points belong to the case. It only changes once all of them pass.",
+  "fi": "Tapaukseen kuuluu vielä {} muuta kohtaa. Se muuttuu vasta, kun kaikki ovat kunnossa."
+ },
+ "Zum Fall gehört noch 1 anderer Punkt. Er ändert sich erst, wenn alle passen.": {
+  "en": "1 other point belongs to the case. It only changes once all of them pass.",
+  "fi": "Tapaukseen kuuluu vielä 1 muu kohta. Se muuttuu vasta, kun kaikki ovat kunnossa."
+ },
+ "Der Nachtest steht schon im Fall.": {
+  "en": "The retest is already in the case.",
+  "fi": "Uusintatesti on jo tapauksessa."
+ },
+ "Der Fall ist jetzt „{}“.": {
+  "en": "The case is now “{}”.",
+  "fi": "Tapauksen tila on nyt ”{}”."
+ },
+ "Der Status des Falls bleibt „{}“.": {
+  "en": "The status of the case stays “{}”.",
+  "fi": "Tapauksen tila säilyy: ”{}”."
+ },
+ "Der Nachtrag liegt bereit und ist noch nicht gesendet.": {
+  "en": "The reply is ready and has not been sent yet.",
+  "fi": "Vastaus on valmiina, mutta sitä ei ole vielä lähetetty."
+ },
+ "Das Ergebnis kommt in den verknüpften Fall, es entsteht kein neuer Entwurf.": {
+  "en": "The result goes into the linked case, no new draft is created.",
+  "fi": "Tulos kirjataan linkitettyyn tapaukseen, uutta luonnosta ei synny."
+ },
+ "{} genannte Fälle gibt es hier nicht.": {
+  "en": "{} of the named cases do not exist here.",
+  "fi": "{} nimetyistä tapauksista ei ole täällä."
+ },
+ "1 genannten Fall gibt es hier nicht.": {
+  "en": "1 of the named cases does not exist here.",
+  "fi": "1 nimetyistä tapauksista ei ole täällä."
+ },
+ "Fall verknüpfen": {
+  "en": "Link a case",
+  "fi": "Linkitä tapaus"
+ },
+ "Passt der Punkt, bekommt der Fall einen Nachtest mit „behoben“. Sonst öffnet sich „Nachgetestet“, statt eines neuen Entwurfs.": {
+  "en": "If the point passes, the case gets a retest with “fixed”. Otherwise “Retested” opens instead of a new draft.",
+  "fi": "Jos kohta on kunnossa, tapaus saa uusintatestin ”korjattu”. Muuten avautuu ”Testattu uudelleen” uuden luonnoksen sijaan."
+ },
+ "Verknüpfen": {
+  "en": "Link",
+  "fi": "Linkitä"
+ },
+ "Verknüpfung lösen": {
+  "en": "Remove link",
+  "fi": "Poista linkki"
+ },
+ "wartet auf Urteil": {
+  "en": "waiting for a verdict",
+  "fi": "odottaa arviota"
+ },
+ "Urteil": {
+  "en": "Verdict",
+  "fi": "Arvio"
+ },
+ "Die lokale KI ist fertig, und kein Verdachtsfall wartet auf ein Urteil.": {
+  "en": "The local AI is done, and no suspicion is waiting for a verdict.",
+  "fi": "Paikallinen tekoäly on valmis, eikä mikään epäily odota arviota."
+ },
+ "Die lokale KI ist fertig. Für den einen Verdachtsfall: markieren und „☁ Von Claude gegenprüfen“ oder „✎ Urteil eintragen …“.": {
+  "en": "The local AI is done. For the one suspicion: select it and use “☁ Let Claude double-check” or “✎ Enter verdict …”.",
+  "fi": "Paikallinen tekoäly on valmis. Yksi epäily: valitse se ja käytä ”☁ Anna Clauden tarkistaa” tai ”✎ Kirjaa arvio …”."
+ },
+ "Die lokale KI ist fertig. Für die {} Verdachtsfälle: markieren und „☁ Von Claude gegenprüfen“ oder „✎ Urteil eintragen …“.": {
+  "en": "The local AI is done. For the {} suspicions: select them and use “☁ Let Claude double-check” or “✎ Enter verdict …”.",
+  "fi": "Paikallinen tekoäly on valmis. {} epäilyä: valitse ne ja käytä ”☁ Anna Clauden tarkistaa” tai ”✎ Kirjaa arvio …”."
+ },
+ "1 Verdachtsfall wartet auf ein Urteil": {
+  "en": "1 suspicion is waiting for a verdict",
+  "fi": "1 epäily odottaa arviota"
+ },
+ "{} Verdachtsfälle warten auf ein Urteil": {
+  "en": "{} suspicions are waiting for a verdict",
+  "fi": "{} epäilyä odottaa arviota"
+ },
+ "✕ Alle zeigen": {
+  "en": "✕ Show all",
+  "fi": "✕ Näytä kaikki"
+ },
+ "ohne Urteil": {
+  "en": "no verdict",
+  "fi": "ei arviota"
+ },
+ "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt.": {
+  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted.",
+  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetuista löydöistä vahvistettu, {} kumottu."
+ },
+ "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt, {} unklar.": {
+  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted, {} unclear.",
+  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetuista löydöistä vahvistettu, {} kumottu, {} epäselvää."
+ },
+ "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt.": {
+  "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted.",
+  "fi": "Ilman tekoälyä löydetyt epäilyt: {}/{} tarkistetuista löydöistä vahvistettu, {} kumottu."
+ },
+ "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt, {} unklar.": {
+  "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted, {} unclear.",
+  "fi": "Ilman tekoälyä löydetyt epäilyt: {}/{} tarkistetuista löydöistä vahvistettu, {} kumottu, {} epäselvää."
+ },
+ "Ursachen": {
+  "en": "Causes",
+  "fi": "Syyt"
+ },
+ "Einträge": {
+  "en": "Entries",
+  "fi": "Merkinnät"
+ },
+ "Vielleicht schon in": {
+  "en": "Maybe already in",
+  "fi": "Ehkä jo tapauksessa"
+ },
+ "1 Fund kommt vielleicht schon in einem anderen Fall vor und ist nicht vorgewählt.": {
+  "en": "1 finding may already be in another case and is not preselected.",
+  "fi": "1 löytö on ehkä jo toisessa tapauksessa, eikä sitä ole valittu valmiiksi."
+ },
+ "{} Funde kommen vielleicht schon in anderen Fällen vor und sind nicht vorgewählt.": {
+  "en": "{} findings may already be in other cases and are not preselected.",
+  "fi": "{} löytöä on ehkä jo muissa tapauksissa, eikä niitä ole valittu valmiiksi."
+ },
+ "Vielleicht schon in „{}“ enthalten.": {
+  "en": "Maybe already in “{}”.",
+  "fi": "Ehkä jo tapauksessa ”{}”."
+ },
+ "Für Funde, die außerhalb von MIDAS geprüft wurden, und für sichere, die kein Fehler sind": {
+  "en": "For findings that were checked outside MIDAS, and for certain ones that are not a bug",
+  "fi": "Löydöille, jotka on tarkistettu MIDASin ulkopuolella, ja varmoille, jotka eivät ole vikoja"
+ },
+ "kein Fehler": {
+  "en": "not a bug",
+  "fi": "ei vika"
+ },
+ "doch ein Fehler": {
+  "en": "a bug after all",
+  "fi": "sittenkin vika"
+ },
+ "Kein Fehler. Stimmt das nicht, zuerst das Urteil ändern.": {
+  "en": "Not a bug. If that is wrong, change the verdict first.",
+  "fi": "Ei vika. Jos se ei pidä paikkaansa, muuta ensin arvio."
+ },
+ "Tester": {
+  "en": "Tester",
+  "fi": "Testaaja"
+ },
+ "Passt nicht zur Klasse": {
+  "en": "Does not fit the class",
+  "fi": "Ei sovi luokkaan"
+ },
+ "{} wird als {} angelegt, die Eigenschaft ist aber nur für {}": {
+  "en": "{} is created as {}, but the trait is only for {}",
+  "fi": "{} luodaan luokkaan {}, mutta ominaisuus on vain ryhmälle: {}"
+ },
+ "{} wird hier vergeben, ist aber nirgends definiert": {
+  "en": "{} is given here but not defined anywhere",
+  "fi": "{} annetaan tässä, mutta sitä ei ole määritelty missään"
+ },
+ "{} wird hier vergeben, ist aber nirgends definiert. Die Datei stammt aus dem Grundspiel, vielleicht wird die Stelle nie erreicht": {
+  "en": "{} is given here but not defined anywhere. The file comes from the base game, maybe this place is never reached",
+  "fi": "{} annetaan tässä, mutta sitä ei ole määritelty missään. Tiedosto on peräisin peruspelistä, ehkä tähän kohtaan ei koskaan päästä"
+ },
+ "Kommandant": {
+  "en": "commander",
+  "fi": "komentaja"
+ },
+ "Beamter": {
+  "en": "official",
+  "fi": "virkamies"
+ },
+ "Forscher": {
+  "en": "scientist",
+  "fi": "tutkija"
+ },
+ "legendärer Anführer": {
+  "en": "legendary leader",
+  "fi": "legendaarinen johtaja"
+ },
+ "Kommandanten": {
+  "en": "commanders",
+  "fi": "komentajat"
+ },
+ "Beamte": {
+  "en": "officials",
+  "fi": "virkamiehet"
+ },
+ "legendäre Anführer": {
+  "en": "legendary leaders",
+  "fi": "legendaariset johtajat"
+ },
+ "Die Stufe davor ({}) gilt auch für {}, diese nicht mehr. Sie bleiben dort stehen": {
+  "en": "The tier before ({}) is also for {}, this one is not. They get stuck there",
+  "fi": "Edellinen taso ({}) on myös ryhmälle {}, tämä ei. He jäävät siihen"
+ },
+ "Gilt laut leader_class auch für {}, ihre Bedingung schließt sie aber immer aus": {
+  "en": "leader_class also allows {}, but its conditions always exclude them",
+  "fi": "leader_class sallii myös ryhmän {}, mutta ehdot sulkevat sen aina pois"
+ },
+ "Nützt {} nichts: Alles daran wirkt nur in Flotten oder Armeen, die sie nicht führen": {
+  "en": "Of no use to {}: everything about it only works in fleets or armies they do not lead",
+  "fi": "Ei hyödytä ryhmää {}: kaikki siinä vaikuttaa vain laivastoissa tai armeijoissa, joita he eivät johda"
+ },
+ "Das Symbol zeigt {}, sie gilt aber nur für {}": {
+  "en": "The icon shows {}, but it is only for {}",
+  "fi": "Kuvake näyttää {}, mutta se on vain ryhmälle {}"
+ },
+ "Wird hier vergeben, wo nur {} gemeint sind, gilt aber nur für {}": {
+  "en": "Is given here where only {} are meant, but it is only for {}",
+  "fi": "Annetaan tässä, missä tarkoitetaan vain ryhmää {}, mutta se on vain ryhmälle {}"
+ },
+ "Gestaltbewusstsein": {
+  "en": "Gestalt consciousness",
+  "fi": "Kollektiivitietoisuus"
+ },
+ "{}, {} im Rat: Für die KI hat keine passende Unterklasse ein Gewicht über 0. Vielleicht bekommen sie auf Stufe 4 keine.": {
+  "en": "{}, {} on the council: for the AI no fitting subclass has a weight above 0. Maybe they get none at level 4.",
+  "fi": "{}, {} neuvostossa: tekoälylle millään sopivalla alaluokalla ei ole painoa yli 0. Ehkä he eivät saa tasolla 4 mitään."
+ },
+ "{}, {} ohne Sitz im Rat: Für die KI hat keine passende Unterklasse ein Gewicht über 0. Vielleicht bekommen sie auf Stufe 4 keine.": {
+  "en": "{}, {} without a council seat: for the AI no fitting subclass has a weight above 0. Maybe they get none at level 4.",
+  "fi": "{}, {} ilman neuvostopaikkaa: tekoälylle millään sopivalla alaluokalla ei ole painoa yli 0. Ehkä he eivät saa tasolla 4 mitään."
+ },
+ "Wie viele Ratsmitglieder ab Stufe 4 haben keine Unterklasse? Nur lesen": {
+  "en": "How many council members from level 4 have no subclass? Read only",
+  "fi": "Kuinka monella neuvoston jäsenellä tasosta 4 alkaen ei ole alaluokkaa? Vain luku"
+ },
+ "Rat im Spielstand …": {
+  "en": "Council in a save game …",
+  "fi": "Neuvosto tallennuksessa …"
+ },
+ "Rat im Spielstand": {
+  "en": "Council in a save game",
+  "fi": "Neuvosto tallennuksessa"
+ },
+ "In diesem Spielstand steht kein Rat.": {
+  "en": "There is no council in this save game.",
+  "fi": "Tässä tallennuksessa ei ole neuvostoa."
+ },
+ "Der Spielstand lässt sich nicht lesen.": {
+  "en": "The save game cannot be read.",
+  "fi": "Tallennusta ei voi lukea."
+ },
+ "▶ Zählen": {
+  "en": "▶ Count",
+  "fi": "▶ Laske"
+ },
+ "Lese den Spielstand …": {
+  "en": "Reading the save game …",
+  "fi": "Luetaan tallennusta …"
+ },
+ "Im Rat ab Stufe 4": {
+  "en": "Council from level 4",
+  "fi": "Neuvostossa tasosta 4"
+ },
+ "ohne Unterklasse": {
+  "en": "no subclass",
+  "fi": "ilman alaluokkaa"
+ },
+ "Anteil": {
+  "en": "Share",
+  "fi": "Osuus"
+ },
+ "Klassen": {
+  "en": "Classes",
+  "fi": "Luokat"
+ },
+ "Spielstand:": {
+  "en": "Save game:",
+  "fi": "Tallennus:"
+ },
+ "Kein Spielstand passt zur installierten Fassung. Er muss mit dieser Mod gespeichert sein, seit du sie zuletzt aktualisiert hast.": {
+  "en": "No save game fits the installed version. It must have been saved with this mod since you last updated it.",
+  "fi": "Mikään tallennus ei sovi asennettuun versioon. Sen täytyy olla tallennettu tällä modilla viimeisimmän päivityksen jälkeen."
+ },
+ "{} von {} Ratsmitgliedern ab Stufe 4 haben keine Unterklasse, in {} von {} Reichen.": {
+  "en": "{} of {} council members from level 4 have no subclass, in {} of {} empires.",
+  "fi": "{}/{} neuvoston jäsenellä tasosta 4 alkaen ei ole alaluokkaa, {}/{} valtakunnassa."
+ },
+ "Kein Ratsmitglied hat schon Stufe 4.": {
+  "en": "No council member has reached level 4 yet.",
+  "fi": "Yksikään neuvoston jäsen ei ole vielä tasolla 4."
+ },
+ "Ab Stufe 4 müsste jeder Anführer eine Unterklasse haben. Hier steht, wie viele Ratsmitglieder eines Reichs keine haben. Die Zahl stimmt, ob es ein Fehler ist, entscheidet das Team.": {
+  "en": "From level 4 every leader should have a subclass. This shows how many council members of an empire have none. The number is right, whether it is a bug is for the team to decide.",
+  "fi": "Tasosta 4 alkaen jokaisella johtajalla pitäisi olla alaluokka. Tässä näkyy, kuinka monella valtakunnan neuvoston jäsenellä sitä ei ole. Luku pitää paikkansa, mutta tiimi päättää, onko se vika."
  }
 }

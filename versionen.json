@@ -1,5 +1,180 @@
 [
  {
+  "version": "1.168.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Sicherheit: Texte aus sehr vielen Anführungszeichen oder Leerzeichen halten das Werkzeug beim Übersetzen und beim Einlesen eines Testplans nicht mehr auf",
+   "Sicherheit: Steht in einem Fall ein Anhang auf einem fremden Rechner, sieht das Werkzeug dort gar nicht erst nach"
+  ],
+  "en": [
+   "Security: texts made of very many quotation marks or spaces no longer hold up the tool when translating or reading a test plan",
+   "Security: if a case names an attachment on a foreign computer, the tool does not even look there"
+  ],
+  "fi": [
+   "Turvallisuus: tekstit, joissa on hyvin paljon lainausmerkkejä tai välilyöntejä, eivät enää jumita työkalua käännettäessä tai testisuunnitelmaa luettaessa",
+   "Turvallisuus: jos tapauksessa on liite vieraalla tietokoneella, työkalu ei edes katso sinne"
+  ]
+ },
+ {
+  "version": "1.168.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS meldet als Verdacht, wenn für eine Klasse, eine Reichsart und den Sitz im Rat keine Unterklasse übrig bleibt, die die KI wählen würde",
+   "Neu in MIDAS bei den Anführereigenschaften: „Rat im Spielstand …“ zählt je Reich die Ratsmitglieder ab Stufe 4 ohne Unterklasse. Nur lesen, und nur in Spielständen, die zur installierten Fassung passen"
+  ],
+  "en": [
+   "MIDAS reports as a suspicion if, for a class, a kind of empire and a council seat, no subclass is left that the AI would choose",
+   "New in MIDAS for leader traits: “Council in a save game …” counts, for each empire, the council members from level 4 without a subclass. Read only, and only in save games that fit the installed version"
+  ],
+  "fi": [
+   "MIDAS ilmoittaa epäilynä, jos tietylle luokalle, valtakuntatyypille ja neuvostopaikalle ei jää alaluokkaa, jonka tekoäly valitsisi",
+   "Uutta MIDASissa johtajien ominaisuuksissa: ”Neuvosto tallennuksessa …” laskee valtakunnittain neuvoston jäsenet, joilla ei tasosta 4 alkaen ole alaluokkaa. Vain luku, ja vain tallennuksista, jotka sopivat asennettuun versioon"
+  ]
+ },
+ {
+  "version": "1.167.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS sucht bei den Anführereigenschaften nach fünf weiteren Widersprüchen, alle nur als Verdacht: höhere Stufe für weniger Klassen, Bedingung schließt eine erlaubte Klasse aus, Vergabe nach einem Klassenwechsel, Wirkung ohne Nutzen für eine Klasse, Symbol der falschen Klasse",
+   "Was im Grundspiel genauso ist, wird nicht gemeldet. Kampfwerte beim Forscher auch nicht, die sind gewollt"
+  ],
+  "en": [
+   "MIDAS looks for five more contradictions in leader traits, all of them only as suspicions: a higher tier for fewer classes, conditions that exclude an allowed class, traits given after a change of class, effects that are of no use to a class, and the icon of the wrong class",
+   "What is the same in the base game is not reported. Combat values on scientists are not reported either, they are intended"
+  ],
+  "fi": [
+   "MIDAS etsii johtajien ominaisuuksista viittä uutta ristiriitaa, kaikki vain epäilyinä: korkeampi taso harvemmille luokille, ehto joka sulkee pois sallitun luokan, ominaisuus luokan vaihdon jälkeen, vaikutus josta luokka ei hyödy, ja väärän luokan kuvake",
+   "Sitä, mikä on samoin peruspelissä, ei ilmoiteta. Ei myöskään tutkijoiden taisteluarvoja, ne ovat tarkoituksellisia"
+  ]
+ },
+ {
+  "version": "1.166.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS prüft jetzt auch, ob es logisch ist: Bekommt ein Anführer beim Anlegen eine Eigenschaft, die seine Klasse gar nicht haben darf? Eine Zeile je Eigenschaft und Klasse, mit allen Stellen",
+   "Und: Wird eine Eigenschaft vergeben, die nirgends definiert ist? Auskommentiertes und von der Mod ersetzte Dateien werden dabei beachtet"
+  ],
+  "en": [
+   "MIDAS now also checks whether it makes sense: is a leader created with a trait their class may not have? One row per trait and class, with all places",
+   "And: is a trait given that is not defined anywhere? Commented-out lines and files replaced by the mod are taken into account"
+  ],
+  "fi": [
+   "MIDAS tarkistaa nyt myös, onko siinä järkeä: luodaanko johtaja ominaisuudella, jota hänen luokkansa ei saa omata? Yksi rivi ominaisuutta ja luokkaa kohti, kaikki paikat mukana",
+   "Lisäksi: annetaanko ominaisuus, jota ei ole määritelty missään? Kommentoidut rivit ja modin korvaamat tiedostot otetaan huomioon"
+  ]
+ },
+ {
+  "version": "1.165.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS erkennt beim Vorschlagen von Sammelfällen, wenn ein vorhandener Fall denselben Eintrag schon nennt. Solche Funde sind nicht vorgewählt, ein Knopf öffnet den Fall",
+   "Auch ein sicherer Fund lässt sich als „kein Fehler“ ablegen („✎ Urteil eintragen …“). Er kommt erst wieder, wenn sich der Eintrag ändert",
+   "Titel und Tabelle sagen, was die Zahlen bedeuten: „7 Ursachen, 65 Einträge“"
+  ],
+  "en": [
+   "When suggesting collective cases, MIDAS notices if an existing case already names the same entry. Such findings are not preselected, a button opens the case",
+   "A certain finding can now be filed as “not a bug” too (“✎ Enter verdict …”). It only comes back when the entry changes",
+   "Title and table say what the numbers mean: “7 causes, 65 entries”"
+  ],
+  "fi": [
+   "Kootapauksia ehdottaessaan MIDAS huomaa, jos olemassa oleva tapaus mainitsee jo saman merkinnän. Tällaisia löytöjä ei valita valmiiksi, ja painike avaa tapauksen",
+   "Myös varman löydön voi merkitä arviolla ”ei vika” (”✎ Kirjaa arvio …”). Se palaa vasta, kun merkintä muuttuu",
+   "Otsikko ja taulukko kertovat, mitä luvut tarkoittavat: ”7 syytä, 65 merkintää”"
+  ]
+ },
+ {
+  "version": "1.164.1",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS: Die Spalte „Urteil“ (früher „Geprüft“) ist nie mehr leer: „sicher“, „bestätigt“, „widerlegt“, „unklar“ oder „wartet auf Urteil“, dahinter die Quelle. Auch Urteile von Entwicklern und aus Tests im Spiel stehen jetzt dort",
+   "Statt „noch ungeprüft“ steht da „7 Verdachtsfälle warten auf ein Urteil“. Ein Klick zeigt genau diese Zeilen",
+   "Hat die lokale KI nichts mehr zu tun, sagt MIDAS das und nennt den nächsten Schritt"
+  ],
+  "en": [
+   "MIDAS: the column “Verdict” (formerly “Checked”) is never empty any more: “certain”, “confirmed”, “refuted”, “unclear” or “waiting for a verdict”, followed by the source. Verdicts by developers and from tests in the game now appear there too",
+   "Instead of “not checked yet” it says “7 suspicions are waiting for a verdict”. A click shows exactly these rows",
+   "If the local AI has nothing left to do, MIDAS says so and names the next step"
+  ],
+  "fi": [
+   "MIDAS: sarake ”Arvio” (ennen ”Tarkistettu”) ei ole enää koskaan tyhjä: ”varma”, ”vahvistettu”, ”kumottu”, ”epäselvä” tai ”odottaa arviota”, perässä lähde. Myös kehittäjien arviot ja pelitestien tulokset näkyvät siinä nyt",
+   "”Vielä tarkistamatta” sijaan lukee ”7 epäilyä odottaa arviota”. Napsautus näyttää juuri nämä rivit",
+   "Jos paikallisella tekoälyllä ei ole enää tehtävää, MIDAS kertoo sen ja seuraavan vaiheen"
+  ]
+ },
+ {
+  "version": "1.164.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Testplan: Ein Punkt lässt sich mit einem gemeldeten Fall verknüpfen. „Ja, passt“ macht den Fall hellgrün und legt den Nachtrag bereit, „Nein, Fehler“ öffnet „Nachgetestet“, statt einen zweiten Fall anzulegen",
+   "Klingt ein Punkt nach einem schon gemeldeten Fall, fragt das Werkzeug vor dem neuen Entwurf. Änderst du die Antwort, bekommt der Fall seinen vorigen Status zurück",
+   "In Textlisten verknüpft die Zeile „Fall: 2026-12-25_232901“"
+  ],
+  "en": [
+   "Test plan: a point can be linked to a reported case. “Yes, fits” makes the case light green and prepares the reply, “No, bug” opens “Retested” instead of creating a second case",
+   "If a point sounds like a case you have already reported, the tool asks before creating a new draft. If you change the answer, the case gets its previous status back",
+   "In text lists the line “Fall: 2026-12-25_232901” (or “Case: …”) links the case"
+  ],
+  "fi": [
+   "Testisuunnitelma: kohdan voi linkittää ilmoitettuun tapaukseen. ”Kyllä, kunnossa” tekee tapauksesta vaaleanvihreän ja valmistelee vastauksen, ”Ei, vika” avaa ”Testattu uudelleen” toisen tapauksen luomisen sijaan",
+   "Jos kohta muistuttaa jo ilmoitettua tapausta, työkalu kysyy ennen uutta luonnosta. Jos muutat vastausta, tapaus saa aiemman tilansa takaisin",
+   "Tekstilistoissa rivi ”Fall: 2026-12-25_232901” (tai ”Case: …”) linkittää tapauksen"
+  ]
+ },
+ {
+  "version": "1.163.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu: „🔁 Nachgetestet …“ an jedem gemeldeten Fall. Karte und Ergebnis wählen, der englische Nachtrag setzt sich von selbst zusammen, ganz ohne KI. Auch mehrere Karten mit verschiedenem Ergebnis",
+   "Der Status ändert sich mit: „Tester sagt: behoben“, wenn alles weg ist, sonst wieder „bestätigt“. Vorher steht da, was passieren wird",
+   "Der Fall merkt sich alle Nachtests und zeigt, welche Karte mit dieser Beta noch fehlt. Die beiden Knöpfe „Antwort kopieren“ sind dafür weg"
+  ],
+  "en": [
+   "New: “🔁 Retested …” on every reported case. Choose map and result, the English reply is put together by itself, entirely without AI. Several maps with different results are possible",
+   "The status changes with it: “tester says fixed” if everything is gone, otherwise back to “confirmed”. You see beforehand what will happen",
+   "The case remembers all retests and shows which map is still missing with this beta. The two “copy reply” buttons are gone in return"
+  ],
+  "fi": [
+   "Uutta: ”🔁 Testattu uudelleen …” jokaisessa ilmoitetussa tapauksessa. Valitse kartta ja tulos, englanninkielinen vastaus syntyy itsestään, täysin ilman tekoälyä. Myös useita karttoja eri tuloksin",
+   "Tila muuttuu samalla: ”testaaja: korjattu”, jos kaikki on kunnossa, muuten takaisin tilaan ”vahvistettu”. Näet etukäteen, mitä tapahtuu",
+   "Tapaus muistaa kaikki uusintatestit ja näyttää, mikä kartta tällä betalla vielä puuttuu. Kaksi ”kopioi vastaus” -painiketta ovat poistuneet"
+  ]
+ },
+ {
+  "version": "1.162.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neuer Status „Tester sagt: behoben“ mit hellgrünem Schild: Du hast nachgetestet und der Fehler ist weg. „behoben“ bleibt für den Abschluss durch das Team",
+   "„✓ Behoben“ unter „Bitte nachtesten?“ setzt jetzt diesen Status. Ältere Fälle bleiben, wie sie sind"
+  ],
+  "en": [
+   "New status “tester says fixed” with a light green label: you have retested and the bug is gone. “fixed” stays for when the team closes it",
+   "“✓ Fixed” under “Please retest?” now sets this status. Older cases stay as they are"
+  ],
+  "fi": [
+   "Uusi tila ”testaaja: korjattu” vaaleanvihreällä merkillä: olet testannut uudelleen ja vika on poissa. ”korjattu” jää tiimin päätökselle",
+   "”✓ Korjattu” kohdassa ”Testaatko uudelleen?” asettaa nyt tämän tilan. Vanhat tapaukset säilyvät ennallaan"
+  ]
+ },
+ {
+  "version": "1.161.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu: „➕ Nachmeldung …“ an jedem gemeldeten Fall, im Bugreport und in „Meldungen“. Damit hältst du fest, was später dazukommt, und gibst es ans Forum oder als Kommentar ins Berichte-Repo weiter. Der Bericht selbst bleibt, wie er ist",
+   "Kopiert ist nicht gesendet: Erst mit dem Haken „steht im Forum“ gilt eine Nachmeldung als erledigt. In „Meldungen“ zeigt eine neue Spalte, was noch offen ist",
+   "Funde, die du aus MIDAS an einen gemeldeten Fall hängst, liegen jetzt als Nachmeldung am Fall und gehen nicht mehr verloren"
+  ],
+  "en": [
+   "New: “➕ Follow-up …” on every reported case, in the bug report and in “Messages”. Use it to record what comes up later and pass it on to the forum or as a comment to the report repo. The report itself stays as it is",
+   "Copied is not sent: a follow-up only counts as done once you tick “is in the forum”. A new column in “Messages” shows what is still open",
+   "Findings from MIDAS that you attach to a reported case are now kept with the case as a follow-up and no longer get lost"
+  ],
+  "fi": [
+   "Uutta: ”➕ Lisäilmoitus …” jokaisessa ilmoitetussa tapauksessa, vikaraportissa ja ”Viesteissä”. Sillä kirjaat myöhemmin ilmenneet asiat ja välität ne foorumille tai kommenttina raporttirepoon. Itse raportti säilyy ennallaan",
+   "Kopioitu ei ole lähetetty: lisäilmoitus on valmis vasta, kun merkitset ”on foorumilla”. Uusi sarake ”Viesteissä” näyttää, mikä on vielä avoinna",
+   "MIDAS-löydöt, jotka liität ilmoitettuun tapaukseen, säilyvät nyt tapauksessa lisäilmoituksena eivätkä enää katoa"
+  ]
+ },
+ {
   "version": "1.160.2",
   "datum": "27.12.2026",
   "de": [

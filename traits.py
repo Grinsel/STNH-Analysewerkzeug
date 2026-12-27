@@ -4,7 +4,7 @@ Bereich „Anführereigenschaften“ der Großprüfung (sweep.py): auflisten, oh
   collect   alle Eigenschaften für Anführer aus common/traits der Mod, höhere Stufen bei ihrer ersten
   sure      was sich ohne KI sicher sagen lässt: Texte, Wirkung, Grundgewicht
   tell      eine Eigenschaft als Text für die KI, more dazu: wo Events und Skriptwerte sie abfragen
-Was beim Stufenaufstieg zu wählen ist, prüft levelup.py.
+Was beim Stufenaufstieg zu wählen ist, prüft levelup.py. Wer eine Eigenschaft bekommt und ob er sie haben darf, prüft classfit.py.
 
 Höhere Stufen ohne eigenen Text sind kein Fehler: Das Spiel nimmt dort den Text der ersten Stufe.
 """
@@ -14,6 +14,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import classfit
 import levelup
 import sweepbase
 from sweepbase import acting, MAYBE, NUMBER, TEXT, Finding, Item, check_text, parse, said, short, values, variables
@@ -22,7 +23,7 @@ NAME, ENGLISH = "Anführereigenschaften", "Leader trait"
 FOLDER = "common/traits/"
 CLASSES = {"commander": "Kommandant", "official": "Beamter", "scientist": "Forscher", "legend": "legendär"}
 WIRKUNG, GEWICHT, DOPPELT, ERSETZT = "Keine Wirkung", "Grundgewicht", "Doppelter Wert", "Falsche Vorstufe"
-KINDS = (TEXT, WIRKUNG, GEWICHT, DOPPELT, ERSETZT, levelup.AUFSTIEG)
+KINDS = (TEXT, WIRKUNG, GEWICHT, DOPPELT, ERSETZT, classfit.KLASSE, classfit.FEHLT, levelup.AUFSTIEG)
 FAR = 3.0                                        # so viel mehr oder weniger als im Grundspiel gilt als starke Abweichung
 # Blöcke und Angaben, die im Spiel etwas bewirken. Wer nichts davon hat, zeigt höchstens Text an
 EFFECTS = re.compile(r"modifier$|^on_gained_effect$|^(?:immortal_leaders|ftl_inhibitor|can_retreat|assembly_score|fleet_specialization_tag)$")
@@ -84,6 +85,11 @@ class World(sweepbase.World):
     old: dict[str, Trait] = field(default_factory=dict)      # Eigenschaften des Grundspiels
     old_vars: dict[str, str] = field(default_factory=dict)
     used: dict[str, str] = field(default_factory=dict)       # Eigenschaft -> Stelle, die sie außerhalb von common/traits nennt
+    given: list = field(default_factory=list)                # classfit.Given: wo die Mod eine Eigenschaft vergibt
+    every: dict[str, Trait] = field(default_factory=dict)    # auch die, die nur im Grundspiel stehen
+    known: set[str] = field(default_factory=set)             # alle definierten Eigenschaften, auch von Spezies
+    later: list = field(default_factory=list)                # classfit.later: add_trait, wo die Klasse schon feststeht
+    copied: set[str] = field(default_factory=set)            # Dateien, die es unter demselben Namen auch im Grundspiel gibt
     acted: dict[str, list[tuple[str, int]]] = field(default_factory=dict)      # Eigenschaft -> Stellen in Events, Skripteffekten und Skriptwerten, die etwas von ihr abhängig machen
 
     @property
@@ -114,6 +120,9 @@ def build(ix, index, game_root: Path) -> World:
                 w.used.setdefault(key, f"{rel}:{no}")
                 if rel.startswith(ACTS):
                     w.acted.setdefault(key, []).append((rel, no))
+    w.given, w.every, w.known = classfit.given(mod), collect(ix.lines), classfit.defined(ix.lines)
+    w.later = classfit.later(mod)
+    w.copied = classfit.copied({g.file for g in w.given}, game_root)
     gone = _off(w)
     w.items = {k: t for k, t in w.items.items() if k not in gone}
     w.skipped = len(gone)
@@ -239,7 +248,9 @@ def sure(w: World) -> list[Finding]:
             n, o = f"{now:g}", f"{was:g}"
             named = f" ({said} statt {was_said})" if said != n or was_said != o else ""
             out.append(Finding(GEWICHT, t.key, f"gewicht {said} {was_said} {n} {o}", f"Grundgewicht {n}, im Grundspiel {o}{named}", f"base weight is {n}, {o} in the base game" + (f" (`{said}` instead of `{was_said}`)" if named else "")))
-    out += levelup.sure(w.traits, w.lines, lambda t: weight(t, w.vars)[1], w.old)
+    out += classfit.sure(w, w.every, w.given, w.known, w.copied)
+    out += classfit.doubt(w, w.every, w.old, w.later)
+    out += levelup.sure(w.traits, w.lines, lambda t: weight(t, w.vars)[1], w.old, w.vars, w.old_vars)
     return out
 
 

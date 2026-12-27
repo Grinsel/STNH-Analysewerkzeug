@@ -34,7 +34,7 @@ UNCLEAR = "unklar, bitte lesen"                  # nur als Vorschlag, kein Urtei
 NOW, DRAFT = "heutige Regeln", "Entwurf"
 MOST = 3                                         # so viele Regeln je Entwurf
 BY_CLAUDE, BY_DEV, BY_YOU = "Claude", "Entwickler", "du"
-SETTLED = ("bestätigt", "angenommen", "in Entwicklung behoben", cs.RETEST, "behoben")
+SETTLED = ("bestätigt", "angenommen", "in Entwicklung behoben", cs.RETEST, cs.TESTED, "behoben")
 FILE = re.compile(r"[\w\-]+\.(?:txt|gui|gfx|yml|asset)\b", re.I)
 WORD = re.compile(r"\b[A-Za-z][A-Za-z0-9]*(?:[_.][A-Za-z0-9]+)+\b")
 STEP = re.compile(r"^## [\d\- :]+ – KI (?:Analyse|Überarbeitung) \(lokal\)\n(.*?)(?=^## |\Z)", re.M | re.S)

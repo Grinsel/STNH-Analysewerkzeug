@@ -258,6 +258,16 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G179 | MIDAS: weniger falsche Alarme, mehr sichere Funde | 1.160.0 |
 | G180 | „Problem melden“: weitere Schlüssel erkennen | 1.160.1 |
 | G182 | Sicherheit geprüft, Blick auf Runde 26 | 1.160.2 |
+| G187 | „➕ Nachmeldung …“ an gemeldeten Fällen: Text, Stelle, Bild, Spielstand, englische Vorschau, kopieren oder als Kommentar ins Berichte-Repo, mit Vermerk je Ort. Spalte und Filter in „Meldungen“, auch für das Anhängen aus MIDAS | 1.161.0 |
+| G184 | Status „Tester sagt: behoben“ mit hellgrünem Schild, in Auswahl, Filter, Abgleich, Entwickler-Verlauf, Urteilen und Regeln | 1.162.0 |
+| G185 | „🔁 Nachgetestet …“: Beta, Karten mit Ergebnis, fester englischer Nachtrag ohne KI, Status zieht mit, Liste der Nachtests am Fall und in der Anfrage an die KI | 1.163.0 |
+| G186 | Testplan und Fall koppeln: Punkt mit gemeldetem Fall verknüpfen, „passt“ und „Fehler“ werden zum Nachtest, Status kommt bei geänderter Antwort zurück | 1.164.0 |
+| G188 | MIDAS: Spalte „Urteil“ ohne leere Zellen, mit Quelle und Buch, „… warten auf ein Urteil“ als Klick, Meldung, wenn die lokale KI nichts zu tun hat | 1.164.1 |
+| G190 | MIDAS: Vorschläge erkennen, was ein anderer Fall schon nennt, sichere Funde als „kein Fehler“ ablegen, Zahlen im Titel beschriftet | 1.165.0 |
+| G189 (R1, R2) | MIDAS: „Passt nicht zur Klasse“ (create_leader gegen leader_class) und vergebene, aber nicht definierte Eigenschaften | 1.166.0 |
+| G189 (R3–R7) | MIDAS: fünf weitere Verdachtsregeln zu Klassen, Stufen, Bedingungen, Wirkung und Symbol der Anführereigenschaften | 1.167.0 |
+| G189 (R8, R9) | MIDAS: keine wählbare Unterklasse je Klasse, Reichsart und Ratssitz, dazu „Rat im Spielstand …“ zum Zählen je Reich | 1.168.0 |
+| G191 | Sicherheit, Blick auf Runde 27: Statuszeilen, Kennungen aus Textlisten, Anhänge aus Falldateien, lange Texte | 1.168.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

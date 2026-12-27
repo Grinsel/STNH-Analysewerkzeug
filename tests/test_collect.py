@@ -8,6 +8,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import cases  # noqa: E402
 import collect  # noqa: E402
+import followup  # noqa: E402
 import report as rp  # noqa: E402
 import sweep  # noqa: E402
 import textrefs  # noqa: E402
@@ -27,11 +28,12 @@ FOUND = [group("TITEL", "desc_a"), group("Energie", "mod_b", "mod_c")]
 class Rules(unittest.TestCase):
     def test_one_case_one_line_per_finding(self):
         d = collect.draft(textrefs, FOUND, "", "aaaa1111", "beta", "sweep")
-        self.assertEqual(d["title"], "Verweise in Texten: Auf Deutsch falsch, 3 Funde")
+        self.assertEqual(d["title"], "Verweise in Texten: Auf Deutsch falsch, 2 Ursachen, 3 Einträge")
         self.assertEqual(sum(x.startswith("- ") for x in d["desc"].split("\n")), 3)
         problem = d["bugreport"]["txt"]["problem"]
         self.assertEqual((problem.count("\n- "), "a/b_l_german.yml:2" in problem), (3, True))
-        self.assertEqual(d["bugreport"]["vars"]["title_en"], "Text reference: wrong in German, 3 findings")
+        self.assertEqual(d["bugreport"]["vars"]["title_en"], "Text reference: wrong in German, 2 causes, 3 entries")
+        self.assertEqual(collect.titles(textrefs, [group("X", "a"), group("Y", "b")])[0], "Verweise in Texten: Auf Deutsch falsch, 2 Funde")      # je Ursache ein Eintrag: eine Zahl genügt
         self.assertEqual(rp.german_left(problem), [])
 
     def test_a_suspicion_stays_one(self):
@@ -59,7 +61,7 @@ class Rules(unittest.TestCase):
         self.assertTrue(collect._named("`mod_b`. Ende mod_b.", "mod_b"))
 
     def test_long_addition_is_split_for_discord(self):
-        parts = collect.addendum(textrefs, [group("X", *(f"schluessel_nummer_{n}" for n in range(80)))])
+        parts = rp.split_message(collect.addendum(textrefs, [group("X", *(f"schluessel_nummer_{n}" for n in range(80)))]))
         self.assertGreater(len(parts), 1)
         self.assertTrue(all(rp.msg_len(p) <= 2000 for p in parts))
         self.assertEqual(sum(p.count("- `") for p in parts), 80)
@@ -107,10 +109,12 @@ class InTheTool(AppCase):
         w.show()
         self.assertIn("schon gemeldet", w.lbl.cget("text"))
         w.btn.invoke()
-        a, = [x for x in self.app.winfo_children() if isinstance(x, collect.Addendum)]
+        a, = [x for x in self.app.winfo_children() if isinstance(x, followup.Window)]
         a.btns[0].invoke()
         self.assertIn("More of the same", self.app.clipboard_get())
-        a.destroy()
+        x, = json.loads((self.app.CASES / "2026-12-01_100000.json").read_text(encoding="utf-8"))["adds"]
+        self.assertEqual((x["by"], x["forum"]), (followup.MIDAS, False))
+        a.close()
         w = collect.Window(self.app, self.app, textrefs, FOUND)
         w.cmb.current(0)
         w.var_new.set(False)

@@ -36,7 +36,7 @@ Gibt es den Namen schon in `faelle` oder in `faelle/_archiv`, zähle die Sekunde
 | `bugreport.edition` | nein | `beta` oder `public`, leer = weiß ich nicht |
 | `bugreport.txt.problem` | nein | das Problem für den Bericht. Leer lassen ist in Ordnung, das Werkzeug füllt es aus der Beschreibung |
 
-Alle anderen Felder weglassen, das Werkzeug ergänzt sie. **`status` kennt noch mehr Werte** (bereit, gemeldet, bestätigt, angenommen, in Entwicklung behoben, bitte nachtesten, so gewollt, Bedienfehler, behoben, abgelehnt). Du brauchst sie nur, um vorhandene Fälle zu verstehen.
+Alle anderen Felder weglassen, das Werkzeug ergänzt sie. **`status` kennt noch mehr Werte** (bereit, gemeldet, bestätigt, angenommen, in Entwicklung behoben, bitte nachtesten, Tester sagt: behoben, so gewollt, Bedienfehler, behoben, abgelehnt). Du brauchst sie nur, um vorhandene Fälle zu verstehen.
 
 ## Beispiel
 
