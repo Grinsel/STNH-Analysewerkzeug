@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.157.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.157.1 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -507,7 +507,7 @@ Läuft das Werkzeug beim Spielen nebenher, zeigt es nach dem Beenden von Stellar
 
 **📐 Regeln messen …** (oben im Fenster „Benchmarks“) zeigt, ob eine neue Regel in `regeln.md` der lokalen KI wirklich hilft:
 
-1. **Woran die lokale KI scheitert:** alle Fälle, zu denen es eine Antwort der lokalen KI und eine geklärte Ursache gibt, beides nebeneinander. Geklärt ist sie von Claude, vom Entwickler (Verlauf) oder durch den Status ab „bestätigt“. Du wählst **richtig**, **teilweise** oder **falsch**, das Werkzeug schlägt nur etwas vor.
+1. **Woran die lokale KI scheitert:** alle Fälle, zu denen es eine Antwort der lokalen KI und eine geklärte Ursache gibt, beides nebeneinander. Geklärt ist sie von Claude, vom Entwickler (Verlauf) oder durch den Status ab „bestätigt“. Du wählst **richtig**, **teilweise** oder **falsch**, das Werkzeug schlägt nur etwas vor. Bei wenig Übereinstimmung steht dort „unklar, bitte lesen“: Dieselbe Ursache lässt sich mit anderen Namen beschreiben.
 2. **☁ Regelentwurf aus markierten Fehlgriffen** fragt Claude nach höchstens drei allgemeinen Regeln. Nennt ein Entwurf etwas aus einem Fall, steht eine Warnung dabei. Du kannst ihn ändern oder selbst Regeln schreiben.
 3. **▶ Vergleichen** lässt dasselbe Modell dieselben Fälle zweimal lösen, mit den Regeln von heute und mit dem Entwurf. Fälle, aus denen die Regel stammt, zählen getrennt: Bei ihnen sieht jede Regel gut aus.
 

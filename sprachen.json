@@ -8523,10 +8523,6 @@
   "en": "Draft and comparison",
   "fi": "Luonnos ja vertailu"
  },
- "Fälle, zu denen es eine Antwort der lokalen KI und eine geklärte Ursache gibt. Der Vorschlag vergleicht nur, ob dieselben Schlüssel und Dateien vorkommen. Entscheiden musst du.": {
-  "en": "Cases with an answer from the local AI and a settled cause. The suggestion only compares whether the same keys and files appear. You decide.",
-  "fi": "Tapaukset, joissa on paikallisen tekoälyn vastaus ja selvitetty syy. Ehdotus vertaa vain, esiintyvätkö samat avaimet ja tiedostot. Sinä päätät."
- },
  "Die Antwort war:": {
   "en": "The answer was:",
   "fi": "Vastaus oli:"
@@ -11210,5 +11206,17 @@
  "„Hoher Kontrast“ ist Weiß auf Schwarz, für schwache Augen oder grelles Licht.": {
   "en": "“High contrast” is white on black, for weak eyes or bright light.",
   "fi": "”Suuri kontrasti” on valkoista mustalla, heikoille silmille tai kirkkaaseen valoon."
+ },
+ "1. Einen Fall anklicken und unten beide Texte lesen: Hat die lokale KI dasselbe gemeint?\n2. „richtig“, „teilweise“ oder „falsch“ wählen. Der Vorschlag vergleicht nur Schlüssel und Dateien und kann danebenliegen.\n3. Einige Fehlgriffe markieren und „Regelentwurf“ wählen. Der Reiter „Entwurf und Vergleich“ zeigt dann, ob die Regel hilft.": {
+  "en": "1. Click a case and read both texts below: did the local AI mean the same?\n2. Choose “correct”, “partly” or “wrong”. The proposal only compares keys and files and can be off.\n3. Select some misses and choose “Draft rule”. The tab “Draft and comparison” then shows whether the rule helps.",
+  "fi": "1. Napsauta tapausta ja lue alla molemmat tekstit: tarkoittiko paikallinen tekoäly samaa?\n2. Valitse ”oikein”, ”osittain” tai ”väärin”. Ehdotus vertaa vain avaimia ja tiedostoja ja voi olla pielessä.\n3. Merkitse muutama huti ja valitse ”Sääntöluonnos”. Välilehti ”Luonnos ja vertailu” näyttää sitten, auttaako sääntö."
+ },
+ "Hier kann nichts kaputtgehen: Deine Fälle und regeln.md bleiben, wie sie sind.": {
+  "en": "Nothing can break here: your cases and regeln.md stay as they are.",
+  "fi": "Täällä mikään ei voi mennä rikki: tapauksesi ja regeln.md pysyvät ennallaan."
+ },
+ "unklar, bitte lesen": {
+  "en": "unclear, please read",
+  "fi": "epäselvä, lue itse"
  }
 }

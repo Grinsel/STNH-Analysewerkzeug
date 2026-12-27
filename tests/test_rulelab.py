@@ -36,7 +36,7 @@ def run(folder, name, verdicts, pair="p", **more):
 class Rules(unittest.TestCase):
     def test_who_settled_it(self):
         s = rl.solved(case(), "c1")
-        self.assertEqual((s.by, s.model, s.proposal, s.local), (rl.BY_CLAUDE, "m:1", "falsch", "Der Text TH_other ist nicht übersetzt."))
+        self.assertEqual((s.by, s.model, s.proposal, s.local), (rl.BY_CLAUDE, "m:1", rl.UNCLEAR, "Der Text TH_other ist nicht übersetzt."))
         self.assertEqual(rl.solved(case(GOOD), "c1").proposal, "richtig")
         self.assertEqual(rl.solved(case("### Belege fehlen\n- Datei"), "c1").proposal, "falsch")
         s = rl.solved(case(result="belegt", status="gemeldet", dialog=[{"q": "ok", "art": "fix"}]), "c1")
@@ -122,8 +122,9 @@ class InTheTool(AppCase):
 
     def test_from_miss_to_comparison(self):
         app, w = self.app, self.win
-        self.assertEqual({w.tree.set(i, "hint") for i in w.tree.get_children()}, {"falsch", "richtig"})
+        self.assertEqual({w.tree.set(i, "hint") for i in w.tree.get_children()}, {rl.UNCLEAR, "richtig"})
         self.assertEqual(str(w.btn_draft.cget("state")), "disabled")
+        cases = {f.name: f.read_bytes() for f in app.CASES.glob("*.json")}
         w.tree.selection_set("2026-12-01_100000")
         app.update()
         w.judge("falsch")
@@ -137,6 +138,7 @@ class InTheTool(AppCase):
             w.ask()
         self.assertEqual((asked[0][0], asked[0][2]), ("claude", {"apart": True}))
         self.assertIn("Erst die Bedingungen lesen.", w.text())
+        self.assertEqual({f.name: f.read_bytes() for f in app.CASES.glob("*.json")}, cases)      # so steht es oben im Fenster
         app.cmb_model.configure(values=["m:1"])
         app.cmb_model.set("m:1")
         started = []

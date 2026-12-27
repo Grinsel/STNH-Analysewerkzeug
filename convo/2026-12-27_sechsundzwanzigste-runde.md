@@ -1,7 +1,7 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel)
-Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173)
+Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173) 1.157.1 (G177)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -198,3 +198,8 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Nachgerechnet** für Rot- und Grünblinde, in allen acht Designs, als Test: Der Abstand zwischen gut und schlecht liegt überall über 50. Bei „Dunkelblau“ und „Sternennacht“ waren es ohne den Schalter nur 2, also praktisch dieselbe Farbe. Der Kontrast zum Hintergrund bleibt mindestens so gut wie verlangt.
 - **Nicht perfekt:** In den hellen Designs liegen „Warnung“ und „schlecht“ für diese Augen nah beieinander. Warnungen tragen dafür immer ein „⚠“ oder einen eigenen Satz.
 - **„Hoher Kontrast“** hat jetzt einen Satz daneben, wofür es da ist.
+
+### G177 „Regeln messen“ mit Anleitung (1.157.1)
+
+- Oben stehen drei nummerierte Schritte und der Satz: „Hier kann nichts kaputtgehen: Deine Fälle und regeln.md bleiben, wie sie sind.“ Vorher geprüft, ein Test vergleicht alle Dateien der Fälle vor und nach Urteil und Entwurf.
+- **„falsch“** schlägt das Werkzeug nur noch vor, wenn die Antwort gar keine Ursache nennt. Bei wenig gleichen Namen steht „unklar, bitte lesen“.

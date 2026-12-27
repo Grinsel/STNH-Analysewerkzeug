@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.157.1",
+  "datum": "27.12.2026",
+  "de": [
+   "„Regeln messen“ hat oben eine Anleitung in drei Schritten, und der Vorschlag sagt nicht mehr vorschnell „falsch“"
+  ],
+  "en": [
+   "“Measure rules” has a guide in three steps at the top, and the proposal no longer says “wrong” too soon"
+  ],
+  "fi": [
+   "”Mittaa säännöt” -ikkunassa on ylhäällä kolmivaiheinen ohje, eikä ehdotus enää sano hätäisesti ”väärin”"
+  ]
+ },
+ {
   "version": "1.157.0",
   "datum": "27.12.2026",
   "de": [

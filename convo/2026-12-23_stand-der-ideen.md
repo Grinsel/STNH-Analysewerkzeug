@@ -252,6 +252,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G175 | Protokoll und Rückmeldung bei „Abgleichen“ und „Fall holen“ | 1.155.3 |
 | G174 | Vorschläge beim Reichsnamen | 1.156.0 |
 | G173 | Einstellung bei Farbschwäche | 1.157.0 |
+| G177 | „Regeln messen“ mit Anleitung | 1.157.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
