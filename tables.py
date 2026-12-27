@@ -6,6 +6,7 @@ Tabellen sortieren und mit der Tastatur anspringen, für alle Listen des Werkzeu
   Buchstaben tippen            springt zum ersten Eintrag, der so beginnt; mehrere schnell getippte zählen zusammen („th_“), derselbe noch einmal geht weiter
   Rechtsklick auf Überschrift  Menü zu dieser Spalte, siehe Table.head_menu
   ▾ an einer Überschrift       filtert nach den Werten dieser Spalte, siehe tablefilter.py. Strg + Umschalt + L zeigt alles auch ohne Maus
+  Strg + C                     kopiert die markierten Zeilen mit Überschriften, in Excel landet jede Angabe in ihrer Spalte
   Strg + A                     markiert alle sichtbaren Zeilen, wo man mehrere markieren kann
 
 Zahlen, Größen und Daten sortieren nach ihrem Wert, Leeres steht immer am Ende. In Listen mit Gruppen wird innerhalb der Gruppe sortiert.
@@ -22,6 +23,7 @@ from tkinter import ttk
 import lang
 import tablefilter
 import tips
+import widetable
 from lang import tr
 
 LAST = "last"                                               # Zeilen mit dieser Marke bleiben am Ende
@@ -76,6 +78,22 @@ def turn_more(keys: list[tuple[str, bool]], col: str, home: tuple[str, bool] | N
     return out
 
 
+EVEN = "even"                                               # Marke jeder zweiten Zeile, sie ist leicht getönt
+FORMULA = re.compile(r"\s*[=+\-@\t\r]")
+
+
+def cell(text: str) -> str:
+    """Eine Zelle zum Einfügen in Excel: einzeilig, und nie eine Formel. Zahlen mit Vorzeichen bleiben Zahlen."""
+    text = " ".join(str(text).split())
+    return "'" + text if FORMULA.match(text) and not NUMBER.fullmatch(text) else text
+
+
+def tone(p: dict) -> str:
+    """Hintergrund jeder zweiten Zeile: nur so weit weg vom normalen, dass man die Zeile halten kann."""
+    a, b = ([int(p[k][i:i + 2], 16) for i in (1, 3, 5)] for k in ("field", "fg"))
+    return "#%02x%02x%02x" % tuple(round(x + (y - x) * .055) for x, y in zip(a, b))
+
+
 def new_menu(parent) -> tk.Menu:
     p = parent._root().pal
     return tk.Menu(parent, tearoff=False, bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"], disabledforeground=p["muted"], selectcolor=p["fg"], relief="flat")
@@ -103,10 +121,24 @@ class Table:
         self.order: dict[str, tuple] = {}                    # Spalte -> Werte in ihrer eigenen Reihenfolge
         self.names = lambda col, v: v                        # Wert -> Anzeige
         self.refill = self.apply
-        self.bar = self.open_pick = None
+        self.bar = self.open_pick = self.lbl = None
+        self.total = lambda: len(self.every(""))             # für „12 von 43 sichtbar“
+        self.striped, self._soon = True, None
+        self.hidden: list[str] = []
         tag = f"Table{id(self)}"                             # vor allem anderen: Mit Umschalt markiert Tk nur Zeilen, der Befehl der Überschrift kommt nie an
         tree.bindtags((tag, *tree.bindtags()))
         tree.bind_class(tag, "<ButtonPress-3>", self._right)
+        tree.bind_class(tag, "<<TreeviewSelect>>", lambda e: self.count())
+        for seq in ("<<TreeviewOpen>>", "<<TreeviewClose>>"):
+            tree.bind_class(tag, seq, lambda e: self.soon())
+        for seq in ("<Control-c>", "<Control-C>"):
+            tree.bind(seq, lambda e: self.copy_rows() or "break")
+        self._item, tree.item = tree.item, self.item
+        if not sort:
+            self._insert, tree.insert = tree.insert, self.insert
+        got = widetable.prefs(tree).get("hidden")
+        self.hide(*(got if isinstance(got, list) else ()), save=False)
+        self.paint()
         for c in self.cols:                                  # Überschrift und Inhalt stehen untereinander
             tree.heading(c, anchor=str(tree.column(c, "anchor")))
         if sort:
@@ -144,7 +176,100 @@ class Table:
         self._order[row] = len(self._order)
         if (self.now or self.filters) and not self.own and not self._job:
             self._job = self.tree.after_idle(self.apply)
+        self.soon()
         return row
+
+    def item(self, row, option=None, **kw):
+        if "tags" in kw or "open" in kw:
+            self.soon()
+        return self._item(row, option, **kw)
+
+    # ---------- Jede zweite Zeile, Anzahl ----------
+    def soon(self):
+        """Erst, wenn die Liste fertig gefüllt ist."""
+        if self._soon is None:
+            self._soon = self.tree.after_idle(self.stripe)
+
+    def seen(self) -> list[str]:
+        """Zeilen, wie sie untereinander stehen, ohne zugeklappte."""
+        out, todo = [], list(self.tree.get_children())
+        if not self.has_names:
+            return todo
+        while todo:
+            out.append(row := todo.pop(0))
+            if (inner := self.tree.get_children(row)) and self.tree.tk.getboolean(self._item(row, "open") or 0):
+                todo[:0] = inner
+        return out
+
+    def stripe(self):
+        self._soon = None
+        tree = self.tree
+        try:
+            tree.tk.call(tree._w, "tag", "remove", EVEN)
+            if self.striped:
+                rows = self.seen()[1::2]
+                if coloured := [t for t in tree.tk.splitlist(tree.tk.call(tree._w, "tag", "names")) if t != EVEN and str(tree.tag_configure(t, "background"))]:
+                    skip = {i for t in coloured for i in tree.tag_has(t)}      # hat schon eine eigene Farbe
+                    rows = [i for i in rows if i not in skip]
+                tree.tk.call(tree._w, "tag", "add", EVEN, rows)
+        except tk.TclError:                                  # Fenster ist schon zu
+            return
+        self.count()
+
+    def paint(self):
+        if hasattr(self.tree._root(), "pal"):
+            self.tree.tag_configure(EVEN, background=tone(self.tree._root().pal))
+
+    def counted(self):
+        """Eine Zeile unter der Liste: wie viele markiert und wie viele zu sehen sind."""
+        self.lbl = ttk.Label(self.tree.master, style="Hint.TLabel", font=("Segoe UI", 8), padding=(4, 0))
+        self.lbl.pack(side="bottom", fill="x", before=self.tree.master.pack_slaves()[0])
+        self.count()
+
+    def count(self):
+        if self.lbl:
+            n, shown = len(self.tree.selection()), len(self.tree.get_children())
+            every = max(shown, self.total())
+            self.lbl.configure(text="" if not every else (f"{n} markiert, " if n else "") + f"{shown} von {every} sichtbar")
+
+    # ---------- Kopieren ----------
+    def shown_cols(self) -> list[str]:
+        """Spalten von links nach rechts, wie sie zu sehen sind."""
+        now = [str(c) for c in self.tree.tk.splitlist(self.tree.cget("displaycolumns"))]
+        return (["#0"] if self.has_names else []) + (list(self.tree["columns"]) if now == ["#all"] else now)
+
+    def lines(self, rows) -> list[list[str]]:
+        """Überschriften und Zeilen, wie man sie sieht."""
+        cols = self.shown_cols()
+        return [[cell(tr(self.title(c))) for c in cols]] + [[cell(self.text(r, c)) for c in cols] for r in rows]
+
+    def copy_rows(self):
+        marked = set(self.tree.selection())
+        rows, app = [r for r in self.seen() if r in marked], self.tree._root()
+        if rows:
+            app.copy_str("\n".join("\t".join(x) for x in self.lines(rows)))
+            app.var_info.set("1 Zeile mit Überschriften kopiert." if len(rows) == 1 else f"{len(rows)} Zeilen mit Überschriften kopiert.")
+
+    def add_copy(self, m: tk.Menu, row: str, col: str):
+        n = len(self.tree.selection())
+        m.add_command(label=tr("📋 Zeile kopieren" if n < 2 else "📋 Zeilen kopieren") + (f" ({n})" if n > 1 else ""), command=self.copy_rows)
+        m.add_command(label=tr("Nur diese Zelle kopieren"), command=lambda: self.tree._root().copy_str(cell(self.text(row, col))), state="normal" if self.text(row, col).strip() else "disabled")
+
+    # ---------- Spalten ausblenden ----------
+    def hide(self, *cols: str, save: bool = True):
+        """Genau diese Spalten ausblenden. Die Hauptspalte bleibt immer."""
+        self.hidden = [c for c in self.cols if c in cols and c not in ("#0", self.main)]
+        self.arrange()
+        if save:
+            widetable.keep(self.tree, hidden=self.hidden)
+
+    def arrange(self):
+        self.tree.configure(displaycolumns=[c for c in self.tree["columns"] if c not in self.hidden])
+        if wide := getattr(self.tree, "wide", None):
+            wide.later()
+
+    def standard(self):
+        self.hide()
 
     def delete(self, *rows):
         """Wird die Liste geleert, gehen auch die ausgeblendeten Zeilen, sonst gäbe es ihre Namen beim Füllen doppelt."""
@@ -257,9 +382,16 @@ class Table:
 
     # ---------- Menü einer Überschrift ----------
     def _right(self, e):
-        if self.tree.identify_region(e.x, e.y) not in ("heading", "separator"):
-            return None                                      # die Zeilen gehören der Seite
-        m = self.head_menu(self.column_at(e.x))
+        tree = self.tree
+        if tree.identify_region(e.x, e.y) in ("heading", "separator"):
+            m = self.head_menu(self.column_at(e.x))
+        elif (row := tree.identify_row(e.y)) and not tree.bind("<Button-3>"):      # sonst hat die Seite ihr eigenes Menü
+            if row not in tree.selection():
+                tree.selection_set(row)
+            m = new_menu(tree)
+            self.add_copy(m, row, self.column_at(e.x))
+        else:
+            return None
         if m.index("end") is not None:
             try:
                 m.tk_popup(e.x_root, e.y_root)
@@ -277,6 +409,19 @@ class Table:
             m.add_command(label=tr("Breite anpassen"), command=lambda: wide.fit(col))
             m.add_command(label=tr("Alle Breiten anpassen"), command=wide.fit)
             m.add_command(label=tr("Breiten zurücksetzen"), command=wide.reset, state="normal" if wide.own else "disabled")
+        if len(self.cols) > 2:
+            m.add_separator()
+            if col not in ("#0", self.main):
+                m.add_command(label=tr("Spalte ausblenden"), command=lambda: self.hide(*self.hidden, col))
+            sub = m.ticks = new_menu(m)
+            sub.vars = []
+            for c in self.cols:
+                if c != "#0":
+                    sub.vars.append(var := tk.BooleanVar(self.tree, c not in self.hidden))
+                    sub.add_checkbutton(label=tr(self.title(c)), variable=var, command=lambda c=c: self.hide(*(set(self.hidden) ^ {c})), state="disabled" if c == self.main else "normal")
+            sub.add_separator()
+            sub.add_command(label=tr("Standard wiederherstellen"), command=self.standard)
+            m.add_cascade(label=tr("Spalten"), menu=sub)
         return m
 
     def click(self, col: str, more: bool = False):
@@ -318,6 +463,7 @@ class Table:
         if sel := tree.selection():
             tree.see(sel[0])
         self.told()
+        self.soon()
 
     def _sift(self):
         """Zeilen ausblenden, die nicht zu den Filtern passen. Eine ausgeblendete ist auch nicht mehr markiert."""
@@ -403,6 +549,15 @@ def mark_from_anywhere(win: tk.Toplevel, tree: ttk.Treeview):
     return pressed
 
 
+def paint() -> None:
+    """Nach einem Wechsel der Farbe."""
+    for t in list(_all):
+        try:
+            t.paint()
+        except tk.TclError:
+            _all.discard(t)
+
+
 def relabel() -> None:
     """Nach einem Sprachwechsel stehen die Überschriften ohne Pfeil da."""
     for t in list(_all):
@@ -412,5 +567,6 @@ def relabel() -> None:
                 t.apply()
             t.arrow()
             t.told()
+            t.count()
         except tk.TclError:                                  # Fenster ist schon zu
             _all.discard(t)

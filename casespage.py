@@ -556,6 +556,8 @@ class CasesPage:
             self.tree.selection_set(row)
         self.tree.focus(row)
         m = self.menu()
+        m.add_separator()
+        self.tree.table.add_copy(m, row, self.tree.table.column_at(e.x))
         try:
             m.tk_popup(e.x_root, e.y_root)
         finally:

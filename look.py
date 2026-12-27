@@ -387,7 +387,7 @@ class Pills(Dots):
                 text = text[:-1]
             text += "…"
         m.configure(image=app.look.pill(colour, wide, high), text=text, font=face, fg=PILLS[word][1],
-                    bg=p["sel" if row in self.tree.selection() else "field"], width=wide, height=box_[3] - 1)
+                    bg=p["sel"] if row in self.tree.selection() else str(self.tree.tag_configure("even", "background")) if self.tree.tag_has("even", row) else p["field"], width=wide, height=box_[3] - 1)
         middle = str(self.tree.column(self.column, "anchor")) == "center"
         m.place(x=box_[0] + (max(0, box_[2] - wide) // 2 if middle else round(2 * s)), y=box_[1], width=wide, height=box_[3])
 

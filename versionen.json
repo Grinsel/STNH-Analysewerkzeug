@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.122.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Tabellen: Strg + C kopiert markierte Zeilen für Excel, Spalten lassen sich ausblenden (Rechtsklick auf eine Überschrift), jede zweite Zeile ist leicht getönt, und unter den großen Listen steht, wie viel zu sehen ist."
+  ],
+  "en": [
+   "Tables: Ctrl + C copies selected rows for Excel, columns can be hidden (right-click a heading), every second row is lightly shaded, and below the big lists you see how much is visible."
+  ],
+  "fi": [
+   "Taulukot: Ctrl + C kopioi valitut rivit Exceliä varten, sarakkeita voi piilottaa (otsikon oikea painike), joka toinen rivi on hieman sävytetty, ja suurten luetteloiden alla näkyy, paljonko on näkyvissä."
+  ]
+ },
+ {
   "version": "1.121.0",
   "datum": "27.12.2026",
   "de": [

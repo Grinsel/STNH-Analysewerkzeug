@@ -244,7 +244,7 @@ class Window(tk.Toplevel):
             self.var_info.set(text)
 
     def _click(self, e):
-        if self.tree.identify_region(e.x, e.y) == "cell" and self.tree.identify_column(e.x) == "#2" and (i := self.tree.identify_row(e.y)):
+        if self.tree.identify_region(e.x, e.y) == "cell" and self.tree.table.column_at(e.x) == "on" and (i := self.tree.identify_row(e.y)):
             self.toggle([i])
 
     def toggle(self, ids):

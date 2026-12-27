@@ -8314,5 +8314,45 @@
  "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr. ▾ filtert.": {
   "en": "Click sorts: ▲, ▼, then back to the start. Shift + click adds another column, for example first by \"Analysis\" and within that by \"Status\". Drag the line to change the width, double-click it to fit. Right-click shows more. ▾ filters.",
   "fi": "Napsautus lajittelee: ▲, ▼, sitten takaisin alkuun. Vaihto + napsautus lisää toisen sarakkeen, esimerkiksi ensin \"Analyysin\" ja sen sisällä \"Tilan\" mukaan. Vedä viivaa muuttaaksesi leveyttä, kaksoisnapsautus sovittaa sen. Oikea painike näyttää lisää. ▾ suodattaa."
+ },
+ "{} markiert, {} von {} sichtbar": {
+  "en": "{} selected, {} of {} visible",
+  "fi": "{} valittu, {}/{} näkyvissä"
+ },
+ "{} von {} sichtbar": {
+  "en": "{} of {} visible",
+  "fi": "{}/{} näkyvissä"
+ },
+ "1 Zeile mit Überschriften kopiert.": {
+  "en": "1 row copied with headings.",
+  "fi": "1 rivi kopioitu otsikoineen."
+ },
+ "{} Zeilen mit Überschriften kopiert.": {
+  "en": "{} rows copied with headings.",
+  "fi": "{} riviä kopioitu otsikoineen."
+ },
+ "📋 Zeile kopieren": {
+  "en": "📋 Copy row",
+  "fi": "📋 Kopioi rivi"
+ },
+ "📋 Zeilen kopieren": {
+  "en": "📋 Copy rows",
+  "fi": "📋 Kopioi rivit"
+ },
+ "Nur diese Zelle kopieren": {
+  "en": "Copy only this cell",
+  "fi": "Kopioi vain tämä solu"
+ },
+ "Spalte ausblenden": {
+  "en": "Hide column",
+  "fi": "Piilota sarake"
+ },
+ "Spalten": {
+  "en": "Columns",
+  "fi": "Sarakkeet"
+ },
+ "Standard wiederherstellen": {
+  "en": "Restore default",
+  "fi": "Palauta oletus"
  }
 }

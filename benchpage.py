@@ -97,7 +97,7 @@ class Window(tk.Toplevel):
         self.btn_again = tip(ttk.Button(find, text="↻ Neu bewerten", command=self.judge_again, state="disabled"),
                              "Bewertet gespeicherte Antworten nach den heutigen Regeln, ohne KI. Urteile von Hand bleiben.")
         self.btn_again.pack(side="right")
-        self.tree = app._tree(top, self.RUNS, name="bench-runs", picks=("model", "size", "card", "state", "from"))
+        self.tree = app._tree(top, self.RUNS, name="bench-runs", picks=("model", "size", "card", "state", "from"), count=True)
         self.tree.configure(height=5)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_run())
         self.var_sum = tk.StringVar(self)

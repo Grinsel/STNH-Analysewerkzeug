@@ -12,6 +12,7 @@ from tkinter import ttk
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import audit  # noqa: E402
+import look  # noqa: E402
 import similar  # noqa: E402
 import tablefilter  # noqa: E402
 import tables  # noqa: E402
@@ -385,6 +386,76 @@ class Filters(AppCase):
             for c in t.table.picks:
                 self.assertTrue(str(t.heading(c, "image")))
         self.assertEqual(a.deps_page.tree.table.picks, ())
+
+
+class LikeExcel(AppCase):
+    def tree(self, **kw):
+        t = self.app._tree(tk.Toplevel(self.app), (("name", "Titel", 200, True), ("kind", "Art", 100, False), ("n", "Texte", 60, False)), name="probe", **kw)
+        for i, r in enumerate((("=1+1", "Bug", -5), ("b\nc", "Event", 2), ("c", "Event", 3), ("d", "Bug", 4))):
+            t.insert("", "end", iid=str(i), values=r)
+        self.app.update()
+        return t
+
+    def test_no_cell_becomes_a_formula(self):
+        self.assertEqual([tables.cell(x) for x in ("=1+1", "+x", "-x", "@x", "  =x", "-5,3", "+3", "a\tb\nc", "–", "")], ["'=1+1", "'+x", "'-x", "'@x", "'=x", "-5,3", "+3", "a b c", "–", ""])
+
+    def test_copied_rows_with_headings(self):
+        t = self.tree()
+        t.table.click("name"), t.table.click("name")
+        t.selection_set("0", "1")
+        self.assertIsNone(t.table.copy_rows())
+        self.assertEqual(self.app.clipboard_get(), "Titel\tArt\tTexte\nb c\tEvent\t2\n'=1+1\tBug\t-5")      # in der Reihenfolge der Anzeige
+        t.table.hide("kind")
+        t.table.copy_rows()
+        self.assertEqual(self.app.clipboard_get().split("\n")[0], "Titel\tTexte")
+        m = tables.new_menu(t)
+        t.table.add_copy(m, "1", "kind")
+        m.invoke(1)
+        self.assertEqual(self.app.clipboard_get(), "Event")
+
+    def test_hidden_columns_are_remembered(self):
+        t = self.tree()
+        t.table.hide("kind", "name")
+        self.assertEqual((t.table.shown_cols(), t.table.hidden), (["name", "n"], ["kind"]))      # die Hauptspalte bleibt
+        again = self.tree()
+        self.assertEqual(again.table.shown_cols(), ["name", "n"])
+        again.master.master.geometry("600x200")
+        self.app.update()
+        again.wide.layout()
+        ticks = again.table.head_menu("n").ticks
+        self.assertEqual([v.get() for v in ticks.vars], [True, False, True])
+        ticks.invoke("end")
+        self.assertEqual((again.table.shown_cols(), self.app.cfg["tables"]), (["name", "kind", "n"], {}))
+
+    def test_every_second_row_has_a_tone(self):
+        t = self.tree(picks=("kind",))
+        even = lambda: [i for i in t.get_children() if t.tag_has("even", i)]
+        self.assertEqual(even(), ["1", "3"])
+        t.table.click("n"), t.table.click("n")
+        self.app.update()
+        self.assertEqual(even(), ["2", "0"])
+        t.table.pick("kind", {"Event"})
+        self.app.update()
+        self.assertEqual(even(), ["1"])                      # auch nach dem Filtern jede zweite
+        t.tag_configure("red", background="#aa0000")
+        t.item("1", tags=("red",))
+        self.app.update()
+        self.assertEqual(even(), [])                         # wer eine eigene Farbe hat, behält sie
+
+    def test_tone_leaves_everything_readable(self):
+        light = lambda c: sum(k * ((x / 12.92) if (x := int(c[i:i + 2], 16) / 255) <= .03928 else ((x + .055) / 1.055) ** 2.4) for k, i in ((.2126, 1), (.7152, 3), (.0722, 5)))
+        for name, p in look.THEMES.items():
+            for c in ("fg", "muted", "ok", "bad", "warn", "accent"):
+                a, b = sorted((light(p[c]), light(tables.tone(p))), reverse=True)
+                self.assertGreater((a + .05) / (b + .05), 4, (name, c))
+
+    def test_number_of_rows_below(self):
+        t = self.tree(picks=("kind",), count=True)
+        self.assertEqual(t.table.lbl.cget("text"), "4 von 4 sichtbar")
+        t.table.pick("kind", {"Event"})
+        t.selection_set("1")
+        self.app.update()
+        self.assertEqual(t.table.lbl.cget("text"), "1 markiert, 2 von 4 sichtbar")
 
 
 class InMessages(AppCase):

@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -290,3 +290,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Lokalisierung:** Kategorie, Im Spiel, Spielstand. Für den Status gibt es dort schon die Haken über der Liste, ein zweiter Filter hätte sich mit ihnen widersprochen.
 - Nur sichtbare Zeilen sind markiert. „Status setzen“, Strg + A und Zusammenlegen treffen also nie etwas Verstecktes.
 - Bei einem Sprachwechsel fallen die Filter weg, außer in Meldungen und Lokalisierung.
+
+**G132 · Tabellen wie in Excel, 1.122.0**
+
+- Strg + C und „Nur diese Zelle kopieren“ gibt es in jeder Tabelle. Vor `=`, `+`, `-` und `@` kommt ein Hochkomma, Zahlen wie -5,3 bleiben Zahlen.
+- Kopiert wird, was man sieht: nur sichtbare Spalten, in der Reihenfolge der Anzeige.
+- Lokalisierung hat keine getönten Zeilen, dort trägt jede Zeile schon die Farbe ihres Befunds.
+- Die Anzahl steht unter MIDAS, Ähnliche Fehler, Lokalisierung, Texte, Mod-Versionen und den Läufen der Benchmarks. „Meldungen“ nennt sie schon oben. Unter den Treffern der Fehlersuche ist zu wenig Platz.

@@ -148,9 +148,9 @@ class Wide:
         if room <= 1:                                        # noch nicht zu sehen, <Configure> kommt noch
             return
         self._room, room = room, room - 4                    # Rand der Tabelle
-        need = self.needs()
-        widths = share(room, [(w, w, 0) if (w := self.own.get(c)) else (self.plan[c], need[c], self.weight[c]) for c in self.cols])
-        for c, w in zip(self.cols, widths):
+        need, cols = self.needs(), tree.table.shown_cols()   # ausgeblendete brauchen keinen Platz
+        widths = share(room, [(w, w, 0) if (w := self.own.get(c)) else (self.plan[c], need[c], self.weight[c]) for c in cols])
+        for c, w in zip(cols, widths):
             if int(tree.column(c, "width")) != w:
                 tree.column(c, width=w)
         if (sum(widths) > room) != bool(self.bar.winfo_manager()):
@@ -158,7 +158,8 @@ class Wide:
                 self.bar.pack_forget()
                 tree.xview_moveto(0)
             else:
-                self.bar.pack(side="bottom", fill="x", before=tree.master.pack_slaves()[0])
+                under = tree.table.lbl                       # die Zeile mit der Anzahl bleibt ganz unten
+                self.bar.pack(side="bottom", fill="x", **({"after": under} if under else {"before": tree.master.pack_slaves()[0]}))
 
     # ---------- Von Hand ziehen ----------
     def edge(self, x: int, y: int) -> int | None:

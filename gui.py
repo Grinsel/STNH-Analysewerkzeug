@@ -96,7 +96,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.121.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.122.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -763,6 +763,7 @@ class App(tk.Tk):
             t = self._testplan.tree
             for tag, colour in (("head", "accent"), (testplan.OK, "ok"), (testplan.BUG, "bad"), (testplan.SKIP, "muted"), (testplan.LATER, "warn")):
                 t.tag_configure(tag, foreground=p[colour])
+        tables.paint()
         for tree in trees:
             for st, (_, light, dark, _) in STATUS_INFO.items():
                 tree.tag_configure(st, background=dark if self.dark else light, foreground=p["fg"])
@@ -952,8 +953,9 @@ class App(tk.Tk):
 
     SHORT = 180                                              # bis zu dieser Breite stehen Angaben fester Länge mittig: Status, Art, Datum, Zahlen
 
-    def _tree(self, parent, cols, sort: bool = True, wide: bool = True, name: str = "", left: tuple = (), picks: tuple = ()) -> ttk.Treeview:
-        """wide=False: ohne waagerechten Rollbalken, die Spalten schrumpfen mit dem Fenster. name: für gemerkte Breiten. left: Spalten, die trotzdem links stehen. picks: Spalten zum Filtern."""
+    def _tree(self, parent, cols, sort: bool = True, wide: bool = True, name: str = "", left: tuple = (), picks: tuple = (), count: bool = False) -> ttk.Treeview:
+        """wide=False: ohne waagerechten Rollbalken, die Spalten schrumpfen mit dem Fenster. name: für gemerkte Breiten. left: Spalten, die trotzdem links stehen. picks: Spalten zum Filtern.
+        count: Zeile darunter mit der Anzahl."""
         frame = self.look.frame(parent)
         tree = ttk.Treeview(frame, columns=[c[0] for c in cols], show="headings", selectmode="extended")
         for cid, title, width, stretch in cols:
@@ -970,6 +972,8 @@ class App(tk.Tk):
             widetable.Wide(tree, self.scale)
         if picks:
             tree.table.offer(*picks)
+        if count:
+            tree.table.counted()
         return tree
 
     @staticmethod
@@ -1292,11 +1296,12 @@ class App(tk.Tk):
         self._fill_saves()
         self.tree = self._tree(left, [("status", "Status", 110, False), ("key", "Schlüssel", 230, True),
                                       ("kat", "Kategorie", 130, True), ("spiel", "Im Spiel?", 165, False), ("save", "Spielstand", 140, False),
-                                      ("ort", "Datei : Zeile", 330, True)], name="localisation", picks=("kat", "spiel", "save"))
+                                      ("ort", "Datei : Zeile", 330, True)], name="localisation", picks=("kat", "spiel", "save"), count=True)
         t, self._listed = self.tree.table, []                # _listed: alles, was ohne Filter der Spalten in der Liste stünde. Für den Status gibt es die Haken darüber
         t.own, t.refill, t.every = self.sort_by, self.apply_filter, lambda col: self._listed
         t.parts = lambda f, col: [x for x in ({"kat": f.kategorie, "spiel": self.ingame.get(f.key, ("",))[0], "save": self.ingame_save.get(f.key, "")}[col],) if x]
-        t.names = lambda col, v: tr(v)
+        t.names, t.total = lambda col, v: tr(v), lambda: len(self.findings)
+        t.striped = False                                    # hier hat jede Zeile die Farbe ihres Befunds
         self._loc_hint = EmptyHint(self.tree, self.var_scan_new, self.apply_filter)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_detail())
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.preview_loc())
