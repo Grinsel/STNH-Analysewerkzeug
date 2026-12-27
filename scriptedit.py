@@ -561,12 +561,12 @@ class Window(tk.Toplevel):
     def suggest(self, engine: str) -> bool:
         """Eine Anfrage, nach der üblichen Rückfrage. Gefragt wird nur nach der Stelle, die der Fall nennt oder die markiert ist."""
         app, t = self.app, self.txt
+        if app.case_id(create=False) != self.case:
+            self.tell("Inzwischen ist ein anderer Fall offen. Bitte zuerst den Fall öffnen, zu dem diese Datei gehört.", "warn")
+            return False
         analysis = str(getattr(app, "_last_bug_analysis", "") or "")
         if self.locked or not analysis.strip():
             self.tell("Dafür braucht der offene Fall eine Analyse mit einer Lösung.", "warn")
-            return False
-        if app.case_id(create=False) != self.case:
-            self.tell("Inzwischen ist ein anderer Fall offen. Bitte zuerst den Fall öffnen, zu dem diese Datei gehört.", "warn")
             return False
         if app.hindered():
             self.tell(app.why_busy(), "warn")
