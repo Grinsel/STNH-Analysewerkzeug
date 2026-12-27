@@ -125,6 +125,7 @@ def joined(main: str, data: dict[str, dict], titles: dict[str, str], files, when
         d.setdefault("report", source)
     if talk := devtalk.together(*(x.get("dialog") for x in data.values())):
         d["dialog"] = talk
+    d["new_game"] = any(bool(x.get("new_game")) for x in data.values())
     d["complex"] = any(bool(x.get("complex")) for x in data.values())
     # Bilder, Spielstände, Dateien
     d["images"] = d.get("images", []) + find.join(main, d.get("images", []), [(i, x.get("images", []) + [x.get("image", "")]) for i, x in rest])
@@ -271,7 +272,7 @@ class Window(tk.Toplevel):
 
     def go(self):
         app = self.app
-        if app._busy or app.batch:
+        if app.locked or app.batch:
             self.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
             return
         app.report_page.link_entered()

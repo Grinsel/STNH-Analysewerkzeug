@@ -19,6 +19,7 @@ import zlib
 from tkinter import font as tkfont
 from tkinter import ttk
 
+import bars
 import brand
 import touch
 from glance import Dots
@@ -319,10 +320,11 @@ class Look:
         app.column.canvas.configure(bg=p["bg"])
         app.report_page.scroll.canvas.configure(bg=p["bg"])
         s.configure("Sash", sashthickness=int(6 * app.scale), gripcount=0, background=p["border"])
+        grip = "#%02x%02x%02x" % mix(rgb(p["muted"]), rgb(p["button"]), .5)               # der Griff hebt sich von der Bahn ab
         for orient in ("Vertical", "Horizontal"):
-            s.configure(f"{orient}.TScrollbar", background=p["button"], troughcolor=p["bg"],
-                        bordercolor=p["bg"], arrowcolor=p["fg"], lightcolor=p["button"], darkcolor=p["button"])
-            s.map(f"{orient}.TScrollbar", background=[("disabled", p["bg"]), ("active", p["active"])],
+            s.configure(f"{orient}.TScrollbar", background=grip, troughcolor=p["bg"], arrowsize=round(bars.WIDE * app.scale),
+                        bordercolor=p["bg"], arrowcolor=p["fg"], lightcolor=grip, darkcolor=grip)
+            s.map(f"{orient}.TScrollbar", background=[("disabled", p["bg"]), ("active", p["muted"])],
                   arrowcolor=[("disabled", p["border"])])
         s.configure("TProgressbar", background=p["accent"], troughcolor=p["field"])
 

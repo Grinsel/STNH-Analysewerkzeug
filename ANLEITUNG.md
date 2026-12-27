@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.141.1 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.153.1 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -71,7 +71,7 @@ Vier Schritte, kein Ollama, kein Claude:
 
 ### 2.1 Fehlersuche (Reiter 🔎)
 
-Im Fenster tragen die fünf Schritte dieselben Ziffern wie hier. Der nächste sinnvolle ist hervorgehoben („← als Nächstes“). Was „optional“ heißt, darfst du
+Im Fenster tragen die Schritte dieselben Ziffern wie hier. Dazu kommt **6. Antwort der Entwickler**: Ist der Fall gemeldet, steht dort der Knopf **💬 Entwickler …**, und dahinter, ob eine Nachricht wartet oder du nachtesten sollst. Der nächste sinnvolle ist hervorgehoben („← als Nächstes“). Was „optional“ heißt, darfst du
 auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
 
 1. **＋ Neuer Fall**. Jeder Fehler bekommt einen eigenen Fall – auch wenn er im selben Event steckt
@@ -151,7 +151,7 @@ auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
      Passt ein langer Fall nicht in den Kontext des Modells (`ollama_num_ctx` in `einstellungen.json`), fallen erst Auslöser und hintere Fundstellen weg, zuletzt werden lange Texte gekürzt. Was fehlt, steht in der Statuszeile.
    - **☁ Mit Claude analysieren** – Claude sucht selbst in Mod und Vanilla und schlägt eine Lösung vor (kostet Token).
    - **☁ Mit Gemini analysieren** – erscheint, wenn unter **⚙ Einstellungen → KI** ein eigener Schlüssel von Google steht. Gemini sieht wie die lokale KI selbst nach und liest nur. Jeder Schritt zählt als Anfrage, vorher kommt eine Rückfrage mit der höchsten Zahl. Ausschnitte der Mod gehen an Google. Auch als **Prüfer** wählbar, „automatisch“ fragt aber immer Claude.
-   - **ChatGPT, Gemini und andere im Browser:** **📋 Prompt kopieren → für den Browser**, dort einfügen (Bilder dazu ins Eingabefeld ziehen) und die Antwort mit **📥 Antwort einfügen …** zurückholen. Das Werkzeug prüft sie ohne KI. Auf Wunsch prüft danach die lokale KI oder Claude. Rechtsklick in „KI-Analyse“ zeigt die letzte Antwort jeder KI.
+   - **ChatGPT, Gemini und andere im Browser:** **📋 Prompt kopieren → für den Browser**, dort einfügen (Bilder dazu ins Eingabefeld ziehen) und die Antwort mit **📥 KI-Antwort einfügen …** zurückholen. Das Werkzeug prüft sie ohne KI. Auf Wunsch prüft danach die lokale KI oder Claude. Rechtsklick in „KI-Analyse“ zeigt die letzte Antwort jeder KI.
    - **Gegenprüfung**: Prüfer **automatisch** empfohlen – lokal prüfen, Claude nur, wenn die lokale Prüfung nicht
      eindeutig ist (Urteil nicht BESTÄTIGT, Widerspruch in der Prüfliste oder ein `event_target`, das nirgends
      gespeichert wird).
@@ -209,18 +209,17 @@ Lösungsvorschläge und ihre eigene Gegenprüfung sind **nicht verlässlich**. V
 Einmalig: **Testmod einrichten** und im Paradox-Launcher eine Playlist „STNH Test“ anlegen:
 1. New Horizons Beta Testing, 2. STNH Testfixes (lokal) – **Testfixes unten**, unten überschreibt oben.
 
-- **Vorschläge der KI-Analyse** – Textänderungen der Analyse. Markieren → **Markierte als Textkorrektur speichern**
-  oder **In die Felder laden** zum Nachbessern. ⚠ vor einem Vorschlag: er benutzt ein `event_target`, das nie
-  gespeichert wird – der Text bliebe leer.
-- **Lösung laut KI-Analyse** (rechts) – nur zum Lesen. Skriptänderungen trägst du selbst in die Kopie ein.
-- **Geänderte Dateien** – **Aus dem Fall** wählt Dateien, die Suche und Analyse genannt haben → **Übernehmen**
-  legt eine Kopie an und öffnet sie. **Unterschied zum Original** zeigt deine Änderung, wenn die Datei angeklickt ist.
-- **Textkorrektur** – Schlüssel wählen oder eintippen. **Original aus STNH laden** holt immer den Beta-Text.
-  Ein Klick in die Liste darunter holt deine gespeicherte Korrektur. Ein neuer Schlüssel wird nur nach Rückfrage
-  angelegt; die Rückfrage zeigt, welches Skript ihn benutzt.
-- **Ergebnis im Spiel** – nach dem Test Datei oder Textkorrektur anklicken → **✓ funktioniert** /
-  **✗ funktioniert nicht** (mit kurzer Notiz, was das Spiel zeigte). Fehlversuche bleiben gespeichert, auch wenn
-  du die Korrektur danach **Herausnimmst**.
+Der Reiter führt in fünf Schritten, der nächste ist hervorgehoben:
+
+1. **Datei oder Text holen.** Links gibt es zwei Unterreiter, vorn steht der, zu dem der Fall etwas hat.
+   - **Skriptdateien:** **Aus dem Fall** nennt Dateien aus Suche und Analyse. **✎ Kopie anlegen und bearbeiten** legt eine Kopie an und öffnet sie. **Andere Datei …** holt jede andere aus der Mod.
+   - **Texte:** oben die Textänderungen der Analyse. Markieren → **Markierte als Textkorrektur speichern** oder **In die Felder laden** zum Nachbessern. ⚠ vor einem Vorschlag: Er benutzt ein `event_target`, das nie gespeichert wird, der Text bliebe leer.
+2. **Ändern.** Skripte: Datei anklicken → **✎ Bearbeiten**. Sie öffnet sich im eingebauten Editor: links die Datei, rechts die Lösung der Analyse und der Unterschied zum Original, der sich beim Tippen mitbewegt. **Strg + F** sucht und ersetzt, **Strg + G** springt zu einer Zeile, **⏭ Fundstelle** zu den Stellen aus dem Fall. Beim Speichern zählt er die Klammern und nennt die Zeile, wo es nicht passt. Gespeichert wird nur in der Testmod, der Stand davor liegt in `testmod_archiv/sicherung`. Ungespeichertes übersteht einen Absturz. **✨ Änderung vorschlagen lassen** fragt die lokale KI, Claude oder Gemini nach der Änderung für diese Stelle. Du siehst Vorher und Nachher mit Einwänden, erst **✓ Einbauen** setzt sie in das Textfeld, gespeichert wird erst mit **💾 Speichern**. Code aus der Lösung lässt sich markieren und mit **⤵ Markiertes einfügen** ohne KI übernehmen. Lieber ein anderes Programm? ⚙ Einstellungen → Allgemein → **Editor für die Testmod**, zum Beispiel Notepad++ oder Visual Studio Code. Rechts stehen die Lösung der Analyse und der **Unterschied zum Original**. Texte: Schlüssel wählen oder eintippen, **Original aus STNH laden** holt immer den Text der Mod, **Textkorrektur speichern** legt sie an. Ein neuer Schlüssel wird nur nach Rückfrage angelegt.
+3. **Im Spiel testen.** Playlist „STNH Test“ wählen und das Spiel neu starten.
+4. **Ergebnis eintragen.** Datei oder Text anklicken → **✓ funktioniert** oder **✗ funktioniert nicht**, mit kurzer Notiz. Solange in der Kopie nichts geändert ist, ist „✓ funktioniert“ gesperrt. Fehlversuche bleiben gespeichert, auch wenn du die Korrektur danach herausnimmst.
+5. **In den Bugreport.**
+
+Steht oben rot **Veraltet**, hat ein Update das Original geändert. Dann die Datei herausnehmen, neu holen und die Änderung noch einmal eintragen, sonst ersetzt die Testmod die neue Datei durch die alte.
 
 **Testen:** Nach jeder Änderung Stellaris neu starten (Text-Änderungen evtl. mit der Konsole `reload_text`,
 für Stellaris nicht bestätigt). Am besten einen Spielstand kurz **vor** dem Fehler laden. Für den Bericht drei
@@ -394,7 +393,7 @@ Sicherungen aus `logs\backup`.
 - **Nur neue**: geht ab der zweiten geprüften Mod-Version. Nach jeder neuen Beta also einmal prüfen.
   Ist eine Liste nur wegen dieses Hakens leer, steht das dort, mit dem Knopf **Alle zeigen**. Das gilt auch für Lokalisierung und Log-Fehler.
 - **→ Fall anlegen** macht aus der gewählten Zeile einen Fall mit Codestelle, **CSV-Export** speichert die sichtbaren Zeilen.
-- **🔬 MIDAS – Großprüfung …** sieht einen ganzen Bereich durch: alle **Anführereigenschaften** (rund 1.080), alle **Staatselemente** ohne Ursprünge (rund 300) oder die **Ratsposten**, die zu keinem Staatselement gehören (rund 40). Abgeschaltete werden nur gezählt. Dazu kommt der Bereich **Verweise in Texten**.
+- **🔬 MIDAS – Großprüfung …** sieht einen ganzen Bereich durch: alle **Anführereigenschaften** (rund 1.080, auch, ob es beim Stufenaufstieg immer etwas zu wählen gibt), alle **Staatselemente** ohne Ursprünge (rund 300), die **Ratsposten**, die zu keinem Staatselement gehören (rund 40), oder die **Waffen** (rund 1.430): fehlende Kampfwerte, Namen und Icons, Verweise ins Leere und Stufen, die schwächer sind als ihr Vorgänger. Der Bereich **Traditionen** (rund 570) nimmt Traditionen, Kategorien und Aufstiegsvorteile mit allen Varianten je Reich durch: Texte, leere Tooltips, fehlende Wirkung und Verweise ins Leere. Der Bereich **Ursprünge** (rund 75, dazu 112 vorgegebene Reiche) sieht nach, ob es Startsystem, Startflagge, Eigenschaften und die Gaben beim Start gibt. Abgeschaltete werden nur gezählt. Dazu kommt der Bereich **Verweise in Texten**.
   - **▶ Prüfen, ohne KI** (wenige Sekunden) findet, was sicher ist: Text fehlt, ist auf Deutsch noch Englisch oder zeigt einen Schlüssel; eine Eigenschaft hat keine Wirkung; das Grundgewicht ist
     mindestens dreimal so groß oder klein wie im Grundspiel. Höhere Stufen ohne eigenen Text zählen nicht, sie benutzen den der ersten.
     Bei Staatselementen: Texte, Namen der Modifikatoren im Tooltip, Texte des Ratspostens und Gebäude, die der Text nennt, die es aber nicht gibt oder die abgeschaltet sind.
@@ -409,7 +408,11 @@ Sicherungen aus `logs\backup`.
     Nach einer neuen Mod-Version wird nur geprüft, was sich geändert hat.
   - **sicher** steht so in den Dateien, kann aber Absicht sein. **Verdacht** kommt meist von der lokalen KI und ist oft falsch, je kleiner das Modell, desto öfter. Behauptungen ohne wörtliches Zitat fallen von selbst weg.
   - **☁ Von Claude gegenprüfen**: Zeilen mit „Verdacht“ markieren und klicken. Vorher steht da, wie viele Anfragen das werden (bis zu fünf Zeilen je Anfrage). Claude sieht selbst in den Dateien nach, das Urteil steht
-    in der Spalte „Claude“, der Grund unten. Widerlegtes wird grau. Ist das Kontingent leer, bleibt der Rest markiert und lässt sich später fortsetzen. Von selbst fragt die Großprüfung Claude nie.
+    in der Spalte „Geprüft“, der Grund unten. Widerlegtes wird grau. Ist das Kontingent leer, bleibt der Rest markiert und lässt sich später fortsetzen. Von selbst fragt die Großprüfung Claude nie.
+  - **Trefferquote:** Unter dem Stand steht, wie viele geprüfte Funde der lokalen KI gestimmt haben, zum Beispiel „13 von 21“. **Trefferquote …** zeigt das je Modell und Art der Frage. Prozent erscheint erst ab 20 geprüften Funden. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks.
+  - **✎ Urteil eintragen …** ist für Funde, die außerhalb von MIDAS geprüft wurden, oder um ein Urteil zu ändern. Urteile bleiben, auch wenn der Eintrag später neu geprüft wird.
+  - **Unbestätigtes geht nicht hinaus:** Ein Fall aus einem Verdacht trägt das Schild „Unbestätigt“. Kopieren für Discord, Melden ins Berichte-Repo und der Status „bereit“ sind gesperrt, bis Claude den Fund bestätigt oder du ihn im Spiel gesehen hast. **Trotzdem melden …** geht nach einer Rückfrage, dann steht es ganz oben im Bericht. Fälle, die du selbst angelegt hast, sind nie gesperrt.
+  - **Weiterarbeiten, während MIDAS läuft:** Fälle öffnen, bearbeiten, anlegen, melden, Status, Tags, Verlauf mit Entwicklern, Testplan und Testmod gehen weiter. Gesperrt ist nur, was KI oder Suche braucht, und der Wechsel des Mod-Ordners. Ein Klick darauf nennt unten den Grund. Oben links steht, wie weit MIDAS ist, ein Klick holt das Fenster nach vorn.
   - Eine Zeile ist eine Ursache. Zeilen markieren und **Entwürfe anlegen**: ein Entwurf je Zeile. Wofür es schon einen Fall gibt, steht grau da.
   - **Als ein Sammelfall …** legt alle markierten Funde in einen einzigen Fall, eine Zeile je Fund mit Datei und Zeile, auf Deutsch in der Beschreibung und auf Englisch im Bericht. Den Titel kannst du ändern. Du kannst sie auch an einen
     bestehenden Fall anhängen: Was dort schon steht, kommt nicht doppelt. Ist der Fall schon gemeldet, bekommst du dazu einen kurzen englischen Nachtrag zum Kopieren. Jeder Fund im Sammelfall gilt danach in der Großprüfung als bekannt.
@@ -417,6 +420,10 @@ Sicherungen aus `logs\backup`.
 ### 4.3 Mod-Versionen (Reiter 🔄, nur Beta)
 
 **▶ Was ist neu?** vergleicht zwei Beta-Versionen aus dem Git-Verlauf (nur lesen, Fork muss nicht offen sein).
+
+**Neues Spiel?** Manche Änderung wirkt nicht in einem laufenden Spielstand. Bei Karten steht „Neues Spiel nötig“, bei vorgegebenen Reichen, Startsystemen, Ursprüngen und Events, die nur beim Spielstart laufen, „Wahrscheinlich neues Spiel nötig“. Das zweite ist eine Vermutung. Steht nichts da, weiß das Werkzeug es nicht.
+Am Fall gibt es dafür den Haken **Braucht ein neues Spiel** (Bugreport und „💬 Entwickler …“). In „Meldungen“ steht dann 🆕 vor dem Status.
+
 - **🪐 Stellaris-Fassungen vergleichen …** (Reiter Mod-Versionen) zeigt, was ein Update des Grundspiels für die Mod heißt:
   - **📦 Stand sichern** vor dem Update drücken, danach ist der alte Stand weg. Das Werkzeug erinnert mit einer Zeile daran. Gesichert werden nur Textdateien, gepackt rund 15 MB. Der Spielordner wird nur gelesen, die Datei bleibt auf deinem PC. Wo die Stände liegen, steht im selben Fenster, **Ordner ändern …** zieht sie auf Wunsch um.
   - Danach zwei Fassungen wählen und **▶ Vergleichen**. Oben steht, was die Mod überschreibt und sich geändert hat, dann Weggefallenes, das die Mod noch benutzt. Der Rest ist zugeklappt.
@@ -524,12 +531,13 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   Fall oder KI, Fehler stehen immer dabei. Strg + F sucht, „📂 Ordner öffnen“ führt zu den Dateien. Wer hochrollt, liest in Ruhe weiter.
 - **Verlauf** (daneben): alle Statusmeldungen seit dem Start. Beide Fenster merken sich ihren Platz und gehen beim nächsten Start wieder auf,
   wenn sie beim Beenden offen waren.
-- **🩺 Absturzbericht** (im Debug-Verlauf, nach einem Fehler im Werkzeug steht „⚠“ am Knopf): für Fehler im Werkzeug selbst. Er zeigt die letzten harten Abstürze
-  (`debug\absturz.log`), Hänger ab 15 Sekunden (`debug\haenger.log`), Programmfehler und den Verlauf. Durchsehen, dazuschreiben, was
-  du gerade gemacht hast, kopieren oder speichern und weitergeben. Oben steht in einem Satz die vermutliche Ursache. Benutzernamen in Pfaden sind entfernt, versendet wird nichts.
-  **🗑 Alte Einträge löschen** legt die drei Protokolle in den Papierkorb, was du oben dazugeschrieben hast, bleibt stehen.
+- **🛠 Problem mit A.R.G.U.S. melden …** (⚙ Einstellungen → Wartung und → Über, im Debug-Verlauf, nach einem Fehler im Werkzeug steht „⚠“ am Knopf): für Fehler im Werkzeug selbst, nicht in der Mod. Der frühere Absturzbericht steckt darin.
+  Drei kurze Felder, dazu stellt das Werkzeug selbst zusammen: Version, Abstürze und Programmfehler, das Ergebnis von „Einrichtung prüfen“, einige Einstellungen, welche KI benutzt wurde und die letzten Knöpfe. **Der offene Fall**, **die letzte Anfrage an eine KI** und **ein Bild** kommen nur mit, wenn du es willst. Bei einem falschen Ergebnis der KI bitte die Anfrage mitgeben.
+  Schlüssel, Anmeldungen, dein Name, der Name deines Rechners, volle Pfade und Adressen aus deinem Netz nimmt das Werkzeug heraus. Unten steht alles, was hinausgeht, du kannst es ändern. **📋 Kopieren** und **💾 Speichern …** zum Weitergeben, **↗ Auf GitHub melden …** öffnet das öffentliche Formular in diesem Repo. Von selbst wird nichts verschickt.
+  **🗑 Alte Einträge löschen** legt die Protokolle der Abstürze, Hänger und Programmfehler in den Papierkorb.
   Ist Windows selbst abgestürzt (Bluescreen) oder ging der PC ohne Herunterfahren aus, steht das mit Code und Uhrzeit dabei. Dafür liest das Werkzeug beim nächsten Start das Ereignisprotokoll von Windows, ohne Adminrechte.
   Nach einem Absturz fragt das Werkzeug beim nächsten Start danach. Das passiert auch, wenn Windows es beim Herunterfahren beendet.
+  Startet das Werkzeug gar nicht, liegt der Bericht als `debug/startfehler.md` da.
 
 ## 6. Fälle
 
@@ -623,9 +631,10 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   - Anhänge und Bilder lädt das Werkzeug erst, wenn du zustimmst. Vorher stehen Name und Größe da. Geladen wird nur von GitHub und nur, was als Bild, Text, Archiv oder Spielstand bekannt ist.
   - Gibt es zu diesem Bericht schon einen Fall, wird er auf Wunsch **ergänzt**: Er bekommt nur, was ihm fehlt, deine Texte bleiben.
   - Der Text stammt von anderen. Das steht auch im Fall dabei, damit eine KI ihn nicht für eine Anweisung hält. Gelesen wird nur, geschickt wird nichts.
-- **💬 Entwickler …** (oben in der Fehlersuche, im Bugreport neben „Status des Falls“ und in „Meldungen“ für den markierten Fall, dort auch im Rechtsklick; in Klammern steht die Zahl der Nachrichten): Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text hier ein. Der Fall bekommt so einen Verlauf, links stehen alle Nachrichten, rechts die gewählte. Speichern geht ohne KI.
-  - **Das ist:** Wähle, was für eine Nachricht es ist: Frage, Fehler bestätigt, Lösung bestätigt, Ist eingebaut, Bitte testen, So gewollt oder Nur zur Kenntnis. Passt dazu ein anderer Status des Falls, steht er darunter, mit **Status übernehmen** stellst du ihn um. Von selbst ändert er sich nie.
+- **💬 Entwickler …** (in der Fehlersuche als Schritt 6, sobald der Fall gemeldet ist, im Bugreport neben „Status des Falls“ und in „Meldungen“ für den markierten Fall, dort auch im Rechtsklick; in Klammern steht die Zahl der Nachrichten): Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text hier ein. Der Fall bekommt so einen Verlauf, links stehen alle Nachrichten, rechts die gewählte. Speichern geht ohne KI.
+  - **Das ist:** Wähle, was für eine Nachricht es ist: Frage, Fehler bestätigt, Lösung bestätigt, Ist eingebaut, Entfernt, Bitte testen, So gewollt oder Nur zur Kenntnis. Darunter steht, wie es weitergeht. Nennt die Nachricht nur einen Teil der Schlüssel aus dem Fall, steht auch das da, bevor du den Status wechselst. Passt dazu ein anderer Status des Falls, steht er darunter, mit **Status übernehmen** stellst du ihn um. Von selbst ändert er sich nie.
     Den Status siehst und änderst du auch oben im Fenster, es ist derselbe wie im Bugreport. Dahinter steht, wie er im Forum heißt, zum Beispiel „bitte nachtesten · Pending Beta Testing“.
+  - **Am falschen Platz eingefügt?** Steht der Text eines Entwicklers in „KI-Analyse“, hilft dort der Rechtsklick **In den Verlauf mit Entwicklern verschieben**. Eine frühere Analyse kommt dabei zurück.
   - **☁ Mit Claude prüfen** schreibt dir eine kurze Erklärung und eine englische Antwort für Discord. Was das Team entscheiden muss, zum Beispiel ab welchem Jahr etwas sinnvoll ist, kennzeichnet Claude als Vorschlag. Die Antwort kannst du ändern. Steht dort schon etwas von dir, bleibt es: **Antwort von Claude übernehmen** tauscht, und zurück geht es genauso. Eine frühere Erklärung steht unter der neuen.
   - **📋 Antwort kopieren** legt sie in die Zwischenablage, danach gilt die Nachricht als beantwortet. Von selbst wird nichts verschickt.
   - **＋ Nebenbefund als neuer Fall:** Nennt Claude in der Erklärung nebenbei einen zweiten Fehler, markiere die Stelle und klicke hier. Daraus wird ein eigener Entwurf mit Hinweis auf diesen Fall, ohne KI. Titel wird der erste Satz, eine Event-ID steht gleich als „Letztes Event“ da. Der offene Fall bleibt offen, **↗ Fall öffnen** führt zum neuen, dort kannst du den Titel gleich ändern. Gibt es zu dem Event oder Schlüssel schon einen anderen Fall, fragt das Werkzeug vorher.

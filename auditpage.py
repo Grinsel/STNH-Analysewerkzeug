@@ -9,6 +9,7 @@ import tkinter as tk
 from tkinter import filedialog, ttk
 
 import audit
+import bars
 import logpage
 import pictures
 import report as rp
@@ -65,10 +66,7 @@ class AuditPage:
         for cid, text, w in cols:
             self.tree.heading(cid, text=text)
             self.tree.column(cid, width=int(w * app.scale), stretch=cid == "note")
-        sb = ttk.Scrollbar(fr, orient="vertical", command=self.tree.yview)
-        self.tree.configure(yscrollcommand=sb.set)
-        self.tree.pack(side="left", fill="both", expand=True)
-        sb.pack(side="left", fill="y")
+        bars.upright(self.tree)
         tables.Table(self.tree, name="audit")
         widetable.Wide(self.tree, app.scale)
         self.hint = EmptyHint(self.tree, self.var_new, self.fill)
@@ -102,6 +100,8 @@ class AuditPage:
     # ---------- Prüfen ----------
     def run(self):
         app, (mod, game) = self.app, self.app._paths()
+        if app._beside and app.hindered():
+            return
         app._set_busy(True, "Prüfe Events, Flags und Ziele …")
 
         def work():
@@ -116,6 +116,8 @@ class AuditPage:
 
     def run_pictures(self):
         app, (mod, game) = self.app, self.app._paths()
+        if app._beside and app.hindered():
+            return
         app._set_busy(True, "Prüfe Bilder und Icons …")
 
         def work():
@@ -212,7 +214,9 @@ class AuditPage:
 
     def to_case(self):
         app, i = self.app, self._chosen()
-        if not i or app._busy:
+        if i and app.hindered():                             # sucht gleich die Skriptstellen
+            return
+        if not i:
             app.var_info.set("Bitte zuerst einen Befund auswählen.")
             return
         app.new_case()                                      # eigener Fall, nichts wird überschrieben

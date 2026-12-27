@@ -389,6 +389,7 @@ class Window(tk.Toplevel):
     def start(self):
         app = self.app
         if app._busy or app.batch:
+            self.var_info.set(app.why_busy())
             return
         self.fresh()
         ways, skipped, todo = self.ways(), [], []

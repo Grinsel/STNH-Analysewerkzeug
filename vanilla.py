@@ -21,6 +21,7 @@ import zlib
 from pathlib import Path
 from tkinter import messagebox, ttk
 
+import bars
 import caseflow
 import cases as cs
 import guard
@@ -286,10 +287,7 @@ class Window(tk.Toplevel):
         for cid, text, w in self.COLUMNS:
             self.tree.heading(cid, text=text)
             self.tree.column(cid, width=int(w * s), stretch=cid == "hint")
-        sb = ttk.Scrollbar(fr, orient="vertical", command=self.tree.yview)
-        self.tree.configure(yscrollcommand=sb.set)
-        self.tree.pack(side="left", fill="both", expand=True)
-        sb.pack(side="left", fill="y")
+        bars.upright(self.tree)
         fr.pack(fill="both", expand=True)
         tables.Table(self.tree, name="vanilla")
         widetable.Wide(self.tree, s)
@@ -336,6 +334,9 @@ class Window(tk.Toplevel):
 
     def _work(self, start: str, job, done):
         app = self.app
+        if app._beside and app.hindered():
+            self.lbl.configure(text=app.why_busy())
+            return
         app._set_busy(True, start)
         self.look()
 
@@ -401,12 +402,12 @@ class Window(tk.Toplevel):
 
     def show(self):
         sel = self.chosen()
-        self.btn_case.configure(state="normal" if sel and not self.app._busy else "disabled")
+        self.btn_case.configure(state="normal" if sel and not self.app.locked else "disabled")
         self.app._set_text(self.txt, sel[0].diff()[:60000] if len(sel) == 1 else "")
 
     def make(self):
         app, sel = self.app, self.chosen()
-        if not sel or app._busy:
+        if not sel or app.locked:
             return
         try:
             app.CASES.mkdir(exist_ok=True)

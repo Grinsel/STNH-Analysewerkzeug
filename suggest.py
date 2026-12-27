@@ -17,6 +17,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
+import bars
 import cases as cs
 import places
 import report as rp
@@ -441,10 +442,7 @@ class IncomePicker(tk.Toplevel):
         ttk.Button(row, text="Abbrechen", command=self.destroy).pack(side="right")
         self.lst = tk.Listbox(f, selectmode="multiple", relief="flat", highlightthickness=0, activestyle="none", bg=p["field"], fg=p["fg"],
                               selectbackground=p["sel"], selectforeground=p["selfg"], font=("Segoe UI", 10))
-        sb = ttk.Scrollbar(f, orient="vertical", command=self.lst.yview)
-        self.lst.configure(yscrollcommand=sb.set)
-        sb.pack(side="right", fill="y")
-        self.lst.pack(fill="both", expand=True)
+        bars.upright(self.lst)
         self.lst.insert("end", *lines)
         self.lst.bind("<<ListboxSelect>>", lambda e: self.count())
         self.bind("<Escape>", lambda e: self.destroy())

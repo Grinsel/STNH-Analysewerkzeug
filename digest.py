@@ -214,6 +214,7 @@ class Preview(tk.Toplevel):
     def ask(self, engine: str):
         app = self.app
         if app._busy:
+            self.var_info.set(app.why_busy())
             return
         if app.case_id(create=False) != self.case:
             self.var_info.set("Dieses Fenster gehört zu einem anderen Fall. Bitte dort öffnen.")
@@ -271,7 +272,7 @@ class Preview(tk.Toplevel):
         if not chosen:
             self.var_info.set("Es ist nichts angekreuzt.")
             return
-        if app._busy:
+        if app.locked:
             self.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
             return
         with caseflow.at(app, self.case) as place:

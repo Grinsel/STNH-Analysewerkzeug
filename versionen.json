@@ -1,5 +1,334 @@
 [
  {
+  "version": "1.153.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Sicherheit: Alles Neue dieser Runde geprüft. Die Testmod schreibt jetzt auch dann nie in die Mod, wenn ihr Ordner nur eine Verknüpfung ist",
+   "Sehr lange oder kaputte Antworten einer KI halten das Werkzeug nicht mehr auf"
+  ],
+  "en": [
+   "Security: everything new in this round was checked. The test mod now never writes into the mod, even if its folder is only a link",
+   "Very long or broken answers from an AI no longer hold up the tool"
+  ],
+  "fi": [
+   "Turvallisuus: kaikki tämän kierroksen uusi tarkistettiin. Testimod ei nyt koskaan kirjoita modiin, vaikka sen kansio olisi vain linkki",
+   "Hyvin pitkät tai rikkinäiset tekoälyn vastaukset eivät enää jumita työkalua"
+  ]
+ },
+ {
+  "version": "1.153.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu: „🛠 Problem mit A.R.G.U.S. melden“ unter ⚙ Einstellungen und im Debug-Verlauf. Drei kurze Felder, den Rest stellt das Werkzeug zusammen. Der Absturzbericht steckt jetzt darin",
+   "Schlüssel, Namen, volle Pfade und Adressen aus deinem Netz fallen heraus. Den offenen Fall, die letzte Anfrage an eine KI oder ein Bild gibst du nur auf Wunsch mit, und verschickt wird nichts von selbst",
+   "Startet das Werkzeug nicht, liegt ein Bericht im Ordner debug"
+  ],
+  "en": [
+   "New: “🛠 Report a problem with A.R.G.U.S.” under ⚙ Settings and in the debug log. Three short fields, the tool puts the rest together. The crash report is now part of it",
+   "Keys, names, full paths and addresses from your network are removed. The open case, the last request to an AI or a picture are only included if you want, and nothing is sent by itself",
+   "If the tool does not start, a report is in the debug folder"
+  ],
+  "fi": [
+   "Uutta: ”🛠 Ilmoita A.R.G.U.S.-ongelmasta” asetuksissa ja debug-lokissa. Kolme lyhyttä kenttää, muun työkalu kokoaa. Kaatumisraportti sisältyy siihen",
+   "Avaimet, nimet, täydet polut ja verkkosi osoitteet poistetaan. Avoin tapaus, viimeisin tekoälypyyntö tai kuva liitetään vain halutessasi, eikä mitään lähetetä itsestään",
+   "Jos työkalu ei käynnisty, raportti on debug-kansiossa"
+  ]
+ },
+ {
+  "version": "1.152.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS, „Anführereigenschaften“: Neue Prüfung zum Stufenaufstieg. Gibt es auf jeder Stufe genug Auswahl, auch bei Undine und Borg, führen die Stufen lückenlos weiter, und welche Eigenschaft kann nie erscheinen?"
+  ],
+  "en": [
+   "MIDAS, “Leader traits”: new check for levelling up. Is there enough to choose from at every level, also for Undine and Borg, do the tiers continue without gaps, and which trait can never appear?"
+  ],
+  "fi": [
+   "MIDAS, johtajien ominaisuudet: uusi tasonnousun tarkistus. Onko jokaisella tasolla tarpeeksi valittavaa, myös Undinella ja Borgilla, jatkuvatko tasot aukottomasti, ja mikä ominaisuus ei voi koskaan ilmestyä?"
+  ]
+ },
+ {
+  "version": "1.151.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS: neuer Bereich „Ursprünge“, dazu die vorgegebenen Reiche. Er prüft Texte, Startsystem, Startflagge, Eigenschaften und was ein Reich beim Start bekommt"
+  ],
+  "en": [
+   "MIDAS: new area “Origins”, including the prescripted empires. It checks texts, start system, start flag, traits and what an empire gets at the start"
+  ],
+  "fi": [
+   "MIDAS: uusi alue ”Alkuperät”, mukana valmiit valtakunnat. Se tarkistaa tekstit, aloitusjärjestelmän, aloituslipun, ominaisuudet ja sen, mitä valtakunta saa alussa"
+  ]
+ },
+ {
+  "version": "1.150.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS: neuer Bereich „Traditionen“, dazu Kategorien und Aufstiegsvorteile. Er prüft Texte und Wirkung, auch in den Varianten einzelner Reiche"
+  ],
+  "en": [
+   "MIDAS: new area “Traditions”, including categories and ascension perks. It checks texts and effects, also in the variants of individual empires"
+  ],
+  "fi": [
+   "MIDAS: uusi alue ”Perinteet”, mukana luokat ja ylösnousemusedut. Se tarkistaa tekstit ja vaikutukset, myös yksittäisten valtakuntien muunnelmissa"
+  ]
+ },
+ {
+  "version": "1.149.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS: neuer Bereich „Waffen“. Er findet Waffen ohne Kampfwerte oder Namen, fehlende Technologien und Icons und Stufen, die schwächer sind als ihr Vorgänger",
+   "Vor dem Start der lokalen KI steht da, wie viele Häppchen es noch sind und wie lange es etwa dauert"
+  ],
+  "en": [
+   "MIDAS: new area “Weapons”. It finds weapons without combat values or names, missing technologies and icons, and tiers that are weaker than the one before",
+   "Before the local AI starts it says how many portions are left and roughly how long it takes"
+  ],
+  "fi": [
+   "MIDAS: uusi alue ”Aseet”. Se löytää aseet ilman taisteluarvoja tai nimeä, puuttuvat teknologiat ja kuvakkeet sekä tasot, jotka ovat edellistä heikompia",
+   "Ennen paikallisen tekoälyn käynnistystä kerrotaan, montako erää on jäljellä ja kauanko se suunnilleen kestää"
+  ]
+ },
+ {
+  "version": "1.148.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Fehlersuche: Neuer Schritt „6. Antwort der Entwickler“. Er ist hervorgehoben, sobald der Fall gemeldet ist, und sagt, ob eine Nachricht wartet oder du nachtesten sollst",
+   "Der Knopf für Antworten aus dem Browser heißt jetzt überall „📥 KI-Antwort einfügen …“"
+  ],
+  "en": [
+   "Troubleshooting: new step “6. Answer from the developers”. It is highlighted once the case is reported and says whether a message is waiting or you should retest",
+   "The button for answers from the browser is now called “📥 Paste AI answer …” everywhere"
+  ],
+  "fi": [
+   "Vianetsintä: uusi vaihe ”6. Kehittäjien vastaus”. Se korostuu, kun tapaus on ilmoitettu, ja kertoo, odottaako viesti vai pitäisikö testata uudelleen",
+   "Selaimesta tuotujen vastausten painikkeella on nyt kaikkialla sama nimi"
+  ]
+ },
+ {
+  "version": "1.148.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Editor: „✨ Änderung vorschlagen lassen“ fragt eine KI nach der Änderung für die Stelle aus dem Fall. Vorher und Nachher stehen nebeneinander, eingebaut wird sie erst auf Klick",
+   "Das Werkzeug prüft jeden Vorschlag ohne KI: Passt die Stelle genau, gibt es die Namen, stimmen die Klammern?",
+   "Code aus der Lösung der Analyse lässt sich markieren und ohne neue Anfrage einfügen"
+  ],
+  "en": [
+   "Editor: “✨ Have a change suggested” asks an AI for the change at the place from the case. Before and after are shown, it is only built in when you click",
+   "The tool checks every suggestion without AI: does the place match exactly, do the names exist, do the brackets match?",
+   "Code from the fix of the analysis can be selected and inserted without a new request"
+  ],
+  "fi": [
+   "Editori: ”✨ Pyydä muutosehdotus” kysyy tekoälyltä muutosta tapauksen kohtaan. Ennen ja jälkeen näytetään, ja muutos lisätään vasta napsautuksesta",
+   "Työkalu tarkistaa jokaisen ehdotuksen ilman tekoälyä: täsmääkö kohta, ovatko nimet olemassa, täsmäävätkö sulut?",
+   "Analyysin ratkaisun koodin voi valita ja lisätä ilman uutta pyyntöä"
+  ]
+ },
+ {
+  "version": "1.147.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Eingebauter Editor für die Testmod: links die Datei mit Zeilennummern, rechts die Lösung der Analyse und der Unterschied zum Original, der sich beim Tippen mitbewegt",
+   "Suchen und ersetzen, zu Zeilen und Fundstellen springen, Klammerpaare hervorheben. Beim Speichern steht da, in welcher Zeile Klammern nicht passen",
+   "Gespeichert wird nur in der Testmod, vorher entsteht eine Sicherung. Ungespeichertes übersteht einen Absturz",
+   "Unter ⚙ Einstellungen, „Allgemein“ kannst du weiter ein anderes Programm wählen"
+  ],
+  "en": [
+   "Built-in editor for the test mod: the file with line numbers on the left, the fix from the analysis and the difference from the original on the right, updated while you type",
+   "Search and replace, jump to lines and places from the case, highlight bracket pairs. When saving it says in which line brackets do not match",
+   "It only saves in the test mod and makes a backup first. Unsaved text survives a crash",
+   "Under ⚙ Settings, “General” you can still choose another program"
+  ],
+  "fi": [
+   "Sisäänrakennettu editori testimodille: vasemmalla tiedosto rivinumeroineen, oikealla analyysin ratkaisu ja ero alkuperäiseen, joka päivittyy kirjoittaessa",
+   "Etsi ja korvaa, siirry riveille ja tapauksen kohtiin, korosta sulkuparit. Tallennettaessa kerrotaan, millä rivillä sulut eivät täsmää",
+   "Se tallentaa vain testimodiin ja tekee ensin varmuuskopion. Tallentamaton teksti säilyy kaatumisessakin",
+   "Kohdassa ⚙ Asetukset, ”Yleiset” voit yhä valita toisen ohjelman"
+  ]
+ },
+ {
+  "version": "1.146.1",
+  "datum": "27.12.2026",
+  "de": [
+   "⚙ Einstellungen, „Allgemein“: Du wählst, mit welchem Editor sich Dateien der Testmod öffnen. Notepad++ und Visual Studio Code springen gleich an die Zeile, die der Fall nennt"
+  ],
+  "en": [
+   "⚙ Settings, “General”: you choose which editor opens files of the test mod. Notepad++ and Visual Studio Code jump straight to the line named in the case"
+  ],
+  "fi": [
+   "⚙ Asetukset, ”Yleiset”: valitset, millä editorilla testimodin tiedostot avautuvat. Notepad++ ja Visual Studio Code siirtyvät suoraan tapauksessa mainitulle riville"
+  ]
+ },
+ {
+  "version": "1.146.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Testmod: Fünf nummerierte Schritte führen von der Datei bis in den Bugreport, der nächste ist hervorgehoben. Dateien und Texte haben eigene Unterreiter, Leeres nimmt keinen Platz mehr weg",
+   "Die Knöpfe sagen, was sie tun: „✎ Kopie anlegen und bearbeiten“, „✎ Bearbeiten“, „Andere Datei …“",
+   "„✓ funktioniert“ ist gesperrt, solange in der Kopie nichts geändert ist. Hat ein Update das Original geändert, steht das oben in Rot"
+  ],
+  "en": [
+   "Test mod: five numbered steps lead from the file to the bug report, the next one is highlighted. Files and texts have their own tabs, empty areas no longer take up space",
+   "The buttons say what they do: “✎ Create copy and edit”, “✎ Edit”, “Other file …”",
+   "“✓ works” is locked as long as nothing has been changed in the copy. If an update changed the original, this is shown at the top in red"
+  ],
+  "fi": [
+   "Testimod: viisi numeroitua vaihetta johtaa tiedostosta virheraporttiin, seuraava on korostettu. Tiedostoilla ja teksteillä on omat välilehdet, tyhjät alueet eivät enää vie tilaa",
+   "Painikkeet kertovat, mitä ne tekevät: ”✎ Luo kopio ja muokkaa”, ”✎ Muokkaa”, ”Muu tiedosto …”",
+   "”✓ toimii” on lukittu, kunnes kopiossa on muutettu jotakin. Jos päivitys muutti alkuperäistä, siitä kerrotaan ylhäällä punaisella"
+  ]
+ },
+ {
+  "version": "1.145.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Benchmarks mit Gemini: An der Grenze je Minute wartet der Lauf von selbst und macht dann weiter, mit Countdown. Bei der Grenze am Tag hält er wie bisher an"
+  ],
+  "en": [
+   "Benchmarks with Gemini: at the limit per minute the run waits by itself and then continues, with a countdown. At the daily limit it stops as before"
+  ],
+  "fi": [
+   "Vertailutestit Geminillä: minuuttirajalla ajo odottaa itsestään ja jatkaa sitten, laskurin kanssa. Päivärajalla se pysähtyy kuten ennenkin"
+  ]
+ },
+ {
+  "version": "1.145.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS zeigt, wie oft die lokale KI recht hatte: bestätigte, widerlegte und ungeprüfte Funde, auch je Modell und Art der Frage",
+   "Urteile lassen sich von Hand eintragen und bleiben dauerhaft erhalten. Widerlegtes wird kein Entwurf mehr",
+   "Unbestätigte Funde des Werkzeugs lassen sich nicht mehr versehentlich melden. Du bestätigst sie im Spiel, lässt Claude prüfen oder meldest sie nach einer Rückfrage trotzdem",
+   "Eine ungeprüfte Ursache einer KI steht im Bericht als Vermutung"
+  ],
+  "en": [
+   "MIDAS shows how often the local AI was right: confirmed, refuted and unchecked findings, also by model and kind of question",
+   "Verdicts can be entered by hand and are kept permanently. Refuted findings no longer become drafts",
+   "Unconfirmed findings of the tool can no longer be reported by accident. Confirm them in the game, have Claude check them, or report them anyway after a question",
+   "An unchecked cause from an AI appears in the report as an assumption"
+  ],
+  "fi": [
+   "MIDAS näyttää, kuinka usein paikallinen tekoäly oli oikeassa: vahvistetut, kumotut ja tarkistamattomat löydökset, myös mallin ja kysymyslajin mukaan",
+   "Arviot voi kirjata käsin, ja ne säilyvät pysyvästi. Kumotuista ei enää synny luonnoksia",
+   "Työkalun vahvistamattomia löydöksiä ei voi enää ilmoittaa vahingossa. Vahvista ne pelissä, anna Clauden tarkistaa tai ilmoita silti kysymyksen jälkeen",
+   "Tekoälyn tarkistamaton syy näkyy raportissa oletuksena"
+  ]
+ },
+ {
+  "version": "1.144.2",
+  "datum": "27.12.2026",
+  "de": [
+   "Abgeschnittene Antworten: Hört Gemini oder die lokale KI mitten im Text auf, steht das jetzt dabei. Ein abgeschnittenes Gutachten zählt als „unklar“",
+   "Sperrt der Filter eines Anbieters eine Antwort, sagt das Werkzeug das verständlich"
+  ],
+  "en": [
+   "Cut-off answers: if Gemini or the local AI stops in the middle of the text, this is now stated. A cut-off review counts as “unclear”",
+   "If a provider’s filter blocks an answer, the tool says so in plain words"
+  ],
+  "fi": [
+   "Katkenneet vastaukset: jos Gemini tai paikallinen tekoäly lopettaa kesken, se kerrotaan nyt. Katkennut arvio on ”epäselvä”",
+   "Jos palveluntarjoajan suodatin estää vastauksen, työkalu kertoo sen ymmärrettävästi"
+  ]
+ },
+ {
+  "version": "1.144.1",
+  "datum": "27.12.2026",
+  "de": [
+   "⚙ Einstellungen, „KI“: Eine Übersicht zeigt, welche KI auf welchem Weg geht und ob sie bereit ist, mit einer kurzen Anleitung für ChatGPT"
+  ],
+  "en": [
+   "⚙ Settings, “AI”: an overview shows which AI works in which way and whether it is ready, with short instructions for ChatGPT"
+  ],
+  "fi": [
+   "⚙ Asetukset, tekoäly: yleiskuva näyttää, mikä tekoäly toimii milläkin tavalla ja onko se valmis, sekä lyhyen ohjeen ChatGPT:lle"
+  ]
+ },
+ {
+  "version": "1.144.0",
+  "datum": "27.12.2026",
+  "de": [
+   "„Was ist neu?“ sieht jetzt auch Karten und vorgegebene Reiche. Bei Karten steht kurz da, welche Systeme neu, entfernt oder verschoben sind",
+   "Neue Spalte „Neues Spiel?“: Was wirkt erst in einem neuen Spiel? Bei Karten sicher, sonst als Vermutung gekennzeichnet",
+   "Neuer Haken am Fall „Braucht ein neues Spiel“, auch im Verlauf mit Entwicklern. Beim Nachtesten und im Testplan steht dann, dass ein neues Spiel nötig ist"
+  ],
+  "en": [
+   "“What’s new?” now also sees maps and prescripted empires. For maps it says briefly which systems are new, removed or moved",
+   "New column “New game?”: what only takes effect in a new game? Certain for maps, otherwise marked as an assumption",
+   "New tick on the case “Needs a new game”, also in the history with developers. When retesting and in the test plan it then says that a new game is needed"
+  ],
+  "fi": [
+   "Versiovertailu näkee nyt myös kartat ja valmiit valtakunnat. Kartoista kerrotaan lyhyesti, mitkä järjestelmät ovat uusia, poistettuja tai siirrettyjä",
+   "Uusi sarake ”Uusi peli?”: mikä vaikuttaa vasta uudessa pelissä? Kartoissa varmaa, muuten merkitty oletukseksi",
+   "Tapauksessa uusi merkintä ”Vaatii uuden pelin”, myös keskustelussa kehittäjien kanssa. Uudelleentestauksessa ja testisuunnitelmassa kerrotaan silloin, että uusi peli tarvitaan"
+  ]
+ },
+ {
+  "version": "1.143.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Antworten von Entwicklern: „KI-Antwort einfügen“ fragt nach, wenn der Text von einem Entwickler stammen könnte, und legt ihn auf Klick in den Verlauf",
+   "Steht so ein Text schon in „KI-Analyse“, verschiebt ihn dort ein Rechtsklick. Eine frühere Analyse kommt zurück",
+   "Ein Text ohne Ursache gilt nicht mehr als Analyse, und ein gemeldeter Fall bekommt nie mehr den Rat „dann melden“",
+   "Im Verlauf steht, wie es nach jeder Nachricht weitergeht und welche Schlüssel des Falls sie nicht nennt. Neue Art: „Entfernt“"
+  ],
+  "en": [
+   "Answers from developers: “Paste AI answer” asks if the text could come from a developer and moves it to the history with one click",
+   "If such a text is already in “AI analysis”, a right-click there moves it. An earlier analysis comes back",
+   "A text without a cause no longer counts as an analysis, and a reported case is never advised to be reported again",
+   "The history shows what to do after each message and which keys of the case it does not name. New kind: “Removed”"
+  ],
+  "fi": [
+   "Kehittäjien vastaukset: tekoälyn vastausta liitettäessä työkalu kysyy, onko teksti kehittäjältä, ja siirtää sen keskusteluun yhdellä napsautuksella",
+   "Jos tällainen teksti on jo tekoälyanalyysissä, sen voi siirtää napsauttamalla hiiren oikealla painikkeella. Aiempi analyysi palautuu",
+   "Teksti ilman syytä ei enää ole analyysi, eikä jo ilmoitettua tapausta enää kehoteta ilmoittamaan",
+   "Keskustelussa näkyy, mitä kunkin viestin jälkeen tehdään ja mitä tapauksen avaimia siinä ei mainita. Uusi laji: ”Poistettu”"
+  ]
+ },
+ {
+  "version": "1.142.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Während MIDAS läuft, lassen sich Fälle öffnen, bearbeiten, anlegen und melden. Gesperrt ist nur, was KI oder Suche braucht, und ein Klick darauf nennt den Grund",
+   "Oben steht, wie weit MIDAS ist. Ein Klick holt das Fenster nach vorn, und „Abbrechen“ sagt, dass es MIDAS abbricht"
+  ],
+  "en": [
+   "While MIDAS is running, cases can be opened, edited, created and reported. Only what needs the AI or the search is locked, and a click on it gives the reason",
+   "The top row shows how far MIDAS has got. A click brings its window to the front, and “Cancel” says that it cancels MIDAS"
+  ],
+  "fi": [
+   "MIDASin ollessa käynnissä tapauksia voi avata, muokata, luoda ja ilmoittaa. Lukittuna on vain se, mikä tarvitsee tekoälyä tai hakua, ja napsautus kertoo syyn",
+   "Yläreunassa näkyy, miten pitkällä MIDAS on. Napsautus tuo ikkunan eteen, ja keskeytyspainike kertoo keskeyttävänsä MIDASin"
+  ]
+ },
+ {
+  "version": "1.141.3",
+  "datum": "27.12.2026",
+  "de": [
+   "Das Git, das Fork mitbringt, wird jetzt auch im neueren Ordner von Fork gefunden",
+   "„Einrichtung prüfen“: Ein fehlendes Git ist kein Fehler mehr, solange der Verlauf der Mod lesbar ist"
+  ],
+  "en": [
+   "The Git that comes with Fork is now also found in Fork’s newer folder",
+   "“Check the setup”: a missing Git is no longer a fault as long as the history of the mod can be read"
+  ],
+  "fi": [
+   "Forkin mukana tuleva Git löytyy nyt myös Forkin uudemmasta kansiosta",
+   "Asetusten tarkistus: puuttuva Git ei ole enää virhe, kunhan modin historia on luettavissa"
+  ]
+ },
+ {
+  "version": "1.141.2",
+  "datum": "27.12.2026",
+  "de": [
+   "Tabellen und Textfelder: Der senkrechte Rollbalken ist jetzt überall ganz zu sehen, auch in schmalen Fenstern. Er wächst mit der Vergrößerung, und der Griff hebt sich besser ab"
+  ],
+  "en": [
+   "Tables and text fields: the vertical scroll bar is now always fully visible, even in narrow windows. It grows with the zoom level, and its handle stands out better"
+  ],
+  "fi": [
+   "Taulukot ja tekstikentät: pystysuora vierityspalkki näkyy nyt aina kokonaan, myös kapeissa ikkunoissa. Se kasvaa suurennuksen mukana, ja sen kahva erottuu paremmin"
+  ]
+ },
+ {
   "version": "1.141.1",
   "datum": "27.12.2026",
   "de": [

@@ -52,6 +52,12 @@ class Rows(unittest.TestCase):
         self.assertEqual({n for n, r in got.items() if r.mark == c.NONE}, {"Ollama", "Bildmodell", "Git", "Claude Code", "Wörterbücher"})
         self.assertFalse([r for r in got.values() if r.mark == c.BAD])
 
+    def test_the_history_counts_not_the_program(self):
+        with mock.patch.object(c.vs, "find_git", lambda: None):
+            self.assertEqual(self.rows()["Git"].mark, c.NONE)                   # der Verlauf ist auch so lesbar
+            with mock.patch.object(c.vs, "recent_versions", lambda *a: []):
+                self.assertEqual(self.rows()["Git"].mark, c.BAD)
+
     def test_faults_are_found(self):
         (self.cases / "a.json").write_text("{}", encoding="utf-8")
         (self.cases / "_archiv" / "b.json").write_text("{halb", encoding="utf-8")

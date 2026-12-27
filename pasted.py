@@ -13,6 +13,7 @@ import re
 import tkinter as tk
 from tkinter import messagebox, ttk
 
+import cases as cs
 import places
 from lang import tr
 
@@ -21,6 +22,7 @@ KNOWN = {h.lower(): h for h in HEADS} | {"kurzfassung": HEADS[5], "discord": HEA
 HEAD = re.compile(r"^[ \t]{0,9}(?:\#{1,6}[ \t]{0,9})?\*{0,3}[ \t]{0,9}(" + "|".join(re.escape(h) for h in KNOWN) + r")[ \t]{0,9}:?[ \t]{0,9}\*{0,3}[ \t]{0,9}:?[ \t]{0,9}$", re.I | re.M)      # überall begrenzt: Ein Text aus lauter Leerzeichen hielte sonst alles auf
 WHO = ("ChatGPT", "Gemini")
 OWN = ("lokal", "claude", "früher")              # so heißen Antworten, die das Werkzeug selbst geholt hat
+AIS = ("chatgpt", "chat gpt", "gpt", "openai", "gemini", "google", "claude", "copilot", "bing", "grok", "deepseek", "mistral", "le chat", "perplexity", "llama", "meta", "qwen", "kimi", "phi", "gemma", "andere ki", "lokal", "ollama", "ki", "ai")
 LEAST, MOST = 20, 60000                          # Zeichen
 NO_HEADS = "Die erwarteten Überschriften fehlen (### Ursache, ### Lösung). Der Text ist trotzdem gespeichert, nur manches lässt sich so nicht prüfen oder übernehmen."
 
@@ -40,13 +42,31 @@ def source(name: str) -> str:
     return f"{name} (eingefügt)" if name.lower() in OWN else name
 
 
+def from_human(name: str, developers, reported: bool, heads: bool) -> bool:
+    """Könnte das ein Entwickler geschrieben haben? Nur eine Vermutung, darum wird gefragt."""
+    low = " ".join(name.lower().split())
+    if not low:
+        return reported and not heads
+    if any(re.match(re.escape(a) + r"(?![a-zäöü])", low) for a in AIS):      # „GPT-5“ ja, „Kim“ nicht
+        return False
+    return low in {str(d).lower() for d in developers} or reported or not heads
+
+
+def restored(answers: list[dict]) -> tuple[str, str]:
+    """(Text für „KI-Analyse“, die Analyse darin) aus der letzten noch vorhandenen Antwort."""
+    text = str(answers[-1].get("text") or "").strip() if answers else ""
+    parts = [p for p in re.split(r"^═══.*═══[ \t]*$", text, flags=re.M) if re.search(r"^#+\s*Ursache", p, re.M)]
+    return text, parts[-1].strip() if parts else text
+
+
 class Window(tk.Toplevel):
     def __init__(self, app):
         super().__init__(app)
         self.app, self.case = app, app.case_id()
         self.review = ("nein", *(x for x in app.REVIEWERS if x != "automatisch"))
         s = app.scale
-        self.title("Antwort einfügen")
+        self.sure = False                                    # der Tester sagt: Das ist von einer KI
+        self.title("KI-Antwort einfügen")
         places.remember(app, self, "paste", (int(760 * s), int(620 * s)))
         self.minsize(int(520 * s), int(360 * s))
         f = ttk.Frame(self, padding=14)
@@ -61,6 +81,7 @@ class Window(tk.Toplevel):
         self.var_name = tk.StringVar(self)
         self.ent = ttk.Entry(row, textvariable=self.var_name, width=18)
         self.ent.pack(side="left")
+        self.var_name.trace_add("write", lambda *_: hasattr(self, "txt") and self.look())
         self.ent.bind("<FocusIn>", lambda e: (self.var_who.set(""), self.look()))
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
@@ -73,6 +94,10 @@ class Window(tk.Toplevel):
         self.cmb.pack(side="left")
         self.lbl = app._wrapped(ttk.Label(f, style="Muted.TLabel"))
         self.lbl.pack(side="bottom", fill="x", pady=(6, 0))
+        self.human = ttk.Frame(f)                            # kommt und geht
+        app._wrapped(ttk.Label(self.human, text="Ist das von einem Entwickler? Dann gehört es in den Verlauf mit Entwicklern, nicht in die Analyse.", foreground=app.pal["warn"])).pack(fill="x", pady=(0, 4))
+        ttk.Button(self.human, text="💬 Ja, in den Verlauf mit Entwicklern", style="Accent.TButton", command=self.to_talk).pack(side="left")
+        ttk.Button(self.human, text="Nein, das ist von einer KI", command=self.is_ai).pack(side="left", padx=8)
         self.txt = app._textbox(f, height=14, mono=False)
         self.txt.master.pack(fill="both", expand=True)
         self.txt.bind("<<Modified>>", lambda e: (self.txt.edit_modified(False), self.look()))
@@ -90,11 +115,31 @@ class Window(tk.Toplevel):
     def text(self) -> str:
         return self.txt.get("1.0", "end-1c").strip()
 
+    @property
+    def asks(self) -> bool:
+        """Steht die Frage nach dem Entwickler gerade da?"""
+        app = self.app
+        r = app.report_page
+        return bool(self.text) and not self.sure and from_human(self.var_who.get() or self.var_name.get(), app.cfg.get("zustaendig", {}).values(), bool(r.link) or r.status not in cs.UNSENT, tidy(self.text)[1])
+
+    def is_ai(self):
+        self.sure = True
+        self.look()
+
+    def to_talk(self):
+        """Text und Namen in den Verlauf des Falls, nichts muss neu eingefügt werden."""
+        if self.app.talk_from(self.case, self.var_who.get() or self.var_name.get(), self.text):
+            self.done()
+
     def look(self):
         n = len(self.text)
-        self.btn.configure(state="normal" if LEAST <= n <= MOST and not self.app.working else "disabled")
+        if self.asks and not self.human.winfo_manager():
+            self.human.pack(side="bottom", fill="x", pady=(8, 0), after=self.lbl)
+        elif not self.asks:
+            self.human.pack_forget()
+        self.btn.configure(state="normal" if LEAST <= n <= MOST and not self.app.working and not self.asks else "disabled")
         self.lbl.configure(text="Gerade läuft noch etwas. Übernehmen geht danach." if self.app.working else f"Zu lang: höchstens {MOST} Zeichen, hier sind es {n}." if n > MOST else
-                           "" if not n else NO_HEADS if not tidy(self.text)[1] else "Die Überschriften sind da.")
+                           "" if not n else "Bitte zuerst die Frage unten beantworten." if self.asks else NO_HEADS if not tidy(self.text)[1] else "Die Überschriften sind da.")
 
     def take(self):
         app = self.app
@@ -117,7 +162,7 @@ class Window(tk.Toplevel):
         self.app.cfg["paste_draft"] = {"case": self.case, "text": self.text} if self.text else {}
 
     def close(self):
-        if self.text and not messagebox.askyesno("Antwort einfügen", "Den eingefügten Text verwerfen?", parent=self, default="no"):
+        if self.text and not messagebox.askyesno("KI-Antwort einfügen", "Den eingefügten Text verwerfen?", parent=self, default="no"):
             return
         self.done()
 

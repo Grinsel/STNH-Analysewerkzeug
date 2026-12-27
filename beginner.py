@@ -13,9 +13,11 @@ from tkinter import filedialog, ttk
 
 import bugsearch
 import cases as cs
+import devtalk
 import locate
 import report as rp
 import settings
+import steps
 from lang import tr
 from tips import tip
 
@@ -166,6 +168,12 @@ class BeginnerPage(ttk.Frame):
         ent.bind("<FocusOut>", lambda e: r.link_entered())
         self.lbl_done = ttk.Label(p, style="Head.TLabel")
         self.lbl_done.pack(anchor="w", pady=8)
+        self.row_talk = ttk.Frame(p)                         # kommt erst, wenn der Fall gemeldet ist
+        ttk.Label(self.row_talk, text=steps.HEADS[6], style="Head.TLabel").pack(side="left")
+        self.btn_talk = ttk.Button(self.row_talk, text=devtalk.button(0), command=app.dev_talk)
+        self.btn_talk.pack(side="left", padx=8)
+        self.lbl_talk = ttk.Label(self.row_talk, style="Muted.TLabel")
+        self.lbl_talk.pack(side="left")
         app.var_image.trace_add("write", lambda *_: self._show_shot())
 
     # ---------- Bausteine ----------
@@ -297,11 +305,15 @@ class BeginnerPage(ttk.Frame):
         self._label()
         self.btn_step.configure(text=r.btn_step.cget("text"), state=str(r.btn_step.cget("state")))
         self.lbl_done.configure(text="✓ Gemeldet, danke! Der Fall ist gespeichert." if r._saved_link else "")
+        if self.app.reported != bool(self.row_talk.winfo_manager()):
+            self.row_talk.pack(anchor="w") if self.app.reported else self.row_talk.pack_forget()
+        self.btn_talk.configure(text=devtalk.button(len(self.app._dialog)))
+        self.lbl_talk.configure(text=devtalk.standing(self.app._dialog, r.status, self.app.reported))
         self.after(300, self._tick)
 
     def next(self):
         app = self.app
-        if app._busy:
+        if app.hindered():
             return
         if self.step == 0:
             text, title = self.txt.get("1.0", "end").strip(), app.report_page.vars["title"].get().strip()

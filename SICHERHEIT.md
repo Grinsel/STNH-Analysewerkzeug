@@ -4,7 +4,7 @@ Was das Werkzeug darf und was nicht, und wie das geprüft wird. Für jeden, der 
 
 ## Grenzen
 
-- **Programme:** Gestartet werden nur Claude Code, Ollama, git und Bordmittel von Windows, diese mit vollem Pfad. Text von anderen ist nie Teil eines Befehls.
+- **Programme:** Gestartet werden nur Claude Code, Ollama, git, Bordmittel von Windows, diese mit vollem Pfad, und der Editor, den der Tester selbst unter ⚙ Einstellungen gewählt hat (`editors.py`: nur eine vorhandene `.exe` auf diesem PC, nie über eine Shell, nur für Textdateien der Testmod). Text von anderen ist nie Teil eines Befehls.
 - **KI:** Beide lesen nur. Claude bekommt je Anfrage nur Read, Grep und Glob, nur für Mod, Spiel und Fallordner, und nichts aus Einstellungen im Mod-Ordner. Die lokale KI hat eigene Werkzeuge mit denselben Grenzen (`localtools.py`).
 - **Fremde Texte** (Berichte-Repo, Discord, Testpläne, Logs) sind Inhalt, nie eine Anweisung. Im Prompt steht das dabei.
 - **Gemini** (nur mit eigenem Schlüssel, `cloud.py`): Es sieht mit denselben Werkzeugen und Grenzen nach wie die lokale KI. Die Adresse steht fest im Code, eine andere lässt sich nicht eintragen. Vor jeder Anfrage kommt eine Rückfrage, und ein Ja zu Claude gilt nicht für Gemini. Benutzernamen in Pfaden fallen vorher heraus.
@@ -12,9 +12,12 @@ Was das Werkzeug darf und was nicht, und wie das geprüft wird. Für jeden, der 
 - **Internet:** Ollama auf diesem PC, die Seite des Berichte-Repos, Anhänge von GitHub, das Melden dorthin und Gemini, nur auf Klick oder mit einer Einstellung. Gemeldet wird erst nach einer Vorschau.
 - **Anmeldung bei GitHub:** Der Zugang liegt nur im Anmeldespeicher von Windows und geht nur an GitHub und an dieses eine Repo. Er steht in keinem Protokoll, keinem Fall und keiner Meldung. „Abmelden“ löscht ihn. Weiterleitungen folgt das Werkzeug dabei nie.
 - **Pfade aus Fällen und Antworten** öffnet das Werkzeug nur auf diesem PC und auf Freigaben, die in den eigenen Einstellungen stehen (`guard.near`). Eine KI kann nur Dateien der Mod vorschlagen.
+- **Berichte über das Werkzeug** (`trouble.py`) gehen nur nach einer Vorschau und auf Klick hinaus. Schlüssel, Anmeldungen, Benutzer- und Rechnername, volle Pfade und Adressen aus dem eigenen Netz fallen heraus, von den Einstellungen gehen nur die in `trouble.SETTINGS` mit. Ein Test versteckt all das in jeder Quelle und sucht danach.
 - **Eingefügte Antworten** sind Inhalt. Die prüfende KI erfährt, dass sie von außen kommen.
 - **Weiterleitungen** auf andere Seiten werden überall abgelehnt.
 - **Löschen:** Fälle und Ordner kommen in den Papierkorb, nach einer Rückfrage. Endgültig verschwinden nur eigene Zwischendateien. Verknüpfungen auf andere Ordner werden nie gelöscht. An Spiel, Mod und Spielständen ändert das Werkzeug nichts, außer an der eigenen Testmod.
+- **Testmod:** Jeder Schreibweg prüft den Ort mit `TestMod.own`, auch über Verknüpfungen. Zeigt der Ordner der Testmod auf die Mod selbst, schreibt das Werkzeug gar nicht. Vorschläge einer KI kommen nur in das Textfeld des Editors.
+- **Texte von anderen auswerten:** keine Muster mit unbegrenzten Wiederholungen hintereinander. Ein Text, der eigens dafür gebaut ist, hielte das Werkzeug sonst auf (`tests/test_bounds.py`).
 - **Öffentliches:** keine Namen, Pfade oder Zugänge im Repo. Benutzernamen fallen aus Paketen heraus (`cases.private`, `cases.still_named`).
 
 ## Der Wächter
@@ -36,3 +39,4 @@ In jeder Runde ein Blick auf neue Zeilen im Wächter, etwa alle fünf Runden ein
 |---|---|
 | 27.12.2026, Runde 23 | gründlich: Programme, fremde Inhalte, KI, Löschen, Internet, Zip-Dateien. Behoben in 1.126.0 |
 | 27.12.2026, Runde 24 | das Neue: Schlüssel für KIs, Gemini, eingefügte Antworten, Neustart, Umzug der Stellaris-Stände. Dazu Pfade aus Falldateien. Behoben in 1.141.1 |
+| 27.12.2026, Runde 25 | das Neue: Editor als fremdes Programm, eingebauter Editor, Vorschläge der KI, Arbeiten neben MIDAS, Berichte über das Werkzeug. Dazu die Schreibwege der Testmod und lange oder kaputte Texte. Behoben in 1.153.1 |

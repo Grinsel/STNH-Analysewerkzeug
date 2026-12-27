@@ -4,6 +4,7 @@ Bereich „Anführereigenschaften“ der Großprüfung (sweep.py): auflisten, oh
   collect   alle Eigenschaften für Anführer aus common/traits der Mod, höhere Stufen bei ihrer ersten
   sure      was sich ohne KI sicher sagen lässt: Texte, Wirkung, Grundgewicht
   tell      eine Eigenschaft als Text für die KI
+Was beim Stufenaufstieg zu wählen ist, prüft levelup.py.
 
 Höhere Stufen ohne eigenen Text sind kein Fehler: Das Spiel nimmt dort den Text der ersten Stufe.
 """
@@ -13,6 +14,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import levelup
 import sweepbase
 from sweepbase import acting, NUMBER, TEXT, Finding, Item, check_text, parse, said, short, values, variables
 
@@ -20,7 +22,7 @@ NAME, ENGLISH = "Anführereigenschaften", "Leader trait"
 FOLDER = "common/traits/"
 CLASSES = {"commander": "Kommandant", "official": "Beamter", "scientist": "Forscher", "legend": "legendär"}
 WIRKUNG, GEWICHT = "Keine Wirkung", "Grundgewicht"
-KINDS = (TEXT, WIRKUNG, GEWICHT)
+KINDS = (TEXT, WIRKUNG, GEWICHT, levelup.AUFSTIEG)
 FAR = 3.0                                        # so viel mehr oder weniger als im Grundspiel gilt als starke Abweichung
 # Blöcke und Angaben, die im Spiel etwas bewirken. Wer nichts davon hat, zeigt höchstens Text an
 EFFECTS = re.compile(r"modifier$|^on_gained_effect$|^(?:immortal_leaders|ftl_inhibitor|can_retreat|assembly_score|fleet_specialization_tag)$")
@@ -180,6 +182,7 @@ def sure(w: World) -> list[Finding]:
             n, o = f"{now:g}", f"{was:g}"
             named = f" ({said} statt {was_said})" if said != n or was_said != o else ""
             out.append(Finding(GEWICHT, t.key, f"gewicht {said} {was_said} {n} {o}", f"Grundgewicht {n}, im Grundspiel {o}{named}", f"base weight is {n}, {o} in the base game" + (f" (`{said}` instead of `{was_said}`)" if named else "")))
+    out += levelup.sure(w.traits, w.lines, lambda t: weight(t, w.vars)[1], w.old)
     return out
 
 

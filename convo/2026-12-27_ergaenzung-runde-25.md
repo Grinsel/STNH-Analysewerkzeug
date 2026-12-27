@@ -1,7 +1,7 @@
 # Ergänzung zur fünfundzwanzigsten Runde
 
-Status: offen (wartet auf den Claude von Grinsel)
-Ergebnis: –
+Status: offen (wartet auf Spock: Pull Requests 191 und 196 ansehen und übernehmen)
+Ergebnis: 1.148.1 (G168) 1.153.0 (G169), Antworten und Testliste stehen in `2026-12-27_fuenfundzwanzigste-runde.md`
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 

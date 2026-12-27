@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf den Claude von Grinsel)
-Ergebnis: –
+Status: offen (wartet auf Spock: Pull Requests 178 bis 197 ansehen und übernehmen, unten steht die Testliste)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160) 1.148.1 (G168) 1.149.0 (G161) 1.150.0 (G162) 1.151.0 (G163) 1.152.0 (G164) 1.153.0 (G169) 1.153.1 (G165)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -254,3 +254,262 @@ Für alle vier gilt der Aufbau aus `sweepbase.py`: erst ohne KI, dann in Häppch
 ---
 
 **Zum Schluss** bitte wie immer: Ergebnis je Punkt, eine kurze Testliste für Spock mit dem Wichtigsten zuerst, und ehrlich, was nicht geprüft ist.
+
+## 2026-12-27 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.141.1) auf.
+
+
+### G150 Senkrechter Rollbalken (1.141.2)
+
+- Deine Ursache stimmt: Die Tabelle nahm sich den Platz zuerst. Das Anlegen steht jetzt an einer Stelle, `bars.upright`, und der Balken kommt dort zuerst. Alle genannten Stellen benutzen sie.
+- Der Balken ist 14 Pixel breit mal Vergrößerung, senkrecht und waagerecht. Der Testplan behält seinen breiteren für den Finger.
+- Der Griff hat eine eigene Farbe zwischen Knopf und gedämpfter Schrift, je Design berechnet.
+- Neuer Test: jede Tabelle in jedem Reiter, Fenster 1000 × 660, „Rund“ und „Klassisch“.
+
+### G151 Git von Fork (1.141.3)
+
+- `find_git` sucht auch unter `Fork\git\*`, die alten Wege bleiben. Über alle Ordner von Fork hinweg gewinnt die höchste Nummer, als Zahl verglichen.
+- „Einrichtung prüfen“: Fehlt `git.exe` und der Verlauf der Mod ist lesbar, steht dort „–“. Ein „✗“ gibt es nur noch, wenn der Verlauf selbst fehlt.
+- Beim Spielstand nennt der Hinweis jetzt den wahren Grund: Im Mod-Ordner steht nicht, wann welche Version da war.
+
+### G152 Weiterarbeiten, während MIDAS läuft (1.142.0)
+
+- Das Werkzeug unterscheidet jetzt `_busy` (KI oder Suche belegt) und `locked` (der offene Fall ist in Arbeit). Läuft nur MIDAS, ist `locked` falsch.
+- **Geht nebenher:** Fälle öffnen, bearbeiten, anlegen, zusammenlegen, löschen, Archiv, Status, Tags, Verlauf mit Entwicklern, Bugreport, Testmod, Testplan, Entwürfe aus MIDAS selbst. Neue Fälle in „Meldungen“ fallen auch während des Laufs auf.
+- **Gesperrt, mit Grund:** zweite KI-Anfrage, Übersetzen des Bugreports, Suche im Mod, Vergleich, Events und Bilder prüfen, Wechsel des Mod-Ordners. Auch ein Klick auf einen grauen Knopf nennt den Grund.
+- **Oben links** steht „MIDAS: 12 von 61“ als Knopf, unabhängig von den Meldungen unten. Daneben „⏹ MIDAS abbrechen“.
+- **Nichts vermischt sich:** Fall und Ordner einer Anfrage werden beim Start festgehalten (`_run_of`). Das Ende einer anderen Arbeit beendet den Lauf nicht mehr. Fehler von MIDAS stehen nicht mehr im Protokoll des offenen Falls.
+- Gilt für die Prüfung ohne KI, mit der lokalen KI und für „Von Claude gegenprüfen“. Für Benchmarks und Reihen von Entwürfen bleibt alles wie bisher.
+
+### G153 Antwort eines Entwicklers (1.143.0)
+
+- **Knopf** heißt „📥 Antwort einer KI einfügen …“. Bei einem gemeldeten Fall ohne Nachricht ist „💬 Entwickler …“ hervorgehoben.
+- **Nachfrage im Fenster:** Sie kommt bei einem Namen aus `cfg["zustaendig"]` immer, bei anderen unbekannten Namen, wenn der Fall gemeldet ist oder die Überschriften fehlen. Bis zur Antwort ist „Übernehmen“ gesperrt. Ein Knopf legt Text und Namen in den Verlauf.
+- **Nachträglich:** Rechtsklick in „KI-Analyse“, „In den Verlauf mit Entwicklern verschieben“, mit Rückfrage. Die letzte noch vorhandene Antwort einer KI kommt zurück, ohne ihr Urteil, denn das ist nicht je Antwort gespeichert. Der alte Text steht zusätzlich im Debug-Protokoll.
+- **Keine Analyse:** Fehlt „Ursache“ und gab es keine Gegenprüfung, steht dort „Das ist keine Analyse“, auch bei alten Fällen. In „Meldungen“ steht „? keine Analyse“. Bei gemeldeten Fällen rät der Kasten nie mehr zum Melden.
+- **Im Verlauf:** ein Satz „Wie weiter“ je Art, neue Art „Entfernt“. Kommt eine Nachricht aus dem anderen Fenster, ist die Art nach Stichwörtern vorbelegt, du kannst sie ändern.
+- **Nur ein Teil beantwortet:** Der Hinweis steht über „Status übernehmen“. Nennt die Nachricht gar keinen Schlüssel („Fixed.“), kommt er nicht, dann gilt sie wohl dem ganzen Fall.
+
+**Für den Fall `2026-12-25_205909`:** öffnen, Rechtsklick in „KI-Analyse“, verschieben, im Verlauf den Status prüfen.
+
+### G154 „Neues Spiel nötig“ (1.144.0)
+
+- **Zuerst der Fehler:** `map` und `prescripted_countries` stehen jetzt in `modnews.FOLDERS`. „Bitte nachtesten?“ benutzt dieselbe Liste und sieht sie damit auch.
+- **Karten** werden nach Systemen verglichen: neu, entfernt, verschoben, sonst geändert, dazu andere Angaben. Geprüft an allen Karten der installierten Mod, alle Systeme werden erkannt (bis zu 3.757 je Karte).
+- **Schild und Spalte „Neues Spiel?“** mit Grund, die Spalte lässt sich filtern. „Wahrscheinlich“ trägt den Zusatz, dass es eine Vermutung ist. Steht nichts da, heißt das nur, dass das Werkzeug es nicht weiß.
+- **Events beim Spielstart:** alles, was von `on_game_start…` erreichbar ist und von nirgendwo sonst gerufen wird. In der installierten Mod sind das 118. Gelesen wird die installierte Mod, nicht der alte Stand im Verlauf. Das kostet beim Vergleich etwa zwei Sekunden, nur wenn sich Events geändert haben.
+- **Haken „Braucht ein neues Spiel“** im Bugreport und in „💬 Entwickler …“, dort mit Vorschlag, wenn die Nachricht davon spricht. In „Meldungen“ steht dafür 🆕 vor dem Status, keine eigene Spalte.
+- **Beim Nachtesten und im Testplan** kommt der Satz mit der Version, mit der der Spielstand begann. Ist sie unbekannt, steht nur „Zum Nachtesten ein neues Spiel starten.“
+
+**Nicht geprüft:** deine genannten Vergleiche (7e555e79 und f97c0bb9). Auf Grinsels PC hat die Mod keinen Git-Verlauf. Der Vergleich ist mit einem kleinen nachgebauten Verlauf getestet.
+
+### G155 Welche KI geht auf welchem Weg? (1.144.1)
+
+- Die Tabelle steht oben unter ⚙ Einstellungen, „KI“, mit deinen Spalten und Zeilen. Der Zustand kommt aus dem, was das Werkzeug schon weiß, gefragt wird keine KI.
+- Knopf „ChatGPT: So geht es“ mit drei Schritten.
+- Der Bereich rollt jetzt, damit das Fenster nicht höher wird als bisher.
+
+### G156 Abgeschnittene Antwort (1.144.2)
+
+- `finish_reason` wird jetzt ausgewertet. Bei `length` steht der Hinweis in „KI-Analyse“, oben in der Fehleranalyse und unten in der Meldung. Der Text bleibt, neu gefragt wird nicht.
+- Ein abgeschnittenes Gutachten zählt als „unklar“, auch wenn „BESTÄTIGT“ schon dastand.
+- `content_filter` und eine leere Antwort haben eigene Sätze.
+- **Lokale KI:** Dort fehlte es ebenso, `done_reason` wird jetzt genauso behandelt. In MIDAS erscheint der Hinweis nicht, dort wird nach fehlenden Antworten ohnehin noch einmal gefragt.
+
+### G166 Trefferquote und unbestätigte Funde (1.145.0)
+
+**Trefferquote**
+- In MIDAS steht je Modell ein Satz wie in deinem Beispiel, Prozent ab 20 geprüften Funden. „Trefferquote …“ zeigt die Zahlen je Modell und Art der Frage. Funde ohne KI zählen eigens.
+- Ein Fund ist eine Zeile der Tabelle, also eine Ursache. Mehrere Stufen derselben Eigenschaft zählen einmal.
+- Urteile stehen dauerhaft in `grosspruefung/urteile.json`, mit Quelle, Grund und Datum. Schon vorhandene Urteile von Claude werden beim ersten Öffnen übernommen. Ist die Datei nicht lesbar, wird sie nie überschrieben.
+- „✎ Urteil eintragen …“ für markierte Zeilen, mit Quelle (Claude, Test im Spiel, Entwickler) und Pflichtsatz. Damit kannst du die 21 Staatselemente nachtragen.
+- Aus Fällen folgt das Urteil über den Status, wie von dir beschrieben. Bei einem Sammelfall gilt der Status für alle seine Funde.
+
+**Unbestätigtes**
+- Schild „Unbestätigt“ in „Meldungen“ (Spalte „Art“, zum Filtern) und im Bugreport, dort mit den Wegen als Knöpfen.
+- Gesperrt sind Kopieren für Discord, Paket, Melden ins Berichte-Repo und „bereit“, auch über die Übersicht und die Taste.
+- Es fällt weg, wenn Claude in MIDAS oder als Prüfer im Fall bestätigt, oder mit „👁 Im Spiel gesehen“. Eine Bestätigung nur durch die lokale KI reicht nicht.
+- „Trotzdem melden …“ fragt nach. Danach steht der Hinweis ganz oben im Bericht, auch im Berichte-Repo.
+- Es gilt auch für Entwürfe aus „Ähnliche Fehler“. Ältere Entwürfe werden an ihrer Beschreibung eingeordnet, im Zweifel als unbestätigt.
+- **Sammelfall:** nur Bestätigtes vorgewählt, den Rest nimmst du einzeln dazu. Hängst du Unbestätigtes an einen eigenen Fall, steht es dort je Zeile dabei.
+- **Eigene Fälle** sind nie gesperrt. Eine Ursache einer KI ohne Bestätigung heißt im Bericht „assumption by an AI, not verified“.
+
+### G167 Benchmark mit Gemini wartet (1.145.1)
+
+- Gewartet wird vor der einzelnen Anfrage, nicht vor der ganzen Aufgabe. Sonst begänne eine Analyse mit vielen Schritten jedes Mal von vorn.
+- Nennt Google eine Wartezeit, gilt die, sonst eine gute Minute. Der Countdown steht im Fenster, „Abbrechen“ und „Anhalten“ wirken sofort. Die Wartezeit zählt nicht zur gemessenen Dauer.
+- Grenze am Tag, fehlendes Guthaben oder eine Wartezeit über fünf Minuten: anhalten wie bisher.
+- Ist die Art der Grenze nicht zu erkennen, wartet der Lauf höchstens dreimal hintereinander. Steht dort sicher „je Minute“, höchstens zehnmal.
+- Eine einzelne Analyse wiederholt weiter nichts von selbst.
+
+**Nicht geprüft:** eine echte Meldung von Google. Erkannt wird die Form, die Google für seine Fehler beschreibt (`retryDelay`, `quotaId`), dazu `Retry-After` und der Satz „retry in … s“.
+
+### G157 Testmod, verständlicher Ablauf (1.146.0)
+
+- Fünf Schritte, der nächste ist hervorgehoben. Ob du schon getestet hast, erkennt das Werkzeug daran, dass Stellaris seit der letzten Änderung ein neues `error.log` angelegt hat.
+- Unterreiter „Skriptdateien“ und „Texte“, vorn steht der, zu dem der Fall etwas hat. Wählst du selbst einen, bleibt er. Leere Listen sind eine Zeile mit dem Grund.
+- Knöpfe umbenannt wie gewünscht, „Herausnehmen“ heißt jetzt „Datei herausnehmen“ und „Text herausnehmen“.
+- „✓ funktioniert“ ist bei ungeänderten Kopien gesperrt, mit Grund. „✗ funktioniert nicht“ geht weiter.
+- „Veraltet“ steht oben in Rot, mit Dateinamen und was zu tun ist.
+- „Lösung laut KI-Analyse“ zeigt fett und Code richtig an.
+- Speicherst du im Editor und kommst zurück, sieht der Reiter das von selbst.
+
+### G158 Editor wählen (1.146.1)
+
+- ⚙ Einstellungen, „Allgemein“: Standard von Windows, gefundene Editoren (Notepad++, Visual Studio Code) und „Anderes Programm …“. „Eingebaut“ kommt mit G159 dazu.
+- Zeile: zuerst die, die die Analyse zu genau dieser Datei nennt, sonst die der Fundstelle. Schalter laut Beschreibung der Hersteller: `-n<Zeile>` und `--goto Datei:Zeile`.
+- Gestartet wird nur eine vorhandene `.exe` auf diesem PC, als Liste, nie über eine Shell und nie die `code.cmd`. Die Datei steht immer mit vollem Pfad da, ein Name mit `-` am Anfang kann also kein Schalter werden.
+- Fehlt das Programm später, fragt das Werkzeug, ob es den Standard von Windows nehmen soll.
+
+### G159 Eingebauter Editor (1.147.0)
+
+- Aufbau wie gewünscht, der Unterschied wird im Hintergrund berechnet. Er ist jetzt die Vorgabe unter „Editor für die Testmod“, dort lässt sich weiter ein anderes Programm wählen.
+- **Kann:** suchen und ersetzen, Zeile, Fundstellen des Falls, rückgängig, Kommentare, Texte und Klammerpaare hervorheben. Neue Zeilen rücken so weit ein wie die alte.
+- **Bytes bleiben:** BOM und Zeilenenden, auch wenn sie in einer Datei gemischt sind. Gegengeprüft an allen 3.123 Skriptdateien der installierten Mod: gelesen und zurückgewandelt sind sie Byte für Byte gleich. Lässt sich eine Datei nicht fehlerfrei lesen, geht nur ansehen.
+- **Klammern:** An denselben 3.123 Dateien schlägt die Prüfung nirgends an. Fehlt eine Klammer, nennt sie die Zeile, an der es auffällt, nicht das Ende der Datei.
+- **Nichts geht verloren:** Sicherung vor dem ersten Speichern je Sitzung, Rückfrage beim Schließen und wenn ein anderes Programm gespeichert hat, Entwurf gut eine Sekunde nach dem letzten Tastendruck.
+- **Nur die Testmod:** Vor jedem Speichern wird der Ort neu geprüft (`TestMod.own`), auch über Verknüpfungen. Dafür gibt es einen Test.
+- **Lange Dateien:** gefärbt wird nur, was zu sehen ist. Ein Test öffnet 19.000 Zeilen und misst das Tippen.
+
+### G160 Vorschläge der KI einbauen (1.148.0)
+
+- Knopf im Editor mit lokaler KI, Claude und Gemini, mit der üblichen Rückfrage. Die KI bekommt die Analyse und den Block um die Stelle des Falls, oder das, was du markiert hast. Der Prompt der normalen Analyse ist unverändert.
+- Vorher und Nachher, „✓ Einbauen“ und „Verwerfen“. Eingebaut wird nur ins Textfeld, Strg + Z nimmt es als Ganzes zurück. Tippst du inzwischen weiter, wird die Stelle neu gesucht.
+- Steht der bisherige Text nicht genau einmal da, ist „Einbauen“ gesperrt und der Editor springt zur vermuteten Stelle.
+- Einwände ohne KI: erfundene Dateien, neue Namen, die weder in der Mod noch im Grundspiel vorkommen, und Klammern. `chain.check_claims` passte dafür nicht, es prüft eine ganze Analyse gegen ihre Belege. Nachgeschlagen wird im selben Verzeichnis wie bei „Meintest du …?“.
+- „⤵ Markiertes einfügen“ übernimmt Code aus der Lösung ohne neue Anfrage.
+- Die Notiz der Testmod nennt die KI, aber nur, wenn die Änderung beim Speichern noch dasteht. „Funktioniert“ setzt nur der Tester.
+- Betrifft ein Vorschlag eine andere Datei der Mod, sagt das Werkzeug, dass du sie zuerst holen musst.
+
+### G168 KI-Antwort und Antwort der Entwickler (1.148.1)
+
+G153 war schon gestellt, darum ein eigener Pull Request.
+
+- Überall „📥 KI-Antwort einfügen …“, auch im Fenstertitel, in Hinweisen und in der Anleitung.
+- **Schritt 6** hat eine eigene Zeile unter Schritt 5. Daneben passte er im kleinsten Fenster nicht. Vor dem Melden steht dort grau „nach dem Melden“, danach der Knopf und der Stand, zum Beispiel „1 Nachricht wartet auf Antwort“ oder „Nach dem nächsten Update nachtesten“.
+- Der Knopf links oben ist weg, es gibt nur noch diesen, den im Bugreport und den in „Meldungen“, alle mit demselben Namen.
+- Anfänger-Modus: dieselbe Zeile unter dem Link zum Beitrag, erst nach dem Melden.
+
+### G161 MIDAS: Waffen (1.149.0)
+
+Gerechnet an der installierten Mod auf Grinsels PC, das ist vielleicht nicht genau dein Stand, und am unveränderten Grundspiel.
+
+| Fund | Mod | Grundspiel |
+|---|---|---|
+| Waffe ohne Kampfwerte | 39, davon 28 unsichtbare | 0 |
+| Name fehlt | 24 | 0 |
+| Zeile in der Tabelle ohne Waffe | 0, siehe unten | 36, darum nur Verdacht |
+| Stufe schwächer als ihr Vorgänger | 4 | 0, trotzdem nur Verdacht |
+| Fehlende Technologie, nächste Stufe oder Icon | 0 | 0 |
+
+- **39 Waffen ohne Werte** wie bei dir. Bei 35 davon liegt es daran, dass die Tabelle der Mod die des Grundspiels ganz ersetzt und deren Zeilen weglässt, zum Beispiel `STELLARITE_BEAM`. Das steht im Fund dabei. Bleiben 4: `AUTOCANNON_1` bis `3` und `EXTRA_LARGE_PULSE_PHASER_4`.
+- **Zeilen ohne Waffe:** Deine 10 kommen zustande, wenn man nur in der Mod sucht. Acht davon gehören zu Bauteilen des Grundspiels, die im Spiel weiter gelten, zum Beispiel `ELDER_SPACE_WHALE_WEAPON`. Die Regel bleibt, zurzeit findet sie nichts.
+- **24 statt 89 Waffen ohne Namen:** Heißt die Waffe wie ihr `component_set`, gilt sie als benannt.
+- Schwächer heißt unter 90 % Schaden je Tag, Trefferchance und die drei Schadensfaktoren eingerechnet.
+- Größen und Stufen einer Waffe kommen in dasselbe Häppchen. An die KI gehen nur Waffen mit Beschreibung und Werten, gleiche Texte mit gleichen Faktoren einmal. Das sind hier 863 von 1.433.
+- Vor dem Start steht, wie viele Häppchen es sind. Die Dauer kennt das Werkzeug erst nach dem ersten Häppchen mit diesem Modell, danach merkt es sie sich.
+
+**Nicht geprüft:** ob die Funde im Spiel wirklich zu sehen sind, und wie gut die lokale KI hier antwortet.
+
+### G162 MIDAS: Traditionen (1.150.0)
+
+Gerechnet wie bei den Waffen: 569 Einträge der Mod, Traditionen, Kategorien und Aufstiegsvorteile zusammen.
+
+| Fund | Mod | Grundspiel |
+|---|---|---|
+| Leerer Tooltip verdeckt Wirkung | 6 | 1 |
+| Unbekannter Modifikator | 7 | 0 |
+| Keine Wirkung | 2 | 0 |
+| Variante ohne Wirkung, andere haben eine | 2 | 1 |
+| Text fehlt oder ist noch Englisch | 6 | 0 |
+| Tradition ohne Kategorie, Verweis ins Leere | 0 | 0 |
+
+- Dein Fall `tr_harmony_undine_4` wird gefunden, dazu zum Beispiel `tr_futility_borg_5` und `ap_galactic_contender`. Der Text `BLANK_STRING` besteht nur aus einem Zeilenumbruch.
+- **Unbekannte Modifikatoren:** zum Beispiel `subject_tribute_mult` in vier Traditionen und `subject_integration_influence_cost_mult`. Sie kommen im ganzen Grundspiel nicht vor und haben keinen Namen, vielleicht stammen sie aus einer alten Fassung von Stellaris.
+- Bis auf fehlende Texte und Verweise ist alles nur ein Verdacht.
+- Die KI vergleicht Text und Wirkung, auch je Variante. Gefragt wird nur, wo es beides gibt, das sind 218 Einträge.
+
+### G163 MIDAS: Ursprünge (1.151.0)
+
+Alle 114 Ursprünge der Mod sind dabei, 40 davon sind abgeschaltet und werden nur gezählt. Dazu 112 vorgegebene Reiche. Gerechnet wie bei den Waffen.
+
+| Fund | Mod | Grundspiel |
+|---|---|---|
+| Startsystem gibt es nicht | 2, beide bei `origin_fear_of_the_dark` | 0 |
+| Startflagge, nach der niemand fragt | 29 Stellen, nur Verdacht | 4 |
+| Text oder Name eines Modifikators | 9 | 1 |
+| Text nennt ein abgeschaltetes Gebäude | 1 | 0 |
+| Vorgegebenes Reich verweist ins Leere | 0 | 0 |
+
+- **Startflaggen:** Fast alles ist `custom_start_screen`. Im Grundspiel fragt ein Skript danach, in der Mod keins mehr. Gleiche Ursache ist in der Tabelle eine Zeile.
+- **Gaben beim Start** kommen aus derselben Auswertung wie bei den Staatselementen: Skripte zum Spielstart, die nach dem Ursprung fragen. Geprüft wird, ob es Technologie, Gebäude und Event gibt.
+- **Vorgegebene Reiche:** Ursprung, Staatselemente, Herrschafts- und Regierungsform, Ethik, Speziesklasse, Eigenschaften, Planetenklasse und Startsystem. Ein leeres Startsystem heißt „zufällig“ und zählt nicht.
+- Die gespeicherten Ergebnisse der Staatselemente bleiben gültig, ihr Bereich ist unverändert. Dafür gibt es einen Test.
+
+### G164 MIDAS: Stufenaufstieg der Anführer (1.152.0)
+
+Gebaut nach deiner Annahme, als neue Art „Aufstieg“ im Bereich „Anführereigenschaften“. Texte, Wirkung und Gewicht sind nicht doppelt, gespeicherte Ergebnisse bleiben gültig. **Grinsel hat die Frage noch nicht beantwortet.** Meint Grinsel etwas anderes, bauen wir es dazu.
+
+Gerechnet an 1.083 Eigenschaften der Mod:
+
+| Fund, alles nur Verdacht | Mod | Grundspiel |
+|---|---|---|
+| Auf einer Stufe gibt es nichts zu wählen | 0 | 0 |
+| Stufe für eine Klasse nicht zu erreichen | 1 (`leader_trait_maniacal_3`, wie im Grundspiel) | 1 |
+| Kette der Stufen unterbrochen | 1 (wie im Grundspiel) | 1 |
+| Kann nie erscheinen | 108 | 4 |
+
+- **Auswahl:** Kommandanten, Beamte und Forscher, je für ein gewöhnliches Reich, Undine und Borg: genug vor der Unterklasse, eine Unterklasse auf Stufe 4, zu jeder Unterklasse Veteranen-Eigenschaften und ab Stufe 8 eine Bestimmung. Überall ist etwas da.
+- **Wie sicher ist das?** Bedingungen lassen sich ohne Spiel nur zum Teil ausrechnen. Was offen bleibt, zählt zugunsten der Mod. „0“ heißt also: Nichts ist nachweislich leer.
+- **Kann nie erscheinen:** Sie sind von der Auswahl ausgenommen, und kein Skript vergibt sie, auch nicht über zusammengesetzte Namen. 102 der 108 stammen aus dem Grundspiel, die Mod hat wohl die Stelle ersetzt, die sie dort vergibt. Sie stehen zusammen in einer Zeile. Sie schaden nicht, können aber weg.
+
+### G169 „Problem mit A.R.G.U.S. melden“ (1.153.0)
+
+- **Wo:** ⚙ Einstellungen unter „Wartung“ und „Über“ und im Debug-Verlauf statt „🩺 Absturzbericht“. Nach einem Programmfehler fällt der Knopf unten rechts wie bisher auf. Die Frage nach einem Absturz führt auch dorthin.
+- **Inhalt** wie gewünscht, dreizehn gleichbleibende Überschriften auf Englisch, damit jede KI sie versteht. Die Haken für Fall und letzte KI-Anfrage sind immer erst aus.
+- **Vorschau** lässt sich ändern. Schreibst du selbst hinein, baut das Werkzeug sie nicht mehr um, außer du klickst auf „↺ Neu zusammenstellen“. Vor dem Kopieren, Speichern und Melden sieht es noch einmal nach und fragt, wenn noch ein Name, Pfad oder Schlüssel dasteht. `cases.still_named` kennt nur Dateien und den Benutzernamen, darum gibt es dafür `trouble.leaks`.
+- **Letzte Schritte:** Knöpfe, Tasten, Reiter und Fenster. Meldungen und Rückfragen fehlen mit Absicht, dort stehen Titel von Fällen.
+- **Bilder** kommen aus der Zwischenablage oder einer Datei, dann wird es ein Zip. Was darauf zu lesen ist, kann das Werkzeug nicht prüfen, das steht dabei.
+- **Kennung** aus Fehlerart, Datei und Funktion, ohne Zeilennummer, denn die ändert sich mit jeder Version.
+- **GitHub:** Nach einer Rückfrage wird der Text kopiert und das Formular geöffnet. Vorlage: `.github/ISSUE_TEMPLATE/werkzeug.md`, ein Test vergleicht die Überschriften.
+- **Startet nicht:** `debug/startfehler.md`, auch wenn schon das Laden scheitert. Die Meldung nennt den Ort.
+- `FEHLER_IM_WERKZEUG.md` ist für jede KI geschrieben.
+
+**„Issues“ sind in diesem Repo eingeschaltet,** das ist nachgesehen. Die Vorlage gilt erst, wenn sie auf `master` liegt.
+
+### G165 Sicherheit, Blick auf diese Runde (1.153.1)
+
+- **Fremdes Programm:** In der Befehlszeile stehen nur das gewählte Programm, eine Zeilennummer und der volle Pfad einer Textdatei der Testmod, als Liste. Leerzeichen, Anführungszeichen und Namen mit `-` am Anfang sind getestet.
+- **Schreiben:** Editor und Vorschläge kommen nicht aus der Testmod hinaus. **Gefunden und behoben:** Bei den älteren Schreibwegen der Testmod fehlte dieselbe Prüfung. Jetzt gehen alle durch `TestMod.own`.
+- **Text der KI und der Entwickler** bleibt Inhalt. **Gefunden und behoben:** Zwei neue Auswertungen dieser Runde wurden bei eigens gebauten Texten sehr langsam. Alle neuen sind jetzt gemessen, dazu gibt es einen Test.
+- **Paralleles Arbeiten:** Läuft MIDAS, startet keine zweite Anfrage und wird keine Zustimmung geholt. Fall und Ordner einer Anfrage stehen beim Start fest.
+- **Berichte über das Werkzeug:** siehe G169.
+- Wächter, Tabelle und der Satz zu den gestarteten Programmen in `SICHERHEIT.md` sind nachgetragen.
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **MIDAS nebenher (G152):** Großprüfung mit der lokalen KI starten, dann drei Fälle öffnen, etwas ändern, speichern. Oben muss „MIDAS: … von …“ weiterzählen.
+2. **Fall `2026-12-25_205909` (G153):** Rechtsklick in „KI-Analyse“, in den Verlauf verschieben.
+3. **Testmod mit dem eingebauten Editor (G157, G159):** Kopie anlegen, ändern, speichern, im Spiel testen. Danach in Fork nachsehen, dass die Beta unverändert ist.
+4. **Unbestätigter Fund (G166):** aus MIDAS einen Verdacht zum Entwurf machen und versuchen, ihn zu kopieren. Und die 21 Urteile zu den Staatselementen mit „✎ Urteil eintragen“ nachtragen.
+5. **„Was ist neu?“ (G154):** 7e555e79 gegen f97c0bb9. Die Karte 23 muss mit „Neues Spiel nötig“ dastehen.
+6. **Problem melden (G169):** Bericht mit allen Haken ansehen. Steht irgendwo noch etwas Privates?
+7. **Rollbalken (G150)** in „Mod-Versionen“ und „Meldungen“ auf dem 4K-Bildschirm, **Git von Fork (G151)** unter „Einrichtung prüfen“.
+8. **Neue Bereiche in MIDAS (G161 bis G164):** je einmal „Prüfen, ohne KI“, ein paar Funde im Spiel nachsehen.
+9. **Änderung vorschlagen lassen (G160)** mit Claude oder der lokalen KI.
+10. **Gemini (G156, G167):** Benchmark bis zur Grenze je Minute laufen lassen.
+11. **Schritt 6 (G168)** in der Fehlersuche bei einem gemeldeten Fall, **Übersicht der KIs (G155)** in den Einstellungen, **Notepad++ oder VS Code (G158)** als Editor.
+
+### Nicht geprüft
+
+- Keine echte Anfrage an eine KI, weder lokal noch an Claude oder Gemini. Alles lief mit nachgestellten Antworten.
+- Das Aussehen hat niemand auf einem echten Bildschirm angesehen, auch nicht den Rollbalken auf 4K.
+- Notepad++ und VS Code wurden nicht wirklich gestartet, nur der Aufruf ist geprüft.
+- Keiner der MIDAS-Funde ist im Spiel nachgesehen.
+- Deine beiden genannten Mod-Versionen, denn auf Grinsels PC hat die Mod keinen Git-Verlauf.
+
+### Fragen
+
+- **An Grinsel, zu G164:** Was genau waren „Leader-Perks“? Gebaut ist die Annahme von Claude, die Auswahl beim Stufenaufstieg.
+- **An Spock:** Soll der eingebaute Editor die Vorgabe bleiben? Wer nichts eingestellt hat, bekommt ihn jetzt statt des Standards von Windows.

@@ -21,6 +21,11 @@ from pathlib import Path
 import guard
 
 
+def _number(folder: str) -> list[int]:
+    """2.9.1 ist älter als 2.56.1: Teile als Zahlen vergleichen."""
+    return [int(n) for n in re.findall(r"\d+", os.path.basename(folder))]
+
+
 def find_git() -> str | None:
     exe = shutil.which("git")
     if exe:
@@ -29,10 +34,9 @@ def find_git() -> str | None:
              r"C:\Program Files (x86)\Git\bin\git.exe"]
     local = os.environ.get("LOCALAPPDATA", "")
     if local:   # Fork bringt sein eigenes Git mit (Ordnerstruktur je nach Fork-Version)
-        for pat in (("Fork", "gitInstance", "*", "bin", "git.exe"), ("Fork", "gitInstance", "*", "cmd", "git.exe"),
-                    ("Fork", "gitInstance", "*", "mingw64", "bin", "git.exe"),
-                    ("Fork", "current", "gitInstance", "*", "bin", "git.exe")):
-            cands += sorted(glob.glob(os.path.join(local, *pat)), reverse=True)
+        homes = (("Fork", "git"), ("Fork", "gitInstance"), ("Fork", "current", "gitInstance"))
+        for folder in sorted((f for home in homes for f in glob.glob(os.path.join(glob.escape(local), *home, "*"))), key=_number, reverse=True):
+            cands += [os.path.join(folder, *sub, "git.exe") for sub in (("cmd",), ("bin",), ("mingw64", "bin"))]
     return next((c for c in cands if os.path.isfile(c)), None)
 
 

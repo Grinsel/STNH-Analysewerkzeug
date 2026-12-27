@@ -225,6 +225,26 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G145 | Gemini anbinden, Teil 2: die Oberfläche | 1.140.0 |
 | G146 | Benchmarks auch mit Gemini | 1.141.0 |
 | G147 | Sicherheit geprüft, Blick auf Runde 24 | 1.141.1 |
+| G150 | Senkrechter Rollbalken überall ganz zu sehen | 1.141.2 |
+| G151 | Git von Fork wird gefunden, richtiger Rat ohne Git | 1.141.3 |
+| G152 | Weiterarbeiten, während MIDAS läuft | 1.142.0 |
+| G153 | Antwort eines Entwicklers kommt an den richtigen Platz | 1.143.0 |
+| G154 | „Neues Spiel nötig“, Karten im Vergleich | 1.144.0 |
+| G155 | Übersicht: welche KI geht auf welchem Weg? | 1.144.1 |
+| G156 | Abgeschnittene Antwort melden, auch bei der lokalen KI | 1.144.2 |
+| G166 | Trefferquote der lokalen KI, Unbestätigtes nicht melden | 1.145.0 |
+| G167 | Benchmark mit Gemini wartet an der Grenze je Minute | 1.145.1 |
+| G157 | Testmod: verständlicher Ablauf in fünf Schritten | 1.146.0 |
+| G158 | Testmod: Editor in den Einstellungen wählen | 1.146.1 |
+| G159 | Testmod: eingebauter Editor | 1.147.0 |
+| G160 | Testmod: Vorschläge der KI einbauen (offener Teil von E4) | 1.148.0 |
+| G168 | KI-Antwort und Antwort der Entwickler klar trennen, Schritt 6 | 1.148.1 |
+| G161 | MIDAS: Bereich „Waffen“ | 1.149.0 |
+| G162 | MIDAS: Bereich „Traditionen“ | 1.150.0 |
+| G163 | MIDAS: Bereich „Ursprünge“, dazu vorgegebene Reiche | 1.151.0 |
+| G164 | MIDAS: Stufenaufstieg der Anführer | 1.152.0 |
+| G169 | „Problem mit A.R.G.U.S. melden“ | 1.153.0 |
+| G165 | Sicherheit geprüft, Blick auf Runde 25 | 1.153.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

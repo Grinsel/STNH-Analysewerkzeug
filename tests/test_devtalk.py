@@ -52,6 +52,19 @@ class Rules(unittest.TestCase):
                                   ("test", "in Entwicklung behoben", cases.RETEST), ("intended", "bestätigt", "so gewollt"), ("intended", "behoben", ""), ("bug", "abgelehnt", ""), ("info", "gemeldet", ""), ("bug", "bestätigt", "")):
             self.assertEqual(dt.fits(art, status), want, (art, status))
         self.assertTrue(all(s in cases.STATUS for _, s in dt.ARTS.values() if s))
+        self.assertEqual(set(dt.NEXT), set(dt.ARTS))
+
+    def test_what_stands_behind_the_button(self):
+        ask, built = {"q": "Warum?"}, {"q": "Fixed", "art": "built"}
+        for items, status, reported, want in (([], "Entwurf", False, "nach dem Melden"), ([], "gemeldet", True, "Noch keine"), ([ask], "gemeldet", True, "wartet"), ([ask, ask], "gemeldet", True, "2 Nachrichten warten"),
+                                              ([ask | {"done": True}], "gemeldet", True, "keine offen"), ([built], "gemeldet", True, "nächsten Update"), ([], cases.RETEST, True, "Bitte nachtesten"), ([built], "behoben", True, "keine offen")):
+            self.assertIn(want, dt.standing(items, status, reported), (items, status))
+
+    def test_guess_and_what_is_missing(self):
+        said = "tech_engineering_12901 - removed as legacy tech"
+        self.assertEqual([dt.guess(x) for x in (said, "Fixed in the next build", "Working as intended", "From which year?", "Thanks")], ["gone", "built", "intended", "question", "info"])
+        self.assertEqual(dt.missing(said, ["tech_engineering_12901", "tech_engineering_12902", "tech_engineering_129"]), ["tech_engineering_12902", "tech_engineering_129"])
+        self.assertEqual(dt.missing("Fixed.", ["tech_a", "tech_b"]), [])                          # nennt keinen: gilt wohl dem ganzen Fall
 
     def test_earlier_messages_without_names(self):
         items = dt.clean([{"q": "Warum?", "who": "Geheim", "date": "1.12.2026", "done": True, "answer": "Because."}, {"q": "Works.", "art": "fix", "who": "Geheim"}, {"q": "jetzt"}])
@@ -355,6 +368,80 @@ class InTheTool(AppCase):
         page.dev_talk()
         self.assertEqual((app.case_id(create=False), app._devtalk.case), (self.file.stem, self.file.stem))
         app._devtalk.close()
+
+
+
+class WrongPlace(AppCase):
+    """Der Text eines Entwicklers steckt in „KI-Analyse“ oder ist gerade auf dem Weg dorthin."""
+    SAID = "tech_engineering_12901 - removed as legacy tech"
+
+    def setUp(self):
+        super().setUp()
+        app = self.app
+        app.txt_desc.insert("1.0", "tech_engineering_12901 und tech_engineering_12902 haben keinen Text")
+        app.report_page.set_status("gemeldet")
+
+    def shown(self):
+        return self.app.txt_bug_ai.get("1.0", "end").strip()
+
+    def test_the_paste_window_asks_and_moves_it(self):
+        app = self.app
+        win = app.paste_answer()
+        win.var_who.set("")
+        win.var_name.set("Russ")
+        win.txt.insert("1.0", self.SAID)
+        win.look()
+        self.assertEqual((win.human.winfo_manager(), str(win.btn.cget("state"))), ("pack", "disabled"))
+        win.is_ai()
+        self.assertEqual((win.human.winfo_manager(), str(win.btn.cget("state"))), ("", "normal"))
+        win.sure = False
+        win.to_talk()
+        self.assertFalse(win.winfo_exists())
+        x, = app._dialog
+        self.assertEqual((x["q"], x["who"], x["art"]), (self.SAID, "Russ", "gone"))
+        self.assertEqual((self.shown(), app._last_bug_analysis), ("", ""))
+        talk = app._devtalk
+        self.assertIn("tech_engineering_12902", talk.lbl_part.cget("text"))                       # nur eine von zweien beantwortet
+        self.assertNotIn("12901", talk.lbl_part.cget("text"))
+        self.assertIn("nachsehen", talk.lbl_next.cget("text"))
+        self.assertEqual(app.report_page.status, "gemeldet")                                      # umgestellt wird nur von Hand
+        talk.close()
+
+    def test_moved_later_the_earlier_analysis_comes_back(self):
+        app, first = self.app, "### Ursache\nDer Schlüssel fehlt\n### Lösung\nErgänzen"
+        for before in ([], [{"by": "lokal", "model": "m", "date": "", "text": first}]):
+            app._dialog = []
+            app._answers = [*before, {"by": "Russ", "model": "eingefügt", "date": "", "text": self.SAID}]
+            app._last_bug_analysis, app._verdict = self.SAID, ""
+            app._set_text(app.txt_bug_ai, self.SAID)
+            app.save_case()
+            with mock.patch("tkinter.messagebox.askyesno", lambda *a, **k: True):
+                app.analysis_to_talk()
+            self.assertEqual([(x["q"], x["who"]) for x in app._dialog], [(self.SAID, "Russ")])
+            self.assertEqual((self.shown(), app._last_bug_analysis), (first, first) if before else ("", ""))
+            self.assertEqual([x["by"] for x in app._answers], [x["by"] for x in before])
+            app._devtalk.close()
+            saved = json.loads((app.CASES / f"{app.case_id()}.json").read_text(encoding="utf-8"))
+            self.assertEqual((len(saved["dialog"]), saved["analysis"]), (1, first if before else ""))
+
+    def test_step_six(self):
+        app = self.app
+        app.new_case()
+        app.txt_desc.insert("1.0", "Etwas fehlt")
+        app._show_step()
+        self.assertEqual((app.btns_talk[0].winfo_manager(), app.lbl_talk.cget("text")), ("", "nach dem Melden"))
+        self.assertNotEqual(app.steps.now, 6)
+        app.report_page.set_status("gemeldet")
+        app._show_step()
+        self.assertEqual((app.btns_talk[0].winfo_manager(), app.steps.now), ("pack", 6))
+
+    def test_the_button_stands_out_until_the_first_message(self):
+        app = self.app
+        app.refresh_cases()
+        self.assertEqual({str(b.cget("style")) for b in app.btns_talk}, {"Accent.TButton"})
+        app._dialog = [{"q": "Hi"}]
+        app.refresh_cases()
+        self.assertEqual({str(b.cget("style")) for b in app.btns_talk}, {"TButton"})
 
 
 if __name__ == "__main__":

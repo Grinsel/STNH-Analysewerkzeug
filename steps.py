@@ -4,14 +4,16 @@ from __future__ import annotations
 from tkinter import ttk
 
 HEADS = {1: "1. Beschreiben", 2: "2. Bilder und Spielstände (optional)", 3: "3. Im Mod suchen", 4: "4. Analysieren (optional)",
-         5: "5. Bugreport (Reiter oben)"}
+         5: "5. Bugreport (Reiter oben)", 6: "6. Antwort der Entwickler"}
 MARK = "← als Nächstes"
 
 
-def next_step(described: bool, searched: bool, analysed: bool, complex_topic: bool = False) -> int:
-    """Nächster sinnvoller Schritt. Schritt 2 ist freiwillig und wird nie verlangt, ein komplexes Thema geht ohne Suche zu Claude."""
+def next_step(described: bool, searched: bool, analysed: bool, complex_topic: bool = False, reported: bool = False) -> int:
+    """Nächster sinnvoller Schritt. Ist der Fall gemeldet, geht es nur noch um die Antwort der Entwickler. Schritt 2 ist freiwillig und wird nie verlangt, ein komplexes Thema geht ohne Suche zu Claude."""
     if not described:
         return 1
+    if reported:
+        return 6
     if analysed:
         return 5
     return 4 if searched or complex_topic else 3

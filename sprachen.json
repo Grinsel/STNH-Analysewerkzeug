@@ -1247,10 +1247,6 @@
   "en": "Save start version {} (campaign started around {}, according to the Git history)",
   "fi": "Tallennuksen aloitusversio {} (kampanja alkoi noin {}, Git-historian mukaan)"
  },
- "Git nicht gefunden – Savegame-Start-Version bitte von Hand wählen.": {
-  "en": "Git not found – please choose the save start version by hand.",
-  "fi": "Gitiä ei löytynyt – valitse tallennuksen aloitusversio käsin."
- },
  "Startversion unbekannt (Kampagne älter als dein Klon) – bitte von Hand.": {
   "en": "Start version unknown (campaign older than your clone) – please enter by hand.",
   "fi": "Aloitusversio tuntematon (kampanja on vanhempi kuin kloonisi) – anna käsin."
@@ -1343,14 +1339,6 @@
   "en": "Set up test mod",
   "fi": "Ota testimodi käyttöön"
  },
- "Ablauf: Vorschläge der Analyse übernehmen oder selbst ändern → im Spiel testen (Playlist „STNH Test“: New Horizons Beta Testing, darunter STNH Testfixes) → Ergebnis markieren (✓ / ✗) → „→ Bugreport“. Die STNH-Beta bleibt unverändert.": {
-  "en": "How to: accept the suggestions of the analysis or edit yourself → test in the game (playlist ‘STNH Test’: New Horizons Beta Testing, below it STNH Testfixes) → mark the result (✓ / ✗) → ‘→ Bug report’. The STNH beta itself is not changed.",
-  "fi": "Näin: hyväksy analyysin ehdotukset tai muokkaa itse → testaa pelissä (soittolista ”STNH Test”: New Horizons Beta Testing, sen alla STNH Testfixes) → merkitse tulos (✓ / ✗) → ”→ Vikaraportti”. STNH-beta pysyy muuttumattomana."
- },
- "Vorschläge der KI-Analyse (aktueller Fall)": {
-  "en": "Suggestions from the AI analysis (current case)",
-  "fi": "Tekoälyanalyysin ehdotukset (nykyinen tapaus)"
- },
  "In die Felder laden": {
   "en": "Load into the fields",
   "fi": "Lataa kenttiin"
@@ -1358,10 +1346,6 @@
  "Markierte als Textkorrektur speichern": {
   "en": "Save selected as text fix",
   "fi": "Tallenna valitut tekstikorjauksina"
- },
- "Geänderte Dateien": {
-  "en": "Changed files",
-  "fi": "Muutetut tiedostot"
  },
  "Aus dem Fall:": {
   "en": "From the case:",
@@ -1371,10 +1355,6 @@
   "en": "Take over",
   "fi": "Ota käyttöön"
  },
- "Andere …": {
-  "en": "Other …",
-  "fi": "Muu …"
- },
  "Öffnen": {
   "en": "Open",
   "fi": "Avaa"
@@ -1383,10 +1363,6 @@
   "en": "Remove",
   "fi": "Poista"
  },
- "Textkorrektur (ersetzt einzelne Schlüssel)": {
-  "en": "Text fix (replaces individual keys)",
-  "fi": "Tekstikorjaus (korvaa yksittäisiä avaimia)"
- },
  "Original aus STNH laden": {
   "en": "Load original from STNH",
   "fi": "Lataa alkuperäinen STNH:sta"
@@ -1394,10 +1370,6 @@
  "Textkorrektur speichern": {
   "en": "Save text fix",
   "fi": "Tallenna tekstikorjaus"
- },
- "Ergebnis im Spiel (für markierte Dateien und Texte)": {
-  "en": "Result in the game (for selected files and texts)",
-  "fi": "Tulos pelissä (valituille tiedostoille ja teksteille)"
  },
  "✓ funktioniert": {
   "en": "✓ works",
@@ -1491,10 +1463,6 @@
   "en": "⚠ No script uses this key yet – it would not appear in the game.",
   "fi": "⚠ Mikään skripti ei vielä käytä tätä avainta – se ei näkyisi pelissä."
  },
- "Erst die Event-Datei in der Testmod ändern (Öffnen), dann den Text anlegen.": {
-  "en": "First edit the event file in the test mod (Open), then create the text.",
-  "fi": "Muokkaa ensin eventtitiedostoa testimodissa (Avaa) ja luo sitten teksti."
- },
  "Ähnliche vorhandene Schlüssel (Tippfehler?):": {
   "en": "Similar existing keys (typo?):",
   "fi": "Samankaltaisia avaimia (kirjoitusvirhe?):"
@@ -1546,10 +1514,6 @@
  "(noch keine Änderung gegenüber dem Original)": {
   "en": "(no change from the original yet)",
   "fi": "(ei vielä muutoksia alkuperäiseen)"
- },
- "Welche Änderung hast du getestet? Bitte anklicken:\n\n• eine Datei in „Geänderte Dateien“ oder\n• eine Textkorrektur in der Liste unter „Original aus STNH laden“\n(Strg/Umschalt für mehrere) – dann noch einmal ✓ oder ✗.": {
-  "en": "Which change did you test? Please click:\n\n• a file in ‘Changed files’ or\n• a text fix in the list below ‘Load original from STNH’\n(Ctrl/Shift for several) – then ✓ or ✗ again.",
-  "fi": "Minkä muutoksen testasit? Napsauta:\n\n• tiedostoa kohdassa ”Muutetut tiedostot” tai\n• tekstikorjausta luettelossa ”Lataa alkuperäinen STNH:sta” -painikkeen alla\n(Ctrl/Vaihto useammalle) – sitten uudelleen ✓ tai ✗."
  },
  "In diesem Fall gibt es noch keine Änderungen in der Testmod.": {
   "en": "This case has no changes in the test mod yet.",
@@ -3355,10 +3319,6 @@
   "en": "The tool did not end normally last time.",
   "fi": "Työkalu ei viimeksi sulkeutunut normaalisti."
  },
- "Absturzbericht ansehen? Du kannst ihn kopieren und weitergeben. Versendet wird nichts.": {
-  "en": "View the crash report? You can copy it and pass it on. Nothing is sent.",
-  "fi": "Näytetäänkö kaatumisraportti? Voit kopioida sen ja antaa eteenpäin. Mitään ei lähetetä."
- },
  "Für Fehler im Werkzeug selbst. Benutzernamen in Pfaden sind entfernt. Bitte kurz durchsehen und dazuschreiben, was du gerade gemacht hast. Es wird nichts versendet.": {
   "en": "For errors in the tool itself. User names in paths are removed. Please look through it and add what you were doing. Nothing is sent.",
   "fi": "Itse työkalun virheille. Käyttäjänimet on poistettu poluista. Katso läpi ja lisää, mitä olit tekemässä. Mitään ei lähetetä."
@@ -3430,10 +3390,6 @@
  "✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.": {
   "en": "✓ = found. The tool only reads there, it changes nothing.",
   "fi": "✓ = löytyi. Työkalu vain lukee sieltä, se ei muuta mitään."
- },
- "🩺 Absturzbericht": {
-  "en": "🩺 Crash report",
-  "fi": "🩺 Kaatumisraportti"
  },
  "Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.": {
   "en": "Folders can only be changed once the current work is finished.",
@@ -3515,10 +3471,6 @@
   "en": "The open case keeps its mod version. Please start a new case for the other version.",
   "fi": "Avoin tapaus säilyttää modiversionsa. Aloita uusi tapaus toista versiota varten."
  },
- "Ablauf: Vorschläge der Analyse übernehmen oder selbst ändern → im Spiel testen (Playlist „STNH Test“: Star Trek: New Horizons, darunter STNH Testfixes public) → Ergebnis markieren (✓ / ✗) → „→ Bugreport“. Die öffentliche Fassung bleibt unverändert.": {
-  "en": "How to: accept the suggestions of the analysis or edit yourself → test in the game (playlist ‘STNH Test’: Star Trek: New Horizons, below it STNH Testfixes public) → mark the result (✓ / ✗) → ‘→ Bug report’. The public version itself is not changed.",
-  "fi": "Näin: hyväksy analyysin ehdotukset tai muokkaa itse → testaa pelissä (soittolista ”STNH Test”: Star Trek: New Horizons, sen alla STNH Testfixes public) → merkitse tulos (✓ / ✗) → ”→ Vikaraportti”. Julkinen versio pysyy muuttumattomana."
- },
  "Angelegt:\n{}\n{}\n\nJetzt im Paradox-Launcher eine Playlist „STNH Test“ anlegen:\n1. Star Trek: New Horizons\n2. STNH Testfixes public (lokal)": {
   "en": "Created:\n{}\n{}\n\nNow create a playlist ‘STNH Test’ in the Paradox Launcher:\n1. Star Trek: New Horizons\n2. STNH Testfixes public (lokal)",
   "fi": "Luotu:\n{}\n{}\n\nLuo nyt Paradox Launcherissa soittolista ”STNH Test”:\n1. Star Trek: New Horizons\n2. STNH Testfixes public (lokal)"
@@ -3574,10 +3526,6 @@
  "Verlauf kopieren": {
   "en": "Copy the log",
   "fi": "Kopioi loki"
- },
- "Absturzbericht: Fehler im Werkzeug selbst": {
-  "en": "Crash report: errors in the tool itself",
-  "fi": "Kaatumisraportti: työkalun omat virheet"
  },
  "Offenen Fall verwerfen (Papierkorb)": {
   "en": "Discard the open case (recycle bin)",
@@ -5194,10 +5142,6 @@
  "⚠ Debug-Verlauf": {
   "en": "⚠ Debug log",
   "fi": "⚠ Virheenjäljitysloki"
- },
- "Was gerade im Hintergrund passiert, dazu der Absturzbericht": {
-  "en": "What is happening in the background, plus the crash report",
-  "fi": "Mitä taustalla tapahtuu, sekä kaatumisraportti"
  },
  "Alle Meldungen seit dem Start": {
   "en": "All messages since the start",
@@ -7451,10 +7395,6 @@
   "en": "Crash report attached.",
   "fi": "Kaatumisraportti liitetty."
  },
- "Absturzbericht angehängt. Weggelassen: {}": {
-  "en": "Crash report attached. Left out: {}",
-  "fi": "Kaatumisraportti liitetty. Jätetty pois: {}"
- },
  "Stellaris-Absturz anhängen": {
   "en": "Attach Stellaris crash",
   "fi": "Liitä Stellariksen kaatuminen"
@@ -9135,10 +9075,6 @@
   "en": "not found",
   "fi": "ei löytynyt"
  },
- "Git für Windows oder Fork installieren. Ohne Git kennt das Werkzeug keine Änderungen zwischen zwei Mod-Versionen.": {
-  "en": "Install Git for Windows or Fork. Without Git the tool does not know the changes between two mod versions.",
-  "fi": "Asenna Git for Windows tai Fork. Ilman Gitiä työkalu ei tunne kahden modiversion välisiä muutoksia."
- },
  "nicht eingerichtet, für die öffentliche Fassung nicht nötig": {
   "en": "not set up, not needed for the public version",
   "fi": "ei käytössä, ei tarvita julkiselle versiolle"
@@ -9463,17 +9399,9 @@
   "en": "for the browser (ChatGPT, Gemini and others)",
   "fi": "selaimeen (ChatGPT, Gemini ja muut)"
  },
- "📥 Antwort einfügen …": {
-  "en": "📥 Paste answer …",
-  "fi": "📥 Liitä vastaus …"
- },
  "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen": {
   "en": "Bring an answer from the browser into this case and check it without AI",
   "fi": "Tuo vastaus selaimesta tähän tapaukseen ja tarkista se ilman tekoälyä"
- },
- "Antwort einfügen": {
-  "en": "Paste answer",
-  "fi": "Liitä vastaus"
  },
  "Hier die ganze Antwort aus dem Browser einfügen (Strg + V). Sie wird gespeichert wie eine Analyse und ohne KI geprüft. Steht im Fall schon eine Analyse, bleibt auch sie erhalten.": {
   "en": "Paste the whole answer from the browser here (Ctrl + V). It is saved like an analysis and checked without AI. If the case already has an analysis, that one is kept too.",
@@ -9550,14 +9478,6 @@
  "andere KI": {
   "en": "other AI",
   "fi": "muu tekoäly"
- },
- "Prompt kopiert. Im Browser einfügen. Die Antwort kommt mit „📥 Antwort einfügen …“ hierher.": {
-  "en": "Prompt copied. Paste it in the browser. The answer comes here with “📥 Paste answer …”.",
-  "fi": "Kehote kopioitu. Liitä se selaimeen. Vastaus tuodaan tänne toiminnolla ”📥 Liitä vastaus …”."
- },
- "Prompt kopiert. Im Browser einfügen, dazu die Bilder ins Eingabefeld ziehen. Die Antwort kommt mit „📥 Antwort einfügen …“ hierher.": {
-  "en": "Prompt copied. Paste it in the browser and drag the images into the input field. The answer comes here with “📥 Paste answer …”.",
-  "fi": "Kehote kopioitu. Liitä se selaimeen ja vedä kuvat syöttökenttään. Vastaus tuodaan tänne toiminnolla ”📥 Liitä vastaus …”."
  },
  "Belege fehlen: Die KI hat keine Ursache gefunden. Unten steht, was als Nächstes zu prüfen ist. Das kommt nicht in den Bugreport.": {
   "en": "Evidence missing: The AI found no cause. Below is what to check next. This does not go into the bug report.",
@@ -9798,5 +9718,1369 @@
  "Prüft deine lokalen KIs mit Fällen, deren Lösung feststeht, auf Wunsch auch eine eingerichtete KI im Internet. Bewertet wird ohne KI, Claude wird nie gefragt. Es gibt absichtlich keine Gesamtnote: Treffer, falsche Alarme und Zeit stehen nebeneinander.": {
   "en": "Checks your local AIs with cases whose solution is known, and if you like also an AI on the internet that you have set up. Scoring works without AI, Claude is never asked. There is deliberately no overall grade: hits, false alarms and time stand side by side.",
   "fi": "Tarkistaa paikalliset tekoälysi tapauksilla, joiden ratkaisu tunnetaan, ja halutessasi myös käyttöön ottamasi internetissä olevan tekoälyn. Pisteytys toimii ilman tekoälyä, Claudelta ei koskaan kysytä. Kokonaisarvosanaa ei tarkoituksella ole: osumat, väärät hälytykset ja aika ovat rinnakkain."
+ },
+ "Im Mod-Ordner steht nicht, wann welche Version da war. Bitte „Spielstand begonnen mit“ von Hand wählen.": {
+  "en": "The mod folder does not say which version was there when. Please choose “Save started with” by hand.",
+  "fi": "Modikansiosta ei selviä, mikä versio oli käytössä milloinkin. Valitse aloitusversio käsin."
+ },
+ "nicht gefunden, nicht nötig: Der Verlauf der Mod ist auch so lesbar": {
+  "en": "not found, not needed: the history of the mod can be read without it",
+  "fi": "ei löytynyt, ei tarvita: modin historia on luettavissa muutenkin"
+ },
+ "Der Verlauf der Mod ist nicht lesbar": {
+  "en": "The history of the mod cannot be read",
+  "fi": "Modin historiaa ei voi lukea"
+ },
+ "Die Beta mit Fork oder Git für Windows neu holen (klonen). Ohne ihren Verlauf kennt das Werkzeug keine Änderungen zwischen zwei Mod-Versionen.": {
+  "en": "Get the beta again with Fork or Git for Windows (clone). Without its history the tool does not know the changes between two mod versions.",
+  "fi": "Hae beta uudelleen Forkilla tai Git for Windowsilla (kloonaa). Ilman historiaa työkalu ei tunne kahden modiversion välisiä muutoksia."
+ },
+ "MIDAS läuft": {
+  "en": "MIDAS is running",
+  "fi": "MIDAS on käynnissä"
+ },
+ "⏹ MIDAS abbrechen": {
+  "en": "⏹ Cancel MIDAS",
+  "fi": "⏹ Keskeytä MIDAS"
+ },
+ "MIDAS: {} von {}": {
+  "en": "MIDAS: {} of {}",
+  "fi": "MIDAS: {}/{}"
+ },
+ "MIDAS wartet auf das Ende von Stellaris": {
+  "en": "MIDAS is waiting for Stellaris to end",
+  "fi": "MIDAS odottaa, että Stellaris suljetaan"
+ },
+ "MIDAS abgebrochen. Fertige Häppchen sind gespeichert.": {
+  "en": "MIDAS cancelled. Finished portions are saved.",
+  "fi": "MIDAS keskeytetty. Valmiit erät on tallennettu."
+ },
+ "Abgebrochen. Ein Klick macht dort weiter.": {
+  "en": "Cancelled. One click goes on from there.",
+  "fi": "Keskeytetty. Yksi napsautus jatkaa siitä."
+ },
+ "Ordner lassen sich erst ändern, wenn MIDAS fertig ist.": {
+  "en": "Folders can only be changed once MIDAS has finished.",
+  "fi": "Kansioita voi vaihtaa vasta, kun MIDAS on valmis."
+ },
+ "MIDAS liest gerade die Mod. Danach geht es wieder.": {
+  "en": "MIDAS is reading the mod. It works again after that.",
+  "fi": "MIDAS lukee modia. Sen jälkeen tämä onnistuu taas."
+ },
+ "MIDAS benutzt gerade die lokale KI. Danach geht es wieder.": {
+  "en": "MIDAS is using the local AI. It works again after that.",
+  "fi": "MIDAS käyttää paikallista tekoälyä. Sen jälkeen tämä onnistuu taas."
+ },
+ "MIDAS fragt gerade Claude. Danach geht es wieder.": {
+  "en": "MIDAS is asking Claude. It works again after that.",
+  "fi": "MIDAS kysyy Claudelta. Sen jälkeen tämä onnistuu taas."
+ },
+ "MIDAS läuft. Du kannst nebenher an deinen Fällen weiterarbeiten.": {
+  "en": "MIDAS is running. You can keep working on your cases meanwhile.",
+  "fi": "MIDAS on käynnissä. Voit sillä välin jatkaa tapaustesi parissa."
+ },
+ "Ist das von einem Entwickler? Dann gehört es in den Verlauf mit Entwicklern, nicht in die Analyse.": {
+  "en": "Is this from a developer? Then it belongs in the history with developers, not in the analysis.",
+  "fi": "Onko tämä kehittäjältä? Silloin se kuuluu keskusteluun kehittäjien kanssa, ei analyysiin."
+ },
+ "💬 Ja, in den Verlauf mit Entwicklern": {
+  "en": "💬 Yes, into the history with developers",
+  "fi": "💬 Kyllä, keskusteluun kehittäjien kanssa"
+ },
+ "Nein, das ist von einer KI": {
+  "en": "No, this is from an AI",
+  "fi": "Ei, tämä on tekoälyltä"
+ },
+ "Bitte zuerst die Frage unten beantworten.": {
+  "en": "Please answer the question below first.",
+  "fi": "Vastaa ensin alla olevaan kysymykseen."
+ },
+ "Die Nachricht steht jetzt im Verlauf mit Entwicklern.": {
+  "en": "The message is now in the history with developers.",
+  "fi": "Viesti on nyt keskustelussa kehittäjien kanssa."
+ },
+ "In den Verlauf mit Entwicklern verschieben": {
+  "en": "Move to the history with developers",
+  "fi": "Siirrä keskusteluun kehittäjien kanssa"
+ },
+ "In den Verlauf verschieben": {
+  "en": "Move to the history",
+  "fi": "Siirrä keskusteluun"
+ },
+ "Diesen Text in den Verlauf mit Entwicklern verschieben?\n\n{}\n\nGibt es eine frühere Analyse, steht sie danach wieder da. Sonst ist das Feld leer.": {
+  "en": "Move this text to the history with developers?\n\n{}\n\nIf there is an earlier analysis, it is shown again afterwards. Otherwise the field is empty.",
+  "fi": "Siirretäänkö tämä teksti keskusteluun kehittäjien kanssa?\n\n{}\n\nJos aiempi analyysi on olemassa, se näkyy sen jälkeen taas. Muuten kenttä on tyhjä."
+ },
+ "Das ist keine Analyse": {
+  "en": "This is not an analysis",
+  "fi": "Tämä ei ole analyysi"
+ },
+ "keine Analyse": {
+  "en": "no analysis",
+  "fi": "ei analyysiä"
+ },
+ "Dem Text fehlt die Überschrift „Ursache“. Er ist keine Analyse, das Werkzeug kann nichts daraus ableiten.": {
+  "en": "The text has no heading “Ursache” (cause). It is not an analysis, the tool cannot derive anything from it.",
+  "fi": "Tekstistä puuttuu otsikko ”Ursache” (syy). Se ei ole analyysi, työkalu ei voi päätellä siitä mitään."
+ },
+ "Hat ein Entwickler das geschrieben? Rechtsklick in den Text, dann „In den Verlauf mit Entwicklern verschieben“. Sonst neu analysieren.": {
+  "en": "Did a developer write this? Right-click the text, then “Move to the history with developers”. Otherwise analyse again.",
+  "fi": "Kirjoittiko tämän kehittäjä? Napsauta tekstiä oikealla ja valitse ”Siirrä keskusteluun kehittäjien kanssa”. Muuten analysoi uudelleen."
+ },
+ "Der Fall ist schon gemeldet. Neues dazu im Beitrag schreiben, Antworten unter „💬 Entwickler …“ festhalten.": {
+  "en": "The case is already reported. Write anything new in the post, and keep answers under “💬 Developers …”.",
+  "fi": "Tapaus on jo ilmoitettu. Kirjoita uudet tiedot viestiin ja tallenna vastaukset kohtaan ”💬 Kehittäjät …”."
+ },
+ "Entfernt": {
+  "en": "Removed",
+  "fi": "Poistettu"
+ },
+ "Wie weiter: Antwort schreiben oder mit Claude prüfen, kopieren und im Beitrag einfügen.": {
+  "en": "What next: write an answer or check with Claude, copy it and paste it in the post.",
+  "fi": "Mitä seuraavaksi: kirjoita vastaus tai tarkista Claudella, kopioi ja liitä viestiin."
+ },
+ "Wie weiter: Jetzt ist das Team dran. Du musst nichts tun.": {
+  "en": "What next: it is the team’s turn. You do not have to do anything.",
+  "fi": "Mitä seuraavaksi: nyt on tiimin vuoro. Sinun ei tarvitse tehdä mitään."
+ },
+ "Wie weiter: Das Team baut die Lösung ein. Danach nachtesten.": {
+  "en": "What next: the team adds the fix. Retest after that.",
+  "fi": "Mitä seuraavaksi: tiimi lisää korjauksen. Testaa sen jälkeen uudelleen."
+ },
+ "Wie weiter: Nach dem nächsten Update nachtesten.": {
+  "en": "What next: retest after the next update.",
+  "fi": "Mitä seuraavaksi: testaa uudelleen seuraavan päivityksen jälkeen."
+ },
+ "Wie weiter: Nach dem nächsten Update nachsehen, ob es wirklich weg ist.": {
+  "en": "What next: after the next update, check whether it is really gone.",
+  "fi": "Mitä seuraavaksi: tarkista seuraavan päivityksen jälkeen, onko se todella poissa."
+ },
+ "Wie weiter: Im Spiel testen und das Ergebnis im Beitrag schreiben.": {
+  "en": "What next: test it in the game and write the result in the post.",
+  "fi": "Mitä seuraavaksi: testaa pelissä ja kirjoita tulos viestiin."
+ },
+ "Wie weiter: Es ist kein Fehler. Der Fall kann abgeschlossen werden.": {
+  "en": "What next: it is not a bug. The case can be closed.",
+  "fi": "Mitä seuraavaksi: se ei ole virhe. Tapauksen voi sulkea."
+ },
+ "Wie weiter: Nichts zu tun.": {
+  "en": "What next: nothing to do.",
+  "fi": "Mitä seuraavaksi: ei mitään tehtävää."
+ },
+ "⚠ Die Nachricht nennt nicht alles aus dem Fall. Es fehlt: {}. Gilt sie auch dafür?": {
+  "en": "⚠ The message does not name everything from the case. Missing: {}. Does it apply to that too?",
+  "fi": "⚠ Viestissä ei mainita kaikkea tapauksesta. Puuttuu: {}. Koskeeko se myös sitä?"
+ },
+ "Neues Spiel nötig": {
+  "en": "New game needed",
+  "fi": "Uusi peli tarvitaan"
+ },
+ "Wahrscheinlich neues Spiel nötig": {
+  "en": "New game probably needed",
+  "fi": "Uusi peli luultavasti tarvitaan"
+ },
+ "vorgegebenes Reich": {
+  "en": "prescripted empire",
+  "fi": "valmis valtakunta"
+ },
+ "Startsystem": {
+  "en": "home system",
+  "fi": "aloitusjärjestelmä"
+ },
+ "Event beim Spielstart": {
+  "en": "event at game start",
+  "fi": "tapahtuma pelin alussa"
+ },
+ "Neues Spiel?": {
+  "en": "New game?",
+  "fi": "Uusi peli?"
+ },
+ "Das ist eine Vermutung.": {
+  "en": "This is an assumption.",
+  "fi": "Tämä on oletus."
+ },
+ "Sehe nach, welche Events beim Spielstart laufen …": {
+  "en": "Looking up which events run at game start …",
+  "fi": "Selvitetään, mitkä tapahtumat ajetaan pelin alussa …"
+ },
+ "Braucht ein neues Spiel": {
+  "en": "Needs a new game",
+  "fi": "Vaatii uuden pelin"
+ },
+ "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte": {
+  "en": "The fix does not work in a running save, for example with changes to the map",
+  "fi": "Korjaus ei vaikuta käynnissä olevassa tallennuksessa, esimerkiksi kartan muutoksissa"
+ },
+ "Die Nachricht spricht von einem neuen Spiel.": {
+  "en": "The message mentions a new game.",
+  "fi": "Viestissä puhutaan uudesta pelistä."
+ },
+ "Haken setzen": {
+  "en": "Tick the box",
+  "fi": "Merkitse ruutu"
+ },
+ "Dieser Spielstand begann mit {}. Zum Nachtesten ein neues Spiel starten.": {
+  "en": "This save started with {}. Start a new game to retest.",
+  "fi": "Tämä tallennus alkoi versiolla {}. Aloita uusi peli testataksesi uudelleen."
+ },
+ "Zum Nachtesten ein neues Spiel starten.": {
+  "en": "Start a new game to retest.",
+  "fi": "Aloita uusi peli testataksesi uudelleen."
+ },
+ "Welche KI geht auf welchem Weg?": {
+  "en": "Which AI works in which way?",
+  "fi": "Mikä tekoäly toimii milläkin tavalla?"
+ },
+ "Weg im Werkzeug": {
+  "en": "Way in the tool",
+  "fi": "Tapa työkalussa"
+ },
+ "Kosten": {
+  "en": "Cost",
+  "fi": "Hinta"
+ },
+ "Zustand": {
+  "en": "State",
+  "fi": "Tila"
+ },
+ "eigener PC": {
+  "en": "your own PC",
+  "fi": "oma tietokone"
+ },
+ "keine": {
+  "en": "none",
+  "fi": "ei mitään"
+ },
+ "Kontingent": {
+  "en": "quota",
+  "fi": "kiintiö"
+ },
+ "je nach Konto": {
+  "en": "depends on the account",
+  "fi": "tilin mukaan"
+ },
+ "Knopf „Lokal analysieren“, über Ollama": {
+  "en": "Button “Analyse locally”, via Ollama",
+  "fi": "Paikallisen analyysin painike, Ollaman kautta"
+ },
+ "Knopf „Mit Claude analysieren“, über Claude Code": {
+  "en": "Button “Analyse with Claude”, via Claude Code",
+  "fi": "Claude-analyysin painike, Claude Coden kautta"
+ },
+ "Knopf „Mit {} analysieren“, mit eigenem Schlüssel": {
+  "en": "Button “Analyse with {}”, with your own key",
+  "fi": "{}-analyysin painike, omalla avaimella"
+ },
+ "„Prompt kopieren → für den Browser“, Antwort einfügen": {
+  "en": "“Copy prompt → for the browser”, paste the answer",
+  "fi": "Kopioi kehote selaimeen, liitä vastaus"
+ },
+ "Andere": {
+  "en": "Others",
+  "fi": "Muut"
+ },
+ "wie ChatGPT": {
+  "en": "like ChatGPT",
+  "fi": "kuten ChatGPT"
+ },
+ "ChatGPT: So geht es": {
+  "en": "ChatGPT: how it works",
+  "fi": "ChatGPT: näin se toimii"
+ },
+ "bereit, {} Modelle": {
+  "en": "ready, {} models",
+  "fi": "valmis, {} mallia"
+ },
+ "bereit, 1 Modell": {
+  "en": "ready, 1 model",
+  "fi": "valmis, 1 malli"
+ },
+ "Ollama antwortet nicht": {
+  "en": "Ollama does not answer",
+  "fi": "Ollama ei vastaa"
+ },
+ "gefunden": {
+  "en": "found",
+  "fi": "löytyi"
+ },
+ "geht immer": {
+  "en": "always works",
+  "fi": "toimii aina"
+ },
+ "Schlüssel hinterlegt": {
+  "en": "key stored",
+  "fi": "avain tallennettu"
+ },
+ "kein Schlüssel": {
+  "en": "no key",
+  "fi": "ei avainta"
+ },
+ "Die Antwort ist abgeschnitten, der Schluss fehlt.": {
+  "en": "The answer is cut off, the end is missing.",
+  "fi": "Vastaus on katkennut, loppu puuttuu."
+ },
+ "{} hat die erlaubte Länge verbraucht, ohne eine Antwort zu schreiben. Bitte noch einmal versuchen oder ein anderes Modell wählen.": {
+  "en": "{} used up the allowed length without writing an answer. Please try again or choose another model.",
+  "fi": "{} käytti sallitun pituuden kirjoittamatta vastausta. Yritä uudelleen tai valitse toinen malli."
+ },
+ "{} hat die Antwort mittendrin gesperrt, der Schluss fehlt. Das liegt nicht an deinem Fall. Hilfreich ist oft eine andere KI.": {
+  "en": "{} blocked the answer midway, the end is missing. This is not caused by your case. Another AI often helps.",
+  "fi": "{} esti vastauksen kesken, loppu puuttuu. Se ei johdu tapauksestasi. Toinen tekoäly auttaa usein."
+ },
+ "{} hat die Antwort gesperrt, sein Filter hat etwas im Text beanstandet. Das liegt nicht an deinem Fall. Hilfreich ist oft eine andere KI.": {
+  "en": "{} blocked the answer, its filter objected to something in the text. This is not caused by your case. Another AI often helps.",
+  "fi": "{} esti vastauksen, sen suodatin ei hyväksynyt jotakin tekstissä. Se ei johdu tapauksestasi. Toinen tekoäly auttaa usein."
+ },
+ "Unbestätigt": {
+  "en": "Unconfirmed",
+  "fi": "Vahvistamatta"
+ },
+ "Unbestätigter Verdacht: Zuerst von Claude prüfen lassen, im Spiel testen oder verwerfen.": {
+  "en": "Unconfirmed suspicion: first have Claude check it, test it in the game or discard it.",
+  "fi": "Vahvistamaton epäily: anna ensin Clauden tarkistaa, testaa pelissä tai hylkää."
+ },
+ "Diesen Fund hat noch niemand bestätigt. Kopieren, Melden und „bereit“ sind bis dahin gesperrt.": {
+  "en": "Nobody has confirmed this finding yet. Copying, reporting and “ready” are locked until then.",
+  "fi": "Kukaan ei ole vielä vahvistanut tätä löydöstä. Kopiointi, ilmoittaminen ja ”valmis” ovat lukittuina siihen asti."
+ },
+ "Du meldest ihn trotzdem. Ganz oben im Bericht steht, dass es ein unbestätigter Verdacht ist.": {
+  "en": "You are reporting it anyway. The very top of the report says that it is an unconfirmed suspicion.",
+  "fi": "Ilmoitat sen silti. Raportin alussa lukee, että se on vahvistamaton epäily."
+ },
+ "☁ Von Claude prüfen": {
+  "en": "☁ Have Claude check",
+  "fi": "☁ Anna Clauden tarkistaa"
+ },
+ "👁 Im Spiel gesehen": {
+  "en": "👁 Seen in the game",
+  "fi": "👁 Nähty pelissä"
+ },
+ "Verwerfen …": {
+  "en": "Discard …",
+  "fi": "Hylkää …"
+ },
+ "Trotzdem melden …": {
+  "en": "Report anyway …",
+  "fi": "Ilmoita silti …"
+ },
+ "Trotzdem melden": {
+  "en": "Report anyway",
+  "fi": "Ilmoita silti"
+ },
+ "Diesen Fund hat noch niemand bestätigt. Viele Funde der lokalen KI stimmen nicht, und die Entwickler müssten ihn umsonst prüfen.\n\nTrotzdem melden? Ganz oben im Bericht steht dann, dass es ein unbestätigter Verdacht ist.": {
+  "en": "Nobody has confirmed this finding yet. Many findings of the local AI are wrong, and the developers would check it for nothing.\n\nReport anyway? The very top of the report then says that it is an unconfirmed suspicion.",
+  "fi": "Kukaan ei ole vielä vahvistanut tätä löydöstä. Monet paikallisen tekoälyn löydökset ovat vääriä, ja kehittäjät tarkistaisivat sen turhaan.\n\nIlmoitetaanko silti? Raportin alussa lukee silloin, että se on vahvistamaton epäily."
+ },
+ "Prüfer ist jetzt Claude. „Lokal analysieren“ starten: Bestätigt Claude die Ursache, ist der Fund bestätigt. Vor der Anfrage wirst du gefragt.": {
+  "en": "Claude is now the reviewer. Start “Analyse locally”: if Claude confirms the cause, the finding is confirmed. You will be asked before the request.",
+  "fi": "Tarkistaja on nyt Claude. Käynnistä paikallinen analyysi: jos Claude vahvistaa syyn, löydös on vahvistettu. Sinulta kysytään ennen pyyntöä."
+ },
+ "Übersprungen, weil unbestätigt: {}. ": {
+  "en": "Skipped because unconfirmed: {}. ",
+  "fi": "Ohitettu, koska vahvistamatta: {}. "
+ },
+ "Geprüft": {
+  "en": "Checked",
+  "fi": "Tarkistettu"
+ },
+ "Trefferquote …": {
+  "en": "Hit rate …",
+  "fi": "Osumatarkkuus …"
+ },
+ "Trefferquote": {
+  "en": "Hit rate",
+  "fi": "Osumatarkkuus"
+ },
+ "Wie oft stimmen die Funde? Je Modell und Art der Frage": {
+  "en": "How often are the findings right? By model and kind of question",
+  "fi": "Kuinka usein löydökset pitävät paikkansa? Mallin ja kysymyslajin mukaan"
+ },
+ "✎ Urteil eintragen …": {
+  "en": "✎ Enter verdict …",
+  "fi": "✎ Kirjaa arvio …"
+ },
+ "Urteil eintragen": {
+  "en": "Enter verdict",
+  "fi": "Kirjaa arvio"
+ },
+ "Für Funde, die außerhalb von MIDAS geprüft wurden": {
+  "en": "For findings that were checked outside MIDAS",
+  "fi": "Löydöksille, jotka on tarkistettu MIDASin ulkopuolella"
+ },
+ "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft.": {
+  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted, {} not checked yet.",
+  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta."
+ },
+ "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft, {} unklar.": {
+  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted, {} not checked yet, {} unclear.",
+  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta, {} epäselvää."
+ },
+ "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft.": {
+  "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted, {} not checked yet.",
+  "fi": "Ilman tekoälyä löydetyt epäilyt: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta."
+ },
+ "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft, {} unklar.": {
+  "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted, {} not checked yet, {} unclear.",
+  "fi": "Ilman tekoälyä löydetyt epäilyt: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta, {} epäselvää."
+ },
+ "Die Datei mit den Urteilen (grosspruefung/urteile.json) ist nicht lesbar. Neue Urteile werden nicht dauerhaft gespeichert.": {
+  "en": "The file with the verdicts (grosspruefung/urteile.json) cannot be read. New verdicts are not saved permanently.",
+  "fi": "Arvioiden tiedostoa (grosspruefung/urteile.json) ei voi lukea. Uusia arvioita ei tallenneta pysyvästi."
+ },
+ "Widerlegt. Stimmt das nicht, zuerst das Urteil ändern.": {
+  "en": "Refuted. If that is wrong, change the verdict first.",
+  "fi": "Kumottu. Jos se ei pidä paikkaansa, muuta ensin arviota."
+ },
+ "Gilt für 1 markierte Zeile.": {
+  "en": "Applies to 1 selected row.",
+  "fi": "Koskee 1 valittua riviä."
+ },
+ "Gilt für {} markierte Zeilen.": {
+  "en": "Applies to {} selected rows.",
+  "fi": "Koskee {} valittua riviä."
+ },
+ "Geprüft durch:": {
+  "en": "Checked by:",
+  "fi": "Tarkistaja:"
+ },
+ "Test im Spiel": {
+  "en": "Test in the game",
+  "fi": "Testi pelissä"
+ },
+ "Warum? Ein Satz genügt.": {
+  "en": "Why? One sentence is enough.",
+  "fi": "Miksi? Yksi lause riittää."
+ },
+ "Die Quote sagt, wie viele Funde stimmen. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks. Als geprüft zählt ein Urteil von Claude, ein Test im Spiel oder eine Antwort der Entwickler. Widersprechen sie sich, gelten die Entwickler vor dem Test und der Test vor Claude.": {
+  "en": "The rate says how many findings are right. How many bugs the AI misses is only shown by the benchmarks. A verdict by Claude, a test in the game or an answer from the developers counts as checked. If they disagree, the developers come before the test and the test before Claude.",
+  "fi": "Osuus kertoo, kuinka moni löydös pitää paikkansa. Vain vertailutestit kertovat, kuinka monta virhettä tekoäly jättää huomaamatta. Tarkistetuksi lasketaan Clauden arvio, testi pelissä tai kehittäjien vastaus. Jos ne ovat ristiriidassa, kehittäjät menevät testin edelle ja testi Clauden edelle."
+ },
+ "ungeprüft": {
+  "en": "not checked",
+  "fi": "tarkistamatta"
+ },
+ "Quote": {
+  "en": "Rate",
+  "fi": "Osuus"
+ },
+ "alle zusammen": {
+  "en": "all together",
+  "fi": "kaikki yhteensä"
+ },
+ "ohne KI": {
+  "en": "without AI",
+  "fi": "ilman tekoälyä"
+ },
+ "Noch nicht bestätigt. Anklicken nimmt einen Fund trotzdem dazu, der Fall trägt dann das Schild „Unbestätigt“:": {
+  "en": "Not confirmed yet. Clicking a finding includes it anyway, the case then carries the sign “Unconfirmed”:",
+  "fi": "Ei vielä vahvistettu. Napsauttamalla löydös otetaan silti mukaan, ja tapaus saa merkinnän ”Vahvistamatta”:"
+ },
+ "Grenze je Minute erreicht. Weiter in {} s. Alles Fertige ist gespeichert.": {
+  "en": "Limit per minute reached. Continuing in {} s. Everything finished is saved.",
+  "fi": "Minuuttiraja saavutettu. Jatkuu {} s kuluttua. Kaikki valmis on tallennettu."
+ },
+ "1. Datei oder Text holen": {
+  "en": "1. Get a file or text",
+  "fi": "1. Hae tiedosto tai teksti"
+ },
+ "2. Ändern": {
+  "en": "2. Change it",
+  "fi": "2. Muuta"
+ },
+ "3. Im Spiel testen": {
+  "en": "3. Test in the game",
+  "fi": "3. Testaa pelissä"
+ },
+ "4. Ergebnis eintragen": {
+  "en": "4. Enter the result",
+  "fi": "4. Kirjaa tulos"
+ },
+ "5. In den Bugreport": {
+  "en": "5. Into the bug report",
+  "fi": "5. Virheraporttiin"
+ },
+ "Skriptdateien": {
+  "en": "Script files",
+  "fi": "Skriptitiedostot"
+ },
+ "✎ Kopie anlegen und bearbeiten": {
+  "en": "✎ Create copy and edit",
+  "fi": "✎ Luo kopio ja muokkaa"
+ },
+ "Andere Datei …": {
+  "en": "Other file …",
+  "fi": "Muu tiedosto …"
+ },
+ "✎ Bearbeiten": {
+  "en": "✎ Edit",
+  "fi": "✎ Muokkaa"
+ },
+ "Datei herausnehmen": {
+  "en": "Take file out",
+  "fi": "Poista tiedosto"
+ },
+ "Text herausnehmen": {
+  "en": "Take text out",
+  "fi": "Poista teksti"
+ },
+ "Noch keine Datei in der Testmod. Hol zuerst eine Kopie, die Beta selbst bleibt unverändert.": {
+  "en": "No file in the test mod yet. Get a copy first, the beta itself stays unchanged.",
+  "fi": "Testimodissa ei ole vielä tiedostoa. Hae ensin kopio, itse beta pysyy muuttumattomana."
+ },
+ "Noch keine Textkorrektur in der Testmod.": {
+  "en": "No text correction in the test mod yet.",
+  "fi": "Testimodissa ei ole vielä tekstikorjausta."
+ },
+ "Stellaris beenden, im Launcher die Playlist „STNH Test“ wählen und das Spiel neu starten. Ein laufendes Spiel merkt von der Änderung nichts.": {
+  "en": "Quit Stellaris, choose the playset “STNH Test” in the launcher and start the game again. A running game does not notice the change.",
+  "fi": "Sulje Stellaris, valitse käynnistimessä soittolista ”STNH Test” ja käynnistä peli uudelleen. Käynnissä oleva peli ei huomaa muutosta."
+ },
+ "⚠ Veraltet: {}. Das Original hat sich mit einem Update geändert, die Testmod ersetzt es noch durch deine ältere Kopie. Bitte herausnehmen, neu holen und deine Änderung noch einmal eintragen.": {
+  "en": "⚠ Outdated: {}. The original changed with an update, the test mod still replaces it with your older copy. Please take it out, get it again and enter your change once more.",
+  "fi": "⚠ Vanhentunut: {}. Alkuperäinen muuttui päivityksessä, testimod korvaa sen yhä vanhemmalla kopiollasi. Poista se, hae uudelleen ja tee muutoksesi vielä kerran."
+ },
+ "In der Kopie ist noch nichts geändert. Ein Test damit sagt nichts über deine Lösung.": {
+  "en": "Nothing has been changed in the copy yet. A test with it says nothing about your fix.",
+  "fi": "Kopiossa ei ole vielä muutettu mitään. Testi sillä ei kerro korjauksestasi mitään."
+ },
+ "Gilt für die markierten Dateien und Texte.": {
+  "en": "Applies to the selected files and texts.",
+  "fi": "Koskee valittuja tiedostoja ja tekstejä."
+ },
+ "Noch unverändert und darum nicht als getestet eingetragen: {}": {
+  "en": "Still unchanged and therefore not entered as tested: {}",
+  "fi": "Vielä muuttamatta, joten ei kirjattu testatuksi: {}"
+ },
+ "Playlist „STNH Test“ im Launcher: Star Trek: New Horizons, darunter STNH Testfixes public. Die öffentliche Fassung bleibt unverändert.": {
+  "en": "Playset “STNH Test” in the launcher: Star Trek: New Horizons, below it STNH Testfixes public. The public version stays unchanged.",
+  "fi": "Soittolista ”STNH Test” käynnistimessä: Star Trek: New Horizons, sen alla STNH Testfixes public. Julkinen versio pysyy muuttumattomana."
+ },
+ "Playlist „STNH Test“ im Launcher: New Horizons Beta Testing, darunter STNH Testfixes. Die STNH-Beta bleibt unverändert.": {
+  "en": "Playset “STNH Test” in the launcher: New Horizons Beta Testing, below it STNH Testfixes. The STNH beta stays unchanged.",
+  "fi": "Soittolista ”STNH Test” käynnistimessä: New Horizons Beta Testing, sen alla STNH Testfixes. STNH-beta pysyy muuttumattomana."
+ },
+ "Erst die Event-Datei in der Testmod ändern, dann den Text anlegen.": {
+  "en": "First change the event file in the test mod, then create the text.",
+  "fi": "Muuta ensin tapahtumatiedosto testimodissa, luo sitten teksti."
+ },
+ "Welche Änderung hast du getestet? Bitte anklicken:\n\n• eine Datei unter „Skriptdateien“ oder\n• eine Textkorrektur in der Liste unter „Texte“\n(Strg/Umschalt für mehrere) – dann noch einmal ✓ oder ✗.": {
+  "en": "Which change did you test? Please click:\n\n• a file under “Script files” or\n• a text correction in the list under “Texts”\n(Ctrl/Shift for several) – then ✓ or ✗ again.",
+  "fi": "Minkä muutoksen testasit? Napsauta:\n\n• tiedostoa kohdassa ”Skriptitiedostot” tai\n• tekstikorjausta luettelossa kohdassa ”Tekstit”\n(Ctrl/Vaihto useammalle) – sitten uudelleen ✓ tai ✗."
+ },
+ "Editor für die Testmod": {
+  "en": "Editor for the test mod",
+  "fi": "Testimodin editori"
+ },
+ "Damit öffnen sich deine Kopien. Notepad++ und Visual Studio Code springen gleich an die richtige Zeile.": {
+  "en": "Your copies open with it. Notepad++ and Visual Studio Code jump straight to the right line.",
+  "fi": "Kopiosi avautuvat sillä. Notepad++ ja Visual Studio Code siirtyvät suoraan oikealle riville."
+ },
+ "Standard von Windows": {
+  "en": "Windows default",
+  "fi": "Windowsin oletus"
+ },
+ "Anderes Programm …": {
+  "en": "Other program …",
+  "fi": "Muu ohjelma …"
+ },
+ "Editor wählen": {
+  "en": "Choose editor",
+  "fi": "Valitse editori"
+ },
+ "Programm": {
+  "en": "Program",
+  "fi": "Ohjelma"
+ },
+ "Bitte eine .exe auf diesem PC wählen.": {
+  "en": "Please choose an .exe on this PC.",
+  "fi": "Valitse tällä tietokoneella oleva .exe."
+ },
+ "{} lässt sich nicht starten:\n{}\n\nDie Datei mit dem Standard von Windows öffnen? Einen anderen Editor wählst du unter ⚙ Einstellungen, „Allgemein“.": {
+  "en": "{} cannot be started:\n{}\n\nOpen the file with the Windows default? You can choose another editor under ⚙ Settings, “General”.",
+  "fi": "{} ei käynnisty:\n{}\n\nAvataanko tiedosto Windowsin oletusohjelmalla? Toisen editorin voit valita kohdassa ⚙ Asetukset, ”Yleiset”."
+ },
+ "eingebaut": {
+  "en": "built-in",
+  "fi": "sisäänrakennettu"
+ },
+ "Damit öffnen sich deine Kopien. Der eingebaute zeigt die Lösung der Analyse und den Unterschied zum Original daneben.": {
+  "en": "Your copies open with it. The built-in one shows the fix from the analysis and the difference from the original next to it.",
+  "fi": "Kopiosi avautuvat sillä. Sisäänrakennettu näyttää vieressä analyysin ratkaisun ja eron alkuperäiseen."
+ },
+ "{} – Testmod": {
+  "en": "{} – test mod",
+  "fi": "{} – testimod"
+ },
+ "● {} – Testmod": {
+  "en": "● {} – test mod",
+  "fi": "● {} – testimod"
+ },
+ "💾 Speichern": {
+  "en": "💾 Save",
+  "fi": "💾 Tallenna"
+ },
+ "Strg + S. Nur in der Testmod, die Mod selbst bleibt unverändert": {
+  "en": "Ctrl + S. Only in the test mod, the mod itself stays unchanged",
+  "fi": "Ctrl + S. Vain testimodissa, itse modi pysyy muuttumattomana"
+ },
+ "Rückgängig (Strg + Z)": {
+  "en": "Undo (Ctrl + Z)",
+  "fi": "Kumoa (Ctrl + Z)"
+ },
+ "Wiederholen (Strg + Y)": {
+  "en": "Redo (Ctrl + Y)",
+  "fi": "Tee uudelleen (Ctrl + Y)"
+ },
+ "🔍 Suchen": {
+  "en": "🔍 Search",
+  "fi": "🔍 Etsi"
+ },
+ "Suchen und ersetzen (Strg + F)": {
+  "en": "Search and replace (Ctrl + F)",
+  "fi": "Etsi ja korvaa (Ctrl + F)"
+ },
+ "Zeile …": {
+  "en": "Line …",
+  "fi": "Rivi …"
+ },
+ "Zu einer Zeile springen (Strg + G)": {
+  "en": "Go to a line (Ctrl + G)",
+  "fi": "Siirry riville (Ctrl + G)"
+ },
+ "⏭ Fundstelle": {
+  "en": "⏭ Place",
+  "fi": "⏭ Kohta"
+ },
+ "Zur nächsten Stelle, die der Fall in dieser Datei nennt": {
+  "en": "To the next place in this file that the case names",
+  "fi": "Seuraavaan kohtaan, jonka tapaus mainitsee tässä tiedostossa"
+ },
+ "Lösung laut KI-Analyse": {
+  "en": "Fix from the AI analysis",
+  "fi": "Ratkaisu tekoälyanalyysin mukaan"
+ },
+ "Unterschied zum Original (- alt, + neu)": {
+  "en": "Difference from the original (- old, + new)",
+  "fi": "Ero alkuperäiseen (- vanha, + uusi)"
+ },
+ "Dieser Fall hat noch keine Analyse mit einer Lösung.": {
+  "en": "This case has no analysis with a fix yet.",
+  "fi": "Tällä tapauksella ei ole vielä analyysiä, jossa on ratkaisu."
+ },
+ "Diese Datei lässt sich nicht fehlerfrei lesen. Du kannst sie nur ansehen, sonst ginge beim Speichern etwas kaputt.": {
+  "en": "This file cannot be read without errors. You can only view it, otherwise saving would break something.",
+  "fi": "Tätä tiedostoa ei voi lukea virheettömästi. Voit vain katsoa sitä, muuten tallennus rikkoisi jotakin."
+ },
+ "Nicht gespeicherter Text": {
+  "en": "Unsaved text",
+  "fi": "Tallentamaton teksti"
+ },
+ "Zu {} gibt es noch Text, der nicht gespeichert wurde. Wiederherstellen?": {
+  "en": "There is still text for {} that was not saved. Restore it?",
+  "fi": "Tiedostolle {} on vielä tallentamatonta tekstiä. Palautetaanko se?"
+ },
+ "Zu {} gibt es noch Text, der nicht gespeichert wurde. Wiederherstellen?\n\nAchtung: Die Datei hat sich seitdem geändert. Vergleiche rechts, was dabei verloren ginge.": {
+  "en": "There is still text for {} that was not saved. Restore it?\n\nNote: the file has changed since then. Compare on the right what would be lost.",
+  "fi": "Tiedostolle {} on vielä tallentamatonta tekstiä. Palautetaanko se?\n\nHuomio: tiedosto on muuttunut sen jälkeen. Vertaa oikealla, mitä menisi hukkaan."
+ },
+ "Wiederhergestellt, aber noch nicht gespeichert.": {
+  "en": "Restored, but not saved yet.",
+  "fi": "Palautettu, mutta ei vielä tallennettu."
+ },
+ "Der Entwurf ließ sich nicht sichern. Bitte bald speichern.": {
+  "en": "The draft could not be kept. Please save soon.",
+  "fi": "Luonnosta ei voitu varmistaa. Tallenna pian."
+ },
+ "Zeile {}, Spalte {}": {
+  "en": "Line {}, column {}",
+  "fi": "Rivi {}, sarake {}"
+ },
+ "Das Original gibt es in der Mod nicht mehr.": {
+  "en": "The original no longer exists in the mod.",
+  "fi": "Alkuperäistä ei ole enää modissa."
+ },
+ "Zu welcher Zeile?": {
+  "en": "Go to which line?",
+  "fi": "Mille riville?"
+ },
+ "Ersetzen durch:": {
+  "en": "Replace with:",
+  "fi": "Korvaa tekstillä:"
+ },
+ "Ersetzen": {
+  "en": "Replace",
+  "fi": "Korvaa"
+ },
+ "Alle ersetzen": {
+  "en": "Replace all",
+  "fi": "Korvaa kaikki"
+ },
+ "Kein Treffer.": {
+  "en": "No match.",
+  "fi": "Ei osumia."
+ },
+ "Treffer {} von {}": {
+  "en": "Match {} of {}",
+  "fi": "Osuma {}/{}"
+ },
+ "{} Stellen ersetzt. Strg + Z nimmt alle zurück.": {
+  "en": "{} places replaced. Ctrl + Z takes all of them back.",
+  "fi": "{} kohtaa korvattu. Ctrl + Z peruu kaikki."
+ },
+ "1 Stelle ersetzt.": {
+  "en": "1 place replaced.",
+  "fi": "1 kohta korvattu."
+ },
+ "Ein anderes Programm hat diese Datei inzwischen geändert. Beim Speichern wirst du gefragt.": {
+  "en": "Another program has changed this file meanwhile. You will be asked when saving.",
+  "fi": "Toinen ohjelma on sillä välin muuttanut tätä tiedostoa. Sinulta kysytään tallennettaessa."
+ },
+ "Neu geladen: Ein anderes Programm hat die Datei geändert.": {
+  "en": "Reloaded: another program changed the file.",
+  "fi": "Ladattu uudelleen: toinen ohjelma muutti tiedostoa."
+ },
+ "Ein anderes Programm hat die Datei inzwischen geändert.\n\nMit deinem Text überschreiben? Der andere Stand kommt vorher in die Sicherung.": {
+  "en": "Another program has changed the file meanwhile.\n\nOverwrite it with your text? The other version is backed up first.",
+  "fi": "Toinen ohjelma on sillä välin muuttanut tiedostoa.\n\nKorvataanko se tekstilläsi? Toinen versio varmuuskopioidaan ensin."
+ },
+ "Die Datei gibt es in der Testmod nicht mehr.\n\nMit deinem Text überschreiben? Der andere Stand kommt vorher in die Sicherung.": {
+  "en": "The file no longer exists in the test mod.\n\nOverwrite it with your text? The other version is backed up first.",
+  "fi": "Tiedostoa ei ole enää testimodissa.\n\nKorvataanko se tekstilläsi? Toinen versio varmuuskopioidaan ensin."
+ },
+ "Nicht gespeichert.": {
+  "en": "Not saved.",
+  "fi": "Ei tallennettu."
+ },
+ "Gespeichert. ⚠ Zeile {}: {}": {
+  "en": "Saved. ⚠ Line {}: {}",
+  "fi": "Tallennettu. ⚠ Rivi {}: {}"
+ },
+ "Gespeichert. Zum Testen Stellaris neu starten.": {
+  "en": "Saved. Restart Stellaris to test.",
+  "fi": "Tallennettu. Käynnistä Stellaris uudelleen testataksesi."
+ },
+ "{} ist noch nicht gespeichert. Jetzt speichern?": {
+  "en": "{} is not saved yet. Save now?",
+  "fi": "{} ei ole vielä tallennettu. Tallennetaanko nyt?"
+ },
+ "Die Datei lässt sich nicht öffnen: {}": {
+  "en": "The file cannot be opened: {}",
+  "fi": "Tiedostoa ei voi avata: {}"
+ },
+ "Hier schließt eine Klammer, die nie geöffnet wurde.": {
+  "en": "A bracket is closed here that was never opened.",
+  "fi": "Tässä suljetaan sulku, jota ei ole avattu."
+ },
+ "Diese Klammer wird nie geschlossen.": {
+  "en": "This bracket is never closed.",
+  "fi": "Tätä sulkua ei suljeta koskaan."
+ },
+ "Vor dieser Zeile fehlt wohl eine schließende Klammer, geöffnet in Zeile {}.": {
+  "en": "A closing bracket is probably missing before this line, opened in line {}.",
+  "fi": "Ennen tätä riviä puuttuu luultavasti sulkeva sulku, avattu rivillä {}."
+ },
+ "✨ Änderung vorschlagen lassen": {
+  "en": "✨ Have a change suggested",
+  "fi": "✨ Pyydä muutosehdotus"
+ },
+ "Eine KI schreibt die Lösung der Analyse als Änderung an dieser Stelle. Eingebaut wird sie erst, wenn du es willst": {
+  "en": "An AI writes the fix from the analysis as a change at this place. It is only built in when you want it",
+  "fi": "Tekoäly kirjoittaa analyysin ratkaisun muutoksena tähän kohtaan. Se lisätään vasta, kun haluat"
+ },
+ "⤵ Markiertes einfügen": {
+  "en": "⤵ Insert selection",
+  "fi": "⤵ Lisää valittu"
+ },
+ "Fügt den markierten Text an der Schreibmarke ein, ohne KI": {
+  "en": "Inserts the selected text at the cursor, without AI",
+  "fi": "Lisää valitun tekstin kohdistimen kohdalle, ilman tekoälyä"
+ },
+ "✓ Einbauen": {
+  "en": "✓ Build in",
+  "fi": "✓ Lisää"
+ },
+ "Verwerfen": {
+  "en": "Discard",
+  "fi": "Hylkää"
+ },
+ "Dafür braucht der offene Fall eine Analyse mit einer Lösung.": {
+  "en": "For this the open case needs an analysis with a fix.",
+  "fi": "Tätä varten avoin tapaus tarvitsee analyysin, jossa on ratkaisu."
+ },
+ "Diese KI ist gerade nicht bereit.": {
+  "en": "This AI is not ready right now.",
+  "fi": "Tämä tekoäly ei ole juuri nyt valmis."
+ },
+ "Nicht gestartet, die KI wurde nicht gefragt.": {
+  "en": "Not started, the AI was not asked.",
+  "fi": "Ei käynnistetty, tekoälyltä ei kysytty."
+ },
+ "Die KI schreibt einen Vorschlag. Du kannst weiterarbeiten.": {
+  "en": "The AI is writing a suggestion. You can keep working.",
+  "fi": "Tekoäly kirjoittaa ehdotusta. Voit jatkaa työskentelyä."
+ },
+ "Die KI schlägt keine Änderung vor.": {
+  "en": "The AI does not suggest a change.",
+  "fi": "Tekoäly ei ehdota muutosta."
+ },
+ "In der Antwort steht keine Änderung, die sich auswerten lässt. Sie steht im Debug-Ordner.": {
+  "en": "The answer contains no change that can be read. It is in the debug folder.",
+  "fi": "Vastauksessa ei ole tulkittavaa muutosta. Se on debug-kansiossa."
+ },
+ "1 Vorschlag. Bitte prüfen, die KI kann sich irren.": {
+  "en": "1 suggestion. Please check it, the AI can be wrong.",
+  "fi": "1 ehdotus. Tarkista se, tekoäly voi erehtyä."
+ },
+ "{} Vorschläge. Bitte prüfen, die KI kann sich irren.": {
+  "en": "{} suggestions. Please check them, the AI can be wrong.",
+  "fi": "{} ehdotusta. Tarkista ne, tekoäly voi erehtyä."
+ },
+ "Vorschlag {} von {}": {
+  "en": "Suggestion {} of {}",
+  "fi": "Ehdotus {}/{}"
+ },
+ "Vorher:": {
+  "en": "Before:",
+  "fi": "Ennen:"
+ },
+ "Nachher:": {
+  "en": "After:",
+  "fi": "Jälkeen:"
+ },
+ "(nichts, die Zeilen fallen weg)": {
+  "en": "(nothing, the lines are removed)",
+  "fi": "(ei mitään, rivit poistuvat)"
+ },
+ "Eingebaut, aber noch nicht gespeichert. Strg + Z nimmt es zurück.": {
+  "en": "Built in, but not saved yet. Ctrl + Z takes it back.",
+  "fi": "Lisätty, mutta ei vielä tallennettu. Ctrl + Z peruu sen."
+ },
+ "Bitte zuerst oben rechts in der Lösung den Code markieren.": {
+  "en": "Please select the code in the fix at the top right first.",
+  "fi": "Valitse ensin koodi oikeasta yläkulmasta ratkaisusta."
+ },
+ "einer KI": {
+  "en": "an AI",
+  "fi": "tekoäly"
+ },
+ "Inzwischen ist ein anderer Fall offen. Bitte zuerst den Fall öffnen, zu dem diese Datei gehört.": {
+  "en": "Another case is open meanwhile. Please open the case this file belongs to first.",
+  "fi": "Toinen tapaus on nyt auki. Avaa ensin tapaus, johon tämä tiedosto kuuluu."
+ },
+ "Betrifft eine andere Datei: {}. Hol sie zuerst in die Testmod.": {
+  "en": "Concerns another file: {}. Get it into the test mod first.",
+  "fi": "Koskee toista tiedostoa: {}. Hae se ensin testimodiin."
+ },
+ "Der bisherige Text steht {}-mal in der Datei. Bitte selbst ändern.": {
+  "en": "The previous text appears {} times in the file. Please change it yourself.",
+  "fi": "Aiempi teksti esiintyy tiedostossa {} kertaa. Muuta itse."
+ },
+ "Der bisherige Text steht so nicht in der Datei. Bitte selbst ändern.": {
+  "en": "The previous text is not in the file like this. Please change it yourself.",
+  "fi": "Aiempaa tekstiä ei ole tiedostossa tällaisena. Muuta itse."
+ },
+ "Ob es die neuen Namen gibt, ließ sich nicht nachsehen. Bitte erst „Im Mod suchen“ ausführen: {}": {
+  "en": "It was not possible to look up whether the new names exist. Please run “Search in mod” first: {}",
+  "fi": "Uusien nimien olemassaoloa ei voitu tarkistaa. Suorita ensin haku modista: {}"
+ },
+ "„{}“ kommt sonst nirgends vor, weder in der Mod noch im Grundspiel.": {
+  "en": "“{}” does not appear anywhere else, neither in the mod nor in the base game.",
+  "fi": "”{}” ei esiinny missään muualla, ei modissa eikä peruspelissä."
+ },
+ "Danach passen die Klammern nicht mehr, Zeile {}.": {
+  "en": "The brackets no longer match afterwards, line {}.",
+  "fi": "Sen jälkeen sulut eivät enää täsmää, rivi {}."
+ },
+ "📥 KI-Antwort einfügen …": {
+  "en": "📥 Paste AI answer …",
+  "fi": "📥 Liitä tekoälyn vastaus …"
+ },
+ "KI-Antwort einfügen": {
+  "en": "Paste AI answer",
+  "fi": "Liitä tekoälyn vastaus"
+ },
+ "Prompt kopiert. Im Browser einfügen. Die Antwort kommt mit „📥 KI-Antwort einfügen …“ hierher.": {
+  "en": "Prompt copied. Paste it in the browser. The answer comes here with “📥 Paste AI answer …”.",
+  "fi": "Kehote kopioitu. Liitä se selaimeen. Vastaus tuodaan tänne toiminnolla ”📥 Liitä tekoälyn vastaus …”."
+ },
+ "Prompt kopiert. Im Browser einfügen, dazu die Bilder ins Eingabefeld ziehen. Die Antwort kommt mit „📥 KI-Antwort einfügen …“ hierher.": {
+  "en": "Prompt copied. Paste it in the browser and drag the images into the input field. The answer comes here with “📥 Paste AI answer …”.",
+  "fi": "Kehote kopioitu. Liitä se selaimeen ja vedä kuvat syöttökenttään. Vastaus tuodaan tänne toiminnolla ”📥 Liitä tekoälyn vastaus …”."
+ },
+ "1. In der Fehlersuche „📋 Prompt kopieren“ öffnen und „für den Browser“ wählen.\n2. Im Browser bei ChatGPT einfügen, Bilder zum Fehler dazu ins Eingabefeld ziehen.\n3. Die ganze Antwort kopieren und mit „📥 KI-Antwort einfügen …“ in den Fall holen.": {
+  "en": "1. In the troubleshooting tab open “📋 Copy prompt” and choose “for the browser”.\n2. Paste it into ChatGPT in the browser and drag images of the bug into the input field.\n3. Copy the whole answer and bring it into the case with “📥 Paste AI answer …”.",
+  "fi": "1. Avaa vianetsinnässä kehotteen kopiointi ja valitse selain.\n2. Liitä se ChatGPT:hen selaimessa ja vedä virheen kuvat syöttökenttään.\n3. Kopioi koko vastaus ja tuo se tapaukseen toiminnolla ”📥 Liitä tekoälyn vastaus …”."
+ },
+ "6. Antwort der Entwickler": {
+  "en": "6. Answer from the developers",
+  "fi": "6. Kehittäjien vastaus"
+ },
+ "nach dem Melden": {
+  "en": "after reporting",
+  "fi": "ilmoittamisen jälkeen"
+ },
+ "Bitte nachtesten: Eine Lösung ist da.": {
+  "en": "Please retest: there is a fix.",
+  "fi": "Testaa uudelleen: ratkaisu on olemassa."
+ },
+ "Nach dem nächsten Update nachtesten.": {
+  "en": "Retest after the next update.",
+  "fi": "Testaa uudelleen seuraavan päivityksen jälkeen."
+ },
+ "1 Nachricht wartet auf Antwort.": {
+  "en": "1 message is waiting for an answer.",
+  "fi": "1 viesti odottaa vastausta."
+ },
+ "{} Nachrichten warten auf Antwort.": {
+  "en": "{} messages are waiting for an answer.",
+  "fi": "{} viestiä odottaa vastausta."
+ },
+ "Noch keine Nachricht.": {
+  "en": "No message yet.",
+  "fi": "Ei vielä viestejä."
+ },
+ "1 Nachricht, keine offen.": {
+  "en": "1 message, none open.",
+  "fi": "1 viesti, ei avoimia."
+ },
+ "{} Nachrichten, keine offen.": {
+  "en": "{} messages, none open.",
+  "fi": "{} viestiä, ei avoimia."
+ },
+ "Waffen": {
+  "en": "Weapons",
+  "fi": "Aseet"
+ },
+ "Werte": {
+  "en": "Values",
+  "fi": "Arvot"
+ },
+ "Stufe": {
+  "en": "Tier",
+  "fi": "Taso"
+ },
+ "Unsichtbare Waffen, ihre Texte und Icons werden nicht geprüft: {}.": {
+  "en": "Invisible weapons, their texts and icons are not checked: {}.",
+  "fi": "Näkymättömät aseet, niiden tekstejä ja kuvakkeita ei tarkisteta: {}."
+ },
+ "Text und Werte": {
+  "en": "Text and values",
+  "fi": "Teksti ja arvot"
+ },
+ "Falsche Waffe": {
+  "en": "Wrong weapon",
+  "fi": "Väärä ase"
+ },
+ "Mit der lokalen KI wären es noch {} Häppchen, etwa {} Minuten.": {
+  "en": "With the local AI there would be {} portions left, about {} minutes.",
+  "fi": "Paikallisella tekoälyllä jäljellä olisi {} erää, noin {} minuuttia."
+ },
+ "Mit der lokalen KI wären es noch {} Häppchen. Wie lange das etwa dauert, steht nach dem ersten da.": {
+  "en": "With the local AI there would be {} portions left. After the first one it says roughly how long that takes.",
+  "fi": "Paikallisella tekoälyllä jäljellä olisi {} erää. Ensimmäisen jälkeen kerrotaan arvioitu kesto."
+ },
+ "Zeile in der Wertetabelle, aber keine Waffe mit diesem Namen. Vielleicht ein Rest, vielleicht ein Tippfehler im Namen.": {
+  "en": "Row in the value table but no weapon with this name. Maybe a leftover, maybe a typo in the name.",
+  "fi": "Rivi arvotaulukossa, mutta ei tämännimistä asetta. Ehkä jäänne, ehkä kirjoitusvirhe nimessä."
+ },
+ "Keine Kampfwerte: Die Waffe steht in keiner Wertetabelle und nennt selbst keine.": {
+  "en": "No combat values: the weapon is in no value table and names none itself.",
+  "fi": "Ei taisteluarvoja: ase ei ole missään arvotaulukossa eikä ilmoita niitä itse."
+ },
+ "Keine Kampfwerte: Die Waffe steht in keiner Wertetabelle und nennt selbst keine. Im Grundspiel hat sie welche, die Tabelle der Mod ersetzt die des Grundspiels.": {
+  "en": "No combat values: the weapon is in no value table and names none itself. It has some in the base game, the mod’s table replaces that of the base game.",
+  "fi": "Ei taisteluarvoja: ase ei ole missään arvotaulukossa eikä ilmoita niitä itse. Peruspelissä sillä on arvot, modin taulukko korvaa peruspelin taulukon."
+ },
+ "Mindestschaden {} liegt über dem Höchstschaden {}.": {
+  "en": "Minimum damage {} is above maximum damage {}.",
+  "fi": "Vähimmäisvahinko {} on suurempi kuin enimmäisvahinko {}."
+ },
+ "Die Technologie {} gibt es nicht, die Waffe lässt sich nie erforschen.": {
+  "en": "The technology {} does not exist, the weapon can never be researched.",
+  "fi": "Teknologiaa {} ei ole, asetta ei voi koskaan tutkia."
+ },
+ "Nächste Stufe {} gibt es nicht.": {
+  "en": "Next tier {} does not exist.",
+  "fi": "Seuraavaa tasoa {} ei ole."
+ },
+ "Das Icon {} gibt es nicht.": {
+  "en": "The icon {} does not exist.",
+  "fi": "Kuvaketta {} ei ole."
+ },
+ "Schwächer als die Stufe davor, {}: {} statt {} Schaden je Tag, Trefferchance eingerechnet. Das kann gewollt sein.": {
+  "en": "Weaker than the previous tier, {}: {} instead of {} damage per day, accuracy included. This may be intended.",
+  "fi": "Heikompi kuin edellinen taso, {}: {} eikä {} vahinkoa päivässä, osumatodennäköisyys huomioiden. Tämä voi olla tarkoituksellista."
+ },
+ "Schwächer als die kleinere Ausführung {}: {} statt {} Schaden je Tag, Trefferchance eingerechnet. Das kann gewollt sein.": {
+  "en": "Weaker than the smaller version {}: {} instead of {} damage per day, accuracy included. This may be intended.",
+  "fi": "Heikompi kuin pienempi versio {}: {} eikä {} vahinkoa päivässä, osumatodennäköisyys huomioiden. Tämä voi olla tarkoituksellista."
+ },
+ "Leerer Tooltip": {
+  "en": "Empty tooltip",
+  "fi": "Tyhjä vihjeteksti"
+ },
+ "Variante": {
+  "en": "Variant",
+  "fi": "Muunnelma"
+ },
+ "Text der Variante": {
+  "en": "Text of the variant",
+  "fi": "Muunnelman teksti"
+ },
+ "Die Tradition {} gibt es nicht.": {
+  "en": "The tradition {} does not exist.",
+  "fi": "Perinnettä {} ei ole."
+ },
+ "Steht in keiner Kategorie, im Spiel ist sie nicht zu wählen.": {
+  "en": "Is in no category, it cannot be picked in the game.",
+  "fi": "Ei ole missään luokassa, sitä ei voi valita pelissä."
+ },
+ "Verlangt {}, das gibt es nicht.": {
+  "en": "Asks for {}, which does not exist.",
+  "fi": "Vaatii kohteen {}, jota ei ole."
+ },
+ "Den Modifikator {} kennt das Grundspiel nicht, und er hat keinen Namen. Vielleicht ein Tippfehler.": {
+  "en": "The base game does not know the modifier {}, and it has no name. Maybe a typo.",
+  "fi": "Peruspeli ei tunne muunninta {}, eikä sillä ole nimeä. Ehkä kirjoitusvirhe."
+ },
+ "Keine Wirkung zu finden: kein Modifikator, nichts beim Aktivieren, und kein anderes Skript fragt danach, außer für Anzeigen und die KI-Reiche.": {
+  "en": "No effect found: no modifier, nothing on activation, and no other script asks for it, except for displays and the AI empires.",
+  "fi": "Vaikutusta ei löytynyt: ei muunninta, ei mitään aktivoitaessa, eikä mikään muu skripti kysy sitä, paitsi näyttöjä ja tekoälyvaltakuntia varten."
+ },
+ "Die Variante {} übernimmt keine Wirkung und bringt selbst keine mit, andere Reiche bekommen hier eine.": {
+  "en": "The variant {} inherits no effect and brings none of its own, other empires get one here.",
+  "fi": "Muunnelma {} ei peri vaikutusta eikä tuo omaa, muut valtakunnat saavat sellaisen tässä."
+ },
+ "Der Tooltip ist leer ({}) und verdeckt 1 Wirkung: {}.": {
+  "en": "The tooltip is empty ({}) and hides 1 effect: {}.",
+  "fi": "Vihjeteksti on tyhjä ({}) ja peittää 1 vaikutuksen: {}."
+ },
+ "Der Tooltip ist leer ({}) und verdeckt {} Wirkungen: {}.": {
+  "en": "The tooltip is empty ({}) and hides {} effects: {}.",
+  "fi": "Vihjeteksti on tyhjä ({}) ja peittää {} vaikutusta: {}."
+ },
+ "Der Tooltip der Variante {} ist leer ({}) und verdeckt 1 Wirkung: {}.": {
+  "en": "The tooltip of the variant {} is empty ({}) and hides 1 effect: {}.",
+  "fi": "Muunnelman {} vihjeteksti on tyhjä ({}) ja peittää 1 vaikutuksen: {}."
+ },
+ "Der Tooltip der Variante {} ist leer ({}) und verdeckt {} Wirkungen: {}.": {
+  "en": "The tooltip of the variant {} is empty ({}) and hides {} effects: {}.",
+  "fi": "Muunnelman {} vihjeteksti on tyhjä ({}) ja peittää {} vaikutusta: {}."
+ },
+ "Der Name der Variante {} fehlt, im Spiel steht der rohe Schlüssel {}": {
+  "en": "The name of the variant {} is missing, the game shows the raw key {}",
+  "fi": "Muunnelman {} nimi puuttuu, pelissä näkyy raaka avain {}"
+ },
+ "Der Name der Variante {} ist auf Deutsch noch Englisch: {}": {
+  "en": "The name of the variant {} is still English in German: {}",
+  "fi": "Muunnelman {} nimi on saksaksi yhä englantia: {}"
+ },
+ "Der Name der Variante {} fehlt auf Deutsch: {}": {
+  "en": "The name of the variant {} is missing in German: {}",
+  "fi": "Muunnelman {} nimi puuttuu saksaksi: {}"
+ },
+ "Die Beschreibung der Variante {} ist auf Deutsch noch Englisch: {}": {
+  "en": "The description of the variant {} is still English in German: {}",
+  "fi": "Muunnelman {} kuvaus on saksaksi yhä englantia: {}"
+ },
+ "Die Beschreibung der Variante {} fehlt auf Deutsch: {}": {
+  "en": "The description of the variant {} is missing in German: {}",
+  "fi": "Muunnelman {} kuvaus puuttuu saksaksi: {}"
+ },
+ "Der Tooltip der Variante {} fehlt, im Spiel steht der rohe Schlüssel {}": {
+  "en": "The tooltip of the variant {} is missing, the game shows the raw key {}",
+  "fi": "Muunnelman {} vihjeteksti puuttuu, pelissä näkyy raaka avain {}"
+ },
+ "Ursprünge": {
+  "en": "Origins",
+  "fi": "Alkuperät"
+ },
+ "Start": {
+  "en": "Start",
+  "fi": "Alku"
+ },
+ "Vorgegebenes Reich": {
+  "en": "Prescripted empire",
+  "fi": "Valmis valtakunta"
+ },
+ "Text und Start": {
+  "en": "Text and start",
+  "fi": "Teksti ja alku"
+ },
+ "Das Startsystem {} gibt es nicht.": {
+  "en": "The start system {} does not exist.",
+  "fi": "Aloitusjärjestelmää {} ei ole."
+ },
+ "Die Eigenschaft {} gibt es nicht.": {
+  "en": "The trait {} does not exist.",
+  "fi": "Ominaisuutta {} ei ole."
+ },
+ "Nach der Startflagge {} fragt kein Skript. Vielleicht ein Rest, vielleicht ein Tippfehler.": {
+  "en": "No script asks for the start flag {}. Maybe a leftover, maybe a typo.",
+  "fi": "Mikään skripti ei kysy aloituslippua {}. Ehkä jäänne, ehkä kirjoitusvirhe."
+ },
+ "Die Technologie {} gibt es nicht, das Reich soll es beim Start bekommen.": {
+  "en": "The technology {} does not exist, the empire should get it at the start.",
+  "fi": "Teknologiaa {} ei ole, valtakunnan pitäisi saada se alussa."
+ },
+ "Das Gebäude {} gibt es nicht, das Reich soll es beim Start bekommen.": {
+  "en": "The building {} does not exist, the empire should get it at the start.",
+  "fi": "Rakennusta {} ei ole, valtakunnan pitäisi saada se alussa."
+ },
+ "Das Event {} gibt es nicht, das Reich soll es beim Start bekommen.": {
+  "en": "The event {} does not exist, the empire should get it at the start.",
+  "fi": "Tapahtumaa {} ei ole, valtakunnan pitäisi saada se alussa."
+ },
+ "Ursprung {} gibt es nicht.": {
+  "en": "Origin {} does not exist.",
+  "fi": "Alkuperää {} ei ole."
+ },
+ "Herrschaftsform {} gibt es nicht.": {
+  "en": "Authority {} does not exist.",
+  "fi": "Hallintotapaa {} ei ole."
+ },
+ "Regierungsform {} gibt es nicht.": {
+  "en": "Government {} does not exist.",
+  "fi": "Hallitusmuotoa {} ei ole."
+ },
+ "Startsystem {} gibt es nicht.": {
+  "en": "Start system {} does not exist.",
+  "fi": "Aloitusjärjestelmää {} ei ole."
+ },
+ "Ethik {} gibt es nicht.": {
+  "en": "Ethic {} does not exist.",
+  "fi": "Etiikkaa {} ei ole."
+ },
+ "Speziesklasse {} gibt es nicht.": {
+  "en": "Species class {} does not exist.",
+  "fi": "Lajiluokkaa {} ei ole."
+ },
+ "Eigenschaft {} gibt es nicht.": {
+  "en": "Trait {} does not exist.",
+  "fi": "Ominaisuutta {} ei ole."
+ },
+ "Planetenklasse {} gibt es nicht.": {
+  "en": "Planet class {} does not exist.",
+  "fi": "Planeettaluokkaa {} ei ole."
+ },
+ "Staatselement {} gibt es nicht.": {
+  "en": "Civic {} does not exist.",
+  "fi": "Valtioelementtiä {} ei ole."
+ },
+ "Ein Tooltip ist da, aber keine Wirkung zu finden: kein Modifikator, nichts zum Start, und kein Skript fragt danach, außer für Anzeigen und die KI-Reiche.": {
+  "en": "There is a tooltip but no effect was found: no modifier, nothing at the start, and no script asks for it, except for displays and the AI empires.",
+  "fi": "Vihjeteksti on, mutta vaikutusta ei löytynyt: ei muunninta, ei mitään alussa, eikä mikään skripti kysy sitä, paitsi näyttöjä ja tekoälyvaltakuntia varten."
+ },
+ "Aufstieg": {
+  "en": "Levelling up",
+  "fi": "Tasonnousu"
+ },
+ "Ersetzt {}, das gibt es nicht. Diese Stufe ist so nicht zu erreichen.": {
+  "en": "Replaces {}, which does not exist. This tier cannot be reached like this.",
+  "fi": "Korvaa kohteen {}, jota ei ole. Tätä tasoa ei voi näin saavuttaa."
+ },
+ "Gilt auch für {}, die Stufe davor ({}) aber nicht. Für sie ist diese Stufe nicht zu erreichen.": {
+  "en": "Also applies to {}, but the tier before ({}) does not. They cannot reach this tier.",
+  "fi": "Koskee myös ryhmää {}, mutta edellinen taso ({}) ei. He eivät voi saavuttaa tätä tasoa."
+ },
+ "Heißt wie Stufe {} von {}, ersetzt die Stufe davor aber nicht (replace_traits fehlt). Ein Anführer könnte beide haben.": {
+  "en": "Named like tier {} of {}, but does not replace the tier before (replace_traits is missing). A leader could have both.",
+  "fi": "Nimetty kuin {}. taso kohteesta {}, mutta ei korvaa edellistä tasoa (replace_traits puuttuu). Johtajalla voisi olla molemmat."
+ },
+ "{}, {}: Vor der Unterklasse gibt es nur {} wählbare Eigenschaften, das Spiel zeigt {}.": {
+  "en": "{}, {}: before the subclass there are only {} traits to choose from, the game shows {}.",
+  "fi": "{}, {}: ennen alaluokkaa on valittavana vain {} ominaisuutta, peli näyttää {}."
+ },
+ "{}, {}: Auf Stufe 4 gibt es keine Unterklasse zu wählen.": {
+  "en": "{}, {}: at level 4 there is no subclass to choose.",
+  "fi": "{}, {}: tasolla 4 ei ole valittavaa alaluokkaa."
+ },
+ "{}, {} mit dieser Unterklasse: {} Veteranen-Eigenschaften zu wählen.": {
+  "en": "{}, {} with this subclass: {} veteran traits to choose from.",
+  "fi": "{}, {} tällä alaluokalla: valittavana {} veteraaniominaisuutta."
+ },
+ "{}, {} mit dieser Unterklasse: {} Bestimmungen ab Stufe 8 zu wählen.": {
+  "en": "{}, {} with this subclass: {} destiny traits from level 8 to choose from.",
+  "fi": "{}, {} tällä alaluokalla: valittavana {} kohtalo-ominaisuutta tasosta 8 alkaen."
+ },
+ "Kommt nie in die Auswahl (randomized = no), und kein Skript vergibt sie.": {
+  "en": "Is never offered (randomized = no), and no script grants it.",
+  "fi": "Ei tule koskaan valittavaksi (randomized = no), eikä mikään skripti anna sitä."
+ },
+ "Kommt nie in die Auswahl (randomized = no), und kein Skript vergibt sie. Sie stammt aus dem Grundspiel, die Mod hat wohl die Stelle ersetzt, die sie vergibt.": {
+  "en": "Is never offered (randomized = no), and no script grants it. It comes from the base game, the mod has probably replaced the place that grants it.",
+  "fi": "Ei tule koskaan valittavaksi (randomized = no), eikä mikään skripti anna sitä. Se on peräisin peruspelistä, modi on luultavasti korvannut kohdan, joka antaa sen."
+ },
+ "Kann nie erscheinen: Ihre Bedingungen passen zu keiner Unterklasse ihrer Anführerklasse.": {
+  "en": "Can never appear: its conditions fit no subclass of its leader class.",
+  "fi": "Ei voi koskaan ilmestyä: sen ehdot eivät sovi mihinkään johtajaluokkansa alaluokkaan."
+ },
+ "Problem mit A.R.G.U.S. melden": {
+  "en": "Report a problem with A.R.G.U.S.",
+  "fi": "Ilmoita A.R.G.U.S.-ongelmasta"
+ },
+ "Problem mit A.R.G.U.S.?": {
+  "en": "Problem with A.R.G.U.S.?",
+  "fi": "Ongelma A.R.G.U.S.-työkalussa?"
+ },
+ "🛠 Problem melden …": {
+  "en": "🛠 Report a problem …",
+  "fi": "🛠 Ilmoita ongelmasta …"
+ },
+ "Problem melden": {
+  "en": "Report a problem",
+  "fi": "Ilmoita ongelmasta"
+ },
+ "Für Fehler im Werkzeug, nicht in der Mod. Nichts wird von selbst verschickt. Unten steht alles, was hinausgeht, du kannst es ändern.": {
+  "en": "For errors in the tool, not in the mod. Nothing is sent by itself. Below is everything that goes out, you can change it.",
+  "fi": "Työkalun virheille, ei modin. Mitään ei lähetetä itsestään. Alla on kaikki, mikä lähtee, voit muuttaa sitä."
+ },
+ "Was für ein Problem?": {
+  "en": "What kind of problem?",
+  "fi": "Millainen ongelma?"
+ },
+ "Was wolltest du tun?": {
+  "en": "What did you want to do?",
+  "fi": "Mitä halusit tehdä?"
+ },
+ "Was hättest du erwartet?": {
+  "en": "What did you expect?",
+  "fi": "Mitä odotit?"
+ },
+ "Fehlermeldung": {
+  "en": "Error message",
+  "fi": "Virheilmoitus"
+ },
+ "falsches Ergebnis": {
+  "en": "wrong result",
+  "fi": "väärä tulos"
+ },
+ "hängt": {
+  "en": "hangs",
+  "fi": "jumissa"
+ },
+ "unverständlich": {
+  "en": "unclear",
+  "fi": "epäselvä"
+ },
+ "Wunsch": {
+  "en": "Wish",
+  "fi": "Toive"
+ },
+ "Den offenen Fall mitgeben": {
+  "en": "Include the open case",
+  "fi": "Liitä avoin tapaus"
+ },
+ "Die letzte Anfrage an eine KI mit der Antwort": {
+  "en": "The last request to an AI with the answer",
+  "fi": "Viimeisin tekoälypyyntö vastauksineen"
+ },
+ "🖼 Bild dazu …": {
+  "en": "🖼 Add picture …",
+  "fi": "🖼 Lisää kuva …"
+ },
+ "Bei einem falschen Ergebnis der KI bitte die Anfrage mitgeben: Ohne sie lässt sich der Fehler kaum nachvollziehen. Sie enthält deinen Fall und Ausschnitte der Mod.": {
+  "en": "If an AI gave a wrong result, please include the request: without it the error can hardly be traced. It contains your case and excerpts of the mod.",
+  "fi": "Jos tekoäly antoi väärän tuloksen, liitä pyyntö mukaan: ilman sitä virhettä on vaikea jäljittää. Se sisältää tapauksesi ja otteita modista."
+ },
+ "↗ Auf GitHub melden …": {
+  "en": "↗ Report on GitHub …",
+  "fi": "↗ Ilmoita GitHubissa …"
+ },
+ "Das geht hinaus": {
+  "en": "This goes out",
+  "fi": "Tämä lähtee"
+ },
+ "↺ Neu zusammenstellen": {
+  "en": "↺ Put together again",
+  "fi": "↺ Kokoa uudelleen"
+ },
+ "{} Zeichen": {
+  "en": "{} characters",
+  "fi": "{} merkkiä"
+ },
+ "{} Zeichen, {} Bild(er). Mit Bildern bitte „Speichern“, das ergibt ein Zip.": {
+  "en": "{} characters, {} picture(s). With pictures please use “Save”, which makes a zip.",
+  "fi": "{} merkkiä, {} kuva(a). Kuvien kanssa käytä tallennusta, siitä tulee zip."
+ },
+ "Bitte noch einmal ansehen": {
+  "en": "Please look again",
+  "fi": "Katso vielä kerran"
+ },
+ "ein Schlüssel oder eine Anmeldung": {
+  "en": "a key or a login",
+  "fi": "avain tai kirjautuminen"
+ },
+ "dein Benutzername oder der Name deines Rechners": {
+  "en": "your user name or the name of your computer",
+  "fi": "käyttäjänimesi tai tietokoneesi nimi"
+ },
+ "ein voller Pfad": {
+  "en": "a full path",
+  "fi": "täysi polku"
+ },
+ "eine E-Mail-Adresse": {
+  "en": "an email address",
+  "fi": "sähköpostiosoite"
+ },
+ "eine Adresse aus deinem Netz": {
+  "en": "an address from your network",
+  "fi": "osoite verkostasi"
+ },
+ "Im Text steht noch:\n\n{}\n\nTrotzdem weiter?": {
+  "en": "The text still contains:\n\n{}\n\nContinue anyway?",
+  "fi": "Tekstissä on vielä:\n\n{}\n\nJatketaanko silti?"
+ },
+ "Kopiert. Du kannst den Text jetzt weitergeben, zum Beispiel an Spock.": {
+  "en": "Copied. You can now pass the text on, for example to Spock.",
+  "fi": "Kopioitu. Voit nyt antaa tekstin eteenpäin, esimerkiksi Spockille."
+ },
+ "Bild wählen": {
+  "en": "Choose picture",
+  "fi": "Valitse kuva"
+ },
+ "Bild {} ist dabei. Bitte selbst nachsehen, ob darauf Namen zu lesen sind. Mit Bildern bitte „Speichern“, das ergibt ein Zip.": {
+  "en": "Picture {} is included. Please check yourself whether names can be read on it. With pictures please use “Save”, which makes a zip.",
+  "fi": "Kuva {} on mukana. Tarkista itse, näkyykö siinä nimiä. Kuvien kanssa käytä tallennusta, siitä tulee zip."
+ },
+ "Gespeichert.": {
+  "en": "Saved.",
+  "fi": "Tallennettu."
+ },
+ "Auf GitHub melden": {
+  "en": "Report on GitHub",
+  "fi": "Ilmoita GitHubissa"
+ },
+ "Der Bericht ist dort öffentlich, jeder kann ihn lesen. Du brauchst ein Konto bei GitHub.\n\nDer Text wird kopiert, dann öffnet sich das Formular im Browser. Dort alles markieren (Strg + A), einfügen (Strg + V) und selbst abschicken.\n\nWeiter?": {
+  "en": "The report is public there, anyone can read it. You need a GitHub account.\n\nThe text is copied, then the form opens in the browser. Select everything there (Ctrl + A), paste (Ctrl + V) and submit it yourself.\n\nContinue?",
+  "fi": "Raportti on siellä julkinen, kuka tahansa voi lukea sen. Tarvitset GitHub-tilin.\n\nTeksti kopioidaan, sitten lomake avautuu selaimessa. Valitse siellä kaikki (Ctrl + A), liitä (Ctrl + V) ja lähetä itse.\n\nJatketaanko?"
+ },
+ "Für Fehler im Werkzeug selbst, nicht in der Mod": {
+  "en": "For errors in the tool itself, not in the mod",
+  "fi": "Työkalun omille virheille, ei modin"
+ },
+ "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.": {
+  "en": "Puts a report together. Nothing is sent by itself.",
+  "fi": "Kokoaa raportin. Mitään ei lähetetä itsestään."
+ },
+ "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden": {
+  "en": "What is happening in the background, and the way to report a problem with the tool",
+  "fi": "Mitä taustalla tapahtuu, ja tapa ilmoittaa työkalun ongelmasta"
+ },
+ "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\nBericht ansehen und weitergeben? Von selbst wird nichts verschickt.": {
+  "en": "The tool did not close normally last time.\n\nLook at the report and pass it on? Nothing is sent by itself.",
+  "fi": "Työkalu ei sulkeutunut viimeksi normaalisti.\n\nKatsotaanko raportti ja annetaanko se eteenpäin? Mitään ei lähetetä itsestään."
+ },
+ "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden.": {
+  "en": "The tool did not respond for {} seconds. You can report this at the bottom right in the debug log.",
+  "fi": "Työkalu ei vastannut {} sekuntiin. Voit ilmoittaa siitä oikeassa alakulmassa debug-lokissa."
+ },
+ "Das Werkzeug musste beendet werden: {}\n\nEin Bericht zum Weitergeben liegt hier, ohne deinen Namen:\n{}": {
+  "en": "The tool had to be closed: {}\n\nA report to pass on is here, without your name:\n{}",
+  "fi": "Työkalu oli suljettava: {}\n\nEteenpäin annettava raportti on täällä, ilman nimeäsi:\n{}"
+ },
+ "Der Ordner der Testmod zeigt auf die Mod selbst:\n{}\n\nJede Korrektur würde dort in die Mod schreiben. Bitte die Verknüpfung entfernen.": {
+  "en": "The folder of the test mod points to the mod itself:\n{}\n\nEvery correction would write into the mod there. Please remove the link.",
+  "fi": "Testimodin kansio osoittaa itse modiin:\n{}\n\nJokainen korjaus kirjoittaisi siellä modiin. Poista linkki."
  }
 }

@@ -14,6 +14,8 @@ import brand
 import cloud
 import costs
 import debugclean
+import editors
+import flow
 import lang
 import locate
 import look
@@ -158,6 +160,36 @@ class Settings(tk.Toplevel):
         self.lbl_spell.pack(anchor="w", pady=(0, 6))
         self.var_after = self._switch(page, "Übersicht nach dem Spielen", "Zeigt nach dem Beenden von Stellaris, was die Partie hinterlassen hat.", "after_game")
         self._spell_state()
+        place = self.item(page, "Editor für die Testmod", "Damit öffnen sich deine Kopien. Der eingebaute zeigt die Lösung der Analyse und den Unterschied zum Original daneben.")
+        self.cmb_editor = self._box(place, 34, self._choose_editor)
+
+    def _editors(self) -> list[tuple[str, str]]:
+        """(Wert, Name) der Auswahl. Ein selbst gewähltes Programm bleibt in der Liste."""
+        known, now = editors.found(), str(self.app.cfg.get("editor") or "")
+        out = [(editors.OWN, tr("eingebaut")), (editors.WINDOWS, tr("Standard von Windows"))] + [(path, name) for name, path in known.items()]
+        if now not in [v for v, _ in out]:
+            out.append((now, editors.name(now) + ("" if editors.usable(now) else f" ({tr('fehlt')})")))
+        return out + [("?", tr("Anderes Programm …"))]
+
+    def _show_editor(self):
+        rows = self._editors()
+        self.cmb_editor.configure(values=[n for _, n in rows])
+        self.cmb_editor.current([v for v, _ in rows].index(str(self.app.cfg.get("editor") or "")))
+
+    def _choose_editor(self, n: int):
+        value = self._editors()[n][0]
+        if value == "?":
+            value = filedialog.askopenfilename(parent=self, title="Editor wählen", filetypes=[(tr("Programm"), "*.exe")])
+            if not value:
+                self._show_editor()
+                return
+            value = str(Path(value))
+            if not editors.usable(value):
+                messagebox.showinfo("Editor für die Testmod", "Bitte eine .exe auf diesem PC wählen.", parent=self)
+                self._show_editor()
+                return
+        self.app.set_option("editor", value)
+        self._show_editor()
 
     def _page_look(self, page):
         app = self.app
@@ -214,13 +246,47 @@ class Settings(tk.Toplevel):
         self.stands.pack(fill="x")
         ttk.Label(page, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").pack(anchor="w")
 
+    HOW = "1. In der Fehlersuche „📋 Prompt kopieren“ öffnen und „für den Browser“ wählen.\n2. Im Browser bei ChatGPT einfügen, Bilder zum Fehler dazu ins Eingabefeld ziehen.\n3. Die ganze Antwort kopieren und mit „📥 KI-Antwort einfügen …“ in den Fall holen."
+
     def _page_ai(self, page):
+        self.roll = flow.Scroll(page, self.app.scale, (0, 0, int(20 * self.app.scale), 0))        # der Bereich ist höher als die anderen, das Fenster soll nicht mitwachsen
+        self.roll.pack(fill="both", expand=True)
+        page = self.roll.body
+        ttk.Label(page, text="Welche KI geht auf welchem Weg?", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
+        table = ttk.Frame(page)
+        table.pack(fill="x")
+        self.ways: dict[str, ttk.Label] = {}
+        far = next(iter(cloud.PROVIDERS.values()))
+        rows = (("KI", "Von", "Weg im Werkzeug", "Kosten", "Zustand"), ("Lokale KI", "eigener PC", "Knopf „Lokal analysieren“, über Ollama", "keine", "local"),
+                ("Claude", "Anthropic", "Knopf „Mit Claude analysieren“, über Claude Code", "Kontingent", "claude"), (far.name, far.company, f"Knopf „Mit {far.name} analysieren“, mit eigenem Schlüssel", "je nach Konto", far.id),
+                ("ChatGPT", "OpenAI", "„Prompt kopieren → für den Browser“, Antwort einfügen", "je nach Konto", "paste"), ("Andere", "–", "wie ChatGPT", "je nach Konto", "paste2"))
+        for y, row in enumerate(rows):
+            for x, text in enumerate(row):
+                lbl = ttk.Label(table, text=text if not y or x < 4 else "", font=("Segoe UI", 9, "bold") if not y else ("Segoe UI", 9), wraplength=int((250 if x == 2 else 130) * self.app.scale), justify="left")
+                lbl.grid(row=y, column=x, sticky="nw", padx=(0, int(12 * self.app.scale)), pady=1)
+                if y and x == 4:
+                    self.ways[text] = lbl
+        row = ttk.Frame(page)
+        row.pack(fill="x", pady=(6, 0))
+        ttk.Button(row, text="ChatGPT: So geht es", command=lambda: messagebox.showinfo("ChatGPT: So geht es", self.HOW, parent=self)).pack(side="left")
+        ttk.Separator(page).pack(fill="x", pady=(8, 8))
+        self._ways()
         self.var_look = self._switch(page, "Lokale KI darf selbst nachsehen", "In Mod, Stellaris und Fallordner. Sie liest nur.", "local_tools")
         self.var_costs = self._switch(page, "Vor jeder Anfrage an Claude fragen", "Jede Anfrage kostet Kontingent.", "ask_costs")
         ttk.Label(page, text="Weitere KI", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
         self.clouds: dict[str, dict] = {}
         for p in cloud.PROVIDERS.values():
             self._cloud(page, p)
+        self.roll.canvas.configure(height=int(300 * self.app.scale))
+
+    def _ways(self):
+        """Zustand je KI. Gefragt wird dafür keine."""
+        app = self.app
+        n = len(getattr(app, "_engines", ([], False))[0])
+        said = {"local": (f"bereit, {n} Modelle" if n != 1 else "bereit, 1 Modell") if n else "Ollama antwortet nicht", "claude": "gefunden" if app.engine_ready("claude") else "nicht gefunden", "paste": "geht immer", "paste2": "geht immer"}
+        said |= {p: "Schlüssel hinterlegt" if cloud.ready(p) else "kein Schlüssel" for p in cloud.PROVIDERS}
+        for key, lbl in self.ways.items():
+            lbl.configure(text=said[key], foreground=app.pal["muted" if said[key] in ("Ollama antwortet nicht", "nicht gefunden", "kein Schlüssel") else "ok"])
 
     def _cloud(self, page, p: cloud.Provider):
         """Eine KI im Internet: Schlüssel, Modell, Verbindung prüfen. Das Feld zeigt den gespeicherten Schlüssel nie."""
@@ -259,6 +325,7 @@ class Settings(tk.Toplevel):
         self.clouds[p.id] = {"ent": ent, "drop": drop, "cmb": cmb, "test": test, "lbl": lbl, "ask": var, "told": ""}
 
     def _cloud_show(self):
+        self._ways()
         for engine, w in self.clouds.items():
             p, has_key = cloud.PROVIDERS[engine], cloud.ready(engine)
             w["cmb"].configure(values=[m.id + (f" ({tr(m.note)})" if m.note else "") for m in p.models])
@@ -338,7 +405,7 @@ class Settings(tk.Toplevel):
     def _page_care(self, page):
         app = self.app
         for title, note, text, command in (("Läuft alles?", "Ordner, Git, KI, Wörterbücher, Platz und Fälle. Liest nur und kostet nichts.", "🔎 Einrichtung prüfen", app.show_checkup),
-                                           ("Absturzbericht", "Für Fehler im Werkzeug selbst. Du kannst ihn kopieren und schicken.", "🩺 Absturzbericht", app.show_crash_report),
+                                           ("Problem mit A.R.G.U.S.?", "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.", "🛠 Problem melden …", app.show_trouble),
                                            ("Debug-Ordner", "Alte Protokolle löschen, nach einer Vorschau.", "🧹 Debug-Ordner aufräumen", lambda: debugclean.Window(app)),
                                            ("Spielstände", "Gleiche Spielstände belegen danach nur einmal Platz. Kein Fall verliert etwas.", "💾 Gleiche Spielstände zusammenlegen", app.merge_saves)):
             ttk.Button(self.item(page, title, note), text=text, command=command).pack()
@@ -346,6 +413,7 @@ class Settings(tk.Toplevel):
     def _page_about(self, page):
         app = self.app
         app.version_button(self.item(page, "Version", "Was in jeder Version dazugekommen ist")).pack()
+        ttk.Button(self.item(page, "Problem mit A.R.G.U.S.?", "Für Fehler im Werkzeug selbst, nicht in der Mod"), text="🛠 Problem melden …", command=app.show_trouble).pack()
         brand.about(page, app)
 
     def _look(self, key: str, value: str):
@@ -451,6 +519,7 @@ class Settings(tk.Toplevel):
             img = sample.show(self.app, f"{key} {value}", *((value, cfg["form"]) if key == "theme" else (cfg["theme"], value)))
             b.configure(image=img, style="Pick.TButton" if value == cfg[key] else "Choice.TButton")
         self._zoomed()
+        self._show_editor()
         self._cloud_show()
         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
         self.cmb_archive.current(self.app.cfg.get("archive") == "show")

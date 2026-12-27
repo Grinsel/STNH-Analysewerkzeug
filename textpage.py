@@ -239,7 +239,7 @@ class TextPage:
             messagebox.showinfo("Texte", "Bitte einen Text oder Schlüssel eingeben (mindestens zwei Zeichen).")
             return
         if getattr(app, "_busy", False):
-            app.var_info.set("Es läuft gerade noch etwas – bitte kurz warten.")
+            app.var_info.set(app.why_busy() if app._beside else "Es läuft gerade noch etwas – bitte kurz warten.")
             return
         self.box.close()
         self.var_q.set(q)
@@ -308,7 +308,7 @@ class TextPage:
         if not sel or not self.cat:
             return
         key = self._key_of(sel[0])
-        if self._translating and self.app._busy and key != self._translating:      # die Antwort läuft gerade in das Feld „Deutsch“
+        if self._translating and self.app.locked and key != self._translating:      # die Antwort läuft gerade in das Feld „Deutsch“
             self.tree.selection_set([str(i) for i, r in enumerate(self._res) if r[1] == self._translating])
             self.app.var_info.set("Erst die Übersetzung abwarten oder abbrechen.")
             return
@@ -327,7 +327,7 @@ class TextPage:
     # ---------- Angefangenes ----------
     def _keep(self):
         """Was getippt und noch nicht in der Sammlung ist, gleich merken. Gespeichert wird kurz danach."""
-        if not self.key or self._translating and self.app._busy:
+        if not self.key or self._translating and self.app.locked:
             return                                           # während der Übersetzung schreibt die KI in das Feld
         now = {lang: self._value(lang) for lang, _ in LANGS}
         if self.drafts.put(self.key, {lang: t for lang, t in now.items() if t != self._flat(self.base[lang])}):

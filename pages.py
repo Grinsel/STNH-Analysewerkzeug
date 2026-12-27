@@ -20,6 +20,7 @@ import cases as cs
 import chain
 import devtalk
 import digest
+import editors
 import fieldgrid
 import gamecrash
 import guard
@@ -27,13 +28,17 @@ import hardware
 import kinds
 import locate
 import modnews
+import newgame
+import proof
 import places
 import logs
 import osinfo
 import pullcase
 
 import report as rp
+import scriptedit
 import stepkeys
+import steps
 import tags
 import tellrepo
 import testmod as tm
@@ -252,7 +257,7 @@ class ReportPage(stepkeys.StepKeys):
         tr.pack(fill="x")
         self.var_full_title = tk.StringVar()
         ttk.Entry(tr, textvariable=self.var_full_title, state="readonly").pack(side="left", fill="x", expand=True)
-        tip(ttk.Button(tr, text="📋", width=3, command=lambda: app.copy_str(self.var_full_title.get())), "Titel kopieren").pack(side="left", padx=4)
+        tip(ttk.Button(tr, text="📋", width=3, command=lambda: app.may_send() and app.copy_str(self.var_full_title.get())), "Titel kopieren").pack(side="left", padx=4)
         ttk.Label(right, text="Suchwörter für die Duplikat-Suche im Forum", style="Muted.TLabel").pack(anchor="w", pady=(6, 0))
         sr = ttk.Frame(right)
         sr.pack(fill="x")
@@ -303,6 +308,27 @@ class ReportPage(stepkeys.StepKeys):
         for ev in ("<Return>", "<FocusOut>"):
             ent.bind(ev, lambda e: self.link_entered())
         tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen").pack(side="left")
+        about = ttk.Frame(right)                             # eigener Rahmen: Die Reihen darin dürfen kommen und gehen
+        about.pack(fill="x", pady=(0, 4))
+        fresh = ttk.Frame(about)
+        fresh.pack(fill="x")
+        tip(ttk.Checkbutton(fresh, text="Braucht ein neues Spiel", variable=app.var_new_game), "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte").pack(side="left")
+        self.lbl_new_game = app._wrapped(ttk.Label(fresh, style="Muted.TLabel"))
+        self.lbl_new_game.pack(side="left", fill="x", expand=True, padx=8)
+        for v in (app.var_new_game, self.vars["save_start_version"]):
+            v.trace_add("write", lambda *_: self.show_new_game())
+        self.row_proof = ttk.Frame(about)                    # kommt und geht
+        self.row_proof.loose = True
+        self.lbl_proof = app._wrapped(ttk.Label(self.row_proof))
+        self.lbl_proof.pack(fill="x")
+        ways = ttk.Frame(self.row_proof)
+        ways.pack(fill="x", pady=(2, 4))
+        for text, command in (("☁ Von Claude prüfen", self._to_claude), ("👁 Im Spiel gesehen", lambda: app.prove(proof.SEEN)), ("Verwerfen …", app.discard_case)):
+            ttk.Button(ways, text=text, style="Small.TButton", command=command).pack(side="left", padx=(0, 6))
+        self.btn_anyway = ttk.Button(ways, text="Trotzdem melden …", style="Small.TButton", command=self._anyway)
+        self.btn_anyway.pack(side="left")
+        flow.Wrap(ways, app.scale)
+        self._row_fresh = fresh
         self.status, self._saved_link = cs.STATUS[0], ""
         self.show_status()
         self.txt_prev = app._textbox(right, height=16)
@@ -674,8 +700,8 @@ class ReportPage(stepkeys.StepKeys):
                 self._auto_start = True
                 self.app.var_info.set(f"Savegame-Start-Version {start} (Kampagne begonnen um "
                                       f"{vs.fmt(vs.campaign_start_time(p))}, laut Git-Verlauf)")
-            elif not vs.find_git():
-                self.app.var_info.set("Git nicht gefunden – Savegame-Start-Version bitte von Hand wählen.")
+            elif not vs.reflog(Path(self.app.var_mod.get())):
+                self.app.var_info.set("Im Mod-Ordner steht nicht, wann welche Version da war. Bitte „Spielstand begonnen mit“ von Hand wählen.")
             else:
                 self.app.var_info.set("Startversion unbekannt (Kampagne älter als dein Klon) – bitte von Hand.")
         self.app.sync_files()
@@ -956,6 +982,8 @@ class ReportPage(stepkeys.StepKeys):
         """Der Titel bleibt, wie er ist, seine Übersetzung kommt in das Feld für das Forum.
         own_title: Dort steht schon etwas Getipptes, das wird nicht ungefragt ersetzt. Beim Klick auf „🌐 Felder ins Englische“ schon."""
         app = self.app
+        if app._beside and app.hindered():                   # die lokale KI arbeitet schon
+            return
         raw = {k: self.vars[k].get() for k in ("title", "what_where", "recent_action", "map") if k != "title" or not own_title}
         raw.update({k: self.txt[k].get("1.0", "end").strip() for k in ("summary", "problem", "cause", "fix")})
         if "title" in raw:
@@ -1058,7 +1086,7 @@ class ReportPage(stepkeys.StepKeys):
         return rp.Report(**{k: cs.private(x) for k, x in v.items()}, **texts, edition=self.edition, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
                          fix_tested=self.var_tested.get(), saves=list(saves.values()), save_links={saves[p]: link for p, link in self.save_links.items() if p in saves}, screenshots=list(self.shots),
                          logs=[log] if log else [], files=list(self.files),
-                         no_crash=self.var_no_crash.get() and self.crash_need() == "must" and not gamecrash.attached(self.files))
+                         unproven=self.app.unproven, guessed=self._guessed(texts["cause"]), no_crash=self.var_no_crash.get() and self.crash_need() == "must" and not gamecrash.attached(self.files))
 
     def _text_issue(self) -> bool:
         """Reiner Textfehler? Eine gewählte Fehlerart geht vor."""
@@ -1139,6 +1167,7 @@ class ReportPage(stepkeys.StepKeys):
         self.cmb_status.configure(values=[cs.with_forum(x) for x in cs.STATUS])
         self.cmb_status.set(cs.with_forum(self.status) if self.status else "")
         self.tip_status.text = cs.in_forum(self.status) or cs.forum_list()
+        self.show_proof()
 
     def load_status(self, status: str, link: str):
         """Aus einem gespeicherten Fall. Alte Fälle haben keinen Status und bekommen auch keinen untergeschoben."""
@@ -1146,11 +1175,49 @@ class ReportPage(stepkeys.StepKeys):
         self.var_link.set(link)
         self.show_status()
 
+    # ---------- Unbestätigter Verdacht ----------
+    def show_proof(self):
+        app = self.app
+        if not app.unproven:
+            self.row_proof.pack_forget()
+            return
+        self.lbl_proof.configure(text=f"⚠ {tr(proof.SIGN)}. " + tr("Diesen Fund hat noch niemand bestätigt. Kopieren, Melden und „bereit“ sind bis dahin gesperrt." if app.held else "Du meldest ihn trotzdem. Ganz oben im Bericht steht, dass es ein unbestätigter Verdacht ist."),
+                                 foreground=app.pal["warn"])
+        self.btn_anyway.configure(state="normal" if app.held else "disabled")
+        self.row_proof.pack(fill="x", pady=(4, 0), after=self._row_fresh)
+
+    def _to_claude(self):
+        app = self.app
+        app.main.select(app.page_bug)
+        app.var_review.set(True)
+        app.cmb_reviewer.current(app.REVIEWERS.index("Claude"))
+        app._save_review_cfg()
+        app.var_info.set("Prüfer ist jetzt Claude. „Lokal analysieren“ starten: Bestätigt Claude die Ursache, ist der Fund bestätigt. Vor der Anfrage wirst du gefragt.")
+
+    def _anyway(self):
+        if messagebox.askyesno("Trotzdem melden", "Diesen Fund hat noch niemand bestätigt. Viele Funde der lokalen KI stimmen nicht, und die Entwickler müssten ihn umsonst prüfen.\n\n"
+                               "Trotzdem melden? Ganz oben im Bericht steht dann, dass es ein unbestätigter Verdacht ist.", icon="warning", default="no"):
+            self.app.prove(proof.ANYWAY)
+
+    def _guessed(self, cause: str) -> bool:
+        """Stammt die Ursache im Bericht aus einer Analyse, die niemand bestätigt hat?"""
+        flat = lambda t: " ".join(re.sub(r"[*`#]", "", t).split()).lower()
+        said = flat(self.app._last_bug_analysis)
+        parts = [p for x in re.split(r"\n\s*\n|\n", cause) if len(p := flat(x)) > 25]
+        return self.app._result == "unklar" and any(p in said for p in parts)
+
+    def show_new_game(self):
+        self.lbl_new_game.configure(text=newgame.advice(self.app.var_new_game.get(), self.vars["save_start_version"].get().strip(), rp.mod_hash(self.app.version)))
+
     def set_status(self, status: str):
+        if status == "bereit" and not self.app.may_send():
+            self.show_status()
+            return
         self.status = status
         self.show_status()
         self.app.jlog("Status geändert", meta={"Status": status, "Link": self.link})
         self.app.save_case()
+        self.app.glance_box.show(self.app.glance_box.data)   # ist er gemeldet, gilt ein anderer Rat
         self.app.var_info.set(f"Status des Falls: {status}")
 
     @property
@@ -1230,6 +1297,8 @@ class ReportPage(stepkeys.StepKeys):
         self._update_step_label()
 
     def next_step(self):
+        if not self.app.may_send():
+            return
         if self._wait:                                   # per Taste erreichbar, auch wenn der Knopf gesperrt ist
             return
         steps = self._steps()
@@ -1263,6 +1332,8 @@ class ReportPage(stepkeys.StepKeys):
 
     def copy_part(self, part: str, n: int):
         """Kopiert Nachricht n; die nächste wird erst nach der Sperrzeit des Forums freigegeben."""
+        if not self.app.may_send():
+            return
         self.app.copy_str(part)
         wait = int(self.app.cfg.get("discord_slowmode_s", 6))
         if n < len(self._part_buttons) and wait > 0:
@@ -1312,7 +1383,9 @@ class ReportPage(stepkeys.StepKeys):
                 "discord_upload_mb) – Discord könnte das ablehnen.")
 
     def _make_package(self) -> tuple[Path, rp.Report, list[str]] | None:
-        """(Ordner, Bericht, zu große Dateien) – None, wenn der Titel fehlt."""
+        """(Ordner, Bericht, zu große Dateien) – None, wenn der Titel fehlt oder der Fund unbestätigt ist."""
+        if not self.app.may_send():
+            return None
         r = self.build()
         if not r.title.strip():
             self._tell("Bugreport", "Bitte zuerst einen Titel eingeben.")
@@ -1355,9 +1428,14 @@ def app_split(text: str) -> tuple[str, str]:
 class TestmodPage:
     RESULT_LABEL = {"ok": "✓ funktioniert", "fail": "✗ geht nicht", "changed": "⚠ nach Test geändert", "": "– ungetestet"}
 
+    HEADS = {1: "1. Datei oder Text holen", 2: "2. Ändern", 3: "3. Im Spiel testen", 4: "4. Ergebnis eintragen", 5: "5. In den Bugreport"}
+    UNTOUCHED = "noch unverändert"
+    UPDATED = "Original geändert (Update!)"
+
     def __init__(self, app, page: ttk.Frame):
         self.app = app
         self._sugg: list[tuple[str, str, str]] = []
+        self._shown_for = None                               # für welchen Fall steht der passende Unterreiter schon vorn?
         top = ttk.Frame(page)
         top.pack(fill="x")
         self.var_state = tk.StringVar()
@@ -1365,50 +1443,57 @@ class TestmodPage:
         ttk.Button(top, text="Testmod einrichten", command=self.setup).pack(side="right")
         self.lbl_how = app._wrapped(ttk.Label(page, style="Muted.TLabel"))
         self.lbl_how.pack(fill="x", pady=(4, 8))
-        self.show_edition()
+        self.lbl_old = app._wrapped(ttk.Label(page))         # kommt und geht
 
-        pan = ttk.PanedWindow(page, orient="horizontal")
+        pan = self._pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
-        left = ttk.Frame(pan, padding=(0, 0, 8, 0))
-        right = ttk.Frame(pan, padding=(8, 0, 0, 0))
-        pan.add(left, weight=1)
+        self.nb = ttk.Notebook(pan)
+        right = ttk.Frame(pan, padding=(12, 0, 0, 0))
+        pan.add(self.nb, weight=1)
         pan.add(right, weight=1)
-
-        # --- Vorschläge der KI-Analyse
-        ttk.Label(left, text="Vorschläge der KI-Analyse (aktueller Fall)", style="Head.TLabel").pack(anchor="w")
-        # Alle drei Listen teilen sich den übrigen Platz, siehe flow.stack
-        self.lst_sugg = tk.Listbox(left, height=2, relief="flat", highlightthickness=0,
-                                   selectmode="extended", exportselection=False)
-        self.lst_sugg.pack(fill="both", expand=True)
-        sb = ttk.Frame(left)
-        sb.pack(fill="x", pady=(2, 6))
-        ttk.Button(sb, text="In die Felder laden", command=self.sugg_to_fields).pack(side="left")
-        ttk.Button(sb, text="Markierte als Textkorrektur speichern", command=self.sugg_save).pack(side="left", padx=4)
-        self.var_sugg_info = tk.StringVar()
-        app._wrapped(ttk.Label(sb, textvariable=self.var_sugg_info, style="Muted.TLabel")).pack(side="left", fill="x", expand=True, padx=6)
+        files, texts = ttk.Frame(self.nb, padding=(0, 8, 8, 0)), ttk.Frame(self.nb, padding=(0, 8, 8, 0))
+        self.nb.add(files, text="Skriptdateien")
+        self.nb.add(texts, text="Texte")
+        self.heads = [steps.Heads(self.HEADS) for _ in range(3)]      # die ersten beiden Schritte gibt es in jedem Unterreiter
+        h_files, h_texts, h_right = self.heads
 
         # --- Dateien
-        ttk.Label(left, text="Geänderte Dateien", style="Head.TLabel").pack(anchor="w")
-        self.tree = app._tree(left, [("rel", "Datei", 330, True), ("state", "Status", 150, False),
-                                     ("test", "Test", 150, False), ("note", "Notiz", 200, True)], name="changes")
+        h_files.add(files, 1).pack(fill="x")
+        b = ttk.Frame(files)
+        b.pack(fill="x", pady=(4, 2))
+        ttk.Label(b, text="Aus dem Fall:").pack(side="left")
+        self.cmb_files = ttk.Combobox(b, width=40)
+        self.cmb_files.pack(side="left", padx=4, fill="x", expand=True)
+        b = ttk.Frame(files)
+        b.pack(fill="x", pady=(0, 10))
+        ttk.Button(b, text="✎ Kopie anlegen und bearbeiten", style="Accent.TButton", command=self.add_case_file).pack(side="left")
+        ttk.Button(b, text="Andere Datei …", command=self.add_file).pack(side="left", padx=6)
+        h_files.add(files, 2).pack(fill="x")
+        self.lbl_files = app._wrapped(ttk.Label(files, style="Muted.TLabel", text="Noch keine Datei in der Testmod. Hol zuerst eine Kopie, die Beta selbst bleibt unverändert."))
+        self.lbl_files.pack(fill="x", pady=2)
+        self.tree = app._tree(files, [("rel", "Datei", 330, True), ("state", "Status", 150, False),
+                                      ("test", "Test", 150, False), ("note", "Notiz", 200, True)], name="changes")
         self.tree.configure(height=2)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_diff())
-        b = ttk.Frame(left)
-        b.pack(fill="x", pady=2)
-        ttk.Label(b, text="Aus dem Fall:").pack(side="left")
-        self.cmb_files = ttk.Combobox(b, width=46)
-        self.cmb_files.pack(side="left", padx=4, fill="x", expand=True)
-        ttk.Button(b, text="Übernehmen", command=self.add_case_file).pack(side="left")
-        ttk.Button(b, text="Andere …", command=self.add_file).pack(side="left", padx=4)
-        b2 = ttk.Frame(left)
+        b2 = self.row_files = ttk.Frame(files)
         b2.pack(fill="x", pady=2)
-        ttk.Button(b2, text="Öffnen", command=self.open_file).pack(side="left")
-        ttk.Button(b2, text="Herausnehmen", command=self.remove).pack(side="left", padx=4)
+        ttk.Button(b2, text="✎ Bearbeiten", command=self.open_file).pack(side="left")
+        ttk.Button(b2, text="Datei herausnehmen", command=self.remove).pack(side="left", padx=4)
+        flow.stack(files, round(18 * app.scale))
 
-        # --- Textkorrektur
-        ttk.Label(left, text="Textkorrektur (ersetzt einzelne Schlüssel)", style="Head.TLabel").pack(anchor="w", pady=(8, 2))
-        g = ttk.Frame(left)
-        g.pack(fill="x")
+        # --- Texte
+        h_texts.add(texts, 1).pack(fill="x")
+        self.var_sugg_info = tk.StringVar()
+        app._wrapped(ttk.Label(texts, textvariable=self.var_sugg_info, style="Muted.TLabel")).pack(fill="x", pady=2)
+        self.lst_sugg = tk.Listbox(texts, height=2, relief="flat", highlightthickness=0, selectmode="extended", exportselection=False)
+        self.lst_sugg.pack(fill="both", expand=True)
+        sb = self.row_sugg = ttk.Frame(texts)
+        sb.pack(fill="x", pady=(2, 10))
+        ttk.Button(sb, text="In die Felder laden", command=self.sugg_to_fields).pack(side="left")
+        ttk.Button(sb, text="Markierte als Textkorrektur speichern", command=self.sugg_save).pack(side="left", padx=4)
+        h_texts.add(texts, 2).pack(fill="x")
+        g = ttk.Frame(texts)
+        g.pack(fill="x", pady=(4, 0))
         self.var_key, self.var_de, self.var_en = tk.StringVar(), tk.StringVar(), tk.StringVar()
         ttk.Label(g, text="Schlüssel:").grid(row=0, column=0, sticky="w")
         self.cmb_key = ttk.Combobox(g, textvariable=self.var_key)
@@ -1418,34 +1503,39 @@ class TestmodPage:
             ttk.Label(g, text=lbl + ":").grid(row=r, column=0, sticky="w")
             ttk.Entry(g, textvariable=var).grid(row=r, column=1, sticky="ew", pady=1)
         g.columnconfigure(1, weight=1)
-        lb = ttk.Frame(left)
+        lb = ttk.Frame(texts)
         lb.pack(fill="x", pady=4)
         ttk.Button(lb, text="Original aus STNH laden", command=self.load_loc).pack(side="left")
-        ttk.Button(lb, text="Textkorrektur speichern", command=self.save_loc).pack(side="left", padx=6)
+        ttk.Button(lb, text="Textkorrektur speichern", style="Accent.TButton", command=self.save_loc).pack(side="left", padx=6)
         self.var_src = tk.StringVar(value="")
-        app._wrapped(ttk.Label(lb, textvariable=self.var_src, style="Muted.TLabel")).pack(side="left", fill="x", expand=True, padx=6)
-        self.lst_loc = tk.Listbox(left, height=2, relief="flat", highlightthickness=0,
-                                  selectmode="extended", exportselection=False)
-        b3 = ttk.Frame(left)
-        self.lst_loc.pack(fill="both", expand=True)
-        b3.pack(fill="x", pady=2)
+        app._wrapped(ttk.Label(texts, textvariable=self.var_src, style="Muted.TLabel")).pack(fill="x")
+        self.lbl_loc = app._wrapped(ttk.Label(texts, style="Muted.TLabel", text="Noch keine Textkorrektur in der Testmod."))
+        self.lbl_loc.pack(fill="x", pady=(8, 2))
+        self.lst_loc = tk.Listbox(texts, height=2, relief="flat", highlightthickness=0, selectmode="extended", exportselection=False)
+        self.lst_loc.pack(fill="both", expand=True, pady=(8, 0))
         self.lst_loc.bind("<<ListboxSelect>>", lambda e: self._loc_pick())
-        ttk.Button(b3, text="Herausnehmen", command=self.remove_loc).pack(side="left")
-        flow.stack(left, round(18 * app.scale))
+        b3 = self.row_loc = ttk.Frame(texts)
+        b3.pack(fill="x", pady=2)
+        ttk.Button(b3, text="Text herausnehmen", command=self.remove_loc).pack(side="left")
+        flow.stack(texts, round(18 * app.scale))
         self.app.texts_extra = getattr(self.app, "texts_extra", []) + [self.lst_loc, self.lst_sugg]
 
-        # --- Testergebnis
-        ttk.Label(right, text="Ergebnis im Spiel (für markierte Dateien und Texte)", style="Head.TLabel").pack(
-            anchor="w", pady=(8, 2))
+        # --- Rechts: Test, Ergebnis, Bugreport
+        h_right.add(right, 3).pack(fill="x")
+        self.lbl_test = app._wrapped(ttk.Label(right))
+        self.lbl_test.pack(fill="x", pady=(4, 10))
+        h_right.add(right, 4).pack(fill="x")
         rb = ttk.Frame(right)
-        rb.pack(fill="x")
-        ttk.Button(rb, text="✓ funktioniert", command=lambda: self.mark("ok")).pack(side="left")
+        rb.pack(fill="x", pady=(4, 0))
+        self.btn_ok = ttk.Button(rb, text="✓ funktioniert", command=lambda: self.mark("ok"))
+        self.btn_ok.pack(side="left")
         ttk.Button(rb, text="✗ funktioniert nicht", command=lambda: self.mark("fail")).pack(side="left", padx=4)
         ttk.Button(rb, text="↺ ungetestet", command=lambda: self.mark("")).pack(side="left")
-
-        # --- Bugreport
+        self.lbl_mark = app._wrapped(ttk.Label(right, style="Muted.TLabel"))
+        self.lbl_mark.pack(fill="x", pady=(2, 10))
+        h_right.add(right, 5).pack(fill="x")
         rp_ = ttk.Frame(right)
-        rp_.pack(fill="x", pady=(10, 0))
+        rp_.pack(fill="x", pady=(4, 0))
         ttk.Button(rp_, text="→ Bugreport (getestete Lösung)", style="Accent.TButton",
                    command=self.to_report).pack(side="left")
         self.var_fails = tk.BooleanVar(value=bool(app.cfg.get("report_failed_attempts", True)))
@@ -1460,11 +1550,25 @@ class TestmodPage:
         app._wrapped(ttk.Label(right, text="Lösung laut KI-Analyse (Skriptänderungen selbst in die Kopie eintragen)",
                                style="Head.TLabel")).pack(fill="x", pady=(10, 0))
         self.txt_sol = app._textbox(right, height=8)
-        self.txt_sol.master.pack(fill="x")
+        self.txt_sol.tag_configure("bold", font=("Consolas", 10, "bold"))
+        self.txt_sol.master.pack(fill="both", expand=True)
         ttk.Label(right, text="Unterschied zum Original", style="Head.TLabel").pack(anchor="w", pady=(10, 0))
         self.txt_diff = app._textbox(right)
         self.txt_diff.master.pack(fill="both", expand=True)
+        flow.stack(right, round(36 * app.scale))             # wird es eng, geben die beiden Textfelder nach
+        self.show_edition()
         self.refresh()
+
+    @staticmethod
+    def _room(w: tk.Misc, on: bool):
+        """Einen leeren Bereich ganz weglassen: Auch seine Zeile gibt den Platz frei."""
+        n = w.row_ = int(w.grid_info()["row"]) if w.winfo_manager() else w.row_
+        if on:
+            w.grid()
+        else:
+            w.grid_remove()
+        if grows := isinstance(w, tk.Listbox) or getattr(w, "holds_table", False):
+            w.master.rowconfigure(n, weight=int(on and grows), minsize=round(18 * float(w.winfo_toplevel().scale)) if on else 0)
 
     @property
     def tm(self) -> tm.TestMod:
@@ -1475,7 +1579,8 @@ class TestmodPage:
 
     # ---------- Anzeige ----------
     def refresh(self):
-        t = self.tm
+        t, kept = self.tm, self.tree.selection()
+        self._seen = self._stand()
         self.var_state.set(f"Testmod: {t.root}" if t.exists else "Testmod noch nicht eingerichtet")
         self.tree.delete(*self.tree.get_children())
         self.lst_loc.delete(0, "end")
@@ -1485,12 +1590,102 @@ class TestmodPage:
                 tag = "FEHLT_BEIDE" if "geändert" in s["state"] or "fehlt" in s["state"] else ""
                 self.tree.insert("", "end", iid=s["rel"], tags=(tag,),
                                  values=(s["rel"], tr(s["state"]), tr(self.RESULT_LABEL.get(res, res)), s.get("note", "")))
+            self.tree.selection_set([i for i in kept if self.tree.exists(i)])
             for key, langs in t.loc_entries().items():
                 res = t.result("loc", key)
                 mark = {"ok": "✓", "fail": "✗"}.get(res, "–")
                 self.lst_loc.insert("end", f"{mark} {key}  –  " + " | ".join(
                     f"{ {'german': 'DE', 'english': 'EN'}.get(l, l)}: {v[:60]}" for l, v in langs.items()))
         self.refresh_suggestions()
+        table = self.tree.master
+        table.holds_table = True
+        full, texts = bool(self.tree.get_children()), self.lst_loc.size() > 0
+        for w, on in ((self.lbl_files, not full), (table, full), (self.row_files, full), (self.lbl_loc, not texts), (self.lst_loc, texts), (self.row_loc, texts), (self.lst_sugg, bool(self._sugg)), (self.row_sugg, bool(self._sugg))):
+            self._room(w, on)
+        self.show_old()
+        self.show_step()
+
+    def _stand(self) -> tuple:
+        """Woran man sieht, dass draußen etwas geändert wurde."""
+        t = self.tm
+        return tuple((x["rel"], x["state"], t.result("file", x["rel"])) for x in t.status()) if t.exists else ()
+
+    def look_again(self):
+        """Das Werkzeug kommt wieder nach vorn, vielleicht hat ein Editor inzwischen gespeichert."""
+        if self._stand() != getattr(self, "_seen", ()):
+            self.refresh()
+            self.show_diff()
+        else:
+            self.show_step()
+
+    # ---------- Wie weit bin ich? ----------
+    def mine(self) -> tuple[list[str], list[str]]:
+        """(Dateien, Schlüssel) in der Testmod, die zum offenen Fall gehören. Ohne Fall alle."""
+        t, case = self.tm, self._case()
+        if not t.exists:
+            return [], []
+        here = lambda kind, i: not case or t.meta(kind, i).get("case", "") in ("", case)
+        return [x["rel"] for x in t.status() if here("file", x["rel"])], [k for k in t.loc_entries() if here("loc", k)]
+
+    def next_step(self) -> int:
+        t, (rels, keys) = self.tm, self.mine()
+        if not rels and not keys:
+            return 1
+        states = {x["rel"]: x["state"] for x in t.status()}
+        done = [r for r in rels if states.get(r) != self.UNTOUCHED]
+        if not done and not keys:
+            return 2
+        if all(t.result("file", r) in ("ok", "fail") for r in done) and all(t.result("loc", k) in ("ok", "fail") for k in keys):
+            return 5
+        return 4 if self._played(done, keys) else 3
+
+    def _played(self, rels: list[str], keys: list[str]) -> bool:
+        """Lief das Spiel seit der letzten Änderung? Beim Start legt Stellaris sein error.log neu an."""
+        t = self.tm
+        try:
+            log = (Path(self.app.cfg["log_dir"]) / "error.log").stat().st_mtime
+            changed = [(t.root / r).stat().st_mtime for r in rels] + ([f.stat().st_mtime for f in (t.root / "localisation").rglob("*.yml")] if keys else [])
+        except (OSError, KeyError):
+            return False
+        return bool(changed) and log > max(changed)
+
+    def show_step(self):
+        step = self.next_step()
+        for h in self.heads:
+            h.show(step)
+        self.show_test()
+        self._look_mark()
+
+    def show_test(self):
+        """Was ist im Spiel zu tun?"""
+        app = self.app
+        r = getattr(app, "report_page", None)
+        begun = r.vars["save_start_version"].get().strip() if r else ""
+        more = newgame.advice(app.var_new_game.get(), begun, rp.mod_hash(app.version))
+        self.lbl_test.configure(text=tr("Stellaris beenden, im Launcher die Playlist „STNH Test“ wählen und das Spiel neu starten. Ein laufendes Spiel merkt von der Änderung nichts.") + ("\n⚠ " + tr(more) if more else ""))
+
+    def show_old(self):
+        """Die Testmod ersetzt ganze Dateien. Nach einem Update ist das vielleicht die alte Fassung."""
+        old = [x["rel"] for x in self.tm.status() if x["state"] == self.UPDATED] if self.tm.exists else []
+        self.lbl_old.configure(text=f"⚠ Veraltet: {', '.join(old[:3])}{' …' if len(old) > 3 else ''}. Das Original hat sich mit einem Update geändert, die Testmod ersetzt es noch durch deine ältere Kopie. "
+                               "Bitte herausnehmen, neu holen und deine Änderung noch einmal eintragen." if old else "", foreground=self.app.pal["bad"])
+        if old:
+            self.lbl_old.pack(fill="x", pady=(0, 8), before=self._pan)
+        else:
+            self.lbl_old.pack_forget()
+
+    def _untouched(self) -> list[str]:
+        """Markierte Dateien, in denen noch nichts geändert ist. Ohne Markierung die des Falls."""
+        states = {x["rel"]: x["state"] for x in self.tm.status()} if self.tm.exists else {}
+        return [r for r in (self.tree.selection() or ([] if self.lst_loc.curselection() else self.mine()[0])) if states.get(r) == self.UNTOUCHED]
+
+    def _look_mark(self):
+        """„funktioniert“ gibt es erst, wenn etwas geändert ist."""
+        none = self._untouched()
+        chosen = self.tree.selection() or self.mine()[0]
+        block = bool(none) and len(none) == len(chosen) and (bool(self.tree.selection()) or not self.mine()[1])
+        self.btn_ok.configure(state="disabled" if block else "normal")
+        self.lbl_mark.configure(text="In der Kopie ist noch nichts geändert. Ein Test damit sagt nichts über deine Lösung." if block else "Gilt für die markierten Dateien und Texte.")
 
     def refresh_suggestions(self):
         """Vorschläge aus der letzten KI-Analyse und Dateien/Schlüssel aus den Treffern des Falls."""
@@ -1515,9 +1710,7 @@ class TestmodPage:
             self.var_sugg_info.set("Noch keine KI-Analyse in diesem Fall.")
         else:
             self.var_sugg_info.set(f"{len(self._sugg)} Vorschlag/Vorschläge")
-        m = re.search(r"^#+\s*Lösung\s*(.*?)(?=^#+\s*(?:Textänderungen|Discord)|\Z)", analysis, re.S | re.M)
-        self.txt_sol.delete("1.0", "end")
-        self.txt_sol.insert("1.0", m.group(1).strip() if m else "")
+        devtalk.rich(self.txt_sol, self.solution())
         hits = getattr(app, "bug_hits", [])
         for h in hits:
             if h.art in ("Skript", "Event", "Objekt") and h.file.split("/")[0] in ("common", "events", "interface") \
@@ -1535,6 +1728,16 @@ class TestmodPage:
         keys += [h.key for h in texts if h.key not in own][:3]   # dazu die besten Texttreffer
         keys += list(self.tm.loc_entries()) if self.tm.exists else []
         self.cmb_key.configure(values=list(dict.fromkeys(keys)))
+        about = (self._case(), bool(analysis), bool(self.cmb_files.cget("values")))
+        if about != self._shown_for:                         # vorn steht der Unterreiter, zu dem der Fall etwas hat
+            self._shown_for = about
+            rels, own_keys = self.mine() if self._case() else ([], [])
+            self.nb.select(0 if rels else 1 if own_keys or self._sugg else 0)
+
+    def solution(self) -> str:
+        """Der Abschnitt „Lösung“ der letzten Analyse, mit Markdown."""
+        m = re.search(r"^#+\s*Lösung\s*(.*?)(?=^#+\s*(?:Textänderungen|Discord)|\Z)", getattr(self.app, "_last_bug_analysis", "") or "", re.S | re.M)
+        return m.group(1).strip() if m else ""
 
     def _unsaved_targets(self, text: str) -> list[str]:
         """event_target:NAME im Text, aber nirgends save_(global_)event_target_as = NAME (Mod + Testmod)."""
@@ -1563,17 +1766,16 @@ class TestmodPage:
     # ---------- Einrichten / Dateien ----------
     def show_edition(self):
         """Ablauf mit den Namen aus dem Launcher."""
-        self.lbl_how.configure(text="Ablauf: Vorschläge der Analyse übernehmen oder selbst ändern → im Spiel testen (Playlist "
-                               "„STNH Test“: Star Trek: New Horizons, darunter STNH Testfixes public) → Ergebnis markieren "
-                               "(✓ / ✗) → „→ Bugreport“. Die öffentliche Fassung bleibt unverändert."
+        self.lbl_how.configure(text="Playlist „STNH Test“ im Launcher: Star Trek: New Horizons, darunter STNH Testfixes public. Die öffentliche Fassung bleibt unverändert."
                                if self.app.edition == locate.PUBLIC else
-                               "Ablauf: Vorschläge der Analyse übernehmen oder selbst ändern → im Spiel testen (Playlist "
-                               "„STNH Test“: New Horizons Beta Testing, darunter STNH Testfixes) → Ergebnis markieren "
-                               "(✓ / ✗) → „→ Bugreport“. Die STNH-Beta bleibt unverändert.")
+                               "Playlist „STNH Test“ im Launcher: New Horizons Beta Testing, darunter STNH Testfixes. Die STNH-Beta bleibt unverändert.")
 
     def setup(self):
         from report import game_version
         t = self.tm
+        if t.linked:
+            messagebox.showerror("Testmod", f"Der Ordner der Testmod zeigt auf die Mod selbst:\n{t.root}\n\nJede Korrektur würde dort in die Mod schreiben. Bitte die Verknüpfung entfernen.")
+            return
         if t.exists and not messagebox.askyesno("Testmod", "Die Testmod existiert schon. Beschreibung neu schreiben?"):
             return
         t.setup(game_version(Path(self.app.var_game.get())))
@@ -1583,9 +1785,9 @@ class TestmodPage:
                                        f"1. {t.base_mod_name}\n2. {t.name}")
 
     def _ensure(self) -> bool:
-        if not self.tm.exists:
+        if not self.tm.exists or self.tm.linked:
             self.setup()
-        return self.tm.exists
+        return self.tm.exists and not self.tm.linked
 
     def _take_file(self, p: Path):
         t = self.tm
@@ -1599,7 +1801,7 @@ class TestmodPage:
         self.app.jlog("Testmod: Datei übernommen", meta={"Datei": str(target)})
         self.refresh()
         self.app.var_info.set(f"Kopie zum Ändern angelegt: {target}")
-        self._open(target)
+        self._edit(target.relative_to(t.root).as_posix())
 
     def add_case_file(self):
         rel = self.cmb_files.get().strip()
@@ -1622,14 +1824,43 @@ class TestmodPage:
         if sys.platform == "win32":
             os.startfile(str(path))
 
+    def line_of(self, rel: str) -> int:
+        """Zeile, um die es im Fall in dieser Datei geht. 0 = der Fall nennt keine."""
+        said = getattr(self.app, "_last_bug_analysis", "") or ""
+        if m := re.search(re.escape(rel) + r"[`*\s]*(?::|,?\s*(?:Zeilen?|lines?)\s*)(\d{1,6})\b", said.replace("\\", "/"), re.I):
+            return int(m[1])
+        return next((h.line for h in getattr(self.app, "bug_hits", []) if h.file == rel and h.art in ("Event", "Objekt", "Skript") and h.line), 0)
+
+    def _edit(self, rel: str):
+        """Die Kopie in der Testmod öffnen, nie das Original."""
+        p = self.tm.place(self.tm.root, rel)
+        if not guard.is_text(p):                             # ein Programm würde sonst starten, dann lieber der Ordner
+            self._open(p.parent)
+            return
+        exe = str(self.app.cfg.get("editor") or "")
+        if exe == editors.OWN and p.suffix.lower() in scriptedit.ENDINGS:
+            try:
+                scriptedit.show(self.app, self.tm, rel, self.line_of(rel), self.look_again)
+            except (OSError, ValueError) as exc:
+                messagebox.showerror("Testmod", f"Die Datei lässt sich nicht öffnen: {exc}")
+            return
+        if exe in (editors.WINDOWS, editors.OWN):
+            self._open(p)
+            return
+        try:
+            editors.run(exe, p, self.line_of(rel))
+        except OSError:
+            if messagebox.askyesno("Editor für die Testmod", f"{editors.name(exe)} lässt sich nicht starten:\n{exe}\n\nDie Datei mit dem Standard von Windows öffnen? Einen anderen Editor wählst du unter ⚙ Einstellungen, „Allgemein“."):
+                self._open(p)
+
     def open_file(self):
         rel = self._selected()
         if rel:
-            p = self.tm.place(self.tm.root, rel)
-            self._open(p if guard.is_text(p) else p.parent)      # ein Programm würde sonst starten, dann lieber der Ordner
+            self._edit(rel)
 
     def show_diff(self):
         rel = self._selected()
+        self._look_mark()
         if rel:
             d = self.tm.diff(rel)
             self.txt_diff.delete("1.0", "end")
@@ -1651,6 +1882,7 @@ class TestmodPage:
     def _loc_pick(self):
         """Markierte Textkorrektur in die Eingabefelder holen (zum Nachbessern)."""
         sel = self._sel_keys()
+        self._look_mark()
         if len(sel) == 1:
             langs = self.tm.loc_entries()[sel[0]]
             self.var_key.set(sel[0])
@@ -1728,7 +1960,7 @@ class TestmodPage:
             msg += "Benutzt von:\n  " + "\n  ".join(used[:5])
         else:
             msg += ("⚠ Kein Skript benutzt diesen Schlüssel bisher – im Spiel würde er nicht erscheinen.\n"
-                    "Erst die Event-Datei in der Testmod ändern (Öffnen), dann den Text anlegen.")
+                    "Erst die Event-Datei in der Testmod ändern, dann den Text anlegen.")
         if similar:
             msg += "\n\nÄhnliche vorhandene Schlüssel (Tippfehler?):\n  " + "\n  ".join(similar)
         return messagebox.askyesno("Neuer Schlüssel", msg)
@@ -1820,9 +2052,16 @@ class TestmodPage:
                 else:
                     messagebox.showinfo(
                         "Testergebnis", "Welche Änderung hast du getestet? Bitte anklicken:\n\n"
-                        "• eine Datei in „Geänderte Dateien“ oder\n"
-                        "• eine Textkorrektur in der Liste unter „Original aus STNH laden“\n"
+                        "• eine Datei unter „Skriptdateien“ oder\n"
+                        "• eine Textkorrektur in der Liste unter „Texte“\n"
                         "(Strg/Umschalt für mehrere) – dann noch einmal ✓ oder ✗.")
+                    return
+        if result == "ok":                                   # sonst stünde ein Test ohne Änderung im Bericht
+            none = {x["rel"] for x in self.tm.status() if x["state"] == self.UNTOUCHED}
+            if left := [r for r in rels if r in none]:
+                rels = [r for r in rels if r not in none]
+                self.app.var_info.set(f"Noch unverändert und darum nicht als getestet eingetragen: {', '.join(left)}")
+                if not rels and not keys:
                     return
         note = ""
         if result == "fail":
@@ -1999,8 +2238,9 @@ class NewsPage:
         self.var_sum = tk.StringVar(value="Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht "
                                           "offen sein. Es zählen Versionen, die Fork schon geholt hat.")
         app._wrapped(ttk.Label(page, textvariable=self.var_sum, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
-        row = ttk.Frame(page)
+        row = self._row_game = ttk.Frame(page)
         row.pack(fill="x", pady=(0, 6))
+        self.lbl_need = app._wrapped(ttk.Label(page))        # kommt und geht
         tip(ttk.Button(row, text="🪐 Stellaris-Fassungen vergleichen …", command=lambda: vanilla.show(app)), "Was hat sich im Grundspiel geändert, und betrifft es die Mod?").pack(side="left")
         self.lbl_game = app._wrapped(ttk.Label(row))
         self.lbl_game.pack(side="left", fill="x", expand=True, padx=8)
@@ -2011,8 +2251,8 @@ class NewsPage:
         pan.add(left, weight=3)
         pan.add(right, weight=2)
         self.tree = app._tree(left, [("kind", "Art", 70, False), ("name", "Name", 280, True),
-                                     ("state", "Änderung", 110, False), ("file", "Datei", 280, True),
-                                     ("hint", "Betrifft", 260, True)], name="versions", picks=("kind", "state", "hint"), count=True)
+                                     ("state", "Änderung", 110, False), ("need", "Neues Spiel?", 170, False), ("file", "Datei", 280, True),
+                                     ("hint", "Betrifft", 260, True)], name="versions", picks=("kind", "state", "need", "hint"), count=True)
         self.tree.table.total = lambda: len(self.changes)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         ttk.Label(right, text="Unterschied (- alt, + neu)", style="Head.TLabel").pack(anchor="w")
@@ -2033,7 +2273,21 @@ class NewsPage:
             c.configure(values=[])
             c.set("")
         self.app._set_text(self.txt, "")
+        self.show_need()
         self.fill()
+
+    def show_need(self):
+        """Schild über der Tabelle: Was davon wirkt erst in einem neuen Spiel?"""
+        n = {level: [c for c in self.changes if c.need == level] for level in (newgame.SURE, newgame.MAYBE)}
+        why = lambda got: ", ".join(dict.fromkeys(tr(c.why) for c in got))
+        lines = [f"⚠ {tr(level)}: {len(got)} ({why(got)})" for level, got in n.items() if got]
+        if n[newgame.MAYBE]:
+            lines[-1] += ". " + tr("Das ist eine Vermutung.")
+        self.lbl_need.configure(text="\n".join(lines), foreground=self.app.pal["warn"])
+        if lines:
+            self.lbl_need.pack(fill="x", pady=(0, 6), after=self._row_game)
+        else:
+            self.lbl_need.pack_forget()
 
     def refresh(self):
         """Versionsliste laden; Vorgabe: zuletzt installierte Version -> aktuelle."""
@@ -2087,6 +2341,8 @@ class NewsPage:
             self.cmb_new.current(j)
         old, new = self.commits[i], self.commits[j]
         app = self.app
+        if app._beside and app.hindered():
+            return
         mod = Path(app.var_mod.get())
         t = tm.TestMod(mod)
         testfiles = [x["rel"] for x in t.status()] if t.exists else []
@@ -2094,10 +2350,14 @@ class NewsPage:
         cases = self._cases()
         app._set_busy(True, "Vergleiche Versionen …")
 
+        def begins() -> set[str]:
+            app.q.put(("info", "Sehe nach, welche Events beim Spielstart laufen …"))
+            return newgame.read_start_events(mod, modnews.definitions)
+
         def work():
             try:
                 ch, files = modnews.compare(modnews.Repo(mod / ".git"), old[0], new[0],
-                                            lambda m: app.q.put(("info", m)))
+                                            lambda m: app.q.put(("info", m)), begins)
                 modnews.mark(ch, files, cases, testfiles, testkeys)
                 app.q.put(("callback", lambda: self._done(ch, files, old[1], new[1])))
             except Exception as exc:  # noqa: BLE001
@@ -2113,6 +2373,7 @@ class NewsPage:
         self.var_sum.set(f"{old} → {new}: {len(files)} Dateien, " + ", ".join(f"{v} {k}" for k, v in n.items()) +
                          (f". {hits} Änderungen betreffen deine Fälle oder die Testmod (stehen oben)." if hits else
                           ". Keine Änderung betrifft direkt deine Fälle oder die Testmod."))
+        self.show_need()
         self.fill()
         self.app._set_text(self.txt, text)
         out = self.app.journal.base / "versionen"
@@ -2124,11 +2385,11 @@ class NewsPage:
         term = self.var_search.get().strip().lower()
         self.shown = [c for c in self.changes if (c.hint or not self.var_hits.get()) and
                       (not term or term in c.name.lower() or term in c.file.lower())]
-        self.shown.sort(key=lambda c: (not c.hint, c.kind, c.file))
+        self.shown.sort(key=lambda c: (not c.hint, not c.need, c.kind, c.file))
         self.tree.delete(*self.tree.get_children())
         for i, c in enumerate(self.shown[:5000]):
             self.tree.insert("", "end", iid=str(i), tags=("FEHLT_BEIDE",) if c.hint else (),
-                             values=(tr(c.kind), c.name, tr(c.state), c.file, tr(c.hint)))
+                             values=(tr(c.kind), c.name, tr(c.state), f"{tr(c.need)} ({tr(c.why)})" if c.need else "", c.file, tr(c.hint)))
 
     def show(self):
         sel = self.tree.selection()

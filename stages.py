@@ -277,7 +277,7 @@ class Window(tk.Toplevel):
     def leave(self, state: dict | None):
         app = self.app
         if app._busy or app.batch or app.case_id(create=False) != self.case:
-            self.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist." if app._busy or app.batch else "Inzwischen ist ein anderer Fall offen. Bitte dort neu starten.")
+            self.var_info.set(app.why_busy() if app._busy or app.batch else "Inzwischen ist ein anderer Fall offen. Bitte dort neu starten.")
             return
         self.destroy()
         self.go(state)

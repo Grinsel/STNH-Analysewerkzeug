@@ -17,6 +17,8 @@ import glance
 import locate
 import look
 import modnews
+import newgame
+import proof
 import report as rp
 import merge
 import pullcase
@@ -133,7 +135,7 @@ class CasesPage:
         self.tree.bind("<Button-1>", self._sign_clicked)
         CellTip(self.tree, "status", lambda i: cs.in_forum(self.shown[i].status) if i in self.shown else "")
         self.dots = glance.Dots(self.tree, "result", int(10 * app.scale), lambda i: glance.COLOURS[self.shown[i].level][int(app.dark)] if i in self.shown and self.shown[i].level else "")
-        self.pills = look.Pills(app, self.tree, "status", lambda i: (self.shown[i].status, tr(self.shown[i].status)) if i in self.shown else ("", ""))
+        self.pills = look.Pills(app, self.tree, "status", lambda i: (self.shown[i].status, self._status(self.shown[i])) if i in self.shown else ("", ""))
         self.var_hint = tk.StringVar()
         app._wrapped(ttk.Label(page, textvariable=self.var_hint)).pack(fill="x", pady=(4, 0))
         self.relabel(0)
@@ -175,7 +177,7 @@ class CasesPage:
 
     @staticmethod
     def _kind(c: cs.Case) -> str:
-        return "💡 " + suggest.KINDS.get(c.edition, "Vorschlag") if c.kind else AUTO if c.auto else "Fehler"
+        return "💡 " + suggest.KINDS.get(c.edition, "Vorschlag") if c.kind else proof.SIGN if c.unproven else AUTO if c.auto else "Fehler"
 
     def fill(self):
         app = self.app
@@ -210,7 +212,7 @@ class CasesPage:
         for c in rows:
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
-            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", self._about(c), ", ".join(c.tags), c.day,
+            self.tree.insert("", "end", iid=c.id, values=(self._status(c), tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", self._about(c), ", ".join(c.tags), c.day,
                                                           "✓" if c.link else "", (tr(ARCHIVE) if c.archived else "") + (f" → {c.into}" if c.into else ""),
                                                           self._hint_text(c), f"#{r['no']}" if (r := app.repo.of(c)) else "", tr(self._who(c)) if self._who(c) == ME else self._who(c), c.forum))
         self.tree.selection_set([i for i in chosen if i in self.shown])
@@ -250,7 +252,7 @@ class CasesPage:
     # ---------- Filter ----------
     def _parts(self, c: cs.Case, col: str) -> list[str]:
         """Werte einer Zelle zum Filtern, deutsch."""
-        got = {"status": lambda: [c.status], "kind": lambda: [self._kind(c)], "title": lambda: [devtalk.ASKED] * bool(c.asked) + [devtalk.TALKED] * bool(c.talks), "plan": lambda: [c.size, c.way, "wartet auf Claude" if c.wait else ""],
+        got = {"status": lambda: [c.status], "kind": lambda: [self._kind(c)] + [AUTO] * c.unproven, "title": lambda: [devtalk.ASKED] * bool(c.asked) + [devtalk.TALKED] * bool(c.talks), "plan": lambda: [c.size, c.way, "wartet auf Claude" if c.wait else ""],
                "result": lambda: [c.level_word if c.level else ""], "tags": lambda: list(c.tags), "where": lambda: [ARCHIVE if c.archived else ""], "retest": lambda: self._hint_parts(c), "repo": lambda: [IN_REPO] if self.app.repo.of(c) else [], "who": lambda: [self._who(c)]}[col]()
         return [x for x in got if x]
 
@@ -388,6 +390,8 @@ class CasesPage:
         if not (mod / ".git").is_dir():
             self.var_retest.set("Im Mod-Ordner gibt es keinen Git-Verlauf (.git) – Vergleich nicht möglich.")
             return
+        if app._beside and app.hindered():
+            return
         app.refresh_cases()
         known = [c for c in app.known_cases if c.edition != locate.PUBLIC]       # deren Versionen kennt der Verlauf der Beta nicht
         app._set_busy(True, "Prüfe gemeldete Fälle …")
@@ -418,6 +422,11 @@ class CasesPage:
             self.btn_talk.configure(text=devtalk.button(one.talks if one else 0), state="normal" if one and not one.kind else "disabled")
         self.bar.show(bool(n))
 
+    @staticmethod
+    def _status(c: cs.Case) -> str:
+        """Mit Zeichen davor, wenn die Korrektur erst in einem neuen Spiel wirkt."""
+        return (newgame.SIGN + " " if c.new_game else "") + (tr(c.status) if c.status else "–")
+
     def _show_hint(self):
         sel = [i for i in self.tree.selection() if i in self.hints]
         h = self.hints[sel[0]] if len(sel) == 1 else None
@@ -425,6 +434,9 @@ class CasesPage:
             b.configure(state="normal" if h else "disabled")
         self.var_hint.set("" if h is None else "Die Entwickler bitten um einen Nachtest (Pending Beta Testing). Mit „Behoben“ oder „Noch da“ antworten, der Status ändert sich mit." if not h.direct + h.files else f"Geändert seit {h.since}: " + ", ".join((h.direct + h.files)[:8])
                           + (f" (+{len(h.direct + h.files) - 8})" if len(h.direct + h.files) > 8 else ""))
+        c = self.shown.get(self.tree.selection()[0]) if len(self.tree.selection()) == 1 else None
+        if c and c.status in retest.OPEN and (more := newgame.advice(c.new_game, c.begun, rp.mod_hash(self.app.version))):
+            self.var_hint.set(" ".join(x for x in (tr(self.var_hint.get()), tr(more)) if x))
 
     def answer(self, fixed: bool):
         """Antworttext in die Zwischenablage. Der Tester hat entschieden, das Werkzeug merkt sich die nachgetestete Version."""
@@ -488,7 +500,7 @@ class CasesPage:
         app.refresh_cases()
         now = {c.id: c for c in app.known_cases}
         sel = [now.get(c.id, c) for c in self._chosen()]
-        if not sel or app._busy:
+        if not sel or app.hindered():
             return None
         todo, skipped = batch.split(sel, "claude", app.edition)
         if not todo:
@@ -501,7 +513,7 @@ class CasesPage:
     def join(self) -> merge.Window | None:
         """Markierte Entwürfe mit derselben Ursache zu einem machen, erst mit Vorschau (merge.py)."""
         app = self.app
-        if app._busy or app.batch:
+        if app.locked or app.batch:
             app.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
             return None
         app.report_page.link_entered()
@@ -523,7 +535,7 @@ class CasesPage:
         app.refresh_cases()
         now = {c.id: c for c in app.known_cases}
         sel = [now.get(c.id, c) for c in self._chosen()]
-        if not sel or app._busy:
+        if not sel or app.hindered():
             return
         todo, skipped = batch.split(sel, engine, app.edition)
         if not todo:
@@ -555,7 +567,7 @@ class CasesPage:
 
     # ---------- Aktionen ----------
     def open_case(self):
-        if (sel := self._chosen()) and not self.app._busy:
+        if (sel := self._chosen()) and not (self.app.locked and self.app.hindered()):
             if sel[0].kind:
                 self.app.open_suggestion(sel[0].file)
             else:
@@ -585,7 +597,7 @@ class CasesPage:
         sel, p = [self.shown[i] for i in self.tree.selection() if i in self.shown], self.app.pal
         m = tk.Menu(self.tree, tearoff=False, bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"],
                     disabledforeground=p["muted"], relief="flat")
-        one, busy = len(sel) == 1, self.app._busy
+        one, busy = len(sel) == 1, self.app.locked
         m.add_command(label=tr("Fall öffnen"), command=self.open_case, state="normal" if one and not busy else "disabled")
         m.add_command(label=tr("↗ Beitrag"), command=self.open_link, state="normal" if one and sel[0].link else "disabled")
         m.add_command(label="🏷 " + tr("Tags …"), command=self.pick_tags, state="normal" if any(not c.kind for c in sel) else "disabled")
@@ -619,7 +631,7 @@ class CasesPage:
     def dev_talk(self):
         """Fall öffnen, dann das Fenster mit seinen Rückfragen."""
         app, sel = self.app, self._chosen()
-        if len(sel) == 1 and not sel[0].kind and not app._busy:
+        if len(sel) == 1 and not sel[0].kind and not (app.locked and app.hindered()):
             if sel[0].id != app.case_id(create=False):
                 app.open_case_file(sel[0].file)
             app.dev_talk()
@@ -631,7 +643,7 @@ class CasesPage:
     def to_suggestion(self) -> digest.ToSuggestion | None:
         """Fall öffnen, dann dieselbe Vorschau wie „💡 Aus diesem Fall …“."""
         app, sel = self.app, self._chosen()
-        if len(sel) != 1 or sel[0].kind or app._busy:
+        if len(sel) != 1 or sel[0].kind or app.locked and app.hindered():
             return None
         if sel[0].id != app.case_id(create=False):
             app.open_case_file(sel[0].file)
@@ -662,15 +674,20 @@ class CasesPage:
         status, sel, app = cs.STATUS[self.cmb_set.current()], self._chosen(), self.app
         self.cmb_set.set("")
         keep = self.tree.selection()
-        failed = 0
+        failed, held = 0, []
+        if status == "bereit":                               # ein unbestätigter Verdacht wird nicht nebenbei fertig
+            held = [c for c in sel if (app.held if c.id == app.case_id(create=False) else c.held)]
+            sel = [c for c in sel if c not in held]
         app.close_suggestion([c.file for c in sel])
         for c in sel:
             if c.id == app.case_id(create=False):
                 app.report_page.set_status(status)      # offener Fall: sonst überschriebe das nächste Speichern den Status
             else:
                 failed += not cs.write_fields(c.file, status=status)
+        if held and not sel:
+            app.var_info.set(proof.WHY)
         if sel:
             app.refresh_cases()
             self.fill()
             self.tree.selection_set([i for i in keep if i in self.shown])
-            app.var_info.set((f"1 Fall auf „{tr(status)}“ gestellt." if len(sel) - failed == 1 else f"{len(sel) - failed} Fälle auf „{tr(status)}“ gestellt.") + (f" {failed} nicht beschreibbar." if failed else ""))
+            app.var_info.set((f"Übersprungen, weil unbestätigt: {len(held)}. " if held else "") + (f"1 Fall auf „{tr(status)}“ gestellt." if len(sel) - failed == 1 else f"{len(sel) - failed} Fälle auf „{tr(status)}“ gestellt.") + (f" {failed} nicht beschreibbar." if failed else ""))
