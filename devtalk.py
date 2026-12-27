@@ -521,7 +521,13 @@ class Window(tk.Toplevel):
     def names(self) -> list[str]:
         """Schlüssel und Events, um die es im Fall geht."""
         app, c = self.app, self._case()
-        return list(cs.case_names(app.case_data()).values() if app.case_id(create=False) == self.case else c.names.values() if c else ())
+        if app.case_id(create=False) == self.case:
+            d = app.case_data()
+            names, words = cs.case_names(d), cs._words(f"{app.report_page.vars['title'].get()}\n{d.get('desc', '')}")
+        else:
+            names, words = (c.names, c.words) if c else ({}, ())
+        out = [n for k, n in names.items() if " " not in k] + sorted(w for w in words if re.search(r"\d", w))      # ein Schlüssel mit Nummer ist nie ein gewöhnliches Wort
+        return list({n.lower(): n for n in reversed(out)}.values())
 
     # ---------- Status ----------
     def _case(self) -> cs.Case | None:
