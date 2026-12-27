@@ -15,6 +15,7 @@ import time
 import zipfile
 from pathlib import Path
 
+import guard
 import report as rp
 import savediff
 
@@ -92,13 +93,13 @@ class Seen:
             mine, more = False, {}
             try:
                 with zipfile.ZipFile(p) as z:
-                    meta = z.read("meta").decode("utf-8", "replace")
+                    meta = guard.member(z, "meta", guard.SMALL).decode("utf-8", "replace")
                     mods = MODS.search(meta)
                     mine = belongs(set(re.findall(r'"([^"]+)"', mods.group(1))) if mods else set(), t)
                     if mine:
                         date = DATE.search(meta)
                         proof = f"{p.parent.name}/{p.name}" + (f", Spieljahr {date.group(1).split('.')[0]}" if date else "")
-                        parts = {name.decode().lower() for name in USED.findall(z.read("gamestate"))}
+                        parts = {name.decode().lower() for name in USED.findall(guard.member(z, "gamestate"))}
                         for name in parts:
                             self.names.setdefault(name, proof)
                         info = rp.read_save(p)

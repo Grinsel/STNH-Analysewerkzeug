@@ -1,0 +1,233 @@
+"""
+Bei GitHub anmelden und ins Berichte-Repo schreiben. Nur auf Klick, nur an dieses eine Repo.
+
+  begin, wait   Anmeldung mit einem Code, den der Tester im Browser bei GitHub eingibt („device flow“). Kein Passwort und nichts Geheimes im Werkzeug
+  Vault         der Zugang im Anmeldespeicher von Windows. Er steht nie in einer Datei des Werkzeugs, in einem Protokoll oder in einem Fall
+  Account       Anfragen mit diesem Zugang. Läuft er ab, holt er sich einen neuen
+
+Fehler kommen als online.NotThere mit einer Meldung, die man dem Tester zeigen kann. Der Zugang steht nie darin.
+"""
+from __future__ import annotations
+
+import json
+import socket
+import ssl
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+from online import NotThere
+
+CLIENT = "Iv23liD122zn4e0kYND8"                  # Kennung der GitHub-App von Spock. Sie ist öffentlich, ein „Client secret“ gibt es hier nicht
+REPO = "Spock55000/stnh-reports"
+API = f"https://api.github.com/repos/{REPO}"
+CODE, TOKEN, ME = "https://github.com/login/device/code", "https://github.com/login/oauth/access_token", "https://api.github.com/user"
+PLACE = "https://github.com/login/device"        # nur diese Seite wird geöffnet, egal was die Antwort nennt
+TARGET = "ARGUS (STNH) GitHub"                   # so heißt der Eintrag im Anmeldespeicher
+EARLY = 300                                      # Sekunden vor dem Ablauf schon erneuern
+MOST = 1 << 20
+
+WHY = {"device_flow_disabled": "Für diese GitHub-App ist das Anmelden mit einem Code nicht eingeschaltet („Enable Device Flow“). Das kann nur Spock ändern.",
+       "incorrect_client_credentials": "GitHub kennt diese App nicht. Stimmt die Client ID noch?",
+       "expired_token": "Der Code ist abgelaufen. Bitte noch einmal anmelden.",
+       "access_denied": "Die Anmeldung wurde im Browser abgelehnt.",
+       "bad_refresh_token": "Die Anmeldung ist abgelaufen. Bitte noch einmal anmelden."}
+
+
+class SignIn(NotThere):
+    """Es braucht eine neue Anmeldung."""
+
+
+class Unsure(NotThere):
+    """Abgeschickt, aber ohne Antwort: Vielleicht ist es angekommen."""
+
+
+class _Never(urllib.request.HTTPRedirectHandler):
+    """Weiterleitungen gar nicht: Der Zugang ginge sonst mit."""
+
+    def redirect_request(self, *a):
+        return None
+
+
+def send(url: str, data: dict | None = None, token: str = "", form: bool = False) -> tuple[int, dict]:
+    """(Antwort, Inhalt). form: als Formular statt als JSON, so will es die Anmeldung."""
+    head = {"Accept": "application/json" if form else "application/vnd.github+json", "User-Agent": "ARGUS"} | ({"Authorization": f"Bearer {token}"} if token else {})
+    body = None if data is None else urllib.parse.urlencode(data).encode() if form else json.dumps(data).encode("utf-8")
+    req = urllib.request.Request(url, data=body, headers=head | ({} if form or data is None else {"Content-Type": "application/json"}))
+    try:
+        with urllib.request.build_opener(_Never).open(req, timeout=30) as r:
+            code, raw = r.status, r.read(MOST)
+    except urllib.error.HTTPError as exc:
+        code, raw = exc.code, exc.read(MOST)
+        exc.close()
+    except (OSError, ValueError) as exc:
+        early = isinstance(getattr(exc, "reason", exc), (socket.gaierror, ConnectionRefusedError, ssl.SSLCertVerificationError))      # da ging noch nichts hinaus
+        if data is not None and not form and not early:
+            raise Unsure("GitHub hat nicht geantwortet. Vielleicht ist es trotzdem angekommen, bitte zuerst im Repo nachsehen.") from None
+        raise NotThere("GitHub ist nicht zu erreichen. Gibt es gerade eine Verbindung ins Internet?") from None
+    try:
+        d = json.loads(raw.decode("utf-8", "replace") or "{}")
+    except ValueError:
+        d = {}
+    return code, d if isinstance(d, dict) else {}
+
+
+# --------------------------------------------------------------------------
+# Anmelden
+# --------------------------------------------------------------------------
+
+def begin() -> dict:
+    """{"code": was der Tester eingibt, "device", "every", "until"}"""
+    _, d = send(CODE, {"client_id": CLIENT}, form=True)
+    if not isinstance(d.get("device_code"), str) or not isinstance(d.get("user_code"), str):
+        raise NotThere(WHY.get(str(d.get("error")), "GitHub hat keinen Code geschickt. Bitte später noch einmal versuchen."))
+    every = d.get("interval") if isinstance(d.get("interval"), int) else 5
+    return {"code": d["user_code"][:20], "device": d["device_code"], "every": max(5, min(60, every)), "until": time.time() + min(1800, d.get("expires_in") if isinstance(d.get("expires_in"), int) else 900)}
+
+
+def wait(started: dict, stopped, sleep=time.sleep) -> dict:
+    """Fragt in dem Abstand nach, den GitHub vorgibt, bis der Code eingegeben ist. stopped(): Fenster zu?"""
+    every = started["every"]
+    while time.time() < started["until"]:
+        sleep(every)
+        if stopped():
+            raise NotThere("Anmeldung abgebrochen.")
+        _, d = send(TOKEN, {"client_id": CLIENT, "device_code": started["device"], "grant_type": "urn:ietf:params:oauth:grant-type:device_code"}, form=True)
+        if isinstance(d.get("access_token"), str):
+            return kept(d)
+        why = str(d.get("error") or "")
+        if why == "slow_down":
+            every += 5
+        elif why != "authorization_pending":
+            raise NotThere(WHY.get(why, "GitHub hat die Anmeldung nicht angenommen. Bitte noch einmal versuchen."))
+    raise NotThere(WHY["expired_token"])
+
+
+def kept(d: dict) -> dict:
+    """Was gespeichert wird. Zeiten als Uhrzeit des Ablaufs, 0 = läuft nicht ab."""
+    at = lambda k: time.time() + d[k] if isinstance(d.get(k), int) else 0
+    return {"token": d["access_token"], "until": at("expires_in"), "refresh": d["refresh_token"] if isinstance(d.get("refresh_token"), str) else "", "refresh_until": at("refresh_token_expires_in")}
+
+
+# --------------------------------------------------------------------------
+# Anmeldespeicher von Windows
+# --------------------------------------------------------------------------
+
+class Vault:
+    """Ohne Windows gilt der Zugang nur, solange das Werkzeug läuft."""
+    kept: dict | None = None
+
+    @staticmethod
+    def _api():
+        import ctypes
+        from ctypes import wintypes as w
+
+        class Credential(ctypes.Structure):
+            _fields_ = [("Flags", w.DWORD), ("Type", w.DWORD), ("TargetName", w.LPWSTR), ("Comment", w.LPWSTR), ("LastWritten", w.FILETIME), ("BlobSize", w.DWORD), ("Blob", ctypes.POINTER(ctypes.c_char)),
+                        ("Persist", w.DWORD), ("AttributeCount", w.DWORD), ("Attributes", w.LPVOID), ("TargetAlias", w.LPWSTR), ("UserName", w.LPWSTR)]
+        a = ctypes.WinDLL("advapi32", use_last_error=True)
+        a.CredWriteW.argtypes = [ctypes.POINTER(Credential), w.DWORD]
+        a.CredReadW.argtypes = [w.LPCWSTR, w.DWORD, w.DWORD, ctypes.POINTER(ctypes.POINTER(Credential))]
+        a.CredDeleteW.argtypes = [w.LPCWSTR, w.DWORD, w.DWORD]
+        a.CredFree.argtypes = [ctypes.c_void_p]
+        return ctypes, a, Credential
+
+    def read(self) -> dict | None:
+        if self.kept is not None or sys.platform != "win32":
+            return self.kept
+        ctypes, a, Credential = self._api()
+        p = ctypes.POINTER(Credential)()
+        if not a.CredReadW(TARGET, 1, 0, ctypes.byref(p)):
+            return None
+        try:
+            d = json.loads(ctypes.string_at(p.contents.Blob, p.contents.BlobSize).decode("utf-8"))
+        except ValueError:
+            d = None
+        finally:
+            a.CredFree(p)
+        self.kept = d if isinstance(d, dict) and isinstance(d.get("token"), str) else None
+        return self.kept
+
+    def write(self, d: dict) -> None:
+        self.kept = d
+        if sys.platform == "win32":
+            ctypes, a, Credential = self._api()
+            raw = json.dumps(d).encode("utf-8")
+            c = Credential(Type=1, TargetName=TARGET, Comment="Zugang zum Berichte-Repo, angelegt von A.R.G.U.S.", BlobSize=len(raw), Blob=ctypes.create_string_buffer(raw, len(raw)), Persist=2, UserName=str(d.get("login") or "GitHub"))
+            if not a.CredWriteW(ctypes.byref(c), 0):
+                raise NotThere("Der Anmeldespeicher von Windows hat den Zugang nicht angenommen. Er gilt nur, bis du das Werkzeug schließt.")
+
+    def drop(self) -> None:
+        self.kept = None
+        if sys.platform == "win32":
+            _, a, _ = self._api()
+            a.CredDeleteW(TARGET, 1, 0)
+
+
+# --------------------------------------------------------------------------
+# Anfragen
+# --------------------------------------------------------------------------
+
+class Account:
+    def __init__(self, vault: Vault | None = None):
+        self.vault = vault or Vault()
+
+    @property
+    def login(self) -> str:
+        """Name bei GitHub, leer ohne Anmeldung."""
+        return str((self.vault.read() or {}).get("login") or "")
+
+    def finish(self, got: dict) -> str:
+        """Nach dem Code: Wer ist es? Erst dann wird der Zugang gespeichert."""
+        code, d = send(ME, token=got["token"])
+        if code != 200 or not isinstance(d.get("login"), str):
+            raise NotThere("GitHub hat die Anmeldung nicht bestätigt. Bitte noch einmal versuchen.")
+        self.vault.write(got | {"login": d["login"][:60]})
+        return self.login
+
+    def sign_out(self) -> None:
+        self.vault.drop()
+
+    def _token(self) -> str:
+        d = self.vault.read()
+        if not d:
+            raise SignIn("Bitte zuerst bei GitHub anmelden.")
+        if not d.get("until") or time.time() < d["until"] - EARLY:
+            return d["token"]
+        if d.get("refresh") and (not d.get("refresh_until") or time.time() < d["refresh_until"]):
+            _, new = send(TOKEN, {"client_id": CLIENT, "grant_type": "refresh_token", "refresh_token": d["refresh"]}, form=True)
+            if isinstance(new.get("access_token"), str):
+                self.vault.write(kept(new) | {"login": d.get("login", "")})
+                return new["access_token"]
+        self.sign_out()
+        raise SignIn(WHY["bad_refresh_token"])
+
+    def ask(self, url: str, data: dict | None = None) -> dict:
+        if url != API and not url.startswith(API + "/"):            # der Zugang geht nie woandershin
+            raise NotThere("Diese Adresse gehört nicht zum Berichte-Repo.")
+        code, d = send(url, data, self._token())
+        if code in (200, 201):
+            return d
+        if code == 401:
+            self.sign_out()
+            raise SignIn(WHY["bad_refresh_token"])
+        raise NotThere({403: "GitHub erlaubt das nicht. Entweder hat die GitHub-App nicht das Recht „Issues: Read and write“, oder es waren gerade zu viele Anfragen.",
+                        404: "GitHub findet das Berichte-Repo mit dieser Anmeldung nicht. Ist die GitHub-App dort installiert? Das kann nur Spock einrichten.",
+                        410: "Im Berichte-Repo sind Berichte gerade abgeschaltet.", 422: "GitHub hat den Bericht nicht angenommen, vielleicht ist er zu lang."}.get(code, f"GitHub antwortet mit einem Fehler ({code}). Bitte später noch einmal versuchen."))
+
+    def trusted(self) -> bool:
+        """Darf dieser Mensch im Repo einen Status setzen? Nur wer dort Rechte hat."""
+        got = self.ask(API).get("permissions")
+        return isinstance(got, dict) and any(got.get(k) is True for k in ("triage", "push", "maintain", "admin"))
+
+    def comment(self, no: int, text: str) -> None:
+        self.ask(f"{API}/issues/{int(no)}/comments", {"body": text})
+
+    def report(self, title: str, body: str) -> int:
+        """Bericht anlegen. Ergebnis: seine Nummer."""
+        d = self.ask(API + "/issues", {"title": title, "body": body})
+        if not isinstance(d.get("number"), int):
+            raise Unsure("GitHub hat keine Nummer genannt. Bitte im Repo nachsehen, ob der Bericht da ist.")
+        return d["number"]

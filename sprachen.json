@@ -6295,10 +6295,6 @@
   "en": "Merging the results …",
   "fi": "Kootaan tulokset …"
  },
- "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“.": {
-  "en": "Click sorts: ▲, ▼, then back to the start. Shift + click adds another column, for example first by \"Analysis\" and within that by \"Status\".",
-  "fi": "Napsautus lajittelee: ▲, ▼, sitten takaisin alkuun. Vaihto + napsautus lisää toisen sarakkeen, esimerkiksi ensin \"Analyysin\" ja sen sisällä \"Tilan\" mukaan."
- },
  "Punkte offen": {
   "en": "points open",
   "fi": "kohtia avoinna"
@@ -7559,10 +7555,6 @@
   "en": "Ring",
   "fi": "Rengas"
  },
- "Über ARGUS": {
-  "en": "About ARGUS",
-  "fi": "Tietoja ARGUKSESTA"
- },
  "Verknüpfung wird angelegt …": {
   "en": "Creating shortcut …",
   "fi": "Luodaan pikakuvaketta …"
@@ -7742,18 +7734,6 @@
  "offene Rückfrage": {
   "en": "open question",
   "fi": "avoin kysymys"
- },
- "💬 Vom Entwickler …": {
-  "en": "💬 From developer …",
-  "fi": "💬 Kehittäjältä …"
- },
- "💬 Rückfrage vom Entwickler …": {
-  "en": "💬 Question from developer …",
-  "fi": "💬 Kehittäjän kysymys …"
- },
- "Rückfragen der Entwickler festhalten, prüfen und beantworten": {
-  "en": "Keep, check and answer questions from the developers",
-  "fi": "Tallenna, tarkista ja vastaa kehittäjien kysymyksiin"
  },
  "☁ Mit Claude prüfen": {
   "en": "☁ Check with Claude",
@@ -8242,5 +8222,841 @@
  "{} neue Fälle in „Meldungen“.": {
   "en": "{} new cases in “Messages”.",
   "fi": "{} uutta tapausta kohdassa ”Viestit”."
+ },
+ "„Vorschlag nehmen“ gibt jedem Fall ohne Tags seinen eigenen Vorschlag. Vorhandene Tags bleiben.": {
+  "en": "“Use suggestion” gives every case without tags its own suggestion. Existing tags stay.",
+  "fi": "”Käytä ehdotusta” antaa jokaiselle tunnisteettomalle tapaukselle oman ehdotuksensa. Nykyiset tunnisteet säilyvät."
+ },
+ "Fertig": {
+  "en": "Done",
+  "fi": "Valmis"
+ },
+ "Claude hat eine Antwort geschrieben. Deine bleibt stehen.": {
+  "en": "Claude has written an answer. Yours stays.",
+  "fi": "Claude on kirjoittanut vastauksen. Omasi säilyy."
+ },
+ "Deine eigene Antwort ist noch da.": {
+  "en": "Your own answer is still there.",
+  "fi": "Oma vastauksesi on yhä tallessa."
+ },
+ "Antwort von Claude übernehmen": {
+  "en": "Use Claude’s answer",
+  "fi": "Käytä Clauden vastausta"
+ },
+ "Eigene Antwort zurückholen": {
+  "en": "Bring back my own answer",
+  "fi": "Palauta oma vastaus"
+ },
+ "Frühere Erklärung": {
+  "en": "Earlier explanation",
+  "fi": "Aiempi selitys"
+ },
+ "Breite anpassen": {
+  "en": "Fit width",
+  "fi": "Sovita leveys"
+ },
+ "Alle Breiten anpassen": {
+  "en": "Fit all widths",
+  "fi": "Sovita kaikki leveydet"
+ },
+ "Breiten zurücksetzen": {
+  "en": "Reset widths",
+  "fi": "Palauta leveydet"
+ },
+ "▾ Filtern …": {
+  "en": "▾ Filter …",
+  "fi": "▾ Suodata …"
+ },
+ "Filter löschen": {
+  "en": "Clear filter",
+  "fi": "Poista suodatin"
+ },
+ "Alle Filter löschen": {
+  "en": "Clear all filters",
+  "fi": "Poista kaikki suodattimet"
+ },
+ "Kein Eintrag passt zu diesen Filtern.": {
+  "en": "No entry matches these filters.",
+  "fi": "Mikään merkintä ei vastaa näitä suodattimia."
+ },
+ "nichts": {
+  "en": "nothing",
+  "fi": "ei mitään"
+ },
+ "mehrere": {
+  "en": "several",
+  "fi": "useita"
+ },
+ "Filter": {
+  "en": "Filter",
+  "fi": "Suodatin"
+ },
+ "Keine": {
+  "en": "None",
+  "fi": "Ei mitään"
+ },
+ "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr. ▾ filtert.": {
+  "en": "Click sorts: ▲, ▼, then back to the start. Shift + click adds another column, for example first by \"Analysis\" and within that by \"Status\". Drag the line to change the width, double-click it to fit. Right-click shows more. ▾ filters.",
+  "fi": "Napsautus lajittelee: ▲, ▼, sitten takaisin alkuun. Vaihto + napsautus lisää toisen sarakkeen, esimerkiksi ensin \"Analyysin\" ja sen sisällä \"Tilan\" mukaan. Vedä viivaa muuttaaksesi leveyttä, kaksoisnapsautus sovittaa sen. Oikea painike näyttää lisää. ▾ suodattaa."
+ },
+ "{} markiert, {} von {} sichtbar": {
+  "en": "{} selected, {} of {} visible",
+  "fi": "{} valittu, {}/{} näkyvissä"
+ },
+ "{} von {} sichtbar": {
+  "en": "{} of {} visible",
+  "fi": "{}/{} näkyvissä"
+ },
+ "1 Zeile mit Überschriften kopiert.": {
+  "en": "1 row copied with headings.",
+  "fi": "1 rivi kopioitu otsikoineen."
+ },
+ "{} Zeilen mit Überschriften kopiert.": {
+  "en": "{} rows copied with headings.",
+  "fi": "{} riviä kopioitu otsikoineen."
+ },
+ "📋 Zeile kopieren": {
+  "en": "📋 Copy row",
+  "fi": "📋 Kopioi rivi"
+ },
+ "📋 Zeilen kopieren": {
+  "en": "📋 Copy rows",
+  "fi": "📋 Kopioi rivit"
+ },
+ "Nur diese Zelle kopieren": {
+  "en": "Copy only this cell",
+  "fi": "Kopioi vain tämä solu"
+ },
+ "Spalte ausblenden": {
+  "en": "Hide column",
+  "fi": "Piilota sarake"
+ },
+ "Spalten": {
+  "en": "Columns",
+  "fi": "Sarakkeet"
+ },
+ "Standard wiederherstellen": {
+  "en": "Restore default",
+  "fi": "Palauta oletus"
+ },
+ "Nach links": {
+  "en": "To the left",
+  "fi": "Vasemmalle"
+ },
+ "Nach rechts": {
+  "en": "To the right",
+  "fi": "Oikealle"
+ },
+ "Als CSV speichern …": {
+  "en": "Save as CSV …",
+  "fi": "Tallenna CSV-tiedostona …"
+ },
+ "Gemerkte Filter": {
+  "en": "Saved filters",
+  "fi": "Tallennetut suodattimet"
+ },
+ "Filter speichern unter …": {
+  "en": "Save filter as …",
+  "fi": "Tallenna suodatin nimellä …"
+ },
+ "Umbenennen": {
+  "en": "Rename",
+  "fi": "Nimeä uudelleen"
+ },
+ "Löschen": {
+  "en": "Delete",
+  "fi": "Poista"
+ },
+ "Filter speichern": {
+  "en": "Save filter",
+  "fi": "Tallenna suodatin"
+ },
+ "Name, zum Beispiel „Offene Undine-Fälle“:": {
+  "en": "Name, for example “Open Undine cases”:",
+  "fi": "Nimi, esimerkiksi ”Avoimet Undine-tapaukset”:"
+ },
+ "Diesen Namen gibt es schon, er wird ersetzt.": {
+  "en": "This name already exists and will be replaced.",
+  "fi": "Tämä nimi on jo olemassa ja korvataan."
+ },
+ "💾 Merken …": {
+  "en": "💾 Save …",
+  "fi": "💾 Tallenna …"
+ },
+ "⚠ „{}“: Das gibt es hier gerade nicht: {}": {
+  "en": "⚠ “{}”: not present here right now: {}",
+  "fi": "⚠ ”{}”: tätä ei ole täällä juuri nyt: {}"
+ },
+ "💬 Entwickler …": {
+  "en": "💬 Developer …",
+  "fi": "💬 Kehittäjä …"
+ },
+ "💬 Entwickler ({})": {
+  "en": "💬 Developer ({})",
+  "fi": "💬 Kehittäjä ({})"
+ },
+ "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten": {
+  "en": "History with the developer: record, check and answer",
+  "fi": "Keskustelu kehittäjän kanssa: kirjaa, tarkista ja vastaa"
+ },
+ "mit Nachrichten": {
+  "en": "with messages",
+  "fi": "on viestejä"
+ },
+ "＋ Neuer Fall aus Markierung": {
+  "en": "＋ New case from selection",
+  "fi": "＋ Uusi tapaus valinnasta"
+ },
+ "Macht aus dem markierten Text einen eigenen Entwurf, ohne KI. Der offene Fall bleibt offen.": {
+  "en": "Turns the selected text into its own draft, without AI. The open case stays open.",
+  "fi": "Tekee valitusta tekstistä oman luonnoksen, ilman tekoälyä. Avoin tapaus pysyy auki."
+ },
+ "Bitte zuerst in „KI-Analyse“ den Text markieren, aus dem ein Fall werden soll.": {
+  "en": "Please first select the text in “AI analysis” that should become a case.",
+  "fi": "Valitse ensin kohdasta ”Tekoälyanalyysi” teksti, josta tehdään tapaus."
+ },
+ "Kopieren": {
+  "en": "Copy",
+  "fi": "Kopioi"
+ },
+ "Wo und wann": {
+  "en": "Where and when",
+  "fi": "Missä ja milloin"
+ },
+ "Partie": {
+  "en": "Game",
+  "fi": "Peli"
+ },
+ "Über A.R.G.U.S.": {
+  "en": "About A.R.G.U.S.",
+  "fi": "Tietoja: A.R.G.U.S."
+ },
+ "Repo-Nr.": {
+  "en": "Repo no.",
+  "fi": "Repon nro"
+ },
+ "im Repo": {
+  "en": "in the repo",
+  "fi": "repossa"
+ },
+ "ich": {
+  "en": "me",
+  "fi": "minä"
+ },
+ "🔄 Abgleichen": {
+  "en": "🔄 Compare",
+  "fi": "🔄 Vertaa"
+ },
+ "🔄 Abgleichen ({})": {
+  "en": "🔄 Compare ({})",
+  "fi": "🔄 Vertaa ({})"
+ },
+ "Was ist neu im Berichte-Repo, wo ist der Status anders? Nur lesend": {
+  "en": "What is new in the reports repo, where does the status differ? Read-only",
+  "fi": "Mitä uutta raporttirepossa on, missä tila eroaa? Vain luku"
+ },
+ "Mit dem Berichte-Repo abgleichen": {
+  "en": "Compare with the reports repo",
+  "fi": "Vertaa raporttirepoon"
+ },
+ "🔄 Neu laden": {
+  "en": "🔄 Reload",
+  "fi": "🔄 Lataa uudelleen"
+ },
+ "Markierte holen": {
+  "en": "Fetch selected",
+  "fi": "Hae valitut"
+ },
+ "Sie werden eigene Fälle. Der Text stammt von anderen.": {
+  "en": "They become your own cases. The text was written by others.",
+  "fi": "Niistä tulee omia tapauksiasi. Teksti on muiden kirjoittama."
+ },
+ "Vielleicht dasselbe wie": {
+  "en": "Maybe the same as",
+  "fi": "Ehkä sama kuin"
+ },
+ "Der vom Repo": {
+  "en": "The repo’s",
+  "fi": "Repon tila"
+ },
+ "Meiner bleibt": {
+  "en": "Keep mine",
+  "fi": "Pidä oma"
+ },
+ "Später": {
+  "en": "Later",
+  "fi": "Myöhemmin"
+ },
+ "Bei dir": {
+  "en": "Yours",
+  "fi": "Sinulla"
+ },
+ "Im Repo": {
+  "en": "In the repo",
+  "fi": "Repossa"
+ },
+ "zuletzt geändert": {
+  "en": "last changed",
+  "fi": "viimeksi muutettu"
+ },
+ "seit": {
+  "en": "since",
+  "fi": "alkaen"
+ },
+ "meiner": {
+  "en": "mine",
+  "fi": "oma"
+ },
+ "der vom Repo": {
+  "en": "the repo’s",
+  "fi": "repon tila"
+ },
+ "Vorschlag ist der weitere Stand. Steht dort nichts, schließen sich die beiden aus. Ohne Klick ändert sich nichts. Nach „Meiner bleibt“ fragt das Werkzeug erst wieder, wenn sich eine Seite ändert.": {
+  "en": "The suggestion is the more advanced status. If it is empty, the two exclude each other. Nothing changes without a click. After “Keep mine” the tool only asks again when one side changes.",
+  "fi": "Ehdotus on pidemmällä oleva tila. Jos se on tyhjä, tilat sulkevat toisensa pois. Mikään ei muutu ilman napsautusta. ”Pidä oma” -valinnan jälkeen työkalu kysyy uudelleen vasta, kun jompikumpi muuttuu."
+ },
+ "Lade die Berichte …": {
+  "en": "Loading the reports …",
+  "fi": "Ladataan raportteja …"
+ },
+ "Gelesen wird nur die öffentliche Seite des Berichte-Repos, ohne Anmeldung. Stand der Seite: {}.": {
+  "en": "Only the public page of the reports repo is read, without signing in. Page as of: {}.",
+  "fi": "Vain raporttirepon julkinen sivu luetaan, ilman kirjautumista. Sivun tila: {}."
+ },
+ "Neu im Repo ({})": {
+  "en": "New in the repo ({})",
+  "fi": "Uutta repossa ({})"
+ },
+ "Anderer Status ({})": {
+  "en": "Different status ({})",
+  "fi": "Eri tila ({})"
+ },
+ "Nur bei dir ({})": {
+  "en": "Only yours ({})",
+  "fi": "Vain sinulla ({})"
+ },
+ "Entwürfe, Vorschläge und Archiviertes zählen hier nicht: {}.": {
+  "en": "Drafts, suggestions and archived ones do not count here: {}.",
+  "fi": "Luonnoksia, ehdotuksia ja arkistoituja ei lasketa tässä: {}."
+ },
+ "Sehe nach, welche Anhänge es gibt …": {
+  "en": "Checking which attachments there are …",
+  "fi": "Tarkistetaan, mitä liitteitä on …"
+ },
+ "Zu den gewählten Berichten gehören {} Anhänge von GitHub, zusammen {} MB. Mit laden?\n\nBei „Nein“ kommen die Fälle ohne sie.": {
+  "en": "The selected reports have {} attachments on GitHub, {} MB in total. Load them too?\n\nWith “No” the cases come without them.",
+  "fi": "Valituissa raporteissa on {} liitettä GitHubissa, yhteensä {} Mt. Ladataanko nekin?\n\n”Ei” tuo tapaukset ilman niitä."
+ },
+ "1 entschieden.": {
+  "en": "1 decided.",
+  "fi": "1 päätetty."
+ },
+ "{} entschieden.": {
+  "en": "{} decided.",
+  "fi": "{} päätetty."
+ },
+ "1 Fall angelegt.": {
+  "en": "1 case created.",
+  "fi": "1 tapaus luotu."
+ },
+ "{} Fälle angelegt.": {
+  "en": "{} cases created.",
+  "fi": "{} tapausta luotu."
+ },
+ "Das Berichte-Repo kennt dazu schon Nr. {}: {} ({})": {
+  "en": "The reports repo already has no. {} about this: {} ({})",
+  "fi": "Raporttirepossa on jo nro {} tästä: {} ({})"
+ },
+ "Beim Start nach neuen Meldungen sehen": {
+  "en": "Look for new reports at startup",
+  "fi": "Etsi uusia raportteja käynnistettäessä"
+ },
+ "Liest einmal still die öffentliche Seite des Berichte-Repos. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.": {
+  "en": "Quietly reads the public page of the reports repo once. The “🔄 Compare” button then shows a number.",
+  "fi": "Lukee kerran hiljaa raporttirepon julkisen sivun. Painikkeessa ”🔄 Vertaa” näkyy sitten luku."
+ },
+ "wie heute": {
+  "en": "as today",
+  "fi": "kuten nyt"
+ },
+ "frühere": {
+  "en": "earlier",
+  "fi": "aiempi"
+ },
+ "Achtung: Nicht alle Läufe haben der KI dieselbe Frage gestellt, siehe Spalte „Frage“.": {
+  "en": "Note: not all runs asked the AI the same question, see the “Question” column.",
+  "fi": "Huomaa: kaikki ajot eivät esittäneet tekoälylle samaa kysymystä, katso sarake ”Kysymys”."
+ },
+ "📐 Regeln messen …": {
+  "en": "📐 Measure rules …",
+  "fi": "📐 Mittaa sääntöjä …"
+ },
+ "Woran scheitert die lokale KI bei deinen gelösten Fällen, und hilft eine neue Regel?": {
+  "en": "Where does the local AI fail in your solved cases, and does a new rule help?",
+  "fi": "Missä paikallinen tekoäly epäonnistuu ratkaistuissa tapauksissasi, ja auttaako uusi sääntö?"
+ },
+ "Regeln für die lokale KI messen": {
+  "en": "Measure rules for the local AI",
+  "fi": "Mittaa paikallisen tekoälyn sääntöjä"
+ },
+ "Woran die lokale KI scheitert": {
+  "en": "Where the local AI fails",
+  "fi": "Missä paikallinen tekoäly epäonnistuu"
+ },
+ "Entwurf und Vergleich": {
+  "en": "Draft and comparison",
+  "fi": "Luonnos ja vertailu"
+ },
+ "Fälle, zu denen es eine Antwort der lokalen KI und eine geklärte Ursache gibt. Der Vorschlag vergleicht nur, ob dieselben Schlüssel und Dateien vorkommen. Entscheiden musst du.": {
+  "en": "Cases with an answer from the local AI and a settled cause. The suggestion only compares whether the same keys and files appear. You decide.",
+  "fi": "Tapaukset, joissa on paikallisen tekoälyn vastaus ja selvitetty syy. Ehdotus vertaa vain, esiintyvätkö samat avaimet ja tiedostot. Sinä päätät."
+ },
+ "Die Antwort war:": {
+  "en": "The answer was:",
+  "fi": "Vastaus oli:"
+ },
+ "☁ Regelentwurf aus markierten Fehlgriffen": {
+  "en": "☁ Draft rules from selected misses",
+  "fi": "☁ Sääntöluonnos valituista virheistä"
+ },
+ "Geklärte Ursache": {
+  "en": "Settled cause",
+  "fi": "Selvitetty syy"
+ },
+ "Geklärt von": {
+  "en": "Settled by",
+  "fi": "Selvittänyt"
+ },
+ "Dein Urteil": {
+  "en": "Your verdict",
+  "fi": "Arviosi"
+ },
+ "du": {
+  "en": "you",
+  "fi": "sinä"
+ },
+ "Eine Regel je Zeile. Verglichen wird mit regeln.md, wie sie heute ist: dieselben Fälle, dasselbe Modell, einmal ohne und einmal mit dem Entwurf. regeln.md ändert sich dabei nicht.": {
+  "en": "One rule per line. It is compared with regeln.md as it is today: the same cases, the same model, once without and once with the draft. regeln.md does not change.",
+  "fi": "Yksi sääntö riviä kohti. Vertailukohta on regeln.md sellaisena kuin se on nyt: samat tapaukset, sama malli, kerran ilman luonnosta ja kerran sen kanssa. regeln.md ei muutu."
+ },
+ "▶ Vergleichen": {
+  "en": "▶ Compare",
+  "fi": "▶ Vertaa"
+ },
+ "jeden Fall dreimal": {
+  "en": "every case three times",
+  "fi": "jokainen tapaus kolmesti"
+ },
+ "📋 Regeln kopieren": {
+  "en": "📋 Copy rules",
+  "fi": "📋 Kopioi säännöt"
+ },
+ "Heute": {
+  "en": "Today",
+  "fi": "Nyt"
+ },
+ "Mit Entwurf": {
+  "en": "With draft",
+  "fi": "Luonnoksella"
+ },
+ "Regel stammt daraus?": {
+  "en": "Rule comes from it?",
+  "fi": "Onko sääntö tästä?"
+ },
+ "{} eigene Fälle und die Analysen der Benchmarks, mit {}. Das dauert, Anhalten geht im Fenster „Benchmarks“.": {
+  "en": "{} own cases and the benchmark analyses, with {}. This takes a while; you can stop it in the “Benchmarks” window.",
+  "fi": "{} omaa tapausta ja vertailutestien analyysit, mallilla {}. Tämä kestää; pysäytys onnistuu ikkunassa ”Vertailutestit”."
+ },
+ "Noch kein Fall hat beides, eine Antwort der lokalen KI und eine geklärte Ursache.": {
+  "en": "No case has both an answer from the local AI and a settled cause yet.",
+  "fi": "Missään tapauksessa ei vielä ole sekä paikallisen tekoälyn vastausta että selvitettyä syytä."
+ },
+ "Für einen Regelentwurf Zeilen markieren, die du mit „teilweise“ oder „falsch“ beurteilt hast.": {
+  "en": "To draft rules, select rows you judged “partly” or “wrong”.",
+  "fi": "Sääntöluonnosta varten valitse rivit, jotka arvioit ”osittain” tai ”väärin”."
+ },
+ "In den Auftrag kommen {} Fälle.": {
+  "en": "The request will contain {} cases.",
+  "fi": "Pyyntöön tulee {} tapausta."
+ },
+ "Claude schreibt den Entwurf …": {
+  "en": "Claude is writing the draft …",
+  "fi": "Claude kirjoittaa luonnosta …"
+ },
+ "Claude fiel keine allgemeine Regel ein. Der bisherige Entwurf bleibt.": {
+  "en": "Claude could not think of a general rule. The previous draft stays.",
+  "fi": "Claude ei keksinyt yleistä sääntöä. Aiempi luonnos säilyy."
+ },
+ "⚠ Das nennt etwas aus einem Fall: {}. Eine Regel soll auch bei anderen Fehlern helfen und darf nichts Privates verraten.": {
+  "en": "⚠ This names something from a case: {}. A rule should help with other bugs too and must not reveal anything private.",
+  "fi": "⚠ Tässä mainitaan jotain tapauksesta: {}. Säännön pitää auttaa muissakin virheissä eikä se saa paljastaa mitään yksityistä."
+ },
+ "Der Vergleich läuft im Fenster „Benchmarks“. Danach steht das Ergebnis hier.": {
+  "en": "The comparison runs in the “Benchmarks” window. The result will then appear here.",
+  "fi": "Vertailu on käynnissä ikkunassa ”Vertailutestit”. Tulos näkyy sitten täällä."
+ },
+ "Noch kein Vergleich.": {
+  "en": "No comparison yet.",
+  "fi": "Ei vielä vertailua."
+ },
+ "wechselnd": {
+  "en": "varies",
+  "fi": "vaihtelee"
+ },
+ "besser": {
+  "en": "better",
+  "fi": "parempi"
+ },
+ "schlechter": {
+  "en": "worse",
+  "fi": "huonompi"
+ },
+ "gleich": {
+  "en": "same",
+  "fi": "sama"
+ },
+ "Übrige Fälle, nur sie zählen: {} besser, {} schlechter, {} gleich.": {
+  "en": "Other cases, only these count: {} better, {} worse, {} same.",
+  "fi": "Muut tapaukset, vain ne ratkaisevat: {} parempaa, {} huonompaa, {} samaa."
+ },
+ "Fälle, aus denen die Regel stammt: {} besser, {} schlechter, {} gleich.": {
+  "en": "Cases the rule comes from: {} better, {} worse, {} same.",
+  "fi": "Tapaukset, joista sääntö on peräisin: {} parempaa, {} huonompaa, {} samaa."
+ },
+ "Eine kleine KI antwortet nicht immer gleich. Ein einzelner Fall mehr oder weniger sagt noch nichts.": {
+  "en": "A small AI does not always answer the same. One case more or less does not mean anything yet.",
+  "fi": "Pieni tekoäly ei aina vastaa samoin. Yksi tapaus enemmän tai vähemmän ei vielä kerro mitään."
+ },
+ "{}, {}. Noch nicht fertig.": {
+  "en": "{}, {}. Not finished yet.",
+  "fi": "{}, {}. Ei vielä valmis."
+ },
+ "heutige Regeln": {
+  "en": "today’s rules",
+  "fi": "nykyiset säännöt"
+ },
+ "Lokale KI": {
+  "en": "Local AI",
+  "fi": "Paikallinen tekoäly"
+ },
+ "nein": {
+  "en": "no",
+  "fi": "ei"
+ },
+ "🪐 Stellaris-Fassungen vergleichen …": {
+  "en": "🪐 Compare Stellaris versions …",
+  "fi": "🪐 Vertaa Stellaris-versioita …"
+ },
+ "Was hat sich im Grundspiel geändert, und betrifft es die Mod?": {
+  "en": "What changed in the base game, and does it concern the mod?",
+  "fi": "Mikä muuttui peruspelissä, ja koskeeko se modia?"
+ },
+ "⚠ Stellaris {} ist noch nicht gesichert. Nach dem nächsten Update lässt es sich nicht mehr vergleichen.": {
+  "en": "⚠ Stellaris {} is not saved yet. After the next update it can no longer be compared.",
+  "fi": "⚠ Stellaris {} ei ole vielä tallennettu. Seuraavan päivityksen jälkeen sitä ei voi enää verrata."
+ },
+ "Stellaris-Fassungen vergleichen": {
+  "en": "Compare Stellaris versions",
+  "fi": "Vertaa Stellaris-versioita"
+ },
+ "📦 Stand sichern": {
+  "en": "📦 Save this version",
+  "fi": "📦 Tallenna tämä versio"
+ },
+ "＋ Fall aus markierten Treffern": {
+  "en": "＋ Case from selected hits",
+  "fi": "＋ Tapaus valituista osumista"
+ },
+ "Bezug zur Mod": {
+  "en": "Relation to the mod",
+  "fi": "Yhteys modiin"
+ },
+ "Überschreibt die Mod": {
+  "en": "Overridden by the mod",
+  "fi": "Modin korvaamat"
+ },
+ "Benutzt die Mod noch, im Grundspiel weggefallen": {
+  "en": "Still used by the mod, removed from the base game",
+  "fi": "Modin yhä käyttämät, peruspelistä poistetut"
+ },
+ "Übrige Änderungen": {
+  "en": "Other changes",
+  "fi": "Muut muutokset"
+ },
+ "⚠ {} ist noch nicht gesichert. Nach dem nächsten Update ist dieser Stand weg. Gepackt braucht er etwa {} MB.": {
+  "en": "⚠ {} is not saved yet. After the next update this version is gone. Packed it takes about {} MB.",
+  "fi": "⚠ {} ei ole vielä tallennettu. Seuraavan päivityksen jälkeen tämä versio on poissa. Pakattuna se vie noin {} Mt."
+ },
+ "{} ist gesichert.": {
+  "en": "{} is saved.",
+  "fi": "{} on tallennettu."
+ },
+ "Gesichert: {}, {} MB. Die Datei bleibt auf diesem PC.": {
+  "en": "Saved: {}, {} MB. The file stays on this PC.",
+  "fi": "Tallennettu: {}, {} Mt. Tiedosto pysyy tällä tietokoneella."
+ },
+ "Stand löschen": {
+  "en": "Delete saved version",
+  "fi": "Poista tallennettu versio"
+ },
+ "Den gesicherten Stand {} in den Papierkorb legen?\n\nIst diese Fassung nicht mehr installiert, lässt er sich nicht neu anlegen.": {
+  "en": "Move the saved version {} to the recycle bin?\n\nIf this version is no longer installed, it cannot be created again.",
+  "fi": "Siirretäänkö tallennettu versio {} roskakoriin?\n\nJos tätä versiota ei ole enää asennettu, sitä ei voi luoda uudelleen."
+ },
+ "Bitte zwei verschiedene Stände wählen.": {
+  "en": "Please choose two different versions.",
+  "fi": "Valitse kaksi eri versiota."
+ },
+ "{} → {}: {} Dateien geändert. Jeder Treffer ist ein Hinweis und kein Fehler.": {
+  "en": "{} → {}: {} files changed. Every hit is a hint, not a bug.",
+  "fi": "{} → {}: {} tiedostoa muuttunut. Jokainen osuma on vihje, ei virhe."
+ },
+ "1 Entwurf angelegt. Er steht in „Meldungen“.": {
+  "en": "1 draft created. It is in “Messages”.",
+  "fi": "1 luonnos luotu. Se on kohdassa ”Viestit”."
+ },
+ "Das ging nicht: {}": {
+  "en": "That did not work: {}",
+  "fi": "Se ei onnistunut: {}"
+ },
+ "Sichere das Grundspiel … {}/{}": {
+  "en": "Saving the base game … {}/{}",
+  "fi": "Tallennetaan peruspeliä … {}/{}"
+ },
+ "Sichere das Grundspiel …": {
+  "en": "Saving the base game …",
+  "fi": "Tallennetaan peruspeliä …"
+ },
+ "Vergleiche die Fassungen …": {
+  "en": "Comparing the versions …",
+  "fi": "Verrataan versioita …"
+ },
+ "Sehe nach, was die Mod überschreibt …": {
+  "en": "Checking what the mod overrides …",
+  "fi": "Tarkistetaan, mitä modi korvaa …"
+ },
+ "Sehe nach, ob die Mod Weggefallenes noch benutzt …": {
+  "en": "Checking whether the mod still uses removed things …",
+  "fi": "Tarkistetaan, käyttääkö modi yhä poistettuja …"
+ },
+ "🌐  Ins Berichte-Repo melden …": {
+  "en": "🌐  Report to the reports repo …",
+  "fi": "🌐  Ilmoita raporttirepoon …"
+ },
+ "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben": {
+  "en": "Public on GitHub, with a preview first. The way to Discord stays as it is",
+  "fi": "Julkisesti GitHubissa, ensin esikatselu. Tie Discordiin säilyy ennallaan"
+ },
+ "Ins Berichte-Repo melden": {
+  "en": "Report to the reports repo",
+  "fi": "Ilmoita raporttirepoon"
+ },
+ "🌐 Melden …": {
+  "en": "🌐 Report …",
+  "fi": "🌐 Ilmoita …"
+ },
+ "Genau das wird öffentlich, für jeden im Internet und unter deinem GitHub-Namen:": {
+  "en": "Exactly this becomes public, for everyone on the internet and under your GitHub name:",
+  "fi": "Juuri tämä tulee julkiseksi, kaikille internetissä ja GitHub-nimelläsi:"
+ },
+ "Diesen Code im Browser eingeben:": {
+  "en": "Enter this code in the browser:",
+  "fi": "Syötä tämä koodi selaimessa:"
+ },
+ "Gib nie einen Code ein, den du von jemand anderem bekommen hast. Dieser hier gilt nur für dieses Fenster.": {
+  "en": "Never enter a code someone else gave you. This one is only for this window.",
+  "fi": "Älä koskaan syötä koodia, jonka joku muu antoi sinulle. Tämä koskee vain tätä ikkunaa."
+ },
+ "🌐 Öffentlich melden": {
+  "en": "🌐 Report publicly",
+  "fi": "🌐 Ilmoita julkisesti"
+ },
+ "Dafür fehlt noch: {}.": {
+  "en": "Still missing: {}.",
+  "fi": "Vielä puuttuu: {}."
+ },
+ "⚠ Ein Teil ist noch deutsch. Das Repo ist englisch, „🌐 Felder ins Englische“ übersetzt.": {
+  "en": "⚠ Part of it is still German. The repo is in English; “🌐 Fields to English” translates.",
+  "fi": "⚠ Osa on vielä saksaksi. Repo on englanninkielinen, ”🌐 Kentät englanniksi” kääntää."
+ },
+ "⚠ Dein Benutzername kommt im Text vor. Bitte nachsehen, es kann auch ein gewöhnliches Wort sein.": {
+  "en": "⚠ Your user name appears in the text. Please check, it may also be an ordinary word.",
+  "fi": "⚠ Käyttäjänimesi esiintyy tekstissä. Tarkista, se voi olla myös tavallinen sana."
+ },
+ "⚠ Dieser Fall steht schon im Repo: {}": {
+  "en": "⚠ This case is already in the repo: {}",
+  "fi": "⚠ Tämä tapaus on jo repossa: {}"
+ },
+ "⚠ Das gibt es dort vielleicht schon: Nr. {}, {} ({})": {
+  "en": "⚠ This may already be there: no. {}, {} ({})",
+  "fi": "⚠ Tämä saattaa jo olla siellä: nro {}, {} ({})"
+ },
+ "{} Anhänge gehen nicht von selbst mit. Danach öffnen sich der Bericht und der Ordner mit den Dateien.": {
+  "en": "{} attachments do not go along by themselves. Afterwards the report and the folder with the files open.",
+  "fi": "{} liitettä ei lähde mukaan itsestään. Sen jälkeen raportti ja tiedostokansio avautuvat."
+ },
+ "Angemeldet als {}.": {
+  "en": "Signed in as {}.",
+  "fi": "Kirjautuneena: {}."
+ },
+ "Nicht angemeldet. Das Werkzeug zeigt dir einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie.": {
+  "en": "Not signed in. The tool shows you a code that you enter at GitHub in the browser. It never sees your password.",
+  "fi": "Et ole kirjautunut. Työkalu näyttää koodin, jonka syötät GitHubissa selaimessa. Se ei koskaan näe salasanaasi."
+ },
+ "Abmelden": {
+  "en": "Sign out",
+  "fi": "Kirjaudu ulos"
+ },
+ "Bei GitHub anmelden": {
+  "en": "Sign in to GitHub",
+  "fi": "Kirjaudu GitHubiin"
+ },
+ "Abgemeldet. Der Zugang ist von diesem PC gelöscht. Bei GitHub lässt er sich unter Settings → Applications widerrufen.": {
+  "en": "Signed out. The access is deleted from this PC. At GitHub you can revoke it under Settings → Applications.",
+  "fi": "Kirjauduit ulos. Käyttöoikeus on poistettu tältä tietokoneelta. GitHubissa sen voi perua kohdassa Settings → Applications."
+ },
+ "Hole einen Code …": {
+  "en": "Getting a code …",
+  "fi": "Haetaan koodia …"
+ },
+ "Warte auf die Eingabe im Browser …": {
+  "en": "Waiting for the code to be entered in the browser …",
+  "fi": "Odotetaan koodin syöttämistä selaimessa …"
+ },
+ "Angemeldet. Der Zugang liegt im Anmeldespeicher von Windows.": {
+  "en": "Signed in. The access is kept in the Windows Credential Manager.",
+  "fi": "Kirjauduttu. Käyttöoikeus on Windowsin tunnistetietojen hallinnassa."
+ },
+ "Noch einmal melden": {
+  "en": "Report again",
+  "fi": "Ilmoita uudelleen"
+ },
+ "Dieser Fall steht schon im Repo, oder es ist unklar, ob er angekommen ist.\n\nWirklich noch einen Bericht anlegen?": {
+  "en": "This case is already in the repo, or it is unclear whether it arrived.\n\nReally create another report?",
+  "fi": "Tämä tapaus on jo repossa, tai on epäselvää, saapuiko se.\n\nLuodaanko varmasti toinen raportti?"
+ },
+ "Melde …": {
+  "en": "Reporting …",
+  "fi": "Ilmoitetaan …"
+ },
+ "Gemeldet als Nr. {}. Der Link steht im Fall.": {
+  "en": "Reported as no. {}. The link is in the case.",
+  "fi": "Ilmoitettu numerolla {}. Linkki on tapauksessa."
+ },
+ "Gemeldet als Nr. {}. Der Link steht im Fall. Zieh die Dateien aus dem Ordner im Browser in einen Kommentar. Spielstände und Logs vorher über {} schicken, das nimmt Spielernamen heraus.": {
+  "en": "Reported as no. {}. The link is in the case. Drag the files from the folder into a comment in the browser. Send saves and logs through {} first, it takes out player names.",
+  "fi": "Ilmoitettu numerolla {}. Linkki on tapauksessa. Vedä tiedostot kansiosta kommenttiin selaimessa. Käytä tallennukset ja lokit ensin sivun {} kautta, se poistaa pelaajien nimet."
+ },
+ "Bitte zuerst einen Fall öffnen oder beschreiben.": {
+  "en": "Please open or describe a case first.",
+  "fi": "Avaa tai kuvaile ensin tapaus."
+ },
+ "Anmeldung abgebrochen.": {
+  "en": "Sign-in cancelled.",
+  "fi": "Kirjautuminen peruttu."
+ },
+ "GitHub ist nicht zu erreichen. Gibt es gerade eine Verbindung ins Internet?": {
+  "en": "GitHub cannot be reached. Is there an internet connection right now?",
+  "fi": "GitHubiin ei saada yhteyttä. Onko internetyhteys käytössä?"
+ },
+ "GitHub hat nicht geantwortet. Vielleicht ist es trotzdem angekommen, bitte zuerst im Repo nachsehen.": {
+  "en": "GitHub did not answer. It may have arrived anyway; please check the repo first.",
+  "fi": "GitHub ei vastannut. Se saattoi silti saapua, tarkista ensin repo."
+ },
+ "Für diese GitHub-App ist das Anmelden mit einem Code nicht eingeschaltet („Enable Device Flow“). Das kann nur Spock ändern.": {
+  "en": "Signing in with a code is not enabled for this GitHub App (“Enable Device Flow”). Only Spock can change that.",
+  "fi": "Koodilla kirjautuminen ei ole käytössä tässä GitHub-sovelluksessa (”Enable Device Flow”). Vain Spock voi muuttaa sen."
+ },
+ "GitHub kennt diese App nicht. Stimmt die Client ID noch?": {
+  "en": "GitHub does not know this app. Is the client ID still right?",
+  "fi": "GitHub ei tunne tätä sovellusta. Onko Client ID yhä oikein?"
+ },
+ "Der Code ist abgelaufen. Bitte noch einmal anmelden.": {
+  "en": "The code has expired. Please sign in again.",
+  "fi": "Koodi on vanhentunut. Kirjaudu uudelleen."
+ },
+ "Die Anmeldung wurde im Browser abgelehnt.": {
+  "en": "The sign-in was declined in the browser.",
+  "fi": "Kirjautuminen hylättiin selaimessa."
+ },
+ "Die Anmeldung ist abgelaufen. Bitte noch einmal anmelden.": {
+  "en": "The sign-in has expired. Please sign in again.",
+  "fi": "Kirjautuminen on vanhentunut. Kirjaudu uudelleen."
+ },
+ "GitHub hat keinen Code geschickt. Bitte später noch einmal versuchen.": {
+  "en": "GitHub sent no code. Please try again later.",
+  "fi": "GitHub ei lähettänyt koodia. Yritä myöhemmin uudelleen."
+ },
+ "GitHub hat die Anmeldung nicht angenommen. Bitte noch einmal versuchen.": {
+  "en": "GitHub did not accept the sign-in. Please try again.",
+  "fi": "GitHub ei hyväksynyt kirjautumista. Yritä uudelleen."
+ },
+ "GitHub hat die Anmeldung nicht bestätigt. Bitte noch einmal versuchen.": {
+  "en": "GitHub did not confirm the sign-in. Please try again.",
+  "fi": "GitHub ei vahvistanut kirjautumista. Yritä uudelleen."
+ },
+ "Der Anmeldespeicher von Windows hat den Zugang nicht angenommen. Er gilt nur, bis du das Werkzeug schließt.": {
+  "en": "The Windows Credential Manager did not accept the access. It is only valid until you close the tool.",
+  "fi": "Windowsin tunnistetietojen hallinta ei hyväksynyt käyttöoikeutta. Se on voimassa vain, kunnes suljet työkalun."
+ },
+ "Bitte zuerst bei GitHub anmelden.": {
+  "en": "Please sign in to GitHub first.",
+  "fi": "Kirjaudu ensin GitHubiin."
+ },
+ "GitHub erlaubt das nicht. Entweder hat die GitHub-App nicht das Recht „Issues: Read and write“, oder es waren gerade zu viele Anfragen.": {
+  "en": "GitHub does not allow this. Either the GitHub App lacks the permission “Issues: Read and write”, or there were too many requests just now.",
+  "fi": "GitHub ei salli tätä. Joko GitHub-sovellukselta puuttuu oikeus ”Issues: Read and write”, tai pyyntöjä oli juuri liikaa."
+ },
+ "GitHub findet das Berichte-Repo mit dieser Anmeldung nicht. Ist die GitHub-App dort installiert? Das kann nur Spock einrichten.": {
+  "en": "GitHub cannot find the reports repo with this sign-in. Is the GitHub App installed there? Only Spock can set that up.",
+  "fi": "GitHub ei löydä raporttirepoa tällä kirjautumisella. Onko GitHub-sovellus asennettu sinne? Vain Spock voi tehdä sen."
+ },
+ "Im Berichte-Repo sind Berichte gerade abgeschaltet.": {
+  "en": "Reports are currently switched off in the reports repo.",
+  "fi": "Raportit ovat juuri nyt pois käytöstä raporttirepossa."
+ },
+ "GitHub hat den Bericht nicht angenommen, vielleicht ist er zu lang.": {
+  "en": "GitHub did not accept the report, maybe it is too long.",
+  "fi": "GitHub ei hyväksynyt raporttia, ehkä se on liian pitkä."
+ },
+ "GitHub antwortet mit einem Fehler ({}). Bitte später noch einmal versuchen.": {
+  "en": "GitHub answers with an error ({}). Please try again later.",
+  "fi": "GitHub vastaa virheellä ({}). Yritä myöhemmin uudelleen."
+ },
+ "GitHub hat keine Nummer genannt. Bitte im Repo nachsehen, ob der Bericht da ist.": {
+  "en": "GitHub gave no number. Please check in the repo whether the report is there.",
+  "fi": "GitHub ei antanut numeroa. Tarkista reposta, onko raportti siellä."
+ },
+ "beide geändert": {
+  "en": "both changed",
+  "fi": "molemmat muuttuneet"
+ },
+ "🌐 Meinen ins Repo geben …": {
+  "en": "🌐 Send mine to the repo …",
+  "fi": "🌐 Lähetä omani repoon …"
+ },
+ "Status ins Repo geben": {
+  "en": "Send status to the repo",
+  "fi": "Lähetä tila repoon"
+ },
+ "Achtung: Seit dem letzten Abgleich haben sich beide Seiten geändert.": {
+  "en": "Note: both sides have changed since the last comparison.",
+  "fi": "Huomaa: molemmat puolet ovat muuttuneet edellisen vertailun jälkeen."
+ },
+ "Im Bericht Nr. {} steht jetzt „{}“. Öffentlich und unter deinem Namen {} kommt dieser Kommentar dazu:": {
+  "en": "Report no. {} now says “{}”. This comment is added publicly under your name {}:",
+  "fi": "Raportissa nro {} lukee nyt ”{}”. Tämä kommentti lisätään julkisesti nimelläsi {}:"
+ },
+ "Das Repo stellt den Status danach selbst um. Abschicken?": {
+  "en": "The repo then changes the status itself. Send?",
+  "fi": "Repo vaihtaa tilan sitten itse. Lähetetäänkö?"
+ },
+ "Schicke den Status …": {
+  "en": "Sending the status …",
+  "fi": "Lähetetään tilaa …"
+ },
+ "Abgeschickt. Die Seite zeigt es in ein paar Minuten: {}": {
+  "en": "Sent. The page will show it in a few minutes: {}",
+  "fi": "Lähetetty. Sivu näyttää sen muutaman minuutin kuluttua: {}"
  }
 }

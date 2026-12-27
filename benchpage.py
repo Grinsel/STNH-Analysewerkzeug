@@ -12,6 +12,7 @@ import bench
 import benchcases as bc
 import benchreport as br
 import places
+import rulelab
 import report as rp
 from lang import num, tr
 from tips import tip
@@ -26,8 +27,14 @@ SKEWED = br.SKEWED
 ASIDE = "Läufe mit alter Bewertung fehlen hier. „Neu bewerten“ holt sie dazu."
 FINISHED, DATED = "fertig", "alte Bewertung"
 OWN, FOREIGN = "eigener", "eingelesen"
+NOW, EARLIER = "wie heute", "frühere"            # hat die KI dieselbe Frage bekommen wie heute?
 ALL = "alle"
 KINDS = {"k": "erfunden", "m": "echt", "a": "Analyse"}
+
+
+def i_public(case: str) -> bool:
+    """Gehört der Fall zum Benchmark? Eigene haben lange Nummern (rulelab.number)."""
+    return len(case) <= 4
 
 
 def lasting(secs: float) -> str:
@@ -38,7 +45,7 @@ class Window(tk.Toplevel):
     MODELS = (("use", "Dabei", 60, False), ("name", "Modell", 280, True), ("size", "Größe", 90, False), ("quant", "Quantisierung", 110, False), ("note", "Hinweis", 330, True))
     RUNS = (("model", "Modell", 200, True), ("size", "Größe", 70, False), ("found", "Fehler gefunden", 125, False), ("alarms", "Falsche Alarme", 120, False), ("others", "Anderer Grund", 110, False), ("unclear", "Nicht entscheidbar", 130, False), ("quotes", "Zitat falsch", 95, False),
             ("right", "Analysen richtig", 160, False), ("secs", "Minuten", 75, False), ("tps", "Token/s", 70, False), ("gpu", "Im Grafikspeicher", 130, False), ("card", "Grafikkarte", 220, True),
-            ("mod", "Mod-Version", 95, False), ("state", "Stand", 80, False), ("when", "Datum", 130, False), ("from", "Herkunft", 95, False))
+            ("mod", "Mod-Version", 95, False), ("state", "Stand", 80, False), ("asked", "Frage", 100, False), ("when", "Datum", 130, False), ("from", "Herkunft", 95, False))
     BOTH = (("case", "Fall", 270, True), ("kind", "Art", 90, False), ("yes", "Gelöst von", 330, True), ("no", "Nicht gelöst von", 330, True))
     TASKS = (("case", "Fall", 270, True), ("round", "Durchgang", 85, False), ("kind", "Art", 90, False), ("want", "Lösung", 130, False), ("got", "Ergebnis", 250, True), ("secs", "Dauer", 70, False))
 
@@ -68,9 +75,11 @@ class Window(tk.Toplevel):
         self.btn_go.pack(side="left", padx=6)
         self.btn_stop = ttk.Button(row, text="⏹ Nach dieser Aufgabe anhalten", command=self.halt, state="disabled")
         self.btn_stop.pack(side="left")
+        self.btn_rules = tip(ttk.Button(row, text="📐 Regeln messen …", command=lambda: rulelab.show(self)), "Woran scheitert die lokale KI bei deinen gelösten Fällen, und hilft eine neue Regel?")
+        self.btn_rules.pack(side="left", padx=6)
         self.var_about, self.var_state = tk.StringVar(self), tk.StringVar(self)
         app._wrapped(ttk.Label(f, textvariable=self.var_about, style="Muted.TLabel")).pack(fill="x", pady=(2, 4))
-        self.models = app._tree(f, self.MODELS)
+        self.models = app._tree(f, self.MODELS, name="bench-models")
         self.models.configure(height=4, selectmode="browse")
         self.models.master.pack_configure(expand=False, fill="x")
         self.models.bind("<ButtonRelease-1>", self._toggle)
@@ -97,7 +106,7 @@ class Window(tk.Toplevel):
         self.btn_again = tip(ttk.Button(find, text="↻ Neu bewerten", command=self.judge_again, state="disabled"),
                              "Bewertet gespeicherte Antworten nach den heutigen Regeln, ohne KI. Urteile von Hand bleiben.")
         self.btn_again.pack(side="right")
-        self.tree = app._tree(top, self.RUNS)
+        self.tree = app._tree(top, self.RUNS, name="bench-runs", picks=("model", "size", "card", "state", "asked", "from"), count=True)
         self.tree.configure(height=5)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_run())
         self.var_sum = tk.StringVar(self)
@@ -125,7 +134,7 @@ class Window(tk.Toplevel):
             t.configure(width=20)
             t.master.grid(row=0, column=n, sticky="nsew", padx=(0, 6) if n == 0 else 0)
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
-        self.tasks = app._tree(low, self.TASKS)
+        self.tasks = app._tree(low, self.TASKS, name="bench-tasks", picks=("kind", "want", "got"))
         self.tasks.configure(height=6, selectmode="browse")
         self.tasks.bind("<<TreeviewSelect>>", lambda e: self.show_task())
         self.protocol("WM_DELETE_WINDOW", self.close)
@@ -159,7 +168,7 @@ class Window(tk.Toplevel):
         self.btn_start.configure(state="disabled" if busy or not self.chosen_models() else "normal")
         self.btn_go.configure(state="normal" if not busy and any(self.own(r) and not r.d["done"] for r in self.selected()) else "disabled")
         self.btn_stop.configure(state="normal" if e and not e.halt else "disabled")
-        self.btn_save.configure(state="normal" if (r := self.one()) and self.own(r) and r.d["done"] else "disabled")
+        self.btn_save.configure(state="normal" if (r := self.one()) and self.own(r) and r.d["done"] and not r.d.get("private") else "disabled")
         self.btn_again.configure(state="normal" if not busy and any(self.own(r) and r.dated for r in self.runs.values()) else "disabled")
         self.after(300, self._look)
 
@@ -170,7 +179,7 @@ class Window(tk.Toplevel):
         self.canvas = tk.Canvas(page, height=int(110 * app.scale), highlightthickness=0, borderwidth=0)
         self.canvas.pack(fill="x", pady=(0, 6))
         self.canvas.bind("<Configure>", lambda e: self.paint())
-        self.both = app._tree(page, self.BOTH)
+        self.both = app._tree(page, self.BOTH, name="bench-both", picks=("kind",))
         self.both.configure(height=6, selectmode="browse")
         self._bars: list[tuple[str, float, str, float, str]] = []
 
@@ -290,8 +299,24 @@ class Window(tk.Toplevel):
         there = [c for c in cases if bc.valid(c, mod)]
         gone = [c.id for c in cases if c not in there]
         about, batch = self._about(mod.version if mod else ""), time.strftime("%Y%m%d-%H%M%S")
-        runs = [bench.Run.new(self.folder, m, self.infos.get(m, {}), size, there, gone, batch, **about) for m in models]      # alle gleich anlegen: Nach einem Absturz ist klar, was noch fehlt
+        runs = [bench.Run.new(self.folder, m, self.infos.get(m, {}), size, there, gone, batch, question=bench.question(), **about) for m in models]      # alle gleich anlegen: Nach einem Absturz ist klar, was noch fehlt
         self._launch(runs)
+
+    def start_rules(self, model: str, own: dict[str, dict], draft: str, source: list[str], size: str) -> bool:
+        """Dieselben Fälle zweimal, mit den Regeln von heute und mit dem Entwurf (rulelab.py). own: eigene Fälle, sie bleiben in diesen beiden Läufen und kommen in keinen Bericht."""
+        if not model or not self._free():
+            return False
+        now = bench.bugsearch.RULES_FILE.read_text(encoding="utf-8")
+        mine = {i: bc.Case(i, d) for i, d in own.items()}
+
+        def ready(mod):
+            there = [c for c in self.cases.values() if c.analysis and i_public(c.id) and bc.valid(c, mod)] + list(mine.values())
+            self.cases |= mine
+            about, batch = self._about(mod.version), time.strftime("%Y%m%d-%H%M%S")
+            self._launch([bench.Run.new(self.folder, model, self.infos.get(model, {}), size, there, [], batch, question=bench.question(), private=own,
+                                        rules={"name": name, "pair": batch, "text": text, "from": source}, **about) for name, text in ((rulelab.NOW, now), (rulelab.DRAFT, draft))])
+        self._with_mod("Benchmark: Sehe nach, welche Fälle es in dieser Mod-Version noch gibt …", ready)
+        return True
 
     def _launch(self, runs: list[bench.Run]):
         app = self.app
@@ -351,6 +376,9 @@ class Window(tk.Toplevel):
     def ended(self, text: str):
         self.refresh()
         self.var_state.set("\n".join(tr(x) for x in text.splitlines()))
+        if (lab := getattr(self, "_rulelab", None)) and lab.winfo_exists():
+            lab.show_pair()
+            lab.look()
         self.bar.configure(value=0)
 
     # ---------- Ergebnisse ----------
@@ -373,14 +401,24 @@ class Window(tk.Toplevel):
             self._others = br.others([self.folder / "eingelesen", self.app.app_dir / "benchmarks" / "berichte"], [])
         known, size = {br.key(r) for r in mine}, (ALL, *bc.SIZES)[self.cmb_show.current()]
         self.runs = {r.d["id"]: r for r in mine + [r for r in self._others if br.key(r) not in known] if size in (ALL, r.d["size"])}
+        for r in mine:                                       # eigene Fälle aus einem Vergleich von Regeln, die Aufgabe steht im Lauf
+            if isinstance(r.d.get("private"), dict):
+                self.cases |= {i: bc.Case(i, d) for i, d in r.d["private"].items() if i not in self.cases and isinstance(d, dict)}
         self.tree.delete(*self.tree.get_children())
+        asked = bench.question()
         for i, r in self.runs.items():
             d, z = r.d, bench.summary(r)
             self.tree.insert("", "end", iid=i, tags=() if d["done"] else ("open",), values=(
-                d["model"]["name"], tr(d["size"]), tr(f"{z['found']} von {z['faults']}"), tr(f"{z['alarms']} von {z['fine']}"), z["others"], tr(f"{z['claimed']} von {z['unclear']}") if z["unclear"] else "–", z["quotes"],
+                self.named(r), tr(d["size"]), tr(f"{z['found']} von {z['faults']}"), tr(f"{z['alarms']} von {z['fine']}"), z["others"], tr(f"{z['claimed']} von {z['unclear']}") if z["unclear"] else "–", z["quotes"],
                 (tr(f"{z['right']} von {z['analyses']}") + (f" (+{z['partly']} {tr('teilweise')})" if z["partly"] else "")) if z["analyses"] else "–",
-                num(z["secs"] / 60), f"{z['tps']:.0f}" if z["tps"] else "", f"{d['gpu']:.0f} %" if d.get("gpu") is not None else "", self.card(d), d["mod"], tr(self.state_of(r)), d["when"], tr(OWN if self.own(r) else FOREIGN)))
+                num(z["secs"] / 60), f"{z['tps']:.0f}" if z["tps"] else "", f"{d['gpu']:.0f} %" if d.get("gpu") is not None else "", self.card(d), d["mod"], tr(self.state_of(r)), tr(NOW if d.get("question") == asked else EARLIER), d["when"], tr(OWN if self.own(r) else FOREIGN)))
         self.tree.selection_set([i for i in chosen if i in self.runs])
+
+    @staticmethod
+    def named(r: bench.Run) -> str:
+        """Modell, bei einem Vergleich von Regeln auch, mit welchen."""
+        rules = r.d.get("rules")
+        return r.d["model"]["name"] + (f" · {tr(rules['name'])}" if isinstance(rules, dict) and rules.get("name") else "")
 
     @staticmethod
     def card(d: dict) -> str:
@@ -467,8 +505,8 @@ class Window(tk.Toplevel):
     @staticmethod
     def name_of(r: bench.Run, runs: list[bench.Run]) -> str:
         """Modell, bei Gleichheit mit Datum dahinter."""
-        name = r.d["model"]["name"]
-        return name if sum(x.d["model"]["name"] == name for x in runs) == 1 else f"{name} ({r.d['when'][5:]})"
+        name = Window.named(r)
+        return name if sum(Window.named(x) == name for x in runs) == 1 else f"{name} ({r.d['when'][5:]})"
 
     def compare(self):
         runs = [r for r in (self.selected() if len(self.selected()) > 1 else self.runs.values()) if r.d["tasks"]]
@@ -486,6 +524,8 @@ class Window(tk.Toplevel):
             text = [f"Verglichen werden {len(runs)} Läufe an den {len(same)} Fällen, die alle in derselben Fassung haben." + (" Alles andere zählt hier nicht mit." if most > len(same) else "")]
             if len({(r.d["options"].get("num_ctx"), r.d["options"].get("temperature"), r.d["options"].get("local_tools")) for r in runs}) > 1:
                 text.append("Achtung: Kontext, Temperatur oder das Nachsehen waren nicht überall gleich eingestellt.")
+            if len({r.d.get("question") or "" for r in runs}) > 1:
+                text.append("Achtung: Nicht alle Läufe haben der KI dieselbe Frage gestellt, siehe Spalte „Frage“.")
             if any(c[0] == "m" for c in same):
                 text.append(SKEWED)
             if aside:

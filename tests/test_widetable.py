@@ -114,6 +114,51 @@ class InTheTool(AppCase):
         self.settle(w, t)
         self.assertEqual(int(t.column("name", "width")), 123)
 
+    def line(self, t, col="name"):
+        """(x, y) einer Trennlinie, wo Tk sie zu fassen bekommt"""
+        y = next(y for y in range(40) if t.identify_region(20, y) == "heading") + 3
+        x = next(x for x in range(5, t.winfo_width()) if t.identify_region(x, y) == "separator" and t.table.column_at(x) == col)
+        return x, y
+
+    def test_double_click_on_the_line_fits_the_column(self):
+        w, t = self.make(900, ("a" * 60, 1, "kurz"), name="probe")
+        t.column("name", width=80)
+        w.update()
+        x, y = self.line(t)
+        self.assertEqual(t.wide._double(SimpleNamespace(x=x, y=y)), "break")
+        self.settle(w, t)
+        self.assertEqual(int(t.column("name", "width")), t.wide.needs()["name"])
+        self.assertIsNone(t.wide._double(SimpleNamespace(x=20, y=y + 40)))      # auf einer Zeile gehört der Doppelklick der Seite
+        _, again = self.make(900, ("a", 1, "kurz"), name="probe")
+        self.assertEqual(again.wide.own, {"name": t.wide.own["name"]})          # gemerkt, je Tabelle
+        _, other = self.make(900, ("a", 1, "kurz"), name="andere")
+        self.assertEqual(other.wide.own, {})
+        t.wide.reset()
+        self.assertEqual((t.wide.own, self.app.cfg["tables"]), ({}, {}))
+
+    def test_line_is_easy_to_grab(self):
+        w, t = self.make(900, ("a", 1, "kurz"))
+        x, y = self.line(t)
+        self.assertEqual(t.identify_region(x - 5, y), "heading")
+        self.assertEqual(t.wide.edge(x - 5, y), x)
+        self.assertIsNone(t.wide.edge(20, y))
+        self.assertIsNone(t.wide.edge(x, y + 60))
+
+    def test_heading_stands_above_its_cells(self):
+        a = self.app
+        for t in (a.tree, a.bug_tree, a.cases_page.tree, a.audit_page.tree, a.log_page.tree, a.deps_page.tree, a.news_page.tree):
+            for c in t.table.cols:
+                self.assertEqual(str(t.heading(c, "anchor")), str(t.column(c, "anchor")), (str(t), c))
+        side = {c: str(a.cases_page.tree.column(c, "anchor")) for c in a.cases_page.tree["columns"]}
+        self.assertEqual({c for c, s in side.items() if s == "center"}, {"status", "kind", "day", "link", "where", "repo", "who"})
+
+    def test_menu_of_a_heading(self):
+        _, t = self.make(900, ("a", 1, "kurz"))
+        m = t.table.head_menu("name")
+        self.assertEqual([m.entrycget(i, "label") for i in range(3)], ["Breite anpassen", "Alle Breiten anpassen", "Breiten zurücksetzen"])
+        m.invoke(1)
+        self.assertEqual(set(t.wide.own), {"name", "n", "why"})
+
     def test_typing_still_looks_in_the_main_column(self):
         _, t = self.make(700, ("zebra", 1, "x"), ("apfel", 2, "z"))
         self.assertEqual(t.table.main, "name")

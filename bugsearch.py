@@ -812,12 +812,12 @@ def _with_places(parts: list[str], blocks: list[tuple[int, str, str, str]], hits
 RULES_FILE = Path(__file__).resolve().parent / "regeln.md"
 
 
-def load_rules(text_issue: bool = True) -> str:
+def load_rules(text_issue: bool = True, text: str | None = None) -> str:
     """Regeldatei (Stellaris-Fakten, Übersetzungsregeln) ohne Kommentarzeilen.
     text_issue=False: Abschnitte „## Nur bei Textfehlern …“ und „## Übersetzungsregeln …“ weglassen, sonst sucht die
-    KI auch bei Mechanikfehlern nach fehlenden Namen."""
+    KI auch bei Mechanikfehlern nach fehlenden Namen. text: stattdessen dieser Wortlaut, zum Messen (rulelab.py)."""
     try:
-        lines = RULES_FILE.read_text(encoding="utf-8").splitlines()
+        lines = (RULES_FILE.read_text(encoding="utf-8") if text is None else text).splitlines()
     except OSError:
         return ""
     kept, skip = [], False
@@ -1064,8 +1064,8 @@ braucht. Eine fehlende Event-ID ist kein Mangel. error.log und game.log gibt es 
 
 
 def build_bug_prompt(description: str, context: str, with_tools: bool, images: list[str] = (), task: str = "",
-                     complex_topic: bool = False, look: bool = False, part: bool = False) -> str:
-    """part: nur ein Schritt eines großen Falls (stages.py), ohne Kurzfassung und Discord-Text.
+                     complex_topic: bool = False, look: bool = False, part: bool = False, rules: str | None = None) -> str:
+    """rules: andere Regeln als in regeln.md. part: nur ein Schritt eines großen Falls (stages.py), ohne Kurzfassung und Discord-Text.
     look: Die lokale KI darf selbst nachsehen (localtools)."""
     text_issue = chain.is_text_issue(description, task, context)
     tools = ("\nDu darfst die Mod-Dateien im aktuellen Ordner und die Vanilla-Dateien mit Read/Grep/Glob "
@@ -1081,7 +1081,7 @@ def build_bug_prompt(description: str, context: str, with_tools: bool, images: l
     weak = "" if with_tools or look or text_issue or chain.has_script_evidence(context) else WEAK_EVIDENCE
     text = f"""Du bist Experte für Stellaris-Modding (Paradox-Skript: modifiers, static_modifiers, scripted_effects,
 triggers, Lokalisierung) und analysierst einen Fehler in der Mod "Star Trek New Horizons" (STNH).
-{load_rules(text_issue)}
+{load_rules(text_issue, rules)}
 
 Fehlerbeschreibung des Testers (deutsch, evtl. diktiert):
 \"\"\"{description.strip()}\"\"\"

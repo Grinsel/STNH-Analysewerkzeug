@@ -11,6 +11,8 @@ import re
 import subprocess
 import sys
 
+import guard
+
 QUERY = "*[System[(EventID=41) and Provider[@Name='Microsoft-Windows-Kernel-Power'] and TimeCreated[@SystemTime>='{}']]]"
 # Namen aus der Liste von Microsoft (Bug Check Code Reference), nur die häufigsten
 NAMES = {0x0A: "IRQL_NOT_LESS_OR_EQUAL", 0x1A: "MEMORY_MANAGEMENT", 0x1E: "KMODE_EXCEPTION_NOT_HANDLED", 0x3B: "SYSTEM_SERVICE_EXCEPTION", 0x50: "PAGE_FAULT_IN_NONPAGED_AREA",
@@ -24,7 +26,7 @@ def events(since: float) -> str:
         return ""
     at = datetime.datetime.fromtimestamp(since, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     try:
-        got = subprocess.run(["wevtutil", "qe", "System", "/q:" + QUERY.format(at), "/c:5", "/f:xml"], capture_output=True, timeout=8,
+        got = subprocess.run([guard.system("wevtutil.exe"), "qe", "System", "/q:" + QUERY.format(at), "/c:5", "/f:xml"], capture_output=True, timeout=8,
                              creationflags=subprocess.CREATE_NO_WINDOW)
         return got.stdout.decode("utf-8", "replace") if got.returncode == 0 else ""
     except (OSError, subprocess.SubprocessError, ValueError):

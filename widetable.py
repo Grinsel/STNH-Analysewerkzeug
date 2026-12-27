@@ -5,7 +5,8 @@ Spalten, die sich der Fensterbreite anpassen, schrumpfen von selbst: Es gäbe ni
   letzte Spalte      so breit, wie ihr längster Text braucht
   Spalten davor      höchstens ihre vorgesehene Breite, sonst schöbe ein langer Titel alles andere aus dem Bild
   freier Platz       zuerst für Spalten, deren Text noch nicht ganz zu sehen ist
-Eine von Hand gezogene Spalte behält ihre Breite.
+Eine von Hand gezogene Spalte behält ihre Breite, auch nach einem Neustart. Doppelklick auf die Trennlinie macht sie so breit wie ihren Inhalt.
+Gemerkt wird je Tabelle (tree.name) in der Einstellung „tables“, in Pixeln bei Vergrößerung 1.
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ from tkinter import ttk
 
 ROWS = 4000                                      # so viele Zeilen werden höchstens gemessen, sonst stockt es bei sehr langen Listen
 TILT = 60                                        # Pixel je Raste zur Seite, bei Vergrößerung 1
+NEAR = 6                                         # Pixel neben der Trennlinie, in denen sie schon zu greifen ist, bei Vergrößerung 1
 WIDEST = 6000                                    # Pixel; Tk rechnet mit breiteren Fenstern nicht mehr richtig
 
 
@@ -32,6 +34,22 @@ def share(room: int, wanted: list[tuple[int, int, int]]) -> list[int]:
         for n, (_, _, w) in enumerate(wanted):
             out[n] += free * w // total
     return out
+
+
+def prefs(tree) -> dict:
+    """Was zu dieser Tabelle gespeichert ist."""
+    every = tree._root().cfg.get("tables") if hasattr(tree._root(), "cfg") else None
+    mine = every.get(getattr(tree, "name", "")) if isinstance(every, dict) else None
+    return dict(mine) if isinstance(mine, dict) else {}
+
+
+def keep(tree, **fields):
+    """Angaben zu dieser Tabelle speichern. Leere fallen weg."""
+    app = tree._root()
+    if hasattr(app, "cfg") and getattr(tree, "name", ""):
+        every = app.cfg.get("tables")
+        mine = {k: v for k, v in (prefs(tree) | fields).items() if v}
+        app.set_option("tables", {k: v for k, v in ((every if isinstance(every, dict) else {}) | {tree.name: mine}).items() if v})
 
 
 def pixels(delta: int, scale: float = 1.0) -> int:
@@ -53,11 +71,12 @@ def tilt(app, scale: float = 1.0):
 
 class Wide:
     def __init__(self, tree: ttk.Treeview, scale: float = 1.0):
-        self.tree, self.pad, self.step = tree, int(18 * scale), 20
+        self.tree, self.pad, self.step, self.scale = tree, int(18 * scale), 20, scale
         self.cols = (["#0"] if "tree" in str(tree.cget("show")) else []) + list(tree["columns"])
         self.plan = {c: int(tree.column(c, "width")) for c in self.cols}
         self.weight = {c: self.plan[c] if tree.tk.getboolean(tree.column(c, "stretch")) else 0 for c in self.cols}
-        self.own: dict[str, int] = {}                        # von Hand gezogen
+        got = prefs(tree).get("width")                       # von Hand gezogen
+        self.own: dict[str, int] = {c: min(WIDEST, max(20, round(w * scale))) for c, w in (got if isinstance(got, dict) else {}).items() if c in self.cols and isinstance(w, (int, float))}
         self._job, self._pressed, self._room = None, None, 0
         for c in self.cols:
             tree.column(c, stretch=False, minwidth=int(40 * scale))      # sonst rechnet Tk dagegen
@@ -68,7 +87,7 @@ class Wide:
         tag = f"Wide{id(self)}"                              # eigene Marke: So kommen sich die Klicks der Seite und diese nicht in die Quere
         tree.bindtags((tag, *tree.bindtags()))
         for seq, fn in (("<Configure>", lambda e: e.width != self._room and self.later()), ("<<TreeviewOpen>>", lambda e: self.later()),
-                        ("<ButtonPress-1>", self._press), ("<ButtonRelease-1>", self._release)):
+                        ("<ButtonPress-1>", self._press), ("<ButtonRelease-1>", self._release), ("<Double-ButtonPress-1>", self._double), ("<Motion>", self._over)):
             tree.bind_class(tag, seq, fn)
         tree.wide = self
 
@@ -107,7 +126,8 @@ class Wide:
         head = tkfont.Font(tree, font=style.lookup("Treeview.Heading", "font") or "TkHeadingFont")
         texts: dict[str, set[str]] = {c: set() for c in self.cols}
         data = [c for c in self.cols if c != "#0"]
-        out = {c: head.measure(tree.heading(c, "text")) + self.pad for c in self.cols}
+        arrow = round(16 * self.scale)                       # Platz für das ▾
+        out = {c: head.measure(tree.heading(c, "text")) + self.pad + arrow * (c in tree.table.picks) for c in self.cols}
         for row, deep in self._rows():
             for c, v in zip(data, tree.item(row, "values") or ()):
                 texts[c].add(str(v))
@@ -128,25 +148,77 @@ class Wide:
         if room <= 1:                                        # noch nicht zu sehen, <Configure> kommt noch
             return
         self._room, room = room, room - 4                    # Rand der Tabelle
-        need = self.needs()
-        widths = share(room, [(w, w, 0) if (w := self.own.get(c)) else (self.plan[c], need[c], self.weight[c]) for c in self.cols])
-        for c, w in zip(self.cols, widths):
+        need, cols = self.needs(), tree.table.shown_cols()   # ausgeblendete brauchen keinen Platz
+        widths = share(room, [(w, w, 0) if (w := self.own.get(c)) else (self.plan[c], need[c], self.weight[c]) for c in cols])
+        for c, w in zip(cols, widths):
             if int(tree.column(c, "width")) != w:
                 tree.column(c, width=w)
+                for dots in getattr(tree, "dots", ()):
+                    dots.later()
         if (sum(widths) > room) != bool(self.bar.winfo_manager()):
             if self.bar.winfo_manager():
                 self.bar.pack_forget()
                 tree.xview_moveto(0)
             else:
-                self.bar.pack(side="bottom", fill="x", before=tree.master.pack_slaves()[0])
+                under = tree.table.lbl                       # die Zeile mit der Anzahl bleibt ganz unten
+                self.bar.pack(side="bottom", fill="x", **({"after": under} if under else {"before": tree.master.pack_slaves()[0]}))
 
     # ---------- Von Hand ziehen ----------
+    def edge(self, x: int, y: int) -> int | None:
+        """Wo Tk hier in der Nähe eine Trennlinie zu greifen bekommt. Tk selbst lässt nur vier Pixel, bei starker Vergrößerung ist das zu wenig."""
+        region = self.tree.identify_region(x, y)
+        if region == "separator":
+            return x
+        if region == "heading":
+            for d in range(1, round(NEAR * self.scale) + 1):
+                for near in (x - d, x + d):
+                    if self.tree.identify_region(near, y) == "separator":
+                        return near
+        return None
+
+    def _over(self, e):
+        """Doppelpfeil am Mauszeiger, sobald man ziehen kann."""
+        x = self.edge(e.x, e.y)
+        if x is None or x == e.x:
+            return None                                      # den Rest macht Tk
+        self.tree.tk.call("ttk::treeview::Motion", self.tree._w, x, e.y)
+        return "break"
+
     def _press(self, e):
-        self._pressed = {c: int(self.tree.column(c, "width")) for c in self.cols} if self.tree.identify_region(e.x, e.y) == "separator" else None
+        x = self.edge(e.x, e.y)
+        self._pressed = None if x is None else {c: int(self.tree.column(c, "width")) for c in self.cols}
+        if x is None or x == e.x:
+            return None
+        self.tree.tk.call("ttk::treeview::Press", self.tree._w, x, e.y)
+        return "break"
 
     def _release(self, _e):
         before, self._pressed = self._pressed, None
         moved = next((c for c in self.cols if before and int(self.tree.column(c, "width")) != before[c]), "")
         if moved:
             self.own[moved] = int(self.tree.column(moved, "width"))
-            self.later()
+            self._keep()
+
+    def _double(self, e):
+        """Doppelklick auf die Trennlinie. Auf einer Zeile bleibt alles beim Alten."""
+        x = self.edge(e.x, e.y)
+        if x is None:
+            return None
+        self._pressed = None
+        n = int(self.tree.identify_column(x)[1:] or 0)
+        self.fit("#0" if n == 0 else self.tree.column(f"#{n}", "id"))
+        return "break"
+
+    def _keep(self):
+        keep(self.tree, width={c: round(w / self.scale) for c, w in self.own.items()})
+        self.later()
+
+    def fit(self, *cols: str):
+        """So breit, wie der längste Text braucht. Ohne Angabe alle Spalten."""
+        need = self.needs()
+        self.own |= {c: need[c] for c in cols or self.cols}
+        self._keep()
+
+    def reset(self):
+        self.own.clear()
+        self._keep()

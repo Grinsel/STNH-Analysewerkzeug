@@ -18,8 +18,11 @@ import bugsearch
 import casefiles
 import cases as cs
 import chain
+import devtalk
 import digest
+import fieldgrid
 import gamecrash
+import guard
 import hardware
 import kinds
 import locate
@@ -27,11 +30,14 @@ import modnews
 import places
 import logs
 import osinfo
+import pullcase
 
 import report as rp
 import stepkeys
 import tags
+import tellrepo
 import testmod as tm
+import vanilla
 import versions as vs
 import winhelp
 from lang import tr
@@ -51,6 +57,11 @@ class ReportPage(stepkeys.StepKeys):
               ("map", "Karte"), ("what_where", "Was / Wo"), ("recent_action", "Letzte Aktion"),
               ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem"), ("store", "Stellaris von"),
               ("game_mode", "Gespielt im"), ("gpu", "Grafikkarte"), ("ram", "Arbeitsspeicher")]
+    # Aufteilung: Block -> (Feld, Spalten von dreien)
+    BLOCKS = (("Fall", (("title", 3), ("title_en", 3), ("kind", 1), ("tags", 2))),
+              ("Wo und wann", (("what_where", 2), ("area", 1), ("recent_action", 2), ("recent_event", 1))),
+              ("Partie", (("empire", 1), ("year", 1), ("map", 1), ("mod_version", 1), ("game_version", 1), ("save_start_version", 1))),
+              ("Rechner", (("system", 1), ("store", 1), ("game_mode", 1), ("gpu", 2), ("ram", 1))))
     COMBOS = ("mod_version", "save_start_version", "area", "map", "system", "store", "gpu")
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
     HINTS = {
@@ -98,63 +109,52 @@ class ReportPage(stepkeys.StepKeys):
         pan.add(right, weight=1)
 
         # --- Kopfdaten
-        grid = ttk.Frame(left)
-        grid.pack(fill="x")
-        layout = [["title"], ["title_en"], ["mod_version", "game_version", "save_start_version"], ["empire", "year", "map"],
-                  ["what_where", "area"], ["recent_action", "recent_event"], ["system", "store", "game_mode"], ["gpu", "ram"]]
-        top = ttk.Frame(left)
-        top.pack(fill="x", before=grid, pady=(0, 2))
-        ttk.Label(top, text="Art des Fehlers:").pack(side="left", padx=(0, 4))
+        sheet = self.sheet = fieldgrid.Sheet(left, app.scale)
+        sheet.pack(fill="x")
         self.kind = ""                                  # Schlüssel aus kinds.NAMES, gehört zum Fall
         self.unfolded = False
         self._kind_boxes: list[ttk.Combobox] = []
-        self.kind_box(top).pack(side="left")
-        self.btn_fold = ttk.Button(top, command=self._fold)
-        line = ttk.Frame(left)
-        line.pack(fill="x", before=grid, pady=(0, 2))
-        ttk.Label(line, text="Tags:").pack(side="left", padx=(0, 4))
-        tip(ttk.Button(line, text="🏷 Ändern …", style="Small.TButton", command=self.pick_tags), "Welche Tags der Beitrag im Forum bekommt").pack(side="right")
-        self.lbl_tags = app._wrapped(ttk.Label(line, text="–"))
-        self.lbl_tags.pack(side="left", fill="x", expand=True)
-        self._cells: list[tuple[ttk.Frame, list[tuple[str, list]]]] = []       # Zeile -> (Feld, [(Baustein, Lage)])
         self._shown: set[str] = set()
         self.combos: dict[str, ttk.Combobox] = {}
         self.entries: dict[str, ttk.Entry] = {}
         labels = dict(self.FIELDS)
-        for r, row in enumerate(layout):
-            fr = ttk.Frame(grid)
-            fr.grid(row=r, column=0, sticky="ew", pady=2)
-            self._cells.append((fr, []))
-            if "gpu" in row:
-                self.hw_box(fr).pack(side="left", padx=(0, 8))
-            for key in row:
-                ttk.Label(fr, text=labels[key] + ":").pack(side="left", padx=(0, 4))
-                self._cells[-1][1].append((key, []))
+        for name, keys in self.BLOCKS:
+            head = sheet.block(name)
+            if name == "Fall":
+                self.btn_fold = ttk.Button(head, style="Small.TButton", command=self._fold)
+            for key, span in keys:
+                if key == "kind":
+                    self.kind_box(sheet.cell(key, "Art des Fehlers", span).body).pack(fill="x")
+                    continue
+                if key == "tags":
+                    line = sheet.cell(key, "Tags", span, least=round(150 * app.scale)).body
+                    tip(ttk.Button(line, text="🏷 Ändern …", style="Small.TButton", command=self.pick_tags), "Welche Tags der Beitrag im Forum bekommt").pack(side="right", padx=(6, 0))
+                    self.lbl_tags = app._wrapped(ttk.Label(line, text="–"))
+                    self.lbl_tags.pack(side="left", fill="x", expand=True)
+                    continue
+                cell = sheet.cell(key, labels[key], span)
+                if key == "gpu":
+                    self.hw_box(cell.head).pack(side="right")
+                fr = cell.body
                 keep = ("map",) if app.edition == locate.PUBLIC else ("save_start_version", "map")
                 v = app.var_title if key == "title" else tk.StringVar(value=app.cfg.get(f"rep_{key}", "") if key in keep else "")      # der Titel steht auch in der Fehlersuche
                 self.vars[key] = v
                 self.auto[key] = v.get()
                 if key == "game_mode":
-                    self.mode_box(fr).pack(side="left", padx=(0, 10))
+                    self.mode_box(fr).pack(fill="x")
                     v.trace_add("write", lambda *_: self._mode_shown())
                     continue
                 if key in self.COMBOS:
-                    w = ttk.Combobox(fr, textvariable=v, width=22)
+                    w = ttk.Combobox(fr, textvariable=v, width=12)
                     self.combos[key] = w
                     w.bind("<<ComboboxSelected>>", lambda e, k=key: self._chosen(k))
                 else:
-                    w = ttk.Entry(fr, textvariable=v, width=14 if len(row) > 1 else 60)
+                    w = ttk.Entry(fr, textvariable=v, width=12)
                 self.entries[key] = w
-                w.pack(side="left", fill="x", expand=True, padx=(0, 10))
+                w.pack(fill="x")
                 v.trace_add("write", lambda *_: self.preview())
                 if key in self.HINTS:
                     self._placeholder(w, v, self.HINTS[key])
-        for fr, cells in self._cells:                   # Lage merken: je Feld seine Beschriftung und das Feld, bei der Grafikkarte auch der Haken
-            parts = [(w, w.pack_info()) for w in fr.pack_slaves()]
-            extra = len(parts) - 2 * len(cells)
-            for n, (_, mine) in enumerate(cells):
-                mine += parts[(extra + 2 * n if n else 0):extra + 2 * n + 2]
-        grid.columnconfigure(0, weight=1)
         self.lbl_title = ttk.Label(left, style="Muted.TLabel")
         self.lbl_title.pack(anchor="w")
 
@@ -294,6 +294,8 @@ class ReportPage(stepkeys.StepKeys):
         self.tip_status = tip(self.cmb_status, "")._tip
         self.cmb_status.pack(side="left", padx=4)
         self.cmb_status.bind("<<ComboboxSelected>>", lambda e: self.set_status(cs.STATUS[self.cmb_status.current()]))
+        app.btns_talk.append(tip(ttk.Button(cs_row, text=devtalk.button(0), command=app.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten"))
+        app.btns_talk[-1].pack(side="left", padx=(4, 0))
         ttk.Label(cs_row, text="Link zum Beitrag:").pack(side="left", padx=(8, 0))
         self.var_link = tk.StringVar()
         ent = ttk.Entry(cs_row, textvariable=self.var_link)
@@ -307,6 +309,7 @@ class ReportPage(stepkeys.StepKeys):
         self.txt_prev.master.pack(fill="both", expand=True)
         tip(ttk.Button(right, text="📦  Paket-Ordner erstellen und öffnen", style="Accent.TButton", command=self.package),
             "Der Ordner enthält den Text und alle Anhänge").pack(fill="x", pady=(6, 0))
+        tip(ttk.Button(right, text="🌐  Ins Berichte-Repo melden …", command=lambda: tellrepo.show(app)), "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben").pack(fill="x", pady=(4, 0))
         app._wrapped(ttk.Label(right, style="Muted.TLabel",
                   text="Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → "
                        "Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → "
@@ -337,7 +340,8 @@ class ReportPage(stepkeys.StepKeys):
             self.preview()
             self.app.save_case()
             return self.tags
-        return tags.Picker(self.app, self.chosen_tags(), [], changed, "Tags für diesen Beitrag", self.tag_proposal())
+        return tags.Picker(self.app, self.chosen_tags(), [], changed, "Tags für diesen Beitrag", self.tag_proposal(),
+                           done=lambda: self.tags is None and self.chosen_tags() and changed(None, self.chosen_tags()))
 
     @property
     def LAST(self) -> str:
@@ -361,7 +365,7 @@ class ReportPage(stepkeys.StepKeys):
 
     def _show_cells(self, fresh: bool = False):
         """Nur die nötigen Felder zeigen. fresh=False: höchstens etwas dazu, damit beim Tippen nichts verschwindet."""
-        every = {k for _, cells in self._cells for k, _ in cells}
+        every = set(self.vars)
         want = kinds.shown(self.kind, set(self.typed()), every, self.unfolded)
         want |= set() if fresh else self._shown
         for box in self._kind_boxes:
@@ -369,23 +373,14 @@ class ReportPage(stepkeys.StepKeys):
             box.set(tr(kinds.NAMES[self.kind]))
         hidden = len(every - want)
         self.btn_fold.configure(text=f"▸ Weitere Felder ({hidden})" if hidden else "▾ Weniger Felder")
-        flow.free(self.btn_fold.master)
         if self.kind and (hidden or self.unfolded):
-            self.btn_fold.pack(side="left", padx=8)
+            self.btn_fold.pack(side="right")
         else:
             self.btn_fold.pack_forget()
         if want == self._shown:
             return
         self._shown = want
-        for fr, cells in self._cells:
-            flow.free(fr)
-            for w in fr.pack_slaves():
-                w.pack_forget()
-            mine = [parts for key, parts in cells if key in want]
-            for parts in mine:
-                for w, info in parts:
-                    w.pack(**info)
-            fr.grid() if mine else fr.grid_remove()
+        self.sheet.show(want | {"kind", "tags"})
 
     # ---------- Grafikkarte und Arbeitsspeicher ----------
     def hw_box(self, parent) -> ttk.Checkbutton:
@@ -451,6 +446,13 @@ class ReportPage(stepkeys.StepKeys):
         return self.vars["game_mode"].get() == "multi"
 
     # ---------- Hilfen ----------
+    def edit_title(self):
+        """Eingabe in den Titel, alles markiert: Tippen ersetzt ihn, die Pfeiltasten ändern ihn."""
+        e = self.entries["title"]
+        e.focus_set()
+        e.selection_range(0, "end")
+        e.icursor("end")
+
     @staticmethod
     def _placeholder(w, var: tk.StringVar, text: str):
         """Grauer Hinweistext im leeren Feld – verschwindet beim Hineinklicken, wird nie Teil des Werts."""
@@ -1081,8 +1083,12 @@ class ReportPage(stepkeys.StepKeys):
         needs = set(kinds.NEEDS[self.kind])
         if not self.kind and self._text_issue():
             needs.discard("save")                       # ein falscher Text steht in der Mod, dafür braucht niemand den Spielstand
+        about = cs.case_names({"desc": self.app.txt_desc.get("1.0", "end"), "terms": self.app.var_terms.get(), "bugreport": {"vars": {k: v.get() for k, v in self.vars.items()}}})
+        there = self.app.repo.like(set(about), self.link) if self.status in cs.UNSENT else None      # vor dem Melden: Kennt das Berichte-Repo es schon?
         light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger", self.var_hw.get(), needs,
                                    self.crash_need() == "must" and not gamecrash.attached(self.files) and not self.var_no_crash.get())
+        if there:
+            notes, light = [*notes, f"Das Berichte-Repo kennt dazu schon Nr. {there['no']}: {there['title'][:80]} ({pullcase.REPO}/issues/{there['no']})"], "gelb" if light == "grün" else light
         head, colour = {"rot": ("● Noch nicht melden", "bad"), "gelb": ("● Kann raus, besser wäre mehr", "warn"),
                         "grün": ("● Vollständig, kann gemeldet werden", "ok")}[light]
         self.lbl_light.configure(text=head, foreground=p[colour])
@@ -1384,7 +1390,7 @@ class TestmodPage:
         # --- Dateien
         ttk.Label(left, text="Geänderte Dateien", style="Head.TLabel").pack(anchor="w")
         self.tree = app._tree(left, [("rel", "Datei", 330, True), ("state", "Status", 150, False),
-                                     ("test", "Test", 150, False), ("note", "Notiz", 200, True)])
+                                     ("test", "Test", 150, False), ("note", "Notiz", 200, True)], name="changes")
         self.tree.configure(height=2)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_diff())
         b = ttk.Frame(left)
@@ -1619,7 +1625,8 @@ class TestmodPage:
     def open_file(self):
         rel = self._selected()
         if rel:
-            self._open(self.tm.root / rel)
+            p = self.tm.place(self.tm.root, rel)
+            self._open(p if guard.is_text(p) else p.parent)      # ein Programm würde sonst starten, dann lieber der Ordner
 
     def show_diff(self):
         rel = self._selected()
@@ -1992,6 +1999,12 @@ class NewsPage:
         self.var_sum = tk.StringVar(value="Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht "
                                           "offen sein. Es zählen Versionen, die Fork schon geholt hat.")
         app._wrapped(ttk.Label(page, textvariable=self.var_sum, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
+        row = ttk.Frame(page)
+        row.pack(fill="x", pady=(0, 6))
+        tip(ttk.Button(row, text="🪐 Stellaris-Fassungen vergleichen …", command=lambda: vanilla.show(app)), "Was hat sich im Grundspiel geändert, und betrifft es die Mod?").pack(side="left")
+        self.lbl_game = app._wrapped(ttk.Label(row))
+        self.lbl_game.pack(side="left", fill="x", expand=True, padx=8)
+        app.after_idle(self.remind)
         pan = ttk.PanedWindow(page, orient="horizontal")
         pan.pack(fill="both", expand=True)
         left, right = ttk.Frame(pan, padding=(0, 0, 8, 0)), ttk.Frame(pan, padding=(8, 0, 0, 0))
@@ -1999,11 +2012,18 @@ class NewsPage:
         pan.add(right, weight=2)
         self.tree = app._tree(left, [("kind", "Art", 70, False), ("name", "Name", 280, True),
                                      ("state", "Änderung", 110, False), ("file", "Datei", 280, True),
-                                     ("hint", "Betrifft", 260, True)])
+                                     ("hint", "Betrifft", 260, True)], name="versions", picks=("kind", "state", "hint"), count=True)
+        self.tree.table.total = lambda: len(self.changes)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         ttk.Label(right, text="Unterschied (- alt, + neu)", style="Head.TLabel").pack(anchor="w")
         self.txt = app._textbox(right)
         self.txt.master.pack(fill="both", expand=True)
+
+    def remind(self):
+        """Eine Zeile, solange die installierte Fassung von Stellaris nicht gesichert ist: Nach dem nächsten Update wäre ihr Stand weg."""
+        missing = vanilla.Stands(self.app.app_dir / "grundspiel").missing(self.app._paths()[1])
+        self.lbl_game.configure(text=f"⚠ Stellaris {missing} ist noch nicht gesichert. Nach dem nächsten Update lässt es sich nicht mehr vergleichen." if missing else "")
+        return missing
 
     def forget(self):
         """Vergleich gehört zu einem anderen Mod-Ordner."""

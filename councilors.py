@@ -14,7 +14,7 @@ from pathlib import Path
 import sweepbase
 from civics import (GEBAEUDE, MODIFIKATOR, ONLY_AI, SEAT_TOOLTIPS, SEATS, buildings_of, check_name, closed, collect, head, modifier_key, modifiers, named_buildings, shown_modifiers, tail, tooltips, vanilla_texts,
                     wrong_building)
-from sweepbase import TEXT, Finding, Item, check_text, said, variables
+from sweepbase import TEXT, Finding, Item, acting, check_text, said, variables
 
 NAME, ENGLISH = "Ratsposten", "Council position"
 KINDS = (TEXT, MODIFIKATOR, GEBAEUDE)
@@ -38,13 +38,17 @@ def build(ix, index, game_root: Path) -> World:
     for rel, lines in ix.lines.items():
         if not rel.endswith(".txt") or rel.startswith(SEATS):
             continue
-        for line in lines:
+        asked: dict[int, list[str]] = {}
+        for no, line in enumerate(lines, 1):
             if "councilor_" in line:
                 code = line.split("#", 1)[0]
                 rulers.update(RULER.findall(code))
-                for seat in ASKED.findall(code) if not rel.startswith(ONLY_AI) else ():
-                    if seat in every and rel not in used.setdefault(seat, []):
-                        used[seat].append(rel)
+                if hit := [x for x in ASKED.findall(code) if x in every] if not rel.startswith(ONLY_AI) else []:
+                    asked[no] = hit
+        for no in sorted(acting(lines, set(asked))) if asked else ():
+            for seat in asked[no]:
+                if rel not in used.setdefault(seat, []):
+                    used[seat].append(rel)
     w = World({k: s for k, s in every.items() if k in rulers or not closed(s.body)}, index.entries, ix.lines, variables(ix.lines), rulers=rulers, used=used)
     w.skipped = len(every) - len(w.items)
     w.buildings, w.vanilla = buildings_of(ix.lines), vanilla_texts(Path(game_root), SEATS, "councilor_")

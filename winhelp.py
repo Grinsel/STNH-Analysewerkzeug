@@ -14,6 +14,7 @@ Auf anderen Systemen geben alle einfach „geht nicht“ zurück.
 """
 from __future__ import annotations
 
+import os
 import re
 import struct
 import subprocess
@@ -21,6 +22,8 @@ import sys
 import threading
 import time
 from pathlib import Path
+
+import guard
 
 CF_HDROP = 15
 GMEM_MOVEABLE = 0x0002
@@ -83,6 +86,8 @@ def recycle(paths: list[Path]) -> bool:
         return False
     if not paths:
         return True
+    if any(p.is_symlink() or p.is_junction() for p in paths):       # zeigt woandershin, dort hat das Werkzeug nichts zu löschen
+        return False
     import ctypes
     from ctypes import wintypes as w
 
@@ -111,11 +116,10 @@ def clipboard_image(target: Path) -> bool:
     if sys.platform != "win32":
         return False
     target.parent.mkdir(exist_ok=True)
-    name = str(target).replace("'", "''")
     ps = ("Add-Type -AssemblyName System.Windows.Forms; Add-Type -AssemblyName System.Drawing; "
           "$i=[System.Windows.Forms.Clipboard]::GetImage(); "
-          f"if($i){{$i.Save('{name}',[System.Drawing.Imaging.ImageFormat]::Png); 'OK'}} else {{'LEER'}}")
-    out = subprocess.run(["powershell", "-NoProfile", "-STA", "-Command", ps], capture_output=True, text=True, timeout=20,
+          "if($i){$i.Save($env:ARGUS_TARGET,[System.Drawing.Imaging.ImageFormat]::Png); 'OK'} else {'LEER'}")      # der Pfad ist nie Teil des Befehls
+    out = subprocess.run([guard.system("powershell.exe"), "-NoProfile", "-STA", "-Command", ps], capture_output=True, text=True, timeout=20, env=os.environ | {"ARGUS_TARGET": str(target)},
                          creationflags=subprocess.CREATE_NO_WINDOW).stdout
     return "OK" in out and target.is_file()
 

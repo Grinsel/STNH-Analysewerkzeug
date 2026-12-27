@@ -18,7 +18,7 @@ LINK = "https://discord.com/channels/1/2/3"
 class Suggesting(unittest.TestCase):
     def test_only_from_what_is_in_the_case(self):
         ask = lambda *a, **k: tags.suggest(list(tags.DEFAULT), *a, **k)
-        for got, want in ((ask(), ["Bug", "To be Categorized"]), (ask("crash"), ["Bug", "Crash"]), (ask("text", ["events/a.txt"]), ["Bug", "Localization (Text)", "Event"]), (ask(event="STH_x.1"), ["Bug", "Event"]),
+        for got, want in ((ask(), ["Bug"]), (ask("crash"), ["Bug", "Crash"]), (ask("text", ["events/a.txt"]), ["Bug", "Localization (Text)", "Event"]), (ask(event="STH_x.1"), ["Bug", "Event"]),
                           (ask(files=["interface/a.gui"]), ["Bug", "UI (Interface)"]), (ask(files=["common/pop_jobs/a.txt"]), ["Bug", "Economy"]), (ask(files=["common\\solar_system_initializers\\a.txt"]), ["Bug", "Generation (Map)"]),
                           (ask(files=["gfx/models/a.mesh"]), ["Bug", "3D (Models)"]), (ask(files=["gfx/interface/icons/a.dds"]), ["Bug", "2D (Icons)"]), (ask(what="localisation/german/x.yml"), ["Bug", "Localization (Text)"])):
             self.assertEqual(got, want)
@@ -28,8 +28,8 @@ class Suggesting(unittest.TestCase):
     def test_files_named_in_the_report(self):
         ask = lambda *a, **k: tags.suggest(list(tags.DEFAULT), *a, **k)[1:]
         for what, want in (("events/a.txt, line 3", "Event"), ("map/setup_scenarios/a.txt", "Generation (Map)"), ("siehe common\\buildings\\a.txt.", "Economy"), ("interface/a.gui, line 9", "UI (Interface)"),
-                           ("gfx/interface/icons/a.dds", "2D (Icons)"), ("gfx/models/a.mesh", "3D (Models)"), ("Borg-Ende", "To be Categorized"), ("mein_events/a.txt", "To be Categorized")):
-            self.assertEqual((ask(what=what), ask(cause=what)), ([want], [want]), what)
+                           ("gfx/interface/icons/a.dds", "2D (Icons)"), ("gfx/models/a.mesh", "3D (Models)"), ("Borg-Ende", ""), ("mein_events/a.txt", "")):
+            self.assertEqual((ask(what=what), ask(cause=what)), ([want] * bool(want),) * 2, what)
         self.assertEqual(ask(what="map/a.txt", cause="In events/b.txt, line 4 fehlt der Aufruf."), ["Generation (Map)", "Event"])
         full = ask(what="map/a.txt", cause="localisation/german/a.yml, events/b.txt, interface/c.gui, common/buildings/d.txt")
         self.assertEqual((full[0], len(full)), ("Generation (Map)", 3))                       # „Was / Wo“ fällt nie der Ursache zum Opfer
@@ -104,7 +104,7 @@ class InTheTool(AppCase):
         i = self.case()
         r.var_link.set(LINK)
         r.link_entered()
-        self.assertEqual((self.saved(i)["tags"], r.status), (["Bug", "To be Categorized"], "gemeldet"))
+        self.assertEqual((self.saved(i)["tags"], r.status), (["Bug"], "gemeldet"))
         old = self.case()
         r.set_status("gemeldet")                             # ein älterer Fall ohne Tags bleibt, wie er ist
         r.var_link.set(LINK)
@@ -135,6 +135,42 @@ class InTheTool(AppCase):
         self.assertEqual((self.saved(ids[2])["tags"], page.tree.selection()), (["Crash"], tuple(i for i in page.tree.get_children() if i in ids)))
         page.var_search.set("event")
         self.assertEqual(page.tree.get_children(), (ids[0],))
+
+    def test_done_takes_what_is_ticked(self):
+        app, r = self.app, self.app.report_page
+        i = self.case()
+        r.set_kind("text")
+        w = r.pick_tags()
+        w.destroy()                                          # wie Esc und das X
+        self.assertNotIn("tags", self.saved(i))              # nur geschlossen
+        r.pick_tags().finish()
+        self.assertEqual(self.saved(i)["tags"], ["Bug", "Localization (Text)"])
+        page = app.cases_page
+        page.fill()
+        self.assertEqual(page.tree.set(i, "tags"), "Bug, Localization (Text)")
+
+    def test_every_marked_case_gets_its_own_proposal(self):
+        app, r, page = self.app, self.app.report_page, self.app.cases_page
+        ids = []
+        for kind, chosen in (("crash", None), ("text", None), ("text", ["Economy"]), ("event", None)):
+            app.new_case()
+            app.txt_desc.insert("1.0", kind)
+            r.set_kind(kind)
+            r.tags = chosen
+            app.save_case()
+            ids.append(app.case_id())
+        app.refresh_cases()
+        page.fill()
+        page.tree.selection_set(ids[:3])
+        page.pick_tags().finish()                            # bei mehreren ändert „Fertig“ allein nichts
+        self.assertEqual(["tags" in self.saved(i) for i in ids], [False, False, True, False])
+        w = page.pick_tags()
+        [b for x in w.winfo_children()[0].winfo_children() for b in x.winfo_children() if "Vorschlag" in str(b.cget("text"))][0].invoke()
+        self.assertEqual([self.saved(i).get("tags") for i in ids], [["Bug", "Crash"], ["Bug", "Localization (Text)"], ["Economy"], None])
+        page.tree.selection_set(ids[3])                      # einer allein, zugleich der offene
+        page.pick_tags().finish()
+        app.save_case()
+        self.assertEqual(self.saved(ids[3])["tags"], ["Bug", "Event"])
 
     def test_list_in_the_settings(self):
         app = self.app

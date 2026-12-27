@@ -1,4 +1,5 @@
 """Tabellen sortieren und anspringen (tables.py), Suche in Texten (textfind.py). Start: python -m unittest discover tests"""
+import json
 import sys
 import time
 import tkinter as tk
@@ -11,7 +12,9 @@ from tkinter import ttk
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import audit  # noqa: E402
+import look  # noqa: E402
 import similar  # noqa: E402
+import tablefilter  # noqa: E402
 import tables  # noqa: E402
 import textfind  # noqa: E402
 from appcase import AppCase  # noqa: E402
@@ -307,6 +310,269 @@ class InTheTool(AppCase):
         t.tag_add("sel", "1.8", "1.11")
         bar = textfind.open_bar(self.app, t)
         self.assertEqual((bar.var.get(), bar.lbl.cget("text")), ("foo", "2 von 2"))
+
+
+class Filters(AppCase):
+    ROWS = (("alt", "Bug"), ("neu", "Event"), ("mitte", "Event"), ("ohne", ""))
+
+    def tree(self):
+        top = tk.Toplevel(self.app)
+        t = self.app._tree(top, (("name", "Titel", 200, True), ("kind", "Art", 100, False)), picks=("kind",))
+        self.refill(t)
+        return t
+
+    def refill(self, t):
+        t.delete(*t.get_children())
+        for i, r in enumerate(self.ROWS):
+            t.insert("", "end", iid=str(i), values=r)
+        self.app.update()
+
+    def names(self, t):
+        return [t.set(i, "name") for i in t.get_children()]
+
+    def test_one_of_a_column_and_all_columns_together(self):
+        row = {"a": ["x", "y"], "b": []}.get
+        for want, fits in (({}, True), ({"a": {"y"}}, True), ({"a": {"z"}}, False), ({"a": {"x"}, "b": {""}}, True), ({"a": {"x"}, "b": {"q"}}, False), ({"a": set()}, False)):
+            self.assertEqual(tablefilter.fits(row, want), fits, want)
+
+    def test_filter_stays_when_the_list_is_filled_again(self):
+        t = self.tree()
+        t.table.click("name")
+        self.assertEqual(t.table.counts("kind"), {"Bug": 1, "Event": 2, "": 1})
+        t.selection_set("0", "1")
+        t.table.pick("kind", {"Event"})
+        self.assertEqual((self.names(t), t.selection()), (["mitte", "neu"], ("1",)))            # Ausgeblendetes ist nicht mehr markiert
+        self.refill(t)
+        self.assertEqual(self.names(t), ["mitte", "neu"])
+        t.table.mark_all()
+        self.assertEqual(set(t.selection()), {"1", "2"})
+        self.assertEqual(t.table.rows(), ["0", "1", "2", "3"])
+        self.assertTrue(t.table.bar.winfo_manager())
+        t.table.pick("kind", set())
+        self.assertEqual(self.names(t), [])
+        self.assertIn("Kein Eintrag", " ".join(str(w.cget("text")) for w in t.table.bar.line.winfo_children()))
+        self.refill(t)                                       # auch eine ganz ausgeblendete Liste lässt sich neu füllen
+        t.table.clear()
+        self.assertEqual((self.names(t), t.table.bar.winfo_manager()), (["alt", "mitte", "neu", "ohne"], ""))
+
+    def test_window_with_ticks(self):
+        t = self.tree()
+        w = t.table.open_filter("kind")
+        self.assertEqual(list(w.boxes), ["Bug", "Event", ""])
+        w.every(False)
+        w.boxes["Event"].set(True)
+        w.changed()
+        self.assertEqual((self.names(t), t.table.filters), (["neu", "mitte"], {"kind": {"Event"}}))
+        w.every(True)
+        self.assertEqual(t.table.filters, {})                # alles angekreuzt ist kein Filter
+        w.destroy()
+
+    def test_arrow_is_not_the_name(self):
+        t = self.tree()
+        t.master.master.geometry("500x200")
+        self.app.update()
+        t.wide.layout()
+        self.app.update()
+        y = next(y for y in range(40) if t.identify_region(20, y) == "heading") + 3
+        right = next(x for x in range(300, 0, -1) if t.table.column_at(x) == "kind" and t.identify_region(x, y) == "heading") if t.table.column_at(300) == "kind" else int(t.column("name", "width")) + int(t.column("kind", "width")) - 8
+        self.assertEqual((t.table.on_arrow(right, y), t.table.on_arrow(20, y)), ("kind", ""))
+        self.assertIn("▾ Filtern …", [t.table.head_menu("kind").entrycget(0, "label")])
+        self.assertEqual(t.table.menu().index("end"), 1)     # beide Spalten, auch ohne Maus
+
+    def test_every_list_that_should(self):
+        a = self.app
+        for t, cols in ((a.cases_page.tree, 10), (a.tree, 3), (a.bug_tree, 1), (a.text_page.tree, 1), (a.news_page.tree, 3)):
+            self.assertEqual(len(t.table.picks), cols)
+            for c in t.table.picks:
+                self.assertTrue(str(t.heading(c, "image")))
+        self.assertEqual(a.deps_page.tree.table.picks, ())
+
+
+class LikeExcel(AppCase):
+    def tree(self, **kw):
+        t = self.app._tree(tk.Toplevel(self.app), (("name", "Titel", 200, True), ("kind", "Art", 100, False), ("n", "Texte", 60, False)), name="probe", **kw)
+        for i, r in enumerate((("=1+1", "Bug", -5), ("b\nc", "Event", 2), ("c", "Event", 3), ("d", "Bug", 4))):
+            t.insert("", "end", iid=str(i), values=r)
+        self.app.update()
+        return t
+
+    def test_no_cell_becomes_a_formula(self):
+        self.assertEqual([tables.cell(x) for x in ("=1+1", "+x", "-x", "@x", "  =x", "-5,3", "+3", "a\tb\nc", "–", "")], ["'=1+1", "'+x", "'-x", "'@x", "'=x", "-5,3", "+3", "a b c", "–", ""])
+
+    def test_copied_rows_with_headings(self):
+        t = self.tree()
+        t.table.click("name"), t.table.click("name")
+        t.selection_set("0", "1")
+        self.assertIsNone(t.table.copy_rows())
+        self.assertEqual(self.app.clipboard_get(), "Titel\tArt\tTexte\nb c\tEvent\t2\n'=1+1\tBug\t-5")      # in der Reihenfolge der Anzeige
+        t.table.hide("kind")
+        t.table.copy_rows()
+        self.assertEqual(self.app.clipboard_get().split("\n")[0], "Titel\tTexte")
+        m = tables.new_menu(t)
+        t.table.add_copy(m, "1", "kind")
+        m.invoke(1)
+        self.assertEqual(self.app.clipboard_get(), "Event")
+
+    def test_hidden_columns_are_remembered(self):
+        t = self.tree()
+        t.table.hide("kind", "name")
+        self.assertEqual((t.table.shown_cols(), t.table.hidden), (["name", "n"], ["kind"]))      # die Hauptspalte bleibt
+        again = self.tree()
+        self.assertEqual(again.table.shown_cols(), ["name", "n"])
+        again.master.master.geometry("600x200")
+        self.app.update()
+        again.wide.layout()
+        ticks = again.table.head_menu("n").ticks
+        self.assertEqual([v.get() for v in ticks.vars], [True, False, True])
+        ticks.invoke("end")
+        self.assertEqual((again.table.shown_cols(), self.app.cfg["tables"]), (["name", "kind", "n"], {}))
+
+    def test_columns_change_places(self):
+        t = self.tree()
+        t.master.master.geometry("600x200")
+        self.app.update()
+        t.wide.layout()
+        self.app.update()
+        y = next(y for y in range(40) if t.identify_region(20, y) == "heading") + 3
+        kind = t.table.edges()[1] + 30
+        ev = lambda x: SimpleNamespace(x=x, y=y, state=0)
+        t.table._arrow(ev(kind))
+        self.assertIsNone(t.table._drag(ev(kind + 2)))       # noch ein Klick, er sortiert
+        self.assertIsNone(t.table._drop(ev(kind + 2)))
+        t.table._arrow(ev(kind))
+        self.assertEqual(t.table._drag(ev(10)), "break")
+        self.assertTrue(t.table._mark.winfo_manager())
+        self.assertEqual(t.table._drop(ev(10)), "break")
+        self.assertEqual((t.table.shown_cols(), t.table.keys), (["kind", "name", "n"], []))
+        self.assertEqual(self.tree().table.shown_cols(), ["kind", "name", "n"])               # gemerkt
+        m = t.table.head_menu("kind")
+        by = {m.entrycget(i, "label"): i for i in range(m.index("end") + 1) if m.type(i) != "separator"}
+        self.assertEqual(str(m.entrycget(by["Nach links"], "state")), "disabled")
+        m.invoke(by["Nach rechts"])
+        self.assertEqual((t.table.shown_cols(), self.app.cfg["tables"]), (["name", "kind", "n"], {}))
+        t.table.hide("kind")
+        t.table.move("n", 0)
+        t.table.hide()
+        self.assertEqual(t.table.shown_cols(), ["n", "name", "kind"])                         # die ausgeblendete blieb bei ihrer Nachbarin
+        t.table.standard()
+        self.assertEqual(t.table.shown_cols(), ["name", "kind", "n"])
+
+    def test_new_columns_find_their_place(self):
+        self.assertEqual(tables.beside(["c", "a"], ["new", "a", "b", "c", "d"]), ["new", "c", "d", "a", "b"])
+
+    def test_saved_as_a_file_for_excel(self):
+        t = self.tree(picks=("kind",))
+        t.table.pick("kind", {"Bug"})
+        t.table.move("n", 0)
+        file = self.app.CASES.parent / "x.csv"
+        with unittest.mock.patch.object(tables.filedialog, "asksaveasfilename", return_value=str(file)):
+            t.table.save_csv()
+        self.assertEqual(file.read_bytes().decode("utf-8-sig"), "Texte;Titel;Art\r\n-5;'=1+1;Bug\r\n4;d;Bug\r\n")
+        self.assertTrue(file.read_bytes().startswith(b"\xef\xbb\xbf"))
+
+    def test_filters_under_a_name(self):
+        t = self.tree(picks=("kind",))
+        t.table.pick("kind", {"Bug"})
+        w = tablefilter.Name(t.table)
+        w.var.set("Nur Bugs")
+        w.save()
+        again = self.tree(picks=("kind",))
+        self.assertEqual((again.table.filters, again.table.saved()), ({}, {"Nur Bugs": {"kind": ["Bug"]}}))      # da, aber nicht von selbst an
+        again.table.use_filter("Nur Bugs")
+        self.assertEqual(len(again.get_children()), 2)
+        again.table.clear()
+        for i in ("0", "3"):
+            again.set(i, "kind", "Event")
+        again.table.use_filter("Nur Bugs")                   # den Wert gibt es nicht mehr
+        self.assertEqual((len(again.get_children()), again.table.filters), (4, {}))
+        self.assertIn("Bug", again.table.note)
+        self.assertTrue(again.table.bar.winfo_manager())
+        again.table.save_filter("Anders", "Nur Bugs")
+        self.assertEqual(list(again.table.saved()), ["Anders"])
+        again.table.drop_filter("Anders")
+        self.assertEqual(self.app.cfg["tables"], {})
+
+    def test_every_second_row_has_a_tone(self):
+        t = self.tree(picks=("kind",))
+        even = lambda: [i for i in t.get_children() if t.tag_has("even", i)]
+        self.assertEqual(even(), ["1", "3"])
+        t.table.click("n"), t.table.click("n")
+        self.app.update()
+        self.assertEqual(even(), ["2", "0"])
+        t.table.pick("kind", {"Event"})
+        self.app.update()
+        self.assertEqual(even(), ["1"])                      # auch nach dem Filtern jede zweite
+        t.tag_configure("red", background="#aa0000")
+        t.item("1", tags=("red",))
+        self.app.update()
+        self.assertEqual(even(), [])                         # wer eine eigene Farbe hat, behält sie
+
+    def test_tone_leaves_everything_readable(self):
+        light = lambda c: sum(k * ((x / 12.92) if (x := int(c[i:i + 2], 16) / 255) <= .03928 else ((x + .055) / 1.055) ** 2.4) for k, i in ((.2126, 1), (.7152, 3), (.0722, 5)))
+        def ratio(c, d):
+            a, b = sorted((light(c), light(d)), reverse=True)
+            return (a + .05) / (b + .05)
+        for name, p in look.THEMES.items():
+            for c in ("fg", "muted", "ok", "bad", "warn", "accent"):
+                self.assertGreater(ratio(p[c], tables.tone(p)), .84 * ratio(p[c], p["field"]), (name, c))      # kaum schlechter als auf den anderen Zeilen
+
+    def test_number_of_rows_below(self):
+        t = self.tree(picks=("kind",), count=True)
+        self.assertEqual(t.table.lbl.cget("text"), "4 von 4 sichtbar")
+        t.table.pick("kind", {"Event"})
+        t.selection_set("1")
+        self.app.update()
+        self.assertEqual(t.table.lbl.cget("text"), "1 markiert, 2 von 4 sichtbar")
+
+
+class InMessages(AppCase):
+    def setUp(self):
+        super().setUp()
+        app = self.app
+        app.CASES.mkdir(exist_ok=True)
+        (app.CASES / "_archiv").mkdir()
+        for n, (status, tags_, where) in enumerate((("gemeldet", ["Event"], ""), ("angenommen", ["Bug", "Event"], ""), ("behoben", [], ""), ("gemeldet", ["Bug"], "_archiv"))):
+            (app.CASES / where / f"2026-12-01_10000{n}.json").write_text(json.dumps({"title": f"F{n}", "desc": "x", "status": status, "bugreport": {"tags": tags_}, "dialog": [{"q": "Why?"}] if n == 1 else []}), encoding="utf-8")
+        app.refresh_cases()
+        self.page = app.cases_page
+        self.page.fill()
+
+    def shown(self):
+        return sorted(self.page.tree.set(i, "title")[-2:] for i in self.page.tree.get_children())
+
+    def test_several_values_and_columns(self):
+        page, t = self.page, self.page.tree.table
+        self.assertEqual(t.counts("status"), {"gemeldet": 1, "angenommen": 1, "behoben": 1})   # der im Archiv ist gerade nicht zu sehen
+        t.pick("status", {"angenommen", "behoben"})
+        self.assertEqual((self.shown(), page.cmb.get()), (["F1", "F2"], "mehrere"))
+        self.assertEqual(t.counts("tags"), {"Bug": 1, "Event": 1, "": 1})
+        t.pick("tags", {"Event"})
+        self.assertEqual((self.shown(), page.cmb_tag.get()), (["F1"], "Event"))
+        page.fill()
+        self.assertEqual(self.shown(), ["F1"])
+        page.relabel()
+        page.fill()
+        self.assertEqual(self.shown(), ["F1"])                                                # ein Sprachwechsel wirft nichts weg
+        t.clear()
+        self.assertEqual((self.shown(), page.cmb.current(), page.cmb_tag.current()), (["F0", "F1", "F2"], 0, 0))
+
+    def test_boxes_above_and_columns_agree(self):
+        page, t = self.page, self.page.tree.table
+        page.cmb.current(page.filters.index("offene Rückfrage"))
+        page.fill()
+        self.assertEqual((self.shown(), t.filters), (["F1"], {"title": {"offene Rückfrage"}}))
+        page.cmb.current(page.filters.index("gemeldet"))
+        page.fill()
+        self.assertEqual((self.shown(), t.filters), (["F0"], {"status": {"gemeldet"}}))
+        t.pick("status", {"behoben"})
+        self.assertEqual(page.cmb.get(), "behoben")
+        page.cmb.current(0)
+        page.fill()
+        self.assertEqual(t.filters, {})
+
+    def test_archive_shows_when_asked_for(self):
+        self.page.tree.table.pick("where", {"Archiv"})
+        self.assertEqual(self.shown(), ["F3"])
 
 
 if __name__ == "__main__":

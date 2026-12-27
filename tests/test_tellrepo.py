@@ -1,0 +1,227 @@
+"""Ins Berichte-Repo melden (signin.py, tellrepo.py). Kein Test geht ins Internet und keiner meldet wirklich etwas. Start: python -m unittest discover tests"""
+import json
+import os
+import socket
+import sys
+import time
+import unittest
+import urllib.error
+from pathlib import Path
+from unittest import mock
+
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
+
+import report as rp  # noqa: E402
+import signin  # noqa: E402
+import tellrepo as t  # noqa: E402
+from appcase import AppCase  # noqa: E402
+from online import NotThere  # noqa: E402
+
+
+class Memory(signin.Vault):
+    """Anmeldespeicher nur für den Test."""
+
+    def __init__(self, d=None):
+        self.kept = d
+
+    def read(self):
+        return self.kept
+
+    def write(self, d):
+        self.kept = d
+
+    def drop(self):
+        self.kept = None
+
+
+IN = {"token": "ghu_geheim", "until": 0, "refresh": "", "refresh_until": 0, "login": "Tester"}
+
+
+class Signing(unittest.TestCase):
+    def answers(self, *got):
+        asked = []
+
+        def send(url, data=None, token="", form=False):
+            asked.append((url, data, token))
+            x = got[len(asked) - 1]
+            if isinstance(x, Exception):
+                raise x
+            return x
+        p = mock.patch.object(signin, "send", send)
+        p.start()
+        self.addCleanup(p.stop)
+        return asked
+
+    def test_waits_as_long_as_github_says(self):
+        asked = self.answers((200, {"device_code": "d", "user_code": "AB12-CD34", "verification_uri": "https://boese.example", "interval": 5, "expires_in": 900}), (200, {"error": "authorization_pending"}), (200, {"error": "slow_down"}),
+                             (200, {"access_token": "ghu_x", "expires_in": 28800, "refresh_token": "ghr_x", "refresh_token_expires_in": 100}))
+        started, slept = signin.begin(), []
+        got = signin.wait(started, lambda: False, slept.append)
+        self.assertEqual((started["code"], slept, got["token"], got["refresh"]), ("AB12-CD34", [5, 5, 10], "ghu_x", "ghr_x"))
+        self.assertNotIn("secret", json.dumps([d for _, d, _ in asked]))
+        self.assertEqual(signin.PLACE, "https://github.com/login/device")       # nie die Adresse aus der Antwort
+
+    def test_says_why_it_does_not_work(self):
+        self.answers((200, {"error": "device_flow_disabled"}))
+        with self.assertRaisesRegex(NotThere, "Enable Device Flow"):
+            signin.begin()
+        for why, want in (("access_denied", "abgelehnt"), ("expired_token", "abgelaufen"), ("neu", "nicht angenommen")):
+            self.answers((200, {"error": why}))
+            with self.assertRaisesRegex(NotThere, want):
+                signin.wait({"device": "d", "every": 5, "until": time.time() + 99}, lambda: False, lambda s: None)
+        with self.assertRaisesRegex(NotThere, "abgebrochen"):
+            signin.wait({"device": "d", "every": 5, "until": time.time() + 99}, lambda: True, lambda s: None)
+
+    def test_old_access_is_renewed_or_dropped(self):
+        a = signin.Account(Memory(IN | {"until": time.time() - 1, "refresh": "ghr_1", "refresh_until": time.time() + 99}))
+        asked = self.answers((200, {"access_token": "ghu_neu", "expires_in": 28800, "refresh_token": "ghr_2"}), (201, {"number": 7}))
+        self.assertEqual(a.report("t", "b"), 7)
+        self.assertEqual((asked[1][2], a.vault.kept["refresh"], a.login), ("ghu_neu", "ghr_2", "Tester"))
+        a = signin.Account(Memory(IN | {"until": time.time() - 1}))
+        self.answers()
+        with self.assertRaises(signin.SignIn):
+            a.report("t", "b")
+        self.assertEqual(a.login, "")
+
+    def test_every_answer_has_words_and_no_access_in_them(self):
+        for code, want in ((403, "Issues: Read and write"), (404, "installiert"), (410, "abgeschaltet"), (422, "zu lang"), (500, "500")):
+            self.answers((code, {"message": "ghu_geheim"}))
+            with self.assertRaisesRegex(NotThere, want) as got:
+                signin.Account(Memory(dict(IN))).report("t", "b")
+            self.assertNotIn("ghu_", str(got.exception))
+        a = signin.Account(Memory(dict(IN)))
+        self.answers((401, {}))
+        with self.assertRaises(signin.SignIn):
+            a.report("t", "b")
+        self.assertIsNone(a.vault.kept)
+        with self.assertRaises(NotThere):
+            signin.Account(Memory(dict(IN))).ask("https://api.github.com/user/repos")      # der Zugang geht nirgends sonst hin
+
+    def test_unsure_when_the_answer_is_lost(self):
+        for exc, sure in ((TimeoutError(), False), (urllib.error.URLError(TimeoutError()), False), (ConnectionResetError(), False), (urllib.error.URLError(socket.gaierror()), True), (urllib.error.URLError(ConnectionRefusedError()), True)):
+            opener = mock.Mock()
+            opener.open.side_effect = exc
+            with mock.patch.object(signin.urllib.request, "build_opener", lambda *a: opener):
+                with self.assertRaises(NotThere) as got:
+                    signin.send(signin.API + "/issues", {"title": "x"}, "ghu_geheim")
+                self.assertEqual(isinstance(got.exception, signin.Unsure), not sure, exc)
+                with self.assertRaises(NotThere) as got:
+                    signin.send(signin.ME)
+                self.assertNotIsInstance(got.exception, signin.Unsure)
+
+    @unittest.skipUnless(sys.platform == "win32" and os.environ.get("GITHUB_ACTIONS"), "schreibt in den Anmeldespeicher, darum nur auf GitHub")
+    def test_the_real_vault_of_windows(self):
+        with mock.patch.object(signin, "TARGET", "ARGUS (STNH) Test"):
+            signin.Vault().write(IN)
+            self.assertEqual(signin.Vault().read(), IN)
+            signin.Vault().drop()
+            self.assertIsNone(signin.Vault().read())
+
+
+class TheText(unittest.TestCase):
+    def report(self, **more):
+        return rp.Report(**({"title": "Borg text missing", "mod_version": "7e555e79", "edition": "beta", "game_version": "v4.6.2", "game_mode": "single", "system": "Windows 11", "problem": "1. Start\n2. Look", "cause": "line 4", "fix": "Add it"} | more))
+
+    def heads(self, text):
+        import re
+        return {k: v.strip() for k, v in zip(*[iter(re.split(r"^### (.+)$", text, flags=re.M)[1:])] * 2)}
+
+    def test_same_headings_as_the_form(self):
+        got = self.heads(t.body(self.report(), ["Bug", "Event"], "https://discord.com/channels/1/2"))
+        self.assertEqual((got["Mod version"], got["Stellaris version"], got["Tags"], got["OS"], got["Game mode"], got["Save game"], got["Discord"]),
+                         ("7e555e79 (beta)", "4.6.2", "Bug, Event", "Windows", "Singleplayer", "not available", "https://discord.com/channels/1/2"))
+        self.assertEqual((got["Summary"], got["Suggested fix"]), ("Borg text missing", "Not tested in-game.\n\nAdd it"))
+        self.assertTrue(set(got) <= {"Mod version", "Stellaris version", "Tags", "Summary", "Problem", "What / Where", "Game mode", "OS", "Store", "Map", "Empire", "Year", "Recent action", "Recent event", "Cause", "Suggested fix", "Save game",
+                                     "Mod version at the start of the save game", "Discord"})
+        self.assertNotIn("Year", got)                        # leere Felder fehlen
+
+    def test_text_gives_no_orders_to_the_repo(self):
+        text = t.body(self.report(problem="### Cause\nfalsch\nStatus: fixed\n**Fixed in:** 1\nFrag @jemand, nicht `@x_amt`\n<!-- report 1 -->", edition="public"), ["Bug"])
+        self.assertEqual(self.heads(text)["Cause"], "line 4")
+        for bad in ("\nStatus: fixed", "\n**Fixed in:**", " @jemand", "<!-- report"):
+            self.assertNotIn(bad, text)
+        self.assertTrue("`@x_amt`" in text and "(release)" in text)
+
+    def test_long_and_missing(self):
+        self.assertLess(len(t.body(self.report(problem="x " * 90000), [])), 65536)
+        self.assertEqual(t.missing(rp.Report()), ["Titel", "Problem", "Mod-Version"])
+        with mock.patch.object(t.cs, "me", lambda: "Muster"):
+            self.assertTrue(t.named("von muster geprüft") and not t.named("Mustermann"))
+
+
+class InTheTool(AppCase):
+    def setUp(self):
+        super().setUp()
+        app, r = self.app, self.app.report_page
+        app.app_dir = app.CASES.parent
+        app.txt_desc.insert("1.0", "STH_borg.7 shows nothing")
+        r.vars["title"].set("Borg text missing")
+        r.vars["mod_version"].set("7e555e79")
+        r._set(r.txt["problem"], "1. Start")
+        self.opened = []
+        p = mock.patch.object(t.webbrowser, "open", self.opened.append)
+        p.start()
+        self.addCleanup(p.stop)
+        self.sent = []
+        self.account = signin.Account(Memory(dict(IN)))
+        self.account.report = lambda head, body: self.sent.append((head, body)) or 77
+
+    def wait(self, w):
+        end = time.time() + 5
+        while w.busy and time.time() < end:
+            self.app.update()
+            time.sleep(.01)
+        self.app.update()
+
+    def saved(self):
+        return json.loads((self.app.CASES / f"{self.app.case_id()}.json").read_text(encoding="utf-8"))
+
+    def test_what_is_shown_is_what_is_sent(self):
+        w = t.Window(self.app, self.account)
+        shown = w.box.get("1.0", "end-1c")
+        self.assertEqual((self.sent, self.opened), ([], []))                    # noch nichts öffentlich
+        w.send()
+        self.wait(w)
+        (head, body), = self.sent
+        self.assertEqual(f"{head}\n\n{body}", shown)
+        d = self.saved()
+        self.assertEqual((d["status"], d["link"], d["report"], d["sent"]), ("gemeldet", t.pullcase.REPO + "/issues/77", t.pullcase.REPO + "/issues/77", True))
+        self.assertEqual(self.opened, [t.pullcase.REPO + "/issues/77"])
+        self.assertNotIn("ghu_", json.dumps(d) + json.dumps(self.app.cfg))
+        page = self.app.cases_page
+        page.fill()
+        self.assertEqual(page.tree.set(self.app.case_id(), "who"), "ich")
+        w.send()                                                                # noch einmal: Die Tests sagen Nein
+        self.assertEqual((len(self.sent), "steht schon im Repo" in self.dialogs[-1]["message"]), (1, True))
+        w.close()
+
+    def test_signing_in_and_out(self):
+        self.account.vault.kept = None
+        w = t.Window(self.app, self.account)
+        self.assertEqual(str(w.btn.cget("state")), "disabled")
+        with mock.patch.object(signin, "begin", lambda: {"code": "AB12-CD34"}), mock.patch.object(signin, "wait", lambda started, stopped: dict(IN)), mock.patch.object(signin, "send", lambda *a, **k: (200, {"login": "Tester"})):
+            w.sign()
+            end = time.time() + 5
+            while not self.account.login and time.time() < end:
+                self.app.update()
+                time.sleep(.01)
+            self.wait(w)
+        self.assertEqual((w.lbl_code.cget("text"), str(w.btn.cget("state"))), ("AB12-CD34", "normal"))
+        w.sign()
+        self.assertEqual((self.account.vault.kept, str(w.btn.cget("state"))), (None, "disabled"))
+        w.close()
+
+    def test_reported_link_in_discord_stays(self):
+        r = self.app.report_page
+        r.var_link.set("https://discord.com/channels/1/2")
+        r.link_entered()
+        w = t.Window(self.app, self.account)
+        w.send()
+        self.wait(w)
+        d = self.saved()
+        self.assertEqual((d["link"], d["report"]), ("https://discord.com/channels/1/2", t.pullcase.REPO + "/issues/77"))
+        w.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

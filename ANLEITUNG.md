@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.119.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.132.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -19,7 +19,7 @@ Unter **⚙ Einstellungen → Aussehen** wählst du das **Icon** (Fadenkreuz ode
 - Knopf nur mit Symbol? Maus kurz darauf stehen lassen, dann steht da, was er tut.
 - **Obere Reihe**: links der Ordner der Mod (Maus darauf: ganzer Pfad), rechts lokales Modell, **📊 Benchmarks**, **Stufe**, **✅ Testplan**, **⚙ Einstellungen** und die Versionsnummer.
   Wird es eng, bricht jede Reihe mit Knöpfen um. Es fehlt nie etwas.
-- **⚙ Einstellungen** oben rechts, in jeder Stufe. Links wählst du den Bereich: **Allgemein** (Sprache, Fassung der Mod, Rechtschreibung, Übersicht nach dem Spielen), **Aussehen** (Farbe, Form, Icon, Verknüpfung), **Ordner** (Mod, Stellaris, Logs, Spielstände; ✓ = gefunden), **KI**, **Meldungen** (Archiv, Tags), **Wartung** und **Über ARGUS**.
+- **⚙ Einstellungen** oben rechts, in jeder Stufe. Links wählst du den Bereich: **Allgemein** (Sprache, Fassung der Mod, Rechtschreibung, Übersicht nach dem Spielen), **Aussehen** (Farbe, Form, Icon, Verknüpfung), **Ordner** (Mod, Stellaris, Logs, Spielstände; ✓ = gefunden), **KI**, **Meldungen** (Archiv, Tags), **Wartung** und **Über A.R.G.U.S.**.
   Alles wirkt sofort. Steht ⚠ hinter „Ordner“, wurde einer nicht gefunden. Ein Klick auf den Mod-Ordner oben links öffnet gleich diesen Bereich.
 - **Farbe und Form** (unter ⚙), beides wirkt sofort und lässt sich frei kombinieren. Farben: Hell, Hellgrau, Grau, Schwarz, Dunkelblau, **Sternentag** und **Sternennacht**. Formen: **Klassisch** (wie früher), **Eckig** und **Rund**, die beiden mit Kopfzeile,
   orangem Knopf für das Wichtigste und dem Status in „Meldungen“ als farbigem Schild.
@@ -235,7 +235,8 @@ wieder rückgängig machen und nicht als Lösung melden.
    **Kurzfassung / Frage an die Entwickler**, ein bis drei Sätze: das Ergebnis und was du wissen willst. Nach einer KI-Analyse
    steht dort ein englischer Vorschlag, bitte prüfen und anpassen. Eigenen Text überschreibt das Werkzeug nicht.
    Das Feld steht immer ungekürzt oben im Beitrag.
-   **Art des Fehlers** (freiwillig, ganz oben): Text, Event, Absturz, Balance oder Grafik. Dann stehen nur die nötigen Felder da, **▸ Weitere Felder** zeigt den Rest. Was ausgefüllt ist, bleibt sichtbar.
+   Links stehen die Felder in vier Blöcken: **Fall**, **Wo und wann**, **Partie** und **Rechner**. In einem schmalen Fenster sind es weniger Spalten.
+   **Art des Fehlers** (freiwillig, im Block „Fall“): Text, Event, Absturz, Balance oder Grafik. Dann stehen nur die nötigen Felder da, **▸ Weitere Felder** zeigt den Rest. Was ausgefüllt ist, bleibt sichtbar.
 2. **Kopffelder** auf Deutsch ausfüllen: Titel, Reich, Jahr, Karte (1400+ Map / 1400+ Map with borders / 3K Map),
    Was / Wo, Zuständig, Letzte Aktion, Letztes Event. „Spielstand begonnen mit“ = Mod-Version, mit der die
    Kampagne angefangen wurde (wird aus dem .git-Ordner der Beta gelesen, die letzten 6 Versionen).
@@ -251,8 +252,8 @@ wieder rückgängig machen und nicht als Lösung melden.
    den Haken „Lösung in der Testmod getestet“.
    **Σ Aus dem ganzen Fall …** (neben „Problem“) nimmt alle Runden statt nur die letzte Antwort: lokal oder mit Claude zusammenfassen, in der Vorschau lesen und ändern, ankreuzen, übernehmen.
    Unten steht, was weggelassen wurde. Wo schon etwas steht, ist der Haken aus. Was dort vorher stand, liegt danach im Debug-Protokoll des Falls (`bugreport_vorher.json`).
-   **Tags** (oben im Bugreport): Das Werkzeug schlägt passende aus Fehlerart, Event, „Was / Wo“, Ursache und den gefundenen Dateien vor, ohne KI. Mit **🏷 Ändern …** wählst du selbst, deine Wahl bleibt. Discord erlaubt fünf je Beitrag, „Open“ zählt mit.
-   In „Meldungen“ gibt es dazu eine Spalte und einen Filter, **🏷 Tags …** ändert alle markierten Fälle auf einmal. Die Liste der Tags steht unter ⚙ Einstellungen.
+   **Tags** (oben im Bugreport): Das Werkzeug schlägt passende aus Fehlerart, Event, „Was / Wo“, Ursache und den gefundenen Dateien vor, ohne KI. Erkennt es kein Thema, steht dort nur „Bug“. Mit **🏷 Ändern …** wählst du selbst, deine Wahl bleibt. **Fertig** übernimmt, was angekreuzt ist, auch den unveränderten Vorschlag. Esc schließt nur. Discord erlaubt fünf je Beitrag, „Open“ zählt mit.
+   In „Meldungen“ gibt es dazu eine Spalte und einen Filter, **🏷 Tags …** ändert alle markierten Fälle auf einmal. **Vorschlag nehmen** gibt dort jedem Fall ohne Tags seinen eigenen Vorschlag, vorhandene Tags bleiben. Die Liste der Tags steht unter ⚙ Einstellungen.
 4. **Anhänge**: Spielstände, Screenshots, error.log, **game.log-Auszug** (Zeilen mit der Event-ID, automatisch).
    Bilder aus der Fehlersuche kommen beim Öffnen des Reiters von selbst dazu, auch später angehängte. Änderst du die Liste hier selbst, bleibt sie so, weitere holst du dann mit „Aus Fehlersuche“. ✕ nimmt ein Bild nur aus dem Bericht, in der Fehlersuche bleibt es.
    **💥 Stellaris-Absturz anhängen …** erscheint bei Abstürzen und Grafikfehlern. Stellaris legt bei einem Absturz einen Ordner in `crashes` an, neben dem Ordner `logs`. Im Fenster ist der neueste vorgewählt, ältere stehen darunter.
@@ -394,7 +395,7 @@ Sicherungen aus `logs\backup`.
   - **▶ Prüfen, ohne KI** (wenige Sekunden) findet, was sicher ist: Text fehlt, ist auf Deutsch noch Englisch oder zeigt einen Schlüssel; eine Eigenschaft hat keine Wirkung; das Grundgewicht ist
     mindestens dreimal so groß oder klein wie im Grundspiel. Höhere Stufen ohne eigenen Text zählen nicht, sie benutzen den der ersten.
     Bei Staatselementen: Texte, Namen der Modifikatoren im Tooltip, Texte des Ratspostens und Gebäude, die der Text nennt, die es aber nicht gibt oder die abgeschaltet sind.
-    Staatselemente ganz ohne Wirkung stehen als **Verdacht** da, denn die Wirkung kann in einem Event oder einer Technologie stecken. Dabei steht, ob es einen Tooltip gibt und ob das Grundspiel eine Wirkung hat.
+    Staatselemente ganz ohne Wirkung stehen als **Verdacht** da, denn die Wirkung kann in einem Event oder einer Technologie stecken. Gemeldet wird das nur, wenn der Tooltip etwas verspricht und nicht alles wie im Grundspiel ist. Fragt ein Skript nur für einen Text, ein Bild oder das Verhalten der KI-Reiche danach, zählt das nicht als Wirkung. Dabei steht, ob das Grundspiel eine Wirkung hat.
     Bei Ratsposten dasselbe für Texte, Modifikatoren und Gebäude. Die Posten der Herrscher zählen mit. Posten mit Staatselement stehen bei den Staatselementen.
   - **Verweise in Texten** kommt ganz ohne KI aus. Texte zeigen oft auf andere Dinge: `['building:building_x']` auf ein Gebäude, `['concept_x']` auf einen Begriff, `$schlüssel$` auf einen anderen Text. Das Werkzeug sieht nach, ob es das Ziel gibt
     und ob es abgeschaltet ist, und nennt, was vielleicht gemeint war. Eine Zeile ist ein Ziel, auch wenn es in vielen Texten vorkommt. **sicher** sind nur Texte, die STNH selbst geschrieben oder geändert hat und die wohl jemand zu sehen bekommt.
@@ -413,6 +414,10 @@ Sicherungen aus `logs\backup`.
 ### 4.3 Mod-Versionen (Reiter 🔄, nur Beta)
 
 **▶ Was ist neu?** vergleicht zwei Beta-Versionen aus dem Git-Verlauf (nur lesen, Fork muss nicht offen sein).
+- **🪐 Stellaris-Fassungen vergleichen …** (Reiter Mod-Versionen) zeigt, was ein Update des Grundspiels für die Mod heißt:
+  - **📦 Stand sichern** vor dem Update drücken, danach ist der alte Stand weg. Das Werkzeug erinnert mit einer Zeile daran. Gesichert werden nur Textdateien, gepackt rund 15 MB. Der Spielordner wird nur gelesen, die Datei bleibt auf deinem PC.
+  - Danach zwei Fassungen wählen und **▶ Vergleichen**. Oben steht, was die Mod überschreibt und sich geändert hat, dann Weggefallenes, das die Mod noch benutzt. Der Rest ist zugeklappt.
+  - Jeder Treffer ist ein Hinweis, kein Fehler. **＋ Fall aus markierten Treffern** macht daraus einen Entwurf mit Namen und Pfaden, ohne den Code des Spiels.
 Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.
 
 - Verglichen wird nach Events, Skriptobjekten und Textschlüsseln, nicht nach Zeilen. Klick zeigt alt und neu.
@@ -427,7 +432,9 @@ Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.
 „Nein“ bleibt ihr Ergebnis stehen. **Nicht mehr fragen** schaltet das ab, unter ⚙ Einstellungen lässt es sich wieder einschalten. Ist das Kontingent aufgebraucht, steht da, ab wann es weitergeht,
 wenn Claude Code es nennt. Geschätzt wird nichts.
 
-**Tabellen:** Passt etwas nicht hinein, erscheint unten ein Rollbalken (oder das Mausrad zur Seite kippen, oder Umschalt + Mausrad). Eine von Hand gezogene Spalte behält ihre Breite. **Strg + A** markiert alle sichtbaren Zeilen, wo man mehrere markieren kann. Ein Klick auf eine Überschrift sortiert aufsteigend (▲), der zweite absteigend (▼), der dritte stellt die alte Ordnung wieder her. **Umschalt + Klick** nimmt eine weitere Spalte dazu, z. B. erst nach „Analyse“ (▲1) und darin nach „Status“ (▲2), höchstens drei. Buchstaben tippen springt zum ersten passenden Eintrag,
+**Tabellen:** Passt etwas nicht hinein, erscheint unten ein Rollbalken (oder das Mausrad zur Seite kippen, oder Umschalt + Mausrad). Zwischen den Überschriften stehen dünne Linien: Ziehen ändert die Breite, **Doppelklick auf die Linie** passt sie dem Inhalt an, wie in Excel. Gezogene Breiten merkt sich das Werkzeug je Tabelle. **Rechtsklick auf eine Überschrift** passt eine oder alle Breiten an oder setzt sie zurück.
+**Filtern:** Klick auf das kleine **▾** an einer Überschrift (oder Rechtsklick darauf → **▾ Filtern …**) zeigt alle Werte der Spalte mit Haken und Anzahl. Mehrere Haken heißt „eins davon“, Filter in mehreren Spalten gelten alle zugleich. Über der Liste steht, was gefiltert ist, ein Klick darauf nimmt es weg, **Alle Filter löschen** alles. **Strg + Umschalt + L** öffnet das ohne Maus. **💾 Merken …** speichert die Filter unter einem Namen, zum Beispiel „Offene Undine-Fälle“. Du findest sie im Rechtsklick auf eine Überschrift unter **Gemerkte Filter**, dort lassen sie sich auch umbenennen und löschen. Beim nächsten Start ist nichts gefiltert. Das gibt es in Meldungen, MIDAS, Lokalisierung, Texte, Mod-Versionen, den Treffern der Fehlersuche, „Ähnliche Fehler“ und den Benchmarks.
+ **Strg + A** markiert alle sichtbaren Zeilen, wo man mehrere markieren kann. **Strg + C** kopiert die markierten Zeilen mit Überschriften, in Excel landet jede Angabe in ihrer Spalte, nie als Formel. Rechtsklick auf eine Zeile kopiert auch **nur diese Zelle**. Unter Rechtsklick auf eine Überschrift → **Spalten** blendest du Spalten ein und aus. **Überschrift mit der Maus ziehen** verschiebt eine Spalte, ohne Maus geht es mit **Nach links** und **Nach rechts**. Das merkt sich das Werkzeug, **Standard wiederherstellen** setzt beides zurück. **Als CSV speichern …** schreibt, was gerade zu sehen ist, für Excel. Ein Klick auf eine Überschrift sortiert aufsteigend (▲), der zweite absteigend (▼), der dritte stellt die alte Ordnung wieder her. **Umschalt + Klick** nimmt eine weitere Spalte dazu, z. B. erst nach „Analyse“ (▲1) und darin nach „Status“ (▲2), höchstens drei. Buchstaben tippen springt zum ersten passenden Eintrag,
 zuerst in der sortierten Spalte. Bei den Abhängigkeiten bleibt die Reihenfolge, sie zeigt die Verschachtelung.
 **Suche in Texten:** **Strg + F** in jedem Textfeld, z. B. in den Fundstellen. Eingabe springt weiter, Umschalt + Eingabe zurück, Esc schließt. Ein markiertes Wort wird gleich übernommen.
 
@@ -486,6 +493,14 @@ Läuft das Werkzeug beim Spielen nebenher, zeigt es nach dem Beenden von Stellar
   und daneben ein lesbarer Text. Verschickt wird nichts: Wer einen Bericht weitergeben möchte, legt ihn in `benchmarks/berichte`.
 - **Berichte einlesen …** nimmt Berichte von anderen dazu. Was in `benchmarks/berichte` liegt, erscheint von selbst.
 
+**📐 Regeln messen …** (oben im Fenster „Benchmarks“) zeigt, ob eine neue Regel in `regeln.md` der lokalen KI wirklich hilft:
+
+1. **Woran die lokale KI scheitert:** alle Fälle, zu denen es eine Antwort der lokalen KI und eine geklärte Ursache gibt, beides nebeneinander. Geklärt ist sie von Claude, vom Entwickler (Verlauf) oder durch den Status ab „bestätigt“. Du wählst **richtig**, **teilweise** oder **falsch**, das Werkzeug schlägt nur etwas vor.
+2. **☁ Regelentwurf aus markierten Fehlgriffen** fragt Claude nach höchstens drei allgemeinen Regeln. Nennt ein Entwurf etwas aus einem Fall, steht eine Warnung dabei. Du kannst ihn ändern oder selbst Regeln schreiben.
+3. **▶ Vergleichen** lässt dasselbe Modell dieselben Fälle zweimal lösen, mit den Regeln von heute und mit dem Entwurf. Fälle, aus denen die Regel stammt, zählen getrennt: Bei ihnen sieht jede Regel gut aus.
+
+`regeln.md` ändert sich dabei nie. Hilft ein Entwurf, kommt er wie bisher über einen Pull Request hinein. Deine Fälle bleiben auf deinem PC, sie stehen auch in keinem Bericht der Benchmarks.
+
 ## 5. Debug-Protokoll
 
 Jeder Schritt wird mit Zeitstempel im Ordner `debug` festgehalten: Screenshot, gelesener Text, Suchkontext,
@@ -523,7 +538,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   „Noch da“ zurück auf bestätigt. **bereit** heißt: Der Bericht ist fertig und muss nur noch
   eingefügt werden. Vorsortieren, mehrere analysieren und Zusammenlegen lassen ihn in Ruhe, mit dem Link wird er „gemeldet“. Ältere Fälle haben keinen, bis du
   im Reiter Bugreport einen wählst.
-- **Reiter 📋 Meldungen**: alle Fälle in einer Tabelle. Archivierte sind ausgeblendet, der Knopf rechts über der Tabelle nennt ihre Zahl und zeigt sie bis zum nächsten Start, auch Treffer der Suche. Unter ⚙ Einstellungen lassen sie sich **immer anzeigen**. Oben nach Status filtern oder suchen, Klick auf eine
+- **Reiter 📋 Meldungen**: alle Fälle in einer Tabelle. Archivierte sind ausgeblendet, der Knopf rechts über der Tabelle nennt ihre Zahl und zeigt sie bis zum nächsten Start, auch Treffer der Suche. Unter ⚙ Einstellungen lassen sie sich **immer anzeigen**. Oben nach Status filtern oder suchen, an jeder passenden Überschrift mit **▾** auch nach mehreren Werten zugleich. Die Auswahllisten oben zeigen dasselbe, passt es nicht hinein, steht dort „mehrere“. Offene Rückfragen filterst du auch an „Titel“. Klick auf eine
   Überschrift sortiert. Doppelklick öffnet den Fall (ein archivierter kommt dabei zurück in die Liste). 
   Sind Fälle markiert, erscheint darüber eine Leiste mit allem, was für sie geht: **Status setzen**, **🏷 Tags …**, Analysieren, Vorsortieren und Zusammenlegen.
 - **Entwürfe zusammenlegen** (Reiter Meldungen): Haben mehrere Entwürfe dieselbe Ursache, markieren und **⧉ Zusammenlegen …** klicken (auch mit Rechtsklick). Die Vorschau zeigt, was herauskommt, ein + steht vor
@@ -590,17 +605,29 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   kommt nicht ins Paket. Verglichen wird der Inhalt, nicht der Name.
 - **Eine KI legt den Fall an:** Hast du Claude, ChatGPT oder eine andere KI, die auf deinem PC Dateien schreiben darf, kannst du ihr einen Fund einfach erzählen, auch wenn das Werkzeug zu ist. Zeig ihr dazu die Datei `FAELLE_FUER_KI.md` im Ordner des Werkzeugs, darin steht genau, wie es geht.
   Der neue Entwurf erscheint in „Meldungen“, sobald du zu diesem Reiter wechselst oder das Fenster wieder nach vorn holst. Ein Konto oder eine Anmeldung im Werkzeug braucht es dafür nicht.
+- **🌐 Ins Berichte-Repo melden …** (Reiter Bugreport, unter dem Paket-Ordner) legt den Bericht öffentlich auf GitHub an. Der Weg nach Discord bleibt daneben.
+  - Einmal **Bei GitHub anmelden:** Das Werkzeug zeigt einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie. Gib nie einen Code ein, den dir jemand anderes geschickt hat. Der Zugang liegt im Anmeldespeicher von Windows, **Abmelden** löscht ihn.
+  - Die Vorschau zeigt genau, was öffentlich wird. Erst **🌐 Öffentlich melden** schickt es ab. Danach steht der Link im Fall.
+  - Dateien kann das Werkzeug dort nicht anhängen. Es öffnet den Bericht und den Ordner, zieh sie im Browser in einen Kommentar. Spielstände und Logs vorher über die Seite [files.html](https://spock55000.github.io/stnh-reports/files.html) schicken.
+- **🔄 Abgleichen** (oben in „Meldungen“) vergleicht deine Fälle mit dem Berichte-Repo, nur lesend. Zugeordnet wird über den Link zum Beitrag.
+  - **Neu im Repo:** Markierte holen, auch mehrere auf einmal. Steht dahinter „Vielleicht dasselbe wie“, geht es um dasselbe Event oder denselben Schlüssel.
+  - **Anderer Status:** Beide Stände nebeneinander, das Werkzeug schlägt den weiteren vor. **Der vom Repo**, **Meiner bleibt** oder **Später** entscheidest du. Nach „Meiner bleibt“ fragt es erst wieder, wenn sich eine Seite ändert.
+    Hast du im Repo Rechte und bist angemeldet, steht hier auch **🌐 Meinen ins Repo geben …**: Nach einer Rückfrage kommt dein Status dort als Kommentar an. „beide geändert“ heißt, dass sich seit dem letzten Abgleich beide Seiten geändert haben, dann schlägt das Werkzeug nichts vor.
+  - **Nur bei dir:** gemeldete Fälle, die dort fehlen. **🌐 Melden …** öffnet den Fall mit der Vorschau.
+  - Danach zeigen in „Meldungen“ die Spalten **Repo-Nr.** und **Von**, was dort steht. Der Name bleibt in dieser Liste, er kommt in keinen Fall, kein Paket und keine Anfrage an eine KI. Kennt das Repo ein Event schon, steht das im Bugreport unter der Ampel.
+  - Unter ⚙ Einstellungen → Meldungen lässt sich **Beim Start nach neuen Meldungen sehen** einschalten. Dann steht am Knopf eine Zahl. Ohne Internet passiert nichts.
 - **🌐 Fall holen …** (oben in „Meldungen“) öffnet einen Bericht aus dem [Berichte-Repo](https://spock55000.github.io/stnh-reports/) als eigenen Fall: Nummer oder Link eintragen, ansehen, **Fall anlegen**. Titel, Texte, Tags, Version, Karte, Reich, Status und Link kommen mit.
   - Anhänge und Bilder lädt das Werkzeug erst, wenn du zustimmst. Vorher stehen Name und Größe da. Geladen wird nur von GitHub und nur, was als Bild, Text, Archiv oder Spielstand bekannt ist.
   - Gibt es zu diesem Bericht schon einen Fall, wird er auf Wunsch **ergänzt**: Er bekommt nur, was ihm fehlt, deine Texte bleiben.
   - Der Text stammt von anderen. Das steht auch im Fall dabei, damit eine KI ihn nicht für eine Anweisung hält. Gelesen wird nur, geschickt wird nichts.
-- **💬 Vom Entwickler …** (Fehlersuche, neben „Rückfrage an Claude“, oder Rechtsklick in „Meldungen“): Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text hier ein. Der Fall bekommt so einen Verlauf, links stehen alle Nachrichten, rechts die gewählte. Speichern geht ohne KI.
+- **💬 Entwickler …** (oben in der Fehlersuche, im Bugreport neben „Status des Falls“ und in „Meldungen“ für den markierten Fall, dort auch im Rechtsklick; in Klammern steht die Zahl der Nachrichten): Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text hier ein. Der Fall bekommt so einen Verlauf, links stehen alle Nachrichten, rechts die gewählte. Speichern geht ohne KI.
   - **Das ist:** Wähle, was für eine Nachricht es ist: Frage, Fehler bestätigt, Lösung bestätigt, Ist eingebaut, Bitte testen, So gewollt oder Nur zur Kenntnis. Passt dazu ein anderer Status des Falls, steht er darunter, mit **Status übernehmen** stellst du ihn um. Von selbst ändert er sich nie.
     Den Status siehst und änderst du auch oben im Fenster, es ist derselbe wie im Bugreport. Dahinter steht, wie er im Forum heißt, zum Beispiel „bitte nachtesten · Pending Beta Testing“.
-  - **☁ Mit Claude prüfen** schreibt dir eine kurze Erklärung und eine englische Antwort für Discord. Was das Team entscheiden muss, zum Beispiel ab welchem Jahr etwas sinnvoll ist, kennzeichnet Claude als Vorschlag. Die Antwort kannst du ändern.
+  - **☁ Mit Claude prüfen** schreibt dir eine kurze Erklärung und eine englische Antwort für Discord. Was das Team entscheiden muss, zum Beispiel ab welchem Jahr etwas sinnvoll ist, kennzeichnet Claude als Vorschlag. Die Antwort kannst du ändern. Steht dort schon etwas von dir, bleibt es: **Antwort von Claude übernehmen** tauscht, und zurück geht es genauso. Eine frühere Erklärung steht unter der neuen.
   - **📋 Antwort kopieren** legt sie in die Zwischenablage, danach gilt die Nachricht als beantwortet. Von selbst wird nichts verschickt.
-  - **＋ Nebenbefund als neuer Fall:** Nennt Claude in der Erklärung nebenbei einen zweiten Fehler, markiere die Stelle und klicke hier. Daraus wird ein eigener Entwurf mit Hinweis auf diesen Fall, ohne KI. Der offene Fall bleibt offen, **↗ Fall öffnen** führt zum neuen. Gibt es zu dem Event oder Schlüssel schon einen anderen Fall, fragt das Werkzeug vorher.
-  - In „Meldungen“ steht 💬 vor Fällen mit offener Frage, der Filter **offene Rückfrage** zeigt nur diese. Andere Nachrichten warten auf keine Antwort. Der Name des Entwicklers bleibt auf deinem PC, er kommt in kein Paket und in keine Anfrage.
+  - **＋ Nebenbefund als neuer Fall:** Nennt Claude in der Erklärung nebenbei einen zweiten Fehler, markiere die Stelle und klicke hier. Daraus wird ein eigener Entwurf mit Hinweis auf diesen Fall, ohne KI. Titel wird der erste Satz, eine Event-ID steht gleich als „Letztes Event“ da. Der offene Fall bleibt offen, **↗ Fall öffnen** führt zum neuen, dort kannst du den Titel gleich ändern. Gibt es zu dem Event oder Schlüssel schon einen anderen Fall, fragt das Werkzeug vorher.
+    Steht in der Erklärung ein Abschnitt „Nebenbefund“, ist er schon markiert. Dasselbe geht in der Fehlersuche unter **KI-Analyse** mit **＋ Neuer Fall aus Markierung** (auch Rechtsklick).
+  - In „Meldungen“ steht 💬 vor jedem Fall mit Nachrichten, ein Klick darauf öffnet den Verlauf. **💬❓** heißt: Eine Frage wartet auf Antwort. Der Filter **offene Rückfrage** zeigt nur diese. Andere Nachrichten warten auf keine Antwort. Der Name des Entwicklers bleibt auf deinem PC, er kommt in kein Paket und in keine Anfrage.
   - Ändert Claude dabei Ursache oder Lösung, fragt das Werkzeug bei gemeldeten Fällen, ob es Analyse und Bericht ersetzen soll. Die alte Fassung bleibt im Debug-Protokoll des Falls.
 - **🗄** in der Fehlersuche verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.
 - **🗑** in der Fehlersuche verwirft den **offenen** Fall: nach einer Rückfrage in den Papierkorb, bei gemeldeten Fällen mit Warnung. War er noch

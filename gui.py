@@ -61,6 +61,7 @@ import ingame
 import journal
 import lang
 import glance
+import guard
 import langgaps
 import localtools
 import locate
@@ -74,6 +75,8 @@ import logs
 import pages
 import places
 import precheck
+import reposync
+import rulelab
 import scanner
 import settings
 import spell
@@ -96,7 +99,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.119.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.132.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -440,7 +443,7 @@ def stellaris_running() -> bool:
     if sys.platform != "win32":
         return False
     try:
-        out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq stellaris.exe", "/NH"], capture_output=True,
+        out = subprocess.run([guard.system("tasklist.exe"), "/FI", "IMAGENAME eq stellaris.exe", "/NH"], capture_output=True,
                              timeout=5, creationflags=subprocess.CREATE_NO_WINDOW).stdout or b""
         return b"stellaris.exe" in out.lower()
     except Exception:  # noqa: BLE001 – nur ein Hinweis, darf nie die Analyse verhindern
@@ -525,6 +528,8 @@ class App(tk.Tk):
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
         self._gaps_shown = (False, False)                                    # stehen „Kommentar übersetzen“ und „Sprachlücken“ gerade da?
+        self._answers: list[dict] = []                                       # letzte Antwort je KI, damit sie sich später vergleichen lassen (rulelab.py)
+        self._sent = False                                                   # selbst dorthin gemeldet (tellrepo.py)
         self._report = ""                                                    # Bericht im Berichte-Repo, aus dem der Fall stammt (pullcase.py)
         self._dialog: list[dict] = []                                        # Rückfragen der Entwickler (devtalk.py)
         self._typos, self._typos_ok, self._found_typos = [], [], []          # „Meintest du …?“ und was der Tester so lassen will (typos.py)
@@ -673,7 +678,7 @@ class App(tk.Tk):
         self._refresh_loc_langs()
         self._fill_saves(keep=True)
         self._fill_tree()
-        for iid in self.bug_tree.get_children():
+        for iid in self.bug_tree.table.rows():
             self.bug_tree.set(iid, "art", tr(self.bug_hits[int(iid)].art))
         self.refresh_cases()
         self.testmod_page.refresh()
@@ -763,6 +768,7 @@ class App(tk.Tk):
             t = self._testplan.tree
             for tag, colour in (("head", "accent"), (testplan.OK, "ok"), (testplan.BUG, "bad"), (testplan.SKIP, "muted"), (testplan.LATER, "warn")):
                 t.tag_configure(tag, foreground=p[colour])
+        tables.paint()
         for tree in trees:
             for st, (_, light, dark, _) in STATUS_INFO.items():
                 tree.tag_configure(st, background=dark if self.dark else light, foreground=p["fg"])
@@ -950,22 +956,29 @@ class App(tk.Tk):
         self.texts.append(t)
         return t
 
-    def _tree(self, parent, cols, sort: bool = True, wide: bool = True) -> ttk.Treeview:
-        """wide=False: ohne waagerechten Rollbalken, die Spalten schrumpfen mit dem Fenster."""
+    SHORT = 180                                              # bis zu dieser Breite stehen Angaben fester Länge mittig: Status, Art, Datum, Zahlen
+
+    def _tree(self, parent, cols, sort: bool = True, wide: bool = True, name: str = "", left: tuple = (), picks: tuple = (), count: bool = False) -> ttk.Treeview:
+        """wide=False: ohne waagerechten Rollbalken, die Spalten schrumpfen mit dem Fenster. name: für gemerkte Breiten. left: Spalten, die trotzdem links stehen. picks: Spalten zum Filtern.
+        count: Zeile darunter mit der Anzahl."""
         frame = self.look.frame(parent)
         tree = ttk.Treeview(frame, columns=[c[0] for c in cols], show="headings", selectmode="extended")
         for cid, title, width, stretch in cols:
             tree.heading(cid, text=title)
-            tree.column(cid, width=int(width * self.scale), minwidth=int(60 * self.scale), anchor="w",
-                        stretch=stretch)
+            tree.column(cid, width=int(width * self.scale), minwidth=int(60 * self.scale), stretch=stretch,
+                        anchor="w" if stretch or width > self.SHORT or cid in left else "center")
         sb = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
         tree.configure(yscrollcommand=sb.set)
         tree.pack(side="left", fill="both", expand=True)
         sb.pack(side="left", fill="y")
         frame.pack(fill="both", expand=True)
-        tables.Table(tree, sort)
+        tables.Table(tree, sort, name)
         if wide:
             widetable.Wide(tree, self.scale)
+        if picks:
+            tree.table.offer(*picks)
+        if count:
+            tree.table.counted()
         return tree
 
     @staticmethod
@@ -1020,10 +1033,13 @@ class App(tk.Tk):
         ttk.Button(cr, text="📂 Debug", command=self.open_debug).pack(side="right")
         ttk.Button(cr, text="＋ Neuer Fall", command=self.new_case).pack(side="right", padx=4)
         ttk.Button(cr, text="Laden", command=self.load_case).pack(side="right")
+        self.btns_talk = [tip(ttk.Button(cr, text=devtalk.button(0), command=self.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten")]      # der zweite steht im Bugreport
+        self.btns_talk[0].pack(side="right", padx=(0, 4))
         self.cmb_cases = ttk.Combobox(cr, state="readonly", width=30)
         self.cmb_cases.pack(side="left", padx=4, fill="x", expand=True)
         self.cmb_cases.log_value = lambda: self._case_files[i].stem if 0 <= (i := self.cmb_cases.current()) < len(self._case_files) else "keiner"
         self.known = cases.CaseIndex(self.CASES)
+        self.repo = reposync.Store(APP_DIR / "staende" / "repo.json")
         self.known_cases: list[cases.Case] = []
         self.refresh_cases()
         self.var_earlier = tk.StringVar()
@@ -1126,7 +1142,7 @@ class App(tk.Tk):
         left = third
         ttk.Label(left, text="Treffer", style="Head.TLabel").pack(anchor="w", pady=(4, 2))
         self.bug_tree = self._tree(left, [("art", "Art", 70, False), ("key", "Schlüssel", 260, True),
-                                          ("text", "Text / Codezeile", 330, True), ("ort", "Datei : Zeile", 300, True)])
+                                          ("text", "Text / Codezeile", 330, True), ("ort", "Datei : Zeile", 300, True)], name="hits", picks=("art",))
         self.bug_tree.bind("<<TreeviewSelect>>", lambda e: self.show_bug_hit())
         self.bug_tree.configure(height=4)                    # so viele Zeilen sind immer zu sehen, meist sind es mehr
         line = lambda t: tkfont.Font(font=t.cget("font")).metrics("linespace")
@@ -1164,7 +1180,6 @@ class App(tk.Tk):
         self.btn_ask = ttk.Button(side, text="☁ Fragen", command=self.ask_claude)
         self.btn_ask.pack(fill="x")
         ttk.Button(side, text="⤢ Großes Fenster", command=self.ask_window).pack(fill="x", pady=(4, 0))
-        tip(ttk.Button(side, text="💬 Vom Entwickler …", command=self.dev_talk), "Rückfragen der Entwickler festhalten, prüfen und beantworten").pack(fill="x", pady=(4, 0))
         self.txt_ask = self._textbox(ask, height=4, mono=False)
         self.txt_ask.configure(width=30)                     # wächst mit; breiter verdrängt er in schmalen Fenstern den Bildlauf
         self.txt_ask.bind("<Control-Return>", lambda e: self._ask_key())
@@ -1177,8 +1192,13 @@ class App(tk.Tk):
         self.btn_gaps = ttk.Button(right, text="🌐 Sprachlücken …", style="Small.TButton", command=lambda: langgaps.Window(self))      # erst zu sehen, wenn es welche gibt
         self.btn_comment = tip(ttk.Button(right, text="💬 Kommentar übersetzen", style="Small.TButton", command=self.translate_comments),
                                "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen")      # nur zu sehen, wenn es welche gibt
+        self.btn_side = tip(ttk.Button(right, text="＋ Neuer Fall aus Markierung", style="Small.TButton", command=self.side_case), "Macht aus dem markierten Text einen eigenen Entwurf, ohne KI. Der offene Fall bleibt offen.")      # nur bei „KI-Analyse“
+        self.btn_side_open = ttk.Button(right, text="↗ Fall öffnen", style="Small.TButton", command=self.open_side_case)
+        self._side_file: Path | None = None
+        self._side_shown = None
         self.txt_bug_ctx = self._textbox(self.bug_nb)
         self.txt_bug_ai = self._textbox(self.bug_nb, mono=False)
+        self.txt_bug_ai.bind("<Button-3>", self._ai_menu)
         self.glance_box = glance.Box(self, self.txt_bug_ai)
         self.bug_nb.add(self.txt_bug_ctx.master, text="Fundstellen")
         self.bug_nb.add(self.txt_bug_ai.master, text="KI-Analyse")
@@ -1288,8 +1308,12 @@ class App(tk.Tk):
         self._fill_saves()
         self.tree = self._tree(left, [("status", "Status", 110, False), ("key", "Schlüssel", 230, True),
                                       ("kat", "Kategorie", 130, True), ("spiel", "Im Spiel?", 165, False), ("save", "Spielstand", 140, False),
-                                      ("ort", "Datei : Zeile", 330, True)])
-        self.tree.table.own = self.sort_by
+                                      ("ort", "Datei : Zeile", 330, True)], name="localisation", picks=("kat", "spiel", "save"), count=True)
+        t, self._listed = self.tree.table, []                # _listed: alles, was ohne Filter der Spalten in der Liste stünde. Für den Status gibt es die Haken darüber
+        t.own, t.refill, t.every = self.sort_by, self.apply_filter, lambda col: self._listed
+        t.parts = lambda f, col: [x for x in ({"kat": f.kategorie, "spiel": self.ingame.get(f.key, ("",))[0], "save": self.ingame_save.get(f.key, "")}[col],) if x]
+        t.names, t.total = lambda col, v: tr(v), lambda: len(self.findings)
+        t.striped = False                                    # hier hat jede Zeile die Farbe ihres Befunds
         self._loc_hint = EmptyHint(self.tree, self.var_scan_new, self.apply_filter)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_detail())
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.preview_loc())
@@ -1448,6 +1472,7 @@ class App(tk.Tk):
                 self.btn_gaps.place(in_=self.bug_nb, relx=1, x=-int(50 * self.scale) - (self.btn_comment.winfo_reqwidth() + int(6 * self.scale) if want else 0), y=int(4 * self.scale), anchor="ne")
             else:
                 self.btn_gaps.place_forget()
+        self._show_side()
         if self.lbl_title.cget("text") != (guess := self.guessed_title()):
             self.lbl_title.configure(text=guess)
         if not self._busy:
@@ -1575,6 +1600,8 @@ class App(tk.Tk):
         """Ergebnis aus dem Hintergrund: Es kommt in den Fall, für den es gestartet wurde."""
         case, kind, data = payload
         with caseflow.at(self, case) as place:
+            if place.gone and kind == "ai_said":             # die Analyse läuft noch, ihr Ende sagt es
+                return
             if place.gone:
                 self._ai_of = ""
                 if kind == "translated":
@@ -1760,7 +1787,7 @@ class App(tk.Tk):
 
     def _save_chosen(self):
         self._show_parts()
-        self._fill_tree()
+        self.apply_filter()                                  # sortiert und filtert vielleicht nach „Im Spiel?“
         yes = sum(a == ingame.YES for a, _ in self.ingame.values())
         self.var_info.set(f"{yes} von {len(self.ingame)} Bauteilen ohne Text sind in dieser Auswahl belegt.")
 
@@ -1818,12 +1845,14 @@ class App(tk.Tk):
         without = len(self.visible)
         if old is not None:
             self.visible = [f for f in self.visible if self._scan_id(f) not in old]
+        self._listed, self.visible = self.visible, [f for f in self.visible if self.tree.table.passes(f)]
         self.visible.sort(key=lambda f: (STATUS_INFO[f.status][3], f.file, f.line))
         for col, down in reversed(self.tree.table.keys):
             self._sort_visible(col, down)
         self._fill_tree()
         if self._loc_hint:
-            self._loc_hint.update_for(len(self.visible), without)
+            self._loc_hint.update_for(len(self._listed), without)
+        self.tree.table.told()
 
     def _fill_tree(self):
         self.tree.delete(*self.tree.get_children())
@@ -3342,6 +3371,55 @@ class App(tk.Tk):
         if not place.other:
             self.save_case()
 
+    def _show_side(self):
+        """Die Knöpfe „Neuer Fall aus Markierung“ und „Fall öffnen“ gehören zum Reiter „KI-Analyse“."""
+        on = self.bug_nb.select() == str(self.txt_bug_ai.master) and bool(self.txt_bug_ai.get("1.0", "2.0").strip())
+        left = [b for b in (self.btn_comment, self.btn_gaps) if b.winfo_manager()]      # die liegen schon da
+        if (now := (on, len(left), bool(self._side_file))) == self._side_shown:
+            return
+        self._side_shown = now
+        x = -int(50 * self.scale) - sum(b.winfo_reqwidth() + int(6 * self.scale) for b in left)
+        for b, want in ((self.btn_side, on), (self.btn_side_open, on and bool(self._side_file))):
+            if want:
+                b.place(in_=self.bug_nb, relx=1, x=x, y=int(4 * self.scale), anchor="ne")
+                x -= b.winfo_reqwidth() + int(6 * self.scale)
+            else:
+                b.place_forget()
+
+    def side_case(self):
+        """Markierter Text der KI-Analyse -> eigener Entwurf."""
+        t = self.txt_bug_ai
+        text = t.get("sel.first", "sel.last").strip() if t.tag_ranges("sel") else ""
+        if not text:
+            self.var_info.set("Bitte zuerst in „KI-Analyse“ den Text markieren, aus dem ein Fall werden soll.")
+            return
+        f, said = devtalk.side_case(self, text, self.case_id(), self)
+        self.var_info.set(said)
+        if f:
+            self._side_file = f
+            self._show_side()
+
+    def open_side_case(self):
+        if self._side_file and self._side_file.is_file() and not self._busy:
+            f, self._side_file = self._side_file, None
+            self.open_case_file(f)
+            self.report_page.edit_title()
+        self._show_side()
+
+    def _ai_menu(self, e):
+        t, m = self.txt_bug_ai, tables.new_menu(self.txt_bug_ai)
+        on = "normal" if t.tag_ranges("sel") else "disabled"
+        m.add_command(label=tr("Kopieren"), command=lambda: self.copy_str(t.get("sel.first", "sel.last")), state=on)
+        m.add_command(label=tr("＋ Neuer Fall aus Markierung"), command=self.side_case, state=on)
+        try:
+            m.tk_popup(e.x_root, e.y_root)
+        finally:
+            m.grab_release()
+
+    def polish_ai(self):
+        """Sternchen und Akzente der KI als Schrift zeigen. Der gespeicherte Text behält sie."""
+        devtalk.polish(self.txt_bug_ai)
+
     def dev_talk(self):
         """Rückfragen der Entwickler zum offenen Fall."""
         if self._devtalk and self._devtalk.winfo_exists():
@@ -3485,6 +3563,8 @@ class App(tk.Tk):
             else:
                 vals.append(tr("zuletzt") + f" {last} · " + tr("angelegt") + f" {made}")
         self.cmb_cases.configure(values=vals)
+        for b in getattr(self, "btns_talk", ()):
+            b.configure(text=devtalk.button(len(getattr(self, "_dialog", ()))))
         ids = [f.stem for f in files]
         show = chosen if chosen in ids and chosen != getattr(self, "_case_shown", "") else cur
         self._case_shown = cur
@@ -3580,7 +3660,7 @@ class App(tk.Tk):
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
              "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto, "suggestion": self._to_suggestion, "triage": self._triage,
-             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok), ("dialog", self._dialog), ("report", self._report)) if v},
+             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok), ("dialog", self._dialog), ("answers", self._answers), ("report", self._report), ("sent", self._sent)) if v},
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
 
@@ -3673,6 +3753,8 @@ class App(tk.Tk):
         self._typos = [t for t in d.get("typos") or [] if isinstance(t, dict) and t.get("word") and isinstance(t.get("like"), list)]
         self._typos_ok = [str(w) for w in d.get("typos_ok") or []]
         self._dialog, self._report = devtalk.clean(d.get("dialog")), str(d.get("report") or "")
+        self._sent = d.get("sent") is True
+        self._answers = [x for x in d.get("answers") or [] if isinstance(x, dict)]
         self.show_typos()
         self._merged, self._merged_into = d.get("merged") or [], d["merged_into"] if isinstance(d.get("merged_into"), dict) else {}
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
@@ -3683,6 +3765,8 @@ class App(tk.Tk):
         self._set_text(self.txt_bug_ctx, self._bug_ctx_text)
         self.deps_page.set_events(re.findall(r"^## ABHÄNGIGKEITEN von (\S+)", self._bug_ctx_text, re.M), show=False)
         self._set_text(self.txt_bug_ai, self._ai_text if case and case == self._ai_of else d.get("ai", ""))
+        self._side_file = None
+        self.polish_ai()
         self._last_bug_analysis = d.get("analysis", "")
         self._verdict = d.get("verdict", "")
         self._result = d.get("result", "")
@@ -3828,7 +3912,7 @@ class App(tk.Tk):
         self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
         self._to_suggestion, self._triage = "", {}
         self._merged, self._merged_into, self._stages = [], {}, {}
-        self._typos, self._typos_ok, self._dialog, self._report = [], [], [], ""
+        self._typos, self._typos_ok, self._dialog, self._answers, self._report, self._sent = [], [], [], [], "", False
         self.show_typos()
         self._show_saves()
         self.deps_page.set_events([])
@@ -3979,8 +4063,10 @@ class App(tk.Tk):
                     ans = self._run_claude(pr, mod, game, resume)
                 finally:
                     self.files.tidy()
-            role = ("Großprüfung" if pr.startswith(sweep.MARK) else "Sprachlücken" if pr.startswith(langgaps.MARK) else "Zusammenführung" if pr.startswith(stages.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr or devtalk.WHO in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
+            role = ("Regelentwurf" if pr.startswith(rulelab.MARK) else "Großprüfung" if pr.startswith(sweep.MARK) else "Sprachlücken" if pr.startswith(langgaps.MARK) else "Zusammenführung" if pr.startswith(stages.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr or devtalk.WHO in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
+            if of_case and role in ("Analyse", "Überarbeitung"):
+                self.q.put(("for_case", (log_case, "ai_said", ("lokal" if eng == "ollama" else "Claude", model if eng == "ollama" else "", ans))))
             u = self._usage
             meta = {"Dauer": f"{time.time() - t0:.0f} s",
                     "Token": fmt_tokens(u["in"] - u0.get("in", 0), u["out"] - u0.get("out", 0),
@@ -4124,16 +4210,14 @@ class App(tk.Tk):
         cmd = find_claude()
         if not cmd:
             raise RuntimeError("Claude Code wurde nicht gefunden. Installation siehe LIESMICH.md.")
-        args = cmd + ["-p", "--output-format", "json"] + (["--disallowedTools", "Read,Grep,Glob,Bash,Task,WebFetch,WebSearch"] if self._apart and not self._reads else
-                                                          ["--allowedTools", "Read,Grep,Glob"])
+        args = cmd + ["-p", "--output-format", "json", *guard.claude(cmd, not self._apart or self._reads)]
         if resume:
             args += ["--resume", resume]
-        if game:
-            args += ["--add-dir", str(game)]
-        for d in getattr(self, "_extra_dirs", []):
-            args += ["--add-dir", d]
+        dirs = [str(game) if game else "", *getattr(self, "_extra_dirs", [])]
         if self._ai_case and self.files.dir(self._ai_case).is_dir():
-            args += ["--add-dir", str(self.files.dir(self._ai_case))]
+            dirs.append(str(self.files.dir(self._ai_case)))
+        for d in guard.folders(cmd, dirs):
+            args += ["--add-dir", d]
         flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
         self.q.put(("ai_chunk", "(Claude arbeitet – die Antwort erscheint am Stück …)\n"))
         self._proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -4189,6 +4273,12 @@ class App(tk.Tk):
             self.ai_target.insert("end", chunk)
             self.ai_target.see("end")
 
+    def _on_ai_said(self, payload):
+        """Letzte eigene Analyse jeder KI aufheben, auch wenn später eine andere gilt."""
+        by, model, text = payload
+        if text.strip():
+            self._answers = [x for x in self._answers if x.get("by") != by] + [{"by": by, "model": model, "date": time.strftime("%Y-%m-%d %H:%M"), "text": text}]
+
     def _on_ai_done(self, payload):
         engine, final = payload
         self._ai_of = ""
@@ -4225,6 +4315,7 @@ class App(tk.Tk):
                                     + (f", Urteil {self._verdict}" if self._verdict and not self._follow else ""))
         if self.ai_done:
             self.ai_done(final)
+        self.polish_ai()
 
     # ======================================================================
     @staticmethod
@@ -4325,6 +4416,7 @@ class App(tk.Tk):
 
 
 def main():
+    guard.prepare()
     brand.own_place()
     if sys.platform == "win32":
         try:
@@ -4342,6 +4434,10 @@ def main():
         app = App()
         threading.excepthook = lambda a: a.exc_value and (errors.error("", trace(a.exc_value)), app.q.put(("callback", app.show_failure)))
         app.watch(run, ended_badly)
+        if app.mode != "anfaenger":
+            app.after(6000, lambda: app._busy or app.news_page.lbl_game.cget("text") and app.var_info.set(app.news_page.lbl_game.cget("text")))
+        if app.cfg.get("repo_at_start") is True:
+            app.after(4000, lambda: reposync.at_start(app))
         app.mainloop()
     except Exception as exc:  # noqa: BLE001 – ohne Konsole verschwände das Werkzeug sonst ohne ein Wort
         errors.error("", trace(exc))

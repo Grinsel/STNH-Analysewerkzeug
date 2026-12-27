@@ -1,5 +1,226 @@
 [
  {
+  "version": "1.132.0",
+  "datum": "27.12.2026",
+  "de": [
+   "„🔄 Abgleichen“ kann deinen Status jetzt auch ins Berichte-Repo geben, einzeln und nach einer Rückfrage. Den Knopf sieht nur, wer dort Rechte hat. Haben sich beide Seiten geändert, steht das dabei."
+  ],
+  "en": [
+   "“🔄 Compare” can now also send your status to the reports repo, one at a time and after a question. Only people with rights there see the button. If both sides changed, it says so."
+  ],
+  "fi": [
+   "”🔄 Vertaa” voi nyt myös lähettää tilasi raporttirepoon, yksi kerrallaan ja kysymyksen jälkeen. Painikkeen näkevät vain ne, joilla on siellä oikeudet. Jos molemmat puolet ovat muuttuneet, se kerrotaan."
+  ]
+ },
+ {
+  "version": "1.131.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu im Bugreport: „🌐 Ins Berichte-Repo melden …“. Einmal mit einem Code bei GitHub anmelden, die Vorschau ansehen, absenden. Danach steht der Link im Fall. Der Weg nach Discord bleibt."
+  ],
+  "en": [
+   "New in the bug report: “🌐 Report to the reports repo …”. Sign in to GitHub once with a code, check the preview, send. The link is then in the case. The way to Discord stays."
+  ],
+  "fi": [
+   "Uutta virheraportissa: ”🌐 Ilmoita raporttirepoon …”. Kirjaudu kerran GitHubiin koodilla, katso esikatselu, lähetä. Sen jälkeen linkki on tapauksessa. Tie Discordiin säilyy."
+  ]
+ },
+ {
+  "version": "1.130.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu im Reiter „Mod-Versionen“: Stellaris-Fassungen vergleichen. Vor einem Update den Stand sichern, danach zeigt das Werkzeug, was sich im Grundspiel geändert hat und was davon die Mod betrifft."
+  ],
+  "en": [
+   "New in the “Mod versions” tab: compare Stellaris versions. Save the current version before an update; afterwards the tool shows what changed in the base game and what concerns the mod."
+  ],
+  "fi": [
+   "Uutta välilehdellä ”Modin versiot”: Stellaris-versioiden vertailu. Tallenna nykyinen versio ennen päivitystä; sen jälkeen työkalu näyttää, mikä peruspelissä muuttui ja mikä koskee modia."
+  ]
+ },
+ {
+  "version": "1.129.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu im Fenster „Benchmarks“: „📐 Regeln messen …“ zeigt, woran die lokale KI bei deinen gelösten Fällen scheitert, lässt Claude daraus allgemeine Regeln entwerfen und vergleicht, ob sie wirklich helfen."
+  ],
+  "en": [
+   "New in the “Benchmarks” window: “📐 Measure rules …” shows where the local AI fails in your solved cases, lets Claude draft general rules from them and compares whether they really help."
+  ],
+  "fi": [
+   "Uutta ikkunassa ”Vertailutestit”: ”📐 Mittaa sääntöjä …” näyttää, missä paikallinen tekoäly epäonnistuu ratkaistuissa tapauksissasi, antaa Clauden luonnostella yleisiä sääntöjä ja vertaa, auttavatko ne todella."
+  ]
+ },
+ {
+  "version": "1.128.0",
+  "datum": "27.12.2026",
+  "de": [
+   "M.I.D.A.S. ist genauer: „Keine Wirkung“ meldet es nur noch, wenn der Tooltip etwas verspricht und die Mod daran etwas geändert hat. Eine Abfrage, die nur eine Anzeige steuert, zählt nicht als Wirkung, und die KI erfährt, was ein Reich beim Start bekommt."
+  ],
+  "en": [
+   "M.I.D.A.S. is more precise: it only reports “No effect” if the tooltip promises something and the mod changed it. A check that only controls a display does not count as an effect, and the AI is told what an empire gets at the start."
+  ],
+  "fi": [
+   "M.I.D.A.S. on tarkempi: se ilmoittaa ”Ei vaikutusta” vain, jos työkaluvihje lupaa jotain ja modi on muuttanut sitä. Ehto, joka ohjaa vain näyttöä, ei ole vaikutus, ja tekoäly saa tietää, mitä imperiumi saa alussa."
+  ]
+ },
+ {
+  "version": "1.127.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu in „Meldungen“: „🔄 Abgleichen“ zeigt, was im Berichte-Repo neu ist, wo der Status anders ist und was dort fehlt. Nur lesend, übernommen wird erst nach deinem Klick. Dazu die Spalten „Repo-Nr.“ und „Von“."
+  ],
+  "en": [
+   "New in “Messages”: “🔄 Compare” shows what is new in the reports repo, where the status differs and what is missing there. Read-only, nothing is taken over until you click. Plus the columns “Repo no.” and “By”."
+  ],
+  "fi": [
+   "Uutta kohdassa ”Viestit”: ”🔄 Vertaa” näyttää, mitä uutta raporttirepossa on, missä tila eroaa ja mitä sieltä puuttuu. Vain luku, mitään ei oteta käyttöön ennen napsautustasi. Lisäksi sarakkeet ”Repon nro” ja ”Kuka”."
+  ]
+ },
+ {
+  "version": "1.126.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Sicherheit geprüft: Claude bekommt je Anfrage nur noch Leserechte, und nur für Mod, Spiel und Fallordner. Ein neuer Test meldet jede neue Stelle, die Programme startet, ins Internet geht oder etwas löscht."
+  ],
+  "en": [
+   "Security checked: for each request Claude now only gets read access, and only to mod, game and case folder. A new test reports every new place that starts programs, goes online or deletes something."
+  ],
+  "fi": [
+   "Tietoturva tarkistettu: Claude saa joka pyynnössä vain lukuoikeuden, ja vain modiin, peliin ja tapauskansioon. Uusi testi ilmoittaa jokaisen uuden kohdan, joka käynnistää ohjelmia, käyttää verkkoa tai poistaa jotain."
+  ]
+ },
+ {
+  "version": "1.125.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Unter „Über A.R.G.U.S.“ haben alle drei Namen Punkte, und S.P.O.C.K. hat sein eigenes Icon bekommen."
+  ],
+  "en": [
+   "Under “About A.R.G.U.S.” all three names have dots, and S.P.O.C.K. has its own icon."
+  ],
+  "fi": [
+   "Kohdassa ”Tietoja: A.R.G.U.S.” kaikissa kolmessa nimessä on pisteet, ja S.P.O.C.K. sai oman kuvakkeen."
+  ]
+ },
+ {
+  "version": "1.125.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Der Bugreport ist links aufgeräumt: vier Blöcke (Fall, Wo und wann, Partie, Rechner) mit gleich breiten Spalten, die Beschriftung steht über dem Feld. Es fällt kein Feld weg."
+  ],
+  "en": [
+   "The left side of the bug report is tidied up: four blocks (Case, Where and when, Game, PC) with equal columns and the label above each field. No field was removed."
+  ],
+  "fi": [
+   "Virheraportin vasen puoli on siistitty: neljä lohkoa (Tapaus, Missä ja milloin, Peli, Tietokone) tasaleveillä sarakkeilla, otsikko kentän yläpuolella. Yhtään kenttää ei poistettu."
+  ]
+ },
+ {
+  "version": "1.124.0",
+  "datum": "27.12.2026",
+  "de": [
+   "„💬 Entwickler“ heißt der Verlauf jetzt überall und steht oben in der Fehlersuche, im Bugreport und in „Meldungen“. In „KI-Analyse“ macht „＋ Neuer Fall aus Markierung“ aus einem Nebenbefund einen eigenen Entwurf, und Sternchen stehen dort nicht mehr im Text."
+  ],
+  "en": [
+   "The history is now called “💬 Developer” everywhere and is at the top of the bug search, in the bug report and in “Messages”. In “AI analysis”, “＋ New case from selection” turns a side finding into its own draft, and asterisks no longer show in the text."
+  ],
+  "fi": [
+   "Keskustelun nimi on nyt kaikkialla ”💬 Kehittäjä”, ja se löytyy virheenhaun yläosasta, virheraportista ja kohdasta ”Viestit”. Tekoälyanalyysissa ”＋ Uusi tapaus valinnasta” tekee sivuhavainnosta oman luonnoksen, eikä tähtiä enää näy tekstissä."
+  ]
+ },
+ {
+  "version": "1.123.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Tabellen: Spalten mit der Maus verschieben, die sichtbaren Zeilen als CSV für Excel speichern und Filter unter einem Namen merken."
+  ],
+  "en": [
+   "Tables: move columns with the mouse, save the visible rows as CSV for Excel, and save filters under a name."
+  ],
+  "fi": [
+   "Taulukot: siirrä sarakkeita hiirellä, tallenna näkyvät rivit CSV-tiedostona Exceliin ja tallenna suodattimia nimellä."
+  ]
+ },
+ {
+  "version": "1.122.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Tabellen: Strg + C kopiert markierte Zeilen für Excel, Spalten lassen sich ausblenden (Rechtsklick auf eine Überschrift), jede zweite Zeile ist leicht getönt, und unter den großen Listen steht, wie viel zu sehen ist."
+  ],
+  "en": [
+   "Tables: Ctrl + C copies selected rows for Excel, columns can be hidden (right-click a heading), every second row is lightly shaded, and below the big lists you see how much is visible."
+  ],
+  "fi": [
+   "Taulukot: Ctrl + C kopioi valitut rivit Exceliä varten, sarakkeita voi piilottaa (otsikon oikea painike), joka toinen rivi on hieman sävytetty, ja suurten luetteloiden alla näkyy, paljonko on näkyvissä."
+  ]
+ },
+ {
+  "version": "1.121.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu: Listen filtern. Das kleine ▾ an einer Überschrift zeigt alle Werte mit Haken und Anzahl, zum Beispiel „angenommen“ und „behoben“ zusammen oder nur den Tag „Event“. Über der Liste steht, was gerade gefiltert ist."
+  ],
+  "en": [
+   "New: filter lists. The small ▾ on a heading shows all values with a tick and their number, e.g. “accepted” and “fixed” together or only the tag “Event”. Above the list you see what is being filtered."
+  ],
+  "fi": [
+   "Uutta: luetteloiden suodatus. Otsikon pieni ▾ näyttää kaikki arvot valintaruutuineen ja määrineen, esimerkiksi ”hyväksytty” ja ”korjattu” yhdessä tai vain tunniste ”Event”. Luettelon yläpuolella näkyy, mitä suodatetaan."
+  ]
+ },
+ {
+  "version": "1.120.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Tabellen: Linien zwischen den Überschriften, Doppelklick darauf passt die Breite an, Rechtsklick auf eine Überschrift zeigt mehr. Gezogene Breiten bleiben auch nach einem Neustart. Überschrift und Inhalt stehen jetzt untereinander."
+  ],
+  "en": [
+   "Tables: lines between the headings, double-click one to fit the width, right-click a heading for more. Widths you drag now survive a restart. Heading and content now line up."
+  ],
+  "fi": [
+   "Taulukot: viivat otsikoiden välissä, kaksoisnapsautus sovittaa leveyden, otsikon oikea painike näyttää lisää. Vedetyt leveydet säilyvät uudelleenkäynnistyksessä. Otsikko ja sisältö ovat nyt kohdakkain."
+  ]
+ },
+ {
+  "version": "1.119.3",
+  "datum": "27.12.2026",
+  "de": [
+   "Behoben: Wer im Verlauf mit dem Entwickler tippte, während Claude noch prüfte, verlor den Text. Jetzt bleibt er, die Antwort von Claude wird daneben angeboten."
+  ],
+  "en": [
+   "Fixed: text typed in the history with the developer while Claude was still checking got lost. It now stays, and Claude’s answer is offered next to it."
+  ],
+  "fi": [
+   "Korjattu: keskustelussa kehittäjän kanssa kirjoitettu teksti katosi, jos Claude vielä tarkisti. Nyt se säilyy, ja Clauden vastausta tarjotaan sen vieressä."
+  ]
+ },
+ {
+  "version": "1.119.2",
+  "datum": "27.12.2026",
+  "de": [
+   "Ein Fall aus einem Nebenbefund bekommt einen besseren Titel und gleich sein Event. „To be Categorized“ wird nicht mehr von selbst vorgeschlagen."
+  ],
+  "en": [
+   "A case made from a side finding gets a better title and its event right away. “To be Categorized” is no longer suggested automatically."
+  ],
+  "fi": [
+   "Sivuhavainnosta tehty tapaus saa paremman otsikon ja heti tapahtumansa. ”To be Categorized” ei enää tule ehdotukseksi itsestään."
+  ]
+ },
+ {
+  "version": "1.119.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Behoben: Vorgeschlagene Tags gingen verloren, wenn man das Fenster nur mit „Fertig“ schloss. In „Meldungen“ gibt „Vorschlag nehmen“ jetzt mehreren alten Fällen auf einmal ihre Tags."
+  ],
+  "en": [
+   "Fixed: suggested tags were lost when you only closed the window with “Done”. In “Messages”, “Use suggestion” now gives several old cases their tags at once."
+  ],
+  "fi": [
+   "Korjattu: ehdotetut tunnisteet katosivat, jos ikkunan vain sulki painikkeella ”Valmis”. Kohdassa ”Viestit” ”Käytä ehdotusta” antaa nyt usealle vanhalle tapaukselle tunnisteet kerralla."
+  ]
+ },
+ {
   "version": "1.119.0",
   "datum": "27.12.2026",
   "de": [

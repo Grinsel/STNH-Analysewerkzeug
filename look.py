@@ -128,6 +128,8 @@ class Look:
         self.boxes: "weakref.WeakSet[ttk.Frame]" = weakref.WeakSet()      # Rahmen um Textfelder und Tabellen
         self.images: dict[str, tk.PhotoImage] = {}
         self.pills: dict[tuple, tk.PhotoImage] = {}
+        self.line: tk.PhotoImage | None = None               # Trennlinie zwischen den Überschriften einer Tabelle
+        self.arrows = {on: tk.PhotoImage(master=app, width=round(11 * app.scale), height=round(8 * app.scale)) for on in (False, True)}      # ▾, ohne und mit Filter
 
     @property
     def form(self) -> str:
@@ -188,6 +190,26 @@ class Look:
         st.element_create("Look.tab", "image", i["tab"], ("selected", i["tab_on"]), ("active", i["tab_lit"]), **opts)
         self._layouts()
 
+    def _lines(self):
+        """Dünne Linie am rechten Rand jeder Überschrift. Dort zieht man die Spalte breiter. Entsteht einmal in „clam“, das eigene Thema erbt sie."""
+        p, st = self.app.pal, self.style
+        wide = max(1, round(self.app.scale))
+        if self.line is None:
+            self.line = tk.PhotoImage(master=self.app, width=wide, height=8)
+            before = st.theme_use()
+            st.theme_use("clam")
+            st.element_create("Head.line", "image", self.line, border=0, sticky="ns", width=wide)
+            cell, *rest = st.layout("Treeview.Heading")
+            st.layout("Treeview.Heading", [cell, ("Head.line", {"side": "right", "sticky": "ns"}), *rest])
+            st.theme_use(before)
+        for on, img in self.arrows.items():                  # ▾ zum Filtern, eingeschaltet als Trichter in der Farbe des Themas
+            w, h, colour = img.width(), img.height(), p["accent"] if on else p["muted"]
+            for y in range(h):
+                half = max(w / 2 * (1 - y / (h * .7)), w / 9 if on else 0)
+                if half >= .5:
+                    img.put(colour, to=(round(w / 2 - half), y, max(round(w / 2 + half), round(w / 2 - half) + 1), y + 1))
+        self.line.put("#%02x%02x%02x" % mix(rgb(p["head"]), rgb(p["muted"]), .6), to=(0, 0, wide, 8))
+
     def _layouts(self):
         st = self.style
         inside = lambda element, pad, child: [(element, {"sticky": "nswe", "children": [(pad, {"sticky": "nswe", "children": [(child, {"sticky": "nswe"})]})]})]
@@ -206,6 +228,7 @@ class Look:
     def apply(self):
         """Nach jedem Wechsel von Farbe oder Form."""
         want = self.THEME if self.modern else "clam"
+        self._lines()
         if self.modern and self.THEME not in self.style.theme_names():
             self._create()
         elif self.modern:
@@ -364,8 +387,9 @@ class Pills(Dots):
                 text = text[:-1]
             text += "…"
         m.configure(image=app.look.pill(colour, wide, high), text=text, font=face, fg=PILLS[word][1],
-                    bg=p["sel" if row in self.tree.selection() else "field"], width=wide, height=box_[3] - 1)
-        m.place(x=box_[0] + round(2 * s), y=box_[1], width=wide, height=box_[3])
+                    bg=p["sel"] if row in self.tree.selection() else str(self.tree.tag_configure("even", "background")) if self.tree.tag_has("even", row) else p["field"], width=wide, height=box_[3] - 1)
+        middle = str(self.tree.column(self.column, "anchor")) == "center"
+        m.place(x=box_[0] + (max(0, box_[2] - wide) // 2 if middle else round(2 * s)), y=box_[1], width=wide, height=box_[3])
 
 
 # --------------------------------------------------------------------------

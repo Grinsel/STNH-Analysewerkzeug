@@ -172,6 +172,11 @@ class Run:
         self.save()
 
 
+def question() -> str:
+    """Prüfsumme der Frage an die KI. Ändert sie sich, sind ältere Läufe weiter lesbar, aber als „frühere Frage“ zu erkennen."""
+    return bc.digest([sweep.prompt(civics, bc.world([]), [], "de"), civics.IDLE, civics.NO_PROMISE])
+
+
 def before() -> dict[str, str]:
     """Fall -> Prüfsumme bis 1.102. Damals zählte auch die Lösung mit."""
     try:
@@ -329,7 +334,7 @@ class Engine:
             rest = "" if not left else ", noch etwa 1 Minute" if left == 1 else f", noch etwa {left} Minuten"
             self.say(f"{model}: Aufgabe {n} von {len(todo)}{rest}. Gespeichert wird nach jeder.")
             extra = fixed | {"seed": options["seed"] + r - 1}
-            result = self._analyse(self.cases[ids[0]], model, extra) if ids[0][0] == "a" else self._entries([self.cases[i] for i in ids], model, extra)
+            result = self._analyse(self.cases[ids[0]], model, extra, (run.d.get("rules") or {}).get("text")) if ids[0][0] == "a" else self._entries([self.cases[i] for i in ids], model, extra)
             if self.stopped():
                 return
             spent.append(result["secs"])
@@ -364,7 +369,7 @@ class Engine:
         out["got"] = judged(pack, w, out["answer"])
         return out
 
-    def _analyse(self, c: bc.Case, model: str, extra: dict) -> dict:
+    def _analyse(self, c: bc.Case, model: str, extra: dict, rules: str | None = None) -> dict:
         app, (mod, game) = self.app, self.paths
         desc = c.data["beschreibung"]
         if c.id not in self.contexts:
@@ -373,7 +378,7 @@ class Engine:
         can = app._abilities.get(model, set())
         look = bool(app.cfg.get("local_tools", True)) and "tools" in can
         reader = localtools.Reader({"mod": mod, "stellaris": game}, self.stopped) if look else None
-        prompt = bugsearch.build_bug_prompt(desc, self.contexts[c.id], with_tools=False, look=look)
+        prompt = bugsearch.build_bug_prompt(desc, self.contexts[c.id], with_tools=False, look=look, rules=rules)
         extra = extra | {"num_predict": 2 * localtools.ANSWER + (localtools.THINKING if "thinking" in can else 0)}
         out = self._ask(prompt, model, extra, reader, (lambda answer: bool(reader.looks)) if reader else None)
         out["looks"] = len(reader.looks) if reader else 0

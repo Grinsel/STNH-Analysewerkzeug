@@ -395,7 +395,8 @@ class Window(tk.Toplevel):
         self.txt = app._textbox(f, height=9)
         self.txt.master.pack(side="bottom", fill="x", pady=(8, 0))
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
-        self.tree = app._tree(f, self.COLUMNS)
+        self.tree = app._tree(f, self.COLUMNS, name="midas", picks=("level", "kind", "note", "claude", "known"), count=True)
+        self.tree.table.total = lambda: len(self.found)
         self.tree.tag_configure("off", foreground=app.pal["muted"])
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         self.raw = tk.Text(self)                             # was die KI gerade schreibt, bleibt unsichtbar

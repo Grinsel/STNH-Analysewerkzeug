@@ -19,16 +19,17 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import ttk
 
+import guard
 from lang import tr
 
 NAME, DOTTED = "ARGUS", "A.R.G.U.S."
 LONG = (("A.R.G.U.S.", "Automated Report Generator & Unified Scanner", "das ganze Werkzeug"),
-        ("MIDAS", "Mod Issue Detection & Analysis System", "die Großprüfung"),
-        ("SPOCK", "STNH Problem Observation & Checking Kit", "bester Beta-Tester 🖖"))
+        ("M.I.D.A.S.", "Mod Issue Detection & Analysis System", "die Großprüfung"),
+        ("S.P.O.C.K.", "STNH Problem Observation & Checking Kit", "bester Beta-Tester 🖖"))
 HERE = Path(__file__).resolve().parent
 FOLDER = HERE / "icons"
 ICONS = {"cross": "Fadenkreuz", "ring": "Ring"}
-FILES = {"cross": "argus-fadenkreuz", "ring": "argus-ring", "midas": "midas"}
+FILES = {"cross": "argus-fadenkreuz", "ring": "argus-ring", "midas": "midas", "spock": "spock"}      # S.P.O.C.K. hat kein Fenster und darum keine .ico
 SIZES = (16, 20, 24, 28, 32, 36, 40, 48, 56, 60, 64, 72, 80, 96, 128, 144, 192, 256)      # jede ist eigens gezeichnet, umgerechnet wird nichts
 APP_ID = "STNH.ARGUS"                            # unter Windows: eigener Platz in der Taskleiste statt des Zeichens von Python
 LINK = "ARGUS (STNH).lnk"
@@ -182,7 +183,7 @@ def shortcut(which: str) -> str:
     """Legt die Verknüpfung an und nennt ihren Ort. Gibt es sie schon, bekommt sie nur das gewählte Zeichen."""
     exe, args = starter()
     env = os.environ | {"ARGUS_LINK": LINK, "ARGUS_EXE": exe, "ARGUS_ARGS": args, "ARGUS_DIR": str(HERE), "ARGUS_ICON": f"{path(which, '.ico')},0"}
-    out = subprocess.run(["powershell", "-NoProfile", "-Command", SCRIPT], capture_output=True, text=True, errors="replace", timeout=30, env=env,
+    out = subprocess.run([guard.system("powershell.exe"), "-NoProfile", "-Command", SCRIPT], capture_output=True, text=True, errors="replace", timeout=30, env=env,
                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     if out.returncode:
         raise OSError(out.stderr.strip().splitlines()[0] if out.stderr.strip() else "powershell")
@@ -198,7 +199,7 @@ def about(parent, app) -> None:
     f = ttk.Frame(parent)
     f.pack(fill="x", pady=(4, 0))
     for n, (name, words, what) in enumerate(LONG):
-        img = small(app, chosen(app.cfg) if n == 0 else "midas", round(48 * app.scale)) if n < 2 else None
+        img = small(app, (chosen(app.cfg), "midas", "spock")[n], round(48 * app.scale))
         ttk.Label(f, **({"image": img} if img else {})).grid(row=2 * n, column=0, rowspan=2, padx=(0, 14), pady=(0, 12))
         ttk.Label(f, text=name, style="Head.TLabel").grid(row=2 * n, column=1, sticky="sw")
         ttk.Label(f, text=f"{words}  ·  {tr(what)}").grid(row=2 * n + 1, column=1, sticky="nw", pady=(0, 12))

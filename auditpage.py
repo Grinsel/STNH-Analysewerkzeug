@@ -69,7 +69,7 @@ class AuditPage:
         self.tree.configure(yscrollcommand=sb.set)
         self.tree.pack(side="left", fill="both", expand=True)
         sb.pack(side="left", fill="y")
-        tables.Table(self.tree)
+        tables.Table(self.tree, name="audit")
         widetable.Wide(self.tree, app.scale)
         self.hint = EmptyHint(self.tree, self.var_new, self.fill)
         self.tree.tag_configure("group", font=("Segoe UI", 10, "bold"))

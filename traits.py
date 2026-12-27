@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import sweepbase
-from sweepbase import NUMBER, TEXT, Finding, Item, check_text, parse, said, short, values, variables
+from sweepbase import acting, NUMBER, TEXT, Finding, Item, check_text, parse, said, short, values, variables
 
 NAME, ENGLISH = "Anführereigenschaften", "Leader trait"
 FOLDER = "common/traits/"
@@ -99,11 +99,15 @@ def build(ix, index, game_root: Path) -> World:
     for rel, lines in ix.lines.items():
         if rel.startswith((FOLDER, "common/name_lists/", "common/random_names/")) or not rel.endswith(".txt"):
             continue
+        asked: dict[int, list[str]] = {}
         for no, line in enumerate(lines, 1):
             if "trait" in line.lower():
                 for said in ASKED.findall(line.split("#", 1)[0]):
                     if (key := names.get(said.lower())) and key not in w.used:
-                        w.used[key] = f"{rel}:{no}"
+                        asked.setdefault(no, []).append(key)
+        for no in sorted(acting(lines, set(asked))) if asked else ():      # nur, wo auch etwas davon abhängt
+            for key in asked[no]:
+                w.used.setdefault(key, f"{rel}:{no}")
     return w
 
 

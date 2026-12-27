@@ -295,7 +295,7 @@ class Window(tk.Toplevel):
         return [x for x in self.gaps.open if self.on.get(x)]
 
     def _click(self, e):
-        if self.tree.identify_region(e.x, e.y) == "cell" and self.tree.identify_column(e.x) == "#1" and (i := self.tree.identify_row(e.y)):
+        if self.tree.identify_region(e.x, e.y) == "cell" and self.tree.table.column_at(e.x) == "on" and (i := self.tree.identify_row(e.y)):
             self.toggle([i])
 
     def toggle(self, ids):

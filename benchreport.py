@@ -54,7 +54,7 @@ def _texts(v) -> list[str]:
     return [t for x in v[:4] if (t := _text(x))] if isinstance(v, list) else []
 
 
-FIELDS = {"when": _text, "size": _text, "tool": _text, "mod": _text, "edition": _text, "ollama": _text, "stops": _number, "judged": _number, "load_s": _number, "gpu": _number, "run": _text,
+FIELDS = {"when": _text, "size": _text, "tool": _text, "mod": _text, "edition": _text, "ollama": _text, "question": _text, "stops": _number, "judged": _number, "load_s": _number, "gpu": _number, "run": _text,
           "model": {"name": _text, "digest": _text, "bytes": _number, "params": _text, "quant": _text},
           "options": {"num_ctx": _number, "temperature": _number, "seed": _number, "answers": _text, "local_tools": lambda v: v is True},
           "machine": {"gpu": _texts, "ram": _text, "cpu": _text, "system": _text}}

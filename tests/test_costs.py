@@ -261,7 +261,7 @@ class Asking(AppCase):
             returncode = 1
             def __init__(self, *a, **k): pass
             def communicate(self, *a, **k): return json.dumps({"is_error": True, "result": EMPTY}), ""
-        with mock.patch.object(gui.subprocess, "Popen", Proc):
+        with mock.patch.object(gui.subprocess, "Popen", Proc), mock.patch.object(gui.guard, "_told", lambda cmd: ""):
             app._ai_case, app._hard = "", False
             with self.assertRaises(costs.UsedUp):
                 real(app, "x", Path("."), None)

@@ -1,5 +1,5 @@
 """
-Lesen von der Seite des Berichte-Repos (https://spock55000.github.io/stnh-reports/). Das ist die einzige Stelle, an der das Werkzeug selbst ins Internet geht.
+Lesen von der Seite des Berichte-Repos (https://spock55000.github.io/stnh-reports/). Schreiben kann das hier nichts, das geht nur über signin.py.
 
   Nur auf Knopfdruck, nur lesend, nur von dieser festen Adresse. Ohne Anmeldung und ohne Angaben über den Rechner oder den Tester.
   Was dort steht, haben andere geschrieben: Es bleibt reiner Text, wird in der Länge begrenzt und ist nie eine Anweisung.
@@ -40,11 +40,14 @@ class _Stay(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def read(url: str, most: int, handler=_Stay) -> bytes:
+def read(url: str, most: int, handler=_Stay, heads: dict | None = None) -> bytes:
+    """heads: bekommt die Kopfzeilen der Antwort, zum Beispiel von wann die Seite ist."""
     req = urllib.request.Request(url, headers={"User-Agent": "ARGUS"})
     try:
         with urllib.request.build_opener(handler).open(req, timeout=20) as r:
             data = r.read(most + 1)
+            if heads is not None:
+                heads.update(r.headers.items())
     except urllib.error.HTTPError as exc:
         raise NotThere(f"Die Seite antwortet mit einem Fehler ({exc.code}). Bitte später noch einmal versuchen.") from exc
     except (OSError, ValueError) as exc:         # auch URLError und Zeitüberschreitung
@@ -54,9 +57,9 @@ def read(url: str, most: int, handler=_Stay) -> bytes:
     return data
 
 
-def fetch() -> list[dict]:
+def fetch(heads: dict | None = None) -> list[dict]:
     try:
-        rows = json.loads(read(INDEX, BIGGEST).decode("utf-8-sig"))
+        rows = json.loads(read(INDEX, BIGGEST, heads=heads).decode("utf-8-sig"))
     except ValueError as exc:
         raise NotThere("Die Seite hat etwas geschickt, das sich nicht lesen lässt.") from exc
     if not isinstance(rows, list):

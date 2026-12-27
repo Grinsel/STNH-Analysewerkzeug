@@ -13,11 +13,10 @@ Verworfenem immer mit Grund.
 
 ### Als Nächstes, in dieser Reihenfolge
 
-Aufträge der zweiundzwanzigsten Runde, Einzelheiten in `2026-12-27_zweiundzwanzigste-runde.md`. G110 steht in `2026-12-26_einundzwanzigste-runde.md`.
+Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanzigste-runde.md`. G110 steht zusätzlich in `2026-12-26_einundzwanzigste-runde.md`.
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G110 | Aus dem Werkzeug ins Berichte-Repo melden | wartet auf die GitHub-App von Spock |
 
 ### Später
 
@@ -197,6 +196,22 @@ Aufträge der zweiundzwanzigsten Runde, Einzelheiten in `2026-12-27_zweiundzwanz
 | G117 | Einstellungen in Bereiche sortiert, der letzte wird gemerkt | 1.117.0 |
 | G120 | Nebenbefund aus der Erklärung als eigener Entwurf | 1.118.0 |
 | G121 | „Meldungen“ sieht nach neuen Fällen, wenn das Fenster nach vorn kommt | 1.119.0 |
+| G122 | Tags gehen beim Schließen nicht mehr verloren, „Vorschlag nehmen“ für mehrere Fälle | 1.119.1 |
+| G131 | Nebenbefund mit besserem Titel und Event, kein „To be Categorized“ von selbst | 1.119.2 |
+| G125 | Getippte Antwort bleibt, die von Claude wird angeboten | 1.119.3 |
+| G127 | Tabellen: Trennlinien, Doppelklick passt Breite an, Breiten werden gemerkt | 1.120.0 |
+| G123 | Listen filtern an der Überschrift, mehrere Werte und Spalten zugleich | 1.121.0 |
+| G132 | Tabellen: Strg + C für Excel, Spalten ausblenden, getönte Zeilen, Anzahl darunter | 1.122.0 |
+| G133 | Tabellen: Spalten verschieben, als CSV speichern, Filter unter einem Namen merken | 1.123.0 |
+| G128 | Verlauf und Nebenbefund an drei Stellen unter einem Namen, auch aus „KI-Analyse“ | 1.124.0 |
+| G130 | Bugreport links in vier Blöcken mit festen Spalten | 1.125.0 |
+| G129 | „Über A.R.G.U.S.“: Punkte in allen Namen, Icon für S.P.O.C.K. | 1.125.1 |
+| G126 | Sicherheit gründlich geprüft, Wächter in den Tests, `SICHERHEIT.md` | 1.126.0 |
+| G124 | Mit dem Berichte-Repo abgleichen: lesen (1.127.0) und eigenen Status zurückgeben | 1.132.0 |
+| G134 | M.I.D.A.S. genauer: Wirkung statt Abfrage, Start des Reichs, nur fragen, wo etwas versprochen wird | 1.128.0 |
+| G135 | Regeln für die lokale KI an gelösten Fällen messen | 1.129.0 |
+| G136 | Stellaris-Fassungen vergleichen, Teil 1: sichern und vergleichen | 1.130.0 |
+| G110 | Aus dem Werkzeug ins Berichte-Repo melden | 1.131.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

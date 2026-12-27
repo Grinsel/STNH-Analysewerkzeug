@@ -20,14 +20,16 @@ from appcase import AppCase  # noqa: E402
 class Files(unittest.TestCase):
     def test_every_picture_is_there(self):
         for which in brand.FILES:
+            for n in brand.SIZES:
+                raw = brand.path(which, f"-{n}.png").read_bytes()
+                self.assertEqual(struct.unpack(">II", raw[16:24]), (n, n))      # genau so groß, wie der Name sagt
+            if which == "spock":                             # hat kein eigenes Fenster
+                continue
             ico = brand.path(which, ".ico").read_bytes()
             count = struct.unpack("<HHH", ico[:6])[2]
             self.assertEqual({ico[6 + 16 * i] or 256 for i in range(count)}, set(brand.SIZES))
             small = brand.path(which, "-tk.ico").read_bytes()
             self.assertEqual({small[6 + 16 * i] for i in range(struct.unpack("<HHH", small[:6])[2])}, {16, 32})
-            for n in brand.SIZES:
-                raw = brand.path(which, f"-{n}.png").read_bytes()
-                self.assertEqual(struct.unpack(">II", raw[16:24]), (n, n))      # genau so groß, wie der Name sagt
 
     @unittest.skipUnless(sys.platform == "win32", "nur Windows")
     def test_windows_gets_a_picture_of_its_own_for_every_scaling(self):
@@ -80,7 +82,9 @@ class InTheTool(AppCase):
         self.assertEqual([str(b.cget("style")) for b in w.btn_icons.values()], ["TButton", "Accent.TButton"])
         self.assertTrue(all(str(b.cget("image")) for b in w.btn_icons.values()))
         words = [str(x.cget("text")) for x in app._widgets(w.pages["about"]) if "text" in x.keys()]
-        self.assertTrue(all(any(long in t for t in words) for _, long, _ in brand.LONG))
+        self.assertTrue(all(any(long in t for t in words) and name in words for name, long, _ in brand.LONG))
+        self.assertTrue(all(name.count(".") == 5 for name, _, _ in brand.LONG))
+        self.assertEqual(sum(bool(str(x.cget("image"))) for x in app._widgets(w.pages["about"]) if "image" in x.keys()), 3)
         w.close()
 
     def test_header_takes_a_drawn_size(self):

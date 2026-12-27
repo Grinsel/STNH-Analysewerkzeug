@@ -88,7 +88,7 @@ class CellTip(HeadTip):
     def _moved(self, e):
         t = self.widget
         n = int(t.identify_column(e.x)[1:] or 0) if t.identify_region(e.x, e.y) == "cell" else 0
-        row = t.identify_row(e.y) if n and t["columns"][n - 1] == self.column else ""
+        row = t.identify_row(e.y) if n and str(t.column(f"#{n}", "id")) == self.column else ""
         if row != self.row:
             self.hide()
             self.row, self.text = row, self.of(row) if row else ""

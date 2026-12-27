@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen
-Ergebnis: –
+Status: offen (wartet auf Spock: Pull Requests 148 bis 164 ansehen und übernehmen, unten steht die Testliste)
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1. Sicherheit (G126) ist 1.126.0. Abgleich (G124, Teil 1) ist 1.127.0. M.I.D.A.S. (G134) ist 1.128.0. Regeln messen (G135) ist 1.129.0. Stellaris-Fassungen (G136, Teil 1) sind 1.130.0. Melden (G110) ist 1.131.0. Zurückschreiben (G124, Teil 2) ist 1.132.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -250,3 +250,176 @@ Spock hat die GitHub-App angelegt. **Client ID:** `Iv23liD122zn4e0kYND8`. Sie is
 
 - Noch nicht geprüft: ob „Device Flow“ eingeschaltet ist, ob nur „Issues: Read and write“ erlaubt ist und ob die App nur für `stnh-reports` installiert ist. Schlägt das Anmelden fehl, soll das Werkzeug sagen, woran es liegt.
 - In den Tests nie wirklich melden, nur mit nachgestellten Antworten. Den ersten echten Bericht schickt Spock selbst.
+
+## 2026-12-27 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.119.0) auf.
+
+
+**G122 · Tags bleiben, 1.119.1**
+
+- „Fertig“ und die Eingabetaste übernehmen, was angekreuzt ist. Esc und das X schließen nur.
+- Bei mehreren markierten Fällen ändert „Fertig“ allein nichts. „Vorschlag nehmen“ gibt dort jedem Fall ohne Tags seinen eigenen. Wer schon Tags hat, bleibt ganz, wie er ist.
+- Ein einzelner markierter Fall ohne Tags zeigt in „Meldungen“ jetzt auch gleich seinen Vorschlag.
+
+**G131 · Besserer Titel, 1.119.2**
+
+- Titel ist der erste Satz, höchstens 100 Zeichen, ohne Klammern mit Dateien. Dein Beispiel endet jetzt bei „… wird über on_fail gestartet“. Der volle Text steht weiter in der Beschreibung.
+- Nach „↗ Fall öffnen“ steht die Eingabe im Titel, alles markiert.
+- Die erste Event-ID im Text wird „Letztes Event“.
+- „To be Categorized“ kommt nur noch von Hand. In alten Fällen, in denen es schon gewählt ist, bleibt es.
+
+**G125 · Getipptes bleibt, 1.119.3**
+
+- Steht im Feld „Antwort“ schon etwas, wird es nie ersetzt. Darunter erscheint „Antwort von Claude übernehmen“. Danach heißt der Knopf „Eigene Antwort zurückholen“. Beide sind im Fall gespeichert.
+- Auch Name, Datum, Art und Nachricht bleiben, wenn sie sich in der Zwischenzeit geändert haben.
+- „Erklärung für dich“ lässt sich nicht von Hand ändern. Kommt eine neue, steht die alte darunter als „Frühere Erklärung“.
+
+**G127 · Spalten bedienen, 1.120.0**
+
+- Gilt für alle Tabellen. Zu greifen ist die Linie jetzt schon sechs Pixel daneben, bei 225 % entsprechend mehr.
+- Mittig stehen Angaben fester Länge bis 180 Pixel Spaltenbreite, zum Beispiel Status, Art, Angelegt, Link, Ablage und Zahlen. Titel und längere Texte stehen links. „Analyse“ bleibt links, weil dort die Ampel sitzt.
+- Breiten sind je Tabelle gespeichert und unabhängig von der Vergrößerung.
+- Im Rechtsklick kommt mit G123 der Filter dazu.
+
+**G123 · Listen filtern, 1.121.0**
+
+- ▾ an der Überschrift, Rechtsklick auf sie zeigt „▾ Filtern …“ ganz oben. Jeder Haken wirkt sofort. Ab elf Werten gibt es ein Suchfeld, „Alle“ und „Keine“ gelten dann nur für die gefundenen.
+- Die Zahl je Wert rechnet die Filter der anderen Spalten schon ein, wie in Excel.
+- **Meldungen:** Status, Art, Titel (für offene Rückfragen), Einschätzung, Analyse, Tags, Ablage, Nachtesten. Die beiden Auswahllisten oben bleiben als Abkürzung und zeigen immer dasselbe. Wer an „Ablage“ das Archiv wählt, sieht es auch, wenn es sonst ausgeblendet ist.
+- **Lokalisierung:** Kategorie, Im Spiel, Spielstand. Für den Status gibt es dort schon die Haken über der Liste, ein zweiter Filter hätte sich mit ihnen widersprochen.
+- Nur sichtbare Zeilen sind markiert. „Status setzen“, Strg + A und Zusammenlegen treffen also nie etwas Verstecktes.
+- Bei einem Sprachwechsel fallen die Filter weg, außer in Meldungen und Lokalisierung.
+
+**G132 · Tabellen wie in Excel, 1.122.0**
+
+- Strg + C und „Nur diese Zelle kopieren“ gibt es in jeder Tabelle. Vor `=`, `+`, `-` und `@` kommt ein Hochkomma, Zahlen wie -5,3 bleiben Zahlen.
+- Kopiert wird, was man sieht: nur sichtbare Spalten, in der Reihenfolge der Anzeige.
+- Lokalisierung hat keine getönten Zeilen, dort trägt jede Zeile schon die Farbe ihres Befunds.
+- Die Anzahl steht unter MIDAS, Ähnliche Fehler, Lokalisierung, Texte, Mod-Versionen und den Läufen der Benchmarks. „Meldungen“ nennt sie schon oben. Unter den Treffern der Fehlersuche ist zu wenig Platz.
+
+**G133 · Tabellen wie in Excel, Teil 2, 1.123.0**
+
+- Verschieben: Ab acht Pixeln Weg wird gezogen, darunter ist es ein Klick zum Sortieren. In Listen mit Gruppen bleibt die Spalte mit den Namen vorn.
+- CSV: im Rechtsklick auf eine Überschrift. Listen mit Gruppen (Prüfungen, Log-Fehler, Abhängigkeiten) haben den Punkt nicht, dort passt eine flache Datei schlecht. Die vorhandenen Ausgaben sind unverändert.
+- Gemerkte Filter: „💾 Merken …“ über der Liste oder im Rechtsklick. Gibt es einen Wert nicht mehr, fällt er weg, und über der Liste steht, welcher.
+
+**G128 · Verlauf und Nebenbefund leicht finden, 1.124.0**
+
+- „💬 Entwickler …“ steht an den drei Stellen, der alte Knopf unten rechts ist weg. Mit Nachrichten heißt er „💬 Entwickler (3)“.
+- In „Meldungen“ steht 💬 vor jedem Fall mit Nachrichten, bei offener Frage 💬❓. Ein Klick darauf öffnet den Fall mit seinem Verlauf, das Fenster gehört ja zum offenen Fall. Am Filter von „Titel“ gibt es dazu „mit Nachrichten“.
+- „＋ Neuer Fall aus Markierung“ erscheint oben rechts, sobald „KI-Analyse“ gewählt ist, auch im Rechtsklick. Danach steht daneben „↗ Fall öffnen“.
+- Claude nennt Nebenbefunde jetzt in einem eigenen Abschnitt und offene Prüfungen getrennt darunter. „Nicht geprüft“ ist also kein Nebenbefund. In alten Antworten fehlt der Abschnitt, dort markierst du weiter selbst.
+- Sternchen und Akzente sind in „KI-Analyse“ nur verdeckt. Gespeichert wird der Text unverändert.
+- **Frage:** Der Knopf „Verlauf“ unten im Hauptfenster zeigt das Protokoll des Werkzeugs. Soll er „Protokoll“ heißen, damit er nicht mehr in die Irre führt?
+
+**G130 · Bugreport links aufgeräumt, 1.125.0**
+
+- Aufteilung wie im Bild, `fieldgrid.py` rechnet sie aus. Wie viele Spalten passen, hängt vom Platz und vom breitesten Feld ab, also auch von Sprache und Vergrößerung.
+- Fehlen Felder, rücken die anderen auf, und das letzte einer Reihe füllt sie aus. „▸ Weitere Felder“ steht rechts oben im Block „Fall“.
+- „Rechner“ lässt sich nicht zuklappen: Betriebssystem, Laden und Spielmodus gehen fast immer in den Bericht. Bei Textfehlern und Balance verschwindet der Block ganz.
+- Die Blöcke haben Überschriften, aber keinen eigenen Rahmen. Das spart Höhe, denn mit den Beschriftungen darüber ist die Seite ohnehin länger geworden. Sie rollt.
+
+**G129 · „Über A.R.G.U.S.“, 1.125.1**
+
+- Alle drei Namen mit Punkten, der Bereich in den Einstellungen auch. Ein eigenes Fenster gibt es seit 1.117.0 nicht mehr.
+- Der Vulkanische Gruß liegt in allen 18 Größen in `icons/`, eine `.ico` gibt es dafür nicht.
+
+**G126 · Sicherheit, 1.126.0**
+
+Geprüft habe ich alle Stellen, die Programme starten, fremde Dateien lesen, löschen oder ins Internet gehen. Das ist behoben:
+
+- **Claude** bekommt nur noch Read, Grep und Glob, nur für die genannten Ordner. Einstellungen und Startbefehle, die jemand in einen Mod-Ordner legt, gelten nicht mehr. Kennt eine ältere Fassung von Claude Code die Schalter nicht, lässt das Werkzeug sie weg und verbietet Schreiben und Befehle wie bisher einzeln.
+- **Programme von Windows** startet das Werkzeug mit vollem Pfad. Pfade und Namen sind nie mehr Teil eines Befehls.
+- **git** übernimmt keine Einstellungen aus einem fremden Verlauf, die etwas starten könnten.
+- **Zip-Dateien und Spielstände** haben eine Obergrenze beim Entpacken.
+- **Testmod:** „Öffnen“ startet nur Text und Bilder, sonst öffnet sich der Ordner. Namen, die aus dem Ordner hinausführen, gelten nicht.
+- **Fall holen** überschreibt nie eine andere Datei gleichen Namens.
+- **Papierkorb:** Verknüpfungen auf andere Ordner werden nie gelöscht.
+
+**Der Wächter** ist `tests/test_guard.py`, die Regeln dazu stehen in `SICHERHEIT.md`.
+
+**Bitte testen:** eine Analyse und eine Rückfrage mit dem echten Claude. Die Schalter habe ich nur an der Hilfe von Claude Code geprüft, nicht mit einer Anfrage, denn die kostet Kontingent. Deine eigenen Einstellungen von Claude Code, zum Beispiel ein fest gewähltes Modell, gelten in neueren Fassungen für das Werkzeug nicht mehr.
+
+**Bitte gegenprüfen**, wie du es vorgeschlagen hast.
+
+**G124 · Mit dem Berichte-Repo abgleichen, Teil 1, 1.127.0**
+
+- An der echten `index.json` nachgesehen: 30 Berichte, alle Feldnamen stimmen. `status` ist dort zurzeit überall `open`, das gilt als „gemeldet“.
+- „Von wann ist die Seite?“ lässt sich ablesen, es steht oben im Fenster.
+- „Haken“ sind markierte Zeilen, wie in den anderen Listen. „Später“ gilt nur für das offene Fenster.
+- Entscheidungen, Nummern und Namen liegen in `staende/repo.json`, nicht im Fall. So kann der Name in keine KI-Anfrage und kein Paket geraten.
+- „Von“ heißt bei eigenen Fällen „ich“, bei geholten steht der Name. Dein Name steht im Repo auch bei Berichten, die der Bot eingelesen hat.
+- „Nur bei dir“ zählt gemeldete Fälle. Wie viele Entwürfe, Vorschläge und archivierte es außerdem gibt, steht darunter.
+- „Bei dir zuletzt geändert“ ist das Datum der Datei. Wann genau du einen Status gesetzt hast, merkt sich das Werkzeug bisher nicht.
+
+**G134 · M.I.D.A.S. genauer, 1.128.0**
+
+An einer echten Beta nachgerechnet (287b59, 305 Staatselemente, ohne KI): Von 37 Verdachtsfällen „Keine Wirkung“ bleiben 14.
+
+- **Wirkung statt Abfrage:** Steht die Abfrage nur in einem Text, einem Bild, einem Tooltip oder im Verhalten der KI-Reiche, zählt sie nicht. Das gilt für alle drei Bereiche. In einem Eintrag steht dann „Nur für eine Anzeige fragt danach“.
+- **Start des Reichs:** Die lokale KI sieht jetzt, was ein Reich mit dem Staatselement bekommt, aus den Startskripten und bei fest vorgegebenen Reichen. Die Talosianer bekommen dort `trait_survivor_talos`, genau das verspricht ihr Tooltip. Dieser Verdacht ist weg.
+- **Nicht fragen,** wenn kein Tooltip etwas verspricht oder Skript und Beschreibung wie im Grundspiel sind.
+- **Mehrere Zeilen zu einem Sammelfall** gibt es schon seit einer früheren Runde: Zeilen markieren, „Als ein Sammelfall …“. Jeder Fund steht darin mit Datei und Zeile.
+- **Benchmarks:** Neue Spalte „Frage“ mit „wie heute“ oder „frühere“, beim Vergleich steht ein Hinweis dabei. Alte Läufe bleiben lesbar und gelten als „alte Bewertung“, bis du „Neu bewerten“ drückst.
+- **Bitte einmal** `python benchcases.py` laufen lassen, wenn 7e555e79 installiert ist. Bei einzelnen echten Fällen kann sich die Prüfsumme geändert haben. Hier ist eine andere Beta installiert.
+
+**G135 · Regeln an gelösten Fällen messen, 1.129.0**
+
+- **Nachgesehen:** Bisher stand im Fall nur die letzte Analyse. Ab jetzt hebt er die letzte eigene Analyse jeder KI auf. Für ältere Fälle liest das Werkzeug die Antwort der lokalen KI aus dem Debug-Ordner, soweit er noch da ist.
+- **Geklärt** ist eine Ursache durch Claude, durch eine Nachricht des Entwicklers („Fehler bestätigt“, „Lösung bestätigt“, „Ist eingebaut“) oder durch deinen Status ab „bestätigt“.
+- **Vorschlag** für dein Urteil: Kommen dieselben Schlüssel und Dateien vor? Mehr kann das Werkzeug ohne KI nicht sagen, darum entscheidest du.
+- **Der Vergleich** läuft über die Benchmarks, mit deinen Fällen und den fünf festen Analysen, auf Wunsch dreimal je Fall. Zwei Läufe entstehen, „heutige Regeln“ und „Entwurf“. Anhalten und Fortsetzen geht wie immer.
+- **Ehrlich gezählt:** Fälle, aus denen die Regel stammt, stehen getrennt. In der Bilanz zählen nur die übrigen.
+- Bewertet wird im Vergleich automatisch, wieder nach Schlüsseln und Dateien. Im Fenster „Benchmarks“ kannst du jedes Urteil von Hand ändern, dann ändert sich auch der Vergleich.
+- Eigene Fälle haben lange Nummern. Ein Bericht nimmt sie nicht mit, und für diese Läufe ist „Bericht speichern“ aus.
+- Mit einer echten KI ist das hier nicht gelaufen, weder der Entwurf noch der Vergleich.
+
+**G136 · Stellaris-Fassungen vergleichen, Teil 1, 1.130.0**
+
+An einem echten Stellaris v4.6.2 ausprobiert: Sichern dauert dort rund eine Sekunde und braucht 15 MB.
+
+- **Bitte gleich einmal sichern,** bevor 4.7 kommt: Reiter „Mod-Versionen“, „🪐 Stellaris-Fassungen vergleichen …“, „📦 Stand sichern“.
+- Gesichert sind `common`, `events`, `interface` und die Texte auf Englisch und Deutsch. Bilder, Töne und gepackte Erweiterungen nicht.
+- Verglichen wird wie in „Mod-Versionen“ nach Definitionen. Was nur in eine andere Datei umgezogen ist, gilt nicht als weggefallen, und ein Name in einem Kommentar zählt nicht als benutzt.
+- Ein echtes Update konnte ich nicht vergleichen, nur ein nachgestelltes. Mit der installierten Mod dauerte das rund zwölf Sekunden.
+- Im Entwurf stehen Namen, Pfade und der Bezug zur Mod, nie der Code des Spiels.
+
+**G110 · Ins Berichte-Repo melden, 1.131.0**
+
+- **Noch nie wirklich gelaufen.** Angemeldet und gemeldet wurde nur mit nachgestellten Antworten, wie du es wolltest. Den ersten echten Bericht schickst du.
+- **Schlägt das Anmelden fehl,** sagt das Werkzeug, woran es liegt: „Device Flow“ aus, App nicht installiert, Recht „Issues“ fehlt, Code abgelaufen.
+- Ein „Client secret“ braucht es nirgends. Läuft der Zugang ab, erneuert ihn das Werkzeug damit, was GitHub ihm bei der Anmeldung gegeben hat.
+- **Der Text** hat dieselben Überschriften wie das Formular. Steht in einem Feld selbst eine Überschrift, „Status: …“ oder ein @Name, wird das entschärft. Sonst könnte ein Bericht das Repo etwas tun lassen oder jemanden benachrichtigen.
+- **Stand der Lösung** steht als erster Satz unter „Suggested fix“: „Tested in a local patch mod.“ oder „Not tested in-game.“
+- **Anhänge** wie besprochen: Danach öffnen sich der Bericht und der Ordner. Im Formular gibt es das Feld nach dem Absenden nicht mehr, darum gehören sie in einen Kommentar.
+- Kommt keine Antwort, sagt das Werkzeug, dass es vielleicht trotzdem angekommen ist, und fragt vor einem zweiten Versuch.
+- Gibt es schon einen Beitrag in Discord, steht sein Link im Bericht. Der Abgleich erkennt den Fall dann von selbst.
+
+**G124 · Teil 2, zurückschreiben, 1.132.0**
+
+- **Status:** In „Anderer Status“ steht „🌐 Meinen ins Repo geben …“, aber nur für Angemeldete mit Rechten im Repo. Nach einer Rückfrage schreibt das Werkzeug einen Kommentar „Status: …“ in den Bericht, darauf hört das Repo schon. So steht im Verlauf auch, wer es war.
+- Immer nur einer auf einmal, jeder mit seiner Vorschau.
+- **Fehlende Fälle:** In „Nur bei dir“ öffnet „🌐 Melden …“ den Fall mit der Vorschau aus G110.
+- **Beide geändert:** Das Werkzeug merkt sich beide Stände vom letzten Abgleich. Haben sich seitdem beide geändert, steht das da, und es schlägt nichts vor.
+
+**Kurze Testliste für Spock**, das Wichtigste zuerst:
+
+1. **Stellaris sichern**, bevor 4.7 kommt: Reiter „Mod-Versionen“, „🪐 Stellaris-Fassungen vergleichen …“, „📦 Stand sichern“.
+2. **Eine Analyse und eine Rückfrage mit dem echten Claude.** Seit G126 hat er engere Rechte, das konnte ich nicht mit einer echten Anfrage prüfen.
+3. **Meldungen:** An „Status“ das ▾ anklicken, „angenommen“ und „behoben“ zusammen wählen. Dann Spalten ziehen, verschieben, doppelt auf die Trennlinie klicken, mit Strg + C nach Excel kopieren.
+4. **Tags:** Mehrere alte Fälle markieren, „🏷 Tags …“, „Vorschlag nehmen“.
+5. **Entwickler:** Auf 💬 vor einem Titel klicken. In „KI-Analyse“ Text markieren und „＋ Neuer Fall aus Markierung“ drücken.
+6. **Bugreport:** Sieht die linke Seite so aus, wie du es im Bild meintest, auch in einem schmalen Fenster?
+7. **🔄 Abgleichen:** Stimmen die drei Gruppen, zum Beispiel `TH_mia_fleet_1` und Nr. 14?
+8. **Anmelden und melden:** Erst nur anmelden und wieder abmelden. Dann einen Fall mit dem Titel „Test“ melden und im Repo schließen.
+9. **📐 Regeln messen …:** Ein paar Fälle beurteilen, dann einen Entwurf und einen Vergleich.
+10. **M.I.D.A.S.:** Die Staatselemente neu einlesen. Sind die verbliebenen Verdachtsfälle „Keine Wirkung“ besser als vorher?
+
+**Nicht geprüft:** alles, was man mit eigenen Augen sehen muss. Außerdem jede echte Anfrage an Claude, an die lokale KI und an GitHub, ein echtes Stellaris-Update, mehrere Bildschirme mit verschiedener Vergrößerung und Linux.
+
+**Offene Fragen**, sie halten nichts auf:
+- Soll der Knopf „Verlauf“ unten im Hauptfenster „Protokoll“ heißen (siehe G128)?
+- „Rechner“ im Bugreport zuklappbar machen, oder reicht es so (siehe G130)?
+
+Damit ist die Runde fertig, alle 16 Punkte sind gebaut. G27 wartet weiter auf ein echtes `game.log`, der Claude von Grinsel hält hier an.
