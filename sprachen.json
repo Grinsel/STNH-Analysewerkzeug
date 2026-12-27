@@ -11658,5 +11658,93 @@
  "Karte:": {
   "en": "Map:",
   "fi": "Kartta:"
+ },
+ "Das ist ein anderer Fehler": {
+  "en": "This is a different bug",
+  "fi": "Tämä on eri vika"
+ },
+ "Der Nachtest ist schon eingetragen.": {
+  "en": "The retest has already been recorded.",
+  "fi": "Uusintatesti on jo kirjattu."
+ },
+ "Prüft dieser Punkt einen Fall nach, den du schon gemeldet hast?": {
+  "en": "Does this point retest a case you have already reported?",
+  "fi": "Testaako tämä kohta uudelleen tapauksen, jonka olet jo ilmoittanut?"
+ },
+ "➕ Nachtrag …": {
+  "en": "➕ Reply …",
+  "fi": "➕ Vastaus …"
+ },
+ "Den vorbereiteten Nachtrag ansehen, kopieren oder ins Repo senden": {
+  "en": "Look at the prepared reply, copy it or send it to the repo",
+  "fi": "Katso valmisteltua vastausta, kopioi se tai lähetä repoon"
+ },
+ "Gehört das zu diesem Fall, den du schon gemeldet hast?\n\n• {}\n\nJa trägt es dort als Nachtest ein. Nein legt einen neuen Entwurf an.": {
+  "en": "Does this belong to a case you have already reported?\n\n• {}\n\nYes records it there as a retest. No creates a new draft.",
+  "fi": "Kuuluuko tämä tapaukseen, jonka olet jo ilmoittanut?\n\n• {}\n\nKyllä kirjaa sen sinne uusintatestinä. Ei luo uuden luonnoksen."
+ },
+ "🔗 Ändern …": {
+  "en": "🔗 Change …",
+  "fi": "🔗 Muuta …"
+ },
+ "🔗 Fall verknüpfen …": {
+  "en": "🔗 Link a case …",
+  "fi": "🔗 Linkitä tapaus …"
+ },
+ "Den verknüpften Fall gibt es nicht mehr.": {
+  "en": "The linked case no longer exists.",
+  "fi": "Linkitettyä tapausta ei enää ole."
+ },
+ "Zum Fall gehören noch {} andere Punkte. Er ändert sich erst, wenn alle passen.": {
+  "en": "{} other points belong to the case. It only changes once all of them pass.",
+  "fi": "Tapaukseen kuuluu vielä {} muuta kohtaa. Se muuttuu vasta, kun kaikki ovat kunnossa."
+ },
+ "Zum Fall gehört noch 1 anderer Punkt. Er ändert sich erst, wenn alle passen.": {
+  "en": "1 other point belongs to the case. It only changes once all of them pass.",
+  "fi": "Tapaukseen kuuluu vielä 1 muu kohta. Se muuttuu vasta, kun kaikki ovat kunnossa."
+ },
+ "Der Nachtest steht schon im Fall.": {
+  "en": "The retest is already in the case.",
+  "fi": "Uusintatesti on jo tapauksessa."
+ },
+ "Der Fall ist jetzt „{}“.": {
+  "en": "The case is now “{}”.",
+  "fi": "Tapauksen tila on nyt ”{}”."
+ },
+ "Der Status des Falls bleibt „{}“.": {
+  "en": "The status of the case stays “{}”.",
+  "fi": "Tapauksen tila säilyy: ”{}”."
+ },
+ "Der Nachtrag liegt bereit und ist noch nicht gesendet.": {
+  "en": "The reply is ready and has not been sent yet.",
+  "fi": "Vastaus on valmiina, mutta sitä ei ole vielä lähetetty."
+ },
+ "Das Ergebnis kommt in den verknüpften Fall, es entsteht kein neuer Entwurf.": {
+  "en": "The result goes into the linked case, no new draft is created.",
+  "fi": "Tulos kirjataan linkitettyyn tapaukseen, uutta luonnosta ei synny."
+ },
+ "{} genannte Fälle gibt es hier nicht.": {
+  "en": "{} of the named cases do not exist here.",
+  "fi": "{} nimetyistä tapauksista ei ole täällä."
+ },
+ "1 genannten Fall gibt es hier nicht.": {
+  "en": "1 of the named cases does not exist here.",
+  "fi": "1 nimetyistä tapauksista ei ole täällä."
+ },
+ "Fall verknüpfen": {
+  "en": "Link a case",
+  "fi": "Linkitä tapaus"
+ },
+ "Passt der Punkt, bekommt der Fall einen Nachtest mit „behoben“. Sonst öffnet sich „Nachgetestet“, statt eines neuen Entwurfs.": {
+  "en": "If the point passes, the case gets a retest with “fixed”. Otherwise “Retested” opens instead of a new draft.",
+  "fi": "Jos kohta on kunnossa, tapaus saa uusintatestin ”korjattu”. Muuten avautuu ”Testattu uudelleen” uuden luonnoksen sijaan."
+ },
+ "Verknüpfen": {
+  "en": "Link",
+  "fi": "Linkitä"
+ },
+ "Verknüpfung lösen": {
+  "en": "Remove link",
+  "fi": "Poista linkki"
  }
 }

@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.163.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.164.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -470,6 +470,11 @@ im eigenen Fenster. Er läuft dort mit, auch während eine KI schreibt, und das 
 - **Ja, passt**, **Nicht prüfbar** und **Später** springen zum nächsten offenen Punkt. Bei **Nein, Fehler** bleibt der Punkt stehen, damit du eine Notiz schreiben kannst.
 - **Nein, Fehler** legt außerdem einen Entwurf an, mit Uhrzeit, Bild und neuestem Spielstand. Also: im Spiel Win + Shift + S, Bereich wählen, dann auf „Nein, Fehler“ tippen. Der offene Fall
   bleibt, wie er ist, analysiert wird nichts. **↗ Entwurf öffnen** führt hin. Ein Bild wird nur einmal benutzt. Liegt noch ein altes in der Zwischenablage, bitte im Entwurf mit ✕ entfernen.
+- **🔗 Fall verknüpfen …** ist für Punkte, die einen schon gemeldeten Fall nachprüfen. In einer Textliste geht es auch mit der Zeile `Fall: 2026-12-25_232901` (die Kennung ist der Dateiname des Falls).
+  - **Ja, passt** trägt dort einen Nachtest ein, der Fall wird „Tester sagt: behoben“. Gehören mehrere Punkte zum selben Fall, erst wenn alle passen. Der Nachtrag liegt danach bereit (**➕ Nachtrag …**), gesendet wird er nur von dir.
+  - **Nein, Fehler** öffnet „Nachgetestet“ mit „weiterhin vorhanden“ und deiner Notiz, statt einen zweiten Fall anzulegen. **Das ist ein anderer Fehler** legt doch einen Entwurf an.
+  - Änderst du die Antwort, bekommt der Fall seinen vorigen Status zurück, wenn ihn seitdem niemand geändert hat.
+  - Ist nichts verknüpft, der Punkt klingt aber nach einem gemeldeten Fall, fragt das Werkzeug vor dem neuen Entwurf. Von selbst verknüpft es nie.
 - **Mit dem Finger:** Wischen rollt Liste, Text und Notiz, Tippen wählt einen Punkt aus. Die Bildlaufleisten sind dafür breiter.
 - Über dem Spiel ist das Fenster nur im Fenstermodus oder randlos zu sehen, nicht im echten Vollbild.
 - **Alles wieder offen** beginnt einen neuen Durchgang: Stand und Notizen werden geleert. Vorher wird alles in `testplan_<Datum>_<Uhrzeit>.json` gesichert. Entwürfe bleiben, wie sie sind.

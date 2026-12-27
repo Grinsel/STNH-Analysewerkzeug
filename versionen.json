@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.164.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Testplan: Ein Punkt lässt sich mit einem gemeldeten Fall verknüpfen. „Ja, passt“ macht den Fall hellgrün und legt den Nachtrag bereit, „Nein, Fehler“ öffnet „Nachgetestet“, statt einen zweiten Fall anzulegen",
+   "Klingt ein Punkt nach einem schon gemeldeten Fall, fragt das Werkzeug vor dem neuen Entwurf. Änderst du die Antwort, bekommt der Fall seinen vorigen Status zurück",
+   "In Textlisten verknüpft die Zeile „Fall: 2026-12-25_232901“"
+  ],
+  "en": [
+   "Test plan: a point can be linked to a reported case. “Yes, fits” makes the case light green and prepares the reply, “No, bug” opens “Retested” instead of creating a second case",
+   "If a point sounds like a case you have already reported, the tool asks before creating a new draft. If you change the answer, the case gets its previous status back",
+   "In text lists the line “Fall: 2026-12-25_232901” (or “Case: …”) links the case"
+  ],
+  "fi": [
+   "Testisuunnitelma: kohdan voi linkittää ilmoitettuun tapaukseen. ”Kyllä, kunnossa” tekee tapauksesta vaaleanvihreän ja valmistelee vastauksen, ”Ei, vika” avaa ”Testattu uudelleen” toisen tapauksen luomisen sijaan",
+   "Jos kohta muistuttaa jo ilmoitettua tapausta, työkalu kysyy ennen uutta luonnosta. Jos muutat vastausta, tapaus saa aiemman tilansa takaisin",
+   "Tekstilistoissa rivi ”Fall: 2026-12-25_232901” (tai ”Case: …”) linkittää tapauksen"
+  ]
+ },
+ {
   "version": "1.163.0",
   "datum": "27.12.2026",
   "de": [

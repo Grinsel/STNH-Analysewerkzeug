@@ -1,7 +1,7 @@
 """
 Nachgetestet: Ergebnis eines Nachtests festhalten und weitergeben, ganz ohne KI.
 
-  Der Fall bekommt eine Liste „retests“, je Karte ein Eintrag: day, version, map, new_game, works, new (was neu oder anders ist, wie eingetippt).
+  Der Fall bekommt eine Liste „retests“, je Karte ein Eintrag: day, version, map, new_game, works, new (was neu oder anders ist, wie eingetippt), key (gehört zum Nachtrag mit derselben).
   message   der fertige Nachtrag. Zeilen mit „still there“ stehen immer zuletzt, denn das Berichte-Repo zählt je Tester den letzten Treffer
   outcome   welcher Status danach gilt
   Window    das Fenster. Unten ist es dasselbe wie bei einer Nachmeldung (followup.Out), und der Nachtrag liegt danach auch dort in der Liste
@@ -9,6 +9,7 @@ Nachgetestet: Ergebnis eines Nachtests festhalten und weitergeben, ganz ohne KI.
 from __future__ import annotations
 
 import json
+import time
 import tkinter as tk
 from tkinter import messagebox, ttk
 
@@ -29,7 +30,7 @@ CLOSED = ("behoben", "so gewollt", "Bedienfehler", "abgelehnt")      # hat das T
 
 def clean(v) -> list[dict]:
     """Aus einem gespeicherten Fall. Ältere haben keine Nachtests."""
-    return [{k: " ".join(str(x.get(k) or "").split()) for k in ("day", "version", "map")} | {"new_game": x.get("new_game") is True, "works": x["works"], "new": str(x.get("new") or "")}
+    return [{k: " ".join(str(x.get(k) or "").split()) for k in ("day", "version", "map")} | {"new_game": x.get("new_game") is True, "works": x["works"], "new": str(x.get("new") or ""), "key": str(x.get("key") or "")}
             for x in (v if isinstance(v, list) else []) if isinstance(x, dict) and isinstance(x.get("works"), bool)]
 
 
@@ -71,6 +72,48 @@ def for_ai(tests: list[dict]) -> str:
         + (f". Neu: {' '.join(x['new'].split())[:600]}" if x["new"] else "") for x in tests[-12:]) + "\n\n"
 
 
+def facts(app, case: str) -> tuple[str, list[dict], str]:
+    """(Status, frühere Nachtests, Karte aus dem Bericht)"""
+    if app.case_id(create=False) == case:
+        return app.report_page.status, clean(app._retests), app.report_page.vars["map"].get()
+    try:
+        d = json.loads(next(c for c in app.known_cases if c.id == case).file.read_text(encoding="utf-8"))
+        return str(d.get("status") or ""), clean(d.get("retests")), str(d.get("bugreport", {}).get("vars", {}).get("map") or "")
+    except (OSError, ValueError, AttributeError, StopIteration):
+        return "", [], ""
+
+
+def enter(app, case: str, version: str, rows: list[dict], new: str = "", text: str = "", files: list[str] = ()) -> tuple[dict, list[dict], str] | None:
+    """Am Fall festhalten: Nachtests, Nachtrag und Status. Verschickt wird nichts. Ergebnis: (Nachtrag, Nachtests, neuer Status oder leer), None = den Fall gibt es nicht mehr."""
+    old, before, _ = facts(app, case)
+    turned = outcome(old, version, rows, before)
+    turned = turned if turned != old else ""
+    key = str(time.time_ns())
+    tests = [{"day": devtalk.today(), "version": version, "key": key, "new": new if n == len(rows) - 1 else ""} | r for n, r in enumerate(rows)]      # was neu ist, steht einmal da
+    item = followup.clean([{"day": devtalk.today(), "version": version, "text": text or message(version, rows, new), "files": list(files), "by": BY, "key": key}])[0]
+
+    def change(app):
+        app._retests = clean([*app._retests, *tests])
+        app._adds = [*followup.clean(app._adds), item]
+        app._retested = version
+        if turned:
+            app.report_page.set_status(turned)
+    if not followup.write(app, case, change):
+        return None
+    app.activity.note("Fall", f"nachgetestet: {case}, {len(rows)} Zeilen, Status {old or '–'} -> {turned or old or '–'}")
+    app.cases_page.hints.pop(case, None)
+    app.cases_page.fill()
+    return item, tests, turned
+
+
+def take_back(app, key: str) -> None:
+    """Läuft im richtigen Fall: ein Nachtest, der noch nirgends weitergegeben wurde, verschwindet samt seinem Nachtrag."""
+    adds, tests = followup.clean(app._adds), clean(app._retests)
+    gone = next((a for a in adds if key and a["key"] == key), None)
+    if gone and not (gone["copied"] or gone["forum"] or gone["repo"]):
+        app._adds, app._retests = [a for a in adds if a is not gone], [t for t in tests if t["key"] != key]
+
+
 class Row:
     """Eine Karte mit ihrem Ergebnis."""
 
@@ -101,12 +144,12 @@ class Row:
 class Window(followup.Out):
     KEY, HEAD, SIZE = "retested", "Nachgetestet", (900, 820)
 
-    def __init__(self, app, case: str, account=None, works: bool | None = None, version: str = "", new: str = "", files: list[str] = (), done=lambda status: None):
-        """works, version, new, files: was schon feststeht, zum Beispiel aus dem Testplan. done(Status) nach dem Eintragen."""
-        self.rows, self.item, self.turned, self.may, self.done_with = [], None, "", False, done
+    def __init__(self, app, case: str, account=None, works: bool | None = None, version: str = "", new: str = "", files: list[str] = (), done=lambda old, new, key: None, other=None):
+        """works, version, new, files: was schon feststeht, zum Beispiel aus dem Testplan. done(Status vorher, neuer oder leer, Kennung) nach dem Eintragen. other: für „Das ist ein anderer Fehler“"""
+        self.rows, self.item, self.turned, self.may, self.done_with, self.other = [], None, "", False, done, other
         super().__init__(app, case, account)
         self.auto = False                                    # bis zum Eintragen steht noch nichts im Fall
-        self.tests, self.about = self.load()
+        _, self.tests, self.about = facts(app, case)
         self.var_version.set(version or rp.mod_hash(app.version))
         app._set_text(self.txt, new)
         self.attached = [str(p) for p in files]
@@ -114,17 +157,6 @@ class Window(followup.Out):
         self.fill()
         self.show()
         self.ask_may()
-
-    def load(self) -> tuple[list[dict], str]:
-        """(frühere Nachtests, Karte aus dem Bericht)"""
-        app = self.app
-        if self.there():
-            return clean(app._retests), app.report_page.vars["map"].get()
-        try:
-            d = json.loads(self._case().file.read_text(encoding="utf-8"))
-            return clean(d.get("retests")), str(d.get("bugreport", {}).get("vars", {}).get("map") or "")
-        except (OSError, ValueError, AttributeError):
-            return [], ""
 
     # ---------- Aufbau ----------
     def fields(self, f):
@@ -170,6 +202,8 @@ class Window(followup.Out):
         line.pack(side="bottom", fill="x", pady=(8, 0))
         self.btn_put = tip(ttk.Button(line, text="✓ Eintragen", command=self.record), "Hält das Ergebnis am Fall fest und ändert den Status. Kopieren und Senden tragen es ebenfalls ein")
         self.btn_put.pack(side="right", anchor="n")
+        if self.other:
+            ttk.Button(line, text="Das ist ein anderer Fehler", command=self.another).pack(side="right", anchor="n", padx=6)
         self.lbl_next = app._wrapped(ttk.Label(line))
         self.lbl_next.pack(side="left", fill="x", expand=True, padx=(0, 8))
 
@@ -243,23 +277,14 @@ class Window(followup.Out):
         if why:
             self.lbl.configure(text=why)
             return False
-        day, turned, old = devtalk.today(), self.goes(), self.status
-        tests = [{"day": day, "version": version, "new": self.typed() if n == len(rows) - 1 else ""} | r for n, r in enumerate(rows)]      # was neu ist, steht einmal da
-        item = followup.clean([{"day": day, "version": version, "text": self.text(), "files": self.attached, "by": BY}])[0]
-
-        def change(app):
-            app._retests = clean([*app._retests, *tests])
-            app._adds = [*followup.clean(app._adds), item]
-            app._retested = version
-            if turned:
-                app.report_page.set_status(turned)
-        if not self.write(change):
+        old = self.status
+        got = enter(self.app, self.case, version, rows, self.typed(), self.text(), self.attached)
+        if not got:
+            self.lbl.configure(text="Den Fall gibt es nicht mehr.")
             return False
-        self.item, self.turned, self.auto = item, turned, True
-        self.app.activity.note("Fall", f"nachgetestet: {self.case}, {len(rows)} Zeilen, Status {old or '–'} -> {turned or old or '–'}")
+        self.item, tests, self.turned = got
+        self.auto = True
         self.tests = [*self.tests, *tests]
-        self.app.cases_page.hints.pop(self.case, None)
-        self.app.cases_page.fill()
         for r in self.rows:
             r.lock()
         self.ent.configure(state="disabled")
@@ -267,7 +292,7 @@ class Window(followup.Out):
         self.fill()
         self.look()
         self.lbl.configure(text="Eingetragen. Zum Weitergeben kopieren oder ins Repo senden. Der Nachtrag liegt auch unter „➕ Nachmeldung“.")
-        self.done_with(turned or old)
+        self.done_with(old, self.turned, self.item["key"])
         return True
 
     def keep(self) -> bool:
@@ -307,6 +332,15 @@ class Window(followup.Out):
             self.tests = rest
             self.fill()
             self.look()
+
+    def another(self):
+        """Doch kein Nachtest: Der Fall bleibt, wie er ist."""
+        if self.item or self.sending:
+            self.lbl.configure(text="Der Nachtest ist schon eingetragen.")
+            return
+        self.closed = True
+        self.destroy()
+        self.other()
 
     # ---------- Repo ----------
     def ask_may(self):

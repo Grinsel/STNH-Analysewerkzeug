@@ -5,6 +5,7 @@ Testplan: Was ist in diesem Durchgang noch zu prüfen? Eigenes Fenster, zum Beis
   Plan            die Punkte in testplan.json, jede Änderung wird sofort gespeichert
   draft           Entwurf aus einem Punkt mit Fehler
   guess           Reich, um das es in einer Liste geht
+  linked          ein schon gemeldeter Fall, den der Punkt nachprüft: „passt“ und „Fehler“ werden dann zu einem Nachtest (retested.py)
   Window          Liste nach Reich, darunter Schritte, was richtig wäre, Notiz und große Knöpfe
 """
 from __future__ import annotations
@@ -21,9 +22,11 @@ from tkinter import filedialog, messagebox, ttk
 import caseflow
 import cases as cs
 import flow
+import followup
 import newgame
 import online
 import report as rp
+import retested
 import touch
 import winhelp
 import zoom
@@ -36,11 +39,13 @@ STATES = {OPEN: "offen", OK: "✓ in Ordnung", BUG: "✗ Fehler", SKIP: "– nic
 TODO = (OPEN, LATER)
 NO_EMPIRE = "Ohne Reich"
 FIELDS = ("no", "title", "empire", "steps", "expect", "wrong")
+MORE = ("head", "note", "when", "case", "made", "id", "plan", "linked", "was", "turned", "since", "said")      # linked: Kennung des Falls. Danach, was dieser Punkt dort geändert hat: Status vorher und neu, Version des Nachtests davor, Kennung des Nachtests
+CASE_ID = re.compile(r"\d{4}-\d\d-\d\d_\d{6}")
 
 POINT = re.compile(r"\s*[-*•]?\s*\[([ xX])\]\s*(.*)")
 NUMBER = re.compile(r"((?:[A-Za-z]{1,2})?\d+(?:\.\d+)*[a-z]?)[.):]?\s+(.+)")
-KEY = re.compile(r"(Richtig(?: wäre)?|Erwartet|Expected|Fehler(?: wäre)?|Falsch(?: wäre)?|Wrong|Reich|Empire|Notiz|Note)\s*:\s*(.*)", re.I)
-KEYS = {"richtig": "expect", "erwartet": "expect", "expected": "expect", "fehler": "wrong", "falsch": "wrong", "wrong": "wrong", "reich": "empire", "empire": "empire", "notiz": "note", "note": "note"}
+KEY = re.compile(r"(Richtig(?: wäre)?|Erwartet|Expected|Fehler(?: wäre)?|Falsch(?: wäre)?|Wrong|Reich|Empire|Notiz|Note|Fall|Case)\s*:\s*(.*)", re.I)
+KEYS = {"richtig": "expect", "erwartet": "expect", "expected": "expect", "fehler": "wrong", "falsch": "wrong", "wrong": "wrong", "reich": "empire", "empire": "empire", "notiz": "note", "note": "note", "fall": "linked", "case": "linked"}
 WRONG = re.compile(r"^\s*(?:Fehler|Falsch)(?: wäre)?\s*:\s*", re.I | re.M)
 RULE = re.compile(r"[=\-_*~#\s]*")
 EMPIRES = re.compile(r"(?<!\w)(Undine|Borg|Föderation|Federation|Klingon\w*|Romulan\w*|Cardassia\w*|Dominion|Ferengi|Bajor\w*|Breen|Tholian\w*|Gorn|Andoria\w*|"
@@ -73,11 +78,17 @@ def parse(text: str) -> tuple[list[dict], dict[str, str]]:
             close()
             n = NUMBER.fullmatch(m.group(2).strip())
             now = {"no": n.group(1) if n else "", "title": n.group(2).strip() if n else m.group(2).strip(), "empire": "", "head": head, "steps": "", "expect": "",
-                   "wrong": "", "note": "", "state": OPEN if m.group(1) == " " else OK}
+                   "wrong": "", "note": "", "linked": "", "state": OPEN if m.group(1) == " " else OK}
             points.append(now)
             key = "steps"
         elif now is not None and line and raw[0] == " ":
-            if k := KEY.fullmatch(line):
+            k = KEY.fullmatch(line)
+            if k and KEYS[k.group(1).split()[0].lower()] == "linked":
+                if CASE_ID.fullmatch(k.group(2).strip()):    # nur eine Kennung, nie ein Pfad. Alles andere bleibt Text
+                    now["linked"], key = k.group(2).strip(), "steps"
+                    continue
+                k = None
+            if k:
                 key = KEYS[k.group(1).split()[0].lower()]
                 line = k.group(2)
             if key == "empire":
@@ -136,7 +147,7 @@ class Plan:
         if self.file.is_file():
             try:
                 d = json.loads(self.file.read_text(encoding="utf-8"))
-                self.points = [{k: str(p.get(k) or "") for k in (*FIELDS, "head", "note", "state", "when", "case", "made", "id", "plan")} for p in d["points"]]
+                self.points = [{k: str(p.get(k) or "") for k in (*FIELDS, *MORE, "state")} for p in d["points"]]
                 for p, raw in zip(self.points, d["points"]):
                     if "wrong" not in raw and (m := WRONG.search(p["expect"])):      # bis 1.51.1 stand „Fehler: …“ mit unter „Richtig wäre“
                         p["expect"], p["wrong"] = p["expect"][:m.start()].strip(), p["expect"][m.end():].strip()
@@ -167,7 +178,7 @@ class Plan:
         return next((p for p in self.points if p["id"] == pid), None)
 
     def add(self, **fields) -> dict:
-        p = {k: "" for k in (*FIELDS, "head", "note", "when", "case", "made", "id", "plan")} | {"state": OPEN} | fields
+        p = {k: "" for k in (*FIELDS, *MORE)} | {"state": OPEN} | fields
         self.points.append(p)
         self._number()
         return p
@@ -185,7 +196,7 @@ class Plan:
                 have[same(p)] = self.add(**p)
                 new += 1
                 continue
-            fresh = {k: p[k] for k in ("empire", "head", "steps", "expect", "wrong") if p[k]}
+            fresh = {k: p[k] for k in ("empire", "head", "steps", "expect", "wrong", "linked") if p.get(k)}
             if any(old[k] != v for k, v in fresh.items()):
                 old.update(fresh)
                 changed += 1
@@ -224,7 +235,7 @@ class Plan:
         keep = self.file.with_name(f"testplan_{time.strftime('%Y%m%d_%H%M%S')}.json")
         caseflow.write(keep, {"points": self.points, "texts": self.texts})
         for p in self.points:
-            p.update(state=OPEN, note="", when="", case="", made="")
+            p.update(state=OPEN, note="", when="", case="", made="", was="", turned="", since="", said="")      # verknüpft bleibt er
         self.save()
         return keep.name
 
@@ -236,6 +247,10 @@ class Plan:
         if hit:
             self.save()
         return len(hit)
+
+    def siblings(self, p: dict) -> list[dict]:
+        """Alle Punkte zum selben Fall, auch dieser."""
+        return [x for x in self.points if x["linked"] and x["linked"] == p["linked"]] or [p]
 
     def next_after(self, pid: str) -> str:
         """Nächster offener Punkt in der gezeigten Reihenfolge, danach wieder von vorn, zuletzt die auf später gelegten."""
@@ -342,6 +357,14 @@ class Window(tk.Toplevel):
         self.btn_edit.pack(side="right", padx=6)
         self.lbl = app._wrapped(ttk.Label(head, style="Title.TLabel"))
         self.lbl.pack(side="left", fill="x", expand=True)
+        about = ttk.Frame(lower)
+        about.pack(fill="x", pady=(0, 4))
+        self.btn_link = tip(ttk.Button(about, command=lambda: self.now and Link(self, self.plan.get(self.now))), "Prüft dieser Punkt einen Fall nach, den du schon gemeldet hast?")
+        self.btn_link.pack(side="right")
+        self.btn_add = tip(ttk.Button(about, text="➕ Nachtrag …", command=self.pass_on), "Den vorbereiteten Nachtrag ansehen, kopieren oder ins Repo senden")
+        self.lbl_link = app._wrapped(ttk.Label(about, style="Muted.TLabel"))
+        self.lbl_link.pack(side="left", fill="x", expand=True)
+        about.loose = True                                   # „Nachtrag“ kommt und geht
         self.txt = app._textbox(lower, height=8, mono=False)
         self.txt.master.pack(fill="both", expand=True)
         self.txt.configure(font=("Segoe UI", 12))
@@ -459,6 +482,7 @@ class Window(tk.Toplevel):
         for state, b in self.buttons.items():
             b.configure(state="normal" if p else "disabled", style="TouchOn.TButton" if p and p["state"] == state else "Touch.TButton")
         self.btn_edit.configure(state="normal" if p else "disabled")
+        self.show_link(p)
         if p and self.case_file(p):
             self.btn_case.pack(side="right", before=self.btn_edit)
         else:
@@ -515,7 +539,16 @@ class Window(tk.Toplevel):
         if not p:
             return
         self.keep_note()
+        if state != p["state"]:
+            self.undo(p)
         p["state"], p["when"] = state, time.strftime("%Y-%m-%d %H:%M")
+        if state == BUG and not p["linked"] and not self.case_file(p) and (like := self.like(p)) and messagebox.askyesno(
+                "Testplan", f"Gehört das zu diesem Fall, den du schon gemeldet hast?\n\n• {like.title[:120]}\n\nJa trägt es dort als Nachtest ein. Nein legt einen neuen Entwurf an.", parent=self):
+            p["linked"] = like.id
+        c = self.linked(p)
+        if c and state in (OK, BUG):
+            self.answered(p, c, state)
+            return
         new = state == BUG and not self.case_file(p) and self.make_case(p)
         self.save()
         self.app.activity.note("Testplan", f"{p['no'] or p['id']} = {STATES[state]}")
@@ -524,6 +557,107 @@ class Window(tk.Toplevel):
         self.var_info.set("Entwurf angelegt. Bild und Spielstand werden angehängt …" if new else
                           "Dazu gibt es schon einen Entwurf, es entsteht kein zweiter." if state == BUG and self.case_file(p) else
                           f"{self.name(p)[:60]}: {STATES[state]}. " + self.var_info.get())
+
+    # ---------- Verknüpfter Fall ----------
+    def linked(self, p: dict | None) -> cs.Case | None:
+        """Der verknüpfte Fall, wenn es ihn gibt und er schon gemeldet ist."""
+        c = next((c for c in self.app.known_cases if c.id == p["linked"]), None) if p and p["linked"] else None
+        return c if c and followup.reported(self.app, c.id) else None
+
+    def like(self, p: dict) -> cs.Case | None:
+        """Gemeldeter Fall mit fast demselben Titel oder demselben Event oder Schlüssel. Nur eine Frage wert, verknüpft wird nie von selbst."""
+        known = [c for c in self.app.known_cases if not c.kind and not c.archived and followup.reported(self.app, c.id)]
+        flat = lambda s: " ".join(re.findall(r"\w+", s.casefold()))
+        mine = flat(p["title"])
+        same = lambda c: len(mine) > 9 and (mine in flat(c.title) or len(flat(c.title)) > 9 and flat(c.title) in mine)
+        return next((c for c in known if same(c)), None) or next((c for c, _ in cs.earlier(cs.case_names({"desc": describe(p)}), known, "")), None)
+
+    def show_link(self, p: dict | None):
+        c = next((c for c in self.app.known_cases if c.id == p["linked"]), None) if p and p["linked"] else None
+        self.btn_link.configure(text="🔗 Ändern …" if c else "🔗 Fall verknüpfen …", state="normal" if p else "disabled")
+        self.lbl_link.configure(text=f"🔗 {c.title[:90]} · {tr(c.status)}" if c else "Den verknüpften Fall gibt es nicht mehr." if p and p["linked"] else "")
+        if c and c.adds_open:
+            self.btn_add.pack(side="right", padx=6)
+        else:
+            self.btn_add.pack_forget()
+
+    def pass_on(self):
+        if p := self.plan.get(self.now):
+            followup.show(self.app, p["linked"])
+
+    def answered(self, p: dict, c: cs.Case, state: str):
+        """Der Punkt prüft einen gemeldeten Fall nach: kein neuer Entwurf, sondern ein Nachtest."""
+        app, version = self.app, rp.mod_hash(self.app.version)
+        self.note_answer(p, state)
+        if state == OK:
+            rest = [x for x in self.plan.siblings(p) if x["state"] != OK]
+            said = ""
+            if rest:
+                said = f"Zum Fall gehören noch {len(rest)} andere Punkte. Er ändert sich erst, wenn alle passen." if len(rest) > 1 else "Zum Fall gehört noch 1 anderer Punkt. Er ändert sich erst, wenn alle passen."
+            elif any(x["said"] for x in self.plan.siblings(p)):
+                said = "Der Nachtest steht schon im Fall."
+            elif not followup.settle(app, c.id):
+                said = "Zu diesem Fall ist noch ein Fenster offen. Bitte zuerst dort fertig werden."
+            else:
+                old, since = retested.facts(app, c.id)[0], c.since
+                if got := retested.enter(app, c.id, version, [{"map": "", "new_game": False, "works": True}]):
+                    self.turned(p, old, got[2], since, got[0]["key"])
+                    said = followup.join(f"Der Fall ist jetzt „{tr(got[2])}“." if got[2] else f"Der Status des Falls bleibt „{tr(old)}“.", "Der Nachtrag liegt bereit und ist noch nicht gesendet.")
+            self.fill(self.plan.next_after(p["id"]) or p["id"])
+            self.var_info.set(said)
+            return
+        self.fill(p["id"])
+        self.var_info.set("Das Ergebnis kommt in den verknüpften Fall, es entsteht kein neuer Entwurf.")
+        since = c.since
+
+        def done(old: str, new: str, key: str):
+            self.turned(p, old, new, since, key)
+            if self.winfo_exists():
+                self.fill()
+        win = retested.show(app, c.id, works=False, version=version, new=p["note"], done=done, other=lambda: self.another(p))
+        if win:
+            win.lift()
+
+    def another(self, p: dict):
+        """Der verknüpfte Fall ist es doch nicht: wie bisher ein eigener Entwurf."""
+        if self.winfo_exists() and self.plan.get(p["id"]) is p:
+            new = not self.case_file(p) and self.make_case(p)
+            self.save()
+            self.fill(p["id"])
+            self.var_info.set("Entwurf angelegt. Bild und Spielstand werden angehängt …" if new else "Dazu gibt es schon einen Entwurf, es entsteht kein zweiter.")
+
+    def note_answer(self, p: dict, state: str):
+        self.save()
+        self.app.activity.note("Testplan", f"{p['no'] or p['id']} = {STATES[state]}")
+
+    def turned(self, p: dict, old: str, new: str, since: str, said: str) -> None:
+        """Was dieser Punkt am Fall geändert hat, damit es sich zurücknehmen lässt."""
+        p.update(was=old if new else "", turned=new, since=since, said=said)
+        self.save() if self.winfo_exists() else self.plan.save()
+        self.app.activity.note("Testplan", f"Punkt {p['no'] or p['id']}, Fall {p['linked']}: Status {old or '–'} -> {new or 'bleibt'}")
+
+    def undo(self, p: dict):
+        """Die Antwort ändert sich: Der Fall bekommt seinen vorigen Status zurück, wenn ihn seitdem niemand geändert hat. Ein Nachtrag, der noch nirgends war, verschwindet mit."""
+        app = self.app
+        x = next((x for x in self.plan.siblings(p) if x["said"] and (x is p or x["state"] == OK)), None)
+        if not x:
+            return
+        was, turned, since, said = x["was"], x["turned"], x["since"], x["said"]
+        x.update(was="", turned="", since="", said="")
+        c = self.linked(x)
+        if not c or not followup.settle(app, c.id):
+            return
+        now = retested.facts(app, c.id)[0]
+
+        def change(app):
+            before = len(app._adds)
+            retested.take_back(app, said)
+            if len(app._adds) < before:                      # dann gilt er auch nicht mehr als nachgetestet
+                app._retested = since
+            if turned and now == turned:
+                app.report_page.set_status(was)
+        followup.write(app, c.id, change)
+        app.activity.note("Testplan", f"Punkt {p['no'] or p['id']} geändert, Fall {c.id}: Status {now or '–'} -> {was if turned and now == turned else 'bleibt'}")
 
     # ---------- Entwurf ----------
     def case_file(self, p: dict) -> Path | None:
@@ -648,6 +782,10 @@ class Window(tk.Toplevel):
     def take(self, points: list[dict], texts: dict[str, str], name: str = "") -> bool:
         """Punkte aufnehmen, aus einer Datei oder aus einem Plan der Entwickler."""
         self.keep_note()
+        there, lost = {c.id for c in self.app.known_cases if not c.kind}, 0
+        for p in points:
+            if p.get("linked") and p["linked"] not in there:      # die Liste kann von jemand anderem stammen
+                p["linked"], lost = "", lost + 1
         try:
             new, changed = self.plan.merge(points, texts)
         except OSError as exc:
@@ -659,6 +797,7 @@ class Window(tk.Toplevel):
         if name and new and any(not p["empire"] for p in points):
             Empire(self)
         told = f"{new} neu, {changed} geändert, {len(points) - new - changed} unverändert. Stand und Notizen bleiben."
+        told = followup.join(told, f"{lost} genannte Fälle gibt es hier nicht." if lost > 1 else "1 genannten Fall gibt es hier nicht." if lost else "")
         self.var_info.set(f"{name}: {told}" if name else told)
         return True
 
@@ -692,6 +831,70 @@ class Window(tk.Toplevel):
             self.now = ""
             self.save()
             self.fill(nxt)
+
+
+class Link(tk.Toplevel):
+    """Welchen gemeldeten Fall prüft dieser Punkt nach?"""
+
+    def __init__(self, win: Window, point: dict):
+        super().__init__(win)
+        app, self.win, self.point = win.app, win, point
+        self.title("Fall verknüpfen")
+        self.transient(win)
+        self.attributes("-topmost", win.var_top.get())
+        s = app.scale
+        self.geometry(f"{int(680 * s)}x{int(520 * s)}+{win.winfo_rootx() + 40}+{win.winfo_rooty() + 40}")
+        f = ttk.Frame(self, padding=14)
+        f.pack(fill="both", expand=True)
+        app._wrapped(ttk.Label(f, text=f"{win.name(point)}", style="Head.TLabel")).pack(fill="x")
+        app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Passt der Punkt, bekommt der Fall einen Nachtest mit „behoben“. Sonst öffnet sich „Nachgetestet“, statt eines neuen Entwurfs.")).pack(fill="x", pady=(2, 8))
+        row = ttk.Frame(f)
+        row.pack(fill="x", pady=(0, 6))
+        ttk.Label(row, text="Suche:").pack(side="left")
+        self.var = tk.StringVar(self)
+        ent = ttk.Entry(row, textvariable=self.var)
+        ent.pack(side="left", fill="x", expand=True, padx=(6, 0))
+        ent.focus_set()
+        low = ttk.Frame(f)
+        low.pack(side="bottom", fill="x", pady=(10, 0))
+        self.btn = ttk.Button(low, text="Verknüpfen", style="Touch.TButton", command=self.save, state="disabled")
+        self.btn.pack(side="right")
+        ttk.Button(low, text="Abbrechen", style="Touch.TButton", command=self.destroy).pack(side="right", padx=8)
+        self.btn_off = ttk.Button(low, text="Verknüpfung lösen", style="Touch.TButton", command=lambda: self.put(""), state="normal" if point["linked"] else "disabled")
+        self.btn_off.pack(side="left")
+        self.tree = app._tree(f, (("title", "Titel", 380, True), ("status", "Status", 160, False), ("day", "Angelegt", 95, False)), name="plan-link")
+        self.tree.configure(selectmode="browse")
+        self.tree.bind("<<TreeviewSelect>>", lambda e: self.btn.configure(state="normal" if self.tree.selection() else "disabled"))
+        self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.save())
+        self.known = sorted((c for c in app.known_cases if not c.kind and followup.reported(app, c.id)), key=lambda c: (c.archived, [-ord(x) for x in c.id]))      # Archiviertes zuletzt
+        self.var.trace_add("write", lambda *_: self.fill())
+        self.bind("<Escape>", lambda e: self.destroy())
+        app.apply_theme()
+        self.fill()
+        want = point["linked"] or (like.id if (like := win.like(point)) else "")
+        if self.tree.exists(want):
+            self.tree.selection_set(want)
+            self.tree.see(want)
+
+    def fill(self):
+        t = self.tree
+        t.delete(*t.get_children())
+        for c in cs.select(self.known, "alle", self.var.get()):
+            t.insert("", "end", iid=c.id, values=(self.win.app.label(c), tr(c.status), c.day))
+        self.btn.configure(state="disabled")
+
+    def save(self):
+        if got := self.tree.selection():
+            self.put(got[0])
+
+    def put(self, case: str):
+        win, p = self.win, self.point
+        self.destroy()
+        if case != p["linked"]:
+            win.undo(p)
+            p["linked"] = case
+            win.save()
+            win.fill(p["id"])
 
 
 class Empire(tk.Toplevel):

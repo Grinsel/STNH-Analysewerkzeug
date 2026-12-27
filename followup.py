@@ -2,7 +2,7 @@
 Nachmeldungen: was zu einem schon gemeldeten Fall später dazukommt, ohne den Fall oder seinen Bericht zu ändern.
 
   Der Fall bekommt eine Liste „adds“, je Nachmeldung: day, version, said (wie eingetippt), english (davon die Übersetzung), text (so geht es hinaus), where, files (Bilder und Spielstände),
-  copied (lag schon in der Zwischenablage), forum und repo (steht wirklich dort), by (leer = von Hand, MIDAS = aus einem Sammelfall).
+  copied (lag schon in der Zwischenablage), forum und repo (steht wirklich dort), by (leer = von Hand, MIDAS = aus einem Sammelfall, retested.BY = Nachtest), key (nur bei Nachtests, dieselbe wie dort).
   Kopiert heißt nicht gesendet: Für das Forum setzt der Tester den Haken selbst, für das Berichte-Repo setzt ihn das Werkzeug, wenn GitHub den Kommentar angenommen hat.
 
   Out      unterer Teil des Fensters: englische Vorschau, übersetzen, kopieren, ins Repo, Haken
@@ -48,7 +48,7 @@ def clean(v) -> list[dict]:
     out = []
     for x in v if isinstance(v, list) else []:
         if isinstance(x, dict) and any(str(x.get(k) or "").strip() for k in ("said", "text")):
-            out.append({k: str(x.get(k) or "") for k in ("day", "version", "said", "english", "text", "where", "by")} | {k: x.get(k) is True for k in ("copied", "forum", "repo")}
+            out.append({k: str(x.get(k) or "") for k in ("day", "version", "said", "english", "text", "where", "by", "key")} | {k: x.get(k) is True for k in ("copied", "forum", "repo")}
                        | {"files": [str(p) for p in x["files"]] if isinstance(x.get("files"), list) else []})
     return out
 
@@ -97,6 +97,20 @@ def issue(app, link: str, report: str) -> int:
         if x and (got := app.repo.links.get(x.rstrip("/").lower())):
             return got["no"]
     return 0
+
+
+def write(app, case: str, change) -> bool:
+    """change(app) läuft im richtigen Fall, danach ist er gespeichert. False = den Fall gibt es nicht mehr."""
+    with caseflow.at(app, case) as place:
+        if place.gone:
+            return False
+        change(app)
+        app.sync_files()
+    if not place.other:
+        app.save_case()
+    app.refresh_cases()
+    app.cases_page.fill()
+    return True
 
 
 def join(*parts: str) -> str:
@@ -202,19 +216,10 @@ class Out(signwin.Signing, tk.Toplevel):
         return issue(self.app, self.link, self.app._report if self.there() else c.report if (c := self._case()) else "")
 
     def write(self, change) -> bool:
-        """change(app) läuft im richtigen Fall, danach ist er gespeichert."""
-        app = self.app
-        with caseflow.at(app, self.case) as place:
-            if place.gone:
-                self.lbl.configure(text="Den Fall gibt es nicht mehr.")
-                return False
-            change(app)
-            app.sync_files()
-        if not place.other:
-            app.save_case()
-        app.refresh_cases()
-        app.cases_page.fill()
-        return True
+        ok = write(self.app, self.case, change)
+        if not ok:
+            self.lbl.configure(text="Den Fall gibt es nicht mehr.")
+        return ok
 
     def post(self):
         if self.link:

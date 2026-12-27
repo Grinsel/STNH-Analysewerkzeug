@@ -1,7 +1,7 @@
 # Siebenundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel baut Punkt für Punkt)
-Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0.
+Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -196,3 +196,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Die Zeile `Status: …` kommt nur bei Rechten im Repo dazu und nur, wenn der Nachtest den Status wirklich ändert. Sie steht nicht im Textfeld, sondern daneben, darum kann kein Text sie einschleusen. Eine selbst getippte wird entschärft.
 - Karten, die fehlen: alle drei bekannten, die aus dem Bericht und selbst eingetippte. War die Karte beim Fall nie ein Thema, steht nichts da.
 - „in einem neuen Spiel“ nicht angehakt heißt nur, dass nichts dazu im Nachtrag steht.
+
+### G186 Testplan und Fall koppeln (1.164.0)
+
+- Am Punkt gibt es „🔗 Fall verknüpfen …“ mit Suche in den gemeldeten Fällen, oder in der Liste die Zeile `Fall: 2026-12-25_232901`. Angenommen wird nur eine Kennung in genau dieser Form, die es bei dir gibt. Alles andere bleibt gewöhnlicher Text.
+- „✓ Ja, passt“ trägt einen Nachtest ein, ohne Karte, denn die kennt der Punkt nicht. Der Nachtrag liegt am Punkt und in „Meldungen“ bereit.
+- Wird die Antwort geändert, verschwindet auch der vorbereitete Nachtrag, solange er noch nirgends kopiert oder gesendet war.
+- Die Frage „Gehört das zu diesem Fall …?“ kommt bei fast gleichem Titel oder demselben Event oder Schlüssel.
+- Punkt, Fall, alter und neuer Status stehen im Protokoll.
