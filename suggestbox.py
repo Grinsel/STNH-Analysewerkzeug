@@ -29,11 +29,12 @@ class Box:
         tag = f"Suggest{id(self)}"                           # vor den eigenen Tasten des Felds
         entry.bindtags((tag, *entry.bindtags()))
         for seq, fn in (("<KeyRelease>", self._typed), ("<Down>", lambda e: self._step(1)), ("<Up>", lambda e: self._step(-1)), ("<Return>", self._enter), ("<Escape>", self._escape),
-                        ("<ButtonRelease-1>", lambda e: self._empty()), ("<FocusOut>", lambda e: self.close())):
+                        ("<ButtonRelease-1>", lambda e: self._empty()), ("<FocusOut>", lambda e: self.app.after(60, self._left))):
             entry.bind_class(tag, seq, fn)
         top = entry.winfo_toplevel()
-        for seq in ("<Configure>", "<Unmap>"):
-            top.bind(seq, lambda e: e.widget is top and self.close(), add="+")
+        self._at = ""                                        # Lage des Fensters, als die Liste aufging
+        top.bind("<Configure>", lambda e: e.widget is top and self.win and top.geometry() != self._at and self.close(), add="+")
+        top.bind("<Unmap>", lambda e: e.widget is top and self.close(), add="+")
 
     # ---------- Tasten ----------
     def _typed(self, e):
@@ -78,6 +79,16 @@ class Box:
             self.close()
             return "break"
         return None
+
+    def _left(self):
+        """Der Zeiger ist aus dem Feld. Hat ihn nur die Liste beim Aufgehen bekommen, geht er zurück."""
+        if not self.win or not self.entry.winfo_exists():
+            return
+        now = self.app.focus_get_safe()
+        if now is not None and now in (self.win, self.tree):
+            self.entry.focus_force()
+        elif now is not self.entry:
+            self.close()
 
     # ---------- Suchen ----------
     def _stop(self):
@@ -147,6 +158,7 @@ class Box:
         self.win.update_idletasks()
         x, y = e.winfo_rootx(), e.winfo_rooty() + e.winfo_height() + 1
         self.win.geometry(f"{wide}x{t.winfo_reqheight() + 2}+{x}+{y}")
+        self._at = e.winfo_toplevel().geometry()
         self.win.deiconify()
         self.win.lift()
 
