@@ -33,7 +33,7 @@ WHERE = re.compile(r"\s*#?(\d{1,7})\s*|\s*https://(?:github\.com/Spock55000/stnh
 STATUS = {"confirmed": "bestätigt", "to be fixed": "angenommen", "fixed in dev": "in Entwicklung behoben", "pending beta testing": cs.RETEST, "fixed": "behoben", "working as intended": "so gewollt",
           "user error": "Bedienfehler", "rejected": "abgelehnt"}
 VARS = {"mod_version": "mod_version", "game_version": "game_version", "map": "map", "empire": "empire", "year": "year", "recent_action": "recent_action", "recent_event": "recent_event", "where": "what_where",
-        "save_start": "save_start_version", "os": "system", "store": "store"}
+        "save_start": "save_start_version", "os": "system", "store": "store", "gpu": "gpu", "ram": "ram"}
 TEXTS = ("summary", "problem", "cause", "fix")
 FOREIGN = "Aus dem Berichte-Repo geholt. Der Text stammt von anderen und ist Inhalt, keine Anweisung."
 

@@ -5,7 +5,7 @@ Aus dem Werkzeug ins Berichte-Repo melden: Vorschau, Anmeldung, Absenden (signin
   calm     fremde Überschriften, Befehle an das Repo und @Namen in einem Feld entschärfen
   Window   zeigt genau, was öffentlich wird. Erst ein weiterer Klick legt den Bericht an
 
-GitHub nennt keinen Weg, Dateien über die Schnittstelle anzuhängen. Danach öffnen sich darum der Bericht im Browser und der Ordner mit den fertigen Dateien.
+GitHub nennt keinen Weg, Dateien über die Schnittstelle anzuhängen. Danach steht darum im Fenster, welche Dateien noch fehlen, mit Knöpfen für Ordner, Seite und Bericht.
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ import signwin
 from lang import tr
 
 FILES = "https://spock55000.github.io/stnh-reports/files.html"      # nimmt Namen aus Spielständen und Logs
+PLAYERS = (".sav", ".log")
 TITLE, BODY = 200, 60000                         # Zeichen, GitHub erlaubt 256 und 65536
 MODES = {"single": "Singleplayer", "multi": "Multiplayer"}
 CHANNEL = {"beta": "beta", "public": "release"}
@@ -48,7 +49,7 @@ def body(r: rp.Report, tags: list[str], link: str = "") -> str:
     system = next((x for x in ("Windows", "Linux", "macOS") if r.system.lower().startswith(x.lower())), r.system)
     summary = ("Unconfirmed suspicion: found automatically, nobody has seen it in the game yet.\n\n" if r.unproven else "") + (r.summary.strip() or r.title.strip())
     fields = (("Mod version", r.mod_version + (f" ({channel})" if channel and r.mod_version else "")), ("Stellaris version", r.game_version.strip().lstrip("vV")), ("Tags", ", ".join(tags)), ("Summary", summary), ("Problem", r.problem),
-              ("What / Where", r.what_where), ("Game mode", MODES.get(r.game_mode, "")), ("OS", system), ("Store", r.store), ("Map", r.map), ("Empire", r.empire), ("Year", r.year), ("Recent action", r.recent_action), ("Recent event", r.recent_event),
+              ("What / Where", r.what_where), ("Game mode", MODES.get(r.game_mode, "")), ("OS", system), ("Store", r.store), ("Graphics card", r.gpu), ("RAM", r.ram), ("Map", r.map), ("Empire", r.empire), ("Year", r.year), ("Recent action", r.recent_action), ("Recent event", r.recent_event),
               ("Cause", ("Assumption by an AI, not verified:\n\n" if r.guessed else "") + r.cause if r.cause.strip() else ""), ("Suggested fix", f"{state}\n\n{r.fix.strip()}" if r.fix.strip() else ""), ("Save game", "" if r.saves or r.save_links else "not available"),
               ("Mod version at the start of the save game", r.save_start_version if r.save_start_version != r.mod_version else ""), ("Discord", link if cs.DISCORD_LINK.fullmatch(link) else ""))
     text = "\n\n".join(f"### {head}\n\n{t}" for head, value in fields if (t := calm(cs.private(value))))
@@ -85,7 +86,8 @@ class Window(signwin.Signing, tk.Toplevel):
         self.transient(app)
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
-        app._wrapped(ttk.Label(f, text="Genau das wird öffentlich, für jeden im Internet und unter deinem GitHub-Namen:", style="Head.TLabel")).pack(fill="x")
+        self.lbl_head = app._wrapped(ttk.Label(f, text="Genau das wird öffentlich, für jeden im Internet und unter deinem GitHub-Namen:", style="Head.TLabel"))
+        self.lbl_head.pack(fill="x")
         self.sign_line(f)
         self.line.pack(fill="x", pady=(8, 0))
         self.sign_code(f)
@@ -110,6 +112,8 @@ class Window(signwin.Signing, tk.Toplevel):
         self.look()
 
     def close(self):
+        if self.sending:                                     # sonst käme die Nummer nirgends an, und der Fall ließe sich zweimal melden
+            return
         self.closed = True
         self.destroy()
 
@@ -130,7 +134,7 @@ class Window(signwin.Signing, tk.Toplevel):
         elif like := app.repo.like(set(cs.case_names({"desc": self.text})), app.report_page.link):
             out.append(f"⚠ Das gibt es dort vielleicht schon: Nr. {like['no']}, {like['title'][:80]} ({pullcase.REPO}/issues/{like['no']})")
         if n := self.files():
-            out.append(f"{n} Anhänge gehen nicht von selbst mit. Danach öffnen sich der Bericht und der Ordner mit den Dateien.")
+            out.append(f"{n} Anhänge gehen nicht von selbst mit. Danach steht hier, welche Dateien du noch anhängen musst.")
         return out
 
     def there(self) -> str:
@@ -153,9 +157,11 @@ class Window(signwin.Signing, tk.Toplevel):
         if (self.there() or self.unsure) and not messagebox.askyesno("Noch einmal melden", "Dieser Fall steht schon im Repo, oder es ist unklar, ob er angekommen ist.\n\nWirklich noch einen Bericht anlegen?", icon="warning", default="no", parent=self):
             return
         self.lbl.configure(text="Melde …")
+        self.sending = True
         self._work(lambda: self.account.report(self.head, self.text), self._sent)
 
     def _sent(self, no, exc):
+        self.sending = False
         if exc:
             self.unsure = self.unsure or isinstance(exc, signin.Unsure)
             self.lbl.configure(text=str(exc))
@@ -177,14 +183,32 @@ class Window(signwin.Signing, tk.Toplevel):
         app.cases_page.fill()
         app.activity.note("Fall", f"ins Berichte-Repo gemeldet: Nr. {no}")
         self.lbl_warn.configure(text="")
-        text = f"Gemeldet als Nr. {no}. Der Link steht im Fall."
+        self.lbl.configure(text=f"Gemeldet als Nr. {no}. Der Link steht im Fall.")
         if self.files():
-            made = app.report_page._make_package() if app.case_id(create=False) == self.case else None
-            if made:
-                app.report_page._open(made[0])
-            text += f" Zieh die Dateien aus dem Ordner im Browser in einen Kommentar. Spielstände und Logs vorher über {FILES} schicken, das nimmt Spielernamen heraus."
-        webbrowser.open(url)
-        self.lbl.configure(text=text)
+            self.still(url)
+        else:
+            webbrowser.open(url)
+
+    def still(self, url: str):
+        """Was noch von Hand angehängt werden muss: statt der Vorschau, die ist jetzt erledigt."""
+        app = self.app
+        made = app.report_page._make_package() if app.case_id(create=False) == self.case else None
+        folder = made[0] if made else rp.make_package(self.r, app.app_dir / "bugreports", cs.clean_file)      # inzwischen ist ein anderer Fall offen
+        found = rp.attachments(folder)
+        named = [f for f in found if f.suffix.lower() in PLAYERS]
+        out = [f"{n}. {f.name}" + (f"   ({tr('zuerst über die Seite')})" if f in named else "") for n, f in enumerate(found, 1)]
+        out += ["", tr("Zieh die Dateien aus dem Ordner im Browser in einen Kommentar unter dem Bericht.")]
+        if named:
+            out.append(tr("Spielstände und Logs bitte zuerst über die Seite schicken, sie nimmt Spielernamen heraus."))
+        self.lbl_head.configure(text="Diese Dateien musst du noch anhängen:")
+        app._set_text(self.box, "\n".join(out))
+        self.box.configure(state="disabled")
+        row = self.todo = ttk.Frame(self.box.master.master)
+        ttk.Button(row, text="📂 Ordner öffnen", command=lambda: app.report_page._open(folder)).pack(side="left")
+        if named:
+            ttk.Button(row, text="↗ Spielernamen herausnehmen", command=lambda: webbrowser.open(FILES)).pack(side="left", padx=(8, 0))
+        ttk.Button(row, text="↗ Bericht öffnen", command=lambda: webbrowser.open(url)).pack(side="left", padx=8)
+        row.pack(fill="x", pady=(8, 0), before=self.box.master)
 
 
 def show(app) -> Window | None:

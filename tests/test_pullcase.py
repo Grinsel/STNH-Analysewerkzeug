@@ -54,6 +54,11 @@ class Rules(unittest.TestCase):
         self.assertEqual(pc.build(ROW | {"status": "neu erfunden"}, [], TAGS)["status"], "gemeldet")
         self.assertEqual(pc.build(ROW | {"discord": "https://discord.com/channels/1/2/3"}, [], TAGS)["link"], "https://discord.com/channels/1/2/3")
 
+    def test_graphics_card_and_ram_come_along(self):
+        """So heißen die Felder in index.json der Seite."""
+        got = pc.build(ROW | {"gpu": "NVIDIA GeForce RTX 4070, driver 566.14", "ram": "32 GB"}, [], TAGS)["bugreport"]["vars"]
+        self.assertEqual((got["gpu"], got["ram"]), ("NVIDIA GeForce RTX 4070, driver 566.14", "32 GB"))
+
     def test_own_texts_are_never_replaced(self):
         mine = {"desc": "Mein Text", "status": "bestätigt", "link": BASE + "issues/22", "bugreport": {"vars": {"title": "Meiner", "empire": "Borg"}, "txt": {"problem": "Meins"}, "files": ["y/list.csv"]}}
         before = copy.deepcopy(mine)

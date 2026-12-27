@@ -11,7 +11,7 @@ from online import NotThere
 
 class Signing:
     """Zusatz für ein Fenster (tk.Toplevel). Es braucht self.app, self.lbl für Meldungen und look() für seine eigenen Knöpfe."""
-    busy = closed = unsure = False
+    busy = closed = unsure = sending = False
     account: signin.Account
     LESS = False                                             # weniger Text, wo die Anmeldung nur ein Angebot ist
 

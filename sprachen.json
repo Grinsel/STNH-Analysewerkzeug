@@ -8811,10 +8811,6 @@
   "en": "⚠ This may already be there: no. {}, {} ({})",
   "fi": "⚠ Tämä saattaa jo olla siellä: nro {}, {} ({})"
  },
- "{} Anhänge gehen nicht von selbst mit. Danach öffnen sich der Bericht und der Ordner mit den Dateien.": {
-  "en": "{} attachments do not go along by themselves. Afterwards the report and the folder with the files open.",
-  "fi": "{} liitettä ei lähde mukaan itsestään. Sen jälkeen raportti ja tiedostokansio avautuvat."
- },
  "Angemeldet als {}.": {
   "en": "Signed in as {}.",
   "fi": "Kirjautuneena: {}."
@@ -8858,14 +8854,6 @@
  "Melde …": {
   "en": "Reporting …",
   "fi": "Ilmoitetaan …"
- },
- "Gemeldet als Nr. {}. Der Link steht im Fall.": {
-  "en": "Reported as no. {}. The link is in the case.",
-  "fi": "Ilmoitettu numerolla {}. Linkki on tapauksessa."
- },
- "Gemeldet als Nr. {}. Der Link steht im Fall. Zieh die Dateien aus dem Ordner im Browser in einen Kommentar. Spielstände und Logs vorher über {} schicken, das nimmt Spielernamen heraus.": {
-  "en": "Reported as no. {}. The link is in the case. Drag the files from the folder into a comment in the browser. Send saves and logs through {} first, it takes out player names.",
-  "fi": "Ilmoitettu numerolla {}. Linkki on tapauksessa. Vedä tiedostot kansiosta kommenttiin selaimessa. Käytä tallennukset ja lokit ensin sivun {} kautta, se poistaa pelaajien nimet."
  },
  "Bitte zuerst einen Fall öffnen oder beschreiben.": {
   "en": "Please open or describe a case first.",
@@ -11130,5 +11118,37 @@
  "Mit einer Anmeldung bei GitHub geht es ohne Browser.": {
   "en": "If you sign in to GitHub, it works without the browser.",
   "fi": "Kun kirjaudut GitHubiin, se onnistuu ilman selainta."
+ },
+ "{} Anhänge gehen nicht von selbst mit. Danach steht hier, welche Dateien du noch anhängen musst.": {
+  "en": "{} attachments are not sent along on their own. Afterwards you will see here which files you still have to attach.",
+  "fi": "{} liitettä ei lähde mukaan itsestään. Sen jälkeen näet tästä, mitkä tiedostot sinun on vielä liitettävä."
+ },
+ "Gemeldet als Nr. {}. Der Link steht im Fall.": {
+  "en": "Reported as no. {}. The link is in the case.",
+  "fi": "Ilmoitettu numerolla {}. Linkki on tapauksessa."
+ },
+ "Diese Dateien musst du noch anhängen:": {
+  "en": "You still have to attach these files:",
+  "fi": "Sinun on vielä liitettävä nämä tiedostot:"
+ },
+ "Zieh die Dateien aus dem Ordner im Browser in einen Kommentar unter dem Bericht.": {
+  "en": "Drag the files from the folder into a comment below the report in the browser.",
+  "fi": "Vedä tiedostot kansiosta selaimessa kommenttiin raportin alle."
+ },
+ "Spielstände und Logs bitte zuerst über die Seite schicken, sie nimmt Spielernamen heraus.": {
+  "en": "Please run save games and logs through the page first, it removes player names.",
+  "fi": "Käytä tallennukset ja lokit ensin sivun kautta, se poistaa pelaajien nimet."
+ },
+ "zuerst über die Seite": {
+  "en": "through the page first",
+  "fi": "ensin sivun kautta"
+ },
+ "↗ Bericht öffnen": {
+  "en": "↗ Open report",
+  "fi": "↗ Avaa raportti"
+ },
+ "↗ Spielernamen herausnehmen": {
+  "en": "↗ Remove player names",
+  "fi": "↗ Poista pelaajien nimet"
  }
 }

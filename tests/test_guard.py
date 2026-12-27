@@ -64,6 +64,7 @@ PLACES = {
     "settings.Settings._cloud": (START, "feste Seiten des Anbieters: Schlüssel, Preise, Bedingungen (cloud.PROVIDERS)"),
     "signwin.Signing.sign_code": (START, "feste Seite von GitHub zum Eingeben des Codes"),
     "tellrepo.Window._sent": (START, "der eben angelegte Bericht, feste Adresse mit einer Zahl"),
+    "tellrepo.Window.still": (START, "derselbe Bericht und die feste Seite files.html, je auf Klick"),
     "zoom.again": (START, "das Werkzeug selbst: dasselbe Python, dieselbe Datei neben dem Programm, keine weiteren Angaben"),
     # Netz
     "bench.ask_json": (NET, "Ollama, Adresse aus den eigenen Einstellungen"),

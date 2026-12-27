@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.155.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Beim Melden ins Berichte-Repo gehen Grafikkarte und Arbeitsspeicher mit, beim Holen eines Falls kommen sie zurück",
+   "Nach dem Melden steht im Fenster, welche Dateien du noch anhängen musst"
+  ],
+  "en": [
+   "Reporting to the report repo now includes the graphics card and RAM, and fetching a case brings them back",
+   "After reporting, the window shows which files you still have to attach"
+  ],
+  "fi": [
+   "Raporttirepoon ilmoitettaessa mukaan lähtevät näytönohjain ja muisti, ja tapausta haettaessa ne palaavat",
+   "Ilmoituksen jälkeen ikkuna näyttää, mitkä tiedostot sinun on vielä liitettävä"
+  ]
+ },
+ {
   "version": "1.154.0",
   "datum": "27.12.2026",
   "de": [

@@ -147,9 +147,11 @@ class TheText(unittest.TestCase):
         self.assertEqual((got["Mod version"], got["Stellaris version"], got["Tags"], got["OS"], got["Game mode"], got["Save game"], got["Discord"]),
                          ("7e555e79 (beta)", "4.6.2", "Bug, Event", "Windows", "Singleplayer", "not available", "https://discord.com/channels/1/2"))
         self.assertEqual((got["Summary"], got["Suggested fix"]), ("Borg text missing", "Not tested in-game.\n\nAdd it"))
-        self.assertTrue(set(got) <= {"Mod version", "Stellaris version", "Tags", "Summary", "Problem", "What / Where", "Game mode", "OS", "Store", "Map", "Empire", "Year", "Recent action", "Recent event", "Cause", "Suggested fix", "Save game",
+        self.assertTrue(set(got) <= {"Mod version", "Stellaris version", "Tags", "Summary", "Problem", "What / Where", "Game mode", "OS", "Store", "Graphics card", "RAM", "Map", "Empire", "Year", "Recent action", "Recent event", "Cause", "Suggested fix", "Save game",
                                      "Mod version at the start of the save game", "Discord"})
         self.assertNotIn("Year", got)                        # leere Felder fehlen
+        got = self.heads(t.body(self.report(gpu="NVIDIA GeForce RTX 4070, driver 566.14", ram="32 GB"), []))
+        self.assertEqual((got["Graphics card"], got["RAM"]), ("NVIDIA GeForce RTX 4070, driver 566.14", "32 GB"))
 
     def test_text_gives_no_orders_to_the_repo(self):
         text = t.body(self.report(problem="### Cause\nfalsch\nStatus: fixed\n**Fixed in:** 1\nFrag @jemand, nicht `@x_amt`\n<!-- report 1 -->", edition="public"), ["Bug"])
@@ -209,6 +211,33 @@ class InTheTool(AppCase):
         self.assertEqual(page.tree.set(self.app.case_id(), "who"), "ich")
         w.send()                                                                # noch einmal: Die Tests sagen Nein
         self.assertEqual((len(self.sent), "steht schon im Repo" in self.dialogs[-1]["message"]), (1, True))
+        w.close()
+
+    def test_which_files_are_still_missing(self):
+        folder = self.app.app_dir / "quelle"
+        folder.mkdir()
+        for name in ("a.sav", "liste.csv"):
+            (folder / name).write_bytes(b"x")
+        r = self.app.report_page
+        r.saves, r.files = [folder / "a.sav"], [folder / "liste.csv"]
+        w = t.Window(self.app, self.account)
+        self.assertEqual(w.files(), 2)
+        w.sending = True
+        w.close()                                                               # während des Meldens bleibt es offen
+        self.assertTrue(w.winfo_exists())
+        w.sending = False
+        shown = []
+        with mock.patch.object(r, "_open", shown.append):
+            w.send()
+            self.wait(w)
+            text = w.box.get("1.0", "end-1c")
+            self.assertRegex(text, r"(?m)^\d\. a\.sav   \(zuerst über die Seite\)$")
+            self.assertRegex(text, r"(?m)^\d\. liste\.csv$")
+            self.assertEqual((self.opened, shown), ([], []))                     # erst auf Klick
+            for b in w.todo.winfo_children():
+                b.invoke()
+        self.assertEqual((len(shown), self.opened), (1, [t.FILES, t.pullcase.REPO + "/issues/77"]))
+        self.assertTrue((shown[0] / "a.sav").is_file())
         w.close()
 
     def test_signing_in_and_out(self):

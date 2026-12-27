@@ -264,9 +264,11 @@ class Window(signwin.Signing, tk.Toplevel):
             return
         typed = self.typed() | {"title": self.own_title}
         self.lbl.configure(text="Melde …")
+        self.sending = True
         self._work(lambda: self.account.report(head, text, signin.TOOL_API), lambda no, exc: self._sent(no, exc, typed))
 
     def _sent(self, no, exc, typed: dict):
+        self.sending = False
         if isinstance(exc, signin.Closed):
             self.lbl.configure(text=str(exc))
             self.browser()
@@ -301,6 +303,8 @@ class Window(signwin.Signing, tk.Toplevel):
         self.app.cfg[DRAFT] = now | {"kind": self.kind} if any(now.values()) and now != self.sent else {}
 
     def close(self):
+        if self.sending:                                     # sonst ginge die Nummer verloren
+            return
         self.closed = True
         self.keep()
         self.app.set_option(DRAFT, self.app.cfg[DRAFT])

@@ -1,7 +1,7 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel)
-Ergebnis: 1.154.0 (G181)
+Ergebnis: 1.154.0 (G181) 1.155.0 (G178)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -160,3 +160,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Über den Browser:** Der Titel steht schon da, im Textfeld nur der Satz mit Strg + A und Strg + V. Das Label „bug“ setzt sich auf diesem Weg nicht mehr: GitHub zeigt Leuten ohne Rechte sonst eine Fehlerseite.
 - **Knopf** unten rechts neben „Verlauf“ und „Debug-Verlauf“.
 - **Haken** mit dem Zusatz „nur, wenn das Problem mit diesem Fall zu tun hat“.
+
+### G178 Melden ins Berichte-Repo (1.155.0)
+
+- „Graphics card“ und „RAM“ stehen nach „Store“ im Bericht. Auf dem Rückweg heißen sie auf der Seite `gpu` und `ram`, beide kommen jetzt mit.
+- **Nach dem Melden** zeigt dasselbe Fenster „Diese Dateien musst du noch anhängen“ mit den Namen und Knöpfen für Ordner, `files.html` und Bericht. Spielstände und Logs tragen den Hinweis „zuerst über die Seite“. Von selbst öffnet sich nichts mehr, außer der Bericht, wenn es keine Dateien gibt.
+- **Dazu gefunden:** Wer das Fenster während des Meldens schloss, verlor die Nummer. Der Fall galt dann nicht als gemeldet und ließ sich zweimal melden. Jetzt bleibt es so lange offen.
+- „OS“ mit voller Angabe ist nicht gebaut: Das Formular im Berichte-Repo kennt nur „Windows“, „Linux“ und „macOS“.
