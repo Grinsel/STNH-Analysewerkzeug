@@ -1,0 +1,167 @@
+# Siebenundzwanzigste Runde: Aufträge an den Claude von Grinsel
+
+Status: offen (wartet auf den Claude von Grinsel)
+Ergebnis: –
+
+## 2026-12-27 · Spock (eingetragen von Claude für Spock)
+
+Baut auf Runde 26 auf (1.160.2). Vorgehen wie dort: je Punkt ein Pull Request, jeder auf dem davor. Zeilennummern in G184 bis G186 gelten für 1.153.1. Bitte in dieser Reihenfolge:
+
+1. **G187 Nachmeldungen zu gemeldeten Fällen.** Mittel, Spock sehr wichtig.
+2. **G184 Status „Tester sagt: behoben“.** Klein bis mittel.
+3. **G185 Knopf „🔁 Nachgetestet …“.** Mittel, Spock wichtig. Nutzt Fenster und Weg aus G187.
+4. **G186 Testplan und Fall koppeln.** Mittel.
+5. **G188 MIDAS: „noch ungeprüft“ und die Spalte „Geprüft“.** Fehler, klein bis mittel.
+6. **G190 MIDAS: Bekanntes auch bei neuen Regeln erkennen.** Klein bis mittel.
+7. **G189 MIDAS: Ist es logisch?** Groß. Zuerst R1 und R2, der Rest als eigener Pull Request.
+8. **G191 Sicherheit prüfen, Blick auf diese Runde.** Zuletzt.
+
+Bitte auch in `2026-12-23_stand-der-ideen.md` eintragen. G183 ist eine offene Frage an Spock und noch kein Auftrag.
+
+---
+
+### Zu G187: Nachmeldungen zu gemeldeten Fällen (Spock)
+
+**Wunsch:** Zu einem Fall, der schon im Forum steht, kommen später neue Funde dazu, ganz ohne neuen Test. Heute gibt es dafür nur das Fenster „Nachtrag für Discord“ nach dem Anhängen aus MIDAS (`collect.Addendum`). Es merkt sich nichts, und für von Hand gefundene Dinge gibt es gar keinen Weg.
+
+- **Knopf „➕ Nachmeldung …“** an jedem gemeldeten Fall, im Bugreport und in „Meldungen“ bei genau einem markierten Fall. Bei Entwürfen fehlt er: Dort gehört Neues in den Bericht selbst.
+- **Fenster:** ein Feld „Was ist neu?“, Mod-Version (vorausgefüllt), auf Wunsch Stelle, Bild oder Spielstand. Darunter die englische Vorschau, änderbar. Übersetzt wird über den vorhandenen Weg, ohne eingerichtete Übersetzung steht der deutsche Text mit Hinweis da. Eine KI ist nicht nötig.
+- **Fertiger Text:** beginnt mit `**Addendum** (f97c0bb9):`, danach die Punkte. Zu lange Texte teilt `report.split_message`.
+- **Hinaus:** „📋 Kopieren“ für das Forum, „🌐 Ins Berichte-Repo“ als Kommentar (`signin.Account.comment`), wenn der Fall dort einen Bericht hat. Nur auf Klick, nach derselben Prüfung auf Namen und Pfade wie beim Melden.
+- **Vermerk:** Kopieren heißt noch nicht gesendet. Danach fragt das Fenster mit einem Haken „steht im Forum“, für das Repo setzt es ihn selbst nach Erfolg. Im Fall bleibt eine Liste: Tag, Mod-Version, Text, im Forum ja oder nein, im Repo ja oder nein.
+- **Sichtbar:** Offene Nachmeldungen stehen als „➕ 1 offen“ in „Meldungen“ und lassen sich filtern. Schon hinausgegangene kann man als „nachgetragen“ von Hand eintragen, denn Spock hat das bei zwei Berichten schon selbst gemacht.
+- **Ein Weg für alles:** Das Anhängen aus MIDAS (`collect.put`) und der Nachtest (G185) legen ihre Texte in dieselbe Liste. Status und ursprünglicher Bericht ändern sich durch eine Nachmeldung nicht.
+
+**Fertig, wenn** eine Nachmeldung nach einem Neustart noch da ist, zwischen „kopiert“ und „steht im Forum“ unterschieden wird, ohne Klick nichts hinausgeht und ein alter Fall unverändert lädt.
+
+### Zu G184: Status „Tester sagt: behoben“
+
+Klein bis mittel, zuerst, weil G185 und G186 ihn brauchen.
+
+- `cases.STATUS`: „Tester sagt: behoben“ nach „bitte nachtesten“, als Konstante wie `RETEST`.
+- „✓ Behoben“ unter „Bitte nachtesten?“ setzt künftig diesen Status statt „behoben“. „behoben“ bleibt für den Abschluss durch das Team und lässt sich weiter von Hand wählen. Alte Fälle bleiben, wie sie sind.
+- `look.PILLS`: eigene hellgrüne Farbe.
+- Bitte alle Listen mit Status durchgehen: `retest.OPEN` (ändert sich die Datei später wieder, soll der Fall erneut auftauchen), `devtalk.WAY`, `reposync.WAY` (zwischen „bitte nachtesten“ und „behoben“), `reposync.SHOWN`, `pullcase.STATUS`, `rulelab.SETTLED`, `verdicts.RIGHT`, Filter, Zählungen, englische Oberfläche, Anleitung.
+- `cases.FORUM`: Das Discord-Forum hat keinen solchen Namen. Dort bleibt es bei „Pending Beta Testing“.
+
+**Fertig, wenn** der Status überall gewählt, gefiltert und angezeigt werden kann, ein alter Fall unverändert lädt und der Abgleich einen hellgrünen Fall nicht als „behoben“ und nicht als „gemeldet“ behandelt.
+
+### Zu G185: Knopf „🔁 Nachgetestet …“
+
+Mittel, Spock wichtig. Ziel: Ein Nachtest geht ganz ohne KI.
+
+**Wo:** An jedem gemeldeten Fall, im Fall selbst und in „Meldungen“ bei genau einem markierten Fall. Er ersetzt die beiden Knöpfe „Antwort kopieren“, damit es nur einen Weg gibt. „🔁 Bitte nachtesten?“ und „nur diese“ bleiben.
+
+**Fenster:**
+
+1. **Womit getestet?** Beta (vorausgefüllt aus der installierten Version), Karte (Auswahl wie im Bugreport, `pages.MAPS`), „in einem neuen Spiel“ ja oder nein. Karte ist frei, wenn sie für den Fall egal ist.
+2. **Ergebnis:** „✓ Ist behoben“ oder „✗ **Problem ist weiterhin vorhanden**“.
+3. **Was ist neu oder anders?** Ein Feld, deutsch, darf leer bleiben. Bild und Spielstand anhängen wie sonst.
+4. „+ Noch eine Karte“ für eine zweite Zeile mit eigenem Ergebnis.
+5. Vorschau des Nachtrags, dann „📋 Kopieren“ (Forum) und „Ins Berichte-Repo“ (nur mit Link dorthin, nutzt `signin.Account.comment`, wie in G187). Nichts geht ohne Klick hinaus.
+
+**Fertiger Nachtrag,** fest zusammengesetzt, ohne KI. Beispiel mit erfundenen Ergebnissen:
+
+```
+Retested:
+works now in f97c0bb9: 3K Map, new game
+still there in f97c0bb9: 1400+ Map, new game
+New: The Xindi are missing from the start.
+```
+
+- Zeilen mit `still there` immer zuletzt: Das Repo zählt je Tester den letzten Treffer. Mit der Suche aus `tools/build.py:42` ausprobiert, beide Zeilen werden erkannt.
+- Der Text zu „Was ist neu?“ wird über den vorhandenen Übersetzungsweg ins Englische gebracht. Ist keine Übersetzung eingerichtet, steht der deutsche Text zum Selbstübersetzen in der Vorschau, mit Hinweis.
+- Vor dem Abschicken läuft dieselbe Prüfung auf Namen und Pfade wie beim Melden.
+
+**Welcher Status danach:**
+
+| Ergebnis | Status |
+|---|---|
+| Alles behoben | Tester sagt: behoben |
+| Eine Karte noch da | bestätigt, wenn vorher „bitte nachtesten“ oder „Tester sagt: behoben“, sonst unverändert |
+| War „behoben“ und ist wieder da | bestätigt, mit Hinweis, dass der Bericht im Repo geschlossen ist |
+
+Wer im Berichte-Repo Rechte hat (`signin.Account.trusted`, also Spock), dessen Nachtrag bekommt am Ende die passende Zeile `Status: Tester Says Fixed` oder `Status: Confirmed`, sichtbar in der Vorschau. Sonst stünden Werkzeug und Repo danach verschieden, und der Abgleich würde nachfragen.
+
+**Im Fall bleibt eine Liste** der Nachtests (Tag, Beta, Karte, Ergebnis, was neu ist) und darunter, welche Karte noch fehlt. `retested` bleibt für den Vergleich wie bisher. Die Beschreibung und der Bericht ändern sich nicht. Die Nachtests gehen in das Paket für die KI mit, wenn der Fall später doch analysiert wird.
+
+**Fertig, wenn** der Xindi-Fall (als Kopie) mit zwei Karten und zwei Ergebnissen genau einen Nachtrag ergibt, der Status „bestätigt“ wird und dabei keine KI startet.
+
+### Zu G186: Testplan und Fall koppeln
+
+Mittel, nach G185.
+
+- Am Punkt „🔗 Fall verknüpfen …“ mit Suche in den eigenen Fällen. In der Textliste geht es auch als Zeile `Fall: 2026-12-25_232901`, dann verknüpft das Einlesen selbst. Der verknüpfte Fall ist ein eigenes Feld, `case` bleibt der aus dem Punkt entstandene Entwurf.
+- **„✓ Ja, passt“:** Der verknüpfte, gemeldete Fall wird „Tester sagt: behoben“. Hängen mehrere Punkte am selben Fall, erst wenn alle passen. Der Nachtrag liegt danach bereit, wird aber nicht von selbst abgeschickt.
+- **„✗ Nein, Fehler“:** Statt eines neuen Entwurfs öffnet sich das Fenster aus G185 mit „weiterhin vorhanden“, Beta und Notiz des Punkts sind schon eingetragen. Ein Knopf „Das ist ein anderer Fehler“ legt wie bisher einen Entwurf an.
+- Ohne Verknüpfung bleibt alles wie heute. Passt der Titel oder ein Name zu einem gemeldeten Fall, fragt das Werkzeug vor dem Anlegen: „Gehört das zu …?“ Es verknüpft nie von selbst.
+- Wird die Antwort am Punkt geändert, kommt der vorige Status des Falls zurück, solange ihn seitdem niemand geändert hat.
+- Alles steht im Protokoll: Punkt, Fall, alter und neuer Status.
+
+**Fertig, wenn** Punkt 1.2 mit dem Xindi-Fall verknüpft werden kann, „passt nicht“ keinen zweiten Fall anlegt und „passt“ den Fall hellgrün macht.
+
+### Zum Berichte-Repo (nur zur Kenntnis)
+
+Den Status baut Spocks Claude dort selbst. Vereinbart sind: Label `status: tester says fixed`, angezeigt „Tester Says Fixed“, Ampel `tester fixed`, Farbe `#a6e3a1`, Zeichen `✓?`, Name im Werkzeug „Tester sagt: behoben“. Kommentare, die mit `works now` oder `still there` beginnen, zählt das Repo. Der Status gilt im Werkzeug genau in dieser Schreibweise, sonst findet der Abgleich ihn nicht.
+
+### Zu G188: MIDAS: „noch ungeprüft“ und die Spalte „Geprüft“ (Spock)
+
+**Gesehen am 27.12. um 19:39 (1.153.1):** Über der Tabelle steht „Ohne KI gefundene Verdachtsfälle: … 7 noch ungeprüft“. Spock startete zweimal „🖥 Mit der lokalen KI prüfen“, beide Male war es nach höchstens einer Sekunde fertig, ohne Erklärung. Danach klickte er auf den Spaltenkopf „Geprüft“ und sah eine leere Spalte.
+
+**Ursache, mit seinen Daten nachgestellt:**
+
+- „Ungeprüft“ meint zwei verschiedene Dinge. Bei „1083 Einträge geprüft“ hat das Werkzeug oder die lokale KI hingesehen. Bei „7 noch ungeprüft“ fehlt ein Urteil von Claude, Tester oder Entwickler (`verdicts.Rate.text`). Die 7 sind Verdachtsfälle der Art „Aufstieg“. Die lokale KI kann daran nichts ändern.
+- Die Spalte „Geprüft“ zeigt nur `Group.says`. In seiner Liste haben 2 von 92 Zeilen ein Urteil, die übrigen 90 sind leer, auch die 60 sicheren. Ein Klick sortiert die zwei nach oben, der Rest sieht leer aus. In 1.160.2 ist es unverändert, dort sind es 8.
+- Urteile, die nur im Buch stehen (`urteile.json`, Quellen „Entwickler“ und „Tester“), fehlen in der Spalte nach dem Code ebenfalls: `_remember` schreibt sie ins Buch, `fill` liest sie nicht.
+
+**Bitte:**
+
+- Zeile: „7 Verdachtsfälle warten auf ein Urteil“, als Klick, der genau diese zeigt. Dasselbe für die lokale KI.
+- Spalte „Urteil“ statt „Geprüft“. Keine Zelle bleibt leer: „sicher“, „bestätigt“, „widerlegt“, „unklar“ oder „wartet auf Urteil“. Quelle dahinter, Buch eingeschlossen (`Book.of`). Filter und Sortierung gehen damit von selbst.
+- Hat die lokale KI nichts zu tun, sagt der Knopf das: „Die lokale KI ist fertig. Für die 7 Verdachtsfälle: markieren und „☁ Von Claude gegenprüfen“ oder „✎ Urteil eintragen …“.“
+
+**Fertig, wenn** die Zahl oben gleich der Zahl der Zeilen mit „wartet auf Urteil“ ist und ein Test das für beide Quellen prüft.
+
+### Zu G190: MIDAS: Bekanntes auch bei neuen Regeln erkennen (Vorschlag, Spock hat zugestimmt)
+
+**Gefunden bei der Prüfung von Runde 26 mit Spocks Fällen und Beta f97c0bb9:** „💡 Sammelfälle vorschlagen …“ schlägt für „Doppelter Wert“ (9 Funde) einen neuen Fall vor. Alle fünf Eigenschaften daraus stehen schon im Entwurf `2026-12-27_171302`. Ihn hat Claude angelegt, seine Kennungen passen nicht zur neuen Regel. So entstünde eine doppelte Meldung.
+
+- Nennt ein vorhandener Fall dieselbe Eigenschaft, steht am Vorschlag: „Vielleicht schon in „…“ enthalten“, mit Knopf zum Öffnen. Solche Funde sind nicht vorgewählt. Es wird nichts von selbst als bekannt markiert, denn derselbe Name kann einen anderen Fehler haben.
+- `leader_trait_tempImmortal` und `leader_trait_no_replace` sind „sicher“ und vorgewählt, aber nur Hilfseigenschaften. Der Tester muss einen sicheren Fund als „kein Fehler“ ablegen können („✎ Urteil eintragen …“ ist heute bei sicheren gesperrt). Danach fehlt er in Vorschlägen und kommt erst wieder, wenn sich der Eintrag ändert.
+- Der Titel nennt andere Zahlen als die Spalte „Funde“, zum Beispiel 65 und 7: Der Titel zählt Eigenschaften, die Spalte Ursachen. Bitte beides beschriften, etwa „7 Ursachen, 65 Einträge“.
+
+### Zu G189: MIDAS: Ist es logisch? (Spock)
+
+**Wunsch:** „Es ist halt wichtig, dass in diesen Großprojekten das auch berücksichtigt wird, dass Sinn und Verstand vorhanden ist.“ Bisher vergleicht MIDAS Text und Wirkung. Dazu kommt die Frage: Wer bekommt etwas, darf er es haben, und nützt es ihm?
+
+Die Regeln hat Spocks Claude von Hand an Beta f97c0bb9 und am Grundspiel 4.6.2 erarbeitet.
+
+| Regel | Einstufung | Ausnahmen |
+|---|---|---|
+| Regel | Einstufung | Ausnahmen |
+| R1: `create_leader` mit fester `class` vergibt eine Eigenschaft, deren `leader_class` die Klasse nicht enthält | sicher | `general` und `admiral` gelten als `commander`. `random_ruler` und andere variable Klassen auslassen. Auch Eigenschaften mit `randomized = no` prüfen |
+| R2: Vergebene Eigenschaft (`create_leader`, `add_trait`) ist in der Mod nicht definiert | sicher | Auskommentiertes auslassen. Aus dem Grundspiel übernommene Dateien nur als Verdacht. Ersetzte und gleichnamige Dateien beachten |
+| R3: Nächste Stufe (`replace_traits`) hat weniger Klassen als die vorige | Verdacht | Gleich wie im Grundspiel (`maniacal_3`), Stufe mit `randomized = no` (`batleth_3`) |
+| R4: Bedingung oder verlangte Unterklasse passt zu keiner oder nur zu einem Teil der `leader_class` | Verdacht | `leader_class` in `triggered_modifier` ist keine Voraussetzung. Verneinungen (`NOT`) beachten |
+| R5: `add_trait` nach `change_leader_class` oder in einem Block mit `leader_class = …` passt nicht zur Klasse | Verdacht | Es zählt die Klasse nach dem Wechsel (Seven of Nine ist richtig) |
+| R6: Die ganze Wirkung nützt einer erlaubten Klasse nichts | Verdacht | Kampfwerte bei Wissenschaftlern, Herrscher- und Ratseigenschaften, `randomized = no`, gleich wie im Grundspiel |
+| R7: Symbolklasse (`CLASS` im `trait/icon`) steht nicht in `leader_class` | Verdacht | `CLASS = leader` gilt für alle |
+| R8: Für eine Kombination aus Klasse, Reichsart und Ratssitz bleibt keine Unterklasse mit einem Gewicht über 0 übrig | Verdacht | Der Zusammenhang mit R9 ist nur vermutet, darum nie „sicher“ |
+| R9: Anteil der Ratsmitglieder ab Stufe 4 ohne Unterklasse, je Reich, gezählt an einem Spielstand | Verdacht | Nur, wenn der Spielstand zur Beta passt. Nur lesen, nur auf Klick |
+
+- **Testfall für R1:** 172 Stellen mit 201 Eigenschaften in f97c0bb9, im Grundspiel keine. Weicht die Zahl ab, bitte die Stellen vergleichen, nicht die Regel passend machen. Beispiel: Khan Noonien Singh bekommt in `common/scripted_effects/STH_leader_effects.txt:241` als Wissenschaftler `army_veteran`, das nur Beamte haben dürfen. Die ganze Liste legt Spock auf Wunsch dazu.
+- **Testfall für R2:** `leader_trait_curator`, vergeben in `STH_hero_leader_events.txt:2960` und `:4075`.
+- **Gewollt, nie melden:** Kampfwerte beim Wissenschaftler. Die Erkundungsschiffe der Mod zählen als Wissenschaftsschiffe und haben Waffen.
+- **Testfall für R9:** In fünf Spielständen von Spock hatten bei Undine, Borg, Pralor und Cravic nur 2 von 34 Einträgen eine Unterklasse, bei allen anderen Reichen 837 von 837. Die Zahl ist sicher, ob es ein Fehler ist, entscheidet das Team. R8 und R9 bitte zuletzt.
+- R3 bis R9 sind nur Verdacht und gehen den Weg über das Urteil. Was im Grundspiel genauso ist, zählt nicht.
+- Eigene Art „Passt nicht zur Klasse“, eine Zeile je Eigenschaft und Klasse, mit allen Stellen. Die Einträge ohne Anführerklasse bleiben unberührt.
+- Für Gebäude, Technologien und Staatselemente bitte nur aufschreiben, welche entsprechende Frage sich ohne KI beantworten lässt. Bauen erst nach Rücksprache mit Spock.
+
+### Zu G191: Sicherheit prüfen, Blick auf diese Runde
+
+- **G187, G185:** Nichts geht ohne Klick hinaus. Kommentare gehen nur an das Berichte-Repo und durch dieselbe Prüfung wie ein Bericht. Texte aus dem Fall können keine Zeile `Status: …` einschleusen, die gilt nur aus der Auswahl im Fenster.
+- **G186:** Die Fallnummer aus einer Textliste ist fremder Inhalt: nur Kennungen, die es gibt, keine Pfade.
+
+---
+
+**Zum Schluss** bitte wie immer: Ergebnis je Punkt, eine kurze Testliste für Spock mit dem Wichtigsten zuerst, Klick für Klick, und ehrlich, was nicht geprüft ist.
