@@ -187,10 +187,17 @@ class InMidas(test_sweep.InTheTool):
         sweep.Rates(win).destroy()
 
 
+    def suspect(self, n=2):
+        """Verdachtsfälle, die das Werkzeug ohne KI gefunden hat."""
+        key = next(iter(self.win.world.items))
+        self.win.state_.sure += [{"level": sweep.MAYBE, "kind": "Aufstieg", "key": key, "cause": f"probe {i}", "note": "n", "english": "e", "place": "a.txt:1", "name": "", "mark": "m"} for i in range(n)]
+        self.win.regroup()
+
     def test_the_number_above_is_the_number_of_rows(self):
         app, win = self.app, self.win
-        win.run()                                                                              # Verdacht ohne KI („Aufstieg“)
+        win.run()
         self.wait()
+        self.suspect()
         self.answer = lambda p: "\n".join(f'P{n} | A | "leader_class" | passt nicht' for n in range(1, 14))
         with mock.patch.object(sweep, "quoted", lambda *a: True), mock.patch.object(win.area, "excused", lambda *a: False):
             win.run_ai()
@@ -221,6 +228,7 @@ class InMidas(test_sweep.InTheTool):
         win = self.win
         win.run()
         self.wait()
+        self.suspect()
         g = next(g for g in win.found if g.level != sweep.SURE)
         win.book.add(g.find(win.edition, win.area_id), v.DEV, v.NO, "so gewollt")
         win.regroup()
