@@ -9455,17 +9455,9 @@
   "en": "for the browser (ChatGPT, Gemini and others)",
   "fi": "selaimeen (ChatGPT, Gemini ja muut)"
  },
- "📥 Antwort einfügen …": {
-  "en": "📥 Paste answer …",
-  "fi": "📥 Liitä vastaus …"
- },
  "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen": {
   "en": "Bring an answer from the browser into this case and check it without AI",
   "fi": "Tuo vastaus selaimesta tähän tapaukseen ja tarkista se ilman tekoälyä"
- },
- "Antwort einfügen": {
-  "en": "Paste answer",
-  "fi": "Liitä vastaus"
  },
  "Hier die ganze Antwort aus dem Browser einfügen (Strg + V). Sie wird gespeichert wie eine Analyse und ohne KI geprüft. Steht im Fall schon eine Analyse, bleibt auch sie erhalten.": {
   "en": "Paste the whole answer from the browser here (Ctrl + V). It is saved like an analysis and checked without AI. If the case already has an analysis, that one is kept too.",
@@ -9542,14 +9534,6 @@
  "andere KI": {
   "en": "other AI",
   "fi": "muu tekoäly"
- },
- "Prompt kopiert. Im Browser einfügen. Die Antwort kommt mit „📥 Antwort einfügen …“ hierher.": {
-  "en": "Prompt copied. Paste it in the browser. The answer comes here with “📥 Paste answer …”.",
-  "fi": "Kehote kopioitu. Liitä se selaimeen. Vastaus tuodaan tänne toiminnolla ”📥 Liitä vastaus …”."
- },
- "Prompt kopiert. Im Browser einfügen, dazu die Bilder ins Eingabefeld ziehen. Die Antwort kommt mit „📥 Antwort einfügen …“ hierher.": {
-  "en": "Prompt copied. Paste it in the browser and drag the images into the input field. The answer comes here with “📥 Paste answer …”.",
-  "fi": "Kehote kopioitu. Liitä se selaimeen ja vedä kuvat syöttökenttään. Vastaus tuodaan tänne toiminnolla ”📥 Liitä vastaus …”."
  },
  "Belege fehlen: Die KI hat keine Ursache gefunden. Unten steht, was als Nächstes zu prüfen ist. Das kommt nicht in den Bugreport.": {
   "en": "Evidence missing: The AI found no cause. Below is what to check next. This does not go into the bug report.",
@@ -9850,5 +9834,113 @@
  "MIDAS läuft. Du kannst nebenher an deinen Fällen weiterarbeiten.": {
   "en": "MIDAS is running. You can keep working on your cases meanwhile.",
   "fi": "MIDAS on käynnissä. Voit sillä välin jatkaa tapaustesi parissa."
+ },
+ "📥 Antwort einer KI einfügen …": {
+  "en": "📥 Paste an AI’s answer …",
+  "fi": "📥 Liitä tekoälyn vastaus …"
+ },
+ "Antwort einer KI einfügen": {
+  "en": "Paste an AI’s answer",
+  "fi": "Liitä tekoälyn vastaus"
+ },
+ "Prompt kopiert. Im Browser einfügen. Die Antwort kommt mit „📥 Antwort einer KI einfügen …“ hierher.": {
+  "en": "Prompt copied. Paste it in the browser. The answer comes here with “📥 Paste an AI’s answer …”.",
+  "fi": "Kehote kopioitu. Liitä se selaimeen. Vastaus tuodaan tänne toiminnolla ”📥 Liitä tekoälyn vastaus …”."
+ },
+ "Prompt kopiert. Im Browser einfügen, dazu die Bilder ins Eingabefeld ziehen. Die Antwort kommt mit „📥 Antwort einer KI einfügen …“ hierher.": {
+  "en": "Prompt copied. Paste it in the browser and drag the images into the input field. The answer comes here with “📥 Paste an AI’s answer …”.",
+  "fi": "Kehote kopioitu. Liitä se selaimeen ja vedä kuvat syöttökenttään. Vastaus tuodaan tänne toiminnolla ”📥 Liitä tekoälyn vastaus …”."
+ },
+ "Ist das von einem Entwickler? Dann gehört es in den Verlauf mit Entwicklern, nicht in die Analyse.": {
+  "en": "Is this from a developer? Then it belongs in the history with developers, not in the analysis.",
+  "fi": "Onko tämä kehittäjältä? Silloin se kuuluu keskusteluun kehittäjien kanssa, ei analyysiin."
+ },
+ "💬 Ja, in den Verlauf mit Entwicklern": {
+  "en": "💬 Yes, into the history with developers",
+  "fi": "💬 Kyllä, keskusteluun kehittäjien kanssa"
+ },
+ "Nein, das ist von einer KI": {
+  "en": "No, this is from an AI",
+  "fi": "Ei, tämä on tekoälyltä"
+ },
+ "Bitte zuerst die Frage unten beantworten.": {
+  "en": "Please answer the question below first.",
+  "fi": "Vastaa ensin alla olevaan kysymykseen."
+ },
+ "Die Nachricht steht jetzt im Verlauf mit Entwicklern.": {
+  "en": "The message is now in the history with developers.",
+  "fi": "Viesti on nyt keskustelussa kehittäjien kanssa."
+ },
+ "In den Verlauf mit Entwicklern verschieben": {
+  "en": "Move to the history with developers",
+  "fi": "Siirrä keskusteluun kehittäjien kanssa"
+ },
+ "In den Verlauf verschieben": {
+  "en": "Move to the history",
+  "fi": "Siirrä keskusteluun"
+ },
+ "Diesen Text in den Verlauf mit Entwicklern verschieben?\n\n{}\n\nGibt es eine frühere Analyse, steht sie danach wieder da. Sonst ist das Feld leer.": {
+  "en": "Move this text to the history with developers?\n\n{}\n\nIf there is an earlier analysis, it is shown again afterwards. Otherwise the field is empty.",
+  "fi": "Siirretäänkö tämä teksti keskusteluun kehittäjien kanssa?\n\n{}\n\nJos aiempi analyysi on olemassa, se näkyy sen jälkeen taas. Muuten kenttä on tyhjä."
+ },
+ "Das ist keine Analyse": {
+  "en": "This is not an analysis",
+  "fi": "Tämä ei ole analyysi"
+ },
+ "keine Analyse": {
+  "en": "no analysis",
+  "fi": "ei analyysiä"
+ },
+ "Dem Text fehlt die Überschrift „Ursache“. Er ist keine Analyse, das Werkzeug kann nichts daraus ableiten.": {
+  "en": "The text has no heading “Ursache” (cause). It is not an analysis, the tool cannot derive anything from it.",
+  "fi": "Tekstistä puuttuu otsikko ”Ursache” (syy). Se ei ole analyysi, työkalu ei voi päätellä siitä mitään."
+ },
+ "Hat ein Entwickler das geschrieben? Rechtsklick in den Text, dann „In den Verlauf mit Entwicklern verschieben“. Sonst neu analysieren.": {
+  "en": "Did a developer write this? Right-click the text, then “Move to the history with developers”. Otherwise analyse again.",
+  "fi": "Kirjoittiko tämän kehittäjä? Napsauta tekstiä oikealla ja valitse ”Siirrä keskusteluun kehittäjien kanssa”. Muuten analysoi uudelleen."
+ },
+ "Der Fall ist schon gemeldet. Neues dazu im Beitrag schreiben, Antworten unter „💬 Entwickler …“ festhalten.": {
+  "en": "The case is already reported. Write anything new in the post, and keep answers under “💬 Developers …”.",
+  "fi": "Tapaus on jo ilmoitettu. Kirjoita uudet tiedot viestiin ja tallenna vastaukset kohtaan ”💬 Kehittäjät …”."
+ },
+ "Entfernt": {
+  "en": "Removed",
+  "fi": "Poistettu"
+ },
+ "Wie weiter: Antwort schreiben oder mit Claude prüfen, kopieren und im Beitrag einfügen.": {
+  "en": "What next: write an answer or check with Claude, copy it and paste it in the post.",
+  "fi": "Mitä seuraavaksi: kirjoita vastaus tai tarkista Claudella, kopioi ja liitä viestiin."
+ },
+ "Wie weiter: Jetzt ist das Team dran. Du musst nichts tun.": {
+  "en": "What next: it is the team’s turn. You do not have to do anything.",
+  "fi": "Mitä seuraavaksi: nyt on tiimin vuoro. Sinun ei tarvitse tehdä mitään."
+ },
+ "Wie weiter: Das Team baut die Lösung ein. Danach nachtesten.": {
+  "en": "What next: the team adds the fix. Retest after that.",
+  "fi": "Mitä seuraavaksi: tiimi lisää korjauksen. Testaa sen jälkeen uudelleen."
+ },
+ "Wie weiter: Nach dem nächsten Update nachtesten.": {
+  "en": "What next: retest after the next update.",
+  "fi": "Mitä seuraavaksi: testaa uudelleen seuraavan päivityksen jälkeen."
+ },
+ "Wie weiter: Nach dem nächsten Update nachsehen, ob es wirklich weg ist.": {
+  "en": "What next: after the next update, check whether it is really gone.",
+  "fi": "Mitä seuraavaksi: tarkista seuraavan päivityksen jälkeen, onko se todella poissa."
+ },
+ "Wie weiter: Im Spiel testen und das Ergebnis im Beitrag schreiben.": {
+  "en": "What next: test it in the game and write the result in the post.",
+  "fi": "Mitä seuraavaksi: testaa pelissä ja kirjoita tulos viestiin."
+ },
+ "Wie weiter: Es ist kein Fehler. Der Fall kann abgeschlossen werden.": {
+  "en": "What next: it is not a bug. The case can be closed.",
+  "fi": "Mitä seuraavaksi: se ei ole virhe. Tapauksen voi sulkea."
+ },
+ "Wie weiter: Nichts zu tun.": {
+  "en": "What next: nothing to do.",
+  "fi": "Mitä seuraavaksi: ei mitään tehtävää."
+ },
+ "⚠ Die Nachricht nennt nicht alles aus dem Fall. Es fehlt: {}. Gilt sie auch dafür?": {
+  "en": "⚠ The message does not name everything from the case. Missing: {}. Does it apply to that too?",
+  "fi": "⚠ Viestissä ei mainita kaikkea tapauksesta. Puuttuu: {}. Koskeeko se myös sitä?"
  }
 }

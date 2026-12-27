@@ -103,7 +103,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.142.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.143.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1063,7 +1063,7 @@ class App(tk.Tk):
         return b1, b2, badge
 
     def _more_ai(self, row):
-        self.btn_paste = tip(ttk.Button(row, text="📥 Antwort einfügen …", command=self.paste_answer), "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen")
+        self.btn_paste = tip(ttk.Button(row, text="📥 Antwort einer KI einfügen …", command=self.paste_answer), "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen")
         row.add(self.btn_paste)
         self.ai_row = row
         self.btn_cloud = {}
@@ -2825,7 +2825,7 @@ class App(tk.Tk):
         if engine == "browser":
             note = "\n\nDer Tester zieht noch Bilder zum Fehler ins Eingabefeld. Sieh sie dir zuerst an, Debug-Tooltips zeigen oft Event-ID und Scopes.\n" if images else ""
             self.copy_prompt(cases.private(prompt + note + lang.answer_note()))
-            self.var_info.set("Prompt kopiert. Im Browser einfügen" + (", dazu die Bilder ins Eingabefeld ziehen" if images else "") + ". Die Antwort kommt mit „📥 Antwort einfügen …“ hierher.")
+            self.var_info.set("Prompt kopiert. Im Browser einfügen" + (", dazu die Bilder ins Eingabefeld ziehen" if images else "") + ". Die Antwort kommt mit „📥 Antwort einer KI einfügen …“ hierher.")
             return
         if engine == "paste":
             old = self.txt_bug_ai.get("1.0", "end-1c").strip()
@@ -3649,10 +3649,61 @@ class App(tk.Tk):
         m.add_command(label=tr("Kopieren"), command=lambda: self.copy_str(t.get("sel.first", "sel.last")), state=on)
         m.add_command(label=tr("＋ Neuer Fall aus Markierung"), command=self.side_case, state=on)
         m.add_command(label=tr("Antworten aller KIs zeigen …"), command=lambda: paste_box.Answers(self, list(self._answers), self._case_title()), state="normal" if self._answers else "disabled")
+        m.add_command(label=tr("In den Verlauf mit Entwicklern verschieben"), command=self.analysis_to_talk, state="normal" if t.get("1.0", "end-1c").strip() and not self.locked else "disabled")
         try:
             m.tk_popup(e.x_root, e.y_root)
         finally:
             m.grab_release()
+
+    @property
+    def reported(self) -> bool:
+        """Steht der offene Fall schon im Forum oder im Berichte-Repo?"""
+        r = getattr(self, "report_page", None)
+        return r is not None and (bool(r.link) or r.status not in cases.UNSENT)
+
+    def talk_from(self, case: str, who: str, text: str) -> bool:
+        """Eine Nachricht, die anderswo gelandet ist, in den Verlauf mit Entwicklern."""
+        x = {"q": text.strip(), "who": " ".join(who.split())[:40], "date": devtalk.today(), "art": devtalk.guess(text), "explain": "", "answer": "", "done": False}
+        if self._devtalk and self._devtalk.winfo_exists() and self._devtalk.case == case:
+            self._devtalk.keep()
+        with caseflow.at(self, case) as place:
+            if place.gone:
+                self.var_info.set("Den Fall gibt es nicht mehr.")
+                return False
+            self._dialog = [*devtalk.clean(self._dialog), x]
+        if not place.other:
+            self.save_case()
+            self.refresh_cases()
+            self.dev_talk().show_last()
+        self.cases_page.fill()
+        self.var_info.set("Die Nachricht steht jetzt im Verlauf mit Entwicklern.")
+        return True
+
+    def analysis_to_talk(self):
+        """„KI-Analyse“ war gar keine: Der Text eines Entwicklers kommt in den Verlauf, die Analyse davor zurück."""
+        shown = self.txt_bug_ai.get("1.0", "end-1c").strip()
+        if not shown or self.locked:
+            return
+        last = next((x for x in reversed(self._answers) if str(x.get("text") or "").strip() and str(x["text"]).strip() in shown), None)
+        text = str(last["text"]).strip() if last else self._last_bug_analysis.strip() or shown
+        if not messagebox.askyesno("In den Verlauf verschieben", "Diesen Text in den Verlauf mit Entwicklern verschieben?\n\n" + text[:300] + (" …" if len(text) > 300 else "")
+                                   + "\n\nGibt es eine frühere Analyse, steht sie danach wieder da. Sonst ist das Feld leer.", default="yes"):
+            return
+        self.jlog("Text in den Verlauf mit Entwicklern verschoben", files={"analyse_vorher.md": shown, "bericht_vorher.md": self.txt_bug_en.get("1.0", "end").strip(), "erklaerung_vorher.md": self.txt_bug_de.get("1.0", "end").strip()})
+        self._answers = [x for x in self._answers if x is not last]
+        back, final = paste_box.restored(self._answers)
+        self._set_text(self.txt_bug_ai, back)
+        self._last_bug_analysis = "" if bugsearch.missing_evidence(final) else final
+        self._verdict = cases.NO_EVIDENCE if final and not self._last_bug_analysis else ""
+        self._result, self._claims = cases.result_of(self._last_bug_analysis, self._verdict), []
+        de, en = split_answer(final) if final else ("", "")
+        desc = bugsearch.split_task(self.txt_desc.get("1.0", "end").strip())[0]
+        self._set_text(self.txt_bug_de, self._bug_report_de(desc, de) if final else "")
+        self._set_text(self.txt_bug_en, en)
+        self._new_glance()
+        self.polish_ai()
+        self.badge_bug.configure(text="")
+        self.talk_from(self.case_id(), str(last.get("by") or "") if last and str(last.get("by") or "").lower() not in paste_box.OWN else "", text)
 
     def polish_ai(self):
         """Sternchen und Akzente der KI als Schrift zeigen. Der gespeicherte Text behält sie."""
@@ -3802,7 +3853,7 @@ class App(tk.Tk):
                 vals.append(tr("zuletzt") + f" {last} · " + tr("angelegt") + f" {made}")
         self.cmb_cases.configure(values=vals)
         for b in getattr(self, "btns_talk", ()):
-            b.configure(text=devtalk.button(len(getattr(self, "_dialog", ()))))
+            b.configure(text=devtalk.button(len(getattr(self, "_dialog", ()))), style="Accent.TButton" if self.reported and not getattr(self, "_dialog", ()) else "TButton")      # gemeldet und noch keine Antwort: hier geht es weiter
         ids = [f.stem for f in files]
         show = chosen if chosen in ids and chosen != getattr(self, "_case_shown", "") else cur
         self._case_shown = cur
@@ -4008,7 +4059,7 @@ class App(tk.Tk):
         self._last_bug_analysis = d.get("analysis", "")
         self._verdict = d.get("verdict", "")
         self._result = d.get("result", "")
-        self._glance = d["glance"] if isinstance(d.get("glance"), dict) and d["glance"] else glance.build(d)
+        self._glance = glance.of(d)
         self.glance_box.show({} if case and case == self._ai_of else self._glance)
         self._save_states = None
         self._save_text, self._save_facts = d.get("save_text", ""), d.get("save_facts", [])

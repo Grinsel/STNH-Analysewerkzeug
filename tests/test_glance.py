@@ -31,12 +31,25 @@ KORREKTUR: Es fehlt ein Blick in die Datei a.txt."""
 
 class Levels(unittest.TestCase):
     def test_four_levels(self):
-        for verdict, analysis, want in (("BESTÄTIGT", "x", glance.GREEN), ("TEILWEISE", "x", glance.YELLOW), ("UNKLAR", "x", glance.YELLOW), ("KORRIGIERT", "x", glance.YELLOW), ("", "x", glance.YELLOW),
+        for verdict, analysis, want in (("BESTÄTIGT", "x", glance.GREEN), ("TEILWEISE", "x", glance.YELLOW), ("UNKLAR", "x", glance.YELLOW), ("KORRIGIERT", "x", glance.YELLOW), ("", "### Ursache\nx", glance.YELLOW), ("", "x", glance.ORANGE),
                                         (cases.NO_EVIDENCE, "", glance.ORANGE), ("WIDERLEGT", "x", glance.RED), ("", "", "")):
             d = {"verdict": verdict, "analysis": analysis}
             self.assertEqual((glance.level(d), glance.build(d).get("level", "")), (want, want), verdict)
         self.assertEqual(glance.word({"glance": glance.stopped()}), "✗ abgebrochen")
         self.assertEqual(len({glance.SIGN[x] for x in glance.LEVELS} | {glance.WORD[x] for x in glance.LEVELS}), 8)        # auch ohne Farbe zu unterscheiden
+
+    def test_a_text_without_a_cause_is_no_analysis(self):
+        d = {"analysis": "tech_engineering_12901 - removed as legacy tech", "glance": {"level": glance.YELLOW, "now": "… dann melden."}}      # so stand es bis 1.142.0 im Fall
+        got = glance.of(d)
+        self.assertEqual((got["level"], got["plain"], glance.word(d)), (glance.ORANGE, True, "? keine Analyse"))
+        self.assertNotIn("melden", got["now"])
+        self.assertFalse(glance.plain({"analysis": "**Ursache:** x"}) or glance.plain({"analysis": "x", "verdict": "BESTÄTIGT"}))
+
+    def test_a_reported_case_is_never_reported_again(self):
+        for verdict in ("", "BESTÄTIGT", "TEILWEISE", "KORRIGIERT", "WIDERLEGT"):
+            d = glance.build({"analysis": "### Ursache\nx", "verdict": verdict})
+            self.assertEqual(glance.next_step(d, False), d["now"])
+            self.assertIn("schon gemeldet", glance.next_step(d, True), verdict)
 
     def test_short_answers(self):
         got = glance.build({"verdict": "TEILWEISE", "analysis": ANALYSIS, "ai": REVIEW})

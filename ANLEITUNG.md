@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.142.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.143.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -151,7 +151,7 @@ auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
      Passt ein langer Fall nicht in den Kontext des Modells (`ollama_num_ctx` in `einstellungen.json`), fallen erst Auslöser und hintere Fundstellen weg, zuletzt werden lange Texte gekürzt. Was fehlt, steht in der Statuszeile.
    - **☁ Mit Claude analysieren** – Claude sucht selbst in Mod und Vanilla und schlägt eine Lösung vor (kostet Token).
    - **☁ Mit Gemini analysieren** – erscheint, wenn unter **⚙ Einstellungen → KI** ein eigener Schlüssel von Google steht. Gemini sieht wie die lokale KI selbst nach und liest nur. Jeder Schritt zählt als Anfrage, vorher kommt eine Rückfrage mit der höchsten Zahl. Ausschnitte der Mod gehen an Google. Auch als **Prüfer** wählbar, „automatisch“ fragt aber immer Claude.
-   - **ChatGPT, Gemini und andere im Browser:** **📋 Prompt kopieren → für den Browser**, dort einfügen (Bilder dazu ins Eingabefeld ziehen) und die Antwort mit **📥 Antwort einfügen …** zurückholen. Das Werkzeug prüft sie ohne KI. Auf Wunsch prüft danach die lokale KI oder Claude. Rechtsklick in „KI-Analyse“ zeigt die letzte Antwort jeder KI.
+   - **ChatGPT, Gemini und andere im Browser:** **📋 Prompt kopieren → für den Browser**, dort einfügen (Bilder dazu ins Eingabefeld ziehen) und die Antwort mit **📥 Antwort einer KI einfügen …** zurückholen. Das Werkzeug prüft sie ohne KI. Auf Wunsch prüft danach die lokale KI oder Claude. Rechtsklick in „KI-Analyse“ zeigt die letzte Antwort jeder KI.
    - **Gegenprüfung**: Prüfer **automatisch** empfohlen – lokal prüfen, Claude nur, wenn die lokale Prüfung nicht
      eindeutig ist (Urteil nicht BESTÄTIGT, Widerspruch in der Prüfliste oder ein `event_target`, das nirgends
      gespeichert wird).
@@ -625,8 +625,9 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   - Gibt es zu diesem Bericht schon einen Fall, wird er auf Wunsch **ergänzt**: Er bekommt nur, was ihm fehlt, deine Texte bleiben.
   - Der Text stammt von anderen. Das steht auch im Fall dabei, damit eine KI ihn nicht für eine Anweisung hält. Gelesen wird nur, geschickt wird nichts.
 - **💬 Entwickler …** (oben in der Fehlersuche, im Bugreport neben „Status des Falls“ und in „Meldungen“ für den markierten Fall, dort auch im Rechtsklick; in Klammern steht die Zahl der Nachrichten): Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text hier ein. Der Fall bekommt so einen Verlauf, links stehen alle Nachrichten, rechts die gewählte. Speichern geht ohne KI.
-  - **Das ist:** Wähle, was für eine Nachricht es ist: Frage, Fehler bestätigt, Lösung bestätigt, Ist eingebaut, Bitte testen, So gewollt oder Nur zur Kenntnis. Passt dazu ein anderer Status des Falls, steht er darunter, mit **Status übernehmen** stellst du ihn um. Von selbst ändert er sich nie.
+  - **Das ist:** Wähle, was für eine Nachricht es ist: Frage, Fehler bestätigt, Lösung bestätigt, Ist eingebaut, Entfernt, Bitte testen, So gewollt oder Nur zur Kenntnis. Darunter steht, wie es weitergeht. Nennt die Nachricht nur einen Teil der Schlüssel aus dem Fall, steht auch das da, bevor du den Status wechselst. Passt dazu ein anderer Status des Falls, steht er darunter, mit **Status übernehmen** stellst du ihn um. Von selbst ändert er sich nie.
     Den Status siehst und änderst du auch oben im Fenster, es ist derselbe wie im Bugreport. Dahinter steht, wie er im Forum heißt, zum Beispiel „bitte nachtesten · Pending Beta Testing“.
+  - **Am falschen Platz eingefügt?** Steht der Text eines Entwicklers in „KI-Analyse“, hilft dort der Rechtsklick **In den Verlauf mit Entwicklern verschieben**. Eine frühere Analyse kommt dabei zurück.
   - **☁ Mit Claude prüfen** schreibt dir eine kurze Erklärung und eine englische Antwort für Discord. Was das Team entscheiden muss, zum Beispiel ab welchem Jahr etwas sinnvoll ist, kennzeichnet Claude als Vorschlag. Die Antwort kannst du ändern. Steht dort schon etwas von dir, bleibt es: **Antwort von Claude übernehmen** tauscht, und zurück geht es genauso. Eine frühere Erklärung steht unter der neuen.
   - **📋 Antwort kopieren** legt sie in die Zwischenablage, danach gilt die Nachricht als beantwortet. Von selbst wird nichts verschickt.
   - **＋ Nebenbefund als neuer Fall:** Nennt Claude in der Erklärung nebenbei einen zweiten Fehler, markiere die Stelle und klicke hier. Daraus wird ein eigener Entwurf mit Hinweis auf diesen Fall, ohne KI. Titel wird der erste Satz, eine Event-ID steht gleich als „Letztes Event“ da. Der offene Fall bleibt offen, **↗ Fall öffnen** führt zum neuen, dort kannst du den Titel gleich ändern. Gibt es zu dem Event oder Schlüssel schon einen anderen Fall, fragt das Werkzeug vorher.

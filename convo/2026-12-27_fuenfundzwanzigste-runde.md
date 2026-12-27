@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -281,3 +281,14 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Oben links** steht „MIDAS: 12 von 61“ als Knopf, unabhängig von den Meldungen unten. Daneben „⏹ MIDAS abbrechen“.
 - **Nichts vermischt sich:** Fall und Ordner einer Anfrage werden beim Start festgehalten (`_run_of`). Das Ende einer anderen Arbeit beendet den Lauf nicht mehr. Fehler von MIDAS stehen nicht mehr im Protokoll des offenen Falls.
 - Gilt für die Prüfung ohne KI, mit der lokalen KI und für „Von Claude gegenprüfen“. Für Benchmarks und Reihen von Entwürfen bleibt alles wie bisher.
+
+### G153 Antwort eines Entwicklers (1.143.0)
+
+- **Knopf** heißt „📥 Antwort einer KI einfügen …“. Bei einem gemeldeten Fall ohne Nachricht ist „💬 Entwickler …“ hervorgehoben.
+- **Nachfrage im Fenster:** Sie kommt bei einem Namen aus `cfg["zustaendig"]` immer, bei anderen unbekannten Namen, wenn der Fall gemeldet ist oder die Überschriften fehlen. Bis zur Antwort ist „Übernehmen“ gesperrt. Ein Knopf legt Text und Namen in den Verlauf.
+- **Nachträglich:** Rechtsklick in „KI-Analyse“, „In den Verlauf mit Entwicklern verschieben“, mit Rückfrage. Die letzte noch vorhandene Antwort einer KI kommt zurück, ohne ihr Urteil, denn das ist nicht je Antwort gespeichert. Der alte Text steht zusätzlich im Debug-Protokoll.
+- **Keine Analyse:** Fehlt „Ursache“ und gab es keine Gegenprüfung, steht dort „Das ist keine Analyse“, auch bei alten Fällen. In „Meldungen“ steht „? keine Analyse“. Bei gemeldeten Fällen rät der Kasten nie mehr zum Melden.
+- **Im Verlauf:** ein Satz „Wie weiter“ je Art, neue Art „Entfernt“. Kommt eine Nachricht aus dem anderen Fenster, ist die Art nach Stichwörtern vorbelegt, du kannst sie ändern.
+- **Nur ein Teil beantwortet:** Der Hinweis steht über „Status übernehmen“. Nennt die Nachricht gar keinen Schlüssel („Fixed.“), kommt er nicht, dann gilt sie wohl dem ganzen Fall.
+
+**Für den Fall `2026-12-25_205909`:** öffnen, Rechtsklick in „KI-Analyse“, verschieben, im Verlauf den Status prüfen.

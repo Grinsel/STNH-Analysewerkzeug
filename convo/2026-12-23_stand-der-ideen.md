@@ -228,6 +228,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G150 | Senkrechter Rollbalken überall ganz zu sehen | 1.141.2 |
 | G151 | Git von Fork wird gefunden, richtiger Rat ohne Git | 1.141.3 |
 | G152 | Weiterarbeiten, während MIDAS läuft | 1.142.0 |
+| G153 | Antwort eines Entwicklers kommt an den richtigen Platz | 1.143.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

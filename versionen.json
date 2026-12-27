@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.143.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Antworten von Entwicklern: „Antwort einer KI einfügen“ fragt nach, wenn der Text von einem Entwickler stammen könnte, und legt ihn auf Klick in den Verlauf",
+   "Steht so ein Text schon in „KI-Analyse“, verschiebt ihn dort ein Rechtsklick. Eine frühere Analyse kommt zurück",
+   "Ein Text ohne Ursache gilt nicht mehr als Analyse, und ein gemeldeter Fall bekommt nie mehr den Rat „dann melden“",
+   "Im Verlauf steht, wie es nach jeder Nachricht weitergeht und welche Schlüssel des Falls sie nicht nennt. Neue Art: „Entfernt“"
+  ],
+  "en": [
+   "Answers from developers: “Paste an AI’s answer” asks if the text could come from a developer and moves it to the history with one click",
+   "If such a text is already in “AI analysis”, a right-click there moves it. An earlier analysis comes back",
+   "A text without a cause no longer counts as an analysis, and a reported case is never advised to be reported again",
+   "The history shows what to do after each message and which keys of the case it does not name. New kind: “Removed”"
+  ],
+  "fi": [
+   "Kehittäjien vastaukset: tekoälyn vastausta liitettäessä työkalu kysyy, onko teksti kehittäjältä, ja siirtää sen keskusteluun yhdellä napsautuksella",
+   "Jos tällainen teksti on jo tekoälyanalyysissä, sen voi siirtää napsauttamalla hiiren oikealla painikkeella. Aiempi analyysi palautuu",
+   "Teksti ilman syytä ei enää ole analyysi, eikä jo ilmoitettua tapausta enää kehoteta ilmoittamaan",
+   "Keskustelussa näkyy, mitä kunkin viestin jälkeen tehdään ja mitä tapauksen avaimia siinä ei mainita. Uusi laji: ”Poistettu”"
+  ]
+ },
+ {
   "version": "1.142.0",
   "datum": "27.12.2026",
   "de": [

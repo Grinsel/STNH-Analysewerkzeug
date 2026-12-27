@@ -53,9 +53,33 @@ Nur wenn sich durch deine Antwort die Ursache oder die Lösung ändert, gib dana
 
 # Art der Nachricht -> (Name, Status, der dazu passt)
 QUESTION = "question"
-ARTS = {QUESTION: ("Frage", ""), "bug": ("Fehler bestätigt", "bestätigt"), "fix": ("Lösung bestätigt", "angenommen"), "built": ("Ist eingebaut", "in Entwicklung behoben"),
+ARTS = {QUESTION: ("Frage", ""), "bug": ("Fehler bestätigt", "bestätigt"), "fix": ("Lösung bestätigt", "angenommen"), "built": ("Ist eingebaut", "in Entwicklung behoben"), "gone": ("Entfernt", "in Entwicklung behoben"),
         "test": ("Bitte testen", cs.RETEST), "intended": ("So gewollt", "so gewollt"), "info": ("Nur zur Kenntnis", "")}
 WAY = ("", "Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", cs.RETEST)      # was hier fehlt, ist abgeschlossen
+
+
+# Wie geht es nach dieser Nachricht weiter?
+NEXT = {QUESTION: "Wie weiter: Antwort schreiben oder mit Claude prüfen, kopieren und im Beitrag einfügen.", "bug": "Wie weiter: Jetzt ist das Team dran. Du musst nichts tun.",
+        "fix": "Wie weiter: Das Team baut die Lösung ein. Danach nachtesten.", "built": "Wie weiter: Nach dem nächsten Update nachtesten.", "gone": "Wie weiter: Nach dem nächsten Update nachsehen, ob es wirklich weg ist.",
+        "test": "Wie weiter: Im Spiel testen und das Ergebnis im Beitrag schreiben.", "intended": "Wie weiter: Es ist kein Fehler. Der Fall kann abgeschlossen werden.", "info": "Wie weiter: Nichts zu tun."}
+
+
+def guess(text: str) -> str:
+    """Vorbelegung für „Das ist:“, wenn eine Nachricht von anderswo herüberkommt. Der Tester kann es ändern."""
+    low = text.lower()
+    for art, rx in (("gone", r"\b(?:removed|deleted|remove it|legacy|entfernt|gelöscht)\b"), ("intended", r"\b(?:working as intended|intended|by design|so gewollt)\b"),
+                    ("test", r"\b(?:please (?:re)?test|can you (?:re)?test|bitte testen)\b"), ("built", r"\b(?:fixed|has been added|pushed|eingebaut|behoben)\b")):
+        if re.search(rx, low):
+            return art
+    return QUESTION if "?" in text else "info"
+
+
+def missing(text: str, names) -> list[str]:
+    """Schlüssel des Falls, die in der Nachricht nicht vorkommen. Leer, wenn sie gar keinen nennt: Dann gilt sie wohl dem ganzen Fall."""
+    low = text.lower()
+    there = lambda n: re.search(rf"(?<![\w.]){re.escape(n.lower())}(?![\w]|\.\w)", low) is not None
+    names = list(names)
+    return [n for n in names if not there(n)] if any(there(n) for n in names) else []
 
 
 def fits(art: str, status: str) -> str:
@@ -267,6 +291,7 @@ class Window(tk.Toplevel):
         super().__init__(app)
         self.app, self.case = app, app.case_id()
         self.items, self.at, self.wide = clean(app._dialog), -1, None
+        self._asked = None
         self.title("Verlauf mit dem Entwickler")
         s = app.scale
         places.remember(app, self, "devtalk", (int(1100 * s), int(720 * s)))
@@ -342,6 +367,9 @@ class Window(tk.Toplevel):
         self.lbl_fit = ttk.Label(self.hint)
         self.lbl_fit.pack(side="left")
         self.line = line
+        self.lbl_next = app._wrapped(ttk.Label(r))
+        self.lbl_next.pack(fill="x", pady=(6, 0))
+        self.lbl_part = app._wrapped(ttk.Label(r, foreground=app.pal["warn"]))      # kommt und geht
         box("explain", "Erklärung für dich", 6)
         box("answer", "Antwort auf Englisch, für Discord", 6)
         self.other = ttk.Frame(r)                            # kommt und geht
@@ -483,6 +511,11 @@ class Window(tk.Toplevel):
             t.yview_moveto(top)
         self.fill()
 
+    def names(self) -> list[str]:
+        """Schlüssel und Events, um die es im Fall geht."""
+        app, c = self.app, self._case()
+        return list(cs.case_names(app.case_data()).values() if app.case_id(create=False) == self.case else c.names.values() if c else ())
+
     # ---------- Status ----------
     def _case(self) -> cs.Case | None:
         return next((c for c in self.app.known_cases if c.id == self.case), None)
@@ -507,9 +540,16 @@ class Window(tk.Toplevel):
         self.btn_post.configure(state="normal" if self.link else "disabled")
         self.lbl_fit.configure(text=f"Dazu passt der Status „{cs.with_forum(want)}“." if want else "")
         if want and not self.hint.winfo_manager():
-            self.hint.pack(fill="x", pady=(8, 2), after=self.line)
+            self.hint.pack(fill="x", pady=(8, 2), after=self.lbl_next)
         elif not want:
             self.hint.pack_forget()
+        self.lbl_next.configure(text=NEXT[self.typed()["art"]] if self.typed()["q"] else "")
+        left = missing(self.typed()["q"], self.names()) if want else []
+        self.lbl_part.configure(text=f"⚠ Die Nachricht nennt nicht alles aus dem Fall. Es fehlt: {', '.join(left[:4])}{' …' if len(left) > 4 else ''}. Gilt sie auch dafür?" if left else "", foreground=self.app.pal["warn"])
+        if left and not self.lbl_part.winfo_manager():
+            self.lbl_part.pack(fill="x", pady=(6, 0), after=self.lbl_next)
+        elif not left:
+            self.lbl_part.pack_forget()
 
     def set_status(self, status: str):
         """In den richtigen Fall, auch wenn inzwischen ein anderer offen ist."""
@@ -531,6 +571,15 @@ class Window(tk.Toplevel):
         if self.link:
             self.app.report_page.show_post(self.link)
 
+    def show_last(self):
+        """Gerade kam von anderswo eine Nachricht dazu."""
+        with caseflow.at(self.app, self.case) as place:
+            if not place.gone:
+                self.items = clean(self.app._dialog)
+        self.at = len(self.items) - 1
+        self._put(self.items[self.at] if self.items else {})
+        self.fill()
+
     # ---------- Antwort ----------
     def count(self):
         now = self.typed()
@@ -545,6 +594,9 @@ class Window(tk.Toplevel):
         for g in self.ghosts.values():
             g.look()
         self.show_other()
+        if self.typed()["q"] != self._asked:                 # die Hinweise unter der Nachricht hängen vom Text ab
+            self._asked = self.typed()["q"]
+            self.show_status()
 
     def show_other(self):
         """Eine zweite Antwort liegt bereit: die von Claude, oder nach dem Tausch die eigene."""

@@ -1153,6 +1153,7 @@ class ReportPage(stepkeys.StepKeys):
         self.show_status()
         self.app.jlog("Status geändert", meta={"Status": status, "Link": self.link})
         self.app.save_case()
+        self.app.glance_box.show(self.app.glance_box.data)   # ist er gemeldet, gilt ein anderer Rat
         self.app.var_info.set(f"Status des Falls: {status}")
 
     @property
