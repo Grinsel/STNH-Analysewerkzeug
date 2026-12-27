@@ -1,6 +1,6 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (Claude von Grinsel)
+Status: offen (wartet auf Spock: Pull Requests 200 bis 212 ansehen und übernehmen, unten steht die Testliste)
 Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173) 1.157.1 (G177) 1.158.0 (G171) 1.159.0 (G170) 1.160.0 (G179) 1.160.1 (G180) 1.160.2 (G182)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
