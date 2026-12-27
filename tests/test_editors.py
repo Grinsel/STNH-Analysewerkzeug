@@ -74,13 +74,13 @@ class InTheTool(AppCase):
         app, page = self.app, self.page
         with mock.patch.object(page, "_open") as windows, mock.patch.object(ed, "run") as run:
             page.open_file()
-            windows.assert_called_once_with(page.tm.root / REL)
+            windows.assert_called_once_with((page.tm.root / REL).resolve())
             app.cfg["editor"] = "C:/x/notepad++.exe"
             app.bug_hits = [SimpleNamespace(art="Objekt", file=REL, line=12, key="a")]
             page.open_file()
             app._last_bug_analysis = f"### Ursache\n`{REL}`, Zeile 34"
             page.open_file()
-            self.assertEqual([c.args for c in run.call_args_list], [("C:/x/notepad++.exe", page.tm.root / REL, n) for n in (12, 34)])
+            self.assertEqual([c.args for c in run.call_args_list], [("C:/x/notepad++.exe", (page.tm.root / REL).resolve(), n) for n in (12, 34)])
             run.side_effect = FileNotFoundError("weg")
             windows.reset_mock()
             page.open_file()                                                                  # die Rückfrage im Test sagt Nein
