@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.138.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neuer Knopf „📥 Antwort einfügen …“: Antworten von ChatGPT, Gemini und anderen aus dem Browser kommen in den Fall. Sie werden ohne KI geprüft, auf Wunsch prüft danach die lokale KI oder Claude",
+   "„📋 Prompt kopieren“ gibt es jetzt für Claude Code und für den Browser. Die Fassung für den Browser verlangt nichts, was die KI dort nicht kann, und enthält keinen Benutzernamen",
+   "Die vorige Analyse bleibt erhalten: Rechtsklick in „KI-Analyse“ zeigt die letzte Antwort jeder KI"
+  ],
+  "en": [
+   "New button “📥 Paste answer …”: answers from ChatGPT, Gemini and others in the browser come into the case. They are checked without AI, and on request the local AI or Claude checks them afterwards",
+   "“📋 Copy prompt” now comes for Claude Code and for the browser. The browser version asks for nothing the AI cannot do there and contains no user name",
+   "The previous analysis is kept: right-click in “AI analysis” shows the last answer of each AI"
+  ],
+  "fi": [
+   "Uusi painike ”📥 Liitä vastaus …”: ChatGPT:n, Geminin ja muiden vastaukset selaimesta tulevat tapaukseen. Ne tarkistetaan ilman tekoälyä, ja halutessasi paikallinen tekoäly tai Claude tarkistaa ne sen jälkeen",
+   "”📋 Kopioi kehote” on nyt sekä Claude Codelle että selaimeen. Selainversio ei pyydä mitään, mihin tekoäly ei siellä pysty, eikä sisällä käyttäjänimeä",
+   "Edellinen analyysi säilyy: hiiren oikea painike kohdassa ”Tekoälyanalyysi” näyttää kunkin tekoälyn viimeisen vastauksen"
+  ]
+ },
+ {
   "version": "1.137.0",
   "datum": "27.12.2026",
   "de": [

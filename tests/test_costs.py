@@ -112,6 +112,75 @@ class Asking(AppCase):
         self.run_it(lambda: self.app.analyse_bug("claude"))
         self.assertEqual((len(self.asked), len(self.claude), self.app._last_bug_analysis), (2, 1, CAUSE))
 
+    def paste(self, text, review="", yes=True):
+        self.run_it(lambda: self.app.analyse_bug("paste", review=review, pasted=("ChatGPT", text)), yes=yes)
+
+    def test_pasted_answer_is_kept_and_checked_without_ai(self):
+        app = self.app
+        self.choose("Claude")                                                                 # gilt hier nicht: gefragt wird nur auf Wunsch
+        app.txt_bug_ai.insert("1.0", "alte Analyse von früher")
+        self.paste("Ursache\nfoo_bar_x steht in common/erfunden.txt\nLösung\nx\nDiscord (English)\nHello")
+        self.assertEqual((self.claude, self.local, self.asked), ([], [], []))
+        self.assertIn("common/erfunden.txt", " ".join(app._claims))
+        de = app.txt_bug_de.get("1.0", "end")
+        self.assertIn("Eingefügte Antwort von ChatGPT", de)
+        self.assertIn("nicht belegt", de)
+        self.assertEqual(app.txt_bug_en.get("1.0", "end").strip(), "Hello")
+        self.assertEqual([(x["by"], x["model"]) for x in app._answers], [("früher", ""), ("ChatGPT", "eingefügt")])
+        self.run_it(lambda: app.analyse_bug("ollama", review=""))
+        self.assertEqual([x["by"] for x in app._answers], ["früher", "ChatGPT", "lokal"])     # jede KI behält ihre letzte Antwort
+        saved = json.loads((app.CASES / f"{app.case_id()}.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(saved["answers"]), 3)
+
+    def test_pasted_answer_without_headings(self):
+        self.paste("Das liegt bestimmt an foo_bar_x und sonst nichts.")
+        self.assertIn("Überschriften fehlen", self.app.txt_bug_de.get("1.0", "end"))
+        self.assertIn("bestimmt an foo_bar_x", self.app.txt_bug_ai.get("1.0", "end"))
+
+    def test_pasted_answer_checked_on_request(self):
+        self.says["local"] = lambda p: "URTEIL: TEILWEISE"
+        self.paste(CAUSE, "lokal")
+        self.assertEqual((len(self.local), self.claude, self.app._verdict), (1, [], "TEILWEISE"))      # niemand überarbeitet eine fremde Antwort
+        self.assertIn("ChatGPT", self.local[0])
+        self.says["claude"] = lambda p: "URTEIL: BESTÄTIGT"
+        self.paste(CAUSE, "Claude", yes=False)
+        self.assertEqual((self.claude, len(self.asked)), ([], 1))
+        self.assertIn("nicht gegengeprüft", self.app.txt_bug_de.get("1.0", "end"))             # der Text ist trotzdem da
+        self.paste(CAUSE, "Claude")
+        self.assertEqual((len(self.claude), len(self.asked)), (1, 2))
+
+    def test_window_for_a_pasted_answer(self):
+        app = self.app
+        win = app.paste_answer()
+        self.assertEqual(str(win.btn.cget("state")), "disabled")
+        win.txt.insert("1.0", CAUSE)
+        win.look()
+        self.assertEqual(str(win.btn.cget("state")), "normal")
+        win.close()                                                                           # die Rückfrage im Test sagt Nein
+        self.assertTrue(win.winfo_exists())
+        win.keep()
+        win.destroy()
+        win = app.paste_answer()
+        self.assertEqual(win.text, CAUSE.strip())                                             # auch nach einem Neustart
+        win.var_who.set("")
+        win.var_name.set("Mistral")
+        self.run_it(win.take)
+        self.assertFalse(win.winfo_exists())
+        self.assertEqual((app._answers[-1]["by"], app.cfg["paste_draft"]), ("Mistral", {}))
+        shown = gui.paste_box.Answers(app, app._answers, "x")
+        self.assertIn(CAUSE.strip()[:20], shown.txt.get("1.0", "end"))
+        shown.destroy()
+
+    def test_prompt_for_the_browser(self):
+        app, got = self.app, []
+        with mock.patch.object(app, "copy_prompt", got.append):
+            app.analyse_bug("copy")
+            app.analyse_bug("browser")
+        self.assertIn("Read/Grep/Glob", got[0])
+        for word in ("Read", "Grep", "Glob"):
+            self.assertNotIn(word, got[1])
+        self.assertIn("nur die unten gezeigten Ausschnitte", got[1])
+
     def test_follow_up_question_and_localisation(self):
         app = self.app
         app.txt_ask.insert("1.0", "Warum?")

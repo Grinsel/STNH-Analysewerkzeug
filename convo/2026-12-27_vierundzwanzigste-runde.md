@@ -1,7 +1,7 @@
 # Vierundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Grinsels Claude arbeitet die Punkte der Reihe nach ab)
-Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0. G148 in 1.136.0. G149 in 1.137.0.
+Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0. G148 in 1.136.0. G149 in 1.137.0. G143 in 1.138.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -243,3 +243,11 @@ Der Wächter kennt 46 Stellen, die in eine Datei schreiben (`WRITES`), je mit ei
 - **Vorschläge:** `suggestbox.py` geht für jedes Eingabefeld, `textquick.py` sucht. Es läuft immer nur eine Suche, danach gleich die neueste. Sind die Texte noch nicht eingelesen, sagt das die Liste und füllt sich danach von selbst. Bei leerem Feld stehen angefangene Korrekturen vor den zuletzt angesehenen.
 - **„Kommt vor in“** zeigt die Stelle in der Fehlersuche, dort wo sonst der Ausschnitt zu einem Treffer steht. Der offene Fall ändert sich dabei nicht.
 - **Alle fehlenden:** Die Liste zeigt höchstens 2.000 und nennt die ganze Zahl.
+
+**G143 (1.138.0), erledigt.** Neu ist `pasted.py`. Eine eingefügte Antwort geht durch denselben Ablauf wie eine lokale Analyse (`analyse_bug`, Weg „paste“), nur wird niemand gefragt.
+
+- **Überschriften:** Beim Kopieren aus dem Browser fallen die `###` oft weg. Das Werkzeug erkennt sie auch ohne, auch fett oder mit Doppelpunkt. Fehlen sie ganz, wird der Text trotzdem gespeichert und das gesagt.
+- **Gegenprüfung** steht zuerst auf „nein“. Sagt man bei der Rückfrage zu Claude „Nein“, ist die Antwort trotzdem gespeichert. Überarbeitet wird eine fremde Antwort nie, außer Claude liefert selbst eine korrigierte Fassung.
+- **Frühere Antworten:** Rechtsklick in „KI-Analyse“ zeigt die letzte jeder KI. Auch eine Analyse aus der Zeit vor G135 bleibt so erhalten.
+- **Sicherheit:** Die prüfende KI erfährt, dass der Text von außen kommt und ein Urteil darin nicht zählt. Ein eigener Name wie „Claude“ bekommt den Zusatz „(eingefügt)“, sonst zählte er bei „Regeln messen“ als geklärt.
+- Der Prompt für den Browser enthält bis zu 30.000 Zeichen Fundstellen statt 15.000, weil diese KI nicht selbst nachsehen kann.

@@ -9458,5 +9458,113 @@
  "Text so eingeben, wie er im Spiel steht, oder einen Schlüssel. Mit dem Haken und leerem Feld kommen alle fehlenden. Alles ohne KI – nur „Lokal übersetzen“ benutzt das lokale Modell.": {
   "en": "Enter the text as it appears in the game, or a key. With the tick and an empty field you get all missing ones. All without AI – only ‘Translate locally’ uses the local model.",
   "fi": "Kirjoita teksti niin kuin se pelissä näkyy tai avain. Kun ruutu on valittuna ja kenttä tyhjä, näet kaikki puuttuvat. Kaikki ilman tekoälyä – vain ”Käännä paikallisesti” käyttää paikallista mallia."
+ },
+ "für Claude Code": {
+  "en": "for Claude Code",
+  "fi": "Claude Codelle"
+ },
+ "für den Browser (ChatGPT, Gemini und andere)": {
+  "en": "for the browser (ChatGPT, Gemini and others)",
+  "fi": "selaimeen (ChatGPT, Gemini ja muut)"
+ },
+ "📥 Antwort einfügen …": {
+  "en": "📥 Paste answer …",
+  "fi": "📥 Liitä vastaus …"
+ },
+ "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen": {
+  "en": "Bring an answer from the browser into this case and check it without AI",
+  "fi": "Tuo vastaus selaimesta tähän tapaukseen ja tarkista se ilman tekoälyä"
+ },
+ "Antwort einfügen": {
+  "en": "Paste answer",
+  "fi": "Liitä vastaus"
+ },
+ "Hier die ganze Antwort aus dem Browser einfügen (Strg + V). Sie wird gespeichert wie eine Analyse und ohne KI geprüft. Steht im Fall schon eine Analyse, bleibt auch sie erhalten.": {
+  "en": "Paste the whole answer from the browser here (Ctrl + V). It is saved like an analysis and checked without AI. If the case already has an analysis, that one is kept too.",
+  "fi": "Liitä koko vastaus selaimesta tähän (Ctrl + V). Se tallennetaan kuten analyysi ja tarkistetaan ilman tekoälyä. Jos tapauksessa on jo analyysi, sekin säilyy."
+ },
+ "Stammt von:": {
+  "en": "Comes from:",
+  "fi": "Peräisin:"
+ },
+ "andere:": {
+  "en": "other:",
+  "fi": "muu:"
+ },
+ "Danach gegenprüfen:": {
+  "en": "Then cross-check:",
+  "fi": "Tarkista sen jälkeen:"
+ },
+ "Gerade läuft noch etwas. Übernehmen geht danach.": {
+  "en": "Something is still running. You can take it over afterwards.",
+  "fi": "Jokin on vielä käynnissä. Voit ottaa sen käyttöön sen jälkeen."
+ },
+ "Zu lang: höchstens {} Zeichen, hier sind es {}.": {
+  "en": "Too long: at most {} characters, here there are {}.",
+  "fi": "Liian pitkä: enintään {} merkkiä, tässä on {}."
+ },
+ "Die erwarteten Überschriften fehlen (### Ursache, ### Lösung). Der Text ist trotzdem gespeichert, nur manches lässt sich so nicht prüfen oder übernehmen.": {
+  "en": "The expected headings are missing (### Ursache, ### Lösung). The text is saved anyway, but some things cannot be checked or taken over this way.",
+  "fi": "Odotetut otsikot puuttuvat (### Ursache, ### Lösung). Teksti tallennetaan silti, mutta kaikkea ei voi näin tarkistaa tai ottaa käyttöön."
+ },
+ "Die Überschriften sind da.": {
+  "en": "The headings are there.",
+  "fi": "Otsikot ovat paikallaan."
+ },
+ "Inzwischen ist ein anderer Fall offen. Bitte zuerst den Fall öffnen, zu dem die Antwort gehört.": {
+  "en": "Another case is open now. Please open the case the answer belongs to first.",
+  "fi": "Toinen tapaus on nyt auki. Avaa ensin tapaus, johon vastaus kuuluu."
+ },
+ "Den eingefügten Text verwerfen?": {
+  "en": "Discard the pasted text?",
+  "fi": "Hylätäänkö liitetty teksti?"
+ },
+ "Antworten der KIs: {}": {
+  "en": "Answers of the AIs: {}",
+  "fi": "Tekoälyjen vastaukset: {}"
+ },
+ "Antworten aller KIs zeigen …": {
+  "en": "Show the answers of all AIs …",
+  "fi": "Näytä kaikkien tekoälyjen vastaukset …"
+ },
+ "Claude wurde nicht gefragt. Die eingefügte Antwort ist nicht gegengeprüft.": {
+  "en": "Claude was not asked. The pasted answer has not been cross-checked.",
+  "fi": "Claudelta ei kysytty. Liitettyä vastausta ei ole ristiintarkistettu."
+ },
+ "Eingefügte Antwort von {}.": {
+  "en": "Pasted answer from {}.",
+  "fi": "Liitetty vastaus: {}."
+ },
+ "Eingefügte Antwort wird geprüft …": {
+  "en": "Checking the pasted answer …",
+  "fi": "Tarkistetaan liitettyä vastausta …"
+ },
+ "Antwort von {} übernommen": {
+  "en": "Answer from {} taken over",
+  "fi": "Vastaus otettu käyttöön: {}"
+ },
+ "früher": {
+  "en": "earlier",
+  "fi": "aiemmin"
+ },
+ "eingefügt": {
+  "en": "pasted",
+  "fi": "liitetty"
+ },
+ "andere KI": {
+  "en": "other AI",
+  "fi": "muu tekoäly"
+ },
+ "Prompt kopiert. Im Browser einfügen. Die Antwort kommt mit „📥 Antwort einfügen …“ hierher.": {
+  "en": "Prompt copied. Paste it in the browser. The answer comes here with “📥 Paste answer …”.",
+  "fi": "Kehote kopioitu. Liitä se selaimeen. Vastaus tuodaan tänne toiminnolla ”📥 Liitä vastaus …”."
+ },
+ "Prompt kopiert. Im Browser einfügen, dazu die Bilder ins Eingabefeld ziehen. Die Antwort kommt mit „📥 Antwort einfügen …“ hierher.": {
+  "en": "Prompt copied. Paste it in the browser and drag the images into the input field. The answer comes here with “📥 Paste answer …”.",
+  "fi": "Kehote kopioitu. Liitä se selaimeen ja vedä kuvat syöttökenttään. Vastaus tuodaan tänne toiminnolla ”📥 Liitä vastaus …”."
+ },
+ "Belege fehlen: Die KI hat keine Ursache gefunden. Unten steht, was als Nächstes zu prüfen ist. Das kommt nicht in den Bugreport.": {
+  "en": "Evidence missing: The AI found no cause. Below is what to check next. This does not go into the bug report.",
+  "fi": "Todisteet puuttuvat: Tekoäly ei löytänyt syytä. Alla on, mitä tarkistaa seuraavaksi. Tämä ei mene vikailmoitukseen."
  }
 }

@@ -74,6 +74,7 @@ import logwin
 import look
 import logs
 import pages
+import pasted as paste_box
 import places
 import precheck
 import reposync
@@ -101,7 +102,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.137.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.138.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -533,6 +534,7 @@ class App(tk.Tk):
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
         self._gaps_shown = (False, False)                                    # stehen „Kommentar übersetzen“ und „Sprachlücken“ gerade da?
+        self._pasted_by = ""                                                 # von welcher KI die zuletzt eingefügte Antwort stammt
         self._answers: list[dict] = []                                       # letzte Antwort je KI, damit sie sich später vergleichen lassen (rulelab.py)
         self._sent = False                                                   # selbst dorthin gemeldet (tellrepo.py)
         self._report = ""                                                    # Bericht im Berichte-Repo, aus dem der Fall stammt (pullcase.py)
@@ -1004,17 +1006,52 @@ class App(tk.Tk):
         label.bind("<Configure>", lambda e: label.configure(wraplength=max(e.width - 4, 200)))
         return label
 
-    def _ai_buttons(self, parent, cmd_local, cmd_claude, cmd_copy):
-        row = ttk.Frame(parent)
-        row.pack(fill="x", pady=(0, 6))
+    def _ai_buttons(self, parent, cmd_local, cmd_claude, cmd_copy, more=lambda row: None):
+        """cmd_copy: ein Befehl oder {Name: Befehl} für ein Menü. more(Reihe): weitere Knöpfe anfügen. Was nicht nebeneinander passt, kommt in die nächste Reihe."""
+        outer = ttk.Frame(parent)
+        outer.pack(fill="x", pady=(0, 6))
+        badge = ttk.Label(outer, text="", style="Badge.TLabel")
+        badge.pack(side="right", anchor="n")
+        row = flow.Flow(outer, self.scale)
+        row.pack(side="left", fill="x", expand=True)
         b1 = ttk.Button(row, text="🖥  Lokal analysieren", command=cmd_local)
-        b1.pack(side="left")
         b2 = ttk.Button(row, text="☁  Mit Claude analysieren", command=cmd_claude)
-        b2.pack(side="left", padx=6)
-        ttk.Button(row, text="📋 Prompt kopieren", command=cmd_copy).pack(side="left")
-        badge = ttk.Label(row, text="", style="Badge.TLabel")
-        badge.pack(side="right")
+        row.add(b1)
+        row.add(b2)
+        if isinstance(cmd_copy, dict):
+            b3 = ttk.Menubutton(row, text="📋 Prompt kopieren")
+            b3.menu = tables.new_menu(b3)
+
+            def fill():
+                b3.menu.delete(0, "end")
+                b3.menu.configure(**{k: self.pal[v] for k, v in (("bg", "field"), ("fg", "fg"), ("activebackground", "sel"), ("activeforeground", "selfg"))})
+                for name, command in cmd_copy.items():
+                    b3.menu.add_command(label=tr(name), command=command)
+            b3.menu.configure(postcommand=fill)
+            b3.configure(menu=b3.menu)
+        else:
+            b3 = ttk.Button(row, text="📋 Prompt kopieren", command=cmd_copy)
+        row.add(b3)
+        more(row)
         return b1, b2, badge
+
+    def _more_ai(self, row):
+        self.btn_paste = tip(ttk.Button(row, text="📥 Antwort einfügen …", command=self.paste_answer), "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen")
+        row.add(self.btn_paste)
+
+    def paste_answer(self):
+        win = next((w for w in self.winfo_children() if isinstance(w, paste_box.Window)), None)
+        if win and win.case == self.case_id(create=False):
+            win.lift()
+            win.txt.focus_set()
+            return win
+        if not self.txt_desc.get("1.0", "end").strip():
+            self.notice("Fehlersuche", "Bitte zuerst den Fehler beschreiben.")
+            return None
+        return win or paste_box.Window(self)
+
+    def engine_name(self, engine: str) -> str:
+        return {"ollama": "lokal", "paste": self._pasted_by}.get(engine) or costs.PAID.get(engine, engine)
 
     def _report_tab(self, nb, title: str = "Bugreport") -> tuple[tk.Text, tk.Text]:
         rep = ttk.Frame(nb, padding=6)
@@ -1168,7 +1205,7 @@ class App(tk.Tk):
         self.steps.add(right, 4).pack(fill="x", pady=(0, 2))
         self.btn_bug_local, self.btn_bug_claude, self.badge_bug = self._ai_buttons(
             right, lambda: self.analyse_bug("ollama"), lambda: self.analyse_bug("claude"),
-            lambda: self.analyse_bug("copy"))
+            {"für Claude Code": lambda: self.analyse_bug("copy"), "für den Browser (ChatGPT, Gemini und andere)": lambda: self.analyse_bug("browser")}, self._more_ai)
         rev = ttk.Frame(right)
         rev.pack(fill="x", pady=(0, 6))
         self.var_review = tk.BooleanVar(value=bool(self.cfg.get("review", True)))
@@ -1583,7 +1620,7 @@ class App(tk.Tk):
         state = "disabled" if busy else "normal"
         for b in (self.btn_scan, self.btn_local, self.btn_claude, self.btn_bugsearch,
                   self.btn_bug_local, self.btn_bug_claude, self.btn_clip, self.btn_read_img, self.btn_saves,
-                  self.btn_ask, self.btn_similar, *([self.cases_page.btn, self.cases_page.btn_many_local, self.cases_page.btn_many_claude, self.cases_page.btn_merge] if hasattr(self, "cases_page") else []),
+                  self.btn_ask, self.btn_similar, self.btn_paste, *([self.cases_page.btn, self.cases_page.btn_many_local, self.cases_page.btn_many_claude, self.cases_page.btn_merge] if hasattr(self, "cases_page") else []),
                   *([self.audit_page.btn, self.audit_page.btn_pics, self.audit_page.btn_case] if hasattr(self, "audit_page") else []),
                   *([self.log_page.btn, self.log_page.btn_case] if hasattr(self, "log_page") else []),
                   *([self.news_page.btn] if hasattr(self, "news_page") else []),
@@ -2600,8 +2637,9 @@ class App(tk.Tk):
             f"**Version:** {self.version}" if self.version else "",
         ]).strip()
 
-    def analyse_bug(self, engine: str, review: str | None = None, ready: bool = False, searched: bool = False, steps: dict | None = None):
-        """steps: Schritte eines großen Falls (stages.py), None = noch nicht gefragt, leer = alles in einer Anfrage.
+    def analyse_bug(self, engine: str, review: str | None = None, ready: bool = False, searched: bool = False, steps: dict | None = None, pasted: tuple[str, str] | None = None):
+        """engine: „ollama“, „claude“, „copy“ und „browser“ (nur der Prompt), „paste“ (pasted: Name der KI und ihre Antwort, es wird nichts gefragt). Ergebnis: Läuft jetzt etwas?
+        steps: Schritte eines großen Falls (stages.py), None = noch nicht gefragt, leer = alles in einer Anfrage.
         review: Prüfer, None = wie eingestellt, leer = ohne Gegenprüfung.
         ready: Die lokale Analyse gibt es schon, nur Claudes Prüfung fehlt noch, weil das Kontingent leer war.
         searched: Gerade wurde neu gesucht. Fehlt die Vorprüfung trotzdem, geht es ohne sie weiter."""
@@ -2612,7 +2650,7 @@ class App(tk.Tk):
         hard = self.var_complex.get()
         if hard and engine == "ollama":
             return
-        if not self._bug_ctx_text and not hard:
+        if not self._bug_ctx_text and not hard and engine != "paste":
             self.notice("Fehlersuche", "Bitte zuerst „Im Mod suchen“ ausführen.")
             return
         # Komplexes Thema: die lokale KI prüft nicht mit; ein zweiter Claude-Durchgang nur bei Prüfer „Claude“
@@ -2621,8 +2659,11 @@ class App(tk.Tk):
         auto = reviewer == "automatisch"
         rev_engine = "claude" if reviewer == "Claude" else "ollama"
         rounds = max(1, int(self.cfg.get("review_rounds_claude" if rev_engine == "claude" else "review_rounds", 2)))
-        rounds = 1 if ready else rounds
-        have = ""
+        rounds = 1 if ready or engine == "paste" else rounds      # eine eingefügte Antwort kann niemand überarbeiten
+        have, origin, headless = "", "", False
+        if engine == "paste":
+            origin, (have, fine) = pasted[0], paste_box.tidy(pasted[1])
+            headless = not fine
         if ready:
             shown = re.sub(r"^═══ Analyse ═══\n", "", self.txt_bug_ai.get("1.0", "end").lstrip()).split("\n═══")[0]
             have = self._last_bug_analysis or bugsearch.missing_evidence(shown) or "### Belege fehlen\n- Es fehlt: ein Beleg für die Ursache."
@@ -2641,14 +2682,18 @@ class App(tk.Tk):
             if len(state["steps"]) > 1:
                 stages.Window(self, state, lambda got: self.analyse_bug(engine, review, ready, searched, got or {}))
                 return
-        no_check = "Ohne Gegenprüfung: Es ist kein lokales Modell da. Soll geprüft werden, wähle als Prüfer Claude." if engine == "claude" and review_on and rev_engine == "ollama" and no_local else ""
+        no_check = "Ohne Gegenprüfung: Es ist kein lokales Modell da. Soll geprüft werden, wähle als Prüfer Claude." if engine != "ollama" and review_on and rev_engine == "ollama" and no_local else ""
         review_on = review_on and not no_check
-        if engine != "copy" and not self.batch and not self.may_ask(engine, self.paid_requests(engine, review_on, rev_engine, auto, rounds)):
-            return
+        if engine not in ("copy", "browser") and not self.batch and not self.may_ask(engine, self.paid_requests(engine, review_on, rev_engine, auto, rounds)):
+            if engine != "paste":
+                return
+            review_on, no_check = False, "Claude wurde nicht gefragt. Die eingefügte Antwort ist nicht gegengeprüft."
         saves = self._mode_note() + self._save_part()
         ctx = self._bug_ctx_text or "(Es wurde vorher nicht gesucht – bitte selbst in den Dateien suchen.)"
         if engine in ("claude", "copy") and len(ctx) > 15000:
             ctx = ctx[:15000] + "\n… (gekürzt – bitte bei Bedarf selbst in den Dateien nachsehen)"
+        if engine == "browser" and len(ctx) > self.BROWSER:
+            ctx = ctx[:self.BROWSER] + "\n… (gekürzt)"
         ctx = saves + ctx
         self.sync_files()
         self._ai_case = case = self.case_id()
@@ -2656,7 +2701,7 @@ class App(tk.Tk):
         images = [copies.get(str(p), p) for p in self.case_images()]
         desc, task_lines = bugsearch.split_task(desc)
         task = "\n".join([self.var_task.get().strip()] + task_lines).strip()
-        prompt = bugsearch.build_bug_prompt(desc, ctx, with_tools=(engine != "ollama"),
+        prompt = bugsearch.build_bug_prompt(desc, ctx, with_tools=engine in ("claude", "copy"),
                                             images=[str(p) for p in images] if engine == "claude" else [], task=task, complex_topic=hard,
                                             look=self.can_look() if engine == "ollama" else False)
         look, self._looked, self._looks = engine == "ollama" and self.can_look(), "", []
@@ -2669,6 +2714,16 @@ class App(tk.Tk):
         if engine == "copy":
             self.copy_prompt(prompt + ("\n(Bilder bitte zusätzlich in das Eingabefeld ziehen.)" if images else ""))
             return
+        if engine == "browser":
+            note = "\n\nDer Tester zieht noch Bilder zum Fehler ins Eingabefeld. Sieh sie dir zuerst an, Debug-Tooltips zeigen oft Event-ID und Scopes.\n" if images else ""
+            self.copy_prompt(cases.private(prompt + note + lang.answer_note()))
+            self.var_info.set("Prompt kopiert. Im Browser einfügen" + (", dazu die Bilder ins Eingabefeld ziehen" if images else "") + ". Die Antwort kommt mit „📥 Antwort einfügen …“ hierher.")
+            return
+        if engine == "paste":
+            old = self.txt_bug_ai.get("1.0", "end-1c").strip()
+            if old and not any(str(x.get("text") or "").strip() in old for x in self._answers if x.get("text")):      # aus der Zeit, bevor jede KI ihre letzte Antwort behielt
+                self._answers = [x for x in self._answers if x.get("by") != "früher"] + [{"by": "früher", "model": "", "date": "", "text": old}]
+            self._pasted_by = origin
         if engine == "ollama" and images:
             self.var_info.set("Hinweis: Das lokale Modell sieht den Screenshot nicht – nur die Beschreibung.")
         self.bug_nb.select(1)
@@ -2677,7 +2732,7 @@ class App(tk.Tk):
         self._follow = False
         self.journal.start_round(self.case_id(), "Analyse", task)
 
-        self._escalated, self._ai_note, self._unchecked = False, no_check, ""
+        self._escalated, self._ai_note, self._unchecked = False, "\n".join(x for x in (f"Eingefügte Antwort von {origin}." if origin else "", paste_box.NO_HEADS if headless else "", no_check) if x), ""
         granted = [engine == "claude" or rev_engine == "claude" or bool(self.batch)]       # schon gefragt? Sonst erst, wenn Claude wirklich gebraucht wird
         run_stopped = lambda: self._cancel or (run[0] is not None and self._run is not run[0])
         run = [None]
@@ -2874,6 +2929,15 @@ class App(tk.Tk):
             analysis = have or (in_steps(complete) if steps else checked(complete, ask(complete, prompt)))
             if have:
                 put(have)
+            if engine == "paste":
+                self.jlog(f"Antwort eingefügt ({origin})", files={"eingefuegt_antwort.txt": pasted[1]}, case=case, title=title)
+                self.q.put(("for_case", (case, "ai_said", (origin, "eingefügt", have))))
+                if gap := bugsearch.missing_evidence(have):
+                    self._ai_verdict = cases.NO_EVIDENCE
+                    return gap
+                if self.search is None and step_paths[0].is_dir():
+                    self._ensure_index(*step_paths)
+                self._claims = claims(have)
             no_cause = lambda: engine == "ollama" and not self._replaced and bugsearch.missing_evidence(analysis)
             if no_cause():
                 return settle(complete, analysis)
@@ -2883,7 +2947,7 @@ class App(tk.Tk):
             for r in range(rounds):
                 put(f"\n\n═══ Gegenprüfung {r + 1} ({'Claude' if rev_engine == 'claude' else 'lokal'}) ═══\n")
                 ask_for = bugsearch.build_review_prompt(desc, full_ctx + (looked() + quoted(analysis) if rev_engine == "ollama" else ""), analysis, task=task,
-                                                        with_fix=rev_engine == "claude")
+                                                        with_fix=rev_engine == "claude", origin=origin)
                 review = by_claude(complete, ask_for) if rev_engine == "claude" else by_local(complete, ask_for)
                 if not review and self._ai_note:
                     if rev_engine == "ollama":        # gar nicht geprüft, also auch kein Urteil
@@ -2926,13 +2990,13 @@ class App(tk.Tk):
                     elif find_claude():
                         put(f"\n\n═══ Lokale Prüfung nicht eindeutig ({why}) → Claude prüft ═══\n")
                         review = by_claude(complete, bugsearch.build_review_prompt(
-                            desc, ctx, analysis, task=task, with_fix=True))
+                            desc, ctx, analysis, task=task, with_fix=True, origin=origin))
                         verdict = bugsearch.parse_verdict(review) if review else verdict
                         self._escalated = bool(review)
                         fixed = claude_fix(review) if verdict != "BESTÄTIGT" else ""
                         if fixed:
                             analysis = fixed
-                        elif verdict != "BESTÄTIGT" and review:
+                        elif verdict != "BESTÄTIGT" and review and engine != "paste":
                             put("\n\n═══ Überarbeitung nach Claudes Einwänden ═══\n")
                             analysis = again(complete, analysis, review, must=False)
                             if no_cause():            # Claude war schon dran
@@ -2952,7 +3016,7 @@ class App(tk.Tk):
             self._last_bug_analysis = "" if gap else final      # keine Ursache: nichts für Bugreport und Testmod
             de, en = split_answer(final)
             if gap:
-                de = tr("Belege fehlen: Die lokale KI hat keine Ursache gefunden. Unten steht, was als Nächstes zu prüfen ist. "
+                de = tr(("Belege fehlen: Die KI hat keine Ursache gefunden. " if origin else "Belege fehlen: Die lokale KI hat keine Ursache gefunden. ") + "Unten steht, was als Nächstes zu prüfen ist. "
                         "Das kommt nicht in den Bugreport.") + "\n\n" + de
                 en = self._bug_report_en(desc)                  # sonst bliebe der Text einer früheren Analyse stehen
                 self.var_info.set(self.var_info.get() + " · Belege fehlen")
@@ -2991,6 +3055,9 @@ class App(tk.Tk):
         self._paid = granted[0]
         self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job)
         run[0] = self._run
+        return True
+
+    BROWSER = 30000                                      # Zeichen der Fundstellen für eine KI im Browser, sie kann nicht selbst nachsehen
 
     @staticmethod
     def paid_requests(engine: str, review_on: bool, rev_engine: str, auto: bool, rounds: int) -> int:
@@ -3456,6 +3523,7 @@ class App(tk.Tk):
         on = "normal" if t.tag_ranges("sel") else "disabled"
         m.add_command(label=tr("Kopieren"), command=lambda: self.copy_str(t.get("sel.first", "sel.last")), state=on)
         m.add_command(label=tr("＋ Neuer Fall aus Markierung"), command=self.side_case, state=on)
+        m.add_command(label=tr("Antworten aller KIs zeigen …"), command=lambda: paste_box.Answers(self, list(self._answers), self._case_title()), state="normal" if self._answers else "disabled")
         try:
             m.tk_popup(e.x_root, e.y_root)
         finally:
@@ -4045,6 +4113,8 @@ class App(tk.Tk):
         p = self.pal
         if engine == "ollama":
             badge.configure(text=f"🖥 lokal · {model}", foreground=p["ok"])
+        elif engine == "paste":
+            badge.configure(text=f"📥 {self._pasted_by}", foreground=p["muted"])
         else:
             badge.configure(text="☁ Claude Code", foreground=p["warn"])
         self.ai_target, self.ai_done = target, done
@@ -4058,7 +4128,7 @@ class App(tk.Tk):
             self._set_text(target, "")
             if of_case:
                 self.glance_box.show({})                     # kommt mit dem Ergebnis wieder
-        self._set_busy(True, "KI-Analyse läuft …")
+        self._set_busy(True, "Eingefügte Antwort wird geprüft …" if engine == "paste" else "KI-Analyse läuft …")
         if engine == "ollama" and stellaris_running():
             self.var_info.set("Hinweis: Stellaris läuft und belegt Grafikspeicher – die lokale KI kann dadurch "
                               "sehr langsam werden (Spiel beenden oder Claude nehmen).")
@@ -4346,8 +4416,8 @@ class App(tk.Tk):
                 if g < 95:
                     extra += (" – der Rest läuft über den Prozessor, deshalb langsam (belegt Stellaris "
                               "gerade Grafikspeicher?)")
-        self._set_busy(False, f"KI-Analyse fertig ({'lokal' if engine == 'ollama' else 'Claude'}, "
-                              f"{getattr(self, '_ai_secs', 0):.0f} s · {usage}){extra}")
+        self._set_busy(False, f"Antwort von {self._pasted_by} übernommen" if engine == "paste" else
+                       f"KI-Analyse fertig ({self.engine_name(engine)}, {getattr(self, '_ai_secs', 0):.0f} s · {usage}){extra}")
         if self._apart:                                      # gehört zu keinem Fall
             done, self.ai_done = self.ai_done, None
             if done:
@@ -4356,7 +4426,7 @@ class App(tk.Tk):
         self.jlog("KI fertig", meta={"Ergebnis": self.var_info.get(), "Urteil": getattr(self, "_verdict", "")},
                   files={"endergebnis.txt" if self.ai_target is self.txt_bug_ai else "antwort.txt": final})      # digest.py liest die Endergebnisse
         if self.ai_target is self.txt_bug_ai:
-            self.journal.note_round(self.case_id(), ("Claude" if engine != "ollama" else "lokal")
+            self.journal.note_round(self.case_id(), self.engine_name(engine)
                                     + (f", Urteil {self._verdict}" if self._verdict and not self._follow else ""))
         if self.ai_done:
             self.ai_done(final)
@@ -4413,6 +4483,8 @@ class App(tk.Tk):
         self.report_page.link_entered()
         self.close_suggestion()
         self.text_page.keep_typed()
+        for win in [w for w in self.winfo_children() if isinstance(w, paste_box.Window)]:
+            win.keep()
         if self._testplan and self._testplan.winfo_exists():
             self._testplan.close()
         try:
