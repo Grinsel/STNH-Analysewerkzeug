@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.124.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.125.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -235,7 +235,8 @@ wieder rückgängig machen und nicht als Lösung melden.
    **Kurzfassung / Frage an die Entwickler**, ein bis drei Sätze: das Ergebnis und was du wissen willst. Nach einer KI-Analyse
    steht dort ein englischer Vorschlag, bitte prüfen und anpassen. Eigenen Text überschreibt das Werkzeug nicht.
    Das Feld steht immer ungekürzt oben im Beitrag.
-   **Art des Fehlers** (freiwillig, ganz oben): Text, Event, Absturz, Balance oder Grafik. Dann stehen nur die nötigen Felder da, **▸ Weitere Felder** zeigt den Rest. Was ausgefüllt ist, bleibt sichtbar.
+   Links stehen die Felder in vier Blöcken: **Fall**, **Wo und wann**, **Partie** und **Rechner**. In einem schmalen Fenster sind es weniger Spalten.
+   **Art des Fehlers** (freiwillig, im Block „Fall“): Text, Event, Absturz, Balance oder Grafik. Dann stehen nur die nötigen Felder da, **▸ Weitere Felder** zeigt den Rest. Was ausgefüllt ist, bleibt sichtbar.
 2. **Kopffelder** auf Deutsch ausfüllen: Titel, Reich, Jahr, Karte (1400+ Map / 1400+ Map with borders / 3K Map),
    Was / Wo, Zuständig, Letzte Aktion, Letztes Event. „Spielstand begonnen mit“ = Mod-Version, mit der die
    Kampagne angefangen wurde (wird aus dem .git-Ordner der Beta gelesen, die letzten 6 Versionen).

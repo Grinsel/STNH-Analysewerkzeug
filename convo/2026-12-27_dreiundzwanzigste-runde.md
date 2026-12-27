@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -312,3 +312,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Claude nennt Nebenbefunde jetzt in einem eigenen Abschnitt und offene Prüfungen getrennt darunter. „Nicht geprüft“ ist also kein Nebenbefund. In alten Antworten fehlt der Abschnitt, dort markierst du weiter selbst.
 - Sternchen und Akzente sind in „KI-Analyse“ nur verdeckt. Gespeichert wird der Text unverändert.
 - **Frage:** Der Knopf „Verlauf“ unten im Hauptfenster zeigt das Protokoll des Werkzeugs. Soll er „Protokoll“ heißen, damit er nicht mehr in die Irre führt?
+
+**G130 · Bugreport links aufgeräumt, 1.125.0**
+
+- Aufteilung wie im Bild, `fieldgrid.py` rechnet sie aus. Wie viele Spalten passen, hängt vom Platz und vom breitesten Feld ab, also auch von Sprache und Vergrößerung.
+- Fehlen Felder, rücken die anderen auf, und das letzte einer Reihe füllt sie aus. „▸ Weitere Felder“ steht rechts oben im Block „Fall“.
+- „Rechner“ lässt sich nicht zuklappen: Betriebssystem, Laden und Spielmodus gehen fast immer in den Bericht. Bei Textfehlern und Balance verschwindet der Block ganz.
+- Die Blöcke haben Überschriften, aber keinen eigenen Rahmen. Das spart Höhe, denn mit den Beschriftungen darüber ist die Seite ohnehin länger geworden. Sie rollt.

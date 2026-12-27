@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.125.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Der Bugreport ist links aufgeräumt: vier Blöcke (Fall, Wo und wann, Partie, Rechner) mit gleich breiten Spalten, die Beschriftung steht über dem Feld. Es fällt kein Feld weg."
+  ],
+  "en": [
+   "The left side of the bug report is tidied up: four blocks (Case, Where and when, Game, PC) with equal columns and the label above each field. No field was removed."
+  ],
+  "fi": [
+   "Virheraportin vasen puoli on siistitty: neljä lohkoa (Tapaus, Missä ja milloin, Peli, Tietokone) tasaleveillä sarakkeilla, otsikko kentän yläpuolella. Yhtään kenttää ei poistettu."
+  ]
+ },
+ {
   "version": "1.124.0",
   "datum": "27.12.2026",
   "de": [

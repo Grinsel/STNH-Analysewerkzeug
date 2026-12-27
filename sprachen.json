@@ -8422,5 +8422,13 @@
  "Kopieren": {
   "en": "Copy",
   "fi": "Kopioi"
+ },
+ "Wo und wann": {
+  "en": "Where and when",
+  "fi": "Missä ja milloin"
+ },
+ "Partie": {
+  "en": "Game",
+  "fi": "Peli"
  }
 }

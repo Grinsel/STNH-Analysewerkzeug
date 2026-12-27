@@ -20,6 +20,7 @@ import cases as cs
 import chain
 import devtalk
 import digest
+import fieldgrid
 import gamecrash
 import hardware
 import kinds
@@ -52,6 +53,11 @@ class ReportPage(stepkeys.StepKeys):
               ("map", "Karte"), ("what_where", "Was / Wo"), ("recent_action", "Letzte Aktion"),
               ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem"), ("store", "Stellaris von"),
               ("game_mode", "Gespielt im"), ("gpu", "Grafikkarte"), ("ram", "Arbeitsspeicher")]
+    # Aufteilung: Block -> (Feld, Spalten von dreien)
+    BLOCKS = (("Fall", (("title", 3), ("title_en", 3), ("kind", 1), ("tags", 2))),
+              ("Wo und wann", (("what_where", 2), ("area", 1), ("recent_action", 2), ("recent_event", 1))),
+              ("Partie", (("empire", 1), ("year", 1), ("map", 1), ("mod_version", 1), ("game_version", 1), ("save_start_version", 1))),
+              ("Rechner", (("system", 1), ("store", 1), ("game_mode", 1), ("gpu", 2), ("ram", 1))))
     COMBOS = ("mod_version", "save_start_version", "area", "map", "system", "store", "gpu")
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
     HINTS = {
@@ -99,63 +105,52 @@ class ReportPage(stepkeys.StepKeys):
         pan.add(right, weight=1)
 
         # --- Kopfdaten
-        grid = ttk.Frame(left)
-        grid.pack(fill="x")
-        layout = [["title"], ["title_en"], ["mod_version", "game_version", "save_start_version"], ["empire", "year", "map"],
-                  ["what_where", "area"], ["recent_action", "recent_event"], ["system", "store", "game_mode"], ["gpu", "ram"]]
-        top = ttk.Frame(left)
-        top.pack(fill="x", before=grid, pady=(0, 2))
-        ttk.Label(top, text="Art des Fehlers:").pack(side="left", padx=(0, 4))
+        sheet = self.sheet = fieldgrid.Sheet(left, app.scale)
+        sheet.pack(fill="x")
         self.kind = ""                                  # Schlüssel aus kinds.NAMES, gehört zum Fall
         self.unfolded = False
         self._kind_boxes: list[ttk.Combobox] = []
-        self.kind_box(top).pack(side="left")
-        self.btn_fold = ttk.Button(top, command=self._fold)
-        line = ttk.Frame(left)
-        line.pack(fill="x", before=grid, pady=(0, 2))
-        ttk.Label(line, text="Tags:").pack(side="left", padx=(0, 4))
-        tip(ttk.Button(line, text="🏷 Ändern …", style="Small.TButton", command=self.pick_tags), "Welche Tags der Beitrag im Forum bekommt").pack(side="right")
-        self.lbl_tags = app._wrapped(ttk.Label(line, text="–"))
-        self.lbl_tags.pack(side="left", fill="x", expand=True)
-        self._cells: list[tuple[ttk.Frame, list[tuple[str, list]]]] = []       # Zeile -> (Feld, [(Baustein, Lage)])
         self._shown: set[str] = set()
         self.combos: dict[str, ttk.Combobox] = {}
         self.entries: dict[str, ttk.Entry] = {}
         labels = dict(self.FIELDS)
-        for r, row in enumerate(layout):
-            fr = ttk.Frame(grid)
-            fr.grid(row=r, column=0, sticky="ew", pady=2)
-            self._cells.append((fr, []))
-            if "gpu" in row:
-                self.hw_box(fr).pack(side="left", padx=(0, 8))
-            for key in row:
-                ttk.Label(fr, text=labels[key] + ":").pack(side="left", padx=(0, 4))
-                self._cells[-1][1].append((key, []))
+        for name, keys in self.BLOCKS:
+            head = sheet.block(name)
+            if name == "Fall":
+                self.btn_fold = ttk.Button(head, style="Small.TButton", command=self._fold)
+            for key, span in keys:
+                if key == "kind":
+                    self.kind_box(sheet.cell(key, "Art des Fehlers", span).body).pack(fill="x")
+                    continue
+                if key == "tags":
+                    line = sheet.cell(key, "Tags", span, least=round(150 * app.scale)).body
+                    tip(ttk.Button(line, text="🏷 Ändern …", style="Small.TButton", command=self.pick_tags), "Welche Tags der Beitrag im Forum bekommt").pack(side="right", padx=(6, 0))
+                    self.lbl_tags = app._wrapped(ttk.Label(line, text="–"))
+                    self.lbl_tags.pack(side="left", fill="x", expand=True)
+                    continue
+                cell = sheet.cell(key, labels[key], span)
+                if key == "gpu":
+                    self.hw_box(cell.head).pack(side="right")
+                fr = cell.body
                 keep = ("map",) if app.edition == locate.PUBLIC else ("save_start_version", "map")
                 v = app.var_title if key == "title" else tk.StringVar(value=app.cfg.get(f"rep_{key}", "") if key in keep else "")      # der Titel steht auch in der Fehlersuche
                 self.vars[key] = v
                 self.auto[key] = v.get()
                 if key == "game_mode":
-                    self.mode_box(fr).pack(side="left", padx=(0, 10))
+                    self.mode_box(fr).pack(fill="x")
                     v.trace_add("write", lambda *_: self._mode_shown())
                     continue
                 if key in self.COMBOS:
-                    w = ttk.Combobox(fr, textvariable=v, width=22)
+                    w = ttk.Combobox(fr, textvariable=v, width=12)
                     self.combos[key] = w
                     w.bind("<<ComboboxSelected>>", lambda e, k=key: self._chosen(k))
                 else:
-                    w = ttk.Entry(fr, textvariable=v, width=14 if len(row) > 1 else 60)
+                    w = ttk.Entry(fr, textvariable=v, width=12)
                 self.entries[key] = w
-                w.pack(side="left", fill="x", expand=True, padx=(0, 10))
+                w.pack(fill="x")
                 v.trace_add("write", lambda *_: self.preview())
                 if key in self.HINTS:
                     self._placeholder(w, v, self.HINTS[key])
-        for fr, cells in self._cells:                   # Lage merken: je Feld seine Beschriftung und das Feld, bei der Grafikkarte auch der Haken
-            parts = [(w, w.pack_info()) for w in fr.pack_slaves()]
-            extra = len(parts) - 2 * len(cells)
-            for n, (_, mine) in enumerate(cells):
-                mine += parts[(extra + 2 * n if n else 0):extra + 2 * n + 2]
-        grid.columnconfigure(0, weight=1)
         self.lbl_title = ttk.Label(left, style="Muted.TLabel")
         self.lbl_title.pack(anchor="w")
 
@@ -365,7 +360,7 @@ class ReportPage(stepkeys.StepKeys):
 
     def _show_cells(self, fresh: bool = False):
         """Nur die nötigen Felder zeigen. fresh=False: höchstens etwas dazu, damit beim Tippen nichts verschwindet."""
-        every = {k for _, cells in self._cells for k, _ in cells}
+        every = set(self.vars)
         want = kinds.shown(self.kind, set(self.typed()), every, self.unfolded)
         want |= set() if fresh else self._shown
         for box in self._kind_boxes:
@@ -373,23 +368,14 @@ class ReportPage(stepkeys.StepKeys):
             box.set(tr(kinds.NAMES[self.kind]))
         hidden = len(every - want)
         self.btn_fold.configure(text=f"▸ Weitere Felder ({hidden})" if hidden else "▾ Weniger Felder")
-        flow.free(self.btn_fold.master)
         if self.kind and (hidden or self.unfolded):
-            self.btn_fold.pack(side="left", padx=8)
+            self.btn_fold.pack(side="right")
         else:
             self.btn_fold.pack_forget()
         if want == self._shown:
             return
         self._shown = want
-        for fr, cells in self._cells:
-            flow.free(fr)
-            for w in fr.pack_slaves():
-                w.pack_forget()
-            mine = [parts for key, parts in cells if key in want]
-            for parts in mine:
-                for w, info in parts:
-                    w.pack(**info)
-            fr.grid() if mine else fr.grid_remove()
+        self.sheet.show(want | {"kind", "tags"})
 
     # ---------- Grafikkarte und Arbeitsspeicher ----------
     def hw_box(self, parent) -> ttk.Checkbutton:

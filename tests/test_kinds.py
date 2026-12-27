@@ -1,13 +1,17 @@
 """Vorlagen je Fehlerart (kinds.py). Start: python -m unittest discover tests"""
 import json
 import sys
+import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import cases as cs  # noqa: E402
+import fieldgrid  # noqa: E402
 import kinds  # noqa: E402
+import look  # noqa: E402
 import report as rp  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -32,14 +36,27 @@ class Rules(unittest.TestCase):
         self.assertEqual(notes(""), cs.checklist(r, [])[1])                     # ohne Fehlerart wie bisher
 
 
+class Places(unittest.TestCase):
+    def test_rows_are_filled(self):
+        self.assertEqual(fieldgrid.place([3, 3, 1, 2], 3), [(0, 0, 3), (1, 0, 3), (2, 0, 1), (2, 1, 2)])
+        self.assertEqual(fieldgrid.place([1, 1, 1, 1], 3), [(0, 0, 1), (0, 1, 1), (0, 2, 1), (1, 0, 3)])
+        self.assertEqual(fieldgrid.place([1, 2], 2), [(0, 0, 2), (1, 0, 2)])     # sonst bliebe rechts daneben etwas frei
+        self.assertEqual(fieldgrid.place([2, 1, 2], 1), [(0, 0, 1), (1, 0, 1), (2, 0, 1)])
+        self.assertEqual(fieldgrid.place([], 3), [])
+
+
 class InTheReport(AppCase):
     def visible(self):
         r = self.app.report_page
-        return {k for fr, cells in r._cells if fr.winfo_manager() for k, parts in cells if all(w.winfo_manager() for w, _ in parts)}
+        return r.sheet.shown() - {"kind", "tags"}
+
+    def places(self):
+        r = self.app.report_page
+        return {k: (c.grid_info()["row"], c.grid_info()["column"]) for k, (c, _) in r.sheet.cells.items() if c.winfo_manager()}
 
     def test_fields_fold_and_come_back_in_order(self):
         r = self.app.report_page
-        order = [[str(w) for w in fr.pack_slaves()] for fr, _ in r._cells]
+        order = self.places()
         every = self.visible()
         self.assertEqual(every, set(r.vars))
         r.vars["year"].set("2250")
@@ -53,7 +70,47 @@ class InTheReport(AppCase):
         r._fold()
         self.assertEqual(self.visible(), every)
         r.set_kind("")
-        self.assertEqual([[str(w) for w in fr.pack_slaves()] for fr, _ in r._cells], order)
+        self.assertEqual(self.places(), order)
+
+    def test_blocks_and_columns(self):
+        r = self.app.report_page
+        self.assertEqual({k for _, keys in r.BLOCKS for k, _ in keys}, set(r.vars) | {"kind", "tags"})      # kein Feld fällt weg
+        self.assertEqual(set(r.vars), {k for k, _ in r.FIELDS})
+        r.set_kind("text")
+        self.assertEqual([bool(box.winfo_manager()) for box, _, _ in r.sheet.blocks], [True, True, True, False])      # ein leerer Block verschwindet
+        w = r.sheet
+        with mock.patch.object(w, "winfo_width", lambda: 5000):
+            w.layout()
+            self.assertEqual(w.columns, 3)
+        with mock.patch.object(w, "winfo_width", lambda: 60):
+            w.layout()
+            self.assertEqual((w.columns, {c for _, c in self.places().values()}), (1, {0}))
+
+    def test_tab_key_follows_the_eye(self):
+        r = self.app.report_page
+        for box, _, keys in r.sheet.blocks:
+            self.assertEqual([str(x) for x in box.winfo_children()[1:]], [str(r.sheet.cells[k][0]) for k in keys])
+            spot = [self.places()[k] for k in keys]
+            self.assertEqual(spot, sorted(spot))
+
+    def test_every_language_and_form_fits(self):
+        app, r = self.app, self.app.report_page
+        app.deiconify()
+        app.main.select(app.page_rep)
+        for form, code in ((look.ROUND, "fi"), (look.CLASSIC, "de"), (look.SQUARE, "en")):
+            app.set_theme(form=form)
+            app.set_language(code)
+            for wide in (1150, 1900):
+                app.geometry(f"{wide}x900")
+                end = time.time() + .6
+                while time.time() < end:
+                    app.update()
+                    time.sleep(.02)
+                room = r.sheet.winfo_width()
+                for k, (c, _) in r.sheet.cells.items():
+                    self.assertLessEqual(c.winfo_rootx() + c.winfo_width() - r.sheet.winfo_rootx(), room + 1, (form, code, wide, k))
+                    self.assertGreaterEqual(c.winfo_width() + 1, c.head.winfo_reqwidth(), (form, code, wide, k))
+        app.set_language("de")
 
     def test_kind_belongs_to_the_case(self):
         app, r = self.app, self.app.report_page
