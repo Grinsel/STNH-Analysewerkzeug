@@ -35,7 +35,7 @@ def calm(text: str) -> str:
     out = []
     for n, part in enumerate(CODE.split("\n".join(text.splitlines()))):      # auch \u2028 und Ähnliches beginnt für die Seite eine neue Zeile
         if n % 2 == 0:                               # die ungeraden Teile sind Code
-            part = re.sub(r"(?<![\w/`])@(?=[A-Za-z0-9])", "@<!-- -->", part)      # @name benachrichtigte sonst jemanden, der so heißt
+            part = re.sub(r"(?<![\w/])@(?=[A-Za-z0-9])", "@<!-- -->", part)      # @name benachrichtigte sonst jemanden, der so heißt
         out.append(part)
     text = re.sub(r"<!--(?=\s*report)", "< !--", "".join(out))
     text = re.sub(EDGE + r"#{1,6}[^\S\n]+(\S.*?)[^\S\n]*#*$", r"**\1**", text, flags=re.M)      # „### Cause“ finge sonst ein neues Feld an
