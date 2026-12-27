@@ -229,8 +229,8 @@ class Window(tk.Toplevel):
         self.nb = ttk.Notebook(f)
         self.nb.pack(fill="both", expand=True)
         self.pages = [ttk.Frame(self.nb, padding=(0, 8, 0, 0)) for _ in range(3)]
-        for p in self.pages:
-            self.nb.add(p, text="–")
+        for p, name in zip(self.pages, ("Neu im Repo", "Anderer Status", "Nur bei dir")):
+            self.nb.add(p, text=name)                        # die Anzahl kommt mit fill dazu
 
         bar = ttk.Frame(self.pages[0])
         bar.pack(side="bottom", fill="x", pady=(8, 0))
