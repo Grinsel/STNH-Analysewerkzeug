@@ -307,14 +307,16 @@ class ReportPage(stepkeys.StepKeys):
         for ev in ("<Return>", "<FocusOut>"):
             ent.bind(ev, lambda e: self.link_entered())
         tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen").pack(side="left")
-        fresh = ttk.Frame(right)
-        fresh.pack(fill="x", pady=(0, 4))
+        about = ttk.Frame(right)                             # eigener Rahmen: Die Reihen darin dürfen kommen und gehen
+        about.pack(fill="x", pady=(0, 4))
+        fresh = ttk.Frame(about)
+        fresh.pack(fill="x")
         tip(ttk.Checkbutton(fresh, text="Braucht ein neues Spiel", variable=app.var_new_game), "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte").pack(side="left")
         self.lbl_new_game = app._wrapped(ttk.Label(fresh, style="Muted.TLabel"))
         self.lbl_new_game.pack(side="left", fill="x", expand=True, padx=8)
         for v in (app.var_new_game, self.vars["save_start_version"]):
             v.trace_add("write", lambda *_: self.show_new_game())
-        self.row_proof = ttk.Frame(right)                    # kommt und geht
+        self.row_proof = ttk.Frame(about)                    # kommt und geht
         self.row_proof.loose = True
         self.lbl_proof = app._wrapped(ttk.Label(self.row_proof))
         self.lbl_proof.pack(fill="x")
@@ -1181,7 +1183,7 @@ class ReportPage(stepkeys.StepKeys):
         self.lbl_proof.configure(text=f"⚠ {tr(proof.SIGN)}. " + tr("Diesen Fund hat noch niemand bestätigt. Kopieren, Melden und „bereit“ sind bis dahin gesperrt." if app.held else "Du meldest ihn trotzdem. Ganz oben im Bericht steht, dass es ein unbestätigter Verdacht ist."),
                                  foreground=app.pal["warn"])
         self.btn_anyway.configure(state="normal" if app.held else "disabled")
-        self.row_proof.pack(fill="x", after=self._row_fresh)
+        self.row_proof.pack(fill="x", pady=(4, 0), after=self._row_fresh)
 
     def _to_claude(self):
         app = self.app

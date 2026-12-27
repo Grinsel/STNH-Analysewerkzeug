@@ -252,7 +252,7 @@ class CasesPage:
     # ---------- Filter ----------
     def _parts(self, c: cs.Case, col: str) -> list[str]:
         """Werte einer Zelle zum Filtern, deutsch."""
-        got = {"status": lambda: [c.status], "kind": lambda: [self._kind(c)], "title": lambda: [devtalk.ASKED] * bool(c.asked) + [devtalk.TALKED] * bool(c.talks), "plan": lambda: [c.size, c.way, "wartet auf Claude" if c.wait else ""],
+        got = {"status": lambda: [c.status], "kind": lambda: [self._kind(c)] + [AUTO] * c.unproven, "title": lambda: [devtalk.ASKED] * bool(c.asked) + [devtalk.TALKED] * bool(c.talks), "plan": lambda: [c.size, c.way, "wartet auf Claude" if c.wait else ""],
                "result": lambda: [c.level_word if c.level else ""], "tags": lambda: list(c.tags), "where": lambda: [ARCHIVE if c.archived else ""], "retest": lambda: self._hint_parts(c), "repo": lambda: [IN_REPO] if self.app.repo.of(c) else [], "who": lambda: [self._who(c)]}[col]()
         return [x for x in got if x]
 
