@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160) 1.148.1 (G168) 1.149.0 (G161) 1.150.0 (G162)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160) 1.148.1 (G168) 1.149.0 (G161) 1.150.0 (G162) 1.151.0 (G163)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -429,3 +429,20 @@ Gerechnet wie bei den Waffen: 569 Einträge der Mod, Traditionen, Kategorien und
 - **Unbekannte Modifikatoren:** zum Beispiel `subject_tribute_mult` in vier Traditionen und `subject_integration_influence_cost_mult`. Sie kommen im ganzen Grundspiel nicht vor und haben keinen Namen, vielleicht stammen sie aus einer alten Fassung von Stellaris.
 - Bis auf fehlende Texte und Verweise ist alles nur ein Verdacht.
 - Die KI vergleicht Text und Wirkung, auch je Variante. Gefragt wird nur, wo es beides gibt, das sind 218 Einträge.
+
+### G163 MIDAS: Ursprünge (1.151.0)
+
+Alle 114 Ursprünge der Mod sind dabei, 40 davon sind abgeschaltet und werden nur gezählt. Dazu 112 vorgegebene Reiche. Gerechnet wie bei den Waffen.
+
+| Fund | Mod | Grundspiel |
+|---|---|---|
+| Startsystem gibt es nicht | 2, beide bei `origin_fear_of_the_dark` | 0 |
+| Startflagge, nach der niemand fragt | 29 Stellen, nur Verdacht | 4 |
+| Text oder Name eines Modifikators | 9 | 1 |
+| Text nennt ein abgeschaltetes Gebäude | 1 | 0 |
+| Vorgegebenes Reich verweist ins Leere | 0 | 0 |
+
+- **Startflaggen:** Fast alles ist `custom_start_screen`. Im Grundspiel fragt ein Skript danach, in der Mod keins mehr. Gleiche Ursache ist in der Tabelle eine Zeile.
+- **Gaben beim Start** kommen aus derselben Auswertung wie bei den Staatselementen: Skripte zum Spielstart, die nach dem Ursprung fragen. Geprüft wird, ob es Technologie, Gebäude und Event gibt.
+- **Vorgegebene Reiche:** Ursprung, Staatselemente, Herrschafts- und Regierungsform, Ethik, Speziesklasse, Eigenschaften, Planetenklasse und Startsystem. Ein leeres Startsystem heißt „zufällig“ und zählt nicht.
+- Die gespeicherten Ergebnisse der Staatselemente bleiben gültig, ihr Bereich ist unverändert. Dafür gibt es einen Test.

@@ -84,15 +84,15 @@ def seats_of(files: dict[str, list[str]]) -> dict[str, list[Item]]:
     return out
 
 
-def askers(files: dict[str, list[str]], known, shown: dict[str, list[str]] | None = None) -> dict[str, list[str]]:
-    """Staatselement -> Dateien, in denen etwas davon abhängt. shown: bekommt die Dateien, in denen es nur um eine Anzeige oder das Verhalten der KI-Reiche geht."""
+def askers(files: dict[str, list[str]], known, shown: dict[str, list[str]] | None = None, asked_by=ASKED, word: str = "civic_") -> dict[str, list[str]]:
+    """Staatselement -> Dateien, in denen etwas davon abhängt. asked_by und word: für Ursprünge andere (origins.py). shown: bekommt die Dateien, in denen es nur um eine Anzeige oder das Verhalten der KI-Reiche geht."""
     out: dict[str, list[str]] = {}
     for rel, lines in files.items():
         if rel.endswith(".txt") and not rel.startswith(ONLY_AI):
             asked: dict[int, list[str]] = {}
             for no, line in enumerate(lines, 1):
-                if "civic_" in line:
-                    if hit := [c for c in ASKED.findall(line.split("#", 1)[0]) if c in known]:
+                if word in line:
+                    if hit := [c for c in asked_by.findall(line.split("#", 1)[0]) if c in known]:
                         asked[no] = hit
             real = sweepbase.acting(lines, set(asked)) if asked else set()
             for no, found in asked.items():
@@ -112,7 +112,7 @@ GIVEN = {"set_country_flag", "set_timed_country_flag", "set_planet_flag", "give_
          "create_pop_group", "create_pop", "create_ship", "create_fleet"}
 
 
-def given_at_start(files: dict[str, list[str]], known) -> dict[str, list[str]]:
+def given_at_start(files: dict[str, list[str]], known, asks: str = r"has_\w*civic\w*", word: str = "civic_") -> dict[str, list[str]]:
     """Staatselement -> was ein Reich damit gleich beim Start bekommt: Flaggen, Technologien, Eigenschaften und mehr."""
     out: dict[str, list[str]] = {}
 
@@ -122,7 +122,7 @@ def given_at_start(files: dict[str, list[str]], known) -> dict[str, list[str]]:
         for k, v in body:
             if isinstance(v, list):
                 got |= asked(v) if k not in ("NOT", "NOR", "NAND") else set()
-            elif re.fullmatch(r"has_\w*civic\w*", k) and v in known:
+            elif re.fullmatch(asks, k) and v in known:
                 got.add(v)
         return got
 
@@ -161,7 +161,7 @@ def given_at_start(files: dict[str, list[str]], known) -> dict[str, list[str]]:
                                 out[civic].append(g[:160])
                 walk(v, rel)
     for rel, lines in files.items():
-        if rel.endswith(".txt") and STARTS.search(rel) and any("civic_" in x for x in lines):
+        if rel.endswith(".txt") and STARTS.search(rel) and any(word in x for x in lines):
             for _, body, *_ in parse("\n".join(lines)):
                 walk(body if isinstance(body, list) else [], rel)
     return {k: v for k, v in out.items() if v}

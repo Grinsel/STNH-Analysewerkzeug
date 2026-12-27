@@ -10810,5 +10810,85 @@
  "Der Tooltip der Variante {} fehlt, im Spiel steht der rohe Schlüssel {}": {
   "en": "The tooltip of the variant {} is missing, the game shows the raw key {}",
   "fi": "Muunnelman {} vihjeteksti puuttuu, pelissä näkyy raaka avain {}"
+ },
+ "Ursprünge": {
+  "en": "Origins",
+  "fi": "Alkuperät"
+ },
+ "Start": {
+  "en": "Start",
+  "fi": "Alku"
+ },
+ "Vorgegebenes Reich": {
+  "en": "Prescripted empire",
+  "fi": "Valmis valtakunta"
+ },
+ "Text und Start": {
+  "en": "Text and start",
+  "fi": "Teksti ja alku"
+ },
+ "Das Startsystem {} gibt es nicht.": {
+  "en": "The start system {} does not exist.",
+  "fi": "Aloitusjärjestelmää {} ei ole."
+ },
+ "Die Eigenschaft {} gibt es nicht.": {
+  "en": "The trait {} does not exist.",
+  "fi": "Ominaisuutta {} ei ole."
+ },
+ "Nach der Startflagge {} fragt kein Skript. Vielleicht ein Rest, vielleicht ein Tippfehler.": {
+  "en": "No script asks for the start flag {}. Maybe a leftover, maybe a typo.",
+  "fi": "Mikään skripti ei kysy aloituslippua {}. Ehkä jäänne, ehkä kirjoitusvirhe."
+ },
+ "Die Technologie {} gibt es nicht, das Reich soll es beim Start bekommen.": {
+  "en": "The technology {} does not exist, the empire should get it at the start.",
+  "fi": "Teknologiaa {} ei ole, valtakunnan pitäisi saada se alussa."
+ },
+ "Das Gebäude {} gibt es nicht, das Reich soll es beim Start bekommen.": {
+  "en": "The building {} does not exist, the empire should get it at the start.",
+  "fi": "Rakennusta {} ei ole, valtakunnan pitäisi saada se alussa."
+ },
+ "Das Event {} gibt es nicht, das Reich soll es beim Start bekommen.": {
+  "en": "The event {} does not exist, the empire should get it at the start.",
+  "fi": "Tapahtumaa {} ei ole, valtakunnan pitäisi saada se alussa."
+ },
+ "Ursprung {} gibt es nicht.": {
+  "en": "Origin {} does not exist.",
+  "fi": "Alkuperää {} ei ole."
+ },
+ "Herrschaftsform {} gibt es nicht.": {
+  "en": "Authority {} does not exist.",
+  "fi": "Hallintotapaa {} ei ole."
+ },
+ "Regierungsform {} gibt es nicht.": {
+  "en": "Government {} does not exist.",
+  "fi": "Hallitusmuotoa {} ei ole."
+ },
+ "Startsystem {} gibt es nicht.": {
+  "en": "Start system {} does not exist.",
+  "fi": "Aloitusjärjestelmää {} ei ole."
+ },
+ "Ethik {} gibt es nicht.": {
+  "en": "Ethic {} does not exist.",
+  "fi": "Etiikkaa {} ei ole."
+ },
+ "Speziesklasse {} gibt es nicht.": {
+  "en": "Species class {} does not exist.",
+  "fi": "Lajiluokkaa {} ei ole."
+ },
+ "Eigenschaft {} gibt es nicht.": {
+  "en": "Trait {} does not exist.",
+  "fi": "Ominaisuutta {} ei ole."
+ },
+ "Planetenklasse {} gibt es nicht.": {
+  "en": "Planet class {} does not exist.",
+  "fi": "Planeettaluokkaa {} ei ole."
+ },
+ "Staatselement {} gibt es nicht.": {
+  "en": "Civic {} does not exist.",
+  "fi": "Valtioelementtiä {} ei ole."
+ },
+ "Ein Tooltip ist da, aber keine Wirkung zu finden: kein Modifikator, nichts zum Start, und kein Skript fragt danach, außer für Anzeigen und die KI-Reiche.": {
+  "en": "There is a tooltip but no effect was found: no modifier, nothing at the start, and no script asks for it, except for displays and the AI empires.",
+  "fi": "Vihjeteksti on, mutta vaikutusta ei löytynyt: ei muunninta, ei mitään alussa, eikä mikään skripti kysy sitä, paitsi näyttöjä ja tekoälyvaltakuntia varten."
  }
 }

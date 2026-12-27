@@ -30,6 +30,7 @@ import collect
 import costs
 import councilors
 import lang
+import origins
 import places
 import proof
 import report as rp
@@ -43,7 +44,7 @@ from lang import tr
 from sweepbase import MAYBE, SURE
 from tips import tip
 
-AREAS = {"traits": traits, "civics": civics, "councilors": councilors, "weapons": weapons, "traditions": traditions, "texts": textrefs}
+AREAS = {"traits": traits, "civics": civics, "origins": origins, "councilors": councilors, "weapons": weapons, "traditions": traditions, "texts": textrefs}
 MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
 AUTO = "sweep"                                   # Kennzeichen im gespeicherten Fall
 SAYS = ("bestätigt", "widerlegt", "unklar")      # Urteil von Claude zu einem Verdacht

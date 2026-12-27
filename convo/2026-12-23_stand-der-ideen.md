@@ -241,6 +241,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G168 | KI-Antwort und Antwort der Entwickler klar trennen, Schritt 6 | 1.148.1 |
 | G161 | MIDAS: Bereich „Waffen“ | 1.149.0 |
 | G162 | MIDAS: Bereich „Traditionen“ | 1.150.0 |
+| G163 | MIDAS: Bereich „Ursprünge“, dazu vorgegebene Reiche | 1.151.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

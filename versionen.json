@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.151.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS: neuer Bereich „Ursprünge“, dazu die vorgegebenen Reiche. Er prüft Texte, Startsystem, Startflagge, Eigenschaften und was ein Reich beim Start bekommt"
+  ],
+  "en": [
+   "MIDAS: new area “Origins”, including the prescripted empires. It checks texts, start system, start flag, traits and what an empire gets at the start"
+  ],
+  "fi": [
+   "MIDAS: uusi alue ”Alkuperät”, mukana valmiit valtakunnat. Se tarkistaa tekstit, aloitusjärjestelmän, aloituslipun, ominaisuudet ja sen, mitä valtakunta saa alussa"
+  ]
+ },
+ {
   "version": "1.150.0",
   "datum": "27.12.2026",
   "de": [
