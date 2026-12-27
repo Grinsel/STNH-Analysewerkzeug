@@ -10338,5 +10338,185 @@
  "{} lässt sich nicht starten:\n{}\n\nDie Datei mit dem Standard von Windows öffnen? Einen anderen Editor wählst du unter ⚙ Einstellungen, „Allgemein“.": {
   "en": "{} cannot be started:\n{}\n\nOpen the file with the Windows default? You can choose another editor under ⚙ Settings, “General”.",
   "fi": "{} ei käynnisty:\n{}\n\nAvataanko tiedosto Windowsin oletusohjelmalla? Toisen editorin voit valita kohdassa ⚙ Asetukset, ”Yleiset”."
+ },
+ "eingebaut": {
+  "en": "built-in",
+  "fi": "sisäänrakennettu"
+ },
+ "Damit öffnen sich deine Kopien. Der eingebaute zeigt die Lösung der Analyse und den Unterschied zum Original daneben.": {
+  "en": "Your copies open with it. The built-in one shows the fix from the analysis and the difference from the original next to it.",
+  "fi": "Kopiosi avautuvat sillä. Sisäänrakennettu näyttää vieressä analyysin ratkaisun ja eron alkuperäiseen."
+ },
+ "{} – Testmod": {
+  "en": "{} – test mod",
+  "fi": "{} – testimod"
+ },
+ "● {} – Testmod": {
+  "en": "● {} – test mod",
+  "fi": "● {} – testimod"
+ },
+ "💾 Speichern": {
+  "en": "💾 Save",
+  "fi": "💾 Tallenna"
+ },
+ "Strg + S. Nur in der Testmod, die Mod selbst bleibt unverändert": {
+  "en": "Ctrl + S. Only in the test mod, the mod itself stays unchanged",
+  "fi": "Ctrl + S. Vain testimodissa, itse modi pysyy muuttumattomana"
+ },
+ "Rückgängig (Strg + Z)": {
+  "en": "Undo (Ctrl + Z)",
+  "fi": "Kumoa (Ctrl + Z)"
+ },
+ "Wiederholen (Strg + Y)": {
+  "en": "Redo (Ctrl + Y)",
+  "fi": "Tee uudelleen (Ctrl + Y)"
+ },
+ "🔍 Suchen": {
+  "en": "🔍 Search",
+  "fi": "🔍 Etsi"
+ },
+ "Suchen und ersetzen (Strg + F)": {
+  "en": "Search and replace (Ctrl + F)",
+  "fi": "Etsi ja korvaa (Ctrl + F)"
+ },
+ "Zeile …": {
+  "en": "Line …",
+  "fi": "Rivi …"
+ },
+ "Zu einer Zeile springen (Strg + G)": {
+  "en": "Go to a line (Ctrl + G)",
+  "fi": "Siirry riville (Ctrl + G)"
+ },
+ "⏭ Fundstelle": {
+  "en": "⏭ Place",
+  "fi": "⏭ Kohta"
+ },
+ "Zur nächsten Stelle, die der Fall in dieser Datei nennt": {
+  "en": "To the next place in this file that the case names",
+  "fi": "Seuraavaan kohtaan, jonka tapaus mainitsee tässä tiedostossa"
+ },
+ "Lösung laut KI-Analyse": {
+  "en": "Fix from the AI analysis",
+  "fi": "Ratkaisu tekoälyanalyysin mukaan"
+ },
+ "Unterschied zum Original (- alt, + neu)": {
+  "en": "Difference from the original (- old, + new)",
+  "fi": "Ero alkuperäiseen (- vanha, + uusi)"
+ },
+ "Dieser Fall hat noch keine Analyse mit einer Lösung.": {
+  "en": "This case has no analysis with a fix yet.",
+  "fi": "Tällä tapauksella ei ole vielä analyysiä, jossa on ratkaisu."
+ },
+ "Diese Datei lässt sich nicht fehlerfrei lesen. Du kannst sie nur ansehen, sonst ginge beim Speichern etwas kaputt.": {
+  "en": "This file cannot be read without errors. You can only view it, otherwise saving would break something.",
+  "fi": "Tätä tiedostoa ei voi lukea virheettömästi. Voit vain katsoa sitä, muuten tallennus rikkoisi jotakin."
+ },
+ "Nicht gespeicherter Text": {
+  "en": "Unsaved text",
+  "fi": "Tallentamaton teksti"
+ },
+ "Zu {} gibt es noch Text, der nicht gespeichert wurde. Wiederherstellen?": {
+  "en": "There is still text for {} that was not saved. Restore it?",
+  "fi": "Tiedostolle {} on vielä tallentamatonta tekstiä. Palautetaanko se?"
+ },
+ "Zu {} gibt es noch Text, der nicht gespeichert wurde. Wiederherstellen?\n\nAchtung: Die Datei hat sich seitdem geändert. Vergleiche rechts, was dabei verloren ginge.": {
+  "en": "There is still text for {} that was not saved. Restore it?\n\nNote: the file has changed since then. Compare on the right what would be lost.",
+  "fi": "Tiedostolle {} on vielä tallentamatonta tekstiä. Palautetaanko se?\n\nHuomio: tiedosto on muuttunut sen jälkeen. Vertaa oikealla, mitä menisi hukkaan."
+ },
+ "Wiederhergestellt, aber noch nicht gespeichert.": {
+  "en": "Restored, but not saved yet.",
+  "fi": "Palautettu, mutta ei vielä tallennettu."
+ },
+ "Der Entwurf ließ sich nicht sichern. Bitte bald speichern.": {
+  "en": "The draft could not be kept. Please save soon.",
+  "fi": "Luonnosta ei voitu varmistaa. Tallenna pian."
+ },
+ "Zeile {}, Spalte {}": {
+  "en": "Line {}, column {}",
+  "fi": "Rivi {}, sarake {}"
+ },
+ "Das Original gibt es in der Mod nicht mehr.": {
+  "en": "The original no longer exists in the mod.",
+  "fi": "Alkuperäistä ei ole enää modissa."
+ },
+ "Zu welcher Zeile?": {
+  "en": "Go to which line?",
+  "fi": "Mille riville?"
+ },
+ "Ersetzen durch:": {
+  "en": "Replace with:",
+  "fi": "Korvaa tekstillä:"
+ },
+ "Ersetzen": {
+  "en": "Replace",
+  "fi": "Korvaa"
+ },
+ "Alle ersetzen": {
+  "en": "Replace all",
+  "fi": "Korvaa kaikki"
+ },
+ "Kein Treffer.": {
+  "en": "No match.",
+  "fi": "Ei osumia."
+ },
+ "Treffer {} von {}": {
+  "en": "Match {} of {}",
+  "fi": "Osuma {}/{}"
+ },
+ "{} Stellen ersetzt. Strg + Z nimmt alle zurück.": {
+  "en": "{} places replaced. Ctrl + Z takes all of them back.",
+  "fi": "{} kohtaa korvattu. Ctrl + Z peruu kaikki."
+ },
+ "1 Stelle ersetzt.": {
+  "en": "1 place replaced.",
+  "fi": "1 kohta korvattu."
+ },
+ "Ein anderes Programm hat diese Datei inzwischen geändert. Beim Speichern wirst du gefragt.": {
+  "en": "Another program has changed this file meanwhile. You will be asked when saving.",
+  "fi": "Toinen ohjelma on sillä välin muuttanut tätä tiedostoa. Sinulta kysytään tallennettaessa."
+ },
+ "Neu geladen: Ein anderes Programm hat die Datei geändert.": {
+  "en": "Reloaded: another program changed the file.",
+  "fi": "Ladattu uudelleen: toinen ohjelma muutti tiedostoa."
+ },
+ "Ein anderes Programm hat die Datei inzwischen geändert.\n\nMit deinem Text überschreiben? Der andere Stand kommt vorher in die Sicherung.": {
+  "en": "Another program has changed the file meanwhile.\n\nOverwrite it with your text? The other version is backed up first.",
+  "fi": "Toinen ohjelma on sillä välin muuttanut tiedostoa.\n\nKorvataanko se tekstilläsi? Toinen versio varmuuskopioidaan ensin."
+ },
+ "Die Datei gibt es in der Testmod nicht mehr.\n\nMit deinem Text überschreiben? Der andere Stand kommt vorher in die Sicherung.": {
+  "en": "The file no longer exists in the test mod.\n\nOverwrite it with your text? The other version is backed up first.",
+  "fi": "Tiedostoa ei ole enää testimodissa.\n\nKorvataanko se tekstilläsi? Toinen versio varmuuskopioidaan ensin."
+ },
+ "Nicht gespeichert.": {
+  "en": "Not saved.",
+  "fi": "Ei tallennettu."
+ },
+ "Gespeichert. ⚠ Zeile {}: {}": {
+  "en": "Saved. ⚠ Line {}: {}",
+  "fi": "Tallennettu. ⚠ Rivi {}: {}"
+ },
+ "Gespeichert. Zum Testen Stellaris neu starten.": {
+  "en": "Saved. Restart Stellaris to test.",
+  "fi": "Tallennettu. Käynnistä Stellaris uudelleen testataksesi."
+ },
+ "{} ist noch nicht gespeichert. Jetzt speichern?": {
+  "en": "{} is not saved yet. Save now?",
+  "fi": "{} ei ole vielä tallennettu. Tallennetaanko nyt?"
+ },
+ "Die Datei lässt sich nicht öffnen: {}": {
+  "en": "The file cannot be opened: {}",
+  "fi": "Tiedostoa ei voi avata: {}"
+ },
+ "Hier schließt eine Klammer, die nie geöffnet wurde.": {
+  "en": "A bracket is closed here that was never opened.",
+  "fi": "Tässä suljetaan sulku, jota ei ole avattu."
+ },
+ "Diese Klammer wird nie geschlossen.": {
+  "en": "This bracket is never closed.",
+  "fi": "Tätä sulkua ei suljeta koskaan."
+ },
+ "Vor dieser Zeile fehlt wohl eine schließende Klammer, geöffnet in Zeile {}.": {
+  "en": "A closing bracket is probably missing before this line, opened in line {}.",
+  "fi": "Ennen tätä riviä puuttuu luultavasti sulkeva sulku, avattu rivillä {}."
  }
 }

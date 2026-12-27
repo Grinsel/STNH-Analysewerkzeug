@@ -36,6 +36,7 @@ import osinfo
 import pullcase
 
 import report as rp
+import scriptedit
 import stepkeys
 import steps
 import tags
@@ -1706,8 +1707,7 @@ class TestmodPage:
             self.var_sugg_info.set("Noch keine KI-Analyse in diesem Fall.")
         else:
             self.var_sugg_info.set(f"{len(self._sugg)} Vorschlag/Vorschläge")
-        m = re.search(r"^#+\s*Lösung\s*(.*?)(?=^#+\s*(?:Textänderungen|Discord)|\Z)", analysis, re.S | re.M)
-        devtalk.rich(self.txt_sol, m.group(1).strip() if m else "")
+        devtalk.rich(self.txt_sol, self.solution())
         hits = getattr(app, "bug_hits", [])
         for h in hits:
             if h.art in ("Skript", "Event", "Objekt") and h.file.split("/")[0] in ("common", "events", "interface") \
@@ -1730,6 +1730,11 @@ class TestmodPage:
             self._shown_for = about
             rels, own_keys = self.mine() if self._case() else ([], [])
             self.nb.select(0 if rels else 1 if own_keys or self._sugg else 0)
+
+    def solution(self) -> str:
+        """Der Abschnitt „Lösung“ der letzten Analyse, mit Markdown."""
+        m = re.search(r"^#+\s*Lösung\s*(.*?)(?=^#+\s*(?:Textänderungen|Discord)|\Z)", getattr(self.app, "_last_bug_analysis", "") or "", re.S | re.M)
+        return m.group(1).strip() if m else ""
 
     def _unsaved_targets(self, text: str) -> list[str]:
         """event_target:NAME im Text, aber nirgends save_(global_)event_target_as = NAME (Mod + Testmod)."""
@@ -1827,7 +1832,13 @@ class TestmodPage:
             self._open(p.parent)
             return
         exe = str(self.app.cfg.get("editor") or "")
-        if exe == editors.WINDOWS:
+        if exe == editors.OWN and p.suffix.lower() in scriptedit.ENDINGS:
+            try:
+                scriptedit.show(self.app, self.tm, rel, self.line_of(rel), self.look_again)
+            except (OSError, ValueError) as exc:
+                messagebox.showerror("Testmod", f"Die Datei lässt sich nicht öffnen: {exc}")
+            return
+        if exe in (editors.WINDOWS, editors.OWN):
             self._open(p)
             return
         try:

@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -361,3 +361,13 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Zeile: zuerst die, die die Analyse zu genau dieser Datei nennt, sonst die der Fundstelle. Schalter laut Beschreibung der Hersteller: `-n<Zeile>` und `--goto Datei:Zeile`.
 - Gestartet wird nur eine vorhandene `.exe` auf diesem PC, als Liste, nie über eine Shell und nie die `code.cmd`. Die Datei steht immer mit vollem Pfad da, ein Name mit `-` am Anfang kann also kein Schalter werden.
 - Fehlt das Programm später, fragt das Werkzeug, ob es den Standard von Windows nehmen soll.
+
+### G159 Eingebauter Editor (1.147.0)
+
+- Aufbau wie gewünscht, der Unterschied wird im Hintergrund berechnet. Er ist jetzt die Vorgabe unter „Editor für die Testmod“, dort lässt sich weiter ein anderes Programm wählen.
+- **Kann:** suchen und ersetzen, Zeile, Fundstellen des Falls, rückgängig, Kommentare, Texte und Klammerpaare hervorheben. Neue Zeilen rücken so weit ein wie die alte.
+- **Bytes bleiben:** BOM und Zeilenenden, auch wenn sie in einer Datei gemischt sind. Gegengeprüft an allen 3.123 Skriptdateien der installierten Mod: gelesen und zurückgewandelt sind sie Byte für Byte gleich. Lässt sich eine Datei nicht fehlerfrei lesen, geht nur ansehen.
+- **Klammern:** An denselben 3.123 Dateien schlägt die Prüfung nirgends an. Fehlt eine Klammer, nennt sie die Zeile, an der es auffällt, nicht das Ende der Datei.
+- **Nichts geht verloren:** Sicherung vor dem ersten Speichern je Sitzung, Rückfrage beim Schließen und wenn ein anderes Programm gespeichert hat, Entwurf gut eine Sekunde nach dem letzten Tastendruck.
+- **Nur die Testmod:** Vor jedem Speichern wird der Ort neu geprüft (`TestMod.own`), auch über Verknüpfungen. Dafür gibt es einen Test.
+- **Lange Dateien:** gefärbt wird nur, was zu sehen ist. Ein Test öffnet 19.000 Zeilen und misst das Tippen.

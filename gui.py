@@ -82,6 +82,7 @@ import precheck
 import reposync
 import rulelab
 import scanner
+import scriptedit
 import settings
 import spell
 import similar
@@ -104,7 +105,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.146.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.147.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -140,7 +141,7 @@ DEFAULTS = {
     "form": "classic",
     "zoom": 100,                 # Größe der Oberfläche in Prozent, zusätzlich zu der von Windows, siehe zoom.py
     "icon": "cross",             # Zeichen der Fenster, siehe brand.py
-    "editor": "",                # Editor für die Testmod, siehe editors.py: leer = Standard von Windows, sonst eine .exe
+    "editor": "eingebaut",       # Editor für die Testmod, siehe editors.py: leer = Standard von Windows, sonst eine .exe
     "stands_dir": "",            # Ordner für gesicherte Stellaris-Stände, leer = grundspiel neben dem Werkzeug
     "archive": "hide",           # archivierte Fälle in „Meldungen“: hide = ausblenden, show = immer anzeigen
     "lang": "de",                # Oberfläche: de, en (britisch), fi
@@ -4790,6 +4791,8 @@ class App(tk.Tk):
         self.text_page.keep_typed()
         for win in [w for w in self.winfo_children() if isinstance(w, paste_box.Window)]:
             win.keep()
+        for win in [w for w in self.winfo_children() if isinstance(w, scriptedit.Window)]:
+            win.leave()                                      # Ungespeichertes liegt beim nächsten Öffnen wieder bereit
         if self._testplan and self._testplan.winfo_exists():
             self._testplan.close()
         try:

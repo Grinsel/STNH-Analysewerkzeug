@@ -160,13 +160,13 @@ class Settings(tk.Toplevel):
         self.lbl_spell.pack(anchor="w", pady=(0, 6))
         self.var_after = self._switch(page, "Übersicht nach dem Spielen", "Zeigt nach dem Beenden von Stellaris, was die Partie hinterlassen hat.", "after_game")
         self._spell_state()
-        place = self.item(page, "Editor für die Testmod", "Damit öffnen sich deine Kopien. Notepad++ und Visual Studio Code springen gleich an die richtige Zeile.")
+        place = self.item(page, "Editor für die Testmod", "Damit öffnen sich deine Kopien. Der eingebaute zeigt die Lösung der Analyse und den Unterschied zum Original daneben.")
         self.cmb_editor = self._box(place, 34, self._choose_editor)
 
     def _editors(self) -> list[tuple[str, str]]:
         """(Wert, Name) der Auswahl. Ein selbst gewähltes Programm bleibt in der Liste."""
         known, now = editors.found(), str(self.app.cfg.get("editor") or "")
-        out = [(editors.WINDOWS, tr("Standard von Windows"))] + [(path, name) for name, path in known.items()]
+        out = [(editors.OWN, tr("eingebaut")), (editors.WINDOWS, tr("Standard von Windows"))] + [(path, name) for name, path in known.items()]
         if now not in [v for v, _ in out]:
             out.append((now, editors.name(now) + ("" if editors.usable(now) else f" ({tr('fehlt')})")))
         return out + [("?", tr("Anderes Programm …"))]

@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.147.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Eingebauter Editor für die Testmod: links die Datei mit Zeilennummern, rechts die Lösung der Analyse und der Unterschied zum Original, der sich beim Tippen mitbewegt",
+   "Suchen und ersetzen, zu Zeilen und Fundstellen springen, Klammerpaare hervorheben. Beim Speichern steht da, in welcher Zeile Klammern nicht passen",
+   "Gespeichert wird nur in der Testmod, vorher entsteht eine Sicherung. Ungespeichertes übersteht einen Absturz",
+   "Unter ⚙ Einstellungen, „Allgemein“ kannst du weiter ein anderes Programm wählen"
+  ],
+  "en": [
+   "Built-in editor for the test mod: the file with line numbers on the left, the fix from the analysis and the difference from the original on the right, updated while you type",
+   "Search and replace, jump to lines and places from the case, highlight bracket pairs. When saving it says in which line brackets do not match",
+   "It only saves in the test mod and makes a backup first. Unsaved text survives a crash",
+   "Under ⚙ Settings, “General” you can still choose another program"
+  ],
+  "fi": [
+   "Sisäänrakennettu editori testimodille: vasemmalla tiedosto rivinumeroineen, oikealla analyysin ratkaisu ja ero alkuperäiseen, joka päivittyy kirjoittaessa",
+   "Etsi ja korvaa, siirry riveille ja tapauksen kohtiin, korosta sulkuparit. Tallennettaessa kerrotaan, millä rivillä sulut eivät täsmää",
+   "Se tallentaa vain testimodiin ja tekee ensin varmuuskopion. Tallentamaton teksti säilyy kaatumisessakin",
+   "Kohdassa ⚙ Asetukset, ”Yleiset” voit yhä valita toisen ohjelman"
+  ]
+ },
+ {
   "version": "1.146.1",
   "datum": "27.12.2026",
   "de": [

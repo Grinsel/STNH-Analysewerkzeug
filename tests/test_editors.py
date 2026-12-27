@@ -72,6 +72,7 @@ class InTheTool(AppCase):
 
     def test_opens_the_copy_at_the_line(self):
         app, page = self.app, self.page
+        app.cfg["editor"] = ed.WINDOWS
         with mock.patch.object(page, "_open") as windows, mock.patch.object(ed, "run") as run:
             page.open_file()
             windows.assert_called_once_with(page.tm.root / REL)
@@ -94,7 +95,7 @@ class InTheTool(AppCase):
         app = self.app
         app.show_settings("general")
         win = app._settings
-        self.assertEqual(win.cmb_editor.current(), 0)
+        self.assertEqual(win._editors()[win.cmb_editor.current()][0], ed.OWN)
         exe = Path(app.app_dir) / "Mein.exe"
         exe.write_bytes(b"")
         last = len(win._editors()) - 1

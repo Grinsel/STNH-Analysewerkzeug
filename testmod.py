@@ -74,6 +74,13 @@ class TestMod:
             raise ValueError(f"liegt nicht im Ordner: {rel}")
         return p
 
+    def own(self, rel: str) -> Path:
+        """Datei der Testmod, in die geschrieben werden darf. ValueError, wenn sie woanders liegt, auch über eine Verknüpfung."""
+        p = self.place(self.root, rel)
+        if p.is_relative_to(self.mod_root.resolve()) or not p.is_relative_to(self.mods_dir.resolve() / self.folder):
+            raise ValueError(f"liegt nicht in der Testmod: {rel}")
+        return p
+
     def add_file(self, original: Path, note: str = "", case: str = "") -> Path:
         rel = original.resolve().relative_to(self.mod_root.resolve()).as_posix()
         target = self.root / rel

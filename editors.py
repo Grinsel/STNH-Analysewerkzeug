@@ -15,7 +15,7 @@ from pathlib import Path
 
 import guard
 
-WINDOWS = ""                                     # Wert der Einstellung „editor“: Windows entscheidet, sonst der Pfad einer .exe
+WINDOWS, OWN = "", "eingebaut"                   # Werte der Einstellung „editor“: Windows entscheidet, scriptedit.py, sonst der Pfad einer .exe
 KNOWN = (("Notepad++", "notepad++.exe", (("ProgramFiles", "Notepad++"), ("ProgramFiles(x86)", "Notepad++"), ("LOCALAPPDATA", "Programs/Notepad++"))),
          ("Visual Studio Code", "Code.exe", (("LOCALAPPDATA", "Programs/Microsoft VS Code"), ("ProgramFiles", "Microsoft VS Code"))))
 
