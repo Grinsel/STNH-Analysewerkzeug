@@ -172,7 +172,7 @@ class InTheTool(AppCase):
         for m in shown:
             self.assertEqual(m.cget("text"), page.tree.set(m.row, "status"))                  # immer auch ein Wort
             self.assertEqual(m.winfo_y(), page.tree.bbox(m.row, "status")[1])
-        m = shown[-1]
+        m = shown[len(shown) // 2]                            # die letzte Zeile kann am Rand angeschnitten sein
         m.event_generate("<Button-1>", x=5, y=5)
         self.assertEqual(page.tree.selection(), (m.row,))
         menus = []
