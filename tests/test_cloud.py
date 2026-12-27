@@ -287,6 +287,9 @@ class InTheTool(AppCase):
     def test_gemini_checks_the_local_ai(self):
         app = self.app
         app._engines, app._abilities = (["m"], True), {}
+        d = Path(app.var_mod.get()) / "common"                                  # die genannte Stelle wird ohne KI nachgelesen
+        d.mkdir(exist_ok=True)
+        (d / "a.txt").write_text("foo_bar_x = 1\n", encoding="utf-8")
         with mock.patch.object(app, "_run_ollama", lambda *a: self.CAUSE), mock.patch.object(gui, "stellaris_running", lambda: False):
             self.fake.answers = [text("URTEIL: BESTÄTIGT", usage=BIG)]
             self.analyse("ollama", "Gemini")
