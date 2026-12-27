@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -268,3 +268,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Nach „↗ Fall öffnen“ steht die Eingabe im Titel, alles markiert.
 - Die erste Event-ID im Text wird „Letztes Event“.
 - „To be Categorized“ kommt nur noch von Hand. In alten Fällen, in denen es schon gewählt ist, bleibt es.
+
+**G125 · Getipptes bleibt, 1.119.3**
+
+- Steht im Feld „Antwort“ schon etwas, wird es nie ersetzt. Darunter erscheint „Antwort von Claude übernehmen“. Danach heißt der Knopf „Eigene Antwort zurückholen“. Beide sind im Fall gespeichert.
+- Auch Name, Datum, Art und Nachricht bleiben, wenn sie sich in der Zwischenzeit geändert haben.
+- „Erklärung für dich“ lässt sich nicht von Hand ändern. Kommt eine neue, steht die alte darunter als „Frühere Erklärung“.

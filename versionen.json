@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.119.3",
+  "datum": "27.12.2026",
+  "de": [
+   "Behoben: Wer im Verlauf mit dem Entwickler tippte, während Claude noch prüfte, verlor den Text. Jetzt bleibt er, die Antwort von Claude wird daneben angeboten."
+  ],
+  "en": [
+   "Fixed: text typed in the history with the developer while Claude was still checking got lost. It now stays, and Claude’s answer is offered next to it."
+  ],
+  "fi": [
+   "Korjattu: keskustelussa kehittäjän kanssa kirjoitettu teksti katosi, jos Claude vielä tarkisti. Nyt se säilyy, ja Clauden vastausta tarjotaan sen vieressä."
+  ]
+ },
+ {
   "version": "1.119.2",
   "datum": "27.12.2026",
   "de": [

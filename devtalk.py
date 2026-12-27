@@ -2,7 +2,7 @@
 Verlauf mit den Entwicklern zu einem gemeldeten Fall: festhalten, was sie schreiben, mit Claude prüfen, Antwort kopieren, Status nachziehen.
 
   Der Fall bekommt eine Liste „dialog“, je Nachricht: q (Text), art (siehe ARTS), who (Name, freiwillig), date, explain (deutsch, für den Tester),
-  answer (englisch, für Discord), done (beantwortet?). Ohne art gilt sie als Frage. Speichern geht ohne KI.
+  answer (englisch, für Discord), done (beantwortet?), offer (Antwort von Claude, solange eine eigene dasteht), mine (die eigene, wenn die von Claude übernommen ist). Ohne art gilt sie als Frage. Speichern geht ohne KI.
   Der Name bleibt auf dem PC: Er steht nur hier, nie in einer Anfrage oder einem Paket. Verschickt wird nichts, die Antwort wird nur kopiert.
   Was für eine Nachricht es ist, wählt der Tester. Dazu passende Status werden vorgeschlagen, nie von selbst gesetzt.
 """
@@ -25,6 +25,7 @@ from tips import tip
 
 ASKED = "offene Rückfrage"                       # Filter in „Meldungen“
 SIGN = "💬"
+EARLIER = "Frühere Erklärung"
 MOST = 2000                                      # Zeichen je Nachricht in Discord
 WHO = "Rückfrage eines Entwicklers"
 RULES = """
@@ -61,7 +62,7 @@ def clean(v) -> list[dict]:
     out = []
     for x in v if isinstance(v, list) else []:
         if isinstance(x, dict) and str(x.get("q", "")).strip():
-            out.append({**{k: str(x.get(k, "")) for k in ("q", "who", "date", "explain", "answer")}, "done": x.get("done") is True, "art": x["art"] if x.get("art") in ARTS else QUESTION})
+            out.append({**{k: str(x.get(k, "")) for k in ("q", "who", "date", "explain", "answer")}, **{k: str(x[k]) for k in ("offer", "mine") if x.get(k)}, "done": x.get("done") is True, "art": x["art"] if x.get("art") in ARTS else QUESTION})
     return out
 
 
@@ -111,6 +112,16 @@ def _day(text: str) -> str:
 
 def today() -> str:
     return time.strftime("%d.%m.%Y")
+
+
+def take_in(x: dict, explain: str, answer: str, now: str) -> dict:
+    """Neue Erklärung und Antwort von Claude in eine Nachricht. now: was gerade im Feld „Antwort“ steht. Nichts davon geht verloren."""
+    out = x | {"explain": explain or x["explain"], "answer": now or answer}
+    if explain and x["explain"] and explain != x["explain"]:
+        out["explain"] = f"{explain}\n\n### {EARLIER}\n{x['explain']}"
+    if now and answer and answer != now:
+        out["offer"] = answer
+    return out
 
 
 def parts(text: str) -> tuple[str, str, str]:
@@ -268,6 +279,13 @@ class Window(tk.Toplevel):
         self.line = line
         box("explain", "Erklärung für dich", 6)
         box("answer", "Antwort auf Englisch, für Discord", 6)
+        self.other = ttk.Frame(r)                            # kommt und geht
+        self.other.loose = True
+        self.btn_other = ttk.Button(self.other, command=self.swap)
+        self.btn_other.pack(side="right")
+        self.tip_other = tip(self.btn_other, "")._tip
+        self.lbl_other = app._wrapped(ttk.Label(self.other))
+        self.lbl_other.pack(side="left", fill="x", expand=True)
         t = self.boxes["explain"]
         t.tag_configure("bold", font=("Segoe UI", 10, "bold"))
         t.tag_configure("code", font=("Consolas", 10))
@@ -386,11 +404,15 @@ class Window(tk.Toplevel):
             if place.gone:
                 return
             fresh = clean(self.app._dialog)
-        now = self.typed()
-        dirty = 0 <= self.at < len(self.items) and now["q"] and any(self.items[self.at][k] != now[k] for k in ("q", "who", "date", "art"))
+        now, old = self.typed(), self.items[self.at] if 0 <= self.at < len(self.items) else {}
         self.items = fresh
-        if 0 <= self.at < len(fresh):
-            self._put(fresh[self.at] | ({k: now[k] for k in ("q", "who", "date", "art")} if dirty else {}))
+        if old and self.at < len(fresh):
+            mine = {k: v for k, v in now.items() if v != old[k] and (v or k != "q")}      # seit dem letzten Speichern getippt
+            t = self.boxes["answer"]
+            at, top = t.index("insert"), t.yview()[0]
+            self._put(fresh[self.at] | mine)
+            t.mark_set("insert", at)
+            t.yview_moveto(top)
         self.fill()
 
     # ---------- Status ----------
@@ -454,6 +476,32 @@ class Window(tk.Toplevel):
         self.ghosts["answer"].lbl.configure(text="Leer." if art == QUESTION else "Leer. Diese Nachricht braucht keine Antwort.")
         for g in self.ghosts.values():
             g.look()
+        self.show_other()
+
+    def show_other(self):
+        """Eine zweite Antwort liegt bereit: die von Claude, oder nach dem Tausch die eigene."""
+        x = self.items[self.at] if 0 <= self.at < len(self.items) else {}
+        if text := x.get("offer") or x.get("mine"):
+            self.lbl_other.configure(text="Claude hat eine Antwort geschrieben. Deine bleibt stehen." if x.get("offer") else "Deine eigene Antwort ist noch da.")
+            self.btn_other.configure(text="Antwort von Claude übernehmen" if x.get("offer") else "Eigene Antwort zurückholen")
+            self.tip_other.text = text[:700] + (" …" if len(text) > 700 else "")
+            if not self.other.winfo_manager():
+                self.other.pack(fill="x", pady=(4, 0))
+        else:
+            self.other.pack_forget()
+
+    def swap(self):
+        """Die beiden Antworten tauschen den Platz."""
+        if not self.keep():
+            return
+        x = self.items[self.at]
+        have, spare = ("offer", "mine") if x.get("offer") else ("mine", "offer")
+        if new := x.pop(have, ""):
+            if x["answer"]:
+                x[spare] = x["answer"]
+            x["answer"] = new
+            self.app._set_text(self.boxes["answer"], new)
+            self.save()
 
     def copy(self):
         if self.keep() and self.items[self.at]["answer"]:
@@ -486,7 +534,8 @@ class Window(tk.Toplevel):
             explain, answer, analysis = parts(final)
             now = clean(app._dialog)
             if at < len(now) and now[at]["q"] == q:
-                now[at] |= {"explain": explain, "answer": answer or now[at]["answer"]}
+                typed = self.typed()["answer"] if self.winfo_exists() and self.at == at else now[at]["answer"]
+                now[at] = take_in(now[at], explain, answer, typed)
                 app._dialog = now
             app.after_idle(lambda: self.winfo_exists() and self.reload())
             return analysis

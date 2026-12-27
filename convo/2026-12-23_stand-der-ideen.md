@@ -17,7 +17,6 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G125 | Getippte Antwort geht verloren | beauftragt |
 | G127 | Tabellen: Spalten bedienen | beauftragt |
 | G123 | Listen filtern wie in normalen Programmen | beauftragt |
 | G132 | Tabellen wie in Excel | beauftragt |
@@ -212,6 +211,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G121 | „Meldungen“ sieht nach neuen Fällen, wenn das Fenster nach vorn kommt | 1.119.0 |
 | G122 | Tags gehen beim Schließen nicht mehr verloren, „Vorschlag nehmen“ für mehrere Fälle | 1.119.1 |
 | G131 | Nebenbefund mit besserem Titel und Event, kein „To be Categorized“ von selbst | 1.119.2 |
+| G125 | Getippte Antwort bleibt, die von Claude wird angeboten | 1.119.3 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -70,6 +70,15 @@ class Rules(unittest.TestCase):
         self.assertTrue(all(x in d["desc"] for x in ("Mehr dazu.", "„Flotte“", "https://x")))
         self.assertNotIn("recent_event", dt.side_draft("ohne Event", "", "a", "", "", "")["bugreport"]["vars"])
 
+    def test_nothing_is_replaced_by_a_new_answer(self):
+        x, = dt.clean([{"q": "a"}])
+        x = dt.take_in(x, "E1", "Claude 1", "")
+        self.assertEqual((x["explain"], x["answer"], "offer" in x), ("E1", "Claude 1", False))
+        x = dt.take_in(x, "E2", "Claude 2", "mein Text")
+        self.assertEqual((x["answer"], x["offer"], x["explain"]), ("mein Text", "Claude 2", "E2\n\n### Frühere Erklärung\nE1"))
+        self.assertEqual(dt.clean([x])[0], x)                                   # bleibt beim Speichern
+        self.assertEqual(dt.take_in(x, "", "", "mein Text")["explain"], x["explain"])
+
     def test_title_of_a_side_finding(self):
         for text, want in (("STH_mia_event.3 wird über on_fail gestartet (events/STH_mia_events.txt, Zeile 120). Dort fehlt das Ziel.", "STH_mia_event.3 wird über on_fail gestartet"),
                            ("• **Text** fehlt (nur auf Deutsch), z. B. Borg [localisation/german/a.yml:3]", "Text fehlt (nur auf Deutsch), z. B. Borg"),
@@ -142,6 +151,34 @@ class InTheTool(AppCase):
         page.fill()
         self.assertFalse(page.tree.set(self.file.stem, "title").startswith(dt.SIGN))
         w.close()
+
+    def test_what_is_typed_meanwhile_stays(self):
+        app = self.app
+        w = app.dev_talk()
+        app._set_text(w.boxes["q"], "Why?")
+        w.keep()
+
+        def run(engine, prompt, target, badge, done, **kw):
+            app._set_text(w.boxes["answer"], "My own words")                    # getippt, während Claude noch prüft
+            w.var_who.set("Dev")
+            done(ANSWER)
+        with mock.patch.object(app, "run_ai", run), mock.patch.object(app, "may_ask", lambda *a: True):
+            w.ask()
+        end = time.time() + 0.4
+        while time.time() < end:
+            app.update()
+            time.sleep(0.01)
+        shown = lambda: w.boxes["answer"].get("1.0", "end").strip()
+        self.assertEqual((shown(), w.var_who.get()), ("My own words", "Dev"))
+        self.assertTrue(w.other.winfo_manager() and w.items[0]["offer"].startswith("Confirmed"))
+        w.btn_other.invoke()
+        self.assertTrue(shown().startswith("Confirmed"))
+        self.assertEqual(self.saved()["dialog"][0]["mine"], "My own words")
+        w.btn_other.invoke()
+        self.assertEqual(shown(), "My own words")
+        w.close()
+        x, = self.saved()["dialog"]
+        self.assertEqual((x["answer"], x["who"], x["offer"][:9]), ("My own words", "Dev", "Confirmed"))
 
     def test_reported_analysis_is_only_replaced_after_a_yes(self):
         w, _ = self.ask(CHANGED)                                                # die Meldungsfenster der Tests sagen immer Nein

@@ -8250,5 +8250,25 @@
  "Fertig": {
   "en": "Done",
   "fi": "Valmis"
+ },
+ "Claude hat eine Antwort geschrieben. Deine bleibt stehen.": {
+  "en": "Claude has written an answer. Yours stays.",
+  "fi": "Claude on kirjoittanut vastauksen. Omasi säilyy."
+ },
+ "Deine eigene Antwort ist noch da.": {
+  "en": "Your own answer is still there.",
+  "fi": "Oma vastauksesi on yhä tallessa."
+ },
+ "Antwort von Claude übernehmen": {
+  "en": "Use Claude’s answer",
+  "fi": "Käytä Clauden vastausta"
+ },
+ "Eigene Antwort zurückholen": {
+  "en": "Bring back my own answer",
+  "fi": "Palauta oma vastaus"
+ },
+ "Frühere Erklärung": {
+  "en": "Earlier explanation",
+  "fi": "Aiempi selitys"
  }
 }
