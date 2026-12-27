@@ -1,6 +1,6 @@
 # Ergänzung zur siebenundzwanzigsten Runde: In Discord melden und gleich auch ins Berichte-Repo
 
-Status: in Arbeit (alles gebaut, die Tests auf GitHub laufen noch)
+Status: offen (wartet auf Spock: Pull Requests 223 bis 225 ansehen und übernehmen, unten steht die Testliste)
 Ergebnis: G192 in 1.169.0. G193 in 1.170.0. G194 in 1.171.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
