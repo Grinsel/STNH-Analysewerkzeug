@@ -7555,10 +7555,6 @@
   "en": "Ring",
   "fi": "Rengas"
  },
- "Über ARGUS": {
-  "en": "About ARGUS",
-  "fi": "Tietoja ARGUKSESTA"
- },
  "Verknüpfung wird angelegt …": {
   "en": "Creating shortcut …",
   "fi": "Luodaan pikakuvaketta …"
@@ -8430,5 +8426,9 @@
  "Partie": {
   "en": "Game",
   "fi": "Peli"
+ },
+ "Über A.R.G.U.S.": {
+  "en": "About A.R.G.U.S.",
+  "fi": "Tietoja: A.R.G.U.S."
  }
 }

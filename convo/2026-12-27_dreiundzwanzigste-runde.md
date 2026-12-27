@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -319,3 +319,8 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Fehlen Felder, rücken die anderen auf, und das letzte einer Reihe füllt sie aus. „▸ Weitere Felder“ steht rechts oben im Block „Fall“.
 - „Rechner“ lässt sich nicht zuklappen: Betriebssystem, Laden und Spielmodus gehen fast immer in den Bericht. Bei Textfehlern und Balance verschwindet der Block ganz.
 - Die Blöcke haben Überschriften, aber keinen eigenen Rahmen. Das spart Höhe, denn mit den Beschriftungen darüber ist die Seite ohnehin länger geworden. Sie rollt.
+
+**G129 · „Über A.R.G.U.S.“, 1.125.1**
+
+- Alle drei Namen mit Punkten, der Bereich in den Einstellungen auch. Ein eigenes Fenster gibt es seit 1.117.0 nicht mehr.
+- Der Vulkanische Gruß liegt in allen 18 Größen in `icons/`, eine `.ico` gibt es dafür nicht.

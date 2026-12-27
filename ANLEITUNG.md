@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.125.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.125.1 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -19,7 +19,7 @@ Unter **⚙ Einstellungen → Aussehen** wählst du das **Icon** (Fadenkreuz ode
 - Knopf nur mit Symbol? Maus kurz darauf stehen lassen, dann steht da, was er tut.
 - **Obere Reihe**: links der Ordner der Mod (Maus darauf: ganzer Pfad), rechts lokales Modell, **📊 Benchmarks**, **Stufe**, **✅ Testplan**, **⚙ Einstellungen** und die Versionsnummer.
   Wird es eng, bricht jede Reihe mit Knöpfen um. Es fehlt nie etwas.
-- **⚙ Einstellungen** oben rechts, in jeder Stufe. Links wählst du den Bereich: **Allgemein** (Sprache, Fassung der Mod, Rechtschreibung, Übersicht nach dem Spielen), **Aussehen** (Farbe, Form, Icon, Verknüpfung), **Ordner** (Mod, Stellaris, Logs, Spielstände; ✓ = gefunden), **KI**, **Meldungen** (Archiv, Tags), **Wartung** und **Über ARGUS**.
+- **⚙ Einstellungen** oben rechts, in jeder Stufe. Links wählst du den Bereich: **Allgemein** (Sprache, Fassung der Mod, Rechtschreibung, Übersicht nach dem Spielen), **Aussehen** (Farbe, Form, Icon, Verknüpfung), **Ordner** (Mod, Stellaris, Logs, Spielstände; ✓ = gefunden), **KI**, **Meldungen** (Archiv, Tags), **Wartung** und **Über A.R.G.U.S.**.
   Alles wirkt sofort. Steht ⚠ hinter „Ordner“, wurde einer nicht gefunden. Ein Klick auf den Mod-Ordner oben links öffnet gleich diesen Bereich.
 - **Farbe und Form** (unter ⚙), beides wirkt sofort und lässt sich frei kombinieren. Farben: Hell, Hellgrau, Grau, Schwarz, Dunkelblau, **Sternentag** und **Sternennacht**. Formen: **Klassisch** (wie früher), **Eckig** und **Rund**, die beiden mit Kopfzeile,
   orangem Knopf für das Wichtigste und dem Status in „Meldungen“ als farbigem Schild.

@@ -17,7 +17,6 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G129 | „Über A.R.G.U.S.“: Punkte in allen Namen, Icon für S.P.O.C.K. | beauftragt |
 | G126 | Sicherheit prüfen | beauftragt |
 | G124 | Mit dem Berichte-Repo abgleichen | beauftragt |
 | G134 | M.I.D.A.S. genauer machen | beauftragt |
@@ -212,6 +211,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G133 | Tabellen: Spalten verschieben, als CSV speichern, Filter unter einem Namen merken | 1.123.0 |
 | G128 | Verlauf und Nebenbefund an drei Stellen unter einem Namen, auch aus „KI-Analyse“ | 1.124.0 |
 | G130 | Bugreport links in vier Blöcken mit festen Spalten | 1.125.0 |
+| G129 | „Über A.R.G.U.S.“: Punkte in allen Namen, Icon für S.P.O.C.K. | 1.125.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

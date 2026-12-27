@@ -32,7 +32,7 @@ def folder_ok(path: str, sub: str = "") -> bool:
 
 
 # Bereiche, links in dieser Reihenfolge
-PAGES = {"general": "Allgemein", "look": "Aussehen", "folders": "Ordner", "ai": "KI", "cases": "Meldungen", "care": "Wartung", "about": "Über ARGUS"}
+PAGES = {"general": "Allgemein", "look": "Aussehen", "folders": "Ordner", "ai": "KI", "cases": "Meldungen", "care": "Wartung", "about": "Über A.R.G.U.S."}
 
 
 class Settings(tk.Toplevel):

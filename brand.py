@@ -23,12 +23,12 @@ from lang import tr
 
 NAME, DOTTED = "ARGUS", "A.R.G.U.S."
 LONG = (("A.R.G.U.S.", "Automated Report Generator & Unified Scanner", "das ganze Werkzeug"),
-        ("MIDAS", "Mod Issue Detection & Analysis System", "die Großprüfung"),
-        ("SPOCK", "STNH Problem Observation & Checking Kit", "bester Beta-Tester 🖖"))
+        ("M.I.D.A.S.", "Mod Issue Detection & Analysis System", "die Großprüfung"),
+        ("S.P.O.C.K.", "STNH Problem Observation & Checking Kit", "bester Beta-Tester 🖖"))
 HERE = Path(__file__).resolve().parent
 FOLDER = HERE / "icons"
 ICONS = {"cross": "Fadenkreuz", "ring": "Ring"}
-FILES = {"cross": "argus-fadenkreuz", "ring": "argus-ring", "midas": "midas"}
+FILES = {"cross": "argus-fadenkreuz", "ring": "argus-ring", "midas": "midas", "spock": "spock"}      # S.P.O.C.K. hat kein Fenster und darum keine .ico
 SIZES = (16, 20, 24, 28, 32, 36, 40, 48, 56, 60, 64, 72, 80, 96, 128, 144, 192, 256)      # jede ist eigens gezeichnet, umgerechnet wird nichts
 APP_ID = "STNH.ARGUS"                            # unter Windows: eigener Platz in der Taskleiste statt des Zeichens von Python
 LINK = "ARGUS (STNH).lnk"
@@ -198,7 +198,7 @@ def about(parent, app) -> None:
     f = ttk.Frame(parent)
     f.pack(fill="x", pady=(4, 0))
     for n, (name, words, what) in enumerate(LONG):
-        img = small(app, chosen(app.cfg) if n == 0 else "midas", round(48 * app.scale)) if n < 2 else None
+        img = small(app, (chosen(app.cfg), "midas", "spock")[n], round(48 * app.scale))
         ttk.Label(f, **({"image": img} if img else {})).grid(row=2 * n, column=0, rowspan=2, padx=(0, 14), pady=(0, 12))
         ttk.Label(f, text=name, style="Head.TLabel").grid(row=2 * n, column=1, sticky="sw")
         ttk.Label(f, text=f"{words}  ·  {tr(what)}").grid(row=2 * n + 1, column=1, sticky="nw", pady=(0, 12))
