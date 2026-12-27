@@ -1,7 +1,7 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel)
-Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175)
+Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -185,3 +185,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Abgleichen:** Der Reiter steht mit Namen im Protokoll, dazu eine Zeile mit der Anzahl der Berichte, der neuen, der abweichenden und der nur hier vorhandenen.
 - **Fall holen:** Nummer, neu oder ergänzt, Namen der Felder, wie viele Anhänge geladen, nicht geladen und abgelehnt sind. Auch Dateinamen stehen nicht da: Sie stammen von anderen und können Namen enthalten.
 - **War schon alles da**, bleibt das Fenster offen und sagt „Alles war schon da, nichts geändert.“
+
+### G174 Vorschläge beim Reichsnamen (1.156.0)
+
+- Ab dem ersten Buchstaben, im Bugreport und beim Einsteiger. Reihenfolge: eigene Fälle, eigene Spielstände (je Kampagne der neueste), dann die Reiche der Mod. Ein Klick ins leere Feld zeigt die zuletzt benutzten.
+- **Reiche der Mod** stehen mit englischem Namen vorn, weil der Bericht englisch ist. Der deutsche steht daneben und wird mitgesucht: „Undinen“ findet „Undine“. In der installierten Mod sind es 103 Namen, das Lesen dauert einmal etwa eine halbe Sekunde im Hintergrund.
+- Alles bleibt auf dem PC, freier Text bleibt möglich.

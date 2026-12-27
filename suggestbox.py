@@ -1,7 +1,7 @@
 """
 Vorschläge beim Tippen, für jedes Eingabefeld zu haben.
 
-  Box(app, entry, find, pick)
+  Box(app, entry, find, pick)      least: ab so vielen Zeichen
     find(text)   läuft im Hintergrund und liefert Zeilen (Kennung, Spalte 1, Spalte 2, Spalte 3). Ein Text statt einer Liste ist eine Meldung
     pick(id)     eine Zeile wurde gewählt
     recent()     Zeilen für das leere Feld, im Hauptthread. forget() leert sie
@@ -21,7 +21,8 @@ CLEAR = "\0leeren"
 
 
 class Box:
-    def __init__(self, app, entry: ttk.Entry, find, pick, recent=lambda: [], forget=None):
+    def __init__(self, app, entry: ttk.Entry, find, pick, recent=lambda: [], forget=None, least: int = LEAST):
+        self.least = least
         self.app, self.entry, self.find, self.pick, self.recent, self.forget = app, entry, find, pick, recent, forget
         self.win: tk.Toplevel | None = None
         self.tree: ttk.Treeview | None = None
@@ -105,7 +106,7 @@ class Box:
         if not text:
             rows = self.recent()
             self.show(rows + [(CLEAR, tr("Liste leeren"), "", "")] if rows and self.forget else rows)
-        elif len(text) < LEAST:
+        elif len(text) < self.least:
             self.close()
         elif self._running:
             self._next = text                                # nur eine Suche auf einmal, die neueste folgt gleich

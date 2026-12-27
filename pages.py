@@ -35,6 +35,7 @@ import logs
 import osinfo
 import pullcase
 
+import realms
 import report as rp
 import scriptedit
 import stepkeys
@@ -155,6 +156,9 @@ class ReportPage(stepkeys.StepKeys):
                     w.bind("<<ComboboxSelected>>", lambda e, k=key: self._chosen(k))
                 else:
                     w = ttk.Entry(fr, textvariable=v, width=12)
+                if key == "empire":
+                    self.realms = realms.Names(app)
+                    self.realm_box = self.realms.attach(w, v)
                 self.entries[key] = w
                 w.pack(fill="x")
                 v.trace_add("write", lambda *_: self.preview())

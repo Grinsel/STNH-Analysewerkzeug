@@ -11190,5 +11190,17 @@
  "Alles war schon da, nichts geändert.": {
   "en": "Everything was already there, nothing changed.",
   "fi": "Kaikki oli jo siellä, mitään ei muutettu."
+ },
+ "aus deinen Fällen": {
+  "en": "from your cases",
+  "fi": "tapauksistasi"
+ },
+ "aus deinen Spielständen": {
+  "en": "from your save games",
+  "fi": "tallennuksistasi"
+ },
+ "aus der Mod": {
+  "en": "from the mod",
+  "fi": "modista"
  }
 }

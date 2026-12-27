@@ -118,7 +118,10 @@ class BeginnerPage(ttk.Frame):
         row.pack(fill="x")
         for key, text, w in (("empire", "Reich", 24), ("year", "Jahr", 8)):
             ttk.Label(row, text=text + ":").pack(side="left", padx=(0, 4))
-            ttk.Entry(row, textvariable=r.vars[key], width=w).pack(side="left", padx=(0, 14))
+            e = ttk.Entry(row, textvariable=r.vars[key], width=w)
+            e.pack(side="left", padx=(0, 14))
+            if key == "empire":
+                r.realms.attach(e, r.vars[key])
         ttk.Label(row, text="Karte:").pack(side="left", padx=(0, 4))
         ttk.Combobox(row, textvariable=r.vars["map"], values=r.MAPS, width=24).pack(side="left")
         row = ttk.Frame(p)

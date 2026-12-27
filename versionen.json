@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.156.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Beim Feld „Reich“ schlägt das Werkzeug Namen vor: aus deinen Fällen, deinen Spielständen und der Mod"
+  ],
+  "en": [
+   "The field “Empire” now suggests names: from your cases, your save games and the mod"
+  ],
+  "fi": [
+   "Kenttä ”Imperiumi” ehdottaa nimiä: tapauksistasi, tallennuksistasi ja modista"
+  ]
+ },
+ {
   "version": "1.155.3",
   "datum": "27.12.2026",
   "de": [
