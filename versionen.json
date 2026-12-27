@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.133.0",
+  "datum": "27.12.2026",
+  "de": [
+   "⚙ Einstellungen, „Aussehen“: Farbe und Form wählt man jetzt an kleinen Bildern, die zeigen, wie das Werkzeug danach aussieht",
+   "Neue Farbe „Hoher Kontrast“: Schwarz, Weiß und Gelb"
+  ],
+  "en": [
+   "⚙ Settings, “Appearance”: colour and shape are now chosen from small pictures that show how the tool will look",
+   "New colour “High contrast”: black, white and yellow"
+  ],
+  "fi": [
+   "⚙ Asetukset, ”Ulkoasu”: väri ja muoto valitaan nyt pienistä kuvista, jotka näyttävät, miltä työkalu sen jälkeen näyttää",
+   "Uusi väri ”Suuri kontrasti”: musta, valkoinen ja keltainen"
+  ]
+ },
+ {
   "version": "1.132.1",
   "datum": "27.12.2026",
   "de": [

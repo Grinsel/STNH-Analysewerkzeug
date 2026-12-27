@@ -15,6 +15,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import cases  # noqa: E402
 import gui  # noqa: E402
 import look  # noqa: E402
+import sample  # noqa: E402
 from appcase import AppCase  # noqa: E402
 from test_themes import contrast  # noqa: E402
 
@@ -57,6 +58,22 @@ class Painting(unittest.TestCase):
                 gui.CONFIG_FILE.write_text(json.dumps(saved), encoding="utf-8")
                 c = gui.load_config()
                 self.assertEqual((c["theme"], c["form"]), want)
+
+
+class Samples(unittest.TestCase):
+    def test_every_sample_shows_its_colours(self):
+        for scale in (.8, 1, 1.5, 2):
+            seen = set()
+            for theme, p in look.THEMES.items():
+                for form in look.FORMS:
+                    data = sample.draw(theme, form, scale)
+                    w, h, dots = pixels(data)
+                    self.assertEqual((w, h), (round(sample.WIDE * scale), round(sample.HIGH * scale)))
+                    used = {d for row in dots for d in row}
+                    self.assertTrue({bytes(look.rgb(p[k])) for k in ("bg", "field", "sel", "fg")} <= used, (theme, form, scale))
+                    self.assertEqual(bytes(look.rgb(look.CALL)) in used, form != look.CLASSIC)
+                    seen.add(data)
+            self.assertEqual(len(seen), len(look.THEMES) * len(look.FORMS))
 
 
 class InTheTool(AppCase):
@@ -131,11 +148,8 @@ class InTheTool(AppCase):
         app = self.app
         app.show_settings()
         win = app._settings
-        self.assertEqual((len(win.cmb.cget("values")), len(win.cmb_form.cget("values"))), (7, 3))
-        win.cmb_form.current(2)
-        win.cmb_form.event_generate("<<ComboboxSelected>>")
-        win.cmb.current(6)
-        win.cmb.event_generate("<<ComboboxSelected>>")
+        win.btn_looks["form", look.ROUND].invoke()
+        win.btn_looks["theme", "starnight"].invoke()
         app.update()
         self.assertEqual((app.cfg["form"], app.cfg["theme"]), (look.ROUND, "starnight"))
         self.assertEqual(json.loads(gui.CONFIG_FILE.read_text(encoding="utf-8"))["form"], look.ROUND)

@@ -14,6 +14,7 @@ import lang
 import locate
 import look
 import places
+import sample
 import tags
 from lang import tr
 from tips import tip
@@ -152,12 +153,20 @@ class Settings(tk.Toplevel):
 
     def _page_look(self, page):
         app = self.app
-        self.cmb = self._box(self.item(page, "Farbe"), 18, lambda i: app.set_theme(list(look.THEMES)[i]))
-        self.cmb_form = self._box(self.item(page, "Form"), 18, lambda i: app.set_theme(form=list(look.FORMS)[i]))
-        place = self.item(page, "Icon", "Gilt für Fenster, Taskleiste und Kopfzeile")
+        self.btn_looks: dict[tuple[str, str], ttk.Button] = {}
+        for key, title, names in (("theme", "Farbe", look.THEME_NAMES), ("form", "Form", look.FORMS)):
+            place = self.item(page, title, under=True)
+            for n, (value, name) in enumerate(names.items()):
+                b = self.btn_looks[key, value] = ttk.Button(place, text=name, compound="top", command=lambda k=key, v=value: self._look(k, v))
+                b.grid(row=n // 4, column=n % 4, padx=(0, 6), pady=(0, 6))
+        side = ttk.Frame(place)                              # neben der Form, sonst wird das Fenster bei 150 % zu hoch
+        side.grid(row=0, column=3, sticky="ne", padx=(int(24 * app.scale), 0))
+        ttk.Label(side, text="Icon").pack(anchor="w")
+        place = ttk.Frame(side)
+        place.pack()
         self.btn_icons: dict[str, ttk.Button] = {}
         for which, name in brand.ICONS.items():
-            img = brand.small(app, which, round(64 * app.scale))
+            img = brand.small(app, which, round(48 * app.scale))
             b = self.btn_icons[which] = ttk.Button(place, text=name, compound="top", command=lambda w=which: self._icon(w), **({"image": img} if img else {}))
             b.pack(side="left", padx=(6, 0))
         place = self.item(page, "Desktop", "Verknüpfung mit dem gewählten Icon. Sie startet dasselbe wie Starten.bat.")
@@ -212,6 +221,9 @@ class Settings(tk.Toplevel):
         app = self.app
         app.version_button(self.item(page, "Version", "Was in jeder Version dazugekommen ist")).pack()
         brand.about(page, app)
+
+    def _look(self, key: str, value: str):
+        self.app.set_theme(**{"name" if key == "theme" else "form": value})      # ruft auch relabel
 
     def _icon(self, which: str):
         self.app.set_icon(which)
@@ -276,13 +288,14 @@ class Settings(tk.Toplevel):
     def relabel(self):
         """Nach einem Wechsel von Sprache, Farbe oder Form."""
         self.picker.show()
-        for box, names, key in ((self.cmb, look.THEME_NAMES, "theme"), (self.cmb_form, look.FORMS, "form")):
-            box.configure(values=[tr(x) for x in names.values()])
-            box.current(list(names).index(self.app.cfg[key]))
+        cfg = self.app.cfg
+        for (key, value), b in self.btn_looks.items():       # Farben in der Form von jetzt, Formen in der Farbe von jetzt
+            img = sample.show(self.app, f"{key} {value}", *((value, cfg["form"]) if key == "theme" else (cfg["theme"], value)))
+            b.configure(image=img, style="Pick.TButton" if value == cfg[key] else "Choice.TButton")
         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
         self.cmb_archive.current(self.app.cfg.get("archive") == "show")
         for which, b in self.btn_icons.items():
-            b.configure(style="Accent.TButton" if which == brand.chosen(self.app.cfg) else "TButton")
+            b.configure(style="Pick.TButton" if which == brand.chosen(self.app.cfg) else "Choice.TButton")
         self.found = [ed for ed in EDITIONS if ed in self.app.editions()]
         self.cmb_edition.configure(values=[tr(EDITIONS[ed]) for ed in self.found])
         self.cmb_edition.set(tr(EDITIONS[self.app.edition]))

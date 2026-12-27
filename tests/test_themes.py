@@ -27,7 +27,7 @@ class Themes(unittest.TestCase):
     def test_all_text_is_readable(self):
         bad = []
         for name, p in look.THEMES.items():
-            need = 4 if name in ("light", "black") else 4.5         # die beiden alten Designs bleiben, wie sie waren
+            need = 7 if name == "contrast" else 4 if name in ("light", "black") else 4.5         # die beiden alten Designs bleiben, wie sie waren
             tints = [i[2 if name in look.DARK else 1] for i in gui.STATUS_INFO.values()]
             pairs = [("fg", p["fg"], [p[k] for k in ("bg", "field", "head", "button", "active", "hit")] + tints), ("selfg", p["selfg"], [p["sel"]])]
             pairs += [(k, p[k], [p["bg"], p["field"]]) for k in ("muted", "accent", "ok", "bad", "warn")]

@@ -9058,5 +9058,9 @@
  "Abgeschickt. Die Seite zeigt es in ein paar Minuten: {}": {
   "en": "Sent. The page will show it in a few minutes: {}",
   "fi": "Lähetetty. Sivu näyttää sen muutaman minuutin kuluttua: {}"
+ },
+ "Hoher Kontrast": {
+  "en": "High contrast",
+  "fi": "Suuri kontrasti"
  }
 }

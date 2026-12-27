@@ -213,6 +213,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G136 | Stellaris-Fassungen vergleichen, Teil 1: sichern und vergleichen | 1.130.0 |
 | G110 | Aus dem Werkzeug ins Berichte-Repo melden | 1.131.0 |
 | G137 | Leerraum am Zeilenanfang beim Melden, Wächter kennt auch Schreibstellen | 1.132.1 |
+| G138 | Farbe und Form mit Vorschaubildern wählen, Farbe „Hoher Kontrast“ | 1.133.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

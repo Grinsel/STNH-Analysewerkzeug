@@ -1,7 +1,7 @@
 # Vierundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Grinsels Claude arbeitet die Punkte der Reihe nach ab)
-Ergebnis: G137 in 1.132.1.
+Ergebnis: G137 in 1.132.1. G138 in 1.133.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -207,3 +207,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 
 **G137 (1.132.1), erledigt.** `calm` behandelt jetzt jeden Leerraum am Anfang jeder Zeile zuerst, auch geschützte Leerzeichen und Zeichen wie U+2028, die für die Seite eine neue Zeile beginnen. Mit 200.000 Zufallstexten geprüft: Zweimal angewendet kommt immer dasselbe heraus. Dabei gefunden und behoben: Ein einzelnes „`“ vor einem `@Namen` hob den Schutz auf.
 Der Wächter kennt 46 Stellen, die in eine Datei schreiben (`WRITES`), je mit einem Satz. Auch `open` mit einem Modus, der nicht als Text dasteht, zählt mit.
+
+**G138 (1.133.0), erledigt.** Die Probe ist übernommen (`sample.py`), dazu:
+
+- Ein Bild wird nur neu gemalt, wenn es anders aussehen soll. Es bleiben elf Bilder, auch nach dem zweiten Öffnen.
+- Tab und Leertaste gehen. Der Rahmen zeigt, wo man steht, auch bei „Klassisch“.
+- „Hoher Kontrast“: Aller Text erreicht mindestens 7 zu 1 (Test in `test_themes.py`), auch auf den Statusfarben der Tabellen. In der gelben Auswahl ist die Schrift schwarz, ebenso der Haken in Kästchen und die Auswahl in Klapplisten. Die waren vorher Weiß auf Gelb.
