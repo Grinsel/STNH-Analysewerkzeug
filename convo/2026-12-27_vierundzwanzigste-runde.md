@@ -1,7 +1,7 @@
 # Vierundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Grinsels Claude arbeitet die Punkte der Reihe nach ab)
-Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0. G148 in 1.136.0. G149 in 1.137.0. G143 in 1.138.0. G144 in 1.139.0. G145 in 1.140.0.
+Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0. G148 in 1.136.0. G149 in 1.137.0. G143 in 1.138.0. G144 in 1.139.0. G145 in 1.140.0. G146 in 1.141.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -269,3 +269,11 @@ Der Wächter kennt 46 Stellen, die in eine Datei schreiben (`WRITES`), je mit ei
 - **Einwände der Prüfung ohne KI** führen bei Gemini nicht von selbst zu einer zweiten, bezahlten Runde. Sie stehen am Ergebnis.
 - **Feste „claude“-Stellen:** Ich bin alle durchgegangen. Vorsortieren, Großprüfung, Zusammenfassung, Bilder, Rückfragen, Reihen und „Regeln messen“ kennen weiter nur lokal und Claude. In der Reihe von Entwürfen und bei „automatisch“ wird Gemini nie gefragt.
 - **Das Feld** zeigt einen gespeicherten Schlüssel nie an, auch nicht verdeckt. Im Bedienprotokoll steht nur, wie viele Zeichen eingegeben wurden.
+
+**G146 (1.141.0), erledigt.**
+
+- In der Liste der Modelle stehen die von Gemini als „Gemini: gemini-…“, nie von selbst angekreuzt. Unter diesem Namen stehen auch die Ergebnisse und Berichte, so lassen sie sich mit keinem lokalen Modell verwechseln.
+- Die Rückfrage vor dem Start und vor dem Fortsetzen kommt immer, auch wenn „Nicht mehr fragen“ gewählt ist, denn hier gehen viele Anfragen auf einmal hinaus.
+- Ist die Grenze erreicht, hält der Lauf sofort an und probiert nicht weiter. **Zu bedenken:** Google hat neben der Grenze am Tag auch eine je Minute. Mit einem kostenlosen Zugang kann ein Lauf darum mehrmals anhalten. Soll das Werkzeug bei der Grenze je Minute von selbst warten?
+- Angaben zur Grafikkarte und zum PC bleiben leer. Läuft Stellaris, stört das nur lokale Läufe.
+- „Regeln messen“ bleibt bei der lokalen KI.

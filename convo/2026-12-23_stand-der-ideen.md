@@ -223,6 +223,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G143 | „Antwort einfügen“ für ChatGPT und andere KIs im Browser | 1.138.0 |
 | G144 | Gemini anbinden, Teil 1: die Verbindung | 1.139.0 |
 | G145 | Gemini anbinden, Teil 2: die Oberfläche | 1.140.0 |
+| G146 | Benchmarks auch mit Gemini | 1.141.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

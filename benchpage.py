@@ -11,6 +11,7 @@ from tkinter import filedialog, messagebox, ttk
 import bench
 import benchcases as bc
 import benchreport as br
+import cloud
 import places
 import rulelab
 import report as rp
@@ -60,7 +61,7 @@ class Window(tk.Toplevel):
         self.minsize(int(900 * s), int(600 * s))
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
-        app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Prüft deine lokalen KIs mit Fällen, deren Lösung feststeht. Bewertet wird ohne KI, Claude wird nie gefragt. "
+        app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Prüft deine lokalen KIs mit Fällen, deren Lösung feststeht, auf Wunsch auch eine eingerichtete KI im Internet. Bewertet wird ohne KI, Claude wird nie gefragt. "
                                "Es gibt absichtlich keine Gesamtnote: Treffer, falsche Alarme und Zeit stehen nebeneinander.")).pack(fill="x")
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(8, 2))
@@ -202,7 +203,10 @@ class Window(tk.Toplevel):
             fits = bench.suits(name, can, app.cfg.get("vision_model", ""))
             note = "schreibt keine Texte oder ist für Bilder gedacht" if not fits else "kann nicht selbst in den Dateien nachsehen" if can and "tools" not in can else ""
             self.models.insert("", "end", iid=name, values=("☑" if fits else "☐", name, f"{num(i['bytes'] / 1e9)} GB", i["quant"], tr(note)))
-        if not got:
+        far = [(p, m) for p in cloud.PROVIDERS.values() if cloud.ready(p.id) for m in p.models]
+        for p, m in far:                                     # nie von selbst angekreuzt
+            self.models.insert("", "end", iid=f"{p.name}: {m.id}", values=("☐", f"{p.name}: {m.id}", "", "", tr("im Internet, mit deinem Schlüssel") + (f", {tr(m.note)}" if m.note else "")))
+        if not got and not far:
             self.var_state.set("Es ist kein lokales Modell da. Läuft Ollama?")
         self.estimate()
 
@@ -222,28 +226,50 @@ class Window(tk.Toplevel):
     def estimate(self):
         n, about = len(self.chosen_models()), [ABOUT[self.size]]
         about.append(f"Geschätzte Dauer je Modell mit qwen3.8:27b auf einer RTX 4090: {lasting(SECONDS[self.size])}. Gewählte Modelle: {n}.")
+        if any(bench.online(m) for m in self.chosen_models()):
+            about.append(f"Eine KI im Internet braucht dafür höchstens {bench.requests(self.draft(self.size))} Anfragen je Modell.")
         if self.size != bc.SMALL:
             about.append(SKEWED)
         self.var_about.set("\n".join(tr(x) for x in about))
 
     # ---------- Laufen lassen ----------
-    def _free(self) -> bool:
+    def draft(self, size: str, cases: "list[bc.Case] | None" = None) -> bench.Run:
+        """Wie ein neuer Lauf, aber nirgends gespeichert: zum Zählen vor dem Start."""
+        return bench.Run({"size": size, "cases": {c.id: c.mark for c in (bc.of_size(self.cases, size) if cases is None else cases)}, "tasks": {}})
+
+    def _agreed(self, runs: "list[tuple[str, bench.Run]]") -> bool:
+        """Vor Anfragen ins Internet: wie viele es höchstens werden. Gefragt wird jedes Mal, auch wenn die Rückfrage vor einer Analyse abgeschaltet ist."""
+        far = [(bench.online(name)[0], r) for name, r in runs if bench.online(name)]
+        if not far:
+            return True
+        lines = []
+        for p in dict.fromkeys(p for p, _ in far):
+            mine = [r for q, r in far if q is p]
+            n, cases = sum(bench.requests(r) for r in mine), sum(len(ids) for r in mine for _, _, ids in r.todo())
+            lines.append(f"An {p.name} gehen {cases} Fälle, dafür höchstens {n} Anfragen. Oft sind es weniger.")
+            lines.append(f"Ausschnitte der Mod gehen dabei an {p.company}, und es kann Geld kosten. Wie viele Anfragen dir am Tag frei stehen, zeigt {p.company} nur in deinem Konto. Ist die Grenze erreicht, hält der Lauf an und lässt sich später fortsetzen.")
+        return messagebox.askyesno("Benchmark im Internet", "\n\n".join(lines), default="no", parent=self)
+
+    def _free(self, local: bool = True) -> bool:
         if self.app._busy:
             return False
-        if bench.Engine.playing():
+        if local and bench.Engine.playing():
             self.var_state.set("Stellaris läuft. Der Benchmark startet nur ohne das Spiel.")
             return False
         return True
 
-    def _about(self, mod: str) -> dict:
+    def _about(self, mod: str, name: str = "") -> dict:
         import gui
         app = self.app
+        if bench.online(name):                               # gerechnet wird beim Anbieter, der eigene PC sagt nichts darüber
+            return {"tool": gui.VERSION, "mod": mod, "edition": app.edition, "ollama": "", "machine": {"gpu": [], "ram": "", "cpu": "", "system": ""},
+                    "options": {"num_ctx": cloud.ROOM, "temperature": None, "seed": None, "answers": "de", "local_tools": True}}
         return {"tool": gui.VERSION, "mod": mod, "edition": app.edition, "ollama": self.ollama, "machine": bench.machine(),
                 "options": {"num_ctx": int(app.cfg.get("ollama_num_ctx", 32768)), "temperature": bench.TEMPERATURE, "seed": 1, "answers": "de", "local_tools": bool(app.cfg.get("local_tools", True))}}
 
     def start(self, models: list[str] | None = None, size: str = ""):
         models, size = models or self.chosen_models(), size or self.size
-        if not models or not self._free():
+        if not models or not self._free(any(not bench.online(m) for m in models)):
             return
         cases = bc.of_size(self.cases, size)
         if size == bc.SMALL:
@@ -298,8 +324,10 @@ class Window(tk.Toplevel):
     def _begin(self, models: list[str], size: str, cases: list[bc.Case], mod: "bc.Mod | None"):
         there = [c for c in cases if bc.valid(c, mod)]
         gone = [c.id for c in cases if c not in there]
-        about, batch = self._about(mod.version if mod else ""), time.strftime("%Y%m%d-%H%M%S")
-        runs = [bench.Run.new(self.folder, m, self.infos.get(m, {}), size, there, gone, batch, question=bench.question(), **about) for m in models]      # alle gleich anlegen: Nach einem Absturz ist klar, was noch fehlt
+        if not self._agreed([(m, self.draft(size, there)) for m in models]):
+            return
+        batch = time.strftime("%Y%m%d-%H%M%S")
+        runs = [bench.Run.new(self.folder, m, self.infos.get(m, {}), size, there, gone, batch, question=bench.question(), **self._about(mod.version if mod else "", m)) for m in models]      # alle gleich anlegen: Nach einem Absturz ist klar, was noch fehlt
         self._launch(runs)
 
     def start_rules(self, model: str, own: dict[str, dict], draft: str, source: list[str], size: str) -> bool:
@@ -328,7 +356,7 @@ class Window(tk.Toplevel):
 
     def go_on(self):
         runs = [r for r in self.selected() if self.own(r) and not r.d["done"]]
-        if not runs or not self._free():
+        if not runs or not self._free(any(not bench.online(r.d["model"]["name"]) for r in runs)):
             return
         why = self.changes(runs)
         if why:
@@ -336,7 +364,8 @@ class Window(tk.Toplevel):
                                    + "\n\nEin gemischtes Ergebnis wäre nicht vergleichbar. Neu beginnen? Das Angefangene bleibt gespeichert.", default="no", parent=self):
                 self.start([r.d["model"]["name"] for r in runs], runs[0].d["size"])
             return
-        self._launch(runs)
+        if self._agreed([(r.d["model"]["name"], r) for r in runs]):
+            self._launch(runs)
 
     def changes(self, runs: list[bench.Run]) -> list[str]:
         """Was seit dem Anfang anders ist, sodass die Reste nicht mehr dazu passen."""
@@ -345,14 +374,15 @@ class Window(tk.Toplevel):
         now = self.app._paths()[0]
         for r in runs:
             d = r.d
-            info = self.infos.get(d["model"]["name"])
-            if info is None or info["digest"] != d["model"].get("digest", info["digest"]):
-                out.append(f"Modell {d['model']['name']}")
+            name = d["model"]["name"]
+            far, info = bench.online(name), self.infos.get(name)
+            if far and not cloud.ready(far[0].id) or not far and (info is None or info["digest"] != d["model"].get("digest", info["digest"])):
+                out.append(f"Modell {name}")
             if any(i not in self.cases or self.cases[i].mark != m for i, m in d["cases"].items()):
                 out.append("Fälle des Benchmarks")
             if d["size"] != bc.SMALL and rp.mod_hash(gui.read_beta_version(now)) != d["mod"]:
                 out.append("Mod-Version")
-            if d["options"] != self._about("")["options"]:
+            if d["options"] != self._about("", name)["options"]:
                 out.append("Einstellungen der lokalen KI")
         return list(dict.fromkeys(out))
 

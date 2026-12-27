@@ -1,5 +1,5 @@
 """
-Benchmarks: Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung (benchcases.py), Lauf, Bewertung ohne KI. Fenster: benchpage.py.
+Benchmarks: Wie gut arbeiten die lokalen KIs, und wie gut eine im Internet (cloud.py)? Fälle mit bekannter Lösung (benchcases.py), Lauf, Bewertung ohne KI. Fenster: benchpage.py.
 
   Run     ein Modell mit einer Größe. Steht in benchmarks/ergebnisse, gespeichert wird nach jeder Aufgabe
   Engine  arbeitet Läufe nacheinander ab, im Hintergrund. Hört sofort auf, sobald Stellaris startet
@@ -20,6 +20,8 @@ from pathlib import Path
 import benchcases as bc
 import bugsearch
 import civics
+import cloud
+import costs
 import hardware
 import localtools
 import osinfo
@@ -60,6 +62,20 @@ def models(url: str) -> dict[str, dict]:
         d = m.get("details") or {}
         out[m.get("name", "")] = {"digest": str(m.get("digest", ""))[:12], "bytes": int(m.get("size") or 0), "params": str(d.get("parameter_size", "")), "quant": str(d.get("quantization_level", ""))}
     return out
+
+
+# --------------------------------------------------------------------------
+# KI im Internet
+# --------------------------------------------------------------------------
+
+def online(name: str) -> tuple[cloud.Provider, cloud.Model] | None:
+    """Im Lauf heißt sie „Gemini: gemini-…“. So kann sie nie für ein lokales Modell gehalten werden, auch nicht in einem Bericht."""
+    return next(((p, m) for p in cloud.PROVIDERS.values() for m in p.models if name == f"{p.name}: {m.id}"), None)
+
+
+def requests(run: "Run") -> int:
+    """So viele Anfragen braucht der Rest höchstens. Bei einer Analyse zählt jeder Schritt beim Nachsehen."""
+    return sum(localtools.STEPS + 2 if ids[0][0] == "a" else 1 for _, _, ids in run.todo())
 
 
 # --------------------------------------------------------------------------
@@ -234,6 +250,8 @@ class Engine:
         self.halt = self.game = False                        # nach dieser Aufgabe anhalten? Läuft das Spiel?
         self.over = False
         self.token = None
+        self.empty: dict[str, str] = {}                      # Anbieter -> Meldung, dass seine Grenze erreicht ist
+        self.local = any(not online(r.d["model"]["name"]) for r in runs)      # braucht die Grafikkarte
         self.contexts: dict[str, str] = {}                   # Analyse -> Fundstellen, für alle Modelle dieselben
         self.small = bc.world([c for c in cases.values() if c.own])
         self.real = None
@@ -260,12 +278,12 @@ class Engine:
     def _watch(self) -> None:
         """Startet das Spiel, wird die laufende Anfrage sofort abgebrochen: Auf manchen Rechnern gab es dabei Bluescreens."""
         while not self.over:
-            if not self.game and self.playing():
+            if self.local and not self.game and self.playing():
                 self.game = True
             if self.game:
                 try:
                     if sock := self.app._sock:
-                        sock.shutdown(2)
+                        cloud.cut(sock)
                 except OSError:
                     pass
             time.sleep(self.WATCH)
@@ -278,11 +296,20 @@ class Engine:
                 if self.halt or self.stopped():
                     break
                 model = run.d["model"]["name"]
+                far = online(model)
+                if far and far[0].id in self.empty:
+                    continue
                 if before and before != model:
                     app._ollama_unload(before)
-                before = model
+                before = "" if far else model
                 try:
                     self._one(run, model)
+                except costs.UsedUp as exc:                  # was fertig ist, ist gespeichert, der Rest geht später
+                    if self.stopped():
+                        break
+                    self.empty[far[0].id if far else ""] = str(exc)
+                    run.d["stops"] += 1
+                    self._keep(run)
                 except Exception as exc:  # noqa: BLE001 – das nächste Modell kann trotzdem gehen
                     if self.stopped():
                         break
@@ -310,6 +337,7 @@ class Engine:
 
     def _end(self, failed: list[str], left: int) -> None:
         text = ("Stellaris wurde gestartet, die laufende Aufgabe ist abgebrochen. Sie wird beim Fortsetzen wiederholt." if self.game else
+                "\n".join([*self.empty.values(), "Alles Fertige ist gespeichert. Später den Lauf auswählen und „Fortsetzen“ klicken."] + ([f"Nicht alles ging: {'; '.join(failed)}"] if failed else [])) if self.empty else
                 "Nicht alles ging:\n" + "\n".join(failed) if failed else "Angehalten. Ein Klick auf „Fortsetzen“ macht an derselben Stelle weiter." if left else "Fertig.")
         if self.app._run is self.token:                      # sonst hat „Abbrechen“ schon aufgeräumt
             self.app._run = None
@@ -320,12 +348,13 @@ class Engine:
         app, options = self.app, run.d["options"]
         todo = run.todo()
         fixed = {"num_ctx": options["num_ctx"], "temperature": options["temperature"]}
-        self.say(f"{model}: wird geladen …")
-        t0 = time.time()
-        app._usage = {"in": 0, "out": 0, "cached": 0, "turns": 0}
-        app._ollama_turn([], model, None, None, self.stopped, fixed)       # ohne Nachricht lädt Ollama nur
-        run.d["load_s"] = round(time.time() - t0, 1)
-        run.save()
+        if not online(model):
+            self.say(f"{model}: wird geladen …")
+            t0 = time.time()
+            app._usage = {"in": 0, "out": 0, "cached": 0, "turns": 0}
+            app._ollama_turn([], model, None, None, self.stopped, fixed)       # ohne Nachricht lädt Ollama nur
+            run.d["load_s"] = round(time.time() - t0, 1)
+            run.save()
         spent = []
         for n, (tid, r, ids) in enumerate(todo, 1):
             if self.halt or self.stopped():
@@ -333,7 +362,7 @@ class Engine:
             left = max(1, round(sum(spent) / len(spent) * (len(todo) - n + 1) / 60)) if spent else 0
             rest = "" if not left else ", noch etwa 1 Minute" if left == 1 else f", noch etwa {left} Minuten"
             self.say(f"{model}: Aufgabe {n} von {len(todo)}{rest}. Gespeichert wird nach jeder.")
-            extra = fixed | {"seed": options["seed"] + r - 1}
+            extra = fixed | {"seed": (options["seed"] or 0) + r - 1}
             result = self._analyse(self.cases[ids[0]], model, extra, (run.d.get("rules") or {}).get("text")) if ids[0][0] == "a" else self._entries([self.cases[i] for i in ids], model, extra)
             if self.stopped():
                 return
@@ -347,7 +376,8 @@ class Engine:
         app._usage = {"in": 0, "out": 0, "cached": 0, "turns": 0}
         t0 = time.time()
         try:
-            answer = app._run_ollama(prompt, model, self.stopped, reader, enough, extra)
+            far = online(model)
+            answer = app._run_cloud(far[0], far[1].id, prompt, self.stopped, reader, enough) if far else app._run_ollama(prompt, model, self.stopped, reader, enough, extra)
         except RuntimeError as exc:
             if type(exc).__name__ != "NoAnswer":             # nur das eine ist ein Ergebnis, alles andere eine Störung
                 raise
@@ -376,7 +406,7 @@ class Engine:
             app._ensure_index(mod, game)
             self.contexts[c.id] = app.look_up(app.plain_ask(desc), game)[0][2]
         can = app._abilities.get(model, set())
-        look = bool(app.cfg.get("local_tools", True)) and "tools" in can
+        look = bool(online(model)) or bool(app.cfg.get("local_tools", True)) and "tools" in can
         reader = localtools.Reader({"mod": mod, "stellaris": game}, self.stopped) if look else None
         prompt = bugsearch.build_bug_prompt(desc, self.contexts[c.id], with_tools=False, look=look, rules=rules)
         extra = extra | {"num_predict": 2 * localtools.ANSWER + (localtools.THINKING if "thinking" in can else 0)}

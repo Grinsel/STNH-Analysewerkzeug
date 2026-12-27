@@ -6835,10 +6835,6 @@
   "en": "How well do the local AIs work? Cases with a known answer",
   "fi": "Kuinka hyvin paikalliset tekoälyt toimivat? Tapauksia, joiden ratkaisu tunnetaan"
  },
- "Prüft deine lokalen KIs mit Fällen, deren Lösung feststeht. Bewertet wird ohne KI, Claude wird nie gefragt. Es gibt absichtlich keine Gesamtnote: Treffer, falsche Alarme und Zeit stehen nebeneinander.": {
-  "en": "Tests your local AIs with cases whose answer is known. Scoring uses no AI, and Claude is never asked. There is deliberately no overall grade: hits, false alarms and time are shown side by side.",
-  "fi": "Testaa paikalliset tekoälysi tapauksilla, joiden ratkaisu tunnetaan. Arviointi tehdään ilman tekoälyä, eikä Claudelta kysytä koskaan. Kokonaisarvosanaa ei tarkoituksella anneta: osumat, väärät hälytykset ja aika näkyvät rinnakkain."
- },
  "▶ Start": {
   "en": "▶ Start",
   "fi": "▶ Aloita"
@@ -9770,5 +9766,37 @@
  "An {} gehen dieselben Angaben. Lesen darf es auch Mod, Stellaris und Fallordner.": {
   "en": "The same information goes to {}. It may also read the mod, Stellaris and the case folder.",
   "fi": "Samat tiedot menevät: {}. Se saa lukea myös modia, Stellarista ja tapauksen kansiota."
+ },
+ "im Internet, mit deinem Schlüssel": {
+  "en": "on the internet, with your key",
+  "fi": "internetissä, omalla avaimellasi"
+ },
+ "Eine KI im Internet braucht dafür höchstens {} Anfragen je Modell.": {
+  "en": "An AI on the internet needs at most {} requests per model for this.",
+  "fi": "Internetissä oleva tekoäly tarvitsee tähän enintään {} pyyntöä mallia kohti."
+ },
+ "An {} gehen {} Fälle, dafür höchstens {} Anfragen. Oft sind es weniger.": {
+  "en": "{1} cases go to {0}, with at most {2} requests. Often it is fewer.",
+  "fi": "{0}: {1} tapausta, enintään {2} pyyntöä. Usein niitä on vähemmän."
+ },
+ "Ausschnitte der Mod gehen dabei an {}, und es kann Geld kosten. Wie viele Anfragen dir am Tag frei stehen, zeigt {} nur in deinem Konto. Ist die Grenze erreicht, hält der Lauf an und lässt sich später fortsetzen.": {
+  "en": "Excerpts of the mod go to {}, and it can cost money. How many requests you have per day is only shown by {} in your account. If the limit is reached, the run stops and can be continued later.",
+  "fi": "Osia modista lähetetään: {}, ja se voi maksaa. Päivittäisten pyyntöjen määrän näyttää vain {} tililläsi. Jos raja tulee vastaan, ajo pysähtyy ja sitä voi jatkaa myöhemmin."
+ },
+ "Benchmark im Internet": {
+  "en": "Benchmark on the internet",
+  "fi": "Vertailu internetissä"
+ },
+ "Alles Fertige ist gespeichert. Später den Lauf auswählen und „Fortsetzen“ klicken.": {
+  "en": "Everything finished is saved. Later, select the run and click “Continue”.",
+  "fi": "Kaikki valmis on tallennettu. Valitse ajo myöhemmin ja napsauta ”Jatka”."
+ },
+ "Nicht alles ging: {}": {
+  "en": "Not everything worked: {}",
+  "fi": "Kaikki ei onnistunut: {}"
+ },
+ "Prüft deine lokalen KIs mit Fällen, deren Lösung feststeht, auf Wunsch auch eine eingerichtete KI im Internet. Bewertet wird ohne KI, Claude wird nie gefragt. Es gibt absichtlich keine Gesamtnote: Treffer, falsche Alarme und Zeit stehen nebeneinander.": {
+  "en": "Checks your local AIs with cases whose solution is known, and if you like also an AI on the internet that you have set up. Scoring works without AI, Claude is never asked. There is deliberately no overall grade: hits, false alarms and time stand side by side.",
+  "fi": "Tarkistaa paikalliset tekoälysi tapauksilla, joiden ratkaisu tunnetaan, ja halutessasi myös käyttöön ottamasi internetissä olevan tekoälyn. Pisteytys toimii ilman tekoälyä, Claudelta ei koskaan kysytä. Kokonaisarvosanaa ei tarkoituksella ole: osumat, väärät hälytykset ja aika ovat rinnakkain."
  }
 }

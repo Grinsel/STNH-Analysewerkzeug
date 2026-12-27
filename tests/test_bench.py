@@ -16,7 +16,10 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import bench  # noqa: E402
 import benchcases as bc  # noqa: E402
 import benchpage  # noqa: E402
+import benchreport  # noqa: E402
 import civics  # noqa: E402
+import cloud  # noqa: E402
+import costs  # noqa: E402
 import gui  # noqa: E402
 import scanner  # noqa: E402
 import sweep  # noqa: E402
@@ -410,6 +413,77 @@ class InTheTool(AppCase):
             (folder / f"{n}.json").write_text(bad, encoding="utf-8")
         self.win.fill()
         self.assertEqual(self.win.runs, {})
+
+
+class FarAway(InTheTool):
+    """Dieselben Fälle mit einer KI im Internet, hier nachgestellt."""
+    GEMINI = f"Gemini: {cloud.PROVIDERS['gemini'].models[0].id}"
+
+    def setUp(self):
+        self.sent, self.reply = [], lambda prompt: solved(prompt)
+        with mock.patch.object(cloud, "ready", lambda e: e == "gemini"):
+            super().setUp()
+        p = mock.patch.object(cloud, "ready", lambda e: e == "gemini")
+        p.start()
+        self.addCleanup(p.stop)
+        p = mock.patch.object(self.app, "_run_cloud", self.far)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def far(self, p, model, prompt, stopped, reader=None, enough=None):
+        self.sent.append((p.id, model))
+        got = self.reply(prompt)
+        if isinstance(got, Exception):
+            raise got
+        self.app._usage |= {"in": 10, "out": 5, "turns": 1}
+        return got
+
+    def only_gemini(self):
+        self.assertNotIn(self.GEMINI, self.win.chosen_models())                               # nie von selbst dabei
+        for i in self.win.models.get_children():
+            self.win.models.set(i, "use", "☑" if i == self.GEMINI else "☐")
+        self.win.estimate()
+
+    def test_asked_first_and_kept_apart(self):
+        win = self.win
+        self.only_gemini()
+        plan = win.draft(bc.SMALL)
+        self.assertIn(f"höchstens {bench.requests(plan)} Anfragen", win.var_about.get())
+        self.playing = True                                                                   # stört hier nicht, die Grafikkarte bleibt frei
+        win.start()                                                                           # die Rückfrage im Test sagt Nein
+        self.assertEqual((self.stored(), self.sent), ([], []))
+        self.assertIn(f"höchstens {bench.requests(plan)} Anfragen", str(self.dialogs[-1]))
+        with mock.patch("benchpage.messagebox.askyesno", return_value=True):
+            win.start()
+            self.wait()
+        run, = self.stored()
+        self.assertEqual((run.d["done"], run.d["model"]["name"], run.d["machine"]["gpu"], run.d["gpu"], run.d["load_s"]), (True, self.GEMINI, [], None, None))
+        self.assertEqual((len(self.sent), self.loaded), (len(run.plan()), []))
+        self.assertEqual(bench.summary(run)["alarms"], 0)
+        self.assertIn(self.GEMINI, benchreport.readable(benchreport.build(run)))
+
+    def test_limit_reached_goes_on_later(self):
+        win, n = self.win, []
+        self.only_gemini()
+        self.reply = lambda prompt: n.append(1) or (solved(prompt) if len(n) < 3 else costs.UsedUp("Die Grenze bei Gemini ist erreicht."))
+        with mock.patch("benchpage.messagebox.askyesno", return_value=True) as asked:
+            win.start()
+            self.wait()
+            run, = self.stored()
+            self.assertEqual((len(run.d["tasks"]), run.d["done"], len(n)), (2, False, 3))      # angehalten, nicht weiter probiert
+            self.assertIn("Grenze bei Gemini", win.var_state.get())
+            self.reply = lambda prompt: solved(prompt)
+            win.tree.selection_set(run.d["id"])
+            win.go_on()
+            self.wait()
+            self.assertEqual(asked.call_count, 2)
+            self.assertIn(f"höchstens {len(run.plan()) - 2} Anfragen", asked.call_args.args[1])
+        run, = self.stored()
+        self.assertTrue(run.d["done"])
+
+
+for _name in [n for n in dir(InTheTool) if n.startswith("test_")]:
+    setattr(FarAway, _name, None)                                                             # nur der Aufbau wird geerbt, nicht die Tests
 
 
 class TheWire(AppCase):

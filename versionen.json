@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.141.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Benchmarks: Eine eingerichtete KI im Internet (Gemini) kann dieselben Fälle lösen. Vor dem Start steht dabei, wie viele Fälle und höchstens wie viele Anfragen es werden",
+   "Ist die Grenze beim Anbieter erreicht, hält der Lauf an. „Fortsetzen“ macht später dort weiter, Fertiges bleibt"
+  ],
+  "en": [
+   "Benchmarks: an AI on the internet that you have set up (Gemini) can solve the same cases. Before the start it shows how many cases and at most how many requests there will be",
+   "If the provider’s limit is reached, the run stops. “Continue” goes on from there later, finished work is kept"
+  ],
+  "fi": [
+   "Vertailut: käyttöön otettu internetissä oleva tekoäly (Gemini) voi ratkaista samat tapaukset. Ennen aloitusta näytetään tapausten ja pyyntöjen enimmäismäärä",
+   "Jos palveluntarjoajan raja tulee vastaan, ajo pysähtyy. ”Jatka” jatkaa siitä myöhemmin, valmis säilyy"
+  ]
+ },
+ {
   "version": "1.140.0",
   "datum": "27.12.2026",
   "de": [
