@@ -104,7 +104,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.145.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.146.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -3863,6 +3863,8 @@ class App(tk.Tk):
     def look_for_cases(self) -> bool:
         """Nur wenn „Meldungen“ offen ist und sich im Ordner etwas geändert hat. Der offene Fall wird dabei nie neu geladen."""
         self._front_job = None
+        if self.mode != "anfaenger" and self.main.select() == str(self.page_test):
+            self.testmod_page.look_again()
         if self.mode == "anfaenger" or self.locked or self.batch or self.main.select() != str(self.page_cases) or self.known.stamp() == self._cases_stamp:
             return False
         tree = self.cases_page.tree

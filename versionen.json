@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.146.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Testmod: Fünf nummerierte Schritte führen von der Datei bis in den Bugreport, der nächste ist hervorgehoben. Dateien und Texte haben eigene Unterreiter, Leeres nimmt keinen Platz mehr weg",
+   "Die Knöpfe sagen, was sie tun: „✎ Kopie anlegen und bearbeiten“, „✎ Bearbeiten“, „Andere Datei …“",
+   "„✓ funktioniert“ ist gesperrt, solange in der Kopie nichts geändert ist. Hat ein Update das Original geändert, steht das oben in Rot"
+  ],
+  "en": [
+   "Test mod: five numbered steps lead from the file to the bug report, the next one is highlighted. Files and texts have their own tabs, empty areas no longer take up space",
+   "The buttons say what they do: “✎ Create copy and edit”, “✎ Edit”, “Other file …”",
+   "“✓ works” is locked as long as nothing has been changed in the copy. If an update changed the original, this is shown at the top in red"
+  ],
+  "fi": [
+   "Testimod: viisi numeroitua vaihetta johtaa tiedostosta virheraporttiin, seuraava on korostettu. Tiedostoilla ja teksteillä on omat välilehdet, tyhjät alueet eivät enää vie tilaa",
+   "Painikkeet kertovat, mitä ne tekevät: ”✎ Luo kopio ja muokkaa”, ”✎ Muokkaa”, ”Muu tiedosto …”",
+   "”✓ toimii” on lukittu, kunnes kopiossa on muutettu jotakin. Jos päivitys muutti alkuperäistä, siitä kerrotaan ylhäällä punaisella"
+  ]
+ },
+ {
   "version": "1.145.1",
   "datum": "27.12.2026",
   "de": [

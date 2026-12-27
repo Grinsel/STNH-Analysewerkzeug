@@ -1339,14 +1339,6 @@
   "en": "Set up test mod",
   "fi": "Ota testimodi käyttöön"
  },
- "Ablauf: Vorschläge der Analyse übernehmen oder selbst ändern → im Spiel testen (Playlist „STNH Test“: New Horizons Beta Testing, darunter STNH Testfixes) → Ergebnis markieren (✓ / ✗) → „→ Bugreport“. Die STNH-Beta bleibt unverändert.": {
-  "en": "How to: accept the suggestions of the analysis or edit yourself → test in the game (playlist ‘STNH Test’: New Horizons Beta Testing, below it STNH Testfixes) → mark the result (✓ / ✗) → ‘→ Bug report’. The STNH beta itself is not changed.",
-  "fi": "Näin: hyväksy analyysin ehdotukset tai muokkaa itse → testaa pelissä (soittolista ”STNH Test”: New Horizons Beta Testing, sen alla STNH Testfixes) → merkitse tulos (✓ / ✗) → ”→ Vikaraportti”. STNH-beta pysyy muuttumattomana."
- },
- "Vorschläge der KI-Analyse (aktueller Fall)": {
-  "en": "Suggestions from the AI analysis (current case)",
-  "fi": "Tekoälyanalyysin ehdotukset (nykyinen tapaus)"
- },
  "In die Felder laden": {
   "en": "Load into the fields",
   "fi": "Lataa kenttiin"
@@ -1354,10 +1346,6 @@
  "Markierte als Textkorrektur speichern": {
   "en": "Save selected as text fix",
   "fi": "Tallenna valitut tekstikorjauksina"
- },
- "Geänderte Dateien": {
-  "en": "Changed files",
-  "fi": "Muutetut tiedostot"
  },
  "Aus dem Fall:": {
   "en": "From the case:",
@@ -1367,10 +1355,6 @@
   "en": "Take over",
   "fi": "Ota käyttöön"
  },
- "Andere …": {
-  "en": "Other …",
-  "fi": "Muu …"
- },
  "Öffnen": {
   "en": "Open",
   "fi": "Avaa"
@@ -1379,10 +1363,6 @@
   "en": "Remove",
   "fi": "Poista"
  },
- "Textkorrektur (ersetzt einzelne Schlüssel)": {
-  "en": "Text fix (replaces individual keys)",
-  "fi": "Tekstikorjaus (korvaa yksittäisiä avaimia)"
- },
  "Original aus STNH laden": {
   "en": "Load original from STNH",
   "fi": "Lataa alkuperäinen STNH:sta"
@@ -1390,10 +1370,6 @@
  "Textkorrektur speichern": {
   "en": "Save text fix",
   "fi": "Tallenna tekstikorjaus"
- },
- "Ergebnis im Spiel (für markierte Dateien und Texte)": {
-  "en": "Result in the game (for selected files and texts)",
-  "fi": "Tulos pelissä (valituille tiedostoille ja teksteille)"
  },
  "✓ funktioniert": {
   "en": "✓ works",
@@ -1487,10 +1463,6 @@
   "en": "⚠ No script uses this key yet – it would not appear in the game.",
   "fi": "⚠ Mikään skripti ei vielä käytä tätä avainta – se ei näkyisi pelissä."
  },
- "Erst die Event-Datei in der Testmod ändern (Öffnen), dann den Text anlegen.": {
-  "en": "First edit the event file in the test mod (Open), then create the text.",
-  "fi": "Muokkaa ensin eventtitiedostoa testimodissa (Avaa) ja luo sitten teksti."
- },
  "Ähnliche vorhandene Schlüssel (Tippfehler?):": {
   "en": "Similar existing keys (typo?):",
   "fi": "Samankaltaisia avaimia (kirjoitusvirhe?):"
@@ -1542,10 +1514,6 @@
  "(noch keine Änderung gegenüber dem Original)": {
   "en": "(no change from the original yet)",
   "fi": "(ei vielä muutoksia alkuperäiseen)"
- },
- "Welche Änderung hast du getestet? Bitte anklicken:\n\n• eine Datei in „Geänderte Dateien“ oder\n• eine Textkorrektur in der Liste unter „Original aus STNH laden“\n(Strg/Umschalt für mehrere) – dann noch einmal ✓ oder ✗.": {
-  "en": "Which change did you test? Please click:\n\n• a file in ‘Changed files’ or\n• a text fix in the list below ‘Load original from STNH’\n(Ctrl/Shift for several) – then ✓ or ✗ again.",
-  "fi": "Minkä muutoksen testasit? Napsauta:\n\n• tiedostoa kohdassa ”Muutetut tiedostot” tai\n• tekstikorjausta luettelossa ”Lataa alkuperäinen STNH:sta” -painikkeen alla\n(Ctrl/Vaihto useammalle) – sitten uudelleen ✓ tai ✗."
  },
  "In diesem Fall gibt es noch keine Änderungen in der Testmod.": {
   "en": "This case has no changes in the test mod yet.",
@@ -3510,10 +3478,6 @@
  "Der offene Fall behält seine Mod-Version. Für die neue Fassung bitte einen neuen Fall beginnen.": {
   "en": "The open case keeps its mod version. Please start a new case for the other version.",
   "fi": "Avoin tapaus säilyttää modiversionsa. Aloita uusi tapaus toista versiota varten."
- },
- "Ablauf: Vorschläge der Analyse übernehmen oder selbst ändern → im Spiel testen (Playlist „STNH Test“: Star Trek: New Horizons, darunter STNH Testfixes public) → Ergebnis markieren (✓ / ✗) → „→ Bugreport“. Die öffentliche Fassung bleibt unverändert.": {
-  "en": "How to: accept the suggestions of the analysis or edit yourself → test in the game (playlist ‘STNH Test’: Star Trek: New Horizons, below it STNH Testfixes public) → mark the result (✓ / ✗) → ‘→ Bug report’. The public version itself is not changed.",
-  "fi": "Näin: hyväksy analyysin ehdotukset tai muokkaa itse → testaa pelissä (soittolista ”STNH Test”: Star Trek: New Horizons, sen alla STNH Testfixes public) → merkitse tulos (✓ / ✗) → ”→ Vikaraportti”. Julkinen versio pysyy muuttumattomana."
  },
  "Angelegt:\n{}\n{}\n\nJetzt im Paradox-Launcher eine Playlist „STNH Test“ anlegen:\n1. Star Trek: New Horizons\n2. STNH Testfixes public (lokal)": {
   "en": "Created:\n{}\n{}\n\nNow create a playlist ‘STNH Test’ in the Paradox Launcher:\n1. Star Trek: New Horizons\n2. STNH Testfixes public (lokal)",
@@ -10254,5 +10218,93 @@
  "Grenze je Minute erreicht. Weiter in {} s. Alles Fertige ist gespeichert.": {
   "en": "Limit per minute reached. Continuing in {} s. Everything finished is saved.",
   "fi": "Minuuttiraja saavutettu. Jatkuu {} s kuluttua. Kaikki valmis on tallennettu."
+ },
+ "1. Datei oder Text holen": {
+  "en": "1. Get a file or text",
+  "fi": "1. Hae tiedosto tai teksti"
+ },
+ "2. Ändern": {
+  "en": "2. Change it",
+  "fi": "2. Muuta"
+ },
+ "3. Im Spiel testen": {
+  "en": "3. Test in the game",
+  "fi": "3. Testaa pelissä"
+ },
+ "4. Ergebnis eintragen": {
+  "en": "4. Enter the result",
+  "fi": "4. Kirjaa tulos"
+ },
+ "5. In den Bugreport": {
+  "en": "5. Into the bug report",
+  "fi": "5. Virheraporttiin"
+ },
+ "Skriptdateien": {
+  "en": "Script files",
+  "fi": "Skriptitiedostot"
+ },
+ "✎ Kopie anlegen und bearbeiten": {
+  "en": "✎ Create copy and edit",
+  "fi": "✎ Luo kopio ja muokkaa"
+ },
+ "Andere Datei …": {
+  "en": "Other file …",
+  "fi": "Muu tiedosto …"
+ },
+ "✎ Bearbeiten": {
+  "en": "✎ Edit",
+  "fi": "✎ Muokkaa"
+ },
+ "Datei herausnehmen": {
+  "en": "Take file out",
+  "fi": "Poista tiedosto"
+ },
+ "Text herausnehmen": {
+  "en": "Take text out",
+  "fi": "Poista teksti"
+ },
+ "Noch keine Datei in der Testmod. Hol zuerst eine Kopie, die Beta selbst bleibt unverändert.": {
+  "en": "No file in the test mod yet. Get a copy first, the beta itself stays unchanged.",
+  "fi": "Testimodissa ei ole vielä tiedostoa. Hae ensin kopio, itse beta pysyy muuttumattomana."
+ },
+ "Noch keine Textkorrektur in der Testmod.": {
+  "en": "No text correction in the test mod yet.",
+  "fi": "Testimodissa ei ole vielä tekstikorjausta."
+ },
+ "Stellaris beenden, im Launcher die Playlist „STNH Test“ wählen und das Spiel neu starten. Ein laufendes Spiel merkt von der Änderung nichts.": {
+  "en": "Quit Stellaris, choose the playset “STNH Test” in the launcher and start the game again. A running game does not notice the change.",
+  "fi": "Sulje Stellaris, valitse käynnistimessä soittolista ”STNH Test” ja käynnistä peli uudelleen. Käynnissä oleva peli ei huomaa muutosta."
+ },
+ "⚠ Veraltet: {}. Das Original hat sich mit einem Update geändert, die Testmod ersetzt es noch durch deine ältere Kopie. Bitte herausnehmen, neu holen und deine Änderung noch einmal eintragen.": {
+  "en": "⚠ Outdated: {}. The original changed with an update, the test mod still replaces it with your older copy. Please take it out, get it again and enter your change once more.",
+  "fi": "⚠ Vanhentunut: {}. Alkuperäinen muuttui päivityksessä, testimod korvaa sen yhä vanhemmalla kopiollasi. Poista se, hae uudelleen ja tee muutoksesi vielä kerran."
+ },
+ "In der Kopie ist noch nichts geändert. Ein Test damit sagt nichts über deine Lösung.": {
+  "en": "Nothing has been changed in the copy yet. A test with it says nothing about your fix.",
+  "fi": "Kopiossa ei ole vielä muutettu mitään. Testi sillä ei kerro korjauksestasi mitään."
+ },
+ "Gilt für die markierten Dateien und Texte.": {
+  "en": "Applies to the selected files and texts.",
+  "fi": "Koskee valittuja tiedostoja ja tekstejä."
+ },
+ "Noch unverändert und darum nicht als getestet eingetragen: {}": {
+  "en": "Still unchanged and therefore not entered as tested: {}",
+  "fi": "Vielä muuttamatta, joten ei kirjattu testatuksi: {}"
+ },
+ "Playlist „STNH Test“ im Launcher: Star Trek: New Horizons, darunter STNH Testfixes public. Die öffentliche Fassung bleibt unverändert.": {
+  "en": "Playset “STNH Test” in the launcher: Star Trek: New Horizons, below it STNH Testfixes public. The public version stays unchanged.",
+  "fi": "Soittolista ”STNH Test” käynnistimessä: Star Trek: New Horizons, sen alla STNH Testfixes public. Julkinen versio pysyy muuttumattomana."
+ },
+ "Playlist „STNH Test“ im Launcher: New Horizons Beta Testing, darunter STNH Testfixes. Die STNH-Beta bleibt unverändert.": {
+  "en": "Playset “STNH Test” in the launcher: New Horizons Beta Testing, below it STNH Testfixes. The STNH beta stays unchanged.",
+  "fi": "Soittolista ”STNH Test” käynnistimessä: New Horizons Beta Testing, sen alla STNH Testfixes. STNH-beta pysyy muuttumattomana."
+ },
+ "Erst die Event-Datei in der Testmod ändern, dann den Text anlegen.": {
+  "en": "First change the event file in the test mod, then create the text.",
+  "fi": "Muuta ensin tapahtumatiedosto testimodissa, luo sitten teksti."
+ },
+ "Welche Änderung hast du getestet? Bitte anklicken:\n\n• eine Datei unter „Skriptdateien“ oder\n• eine Textkorrektur in der Liste unter „Texte“\n(Strg/Umschalt für mehrere) – dann noch einmal ✓ oder ✗.": {
+  "en": "Which change did you test? Please click:\n\n• a file under “Script files” or\n• a text correction in the list under “Texts”\n(Ctrl/Shift for several) – then ✓ or ✗ again.",
+  "fi": "Minkä muutoksen testasit? Napsauta:\n\n• tiedostoa kohdassa ”Skriptitiedostot” tai\n• tekstikorjausta luettelossa kohdassa ”Tekstit”\n(Ctrl/Vaihto useammalle) – sitten uudelleen ✓ tai ✗."
  }
 }

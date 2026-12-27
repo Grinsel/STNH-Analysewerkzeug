@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -344,3 +344,13 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Eine einzelne Analyse wiederholt weiter nichts von selbst.
 
 **Nicht geprüft:** eine echte Meldung von Google. Erkannt wird die Form, die Google für seine Fehler beschreibt (`retryDelay`, `quotaId`), dazu `Retry-After` und der Satz „retry in … s“.
+
+### G157 Testmod, verständlicher Ablauf (1.146.0)
+
+- Fünf Schritte, der nächste ist hervorgehoben. Ob du schon getestet hast, erkennt das Werkzeug daran, dass Stellaris seit der letzten Änderung ein neues `error.log` angelegt hat.
+- Unterreiter „Skriptdateien“ und „Texte“, vorn steht der, zu dem der Fall etwas hat. Wählst du selbst einen, bleibt er. Leere Listen sind eine Zeile mit dem Grund.
+- Knöpfe umbenannt wie gewünscht, „Herausnehmen“ heißt jetzt „Datei herausnehmen“ und „Text herausnehmen“.
+- „✓ funktioniert“ ist bei ungeänderten Kopien gesperrt, mit Grund. „✗ funktioniert nicht“ geht weiter.
+- „Veraltet“ steht oben in Rot, mit Dateinamen und was zu tun ist.
+- „Lösung laut KI-Analyse“ zeigt fett und Code richtig an.
+- Speicherst du im Editor und kommst zurück, sieht der Reiter das von selbst.

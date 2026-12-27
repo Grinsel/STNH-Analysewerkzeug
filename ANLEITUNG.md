@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.145.1 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.146.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -209,18 +209,17 @@ Lösungsvorschläge und ihre eigene Gegenprüfung sind **nicht verlässlich**. V
 Einmalig: **Testmod einrichten** und im Paradox-Launcher eine Playlist „STNH Test“ anlegen:
 1. New Horizons Beta Testing, 2. STNH Testfixes (lokal) – **Testfixes unten**, unten überschreibt oben.
 
-- **Vorschläge der KI-Analyse** – Textänderungen der Analyse. Markieren → **Markierte als Textkorrektur speichern**
-  oder **In die Felder laden** zum Nachbessern. ⚠ vor einem Vorschlag: er benutzt ein `event_target`, das nie
-  gespeichert wird – der Text bliebe leer.
-- **Lösung laut KI-Analyse** (rechts) – nur zum Lesen. Skriptänderungen trägst du selbst in die Kopie ein.
-- **Geänderte Dateien** – **Aus dem Fall** wählt Dateien, die Suche und Analyse genannt haben → **Übernehmen**
-  legt eine Kopie an und öffnet sie. **Unterschied zum Original** zeigt deine Änderung, wenn die Datei angeklickt ist.
-- **Textkorrektur** – Schlüssel wählen oder eintippen. **Original aus STNH laden** holt immer den Beta-Text.
-  Ein Klick in die Liste darunter holt deine gespeicherte Korrektur. Ein neuer Schlüssel wird nur nach Rückfrage
-  angelegt; die Rückfrage zeigt, welches Skript ihn benutzt.
-- **Ergebnis im Spiel** – nach dem Test Datei oder Textkorrektur anklicken → **✓ funktioniert** /
-  **✗ funktioniert nicht** (mit kurzer Notiz, was das Spiel zeigte). Fehlversuche bleiben gespeichert, auch wenn
-  du die Korrektur danach **Herausnimmst**.
+Der Reiter führt in fünf Schritten, der nächste ist hervorgehoben:
+
+1. **Datei oder Text holen.** Links gibt es zwei Unterreiter, vorn steht der, zu dem der Fall etwas hat.
+   - **Skriptdateien:** **Aus dem Fall** nennt Dateien aus Suche und Analyse. **✎ Kopie anlegen und bearbeiten** legt eine Kopie an und öffnet sie. **Andere Datei …** holt jede andere aus der Mod.
+   - **Texte:** oben die Textänderungen der Analyse. Markieren → **Markierte als Textkorrektur speichern** oder **In die Felder laden** zum Nachbessern. ⚠ vor einem Vorschlag: Er benutzt ein `event_target`, das nie gespeichert wird, der Text bliebe leer.
+2. **Ändern.** Skripte: Datei anklicken → **✎ Bearbeiten**. Rechts stehen die Lösung der Analyse und der **Unterschied zum Original**. Texte: Schlüssel wählen oder eintippen, **Original aus STNH laden** holt immer den Text der Mod, **Textkorrektur speichern** legt sie an. Ein neuer Schlüssel wird nur nach Rückfrage angelegt.
+3. **Im Spiel testen.** Playlist „STNH Test“ wählen und das Spiel neu starten.
+4. **Ergebnis eintragen.** Datei oder Text anklicken → **✓ funktioniert** oder **✗ funktioniert nicht**, mit kurzer Notiz. Solange in der Kopie nichts geändert ist, ist „✓ funktioniert“ gesperrt. Fehlversuche bleiben gespeichert, auch wenn du die Korrektur danach herausnimmst.
+5. **In den Bugreport.**
+
+Steht oben rot **Veraltet**, hat ein Update das Original geändert. Dann die Datei herausnehmen, neu holen und die Änderung noch einmal eintragen, sonst ersetzt die Testmod die neue Datei durch die alte.
 
 **Testen:** Nach jeder Änderung Stellaris neu starten (Text-Änderungen evtl. mit der Konsole `reload_text`,
 für Stellaris nicht bestätigt). Am besten einen Spielstand kurz **vor** dem Fehler laden. Für den Bericht drei
