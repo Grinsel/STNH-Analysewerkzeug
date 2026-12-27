@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1. Sicherheit (G126) ist 1.126.0. Abgleich (G124, Teil 1) ist 1.127.0. M.I.D.A.S. (G134) ist 1.128.0. Regeln messen (G135) ist 1.129.0. Stellaris-Fassungen (G136, Teil 1) sind 1.130.0. Melden (G110) ist 1.131.0.
+Status: offen (wartet auf Spock: Pull Requests 148 bis 164 ansehen und übernehmen, unten steht die Testliste)
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1. Sicherheit (G126) ist 1.126.0. Abgleich (G124, Teil 1) ist 1.127.0. M.I.D.A.S. (G134) ist 1.128.0. Regeln messen (G135) ist 1.129.0. Stellaris-Fassungen (G136, Teil 1) sind 1.130.0. Melden (G110) ist 1.131.0. Zurückschreiben (G124, Teil 2) ist 1.132.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -395,3 +395,31 @@ An einem echten Stellaris v4.6.2 ausprobiert: Sichern dauert dort rund eine Seku
 - **Anhänge** wie besprochen: Danach öffnen sich der Bericht und der Ordner. Im Formular gibt es das Feld nach dem Absenden nicht mehr, darum gehören sie in einen Kommentar.
 - Kommt keine Antwort, sagt das Werkzeug, dass es vielleicht trotzdem angekommen ist, und fragt vor einem zweiten Versuch.
 - Gibt es schon einen Beitrag in Discord, steht sein Link im Bericht. Der Abgleich erkennt den Fall dann von selbst.
+
+**G124 · Teil 2, zurückschreiben, 1.132.0**
+
+- **Status:** In „Anderer Status“ steht „🌐 Meinen ins Repo geben …“, aber nur für Angemeldete mit Rechten im Repo. Nach einer Rückfrage schreibt das Werkzeug einen Kommentar „Status: …“ in den Bericht, darauf hört das Repo schon. So steht im Verlauf auch, wer es war.
+- Immer nur einer auf einmal, jeder mit seiner Vorschau.
+- **Fehlende Fälle:** In „Nur bei dir“ öffnet „🌐 Melden …“ den Fall mit der Vorschau aus G110.
+- **Beide geändert:** Das Werkzeug merkt sich beide Stände vom letzten Abgleich. Haben sich seitdem beide geändert, steht das da, und es schlägt nichts vor.
+
+**Kurze Testliste für Spock**, das Wichtigste zuerst:
+
+1. **Stellaris sichern**, bevor 4.7 kommt: Reiter „Mod-Versionen“, „🪐 Stellaris-Fassungen vergleichen …“, „📦 Stand sichern“.
+2. **Eine Analyse und eine Rückfrage mit dem echten Claude.** Seit G126 hat er engere Rechte, das konnte ich nicht mit einer echten Anfrage prüfen.
+3. **Meldungen:** An „Status“ das ▾ anklicken, „angenommen“ und „behoben“ zusammen wählen. Dann Spalten ziehen, verschieben, doppelt auf die Trennlinie klicken, mit Strg + C nach Excel kopieren.
+4. **Tags:** Mehrere alte Fälle markieren, „🏷 Tags …“, „Vorschlag nehmen“.
+5. **Entwickler:** Auf 💬 vor einem Titel klicken. In „KI-Analyse“ Text markieren und „＋ Neuer Fall aus Markierung“ drücken.
+6. **Bugreport:** Sieht die linke Seite so aus, wie du es im Bild meintest, auch in einem schmalen Fenster?
+7. **🔄 Abgleichen:** Stimmen die drei Gruppen, zum Beispiel `TH_mia_fleet_1` und Nr. 14?
+8. **Anmelden und melden:** Erst nur anmelden und wieder abmelden. Dann einen Fall mit dem Titel „Test“ melden und im Repo schließen.
+9. **📐 Regeln messen …:** Ein paar Fälle beurteilen, dann einen Entwurf und einen Vergleich.
+10. **M.I.D.A.S.:** Die Staatselemente neu einlesen. Sind die verbliebenen Verdachtsfälle „Keine Wirkung“ besser als vorher?
+
+**Nicht geprüft:** alles, was man mit eigenen Augen sehen muss. Außerdem jede echte Anfrage an Claude, an die lokale KI und an GitHub, ein echtes Stellaris-Update, mehrere Bildschirme mit verschiedener Vergrößerung und Linux.
+
+**Offene Fragen**, sie halten nichts auf:
+- Soll der Knopf „Verlauf“ unten im Hauptfenster „Protokoll“ heißen (siehe G128)?
+- „Rechner“ im Bugreport zuklappbar machen, oder reicht es so (siehe G130)?
+
+Damit ist die Runde fertig, alle 16 Punkte sind gebaut. G27 wartet weiter auf ein echtes `game.log`, der Claude von Grinsel hält hier an.

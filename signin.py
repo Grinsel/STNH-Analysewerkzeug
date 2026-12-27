@@ -217,6 +217,14 @@ class Account:
                         404: "GitHub findet das Berichte-Repo mit dieser Anmeldung nicht. Ist die GitHub-App dort installiert? Das kann nur Spock einrichten.",
                         410: "Im Berichte-Repo sind Berichte gerade abgeschaltet.", 422: "GitHub hat den Bericht nicht angenommen, vielleicht ist er zu lang."}.get(code, f"GitHub antwortet mit einem Fehler ({code}). Bitte später noch einmal versuchen."))
 
+    def trusted(self) -> bool:
+        """Darf dieser Mensch im Repo einen Status setzen? Nur wer dort Rechte hat."""
+        got = self.ask(API).get("permissions")
+        return isinstance(got, dict) and any(got.get(k) is True for k in ("triage", "push", "maintain", "admin"))
+
+    def comment(self, no: int, text: str) -> None:
+        self.ask(f"{API}/issues/{int(no)}/comments", {"body": text})
+
     def report(self, title: str, body: str) -> int:
         """Bericht anlegen. Ergebnis: seine Nummer."""
         d = self.ask(API + "/issues", {"title": title, "body": body})

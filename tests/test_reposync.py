@@ -49,6 +49,15 @@ class Rules(unittest.TestCase):
         known[0].status = "behoben"
         self.assertEqual(len(rs.compare([row(2)], known, decided).differs), 1)
 
+    def test_both_sides_changed(self):
+        known = [case(2, "angenommen", f"{LINK}2")]
+        for before, want in (({}, False), ({known[0].id: {"mine": "gemeldet", "theirs": "gemeldet"}}, True), ({known[0].id: {"mine": "angenommen", "theirs": "gemeldet"}}, False)):
+            self.assertEqual(rs.compare([row(2, "fixed")], known, {}, before).differs[0].both, want)
+
+    def test_every_status_the_repo_listens_to(self):
+        self.assertEqual({v.lower() for v in rs.SHOWN.values()} - {"open"}, set(pullcase.STATUS))
+        self.assertTrue(all(pullcase.STATUS.get(v.lower(), "gemeldet") == k for k, v in rs.SHOWN.items()))
+
     def test_kept_between_two_starts(self):
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "staende" / "repo.json"
@@ -95,7 +104,7 @@ class InTheTool(AppCase):
 
     def window(self, rows):
         self.app.refresh_cases()
-        w = rs.Window(self.app, lambda: (rows, "27.12.2026 10:00"))
+        w = rs.Window(self.app, lambda: (rows, "27.12.2026 10:00"), mock.Mock(login=""))
         self.wait(lambda: not w.busy)
         return w
 
@@ -127,6 +136,43 @@ class InTheTool(AppCase):
         w.load()
         self.wait(lambda: not w.busy)
         self.assertEqual(w.differs.get_children(), ())       # schon entschieden
+        w.destroy()
+
+    def account(self, may):
+        a = mock.Mock(login="Tester")
+        a.trusted.return_value = may
+        return a
+
+    def test_my_status_goes_there_only_with_rights_and_a_yes(self):
+        self.make(2, "angenommen", f"{LINK}2")
+        self.app.refresh_cases()
+        for may in (False, True):
+            a = self.account(may)
+            w = rs.Window(self.app, lambda: ([row(2)], ""), a)
+            self.wait(lambda: not w.busy and a.trusted.called)
+            end = time.time() + .5
+            while time.time() < end:
+                self.app.update()
+                time.sleep(.01)
+            self.assertEqual(bool(w.btn_push.winfo_manager()), may)
+            w.differs.selection_set("2026-12-01_100002")
+            self.app.update()
+            w.push()                                         # die Tests sagen Nein
+            a.comment.assert_not_called()
+            if may:
+                self.assertIn("Status: To be Fixed", self.dialogs[-1]["message"])
+                with mock.patch.object(rs.messagebox, "askyesno", lambda *x, **k: True):
+                    w.push()
+                self.wait(lambda: not w.busy)
+                a.comment.assert_called_once_with(2, "Status: To be Fixed")
+                self.assertEqual(w.differs.get_children(), ())
+            w.destroy()
+
+    def test_nobody_signed_in_is_not_asked(self):
+        a = mock.Mock(login="")
+        w = rs.Window(self.app, lambda: ([row(2)], ""), a)
+        self.wait(lambda: not w.busy)
+        a.trusted.assert_not_called()
         w.destroy()
 
     def test_several_at_once_and_the_name_stays_out_of_the_case(self):

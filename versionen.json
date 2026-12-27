@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.132.0",
+  "datum": "27.12.2026",
+  "de": [
+   "„🔄 Abgleichen“ kann deinen Status jetzt auch ins Berichte-Repo geben, einzeln und nach einer Rückfrage. Den Knopf sieht nur, wer dort Rechte hat. Haben sich beide Seiten geändert, steht das dabei."
+  ],
+  "en": [
+   "“🔄 Compare” can now also send your status to the reports repo, one at a time and after a question. Only people with rights there see the button. If both sides changed, it says so."
+  ],
+  "fi": [
+   "”🔄 Vertaa” voi nyt myös lähettää tilasi raporttirepoon, yksi kerrallaan ja kysymyksen jälkeen. Painikkeen näkevät vain ne, joilla on siellä oikeudet. Jos molemmat puolet ovat muuttuneet, se kerrotaan."
+  ]
+ },
+ {
   "version": "1.131.0",
   "datum": "27.12.2026",
   "de": [

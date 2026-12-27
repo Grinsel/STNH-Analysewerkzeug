@@ -9026,5 +9026,37 @@
  "GitHub hat keine Nummer genannt. Bitte im Repo nachsehen, ob der Bericht da ist.": {
   "en": "GitHub gave no number. Please check in the repo whether the report is there.",
   "fi": "GitHub ei antanut numeroa. Tarkista reposta, onko raportti siellä."
+ },
+ "beide geändert": {
+  "en": "both changed",
+  "fi": "molemmat muuttuneet"
+ },
+ "🌐 Meinen ins Repo geben …": {
+  "en": "🌐 Send mine to the repo …",
+  "fi": "🌐 Lähetä omani repoon …"
+ },
+ "Status ins Repo geben": {
+  "en": "Send status to the repo",
+  "fi": "Lähetä tila repoon"
+ },
+ "Achtung: Seit dem letzten Abgleich haben sich beide Seiten geändert.": {
+  "en": "Note: both sides have changed since the last comparison.",
+  "fi": "Huomaa: molemmat puolet ovat muuttuneet edellisen vertailun jälkeen."
+ },
+ "Im Bericht Nr. {} steht jetzt „{}“. Öffentlich und unter deinem Namen {} kommt dieser Kommentar dazu:": {
+  "en": "Report no. {} now says “{}”. This comment is added publicly under your name {}:",
+  "fi": "Raportissa nro {} lukee nyt ”{}”. Tämä kommentti lisätään julkisesti nimelläsi {}:"
+ },
+ "Das Repo stellt den Status danach selbst um. Abschicken?": {
+  "en": "The repo then changes the status itself. Send?",
+  "fi": "Repo vaihtaa tilan sitten itse. Lähetetäänkö?"
+ },
+ "Schicke den Status …": {
+  "en": "Sending the status …",
+  "fi": "Lähetetään tilaa …"
+ },
+ "Abgeschickt. Die Seite zeigt es in ein paar Minuten: {}": {
+  "en": "Sent. The page will show it in a few minutes: {}",
+  "fi": "Lähetetty. Sivu näyttää sen muutaman minuutin kuluttua: {}"
  }
 }

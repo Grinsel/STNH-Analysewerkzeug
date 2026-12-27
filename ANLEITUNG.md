@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.131.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.132.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -612,6 +612,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **🔄 Abgleichen** (oben in „Meldungen“) vergleicht deine Fälle mit dem Berichte-Repo, nur lesend. Zugeordnet wird über den Link zum Beitrag.
   - **Neu im Repo:** Markierte holen, auch mehrere auf einmal. Steht dahinter „Vielleicht dasselbe wie“, geht es um dasselbe Event oder denselben Schlüssel.
   - **Anderer Status:** Beide Stände nebeneinander, das Werkzeug schlägt den weiteren vor. **Der vom Repo**, **Meiner bleibt** oder **Später** entscheidest du. Nach „Meiner bleibt“ fragt es erst wieder, wenn sich eine Seite ändert.
+    Hast du im Repo Rechte und bist angemeldet, steht hier auch **🌐 Meinen ins Repo geben …**: Nach einer Rückfrage kommt dein Status dort als Kommentar an. „beide geändert“ heißt, dass sich seit dem letzten Abgleich beide Seiten geändert haben, dann schlägt das Werkzeug nichts vor.
   - **Nur bei dir:** gemeldete Fälle, die dort fehlen. **🌐 Melden …** öffnet den Fall mit der Vorschau.
   - Danach zeigen in „Meldungen“ die Spalten **Repo-Nr.** und **Von**, was dort steht. Der Name bleibt in dieser Liste, er kommt in keinen Fall, kein Paket und keine Anfrage an eine KI. Kennt das Repo ein Event schon, steht das im Bugreport unter der Ampel.
   - Unter ⚙ Einstellungen → Meldungen lässt sich **Beim Start nach neuen Meldungen sehen** einschalten. Dann steht am Knopf eine Zahl. Ohne Internet passiert nichts.

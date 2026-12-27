@@ -1,5 +1,5 @@
 """
-Mit dem Berichte-Repo abgleichen, nur lesend.
+Mit dem Berichte-Repo abgleichen. Geschrieben wird dort nur einzeln, nach einer Rückfrage und nur von Leuten mit Rechten.
 
   compare   drei Gruppen: neu im Repo, anderer Status, nur bei dir. Zugeordnet wird über den Link zum Beitrag
   Store     was zuletzt dort stand (staende/repo.json): Nummer, wer und Status je Link, dazu eigene Entscheidungen bei verschiedenem Status
@@ -24,12 +24,17 @@ import cases as cs
 import online
 import places
 import pullcase
+import signin
 import tags
 from lang import num, tr
 
 # Weiter ist, was später kommt. Was hier fehlt (so gewollt, Bedienfehler, abgelehnt), schließt sich mit den anderen aus: Dann schlägt das Werkzeug nichts vor
 WAY = ("", "Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", cs.RETEST, "behoben")
 MINE, THEIRS = "meiner", "der vom Repo"
+BOTH = "beide geändert"
+# Status hier -> Name, auf den das Repo in einem Kommentar „Status: …“ hört (labels.json dort). Was fehlt, lässt sich dort nicht setzen
+SHOWN = {"gemeldet": "Open", "bestätigt": "Confirmed", "angenommen": "To be Fixed", "in Entwicklung behoben": "Fixed in Dev", cs.RETEST: "Pending Beta Testing", "behoben": "Fixed", "so gewollt": "Working as Intended",
+         "Bedienfehler": "User Error", "abgelehnt": "Rejected"}
 EDITIONS = {"beta": "Beta", "release": "Öffentliche Fassung"}
 
 
@@ -73,6 +78,7 @@ class Differs:
     case: cs.Case
     mine: str
     theirs: str
+    both: bool = False                           # haben sich seit dem letzten Abgleich beide Seiten geändert?
 
     @property
     def proposal(self) -> str:
@@ -91,8 +97,8 @@ class Overview:
         return len(self.new) + len(self.differs)
 
 
-def compare(rows: list[dict], known: list[cs.Case], decided: dict[str, dict] | None = None) -> Overview:
-    """decided: Fall-ID -> {"mine", "theirs"}, bei welchen Ständen der Tester schon entschieden hat."""
+def compare(rows: list[dict], known: list[cs.Case], decided: dict[str, dict] | None = None, before: dict[str, dict] | None = None) -> Overview:
+    """decided: Fall-ID -> {"mine", "theirs"}, bei welchen Ständen der Tester schon entschieden hat. before: dasselbe vom letzten Abgleich."""
     out, decided, met = Overview(), decided or {}, set()
     bugs = [r for r in rows if r.get("kind") == "bug"]
     for r in sorted(bugs, key=lambda r: -r["number"]):
@@ -105,7 +111,8 @@ def compare(rows: list[dict], known: list[cs.Case], decided: dict[str, dict] | N
         met.add(c.id)
         mine, theirs = c.status, status(r)
         if mine != theirs and decided.get(c.id) != {"mine": mine, "theirs": theirs}:
-            out.differs.append(Differs(r, c, mine, theirs))
+            was = (before or {}).get(c.id) or {}
+            out.differs.append(Differs(r, c, mine, theirs, bool(was) and was.get("mine") != mine and was.get("theirs") != theirs))
     for c in known:
         if c.id in met:
             continue
@@ -131,12 +138,13 @@ class Store:
         self.links = {str(k): v for k, v in part("links").items() if isinstance(v, dict) and isinstance(v.get("no"), int)}      # Link -> {no, who, title, names}
         self.decided = {str(k): v for k, v in part("decided").items() if isinstance(v, dict)}
         self.when = str(d.get("when") or "")
+        self.last = {str(k): v for k, v in part("last").items() if isinstance(v, dict)}      # Fall-ID -> beide Stände beim letzten Abgleich
 
     def save(self):
         try:
             self.file.parent.mkdir(parents=True, exist_ok=True)
             new = self.file.with_suffix(".tmp")
-            new.write_text(json.dumps({"when": self.when, "links": self.links, "decided": self.decided}, ensure_ascii=False, indent=1), encoding="utf-8")
+            new.write_text(json.dumps({"when": self.when, "links": self.links, "decided": self.decided, "last": self.last}, ensure_ascii=False, indent=1), encoding="utf-8")
             new.replace(self.file)
         except OSError:                                      # dann gilt es nur bis zum Schließen
             pass
@@ -159,6 +167,13 @@ class Store:
         if link and flat(link) in self.links:
             return None
         return next((v for v in self.links.values() if about & set(v.get("names") or ())), None)
+
+    def seen(self, rows: list[dict], known: list[cs.Case]):
+        """Beide Stände merken. Beim nächsten Mal zeigt sich, ob sich seitdem eine Seite geändert hat oder beide."""
+        for r in rows:
+            if r.get("kind") == "bug" and (c := pullcase.same(r, known)):
+                self.last[c.id] = {"mine": c.status, "theirs": status(r)}
+        self.save()
 
     def decide(self, case: str, mine: str, theirs: str):
         self.decided[case] = {"mine": mine, "theirs": theirs}
@@ -188,9 +203,11 @@ def at_start(app, get=fetch):
 
 
 class Window(tk.Toplevel):
-    def __init__(self, app, get=fetch):
+    def __init__(self, app, get=fetch, account: signin.Account | None = None):
         super().__init__(app)
         self.app, self.get, self.rows, self.busy, self.later = app, get, [], False, set()
+        self.account, self.before = account or signin.Account(), dict(app.repo.last)
+        self.may: bool | None = None                         # darf er dort einen Status setzen? None = noch nicht gefragt
         self.data = Overview()
         self.title("Mit dem Berichte-Repo abgleichen")
         s = app.scale
@@ -231,6 +248,7 @@ class Window(tk.Toplevel):
         self.btn_post = ttk.Button(bar, text="↗ Beitrag", command=self.post, state="disabled")
         for b in (self.btn_theirs, self.btn_mine, self.btn_later):
             b.pack(side="left", padx=(0, 6))
+        self.btn_push = ttk.Button(bar, text="🌐 Meinen ins Repo geben …", command=self.push)      # nur mit Rechten dort zu sehen
         self.btn_post.pack(side="right")
         app._wrapped(ttk.Label(self.pages[1], style="Muted.TLabel", text="Vorschlag ist der weitere Stand. Steht dort nichts, schließen sich die beiden aus. Ohne Klick ändert sich nichts. Nach „Meiner bleibt“ fragt das Werkzeug erst wieder, "
                               "wenn sich eine Seite ändert.")).pack(side="bottom", fill="x", pady=(6, 0))
@@ -287,18 +305,20 @@ class Window(tk.Toplevel):
         self.app.refresh_cases()
         self.app.cases_page.fill()
         self.fill()
+        self.app.repo.seen(self.rows, self.app.known_cases)
+        self.ask_rights()
         self.nb.select(next((i for i, x in enumerate((self.data.new, self.data.differs, self.data.only)) if x), 0))
 
     def fill(self):
         app = self.app
-        d = self.data = compare(self.rows, app.known_cases, app.repo.decided)
+        d = self.data = compare(self.rows, app.known_cases, app.repo.decided, self.before)
         d.differs = [x for x in d.differs if x.case.id not in self.later]
         for t in (self.new, self.differs, self.only):
             t.delete(*t.get_children())
         for r, like in d.new:
             self.new.insert("", "end", iid=str(r["number"]), values=(f"#{r['number']}", online.title(r), tr(EDITIONS.get(r.get("edition"), "")), online.text(r.get("mod_version"), 30), " ".join(online.text(r.get("reporter"), 40).split()), day(r.get("created")), tr(status(r)), like))
         for x in d.differs:
-            self.differs.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), tr(x.theirs), since(x.row), tr(x.proposal)))
+            self.differs.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), tr(x.theirs), since(x.row), tr(BOTH) if x.both else tr(x.proposal)))
         for c, like in d.only:
             self.only.insert("", "end", iid=c.id, values=(c.title, tr(c.status), c.day, like))
         for i, (name, n) in enumerate((("Neu im Repo", len(d.new)), ("Anderer Status", len(d.differs)), ("Nur bei dir", len(d.only)))):
@@ -314,7 +334,8 @@ class Window(tk.Toplevel):
         self.btn_take.configure(state=on(self.new.selection() and not busy))
         for b in (self.btn_mine, self.btn_theirs, self.btn_later):
             b.configure(state=on(sel and not busy))
-        want = {x.proposal for x in sel}
+        want = {x.proposal if not x.both else "" for x in sel}
+        self.btn_push.configure(state=on(len(sel) == 1 and SHOWN.get(sel[0].mine) and not busy))
         self.btn_theirs.configure(style="Accent.TButton" if want == {THEIRS} else "TButton")
         self.btn_mine.configure(style="Accent.TButton" if want == {MINE} else "TButton")
         self.btn_post.configure(state=on(len(sel) == 1))
@@ -383,6 +404,44 @@ class Window(tk.Toplevel):
         app.cases_page.fill()
         self.fill()
         self.told.configure(text=f"{failed} Fälle ließen sich nicht ändern." if failed else "1 entschieden." if len(sel) == 1 else f"{len(sel)} entschieden.")
+
+    def ask_rights(self):
+        """Nur wer angemeldet ist und im Repo Rechte hat, sieht den Knopf. Alle anderen ändern dort ohnehin nichts."""
+        if self.may is not None or not self.account.login:
+            return
+        self.may = False
+
+        def work():
+            try:
+                may = self.account.trusted()
+            except online.NotThere:
+                return
+            self.app.q.put(("callback", lambda: may and self.winfo_exists() and self.rights()))
+        threading.Thread(target=work, daemon=True).start()
+
+    def rights(self):
+        self.may = True
+        self.btn_push.pack(side="left", padx=(12, 0))
+        self.look()
+
+    def push(self):
+        """Den eigenen Status öffentlich machen: ein Kommentar in der Form, auf die das Repo hört."""
+        sel = self.chosen()
+        if len(sel) != 1 or self.busy or not self.may:
+            return
+        x = sel[0]
+        text = f"Status: {SHOWN[x.mine]}"
+        both = tr("Achtung: Seit dem letzten Abgleich haben sich beide Seiten geändert.") + "\n\n" if x.both else ""
+        if not messagebox.askyesno("Status ins Repo geben", both + tr(f"Im Bericht Nr. {x.row['number']} steht jetzt „{x.theirs}“. Öffentlich und unter deinem Namen {self.account.login} kommt dieser Kommentar dazu:") + f"\n\n{text}\n\n" + tr("Das Repo stellt den Status danach selbst um. Abschicken?"), default="no", parent=self):
+            return
+        self.told.configure(text="Schicke den Status …")
+        self._work(lambda: self.account.comment(x.row["number"], text) or True, lambda got, why: self._pushed(x, got, why))
+
+    def _pushed(self, x: Differs, got, why: str):
+        if got:
+            self.app.repo.decide(x.case.id, x.mine, x.theirs)          # bis die Seite neu gebaut ist, steht dort noch der alte
+            self.fill()
+        self.told.configure(text=f"Abgeschickt. Die Seite zeigt es in ein paar Minuten: {pullcase.address(x.row)}" if got else why)
 
     def put_off(self):
         """Nur für dieses Fenster. Beim nächsten Abgleich steht es wieder da."""
