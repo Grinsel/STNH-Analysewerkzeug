@@ -574,6 +574,10 @@ class Window(tk.Toplevel):
                 self.lbl.configure(text="Den Fall gibt es nicht mehr.")
                 return
             app.report_page.set_status(status)
+            if app.report_page.status != status:             # unbestätigter Fund, siehe proof.py
+                self.show_status()
+                self.lbl.configure(text=app.var_info.get())
+                return
         app.refresh_cases()
         app.cases_page.fill()
         self.show_status()

@@ -43,6 +43,7 @@ PLACES = {
     "standfolder.copy": (GONE, "gibt der geprüften Kopie ihren Namen. Geht etwas schief, verschwinden nur die eben angelegten Kopien"),
     "vanilla.Stands.save": (GONE, "eigene Zwischendatei im Ordner für gesicherte Stände, erst vollständig geschrieben"),
     "vanilla.Window.drop": (GONE, "Papierkorb, nach Rückfrage, ein eigener gesicherter Stand"),
+    "verdicts.Book.save": (GONE, "eigene Zwischendatei der Urteile zu Funden, erst vollständig geschrieben"),
     "versions._git": (START, "git, nur log, mit den Schaltern aus guard.GIT"),
     "winhelp.clipboard_image": (START, "powershell mit festem Text, der Pfad geht als Umgebungsvariable mit"),
     "winhelp.open_in_discord": (START, "discord://, der Link ist vorher geprüft (cases.DISCORD_LINK, nur Ziffern)"),
@@ -158,6 +159,7 @@ WRITES = {
     "testmod.TestMod.remove_loc": "Texte der eigenen Testmod",
     "textpage.TextPage._write_files": "neue Datei mit Uhrzeit im eigenen Ordner für Anhänge",
     "vanilla.Stands.save": "eigene Zwischendatei im Ordner für gesicherte Stände",
+    "verdicts.Book.save": "Urteile zu Funden, nur im Ordner grosspruefung",
 }
 
 PROGRAMS = {"subprocess": {"run", "Popen", "call", "check_call", "check_output", "getoutput", "getstatusoutput"}, "os": {"system", "popen", "startfile", "execv", "execve", "execl", "spawnv", "spawnl", "posix_spawn"}, "webbrowser": {"open", "open_new", "open_new_tab", "get"}}

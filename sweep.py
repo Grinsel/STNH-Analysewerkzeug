@@ -31,12 +31,15 @@ import costs
 import councilors
 import lang
 import places
+import proof
 import report as rp
 import textrefs
 import traits
+import verdicts
 import winhelp
 from lang import tr
 from sweepbase import MAYBE, SURE
+from tips import tip
 
 AREAS = {"traits": traits, "civics": civics, "councilors": councilors, "texts": textrefs}
 MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
@@ -256,6 +259,19 @@ class Group:
         return names[0] + (f"  (+{len(names) - 1})" if len(names) > 1 else "")
 
     @property
+    def ready(self) -> bool:
+        """Darf daraus ohne Weiteres ein Bericht werden?"""
+        return self.level == SURE or self.says == SAYS[0]
+
+    @property
+    def refuted(self) -> bool:
+        return self.level != SURE and self.says == SAYS[1]
+
+    def find(self, edition: str, area: str) -> verdicts.Find:
+        first = self.rows[0]
+        return verdicts.Find(edition, area, self.kind, self.cause, str(first.get("mark") or ""), verdicts.OWN if self.own else str(first.get("model") or ""))
+
+    @property
     def own(self) -> bool:
         """Ohne KI gefunden, vom Werkzeug selbst."""
         return "quote" not in self.rows[0]
@@ -289,7 +305,7 @@ def groups(area, state: State) -> list[Group]:
                         row["claude"] = row.get("claude") or f.get("claude")
                     continue
                 out.setdefault((MAYBE, kind, item["base"]), Group(MAYBE, kind, item["base"])).rows.append(
-                    {"key": key, "name": item.get("name", ""), "note": f["why"], "place": item.get("place", ""), "english": english, "quote": f["quote"], "claude": f.get("claude"), "found": f})
+                    {"key": key, "name": item.get("name", ""), "model": item.get("model", ""), "mark": item.get("mark", ""), "note": f["why"], "place": item.get("place", ""), "english": english, "quote": f["quote"], "claude": f.get("claude"), "found": f})
     return sorted(out.values(), key=lambda g: (g.level != SURE, g.kind, g.title.lower()))
 
 
@@ -309,7 +325,7 @@ def draft(area, g: Group, version: str, edition: str) -> dict:
     problem = [f"{area.ENGLISH}{'s' if many else ''}: {source}."]
     problem += [f"- `{r['key']}` ({r['place']}): {r['english']}" for r in shown] + ([f"- and {len(g.rows) - len(shown)} more"] if len(g.rows) > len(shown) else [])
     file, _, line = first["place"].rpartition(":")
-    return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": desc[0], "desc": "\n".join(desc).strip(), "status": "Entwurf", "auto": AUTO, "log_ids": g.ids(),
+    return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": desc[0], "desc": "\n".join(desc).strip(), "status": "Entwurf", "auto": AUTO, "proof": proof.SURE if sure else proof.CLAUDE if g.says == SAYS[0] else "", "log_ids": g.ids(),
             "terms": ", ".join(dict.fromkeys(r["key"] for r in g.rows[:5])),
             "task": "Prüfe, ob das wirklich ein Fehler ist oder so gewollt sein kann. Vergleiche mit dem Grundspiel.",
             "bugreport": {"edition": edition, "vars": {"title": f"{area.ENGLISH} {first['key']}: {first['english'].split('. ')[0]}"[:90], "what_where": f"{file}, line {line}", "mod_version": version},
@@ -320,7 +336,7 @@ def create(area, chosen: list[Group], folder: Path, version: str, edition: str) 
     out = []
     folder.mkdir(exist_ok=True)
     for g in chosen:
-        if not g.known:
+        if not g.known and not g.refuted:
             cid = cs.new_id(folder)
             (folder / f"{cid}.json").write_text(json.dumps(draft(area, g, version, edition), ensure_ascii=False, indent=1), encoding="utf-8")
             out.append(cid)
@@ -332,7 +348,7 @@ def create(area, chosen: list[Group], folder: Path, version: str, edition: str) 
 # --------------------------------------------------------------------------
 
 class Window(tk.Toplevel):
-    COLUMNS = (("level", "Sicherheit", 90, False), ("kind", "Art", 140, False), ("name", "Name", 270, True), ("n", "Anzahl", 65, False), ("note", "Bemerkung", 420, True), ("claude", "Claude", 90, False), ("known", "Schon ein Fall?", 170, True))
+    COLUMNS = (("level", "Sicherheit", 90, False), ("kind", "Art", 140, False), ("name", "Name", 270, True), ("n", "Anzahl", 65, False), ("note", "Bemerkung", 420, True), ("claude", "Geprüft", 90, False), ("known", "Schon ein Fall?", 170, True))
     ALL = "alle"
     WAIT = 15                                    # Sekunden zwischen zwei Blicken, ob Stellaris noch läuft
 
@@ -366,6 +382,11 @@ class Window(tk.Toplevel):
         self.badge.pack(side="right")
         self.var_state = tk.StringVar(self)
         app._wrapped(ttk.Label(f, textvariable=self.var_state)).pack(fill="x")
+        hit = ttk.Frame(f)
+        hit.pack(fill="x", pady=(4, 0))
+        tip(ttk.Button(hit, text="Trefferquote …", style="Small.TButton", command=lambda: Rates(self)), "Wie oft stimmen die Funde? Je Modell und Art der Frage").pack(side="right", anchor="n")
+        self.var_rate = tk.StringVar(self)
+        app._wrapped(ttk.Label(hit, textvariable=self.var_rate)).pack(side="left", fill="x", expand=True)
         self.bar = ttk.Progressbar(f, maximum=1)
         self.bar.pack(fill="x", pady=(4, 6))
         find = ttk.Frame(f)
@@ -389,6 +410,8 @@ class Window(tk.Toplevel):
         self.btn_one.pack(side="left", padx=(6, 0))
         self.btn_claude = ttk.Button(low, text="☁ Von Claude gegenprüfen", command=self.run_claude, state="disabled")
         self.btn_claude.pack(side="left", padx=6)
+        self.btn_judge = tip(ttk.Button(low, text="✎ Urteil eintragen …", command=lambda: Judge(self), state="disabled"), "Für Funde, die außerhalb von MIDAS geprüft wurden")
+        self.btn_judge.pack(side="left", padx=(0, 6))
         self.var_count = tk.StringVar(self)
         ttk.Label(low, textvariable=self.var_count, style="Muted.TLabel").pack(side="left", padx=10)
         ttk.Button(low, text="Schließen", command=self.close).pack(side="right")
@@ -418,6 +441,8 @@ class Window(tk.Toplevel):
     def load(self):
         name = list(AREAS)[self.cmb_area.current()]
         self.state_ = State(self.app.app_dir / "grosspruefung" / f"{self.app.edition}_{name}.json")
+        self.area_id, self.edition = name, self.app.edition
+        self.book = verdicts.Book(self.app.app_dir / "grosspruefung" / "urteile.json")
         self.world = None
         kinds = list(dict.fromkeys([*self.area.KINDS] + [c[0] for c in self.area.CHECKS.values()]))
         self.kinds = [self.ALL, *kinds]
@@ -636,7 +661,53 @@ class Window(tk.Toplevel):
         for g in self.found:
             same = cs.earlier(g.ids(), [c for c in app.known_cases if not c.kind], "")
             g.known = f"{same[0][0].title[:60]} ({same[0][0].status or 'ohne Status'})" if same else ""
+        self._remember()
         self.fill()
+
+    def _remember(self):
+        """Urteile ins Buch: was hier steht, und was sich aus den Fällen dazu ergibt."""
+        app, new = self.app, False
+        cases_ = [c for c in app.known_cases if not c.kind and c.auto]
+        for g in self.found:
+            if g.level == SURE:
+                continue
+            f, ids = g.find(self.edition, self.area_id), set(g.ids())
+            if g.says:
+                said = g.rows[0]["claude"]
+                new |= self.book.add(f, said.get("by") if said.get("by") in verdicts.SOURCES else verdicts.CLAUDE, g.says, said.get("why", ""), save=False)
+            for c in cases_:
+                if ids & set(c.names):
+                    if c.status in verdicts.RIGHT + verdicts.WRONG:
+                        new |= self.book.add(f, verdicts.DEV, verdicts.YES if c.status in verdicts.RIGHT else verdicts.NO, f"{c.title[:80]}: {c.status}", save=False)
+                    elif c.proof == proof.SEEN:
+                        new |= self.book.add(f, verdicts.TEST, verdicts.YES, c.title[:80], save=False)
+        good = {i for g in self.found if g.ready for i in g.ids()}
+        for c in cases_:                                     # nachträglich bestätigt, und zwar alles darin: Der Entwurf ist frei
+            if c.held and (mine := {k for k in c.names if k.startswith(f"{AUTO} ")}) and mine <= good:
+                app.prove_case(c, proof.CLAUDE)
+        if new:
+            self.book.save()
+        self._rate()
+
+    def rates(self) -> dict:
+        return verdicts.rates(self.book, self.edition, self.area_id, [g.find(self.edition, self.area_id) for g in self.found if g.level != SURE])
+
+    def _rate(self):
+        got = {model: r for (model, kind), r in self.rates().items() if not kind}
+        text = [tr(got[m].text(m)) for m in sorted(got, key=lambda m: (m == verdicts.OWN, m))]
+        if self.book.lost:
+            text.append(tr("Die Datei mit den Urteilen (grosspruefung/urteile.json) ist nicht lesbar. Neue Urteile werden nicht dauerhaft gespeichert."))
+        self.var_rate.set("\n".join(text))
+
+    def judge(self, chosen: list[Group], by: str, says: str, why: str):
+        """Von Hand eingetragen, oder vom Tester geändert."""
+        for g in chosen:
+            for r in g.rows:
+                r["claude"] = r["found"]["claude"] = {"says": says, "why": why, "by": by}
+            self.book.add(g.find(self.edition, self.area_id), by, says, why, save=False)
+        self.state_.save()
+        self.book.save()
+        self.regroup()
 
     def visible(self, g: Group) -> bool:
         level, kind = (self.ALL, SURE, MAYBE)[self.cmb_level.current()], self.kinds[max(0, self.cmb_kind.current())]
@@ -663,21 +734,22 @@ class Window(tk.Toplevel):
 
     def show(self):
         sel = self.chosen()
-        new = [g for g in sel if not g.known]
+        new = [g for g in sel if not g.known and not g.refuted]
+        self.btn_judge.configure(state="normal" if any(g.level != SURE for g in sel) and not self.app._busy else "disabled")
         self.btn_make.configure(state="normal" if new and not self.app.locked else "disabled")
         self.btn_one.configure(state="normal" if new and not self.app.locked else "disabled")
         ask = self.doubtful()
         self.btn_claude.configure(text=f"☁ Von Claude gegenprüfen (Anfragen: {self.requests(len(ask))})" if ask else "☁ Von Claude gegenprüfen", state="normal" if ask and not self.app._busy else "disabled")
         count = {x: sum(g.level == x for g in self.found) for x in (SURE, MAYBE)}
-        self.var_count.set(("1 Entwurf wird angelegt." if len(new) == 1 else f"{len(new)} Entwürfe werden angelegt, einer je Zeile.") if new else "Dafür gibt es schon einen Fall." if sel else
+        self.var_count.set(("1 Entwurf wird angelegt." if len(new) == 1 else f"{len(new)} Entwürfe werden angelegt, einer je Zeile.") if new else "Dafür gibt es schon einen Fall." if any(g.known for g in sel) else "Widerlegt. Stimmt das nicht, zuerst das Urteil ändern." if sel else
                            f"{count[SURE]} sichere Zeilen, {count[MAYBE]} mit Verdacht. Mehrere auswählen: Strg oder Umschalt + Klick.")
         g = sel[0] if len(sel) == 1 else None
         said = g and next((r["claude"] for r in g.rows if r.get("claude")), None)
-        self.app._set_text(self.txt, "" if g is None else (f"Claude: {tr(said['says'])}. {said['why']}\n\n" if said else "") + "\n".join(f"{r['key']}  ({r['place']})\n   {tr(r['note'])}" + (f"\n   Zitat: {r['quote']}" if r.get("quote") else "") + (f"\n   {tr('Die lokale KI meldet dasselbe')}: {r['also']}" if r.get("also") else "") for r in g.rows[:40]))
+        self.app._set_text(self.txt, "" if g is None else (f"{tr(said.get('by') or 'Claude')}: {tr(said['says'])}. {said['why']}\n\n" if said else "") + "\n".join(f"{r['key']}  ({r['place']})\n   {tr(r['note'])}" + (f"\n   Zitat: {r['quote']}" if r.get("quote") else "") + (f"\n   {tr('Die lokale KI meldet dasselbe')}: {r['also']}" if r.get("also") else "") for r in g.rows[:40]))
 
     def collect(self):
         """Alle markierten Funde in einen Fall, neu oder an einen bestehenden."""
-        new = [g for g in self.chosen() if not g.known]
+        new = [g for g in self.chosen() if not g.known and not g.refuted]
         if new and not self.app.locked:
             collect.Window(self, self.app, self.area, new, self._collected)
 
@@ -687,7 +759,7 @@ class Window(tk.Toplevel):
         self.app.cases_page.show_auto([cid])
 
     def make(self):
-        app, new = self.app, [g for g in self.chosen() if not g.known]
+        app, new = self.app, [g for g in self.chosen() if not g.known and not g.refuted]
         if not new or app.locked:
             return
         ids = create(self.area, new, app.CASES, rp.mod_hash(app.version), app.edition)
@@ -695,6 +767,79 @@ class Window(tk.Toplevel):
         self.regroup()
         app.cases_page.show_auto(ids)
         app.var_info.set("1 Entwurf angelegt. Er ist in „Meldungen“ markiert." if len(ids) == 1 else f"{len(ids)} Entwürfe angelegt. Sie sind in „Meldungen“ markiert.")
+
+
+class Judge(tk.Toplevel):
+    """Urteil zu den markierten Zeilen eintragen."""
+
+    def __init__(self, win: Window):
+        super().__init__(win)
+        self.win, self.rows = win, [g for g in win.chosen() if g.level != SURE]
+        app, s = win.app, win.app.scale
+        self.title("Urteil eintragen")
+        self.transient(win)
+        self.resizable(False, False)
+        f = ttk.Frame(self, padding=14)
+        f.pack(fill="both", expand=True)
+        ttk.Label(f, text="Gilt für 1 markierte Zeile." if len(self.rows) == 1 else f"Gilt für {len(self.rows)} markierte Zeilen.").pack(anchor="w")
+        old = next((r["claude"] for g in self.rows for r in g.rows if r.get("claude")), {})
+        self.var = tk.StringVar(self, old.get("says", ""))
+        row = ttk.Frame(f)
+        row.pack(anchor="w", pady=(8, 0))
+        for x in SAYS:
+            ttk.Radiobutton(row, text=tr(x), value=x, variable=self.var, command=self.look).pack(side="left", padx=(0, 12))
+        row = ttk.Frame(f)
+        row.pack(anchor="w", pady=(8, 0))
+        ttk.Label(row, text="Geprüft durch:").pack(side="left")
+        self.cmb = ttk.Combobox(row, state="readonly", width=18, values=[tr(x) for x in verdicts.SOURCES])
+        self.cmb.current(verdicts.SOURCES.index(old["by"]) if old.get("by") in verdicts.SOURCES else verdicts.SOURCES.index(verdicts.CLAUDE))
+        self.cmb.pack(side="left", padx=6)
+        ttk.Label(f, text="Warum? Ein Satz genügt.").pack(anchor="w", pady=(8, 2))
+        self.why = tk.StringVar(self, old.get("why", ""))
+        ent = ttk.Entry(f, textvariable=self.why, width=70)
+        ent.pack(fill="x")
+        self.why.trace_add("write", lambda *_: self.look())
+        low = ttk.Frame(f)
+        low.pack(fill="x", pady=(12, 0))
+        self.btn = ttk.Button(low, text="Speichern", style="Accent.TButton", command=self.save)
+        self.btn.pack(side="right")
+        ttk.Button(low, text="Abbrechen", command=self.destroy).pack(side="right", padx=8)
+        self.bind("<Escape>", lambda e: self.destroy())
+        self.bind("<Return>", lambda e: self.save())
+        app.apply_theme()
+        self.geometry(f"+{win.winfo_rootx() + int(80 * s)}+{win.winfo_rooty() + int(120 * s)}")
+        self.look()
+        ent.focus_set()
+
+    def look(self):
+        self.btn.configure(state="normal" if self.var.get() and self.why.get().strip() else "disabled")
+
+    def save(self):
+        if self.var.get() and self.why.get().strip():
+            self.win.judge(self.rows, verdicts.SOURCES[self.cmb.current()], self.var.get(), " ".join(self.why.get().split())[:500])
+            self.destroy()
+
+
+class Rates(tk.Toplevel):
+    """Trefferquote je Modell und Art der Frage."""
+
+    def __init__(self, win: Window):
+        super().__init__(win)
+        app, s = win.app, win.app.scale
+        self.title("Trefferquote")
+        places.remember(app, self, "rates", (int(860 * s), int(420 * s)))
+        self.minsize(int(620 * s), int(280 * s))
+        f = ttk.Frame(self, padding=14)
+        f.pack(fill="both", expand=True)
+        app._wrapped(ttk.Label(f, text="Die Quote sagt, wie viele Funde stimmen. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks. Als geprüft zählt ein Urteil von Claude, ein Test im Spiel oder eine Antwort der Entwickler. "
+                                       "Widersprechen sie sich, gelten die Entwickler vor dem Test und der Test vor Claude.", style="Muted.TLabel")).pack(fill="x", pady=(0, 8))
+        ttk.Button(f, text="Schließen", command=self.destroy).pack(side="bottom", anchor="e", pady=(10, 0))
+        self.tree = app._tree(f, [("model", "Modell", 190, False), ("kind", "Art", 190, True), ("yes", "bestätigt", 80, False), ("no", "widerlegt", 80, False), ("unclear", "unklar", 70, False), ("left", "ungeprüft", 80, False), ("rate", "Quote", 70, False)], name="rates")
+        got = win.rates()
+        for (model, kind), r in sorted(got.items(), key=lambda x: (x[0][0] == verdicts.OWN, x[0][0], x[0][1] != "", x[0][1])):
+            self.tree.insert("", "end", values=(tr(model) if model == verdicts.OWN else model or "?", tr(kind) if kind else tr("alle zusammen"), r.yes, r.no, r.unclear, r.left, r.percent or "–"))
+        self.bind("<Escape>", lambda e: self.destroy())
+        app.apply_theme()
 
 
 def show(app) -> Window:

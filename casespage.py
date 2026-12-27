@@ -18,6 +18,7 @@ import locate
 import look
 import modnews
 import newgame
+import proof
 import report as rp
 import merge
 import pullcase
@@ -176,7 +177,7 @@ class CasesPage:
 
     @staticmethod
     def _kind(c: cs.Case) -> str:
-        return "💡 " + suggest.KINDS.get(c.edition, "Vorschlag") if c.kind else AUTO if c.auto else "Fehler"
+        return "💡 " + suggest.KINDS.get(c.edition, "Vorschlag") if c.kind else proof.SIGN if c.unproven else AUTO if c.auto else "Fehler"
 
     def fill(self):
         app = self.app
@@ -673,15 +674,20 @@ class CasesPage:
         status, sel, app = cs.STATUS[self.cmb_set.current()], self._chosen(), self.app
         self.cmb_set.set("")
         keep = self.tree.selection()
-        failed = 0
+        failed, held = 0, []
+        if status == "bereit":                               # ein unbestätigter Verdacht wird nicht nebenbei fertig
+            held = [c for c in sel if (app.held if c.id == app.case_id(create=False) else c.held)]
+            sel = [c for c in sel if c not in held]
         app.close_suggestion([c.file for c in sel])
         for c in sel:
             if c.id == app.case_id(create=False):
                 app.report_page.set_status(status)      # offener Fall: sonst überschriebe das nächste Speichern den Status
             else:
                 failed += not cs.write_fields(c.file, status=status)
+        if held and not sel:
+            app.var_info.set(proof.WHY)
         if sel:
             app.refresh_cases()
             self.fill()
             self.tree.selection_set([i for i in keep if i in self.shown])
-            app.var_info.set((f"1 Fall auf „{tr(status)}“ gestellt." if len(sel) - failed == 1 else f"{len(sel) - failed} Fälle auf „{tr(status)}“ gestellt.") + (f" {failed} nicht beschreibbar." if failed else ""))
+            app.var_info.set((f"Übersprungen, weil unbestätigt: {len(held)}. " if held else "") + (f"1 Fall auf „{tr(status)}“ gestellt." if len(sel) - failed == 1 else f"{len(sel) - failed} Fälle auf „{tr(status)}“ gestellt.") + (f" {failed} nicht beschreibbar." if failed else ""))

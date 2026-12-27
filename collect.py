@@ -15,9 +15,11 @@ import time
 import tkinter as tk
 from tkinter import ttk
 
+import bars
 import caseflow
 import cases as cs
 import places
+import proof
 import report as rp
 from lang import tr
 from sweepbase import SURE
@@ -47,16 +49,23 @@ def english(r: dict) -> str:
     return f"- `{r['key']}` ({r['place']}): {r['english']}"
 
 
+def marked(g, one) -> str:
+    """In einem Fall mit Bestätigtem muss jeder andere Fund als Verdacht zu erkennen sein."""
+    return "" if g.ready else " (noch nicht bestätigt)" if one is german else " (not confirmed yet)"
+
+
 def _lines(found: list, one, rest: str) -> list[str]:
-    all_ = list(dict.fromkeys(one(r) for r in rows(found)))
+    all_ = list(dict.fromkeys(one(r) + marked(g, one) for g in found for r in g.rows))
     return all_[:MOST] + ([rest.format(len(all_) - MOST)] if len(all_) > MOST else [])
 
 
 def source(found: list) -> tuple[str, str]:
     """Woher die Funde stammen. Ein Verdacht bleibt als solcher zu erkennen."""
+    if all(g.ready for g in found) and not all(g.level == SURE for g in found):
+        return "Aus der Großprüfung, geprüft und bestätigt.", "found by a script check and a local AI, each one confirmed"
     if all(g.level == SURE for g in found):
         return "Von der Großprüfung ohne KI gefunden, steht so in den Dateien.", "found by a script check"
-    some = any(g.level == SURE for g in found)
+    some = any(g.ready for g in found)
     return ("Aus der Großprüfung. " + ("Ein Teil ist nur ein Verdacht" if some else "Alles nur ein Verdacht") + ", noch nicht bestätigt.",
             "found by a script check and a small local AI, " + ("some are only suspicions" if some else "only suspicions") + ", not confirmed yet")
 
@@ -69,7 +78,7 @@ def draft(area, found: list, title: str, version: str, edition: str, auto: str) 
     de, en = source(found)
     proposed, forum = titles(area, found)
     files = list(dict.fromkeys(r["place"].rpartition(":")[0] for r in rows(found)))
-    return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": title or proposed, "desc": "\n".join([title or proposed, "", de, ""] + _lines(found, german, "- dazu {} weitere")), "status": "Entwurf", "auto": auto,
+    return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": title or proposed, "desc": "\n".join([title or proposed, "", de, ""] + _lines(found, german, "- dazu {} weitere")), "status": "Entwurf", "auto": auto, "proof": (proof.SURE if all(g.level == SURE for g in found) else proof.CLAUDE) if all(g.ready for g in found) else "",
             "log_ids": ids(found), "terms": ", ".join(list(dict.fromkeys(r["key"] for r in rows(found)))[:5]),
             "task": "Prüfe, ob das wirklich Fehler sind oder so gewollt sein kann. Vergleiche mit dem Grundspiel.",
             "bugreport": {"edition": edition, "vars": {"title": title or proposed, "title_en": forum, "what_where": ", ".join(files[:3]) + (f" (+{len(files) - 3})" if len(files) > 3 else ""), "mod_version": version},
@@ -95,9 +104,11 @@ def append(d: dict, found: list, day: str = "") -> dict:
     for get, put, one, words in ((lambda: d.get("desc", ""), lambda s: d.__setitem__("desc", s), german, f"Dazugekommen am {head}:"),
                                  (lambda: txt.get("problem", ""), lambda s: txt.__setitem__("problem", s), english, "Added later:")):
         old = get()
-        more = list(dict.fromkeys(one(r) for r in rows(new) if not _named(old, r["key"])))
+        more = list(dict.fromkeys(one(r) + marked(g, one) for g in new for r in g.rows if not _named(old, r["key"])))
         if more:
             put("\n".join(x for x in (old.rstrip(), "", words, *more[:MOST]) if x or old.strip()))
+    if d.get("auto") and not all(g.ready for g in new):
+        d["proof"] = ""                                      # der Fall enthält jetzt auch Unbestätigtes
     d["log_ids"] = {**d.get("log_ids", {}), **ids(new)}
     return d
 
@@ -120,7 +131,8 @@ def targets(known: list[cs.Case]) -> list[cs.Case]:
 class Window(tk.Toplevel):
     def __init__(self, parent, app, area, found: list, done=lambda cid: None):
         super().__init__(parent)
-        self.app, self.area, self.found, self.done = app, area, found, done
+        self.app, self.area, self.every, self.done = app, area, found, done
+        self.found = [g for g in found if g.ready]           # Unbestätigtes nur, wenn der Tester es einzeln dazunimmt
         self.title("Sammelfall")
         s = app.scale
         places.remember(app, self, "collect", (int(860 * s), int(560 * s)))
@@ -132,7 +144,8 @@ class Window(tk.Toplevel):
         row = ttk.Frame(f)
         row.pack(fill="x")
         ttk.Radiobutton(row, text="Neuer Fall mit dem Titel:", value=True, variable=self.var_new, command=self.show).pack(side="left")
-        self.var_title = tk.StringVar(self, titles(area, found)[0])
+        self.proposed = titles(area, self.found or found)[0]
+        self.var_title = tk.StringVar(self, self.proposed)
         self.ent = ttk.Entry(row, textvariable=self.var_title)
         self.ent.pack(side="left", fill="x", expand=True, padx=(8, 0))
         self.ent.bind("<Key>", lambda e: self.var_new.set(True))
@@ -151,12 +164,28 @@ class Window(tk.Toplevel):
         ttk.Button(low, text="Abbrechen", command=self.destroy).pack(side="right", padx=8)
         self.lbl = app._wrapped(ttk.Label(low, style="Muted.TLabel"))
         self.lbl.pack(side="left", fill="x", expand=True)
+        if waiting := [g for g in found if not g.ready]:
+            app._wrapped(ttk.Label(f, text="Noch nicht bestätigt. Anklicken nimmt einen Fund trotzdem dazu, der Fall trägt dann das Schild „Unbestätigt“:", foreground=app.pal["warn"])).pack(fill="x", pady=(10, 2))
+            box = ttk.Frame(f)
+            box.pack(fill="x")
+            self.lst = tk.Listbox(box, selectmode="multiple", height=min(6, len(waiting)), relief="flat", highlightthickness=0, activestyle="none", exportselection=False, bg=app.pal["field"], fg=app.pal["fg"],
+                                  selectbackground=app.pal["sel"], selectforeground=app.pal["selfg"], font=("Segoe UI", 10))
+            bars.upright(self.lst)
+            self.lst.insert("end", *(f"{tr(g.kind)}: {g.title} – {tr(g.rows[0]['note'])}" for g in waiting))
+            self.lst.bind("<<ListboxSelect>>", lambda e: self.pick([waiting[i] for i in self.lst.curselection()]))
         ttk.Label(f, text="Das kommt in den Fall", style="Head.TLabel").pack(anchor="w", pady=(10, 2))
         self.txt = app._textbox(f, height=14)
         self.txt.master.pack(fill="both", expand=True)
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
         self.bind("<Escape>", lambda e: self.destroy())
         app.apply_theme()
+        self.show()
+
+    def pick(self, more: list):
+        self.found = [g for g in self.every if g.ready or g in more]
+        if self.var_title.get() == self.proposed:            # nicht von Hand geändert
+            self.proposed = titles(self.area, self.found or self.every)[0]
+            self.var_title.set(self.proposed)
         self.show()
 
     def chosen(self) -> cs.Case | None:
@@ -179,7 +208,7 @@ class Window(tk.Toplevel):
                 text, say, ready = "", "Der Fall lässt sich nicht lesen.", False
         else:
             text = "\n".join(german(r) for r in rows(self.found)) if new else ""
-        self.btn.configure(text="Anlegen" if new else "Anhängen", state="normal" if ready else "disabled")
+        self.btn.configure(text="Anlegen" if new else "Anhängen", state="normal" if ready and self.found else "disabled")
         self.lbl.configure(text=say)
         self.app._set_text(self.txt, text)
 

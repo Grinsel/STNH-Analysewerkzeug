@@ -28,6 +28,7 @@ import kinds
 import locate
 import modnews
 import newgame
+import proof
 import places
 import logs
 import osinfo
@@ -253,7 +254,7 @@ class ReportPage(stepkeys.StepKeys):
         tr.pack(fill="x")
         self.var_full_title = tk.StringVar()
         ttk.Entry(tr, textvariable=self.var_full_title, state="readonly").pack(side="left", fill="x", expand=True)
-        tip(ttk.Button(tr, text="📋", width=3, command=lambda: app.copy_str(self.var_full_title.get())), "Titel kopieren").pack(side="left", padx=4)
+        tip(ttk.Button(tr, text="📋", width=3, command=lambda: app.may_send() and app.copy_str(self.var_full_title.get())), "Titel kopieren").pack(side="left", padx=4)
         ttk.Label(right, text="Suchwörter für die Duplikat-Suche im Forum", style="Muted.TLabel").pack(anchor="w", pady=(6, 0))
         sr = ttk.Frame(right)
         sr.pack(fill="x")
@@ -311,6 +312,18 @@ class ReportPage(stepkeys.StepKeys):
         self.lbl_new_game.pack(side="left", fill="x", expand=True, padx=8)
         for v in (app.var_new_game, self.vars["save_start_version"]):
             v.trace_add("write", lambda *_: self.show_new_game())
+        self.row_proof = ttk.Frame(right)                    # kommt und geht
+        self.row_proof.loose = True
+        self.lbl_proof = app._wrapped(ttk.Label(self.row_proof))
+        self.lbl_proof.pack(fill="x")
+        ways = ttk.Frame(self.row_proof)
+        ways.pack(fill="x", pady=(2, 4))
+        for text, command in (("☁ Von Claude prüfen", self._to_claude), ("👁 Im Spiel gesehen", lambda: app.prove(proof.SEEN)), ("Verwerfen …", app.discard_case)):
+            ttk.Button(ways, text=text, style="Small.TButton", command=command).pack(side="left", padx=(0, 6))
+        self.btn_anyway = ttk.Button(ways, text="Trotzdem melden …", style="Small.TButton", command=self._anyway)
+        self.btn_anyway.pack(side="left")
+        flow.Wrap(ways, app.scale)
+        self._row_fresh = fresh
         self.status, self._saved_link = cs.STATUS[0], ""
         self.show_status()
         self.txt_prev = app._textbox(right, height=16)
@@ -1068,7 +1081,7 @@ class ReportPage(stepkeys.StepKeys):
         return rp.Report(**{k: cs.private(x) for k, x in v.items()}, **texts, edition=self.edition, excerpts=excerpts, boxed=self.var_boxed.get(), short=self.var_short.get(),
                          fix_tested=self.var_tested.get(), saves=list(saves.values()), save_links={saves[p]: link for p, link in self.save_links.items() if p in saves}, screenshots=list(self.shots),
                          logs=[log] if log else [], files=list(self.files),
-                         no_crash=self.var_no_crash.get() and self.crash_need() == "must" and not gamecrash.attached(self.files))
+                         unproven=self.app.unproven, guessed=self._guessed(texts["cause"]), no_crash=self.var_no_crash.get() and self.crash_need() == "must" and not gamecrash.attached(self.files))
 
     def _text_issue(self) -> bool:
         """Reiner Textfehler? Eine gewählte Fehlerart geht vor."""
@@ -1149,6 +1162,7 @@ class ReportPage(stepkeys.StepKeys):
         self.cmb_status.configure(values=[cs.with_forum(x) for x in cs.STATUS])
         self.cmb_status.set(cs.with_forum(self.status) if self.status else "")
         self.tip_status.text = cs.in_forum(self.status) or cs.forum_list()
+        self.show_proof()
 
     def load_status(self, status: str, link: str):
         """Aus einem gespeicherten Fall. Alte Fälle haben keinen Status und bekommen auch keinen untergeschoben."""
@@ -1156,10 +1170,44 @@ class ReportPage(stepkeys.StepKeys):
         self.var_link.set(link)
         self.show_status()
 
+    # ---------- Unbestätigter Verdacht ----------
+    def show_proof(self):
+        app = self.app
+        if not app.unproven:
+            self.row_proof.pack_forget()
+            return
+        self.lbl_proof.configure(text=f"⚠ {tr(proof.SIGN)}. " + tr("Diesen Fund hat noch niemand bestätigt. Kopieren, Melden und „bereit“ sind bis dahin gesperrt." if app.held else "Du meldest ihn trotzdem. Ganz oben im Bericht steht, dass es ein unbestätigter Verdacht ist."),
+                                 foreground=app.pal["warn"])
+        self.btn_anyway.configure(state="normal" if app.held else "disabled")
+        self.row_proof.pack(fill="x", after=self._row_fresh)
+
+    def _to_claude(self):
+        app = self.app
+        app.main.select(app.page_bug)
+        app.var_review.set(True)
+        app.cmb_reviewer.current(app.REVIEWERS.index("Claude"))
+        app._save_review_cfg()
+        app.var_info.set("Prüfer ist jetzt Claude. „Lokal analysieren“ starten: Bestätigt Claude die Ursache, ist der Fund bestätigt. Vor der Anfrage wirst du gefragt.")
+
+    def _anyway(self):
+        if messagebox.askyesno("Trotzdem melden", "Diesen Fund hat noch niemand bestätigt. Viele Funde der lokalen KI stimmen nicht, und die Entwickler müssten ihn umsonst prüfen.\n\n"
+                               "Trotzdem melden? Ganz oben im Bericht steht dann, dass es ein unbestätigter Verdacht ist.", icon="warning", default="no"):
+            self.app.prove(proof.ANYWAY)
+
+    def _guessed(self, cause: str) -> bool:
+        """Stammt die Ursache im Bericht aus einer Analyse, die niemand bestätigt hat?"""
+        flat = lambda t: " ".join(re.sub(r"[*`#]", "", t).split()).lower()
+        said = flat(self.app._last_bug_analysis)
+        parts = [p for x in re.split(r"\n\s*\n|\n", cause) if len(p := flat(x)) > 25]
+        return self.app._result == "unklar" and any(p in said for p in parts)
+
     def show_new_game(self):
         self.lbl_new_game.configure(text=newgame.advice(self.app.var_new_game.get(), self.vars["save_start_version"].get().strip(), rp.mod_hash(self.app.version)))
 
     def set_status(self, status: str):
+        if status == "bereit" and not self.app.may_send():
+            self.show_status()
+            return
         self.status = status
         self.show_status()
         self.app.jlog("Status geändert", meta={"Status": status, "Link": self.link})
@@ -1244,6 +1292,8 @@ class ReportPage(stepkeys.StepKeys):
         self._update_step_label()
 
     def next_step(self):
+        if not self.app.may_send():
+            return
         if self._wait:                                   # per Taste erreichbar, auch wenn der Knopf gesperrt ist
             return
         steps = self._steps()
@@ -1277,6 +1327,8 @@ class ReportPage(stepkeys.StepKeys):
 
     def copy_part(self, part: str, n: int):
         """Kopiert Nachricht n; die nächste wird erst nach der Sperrzeit des Forums freigegeben."""
+        if not self.app.may_send():
+            return
         self.app.copy_str(part)
         wait = int(self.app.cfg.get("discord_slowmode_s", 6))
         if n < len(self._part_buttons) and wait > 0:
@@ -1326,7 +1378,9 @@ class ReportPage(stepkeys.StepKeys):
                 "discord_upload_mb) – Discord könnte das ablehnen.")
 
     def _make_package(self) -> tuple[Path, rp.Report, list[str]] | None:
-        """(Ordner, Bericht, zu große Dateien) – None, wenn der Titel fehlt."""
+        """(Ordner, Bericht, zu große Dateien) – None, wenn der Titel fehlt oder der Fund unbestätigt ist."""
+        if not self.app.may_send():
+            return None
         r = self.build()
         if not r.title.strip():
             self._tell("Bugreport", "Bitte zuerst einen Titel eingeben.")

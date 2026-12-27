@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.144.2 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.145.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -409,7 +409,10 @@ Sicherungen aus `logs\backup`.
     Nach einer neuen Mod-Version wird nur geprüft, was sich geändert hat.
   - **sicher** steht so in den Dateien, kann aber Absicht sein. **Verdacht** kommt meist von der lokalen KI und ist oft falsch, je kleiner das Modell, desto öfter. Behauptungen ohne wörtliches Zitat fallen von selbst weg.
   - **☁ Von Claude gegenprüfen**: Zeilen mit „Verdacht“ markieren und klicken. Vorher steht da, wie viele Anfragen das werden (bis zu fünf Zeilen je Anfrage). Claude sieht selbst in den Dateien nach, das Urteil steht
-    in der Spalte „Claude“, der Grund unten. Widerlegtes wird grau. Ist das Kontingent leer, bleibt der Rest markiert und lässt sich später fortsetzen. Von selbst fragt die Großprüfung Claude nie.
+    in der Spalte „Geprüft“, der Grund unten. Widerlegtes wird grau. Ist das Kontingent leer, bleibt der Rest markiert und lässt sich später fortsetzen. Von selbst fragt die Großprüfung Claude nie.
+  - **Trefferquote:** Unter dem Stand steht, wie viele geprüfte Funde der lokalen KI gestimmt haben, zum Beispiel „13 von 21“. **Trefferquote …** zeigt das je Modell und Art der Frage. Prozent erscheint erst ab 20 geprüften Funden. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks.
+  - **✎ Urteil eintragen …** ist für Funde, die außerhalb von MIDAS geprüft wurden, oder um ein Urteil zu ändern. Urteile bleiben, auch wenn der Eintrag später neu geprüft wird.
+  - **Unbestätigtes geht nicht hinaus:** Ein Fall aus einem Verdacht trägt das Schild „Unbestätigt“. Kopieren für Discord, Melden ins Berichte-Repo und der Status „bereit“ sind gesperrt, bis Claude den Fund bestätigt oder du ihn im Spiel gesehen hast. **Trotzdem melden …** geht nach einer Rückfrage, dann steht es ganz oben im Bericht. Fälle, die du selbst angelegt hast, sind nie gesperrt.
   - **Weiterarbeiten, während MIDAS läuft:** Fälle öffnen, bearbeiten, anlegen, melden, Status, Tags, Verlauf mit Entwicklern, Testplan und Testmod gehen weiter. Gesperrt ist nur, was KI oder Suche braucht, und der Wechsel des Mod-Ordners. Ein Klick darauf nennt unten den Grund. Oben links steht, wie weit MIDAS ist, ein Klick holt das Fenster nach vorn.
   - Eine Zeile ist eine Ursache. Zeilen markieren und **Entwürfe anlegen**: ein Entwurf je Zeile. Wofür es schon einen Fall gibt, steht grau da.
   - **Als ein Sammelfall …** legt alle markierten Funde in einen einzigen Fall, eine Zeile je Fund mit Datei und Zeile, auf Deutsch in der Beschreibung und auf Englisch im Bericht. Den Titel kannst du ändern. Du kannst sie auch an einen

@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -316,3 +316,21 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Ein abgeschnittenes Gutachten zählt als „unklar“, auch wenn „BESTÄTIGT“ schon dastand.
 - `content_filter` und eine leere Antwort haben eigene Sätze.
 - **Lokale KI:** Dort fehlte es ebenso, `done_reason` wird jetzt genauso behandelt. In MIDAS erscheint der Hinweis nicht, dort wird nach fehlenden Antworten ohnehin noch einmal gefragt.
+
+### G166 Trefferquote und unbestätigte Funde (1.145.0)
+
+**Trefferquote**
+- In MIDAS steht je Modell ein Satz wie in deinem Beispiel, Prozent ab 20 geprüften Funden. „Trefferquote …“ zeigt die Zahlen je Modell und Art der Frage. Funde ohne KI zählen eigens.
+- Ein Fund ist eine Zeile der Tabelle, also eine Ursache. Mehrere Stufen derselben Eigenschaft zählen einmal.
+- Urteile stehen dauerhaft in `grosspruefung/urteile.json`, mit Quelle, Grund und Datum. Schon vorhandene Urteile von Claude werden beim ersten Öffnen übernommen. Ist die Datei nicht lesbar, wird sie nie überschrieben.
+- „✎ Urteil eintragen …“ für markierte Zeilen, mit Quelle (Claude, Test im Spiel, Entwickler) und Pflichtsatz. Damit kannst du die 21 Staatselemente nachtragen.
+- Aus Fällen folgt das Urteil über den Status, wie von dir beschrieben. Bei einem Sammelfall gilt der Status für alle seine Funde.
+
+**Unbestätigtes**
+- Schild „Unbestätigt“ in „Meldungen“ (Spalte „Art“, zum Filtern) und im Bugreport, dort mit den Wegen als Knöpfen.
+- Gesperrt sind Kopieren für Discord, Paket, Melden ins Berichte-Repo und „bereit“, auch über die Übersicht und die Taste.
+- Es fällt weg, wenn Claude in MIDAS oder als Prüfer im Fall bestätigt, oder mit „👁 Im Spiel gesehen“. Eine Bestätigung nur durch die lokale KI reicht nicht.
+- „Trotzdem melden …“ fragt nach. Danach steht der Hinweis ganz oben im Bericht, auch im Berichte-Repo.
+- Es gilt auch für Entwürfe aus „Ähnliche Fehler“. Ältere Entwürfe werden an ihrer Beschreibung eingeordnet, im Zweifel als unbestätigt.
+- **Sammelfall:** nur Bestätigtes vorgewählt, den Rest nimmst du einzeln dazu. Hängst du Unbestätigtes an einen eigenen Fall, steht es dort je Zeile dabei.
+- **Eigene Fälle** sind nie gesperrt. Eine Ursache einer KI ohne Bestätigung heißt im Bericht „assumption by an AI, not verified“.

@@ -77,6 +77,7 @@ import logs
 import pages
 import pasted as paste_box
 import places
+import proof
 import precheck
 import reposync
 import rulelab
@@ -103,7 +104,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.144.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.145.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -529,6 +530,7 @@ class App(tk.Tk):
         self._save_text, self._save_facts, self._save_states = "", [], None   # Spielstände (einer oder zwei)
         self._claude_session = ""                                            # für Rückfragen
         self._triage: dict = {}                                              # Einschätzung beim Vorsortieren (triage.py)
+        self._proof = ""                                                     # wer den Fund bestätigt hat (proof.py), nur bei vom Werkzeug angelegten Fällen
         self.var_new_game = tk.BooleanVar(self, value=False)                 # Haken „Braucht ein neues Spiel“ (newgame.py)
         self._to_suggestion = ""                                             # Vorschlag, der aus diesem Fall entstanden ist
         self._retested = ""                                                  # Mod-Version des letzten Nachtests
@@ -3161,8 +3163,11 @@ class App(tk.Tk):
             if en:
                 self._set_text(self.txt_bug_en, en)
             self._result = "Claude" if engine == "claude" and not v and final.strip() else cases.result_of(final, v)
+            if self._auto and v == "BESTÄTIGT" and not self._proof and (rev_engine == "claude" or getattr(self, "_escalated", False)):
+                self._proof = proof.CLAUDE
             self._new_glance()
             self.save_case()
+            self.report_page.show_proof()
         self._stage_ctx, step_paths = self._bug_ctx_text, self._paths()
         self._paid = agreed | ({"claude"} if granted[0] else set())
         self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job)
@@ -3659,6 +3664,41 @@ class App(tk.Tk):
         finally:
             m.grab_release()
 
+    # ---------- Unbestätigte Funde ----------
+    @property
+    def unproven(self) -> bool:
+        r = getattr(self, "report_page", None)               # beim Aufbau des Fensters gibt es ihn noch nicht
+        return r is not None and proof.unproven(self._auto, r.status, r.link, self._proof)
+
+    @property
+    def held(self) -> bool:
+        """Darf der offene Fall noch nicht hinaus?"""
+        return self.unproven and not self._proof
+
+    def may_send(self) -> bool:
+        """Vor jedem Weg nach draußen. Der Grund und die Wege daraus stehen im Bugreport."""
+        if self.held:
+            self.report_page.show_proof()
+            self.var_info.set(proof.WHY)
+            return False
+        return True
+
+    def prove_case(self, c: cases.Case, by: str):
+        """Auch ein Fall, der gerade nicht offen ist."""
+        if c.id == self.case_id(create=False):
+            self.prove(by)
+        elif cases.write_fields(c.file, proof=by):
+            self.after_idle(lambda: (self.refresh_cases(), self.cases_page.fill()))
+
+    def prove(self, by: str):
+        """by: siehe proof.py, leer nimmt den Nachweis zurück."""
+        self._proof = by
+        self.save_case()
+        self.report_page.show_proof()
+        self.report_page.preview()
+        self.refresh_cases()
+        self.cases_page.fill()
+
     @property
     def reported(self) -> bool:
         """Steht der offene Fall schon im Forum oder im Berichte-Repo?"""
@@ -3952,7 +3992,7 @@ class App(tk.Tk):
              "report_de": self.txt_bug_de.get("1.0", "end").strip(),
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
-             "log_ids": self._log_ids, "retested": self._retested, "new_game": self.var_new_game.get(), "auto": self._auto, "suggestion": self._to_suggestion, "triage": self._triage,
+             "log_ids": self._log_ids, "retested": self._retested, "new_game": self.var_new_game.get(), "auto": self._auto, **({"proof": self._proof} if self._auto else {}), "suggestion": self._to_suggestion, "triage": self._triage,
              **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok), ("dialog", self._dialog), ("answers", self._answers), ("report", self._report), ("sent", self._sent)) if v},
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
@@ -4033,6 +4073,7 @@ class App(tk.Tk):
         self.var_task.set(d.get("task", ""))
         self.var_complex.set(bool(d.get("complex")))
         self.var_new_game.set(bool(d.get("new_game")))
+        self._proof = proof.of(d)
         self._complex_changed()
         self.clear_images()
         shown = self.kept(d.get("image", ""))
@@ -4198,6 +4239,7 @@ class App(tk.Tk):
         self.var_task.set("")
         self.var_complex.set(False)
         self.var_new_game.set(False)
+        self._proof = ""
         self._complex_changed()
         self.clear_images()
         self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict, self._result = [], "", "", "", ""

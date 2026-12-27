@@ -115,6 +115,7 @@ def mod_hash(beta_version: str) -> str:
 # Bericht
 # --------------------------------------------------------------------------
 
+UNPROVEN = "**Unconfirmed suspicion:** found automatically, nobody has seen it in the game yet."
 EDITIONS = {"beta": "Beta", "public": "Public (Steam Workshop)"}
 GAME_MODES = {"single": "Singleplayer", "multi": "Multiplayer"}
 PUBLIC_FORUM = "https://discord.com/channels/265897918752489472/1086291862945546300"      # stnh_bugs_forum
@@ -159,6 +160,8 @@ class Report:
     logs: list[Path] = field(default_factory=list)
     excerpts: dict[str, str] = field(default_factory=dict)  # Textanhänge, z. B. game.log-Auszug
     no_crash: bool = False                                  # Absturz, aber Stellaris hat keinen Bericht angelegt
+    unproven: bool = False                                  # Verdacht des Werkzeugs, den noch niemand bestätigt hat (proof.py)
+    guessed: bool = False                                   # Ursache stammt von einer KI und ist nicht gegengeprüft
     boxed: bool = True                                      # Problem und Ursache als Kasten (Codeblock)
     short: bool = False                                     # langer Bericht: eine Nachricht, der Rest als Datei
 
@@ -188,7 +191,11 @@ class Report:
             line("Recent event", f"`{self.recent_event}`" if self.recent_event and " " not in self.recent_event
                  else self.recent_event),
         ]
-        return [h for h in head if h]
+        return ([UNPROVEN] if self.unproven else []) + [h for h in head if h]
+
+    @property
+    def cause_head(self) -> str:
+        return "Possible cause (assumption by an AI, not verified)" if self.guessed else "Possible cause"
 
     def _box(self, text: str) -> str:
         return box(text) if self.boxed else text.strip()
@@ -226,7 +233,7 @@ class Report:
         if self.problem.strip():
             out += ["", "**Problem**", self._box(self.problem)]
         if self.cause.strip():
-            out += ["", "**Possible cause**", self._box(self.cause)]
+            out += ["", f"**{self.cause_head}**", self._box(self.cause)]
         return _clean("\n".join(out + self._fix() + self._attachments()))
 
     def is_short(self) -> bool:
@@ -246,9 +253,9 @@ class Report:
         held = size if fix and size <= room // 4 else msg_len("\n".join(hint)) + 1 if fix else 0
         room -= held
         # Problem zuerst; die Ursache bekommt mindestens ein Drittel, wenn beide zu lang sind
-        cause_len = msg_len(self._box(self.cause)) + 25 if self.cause.strip() else 0
+        cause_len = msg_len(self._box(self.cause)) + len(self.cause_head) + 11 if self.cause.strip() else 0
         out: list[str] = []
-        for label, text, keep in (("Problem", self.problem, min(cause_len, room // 3)), ("Possible cause", self.cause, 0)):
+        for label, text, keep in (("Problem", self.problem, min(cause_len, room // 3)), (self.cause_head, self.cause, 0)):
             if text.strip():
                 block = _shorten(text, room - keep - len(label) - 8, self._box)
                 if block:

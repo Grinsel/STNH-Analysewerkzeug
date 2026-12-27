@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.145.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS zeigt, wie oft die lokale KI recht hatte: bestätigte, widerlegte und ungeprüfte Funde, auch je Modell und Art der Frage",
+   "Urteile lassen sich von Hand eintragen und bleiben dauerhaft erhalten. Widerlegtes wird kein Entwurf mehr",
+   "Unbestätigte Funde des Werkzeugs lassen sich nicht mehr versehentlich melden. Du bestätigst sie im Spiel, lässt Claude prüfen oder meldest sie nach einer Rückfrage trotzdem",
+   "Eine ungeprüfte Ursache einer KI steht im Bericht als Vermutung"
+  ],
+  "en": [
+   "MIDAS shows how often the local AI was right: confirmed, refuted and unchecked findings, also by model and kind of question",
+   "Verdicts can be entered by hand and are kept permanently. Refuted findings no longer become drafts",
+   "Unconfirmed findings of the tool can no longer be reported by accident. Confirm them in the game, have Claude check them, or report them anyway after a question",
+   "An unchecked cause from an AI appears in the report as an assumption"
+  ],
+  "fi": [
+   "MIDAS näyttää, kuinka usein paikallinen tekoäly oli oikeassa: vahvistetut, kumotut ja tarkistamattomat löydökset, myös mallin ja kysymyslajin mukaan",
+   "Arviot voi kirjata käsin, ja ne säilyvät pysyvästi. Kumotuista ei enää synny luonnoksia",
+   "Työkalun vahvistamattomia löydöksiä ei voi enää ilmoittaa vahingossa. Vahvista ne pelissä, anna Clauden tarkistaa tai ilmoita silti kysymyksen jälkeen",
+   "Tekoälyn tarkistamaton syy näkyy raportissa oletuksena"
+  ]
+ },
+ {
   "version": "1.144.2",
   "datum": "27.12.2026",
   "de": [

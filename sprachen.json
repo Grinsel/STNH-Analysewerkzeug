@@ -10106,5 +10106,149 @@
  "{} hat die Antwort gesperrt, sein Filter hat etwas im Text beanstandet. Das liegt nicht an deinem Fall. Hilfreich ist oft eine andere KI.": {
   "en": "{} blocked the answer, its filter objected to something in the text. This is not caused by your case. Another AI often helps.",
   "fi": "{} esti vastauksen, sen suodatin ei hyväksynyt jotakin tekstissä. Se ei johdu tapauksestasi. Toinen tekoäly auttaa usein."
+ },
+ "Unbestätigt": {
+  "en": "Unconfirmed",
+  "fi": "Vahvistamatta"
+ },
+ "Unbestätigter Verdacht: Zuerst von Claude prüfen lassen, im Spiel testen oder verwerfen.": {
+  "en": "Unconfirmed suspicion: first have Claude check it, test it in the game or discard it.",
+  "fi": "Vahvistamaton epäily: anna ensin Clauden tarkistaa, testaa pelissä tai hylkää."
+ },
+ "Diesen Fund hat noch niemand bestätigt. Kopieren, Melden und „bereit“ sind bis dahin gesperrt.": {
+  "en": "Nobody has confirmed this finding yet. Copying, reporting and “ready” are locked until then.",
+  "fi": "Kukaan ei ole vielä vahvistanut tätä löydöstä. Kopiointi, ilmoittaminen ja ”valmis” ovat lukittuina siihen asti."
+ },
+ "Du meldest ihn trotzdem. Ganz oben im Bericht steht, dass es ein unbestätigter Verdacht ist.": {
+  "en": "You are reporting it anyway. The very top of the report says that it is an unconfirmed suspicion.",
+  "fi": "Ilmoitat sen silti. Raportin alussa lukee, että se on vahvistamaton epäily."
+ },
+ "☁ Von Claude prüfen": {
+  "en": "☁ Have Claude check",
+  "fi": "☁ Anna Clauden tarkistaa"
+ },
+ "👁 Im Spiel gesehen": {
+  "en": "👁 Seen in the game",
+  "fi": "👁 Nähty pelissä"
+ },
+ "Verwerfen …": {
+  "en": "Discard …",
+  "fi": "Hylkää …"
+ },
+ "Trotzdem melden …": {
+  "en": "Report anyway …",
+  "fi": "Ilmoita silti …"
+ },
+ "Trotzdem melden": {
+  "en": "Report anyway",
+  "fi": "Ilmoita silti"
+ },
+ "Diesen Fund hat noch niemand bestätigt. Viele Funde der lokalen KI stimmen nicht, und die Entwickler müssten ihn umsonst prüfen.\n\nTrotzdem melden? Ganz oben im Bericht steht dann, dass es ein unbestätigter Verdacht ist.": {
+  "en": "Nobody has confirmed this finding yet. Many findings of the local AI are wrong, and the developers would check it for nothing.\n\nReport anyway? The very top of the report then says that it is an unconfirmed suspicion.",
+  "fi": "Kukaan ei ole vielä vahvistanut tätä löydöstä. Monet paikallisen tekoälyn löydökset ovat vääriä, ja kehittäjät tarkistaisivat sen turhaan.\n\nIlmoitetaanko silti? Raportin alussa lukee silloin, että se on vahvistamaton epäily."
+ },
+ "Prüfer ist jetzt Claude. „Lokal analysieren“ starten: Bestätigt Claude die Ursache, ist der Fund bestätigt. Vor der Anfrage wirst du gefragt.": {
+  "en": "Claude is now the reviewer. Start “Analyse locally”: if Claude confirms the cause, the finding is confirmed. You will be asked before the request.",
+  "fi": "Tarkistaja on nyt Claude. Käynnistä paikallinen analyysi: jos Claude vahvistaa syyn, löydös on vahvistettu. Sinulta kysytään ennen pyyntöä."
+ },
+ "Übersprungen, weil unbestätigt: {}. ": {
+  "en": "Skipped because unconfirmed: {}. ",
+  "fi": "Ohitettu, koska vahvistamatta: {}. "
+ },
+ "Geprüft": {
+  "en": "Checked",
+  "fi": "Tarkistettu"
+ },
+ "Trefferquote …": {
+  "en": "Hit rate …",
+  "fi": "Osumatarkkuus …"
+ },
+ "Trefferquote": {
+  "en": "Hit rate",
+  "fi": "Osumatarkkuus"
+ },
+ "Wie oft stimmen die Funde? Je Modell und Art der Frage": {
+  "en": "How often are the findings right? By model and kind of question",
+  "fi": "Kuinka usein löydökset pitävät paikkansa? Mallin ja kysymyslajin mukaan"
+ },
+ "✎ Urteil eintragen …": {
+  "en": "✎ Enter verdict …",
+  "fi": "✎ Kirjaa arvio …"
+ },
+ "Urteil eintragen": {
+  "en": "Enter verdict",
+  "fi": "Kirjaa arvio"
+ },
+ "Für Funde, die außerhalb von MIDAS geprüft wurden": {
+  "en": "For findings that were checked outside MIDAS",
+  "fi": "Löydöksille, jotka on tarkistettu MIDASin ulkopuolella"
+ },
+ "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft.": {
+  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted, {} not checked yet.",
+  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta."
+ },
+ "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft, {} unklar.": {
+  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted, {} not checked yet, {} unclear.",
+  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta, {} epäselvää."
+ },
+ "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft.": {
+  "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted, {} not checked yet.",
+  "fi": "Ilman tekoälyä löydetyt epäilyt: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta."
+ },
+ "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft, {} unklar.": {
+  "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted, {} not checked yet, {} unclear.",
+  "fi": "Ilman tekoälyä löydetyt epäilyt: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta, {} epäselvää."
+ },
+ "Die Datei mit den Urteilen (grosspruefung/urteile.json) ist nicht lesbar. Neue Urteile werden nicht dauerhaft gespeichert.": {
+  "en": "The file with the verdicts (grosspruefung/urteile.json) cannot be read. New verdicts are not saved permanently.",
+  "fi": "Arvioiden tiedostoa (grosspruefung/urteile.json) ei voi lukea. Uusia arvioita ei tallenneta pysyvästi."
+ },
+ "Widerlegt. Stimmt das nicht, zuerst das Urteil ändern.": {
+  "en": "Refuted. If that is wrong, change the verdict first.",
+  "fi": "Kumottu. Jos se ei pidä paikkaansa, muuta ensin arviota."
+ },
+ "Gilt für 1 markierte Zeile.": {
+  "en": "Applies to 1 selected row.",
+  "fi": "Koskee 1 valittua riviä."
+ },
+ "Gilt für {} markierte Zeilen.": {
+  "en": "Applies to {} selected rows.",
+  "fi": "Koskee {} valittua riviä."
+ },
+ "Geprüft durch:": {
+  "en": "Checked by:",
+  "fi": "Tarkistaja:"
+ },
+ "Test im Spiel": {
+  "en": "Test in the game",
+  "fi": "Testi pelissä"
+ },
+ "Warum? Ein Satz genügt.": {
+  "en": "Why? One sentence is enough.",
+  "fi": "Miksi? Yksi lause riittää."
+ },
+ "Die Quote sagt, wie viele Funde stimmen. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks. Als geprüft zählt ein Urteil von Claude, ein Test im Spiel oder eine Antwort der Entwickler. Widersprechen sie sich, gelten die Entwickler vor dem Test und der Test vor Claude.": {
+  "en": "The rate says how many findings are right. How many bugs the AI misses is only shown by the benchmarks. A verdict by Claude, a test in the game or an answer from the developers counts as checked. If they disagree, the developers come before the test and the test before Claude.",
+  "fi": "Osuus kertoo, kuinka moni löydös pitää paikkansa. Vain vertailutestit kertovat, kuinka monta virhettä tekoäly jättää huomaamatta. Tarkistetuksi lasketaan Clauden arvio, testi pelissä tai kehittäjien vastaus. Jos ne ovat ristiriidassa, kehittäjät menevät testin edelle ja testi Clauden edelle."
+ },
+ "ungeprüft": {
+  "en": "not checked",
+  "fi": "tarkistamatta"
+ },
+ "Quote": {
+  "en": "Rate",
+  "fi": "Osuus"
+ },
+ "alle zusammen": {
+  "en": "all together",
+  "fi": "kaikki yhteensä"
+ },
+ "ohne KI": {
+  "en": "without AI",
+  "fi": "ilman tekoälyä"
+ },
+ "Noch nicht bestätigt. Anklicken nimmt einen Fund trotzdem dazu, der Fall trägt dann das Schild „Unbestätigt“:": {
+  "en": "Not confirmed yet. Clicking a finding includes it anyway, the case then carries the sign “Unconfirmed”:",
+  "fi": "Ei vielä vahvistettu. Napsauttamalla löydös otetaan silti mukaan, ja tapaus saa merkinnän ”Vahvistamatta”:"
  }
 }

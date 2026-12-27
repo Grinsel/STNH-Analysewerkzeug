@@ -17,6 +17,7 @@ from tkinter import messagebox, ttk
 
 import cases as cs
 import places
+import proof
 import pullcase
 import report as rp
 import signin
@@ -46,10 +47,10 @@ def body(r: rp.Report, tags: list[str], link: str = "") -> str:
     channel = CHANNEL.get(r.edition, "")
     state = "Tested in a local patch mod." if r.fix_tested else "Not tested in-game."
     system = next((x for x in ("Windows", "Linux", "macOS") if r.system.lower().startswith(x.lower())), r.system)
-    summary = r.summary.strip() or r.title.strip()
+    summary = ("Unconfirmed suspicion: found automatically, nobody has seen it in the game yet.\n\n" if r.unproven else "") + (r.summary.strip() or r.title.strip())
     fields = (("Mod version", r.mod_version + (f" ({channel})" if channel and r.mod_version else "")), ("Stellaris version", r.game_version.strip().lstrip("vV")), ("Tags", ", ".join(tags)), ("Summary", summary), ("Problem", r.problem),
               ("What / Where", r.what_where), ("Game mode", MODES.get(r.game_mode, "")), ("OS", system), ("Store", r.store), ("Map", r.map), ("Empire", r.empire), ("Year", r.year), ("Recent action", r.recent_action), ("Recent event", r.recent_event),
-              ("Cause", r.cause), ("Suggested fix", f"{state}\n\n{r.fix.strip()}" if r.fix.strip() else ""), ("Save game", "" if r.saves or r.save_links else "not available"),
+              ("Cause", ("Assumption by an AI, not verified:\n\n" if r.guessed else "") + r.cause if r.cause.strip() else ""), ("Suggested fix", f"{state}\n\n{r.fix.strip()}" if r.fix.strip() else ""), ("Save game", "" if r.saves or r.save_links else "not available"),
               ("Mod version at the start of the save game", r.save_start_version if r.save_start_version != r.mod_version else ""), ("Discord", link if cs.DISCORD_LINK.fullmatch(link) else ""))
     text = "\n\n".join(f"### {head}\n\n{t}" for head, value in fields if (t := calm(cs.private(value))))
     return text if len(text) <= BODY else text[:BODY].rstrip() + "\n\n… (shortened)"
@@ -202,6 +203,9 @@ class Window(tk.Toplevel):
     def send(self):
         if self.busy or missing(self.r):
             return
+        if self.app.case_id(create=False) == self.case and not self.app.may_send():
+            self.lbl.configure(text=proof.WHY)
+            return
         if (self.there() or self.unsure) and not messagebox.askyesno("Noch einmal melden", "Dieser Fall steht schon im Repo, oder es ist unklar, ob er angekommen ist.\n\nWirklich noch einen Bericht anlegen?", icon="warning", default="no", parent=self):
             return
         self.lbl.configure(text="Melde …")
@@ -248,6 +252,9 @@ def show(app) -> Window | None:
         win.close()
     if not app.has_content():
         app.var_info.set("Bitte zuerst einen Fall öffnen oder beschreiben.")
+        return None
+    if not app.may_send():
+        app.main.select(app.page_rep)
         return None
     win = app._tellrepo = Window(app)
     return win

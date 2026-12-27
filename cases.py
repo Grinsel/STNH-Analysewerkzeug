@@ -179,6 +179,9 @@ class Case:
     auto: str = ""              # vom Werkzeug gefunden (similar.py), nicht vom Tester
     hard: bool = False          # Haken „Komplexes Thema“
     new_game: bool = False      # Haken „Braucht ein neues Spiel“
+    unproven: bool = False      # vom Werkzeug gefunden und noch nicht bestätigt (proof.py)
+    proof: str = ""             # wer ihn bestätigt hat
+    held: bool = False          # … und deshalb gesperrt
     begun: str = ""             # Mod-Version, mit der der Spielstand begann
     size: str = ""              # Einschätzung der KI beim Vorsortieren (triage.py), siehe SIZES
     way: str = ""               # empfohlener oder selbst gewählter Weg, siehe WAYS
@@ -341,6 +344,9 @@ class CaseIndex:
                 d = json.loads(f.read_text(encoding="utf-8"))
                 import devtalk                               # erst hier: Beide brauchen dieses Modul
                 import glance
+                import proof
+                sent = str(d.get("status", "")), str(d.get("link", ""))
+                unproven = proof.unproven(str(d.get("auto") or ""), *sent, proof.of(d))
                 own, forum = titles(d.get("bugreport", {}))
                 title = own or d.get("title") or f.stem
                 what = str(d.get("bugreport", {}).get("vars", {}).get("what_where", ""))
@@ -350,7 +356,7 @@ class CaseIndex:
                                              case_files(d), what.startswith("localisation/"),
                                              d.get("bugreport", {}).get("edition", ""),
                                              result=d["result"] if d.get("result") in RESULTS else result_of(d.get("analysis", ""), d.get("verdict", "")),
-                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), new_game=bool(d.get("new_game")), begun=str(d.get("bugreport", {}).get("vars", {}).get("save_start_version") or "").strip(), suggestion=str(d.get("suggestion") or ""), auto=d.get("auto", ""), forum=forum, tags=tuple(tags_of(d.get("bugreport", {})) or ()), level=glance.level(d), level_word=glance.word(d), asked=devtalk.waiting(d.get("dialog")), talks=len(devtalk.clean(d.get("dialog"))), report=str(d.get("report") or ""), sent=d.get("sent") is True,
+                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), unproven=unproven, proof=proof.of(d), held=unproven and not proof.of(d), new_game=bool(d.get("new_game")), begun=str(d.get("bugreport", {}).get("vars", {}).get("save_start_version") or "").strip(), suggestion=str(d.get("suggestion") or ""), auto=d.get("auto", ""), forum=forum, tags=tuple(tags_of(d.get("bugreport", {})) or ()), level=glance.level(d), level_word=glance.word(d), asked=devtalk.waiting(d.get("dialog")), talks=len(devtalk.clean(d.get("dialog"))), report=str(d.get("report") or ""), sent=d.get("sent") is True,
                                              into=str(d["merged_into"].get("title", "")) if isinstance(d.get("merged_into"), dict) else "", words=_words(f"{title}\n{forum}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None

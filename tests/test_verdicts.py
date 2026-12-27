@@ -1,0 +1,194 @@
+"""Trefferquote und Sperre für unbestätigte Funde (verdicts.py, proof.py). Kein Test fragt eine KI. Start: python -m unittest discover tests"""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
+
+import cases  # noqa: E402
+import collect  # noqa: E402
+import proof  # noqa: E402
+import report as rp  # noqa: E402
+import sweep  # noqa: E402
+import tellrepo  # noqa: E402
+import test_sweep  # noqa: E402
+import textrefs  # noqa: E402
+import verdicts as v  # noqa: E402
+from appcase import AppCase  # noqa: E402
+
+F = lambda cause, kind="Text", mark="m1", model="qwen", area="civics": v.Find("beta", area, kind, cause, mark, model)
+
+
+class Rules(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.file = Path(tmp.name) / "g" / "urteile.json"
+        self.book = v.Book(self.file)
+
+    def test_the_numbers_from_the_civics(self):
+        for n in range(21):
+            self.book.add(F(f"c{n}", "Text" if n % 2 else "Wirkung"), v.CLAUDE, v.YES if n < 13 else v.NO, "x")
+        got = v.rates(v.Book(self.file), "beta", "civics", [F(f"c{n}") for n in range(20, 31)] + [F("t", model=v.OWN)])
+        self.assertEqual(got["qwen", ""].text("qwen"), "Lokale KI, qwen: 13 von 21 geprüften Funden bestätigt (62 %), 8 widerlegt, 11 noch ungeprüft.")
+        self.assertEqual(sum(r.judged for (m, kind), r in got.items() if m == "qwen" and kind), 21)
+        self.assertEqual((got[v.OWN, ""].judged, got[v.OWN, ""].left), (0, 1))                 # ohne KI zählt eigens
+        self.assertEqual(v.rates(self.book, "public", "civics", []), {})
+
+    def test_percent_only_with_enough(self):
+        self.assertEqual((v.Rate(10, 9).percent, v.Rate(10, 10).percent, v.Rate(10, 9, 5).percent), ("", "50 %", ""))      # „unklar“ zählt für keine Seite
+
+    def test_who_counts_when_they_disagree(self):
+        for by, says in ((v.CLAUDE, v.YES), (v.TEST, v.NO), (v.DEV, v.YES)):
+            self.assertTrue(self.book.add(F("a"), by, says, "x"))
+            self.assertEqual(self.book.of(F("a"))["by"], by)
+        self.assertFalse(self.book.add(F("a"), v.DEV, v.YES, "x"))
+        self.assertEqual([(r["by"], r["says"]) for r in self.book.valid("beta", "civics")], [(v.DEV, v.YES)])
+        self.book.add(F("a", mark="m2"), v.CLAUDE, v.NO, "x")                                  # der Eintrag hat sich geändert: ein neuer Fund
+        self.assertEqual(len(v.Book(self.file).valid("beta", "civics")), 2)
+
+    def test_a_broken_file_is_never_overwritten(self):
+        self.file.parent.mkdir()
+        self.file.write_text("{halb", encoding="utf-8")
+        book = v.Book(self.file)
+        book.add(F("a"), v.CLAUDE, v.YES)
+        self.assertEqual((book.lost, self.file.read_text(encoding="utf-8")), (True, "{halb"))
+
+    def test_older_cases(self):
+        for d, want in (({"desc": "x"}, ""), ({"desc": "Von der Großprüfung ohne KI gefunden, steht so in den Dateien."}, proof.SURE), ({"desc": "Verdacht der lokalen KI, von Claude gegengeprüft: bestätigt. x"}, proof.CLAUDE),
+                        ({"desc": "steht so in den Dateien", "proof": ""}, "")):
+            self.assertEqual(proof.of(d), want, d)
+        self.assertEqual([proof.unproven(*x) for x in (("sweep", "Entwurf", "", ""), ("sweep", "bereit", "", proof.ANYWAY), ("sweep", "gemeldet", "", ""), ("sweep", "Entwurf", "http", ""), ("", "Entwurf", "", ""), ("sweep", "Entwurf", "", proof.SEEN))],
+                         [True, True, False, False, False, False])
+
+    def test_what_the_report_says(self):
+        r = rp.Report(title="T", problem="p", cause="because", mod_version="1", unproven=True, guessed=True)
+        self.assertTrue(r.body().startswith(rp.UNPROVEN) and r.short_body().startswith(rp.UNPROVEN))
+        self.assertIn("not verified", r.body())
+        text = tellrepo.body(r, [])
+        self.assertLess(text.index("Unconfirmed suspicion"), text.index("### Cause"))
+        self.assertIn("Assumption by an AI", text)
+        plain = rp.Report(title="T", problem="p", cause="because").body()
+        self.assertNotIn("nconfirmed", plain)
+        self.assertIn("**Possible cause**", plain)
+
+    def test_collected_only_says_confirmed_if_all_are(self):
+        def group(says, cause):
+            g = sweep.Group(sweep.MAYBE, "Text", cause)
+            g.rows.append({"key": cause, "name": "", "note": "n", "english": "e", "place": "a.txt:1", "quote": "q", "claude": {"says": says, "why": "w"} if says else None})
+            return g
+        good, bad = group(v.YES, "a"), group("", "b")
+        d = collect.draft(textrefs, [good], "", "", "beta", "sweep")
+        self.assertEqual(d["proof"], proof.CLAUDE)
+        self.assertNotIn("not confirmed", json.dumps(d))
+        d2 = collect.draft(textrefs, [good, bad], "", "", "beta", "sweep")
+        self.assertEqual(d2["proof"], "")
+        line = {x.split(" ")[1]: x for x in d2["bugreport"]["txt"]["problem"].split("\n") if x.startswith("- ")}
+        self.assertEqual(["not confirmed" in line[f"`{k}`"] for k in "ab"], [False, True])
+        self.assertEqual(collect.append(d, [bad])["proof"], "")
+        self.assertNotIn("proof", collect.append({"desc": "eigener Fall"}, [bad]))
+
+
+class Locked(AppCase):
+    def setUp(self):
+        super().setUp()
+        app = self.app
+        app.CASES.mkdir(exist_ok=True)
+        self.file = app.CASES / "2026-12-01_100000.json"
+        self.file.write_text(json.dumps({"when": "2026-12-01 10:00", "title": "Fund", "desc": "Verdacht", "status": "Entwurf", "auto": "sweep", "proof": "", "log_ids": {"sweep verdacht text a": "a"},
+                                         "bugreport": {"vars": {"title": "Finding", "mod_version": "aaaa1111"}, "txt": {"problem": "p"}}}), encoding="utf-8")
+        app.refresh_cases()
+        app.cases_page.fill()
+        app.open_case_file(self.file)
+        self.page = app.report_page
+
+    def test_nothing_goes_out_until_somebody_confirms(self):
+        app, page = self.app, self.page
+        self.assertEqual(app.cases_page.tree.set(self.file.stem, "kind"), "Unbestätigt")
+        self.assertTrue(page.row_proof.winfo_manager())
+        with mock.patch.object(app, "copy_str") as copied:
+            for act in (lambda: page.copy_part("x", 1), page.next_step, page._make_package, lambda: tellrepo.show(app), lambda: page.set_status("bereit")):
+                app.var_info.set("")
+                act()
+                self.assertIn("Unbestätigter Verdacht", app.var_info.get())
+        copied.assert_not_called()
+        self.assertEqual((page.status, getattr(app, "_tellrepo", None)), ("Entwurf", None))
+        app.new_case()
+        app.cases_page.tree.selection_set(self.file.stem)
+        app.cases_page.cmb_set.current(cases.STATUS.index("bereit"))
+        app.cases_page.set_status()                                                           # auch nicht über die Übersicht
+        self.assertEqual(json.loads(self.file.read_text(encoding="utf-8"))["status"], "Entwurf")
+        app.open_case_file(self.file)
+        app.prove(proof.SEEN)
+        self.assertEqual(page.row_proof.winfo_manager(), "")
+        page.set_status("bereit")
+        self.assertEqual((page.status, json.loads(self.file.read_text(encoding="utf-8"))["proof"]), ("bereit", proof.SEEN))
+        self.assertNotIn("nconfirmed", page.build().body())
+
+    def test_the_way_out_says_so_in_the_report(self):
+        self.page._anyway()                                                                   # die Rückfrage im Test sagt Nein
+        self.assertTrue(self.app.held)
+        with mock.patch("tkinter.messagebox.askyesno", lambda *a, **k: True):
+            self.page._anyway()
+        self.assertEqual((self.app.held, self.app.unproven), (False, True))
+        self.assertTrue(self.page.build().body().startswith(rp.UNPROVEN))
+
+    def test_own_observations_are_free(self):
+        app = self.app
+        app.new_case()
+        app.txt_desc.insert("1.0", "Der Text ist im Spiel leer")
+        self.assertTrue(app.may_send() and not self.page.row_proof.winfo_manager())
+        app._last_bug_analysis, app._result = "### Ursache\nDer Schlüssel foo_bar_x fehlt in der Datei a.yml", "unklar"
+        self.assertTrue(self.page._guessed("Der Schlüssel `foo_bar_x` fehlt in der Datei a.yml"))
+        self.assertFalse(self.page._guessed("Das habe ich selbst herausgefunden, ganz ohne KI."))
+        app._result = "belegt"
+        self.assertFalse(self.page._guessed("Der Schlüssel `foo_bar_x` fehlt in der Datei a.yml"))
+
+
+class InMidas(test_sweep.InTheTool):
+    def test_verdicts_by_hand_rate_and_drafts(self):
+        app, win = self.app, self.win
+        self.answer = lambda p: "\n".join(f'P{n} | A | "leader_class" | passt nicht' for n in range(1, 14))
+        with mock.patch.object(sweep, "quoted", lambda *a: True), mock.patch.object(win.area, "excused", lambda *a: False):
+            win.run_ai()
+            self.wait()
+        doubt = [i for i, g in win.rows.items() if g.level == sweep.MAYBE and not g.own]
+        self.assertGreater(len(doubt), 1)
+        self.assertIn("0 von 0 geprüften", win.var_rate.get())
+        win.tree.selection_set(doubt[0])
+        app.update()
+        box = sweep.Judge(win)
+        self.assertEqual(str(box.btn.cget("state")), "disabled")
+        box.var.set("widerlegt")
+        box.why.set("steht so im Grundspiel")
+        box.save()
+        self.assertIn("0 von 1 geprüften Funden bestätigt, 1 widerlegt", win.var_rate.get())
+        win.tree.selection_set(doubt[0])
+        app.update()
+        self.assertEqual(str(win.btn_make.cget("state")), "disabled")                          # Widerlegtes wird kein Entwurf
+        win.tree.selection_set(doubt[1])
+        win.make()
+        case, = app.known_cases
+        self.assertTrue(case.held)
+        win.judge([win.rows[doubt[1]]], v.CLAUDE, "bestätigt", "ist so")
+        app.update()
+        app.refresh_cases()
+        self.assertFalse(app.known_cases[0].unproven)                                          # nachträglich bestätigt: frei
+        cases.write_fields(case.file, status="abgelehnt")
+        app.refresh_cases()
+        win.regroup()
+        self.assertIn("0 von 2", win.var_rate.get())                                           # die Entwickler gelten vor Claude
+        win.load()
+        self.assertIn("0 von 2", win.var_rate.get())
+        sweep.Rates(win).destroy()
+
+
+for _name in [n for n in dir(test_sweep.InTheTool) if n.startswith("test_")]:                  # die laufen schon in test_sweep.py
+    setattr(InMidas, _name, None)
+
+
+if __name__ == "__main__":
+    unittest.main()
