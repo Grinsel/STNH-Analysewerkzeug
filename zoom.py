@@ -18,7 +18,7 @@ from pathlib import Path
 import winhelp
 
 LEVELS = (80, 90, 100, 110, 125, 150)
-NEED = (1000, 672)                               # so viel braucht das Fenster „Einstellungen“ höchstens, bei Vergrößerung 1
+NEED = (1000, 660)                               # so viel braucht das Fenster „Einstellungen“ höchstens, bei Vergrößerung 1
 TITLE = 32                                       # Titelleiste von Windows
 SCRIPT = Path(__file__).resolve().parent / "STNH Loc Scanner.pyw"
 
