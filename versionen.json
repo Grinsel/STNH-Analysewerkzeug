@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.165.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS erkennt beim Vorschlagen von Sammelfällen, wenn ein vorhandener Fall denselben Eintrag schon nennt. Solche Funde sind nicht vorgewählt, ein Knopf öffnet den Fall",
+   "Auch ein sicherer Fund lässt sich als „kein Fehler“ ablegen („✎ Urteil eintragen …“). Er kommt erst wieder, wenn sich der Eintrag ändert",
+   "Titel und Tabelle sagen, was die Zahlen bedeuten: „7 Ursachen, 65 Einträge“"
+  ],
+  "en": [
+   "When suggesting collective cases, MIDAS notices if an existing case already names the same entry. Such findings are not preselected, a button opens the case",
+   "A certain finding can now be filed as “not a bug” too (“✎ Enter verdict …”). It only comes back when the entry changes",
+   "Title and table say what the numbers mean: “7 causes, 65 entries”"
+  ],
+  "fi": [
+   "Kootapauksia ehdottaessaan MIDAS huomaa, jos olemassa oleva tapaus mainitsee jo saman merkinnän. Tällaisia löytöjä ei valita valmiiksi, ja painike avaa tapauksen",
+   "Myös varman löydön voi merkitä arviolla ”ei vika” (”✎ Kirjaa arvio …”). Se palaa vasta, kun merkintä muuttuu",
+   "Otsikko ja taulukko kertovat, mitä luvut tarkoittavat: ”7 syytä, 65 merkintää”"
+  ]
+ },
+ {
   "version": "1.164.1",
   "datum": "27.12.2026",
   "de": [

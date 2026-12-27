@@ -28,11 +28,12 @@ FOUND = [group("TITEL", "desc_a"), group("Energie", "mod_b", "mod_c")]
 class Rules(unittest.TestCase):
     def test_one_case_one_line_per_finding(self):
         d = collect.draft(textrefs, FOUND, "", "aaaa1111", "beta", "sweep")
-        self.assertEqual(d["title"], "Verweise in Texten: Auf Deutsch falsch, 3 Funde")
+        self.assertEqual(d["title"], "Verweise in Texten: Auf Deutsch falsch, 2 Ursachen, 3 Einträge")
         self.assertEqual(sum(x.startswith("- ") for x in d["desc"].split("\n")), 3)
         problem = d["bugreport"]["txt"]["problem"]
         self.assertEqual((problem.count("\n- "), "a/b_l_german.yml:2" in problem), (3, True))
-        self.assertEqual(d["bugreport"]["vars"]["title_en"], "Text reference: wrong in German, 3 findings")
+        self.assertEqual(d["bugreport"]["vars"]["title_en"], "Text reference: wrong in German, 2 causes, 3 entries")
+        self.assertEqual(collect.titles(textrefs, [group("X", "a"), group("Y", "b")])[0], "Verweise in Texten: Auf Deutsch falsch, 2 Funde")      # je Ursache ein Eintrag: eine Zahl genügt
         self.assertEqual(rp.german_left(problem), [])
 
     def test_a_suspicion_stays_one(self):

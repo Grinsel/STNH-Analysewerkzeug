@@ -1,7 +1,7 @@
 # Siebenundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel baut Punkt für Punkt)
-Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0. G188 in 1.164.1.
+Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0. G188 in 1.164.1. G190 in 1.165.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -211,3 +211,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Die Spalte heißt „Urteil“ und ist nie leer. Die Quelle steht in Klammern dahinter. Was nur im Buch steht, zählt mit, auch für „Entwürfe anlegen“ und Sammelfälle: Was die Entwickler widerlegt haben, wird kein Entwurf mehr.
 - Hat die lokale KI nichts zu tun, steht dort dein Satz mit der Zahl.
 - Ein Test vergleicht für beide Quellen die Zahl oben mit den Zeilen darunter.
+
+### G190 Bekanntes auch bei neuen Regeln (1.165.0)
+
+- Nennt ein Fall denselben Schlüssel in Titel, Beschreibung, Suchbegriffen oder Kennungen, steht er in der neuen Spalte „Vielleicht schon in“. Der Fund ist dann nicht vorgewählt, „↗ Fall öffnen“ führt hin. Als bekannt gilt er dadurch nicht.
+- „✎ Urteil eintragen …“ geht jetzt auch bei sicheren Funden: „kein Fehler“ oder „doch ein Fehler“, vorbelegt mit der neuen Quelle „Tester“. Danach fehlt der Fund in Vorschlägen und Entwürfen. In der Trefferquote zählt er nicht mit, die gilt nur für Verdachtsfälle.
+- **Wichtig:** Dafür braucht jeder Fund eine Kennung seines Eintrags. Ältere Stände haben sie bei sicheren Funden noch nicht, also einmal „▶ Prüfen, ohne KI“ starten.
+- Titel: „7 Ursachen, 65 Einträge“, bei gleicher Zahl weiter „9 Funde“. In der Tabelle stehen beide Zahlen als eigene Spalten.

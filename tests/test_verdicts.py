@@ -8,6 +8,7 @@ from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
+import bundles  # noqa: E402
 import cases  # noqa: E402
 import collect  # noqa: E402
 import proof  # noqa: E402
@@ -149,6 +150,10 @@ class Locked(AppCase):
         self.assertFalse(self.page._guessed("Der Schlüssel `foo_bar_x` fehlt in der Datei a.yml"))
 
 
+def verdicts_shown(box) -> list[str]:
+    return [w.cget("text") for f in box.winfo_children() for r in f.winfo_children() for w in r.winfo_children() if w.winfo_class() == "TRadiobutton"]
+
+
 class InMidas(test_sweep.InTheTool):
     def test_verdicts_by_hand_rate_and_drafts(self):
         app, win = self.app, self.win
@@ -216,6 +221,33 @@ class InMidas(test_sweep.InTheTool):
         win.run_ai()                                                                           # nichts mehr zu tun: Der Knopf sagt es
         self.wait()
         self.assertIn("Die lokale KI ist fertig. Für die", win.var_state.get())
+
+    def test_a_certain_finding_can_be_no_bug(self):
+        app, win = self.app, self.win
+        win.run()
+        self.wait()
+        before = win.var_rate.get()
+        i, g = next((i, g) for i, g in win.rows.items() if g.level == sweep.SURE)
+        win.tree.selection_set(i)
+        app.update()
+        self.assertEqual(str(win.btn_judge.cget("state")), "normal")
+        box = sweep.Judge(win)
+        self.assertEqual(verdicts_shown(box), ["kein Fehler", "doch ein Fehler"])
+        box.var.set(v.NO)
+        box.why.set("nur eine Hilfseigenschaft")
+        box.save()
+        g = win.rows[i]
+        self.assertEqual((g.standing, g.refuted, g.ready, win.tree.set(i, "claude")), ("kein Fehler (Tester)", True, False, "kein Fehler (Tester)"))
+        self.assertEqual(win.var_rate.get(), before)                                           # die Quote zählt nur Verdachtsfälle
+        self.assertFalse(any(g in b.found for b in bundles.propose(win.area, win.found, [], app.edition)))
+        self.assertEqual(sweep.create(win.area, [g], app.CASES, "v", "beta"), [])
+        win.run()                                                                              # noch einmal geprüft, der Eintrag ist derselbe
+        self.wait()
+        self.assertTrue(win.rows[i].refuted)
+        for x in win.state_.sure:
+            x["mark"] = "anders"                                                               # der Eintrag hat sich geändert: Der Fund kommt wieder
+        win.regroup()
+        self.assertEqual((win.rows[i].standing, win.rows[i].ready), ("sicher", True))
 
     def test_the_book_counts_even_if_the_entry_forgot(self):
         win = self.win

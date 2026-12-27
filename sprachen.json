@@ -10043,10 +10043,6 @@
   "en": "Enter verdict",
   "fi": "Kirjaa arvio"
  },
- "Für Funde, die außerhalb von MIDAS geprüft wurden": {
-  "en": "For findings that were checked outside MIDAS",
-  "fi": "Löydöksille, jotka on tarkistettu MIDASin ulkopuolella"
- },
  "Die Datei mit den Urteilen (grosspruefung/urteile.json) ist nicht lesbar. Neue Urteile werden nicht dauerhaft gespeichert.": {
   "en": "The file with the verdicts (grosspruefung/urteile.json) cannot be read. New verdicts are not saved permanently.",
   "fi": "Arvioiden tiedostoa (grosspruefung/urteile.json) ei voi lukea. Uusia arvioita ei tallenneta pysyvästi."
@@ -11778,5 +11774,49 @@
  "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt, {} unklar.": {
   "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted, {} unclear.",
   "fi": "Ilman tekoälyä löydetyt epäilyt: {}/{} tarkistetuista löydöistä vahvistettu, {} kumottu, {} epäselvää."
+ },
+ "Ursachen": {
+  "en": "Causes",
+  "fi": "Syyt"
+ },
+ "Einträge": {
+  "en": "Entries",
+  "fi": "Merkinnät"
+ },
+ "Vielleicht schon in": {
+  "en": "Maybe already in",
+  "fi": "Ehkä jo tapauksessa"
+ },
+ "1 Fund kommt vielleicht schon in einem anderen Fall vor und ist nicht vorgewählt.": {
+  "en": "1 finding may already be in another case and is not preselected.",
+  "fi": "1 löytö on ehkä jo toisessa tapauksessa, eikä sitä ole valittu valmiiksi."
+ },
+ "{} Funde kommen vielleicht schon in anderen Fällen vor und sind nicht vorgewählt.": {
+  "en": "{} findings may already be in other cases and are not preselected.",
+  "fi": "{} löytöä on ehkä jo muissa tapauksissa, eikä niitä ole valittu valmiiksi."
+ },
+ "Vielleicht schon in „{}“ enthalten.": {
+  "en": "Maybe already in “{}”.",
+  "fi": "Ehkä jo tapauksessa ”{}”."
+ },
+ "Für Funde, die außerhalb von MIDAS geprüft wurden, und für sichere, die kein Fehler sind": {
+  "en": "For findings that were checked outside MIDAS, and for certain ones that are not a bug",
+  "fi": "Löydöille, jotka on tarkistettu MIDASin ulkopuolella, ja varmoille, jotka eivät ole vikoja"
+ },
+ "kein Fehler": {
+  "en": "not a bug",
+  "fi": "ei vika"
+ },
+ "doch ein Fehler": {
+  "en": "a bug after all",
+  "fi": "sittenkin vika"
+ },
+ "Kein Fehler. Stimmt das nicht, zuerst das Urteil ändern.": {
+  "en": "Not a bug. If that is wrong, change the verdict first.",
+  "fi": "Ei vika. Jos se ei pidä paikkaansa, muuta ensin arvio."
+ },
+ "Tester": {
+  "en": "Tester",
+  "fi": "Testaaja"
  }
 }

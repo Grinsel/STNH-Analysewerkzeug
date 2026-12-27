@@ -13,10 +13,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 YES, NO, OPEN = "bestätigt", "widerlegt", "unklar"
-DEV, TEST, CLAUDE = SOURCES = ("Entwickler", "Test im Spiel", "Claude")      # bei Widerspruch gilt, was weiter vorn steht
+DEV, TEST, HAND, CLAUDE = SOURCES = ("Entwickler", "Test im Spiel", "Tester", "Claude")      # bei Widerspruch gilt, was weiter vorn steht
 RIGHT = ("bestätigt", "angenommen", "in Entwicklung behoben", "Tester sagt: behoben", "behoben")
 WRONG = ("abgelehnt", "so gewollt")
 OWN = "ohne KI"                                  # statt eines Modells
+CERTAIN = "sicher"                               # auch das: Der Fund war sicher, jemand hat ihn trotzdem beurteilt. Er zählt in keiner Quote
 ENOUGH = 20                                      # erst ab so vielen geprüften Funden steht Prozent da
 
 
@@ -74,10 +75,10 @@ class Book:
         return min((r for r in self.rows if self._same(r, f)), key=lambda r: SOURCES.index(r["by"]), default=None)
 
     def valid(self, edition: str, area: str) -> list[dict]:
-        """Je Fund ein Urteil, das der stärksten Quelle."""
+        """Je Verdachtsfall ein Urteil, das der stärksten Quelle."""
         best: dict[tuple, dict] = {}
         for r in self.rows:
-            if (r.get("edition"), r.get("area")) == (edition, area):
+            if (r.get("edition"), r.get("area")) == (edition, area) and r.get("model") != CERTAIN:
                 key = r.get("kind"), r.get("cause"), r.get("mark", "")
                 if key not in best or SOURCES.index(r["by"]) < SOURCES.index(best[key]["by"]):
                     best[key] = r

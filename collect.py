@@ -36,11 +36,15 @@ def rows(found: list) -> list[dict]:
 
 
 def titles(area, found: list) -> tuple[str, str]:
-    """Vorschlag, deutsch und englisch: Bereich, Ursache, Anzahl."""
+    """Vorschlag, deutsch und englisch: Bereich, Ursache, Anzahl. Trifft eine Ursache mehrere Einträge, stehen beide Zahlen da."""
     kinds, n = list(dict.fromkeys(g.kind for g in found)), len(rows(found))
     one = kinds[0] if len(kinds) == 1 else ""
-    return (f"{area.NAME}: " + (f"{one}, " if one else "") + (f"{n} Funde" if n != 1 else "1 Fund"),
-            f"{area.ENGLISH}: " + (f"{KIND_EN.get(one, 'same cause')}, " if one else "") + (f"{n} findings" if n != 1 else "1 finding"))
+    m = len(found)
+    de = f"{n} Funde" if n != 1 else "1 Fund"
+    en = f"{n} findings" if n != 1 else "1 finding"
+    if m != n:
+        de, en = (f"{m} Ursachen" if m != 1 else "1 Ursache") + f", {n} Einträge", (f"{m} causes" if m != 1 else "1 cause") + f", {n} entries"
+    return f"{area.NAME}: " + (f"{one}, " if one else "") + de, f"{area.ENGLISH}: " + (f"{KIND_EN.get(one, 'same cause')}, " if one else "") + en
 
 
 def german(r: dict) -> str:

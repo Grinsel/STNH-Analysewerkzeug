@@ -108,6 +108,26 @@ class InTheTool(AppCase):
         self.assertEqual(d[f.stem]["title"], "Alter Sammelfall")
         w.destroy()
 
+    def test_a_case_that_names_the_same_entry(self):
+        """Von Hand oder von Claude angelegt, seine Kennungen passen nicht zur Regel. Trotzdem soll keine doppelte Meldung entstehen."""
+        app = self.app
+        app.CASES.mkdir(exist_ok=True)
+        f = app.CASES / "2026-12-27_171302.json"
+        f.write_text(json.dumps({"when": "2026-12-27 17:13", "title": "Doppelte Werte", "desc": "leader_trait_a hat den Wert zweimal", "status": "Entwurf"}), encoding="utf-8")
+        app.refresh_cases()
+        self.found[:] = [group("leader_trait_a", level="sicher"), group("leader_trait_b", level="sicher")]
+        w = self.open()
+        b, = w.list
+        self.assertEqual(([g.cause for g in b.inside], b.maybe[0].id, [g.known for g in b.found]), (["leader_trait_b"], f.stem, ["", ""]))      # nicht vorgewählt, aber auch nicht bekannt
+        self.assertEqual([w.rows.set(i, "there") for i in w.rows.get_children()], ["Doppelte Werte", ""])
+        self.assertIn("Doppelte Werte", w.lbl_there.cget("text"))
+        w.btn_there.invoke()
+        self.assertEqual(app.case_id(create=False), f.stem)
+        w.rows.selection_set("0")
+        w.toggle(type("E", (), {"keysym": "space", "x": 0, "y": 0})())                        # wer nachgesehen hat, kann ihn dazunehmen
+        self.assertEqual(len(b.inside), 2)
+        w.destroy()
+
     def test_joined_by_hand(self):
         w = self.open()
         w.tree.selection_set("0", "1")
