@@ -18,6 +18,7 @@ import bugsearch
 import casefiles
 import cases as cs
 import chain
+import devtalk
 import digest
 import gamecrash
 import hardware
@@ -294,6 +295,8 @@ class ReportPage(stepkeys.StepKeys):
         self.tip_status = tip(self.cmb_status, "")._tip
         self.cmb_status.pack(side="left", padx=4)
         self.cmb_status.bind("<<ComboboxSelected>>", lambda e: self.set_status(cs.STATUS[self.cmb_status.current()]))
+        app.btns_talk.append(tip(ttk.Button(cs_row, text=devtalk.button(0), command=app.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten"))
+        app.btns_talk[-1].pack(side="left", padx=(4, 0))
         ttk.Label(cs_row, text="Link zum Beitrag:").pack(side="left", padx=(8, 0))
         self.var_link = tk.StringVar()
         ent = ttk.Entry(cs_row, textvariable=self.var_link)

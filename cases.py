@@ -187,6 +187,7 @@ class Case:
     suggestion: str = ""        # Kennung des Vorschlags, der daraus entstanden ist
     report: str = ""            # Bericht im Berichte-Repo, aus dem der Fall stammt (pullcase.py)
     asked: int = 0              # Rückfragen der Entwickler, die auf eine Antwort warten (devtalk.py)
+    talks: int = 0              # Nachrichten im Verlauf mit dem Entwickler
     into: str = ""              # Titel des Hauptfalls, in dem dieser aufgegangen ist (merge.py)
     words: frozenset = frozenset()                          # Wörter mit Unterstrich aus Titel und Beschreibung, klein: mögliche Schlüssel
 
@@ -346,7 +347,7 @@ class CaseIndex:
                                              case_files(d), what.startswith("localisation/"),
                                              d.get("bugreport", {}).get("edition", ""),
                                              result=d["result"] if d.get("result") in RESULTS else result_of(d.get("analysis", ""), d.get("verdict", "")),
-                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), suggestion=str(d.get("suggestion") or ""), auto=d.get("auto", ""), forum=forum, tags=tuple(tags_of(d.get("bugreport", {})) or ()), level=glance.level(d), level_word=glance.word(d), asked=devtalk.waiting(d.get("dialog")), report=str(d.get("report") or ""),
+                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), suggestion=str(d.get("suggestion") or ""), auto=d.get("auto", ""), forum=forum, tags=tuple(tags_of(d.get("bugreport", {})) or ()), level=glance.level(d), level_word=glance.word(d), asked=devtalk.waiting(d.get("dialog")), talks=len(devtalk.clean(d.get("dialog"))), report=str(d.get("report") or ""),
                                              into=str(d["merged_into"].get("title", "")) if isinstance(d.get("merged_into"), dict) else "", words=_words(f"{title}\n{forum}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None

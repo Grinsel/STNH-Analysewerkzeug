@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -303,3 +303,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Verschieben: Ab acht Pixeln Weg wird gezogen, darunter ist es ein Klick zum Sortieren. In Listen mit Gruppen bleibt die Spalte mit den Namen vorn.
 - CSV: im Rechtsklick auf eine Überschrift. Listen mit Gruppen (Prüfungen, Log-Fehler, Abhängigkeiten) haben den Punkt nicht, dort passt eine flache Datei schlecht. Die vorhandenen Ausgaben sind unverändert.
 - Gemerkte Filter: „💾 Merken …“ über der Liste oder im Rechtsklick. Gibt es einen Wert nicht mehr, fällt er weg, und über der Liste steht, welcher.
+
+**G128 · Verlauf und Nebenbefund leicht finden, 1.124.0**
+
+- „💬 Entwickler …“ steht an den drei Stellen, der alte Knopf unten rechts ist weg. Mit Nachrichten heißt er „💬 Entwickler (3)“.
+- In „Meldungen“ steht 💬 vor jedem Fall mit Nachrichten, bei offener Frage 💬❓. Ein Klick darauf öffnet den Fall mit seinem Verlauf, das Fenster gehört ja zum offenen Fall. Am Filter von „Titel“ gibt es dazu „mit Nachrichten“.
+- „＋ Neuer Fall aus Markierung“ erscheint oben rechts, sobald „KI-Analyse“ gewählt ist, auch im Rechtsklick. Danach steht daneben „↗ Fall öffnen“.
+- Claude nennt Nebenbefunde jetzt in einem eigenen Abschnitt und offene Prüfungen getrennt darunter. „Nicht geprüft“ ist also kein Nebenbefund. In alten Antworten fehlt der Abschnitt, dort markierst du weiter selbst.
+- Sternchen und Akzente sind in „KI-Analyse“ nur verdeckt. Gespeichert wird der Text unverändert.
+- **Frage:** Der Knopf „Verlauf“ unten im Hauptfenster zeigt das Protokoll des Werkzeugs. Soll er „Protokoll“ heißen, damit er nicht mehr in die Irre führt?

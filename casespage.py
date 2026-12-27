@@ -5,6 +5,7 @@ import json
 import threading
 import tkinter as tk
 from pathlib import Path
+from tkinter import font as tkfont
 from tkinter import messagebox, ttk
 
 import batch
@@ -72,6 +73,8 @@ class CasesPage:
         many.add(ttk.Label(many, textvariable=self.var_marked, style="Head.TLabel"))
         many.add(ttk.Label(many, text="Status setzen:"), self.cmb_set)
         many.add(tip(ttk.Button(many, text="🏷 Tags …", command=self.pick_tags), "Tags für alle markierten Fälle setzen oder wegnehmen"))
+        self.btn_talk = tip(ttk.Button(many, text=devtalk.button(0), command=self.dev_talk, state="disabled"), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten")
+        many.add(self.btn_talk)
         self.btn_many_local = ttk.Button(many, text="🖥  Lokal analysieren", command=lambda: self.analyse("ollama"))
         self.model = ""                                     # leer = wie oben eingestellt
         self.cmb_model = ttk.Combobox(many, state="readonly", width=20)
@@ -123,6 +126,7 @@ class CasesPage:
         self.tree.bind("<Return>", lambda e: self.open_case())
         self.tree.bind("<<TreeviewSelect>>", lambda e: (self._show_hint(), self._show_bar()))
         self.tree.bind("<Button-3>", self._menu)
+        self.tree.bind("<Button-1>", self._sign_clicked)
         CellTip(self.tree, "status", lambda i: cs.in_forum(self.shown[i].status) if i in self.shown else "")
         self.dots = glance.Dots(self.tree, "result", int(10 * app.scale), lambda i: glance.COLOURS[self.shown[i].level][int(app.dark)] if i in self.shown and self.shown[i].level else "")
         self.pills = look.Pills(app, self.tree, "status", lambda i: (self.shown[i].status, tr(self.shown[i].status)) if i in self.shown else ("", ""))
@@ -201,7 +205,7 @@ class CasesPage:
         for c in rows:
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
-            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), (devtalk.SIGN + " " if c.asked else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", self._about(c), ", ".join(c.tags), c.day,
+            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", self._about(c), ", ".join(c.tags), c.day,
                                                           "✓" if c.link else "", (tr(ARCHIVE) if c.archived else "") + (f" → {c.into}" if c.into else ""),
                                                           self._hint_text(c), c.forum))
         self.tree.selection_set([i for i in chosen if i in self.shown])
@@ -234,7 +238,7 @@ class CasesPage:
     # ---------- Filter ----------
     def _parts(self, c: cs.Case, col: str) -> list[str]:
         """Werte einer Zelle zum Filtern, deutsch."""
-        got = {"status": lambda: [c.status], "kind": lambda: [self._kind(c)], "title": lambda: [devtalk.ASKED] if c.asked else [], "plan": lambda: [c.size, c.way, "wartet auf Claude" if c.wait else ""],
+        got = {"status": lambda: [c.status], "kind": lambda: [self._kind(c)], "title": lambda: [devtalk.ASKED] * bool(c.asked) + [devtalk.TALKED] * bool(c.talks), "plan": lambda: [c.size, c.way, "wartet auf Claude" if c.wait else ""],
                "result": lambda: [c.level_word if c.level else ""], "tags": lambda: list(c.tags), "where": lambda: [ARCHIVE if c.archived else ""], "retest": lambda: self._hint_parts(c)}[col]()
         return [x for x in got if x]
 
@@ -398,6 +402,8 @@ class CasesPage:
         n = len(self.tree.selection())
         if n:                                                # sonst stünde kurz „0 markiert“ da
             self.var_marked.set(f"{n} markiert")
+            one = self.shown.get(self.tree.selection()[0]) if n == 1 else None
+            self.btn_talk.configure(text=devtalk.button(one.talks if one else 0), state="normal" if one and not one.kind else "disabled")
         self.bar.show(bool(n))
 
     def _show_hint(self):
@@ -574,7 +580,7 @@ class CasesPage:
         idea = one and not sel[0].kind and suggest.find(self.app.SUGGESTIONS, self._idea_of(sel[0]))
         m.add_command(label=tr("↗ Vorschlag dazu öffnen" if idea else "💡 Vorschlag daraus machen …"), command=(lambda: self.app.open_suggestion(idea)) if idea else self.to_suggestion,
                       state="normal" if one and not sel[0].kind and not busy else "disabled")
-        m.add_command(label=tr("💬 Rückfrage vom Entwickler …"), command=self.dev_talk, state="normal" if one and not sel[0].kind and not busy else "disabled")
+        m.add_command(label=tr(devtalk.button(sel[0].talks if one else 0)), command=self.dev_talk, state="normal" if one and not sel[0].kind and not busy else "disabled")
         m.add_separator()
         m.add_command(label="⧉ " + tr("Zusammenlegen …") + (f" ({len(sel)})" if len(sel) > 1 else ""), command=self.join, state="normal" if len(sel) > 1 and not busy else "disabled")
         rest = [c for c in sel if not c.archived]
@@ -587,6 +593,16 @@ class CasesPage:
             m.add_command(label="🗑 " + tr("Alle automatisch gefundenen Entwürfe löschen …") + f" ({len(auto)})", command=lambda: self.delete(auto),
                           state="disabled" if busy else "normal")
         return m
+
+    def _sign_clicked(self, e):
+        """Das Zeichen vor dem Titel öffnet gleich den Verlauf."""
+        t = self.tree
+        c = self.shown.get(t.identify_row(e.y)) if t.identify_region(e.x, e.y) == "cell" and t.table.column_at(e.x) == "title" else None
+        if not c or not c.talks or e.state & 0x5:            # mit Umschalt oder Strg wird markiert
+            return
+        sign = tkfont.Font(t, font=ttk.Style(t).lookup("Treeview", "font") or "TkDefaultFont").measure((devtalk.OPEN if c.asked else devtalk.SIGN) + " ")
+        if (box := t.bbox(c.id, "title")) and e.x < box[0] + sign + round(6 * self.app.scale):
+            t.after_idle(lambda: (t.selection_set(c.id), self.dev_talk()))
 
     def dev_talk(self):
         """Fall öffnen, dann das Fenster mit seinen Rückfragen."""

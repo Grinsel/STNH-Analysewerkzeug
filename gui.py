@@ -96,7 +96,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.123.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.124.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1028,6 +1028,8 @@ class App(tk.Tk):
         ttk.Button(cr, text="📂 Debug", command=self.open_debug).pack(side="right")
         ttk.Button(cr, text="＋ Neuer Fall", command=self.new_case).pack(side="right", padx=4)
         ttk.Button(cr, text="Laden", command=self.load_case).pack(side="right")
+        self.btns_talk = [tip(ttk.Button(cr, text=devtalk.button(0), command=self.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten")]      # der zweite steht im Bugreport
+        self.btns_talk[0].pack(side="right", padx=(0, 4))
         self.cmb_cases = ttk.Combobox(cr, state="readonly", width=30)
         self.cmb_cases.pack(side="left", padx=4, fill="x", expand=True)
         self.cmb_cases.log_value = lambda: self._case_files[i].stem if 0 <= (i := self.cmb_cases.current()) < len(self._case_files) else "keiner"
@@ -1172,7 +1174,6 @@ class App(tk.Tk):
         self.btn_ask = ttk.Button(side, text="☁ Fragen", command=self.ask_claude)
         self.btn_ask.pack(fill="x")
         ttk.Button(side, text="⤢ Großes Fenster", command=self.ask_window).pack(fill="x", pady=(4, 0))
-        tip(ttk.Button(side, text="💬 Vom Entwickler …", command=self.dev_talk), "Rückfragen der Entwickler festhalten, prüfen und beantworten").pack(fill="x", pady=(4, 0))
         self.txt_ask = self._textbox(ask, height=4, mono=False)
         self.txt_ask.configure(width=30)                     # wächst mit; breiter verdrängt er in schmalen Fenstern den Bildlauf
         self.txt_ask.bind("<Control-Return>", lambda e: self._ask_key())
@@ -1185,8 +1186,13 @@ class App(tk.Tk):
         self.btn_gaps = ttk.Button(right, text="🌐 Sprachlücken …", style="Small.TButton", command=lambda: langgaps.Window(self))      # erst zu sehen, wenn es welche gibt
         self.btn_comment = tip(ttk.Button(right, text="💬 Kommentar übersetzen", style="Small.TButton", command=self.translate_comments),
                                "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen")      # nur zu sehen, wenn es welche gibt
+        self.btn_side = tip(ttk.Button(right, text="＋ Neuer Fall aus Markierung", style="Small.TButton", command=self.side_case), "Macht aus dem markierten Text einen eigenen Entwurf, ohne KI. Der offene Fall bleibt offen.")      # nur bei „KI-Analyse“
+        self.btn_side_open = ttk.Button(right, text="↗ Fall öffnen", style="Small.TButton", command=self.open_side_case)
+        self._side_file: Path | None = None
+        self._side_shown = None
         self.txt_bug_ctx = self._textbox(self.bug_nb)
         self.txt_bug_ai = self._textbox(self.bug_nb, mono=False)
+        self.txt_bug_ai.bind("<Button-3>", self._ai_menu)
         self.glance_box = glance.Box(self, self.txt_bug_ai)
         self.bug_nb.add(self.txt_bug_ctx.master, text="Fundstellen")
         self.bug_nb.add(self.txt_bug_ai.master, text="KI-Analyse")
@@ -1460,6 +1466,7 @@ class App(tk.Tk):
                 self.btn_gaps.place(in_=self.bug_nb, relx=1, x=-int(50 * self.scale) - (self.btn_comment.winfo_reqwidth() + int(6 * self.scale) if want else 0), y=int(4 * self.scale), anchor="ne")
             else:
                 self.btn_gaps.place_forget()
+        self._show_side()
         if self.lbl_title.cget("text") != (guess := self.guessed_title()):
             self.lbl_title.configure(text=guess)
         if not self._busy:
@@ -3356,6 +3363,55 @@ class App(tk.Tk):
         if not place.other:
             self.save_case()
 
+    def _show_side(self):
+        """Die Knöpfe „Neuer Fall aus Markierung“ und „Fall öffnen“ gehören zum Reiter „KI-Analyse“."""
+        on = self.bug_nb.select() == str(self.txt_bug_ai.master) and bool(self.txt_bug_ai.get("1.0", "2.0").strip())
+        left = [b for b in (self.btn_comment, self.btn_gaps) if b.winfo_manager()]      # die liegen schon da
+        if (now := (on, len(left), bool(self._side_file))) == self._side_shown:
+            return
+        self._side_shown = now
+        x = -int(50 * self.scale) - sum(b.winfo_reqwidth() + int(6 * self.scale) for b in left)
+        for b, want in ((self.btn_side, on), (self.btn_side_open, on and bool(self._side_file))):
+            if want:
+                b.place(in_=self.bug_nb, relx=1, x=x, y=int(4 * self.scale), anchor="ne")
+                x -= b.winfo_reqwidth() + int(6 * self.scale)
+            else:
+                b.place_forget()
+
+    def side_case(self):
+        """Markierter Text der KI-Analyse -> eigener Entwurf."""
+        t = self.txt_bug_ai
+        text = t.get("sel.first", "sel.last").strip() if t.tag_ranges("sel") else ""
+        if not text:
+            self.var_info.set("Bitte zuerst in „KI-Analyse“ den Text markieren, aus dem ein Fall werden soll.")
+            return
+        f, said = devtalk.side_case(self, text, self.case_id(), self)
+        self.var_info.set(said)
+        if f:
+            self._side_file = f
+            self._show_side()
+
+    def open_side_case(self):
+        if self._side_file and self._side_file.is_file() and not self._busy:
+            f, self._side_file = self._side_file, None
+            self.open_case_file(f)
+            self.report_page.edit_title()
+        self._show_side()
+
+    def _ai_menu(self, e):
+        t, m = self.txt_bug_ai, tables.new_menu(self.txt_bug_ai)
+        on = "normal" if t.tag_ranges("sel") else "disabled"
+        m.add_command(label=tr("Kopieren"), command=lambda: self.copy_str(t.get("sel.first", "sel.last")), state=on)
+        m.add_command(label=tr("＋ Neuer Fall aus Markierung"), command=self.side_case, state=on)
+        try:
+            m.tk_popup(e.x_root, e.y_root)
+        finally:
+            m.grab_release()
+
+    def polish_ai(self):
+        """Sternchen und Akzente der KI als Schrift zeigen. Der gespeicherte Text behält sie."""
+        devtalk.polish(self.txt_bug_ai)
+
     def dev_talk(self):
         """Rückfragen der Entwickler zum offenen Fall."""
         if self._devtalk and self._devtalk.winfo_exists():
@@ -3499,6 +3555,8 @@ class App(tk.Tk):
             else:
                 vals.append(tr("zuletzt") + f" {last} · " + tr("angelegt") + f" {made}")
         self.cmb_cases.configure(values=vals)
+        for b in getattr(self, "btns_talk", ()):
+            b.configure(text=devtalk.button(len(getattr(self, "_dialog", ()))))
         ids = [f.stem for f in files]
         show = chosen if chosen in ids and chosen != getattr(self, "_case_shown", "") else cur
         self._case_shown = cur
@@ -3697,6 +3755,8 @@ class App(tk.Tk):
         self._set_text(self.txt_bug_ctx, self._bug_ctx_text)
         self.deps_page.set_events(re.findall(r"^## ABHÄNGIGKEITEN von (\S+)", self._bug_ctx_text, re.M), show=False)
         self._set_text(self.txt_bug_ai, self._ai_text if case and case == self._ai_of else d.get("ai", ""))
+        self._side_file = None
+        self.polish_ai()
         self._last_bug_analysis = d.get("analysis", "")
         self._verdict = d.get("verdict", "")
         self._result = d.get("result", "")
@@ -4239,6 +4299,7 @@ class App(tk.Tk):
                                     + (f", Urteil {self._verdict}" if self._verdict and not self._follow else ""))
         if self.ai_done:
             self.ai_done(final)
+        self.polish_ai()
 
     # ======================================================================
     @staticmethod

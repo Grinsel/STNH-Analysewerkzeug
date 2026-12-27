@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.124.0",
+  "datum": "27.12.2026",
+  "de": [
+   "„💬 Entwickler“ heißt der Verlauf jetzt überall und steht oben in der Fehlersuche, im Bugreport und in „Meldungen“. In „KI-Analyse“ macht „＋ Neuer Fall aus Markierung“ aus einem Nebenbefund einen eigenen Entwurf, und Sternchen stehen dort nicht mehr im Text."
+  ],
+  "en": [
+   "The history is now called “💬 Developer” everywhere and is at the top of the bug search, in the bug report and in “Messages”. In “AI analysis”, “＋ New case from selection” turns a side finding into its own draft, and asterisks no longer show in the text."
+  ],
+  "fi": [
+   "Keskustelun nimi on nyt kaikkialla ”💬 Kehittäjä”, ja se löytyy virheenhaun yläosasta, virheraportista ja kohdasta ”Viestit”. Tekoälyanalyysissa ”＋ Uusi tapaus valinnasta” tekee sivuhavainnosta oman luonnoksen, eikä tähtiä enää näy tekstissä."
+  ]
+ },
+ {
   "version": "1.123.0",
   "datum": "27.12.2026",
   "de": [

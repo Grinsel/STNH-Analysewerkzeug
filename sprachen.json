@@ -7739,18 +7739,6 @@
   "en": "open question",
   "fi": "avoin kysymys"
  },
- "💬 Vom Entwickler …": {
-  "en": "💬 From developer …",
-  "fi": "💬 Kehittäjältä …"
- },
- "💬 Rückfrage vom Entwickler …": {
-  "en": "💬 Question from developer …",
-  "fi": "💬 Kehittäjän kysymys …"
- },
- "Rückfragen der Entwickler festhalten, prüfen und beantworten": {
-  "en": "Keep, check and answer questions from the developers",
-  "fi": "Tallenna, tarkista ja vastaa kehittäjien kysymyksiin"
- },
  "☁ Mit Claude prüfen": {
   "en": "☁ Check with Claude",
   "fi": "☁ Tarkista Claudella"
@@ -8402,5 +8390,37 @@
  "⚠ „{}“: Das gibt es hier gerade nicht: {}": {
   "en": "⚠ “{}”: not present here right now: {}",
   "fi": "⚠ ”{}”: tätä ei ole täällä juuri nyt: {}"
+ },
+ "💬 Entwickler …": {
+  "en": "💬 Developer …",
+  "fi": "💬 Kehittäjä …"
+ },
+ "💬 Entwickler ({})": {
+  "en": "💬 Developer ({})",
+  "fi": "💬 Kehittäjä ({})"
+ },
+ "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten": {
+  "en": "History with the developer: record, check and answer",
+  "fi": "Keskustelu kehittäjän kanssa: kirjaa, tarkista ja vastaa"
+ },
+ "mit Nachrichten": {
+  "en": "with messages",
+  "fi": "on viestejä"
+ },
+ "＋ Neuer Fall aus Markierung": {
+  "en": "＋ New case from selection",
+  "fi": "＋ Uusi tapaus valinnasta"
+ },
+ "Macht aus dem markierten Text einen eigenen Entwurf, ohne KI. Der offene Fall bleibt offen.": {
+  "en": "Turns the selected text into its own draft, without AI. The open case stays open.",
+  "fi": "Tekee valitusta tekstistä oman luonnoksen, ilman tekoälyä. Avoin tapaus pysyy auki."
+ },
+ "Bitte zuerst in „KI-Analyse“ den Text markieren, aus dem ein Fall werden soll.": {
+  "en": "Please first select the text in “AI analysis” that should become a case.",
+  "fi": "Valitse ensin kohdasta ”Tekoälyanalyysi” teksti, josta tehdään tapaus."
+ },
+ "Kopieren": {
+  "en": "Copy",
+  "fi": "Kopioi"
  }
 }

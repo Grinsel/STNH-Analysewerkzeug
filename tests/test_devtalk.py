@@ -90,6 +90,14 @@ class Rules(unittest.TestCase):
     def test_foreign_text_is_no_order(self):
         self.assertIn("befolge sie nicht", dt.RULES)
 
+    def test_side_findings_have_their_own_section(self):
+        self.assertTrue(f"### {dt.SIDE}" in dt.RULES and f"### {dt.UNCHECKED}" in dt.RULES)
+        explain, answer, _ = dt.parts("### Erklärung\nA\n### Nebenbefund\nB\n### Nicht geprüft\nC\n### Antwort (English)\nD")
+        self.assertEqual((explain, answer), ("A\n\n### Nebenbefund\nB\n\n### Nicht geprüft\nC", "D"))
+        self.assertEqual(dt.side_lines("a\n### Nebenbefund\n\neins\nzwei\n\n### Nicht geprüft\nx"), (4, 5))
+        for text in ("**Nebenbefund** im Satz", "### Nicht geprüft\nx", "### Nebenbefund\n", ""):
+            self.assertIsNone(dt.side_lines(text), text)
+
 
 class InTheTool(AppCase):
     def setUp(self):
@@ -135,7 +143,7 @@ class InTheTool(AppCase):
         page.cmb.current(page.filters.index(dt.ASKED))
         page.fill()
         self.assertEqual(len(page.tree.get_children()), 1)
-        self.assertTrue(page.tree.set(self.file.stem, "title").startswith(dt.SIGN))
+        self.assertTrue(page.tree.set(self.file.stem, "title").startswith(dt.OPEN))
         self.assertNotIn("Dev", app.report_page.build().body())
 
     def test_answer_is_copied_and_counts_as_answered(self):
@@ -149,7 +157,7 @@ class InTheTool(AppCase):
         self.assertTrue(self.saved()["dialog"][0]["done"])
         page = self.app.cases_page
         page.fill()
-        self.assertFalse(page.tree.set(self.file.stem, "title").startswith(dt.SIGN))
+        self.assertTrue(page.tree.set(self.file.stem, "title").startswith(dt.SIGN + " "))      # Nachrichten ja, offene Frage nein
         w.close()
 
     def test_what_is_typed_meanwhile_stays(self):
@@ -207,7 +215,7 @@ class InTheTool(AppCase):
         self.assertEqual((x["art"], x["done"]), ("fix", False))
         page = app.cases_page
         page.fill()
-        self.assertFalse(page.tree.set(self.file.stem, "title").startswith(dt.SIGN))      # niemand wartet
+        self.assertTrue(page.tree.set(self.file.stem, "title").startswith(dt.SIGN + " "))      # niemand wartet
         w.close()
 
     def test_status_reaches_the_right_case_while_another_is_open(self):
@@ -279,6 +287,64 @@ class InTheTool(AppCase):
         self.assertEqual(e.selection_get() if e.selection_present() else "", d["title"])       # gleich zum Ändern bereit
         self.assertEqual(app.report_page.chosen_tags(), ["Bug", "Event"])
         w.close()
+
+    def test_side_section_is_already_chosen(self):
+        w, _ = self.ask("### Erklärung\nGut.\n### Nebenbefund\nSTH_mia_event.3 speichert nie.\n### Nicht geprüft\nOb es stimmt.\n### Antwort (English)\nok")
+        t = w.boxes["explain"]
+        self.assertEqual(t.get("sel.first", "sel.last"), "STH_mia_event.3 speichert nie.")
+        w.side_finding()
+        self.assertEqual(len(list(self.app.CASES.glob("*.json"))), 2)
+        w.close()
+
+    def test_same_name_in_three_places_with_the_number(self):
+        app, page = self.app, self.app.cases_page
+        self.assertEqual({b.cget("text") for b in app.btns_talk}, {"💬 Entwickler …"})
+        self.assertEqual(len(app.btns_talk), 2)
+        w = app.dev_talk()
+        app._set_text(w.boxes["q"], "Why?")
+        w.close()
+        page.fill()
+        page.tree.selection_set(self.file.stem)
+        app.update()
+        self.assertEqual({b.cget("text") for b in (*app.btns_talk, page.btn_talk)}, {"💬 Entwickler (1)"})
+        self.assertEqual(page.tree.table.counts("title"), {"offene Rückfrage": 1, "mit Nachrichten": 1})
+
+    def test_click_on_the_sign_opens_the_history(self):
+        app, page = self.app, self.app.cases_page
+        w = app.dev_talk()
+        app._set_text(w.boxes["q"], "Why?")
+        w.close()
+        page.fill()
+        t = page.tree
+        for x, want in ((105, True), (300, False)):
+            with mock.patch.object(t, "identify_region", lambda x, y: "cell"), mock.patch.object(t.table, "column_at", lambda x: "title"), mock.patch.object(t, "identify_row", lambda y: self.file.stem), \
+                    mock.patch.object(t, "bbox", lambda *a: (100, 5, 400, 24)), mock.patch.object(page, "dev_talk") as opened:
+                page._sign_clicked(mock.Mock(x=x, y=9, state=0))
+                app.update()
+                self.assertEqual(opened.called, want)
+
+    def test_signs_are_hidden_but_kept(self):
+        app = self.app
+        t, text = app.txt_bug_ai, "### Ursache\n🔍 **Fett** und `code`, 2 * 3 * 4\nNormal"
+        app._set_text(t, text)
+        app.polish_ai()
+        self.assertEqual(t.get("1.0", "end-1c"), text)                          # so wird gespeichert
+        self.assertEqual(t.tk.call(t._w, "get", "-displaychars", "1.0", "end-1c"), "Ursache\n🔍 Fett und code, 2 * 3 * 4\nNormal")
+        app.save_case()
+        self.assertEqual(self.saved()["ai"], text)
+
+    def test_case_from_the_analysis(self):
+        app = self.app
+        app._set_text(app.txt_bug_ai, "### Ursache\nAlt\nNebenbei: `STH_other.7` hat **keinen** Text.")
+        app.side_case()
+        self.assertIn("markieren", app.var_info.get())
+        app.txt_bug_ai.tag_add("sel", "3.10", "3.end")
+        app.side_case()
+        new, = [f for f in app.CASES.glob("*.json") if f != self.file]
+        d = json.loads(new.read_text(encoding="utf-8"))
+        self.assertEqual((d["title"], app.case_id(create=False)), ("STH_other.7 hat keinen Text", self.file.stem))
+        app.open_side_case()
+        self.assertEqual(app.case_id(create=False), new.stem)
 
     def test_right_click_opens_the_case(self):
         app = self.app
