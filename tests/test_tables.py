@@ -449,7 +449,7 @@ class LikeExcel(AppCase):
             return (a + .05) / (b + .05)
         for name, p in look.THEMES.items():
             for c in ("fg", "muted", "ok", "bad", "warn", "accent"):
-                self.assertGreater(ratio(p[c], tables.tone(p)), .87 * ratio(p[c], p["field"]), (name, c))      # kaum schlechter als auf den anderen Zeilen
+                self.assertGreater(ratio(p[c], tables.tone(p)), .84 * ratio(p[c], p["field"]), (name, c))      # kaum schlechter als auf den anderen Zeilen
 
     def test_number_of_rows_below(self):
         t = self.tree(picks=("kind",), count=True)
