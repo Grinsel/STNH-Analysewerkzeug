@@ -7924,12 +7924,12 @@
   "fi": "Tila muutettu: {}"
  },
  "Leer. „☁ Mit Claude prüfen“ schreibt hier eine Erklärung.": {
-  "en": "Empty. “☁ Check with Claude” writes an explanation here.",
-  "fi": "Tyhjä. ”☁ Tarkista Claudella” kirjoittaa tähän selityksen."
+  "en": "Empty. “☁ Let Claude double-check” writes an explanation here.",
+  "fi": "Tyhjä. ”☁ Anna Clauden tarkistaa” kirjoittaa tähän selityksen."
  },
  "Leer. „☁ Mit Claude prüfen“ geht auch hier, ist aber nicht nötig.": {
-  "en": "Empty. “☁ Check with Claude” works here too, but is not needed.",
-  "fi": "Tyhjä. ”☁ Tarkista Claudella” toimii myös tässä, mutta ei ole tarpeen."
+  "en": "Empty. “☁ Let Claude double-check” works here too, but is not needed.",
+  "fi": "Tyhjä. ”☁ Anna Clauden tarkistaa” toimii myös tässä, mutta ei ole tarpeen."
  },
  "Leer.": {
   "en": "Empty.",
@@ -10047,22 +10047,6 @@
   "en": "For findings that were checked outside MIDAS",
   "fi": "Löydöksille, jotka on tarkistettu MIDASin ulkopuolella"
  },
- "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft.": {
-  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted, {} not checked yet.",
-  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta."
- },
- "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft, {} unklar.": {
-  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted, {} not checked yet, {} unclear.",
-  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta, {} epäselvää."
- },
- "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft.": {
-  "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted, {} not checked yet.",
-  "fi": "Ilman tekoälyä löydetyt epäilyt: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta."
- },
- "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt, {} noch ungeprüft, {} unklar.": {
-  "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted, {} not checked yet, {} unclear.",
-  "fi": "Ilman tekoälyä löydetyt epäilyt: {}/{} tarkistetusta löydöksestä vahvistettu, {} kumottu, {} vielä tarkistamatta, {} epäselvää."
- },
  "Die Datei mit den Urteilen (grosspruefung/urteile.json) ist nicht lesbar. Neue Urteile werden nicht dauerhaft gespeichert.": {
   "en": "The file with the verdicts (grosspruefung/urteile.json) cannot be read. New verdicts are not saved permanently.",
   "fi": "Arvioiden tiedostoa (grosspruefung/urteile.json) ei voi lukea. Uusia arvioita ei tallenneta pysyvästi."
@@ -10094,10 +10078,6 @@
  "Die Quote sagt, wie viele Funde stimmen. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks. Als geprüft zählt ein Urteil von Claude, ein Test im Spiel oder eine Antwort der Entwickler. Widersprechen sie sich, gelten die Entwickler vor dem Test und der Test vor Claude.": {
   "en": "The rate says how many findings are right. How many bugs the AI misses is only shown by the benchmarks. A verdict by Claude, a test in the game or an answer from the developers counts as checked. If they disagree, the developers come before the test and the test before Claude.",
   "fi": "Osuus kertoo, kuinka moni löydös pitää paikkansa. Vain vertailutestit kertovat, kuinka monta virhettä tekoäly jättää huomaamatta. Tarkistetuksi lasketaan Clauden arvio, testi pelissä tai kehittäjien vastaus. Jos ne ovat ristiriidassa, kehittäjät menevät testin edelle ja testi Clauden edelle."
- },
- "ungeprüft": {
-  "en": "not checked",
-  "fi": "tarkistamatta"
  },
  "Quote": {
   "en": "Rate",
@@ -11746,5 +11726,57 @@
  "Verknüpfung lösen": {
   "en": "Remove link",
   "fi": "Poista linkki"
+ },
+ "wartet auf Urteil": {
+  "en": "waiting for a verdict",
+  "fi": "odottaa arviota"
+ },
+ "Urteil": {
+  "en": "Verdict",
+  "fi": "Arvio"
+ },
+ "Die lokale KI ist fertig, und kein Verdachtsfall wartet auf ein Urteil.": {
+  "en": "The local AI is done, and no suspicion is waiting for a verdict.",
+  "fi": "Paikallinen tekoäly on valmis, eikä mikään epäily odota arviota."
+ },
+ "Die lokale KI ist fertig. Für den einen Verdachtsfall: markieren und „☁ Von Claude gegenprüfen“ oder „✎ Urteil eintragen …“.": {
+  "en": "The local AI is done. For the one suspicion: select it and use “☁ Let Claude double-check” or “✎ Enter verdict …”.",
+  "fi": "Paikallinen tekoäly on valmis. Yksi epäily: valitse se ja käytä ”☁ Anna Clauden tarkistaa” tai ”✎ Kirjaa arvio …”."
+ },
+ "Die lokale KI ist fertig. Für die {} Verdachtsfälle: markieren und „☁ Von Claude gegenprüfen“ oder „✎ Urteil eintragen …“.": {
+  "en": "The local AI is done. For the {} suspicions: select them and use “☁ Let Claude double-check” or “✎ Enter verdict …”.",
+  "fi": "Paikallinen tekoäly on valmis. {} epäilyä: valitse ne ja käytä ”☁ Anna Clauden tarkistaa” tai ”✎ Kirjaa arvio …”."
+ },
+ "1 Verdachtsfall wartet auf ein Urteil": {
+  "en": "1 suspicion is waiting for a verdict",
+  "fi": "1 epäily odottaa arviota"
+ },
+ "{} Verdachtsfälle warten auf ein Urteil": {
+  "en": "{} suspicions are waiting for a verdict",
+  "fi": "{} epäilyä odottaa arviota"
+ },
+ "✕ Alle zeigen": {
+  "en": "✕ Show all",
+  "fi": "✕ Näytä kaikki"
+ },
+ "ohne Urteil": {
+  "en": "no verdict",
+  "fi": "ei arviota"
+ },
+ "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt.": {
+  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted.",
+  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetuista löydöistä vahvistettu, {} kumottu."
+ },
+ "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt, {} unklar.": {
+  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted, {} unclear.",
+  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetuista löydöistä vahvistettu, {} kumottu, {} epäselvää."
+ },
+ "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt.": {
+  "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted.",
+  "fi": "Ilman tekoälyä löydetyt epäilyt: {}/{} tarkistetuista löydöistä vahvistettu, {} kumottu."
+ },
+ "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt, {} unklar.": {
+  "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted, {} unclear.",
+  "fi": "Ilman tekoälyä löydetyt epäilyt: {}/{} tarkistetuista löydöistä vahvistettu, {} kumottu, {} epäselvää."
  }
 }

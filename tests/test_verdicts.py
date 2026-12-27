@@ -33,7 +33,8 @@ class Rules(unittest.TestCase):
         for n in range(21):
             self.book.add(F(f"c{n}", "Text" if n % 2 else "Wirkung"), v.CLAUDE, v.YES if n < 13 else v.NO, "x")
         got = v.rates(v.Book(self.file), "beta", "civics", [F(f"c{n}") for n in range(20, 31)] + [F("t", model=v.OWN)])
-        self.assertEqual(got["qwen", ""].text("qwen"), "Lokale KI, qwen: 13 von 21 geprüften Funden bestätigt (62 %), 8 widerlegt, 11 noch ungeprüft.")
+        self.assertEqual(got["qwen", ""].text("qwen"), "Lokale KI, qwen: 13 von 21 geprüften Funden bestätigt (62 %), 8 widerlegt.")
+        self.assertEqual(got["qwen", ""].left, 11)
         self.assertEqual(sum(r.judged for (m, kind), r in got.items() if m == "qwen" and kind), 21)
         self.assertEqual((got[v.OWN, ""].judged, got[v.OWN, ""].left), (0, 1))                 # ohne KI zählt eigens
         self.assertEqual(v.rates(self.book, "public", "civics", []), {})
@@ -184,6 +185,47 @@ class InMidas(test_sweep.InTheTool):
         win.load()
         self.assertIn("0 von 2", win.var_rate.get())
         sweep.Rates(win).destroy()
+
+
+    def test_the_number_above_is_the_number_of_rows(self):
+        app, win = self.app, self.win
+        win.run()                                                                              # Verdacht ohne KI („Aufstieg“)
+        self.wait()
+        self.answer = lambda p: "\n".join(f'P{n} | A | "leader_class" | passt nicht' for n in range(1, 14))
+        with mock.patch.object(sweep, "quoted", lambda *a: True), mock.patch.object(win.area, "excused", lambda *a: False):
+            win.run_ai()
+            self.wait()
+        cell = lambda: {i: win.tree.set(i, "claude") for i in win.tree.get_children()}
+        self.assertTrue(all(cell().values()))                                                  # keine Zelle bleibt leer
+        self.assertEqual({win.rows[i].level for i, x in cell().items() if x == "sicher"}, {sweep.SURE})
+        self.assertEqual(set(win.waits), {"m", v.OWN})                                         # beide Quellen
+        for model in ("m", v.OWN):
+            waiting = [i for i, x in cell().items() if x == sweep.WAITING and win.rows[i].own == (model == v.OWN)]
+            self.assertTrue(win.waits[model].told.startswith(f"{len(waiting)} "), (model, win.waits[model].told))
+            win.var_search.set("gibt es nicht")
+            win.waits[model].invoke()                                                          # der Klick zeigt genau diese, andere Filter gelten nicht
+            self.assertEqual((set(win.tree.get_children()), win.var_search.get()), (set(waiting), ""))
+            win.waits[model].invoke()
+            self.assertGreater(len(win.tree.get_children()), len(waiting))
+        win.waits[v.OWN].invoke()
+        n = len(win.tree.get_children())
+        win.judge([win.rows[win.tree.get_children()[0]]], v.TEST, "bestätigt", "gesehen")
+        self.assertEqual(len(win.tree.get_children()), n - 1)
+        win.every()
+        self.assertIn("bestätigt (Test im Spiel)", cell().values())
+        win.run_ai()                                                                           # nichts mehr zu tun: Der Knopf sagt es
+        self.wait()
+        self.assertIn("Die lokale KI ist fertig. Für die", win.var_state.get())
+
+    def test_the_book_counts_even_if_the_entry_forgot(self):
+        win = self.win
+        win.run()
+        self.wait()
+        g = next(g for g in win.found if g.level != sweep.SURE)
+        win.book.add(g.find(win.edition, win.area_id), v.DEV, v.NO, "so gewollt")
+        win.regroup()
+        g = next(x for x in win.found if win._id(x) == win._id(g))
+        self.assertEqual((g.standing, g.refuted, g.rows[0].get("claude")), ("widerlegt (Entwickler)", True, None))
 
 
 for _name in [n for n in dir(test_sweep.InTheTool) if n.startswith("test_")]:                  # die laufen schon in test_sweep.py

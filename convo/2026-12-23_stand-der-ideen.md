@@ -262,6 +262,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G184 | Status „Tester sagt: behoben“ mit hellgrünem Schild, in Auswahl, Filter, Abgleich, Entwickler-Verlauf, Urteilen und Regeln | 1.162.0 |
 | G185 | „🔁 Nachgetestet …“: Beta, Karten mit Ergebnis, fester englischer Nachtrag ohne KI, Status zieht mit, Liste der Nachtests am Fall und in der Anfrage an die KI | 1.163.0 |
 | G186 | Testplan und Fall koppeln: Punkt mit gemeldetem Fall verknüpfen, „passt“ und „Fehler“ werden zum Nachtest, Status kommt bei geänderter Antwort zurück | 1.164.0 |
+| G188 | MIDAS: Spalte „Urteil“ ohne leere Zellen, mit Quelle und Buch, „… warten auf ein Urteil“ als Klick, Meldung, wenn die lokale KI nichts zu tun hat | 1.164.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

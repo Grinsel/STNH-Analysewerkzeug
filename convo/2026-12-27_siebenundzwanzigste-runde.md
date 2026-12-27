@@ -1,7 +1,7 @@
 # Siebenundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel baut Punkt für Punkt)
-Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0.
+Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0. G188 in 1.164.1.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -204,3 +204,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Wird die Antwort geändert, verschwindet auch der vorbereitete Nachtrag, solange er noch nirgends kopiert oder gesendet war.
 - Die Frage „Gehört das zu diesem Fall …?“ kommt bei fast gleichem Titel oder demselben Event oder Schlüssel.
 - Punkt, Fall, alter und neuer Status stehen im Protokoll.
+
+### G188 „wartet auf Urteil“ (1.164.1)
+
+- Deine Ursachen stimmen alle drei. Die Zeile zählt jetzt nur noch Urteile, daneben steht als Knopf „7 Verdachtsfälle warten auf ein Urteil“. Ein Klick zeigt genau diese, andere Filter gelten dabei nicht. Für jedes lokale Modell gibt es den Knopf ebenfalls.
+- Die Spalte heißt „Urteil“ und ist nie leer. Die Quelle steht in Klammern dahinter. Was nur im Buch steht, zählt mit, auch für „Entwürfe anlegen“ und Sammelfälle: Was die Entwickler widerlegt haben, wird kein Entwurf mehr.
+- Hat die lokale KI nichts zu tun, steht dort dein Satz mit der Zahl.
+- Ein Test vergleicht für beide Quellen die Zahl oben mit den Zeilen darunter.

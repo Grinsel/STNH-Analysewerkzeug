@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.164.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.164.1 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -411,7 +411,8 @@ Sicherungen aus `logs\backup`.
     Nach einer neuen Mod-Version wird nur geprüft, was sich geändert hat.
   - **sicher** steht so in den Dateien, kann aber Absicht sein. **Verdacht** kommt meist von der lokalen KI und ist oft falsch, je kleiner das Modell, desto öfter. Behauptungen ohne wörtliches Zitat fallen von selbst weg.
   - **☁ Von Claude gegenprüfen**: Zeilen mit „Verdacht“ markieren und klicken. Vorher steht da, wie viele Anfragen das werden (bis zu fünf Zeilen je Anfrage). Claude sieht selbst in den Dateien nach, das Urteil steht
-    in der Spalte „Geprüft“, der Grund unten. Widerlegtes wird grau. Ist das Kontingent leer, bleibt der Rest markiert und lässt sich später fortsetzen. Von selbst fragt die Großprüfung Claude nie.
+    in der Spalte „Urteil“, der Grund unten. Widerlegtes wird grau. Ist das Kontingent leer, bleibt der Rest markiert und lässt sich später fortsetzen. Von selbst fragt die Großprüfung Claude nie.
+  - **Urteil:** Diese Spalte ist nie leer: „sicher“, „bestätigt“, „widerlegt“ oder „unklar“ mit der Quelle dahinter (Entwickler, Test im Spiel, Claude), sonst „wartet auf Urteil“. Ein Urteil kommt nie von der lokalen KI, sie findet nur. Rechts neben der Trefferquote steht, wie viele Verdachtsfälle noch warten. Ein Klick darauf zeigt genau diese.
   - **Trefferquote:** Unter dem Stand steht, wie viele geprüfte Funde der lokalen KI gestimmt haben, zum Beispiel „13 von 21“. **Trefferquote …** zeigt das je Modell und Art der Frage. Prozent erscheint erst ab 20 geprüften Funden. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks.
   - **✎ Urteil eintragen …** ist für Funde, die außerhalb von MIDAS geprüft wurden, oder um ein Urteil zu ändern. Urteile bleiben, auch wenn der Eintrag später neu geprüft wird.
   - **Unbestätigtes geht nicht hinaus:** Ein Fall aus einem Verdacht trägt das Schild „Unbestätigt“. Kopieren für Discord, Melden ins Berichte-Repo und der Status „bereit“ sind gesperrt, bis Claude den Fund bestätigt oder du ihn im Spiel gesehen hast. **Trotzdem melden …** geht nach einer Rückfrage, dann steht es ganz oben im Bericht. Fälle, die du selbst angelegt hast, sind nie gesperrt.

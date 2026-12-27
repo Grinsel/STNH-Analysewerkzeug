@@ -2,7 +2,7 @@
 Wie oft hat die lokale KI recht? Urteile zu den Funden der Großprüfung, dauerhaft in grosspruefung/urteile.json.
 
   Book   jedes Urteil mit Bereich, Art der Frage und Modell. Es bleibt, auch wenn der Eintrag neu geprüft wird oder verschwindet
-  rates  bestätigt, widerlegt, unklar und ungeprüft, je Modell und Art. Was das Werkzeug ohne KI fand, zählt eigens
+  rates  bestätigt, widerlegt, unklar und ohne Urteil, je Modell und Art. Was das Werkzeug ohne KI fand, zählt eigens
 Die Quote sagt, wie viele Funde stimmen. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks.
 """
 from __future__ import annotations
@@ -89,7 +89,7 @@ class Rate:
     yes: int = 0
     no: int = 0
     unclear: int = 0
-    left: int = 0                                # noch ungeprüft
+    left: int = 0                                # wartet auf ein Urteil
 
     @property
     def judged(self) -> int:
@@ -101,7 +101,7 @@ class Rate:
 
     def text(self, model: str) -> str:
         who = "Ohne KI gefundene Verdachtsfälle" if model == OWN else f"Lokale KI, {model or '?'}"
-        return (f"{who}: {self.yes} von {self.judged} geprüften Funden bestätigt" + (f" ({self.percent})" if self.percent else "") + f", {self.no} widerlegt, {self.left} noch ungeprüft"
+        return (f"{who}: {self.yes} von {self.judged} geprüften Funden bestätigt" + (f" ({self.percent})" if self.percent else "") + f", {self.no} widerlegt"
                 + (f", {self.unclear} unklar" if self.unclear else "") + ".")
 
 

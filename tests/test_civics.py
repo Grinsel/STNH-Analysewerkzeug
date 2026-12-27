@@ -289,7 +289,7 @@ class Claude(AppCase):
         win.tree.selection_set(self.doubt[:3])
         self.go()
         self.assertEqual(len(self.asked), 2)
-        self.assertEqual([win.tree.set(i, "claude") for i in self.doubt], ["bestätigt"] * 3 + [""] * 2)
+        self.assertEqual([win.tree.set(i, "claude") for i in self.doubt], ["bestätigt (Claude)"] * 3 + [sweep.WAITING] * 2)
         self.assertIn("3 bestätigt", win.var_state.get())
         again = sweep.State(win.state_.file)
         self.assertEqual(sum(g.says == "bestätigt" for g in sweep.groups(civics, again)), 3)
@@ -304,7 +304,7 @@ class Claude(AppCase):
         self.go()
         self.assertEqual(len(self.asked), 1)
         self.assertIn("Vom Werkzeug ohne KI gefunden", self.asked[0])
-        self.assertEqual([win.tree.set(i, "claude") for i in self.own], ["bestätigt"] * 2)
+        self.assertEqual([win.tree.set(i, "claude") for i in self.own], ["bestätigt (Claude)"] * 2)
         self.go(win.run)                                     # noch einmal ohne KI: Das Urteil bleibt
         self.assertEqual([win.rows[i].says for i in self.own], ["bestätigt"] * 2)
         self.assertIn("mit Verdacht", self.app.var_info.get())

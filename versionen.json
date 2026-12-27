@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.164.1",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS: Die Spalte „Urteil“ (früher „Geprüft“) ist nie mehr leer: „sicher“, „bestätigt“, „widerlegt“, „unklar“ oder „wartet auf Urteil“, dahinter die Quelle. Auch Urteile von Entwicklern und aus Tests im Spiel stehen jetzt dort",
+   "Statt „noch ungeprüft“ steht da „7 Verdachtsfälle warten auf ein Urteil“. Ein Klick zeigt genau diese Zeilen",
+   "Hat die lokale KI nichts mehr zu tun, sagt MIDAS das und nennt den nächsten Schritt"
+  ],
+  "en": [
+   "MIDAS: the column “Verdict” (formerly “Checked”) is never empty any more: “certain”, “confirmed”, “refuted”, “unclear” or “waiting for a verdict”, followed by the source. Verdicts by developers and from tests in the game now appear there too",
+   "Instead of “not checked yet” it says “7 suspicions are waiting for a verdict”. A click shows exactly these rows",
+   "If the local AI has nothing left to do, MIDAS says so and names the next step"
+  ],
+  "fi": [
+   "MIDAS: sarake ”Arvio” (ennen ”Tarkistettu”) ei ole enää koskaan tyhjä: ”varma”, ”vahvistettu”, ”kumottu”, ”epäselvä” tai ”odottaa arviota”, perässä lähde. Myös kehittäjien arviot ja pelitestien tulokset näkyvät siinä nyt",
+   "”Vielä tarkistamatta” sijaan lukee ”7 epäilyä odottaa arviota”. Napsautus näyttää juuri nämä rivit",
+   "Jos paikallisella tekoälyllä ei ole enää tehtävää, MIDAS kertoo sen ja seuraavan vaiheen"
+  ]
+ },
+ {
   "version": "1.164.0",
   "datum": "27.12.2026",
   "de": [
