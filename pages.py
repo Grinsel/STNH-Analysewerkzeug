@@ -9,7 +9,6 @@ import sys
 import threading
 import time
 import tkinter as tk
-import urllib.request
 import webbrowser
 from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
@@ -21,7 +20,9 @@ import chain
 import devtalk
 import digest
 import editors
+import english
 import fieldgrid
+import followup
 import gamecrash
 import guard
 import hardware
@@ -37,6 +38,7 @@ import pullcase
 
 import realms
 import report as rp
+import retested
 import scriptedit
 import stepkeys
 import steps
@@ -82,8 +84,6 @@ class ReportPage(stepkeys.StepKeys):
         "recent_event": "z. B. STH_borg.1007",
         "system": "auf welchem PC wurde gespielt?",
     }
-    # Code, `Schlüssel` und Spieltexte in „…“ werden beim Übersetzen nicht angefasst
-    PROTECT = re.compile(r"```.*?```|`[^`\n]+`|„[^“”\n]*[“”]|»[^«\n]*«|“[^”\n]*”|\"[^\"\n]+\"", re.S)
 
     def __init__(self, app, page: ttk.Frame):
         self.app = app
@@ -333,6 +333,12 @@ class ReportPage(stepkeys.StepKeys):
         self.btn_anyway.pack(side="left")
         flow.Wrap(ways, app.scale)
         self._row_fresh = fresh
+        self.row_after = ttk.Frame(about)                    # kommt mit dem Melden
+        self.btn_add = tip(ttk.Button(self.row_after, command=lambda: followup.show(app, app.case_id(create=False))), "Neues zu diesem Fall festhalten und weitergeben, ohne den Bericht zu ändern")
+        self.btn_add.pack(side="left")
+        tip(ttk.Button(self.row_after, text=retested.BUTTON, command=lambda: retested.show(app, app.case_id(create=False))), "Ergebnis eines Nachtests festhalten, ohne KI. Der Status ändert sich mit").pack(side="left", padx=(6, 0))
+        self.lbl_add = app._wrapped(ttk.Label(self.row_after, style="Muted.TLabel"))
+        self.lbl_add.pack(side="left", fill="x", expand=True, padx=8)
         self.status, self._saved_link = cs.STATUS[0], ""
         self.show_status()
         self.txt_prev = app._textbox(right, height=16)
@@ -959,12 +965,6 @@ class ReportPage(stepkeys.StepKeys):
         t.insert("1.0", s)
 
     # ---------- Übersetzen (lokal) ----------
-    def _mask(self, text: str, store: list[str]) -> str:
-        def rep(m):
-            store.append(m.group(0))
-            return f"⟦{len(store) - 1}⟧"
-        return self.PROTECT.sub(rep, text)
-
     def keep_german(self, fields: dict | None):
         """Fassung vor der Übersetzung. Sie gehört zum Fall, sonst holte der Knopf den Text eines anderen zurück."""
         self._before_tr = fields or None
@@ -996,23 +996,16 @@ class ReportPage(stepkeys.StepKeys):
         marks: dict[str, list[str]] = {}
         fields = {}
         for k, v in raw.items():
-            masked = self._mask(v, store)
-            rest = re.sub(r"⟦\d+⟧", "", masked)
-            if not re.search(r"[A-Za-zÄÖÜäöüß]{2,}", rest) or v.strip() in (*self.MAPS, self._idea):
+            masked = english.mask(v, store)
+            if not english.worth(masked) or v.strip() in (*self.MAPS, self._idea):
                 continue                       # nur Code/Spieltext oder feste Auswahl -> bleibt wie es ist
             if k == "title_en":
                 continue
             fields[k] = masked
-            marks[k] = re.findall(r"⟦\d+⟧", masked)
+            marks[k] = english.marks(masked)
         if not fields:
             app.var_info.set("Nichts zu übersetzen – Code und Spieltexte in „…“ bleiben bewusst deutsch.")
             return
-        prompt = ("Translate the values of this JSON from German (or Finnish) to clear, concise British English for a bug report in the "
-                  "Discord forum of the Stellaris mod 'Star Trek New Horizons'. Markers like ⟦0⟧ stand for code or "
-                  "quoted German in-game text: copy every marker exactly once, unchanged, at the matching place. "
-                  "Keep file paths, keys, event IDs and [commands] unchanged. Do not add information. "
-                  "Keep 'title' under 80 characters. Return ONLY the JSON with the same keys.\n\n"
-                  + json.dumps(fields, ensure_ascii=False, indent=1))
         model = app.cmb_model.get().strip()
         case = app.case_id()                       # dorthin kommt die Übersetzung, auch wenn dann ein anderer Fall offen ist
         self.btn_tr.configure(state="disabled")
@@ -1020,16 +1013,7 @@ class ReportPage(stepkeys.StepKeys):
 
         def work():
             try:
-                quick = {"think": False} if "thinking" in app._abilities.get(model, ()) else {}      # Übersetzen braucht kein Nachdenken
-                body = json.dumps(quick | {"model": model, "stream": False, "format": "json",
-                                   "keep_alive": app.cfg.get("ollama_keep_alive", "3m"),
-                                   "messages": [{"role": "user", "content": prompt}],
-                                   "options": {"temperature": 0.1, "num_ctx": 16384}}).encode()
-                req = urllib.request.Request(app.cfg["ollama_url"].rstrip("/") + "/api/chat", data=body,
-                                             headers={"Content-Type": "application/json"})
-                with urllib.request.urlopen(req, timeout=600) as r:
-                    data = json.loads(r.read().decode("utf-8"))
-                out = json.loads(data.get("message", {}).get("content", "{}"))
+                out = english.ask(app.cfg, model, app._abilities.get(model, ()), fields)
                 app.q.put(("for_case", (case, "translated", (out, raw, marks, store))))
             except Exception as exc:  # noqa: BLE001
                 err = str(exc)        # exc gibt es nach dem except-Block nicht mehr
@@ -1050,14 +1034,10 @@ class ReportPage(stepkeys.StepKeys):
             if now[k] != raw[k] or k == "title" and now["title_en"] != raw["title_en"]:
                 skipped.append(k)
                 continue
-            val = out.get(k)
-            if not isinstance(val, str) or not val.strip():
+            val = english.unmask(out.get(k), tokens, store)
+            if not val:                        # nichts geliefert oder geschützte Teile verändert -> Original behalten
                 skipped.append(k)
                 continue
-            if sorted(re.findall(r"⟦\d+⟧", val)) != sorted(tokens):
-                skipped.append(k)              # Modell hat geschützte Teile verändert -> Original behalten
-                continue
-            val = re.sub(r"⟦(\d+)⟧", lambda m: store[int(m.group(1))], val).strip()
             if k in self.txt:
                 self._set(self.txt[k], val)
             else:
@@ -1178,6 +1158,18 @@ class ReportPage(stepkeys.StepKeys):
         self.status, self._saved_link = status if status in cs.STATUS else "", link
         self.var_link.set(link)
         self.show_status()
+
+    def show_after(self):
+        """Was nach dem Melden weitergeht. Im Entwurf fehlt es: Neues gehört dort in den Bericht selbst."""
+        app, on = self.app, self.app.reported
+        if on != bool(self.row_after.winfo_manager()):
+            self.row_after.pack(fill="x", pady=(4, 0), after=self._row_fresh) if on else self.row_after.pack_forget()
+        text, still = tr(followup.button(len(app._adds))), followup.waiting(app._adds, self._saved_link)
+        if self.btn_add.cget("text") != text:
+            self.btn_add.configure(text=text)
+        said = tr("" if not still else "1 Nachmeldung ist noch nicht hinausgegangen." if still == 1 else f"{still} Nachmeldungen sind noch nicht hinausgegangen.")
+        if self.lbl_add.cget("text") != said:
+            self.lbl_add.configure(text=said)
 
     # ---------- Unbestätigter Verdacht ----------
     def show_proof(self):

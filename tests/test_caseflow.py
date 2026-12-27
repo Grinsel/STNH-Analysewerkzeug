@@ -9,9 +9,9 @@ from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
+import english  # noqa: E402
 import gui  # noqa: E402
 import precheck  # noqa: E402
-import pages  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 CAUSE = "### Ursache\nZeile 1 in common/a.txt\n### Lösung\nx\n### Discord (English)\nEnglish text"
@@ -181,7 +181,7 @@ class Flow(AppCase):
             asked.set()
             self.go.wait(20)
             return Reply()
-        with mock.patch.object(pages.urllib.request, "urlopen", urlopen):
+        with mock.patch.object(english.urllib.request, "urlopen", urlopen):
             app.report_page.translate()
             self.wait(asked.is_set)
             during()

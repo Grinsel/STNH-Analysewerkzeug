@@ -8,12 +8,19 @@ from unittest import mock
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import batch  # noqa: E402
+import bundles  # noqa: E402
 import cases  # noqa: E402
+import devtalk  # noqa: E402
+import look  # noqa: E402
+import pullcase  # noqa: E402
+import reposync  # noqa: E402
 import retest  # noqa: E402
+import rulelab  # noqa: E402
 import tips  # noqa: E402
+import verdicts  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
-NEW = ("angenommen", "in Entwicklung behoben", "bitte nachtesten", "so gewollt", "Bedienfehler")
+NEW = ("angenommen", "in Entwicklung behoben", "bitte nachtesten", "Tester sagt: behoben", "so gewollt", "Bedienfehler")
 LINK = "https://discord.com/channels/1/2/3"
 
 
@@ -26,6 +33,17 @@ class Names(unittest.TestCase):
         self.assertIn("gibt es im Forum nicht", cases.in_forum("bestätigt"))
         self.assertEqual(cases.in_forum(""), "")
         self.assertTrue(set(retest.OPEN) >= {"angenommen", "in Entwicklung behoben", "bitte nachtesten"} and not set(retest.OPEN) & {"so gewollt", "Bedienfehler", "behoben"})
+
+    def test_tester_says_fixed_is_neither_reported_nor_closed(self):
+        t = cases.TESTED
+        self.assertEqual((cases.FORUM[t], pullcase.STATUS["tester says fixed"], reposync.SHOWN[t]), ("Pending Beta Testing", t, "Tester Says Fixed"))
+        self.assertEqual([reposync.further(t, x) for x in ("gemeldet", "bitte nachtesten", "behoben", "so gewollt", t)], [reposync.MINE, reposync.MINE, reposync.THEIRS, "", ""])
+        self.assertEqual(reposync.status({"status": "tester says fixed"}), t)
+        self.assertTrue(t in retest.OPEN and t in rulelab.SETTLED and t in verdicts.RIGHT and t not in bundles.CLOSED)
+        self.assertEqual((devtalk.fits("test", t), devtalk.fits("built", t)), ("", ""))
+        self.assertNotIn("nachtesten", devtalk.standing([{"q": "x", "art": "test"}], t, True))
+        self.assertNotIn(look.pill(t), (look.pill("behoben"), look.pill("gemeldet"), look.pill("bitte nachtesten"), None))
+        self.assertEqual(set(cases.STATUS), set(look.PILLS))                                 # jeder Status hat ein Schild
 
 
 class InTheTool(AppCase):
@@ -95,7 +113,7 @@ class InTheTool(AppCase):
         self.assertIn("2 Fälle bitte", page.var_retest.get())
         page.sort_by("retest")
         self.assertEqual(page.tree.get_children()[0], a)
-        for fixed, want in ((False, "bestätigt"), (True, "behoben")):
+        for fixed, want in ((False, "bestätigt"), (True, cases.TESTED)):
             page._retest_done({}, "v2", 0)
             app.report_page.set_status("gemeldet")
             cases.write_fields(app.CASES / f"{a}.json", status="bitte nachtesten")
@@ -105,7 +123,12 @@ class InTheTool(AppCase):
             page.tree.selection_set(a)
             page._show_hint()
             self.assertIn("bitten um einen Nachtest", page.var_hint.get())
-            page.answer(fixed)
+            w = page.tested()
+            w.var_version.set("v2")
+            w.rows[0].var_works.set("yes" if fixed else "no")
+            w.follow()                                      # das macht sonst der Klick
+            self.assertTrue(w.record())
+            w.close()
             self.assertEqual((self.saved(a)["status"], a in page.hints), (want, False))
         page.show_retest(False)                              # öffentliche Fassung
         cases.write_fields(app.CASES / f"{a}.json", status="bitte nachtesten")

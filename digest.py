@@ -21,6 +21,7 @@ import cases as cs
 import lang
 import places
 import report as rp
+import retested
 import suggest
 from lang import tr
 
@@ -116,7 +117,7 @@ def case_part(app, engine: str) -> tuple[str, list[str], list[dict]]:
     text, cut = told(valid, limit)
     desc = app.txt_desc.get("1.0", "end").strip()
     facts = "\n".join(f"- {f}" for f in app._bug_facts)
-    return "\n\n".join(x for x in (f"## BESCHREIBUNG DES TESTERS\n{desc[:12000]}" if desc else "", f"## GESICHERTER BEFUND (ohne KI)\n{facts[:4000]}" if facts else "",
+    return "\n\n".join(x for x in (f"## BESCHREIBUNG DES TESTERS\n{desc[:12000]}" if desc else "", retested.for_ai(app._retests).strip(), f"## GESICHERTER BEFUND (ohne KI)\n{facts[:4000]}" if facts else "",
                                    f"## VERLAUF\n{text}" if text else "") if x), notes + cut, rounds
 
 

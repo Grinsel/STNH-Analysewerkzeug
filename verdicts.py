@@ -2,7 +2,7 @@
 Wie oft hat die lokale KI recht? Urteile zu den Funden der Großprüfung, dauerhaft in grosspruefung/urteile.json.
 
   Book   jedes Urteil mit Bereich, Art der Frage und Modell. Es bleibt, auch wenn der Eintrag neu geprüft wird oder verschwindet
-  rates  bestätigt, widerlegt, unklar und ungeprüft, je Modell und Art. Was das Werkzeug ohne KI fand, zählt eigens
+  rates  bestätigt, widerlegt, unklar und ohne Urteil, je Modell und Art. Was das Werkzeug ohne KI fand, zählt eigens
 Die Quote sagt, wie viele Funde stimmen. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks.
 """
 from __future__ import annotations
@@ -13,10 +13,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 YES, NO, OPEN = "bestätigt", "widerlegt", "unklar"
-DEV, TEST, CLAUDE = SOURCES = ("Entwickler", "Test im Spiel", "Claude")      # bei Widerspruch gilt, was weiter vorn steht
-RIGHT = ("bestätigt", "angenommen", "in Entwicklung behoben", "behoben")
+DEV, TEST, HAND, CLAUDE = SOURCES = ("Entwickler", "Test im Spiel", "Tester", "Claude")      # bei Widerspruch gilt, was weiter vorn steht
+RIGHT = ("bestätigt", "angenommen", "in Entwicklung behoben", "Tester sagt: behoben", "behoben")
 WRONG = ("abgelehnt", "so gewollt")
 OWN = "ohne KI"                                  # statt eines Modells
+CERTAIN = "sicher"                               # auch das: Der Fund war sicher, jemand hat ihn trotzdem beurteilt. Er zählt in keiner Quote
 ENOUGH = 20                                      # erst ab so vielen geprüften Funden steht Prozent da
 
 
@@ -74,10 +75,10 @@ class Book:
         return min((r for r in self.rows if self._same(r, f)), key=lambda r: SOURCES.index(r["by"]), default=None)
 
     def valid(self, edition: str, area: str) -> list[dict]:
-        """Je Fund ein Urteil, das der stärksten Quelle."""
+        """Je Verdachtsfall ein Urteil, das der stärksten Quelle."""
         best: dict[tuple, dict] = {}
         for r in self.rows:
-            if (r.get("edition"), r.get("area")) == (edition, area):
+            if (r.get("edition"), r.get("area")) == (edition, area) and r.get("model") != CERTAIN:
                 key = r.get("kind"), r.get("cause"), r.get("mark", "")
                 if key not in best or SOURCES.index(r["by"]) < SOURCES.index(best[key]["by"]):
                     best[key] = r
@@ -89,7 +90,7 @@ class Rate:
     yes: int = 0
     no: int = 0
     unclear: int = 0
-    left: int = 0                                # noch ungeprüft
+    left: int = 0                                # wartet auf ein Urteil
 
     @property
     def judged(self) -> int:
@@ -101,7 +102,7 @@ class Rate:
 
     def text(self, model: str) -> str:
         who = "Ohne KI gefundene Verdachtsfälle" if model == OWN else f"Lokale KI, {model or '?'}"
-        return (f"{who}: {self.yes} von {self.judged} geprüften Funden bestätigt" + (f" ({self.percent})" if self.percent else "") + f", {self.no} widerlegt, {self.left} noch ungeprüft"
+        return (f"{who}: {self.yes} von {self.judged} geprüften Funden bestätigt" + (f" ({self.percent})" if self.percent else "") + f", {self.no} widerlegt"
                 + (f", {self.unclear} unklar" if self.unclear else "") + ".")
 
 

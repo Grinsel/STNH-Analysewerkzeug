@@ -86,13 +86,6 @@ class Retest(unittest.TestCase):
                                        case("leer", since="", **same), case("ok", status="bestätigt", since="1111111", **same))
         self.assertEqual((set(hints), skipped), ({"ok"}, 2))
 
-    def test_answer(self):
-        hint = retest.Hint("11111111", "33333333", ["STH_a.1 (events/e.txt)"])
-        self.assertIn("`33333333`", retest.answer(hint, True))
-        self.assertIn("fixed", retest.answer(hint, True))
-        self.assertIn("still there", retest.answer(hint, False))
-        self.assertIn("`STH_a.1 (events/e.txt)`", retest.answer(hint, False))
-
 
 class Files(unittest.TestCase):
     def test_files_of_a_case(self):
