@@ -47,7 +47,7 @@ class InTheTool(AppCase):
     def setUp(self):
         super().setUp()
         self.parent = sweep.show(self.app)
-        self.parent.area = traits
+        self.assertIs(self.parent.area, traits)
         self.found = many()
         self.parent.found = self.found
         self.parent.regroup = lambda: None
