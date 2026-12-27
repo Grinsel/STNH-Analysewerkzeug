@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -274,3 +274,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Steht im Feld „Antwort“ schon etwas, wird es nie ersetzt. Darunter erscheint „Antwort von Claude übernehmen“. Danach heißt der Knopf „Eigene Antwort zurückholen“. Beide sind im Fall gespeichert.
 - Auch Name, Datum, Art und Nachricht bleiben, wenn sie sich in der Zwischenzeit geändert haben.
 - „Erklärung für dich“ lässt sich nicht von Hand ändern. Kommt eine neue, steht die alte darunter als „Frühere Erklärung“.
+
+**G127 · Spalten bedienen, 1.120.0**
+
+- Gilt für alle Tabellen. Zu greifen ist die Linie jetzt schon sechs Pixel daneben, bei 225 % entsprechend mehr.
+- Mittig stehen Angaben fester Länge bis 180 Pixel Spaltenbreite, zum Beispiel Status, Art, Angelegt, Link, Ablage und Zahlen. Titel und längere Texte stehen links. „Analyse“ bleibt links, weil dort die Ampel sitzt.
+- Breiten sind je Tabelle gespeichert und unabhängig von der Vergrößerung.
+- Im Rechtsklick kommt mit G123 der Filter dazu.

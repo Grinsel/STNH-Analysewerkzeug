@@ -70,7 +70,7 @@ class Window(tk.Toplevel):
         self.btn_stop.pack(side="left")
         self.var_about, self.var_state = tk.StringVar(self), tk.StringVar(self)
         app._wrapped(ttk.Label(f, textvariable=self.var_about, style="Muted.TLabel")).pack(fill="x", pady=(2, 4))
-        self.models = app._tree(f, self.MODELS)
+        self.models = app._tree(f, self.MODELS, name="bench-models")
         self.models.configure(height=4, selectmode="browse")
         self.models.master.pack_configure(expand=False, fill="x")
         self.models.bind("<ButtonRelease-1>", self._toggle)
@@ -97,7 +97,7 @@ class Window(tk.Toplevel):
         self.btn_again = tip(ttk.Button(find, text="↻ Neu bewerten", command=self.judge_again, state="disabled"),
                              "Bewertet gespeicherte Antworten nach den heutigen Regeln, ohne KI. Urteile von Hand bleiben.")
         self.btn_again.pack(side="right")
-        self.tree = app._tree(top, self.RUNS)
+        self.tree = app._tree(top, self.RUNS, name="bench-runs")
         self.tree.configure(height=5)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_run())
         self.var_sum = tk.StringVar(self)
@@ -125,7 +125,7 @@ class Window(tk.Toplevel):
             t.configure(width=20)
             t.master.grid(row=0, column=n, sticky="nsew", padx=(0, 6) if n == 0 else 0)
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
-        self.tasks = app._tree(low, self.TASKS)
+        self.tasks = app._tree(low, self.TASKS, name="bench-tasks")
         self.tasks.configure(height=6, selectmode="browse")
         self.tasks.bind("<<TreeviewSelect>>", lambda e: self.show_task())
         self.protocol("WM_DELETE_WINDOW", self.close)
@@ -170,7 +170,7 @@ class Window(tk.Toplevel):
         self.canvas = tk.Canvas(page, height=int(110 * app.scale), highlightthickness=0, borderwidth=0)
         self.canvas.pack(fill="x", pady=(0, 6))
         self.canvas.bind("<Configure>", lambda e: self.paint())
-        self.both = app._tree(page, self.BOTH)
+        self.both = app._tree(page, self.BOTH, name="bench-both")
         self.both.configure(height=6, selectmode="browse")
         self._bars: list[tuple[str, float, str, float, str]] = []
 

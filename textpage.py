@@ -95,7 +95,7 @@ class TextPage:
         self.badge.pack(side="right")
 
         self.tree = app._tree(left, [("status", "Status", 130, False), ("key", "Schlüssel", 260, True),
-                                     ("de", "Deutsch", 240, True), ("en", "Englisch", 240, True)])
+                                     ("de", "Deutsch", 240, True), ("en", "Englisch", 240, True)], name="texts")
         self.tree.configure(height=6, selectmode="browse")
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._picked())
 

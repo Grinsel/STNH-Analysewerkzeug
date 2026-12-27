@@ -6295,10 +6295,6 @@
   "en": "Merging the results …",
   "fi": "Kootaan tulokset …"
  },
- "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“.": {
-  "en": "Click sorts: ▲, ▼, then back to the start. Shift + click adds another column, for example first by \"Analysis\" and within that by \"Status\".",
-  "fi": "Napsautus lajittelee: ▲, ▼, sitten takaisin alkuun. Vaihto + napsautus lisää toisen sarakkeen, esimerkiksi ensin \"Analyysin\" ja sen sisällä \"Tilan\" mukaan."
- },
  "Punkte offen": {
   "en": "points open",
   "fi": "kohtia avoinna"
@@ -8270,5 +8266,21 @@
  "Frühere Erklärung": {
   "en": "Earlier explanation",
   "fi": "Aiempi selitys"
+ },
+ "Breite anpassen": {
+  "en": "Fit width",
+  "fi": "Sovita leveys"
+ },
+ "Alle Breiten anpassen": {
+  "en": "Fit all widths",
+  "fi": "Sovita kaikki leveydet"
+ },
+ "Breiten zurücksetzen": {
+  "en": "Reset widths",
+  "fi": "Palauta leveydet"
+ },
+ "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr.": {
+  "en": "Click sorts: ▲, ▼, then back to the start. Shift + click adds another column, for example first by \"Analysis\" and within that by \"Status\". Drag the line to change the width, double-click it to fit. Right-click shows more.",
+  "fi": "Napsautus lajittelee: ▲, ▼, sitten takaisin alkuun. Vaihto + napsautus lisää toisen sarakkeen, esimerkiksi ensin \"Analyysin\" ja sen sisällä \"Tilan\" mukaan. Vedä viivaa muuttaaksesi leveyttä, kaksoisnapsautus sovittaa sen. Oikea painike näyttää lisää."
  }
 }

@@ -108,7 +108,7 @@ class CasesPage:
         self.btn_away = ttk.Button(told, style="Small.TButton", command=self.toggle_archive)
         self.lbl_info = app._wrapped(ttk.Label(told, textvariable=self.var_info, style="Muted.TLabel"))
         self.lbl_info.pack(side="left", fill="x", expand=True)
-        self.tree = app._tree(page, [(c, t, w, c in ("title", "about")) for c, t, w in COLUMNS])
+        self.tree = app._tree(page, [(c, t, w, c in ("title", "about")) for c, t, w in COLUMNS], name="cases", left=("result",))
         self.tree.table.own = self.sort_by
         self.tree.table.home = ("day", True)                 # neueste oben
         self.tree.table.show(self.tree.table.home)

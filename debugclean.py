@@ -103,7 +103,7 @@ class Window(tk.Toplevel):
         ttk.Button(row, text="Schließen", command=self.destroy).pack(side="right")
         self.lbl = ttk.Label(f, style="Muted.TLabel", text="Lese Ordner …")
         self.lbl.pack(side="bottom", anchor="w", pady=(6, 0))
-        self.tree = app._tree(f, self.COLUMNS)
+        self.tree = app._tree(f, self.COLUMNS, name="debug")
         self.tree.table.own = self.sort_by
         self.tree.table.home = ("day", True)
         self.tree.table.show(self.tree.table.home)

@@ -4,6 +4,7 @@ Tabellen sortieren und mit der Tastatur anspringen, für alle Listen des Werkzeu
   Klick auf eine Überschrift   aufsteigend (▲), noch einmal absteigend (▼), dann wieder die Ausgangsordnung
   Umschalt + Klick             nimmt eine weitere Spalte dazu (▲1 ▼2): erst nach der einen, bei Gleichem nach der anderen
   Buchstaben tippen            springt zum ersten Eintrag, der so beginnt; mehrere schnell getippte zählen zusammen („th_“), derselbe noch einmal geht weiter
+  Rechtsklick auf Überschrift  Menü zu dieser Spalte, siehe Table.head_menu
   Strg + A                     markiert alle sichtbaren Zeilen, wo man mehrere markieren kann
 
 Zahlen, Größen und Daten sortieren nach ihrem Wert, Leeres steht immer am Ende. In Listen mit Gruppen wird innerhalb der Gruppe sortiert.
@@ -73,11 +74,17 @@ def turn_more(keys: list[tuple[str, bool]], col: str, home: tuple[str, bool] | N
     return out
 
 
-class Table:
-    HINT = "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“."
+def new_menu(parent) -> tk.Menu:
+    p = parent._root().pal
+    return tk.Menu(parent, tearoff=False, bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"], disabledforeground=p["muted"], selectcolor=p["fg"], relief="flat")
 
-    def __init__(self, tree: ttk.Treeview, sort: bool = True):
-        """sort=False: nur Springen, z. B. bei den Abhängigkeiten, deren Reihenfolge die Verschachtelung zeigt."""
+
+class Table:
+    HINT = "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr."
+
+    def __init__(self, tree: ttk.Treeview, sort: bool = True, name: str = ""):
+        """sort=False: nur Springen, z. B. bei den Abhängigkeiten, deren Reihenfolge die Verschachtelung zeigt. name: darunter merkt sich das Werkzeug Breiten und mehr."""
+        tree.name = name or "-".join(tree["columns"])
         self.tree, self.keys, self.own = tree, [], None      # keys: (Spalte, absteigend), die wichtigste zuerst. own: eigene Sortierung der Seite, bekommt (Spalte, dazunehmen?)
         self.home: tuple[str, bool] | None = None            # Ausgangsordnung einer Seite, None = wie die Liste gefüllt wurde
         self.has_names = "tree" in str(tree.cget("show"))
@@ -85,12 +92,15 @@ class Table:
         self.main = "#0" if self.has_names else next((c for c in tree["columns"] if tree.tk.getboolean(tree.column(c, "stretch"))), self.cols[0])      # dort sucht das Springen
         self._order: dict[str, int] = {}
         self._job, self._buffer, self._at = None, "", 0.0
+        tag = f"Table{id(self)}"                             # vor allem anderen: Mit Umschalt markiert Tk nur Zeilen, der Befehl der Überschrift kommt nie an
+        tree.bindtags((tag, *tree.bindtags()))
+        tree.bind_class(tag, "<ButtonPress-3>", self._right)
+        for c in self.cols:                                  # Überschrift und Inhalt stehen untereinander
+            tree.heading(c, anchor=str(tree.column(c, "anchor")))
         if sort:
             for c in self.cols:
                 tree.heading(c, command=lambda c=c: self.click(c))
             self._insert, tree.insert = tree.insert, self.insert
-            tag = f"Table{id(self)}"                         # vor allem anderen: Mit Umschalt markiert Tk nur Zeilen, der Befehl der Überschrift kommt nie an
-            tree.bindtags((tag, *tree.bindtags()))
             tree.bind_class(tag, "<Shift-ButtonPress-1>", self._more)
             tips.HeadTip(tree, tag, self.HINT)
         tree.bind("<Key>", self.key, add="+")
@@ -120,13 +130,36 @@ class Table:
             self._job = self.tree.after_idle(self.apply)
         return row
 
+    def column_at(self, x: int) -> str:
+        n = int(self.tree.identify_column(x)[1:] or 0)
+        return "#0" if n == 0 else str(self.tree.column(f"#{n}", "id"))
+
     def _more(self, e):
         """Umschalt + Klick auf eine Überschrift. Auf den Zeilen erweitert er weiter die Auswahl."""
         if self.tree.identify_region(e.x, e.y) != "heading":
             return None
-        n = int(self.tree.identify_column(e.x)[1:] or 0)
-        self.click("#0" if n == 0 else self.tree["columns"][n - 1], more=True)
+        self.click(self.column_at(e.x), more=True)
         return "break"
+
+    # ---------- Menü einer Überschrift ----------
+    def _right(self, e):
+        if self.tree.identify_region(e.x, e.y) not in ("heading", "separator"):
+            return None                                      # die Zeilen gehören der Seite
+        m = self.head_menu(self.column_at(e.x))
+        if m.index("end") is not None:
+            try:
+                m.tk_popup(e.x_root, e.y_root)
+            finally:
+                m.grab_release()
+        return "break"
+
+    def head_menu(self, col: str) -> tk.Menu:
+        m, wide = new_menu(self.tree), getattr(self.tree, "wide", None)
+        if wide:
+            m.add_command(label=tr("Breite anpassen"), command=lambda: wide.fit(col))
+            m.add_command(label=tr("Alle Breiten anpassen"), command=wide.fit)
+            m.add_command(label=tr("Breiten zurücksetzen"), command=wide.reset, state="normal" if wide.own else "disabled")
+        return m
 
     def click(self, col: str, more: bool = False):
         self.tree.focus_set()                               # danach darf gleich getippt werden

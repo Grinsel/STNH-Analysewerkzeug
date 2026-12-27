@@ -96,7 +96,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.119.3"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.120.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -950,20 +950,22 @@ class App(tk.Tk):
         self.texts.append(t)
         return t
 
-    def _tree(self, parent, cols, sort: bool = True, wide: bool = True) -> ttk.Treeview:
-        """wide=False: ohne waagerechten Rollbalken, die Spalten schrumpfen mit dem Fenster."""
+    SHORT = 180                                              # bis zu dieser Breite stehen Angaben fester Länge mittig: Status, Art, Datum, Zahlen
+
+    def _tree(self, parent, cols, sort: bool = True, wide: bool = True, name: str = "", left: tuple = ()) -> ttk.Treeview:
+        """wide=False: ohne waagerechten Rollbalken, die Spalten schrumpfen mit dem Fenster. name: für gemerkte Breiten. left: Spalten, die trotzdem links stehen."""
         frame = self.look.frame(parent)
         tree = ttk.Treeview(frame, columns=[c[0] for c in cols], show="headings", selectmode="extended")
         for cid, title, width, stretch in cols:
             tree.heading(cid, text=title)
-            tree.column(cid, width=int(width * self.scale), minwidth=int(60 * self.scale), anchor="w",
-                        stretch=stretch)
+            tree.column(cid, width=int(width * self.scale), minwidth=int(60 * self.scale), stretch=stretch,
+                        anchor="w" if stretch or width > self.SHORT or cid in left else "center")
         sb = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
         tree.configure(yscrollcommand=sb.set)
         tree.pack(side="left", fill="both", expand=True)
         sb.pack(side="left", fill="y")
         frame.pack(fill="both", expand=True)
-        tables.Table(tree, sort)
+        tables.Table(tree, sort, name)
         if wide:
             widetable.Wide(tree, self.scale)
         return tree
@@ -1126,7 +1128,7 @@ class App(tk.Tk):
         left = third
         ttk.Label(left, text="Treffer", style="Head.TLabel").pack(anchor="w", pady=(4, 2))
         self.bug_tree = self._tree(left, [("art", "Art", 70, False), ("key", "Schlüssel", 260, True),
-                                          ("text", "Text / Codezeile", 330, True), ("ort", "Datei : Zeile", 300, True)])
+                                          ("text", "Text / Codezeile", 330, True), ("ort", "Datei : Zeile", 300, True)], name="hits")
         self.bug_tree.bind("<<TreeviewSelect>>", lambda e: self.show_bug_hit())
         self.bug_tree.configure(height=4)                    # so viele Zeilen sind immer zu sehen, meist sind es mehr
         line = lambda t: tkfont.Font(font=t.cget("font")).metrics("linespace")
@@ -1288,7 +1290,7 @@ class App(tk.Tk):
         self._fill_saves()
         self.tree = self._tree(left, [("status", "Status", 110, False), ("key", "Schlüssel", 230, True),
                                       ("kat", "Kategorie", 130, True), ("spiel", "Im Spiel?", 165, False), ("save", "Spielstand", 140, False),
-                                      ("ort", "Datei : Zeile", 330, True)])
+                                      ("ort", "Datei : Zeile", 330, True)], name="localisation")
         self.tree.table.own = self.sort_by
         self._loc_hint = EmptyHint(self.tree, self.var_scan_new, self.apply_filter)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_detail())

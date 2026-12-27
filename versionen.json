@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.120.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Tabellen: Linien zwischen den Überschriften, Doppelklick darauf passt die Breite an, Rechtsklick auf eine Überschrift zeigt mehr. Gezogene Breiten bleiben auch nach einem Neustart. Überschrift und Inhalt stehen jetzt untereinander."
+  ],
+  "en": [
+   "Tables: lines between the headings, double-click one to fit the width, right-click a heading for more. Widths you drag now survive a restart. Heading and content now line up."
+  ],
+  "fi": [
+   "Taulukot: viivat otsikoiden välissä, kaksoisnapsautus sovittaa leveyden, otsikon oikea painike näyttää lisää. Vedetyt leveydet säilyvät uudelleenkäynnistyksessä. Otsikko ja sisältö ovat nyt kohdakkain."
+  ]
+ },
+ {
   "version": "1.119.3",
   "datum": "27.12.2026",
   "de": [
