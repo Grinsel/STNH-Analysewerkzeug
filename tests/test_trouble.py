@@ -26,7 +26,7 @@ TRACE = 'Traceback (most recent call last):\n  File "C:\\Users\\Maxine Muster\\G
 class Text(unittest.TestCase):
     def test_nothing_of_your_own(self):
         for said in (r"C:\Users\Maxine Muster\Geheimpfad\a.txt", r"\\enterprise-nas\Geheimpfad\a.sav", "/home/Maxine Muster/Geheimpfad/a", "http://192.168.77.12:11434/api", "enterprise-nas:11434 antwortet nicht", f"Bearer {TOKEN}", f"key={KEY}",
-                     "Hallo Maxine Muster an BRUECKE-PC", "von maxine muster", "Zoltan schreibt", "file:///D:/Geheimpfad/x.txt", r"D:\\Geheimpfad\\b.txt"):
+                     "Hallo Maxine Muster an BRUECKE-PC", "von maxine muster", "Zoltan schreibt", "file:///D:/Geheimpfad/x.txt", r"D:\\Geheimpfad\\b.txt", r"C:\Users\<user>\Geheimpfad\a.txt", r"<pc> C:\O'Brien\Geheimpfad\a.txt", r"'C:\\Users\\<user>\\Geheimpfad\\a.txt'"):
             got = tb.scrub(f"davor {said} danach", **OWN)
             for x in HIDE:
                 self.assertNotIn(x.lower(), got.lower(), said)

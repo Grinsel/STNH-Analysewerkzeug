@@ -127,7 +127,7 @@ class Windows(AppCase):
         before = {w for w in app.winfo_children() if isinstance(w, tk.Toplevel)}
         win.btn_crash.invoke()
         report, = {w for w in app.winfo_children() if isinstance(w, tk.Toplevel)} - before
-        self.assertIn("kaputt", next(t for t in app.texts if t.winfo_toplevel() is report).get("1.0", "end"))
+        self.assertTrue(any("kaputt" in t.get("1.0", "end") for t in app.texts if t.winfo_toplevel() is report))
 
 
 class Since(unittest.TestCase):
