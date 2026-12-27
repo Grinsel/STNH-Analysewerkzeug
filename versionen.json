@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.134.0",
+  "datum": "27.12.2026",
+  "de": [
+   "⚙ Einstellungen, „Aussehen“: Größe der Oberfläche von 80 bis 150 %, zusätzlich zur Vergrößerung von Windows. Angeboten wird nur, was auf den Bildschirm passt",
+   "„Jetzt neu starten“ speichert vorher alles, wie beim Schließen"
+  ],
+  "en": [
+   "⚙ Settings, “Appearance”: size of the interface from 80 to 150 %, in addition to the scaling set in Windows. Only sizes that fit on the screen are offered",
+   "“Restart now” saves everything first, as when closing"
+  ],
+  "fi": [
+   "⚙ Asetukset, ”Ulkoasu”: käyttöliittymän koko 80–150 %, Windowsin skaalauksen lisäksi. Tarjolla on vain näytölle mahtuvat koot",
+   "”Käynnistä uudelleen nyt” tallentaa ensin kaiken, kuten suljettaessa"
+  ]
+ },
+ {
   "version": "1.133.0",
   "datum": "27.12.2026",
   "de": [

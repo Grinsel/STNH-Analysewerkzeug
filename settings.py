@@ -16,6 +16,7 @@ import look
 import places
 import sample
 import tags
+import zoom
 from lang import tr
 from tips import tip
 
@@ -73,6 +74,7 @@ class Settings(tk.Toplevel):
         self.open(page if page in PAGES else app.cfg.get("settings_page") if app.cfg.get("settings_page") in PAGES else "general")
         app.apply_theme()                                    # ruft auch relabel
         self.relabel()
+        self._watch()
         self.nav.focus_set()
 
     # ---------- Bereiche ----------
@@ -169,7 +171,15 @@ class Settings(tk.Toplevel):
             img = brand.small(app, which, round(48 * app.scale))
             b = self.btn_icons[which] = ttk.Button(place, text=name, compound="top", command=lambda w=which: self._icon(w), **({"image": img} if img else {}))
             b.pack(side="left", padx=(6, 0))
-        place = self.item(page, "Desktop", "Verknüpfung mit dem gewählten Icon. Sie startet dasselbe wie Starten.bat.")
+        self.lbl_zoom = (place := self.item(page, "Größe", "Zusätzlich zur Vergrößerung von Windows")).note
+        self.btn_again = ttk.Button(place, text="Jetzt neu starten", command=self._again)
+        a, b, c, d = zoom.area(app)
+        self.levels = [n for n in zoom.LEVELS if n <= zoom.most((c - a, d - b), app.natural)]
+        self.cmb_zoom = ttk.Combobox(place, state="readonly", width=7, values=[f"{n} %" for n in self.levels])
+        self.cmb_zoom.log_name = "Größe"
+        self.cmb_zoom.pack(side="right")
+        self.cmb_zoom.bind("<<ComboboxSelected>>", lambda e: (app.set_option("zoom", self.levels[self.cmb_zoom.current()]), self._zoomed()))
+        place = self.item(page, "Desktop", "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat")
         self.btn_link = ttk.Button(place, text="🔗 Verknüpfung anlegen", command=self._shortcut)
         if sys.platform == "win32":
             self.btn_link.pack()
@@ -224,6 +234,28 @@ class Settings(tk.Toplevel):
 
     def _look(self, key: str, value: str):
         self.app.set_theme(**{"name" if key == "theme" else "form": value})      # ruft auch relabel
+
+    def _zoomed(self):
+        """Der Knopf erscheint, wenn die gewählte Größe noch nicht gilt."""
+        app = self.app
+        wish = app.cfg.get("zoom") if app.cfg.get("zoom") in zoom.LEVELS else 100
+        self.cmb_zoom.current(self.levels.index(min(wish, self.levels[-1])))
+        self.lbl_zoom.configure(text="Gilt nach einem Neustart des Werkzeugs." if min(wish, self.levels[-1]) != app.zoom else
+                                "Zusätzlich zur Vergrößerung von Windows" + ("" if self.levels[-1] == zoom.LEVELS[-1] else ". Mehr passt nicht auf diesen Bildschirm."))
+        if min(wish, self.levels[-1]) != app.zoom:
+            self.btn_again.pack(side="right", padx=(6, 0), before=self.cmb_zoom)
+        else:
+            self.btn_again.pack_forget()
+
+    def _watch(self):
+        """Solange etwas läuft, startet nichts neu."""
+        self.btn_again.configure(state="disabled" if self.app.working else "normal")
+        self.after(500, self._watch)
+
+    def _again(self):
+        if not self.app.working:
+            self.close()
+            self.app.start_again()
 
     def _icon(self, which: str):
         self.app.set_icon(which)
@@ -292,6 +324,7 @@ class Settings(tk.Toplevel):
         for (key, value), b in self.btn_looks.items():       # Farben in der Form von jetzt, Formen in der Farbe von jetzt
             img = sample.show(self.app, f"{key} {value}", *((value, cfg["form"]) if key == "theme" else (cfg["theme"], value)))
             b.configure(image=img, style="Pick.TButton" if value == cfg[key] else "Choice.TButton")
+        self._zoomed()
         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
         self.cmb_archive.current(self.app.cfg.get("archive") == "show")
         for which, b in self.btn_icons.items():

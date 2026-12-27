@@ -8123,10 +8123,6 @@
   "en": "Desktop",
   "fi": "Työpöytä"
  },
- "Verknüpfung mit dem gewählten Icon. Sie startet dasselbe wie Starten.bat.": {
-  "en": "Shortcut with the chosen icon. It starts the same as Starten.bat.",
-  "fi": "Pikakuvake valitulla kuvakkeella. Se käynnistää saman kuin Starten.bat."
- },
  "🔗 Verknüpfung anlegen": {
   "en": "🔗 Create shortcut",
   "fi": "🔗 Luo pikakuvake"
@@ -9062,5 +9058,29 @@
  "Hoher Kontrast": {
   "en": "High contrast",
   "fi": "Suuri kontrasti"
+ },
+ "Zusätzlich zur Vergrößerung von Windows": {
+  "en": "In addition to the scaling set in Windows",
+  "fi": "Windowsin skaalauksen lisäksi"
+ },
+ "Zusätzlich zur Vergrößerung von Windows. Mehr passt nicht auf diesen Bildschirm.": {
+  "en": "In addition to the scaling set in Windows. More does not fit on this screen.",
+  "fi": "Windowsin skaalauksen lisäksi. Suurempi ei mahdu tälle näytölle."
+ },
+ "Gilt nach einem Neustart des Werkzeugs.": {
+  "en": "Takes effect after restarting the tool.",
+  "fi": "Tulee voimaan, kun työkalu käynnistetään uudelleen."
+ },
+ "Jetzt neu starten": {
+  "en": "Restart now",
+  "fi": "Käynnistä uudelleen nyt"
+ },
+ "Gerade läuft noch etwas. Neu starten geht danach.": {
+  "en": "Something is still running. You can restart afterwards.",
+  "fi": "Jokin on vielä käynnissä. Voit käynnistää uudelleen sen jälkeen."
+ },
+ "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat": {
+  "en": "Shortcut with the chosen icon, starts like Starten.bat",
+  "fi": "Pikakuvake valitulla kuvakkeella, käynnistyy kuten Starten.bat"
  }
 }

@@ -50,6 +50,7 @@ PLACES = {
     "pages.TestmodPage._open": (START, "Datei der Testmod, aber nur Text und Bilder (guard.is_text), sonst ihr Ordner"),
     "tellrepo.Window.__init__": (START, "feste Seite von GitHub zum Eingeben des Codes"),
     "tellrepo.Window._sent": (START, "der eben angelegte Bericht, feste Adresse mit einer Zahl"),
+    "zoom.again": (START, "das Werkzeug selbst: dasselbe Python, dieselbe Datei neben dem Programm, keine weiteren Angaben"),
     # Netz
     "bench.ask_json": (NET, "Ollama, Adresse aus den eigenen Einstellungen"),
     "gui.ollama_models": (NET, "Ollama"),

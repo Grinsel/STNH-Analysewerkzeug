@@ -94,12 +94,13 @@ import typos
 import textpage
 import widetable
 import winhelp
+import zoom
 from emptyhint import EmptyHint
 from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.133.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.134.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -131,6 +132,7 @@ DEFAULTS = {
     "claude_timeout_complex_s": 1800,   # Haken „Komplexes Thema“
     "theme": "black",            # Farbe und Form, siehe look.py
     "form": "classic",
+    "zoom": 100,                 # Größe der Oberfläche in Prozent, zusätzlich zu der von Windows, siehe zoom.py
     "icon": "cross",             # Zeichen der Fenster, siehe brand.py
     "archive": "hide",           # archivierte Fälle in „Meldungen“: hide = ausblenden, show = immer anzeigen
     "lang": "de",                # Oberfläche: de, en (britisch), fi
@@ -483,7 +485,7 @@ class App(tk.Tk):
         self._front_job, self._cases_stamp = None, frozenset()
         self.bind("<FocusIn>", self._in_front, add="+")
         self.bind("<Map>", lambda e: e.widget is self and brand.sharpen(self, brand.chosen(self.cfg)), add="+")
-        self.scale = self.winfo_fpixels("1i") / 96.0
+        self.scale, self.restart = zoom.start(self), False   # vor der ersten Schrift
         widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
         self._busy = False
@@ -750,6 +752,7 @@ class App(tk.Tk):
         self.look.apply()
         self.header.show(self._header_line())
         self.minsize(int(1000 * self.scale), int((650 + look.Header.HIGH * self.look.modern) * self.scale))
+        zoom.clamp(self, self)
         for lb in getattr(self, "texts_extra", []):
             lb.configure(bg=p["field"], fg=p["fg"], selectbackground=p["sel"], selectforeground=p["selfg"])
         for t in self.texts:
@@ -812,6 +815,7 @@ class App(tk.Tk):
         if isinstance(e.widget, tk.Toplevel) and not e.widget.wm_overrideredirect():
             self._dark_titlebar(e.widget, False)
             brand.sharpen(e.widget, brand.chosen(self.cfg))
+            zoom.clamp(self, e.widget)
 
     def _dark_titlebar(self, win, settle: bool = True):
         if sys.platform != "win32":
@@ -4378,6 +4382,19 @@ class App(tk.Tk):
             self.report_page.hotkey_off()
             self.destroy()
 
+    @property
+    def working(self) -> bool:
+        """Läuft eine Anfrage, eine Suche, eine Großprüfung oder eine Reihe? Zwischen zwei Entwürfen einer Reihe ist _busy kurz aus."""
+        return bool(self._busy or self.batch)
+
+    def start_again(self):
+        """Schließen wie immer, also mit allem Speichern, danach startet main() das Werkzeug neu."""
+        if self.working:
+            self.var_info.set("Gerade läuft noch etwas. Neu starten geht danach.")
+            return
+        self.restart = True
+        self._on_close()
+
     def save_cfg(self):
         save_config(self.cfg)
 
@@ -4430,6 +4447,7 @@ def main():
     run = crash.Run(APP_DIR / "debug", VERSION)
     ended_badly = run.leftovers()
     run.start()
+    restart = False
     try:
         app = App()
         threading.excepthook = lambda a: a.exc_value and (errors.error("", trace(a.exc_value)), app.q.put(("callback", app.show_failure)))
@@ -4439,6 +4457,7 @@ def main():
         if app.cfg.get("repo_at_start") is True:
             app.after(4000, lambda: reposync.at_start(app))
         app.mainloop()
+        restart = app.restart
     except Exception as exc:  # noqa: BLE001 – ohne Konsole verschwände das Werkzeug sonst ohne ein Wort
         errors.error("", trace(exc))
         try:
@@ -4447,6 +4466,8 @@ def main():
             pass
     finally:
         run.stop()
+    if restart:
+        zoom.again()
 
 
 if __name__ == "__main__":

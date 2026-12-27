@@ -25,6 +25,7 @@ import online
 import report as rp
 import touch
 import winhelp
+import zoom
 from lang import tr
 from places import place
 from tips import tip
@@ -277,9 +278,10 @@ class Window(tk.Toplevel):
         self.title("Testplan")
         s = app.scale
         self.minsize(int(540 * s), int(690 * s))
-        geo = app.cfg.get("testplan_window", "")
-        self.geometry(place(geo, winhelp.monitors(), (int(760 * s), int(900 * s))))
-        if app.cfg.get("testplan_zoomed") and place(geo, winhelp.monitors(), (1, 1)) == geo:
+        monitors = winhelp.monitors()
+        geo = zoom.grown(app.cfg.get("testplan_window", ""), zoom.factor(app, app.cfg.get("testplan_scale")), monitors)
+        self.geometry(place(geo, monitors, (int(760 * s), int(900 * s))))
+        if app.cfg.get("testplan_zoomed") and place(geo, monitors, (1, 1)) == geo:
             self.after(50, lambda: self.winfo_exists() and self.state("zoomed"))
         self._seen = None                                    # Lage nach dem Öffnen: Erst eine Änderung von Hand wird gemerkt
         f = ttk.Frame(self, padding=12)
@@ -380,7 +382,7 @@ class Window(tk.Toplevel):
         if self._seen and (now := (self.geometry(), self.state())) != self._seen and now[1] != "iconic":
             self._seen = now
             self.app.cfg["testplan_zoomed"] = now[1] == "zoomed"
-            self.app.cfg["testplan_window"] = now[0]
+            self.app.cfg["testplan_window"], self.app.cfg["testplan_scale"] = now[0], round(self.app.scale, 3)
 
     def close(self):
         self.keep_note()

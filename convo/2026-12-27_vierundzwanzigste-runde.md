@@ -1,7 +1,7 @@
 # Vierundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Grinsels Claude arbeitet die Punkte der Reihe nach ab)
-Ergebnis: G137 in 1.132.1. G138 in 1.133.0.
+Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -213,3 +213,10 @@ Der Wächter kennt 46 Stellen, die in eine Datei schreiben (`WRITES`), je mit ei
 - Ein Bild wird nur neu gemalt, wenn es anders aussehen soll. Es bleiben elf Bilder, auch nach dem zweiten Öffnen.
 - Tab und Leertaste gehen. Der Rahmen zeigt, wo man steht, auch bei „Klassisch“.
 - „Hoher Kontrast“: Aller Text erreicht mindestens 7 zu 1 (Test in `test_themes.py`), auch auf den Statusfarben der Tabellen. In der gelben Auswahl ist die Schrift schwarz, ebenso der Haken in Kästchen und die Auswahl in Klapplisten. Die waren vorher Weiß auf Gelb.
+
+**G139 (1.134.0), erledigt.** Neu ist `zoom.py`. Die Größe wirkt über `tk scaling`, bevor die erste Schrift entsteht.
+
+- **Zu groß geht nicht:** Angeboten wird nur, was auf den Hauptmonitor passt. Bei 1920 × 1080 sind das 150 %, wenn Windows selbst auf 100 % steht, und 110 % bei 125 %. Steht Windows dort schon auf 150 %, ist bei 100 % Schluss. Hängt später ein kleinerer Bildschirm am PC, gilt die größte passende Stufe, die Wahl bleibt gespeichert.
+- **Gemerkte Fenster** wachsen und schrumpfen mit und bleiben auf ihrem Monitor. Spaltenbreiten waren schon ohne Vergrößerung gespeichert.
+- **Monitor umstecken:** Tk stellt dabei von selbst den Wert von Windows zurück. Das Werkzeug setzt ihn nach spätestens drei Sekunden wieder.
+- **Neustart:** Das neue Werkzeug startet erst, wenn das alte ganz zu ist. Es ruft nur sich selbst auf.
