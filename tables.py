@@ -4,6 +4,7 @@ Tabellen sortieren und mit der Tastatur anspringen, für alle Listen des Werkzeu
   Klick auf eine Überschrift   aufsteigend (▲), noch einmal absteigend (▼), dann wieder die Ausgangsordnung
   Umschalt + Klick             nimmt eine weitere Spalte dazu (▲1 ▼2): erst nach der einen, bei Gleichem nach der anderen
   Buchstaben tippen            springt zum ersten Eintrag, der so beginnt; mehrere schnell getippte zählen zusammen („th_“), derselbe noch einmal geht weiter
+  Überschrift ziehen           verschiebt die Spalte, eine Linie zeigt wohin
   Rechtsklick auf Überschrift  Menü zu dieser Spalte, siehe Table.head_menu
   ▾ an einer Überschrift       filtert nach den Werten dieser Spalte, siehe tablefilter.py. Strg + Umschalt + L zeigt alles auch ohne Maus
   Strg + C                     kopiert die markierten Zeilen mit Überschriften, in Excel landet jede Angabe in ihrer Spalte
@@ -13,12 +14,13 @@ Zahlen, Größen und Daten sortieren nach ihrem Wert, Leeres steht immer am Ende
 """
 from __future__ import annotations
 
+import csv
 import re
 import time
 import tkinter as tk
 import unicodedata
 import weakref
-from tkinter import ttk
+from tkinter import filedialog, ttk
 
 import lang
 import tablefilter
@@ -94,6 +96,15 @@ def tone(p: dict) -> str:
     return "#%02x%02x%02x" % tuple(round(x + (y - x) * .055) for x, y in zip(a, b))
 
 
+def beside(first: list[str], every: list[str]) -> list[str]:
+    """first in seiner Reihenfolge, alle übrigen aus every gleich hinter ihrer bisherigen Vorgängerin."""
+    out = list(first)
+    for n, c in enumerate(every):
+        if c not in out:
+            out.insert(out.index(every[n - 1]) + 1 if n else 0, c)
+    return out
+
+
 def new_menu(parent) -> tk.Menu:
     p = parent._root().pal
     return tk.Menu(parent, tearoff=False, bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"], disabledforeground=p["muted"], selectcolor=p["fg"], relief="flat")
@@ -124,7 +135,12 @@ class Table:
         self.bar = self.open_pick = self.lbl = None
         self.total = lambda: len(self.every(""))             # für „12 von 43 sichtbar“
         self.striped, self._soon = True, None
+        self.csv = not self.has_names                        # Listen mit Gruppen haben ihre eigene Ausgabe
         self.hidden: list[str] = []
+        self.sequence = list(tree["columns"])                # Reihenfolge von links nach rechts, auch ausgeblendete
+        self._grab: tuple[str, int] | None = None            # (Spalte, wo gedrückt), solange eine Überschrift gezogen werden könnte
+        self._mark: tk.Frame | None = None
+        self.note = ""                                       # Hinweis in der Zeile mit den Filtern
         tag = f"Table{id(self)}"                             # vor allem anderen: Mit Umschalt markiert Tk nur Zeilen, der Befehl der Überschrift kommt nie an
         tree.bindtags((tag, *tree.bindtags()))
         tree.bind_class(tag, "<ButtonPress-3>", self._right)
@@ -136,6 +152,10 @@ class Table:
         self._item, tree.item = tree.item, self.item
         if not sort:
             self._insert, tree.insert = tree.insert, self.insert
+        got = widetable.prefs(tree).get("order")
+        self.sequence.sort(key=lambda c: got.index(c) if isinstance(got, list) and c in got else 99)
+        if isinstance(got, list):                            # eine Spalte, die es damals noch nicht gab, kommt neben ihre alte Nachbarin
+            self.sequence = beside([c for c in self.sequence if c in got], list(tree["columns"]))
         got = widetable.prefs(tree).get("hidden")
         self.hide(*(got if isinstance(got, list) else ()), save=False)
         self.paint()
@@ -148,6 +168,8 @@ class Table:
             self._delete, tree.delete = tree.delete, self.delete
             tree.bind_class(tag, "<Shift-ButtonPress-1>", self._more)
             tree.bind_class(tag, "<ButtonPress-1>", self._arrow)
+            tree.bind_class(tag, "<B1-Motion>", self._drag)
+            tree.bind_class(tag, "<ButtonRelease-1>", self._drop)
             for seq in ("<Control-Shift-L>", "<Control-Shift-l>"):
                 tree.bind(seq, self._keys_menu)
             tips.HeadTip(tree, tag, self.HINT)
@@ -264,12 +286,122 @@ class Table:
             widetable.keep(self.tree, hidden=self.hidden)
 
     def arrange(self):
-        self.tree.configure(displaycolumns=[c for c in self.tree["columns"] if c not in self.hidden])
+        self.tree.configure(displaycolumns=[c for c in self.sequence if c not in self.hidden])
         if wide := getattr(self.tree, "wide", None):
             wide.later()
+        for dots in getattr(self.tree, "dots", ()):
+            dots.later()
 
     def standard(self):
+        self.sequence = list(self.tree["columns"])
         self.hide()
+        widetable.keep(self.tree, order=[])
+
+    # ---------- Spalten verschieben ----------
+    def edges(self) -> list[int]:
+        """Pixel, an denen die sichtbaren Spalten beginnen, und das Ende der letzten."""
+        wide = [int(self.tree.column(c, "width")) for c in self.shown_cols()]
+        out = [round(-self.tree.xview()[0] * sum(wide))]
+        for w in wide:
+            out.append(out[-1] + w)
+        return out
+
+    def slot(self, x: int) -> int:
+        """Vor welcher sichtbaren Spalte landet, was hier losgelassen wird? Die Namen in einer Liste mit Gruppen bleiben vorn."""
+        e = self.edges()
+        return min(range(int(self.has_names), len(e)), key=lambda n: abs(e[n] - x))
+
+    def move(self, col: str, to: int):
+        """Vor die sichtbare Spalte Nummer to."""
+        shown = self.shown_cols()
+        at = shown.index(col)
+        shown.insert(to, col)
+        del shown[at + (to <= at)]
+        self.sequence = beside([c for c in shown if c != "#0"], self.sequence)
+        self.arrange()
+        widetable.keep(self.tree, order=[] if self.sequence == list(self.tree["columns"]) else self.sequence)
+
+    def _drag(self, e):
+        if not self._grab:
+            return None
+        tree, scale = self.tree, self.tree._root().scale
+        if self._mark is None:
+            if abs(e.x - self._grab[1]) < 8 * scale:         # noch ein Klick
+                return None
+            tree.tk.call(tree._w, "heading", self._grab[0], "state", "!pressed")
+            self._mark = tk.Frame(tree, width=max(2, round(3 * scale)), bg=tree._root().pal["accent"])
+        self._mark.place(x=max(0, self.edges()[self.slot(e.x)] - 1), y=0, relheight=1)
+        return "break"
+
+    def _drop(self, e):
+        grab, mark, self._grab, self._mark = self._grab, self._mark, None, None
+        if not mark:
+            return None
+        mark.destroy()
+        try:
+            self.tree.tk.call("set", "ttk::treeview::State(pressMode)", "none")      # Tk erfährt vom Loslassen nichts mehr
+        except tk.TclError:
+            pass
+        self.move(grab[0], self.slot(e.x))
+        return "break"
+
+    # ---------- Als Datei ----------
+    def save_csv(self):
+        """Was zu sehen ist, wie es zu sehen ist. Trennzeichen ; und BOM, damit Excel Spalten und Umlaute richtig zeigt."""
+        app, rows = self.tree._root(), self.seen()
+        p = filedialog.asksaveasfilename(parent=self.tree.winfo_toplevel(), defaultextension=".csv", initialfile=f"stnh_{self.tree.name}.csv", filetypes=[("CSV", "*.csv")])
+        if not p:
+            return
+        try:
+            with open(p, "w", newline="", encoding="utf-8-sig") as fh:
+                csv.writer(fh, delimiter=";").writerows(self.lines(rows))
+        except OSError as exc:
+            app.var_info.set(f"Nicht gespeichert: {exc}")
+            return
+        app.var_info.set(f"{len(rows)} Zeilen exportiert: {p}")
+
+    # ---------- Gemerkte Filter ----------
+    def saved(self) -> dict[str, dict[str, list[str]]]:
+        got = widetable.prefs(self.tree).get("saved")
+        return {str(n): {c: [str(v) for v in vs] for c, vs in f.items() if isinstance(vs, list)} for n, f in got.items() if isinstance(f, dict)} if isinstance(got, dict) else {}
+
+    def save_filter(self, name: str, old: str = ""):
+        """Die Filter von jetzt unter einem Namen. old: stattdessen einen gemerkten umbenennen."""
+        have = self.saved()
+        what = have.pop(old, None) if old else {c: sorted(v) for c, v in self.filters.items()}
+        if name.strip() and what:
+            widetable.keep(self.tree, saved=have | {name.strip()[:60]: what})
+
+    def drop_filter(self, name: str):
+        widetable.keep(self.tree, saved={n: f for n, f in self.saved().items() if n != name})
+
+    def use_filter(self, name: str):
+        """Werte, die es nicht mehr gibt, fallen weg und werden genannt. Eine leere Liste sagte nicht, warum."""
+        self.filters, gone = {}, []
+        for col, values in self.saved().get(name, {}).items():
+            if col not in self.picks:
+                continue
+            here = {v for row in self.every(col) for v in self.parts(row, col) or [""]}
+            stay = [v for v in values if v in here]
+            gone += [self.label(col, v) for v in values if v not in here]
+            if stay or not values:
+                self.filters[col] = set(stay)
+        note = f"⚠ „{name}“: Das gibt es hier gerade nicht: {', '.join(gone[:5])}" if gone else ""
+        self.refresh(note)
+
+    def filter_menu(self, parent) -> tk.Menu:
+        m, have = new_menu(parent), self.saved()
+        for n in sorted(have, key=plain):
+            m.add_command(label=n, command=lambda n=n: self.use_filter(n))
+        if have:
+            m.add_separator()
+        m.add_command(label=tr("Filter speichern unter …"), command=lambda: tablefilter.Name(self), state="normal" if self.filters else "disabled")
+        for text, do in (("Umbenennen", lambda n: tablefilter.Name(self, n)), ("Löschen", self.drop_filter)):
+            sub = new_menu(m)
+            for n in sorted(have, key=plain):
+                sub.add_command(label=n, command=lambda n=n, do=do: do(n))
+            m.add_cascade(label=tr(text), menu=sub, state="normal" if have else "disabled")
+        return m
 
     def delete(self, *rows):
         """Wird die Liste geleert, gehen auch die ausgeblendeten Zeilen, sonst gäbe es ihre Namen beim Füllen doppelt."""
@@ -323,7 +455,8 @@ class Table:
         self.filters.clear()
         self.refresh()
 
-    def refresh(self):
+    def refresh(self, note: str = ""):
+        self.note = note
         self.refill()
         self.arrow()
         self.told()
@@ -346,7 +479,10 @@ class Table:
         return col if any(self.tree.identify_region(x + d, y) != "heading" or self.column_at(x + d) != col for d in range(1, reach, 2)) else ""
 
     def _arrow(self, e):
+        self._grab = None
         if not (col := self.on_arrow(e.x, e.y)):
+            if self.tree.identify_region(e.x, e.y) == "heading" and (at := self.column_at(e.x)) != "#0":
+                self._grab = at, e.x
             return None
         self.tree.after_idle(lambda: self.open_filter(col))
         return "break"
@@ -404,6 +540,7 @@ class Table:
         if col in self.picks:
             m.add_command(label=tr("▾ Filtern …"), command=lambda: self.open_filter(col))
             m.add_command(label=tr("Filter löschen"), command=lambda: self.pick(col, None), state="normal" if col in self.filters else "disabled")
+            m.add_cascade(label=tr("Gemerkte Filter"), menu=self.filter_menu(m))
             m.add_separator()
         if wide:
             m.add_command(label=tr("Breite anpassen"), command=lambda: wide.fit(col))
@@ -413,6 +550,11 @@ class Table:
             m.add_separator()
             if col not in ("#0", self.main):
                 m.add_command(label=tr("Spalte ausblenden"), command=lambda: self.hide(*self.hidden, col))
+            if col != "#0":
+                shown = self.shown_cols()
+                at = shown.index(col) if col in shown else -1
+                m.add_command(label=tr("Nach links"), command=lambda: self.move(col, at - 1), state="normal" if at > int(self.has_names) else "disabled")
+                m.add_command(label=tr("Nach rechts"), command=lambda: self.move(col, at + 2), state="normal" if 0 <= at < len(shown) - 1 else "disabled")
             sub = m.ticks = new_menu(m)
             sub.vars = []
             for c in self.cols:
@@ -422,6 +564,9 @@ class Table:
             sub.add_separator()
             sub.add_command(label=tr("Standard wiederherstellen"), command=self.standard)
             m.add_cascade(label=tr("Spalten"), menu=sub)
+            if self.csv:
+                m.add_separator()
+                m.add_command(label=tr("Als CSV speichern …"), command=self.save_csv, state="normal" if self.tree.get_children() else "disabled")
         return m
 
     def click(self, col: str, more: bool = False):

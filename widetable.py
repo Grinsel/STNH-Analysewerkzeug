@@ -153,6 +153,8 @@ class Wide:
         for c, w in zip(cols, widths):
             if int(tree.column(c, "width")) != w:
                 tree.column(c, width=w)
+                for dots in getattr(tree, "dots", ()):
+                    dots.later()
         if (sum(widths) > room) != bool(self.bar.winfo_manager()):
             if self.bar.winfo_manager():
                 self.bar.pack_forget()

@@ -8354,5 +8354,53 @@
  "Standard wiederherstellen": {
   "en": "Restore default",
   "fi": "Palauta oletus"
+ },
+ "Nach links": {
+  "en": "To the left",
+  "fi": "Vasemmalle"
+ },
+ "Nach rechts": {
+  "en": "To the right",
+  "fi": "Oikealle"
+ },
+ "Als CSV speichern …": {
+  "en": "Save as CSV …",
+  "fi": "Tallenna CSV-tiedostona …"
+ },
+ "Gemerkte Filter": {
+  "en": "Saved filters",
+  "fi": "Tallennetut suodattimet"
+ },
+ "Filter speichern unter …": {
+  "en": "Save filter as …",
+  "fi": "Tallenna suodatin nimellä …"
+ },
+ "Umbenennen": {
+  "en": "Rename",
+  "fi": "Nimeä uudelleen"
+ },
+ "Löschen": {
+  "en": "Delete",
+  "fi": "Poista"
+ },
+ "Filter speichern": {
+  "en": "Save filter",
+  "fi": "Tallenna suodatin"
+ },
+ "Name, zum Beispiel „Offene Undine-Fälle“:": {
+  "en": "Name, for example “Open Undine cases”:",
+  "fi": "Nimi, esimerkiksi ”Avoimet Undine-tapaukset”:"
+ },
+ "Diesen Namen gibt es schon, er wird ersetzt.": {
+  "en": "This name already exists and will be replaced.",
+  "fi": "Tämä nimi on jo olemassa ja korvataan."
+ },
+ "💾 Merken …": {
+  "en": "💾 Save …",
+  "fi": "💾 Tallenna …"
+ },
+ "⚠ „{}“: Das gibt es hier gerade nicht: {}": {
+  "en": "⚠ “{}”: not present here right now: {}",
+  "fi": "⚠ ”{}”: tätä ei ole täällä juuri nyt: {}"
  }
 }

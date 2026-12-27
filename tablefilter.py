@@ -92,6 +92,48 @@ class Pick(tk.Toplevel):
         self.table.pick(self.col, None if now >= set(self.values) else now)
 
 
+class Name(tk.Toplevel):
+    """Name für einen gemerkten Filter, neu oder geändert."""
+
+    def __init__(self, table, old: str = ""):
+        app = table.tree._root()
+        super().__init__(table.tree)
+        self.table, self.old = table, old
+        table.open_name = self
+        self.title("Filter speichern")
+        self.transient(table.tree.winfo_toplevel())
+        self.resizable(False, False)
+        f = ttk.Frame(self, padding=14)
+        f.pack(fill="both", expand=True)
+        ttk.Label(f, text="Name, zum Beispiel „Offene Undine-Fälle“:").pack(anchor="w")
+        self.var = tk.StringVar(self, old)
+        e = ttk.Entry(f, textvariable=self.var, width=44)
+        e.pack(fill="x", pady=(4, 0))
+        self.lbl = ttk.Label(f, style="Muted.TLabel")
+        self.lbl.pack(anchor="w", pady=(4, 8))
+        self.btn = ttk.Button(f, text="Speichern", style="Accent.TButton", command=self.save)
+        self.btn.pack(side="right")
+        ttk.Button(f, text="Abbrechen", command=self.destroy).pack(side="right", padx=6)
+        self.var.trace_add("write", lambda *_: self.look())
+        self.bind("<Return>", lambda e: self.save())
+        self.bind("<Escape>", lambda e: self.destroy())
+        app.apply_theme()
+        self.geometry(f"+{max(0, app.winfo_pointerx() - 60)}+{max(0, app.winfo_pointery() - 60)}")
+        self.look()
+        e.focus_set()
+        e.selection_range(0, "end")
+
+    def look(self):
+        name = self.var.get().strip()
+        self.btn.configure(state="normal" if name else "disabled")
+        self.lbl.configure(text="Diesen Namen gibt es schon, er wird ersetzt." if name != self.old and name in self.table.saved() else "")
+
+    def save(self):
+        if self.var.get().strip():
+            self.table.save_filter(self.var.get(), self.old)
+            self.destroy()
+
+
 class Bar(ttk.Frame):
     """Was gerade gefiltert ist. Ohne Filter ist sie weg."""
 
@@ -104,7 +146,7 @@ class Bar(ttk.Frame):
         if self.line:
             self.line.destroy()
             self.line = None
-        if not table.filters:
+        if not table.filters and not table.note:
             self.pack_forget()
             return
         self.line = flow.Flow(self, table.tree._root().scale)
@@ -113,8 +155,12 @@ class Bar(ttk.Frame):
             names = [table.label(col, v) for v in table.sorted_values(col, want)]
             text = ", ".join(names[:3]) + (f" (+{len(names) - 3})" if len(names) > 3 else "") if names else tr("nichts")
             self.line.add(ttk.Button(self.line, text=f"{tr(table.title(col))}: {text}  ✕", style="Small.TButton", command=lambda c=col: table.pick(c, None)))
-        self.line.add(ttk.Button(self.line, text="Alle Filter löschen", style="Small.TButton", command=table.clear))
-        if not visible:
+        if table.filters:
+            self.line.add(ttk.Button(self.line, text="Alle Filter löschen", style="Small.TButton", command=table.clear))
+            self.line.add(ttk.Button(self.line, text="💾 Merken …", style="Small.TButton", command=lambda: Name(table)))
+        if table.note:
+            self.line.add(ttk.Label(self.line, text=table.note))
+        if not visible and table.filters:
             self.line.add(ttk.Label(self.line, text="Kein Eintrag passt zu diesen Filtern."))
         if not self.winfo_manager():
             self.pack(side="top", fill="x", before=table.tree.master.pack_slaves()[0])

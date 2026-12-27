@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -297,3 +297,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Kopiert wird, was man sieht: nur sichtbare Spalten, in der Reihenfolge der Anzeige.
 - Lokalisierung hat keine getönten Zeilen, dort trägt jede Zeile schon die Farbe ihres Befunds.
 - Die Anzahl steht unter MIDAS, Ähnliche Fehler, Lokalisierung, Texte, Mod-Versionen und den Läufen der Benchmarks. „Meldungen“ nennt sie schon oben. Unter den Treffern der Fehlersuche ist zu wenig Platz.
+
+**G133 · Tabellen wie in Excel, Teil 2, 1.123.0**
+
+- Verschieben: Ab acht Pixeln Weg wird gezogen, darunter ist es ein Klick zum Sortieren. In Listen mit Gruppen bleibt die Spalte mit den Namen vorn.
+- CSV: im Rechtsklick auf eine Überschrift. Listen mit Gruppen (Prüfungen, Log-Fehler, Abhängigkeiten) haben den Punkt nicht, dort passt eine flache Datei schlecht. Die vorhandenen Ausgaben sind unverändert.
+- Gemerkte Filter: „💾 Merken …“ über der Liste oder im Rechtsklick. Gibt es einen Wert nicht mehr, fällt er weg, und über der Liste steht, welcher.

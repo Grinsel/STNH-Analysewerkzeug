@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.123.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Tabellen: Spalten mit der Maus verschieben, die sichtbaren Zeilen als CSV für Excel speichern und Filter unter einem Namen merken."
+  ],
+  "en": [
+   "Tables: move columns with the mouse, save the visible rows as CSV for Excel, and save filters under a name."
+  ],
+  "fi": [
+   "Taulukot: siirrä sarakkeita hiirellä, tallenna näkyvät rivit CSV-tiedostona Exceliin ja tallenna suodattimia nimellä."
+  ]
+ },
+ {
   "version": "1.122.0",
   "datum": "27.12.2026",
   "de": [

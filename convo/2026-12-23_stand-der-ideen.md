@@ -17,7 +17,6 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G133 | Tabellen wie in Excel, Teil 2 | beauftragt |
 | G128 | Verlauf mit dem Entwickler und Nebenbefund leicht finden | beauftragt |
 | G130 | Bugreport links aufräumen | beauftragt |
 | G129 | „Über A.R.G.U.S.“: Punkte in allen Namen, Icon für S.P.O.C.K. | beauftragt |
@@ -212,6 +211,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G127 | Tabellen: Trennlinien, Doppelklick passt Breite an, Breiten werden gemerkt | 1.120.0 |
 | G123 | Listen filtern an der Überschrift, mehrere Werte und Spalten zugleich | 1.121.0 |
 | G132 | Tabellen: Strg + C für Excel, Spalten ausblenden, getönte Zeilen, Anzahl darunter | 1.122.0 |
+| G133 | Tabellen: Spalten verschieben, als CSV speichern, Filter unter einem Namen merken | 1.123.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

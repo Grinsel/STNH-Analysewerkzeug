@@ -191,6 +191,7 @@ class Dots:
         """colour(Zeile) -> Farbe oder leer"""
         self.tree, self.column, self.size, self.colour, self._job = tree, column, size, colour, None
         self.marks: list[tk.Frame] = []
+        tree.dots = [*getattr(tree, "dots", ()), self]       # die Tabelle sagt Bescheid, wenn sich ihre Spalten verschieben
         for name in ("yscrollcommand", "xscrollcommand"):
             old = tree.cget(name)
 

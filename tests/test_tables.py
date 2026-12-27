@@ -427,6 +427,71 @@ class LikeExcel(AppCase):
         ticks.invoke("end")
         self.assertEqual((again.table.shown_cols(), self.app.cfg["tables"]), (["name", "kind", "n"], {}))
 
+    def test_columns_change_places(self):
+        t = self.tree()
+        t.master.master.geometry("600x200")
+        self.app.update()
+        t.wide.layout()
+        self.app.update()
+        y = next(y for y in range(40) if t.identify_region(20, y) == "heading") + 3
+        kind = t.table.edges()[1] + 30
+        ev = lambda x: SimpleNamespace(x=x, y=y, state=0)
+        t.table._arrow(ev(kind))
+        self.assertIsNone(t.table._drag(ev(kind + 2)))       # noch ein Klick, er sortiert
+        self.assertIsNone(t.table._drop(ev(kind + 2)))
+        t.table._arrow(ev(kind))
+        self.assertEqual(t.table._drag(ev(10)), "break")
+        self.assertTrue(t.table._mark.winfo_manager())
+        self.assertEqual(t.table._drop(ev(10)), "break")
+        self.assertEqual((t.table.shown_cols(), t.table.keys), (["kind", "name", "n"], []))
+        self.assertEqual(self.tree().table.shown_cols(), ["kind", "name", "n"])               # gemerkt
+        m = t.table.head_menu("kind")
+        by = {m.entrycget(i, "label"): i for i in range(m.index("end") + 1) if m.type(i) != "separator"}
+        self.assertEqual(str(m.entrycget(by["Nach links"], "state")), "disabled")
+        m.invoke(by["Nach rechts"])
+        self.assertEqual((t.table.shown_cols(), self.app.cfg["tables"]), (["name", "kind", "n"], {}))
+        t.table.hide("kind")
+        t.table.move("n", 0)
+        t.table.hide()
+        self.assertEqual(t.table.shown_cols(), ["n", "name", "kind"])                         # die ausgeblendete blieb bei ihrer Nachbarin
+        t.table.standard()
+        self.assertEqual(t.table.shown_cols(), ["name", "kind", "n"])
+
+    def test_new_columns_find_their_place(self):
+        self.assertEqual(tables.beside(["c", "a"], ["new", "a", "b", "c", "d"]), ["new", "c", "d", "a", "b"])
+
+    def test_saved_as_a_file_for_excel(self):
+        t = self.tree(picks=("kind",))
+        t.table.pick("kind", {"Bug"})
+        t.table.move("n", 0)
+        file = self.app.CASES.parent / "x.csv"
+        with unittest.mock.patch.object(tables.filedialog, "asksaveasfilename", return_value=str(file)):
+            t.table.save_csv()
+        self.assertEqual(file.read_bytes().decode("utf-8-sig"), "Texte;Titel;Art\r\n-5;'=1+1;Bug\r\n4;d;Bug\r\n")
+        self.assertTrue(file.read_bytes().startswith(b"\xef\xbb\xbf"))
+
+    def test_filters_under_a_name(self):
+        t = self.tree(picks=("kind",))
+        t.table.pick("kind", {"Bug"})
+        w = tablefilter.Name(t.table)
+        w.var.set("Nur Bugs")
+        w.save()
+        again = self.tree(picks=("kind",))
+        self.assertEqual((again.table.filters, again.table.saved()), ({}, {"Nur Bugs": {"kind": ["Bug"]}}))      # da, aber nicht von selbst an
+        again.table.use_filter("Nur Bugs")
+        self.assertEqual(len(again.get_children()), 2)
+        again.table.clear()
+        for i in ("0", "3"):
+            again.set(i, "kind", "Event")
+        again.table.use_filter("Nur Bugs")                   # den Wert gibt es nicht mehr
+        self.assertEqual((len(again.get_children()), again.table.filters), (4, {}))
+        self.assertIn("Bug", again.table.note)
+        self.assertTrue(again.table.bar.winfo_manager())
+        again.table.save_filter("Anders", "Nur Bugs")
+        self.assertEqual(list(again.table.saved()), ["Anders"])
+        again.table.drop_filter("Anders")
+        self.assertEqual(self.app.cfg["tables"], {})
+
     def test_every_second_row_has_a_tone(self):
         t = self.tree(picks=("kind",))
         even = lambda: [i for i in t.get_children() if t.tag_has("even", i)]
