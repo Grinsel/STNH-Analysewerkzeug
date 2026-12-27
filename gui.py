@@ -1268,11 +1268,12 @@ class App(tk.Tk):
         last.pack(side="bottom", fill="x", pady=(6, 0))
         self.btn_similar = ttk.Button(last, text="🔁 Ähnliche Fehler suchen", command=self.find_similar)
         self.btn_similar.pack(side="right")
-        six = self.steps.add(last, 6)                        # in derselben Zeile, die Fehlersuche wird nicht höher
-        six.pack(side="left", padx=(int(24 * self.scale), 0))
-        self.lbl_talk = ttk.Label(six, style="Muted.TLabel")
-        self.lbl_talk.pack(side="right", padx=(6, 0))
+        six = self.steps.add(right, 6)                       # eigene Zeile ganz unten, neben Schritt 5 passt sie im kleinsten Fenster nicht
+        six.pack(side="bottom", fill="x", pady=(2, 0), before=last)
+        six.loose = True                                     # Knopf und „als Nächstes“ kommen und gehen
+        self.lbl_talk = self._wrapped(ttk.Label(six, style="Muted.TLabel"))
         self.btns_talk = [tip(ttk.Button(six, text=devtalk.button(0), command=self.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten")]      # der zweite steht im Bugreport
+        self.lbl_talk.pack(side="right", padx=(6, 0), fill="x", expand=True)
         # Rückfrage an Claude (unter den Ergebnissen)
         ask = ttk.Frame(right)
         ask.pack(side="bottom", fill="x", pady=(6, 0))
@@ -3681,7 +3682,7 @@ class App(tk.Tk):
         """Schritt 6: Vor dem Melden nur ein grauer Hinweis, danach der Knopf und wie es steht."""
         b, there = self.btns_talk[0], self.reported or bool(self._dialog)
         if there != bool(b.winfo_manager()):
-            b.pack(side="right", padx=(6, 0)) if there else b.pack_forget()
+            b.pack(side="right", padx=(6, 0), before=self.lbl_talk) if there else b.pack_forget()
         text = tr(devtalk.standing(self._dialog, self.report_page.status, self.reported))
         if text != self.lbl_talk.cget("text"):
             self.lbl_talk.configure(text=text)
