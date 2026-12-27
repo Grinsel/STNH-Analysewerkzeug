@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.169.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Nach dem Melden in Discord: Unter dem Link zum Beitrag steht jetzt „Auch ins Berichte-Repo?“. Zwei Klicks genügen, danach stehen dort beide Links",
+   "Vor dem Anlegen sieht das Werkzeug direkt bei GitHub nach, ob zu diesem Beitrag schon ein Bericht gehört. Einen zweiten gibt es nicht mehr",
+   "Ist der Fall schon weiter als „gemeldet“, geht der Status auf Wunsch gleich mit (nur mit Rechten im Repo)"
+  ],
+  "en": [
+   "After reporting in Discord: below the link to the post it now says “Also into the report repo?”. Two clicks are enough, afterwards both links are there",
+   "Before creating a report, the tool checks directly on GitHub whether this post already has one. There is no second one any more",
+   "If the case is already further than “reported”, the status goes along if you like (only with rights in the repo)"
+  ],
+  "fi": [
+   "Discordiin ilmoittamisen jälkeen: viestiketjun linkin alla lukee nyt ”Myös raporttirepoon?”. Kaksi napsautusta riittää, sen jälkeen molemmat linkit ovat siinä",
+   "Ennen raportin luomista työkalu tarkistaa suoraan GitHubista, onko viestiketjulla jo raportti. Toista ei enää synny",
+   "Jos tapaus on jo pidemmällä kuin ”ilmoitettu”, tila lähtee halutessasi mukaan (vain repon oikeuksilla)"
+  ]
+ },
+ {
   "version": "1.168.1",
   "datum": "27.12.2026",
   "de": [

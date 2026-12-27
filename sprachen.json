@@ -11958,5 +11958,45 @@
  "Ab Stufe 4 müsste jeder Anführer eine Unterklasse haben. Hier steht, wie viele Ratsmitglieder eines Reichs keine haben. Die Zahl stimmt, ob es ein Fehler ist, entscheidet das Team.": {
   "en": "From level 4 every leader should have a subclass. This shows how many council members of an empire have none. The number is right, whether it is a bug is for the team to decide.",
   "fi": "Tasosta 4 alkaen jokaisella johtajalla pitäisi olla alaluokka. Tässä näkyy, kuinka monella valtakunnan neuvoston jäsenellä sitä ei ole. Luku pitää paikkansa, mutta tiimi päättää, onko se vika."
+ },
+ "Steht im Forum. Auch ins Berichte-Repo?": {
+  "en": "It is in the forum. Also into the report repo?",
+  "fi": "Se on foorumilla. Myös raporttirepoon?"
+ },
+ "✓ Im Forum und im Repo (Nr. {})": {
+  "en": "✓ In the forum and in the repo (no. {})",
+  "fi": "✓ Foorumilla ja repossa (nro {})"
+ },
+ "🌐 Vorschau und melden …": {
+  "en": "🌐 Preview and report …",
+  "fi": "🌐 Esikatsele ja ilmoita …"
+ },
+ "↗ Bericht": {
+  "en": "↗ Report",
+  "fi": "↗ Raportti"
+ },
+ "Danach als Kommentar mitgeben: Status: {}": {
+  "en": "Add as a comment afterwards: Status: {}",
+  "fi": "Lisää sen jälkeen kommenttina: Status: {}"
+ },
+ "Sehe nach, ob es dort schon steht, und melde …": {
+  "en": "Checking whether it is already there, then reporting …",
+  "fi": "Tarkistetaan, onko se jo siellä, ja ilmoitetaan …"
+ },
+ "Der Status kam nicht an: {}": {
+  "en": "The status did not get through: {}",
+  "fi": "Tila ei mennyt perille: {}"
+ },
+ "Dieser Beitrag stand dort schon als Nr. {}. Es wurde kein zweiter Bericht angelegt, der Link steht jetzt im Fall.": {
+  "en": "This post was already there as no. {}. No second report was created, the link is now in the case.",
+  "fi": "Tämä viestiketju oli siellä jo numerolla {}. Toista raporttia ei luotu, linkki on nyt tapauksessa."
+ },
+ "GitHub hat die Liste der Berichte nicht vollständig geschickt. Bitte später noch einmal versuchen.": {
+  "en": "GitHub did not send the complete list of reports. Please try again later.",
+  "fi": "GitHub ei lähettänyt raporttiluetteloa kokonaan. Yritä myöhemmin uudelleen."
+ },
+ "Im Berichte-Repo stehen mehr Berichte, als das Werkzeug durchsehen kann.": {
+  "en": "There are more reports in the report repo than the tool can look through.",
+  "fi": "Raporttirepossa on enemmän raportteja kuin työkalu voi käydä läpi."
  }
 }

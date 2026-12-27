@@ -333,6 +333,13 @@ class ReportPage(stepkeys.StepKeys):
         self.btn_anyway.pack(side="left")
         flow.Wrap(ways, app.scale)
         self._row_fresh = fresh
+        self._repo_shown: tuple = ()
+        self.row_repo = ttk.Frame(about)                     # kommt, sobald ein Beitrag in Discord eingetragen ist
+        self.row_repo.loose = True
+        self.lbl_repo = app._wrapped(ttk.Label(self.row_repo))
+        self.btn_repo = ttk.Button(self.row_repo, text="🌐 Vorschau und melden …", style="Small.TButton", command=lambda: tellrepo.show(app))
+        self.btns_there = [ttk.Button(self.row_repo, text=text, style="Small.TButton", command=command) for text, command in (("↗ Bericht", self.open_report), ("↗ Forum", self.open_link))]
+        self.lbl_repo.pack(side="left", fill="x", expand=True)
         self.row_after = ttk.Frame(about)                    # kommt mit dem Melden
         self.btn_add = tip(ttk.Button(self.row_after, command=lambda: followup.show(app, app.case_id(create=False))), "Neues zu diesem Fall festhalten und weitergeben, ohne den Bericht zu ändern")
         self.btn_add.pack(side="left")
@@ -1159,8 +1166,31 @@ class ReportPage(stepkeys.StepKeys):
         self.var_link.set(link)
         self.show_status()
 
+    def open_report(self):
+        if no := followup.issue(self.app, self._saved_link, self.app._report):
+            webbrowser.open(f"{pullcase.REPO}/issues/{no}")
+
+    def show_repo(self):
+        """Neben dem Beitrag in Discord: Steht der Fall auch im Berichte-Repo? Von selbst geht kein Fenster auf."""
+        app = self.app
+        on = cs.DISCORD_LINK.fullmatch(self._saved_link) is not None and self.status not in cs.UNSENT
+        no = followup.issue(app, self._saved_link, app._report) if on else 0
+        if (on, no) == self._repo_shown:
+            return
+        self._repo_shown = on, no
+        for b in (self.btn_repo, *self.btns_there):
+            b.pack_forget()
+        if not on:
+            self.row_repo.pack_forget()
+            return
+        self.lbl_repo.configure(text=f"✓ Im Forum und im Repo (Nr. {no})" if no else "Steht im Forum. Auch ins Berichte-Repo?")
+        for b in self.btns_there if no else (self.btn_repo,):
+            b.pack(side="right", padx=(6, 0))
+        self.row_repo.pack(fill="x", pady=(4, 0), after=self._row_fresh)
+
     def show_after(self):
         """Was nach dem Melden weitergeht. Im Entwurf fehlt es: Neues gehört dort in den Bericht selbst."""
+        self.show_repo()
         app, on = self.app, self.app.reported
         if on != bool(self.row_after.winfo_manager()):
             self.row_after.pack(fill="x", pady=(4, 0), after=self._row_fresh) if on else self.row_after.pack_forget()

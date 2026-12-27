@@ -55,6 +55,7 @@ PLACES = {
     "gui.App.open_debug": (START, "öffnet den eigenen Debug-Ordner"),
     "gui.App.copy_prompt": (START, "öffnet den eigenen Ordner mit den Prompts"),
     "logwin.Trace.open_folder": (START, "öffnet den eigenen Debug-Ordner"),
+    "pages.ReportPage.open_report": (START, "der eigene Bericht im Berichte-Repo, feste Adresse mit einer Zahl, auf Klick"),
     "pages.ReportPage.show_post": (START, "nur Adressen, die DISCORD_LINK oder REPORT_LINK ganz erfüllen"),
     "pages.ReportPage._open": (START, "öffnet den eigenen Paket-Ordner"),
     "editors.run": (START, "der Editor, den der Tester unter ⚙ Einstellungen gewählt hat: nur eine vorhandene .exe auf diesem PC, Aufruf als Liste, Datei nur aus der Testmod"),

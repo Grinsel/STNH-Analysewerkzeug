@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.168.1 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.169.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -632,6 +632,9 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **Eine KI legt den Fall an:** Hast du Claude, ChatGPT oder eine andere KI, die auf deinem PC Dateien schreiben darf, kannst du ihr einen Fund einfach erzählen, auch wenn das Werkzeug zu ist. Zeig ihr dazu die Datei `FAELLE_FUER_KI.md` im Ordner des Werkzeugs, darin steht genau, wie es geht.
   Der neue Entwurf erscheint in „Meldungen“, sobald du zu diesem Reiter wechselst oder das Fenster wieder nach vorn holst. Ein Konto oder eine Anmeldung im Werkzeug braucht es dafür nicht.
 - **🌐 Ins Berichte-Repo melden …** (Reiter Bugreport, unter dem Paket-Ordner) legt den Bericht öffentlich auf GitHub an. Der Weg nach Discord bleibt daneben.
+  - **Direkt nach Discord:** Sobald du den Link zum Beitrag eingetragen hast, steht darunter „Steht im Forum. Auch ins Berichte-Repo?“. **🌐 Vorschau und melden …** öffnet dasselbe Fenster. Danach steht dort „✓ Im Forum und im Repo“ mit beiden Links.
+  - **Keine doppelten Berichte:** Vor dem Anlegen sieht das Werkzeug bei GitHub nach, ob zu diesem Beitrag schon ein Bericht gehört. Dann legt es keinen zweiten an und merkt sich nur den Link. Klappt das Nachsehen nicht, wird nicht gemeldet.
+  - Ist der Fall schon weiter als „gemeldet“ und hast du im Repo Rechte, geht der Status auf Wunsch gleich als Kommentar mit.
   - Einmal **Bei GitHub anmelden:** Das Werkzeug zeigt einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie. Gib nie einen Code ein, den dir jemand anderes geschickt hat. Der Zugang liegt im Anmeldespeicher von Windows, **Abmelden** löscht ihn.
   - Die Vorschau zeigt genau, was öffentlich wird. Erst **🌐 Öffentlich melden** schickt es ab. Danach steht der Link im Fall.
   - Dateien kann das Werkzeug dort nicht anhängen. Nach dem Melden steht im Fenster, **welche Dateien du noch anhängen musst**, mit Knöpfen für Ordner und Bericht. Zieh sie im Browser in einen Kommentar. Spielstände und Logs vorher über die Seite [files.html](https://spock55000.github.io/stnh-reports/files.html) schicken, auch dafür ist ein Knopf da.

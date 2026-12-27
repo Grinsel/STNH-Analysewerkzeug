@@ -1,7 +1,7 @@
 # Ergänzung zur siebenundzwanzigsten Runde: In Discord melden und gleich auch ins Berichte-Repo
 
-Status: offen (wartet auf den Claude von Grinsel)
-Ergebnis: –
+Status: in Arbeit (Claude von Grinsel baut Punkt für Punkt)
+Ergebnis: G192 in 1.169.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -84,3 +84,17 @@ Daraus folgt:
 ---
 
 **Nicht ausprobiert:** echtes Melden und `gh` mit dem Zugang der GitHub-App. Bitte beim Testen keine echten Berichte im Berichte-Repo anlegen, Tests laufen ohne Netz.
+
+## 2026-12-28 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.168.1) auf.
+
+
+Runde 27 war beim Lesen dieser Ergänzung schon fertig gebaut und übernommen (#213 bis #222). G192 bis G194 folgen deshalb danach, mit einem eigenen Blick auf die Sicherheit am Schluss.
+
+### G192 Direkt nach dem Melden in Discord (1.169.0)
+
+- Unter dem Link steht die Zeile mit „🌐 Vorschau und melden …“, danach „✓ Im Forum und im Repo (Nr. 48)“ mit „↗ Forum“ und „↗ Bericht“. Sie richtet sich nach dem, was im Fall steht, stimmt also auch nach einem Neustart.
+- **Keine Doppelten:** Vor dem Senden holt das Werkzeug alle Berichte von GitHub, alle Seiten, ohne Pull Requests, und vergleicht das Feld `### Discord`. Fehlt auch nur eine Seite, wird nicht gemeldet. Verglichen werden die Nummern in der Adresse, ein Link mit `ptb.` oder mit der ersten Nachricht gilt als derselbe Beitrag.
+- **Kleine Änderung am Bericht:** Das Feld `### Discord` steht jetzt immer in der Form `https://discord.com/channels/…`. Dein Import sucht nur nach dieser Schreibweise, ein Link mit `ptb.` wäre ihm sonst entgangen.
+- Der weitere Status ist als Haken vorgewählt, zu sehen nur mit Rechten im Repo. Kommt er nicht an, steht das da, der Bericht bleibt.

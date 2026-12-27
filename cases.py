@@ -43,6 +43,7 @@ FORUM = {"gemeldet": "Open", "angenommen": "To be Fixed", "in Entwicklung behobe
          "behoben": "Closed", "abgelehnt": "Closed"}      # Name im Bug-Forum auf Discord
 UNSENT = ("", *STATUS[:2])               # noch nicht im Forum. bereit = der Bericht ist fertig und muss nur noch eingefügt werden
 REPORT_LINK = re.compile(r"https://github\.com/Spock55000/stnh-reports/issues/\d+/?")      # Bericht im Berichte-Repo, siehe pullcase.py
+DISCORD_POST = re.compile(r"/channels/(\d+)/(\d+)(?:/(\d+))?/?$")
 DISCORD_LINK = re.compile(r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/channels/\d+/\d+(?:/\d+)?/?")
 
 

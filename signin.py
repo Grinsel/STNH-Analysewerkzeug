@@ -30,7 +30,8 @@ CODE, TOKEN, ME = "https://github.com/login/device/code", "https://github.com/lo
 PLACE = "https://github.com/login/device"        # nur diese Seite wird geöffnet, egal was die Antwort nennt
 TARGET = "ARGUS (STNH) GitHub"                   # so heißt der Eintrag im Anmeldespeicher
 EARLY = 300                                      # Sekunden vor dem Ablauf schon erneuern
-MOST = 1 << 20
+MOST, PAGE = 1 << 20, 64 << 20                   # Bytes je Antwort, und für eine Seite mit hundert Berichten
+PAGES = 200
 
 WHY = {"device_flow_disabled": "Für diese GitHub-App ist das Anmelden mit einem Code nicht eingeschaltet („Enable Device Flow“). Das kann nur Spock ändern.",
        "incorrect_client_credentials": "GitHub kennt diese App nicht. Stimmt die Client ID noch?",
@@ -58,14 +59,15 @@ class _Never(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def send(url: str, data: dict | None = None, token: str = "", form: bool = False) -> tuple[int, dict]:
-    """(Antwort, Inhalt). form: als Formular statt als JSON, so will es die Anmeldung."""
+def send(url: str, data: dict | None = None, token: str = "", form: bool = False, many: bool = False) -> tuple[int, dict | list]:
+    """(Antwort, Inhalt). form: als Formular statt als JSON, so will es die Anmeldung. many: Die Antwort ist eine Liste, sonst kommt ein leeres {} zurück."""
+    most = PAGE if many else MOST
     head = {"Accept": "application/json" if form else "application/vnd.github+json", "User-Agent": "ARGUS"} | ({"Authorization": f"Bearer {token}"} if token else {})
     body = None if data is None else urllib.parse.urlencode(data).encode() if form else json.dumps(data).encode("utf-8")
     req = urllib.request.Request(url, data=body, headers=head | ({} if form or data is None else {"Content-Type": "application/json"}))
     try:
         with urllib.request.build_opener(_Never).open(req, timeout=30) as r:
-            code, raw = r.status, r.read(MOST)
+            code, raw = r.status, r.read(most)
     except urllib.error.HTTPError as exc:
         code, raw = exc.code, exc.read(MOST)
         exc.close()
@@ -78,7 +80,7 @@ def send(url: str, data: dict | None = None, token: str = "", form: bool = False
         d = json.loads(raw.decode("utf-8", "replace") or "{}")
     except ValueError:
         d = {}
-    return code, d if isinstance(d, dict) else {}
+    return code, d if isinstance(d, list if many else dict) else {}
 
 
 # --------------------------------------------------------------------------
@@ -216,10 +218,10 @@ class Account:
         self.sign_out()
         raise SignIn(WHY["bad_refresh_token"])
 
-    def ask(self, url: str, data: dict | None = None) -> dict:
+    def ask(self, url: str, data: dict | None = None, many: bool = False) -> dict | list:
         if not any(url == x or url.startswith(x + "/") for x in OURS) or "/." in url:      # der Zugang geht nie woandershin
             raise NotThere("Diese Adresse gehört zu keinem der beiden Repos.")
-        code, d = send(url, data, self._token())
+        code, d = send(url, data, self._token(), **({"many": True} if many else {}))
         if code in (200, 201):
             return d
         if code == 401:
@@ -235,6 +237,18 @@ class Account:
         """Darf dieser Mensch im Repo einen Status setzen? Nur wer dort Rechte hat."""
         got = self.ask(API).get("permissions")
         return isinstance(got, dict) and any(got.get(k) is True for k in ("triage", "push", "maintain", "admin"))
+
+    def issues(self) -> list[dict]:
+        """Alle Berichte im Berichte-Repo, auch geschlossene, frisch von GitHub. NotThere, wenn auch nur eine Seite fehlt: Eine halbe Liste sähe aus, als gäbe es etwas nicht."""
+        out: list[dict] = []
+        for page in range(1, PAGES + 1):
+            got = self.ask(f"{API}/issues?state=all&per_page=100&page={page}", many=True)
+            if not isinstance(got, list):
+                raise NotThere("GitHub hat die Liste der Berichte nicht vollständig geschickt. Bitte später noch einmal versuchen.")
+            out += [x for x in got if isinstance(x, dict) and isinstance(x.get("number"), int) and "pull_request" not in x]
+            if len(got) < 100:
+                return out
+        raise NotThere("Im Berichte-Repo stehen mehr Berichte, als das Werkzeug durchsehen kann.")
 
     def comment(self, no: int, text: str) -> None:
         self.ask(f"{API}/issues/{int(no)}/comments", {"body": text})

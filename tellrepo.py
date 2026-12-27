@@ -2,6 +2,7 @@
 Aus dem Werkzeug ins Berichte-Repo melden: Vorschau, Anmeldung, Absenden (signin.py).
 
   body     der Bericht mit denselben Überschriften wie das Formular im Repo, sonst versteht die Seite ihn nicht. Labels setzt das Repo selbst aus dem Text
+  post     anlegen, aber erst nach einem Blick in die Berichte bei GitHub selbst: Steht der Beitrag aus Discord dort schon, gibt es keinen zweiten
   calm     fremde Überschriften, Befehle an das Repo und @Namen in einem Feld entschärfen
   Window   zeigt genau, was öffentlich wird. Erst ein weiterer Klick legt den Bericht an
 
@@ -22,6 +23,7 @@ import report as rp
 import signin
 import signwin
 from lang import tr
+from online import NotThere
 
 FILES = "https://spock55000.github.io/stnh-reports/files.html"      # nimmt Namen aus Spielständen und Logs
 PLAYERS = (".sav", ".log")
@@ -51,9 +53,37 @@ def body(r: rp.Report, tags: list[str], link: str = "") -> str:
     fields = (("Mod version", r.mod_version + (f" ({channel})" if channel and r.mod_version else "")), ("Stellaris version", r.game_version.strip().lstrip("vV")), ("Tags", ", ".join(tags)), ("Summary", summary), ("Problem", r.problem),
               ("What / Where", r.what_where), ("Game mode", MODES.get(r.game_mode, "")), ("OS", system), ("Store", r.store), ("Graphics card", r.gpu), ("RAM", r.ram), ("Map", r.map), ("Empire", r.empire), ("Year", r.year), ("Recent action", r.recent_action), ("Recent event", r.recent_event),
               ("Cause", ("Assumption by an AI, not verified:\n\n" if r.guessed else "") + r.cause if r.cause.strip() else ""), ("Suggested fix", f"{state}\n\n{r.fix.strip()}" if r.fix.strip() else ""), ("Save game", "" if r.saves or r.save_links else "not available"),
-              ("Mod version at the start of the save game", r.save_start_version if r.save_start_version != r.mod_version else ""), ("Discord", link if cs.DISCORD_LINK.fullmatch(link) else ""))
+              ("Mod version at the start of the save game", r.save_start_version if r.save_start_version != r.mod_version else ""), ("Discord", forum(link)))
     text = "\n\n".join(f"### {head}\n\n{t}" for head, value in fields if (t := calm(cs.private(value))))
     return text if len(text) <= BODY else text[:BODY].rstrip() + "\n\n… (shortened)"
+
+
+FIELD = re.compile(r"^### +Discord[ \t]*\r?\n\s*(https://\S+)", re.M)       # so sucht auch der Import im Repo (tools/import_reports.py)
+
+
+def forum(link: str) -> str:
+    """Adresse des Beitrags in der Form, die das Repo kennt, leer bei allem anderen."""
+    m = cs.DISCORD_POST.search(link) if cs.DISCORD_LINK.fullmatch(link) else None
+    return "https://discord.com/channels/" + "/".join(x for x in m.groups() if x) if m else ""
+
+
+def same_post(a: str, b: str) -> bool:
+    """Derselbe Beitrag, auch wenn eine der beiden Adressen noch die erste Nachricht darin nennt."""
+    x, y = (cs.DISCORD_POST.search(v) if cs.DISCORD_LINK.fullmatch(v) else None for v in (a, b))
+    return bool(x and y) and x.groups()[:2] == y.groups()[:2] and (x[3] == y[3] or {x[3], y[3]} <= {None, x[2]})
+
+
+def posted(issues: list[dict], link: str) -> int:
+    """Nummer des Berichts zu diesem Beitrag, 0 = es gibt keinen."""
+    return next((i["number"] for i in issues if (m := FIELD.search(str(i.get("body") or ""))) and same_post(m[1], link)), 0)
+
+
+def post(account: signin.Account, head: str, text: str, link: str, issues: list[dict] | None = None) -> tuple[int, bool]:
+    """(Nummer, neu angelegt?). Die veröffentlichte Seite hinkt hinterher, darum zählt die Liste von GitHub. Kommt sie nicht, wird nicht gemeldet."""
+    if forum(link):
+        if no := posted(account.issues() if issues is None else issues, link):
+            return no, False
+    return account.report(head, text), True
 
 
 def title(r: rp.Report) -> str:
@@ -79,6 +109,7 @@ class Window(signwin.Signing, tk.Toplevel):
         self.r = app.report_page.build()
         page = app.report_page
         self.head, self.text = title(self.r), body(self.r, page.chosen_tags(), page.link)
+        self.link, self.status = page.link, page.status
         self.title("Ins Berichte-Repo melden")
         s = app.scale
         places.remember(app, self, "tellrepo", (int(820 * s), int(700 * s)))
@@ -98,6 +129,9 @@ class Window(signwin.Signing, tk.Toplevel):
         ttk.Button(low, text="Schließen", command=self.close).pack(side="right", padx=8)
         self.lbl = app._wrapped(ttk.Label(low))
         self.lbl.pack(side="left", fill="x", expand=True)
+        self.may = False
+        self.var_status = tk.BooleanVar(self, True)          # nur zu sehen, wenn der Status schon weiter ist und der Mensch dort Rechte hat
+        self.chk_status = ttk.Checkbutton(f, variable=self.var_status)
         self.lbl_warn = app._wrapped(ttk.Label(f, foreground=app.pal["warn"]))
         self.lbl_warn.pack(side="bottom", fill="x", pady=(6, 0))
         self.box = app._textbox(f, height=16, mono=False)
@@ -110,6 +144,28 @@ class Window(signwin.Signing, tk.Toplevel):
         app.apply_theme()
         self.lbl_warn.configure(text="\n".join(tr(w) for w in self.warnings()))
         self.look()
+        self.ask_may()
+
+    @property
+    def order(self) -> str:
+        """Status, den der Fall schon hat und das Repo noch nicht: Dort beginnt jeder Bericht mit „Open“."""
+        import reposync
+        return "" if self.status in ("", "gemeldet") else reposync.SHOWN.get(self.status, "")
+
+    def ask_may(self):
+        """Still nachsehen, ob dieser Mensch dort einen Status setzen darf. Gefragt wird nur, wenn es etwas zu setzen gibt."""
+        if self.order and self.account.login and not self.busy:
+            def done(got, exc):
+                self.may = got is True
+                if self.may:
+                    self.chk_status.configure(text=f"Danach als Kommentar mitgeben: Status: {self.order}")
+                    self.chk_status.pack(side="bottom", anchor="w", pady=(6, 0), before=self.lbl_warn)
+            self._work(self.account.trusted, done)
+
+    def _signed(self, me, exc):
+        super()._signed(me, exc)
+        if not exc:
+            self.after_idle(self.ask_may)
 
     def close(self):
         if self.sending:                                     # sonst käme die Nummer nirgends an, und der Fall ließe sich zweimal melden
@@ -154,14 +210,25 @@ class Window(signwin.Signing, tk.Toplevel):
         if self.app.case_id(create=False) == self.case and not self.app.may_send():
             self.lbl.configure(text=proof.WHY)
             return
-        if (self.there() or self.unsure) and not messagebox.askyesno("Noch einmal melden", "Dieser Fall steht schon im Repo, oder es ist unklar, ob er angekommen ist.\n\nWirklich noch einen Bericht anlegen?", icon="warning", default="no", parent=self):
+        if (self.there() or self.unsure) and not forum(self.link) and not messagebox.askyesno("Noch einmal melden", "Dieser Fall steht schon im Repo, oder es ist unklar, ob er angekommen ist.\n\nWirklich noch einen Bericht anlegen?", icon="warning", default="no", parent=self):
             return
-        self.lbl.configure(text="Melde …")
+        self.lbl.configure(text="Sehe nach, ob es dort schon steht, und melde …" if forum(self.link) else "Melde …")
         self.sending = True
-        self._work(lambda: self.account.report(self.head, self.text), self._sent)
+        status = f"Status: {self.order}" if self.may and self.order and self.var_status.get() else ""
 
-    def _sent(self, no, exc):
+        def job():
+            no, new = post(self.account, self.head, self.text, self.link)
+            if new and status:
+                try:
+                    self.account.comment(no, status)
+                except NotThere as exc:                      # der Bericht steht, das zählt
+                    return no, new, str(exc)
+            return no, new, ""
+        self._work(job, self._sent)
+
+    def _sent(self, got, exc):
         self.sending = False
+        no, new, late = got or (0, False, "")
         if exc:
             self.unsure = self.unsure or isinstance(exc, signin.Unsure)
             self.lbl.configure(text=str(exc))
@@ -181,9 +248,13 @@ class Window(signwin.Signing, tk.Toplevel):
                     app.save_case()
         app.refresh_cases()
         app.cases_page.fill()
-        app.activity.note("Fall", f"ins Berichte-Repo gemeldet: Nr. {no}")
-        self.lbl_warn.configure(text="")
-        self.lbl.configure(text=f"Gemeldet als Nr. {no}. Der Link steht im Fall.")
+        app.activity.note("Fall", f"ins Berichte-Repo gemeldet: Nr. {no}" if new else f"stand schon im Berichte-Repo: Nr. {no}")
+        self.unsure = False
+        self.chk_status.pack_forget()
+        self.lbl_warn.configure(text=f"Der Status kam nicht an: {late}" if late else "")
+        self.lbl.configure(text=f"Gemeldet als Nr. {no}. Der Link steht im Fall." if new else f"Dieser Beitrag stand dort schon als Nr. {no}. Es wurde kein zweiter Bericht angelegt, der Link steht jetzt im Fall.")
+        if not new:
+            return
         if self.files():
             self.still(url)
         else:
