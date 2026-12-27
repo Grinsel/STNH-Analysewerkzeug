@@ -79,7 +79,7 @@ class InTheTool(AppCase):
         w.open("look")
         w.btn_icons["ring"].invoke()
         self.assertEqual((app.cfg["icon"], gui.load_config()["icon"]), ("ring", "ring"))
-        self.assertEqual([str(b.cget("style")) for b in w.btn_icons.values()], ["TButton", "Accent.TButton"])
+        self.assertEqual([str(b.cget("style")) for b in w.btn_icons.values()], ["Choice.TButton", "Pick.TButton"])
         self.assertTrue(all(str(b.cget("image")) for b in w.btn_icons.values()))
         words = [str(x.cget("text")) for x in app._widgets(w.pages["about"]) if "text" in x.keys()]
         self.assertTrue(all(any(long in t for t in words) and name in words for name, long, _ in brand.LONG))
