@@ -136,7 +136,7 @@ def _where(w) -> str:
             out.append(f"Fenster „{lang._titles.get(node, '')}“")
             break
         if isinstance(node.master, ttk.Notebook):
-            out.append(next((t for nb, child, t in lang._tabs if nb is node.master and child is node), "Reiter ?").strip())
+            out.append(next((t for nb, child, t in reversed(lang._tabs) if nb is node.master and child is node), "Reiter ?").strip())
         elif type(node).__name__ == "Beginner":
             out.append("Anfänger")
         node = node.master

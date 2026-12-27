@@ -249,6 +249,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G178 | Melden ins Berichte-Repo: Grafikkarte, Arbeitsspeicher, Liste der fehlenden Dateien | 1.155.0 |
 | G172 | Nachricht eines Entwicklers löschen | 1.155.1 |
 | G176 | Benchmarks: Tabelle der Läufe bleibt sichtbar, Hinweis auf alte Bewertungen | 1.155.2 |
+| G175 | Protokoll und Rückmeldung bei „Abgleichen“ und „Fall holen“ | 1.155.3 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

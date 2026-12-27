@@ -186,28 +186,37 @@ def build(r: dict, got: list[Path], known_tags: list[str]) -> dict:
             "bugreport": {"edition": edition(r), "vars": values, "txt": texts, "tags": [t for t in known_tags if t in wanted], "shots_own": False, **have}}
 
 
-def fill(d: dict, r: dict, got: list[Path]) -> tuple[dict, int]:
-    """(neuer Stand, Anzahl der ergänzten Angaben)."""
-    d, n = json.loads(json.dumps(d)), 0
+def fill(d: dict, r: dict, got: list[Path]) -> tuple[dict, list[str]]:
+    """(neuer Stand, Namen der ergänzten Felder, je Datei einmal)."""
+    d, n = json.loads(json.dumps(d)), []
     values, texts = _fields(r)
     have, rep = _files(got), d.setdefault("bugreport", {})
     for key, new in (("vars", values), ("txt", texts)):
         old = rep.setdefault(key, {})
         for k, v in new.items():
             if not str(old.get(k) or "").strip() and not (k == "title_en" and str(old.get("title") or "").strip() == v):
-                old[k], n = v, n + 1
+                old[k] = v
+                n.append(k)
     if not d.get("desc", "").strip():
-        d["desc"], n = described(r), n + 1
+        d["desc"] = described(r)
+        n.append("desc")
     for k, new in (*have.items(), ("images", have["shots"])):
         old = d.setdefault("images", []) if k == "images" else rep.setdefault(k, [])
         names = {Path(p).name.lower() for p in old}
         more = [p for p in new if Path(p).name.lower() not in names]
         old += more
-        n += len(more) if k != "images" else 0
+        n += [k] * len(more) if k != "images" else []
     if not d.get("link"):
         d["link"] = link_of(r)
     d["report"] = address(r)
     return d, n
+
+
+def told(r: dict, case: str, new: "list[str] | None", loaded: int, failed: int, left: int) -> str:
+    """Eine Zeile für das Protokoll. Nur Nummern, Namen von Feldern und Anzahlen: Titel, Texte und Dateinamen stammen von anderen. new: ergänzte Felder, None = neuer Fall."""
+    values, texts = _fields(r)
+    done = "neuer Fall" if new is None else f"ergänzt: {', '.join(dict.fromkeys(new))}" if new else "nichts Neues"
+    return f"Bericht Nr. {r['number']} geholt, {done} (Fall {case}). Felder im Bericht: {', '.join([*values, *texts]) or 'keine'}. Anhänge: {loaded} geladen, {failed} nicht geladen, {left} abgelehnt"
 
 
 def same(r: dict, known: list[cs.Case]) -> cs.Case | None:
@@ -349,14 +358,19 @@ class Window(tk.Toplevel):
                 caseflow.write(f, d)
             else:
                 import tags
-                f, n = app.CASES / f"{cs.new_id(app.CASES)}.json", 0
+                f, n = app.CASES / f"{cs.new_id(app.CASES)}.json", None
                 caseflow.write(f, build(r, got, tags.names(app.cfg)))
         except (OSError, ValueError) as exc:
             self.btn.configure(state="normal")
             self.lbl.configure(text=f"Nicht gespeichert: {exc}")
             return
+        app.activity.note("Fall", told(r, f.stem, n, len(got), len(failed), len(self.left)))
         app.refresh_cases()
-        self.destroy()
+        nothing = bool(c) and not n and not failed
+        if nothing:                                          # Fenster offen lassen: unten in der Statuszeile sieht das niemand
+            self.lbl.configure(text="Alles war schon da, nichts geändert.")
+        else:
+            self.destroy()
         app.open_case_file(f)
         app.sync_files()
-        app.var_info.set((f"Fall ergänzt, neue Angaben: {n}." if c else "Fall aus dem Berichte-Repo angelegt und geöffnet.") + (f" Nicht geladen: {', '.join(failed)}" if failed else ""))
+        app.var_info.set("Alles war schon da, nichts geändert." if nothing else (f"Fall ergänzt, neue Angaben: {len(n)}." if c else "Fall aus dem Berichte-Repo angelegt und geöffnet.") + (f" Nicht geladen: {', '.join(failed)}" if failed else ""))

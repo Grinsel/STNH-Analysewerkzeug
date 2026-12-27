@@ -305,6 +305,8 @@ class Window(tk.Toplevel):
         self.app.refresh_cases()
         self.app.cases_page.fill()
         self.fill()
+        d = self.data
+        self.app.activity.note("Fall", f"Abgleich mit dem Berichte-Repo: {len(self.rows)} Berichte, {len(d.new)} neu, {len(d.differs)} mit anderem Status, {len(d.only)} nur hier")
         self.app.repo.seen(self.rows, self.app.known_cases)
         self.ask_rights()
         self.nb.select(next((i for i, x in enumerate((self.data.new, self.data.differs, self.data.only)) if x), 0))
@@ -377,7 +379,9 @@ class Window(tk.Toplevel):
                 continue
             try:
                 app.CASES.mkdir(exist_ok=True)
-                caseflow.write(app.CASES / f"{cs.new_id(app.CASES)}.json", pullcase.build(r, files, tags.names(app.cfg)))
+                f = app.CASES / f"{cs.new_id(app.CASES)}.json"
+                caseflow.write(f, pullcase.build(r, files, tags.names(app.cfg)))
+                app.activity.note("Fall", pullcase.told(r, f.stem, None, len(files), len(missing), len(pullcase.parts(r)[1])))
                 made += 1
             except (OSError, ValueError) as exc:
                 failed.append(f"#{r['number']}: {exc}")

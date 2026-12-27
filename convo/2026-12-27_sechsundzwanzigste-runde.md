@@ -1,7 +1,7 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel)
-Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176)
+Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -179,3 +179,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Fehler behoben:** Mindestens drei Läufe sind immer zu sehen. Wird es eng, geben Aufgaben und Textfelder darunter nach. Ein Test prüft 1320 × 675 und die kleinste Größe 900 × 600.
 - **Urteil von Hand** erscheint nur bei Aufgaben der Art „Analyse“, mit der Frage „Trifft die Analyse die Lösung? Dein Urteil zählt statt dem automatischen“.
 - **Neu bewerten** steht mit „6 Läufe haben eine alte Bewertung.“ über der Tabelle und verschwindet, wenn es nichts zu tun gibt. Läufe, bei denen es nicht geht, zählen danach nicht mehr mit, bis du das Fenster neu öffnest.
+
+### G175 Protokoll und Rückmeldung (1.155.3)
+
+- **Abgleichen:** Der Reiter steht mit Namen im Protokoll, dazu eine Zeile mit der Anzahl der Berichte, der neuen, der abweichenden und der nur hier vorhandenen.
+- **Fall holen:** Nummer, neu oder ergänzt, Namen der Felder, wie viele Anhänge geladen, nicht geladen und abgelehnt sind. Auch Dateinamen stehen nicht da: Sie stammen von anderen und können Namen enthalten.
+- **War schon alles da**, bleibt das Fenster offen und sagt „Alles war schon da, nichts geändert.“

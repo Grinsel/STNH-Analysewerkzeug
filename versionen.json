@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.155.3",
+  "datum": "27.12.2026",
+  "de": [
+   "„Abgleichen“ und „Fall holen“ stehen genauer im Protokoll, nur mit Nummern und Anzahlen",
+   "War beim Holen schon alles da, sagt das Werkzeug das deutlich"
+  ],
+  "en": [
+   "“Compare” and “Fetch case” are recorded in more detail in the log, only with numbers and counts",
+   "If everything was already there when fetching, the tool says so clearly"
+  ],
+  "fi": [
+   "”Vertaa” ja ”Hae tapaus” näkyvät lokissa tarkemmin, vain numeroina ja määrinä",
+   "Jos kaikki oli haettaessa jo olemassa, työkalu sanoo sen selvästi"
+  ]
+ },
+ {
   "version": "1.155.2",
   "datum": "27.12.2026",
   "de": [

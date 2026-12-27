@@ -11186,5 +11186,9 @@
  "{} Läufe haben eine alte Bewertung.": {
   "en": "{} runs have an old rating.",
   "fi": "{} ajolla on vanha arvio."
+ },
+ "Alles war schon da, nichts geändert.": {
+  "en": "Everything was already there, nothing changed.",
+  "fi": "Kaikki oli jo siellä, mitään ei muutettu."
  }
 }

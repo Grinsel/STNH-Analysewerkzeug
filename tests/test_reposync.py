@@ -12,6 +12,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import cases as cs  # noqa: E402
 import online  # noqa: E402
 import pullcase  # noqa: E402
+import activity  # noqa: E402
 import reposync as rs  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -113,6 +114,11 @@ class InTheTool(AppCase):
         before = f.read_bytes()
         w = self.window([row(2), row(3)])
         self.assertEqual((len(w.new.get_children()), len(w.differs.get_children())), (1, 1))
+        self.assertIn("2 Berichte, 1 neu, 1 mit anderem Status, 0 nur hier", "".join(line for _, line in self.app.activity.since(0)[0]))
+        w.nb.select(0)
+        w.nb.select(1)
+        self.app.update()
+        self.assertTrue(activity._where(w.pages[1]).endswith("Anderer Status (1)"), activity._where(w.pages[1]))      # im Protokoll stand nur „–“
         self.assertIn("(1)", w.nb.tab(0, "text"))
         self.assertEqual(f.read_bytes(), before)
         self.assertIn("(2)", self.app.cases_page.btn_sync.cget("text"))
