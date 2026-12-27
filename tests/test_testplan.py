@@ -269,6 +269,7 @@ class InTheTool(AppCase):
         d.tree.selection_set("2026-12-25_232901")
         d.save()
         self.assertEqual(tp.Plan(win.plan.file).points[0]["linked"], "2026-12-25_232901")
+        self.app.update()
         self.assertIn("Xindi", win.lbl_link.cget("text"))
         tp.Link(win, p).btn_off.invoke()
         self.assertEqual(p["linked"], "")
