@@ -155,7 +155,7 @@ class InTheTool(AppCase):
     def test_menu_of_a_heading(self):
         _, t = self.make(900, ("a", 1, "kurz"))
         m = t.table.head_menu("name")
-        self.assertEqual([m.entrycget(i, "label") for i in range(m.index("end") + 1)][:3], ["Breite anpassen", "Alle Breiten anpassen", "Breiten zurücksetzen"])
+        self.assertEqual([m.entrycget(i, "label") for i in range(3)], ["Breite anpassen", "Alle Breiten anpassen", "Breiten zurücksetzen"])
         m.invoke(1)
         self.assertEqual(set(t.wide.own), {"name", "n", "why"})
 
