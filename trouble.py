@@ -26,7 +26,8 @@ ISSUE = "https://github.com/Spock55000/STNH-Analysewerkzeug/issues/new?template=
 MOST = 60000                                     # Zeichen, mehr nimmt GitHub in einem Bericht nicht an
 
 SECRET = re.compile(r"\bAIza[\w\-]{20,}|\bgh[pousr]_\w{16,}|\bgithub_pat_\w{16,}|\bsk-[\w\-]{16,}|\bya29\.[\w\-.]{16,}|(?i:\bbearer\s+)[\w\-.=]{12,}")
-ROOT = re.compile(r"(?:\\\\\\\\|\\\\|(?<![:\w])//(?=[\w.\-]+[\\/])|\b[A-Za-z]:[\\/]+|(?<![\w/.<])/(?:home|Users|root|mnt|media|opt|usr|var|tmp|srv|run|private|Volumes)/)[^\n\"'<>|*?„“]*[\\/]")
+# Auch, was schon halb bereinigt ist (C:\\Users\\<user>\\…), und Namen wie O'Brien
+ROOT = re.compile(r"(?:\\\\\\\\|\\\\|(?<![:\w])//(?=[\w.\-]+[\\/])|\b[A-Za-z]:[\\/]+|(?<![\w/.<])/(?:home|Users|root|mnt|media|opt|usr|var|tmp|srv|run|private|Volumes)/)(?:[^\n\"'<>|*?„“]|(?<=\w)'(?=\w)|<\w{1,12}>)*[\\/]")
 MAIL = re.compile(r"(?<![\w.+\-])[\w.+\-]{1,64}@[\w\-]{1,63}(?:\.[\w\-]{1,63}){1,8}")
 IP = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?(?![\w.])|(?<![\w:])(?:[0-9a-f]{1,4}:){4,7}[0-9a-f]{1,4}(?![\w:])", re.I)
 URL = re.compile(r"\bhttps?://([\w.\-]+|\[[0-9a-f:]+\])(?::\d+)?[^\s\"'<>)]*", re.I)
