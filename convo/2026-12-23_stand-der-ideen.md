@@ -233,6 +233,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G155 | Übersicht: welche KI geht auf welchem Weg? | 1.144.1 |
 | G156 | Abgeschnittene Antwort melden, auch bei der lokalen KI | 1.144.2 |
 | G166 | Trefferquote der lokalen KI, Unbestätigtes nicht melden | 1.145.0 |
+| G167 | Benchmark mit Gemini wartet an der Grenze je Minute | 1.145.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

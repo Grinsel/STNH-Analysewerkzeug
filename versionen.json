@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.145.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Benchmarks mit Gemini: An der Grenze je Minute wartet der Lauf von selbst und macht dann weiter, mit Countdown. Bei der Grenze am Tag hält er wie bisher an"
+  ],
+  "en": [
+   "Benchmarks with Gemini: at the limit per minute the run waits by itself and then continues, with a countdown. At the daily limit it stops as before"
+  ],
+  "fi": [
+   "Vertailutestit Geminillä: minuuttirajalla ajo odottaa itsestään ja jatkaa sitten, laskurin kanssa. Päivärajalla se pysähtyy kuten ennenkin"
+  ]
+ },
+ {
   "version": "1.145.0",
   "datum": "27.12.2026",
   "de": [

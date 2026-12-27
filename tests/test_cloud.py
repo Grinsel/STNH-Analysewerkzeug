@@ -116,6 +116,17 @@ class Ending(unittest.TestCase):
             self.assertEqual(bugsearch.parse_verdict(cloud.unclear(said)), "UNKLAR", said)
 
 
+class Limits(unittest.TestCase):
+    def test_minute_or_day_and_how_long(self):
+        google = lambda quota, delay: json.dumps([{"error": {"code": 429, "message": "You exceeded your current quota", "details": [{"violations": [{"quotaId": quota}]}, {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": delay}]}}])
+        for raw, header, want in ((google("GenerateRequestsPerMinutePerProjectPerModel-FreeTier", "34s"), "", (34.0, "Minute")), (google("GenerateRequestsPerDayPerProjectPerModel-FreeTier", "12.5s"), "", (12.5, "Tag")),
+                                  ("Quota exceeded. Please retry in 7.2s.", "", (7.2, "")), ("voll", "15", (15.0, "")), ("voll", "Wed, 21 Oct 2026 07:28:00 GMT", (0.0, ""))):
+            self.assertEqual(cloud.limit(raw, header), want, raw)
+            exc = cloud.failure(P, 429, raw, SECRET, "m", header)
+            self.assertEqual((type(exc), exc.wait, exc.span), (costs.UsedUp, *want))
+        self.assertEqual(cloud.failure(P, 402, "x", SECRET).span, "Tag")
+
+
 class Talk(unittest.TestCase):
     def setUp(self):
         self.fake = Fake(self)
@@ -332,6 +343,16 @@ class InTheTool(AppCase):
             self.analyse("ollama", "Gemini")
         self.assertNotEqual(app._verdict, "BESTÄTIGT")
         self.assertNotIn("abgeschnitten, der Schluss fehlt.\n\n", app.txt_bug_de.get("1.0", "3.0"))      # das Gutachten war kurz, nicht die Analyse
+
+    def test_only_the_benchmark_waits_and_asks_again(self):
+        app, waited = self.app, []
+        app.cloud_changed()
+        app._usage = {"in": 0, "out": 0, "cached": 0, "turns": 0}
+        self.fake.answers = [(429, "voll"), text("ok"), (429, "voll")]
+        self.assertEqual(app._run_cloud(P, "m", "Frage", lambda: False, patient=lambda exc: waited.append(exc) or True), "ok")
+        self.assertEqual([type(x) for x in waited], [costs.UsedUp, type(None)])
+        self.assertRaises(costs.UsedUp, app._run_cloud, P, "m", "Frage", lambda: False)       # sonst wird nichts von selbst wiederholt
+        self.assertEqual(len(self.fake.asked), 3)
 
     def test_automatic_goes_to_claude_and_never_to_gemini(self):
         app = self.app

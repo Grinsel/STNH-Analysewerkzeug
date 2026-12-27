@@ -20,6 +20,8 @@ OPTIONS = {"claude": OPTION, "gemini": "ask_costs_gemini"}      # je KI eine eig
 
 class UsedUp(RuntimeError):
     """Das Kontingent ist aufgebraucht. Der Text ist fertig für die Anzeige."""
+    wait = 0.0                                   # Sekunden, nach denen es laut Anbieter weitergeht, 0 = nicht genannt
+    span = ""                                    # „Minute“ oder „Tag“, leer = nicht zu erkennen
 
 
 # Wortlaut: https://code.claude.com/docs/en/errors. Drosselung und Überlastung (429, 529, „not your usage limit“) sind etwas anderes.

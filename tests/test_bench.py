@@ -430,7 +430,7 @@ class FarAway(InTheTool):
         p.start()
         self.addCleanup(p.stop)
 
-    def far(self, p, model, prompt, stopped, reader=None, enough=None):
+    def far(self, p, model, prompt, stopped, reader=None, enough=None, patient=None):
         self.sent.append((p.id, model))
         got = self.reply(prompt)
         if isinstance(got, Exception):
@@ -513,6 +513,55 @@ class TheWire(AppCase):
         self.assertEqual(app._run_ollama("Frage", "m", lambda: False, None, None, {"seed": 3}), "P1 | ok")
         self.assertEqual((seen[0]["options"]["seed"], seen[0]["options"]["temperature"], seen[0]["options"]["num_predict"]), (3, .2, app.LONGEST))
         self.assertEqual((app._usage["write_s"], app._usage["read_s"]), (2.0, .5))
+
+
+
+class Patience(unittest.TestCase):
+    """An der Grenze je Minute wartet der Lauf von selbst."""
+
+    def setUp(self):
+        self.said, self.now = [], 0.0
+        self.e = bench.Engine.__new__(bench.Engine)
+        self.e.halt, self.e.game, self.e.tries, self.e.waited, self.e.token = False, False, 0, 0.0, "t"
+        self.e.app = SimpleNamespace(_cancel=False, _run="t")
+        self.e.say = self.said.append
+        for name, value in (("sleep", self.sleep), ("monotonic", lambda: self.now)):
+            p = mock.patch.object(bench.time, name, value)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def sleep(self, secs):
+        self.now += secs + .001
+
+    def limit(self, wait=0.0, span=""):
+        x = costs.UsedUp("voll")
+        x.wait, x.span = wait, span
+        return x
+
+    def test_waits_as_long_as_the_provider_says(self):
+        self.assertTrue(self.e.patient(self.limit(20, "Minute")))
+        self.assertAlmostEqual(self.now, 21, delta=.5)
+        self.assertAlmostEqual(self.e.waited, 21, delta=.5)
+        self.assertIn("Weiter in 21 s", self.said[0])
+        self.assertIn("Weiter in 1 s", self.said[-1])
+        self.now = 0
+        self.assertTrue(self.e.patient(self.limit()))
+        self.assertAlmostEqual(self.now, bench.Engine.MINUTE, delta=.5)
+
+    def test_when_waiting_does_not_help(self):
+        for x in (self.limit(20, "Tag"), self.limit(3600)):
+            self.assertFalse(self.e.patient(x))
+        self.assertEqual((self.now, self.said), (0, []))
+
+    def test_three_times_if_the_limit_is_unknown(self):
+        self.assertEqual([self.e.patient(self.limit()) for _ in range(4)], [True, True, True, False])
+        self.e.patient(None)                                                                  # eine Anfrage ging durch: Es zählt neu
+        self.assertTrue(self.e.patient(self.limit()))
+
+    def test_stopping_works_while_waiting(self):
+        self.e.say = lambda text: setattr(self.e.app, "_cancel", True)
+        self.assertFalse(self.e.patient(self.limit(60, "Minute")))
+        self.assertLess(self.now, 1)
 
 
 if __name__ == "__main__":

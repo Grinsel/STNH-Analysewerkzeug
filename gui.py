@@ -104,7 +104,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.145.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.145.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -4493,8 +4493,9 @@ class App(tk.Tk):
         self._usage["gpu"] = self._ollama_gpu_share(model)
         return answer
 
-    def _run_cloud(self, p: cloud.Provider, name: str, prompt: str, stopped, reader: localtools.Reader | None = None, enough=None) -> str:
-        """KI im Internet mit eigenem Schlüssel. Sie sieht mit denselben Werkzeugen und Grenzen nach wie die lokale."""
+    def _run_cloud(self, p: cloud.Provider, name: str, prompt: str, stopped, reader: localtools.Reader | None = None, enough=None, patient=None) -> str:
+        """KI im Internet mit eigenem Schlüssel. Sie sieht mit denselben Werkzeugen und Grenzen nach wie die lokale.
+        patient(Grenze oder None): nur im Benchmark. Wartet, bis es weitergeht, und sagt, ob noch einmal gefragt werden darf. None = die Anfrage ging durch."""
         secret = cloud.key(p)
         if not secret:
             raise cloud.Failed(f"Für {p.name} ist kein Schlüssel hinterlegt. Eintragen unter ⚙ Einstellungen, „KI“.")
@@ -4506,7 +4507,15 @@ class App(tk.Tk):
 
         def ask(messages, tools, _think):
             self.q.put(("info", f"{p.name} arbeitet …"))
-            got = cloud.turn(p, secret, name, messages, tools, stopped, lambda text: stopped() or self.q.put(("ai_chunk", text)), opened)
+            while True:
+                try:
+                    got = cloud.turn(p, secret, name, messages, tools, stopped, lambda text: stopped() or self.q.put(("ai_chunk", text)), opened)
+                    break
+                except costs.UsedUp as exc:
+                    if patient is None or not patient(exc):
+                        raise
+            if patient:
+                patient(None)
             if stopped():
                 raise Cancelled()
             for k, v in (("in", got["read"]), ("out", got["wrote"]), ("cached", got["cached"]), ("turns", 1)):

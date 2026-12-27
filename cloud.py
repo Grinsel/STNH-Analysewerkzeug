@@ -130,8 +130,15 @@ def _said(raw: str, secret: str) -> str:
     return " ".join((raw.replace(secret, "…") if secret else raw).split())[:SAID]
 
 
-def failure(p: Provider, code: int, raw: str, secret: str, name: str = "") -> Exception:
-    """HTTP-Fehler in einfachen Worten."""
+def limit(raw: str, header: str = "") -> tuple[float, str]:
+    """(Wartezeit in Sekunden, „Minute“ oder „Tag“) aus der Meldung zu einer Grenze. Was nicht dasteht, ist 0 oder leer."""
+    m = re.search(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"', raw) or re.search(r"retry in (\d+(?:\.\d+)?)\s?s\b", raw, re.I) or re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*", header or "")
+    span = "Tag" if re.search(r"per[\s_-]?day", raw, re.I) else "Minute" if re.search(r"per[\s_-]?minute", raw, re.I) else ""
+    return float(m[1]) if m else 0.0, span
+
+
+def failure(p: Provider, code: int, raw: str, secret: str, name: str = "", retry: str = "") -> Exception:
+    """HTTP-Fehler in einfachen Worten. retry: Kopfzeile „Retry-After“."""
     said = _said(raw, secret)
     told = f"\n{p.company} meldet: „{said}“" if said else ""
     low = said.lower()
@@ -140,7 +147,9 @@ def failure(p: Provider, code: int, raw: str, secret: str, name: str = "") -> Ex
     if code == 403:
         return Failed(f"{p.company} erlaubt das mit diesem Schlüssel nicht (403). Vielleicht braucht das Konto eine Bestätigung oder die Abrechnung.{told}")
     if code in (402, 429):
-        return costs.UsedUp(f"Die Grenze bei {p.name} ist erreicht.\nWie viele Anfragen dir zustehen, steht nur in deinem Konto bei {p.company}.{told}")
+        out = costs.UsedUp(f"Die Grenze bei {p.name} ist erreicht.\nWie viele Anfragen dir zustehen, steht nur in deinem Konto bei {p.company}.{told}")
+        out.wait, out.span = limit(raw, retry) if code == 429 else (0.0, "Tag")      # 402: Es fehlt Geld, Warten hilft nicht
+        return out
     if code == 404:
         return Failed(f"Das Modell {name} gibt es bei {p.company} nicht mehr oder nicht für dein Konto (404).{told}")
     if 300 <= code < 400:
@@ -232,7 +241,7 @@ def turn(p: Provider, secret: str, name: str, messages: list[dict], tools: list 
         conn.request("POST", path, json.dumps(body).encode("utf-8"), {"Content-Type": "application/json", "Authorization": f"Bearer {secret}", "User-Agent": "ARGUS"})
         with conn.getresponse() as r:
             if r.status != 200:
-                raise failure(p, r.status, r.read(20000).decode("utf-8", "replace"), secret, name)
+                raise failure(p, r.status, r.read(20000).decode("utf-8", "replace"), secret, name, r.getheader("Retry-After") or "")
             size = 0
             for raw in r:
                 size += len(raw)

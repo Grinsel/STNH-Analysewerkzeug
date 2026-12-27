@@ -10250,5 +10250,9 @@
  "Noch nicht bestätigt. Anklicken nimmt einen Fund trotzdem dazu, der Fall trägt dann das Schild „Unbestätigt“:": {
   "en": "Not confirmed yet. Clicking a finding includes it anyway, the case then carries the sign “Unconfirmed”:",
   "fi": "Ei vielä vahvistettu. Napsauttamalla löydös otetaan silti mukaan, ja tapaus saa merkinnän ”Vahvistamatta”:"
+ },
+ "Grenze je Minute erreicht. Weiter in {} s. Alles Fertige ist gespeichert.": {
+  "en": "Limit per minute reached. Continuing in {} s. Everything finished is saved.",
+  "fi": "Minuuttiraja saavutettu. Jatkuu {} s kuluttua. Kaikki valmis on tallennettu."
  }
 }

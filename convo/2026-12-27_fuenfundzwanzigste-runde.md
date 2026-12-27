@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -334,3 +334,13 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Es gilt auch für Entwürfe aus „Ähnliche Fehler“. Ältere Entwürfe werden an ihrer Beschreibung eingeordnet, im Zweifel als unbestätigt.
 - **Sammelfall:** nur Bestätigtes vorgewählt, den Rest nimmst du einzeln dazu. Hängst du Unbestätigtes an einen eigenen Fall, steht es dort je Zeile dabei.
 - **Eigene Fälle** sind nie gesperrt. Eine Ursache einer KI ohne Bestätigung heißt im Bericht „assumption by an AI, not verified“.
+
+### G167 Benchmark mit Gemini wartet (1.145.1)
+
+- Gewartet wird vor der einzelnen Anfrage, nicht vor der ganzen Aufgabe. Sonst begänne eine Analyse mit vielen Schritten jedes Mal von vorn.
+- Nennt Google eine Wartezeit, gilt die, sonst eine gute Minute. Der Countdown steht im Fenster, „Abbrechen“ und „Anhalten“ wirken sofort. Die Wartezeit zählt nicht zur gemessenen Dauer.
+- Grenze am Tag, fehlendes Guthaben oder eine Wartezeit über fünf Minuten: anhalten wie bisher.
+- Ist die Art der Grenze nicht zu erkennen, wartet der Lauf höchstens dreimal hintereinander. Steht dort sicher „je Minute“, höchstens zehnmal.
+- Eine einzelne Analyse wiederholt weiter nichts von selbst.
+
+**Nicht geprüft:** eine echte Meldung von Google. Erkannt wird die Form, die Google für seine Fehler beschreibt (`retryDelay`, `quotaId`), dazu `Retry-After` und der Satz „retry in … s“.

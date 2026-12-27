@@ -244,6 +244,8 @@ def load_all(folder: Path) -> list[Run]:
 class Engine:
     """Läufe nacheinander, im Hintergrund. changed() kommt nach jeder Aufgabe, finished(Text) am Ende, beide im Fenster-Faden."""
     WATCH = .5                                   # Sekunden zwischen zwei Blicken, ob Stellaris gestartet wurde
+    MINUTE, LONG = 61, 300                       # Sekunden: so lange warten, wenn der Anbieter nichts nennt, und länger nie
+    TRIES, SURE = 3, 10                          # so oft hintereinander warten: Grenze unbekannt, sicher die je Minute
 
     def __init__(self, app, runs: list[Run], cases: dict[str, bc.Case], say, changed, finished):
         self.app, self.runs, self.cases, self.say, self.changed, self.finished = app, runs, cases, say, changed, finished
@@ -252,6 +254,7 @@ class Engine:
         self.token = None
         self.empty: dict[str, str] = {}                      # Anbieter -> Meldung, dass seine Grenze erreicht ist
         self.local = any(not online(r.d["model"]["name"]) for r in runs)      # braucht die Grafikkarte
+        self.tries, self.waited = 0, 0.0                     # wie oft hintereinander an einer Grenze gewartet, und wie lange in dieser Aufgabe
         self.contexts: dict[str, str] = {}                   # Analyse -> Fundstellen, für alle Modelle dieselben
         self.small = bc.world([c for c in cases.values() if c.own])
         self.real = None
@@ -305,7 +308,7 @@ class Engine:
                 try:
                     self._one(run, model)
                 except costs.UsedUp as exc:                  # was fertig ist, ist gespeichert, der Rest geht später
-                    if self.stopped():
+                    if self.halt or self.stopped():
                         break
                     self.empty[far[0].id if far else ""] = str(exc)
                     run.d["stops"] += 1
@@ -371,19 +374,36 @@ class Engine:
             run.add(tid, result)
             self._tell(self.changed)
 
+    def patient(self, exc: "costs.UsedUp | None") -> bool:
+        """An der Grenze je Minute warten, mit Countdown. Am Tag und bei fehlendem Guthaben hilft Warten nicht."""
+        if exc is None:
+            self.tries = 0
+            return True
+        if exc.span == "Tag" or exc.wait > self.LONG or self.tries >= (self.SURE if exc.span == "Minute" else self.TRIES):
+            return False
+        self.tries += 1
+        began, end = time.monotonic(), time.monotonic() + (exc.wait + 1 if exc.wait else self.MINUTE)
+        while (left := end - time.monotonic()) > 0:
+            if self.halt or self.stopped():
+                return False
+            self.say(f"Grenze je Minute erreicht. Weiter in {-int(-left // 1)} s. Alles Fertige ist gespeichert.")
+            time.sleep(min(.25, left))
+        self.waited += time.monotonic() - began
+        return not (self.halt or self.stopped())
+
     def _ask(self, prompt: str, model: str, extra: dict, reader=None, enough=None) -> dict:
         app = self.app
         app._usage = {"in": 0, "out": 0, "cached": 0, "turns": 0}
-        t0 = time.time()
+        t0, self.waited = time.time(), 0.0
         try:
             far = online(model)
-            answer = app._run_cloud(far[0], far[1].id, prompt, self.stopped, reader, enough) if far else app._run_ollama(prompt, model, self.stopped, reader, enough, extra)
+            answer = app._run_cloud(far[0], far[1].id, prompt, self.stopped, reader, enough, self.patient) if far else app._run_ollama(prompt, model, self.stopped, reader, enough, extra)
         except RuntimeError as exc:
             if type(exc).__name__ != "NoAnswer":             # nur das eine ist ein Ergebnis, alles andere eine Störung
                 raise
             answer = ""
         u = app._usage
-        return {"secs": round(time.time() - t0, 1), "read_s": round(u.get("read_s", 0), 2), "write_s": round(u.get("write_s", 0), 2), "in": u["in"], "out": u["out"], "answer": answer}
+        return {"secs": round(max(0.0, time.time() - t0 - self.waited), 1), "read_s": round(u.get("read_s", 0), 2), "write_s": round(u.get("write_s", 0), 2), "in": u["in"], "out": u["out"], "answer": answer}
 
     def _mod(self) -> civics.World:
         """Die Mod einlesen, erst wenn eine Aufgabe sie braucht."""
