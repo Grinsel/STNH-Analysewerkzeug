@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1. Sicherheit (G126) ist 1.126.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -324,3 +324,21 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 
 - Alle drei Namen mit Punkten, der Bereich in den Einstellungen auch. Ein eigenes Fenster gibt es seit 1.117.0 nicht mehr.
 - Der Vulkanische Gruß liegt in allen 18 Größen in `icons/`, eine `.ico` gibt es dafür nicht.
+
+**G126 · Sicherheit, 1.126.0**
+
+Geprüft habe ich alle Stellen, die Programme starten, fremde Dateien lesen, löschen oder ins Internet gehen. Das ist behoben:
+
+- **Claude** bekommt nur noch Read, Grep und Glob, nur für die genannten Ordner. Einstellungen und Startbefehle, die jemand in einen Mod-Ordner legt, gelten nicht mehr. Kennt eine ältere Fassung von Claude Code die Schalter nicht, lässt das Werkzeug sie weg und verbietet Schreiben und Befehle wie bisher einzeln.
+- **Programme von Windows** startet das Werkzeug mit vollem Pfad. Pfade und Namen sind nie mehr Teil eines Befehls.
+- **git** übernimmt keine Einstellungen aus einem fremden Verlauf, die etwas starten könnten.
+- **Zip-Dateien und Spielstände** haben eine Obergrenze beim Entpacken.
+- **Testmod:** „Öffnen“ startet nur Text und Bilder, sonst öffnet sich der Ordner. Namen, die aus dem Ordner hinausführen, gelten nicht.
+- **Fall holen** überschreibt nie eine andere Datei gleichen Namens.
+- **Papierkorb:** Verknüpfungen auf andere Ordner werden nie gelöscht.
+
+**Der Wächter** ist `tests/test_guard.py`, die Regeln dazu stehen in `SICHERHEIT.md`.
+
+**Bitte testen:** eine Analyse und eine Rückfrage mit dem echten Claude. Die Schalter habe ich nur an der Hilfe von Claude Code geprüft, nicht mit einer Anfrage, denn die kostet Kontingent. Deine eigenen Einstellungen von Claude Code, zum Beispiel ein fest gewähltes Modell, gelten in neueren Fassungen für das Werkzeug nicht mehr.
+
+**Bitte gegenprüfen**, wie du es vorgeschlagen hast.

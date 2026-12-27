@@ -19,6 +19,8 @@ import shutil
 import zipfile
 from pathlib import Path
 
+import guard
+
 UNPACKED = "_gamestate.txt"
 LIST = "inhalt.json"
 PICTURES = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif"}
@@ -160,8 +162,11 @@ class CaseFiles:
                 continue
             to = p.with_name(p.stem + UNPACKED)
             try:
-                with zipfile.ZipFile(p) as z, z.open("gamestate") as src, to.open("wb") as dst:
-                    shutil.copyfileobj(src, dst, 1 << 20)
+                with zipfile.ZipFile(p) as z:
+                    if z.getinfo("gamestate").file_size > guard.LARGE:
+                        continue
+                    with z.open("gamestate") as src, to.open("wb") as dst:
+                        shutil.copyfileobj(src, dst, 1 << 20)
                 out.append(to)
             except (OSError, KeyError, zipfile.BadZipFile):
                 to.unlink(missing_ok=True)

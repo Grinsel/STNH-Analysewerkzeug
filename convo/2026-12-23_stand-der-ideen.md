@@ -17,7 +17,6 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G126 | Sicherheit prüfen | beauftragt |
 | G124 | Mit dem Berichte-Repo abgleichen | beauftragt |
 | G134 | M.I.D.A.S. genauer machen | beauftragt |
 | G135 | Regeln für die lokale KI an gelösten Fällen messen | beauftragt |
@@ -212,6 +211,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G128 | Verlauf und Nebenbefund an drei Stellen unter einem Namen, auch aus „KI-Analyse“ | 1.124.0 |
 | G130 | Bugreport links in vier Blöcken mit festen Spalten | 1.125.0 |
 | G129 | „Über A.R.G.U.S.“: Punkte in allen Namen, Icon für S.P.O.C.K. | 1.125.1 |
+| G126 | Sicherheit gründlich geprüft, Wächter in den Tests, `SICHERHEIT.md` | 1.126.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

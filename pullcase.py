@@ -135,8 +135,11 @@ def load(found: list[Part], folder: Path) -> tuple[list[Path], list[str]]:
             data = online.read(p.url, min(ONE, ALL - total), _OnlyGithub)
             total += len(data)
             folder.mkdir(parents=True, exist_ok=True)
-            f = folder / p.name
-            if not f.is_file() or f.read_bytes() != data:
+            f, k = folder / p.name, 1
+            while f.exists() and (not f.is_file() or f.read_bytes() != data):      # eine andere Datei gleichen Namens bleibt, wie sie ist
+                k += 1
+                f = folder / f"{Path(p.name).stem}_{k}{Path(p.name).suffix}"
+            if not f.exists():
                 f.write_bytes(data)
             got.append(f)
         except (NotThere, OSError):

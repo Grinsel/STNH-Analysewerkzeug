@@ -19,6 +19,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import ttk
 
+import guard
 from lang import tr
 
 NAME, DOTTED = "ARGUS", "A.R.G.U.S."
@@ -182,7 +183,7 @@ def shortcut(which: str) -> str:
     """Legt die Verknüpfung an und nennt ihren Ort. Gibt es sie schon, bekommt sie nur das gewählte Zeichen."""
     exe, args = starter()
     env = os.environ | {"ARGUS_LINK": LINK, "ARGUS_EXE": exe, "ARGUS_ARGS": args, "ARGUS_DIR": str(HERE), "ARGUS_ICON": f"{path(which, '.ico')},0"}
-    out = subprocess.run(["powershell", "-NoProfile", "-Command", SCRIPT], capture_output=True, text=True, errors="replace", timeout=30, env=env,
+    out = subprocess.run([guard.system("powershell.exe"), "-NoProfile", "-Command", SCRIPT], capture_output=True, text=True, errors="replace", timeout=30, env=env,
                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     if out.returncode:
         raise OSError(out.stderr.strip().splitlines()[0] if out.stderr.strip() else "powershell")

@@ -22,6 +22,7 @@ import devtalk
 import digest
 import fieldgrid
 import gamecrash
+import guard
 import hardware
 import kinds
 import locate
@@ -1616,7 +1617,8 @@ class TestmodPage:
     def open_file(self):
         rel = self._selected()
         if rel:
-            self._open(self.tm.root / rel)
+            p = self.tm.place(self.tm.root, rel)
+            self._open(p if guard.is_text(p) else p.parent)      # ein Programm würde sonst starten, dann lieber der Ordner
 
     def show_diff(self):
         rel = self._selected()

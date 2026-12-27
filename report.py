@@ -17,6 +17,8 @@ import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import guard
+
 DISCORD_LIMIT = 2000      # je Nachricht, Leerzeichen und Zeilenumbrüche zählen mit
 MSG_LIMIT = 1985          # etwas Luft unter 2000
 TITLE_LIMIT = 100
@@ -74,7 +76,7 @@ def read_save(path: Path) -> SaveInfo:
     info = SaveInfo(path=path, size_mb=round(path.stat().st_size / 1_048_576, 2))
     try:
         with zipfile.ZipFile(path) as z:
-            meta = z.read("meta").decode("utf-8", "replace")
+            meta = guard.member(z, "meta", guard.SMALL).decode("utf-8", "replace")
     except (OSError, KeyError, zipfile.BadZipFile):
         return info
     for key in ("version", "date", "name"):

@@ -404,7 +404,7 @@ class Window(AppCase):
                 return json.dumps({"result": "ok"}), ""
         app._usage = dict.fromkeys(("in", "out", "cached", "turns"), 0)
         app._hard, real = False, gui.App._run_claude
-        with mock.patch.object(gui.subprocess, "Popen", Proc):
+        with mock.patch.object(gui.subprocess, "Popen", Proc), mock.patch.object(gui.guard, "_told", lambda cmd: ""):
             for apart in (True, False):
                 app._apart = apart
                 real(app, "x", Path(self.mods["beta"]), None)

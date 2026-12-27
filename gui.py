@@ -61,6 +61,7 @@ import ingame
 import journal
 import lang
 import glance
+import guard
 import langgaps
 import localtools
 import locate
@@ -96,7 +97,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.125.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.126.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -440,7 +441,7 @@ def stellaris_running() -> bool:
     if sys.platform != "win32":
         return False
     try:
-        out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq stellaris.exe", "/NH"], capture_output=True,
+        out = subprocess.run([guard.system("tasklist.exe"), "/FI", "IMAGENAME eq stellaris.exe", "/NH"], capture_output=True,
                              timeout=5, creationflags=subprocess.CREATE_NO_WINDOW).stdout or b""
         return b"stellaris.exe" in out.lower()
     except Exception:  # noqa: BLE001 – nur ein Hinweis, darf nie die Analyse verhindern
@@ -4198,16 +4199,14 @@ class App(tk.Tk):
         cmd = find_claude()
         if not cmd:
             raise RuntimeError("Claude Code wurde nicht gefunden. Installation siehe LIESMICH.md.")
-        args = cmd + ["-p", "--output-format", "json"] + (["--disallowedTools", "Read,Grep,Glob,Bash,Task,WebFetch,WebSearch"] if self._apart and not self._reads else
-                                                          ["--allowedTools", "Read,Grep,Glob"])
+        args = cmd + ["-p", "--output-format", "json", *guard.claude(cmd, not self._apart or self._reads)]
         if resume:
             args += ["--resume", resume]
-        if game:
-            args += ["--add-dir", str(game)]
-        for d in getattr(self, "_extra_dirs", []):
-            args += ["--add-dir", d]
+        dirs = [str(game) if game else "", *getattr(self, "_extra_dirs", [])]
         if self._ai_case and self.files.dir(self._ai_case).is_dir():
-            args += ["--add-dir", str(self.files.dir(self._ai_case))]
+            dirs.append(str(self.files.dir(self._ai_case)))
+        for d in guard.folders(cmd, dirs):
+            args += ["--add-dir", d]
         flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
         self.q.put(("ai_chunk", "(Claude arbeitet – die Antwort erscheint am Stück …)\n"))
         self._proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -4400,6 +4399,7 @@ class App(tk.Tk):
 
 
 def main():
+    guard.prepare()
     brand.own_place()
     if sys.platform == "win32":
         try:

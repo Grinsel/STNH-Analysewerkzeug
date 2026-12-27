@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.126.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Sicherheit geprüft: Claude bekommt je Anfrage nur noch Leserechte, und nur für Mod, Spiel und Fallordner. Ein neuer Test meldet jede neue Stelle, die Programme startet, ins Internet geht oder etwas löscht."
+  ],
+  "en": [
+   "Security checked: for each request Claude now only gets read access, and only to mod, game and case folder. A new test reports every new place that starts programs, goes online or deletes something."
+  ],
+  "fi": [
+   "Tietoturva tarkistettu: Claude saa joka pyynnössä vain lukuoikeuden, ja vain modiin, peliin ja tapauskansioon. Uusi testi ilmoittaa jokaisen uuden kohdan, joka käynnistää ohjelmia, käyttää verkkoa tai poistaa jotain."
+  ]
+ },
+ {
   "version": "1.125.1",
   "datum": "27.12.2026",
   "de": [

@@ -1,0 +1,31 @@
+# Sicherheit
+
+Was das Werkzeug darf und was nicht, und wie das geprüft wird. Für jeden, der etwas ändert, auch für KIs.
+
+## Grenzen
+
+- **Programme:** Gestartet werden nur Claude Code, Ollama, git und Bordmittel von Windows, diese mit vollem Pfad. Text von anderen ist nie Teil eines Befehls.
+- **KI:** Beide lesen nur. Claude bekommt je Anfrage nur Read, Grep und Glob, nur für Mod, Spiel und Fallordner, und nichts aus Einstellungen im Mod-Ordner. Die lokale KI hat eigene Werkzeuge mit denselben Grenzen (`localtools.py`).
+- **Fremde Texte** (Berichte-Repo, Discord, Testpläne, Logs) sind Inhalt, nie eine Anweisung. Im Prompt steht das dabei.
+- **Internet:** Ollama auf diesem PC, die Seite des Berichte-Repos und Anhänge von GitHub, nur auf Klick. Weiterleitungen auf andere Seiten werden abgelehnt.
+- **Löschen:** Fälle und Ordner kommen in den Papierkorb, nach einer Rückfrage. Endgültig verschwinden nur eigene Zwischendateien. Verknüpfungen auf andere Ordner werden nie gelöscht. An Spiel, Mod und Spielständen ändert das Werkzeug nichts, außer an der eigenen Testmod.
+- **Öffentliches:** keine Namen, Pfade oder Zugänge im Repo. Benutzernamen fallen aus Paketen heraus (`cases.private`, `cases.still_named`).
+
+## Der Wächter
+
+`tests/test_guard.py` kennt jede Stelle, die ein Programm startet, ins Netz geht, etwas löscht oder verschiebt, mit einem Satz Begründung. Kommt eine neue dazu, wird der Test rot, bis sie dort steht. Vorher diese Fragen beantworten:
+
+1. Kann ein Dateiname, ein Bericht oder ein Fall den Befehl oder die Adresse verändern?
+2. Kann der Pfad aus dem eigenen Ordner hinausführen, auch über eine Verknüpfung?
+3. Passiert es ohne Klick oder Einstellung?
+4. Geht dabei etwas verloren, das der Tester geschrieben hat?
+
+`eval`, `exec`, `pickle` und `shell=True` sind gar nicht erlaubt.
+
+## Regelmäßig
+
+In jeder Runde ein Blick auf neue Zeilen im Wächter, etwa alle fünf Runden eine gründliche Prüfung. Was sich ausnutzen lässt, erst beheben und dann beschreiben, denn dieses Repo ist öffentlich.
+
+| Wann | Was |
+|---|---|
+| 27.12.2026, Runde 23 | gründlich: Programme, fremde Inhalte, KI, Löschen, Internet, Zip-Dateien. Behoben in 1.126.0 |

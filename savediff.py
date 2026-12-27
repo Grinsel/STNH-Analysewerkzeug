@@ -16,6 +16,8 @@ import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import guard
+
 TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|[{}=]|[^\s{}="]+')
 
 
@@ -168,8 +170,8 @@ def _load_budget(node) -> dict[str, tuple]:
 def load(path: Path) -> State:
     path = Path(path)
     with zipfile.ZipFile(path) as z:
-        meta = z.read("meta").decode("utf-8", "replace")
-        g = z.read("gamestate").decode("utf-8", "replace")
+        meta = guard.member(z, "meta", guard.SMALL).decode("utf-8", "replace")
+        g = guard.member(z, "gamestate").decode("utf-8", "replace")
     st = State(path)
     m = re.search(r'^date="([^"]+)"', meta, re.M)
     st.date = m.group(1) if m else ""

@@ -67,6 +67,13 @@ class TestMod:
         self.manifest_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
     # ---------- Dateien ----------
+    def place(self, base: Path, rel: str) -> Path:
+        """Datei in base. Ein Name, der aus dem Ordner hinausführt, gilt nicht."""
+        p = (base / rel).resolve()
+        if not p.is_relative_to(base.resolve()):
+            raise ValueError(f"liegt nicht im Ordner: {rel}")
+        return p
+
     def add_file(self, original: Path, note: str = "", case: str = "") -> Path:
         rel = original.resolve().relative_to(self.mod_root.resolve()).as_posix()
         target = self.root / rel
@@ -81,7 +88,7 @@ class TestMod:
 
     def remove_file(self, rel: str, archive: Path) -> None:
         """Nimmt eine Testkorrektur heraus (verschiebt sie ins Archiv, nichts geht verloren)."""
-        src = self.root / rel
+        src = self.place(self.root, rel)
         if src.exists():
             dst = archive / time.strftime("%Y-%m-%d_%H%M%S") / rel
             dst.parent.mkdir(parents=True, exist_ok=True)

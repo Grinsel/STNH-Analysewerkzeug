@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import glob
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -16,6 +17,8 @@ import sys
 import time
 import zlib
 from pathlib import Path
+
+import guard
 
 
 def find_git() -> str | None:
@@ -199,7 +202,7 @@ def _git(mod_root: Path, *args) -> str:
         return ""
     flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
     try:
-        return subprocess.run([exe, "--git-dir", str(mod_root / ".git"), *args], capture_output=True, text=True,
+        return subprocess.run([exe, "--git-dir", str(mod_root / ".git"), *guard.GIT, *args], capture_output=True, text=True,
                               encoding="utf-8", errors="replace", timeout=20, creationflags=flags).stdout
     except (OSError, subprocess.SubprocessError):
         return ""
@@ -246,7 +249,7 @@ def reflog(mod_root: Path) -> list[tuple[float, str]]:
 
 
 def subject_of(mod_root: Path, sha: str) -> str:
-    out = _git(mod_root, "log", "-1", "--format=%s", sha).strip()[:12]
+    out = _git(mod_root, "log", "-1", "--format=%s", sha).strip()[:12] if re.fullmatch(r"[0-9a-fA-F]{4,40}", sha) else ""      # nie ein Schalter
     if out:
         return out
     g = _mini(mod_root)
