@@ -265,6 +265,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G188 | MIDAS: Spalte „Urteil“ ohne leere Zellen, mit Quelle und Buch, „… warten auf ein Urteil“ als Klick, Meldung, wenn die lokale KI nichts zu tun hat | 1.164.1 |
 | G190 | MIDAS: Vorschläge erkennen, was ein anderer Fall schon nennt, sichere Funde als „kein Fehler“ ablegen, Zahlen im Titel beschriftet | 1.165.0 |
 | G189 (R1, R2) | MIDAS: „Passt nicht zur Klasse“ (create_leader gegen leader_class) und vergebene, aber nicht definierte Eigenschaften | 1.166.0 |
+| G189 (R3–R7) | MIDAS: fünf weitere Verdachtsregeln zu Klassen, Stufen, Bedingungen, Wirkung und Symbol der Anführereigenschaften | 1.167.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -101,5 +101,71 @@ class Fits(unittest.TestCase):
             cf.given({"events/x.txt": [text]})
 
 
+DOUBTS = """
+subclass_medic = { leader_trait_type = subclass leader_class = { scientist } custom_tooltip = x }
+crew = { leader_class = { commander official scientist } planet_modifier = { x_mult = 1 } }
+crew_2 = { leader_class = { commander } replace_traits = { crew } planet_modifier = { x_mult = 1 } }
+given = { leader_class = { commander official } planet_modifier = { x_mult = 1 } }
+given_2 = { leader_class = { commander } replace_traits = { given } planet_modifier = { x_mult = 1 } randomized = no }
+doctor = { leader_class = { scientist official } planet_modifier = { x_mult = 1 } leader_potential_add = { has_trait = subclass_medic } }
+other = { leader_class = { scientist official } planet_modifier = { x_mult = 1 } leader_potential_add = { NOT = { has_trait = subclass_medic } } triggered_modifier = { potential = { leader_class = scientist } x = 1 } }
+nobody = { leader_class = { scientist official } planet_modifier = { x_mult = 1 } leader_potential_add = { always = no } }
+gunner = { leader_class = { commander official scientist } fleet_modifier = { ship_weapon_damage = 0.1 } modifier = { ship_hull_mult = 0.1 } }
+gunner_council = { leader_class = { commander official } fleet_modifier = { ship_weapon_damage = 0.1 } councilor_modifier = { x = 1 } }
+trooper = { leader_class = { commander scientist } army_modifier = { army_damage_mult = 0.1 } }
+painted = { inline_script = { script = trait/icon CLASS = scientist } leader_class = { official } planet_modifier = { x_mult = 1 } }
+painted_all = { inline_script = { script = trait/icon CLASS = leader } leader_class = { official } planet_modifier = { x_mult = 1 } }
+only_science = { leader_class = { scientist } planet_modifier = { x_mult = 1 } }
+only_command = { leader_class = { commander } planet_modifier = { x_mult = 1 } }
+"""
+LATER = """
+country_event = { id = x.1 immediate = {
+	random_owned_leader = { limit = { leader_class = commander } add_trait = { trait = only_science } add_trait = only_command
+		if = { limit = { has_trait = y } add_trait = only_science } }
+	random_owned_leader = { limit = { leader_class = commander } change_leader_class = scientist add_trait = only_science
+		add_trait = only_command
+		owner = { random_owned_leader = { add_trait = only_command } } }
+	random_owned_leader = { limit = { NOT = { leader_class = commander } } add_trait = only_science }
+	random_owned_leader = { limit = { OR = { leader_class = commander leader_class = scientist } } add_trait = only_science }
+	create_leader = { class = official effect = { add_trait = only_science } }
+} }
+"""
+
+
+class OnlyDoubts(Fits):
+    """R3 bis R7"""
+
+    def doubts(self, game=""):
+        folder = self.root / "common" / "traits"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "a.txt").write_text(game, encoding="utf-8")
+        lines = {"common/traits/a.txt": DOUBTS.splitlines(), "events/x.txt": LATER.splitlines()}
+        w = traits.build(SimpleNamespace(lines=lines, vanilla=set()), SimpleNamespace(entries={"english": {}, "german": {}}), self.root)
+        got = [f for f in traits.sure(w) if f.kind == cf.KLASSE]
+        self.assertEqual({f.level for f in got}, {"Verdacht"})
+        return got
+
+    def test_each_rule_and_its_exceptions(self):
+        got = {}
+        for f in self.doubts():
+            got.setdefault(f.cause.split()[0], []).append((f.key, f.note))
+        self.assertEqual({k: sorted({key for key, _ in v}) for k, v in got.items()},
+                         {"stufe": ["crew_2"], "bedingung": ["doctor"], "nutzlos": ["gunner", "trooper"], "symbol": ["painted"], "später": ["only_command", "only_science"]})
+        self.assertIn("auch für Beamte · Forscher", got["stufe"][0][1])
+        self.assertIn("auch für Beamte, ihre", got["bedingung"][0][1])
+        self.assertEqual([("Beamte" in n, "Forscher" in n) for _, n in sorted(got["nutzlos"])], [(True, False), (False, True)])      # Kampfwerte beim Forscher sind gewollt, Armeen führt er nicht
+
+    def test_the_class_after_the_change_counts(self):
+        self.assertEqual(sorted((f.key, f.place, f.cause.split()[-1]) for f in self.doubts() if f.cause.startswith("später")),
+                         [("only_command", "events/x.txt:6", "scientist"), ("only_science", "events/x.txt:10", "official"), ("only_science", "events/x.txt:3", "commander"), ("only_science", "events/x.txt:4", "commander")])
+
+    def test_the_same_in_the_base_game_does_not_count(self):
+        self.assertEqual({f.cause.split()[0] for f in self.doubts(DOUBTS)}, {"später"})        # Skripte der Mod bleiben
+
+
+for _name in [n for n in dir(Fits) if n.startswith("test_")]:                                  # die laufen schon oben
+    setattr(OnlyDoubts, _name, None)
+
+
 if __name__ == "__main__":
     unittest.main()

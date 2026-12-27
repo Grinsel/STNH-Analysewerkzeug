@@ -1,7 +1,7 @@
 # Siebenundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel baut Punkt für Punkt)
-Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0. G188 in 1.164.1. G190 in 1.165.0. G189 R1 und R2 in 1.166.0.
+Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0. G188 in 1.164.1. G190 in 1.165.0. G189 R1 und R2 in 1.166.0. G189 R3 bis R7 in 1.167.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -224,3 +224,19 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Neues Modul `classfit.py`. **R1 trifft deine Liste genau:** 172 Stellen mit 201 Eigenschaften, verglichen mit der Tabelle aus deinem Berichte-Repo nach Datei, Klasse und Eigenschaft, kein Unterschied. Bei 27 Stellen weicht nur die Zeilennummer ab, denn auf Grinsels PC liegt die Fassung 287b59 und nicht f97c0bb9. In der Tabelle werden daraus 58 Zeilen.
 - **R2:** Der Testfall `leader_trait_curator` ist als Test nachgebaut (auskommentierte Definition, dazu eine ersetzte Datei des Grundspiels). In Grinsels Fassung vergibt ihn niemand, an der echten Beta konnte ich das also nicht prüfen. Gefunden sind dort vier andere, alle in Dateien, die aus dem Grundspiel übernommen sind, darum nur als Verdacht: `leader_trait_charismatic`, `leader_trait_admiral_hells_heart`, `leader_trait_brainslug`, `leader_trait_virtual`.
 - Die Prüfung dauert für alles zusammen etwa 5 Sekunden.
+
+### G189, zweiter Teil: R3 bis R7 (1.167.0)
+
+Gemessen an Grinsels Fassung 287b59. Das Grundspiel allein ergibt bei allen Regeln null Treffer.
+
+| Regel | Zeilen | Was gefunden wurde |
+|---|---|---|
+| R3 | 2 | `leader_trait_nervous_2`, `leader_trait_sydnicate_3` |
+| R4 | 1 | `leader_trait_doctor_3`: gilt auch für Beamte, verlangt aber eine Unterklasse, die nur Forscher haben |
+| R5 | 6 Stellen | alle nachgelesen und richtig, zum Beispiel wird Martok in `STH_hero_mechanics.txt:837` Beamter und bekommt danach zwei Eigenschaften für Kommandanten |
+| R6 | 0 | nach den Ausnahmen bleibt nichts übrig |
+| R7 | 0 | – |
+
+- Ganz abgeschaltete Eigenschaften (`always = no`) zählen bei R4 nicht, das hat mit der Klasse nichts zu tun.
+- R6 ist vorsichtig: Sobald eine einzige Wirkung im Rat, auf Planeten, beim Anführer selbst oder über ein Skript gilt, meldet die Regel nichts. Beamte führen keine Flotten und Armeen, Forscher keine Armeen.
+- R5 sieht nur, was im selben Block feststeht. Wechselt das Skript zu einem anderen Anführer oder zum Reich, fängt es von vorn an.

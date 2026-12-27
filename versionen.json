@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.167.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS sucht bei den Anführereigenschaften nach fünf weiteren Widersprüchen, alle nur als Verdacht: höhere Stufe für weniger Klassen, Bedingung schließt eine erlaubte Klasse aus, Vergabe nach einem Klassenwechsel, Wirkung ohne Nutzen für eine Klasse, Symbol der falschen Klasse",
+   "Was im Grundspiel genauso ist, wird nicht gemeldet. Kampfwerte beim Forscher auch nicht, die sind gewollt"
+  ],
+  "en": [
+   "MIDAS looks for five more contradictions in leader traits, all of them only as suspicions: a higher tier for fewer classes, conditions that exclude an allowed class, traits given after a change of class, effects that are of no use to a class, and the icon of the wrong class",
+   "What is the same in the base game is not reported. Combat values on scientists are not reported either, they are intended"
+  ],
+  "fi": [
+   "MIDAS etsii johtajien ominaisuuksista viittä uutta ristiriitaa, kaikki vain epäilyinä: korkeampi taso harvemmille luokille, ehto joka sulkee pois sallitun luokan, ominaisuus luokan vaihdon jälkeen, vaikutus josta luokka ei hyödy, ja väärän luokan kuvake",
+   "Sitä, mikä on samoin peruspelissä, ei ilmoiteta. Ei myöskään tutkijoiden taisteluarvoja, ne ovat tarkoituksellisia"
+  ]
+ },
+ {
   "version": "1.166.0",
   "datum": "27.12.2026",
   "de": [

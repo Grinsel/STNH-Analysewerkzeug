@@ -88,6 +88,7 @@ class World(sweepbase.World):
     given: list = field(default_factory=list)                # classfit.Given: wo die Mod eine Eigenschaft vergibt
     every: dict[str, Trait] = field(default_factory=dict)    # auch die, die nur im Grundspiel stehen
     known: set[str] = field(default_factory=set)             # alle definierten Eigenschaften, auch von Spezies
+    later: list = field(default_factory=list)                # classfit.later: add_trait, wo die Klasse schon feststeht
     copied: set[str] = field(default_factory=set)            # Dateien, die es unter demselben Namen auch im Grundspiel gibt
     acted: dict[str, list[tuple[str, int]]] = field(default_factory=dict)      # Eigenschaft -> Stellen in Events, Skripteffekten und Skriptwerten, die etwas von ihr abhängig machen
 
@@ -120,6 +121,7 @@ def build(ix, index, game_root: Path) -> World:
                 if rel.startswith(ACTS):
                     w.acted.setdefault(key, []).append((rel, no))
     w.given, w.every, w.known = classfit.given(mod), collect(ix.lines), classfit.defined(ix.lines)
+    w.later = classfit.later(mod)
     w.copied = classfit.copied({g.file for g in w.given}, game_root)
     gone = _off(w)
     w.items = {k: t for k, t in w.items.items() if k not in gone}
@@ -247,6 +249,7 @@ def sure(w: World) -> list[Finding]:
             named = f" ({said} statt {was_said})" if said != n or was_said != o else ""
             out.append(Finding(GEWICHT, t.key, f"gewicht {said} {was_said} {n} {o}", f"Grundgewicht {n}, im Grundspiel {o}{named}", f"base weight is {n}, {o} in the base game" + (f" (`{said}` instead of `{was_said}`)" if named else "")))
     out += classfit.sure(w, w.every, w.given, w.known, w.copied)
+    out += classfit.doubt(w, w.every, w.old, w.later)
     out += levelup.sure(w.traits, w.lines, lambda t: weight(t, w.vars)[1], w.old)
     return out
 

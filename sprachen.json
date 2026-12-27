@@ -11862,5 +11862,25 @@
  "legendäre Anführer": {
   "en": "legendary leaders",
   "fi": "legendaariset johtajat"
+ },
+ "Die Stufe davor ({}) gilt auch für {}, diese nicht mehr. Sie bleiben dort stehen": {
+  "en": "The tier before ({}) is also for {}, this one is not. They get stuck there",
+  "fi": "Edellinen taso ({}) on myös ryhmälle {}, tämä ei. He jäävät siihen"
+ },
+ "Gilt laut leader_class auch für {}, ihre Bedingung schließt sie aber immer aus": {
+  "en": "leader_class also allows {}, but its conditions always exclude them",
+  "fi": "leader_class sallii myös ryhmän {}, mutta ehdot sulkevat sen aina pois"
+ },
+ "Nützt {} nichts: Alles daran wirkt nur in Flotten oder Armeen, die sie nicht führen": {
+  "en": "Of no use to {}: everything about it only works in fleets or armies they do not lead",
+  "fi": "Ei hyödytä ryhmää {}: kaikki siinä vaikuttaa vain laivastoissa tai armeijoissa, joita he eivät johda"
+ },
+ "Das Symbol zeigt {}, sie gilt aber nur für {}": {
+  "en": "The icon shows {}, but it is only for {}",
+  "fi": "Kuvake näyttää {}, mutta se on vain ryhmälle {}"
+ },
+ "Wird hier vergeben, wo nur {} gemeint sind, gilt aber nur für {}": {
+  "en": "Is given here where only {} are meant, but it is only for {}",
+  "fi": "Annetaan tässä, missä tarkoitetaan vain ryhmää {}, mutta se on vain ryhmälle {}"
  }
 }

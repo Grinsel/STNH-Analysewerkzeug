@@ -20,8 +20,8 @@ BUILD = traits.build
 ICON = "inline_script = {\n script = trait/icon\n CLASS = official\n }\n"
 MOD = f"""
 leader_trait_good = {{ {ICON} planet_modifier = {{ planet_jobs_unity_produces_mult = 0.10 }} leader_class = {{ official legend }} }}
-leader_trait_good_2 = {{ replace_traits = {{ "leader_trait_good" }} planet_modifier = {{ planet_jobs_unity_produces_mult = 0.20 }} leader_class = {{ official }} }}
-leader_trait_good_3 = {{ replace_traits = {{ "leader_trait_good_2" }} planet_modifier = {{ planet_jobs_unity_produces_mult = 0.20 }} leader_class = {{ official }} }}
+leader_trait_good_2 = {{ replace_traits = {{ "leader_trait_good" }} planet_modifier = {{ planet_jobs_unity_produces_mult = 0.20 }} leader_class = {{ official legend }} }}
+leader_trait_good_3 = {{ replace_traits = {{ "leader_trait_good_2" }} planet_modifier = {{ planet_jobs_unity_produces_mult = 0.20 }} leader_class = {{ official legend }} }}
 leader_trait_prospector = {{ {ICON}
  # Trait effects in prospect_events.txt
  custom_tooltip = prospector_effect

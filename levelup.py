@@ -48,6 +48,8 @@ def holds(body, facts: dict[str, str], has: set[str], known: set[str], how: str 
                 got.append(None)
         elif k in ("has_trait", "has_leader_trait"):
             got.append(True if v in has else False if v in known else None)
+        elif k == "leader_class" and k in facts:             # ein Anführer hat genau eine Klasse
+            got.append(facts[k] == v)
         elif k == "always":
             got.append(v == "yes")
         elif k in facts and k != "exists":
