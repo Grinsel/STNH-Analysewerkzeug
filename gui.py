@@ -488,6 +488,7 @@ class App(tk.Tk):
         self.files = casefiles.CaseFiles(APP_DIR / "fallordner")     # Bilder und Spielstände je Fall, für die KI
         self.files.tidy()
         self._ai_case, self._loading = "", False
+        self._extra_dirs: list[str] = []                     # Ordner, die Claude zusätzlich lesen darf
         self._ai_of, self._ai_text = "", ""                 # Fall, für den die KI gerade arbeitet, und ihre Antwort bis hierher
         self._last_status = self._ai_note = ""
         self._unchecked = ""                                 # Meldung, wenn Claude nicht mehr prüfen konnte, weil das Kontingent leer ist
