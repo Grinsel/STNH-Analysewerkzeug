@@ -45,7 +45,7 @@ class Beside(test_sweep.InTheTool):
         end = time.time() + 30
 
         def poll():
-            self.app.after(10, poll) if not self.asked and time.time() < end else self.app.quit()
+            self.app.after(10, poll) if not (self.asked and " von " in self.app.btn_side.cget("text")) and time.time() < end else self.app.quit()
         self.app.after(0, poll)
         self.app.mainloop()                                                                   # der Hintergrund fragt Tk, das geht nur so
         self.assertTrue(self.asked, "die KI wurde nicht gefragt")
