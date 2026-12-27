@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.141.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Sicherheit: Pfade aus Falldateien und aus Antworten einer KI öffnet das Werkzeug nur noch auf deinem PC und in den Ordnern aus deinen Einstellungen"
+  ],
+  "en": [
+   "Security: the tool now only opens paths from case files and from AI answers on your PC and in the folders from your settings"
+  ],
+  "fi": [
+   "Turvallisuus: työkalu avaa tapaustiedostojen ja tekoälyn vastausten polut enää vain omalla tietokoneellasi ja asetustesi kansioissa"
+  ]
+ },
+ {
   "version": "1.141.0",
   "datum": "27.12.2026",
   "de": [

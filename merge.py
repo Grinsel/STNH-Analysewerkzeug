@@ -23,6 +23,7 @@ import cases as cs
 import caseflow
 import glance
 import devtalk
+import guard
 import places
 import precheck
 from casefiles import same
@@ -74,7 +75,7 @@ class _Files:
         if case not in self.copies:
             self.copies[case] = self.files.copies(case)
         p, kept = Path(path or "?"), self.copies[case].get(path)
-        return kept if kept and not (p.is_file() and same(p, kept)) else p if p.is_file() else None
+        return kept if kept and not (guard.there(p) and same(p, kept)) else p if guard.there(p) else None
 
     def join(self, main: str, mine: list[str], others: list[tuple[str, list[str]]]) -> list[str]:
         """Eigene bleiben, wie sie sind. Fehlende Dateien der anderen kann niemand mehr übernehmen."""

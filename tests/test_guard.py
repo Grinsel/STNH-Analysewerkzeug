@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import zipfile
 from pathlib import Path
@@ -19,8 +20,10 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
 
+import bugsearch  # noqa: E402
 import casefiles  # noqa: E402
 import guard  # noqa: E402
+import pasted  # noqa: E402
 import pullcase  # noqa: E402
 import testmod  # noqa: E402
 import winhelp  # noqa: E402
@@ -264,6 +267,31 @@ class Limits(unittest.TestCase):
         dirs = ["C:/Spiele/Stellaris", "C:/A & B", ""]
         self.assertEqual(guard.folders(["cmd", "/c", "claude.cmd"], dirs), dirs[:1])
         self.assertEqual(guard.folders(["claude.exe"], dirs), dirs[:2])
+
+    def test_never_looks_at_a_foreign_computer(self):
+        far = (r"\\fremd\freigabe\bild.png", "//fremd/freigabe/bild.png", r"\\?\UNC\fremd\freigabe\x", r"\\.\pipe\x", r"\\fremd")
+        with mock.patch.object(guard, "_shares", set()), mock.patch.object(Path, "is_file", side_effect=AssertionError("nachgesehen")), mock.patch.object(Path, "stat", side_effect=AssertionError("nachgesehen")), \
+                tempfile.TemporaryDirectory() as d:
+            for p in far:
+                self.assertFalse(guard.near(p) or guard.there(p), p)
+                self.assertFalse(casefiles.same(Path(p), Path("a")))
+            self.assertEqual(casefiles.CaseFiles(Path(d)).sync("2026-01-01_000000", [Path(p) for p in far]), [])
+        for p in ("C:/a/b.png", r"\\?\C:\a", "a/b", ""):
+            self.assertTrue(guard.near(p), p)
+        with mock.patch.object(guard, "_shares", set()):
+            guard.trust(r"\\NAS\Spiele\Stellaris\save games", "C:/x", "", None)
+            self.assertTrue(guard.near("//nas/spiele/anderes/x.sav"))
+            self.assertFalse(guard.near("//nas/privat/x.sav"))
+
+    def test_answers_of_an_ai_name_only_files_of_the_mod(self):
+        said = "\n".join(f"DATEI: {f}" for f in ("common/a.txt", r"\\fremd\freigabe\b.txt", "//fremd/x/c.txt", "/etc/d.txt", "common/../../e.txt"))
+        self.assertEqual(bugsearch.parse_suggestions(said)[1], ["common/a.txt"])
+
+    def test_odd_pasted_text_never_stops_the_tool(self):
+        began = time.monotonic()
+        for text in (" " * 60000, "\n".join([" " * 300] * 200), "#" * 60000, "*" * 60000, "Ursache" + " " * 59000 + "x"):
+            pasted.tidy(text + "x")
+        self.assertLess(time.monotonic() - began, 5)
 
     @unittest.skipUnless(sys.platform == "win32", "nur Windows")
     def test_programs_of_windows_by_their_full_path(self):

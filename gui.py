@@ -102,7 +102,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.141.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.141.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -205,11 +205,17 @@ def load_config() -> dict:
         cfg["theme"] = DEFAULTS["theme"]
     if cfg["form"] not in look.FORMS:
         cfg["form"] = look.CLASSIC
+    _trust(cfg)
     cfg.update(locate.settings(cfg))                    # sucht nur Ordner, die es unter dem eingetragenen Pfad nicht gibt
     return cfg
 
 
+def _trust(cfg: dict) -> None:
+    guard.trust(APP_DIR, *(cfg.get(k) for k in ("mod_root", "mod_beta", "mod_public", "game_root", "log_dir", "save_root", "stands_dir", "last_save_dir")))
+
+
 def save_config(cfg: dict) -> None:
+    _trust(cfg)
     try:
         CONFIG_FILE.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
     except OSError:
@@ -232,6 +238,8 @@ def read_beta_version(mod_root: Path) -> str:
 
 def read_snippet(path: Path, line: int, radius: int = 12) -> tuple[str, int]:
     try:
+        if not guard.near(path):                             # der Pfad kann aus einer Falldatei stammen
+            raise OSError("liegt auf einem anderen Rechner")
         lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
     except OSError as exc:
         return f"(Datei nicht lesbar: {exc})", 0
@@ -2140,7 +2148,10 @@ class App(tk.Tk):
     def kept(self, path: str) -> Path:
         """Anhang eines gespeicherten Falls: die Vorlage, oder ihre Kopie im Fallordner, wenn es die Vorlage nicht mehr gibt."""
         p = Path(path or "?")
-        return p if p.is_file() or not self.case_id(create=False) else self.files.copies(self._case_id).get(str(path), p)
+        if guard.there(p):
+            return p
+        copy = self.files.copies(self._case_id).get(str(path)) if self.case_id(create=False) else None
+        return copy or (p if guard.near(p) else Path("?"))
 
     def merge_saves(self):
         """Doppelte Kopien von Spielständen teilen sich danach eine Datei. Kein Fall verliert etwas."""

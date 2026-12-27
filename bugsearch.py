@@ -950,6 +950,8 @@ def parse_suggestions(analysis: str) -> tuple[list[tuple[str, str, str]], list[s
     files = []
     for f in SUGG_FILE.findall(part):
         f = f.strip().replace("\\", "/")
+        if f.startswith("/") or ".." in f.split("/"):        # die Antwort nennt nur Dateien der Mod, nie einen Ort außerhalb
+            continue
         if f not in files:
             files.append(f)
     return loc, files

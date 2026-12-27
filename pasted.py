@@ -18,7 +18,7 @@ from lang import tr
 
 HEADS = ("Belege fehlen", "Ursache", "Lösung", "Textänderungen", "Dateien", "Kurzfassung (English)", "Discord (English)")
 KNOWN = {h.lower(): h for h in HEADS} | {"kurzfassung": HEADS[5], "discord": HEADS[6]}
-HEAD = re.compile(r"^[ \t]*(?:\#{1,6}[ \t]*)?\**[ \t]*(" + "|".join(re.escape(h) for h in KNOWN) + r")[ \t]*:?[ \t]*\**[ \t]*:?[ \t]*$", re.I | re.M)
+HEAD = re.compile(r"^[ \t]{0,9}(?:\#{1,6}[ \t]{0,9})?\*{0,3}[ \t]{0,9}(" + "|".join(re.escape(h) for h in KNOWN) + r")[ \t]{0,9}:?[ \t]{0,9}\*{0,3}[ \t]{0,9}:?[ \t]{0,9}$", re.I | re.M)      # überall begrenzt: Ein Text aus lauter Leerzeichen hielte sonst alles auf
 WHO = ("ChatGPT", "Gemini")
 OWN = ("lokal", "claude", "früher")              # so heißen Antworten, die das Werkzeug selbst geholt hat
 LEAST, MOST = 20, 60000                          # Zeichen

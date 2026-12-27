@@ -1,7 +1,7 @@
 # Vierundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (Grinsels Claude arbeitet die Punkte der Reihe nach ab)
-Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0. G148 in 1.136.0. G149 in 1.137.0. G143 in 1.138.0. G144 in 1.139.0. G145 in 1.140.0. G146 in 1.141.0.
+Status: offen (wartet auf Spock: Pull Requests 165 bis 177 ansehen und übernehmen, unten steht die Testliste)
+Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0. G148 in 1.136.0. G149 in 1.137.0. G143 in 1.138.0. G144 in 1.139.0. G145 in 1.140.0. G146 in 1.141.0. G147 in 1.141.1. Alle 13 Punkte sind fertig.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -277,3 +277,35 @@ Der Wächter kennt 46 Stellen, die in eine Datei schreiben (`WRITES`), je mit ei
 - Ist die Grenze erreicht, hält der Lauf sofort an und probiert nicht weiter. **Zu bedenken:** Google hat neben der Grenze am Tag auch eine je Minute. Mit einem kostenlosen Zugang kann ein Lauf darum mehrmals anhalten. Soll das Werkzeug bei der Grenze je Minute von selbst warten?
 - Angaben zur Grafikkarte und zum PC bleiben leer. Läuft Stellaris, stört das nur lokale Läufe.
 - „Regeln messen“ bleibt bei der lokalen KI.
+
+**G147 (1.141.1), erledigt.** Geprüft ist das Neue dieser Runde:
+
+- **Schlüssel:** Ein Test sucht ihn in allen Dateien, Einstellungen, Meldungen, im Verlauf und im Absturzbericht, auch wenn der Anbieter ihn in einer Fehlermeldung zurückschickt. Gefunden wurde er nirgends.
+- **Neue Wege ins Netz:** nur die feste Adresse in `cloud.py`, verschlüsselt, keine Weiterleitung, nichts ohne Klick.
+- **Eingefügte und fremde Antworten:** Sie können keine Befehle und keine Adressen auslösen. Bei Pfaden war das Werkzeug zu großzügig. Es öffnet sie jetzt nur noch auf diesem PC und auf Freigaben aus den eigenen Einstellungen, auch bei Pfaden aus Falldateien. Eine KI kann nur Dateien der Mod vorschlagen. Ein sehr langer eingefügter Text aus Leerzeichen hielt das Werkzeug an, auch das ist behoben.
+- **Neustart:** Er ruft nur dasselbe Python mit derselben Datei auf.
+- Wächter und Tabelle in `SICHERHEIT.md` sind nachgetragen.
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **Gemini einrichten:** ⚙ Einstellungen, „KI“, Schlüssel eintragen, „Verbindung testen“. Danach einen kleinen Fall mit „☁ Mit Gemini analysieren“. Zeigt es „🔍 suche …“ und kommt danach eine Antwort? Kommt „Fehler 400“, bitte die Meldung schicken.
+2. **„Texte & Vorschau“:** tippen, Vorschlag mit Pfeil und Enter öffnen, eine Korrektur anfangen, anderen Treffer wählen, zurück. Ist sie noch da, auch nach einem Neustart?
+3. **Antwort einfügen:** „📋 Prompt kopieren → für den Browser“, in ChatGPT einfügen, die Antwort mit „📥 Antwort einfügen …“ zurückholen.
+4. **Aussehen:** Farbe und Form an den Bildern wählen, Größe auf 80 % und „Jetzt neu starten“, danach „Auf Standard zurücksetzen“.
+5. **„🔎 Einrichtung prüfen“** unter „Wartung“: Stimmt jede Zeile?
+6. **Stellaris-Stände:** „Ordner ändern …“ und den vorhandenen Stand mitnehmen.
+7. **„Hoher Kontrast“:** einmal durch alle Reiter gehen.
+8. **Benchmark „klein“** mit einem Modell von Gemini. Hält er wegen der Grenze an, später „Fortsetzen“.
+9. **„Abbrechen“** während die lokale KI nachdenkt: Hört die Grafikkarte gleich auf zu rechnen?
+
+### Nicht geprüft
+
+- Eine echte Anfrage an Gemini, auch keine mit falschem Schlüssel. Alles lief gegen einen nachgestellten Anbieter.
+- Der echte Anmeldespeicher von Windows mit dem neuen Eintrag. Die Tests benutzen mit Absicht einen Ersatz.
+- Das Aussehen mit eigenen Augen: Vorschaubilder im Fenster, „Hoher Kontrast“, 125 und 150 % auf einem echten Bildschirm.
+- Mehrere Bildschirme mit verschiedener Vergrößerung.
+- Der Papierkorb beim Umziehen auf eine externe Festplatte.
+
+### Fragen an Spock
+
+- Soll der Benchmark bei der Grenze je Minute von selbst warten, statt anzuhalten (G146)?

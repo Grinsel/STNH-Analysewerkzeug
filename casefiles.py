@@ -29,6 +29,8 @@ PICTURES = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif"}
 def same(a: Path, b: Path) -> bool:
     """Gleicher Inhalt? Entscheidend sind die Bytes, nicht Name oder Datum."""
     try:
+        if not (guard.near(a) and guard.near(b)):
+            return False
         return a.stat().st_size == b.stat().st_size and (os.path.samefile(a, b) or filecmp.cmp(a, b, shallow=False))
     except OSError:
         return False
@@ -85,7 +87,7 @@ class CaseFiles:
             name = by_src.get(src, "")
             if name and (d / name).is_file() and src not in map(str, again):
                 continue
-            if not p.is_file() or p.parent == d:            # die Vorlage gibt es nicht mehr, der Fall nutzt die Kopie
+            if not guard.there(p) or p.parent == d:            # die Vorlage gibt es nicht mehr, der Fall nutzt die Kopie
                 continue
             if not name:
                 name, n = p.name, 1

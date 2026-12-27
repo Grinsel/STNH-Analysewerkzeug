@@ -846,7 +846,7 @@ class ReportPage(stepkeys.StepKeys):
         for p in d.get("shots", []):
             self.add_shot(self.app.kept(p))
         self.shots_own = cs.shots_own(d, images or [])
-        self.files = [Path(p) for p in d.get("files", []) if Path(p).is_file()]
+        self.files = [Path(p) for p in d.get("files", []) if guard.there(p)]
         self.var_no_crash.set(d.get("no_crash") is True)
         self.set_kind(d.get("kind", ""))
 

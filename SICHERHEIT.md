@@ -11,6 +11,8 @@ Was das Werkzeug darf und was nicht, und wie das geprüft wird. Für jeden, der 
 - **Schlüssel für KIs** liegen nur im Anmeldespeicher von Windows, je Anbieter ein eigener Eintrag. Sie gehen nur im Kopf der Anfrage mit und stehen in keiner Datei, keinem Protokoll, keinem Fall und keiner Meldung. Ein Test sucht danach.
 - **Internet:** Ollama auf diesem PC, die Seite des Berichte-Repos, Anhänge von GitHub, das Melden dorthin und Gemini, nur auf Klick oder mit einer Einstellung. Gemeldet wird erst nach einer Vorschau.
 - **Anmeldung bei GitHub:** Der Zugang liegt nur im Anmeldespeicher von Windows und geht nur an GitHub und an dieses eine Repo. Er steht in keinem Protokoll, keinem Fall und keiner Meldung. „Abmelden“ löscht ihn. Weiterleitungen folgt das Werkzeug dabei nie.
+- **Pfade aus Fällen und Antworten** öffnet das Werkzeug nur auf diesem PC und auf Freigaben, die in den eigenen Einstellungen stehen (`guard.near`). Eine KI kann nur Dateien der Mod vorschlagen.
+- **Eingefügte Antworten** sind Inhalt. Die prüfende KI erfährt, dass sie von außen kommen.
 - **Weiterleitungen** auf andere Seiten werden überall abgelehnt.
 - **Löschen:** Fälle und Ordner kommen in den Papierkorb, nach einer Rückfrage. Endgültig verschwinden nur eigene Zwischendateien. Verknüpfungen auf andere Ordner werden nie gelöscht. An Spiel, Mod und Spielständen ändert das Werkzeug nichts, außer an der eigenen Testmod.
 - **Öffentliches:** keine Namen, Pfade oder Zugänge im Repo. Benutzernamen fallen aus Paketen heraus (`cases.private`, `cases.still_named`).
@@ -33,3 +35,4 @@ In jeder Runde ein Blick auf neue Zeilen im Wächter, etwa alle fünf Runden ein
 | Wann | Was |
 |---|---|
 | 27.12.2026, Runde 23 | gründlich: Programme, fremde Inhalte, KI, Löschen, Internet, Zip-Dateien. Behoben in 1.126.0 |
+| 27.12.2026, Runde 24 | das Neue: Schlüssel für KIs, Gemini, eingefügte Antworten, Neustart, Umzug der Stellaris-Stände. Dazu Pfade aus Falldateien. Behoben in 1.141.1 |
