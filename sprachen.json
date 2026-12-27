@@ -9942,5 +9942,61 @@
  "⚠ Die Nachricht nennt nicht alles aus dem Fall. Es fehlt: {}. Gilt sie auch dafür?": {
   "en": "⚠ The message does not name everything from the case. Missing: {}. Does it apply to that too?",
   "fi": "⚠ Viestissä ei mainita kaikkea tapauksesta. Puuttuu: {}. Koskeeko se myös sitä?"
+ },
+ "Neues Spiel nötig": {
+  "en": "New game needed",
+  "fi": "Uusi peli tarvitaan"
+ },
+ "Wahrscheinlich neues Spiel nötig": {
+  "en": "New game probably needed",
+  "fi": "Uusi peli luultavasti tarvitaan"
+ },
+ "vorgegebenes Reich": {
+  "en": "prescripted empire",
+  "fi": "valmis valtakunta"
+ },
+ "Startsystem": {
+  "en": "home system",
+  "fi": "aloitusjärjestelmä"
+ },
+ "Event beim Spielstart": {
+  "en": "event at game start",
+  "fi": "tapahtuma pelin alussa"
+ },
+ "Neues Spiel?": {
+  "en": "New game?",
+  "fi": "Uusi peli?"
+ },
+ "Das ist eine Vermutung.": {
+  "en": "This is an assumption.",
+  "fi": "Tämä on oletus."
+ },
+ "Sehe nach, welche Events beim Spielstart laufen …": {
+  "en": "Looking up which events run at game start …",
+  "fi": "Selvitetään, mitkä tapahtumat ajetaan pelin alussa …"
+ },
+ "Braucht ein neues Spiel": {
+  "en": "Needs a new game",
+  "fi": "Vaatii uuden pelin"
+ },
+ "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte": {
+  "en": "The fix does not work in a running save, for example with changes to the map",
+  "fi": "Korjaus ei vaikuta käynnissä olevassa tallennuksessa, esimerkiksi kartan muutoksissa"
+ },
+ "Die Nachricht spricht von einem neuen Spiel.": {
+  "en": "The message mentions a new game.",
+  "fi": "Viestissä puhutaan uudesta pelistä."
+ },
+ "Haken setzen": {
+  "en": "Tick the box",
+  "fi": "Merkitse ruutu"
+ },
+ "Dieser Spielstand begann mit {}. Zum Nachtesten ein neues Spiel starten.": {
+  "en": "This save started with {}. Start a new game to retest.",
+  "fi": "Tämä tallennus alkoi versiolla {}. Aloita uusi peli testataksesi uudelleen."
+ },
+ "Zum Nachtesten ein neues Spiel starten.": {
+  "en": "Start a new game to retest.",
+  "fi": "Aloita uusi peli testataksesi uudelleen."
  }
 }

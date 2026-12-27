@@ -103,7 +103,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.143.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.144.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -529,6 +529,7 @@ class App(tk.Tk):
         self._save_text, self._save_facts, self._save_states = "", [], None   # Spielstände (einer oder zwei)
         self._claude_session = ""                                            # für Rückfragen
         self._triage: dict = {}                                              # Einschätzung beim Vorsortieren (triage.py)
+        self.var_new_game = tk.BooleanVar(self, value=False)                 # Haken „Braucht ein neues Spiel“ (newgame.py)
         self._to_suggestion = ""                                             # Vorschlag, der aus diesem Fall entstanden ist
         self._retested = ""                                                  # Mod-Version des letzten Nachtests
         self._made_shown = ""
@@ -3948,7 +3949,7 @@ class App(tk.Tk):
              "report_de": self.txt_bug_de.get("1.0", "end").strip(),
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
-             "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto, "suggestion": self._to_suggestion, "triage": self._triage,
+             "log_ids": self._log_ids, "retested": self._retested, "new_game": self.var_new_game.get(), "auto": self._auto, "suggestion": self._to_suggestion, "triage": self._triage,
              **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok), ("dialog", self._dialog), ("answers", self._answers), ("report", self._report), ("sent", self._sent)) if v},
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
@@ -4028,6 +4029,7 @@ class App(tk.Tk):
         self.var_terms.set(d.get("terms", ""))
         self.var_task.set(d.get("task", ""))
         self.var_complex.set(bool(d.get("complex")))
+        self.var_new_game.set(bool(d.get("new_game")))
         self._complex_changed()
         self.clear_images()
         shown = self.kept(d.get("image", ""))
@@ -4192,6 +4194,7 @@ class App(tk.Tk):
         self.var_terms.set("")
         self.var_task.set("")
         self.var_complex.set(False)
+        self.var_new_game.set(False)
         self._complex_changed()
         self.clear_images()
         self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict, self._result = [], "", "", "", ""

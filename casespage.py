@@ -17,6 +17,7 @@ import glance
 import locate
 import look
 import modnews
+import newgame
 import report as rp
 import merge
 import pullcase
@@ -133,7 +134,7 @@ class CasesPage:
         self.tree.bind("<Button-1>", self._sign_clicked)
         CellTip(self.tree, "status", lambda i: cs.in_forum(self.shown[i].status) if i in self.shown else "")
         self.dots = glance.Dots(self.tree, "result", int(10 * app.scale), lambda i: glance.COLOURS[self.shown[i].level][int(app.dark)] if i in self.shown and self.shown[i].level else "")
-        self.pills = look.Pills(app, self.tree, "status", lambda i: (self.shown[i].status, tr(self.shown[i].status)) if i in self.shown else ("", ""))
+        self.pills = look.Pills(app, self.tree, "status", lambda i: (self.shown[i].status, self._status(self.shown[i])) if i in self.shown else ("", ""))
         self.var_hint = tk.StringVar()
         app._wrapped(ttk.Label(page, textvariable=self.var_hint)).pack(fill="x", pady=(4, 0))
         self.relabel(0)
@@ -210,7 +211,7 @@ class CasesPage:
         for c in rows:
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
-            self.tree.insert("", "end", iid=c.id, values=(tr(c.status) if c.status else "–", tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", self._about(c), ", ".join(c.tags), c.day,
+            self.tree.insert("", "end", iid=c.id, values=(self._status(c), tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", self._about(c), ", ".join(c.tags), c.day,
                                                           "✓" if c.link else "", (tr(ARCHIVE) if c.archived else "") + (f" → {c.into}" if c.into else ""),
                                                           self._hint_text(c), f"#{r['no']}" if (r := app.repo.of(c)) else "", tr(self._who(c)) if self._who(c) == ME else self._who(c), c.forum))
         self.tree.selection_set([i for i in chosen if i in self.shown])
@@ -420,6 +421,11 @@ class CasesPage:
             self.btn_talk.configure(text=devtalk.button(one.talks if one else 0), state="normal" if one and not one.kind else "disabled")
         self.bar.show(bool(n))
 
+    @staticmethod
+    def _status(c: cs.Case) -> str:
+        """Mit Zeichen davor, wenn die Korrektur erst in einem neuen Spiel wirkt."""
+        return (newgame.SIGN + " " if c.new_game else "") + (tr(c.status) if c.status else "–")
+
     def _show_hint(self):
         sel = [i for i in self.tree.selection() if i in self.hints]
         h = self.hints[sel[0]] if len(sel) == 1 else None
@@ -427,6 +433,9 @@ class CasesPage:
             b.configure(state="normal" if h else "disabled")
         self.var_hint.set("" if h is None else "Die Entwickler bitten um einen Nachtest (Pending Beta Testing). Mit „Behoben“ oder „Noch da“ antworten, der Status ändert sich mit." if not h.direct + h.files else f"Geändert seit {h.since}: " + ", ".join((h.direct + h.files)[:8])
                           + (f" (+{len(h.direct + h.files) - 8})" if len(h.direct + h.files) > 8 else ""))
+        c = self.shown.get(self.tree.selection()[0]) if len(self.tree.selection()) == 1 else None
+        if c and c.status in retest.OPEN and (more := newgame.advice(c.new_game, c.begun, rp.mod_hash(self.app.version))):
+            self.var_hint.set(" ".join(x for x in (tr(self.var_hint.get()), tr(more)) if x))
 
     def answer(self, fixed: bool):
         """Antworttext in die Zwischenablage. Der Tester hat entschieden, das Werkzeug merkt sich die nachgetestete Version."""

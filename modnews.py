@@ -12,23 +12,29 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+import newgame
 import versions as vs
 
-FOLDERS = ("common", "events", "interface", "localisation/english", "localisation/german", "localisation/replace")
+FOLDERS = ("common", "events", "interface", "localisation/english", "localisation/german", "localisation/replace", "map", "prescripted_countries")
 TEXT_EXT = (".txt", ".gui", ".gfx", ".yml", ".asset")
 
 
 @dataclass
 class Change:
-    kind: str        # Event, Skript, Text EN, Text DE, Datei
+    kind: str        # Event, Skript, Text EN, Text DE, Karte, Datei
     name: str
     file: str
     state: str       # neu, geändert, entfernt
     old: str = ""
     new: str = ""
     hint: str = ""   # Bezug zu Fall oder Testmod
+    text: str = ""   # Zusammenfassung statt Unterschied, bei Karten
+    need: str = ""   # „Neues Spiel nötig“, siehe newgame.py
+    why: str = ""
 
     def diff(self) -> str:
+        if self.text:
+            return self.text
         if self.kind.startswith("Text"):
             return "\n".join(x for x in (f"- {self.old}" if self.old else "", f"+ {self.new}" if self.new else "") if x)
         return "\n".join(list(difflib.unified_diff(self.old.splitlines(), self.new.splitlines(), "alt", "neu",
@@ -143,8 +149,8 @@ def _norm(block: str) -> str:
     return re.sub(r"\s+", " ", "\n".join(l.split("#", 1)[0] for l in block.splitlines())).strip()
 
 
-def compare(repo: Repo, a: str, b: str, progress=None) -> tuple[list[Change], list[str]]:
-    """Änderungen von Version a (alt) nach b (neu); dazu die Liste aller geänderten Dateien."""
+def compare(repo: Repo, a: str, b: str, progress=None, start=lambda: set()) -> tuple[list[Change], list[str]]:
+    """Änderungen von Version a (alt) nach b (neu); dazu die Liste aller geänderten Dateien. start() -> Events, die nur beim Spielstart laufen."""
     out: list[Change] = []
     files = repo.changed_files(a, b)
     for n, (path, sa, sb) in enumerate(files, 1):
@@ -155,6 +161,10 @@ def compare(repo: Repo, a: str, b: str, progress=None) -> tuple[list[Change], li
             out.append(Change("Datei", path.rsplit("/", 1)[-1], path, state))
             continue
         ta, tb = repo.text(sa), repo.text(sb)
+        if path.startswith("map/setup_scenarios/"):          # ein einziger Block mit über tausend Systemen
+            short, text = newgame.scenario(ta, tb)
+            out.append(Change("Karte" if short else "Datei", path.rsplit("/", 1)[-1], path, state if short or state != "geändert" else "nur Kommentare/Leerzeichen", text=f"{short}\n\n{text}" if short else ""))
+            continue
         if path.endswith(".yml"):
             kind = "Text DE" if "/german/" in path else "Text EN" if "/english/" in path else "Text"
             da = {m.group(1): m.group(2) for m in map(LOC.match, ta.splitlines()) if m}
@@ -172,6 +182,10 @@ def compare(repo: Repo, a: str, b: str, progress=None) -> tuple[list[Change], li
             out.append(Change(kind, k, path, "neu" if k not in da else "entfernt" if k not in db else "geändert", x, y))
         if len(out) == before:
             out.append(Change("Datei", path.rsplit("/", 1)[-1], path, "nur Kommentare/Leerzeichen"))
+    begins = start() if any(c.kind == "Event" for c in out) else set()
+    for c in out:
+        if c.state != "nur Kommentare/Leerzeichen":
+            c.need, c.why = newgame.need(c.file, re.sub(r" \(\d+\)$", "", c.name), c.old, c.new, start=begins)
     return out, [f[0] for f in files]
 
 
@@ -195,6 +209,9 @@ def report(changes: list[Change], old: str, new: str, limit: int = 40) -> str:
     out.append("Betrifft deine Fälle oder die Testmod:" if hits else
                "Keine Änderung betrifft direkt deine gespeicherten Fälle oder die Testmod.")
     out += [f"  {c.state}: {c.name} ({c.file}) – {c.hint}" for c in hits[:limit]]
+    for level in (newgame.SURE, newgame.MAYBE):
+        if got := [c for c in changes if c.need == level]:
+            out += ["", f"{level}:"] + [f"  {c.state}: {c.name} ({c.file}) – {c.why}" for c in got[:limit]] + ([f"  … (+{len(got) - limit})"] if len(got) > limit else [])
     groups: dict[str, list[Change]] = {}
     for c in changes:
         groups.setdefault(c.file, []).append(c)

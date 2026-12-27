@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.143.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.144.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -418,6 +418,10 @@ Sicherungen aus `logs\backup`.
 ### 4.3 Mod-Versionen (Reiter 🔄, nur Beta)
 
 **▶ Was ist neu?** vergleicht zwei Beta-Versionen aus dem Git-Verlauf (nur lesen, Fork muss nicht offen sein).
+
+**Neues Spiel?** Manche Änderung wirkt nicht in einem laufenden Spielstand. Bei Karten steht „Neues Spiel nötig“, bei vorgegebenen Reichen, Startsystemen, Ursprüngen und Events, die nur beim Spielstart laufen, „Wahrscheinlich neues Spiel nötig“. Das zweite ist eine Vermutung. Steht nichts da, weiß das Werkzeug es nicht.
+Am Fall gibt es dafür den Haken **Braucht ein neues Spiel** (Bugreport und „💬 Entwickler …“). In „Meldungen“ steht dann 🆕 vor dem Status.
+
 - **🪐 Stellaris-Fassungen vergleichen …** (Reiter Mod-Versionen) zeigt, was ein Update des Grundspiels für die Mod heißt:
   - **📦 Stand sichern** vor dem Update drücken, danach ist der alte Stand weg. Das Werkzeug erinnert mit einer Zeile daran. Gesichert werden nur Textdateien, gepackt rund 15 MB. Der Spielordner wird nur gelesen, die Datei bleibt auf deinem PC. Wo die Stände liegen, steht im selben Fenster, **Ordner ändern …** zieht sie auf Wunsch um.
   - Danach zwei Fassungen wählen und **▶ Vergleichen**. Oben steht, was die Mod überschreibt und sich geändert hat, dann Weggefallenes, das die Mod noch benutzt. Der Rest ist zugeklappt.

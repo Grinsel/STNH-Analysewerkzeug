@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -292,3 +292,14 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Nur ein Teil beantwortet:** Der Hinweis steht über „Status übernehmen“. Nennt die Nachricht gar keinen Schlüssel („Fixed.“), kommt er nicht, dann gilt sie wohl dem ganzen Fall.
 
 **Für den Fall `2026-12-25_205909`:** öffnen, Rechtsklick in „KI-Analyse“, verschieben, im Verlauf den Status prüfen.
+
+### G154 „Neues Spiel nötig“ (1.144.0)
+
+- **Zuerst der Fehler:** `map` und `prescripted_countries` stehen jetzt in `modnews.FOLDERS`. „Bitte nachtesten?“ benutzt dieselbe Liste und sieht sie damit auch.
+- **Karten** werden nach Systemen verglichen: neu, entfernt, verschoben, sonst geändert, dazu andere Angaben. Geprüft an allen Karten der installierten Mod, alle Systeme werden erkannt (bis zu 3.757 je Karte).
+- **Schild und Spalte „Neues Spiel?“** mit Grund, die Spalte lässt sich filtern. „Wahrscheinlich“ trägt den Zusatz, dass es eine Vermutung ist. Steht nichts da, heißt das nur, dass das Werkzeug es nicht weiß.
+- **Events beim Spielstart:** alles, was von `on_game_start…` erreichbar ist und von nirgendwo sonst gerufen wird. In der installierten Mod sind das 118. Gelesen wird die installierte Mod, nicht der alte Stand im Verlauf. Das kostet beim Vergleich etwa zwei Sekunden, nur wenn sich Events geändert haben.
+- **Haken „Braucht ein neues Spiel“** im Bugreport und in „💬 Entwickler …“, dort mit Vorschlag, wenn die Nachricht davon spricht. In „Meldungen“ steht dafür 🆕 vor dem Status, keine eigene Spalte.
+- **Beim Nachtesten und im Testplan** kommt der Satz mit der Version, mit der der Spielstand begann. Ist sie unbekannt, steht nur „Zum Nachtesten ein neues Spiel starten.“
+
+**Nicht geprüft:** deine genannten Vergleiche (7e555e79 und f97c0bb9). Auf Grinsels PC hat die Mod keinen Git-Verlauf. Der Vergleich ist mit einem kleinen nachgebauten Verlauf getestet.

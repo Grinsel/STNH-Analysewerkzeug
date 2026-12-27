@@ -21,6 +21,7 @@ from tkinter import filedialog, messagebox, ttk
 import caseflow
 import cases as cs
 import flow
+import newgame
 import online
 import report as rp
 import touch
@@ -444,6 +445,9 @@ class Window(tk.Toplevel):
             if p and p[k]:
                 self.txt.insert("end", ("\n" if self.txt.get("1.0", "end-1c") else "") + tr(head) + "\n", "right")
                 self.txt.insert("end", p[k])
+        c = self.app.known.read(f) if p and (f := self.case_file(p)) else None
+        if c and (more := newgame.advice(c.new_game, c.begun, rp.mod_hash(self.app.version))):
+            self.txt.insert("end", ("\n\n" if self.txt.get("1.0", "end-1c") else "") + "⚠ " + tr(more), "right")
         self.txt.configure(state="disabled")
         self._filling = True
         self.note.configure(state="normal")

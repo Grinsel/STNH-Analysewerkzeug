@@ -18,6 +18,7 @@ import bugsearch
 import caseflow
 import cases as cs
 import flow
+import newgame
 import places
 import report as rp
 import tags
@@ -311,6 +312,8 @@ class Window(tk.Toplevel):
         self.cmb_status.pack(side="left", padx=6)
         self.cmb_status.bind("<<ComboboxSelected>>", lambda e: self.set_status(cs.STATUS[self.cmb_status.current()]))
         ttk.Label(row, text="derselbe Status wie im Bugreport", style="Muted.TLabel").pack(side="left")
+        self.var_new = tk.BooleanVar(self, False)
+        tip(ttk.Checkbutton(row, text="Braucht ein neues Spiel", variable=self.var_new, command=lambda: self.set_new_game(self.var_new.get())), "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte").pack(side="left", padx=(12, 0))
 
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
@@ -369,6 +372,10 @@ class Window(tk.Toplevel):
         self.line = line
         self.lbl_next = app._wrapped(ttk.Label(r))
         self.lbl_next.pack(fill="x", pady=(6, 0))
+        self.fresh = ttk.Frame(r)                            # kommt und geht
+        self.fresh.loose = True
+        ttk.Button(self.fresh, text="Haken setzen", command=lambda: self.set_new_game(True)).pack(side="right")
+        ttk.Label(self.fresh, text="Die Nachricht spricht von einem neuen Spiel.").pack(side="left")
         self.lbl_part = app._wrapped(ttk.Label(r, foreground=app.pal["warn"]))      # kommt und geht
         box("explain", "Erklärung für dich", 6)
         box("answer", "Antwort auf Englisch, für Discord", 6)
@@ -544,6 +551,11 @@ class Window(tk.Toplevel):
         elif not want:
             self.hint.pack_forget()
         self.lbl_next.configure(text=NEXT[self.typed()["art"]] if self.typed()["q"] else "")
+        self.var_new.set(self.new_game)
+        if newgame.said(self.typed()["q"]) and not self.new_game:
+            self.fresh.pack(fill="x", pady=(6, 0), after=self.lbl_next)
+        else:
+            self.fresh.pack_forget()
         left = missing(self.typed()["q"], self.names()) if want else []
         self.lbl_part.configure(text=f"⚠ Die Nachricht nennt nicht alles aus dem Fall. Es fehlt: {', '.join(left[:4])}{' …' if len(left) > 4 else ''}. Gilt sie auch dafür?" if left else "", foreground=self.app.pal["warn"])
         if left and not self.lbl_part.winfo_manager():
@@ -566,6 +578,25 @@ class Window(tk.Toplevel):
         app.cases_page.fill()
         self.show_status()
         self.lbl.configure(text=f"Status geändert: {cs.with_forum(status)}")
+
+    @property
+    def new_game(self) -> bool:
+        c = self._case()
+        return self.app.var_new_game.get() if self.app.case_id(create=False) == self.case else bool(c and c.new_game)
+
+    def set_new_game(self, on: bool):
+        app = self.app
+        self.keep()
+        with caseflow.at(app, self.case) as place:
+            if place.gone:
+                self.lbl.configure(text="Den Fall gibt es nicht mehr.")
+                return
+            app.var_new_game.set(on)
+        if not place.other:
+            app.save_case()
+        app.refresh_cases()
+        app.cases_page.fill()
+        self.show_status()
 
     def post(self):
         if self.link:

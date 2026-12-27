@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.144.0",
+  "datum": "27.12.2026",
+  "de": [
+   "„Was ist neu?“ sieht jetzt auch Karten und vorgegebene Reiche. Bei Karten steht kurz da, welche Systeme neu, entfernt oder verschoben sind",
+   "Neue Spalte „Neues Spiel?“: Was wirkt erst in einem neuen Spiel? Bei Karten sicher, sonst als Vermutung gekennzeichnet",
+   "Neuer Haken am Fall „Braucht ein neues Spiel“, auch im Verlauf mit Entwicklern. Beim Nachtesten und im Testplan steht dann, dass ein neues Spiel nötig ist"
+  ],
+  "en": [
+   "“What’s new?” now also sees maps and prescripted empires. For maps it says briefly which systems are new, removed or moved",
+   "New column “New game?”: what only takes effect in a new game? Certain for maps, otherwise marked as an assumption",
+   "New tick on the case “Needs a new game”, also in the history with developers. When retesting and in the test plan it then says that a new game is needed"
+  ],
+  "fi": [
+   "Versiovertailu näkee nyt myös kartat ja valmiit valtakunnat. Kartoista kerrotaan lyhyesti, mitkä järjestelmät ovat uusia, poistettuja tai siirrettyjä",
+   "Uusi sarake ”Uusi peli?”: mikä vaikuttaa vasta uudessa pelissä? Kartoissa varmaa, muuten merkitty oletukseksi",
+   "Tapauksessa uusi merkintä ”Vaatii uuden pelin”, myös keskustelussa kehittäjien kanssa. Uudelleentestauksessa ja testisuunnitelmassa kerrotaan silloin, että uusi peli tarvitaan"
+  ]
+ },
+ {
   "version": "1.143.0",
   "datum": "27.12.2026",
   "de": [

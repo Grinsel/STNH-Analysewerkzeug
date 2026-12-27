@@ -27,6 +27,7 @@ import hardware
 import kinds
 import locate
 import modnews
+import newgame
 import places
 import logs
 import osinfo
@@ -303,6 +304,13 @@ class ReportPage(stepkeys.StepKeys):
         for ev in ("<Return>", "<FocusOut>"):
             ent.bind(ev, lambda e: self.link_entered())
         tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen").pack(side="left")
+        fresh = ttk.Frame(right)
+        fresh.pack(fill="x", pady=(0, 4))
+        tip(ttk.Checkbutton(fresh, text="Braucht ein neues Spiel", variable=app.var_new_game), "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte").pack(side="left")
+        self.lbl_new_game = app._wrapped(ttk.Label(fresh, style="Muted.TLabel"))
+        self.lbl_new_game.pack(side="left", fill="x", expand=True, padx=8)
+        for v in (app.var_new_game, self.vars["save_start_version"]):
+            v.trace_add("write", lambda *_: self.show_new_game())
         self.status, self._saved_link = cs.STATUS[0], ""
         self.show_status()
         self.txt_prev = app._textbox(right, height=16)
@@ -1147,6 +1155,9 @@ class ReportPage(stepkeys.StepKeys):
         self.status, self._saved_link = status if status in cs.STATUS else "", link
         self.var_link.set(link)
         self.show_status()
+
+    def show_new_game(self):
+        self.lbl_new_game.configure(text=newgame.advice(self.app.var_new_game.get(), self.vars["save_start_version"].get().strip(), rp.mod_hash(self.app.version)))
 
     def set_status(self, status: str):
         self.status = status
@@ -2002,8 +2013,9 @@ class NewsPage:
         self.var_sum = tk.StringVar(value="Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht "
                                           "offen sein. Es zählen Versionen, die Fork schon geholt hat.")
         app._wrapped(ttk.Label(page, textvariable=self.var_sum, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
-        row = ttk.Frame(page)
+        row = self._row_game = ttk.Frame(page)
         row.pack(fill="x", pady=(0, 6))
+        self.lbl_need = app._wrapped(ttk.Label(page))        # kommt und geht
         tip(ttk.Button(row, text="🪐 Stellaris-Fassungen vergleichen …", command=lambda: vanilla.show(app)), "Was hat sich im Grundspiel geändert, und betrifft es die Mod?").pack(side="left")
         self.lbl_game = app._wrapped(ttk.Label(row))
         self.lbl_game.pack(side="left", fill="x", expand=True, padx=8)
@@ -2014,8 +2026,8 @@ class NewsPage:
         pan.add(left, weight=3)
         pan.add(right, weight=2)
         self.tree = app._tree(left, [("kind", "Art", 70, False), ("name", "Name", 280, True),
-                                     ("state", "Änderung", 110, False), ("file", "Datei", 280, True),
-                                     ("hint", "Betrifft", 260, True)], name="versions", picks=("kind", "state", "hint"), count=True)
+                                     ("state", "Änderung", 110, False), ("need", "Neues Spiel?", 170, False), ("file", "Datei", 280, True),
+                                     ("hint", "Betrifft", 260, True)], name="versions", picks=("kind", "state", "need", "hint"), count=True)
         self.tree.table.total = lambda: len(self.changes)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         ttk.Label(right, text="Unterschied (- alt, + neu)", style="Head.TLabel").pack(anchor="w")
@@ -2036,7 +2048,21 @@ class NewsPage:
             c.configure(values=[])
             c.set("")
         self.app._set_text(self.txt, "")
+        self.show_need()
         self.fill()
+
+    def show_need(self):
+        """Schild über der Tabelle: Was davon wirkt erst in einem neuen Spiel?"""
+        n = {level: [c for c in self.changes if c.need == level] for level in (newgame.SURE, newgame.MAYBE)}
+        why = lambda got: ", ".join(dict.fromkeys(tr(c.why) for c in got))
+        lines = [f"⚠ {tr(level)}: {len(got)} ({why(got)})" for level, got in n.items() if got]
+        if n[newgame.MAYBE]:
+            lines[-1] += ". " + tr("Das ist eine Vermutung.")
+        self.lbl_need.configure(text="\n".join(lines), foreground=self.app.pal["warn"])
+        if lines:
+            self.lbl_need.pack(fill="x", pady=(0, 6), after=self._row_game)
+        else:
+            self.lbl_need.pack_forget()
 
     def refresh(self):
         """Versionsliste laden; Vorgabe: zuletzt installierte Version -> aktuelle."""
@@ -2099,10 +2125,14 @@ class NewsPage:
         cases = self._cases()
         app._set_busy(True, "Vergleiche Versionen …")
 
+        def begins() -> set[str]:
+            app.q.put(("info", "Sehe nach, welche Events beim Spielstart laufen …"))
+            return newgame.read_start_events(mod, modnews.definitions)
+
         def work():
             try:
                 ch, files = modnews.compare(modnews.Repo(mod / ".git"), old[0], new[0],
-                                            lambda m: app.q.put(("info", m)))
+                                            lambda m: app.q.put(("info", m)), begins)
                 modnews.mark(ch, files, cases, testfiles, testkeys)
                 app.q.put(("callback", lambda: self._done(ch, files, old[1], new[1])))
             except Exception as exc:  # noqa: BLE001
@@ -2118,6 +2148,7 @@ class NewsPage:
         self.var_sum.set(f"{old} → {new}: {len(files)} Dateien, " + ", ".join(f"{v} {k}" for k, v in n.items()) +
                          (f". {hits} Änderungen betreffen deine Fälle oder die Testmod (stehen oben)." if hits else
                           ". Keine Änderung betrifft direkt deine Fälle oder die Testmod."))
+        self.show_need()
         self.fill()
         self.app._set_text(self.txt, text)
         out = self.app.journal.base / "versionen"
@@ -2129,11 +2160,11 @@ class NewsPage:
         term = self.var_search.get().strip().lower()
         self.shown = [c for c in self.changes if (c.hint or not self.var_hits.get()) and
                       (not term or term in c.name.lower() or term in c.file.lower())]
-        self.shown.sort(key=lambda c: (not c.hint, c.kind, c.file))
+        self.shown.sort(key=lambda c: (not c.hint, not c.need, c.kind, c.file))
         self.tree.delete(*self.tree.get_children())
         for i, c in enumerate(self.shown[:5000]):
             self.tree.insert("", "end", iid=str(i), tags=("FEHLT_BEIDE",) if c.hint else (),
-                             values=(tr(c.kind), c.name, tr(c.state), c.file, tr(c.hint)))
+                             values=(tr(c.kind), c.name, tr(c.state), f"{tr(c.need)} ({tr(c.why)})" if c.need else "", c.file, tr(c.hint)))
 
     def show(self):
         sel = self.tree.selection()
