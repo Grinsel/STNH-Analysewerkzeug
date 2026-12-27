@@ -60,7 +60,7 @@ class Window(tk.Toplevel):
         self.title("Benchmarks")
         s = app.scale
         places.remember(app, self, "bench", (int(1320 * s), int(860 * s)))
-        self.minsize(int(900 * s), int(600 * s))
+        self.minsize(int(900 * s), int(660 * s))
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
         app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Prüft deine lokalen KIs mit Fällen, deren Lösung feststeht, auf Wunsch auch eine eingerichtete KI im Internet. Bewertet wird ohne KI, Claude wird nie gefragt. "
@@ -83,7 +83,7 @@ class Window(tk.Toplevel):
         self.var_about, self.var_state = tk.StringVar(self), tk.StringVar(self)
         app._wrapped(ttk.Label(f, textvariable=self.var_about, style="Muted.TLabel")).pack(fill="x", pady=(2, 4))
         self.models = app._tree(f, self.MODELS, name="bench-models")
-        self.models.configure(height=4, selectmode="browse")
+        self.models.configure(height=3, selectmode="browse")
         self.models.master.pack_configure(expand=False, fill="x")
         self.models.bind("<ButtonRelease-1>", self._toggle)
         self.models.bind("<space>", self._toggle)
@@ -147,6 +147,7 @@ class Window(tk.Toplevel):
             t.master.grid(row=0, column=n, sticky="nsew", padx=(0, 6) if n == 0 else 0)
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
         flow.stack(low, int(60 * s))
+        low.rowconfigure(texts.grid_info()["row"], minsize=int(95 * s))      # Überschrift und wenigstens zwei Zeilen Text
         self.pan.bind("<Configure>", lambda e: self.after_idle(self.room))
         self.protocol("WM_DELETE_WINDOW", self.close)
         app.apply_theme()
