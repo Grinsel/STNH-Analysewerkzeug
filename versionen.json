@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.153.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Sicherheit: Alles Neue dieser Runde geprüft. Die Testmod schreibt jetzt auch dann nie in die Mod, wenn ihr Ordner nur eine Verknüpfung ist",
+   "Sehr lange oder kaputte Antworten einer KI halten das Werkzeug nicht mehr auf"
+  ],
+  "en": [
+   "Security: everything new in this round was checked. The test mod now never writes into the mod, even if its folder is only a link",
+   "Very long or broken answers from an AI no longer hold up the tool"
+  ],
+  "fi": [
+   "Turvallisuus: kaikki tämän kierroksen uusi tarkistettiin. Testimod ei nyt koskaan kirjoita modiin, vaikka sen kansio olisi vain linkki",
+   "Hyvin pitkät tai rikkinäiset tekoälyn vastaukset eivät enää jumita työkalua"
+  ]
+ },
+ {
   "version": "1.153.0",
   "datum": "27.12.2026",
   "de": [

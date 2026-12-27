@@ -20,7 +20,7 @@ import typos
 MARK = "ÄNDERUNGSVORSCHLAG"                      # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
 AROUND, MOST = 60, 320                           # Zeilen um die Stelle, wenn kein Block passt, und höchstens
 CHANGES = 8                                      # mehr Vorschläge auf einmal liest niemand
-BLOCK = re.compile(r"^[ \t]*DATEI:[ \t]*`?([^`\n]+?)`?[ \t]*\n+[ \t]*BISHER:[ \t]*\n+```\w*\n(.*?)\n?```[ \t]*\n+[ \t]*NEU:[ \t]*\n+```\w*\n(.*?)\n?```", re.S | re.M | re.I)
+FILE = re.compile(r"\s{0,20}\*{0,2}DATEI:\*{0,2}\s{0,20}`?([^`\n]{1,300}?)`?\s{0,20}", re.I)
 WORD = re.compile(r"(?<![\w.@$\"])[A-Za-z]\w*_\w+(?:\.\d+)?(?![\w.])")
 
 
@@ -87,12 +87,39 @@ neue Zeilen
 
 
 def parse(answer: str) -> list[Change]:
-    out = []
-    for m in BLOCK.finditer(answer.replace("\r\n", "\n")):
-        c = Change(m[1].strip().replace("\\", "/"), m[2], m[3])
-        if c.old.strip() and c.old != c.new and not any((x.file, x.old, x.new) == (c.file, c.old, c.new) for x in out):
+    """Zeile für Zeile und nicht mit einem großen Muster: Eine endlose oder kaputte Antwort hielte das Werkzeug sonst auf."""
+    out: list[Change] = []
+    lines, n = answer.replace("\r\n", "\n").split("\n"), 0
+
+    def head(word: str) -> bool:
+        """Steht als Nächstes „BISHER:“ und darunter der Anfang eines Kastens?"""
+        nonlocal n
+        while n < len(lines) and not lines[n].strip():
+            n += 1
+        if n >= len(lines) or lines[n].strip().strip("*").rstrip(":").strip("*").upper() != word:
+            return False
+        n += 1
+        while n < len(lines) and not lines[n].strip():
+            n += 1
+        return n < len(lines) and lines[n].lstrip().startswith("```")
+
+    def box() -> str | None:
+        """Inhalt des Kastens, None, wenn er nicht endet."""
+        nonlocal n
+        start = n = n + 1
+        while n < len(lines) and lines[n].strip() != "```":
+            n += 1
+        n += 1
+        return "\n".join(lines[start:n - 1]) if n <= len(lines) else None
+    while n < len(lines) and len(out) < CHANGES:
+        m = FILE.fullmatch(lines[n]) if len(lines[n]) < 400 else None
+        n += 1
+        if not m or not head("BISHER") or (old := box()) is None or not head("NEU") or (new := box()) is None:
+            continue
+        c = Change(m[1].strip().replace("\\", "/"), old, new)
+        if old.strip() and old != new and not any((x.file, x.old, x.new) == (c.file, old, new) for x in out):
             out.append(c)
-    return out[:CHANGES]
+    return out
 
 
 def places(lines: list[str], old: str) -> list[int]:

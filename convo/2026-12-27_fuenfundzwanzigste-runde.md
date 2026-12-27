@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160) 1.148.1 (G168) 1.149.0 (G161) 1.150.0 (G162) 1.151.0 (G163) 1.152.0 (G164) 1.153.0 (G169)
+Status: offen (wartet auf Spock: Pull Requests 178 bis 197 ansehen und übernehmen, unten steht die Testliste)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160) 1.148.1 (G168) 1.149.0 (G161) 1.150.0 (G162) 1.151.0 (G163) 1.152.0 (G164) 1.153.0 (G169) 1.153.1 (G165)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -477,3 +477,39 @@ Gerechnet an 1.083 Eigenschaften der Mod:
 - `FEHLER_IM_WERKZEUG.md` ist für jede KI geschrieben.
 
 **„Issues“ sind in diesem Repo eingeschaltet,** das ist nachgesehen. Die Vorlage gilt erst, wenn sie auf `master` liegt.
+
+### G165 Sicherheit, Blick auf diese Runde (1.153.1)
+
+- **Fremdes Programm:** In der Befehlszeile stehen nur das gewählte Programm, eine Zeilennummer und der volle Pfad einer Textdatei der Testmod, als Liste. Leerzeichen, Anführungszeichen und Namen mit `-` am Anfang sind getestet.
+- **Schreiben:** Editor und Vorschläge kommen nicht aus der Testmod hinaus. **Gefunden und behoben:** Bei den älteren Schreibwegen der Testmod fehlte dieselbe Prüfung. Jetzt gehen alle durch `TestMod.own`.
+- **Text der KI und der Entwickler** bleibt Inhalt. **Gefunden und behoben:** Zwei neue Auswertungen dieser Runde wurden bei eigens gebauten Texten sehr langsam. Alle neuen sind jetzt gemessen, dazu gibt es einen Test.
+- **Paralleles Arbeiten:** Läuft MIDAS, startet keine zweite Anfrage und wird keine Zustimmung geholt. Fall und Ordner einer Anfrage stehen beim Start fest.
+- **Berichte über das Werkzeug:** siehe G169.
+- Wächter, Tabelle und der Satz zu den gestarteten Programmen in `SICHERHEIT.md` sind nachgetragen.
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **MIDAS nebenher (G152):** Großprüfung mit der lokalen KI starten, dann drei Fälle öffnen, etwas ändern, speichern. Oben muss „MIDAS: … von …“ weiterzählen.
+2. **Fall `2026-12-25_205909` (G153):** Rechtsklick in „KI-Analyse“, in den Verlauf verschieben.
+3. **Testmod mit dem eingebauten Editor (G157, G159):** Kopie anlegen, ändern, speichern, im Spiel testen. Danach in Fork nachsehen, dass die Beta unverändert ist.
+4. **Unbestätigter Fund (G166):** aus MIDAS einen Verdacht zum Entwurf machen und versuchen, ihn zu kopieren. Und die 21 Urteile zu den Staatselementen mit „✎ Urteil eintragen“ nachtragen.
+5. **„Was ist neu?“ (G154):** 7e555e79 gegen f97c0bb9. Die Karte 23 muss mit „Neues Spiel nötig“ dastehen.
+6. **Problem melden (G169):** Bericht mit allen Haken ansehen. Steht irgendwo noch etwas Privates?
+7. **Rollbalken (G150)** in „Mod-Versionen“ und „Meldungen“ auf dem 4K-Bildschirm, **Git von Fork (G151)** unter „Einrichtung prüfen“.
+8. **Neue Bereiche in MIDAS (G161 bis G164):** je einmal „Prüfen, ohne KI“, ein paar Funde im Spiel nachsehen.
+9. **Änderung vorschlagen lassen (G160)** mit Claude oder der lokalen KI.
+10. **Gemini (G156, G167):** Benchmark bis zur Grenze je Minute laufen lassen.
+11. **Schritt 6 (G168)** in der Fehlersuche bei einem gemeldeten Fall, **Übersicht der KIs (G155)** in den Einstellungen, **Notepad++ oder VS Code (G158)** als Editor.
+
+### Nicht geprüft
+
+- Keine echte Anfrage an eine KI, weder lokal noch an Claude oder Gemini. Alles lief mit nachgestellten Antworten.
+- Das Aussehen hat niemand auf einem echten Bildschirm angesehen, auch nicht den Rollbalken auf 4K.
+- Notepad++ und VS Code wurden nicht wirklich gestartet, nur der Aufruf ist geprüft.
+- Keiner der MIDAS-Funde ist im Spiel nachgesehen.
+- Deine beiden genannten Mod-Versionen, denn auf Grinsels PC hat die Mod keinen Git-Verlauf.
+
+### Fragen
+
+- **An Grinsel, zu G164:** Was genau waren „Leader-Perks“? Gebaut ist die Annahme von Claude, die Auswahl beim Stufenaufstieg.
+- **An Spock:** Soll der eingebaute Editor die Vorgabe bleiben? Wer nichts eingestellt hat, bekommt ihn jetzt statt des Standards von Windows.

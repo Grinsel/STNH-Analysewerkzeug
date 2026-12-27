@@ -11078,5 +11078,9 @@
  "Das Werkzeug musste beendet werden: {}\n\nEin Bericht zum Weitergeben liegt hier, ohne deinen Namen:\n{}": {
   "en": "The tool had to be closed: {}\n\nA report to pass on is here, without your name:\n{}",
   "fi": "Työkalu oli suljettava: {}\n\nEteenpäin annettava raportti on täällä, ilman nimeäsi:\n{}"
+ },
+ "Der Ordner der Testmod zeigt auf die Mod selbst:\n{}\n\nJede Korrektur würde dort in die Mod schreiben. Bitte die Verknüpfung entfernen.": {
+  "en": "The folder of the test mod points to the mod itself:\n{}\n\nEvery correction would write into the mod there. Please remove the link.",
+  "fi": "Testimodin kansio osoittaa itse modiin:\n{}\n\nJokainen korjaus kirjoittaisi siellä modiin. Poista linkki."
  }
 }

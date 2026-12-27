@@ -27,7 +27,7 @@ MOST = 60000                                     # Zeichen, mehr nimmt GitHub in
 
 SECRET = re.compile(r"\bAIza[\w\-]{20,}|\bgh[pousr]_\w{16,}|\bgithub_pat_\w{16,}|\bsk-[\w\-]{16,}|\bya29\.[\w\-.]{16,}|(?i:\bbearer\s+)[\w\-.=]{12,}")
 ROOT = re.compile(r"(?:\\\\\\\\|\\\\|(?<![:\w])//(?=[\w.\-]+[\\/])|\b[A-Za-z]:[\\/]+|(?<![\w/.<])/(?:home|Users|root|mnt|media|opt|usr|var|tmp|srv|run|private|Volumes)/)[^\n\"'<>|*?„“]*[\\/]")
-MAIL = re.compile(r"\b[\w.+\-]+@[\w\-]+(?:\.[\w\-]+)+\b")
+MAIL = re.compile(r"(?<![\w.+\-])[\w.+\-]{1,64}@[\w\-]{1,63}(?:\.[\w\-]{1,63}){1,8}")
 IP = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?(?![\w.])|(?<![\w:])(?:[0-9a-f]{1,4}:){4,7}[0-9a-f]{1,4}(?![\w:])", re.I)
 URL = re.compile(r"\bhttps?://([\w.\-]+|\[[0-9a-f:]+\])(?::\d+)?[^\s\"'<>)]*", re.I)
 PUBLIC = ("github.com", "discord.com", "googleapis.com", "ai.google.dev", "ollama.com", "python.org", "claude.com", "anthropic.com")
@@ -84,7 +84,7 @@ def mark_of(entry: str) -> str:
     kind = next((m[1] for line in reversed(entry.strip().splitlines()) if (m := re.match(r"(?:[\w]+\.)*(\w*(?:Error|Exception|Interrupt|Exit|Failed|UsedUp|NoAnswer)\w*)\b", line))), "")
     if not kind:
         return ""
-    own = [(m[1], m[2]) for m in re.finditer(r'File "[^"]*?([\w\-]+)\.pyw?", line \d+, in ([\w<>]+)', entry)]
+    own = [(re.split(r"[\\/]", m[1])[-1].rsplit(".", 1)[0], m[2]) for m in re.finditer(r'File "([^"\n]{1,500})", line \d{1,7}, in ([\w<>]{1,200})', entry)]
     ours = [x for x in own if (Path(__file__).parent / f"{x[0]}.py").is_file()] or own
     where = ".".join(ours[-1]) if ours else "?"
     return f"{kind}-{where}-{hashlib.sha1(f'{kind} {where}'.encode()).hexdigest()[:6]}"

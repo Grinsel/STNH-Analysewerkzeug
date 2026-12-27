@@ -1773,6 +1773,9 @@ class TestmodPage:
     def setup(self):
         from report import game_version
         t = self.tm
+        if t.linked:
+            messagebox.showerror("Testmod", f"Der Ordner der Testmod zeigt auf die Mod selbst:\n{t.root}\n\nJede Korrektur würde dort in die Mod schreiben. Bitte die Verknüpfung entfernen.")
+            return
         if t.exists and not messagebox.askyesno("Testmod", "Die Testmod existiert schon. Beschreibung neu schreiben?"):
             return
         t.setup(game_version(Path(self.app.var_game.get())))
@@ -1782,9 +1785,9 @@ class TestmodPage:
                                        f"1. {t.base_mod_name}\n2. {t.name}")
 
     def _ensure(self) -> bool:
-        if not self.tm.exists:
+        if not self.tm.exists or self.tm.linked:
             self.setup()
-        return self.tm.exists
+        return self.tm.exists and not self.tm.linked
 
     def _take_file(self, p: Path):
         t = self.tm

@@ -30,6 +30,14 @@ def _sha(path: Path) -> str:
     return hashlib.sha1(path.read_bytes()).hexdigest() if path.is_file() else ""
 
 
+def inside(rel) -> bool:
+    """Ein gewöhnlicher Pfad innerhalb eines Ordners: kein Laufwerk, keine Freigabe, kein „..“."""
+    if not isinstance(rel, str) or not rel.strip() or len(rel) > 400:
+        return False
+    parts = rel.replace("\\", "/").split("/")
+    return ":" not in rel and all(p.strip() and p.strip(". ") for p in parts)
+
+
 class TestMod:
     def __init__(self, mod_root: Path):
         self.mod_root = Path(mod_root)                  # …/mod/newhorizons
@@ -44,6 +52,8 @@ class TestMod:
         return (self.mods_dir / f"{self.folder}.mod").is_file() and self.root.is_dir()
 
     def setup(self, game_version: str = "") -> None:
+        if self.linked:
+            raise ValueError("Der Ordner der Testmod zeigt auf die Mod selbst")
         self.root.mkdir(parents=True, exist_ok=True)
         ver = re.sub(r"^v?(\d+\.\d+).*", r"v\1.*", game_version) if game_version else "v4.*"
         desc = (f'name="{self.name}"\n'
@@ -56,11 +66,25 @@ class TestMod:
         if not self.manifest_path.exists():
             self._save({"files": {}, "loc": {}})
 
+    @property
+    def linked(self) -> bool:
+        """Zeigt der Ordner der Testmod über eine Verknüpfung in die Mod selbst oder umgekehrt? Dann schriebe jede Korrektur in die Beta."""
+        try:
+            mine, mod = self.root.resolve(), self.mod_root.resolve()
+        except OSError:
+            return True
+        return mine == mod or mine.is_relative_to(mod) or mod.is_relative_to(mine)
+
     # ---------- Protokoll ----------
     def _load(self) -> dict:
+        """Ein Eintrag, der aus dem Ordner hinausführt, zählt nicht: Die Testmod kann von jemand anderem stammen."""
         try:
-            return json.loads(self.manifest_path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
+            data = json.loads(self.manifest_path.read_text(encoding="utf-8"))
+            files = data.get("files") if isinstance(data, dict) else None
+            data["files"] = {rel: x for rel, x in files.items() if isinstance(x, dict) and inside(rel)} if isinstance(files, dict) else {}
+            data["loc"] = data["loc"] if isinstance(data.get("loc"), dict) else {}
+            return data
+        except (OSError, ValueError, TypeError, AttributeError):
             return {"files": {}, "loc": {}}
 
     def _save(self, data: dict) -> None:
@@ -83,7 +107,7 @@ class TestMod:
 
     def add_file(self, original: Path, note: str = "", case: str = "") -> Path:
         rel = original.resolve().relative_to(self.mod_root.resolve()).as_posix()
-        target = self.root / rel
+        target = self.own(rel)
         target.parent.mkdir(parents=True, exist_ok=True)
         if not target.exists():
             shutil.copy2(original, target)
@@ -146,7 +170,7 @@ class TestMod:
         for lang, text in texts.items():
             if not text.strip():
                 continue
-            path = self.root / "localisation" / "replace" / lang / LOC_FILE.format(lang=lang)
+            path = self.own(f"localisation/replace/{lang}/{LOC_FILE.format(lang=lang)}")
             path.parent.mkdir(parents=True, exist_ok=True)
             lines = path.read_text(encoding="utf-8-sig").splitlines() if path.exists() else [f"l_{lang}:"]
             entry = f' {key}:0 "{text}"'
@@ -167,7 +191,7 @@ class TestMod:
         """Textkorrektur herausnehmen (Zeile in den replace-Dateien löschen)."""
         data = self._load()
         for lang in list(data["loc"].get(key, {})):
-            path = self.root / "localisation" / "replace" / lang / LOC_FILE.format(lang=lang)
+            path = self.own(f"localisation/replace/{lang}/{LOC_FILE.format(lang=lang)}")
             if path.exists():
                 lines = [l for l in path.read_text(encoding="utf-8-sig").splitlines()
                          if not re.match(rf"^\s*{re.escape(key)}:\d*\s", l)]
