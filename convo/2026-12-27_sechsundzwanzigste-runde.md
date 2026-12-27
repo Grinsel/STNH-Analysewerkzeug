@@ -176,6 +176,6 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 
 ### G176 Benchmarks verständlicher (1.155.2)
 
-- **Fehler behoben:** Mindestens drei Läufe sind immer zu sehen. Wird es eng, geben Aufgaben und Textfelder darunter nach. Ein Test prüft 1320 × 675 und die kleinste Größe 900 × 600.
+- **Fehler behoben:** Mindestens drei Läufe sind immer zu sehen. Wird es eng, geben Aufgaben und Textfelder darunter nach. Ein Test prüft 1320 × 675 und die kleinste Größe, jetzt 900 × 660.
 - **Urteil von Hand** erscheint nur bei Aufgaben der Art „Analyse“, mit der Frage „Trifft die Analyse die Lösung? Dein Urteil zählt statt dem automatischen“.
 - **Neu bewerten** steht mit „6 Läufe haben eine alte Bewertung.“ über der Tabelle und verschwindet, wenn es nichts zu tun gibt. Läufe, bei denen es nicht geht, zählen danach nicht mehr mit, bis du das Fenster neu öffnest.

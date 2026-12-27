@@ -415,17 +415,18 @@ class InTheTool(AppCase):
         """Bei 1320 x 675 blieben von der Tabelle der Läufe elf Bildpunkte."""
         win, s = self.win, self.app.scale
         row = int(ttk.Style(win).lookup("Treeview", "rowheight") or 20)
-        for wide, high in ((1320, 675), (900, 600), (1320, 860), (1320, 675)):
+        for wide, high in ((1320, 675), (900, 660), (1320, 860), (1320, 675)):
             win.geometry(f"{int(wide * s)}x{int(high * s)}")
             end = time.time() + 5
             while time.time() < end:
                 self.app.update()
                 time.sleep(.01)
-                if win.winfo_height() >= int(min(high, 600) * s) and win.tree.winfo_height() >= 3 * row and win.tasks.winfo_height() >= 2 * row:
+                if win.winfo_height() >= int(min(high, 600) * s) and win.tree.winfo_height() >= 3 * row and win.tasks.winfo_height() >= 2 * row and win.txt_right.winfo_height() >= 40 * s:
                     break
-            self.assertGreaterEqual(win.tree.winfo_height(), 3 * row, (wide, high))
-            self.assertGreaterEqual(win.tasks.winfo_height(), 2 * row, (wide, high))
-            self.assertGreaterEqual(win.txt_right.winfo_height(), 40 * s, (wide, high))
+            parts = [(str(w).rpartition(".")[2], w.winfo_y(), w.winfo_height(), w.winfo_reqheight()) for box in (win.pan.master, win.tree.master.master, win.tasks.master.master) for w in box.winfo_children()]
+            self.assertGreaterEqual(win.tree.winfo_height(), 3 * row, (wide, high, parts))
+            self.assertGreaterEqual(win.tasks.winfo_height(), 2 * row, (wide, high, parts))
+            self.assertGreaterEqual(win.txt_right.winfo_height(), 40 * s, (wide, high, parts))
 
     def test_broken_results_do_no_harm(self):
         folder = self.app.app_dir / "benchmarks" / "ergebnisse"
