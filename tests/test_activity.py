@@ -26,11 +26,11 @@ class InTheTool(AppCase):
         f = self.app.activity.file
         return f.read_text(encoding="utf-8") if f.is_file() else ""
 
-    def button(self, page, text):
+    def button(self, page, text, exact=False):
         todo = [page]
         while todo:
             w = todo.pop()
-            if isinstance(w, (ttk.Button, ttk.Checkbutton)) and text in activity._text(w):
+            if isinstance(w, (ttk.Button, ttk.Checkbutton)) and (text == activity._text(w) if exact else text in activity._text(w)):
                 return w
             todo += w.winfo_children()
         self.fail(text)
@@ -41,7 +41,7 @@ class InTheTool(AppCase):
         app.cases_page.cmb.current(1)
         app.cases_page.cmb.event_generate("<<ComboboxSelected>>")
         app.new_case()
-        self.button(app.page_bug, "Neuer Fall").invoke()
+        self.button(app.page_bug, "＋ Neuer Fall", exact=True).invoke()
         got = self.lines()
         self.assertRegex(got, r"Haken +game.log-Auszug = aus  \[.*Bugreport")
         self.assertRegex(got, r"Auswahl +Status = Entwurf  \[.*Meldungen")
