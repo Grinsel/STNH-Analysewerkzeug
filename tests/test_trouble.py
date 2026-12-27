@@ -187,6 +187,7 @@ class InTheTool(AppCase):
         account.report = report
         self.win = troublewin.Window(self.app, "1.0", "wrong", account)
         self.win.boxes["got"].insert("1.0", "Kaputt bei Maxine Muster")
+        self.win.keep()
         self.win.fill()
         return self.win, sent
 
