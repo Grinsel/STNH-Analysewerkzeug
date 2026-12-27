@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.149.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS: neuer Bereich „Waffen“. Er findet Waffen ohne Kampfwerte oder Namen, fehlende Technologien und Icons und Stufen, die schwächer sind als ihr Vorgänger",
+   "Vor dem Start der lokalen KI steht da, wie viele Häppchen es noch sind und wie lange es etwa dauert"
+  ],
+  "en": [
+   "MIDAS: new area “Weapons”. It finds weapons without combat values or names, missing technologies and icons, and tiers that are weaker than the one before",
+   "Before the local AI starts it says how many portions are left and roughly how long it takes"
+  ],
+  "fi": [
+   "MIDAS: uusi alue ”Aseet”. Se löytää aseet ilman taisteluarvoja tai nimeä, puuttuvat teknologiat ja kuvakkeet sekä tasot, jotka ovat edellistä heikompia",
+   "Ennen paikallisen tekoälyn käynnistystä kerrotaan, montako erää on jäljellä ja kauanko se suunnilleen kestää"
+  ]
+ },
+ {
   "version": "1.148.1",
   "datum": "27.12.2026",
   "de": [

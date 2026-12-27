@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160) 1.148.1 (G168)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160) 1.148.1 (G168) 1.149.0 (G161)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -390,3 +390,24 @@ G153 war schon gestellt, darum ein eigener Pull Request.
 - **Schritt 6** steht in derselben Zeile wie Schritt 5, die Fehlersuche wird nicht höher. Vor dem Melden steht dort grau „nach dem Melden“, danach der Knopf und der Stand, zum Beispiel „1 Nachricht wartet auf Antwort“ oder „Nach dem nächsten Update nachtesten“.
 - Der Knopf links oben ist weg, es gibt nur noch diesen, den im Bugreport und den in „Meldungen“, alle mit demselben Namen.
 - Anfänger-Modus: dieselbe Zeile unter dem Link zum Beitrag, erst nach dem Melden.
+
+### G161 MIDAS: Waffen (1.149.0)
+
+Gerechnet an der installierten Mod auf Grinsels PC, das ist vielleicht nicht genau dein Stand, und am unveränderten Grundspiel.
+
+| Fund | Mod | Grundspiel |
+|---|---|---|
+| Waffe ohne Kampfwerte | 39, davon 28 unsichtbare | 0 |
+| Name fehlt | 24 | 0 |
+| Zeile in der Tabelle ohne Waffe | 0, siehe unten | 36, darum nur Verdacht |
+| Stufe schwächer als ihr Vorgänger | 4 | 0, trotzdem nur Verdacht |
+| Fehlende Technologie, nächste Stufe oder Icon | 0 | 0 |
+
+- **39 Waffen ohne Werte** wie bei dir. Bei 35 davon liegt es daran, dass die Tabelle der Mod die des Grundspiels ganz ersetzt und deren Zeilen weglässt, zum Beispiel `STELLARITE_BEAM`. Das steht im Fund dabei. Bleiben 4: `AUTOCANNON_1` bis `3` und `EXTRA_LARGE_PULSE_PHASER_4`.
+- **Zeilen ohne Waffe:** Deine 10 kommen zustande, wenn man nur in der Mod sucht. Acht davon gehören zu Bauteilen des Grundspiels, die im Spiel weiter gelten, zum Beispiel `ELDER_SPACE_WHALE_WEAPON`. Die Regel bleibt, zurzeit findet sie nichts.
+- **24 statt 89 Waffen ohne Namen:** Heißt die Waffe wie ihr `component_set`, gilt sie als benannt.
+- Schwächer heißt unter 90 % Schaden je Tag, Trefferchance und die drei Schadensfaktoren eingerechnet.
+- Größen und Stufen einer Waffe kommen in dasselbe Häppchen. An die KI gehen nur Waffen mit Beschreibung und Werten, gleiche Texte mit gleichen Faktoren einmal. Das sind hier 863 von 1.433.
+- Vor dem Start steht, wie viele Häppchen es sind. Die Dauer kennt das Werkzeug erst nach dem ersten Häppchen mit diesem Modell, danach merkt es sie sich.
+
+**Nicht geprüft:** ob die Funde im Spiel wirklich zu sehen sind, und wie gut die lokale KI hier antwortet.

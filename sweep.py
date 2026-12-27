@@ -36,12 +36,13 @@ import report as rp
 import textrefs
 import traits
 import verdicts
+import weapons
 import winhelp
 from lang import tr
 from sweepbase import MAYBE, SURE
 from tips import tip
 
-AREAS = {"traits": traits, "civics": civics, "councilors": councilors, "texts": textrefs}
+AREAS = {"traits": traits, "civics": civics, "councilors": councilors, "weapons": weapons, "texts": textrefs}
 MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
 AUTO = "sweep"                                   # Kennzeichen im gespeicherten Fall
 SAYS = ("bestätigt", "widerlegt", "unklar")      # Urteil von Claude zu einem Verdacht
@@ -51,6 +52,11 @@ SIZE, MOST = 10, 13                              # Einträge je Häppchen; mehr 
 LINE = re.compile(r"^\W*P\s?(\d+)\W*\|(.+)$", re.M)
 GONE = re.compile(r"\b(?:fehlt|fehlen|existiert nicht|gibt es nicht|nicht vorhanden|missing|does not exist|puuttuu)\b", re.I)
 QUOTED = re.compile(r"[„\"“`']([^„\"“”`']{3,60})[“”\"`']")
+
+
+def asks(area, world, t) -> bool:
+    """Geht dieser Eintrag an die KI? Ein Bereich kann mit asks weglassen, wozu es nichts zu fragen gibt."""
+    return not hasattr(area, "asks") or area.asks(world, t)
 
 
 def packs(things: list) -> list[list]:
@@ -192,18 +198,19 @@ def second(pack: list, answer: str) -> list[tuple]:
 class State:
     def __init__(self, file: Path):
         self.file, self.sure, self.items, self.version, self.total, self.skipped = Path(file), [], {}, "", 0, 0
+        self.asked = 0                                       # so viele Einträge gehen an die KI, 0 = alle
         try:
             d = json.loads(self.file.read_text(encoding="utf-8"))
             self.sure, self.items = [x for x in d["sure"] if isinstance(x, dict)], {k: v for k, v in d["items"].items() if isinstance(v, dict)}
             self.version, self.total = str(d.get("version", "")), int(d.get("total", 0))
-            self.skipped = int(d.get("skipped", 0))
+            self.skipped, self.asked = int(d.get("skipped", 0)), int(d.get("asked", 0))
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             self.sure, self.items = [], {}
 
     def save(self) -> None:
         self.file.parent.mkdir(parents=True, exist_ok=True)
         new = self.file.with_suffix(".tmp")
-        new.write_text(json.dumps({"version": self.version, "total": self.total, "skipped": self.skipped, "sure": self.sure, "items": self.items}, ensure_ascii=False, indent=1), encoding="utf-8")
+        new.write_text(json.dumps({"version": self.version, "total": self.total, "skipped": self.skipped, "asked": self.asked, "sure": self.sure, "items": self.items}, ensure_ascii=False, indent=1), encoding="utf-8")
         new.replace(self.file)
 
     def checked(self, area, world, version: str) -> None:
@@ -219,6 +226,7 @@ class State:
                     f["claude"] = said
         self.items = {k: v for k, v in self.items.items() if k in world.items}
         self.version, self.total, self.skipped = version, len(world.items), world.skipped
+        self.asked = sum(asks(area, world, t) for t in world.items.values()) if hasattr(area, "asks") else 0
         self.save()
 
     @staticmethod
@@ -227,7 +235,7 @@ class State:
 
     def todo(self, area, world) -> list:
         """Noch nicht geprüft, oder seitdem geändert."""
-        return [t for t in sorted(world.items.values(), key=lambda t: (t.file, world.items[t.base].line, t.tier, t.line)) if self.items.get(t.key, {}).get("mark") != self.mark(area, world, t)]
+        return [t for t in sorted(world.items.values(), key=lambda t: (t.file, world.items[t.base].line, t.tier, t.line)) if asks(area, world, t) and self.items.get(t.key, {}).get("mark") != self.mark(area, world, t)]
 
     def add(self, area, world, got: dict[str, list[dict]], model: str) -> None:
         for key, found in got.items():
@@ -457,12 +465,16 @@ class Window(tk.Toplevel):
         text = [f"{st.total} Einträge geprüft ohne KI, {done} davon auch mit der lokalen KI." if self.area.CHECKS else f"{st.total} Einträge geprüft ohne KI. Mehr braucht es in diesem Bereich nicht."] if st.version else ["Noch nichts geprüft."]
         if st.version and not st.sure:
             text.append("Ohne KI wurde hier nichts gefunden.")
+        if self.area.CHECKS and self.world is not None and not self.running and not extra and (n := len(packs(st.todo(self.area, self.world)))):      # rechnet über alle Einträge, darum nicht mitten im Lauf
+            pace = self.app.cfg.get("sweep_pace")
+            secs = pace.get(self.app.cmb_model.get().strip(), 0) if isinstance(pace, dict) else 0
+            text.append(f"Mit der lokalen KI wären es noch {n} Häppchen, etwa {max(1, round(n * secs / 60))} Minuten." if secs else f"Mit der lokalen KI wären es noch {n} Häppchen. Wie lange das etwa dauert, steht nach dem ersten da.")
         if st.version and st.skipped:
             text.append(tr(getattr(self.area, "SKIPPED", "Abgeschaltet und deshalb nicht geprüft: {}.")).replace("{}", str(st.skipped)))
         if st.version and version and st.version != version:
             text.append(f"Der Stand ist von Mod-Version {st.version}, jetzt gibt es {version}. Neu geprüft wird nur, was sich geändert hat.")
         self.var_state.set("\n".join(text + ([extra] if extra else [])))
-        self.bar.configure(maximum=max(1, st.total), value=done)
+        self.bar.configure(maximum=max(1, st.asked or st.total), value=done)
 
     def _look(self):
         if self.winfo_exists():
@@ -575,6 +587,7 @@ class Window(tk.Toplevel):
                         queue += [(missing[i:i + 4], True) for i in range(0, len(missing), 4)]
                 if not again:
                     spent, left = spent + time.time() - t0, left - 1
+                    app.q.put(("callback", lambda secs=round(spent / (count - left), 1): self._pace(model, secs)))
                 app.q.put(("callback", self._more))
             return f"{silent}"
         app._ai_case, app._extra_dirs = "", []
@@ -637,6 +650,11 @@ class Window(tk.Toplevel):
             text += f" Übrig sind {len(left)}, sie sind markiert. Ein Klick auf „☁ Von Claude gegenprüfen“ macht dort weiter."
         self.tell_state("\n".join(x for x in (tr(self.empty), tr(text)) if x))
         self.show()
+
+    def _pace(self, model: str, secs: float):
+        """Dauer je Häppchen, für die Schätzung vor dem nächsten Start."""
+        old = self.app.cfg.get("sweep_pace")
+        self.app.set_option("sweep_pace", (old if isinstance(old, dict) else {}) | {model: secs})
 
     def _more(self):
         """Ein Häppchen ist fertig."""

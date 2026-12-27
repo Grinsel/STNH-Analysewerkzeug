@@ -10666,5 +10666,73 @@
  "{} Nachrichten, keine offen.": {
   "en": "{} messages, none open.",
   "fi": "{} viestiä, ei avoimia."
+ },
+ "Waffen": {
+  "en": "Weapons",
+  "fi": "Aseet"
+ },
+ "Werte": {
+  "en": "Values",
+  "fi": "Arvot"
+ },
+ "Stufe": {
+  "en": "Tier",
+  "fi": "Taso"
+ },
+ "Unsichtbare Waffen, ihre Texte und Icons werden nicht geprüft: {}.": {
+  "en": "Invisible weapons, their texts and icons are not checked: {}.",
+  "fi": "Näkymättömät aseet, niiden tekstejä ja kuvakkeita ei tarkisteta: {}."
+ },
+ "Text und Werte": {
+  "en": "Text and values",
+  "fi": "Teksti ja arvot"
+ },
+ "Falsche Waffe": {
+  "en": "Wrong weapon",
+  "fi": "Väärä ase"
+ },
+ "Mit der lokalen KI wären es noch {} Häppchen, etwa {} Minuten.": {
+  "en": "With the local AI there would be {} portions left, about {} minutes.",
+  "fi": "Paikallisella tekoälyllä jäljellä olisi {} erää, noin {} minuuttia."
+ },
+ "Mit der lokalen KI wären es noch {} Häppchen. Wie lange das etwa dauert, steht nach dem ersten da.": {
+  "en": "With the local AI there would be {} portions left. After the first one it says roughly how long that takes.",
+  "fi": "Paikallisella tekoälyllä jäljellä olisi {} erää. Ensimmäisen jälkeen kerrotaan arvioitu kesto."
+ },
+ "Zeile in der Wertetabelle, aber keine Waffe mit diesem Namen. Vielleicht ein Rest, vielleicht ein Tippfehler im Namen.": {
+  "en": "Row in the value table but no weapon with this name. Maybe a leftover, maybe a typo in the name.",
+  "fi": "Rivi arvotaulukossa, mutta ei tämännimistä asetta. Ehkä jäänne, ehkä kirjoitusvirhe nimessä."
+ },
+ "Keine Kampfwerte: Die Waffe steht in keiner Wertetabelle und nennt selbst keine.": {
+  "en": "No combat values: the weapon is in no value table and names none itself.",
+  "fi": "Ei taisteluarvoja: ase ei ole missään arvotaulukossa eikä ilmoita niitä itse."
+ },
+ "Keine Kampfwerte: Die Waffe steht in keiner Wertetabelle und nennt selbst keine. Im Grundspiel hat sie welche, die Tabelle der Mod ersetzt die des Grundspiels.": {
+  "en": "No combat values: the weapon is in no value table and names none itself. It has some in the base game, the mod’s table replaces that of the base game.",
+  "fi": "Ei taisteluarvoja: ase ei ole missään arvotaulukossa eikä ilmoita niitä itse. Peruspelissä sillä on arvot, modin taulukko korvaa peruspelin taulukon."
+ },
+ "Mindestschaden {} liegt über dem Höchstschaden {}.": {
+  "en": "Minimum damage {} is above maximum damage {}.",
+  "fi": "Vähimmäisvahinko {} on suurempi kuin enimmäisvahinko {}."
+ },
+ "Die Technologie {} gibt es nicht, die Waffe lässt sich nie erforschen.": {
+  "en": "The technology {} does not exist, the weapon can never be researched.",
+  "fi": "Teknologiaa {} ei ole, asetta ei voi koskaan tutkia."
+ },
+ "Nächste Stufe {} gibt es nicht.": {
+  "en": "Next tier {} does not exist.",
+  "fi": "Seuraavaa tasoa {} ei ole."
+ },
+ "Das Icon {} gibt es nicht.": {
+  "en": "The icon {} does not exist.",
+  "fi": "Kuvaketta {} ei ole."
+ },
+ "Schwächer als die Stufe davor, {}: {} statt {} Schaden je Tag, Trefferchance eingerechnet. Das kann gewollt sein.": {
+  "en": "Weaker than the previous tier, {}: {} instead of {} damage per day, accuracy included. This may be intended.",
+  "fi": "Heikompi kuin edellinen taso, {}: {} eikä {} vahinkoa päivässä, osumatodennäköisyys huomioiden. Tämä voi olla tarkoituksellista."
+ },
+ "Schwächer als die kleinere Ausführung {}: {} statt {} Schaden je Tag, Trefferchance eingerechnet. Das kann gewollt sein.": {
+  "en": "Weaker than the smaller version {}: {} instead of {} damage per day, accuracy included. This may be intended.",
+  "fi": "Heikompi kuin pienempi versio {}: {} eikä {} vahinkoa päivässä, osumatodennäköisyys huomioiden. Tämä voi olla tarkoituksellista."
  }
 }

@@ -239,6 +239,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G159 | Testmod: eingebauter Editor | 1.147.0 |
 | G160 | Testmod: Vorschläge der KI einbauen (offener Teil von E4) | 1.148.0 |
 | G168 | KI-Antwort und Antwort der Entwickler klar trennen, Schritt 6 | 1.148.1 |
+| G161 | MIDAS: Bereich „Waffen“ | 1.149.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
