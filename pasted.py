@@ -66,7 +66,7 @@ class Window(tk.Toplevel):
         self.review = ("nein", *(x for x in app.REVIEWERS if x != "automatisch"))
         s = app.scale
         self.sure = False                                    # der Tester sagt: Das ist von einer KI
-        self.title("Antwort einer KI einfügen")
+        self.title("KI-Antwort einfügen")
         places.remember(app, self, "paste", (int(760 * s), int(620 * s)))
         self.minsize(int(520 * s), int(360 * s))
         f = ttk.Frame(self, padding=14)
@@ -162,7 +162,7 @@ class Window(tk.Toplevel):
         self.app.cfg["paste_draft"] = {"case": self.case, "text": self.text} if self.text else {}
 
     def close(self):
-        if self.text and not messagebox.askyesno("Antwort einer KI einfügen", "Den eingefügten Text verwerfen?", parent=self, default="no"):
+        if self.text and not messagebox.askyesno("KI-Antwort einfügen", "Den eingefügten Text verwerfen?", parent=self, default="no"):
             return
         self.done()
 

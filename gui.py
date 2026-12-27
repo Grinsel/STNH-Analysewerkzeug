@@ -106,7 +106,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.148.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.148.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1071,7 +1071,7 @@ class App(tk.Tk):
         return b1, b2, badge
 
     def _more_ai(self, row):
-        self.btn_paste = tip(ttk.Button(row, text="📥 Antwort einer KI einfügen …", command=self.paste_answer), "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen")
+        self.btn_paste = tip(ttk.Button(row, text="📥 KI-Antwort einfügen …", command=self.paste_answer), "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen")
         row.add(self.btn_paste)
         self.ai_row = row
         self.btn_cloud = {}
@@ -1128,8 +1128,6 @@ class App(tk.Tk):
         ttk.Button(cr, text="📂 Debug", command=self.open_debug).pack(side="right")
         ttk.Button(cr, text="＋ Neuer Fall", command=self.new_case).pack(side="right", padx=4)
         ttk.Button(cr, text="Laden", command=self.load_case).pack(side="right")
-        self.btns_talk = [tip(ttk.Button(cr, text=devtalk.button(0), command=self.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten")]      # der zweite steht im Bugreport
-        self.btns_talk[0].pack(side="right", padx=(0, 4))
         self.cmb_cases = ttk.Combobox(cr, state="readonly", width=30)
         self.cmb_cases.pack(side="left", padx=4, fill="x", expand=True)
         self.cmb_cases.log_value = lambda: self._case_files[i].stem if 0 <= (i := self.cmb_cases.current()) < len(self._case_files) else "keiner"
@@ -1142,7 +1140,7 @@ class App(tk.Tk):
         self._cases_row = cr
         self.column.pack(fill="both", expand=True)
         left = first
-        self.steps = steps.Heads()                           # 1 bis 5, der nächste ist hervorgehoben
+        self.steps = steps.Heads()                           # 1 bis 6, der nächste ist hervorgehoben
         head = self.steps.add(left, 1)
         head.pack(fill="x")
         ttk.Button(head, text="💡 Kein Fehler? Neuer Vorschlag", command=self.new_suggestion).pack(side="right")
@@ -1266,6 +1264,11 @@ class App(tk.Tk):
         last.pack(side="bottom", fill="x", pady=(6, 0))
         self.btn_similar = ttk.Button(last, text="🔁 Ähnliche Fehler suchen", command=self.find_similar)
         self.btn_similar.pack(side="right")
+        six = self.steps.add(last, 6)                        # in derselben Zeile, die Fehlersuche wird nicht höher
+        six.pack(side="left", padx=(int(24 * self.scale), 0))
+        self.lbl_talk = ttk.Label(six, style="Muted.TLabel")
+        self.lbl_talk.pack(side="right", padx=(6, 0))
+        self.btns_talk = [tip(ttk.Button(six, text=devtalk.button(0), command=self.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten")]      # der zweite steht im Bugreport
         # Rückfrage an Claude (unter den Ergebnissen)
         ask = ttk.Frame(right)
         ask.pack(side="bottom", fill="x", pady=(6, 0))
@@ -1572,7 +1575,8 @@ class App(tk.Tk):
             self.lbl_title.configure(text=guess)
         if not self.locked:
             self.steps.show(steps.next_step(bool(self.txt_desc.get("1.0", "end").strip() or self.images), bool(self._bug_ctx_text),
-                                            bool(self._last_bug_analysis), self.var_complex.get()))
+                                            bool(self._last_bug_analysis), self.var_complex.get(), self.reported))
+        self._show_talk()
 
     # ---------- Absturzbericht ----------
     def watch(self, run: crash.Run, ended_badly: int):
@@ -2833,7 +2837,7 @@ class App(tk.Tk):
         if engine == "browser":
             note = "\n\nDer Tester zieht noch Bilder zum Fehler ins Eingabefeld. Sieh sie dir zuerst an, Debug-Tooltips zeigen oft Event-ID und Scopes.\n" if images else ""
             self.copy_prompt(cases.private(prompt + note + lang.answer_note()))
-            self.var_info.set("Prompt kopiert. Im Browser einfügen" + (", dazu die Bilder ins Eingabefeld ziehen" if images else "") + ". Die Antwort kommt mit „📥 Antwort einer KI einfügen …“ hierher.")
+            self.var_info.set("Prompt kopiert. Im Browser einfügen" + (", dazu die Bilder ins Eingabefeld ziehen" if images else "") + ". Die Antwort kommt mit „📥 KI-Antwort einfügen …“ hierher.")
             return
         if engine == "paste":
             old = self.txt_bug_ai.get("1.0", "end-1c").strip()
@@ -3702,6 +3706,15 @@ class App(tk.Tk):
         self.report_page.preview()
         self.refresh_cases()
         self.cases_page.fill()
+
+    def _show_talk(self):
+        """Schritt 6: Vor dem Melden nur ein grauer Hinweis, danach der Knopf und wie es steht."""
+        b, there = self.btns_talk[0], self.reported or bool(self._dialog)
+        if there != bool(b.winfo_manager()):
+            b.pack(side="right", padx=(6, 0)) if there else b.pack_forget()
+        text = tr(devtalk.standing(self._dialog, self.report_page.status, self.reported))
+        if text != self.lbl_talk.cget("text"):
+            self.lbl_talk.configure(text=text)
 
     @property
     def reported(self) -> bool:

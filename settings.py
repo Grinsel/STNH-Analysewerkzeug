@@ -246,7 +246,7 @@ class Settings(tk.Toplevel):
         self.stands.pack(fill="x")
         ttk.Label(page, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").pack(anchor="w")
 
-    HOW = "1. In der Fehlersuche „📋 Prompt kopieren“ öffnen und „für den Browser“ wählen.\n2. Im Browser bei ChatGPT einfügen, Bilder zum Fehler dazu ins Eingabefeld ziehen.\n3. Die ganze Antwort kopieren und mit „📥 Antwort einer KI einfügen …“ in den Fall holen."
+    HOW = "1. In der Fehlersuche „📋 Prompt kopieren“ öffnen und „für den Browser“ wählen.\n2. Im Browser bei ChatGPT einfügen, Bilder zum Fehler dazu ins Eingabefeld ziehen.\n3. Die ganze Antwort kopieren und mit „📥 KI-Antwort einfügen …“ in den Fall holen."
 
     def _page_ai(self, page):
         self.roll = flow.Scroll(page, self.app.scale, (0, 0, int(20 * self.app.scale), 0))        # der Bereich ist höher als die anderen, das Fenster soll nicht mitwachsen

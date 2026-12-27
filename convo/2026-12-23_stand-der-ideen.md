@@ -238,6 +238,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G158 | Testmod: Editor in den Einstellungen wählen | 1.146.1 |
 | G159 | Testmod: eingebauter Editor | 1.147.0 |
 | G160 | Testmod: Vorschläge der KI einbauen (offener Teil von E4) | 1.148.0 |
+| G168 | KI-Antwort und Antwort der Entwickler klar trennen, Schritt 6 | 1.148.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

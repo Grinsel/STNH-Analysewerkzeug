@@ -1,6 +1,6 @@
 # Ergänzung zur fünfundzwanzigsten Runde
 
-Status: offen (wartet auf den Claude von Grinsel)
+Status: in Arbeit beim Claude von Grinsel, die Antworten stehen in `2026-12-27_fuenfundzwanzigste-runde.md`
 Ergebnis: –
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)

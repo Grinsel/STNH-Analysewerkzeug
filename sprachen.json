@@ -9799,22 +9799,6 @@
   "en": "MIDAS is running. You can keep working on your cases meanwhile.",
   "fi": "MIDAS on käynnissä. Voit sillä välin jatkaa tapaustesi parissa."
  },
- "📥 Antwort einer KI einfügen …": {
-  "en": "📥 Paste an AI’s answer …",
-  "fi": "📥 Liitä tekoälyn vastaus …"
- },
- "Antwort einer KI einfügen": {
-  "en": "Paste an AI’s answer",
-  "fi": "Liitä tekoälyn vastaus"
- },
- "Prompt kopiert. Im Browser einfügen. Die Antwort kommt mit „📥 Antwort einer KI einfügen …“ hierher.": {
-  "en": "Prompt copied. Paste it in the browser. The answer comes here with “📥 Paste an AI’s answer …”.",
-  "fi": "Kehote kopioitu. Liitä se selaimeen. Vastaus tuodaan tänne toiminnolla ”📥 Liitä tekoälyn vastaus …”."
- },
- "Prompt kopiert. Im Browser einfügen, dazu die Bilder ins Eingabefeld ziehen. Die Antwort kommt mit „📥 Antwort einer KI einfügen …“ hierher.": {
-  "en": "Prompt copied. Paste it in the browser and drag the images into the input field. The answer comes here with “📥 Paste an AI’s answer …”.",
-  "fi": "Kehote kopioitu. Liitä se selaimeen ja vedä kuvat syöttökenttään. Vastaus tuodaan tänne toiminnolla ”📥 Liitä tekoälyn vastaus …”."
- },
  "Ist das von einem Entwickler? Dann gehört es in den Verlauf mit Entwicklern, nicht in die Analyse.": {
   "en": "Is this from a developer? Then it belongs in the history with developers, not in the analysis.",
   "fi": "Onko tämä kehittäjältä? Silloin se kuuluu keskusteluun kehittäjien kanssa, ei analyysiin."
@@ -10022,10 +10006,6 @@
  "ChatGPT: So geht es": {
   "en": "ChatGPT: how it works",
   "fi": "ChatGPT: näin se toimii"
- },
- "1. In der Fehlersuche „📋 Prompt kopieren“ öffnen und „für den Browser“ wählen.\n2. Im Browser bei ChatGPT einfügen, Bilder zum Fehler dazu ins Eingabefeld ziehen.\n3. Die ganze Antwort kopieren und mit „📥 Antwort einer KI einfügen …“ in den Fall holen.": {
-  "en": "1. In the troubleshooting tab open “📋 Copy prompt” and choose “for the browser”.\n2. Paste it into ChatGPT in the browser and drag images of the bug into the input field.\n3. Copy the whole answer and bring it into the case with “📥 Paste an AI’s answer …”.",
-  "fi": "1. Avaa vianetsinnässä kehotteen kopiointi ja valitse selain.\n2. Liitä se ChatGPT:hen selaimessa ja vedä virheen kuvat syöttökenttään.\n3. Kopioi koko vastaus ja tuo se tapaukseen toiminnolla ”📥 Liitä tekoälyn vastaus …”."
  },
  "bereit, {} Modelle": {
   "en": "ready, {} models",
@@ -10630,5 +10610,61 @@
  "Danach passen die Klammern nicht mehr, Zeile {}.": {
   "en": "The brackets no longer match afterwards, line {}.",
   "fi": "Sen jälkeen sulut eivät enää täsmää, rivi {}."
+ },
+ "📥 KI-Antwort einfügen …": {
+  "en": "📥 Paste AI answer …",
+  "fi": "📥 Liitä tekoälyn vastaus …"
+ },
+ "KI-Antwort einfügen": {
+  "en": "Paste AI answer",
+  "fi": "Liitä tekoälyn vastaus"
+ },
+ "Prompt kopiert. Im Browser einfügen. Die Antwort kommt mit „📥 KI-Antwort einfügen …“ hierher.": {
+  "en": "Prompt copied. Paste it in the browser. The answer comes here with “📥 Paste AI answer …”.",
+  "fi": "Kehote kopioitu. Liitä se selaimeen. Vastaus tuodaan tänne toiminnolla ”📥 Liitä tekoälyn vastaus …”."
+ },
+ "Prompt kopiert. Im Browser einfügen, dazu die Bilder ins Eingabefeld ziehen. Die Antwort kommt mit „📥 KI-Antwort einfügen …“ hierher.": {
+  "en": "Prompt copied. Paste it in the browser and drag the images into the input field. The answer comes here with “📥 Paste AI answer …”.",
+  "fi": "Kehote kopioitu. Liitä se selaimeen ja vedä kuvat syöttökenttään. Vastaus tuodaan tänne toiminnolla ”📥 Liitä tekoälyn vastaus …”."
+ },
+ "1. In der Fehlersuche „📋 Prompt kopieren“ öffnen und „für den Browser“ wählen.\n2. Im Browser bei ChatGPT einfügen, Bilder zum Fehler dazu ins Eingabefeld ziehen.\n3. Die ganze Antwort kopieren und mit „📥 KI-Antwort einfügen …“ in den Fall holen.": {
+  "en": "1. In the troubleshooting tab open “📋 Copy prompt” and choose “for the browser”.\n2. Paste it into ChatGPT in the browser and drag images of the bug into the input field.\n3. Copy the whole answer and bring it into the case with “📥 Paste AI answer …”.",
+  "fi": "1. Avaa vianetsinnässä kehotteen kopiointi ja valitse selain.\n2. Liitä se ChatGPT:hen selaimessa ja vedä virheen kuvat syöttökenttään.\n3. Kopioi koko vastaus ja tuo se tapaukseen toiminnolla ”📥 Liitä tekoälyn vastaus …”."
+ },
+ "6. Antwort der Entwickler": {
+  "en": "6. Answer from the developers",
+  "fi": "6. Kehittäjien vastaus"
+ },
+ "nach dem Melden": {
+  "en": "after reporting",
+  "fi": "ilmoittamisen jälkeen"
+ },
+ "Bitte nachtesten: Eine Lösung ist da.": {
+  "en": "Please retest: there is a fix.",
+  "fi": "Testaa uudelleen: ratkaisu on olemassa."
+ },
+ "Nach dem nächsten Update nachtesten.": {
+  "en": "Retest after the next update.",
+  "fi": "Testaa uudelleen seuraavan päivityksen jälkeen."
+ },
+ "1 Nachricht wartet auf Antwort.": {
+  "en": "1 message is waiting for an answer.",
+  "fi": "1 viesti odottaa vastausta."
+ },
+ "{} Nachrichten warten auf Antwort.": {
+  "en": "{} messages are waiting for an answer.",
+  "fi": "{} viestiä odottaa vastausta."
+ },
+ "Noch keine Nachricht.": {
+  "en": "No message yet.",
+  "fi": "Ei vielä viestejä."
+ },
+ "1 Nachricht, keine offen.": {
+  "en": "1 message, none open.",
+  "fi": "1 viesti, ei avoimia."
+ },
+ "{} Nachrichten, keine offen.": {
+  "en": "{} messages, none open.",
+  "fi": "{} viestiä, ei avoimia."
  }
 }

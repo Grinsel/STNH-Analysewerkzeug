@@ -54,6 +54,12 @@ class Rules(unittest.TestCase):
         self.assertTrue(all(s in cases.STATUS for _, s in dt.ARTS.values() if s))
         self.assertEqual(set(dt.NEXT), set(dt.ARTS))
 
+    def test_what_stands_behind_the_button(self):
+        ask, built = {"q": "Warum?"}, {"q": "Fixed", "art": "built"}
+        for items, status, reported, want in (([], "Entwurf", False, "nach dem Melden"), ([], "gemeldet", True, "Noch keine"), ([ask], "gemeldet", True, "wartet"), ([ask, ask], "gemeldet", True, "2 Nachrichten warten"),
+                                              ([ask | {"done": True}], "gemeldet", True, "keine offen"), ([built], "gemeldet", True, "nächsten Update"), ([], cases.RETEST, True, "Bitte nachtesten"), ([built], "behoben", True, "keine offen")):
+            self.assertIn(want, dt.standing(items, status, reported), (items, status))
+
     def test_guess_and_what_is_missing(self):
         said = "tech_engineering_12901 - removed as legacy tech"
         self.assertEqual([dt.guess(x) for x in (said, "Fixed in the next build", "Working as intended", "From which year?", "Thanks")], ["gone", "built", "intended", "question", "info"])
@@ -417,6 +423,17 @@ class WrongPlace(AppCase):
             app._devtalk.close()
             saved = json.loads((app.CASES / f"{app.case_id()}.json").read_text(encoding="utf-8"))
             self.assertEqual((len(saved["dialog"]), saved["analysis"]), (1, first if before else ""))
+
+    def test_step_six(self):
+        app = self.app
+        app.new_case()
+        app.txt_desc.insert("1.0", "Etwas fehlt")
+        app._show_step()
+        self.assertEqual((app.btns_talk[0].winfo_manager(), app.lbl_talk.cget("text")), ("", "nach dem Melden"))
+        self.assertNotEqual(app.steps.now, 6)
+        app.report_page.set_status("gemeldet")
+        app._show_step()
+        self.assertEqual((app.btns_talk[0].winfo_manager(), app.steps.now), ("pack", 6))
 
     def test_the_button_stands_out_until_the_first_message(self):
         app = self.app

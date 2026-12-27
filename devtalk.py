@@ -95,6 +95,18 @@ def button(n: int) -> str:
     return f"{SIGN} Entwickler ({n})" if n else f"{SIGN} Entwickler …"
 
 
+def standing(v, status: str, reported: bool) -> str:
+    """Kurz hinter dem Knopf: wie viele Nachrichten, ist eine offen, was ist zu tun?"""
+    items = clean(v)
+    if not reported and not items:
+        return "nach dem Melden"
+    if status in (cs.RETEST, "in Entwicklung behoben") or items and items[-1]["art"] in ("test", "built", "gone") and status not in ("behoben", "abgelehnt", "so gewollt", "Bedienfehler"):
+        return "Bitte nachtesten: Eine Lösung ist da." if status == cs.RETEST or items and items[-1]["art"] == "test" else "Nach dem nächsten Update nachtesten."
+    if n := waiting(items):
+        return "1 Nachricht wartet auf Antwort." if n == 1 else f"{n} Nachrichten warten auf Antwort."
+    return "Noch keine Nachricht." if not items else "1 Nachricht, keine offen." if len(items) == 1 else f"{len(items)} Nachrichten, keine offen."
+
+
 def clean(v) -> list[dict]:
     """Aus einem gespeicherten Fall. Ältere haben keinen Verlauf."""
     out = []

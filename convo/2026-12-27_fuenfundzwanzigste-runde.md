@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160) 1.148.1 (G168)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -381,3 +381,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - „⤵ Markiertes einfügen“ übernimmt Code aus der Lösung ohne neue Anfrage.
 - Die Notiz der Testmod nennt die KI, aber nur, wenn die Änderung beim Speichern noch dasteht. „Funktioniert“ setzt nur der Tester.
 - Betrifft ein Vorschlag eine andere Datei der Mod, sagt das Werkzeug, dass du sie zuerst holen musst.
+
+### G168 KI-Antwort und Antwort der Entwickler (1.148.1)
+
+G153 war schon gestellt, darum ein eigener Pull Request.
+
+- Überall „📥 KI-Antwort einfügen …“, auch im Fenstertitel, in Hinweisen und in der Anleitung.
+- **Schritt 6** steht in derselben Zeile wie Schritt 5, die Fehlersuche wird nicht höher. Vor dem Melden steht dort grau „nach dem Melden“, danach der Knopf und der Stand, zum Beispiel „1 Nachricht wartet auf Antwort“ oder „Nach dem nächsten Update nachtesten“.
+- Der Knopf links oben ist weg, es gibt nur noch diesen, den im Bugreport und den in „Meldungen“, alle mit demselben Namen.
+- Anfänger-Modus: dieselbe Zeile unter dem Link zum Beitrag, erst nach dem Melden.
