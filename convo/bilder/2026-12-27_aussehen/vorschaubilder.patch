@@ -1,0 +1,196 @@
+diff --git a/look.py b/look.py
+index 379684c..f561602 100644
+--- a/look.py
++++ b/look.py
+@@ -28,8 +28,8 @@ from glance import Dots
+ # --------------------------------------------------------------------------
+ 
+ # „Schwarz“ ist das frühere Dunkel. DARK: Titelleiste und Zeilenfarben in der dunklen Fassung. Die Sternen-Designs haben die Farben des Berichte-Repos
+-THEME_NAMES = {"light": "Hell", "lightgray": "Hellgrau", "gray": "Grau", "black": "Schwarz", "blue": "Dunkelblau", "starday": "Sternentag", "starnight": "Sternennacht"}
+-DARK = ("gray", "black", "blue", "starnight")
++THEME_NAMES = {"light": "Hell", "lightgray": "Hellgrau", "gray": "Grau", "black": "Schwarz", "blue": "Dunkelblau", "starday": "Sternentag", "starnight": "Sternennacht", "contrast": "Hoher Kontrast"}
++DARK = ("gray", "black", "blue", "starnight", "contrast")
+ THEMES = {
+     "light": dict(bg="#f3f3f3", fg="#1b1b1b", field="#ffffff", border="#c8c8c8", sel="#cce4ff",
+                   selfg="#000000", head="#e6e6e6", muted="#555555", accent="#1f4e79", hit="#ffe08a",
+@@ -52,6 +52,9 @@ THEMES = {
+     "starnight": dict(bg="#0b0f18", fg="#e6eaf2", field="#141a26", border="#2c3750", sel="#1f3f75",
+                       selfg="#ffffff", head="#1b2333", muted="#9ba7b8", accent="#86bdff", hit="#5c5200",
+                       ok="#45c463", bad="#ff7b74", warn="#f0b45a", button="#1b2333", active="#2a3650"),
++    "contrast": dict(bg="#000000", fg="#ffffff", field="#0a0a0a", border="#8a8a8a", sel="#ffd60a",
++                     selfg="#000000", head="#2b2b2b", muted="#d6d6d6", accent="#ffd60a", hit="#5c5200",
++                     ok="#4cff7a", bad="#ff8a80", warn="#ffd60a", button="#2b2b2b", active="#444444"),
+ }
+ CLASSIC, SQUARE, ROUND = "classic", "square", "round"
+ FORMS = {CLASSIC: "Klassisch", SQUARE: "Eckig", ROUND: "Rund"}
+@@ -216,6 +219,7 @@ class Look:
+         st.layout("TButton", inside("Look.button", "Button.padding", "Button.label"))
+         st.layout("Accent.TButton", inside("Look.call", "Button.padding", "Button.label"))
+         st.layout("TouchOn.TButton", inside("Look.on", "Button.padding", "Button.label"))
++        st.layout("Pick.TButton", inside("Look.on", "Button.padding", "Button.label"))
+         st.layout("TMenubutton", [("Look.button", {"sticky": "nswe", "children": [("Menubutton.indicator", {"side": "right", "sticky": ""}),
+                                                                                   ("Menubutton.padding", {"sticky": "we", "children": [("Menubutton.label", {"side": "left", "sticky": ""})]})]})])
+         st.layout("TEntry", inside("Look.field", "Entry.padding", "Entry.textarea"))
+@@ -272,6 +276,8 @@ class Look:
+         s.configure("Touch.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * app.scale), int(16 * app.scale)))      # auch mit dem Finger zu treffen
+         s.configure("TouchOn.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * app.scale), int(16 * app.scale)), background=p["sel"], foreground=p["selfg"])
+         s.map("TouchOn.TButton", background=[("active", p["sel"])])
++        s.configure("Pick.TButton", font=f_bold, background=p["sel"], foreground=p["selfg"], bordercolor=p["accent"])      # gewählt, aber nicht der wichtigste Knopf
++        s.map("Pick.TButton", background=[("active", p["sel"])], foreground=[])
+         s.configure(touch.BAR, arrowsize=int(30 * app.scale))
+         s.configure("Touch.Treeview", rowheight=int(36 * app.scale), font=("Segoe UI", 11))
+         s.configure("TMenubutton", background=p["button"], foreground=p["fg"], bordercolor=p["border"], arrowcolor=p["fg"],
+diff --git a/sample.py b/sample.py
+new file mode 100644
+index 0000000..62e929b
+--- /dev/null
++++ b/sample.py
+@@ -0,0 +1,81 @@
++"""
++Vorschaubilder für „Aussehen“: ein kleines Fenster in Farbe und Form, wie sie eingestellt wären.
++
++Aufbau nach vorschau() aus dem CFD-Lernprogramm. Gemalt wird mit look.png, also ohne Zusatzpakete. Jedes Bild ist ein PhotoImage und wird beim Wechsel neu gefüllt.
++"""
++from __future__ import annotations
++
++import base64
++import tkinter as tk
++
++import look
++
++WIDE, HIGH = 124, 72                             # bei Vergrößerung 1
++
++
++class Sheet:
++    """Kleine Fläche für Rechtecke mit runden Ecken, in Bildpunkten."""
++
++    def __init__(self, width: int, height: int, colour: str):
++        self.width, self.rows = width, [bytearray(bytes(look.rgb(colour)) * width) for _ in range(height)]
++
++    def rect(self, x: float, y: float, w: float, h: float, colour: str, radius: float = 0) -> None:
++        x, y, w, h = round(x), round(y), max(1, round(w)), max(1, round(h))
++        c, r = look.rgb(colour), min(round(radius), w // 2, h // 2)
++        for j in range(max(0, y), min(len(self.rows), y + h)):
++            row, up = self.rows[j], min(j - y, y + h - 1 - j)
++            skip = r if up < r else 0
++            a, b = max(0, x + skip), min(self.width, x + w - skip)
++            if b > a:
++                row[3 * a:3 * b] = bytes(c) * (b - a)
++            for i in range(skip):                # nur die Ecken einzeln
++                part = min(1, max(0, r - ((r - i - .5) ** 2 + (r - up - .5) ** 2) ** .5 + .5))
++                for at in (x + i, x + w - 1 - i):
++                    if part and 0 <= at < self.width:
++                        row[3 * at:3 * at + 3] = bytes(look.mix(tuple(row[3 * at:3 * at + 3]), c, part))
++
++
++def draw(theme: str, form: str, scale: float) -> bytes:
++    """PNG"""
++    p, modern, s = look.THEMES[theme], form != look.CLASSIC, scale
++    r = 5 * s if form == look.ROUND else 0
++    wide, high = round(WIDE * s), round(HIGH * s)
++    sheet = Sheet(wide, high, p["bg"])
++    box = lambda x, y, w, h, c, radius=0: sheet.rect(x * s, y * s, w * s, h * s, c, radius)
++    top = 4
++    if modern:                                   # Kopfzeile mit Sternen
++        for k in range(wide):
++            sheet.rect(k, 0, 1, 12 * s, "#%02x%02x%02x" % look.mix(look.rgb(look.SKY[0]), look.rgb(look.SKY[1]), k / wide))
++        for x, y, size in look.STARS[::2]:
++            sheet.rect(x * wide, y * 12 * s, size * s * .7, size * s * .7, "#ffffff")
++        top = 16
++    for n, x in enumerate((5, 28, 51)):          # Reiter
++        box(x, top, 20, 8, p["sel"] if n == 0 else p["head"], r * .6)
++        box(x + 4, top + 3, 12, 2, p["selfg"] if n == 0 else p["muted"])
++    y, h = top + 12, HIGH - top - 17
++    box(5, y, WIDE - 10, h, p["border"], r)      # Tabelle
++    sheet.rect(5 * s + 1, y * s + 1, (WIDE - 10) * s - 2, h * s - 2, p["field"], r)
++    rows = int((h - 4) // 9)
++    for n in range(rows):
++        at = y + 3 + 9 * n
++        if n == 1:
++            box(7, at - 1, WIDE - 14, 8, p["sel"])
++        box(11, at + 2, (44, 52, 36, 48, 40)[n % 5], 2, p["selfg"] if n == 1 else p["fg"])
++        status = ("behoben", "gemeldet", "angenommen", "bestätigt", "Entwurf")[n % 5]
++        if modern:
++            box(70, at, 20, 6, look.PILLS[status][0], r * .6)
++        else:
++            box(70, at + 2, 16, 2, p["muted"])
++    box(WIDE - 29, HIGH - 16, 20, 8, look.CALL if modern else p["button"], r * .6)      # wichtigster Knopf
++    return look.png([bytes(x) for x in sheet.rows], wide)
++
++
++def show(app, name: str, theme: str, form: str) -> tk.PhotoImage:
++    """name: jedes Bild gibt es einmal, beim nächsten Aufruf bekommt es nur einen neuen Inhalt."""
++    kept = app.__dict__.setdefault("samples", {})
++    data = base64.b64encode(draw(theme, form, app.scale))
++    if name in kept:
++        kept[name].configure(data=data)
++    else:
++        kept[name] = tk.PhotoImage(master=app, data=data)
++    return kept[name]
+diff --git a/settings.py b/settings.py
+index 27393e2..fb2dc37 100644
+--- a/settings.py
++++ b/settings.py
+@@ -14,6 +14,7 @@ import lang
+ import locate
+ import look
+ import places
++import sample
+ import tags
+ from lang import tr
+ from tips import tip
+@@ -152,12 +153,20 @@ class Settings(tk.Toplevel):
+ 
+     def _page_look(self, page):
+         app = self.app
+-        self.cmb = self._box(self.item(page, "Farbe"), 18, lambda i: app.set_theme(list(look.THEMES)[i]))
+-        self.cmb_form = self._box(self.item(page, "Form"), 18, lambda i: app.set_theme(form=list(look.FORMS)[i]))
+-        place = self.item(page, "Icon", "Gilt für Fenster, Taskleiste und Kopfzeile")
++        self.btn_looks: dict[tuple[str, str], ttk.Button] = {}
++        for key, title, names, across in (("theme", "Farbe", look.THEME_NAMES, 4), ("form", "Form", look.FORMS, 4)):
++            place = self.item(page, title, under=True)
++            for n, (value, name) in enumerate(names.items()):
++                b = self.btn_looks[key, value] = ttk.Button(place, text=name, compound="top", command=lambda k=key, v=value: self._look(k, v))
++                b.grid(row=n // across, column=n % across, padx=(0, 6), pady=(0, 6))
++        side = ttk.Frame(place)                              # neben der Form, sonst wird das Fenster bei 150 % zu hoch
++        side.grid(row=0, column=3, sticky="ne", padx=(int(24 * app.scale), 0))
++        ttk.Label(side, text="Icon").pack(anchor="w")
++        place = ttk.Frame(side)
++        place.pack()
+         self.btn_icons: dict[str, ttk.Button] = {}
+         for which, name in brand.ICONS.items():
+-            img = brand.small(app, which, round(64 * app.scale))
++            img = brand.small(app, which, round(48 * app.scale))
+             b = self.btn_icons[which] = ttk.Button(place, text=name, compound="top", command=lambda w=which: self._icon(w), **({"image": img} if img else {}))
+             b.pack(side="left", padx=(6, 0))
+         place = self.item(page, "Desktop", "Verknüpfung mit dem gewählten Icon. Sie startet dasselbe wie Starten.bat.")
+@@ -213,6 +222,10 @@ class Settings(tk.Toplevel):
+         app.version_button(self.item(page, "Version", "Was in jeder Version dazugekommen ist")).pack()
+         brand.about(page, app)
+ 
++    def _look(self, key: str, value: str):
++        self.app.set_theme(**{"name" if key == "theme" else "form": value})
++        self.relabel()
++
+     def _icon(self, which: str):
+         self.app.set_icon(which)
+         self.relabel()
+@@ -276,13 +289,14 @@ class Settings(tk.Toplevel):
+     def relabel(self):
+         """Nach einem Wechsel von Sprache, Farbe oder Form."""
+         self.picker.show()
+-        for box, names, key in ((self.cmb, look.THEME_NAMES, "theme"), (self.cmb_form, look.FORMS, "form")):
+-            box.configure(values=[tr(x) for x in names.values()])
+-            box.current(list(names).index(self.app.cfg[key]))
++        cfg = self.app.cfg
++        for (key, value), b in self.btn_looks.items():       # Farben in der Form von jetzt, Formen in der Farbe von jetzt
++            img = sample.show(self.app, f"{key} {value}", *((value, cfg["form"]) if key == "theme" else (cfg["theme"], value)))
++            b.configure(image=img, style="Pick.TButton" if value == cfg[key] else "TButton")
+         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
+         self.cmb_archive.current(self.app.cfg.get("archive") == "show")
+         for which, b in self.btn_icons.items():
+-            b.configure(style="Accent.TButton" if which == brand.chosen(self.app.cfg) else "TButton")
++            b.configure(style="Pick.TButton" if which == brand.chosen(self.app.cfg) else "TButton")
+         self.found = [ed for ed in EDITIONS if ed in self.app.editions()]
+         self.cmb_edition.configure(values=[tr(EDITIONS[ed]) for ed in self.found])
+         self.cmb_edition.set(tr(EDITIONS[self.app.edition]))
