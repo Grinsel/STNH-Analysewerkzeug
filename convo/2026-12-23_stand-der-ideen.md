@@ -267,6 +267,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G189 (R1, R2) | MIDAS: „Passt nicht zur Klasse“ (create_leader gegen leader_class) und vergebene, aber nicht definierte Eigenschaften | 1.166.0 |
 | G189 (R3–R7) | MIDAS: fünf weitere Verdachtsregeln zu Klassen, Stufen, Bedingungen, Wirkung und Symbol der Anführereigenschaften | 1.167.0 |
 | G189 (R8, R9) | MIDAS: keine wählbare Unterklasse je Klasse, Reichsart und Ratssitz, dazu „Rat im Spielstand …“ zum Zählen je Reich | 1.168.0 |
+| G191 | Sicherheit, Blick auf Runde 27: Statuszeilen, Kennungen aus Textlisten, Anhänge aus Falldateien, lange Texte | 1.168.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

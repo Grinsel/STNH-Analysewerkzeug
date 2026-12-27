@@ -11,7 +11,8 @@ import json
 import re
 import urllib.request
 
-PROTECT = re.compile(r"```.*?```|`[^`\n]+`|„[^“”\n]*[“”]|»[^«\n]*«|“[^”\n]*”|\"[^\"\n]+\"", re.S)
+# Die Längen sind begrenzt: Ein Text aus lauter öffnenden Zeichen hielte das Werkzeug sonst minutenlang an
+PROTECT = re.compile(r"```.{0,20000}?```|`[^`\n]{1,2000}`|„[^“”\n]{0,2000}[“”]|»[^«\n]{0,2000}«|“[^”\n]{0,2000}”|\"[^\"\n]{1,2000}\"", re.S)
 MARK = re.compile(r"⟦(\d+)⟧")
 
 

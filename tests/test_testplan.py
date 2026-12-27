@@ -97,6 +97,12 @@ class Points(unittest.TestCase):
         self.assertEqual(plan.merge(*tp.parse("[ ] 1.2 Xindi\n    Neues Spiel.\n")), (0, 1))
         self.assertEqual(tp.Plan(self.file).points[0]["linked"], "2026-12-25_232901")            # ohne die Zeile bleibt die Verknüpfung
 
+    def test_a_list_only_sets_what_belongs_to_a_point(self):
+        """Welchen Entwurf ein Punkt angelegt und was er an einem Fall geändert hat, weiß nur das Werkzeug."""
+        p = tp.parse("[ ] 1 a\n    case: ../../x\n    made: y\n    turned: behoben\n    was: gemeldet\n    said: 5\n    state: ok\n")[0][0]
+        self.assertEqual(({k for k in p if k in ("case", "made", "turned", "was", "said", "since")}, p["linked"], p["state"]), (set(), "", tp.OPEN))
+        self.assertIn("../../x", p["steps"])
+
     def test_order_by_empire_and_next(self):
         plan = tp.Plan(self.file)
         a, b, c, d = (plan.add(title=t, empire=e) for t, e in (("a", "X"), ("b", ""), ("c", "Y"), ("d", "X")))

@@ -74,7 +74,7 @@ def parse(text: str) -> tuple[list[dict], dict[str, str]]:
         loose = []
     for raw in text.replace("\t", "    ").splitlines():
         line = raw.strip()
-        if m := POINT.fullmatch(raw):
+        if m := POINT.fullmatch(line):
             close()
             n = NUMBER.fullmatch(m.group(2).strip())
             now = {"no": n.group(1) if n else "", "title": n.group(2).strip() if n else m.group(2).strip(), "empire": "", "head": head, "steps": "", "expect": "",

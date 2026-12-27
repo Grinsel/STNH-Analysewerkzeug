@@ -1,7 +1,7 @@
 # Siebenundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (Claude von Grinsel baut Punkt für Punkt)
-Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0. G188 in 1.164.1. G190 in 1.165.0. G189 R1 und R2 in 1.166.0. G189 R3 bis R7 in 1.167.0. G189 R8 und R9 in 1.168.0.
+Status: in Arbeit (alles gebaut, die Tests auf GitHub laufen noch)
+Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0. G188 in 1.164.1. G190 in 1.165.0. G189 R1 und R2 in 1.166.0. G189 R3 bis R7 in 1.167.0. G189 R8 und R9 in 1.168.0. G191 in 1.168.1.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -264,3 +264,35 @@ Gemessen an Grinsels Fassung 287b59. Das Grundspiel allein ergibt bei allen Rege
 | Staatselemente | Verspricht es einen Ratsposten oder ein Gebäude, das für diese Reichsart gesperrt ist? | Verdacht |
 
 Am ehesten lohnen sich aus meiner Sicht die drei mit „sicher“, denn sie nutzen dieselbe Suche wie R1 und R2. Welche davon möchtest du?
+
+### G191 Sicherheit, Blick auf diese Runde (1.168.1)
+
+- **G187, G185:** Kommentare gehen nur an `stnh-reports`, nur nach einer Rückfrage mit dem Text, und durch dieselbe Bereinigung wie ein Bericht. Eine Zeile `Status: …` oder `Fixed in: …` im Text wird entschärft, auch wenn sie jemand von Hand in die Vorschau tippt. Die echte Statuszeile hängt das Werkzeug erst danach an, allein aus der Auswahl im Fenster. Tests dazu gibt es für beide Fenster.
+- Beim Öffnen von „Nachgetestet“ fragt das Werkzeug GitHub, ob du dort Rechte hast, wenn du angemeldet bist und der Fall einen Bericht hat. Das ist nur lesend, geschieht aber ohne eigenen Klick. Steht in `SICHERHEIT.md`.
+- **G186:** Aus einer Textliste zählt nur eine Kennung der Form `2026-12-25_232901`, die es bei dir gibt. Sie wird nie zu einem Pfad. Was das Werkzeug sich selbst am Punkt merkt, kann eine Liste nicht setzen.
+- **Gefunden und behoben:** Ein Anhang in einer Falldatei konnte auf einen fremden Rechner zeigen, und das neue Fenster hätte dort nachgesehen. Und ein Text aus zehntausenden öffnenden Anführungszeichen hielt das Übersetzen lange auf, das war schon vor dieser Runde so.
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **Nachgetestet (G185):** eine Kopie des Xindi-Falls öffnen, im Bugreport „🔁 Nachgetestet …“. „3K Map“, neues Spiel, „✓ Ist behoben“. „＋ Noch eine Karte“, „1400+ Map“, „✗ Problem ist weiterhin vorhanden“. Unten steht der Nachtrag wie in deinem Beispiel und daneben, welcher Status daraus wird. „📋 Kopieren“: Der Fall steht danach auf „bestätigt“, eine KI läuft nicht.
+2. **Nachmeldung (G187):** an einem gemeldeten Fall „➕ Nachmeldung …“, etwas eintippen, „🌐 Ins Englische“, „📋 Kopieren“, schließen. In „Meldungen“ steht „➕ 1 offen“. Werkzeug neu starten, wieder öffnen, „steht im Forum“ anhaken.
+3. **Dasselbe ins Berichte-Repo:** bei einem Fall mit Bericht dort anmelden, „🌐 Ins Berichte-Repo“. In der Rückfrage steht genau der Text. **Das ist sofort öffentlich**, nimm am besten einen Fall, bei dem der Kommentar stimmt.
+4. **Status (G184):** Wie sieht das Hellgrün in „Meldungen“ aus? Danach „🔄 Abgleichen“: Der Fall darf dort nicht als „behoben“ gelten.
+5. **Testplan (G186):** Punkt 1.2 wählen, „🔗 Fall verknüpfen …“, Xindi-Fall. „Nein, Fehler“ öffnet „Nachgetestet“, es entsteht kein zweiter Fall. Dann „Ja, passt“: Der Fall wird hellgrün.
+6. **MIDAS, Anführereigenschaften (G189):** „▶ Prüfen, ohne KI“, nach der Art „Passt nicht zur Klasse“ filtern. In f97c0bb9 müssen es 172 Stellen mit 201 Einträgen sein, und unter „Gibt es nicht“ steht `leader_trait_curator`. Weicht etwas ab, schick mir bitte die Liste.
+7. **Rat im Spielstand (G189, R9):** Knopf rechts oben, einen Spielstand wählen, „▶ Zählen“. Bei Undine, Borg, Pralor und Cravic müssten deine Zahlen herauskommen.
+8. **Urteil (G188):** „7 Verdachtsfälle warten auf ein Urteil“ anklicken, es bleiben genau diese Zeilen. „🖥 Mit der lokalen KI prüfen“ sagt danach, dass sie fertig ist.
+9. **Sammelfälle (G190):** „💡 Sammelfälle vorschlagen …“, „Doppelter Wert“. Die fünf Eigenschaften aus deinem Entwurf sind nicht vorgewählt. Dann `leader_trait_tempImmortal` als „kein Fehler“ ablegen.
+
+### Nicht geprüft
+
+- Kein echter Kommentar ging ans Berichte-Repo, kein echter Status wurde dort gesetzt.
+- Keine echte Übersetzung und keine Anfrage an eine KI.
+- Das Aussehen der neuen Fenster hat niemand auf einem echten Bildschirm angesehen.
+- Alle Zahlen zu MIDAS stammen von Grinsels Fassung 287b59, nicht von f97c0bb9.
+
+### Fragen an Spock
+
+1. **G185:** Ist ein Fall schon „so gewollt“, „abgelehnt“ oder „behoben“, ändert „geht bei mir“ nichts am Status. Ist das in deinem Sinn?
+2. **G187:** Eine Nachmeldung gilt erst als erledigt, wenn sie im Forum steht, auch wenn sie im Repo schon steht. Oder soll einer von beiden Orten genügen?
+3. **G189:** Welche der Fragen zu Gebäuden, Technologien und Staatselementen soll ich bauen?

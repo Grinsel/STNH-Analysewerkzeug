@@ -191,6 +191,19 @@ class Following(AppCase):
         self.assertEqual((x["repo"], x["forum"]), (True, False))
         w.close()
 
+    def test_a_case_cannot_point_to_a_foreign_computer(self):
+        app, far = self.app, "//fremd/freigabe/a.png"
+        app._load_case(self.case("2026-12-22_100000", adds=[{"said": "x", "files": [far]}]))
+        real = Path.is_file
+
+        def is_file(p, *a, **k):
+            self.assertNotIn("fremd", str(p))
+            return real(p, *a, **k)
+        with mock.patch.object(Path, "is_file", is_file):
+            w = fu.show(app, "2026-12-22_100000")
+            self.assertEqual((w.attached, w.files()), ([far], []))
+            w.close()
+
     def test_picture_is_kept_with_the_case(self):
         app = self.app
         pic = self.app.CASES.parent / "neu.png"

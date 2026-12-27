@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.168.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Sicherheit: Texte aus sehr vielen Anführungszeichen oder Leerzeichen halten das Werkzeug beim Übersetzen und beim Einlesen eines Testplans nicht mehr auf",
+   "Sicherheit: Steht in einem Fall ein Anhang auf einem fremden Rechner, sieht das Werkzeug dort gar nicht erst nach"
+  ],
+  "en": [
+   "Security: texts made of very many quotation marks or spaces no longer hold up the tool when translating or reading a test plan",
+   "Security: if a case names an attachment on a foreign computer, the tool does not even look there"
+  ],
+  "fi": [
+   "Turvallisuus: tekstit, joissa on hyvin paljon lainausmerkkejä tai välilyöntejä, eivät enää jumita työkalua käännettäessä tai testisuunnitelmaa luettaessa",
+   "Turvallisuus: jos tapauksessa on liite vieraalla tietokoneella, työkalu ei edes katso sinne"
+  ]
+ },
+ {
   "version": "1.168.0",
   "datum": "27.12.2026",
   "de": [

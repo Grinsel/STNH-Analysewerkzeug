@@ -23,6 +23,7 @@ import cases as cs
 import devtalk
 import english
 import flow
+import guard
 import places
 import pullcase
 import report as rp
@@ -294,7 +295,7 @@ class Out(signwin.Signing, tk.Toplevel):
 
     def files(self) -> list[Path]:
         kept = self.app.files.copies(self.case) if self.attached else {}
-        return [p for x in self.attached if (p := kept.get(x) or Path(x)).is_file()]
+        return [p for x in self.attached if guard.there(p := kept.get(x) or Path(x))]      # der Pfad stammt aus dem Fall
 
     def pick_image(self):
         self.attach(filedialog.askopenfilenames(parent=self, filetypes=[("Bilder", "*.png *.jpg *.jpeg *.webp")]))
