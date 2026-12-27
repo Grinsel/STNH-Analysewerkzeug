@@ -132,7 +132,7 @@ def put(app, area, found: list, title: str, c: cs.Case | None, resp: str = "") -
         caseflow.write(app.CASES / f"{cid}.json", d)
         return cid, False
     if not followup.settle(app, c.id):
-        raise ValueError("Zu diesem Fall wird gerade etwas gesendet.")
+        raise ValueError("Zu diesem Fall ist noch ein Fenster offen. Bitte zuerst dort fertig werden.")
     app.report_page.link_entered()
     app.keep_case()                                          # im offenen Fall kann noch etwas Getipptes stehen
     d = json.loads(c.file.read_text(encoding="utf-8"))

@@ -110,7 +110,7 @@ def join(*parts: str) -> str:
 
 class Out(signwin.Signing, tk.Toplevel):
     """Alles, was mit dem fertigen Text geschieht. Wer davon erbt, baut oben seine Felder (fields) und sagt, was hineingehört (typed, compose, keep)."""
-    LESS = True
+    LESS = auto = True                                       # auto: Übersetzung und Anhänge gleich in den Fall
     KEY, HEAD, SIZE = "followup", "Nachmeldung", (860, 760)
 
     def __init__(self, app, case: str, account: signin.Account | None = None):
@@ -300,7 +300,8 @@ class Out(signwin.Signing, tk.Toplevel):
     def attach(self, more):
         """more = None nimmt alle heraus."""
         self.attached = [] if more is None else list(dict.fromkeys(self.attached + [str(Path(p)) for p in more]))
-        self.keep()
+        if self.auto:
+            self.keep()
         self.look()
 
     # ---------- Übersetzen ----------
@@ -328,7 +329,8 @@ class Out(signwin.Signing, tk.Toplevel):
             if got and self.text() == self.made and self.typed() == now:      # inzwischen Getipptes gilt
                 self.done = now, got
                 self.show()
-                self.keep()
+                if self.auto:
+                    self.keep()
                 self.lbl.configure(text="Übersetzt. Bitte lesen, bevor du es weitergibst.")
             else:
                 self.lbl.configure(text=f"Übersetzen fehlgeschlagen: {why}" if why else "Inzwischen hat sich der Text geändert. Bitte noch einmal übersetzen." if got else "Die lokale KI hat keine brauchbare Übersetzung geliefert.")
@@ -361,7 +363,7 @@ class Out(signwin.Signing, tk.Toplevel):
         no = self.no
         if self.busy or not no or not self.text() or not self.keep():
             return
-        body = tellrepo.calm(cs.private(self.text()))
+        body = "\n\n".join(x for x in (tellrepo.calm(cs.private(self.text())), self.order()) if x)
         ask = ["⚠ Vielleicht steht das schon dort."] * (self.var_repo.get() or self.unsure) + ["⚠ Dein Benutzername kommt im Text vor."] * tellrepo.named(body) + ["⚠ Ein Teil ist noch deutsch."] * bool(rp.german_left(body))
         if not messagebox.askyesno("Ins Berichte-Repo", "\n\n".join([f"Diesen Text öffentlich unter Bericht Nr. {no} schreiben, unter deinem GitHub-Namen?", *ask, body[:700] + (" …" if len(body) > 700 else "")]),
                                    icon="warning" if ask else "question", default="no" if ask else "yes", parent=self):
@@ -384,9 +386,17 @@ class Out(signwin.Signing, tk.Toplevel):
         if self.files():
             webbrowser.open(f"{pullcase.REPO}/issues/{no}")
 
+    def order(self) -> str:
+        """Zeile für das Repo, die nicht aus dem Text stammt."""
+        return ""
+
     def ticked(self):
         self.sent("forum", self.var_forum.get())
         self.sent("repo", self.var_repo.get())
+
+    def leave(self):
+        """Das Werkzeug geht zu."""
+        self.keep()
 
     def close(self):
         if self.sending:                                     # sonst wüsste niemand, ob es angekommen ist
@@ -537,8 +547,13 @@ class Window(Out):
         self.choose(at)
 
 
+def reported(app, case: str) -> bool:
+    c = next((c for c in app.known_cases if c.id == case), None)
+    return app.reported if app.case_id(create=False) == case else bool(c and not c.kind and (c.link or c.status not in cs.UNSENT))
+
+
 def settle(app, case: str) -> bool:
-    """Offene Fenster zu diesem Fall sichern und schließen, bevor das Werkzeug selbst etwas dazulegt. False = eines sendet gerade."""
+    """Offene Fenster zu diesem Fall sichern und schließen, bevor das Werkzeug selbst etwas dazulegt. False = eines bleibt offen."""
     for w in [w for w in app.winfo_children() if isinstance(w, Out) and w.case == case]:
         w.close()
         if w.winfo_exists():
@@ -548,8 +563,7 @@ def settle(app, case: str) -> bool:
 
 def show(app, case: str, last: bool = False) -> Window | None:
     """Ein Fenster je Fall. Nur für gemeldete: In einen Entwurf gehört Neues direkt hinein."""
-    c = next((c for c in app.known_cases if c.id == case), None)
-    if not (app.reported if app.case_id(create=False) == case else c and not c.kind and (c.link or c.status not in cs.UNSENT)):
+    if not reported(app, case):
         app.var_info.set("Nachmeldungen gibt es erst für gemeldete Fälle. In einen Entwurf schreibst du Neues direkt hinein.")
         return None
     for w in [w for w in app.winfo_children() if isinstance(w, Window) and w.case == case]:

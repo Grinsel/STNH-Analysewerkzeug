@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.162.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.163.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -550,8 +550,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - Gespeichert wird automatisch: kurz nach dem Tippen, nach der Suche, nach der Analyse, nach der Übersetzung, beim Paket, beim Laden eines anderen Falls und beim Schließen
   (`faelle\<Anlagezeit>.json`). Die Liste zeigt „zuletzt“ und „angelegt“, der geladene Fall ist **◀ aktuell**.
 - Vorn in der Liste steht der **Status**: Entwurf, bereit, gemeldet (Open), bestätigt, angenommen (To be Fixed), in Entwicklung behoben (Fixed in Dev), bitte nachtesten (Pending Beta Testing), Tester sagt: behoben (im Forum ebenfalls Pending Beta Testing), so gewollt (Working as Intended),
-  Bedienfehler (User Error), behoben und abgelehnt (Closed). In Klammern steht der Name im Forum, er erscheint auch beim Draufzeigen. **bitte nachtesten** steht von selbst unter „Bitte nachtesten?“: „Behoben“ stellt den Fall auf **Tester sagt: behoben** (hellgrün). „behoben“ ist für den Abschluss durch das Team und lässt sich weiter von Hand wählen,
-  „Noch da“ zurück auf bestätigt. **bereit** heißt: Der Bericht ist fertig und muss nur noch
+  Bedienfehler (User Error), behoben und abgelehnt (Closed). In Klammern steht der Name im Forum, er erscheint auch beim Draufzeigen. **bitte nachtesten** steht von selbst unter „Bitte nachtesten?“: Ist es weg, macht „🔁 Nachgetestet …“ daraus **Tester sagt: behoben** (hellgrün), sonst wieder bestätigt. „behoben“ ist für den Abschluss durch das Team und lässt sich weiter von Hand wählen. **bereit** heißt: Der Bericht ist fertig und muss nur noch
   eingefügt werden. Vorsortieren, mehrere analysieren und Zusammenlegen lassen ihn in Ruhe, mit dem Link wird er „gemeldet“. Ältere Fälle haben keinen, bis du
   im Reiter Bugreport einen wählst.
 - **Reiter 📋 Meldungen**: alle Fälle in einer Tabelle. Archivierte sind ausgeblendet, der Knopf rechts über der Tabelle nennt ihre Zahl und zeigt sie bis zum nächsten Start, auch Treffer der Suche. Unter ⚙ Einstellungen lassen sie sich **immer anzeigen**. Oben nach Status filtern oder suchen, an jeder passenden Überschrift mit **▾** auch nach mehreren Werten zugleich. Die Auswahllisten oben zeigen dasselbe, passt es nicht hinein, steht dort „mehrere“. Offene Rückfragen filterst du auch an „Titel“. Klick auf eine
@@ -606,9 +605,12 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   gemeldeten Fällen mit Warnung. Debug-Protokoll und Bugreport-Ordner bleiben.
 - **🔁 Bitte nachtesten?** (Reiter Meldungen, nur Beta, nach jeder neuen Version): zeigt gemeldete und bestätigte Fälle, deren Dateien sich
   seit der Meldung geändert haben. „selbst geändert“ heißt: genau dieses Event, Objekt oder dieser Text. „nur die Datei geändert“
-  heißt: etwas anderes in derselben Datei. Im Spiel nachtesten, dann **✓ Behoben** oder **✗ Noch da** klicken: Die englische Antwort
-  liegt in der Zwischenablage, mit **↗ Beitrag** öffnen und einfügen. „Behoben“ stellt auch den Status um. Der Fall erscheint erst
-  wieder, wenn sich danach noch einmal etwas ändert.
+  heißt: etwas anderes in derselben Datei. Im Spiel nachtesten, dann **🔁 Nachgetestet …**. Der Fall erscheint erst wieder, wenn sich danach noch einmal etwas ändert.
+- **🔁 Nachgetestet …** (Bugreport und „Meldungen“, dort auch im Rechtsklick, nur bei gemeldeten Fällen) hält das Ergebnis eines Nachtests fest, ganz ohne KI:
+  - Mod-Version prüfen, Karte wählen (leer, wenn sie egal ist), bei Bedarf „in einem neuen Spiel“ anhaken und **✓ Ist behoben** oder **✗ Problem ist weiterhin vorhanden** wählen. **＋ Noch eine Karte** gibt eine zweite Zeile mit eigenem Ergebnis.
+  - Darunter, was neu oder anders ist, auf Wunsch mit Bild oder Spielstand. Der englische Nachtrag setzt sich von selbst zusammen.
+  - **✓ Eintragen**, **📋 Kopieren** und **🌐 Ins Berichte-Repo** halten das Ergebnis am Fall fest. Neben „✓ Eintragen“ steht vorher, welcher Status daraus wird: Ist alles behoben, „Tester sagt: behoben“. War der Fall schon weiter und das Problem ist noch da, wieder „bestätigt“.
+  - Oben stehen alle Nachtests und welche Karte mit dieser Beta noch fehlt. Wird der Fall später doch analysiert, erfährt auch die KI davon.
 - **Schon gemeldet?** Nach der Suche und beim Laden erscheint unter der Liste ein Hinweis, wenn ein anderer Fall (auch
   aus dem Archiv) dieselbe Event-ID oder denselben Schlüssel nennt. Geprüft werden nur deine eigenen Fälle, nicht das Forum.
 - **Fallordner** (`fallordner\<Fall-ID>`): Bilder und Spielstände werden kopiert, sobald du sie anhängst. So bleibt der Stand

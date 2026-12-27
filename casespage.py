@@ -25,6 +25,7 @@ import merge
 import pullcase
 import reposync
 import retest
+import retested
 import suggest
 import tables
 import tags
@@ -84,6 +85,8 @@ class CasesPage:
         many.add(self.btn_talk)
         self.btn_add = tip(ttk.Button(many, text=followup.BUTTON, command=self.add_more, state="disabled"), "Neues zu einem gemeldeten Fall festhalten und weitergeben, ohne den Bericht zu ändern")
         many.add(self.btn_add)
+        self.btn_again = tip(ttk.Button(many, text=retested.BUTTON, command=self.tested, state="disabled"), "Ergebnis eines Nachtests festhalten, ohne KI. Der Status ändert sich mit")
+        many.add(self.btn_again)
         self.btn_many_local = ttk.Button(many, text="🖥  Lokal analysieren", command=lambda: self.analyse("ollama"))
         self.model = ""                                     # leer = wie oben eingestellt
         self.cmb_model = ttk.Combobox(many, state="readonly", width=20)
@@ -111,10 +114,6 @@ class CasesPage:
         self.chk_only = ttk.Checkbutton(row, text="nur diese", variable=self.var_only, command=self.fill, state="disabled")
         self.chk_only.pack(side="left", padx=8)
         self.var_retest = tk.StringVar(value="Zeigt gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben. Das ist keine Analyse und braucht keine KI.")
-        self.btn_still = ttk.Button(row, text="✗ Noch da: Antwort kopieren", command=lambda: self.answer(False), state="disabled")
-        self.btn_still.pack(side="right")
-        self.btn_fixed = ttk.Button(row, text="✓ Behoben: Antwort kopieren", command=lambda: self.answer(True), state="disabled")
-        self.btn_fixed.pack(side="right", padx=6)
         app._wrapped(ttk.Label(row, textvariable=self.var_retest, style="Muted.TLabel")).pack(side="left", fill="x", expand=True)
         self.var_info = tk.StringVar()
         told = ttk.Frame(page)
@@ -426,6 +425,7 @@ class CasesPage:
             one = self.shown.get(self.tree.selection()[0]) if n == 1 else None
             self.btn_talk.configure(text=devtalk.button(one.talks if one else 0), state="normal" if one and not one.kind else "disabled")
             self.btn_add.configure(text=followup.button(one.adds if one else 0), state="normal" if one and self._reported(one) else "disabled")
+            self.btn_again.configure(state="normal" if one and self._reported(one) else "disabled")
         self.bar.show(bool(n))
 
     @staticmethod
@@ -436,39 +436,11 @@ class CasesPage:
     def _show_hint(self):
         sel = [i for i in self.tree.selection() if i in self.hints]
         h = self.hints[sel[0]] if len(sel) == 1 else None
-        for b in (self.btn_fixed, self.btn_still):
-            b.configure(state="normal" if h else "disabled")
-        self.var_hint.set("" if h is None else "Die Entwickler bitten um einen Nachtest (Pending Beta Testing). Mit „Behoben“ oder „Noch da“ antworten, der Status ändert sich mit." if not h.direct + h.files else f"Geändert seit {h.since}: " + ", ".join((h.direct + h.files)[:8])
+        self.var_hint.set("" if h is None else "Die Entwickler bitten um einen Nachtest (Pending Beta Testing). Mit „🔁 Nachgetestet …“ antworten, der Status ändert sich mit." if not h.direct + h.files else f"Geändert seit {h.since}: " + ", ".join((h.direct + h.files)[:8])
                           + (f" (+{len(h.direct + h.files) - 8})" if len(h.direct + h.files) > 8 else ""))
         c = self.shown.get(self.tree.selection()[0]) if len(self.tree.selection()) == 1 else None
         if c and c.status in retest.OPEN and (more := newgame.advice(c.new_game, c.begun, rp.mod_hash(self.app.version))):
             self.var_hint.set(" ".join(x for x in (tr(self.var_hint.get()), tr(more)) if x))
-
-    def answer(self, fixed: bool):
-        """Antworttext in die Zwischenablage. Der Tester hat entschieden, das Werkzeug merkt sich die nachgetestete Version."""
-        sel = [self.shown[i] for i in self.tree.selection() if i in self.hints]
-        if len(sel) != 1:
-            return
-        app, c = self.app, sel[0]
-        h = self.hints[c.id]
-        app.copy_str(retest.answer(h, fixed))
-        new = cs.TESTED if fixed else "bestätigt" if c.status in (cs.RETEST, cs.TESTED) else ""      # nachgetestet und noch da: Die Bitte ist erledigt, der Fehler nicht
-        if c.id == app.case_id(create=False):
-            app._retested = h.now
-            if new:
-                app.report_page.set_status(new)
-            else:
-                app.save_case()
-            ok = True
-        else:
-            ok = cs.write_fields(c.file, retested=h.now, **({"status": new} if new else {}))
-        if ok:
-            del self.hints[c.id]
-        app.refresh_cases()
-        self.fill()
-        self._show_hint()
-        app.var_info.set("Antwort kopiert. Mit „↗ Beitrag“ den Beitrag öffnen und dort einfügen (Strg + V)." if ok else
-                         "Antwort kopiert, der Fall ließ sich aber nicht speichern.")
 
     def sort_by(self, col: str, more: bool = False):
         self.tree.table.step(col, more)
@@ -613,6 +585,7 @@ class CasesPage:
         m.add_command(label=tr(devtalk.button(sel[0].talks if one else 0)), command=self.dev_talk, state="normal" if one and not sel[0].kind and not busy else "disabled")
         if one and self._reported(sel[0]):                   # im Entwurf gehört Neues in den Bericht selbst
             m.add_command(label=tr(followup.button(sel[0].adds)), command=self.add_more, state="disabled" if busy else "normal")
+            m.add_command(label=tr(retested.BUTTON), command=self.tested, state="disabled" if busy else "normal")
         m.add_separator()
         m.add_command(label="⧉ " + tr("Zusammenlegen …") + (f" ({len(sel)})" if len(sel) > 1 else ""), command=self.join, state="normal" if len(sel) > 1 and not busy else "disabled")
         rest = [c for c in sel if not c.archived]
@@ -651,6 +624,10 @@ class CasesPage:
     def add_more(self) -> followup.Window | None:
         sel = self._chosen()
         return followup.show(self.app, sel[0].id) if len(sel) == 1 else None
+
+    def tested(self) -> retested.Window | None:
+        sel = self._chosen()
+        return retested.show(self.app, sel[0].id) if len(sel) == 1 else None
 
     def _idea_of(self, c: cs.Case) -> str:
         """Kennung des Vorschlags zu diesem Fall. Beim offenen Fall zählt, was das Fenster weiß."""

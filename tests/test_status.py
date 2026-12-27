@@ -123,7 +123,11 @@ class InTheTool(AppCase):
             page.tree.selection_set(a)
             page._show_hint()
             self.assertIn("bitten um einen Nachtest", page.var_hint.get())
-            page.answer(fixed)
+            w = page.tested()
+            w.var_version.set("v2")
+            w.rows[0].var_works.set("yes" if fixed else "no")
+            self.assertTrue(w.record())
+            w.close()
             self.assertEqual((self.saved(a)["status"], a in page.hints), (want, False))
         page.show_retest(False)                              # öffentliche Fassung
         cases.write_fields(app.CASES / f"{a}.json", status="bitte nachtesten")

@@ -1,7 +1,7 @@
 # Siebenundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel baut Punkt für Punkt)
-Ergebnis: G187 in 1.161.0. G184 in 1.162.0.
+Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -187,3 +187,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Alle Listen aus deinem Brief sind nachgezogen. Der Abgleich ordnet ihn zwischen „bitte nachtesten“ und „behoben“ ein und versteht „tester says fixed“ aus dem Repo.
 - Dein Hellgrün `#a6e3a1` ist auch bei Rot- und Grünschwäche von allen anderen Schildern zu unterscheiden, nachgerechnet. Eine eigene Ersatzfarbe braucht es nicht.
 - Das Berichte-Repo kennt den Status schon (`labels.json`, dein Commit fb79125), Name und Schreibweise stimmen überein.
+
+### G185 „🔁 Nachgetestet …“ (1.163.0)
+
+- Neues Modul `retested.py`, unten dasselbe Fenster wie bei der Nachmeldung. Der Nachtrag sieht genau so aus wie in deinem Beispiel, `still there` steht immer zuletzt. Ein Test sucht darin mit dem Muster aus `tools/build.py`: Beide Zeilen werden erkannt, und was jemand frei unter „Was ist neu?“ schreibt, zählt nie mit.
+- Neben „✓ Eintragen“ steht vorher, welcher Status daraus wird. Kopieren und Senden tragen ebenfalls ein. Schließt man ohne Eintragen, kommt eine Rückfrage.
+- **Eine Regel mehr als in deiner Tabelle:** Ist mit derselben Beta eine andere Karte noch kaputt, macht ein „behoben“ für diese Karte den Fall nicht hellgrün. Und hat das Team schon abgeschlossen (behoben, so gewollt, Bedienfehler, abgelehnt), ändert „geht bei mir“ daran nichts.
+- Die Zeile `Status: …` kommt nur bei Rechten im Repo dazu und nur, wenn der Nachtest den Status wirklich ändert. Sie steht nicht im Textfeld, sondern daneben, darum kann kein Text sie einschleusen. Eine selbst getippte wird entschärft.
+- Karten, die fehlen: alle drei bekannten, die aus dem Bericht und selbst eingetippte. War die Karte beim Fall nie ein Thema, steht nichts da.
+- „in einem neuen Spiel“ nicht angehakt heißt nur, dass nichts dazu im Nachtrag steht.

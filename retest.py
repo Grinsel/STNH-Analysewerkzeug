@@ -91,13 +91,3 @@ def check(repo: modnews.Repo, cases: list, progress=None) -> tuple[dict[str, Hin
         if hint.direct or hint.files:
             out[c.id] = hint
     return out, now, skipped
-
-
-def answer(hint: Hint, fixed: bool) -> str:
-    """Antwort für den Beitrag im Forum (englisch, Discord-Markdown)."""
-    result = "this is **fixed** for me." if fixed else "the bug is **still there**."
-    lines = [f"Retested with version `{hint.now}` (last checked with `{hint.since}`): {result}"]
-    names = hint.direct or hint.files
-    if names and not fixed:
-        lines.append("Changed since then: " + ", ".join(f"`{x}`" for x in names[:5]) + (f" and {len(names) - 5} more" if len(names) > 5 else ""))
-    return "\n".join(lines)

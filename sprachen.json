@@ -3055,14 +3055,6 @@
   "en": "only these",
   "fi": "vain nämä"
  },
- "✗ Noch da: Antwort kopieren": {
-  "en": "✗ Still there: copy reply",
-  "fi": "✗ Yhä olemassa: kopioi vastaus"
- },
- "✓ Behoben: Antwort kopieren": {
-  "en": "✓ Fixed: copy reply",
-  "fi": "✓ Korjattu: kopioi vastaus"
- },
  "Nachtesten": {
   "en": "Retest",
   "fi": "Uusi testi"
@@ -3098,14 +3090,6 @@
  "Geändert seit {}: {}": {
   "en": "Changed since {}: {}",
   "fi": "Muuttunut version {} jälkeen: {}"
- },
- "Antwort kopiert. Mit „↗ Beitrag“ den Beitrag öffnen und dort einfügen (Strg + V).": {
-  "en": "Reply copied. Open the post with ‘↗ Post’ and paste it there (Ctrl + V).",
-  "fi": "Vastaus kopioitu. Avaa viesti painikkeella ”↗ Viesti” ja liitä se siihen (Ctrl + V)."
- },
- "Antwort kopiert, der Fall ließ sich aber nicht speichern.": {
-  "en": "Reply copied, but the case could not be saved.",
-  "fi": "Vastaus kopioitu, mutta tapausta ei voitu tallentaa."
  },
  "Neue Beta-Version {} (vorher {}) – Reiter „Mod-Versionen“ zeigt, was neu ist, Reiter „Meldungen“, was du bitte nachtestest.": {
   "en": "New beta version {} (previously {}) – the ‘Mod versions’ tab shows what is new, the ‘Reports’ tab what to retest.",
@@ -6590,10 +6574,6 @@
  "im Forum erbeten": {
   "en": "requested in the forum",
   "fi": "pyydetty foorumilla"
- },
- "Die Entwickler bitten um einen Nachtest (Pending Beta Testing). Mit „Behoben“ oder „Noch da“ antworten, der Status ändert sich mit.": {
-  "en": "The developers ask for a retest (Pending Beta Testing). Answer with \"Fixed\" or \"Still there\", the status changes with it.",
-  "fi": "Kehittäjät pyytävät uudelleentestausta (Pending Beta Testing). Vastaa \"Korjattu\" tai \"Yhä olemassa\", tila muuttuu samalla."
  },
  "💡 Vorschlag daraus machen …": {
   "en": "💡 Turn into a suggestion …",
@@ -11343,10 +11323,6 @@
   "en": "Record and pass on something new about this case without changing the report",
   "fi": "Kirjaa ja välitä uutta tietoa tästä tapauksesta muuttamatta raporttia"
  },
- "Zu diesem Fall wird gerade etwas gesendet.": {
-  "en": "Something is being sent for this case right now.",
-  "fi": "Tästä tapauksesta lähetetään juuri jotakin."
- },
  "Der Fall ist schon gemeldet. Danach liegt eine Nachmeldung zum Weitergeben bereit.": {
   "en": "The case has already been reported. Afterwards a follow-up is ready to pass on.",
   "fi": "Tapaus on jo ilmoitettu. Sen jälkeen lisäilmoitus on valmiina välitettäväksi."
@@ -11546,5 +11522,141 @@
  "Du hast es nachgetestet, jetzt ist das Team dran.": {
   "en": "You have retested it, now it is the team's turn.",
   "fi": "Olet testannut sen uudelleen, nyt on tiimin vuoro."
+ },
+ "🔁 Nachgetestet …": {
+  "en": "🔁 Retested …",
+  "fi": "🔁 Testattu uudelleen …"
+ },
+ "Nachgetestet": {
+  "en": "Retested",
+  "fi": "Testattu uudelleen"
+ },
+ "Ergebnis eines Nachtests festhalten, ohne KI. Der Status ändert sich mit": {
+  "en": "Record the result of a retest, without AI. The status changes with it",
+  "fi": "Kirjaa uusintatestin tulos ilman tekoälyä. Tila muuttuu samalla"
+ },
+ "Die Entwickler bitten um einen Nachtest (Pending Beta Testing). Mit „🔁 Nachgetestet …“ antworten, der Status ändert sich mit.": {
+  "en": "The developers ask for a retest (Pending Beta Testing). Answer with “🔁 Retested …”, the status changes with it.",
+  "fi": "Kehittäjät pyytävät uusintatestiä (Pending Beta Testing). Vastaa painikkeella ”🔁 Testattu uudelleen …”, tila muuttuu samalla."
+ },
+ "Zu diesem Fall ist noch ein Fenster offen. Bitte zuerst dort fertig werden.": {
+  "en": "A window for this case is still open. Please finish there first.",
+  "fi": "Tästä tapauksesta on vielä ikkuna auki. Tee se ensin loppuun."
+ },
+ "Diese Karte weglassen": {
+  "en": "Leave this map out",
+  "fi": "Jätä tämä kartta pois"
+ },
+ "Hält das Ergebnis am Fall fest und ändert den Status. Kopieren und Senden tragen es ebenfalls ein": {
+  "en": "Records the result with the case and changes the status. Copying and sending record it as well",
+  "fi": "Kirjaa tuloksen tapaukseen ja muuttaa tilan. Myös kopiointi ja lähetys kirjaavat sen"
+ },
+ "Bitte die Mod-Version eintragen.": {
+  "en": "Please enter the mod version.",
+  "fi": "Kirjoita modin versio."
+ },
+ "Nachtesten gibt es erst für gemeldete Fälle.": {
+  "en": "Retesting is only for reported cases.",
+  "fi": "Uusintatestaus on vain ilmoitetuille tapauksille."
+ },
+ "in einem neuen Spiel": {
+  "en": "in a new game",
+  "fi": "uudessa pelissä"
+ },
+ "Leer lassen, wenn die Karte egal ist": {
+  "en": "Leave empty if the map does not matter",
+  "fi": "Jätä tyhjäksi, jos kartalla ei ole väliä"
+ },
+ "＋ Noch eine Karte": {
+  "en": "＋ Another map",
+  "fi": "＋ Vielä yksi kartta"
+ },
+ "Bitte je Karte „behoben“ oder „weiterhin vorhanden“ wählen.": {
+  "en": "Please choose “fixed” or “still there” for each map.",
+  "fi": "Valitse jokaiselle kartalle ”korjattu” tai ”yhä olemassa”."
+ },
+ "Eingetragen. Zum Weitergeben kopieren oder ins Repo senden. Der Nachtrag liegt auch unter „➕ Nachmeldung“.": {
+  "en": "Recorded. Copy it or send it to the repo to pass it on. The reply is also under “➕ Follow-up”.",
+  "fi": "Kirjattu. Välitä se kopioimalla tai lähettämällä repoon. Teksti on myös kohdassa ”➕ Lisäilmoitus”."
+ },
+ "Nachtest löschen": {
+  "en": "Delete retest",
+  "fi": "Poista uusintatesti"
+ },
+ "Diesen Nachtest löschen?\n\n{}, {}, {}\n\nDer Status und schon Gesendetes ändern sich dadurch nicht.": {
+  "en": "Delete this retest?\n\n{}, {}, {}\n\nThe status and what has already been sent do not change.",
+  "fi": "Poistetaanko tämä uusintatesti?\n\n{}, {}, {}\n\nTila ja jo lähetetyt viestit eivät muutu."
+ },
+ "Nachtest eintragen": {
+  "en": "Record retest",
+  "fi": "Kirjaa uusintatesti"
+ },
+ "Der Nachtest ist noch nicht eingetragen. Jetzt eintragen?": {
+  "en": "The retest has not been recorded yet. Record it now?",
+  "fi": "Uusintatestiä ei ole vielä kirjattu. Kirjataanko se nyt?"
+ },
+ "Nein schließt das Fenster, ohne etwas zu ändern.": {
+  "en": "No closes the window without changing anything.",
+  "fi": "Ei sulkee ikkunan muuttamatta mitään."
+ },
+ "Er war schon „behoben“, der Bericht im Repo ist dann geschlossen.": {
+  "en": "It was already “fixed”, so the report in the repo is closed.",
+  "fi": "Se oli jo ”korjattu”, joten raportti repossa on suljettu."
+ },
+ "Im Repo kommt dazu: {}": {
+  "en": "Added in the repo: {}",
+  "fi": "Repoon lisätään: {}"
+ },
+ "Mit dieser Beta noch nicht getestet: {}": {
+  "en": "Not tested with this beta yet: {}",
+  "fi": "Ei vielä testattu tällä betalla: {}"
+ },
+ "Eine Karte steht doppelt da.": {
+  "en": "One map is listed twice.",
+  "fi": "Yksi kartta on kahdesti."
+ },
+ "✓ Ist behoben": {
+  "en": "✓ Is fixed",
+  "fi": "✓ On korjattu"
+ },
+ "✗ Problem ist weiterhin vorhanden": {
+  "en": "✗ Problem is still there",
+  "fi": "✗ Ongelma on yhä olemassa"
+ },
+ "Womit getestet?": {
+  "en": "Tested with what?",
+  "fi": "Millä testattu?"
+ },
+ "Was ist neu oder anders? Darf leer bleiben": {
+  "en": "What is new or different? May stay empty",
+  "fi": "Mitä uutta tai erilaista? Voi jäädä tyhjäksi"
+ },
+ "Der Fall wird danach „{}“.": {
+  "en": "The case will then be “{}”.",
+  "fi": "Tapauksen tilaksi tulee ”{}”."
+ },
+ "Der Status bleibt „{}“.": {
+  "en": "The status stays “{}”.",
+  "fi": "Tila säilyy: ”{}”."
+ },
+ "Status: „{}“.": {
+  "en": "Status: “{}”.",
+  "fi": "Tila: ”{}”."
+ },
+ "✓ Eintragen": {
+  "en": "✓ Record",
+  "fi": "✓ Kirjaa"
+ },
+ "✓ Eingetragen": {
+  "en": "✓ Recorded",
+  "fi": "✓ Kirjattu"
+ },
+ "neues Spiel": {
+  "en": "new game",
+  "fi": "uusi peli"
+ },
+ "Karte:": {
+  "en": "Map:",
+  "fi": "Kartta:"
  }
 }

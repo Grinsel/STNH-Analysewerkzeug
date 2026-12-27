@@ -260,6 +260,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G182 | Sicherheit geprüft, Blick auf Runde 26 | 1.160.2 |
 | G187 | „➕ Nachmeldung …“ an gemeldeten Fällen: Text, Stelle, Bild, Spielstand, englische Vorschau, kopieren oder als Kommentar ins Berichte-Repo, mit Vermerk je Ort. Spalte und Filter in „Meldungen“, auch für das Anhängen aus MIDAS | 1.161.0 |
 | G184 | Status „Tester sagt: behoben“ mit hellgrünem Schild, in Auswahl, Filter, Abgleich, Entwickler-Verlauf, Urteilen und Regeln | 1.162.0 |
+| G185 | „🔁 Nachgetestet …“: Beta, Karten mit Ergebnis, fester englischer Nachtrag ohne KI, Status zieht mit, Liste der Nachtests am Fall und in der Anfrage an die KI | 1.163.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

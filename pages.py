@@ -38,6 +38,7 @@ import pullcase
 
 import realms
 import report as rp
+import retested
 import scriptedit
 import stepkeys
 import steps
@@ -335,6 +336,7 @@ class ReportPage(stepkeys.StepKeys):
         self.row_after = ttk.Frame(about)                    # kommt mit dem Melden
         self.btn_add = tip(ttk.Button(self.row_after, command=lambda: followup.show(app, app.case_id(create=False))), "Neues zu diesem Fall festhalten und weitergeben, ohne den Bericht zu ändern")
         self.btn_add.pack(side="left")
+        tip(ttk.Button(self.row_after, text=retested.BUTTON, command=lambda: retested.show(app, app.case_id(create=False))), "Ergebnis eines Nachtests festhalten, ohne KI. Der Status ändert sich mit").pack(side="left", padx=(6, 0))
         self.lbl_add = app._wrapped(ttk.Label(self.row_after, style="Muted.TLabel"))
         self.lbl_add.pack(side="left", fill="x", expand=True, padx=8)
         self.status, self._saved_link = cs.STATUS[0], ""

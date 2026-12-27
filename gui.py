@@ -82,6 +82,7 @@ import proof
 import proposals
 import precheck
 import reposync
+import retested
 import rulelab
 import scanner
 import scriptedit
@@ -109,7 +110,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.162.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.163.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -568,6 +569,7 @@ class App(tk.Tk):
         self._report = ""                                                    # Bericht im Berichte-Repo, aus dem der Fall stammt (pullcase.py)
         self._dialog: list[dict] = []                                        # Rückfragen der Entwickler (devtalk.py)
         self._adds: list[dict] = []                                          # Nachmeldungen nach dem Melden (followup.py)
+        self._retests: list[dict] = []                                       # Nachtests im Spiel (retested.py)
         self._typos, self._typos_ok, self._found_typos = [], [], []          # „Meintest du …?“ und was der Tester so lassen will (typos.py)
         self._then = None                                                    # was nach der laufenden Suche von selbst weitergeht: (Fall, Aufruf)
         self._stages, self._stage_ctx = {}, ""                               # großer Fall: Stand der Schritte (stages.py)
@@ -2794,7 +2796,7 @@ class App(tk.Tk):
                 return
             review_on, no_check = False, f"{self.engine_name(rev_engine)} wurde nicht gefragt. Die eingefügte Antwort ist nicht gegengeprüft."
         agreed = set() if self.batch else set(self._paid)    # wozu der Tester gerade Ja gesagt hat
-        saves = self._mode_note() + self._save_part()
+        saves = self._mode_note() + retested.for_ai(self._retests) + self._save_part()
         ctx = self._bug_ctx_text or "(Es wurde vorher nicht gesucht – bitte selbst in den Dateien suchen.)"
         if engine in ("claude", "copy") and len(ctx) > 15000:
             ctx = ctx[:15000] + "\n… (gekürzt – bitte bei Bedarf selbst in den Dateien nachsehen)"
@@ -3553,7 +3555,8 @@ class App(tk.Tk):
             follow += "\n\nSpielstände zu diesem Fall:\n" + self._save_part()
         desc = bugsearch.split_task(self.txt_desc.get("1.0", "end").strip())[0]
         follow += "\n\n" + self._mode_note() if self._mode_note() else ""
-        fresh = bugsearch.build_bug_prompt(desc, self._mode_note() + self._save_part() + self._bug_ctx_text[:15000], with_tools=True)
+        follow += "\n\n" + retested.for_ai(self._retests) if self._retests else ""
+        fresh = bugsearch.build_bug_prompt(desc, self._mode_note() + retested.for_ai(self._retests) + self._save_part() + self._bug_ctx_text[:15000], with_tools=True)
         if getattr(self, "_last_bug_analysis", ""):
             fresh += "\n\nBisherige Analyse (kann falsch sein):\n\"\"\"" + self._last_bug_analysis + "\"\"\""
         fresh += state + earlier + f"\n\n{who}:\n\"\"\"{question}\"\"\"" + rules
@@ -4000,7 +4003,7 @@ class App(tk.Tk):
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
              "log_ids": self._log_ids, "retested": self._retested, "new_game": self.var_new_game.get(), "auto": self._auto, **({"proof": self._proof} if self._auto else {}), "suggestion": self._to_suggestion, "triage": self._triage,
-             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok), ("dialog", self._dialog), ("adds", self._adds), ("answers", self._answers), ("report", self._report), ("sent", self._sent)) if v},
+             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok), ("dialog", self._dialog), ("adds", self._adds), ("retests", self._retests), ("answers", self._answers), ("report", self._report), ("sent", self._sent)) if v},
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
 
@@ -4096,7 +4099,7 @@ class App(tk.Tk):
         self._typos_ok = [str(w) for w in d.get("typos_ok") or []]
         self._dialog, self._report = devtalk.clean(d.get("dialog")), str(d.get("report") or "")
         self._sent = d.get("sent") is True
-        self._adds = followup.clean(d.get("adds"))
+        self._adds, self._retests = followup.clean(d.get("adds")), retested.clean(d.get("retests"))
         self._answers = [x for x in d.get("answers") or [] if isinstance(x, dict)]
         self.show_typos()
         self._merged, self._merged_into = d.get("merged") or [], d["merged_into"] if isinstance(d.get("merged_into"), dict) else {}
@@ -4257,7 +4260,7 @@ class App(tk.Tk):
         self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
         self._to_suggestion, self._triage = "", {}
         self._merged, self._merged_into, self._stages = [], {}, {}
-        self._typos, self._typos_ok, self._dialog, self._adds, self._answers, self._report, self._sent = [], [], [], [], [], "", False
+        self._typos, self._typos_ok, self._dialog, self._adds, self._retests, self._answers, self._report, self._sent = [], [], [], [], [], [], "", False
         self.show_typos()
         self._show_saves()
         self.deps_page.set_events([])
@@ -4797,8 +4800,10 @@ class App(tk.Tk):
         self.text_page.keep_typed()
         for win in [w for w in self.winfo_children() if isinstance(w, paste_box.Window)]:
             win.keep()
-        for win in [w for w in self.winfo_children() if isinstance(w, (troublewin.Window, followup.Out))]:
+        for win in [w for w in self.winfo_children() if isinstance(w, troublewin.Window)]:
             win.keep()
+        for win in [w for w in self.winfo_children() if isinstance(w, followup.Out)]:
+            win.leave()
         for win in [w for w in self.winfo_children() if isinstance(w, scriptedit.Window)]:
             win.leave()                                      # Ungespeichertes liegt beim nächsten Öffnen wieder bereit
         if self._testplan and self._testplan.winfo_exists():

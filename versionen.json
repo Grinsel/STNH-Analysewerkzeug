@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.163.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu: „🔁 Nachgetestet …“ an jedem gemeldeten Fall. Karte und Ergebnis wählen, der englische Nachtrag setzt sich von selbst zusammen, ganz ohne KI. Auch mehrere Karten mit verschiedenem Ergebnis",
+   "Der Status ändert sich mit: „Tester sagt: behoben“, wenn alles weg ist, sonst wieder „bestätigt“. Vorher steht da, was passieren wird",
+   "Der Fall merkt sich alle Nachtests und zeigt, welche Karte mit dieser Beta noch fehlt. Die beiden Knöpfe „Antwort kopieren“ sind dafür weg"
+  ],
+  "en": [
+   "New: “🔁 Retested …” on every reported case. Choose map and result, the English reply is put together by itself, entirely without AI. Several maps with different results are possible",
+   "The status changes with it: “tester says fixed” if everything is gone, otherwise back to “confirmed”. You see beforehand what will happen",
+   "The case remembers all retests and shows which map is still missing with this beta. The two “copy reply” buttons are gone in return"
+  ],
+  "fi": [
+   "Uutta: ”🔁 Testattu uudelleen …” jokaisessa ilmoitetussa tapauksessa. Valitse kartta ja tulos, englanninkielinen vastaus syntyy itsestään, täysin ilman tekoälyä. Myös useita karttoja eri tuloksin",
+   "Tila muuttuu samalla: ”testaaja: korjattu”, jos kaikki on kunnossa, muuten takaisin tilaan ”vahvistettu”. Näet etukäteen, mitä tapahtuu",
+   "Tapaus muistaa kaikki uusintatestit ja näyttää, mikä kartta tällä betalla vielä puuttuu. Kaksi ”kopioi vastaus” -painiketta ovat poistuneet"
+  ]
+ },
+ {
   "version": "1.162.0",
   "datum": "27.12.2026",
   "de": [
