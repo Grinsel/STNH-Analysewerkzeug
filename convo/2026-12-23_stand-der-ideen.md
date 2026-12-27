@@ -226,6 +226,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G146 | Benchmarks auch mit Gemini | 1.141.0 |
 | G147 | Sicherheit geprüft, Blick auf Runde 24 | 1.141.1 |
 | G150 | Senkrechter Rollbalken überall ganz zu sehen | 1.141.2 |
+| G151 | Git von Fork wird gefunden, richtiger Rat ohne Git | 1.141.3 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

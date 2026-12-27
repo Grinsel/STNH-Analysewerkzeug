@@ -674,8 +674,8 @@ class ReportPage(stepkeys.StepKeys):
                 self._auto_start = True
                 self.app.var_info.set(f"Savegame-Start-Version {start} (Kampagne begonnen um "
                                       f"{vs.fmt(vs.campaign_start_time(p))}, laut Git-Verlauf)")
-            elif not vs.find_git():
-                self.app.var_info.set("Git nicht gefunden – Savegame-Start-Version bitte von Hand wählen.")
+            elif not vs.reflog(Path(self.app.var_mod.get())):
+                self.app.var_info.set("Im Mod-Ordner steht nicht, wann welche Version da war. Bitte „Spielstand begonnen mit“ von Hand wählen.")
             else:
                 self.app.var_info.set("Startversion unbekannt (Kampagne älter als dein Klon) – bitte von Hand.")
         self.app.sync_files()

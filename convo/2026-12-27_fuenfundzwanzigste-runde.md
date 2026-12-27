@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -266,3 +266,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Der Balken ist 14 Pixel breit mal Vergrößerung, senkrecht und waagerecht. Der Testplan behält seinen breiteren für den Finger.
 - Der Griff hat eine eigene Farbe zwischen Knopf und gedämpfter Schrift, je Design berechnet.
 - Neuer Test: jede Tabelle in jedem Reiter, Fenster 1000 × 660, „Rund“ und „Klassisch“.
+
+### G151 Git von Fork (1.141.3)
+
+- `find_git` sucht auch unter `Fork\git\*`, die alten Wege bleiben. Über alle Ordner von Fork hinweg gewinnt die höchste Nummer, als Zahl verglichen.
+- „Einrichtung prüfen“: Fehlt `git.exe` und der Verlauf der Mod ist lesbar, steht dort „–“. Ein „✗“ gibt es nur noch, wenn der Verlauf selbst fehlt.
+- Beim Spielstand nennt der Hinweis jetzt den wahren Grund: Im Mod-Ordner steht nicht, wann welche Version da war.

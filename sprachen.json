@@ -1247,10 +1247,6 @@
   "en": "Save start version {} (campaign started around {}, according to the Git history)",
   "fi": "Tallennuksen aloitusversio {} (kampanja alkoi noin {}, Git-historian mukaan)"
  },
- "Git nicht gefunden – Savegame-Start-Version bitte von Hand wählen.": {
-  "en": "Git not found – please choose the save start version by hand.",
-  "fi": "Gitiä ei löytynyt – valitse tallennuksen aloitusversio käsin."
- },
  "Startversion unbekannt (Kampagne älter als dein Klon) – bitte von Hand.": {
   "en": "Start version unknown (campaign older than your clone) – please enter by hand.",
   "fi": "Aloitusversio tuntematon (kampanja on vanhempi kuin kloonisi) – anna käsin."
@@ -9135,10 +9131,6 @@
   "en": "not found",
   "fi": "ei löytynyt"
  },
- "Git für Windows oder Fork installieren. Ohne Git kennt das Werkzeug keine Änderungen zwischen zwei Mod-Versionen.": {
-  "en": "Install Git for Windows or Fork. Without Git the tool does not know the changes between two mod versions.",
-  "fi": "Asenna Git for Windows tai Fork. Ilman Gitiä työkalu ei tunne kahden modiversion välisiä muutoksia."
- },
  "nicht eingerichtet, für die öffentliche Fassung nicht nötig": {
   "en": "not set up, not needed for the public version",
   "fi": "ei käytössä, ei tarvita julkiselle versiolle"
@@ -9798,5 +9790,21 @@
  "Prüft deine lokalen KIs mit Fällen, deren Lösung feststeht, auf Wunsch auch eine eingerichtete KI im Internet. Bewertet wird ohne KI, Claude wird nie gefragt. Es gibt absichtlich keine Gesamtnote: Treffer, falsche Alarme und Zeit stehen nebeneinander.": {
   "en": "Checks your local AIs with cases whose solution is known, and if you like also an AI on the internet that you have set up. Scoring works without AI, Claude is never asked. There is deliberately no overall grade: hits, false alarms and time stand side by side.",
   "fi": "Tarkistaa paikalliset tekoälysi tapauksilla, joiden ratkaisu tunnetaan, ja halutessasi myös käyttöön ottamasi internetissä olevan tekoälyn. Pisteytys toimii ilman tekoälyä, Claudelta ei koskaan kysytä. Kokonaisarvosanaa ei tarkoituksella ole: osumat, väärät hälytykset ja aika ovat rinnakkain."
+ },
+ "Im Mod-Ordner steht nicht, wann welche Version da war. Bitte „Spielstand begonnen mit“ von Hand wählen.": {
+  "en": "The mod folder does not say which version was there when. Please choose “Save started with” by hand.",
+  "fi": "Modikansiosta ei selviä, mikä versio oli käytössä milloinkin. Valitse aloitusversio käsin."
+ },
+ "nicht gefunden, nicht nötig: Der Verlauf der Mod ist auch so lesbar": {
+  "en": "not found, not needed: the history of the mod can be read without it",
+  "fi": "ei löytynyt, ei tarvita: modin historia on luettavissa muutenkin"
+ },
+ "Der Verlauf der Mod ist nicht lesbar": {
+  "en": "The history of the mod cannot be read",
+  "fi": "Modin historiaa ei voi lukea"
+ },
+ "Die Beta mit Fork oder Git für Windows neu holen (klonen). Ohne ihren Verlauf kennt das Werkzeug keine Änderungen zwischen zwei Mod-Versionen.": {
+  "en": "Get the beta again with Fork or Git for Windows (clone). Without its history the tool does not know the changes between two mod versions.",
+  "fi": "Hae beta uudelleen Forkilla tai Git for Windowsilla (kloonaa). Ilman historiaa työkalu ei tunne kahden modiversion välisiä muutoksia."
  }
 }

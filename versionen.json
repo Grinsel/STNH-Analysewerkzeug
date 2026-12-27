@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.141.3",
+  "datum": "27.12.2026",
+  "de": [
+   "Das Git, das Fork mitbringt, wird jetzt auch im neueren Ordner von Fork gefunden",
+   "„Einrichtung prüfen“: Ein fehlendes Git ist kein Fehler mehr, solange der Verlauf der Mod lesbar ist"
+  ],
+  "en": [
+   "The Git that comes with Fork is now also found in Fork’s newer folder",
+   "“Check the setup”: a missing Git is no longer a fault as long as the history of the mod can be read"
+  ],
+  "fi": [
+   "Forkin mukana tuleva Git löytyy nyt myös Forkin uudemmasta kansiosta",
+   "Asetusten tarkistus: puuttuva Git ei ole enää virhe, kunhan modin historia on luettavissa"
+  ]
+ },
+ {
   "version": "1.141.2",
   "datum": "27.12.2026",
   "de": [

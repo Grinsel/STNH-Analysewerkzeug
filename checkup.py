@@ -90,12 +90,15 @@ def mod(s: Setup):
     root = Path(s.cfg.get("mod_root") or "?")
     beta = locate.edition(str(root)) == locate.BETA
     git = vs.find_git()
+    last = vs.recent_versions(root, 1) if beta else []       # liest den Verlauf auch ohne git.exe
     if git:
         yield Row(GOOD, "Git", git)
+    elif not beta:
+        yield Row(NONE, "Git", "nicht eingerichtet, für die öffentliche Fassung nicht nötig")
+    elif last:
+        yield Row(NONE, "Git", "nicht gefunden, nicht nötig: Der Verlauf der Mod ist auch so lesbar")
     else:
-        yield Row(BAD, "Git", "nicht gefunden", "Git für Windows oder Fork installieren. Ohne Git kennt das Werkzeug keine Änderungen zwischen zwei Mod-Versionen.") if beta else \
-            Row(NONE, "Git", "nicht eingerichtet, für die öffentliche Fassung nicht nötig")
-    last = vs.recent_versions(root, 1) if beta else []
+        yield Row(BAD, "Git", "Der Verlauf der Mod ist nicht lesbar", "Die Beta mit Fork oder Git für Windows neu holen (klonen). Ohne ihren Verlauf kennt das Werkzeug keine Änderungen zwischen zwei Mod-Versionen.")
     if last:
         yield Row(GOOD, "Stand der Mod", f"{last[0][0]} vom {last[0][1]}")
     elif s.beta:
