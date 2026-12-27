@@ -254,6 +254,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G173 | Einstellung bei Farbschwäche | 1.157.0 |
 | G177 | „Regeln messen“ mit Anleitung | 1.157.1 |
 | G171 | Hänger genauer festhalten | 1.158.0 |
+| G170 | MIDAS: Sammelfälle selbst vorschlagen | 1.159.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -1,7 +1,7 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel)
-Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173) 1.157.1 (G177) 1.158.0 (G171)
+Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173) 1.157.1 (G177) 1.158.0 (G171) 1.159.0 (G170)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -211,3 +211,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Menü offen oder Fenster festgehalten:** steht als „Kein Fehler“ im Protokoll, nicht in `haenger.log`, und es kommt keine Meldung. Löst es sich danach nicht auf, zählt es doch als Hänger.
 - @@MENU@@
 - Zu deinen 266 Sekunden vom 27.12. lässt sich im Nachhinein nichts mehr sagen. Beim nächsten Mal steht es da.
+
+### G170 MIDAS schlägt Sammelfälle vor (1.159.0)
+
+- „💡 Sammelfälle vorschlagen …“ rechts neben der Suche. Regel: gleiche Art des Fehlers und gleiche Zuständigkeit, ohne KI. Ein einzelner Fund wird kein Vorschlag, außer er passt zu einem vorhandenen Sammelfall.
+- Je Vorschlag: Titel, Anzahl, davon bestätigt, wie viele dabei sind, Zuständigkeit und wohin. Darunter die Funde, ein Klick nimmt sie heraus oder dazu.
+- Vorgewählt sind nur sichere und bestätigte. Wer Unbestätigtes dazunimmt, bekommt einen Fall mit dem Schild „Unbestätigt“, wie in G166. Widerlegtes und Bekanntes fehlt.
+- **Vorhandener Fall:** Hat ein offener Sammelfall schon mindestens zwei Funde derselben Art, aus demselben Bereich und mit derselben Zuständigkeit, steht dort „anhängen“. Umstellen auf „neuer Fall“ geht.
+- Vorschläge gelten je Bereich. Mehrere Bereiche auf einmal fasst das Werkzeug nicht zusammen.

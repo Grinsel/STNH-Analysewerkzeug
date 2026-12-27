@@ -26,6 +26,7 @@ from tkinter import messagebox, ttk
 import brand
 import cases as cs
 import civics
+import bundles
 import collect
 import costs
 import councilors
@@ -412,6 +413,8 @@ class Window(tk.Toplevel):
         self.var_search = tk.StringVar(self)
         ttk.Entry(find, textvariable=self.var_search, width=30).pack(side="left", padx=4)
         self.var_search.trace_add("write", lambda *_: self.fill())
+        self.btn_bundle = tip(ttk.Button(find, text="💡 Sammelfälle vorschlagen …", command=self.bundle, state="disabled"), "Welche Funde gehören zusammen? Ohne KI, angelegt wird erst auf deinen Klick")
+        self.btn_bundle.pack(side="right")
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn_make = ttk.Button(low, text="Entwürfe anlegen", command=self.make, state="disabled")
@@ -758,6 +761,7 @@ class Window(tk.Toplevel):
         self.btn_judge.configure(state="normal" if any(g.level != SURE for g in sel) and not self.app._busy else "disabled")
         self.btn_make.configure(state="normal" if new and not self.app.locked else "disabled")
         self.btn_one.configure(state="normal" if new and not self.app.locked else "disabled")
+        self.btn_bundle.configure(state="normal" if self.found and not self.app.locked else "disabled")
         ask = self.doubtful()
         self.btn_claude.configure(text=f"☁ Von Claude gegenprüfen (Anfragen: {self.requests(len(ask))})" if ask else "☁ Von Claude gegenprüfen", state="normal" if ask and not self.app._busy else "disabled")
         count = {x: sum(g.level == x for g in self.found) for x in (SURE, MAYBE)}
@@ -772,6 +776,13 @@ class Window(tk.Toplevel):
         new = [g for g in self.chosen() if not g.known and not g.refuted]
         if new and not self.app.locked:
             collect.Window(self, self.app, self.area, new, self._collected)
+
+    def bundle(self):
+        if not self.app.locked:
+            old = next((w for w in self.winfo_children() if isinstance(w, bundles.Window)), None)
+            if old:
+                old.destroy()
+            bundles.Window(self)
 
     def _collected(self, cid: str):
         if self.winfo_exists():

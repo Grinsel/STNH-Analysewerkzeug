@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.159.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS schlägt Sammelfälle vor: Funde derselben Art und Zuständigkeit, zum Prüfen, Zusammenlegen und Anlegen"
+  ],
+  "en": [
+   "MIDAS suggests collective cases: findings of the same kind and responsibility, to check, merge and create"
+  ],
+  "fi": [
+   "MIDAS ehdottaa kokoomatapauksia: saman lajin ja vastuualueen löydöt tarkistettaviksi, yhdistettäviksi ja luotaviksi"
+  ]
+ },
+ {
   "version": "1.158.0",
   "datum": "27.12.2026",
   "de": [

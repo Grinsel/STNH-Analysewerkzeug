@@ -11218,5 +11218,81 @@
  "unklar, bitte lesen": {
   "en": "unclear, please read",
   "fi": "epäselvä, lue itse"
+ },
+ "💡 Sammelfälle vorschlagen …": {
+  "en": "💡 Suggest collective cases …",
+  "fi": "💡 Ehdota kokoomatapauksia …"
+ },
+ "Sammelfälle vorschlagen": {
+  "en": "Suggest collective cases",
+  "fi": "Ehdota kokoomatapauksia"
+ },
+ "Welche Funde gehören zusammen? Ohne KI, angelegt wird erst auf deinen Klick": {
+  "en": "Which findings belong together? Without AI, nothing is created until you click",
+  "fi": "Mitkä löydöt kuuluvat yhteen? Ilman tekoälyä, mitään ei luoda ennen napsautustasi"
+ },
+ "neuer Fall": {
+  "en": "new case",
+  "fi": "uusi tapaus"
+ },
+ "Markierte anlegen": {
+  "en": "Create selected",
+  "fi": "Luo valitut"
+ },
+ "Markierte zusammenlegen": {
+  "en": "Merge selected",
+  "fi": "Yhdistä valitut"
+ },
+ "Funde": {
+  "en": "Findings",
+  "fi": "Löydöt"
+ },
+ "davon bestätigt": {
+  "en": "confirmed",
+  "fi": "vahvistettu"
+ },
+ "Wohin": {
+  "en": "Where to",
+  "fi": "Minne"
+ },
+ "Nichts zu bündeln: Es gibt keine zwei neuen Funde derselben Art.": {
+  "en": "Nothing to bundle: there are no two new findings of the same kind.",
+  "fi": "Ei mitään koottavaa: kahta uutta samanlaista löytöä ei ole."
+ },
+ "Darunter: Ein Klick nimmt einen Fund heraus oder dazu. Unbestätigtes ist nicht vorgewählt.": {
+  "en": "Below: a click takes a finding out or adds it. Unconfirmed ones are not preselected.",
+  "fi": "Alla: napsautus poistaa tai lisää löydön. Vahvistamattomia ei ole valittu valmiiksi."
+ },
+ "Noch kein Fund dabei. Unbestätigte kannst du unten einzeln dazunehmen, der Fall trägt dann das Schild „Unbestätigt“.": {
+  "en": "No finding included yet. You can add unconfirmed ones one by one below, the case then carries the label “Unconfirmed”.",
+  "fi": "Yhtään löytöä ei ole vielä mukana. Voit lisätä vahvistamattomia alla yksitellen, jolloin tapaus saa merkinnän ”Vahvistamaton”."
+ },
+ "1 Fall angelegt oder ergänzt. Er ist in „Meldungen“ markiert.": {
+  "en": "1 case created or extended. It is selected in “Messages”.",
+  "fi": "1 tapaus luotu tai täydennetty. Se on valittuna kohdassa ”Viestit”."
+ },
+ "{} Fälle angelegt oder ergänzt. Sie sind in „Meldungen“ markiert.": {
+  "en": "{} cases created or extended. They are selected in “Messages”.",
+  "fi": "{} tapausta luotu tai täydennetty. Ne ovat valittuina kohdassa ”Viestit”."
+ },
+ "Gleiche Art des Fehlers und gleiche Zuständigkeit, ohne KI zusammengestellt. Angelegt wird nur, was du markierst, und erst auf Klick.": {
+  "en": "Same kind of error and same responsibility, put together without AI. Only what you select is created, and only on a click.",
+  "fi": "Sama virhelaji ja sama vastuualue, koottu ilman tekoälyä. Vain valitsemasi luodaan, ja vasta napsautuksesta."
+ },
+ "1 Fall wird angelegt oder ergänzt.": {
+  "en": "1 case will be created or extended.",
+  "fi": "1 tapaus luodaan tai täydennetään."
+ },
+ "{} Fälle werden angelegt oder ergänzt.": {
+  "en": "{} cases will be created or extended.",
+  "fi": "{} tapausta luodaan tai täydennetään."
+ },
+ "noch nicht bestätigt": {
+  "en": "not confirmed yet",
+  "fi": "ei vielä vahvistettu"
+ },
+ "anhängen": {
+  "en": "append",
+  "fi": "liitä"
  }
 }
