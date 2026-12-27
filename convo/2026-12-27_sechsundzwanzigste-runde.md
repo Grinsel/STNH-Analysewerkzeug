@@ -209,7 +209,7 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Bei jedem Hänger steht jetzt dabei:** Menü offen, Fenster festgehalten, im Vordergrund, minimiert, Sekunden seit der letzten Eingabe am PC, dazu die letzten fünf Bedienungen ohne Titel. Ob ein fremdes Fenster vorn ist, steht nur als „nein“ da, nie welches.
 - **Mehrere Blicke:** nach 15 und 60 Sekunden, dann alle 5 Minuten, höchstens sechsmal. Beginn und Ende stehen auch im laufenden Protokoll.
 - **Menü offen oder Fenster festgehalten:** steht als „Kein Fehler“ im Protokoll, nicht in `haenger.log`, und es kommt keine Meldung. Löst es sich danach nicht auf, zählt es doch als Hänger.
-- @@MENU@@
+- **Vorher geprüft, wie gewünscht:** Mit echten Fenstern unter Windows auf GitHub, einmal mit offenem Menü und einmal mit festgehaltenem Fenster, jeweils rund vier Sekunden. Das Werkzeug lief beide Male weiter, die längste Pause war 0,1 Sekunden. **Deine Vermutung ist damit wohl vom Tisch:** Ein offenes Menü war nicht der Grund für die 266 Sekunden. Der Test bleibt drin und meldet, falls sich das mit einer neuen Python-Version ändert.
 - Zu deinen 266 Sekunden vom 27.12. lässt sich im Nachhinein nichts mehr sagen. Beim nächsten Mal steht es da.
 
 ### G170 MIDAS schlägt Sammelfälle vor (1.159.0)
