@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.156.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.157.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -21,6 +21,7 @@ Unter **⚙ Einstellungen → Aussehen** wählst du das **Icon** (Fadenkreuz ode
   Wird es eng, bricht jede Reihe mit Knöpfen um. Es fehlt nie etwas.
 - **⚙ Einstellungen** oben rechts, in jeder Stufe. Links wählst du den Bereich: **Allgemein** (Sprache, Fassung der Mod, Rechtschreibung, Übersicht nach dem Spielen), **Aussehen** (Farbe und Form an kleinen Bildern, Icon, Größe von 80 bis 150 %, Verknüpfung, alles zurück auf Standard), **Ordner** (Mod, Stellaris, Logs, Spielstände, gesicherte Stellaris-Stände; ✓ = gefunden), **KI**, **Meldungen** (Archiv, Tags), **Wartung** und **Über A.R.G.U.S.**. **🔎 Einrichtung prüfen** unter „Wartung“ zeigt mit ✓ und ✗, ob alles läuft, und sagt, was fehlt.
   Alles wirkt sofort. Steht ⚠ hinter „Ordner“, wurde einer nicht gefunden. Ein Klick auf den Mod-Ordner oben links öffnet gleich diesen Bereich.
+  **Bei Farbschwäche** (Aussehen) zeigt gut und schlecht in Blau und Orange statt in Grün und Rot, in jedem Design. Ein Zeichen oder Wort steht immer dabei. **Hoher Kontrast** ist etwas anderes: Weiß auf Schwarz, für schwache Augen oder grelles Licht.
 - **Farbe und Form** (unter ⚙), beides wirkt sofort und lässt sich frei kombinieren. Farben: Hell, Hellgrau, Grau, Schwarz, Dunkelblau, **Sternentag** und **Sternennacht**. Formen: **Klassisch** (wie früher), **Eckig** und **Rund**, die beiden mit Kopfzeile,
   orangem Knopf für das Wichtigste und dem Status in „Meldungen“ als farbigem Schild.
 - **Fassung der Mod** (auch unter ⚙): **Beta** oder **öffentliche Fassung** aus dem Steam-Workshop. Beim Umschalten liest das Werkzeug alles

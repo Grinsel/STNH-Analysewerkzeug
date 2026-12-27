@@ -11202,5 +11202,13 @@
  "aus der Mod": {
   "en": "from the mod",
   "fi": "modista"
+ },
+ "Bei Farbschwäche: Blau und Orange statt Grün und Rot": {
+  "en": "For colour blindness: blue and orange instead of green and red",
+  "fi": "Värisokeille: sininen ja oranssi vihreän ja punaisen sijaan"
+ },
+ "„Hoher Kontrast“ ist Weiß auf Schwarz, für schwache Augen oder grelles Licht.": {
+  "en": "“High contrast” is white on black, for weak eyes or bright light.",
+  "fi": "”Suuri kontrasti” on valkoista mustalla, heikoille silmille tai kirkkaaseen valoon."
  }
 }

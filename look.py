@@ -22,6 +22,7 @@ from tkinter import ttk
 import bars
 import brand
 import touch
+import glance
 from glance import Dots
 
 # --------------------------------------------------------------------------
@@ -57,6 +58,9 @@ THEMES = {
                      selfg="#000000", head="#2b2b2b", muted="#d6d6d6", accent="#ffd60a", hit="#5c5200",
                      ok="#4cff7a", bad="#ff8a80", warn="#ffd60a", button="#2b2b2b", active="#444444"),
 }
+# Bei Farbschwäche: gut und schlecht in Blau und Orange statt in Grün und Rot (Reihenfolge ok, bad, warn). tests/test_colours.py rechnet nach, ob man sie unterscheidet
+SAFE = {"light": ("#0a55b0", "#a83c00", "#6a5800"), "lightgray": ("#083f86", "#7c2c00", "#4c4000"), "gray": ("#9fd0ff", "#ffb27a", "#ffe98a"), "black": ("#6db3ff", "#ff944d", "#ffe16b"),
+        "blue": ("#74b6ff", "#ff9a57", "#ffe16b"), "starday": ("#0a55b0", "#a23a00", "#665400"), "starnight": ("#74b6ff", "#ff9a57", "#ffe16b"), "contrast": ("#8cc8ff", "#ff9d5c", "#fff3a0")}
 CLASSIC, SQUARE, ROUND = "classic", "square", "round"
 FORMS = {CLASSIC: "Klassisch", SQUARE: "Eckig", ROUND: "Rund"}
 FIRST = ("starnight", ROUND)                      # Farbe und Form beim ersten Start und nach „Auf Standard zurücksetzen“
@@ -67,7 +71,18 @@ CALL, CALL_LIT, CALL_INK = "#ffb24a", "#ffc879", "#1b1f24"      # Orange für de
 NEW, SEEN, BUSY, DONE, NO, DRAFT = ("#b34700", "#ffffff"), ("#f2c200", "#1b1f24"), ("#7cc8f5", "#1b1f24"), ("#1a7f37", "#ffffff"), ("#8c1c3a", "#ffffff"), ("#5d6675", "#ffffff")
 PILLS = {"Entwurf": DRAFT, "bereit": BUSY, "gemeldet": NEW, "bestätigt": SEEN, "angenommen": BUSY, "in Entwicklung behoben": BUSY, "bitte nachtesten": BUSY,
          "so gewollt": NO, "Bedienfehler": NO, "abgelehnt": NO, "behoben": DONE}
+SAFE_PILLS = {DONE: ("#0b4f96", "#ffffff"), NO: ("#4a1238", "#ffffff")}
 SKY = ("#0a1030", "#24407f")                     # Verlauf der Kopfzeile, in allen Farben gleich
+
+
+def palette(theme: str) -> dict:
+    return THEMES[theme] | (dict(zip(("ok", "bad", "warn"), SAFE[theme])) if glance.safe else {})
+
+
+def pill(word: str) -> tuple[str, str] | None:
+    """(Farbe, Schrift) für einen Status, None ohne Schild."""
+    got = PILLS.get(word)
+    return SAFE_PILLS.get(got, got) if glance.safe else got
 
 
 # --------------------------------------------------------------------------
@@ -373,7 +388,7 @@ class Pills(Dots):
     def __init__(self, app, tree: ttk.Treeview, column: str, status):
         """status(Zeile) -> (Kennwort aus PILLS, Text, wie er in der Tabelle steht)"""
         self.app, self.status = app, status
-        super().__init__(tree, column, 1, lambda row: PILLS.get(status(row)[0], ("",))[0] if app.look.modern else "")
+        super().__init__(tree, column, 1, lambda row: (pill(status(row)[0]) or ("",))[0] if app.look.modern else "")
         tree.bind("<<TreeviewSelect>>", lambda e: self.later(), add="+")
 
     def new_mark(self) -> tk.Label:
@@ -398,7 +413,7 @@ class Pills(Dots):
             while text and face.measure(text + "…") + round(8 * s) > wide:
                 text = text[:-1]
             text += "…"
-        m.configure(image=app.look.pill(colour, wide, high), text=text, font=face, fg=PILLS[word][1],
+        m.configure(image=app.look.pill(colour, wide, high), text=text, font=face, fg=pill(word)[1],
                     bg=p["sel"] if row in self.tree.selection() else str(self.tree.tag_configure("even", "background")) if self.tree.tag_has("even", row) else p["field"], width=wide, height=box_[3] - 1)
         middle = str(self.tree.column(self.column, "anchor")) == "center"
         m.place(x=box_[0] + (max(0, box_[2] - wide) // 2 if middle else round(2 * s)), y=box_[1], width=wide, height=box_[3])

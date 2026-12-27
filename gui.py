@@ -108,7 +108,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.156.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.157.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -140,6 +140,7 @@ DEFAULTS = {
         "beta-orga & debug": "orion1988", "discord": "carré"},
     "claude_timeout_s": 600,
     "claude_timeout_complex_s": 1800,   # Haken „Komplexes Thema“
+    "safe_colours": False,       # Blau und Orange statt Grün und Rot
     "theme": "black",            # Farbe und Form, siehe look.py
     "form": "classic",
     "zoom": 100,                 # Größe der Oberfläche in Prozent, zusätzlich zu der von Windows, siehe zoom.py
@@ -788,13 +789,14 @@ class App(tk.Tk):
     # ======================================================================
     @property
     def pal(self) -> dict:
-        return look.THEMES[self.cfg["theme"]]
+        return look.palette(self.cfg["theme"])
 
     @property
     def dark(self) -> bool:
         return self.cfg["theme"] in look.DARK
 
     def apply_theme(self):
+        glance.safe = bool(self.cfg.get("safe_colours"))
         p = self.pal
         self.look.apply()
         self.header.show(self._header_line())
@@ -900,6 +902,15 @@ class App(tk.Tk):
         """Farbe, Form oder beides."""
         self.cfg["theme"], self.cfg["form"] = name or self.cfg["theme"], form or self.cfg["form"]
         save_config(self.cfg)
+        self._recolour()
+
+    def set_safe_colours(self, on: bool):
+        """Für Menschen mit Rot- oder Grünschwäche, unabhängig vom Design."""
+        self.cfg["safe_colours"] = on
+        save_config(self.cfg)
+        self._recolour()
+
+    def _recolour(self):
         self.apply_theme()
         self.report_page.preview()                           # Ampel und Hinweise tragen ihre Farbe selbst
         self.show_earlier()

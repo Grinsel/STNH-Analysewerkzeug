@@ -1,7 +1,7 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel)
-Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174)
+Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -191,3 +191,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Ab dem ersten Buchstaben, im Bugreport und beim Einsteiger. Reihenfolge: eigene Fälle, eigene Spielstände (je Kampagne der neueste), dann die Reiche der Mod. Ein Klick ins leere Feld zeigt die zuletzt benutzten.
 - **Reiche der Mod** stehen mit englischem Namen vorn, weil der Bericht englisch ist. Der deutsche steht daneben und wird mitgesucht: „Undinen“ findet „Undine“. In der installierten Mod sind es 103 Namen, das Lesen dauert einmal etwa eine halbe Sekunde im Hintergrund.
 - Alles bleibt auf dem PC, freier Text bleibt möglich.
+
+### G173 Einstellung bei Farbschwäche (1.157.0)
+
+- **Schalter** unter „Aussehen“, unabhängig vom Design: Blau und Orange statt Grün und Rot, auch bei Ampel, Schildern für den Status, Testplan und Benchmark. „Auf Standard zurücksetzen“ lässt ihn stehen.
+- **Nachgerechnet** für Rot- und Grünblinde, in allen acht Designs, als Test: Der Abstand zwischen gut und schlecht liegt überall über 50. Bei „Dunkelblau“ und „Sternennacht“ waren es ohne den Schalter nur 2, also praktisch dieselbe Farbe. Der Kontrast zum Hintergrund bleibt mindestens so gut wie verlangt.
+- **Nicht perfekt:** In den hellen Designs liegen „Warnung“ und „schlecht“ für diese Augen nah beieinander. Warnungen tragen dafür immer ein „⚠“ oder einen eigenen Satz.
+- **„Hoher Kontrast“** hat jetzt einen Satz daneben, wofür es da ist.

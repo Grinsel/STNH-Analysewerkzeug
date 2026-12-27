@@ -134,7 +134,7 @@ class CasesPage:
         self.tree.bind("<Button-3>", self._menu)
         self.tree.bind("<Button-1>", self._sign_clicked)
         CellTip(self.tree, "status", lambda i: cs.in_forum(self.shown[i].status) if i in self.shown else "")
-        self.dots = glance.Dots(self.tree, "result", int(10 * app.scale), lambda i: glance.COLOURS[self.shown[i].level][int(app.dark)] if i in self.shown and self.shown[i].level else "")
+        self.dots = glance.Dots(self.tree, "result", int(10 * app.scale), lambda i: glance.colour(self.shown[i].level, app.dark) if i in self.shown and self.shown[i].level else "")
         self.pills = look.Pills(app, self.tree, "status", lambda i: (self.shown[i].status, self._status(self.shown[i])) if i in self.shown else ("", ""))
         self.var_hint = tk.StringVar()
         app._wrapped(ttk.Label(page, textvariable=self.var_hint)).pack(fill="x", pady=(4, 0))

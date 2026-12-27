@@ -26,6 +26,18 @@ STOPPED, NONE = "abgebrochen", "keine Analyse"
 HEAD = {GREEN: "Ursache gefunden und bestätigt", YELLOW: "Ursache gefunden, einzelne Punkte sind offen", ORANGE: "Belege fehlen, noch keine Ursache", RED: "Widerlegt, so nicht melden"}
 COLOURS = {GREEN: ("#1a7f37", "#3fb950"), YELLOW: ("#e0b000", "#f2cc3a"), ORANGE: ("#c2500a", "#f0883e"), RED: ("#b3202c", "#f85149")}      # helle, dunkle Designs
 INK = {GREEN: ("#ffffff", "#000000"), YELLOW: ("#000000", "#000000"), ORANGE: ("#ffffff", "#000000"), RED: ("#ffffff", "#000000")}      # Schrift darauf
+# Bei Farbschwäche (Einstellungen, Aussehen): Blau statt Grün, und Stufen, die sich auch in der Helligkeit unterscheiden. tests/test_colours.py rechnet es nach
+SAFE = {GREEN: ("#0a55b0", "#58a6ff"), YELLOW: ("#f0c800", "#ffe04d"), ORANGE: ("#d9691a", "#e0741c"), RED: ("#4a1238", "#ffc9dc")}
+safe = False                                     # gilt für das ganze Werkzeug, gui.apply_theme stellt es ein
+
+
+def colour(level: str, dark: bool) -> str:
+    return (SAFE if safe else COLOURS)[level][int(dark)]
+
+
+def ink(level: str, dark: bool) -> str:
+    """Schrift auf dieser Farbe."""
+    return ("#000000" if safe else INK[level][int(dark)]) if level == ORANGE else INK[level][int(dark)]
 OPEN = 5                                         # höchstens so viele offene Punkte
 
 
@@ -179,20 +191,20 @@ class Box(tk.Frame):
             self.pack_forget()
             return
         app, p, d, at, dark = self.app, self.app.pal, self.data, self.data["level"], int(self.app.dark)
-        colour = COLOURS[at][dark]
-        self.configure(highlightbackground=colour, highlightcolor=colour, bg=p["bg"])
+        back = colour(at, dark)
+        self.configure(highlightbackground=back, highlightcolor=back, bg=p["bg"])
         self.body.configure(bg=p["bg"])
         head = "Abgebrochen" if d.get("stopped") else PLAIN if d.get("plain") else HEAD[at]
         page = getattr(app, "report_page", None)
         reported = page is not None and (bool(page.link) or page.status not in cs.UNSENT)
-        self.head.configure(bg=colour, fg=INK[at][dark], text=f"{'▾' if self.unfolded else '▸'}  {SIGN[at]}  {tr(at.capitalize())}: {tr(head)}")
+        self.head.configure(bg=back, fg=ink(at, dark), text=f"{'▾' if self.unfolded else '▸'}  {SIGN[at]}  {'' if safe else tr(at.capitalize()) + ': '}{tr(head)}")
         rows = [("Was ist es?", d.get("what", "")), ("Was ist die Lösung?", d.get("fix", "")), ("Was machst du jetzt?", next_step(d, reported))]
         for label, value in rows:
             self._row(tr(label), tr(value) or "–")
         if d.get("open"):
             self._row(tr("Noch offen:"), "\n".join(f"• {tr(x)}" for x in d["open"][:OPEN]))
         for n, x in enumerate(d.get("points") or [], 1):
-            self._row(tr(f"Punkt {n}:"), f"{SIGN[x['level']]} {tr(WORD[x['level']])} · {x['text']}", COLOURS[x["level"]][dark])
+            self._row(tr(f"Punkt {n}:"), f"{SIGN[x['level']]} {tr(WORD[x['level']])} · {x['text']}", colour(x["level"], dark))
         if self.unfolded:
             self.body.pack(fill="x")
         else:
