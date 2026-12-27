@@ -10734,5 +10734,81 @@
  "Schwächer als die kleinere Ausführung {}: {} statt {} Schaden je Tag, Trefferchance eingerechnet. Das kann gewollt sein.": {
   "en": "Weaker than the smaller version {}: {} instead of {} damage per day, accuracy included. This may be intended.",
   "fi": "Heikompi kuin pienempi versio {}: {} eikä {} vahinkoa päivässä, osumatodennäköisyys huomioiden. Tämä voi olla tarkoituksellista."
+ },
+ "Leerer Tooltip": {
+  "en": "Empty tooltip",
+  "fi": "Tyhjä vihjeteksti"
+ },
+ "Variante": {
+  "en": "Variant",
+  "fi": "Muunnelma"
+ },
+ "Text der Variante": {
+  "en": "Text of the variant",
+  "fi": "Muunnelman teksti"
+ },
+ "Die Tradition {} gibt es nicht.": {
+  "en": "The tradition {} does not exist.",
+  "fi": "Perinnettä {} ei ole."
+ },
+ "Steht in keiner Kategorie, im Spiel ist sie nicht zu wählen.": {
+  "en": "Is in no category, it cannot be picked in the game.",
+  "fi": "Ei ole missään luokassa, sitä ei voi valita pelissä."
+ },
+ "Verlangt {}, das gibt es nicht.": {
+  "en": "Asks for {}, which does not exist.",
+  "fi": "Vaatii kohteen {}, jota ei ole."
+ },
+ "Den Modifikator {} kennt das Grundspiel nicht, und er hat keinen Namen. Vielleicht ein Tippfehler.": {
+  "en": "The base game does not know the modifier {}, and it has no name. Maybe a typo.",
+  "fi": "Peruspeli ei tunne muunninta {}, eikä sillä ole nimeä. Ehkä kirjoitusvirhe."
+ },
+ "Keine Wirkung zu finden: kein Modifikator, nichts beim Aktivieren, und kein anderes Skript fragt danach, außer für Anzeigen und die KI-Reiche.": {
+  "en": "No effect found: no modifier, nothing on activation, and no other script asks for it, except for displays and the AI empires.",
+  "fi": "Vaikutusta ei löytynyt: ei muunninta, ei mitään aktivoitaessa, eikä mikään muu skripti kysy sitä, paitsi näyttöjä ja tekoälyvaltakuntia varten."
+ },
+ "Die Variante {} übernimmt keine Wirkung und bringt selbst keine mit, andere Reiche bekommen hier eine.": {
+  "en": "The variant {} inherits no effect and brings none of its own, other empires get one here.",
+  "fi": "Muunnelma {} ei peri vaikutusta eikä tuo omaa, muut valtakunnat saavat sellaisen tässä."
+ },
+ "Der Tooltip ist leer ({}) und verdeckt 1 Wirkung: {}.": {
+  "en": "The tooltip is empty ({}) and hides 1 effect: {}.",
+  "fi": "Vihjeteksti on tyhjä ({}) ja peittää 1 vaikutuksen: {}."
+ },
+ "Der Tooltip ist leer ({}) und verdeckt {} Wirkungen: {}.": {
+  "en": "The tooltip is empty ({}) and hides {} effects: {}.",
+  "fi": "Vihjeteksti on tyhjä ({}) ja peittää {} vaikutusta: {}."
+ },
+ "Der Tooltip der Variante {} ist leer ({}) und verdeckt 1 Wirkung: {}.": {
+  "en": "The tooltip of the variant {} is empty ({}) and hides 1 effect: {}.",
+  "fi": "Muunnelman {} vihjeteksti on tyhjä ({}) ja peittää 1 vaikutuksen: {}."
+ },
+ "Der Tooltip der Variante {} ist leer ({}) und verdeckt {} Wirkungen: {}.": {
+  "en": "The tooltip of the variant {} is empty ({}) and hides {} effects: {}.",
+  "fi": "Muunnelman {} vihjeteksti on tyhjä ({}) ja peittää {} vaikutusta: {}."
+ },
+ "Der Name der Variante {} fehlt, im Spiel steht der rohe Schlüssel {}": {
+  "en": "The name of the variant {} is missing, the game shows the raw key {}",
+  "fi": "Muunnelman {} nimi puuttuu, pelissä näkyy raaka avain {}"
+ },
+ "Der Name der Variante {} ist auf Deutsch noch Englisch: {}": {
+  "en": "The name of the variant {} is still English in German: {}",
+  "fi": "Muunnelman {} nimi on saksaksi yhä englantia: {}"
+ },
+ "Der Name der Variante {} fehlt auf Deutsch: {}": {
+  "en": "The name of the variant {} is missing in German: {}",
+  "fi": "Muunnelman {} nimi puuttuu saksaksi: {}"
+ },
+ "Die Beschreibung der Variante {} ist auf Deutsch noch Englisch: {}": {
+  "en": "The description of the variant {} is still English in German: {}",
+  "fi": "Muunnelman {} kuvaus on saksaksi yhä englantia: {}"
+ },
+ "Die Beschreibung der Variante {} fehlt auf Deutsch: {}": {
+  "en": "The description of the variant {} is missing in German: {}",
+  "fi": "Muunnelman {} kuvaus puuttuu saksaksi: {}"
+ },
+ "Der Tooltip der Variante {} fehlt, im Spiel steht der rohe Schlüssel {}": {
+  "en": "The tooltip of the variant {} is missing, the game shows the raw key {}",
+  "fi": "Muunnelman {} vihjeteksti puuttuu, pelissä näkyy raaka avain {}"
  }
 }

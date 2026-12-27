@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160) 1.148.1 (G168) 1.149.0 (G161)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160) 1.148.1 (G168) 1.149.0 (G161) 1.150.0 (G162)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -411,3 +411,21 @@ Gerechnet an der installierten Mod auf Grinsels PC, das ist vielleicht nicht gen
 - Vor dem Start steht, wie viele Häppchen es sind. Die Dauer kennt das Werkzeug erst nach dem ersten Häppchen mit diesem Modell, danach merkt es sie sich.
 
 **Nicht geprüft:** ob die Funde im Spiel wirklich zu sehen sind, und wie gut die lokale KI hier antwortet.
+
+### G162 MIDAS: Traditionen (1.150.0)
+
+Gerechnet wie bei den Waffen: 569 Einträge der Mod, Traditionen, Kategorien und Aufstiegsvorteile zusammen.
+
+| Fund | Mod | Grundspiel |
+|---|---|---|
+| Leerer Tooltip verdeckt Wirkung | 6 | 1 |
+| Unbekannter Modifikator | 7 | 0 |
+| Keine Wirkung | 2 | 0 |
+| Variante ohne Wirkung, andere haben eine | 2 | 1 |
+| Text fehlt oder ist noch Englisch | 6 | 0 |
+| Tradition ohne Kategorie, Verweis ins Leere | 0 | 0 |
+
+- Dein Fall `tr_harmony_undine_4` wird gefunden, dazu zum Beispiel `tr_futility_borg_5` und `ap_galactic_contender`. Der Text `BLANK_STRING` besteht nur aus einem Zeilenumbruch.
+- **Unbekannte Modifikatoren:** zum Beispiel `subject_tribute_mult` in vier Traditionen und `subject_integration_influence_cost_mult`. Sie kommen im ganzen Grundspiel nicht vor und haben keinen Namen, vielleicht stammen sie aus einer alten Fassung von Stellaris.
+- Bis auf fehlende Texte und Verweise ist alles nur ein Verdacht.
+- Die KI vergleicht Text und Wirkung, auch je Variante. Gefragt wird nur, wo es beides gibt, das sind 218 Einträge.

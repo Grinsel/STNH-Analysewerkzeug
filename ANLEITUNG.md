@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.149.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.150.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -393,7 +393,7 @@ Sicherungen aus `logs\backup`.
 - **Nur neue**: geht ab der zweiten geprüften Mod-Version. Nach jeder neuen Beta also einmal prüfen.
   Ist eine Liste nur wegen dieses Hakens leer, steht das dort, mit dem Knopf **Alle zeigen**. Das gilt auch für Lokalisierung und Log-Fehler.
 - **→ Fall anlegen** macht aus der gewählten Zeile einen Fall mit Codestelle, **CSV-Export** speichert die sichtbaren Zeilen.
-- **🔬 MIDAS – Großprüfung …** sieht einen ganzen Bereich durch: alle **Anführereigenschaften** (rund 1.080), alle **Staatselemente** ohne Ursprünge (rund 300), die **Ratsposten**, die zu keinem Staatselement gehören (rund 40), oder die **Waffen** (rund 1.430): fehlende Kampfwerte, Namen und Icons, Verweise ins Leere und Stufen, die schwächer sind als ihr Vorgänger. Abgeschaltete werden nur gezählt. Dazu kommt der Bereich **Verweise in Texten**.
+- **🔬 MIDAS – Großprüfung …** sieht einen ganzen Bereich durch: alle **Anführereigenschaften** (rund 1.080), alle **Staatselemente** ohne Ursprünge (rund 300), die **Ratsposten**, die zu keinem Staatselement gehören (rund 40), oder die **Waffen** (rund 1.430): fehlende Kampfwerte, Namen und Icons, Verweise ins Leere und Stufen, die schwächer sind als ihr Vorgänger. Der Bereich **Traditionen** (rund 570) nimmt Traditionen, Kategorien und Aufstiegsvorteile mit allen Varianten je Reich durch: Texte, leere Tooltips, fehlende Wirkung und Verweise ins Leere. Abgeschaltete werden nur gezählt. Dazu kommt der Bereich **Verweise in Texten**.
   - **▶ Prüfen, ohne KI** (wenige Sekunden) findet, was sicher ist: Text fehlt, ist auf Deutsch noch Englisch oder zeigt einen Schlüssel; eine Eigenschaft hat keine Wirkung; das Grundgewicht ist
     mindestens dreimal so groß oder klein wie im Grundspiel. Höhere Stufen ohne eigenen Text zählen nicht, sie benutzen den der ersten.
     Bei Staatselementen: Texte, Namen der Modifikatoren im Tooltip, Texte des Ratspostens und Gebäude, die der Text nennt, die es aber nicht gibt oder die abgeschaltet sind.

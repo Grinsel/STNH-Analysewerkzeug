@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.150.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS: neuer Bereich „Traditionen“, dazu Kategorien und Aufstiegsvorteile. Er prüft Texte und Wirkung, auch in den Varianten einzelner Reiche"
+  ],
+  "en": [
+   "MIDAS: new area “Traditions”, including categories and ascension perks. It checks texts and effects, also in the variants of individual empires"
+  ],
+  "fi": [
+   "MIDAS: uusi alue ”Perinteet”, mukana luokat ja ylösnousemusedut. Se tarkistaa tekstit ja vaikutukset, myös yksittäisten valtakuntien muunnelmissa"
+  ]
+ },
+ {
   "version": "1.149.0",
   "datum": "27.12.2026",
   "de": [
