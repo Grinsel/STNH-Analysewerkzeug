@@ -165,7 +165,12 @@ class Settings(tk.Toplevel):
                 b.grid(row=n // 4, column=n % 4, padx=(0, 6), pady=(0, 6))
         side = ttk.Frame(place)                              # neben der Form, sonst wird das Fenster bei 150 % zu hoch
         side.grid(row=0, column=3, sticky="ne", padx=(int(24 * app.scale), 0))
-        ttk.Label(side, text="Icon").pack(anchor="w")
+        line = ttk.Frame(side)
+        line.pack(fill="x")
+        ttk.Label(line, text="Icon").pack(side="left")
+        self.btn_link = tip(ttk.Button(line, text="🔗 Verknüpfung anlegen", style="Small.TButton", command=self._shortcut), "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat")
+        if sys.platform == "win32":
+            self.btn_link.pack(side="right")                 # in derselben Zeile, sonst passt das Fenster bei 1080 Zeilen und 150 % nicht mehr
         place = ttk.Frame(side)
         place.pack()
         self.btn_icons: dict[str, ttk.Button] = {}
@@ -181,10 +186,6 @@ class Settings(tk.Toplevel):
         self.cmb_zoom.log_name = "Größe"
         self.cmb_zoom.pack(side="right")
         self.cmb_zoom.bind("<<ComboboxSelected>>", lambda e: (app.set_option("zoom", self.levels[self.cmb_zoom.current()]), self._zoomed()))
-        place = self.item(page, "Desktop", "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat")
-        self.btn_link = ttk.Button(place, text="🔗 Verknüpfung anlegen", command=self._shortcut)
-        if sys.platform == "win32":
-            self.btn_link.pack()
         self.lbl_link = ttk.Label(page, style="Muted.TLabel", wraplength=int(680 * app.scale), justify="left")
         self.lbl_link.pack(anchor="w")
 
