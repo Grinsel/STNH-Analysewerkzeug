@@ -126,6 +126,7 @@ class InTheTool(AppCase):
             w = page.tested()
             w.var_version.set("v2")
             w.rows[0].var_works.set("yes" if fixed else "no")
+            w.follow()                                      # das macht sonst der Klick
             self.assertTrue(w.record())
             w.close()
             self.assertEqual((self.saved(a)["status"], a in page.hints), (want, False))
