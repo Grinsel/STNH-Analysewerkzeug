@@ -201,6 +201,7 @@ class Window(signwin.Signing, tk.Toplevel):
         if named:
             out.append(tr("Spielstände und Logs bitte zuerst über die Seite schicken, sie nimmt Spielernamen heraus."))
         self.lbl_head.configure(text="Diese Dateien musst du noch anhängen:")
+        self.box.configure(state="normal")                   # gesperrt nähme es den neuen Text nicht an
         app._set_text(self.box, "\n".join(out))
         self.box.configure(state="disabled")
         row = self.todo = ttk.Frame(self.box.master.master)
