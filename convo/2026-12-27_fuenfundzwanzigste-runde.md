@@ -387,6 +387,6 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 G153 war schon gestellt, darum ein eigener Pull Request.
 
 - Überall „📥 KI-Antwort einfügen …“, auch im Fenstertitel, in Hinweisen und in der Anleitung.
-- **Schritt 6** steht in derselben Zeile wie Schritt 5, die Fehlersuche wird nicht höher. Vor dem Melden steht dort grau „nach dem Melden“, danach der Knopf und der Stand, zum Beispiel „1 Nachricht wartet auf Antwort“ oder „Nach dem nächsten Update nachtesten“.
+- **Schritt 6** hat eine eigene Zeile unter Schritt 5. Daneben passte er im kleinsten Fenster nicht. Vor dem Melden steht dort grau „nach dem Melden“, danach der Knopf und der Stand, zum Beispiel „1 Nachricht wartet auf Antwort“ oder „Nach dem nächsten Update nachtesten“.
 - Der Knopf links oben ist weg, es gibt nur noch diesen, den im Bugreport und den in „Meldungen“, alle mit demselben Namen.
 - Anfänger-Modus: dieselbe Zeile unter dem Link zum Beitrag, erst nach dem Melden.
