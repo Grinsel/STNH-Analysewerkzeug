@@ -130,10 +130,10 @@ class Following(AppCase):
         w.look()
         self.assertFalse(w.btn_again.winfo_manager())
         self.write(w, "Neu und mehr")
-        self.assertIn("- New\n", w.text())
+        self.assertTrue(w.text().endswith("- New"))
         self.assertTrue(w.btn_again.winfo_manager())
         w.btn_again.invoke()
-        self.assertIn("- Neu und mehr\n", w.text())
+        self.assertTrue(w.text().endswith("- Neu und mehr"))
         w.close()
 
     def wait(self, ready):

@@ -150,7 +150,7 @@ class InTheTool(AppCase):
             for c in t.table.cols:
                 self.assertEqual(str(t.heading(c, "anchor")), str(t.column(c, "anchor")), (str(t), c))
         side = {c: str(a.cases_page.tree.column(c, "anchor")) for c in a.cases_page.tree["columns"]}
-        self.assertEqual({c for c, s in side.items() if s == "center"}, {"status", "kind", "day", "link", "where", "repo", "who"})
+        self.assertEqual({c for c, s in side.items() if s == "center"}, {"status", "kind", "adds", "day", "link", "where", "repo", "who"})
 
     def test_menu_of_a_heading(self):
         _, t = self.make(900, ("a", 1, "kurz"))
