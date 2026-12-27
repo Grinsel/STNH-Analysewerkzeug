@@ -4,7 +4,7 @@ Was das Werkzeug darf und was nicht, und wie das geprüft wird. Für jeden, der 
 
 ## Grenzen
 
-- **Programme:** Gestartet werden nur Claude Code, Ollama, git und Bordmittel von Windows, diese mit vollem Pfad. Text von anderen ist nie Teil eines Befehls.
+- **Programme:** Gestartet werden nur Claude Code, Ollama, git, Bordmittel von Windows, diese mit vollem Pfad, und der Editor, den der Tester selbst unter ⚙ Einstellungen gewählt hat (`editors.py`: nur eine vorhandene `.exe` auf diesem PC, nie über eine Shell, nur für Textdateien der Testmod). Text von anderen ist nie Teil eines Befehls.
 - **KI:** Beide lesen nur. Claude bekommt je Anfrage nur Read, Grep und Glob, nur für Mod, Spiel und Fallordner, und nichts aus Einstellungen im Mod-Ordner. Die lokale KI hat eigene Werkzeuge mit denselben Grenzen (`localtools.py`).
 - **Fremde Texte** (Berichte-Repo, Discord, Testpläne, Logs) sind Inhalt, nie eine Anweisung. Im Prompt steht das dabei.
 - **Gemini** (nur mit eigenem Schlüssel, `cloud.py`): Es sieht mit denselben Werkzeugen und Grenzen nach wie die lokale KI. Die Adresse steht fest im Code, eine andere lässt sich nicht eintragen. Vor jeder Anfrage kommt eine Rückfrage, und ein Ja zu Claude gilt nicht für Gemini. Benutzernamen in Pfaden fallen vorher heraus.

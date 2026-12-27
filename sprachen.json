@@ -10306,5 +10306,37 @@
  "Welche Änderung hast du getestet? Bitte anklicken:\n\n• eine Datei unter „Skriptdateien“ oder\n• eine Textkorrektur in der Liste unter „Texte“\n(Strg/Umschalt für mehrere) – dann noch einmal ✓ oder ✗.": {
   "en": "Which change did you test? Please click:\n\n• a file under “Script files” or\n• a text correction in the list under “Texts”\n(Ctrl/Shift for several) – then ✓ or ✗ again.",
   "fi": "Minkä muutoksen testasit? Napsauta:\n\n• tiedostoa kohdassa ”Skriptitiedostot” tai\n• tekstikorjausta luettelossa kohdassa ”Tekstit”\n(Ctrl/Vaihto useammalle) – sitten uudelleen ✓ tai ✗."
+ },
+ "Editor für die Testmod": {
+  "en": "Editor for the test mod",
+  "fi": "Testimodin editori"
+ },
+ "Damit öffnen sich deine Kopien. Notepad++ und Visual Studio Code springen gleich an die richtige Zeile.": {
+  "en": "Your copies open with it. Notepad++ and Visual Studio Code jump straight to the right line.",
+  "fi": "Kopiosi avautuvat sillä. Notepad++ ja Visual Studio Code siirtyvät suoraan oikealle riville."
+ },
+ "Standard von Windows": {
+  "en": "Windows default",
+  "fi": "Windowsin oletus"
+ },
+ "Anderes Programm …": {
+  "en": "Other program …",
+  "fi": "Muu ohjelma …"
+ },
+ "Editor wählen": {
+  "en": "Choose editor",
+  "fi": "Valitse editori"
+ },
+ "Programm": {
+  "en": "Program",
+  "fi": "Ohjelma"
+ },
+ "Bitte eine .exe auf diesem PC wählen.": {
+  "en": "Please choose an .exe on this PC.",
+  "fi": "Valitse tällä tietokoneella oleva .exe."
+ },
+ "{} lässt sich nicht starten:\n{}\n\nDie Datei mit dem Standard von Windows öffnen? Einen anderen Editor wählst du unter ⚙ Einstellungen, „Allgemein“.": {
+  "en": "{} cannot be started:\n{}\n\nOpen the file with the Windows default? You can choose another editor under ⚙ Settings, “General”.",
+  "fi": "{} ei käynnisty:\n{}\n\nAvataanko tiedosto Windowsin oletusohjelmalla? Toisen editorin voit valita kohdassa ⚙ Asetukset, ”Yleiset”."
  }
 }

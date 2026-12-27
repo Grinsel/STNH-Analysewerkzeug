@@ -14,6 +14,7 @@ import brand
 import cloud
 import costs
 import debugclean
+import editors
 import flow
 import lang
 import locate
@@ -159,6 +160,36 @@ class Settings(tk.Toplevel):
         self.lbl_spell.pack(anchor="w", pady=(0, 6))
         self.var_after = self._switch(page, "Übersicht nach dem Spielen", "Zeigt nach dem Beenden von Stellaris, was die Partie hinterlassen hat.", "after_game")
         self._spell_state()
+        place = self.item(page, "Editor für die Testmod", "Damit öffnen sich deine Kopien. Notepad++ und Visual Studio Code springen gleich an die richtige Zeile.")
+        self.cmb_editor = self._box(place, 34, self._choose_editor)
+
+    def _editors(self) -> list[tuple[str, str]]:
+        """(Wert, Name) der Auswahl. Ein selbst gewähltes Programm bleibt in der Liste."""
+        known, now = editors.found(), str(self.app.cfg.get("editor") or "")
+        out = [(editors.WINDOWS, tr("Standard von Windows"))] + [(path, name) for name, path in known.items()]
+        if now not in [v for v, _ in out]:
+            out.append((now, editors.name(now) + ("" if editors.usable(now) else f" ({tr('fehlt')})")))
+        return out + [("?", tr("Anderes Programm …"))]
+
+    def _show_editor(self):
+        rows = self._editors()
+        self.cmb_editor.configure(values=[n for _, n in rows])
+        self.cmb_editor.current([v for v, _ in rows].index(str(self.app.cfg.get("editor") or "")))
+
+    def _choose_editor(self, n: int):
+        value = self._editors()[n][0]
+        if value == "?":
+            value = filedialog.askopenfilename(parent=self, title="Editor wählen", filetypes=[(tr("Programm"), "*.exe")])
+            if not value:
+                self._show_editor()
+                return
+            value = str(Path(value))
+            if not editors.usable(value):
+                messagebox.showinfo("Editor für die Testmod", "Bitte eine .exe auf diesem PC wählen.", parent=self)
+                self._show_editor()
+                return
+        self.app.set_option("editor", value)
+        self._show_editor()
 
     def _page_look(self, page):
         app = self.app
@@ -487,6 +518,7 @@ class Settings(tk.Toplevel):
             img = sample.show(self.app, f"{key} {value}", *((value, cfg["form"]) if key == "theme" else (cfg["theme"], value)))
             b.configure(image=img, style="Pick.TButton" if value == cfg[key] else "Choice.TButton")
         self._zoomed()
+        self._show_editor()
         self._cloud_show()
         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
         self.cmb_archive.current(self.app.cfg.get("archive") == "show")

@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.146.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.146.1 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -214,7 +214,7 @@ Der Reiter führt in fünf Schritten, der nächste ist hervorgehoben:
 1. **Datei oder Text holen.** Links gibt es zwei Unterreiter, vorn steht der, zu dem der Fall etwas hat.
    - **Skriptdateien:** **Aus dem Fall** nennt Dateien aus Suche und Analyse. **✎ Kopie anlegen und bearbeiten** legt eine Kopie an und öffnet sie. **Andere Datei …** holt jede andere aus der Mod.
    - **Texte:** oben die Textänderungen der Analyse. Markieren → **Markierte als Textkorrektur speichern** oder **In die Felder laden** zum Nachbessern. ⚠ vor einem Vorschlag: Er benutzt ein `event_target`, das nie gespeichert wird, der Text bliebe leer.
-2. **Ändern.** Skripte: Datei anklicken → **✎ Bearbeiten**. Rechts stehen die Lösung der Analyse und der **Unterschied zum Original**. Texte: Schlüssel wählen oder eintippen, **Original aus STNH laden** holt immer den Text der Mod, **Textkorrektur speichern** legt sie an. Ein neuer Schlüssel wird nur nach Rückfrage angelegt.
+2. **Ändern.** Skripte: Datei anklicken → **✎ Bearbeiten**. Womit sie sich öffnet, wählst du unter ⚙ Einstellungen → Allgemein → **Editor für die Testmod**. Notepad++ und Visual Studio Code springen gleich an die Zeile, die der Fall nennt. Rechts stehen die Lösung der Analyse und der **Unterschied zum Original**. Texte: Schlüssel wählen oder eintippen, **Original aus STNH laden** holt immer den Text der Mod, **Textkorrektur speichern** legt sie an. Ein neuer Schlüssel wird nur nach Rückfrage angelegt.
 3. **Im Spiel testen.** Playlist „STNH Test“ wählen und das Spiel neu starten.
 4. **Ergebnis eintragen.** Datei oder Text anklicken → **✓ funktioniert** oder **✗ funktioniert nicht**, mit kurzer Notiz. Solange in der Kopie nichts geändert ist, ist „✓ funktioniert“ gesperrt. Fehlversuche bleiben gespeichert, auch wenn du die Korrektur danach herausnimmst.
 5. **In den Bugreport.**

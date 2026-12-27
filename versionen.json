@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.146.1",
+  "datum": "27.12.2026",
+  "de": [
+   "⚙ Einstellungen, „Allgemein“: Du wählst, mit welchem Editor sich Dateien der Testmod öffnen. Notepad++ und Visual Studio Code springen gleich an die Zeile, die der Fall nennt"
+  ],
+  "en": [
+   "⚙ Settings, “General”: you choose which editor opens files of the test mod. Notepad++ and Visual Studio Code jump straight to the line named in the case"
+  ],
+  "fi": [
+   "⚙ Asetukset, ”Yleiset”: valitset, millä editorilla testimodin tiedostot avautuvat. Notepad++ ja Visual Studio Code siirtyvät suoraan tapauksessa mainitulle riville"
+  ]
+ },
+ {
   "version": "1.146.0",
   "datum": "27.12.2026",
   "de": [

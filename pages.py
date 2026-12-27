@@ -20,6 +20,7 @@ import cases as cs
 import chain
 import devtalk
 import digest
+import editors
 import fieldgrid
 import gamecrash
 import guard
@@ -1789,7 +1790,7 @@ class TestmodPage:
         self.app.jlog("Testmod: Datei übernommen", meta={"Datei": str(target)})
         self.refresh()
         self.app.var_info.set(f"Kopie zum Ändern angelegt: {target}")
-        self._open(target)
+        self._edit(target.relative_to(t.root).as_posix())
 
     def add_case_file(self):
         rel = self.cmb_files.get().strip()
@@ -1812,11 +1813,33 @@ class TestmodPage:
         if sys.platform == "win32":
             os.startfile(str(path))
 
+    def line_of(self, rel: str) -> int:
+        """Zeile, um die es im Fall in dieser Datei geht. 0 = der Fall nennt keine."""
+        said = getattr(self.app, "_last_bug_analysis", "") or ""
+        if m := re.search(re.escape(rel) + r"[`*\s]*(?::|,?\s*(?:Zeilen?|lines?)\s*)(\d{1,6})\b", said.replace("\\", "/"), re.I):
+            return int(m[1])
+        return next((h.line for h in getattr(self.app, "bug_hits", []) if h.file == rel and h.art in ("Event", "Objekt", "Skript") and h.line), 0)
+
+    def _edit(self, rel: str):
+        """Die Kopie in der Testmod öffnen, nie das Original."""
+        p = self.tm.place(self.tm.root, rel)
+        if not guard.is_text(p):                             # ein Programm würde sonst starten, dann lieber der Ordner
+            self._open(p.parent)
+            return
+        exe = str(self.app.cfg.get("editor") or "")
+        if exe == editors.WINDOWS:
+            self._open(p)
+            return
+        try:
+            editors.run(exe, p, self.line_of(rel))
+        except OSError:
+            if messagebox.askyesno("Editor für die Testmod", f"{editors.name(exe)} lässt sich nicht starten:\n{exe}\n\nDie Datei mit dem Standard von Windows öffnen? Einen anderen Editor wählst du unter ⚙ Einstellungen, „Allgemein“."):
+                self._open(p)
+
     def open_file(self):
         rel = self._selected()
         if rel:
-            p = self.tm.place(self.tm.root, rel)
-            self._open(p if guard.is_text(p) else p.parent)      # ein Programm würde sonst starten, dann lieber der Ordner
+            self._edit(rel)
 
     def show_diff(self):
         rel = self._selected()

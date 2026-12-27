@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -354,3 +354,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - „Veraltet“ steht oben in Rot, mit Dateinamen und was zu tun ist.
 - „Lösung laut KI-Analyse“ zeigt fett und Code richtig an.
 - Speicherst du im Editor und kommst zurück, sieht der Reiter das von selbst.
+
+### G158 Editor wählen (1.146.1)
+
+- ⚙ Einstellungen, „Allgemein“: Standard von Windows, gefundene Editoren (Notepad++, Visual Studio Code) und „Anderes Programm …“. „Eingebaut“ kommt mit G159 dazu.
+- Zeile: zuerst die, die die Analyse zu genau dieser Datei nennt, sonst die der Fundstelle. Schalter laut Beschreibung der Hersteller: `-n<Zeile>` und `--goto Datei:Zeile`.
+- Gestartet wird nur eine vorhandene `.exe` auf diesem PC, als Liste, nie über eine Shell und nie die `code.cmd`. Die Datei steht immer mit vollem Pfad da, ein Name mit `-` am Anfang kann also kein Schalter werden.
+- Fehlt das Programm später, fragt das Werkzeug, ob es den Standard von Windows nehmen soll.
