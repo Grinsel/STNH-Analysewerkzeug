@@ -465,19 +465,19 @@ class FarAway(InTheTool):
     def test_limit_reached_goes_on_later(self):
         win, n = self.win, []
         self.only_gemini()
-        self.reply = lambda prompt: n.append(1) or (solved(prompt) if len(n) < 3 else costs.UsedUp("Die Grenze bei Gemini ist erreicht."))
+        self.reply = lambda prompt: n.append(1) or (solved(prompt) if len(n) < 2 else costs.UsedUp("Die Grenze bei Gemini ist erreicht."))
         with mock.patch("benchpage.messagebox.askyesno", return_value=True) as asked:
             win.start()
             self.wait()
             run, = self.stored()
-            self.assertEqual((len(run.d["tasks"]), run.d["done"], len(n)), (2, False, 3))      # angehalten, nicht weiter probiert
+            self.assertEqual((len(run.d["tasks"]), run.d["done"], len(n)), (1, False, 2))      # angehalten, nicht weiter probiert
             self.assertIn("Grenze bei Gemini", win.var_state.get())
             self.reply = lambda prompt: solved(prompt)
             win.tree.selection_set(run.d["id"])
             win.go_on()
             self.wait()
             self.assertEqual(asked.call_count, 2)
-            self.assertIn(f"höchstens {len(run.plan()) - 2} Anfragen", asked.call_args.args[1])
+            self.assertIn(f"höchstens {len(run.plan()) - 1} Anfragen", asked.call_args.args[1])
         run, = self.stored()
         self.assertTrue(run.d["done"])
 
