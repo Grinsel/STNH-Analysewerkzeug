@@ -96,6 +96,8 @@ import testplan
 import textfind
 import touch
 import triage
+import trouble
+import troublewin
 import typos
 import textpage
 import widetable
@@ -106,7 +108,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.152.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.153.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -556,6 +558,8 @@ class App(tk.Tk):
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
         self._gaps_shown = (False, False)                                    # stehen „Kommentar übersetzen“ und „Sprachlücken“ gerade da?
         self._ending = self._unfinished = ""                                 # siehe run_ai
+        self._last_ask: dict[str, str] = {}                                  # letzte Anfrage an eine KI, für troublewin.py. Nur im Speicher
+        self._ai_used: dict[str, int] = {}                                   # welche KI auf welchem Weg, in diesem Lauf
         self._pasted_by = ""                                                 # von welcher KI die zuletzt eingefügte Antwort stammt
         self._answers: list[dict] = []                                       # letzte Antwort je KI, damit sie sich später vergleichen lassen (rulelab.py)
         self._sent = False                                                   # selbst dorthin gemeldet (tellrepo.py)
@@ -951,7 +955,7 @@ class App(tk.Tk):
         self.log_windows: dict[str, logwin.Window] = {}
         self.tool_failed = False                             # Programmfehler in diesem Lauf: der Knopf fällt auf
         self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "trace")),
-                             "Was gerade im Hintergrund passiert, dazu der Absturzbericht")
+                             "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden")
         self.btn_trace.pack(side="right")
         tip(ttk.Button(logf, text="Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "log")),
             "Alle Meldungen seit dem Start").pack(side="right", padx=6)
@@ -1583,7 +1587,7 @@ class App(tk.Tk):
         """Lebenszeichen geben, damit Hänger auffallen, und nach einem Absturz den Bericht anbieten."""
         def slow(secs: float):
             self.q.put(("callback", self.show_failure))
-            self.q.put(("info", f"Das Werkzeug hat {secs:.0f} Sekunden nicht reagiert. Einzelheiten: Debug-Verlauf, 🩺 Absturzbericht."))
+            self.q.put(("info", f"Das Werkzeug hat {secs:.0f} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden."))
         run.on_hang = slow
 
         def alive():
@@ -1594,9 +1598,8 @@ class App(tk.Tk):
             self.after(1500, self._offer_report)
 
     def _offer_report(self):
-        if messagebox.askyesno("Absturzbericht", "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\n"
-                                                 "Absturzbericht ansehen? Du kannst ihn kopieren und weitergeben. Versendet wird nichts."):
-            self.show_crash_report()
+        if messagebox.askyesno("Problem melden", "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\nBericht ansehen und weitergeben? Von selbst wird nichts verschickt."):
+            self.show_trouble("crash")
 
     def show_checkup(self):
         """„Läuft alles?“ öffnen oder das offene Fenster nach vorn holen."""
@@ -1612,37 +1615,9 @@ class App(tk.Tk):
         """Version der Mod aus dem Hauptmenü, leer ohne vollständige Mod."""
         return pages.rp.mod_hash(read_beta_version(Path(self.cfg["mod_root"])))
 
-    def show_crash_report(self):
-        """Bericht über das Werkzeug selbst: erst ansehen, dann kopieren oder speichern."""
-        build = lambda: crash.build(APP_DIR, VERSION, self.report_page.system_here(), str(self.tk.call("info", "patchlevel")),
-                                    self.txt_log.get("1.0", "end"))
-        win = tk.Toplevel(self)
-        win.title("Absturzbericht")
-        places.remember(self, win, "crash", (int(900 * self.scale), int(600 * self.scale)))
-        win.transient(self)
-        body = ttk.Frame(win, padding=12)
-        body.pack(fill="both", expand=True)
-        ttk.Label(body, style="Muted.TLabel", wraplength=int(860 * self.scale), justify="left",
-                  text="Für Fehler im Werkzeug selbst. Benutzernamen in Pfaden sind entfernt. Bitte kurz durchsehen und dazuschreiben, was "
-                       "du gerade gemacht hast. Es wird nichts versendet.").pack(anchor="w", pady=(0, 8))
-        row = ttk.Frame(body)
-        row.pack(side="bottom", fill="x", pady=(10, 0))
-        t = self._textbox(body)
-        t.master.pack(fill="both", expand=True)
-        t.insert("1.0", build())
-        win.bind("<Destroy>", lambda e: e.widget is t and t in self.texts and self.texts.remove(t))
-        ttk.Button(row, text="📋 Kopieren", style="Accent.TButton", command=lambda: self.copy_text(t)).pack(side="right")
-        ttk.Button(row, text="💾 Speichern …", command=lambda: self._save_report(win, t.get("1.0", "end-1c"))).pack(side="right", padx=8)
-        btn = ttk.Button(row, text="🗑 Alte Einträge löschen", state="normal" if crash.old_logs(APP_DIR) else "disabled")
-        btn.pack(side="left")
-
-        def clear():
-            if self._clear_crash_logs(win):
-                self._set_text(t, crash.refresh(t.get("1.0", "end-1c"), build()))
-                btn.configure(state="disabled")
-        btn.configure(command=clear)
-        win.bind("<Escape>", lambda e: win.destroy())
-        self.apply_theme()
+    def show_trouble(self, kind: str = "") -> troublewin.Window:
+        """„Problem mit A.R.G.U.S. melden“"""
+        return troublewin.show(self, VERSION, kind)
 
     def _clear_crash_logs(self, win) -> bool:
         files = crash.old_logs(APP_DIR)
@@ -1653,13 +1628,6 @@ class App(tk.Tk):
         ok = winhelp.recycle(files)
         self.var_info.set("Alte Einträge in den Papierkorb gelegt." if ok else "Die Einträge ließen sich nicht löschen.")
         return ok
-
-    def _save_report(self, win, text: str):
-        f = filedialog.asksaveasfilename(parent=win, defaultextension=".txt", filetypes=[("Text", "*.txt")],
-                                         initialfile=f"absturzbericht_{time.strftime('%Y-%m-%d_%H%M')}.txt")
-        if f:
-            Path(f).write_text(text, encoding="utf-8")
-            self.var_info.set(f"Gespeichert: {f}")
 
     # ---------- Was gerade läuft ----------
     @property
@@ -2844,6 +2812,8 @@ class App(tk.Tk):
             if old and not any(str(x.get("text") or "").strip() in old for x in self._answers if x.get("text")):      # aus der Zeit, bevor jede KI ihre letzte Antwort behielt
                 self._answers = [x for x in self._answers if x.get("by") != "früher"] + [{"by": "früher", "model": "", "date": "", "text": old}]
             self._pasted_by = origin
+            way = troublewin.used_name(origin)
+            self._ai_used[way] = self._ai_used.get(way, 0) + 1
         if (engine == "ollama" or online) and images:
             self.var_info.set(f"Hinweis: {me} sieht den Screenshot nicht, nur die Beschreibung." if online else "Hinweis: Das lokale Modell sieht den Screenshot nicht – nur die Beschreibung.")
         self.bug_nb.select(1)
@@ -3967,7 +3937,7 @@ class App(tk.Tk):
         self.activity.note("Schritt", f"{step}  (Fall {case})")
 
     def show_failure(self):
-        """Nach einem Fehler im Werkzeug fällt der Knopf unten rechts auf, dort liegt der Absturzbericht."""
+        """Nach einem Fehler im Werkzeug fällt der Knopf unten rechts auf, dort lässt sich das Problem melden."""
         self.tool_failed = True
         self.btn_trace.configure(text="⚠ Debug-Verlauf", style="SmallBad.TButton")
 
@@ -4442,6 +4412,9 @@ class App(tk.Tk):
                     self.files.tidy()
             role = ("Änderungsvorschlag" if pr.startswith(proposals.MARK) else "Regelentwurf" if pr.startswith(rulelab.MARK) else "Großprüfung" if pr.startswith(sweep.MARK) else "Sprachlücken" if pr.startswith(langgaps.MARK) else "Zusammenführung" if pr.startswith(stages.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr or devtalk.WHO in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
+            self._last_ask = {"by": self.engine_name(eng), "model": used, "role": role, "prompt": pr, "answer": ans}
+            way = f"{self.engine_name(eng)}{f' ({used})' if used else ''}"
+            self._ai_used[way] = self._ai_used.get(way, 0) + 1
             if self._ending:                                 # der Text bleibt, aber es muss dabeistehen
                 self.q.put(("ai_chunk", f"\n\n({tr(self._ending)})\n"))
             if role == "Gegenprüfung" and self._ending:
@@ -4805,6 +4778,8 @@ class App(tk.Tk):
         self.text_page.keep_typed()
         for win in [w for w in self.winfo_children() if isinstance(w, paste_box.Window)]:
             win.keep()
+        for win in [w for w in self.winfo_children() if isinstance(w, troublewin.Window)]:
+            win.keep()
         for win in [w for w in self.winfo_children() if isinstance(w, scriptedit.Window)]:
             win.leave()                                      # Ungespeichertes liegt beim nächsten Öffnen wieder bereit
         if self._testplan and self._testplan.winfo_exists():
@@ -4896,8 +4871,9 @@ def main():
         restart = app.restart
     except Exception as exc:  # noqa: BLE001 – ohne Konsole verschwände das Werkzeug sonst ohne ein Wort
         errors.error("", trace(exc))
+        saved = trouble.emergency(APP_DIR, VERSION, trace(exc))
         try:
-            messagebox.showerror(brand.NAME, f"Das Werkzeug musste beendet werden: {exc}\n\nDetails in debug\\fehler.log")
+            messagebox.showerror(brand.NAME, f"Das Werkzeug musste beendet werden: {exc}\n\n" + (f"Ein Bericht zum Weitergeben liegt hier, ohne deinen Namen:\n{saved}" if saved else "Details in debug\\fehler.log"))
         except tk.TclError:
             pass
     finally:

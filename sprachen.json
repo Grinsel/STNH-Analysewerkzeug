@@ -3319,10 +3319,6 @@
   "en": "The tool did not end normally last time.",
   "fi": "Työkalu ei viimeksi sulkeutunut normaalisti."
  },
- "Absturzbericht ansehen? Du kannst ihn kopieren und weitergeben. Versendet wird nichts.": {
-  "en": "View the crash report? You can copy it and pass it on. Nothing is sent.",
-  "fi": "Näytetäänkö kaatumisraportti? Voit kopioida sen ja antaa eteenpäin. Mitään ei lähetetä."
- },
  "Für Fehler im Werkzeug selbst. Benutzernamen in Pfaden sind entfernt. Bitte kurz durchsehen und dazuschreiben, was du gerade gemacht hast. Es wird nichts versendet.": {
   "en": "For errors in the tool itself. User names in paths are removed. Please look through it and add what you were doing. Nothing is sent.",
   "fi": "Itse työkalun virheille. Käyttäjänimet on poistettu poluista. Katso läpi ja lisää, mitä olit tekemässä. Mitään ei lähetetä."
@@ -3394,10 +3390,6 @@
  "✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.": {
   "en": "✓ = found. The tool only reads there, it changes nothing.",
   "fi": "✓ = löytyi. Työkalu vain lukee sieltä, se ei muuta mitään."
- },
- "🩺 Absturzbericht": {
-  "en": "🩺 Crash report",
-  "fi": "🩺 Kaatumisraportti"
  },
  "Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.": {
   "en": "Folders can only be changed once the current work is finished.",
@@ -3534,10 +3526,6 @@
  "Verlauf kopieren": {
   "en": "Copy the log",
   "fi": "Kopioi loki"
- },
- "Absturzbericht: Fehler im Werkzeug selbst": {
-  "en": "Crash report: errors in the tool itself",
-  "fi": "Kaatumisraportti: työkalun omat virheet"
  },
  "Offenen Fall verwerfen (Papierkorb)": {
   "en": "Discard the open case (recycle bin)",
@@ -5154,10 +5142,6 @@
  "⚠ Debug-Verlauf": {
   "en": "⚠ Debug log",
   "fi": "⚠ Virheenjäljitysloki"
- },
- "Was gerade im Hintergrund passiert, dazu der Absturzbericht": {
-  "en": "What is happening in the background, plus the crash report",
-  "fi": "Mitä taustalla tapahtuu, sekä kaatumisraportti"
  },
  "Alle Meldungen seit dem Start": {
   "en": "All messages since the start",
@@ -7410,10 +7394,6 @@
  "Absturzbericht angehängt.": {
   "en": "Crash report attached.",
   "fi": "Kaatumisraportti liitetty."
- },
- "Absturzbericht angehängt. Weggelassen: {}": {
-  "en": "Crash report attached. Left out: {}",
-  "fi": "Kaatumisraportti liitetty. Jätetty pois: {}"
  },
  "Stellaris-Absturz anhängen": {
   "en": "Attach Stellaris crash",
@@ -10934,5 +10914,169 @@
  "Kann nie erscheinen: Ihre Bedingungen passen zu keiner Unterklasse ihrer Anführerklasse.": {
   "en": "Can never appear: its conditions fit no subclass of its leader class.",
   "fi": "Ei voi koskaan ilmestyä: sen ehdot eivät sovi mihinkään johtajaluokkansa alaluokkaan."
+ },
+ "Problem mit A.R.G.U.S. melden": {
+  "en": "Report a problem with A.R.G.U.S.",
+  "fi": "Ilmoita A.R.G.U.S.-ongelmasta"
+ },
+ "Problem mit A.R.G.U.S.?": {
+  "en": "Problem with A.R.G.U.S.?",
+  "fi": "Ongelma A.R.G.U.S.-työkalussa?"
+ },
+ "🛠 Problem melden …": {
+  "en": "🛠 Report a problem …",
+  "fi": "🛠 Ilmoita ongelmasta …"
+ },
+ "Problem melden": {
+  "en": "Report a problem",
+  "fi": "Ilmoita ongelmasta"
+ },
+ "Für Fehler im Werkzeug, nicht in der Mod. Nichts wird von selbst verschickt. Unten steht alles, was hinausgeht, du kannst es ändern.": {
+  "en": "For errors in the tool, not in the mod. Nothing is sent by itself. Below is everything that goes out, you can change it.",
+  "fi": "Työkalun virheille, ei modin. Mitään ei lähetetä itsestään. Alla on kaikki, mikä lähtee, voit muuttaa sitä."
+ },
+ "Was für ein Problem?": {
+  "en": "What kind of problem?",
+  "fi": "Millainen ongelma?"
+ },
+ "Was wolltest du tun?": {
+  "en": "What did you want to do?",
+  "fi": "Mitä halusit tehdä?"
+ },
+ "Was hättest du erwartet?": {
+  "en": "What did you expect?",
+  "fi": "Mitä odotit?"
+ },
+ "Fehlermeldung": {
+  "en": "Error message",
+  "fi": "Virheilmoitus"
+ },
+ "falsches Ergebnis": {
+  "en": "wrong result",
+  "fi": "väärä tulos"
+ },
+ "hängt": {
+  "en": "hangs",
+  "fi": "jumissa"
+ },
+ "unverständlich": {
+  "en": "unclear",
+  "fi": "epäselvä"
+ },
+ "Wunsch": {
+  "en": "Wish",
+  "fi": "Toive"
+ },
+ "Den offenen Fall mitgeben": {
+  "en": "Include the open case",
+  "fi": "Liitä avoin tapaus"
+ },
+ "Die letzte Anfrage an eine KI mit der Antwort": {
+  "en": "The last request to an AI with the answer",
+  "fi": "Viimeisin tekoälypyyntö vastauksineen"
+ },
+ "🖼 Bild dazu …": {
+  "en": "🖼 Add picture …",
+  "fi": "🖼 Lisää kuva …"
+ },
+ "Bei einem falschen Ergebnis der KI bitte die Anfrage mitgeben: Ohne sie lässt sich der Fehler kaum nachvollziehen. Sie enthält deinen Fall und Ausschnitte der Mod.": {
+  "en": "If an AI gave a wrong result, please include the request: without it the error can hardly be traced. It contains your case and excerpts of the mod.",
+  "fi": "Jos tekoäly antoi väärän tuloksen, liitä pyyntö mukaan: ilman sitä virhettä on vaikea jäljittää. Se sisältää tapauksesi ja otteita modista."
+ },
+ "↗ Auf GitHub melden …": {
+  "en": "↗ Report on GitHub …",
+  "fi": "↗ Ilmoita GitHubissa …"
+ },
+ "Das geht hinaus": {
+  "en": "This goes out",
+  "fi": "Tämä lähtee"
+ },
+ "↺ Neu zusammenstellen": {
+  "en": "↺ Put together again",
+  "fi": "↺ Kokoa uudelleen"
+ },
+ "{} Zeichen": {
+  "en": "{} characters",
+  "fi": "{} merkkiä"
+ },
+ "{} Zeichen, {} Bild(er). Mit Bildern bitte „Speichern“, das ergibt ein Zip.": {
+  "en": "{} characters, {} picture(s). With pictures please use “Save”, which makes a zip.",
+  "fi": "{} merkkiä, {} kuva(a). Kuvien kanssa käytä tallennusta, siitä tulee zip."
+ },
+ "Bitte noch einmal ansehen": {
+  "en": "Please look again",
+  "fi": "Katso vielä kerran"
+ },
+ "ein Schlüssel oder eine Anmeldung": {
+  "en": "a key or a login",
+  "fi": "avain tai kirjautuminen"
+ },
+ "dein Benutzername oder der Name deines Rechners": {
+  "en": "your user name or the name of your computer",
+  "fi": "käyttäjänimesi tai tietokoneesi nimi"
+ },
+ "ein voller Pfad": {
+  "en": "a full path",
+  "fi": "täysi polku"
+ },
+ "eine E-Mail-Adresse": {
+  "en": "an email address",
+  "fi": "sähköpostiosoite"
+ },
+ "eine Adresse aus deinem Netz": {
+  "en": "an address from your network",
+  "fi": "osoite verkostasi"
+ },
+ "Im Text steht noch:\n\n{}\n\nTrotzdem weiter?": {
+  "en": "The text still contains:\n\n{}\n\nContinue anyway?",
+  "fi": "Tekstissä on vielä:\n\n{}\n\nJatketaanko silti?"
+ },
+ "Kopiert. Du kannst den Text jetzt weitergeben, zum Beispiel an Spock.": {
+  "en": "Copied. You can now pass the text on, for example to Spock.",
+  "fi": "Kopioitu. Voit nyt antaa tekstin eteenpäin, esimerkiksi Spockille."
+ },
+ "Bild wählen": {
+  "en": "Choose picture",
+  "fi": "Valitse kuva"
+ },
+ "Bild {} ist dabei. Bitte selbst nachsehen, ob darauf Namen zu lesen sind. Mit Bildern bitte „Speichern“, das ergibt ein Zip.": {
+  "en": "Picture {} is included. Please check yourself whether names can be read on it. With pictures please use “Save”, which makes a zip.",
+  "fi": "Kuva {} on mukana. Tarkista itse, näkyykö siinä nimiä. Kuvien kanssa käytä tallennusta, siitä tulee zip."
+ },
+ "Gespeichert.": {
+  "en": "Saved.",
+  "fi": "Tallennettu."
+ },
+ "Auf GitHub melden": {
+  "en": "Report on GitHub",
+  "fi": "Ilmoita GitHubissa"
+ },
+ "Der Bericht ist dort öffentlich, jeder kann ihn lesen. Du brauchst ein Konto bei GitHub.\n\nDer Text wird kopiert, dann öffnet sich das Formular im Browser. Dort alles markieren (Strg + A), einfügen (Strg + V) und selbst abschicken.\n\nWeiter?": {
+  "en": "The report is public there, anyone can read it. You need a GitHub account.\n\nThe text is copied, then the form opens in the browser. Select everything there (Ctrl + A), paste (Ctrl + V) and submit it yourself.\n\nContinue?",
+  "fi": "Raportti on siellä julkinen, kuka tahansa voi lukea sen. Tarvitset GitHub-tilin.\n\nTeksti kopioidaan, sitten lomake avautuu selaimessa. Valitse siellä kaikki (Ctrl + A), liitä (Ctrl + V) ja lähetä itse.\n\nJatketaanko?"
+ },
+ "Für Fehler im Werkzeug selbst, nicht in der Mod": {
+  "en": "For errors in the tool itself, not in the mod",
+  "fi": "Työkalun omille virheille, ei modin"
+ },
+ "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.": {
+  "en": "Puts a report together. Nothing is sent by itself.",
+  "fi": "Kokoaa raportin. Mitään ei lähetetä itsestään."
+ },
+ "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden": {
+  "en": "What is happening in the background, and the way to report a problem with the tool",
+  "fi": "Mitä taustalla tapahtuu, ja tapa ilmoittaa työkalun ongelmasta"
+ },
+ "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\nBericht ansehen und weitergeben? Von selbst wird nichts verschickt.": {
+  "en": "The tool did not close normally last time.\n\nLook at the report and pass it on? Nothing is sent by itself.",
+  "fi": "Työkalu ei sulkeutunut viimeksi normaalisti.\n\nKatsotaanko raportti ja annetaanko se eteenpäin? Mitään ei lähetetä itsestään."
+ },
+ "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden.": {
+  "en": "The tool did not respond for {} seconds. You can report this at the bottom right in the debug log.",
+  "fi": "Työkalu ei vastannut {} sekuntiin. Voit ilmoittaa siitä oikeassa alakulmassa debug-lokissa."
+ },
+ "Das Werkzeug musste beendet werden: {}\n\nEin Bericht zum Weitergeben liegt hier, ohne deinen Namen:\n{}": {
+  "en": "The tool had to be closed: {}\n\nA report to pass on is here, without your name:\n{}",
+  "fi": "Työkalu oli suljettava: {}\n\nEteenpäin annettava raportti on täällä, ilman nimeäsi:\n{}"
  }
 }

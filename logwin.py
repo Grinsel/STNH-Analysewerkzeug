@@ -130,7 +130,7 @@ class Trace(Window):
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.refill())
         self.cmb.pack(side="left", padx=6)
         tip(ttk.Button(self.row, text="📂 Ordner öffnen", command=self.open_folder), "Hier liegt ein Protokoll je Programmlauf").pack(side="right", padx=6)
-        self.btn_crash = tip(ttk.Button(self.row, text="🩺 Absturzbericht", command=app.show_crash_report), "Absturzbericht: Fehler im Werkzeug selbst")
+        self.btn_crash = tip(ttk.Button(self.row, text="🛠 Problem melden …", command=app.show_trouble), "Für Fehler im Werkzeug selbst, nicht in der Mod")
         self.btn_crash.pack(side="right")
         self.txt.tag_configure("bad", foreground=app.pal["bad"])
         self.seen = 0

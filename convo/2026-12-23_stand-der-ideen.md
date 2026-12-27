@@ -243,6 +243,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G162 | MIDAS: Bereich „Traditionen“ | 1.150.0 |
 | G163 | MIDAS: Bereich „Ursprünge“, dazu vorgegebene Reiche | 1.151.0 |
 | G164 | MIDAS: Stufenaufstieg der Anführer | 1.152.0 |
+| G169 | „Problem mit A.R.G.U.S. melden“ | 1.153.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

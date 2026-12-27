@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.153.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu: „🛠 Problem mit A.R.G.U.S. melden“ unter ⚙ Einstellungen und im Debug-Verlauf. Drei kurze Felder, den Rest stellt das Werkzeug zusammen. Der Absturzbericht steckt jetzt darin",
+   "Schlüssel, Namen, volle Pfade und Adressen aus deinem Netz fallen heraus. Den offenen Fall, die letzte Anfrage an eine KI oder ein Bild gibst du nur auf Wunsch mit, und verschickt wird nichts von selbst",
+   "Startet das Werkzeug nicht, liegt ein Bericht im Ordner debug"
+  ],
+  "en": [
+   "New: “🛠 Report a problem with A.R.G.U.S.” under ⚙ Settings and in the debug log. Three short fields, the tool puts the rest together. The crash report is now part of it",
+   "Keys, names, full paths and addresses from your network are removed. The open case, the last request to an AI or a picture are only included if you want, and nothing is sent by itself",
+   "If the tool does not start, a report is in the debug folder"
+  ],
+  "fi": [
+   "Uutta: ”🛠 Ilmoita A.R.G.U.S.-ongelmasta” asetuksissa ja debug-lokissa. Kolme lyhyttä kenttää, muun työkalu kokoaa. Kaatumisraportti sisältyy siihen",
+   "Avaimet, nimet, täydet polut ja verkkosi osoitteet poistetaan. Avoin tapaus, viimeisin tekoälypyyntö tai kuva liitetään vain halutessasi, eikä mitään lähetetä itsestään",
+   "Jos työkalu ei käynnisty, raportti on debug-kansiossa"
+  ]
+ },
+ {
   "version": "1.152.0",
   "datum": "27.12.2026",
   "de": [

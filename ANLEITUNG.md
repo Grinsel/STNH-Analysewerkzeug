@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.152.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.153.0 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -531,12 +531,13 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   Fall oder KI, Fehler stehen immer dabei. Strg + F sucht, „📂 Ordner öffnen“ führt zu den Dateien. Wer hochrollt, liest in Ruhe weiter.
 - **Verlauf** (daneben): alle Statusmeldungen seit dem Start. Beide Fenster merken sich ihren Platz und gehen beim nächsten Start wieder auf,
   wenn sie beim Beenden offen waren.
-- **🩺 Absturzbericht** (im Debug-Verlauf, nach einem Fehler im Werkzeug steht „⚠“ am Knopf): für Fehler im Werkzeug selbst. Er zeigt die letzten harten Abstürze
-  (`debug\absturz.log`), Hänger ab 15 Sekunden (`debug\haenger.log`), Programmfehler und den Verlauf. Durchsehen, dazuschreiben, was
-  du gerade gemacht hast, kopieren oder speichern und weitergeben. Oben steht in einem Satz die vermutliche Ursache. Benutzernamen in Pfaden sind entfernt, versendet wird nichts.
-  **🗑 Alte Einträge löschen** legt die drei Protokolle in den Papierkorb, was du oben dazugeschrieben hast, bleibt stehen.
+- **🛠 Problem mit A.R.G.U.S. melden …** (⚙ Einstellungen → Wartung und → Über, im Debug-Verlauf, nach einem Fehler im Werkzeug steht „⚠“ am Knopf): für Fehler im Werkzeug selbst, nicht in der Mod. Der frühere Absturzbericht steckt darin.
+  Drei kurze Felder, dazu stellt das Werkzeug selbst zusammen: Version, Abstürze und Programmfehler, das Ergebnis von „Einrichtung prüfen“, einige Einstellungen, welche KI benutzt wurde und die letzten Knöpfe. **Der offene Fall**, **die letzte Anfrage an eine KI** und **ein Bild** kommen nur mit, wenn du es willst. Bei einem falschen Ergebnis der KI bitte die Anfrage mitgeben.
+  Schlüssel, Anmeldungen, dein Name, der Name deines Rechners, volle Pfade und Adressen aus deinem Netz nimmt das Werkzeug heraus. Unten steht alles, was hinausgeht, du kannst es ändern. **📋 Kopieren** und **💾 Speichern …** zum Weitergeben, **↗ Auf GitHub melden …** öffnet das öffentliche Formular in diesem Repo. Von selbst wird nichts verschickt.
+  **🗑 Alte Einträge löschen** legt die Protokolle der Abstürze, Hänger und Programmfehler in den Papierkorb.
   Ist Windows selbst abgestürzt (Bluescreen) oder ging der PC ohne Herunterfahren aus, steht das mit Code und Uhrzeit dabei. Dafür liest das Werkzeug beim nächsten Start das Ereignisprotokoll von Windows, ohne Adminrechte.
   Nach einem Absturz fragt das Werkzeug beim nächsten Start danach. Das passiert auch, wenn Windows es beim Herunterfahren beendet.
+  Startet das Werkzeug gar nicht, liegt der Bericht als `debug/startfehler.md` da.
 
 ## 6. Fälle
 

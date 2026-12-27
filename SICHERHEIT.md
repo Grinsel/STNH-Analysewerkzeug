@@ -12,6 +12,7 @@ Was das Werkzeug darf und was nicht, und wie das geprüft wird. Für jeden, der 
 - **Internet:** Ollama auf diesem PC, die Seite des Berichte-Repos, Anhänge von GitHub, das Melden dorthin und Gemini, nur auf Klick oder mit einer Einstellung. Gemeldet wird erst nach einer Vorschau.
 - **Anmeldung bei GitHub:** Der Zugang liegt nur im Anmeldespeicher von Windows und geht nur an GitHub und an dieses eine Repo. Er steht in keinem Protokoll, keinem Fall und keiner Meldung. „Abmelden“ löscht ihn. Weiterleitungen folgt das Werkzeug dabei nie.
 - **Pfade aus Fällen und Antworten** öffnet das Werkzeug nur auf diesem PC und auf Freigaben, die in den eigenen Einstellungen stehen (`guard.near`). Eine KI kann nur Dateien der Mod vorschlagen.
+- **Berichte über das Werkzeug** (`trouble.py`) gehen nur nach einer Vorschau und auf Klick hinaus. Schlüssel, Anmeldungen, Benutzer- und Rechnername, volle Pfade und Adressen aus dem eigenen Netz fallen heraus, von den Einstellungen gehen nur die in `trouble.SETTINGS` mit. Ein Test versteckt all das in jeder Quelle und sucht danach.
 - **Eingefügte Antworten** sind Inhalt. Die prüfende KI erfährt, dass sie von außen kommen.
 - **Weiterleitungen** auf andere Seiten werden überall abgelehnt.
 - **Löschen:** Fälle und Ordner kommen in den Papierkorb, nach einer Rückfrage. Endgültig verschwinden nur eigene Zwischendateien. Verknüpfungen auf andere Ordner werden nie gelöscht. An Spiel, Mod und Spielständen ändert das Werkzeug nichts, außer an der eigenen Testmod.

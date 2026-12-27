@@ -70,7 +70,7 @@ class InTheTool(AppCase):
             self.assertTrue(hasattr(w, name), name)
         self.assertEqual(set(w.rows), {key for _, key, _ in settings.FOLDERS})
         texts = [str(x.cget("text")) for x in self.app._widgets(w) if isinstance(x, ttk.Button)]
-        for name in ("Absturzbericht", "Debug-Ordner aufräumen", "Gleiche Spielstände", "was ist neu"):
+        for name in ("Problem melden", "Debug-Ordner aufräumen", "Gleiche Spielstände", "was ist neu"):
             self.assertTrue(any(name in t for t in texts), name)
         w.var_after.set(False)
         w.close()

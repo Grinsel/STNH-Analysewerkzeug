@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160) 1.148.1 (G168) 1.149.0 (G161) 1.150.0 (G162) 1.151.0 (G163) 1.152.0 (G164)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160) 1.148.1 (G168) 1.149.0 (G161) 1.150.0 (G162) 1.151.0 (G163) 1.152.0 (G164) 1.153.0 (G169)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -463,3 +463,17 @@ Gerechnet an 1.083 Eigenschaften der Mod:
 - **Auswahl:** Kommandanten, Beamte und Forscher, je für ein gewöhnliches Reich, Undine und Borg: genug vor der Unterklasse, eine Unterklasse auf Stufe 4, zu jeder Unterklasse Veteranen-Eigenschaften und ab Stufe 8 eine Bestimmung. Überall ist etwas da.
 - **Wie sicher ist das?** Bedingungen lassen sich ohne Spiel nur zum Teil ausrechnen. Was offen bleibt, zählt zugunsten der Mod. „0“ heißt also: Nichts ist nachweislich leer.
 - **Kann nie erscheinen:** Sie sind von der Auswahl ausgenommen, und kein Skript vergibt sie, auch nicht über zusammengesetzte Namen. 102 der 108 stammen aus dem Grundspiel, die Mod hat wohl die Stelle ersetzt, die sie dort vergibt. Sie stehen zusammen in einer Zeile. Sie schaden nicht, können aber weg.
+
+### G169 „Problem mit A.R.G.U.S. melden“ (1.153.0)
+
+- **Wo:** ⚙ Einstellungen unter „Wartung“ und „Über“ und im Debug-Verlauf statt „🩺 Absturzbericht“. Nach einem Programmfehler fällt der Knopf unten rechts wie bisher auf. Die Frage nach einem Absturz führt auch dorthin.
+- **Inhalt** wie gewünscht, dreizehn gleichbleibende Überschriften auf Englisch, damit jede KI sie versteht. Die Haken für Fall und letzte KI-Anfrage sind immer erst aus.
+- **Vorschau** lässt sich ändern. Schreibst du selbst hinein, baut das Werkzeug sie nicht mehr um, außer du klickst auf „↺ Neu zusammenstellen“. Vor dem Kopieren, Speichern und Melden sieht es noch einmal nach und fragt, wenn noch ein Name, Pfad oder Schlüssel dasteht. `cases.still_named` kennt nur Dateien und den Benutzernamen, darum gibt es dafür `trouble.leaks`.
+- **Letzte Schritte:** Knöpfe, Tasten, Reiter und Fenster. Meldungen und Rückfragen fehlen mit Absicht, dort stehen Titel von Fällen.
+- **Bilder** kommen aus der Zwischenablage oder einer Datei, dann wird es ein Zip. Was darauf zu lesen ist, kann das Werkzeug nicht prüfen, das steht dabei.
+- **Kennung** aus Fehlerart, Datei und Funktion, ohne Zeilennummer, denn die ändert sich mit jeder Version.
+- **GitHub:** Nach einer Rückfrage wird der Text kopiert und das Formular geöffnet. Vorlage: `.github/ISSUE_TEMPLATE/werkzeug.md`, ein Test vergleicht die Überschriften.
+- **Startet nicht:** `debug/startfehler.md`, auch wenn schon das Laden scheitert. Die Meldung nennt den Ort.
+- `FEHLER_IM_WERKZEUG.md` ist für jede KI geschrieben.
+
+**„Issues“ sind in diesem Repo eingeschaltet,** das ist nachgesehen. Die Vorlage gilt erst, wenn sie auf `master` liegt.

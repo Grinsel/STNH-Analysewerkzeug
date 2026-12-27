@@ -405,7 +405,7 @@ class Settings(tk.Toplevel):
     def _page_care(self, page):
         app = self.app
         for title, note, text, command in (("Läuft alles?", "Ordner, Git, KI, Wörterbücher, Platz und Fälle. Liest nur und kostet nichts.", "🔎 Einrichtung prüfen", app.show_checkup),
-                                           ("Absturzbericht", "Für Fehler im Werkzeug selbst. Du kannst ihn kopieren und schicken.", "🩺 Absturzbericht", app.show_crash_report),
+                                           ("Problem mit A.R.G.U.S.?", "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.", "🛠 Problem melden …", app.show_trouble),
                                            ("Debug-Ordner", "Alte Protokolle löschen, nach einer Vorschau.", "🧹 Debug-Ordner aufräumen", lambda: debugclean.Window(app)),
                                            ("Spielstände", "Gleiche Spielstände belegen danach nur einmal Platz. Kein Fall verliert etwas.", "💾 Gleiche Spielstände zusammenlegen", app.merge_saves)):
             ttk.Button(self.item(page, title, note), text=text, command=command).pack()
@@ -413,6 +413,7 @@ class Settings(tk.Toplevel):
     def _page_about(self, page):
         app = self.app
         app.version_button(self.item(page, "Version", "Was in jeder Version dazugekommen ist")).pack()
+        ttk.Button(self.item(page, "Problem mit A.R.G.U.S.?", "Für Fehler im Werkzeug selbst, nicht in der Mod"), text="🛠 Problem melden …", command=app.show_trouble).pack()
         brand.about(page, app)
 
     def _look(self, key: str, value: str):
