@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.134.1",
+  "datum": "27.12.2026",
+  "de": [
+   "⚙ Einstellungen, „Aussehen“: „Auf Standard zurücksetzen“ für Farbe, Form, Icon, Größe und Fensterplätze, nach einer Rückfrage"
+  ],
+  "en": [
+   "⚙ Settings, “Appearance”: “Reset to default” for colour, shape, icon, size and window positions, after asking"
+  ],
+  "fi": [
+   "⚙ Asetukset, ”Ulkoasu”: ”Palauta oletukset” värille, muodolle, kuvakkeelle, koolle ja ikkunoiden paikoille, kysymyksen jälkeen"
+  ]
+ },
+ {
   "version": "1.134.0",
   "datum": "27.12.2026",
   "de": [

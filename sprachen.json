@@ -9082,5 +9082,21 @@
  "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat": {
   "en": "Shortcut with the chosen icon, starts like Starten.bat",
   "fi": "Pikakuvake valitulla kuvakkeella, käynnistyy kuten Starten.bat"
+ },
+ "Auf Standard zurücksetzen": {
+  "en": "Reset to default",
+  "fi": "Palauta oletukset"
+ },
+ "Aussehen zurücksetzen": {
+  "en": "Reset appearance",
+  "fi": "Palauta ulkoasu"
+ },
+ "Farbe, Form, Icon, Größe und die Plätze aller Fenster auf Standard zurücksetzen?": {
+  "en": "Reset colour, shape, icon, size and the positions of all windows to default?",
+  "fi": "Palautetaanko väri, muoto, kuvake, koko ja kaikkien ikkunoiden paikat oletuksiksi?"
+ },
+ "Alles andere bleibt: Ordner, KI, Tags, Fälle, Vorschläge und gemerkte Filter.": {
+  "en": "Everything else stays: folders, AI, tags, cases, suggestions and saved filters.",
+  "fi": "Kaikki muu säilyy: kansiot, tekoäly, tunnisteet, tapaukset, ehdotukset ja tallennetut suodattimet."
  }
 }

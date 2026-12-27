@@ -58,6 +58,7 @@ THEMES = {
 }
 CLASSIC, SQUARE, ROUND = "classic", "square", "round"
 FORMS = {CLASSIC: "Klassisch", SQUARE: "Eckig", ROUND: "Rund"}
+FIRST = ("starnight", ROUND)                      # Farbe und Form beim ersten Start und nach „Auf Standard zurücksetzen“
 RADIUS = {SQUARE: 0, ROUND: 8}                   # bei Vergrößerung 1, alles hier wird mit app.scale malgenommen
 PAD = 4                                          # Abstand zwischen Rahmen und Inhalt bei Textfeldern und Tabellen
 CALL, CALL_LIT, CALL_INK = "#ffb24a", "#ffc879", "#1b1f24"      # Orange für den wichtigsten Knopf je Seite und den nächsten Schritt

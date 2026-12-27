@@ -6,7 +6,7 @@ import sys
 import threading
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, ttk
+from tkinter import filedialog, messagebox, ttk
 
 import brand
 import debugclean
@@ -155,6 +155,8 @@ class Settings(tk.Toplevel):
 
     def _page_look(self, page):
         app = self.app
+        self.btn_reset = ttk.Button(page, text="Auf Standard zurücksetzen", command=self._reset)
+        self.btn_reset.place(relx=1, rely=0, anchor="ne")
         self.btn_looks: dict[tuple[str, str], ttk.Button] = {}
         for key, title, names in (("theme", "Farbe", look.THEME_NAMES), ("form", "Form", look.FORMS)):
             place = self.item(page, title, under=True)
@@ -256,6 +258,10 @@ class Settings(tk.Toplevel):
         if not self.app.working:
             self.close()
             self.app.start_again()
+
+    def _reset(self):
+        if messagebox.askyesno("Aussehen zurücksetzen", "Farbe, Form, Icon, Größe und die Plätze aller Fenster auf Standard zurücksetzen?\n\nAlles andere bleibt: Ordner, KI, Tags, Fälle, Vorschläge und gemerkte Filter.", parent=self, default="no"):
+            self.app.reset_look()
 
     def _icon(self, which: str):
         self.app.set_icon(which)

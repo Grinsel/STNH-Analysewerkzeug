@@ -100,7 +100,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.134.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.134.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -190,7 +190,7 @@ def load_config() -> dict:
         cfg.pop("dark", None)
     except FileNotFoundError:
         cfg["mode"] = "anfaenger"                       # erster Start
-        cfg["theme"], cfg["form"] = "starnight", look.ROUND
+        cfg["theme"], cfg["form"] = look.FIRST
         cfg["ask_edition"] = len(locate.editions(locate.documents())) > 1      # beide Fassungen da: einmal fragen
     except (OSError, ValueError):
         pass
@@ -830,6 +830,15 @@ class App(tk.Tk):
                 ctypes.windll.dwmapi.DwmSetWindowAttribute(hwnd, attr, ctypes.byref(val), ctypes.sizeof(val))
         except (AttributeError, OSError):
             pass
+
+    def reset_look(self):
+        """Farbe, Form, Icon, Größe und Fensterplätze wie beim ersten Start. Alles andere bleibt."""
+        for key in ("zoom", "testplan_window", "testplan_scale", "testplan_zoomed"):
+            self.cfg.pop(key, None)
+        if isinstance(self.cfg.get("windows"), dict):
+            self.cfg["windows"].clear()                      # dasselbe Verzeichnis, offene Fenster schreiben weiter hinein
+        self.set_icon(DEFAULTS["icon"])
+        self.set_theme(*look.FIRST)
 
     def set_icon(self, which: str):
         self.cfg["icon"] = which

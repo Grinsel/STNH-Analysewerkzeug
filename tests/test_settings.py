@@ -100,6 +100,24 @@ class InTheTool(AppCase):
         self.assertEqual({k: str(b.cget("image")) for k, b in again.btn_looks.items()}, pictures)      # dieselben Bilder, keine neuen
         again.close()
 
+    def test_back_to_the_first_look_and_nothing_else(self):
+        app = self.app
+        app.cfg |= {"zoom": 80, "windows": {"main": {"geometry": "900x700+10+10"}}, "testplan_window": "600x700+1+1", "tags": ["Meins"], "tables": {"cases": {"width": {"title": 90}}}}
+        app.set_theme("contrast", look.SQUARE)
+        app.set_icon("ring")
+        w, places_ = self.window("look"), app.cfg["windows"]
+        before = {k: v for k, v in app.cfg.items() if k not in ("theme", "form", "icon", "zoom", "windows", "testplan_window")}
+        w.btn_reset.invoke()                                                    # die Rückfrage im Test sagt Nein
+        self.assertEqual((app.cfg["theme"], len(self.dialogs)), ("contrast", 1))
+        with mock.patch.object(settings.messagebox, "askyesno", return_value=True):
+            w.btn_reset.invoke()
+        self.assertEqual(((app.cfg["theme"], app.cfg["form"]), app.cfg["icon"]), (look.FIRST, gui.DEFAULTS["icon"]))
+        self.assertEqual({k: v for k, v in app.cfg.items() if k in before}, before)
+        self.assertEqual((places_, app.cfg["windows"] is places_, "testplan_window" in app.cfg, "zoom" in app.cfg), ({}, True, False, False))
+        saved = gui.load_config()
+        self.assertEqual((saved["zoom"], saved["tags"]), (100, ["Meins"]))
+        w.close()
+
     def test_missing_folder_shows_in_the_list_and_what_was_typed_counts(self):
         w = self.window("folders")
         self.assertIn("⚠", w.nav.get(list(settings.PAGES).index("folders")))    # die Ordner der Tests gibt es nicht alle

@@ -1,7 +1,7 @@
 # Vierundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Grinsels Claude arbeitet die Punkte der Reihe nach ab)
-Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0.
+Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -220,3 +220,5 @@ Der Wächter kennt 46 Stellen, die in eine Datei schreiben (`WRITES`), je mit ei
 - **Gemerkte Fenster** wachsen und schrumpfen mit und bleiben auf ihrem Monitor. Spaltenbreiten waren schon ohne Vergrößerung gespeichert.
 - **Monitor umstecken:** Tk stellt dabei von selbst den Wert von Windows zurück. Das Werkzeug setzt ihn nach spätestens drei Sekunden wieder.
 - **Neustart:** Das neue Werkzeug startet erst, wenn das alte ganz zu ist. Es ruft nur sich selbst auf.
+
+**G140 (1.134.1), erledigt.** Der Knopf steht oben rechts unter „Aussehen“. Standard ist, was ein neuer Tester beim ersten Start sieht: „Sternennacht“, „Rund“, Fadenkreuz, 100 %. Von Hand gezogene Spalten bleiben, weil sie nicht in der Liste standen. Dafür gibt es schon einen Punkt im Rechtsklick auf die Überschrift.
