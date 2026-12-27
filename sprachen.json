@@ -9806,5 +9806,49 @@
  "Die Beta mit Fork oder Git für Windows neu holen (klonen). Ohne ihren Verlauf kennt das Werkzeug keine Änderungen zwischen zwei Mod-Versionen.": {
   "en": "Get the beta again with Fork or Git for Windows (clone). Without its history the tool does not know the changes between two mod versions.",
   "fi": "Hae beta uudelleen Forkilla tai Git for Windowsilla (kloonaa). Ilman historiaa työkalu ei tunne kahden modiversion välisiä muutoksia."
+ },
+ "MIDAS läuft": {
+  "en": "MIDAS is running",
+  "fi": "MIDAS on käynnissä"
+ },
+ "⏹ MIDAS abbrechen": {
+  "en": "⏹ Cancel MIDAS",
+  "fi": "⏹ Keskeytä MIDAS"
+ },
+ "MIDAS: {} von {}": {
+  "en": "MIDAS: {} of {}",
+  "fi": "MIDAS: {}/{}"
+ },
+ "MIDAS wartet auf das Ende von Stellaris": {
+  "en": "MIDAS is waiting for Stellaris to end",
+  "fi": "MIDAS odottaa, että Stellaris suljetaan"
+ },
+ "MIDAS abgebrochen. Fertige Häppchen sind gespeichert.": {
+  "en": "MIDAS cancelled. Finished portions are saved.",
+  "fi": "MIDAS keskeytetty. Valmiit erät on tallennettu."
+ },
+ "Abgebrochen. Ein Klick macht dort weiter.": {
+  "en": "Cancelled. One click goes on from there.",
+  "fi": "Keskeytetty. Yksi napsautus jatkaa siitä."
+ },
+ "Ordner lassen sich erst ändern, wenn MIDAS fertig ist.": {
+  "en": "Folders can only be changed once MIDAS has finished.",
+  "fi": "Kansioita voi vaihtaa vasta, kun MIDAS on valmis."
+ },
+ "MIDAS liest gerade die Mod. Danach geht es wieder.": {
+  "en": "MIDAS is reading the mod. It works again after that.",
+  "fi": "MIDAS lukee modia. Sen jälkeen tämä onnistuu taas."
+ },
+ "MIDAS benutzt gerade die lokale KI. Danach geht es wieder.": {
+  "en": "MIDAS is using the local AI. It works again after that.",
+  "fi": "MIDAS käyttää paikallista tekoälyä. Sen jälkeen tämä onnistuu taas."
+ },
+ "MIDAS fragt gerade Claude. Danach geht es wieder.": {
+  "en": "MIDAS is asking Claude. It works again after that.",
+  "fi": "MIDAS kysyy Claudelta. Sen jälkeen tämä onnistuu taas."
+ },
+ "MIDAS läuft. Du kannst nebenher an deinen Fällen weiterarbeiten.": {
+  "en": "MIDAS is running. You can keep working on your cases meanwhile.",
+  "fi": "MIDAS on käynnissä. Voit sillä välin jatkaa tapaustesi parissa."
  }
 }

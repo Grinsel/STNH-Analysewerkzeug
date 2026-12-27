@@ -396,7 +396,7 @@ class Window(tk.Toplevel):
 
     def make(self):
         app, new = self.app, self.chosen()
-        if not new or app._busy:
+        if not new or app.locked:
             return
         ids = create(new, app.CASES, rp.mod_hash(app.version), app.edition)
         self.destroy()

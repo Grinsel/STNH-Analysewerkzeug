@@ -103,7 +103,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.141.3"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.142.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -503,6 +503,8 @@ class App(tk.Tk):
         widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
         self._busy = False
+        self._beside = None                                  # läuft gerade MIDAS? Dann ist nur die KI belegt, nicht der offene Fall
+        self._held: tuple = ()                               # Knöpfe, die gerade deswegen gesperrt sind
         self.mirrors: dict[str, places.Mirror] = {}         # Texte im eigenen Fenster
         if not places.remember(self, self, "main") and sys.platform == "win32":
             self.state("zoomed")
@@ -541,6 +543,7 @@ class App(tk.Tk):
         self.batch = None                                                    # läuft gerade eine Reihe von Entwürfen? (batch.py)
         self._versions_of: tuple = (None,)               # Mod-Versionen je Fassung, siehe foreign()
         self._abilities: dict[str, set[str]] = {}                            # Modell -> was es kann (Ollama)
+        self._run_of: tuple[str, list[str]] = ("", [])                       # Fall und Ordner der laufenden Anfrage. Der offene Fall kann inzwischen ein anderer sein
         self._apart = self._reads = False                                                  # läuft gerade eine Anfrage ohne Fall?
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
@@ -925,6 +928,9 @@ class App(tk.Tk):
         self.var_mod.trace_add("write", lambda *_: self._show_mod())
         self.var_info = tk.StringVar(value="Bereit.")
         self.btn_cancel = ttk.Button(top, text="⏹ Abbrechen", command=self.cancel, state="disabled")      # beide nur zu sehen, solange etwas läuft
+        self.btn_side = ttk.Button(top, text="", style="Small.TButton", command=lambda: sweep.show(self))      # nur zu sehen, solange MIDAS läuft
+        for kind in ("TButton", "TMenubutton"):
+            self.bind_class(kind, "<Button-1>", self._why_held, add="+")
         self.progress = ttk.Progressbar(top, mode="indeterminate", length=int(20 * self.scale))
         flow.Wrap(top, self.scale)
         self._cancel = False
@@ -1447,7 +1453,7 @@ class App(tk.Tk):
         if path == self.cfg.get(key, ""):
             return True
         if self._busy:
-            self.var_info.set("Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
+            self.var_info.set("Ordner lassen sich erst ändern, wenn MIDAS fertig ist." if self._beside else "Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
             return False
         before = self.edition
         self.cfg[key] = path
@@ -1556,7 +1562,7 @@ class App(tk.Tk):
         self._show_side()
         if self.lbl_title.cget("text") != (guess := self.guessed_title()):
             self.lbl_title.configure(text=guess)
-        if not self._busy:
+        if not self.locked:
             self.steps.show(steps.next_step(bool(self.txt_desc.get("1.0", "end").strip() or self.images), bool(self._bug_ctx_text),
                                             bool(self._last_bug_analysis), self.var_complex.get()))
 
@@ -1643,9 +1649,50 @@ class App(tk.Tk):
             Path(f).write_text(text, encoding="utf-8")
             self.var_info.set(f"Gespeichert: {f}")
 
-    def _set_busy(self, busy: bool, msg: str = ""):
+    # ---------- Was gerade läuft ----------
+    @property
+    def locked(self) -> bool:
+        """Ist der offene Fall gerade in Arbeit? Läuft nur MIDAS, dann nicht: Es gehört zu keinem Fall."""
+        return self._busy and self._beside is None
+
+    def why_busy(self) -> str:
+        return self._beside.why if self._busy and self._beside else "Das geht erst, wenn die laufende Arbeit fertig ist."
+
+    def hindered(self) -> bool:
+        """Läuft schon etwas, das KI oder Suche braucht? Dann steht der Grund da, kein Klick bleibt ohne Antwort."""
+        if self._busy or self.batch:
+            self.var_info.set(self.why_busy())
+            return True
+        return False
+
+    def _why_held(self, e):
+        if self._busy and any(e.widget is b for b in self._held) and e.widget.instate(["disabled"]):
+            self.var_info.set(self.why_busy())
+
+    def side_start(self, why: str, msg: str):
+        """MIDAS beginnt. Bis side_end() bleibt der Rest des Werkzeugs benutzbar."""
+        self._beside = SimpleNamespace(why=why)
+        self.btn_side.configure(text="MIDAS läuft")
+        self._set_busy(True, msg, side=True)
+
+    def side_tell(self, text: str):
+        if self._beside:
+            self.btn_side.configure(text=text)
+
+    def side_end(self) -> bool:
+        """Der Lauf ist zu Ende. Ergebnis: Lief überhaupt einer?"""
+        ran, self._beside = self._beside is not None, None
+        return ran
+
+    def _set_busy(self, busy: bool, msg: str = "", side: bool = False):
+        if self._beside and not side:                        # etwas anderes ist fertig oder ging schief, MIDAS läuft weiter
+            if msg:
+                self.var_info.set(msg)
+            return
         self._busy = busy
         state = "disabled" if busy else "normal"
+        free = (self.btn_clip, self.cases_page.btn_merge) if side and hasattr(self, "cases_page") else ()
+        held = []
         for b in (self.btn_scan, self.btn_local, self.btn_claude, self.btn_bugsearch,
                   self.btn_bug_local, self.btn_bug_claude, self.btn_clip, self.btn_read_img, self.btn_saves,
                   self.btn_ask, self.btn_similar, self.btn_paste, *self.btn_cloud.values(), *([self.cases_page.btn, self.cases_page.btn_many_local, self.cases_page.btn_many_claude, self.cases_page.btn_merge] if hasattr(self, "cases_page") else []),
@@ -1653,17 +1700,22 @@ class App(tk.Tk):
                   *([self.log_page.btn, self.log_page.btn_case] if hasattr(self, "log_page") else []),
                   *([self.news_page.btn] if hasattr(self, "news_page") else []),
                   *([self.text_page.btn, self.text_page.btn_tr] if hasattr(self, "text_page") else [])):
-            b.configure(state=state)
+            if b not in free:
+                b.configure(state=state)
+                held.append(b)
+        self._held = tuple(held)
         if self.var_complex.get():
             self.btn_bug_local.configure(state="disabled")
         if hasattr(self, "btn_cancel"):
-            self.btn_cancel.configure(state="normal" if busy else "disabled")
+            self.btn_cancel.configure(state="normal" if busy else "disabled", text="⏹ MIDAS abbrechen" if side else "⏹ Abbrechen")
         if busy:
             self._cancel = False
             flow.free(self.top_row)
             if hasattr(self, "main"):
                 self.lbl_mod.pack_forget()                   # der Platz links gehört dann „Abbrechen“
                 self.btn_cancel.pack(side="left")
+                if side:
+                    self.btn_side.pack(side="left", padx=(int(6 * self.scale), 0))
                 self.progress.pack(side="left", fill="x", expand=True, padx=int(10 * self.scale))
             self.progress.configure(mode="indeterminate")
             self.progress.start(12)
@@ -1672,6 +1724,7 @@ class App(tk.Tk):
             self.progress.configure(mode="determinate", value=0)
             flow.free(self.top_row)
             self.btn_cancel.pack_forget()
+            self.btn_side.pack_forget()
             self.progress.pack_forget()
             self.lbl_mod.pack(side="left", fill="x", expand=True)
         if msg:
@@ -1689,6 +1742,11 @@ class App(tk.Tk):
                   title="Fall" if self._apart else self._case_title())
         self._stopped()
         self._ai_of = ""
+        if self.side_end():
+            self._set_busy(False, "MIDAS abgebrochen. Fertige Häppchen sind gespeichert.")
+            if (win := getattr(self, "_sweep", None)) and win.winfo_exists():
+                win.tell_state("Abgebrochen. Ein Klick macht dort weiter.")
+            return
         self._set_busy(False, "Abgebrochen. (Eine laufende Suche oder ein Scan endet im Hintergrund von selbst.)")
 
     def _on_for_case(self, payload):
@@ -1742,15 +1800,19 @@ class App(tk.Tk):
     def _on_cancelled(self, msg):
         self._stopped()
         self._ai_of = ""
+        self.side_end()
         self._set_busy(False, msg)
 
     def _on_info(self, msg):
+        if self._beside:                                     # Zwischenmeldungen des Laufs überschrieben sonst, was unten steht
+            self.activity.note("MIDAS", msg)
+            return
         self.var_info.set(msg)
 
     def _on_error(self, msg):
         self.activity.note("FEHLER", msg)
         self._stopped(msg)
-        self.journal.error(self._ai_of or getattr(self, "_case_id", ""), msg)
+        self.journal.error("_ohne_fall" if self.side_end() else self._ai_of or getattr(self, "_case_id", ""), msg)
         self._ai_of, self._then = "", None
         self._set_busy(False, msg)
         if self.batch:
@@ -1762,7 +1824,7 @@ class App(tk.Tk):
         """Kontingent leer. Eine getippte Frage bleibt im Feld stehen."""
         self.activity.note("KI", msg)
         self._stopped(msg)
-        self.journal.error(self._ai_of or getattr(self, "_case_id", ""), msg)
+        self.journal.error("_ohne_fall" if self.side_end() else self._ai_of or getattr(self, "_case_id", ""), msg)
         self._ai_of = ""
         self._set_busy(False, " ".join(msg.splitlines()[:2]))
         if self.batch:
@@ -1824,6 +1886,8 @@ class App(tk.Tk):
         return loclang.adapt(STATUS_INFO[status][0], self.scan_lang)
 
     def start_scan(self):
+        if self._beside and self.hindered():
+            return
         mod, game = self._paths()
         if not (mod / "localisation").is_dir():
             messagebox.showerror("Mod-Ordner", f"Kein localisation-Ordner gefunden in:\n{mod}")
@@ -2248,6 +2312,8 @@ class App(tk.Tk):
         if not paths:
             messagebox.showinfo("Bild lesen", "Bitte zuerst ein Bild anhängen.")
             return
+        if self._beside and self.hindered():
+            return
         model = self.cfg.get("vision_model", "qwen3-vl:8b-instruct")
         if not self.has_vision() and self.engine_ready("claude"):
             self._read_with_claude(paths)
@@ -2286,6 +2352,7 @@ class App(tk.Tk):
         send = [(p, copies.get(str(p), p)) for p in paths]
         mod, _ = self._paths()
         self._ai_case, self._extra_dirs, self._hard = "", sorted({str(p.parent) for _, p in send}), False
+        self._run_of = ("", self._extra_dirs)
         self.ai_target = self.ai_done = None                 # die Antwort gehört in die Beschreibung, nicht in „KI-Analyse“
         self._usage = {"in": 0, "out": 0, "cached": 0, "turns": 0}
         self._set_busy(True, "Claude liest das Bild …")
@@ -2386,6 +2453,8 @@ class App(tk.Tk):
         self.save_case()
 
     def start_bug_search(self):
+        if self._beside and self.hindered():
+            return
         desc = self.txt_desc.get("1.0", "end").strip()
         manual = [t.strip() for t in self.var_terms.get().split(",") if t.strip()]
         named = "\n".join((desc, self.var_terms.get(), self.var_task.get()))    # Schlüssel zählen auch im Auftrag
@@ -2575,8 +2644,7 @@ class App(tk.Tk):
 
     def take_name(self, word: str, name: str, everywhere: bool):
         """Vorschlag in die Suche übernehmen und neu suchen. Beschreibung und Auftrag nur, wenn der Tester es angekreuzt hat."""
-        if self._busy:
-            self.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
+        if self.hindered():
             return
         rx = re.compile(rf"(?<![\w.]){re.escape(word)}(?!\w)", re.I)
         if everywhere:
@@ -2674,6 +2742,8 @@ class App(tk.Tk):
         review: Prüfer, None = wie eingestellt, leer = ohne Gegenprüfung.
         ready: Die lokale Analyse gibt es schon, nur Claudes Prüfung fehlt noch, weil das Kontingent leer war.
         searched: Gerade wurde neu gesucht. Fehlt die Vorprüfung trotzdem, geht es ohne sie weiter."""
+        if self._beside and engine not in ("copy", "browser") and self.hindered():
+            return
         desc = self.txt_desc.get("1.0", "end").strip()
         if not desc:
             self.notice("Fehlersuche", "Bitte zuerst den Fehler beschreiben.")
@@ -3114,6 +3184,8 @@ class App(tk.Tk):
 
     def may_ask(self, engine: str, n: dict[str, int] | int = 1) -> bool:
         """Vor dem Start: Kostet es Kontingent, muss der Tester zustimmen, je KI einzeln, außer er hat die Rückfrage für sie abgeschaltet."""
+        if self._beside and self.hindered():                 # sonst gälte das Ja für den laufenden Auftrag
+            return False
         if isinstance(n, int):                               # nur an diese KI
             n = {engine: n} if engine in costs.PAID and n else {}
         self._paid = set()
@@ -3132,7 +3204,7 @@ class App(tk.Tk):
 
     def find_similar(self):
         """Weitere Fehler derselben Art in der ganzen Mod, ohne KI. Der offene Fall bleibt."""
-        if self._busy:
+        if self.hindered():
             return
         self.report_page.link_entered()
         self.keep_case()                                     # damit „Schon gemeldet?“ ihn kennt
@@ -3159,6 +3231,8 @@ class App(tk.Tk):
         files = filedialog.askopenfilenames(initialdir=self._save_dir(), filetypes=[("Spielstand", "*.sav")],
                                             title="Einen oder zwei Spielstände wählen (Strg + Klick)")
         if not files:
+            return
+        if self._beside and self.hindered():
             return
         if len(files) > 2:
             messagebox.showinfo("Spielstände", "Bitte höchstens zwei Spielstände markieren (Strg + Klick).")
@@ -3319,13 +3393,13 @@ class App(tk.Tk):
     # ---------- Rückfrage an Claude ----------
     def _ask_key(self):
         self.activity.note("Taste", "Strg + Enter im Feld „Rückfrage an Claude“")
-        if not self._busy:
+        if not self.hindered():
             self.ask_claude()
         return "break"                                       # sonst käme noch ein Zeilenumbruch in die Frage
 
     def ask_window(self):
         def ask() -> bool:
-            if self._busy:
+            if self.hindered():
                 return False
             self.ask_claude()
             return self._busy                                # nur wenn die Frage wirklich unterwegs ist
@@ -3397,7 +3471,7 @@ class App(tk.Tk):
 
     def translate_comments(self):
         """Kommentare der Entwickler mit der lokalen KI übersetzen. Das Ergebnis kommt in den Fall, für den es gestartet wurde."""
-        if self._busy:
+        if self.hindered():
             return
         if not self.engine_ready("ollama"):
             self.var_info.set("Zum Übersetzen fehlt ein lokales Modell. Läuft Ollama?")
@@ -3563,7 +3637,7 @@ class App(tk.Tk):
             self._show_side()
 
     def open_side_case(self):
-        if self._side_file and self._side_file.is_file() and not self._busy:
+        if self._side_file and self._side_file.is_file() and not self.locked:
             f, self._side_file = self._side_file, None
             self.open_case_file(f)
             self.report_page.edit_title()
@@ -3693,7 +3767,7 @@ class App(tk.Tk):
     def look_for_cases(self) -> bool:
         """Nur wenn „Meldungen“ offen ist und sich im Ordner etwas geändert hat. Der offene Fall wird dabei nie neu geladen."""
         self._front_job = None
-        if self.mode == "anfaenger" or self._busy or self.batch or self.main.select() != str(self.page_cases) or self.known.stamp() == self._cases_stamp:
+        if self.mode == "anfaenger" or self.locked or self.batch or self.main.select() != str(self.page_cases) or self.known.stamp() == self._cases_stamp:
             return False
         tree = self.cases_page.tree
         before, top = {c.id for c in self.known_cases}, tree.yview()[0]
@@ -4000,7 +4074,7 @@ class App(tk.Tk):
     def discard_case(self):
         """Offenen Fall verwerfen: nach einer Rückfrage in den Papierkorb, oder nur die Felder leeren, wenn er nie gespeichert war."""
         r, cid = self.report_page, self.case_id(create=False)
-        if self._busy:
+        if self.locked:
             self.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
             return
         saved = self.known.read(self.CASES / f"{cid}.json") if cid else None
@@ -4155,13 +4229,17 @@ class App(tk.Tk):
                                   foreground=p["warn"] if has_claude else p["bad"])
 
     def run_ai(self, engine: str, prompt: str, target: tk.Text, badge: ttk.Label, done, job=None,
-               append: bool = False, apart: bool = False, reads: bool = False):
-        """apart: Die Anfrage gehört zu keinem Fall, Claude bekommt keine Werkzeuge, außer mit reads: Dann darf es in Mod und Grundspiel lesen. Startet eine KI-Anfrage im Hintergrund. job(complete) kann mehrere Anfragen verketten
+               append: bool = False, apart: bool = False, reads: bool = False, beside: tuple[str, str] | None = None):
+        """beside: (Grund für gesperrte Knöpfe, Meldung) für MIDAS, daneben bleibt der Rest benutzbar. apart: Die Anfrage gehört zu keinem Fall, Claude bekommt keine Werkzeuge, außer mit reads: Dann darf es in Mod und Grundspiel lesen. Startet eine KI-Anfrage im Hintergrund. job(complete) kann mehrere Anfragen verketten
         (z. B. Analyse -> Gegenprüfung -> Überarbeitung) und gibt den Endtext zurück."""
+        if self._beside and self.hindered():                 # Sicherung: nie zwei Anfragen zugleich
+            return
         model = self.cmb_model.get().strip()
         self.cfg["ollama_model"] = model
         save_config(self.cfg)
         p = self.pal
+        self._run_of = (self._ai_case, list(self._extra_dirs))      # von jetzt an zählt der offene Fall nicht mehr
+        of = self._ai_case
         if engine == "ollama":
             badge.configure(text=f"🖥 lokal · {model}", foreground=p["ok"])
         elif engine == "paste":
@@ -4181,7 +4259,10 @@ class App(tk.Tk):
             self._set_text(target, "")
             if of_case:
                 self.glance_box.show({})                     # kommt mit dem Ergebnis wieder
-        self._set_busy(True, "Eingefügte Antwort wird geprüft …" if engine == "paste" else "KI-Analyse läuft …")
+        if beside:
+            self.side_start(*beside)
+        else:
+            self._set_busy(True, "Eingefügte Antwort wird geprüft …" if engine == "paste" else "KI-Analyse läuft …")
         if engine == "ollama" and stellaris_running():
             self.var_info.set("Hinweis: Stellaris läuft und belegt Grafikspeicher – die lokale KI kann dadurch "
                               "sehr langsam werden (Spiel beenden oder Claude nehmen).")
@@ -4208,7 +4289,7 @@ class App(tk.Tk):
             used = model if eng == "ollama" else cloud.model(cloud.PROVIDERS[eng], self.cfg).id if eng in cloud.PROVIDERS else ""
             if eng == "ollama" or eng in cloud.PROVIDERS:
                 if look:
-                    reader = localtools.Reader({"mod": mod, "stellaris": game, "fall": self.files.dir(self._ai_case) if self._ai_case else None},
+                    reader = localtools.Reader({"mod": mod, "stellaris": game, "fall": self.files.dir(of) if of else None},
                                                stopped)
                 try:
                     if eng == "ollama":
@@ -4229,12 +4310,12 @@ class App(tk.Tk):
                 if reader and reader.log:
                     self._looked = (self._looked + "\n\n" + reader.transcript()).strip()
             else:
-                if self._ai_case:                 # Spielstände für Claude lesbar machen, nur für diese Anfrage
-                    if self.files.has_saves(self._ai_case):
+                if of:                            # Spielstände für Claude lesbar machen, nur für diese Anfrage
+                    if self.files.has_saves(of):
                         self.q.put(("info", "Entpacke Spielstände für Claude …"))
-                        self.files.unpack(self._ai_case)
+                        self.files.unpack(of)
                         self.q.put(("info", "KI-Analyse läuft …"))
-                    if note := self.files.note(self._ai_case):
+                    if note := self.files.note(of):
                         pr += note
                 try:
                     ans = self._run_claude(pr, mod, game, resume)
@@ -4417,9 +4498,10 @@ class App(tk.Tk):
         args = cmd + ["-p", "--output-format", "json", *guard.claude(cmd, not self._apart or self._reads)]
         if resume:
             args += ["--resume", resume]
-        dirs = [str(game) if game else "", *getattr(self, "_extra_dirs", [])]
-        if self._ai_case and self.files.dir(self._ai_case).is_dir():
-            dirs.append(str(self.files.dir(self._ai_case)))
+        of, extra = self._run_of
+        dirs = [str(game) if game else "", *extra]
+        if of and self.files.dir(of).is_dir():
+            dirs.append(str(self.files.dir(of)))
         for d in guard.folders(cmd, dirs):
             args += ["--add-dir", d]
         flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
@@ -4468,7 +4550,7 @@ class App(tk.Tk):
         return int(self.cfg["claude_timeout_complex_s" if self._hard else "claude_timeout_s"])
 
     def _on_ai_chunk(self, chunk):
-        if self.ai_target is not None:
+        if self.ai_target is not None and self.ai_target.winfo_exists():      # das Fenster dazu kann schon zu sein
             chunk = tr(chunk) if "═══" in chunk or chunk.startswith(("(Claude", "(Alte", "(Das Modell", "\n\n(")) else chunk
             if self.ai_target is self.txt_bug_ai:
                 self._ai_text += chunk
@@ -4505,6 +4587,7 @@ class App(tk.Tk):
                 if g < 95:
                     extra += (" – der Rest läuft über den Prozessor, deshalb langsam (belegt Stellaris "
                               "gerade Grafikspeicher?)")
+        self.side_end()
         self._set_busy(False, f"Antwort von {self._pasted_by} übernommen" if engine == "paste" else
                        f"KI-Analyse fertig ({self.engine_name(engine)}, {getattr(self, '_ai_secs', 0):.0f} s · {usage}){extra}")
         if self._apart:                                      # gehört zu keinem Fall

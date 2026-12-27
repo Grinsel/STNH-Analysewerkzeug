@@ -323,7 +323,7 @@ class Window(tk.Toplevel):
         if r is None or self.busy:
             return
         app = self.app
-        if app._busy or app.batch:
+        if app.locked or app.batch:
             self.lbl.configure(text="Das geht erst, wenn die laufende Arbeit fertig ist.")
             return
         c = same(r, app.known_cases)

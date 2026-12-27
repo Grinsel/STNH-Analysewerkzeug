@@ -113,6 +113,8 @@ class LogPage:
             messagebox.showinfo("Log-Fehler", f"Kein error.log gefunden in\n{self._log_dir()}")
             return
         path, folder, mod = self._files[i], self._log_dir(), Path(app.var_mod.get())
+        if app._beside and app.hindered():
+            return
         app.check_mod_version()
         installed, played = rp.mod_hash(app.version), app.played()
         app._set_busy(True, "Werte error.log aus …")
@@ -192,7 +194,9 @@ class LogPage:
     def to_case(self):
         app, sel = self.app, self.tree.selection()
         g, es = self.rows.get(sel[0], (None, [])) if sel else (None, [])
-        if not es or app._busy:
+        if es and app.hindered():                            # sucht gleich die Skriptstellen
+            return
+        if not es:
             app.var_info.set("Bitte zuerst eine Meldung auswählen.")
             return
         res, n = self.res, sum(e.count for e in es)

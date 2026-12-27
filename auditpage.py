@@ -100,6 +100,8 @@ class AuditPage:
     # ---------- Prüfen ----------
     def run(self):
         app, (mod, game) = self.app, self.app._paths()
+        if app._beside and app.hindered():
+            return
         app._set_busy(True, "Prüfe Events, Flags und Ziele …")
 
         def work():
@@ -114,6 +116,8 @@ class AuditPage:
 
     def run_pictures(self):
         app, (mod, game) = self.app, self.app._paths()
+        if app._beside and app.hindered():
+            return
         app._set_busy(True, "Prüfe Bilder und Icons …")
 
         def work():
@@ -210,7 +214,9 @@ class AuditPage:
 
     def to_case(self):
         app, i = self.app, self._chosen()
-        if not i or app._busy:
+        if i and app.hindered():                             # sucht gleich die Skriptstellen
+            return
+        if not i:
             app.var_info.set("Bitte zuerst einen Befund auswählen.")
             return
         app.new_case()                                      # eigener Fall, nichts wird überschrieben

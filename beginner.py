@@ -301,7 +301,7 @@ class BeginnerPage(ttk.Frame):
 
     def next(self):
         app = self.app
-        if app._busy:
+        if app.hindered():
             return
         if self.step == 0:
             text, title = self.txt.get("1.0", "end").strip(), app.report_page.vars["title"].get().strip()

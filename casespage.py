@@ -388,6 +388,8 @@ class CasesPage:
         if not (mod / ".git").is_dir():
             self.var_retest.set("Im Mod-Ordner gibt es keinen Git-Verlauf (.git) – Vergleich nicht möglich.")
             return
+        if app._beside and app.hindered():
+            return
         app.refresh_cases()
         known = [c for c in app.known_cases if c.edition != locate.PUBLIC]       # deren Versionen kennt der Verlauf der Beta nicht
         app._set_busy(True, "Prüfe gemeldete Fälle …")
@@ -488,7 +490,7 @@ class CasesPage:
         app.refresh_cases()
         now = {c.id: c for c in app.known_cases}
         sel = [now.get(c.id, c) for c in self._chosen()]
-        if not sel or app._busy:
+        if not sel or app.hindered():
             return None
         todo, skipped = batch.split(sel, "claude", app.edition)
         if not todo:
@@ -501,7 +503,7 @@ class CasesPage:
     def join(self) -> merge.Window | None:
         """Markierte Entwürfe mit derselben Ursache zu einem machen, erst mit Vorschau (merge.py)."""
         app = self.app
-        if app._busy or app.batch:
+        if app.locked or app.batch:
             app.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
             return None
         app.report_page.link_entered()
@@ -523,7 +525,7 @@ class CasesPage:
         app.refresh_cases()
         now = {c.id: c for c in app.known_cases}
         sel = [now.get(c.id, c) for c in self._chosen()]
-        if not sel or app._busy:
+        if not sel or app.hindered():
             return
         todo, skipped = batch.split(sel, engine, app.edition)
         if not todo:
@@ -555,7 +557,7 @@ class CasesPage:
 
     # ---------- Aktionen ----------
     def open_case(self):
-        if (sel := self._chosen()) and not self.app._busy:
+        if (sel := self._chosen()) and not (self.app.locked and self.app.hindered()):
             if sel[0].kind:
                 self.app.open_suggestion(sel[0].file)
             else:
@@ -585,7 +587,7 @@ class CasesPage:
         sel, p = [self.shown[i] for i in self.tree.selection() if i in self.shown], self.app.pal
         m = tk.Menu(self.tree, tearoff=False, bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"],
                     disabledforeground=p["muted"], relief="flat")
-        one, busy = len(sel) == 1, self.app._busy
+        one, busy = len(sel) == 1, self.app.locked
         m.add_command(label=tr("Fall öffnen"), command=self.open_case, state="normal" if one and not busy else "disabled")
         m.add_command(label=tr("↗ Beitrag"), command=self.open_link, state="normal" if one and sel[0].link else "disabled")
         m.add_command(label="🏷 " + tr("Tags …"), command=self.pick_tags, state="normal" if any(not c.kind for c in sel) else "disabled")
@@ -619,7 +621,7 @@ class CasesPage:
     def dev_talk(self):
         """Fall öffnen, dann das Fenster mit seinen Rückfragen."""
         app, sel = self.app, self._chosen()
-        if len(sel) == 1 and not sel[0].kind and not app._busy:
+        if len(sel) == 1 and not sel[0].kind and not (app.locked and app.hindered()):
             if sel[0].id != app.case_id(create=False):
                 app.open_case_file(sel[0].file)
             app.dev_talk()
@@ -631,7 +633,7 @@ class CasesPage:
     def to_suggestion(self) -> digest.ToSuggestion | None:
         """Fall öffnen, dann dieselbe Vorschau wie „💡 Aus diesem Fall …“."""
         app, sel = self.app, self._chosen()
-        if len(sel) != 1 or sel[0].kind or app._busy:
+        if len(sel) != 1 or sel[0].kind or app.locked and app.hindered():
             return None
         if sel[0].id != app.case_id(create=False):
             app.open_case_file(sel[0].file)

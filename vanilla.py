@@ -334,6 +334,9 @@ class Window(tk.Toplevel):
 
     def _work(self, start: str, job, done):
         app = self.app
+        if app._beside and app.hindered():
+            self.lbl.configure(text=app.why_busy())
+            return
         app._set_busy(True, start)
         self.look()
 
@@ -399,12 +402,12 @@ class Window(tk.Toplevel):
 
     def show(self):
         sel = self.chosen()
-        self.btn_case.configure(state="normal" if sel and not self.app._busy else "disabled")
+        self.btn_case.configure(state="normal" if sel and not self.app.locked else "disabled")
         self.app._set_text(self.txt, sel[0].diff()[:60000] if len(sel) == 1 else "")
 
     def make(self):
         app, sel = self.app, self.chosen()
-        if not sel or app._busy:
+        if not sel or app.locked:
             return
         try:
             app.CASES.mkdir(exist_ok=True)

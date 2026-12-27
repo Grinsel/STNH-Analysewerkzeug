@@ -589,7 +589,7 @@ class Window(tk.Toplevel):
             self.lbl.configure(text="Bitte zuerst den Text des Entwicklers einfügen.")
             return
         if app._busy or app.batch:
-            self.lbl.configure(text="Das geht erst, wenn die laufende Arbeit fertig ist.")
+            self.lbl.configure(text=app.why_busy())
             return
         if app.case_id(create=False) != self.case:
             self.lbl.configure(text="Dafür muss der Fall offen sein. Bitte in „Meldungen“ öffnen.")
@@ -626,7 +626,7 @@ class Window(tk.Toplevel):
         self.btn_open.pack(side="right", padx=(8, 0), before=self.lbl)
 
     def open_made(self):
-        if self.made and self.made.is_file() and not self.app._busy:
+        if self.made and self.made.is_file() and not self.app.locked:
             self.keep()
             self.app.open_case_file(self.made)
             self.app.lift()

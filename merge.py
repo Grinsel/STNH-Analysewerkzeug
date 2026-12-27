@@ -271,7 +271,7 @@ class Window(tk.Toplevel):
 
     def go(self):
         app = self.app
-        if app._busy or app.batch:
+        if app.locked or app.batch:
             self.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
             return
         app.report_page.link_entered()

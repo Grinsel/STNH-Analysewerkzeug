@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.142.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Während MIDAS läuft, lassen sich Fälle öffnen, bearbeiten, anlegen und melden. Gesperrt ist nur, was KI oder Suche braucht, und ein Klick darauf nennt den Grund",
+   "Oben steht, wie weit MIDAS ist. Ein Klick holt das Fenster nach vorn, und „Abbrechen“ sagt, dass es MIDAS abbricht"
+  ],
+  "en": [
+   "While MIDAS is running, cases can be opened, edited, created and reported. Only what needs the AI or the search is locked, and a click on it gives the reason",
+   "The top row shows how far MIDAS has got. A click brings its window to the front, and “Cancel” says that it cancels MIDAS"
+  ],
+  "fi": [
+   "MIDASin ollessa käynnissä tapauksia voi avata, muokata, luoda ja ilmoittaa. Lukittuna on vain se, mikä tarvitsee tekoälyä tai hakua, ja napsautus kertoo syyn",
+   "Yläreunassa näkyy, miten pitkällä MIDAS on. Napsautus tuo ikkunan eteen, ja keskeytyspainike kertoo keskeyttävänsä MIDASin"
+  ]
+ },
+ {
   "version": "1.141.3",
   "datum": "27.12.2026",
   "de": [

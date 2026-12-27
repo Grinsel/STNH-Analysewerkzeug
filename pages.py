@@ -956,6 +956,8 @@ class ReportPage(stepkeys.StepKeys):
         """Der Titel bleibt, wie er ist, seine Übersetzung kommt in das Feld für das Forum.
         own_title: Dort steht schon etwas Getipptes, das wird nicht ungefragt ersetzt. Beim Klick auf „🌐 Felder ins Englische“ schon."""
         app = self.app
+        if app._beside and app.hindered():                   # die lokale KI arbeitet schon
+            return
         raw = {k: self.vars[k].get() for k in ("title", "what_where", "recent_action", "map") if k != "title" or not own_title}
         raw.update({k: self.txt[k].get("1.0", "end").strip() for k in ("summary", "problem", "cause", "fix")})
         if "title" in raw:
@@ -2087,6 +2089,8 @@ class NewsPage:
             self.cmb_new.current(j)
         old, new = self.commits[i], self.commits[j]
         app = self.app
+        if app._beside and app.hindered():
+            return
         mod = Path(app.var_mod.get())
         t = tm.TestMod(mod)
         testfiles = [x["rel"] for x in t.status()] if t.exists else []

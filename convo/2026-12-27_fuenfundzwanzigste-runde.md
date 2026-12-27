@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -272,3 +272,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - `find_git` sucht auch unter `Fork\git\*`, die alten Wege bleiben. Über alle Ordner von Fork hinweg gewinnt die höchste Nummer, als Zahl verglichen.
 - „Einrichtung prüfen“: Fehlt `git.exe` und der Verlauf der Mod ist lesbar, steht dort „–“. Ein „✗“ gibt es nur noch, wenn der Verlauf selbst fehlt.
 - Beim Spielstand nennt der Hinweis jetzt den wahren Grund: Im Mod-Ordner steht nicht, wann welche Version da war.
+
+### G152 Weiterarbeiten, während MIDAS läuft (1.142.0)
+
+- Das Werkzeug unterscheidet jetzt `_busy` (KI oder Suche belegt) und `locked` (der offene Fall ist in Arbeit). Läuft nur MIDAS, ist `locked` falsch.
+- **Geht nebenher:** Fälle öffnen, bearbeiten, anlegen, zusammenlegen, löschen, Archiv, Status, Tags, Verlauf mit Entwicklern, Bugreport, Testmod, Testplan, Entwürfe aus MIDAS selbst. Neue Fälle in „Meldungen“ fallen auch während des Laufs auf.
+- **Gesperrt, mit Grund:** zweite KI-Anfrage, Übersetzen des Bugreports, Suche im Mod, Vergleich, Events und Bilder prüfen, Wechsel des Mod-Ordners. Auch ein Klick auf einen grauen Knopf nennt den Grund.
+- **Oben links** steht „MIDAS: 12 von 61“ als Knopf, unabhängig von den Meldungen unten. Daneben „⏹ MIDAS abbrechen“.
+- **Nichts vermischt sich:** Fall und Ordner einer Anfrage werden beim Start festgehalten (`_run_of`). Das Ende einer anderen Arbeit beendet den Lauf nicht mehr. Fehler von MIDAS stehen nicht mehr im Protokoll des offenen Falls.
+- Gilt für die Prüfung ohne KI, mit der lokalen KI und für „Von Claude gegenprüfen“. Für Benchmarks und Reihen von Entwürfen bleibt alles wie bisher.

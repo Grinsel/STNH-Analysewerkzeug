@@ -329,7 +329,7 @@ class Window(tk.Toplevel):
 
     def look(self):
         on = lambda ok: "normal" if ok and not self.busy else "disabled"
-        sel, busy = self.chosen(), self.app._busy
+        sel, busy = self.chosen(), self.app.locked
         self.btn_again.configure(state=on(True))
         self.btn_take.configure(state=on(self.new.selection() and not busy))
         for b in (self.btn_mine, self.btn_theirs, self.btn_later):
@@ -351,7 +351,7 @@ class Window(tk.Toplevel):
         """Markierte als eigene Fälle anlegen. Anhänge erst nach einer Frage für alle zusammen."""
         marked = {int(i) for i in self.new.selection()}
         rows = [r for r, _ in self.data.new if r["number"] in marked]
-        if not rows or self.busy or self.app._busy:
+        if not rows or self.busy or self.app.locked:
             return
         self.told.configure(text="Sehe nach, welche Anhänge es gibt …")
 
@@ -456,7 +456,7 @@ class Window(tk.Toplevel):
     def open_case(self):
         marked = self.only.selection()
         c = next((c for c, _ in self.data.only if marked and c.id == marked[0]), None)
-        if c and not self.app._busy:
+        if c and not self.app.locked:
             self.app.open_case_file(c.file)
             self.app.lift()
             return True

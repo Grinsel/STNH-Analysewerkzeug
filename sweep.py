@@ -279,7 +279,7 @@ def groups(area, state: State) -> list[Group]:
         out.setdefault((level, f["kind"], f["cause"]), Group(level, f["kind"], f["cause"])).rows.append(row)
         if level == MAYBE:
             own[f["kind"], f["key"]] = row
-    for key, item in state.items.items():
+    for key, item in list(state.items.items()):              # der Lauf schreibt nebenher weiter
         for f in item.get("found", []):
             if f.get("check") in area.CHECKS:
                 kind, _, english = area.CHECKS[f["check"]]
@@ -476,19 +476,22 @@ class Window(tk.Toplevel):
         if not self._ready():
             return
         app, self.world = self.app, None
-        app._set_busy(True, "Großprüfung: Lese alle Einträge …")
+        app.side_start("MIDAS liest gerade die Mod. Danach geht es wieder.", "Großprüfung: Lese alle Einträge …")
+        mine = app._beside
 
         def work():
             try:
                 self._build()
-                app.q.put(("callback", self._done))
+                app.q.put(("callback", lambda: self._done(mine)))
             except Exception as exc:  # noqa: BLE001
-                app.q.put(("error", f"Prüfung fehlgeschlagen: {exc}"))
+                app.q.put(("callback", lambda text=f"Prüfung fehlgeschlagen: {exc}": app._beside is mine and app._on_error(text)))
         threading.Thread(target=work, daemon=True).start()
 
-    def _done(self):
+    def _done(self, mine):
         sure = sum(f["level"] == SURE for f in self.state_.sure)
-        self.app._set_busy(False, f"Großprüfung ohne KI: {sure} sichere Funde und {len(self.state_.sure) - sure} mit Verdacht in {self.state_.total} Einträgen.")
+        if self.app._beside is mine:                         # sonst inzwischen abgebrochen, vielleicht läuft schon der nächste
+            self.app.side_end()
+            self.app._set_busy(False, f"Großprüfung ohne KI: {sure} sichere Funde und {len(self.state_.sure) - sure} mit Verdacht in {self.state_.total} Einträgen.")
         if self.winfo_exists():
             self.regroup()
             self.tell_state()
@@ -508,8 +511,8 @@ class Window(tk.Toplevel):
         self.stop, area, model = False, self.area, app.cmb_model.get().strip()
         playing = lambda: winhelp.running("stellaris.exe")
 
-        def say(text: str):
-            app.q.put(("callback", lambda: self.winfo_exists() and self.tell_state(text)))
+        def say(text: str, short: str):
+            app.q.put(("callback", lambda: (app.side_tell(short), self.winfo_exists() and self.tell_state(text))))
 
         def job(complete) -> str:
             winhelp.stay_awake()                             # gilt, solange dieser Hintergrund-Lauf besteht
@@ -519,7 +522,7 @@ class Window(tk.Toplevel):
             count, left, spent, failed, silent = len(queue), len(queue), 0.0, 0, 0
             while queue and not self.stop and not app._cancel:
                 while playing() and not self.stop and not app._cancel:
-                    say("Wartet, solange Stellaris läuft. Danach geht es von selbst weiter.")
+                    say("Wartet, solange Stellaris läuft. Danach geht es von selbst weiter.", "MIDAS wartet auf das Ende von Stellaris")
                     for _ in range(self.WAIT * 5):
                         if self.stop or app._cancel:
                             break
@@ -528,7 +531,7 @@ class Window(tk.Toplevel):
                     break
                 pack, again = queue.pop(0)
                 rest = f", noch etwa {max(1, round(spent / (count - left) * left / 60))} Minuten" if count > left else ""
-                say(f"Häppchen {min(count, count - left + 1)} von {count}{rest}. Gespeichert wird nach jedem.")
+                say(f"Häppchen {min(count, count - left + 1)} von {count}{rest}. Gespeichert wird nach jedem.", f"MIDAS: {min(count, count - left + 1)} von {count}")
                 t0 = time.time()
                 try:
                     answer = complete("ollama", prompt(area, world, pack))
@@ -550,7 +553,7 @@ class Window(tk.Toplevel):
                 app.q.put(("callback", self._more))
             return f"{silent}"
         app._ai_case, app._extra_dirs = "", []
-        app.run_ai("ollama", "", self.raw, self.badge, self._ai_done, job=job, apart=True)
+        app.run_ai("ollama", "", self.raw, self.badge, self._ai_done, job=job, apart=True, beside=("MIDAS benutzt gerade die lokale KI. Danach geht es wieder.", "MIDAS läuft. Du kannst nebenher an deinen Fällen weiterarbeiten."))
 
     # ---------- Schritt 3: Claude, nur auf Knopfdruck ----------
     def doubtful(self) -> list[Group]:
@@ -583,7 +586,7 @@ class Window(tk.Toplevel):
                 if self.stop or app._cancel:
                     break
                 text = f"Claude prüft: Anfrage {k} von {len(parts)}."
-                app.q.put(("callback", lambda text=text: self.winfo_exists() and self.tell_state(text)))
+                app.q.put(("callback", lambda text=text, k=k: (app.side_tell(f"MIDAS: {k} von {len(parts)}"), self.winfo_exists() and self.tell_state(text))))
                 try:
                     answer = complete("claude", second_prompt(area, world, pack))
                 except costs.UsedUp as exc:                  # was fertig ist, steht schon im Zwischenstand
@@ -593,7 +596,8 @@ class Window(tk.Toplevel):
                 app.q.put(("callback", self._more))
             return ""
         app._ai_case, app._extra_dirs, app._paid = "", [], {"claude"}      # gefragt wurde gerade
-        app.run_ai("claude", "", self.raw, self.badge, lambda _: self._claude_done(wanted), job=job, apart=True, reads=True)
+        app.run_ai("claude", "", self.raw, self.badge, lambda _: self._claude_done(wanted), job=job, apart=True, reads=True,
+                   beside=("MIDAS fragt gerade Claude. Danach geht es wieder.", "MIDAS läuft. Du kannst nebenher an deinen Fällen weiterarbeiten."))
 
     def _claude_done(self, wanted: list[str]):
         if not self.winfo_exists():
@@ -660,8 +664,8 @@ class Window(tk.Toplevel):
     def show(self):
         sel = self.chosen()
         new = [g for g in sel if not g.known]
-        self.btn_make.configure(state="normal" if new and not self.app._busy else "disabled")
-        self.btn_one.configure(state="normal" if new and not self.app._busy else "disabled")
+        self.btn_make.configure(state="normal" if new and not self.app.locked else "disabled")
+        self.btn_one.configure(state="normal" if new and not self.app.locked else "disabled")
         ask = self.doubtful()
         self.btn_claude.configure(text=f"☁ Von Claude gegenprüfen (Anfragen: {self.requests(len(ask))})" if ask else "☁ Von Claude gegenprüfen", state="normal" if ask and not self.app._busy else "disabled")
         count = {x: sum(g.level == x for g in self.found) for x in (SURE, MAYBE)}
@@ -674,7 +678,7 @@ class Window(tk.Toplevel):
     def collect(self):
         """Alle markierten Funde in einen Fall, neu oder an einen bestehenden."""
         new = [g for g in self.chosen() if not g.known]
-        if new and not self.app._busy:
+        if new and not self.app.locked:
             collect.Window(self, self.app, self.area, new, self._collected)
 
     def _collected(self, cid: str):
@@ -684,7 +688,7 @@ class Window(tk.Toplevel):
 
     def make(self):
         app, new = self.app, [g for g in self.chosen() if not g.known]
-        if not new or app._busy:
+        if not new or app.locked:
             return
         ids = create(self.area, new, app.CASES, rp.mod_hash(app.version), app.edition)
         app.refresh_cases()
@@ -696,6 +700,8 @@ class Window(tk.Toplevel):
 def show(app) -> Window:
     win = getattr(app, "_sweep", None)
     if win and win.winfo_exists():
+        if win.state() == "iconic":
+            win.deiconify()
         win.lift()
         return win
     win = app._sweep = Window(app)
