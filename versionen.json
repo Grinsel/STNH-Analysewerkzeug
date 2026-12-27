@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.139.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Vorbereitung für Gemini: Das Werkzeug kann eine KI im Internet mit eigenem Schlüssel fragen. Sie darf wie die lokale KI nur suchen und lesen. Zu bedienen ist das ab der nächsten Version",
+   "„Abbrechen“ trennt die Verbindung zur KI jetzt wirklich sofort. Unter Windows rechnete Ollama sonst noch weiter, bis das nächste Zeichen kam"
+  ],
+  "en": [
+   "Preparation for Gemini: the tool can ask an AI on the internet with your own key. Like the local AI it may only search and read. You can use it from the next version on",
+   "“Cancel” now really cuts the connection to the AI at once. On Windows, Ollama otherwise kept computing until the next character arrived"
+  ],
+  "fi": [
+   "Valmistelu Geminille: työkalu voi kysyä internetissä olevalta tekoälyltä omalla avaimellasi. Paikallisen tekoälyn tavoin se saa vain hakea ja lukea. Käytettävissä seuraavasta versiosta alkaen",
+   "”Peruuta” katkaisee yhteyden tekoälyyn nyt todella heti. Windowsissa Ollama jatkoi muuten laskemista, kunnes seuraava merkki saapui"
+  ]
+ },
+ {
   "version": "1.138.0",
   "datum": "27.12.2026",
   "de": [

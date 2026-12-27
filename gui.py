@@ -19,7 +19,6 @@ import os
 import queue
 import re
 import shutil
-import socket
 import subprocess
 import sys
 import threading
@@ -48,6 +47,7 @@ import cases
 import casespage
 import chain
 import cleaner
+import cloud
 import cited
 import column
 import costs
@@ -102,7 +102,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.138.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.139.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -121,7 +121,9 @@ DEFAULTS = {
     "mode": "experte",           # anfaenger, fortgeschritten (ohne Testmod), experte; beim ersten Start: anfaenger
     "review": True,              # Gegenprüfung nach jeder Analyse
     "review_engine": "lokal",    # "lokal" oder "Claude"
-    "ask_costs": True,           # Rückfrage vor jeder Anfrage, die Kontingent kostet
+    "ask_costs": True,           # Rückfrage vor jeder Anfrage an Claude, die Kontingent kostet
+    "ask_costs_gemini": True,    # dasselbe für Gemini, beide unabhängig voneinander
+    "cloud_models": {},          # gewähltes Modell je KI im Internet, siehe cloud.py. Der Schlüssel steht nie hier
     "review_rounds": 2,          # höchstens so viele Runden Prüfen/Überarbeiten
     "discord_slowmode_s": 6,     # Spamsperre im Beta-Forum (5 s) + Reserve
     "discord_hotkey": "F8",      # nächster Schritt, auch wenn Discord vorne ist; z. B. "Strg+Alt+N"
@@ -480,7 +482,7 @@ class App(tk.Tk):
         self._ai_of, self._ai_text = "", ""                 # Fall, für den die KI gerade arbeitet, und ihre Antwort bis hierher
         self._last_status = self._ai_note = ""
         self._unchecked = ""                                 # Meldung, wenn Claude nicht mehr prüfen konnte, weil das Kontingent leer ist
-        self._paid = False                                   # hat der Tester der laufenden Anfrage zugestimmt?
+        self._paid: set[str] = set()                         # welchen KIs hat der Tester für die laufende Anfrage zugestimmt? Ein Ja gilt nie für eine andere
         self._ai_verdict = self._ai_session = ""            # Urteil und Sitzung dieser Anfrage; in den Fall kommen sie erst am Ende
         self.title(f"A.R.G.U.S. {VERSION} – Lokalisierung & Fehlersuche")
         brand.dress(self, brand.chosen(self.cfg), every=True)
@@ -1652,7 +1654,7 @@ class App(tk.Tk):
     def cancel(self):
         """Laufende KI-Anfrage stoppen; die Oberfläche wird in jedem Fall wieder freigegeben."""
         self._cancel, self._run, self._then = True, None, None
-        for closer in (lambda: self._sock and self._sock.shutdown(socket.SHUT_RDWR), lambda: self._proc and self._proc.kill()):
+        for closer in (lambda: self._sock and cloud.cut(self._sock), lambda: self._proc and self._proc.kill()):
             try:
                 closer()
             except Exception:  # noqa: BLE001
@@ -1750,7 +1752,7 @@ class App(tk.Tk):
             messagebox.showinfo(title, text)
 
     def engine_ready(self, engine: str) -> bool:
-        return bool(find_claude()) if engine == "claude" else bool(getattr(self, "_engines", ([], False))[0])
+        return cloud.ready(engine) if engine in cloud.PROVIDERS else bool(find_claude()) if engine == "claude" else bool(getattr(self, "_engines", ([], False))[0])
 
     def _paths(self) -> tuple[Path, Path | None]:
         mod, game = Path(self.var_mod.get()), Path(self.var_game.get())
@@ -2865,7 +2867,7 @@ class App(tk.Tk):
             """Darf der Fall jetzt weiter an Claude? Gefragt wird erst hier, weil es vorher niemand weiß."""
             if not granted[0]:
                 granted[0] = costs.allowed_from_thread(self, (blind.split(" Darum")[0] + "\n" if blind else "") + f"{why}\nSoll Claude den Fall „{title[:60]}“ prüfen? Das kostet Kontingent.", run_stopped)
-                self._paid = granted[0]
+                self._paid = {"claude"} if granted[0] else set()
                 if not granted[0] and not run_stopped():
                     self._ai_note = "Claude wurde nicht gefragt. Es bleibt beim Ergebnis der lokalen KI."
                     self.q.put(("ai_chunk", f"\n\n({self._ai_note})\n"))
@@ -3052,7 +3054,7 @@ class App(tk.Tk):
             self._new_glance()
             self.save_case()
         self._stage_ctx, step_paths = self._bug_ctx_text, self._paths()
-        self._paid = granted[0]
+        self._paid = {"claude"} if granted[0] else set()
         self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job)
         run[0] = self._run
         return True
@@ -3072,13 +3074,13 @@ class App(tk.Tk):
     def may_ask(self, engine: str, n: int | None = None) -> bool:
         """Vor dem Start: Kostet es Kontingent, muss der Tester zustimmen, außer er hat die Rückfrage abgeschaltet."""
         n = int(engine in costs.PAID) if n is None else n
-        self._paid = bool(n)
+        self._paid = {"claude"} if n else set()
         if not n or not find_claude():                       # ohne Claude Code gibt es gleich eine eigene Meldung
             return True
         parts = "" if n == 1 else "Gezählt sind Analyse, Gegenprüfung und Überarbeitung. Oft sind es weniger."
         if costs.allowed(self, costs.text(n, parts)):
             return True
-        self._paid = False
+        self._paid = set()
         self.var_info.set("Nicht gestartet, Claude wurde nicht gefragt.")
         return False
 
@@ -3352,7 +3354,7 @@ class App(tk.Tk):
             self.var_info.set("Zum Übersetzen fehlt ein lokales Modell. Läuft Ollama?")
             return
         case, raw = self.case_id(), tk.Text(self)
-        self._ai_case, self._extra_dirs, self._paid = "", [], False
+        self._ai_case, self._extra_dirs, self._paid = "", [], set()
 
         def done(answer: str):
             raw.destroy()
@@ -4115,6 +4117,8 @@ class App(tk.Tk):
             badge.configure(text=f"🖥 lokal · {model}", foreground=p["ok"])
         elif engine == "paste":
             badge.configure(text=f"📥 {self._pasted_by}", foreground=p["muted"])
+        elif engine in cloud.PROVIDERS:
+            badge.configure(text=f"☁ {self.engine_name(engine)} · {cloud.model(cloud.PROVIDERS[engine], self.cfg).id}", foreground=p["warn"])
         else:
             badge.configure(text="☁ Claude Code", foreground=p["warn"])
         self.ai_target, self.ai_done = target, done
@@ -4137,28 +4141,37 @@ class App(tk.Tk):
         same_server = self._vision_url() == self.cfg["ollama_url"].rstrip("/")
         self._usage, self._shortened = {"in": 0, "out": 0, "cached": 0, "turns": 0}, ""
         run = self._run = object()
-        self._paid = self._paid or bool(self.batch)
+        self._paid = self._paid | ({"claude"} if self.batch else set())      # vor einer Reihe wird nur nach Claude gefragt
         stopped = lambda: self._cancel or self._run is not run      # auch, wenn inzwischen eine neue Anfrage läuft
 
         def complete(eng: str, pr: str, resume: str = "", look=None) -> str:
             """look: Die lokale KI bekommt Werkzeuge zum Nachsehen. look(Antwort) sagt, ob die Antwort auch ohne Nachsehen reicht."""
             if stopped():
                 raise Cancelled()
-            if eng in costs.PAID and not self._paid:    # Sicherung: Kein Weg führt ohne Rückfrage zu einer KI, die Kontingent kostet
-                self._paid = costs.allowed_from_thread(self, costs.text(1), stopped)
-                if not self._paid:
+            if eng in costs.PAID and eng not in self._paid:    # Sicherung: Kein Weg führt ohne Rückfrage zu einer KI, die Kontingent kostet
+                if not costs.allowed_from_thread(self, costs.text(1, who=eng), stopped, eng):
                     raise Cancelled()
+                self._paid = self._paid | {eng}
             reader = None
             if ("### Ursache" in pr or "URTEIL:" in pr) and not pr.startswith(digest.MARK):
                 pr += lang.answer_note()
             t0, u0 = time.time(), dict(self._usage)
-            if eng == "ollama":
-                if same_server and vision and vision != model:
-                    self._ollama_unload(vision)   # Platz im Grafikspeicher für das große Modell
+            used = model if eng == "ollama" else cloud.model(cloud.PROVIDERS[eng], self.cfg).id if eng in cloud.PROVIDERS else ""
+            if eng == "ollama" or eng in cloud.PROVIDERS:
                 if look:
                     reader = localtools.Reader({"mod": mod, "stellaris": game, "fall": self.files.dir(self._ai_case) if self._ai_case else None},
                                                stopped)
-                ans = self._run_ollama(pr, model, stopped, reader, look)
+                try:
+                    if eng == "ollama":
+                        if same_server and vision and vision != model:
+                            self._ollama_unload(vision)   # Platz im Grafikspeicher für das große Modell
+                        ans = self._run_ollama(pr, model, stopped, reader, look)
+                    else:
+                        ans = self._run_cloud(cloud.PROVIDERS[eng], used, pr, stopped, reader, look)
+                except Exception:
+                    if reader and reader.log:              # was sie bis dahin nachgesehen hat, steht wenigstens im Debug-Ordner
+                        self.jlog(f"KI nicht fertig geworden ({self.engine_name(eng)})", files={"bis_dahin_nachgesehen.txt": reader.transcript()}, case=log_case, title=log_title)
+                    raise
                 if reader:                             # Pfade wie überall im Werkzeug, ohne „mod/“ davor
                     ans = re.sub(r"\bmod/(?=(?:common|events|interface|localisation|gfx|map)/)", "", ans)
                 if reader:
@@ -4181,13 +4194,13 @@ class App(tk.Tk):
             role = ("Regelentwurf" if pr.startswith(rulelab.MARK) else "Großprüfung" if pr.startswith(sweep.MARK) else "Sprachlücken" if pr.startswith(langgaps.MARK) else "Zusammenführung" if pr.startswith(stages.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr or devtalk.WHO in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
             if of_case and role in ("Analyse", "Überarbeitung"):
-                self.q.put(("for_case", (log_case, "ai_said", ("lokal" if eng == "ollama" else "Claude", model if eng == "ollama" else "", ans))))
+                self.q.put(("for_case", (log_case, "ai_said", (self.engine_name(eng), used, ans))))
             u = self._usage
             meta = {"Dauer": f"{time.time() - t0:.0f} s",
                     "Token": fmt_tokens(u["in"] - u0.get("in", 0), u["out"] - u0.get("out", 0),
                                         u["cached"] - u0.get("cached", 0))}
-            if eng == "ollama":
-                meta["Modell"] = model
+            if used:
+                meta["Modell"] = used
                 if self._shortened:
                     meta["Gekürzt"] = self._shortened
                 if u.get("tps"):
@@ -4196,7 +4209,7 @@ class App(tk.Tk):
                     meta["Selbst nachgesehen"] = f"{len(reader.log)} Schritte, {reader.chars} Zeichen"
                 if u.get("gpu") is not None:
                     meta["Anteil Grafikspeicher"] = f"{u['gpu']:.0f} %"
-            self.jlog(f"KI {role} ({'lokal' if eng == 'ollama' else 'Claude'})", meta=meta,
+            self.jlog(f"KI {role} ({self.engine_name(eng)})", meta=meta,
                       files={f"{role.lower()}_prompt.txt": pr, f"{role.lower()}_nachgesehen.txt": (reader.transcript() or None) if reader else None,
                              f"{role.lower()}_antwort.txt": ans}, case=log_case, title=log_title)
             return ans
@@ -4235,9 +4248,34 @@ class App(tk.Tk):
         self._usage["gpu"] = self._ollama_gpu_share(model)
         return answer
 
-    def _cut(self, notes: list[str]):
+    def _run_cloud(self, p: cloud.Provider, name: str, prompt: str, stopped, reader: localtools.Reader | None = None, enough=None) -> str:
+        """KI im Internet mit eigenem Schlüssel. Sie sieht mit denselben Werkzeugen und Grenzen nach wie die lokale."""
+        secret = cloud.key(p)
+        if not secret:
+            raise cloud.Failed(f"Für {p.name} ist kein Schlüssel hinterlegt. Eintragen unter ⚙ Einstellungen, „KI“.")
+
+        def opened(sock):
+            if sock is not None or self._sock is mine[0]:
+                self._sock = mine[0] = sock
+        mine = [None]
+
+        def ask(messages, tools, _think):
+            self.q.put(("info", f"{p.name} arbeitet …"))
+            got = cloud.turn(p, secret, name, messages, tools, stopped, lambda text: stopped() or self.q.put(("ai_chunk", text)), opened)
+            if stopped():
+                raise Cancelled()
+            for k, v in (("in", got["read"]), ("out", got["wrote"]), ("cached", got["cached"]), ("turns", 1)):
+                self._usage[k] += v
+            return got
+        answer = localtools.converse(ask, prompt, min(cloud.ROOM, cloud.model(p, self.cfg).context), reader, None, lambda text: stopped() or self.q.put(("ai_chunk", text)),
+                                     enough or (lambda answer: True), lambda notes: self._cut(notes, p.name), p.name)
+        if not answer:
+            raise NoAnswer(f"{p.name} hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.")
+        return answer
+
+    def _cut(self, notes: list[str], who: str = ""):
         """Nicht alles passte in den Kontext. Es steht gleich in der Statuszeile und am Ende noch einmal beim Ergebnis."""
-        text = "Für die lokale KI gekürzt, weggelassen oder kürzer: " + ", ".join(tr(n) for n in notes)
+        text = (f"Für {who} gekürzt, weggelassen oder kürzer: " if who else "Für die lokale KI gekürzt, weggelassen oder kürzer: ") + ", ".join(tr(n) for n in notes)
         self._shortened = text
         self.q.put(("info", text + "."))
 
@@ -4298,9 +4336,11 @@ class App(tk.Tk):
                         if dur > 0:
                             self._usage["tps"] = (part.get("eval_count", 0) or 0) / dur
                         break
-        except (OSError, http.client.HTTPException) as exc:
+        except (OSError, http.client.HTTPException, ValueError) as exc:
             if stopped():
                 raise Cancelled() from exc
+            if isinstance(exc, ValueError):
+                raise
             raise RuntimeError(f"Ollama nicht erreichbar ({exc}). Läuft Ollama?") from exc
         finally:
             if self._sock is sock:                          # sonst gehört sie schon einer neuen Anfrage

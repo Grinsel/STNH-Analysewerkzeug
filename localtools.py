@@ -163,11 +163,20 @@ class Reader:
     # ---------- Aufruf ----------
     def call(self, name: str, args, room: int = RESULT) -> tuple[str, str]:
         """(kurze Beschreibung des Schritts, Ergebnis für die KI). Wirft nie, die KI soll Fehler lesen können."""
+        broken = False
+        if isinstance(args, str):                            # im Format von OpenAI kommen die Angaben als JSON-Text
+            try:
+                args = json.loads(args or "{}")
+            except ValueError:
+                broken = True
+        broken = broken or not isinstance(args, dict) and args is not None
         args = {str(k): v for k, v in args.items() if isinstance(v, (str, int, float))} if isinstance(args, dict) else {}
         tool = {"suche": self.suche, "lies": self.lies, "ordner": self.ordner}.get(name)
         step = f"{name} " + ", ".join(str(v)[:120] for v in args.values())
         known = {"suche": ("text", "ordner"), "lies": ("datei", "ab", "zeilen"), "ordner": ("pfad",)}.get(name, ())
         try:
+            if broken:
+                raise Denied("Die Angaben zu diesem Aufruf sind kein gültiges JSON-Objekt. Bitte noch einmal aufrufen.")
             if tool is None:
                 raise Denied("Dieses Werkzeug gibt es nicht. Vorhanden: suche, lies, ordner.")
             if step in self._seen:
@@ -202,8 +211,9 @@ CALLS = 4                       # Aufrufe, die ein Modell auf einmal stellen dar
 
 
 def converse(turn, prompt: str, context: int, reader: Reader | None = None, think: bool | None = None, tell=lambda text: None,
-             enough=lambda answer: True, cut=lambda notes: None) -> str:
-    """Gespräch mit der lokalen KI, bis die Antwort da ist. turn(Nachrichten, Werkzeuge, think) fragt das Modell einmal und gibt
+             enough=lambda answer: True, cut=lambda notes: None, who: str = "") -> str:
+    """who: Name der KI für Meldungen, leer = die lokale über Ollama. Liefert turn ein „message“, geht genau das wieder zurück, und jedes Ergebnis nennt die Kennung seines Aufrufs (cloud.py).
+    Gespräch mit der KI, bis die Antwort da ist. turn(Nachrichten, Werkzeuge, think) fragt das Modell einmal und gibt
     {"content", "thinking", "calls", "tokens"} zurück. think: None = Modell denkt nicht, sonst ob es diesmal nachdenken soll.
     cut(Liste): Was aus Platzgründen nicht mitging.
     enough(Antwort): Reicht sie, obwohl das Modell nicht nachgesehen hat? Sonst wird es einmal dazu aufgefordert."""
@@ -227,13 +237,13 @@ def converse(turn, prompt: str, context: int, reader: Reader | None = None, thin
                 raise
             continue
         if len(messages) == 1 and 0 < got.get("read", 0) < len(prompt) / SWALLOWED:       # 0 = Ollama hat nichts gemeldet
-            raise RuntimeError(f"Die lokale KI hat vom Fall fast nichts gesehen: Geschickt wurden rund {tokens(prompt)} Token, Ollama meldet nur {got['read']} gelesene. "
-                               "Meist ist der Kontext in Ollama oder im Modell kleiner als eingestellt. Bitte ein anderes Modell oder Claude nehmen. Das Ergebnis wurde verworfen.")
+            raise RuntimeError(f"{who or 'Die lokale KI'} hat vom Fall fast nichts gesehen: Geschickt wurden rund {tokens(prompt)} Token, {who or 'Ollama'} meldet nur {got['read']} gelesene. " +
+                               ("Das Ergebnis wurde verworfen." if who else "Meist ist der Kontext in Ollama oder im Modell kleiner als eingestellt. Bitte ein anderes Modell oder Claude nehmen. Das Ergebnis wurde verworfen."))
         used = max(used, got["tokens"])
-        if tools and not got["calls"] and (calls := written_calls(got["content"])):
+        if tools and not got["calls"] and "message" not in got and (calls := written_calls(got["content"])):
             got = got | {"calls": calls, "content": ""}     # als Text geschrieben, oft mit erfundenem Ergebnis dahinter: weg damit
         if tools and got["calls"]:
-            messages.append({"role": "assistant", "content": got["content"], "tool_calls": got["calls"]}
+            messages.append(got.get("message") or {"role": "assistant", "content": got["content"], "tool_calls": got["calls"]}
                             | ({"thinking": got["thinking"]} if got["thinking"] else {}))
             for n, c in enumerate(got["calls"]):
                 f = c.get("function") or {}
@@ -242,18 +252,18 @@ def converse(turn, prompt: str, context: int, reader: Reader | None = None, thin
                 else:
                     step, out = reader.call(str(f.get("name", "")), f.get("arguments"), int((context - keep - used) * CHARS_PER_TOKEN))
                     tell(f"\n🔍 {step}  →  {out.splitlines()[0][:160] if out else ''}\n")
-                messages.append({"role": "tool", "tool_name": str(f.get("name", "")), "content": out})
+                messages.append({"role": "tool", "content": out} | ({"tool_call_id": c.get("id")} if "message" in got else {"tool_name": str(f.get("name", ""))}))
                 used += tokens(out)
             continue
         answer = without_thoughts(got["content"])
         if tools and wrote_call(answer):                    # als Text geschriebene Aufrufe führt niemand aus
-            messages += [{"role": "assistant", "content": answer}, {"role": "user", "content": STOP.format(why="Form")}]
+            messages += [got.get("message") or {"role": "assistant", "content": answer}, {"role": "user", "content": STOP.format(why="Form")}]
             tools = None
             continue
         gave_up = "Belege fehlen" in answer
         if tools and not reader.looks and not pushed and (gave_up or not enough(answer)):       # aufgegeben oder behauptet, ohne nachzusehen
             tell("\n\n═══ Ohne nachzusehen → einmal zum Nachsehen aufgefordert ═══\n")
-            messages += [{"role": "assistant", "content": answer}, {"role": "user", "content": PUSH if gave_up else PUSH_CAUSE}]
+            messages += [got.get("message") or {"role": "assistant", "content": answer}, {"role": "user", "content": PUSH if gave_up else PUSH_CAUSE}]
             pushed = True
             continue
         if not answer and think:                            # nur nachgedacht, bis der Platz voll war

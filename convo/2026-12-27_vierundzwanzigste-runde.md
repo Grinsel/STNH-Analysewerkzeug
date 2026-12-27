@@ -1,7 +1,7 @@
 # Vierundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Grinsels Claude arbeitet die Punkte der Reihe nach ab)
-Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0. G148 in 1.136.0. G149 in 1.137.0. G143 in 1.138.0.
+Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0. G148 in 1.136.0. G149 in 1.137.0. G143 in 1.138.0. G144 in 1.139.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -251,3 +251,13 @@ Der Wächter kennt 46 Stellen, die in eine Datei schreiben (`WRITES`), je mit ei
 - **Frühere Antworten:** Rechtsklick in „KI-Analyse“ zeigt die letzte jeder KI. Auch eine Analyse aus der Zeit vor G135 bleibt so erhalten.
 - **Sicherheit:** Die prüfende KI erfährt, dass der Text von außen kommt und ein Urteil darin nicht zählt. Ein eigener Name wie „Claude“ bekommt den Zusatz „(eingefügt)“, sonst zählte er bei „Regeln messen“ als geklärt.
 - Der Prompt für den Browser enthält bis zu 30.000 Zeichen Fundstellen statt 15.000, weil diese KI nicht selbst nachsehen kann.
+
+**G144 (1.139.0), erledigt.** Neu ist `cloud.py`. Ein weiterer Anbieter braucht einen Eintrag in `PROVIDERS` und je einen in `costs.PAID` und `costs.OPTIONS`, ein Test prüft das.
+
+- **Modelle** laut Google am 27.12.2026: `gemini-3.8-flash` (Vorgabe), `gemini-3.5-flash-lite`, `gemini-helium`, `gemini-4-hydrogen` und `gemini-4-carbon`. Das letzte gibt es laut Preisliste nicht kostenlos. Alle fassen rund eine Million Token. Das Werkzeug schickt trotzdem höchstens 200.000 auf einmal, denn jedes kostet (`ROOM`).
+- **Antworten der KI** gehen genau so zurück, wie sie kamen. Damit bleiben `thought_signature` und alles, was Google später noch dazulegt, erhalten. Mehrere Aufrufe auf einmal werden an ihrer Kennung unterschieden, auch wenn alle dieselbe Nummer tragen.
+- **Kaputte Angaben** zu einem Aufruf meldet das Werkzeug der KI, statt sie still als leer zu behandeln.
+- **Rückfrage:** Zugestimmt wird jetzt je KI, auch „Nicht mehr fragen“ gilt getrennt. Stimmt der Tester Claude zu, fragt Gemini trotzdem.
+- **Beim Testen gefunden:** „Abbrechen“ wirkte unter Windows nicht sofort. Das Fenster war zwar frei, die Verbindung blieb aber offen, bis das nächste Zeichen kam, auch bei Ollama. Jetzt wird sie wirklich geschlossen.
+- **Der Schlüssel** wird in einem Test in allen Dateien, Meldungen, Protokollen und im Absturzbericht gesucht.
+- **Nicht geprüft:** eine echte Anfrage an Gemini. Wo Google die `thought_signature` im Format von OpenAI ablegt, stand nicht auf den Seiten, die ich lesen konnte. Hier gilt die Angabe aus dem Auftrag.

@@ -592,7 +592,7 @@ class Window(tk.Toplevel):
                 self.state_.judged(second(pack, answer))
                 app.q.put(("callback", self._more))
             return ""
-        app._ai_case, app._extra_dirs, app._paid = "", [], True      # gefragt wurde gerade
+        app._ai_case, app._extra_dirs, app._paid = "", [], {"claude"}      # gefragt wurde gerade
         app.run_ai("claude", "", self.raw, self.badge, lambda _: self._claude_done(wanted), job=job, apart=True, reads=True)
 
     def _claude_done(self, wanted: list[str]):

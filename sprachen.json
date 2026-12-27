@@ -9566,5 +9566,93 @@
  "Belege fehlen: Die KI hat keine Ursache gefunden. Unten steht, was als Nächstes zu prüfen ist. Das kommt nicht in den Bugreport.": {
   "en": "Evidence missing: The AI found no cause. Below is what to check next. This does not go into the bug report.",
   "fi": "Todisteet puuttuvat: Tekoäly ei löytänyt syytä. Alla on, mitä tarkistaa seuraavaksi. Tämä ei mene vikailmoitukseen."
+ },
+ "Diese Anfrage geht an {}. {}": {
+  "en": "This request goes to {}. {}",
+  "fi": "Tämä pyyntö menee palveluun {}. {}"
+ },
+ "Dabei gehen höchstens {} Anfragen an {}. {}": {
+  "en": "At most {} requests go to {}. {}",
+  "fi": "Enintään {} pyyntöä menee palveluun {}. {}"
+ },
+ "Das kostet Kontingent.": {
+  "en": "This uses up quota.",
+  "fi": "Tämä kuluttaa kiintiötä."
+ },
+ "Das zählt auf deine Grenze bei Google und kann Geld kosten. Ausschnitte der Mod gehen dabei an Google.": {
+  "en": "This counts towards your limit at Google and can cost money. Excerpts of the mod go to Google.",
+  "fi": "Tämä lasketaan Google-rajaasi ja voi maksaa. Osia modista lähetetään Googlelle."
+ },
+ "{} fragen?": {
+  "en": "Ask {}?",
+  "fi": "Kysytäänkö: {}?"
+ },
+ "Ja, {} fragen": {
+  "en": "Yes, ask {}",
+  "fi": "Kyllä, kysy: {}"
+ },
+ "Das sieht nicht nach einem Schlüssel aus. Bitte ganz und ohne Leerzeichen einfügen.": {
+  "en": "This does not look like a key. Please paste all of it, without spaces.",
+  "fi": "Tämä ei näytä avaimelta. Liitä se kokonaan ja ilman välilyöntejä."
+ },
+ "{} nimmt den Schlüssel nicht an ({}). Bitte unter ⚙ Einstellungen, „KI“ neu eintragen.": {
+  "en": "{} does not accept the key ({}). Please enter it again under ⚙ Settings, “AI”.",
+  "fi": "{} ei hyväksy avainta ({}). Anna se uudelleen kohdassa ⚙ Asetukset, ”Tekoäly”."
+ },
+ "{} erlaubt das mit diesem Schlüssel nicht (403). Vielleicht braucht das Konto eine Bestätigung oder die Abrechnung.": {
+  "en": "{} does not allow this with this key (403). The account may need verification or billing.",
+  "fi": "{} ei salli tätä tällä avaimella (403). Tili saattaa tarvita vahvistuksen tai laskutuksen."
+ },
+ "{} meldet: „{}“": {
+  "en": "{} reports: “{}”",
+  "fi": "{} ilmoittaa: ”{}”"
+ },
+ "Die Grenze bei {} ist erreicht.": {
+  "en": "The limit at {} has been reached.",
+  "fi": "Raja on täynnä: {}."
+ },
+ "Wie viele Anfragen dir zustehen, steht nur in deinem Konto bei {}.": {
+  "en": "How many requests you have is only shown in your account at {}.",
+  "fi": "Käytettävissä olevien pyyntöjen määrä näkyy vain tililläsi: {}."
+ },
+ "Das Modell {} gibt es bei {} nicht mehr oder nicht für dein Konto (404).": {
+  "en": "The model {} no longer exists at {} or not for your account (404).",
+  "fi": "Mallia {} ei enää ole palvelussa {} tai se ei ole tilisi käytössä (404)."
+ },
+ "{} wollte auf eine andere Adresse weiterleiten ({}). Das lehnt das Werkzeug ab, sonst ginge der Schlüssel mit.": {
+  "en": "{} wanted to redirect to another address ({}). The tool refuses this, otherwise the key would go along.",
+  "fi": "{} halusi ohjata toiseen osoitteeseen ({}). Työkalu ei salli sitä, muuten avain menisi mukana."
+ },
+ "{} ist gerade überlastet oder gestört ({}). Bitte später noch einmal versuchen.": {
+  "en": "{} is overloaded or disrupted at the moment ({}). Please try again later.",
+  "fi": "{} on juuri nyt ylikuormittunut tai häiriössä ({}). Yritä myöhemmin uudelleen."
+ },
+ "{} hat die Anfrage nicht angenommen ({}).": {
+  "en": "{} did not accept the request ({}).",
+  "fi": "{} ei hyväksynyt pyyntöä ({})."
+ },
+ "{} hat zu lange nichts geschickt. Bitte noch einmal versuchen.": {
+  "en": "{} has not sent anything for too long. Please try again.",
+  "fi": "{} ei ole lähettänyt mitään liian pitkään aikaan. Yritä uudelleen."
+ },
+ "{} ist nicht zu erreichen. Gibt es gerade eine Verbindung ins Internet?": {
+  "en": "{} cannot be reached. Is there an internet connection at the moment?",
+  "fi": "{} ei ole tavoitettavissa. Onko internetyhteys kunnossa?"
+ },
+ "Für {} ist kein Schlüssel hinterlegt. Eintragen unter ⚙ Einstellungen, „KI“.": {
+  "en": "No key is stored for {}. Enter it under ⚙ Settings, “AI”.",
+  "fi": "Avainta ei ole tallennettu: {}. Lisää se kohdassa ⚙ Asetukset, ”Tekoäly”."
+ },
+ "{} arbeitet …": {
+  "en": "{} is working …",
+  "fi": "{} työskentelee …"
+ },
+ "{} hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.": {
+  "en": "{} did not write an answer. Please try again or choose another model.",
+  "fi": "{} ei kirjoittanut vastausta. Yritä uudelleen tai valitse toinen malli."
+ },
+ "Für {} gekürzt, weggelassen oder kürzer: {}": {
+  "en": "Shortened for {}, left out or shorter: {}",
+  "fi": "Lyhennetty ({}), jätetty pois tai lyhyempi: {}"
  }
 }

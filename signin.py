@@ -118,6 +118,11 @@ def kept(d: dict) -> dict:
 class Vault:
     """Ohne Windows gilt der Zugang nur, solange das Werkzeug läuft."""
     kept: dict | None = None
+    target, about = TARGET, "Zugang zum Berichte-Repo, angelegt von A.R.G.U.S."
+
+    def __init__(self, target: str = "", about: str = ""):
+        """target: eigener Eintrag, zum Beispiel für den Schlüssel einer KI (cloud.py). Ohne Angabe ist es der Zugang zu GitHub."""
+        self.target, self.about = target or self.target, about or self.about
 
     @staticmethod
     def _api():
@@ -139,7 +144,7 @@ class Vault:
             return self.kept
         ctypes, a, Credential = self._api()
         p = ctypes.POINTER(Credential)()
-        if not a.CredReadW(TARGET, 1, 0, ctypes.byref(p)):
+        if not a.CredReadW(self.target, 1, 0, ctypes.byref(p)):
             return None
         try:
             d = json.loads(ctypes.string_at(p.contents.Blob, p.contents.BlobSize).decode("utf-8"))
@@ -155,7 +160,7 @@ class Vault:
         if sys.platform == "win32":
             ctypes, a, Credential = self._api()
             raw = json.dumps(d).encode("utf-8")
-            c = Credential(Type=1, TargetName=TARGET, Comment="Zugang zum Berichte-Repo, angelegt von A.R.G.U.S.", BlobSize=len(raw), Blob=ctypes.create_string_buffer(raw, len(raw)), Persist=2, UserName=str(d.get("login") or "GitHub"))
+            c = Credential(Type=1, TargetName=self.target, Comment=self.about, BlobSize=len(raw), Blob=ctypes.create_string_buffer(raw, len(raw)), Persist=2, UserName=str(d.get("login") or "GitHub"))
             if not a.CredWriteW(ctypes.byref(c), 0):
                 raise NotThere("Der Anmeldespeicher von Windows hat den Zugang nicht angenommen. Er gilt nur, bis du das Werkzeug schließt.")
 
@@ -163,7 +168,7 @@ class Vault:
         self.kept = None
         if sys.platform == "win32":
             _, a, _ = self._api()
-            a.CredDeleteW(TARGET, 1, 0)
+            a.CredDeleteW(self.target, 1, 0)
 
 
 # --------------------------------------------------------------------------
