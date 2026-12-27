@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.135.0",
+  "datum": "27.12.2026",
+  "de": [
+   "⚙ Einstellungen, „Wartung“: „Läuft alles?“ prüft Ordner, Git, Ollama und Modelle, Claude Code, Wörterbücher, Platz und Fälle. Zu jedem ✗ steht dabei, was zu tun ist. Es kostet nichts und geht im Hintergrund"
+  ],
+  "en": [
+   "⚙ Settings, “Maintenance”: “Is everything working?” checks folders, Git, Ollama and models, Claude Code, dictionaries, space and cases. Every ✗ says what to do. It costs nothing and runs in the background"
+  ],
+  "fi": [
+   "⚙ Asetukset, ”Ylläpito”: ”Toimiiko kaikki?” tarkistaa kansiot, Gitin, Ollaman ja mallit, Claude Coden, sanakirjat, levytilan ja tapaukset. Jokaisen ✗:n kohdalla kerrotaan, mitä tehdä. Se ei maksa mitään ja toimii taustalla"
+  ]
+ },
+ {
   "version": "1.134.2",
   "datum": "27.12.2026",
   "de": [

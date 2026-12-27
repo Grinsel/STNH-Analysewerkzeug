@@ -224,7 +224,8 @@ class Settings(tk.Toplevel):
 
     def _page_care(self, page):
         app = self.app
-        for title, note, text, command in (("Absturzbericht", "Für Fehler im Werkzeug selbst. Du kannst ihn kopieren und schicken.", "🩺 Absturzbericht", app.show_crash_report),
+        for title, note, text, command in (("Läuft alles?", "Ordner, Git, KI, Wörterbücher, Platz und Fälle. Liest nur und kostet nichts.", "🔎 Einrichtung prüfen", app.show_checkup),
+                                           ("Absturzbericht", "Für Fehler im Werkzeug selbst. Du kannst ihn kopieren und schicken.", "🩺 Absturzbericht", app.show_crash_report),
                                            ("Debug-Ordner", "Alte Protokolle löschen, nach einer Vorschau.", "🧹 Debug-Ordner aufräumen", lambda: debugclean.Window(app)),
                                            ("Spielstände", "Gleiche Spielstände belegen danach nur einmal Platz. Kein Fall verliert etwas.", "💾 Gleiche Spielstände zusammenlegen", app.merge_saves)):
             ttk.Button(self.item(page, title, note), text=text, command=command).pack()

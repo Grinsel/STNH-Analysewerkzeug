@@ -53,6 +53,7 @@ PLACES = {
     "zoom.again": (START, "das Werkzeug selbst: dasselbe Python, dieselbe Datei neben dem Programm, keine weiteren Angaben"),
     # Netz
     "bench.ask_json": (NET, "Ollama, Adresse aus den eigenen Einstellungen"),
+    "checkup.tags": (NET, "Ollama, nur die Liste der Modelle"),
     "gui.ollama_models": (NET, "Ollama"),
     "gui.ollama_abilities": (NET, "Ollama"),
     "gui.App._ollama_unload": (NET, "Ollama"),

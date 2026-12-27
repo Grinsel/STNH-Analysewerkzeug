@@ -1,7 +1,7 @@
 # Vierundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Grinsels Claude arbeitet die Punkte der Reihe nach ab)
-Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2.
+Ergebnis: G137 in 1.132.1. G138 in 1.133.0. G139 in 1.134.0. G140 in 1.134.1. G141 in 1.134.2. G142 in 1.135.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -224,3 +224,9 @@ Der Wächter kennt 46 Stellen, die in eine Datei schreiben (`WRITES`), je mit ei
 **G140 (1.134.1), erledigt.** Der Knopf steht oben rechts unter „Aussehen“. Standard ist, was ein neuer Tester beim ersten Start sieht: „Sternennacht“, „Rund“, Fadenkreuz, 100 %. Von Hand gezogene Spalten bleiben, weil sie nicht in der Liste standen. Dafür gibt es schon einen Punkt im Rechtsklick auf die Überschrift.
 
 **G141 (1.134.2), erledigt.** Neu ist `whycrash.py`. Bei Programmfehlern zählt die letzte Zeile des Fehlers, dazu nur das, was ihn laut Python ausgelöst hat. „Ollama nicht erreichbar“ steht nur da, wenn die Anfrage wirklich an Ollama ging. Ein harter Absturz mit „access violation“ bleibt „unbekannt“, denn dahinter kann vieles stecken. Wie der ganze Bericht ist der Satz immer deutsch.
+
+**G142 (1.135.0), erledigt.** Neu ist `checkup.py`, der Knopf heißt „🔎 Einrichtung prüfen“ und steht oben unter „Wartung“.
+
+- „–“ steht für „nicht eingerichtet“ und zählt nicht als Fehler: Claude, ein fehlendes Bildmodell, Git bei der öffentlichen Fassung und Ollama, wenn es nicht installiert ist. Ist es installiert und antwortet nicht, steht dort ✗.
+- Von Ollama wird nur die Liste der Modelle gelesen. Claude Code wird nur gesucht, nicht gestartet.
+- Unter 2 GB freiem Platz gibt es ein ✗. Die Zahl steht als `SPACE` oben in der Datei.

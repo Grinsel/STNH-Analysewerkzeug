@@ -42,6 +42,7 @@ import benchpage
 import brand
 import bugsearch
 import casefiles
+import checkup
 import caseflow
 import cases
 import casespage
@@ -100,7 +101,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.134.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.135.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1511,6 +1512,20 @@ class App(tk.Tk):
         if messagebox.askyesno("Absturzbericht", "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\n"
                                                  "Absturzbericht ansehen? Du kannst ihn kopieren und weitergeben. Versendet wird nichts."):
             self.show_crash_report()
+
+    def show_checkup(self):
+        """„Läuft alles?“ öffnen oder das offene Fenster nach vorn holen."""
+        win = next((w for w in self.winfo_children() if isinstance(w, checkup.Window)), None)
+        if win:
+            win.lift()
+            win.focus_set()
+        else:
+            win = checkup.Window(self, VERSION, find_claude() is not None)
+        return win
+
+    def version_now(self) -> str:
+        """Version der Mod aus dem Hauptmenü, leer ohne vollständige Mod."""
+        return pages.rp.mod_hash(read_beta_version(Path(self.cfg["mod_root"])))
 
     def show_crash_report(self):
         """Bericht über das Werkzeug selbst: erst ansehen, dann kopieren oder speichern."""
