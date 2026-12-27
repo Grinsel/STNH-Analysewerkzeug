@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.166.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS prüft jetzt auch, ob es logisch ist: Bekommt ein Anführer beim Anlegen eine Eigenschaft, die seine Klasse gar nicht haben darf? Eine Zeile je Eigenschaft und Klasse, mit allen Stellen",
+   "Und: Wird eine Eigenschaft vergeben, die nirgends definiert ist? Auskommentiertes und von der Mod ersetzte Dateien werden dabei beachtet"
+  ],
+  "en": [
+   "MIDAS now also checks whether it makes sense: is a leader created with a trait their class may not have? One row per trait and class, with all places",
+   "And: is a trait given that is not defined anywhere? Commented-out lines and files replaced by the mod are taken into account"
+  ],
+  "fi": [
+   "MIDAS tarkistaa nyt myös, onko siinä järkeä: luodaanko johtaja ominaisuudella, jota hänen luokkansa ei saa omata? Yksi rivi ominaisuutta ja luokkaa kohti, kaikki paikat mukana",
+   "Lisäksi: annetaanko ominaisuus, jota ei ole määritelty missään? Kommentoidut rivit ja modin korvaamat tiedostot otetaan huomioon"
+  ]
+ },
+ {
   "version": "1.165.0",
   "datum": "27.12.2026",
   "de": [

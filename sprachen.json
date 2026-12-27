@@ -11818,5 +11818,49 @@
  "Tester": {
   "en": "Tester",
   "fi": "Testaaja"
+ },
+ "Passt nicht zur Klasse": {
+  "en": "Does not fit the class",
+  "fi": "Ei sovi luokkaan"
+ },
+ "{} wird als {} angelegt, die Eigenschaft ist aber nur für {}": {
+  "en": "{} is created as {}, but the trait is only for {}",
+  "fi": "{} luodaan luokkaan {}, mutta ominaisuus on vain ryhmälle: {}"
+ },
+ "{} wird hier vergeben, ist aber nirgends definiert": {
+  "en": "{} is given here but not defined anywhere",
+  "fi": "{} annetaan tässä, mutta sitä ei ole määritelty missään"
+ },
+ "{} wird hier vergeben, ist aber nirgends definiert. Die Datei stammt aus dem Grundspiel, vielleicht wird die Stelle nie erreicht": {
+  "en": "{} is given here but not defined anywhere. The file comes from the base game, maybe this place is never reached",
+  "fi": "{} annetaan tässä, mutta sitä ei ole määritelty missään. Tiedosto on peräisin peruspelistä, ehkä tähän kohtaan ei koskaan päästä"
+ },
+ "Kommandant": {
+  "en": "commander",
+  "fi": "komentaja"
+ },
+ "Beamter": {
+  "en": "official",
+  "fi": "virkamies"
+ },
+ "Forscher": {
+  "en": "scientist",
+  "fi": "tutkija"
+ },
+ "legendärer Anführer": {
+  "en": "legendary leader",
+  "fi": "legendaarinen johtaja"
+ },
+ "Kommandanten": {
+  "en": "commanders",
+  "fi": "komentajat"
+ },
+ "Beamte": {
+  "en": "officials",
+  "fi": "virkamiehet"
+ },
+ "legendäre Anführer": {
+  "en": "legendary leaders",
+  "fi": "legendaariset johtajat"
  }
 }

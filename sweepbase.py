@@ -47,6 +47,10 @@ class World:
     vars: dict[str, str]
     low: dict[str, set[str]] = field(default_factory=dict)
     skipped: int = 0                             # abgeschaltete Einträge, sie werden nicht geprüft
+    ghosts: dict[str, Item] = field(default_factory=dict)    # Einträge, zu denen es Funde gibt, die aber nicht in items stehen, zum Beispiel weil es sie gar nicht gibt
+
+    def item(self, key: str) -> Item:
+        return self.items.get(key) or self.ghosts[key]
 
     def text(self, lang: str, key: str) -> str | None:
         e = self.texts.get(lang, {}).get(key)

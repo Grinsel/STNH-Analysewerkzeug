@@ -169,7 +169,7 @@ def second_prompt(area, world, pack: list) -> str:
     items = []
     for n, g in enumerate(pack, 1):
         said = "\n".join(f"- {r['key']} ({r['place']}): {r['note']}" + (f" Zitat: {r['quote']}" if r.get("quote") else "") for r in g.rows[:6])
-        items.append(f"## P{n}\n{'Vom Werkzeug ohne KI gefunden' if g.own else 'Behauptung der lokalen KI'} ({g.kind}):\n{said}\n\nEintrag:\n" + "\n\n".join(told(area, world, world.items[r["key"]]) for r in g.rows[:3]))
+        items.append(f"## P{n}\n{'Vom Werkzeug ohne KI gefunden' if g.own else 'Behauptung der lokalen KI'} ({g.kind}):\n{said}\n\nEintrag:\n" + "\n\n".join(told(area, world, world.item(r["key"])) for r in g.rows[:3]))
     return f"""{MARK}, Gegenprüfung: {area.NAME}
 
 Es geht um Verdachtsfälle in der Stellaris-Mod „Star Trek: New Horizons“. Bei jedem steht, woher er kommt: von einer kleinen lokalen KI, viele ihrer Behauptungen sind falsch, oder vom Werkzeug selbst, das ohne KI nur an bestimmten Stellen nachsieht. Prüfe jeden streng nach.
@@ -228,10 +228,10 @@ class State:
         """Ergebnis der Prüfung ohne KI. Was es nicht mehr gibt, fällt auch bei der KI weg. Urteile von Claude bleiben, solange der Eintrag derselbe ist."""
         same = lambda f: (f.get("kind"), f.get("key"), f.get("cause"), f.get("mark"))
         judged = {same(f): f["claude"] for f in self.sure if f.get("claude")}
-        self.sure = [{"level": f.level, "kind": f.kind, "key": f.key, "cause": f.cause, "note": f.note, "english": f.english, "place": f.place or f"{world.items[f.key].file}:{world.items[f.key].line}",
-                      "name": area.said(world, "german", world.items[f.key].base) or area.said(world, "english", world.items[f.key].base)} for f in area.sure(world)]
+        self.sure = [{"level": f.level, "kind": f.kind, "key": f.key, "cause": f.cause, "note": f.note, "english": f.english, "place": f.place or f"{world.item(f.key).file}:{world.item(f.key).line}",
+                      "name": area.said(world, "german", world.item(f.key).base) or area.said(world, "english", world.item(f.key).base)} for f in area.sure(world)]
         for f in self.sure:
-            f["mark"] = self.mark(area, world, world.items[f["key"]])
+            f["mark"] = self.mark(area, world, world.item(f["key"]))
             if f["level"] == MAYBE and (said := judged.get(same(f))):
                 f["claude"] = said
         self.items = {k: v for k, v in self.items.items() if k in world.items}

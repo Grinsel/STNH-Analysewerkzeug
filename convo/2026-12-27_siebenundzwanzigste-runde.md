@@ -1,7 +1,7 @@
 # Siebenundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel baut Punkt für Punkt)
-Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0. G188 in 1.164.1. G190 in 1.165.0.
+Ergebnis: G187 in 1.161.0. G184 in 1.162.0. G185 in 1.163.0. G186 in 1.164.0. G188 in 1.164.1. G190 in 1.165.0. G189 R1 und R2 in 1.166.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -218,3 +218,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - „✎ Urteil eintragen …“ geht jetzt auch bei sicheren Funden: „kein Fehler“ oder „doch ein Fehler“, vorbelegt mit der neuen Quelle „Tester“. Danach fehlt der Fund in Vorschlägen und Entwürfen. In der Trefferquote zählt er nicht mit, die gilt nur für Verdachtsfälle.
 - **Wichtig:** Dafür braucht jeder Fund eine Kennung seines Eintrags. Ältere Stände haben sie bei sicheren Funden noch nicht, also einmal „▶ Prüfen, ohne KI“ starten.
 - Titel: „7 Ursachen, 65 Einträge“, bei gleicher Zahl weiter „9 Funde“. In der Tabelle stehen beide Zahlen als eigene Spalten.
+
+### G189, erster Teil: R1 und R2 (1.166.0)
+
+- Neues Modul `classfit.py`. **R1 trifft deine Liste genau:** 172 Stellen mit 201 Eigenschaften, verglichen mit der Tabelle aus deinem Berichte-Repo nach Datei, Klasse und Eigenschaft, kein Unterschied. Bei 27 Stellen weicht nur die Zeilennummer ab, denn auf Grinsels PC liegt die Fassung 287b59 und nicht f97c0bb9. In der Tabelle werden daraus 58 Zeilen.
+- **R2:** Der Testfall `leader_trait_curator` ist als Test nachgebaut (auskommentierte Definition, dazu eine ersetzte Datei des Grundspiels). In Grinsels Fassung vergibt ihn niemand, an der echten Beta konnte ich das also nicht prüfen. Gefunden sind dort vier andere, alle in Dateien, die aus dem Grundspiel übernommen sind, darum nur als Verdacht: `leader_trait_charismatic`, `leader_trait_admiral_hells_heart`, `leader_trait_brainslug`, `leader_trait_virtual`.
+- Die Prüfung dauert für alles zusammen etwa 5 Sekunden.

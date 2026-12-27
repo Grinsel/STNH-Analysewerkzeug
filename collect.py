@@ -28,7 +28,7 @@ from sweepbase import SURE
 
 MOST = 300                                       # so viele Zeilen stehen im Fall, der Rest wird gezählt
 KIND_EN = {"Text": "text", "Modifikator": "modifier", "Gebäude": "building", "Ratsposten": "council position", "Keine Wirkung": "no effect", "Gibt es nicht": "missing target",
-           "Abgeschaltet": "disabled target", "Text fehlt": "missing text", "Auf Deutsch falsch": "wrong in German", "Grundgewicht": "base weight", "Doppelter Wert": "duplicate value", "Falsche Vorstufe": "wrong previous tier"}
+           "Abgeschaltet": "disabled target", "Text fehlt": "missing text", "Auf Deutsch falsch": "wrong in German", "Grundgewicht": "base weight", "Doppelter Wert": "duplicate value", "Falsche Vorstufe": "wrong previous tier", "Passt nicht zur Klasse": "wrong leader class"}
 
 
 def rows(found: list) -> list[dict]:
