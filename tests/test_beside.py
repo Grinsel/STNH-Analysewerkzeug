@@ -2,6 +2,7 @@
 import json
 import sys
 import threading
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -41,12 +42,13 @@ class Beside(test_sweep.InTheTool):
         """MIDAS läuft und wartet auf die erste Antwort."""
         self.win.run_ai()
         self.assertTrue(self.app._busy and not self.app.locked)
-        for _ in range(500):
-            self.app.update()
-            if self.asked:
-                return
-            self.app.after(10)
-        self.fail("die KI wurde nicht gefragt")
+        end = time.time() + 30
+
+        def poll():
+            self.app.after(10, poll) if not self.asked and time.time() < end else self.app.quit()
+        self.app.after(0, poll)
+        self.app.mainloop()                                                                   # der Hintergrund fragt Tk, das geht nur so
+        self.assertTrue(self.asked, "die KI wurde nicht gefragt")
 
     def finish(self):
         self.go.set()
