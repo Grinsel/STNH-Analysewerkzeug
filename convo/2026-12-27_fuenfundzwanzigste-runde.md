@@ -1,7 +1,7 @@
 # Fünfundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel (Punkt für Punkt, je ein Pull Request)
-Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160) 1.148.1 (G168) 1.149.0 (G161) 1.150.0 (G162) 1.151.0 (G163)
+Ergebnis: 1.141.2 (G150) 1.141.3 (G151) 1.142.0 (G152) 1.143.0 (G153) 1.144.0 (G154) 1.144.1 (G155) 1.144.2 (G156) 1.145.0 (G166) 1.145.1 (G167) 1.146.0 (G157) 1.146.1 (G158) 1.147.0 (G159) 1.148.0 (G160) 1.148.1 (G168) 1.149.0 (G161) 1.150.0 (G162) 1.151.0 (G163) 1.152.0 (G164)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -446,3 +446,20 @@ Alle 114 Ursprünge der Mod sind dabei, 40 davon sind abgeschaltet und werden nu
 - **Gaben beim Start** kommen aus derselben Auswertung wie bei den Staatselementen: Skripte zum Spielstart, die nach dem Ursprung fragen. Geprüft wird, ob es Technologie, Gebäude und Event gibt.
 - **Vorgegebene Reiche:** Ursprung, Staatselemente, Herrschafts- und Regierungsform, Ethik, Speziesklasse, Eigenschaften, Planetenklasse und Startsystem. Ein leeres Startsystem heißt „zufällig“ und zählt nicht.
 - Die gespeicherten Ergebnisse der Staatselemente bleiben gültig, ihr Bereich ist unverändert. Dafür gibt es einen Test.
+
+### G164 MIDAS: Stufenaufstieg der Anführer (1.152.0)
+
+Gebaut nach deiner Annahme, als neue Art „Aufstieg“ im Bereich „Anführereigenschaften“. Texte, Wirkung und Gewicht sind nicht doppelt, gespeicherte Ergebnisse bleiben gültig. **Grinsel hat die Frage noch nicht beantwortet.** Meint Grinsel etwas anderes, bauen wir es dazu.
+
+Gerechnet an 1.083 Eigenschaften der Mod:
+
+| Fund, alles nur Verdacht | Mod | Grundspiel |
+|---|---|---|
+| Auf einer Stufe gibt es nichts zu wählen | 0 | 0 |
+| Stufe für eine Klasse nicht zu erreichen | 1 (`leader_trait_maniacal_3`, wie im Grundspiel) | 1 |
+| Kette der Stufen unterbrochen | 1 (wie im Grundspiel) | 1 |
+| Kann nie erscheinen | 108 | 4 |
+
+- **Auswahl:** Kommandanten, Beamte und Forscher, je für ein gewöhnliches Reich, Undine und Borg: genug vor der Unterklasse, eine Unterklasse auf Stufe 4, zu jeder Unterklasse Veteranen-Eigenschaften und ab Stufe 8 eine Bestimmung. Überall ist etwas da.
+- **Wie sicher ist das?** Bedingungen lassen sich ohne Spiel nur zum Teil ausrechnen. Was offen bleibt, zählt zugunsten der Mod. „0“ heißt also: Nichts ist nachweislich leer.
+- **Kann nie erscheinen:** Sie sind von der Auswahl ausgenommen, und kein Skript vergibt sie, auch nicht über zusammengesetzte Namen. 102 der 108 stammen aus dem Grundspiel, die Mod hat wohl die Stelle ersetzt, die sie dort vergibt. Sie stehen zusammen in einer Zeile. Sie schaden nicht, können aber weg.

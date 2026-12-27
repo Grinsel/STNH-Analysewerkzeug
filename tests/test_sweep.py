@@ -149,7 +149,7 @@ class WithAi(Case):
         st.checked(traits, self.w, "aaaa")
         st.add(traits, self.w, self.read('P1 | A | "leader_class" | passt nicht\nP2 | A | "leader_class" | passt auch nicht', ["leader_trait_good", "leader_trait_good_2"]), "m")
         rows = sweep.groups(traits, st)
-        g = next(g for g in rows if g.level == sweep.MAYBE)
+        g = next(g for g in rows if g.level == sweep.MAYBE and not g.own)
         self.assertEqual((g.kind, len(g.rows), g.title), ("Text und Wirkung", 2, "Vereiniger"))
         d = sweep.draft(traits, g, "aaaa", "beta")
         self.assertIn("Verdacht der lokalen KI", d["desc"])

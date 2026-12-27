@@ -10890,5 +10890,49 @@
  "Ein Tooltip ist da, aber keine Wirkung zu finden: kein Modifikator, nichts zum Start, und kein Skript fragt danach, außer für Anzeigen und die KI-Reiche.": {
   "en": "There is a tooltip but no effect was found: no modifier, nothing at the start, and no script asks for it, except for displays and the AI empires.",
   "fi": "Vihjeteksti on, mutta vaikutusta ei löytynyt: ei muunninta, ei mitään alussa, eikä mikään skripti kysy sitä, paitsi näyttöjä ja tekoälyvaltakuntia varten."
+ },
+ "Aufstieg": {
+  "en": "Levelling up",
+  "fi": "Tasonnousu"
+ },
+ "Ersetzt {}, das gibt es nicht. Diese Stufe ist so nicht zu erreichen.": {
+  "en": "Replaces {}, which does not exist. This tier cannot be reached like this.",
+  "fi": "Korvaa kohteen {}, jota ei ole. Tätä tasoa ei voi näin saavuttaa."
+ },
+ "Gilt auch für {}, die Stufe davor ({}) aber nicht. Für sie ist diese Stufe nicht zu erreichen.": {
+  "en": "Also applies to {}, but the tier before ({}) does not. They cannot reach this tier.",
+  "fi": "Koskee myös ryhmää {}, mutta edellinen taso ({}) ei. He eivät voi saavuttaa tätä tasoa."
+ },
+ "Heißt wie Stufe {} von {}, ersetzt die Stufe davor aber nicht (replace_traits fehlt). Ein Anführer könnte beide haben.": {
+  "en": "Named like tier {} of {}, but does not replace the tier before (replace_traits is missing). A leader could have both.",
+  "fi": "Nimetty kuin {}. taso kohteesta {}, mutta ei korvaa edellistä tasoa (replace_traits puuttuu). Johtajalla voisi olla molemmat."
+ },
+ "{}, {}: Vor der Unterklasse gibt es nur {} wählbare Eigenschaften, das Spiel zeigt {}.": {
+  "en": "{}, {}: before the subclass there are only {} traits to choose from, the game shows {}.",
+  "fi": "{}, {}: ennen alaluokkaa on valittavana vain {} ominaisuutta, peli näyttää {}."
+ },
+ "{}, {}: Auf Stufe 4 gibt es keine Unterklasse zu wählen.": {
+  "en": "{}, {}: at level 4 there is no subclass to choose.",
+  "fi": "{}, {}: tasolla 4 ei ole valittavaa alaluokkaa."
+ },
+ "{}, {} mit dieser Unterklasse: {} Veteranen-Eigenschaften zu wählen.": {
+  "en": "{}, {} with this subclass: {} veteran traits to choose from.",
+  "fi": "{}, {} tällä alaluokalla: valittavana {} veteraaniominaisuutta."
+ },
+ "{}, {} mit dieser Unterklasse: {} Bestimmungen ab Stufe 8 zu wählen.": {
+  "en": "{}, {} with this subclass: {} destiny traits from level 8 to choose from.",
+  "fi": "{}, {} tällä alaluokalla: valittavana {} kohtalo-ominaisuutta tasosta 8 alkaen."
+ },
+ "Kommt nie in die Auswahl (randomized = no), und kein Skript vergibt sie.": {
+  "en": "Is never offered (randomized = no), and no script grants it.",
+  "fi": "Ei tule koskaan valittavaksi (randomized = no), eikä mikään skripti anna sitä."
+ },
+ "Kommt nie in die Auswahl (randomized = no), und kein Skript vergibt sie. Sie stammt aus dem Grundspiel, die Mod hat wohl die Stelle ersetzt, die sie vergibt.": {
+  "en": "Is never offered (randomized = no), and no script grants it. It comes from the base game, the mod has probably replaced the place that grants it.",
+  "fi": "Ei tule koskaan valittavaksi (randomized = no), eikä mikään skripti anna sitä. Se on peräisin peruspelistä, modi on luultavasti korvannut kohdan, joka antaa sen."
+ },
+ "Kann nie erscheinen: Ihre Bedingungen passen zu keiner Unterklasse ihrer Anführerklasse.": {
+  "en": "Can never appear: its conditions fit no subclass of its leader class.",
+  "fi": "Ei voi koskaan ilmestyä: sen ehdot eivät sovi mihinkään johtajaluokkansa alaluokkaan."
  }
 }

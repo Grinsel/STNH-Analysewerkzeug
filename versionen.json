@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.152.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS, „Anführereigenschaften“: Neue Prüfung zum Stufenaufstieg. Gibt es auf jeder Stufe genug Auswahl, auch bei Undine und Borg, führen die Stufen lückenlos weiter, und welche Eigenschaft kann nie erscheinen?"
+  ],
+  "en": [
+   "MIDAS, “Leader traits”: new check for levelling up. Is there enough to choose from at every level, also for Undine and Borg, do the tiers continue without gaps, and which trait can never appear?"
+  ],
+  "fi": [
+   "MIDAS, johtajien ominaisuudet: uusi tasonnousun tarkistus. Onko jokaisella tasolla tarpeeksi valittavaa, myös Undinella ja Borgilla, jatkuvatko tasot aukottomasti, ja mikä ominaisuus ei voi koskaan ilmestyä?"
+  ]
+ },
+ {
   "version": "1.151.0",
   "datum": "27.12.2026",
   "de": [
