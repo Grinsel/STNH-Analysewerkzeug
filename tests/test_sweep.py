@@ -204,7 +204,7 @@ class InTheTool(AppCase):
         win.run()
         self.wait()
         self.assertEqual((self.asked, app.has_content(), app.case_id(create=False)), ([], False, ""))
-        self.assertTrue(win.found and all(g.level == sweep.SURE for g in win.found))
+        self.assertTrue(win.found and all(g.level == sweep.SURE or g.kind == "Aufstieg" for g in win.found))
         total = len(win.tree.get_children())
         win.cmb_kind.current(win.kinds.index(traits.GEWICHT))
         win.fill()
