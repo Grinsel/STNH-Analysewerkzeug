@@ -128,15 +128,11 @@ class Following(AppCase):
         self.write(w, "Neu")
         self.app._set_text(w.box, w.text().replace("- Neu", "- New"))
         w.look()
-        w.var_version.set("cccc3333")
-        w.var_where.set("a.txt")
-        w.framed()
-        self.assertEqual(w.text(), "**Addendum** (cccc3333):\n- New\n- Where: `a.txt`")
         self.assertFalse(w.btn_again.winfo_manager())
         self.write(w, "Neu und mehr")
         self.assertIn("- New\n", w.text())
         self.assertTrue(w.btn_again.winfo_manager())
-        w.again()
+        w.btn_again.invoke()
         self.assertIn("- Neu und mehr\n", w.text())
         w.close()
 
@@ -161,6 +157,12 @@ class Following(AppCase):
             self.wait(lambda: not w.busy)
         self.assertEqual(w.text(), "**Addendum** (aaaa1111):\n- The ship `a_b` is missing")
         self.assertEqual(self.saved()["adds"][0]["said"], "Das Schiff `a_b` ist nicht da")
+        w.close()
+        w = fu.show(app, self.file.stem)
+        w.var_version.set("cccc3333")                                           # die Übersetzung bleibt, auch nach dem Schließen
+        w.var_where.set("a.txt")
+        w.follow()
+        self.assertEqual(w.text(), "**Addendum** (cccc3333):\n- The ship `a_b` is missing\n- Where: `a.txt`")
         w.close()
 
     def test_into_the_repo_only_after_a_yes(self):
