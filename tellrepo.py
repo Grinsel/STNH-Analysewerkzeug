@@ -28,17 +28,18 @@ TITLE, BODY = 200, 60000                         # Zeichen, GitHub erlaubt 256 u
 MODES = {"single": "Singleplayer", "multi": "Multiplayer"}
 CHANNEL = {"beta": "beta", "public": "release"}
 CODE = re.compile(r"(```.*?```|`[^`\n]+`)", re.S)
+EDGE = r"^(?:[^\S\n]|[\ufeff\u200b])*"        # jeder Leerraum am Anfang einer Zeile, auch der unsichtbare
 
 
 def calm(text: str) -> str:
     out = []
-    for part in CODE.split(text.replace("\r\n", "\n")):
-        if not part.startswith("`"):
+    for n, part in enumerate(CODE.split("\n".join(text.splitlines()))):      # auch \u2028 und Ähnliches beginnt für die Seite eine neue Zeile
+        if n % 2 == 0:                               # die ungeraden Teile sind Code
             part = re.sub(r"(?<![\w/`])@(?=[A-Za-z0-9])", "@<!-- -->", part)      # @name benachrichtigte sonst jemanden, der so heißt
         out.append(part)
-    text = "".join(out).replace("<!-- report", "< !-- report")
-    text = re.sub(r"^(#{1,6})[ \t]+(.+?)[ \t]*#*$", r"**\2**", text, flags=re.M)      # „### Cause“ finge sonst ein neues Feld an
-    return re.sub(r"^([ \t]*\**(?:status|fixed in|tags)\**[ \t]*:)", r"- \1", text, flags=re.M | re.I).strip()
+    text = re.sub(r"<!--(?=\s*report)", "< !--", "".join(out))
+    text = re.sub(EDGE + r"#{1,6}[^\S\n]+(\S.*?)[^\S\n]*#*$", r"**\1**", text, flags=re.M)      # „### Cause“ finge sonst ein neues Feld an
+    return re.sub(EDGE + r"(\**(?:status|fixed in|tags)\**[^\S\n]*:)", r"- \1", text, flags=re.M | re.I).strip()
 
 
 def body(r: rp.Report, tags: list[str], link: str = "") -> str:

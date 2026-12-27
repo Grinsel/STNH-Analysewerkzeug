@@ -1,7 +1,7 @@
 # Vierundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsels Claude)
-Ergebnis: –
+Status: in Arbeit (Grinsels Claude arbeitet die Punkte der Reihe nach ab)
+Ergebnis: G137 in 1.132.1.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -199,3 +199,11 @@ Spock möchte, dass das in jeder Runde dabei ist. Gründlich war es zuletzt in R
 ---
 
 **Zum Schluss** bitte wie immer: Ergebnis je Punkt, eine kurze Testliste für Spock mit dem Wichtigsten zuerst, und ehrlich, was nicht geprüft ist. Eine echte Anfrage an Gemini kann nur Spock mit seinem Schlüssel machen.
+
+## 2026-12-27 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.132.0) auf.
+
+
+**G137 (1.132.1), erledigt.** `calm` behandelt jetzt jeden Leerraum am Anfang jeder Zeile zuerst, auch geschützte Leerzeichen und Zeichen wie U+2028, die für die Seite eine neue Zeile beginnen. Mit 200.000 Zufallstexten geprüft: Zweimal angewendet kommt immer dasselbe heraus. Dabei gefunden und behoben: Ein einzelnes „`“ vor einem `@Namen` hob den Schutz auf.
+Der Wächter kennt 46 Stellen, die in eine Datei schreiben (`WRITES`), je mit einem Satz. Auch `open` mit einem Modus, der nicht als Text dasteht, zählt mit.

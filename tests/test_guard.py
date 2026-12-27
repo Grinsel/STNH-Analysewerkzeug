@@ -1,5 +1,5 @@
 """
-Wächter: Jede Stelle, die ein Programm startet, ins Netz geht, etwas löscht oder verschiebt, steht hier mit Begründung.
+Wächter: Jede Stelle, die ein Programm startet, ins Netz geht, etwas löscht, verschiebt oder überschreibt, steht hier mit Begründung.
 Kommt eine neue dazu, wird der Test rot. Dann bitte prüfen (Fragen in SICHERHEIT.md) und mit einem Satz eintragen. Fällt eine weg, die Zeile löschen.
 
 Start: python -m unittest discover tests
@@ -7,6 +7,7 @@ Start: python -m unittest discover tests
 import ast
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -24,7 +25,7 @@ import pullcase  # noqa: E402
 import testmod  # noqa: E402
 import winhelp  # noqa: E402
 
-START, NET, GONE, CODE = "startet", "Netz", "löscht oder verschiebt", "führt Text aus"
+START, NET, GONE, CODE, OVER = "startet", "Netz", "löscht oder verschiebt", "führt Text aus", "schreibt"
 
 PLACES = {
     # Programme
@@ -96,9 +97,68 @@ PLACES = {
     "winhelp.recycle": (GONE, "der Papierkorb selbst, nie endgültig, nie eine Verknüpfung"),
 }
 
+# Schreiben und Überschreiben
+WRITES = {
+    "activity.Log._write": "hängt an das eigene Protokoll in debug/_laeufe an",
+    "auditpage.AuditPage.export": "Datei, die man im Speichern-Fenster von Windows selbst wählt",
+    "bench.Run.save": "eigene Zwischendatei, ersetzt erst danach das Ergebnis",
+    "benchcases.main": "nur von Hand in der Eingabeaufforderung, Prüfsummen in den mitgelieferten Fällen",
+    "benchreport.save": "Datei, die man im Speichern-Fenster selbst wählt, daneben dieselbe als .md",
+    "benchreport.take": "eigener Ordner, der Name ist eine Prüfsumme, nie ein Name aus der fremden Datei",
+    "casefiles.CaseFiles.sync": "Liste der Kopien im Fallordner",
+    "casefiles.CaseFiles._copy": "eigene Zwischendatei im Fallordner, die Vorlage wird nur gelesen",
+    "casefiles.CaseFiles.unpack": "*_gamestate.txt im Fallordner, mit Obergrenze (guard.LARGE)",
+    "caseflow.write": "eigene Zwischendatei. Hält ein anderes Programm den Fall offen, wird er direkt geschrieben",
+    "cases.clean_file": "nur Kopien im fertigen Paket, nie das Original",
+    "cases.write_fields": "eigene Zwischendatei neben dem Fall",
+    "crash._append": "hängt an ein eigenes Absturzprotokoll an",
+    "crash.Run.start": "die eigene Laufdatei",
+    "deps.write_csv": "Datei, die man im Speichern-Fenster selbst wählt oder im eigenen Debug-Ordner",
+    "errorlog.Stands.put": "eigener Stand der Log-Fehler je Version, Neues kommt zum Alten dazu",
+    "gamecrash.pack": "eigene Zwischendatei für das Zip mit dem Absturz",
+    "gui.save_config": "die eigenen Einstellungen",
+    "gui.App._save_report": "Datei, die man im Speichern-Fenster selbst wählt",
+    "gui.App.export_csv": "Datei, die man im Speichern-Fenster selbst wählt",
+    "gui.App.loc_to_report": "neue Datei mit Uhrzeit im eigenen Ordner für Anhänge",
+    "gui.App.copy_prompt": "neue Datei mit Uhrzeit im eigenen Ordner für Prompts",
+    "ingame.Seen.update": "eigener Merkzettel, welche Namen in Spielständen vorkamen",
+    "journal.Journal._save_rounds": "eigenes Protokoll des Falls in debug",
+    "journal.Journal.log": "eigenes Protokoll des Falls in debug, jede Datei mit neuer Nummer",
+    "journal.Journal.status": "hängt an das eigene Protokoll an",
+    "journal.Journal.error": "hängt an das eigene Fehlerprotokoll an",
+    "langgaps.write": "Datei, die man im Speichern-Fenster selbst wählt, oder ein Anhang im eigenen Ordner",
+    "pages.NewsPage._done": "Vergleich zweier Mod-Versionen im eigenen Debug-Ordner",
+    "pullcase.load": "Anhang im eigenen Ordner, eine andere Datei gleichen Namens bleibt",
+    "report.make_package": "immer ein neuer eigener Ordner",
+    "reposync.Store.save": "eigene Zwischendatei, ersetzt erst danach den Stand",
+    "rulelab.Store.save": "eigene Zwischendatei, ersetzt erst danach den Stand",
+    "scanner": "nur von Hand in der Eingabeaufforderung, der Name steht im Aufruf",
+    "similar.create": "neuer Fall mit eigener Kennung",
+    "suggest.write": "eigene Zwischendatei neben dem Vorschlag",
+    "sweep.State.save": "eigene Zwischendatei, ersetzt erst danach den Stand",
+    "sweep.create": "neuer Fall mit eigener Kennung",
+    "tables.Table.save_csv": "Datei, die man im Speichern-Fenster selbst wählt",
+    "testmod.TestMod.setup": "Beschreibung der eigenen Testmod",
+    "testmod.TestMod._save": "Liste der eigenen Testmod",
+    "testmod.TestMod.add_file": "Kopie in die eigene Testmod, Vorhandenes bleibt, der Pfad liegt sicher in der Mod",
+    "testmod.TestMod.set_loc": "Texte der eigenen Testmod",
+    "testmod.TestMod.remove_loc": "Texte der eigenen Testmod",
+    "textpage.TextPage._write_files": "neue Datei mit Uhrzeit im eigenen Ordner für Anhänge",
+    "vanilla.Stands.save": "eigene Zwischendatei im Ordner für gesicherte Stände",
+}
+
 PROGRAMS = {"subprocess": {"run", "Popen", "call", "check_call", "check_output", "getoutput", "getstatusoutput"}, "os": {"system", "popen", "startfile", "execv", "execve", "execl", "spawnv", "spawnl", "posix_spawn"}, "webbrowser": {"open", "open_new", "open_new_tab", "get"}}
 ONLINE = {"urlopen", "urlretrieve", "build_opener", "OpenerDirector", "HTTPConnection", "HTTPSConnection", "create_connection", "socket", "SMTP", "FTP", "HTTPRedirectHandler"}
 WINDOWS = {"ShellExecuteW": START, "ShellExecuteExW": START, "CreateProcessW": START, "WinExec": START, "SHFileOperationW": GONE, "DeleteFileW": GONE}
+
+
+def written(node, name: str) -> bool:
+    """Öffnet dieser Aufruf etwas zum Schreiben? Steht der Modus nicht als Text da, zählt es sicherheitshalber mit."""
+    at = 1 if name in ("open", "io.open", "os.fdopen", "zipfile.ZipFile", "tarfile.open") else 0
+    mode = next((k.value for k in node.keywords if k.arg == "mode"), node.args[at] if len(node.args) > at else None)
+    if isinstance(mode, ast.Constant):
+        return isinstance(mode.value, str) and re.fullmatch(r"[rwaxbtU+]+", mode.value) is not None and bool(set(mode.value) & set("wax+"))
+    return at == 1 and mode is not None
 
 
 def full(n) -> str:
@@ -129,6 +189,8 @@ def kinds(node) -> set[str]:
             out.add(CODE)
         if last in ("unlink", "rmdir", "rmtree", "removedirs", "rename", "renames", "recycle") or name in ("os.remove", "os.replace", "shutil.move") or last == "replace" and len(node.args) == 1 and not node.keywords and base != "dataclasses":
             out.add(GONE)
+        if last in ("write_text", "write_bytes", "copy", "copy2", "copyfile", "copytree", "copyfileobj", "touch") and (base == "shutil" or last in ("write_text", "write_bytes", "touch")) or last in ("open", "ZipFile", "fdopen") and written(node, name) or name == "os.open":
+            out.add(OVER)
     return out
 
 
@@ -151,15 +213,17 @@ class Watch(unittest.TestCase):
         real = {}
         for f in (*ROOT.glob("*.py"), *ROOT.glob("*.pyw")):
             real |= found(f.read_text(encoding="utf-8"), f.stem)
-        self.assertEqual({k: sorted(v) for k, v in real.items()}, {k: [kind] for k, (kind, _) in PLACES.items()},
-                         "Neue oder weggefallene Stelle: bitte prüfen und in PLACES nachtragen, siehe SICHERHEIT.md")
-        self.assertTrue(all(len(why) > 5 for _, why in PLACES.values()))
+        help_ = "Neue oder weggefallene Stelle: bitte prüfen und in %s nachtragen, siehe SICHERHEIT.md"
+        self.assertEqual({k: sorted(v - {OVER}) for k, v in real.items() if v - {OVER}}, {k: [kind] for k, (kind, _) in PLACES.items()}, help_ % "PLACES")
+        self.assertEqual(sorted(k for k, v in real.items() if OVER in v), sorted(WRITES), help_ % "WRITES")
+        self.assertTrue(all(len(why) > 5 for why in (*(why for _, why in PLACES.values()), *WRITES.values())))
 
     def test_it_really_sees_them(self):
         for line, want in (("subprocess.run(x)", START), ("go = os.startfile", START), ("urllib.request.urlopen(x)", NET), ("(http.client.HTTPSConnection if a else b)(c)", NET), ("p.unlink()", GONE), ("shutil.rmtree(x)", GONE),
-                           ("new.replace(old)", GONE), ("eval(x)", CODE), ("import pickle", CODE), ("from subprocess import run", CODE), ("f(x, shell=True)", CODE), ("dll.ShellExecuteW(1)", START), ("import subprocess as s", CODE)):
+                           ("new.replace(old)", GONE), ("eval(x)", CODE), ("import pickle", CODE), ("from subprocess import run", CODE), ("f(x, shell=True)", CODE), ("dll.ShellExecuteW(1)", START), ("import subprocess as s", CODE),
+                           ("p.write_text('x')", OVER), ("p.write_bytes(b'x')", OVER), ("open(p, 'w', encoding='utf-8')", OVER), ("p.open('ab')", OVER), ("open(p, mode='r+')", OVER), ("open(p, how)", OVER), ("shutil.copy2(a, b)", OVER), ("zipfile.ZipFile(p, 'w')", OVER)):
             self.assertEqual(found(f"def a():\n    {line}", "m"), {"m.a": {want}}, line)
-        for line in ("text.replace('a', 'b')", "items.remove(3)", "p.write_text('x')", "dataclasses.replace(p)", "self.eval('x')"):
+        for line in ("text.replace('a', 'b')", "items.remove(3)", "open(p)", "p.open('rb')", "z.open('gamestate')", "items.copy()", "zipfile.ZipFile(p)", "dataclasses.replace(p)", "self.eval('x')"):
             self.assertEqual(found(line, "m"), {}, line)
 
 

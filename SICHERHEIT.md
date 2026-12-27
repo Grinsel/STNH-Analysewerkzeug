@@ -15,7 +15,7 @@ Was das Werkzeug darf und was nicht, und wie das geprüft wird. Für jeden, der 
 
 ## Der Wächter
 
-`tests/test_guard.py` kennt jede Stelle, die ein Programm startet, ins Netz geht, etwas löscht oder verschiebt, mit einem Satz Begründung. Kommt eine neue dazu, wird der Test rot, bis sie dort steht. Vorher diese Fragen beantworten:
+`tests/test_guard.py` kennt jede Stelle, die ein Programm startet, ins Netz geht, etwas löscht, verschiebt oder in eine Datei schreibt, mit einem Satz Begründung. Kommt eine neue dazu, wird der Test rot, bis sie dort steht. Vorher diese Fragen beantworten:
 
 1. Kann ein Dateiname, ein Bericht oder ein Fall den Befehl oder die Adresse verändern?
 2. Kann der Pfad aus dem eigenen Ordner hinausführen, auch über eine Verknüpfung?

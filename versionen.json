@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.132.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Beim Melden ins Berichte-Repo: Auch eine eingerückte Zeile wie „  ### Cause“ oder „ Status: …“ bleibt gewöhnlicher Text und kann im Bericht nichts durcheinanderbringen",
+   "Der Wächter in den Tests kennt jetzt auch jede Stelle, die in eine Datei schreibt"
+  ],
+  "en": [
+   "When reporting to the reports repo: an indented line such as “  ### Cause” or “ Status: …” now stays plain text too and cannot upset the report",
+   "The guard in the tests now also knows every place that writes to a file"
+  ],
+  "fi": [
+   "Raportoitaessa raporttivarastoon myös sisennetty rivi, kuten ”  ### Cause” tai ” Status: …”, pysyy tavallisena tekstinä eikä sotke raporttia",
+   "Testien vartija tuntee nyt myös jokaisen kohdan, joka kirjoittaa tiedostoon"
+  ]
+ },
+ {
   "version": "1.132.0",
   "datum": "27.12.2026",
   "de": [
