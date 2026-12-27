@@ -1,7 +1,7 @@
 # Dreiundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit beim Claude von Grinsel
-Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1. Sicherheit (G126) ist 1.126.0. Abgleich (G124, Teil 1) ist 1.127.0. M.I.D.A.S. (G134) ist 1.128.0.
+Ergebnis: Tags (G122) sind 1.119.1. Nebenbefund (G131) ist 1.119.2. Antwort (G125) ist 1.119.3. Spalten (G127) sind 1.120.0. Filter (G123) ist 1.121.0. Excel (G132) ist 1.122.0. Excel Teil 2 (G133) ist 1.123.0. Verlauf finden (G128) ist 1.124.0. Bugreport (G130) ist 1.125.0. Namen (G129) sind 1.125.1. Sicherheit (G126) ist 1.126.0. Abgleich (G124, Teil 1) ist 1.127.0. M.I.D.A.S. (G134) ist 1.128.0. Regeln messen (G135) ist 1.129.0.
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -363,3 +363,14 @@ An einer echten Beta nachgerechnet (287b59, 305 Staatselemente, ohne KI): Von 37
 - **Mehrere Zeilen zu einem Sammelfall** gibt es schon seit einer früheren Runde: Zeilen markieren, „Als ein Sammelfall …“. Jeder Fund steht darin mit Datei und Zeile.
 - **Benchmarks:** Neue Spalte „Frage“ mit „wie heute“ oder „frühere“, beim Vergleich steht ein Hinweis dabei. Alte Läufe bleiben lesbar und gelten als „alte Bewertung“, bis du „Neu bewerten“ drückst.
 - **Bitte einmal** `python benchcases.py` laufen lassen, wenn 7e555e79 installiert ist. Bei einzelnen echten Fällen kann sich die Prüfsumme geändert haben. Hier ist eine andere Beta installiert.
+
+**G135 · Regeln an gelösten Fällen messen, 1.129.0**
+
+- **Nachgesehen:** Bisher stand im Fall nur die letzte Analyse. Ab jetzt hebt er die letzte eigene Analyse jeder KI auf. Für ältere Fälle liest das Werkzeug die Antwort der lokalen KI aus dem Debug-Ordner, soweit er noch da ist.
+- **Geklärt** ist eine Ursache durch Claude, durch eine Nachricht des Entwicklers („Fehler bestätigt“, „Lösung bestätigt“, „Ist eingebaut“) oder durch deinen Status ab „bestätigt“.
+- **Vorschlag** für dein Urteil: Kommen dieselben Schlüssel und Dateien vor? Mehr kann das Werkzeug ohne KI nicht sagen, darum entscheidest du.
+- **Der Vergleich** läuft über die Benchmarks, mit deinen Fällen und den fünf festen Analysen, auf Wunsch dreimal je Fall. Zwei Läufe entstehen, „heutige Regeln“ und „Entwurf“. Anhalten und Fortsetzen geht wie immer.
+- **Ehrlich gezählt:** Fälle, aus denen die Regel stammt, stehen getrennt. In der Bilanz zählen nur die übrigen.
+- Bewertet wird im Vergleich automatisch, wieder nach Schlüsseln und Dateien. Im Fenster „Benchmarks“ kannst du jedes Urteil von Hand ändern, dann ändert sich auch der Vergleich.
+- Eigene Fälle haben lange Nummern. Ein Bericht nimmt sie nicht mit, und für diese Läufe ist „Bericht speichern“ aus.
+- Mit einer echten KI ist das hier nicht gelaufen, weder der Entwurf noch der Vergleich.

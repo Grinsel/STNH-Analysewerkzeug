@@ -81,6 +81,7 @@ PLACES = {
     "gui.App.discard_case": (GONE, "Papierkorb, nach Rückfrage"),
     "journal.Journal.case_dir": (GONE, "gibt dem eigenen Debug-Ordner seinen Titel"),
     "reposync.Store.save": (GONE, "ersetzt den eigenen Stand, erst vollständig geschrieben"),
+    "rulelab.Store.save": (GONE, "ersetzt den eigenen Stand, erst vollständig geschrieben"),
     "suggest.write": (GONE, "ersetzt den Vorschlag, erst vollständig geschrieben"),
     "suggest.move": (GONE, "Vorschlag ins Archiv oder zurück"),
     "sweep.State.save": (GONE, "ersetzt den eigenen Stand, erst vollständig geschrieben"),

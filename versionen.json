@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.129.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Neu im Fenster „Benchmarks“: „📐 Regeln messen …“ zeigt, woran die lokale KI bei deinen gelösten Fällen scheitert, lässt Claude daraus allgemeine Regeln entwerfen und vergleicht, ob sie wirklich helfen."
+  ],
+  "en": [
+   "New in the “Benchmarks” window: “📐 Measure rules …” shows where the local AI fails in your solved cases, lets Claude draft general rules from them and compares whether they really help."
+  ],
+  "fi": [
+   "Uutta ikkunassa ”Vertailutestit”: ”📐 Mittaa sääntöjä …” näyttää, missä paikallinen tekoäly epäonnistuu ratkaistuissa tapauksissasi, antaa Clauden luonnostella yleisiä sääntöjä ja vertaa, auttavatko ne todella."
+  ]
+ },
+ {
   "version": "1.128.0",
   "datum": "27.12.2026",
   "de": [

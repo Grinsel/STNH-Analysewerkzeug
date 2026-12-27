@@ -8586,5 +8586,161 @@
  "Achtung: Nicht alle Läufe haben der KI dieselbe Frage gestellt, siehe Spalte „Frage“.": {
   "en": "Note: not all runs asked the AI the same question, see the “Question” column.",
   "fi": "Huomaa: kaikki ajot eivät esittäneet tekoälylle samaa kysymystä, katso sarake ”Kysymys”."
+ },
+ "📐 Regeln messen …": {
+  "en": "📐 Measure rules …",
+  "fi": "📐 Mittaa sääntöjä …"
+ },
+ "Woran scheitert die lokale KI bei deinen gelösten Fällen, und hilft eine neue Regel?": {
+  "en": "Where does the local AI fail in your solved cases, and does a new rule help?",
+  "fi": "Missä paikallinen tekoäly epäonnistuu ratkaistuissa tapauksissasi, ja auttaako uusi sääntö?"
+ },
+ "Regeln für die lokale KI messen": {
+  "en": "Measure rules for the local AI",
+  "fi": "Mittaa paikallisen tekoälyn sääntöjä"
+ },
+ "Woran die lokale KI scheitert": {
+  "en": "Where the local AI fails",
+  "fi": "Missä paikallinen tekoäly epäonnistuu"
+ },
+ "Entwurf und Vergleich": {
+  "en": "Draft and comparison",
+  "fi": "Luonnos ja vertailu"
+ },
+ "Fälle, zu denen es eine Antwort der lokalen KI und eine geklärte Ursache gibt. Der Vorschlag vergleicht nur, ob dieselben Schlüssel und Dateien vorkommen. Entscheiden musst du.": {
+  "en": "Cases with an answer from the local AI and a settled cause. The suggestion only compares whether the same keys and files appear. You decide.",
+  "fi": "Tapaukset, joissa on paikallisen tekoälyn vastaus ja selvitetty syy. Ehdotus vertaa vain, esiintyvätkö samat avaimet ja tiedostot. Sinä päätät."
+ },
+ "Die Antwort war:": {
+  "en": "The answer was:",
+  "fi": "Vastaus oli:"
+ },
+ "☁ Regelentwurf aus markierten Fehlgriffen": {
+  "en": "☁ Draft rules from selected misses",
+  "fi": "☁ Sääntöluonnos valituista virheistä"
+ },
+ "Geklärte Ursache": {
+  "en": "Settled cause",
+  "fi": "Selvitetty syy"
+ },
+ "Geklärt von": {
+  "en": "Settled by",
+  "fi": "Selvittänyt"
+ },
+ "Dein Urteil": {
+  "en": "Your verdict",
+  "fi": "Arviosi"
+ },
+ "du": {
+  "en": "you",
+  "fi": "sinä"
+ },
+ "Eine Regel je Zeile. Verglichen wird mit regeln.md, wie sie heute ist: dieselben Fälle, dasselbe Modell, einmal ohne und einmal mit dem Entwurf. regeln.md ändert sich dabei nicht.": {
+  "en": "One rule per line. It is compared with regeln.md as it is today: the same cases, the same model, once without and once with the draft. regeln.md does not change.",
+  "fi": "Yksi sääntö riviä kohti. Vertailukohta on regeln.md sellaisena kuin se on nyt: samat tapaukset, sama malli, kerran ilman luonnosta ja kerran sen kanssa. regeln.md ei muutu."
+ },
+ "▶ Vergleichen": {
+  "en": "▶ Compare",
+  "fi": "▶ Vertaa"
+ },
+ "jeden Fall dreimal": {
+  "en": "every case three times",
+  "fi": "jokainen tapaus kolmesti"
+ },
+ "📋 Regeln kopieren": {
+  "en": "📋 Copy rules",
+  "fi": "📋 Kopioi säännöt"
+ },
+ "Heute": {
+  "en": "Today",
+  "fi": "Nyt"
+ },
+ "Mit Entwurf": {
+  "en": "With draft",
+  "fi": "Luonnoksella"
+ },
+ "Regel stammt daraus?": {
+  "en": "Rule comes from it?",
+  "fi": "Onko sääntö tästä?"
+ },
+ "{} eigene Fälle und die Analysen der Benchmarks, mit {}. Das dauert, Anhalten geht im Fenster „Benchmarks“.": {
+  "en": "{} own cases and the benchmark analyses, with {}. This takes a while; you can stop it in the “Benchmarks” window.",
+  "fi": "{} omaa tapausta ja vertailutestien analyysit, mallilla {}. Tämä kestää; pysäytys onnistuu ikkunassa ”Vertailutestit”."
+ },
+ "Noch kein Fall hat beides, eine Antwort der lokalen KI und eine geklärte Ursache.": {
+  "en": "No case has both an answer from the local AI and a settled cause yet.",
+  "fi": "Missään tapauksessa ei vielä ole sekä paikallisen tekoälyn vastausta että selvitettyä syytä."
+ },
+ "Für einen Regelentwurf Zeilen markieren, die du mit „teilweise“ oder „falsch“ beurteilt hast.": {
+  "en": "To draft rules, select rows you judged “partly” or “wrong”.",
+  "fi": "Sääntöluonnosta varten valitse rivit, jotka arvioit ”osittain” tai ”väärin”."
+ },
+ "In den Auftrag kommen {} Fälle.": {
+  "en": "The request will contain {} cases.",
+  "fi": "Pyyntöön tulee {} tapausta."
+ },
+ "Claude schreibt den Entwurf …": {
+  "en": "Claude is writing the draft …",
+  "fi": "Claude kirjoittaa luonnosta …"
+ },
+ "Claude fiel keine allgemeine Regel ein. Der bisherige Entwurf bleibt.": {
+  "en": "Claude could not think of a general rule. The previous draft stays.",
+  "fi": "Claude ei keksinyt yleistä sääntöä. Aiempi luonnos säilyy."
+ },
+ "⚠ Das nennt etwas aus einem Fall: {}. Eine Regel soll auch bei anderen Fehlern helfen und darf nichts Privates verraten.": {
+  "en": "⚠ This names something from a case: {}. A rule should help with other bugs too and must not reveal anything private.",
+  "fi": "⚠ Tässä mainitaan jotain tapauksesta: {}. Säännön pitää auttaa muissakin virheissä eikä se saa paljastaa mitään yksityistä."
+ },
+ "Der Vergleich läuft im Fenster „Benchmarks“. Danach steht das Ergebnis hier.": {
+  "en": "The comparison runs in the “Benchmarks” window. The result will then appear here.",
+  "fi": "Vertailu on käynnissä ikkunassa ”Vertailutestit”. Tulos näkyy sitten täällä."
+ },
+ "Noch kein Vergleich.": {
+  "en": "No comparison yet.",
+  "fi": "Ei vielä vertailua."
+ },
+ "wechselnd": {
+  "en": "varies",
+  "fi": "vaihtelee"
+ },
+ "besser": {
+  "en": "better",
+  "fi": "parempi"
+ },
+ "schlechter": {
+  "en": "worse",
+  "fi": "huonompi"
+ },
+ "gleich": {
+  "en": "same",
+  "fi": "sama"
+ },
+ "Übrige Fälle, nur sie zählen: {} besser, {} schlechter, {} gleich.": {
+  "en": "Other cases, only these count: {} better, {} worse, {} same.",
+  "fi": "Muut tapaukset, vain ne ratkaisevat: {} parempaa, {} huonompaa, {} samaa."
+ },
+ "Fälle, aus denen die Regel stammt: {} besser, {} schlechter, {} gleich.": {
+  "en": "Cases the rule comes from: {} better, {} worse, {} same.",
+  "fi": "Tapaukset, joista sääntö on peräisin: {} parempaa, {} huonompaa, {} samaa."
+ },
+ "Eine kleine KI antwortet nicht immer gleich. Ein einzelner Fall mehr oder weniger sagt noch nichts.": {
+  "en": "A small AI does not always answer the same. One case more or less does not mean anything yet.",
+  "fi": "Pieni tekoäly ei aina vastaa samoin. Yksi tapaus enemmän tai vähemmän ei vielä kerro mitään."
+ },
+ "{}, {}. Noch nicht fertig.": {
+  "en": "{}, {}. Not finished yet.",
+  "fi": "{}, {}. Ei vielä valmis."
+ },
+ "heutige Regeln": {
+  "en": "today’s rules",
+  "fi": "nykyiset säännöt"
+ },
+ "Lokale KI": {
+  "en": "Local AI",
+  "fi": "Paikallinen tekoäly"
+ },
+ "nein": {
+  "en": "no",
+  "fi": "ei"
  }
 }

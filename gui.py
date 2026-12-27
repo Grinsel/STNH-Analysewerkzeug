@@ -76,6 +76,7 @@ import pages
 import places
 import precheck
 import reposync
+import rulelab
 import scanner
 import settings
 import spell
@@ -98,7 +99,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.128.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.129.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -527,6 +528,7 @@ class App(tk.Tk):
         self._run = None                                                     # Kennung der laufenden KI-Anfrage
         self._looked = ""                                                    # was die lokale KI selbst nachgesehen hat
         self._gaps_shown = (False, False)                                    # stehen „Kommentar übersetzen“ und „Sprachlücken“ gerade da?
+        self._answers: list[dict] = []                                       # letzte Antwort je KI, damit sie sich später vergleichen lassen (rulelab.py)
         self._report = ""                                                    # Bericht im Berichte-Repo, aus dem der Fall stammt (pullcase.py)
         self._dialog: list[dict] = []                                        # Rückfragen der Entwickler (devtalk.py)
         self._typos, self._typos_ok, self._found_typos = [], [], []          # „Meintest du …?“ und was der Tester so lassen will (typos.py)
@@ -1597,6 +1599,8 @@ class App(tk.Tk):
         """Ergebnis aus dem Hintergrund: Es kommt in den Fall, für den es gestartet wurde."""
         case, kind, data = payload
         with caseflow.at(self, case) as place:
+            if place.gone and kind == "ai_said":             # die Analyse läuft noch, ihr Ende sagt es
+                return
             if place.gone:
                 self._ai_of = ""
                 if kind == "translated":
@@ -3655,7 +3659,7 @@ class App(tk.Tk):
              "report_en": self.txt_bug_en.get("1.0", "end").strip(),
              "status": self.report_page.status if hasattr(self, "report_page") else "",
              "log_ids": self._log_ids, "retested": self._retested, "auto": self._auto, "suggestion": self._to_suggestion, "triage": self._triage,
-             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok), ("dialog", self._dialog), ("report", self._report)) if v},
+             **{k: v for k, v in (("merged", self._merged), ("merged_into", self._merged_into), ("stages", self._stages), ("typos", self._typos), ("typos_ok", self._typos_ok), ("dialog", self._dialog), ("answers", self._answers), ("report", self._report)) if v},
              "link": self.report_page._saved_link if hasattr(self, "report_page") else "",
              "bugreport": self.report_page.export() if hasattr(self, "report_page") else {}}
 
@@ -3748,6 +3752,7 @@ class App(tk.Tk):
         self._typos = [t for t in d.get("typos") or [] if isinstance(t, dict) and t.get("word") and isinstance(t.get("like"), list)]
         self._typos_ok = [str(w) for w in d.get("typos_ok") or []]
         self._dialog, self._report = devtalk.clean(d.get("dialog")), str(d.get("report") or "")
+        self._answers = [x for x in d.get("answers") or [] if isinstance(x, dict)]
         self.show_typos()
         self._merged, self._merged_into = d.get("merged") or [], d["merged_into"] if isinstance(d.get("merged_into"), dict) else {}
         self.bug_hits = [bugsearch.Hit(**h) for h in d.get("hits", [])]
@@ -3905,7 +3910,7 @@ class App(tk.Tk):
         self._bug_facts, self._claude_session, self._log_ids, self._retested, self._auto = [], "", {}, "", ""
         self._to_suggestion, self._triage = "", {}
         self._merged, self._merged_into, self._stages = [], {}, {}
-        self._typos, self._typos_ok, self._dialog, self._report = [], [], [], ""
+        self._typos, self._typos_ok, self._dialog, self._answers, self._report = [], [], [], [], ""
         self.show_typos()
         self._show_saves()
         self.deps_page.set_events([])
@@ -4056,8 +4061,10 @@ class App(tk.Tk):
                     ans = self._run_claude(pr, mod, game, resume)
                 finally:
                     self.files.tidy()
-            role = ("Großprüfung" if pr.startswith(sweep.MARK) else "Sprachlücken" if pr.startswith(langgaps.MARK) else "Zusammenführung" if pr.startswith(stages.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr or devtalk.WHO in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
+            role = ("Regelentwurf" if pr.startswith(rulelab.MARK) else "Großprüfung" if pr.startswith(sweep.MARK) else "Sprachlücken" if pr.startswith(langgaps.MARK) else "Zusammenführung" if pr.startswith(stages.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr or devtalk.WHO in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
+            if of_case and role in ("Analyse", "Überarbeitung"):
+                self.q.put(("for_case", (log_case, "ai_said", ("lokal" if eng == "ollama" else "Claude", model if eng == "ollama" else "", ans))))
             u = self._usage
             meta = {"Dauer": f"{time.time() - t0:.0f} s",
                     "Token": fmt_tokens(u["in"] - u0.get("in", 0), u["out"] - u0.get("out", 0),
@@ -4263,6 +4270,12 @@ class App(tk.Tk):
                     return                              # gerade ist ein anderer Fall offen, show_case zeigt es später
             self.ai_target.insert("end", chunk)
             self.ai_target.see("end")
+
+    def _on_ai_said(self, payload):
+        """Letzte eigene Analyse jeder KI aufheben, auch wenn später eine andere gilt."""
+        by, model, text = payload
+        if text.strip():
+            self._answers = [x for x in self._answers if x.get("by") != by] + [{"by": by, "model": model, "date": time.strftime("%Y-%m-%d %H:%M"), "text": text}]
 
     def _on_ai_done(self, payload):
         engine, final = payload
