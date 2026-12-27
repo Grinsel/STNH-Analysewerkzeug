@@ -14,7 +14,7 @@ Die Überschriften sind immer dieselben (`trouble.HEADS`), leere Teile fehlen:
 | Kind of problem | crash, error, wrong, hang, unclear oder wish |
 | What I wanted to do, What happened, What I expected | vom Tester geschrieben |
 | Fingerprint | Fehlerart, Datei, Funktion und eine Prüfsumme daraus. Gleiche Fehler haben dieselbe, auch über Versionen hinweg |
-| Error report | vermutliche Ursache, harte Abstürze, Hänger, Programmfehler mit Datei und Zeile, neueste unten |
+| Error report | vermutliche Ursache, harte Abstürze, Hänger, Programmfehler mit Datei und Zeile, neueste unten. Bei einem Hänger steht unter „Zustand“, was Windows über das Fenster wusste. Steht das Fenster nur in `mainloop`, lief kein eigener Code |
 | Setup check | Ordner, Git, KI, Wörterbücher, Platz und Fälle |
 | Settings | nur Einstellungen, die das Verhalten ändern |
 | AI | welche KI auf welchem Weg, mit Modell |

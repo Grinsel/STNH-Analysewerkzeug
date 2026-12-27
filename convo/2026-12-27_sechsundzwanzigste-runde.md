@@ -1,7 +1,7 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
 Status: in Arbeit (Claude von Grinsel)
-Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173) 1.157.1 (G177)
+Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173) 1.157.1 (G177) 1.158.0 (G171)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -203,3 +203,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 
 - Oben stehen drei nummerierte Schritte und der Satz: „Hier kann nichts kaputtgehen: Deine Fälle und regeln.md bleiben, wie sie sind.“ Vorher geprüft, ein Test vergleicht alle Dateien der Fälle vor und nach Urteil und Entwurf.
 - **„falsch“** schlägt das Werkzeug nur noch vor, wenn die Antwort gar keine Ursache nennt. Bei wenig gleichen Namen steht „unklar, bitte lesen“.
+
+### G171 Hänger genauer festhalten (1.158.0)
+
+- **Bei jedem Hänger steht jetzt dabei:** Menü offen, Fenster festgehalten, im Vordergrund, minimiert, Sekunden seit der letzten Eingabe am PC, dazu die letzten fünf Bedienungen ohne Titel. Ob ein fremdes Fenster vorn ist, steht nur als „nein“ da, nie welches.
+- **Mehrere Blicke:** nach 15 und 60 Sekunden, dann alle 5 Minuten, höchstens sechsmal. Beginn und Ende stehen auch im laufenden Protokoll.
+- **Menü offen oder Fenster festgehalten:** steht als „Kein Fehler“ im Protokoll, nicht in `haenger.log`, und es kommt keine Meldung. Löst es sich danach nicht auf, zählt es doch als Hänger.
+- @@MENU@@
+- Zu deinen 266 Sekunden vom 27.12. lässt sich im Nachhinein nichts mehr sagen. Beim nächsten Mal steht es da.

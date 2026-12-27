@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.158.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Hängt das Fenster, hält das Werkzeug mehr fest: Zustand bei Windows, letzte Bedienung, mehrere Blicke. Ein offenes Menü zählt nicht mehr als Fehler"
+  ],
+  "en": [
+   "If the window hangs, the tool records more: the state in Windows, your last actions, several looks. An open menu no longer counts as an error"
+  ],
+  "fi": [
+   "Jos ikkuna jumittuu, työkalu tallentaa enemmän: tilan Windowsissa, viimeisimmät toimet ja useita havaintoja. Avoin valikko ei enää ole virhe"
+  ]
+ },
+ {
   "version": "1.157.1",
   "datum": "27.12.2026",
   "de": [
