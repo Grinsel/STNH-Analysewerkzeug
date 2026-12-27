@@ -245,6 +245,19 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G164 | MIDAS: Stufenaufstieg der Anführer | 1.152.0 |
 | G169 | „Problem mit A.R.G.U.S. melden“ | 1.153.0 |
 | G165 | Sicherheit geprüft, Blick auf Runde 25 | 1.153.1 |
+| G181 | „Problem melden“: Titel, direkt abschicken, Knopf unten rechts | 1.154.0 |
+| G178 | Melden ins Berichte-Repo: Grafikkarte, Arbeitsspeicher, Liste der fehlenden Dateien | 1.155.0 |
+| G172 | Nachricht eines Entwicklers löschen | 1.155.1 |
+| G176 | Benchmarks: Tabelle der Läufe bleibt sichtbar, Hinweis auf alte Bewertungen | 1.155.2 |
+| G175 | Protokoll und Rückmeldung bei „Abgleichen“ und „Fall holen“ | 1.155.3 |
+| G174 | Vorschläge beim Reichsnamen | 1.156.0 |
+| G173 | Einstellung bei Farbschwäche | 1.157.0 |
+| G177 | „Regeln messen“ mit Anleitung | 1.157.1 |
+| G171 | Hänger genauer festhalten | 1.158.0 |
+| G170 | MIDAS: Sammelfälle selbst vorschlagen | 1.159.0 |
+| G179 | MIDAS: weniger falsche Alarme, mehr sichere Funde | 1.160.0 |
+| G180 | „Problem melden“: weitere Schlüssel erkennen | 1.160.1 |
+| G182 | Sicherheit geprüft, Blick auf Runde 26 | 1.160.2 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

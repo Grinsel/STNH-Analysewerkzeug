@@ -262,9 +262,9 @@ class Ghost:
 class Cards(flow.Scroll):
     """Nachrichten untereinander, die gewählte ist hervorgehoben. Mit Maus und Pfeiltasten."""
 
-    def __init__(self, parent, app, choose):
+    def __init__(self, parent, app, choose, drop):
         super().__init__(parent, app.scale)
-        self.app, self.choose, self.cards = app, choose, []
+        self.app, self.choose, self.drop, self.cards = app, choose, drop, []
 
     def fill(self, items: list[dict], at: int):
         p = self.app.pal
@@ -286,9 +286,10 @@ class Cards(flow.Scroll):
             words = " ".join(x["q"].split())
             tk.Label(card, text=words[:60] + (" …" if len(words) > 60 else ""), bg=bg, fg=fg, font=("Segoe UI", 9), anchor="w", justify="left").pack(fill="x")
             for w in (card, top, *top.winfo_children(), *card.winfo_children()):
-                w.bind("<Button-1>", lambda e, i=i: self.choose(i))
+                w.bind("<Button-1>", lambda e, i=i: (self.choose(i), self.focus_on(i)))
             for key, to in (("<Return>", i), ("<space>", i), ("<Up>", max(0, i - 1)), ("<Down>", min(len(items) - 1, i + 1))):
                 card.bind(key, lambda e, to=to: (self.choose(to), self.focus_on(to), "break")[-1])
+            card.bind("<Delete>", lambda e, i=i: (self.choose(i), self.drop(), "break")[-1])
             self.cards.append(card)
 
     def focus_on(self, i: int):
@@ -341,6 +342,8 @@ class Window(tk.Toplevel):
         told.pack(side="bottom", fill="x", pady=(6, 0))
         self.made = None                                     # zuletzt angelegter Nebenbefund
         self.btn_open = ttk.Button(told, text="↗ Fall öffnen", style="Small.TButton", command=self.open_made)
+        self.gone = None                                     # (Platz, Nachricht), solange das Fenster offen ist
+        self.btn_back = ttk.Button(told, text="↶ Rückgängig", style="Small.TButton", command=self.bring_back)
         self.lbl = app._wrapped(ttk.Label(told, style="Muted.TLabel"))
         self.lbl.pack(side="left", fill="x", expand=True)
 
@@ -350,7 +353,7 @@ class Window(tk.Toplevel):
         ttk.Label(self.left, text="Nachrichten", style="Head.TLabel").pack(anchor="w", pady=(0, 2))
         self.btn_new = ttk.Button(self.left, text="＋ Neue Nachricht", command=self.new)
         self.btn_new.pack(side="bottom", fill="x", pady=(6, 0))
-        self.cards = Cards(self.left, app, self.choose)
+        self.cards = Cards(self.left, app, self.choose, self.drop)
         self.cards.pack(fill="both", expand=True)
         self.right = r = ttk.Frame(self.mid)
         self.boxes = {}
@@ -362,6 +365,9 @@ class Window(tk.Toplevel):
             if key == "explain":
                 self.btn_side = tip(ttk.Button(top, text="＋ Nebenbefund als neuer Fall", style="Small.TButton", command=self.side_finding), "Macht aus dem markierten Text der Erklärung einen eigenen Entwurf, ohne KI")
                 self.btn_side.pack(side="right")
+            if key == "q":
+                self.btn_drop = tip(ttk.Button(top, text="🗑 Löschen", style="Small.TButton", command=self.drop), "Diese eine Nachricht mit Erklärung und Antwort löschen. Der Status des Falls bleibt.")
+                self.btn_drop.pack(side="right")
             t = self.boxes[key] = app._textbox(r, height=high, mono=False)
             t.master.pack(fill="both", expand=True)
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
@@ -473,6 +479,34 @@ class Window(tk.Toplevel):
         self._put({})
         self.fill()
         self.boxes["q"].focus_set()
+
+    def drop(self):
+        """Genau die gewählte Nachricht. Alles andere am Fall bleibt, auch der Status."""
+        if not self.keep():
+            return
+        x = self.items[self.at]
+        words = " ".join(x["q"].split())
+        if not messagebox.askyesno("Nachricht löschen", f"Diese Nachricht löschen, mit Erklärung und Antwort?\n\n{x['who'] or tr('Entwickler')}, {x['date']}:\n{words[:160]}{' …' if len(words) > 160 else ''}\n\nDer Status des Falls ändert sich dadurch nicht.",
+                                   icon="warning", default="no", parent=self):
+            return
+        self.gone = self.at, self.items.pop(self.at)
+        self.at = min(self.at, len(self.items) - 1)
+        self._put(self.items[self.at] if self.items else {})
+        self.save()
+        self.btn_back.pack(side="right", padx=(8, 0), before=self.lbl)
+        self.lbl.configure(text="Nachricht gelöscht. „Rückgängig“ geht, solange dieses Fenster offen ist.")
+
+    def bring_back(self):
+        if not self.gone:
+            return
+        self.keep()
+        at, x = self.gone
+        self.gone, self.at = None, min(at, len(self.items))
+        self.items.insert(self.at, x)
+        self._put(x)
+        self.save()
+        self.btn_back.pack_forget()
+        self.lbl.configure(text="Die Nachricht ist wieder da.")
 
     def choose(self, to: int):
         if to != self.at and 0 <= to < len(self.items):
@@ -642,6 +676,7 @@ class Window(tk.Toplevel):
         x = self.items[self.at] if 0 <= self.at < len(self.items) else {}
         self.btn_new.configure(state="disabled" if self.at < 0 and not now["q"] else "normal")      # das leere Formular ist schon offen
         self.btn_done.configure(text="Wieder öffnen" if x.get("done") else "✓ Beantwortet", state="normal" if now["q"] else "disabled")
+        self.btn_drop.configure(state="normal" if self.at >= 0 else "disabled")
         self.ghosts["explain"].lbl.configure(text="Leer. „☁ Mit Claude prüfen“ schreibt hier eine Erklärung." if art == QUESTION else "Leer. „☁ Mit Claude prüfen“ geht auch hier, ist aber nicht nötig.")
         self.ghosts["answer"].lbl.configure(text="Leer." if art == QUESTION else "Leer. Diese Nachricht braucht keine Antwort.")
         for g in self.ghosts.values():
@@ -699,20 +734,21 @@ class Window(tk.Toplevel):
         if app.case_id(create=False) != self.case:
             self.lbl.configure(text="Dafür muss der Fall offen sein. Bitte in „Meldungen“ öffnen.")
             return
-        at, x = self.at, self.items[self.at]
+        x = self.items[self.at]
         q, kind = x["q"], "" if x["art"] == QUESTION else f"\n\nDer Tester ordnet die Nachricht so ein: {ARTS[x['art']][0]}. Vielleicht braucht sie keine Antwort, dann schreibe nur einen kurzen Dank."
 
         def after(final: str) -> str:
             """Läuft im richtigen Fall. Ergebnis: was als neue Analyse gelten könnte."""
             explain, answer, analysis = parts(final)
             now = clean(app._dialog)
-            if at < len(now) and now[at]["q"] == q:
+            at = next((i for i, m in enumerate(now) if m["q"] == q), len(now))      # davor kann inzwischen eine gelöscht sein
+            if at < len(now):
                 typed = self.typed()["answer"] if self.winfo_exists() and self.at == at else now[at]["answer"]
                 now[at] = take_in(now[at], explain, answer, typed)
                 app._dialog = now
             app.after_idle(lambda: self.winfo_exists() and self.reload())
             return analysis
-        if app.follow_up(q, WHO, RULES + kind, after, before(self.items, at)):
+        if app.follow_up(q, WHO, RULES + kind, after, before(self.items, self.at)):
             self.lbl.configure(text="Claude prüft …")
 
     # ---------- Nebenbefund ----------

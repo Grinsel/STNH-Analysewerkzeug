@@ -6927,10 +6927,6 @@
   "en": "The AI's answer next to the solution",
   "fi": "Tekoälyn vastaus ja ratkaisu rinnakkain"
  },
- "Urteil über die Analyse": {
-  "en": "Verdict on the analysis",
-  "fi": "Arvio analyysista"
- },
  "Dazu hat die KI nichts geschrieben.": {
   "en": "The AI wrote nothing about this.",
   "fi": "Tekoäly ei kirjoittanut tästä mitään."
@@ -7887,14 +7883,6 @@
   "en": "Case from the reports repo created and opened.",
   "fi": "Raporttivaraston tapaus luotu ja avattu."
  },
- "Fall ergänzt, neue Angaben: {}. Nicht geladen: {}": {
-  "en": "Case completed, new details: {}. Not loaded: {}",
-  "fi": "Tapaus täydennetty, uusia tietoja: {}. Ei ladattu: {}"
- },
- "Fall aus dem Berichte-Repo angelegt und geöffnet. Nicht geladen: {}": {
-  "en": "Case from the reports repo created and opened. Not loaded: {}",
-  "fi": "Raporttivaraston tapaus luotu ja avattu. Ei ladattu: {}"
- },
  "Verlauf mit dem Entwickler": {
   "en": "History with the developer",
   "fi": "Keskustelu kehittäjän kanssa"
@@ -8527,10 +8515,6 @@
   "en": "Draft and comparison",
   "fi": "Luonnos ja vertailu"
  },
- "Fälle, zu denen es eine Antwort der lokalen KI und eine geklärte Ursache gibt. Der Vorschlag vergleicht nur, ob dieselben Schlüssel und Dateien vorkommen. Entscheiden musst du.": {
-  "en": "Cases with an answer from the local AI and a settled cause. The suggestion only compares whether the same keys and files appear. You decide.",
-  "fi": "Tapaukset, joissa on paikallisen tekoälyn vastaus ja selvitetty syy. Ehdotus vertaa vain, esiintyvätkö samat avaimet ja tiedostot. Sinä päätät."
- },
  "Die Antwort war:": {
   "en": "The answer was:",
   "fi": "Vastaus oli:"
@@ -8811,10 +8795,6 @@
   "en": "⚠ This may already be there: no. {}, {} ({})",
   "fi": "⚠ Tämä saattaa jo olla siellä: nro {}, {} ({})"
  },
- "{} Anhänge gehen nicht von selbst mit. Danach öffnen sich der Bericht und der Ordner mit den Dateien.": {
-  "en": "{} attachments do not go along by themselves. Afterwards the report and the folder with the files open.",
-  "fi": "{} liitettä ei lähde mukaan itsestään. Sen jälkeen raportti ja tiedostokansio avautuvat."
- },
  "Angemeldet als {}.": {
   "en": "Signed in as {}.",
   "fi": "Kirjautuneena: {}."
@@ -8858,14 +8838,6 @@
  "Melde …": {
   "en": "Reporting …",
   "fi": "Ilmoitetaan …"
- },
- "Gemeldet als Nr. {}. Der Link steht im Fall.": {
-  "en": "Reported as no. {}. The link is in the case.",
-  "fi": "Ilmoitettu numerolla {}. Linkki on tapauksessa."
- },
- "Gemeldet als Nr. {}. Der Link steht im Fall. Zieh die Dateien aus dem Ordner im Browser in einen Kommentar. Spielstände und Logs vorher über {} schicken, das nimmt Spielernamen heraus.": {
-  "en": "Reported as no. {}. The link is in the case. Drag the files from the folder into a comment in the browser. Send saves and logs through {} first, it takes out player names.",
-  "fi": "Ilmoitettu numerolla {}. Linkki on tapauksessa. Vedä tiedostot kansiosta kommenttiin selaimessa. Käytä tallennukset ja lokit ensin sivun {} kautta, se poistaa pelaajien nimet."
  },
  "Bitte zuerst einen Fall öffnen oder beschreiben.": {
   "en": "Please open or describe a case first.",
@@ -10967,10 +10939,6 @@
   "en": "Wish",
   "fi": "Toive"
  },
- "Den offenen Fall mitgeben": {
-  "en": "Include the open case",
-  "fi": "Liitä avoin tapaus"
- },
  "Die letzte Anfrage an eine KI mit der Antwort": {
   "en": "The last request to an AI with the answer",
   "fi": "Viimeisin tekoälypyyntö vastauksineen"
@@ -10982,10 +10950,6 @@
  "Bei einem falschen Ergebnis der KI bitte die Anfrage mitgeben: Ohne sie lässt sich der Fehler kaum nachvollziehen. Sie enthält deinen Fall und Ausschnitte der Mod.": {
   "en": "If an AI gave a wrong result, please include the request: without it the error can hardly be traced. It contains your case and excerpts of the mod.",
   "fi": "Jos tekoäly antoi väärän tuloksen, liitä pyyntö mukaan: ilman sitä virhettä on vaikea jäljittää. Se sisältää tapauksesi ja otteita modista."
- },
- "↗ Auf GitHub melden …": {
-  "en": "↗ Report on GitHub …",
-  "fi": "↗ Ilmoita GitHubissa …"
  },
  "Das geht hinaus": {
   "en": "This goes out",
@@ -11051,10 +11015,6 @@
   "en": "Report on GitHub",
   "fi": "Ilmoita GitHubissa"
  },
- "Der Bericht ist dort öffentlich, jeder kann ihn lesen. Du brauchst ein Konto bei GitHub.\n\nDer Text wird kopiert, dann öffnet sich das Formular im Browser. Dort alles markieren (Strg + A), einfügen (Strg + V) und selbst abschicken.\n\nWeiter?": {
-  "en": "The report is public there, anyone can read it. You need a GitHub account.\n\nThe text is copied, then the form opens in the browser. Select everything there (Ctrl + A), paste (Ctrl + V) and submit it yourself.\n\nContinue?",
-  "fi": "Raportti on siellä julkinen, kuka tahansa voi lukea sen. Tarvitset GitHub-tilin.\n\nTeksti kopioidaan, sitten lomake avautuu selaimessa. Valitse siellä kaikki (Ctrl + A), liitä (Ctrl + V) ja lähetä itse.\n\nJatketaanko?"
- },
  "Für Fehler im Werkzeug selbst, nicht in der Mod": {
   "en": "For errors in the tool itself, not in the mod",
   "fi": "Työkalun omille virheille, ei modin"
@@ -11082,5 +11042,285 @@
  "Der Ordner der Testmod zeigt auf die Mod selbst:\n{}\n\nJede Korrektur würde dort in die Mod schreiben. Bitte die Verknüpfung entfernen.": {
   "en": "The folder of the test mod points to the mod itself:\n{}\n\nEvery correction would write into the mod there. Please remove the link.",
   "fi": "Testimodin kansio osoittaa itse modiin:\n{}\n\nJokainen korjaus kirjoittaisi siellä modiin. Poista linkki."
+ },
+ "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.": {
+  "en": "Something is wrong with the tool itself? Nothing is sent on its own.",
+  "fi": "Onko itse työkalussa jotain vialla? Mitään ei lähetetä itsestään."
+ },
+ "🛠 Problem melden": {
+  "en": "🛠 Report a problem",
+  "fi": "🛠 Ilmoita ongelmasta"
+ },
+ "Diese Adresse gehört zu keinem der beiden Repos.": {
+  "en": "This address belongs to neither of the two repos.",
+  "fi": "Tämä osoite ei kuulu kumpaankaan repoon."
+ },
+ "GitHub nimmt den Bericht so nicht an. Vielleicht hat Spock die GitHub-App für dieses Repo noch nicht freigegeben. Über den Browser geht es trotzdem.": {
+  "en": "GitHub does not accept the report this way. Perhaps Spock has not yet enabled the GitHub app for this repo. It still works through the browser.",
+  "fi": "GitHub ei hyväksy raporttia näin. Ehkä Spock ei ole vielä sallinut GitHub-sovellusta tälle repolle. Selaimen kautta se onnistuu silti."
+ },
+ "Hier alles markieren (Strg + A) und Strg + V drücken, der Bericht ist schon kopiert.": {
+  "en": "Select everything here (Ctrl + A) and press Ctrl + V, the report is already copied.",
+  "fi": "Valitse tästä kaikki (Ctrl + A) ja paina Ctrl + V, raportti on jo kopioitu."
+ },
+ "Den offenen Fall mitgeben (nur, wenn das Problem mit diesem Fall zu tun hat)": {
+  "en": "Include the open case (only if the problem has to do with this case)",
+  "fi": "Liitä avoin tapaus (vain, jos ongelma liittyy tähän tapaukseen)"
+ },
+ "Problem mit dem Werkzeug gemeldet: Nr. {}": {
+  "en": "Problem with the tool reported: no. {}",
+  "fi": "Työkalun ongelmasta ilmoitettu: nro {}"
+ },
+ "🌐 Auf GitHub melden …": {
+  "en": "🌐 Report on GitHub …",
+  "fi": "🌐 Ilmoita GitHubissa …"
+ },
+ "Der Bericht ist dort öffentlich, jeder kann ihn lesen. Du brauchst ein Konto bei GitHub.\n\nDer Bericht wird kopiert, dann öffnet sich GitHub im Browser. Der Titel steht dort schon. In das große Textfeld klicken, alles markieren (Strg + A), einfügen (Strg + V) und selbst abschicken.\n\nWeiter?": {
+  "en": "The report is public there, anyone can read it. You need a GitHub account.\n\nThe report is copied, then GitHub opens in the browser. The title is already there. Click into the large text box, select everything (Ctrl + A), paste (Ctrl + V) and submit it yourself.\n\nContinue?",
+  "fi": "Raportti on siellä julkinen, kuka tahansa voi lukea sen. Tarvitset GitHub-tilin.\n\nRaportti kopioidaan, sitten GitHub avautuu selaimessa. Otsikko on siellä jo. Napsauta suurta tekstikenttää, valitse kaikki (Ctrl + A), liitä (Ctrl + V) ja lähetä itse.\n\nJatketaanko?"
+ },
+ "Kopiert. Im Browser jetzt in das große Textfeld klicken, Strg + A, dann Strg + V.": {
+  "en": "Copied. In the browser, now click into the large text box, Ctrl + A, then Ctrl + V.",
+  "fi": "Kopioitu. Napsauta nyt selaimessa suurta tekstikenttää, Ctrl + A, sitten Ctrl + V."
+ },
+ "Dieses Problem ist schon gemeldet, oder es ist unklar, ob es angekommen ist.\n\nWirklich noch einen Bericht anlegen?": {
+  "en": "This problem has already been reported, or it is unclear whether it arrived.\n\nReally create another report?",
+  "fi": "Tästä ongelmasta on jo ilmoitettu, tai on epäselvää, saapuiko se perille.\n\nLuodaanko varmasti toinen raportti?"
+ },
+ "Öffentlich, für jeden im Internet und unter deinem Namen „{}“:\n\n{}\n\nDazu der Text aus der Vorschau. Jetzt melden?": {
+  "en": "Public, for everyone on the internet and under your name “{}”:\n\n{}\n\nPlus the text from the preview. Report now?",
+  "fi": "Julkinen, kaikille internetissä ja nimelläsi ”{}”:\n\n{}\n\nLisäksi esikatselun teksti. Ilmoitetaanko nyt?"
+ },
+ "Gemeldet als Nr. {}. Die Bilder bitte selbst im Browser in einen Kommentar ziehen.": {
+  "en": "Reported as no. {}. Please drag the pictures into a comment in the browser yourself.",
+  "fi": "Ilmoitettu numerolla {}. Vedä kuvat itse kommenttiin selaimessa."
+ },
+ "Gemeldet als Nr. {}.": {
+  "en": "Reported as no. {}.",
+  "fi": "Ilmoitettu numerolla {}."
+ },
+ "Mit einer Anmeldung bei GitHub geht es ohne Browser.": {
+  "en": "If you sign in to GitHub, it works without the browser.",
+  "fi": "Kun kirjaudut GitHubiin, se onnistuu ilman selainta."
+ },
+ "{} Anhänge gehen nicht von selbst mit. Danach steht hier, welche Dateien du noch anhängen musst.": {
+  "en": "{} attachments are not sent along on their own. Afterwards you will see here which files you still have to attach.",
+  "fi": "{} liitettä ei lähde mukaan itsestään. Sen jälkeen näet tästä, mitkä tiedostot sinun on vielä liitettävä."
+ },
+ "Gemeldet als Nr. {}. Der Link steht im Fall.": {
+  "en": "Reported as no. {}. The link is in the case.",
+  "fi": "Ilmoitettu numerolla {}. Linkki on tapauksessa."
+ },
+ "Diese Dateien musst du noch anhängen:": {
+  "en": "You still have to attach these files:",
+  "fi": "Sinun on vielä liitettävä nämä tiedostot:"
+ },
+ "Zieh die Dateien aus dem Ordner im Browser in einen Kommentar unter dem Bericht.": {
+  "en": "Drag the files from the folder into a comment below the report in the browser.",
+  "fi": "Vedä tiedostot kansiosta selaimessa kommenttiin raportin alle."
+ },
+ "Spielstände und Logs bitte zuerst über die Seite schicken, sie nimmt Spielernamen heraus.": {
+  "en": "Please run save games and logs through the page first, it removes player names.",
+  "fi": "Käytä tallennukset ja lokit ensin sivun kautta, se poistaa pelaajien nimet."
+ },
+ "zuerst über die Seite": {
+  "en": "through the page first",
+  "fi": "ensin sivun kautta"
+ },
+ "↗ Bericht öffnen": {
+  "en": "↗ Open report",
+  "fi": "↗ Avaa raportti"
+ },
+ "↗ Spielernamen herausnehmen": {
+  "en": "↗ Remove player names",
+  "fi": "↗ Poista pelaajien nimet"
+ },
+ "🗑 Löschen": {
+  "en": "🗑 Delete",
+  "fi": "🗑 Poista"
+ },
+ "↶ Rückgängig": {
+  "en": "↶ Undo",
+  "fi": "↶ Kumoa"
+ },
+ "Nachricht löschen": {
+  "en": "Delete message",
+  "fi": "Poista viesti"
+ },
+ "Diese eine Nachricht mit Erklärung und Antwort löschen. Der Status des Falls bleibt.": {
+  "en": "Delete this one message with its explanation and answer. The status of the case stays.",
+  "fi": "Poista tämä yksi viesti selityksineen ja vastauksineen. Tapauksen tila säilyy."
+ },
+ "Diese Nachricht löschen, mit Erklärung und Antwort?\n\n{}, {}:\n{}{}\n\nDer Status des Falls ändert sich dadurch nicht.": {
+  "en": "Delete this message, with its explanation and answer?\n\n{}, {}:\n{}{}\n\nThis does not change the status of the case.",
+  "fi": "Poistetaanko tämä viesti selityksineen ja vastauksineen?\n\n{}, {}:\n{}{}\n\nTapauksen tila ei muutu tästä."
+ },
+ "Nachricht gelöscht. „Rückgängig“ geht, solange dieses Fenster offen ist.": {
+  "en": "Message deleted. “Undo” works as long as this window is open.",
+  "fi": "Viesti poistettu. ”Kumoa” toimii niin kauan kuin tämä ikkuna on auki."
+ },
+ "Die Nachricht ist wieder da.": {
+  "en": "The message is back.",
+  "fi": "Viesti on palautettu."
+ },
+ "Trifft die Analyse die Lösung? Dein Urteil zählt statt dem automatischen": {
+  "en": "Does the analysis hit the solution? Your verdict counts instead of the automatic one",
+  "fi": "Osuuko analyysi ratkaisuun? Arviosi ratkaisee automaattisen sijaan"
+ },
+ "Ein Lauf hat eine alte Bewertung.": {
+  "en": "One run has an old rating.",
+  "fi": "Yhdellä ajolla on vanha arvio."
+ },
+ "{} Läufe haben eine alte Bewertung.": {
+  "en": "{} runs have an old rating.",
+  "fi": "{} ajolla on vanha arvio."
+ },
+ "Alles war schon da, nichts geändert.": {
+  "en": "Everything was already there, nothing changed.",
+  "fi": "Kaikki oli jo siellä, mitään ei muutettu."
+ },
+ "aus deinen Fällen": {
+  "en": "from your cases",
+  "fi": "tapauksistasi"
+ },
+ "aus deinen Spielständen": {
+  "en": "from your save games",
+  "fi": "tallennuksistasi"
+ },
+ "aus der Mod": {
+  "en": "from the mod",
+  "fi": "modista"
+ },
+ "Bei Farbschwäche: Blau und Orange statt Grün und Rot": {
+  "en": "For colour blindness: blue and orange instead of green and red",
+  "fi": "Värisokeille: sininen ja oranssi vihreän ja punaisen sijaan"
+ },
+ "„Hoher Kontrast“ ist Weiß auf Schwarz, für schwache Augen oder grelles Licht.": {
+  "en": "“High contrast” is white on black, for weak eyes or bright light.",
+  "fi": "”Suuri kontrasti” on valkoista mustalla, heikoille silmille tai kirkkaaseen valoon."
+ },
+ "1. Einen Fall anklicken und unten beide Texte lesen: Hat die lokale KI dasselbe gemeint?\n2. „richtig“, „teilweise“ oder „falsch“ wählen. Der Vorschlag vergleicht nur Schlüssel und Dateien und kann danebenliegen.\n3. Einige Fehlgriffe markieren und „Regelentwurf“ wählen. Der Reiter „Entwurf und Vergleich“ zeigt dann, ob die Regel hilft.": {
+  "en": "1. Click a case and read both texts below: did the local AI mean the same?\n2. Choose “correct”, “partly” or “wrong”. The proposal only compares keys and files and can be off.\n3. Select some misses and choose “Draft rule”. The tab “Draft and comparison” then shows whether the rule helps.",
+  "fi": "1. Napsauta tapausta ja lue alla molemmat tekstit: tarkoittiko paikallinen tekoäly samaa?\n2. Valitse ”oikein”, ”osittain” tai ”väärin”. Ehdotus vertaa vain avaimia ja tiedostoja ja voi olla pielessä.\n3. Merkitse muutama huti ja valitse ”Sääntöluonnos”. Välilehti ”Luonnos ja vertailu” näyttää sitten, auttaako sääntö."
+ },
+ "Hier kann nichts kaputtgehen: Deine Fälle und regeln.md bleiben, wie sie sind.": {
+  "en": "Nothing can break here: your cases and regeln.md stay as they are.",
+  "fi": "Täällä mikään ei voi mennä rikki: tapauksesi ja regeln.md pysyvät ennallaan."
+ },
+ "unklar, bitte lesen": {
+  "en": "unclear, please read",
+  "fi": "epäselvä, lue itse"
+ },
+ "💡 Sammelfälle vorschlagen …": {
+  "en": "💡 Suggest collective cases …",
+  "fi": "💡 Ehdota kokoomatapauksia …"
+ },
+ "Sammelfälle vorschlagen": {
+  "en": "Suggest collective cases",
+  "fi": "Ehdota kokoomatapauksia"
+ },
+ "Welche Funde gehören zusammen? Ohne KI, angelegt wird erst auf deinen Klick": {
+  "en": "Which findings belong together? Without AI, nothing is created until you click",
+  "fi": "Mitkä löydöt kuuluvat yhteen? Ilman tekoälyä, mitään ei luoda ennen napsautustasi"
+ },
+ "neuer Fall": {
+  "en": "new case",
+  "fi": "uusi tapaus"
+ },
+ "Markierte anlegen": {
+  "en": "Create selected",
+  "fi": "Luo valitut"
+ },
+ "Markierte zusammenlegen": {
+  "en": "Merge selected",
+  "fi": "Yhdistä valitut"
+ },
+ "Funde": {
+  "en": "Findings",
+  "fi": "Löydöt"
+ },
+ "davon bestätigt": {
+  "en": "confirmed",
+  "fi": "vahvistettu"
+ },
+ "Wohin": {
+  "en": "Where to",
+  "fi": "Minne"
+ },
+ "Nichts zu bündeln: Es gibt keine zwei neuen Funde derselben Art.": {
+  "en": "Nothing to bundle: there are no two new findings of the same kind.",
+  "fi": "Ei mitään koottavaa: kahta uutta samanlaista löytöä ei ole."
+ },
+ "Darunter: Ein Klick nimmt einen Fund heraus oder dazu. Unbestätigtes ist nicht vorgewählt.": {
+  "en": "Below: a click takes a finding out or adds it. Unconfirmed ones are not preselected.",
+  "fi": "Alla: napsautus poistaa tai lisää löydön. Vahvistamattomia ei ole valittu valmiiksi."
+ },
+ "Noch kein Fund dabei. Unbestätigte kannst du unten einzeln dazunehmen, der Fall trägt dann das Schild „Unbestätigt“.": {
+  "en": "No finding included yet. You can add unconfirmed ones one by one below, the case then carries the label “Unconfirmed”.",
+  "fi": "Yhtään löytöä ei ole vielä mukana. Voit lisätä vahvistamattomia alla yksitellen, jolloin tapaus saa merkinnän ”Vahvistamaton”."
+ },
+ "1 Fall angelegt oder ergänzt. Er ist in „Meldungen“ markiert.": {
+  "en": "1 case created or extended. It is selected in “Messages”.",
+  "fi": "1 tapaus luotu tai täydennetty. Se on valittuna kohdassa ”Viestit”."
+ },
+ "{} Fälle angelegt oder ergänzt. Sie sind in „Meldungen“ markiert.": {
+  "en": "{} cases created or extended. They are selected in “Messages”.",
+  "fi": "{} tapausta luotu tai täydennetty. Ne ovat valittuina kohdassa ”Viestit”."
+ },
+ "Gleiche Art des Fehlers und gleiche Zuständigkeit, ohne KI zusammengestellt. Angelegt wird nur, was du markierst, und erst auf Klick.": {
+  "en": "Same kind of error and same responsibility, put together without AI. Only what you select is created, and only on a click.",
+  "fi": "Sama virhelaji ja sama vastuualue, koottu ilman tekoälyä. Vain valitsemasi luodaan, ja vasta napsautuksesta."
+ },
+ "1 Fall wird angelegt oder ergänzt.": {
+  "en": "1 case will be created or extended.",
+  "fi": "1 tapaus luodaan tai täydennetään."
+ },
+ "{} Fälle werden angelegt oder ergänzt.": {
+  "en": "{} cases will be created or extended.",
+  "fi": "{} tapausta luodaan tai täydennetään."
+ },
+ "noch nicht bestätigt": {
+  "en": "not confirmed yet",
+  "fi": "ei vielä vahvistettu"
+ },
+ "anhängen": {
+  "en": "append",
+  "fi": "liitä"
+ },
+ "Doppelter Wert": {
+  "en": "Duplicate value",
+  "fi": "Kaksinkertainen arvo"
+ },
+ "Falsche Vorstufe": {
+  "en": "Wrong previous tier",
+  "fi": "Väärä edeltävä taso"
+ },
+ "In {} steht {} mehrmals, mit verschiedenen Werten: {}": {
+  "en": "{} contains {} more than once, with different values: {}",
+  "fi": "Lohkossa {} on {} useammin kuin kerran, eri arvoilla: {}"
+ },
+ "replace_traits nennt {}, die Stufe davor heißt aber {}. Beim Aufstieg bliebe sie stehen": {
+  "en": "replace_traits names {}, but the tier before is {}. It would stay when levelling up",
+  "fi": "replace_traits nimeää {}, mutta edeltävä taso on {}. Se jäisi jäljelle tason noustessa"
+ },
+ "Fall ergänzt, neue Angaben: {}. Anhänge, die sich nicht laden ließen: {}. Sie stehen noch am Bericht.": {
+  "en": "Case extended, new details: {}. Attachments that could not be loaded: {}. They are still at the report.",
+  "fi": "Tapausta täydennetty, uusia tietoja: {}. Liitteitä, joita ei voitu ladata: {}. Ne ovat yhä raportissa."
+ },
+ "Fall aus dem Berichte-Repo angelegt und geöffnet. Anhänge, die sich nicht laden ließen: {}. Sie stehen noch am Bericht.": {
+  "en": "Case from the report repo created and opened. Attachments that could not be loaded: {}. They are still at the report.",
+  "fi": "Tapaus luotu raporttireposta ja avattu. Liitteitä, joita ei voitu ladata: {}. Ne ovat yhä raportissa."
+ },
+ "Neu im Repo": {
+  "en": "New in the repo",
+  "fi": "Uutta repossa"
+ },
+ "Anderer Status": {
+  "en": "Different status",
+  "fi": "Eri tila"
+ },
+ "Nur bei dir": {
+  "en": "Only yours",
+  "fi": "Vain sinulla"
  }
 }

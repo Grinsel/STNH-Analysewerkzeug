@@ -12,6 +12,7 @@ import bench
 import benchcases as bc
 import benchreport as br
 import cloud
+import flow
 import places
 import rulelab
 import report as rp
@@ -47,6 +48,7 @@ class Window(tk.Toplevel):
     RUNS = (("model", "Modell", 200, True), ("size", "Größe", 70, False), ("found", "Fehler gefunden", 125, False), ("alarms", "Falsche Alarme", 120, False), ("others", "Anderer Grund", 110, False), ("unclear", "Nicht entscheidbar", 130, False), ("quotes", "Zitat falsch", 95, False),
             ("right", "Analysen richtig", 160, False), ("secs", "Minuten", 75, False), ("tps", "Token/s", 70, False), ("gpu", "Im Grafikspeicher", 130, False), ("card", "Grafikkarte", 220, True),
             ("mod", "Mod-Version", 95, False), ("state", "Stand", 80, False), ("asked", "Frage", 100, False), ("when", "Datum", 130, False), ("from", "Herkunft", 95, False))
+    LEAST = 3                                                # Zeilen der Läufe, die auch im kleinsten Fenster zu sehen sind
     BOTH = (("case", "Fall", 270, True), ("kind", "Art", 90, False), ("yes", "Gelöst von", 330, True), ("no", "Nicht gelöst von", 330, True))
     TASKS = (("case", "Fall", 270, True), ("round", "Durchgang", 85, False), ("kind", "Art", 90, False), ("want", "Lösung", 130, False), ("got", "Ergebnis", 250, True), ("secs", "Dauer", 70, False))
 
@@ -58,7 +60,7 @@ class Window(tk.Toplevel):
         self.title("Benchmarks")
         s = app.scale
         places.remember(app, self, "bench", (int(1320 * s), int(860 * s)))
-        self.minsize(int(900 * s), int(600 * s))
+        self.minsize(int(900 * s), int(660 * s))
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
         app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Prüft deine lokalen KIs mit Fällen, deren Lösung feststeht, auf Wunsch auch eine eingerichtete KI im Internet. Bewertet wird ohne KI, Claude wird nie gefragt. "
@@ -81,19 +83,26 @@ class Window(tk.Toplevel):
         self.var_about, self.var_state = tk.StringVar(self), tk.StringVar(self)
         app._wrapped(ttk.Label(f, textvariable=self.var_about, style="Muted.TLabel")).pack(fill="x", pady=(2, 4))
         self.models = app._tree(f, self.MODELS, name="bench-models")
-        self.models.configure(height=4, selectmode="browse")
+        self.models.configure(height=3, selectmode="browse")
         self.models.master.pack_configure(expand=False, fill="x")
         self.models.bind("<ButtonRelease-1>", self._toggle)
         self.models.bind("<space>", self._toggle)
         app._wrapped(ttk.Label(f, textvariable=self.var_state)).pack(fill="x", pady=(6, 0))
         self.bar = ttk.Progressbar(f, maximum=1)
         self.bar.pack(fill="x", pady=(4, 6))
-        pan = ttk.PanedWindow(f, orient="vertical")
+        pan = self.pan = ttk.PanedWindow(f, orient="vertical")
         pan.pack(fill="both", expand=True)
         top, low = ttk.Frame(pan), ttk.Frame(pan)
         pan.add(top, weight=2)
         pan.add(low, weight=3)
-        find = ttk.Frame(top)
+        self.old = ttk.Frame(top)                            # kommt nur, wenn es etwas neu zu bewerten gibt
+        self.lbl_old = ttk.Label(self.old, foreground=app.pal["warn"])
+        self.lbl_old.pack(side="left")
+        self.btn_again = tip(ttk.Button(self.old, text="↻ Neu bewerten", style="Small.TButton", command=self.judge_again),
+                             "Bewertet gespeicherte Antworten nach den heutigen Regeln, ohne KI. Urteile von Hand bleiben.")
+        self.btn_again.pack(side="left", padx=8)
+        self.stuck: set[str] = set()                         # ging hier schon einmal nicht
+        find = self.find = ttk.Frame(top)
         find.pack(fill="x", pady=(0, 4))
         ttk.Label(find, text="Zeige Größe:").pack(side="left")
         self.cmb_show = ttk.Combobox(find, state="readonly", width=10, values=[tr(x) for x in (ALL, *bc.SIZES)])
@@ -104,11 +113,8 @@ class Window(tk.Toplevel):
         ttk.Button(find, text="Berichte einlesen …", command=self.load_reports).pack(side="right")
         self.btn_save = ttk.Button(find, text="Bericht speichern …", command=self.save_report, state="disabled")
         self.btn_save.pack(side="right", padx=6)
-        self.btn_again = tip(ttk.Button(find, text="↻ Neu bewerten", command=self.judge_again, state="disabled"),
-                             "Bewertet gespeicherte Antworten nach den heutigen Regeln, ohne KI. Urteile von Hand bleiben.")
-        self.btn_again.pack(side="right")
         self.tree = app._tree(top, self.RUNS, name="bench-runs", picks=("model", "size", "card", "state", "asked", "from"), count=True)
-        self.tree.configure(height=5)
+        self.tree.configure(height=4)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show_run())
         self.var_sum = tk.StringVar(self)
         self.book = ttk.Notebook(low)
@@ -118,26 +124,31 @@ class Window(tk.Toplevel):
         self.book.add(self.page_both, text="Vergleich")
         self._build_both(self.page_both)
         app._wrapped(ttk.Label(low, textvariable=self.var_sum, style="Muted.TLabel")).pack(fill="x", pady=(6, 4))
+        self.tasks = app._tree(low, self.TASKS, name="bench-tasks", picks=("kind", "want", "got"))
+        self.tasks.configure(height=4, selectmode="browse")
+        self.tasks.bind("<<TreeviewSelect>>", lambda e: self.show_task())
         texts = ttk.Frame(low)
-        texts.pack(side="bottom", fill="x", pady=(6, 0))
+        texts.pack(fill="both", expand=True, pady=(6, 0))
         judge = ttk.Frame(texts)
         judge.pack(fill="x")
         ttk.Label(judge, text="Antwort der KI und Lösung nebeneinander", style="Head.TLabel").pack(side="left")
-        self.cmb_hand = ttk.Combobox(judge, state="disabled", width=18, values=[tr(x) for x in HAND])
+        self.hand = ttk.Frame(judge)                         # nur bei Aufgaben der Art „Analyse“
+        ttk.Label(self.hand, text="Trifft die Analyse die Lösung? Dein Urteil zählt statt dem automatischen:").pack(side="left", padx=4)
+        self.cmb_hand = ttk.Combobox(self.hand, state="readonly", width=18, values=[tr(x) for x in HAND])
         self.cmb_hand.bind("<<ComboboxSelected>>", lambda e: self.judge())
-        self.cmb_hand.pack(side="right")
-        ttk.Label(judge, text="Urteil über die Analyse:").pack(side="right", padx=4)
+        self.cmb_hand.pack(side="left")
         both = ttk.Frame(texts)
-        both.pack(fill="x", pady=(4, 0))
+        both.pack(fill="both", expand=True, pady=(4, 0))
         both.columnconfigure((0, 1), weight=1, uniform="x")
-        self.txt_answer, self.txt_right = app._textbox(both, height=8), app._textbox(both, height=8)
+        both.rowconfigure(0, weight=1)
+        self.txt_answer, self.txt_right = app._textbox(both, height=5), app._textbox(both, height=5)
         for n, t in enumerate((self.txt_answer, self.txt_right)):
             t.configure(width=20)
             t.master.grid(row=0, column=n, sticky="nsew", padx=(0, 6) if n == 0 else 0)
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
-        self.tasks = app._tree(low, self.TASKS, name="bench-tasks", picks=("kind", "want", "got"))
-        self.tasks.configure(height=6, selectmode="browse")
-        self.tasks.bind("<<TreeviewSelect>>", lambda e: self.show_task())
+        flow.stack(low, int(60 * s))
+        low.rowconfigure(texts.grid_info()["row"], minsize=int(95 * s))      # Überschrift und wenigstens zwei Zeilen Text
+        self.pan.bind("<Configure>", lambda e: self.after_idle(self.room))
         self.protocol("WM_DELETE_WINDOW", self.close)
         app.apply_theme()
         self.paint()
@@ -162,6 +173,15 @@ class Window(tk.Toplevel):
         self.halt()
         self.destroy()
 
+    def room(self):
+        """Die Läufe bleiben immer zu sehen. Wird es eng, geben Aufgaben und Textfelder darunter nach."""
+        if not self.winfo_exists() or self.pan.winfo_height() < 2:
+            return
+        row = int(ttk.Style(self).lookup("Treeview", "rowheight") or 20)
+        least = self.tree.master.winfo_y() + self.tree.master.winfo_reqheight() - (int(self.tree.cget("height")) - self.LEAST) * row
+        if self.pan.sashpos(0) < least:
+            self.pan.sashpos(0, min(least, self.pan.winfo_height() - row))
+
     def _look(self):
         if not self.winfo_exists():
             return
@@ -170,7 +190,7 @@ class Window(tk.Toplevel):
         self.btn_go.configure(state="normal" if not busy and any(self.own(r) and not r.d["done"] for r in self.selected()) else "disabled")
         self.btn_stop.configure(state="normal" if e and not e.halt else "disabled")
         self.btn_save.configure(state="normal" if (r := self.one()) and self.own(r) and r.d["done"] and not r.d.get("private") else "disabled")
-        self.btn_again.configure(state="normal" if not busy and any(self.own(r) and r.dated for r in self.runs.values()) else "disabled")
+        self.btn_again.configure(state="disabled" if busy else "normal")
         self.after(300, self._look)
 
     def _build_both(self, page: ttk.Frame):
@@ -318,6 +338,7 @@ class Window(tk.Toplevel):
         except OSError as exc:
             self.var_state.set(f"Speichern ging nicht: {exc}")
             return
+        self.stuck |= {r.d["id"] for r in old if r.dated}
         self.refresh()
         self.var_state.set("\n".join([tr(f"Neu bewertet: {n} von {len(old)} Läufen.")] + ([tr("Die übrigen behalten die alte Bewertung: Ihre Fälle gibt es in dieser Mod-Version nicht mehr so.")] if n < len(old) else [])))
 
@@ -443,6 +464,12 @@ class Window(tk.Toplevel):
                 (tr(f"{z['right']} von {z['analyses']}") + (f" (+{z['partly']} {tr('teilweise')})" if z["partly"] else "")) if z["analyses"] else "–",
                 num(z["secs"] / 60), f"{z['tps']:.0f}" if z["tps"] else "", f"{d['gpu']:.0f} %" if d.get("gpu") is not None else "", self.card(d), d["mod"], tr(self.state_of(r)), tr(NOW if d.get("question") == asked else EARLIER), d["when"], tr(OWN if self.own(r) else FOREIGN)))
         self.tree.selection_set([i for i in chosen if i in self.runs])
+        if n := sum(self.own(r) and r.dated and i not in self.stuck for i, r in self.runs.items()):
+            self.lbl_old.configure(text="Ein Lauf hat eine alte Bewertung." if n == 1 else f"{n} Läufe haben eine alte Bewertung.")
+            self.old.pack(fill="x", pady=(0, 4), before=self.find)
+        else:
+            self.old.pack_forget()
+        self.after_idle(self.room)
 
     @staticmethod
     def named(r: bench.Run) -> str:
@@ -517,7 +544,10 @@ class Window(tk.Toplevel):
         self.app._set_text(self.txt_answer, answer)
         self.app._set_text(self.txt_right, self.solution(case) if case else "")
         analysis = bool(r) and self.own(r) and c[0] == "a"
-        self.cmb_hand.configure(state="readonly" if analysis else "disabled")
+        if analysis:
+            self.hand.pack(side="right")
+        else:
+            self.hand.pack_forget()
         self.cmb_hand.set(tr(r.d["tasks"][tid]["got"][c].get("hand") or AUTO) if analysis else "")
 
     def solution(self, case: bc.Case) -> str:

@@ -1,7 +1,7 @@
 # Sechsundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf den Claude von Grinsel)
-Ergebnis: –
+Status: offen (wartet auf Spock: Pull Requests 200 bis 212 ansehen und übernehmen, unten steht die Testliste)
+Ergebnis: 1.154.0 (G181) 1.155.0 (G178) 1.155.1 (G172) 1.155.2 (G176) 1.155.3 (G175) 1.156.0 (G174) 1.157.0 (G173) 1.157.1 (G177) 1.158.0 (G171) 1.159.0 (G170) 1.160.0 (G179) 1.160.1 (G180) 1.160.2 (G182)
 
 ## 2026-12-27 · Spock (eingetragen von Claude für Spock)
 
@@ -147,3 +147,127 @@ Fertig, wenn jeder Punkt einen Test hat und gewöhnlicher Text (Versionen, Mod-S
 **Antwort auf deine Fragen aus Runde 25:** „Leader-Perks“ ist weiter offen, das fragt Spock bei Grinsel nach. Der eingebaute Editor bleibt vorerst die Vorgabe, sein erster Test damit hat geklappt.
 
 **Zum Schluss** bitte wie immer: Ergebnis je Punkt, eine kurze Testliste für Spock mit dem Wichtigsten zuerst, Klick für Klick, und ehrlich, was nicht geprüft ist.
+
+## 2026-12-27 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.153.1) auf.
+
+
+### G181 „Problem melden“ (1.154.0)
+
+- **Titel:** Feld oben im Fenster, vorbelegt aus Art und erstem Satz von „Was ist passiert?“. Selbst geschrieben bleibt er stehen, ein leeres Feld holt den Vorschlag zurück.
+- **Ohne Einfügen:** Mit der vorhandenen Anmeldung legt das Werkzeug den Bericht direkt an, nach einer Rückfrage mit dem genauen Titel. **Das musst du freigeben:** auf GitHub in der GitHub-App das Repo `STNH-Analysewerkzeug` dazunehmen (Recht „Issues: Read and write“). Bis dahin sagt das Werkzeug das und nimmt den Browser.
+- **Über den Browser:** Der Titel steht schon da, im Textfeld nur der Satz mit Strg + A und Strg + V. Das Label „bug“ setzt sich auf diesem Weg nicht mehr: GitHub zeigt Leuten ohne Rechte sonst eine Fehlerseite.
+- **Knopf** unten rechts neben „Verlauf“ und „Debug-Verlauf“.
+- **Haken** mit dem Zusatz „nur, wenn das Problem mit diesem Fall zu tun hat“.
+
+### G178 Melden ins Berichte-Repo (1.155.0)
+
+- „Graphics card“ und „RAM“ stehen nach „Store“ im Bericht. Auf dem Rückweg heißen sie auf der Seite `gpu` und `ram`, beide kommen jetzt mit.
+- **Nach dem Melden** zeigt dasselbe Fenster „Diese Dateien musst du noch anhängen“ mit den Namen und Knöpfen für Ordner, `files.html` und Bericht. Spielstände und Logs tragen den Hinweis „zuerst über die Seite“. Von selbst öffnet sich nichts mehr, außer der Bericht, wenn es keine Dateien gibt.
+- **Dazu gefunden:** Wer das Fenster während des Meldens schloss, verlor die Nummer. Der Fall galt dann nicht als gemeldet und ließ sich zweimal melden. Jetzt bleibt es so lange offen.
+- „OS“ mit voller Angabe ist nicht gebaut: Das Formular im Berichte-Repo kennt nur „Windows“, „Linux“ und „macOS“.
+
+### G172 Nachricht eines Entwicklers löschen (1.155.1)
+
+- „🗑 Löschen“ über der gewählten Nachricht, Entf auf ihrer Karte tut dasselbe. Beides fragt vorher und zeigt, welche Nachricht gemeint ist.
+- „↶ Rückgängig“ holt sie zurück, solange das Fenster offen ist. Status und übriger Fall bleiben gleich, ein Test vergleicht die ganze Datei.
+- Prüft Claude gerade eine Nachricht und du löschst eine davor, findet die Antwort trotzdem die richtige.
+
+### G176 Benchmarks verständlicher (1.155.2)
+
+- **Fehler behoben:** Mindestens drei Läufe sind immer zu sehen. Wird es eng, geben Aufgaben und Textfelder darunter nach. Ein Test prüft 1320 × 675 und die kleinste Größe, jetzt 900 × 660.
+- **Urteil von Hand** erscheint nur bei Aufgaben der Art „Analyse“, mit der Frage „Trifft die Analyse die Lösung? Dein Urteil zählt statt dem automatischen“.
+- **Neu bewerten** steht mit „6 Läufe haben eine alte Bewertung.“ über der Tabelle und verschwindet, wenn es nichts zu tun gibt. Läufe, bei denen es nicht geht, zählen danach nicht mehr mit, bis du das Fenster neu öffnest.
+
+### G175 Protokoll und Rückmeldung (1.155.3)
+
+- **Abgleichen:** Der Reiter steht mit Namen im Protokoll, dazu eine Zeile mit der Anzahl der Berichte, der neuen, der abweichenden und der nur hier vorhandenen.
+- **Fall holen:** Nummer, neu oder ergänzt, Namen der Felder, wie viele Anhänge geladen, nicht geladen und abgelehnt sind. Auch Dateinamen stehen nicht da: Sie stammen von anderen und können Namen enthalten.
+- **War schon alles da**, bleibt das Fenster offen und sagt „Alles war schon da, nichts geändert.“
+
+### G174 Vorschläge beim Reichsnamen (1.156.0)
+
+- Ab dem ersten Buchstaben, im Bugreport und beim Einsteiger. Reihenfolge: eigene Fälle, eigene Spielstände (je Kampagne der neueste), dann die Reiche der Mod. Ein Klick ins leere Feld zeigt die zuletzt benutzten.
+- **Reiche der Mod** stehen mit englischem Namen vorn, weil der Bericht englisch ist. Der deutsche steht daneben und wird mitgesucht: „Undinen“ findet „Undine“. In der installierten Mod sind es 103 Namen, das Lesen dauert einmal etwa eine halbe Sekunde im Hintergrund.
+- Alles bleibt auf dem PC, freier Text bleibt möglich.
+
+### G173 Einstellung bei Farbschwäche (1.157.0)
+
+- **Schalter** unter „Aussehen“, unabhängig vom Design: Blau und Orange statt Grün und Rot, auch bei Ampel, Schildern für den Status, Testplan und Benchmark. „Auf Standard zurücksetzen“ lässt ihn stehen.
+- **Nachgerechnet** für Rot- und Grünblinde, in allen acht Designs, als Test: Der Abstand zwischen gut und schlecht liegt überall über 50. Bei „Dunkelblau“ und „Sternennacht“ waren es ohne den Schalter nur 2, also praktisch dieselbe Farbe. Der Kontrast zum Hintergrund bleibt mindestens so gut wie verlangt.
+- **Nicht perfekt:** In den hellen Designs liegen „Warnung“ und „schlecht“ für diese Augen nah beieinander. Warnungen tragen dafür immer ein „⚠“ oder einen eigenen Satz.
+- **„Hoher Kontrast“** hat jetzt einen Satz daneben, wofür es da ist.
+
+### G177 „Regeln messen“ mit Anleitung (1.157.1)
+
+- Oben stehen drei nummerierte Schritte und der Satz: „Hier kann nichts kaputtgehen: Deine Fälle und regeln.md bleiben, wie sie sind.“ Vorher geprüft, ein Test vergleicht alle Dateien der Fälle vor und nach Urteil und Entwurf.
+- **„falsch“** schlägt das Werkzeug nur noch vor, wenn die Antwort gar keine Ursache nennt. Bei wenig gleichen Namen steht „unklar, bitte lesen“.
+
+### G171 Hänger genauer festhalten (1.158.0)
+
+- **Bei jedem Hänger steht jetzt dabei:** Menü offen, Fenster festgehalten, im Vordergrund, minimiert, Sekunden seit der letzten Eingabe am PC, dazu die letzten fünf Bedienungen ohne Titel. Ob ein fremdes Fenster vorn ist, steht nur als „nein“ da, nie welches.
+- **Mehrere Blicke:** nach 15 und 60 Sekunden, dann alle 5 Minuten, höchstens sechsmal. Beginn und Ende stehen auch im laufenden Protokoll.
+- **Menü offen oder Fenster festgehalten:** steht als „Kein Fehler“ im Protokoll, nicht in `haenger.log`, und es kommt keine Meldung. Löst es sich danach nicht auf, zählt es doch als Hänger.
+- **Vorher geprüft, wie gewünscht:** Mit echten Fenstern unter Windows auf GitHub, einmal mit offenem Menü und einmal mit festgehaltenem Fenster, jeweils rund vier Sekunden. Das Werkzeug lief beide Male weiter, die längste Pause war 0,1 Sekunden. **Deine Vermutung ist damit wohl vom Tisch:** Ein offenes Menü war nicht der Grund für die 266 Sekunden. Ganz sicher ist das nicht, dein PC kann sich anders verhalten. Der Test bleibt drin und schreibt die längste Pause in jeden Lauf.
+- Zu deinen 266 Sekunden vom 27.12. lässt sich im Nachhinein nichts mehr sagen. Beim nächsten Mal steht es da.
+
+### G170 MIDAS schlägt Sammelfälle vor (1.159.0)
+
+- „💡 Sammelfälle vorschlagen …“ rechts neben der Suche. Regel: gleiche Art des Fehlers und gleiche Zuständigkeit, ohne KI. Ein einzelner Fund wird kein Vorschlag, außer er passt zu einem vorhandenen Sammelfall.
+- Je Vorschlag: Titel, Anzahl, davon bestätigt, wie viele dabei sind, Zuständigkeit und wohin. Darunter die Funde, ein Klick nimmt sie heraus oder dazu.
+- Vorgewählt sind nur sichere und bestätigte. Wer Unbestätigtes dazunimmt, bekommt einen Fall mit dem Schild „Unbestätigt“, wie in G166. Widerlegtes und Bekanntes fehlt.
+- **Vorhandener Fall:** Hat ein offener Sammelfall schon mindestens zwei Funde derselben Art, aus demselben Bereich und mit derselben Zuständigkeit, steht dort „anhängen“. Umstellen auf „neuer Fall“ geht.
+- Vorschläge gelten je Bereich. Mehrere Bereiche auf einmal fasst das Werkzeug nicht zusammen.
+
+### G179 MIDAS: weniger falsche Alarme, mehr sichere Funde (1.160.0)
+
+Nachgerechnet an der Mod, die auf Grinsels PC installiert ist. Sie kann etwas älter sein als f97c0bb9.
+
+- **Abgeschaltete Eigenschaften:** 45 fallen weg, genau die Zahl aus eurer Auswertung. Bedingung: „randomized = no“, keine Wirkung, und kein Skript nennt sie, für alle Stufen. „Keine Wirkung“ sinkt von 54 auf 9 Zeilen, „Aufstieg“ von 110 auf 65. Sie gehen auch nicht mehr an die KI, die Anzahl steht oben unter „Abgeschaltet“.
+- **Doppelter Wert** (sicher): 9 Funde bei 5 Eigenschaften, zum Beispiel `trait_rear_admiral` mit `planet_army_build_speed_mult` 0.05 und 0.1 im selben Block.
+- **Falsche Vorstufe** (Verdacht): 1 Fund, `leader_trait_resource_crew_bias_3`. Stufen ohne Nummer wie `trait_rear_admiral` prüft die Regel nicht, damit fehlen auch die fünf gewollten Ausnahmen.
+- **Wirkung aus Events und Skriptwerten:** Bei 214 Eigenschaften liest die KI jetzt bis zu zwei kurze Ausschnitte mit. Urteile und fertige Ergebnisse bleiben gültig. Noch einmal gefragt wird nur, wo ein Verdacht offen ist und es jetzt mehr zu wissen gibt.
+- **Zeilennummern** unveränderter Einträge wandern bei „Prüfen, ohne KI“ mit.
+- Ob die sechs falschen Verdachtsfälle damit verschwinden, zeigt erst ein echter Lauf mit deiner lokalen KI.
+
+### G180 Weitere Schlüssel erkennen (1.160.1)
+
+- Alle vier Punkte werden herausgenommen und beim letzten Blick gemeldet: Schlüssel mit „AQ.“, von AWS, „Authorization: Basic“ und `?key=…`, Webhooks von Discord, gekürzte IPv6-Adressen, ein Benutzername ganz am Ende eines Pfads. Dazu ähnliche Angaben in Adressen wie `token=` und `secret=`.
+- Jeder Punkt hat einen Test. Ein zweiter prüft, dass gewöhnlicher Text stehen bleibt: Versionen, Mod-Schlüssel, Dateinamen, „Basic information“, `a::b`.
+- Auch gegen eigens gebaute lange Texte gemessen, nichts davon wird langsam.
+
+### G182 Sicherheit, Blick auf diese Runde (1.160.2)
+
+- **G181:** Der Zugang gilt nur für deine beiden Repos, andere Adressen lehnt das Werkzeug ab. Titel und Text gehen durch `scrub` und `leaks`, und vor dem Absenden steht der genaue Titel in der Rückfrage. Ein Test prüft, dass ohne Ja nichts hinausgeht.
+- **G175, gefunden und behoben:** Wer im Fenster „Abgleichen“ eine Zeile markierte, schrieb Titel und Namen des Melders ins Protokoll. Dort steht jetzt nur die Nummer. Auch Dateinamen nicht geladener Anhänge fehlen jetzt. Beides stand nur auf dem eigenen PC und ging in keinen Bericht ein.
+- **G171:** `winstate.py` fragt Windows gar nicht erst nach Titel oder Programm eines fremden Fensters, ein Test passt darauf auf.
+- **G172:** Ein Test vergleicht den ganzen Fall vor und nach dem Löschen.
+- `SICHERHEIT.md` und der Wächter sind nachgetragen.
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **GitHub-App freigeben (G181):** GitHub → deine App → Repository access → `STNH-Analysewerkzeug` dazunehmen, Recht „Issues: Read and write“. Dann im Werkzeug unten rechts „🛠 Problem melden“, „Bei GitHub anmelden“, etwas eintippen, „🌐 Auf GitHub melden …“. In der Rückfrage muss dein Titel stehen. Danach öffnet sich der Bericht.
+2. **Dasselbe ohne Anmeldung:** „Abmelden“, noch einmal melden. Im Browser stehen Titel und ein Satz, Strg + A, Strg + V.
+3. **Benchmarks (G176):** Fenster so niedrig ziehen wie bei deinem Fund. Die Tabelle der Läufe muss zu sehen bleiben. Darüber steht „6 Läufe haben eine alte Bewertung.“, daneben „↻ Neu bewerten“.
+4. **Farbschwäche (G173):** ⚙ Einstellungen, Aussehen, Haken setzen, durch „Meldungen“, Ampel und Benchmarks gehen. Reicht der Unterschied?
+5. **MIDAS, Anführereigenschaften (G179, G170):** „▶ Prüfen, ohne KI“. Oben steht die Zahl der abgeschalteten. Dann „💡 Sammelfälle vorschlagen …“, einen Fund herausnehmen, „Markierte anlegen“.
+6. **Melden ins Berichte-Repo (G178):** einen Fall mit Spielstand melden. Danach steht dort „Diese Dateien musst du noch anhängen“ mit drei Knöpfen.
+7. **Reich (G174):** im Bugreport ins leere Feld klicken, dann „U“ tippen.
+8. **Nachricht löschen (G172):** 💬 Entwickler …, „🗑 Löschen“, dann „↶ Rückgängig“.
+9. **Fall holen (G175)** mit einem Bericht, den du schon hast: „Alles war schon da, nichts geändert.“
+10. **Regeln messen (G177):** Sind die drei Schritte verständlich?
+
+### Nicht geprüft
+
+- Kein echter Bericht ging an GitHub, weder direkt noch über den Browser. Die Freigabe der App kann nur Spock testen.
+- Keine echte Anfrage an eine KI. Ob die falschen Verdachtsfälle aus G179 weniger werden, zeigt erst ein Lauf mit deiner lokalen KI.
+- Das Aussehen hat niemand auf einem echten Bildschirm angesehen. Die Farben sind nachgerechnet, nicht von jemandem mit Farbschwäche beurteilt.
+- Der Hänger vom 27.12. ließ sich nicht nachstellen.
+- Die MIDAS-Zahlen stammen von der Mod auf Grinsels PC, nicht von f97c0bb9.
+
+### Fragen
+
+- **An Spock, zu G181:** Über den Browser fehlt jetzt das Label „bug“. Stört dich das?
+- **An Spock, zu G170:** Soll ein Vorschlag auch Funde aus mehreren Bereichen zusammenfassen dürfen, zum Beispiel alle fehlenden Texte?
+- **An Grinsel, zu G164:** „Leader-Perks“ ist weiter offen.

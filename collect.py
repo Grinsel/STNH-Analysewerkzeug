@@ -3,6 +3,7 @@ Sammelfall: mehrere Funde der Großprüfung (sweep.py) in einem Fall, statt je Z
 
   draft    neuer Sammelfall, Beschreibung deutsch, Bericht englisch, eine Zeile je Fund mit Datei und Zeile
   append   Funde an einen bestehenden Fall hängen. Was dort schon steht, kommt nicht doppelt
+  put      schreibt beides, auch für bundles.py
   addendum kurzer englischer Nachtrag für einen Fall, der schon gemeldet ist
   Window   Titel und Ziel wählen, dann anlegen
 Der Fall merkt sich jeden Fund mit seiner Kennung (log_ids). Daran erkennt ihn „Schon ein Fall?“ später wieder.
@@ -26,7 +27,7 @@ from sweepbase import SURE
 
 MOST = 300                                       # so viele Zeilen stehen im Fall, der Rest wird gezählt
 KIND_EN = {"Text": "text", "Modifikator": "modifier", "Gebäude": "building", "Ratsposten": "council position", "Keine Wirkung": "no effect", "Gibt es nicht": "missing target",
-           "Abgeschaltet": "disabled target", "Text fehlt": "missing text", "Auf Deutsch falsch": "wrong in German", "Grundgewicht": "base weight"}
+           "Abgeschaltet": "disabled target", "Text fehlt": "missing text", "Auf Deutsch falsch": "wrong in German", "Grundgewicht": "base weight", "Doppelter Wert": "duplicate value", "Falsche Vorstufe": "wrong previous tier"}
 
 
 def rows(found: list) -> list[dict]:
@@ -117,6 +118,32 @@ def addendum(area, found: list) -> list[str]:
     """Nachrichten für Discord."""
     n = len(rows(found))
     return rp.split_message(f"**More of the same** ({area.ENGLISH.lower()}, {n} more):\n" + "\n".join(_lines(found, english, "- and {} more")))
+
+
+def put(app, area, found: list, title: str, c: cs.Case | None, resp: str = "") -> tuple[str, list[str]]:
+    """Neuer Sammelfall (c = None) oder an c anhängen. Ergebnis: (Kennung, Nachtrag für Discord, falls schon gemeldet)"""
+    if not c:
+        app.CASES.mkdir(exist_ok=True)
+        cid, d = cs.new_id(app.CASES), draft(area, found, title, rp.mod_hash(app.version), app.edition, "sweep")
+        who = (app.cfg.get("zustaendig") or {}).get(resp)
+        if who:
+            d["bugreport"]["vars"]["area"] = f"{resp} ({who})"
+        caseflow.write(app.CASES / f"{cid}.json", d)
+        return cid, []
+    app.report_page.link_entered()
+    app.keep_case()                                          # im offenen Fall kann noch etwas Getipptes stehen
+    d = json.loads(c.file.read_text(encoding="utf-8"))
+    left = fresh(d, found)
+    sent = addendum(area, left) if left and c.status not in cs.UNSENT else []
+    d = append(d, left)
+    if was_open := app.case_id(create=False) == c.id:
+        app.new_case(keep=False)                             # gespeichert ist er schon, sonst schriebe er später den alten Stand zurück
+    try:
+        caseflow.write(c.file, d)
+    finally:
+        if was_open:
+            app._load_case(c.file)
+    return c.id, sent
 
 
 def targets(known: list[cs.Case]) -> list[cs.Case]:
@@ -217,27 +244,10 @@ class Window(tk.Toplevel):
         if app.locked or app.batch:
             self.lbl.configure(text="Das geht erst, wenn die laufende Arbeit fertig ist.")
             return
+        if not self.var_new.get() and not c:
+            return
         try:
-            if self.var_new.get():
-                app.CASES.mkdir(exist_ok=True)
-                cid, sent = cs.new_id(app.CASES), []
-                caseflow.write(app.CASES / f"{cid}.json", draft(self.area, self.found, self.var_title.get().strip(), rp.mod_hash(app.version), app.edition, "sweep"))
-            elif c:
-                app.report_page.link_entered()
-                app.keep_case()                              # im offenen Fall kann noch etwas Getipptes stehen
-                d = self._read(c)
-                cid, left = c.id, fresh(d, self.found)
-                sent = addendum(self.area, left) if left and c.status not in cs.UNSENT else []
-                d = append(d, left)
-                if was_open := app.case_id(create=False) == cid:
-                    app.new_case(keep=False)                 # gespeichert ist er schon, sonst schriebe er später den alten Stand zurück
-                try:
-                    caseflow.write(c.file, d)
-                finally:
-                    if was_open:
-                        app._load_case(c.file)
-            else:
-                return
+            cid, sent = put(app, self.area, self.found, self.var_title.get().strip(), c)
         except (OSError, ValueError) as exc:
             self.lbl.configure(text=f"Nicht gespeichert: {exc}")
             return

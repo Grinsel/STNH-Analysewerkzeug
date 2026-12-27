@@ -5,7 +5,8 @@ Absturzbericht für das Werkzeug selbst. Es wird nichts versendet, alles bleibt 
                             Steht im Ereignisprotokoll von Windows ein Bluescreen, kommt das dazu (bluescreen.py).
                             Bei einem harten Absturz schreibt Python noch hinein, wo es gerade war.
   debug/absturz.log         gesammelte harte Abstürze
-  debug/haenger.log         das Fenster hat länger als HANG Sekunden nicht reagiert, und an welcher Stelle
+  debug/haenger.log         das Fenster hat länger als HANG Sekunden nicht reagiert, an welcher Stelle, und was Windows über das Fenster weiß (winstate.py).
+                            Ist nur ein Menü offen oder wird das Fenster festgehalten, steht das im laufenden Protokoll und nicht hier
   debug/fehler.log          Programmfehler (schreibt journal.py)
 
 build macht daraus einen Text zum Weitergeben, ohne Benutzernamen in den Pfaden.
@@ -26,8 +27,10 @@ import bluescreen
 import brand
 import cases as cs
 import whycrash
+import winstate
 
 HANG = 15.0
+AGAIN = (60.0, 300.0, 600.0, 900.0, 1200.0)      # Sekunden, nach denen ein Hänger noch einmal festgehalten wird, danach nicht mehr
 ENTRY = re.compile(r"(?m)^(?==== \d{4}-)")
 now = lambda: time.strftime("%Y-%m-%d %H:%M:%S")
 
@@ -65,7 +68,9 @@ class Run:
         self._file = None
         self._beat = 0.0                                # 0 = noch kein Lebenszeichen, die Überwachung wartet
         self._end = threading.Event()
-        self._main = threading.get_ident()
+        self._main, self._thread = threading.get_ident(), threading.get_native_id()
+        self.note = lambda kind, text: None             # laufendes Protokoll (activity.py)
+        self.recent = lambda: ""                        # die letzte Bedienung, ohne Titel und Texte
 
     def leftovers(self) -> int:
         """Reste früherer Läufe einsammeln. Ergebnis: so oft wurde das Werkzeug nicht normal beendet."""
@@ -116,6 +121,8 @@ class Run:
 
     def _watch(self) -> None:
         step, since, last = min(1.0, self.hang / 4), 0.0, time.monotonic()
+        told, due = False, 0                            # steht schon etwas in haenger.log? Der wievielte Blick ist dran?
+        marks = (self.hang, *(x for x in AGAIN if x > self.hang))
         while not self._end.wait(step):
             t = time.monotonic()
             if t - last > step + 3:                     # der ganze PC hat geschlafen, nicht das Werkzeug
@@ -123,23 +130,40 @@ class Run:
             last = t
             if not self._beat:
                 continue
-            if not since and t - self._beat > self.hang:
-                since = self._beat
-                _append(self.debug / "haenger.log", f"=== {now()}  Version {self.version}: Fenster reagiert seit {t - since:.0f} s nicht\n"
-                        + self._stacks())
-            elif since and self._beat > since:
+            if since and self._beat > since:
                 secs, since = self._beat - since, 0.0
-                _append(self.debug / "haenger.log", f"    {now()}  reagiert wieder, nach {secs:.0f} s")
-                if self.on_hang:
-                    self.on_hang(secs)
+                self.note("Fenster", f"reagiert wieder, nach {secs:.0f} s")
+                if told:
+                    _append(self.debug / "haenger.log", f"    {now()}  reagiert wieder, nach {secs:.0f} s")
+                    if self.on_hang:
+                        self.on_hang(secs)
+                told, due = False, 0
+            elif due < len(marks) and t - self._beat > marks[due]:
+                first, due, since = due == 0, due + 1, self._beat
+                told = self._hold(t - since, first, told)
 
-    def _stacks(self) -> str:
-        """Wo stehen gerade alle Threads?"""
+    def _hold(self, secs: float, first: bool, told: bool) -> bool:
+        """Einen Blick festhalten. Ergebnis: Ist es ein Hänger, der im Bericht stehen soll?"""
+        state = winstate.look(self._thread)
+        if state and state.held and not told:           # Windows wartet auf den Menschen
+            self.note("Fenster", f"wartet seit {secs:.0f} s: {state.held}. Kein Fehler")
+            return False
+        self.note("Fenster", f"reagiert seit {secs:.0f} s nicht. {state.text() if state else ''}")
+        head = f"=== {now()}  Version {self.version}: Fenster reagiert seit {secs:.0f} s nicht" if first or not told else f"    {now()}  immer noch, seit {secs:.0f} s"
+        recent = self.recent() if not told else ""
+        _append(self.debug / "haenger.log", "\n".join(x for x in (head, state.text() if state else "", self._stacks(not told), f"Letzte Bedienung:\n{recent}" if recent else "") if x))
+        return True
+
+    def _stacks(self, every: bool = True) -> str:
+        """Wo stehen gerade alle Threads, oder nur der des Fensters?"""
         try:
             with tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace") as fh:
                 faulthandler.dump_traceback(fh, all_threads=True)
                 fh.seek(0)
-                return f"Fenster = Thread 0x{self._main:x}\n" + fh.read()
+                text = fh.read()
+                if not every:
+                    text = next((x for x in re.split(r"\n\s*\n", text) if re.search(rf"0x0*{self._main:x}\b", x.split("\n")[0])), text)
+                return f"Fenster = Thread 0x{self._main:x}\n" + text.rstrip()
         except (OSError, ValueError):
             return "(Stelle nicht lesbar)"
 

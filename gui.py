@@ -108,7 +108,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.153.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.160.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -140,6 +140,7 @@ DEFAULTS = {
         "beta-orga & debug": "orion1988", "discord": "carré"},
     "claude_timeout_s": 600,
     "claude_timeout_complex_s": 1800,   # Haken „Komplexes Thema“
+    "safe_colours": False,       # Blau und Orange statt Grün und Rot
     "theme": "black",            # Farbe und Form, siehe look.py
     "form": "classic",
     "zoom": 100,                 # Größe der Oberfläche in Prozent, zusätzlich zu der von Windows, siehe zoom.py
@@ -788,13 +789,14 @@ class App(tk.Tk):
     # ======================================================================
     @property
     def pal(self) -> dict:
-        return look.THEMES[self.cfg["theme"]]
+        return look.palette(self.cfg["theme"])
 
     @property
     def dark(self) -> bool:
         return self.cfg["theme"] in look.DARK
 
     def apply_theme(self):
+        glance.safe = bool(self.cfg.get("safe_colours"))
         p = self.pal
         self.look.apply()
         self.header.show(self._header_line())
@@ -900,6 +902,15 @@ class App(tk.Tk):
         """Farbe, Form oder beides."""
         self.cfg["theme"], self.cfg["form"] = name or self.cfg["theme"], form or self.cfg["form"]
         save_config(self.cfg)
+        self._recolour()
+
+    def set_safe_colours(self, on: bool):
+        """Für Menschen mit Rot- oder Grünschwäche, unabhängig vom Design."""
+        self.cfg["safe_colours"] = on
+        save_config(self.cfg)
+        self._recolour()
+
+    def _recolour(self):
         self.apply_theme()
         self.report_page.preview()                           # Ampel und Hinweise tragen ihre Farbe selbst
         self.show_earlier()
@@ -957,6 +968,8 @@ class App(tk.Tk):
         self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "trace")),
                              "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden")
         self.btn_trace.pack(side="right")
+        tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
+            "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.").pack(side="right", padx=(6, 0))
         tip(ttk.Button(logf, text="Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "log")),
             "Alle Meldungen seit dem Start").pack(side="right", padx=6)
         self.lbl_claude = ttk.Label(logf, text="Claude: ?", style="Badge.TLabel")
@@ -1589,7 +1602,8 @@ class App(tk.Tk):
         def slow(secs: float):
             self.q.put(("callback", self.show_failure))
             self.q.put(("info", f"Das Werkzeug hat {secs:.0f} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden."))
-        run.on_hang = slow
+        run.on_hang, run.note = slow, self.activity.note
+        run.recent = lambda: trouble.steps(self.activity.since(0)[0], 5)      # ohne Titel und Texte
 
         def alive():
             run.beat()

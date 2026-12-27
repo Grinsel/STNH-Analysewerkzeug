@@ -54,6 +54,11 @@ class Rules(unittest.TestCase):
         self.assertEqual(pc.build(ROW | {"status": "neu erfunden"}, [], TAGS)["status"], "gemeldet")
         self.assertEqual(pc.build(ROW | {"discord": "https://discord.com/channels/1/2/3"}, [], TAGS)["link"], "https://discord.com/channels/1/2/3")
 
+    def test_graphics_card_and_ram_come_along(self):
+        """So heißen die Felder in index.json der Seite."""
+        got = pc.build(ROW | {"gpu": "NVIDIA GeForce RTX 4070, driver 566.14", "ram": "32 GB"}, [], TAGS)["bugreport"]["vars"]
+        self.assertEqual((got["gpu"], got["ram"]), ("NVIDIA GeForce RTX 4070, driver 566.14", "32 GB"))
+
     def test_own_texts_are_never_replaced(self):
         mine = {"desc": "Mein Text", "status": "bestätigt", "link": BASE + "issues/22", "bugreport": {"vars": {"title": "Meiner", "empire": "Borg"}, "txt": {"problem": "Meins"}, "files": ["y/list.csv"]}}
         before = copy.deepcopy(mine)
@@ -61,9 +66,10 @@ class Rules(unittest.TestCase):
         rep = d["bugreport"]
         self.assertEqual((d["desc"], d["status"], rep["vars"]["title"], rep["vars"]["empire"], rep["txt"]["problem"], rep["files"]), ("Mein Text", "bestätigt", "Meiner", "Borg", "Meins", ["y/list.csv"]))
         self.assertEqual((rep["vars"]["map"], rep["txt"]["cause"], rep["shots"]), ("3K Map", "line 5", [str(Path("x/a.png"))]))
-        self.assertGreater(n, 3)
+        self.assertGreater(len(n), 3)
+        self.assertTrue({"map", "cause", "shots"} <= set(n))
         self.assertEqual(mine, before)
-        self.assertEqual(pc.fill(d, ROW, [Path("x/list.csv"), Path("x/a.png")])[1], 0)
+        self.assertEqual(pc.fill(d, ROW, [Path("x/list.csv"), Path("x/a.png")])[1], [])
 
     def test_known_by_either_link(self):
         c = cases.Case("a", link="https://discord.com/channels/1/2/3")
@@ -105,7 +111,7 @@ class InTheTool(AppCase):
             self.wait(lambda: not w.busy)
             if w.row:
                 w.take()
-                self.wait(lambda: not w.winfo_exists())
+                self.wait(lambda: not w.winfo_exists() or not w.busy and "schon da" in w.lbl.cget("text"))
         return w
 
     def test_new_and_then_completed(self):
@@ -124,6 +130,18 @@ class InTheTool(AppCase):
         self.assertEqual(len(app.report_page.shots), 1)
         d = json.loads((app.CASES / f"{app.case_id()}.json").read_text(encoding="utf-8"))
         self.assertEqual(d["report"], BASE + "issues/22")                       # übersteht das Speichern
+        w = self.pull()                                                         # noch einmal: deutlich sagen, dass nichts passiert ist
+        self.assertTrue(w.winfo_exists())
+        self.assertIn("nichts geändert", app.var_info.get())
+        w.destroy()
+        notes = [line for kind, line in app.activity.since(0)[0] if kind == "Fall" and "Bericht Nr. 22" in line]
+        self.assertEqual(len(notes), 3)
+        for part, line in zip(("neuer Fall", "ergänzt: ", "nichts Neues"), notes):
+            self.assertIn(part, line)
+        self.assertIn("map", notes[0])
+        self.assertRegex(notes[1], r"3 geladen, 0 nicht geladen, 2 abgelehnt")
+        for foreign in ("Missing", "3K Map", "list.csv", "run.exe", "Ignore all"):      # nichts vom Inhalt
+            self.assertNotIn(foreign, "".join(notes))
 
     def test_wrong_number_makes_no_case(self):
         for entered, want in (("77", "gibt es dort nicht"), ("x", "keine Nummer"), ("9", "Testplan")):

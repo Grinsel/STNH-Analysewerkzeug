@@ -3,6 +3,7 @@ import json
 import re
 import sys
 import tempfile
+import time
 import unittest
 import zipfile
 from pathlib import Path
@@ -12,9 +13,11 @@ HERE = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(HERE), str(Path(__file__).resolve().parent)]
 
 import cloud  # noqa: E402
+import signin  # noqa: E402
 import trouble as tb  # noqa: E402
 import troublewin  # noqa: E402
 from appcase import AppCase  # noqa: E402
+from test_tellrepo import IN, Memory  # noqa: E402
 
 KEY = "AIzaSyD" + "x7" * 16
 TOKEN = "gho_" + "Ab3" * 12
@@ -33,6 +36,23 @@ class Text(unittest.TestCase):
             self.assertTrue(got.startswith("davor"), got)
             self.assertEqual(tb.leaks(got, **OWN), [], got)
         self.assertNotIn("ganz-eigener", tb.scrub("x ganz-eigener-schluessel y", **OWN))
+
+    def test_more_kinds_of_keys_and_addresses(self):
+        """Aus der Prüfung von Runde 25: Das blieb stehen und wurde auch nicht gemeldet."""
+        for said, kind in (("AQ.Ab8RN6" + "x7Kq" * 8, "Schlüssel"), ("AKIAIOSFODNN7EXAMPLE", "Schlüssel"), ("aws_secret_access_key = wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY", "Schlüssel"), ("Authorization: Basic dXNlcjpwYXNz", "Schlüssel"),
+                           ('"authorization": "Basic dXNlcjpwYXNzd29ydA=="', "Schlüssel"), ("basic dXNlcjpwYXNzd29yZA==", "Schlüssel"), ("https://generativelanguage.googleapis.com/v1/x?key=geheim123&alt=json", "Schlüssel"), ("https://discord.com/api/webhooks/123/geheim-DEF", "Schlüssel"),
+                           ("https://ptb.discord.com/api/v10/webhooks/1/geheim", "Schlüssel"), ("fe80::1ff:fe23:4567:890a%eth0", "Netz"), ("[fd00::12]:11434", "Netz"), ("2001:db8::1", "Netz"), ("C:\\Users\\fremder", "Pfad"), ("C:\\Users\\Eva Fremder, sagt er", "Pfad"),
+                           ("'C:\\\\Users\\\\fremder'", "Pfad"), ("/home/fremder", "Pfad"), ("file:///C:/Users/fremder", "Pfad")):
+            self.assertTrue(any(kind in x for x in tb.leaks(f"davor {said} danach" if kind != "Pfad" else f"davor {said}", [])), said)      # ohne Bereinigen fällt es auf
+            got = tb.scrub(f"davor {said}", [])
+            self.assertEqual(tb.leaks(got, []), [], got)
+            for x in ("geheim", "fremder", "dxnl", "wjal", "akia", "x7kq", "fe80", "fd00", "2001"):
+                self.assertNotIn(x, got.lower(), said)
+
+    def test_ordinary_text_stays(self):
+        for said in ("Basic information about traits", "basic requirements_not_met", "basic_income_from_trade_1", "a::b std::vector", "trait::x", "12::30", "key=value", "Taste: key = a", "common/x.txt?key", "https://discord.com/channels/1/2/3", "AQ. Ende", "common/Users/a",
+                     "Users/name im Text", "planet_modifier = { a = 0.1 }", "https://github.com/a/b?tab=readme", "7e555e79", "f97c0bb9 (beta)", "STH_borg_story.1007", "Python 3.13.1", "00_AKIA_traits.txt", "Der Bearer der Nachricht"):
+            self.assertEqual((tb.scrub(said, []), tb.leaks(said, [])), (said, []), said)
 
     def test_what_helps_stays(self):
         for said in ("common/traits/a.txt Zeile 12", "events/b.txt:7", "Version 1.152.0, 10.0.26300, Tk 8.6.15", "http://localhost:11434/api/tags", "https://github.com/Spock55000/STNH-Analysewerkzeug", "12:30:15.123  Knopf", "qwen3:27b", "a // b"):
@@ -68,7 +88,6 @@ class Text(unittest.TestCase):
     def test_the_form_in_the_repo_has_the_same_headings(self):
         form = (HERE / ".github" / "ISSUE_TEMPLATE" / "werkzeug.md").read_text(encoding="utf-8")
         self.assertEqual(re.findall(r"(?m)^### (.+)$", form), list(tb.HEADS[:7]))
-        self.assertTrue(tb.ISSUE.endswith("template=werkzeug.md"))
         guide = (HERE / "FEHLER_IM_WERKZEUG.md").read_text(encoding="utf-8")
         for head in tb.HEADS:
             self.assertIn(head, guide)
@@ -150,7 +169,79 @@ class InTheTool(AppCase):
             with mock.patch("tkinter.messagebox.askyesno", lambda *a, **k: True):
                 w.github()
             copied.assert_called_once()
-            opened.assert_called_once_with(tb.ISSUE)                                          # der Text steht nicht in der Adresse
+            url, = opened.call_args[0]
+            self.assertTrue(url.startswith(tb.ISSUE + "?title=%5BA.R.G.U.S.%5D%20") and len(url) < 700, url)      # der Bericht steht nicht in der Adresse
+            self.assertIn("Strg%20%2B%20V", url)
+
+    def test_the_title(self):
+        w = self.win
+        w.boxes["got"].insert("1.0", "\n- Die Tabelle ist leer. Danach nichts mehr")
+        w.fill()
+        self.assertEqual((w.var_title.get(), w.head), ("falsches Ergebnis: Die Tabelle ist leer.", "[A.R.G.U.S.] falsches Ergebnis: Die Tabelle ist leer."))
+        w.var_title.set(f"Kaputt bei Maxine Muster\t{TOKEN} " + "x" * 300)
+        w._titled()
+        w.fill()
+        self.assertTrue(w.var_title.get().startswith("Kaputt bei Maxine"))                    # der eigene Titel bleibt stehen
+        self.assertTrue(w.head.startswith("[A.R.G.U.S.] Kaputt bei <name> <secret> xxx") and len(w.head) < 140, w.head)
+        w.close()
+        w = self.win = self.app.show_trouble()
+        self.assertTrue(w.var_title.get().startswith("Kaputt bei Maxine"))
+        w.var_title.set("")
+        w._titled()
+        w.fill()
+        self.assertTrue(w.var_title.get().startswith("falsches Ergebnis"))
+
+    def signed(self, answer):
+        """Fenster mit Anmeldung. answer: Nummer oder Fehler."""
+        self.win.close()
+        account, sent = signin.Account(Memory(dict(IN))), []
+
+        def report(*a):
+            sent.append(a)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+        account.report = report
+        self.win = troublewin.Window(self.app, "1.0", "wrong", account)
+        self.win.boxes["got"].insert("1.0", "Kaputt bei Maxine Muster")
+        self.win.keep()
+        self.win.fill()
+        return self.win, sent
+
+    def wait(self, w):
+        for _ in range(500):
+            self.app.update()
+            if not w.busy:
+                return
+            time.sleep(.01)
+
+    def test_signed_in_it_goes_without_the_browser(self):
+        w, sent = self.signed(7)
+        shown = w.text
+        with mock.patch.object(troublewin.webbrowser, "open") as opened:
+            w.github()                                                                        # die Rückfrage im Test sagt Nein
+            self.assertEqual(sent, [])
+            self.assertIn(w.head, self.dialogs[-1]["message"])                                # vorher steht da, was hinausgeht
+            with mock.patch("tkinter.messagebox.askyesno", lambda *a, **k: True):
+                w.github()
+            self.wait(w)
+            self.assertEqual(sent, [("[A.R.G.U.S.] falsches Ergebnis: Kaputt bei <name>", shown, signin.TOOL_API)])
+            opened.assert_called_once_with("https://github.com/Spock55000/STNH-Analysewerkzeug/issues/7")
+            w.github()                                                                        # noch einmal: fragt zuerst
+        self.assertIn("schon gemeldet", self.dialogs[-1]["message"])
+        self.assertEqual((len(sent), self.app.cfg[troublewin.DRAFT]), (1, {}))
+        w.boxes["got"].insert("end", " und noch etwas")
+        w.keep()
+        self.assertIn("noch etwas", self.app.cfg[troublewin.DRAFT]["got"])                    # Neues geht nicht verloren
+
+    def test_not_enabled_there_leads_to_the_browser(self):
+        w, sent = self.signed(signin.Closed("noch nicht freigegeben"))
+        with mock.patch.object(troublewin.webbrowser, "open") as opened, mock.patch.object(self.app, "copy_str") as copied, mock.patch("tkinter.messagebox.askyesno", lambda *a, **k: True):
+            w.github()
+            self.wait(w)
+        copied.assert_called_once()
+        self.assertTrue(opened.call_args[0][0].startswith(tb.ISSUE + "?title="))
+        self.assertIn("Kaputt", self.app.cfg[troublewin.DRAFT]["got"])
 
     def test_typed_text_comes_back(self):
         self.win.boxes["want"].insert("1.0", "MIDAS starten")

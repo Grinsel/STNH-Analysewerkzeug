@@ -1,5 +1,189 @@
 [
  {
+  "version": "1.160.2",
+  "datum": "27.12.2026",
+  "de": [
+   "Sicherheit: Alles Neue dieser Runde geprüft. Namen von Meldern und Dateinamen aus dem Berichte-Repo stehen nicht mehr im Protokoll"
+  ],
+  "en": [
+   "Security: everything new in this round was checked. Names of reporters and file names from the report repo are no longer in the log"
+  ],
+  "fi": [
+   "Turvallisuus: kaikki tämän kierroksen uusi tarkistettiin. Ilmoittajien nimet ja raporttirepon tiedostonimet eivät enää ole lokissa"
+  ]
+ },
+ {
+  "version": "1.160.1",
+  "datum": "27.12.2026",
+  "de": [
+   "„Problem melden“ erkennt mehr Schlüssel, Webhooks von Discord, gekürzte IPv6-Adressen und fremde Benutzernamen am Ende eines Pfads"
+  ],
+  "en": [
+   "“Report a problem” recognises more keys, Discord webhooks, shortened IPv6 addresses and other user names at the end of a path"
+  ],
+  "fi": [
+   "”Ilmoita ongelmasta” tunnistaa lisää avaimia, Discordin webhookit, lyhennetyt IPv6-osoitteet ja vieraat käyttäjänimet polun lopussa"
+  ]
+ },
+ {
+  "version": "1.160.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS: weniger falsche Alarme bei Eigenschaften. Abgeschaltete zählen nicht mehr, und die KI sieht, was Events damit machen",
+   "MIDAS findet zwei neue Fehlerarten ohne KI: doppelte Werte und falsche Vorstufen"
+  ],
+  "en": [
+   "MIDAS: fewer false alarms for traits. Disabled ones no longer count, and the AI sees what events do with them",
+   "MIDAS finds two new kinds of errors without AI: duplicate values and wrong previous tiers"
+  ],
+  "fi": [
+   "MIDAS: vähemmän vääriä hälytyksiä ominaisuuksissa. Käytöstä poistettuja ei enää lasketa, ja tekoäly näkee, mitä tapahtumat niillä tekevät",
+   "MIDAS löytää kaksi uutta virhelajia ilman tekoälyä: kaksinkertaiset arvot ja väärät edeltävät tasot"
+  ]
+ },
+ {
+  "version": "1.159.0",
+  "datum": "27.12.2026",
+  "de": [
+   "MIDAS schlägt Sammelfälle vor: Funde derselben Art und Zuständigkeit, zum Prüfen, Zusammenlegen und Anlegen"
+  ],
+  "en": [
+   "MIDAS suggests collective cases: findings of the same kind and responsibility, to check, merge and create"
+  ],
+  "fi": [
+   "MIDAS ehdottaa kokoomatapauksia: saman lajin ja vastuualueen löydöt tarkistettaviksi, yhdistettäviksi ja luotaviksi"
+  ]
+ },
+ {
+  "version": "1.158.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Hängt das Fenster, hält das Werkzeug mehr fest: Zustand bei Windows, letzte Bedienung, mehrere Blicke. Ein offenes Menü zählt nicht mehr als Fehler"
+  ],
+  "en": [
+   "If the window hangs, the tool records more: the state in Windows, your last actions, several looks. An open menu no longer counts as an error"
+  ],
+  "fi": [
+   "Jos ikkuna jumittuu, työkalu tallentaa enemmän: tilan Windowsissa, viimeisimmät toimet ja useita havaintoja. Avoin valikko ei enää ole virhe"
+  ]
+ },
+ {
+  "version": "1.157.1",
+  "datum": "27.12.2026",
+  "de": [
+   "„Regeln messen“ hat oben eine Anleitung in drei Schritten, und der Vorschlag sagt nicht mehr vorschnell „falsch“"
+  ],
+  "en": [
+   "“Measure rules” has a guide in three steps at the top, and the proposal no longer says “wrong” too soon"
+  ],
+  "fi": [
+   "”Mittaa säännöt” -ikkunassa on ylhäällä kolmivaiheinen ohje, eikä ehdotus enää sano hätäisesti ”väärin”"
+  ]
+ },
+ {
+  "version": "1.157.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Für Menschen mit Rot- oder Grünschwäche: ein Schalter unter „Aussehen“ zeigt gut und schlecht in Blau und Orange, in jedem Design"
+  ],
+  "en": [
+   "For people with red or green colour blindness: a switch under “Appearance” shows good and bad in blue and orange, in every design"
+  ],
+  "fi": [
+   "Puna- tai vihersokeille: valitsin kohdassa ”Ulkoasu” näyttää hyvän ja huonon sinisenä ja oranssina, jokaisessa teemassa"
+  ]
+ },
+ {
+  "version": "1.156.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Beim Feld „Reich“ schlägt das Werkzeug Namen vor: aus deinen Fällen, deinen Spielständen und der Mod"
+  ],
+  "en": [
+   "The field “Empire” now suggests names: from your cases, your save games and the mod"
+  ],
+  "fi": [
+   "Kenttä ”Imperiumi” ehdottaa nimiä: tapauksistasi, tallennuksistasi ja modista"
+  ]
+ },
+ {
+  "version": "1.155.3",
+  "datum": "27.12.2026",
+  "de": [
+   "„Abgleichen“ und „Fall holen“ stehen genauer im Protokoll, nur mit Nummern und Anzahlen",
+   "War beim Holen schon alles da, sagt das Werkzeug das deutlich"
+  ],
+  "en": [
+   "“Compare” and “Fetch case” are recorded in more detail in the log, only with numbers and counts",
+   "If everything was already there when fetching, the tool says so clearly"
+  ],
+  "fi": [
+   "”Vertaa” ja ”Hae tapaus” näkyvät lokissa tarkemmin, vain numeroina ja määrinä",
+   "Jos kaikki oli haettaessa jo olemassa, työkalu sanoo sen selvästi"
+  ]
+ },
+ {
+  "version": "1.155.2",
+  "datum": "27.12.2026",
+  "de": [
+   "Benchmarks: Die Tabelle der Läufe bleibt auch in einem niedrigen Fenster zu sehen",
+   "Benchmarks: „Neu bewerten“ steht mit einem Hinweis über der Tabelle, das Urteil von Hand erscheint nur bei Analysen"
+  ],
+  "en": [
+   "Benchmarks: the table of runs stays visible even in a low window",
+   "Benchmarks: “Rate again” is above the table with a note, the verdict by hand appears only for analyses"
+  ],
+  "fi": [
+   "Suorituskykytestit: ajojen taulukko pysyy näkyvissä myös matalassa ikkunassa",
+   "Suorituskykytestit: ”Arvioi uudelleen” on taulukon yläpuolella huomautuksen kera, käsin annettava arvio näkyy vain analyyseissä"
+  ]
+ },
+ {
+  "version": "1.155.1",
+  "datum": "27.12.2026",
+  "de": [
+   "Eine einzelne Nachricht im Verlauf mit dem Entwickler lässt sich löschen, mit „Rückgängig“"
+  ],
+  "en": [
+   "A single message in the history with the developer can be deleted, with “Undo”"
+  ],
+  "fi": [
+   "Yksittäisen viestin voi poistaa kehittäjän kanssa käydystä keskustelusta, ja sen voi kumota"
+  ]
+ },
+ {
+  "version": "1.155.0",
+  "datum": "27.12.2026",
+  "de": [
+   "Beim Melden ins Berichte-Repo gehen Grafikkarte und Arbeitsspeicher mit, beim Holen eines Falls kommen sie zurück",
+   "Nach dem Melden steht im Fenster, welche Dateien du noch anhängen musst"
+  ],
+  "en": [
+   "Reporting to the report repo now includes the graphics card and RAM, and fetching a case brings them back",
+   "After reporting, the window shows which files you still have to attach"
+  ],
+  "fi": [
+   "Raporttirepoon ilmoitettaessa mukaan lähtevät näytönohjain ja muisti, ja tapausta haettaessa ne palaavat",
+   "Ilmoituksen jälkeen ikkuna näyttää, mitkä tiedostot sinun on vielä liitettävä"
+  ]
+ },
+ {
+  "version": "1.154.0",
+  "datum": "27.12.2026",
+  "de": [
+   "„🛠 Problem melden“ steht jetzt auch unten rechts und hat ein Feld für den Titel",
+   "Wer bei GitHub angemeldet ist, meldet ein Problem mit dem Werkzeug direkt. Ohne Anmeldung sagt das Formular im Browser deutlich, was zu tun ist"
+  ],
+  "en": [
+   "“🛠 Report a problem” is now also at the bottom right and has a field for the title",
+   "If you are signed in to GitHub, you report a problem with the tool directly. Without signing in, the form in the browser says clearly what to do"
+  ],
+  "fi": [
+   "”🛠 Ilmoita ongelmasta” on nyt myös oikeassa alakulmassa, ja siinä on kenttä otsikolle",
+   "GitHubiin kirjautuneena ilmoitat työkalun ongelmasta suoraan. Ilman kirjautumista selaimen lomake kertoo selvästi, mitä tehdä"
+  ]
+ },
+ {
   "version": "1.153.1",
   "datum": "27.12.2026",
   "de": [

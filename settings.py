@@ -201,6 +201,14 @@ class Settings(tk.Toplevel):
             for n, (value, name) in enumerate(names.items()):
                 b = self.btn_looks[key, value] = ttk.Button(place, text=name, compound="top", command=lambda k=key, v=value: self._look(k, v))
                 b.grid(row=n // 4, column=n % 4, padx=(0, 6), pady=(0, 6))
+            if key == "theme":
+                line = ttk.Frame(place)
+                line.grid(row=2, column=0, columnspan=4, sticky="we")
+                self.var_safe = tk.BooleanVar(self, bool(app.cfg.get("safe_colours")))
+                box = ttk.Checkbutton(line, text="Bei Farbschwäche: Blau und Orange statt Grün und Rot", variable=self.var_safe, command=lambda: app.set_safe_colours(self.var_safe.get()))
+                box.log_name = "Farbschwäche"
+                box.pack(side="left", anchor="n")
+                ttk.Label(line, style="Muted.TLabel", justify="left", wraplength=int(330 * app.scale), text="„Hoher Kontrast“ ist Weiß auf Schwarz, für schwache Augen oder grelles Licht.").pack(side="left", padx=(int(16 * app.scale), 0))
         side = ttk.Frame(place)                              # neben der Form, sonst wird das Fenster bei 150 % zu hoch
         side.grid(row=0, column=3, sticky="ne", padx=(int(24 * app.scale), 0))
         line = ttk.Frame(side)

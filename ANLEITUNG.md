@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.153.1 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.160.2 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -21,6 +21,7 @@ Unter **⚙ Einstellungen → Aussehen** wählst du das **Icon** (Fadenkreuz ode
   Wird es eng, bricht jede Reihe mit Knöpfen um. Es fehlt nie etwas.
 - **⚙ Einstellungen** oben rechts, in jeder Stufe. Links wählst du den Bereich: **Allgemein** (Sprache, Fassung der Mod, Rechtschreibung, Übersicht nach dem Spielen), **Aussehen** (Farbe und Form an kleinen Bildern, Icon, Größe von 80 bis 150 %, Verknüpfung, alles zurück auf Standard), **Ordner** (Mod, Stellaris, Logs, Spielstände, gesicherte Stellaris-Stände; ✓ = gefunden), **KI**, **Meldungen** (Archiv, Tags), **Wartung** und **Über A.R.G.U.S.**. **🔎 Einrichtung prüfen** unter „Wartung“ zeigt mit ✓ und ✗, ob alles läuft, und sagt, was fehlt.
   Alles wirkt sofort. Steht ⚠ hinter „Ordner“, wurde einer nicht gefunden. Ein Klick auf den Mod-Ordner oben links öffnet gleich diesen Bereich.
+  **Bei Farbschwäche** (Aussehen) zeigt gut und schlecht in Blau und Orange statt in Grün und Rot, in jedem Design. Ein Zeichen oder Wort steht immer dabei. **Hoher Kontrast** ist etwas anderes: Weiß auf Schwarz, für schwache Augen oder grelles Licht.
 - **Farbe und Form** (unter ⚙), beides wirkt sofort und lässt sich frei kombinieren. Farben: Hell, Hellgrau, Grau, Schwarz, Dunkelblau, **Sternentag** und **Sternennacht**. Formen: **Klassisch** (wie früher), **Eckig** und **Rund**, die beiden mit Kopfzeile,
   orangem Knopf für das Wichtigste und dem Status in „Meldungen“ als farbigem Schild.
 - **Fassung der Mod** (auch unter ⚙): **Beta** oder **öffentliche Fassung** aus dem Steam-Workshop. Beim Umschalten liest das Werkzeug alles
@@ -247,6 +248,7 @@ wieder rückgängig machen und nicht als Lösung melden.
    **Betriebssystem** trägt das Werkzeug selbst ein, z. B. `Windows 11 25H2`, unter Linux auch Oberfläche und ob Stellaris direkt
    oder über Proton läuft. Auf einem anderen PC gespielt? Dann im Feld ändern. Rechnername und Seriennummern liest es nicht.
    **Stellaris von** nennt den Laden: Steam, GOG, Microsoft Store / Game Pass oder other. Ist das Werkzeug nicht sicher, bleibt das Feld leer. In den Bericht kommt nur der Name des Ladens, nie der Ordner.
+   Bei **Reich** kommen nach dem ersten Buchstaben Vorschläge: zuerst aus deinen Fällen, dann aus deinen Spielständen, dann die Reiche der Mod. Du kannst auch frei schreiben.
 3. **Lösung**: im Reiter Testmod **→ Bugreport (getestete Lösung)**. Ohne Markierung kommen alle ✓-Änderungen
    dieses Falls, dazu „Tried without success“ für die Fehlversuche. Neue Text-Schlüssel bekommen den Hinweis,
    wo sie hingehören. Ist keine Lösung getestet, schreibst du eine kurze Frage an den Entwickler und entfernst
@@ -394,6 +396,7 @@ Sicherungen aus `logs\backup`.
   Ist eine Liste nur wegen dieses Hakens leer, steht das dort, mit dem Knopf **Alle zeigen**. Das gilt auch für Lokalisierung und Log-Fehler.
 - **→ Fall anlegen** macht aus der gewählten Zeile einen Fall mit Codestelle, **CSV-Export** speichert die sichtbaren Zeilen.
 - **🔬 MIDAS – Großprüfung …** sieht einen ganzen Bereich durch: alle **Anführereigenschaften** (rund 1.080, auch, ob es beim Stufenaufstieg immer etwas zu wählen gibt), alle **Staatselemente** ohne Ursprünge (rund 300), die **Ratsposten**, die zu keinem Staatselement gehören (rund 40), oder die **Waffen** (rund 1.430): fehlende Kampfwerte, Namen und Icons, Verweise ins Leere und Stufen, die schwächer sind als ihr Vorgänger. Der Bereich **Traditionen** (rund 570) nimmt Traditionen, Kategorien und Aufstiegsvorteile mit allen Varianten je Reich durch: Texte, leere Tooltips, fehlende Wirkung und Verweise ins Leere. Der Bereich **Ursprünge** (rund 75, dazu 112 vorgegebene Reiche) sieht nach, ob es Startsystem, Startflagge, Eigenschaften und die Gaben beim Start gibt. Abgeschaltete werden nur gezählt. Dazu kommt der Bereich **Verweise in Texten**.
+  - **Bei den Eigenschaften** zählt „randomized = no“ ohne Wirkung als abgeschaltet, wenn kein Skript sie nennt. Ohne KI fallen auch auf: derselbe Wert zweimal in einem Block mit verschiedenen Zahlen, und eine Stufe, die nicht ihre Vorstufe ersetzt. Die KI sieht zu einer Eigenschaft auch, was Events und Skriptwerte mit ihr machen.
   - **▶ Prüfen, ohne KI** (wenige Sekunden) findet, was sicher ist: Text fehlt, ist auf Deutsch noch Englisch oder zeigt einen Schlüssel; eine Eigenschaft hat keine Wirkung; das Grundgewicht ist
     mindestens dreimal so groß oder klein wie im Grundspiel. Höhere Stufen ohne eigenen Text zählen nicht, sie benutzen den der ersten.
     Bei Staatselementen: Texte, Namen der Modifikatoren im Tooltip, Texte des Ratspostens und Gebäude, die der Text nennt, die es aber nicht gibt oder die abgeschaltet sind.
@@ -414,6 +417,7 @@ Sicherungen aus `logs\backup`.
   - **Unbestätigtes geht nicht hinaus:** Ein Fall aus einem Verdacht trägt das Schild „Unbestätigt“. Kopieren für Discord, Melden ins Berichte-Repo und der Status „bereit“ sind gesperrt, bis Claude den Fund bestätigt oder du ihn im Spiel gesehen hast. **Trotzdem melden …** geht nach einer Rückfrage, dann steht es ganz oben im Bericht. Fälle, die du selbst angelegt hast, sind nie gesperrt.
   - **Weiterarbeiten, während MIDAS läuft:** Fälle öffnen, bearbeiten, anlegen, melden, Status, Tags, Verlauf mit Entwicklern, Testplan und Testmod gehen weiter. Gesperrt ist nur, was KI oder Suche braucht, und der Wechsel des Mod-Ordners. Ein Klick darauf nennt unten den Grund. Oben links steht, wie weit MIDAS ist, ein Klick holt das Fenster nach vorn.
   - Eine Zeile ist eine Ursache. Zeilen markieren und **Entwürfe anlegen**: ein Entwurf je Zeile. Wofür es schon einen Fall gibt, steht grau da.
+  - **💡 Sammelfälle vorschlagen …** (rechts neben der Suche) fasst neue Funde nach festen Regeln zusammen, ohne KI: gleiche Art des Fehlers und gleiche Zuständigkeit. Vorgewählt sind nur sichere und bestätigte, Widerlegtes fehlt. Du kannst Funde herausnehmen oder dazunehmen, Vorschläge zusammenlegen und den Titel ändern. Gibt es schon einen passenden Sammelfall, schlägt das Werkzeug vor, dort anzuhängen. Angelegt wird nur, was du markierst.
   - **Als ein Sammelfall …** legt alle markierten Funde in einen einzigen Fall, eine Zeile je Fund mit Datei und Zeile, auf Deutsch in der Beschreibung und auf Englisch im Bericht. Den Titel kannst du ändern. Du kannst sie auch an einen
     bestehenden Fall anhängen: Was dort schon steht, kommt nicht doppelt. Ist der Fall schon gemeldet, bekommst du dazu einen kurzen englischen Nachtrag zum Kopieren. Jeder Fund im Sammelfall gilt danach in der Großprüfung als bekannt.
 
@@ -493,7 +497,7 @@ Läuft das Werkzeug beim Spielen nebenher, zeigt es nach dem Beenden von Stellar
 - **Bewertet wird ohne KI**, Claude wird nie gefragt. Eine Gesamtnote gibt es nicht: Gefundene Fehler, falsche Alarme und Zeit stehen nebeneinander. „Zitat falsch“ zählt Behauptungen, die sich nicht belegen ließen,
   „Anderer Grund“ Meldungen zu einem fehlerhaften Eintrag, die den eigentlichen Fehler nicht nennen. Drei echte Einträge lassen sich aus dem, was die KI sieht, **nicht entscheiden**. Sie stehen in einer eigenen Spalte und sind kein falscher Alarm.
 - Eine Aufgabe anklicken zeigt unten Antwort und Lösung. Bei einer Analyse kannst du das **Urteil ändern**, denn Suchmuster können sich irren. Es steht dann „von Hand“ dabei.
-- **↻ Neu bewerten** erscheint anklickbar, wenn Läufe aus einer älteren Version da sind („alte Bewertung“). Es bewertet die gespeicherten Antworten nach den heutigen Regeln, ohne KI und in Sekunden. Urteile von Hand bleiben.
+- **↻ Neu bewerten** erscheint über der Tabelle, wenn Läufe aus einer älteren Version da sind, mit ihrer Anzahl („6 Läufe haben eine alte Bewertung“). Es bewertet die gespeicherten Antworten nach den heutigen Regeln, ohne KI und in Sekunden. Urteile von Hand bleiben.
   Bis dahin stehen alte und neue Läufe nicht im selben Vergleich. Für mittel und groß muss dieselbe Fassung der Einträge installiert sein.
 - **Anhalten und fortsetzen** geht jederzeit, auch nach einem Neustart. Gespeichert wird nach jeder Aufgabe, in `benchmarks/ergebnisse`.
 - **Nie neben Stellaris:** Läuft das Spiel, startet nichts. Startest du es währenddessen, bricht die Aufgabe sofort ab. Danach geht es erst auf einen Klick weiter.
@@ -505,7 +509,7 @@ Läuft das Werkzeug beim Spielen nebenher, zeigt es nach dem Beenden von Stellar
 
 **📐 Regeln messen …** (oben im Fenster „Benchmarks“) zeigt, ob eine neue Regel in `regeln.md` der lokalen KI wirklich hilft:
 
-1. **Woran die lokale KI scheitert:** alle Fälle, zu denen es eine Antwort der lokalen KI und eine geklärte Ursache gibt, beides nebeneinander. Geklärt ist sie von Claude, vom Entwickler (Verlauf) oder durch den Status ab „bestätigt“. Du wählst **richtig**, **teilweise** oder **falsch**, das Werkzeug schlägt nur etwas vor.
+1. **Woran die lokale KI scheitert:** alle Fälle, zu denen es eine Antwort der lokalen KI und eine geklärte Ursache gibt, beides nebeneinander. Geklärt ist sie von Claude, vom Entwickler (Verlauf) oder durch den Status ab „bestätigt“. Du wählst **richtig**, **teilweise** oder **falsch**, das Werkzeug schlägt nur etwas vor. Bei wenig Übereinstimmung steht dort „unklar, bitte lesen“: Dieselbe Ursache lässt sich mit anderen Namen beschreiben.
 2. **☁ Regelentwurf aus markierten Fehlgriffen** fragt Claude nach höchstens drei allgemeinen Regeln. Nennt ein Entwurf etwas aus einem Fall, steht eine Warnung dabei. Du kannst ihn ändern oder selbst Regeln schreiben.
 3. **▶ Vergleichen** lässt dasselbe Modell dieselben Fälle zweimal lösen, mit den Regeln von heute und mit dem Entwurf. Fälle, aus denen die Regel stammt, zählen getrennt: Bei ihnen sieht jede Regel gut aus.
 
@@ -531,9 +535,10 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   Fall oder KI, Fehler stehen immer dabei. Strg + F sucht, „📂 Ordner öffnen“ führt zu den Dateien. Wer hochrollt, liest in Ruhe weiter.
 - **Verlauf** (daneben): alle Statusmeldungen seit dem Start. Beide Fenster merken sich ihren Platz und gehen beim nächsten Start wieder auf,
   wenn sie beim Beenden offen waren.
-- **🛠 Problem mit A.R.G.U.S. melden …** (⚙ Einstellungen → Wartung und → Über, im Debug-Verlauf, nach einem Fehler im Werkzeug steht „⚠“ am Knopf): für Fehler im Werkzeug selbst, nicht in der Mod. Der frühere Absturzbericht steckt darin.
-  Drei kurze Felder, dazu stellt das Werkzeug selbst zusammen: Version, Abstürze und Programmfehler, das Ergebnis von „Einrichtung prüfen“, einige Einstellungen, welche KI benutzt wurde und die letzten Knöpfe. **Der offene Fall**, **die letzte Anfrage an eine KI** und **ein Bild** kommen nur mit, wenn du es willst. Bei einem falschen Ergebnis der KI bitte die Anfrage mitgeben.
-  Schlüssel, Anmeldungen, dein Name, der Name deines Rechners, volle Pfade und Adressen aus deinem Netz nimmt das Werkzeug heraus. Unten steht alles, was hinausgeht, du kannst es ändern. **📋 Kopieren** und **💾 Speichern …** zum Weitergeben, **↗ Auf GitHub melden …** öffnet das öffentliche Formular in diesem Repo. Von selbst wird nichts verschickt.
+- **🛠 Problem melden** (kleiner Knopf unten rechts, auch in ⚙ Einstellungen → Wartung und → Über und im Debug-Verlauf, nach einem Fehler im Werkzeug steht „⚠“ am Knopf): für Fehler im Werkzeug selbst, nicht in der Mod. Der frühere Absturzbericht steckt darin.
+  Ein Titel und drei kurze Felder, dazu stellt das Werkzeug selbst zusammen: Version, Abstürze und Programmfehler, das Ergebnis von „Einrichtung prüfen“, einige Einstellungen, welche KI benutzt wurde und die letzten Knöpfe. **Der offene Fall**, **die letzte Anfrage an eine KI** und **ein Bild** kommen nur mit, wenn du es willst. Bei einem falschen Ergebnis der KI bitte die Anfrage mitgeben.
+  Schlüssel, Anmeldungen, dein Name, der Name deines Rechners, volle Pfade und Adressen aus deinem Netz nimmt das Werkzeug heraus. Unten steht alles, was hinausgeht, du kannst es ändern. **📋 Kopieren** und **💾 Speichern …** zum Weitergeben, **🌐 Auf GitHub melden …** legt den Bericht öffentlich in diesem Repo an. Mit einer Anmeldung bei GitHub geht das direkt, vorher siehst du Titel und Text. Ohne Anmeldung öffnet sich der Browser: Der Titel steht dort schon, den Bericht fügst du mit Strg + A und Strg + V ein. Von selbst wird nichts verschickt.
+  Hängt das Fenster länger als 15 Sekunden, hält das Werkzeug fest, wo es stand, was du zuletzt bedient hast und was Windows über das Fenster weiß, nach 60 Sekunden und dann alle 5 Minuten noch einmal. War nur ein Menü offen oder wurde das Fenster festgehalten, steht das im Protokoll und zählt nicht als Fehler. Titel anderer Fenster schreibt es nie auf.
   **🗑 Alte Einträge löschen** legt die Protokolle der Abstürze, Hänger und Programmfehler in den Papierkorb.
   Ist Windows selbst abgestürzt (Bluescreen) oder ging der PC ohne Herunterfahren aus, steht das mit Code und Uhrzeit dabei. Dafür liest das Werkzeug beim nächsten Start das Ereignisprotokoll von Windows, ohne Adminrechte.
   Nach einem Absturz fragt das Werkzeug beim nächsten Start danach. Das passiert auch, wenn Windows es beim Herunterfahren beendet.
@@ -619,7 +624,8 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **🌐 Ins Berichte-Repo melden …** (Reiter Bugreport, unter dem Paket-Ordner) legt den Bericht öffentlich auf GitHub an. Der Weg nach Discord bleibt daneben.
   - Einmal **Bei GitHub anmelden:** Das Werkzeug zeigt einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie. Gib nie einen Code ein, den dir jemand anderes geschickt hat. Der Zugang liegt im Anmeldespeicher von Windows, **Abmelden** löscht ihn.
   - Die Vorschau zeigt genau, was öffentlich wird. Erst **🌐 Öffentlich melden** schickt es ab. Danach steht der Link im Fall.
-  - Dateien kann das Werkzeug dort nicht anhängen. Es öffnet den Bericht und den Ordner, zieh sie im Browser in einen Kommentar. Spielstände und Logs vorher über die Seite [files.html](https://spock55000.github.io/stnh-reports/files.html) schicken.
+  - Dateien kann das Werkzeug dort nicht anhängen. Nach dem Melden steht im Fenster, **welche Dateien du noch anhängen musst**, mit Knöpfen für Ordner und Bericht. Zieh sie im Browser in einen Kommentar. Spielstände und Logs vorher über die Seite [files.html](https://spock55000.github.io/stnh-reports/files.html) schicken, auch dafür ist ein Knopf da.
+  - Grafikkarte und Arbeitsspeicher gehen mit, wenn sie im Bugreport stehen.
 - **🔄 Abgleichen** (oben in „Meldungen“) vergleicht deine Fälle mit dem Berichte-Repo, nur lesend. Zugeordnet wird über den Link zum Beitrag.
   - **Neu im Repo:** Markierte holen, auch mehrere auf einmal. Steht dahinter „Vielleicht dasselbe wie“, geht es um dasselbe Event oder denselben Schlüssel.
   - **Anderer Status:** Beide Stände nebeneinander, das Werkzeug schlägt den weiteren vor. **Der vom Repo**, **Meiner bleibt** oder **Später** entscheidest du. Nach „Meiner bleibt“ fragt es erst wieder, wenn sich eine Seite ändert.
@@ -634,6 +640,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **💬 Entwickler …** (in der Fehlersuche als Schritt 6, sobald der Fall gemeldet ist, im Bugreport neben „Status des Falls“ und in „Meldungen“ für den markierten Fall, dort auch im Rechtsklick; in Klammern steht die Zahl der Nachrichten): Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text hier ein. Der Fall bekommt so einen Verlauf, links stehen alle Nachrichten, rechts die gewählte. Speichern geht ohne KI.
   - **Das ist:** Wähle, was für eine Nachricht es ist: Frage, Fehler bestätigt, Lösung bestätigt, Ist eingebaut, Entfernt, Bitte testen, So gewollt oder Nur zur Kenntnis. Darunter steht, wie es weitergeht. Nennt die Nachricht nur einen Teil der Schlüssel aus dem Fall, steht auch das da, bevor du den Status wechselst. Passt dazu ein anderer Status des Falls, steht er darunter, mit **Status übernehmen** stellst du ihn um. Von selbst ändert er sich nie.
     Den Status siehst und änderst du auch oben im Fenster, es ist derselbe wie im Bugreport. Dahinter steht, wie er im Forum heißt, zum Beispiel „bitte nachtesten · Pending Beta Testing“.
+  - **🗑 Löschen** über der Nachricht (oder Entf auf ihrer Karte) entfernt genau diese eine, nach einer Rückfrage. **↶ Rückgängig** holt sie zurück, solange das Fenster offen ist.
   - **Am falschen Platz eingefügt?** Steht der Text eines Entwicklers in „KI-Analyse“, hilft dort der Rechtsklick **In den Verlauf mit Entwicklern verschieben**. Eine frühere Analyse kommt dabei zurück.
   - **☁ Mit Claude prüfen** schreibt dir eine kurze Erklärung und eine englische Antwort für Discord. Was das Team entscheiden muss, zum Beispiel ab welchem Jahr etwas sinnvoll ist, kennzeichnet Claude als Vorschlag. Die Antwort kannst du ändern. Steht dort schon etwas von dir, bleibt es: **Antwort von Claude übernehmen** tauscht, und zurück geht es genauso. Eine frühere Erklärung steht unter der neuen.
   - **📋 Antwort kopieren** legt sie in die Zwischenablage, danach gilt die Nachricht als beantwortet. Von selbst wird nichts verschickt.

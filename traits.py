@@ -3,7 +3,7 @@ Bereich „Anführereigenschaften“ der Großprüfung (sweep.py): auflisten, oh
 
   collect   alle Eigenschaften für Anführer aus common/traits der Mod, höhere Stufen bei ihrer ersten
   sure      was sich ohne KI sicher sagen lässt: Texte, Wirkung, Grundgewicht
-  tell      eine Eigenschaft als Text für die KI
+  tell      eine Eigenschaft als Text für die KI, more dazu: wo Events und Skriptwerte sie abfragen
 Was beim Stufenaufstieg zu wählen ist, prüft levelup.py.
 
 Höhere Stufen ohne eigenen Text sind kein Fehler: Das Spiel nimmt dort den Text der ersten Stufe.
@@ -16,13 +16,13 @@ from pathlib import Path
 
 import levelup
 import sweepbase
-from sweepbase import acting, NUMBER, TEXT, Finding, Item, check_text, parse, said, short, values, variables
+from sweepbase import acting, MAYBE, NUMBER, TEXT, Finding, Item, check_text, parse, said, short, values, variables
 
 NAME, ENGLISH = "Anführereigenschaften", "Leader trait"
 FOLDER = "common/traits/"
 CLASSES = {"commander": "Kommandant", "official": "Beamter", "scientist": "Forscher", "legend": "legendär"}
-WIRKUNG, GEWICHT = "Keine Wirkung", "Grundgewicht"
-KINDS = (TEXT, WIRKUNG, GEWICHT, levelup.AUFSTIEG)
+WIRKUNG, GEWICHT, DOPPELT, ERSETZT = "Keine Wirkung", "Grundgewicht", "Doppelter Wert", "Falsche Vorstufe"
+KINDS = (TEXT, WIRKUNG, GEWICHT, DOPPELT, ERSETZT, levelup.AUFSTIEG)
 FAR = 3.0                                        # so viel mehr oder weniger als im Grundspiel gilt als starke Abweichung
 # Blöcke und Angaben, die im Spiel etwas bewirken. Wer nichts davon hat, zeigt höchstens Text an
 EFFECTS = re.compile(r"modifier$|^on_gained_effect$|^(?:immortal_leaders|ftl_inhibitor|can_retreat|assembly_score|fleet_specialization_tag)$")
@@ -31,6 +31,7 @@ TOOLTIPS = ("custom_tooltip", "custom_tooltip_with_modifiers", "custom_subtitle"
 NOISE = {"inline_script", "icon", "selectable_weight", "ai_weight", "trade_acceptance_weight", "opposites", "leader_potential_add", "sorting_priority", "allowed_archetypes"}
 # Eine Abfrage kann die Wirkung sein: has_trait = x, oder x als Parameter eines Auslösers. Wer sie nur vergibt (add_trait, 4 = x), zählt nicht
 ASKED = re.compile(r"\b(?:has_\w*trait\w*|[A-Z][A-Z0-9_]*)\s*=\s*\"?([A-Za-z_]\w*)")
+ACTS = ("events/", "common/on_actions/", "common/scripted_effects/", "common/script_values/")
 MENTION = re.compile(r"#.*?\b([\w\-]+\.txt)\b")
 
 
@@ -83,6 +84,7 @@ class World(sweepbase.World):
     old: dict[str, Trait] = field(default_factory=dict)      # Eigenschaften des Grundspiels
     old_vars: dict[str, str] = field(default_factory=dict)
     used: dict[str, str] = field(default_factory=dict)       # Eigenschaft -> Stelle, die sie außerhalb von common/traits nennt
+    acted: dict[str, list[tuple[str, int]]] = field(default_factory=dict)      # Eigenschaft -> Stellen in Events, Skripteffekten und Skriptwerten, die etwas von ihr abhängig machen
 
     @property
     def traits(self) -> dict[str, Trait]:
@@ -110,7 +112,56 @@ def build(ix, index, game_root: Path) -> World:
         for no in sorted(acting(lines, set(asked))) if asked else ():      # nur, wo auch etwas davon abhängt
             for key in asked[no]:
                 w.used.setdefault(key, f"{rel}:{no}")
+                if rel.startswith(ACTS):
+                    w.acted.setdefault(key, []).append((rel, no))
+    gone = _off(w)
+    w.items = {k: t for k, t in w.items.items() if k not in gone}
+    w.skipped = len(gone)
     return w
+
+
+def _off(w: World) -> set[str]:
+    """Abgeschaltet: „randomized = no“, ohne Wirkung, und kein Skript nennt sie. Nur ganze Familien, sonst wäre eine Stufe noch zu bekommen."""
+    families: dict[str, list[Trait]] = {}
+    for t in w.traits.values():
+        families.setdefault(t.base, []).append(t)
+    idle = {b: f for b, f in families.items() if all("no" in t.get("randomized") and "yes" not in t.get("starting_ruler_trait") and t.key not in w.used and not _acts(w, t) for t in f)}
+    if not idle:
+        return set()
+    names = {t.key.lower(): b for b, f in idle.items() for t in f}
+    word = re.compile(r"(?<!\w)(?:" + "|".join(sorted(map(re.escape, names), key=len, reverse=True)) + r")(?!\w)", re.I)
+    for rel, lines in w.lines.items():
+        if rel.endswith(".txt") and not rel.startswith((FOLDER, "common/name_lists/", "common/random_names/")):
+            text = "\n".join(lines)
+            if word.search(text):                            # Kommentare zählen nicht
+                for line in lines:
+                    for m in word.finditer(line.split("#", 1)[0]):
+                        idle.pop(names[m[0].lower()], None)
+    return {t.key for f in idle.values() for t in f}
+
+
+def twice(body: list) -> list[tuple[str, str, list[str]]]:
+    """[(Block, Name, verschiedene Werte)]: derselbe Wert mehrmals im selben Block mit Modifikatoren."""
+    out = []
+    for k, v in body:
+        if isinstance(v, list) and k.endswith("modifier"):
+            seen: dict[str, list[str]] = {}
+            for name, x in v:
+                if name and isinstance(x, str) and (NUMBER.fullmatch(x) or x.startswith("@")):
+                    seen.setdefault(name, []).append(x)
+            out += [(k, name, list(dict.fromkeys(xs))) for name, xs in seen.items() if len(set(xs)) > 1]
+    return out
+
+
+def replaced(w: World, t: Trait) -> tuple[list[str], str]:
+    """(was sie ersetzt, was sie ersetzen müsste). Nur bei nummerierten Stufen: Ohne Nummer ist eine andere Vorstufe oft gewollt."""
+    old = [v for x in t.get("replace_traits") for v in ([x] if isinstance(x, str) else [y for _, y in x if isinstance(y, str)])]
+    m = re.fullmatch(r"(.+)_(\d+)", t.key)
+    if not old or not m or int(m[2]) < 2:
+        return old, ""
+    want = f"{m[1]}_{int(m[2]) - 1}"
+    want = want if want in w.traits else m[1] if m[2] == "2" and m[1] in w.traits else ""
+    return old, want if want and want not in old else ""
 
 
 def tooltip_keys(t: Trait) -> list[str]:
@@ -174,6 +225,12 @@ def sure(w: World) -> list[Finding]:
                                    ("has a tooltip but no effect" if tip else "has neither an effect nor a tooltip") + (", but it has an effect in the base game" if lost else "")
                                    + ". No modifier, no effect, and no script checks for it"))
     for t in w.traits.values():
+        for block, name, xs in twice(t.body):
+            out.append(Finding(DOPPELT, t.key, f"doppelt {t.base} {block} {name}", f"In {block} steht {name} mehrmals, mit verschiedenen Werten: {', '.join(xs)}", f"`{block}` contains `{name}` more than once with different values: {', '.join(xs)}"))
+        old, want = replaced(w, t)
+        if want:
+            out.append(Finding(ERSETZT, t.key, f"ersetzt {t.key}", f"replace_traits nennt {', '.join(old)}, die Stufe davor heißt aber {want}. Beim Aufstieg bliebe sie stehen", f"`replace_traits` names {', '.join(f'`{x}`' for x in old)}, but the tier before is `{want}`", level=MAYBE))
+    for t in w.traits.values():
         old = w.old.get(t.key)
         (said, now), (was_said, was) = weight(t, w.vars), weight(old, w.old_vars) if old else ("", None)
         if now is None or was is None or now == was:
@@ -200,6 +257,7 @@ CHECKS = {
 CONTEXT = """Es geht um Eigenschaften von Anführern. Klassen: Kommandant (commander: Flotten, Armeen, auch Planeten), Beamter (official: Planeten, Sektoren, Diplomatie), Forscher (scientist: Forschungsschiffe, Forschung, auch Planeten), legendär (legend).
 Wo eine Wirkung gilt: modifier und fleet_modifier = dort, wo der Anführer eingesetzt ist; planet_modifier = als Gouverneur; sector_modifier = im ganzen Sektor; councilor_modifier = im Rat, das geht mit jeder Klasse; self_modifier = beim Anführer selbst.
 Werte mit _mult sind Anteile: 0.05 heißt +5 %. Bei Kosten, Unterhalt (upkeep) und Zeit ist ein negativer Wert gut.
+Steht unter dem Eintrag „Wirkt auch über ein Skript“, kommt ein Teil der Wirkung von dort: Dass sie im Eintrag selbst fehlt, ist dann kein Fehler.
 Normal und kein Fehler: Höhere Stufen haben andere Werte und eigene Tooltips. „-10 %“ im Text und -0.1 im Skript sind dasselbe. Der Text nennt nicht jede Wirkung. „friendly territory“ und „friendly systems“ meinen dasselbe. Was in [ ] steht, ersetzt das Spiel."""
 def classes(t: Trait) -> list[str]:
     return [CLASSES.get(x, x) for v in t.get("leader_class") for x in ([v] if isinstance(v, str) else [y for _, y in v if isinstance(y, str)])]
@@ -217,6 +275,21 @@ def tell(w: World, t: Trait) -> str:
     names = {k.split("/")[1] for k in values(t)}
     named = [f"{n} = {text}" for n in sorted(names) if (text := next((x for k in (f"mod_{n}", f"MOD_{n.upper()}") if (x := said(w, "english", k))), "") or "")]
     return "\n".join(out + (["Bedeutung: " + "; ".join(named[:10])] if named else []))
+
+
+def more(w: World, t: Trait) -> str:
+    """Wo Events, Skripteffekte und Skriptwerte etwas von der Eigenschaft abhängig machen, höchstens zwei Stellen. Steht nicht in tell: Daran hängt, ob ein Ergebnis noch gilt."""
+    out = []
+    order = lambda p: (("common/script_values/", "common/scripted_effects/", "common/on_actions/", "events/").index(next(x for x in ACTS if p[0].startswith(x))), p)
+    seen: set[str] = set()
+    for rel, no in sorted(w.acted.get(t.key, []), key=order):
+        if rel in seen or len(out) == 2:
+            continue
+        seen.add(rel)
+        lines = [" ".join(x.split("#", 1)[0].split()) for x in w.lines[rel][max(0, no - 3):no + 9]]
+        text = re.sub(r"\n(?=\}(?:\n|$))", " ", "\n".join(x for x in lines if x))      # schließende Klammern ans Ende der Zeile davor
+        out.append(f"{rel}:{no}\n{text[:400]}")
+    return "Wirkt auch über ein Skript, Ausschnitt:\n" + "\n".join(out) if out else ""
 
 
 def excused(w: World, t: Trait, letter: str) -> bool:

@@ -78,7 +78,46 @@ class WithoutAi(Case):
         self.assertIn("verweist auf prospect_events.txt, dort kommt sie nicht vor", note)
         self.assertEqual(self.notes("leader_trait_by_event"), [])                              # ein Skript fragt sie ab
         self.assertEqual(self.notes("leader_trait_inline"), [])                               # die Wirkung kommt aus dem Baustein
-        self.assertIn("kann Absicht sein", " ".join(self.notes("leader_trait_empty")))
+        self.assertEqual(("leader_trait_empty" in self.w.traits, self.w.skipped), (False, 1))  # randomized = no, und niemand vergibt sie: abgeschaltet
+        lines = self.w.lines | {"events/f.txt": ["add_trait = LEADER_TRAIT_EMPTY # x"]}
+        w = BUILD(SimpleNamespace(lines=lines, vanilla=set()), SimpleNamespace(entries=self.w.texts), self.root)
+        self.assertEqual(w.skipped, 0)
+        self.assertIn("kann Absicht sein", " ".join(f.note for f in traits.sure(w) if f.key == "leader_trait_empty"))
+
+    NEW = """
+crew = { leader_class = { official } fleet_modifier = { a_mult = 0.1 b_mult = 0.1 b_mult = 0.1 a_mult = -0.5 } OR = { has_trait = x has_trait = y } }
+crew_2 = { leader_class = { official } replace_traits = { crew } modifier = { x_mult = 1 } }
+crew_3 = { leader_class = { official } replace_traits = { other_2 } modifier = { x_mult = 1 } }
+rear = { leader_class = { official } replace_traits = { crew } modifier = { x_mult = 1 } }
+other_2 = { leader_class = { official } replace_traits = { crew } modifier = { x_mult = 1 } }
+"""
+
+    def test_two_values_and_the_wrong_tier_before(self):
+        found = [(f.kind, f.key, f.level) for f in traits.sure(world(self.root, self.NEW)) if f.kind in (traits.DOPPELT, traits.ERSETZT)]
+        self.assertEqual(found, [(traits.DOPPELT, "crew", "sicher"), (traits.ERSETZT, "crew_3", "Verdacht")])      # gleiche Werte, Bedingungen und Stufen ohne Nummer zählen nicht
+
+    def test_the_ai_sees_what_scripts_do_with_it(self):
+        t, other = self.w.traits["leader_trait_by_event"], self.w.traits["leader_trait_good"]
+        self.assertIn("events/e.txt:1\nhas_trait = leader_trait_by_event", sweep.told(traits, self.w, t))
+        self.assertNotIn("Ausschnitt", sweep.told(traits, self.w, other) + traits.tell(self.w, t))
+        st = sweep.State(self.root / "g" / "x.json")
+        claim = [{"check": "A", "quote": "x", "why": "y"}]
+        st.add(traits, self.w, {k: claim if k in (t.key, other.key) else [] for k in self.w.traits}, "m")
+        self.assertEqual(st.todo(traits, self.w), [])
+        for v in st.items.values():
+            v.pop("more")                                                                     # Stand aus einer älteren Version
+        self.assertEqual([x.key for x in st.todo(traits, self.w)], [t.key])                    # nur der Verdacht, über den es jetzt mehr zu wissen gibt
+        self.assertEqual(st.items[t.key]["found"], claim)                                     # bis dahin bleibt er stehen
+
+    def test_line_numbers_follow_the_file(self):
+        st = sweep.State(self.root / "g" / "y.json")
+        st.add(traits, self.w, {k: [] for k in self.w.traits}, "m")
+        before = {k: v["place"] for k, v in st.items.items()}
+        moved = world(self.root, "# neu\n# neu\n" + MOD.replace("unity_produces_mult = 0.10", "unity_produces_mult = 0.15"))
+        st.checked(traits, moved, "b")
+        got = {k: int(v["place"].rpartition(":")[2]) - int(before[k].rpartition(":")[2]) for k, v in st.items.items()}
+        self.assertEqual(got.pop("leader_trait_good"), 0)                                     # geändert: kommt ohnehin noch einmal dran
+        self.assertEqual(set(got.values()), {2})
 
     def test_base_weight(self):
         """Prüffall aus dem Auftrag: 200 statt 25."""

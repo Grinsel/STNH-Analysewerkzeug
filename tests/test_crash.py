@@ -2,6 +2,7 @@
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -13,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 import bluescreen  # noqa: E402
 import crash  # noqa: E402
 import journal  # noqa: E402
+import winstate  # noqa: E402
 
 
 class Crash(unittest.TestCase):
@@ -114,6 +116,8 @@ class Crash(unittest.TestCase):
     def test_hang_is_noted_once_and_ends(self):
         seen = []
         run = crash.Run(self.debug, "1", seen.append, hang=.2)
+        notes, run.recent = [], lambda: "Knopf Suchen"
+        run.note = lambda kind, text: notes.append(text)
         run.start()
         self.addCleanup(run.stop)
         time.sleep(.5)
@@ -126,6 +130,8 @@ class Crash(unittest.TestCase):
         time.sleep(.5)                                                      # hängt weiter: kein zweiter Eintrag
         text = log()
         self.assertEqual(text.count("reagiert seit"), 1)
+        self.assertIn("Letzte Bedienung:\nKnopf", text)
+        self.assertIn("reagiert seit", "".join(notes))                      # Beginn auch im laufenden Protokoll
         self.assertIn("test_hang_is_noted_once_and_ends", text)             # die Stelle, an der das Fenster stand
         self.assertNotIn("reagiert wieder", text)
         while not seen and time.time() < end:
@@ -133,6 +139,52 @@ class Crash(unittest.TestCase):
             time.sleep(.03)
         self.assertIn("reagiert wieder", log())
         self.assertEqual(len(seen), 1)
+        self.assertIn("reagiert wieder", notes[-1])
+
+    def hung(self, states, last=.95):
+        """Ein Hänger, bei dem Windows der Reihe nach diese Zustände nennt. Ergebnis: (haenger.log, Protokoll, gemeldet)"""
+        seen, notes, left = [], [], list(states)
+        with mock.patch.object(crash, "AGAIN", (.4, .7)), mock.patch.object(crash.winstate, "look", lambda thread: left.pop(0) if len(left) > 1 else left[0]):
+            run = crash.Run(self.debug, "1", seen.append, hang=.2)
+            run.note = lambda kind, text: notes.append(text)
+            run.start()
+            self.addCleanup(run.stop)
+            run.beat()
+            end = time.time() + 20
+            while len(notes) < 3 and time.time() < end:
+                time.sleep(.02)
+            while not notes[-1].startswith("reagiert wieder") and time.time() < end:
+                run.beat()
+                time.sleep(.03)
+            run.stop()
+        f = self.debug / "haenger.log"
+        return f.read_text(encoding="utf-8") if f.exists() else "", notes, seen
+
+    def test_looked_at_again_but_not_for_ever(self):
+        text, notes, seen = self.hung([winstate.State(front=True, idle=3)])
+        self.assertEqual((text.count("=== "), text.count("immer noch"), len(notes), len(seen)), (1, 2, 4, 1))
+        self.assertEqual(text.count("im Vordergrund ja, minimiert nein, letzte Eingabe am PC vor 3 s"), 3)
+
+    def test_an_open_menu_is_no_failure(self):
+        text, notes, seen = self.hung([winstate.State(menu=True)])
+        self.assertEqual((text, seen), ("", []))
+        self.assertIn("ein Menü ist offen. Kein Fehler", notes[0])
+
+    def test_a_menu_first_and_then_really_stuck(self):
+        text, notes, seen = self.hung([winstate.State(moving=True), winstate.State()])
+        self.assertIn("das Fenster wird festgehalten", notes[0])
+        self.assertEqual((text.count("=== "), len(seen)), (1, 1))
+
+    def test_never_the_title_of_another_window(self):
+        """Weder Titel noch Programm: Danach darf winstate.py gar nicht erst fragen."""
+        code = (ROOT / "winstate.py").read_text(encoding="utf-8")
+        for name in ("GetWindowText", "GetClassName", "ModuleFileName", "ProcessImageName", "SendMessage"):
+            self.assertNotIn(name, code)
+
+    @unittest.skipUnless(sys.platform == "win32", "nur Windows")
+    def test_what_windows_says_about_this_process(self):
+        got = winstate.look(threading.get_native_id())
+        self.assertTrue(got is None or got.held == "" and "Zustand: " in got.text())          # ohne Fenster gibt es vielleicht nichts zu sagen
 
     def test_report_has_no_user_names(self):
         self.debug.mkdir()

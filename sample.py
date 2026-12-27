@@ -10,7 +10,7 @@ import tkinter as tk
 
 import look
 
-WIDE, HIGH = 124, 72                             # bei Vergrößerung 1
+WIDE, HIGH = 124, 66                             # bei Vergrößerung 1
 
 
 class Sheet:
@@ -37,7 +37,7 @@ class Sheet:
 
 def draw(theme: str, form: str, scale: float) -> bytes:
     """PNG"""
-    p, modern, s = look.THEMES[theme], form != look.CLASSIC, scale
+    p, modern, s = look.palette(theme), form != look.CLASSIC, scale
     r = 5 * s if form == look.ROUND else 0
     wide, high = round(WIDE * s), round(HIGH * s)
     sheet = Sheet(wide, high, p["bg"])
@@ -63,7 +63,7 @@ def draw(theme: str, form: str, scale: float) -> bytes:
         box(11, at + 2, (44, 52, 36, 48, 40)[n % 5], 2, p["selfg"] if n == 1 else p["fg"])
         status = ("behoben", "gemeldet", "angenommen", "bestätigt", "Entwurf")[n % 5]
         if modern:
-            box(70, at, 20, 6, look.PILLS[status][0], r * .6)
+            box(70, at, 20, 6, look.pill(status)[0], r * .6)
         else:
             box(70, at + 2, 16, 2, p["muted"])
     box(WIDE - 29, HIGH - 16, 20, 8, look.CALL if modern else p["button"], r * .6)      # wichtigster Knopf
@@ -73,7 +73,7 @@ def draw(theme: str, form: str, scale: float) -> bytes:
 def show(app, name: str, theme: str, form: str) -> tk.PhotoImage:
     """name: jedes Bild gibt es einmal, beim nächsten Aufruf bekommt es nur einen neuen Inhalt."""
     kept: dict[str, tuple[tuple, tk.PhotoImage]] = app.__dict__.setdefault("samples", {})
-    looks, (before, img) = (theme, form), kept.get(name, ((), None))
+    looks, (before, img) = (theme, form, look.glance.safe), kept.get(name, ((), None))
     if before != looks:
         data = base64.b64encode(draw(theme, form, app.scale))
         if img:

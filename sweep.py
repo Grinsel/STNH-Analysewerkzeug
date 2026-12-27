@@ -26,6 +26,7 @@ from tkinter import messagebox, ttk
 import brand
 import cases as cs
 import civics
+import bundles
 import collect
 import costs
 import councilors
@@ -56,6 +57,12 @@ GONE = re.compile(r"\b(?:fehlt|fehlen|existiert nicht|gibt es nicht|nicht vorhan
 QUOTED = re.compile(r"[„\"“`']([^„\"“”`']{3,60})[“”\"`']")
 
 
+def told(area, world, t) -> str:
+    """Was die KI zu einem Eintrag liest: der Eintrag selbst und, wo es der Bereich kennt (more), was andere Dateien damit machen."""
+    extra = area.more(world, t) if hasattr(area, "more") else ""
+    return area.tell(world, t) + (f"\n{extra}" if extra else "")
+
+
 def asks(area, world, t) -> bool:
     """Geht dieser Eintrag an die KI? Ein Bereich kann mit asks weglassen, wozu es nichts zu fragen gibt."""
     return not hasattr(area, "asks") or area.asks(world, t)
@@ -78,7 +85,7 @@ def packs(things: list) -> list[list]:
 def prompt(area, world, pack: list, language: str = "") -> str:
     """language: Sprache der Antwort, sonst die der Oberfläche."""
     asked = "\n".join(f"{k}: {question}" for k, (_, question, _) in area.CHECKS.items())
-    items = "\n\n".join(f"## P{n}\n{area.tell(world, t)}" for n, t in enumerate(pack, 1))
+    items = "\n\n".join(f"## P{n}\n{told(area, world, t)}" for n, t in enumerate(pack, 1))
     return f"""{MARK}: {area.NAME}
 
 Du prüfst Einträge aus der Stellaris-Mod „Star Trek: New Horizons“ gegen eine feste Checkliste. Die meisten sind in Ordnung.
@@ -160,7 +167,7 @@ def second_prompt(area, world, pack: list) -> str:
     items = []
     for n, g in enumerate(pack, 1):
         said = "\n".join(f"- {r['key']} ({r['place']}): {r['note']}" + (f" Zitat: {r['quote']}" if r.get("quote") else "") for r in g.rows[:6])
-        items.append(f"## P{n}\n{'Vom Werkzeug ohne KI gefunden' if g.own else 'Behauptung der lokalen KI'} ({g.kind}):\n{said}\n\nEintrag:\n" + "\n\n".join(area.tell(world, world.items[r["key"]]) for r in g.rows[:3]))
+        items.append(f"## P{n}\n{'Vom Werkzeug ohne KI gefunden' if g.own else 'Behauptung der lokalen KI'} ({g.kind}):\n{said}\n\nEintrag:\n" + "\n\n".join(told(area, world, world.items[r["key"]]) for r in g.rows[:3]))
     return f"""{MARK}, Gegenprüfung: {area.NAME}
 
 Es geht um Verdachtsfälle in der Stellaris-Mod „Star Trek: New Horizons“. Bei jedem steht, woher er kommt: von einer kleinen lokalen KI, viele ihrer Behauptungen sind falsch, oder vom Werkzeug selbst, das ohne KI nur an bestimmten Stellen nachsieht. Prüfe jeden streng nach.
@@ -227,6 +234,10 @@ class State:
                 if said := judged.get(same(f)):
                     f["claude"] = said
         self.items = {k: v for k, v in self.items.items() if k in world.items}
+        for k, v in self.items.items():                      # eine neue Fassung verschiebt oft nur die Zeilen
+            t = world.items[k]
+            if (place := f"{t.file}:{t.line}") != v.get("place") and v.get("mark") == self.mark(area, world, t):
+                v["place"] = place
         self.version, self.total, self.skipped = version, len(world.items), world.skipped
         self.asked = sum(asks(area, world, t) for t in world.items.values()) if hasattr(area, "asks") else 0
         self.save()
@@ -236,13 +247,22 @@ class State:
         return hashlib.sha1(area.tell(world, t).encode()).hexdigest()[:16]
 
     def todo(self, area, world) -> list:
-        """Noch nicht geprüft, oder seitdem geändert."""
-        return [t for t in sorted(world.items.values(), key=lambda t: (t.file, world.items[t.base].line, t.tier, t.line)) if asks(area, world, t) and self.items.get(t.key, {}).get("mark") != self.mark(area, world, t)]
+        """Noch nicht geprüft oder seitdem geändert. Ein Verdacht kommt auch dann noch einmal dran, wenn die KI jetzt mehr über den Eintrag erfährt."""
+        def open_(t) -> bool:
+            had = self.items.get(t.key, {})
+            return had.get("mark") != self.mark(area, world, t) or bool(had.get("found")) and had.get("more", "") != self.extra(area, world, t)
+        return [t for t in sorted(world.items.values(), key=lambda t: (t.file, world.items[t.base].line, t.tier, t.line)) if asks(area, world, t) and open_(t)]
+
+    @staticmethod
+    def extra(area, world, t) -> str:
+        """Kennung dessen, was andere Dateien beisteuern, leer ohne."""
+        said = area.more(world, t) if hasattr(area, "more") else ""
+        return hashlib.sha1(said.encode()).hexdigest()[:16] if said else ""
 
     def add(self, area, world, got: dict[str, list[dict]], model: str) -> None:
         for key, found in got.items():
             t = world.items[key]
-            self.items[key] = {"mark": self.mark(area, world, t), "model": model, "base": t.base, "place": f"{t.file}:{t.line}", "found": found,
+            self.items[key] = {"mark": self.mark(area, world, t), "more": self.extra(area, world, t), "model": model, "base": t.base, "place": f"{t.file}:{t.line}", "found": found,
                                "name": area.said(world, "german", t.base) or area.said(world, "english", t.base)}
         self.save()
 
@@ -412,6 +432,8 @@ class Window(tk.Toplevel):
         self.var_search = tk.StringVar(self)
         ttk.Entry(find, textvariable=self.var_search, width=30).pack(side="left", padx=4)
         self.var_search.trace_add("write", lambda *_: self.fill())
+        self.btn_bundle = tip(ttk.Button(find, text="💡 Sammelfälle vorschlagen …", command=self.bundle, state="disabled"), "Welche Funde gehören zusammen? Ohne KI, angelegt wird erst auf deinen Klick")
+        self.btn_bundle.pack(side="right")
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn_make = ttk.Button(low, text="Entwürfe anlegen", command=self.make, state="disabled")
@@ -758,6 +780,7 @@ class Window(tk.Toplevel):
         self.btn_judge.configure(state="normal" if any(g.level != SURE for g in sel) and not self.app._busy else "disabled")
         self.btn_make.configure(state="normal" if new and not self.app.locked else "disabled")
         self.btn_one.configure(state="normal" if new and not self.app.locked else "disabled")
+        self.btn_bundle.configure(state="normal" if self.found and not self.app.locked else "disabled")
         ask = self.doubtful()
         self.btn_claude.configure(text=f"☁ Von Claude gegenprüfen (Anfragen: {self.requests(len(ask))})" if ask else "☁ Von Claude gegenprüfen", state="normal" if ask and not self.app._busy else "disabled")
         count = {x: sum(g.level == x for g in self.found) for x in (SURE, MAYBE)}
@@ -772,6 +795,13 @@ class Window(tk.Toplevel):
         new = [g for g in self.chosen() if not g.known and not g.refuted]
         if new and not self.app.locked:
             collect.Window(self, self.app, self.area, new, self._collected)
+
+    def bundle(self):
+        if not self.app.locked:
+            old = next((w for w in self.winfo_children() if isinstance(w, bundles.Window)), None)
+            if old:
+                old.destroy()
+            bundles.Window(self)
 
     def _collected(self, cid: str):
         if self.winfo_exists():

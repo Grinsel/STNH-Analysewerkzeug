@@ -89,6 +89,7 @@ class NeverStuck(unittest.TestCase):
         n = 20000
         for name, run in {"Kästen": lambda: proposals.parse("DATEI: x\nBISHER:\n```\na\n" * n), "Leerzeichen": lambda: proposals.parse("DATEI:" + " " * n), "Leerzeilen": lambda: proposals.parse("DATEI: x" + "\n" * n),
                           "Zäune": lambda: proposals.parse("DATEI: x\nBISHER:\n" + "```\n" * n), "Punkte": lambda: trouble.scrub("a." * n, ["max"]), "Mails": lambda: trouble.scrub("a.b-" * n, ["max"]), "Pfade": lambda: trouble.scrub("C:\\a b " * n, ["max"]),
+                          "Schlüssel": lambda: trouble.scrub("basic " + "aB" * n + " key=" + "?key=" * n + "AQ." * n, ["max"]), "Adressen": lambda: trouble.scrub("fe80:" * n + "fd00::" * n, ["max"]), "Ordner": lambda: trouble.scrub("C:\\Users\\a " * n + "/home/" * n, ["max"]),
                           "Kennung": lambda: trouble.mark_of('File "' + "a" * n + '" line 3, in x\nValueError'), "Klammern": lambda: scriptfile.brackets("{" * n), "Karte": lambda: newgame.scenario("a = {\n" + "system = { id = 1 " * n, "a = {\n"),
                           "Tabelle": lambda: weapons.table("key;a\n" + ";" * n), "Nachricht": lambda: devtalk.missing("a.b" * n, ["a.b"])}.items():
             t0 = time.perf_counter()

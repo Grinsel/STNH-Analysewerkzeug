@@ -182,6 +182,7 @@ class Case:
     unproven: bool = False      # vom Werkzeug gefunden und noch nicht bestätigt (proof.py)
     proof: str = ""             # wer ihn bestätigt hat
     held: bool = False          # … und deshalb gesperrt
+    empire: str = ""            # Reich aus dem Bugreport
     begun: str = ""             # Mod-Version, mit der der Spielstand begann
     size: str = ""              # Einschätzung der KI beim Vorsortieren (triage.py), siehe SIZES
     way: str = ""               # empfohlener oder selbst gewählter Weg, siehe WAYS
@@ -356,7 +357,7 @@ class CaseIndex:
                                              case_files(d), what.startswith("localisation/"),
                                              d.get("bugreport", {}).get("edition", ""),
                                              result=d["result"] if d.get("result") in RESULTS else result_of(d.get("analysis", ""), d.get("verdict", "")),
-                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), unproven=unproven, proof=proof.of(d), held=unproven and not proof.of(d), new_game=bool(d.get("new_game")), begun=str(d.get("bugreport", {}).get("vars", {}).get("save_start_version") or "").strip(), suggestion=str(d.get("suggestion") or ""), auto=d.get("auto", ""), forum=forum, tags=tuple(tags_of(d.get("bugreport", {})) or ()), level=glance.level(d), level_word=glance.word(d), asked=devtalk.waiting(d.get("dialog")), talks=len(devtalk.clean(d.get("dialog"))), report=str(d.get("report") or ""), sent=d.get("sent") is True,
+                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), unproven=unproven, proof=proof.of(d), held=unproven and not proof.of(d), new_game=bool(d.get("new_game")), begun=str(d.get("bugreport", {}).get("vars", {}).get("save_start_version") or "").strip(), empire=" ".join(str(d.get("bugreport", {}).get("vars", {}).get("empire") or "").split())[:120], suggestion=str(d.get("suggestion") or ""), auto=d.get("auto", ""), forum=forum, tags=tuple(tags_of(d.get("bugreport", {})) or ()), level=glance.level(d), level_word=glance.word(d), asked=devtalk.waiting(d.get("dialog")), talks=len(devtalk.clean(d.get("dialog"))), report=str(d.get("report") or ""), sent=d.get("sent") is True,
                                              into=str(d["merged_into"].get("title", "")) if isinstance(d.get("merged_into"), dict) else "", words=_words(f"{title}\n{forum}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None
