@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.198.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.199.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -46,8 +46,10 @@ Unter **⚙ Einstellungen → Aussehen** wählst du das **Icon** (Fadenkreuz ode
   - **Fortgeschritten:** selbst suchen, melden und viele Meldungen verwalten. Wie bei Anfänger brauchst du nichts außer Stellaris, der Mod und dem Werkzeug. Schreib gleich auf Englisch, übersetzt wird hier nichts.
   - **Experte:** alles. Nur hier gibt es die lokale KI (Ollama), Claude Code und Gemini, dazu Testmod, MIDAS, Lokalisierung, Events & Flags, Texte & Vorschau und Benchmarks.
   - Führt ein Knopf auf etwas aus „Experte“, bietet das Werkzeug das Umschalten an. Eine vorhandene Analyse bleibt in jeder Stufe lesbar.
-- Beim ersten Start sucht das Werkzeug Stellaris, STNH, Logs und Spielstände selbst und beginnt im
-  Anfänger-Modus. Nur was es nicht findet, fragt es ab.
+- Beim allerersten Start zeigt es drei Karten: Anfänger, Fortgeschritten, Experte. Vorgewählt ist Anfänger. Stellaris, STNH, Logs und Spielstände sucht es selbst, nur was es nicht findet, fragt es ab.
+- **🧭 Experte einrichten …** geht beim ersten Wechsel auf „Experte“ von selbst auf, später unter ⚙ Einstellungen → KI. Es führt durch Ollama, das passende Modell, das Bildmodell, Claude Code und Gemini.
+  Jeder Schritt zeigt „✓ schon da“, „– fehlt“ oder „übersprungen“, und jeder lässt sich **überspringen**. „Experte“ geht auch ganz ohne KI. Fehlt später etwas für einen Knopf, sagt er es und öffnet genau diesen Schritt.
+  Modelle lädt das Werkzeug nur auf Klick, mit Fortschritt und Abbrechen. Programme installierst du selbst von der offiziellen Seite, der Knopf öffnet sie.
 - **Versionsnummer** ganz rechts oben anklicken: alle Versionen mit ihren Änderungen.
 - Ganz unten steht, was das Werkzeug gerade tut (Statuszeile). Rechts daneben in der Stufe Experte: **Ollama bereit** (lokale KI) und **Claude Code** (Claude-Prüfung). Grün bzw. gelb heißt verfügbar.
 - Während **Stellaris läuft**, ist die lokale KI sehr langsam (das Spiel belegt Grafikspeicher). Zum Analysieren

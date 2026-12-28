@@ -133,11 +133,16 @@ def models(s: Setup):
         yield Row(NONE, "Bildmodell", "nicht eingerichtet, Screenshots liest dann nur Claude")
 
 
-def rest(s: Setup):
-    if s.ai:
-        yield Row(GOOD, "Claude Code", "gefunden, nicht gefragt") if s.claude else Row(NONE, "Claude Code", "nicht eingerichtet")
-    for name, has_key in s.cloud if s.ai else ():
+def assistants(s: Setup):
+    # KI außerhalb dieses PCs. Gefragt wird keine
+    if not s.ai:
+        return
+    yield Row(GOOD, "Claude Code", "gefunden, nicht gefragt") if s.claude else Row(NONE, "Claude Code", "nicht eingerichtet")
+    for name, has_key in s.cloud:
         yield Row(GOOD, name, "Schlüssel hinterlegt, nicht gefragt") if has_key else Row(NONE, name, "nicht eingerichtet")
+
+
+def rest(s: Setup):
     if not s.spell:
         yield Row(NONE, "Wörterbücher", "ausgeschaltet")
     elif any(b.startswith("de") for b in s.books):
@@ -160,7 +165,7 @@ def rest(s: Setup):
     yield Row(BAD, "Fälle", f"{len(bad)} von {len(files)} nicht lesbar: {', '.join(bad[:5])}", "Die Dateien nicht löschen, sondern eine Kopie aufheben und melden.") if bad else Row(GOOD, "Fälle", f"{len(files)}, alle lesbar")
 
 
-PARTS = [folders, mod, models, rest]
+PARTS = [folders, mod, models, assistants, rest]
 
 
 def rows(s: Setup):

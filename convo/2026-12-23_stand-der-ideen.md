@@ -298,6 +298,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G218 | „Verlauf“ heißt „Protokoll“, „Rechner“ zuklappbar | 1.196.0 |
 | G224 | Auch Anfänger melden ins Berichte-Repo | 1.197.0 |
 | G183 | „Fortgeschritten“ einfacher, KI nur noch in „Experte“ | 1.198.0 |
+| G221 | Einrichtung Schritt für Schritt | 1.199.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

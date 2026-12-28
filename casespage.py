@@ -26,6 +26,7 @@ import pullcase
 import reposync
 import retest
 import retested
+import setupwin
 import suggest
 import tables
 import tags
@@ -526,13 +527,11 @@ class CasesPage:
         if not todo:
             app.var_info.set("Keiner der markierten Fälle lässt sich so analysieren: " + ", ".join(dict.fromkeys(tr(w) for _, w in skipped)) + ".")
             return
-        if not app.engine_ready(engine):
-            app.var_info.set("Ollama ist nicht bereit. Rechts oben auf ↻ klicken." if engine == "ollama" else "Claude Code nicht gefunden.")
+        if not setupwin.need(app, engine):
             return
         review = self.REVIEWS[self.cmb_review.current()] if engine == "ollama" else "ohne"
         paid = review in ("automatisch", "Claude")
-        if paid and not app.engine_ready("claude"):
-            app.var_info.set("Claude Code nicht gefunden.")
+        if paid and not setupwin.need(app, "claude"):
             return
         # „automatisch“ gibt je Fall höchstens einmal weiter
         each = max(1, int(app.cfg.get("review_rounds_claude", 1))) if review == "Claude" else 1

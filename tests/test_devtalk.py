@@ -117,6 +117,9 @@ class Rules(unittest.TestCase):
 class InTheTool(AppCase):
     def setUp(self):
         super().setUp()
+        p = mock.patch.object(gui, "find_claude", lambda: ["claude"])           # sonst ginge „Experte einrichten“ auf
+        p.start()
+        self.addCleanup(p.stop)
         app = self.app
         app.txt_desc.insert("1.0", "Der Borg-Text fehlt")
         app._last_bug_analysis = "### Ursache\nAlt\n### Lösung\nAlt"

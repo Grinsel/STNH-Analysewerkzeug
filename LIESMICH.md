@@ -3,7 +3,7 @@
 > Schritt-für-Schritt-Anleitung mit Versionsliste: **ANLEITUNG.md**. Diese Datei hier ist das ausführliche Nachschlagewerk.
 
 Der Mod-Ordner wird **nur gelesen**, Fork bekommt also keine Änderungen zu sehen.
-Start: Doppelklick auf `Starten.bat` (oder `gui.py` in PyCharm ausführen). Nur Python-Standardbibliothek.
+Start: Doppelklick auf `Starten.bat` (fehlt Python, sagt sie, wo es das gibt). Nur Python-Standardbibliothek.
 **⚙ Einstellungen** oben rechts: Sprache, Farbe (Hell, Hellgrau, Grau, Schwarz, Dunkelblau, Sternentag, Sternennacht), Form (Klassisch, Eckig, Rund), Icon (Fadenkreuz, Ring) und alle Ordner. Wird sofort gespeichert.
 
 ## Reiter „🔎 Fehlersuche“ – Spielfehler aus einer Beschreibung finden
@@ -70,8 +70,7 @@ Die Regeln sind an den Vanilla-Dateien geeicht. Einzelne Fehlalarme bleiben mög
 ## Einmalige Einrichtung
 
 ### Lokale KI (Ollama)
-1. Ollama von ollama.com installieren. Modelle landen standardmäßig unter `C:\Users\<Name>\.ollama\models`
-   (C: = Samsung 980 Pro, passt).
+1. Ollama von ollama.com installieren. Modelle landen standardmäßig unter `C:\Users\<Name>\.ollama\models`.
 2. PowerShell öffnen: `ollama pull qwen3.8:27b` (empfohlen ab 24 GB Grafikspeicher; mit weniger ein kleineres Modell mit „tools“ wählen)
    und für Screenshots `ollama pull qwen3-vl:8b-instruct` (≈ 6 GB).
 3. Test: `ollama run qwen3.8:27b "Sag Hallo"` – beenden mit `/bye`.

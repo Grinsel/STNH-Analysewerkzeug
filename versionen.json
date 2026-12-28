@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.199.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Beim allerersten Start wählst du deine Stufe auf drei Karten. „Experte einrichten“ führt Schritt für Schritt durch Ollama, Modell und Claude Code."
+  ],
+  "en": [
+   "On the very first start you choose your level on three cards. “Set up Expert” guides you step by step through Ollama, a model and Claude Code."
+  ],
+  "fi": [
+   "Ensimmäisellä käynnistyksellä valitset tasosi kolmesta kortista. ”Asiantuntijan käyttöönotto” opastaa vaihe vaiheelta Ollaman, mallin ja Claude Coden läpi."
+  ]
+ },
+ {
   "version": "1.198.0",
   "datum": "28.12.2026",
   "de": [

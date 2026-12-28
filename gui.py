@@ -89,6 +89,7 @@ import rulelab
 import scanner
 import scriptedit
 import settings
+import setupwin
 import spell
 import similar
 import steps
@@ -112,7 +113,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.198.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.199.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -129,6 +130,10 @@ DEFAULTS = {
     "log_dir": str(PARADOX / "logs"),
     "save_root": str(PARADOX / "save games"),
     "repo_too": True,            # nach Discord auch die Vorschau fürs Berichte-Repo öffnen (tellrepo.after_forum)
+    "choose_level": False,       # allererster Start: erst die drei Karten (setupwin.Cards)
+    "setup_seen": True,          # „Experte einrichten“ ging schon einmal auf. Wer „Experte“ schon benutzt, sieht es nicht von selbst
+    "setup_step": "",            # dort geht es weiter
+    "setup_skipped": [],
     "levels_told": False,        # schon gesagt, was aus „Fortgeschritten“ nach „Experte“ umgezogen ist (level.moved)
     "mode": "experte",           # anfaenger, fortgeschritten (ohne Testmod), experte; beim ersten Start: anfaenger
     "review": True,              # Gegenprüfung nach jeder Analyse
@@ -207,8 +212,11 @@ def load_config() -> dict:
             saved["theme"] = "black" if saved["dark"] else "light"
         cfg.update(saved)
         cfg.pop("dark", None)
+        if "setup_seen" not in saved:
+            cfg["setup_seen"] = cfg["mode"] not in ("anfaenger", "fortgeschritten")
     except FileNotFoundError:
         cfg["mode"], cfg["levels_told"] = "anfaenger", True      # erster Start
+        cfg["choose_level"], cfg["setup_seen"] = True, False
         cfg["theme"], cfg["form"] = look.FIRST
         cfg["ask_edition"] = len(locate.editions(locate.documents())) > 1      # beide Fassungen da: einmal fragen
     except (OSError, ValueError):
@@ -676,11 +684,16 @@ class App(tk.Tk):
         """Stufe wechseln. Es ändert sich nur, was zu sehen ist; der offene Fall bleibt."""
         if self.mode == "anfaenger" != mode:
             self.beginner.keep_typed()
+        first = mode == level.EXPERT != self.mode and not self.cfg.get("setup_seen")
         self.mode = self.cfg["mode"] = mode
         save_config(self.cfg)
         full = (self.top_row, self.log_row, self.main)
         for w in (*full, self.beginner):
             w.pack_forget()
+        if self.cfg.get("choose_level"):
+            self.cards = setupwin.Cards(self, self._first_choice)
+            self.cards.pack(fill="both", expand=True)
+            return
         if mode == "anfaenger":                              # ohne KI: Ollama wird weder gesucht noch gestartet
             self.beginner.pack(fill="both", expand=True)
             self.beginner.enter()
@@ -704,6 +717,13 @@ class App(tk.Tk):
         if self.expert and not getattr(self, "_engines_asked", False):      # sonst wird Ollama weder gesucht noch gestartet
             self._engines_asked = True
             self.after(300, self.refresh_engines)
+        if first:
+            self.after(200, lambda: setupwin.show(self))
+
+    def _first_choice(self, mode: str):
+        self.cfg["choose_level"] = False
+        self.cards.destroy()
+        self.set_mode(mode)
 
     def _ai_tabs(self):
         """„KI-Analyse“ und „Fehleranalyse“: außerhalb von „Experte“ nur, wenn darin schon etwas steht. Eine vorhandene Analyse bleibt immer lesbar."""
@@ -2857,10 +2877,18 @@ class App(tk.Tk):
             have = self._last_bug_analysis or bugsearch.missing_evidence(shown) or "### Belege fehlen\n- Es fehlt: ein Beleg für die Ursache."
         no_local = hasattr(self, "_engines") and not self._engines[0]
         if engine == "ollama" and no_local:
-            self.notice("Fehlersuche", "Es ist kein lokales Modell da. Läuft Ollama? Mit Claude geht die Analyse auch ohne.")
+            if self.batch:
+                self.notice("Fehlersuche", "Es ist kein lokales Modell da. Läuft Ollama? Mit Claude geht die Analyse auch ohne.")
+            else:
+                setupwin.need(self, "ollama")
+            return
+        if engine == "claude" and not self.batch and not setupwin.need(self, "claude"):
             return
         if online and not cloud.ready(engine):
-            self.notice("Fehlersuche", f"Für {me} ist kein Schlüssel hinterlegt. Eintragen unter ⚙ Einstellungen, „KI“.")
+            if self.batch:
+                self.notice("Fehlersuche", f"Für {me} ist kein Schlüssel hinterlegt. Eintragen unter ⚙ Einstellungen, „KI“.")
+            else:
+                setupwin.need(self, engine)
             return
         if (engine == "ollama" or online) and not self.batch and not searched and precheck.HEAD not in self._bug_ctx_text and self.report_page.edition in ("", self.edition):
             self.start_bug_search()                          # Fall aus der Zeit vor der Vorprüfung; ein Suchlauf der Reihe steht in batch.py
@@ -3565,8 +3593,7 @@ class App(tk.Tk):
         """Kommentare der Entwickler mit der lokalen KI übersetzen. Das Ergebnis kommt in den Fall, für den es gestartet wurde."""
         if self.hindered():
             return
-        if not self.engine_ready("ollama"):
-            self.var_info.set("Zum Übersetzen fehlt ein lokales Modell. Läuft Ollama?")
+        if not setupwin.need(self, "ollama"):
             return
         case, raw = self.case_id(), tk.Text(self)
         self._ai_case, self._extra_dirs, self._paid = "", [], set()
@@ -3631,7 +3658,7 @@ class App(tk.Tk):
     def follow_up(self, question: str, who: str, rules: str, after, earlier: str = "", talk: bool = False) -> bool:
         """Weitere Frage zum offenen Fall. after(Antwort) gibt zurück, worin eine neue Analyse stecken könnte. earlier: was früher geschrieben wurde,
         für den Fall, dass es die Sitzung nicht mehr gibt. Ergebnis: Wurde gefragt?"""
-        if not self.may_ask("claude"):
+        if not setupwin.need(self, "claude") or not self.may_ask("claude"):
             return False
         follow = f"{who} zum selben Fall:\n\"\"\"{question}\"\"\"" + rules
         state = self._case_state()
@@ -4730,7 +4757,7 @@ class App(tk.Tk):
         level.check(self)
         cmd = find_claude()
         if not cmd:
-            raise RuntimeError("Claude Code wurde nicht gefunden. Installation siehe LIESMICH.md.")
+            raise RuntimeError("Claude Code wurde nicht gefunden. Unter ⚙ Einstellungen, „KI“ hilft „Experte einrichten“.")
         args = cmd + ["-p", "--output-format", "json", *guard.claude(cmd, not self._apart or self._reads)]
         if resume:
             args += ["--resume", resume]

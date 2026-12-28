@@ -246,3 +246,15 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - „KI-Analyse“ und „Fehleranalyse“ bleiben als Reiter da, sobald im Fall etwas darin steht. Die Schritte heißen ohne Schritt 4 dann 1, 2, 3, 4, 5.
 - Was in „Experte“ begonnen hat, läuft nach dem Umschalten zu Ende.
 - Wer „Fortgeschritten“ eingestellt hatte, bekommt einmal gesagt, was umgezogen ist, und kann mit „Ja“ gleich zu „Experte“ wechseln.
+
+### G221: Einrichtung Schritt für Schritt (1.199.0)
+
+- **Erster Start:** drei Karten, Anfänger ist vorgewählt (großer Knopf, Enter genügt). Sie kommen nur, wenn es noch gar keine Einstellungen gibt.
+- **„Experte einrichten“** (`setupwin.py`) geht beim ersten Wechsel auf „Experte“ auf und steht unter ⚙ Einstellungen → KI. Es benutzt die Prüfung aus `checkup.py`. Geschlossen geht es dort weiter, wo man war.
+- Fehlt später etwas, öffnen „Lokal analysieren“, „Mit Claude analysieren“, Gemini, die Rückfrage, „☁ Mit Claude prüfen“, „Kommentar übersetzen“ und „mehrere analysieren“ genau den passenden Schritt.
+- **Modelle zur Auswahl:** `qwen3.8:27b` (17,7 GB, ab 24 GB Grafikspeicher), `qwen3:14b` (9,3 GB) und `qwen3:8b` (5,2 GB). Die Größen habe ich am 28.12.2026 bei Ollama nachgesehen. **Nur das große ist mit euren Fällen gemessen.** Ab welcher Karte die kleineren passen (16 und 10 GB), ist geschätzt, und das steht im Fenster als „nicht gemessen“. Eigene Ergebnisse aus den Benchmarks stehen daneben.
+- **Nachgesehen auf den offiziellen Seiten (28.12.2026):** Ollama braucht Windows 10 22H2 und keine Administratorrechte. Claude Code braucht ein bezahltes Konto, das kostenlose genügt nicht.
+- **Claude Code:** Die Anleitung von Anthropic nennt zuerst einen Befehl, der ein Skript aus dem Netz ausführt. Das Werkzeug zeigt ihn nicht, sondern öffnet nur die Seite. Dort gibt es auch den Weg über WinGet.
+- `Starten.bat` erklärt einem Neuling jetzt in drei Schritten, wie er zu Python kommt, und öffnet die Seite nach einem Tastendruck.
+- **Dabei gefunden:** Windows bringt ein eigenes `python` mit, das nur den Store öffnet. `Starten.bat` hielt es für ein echtes, und auf einem frischen PC ging das Fenster ohne Hinweis wieder zu. Jetzt zählt nur ein Python, das wirklich läuft.
+- **Nicht geprüft:** ein echter Download, eine echte Installation von Ollama oder Claude Code und was dabei abgefragt wird. Alles nachgestellt.

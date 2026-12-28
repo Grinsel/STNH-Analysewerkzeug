@@ -122,6 +122,8 @@ PLACES = {
     "journal.Journal.case_dir": (GONE, "gibt dem eigenen Debug-Ordner seinen Titel"),
     "reposync.Store.save": (GONE, "ersetzt den eigenen Stand, erst vollständig geschrieben"),
     "rulelab.Store.save": (GONE, "ersetzt den eigenen Stand, erst vollständig geschrieben"),
+    "setupwin.pull": (NET, "lädt ein Modell über das eingestellte Ollama, nur auf Klick. Der Name stammt aus einer festen Liste"),
+    "setupwin.Window._open": (START, "feste Seiten von Ollama und Anthropic (setupwin.OLLAMA, CLAUDE), auf Klick"),
     "suggest.write": (GONE, "ersetzt den Vorschlag, erst vollständig geschrieben"),
     "suggest.move": (GONE, "Vorschlag ins Archiv oder zurück"),
     "sweep.State.save": (GONE, "ersetzt den eigenen Stand, erst vollständig geschrieben"),
