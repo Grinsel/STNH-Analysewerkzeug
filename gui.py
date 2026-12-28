@@ -111,7 +111,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.193.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.197.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -127,6 +127,7 @@ DEFAULTS = {
     "ollama_keep_alive": "3m",   # so lange bleibt ein Modell nach Gebrauch im Grafikspeicher
     "log_dir": str(PARADOX / "logs"),
     "save_root": str(PARADOX / "save games"),
+    "repo_too": True,            # nach Discord auch die Vorschau fürs Berichte-Repo öffnen (tellrepo.after_forum)
     "mode": "experte",           # anfaenger, fortgeschritten (ohne Testmod), experte; beim ersten Start: anfaenger
     "review": True,              # Gegenprüfung nach jeder Analyse
     "review_engine": "lokal",    # "lokal" oder "Claude"
@@ -541,6 +542,7 @@ class App(tk.Tk):
         self._claude_session = ""                                            # für Rückfragen
         self._triage: dict = {}                                              # Einschätzung beim Vorsortieren (triage.py)
         self._proof = ""                                                     # wer den Fund bestätigt hat (proof.py), nur bei vom Werkzeug angelegten Fällen
+        self.var_repo_too = tk.BooleanVar(self, value=bool(self.cfg.get("repo_too", True)))
         self.var_new_game = tk.BooleanVar(self, value=False)                 # Haken „Braucht ein neues Spiel“ (newgame.py)
         self._to_suggestion = ""                                             # Vorschlag, der aus diesem Fall entstanden ist
         self._retested = ""                                                  # Mod-Version des letzten Nachtests
@@ -967,7 +969,7 @@ class App(tk.Tk):
         self._sock = None        # Verbindung der laufenden Ollama-Anfrage
         self._proc = None        # laufender Claude-Prozess
 
-        # Verlauf und Debug-Verlauf haben eigene Fenster (logwin.py). Hier unten stehen nur ihre Knöpfe.
+        # Protokoll und Debug-Verlauf haben eigene Fenster (logwin.py). Hier unten stehen nur ihre Knöpfe.
         logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 6))
         logf.pack(side="bottom", fill="x")
         self.log_windows: dict[str, logwin.Window] = {}
@@ -977,14 +979,14 @@ class App(tk.Tk):
         self.btn_trace.pack(side="right")
         tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
             "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.").pack(side="right", padx=(6, 0))
-        tip(ttk.Button(logf, text="Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "log")),
+        tip(ttk.Button(logf, text="Protokoll", style="Small.TButton", command=lambda: logwin.show(self, "log")),
             "Alle Meldungen seit dem Start").pack(side="right", padx=6)
         self.lbl_claude = ttk.Label(logf, text="Claude: ?", style="Badge.TLabel")
         self.lbl_claude.pack(side="right")
         self.lbl_ollama = ttk.Label(logf, text="Ollama: ?", style="Badge.TLabel")
         self.lbl_ollama.pack(side="right")
         self._wrapped(ttk.Label(logf, textvariable=self.var_info, style="Muted.TLabel")).pack(side="left", fill="x", expand=True)
-        self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Verlauf“
+        self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Protokoll“
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
 
         self.main = ttk.Notebook(self, style="Big.TNotebook")
@@ -1062,7 +1064,17 @@ class App(tk.Tk):
     def _wrapped(label: ttk.Label) -> ttk.Label:
         """Zeilenumbruch passend zur Breite, auch wenn sich das Fenster ändert."""
         label.configure(wraplength=300, justify="left")      # klein anfangen: sonst drückt der Text die Spalte auseinander
-        label.bind("<Configure>", lambda e: label.configure(wraplength=max(e.width - 4, 200)))
+        now, before, at = 300, 0, 0.0
+
+        def fit(e):
+            """Ein anderer Umbruch kann die Breite ändern und die Breite wieder den Umbruch. Damit das nie im Kreis läuft und das Fenster stillsteht, geht es nicht gleich wieder zurück zur breiteren Fassung."""
+            nonlocal now, before, at
+            want, t = max(e.width - 4, 200), time.monotonic()
+            if want == now or want == before and want > now and t - at < 1:
+                return
+            now, before, at = want, now, t
+            label.configure(wraplength=want)
+        label.bind("<Configure>", fit)
         return label
 
     def _ai_buttons(self, parent, cmd_local, cmd_claude, cmd_copy, more=lambda row: None):
@@ -1477,6 +1489,11 @@ class App(tk.Tk):
     def _relabel_settings(self):
         if self._settings and self._settings.winfo_exists():
             self._settings.relabel()
+
+    def set_repo_too(self, on: bool):
+        """Haken „Auch ins öffentliche Berichte-Repo melden“, im Anfänger-Modus und im Bugreport derselbe."""
+        self.var_repo_too.set(on)
+        self.set_option("repo_too", on)
 
     def set_option(self, key: str, value):
         self.cfg[key] = value

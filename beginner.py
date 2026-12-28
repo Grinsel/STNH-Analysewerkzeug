@@ -14,11 +14,13 @@ from tkinter import filedialog, ttk
 import bugsearch
 import cases as cs
 import devtalk
+import followup
 import locate
 import nature
 import report as rp
 import settings
 import steps
+import tellrepo
 from lang import tr
 from tips import tip
 
@@ -167,10 +169,17 @@ class BeginnerPage(ttk.Frame):
         ttk.Checkbutton(p, text=f"⌨ Mit Taste {r.hotkey_name}", variable=r.var_hotkey, command=r._toggle_hotkey).pack(anchor="w")
         ttk.Label(p, text="Fertig? Dann hier den Link zum Beitrag eintragen (in Discord: Rechtsklick auf den Beitrag → Link kopieren).",
                   wraplength=wrap, justify="left").pack(anchor="w", pady=(18, 2))
-        ent = ttk.Entry(p, textvariable=r.var_link)
-        ent.pack(fill="x")
-        ent.bind("<Return>", lambda e: r.link_entered())
+        row = ttk.Frame(p)
+        row.pack(fill="x")
+        self.btn_finish = ttk.Button(row, text="✓ Fertig", style="Accent.TButton", command=self.finish)
+        self.btn_finish.pack(side="right", padx=(8, 0))
+        ent = ttk.Entry(row, textvariable=r.var_link)
+        ent.pack(side="left", fill="x", expand=True)
+        ent.bind("<Return>", lambda e: self.finish())
         ent.bind("<FocusOut>", lambda e: r.link_entered())
+        self.chk_repo = ttk.Checkbutton(p, text=tellrepo.TOO, variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get()))
+        self.chk_repo.pack(anchor="w", pady=(10, 0))
+        ttk.Label(p, text=tellrepo.ABOUT, style="Muted.TLabel", wraplength=wrap, justify="left").pack(anchor="w", padx=(24, 0))
         self.lbl_done = ttk.Label(p, style="Head.TLabel")
         self.lbl_done.pack(anchor="w", pady=8)
         self.row_talk = ttk.Frame(p)                         # kommt erst, wenn der Fall gemeldet ist
@@ -309,12 +318,21 @@ class BeginnerPage(ttk.Frame):
         r = self.app.report_page
         self._label()
         self.btn_step.configure(text=r.btn_step.cget("text"), state=str(r.btn_step.cget("state")))
-        self.lbl_done.configure(text="✓ Gemeldet, danke! Der Fall ist gespeichert." if r._saved_link else "")
+        no = followup.issue(self.app, r._saved_link, self.app._report) if r._saved_link else 0
+        self.lbl_done.configure(text=f"✓ Gemeldet, danke! Er steht auch im Berichte-Repo, Nr. {no}." if no else "✓ Gemeldet, danke! Der Fall ist gespeichert." if r._saved_link else "")
         if self.app.reported != bool(self.row_talk.winfo_manager()):
             self.row_talk.pack(anchor="w") if self.app.reported else self.row_talk.pack_forget()
         self.btn_talk.configure(text=devtalk.button(len(self.app._dialog)))
         self.lbl_talk.configure(text=devtalk.standing(self.app._dialog, r.status, self.app.reported))
         self.after(300, self._tick)
+
+    def finish(self):
+        """Nach Discord: Link sichern und, wenn gewünscht, die Vorschau fürs Berichte-Repo zeigen."""
+        r = self.app.report_page
+        if not r.link:
+            self.app.var_info.set("Bitte zuerst den Link zum Beitrag eintragen. In Discord: Rechtsklick auf den Beitrag → Link kopieren.")
+            return
+        tellrepo.after_forum(self.app)
 
     def next(self):
         app = self.app

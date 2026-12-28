@@ -79,4 +79,5 @@ class Signing:
 
     def _signed(self, me, exc) -> None:
         self.code.pack_forget()
+        self.app.report_page.ask_rights_again()
         self.lbl.configure(text=str(exc) if exc else "Angemeldet. Der Zugang liegt im Anmeldespeicher von Windows.")

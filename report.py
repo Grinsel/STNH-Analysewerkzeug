@@ -166,6 +166,11 @@ class Report:
     boxed: bool = True                                      # Problem und Ursache als Kasten (Codeblock)
     short: bool = False                                     # langer Bericht: eine Nachricht, der Rest als Datei
 
+    @property
+    def pictures(self) -> dict[Path, str]:
+        """Unter diesen Namen gehen die Bilder hinaus."""
+        return cleansave.neutral([*self.screenshots, *self.files])
+
     def full_title(self) -> str:
         t = f"[{self.mod_version}] - {self.title.strip()}" if self.mod_version else self.title.strip()
         return t[:TITLE_LIMIT]
@@ -220,7 +225,8 @@ class Report:
         if self.logs:
             att.append(", ".join(f"`{p.name}`" for p in self.logs))
         if self.files:
-            att.append(", ".join(f"`{p.name}`" for p in self.files))
+            names = self.pictures
+            att.append(", ".join(f"`{names.get(p, p.name)}`" for p in self.files))
         if self.excerpts:
             att.append(", ".join(f"`{n}`" for n in self.excerpts))
         if self.screenshots:
@@ -384,8 +390,12 @@ def make_package(report: Report, base: Path, clean=None, left: list[Path] | None
     for i, p in enumerate(report.parts(), 1):
         text += [f"===== NACHRICHT {i} =====", p, ""]
     (folder / "bugreport.txt").write_text("\n".join(text), encoding="utf-8")
+    names = report.pictures
     for src in [p for p in report.saves if p not in report.save_links] + report.screenshots + report.files:
         if not src.is_file():
+            continue
+        if src in names:
+            shutil.copy2(src, folder / names[src])
             continue
         if src.suffix.lower() == ".zip" and not cleansave.bare(src):      # ein Spielstand mit Namen, nur anders verpackt
             if left is not None:

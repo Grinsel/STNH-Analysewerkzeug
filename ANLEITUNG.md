@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.193.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.197.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -63,7 +63,9 @@ Vier Schritte, kein Ollama, kein Claude:
    Screenshot. Texte aus dem Spiel in Anführungszeichen dürfen in deiner Sprache bleiben.
 2. **Das wurde gefunden:** Das Werkzeug sucht Event, neuesten Spielstand, Versionen und Logs. Passen mehrere Events, eines anklicken.
 3. **Bericht prüfen:** Die Ampel zeigt, was fehlt. Mit **◀ Zurück** ändern.
-4. **Nach Discord:** Knopf drücken, in Discord Strg + V, wieder Knopf drücken. Zum Schluss den Link zum Beitrag eintragen.
+4. **Nach Discord:** Knopf drücken, in Discord Strg + V, wieder Knopf drücken. Zum Schluss den Link zum Beitrag eintragen und **✓ Fertig**.
+   **Auch ins öffentliche Berichte-Repo melden** ist angehakt: Mit „✓ Fertig“ geht dann eine Vorschau auf, und erst **🌐 Öffentlich melden** darin schickt den Bericht ab. Dafür genügt ein kostenloses Konto bei GitHub, niemand muss dich freischalten. Ohne Konto: **Ohne Berichte-Repo fertig**, dann fragt das Werkzeug nicht wieder.
+   Bilder und Spielstände hängst du danach selbst im Browser an, der Ordner dafür liegt bereit. Klappt das Absenden nicht, führt **↗ Formular im Browser** zum selben Ziel.
 
 **Mehr Funktionen …** wechselt in die Stufe Fortgeschritten.
 
@@ -238,7 +240,7 @@ wieder rückgängig machen und nicht als Lösung melden.
    **Kurzfassung / Frage an die Entwickler**, ein bis drei Sätze: das Ergebnis und was du wissen willst. Nach einer KI-Analyse
    steht dort ein englischer Vorschlag, bitte prüfen und anpassen. Eigenen Text überschreibt das Werkzeug nicht.
    Das Feld steht immer ungekürzt oben im Beitrag.
-   Links stehen die Felder in vier Blöcken: **Fall**, **Wo und wann**, **Partie** und **Rechner**. In einem schmalen Fenster sind es weniger Spalten.
+   Links stehen die Felder in vier Blöcken: **Fall**, **Wo und wann**, **Partie** und **Rechner**. In einem schmalen Fenster sind es weniger Spalten. „Rechner“ lässt sich zuklappen, daneben steht dann kurz, was darin steht. Mit geht trotzdem alles. Fehlt dort das Betriebssystem, die Spielart oder eine gewünschte Grafikkarte, klappt er von selbst auf.
    **Art des Fehlers** (freiwillig, im Block „Fall“): Text, Event, Absturz, Balance oder Grafik. Dann stehen nur die nötigen Felder da, **▸ Weitere Felder** zeigt den Rest. Was ausgefüllt ist, bleibt sichtbar.
 2. **Kopffelder** auf Deutsch ausfüllen: Titel, Reich, Jahr, Karte (1400+ Map / 1400+ Map with borders / 3K Map),
    Was / Wo, Zuständig, Letzte Aktion, Letztes Event. „Spielstand begonnen mit“ = Mod-Version, mit der die
@@ -273,6 +275,7 @@ wieder rückgängig machen und nicht als Lösung melden.
 8. **Privates**: Steht in Texten, Logs oder CSV-Dateien ein Pfad wie `C:\Users\Name\…`, kommt er als `C:\Users\<user>\…`
    ins Paket. Das gilt auch für `/home/Name/…` unter Linux und für Ordner mit deinem Benutzernamen an anderer Stelle, z. B. `D:\Eigene\Name\…`. Der Rechnername wird zu `<pc>`. Die Originale bleiben, wie sie sind.
    Zum Schluss sieht das Werkzeug nach, ob dein Benutzername noch irgendwo im Paket steht, auch in `.zip` und Spielständen, und nennt dir die Datei. Ändern musst du sie selbst.
+   **Bilder** heißen im Paket, an Nachmeldungen und im Berichte-Repo `picture_1.png`, `picture_2.png` und so weiter. Nennst du eines im Bericht beim Namen, steht dort der neue. Deine Originale behalten ihren Namen.
    **Spielstände** sind im Paket Kopien ohne Spielernamen, dein Original bleibt, wie es ist. Ist ein Spielstand ungewöhnlich aufgebaut, kommt er nicht ins Paket. Das Werkzeug sagt es und bietet die Seite an, die es im Browser versucht. In einem Spielstand, den du nur verlinkst, stehen die Namen noch.
    **Fehler, Vorschlag oder Frage?** Klingt dein Text danach, dass etwas nur nicht eingebaut ist („fehlt noch“, „zu wenig“, „not implemented“), erscheint über dem Beitrag ein Hinweis mit drei Knöpfen: **Fehler, so melden**, **💡 Als Vorschlag** (öffnet die Vorschau für einen Vorschlag) und **Als Frage** (setzt „Question: “ vor den englischen Titel). Er sperrt nichts, und nach deiner Wahl kommt er in diesem Fall nicht wieder. In der Vorschau fürs Berichte-Repo steht er auch.
    Screenshots prüft das Werkzeug nicht.
@@ -456,7 +459,7 @@ Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.
 - **Betrifft** zeigt oben, was zu deinen Fällen gehört (auch archivierten): vielleicht ist ein Fehler behoben.
 - „Testmod-Datei – Kopie ist veraltet“: Datei in der Testmod herausnehmen, neu übernehmen, Änderung neu eintragen.
   Sonst überschreibt deine alte Kopie die neue Version.
-- Holt Fork eine neue Beta, meldet das Werkzeug das im Verlauf und liest die Mod-Dateien neu ein.
+- Holt Fork eine neue Beta, meldet das Werkzeug das im Protokoll und liest die Mod-Dateien neu ein.
 
 ---
 
@@ -554,9 +557,9 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **📂 Debug** in der Fehlersuche öffnet den Ordner des aktuellen Falls.
 - **🧹 Debug-Ordner aufräumen** (unter ⚙ Einstellungen): Liste aller Ordner mit Titel, Datum und Größe. „⚠ kein Fall mehr“ heißt, dass es den
   Fall dazu nicht mehr gibt. Ausgewählte kommen nach einer Rückfrage in den Papierkorb. Der offene Fall und `fehler.log` bleiben immer.
-- **Debug-Verlauf** (kleiner Knopf unten rechts): dasselbe Protokoll live in einem eigenen Fenster, nur zum Lesen. „Zeigen“ wählt eine Art, z. B.
+- **Debug-Verlauf** (kleiner Knopf unten rechts): diese Aufzeichnung live in einem eigenen Fenster, nur zum Lesen. „Zeigen“ wählt eine Art, z. B.
   Fall oder KI, Fehler stehen immer dabei. Strg + F sucht, „📂 Ordner öffnen“ führt zu den Dateien. Wer hochrollt, liest in Ruhe weiter.
-- **Verlauf** (daneben): alle Statusmeldungen seit dem Start. Beide Fenster merken sich ihren Platz und gehen beim nächsten Start wieder auf,
+- **Protokoll** (daneben): alle Statusmeldungen seit dem Start. Beide Fenster merken sich ihren Platz und gehen beim nächsten Start wieder auf,
   wenn sie beim Beenden offen waren.
 - **🛠 Problem melden** (kleiner Knopf unten rechts, auch in ⚙ Einstellungen → Wartung und → Über und im Debug-Verlauf, nach einem Fehler im Werkzeug steht „⚠“ am Knopf): für Fehler im Werkzeug selbst, nicht in der Mod. Der frühere Absturzbericht steckt darin.
   Ein Titel und drei kurze Felder, dazu stellt das Werkzeug selbst zusammen: Version, Abstürze und Programmfehler, das Ergebnis von „Einrichtung prüfen“, einige Einstellungen, welche KI benutzt wurde und die letzten Knöpfe. **Der offene Fall**, **die letzte Anfrage an eine KI** und **ein Bild** kommen nur mit, wenn du es willst. Bei einem falschen Ergebnis der KI bitte die Anfrage mitgeben.
@@ -682,7 +685,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   - Der Text stammt von anderen. Das steht auch im Fall dabei, damit eine KI ihn nicht für eine Anweisung hält. Gelesen wird nur, geschickt wird nichts.
 - **💬 Entwickler …** (in der Fehlersuche als Schritt 6, sobald der Fall gemeldet ist, im Bugreport neben „Status des Falls“ und in „Meldungen“ für den markierten Fall, dort auch im Rechtsklick; in Klammern steht die Zahl der Nachrichten): Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text hier ein. Der Fall bekommt so einen Verlauf, links stehen alle Nachrichten, rechts die gewählte. Speichern geht ohne KI.
   - **Das ist:** Wähle, was für eine Nachricht es ist: Frage, Fehler bestätigt, Lösung bestätigt, Ist eingebaut, Entfernt, Bitte testen, So gewollt, Kein Fehler, ein Vorschlag oder Nur zur Kenntnis. Darunter steht, wie es weitergeht. Nennt die Nachricht nur einen Teil der Schlüssel aus dem Fall, steht auch das da, bevor du den Status wechselst. Passt dazu ein anderer Status des Falls, steht er darunter, mit **Status übernehmen** stellst du ihn um. Von selbst ändert er sich nie.
-  - **Kein Fehler, ein Vorschlag:** Schreibt das Team, dein Fall sei eigentlich ein Vorschlag, erscheinen zwei Knöpfe. **💡 Als Vorschlag weiterführen** setzt den Fall auf „so gewollt“ und öffnet die Vorschau für den Vorschlag, oder den Vorschlag, den es schon gibt. **Nur Vorschlag anlegen** lässt den Status, wenn nur ein Teil gemeint ist. Der Fall bleibt mit Link und Verlauf erhalten. In „Meldungen“ steht am Status „→ Vorschlag“, im Vorschlag führt „↗ Fall dazu“ zurück. Verschickt wird nichts.
+  - **Kein Fehler, ein Vorschlag:** Schreibt das Team, dein Fall sei eigentlich ein Vorschlag, erscheinen zwei Knöpfe. **💡 Als Vorschlag weiterführen** setzt den Fall auf „so gewollt“ und öffnet die Vorschau für den Vorschlag, oder den Vorschlag, den es schon gibt. **Nur Vorschlag anlegen** lässt den Status, wenn nur ein Teil gemeint ist. Der Fall bleibt mit Link und Verlauf erhalten. In „Meldungen“ steht am Status „→ Vorschlag“, im Vorschlag führt „↗ Fall dazu“ zurück. Verschickt wird nichts. Steht der Fall im Berichte-Repo und hast du dort Rechte, erscheint außerdem **🌐 Auch im Berichte-Repo als Vorschlag kennzeichnen …**: Nach einer Vorschau kommt dort der Kommentar „Kind: Suggestion“ an, und aus dem Bericht wird ein Vorschlag.
     Den Status siehst und änderst du auch oben im Fenster, es ist derselbe wie im Bugreport. Dahinter steht, wie er im Forum heißt, zum Beispiel „bitte nachtesten · Pending Beta Testing“.
   - **🗑 Löschen** über der Nachricht (oder Entf auf ihrer Karte) entfernt genau diese eine, nach einer Rückfrage. **↶ Rückgängig** holt sie zurück, solange das Fenster offen ist.
   - **Am falschen Platz eingefügt?** Steht der Text eines Entwicklers in „KI-Analyse“, hilft dort der Rechtsklick **In den Verlauf mit Entwicklern verschieben**. Eine frühere Analyse kommt dabei zurück.

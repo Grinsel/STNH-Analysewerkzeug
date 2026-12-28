@@ -14,6 +14,7 @@ from __future__ import annotations
 import dataclasses
 import re
 import tkinter as tk
+import urllib.parse
 import webbrowser
 from tkinter import messagebox, ttk
 
@@ -104,8 +105,20 @@ def named(text: str) -> bool:
     return len(me) > 2 and me.lower() not in cs.KEEP and re.search(rf"(?<![\w]){re.escape(me)}(?![\w])", text, re.I) is not None
 
 
+FORM = pullcase.REPO + "/issues/new?template=bug_report.yml&title="
+TOO = "Auch ins öffentliche Berichte-Repo melden"
+ABOUT = "Dort sehen Entwickler und andere Tester alle Berichte auf einen Blick. Er steht öffentlich im Internet unter deinem GitHub-Namen. Vorher siehst du genau, was hinausgeht."
+
+
+def by_hand(r: rp.Report) -> str:
+    """Text für das Formular im Browser, wenn das Absenden nicht klappt: in das Feld „Problem“."""
+    parts = (("", r.problem), ("Cause", r.cause), ("Suggested fix", r.fix), ("Recent action", r.recent_action), ("What / Where", r.what_where))
+    return "\n\n".join((f"**{head}**\n" if head else "") + calm(cs.private(x.strip())) for head, x in parts if x.strip())
+
+
 class Window(signwin.Signing, tk.Toplevel):
-    def __init__(self, app, account: signin.Account | None = None):
+    def __init__(self, app, account: signin.Account | None = None, closing: bool = False):
+        """closing: Der Beitrag in Discord ist fertig, das hier ist der letzte, freiwillige Schritt."""
         super().__init__(app)
         app.report_page.link_entered()
         self.app, self.case, self.account = app, app.case_id(), account or signin.Account()
@@ -122,6 +135,7 @@ class Window(signwin.Signing, tk.Toplevel):
         f.pack(fill="both", expand=True)
         self.lbl_head = app._wrapped(ttk.Label(f, text="Genau das wird öffentlich, für jeden im Internet und unter deinem GitHub-Namen:", style="Head.TLabel"))
         self.lbl_head.pack(fill="x")
+        self.lbl_about = app._wrapped(ttk.Label(f, text="Das Berichte-Repo liegt auf GitHub. Du brauchst dafür nur ein kostenloses Konto, niemand muss dich freischalten. Angemeldet wird im Browser, dein Passwort sieht das Werkzeug nie."))
         self.sign_line(f)
         self.line.pack(fill="x", pady=(8, 0))
         self.sign_code(f)
@@ -130,6 +144,10 @@ class Window(signwin.Signing, tk.Toplevel):
         self.btn = ttk.Button(low, text="🌐 Öffentlich melden", style="Accent.TButton", command=self.send)
         self.btn.pack(side="right")
         ttk.Button(low, text="Schließen", command=self.close).pack(side="right", padx=8)
+        self.btn_without = ttk.Button(low, text="Ohne Berichte-Repo fertig", command=self.without)
+        if closing:
+            self.btn_without.pack(side="right")
+        self.btn_form = ttk.Button(low, text="↗ Formular im Browser", command=self.form)      # kommt, wenn das Absenden nicht klappt
         self.lbl = app._wrapped(ttk.Label(low))
         self.lbl.pack(side="left", fill="x", expand=True)
         self.may, self.cli = False, attach.Cli()
@@ -207,7 +225,7 @@ class Window(signwin.Signing, tk.Toplevel):
         if gaps := missing(self.r):
             out.append(f"Dafür fehlt noch: {', '.join(tr(x) for x in gaps)}.")
         if rp.german_left(self.text):
-            out.append("⚠ Ein Teil ist noch deutsch. Das Repo ist englisch, „🌐 Felder ins Englische“ übersetzt.")
+            out.append("⚠ Ein Teil ist noch deutsch. Das Repo ist englisch, bitte vorher ändern." if app.mode == "anfaenger" else "⚠ Ein Teil ist noch deutsch. Das Repo ist englisch, „🌐 Felder ins Englische“ übersetzt.")
         if named(f"{self.head}\n{self.text}"):
             out.append("⚠ Dein Benutzername kommt im Text vor. Bitte nachsehen, es kann auch ein gewöhnliches Wort sein.")
         if self.there():
@@ -226,7 +244,25 @@ class Window(signwin.Signing, tk.Toplevel):
 
     def look(self):
         super().look()
+        if self.account.login:
+            self.lbl_about.pack_forget()
+        elif not self.lbl_about.winfo_manager():
+            self.lbl_about.pack(fill="x", pady=(8, 0), before=self.line)
         self.btn.configure(state="normal" if self.account.login and not self.busy and not missing(self.r) else "disabled")
+
+    # ---------- Ohne Konto, oder wenn es nicht klappt ----------
+    def without(self):
+        """Wer nicht will, wird nicht noch einmal gefragt. Der Beitrag in Discord genügt."""
+        if self.sending:
+            return
+        self.app.set_repo_too(False)
+        self.app.var_info.set("Fertig. Der Beitrag in Discord genügt.")
+        self.close()
+
+    def form(self):
+        self.app.copy_str(by_hand(self.r))
+        webbrowser.open(FORM + urllib.parse.quote(self.head[:200]))
+        self.lbl.configure(text="Das Formular geht im Browser auf. Dein Text liegt in der Zwischenablage, füge ihn dort bei „Problem“ ein (Strg + V).")
 
     # ---------- Melden ----------
     def send(self):
@@ -255,7 +291,7 @@ class Window(signwin.Signing, tk.Toplevel):
                     late.append(followup.join("Der Status kam nicht an.", str(exc)))
             if new and attach.names(r):
                 try:
-                    kit = attach.gather(r, base, no)
+                    kit = attach.gather(r, base, no, names=self.r.pictures)
                     if shots and kit.pictures:
                         if why := self.cli.send(no, kit.pictures, self.account.key()):
                             late.append(followup.join("Die Bilder ließen sich nicht anhängen, sie stehen unten in der Liste.", why))
@@ -274,7 +310,11 @@ class Window(signwin.Signing, tk.Toplevel):
         if exc:
             self.unsure = self.unsure or isinstance(exc, signin.Unsure)
             self.lbl.configure(text=str(exc))
+            if not isinstance(exc, signin.Unsure):           # sonst stünde er vielleicht zweimal da
+                self.btn_form.pack(side="right", padx=(8, 0))
             return
+        self.btn_form.pack_forget()
+        self.btn_without.pack_forget()
         import caseflow
         app, url = self.app, f"{pullcase.REPO}/issues/{no}"
         with caseflow.at(app, self.case) as place:           # vielleicht ist inzwischen ein anderer Fall offen
@@ -326,7 +366,16 @@ class Window(signwin.Signing, tk.Toplevel):
         row.pack(fill="x", pady=(8, 0), before=self.box.master)
 
 
-def show(app) -> Window | None:
+def after_forum(app) -> bool:
+    """Der Link zum Beitrag in Discord ist eingetragen: jetzt die Vorschau, wenn der Tester das will. Gemeldet wird erst mit dem Klick darin. Ergebnis: Ist sie offen?"""
+    page = app.report_page
+    page.link_entered()
+    if not app.cfg.get("repo_too", True) or not cs.DISCORD_LINK.fullmatch(page._saved_link) or page.status in cs.UNSENT or followup.issue(app, page._saved_link, app._report):
+        return False
+    return show(app, closing=True) is not None
+
+
+def show(app, closing: bool = False) -> Window | None:
     win = getattr(app, "_tellrepo", None)
     if win and win.winfo_exists():
         if win.busy or win.case == app.case_id(create=False):
@@ -339,5 +388,5 @@ def show(app) -> Window | None:
     if not app.may_send():
         app.main.select(app.page_rep)
         return None
-    win = app._tellrepo = Window(app)
+    win = app._tellrepo = Window(app, closing=closing)
     return win

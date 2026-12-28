@@ -44,6 +44,7 @@ import report as rp
 import retested
 import scriptedit
 import stepkeys
+import signin
 import statuspush
 import steps
 import tags
@@ -62,6 +63,9 @@ tr_ = tr                    # in ReportPage.__init__ heißt ein Rahmen „tr“
 # ==========================================================================
 # Bugreport
 # ==========================================================================
+PC = "Rechner"                                   # Block, der sich zuklappen lässt
+
+
 class ReportPage(stepkeys.StepKeys):
     # Oberfläche durchgehend deutsch – der Forumsbeitrag wird erst am Ende übersetzt
     FIELDS = [("title", "Titel (kurz)"), ("title_en", "Titel im Forum (englisch)"), ("mod_version", "Mod-Version"), ("game_version", "Spielversion"),
@@ -73,7 +77,7 @@ class ReportPage(stepkeys.StepKeys):
     BLOCKS = (("Fall", (("title", 3), ("title_en", 3), ("kind", 1), ("tags", 2))),
               ("Wo und wann", (("what_where", 2), ("area", 1), ("recent_action", 2), ("recent_event", 1))),
               ("Partie", (("empire", 1), ("year", 1), ("map", 1), ("mod_version", 1), ("game_version", 1), ("save_start_version", 1))),
-              ("Rechner", (("system", 1), ("store", 1), ("game_mode", 1), ("gpu", 2), ("ram", 1))))
+              (PC, (("system", 1), ("store", 1), ("game_mode", 1), ("gpu", 2), ("ram", 1))))
     COMBOS = ("mod_version", "save_start_version", "area", "map", "system", "store", "gpu")
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
     HINTS = {
@@ -132,6 +136,11 @@ class ReportPage(stepkeys.StepKeys):
             head = sheet.block(name)
             if name == "Fall":
                 self.btn_fold = ttk.Button(head, style="Small.TButton", command=self._fold)
+            if name == PC:
+                self.btn_pc = tip(ttk.Button(head, style="Small.TButton", command=self._fold_pc), "Zugeklappt geht alles genauso mit")
+                self.btn_pc.pack(side="right")
+                self.lbl_pc = app._wrapped(ttk.Label(head, style="Muted.TLabel"))
+                self.lbl_pc.pack(side="left", fill="x", expand=True, padx=8)
             for key, span in keys:
                 if key == "kind":
                     self.kind_box(sheet.cell(key, "Art des Fehlers", span).body).pack(fill="x")
@@ -317,14 +326,15 @@ class ReportPage(stepkeys.StepKeys):
         self.var_link = tk.StringVar()
         ent = ttk.Entry(cs_row, textvariable=self.var_link)
         ent.pack(side="left", fill="x", expand=True, padx=4)
-        for ev in ("<Return>", "<FocusOut>"):
-            ent.bind(ev, lambda e: self.link_entered())
+        ent.bind("<Return>", lambda e: tellrepo.after_forum(app))
+        ent.bind("<FocusOut>", lambda e: self.link_entered())
         tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen").pack(side="left")
         about = ttk.Frame(right)                             # eigener Rahmen: Die Reihen darin dürfen kommen und gehen
         about.pack(fill="x", pady=(0, 4))
         fresh = ttk.Frame(about)
         fresh.pack(fill="x")
         tip(ttk.Checkbutton(fresh, text="Braucht ein neues Spiel", variable=app.var_new_game), "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte").pack(side="left")
+        tip(ttk.Checkbutton(fresh, text="Auch ins Berichte-Repo", variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get())), "Nach dem Eintragen des Links mit Enter öffnet sich die Vorschau. Gemeldet wird erst dort").pack(side="right")
         self.lbl_new_game = app._wrapped(ttk.Label(fresh, style="Muted.TLabel"))
         self.lbl_new_game.pack(side="left", fill="x", expand=True, padx=8)
         for v in (app.var_new_game, self.vars["save_start_version"]):
@@ -342,6 +352,7 @@ class ReportPage(stepkeys.StepKeys):
         flow.Wrap(ways, app.scale)
         self._row_fresh = fresh
         self._repo_shown: tuple = ()
+        self._may: bool | None = None                        # darf der Tester im Repo etwas ändern? None = noch nicht nachgesehen
         self.row_repo = ttk.Frame(about)                     # kommt, sobald ein Beitrag in Discord eingetragen ist
         self.row_repo.loose = True
         self.lbl_repo = app._wrapped(ttk.Label(self.row_repo))
@@ -415,6 +426,29 @@ class ReportPage(stepkeys.StepKeys):
         self.unfolded = not self.unfolded
         self._show_cells(fresh=True)
 
+    def pc_missing(self) -> list[str]:
+        """Was im Block „Rechner“ fehlt. Grafikkarte nur, wenn sie in den Bericht soll."""
+        need = [k for k in ("system", "game_mode") if k in self._shown] + ["gpu"] * self.var_hw.get()
+        return [k for k in need if not self.vars[k].get().strip()]
+
+    def _fold_pc(self):
+        self.app.set_option("fold_pc", PC not in self.sheet.closed)
+        self._show_pc(asked=True)
+
+    def _show_pc(self, asked: bool = False):
+        """Zugeklappt, wenn der Tester das will und nichts fehlt. Solange er in einem der Felder ist, bleibt der Block, wie er ist."""
+        gone, focus = self.pc_missing(), self.app.focus_get_safe()
+        inside = any(focus is not None and str(focus).startswith(str(self.sheet.cells[k][0])) for b, keys in self.BLOCKS if b == PC for k, _ in keys)
+        closed = bool(self.app.cfg.get("fold_pc")) and not gone
+        if asked or not inside or not closed:
+            self.sheet.fold(PC, closed)
+        closed = PC in self.sheet.closed
+        said = [tr(self.GAME_MODES.get(self.vars[k].get(), "")) if k == "game_mode" else self.vars[k].get().split(",")[0].strip() for k in ("system", "store", "game_mode", *(("gpu", "ram") if self.var_hw.get() else ()))]
+        text = " · ".join(x for x in said if x) if closed else tr("Hier fehlt noch etwas, darum ist es offen.") if gone and self.app.cfg.get("fold_pc") else ""
+        if text != self.lbl_pc.cget("text"):
+            self.lbl_pc.configure(text=text)
+        self.btn_pc.configure(text="▸ Aufklappen" if closed else "▾ Zuklappen", state="disabled" if gone and not closed and self.app.cfg.get("fold_pc") else "normal")
+
     def _show_cells(self, fresh: bool = False):
         """Nur die nötigen Felder zeigen. fresh=False: höchstens etwas dazu, damit beim Tippen nichts verschwindet."""
         every = set(self.vars)
@@ -433,6 +467,7 @@ class ReportPage(stepkeys.StepKeys):
             return
         self._shown = want
         self.sheet.show(want | {"kind", "tags"})
+        self._show_pc()
 
     # ---------- Grafikkarte und Arbeitsspeicher ----------
     def hw_box(self, parent) -> ttk.Checkbutton:
@@ -1103,6 +1138,7 @@ class ReportPage(stepkeys.StepKeys):
     def preview(self):
         self._show_cells()
         self._hw_look()
+        self._show_pc()
         self.show_tags()
         self._show_crash()
         r = self.build()
@@ -1192,12 +1228,24 @@ class ReportPage(stepkeys.StepKeys):
         if there := statuspush.pending(app, app.case_id(create=False), self.status, followup.issue(app, self._saved_link, app._report)):
             statuspush.show(app, there)
 
+    def _allowed(self, may: bool):
+        self._may = may
+        self.show_repo()
+
+    def ask_rights_again(self):
+        """Eben hat sich jemand angemeldet."""
+        self._may = None
+
     def show_repo(self):
         """Neben dem Beitrag in Discord: Steht der Fall auch im Berichte-Repo? Von selbst geht kein Fenster auf."""
         app = self.app
         on = cs.DISCORD_LINK.fullmatch(self._saved_link) is not None and self.status not in cs.UNSENT
         no = followup.issue(app, self._saved_link, app._report) if on else 0
         there = statuspush.pending(app, app.case_id(create=False), self.status, no)
+        if there and self._may is None:                      # still nachsehen, ohne Rechte dort gibt es den Knopf nicht
+            self._may = False
+            statuspush.rights(app, signin.Account(), self._allowed)
+        there = there if self._may else None
         if (now := (on, no, there and there.theirs)) == self._repo_shown:
             return
         self._repo_shown = now

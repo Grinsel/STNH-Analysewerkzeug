@@ -57,7 +57,7 @@ BEFORE = [
     "Testmod einrichten",
     "Textkorrektur speichern",
     "Unübersetzt",
-    "Verlauf",
+    "Protokoll",
     "Verweis ins Leere",
     "Weiter ▶",
     "Wählen …",
@@ -397,6 +397,39 @@ class InTheTool(AppCase):
                     waits = [str(w.row)[-40:] for w in flow.Hidden.of(app).rows if w.row.winfo_viewable()]
                     self.assertEqual((self.tight(), waits), ([], []))
         app.set_language("de")
+
+    def test_a_wrapping_line_never_goes_round_in_circles(self):
+        """Bis 1.193.0 stand MIDAS bei bestimmten Breiten still: ein- und zweizeilig im Wechsel, ohne Ende."""
+        win = tk.Toplevel(self.app)
+        row = ttk.Frame(win)
+        row.pack(fill="x")
+        ttk.Button(row, text="Trefferquote …").pack(side="right")
+        rate = ttk.Frame(row)
+        rate.pack(side="left", fill="x", expand=True)
+        line = ttk.Frame(rate)
+        line.pack(fill="x")
+        ttk.Button(line, text="1 Verdachtsfall wartet auf ein Urteil").pack(side="right", padx=(8, 0))
+        text = self.app._wrapped(ttk.Label(line, text="Ohne KI gefundene Verdachtsfälle: 0 von 0 geprüften Funden bestätigt, 1 offen."))
+        text.pack(side="left", fill="x", expand=True)
+        ttk.Button(row, text="Rat im Spielstand …").pack(side="right")      # bekommt seinen Platz zuletzt, das war der Auslöser
+        self.app.update()
+        one = self.app.tk.dooneevent                         # 2 = nicht warten, wie update()
+        text.configure(wraplength=2000)
+        self.app.update_idletasks()
+        need = row.winfo_reqwidth()                          # so breit müsste das Fenster für eine Zeile sein. Knapp darunter lief es im Kreis
+        for wide in range(need - 6, need + 2):
+            win.geometry(f"{wide}x200")
+            self.app.update()
+            for steps in range(20):                          # zwei Umbrüche kurz nacheinander: Der zweite kommt, bevor der erste überall angekommen ist
+                room = text.winfo_width() - 4
+                text.configure(wraplength=room + 4)
+                for _ in range(steps):
+                    one(2)
+                text.configure(wraplength=room - 4)
+                end = time.time() + 2
+                while one(2):
+                    self.assertLess(time.time(), end, (wide - need, steps))
+        win.destroy()
 
     def test_cancel_only_while_something_runs(self):
         app = self.app

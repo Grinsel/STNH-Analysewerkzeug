@@ -245,6 +245,12 @@ class Out(signwin.Signing, tk.Toplevel):
     def text(self) -> str:
         return self.box.get("1.0", "end").strip()
 
+    def outgoing(self) -> str:
+        """Der Text, wie er hinausgeht: ohne Benutzernamen in Pfaden, Bilder mit neutralem Namen."""
+        kept, names = self.app.files.copies(self.case) if self.attached else {}, cleansave.neutral(self.files())
+        typed = {Path(x): names[p] for x in self.attached if (p := kept.get(x) or Path(x)) in names}      # im Text steht der Name der Vorlage, im Fallordner kann die Kopie anders heißen
+        return cs.private(cleansave.renamed(self.text(), typed | names))
+
     def said(self) -> str:
         """Das Eingetippte, übersetzt, wenn es dazu eine Übersetzung gibt."""
         now = self.typed()
@@ -278,7 +284,7 @@ class Out(signwin.Signing, tk.Toplevel):
                 "" if not text or not raw and not german else
                 join("Noch nicht übersetzt." if raw else "⚠ Ein Teil ist noch deutsch.", "„🌐 Ins Englische“ macht das mit der lokalen KI." if raw and model else "Forum und Repo sind englisch, bitte hier selbst übersetzen."))
         self.lbl_hint.configure(text=said, foreground=app.pal["warn"] if german or old else app.pal["muted"])
-        parts = rp.split_message(cs.private(text)) if text else []
+        parts = rp.split_message(self.outgoing()) if text else []
         if len(parts) != len(self.btns):
             for b in self.btns:
                 b.destroy()
@@ -368,7 +374,7 @@ class Out(signwin.Signing, tk.Toplevel):
 
     # ---------- Hinaus ----------
     def copy(self, n: int):
-        parts = rp.split_message(cs.private(self.text()))
+        parts = rp.split_message(self.outgoing())
         if n >= len(parts) or not self.keep():
             return
         self.app.copy_str(parts[n])
@@ -405,7 +411,7 @@ class Out(signwin.Signing, tk.Toplevel):
         no = self.no
         if self.busy or not no or not self.text() or not self.keep():
             return
-        body = "\n\n".join(x for x in (tellrepo.calm(cs.private(self.text())), self.order()) if x)
+        body = "\n\n".join(x for x in (tellrepo.calm(self.outgoing()), self.order()) if x)
         ask = ["⚠ Vielleicht steht das schon dort."] * (self.var_repo.get() or self.unsure) + ["⚠ Dein Benutzername kommt im Text vor."] * tellrepo.named(body) + ["⚠ Ein Teil ist noch deutsch."] * bool(rp.german_left(body))
         if not messagebox.askyesno("Ins Berichte-Repo", "\n\n".join([f"Diesen Text öffentlich unter Bericht Nr. {no} schreiben, unter deinem GitHub-Namen?", *ask, body[:700] + (" …" if len(body) > 700 else "")]),
                                    icon="warning" if ask else "question", default="no" if ask else "yes", parent=self):

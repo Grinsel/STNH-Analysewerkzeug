@@ -1,5 +1,60 @@
 [
  {
+  "version": "1.197.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Auch im Anfänger-Modus geht ein Bericht ins öffentliche Berichte-Repo, nach einer Vorschau und mit jedem kostenlosen GitHub-Konto."
+  ],
+  "en": [
+   "Beginner mode can now also report to the public report repo, after a preview and with any free GitHub account."
+  ],
+  "fi": [
+   "Myös aloittelijatilassa raportin voi lähettää julkiseen raporttivarastoon, esikatselun jälkeen ja millä tahansa ilmaisella GitHub-tilillä."
+  ]
+ },
+ {
+  "version": "1.196.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Der Knopf „Verlauf“ unten heißt jetzt „Protokoll“. Im Bugreport lässt sich „Rechner“ zuklappen."
+  ],
+  "en": [
+   "The “Log” button keeps its name in English. In the bug report, “PC” can be folded."
+  ],
+  "fi": [
+   "Alareunan ”Loki” säilyttää nimensä. Vikaraportissa ”Tietokone”-osion voi sulkea."
+  ]
+ },
+ {
+  "version": "1.195.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Ein gemeldeter Fall lässt sich auch im Berichte-Repo als Vorschlag kennzeichnen. Beim Abgleichen gilt er dann nicht mehr als fehlend."
+  ],
+  "en": [
+   "A reported case can also be marked as a suggestion in the report repo. When comparing, it no longer counts as missing."
+  ],
+  "fi": [
+   "Ilmoitetun tapauksen voi merkitä ehdotukseksi myös raporttivarastossa. Vertailussa se ei enää näy puuttuvana."
+  ]
+ },
+ {
+  "version": "1.194.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Bilder gehen auch nach Discord nur noch mit neutralem Namen hinaus (picture_1.png). Nennt der Bericht eines beim Namen, steht dort der neue.",
+   "MIDAS bleibt bei bestimmten Fensterbreiten nicht mehr stehen."
+  ],
+  "en": [
+   "Pictures now also go to Discord with neutral names only (picture_1.png). If the report names one, the new name appears there.",
+   "MIDAS no longer freezes at certain window widths."
+  ],
+  "fi": [
+   "Kuvat lähtevät myös Discordiin vain neutraaleilla nimillä (picture_1.png). Jos raportti mainitsee kuvan nimeltä, siinä lukee uusi nimi.",
+   "MIDAS ei enää jumiudu tietyillä ikkunan leveyksillä."
+  ]
+ },
+ {
   "version": "1.193.0",
   "datum": "28.12.2026",
   "de": [

@@ -258,6 +258,72 @@ class InTheTool(AppCase):
         self.assertEqual((len(self.sent), "steht schon im Repo" in self.dialogs[-1]["message"]), (1, True))
         w.close()
 
+    POST = "https://discord.com/channels/1/2/3"
+
+    def beginner(self):
+        app = self.app
+        app.set_mode("anfaenger")
+        app.beginner.go(3)
+        return app.beginner
+
+    def last(self):
+        w = self.app._tellrepo
+        self.wait(w)
+        return w
+
+    def test_a_beginner_without_rights_reports(self):
+        app, b = self.app, self.beginner()
+        self.assertTrue(app.var_repo_too.get() and b.chk_repo.winfo_manager())  # vorgewählt
+        b.finish()
+        self.assertIn("Link", app.var_info.get())
+        self.assertIsNone(getattr(app, "_tellrepo", None))
+        app.report_page.var_link.set(self.POST)
+        with mock.patch.object(t.signin, "Account", lambda *a: self.account):
+            b.finish()
+            w = self.last()
+            before = self.saved()
+            self.assertEqual((before["status"], before["link"], self.sent), ("gemeldet", self.POST, []))      # Discord ist fertig, hinaus ging noch nichts
+            self.assertFalse(w.chk_status.winfo_manager())                      # braucht Rechte, darum nicht zu sehen
+            w.close()
+            self.assertEqual((self.saved(), self.sent), (before, []))           # abgebrochen: Der Fall ist unverändert
+            b.finish()
+            w = self.last()
+            w.btn.invoke()
+            self.wait(w)
+            self.assertEqual((len(self.sent), self.comments, self.saved()["report"]), (1, [], t.pullcase.REPO + "/issues/77"))
+            w.close()
+            b.finish()                                                          # steht schon dort: kein zweites Mal
+            self.assertFalse(w.winfo_exists())
+        b._tick()
+        self.assertIn("Nr. 77", b.lbl_done.cget("text"))
+
+    def test_without_an_account_is_asked_once(self):
+        app, b = self.app, self.beginner()
+        app.report_page.var_link.set(self.POST)
+        with mock.patch.object(t.signin, "Account", lambda *a, real=signin.Account: real(Memory())):
+            b.finish()
+            w = self.last()
+            self.assertTrue(w.lbl_about.winfo_manager() and w.btn_without.winfo_manager())
+            self.assertEqual(str(w.btn.cget("state")), "disabled")
+            w.btn_without.invoke()
+            self.assertEqual((app.cfg["repo_too"], app.var_repo_too.get(), w.winfo_exists()), (False, False, 0))
+            b.finish()
+            self.assertIs(app._tellrepo, w)                                     # keine neue
+        self.assertEqual((self.saved()["status"], self.sent), ("gemeldet", []))
+
+    def test_the_form_when_it_fails(self):
+        for exc, form in ((NotThere("GitHub erlaubt das nicht."), True), (signin.Unsure("unklar"), False)):
+            self.account.report = mock.Mock(side_effect=exc)
+            w = t.Window(self.app, self.account, closing=True)
+            w.send()
+            self.wait(w)
+            self.assertEqual(bool(w.btn_form.winfo_manager()), form)
+            if form:
+                w.btn_form.invoke()
+                self.assertTrue(self.opened[-1].startswith(t.pullcase.REPO + "/issues/new?template=bug_report.yml&title=%5BBug%5D%20Borg"))
+                self.assertIn("1. Start", self.app.clipboard_get())
+            w.close()
+
     def test_which_files_are_still_missing(self):
         folder = self.app.app_dir / "quelle"
         folder.mkdir()

@@ -36,6 +36,7 @@ from tips import tip
 # Weiter ist, was später kommt. Was hier fehlt (so gewollt, Bedienfehler, abgelehnt), schließt sich mit den anderen aus: Dann schlägt das Werkzeug nichts vor
 WAY = ("", "Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", cs.RETEST, cs.PARTLY, cs.TESTED, "behoben")
 MINE, THEIRS = "meiner", "der vom Repo"
+KIND, BUG, SUGGESTION = "Kind: Suggestion", "Fehler", "Vorschlag"      # so schreibt es tools/triage.py im Berichte-Repo
 SENT, UNSURE = "yes", "?"                         # steht bei einer Entscheidung, wenn der eigene Status als Kommentar hinausging, oder wenn das unklar ist
 BOTH = "beide geändert"
 # Status hier -> Name, auf den das Repo in einem Kommentar „Status: …“ hört (labels.json dort). Was fehlt, lässt sich dort nicht setzen
@@ -156,6 +157,7 @@ def compare(rows: list[dict], known: list[cs.Case], decided: dict[str, dict] | N
     """decided: Fall-ID -> {"mine", "theirs"}, bei welchen Ständen der Tester schon entschieden hat. before: dasselbe vom letzten Abgleich."""
     out, decided, met = Overview(), decided or {}, set()
     bugs = [r for r in rows if r.get("kind") == "bug"]
+    met |= {c.id for r in rows if r.get("kind") == "suggestion" and (c := pullcase.same(r, known))}      # dort inzwischen ein Vorschlag: fehlt nicht, und sein Status zählt anders
     for r in sorted(bugs, key=lambda r: -r["number"]):
         c = pullcase.same(r, known)
         if c is None:
@@ -165,7 +167,7 @@ def compare(rows: list[dict], known: list[cs.Case], decided: dict[str, dict] | N
             continue
         met.add(c.id)
         mine, theirs = c.status, status(r)
-        if mine != theirs:
+        if mine != theirs and _told(decided, f"{c.id} {KIND}", SUGGESTION, BUG) != SENT:      # eben erst dort als Vorschlag gekennzeichnet, die Seite zeigt es noch nicht
             was, how = (before or {}).get(c.id) or {}, _told(decided, c.id, mine, theirs)
             x = Differs(r, c, mine, theirs, bool(was) and was.get("mine") != mine and was.get("theirs") != theirs, how or "", how is not None and how != UNSURE)
             (out.settled if x.settled else out.differs).append(x)
@@ -200,6 +202,7 @@ class Store:
             d = {}
         d = d if isinstance(d, dict) else {}
         part = lambda k: d[k] if isinstance(d.get(k), dict) else {}
+        self.rights: dict[str, bool] = {}                    # Name bei GitHub -> darf er dort etwas ändern? Nur für diesen Programmlauf
         self.links = {str(k): v for k, v in part("links").items() if isinstance(v, dict) and isinstance(v.get("no"), int)}      # Link -> {no, who, title, names}
         self.decided = {str(k): v for k, v in part("decided").items() if isinstance(v, dict)}
         self.when = str(d.get("when") or "")
@@ -219,8 +222,8 @@ class Store:
     def take(self, rows: list[dict], when: str):
         self.links, self.when = {}, when
         for r in rows:
-            if r.get("kind") == "bug":
-                got = {"no": r["number"], "who": " ".join(online.text(r.get("reporter"), 40).split()), "title": online.title(r), "names": sorted(names(r))[:20], "status": status(r)}
+            if r.get("kind") in ("bug", "suggestion"):       # ein Fall, der dort inzwischen ein Vorschlag ist, steht trotzdem dort
+                got = {"no": r["number"], "who": " ".join(online.text(r.get("reporter"), 40).split()), "title": online.title(r), "names": sorted(names(r))[:20], "status": status(r), "kind": r["kind"]}
                 for link in {pullcase.address(r), pullcase.link_of(r)}:
                     self.links[flat(link)] = got
         self.save()
@@ -447,6 +450,9 @@ class Window(tk.Toplevel):
         for b in (self.btn_mine, self.btn_theirs, self.btn_later):
             b.configure(state=on(sel and not busy))
         want = {x.proposal if not x.both else "" for x in sel}
+        may = self.app.repo.rights.get(self.account.login) is not False      # steht fest, dass er dort nichts ändern darf, gibt es den Knopf nicht
+        if may != bool(self.btn_push.winfo_manager()):
+            self.btn_push.pack(side="left", padx=(6, 0)) if may else self.btn_push.pack_forget()
         self.btn_push.configure(state=on(any(x.mine in SHOWN for x in sel) and not busy))
         self.btn_theirs.configure(style="Accent.TButton" if want == {THEIRS} else "TButton")
         self.btn_mine.configure(style="Accent.TButton" if want == {MINE} else "TButton")

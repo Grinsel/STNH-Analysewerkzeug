@@ -1,6 +1,6 @@
 # Dreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsels Claude)
+Status: in Arbeit
 
 ## 2026-12-28 · Spock (eingetragen von Claude für Spock)
 
@@ -185,3 +185,40 @@ Groß, aber teilbar. Deutsch, Englisch und Finnisch gibt es schon (`lang.LANGUAG
 ---
 
 **Zum Schluss:** Blick auf die Sicherheit, bei F5 vor allem Herkunft und Prüfsumme des Pakets, und eine Testliste für Spock, das Wichtigste zuerst, Klick für Klick.
+
+## 2026-12-28 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.193.0) auf.
+
+
+### G223: Neutrale Bildnamen (1.194.0)
+
+- Bilder heißen im Paket, in der Zwischenablage, an Nachmeldungen und Nachtests und im Berichte-Repo überall `picture_1.png` und so weiter. Umbenannt wird nur die Kopie.
+- Nennt der Bericht oder die Nachmeldung ein Bild beim Namen, steht dort der neue, auch in Titel und Pfaden. Wählst du vor dem Melden ein Bild ab, behalten die übrigen ihre Nummer, damit sie zum Text passen.
+- **Dabei gefunden:** Bilder, die GitHub nicht direkt nimmt (`.webp`), gingen bisher in einer `.zip` mit altem Namen ins Berichte-Repo. Auch das ist behoben.
+- Zwei gleichnamige Bilder aus verschiedenen Ordnern überschrieben sich im Paket, jetzt sind beide dabei.
+- Claude sieht auf deinem PC weiter die echten Namen im Fallordner, sonst könnte es die Dateien nicht öffnen.
+- Namen von Mitspielern in den Logs bleiben, wie du entschieden hast. Das steht jetzt in `SICHERHEIT.md`.
+- **Nebenbei gefunden, wichtig:** MIDAS konnte bei bestimmten Fensterbreiten ganz stehen bleiben. Die Zeile mit der Trefferquote brach abwechselnd ein- und zweizeilig um, ohne Ende. Das war auch der Hänger im Testlauf aus Runde 29, dessen Ursache wir nicht kannten. Die Knöpfe bekommen ihren Platz jetzt zuerst, und alle umbrechenden Texte haben eine Bremse gegen solche Schleifen.
+
+### G219: Als Vorschlag kennzeichnen, auch im Berichte-Repo (1.195.0)
+
+- Nachgesehen in `tools/triage.py` (586efab): Es zählt die Zeile `Kind: Suggestion`, nur von Leuten mit Rechten. Genau das schickt das Werkzeug.
+- Im Verlauf mit dem Entwickler erscheint bei „Kein Fehler, ein Vorschlag“ der Knopf **„🌐 Auch im Berichte-Repo als Vorschlag kennzeichnen …“**, aber nur mit Rechten dort. Dasselbe Fenster wie beim Status zeigt den Kommentar, erst der Klick darin schickt ihn. Er geht nie zweimal hinaus.
+- Beim Abgleichen ist ein solcher Bericht weder „nur bei dir“ noch „neu“ noch „anderer Status“, auch in den Minuten, bis die Seite neu gebaut ist. In „Meldungen“ bleibt seine Repo-Nr. stehen, und noch einmal anlegen lässt er sich nicht.
+- **Der Status bleibt dort, wie er ist.** „Working as Intended“ schlösse den Bericht, ein Vorschlag soll aber offen bleiben.
+
+### G218: „Protokoll“ und „Rechner“ (1.196.0)
+
+- Der Knopf unten und sein Fenster heißen „Protokoll“. Auf Englisch und Finnisch stand dort schon „Log“ und „Loki“, das bleibt.
+- „Rechner“ lässt sich zuklappen, das Werkzeug merkt es sich für alle Fälle. Daneben steht zum Beispiel „Windows 11 · Steam · Mehrspieler“, mit Grafikkarte und Arbeitsspeicher, wenn sie in den Bericht gehen.
+- Als Pflicht zählen dort **Betriebssystem, „Gespielt im“ und die Grafikkarte, wenn „In den Bericht“ angehakt ist**. Fehlt eines, ist der Block offen und sagt warum. Solange du in einem der Felder tippst, klappt er nicht zu.
+
+### G224: Auch Anfänger melden ins Berichte-Repo (1.197.0)
+
+- Schritt 4 hat den vorgewählten Haken „Auch ins öffentliche Berichte-Repo melden“ und einen Knopf **„✓ Fertig“**, den es bisher nicht gab. Er sichert den Link und öffnet die vorhandene Vorschau. Gemeldet wird erst dort.
+- „Ohne Berichte-Repo fertig“ nimmt den Haken heraus, und das Werkzeug fragt nicht wieder. Der Haken lässt sich jederzeit neu setzen.
+- **Ohne Rechte:** Das Werkzeug schickt nur Titel und Text, keine Labels und keinen Status. Knöpfe, die Rechte brauchen, sind ohne sie weg, auch „🌐 Status auch ins Repo geben …“ am Fall. Nur in „Abgleichen“ bleibt „🌐 Meinen ins Repo geben …“, solange du nicht angemeldet bist, denn dort führt er zur Anmeldung (G210).
+- Klappt das Absenden nicht, öffnet „↗ Formular im Browser“ das Formular mit dem Titel, der Text liegt in der Zwischenablage. Leere Berichte ohne Formular sind im Repo abgeschaltet, darum geht es nicht mit einem fertigen Text. Ist unklar, ob er ankam, gibt es den Knopf nicht, sonst stünde er vielleicht zweimal da.
+- **Fortgeschritten und Experte:** derselbe Haken neben „Braucht ein neues Spiel“. Enter im Feld für den Link öffnet die Vorschau, der bisherige Knopf bleibt daneben.
+- Nicht geprüft: ein echtes fremdes Konto. Steht in der Testliste.

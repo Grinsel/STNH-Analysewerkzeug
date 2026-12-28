@@ -79,14 +79,14 @@ def names(r: rp.Report) -> list[str]:
     return [p.name for p in [*r.screenshots, *(p for p in r.saves if p not in r.save_links), *r.files, *r.logs] if p.suffix.lower() not in (".dmp", ".mdmp")] + list(r.excerpts)
 
 
-def gather(r: rp.Report, base: Path, no: int, strict: bool = False) -> Kit:
-    """Neuer eigener Ordner. Die Vorlagen bleiben, wie sie sind. strict: Ein Spielstand, der sich nicht bereinigen lässt, kommt auch nicht in den Ordner. Bilder bekommen neutrale Namen: Im Dateinamen kann etwas Privates stehen."""
+def gather(r: rp.Report, base: Path, no: int, strict: bool = False, names: dict[Path, str] | None = None) -> Kit:
+    """Neuer eigener Ordner. Die Vorlagen bleiben, wie sie sind. strict: Ein Spielstand, der sich nicht bereinigen lässt, kommt auch nicht in den Ordner. names: die Namen der Bilder, wie sie schon im Text stehen. Bilder bekommen neutrale Namen: Im Dateinamen kann etwas Privates stehen."""
     folder, n = base / f"repo_{no}", 1
     while folder.exists():
         n += 1
         folder = base / f"repo_{no}_{n}"
     folder.mkdir(parents=True)
-    kit = Kit(folder)
+    kit, names = Kit(folder), r.pictures if names is None else names
 
     def free(name: str) -> Path:
         p, k = folder / name, 1
@@ -111,7 +111,7 @@ def gather(r: rp.Report, base: Path, no: int, strict: bool = False) -> Kit:
             elif kind == ".zip" and not cleansave.bare(src):
                 kit.left.append(f"{src.name} ({tr('die Spielernamen ließen sich nicht herausnehmen')})")
             elif kind in PICTURES:
-                p = folder / f"picture_{len(kit.pictures) + 1}{kind}"
+                p = folder / names[src]
                 shutil.copy2(src, p)
                 if fits(p, MOST_PICTURE, src.name):
                     kit.pictures.append(p)
@@ -129,10 +129,11 @@ def gather(r: rp.Report, base: Path, no: int, strict: bool = False) -> Kit:
                 if fits(p, MOST, src.name):
                     kit.others.append(p)
             else:
-                p = free(src.name if kind in (*PLAIN, ".zip") else src.name + ".txt" if kind in (".yml", ".gui", ".gfx", ".asset") else src.name + ".zip")
+                own = names.get(src, src.name)               # auch ein Bild, das GitHub nur verpackt nimmt
+                p = free(src.name if kind in (*PLAIN, ".zip") else src.name + ".txt" if kind in (".yml", ".gui", ".gfx", ".asset") else own + ".zip")
                 if p.suffix == ".zip" and kind != ".zip":
                     with zipfile.ZipFile(p, "w", zipfile.ZIP_DEFLATED) as z:
-                        z.write(src, src.name)
+                        z.write(src, own)
                 else:
                     shutil.copy2(src, p)
                     cs.clean_file(p)
@@ -423,7 +424,7 @@ class Pictures(tk.Toplevel):
 
         def work():
             try:
-                kit = gather(rp.Report(screenshots=shots), app.app_dir / "bugreports", self.x["no"])
+                kit = gather(rp.Report(screenshots=shots), app.app_dir / "bugreports", self.x["no"], names=self.r.pictures)
                 why = win.cli.send(self.x["no"], kit.pictures, win.account.key()) if kit.pictures else "Die Bilder sind zu groß für GitHub."
             except (OSError, signin.NotThere) as exc:
                 why = str(exc)

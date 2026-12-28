@@ -293,6 +293,10 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G214 | „Auf Deutsch noch Englisch“ nicht mehr vorgewählt | 1.191.0 |
 | G215 | R11 prüft Undine und Borg eigens | 1.192.0 |
 | G211 | Sicherheit, Blick auf Runde 29: jeder Weg hinaus | 1.193.0 |
+| G223 | Neutrale Bildnamen auch für Discord | 1.194.0 |
+| G219 | „Kein Fehler, ein Vorschlag“ auch im Berichte-Repo | 1.195.0 |
+| G218 | „Verlauf“ heißt „Protokoll“, „Rechner“ zuklappbar | 1.196.0 |
+| G224 | Auch Anfänger melden ins Berichte-Repo | 1.197.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
