@@ -3,15 +3,15 @@
   "version": "1.201.0",
   "datum": "28.12.2026",
   "de": [
-   "Es gibt drei Anleitungen, für jede Stufe eine, und oben den Knopf „❓ Anleitung“.",
+   "Es gibt drei Anleitungen, für jede Stufe eine, und dazu den Knopf „❓ Anleitung“.",
    "Im Anfänger-Modus brechen lange Sätze auch im schmalen Fenster um."
   ],
   "en": [
-   "There are three guides, one for each level, and a “❓ Guide” button at the top.",
+   "There are three guides, one for each level, and a “❓ Guide” button.",
    "In beginner mode, long sentences also wrap in a narrow window."
   ],
   "fi": [
-   "Oppaita on kolme, yksi kullekin tasolle, ja ylhäällä on painike ”❓ Opas”.",
+   "Oppaita on kolme, yksi kullekin tasolle, ja painike ”❓ Opas”.",
    "Aloittelijatilassa pitkät lauseet rivittyvät myös kapeassa ikkunassa."
   ]
  },

@@ -29,6 +29,7 @@ import tkinter as tk
 import urllib.error
 import urllib.parse
 import urllib.request
+import webbrowser
 from pathlib import Path
 from types import SimpleNamespace
 from tkinter import ttk, filedialog, font as tkfont, messagebox
@@ -986,8 +987,7 @@ class App(tk.Tk):
         self.gears: list[ttk.Button] = []
         tip(ttk.Button(top, text=VERSION, style="Small.TButton", command=self.show_versions), "Was ist neu?").pack(side="right", padx=(near, 0))
         self.gear(top).pack(side="right")
-        self.help_button(top).pack(side="right", padx=(near, near))
-        ttk.Button(top, text="✅ Testplan", command=self.show_testplan).pack(side="right", padx=(near, 0))
+        ttk.Button(top, text="✅ Testplan", command=self.show_testplan).pack(side="right", padx=near)
         self.cmb_mode = ttk.Combobox(top, state="readonly", width=14, values=[tr(x) for x in MODES.values()])
         self.cmb_mode.bind("<<ComboboxSelected>>", lambda e: self._mode_chosen())
         self.cmb_mode.pack(side="right")
@@ -1030,6 +1030,7 @@ class App(tk.Tk):
         self.btn_trace.pack(side="right")
         tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
             "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.").pack(side="right", padx=(6, 0))
+        self.help_button(logf, style="Small.TButton").pack(side="right", padx=(6, 0))      # oben ist im kleinsten Fenster kein Platz mehr
         tip(ttk.Button(logf, text="Protokoll", style="Small.TButton", command=lambda: logwin.show(self, "log")),
             "Alle Meldungen seit dem Start").pack(side="right", padx=6)
         self.lbl_claude = ttk.Label(logf, text="Claude: ?", style="Badge.TLabel")
