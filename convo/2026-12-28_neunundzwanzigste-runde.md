@@ -183,3 +183,8 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Das Werkzeug **liest nach**, ob die Kennung wirklich in der Verknüpfung steht, und schreibt das Ergebnis ohne Pfad ins Protokoll, dazu ob der Explorer aufging. Fehlt sie, steht es auch im Fenster.
 - **Wahrscheinliche Ursache des falschen Zeichens mit behoben:** Wer statt der Verknüpfung das laufende Fenster anheftete, bekam das Zeichen von Python, denn das Fenster trug nur die Kennung. Jetzt trägt es auch Zeichen, Namen und Startbefehl (System.AppUserModel.Relaunch…).
 - Nicht geprüft: das Anheften selbst. Das kann kein Test, darum bitte einmal mit gelöstem altem Zeichen probieren. Wird es wieder das von Python, brauche ich aus dem Debug-Verlauf die Zeilen mit „Anheften“.
+
+### G214: Sprache erst nach einem Urteil (1.191.0)
+
+- „Auf Deutsch noch Englisch“ ist in Sammelfällen nicht mehr vorgewählt und zeigt „noch nicht bestätigt“, bis ein Urteil dasteht („Urteil eintragen …“: „doch ein Fehler“ oder „kein Fehler“). Fehlende Texte, rohe Schlüssel und nicht definierte Namen bleiben vorgewählt.
+- **Eine Folge:** Legst du trotzdem ohne Urteil einen Entwurf daraus an, gilt er als unbestätigt wie jeder andere Verdacht und lässt sich nicht aus Versehen melden.

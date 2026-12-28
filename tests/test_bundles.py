@@ -35,6 +35,17 @@ class Rules(unittest.TestCase):
         self.assertEqual(len({b.title for b in got}), 3)
         self.assertTrue(got[0].title.endswith("(events/code)") and not got[2].title.endswith(")"))
 
+    def test_same_text_in_german_waits_for_a_verdict(self):
+        """Gleiche Wörter und Eigennamen sind kein Fehler. Fehlende Texte bleiben vorgewählt."""
+        found = [group("englisch leader_trait_a", "Text", level="sicher"), group("englisch leader_trait_b", "Text", level="sicher", says="bestätigt"), group("deutsch fehlt x", "Text", level="sicher"), group("fehlt y", "Text", level="sicher")]
+        b, = bundles.propose(traits, found, [], "beta")
+        self.assertEqual([g.cause for g in b.inside], ["englisch leader_trait_b", "deutsch fehlt x", "fehlt y"])
+        self.assertEqual([(g.ready, g.standing) for g in found[:1]], [(False, "noch nicht bestätigt")])
+        for one in (sweep.draft(traits, found[0], "", "beta"), collect.draft(traits, found, "", "", "beta", "sweep")):
+            self.assertEqual(one["proof"], "")
+            self.assertIn("not confirmed yet", one["bugreport"]["txt"]["problem"])
+        self.assertTrue(collect.draft(traits, found[1:], "", "", "beta", "sweep")["proof"])
+
     def test_merging_keeps_what_was_chosen(self):
         a, b, c = bundles.propose(traits, many(), [], "beta")
         b.title, b.own_title = "Meiner", True

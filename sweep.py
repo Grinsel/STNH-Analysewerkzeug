@@ -335,7 +335,12 @@ class Group:
     @property
     def ready(self) -> bool:
         """Darf daraus ohne Weiteres ein Bericht werden?"""
-        return self.says == SAYS[0] or self.level == SURE and not self.refuted
+        return self.says == SAYS[0] or self.level == SURE and not self.refuted and not self.same_text
+
+    @property
+    def same_text(self) -> bool:
+        """„Auf Deutsch noch Englisch“ steht sicher so da, ist aber oft richtig: gleiche Wörter, Eigennamen, Hilfseigenschaften. Darum entscheidet erst ein Urteil. Fehlende Texte bleiben sicher."""
+        return self.cause.startswith("englisch ")
 
     @property
     def refuted(self) -> bool:
@@ -390,7 +395,7 @@ class Group:
     def standing(self) -> str:
         """Zelle „Urteil“. Sie ist nie leer."""
         if not self.says:
-            return tr(SURE if self.level == SURE else self.stage)
+            return tr("noch nicht bestätigt" if self.same_text else SURE if self.level == SURE else self.stage)
         return f"{tr('kein Fehler' if self.level == SURE and self.refuted else self.says)} ({tr(self.by)})"
 
     def ids(self) -> dict[str, str]:
@@ -426,7 +431,7 @@ def groups(area, state: State) -> list[Group]:
 
 def draft(area, g: Group, version: str, edition: str) -> dict:
     """Beschreibung deutsch, Bericht englisch. Ein Verdacht bleibt als solcher zu erkennen."""
-    sure, first, many = g.level == SURE, g.rows[0], len(g.rows) > 1
+    sure, first, many = g.level == SURE and not g.same_text, g.rows[0], len(g.rows) > 1
     shown = g.rows[:15]
     desc = [f"{g.kind}: {g.title}", "", "Von der Großprüfung ohne KI gefunden, steht so in den Dateien." if sure else
             ("Verdacht aus der Großprüfung, ohne KI gefunden" if g.own else "Verdacht der lokalen KI aus der Großprüfung") + (f", {'von Claude gegengeprüft' if g.by == verdicts.CLAUDE else 'Urteil: ' + g.by}: {g.says}. {g.said.get('why', '')}" if g.says else ", noch nicht bestätigt."), ""]

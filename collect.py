@@ -69,7 +69,7 @@ def source(found: list) -> tuple[str, str]:
     """Woher die Funde stammen. Ein Verdacht bleibt als solcher zu erkennen."""
     if all(g.ready for g in found) and not all(g.level == SURE for g in found):
         return "Aus der Großprüfung, geprüft und bestätigt.", "found by a script check and a local AI, each one confirmed"
-    if all(g.level == SURE for g in found):
+    if all(g.level == SURE and g.ready for g in found):
         return "Von der Großprüfung ohne KI gefunden, steht so in den Dateien.", "found by a script check"
     some = any(g.ready for g in found)
     return ("Aus der Großprüfung. " + ("Ein Teil ist nur ein Verdacht" if some else "Alles nur ein Verdacht") + ", noch nicht bestätigt.",

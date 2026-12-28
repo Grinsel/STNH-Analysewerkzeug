@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.191.0",
+  "datum": "28.12.2026",
+  "de": [
+   "MIDAS wählt „auf Deutsch noch Englisch“ in Sammelfällen erst nach einem Urteil vor. Oft ist derselbe Text richtig."
+  ],
+  "en": [
+   "MIDAS only preselects “still English in German” in collective cases after a verdict. The same text is often correct."
+  ],
+  "fi": [
+   "MIDAS valitsee ”saksaksi vielä englantia” kokoomatapauksiin vasta arvion jälkeen. Sama teksti on usein oikein."
+  ]
+ },
+ {
   "version": "1.190.0",
   "datum": "28.12.2026",
   "de": [
