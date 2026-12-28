@@ -1114,7 +1114,17 @@ class App(tk.Tk):
     def _wrapped(label: ttk.Label) -> ttk.Label:
         """Zeilenumbruch passend zur Breite, auch wenn sich das Fenster ändert."""
         label.configure(wraplength=300, justify="left")      # klein anfangen: sonst drückt der Text die Spalte auseinander
-        label.bind("<Configure>", lambda e: label.configure(wraplength=max(e.width - 4, 200)))
+        now, before, at = 300, 0, 0.0
+
+        def fit(e):
+            """Ein anderer Umbruch kann die Breite ändern und die Breite wieder den Umbruch. Damit das nie im Kreis läuft und das Fenster stillsteht, geht es nicht gleich wieder zurück zur breiteren Fassung."""
+            nonlocal now, before, at
+            want, t = max(e.width - 4, 200), time.monotonic()
+            if want == now or want == before and want > now and t - at < 1:
+                return
+            now, before, at = want, now, t
+            label.configure(wraplength=want)
+        label.bind("<Configure>", fit)
         return label
 
     def _ai_buttons(self, parent, cmd_local, cmd_claude, cmd_copy, more=lambda row: None):

@@ -199,6 +199,7 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Zwei gleichnamige Bilder aus verschiedenen Ordnern überschrieben sich im Paket, jetzt sind beide dabei.
 - Claude sieht auf deinem PC weiter die echten Namen im Fallordner, sonst könnte es die Dateien nicht öffnen.
 - Namen von Mitspielern in den Logs bleiben, wie du entschieden hast. Das steht jetzt in `SICHERHEIT.md`.
+- **Nebenbei gefunden, wichtig:** MIDAS konnte bei bestimmten Fensterbreiten ganz stehen bleiben. Die Zeile mit der Trefferquote brach abwechselnd ein- und zweizeilig um, ohne Ende. Das war auch der Hänger im Testlauf aus Runde 29, dessen Ursache wir nicht kannten. Die Knöpfe bekommen ihren Platz jetzt zuerst, und alle umbrechenden Texte haben eine Bremse gegen solche Schleifen.
 
 ### G219: Als Vorschlag kennzeichnen, auch im Berichte-Repo (1.195.0)
 
