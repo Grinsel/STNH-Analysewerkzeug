@@ -20,6 +20,7 @@ from tkinter import filedialog, messagebox, ttk
 
 import caseflow
 import cases as cs
+import cleansave
 import devtalk
 import english
 import flow
@@ -191,7 +192,7 @@ class Out(signwin.Signing, tk.Toplevel):
         self.copies = ttk.Frame(self.bar)
         self.copies.pack(side="left")
         self.btns: list[ttk.Button] = []
-        self.btn_files = tip(ttk.Button(self.bar, text="📎 Anhänge kopieren", command=self.copy_files), "In Discord mit Strg + V einfügen")
+        self.btn_files = tip(ttk.Button(self.bar, text="📎 Anhänge kopieren", command=self.copy_files), "In Discord mit Strg + V einfügen. Spielstände gehen als Kopie ohne Spielernamen mit")
         self.btn_repo = tip(ttk.Button(self.bar, text="🌐 Ins Berichte-Repo", command=self.send), "Öffentlich, als Kommentar unter deinem Bericht auf GitHub")
 
     def preview(self, f):
@@ -285,6 +286,7 @@ class Out(signwin.Signing, tk.Toplevel):
             for b in self.btns:
                 b.pack(side="left", padx=(0, 6))
         self.btn_files.pack(side="left", padx=(0, 6)) if self.files() else self.btn_files.pack_forget()
+        self.btn_files.configure(state="disabled" if self.busy else "normal")
         for w, on in ((self.btn_repo, bool(self.no)), (self.chk_repo, bool(self.no) or self.var_repo.get())):
             if on != bool(w.winfo_manager()):
                 w.pack(side="left", padx=(0, 6)) if on else w.pack_forget()
@@ -374,8 +376,28 @@ class Out(signwin.Signing, tk.Toplevel):
         self.lbl.configure(text=join("Kopiert, aber noch nicht gesendet. Im Beitrag einfügen (Strg + V), danach hier „steht im Forum“ anhaken.", "Es sind mehrere Nachrichten." if len(parts) > 1 else ""))
 
     def copy_files(self):
-        ok = winhelp.copy_files(self.files()[:rp.MAX_FILES], self.winfo_id())
-        self.lbl.configure(text="Anhänge kopiert, jetzt in Discord einfügen (Strg + V)." if ok else "Die Anhänge ließen sich nicht kopieren.")
+        """Spielstände nur als Kopie ohne Spielernamen. Was sich nicht bereinigen lässt, bleibt da."""
+        files, base = self.files()[:rp.MAX_FILES], self.app.app_dir / "bugreports"
+        if self.busy or not files:
+            return
+
+        def job():
+            try:
+                return cleansave.several(files, base)
+            except OSError as exc:
+                raise signin.NotThere(str(exc)) from None
+
+        def done(got, exc):
+            if exc:
+                self.lbl.configure(text=f"Das ging nicht: {exc}")
+                return
+            good, left = got
+            ok = bool(good) and winhelp.copy_files(good, self.winfo_id())
+            self.lbl.configure(text=join("" if left and not good else "Anhänge kopiert, jetzt in Discord einfügen (Strg + V)." if ok else "Die Anhänge ließen sich nicht kopieren.",
+                                         f"Nicht dabei: {', '.join(p.name for p in left)}. Das Werkzeug konnte die Spielernamen nicht sicher herausnehmen." if left else ""))
+        if any(p.suffix.lower() == SAV for p in files):
+            self.lbl.configure(text="Nehme Spielernamen heraus …")
+        self._work(job, done)
 
     def send(self):
         """Als Kommentar unter den Bericht, derselbe Weg wie beim Melden: ohne private Namen in Pfaden, ohne Befehle an das Repo."""
@@ -402,9 +424,32 @@ class Out(signwin.Signing, tk.Toplevel):
         self.var_repo.set(True)
         self.sent("repo")
         self.app.activity.note("Fall", f"Nachtrag ins Berichte-Repo: Nr. {no}")
-        self.lbl.configure(text=join(f"Steht jetzt unter Bericht Nr. {no}.", "Bild und Spielstand bitte dort im Browser anhängen, die Seite geht gerade auf." if self.files() else ""))
-        if self.files():
-            webbrowser.open(f"{pullcase.REPO}/issues/{no}")
+        files = self.files()
+        self.lbl.configure(text=join(f"Steht jetzt unter Bericht Nr. {no}.", "Nehme Spielernamen heraus …" if any(p.suffix.lower() == SAV for p in files) else "Stelle die Dateien zusammen …" if files else ""))
+        if files:
+            self._gather(no, files)
+
+    def _gather(self, no: int, files: list[Path]):
+        """Anhängen muss sie ein Mensch im Browser. Damit er nicht zum Original greift, liegt alles bereinigt in einem eigenen Ordner bereit."""
+        import attach
+        base = self.app.app_dir / "bugreports"
+        saves = [p for p in files if p.suffix.lower() == SAV]
+
+        def job():
+            try:
+                return attach.gather(rp.Report(screenshots=[p for p in files if p not in saves], saves=saves), base, no, strict=True)
+            except OSError as exc:
+                raise signin.NotThere(str(exc)) from None
+
+        def done(kit, exc):
+            if exc:
+                self.lbl.configure(text=f"Das ging nicht: {exc}")
+                return
+            self.lbl.configure(text=join(f"Steht jetzt unter Bericht Nr. {no}.", attach.told(kit)) if kit.files else join(f"Steht jetzt unter Bericht Nr. {no}.", f"Nicht dabei: {', '.join(kit.left)}."))
+            if kit.files:
+                self.app.report_page._open(kit.folder)
+                webbrowser.open(f"{pullcase.REPO}/issues/{no}")
+        self._work(job, done)
 
     def order(self) -> str:
         """Zeile für das Repo, die nicht aus dem Text stammt."""

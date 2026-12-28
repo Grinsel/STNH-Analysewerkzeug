@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.184.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Spielstände an Nachmeldungen und Nachtests gehen nur noch ohne Spielernamen hinaus, in die Zwischenablage und ins Berichte-Repo."
+  ],
+  "en": [
+   "Saves attached to follow-ups and retests now only leave without player names, both to the clipboard and to the report repo."
+  ],
+  "fi": [
+   "Jälki-ilmoitusten ja uusintatestien tallennukset lähtevät nyt aina ilman pelaajien nimiä, sekä leikepöydälle että raporttivarastoon."
+  ]
+ },
+ {
   "version": "1.183.0",
   "datum": "28.12.2026",
   "de": [

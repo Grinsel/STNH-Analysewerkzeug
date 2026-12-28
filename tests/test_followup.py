@@ -1,8 +1,10 @@
 """Nachmeldungen zu gemeldeten Fällen (followup.py). Nichts geht ins Internet. Start: python -m unittest discover tests"""
+import io
 import json
 import sys
 import time
 import unittest
+import zipfile
 from pathlib import Path
 from unittest import mock
 
@@ -11,6 +13,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import cases as cs  # noqa: E402
 import english  # noqa: E402
 import followup as fu  # noqa: E402
+import retested  # noqa: E402
 import signin  # noqa: E402
 from appcase import AppCase, NoKey  # noqa: E402
 
@@ -213,6 +216,48 @@ class Following(AppCase):
             w = fu.show(app, "2026-12-22_100000")
             self.assertEqual((w.attached, w.files()), ([far], []))
             w.close()
+
+    def test_no_player_name_leaves_with_a_save(self):
+        app, sent = self.app, []
+        app.app_dir = app.CASES.parent
+        players = lambda: 'player=\n{\n\t{\n\t\tname="Kirk"\n\t\tcountry=0\n\t}\n}\n'
+        good, odd = app.app_dir / "gut.sav", app.app_dir / "fremd.sav"
+        for p, text in ((good, players()), (odd, 'name="Kirk"')):
+            with zipfile.ZipFile(p, "w") as z:
+                z.writestr("meta", "x")
+                z.writestr("gamestate", text)
+        account = signin.Account(NoKey("Test"))
+        account.vault.kept = {"token": "x", "login": "Tester"}
+        app._report = REPORT
+
+        def names(p):
+            with zipfile.ZipFile(p) as z:
+                inner = z.namelist()
+                return b"Kirk" in (z.read("gamestate") if "gamestate" in inner else zipfile.ZipFile(io.BytesIO(z.read(inner[0]))).read("gamestate"))
+        with mock.patch.object(fu.winhelp, "copy_files", side_effect=lambda files, hwnd: sent.append(files) or True), mock.patch.object(app.report_page, "_open", sent.append), mock.patch.object(fu.webbrowser, "open") as opened, \
+                mock.patch.object(signin.Account, "ask", lambda s, url, data=None: {}), mock.patch.object(fu.messagebox, "askyesno", lambda *a, **k: True):
+            for make in (lambda: fu.Window(app, self.file.stem, account=account), lambda: retested.Window(app, self.file.stem, account, works=True, version="aaaa1111")):
+                w = make()
+                if isinstance(w, fu.Window):
+                    self.write(w, "New")
+                w.attach([str(good), str(odd)])
+                w.btn_files.invoke()
+                self.assertIn("Nehme Spielernamen heraus", w.lbl.cget("text"))
+                self.assertEqual(str(w.btn_files.cget("state")), "disabled")
+                self.wait(lambda: not w.busy)
+                got, = sent
+                self.assertEqual([(p.name, names(p)) for p in got], [("gut.sav", False)])
+                self.assertIn("fremd.sav", w.lbl.cget("text"))
+                sent.clear()
+                w.btn_repo.invoke()
+                self.wait(lambda: opened.called and not w.busy)
+                folder, = sent
+                self.assertEqual([(p.name, names(p)) for p in folder.iterdir()], [("gut.zip", False)])
+                self.assertIn("fremd.sav", w.lbl.cget("text"))
+                sent.clear()
+                opened.reset_mock()
+                w.close()
+        self.assertTrue(names(good) and names(odd))                             # die Originale bleiben
 
     def test_picture_is_kept_with_the_case(self):
         app = self.app

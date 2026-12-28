@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.183.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.184.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -657,6 +657,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   - **📎 Dateien nachreichen …** (in „🔄 Abgleichen“ unter „Nur bei dir“) zeigt alle Berichte, bei denen noch Dateien fehlen.
   - Grafikkarte und Arbeitsspeicher gehen mit, wenn sie im Bugreport stehen.
 - **➕ Nachmeldung …** (Bugreport und „Meldungen“, dort auch im Rechtsklick, nur bei gemeldeten Fällen): Dir ist später noch etwas aufgefallen? Schreib es unter „Was ist neu?“, auf Wunsch mit Stelle, Bild oder Spielstand. Der Bericht und der Status bleiben, wie sie sind.
+  - **Spielstände** gehen dabei nur als Kopie ohne Spielernamen hinaus, egal ob du sie für Discord kopierst oder ins Berichte-Repo gibst. Lassen sich die Namen nicht sicher herausnehmen, geht der Spielstand nicht mit, und das Fenster nennt ihn. Dein Original bleibt, wie es ist.
   - Darunter steht der englische Text, du kannst ihn ändern. **🌐 Ins Englische** übersetzt mit der lokalen KI. Ohne lokale KI steht dein Text unübersetzt da.
   - **📋 Kopieren** ist für das Forum. Kopiert heißt noch nicht gesendet: Hake danach **steht im Forum** an. **🌐 Ins Berichte-Repo** gibt es, wenn der Fall dort einen Bericht hat. Nach einer Rückfrage steht der Text dort als Kommentar, und das Werkzeug setzt den Haken selbst.
   - Was schon längst im Forum steht, kannst du hier eintragen und gleich anhaken.

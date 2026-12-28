@@ -61,7 +61,7 @@ PLACES = {
     "pages.ReportPage._not_clean": (START, "feste Seite files.html, nach einer Rückfrage"),
     "attach.gather.fits": (GONE, "eigene Kopie im neuen Ordner, die für GitHub zu groß ist"),
     "tellrepo.Window.send.job": (GONE, "eigene Kopien der Bilder im neuen Ordner, wenn sie schon angehängt sind"),
-    "followup.Out._sent": (START, "der eigene Bericht im Berichte-Repo, feste Adresse mit einer Zahl, nach dem eigenen Kommentar mit Anhängen"),
+    "followup.Out._gather.done": (START, "der eigene Bericht im Berichte-Repo, feste Adresse mit einer Zahl, nach dem eigenen Kommentar mit Anhängen"),
     "gui.App.open_debug": (START, "öffnet den eigenen Debug-Ordner"),
     "gui.App.copy_prompt": (START, "öffnet den eigenen Ordner mit den Prompts"),
     "logwin.Trace.open_folder": (START, "öffnet den eigenen Debug-Ordner"),

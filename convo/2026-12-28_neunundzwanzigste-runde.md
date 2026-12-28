@@ -1,6 +1,6 @@
 # Neunundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsels Claude)
+Status: in Arbeit (G206 bis G215)
 
 ## 2026-12-28 · Spock (eingetragen von Claude für Spock)
 
@@ -126,3 +126,14 @@ Wie in den letzten Runden, zum Schluss. Spock möchte das regelmäßig.
 **Fertig, wenn** die Tabelle im Rundenbrief steht und jeder Fund behoben oder dort genannt ist.
 
 **Zum Schluss:** eine Testliste für Spock, das Wichtigste zuerst, Klick für Klick.
+
+## 2026-12-28 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.183.0) auf.
+
+
+### G206: Spielstände an Nachmeldungen und Nachtests (1.184.0)
+
+- „📎 Anhänge kopieren“ legt Spielstände als bereinigte `.sav` mit demselben Namen in die Zwischenablage. Das Bereinigen läuft im Hintergrund, so lange steht „Nehme Spielernamen heraus …“ da.
+- **Zweiter Weg gefunden:** Nach „🌐 Ins Berichte-Repo“ ging nur die Seite auf, und man hängte den Spielstand selbst an, also das Original mit Namen. Jetzt liegt daneben ein Ordner mit fertigen Dateien: Spielstände bereinigt als `.zip`, Bilder mit neutralen Namen.
+- Was sich nicht bereinigen lässt, geht auf beiden Wegen nicht mit, und das Fenster nennt die Datei.

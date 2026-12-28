@@ -1,6 +1,7 @@
 """
 Spielstände ohne Spielernamen, für das Berichte-Repo (attach.py) und für das Paket (report.py). Dieselben Regeln wie tools/files.js im Berichte-Repo.
 
+  several mehrere Dateien für die Zwischenablage: Spielstände als bereinigte Kopie in einem neuen eigenen Ordner, alles andere bleibt, wie es ist
   copy    bereinigte Kopie, wieder eine .sav. Das Original wird nur gelesen
   Unknown nicht genau so aufgebaut wie erwartet: dann gibt es keine Kopie, und das Original geht auch nicht mit
 """
@@ -8,6 +9,7 @@ from __future__ import annotations
 
 import re
 import shutil
+import time
 import zipfile
 from pathlib import Path
 
@@ -64,3 +66,30 @@ def copy(src: Path, target: Path) -> list[str]:
         raise Unknown(str(exc)) from None
     finally:
         new.unlink(missing_ok=True)
+
+
+def several(files: list[Path], base: Path) -> tuple[list[Path], list[Path]]:
+    """(was hinausdarf, in derselben Reihenfolge, und die Spielstände, die nicht mitgehen). Jede Kopie heißt wie ihre Vorlage."""
+    if not any(p.suffix.lower() == ".sav" for p in files):
+        return list(files), []
+    name = f"{time.strftime('%Y-%m-%d_%H%M%S')}_nachtrag"
+    folder, n = base / name, 1
+    while folder.exists():                                   # nie in einen alten Ordner
+        n += 1
+        folder = base / f"{name}_{n}"
+    folder.mkdir(parents=True)
+    good, left = [], []
+    for i, p in enumerate(files):
+        if p.suffix.lower() != ".sav":
+            good.append(p)
+            continue
+        target = folder / p.name
+        if target.exists():                                  # zwei Spielstände mit demselben Namen
+            target = folder / str(i) / p.name
+            target.parent.mkdir()
+        try:
+            copy(p, target)
+            good.append(target)
+        except Unknown:
+            left.append(p)
+    return good, left

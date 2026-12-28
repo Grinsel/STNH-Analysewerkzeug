@@ -11403,10 +11403,6 @@
   "en": "It is now below report no. {}.",
   "fi": "Se on nyt raportin nro {} alla."
  },
- "Bild und Spielstand bitte dort im Browser anhängen, die Seite geht gerade auf.": {
-  "en": "Please attach the picture and the save game there in the browser, the page is just opening.",
-  "fi": "Liitä kuva ja tallennus siellä selaimessa, sivu avautuu juuri."
- },
  "Tag": {
   "en": "Day",
   "fi": "Päivä"
@@ -12638,5 +12634,25 @@
  "Dafür braucht es die Spielstände. In MIDAS den Bereich „Verlauf im Spielstand“ wählen und die Spielstände von 2152 und 2162 auswerten: Die schlafenden Riesen (origin_sleeping_giant) müssen mit „Bankrott“ dastehen, die übrigen Reiche nicht.": {
   "en": "This needs the saves. In MIDAS choose the area “Save game timeline” and evaluate the saves from 2152 and 2162: the sleeping giants (origin_sleeping_giant) must show “Bankruptcy”, the other empires must not.",
   "fi": "Tähän tarvitaan tallennukset. Valitse MIDASissa alue ”Tallennusten aikajana” ja arvioi vuosien 2152 ja 2162 tallennukset: nukkuvien jättiläisten (origin_sleeping_giant) kohdalla on oltava ”Konkurssi”, muiden ei."
+ },
+ "Nehme Spielernamen heraus …": {
+  "en": "Removing player names …",
+  "fi": "Poistan pelaajien nimiä …"
+ },
+ "Stelle die Dateien zusammen …": {
+  "en": "Collecting the files …",
+  "fi": "Kokoan tiedostoja …"
+ },
+ "Nicht dabei: {}. Das Werkzeug konnte die Spielernamen nicht sicher herausnehmen.": {
+  "en": "Not included: {}. The tool could not remove the player names safely.",
+  "fi": "Ei mukana: {}. Työkalu ei voinut poistaa pelaajien nimiä varmasti."
+ },
+ "die Spielernamen ließen sich nicht herausnehmen": {
+  "en": "the player names could not be removed",
+  "fi": "pelaajien nimiä ei voitu poistaa"
+ },
+ "In Discord mit Strg + V einfügen. Spielstände gehen als Kopie ohne Spielernamen mit": {
+  "en": "Paste in Discord with Ctrl + V. Saves go along as a copy without player names",
+  "fi": "Liitä Discordiin painamalla Ctrl + V. Tallennukset lähtevät kopiona ilman pelaajien nimiä"
  }
 }
