@@ -323,3 +323,7 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 ### G220: Portugiesisch (Brasilien) (1.208.0)
 
 - 3341 von 3341 Texten, Datei `sprachen/pt.json`. Mit KI übersetzt, niemand mit dieser Muttersprache hat es geprüft.
+
+### G220: Polnisch (1.209.0)
+
+- 3341 von 3341 Texten, Datei `sprachen/pl.json`. Mit KI übersetzt, niemand mit dieser Muttersprache hat es geprüft.
