@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.197.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.198.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -41,12 +41,15 @@ Unter **⚙ Einstellungen → Aussehen** wählst du das **Icon** (Fadenkreuz ode
 - Unter ⚙: Die **Sprachauswahl mit Flagge** (Deutsch, Englisch, Finnisch) schaltet die ganze Oberfläche sofort um (Englisch = britisch). Die KI erklärt danach in
   dieser Sprache, der Forumsbeitrag bleibt Englisch. Debug-Protokoll, Spielstand-Auswertung und CSV bleiben deutsch.
   Übersetzungen verbessern: `sprachen.json` (deutscher Text → `en`, `fi`), danach das Werkzeug neu starten.
-- **Stufe** (rechts oben): **Anfänger** = geführter Ablauf ohne KI (Abschnitt 1.1), **Fortgeschritten** = alle Reiter außer der
-  Testmod, **Experte** = alles. Umschalten geht jederzeit, der offene Fall bleibt.
+- **Stufe** (rechts oben): Umschalten geht jederzeit, der offene Fall bleibt.
+  - **Anfänger:** geführter Ablauf in vier Schritten (Abschnitt 1.1).
+  - **Fortgeschritten:** selbst suchen, melden und viele Meldungen verwalten. Wie bei Anfänger brauchst du nichts außer Stellaris, der Mod und dem Werkzeug. Schreib gleich auf Englisch, übersetzt wird hier nichts.
+  - **Experte:** alles. Nur hier gibt es die lokale KI (Ollama), Claude Code und Gemini, dazu Testmod, MIDAS, Lokalisierung, Events & Flags, Texte & Vorschau und Benchmarks.
+  - Führt ein Knopf auf etwas aus „Experte“, bietet das Werkzeug das Umschalten an. Eine vorhandene Analyse bleibt in jeder Stufe lesbar.
 - Beim ersten Start sucht das Werkzeug Stellaris, STNH, Logs und Spielstände selbst und beginnt im
   Anfänger-Modus. Nur was es nicht findet, fragt es ab.
 - **Versionsnummer** ganz rechts oben anklicken: alle Versionen mit ihren Änderungen.
-- Ganz unten steht, was das Werkzeug gerade tut (Statuszeile). Rechts daneben: **Ollama bereit** (lokale KI) und **Claude Code** (Claude-Prüfung). Grün bzw. gelb heißt verfügbar.
+- Ganz unten steht, was das Werkzeug gerade tut (Statuszeile). Rechts daneben in der Stufe Experte: **Ollama bereit** (lokale KI) und **Claude Code** (Claude-Prüfung). Grün bzw. gelb heißt verfügbar.
 - Während **Stellaris läuft**, ist die lokale KI sehr langsam (das Spiel belegt Grafikspeicher). Zum Analysieren
   das Spiel schließen oder Claude nehmen. Die Statuszeile zeigt nach jeder Analyse Token/s und den Anteil im
   Grafikspeicher.
@@ -514,7 +517,7 @@ Läuft das Werkzeug beim Spielen nebenher, zeigt es nach dem Beenden von Stellar
 
 ## 4d. Benchmarks: Wie gut ist welche lokale KI?
 
-**📊 Benchmarks** oben neben dem lokalen Modell (Stufen Fortgeschritten und Experte) prüft deine lokalen Modelle mit Fällen, deren Lösung feststeht.
+**📊 Benchmarks** oben neben dem lokalen Modell (Stufe Experte) prüft deine lokalen Modelle mit Fällen, deren Lösung feststeht.
 
 - **Größe** wählen, Modelle ankreuzen, **▶ Start**. Die Modelle laufen nacheinander.
     - **klein:** 20 erfundene Einträge, ohne Mod. Auf jedem Rechner gleich, darum am besten zum Vergleichen.

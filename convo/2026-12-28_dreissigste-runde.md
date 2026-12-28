@@ -221,3 +221,28 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Klappt das Absenden nicht, öffnet „↗ Formular im Browser“ das Formular mit dem Titel, der Text liegt in der Zwischenablage. Leere Berichte ohne Formular sind im Repo abgeschaltet, darum geht es nicht mit einem fertigen Text. Ist unklar, ob er ankam, gibt es den Knopf nicht, sonst stünde er vielleicht zweimal da.
 - **Fortgeschritten und Experte:** derselbe Haken neben „Braucht ein neues Spiel“. Enter im Feld für den Link öffnet die Vorschau, der bisherige Knopf bleibt daneben.
 - Nicht geprüft: ein echtes fremdes Konto. Steht in der Testliste.
+
+### G183: Was gibt es in welcher Stufe? (1.198.0)
+
+| Teil | Anfänger | Fortgeschritten | Experte |
+|---|---|---|---|
+| Geführter Ablauf in vier Schritten | ja | – | – |
+| Fehlersuche: beschreiben, Bilder, Spielstände auswerten, „Im Mod suchen“, „Ähnliche Fehler suchen“, Fundstellen, Abhängigkeiten | Suche im Hintergrund | ja | ja |
+| Bugreport mit allen Feldern, Paket, Melden ins Berichte-Repo | in Schritt 3 und 4 | ja | ja |
+| Meldungen, Tags, Abgleichen, Fall holen, Zusammenlegen, „Bitte nachtesten?“ | – | ja | ja |
+| Verlauf mit dem Entwickler, Nachmeldung, Nachgetestet | nur der Verlauf | ja | ja |
+| Log-Fehler, Mod-Versionen, Testplan, Vorschläge | nur Vorschläge | ja | ja |
+| „Lokal analysieren“, „Mit Claude analysieren“, Gemini, „Prompt kopieren“, „KI-Antwort einfügen …“, Gegenprüfung, Auftrag an die KI, Komplexes Thema | – | – | ja |
+| Rückfrage an Claude, „☁ Mit Claude prüfen“, „☁ Von Claude prüfen“ | – | – | ja |
+| „🌐 Felder ins Englische“, „🌐 Ins Englische“, „Kommentar übersetzen“, „👁 Bild lesen“, „Σ Aus dem ganzen Fall …“ | – | – | ja |
+| Meldungen: mehrere analysieren, Vorsortieren | – | – | ja |
+| Reiter Lokalisierung, Texte & Vorschau, Events & Flags mit MIDAS, Testmod | – | – | ja |
+| Benchmarks, Regeln messen, Stellaris-Fassungen vergleichen | – | – | ja |
+| Einstellungen „KI“, Anzeige von Ollama und Claude Code unten | – | – | ja |
+
+- **Events & Flags** steht in keiner deiner beiden Listen. Ich habe den Reiter zu „Experte“ gelegt, weil MIDAS darin steckt und er das Skript der ganzen Mod prüft. Sag Bescheid, wenn er in „Fortgeschritten“ bleiben soll.
+- **Auf Englisch schreiben:** Der Satz steht im Bugreport fett über den Textfeldern. Aus demselben Grund trägt „⇦ Aus Fehlersuche übernehmen“ dort den deutschen Befund nicht mehr in „Mögliche Ursache“ ein, er bleibt unter „Fundstellen“.
+- Außerhalb von „Experte“ wird Ollama weder gesucht noch gestartet und Claude Code nicht gesucht. Vor jeder Anfrage steht zusätzlich eine Sperre im Code. Auch „Einrichtung prüfen“ fragt dort nicht danach.
+- „KI-Analyse“ und „Fehleranalyse“ bleiben als Reiter da, sobald im Fall etwas darin steht. Die Schritte heißen ohne Schritt 4 dann 1, 2, 3, 4, 5.
+- Was in „Experte“ begonnen hat, läuft nach dem Umschalten zu Ende.
+- Wer „Fortgeschritten“ eingestellt hatte, bekommt einmal gesagt, was umgezogen ist, und kann mit „Ja“ gleich zu „Experte“ wechseln.

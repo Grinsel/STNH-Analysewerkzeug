@@ -66,6 +66,9 @@ NEXT = {QUESTION: "Wie weiter: Antwort schreiben oder mit Claude prüfen, kopier
         IDEA: "Wie weiter: Als Vorschlag weiterführen. Der Fall bleibt mit Link und Verlauf erhalten.", "info": "Wie weiter: Nichts zu tun."}
 
 
+PLAIN = "Wie weiter: Antwort schreiben, kopieren und im Beitrag einfügen."      # ohne KI
+
+
 def guess(text: str) -> str:
     """Vorbelegung für „Das ist:“, wenn eine Nachricht von anderswo herüberkommt. Der Tester kann es ändern."""
     low = text.lower()
@@ -336,7 +339,8 @@ class Window(tk.Toplevel):
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn_ask = ttk.Button(low, text="☁ Mit Claude prüfen", command=self.ask)
-        self.btn_ask.pack(side="left")
+        if app.expert:
+            self.btn_ask.pack(side="left")
         self.btn_copy = ttk.Button(low, text="📋 Antwort kopieren", style="Accent.TButton", command=self.copy)
         self.btn_copy.pack(side="left", padx=6)
         self.btn_done = ttk.Button(low, command=self.toggle)
@@ -623,7 +627,7 @@ class Window(tk.Toplevel):
             self.row_kind.pack(fill="x", pady=(4, 0), after=self.hint)
         else:
             self.row_kind.pack_forget()
-        self.lbl_next.configure(text=NEXT[self.typed()["art"]] if self.typed()["q"] else "")
+        self.lbl_next.configure(text=(NEXT[self.typed()["art"]] if self.app.expert or self.typed()["art"] != QUESTION else PLAIN) if self.typed()["q"] else "")
         self.var_new.set(self.new_game)
         if newgame.said(self.typed()["q"]) and not self.new_game:
             self.fresh.pack(fill="x", pady=(6, 0), after=self.lbl_next)
@@ -745,7 +749,7 @@ class Window(tk.Toplevel):
         self.btn_new.configure(state="disabled" if self.at < 0 and not now["q"] else "normal")      # das leere Formular ist schon offen
         self.btn_done.configure(text="Wieder öffnen" if x.get("done") else "✓ Beantwortet", state="normal" if now["q"] else "disabled")
         self.btn_drop.configure(state="normal" if self.at >= 0 else "disabled")
-        self.ghosts["explain"].lbl.configure(text="Leer. „☁ Mit Claude prüfen“ schreibt hier eine Erklärung." if art == QUESTION else "Leer. „☁ Mit Claude prüfen“ geht auch hier, ist aber nicht nötig.")
+        self.ghosts["explain"].lbl.configure(text="Leer. Hier steht eine Erklärung, wenn eine KI die Nachricht geprüft hat (Stufe „Experte“)." if not self.app.expert else "Leer. „☁ Mit Claude prüfen“ schreibt hier eine Erklärung." if art == QUESTION else "Leer. „☁ Mit Claude prüfen“ geht auch hier, ist aber nicht nötig.")
         self.ghosts["answer"].lbl.configure(text="Leer." if art == QUESTION else "Leer. Diese Nachricht braucht keine Antwort.")
         for g in self.ghosts.values():
             g.look()
@@ -792,7 +796,10 @@ class Window(tk.Toplevel):
             self.save()
 
     def ask(self):
+        import level
         app = self.app
+        if not level.asked(app, "☁ Mit Claude prüfen"):
+            return
         if not self.keep():
             self.lbl.configure(text="Bitte zuerst den Text des Entwicklers einfügen.")
             return

@@ -100,8 +100,8 @@ class CasesPage:
         self.btn_merge = ttk.Button(many, text="⧉ Zusammenlegen …", command=self.join)
         for b in (self.btn_many_claude, self.btn_triage, self.btn_merge):
             many.add(b)
-        many.hint = ttk.Label(many, style="Muted.TLabel", justify="left",
-                              text="Fälle markieren (mehrere: Strg oder Umschalt + Klick), dann erscheinen hier Status setzen, Tags, Analysieren, Vorsortieren und Zusammenlegen.")
+        app.shelf.add(self.btn_many_local, self.btn_many_claude, self.btn_triage)
+        many.hint = ttk.Label(many, style="Muted.TLabel", justify="left", text=self.MARK_AI)
         many.show(False)
         # Bitte nachtesten: gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben
         self.hints: dict[str, retest.Hint] = {}
@@ -141,6 +141,12 @@ class CasesPage:
         self.var_hint = tk.StringVar()
         app._wrapped(ttk.Label(page, textvariable=self.var_hint)).pack(fill="x", pady=(4, 0))
         self.relabel(0)
+
+    MARK_AI = "Fälle markieren (mehrere: Strg oder Umschalt + Klick), dann erscheinen hier Status setzen, Tags, Analysieren, Vorsortieren und Zusammenlegen."
+    MARK = "Fälle markieren (mehrere: Strg oder Umschalt + Klick), dann erscheinen hier Status setzen, Tags und Zusammenlegen."
+
+    def show_level(self):
+        self.bar.hint.configure(text=self.MARK_AI if self.app.expert else self.MARK)
 
     def relabel(self, chosen: int | None = None):
         """Auswahllisten in der Anzeigesprache."""

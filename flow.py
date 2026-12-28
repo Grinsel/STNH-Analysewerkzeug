@@ -39,6 +39,7 @@ class Flow(Calm, ttk.Frame):
         super().__init__(parent, height=1)
         self.gap, self.near, self.line = round(self.GAP * scale), round(self.NEAR * scale), round(self.LINE * scale)
         self.groups: list[tuple[tk.Widget, ...]] = []
+        self.off: set = set()                                # ausgeblendet, siehe level.Shelf
         self.on, self.hint, self._job = True, None, None
         self.bind("<Configure>", lambda e: self.later())
         self.bind("<Map>", lambda e: self.later())
@@ -50,6 +51,13 @@ class Flow(Calm, ttk.Frame):
             w.bind("<Configure>", lambda e: self.later(), add="+")      # andere Sprache oder Form: andere Breite
         self.later()
 
+    def layout_soon(self) -> None:
+        for g in self.groups:
+            if self.off & set(g):
+                for w in g:
+                    w.place_forget()
+        self.later()
+
     def show(self, on: bool) -> None:
         """Ausgeblendet bleibt der Platz frei, dann steht dort hint."""
         if on != self.on:
@@ -59,6 +67,8 @@ class Flow(Calm, ttk.Frame):
     def rows(self, room: int) -> list[list[tuple]]:
         out, used = [[]], 0
         for g in self.groups:
+            if self.off & set(g):
+                continue
             wide = sum(w.winfo_reqwidth() for w in g) + self.near * (len(g) - 1)
             if out[-1] and used + self.gap + wide > room:
                 out.append([])

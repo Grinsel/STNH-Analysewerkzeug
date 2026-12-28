@@ -24,6 +24,7 @@ import cloud
 import costs
 import hardware
 import localtools
+import level
 import osinfo
 import report as rp
 import sweep
@@ -268,6 +269,7 @@ class Engine:
 
     def start(self) -> None:
         app = self.app
+        level.check(app)                                     # beginnt nur in „Experte“
         self.paths = app._paths()
         app._set_busy(True, "Benchmark läuft …")
         self.token = app._run = object()

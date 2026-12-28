@@ -67,6 +67,7 @@ import lang
 import glance
 import guard
 import langgaps
+import level
 import localtools
 import locate
 import modnews
@@ -111,7 +112,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.197.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.198.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -128,6 +129,7 @@ DEFAULTS = {
     "log_dir": str(PARADOX / "logs"),
     "save_root": str(PARADOX / "save games"),
     "repo_too": True,            # nach Discord auch die Vorschau fürs Berichte-Repo öffnen (tellrepo.after_forum)
+    "levels_told": False,        # schon gesagt, was aus „Fortgeschritten“ nach „Experte“ umgezogen ist (level.moved)
     "mode": "experte",           # anfaenger, fortgeschritten (ohne Testmod), experte; beim ersten Start: anfaenger
     "review": True,              # Gegenprüfung nach jeder Analyse
     "review_engine": "lokal",    # "lokal" oder "Claude"
@@ -206,7 +208,7 @@ def load_config() -> dict:
         cfg.update(saved)
         cfg.pop("dark", None)
     except FileNotFoundError:
-        cfg["mode"] = "anfaenger"                       # erster Start
+        cfg["mode"], cfg["levels_told"] = "anfaenger", True      # erster Start
         cfg["theme"], cfg["form"] = look.FIRST
         cfg["ask_edition"] = len(locate.editions(locate.documents())) > 1      # beide Fassungen da: einmal fragen
     except (OSError, ValueError):
@@ -665,6 +667,11 @@ class App(tk.Tk):
     def save_root(self) -> Path:
         return Path(self.cfg["save_root"])
 
+    @property
+    def expert(self) -> bool:
+        """Nur hier gibt es KI, Testmod, MIDAS, Benchmarks und Lokalisierung (level.py)."""
+        return self.mode == level.EXPERT
+
     def set_mode(self, mode: str):
         """Stufe wechseln. Es ändert sich nur, was zu sehen ist; der offene Fall bleibt."""
         if self.mode == "anfaenger" != mode:
@@ -681,13 +688,30 @@ class App(tk.Tk):
         self.top_row.pack(fill="x")
         self.log_row.pack(side="bottom", fill="x")
         self.main.pack(fill="both", expand=True, padx=10, pady=(0, 10))
-        self.main.tab(self.page_test, state="normal" if mode == "experte" else "hidden")
+        for page in (self.page_loc, self.page_audit, self.page_text, self.page_test):
+            self.main.tab(page, state="normal" if self.expert else "hidden")
+        self.shelf.show(self.expert)
+        self.steps.relabel({} if self.expert else steps.PLAIN)
+        self._hints[1][0].configure(text=self.HINT_PICTURE if self.expert else self.HINT_PLAIN)
+        if self._hints_shown():                              # der Hinweis zum Auftrag gehört zu einem Feld, das es nur in „Experte“ gibt
+            self._hints[-1][0].pack(**self._hints[-1][1]) if self.expert else self._hints[-1][0].pack_forget()
+        self._ai_tabs()
+        self.report_page.show_level()
+        self.cases_page.show_level()
         self._show_edition()
         self.cmb_mode.set(tr(MODES[mode]))
         self.report_page.preview()
-        if not getattr(self, "_engines_asked", False):
+        if self.expert and not getattr(self, "_engines_asked", False):      # sonst wird Ollama weder gesucht noch gestartet
             self._engines_asked = True
             self.after(300, self.refresh_engines)
+
+    def _ai_tabs(self):
+        """„KI-Analyse“ und „Fehleranalyse“: außerhalb von „Experte“ nur, wenn darin schon etwas steht. Eine vorhandene Analyse bleibt immer lesbar."""
+        for t in (self.txt_bug_ai, self.txt_bug_de):
+            page = t.master if t is self.txt_bug_ai else t.master.master
+            want = "normal" if self.expert or bool(self._last_bug_analysis or self.txt_bug_ai.get("1.0", "2.0").strip()) else "hidden"
+            if str(self.bug_nb.tab(page, "state")) != want:
+                self.bug_nb.tab(page, state=want)
 
     def _mode_chosen(self):
         self.set_mode(list(MODES)[self.cmb_mode.current()])
@@ -946,13 +970,18 @@ class App(tk.Tk):
         self.cmb_mode.bind("<<ComboboxSelected>>", lambda e: self._mode_chosen())
         self.cmb_mode.pack(side="right")
         ttk.Label(top, text="Stufe:").pack(side="right", padx=(far, near))
-        tip(ttk.Button(top, text="📊 Benchmarks", command=lambda: benchpage.show(self)), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung").pack(side="right")
-        tip(ttk.Button(top, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen").pack(side="right", padx=near)
+        self.shelf = level.Shelf()                           # was es nur in „Experte“ gibt
+        bench_ = tip(ttk.Button(top, text="📊 Benchmarks", command=lambda: benchpage.show(self)), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung")
+        bench_.pack(side="right")
+        again = tip(ttk.Button(top, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen")
+        again.pack(side="right", padx=near)
         self.cmb_model = ttk.Combobox(top, width=20, values=[self.cfg["ollama_model"]])
         self.cmb_model.set(self.cfg["ollama_model"])
         self.cmb_model.pack(side="right")
         tip(self.cmb_model, "Lokales Modell")
-        ttk.Label(top, text="Modell:").pack(side="right", padx=(far, near))
+        name = ttk.Label(top, text="Modell:")
+        name.pack(side="right", padx=(far, near))
+        self.shelf.add(bench_, again, self.cmb_model, name)
         self.lbl_mod = ttk.Label(top, cursor="hand2")        # Ordner ändern: ⚙ Einstellungen, ein Klick öffnet gleich den Bereich
         self.lbl_mod.bind("<Button-1>", lambda e: self.show_settings("folders"))
         self.tip_mod = tip(self.lbl_mod, "")._tip             # der ganze Pfad
@@ -985,13 +1014,14 @@ class App(tk.Tk):
         self.lbl_claude.pack(side="right")
         self.lbl_ollama = ttk.Label(logf, text="Ollama: ?", style="Badge.TLabel")
         self.lbl_ollama.pack(side="right")
+        self.shelf.add(self.lbl_claude, self.lbl_ollama)
         self._wrapped(ttk.Label(logf, textvariable=self.var_info, style="Muted.TLabel")).pack(side="left", fill="x", expand=True)
         self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Protokoll“
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
 
         self.main = ttk.Notebook(self, style="Big.TNotebook")
         self.main.pack(fill="both", expand=True, padx=10, pady=(0, 10))
-        page_loc = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        page_loc = self.page_loc = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         page_bug = self.page_bug = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.page_rep = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         page_test = self.page_test = ttk.Frame(self.main, padding=(0, 6, 0, 0))
@@ -1135,6 +1165,11 @@ class App(tk.Tk):
         en.master.pack(fill="both", expand=True)
         return de, en
 
+    HINT_PICTURE = ("Ablauf: Im Spiel Win + Shift + S → Bereich wählen → hier „Bild aus Zwischenablage“. "
+                    "Das lokale Bildmodell liest Event-ID und Text heraus und schreibt sie in die "
+                    "Beschreibung. Danach „Im Mod suchen“.")
+    HINT_PLAIN = "Ablauf: Im Spiel Win + Shift + S → Bereich wählen → hier „Bild aus Zwischenablage“. Den wichtigsten Text aus dem Bild bitte in die Beschreibung tippen. Danach „Im Mod suchen“."
+
     # ---------- Seite: Fehlersuche ----------
     def _build_bug_page(self, page):
         pan = ttk.PanedWindow(page, orient="horizontal")
@@ -1201,6 +1236,7 @@ class App(tk.Tk):
         ttk.Button(img_row, text="🖼 Datei …", command=self.pick_image).pack(side="left", padx=6)
         self.btn_read_img = ttk.Button(img_row, text="👁 Bild lesen", command=self.read_image)
         self.btn_read_img.pack(side="left")
+        self.shelf.add(self.btn_read_img)
         tip(ttk.Button(img_row, text="✕", width=3, command=self.clear_image), "Bild entfernen").pack(side="left", padx=6)
         self.images: list[Path] = []                         # alle Bilder des Falls, var_image ist das gezeigte
         self.var_image, self.var_image_no = tk.StringVar(value=""), tk.StringVar(value="")
@@ -1213,9 +1249,7 @@ class App(tk.Tk):
         self.lbl_thumb.pack(anchor="w", pady=(4, 0))
         ttk.Label(self.box_thumb, textvariable=self.var_image, style="Muted.TLabel").pack(anchor="w")
         self._thumb_shown = True
-        hint("Ablauf: Im Spiel Win + Shift + S → Bereich wählen → hier „Bild aus Zwischenablage“. "
-             "Das lokale Bildmodell liest Event-ID und Text heraus und schreibt sie in die "
-             "Beschreibung. Danach „Im Mod suchen“.", img_row, pady=(2, 0))
+        hint(self.HINT_PICTURE, img_row, pady=(2, 0))
 
         sv = ttk.Frame(left)
         sv.pack(fill="x", pady=(8, 0))
@@ -1237,7 +1271,8 @@ class App(tk.Tk):
         self._typo_row = row
         hint("Leer lassen = Begriffe werden aus Beschreibung und Auftrag gezogen. Mit Komma trennen.", row)
         self.var_complex = tk.BooleanVar(value=False)
-        tip(ttk.Checkbutton(left, text="Komplexes Thema", variable=self.var_complex, command=self._complex_changed), "Direkt mit Claude, ohne lokale KI").pack(side="bottom", anchor="w", pady=(6, 4))
+        hard = tip(ttk.Checkbutton(left, text="Komplexes Thema", variable=self.var_complex, command=self._complex_changed), "Direkt mit Claude, ohne lokale KI")
+        hard.pack(side="bottom", anchor="w", pady=(6, 4))
         trow = ttk.Frame(left)
         trow.pack(fill="both", expand=True, pady=(4, 0))
         side = ttk.Frame(trow)
@@ -1257,6 +1292,7 @@ class App(tk.Tk):
         hint("Optional, z. B. „Prüfe, ob die Technologien in der Option wirklich vergeben werden“. "
              "Geht an die KI (Analyse und Gegenprüfung) und in die Suche, nicht in den "
              "Bugreport. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.", trow)
+        self.shelf.add(hard, trow)
 
         left = third
         ttk.Label(left, text="Treffer", style="Head.TLabel").pack(anchor="w", pady=(4, 2))
@@ -1268,7 +1304,8 @@ class App(tk.Tk):
         self.column.wish = lambda least: [least[0] + 3 * line(self.txt_desc), least[1], least[2]]
         self.column.spare = self._spare
 
-        self.steps.add(right, 4).pack(fill="x", pady=(0, 2))
+        four = self.steps.add(right, 4)
+        four.pack(fill="x", pady=(0, 2))
         self.btn_bug_local, self.btn_bug_claude, self.badge_bug = self._ai_buttons(
             right, lambda: self.analyse_bug("ollama"), lambda: self.analyse_bug("claude"),
             {"für Claude Code": lambda: self.analyse_bug("copy"), "für den Browser (ChatGPT, Gemini und andere)": lambda: self.analyse_bug("browser")}, self._more_ai)
@@ -1285,7 +1322,9 @@ class App(tk.Tk):
         self.cmb_reviewer.pack(side="left", padx=4)
         self._wrapped(ttk.Label(rev, text="automatisch = lokal prüfen, Claude nur wenn uneindeutig", style="Muted.TLabel")).pack(side="left", fill="x", expand=True, padx=(6, 0))
         self.var_ai = tk.StringVar()                         # was beim nächsten Klick an die KI geht
-        self._wrapped(ttk.Label(right, textvariable=self.var_ai, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
+        said = self._wrapped(ttk.Label(right, textvariable=self.var_ai, style="Muted.TLabel"))
+        said.pack(fill="x", pady=(0, 6))
+        self.shelf.add(four, self.ai_row.master, rev, said)
         last = self.steps.add(right, 5)
         last.pack(side="bottom", fill="x", pady=(6, 0))
         self.btn_similar = ttk.Button(last, text="🔁 Ähnliche Fehler suchen", command=self.find_similar)
@@ -1299,6 +1338,7 @@ class App(tk.Tk):
         # Rückfrage an Claude (unter den Ergebnissen)
         ask = ttk.Frame(right)
         ask.pack(side="bottom", fill="x", pady=(6, 0))
+        self.shelf.add(ask)
         ttk.Label(ask, text="Rückfrage an Claude:").pack(side="left", anchor="n")
         side = ttk.Frame(ask)
         side.pack(side="right", anchor="n")                  # vor dem Textfeld packen, sonst wird er verdrängt
@@ -1360,7 +1400,7 @@ class App(tk.Tk):
         self.btn_thumb.configure(text="▾ Vorschau" if thumb else "▸ Vorschau")
         if bool(show) != self._hints_shown():
             for label, where in self._hints:
-                if show:
+                if show and (self.expert or label is not self._hints[-1][0]):
                     label.pack(**where)
                 else:
                     label.pack_forget()
@@ -1590,13 +1630,14 @@ class App(tk.Tk):
     def _show_step(self):
         """Nächsten Schritt der Fehlersuche hervorheben. Während gearbeitet wird, bleibt die Markierung stehen."""
         self.column.follow()
-        want = lang.current != "en" and bool(precheck.said(self._bug_ctx_text))      # die Kommentare sind englisch
+        self._ai_tabs()
+        want = self.expert and lang.current != "en" and bool(precheck.said(self._bug_ctx_text))      # die Kommentare sind englisch, übersetzt werden sie mit KI
         if want != bool(self.btn_comment.winfo_manager()):
             if want:
                 self.btn_comment.place(in_=self.bug_nb, relx=1, x=-int(50 * self.scale), y=int(4 * self.scale), anchor="ne")
             else:
                 self.btn_comment.place_forget()
-        if (want, gaps := langgaps.HEAD in self._bug_ctx_text) != self._gaps_shown:
+        if (want, gaps := self.expert and langgaps.HEAD in self._bug_ctx_text) != self._gaps_shown:
             self._gaps_shown = (want, gaps)
             if gaps:                                         # links neben „Kommentar übersetzen“, sonst an dessen Stelle
                 self.btn_gaps.place(in_=self.bug_nb, relx=1, x=-int(50 * self.scale) - (self.btn_comment.winfo_reqwidth() + int(6 * self.scale) if want else 0), y=int(4 * self.scale), anchor="ne")
@@ -1607,7 +1648,7 @@ class App(tk.Tk):
             self.lbl_title.configure(text=guess)
         if not self.locked:
             self.steps.show(steps.next_step(bool(self.txt_desc.get("1.0", "end").strip() or self.images), bool(self._bug_ctx_text),
-                                            bool(self._last_bug_analysis), self.var_complex.get(), self.reported))
+                                            bool(self._last_bug_analysis), self.var_complex.get(), self.reported, self.expert))
         self._show_talk()
         self.report_page.show_after()
 
@@ -1878,6 +1919,9 @@ class App(tk.Tk):
             messagebox.showinfo(title, text)
 
     def engine_ready(self, engine: str) -> bool:
+        return self.expert and self._engine_there(engine)
+
+    def _engine_there(self, engine: str) -> bool:
         return cloud.ready(engine) if engine in cloud.PROVIDERS else bool(find_claude()) if engine == "claude" else bool(getattr(self, "_engines", ([], False))[0])
 
     def _paths(self) -> tuple[Path, Path | None]:
@@ -2313,7 +2357,7 @@ class App(tk.Tk):
             self.lbl_thumb.configure(image="")
 
     def _auto_read(self, paths: list[Path]):
-        if self.mode == "anfaenger":
+        if not self.expert:
             return
         vision = self.cfg.get("vision_model", "")
         if self.has_vision():
@@ -2350,7 +2394,7 @@ class App(tk.Tk):
         if not paths:
             messagebox.showinfo("Bild lesen", "Bitte zuerst ein Bild anhängen.")
             return
-        if self._beside and self.hindered():
+        if self._beside and self.hindered() or not level.asked(self, "👁 Bild lesen"):
             return
         model = self.cfg.get("vision_model", "qwen3-vl:8b-instruct")
         if not self.has_vision() and self.engine_ready("claude"):
@@ -2781,6 +2825,8 @@ class App(tk.Tk):
         ready: Die lokale Analyse gibt es schon, nur Claudes Prüfung fehlt noch, weil das Kontingent leer war.
         searched: Gerade wurde neu gesucht. Fehlt die Vorprüfung trotzdem, geht es ohne sie weiter."""
         if self._beside and engine not in ("copy", "browser") and self.hindered():
+            return
+        if not level.asked(self):
             return
         desc = self.txt_desc.get("1.0", "end").strip()
         if not desc:
@@ -3426,7 +3472,7 @@ class App(tk.Tk):
         return "\n".join(out)
 
     def _show_ai_line(self):
-        if self.mode != "anfaenger":
+        if self.expert:
             made = "↗ Vorschlag dazu öffnen" if suggest.find(self.SUGGESTIONS, self._to_suggestion) else "💡 Aus diesem Fall …"
             if self._made_shown != made:
                 self._made_shown = made
@@ -4332,6 +4378,8 @@ class App(tk.Tk):
     # KI (gemeinsam)
     # ======================================================================
     def refresh_engines(self):
+        if not self.expert:
+            return
         url = self.cfg["ollama_url"]
 
         def work():
@@ -4386,7 +4434,7 @@ class App(tk.Tk):
                append: bool = False, apart: bool = False, reads: bool = False, beside: tuple | None = None):
         """beside: was side_start bekommt (Grund für gesperrte Knöpfe, Meldung, Fall, Verlauf?), daneben bleibt der Rest benutzbar. apart: Die Anfrage gehört zu keinem Fall, Claude bekommt keine Werkzeuge, außer mit reads: Dann darf es in Mod und Grundspiel lesen. Startet eine KI-Anfrage im Hintergrund. job(complete) kann mehrere Anfragen verketten
         (z. B. Analyse -> Gegenprüfung -> Überarbeitung) und gibt den Endtext zurück."""
-        if self._beside and self.hindered():                 # Sicherung: nie zwei Anfragen zugleich
+        if self._beside and self.hindered() or not level.asked(self):      # Sicherung: nie zwei Anfragen zugleich, und keine außerhalb von „Experte“
             return
         model = self.cmb_model.get().strip()
         self.cfg["ollama_model"] = model
@@ -4554,6 +4602,7 @@ class App(tk.Tk):
     def _run_cloud(self, p: cloud.Provider, name: str, prompt: str, stopped, reader: localtools.Reader | None = None, enough=None, patient=None) -> str:
         """KI im Internet mit eigenem Schlüssel. Sie sieht mit denselben Werkzeugen und Grenzen nach wie die lokale.
         patient(Grenze oder None): nur im Benchmark. Wartet, bis es weitergeht, und sagt, ob noch einmal gefragt werden darf. None = die Anfrage ging durch."""
+        level.check(self)
         secret = cloud.key(p)
         if not secret:
             raise cloud.Failed(f"Für {p.name} ist kein Schlüssel hinterlegt. Eintragen unter ⚙ Einstellungen, „KI“.")
@@ -4597,6 +4646,7 @@ class App(tk.Tk):
 
     def _ollama_turn(self, messages: list[dict], model: str, tools: list | None, think: bool | None, stopped, extra: dict | None = None) -> dict:
         """Eine Anfrage an Ollama. Die Antwort erscheint, während sie entsteht, beim Nachdenken nur ein Hinweis in der Statuszeile."""
+        level.check(self)
         body = {"model": model, "stream": True, "messages": messages, "keep_alive": self.cfg.get("ollama_keep_alive", "3m"),
                 "options": {"num_ctx": int(self.cfg.get("ollama_num_ctx", 32768)), "temperature": 0.2}}
         # Ein Modell, das sich festschreibt, hielte sonst alles Weitere auf. Kurze, feste Antworten brauchen wenig, eine Analyse reichlich
@@ -4677,6 +4727,7 @@ class App(tk.Tk):
         return None
 
     def _run_claude(self, prompt: str, mod: Path, game: Path | None, resume: str = "") -> str:
+        level.check(self)
         cmd = find_claude()
         if not cmd:
             raise RuntimeError("Claude Code wurde nicht gefunden. Installation siehe LIESMICH.md.")
@@ -4931,6 +4982,8 @@ def main():
         app = App()
         threading.excepthook = lambda a: a.exc_value and (errors.error("", trace(a.exc_value)), app.q.put(("callback", app.show_failure)))
         app.watch(run, ended_badly)
+        if not app.cfg.get("levels_told"):
+            app.after(1500, lambda: level.moved(app))
         if app.mode != "anfaenger":
             app.after(6000, lambda: app._busy or app.news_page.lbl_game.cget("text") and app.var_info.set(app.news_page.lbl_game.cget("text")))
         if app.cfg.get("repo_at_start") is True:

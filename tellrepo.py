@@ -225,7 +225,7 @@ class Window(signwin.Signing, tk.Toplevel):
         if gaps := missing(self.r):
             out.append(f"Dafür fehlt noch: {', '.join(tr(x) for x in gaps)}.")
         if rp.german_left(self.text):
-            out.append("⚠ Ein Teil ist noch deutsch. Das Repo ist englisch, bitte vorher ändern." if app.mode == "anfaenger" else "⚠ Ein Teil ist noch deutsch. Das Repo ist englisch, „🌐 Felder ins Englische“ übersetzt.")
+            out.append("⚠ Ein Teil ist noch deutsch. Das Repo ist englisch, bitte vorher ändern." if not app.expert else "⚠ Ein Teil ist noch deutsch. Das Repo ist englisch, „🌐 Felder ins Englische“ übersetzt.")
         if named(f"{self.head}\n{self.text}"):
             out.append("⚠ Dein Benutzername kommt im Text vor. Bitte nachsehen, es kann auch ein gewöhnliches Wort sein.")
         if self.there():

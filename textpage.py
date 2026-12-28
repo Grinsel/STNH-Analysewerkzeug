@@ -12,6 +12,7 @@ import preview as pv
 import suggestbox
 import textdrafts
 import textquick
+import level
 from lang import tr
 
 STATUS_TAG = {"fehlt EN + DE": "FEHLT_BEIDE", "DE fehlt": "FEHLT_DE", "EN fehlt": "FEHLT_BESCHREIBUNG",
@@ -269,6 +270,8 @@ class TextPage:
 
     def open_key(self, key: str):
         """Von anderen Reitern: diesen Schlüssel zeigen."""
+        if not level.asked(self.app, "👁 Texte & Vorschau"):
+            return
         self.app.main.select(self.app.page_text)
         self.search(key, exact=True)
 

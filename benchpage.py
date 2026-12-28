@@ -288,6 +288,9 @@ class Window(tk.Toplevel):
                 "options": {"num_ctx": int(app.cfg.get("ollama_num_ctx", 32768)), "temperature": bench.TEMPERATURE, "seed": 1, "answers": "de", "local_tools": bool(app.cfg.get("local_tools", True))}}
 
     def start(self, models: list[str] | None = None, size: str = ""):
+        import level
+        if not level.asked(self.app, "📊 Benchmarks"):
+            return
         models, size = models or self.chosen_models(), size or self.size
         if not models or not self._free(any(not bench.online(m) for m in models)):
             return

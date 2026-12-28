@@ -6035,10 +6035,6 @@
   "en": "short, e.g. Borg end event shows no empire name (this is how your lists show it)",
   "fi": "lyhyt, esim. Borgien loppu-tapahtuma ei näytä imperiumin nimeä (näin se näkyy luetteloissasi)"
  },
- "leer = der Titel darüber, „🌐 Felder ins Englische“ übersetzt ihn hierher": {
-  "en": "empty = the title above, \"🌐 Fields to English\" translates it into this field",
-  "fi": "tyhjä = yllä oleva otsikko, \"🌐 Kentät englanniksi\" kääntää sen tähän"
- },
  "bereit": {
   "en": "ready",
   "fi": "valmis"
@@ -12978,5 +12974,69 @@
  "Nach dem Eintragen des Links mit Enter öffnet sich die Vorschau. Gemeldet wird erst dort": {
   "en": "After entering the link and pressing Enter, the preview opens. It is only reported there",
   "fi": "Kun linkki on lisätty ja painat Enter, esikatselu avautuu. Ilmoitus tehdään vasta siellä"
+ },
+ "Fälle markieren (mehrere: Strg oder Umschalt + Klick), dann erscheinen hier Status setzen, Tags und Zusammenlegen.": {
+  "en": "Select cases (several: Ctrl or Shift + click), then set status, tags and merge appear here.",
+  "fi": "Valitse tapauksia (useita: Ctrl tai Shift + napsautus), niin tähän tulevat tilan asettaminen, tunnisteet ja yhdistäminen."
+ },
+ "Wie weiter: Antwort schreiben, kopieren und im Beitrag einfügen.": {
+  "en": "Next: write an answer, copy it and paste it into the post.",
+  "fi": "Seuraavaksi: kirjoita vastaus, kopioi se ja liitä viestiin."
+ },
+ "Leer. Hier steht eine Erklärung, wenn eine KI die Nachricht geprüft hat (Stufe „Experte“).": {
+  "en": "Empty. An explanation appears here when an AI has checked the message (level “Expert”).",
+  "fi": "Tyhjä. Tähän tulee selitys, kun tekoäly on tarkistanut viestin (taso ”Asiantuntija”)."
+ },
+ "Kein Fehler, sondern eine Idee? Beschreibung und Bericht kommen in die drei Felder des Vorschlags. Bitte auf Englisch schreiben, der Kanal ist englisch. Der Fall bleibt erhalten und verweist danach auf den Vorschlag.": {
+  "en": "Not a bug but an idea? Description and report go into the three fields of the suggestion. Please write in English, the channel is English. The case stays and then points to the suggestion.",
+  "fi": "Ei virhe vaan idea? Kuvaus ja raportti menevät ehdotuksen kolmeen kenttään. Kirjoita englanniksi, kanava on englanninkielinen. Tapaus säilyy ja viittaa sitten ehdotukseen."
+ },
+ "Texte aus dem Fall übernehmen": {
+  "en": "Take over the texts from the case",
+  "fi": "Ota tekstit tapauksesta"
+ },
+ "Ablauf: Im Spiel Win + Shift + S → Bereich wählen → hier „Bild aus Zwischenablage“. Den wichtigsten Text aus dem Bild bitte in die Beschreibung tippen. Danach „Im Mod suchen“.": {
+  "en": "Steps: in the game Win + Shift + S → choose an area → here “Picture from clipboard”. Please type the most important text from the picture into the description. Then “Search the mod”.",
+  "fi": "Vaiheet: pelissä Win + Shift + S → valitse alue → täällä ”Kuva leikepöydältä”. Kirjoita kuvan tärkein teksti kuvaukseen. Sitten ”Etsi modista”."
+ },
+ "leer = der Titel darüber. Das Forum ist englisch": {
+  "en": "empty = the title above. The forum is in English",
+  "fi": "tyhjä = yllä oleva otsikko. Foorumi on englanninkielinen"
+ },
+ "Bitte auf Englisch schreiben oder selbst übersetzen, das Forum ist englisch. Texte aus dem Spiel in Anführungszeichen dürfen bleiben.": {
+  "en": "Please write in English or translate it yourself, the forum is in English. Texts from the game in quotation marks may stay.",
+  "fi": "Kirjoita englanniksi tai käännä itse, foorumi on englanninkielinen. Pelin tekstit lainausmerkeissä saavat jäädä."
+ },
+ "4. Bugreport (Reiter oben)": {
+  "en": "4. Bug report (tab above)",
+  "fi": "4. Vikaraportti (välilehti ylhäällä)"
+ },
+ "5. Antwort der Entwickler": {
+  "en": "5. Answer from the developers",
+  "fi": "5. Kehittäjien vastaus"
+ },
+ "„Fortgeschritten“ ist jetzt einfacher und kommt ganz ohne KI aus. Nach „Experte“ umgezogen sind die Analyse mit lokaler KI, Claude und Gemini, das Übersetzen, die Reiter Lokalisierung, Events & Flags, Texte & Vorschau, MIDAS und die Benchmarks.\n\nDeine Fälle und Analysen sind alle noch da.\n\nZu „Experte“ wechseln?": {
+  "en": "“Advanced” is now simpler and works entirely without AI. Moved to “Expert”: the analysis with local AI, Claude and Gemini, translating, the tabs Localisation, Events & Flags, Texts & Preview, MIDAS and the benchmarks.\n\nAll your cases and analyses are still there.\n\nSwitch to “Expert”?",
+  "fi": "”Edistynyt” on nyt yksinkertaisempi ja toimii kokonaan ilman tekoälyä. ”Asiantuntijaan” siirtyivät analyysi paikallisella tekoälyllä, Claudella ja Geminillä, kääntäminen, välilehdet Lokalisointi, Tapahtumat ja liput, Tekstit ja esikatselu, MIDAS sekä suorituskykytestit.\n\nKaikki tapauksesi ja analyysisi ovat tallella.\n\nVaihdetaanko ”Asiantuntijaan”?"
+ },
+ "„{}“ gibt es nur in der Stufe „Experte“.\n\nJetzt umschalten? Der offene Fall bleibt, wie er ist.": {
+  "en": "“{}” only exists in the level “Expert”.\n\nSwitch now? The open case stays as it is.",
+  "fi": "”{}” on vain tasolla ”Asiantuntija”.\n\nVaihdetaanko nyt? Avoin tapaus säilyy ennallaan."
+ },
+ "Das gibt es nur in der Stufe „Experte“.\n\nJetzt umschalten? Der offene Fall bleibt, wie er ist.": {
+  "en": "This only exists in the level “Expert”.\n\nSwitch now? The open case stays as it is.",
+  "fi": "Tämä on vain tasolla ”Asiantuntija”.\n\nVaihdetaanko nyt? Avoin tapaus säilyy ennallaan."
+ },
+ "Stufe „Experte“": {
+  "en": "Level “Expert”",
+  "fi": "Taso ”Asiantuntija”"
+ },
+ "In dieser Stufe wird keine KI gefragt.": {
+  "en": "No AI is asked in this level.",
+  "fi": "Tällä tasolla ei kysytä tekoälyltä."
+ },
+ "Neu in dieser Version": {
+  "en": "New in this version",
+  "fi": "Uutta tässä versiossa"
  }
 }

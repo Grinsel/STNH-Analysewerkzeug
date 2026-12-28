@@ -61,10 +61,11 @@ class Settings(tk.Toplevel):
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(12, 0))
         ttk.Button(low, text="Schließen", style="Accent.TButton", command=self.close).pack(side="right")
-        self.nav = tk.Listbox(f, width=17, height=len(PAGES), relief="flat", highlightthickness=0, borderwidth=0, activestyle="none", exportselection=False, font=("Segoe UI", 12))
+        self.keys = [k for k in PAGES if k != "ai" or app.expert]      # KI gibt es nur in „Experte“
+        self.nav = tk.Listbox(f, width=17, height=len(self.keys), relief="flat", highlightthickness=0, borderwidth=0, activestyle="none", exportselection=False, font=("Segoe UI", 12))
         self.nav.pack(side="left", fill="y", padx=(0, 16))
         self.nav.log_name = "Bereich"
-        self.nav.bind("<<ListboxSelect>>", lambda e: self.nav.curselection() and self.open(list(PAGES)[self.nav.curselection()[0]]))
+        self.nav.bind("<<ListboxSelect>>", lambda e: self.nav.curselection() and self.open(self.keys[self.nav.curselection()[0]]))
         app.texts_extra.append(self.nav)
         self.nav.bind("<Destroy>", lambda e: self.nav in app.texts_extra and app.texts_extra.remove(self.nav))
         self.stage = ttk.Frame(f)
@@ -73,14 +74,15 @@ class Settings(tk.Toplevel):
         self.stage.grid_columnconfigure(0, weight=1)
         self.pages: dict[str, ttk.Frame] = {}
         self.notes: list[ttk.Label] = []
-        for key, name in PAGES.items():
+        for key in self.keys:
+            name = PAGES[key]
             self.pages[key] = ttk.Frame(self.stage)
             ttk.Label(self.pages[key], text=name, style="Title.TLabel").pack(anchor="w", pady=(0, 6))
             getattr(self, "_page_" + key)(self.pages[key])
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
         self.now = ""
-        self.open(page if page in PAGES else app.cfg.get("settings_page") if app.cfg.get("settings_page") in PAGES else "general")
+        self.open(page if page in self.keys else app.cfg.get("settings_page") if app.cfg.get("settings_page") in self.keys else "general")
         app.apply_theme()                                    # ruft auch relabel
         self.relabel()
         self._watch()
@@ -97,8 +99,8 @@ class Settings(tk.Toplevel):
             if self.app.cfg.get("settings_page") != key:
                 self.app.set_option("settings_page", key)
         self.nav.selection_clear(0, "end")
-        self.nav.selection_set(list(PAGES).index(key))
-        self.nav.activate(list(PAGES).index(key))
+        self.nav.selection_set(self.keys.index(key))
+        self.nav.activate(self.keys.index(key))
 
     def _fit(self):
         """So groß wie der größte Bereich, dann ändert sich beim Wechseln nichts."""
@@ -547,9 +549,9 @@ class Settings(tk.Toplevel):
             ok = folder_ok(var.get(), sub)
             fine = fine and ok
             mark.configure(text="✓" if ok else "✗", foreground=self.app.pal["ok" if ok else "bad"])
-        at = list(PAGES).index(self.now)
+        at = self.keys.index(self.now)
         self.nav.delete(0, "end")
-        for key, name in PAGES.items():
+        for key, name in ((k, PAGES[k]) for k in self.keys):
             self.nav.insert("end", f" {tr(name)}" + ("  ⚠" if key == "folders" and not fine else ""))
         self.nav.selection_set(at)
         self.nav.activate(at)

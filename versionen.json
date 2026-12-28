@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.198.0",
+  "datum": "28.12.2026",
+  "de": [
+   "„Fortgeschritten“ ist einfacher und kommt ohne KI aus. Alles mit KI, dazu Testmod, MIDAS, Lokalisierung und Benchmarks, steht nur noch in „Experte“."
+  ],
+  "en": [
+   "“Advanced” is simpler and works without AI. Everything with AI, plus the test mod, MIDAS, localisation and benchmarks, is now only in “Expert”."
+  ],
+  "fi": [
+   "”Edistynyt” on yksinkertaisempi ja toimii ilman tekoälyä. Kaikki tekoälyyn liittyvä sekä testimodi, MIDAS, lokalisointi ja suorituskykytestit ovat nyt vain ”Asiantuntijassa”."
+  ]
+ },
+ {
   "version": "1.197.0",
   "datum": "28.12.2026",
   "de": [
