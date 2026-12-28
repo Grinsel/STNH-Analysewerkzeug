@@ -276,9 +276,11 @@ class ReportPage(stepkeys.StepKeys):
 
         self.lbl_light = ttk.Label(right, text="", style="Head.TLabel")          # Ampel: was fehlt noch?
         self.lbl_light.pack(anchor="w", pady=(6, 0))
-        self.lbl_check = app._wrapped(ttk.Label(right, text="", style="Muted.TLabel"))
+        said = ttk.Frame(right)                              # eigener Rahmen: Der Hinweis darunter darf kommen und gehen
+        said.pack(fill="x")
+        self.lbl_check = app._wrapped(ttk.Label(said, text="", style="Muted.TLabel"))
         self.lbl_check.pack(fill="x")
-        self.row_nature = nature.Row(right, app, lambda what: None)      # kommt und geht mit preview()
+        self.row_nature = nature.Row(said, app, lambda what: None)      # kommt und geht mit preview()
         hr = ttk.Frame(right)
         hr.loose = True                                      # der Knopf „↗ Forum“ kommt und geht
         hr.pack(fill="x", pady=(8, 2))
