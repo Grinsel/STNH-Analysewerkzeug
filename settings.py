@@ -19,6 +19,7 @@ import flow
 import lang
 import locate
 import look
+import newversion
 import pinwin
 import places
 import sample
@@ -441,6 +442,8 @@ class Settings(tk.Toplevel):
 
     def _page_care(self, page):
         app = self.app
+        if newversion.packed():                              # wer es über Fork holt, bekommt neue Versionen dort
+            ttk.Button(self.item(page, "Neue Version", "Sieht bei GitHub nach und spielt sie auf Wunsch ein. Vorher wird der alte Stand gesichert."), text="⬆ Nach neuer Version sehen …", command=lambda: newversion.show(app)).pack()
         for title, note, text, command in (("Läuft alles?", "Ordner, Git, KI, Wörterbücher, Platz und Fälle. Liest nur und kostet nichts.", "🔎 Einrichtung prüfen", app.show_checkup),
                                            ("Problem mit A.R.G.U.S.?", "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.", "🛠 Problem melden …", app.show_trouble),
                                            ("Debug-Ordner", "Alte Protokolle löschen, nach einer Vorschau.", "🧹 Debug-Ordner aufräumen", lambda: debugclean.Window(app)),

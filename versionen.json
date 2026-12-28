@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.211.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Es gibt ein Paket, das ohne installiertes Python startet, und darin einen Knopf zum Einspielen einer neuen Version.",
+   "Liegt das Werkzeug in einem Ordner ohne Schreibrecht, sagt es das beim Start."
+  ],
+  "en": [
+   "There is a package that starts without Python installed, with a button for installing a new version.",
+   "If the tool is in a folder it cannot write to, it says so at the start."
+  ],
+  "fi": [
+   "Saatavilla on paketti, joka käynnistyy ilman asennettua Pythonia, ja siinä painike uuden version asentamiseen.",
+   "Jos työkalu on kansiossa, johon ei voi kirjoittaa, se kertoo sen käynnistyessään."
+  ]
+ },
+ {
   "version": "1.210.0",
   "datum": "28.12.2026",
   "de": [

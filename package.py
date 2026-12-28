@@ -1,0 +1,93 @@
+"""
+Baut das Paket für PCs ohne Python: ein Ordner ARGUS mit dem Werkzeug, einem eigenen Python und ARGUS.bat, dazu die Prüfsumme.
+
+  python package.py <Zielordner> [vorhandenes Zip von python.org]
+
+  Python kommt von python.org, feste Adresse und feste Prüfsumme (PYTHON). Passt sie nicht, entsteht kein Paket.
+  Das Werkzeug kommt aus dem Verlauf von Git: nur Dateien, die dort stehen, nie eigene Fälle oder Einstellungen dieses PCs.
+  Zweimal derselbe Stand ergibt dieselben Dateien mit denselben Prüfsummen (paket.json im Paket).
+
+Läuft auf GitHub und von Hand. Das Werkzeug selbst braucht diese Datei nicht. Wie eine neue Version ankommt, steht in newversion.py.
+"""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import re
+import subprocess
+import sys
+import urllib.request
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+PYTHON = "3.13.17"
+URL = f"https://www.python.org/ftp/python/{PYTHON}/python-{PYTHON}-amd64.zip"      # Prüfsumme aus www.python.org/ftp/python/index-windows.json
+SHA256 = "b26ca4b4ee51e157836049934d2b8eabd55939be296f3130254251b6df96ec2f"
+TOP = "ARGUS"                                    # so heißt der Ordner im Zip
+RUNTIME = f"python_{PYTHON}"                     # mit Nummer: Ein neues Python kommt daneben, denn das laufende lässt sich nicht ersetzen
+LIST = "paket.json"
+NOT_TOOL = ("convo/", "tests/", ".github/", ".gitignore", "package.py")
+NOT_PYTHON = ("Doc/", "include/", "libs/", "Lib/ensurepip/", "Lib/site-packages/", "Lib/idlelib/", "Lib/venv/", "Lib/pydoc_data/", "Lib/turtledemo/", "Lib/test/", "Lib/tkinter/test/", "Scripts/", "__install__.json")
+# Eine ._pth neben python.exe: Dieses Python nimmt nur seine eigenen Ordner, nichts aus Umgebung oder Registry
+PATHS = "Lib\r\nDLLs\r\n"
+START = (f"""@echo off
+rem Startet A.R.G.U.S. mit dem mitgelieferten Python. Wer selbst Python hat, kann auch Starten.bat nehmen.
+cd /d "%~dp0"
+if exist "{RUNTIME}\\pythonw.exe" (start "" "{RUNTIME}\\pythonw.exe" "STNH Loc Scanner.pyw" & exit /b)
+echo.
+echo   Hier fehlt der Ordner {RUNTIME}.
+echo   Liegt ARGUS noch in der Zip-Datei? Dann bitte zuerst alles entpacken:
+echo   Rechtsklick auf die Zip-Datei, "Alle extrahieren".
+echo.
+pause
+""").replace("\n", "\r\n")
+
+
+def tool(root: Path = ROOT) -> dict[str, bytes]:
+    """Name -> Inhalt, wie im letzten Commit."""
+    raw = subprocess.run(["git", "-c", "core.autocrlf=false", "archive", "--format=zip", "HEAD"], cwd=root, capture_output=True, check=True).stdout
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        return {n: z.read(n) for n in z.namelist() if not n.endswith("/") and not n.startswith(NOT_TOOL)}
+
+
+def python(given: Path | None = None) -> dict[str, bytes]:
+    if given:
+        raw = given.read_bytes()
+    else:
+        with urllib.request.urlopen(URL, timeout=60) as r:
+            raw = r.read()
+    if (got := hashlib.sha256(raw).hexdigest()) != SHA256:
+        raise SystemExit(f"Falsche Prüfsumme für Python: {got}")
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        out = {f"{RUNTIME}/{n}": z.read(n) for n in z.namelist() if not n.endswith("/") and not n.startswith(NOT_PYTHON) and "/__pycache__/" not in n}
+    out[f"{RUNTIME}/python{''.join(PYTHON.split('.')[:2])}._pth"] = PATHS.encode()
+    return out
+
+
+def version(files: dict[str, bytes]) -> str:
+    return re.search(r'^VERSION = "([\d.]+)"', files["gui.py"].decode("utf-8"), re.M)[1]
+
+
+def pack(files: dict[str, bytes], target: Path) -> Path:
+    """Zip mit paket.json, daneben die Prüfsumme."""
+    v = version(files)
+    inside = {n: hashlib.sha256(b).hexdigest() for n, b in sorted(files.items())}
+    files = files | {LIST: json.dumps({"version": v, "python": PYTHON, "files": inside}, indent=0).encode()}
+    target.mkdir(parents=True, exist_ok=True)
+    out = target / f"ARGUS_{v}.zip"
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for n in sorted(files):
+            z.writestr(zipfile.ZipInfo(f"{TOP}/{n}", (2026, 1, 1, 0, 0, 0)), files[n], zipfile.ZIP_DEFLATED, 9)
+    out.with_name(out.name + ".sha256").write_text(f"{hashlib.sha256(out.read_bytes()).hexdigest()}  {out.name}\n", encoding="utf-8")
+    return out
+
+
+def main(args: list[str]) -> None:
+    out = pack(tool() | python(Path(args[1]) if len(args) > 1 else None) | {"ARGUS.bat": START.encode("ascii")}, Path(args[0]))
+    print(out, f"{out.stat().st_size / 1_048_576:.1f} MB")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

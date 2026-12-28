@@ -310,6 +310,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G220 | Sprache Portugiesisch (Brasilien) | 1.208.0 |
 | G220 | Sprache Polnisch | 1.209.0 |
 | G220 | Sprache Klingonisch | 1.210.0 |
+| F5 | Start ohne Python-Installation | 1.211.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

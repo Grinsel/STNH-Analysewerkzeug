@@ -5,6 +5,7 @@ cd /d "%~dp0"
 py -3 -c "" >nul 2>nul && (start "" pyw -3 "STNH Loc Scanner.pyw" & exit /b)
 where pythonw >nul 2>nul && (start "" pythonw "STNH Loc Scanner.pyw" & exit /b)
 python -c "" >nul 2>nul && (python gui.py & exit /b)
+if exist ARGUS.bat (call ARGUS.bat & exit /b)
 echo.
 echo   Es fehlt noch Python. Das ist kostenlos und schnell installiert.
 echo.

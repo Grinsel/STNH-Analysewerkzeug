@@ -364,6 +364,7 @@ Abschalten: Haken **Nach dem Spielen zeigen** im Fenster oder **Übersicht nach 
 - **Ordner**: Mod, Stellaris, Logs, Spielstände und gesicherte Stellaris-Stände. ✓ heißt gefunden. Steht ⚠ hinter „Ordner“, wurde einer nicht gefunden. Ein Klick auf den Mod-Ordner oben links im Hauptfenster öffnet gleich diesen Bereich.
 - **Meldungen**: Archiv, Tags und das Nachsehen beim Start.
 - **Wartung**: **🔎 Einrichtung prüfen** zeigt mit ✓ und ✗, ob alles läuft, und sagt, was fehlt. **🧹 Debug-Ordner aufräumen** listet alle Ordner mit Titel, Datum und Größe. „⚠ kein Fall mehr“ heißt, dass es den Fall dazu nicht mehr gibt. Ausgewählte kommen nach einer Rückfrage in den Papierkorb. Der offene Fall und `fehler.log` bleiben immer.
+  **⬆ Nach neuer Version sehen …** gibt es nur im Paket ohne Python-Installation, sonst holt Fork die neue Version. Vor dem Einspielen sichert das Werkzeug den alten Stand samt Fällen, Vorschlägen, Testplan und Einstellungen in einen Ordner `_sicherung_…`. Bilder und Spielstände fasst es nicht an.
 - **Über A.R.G.U.S.**: Version und Problem melden.
 
 ### Sprache

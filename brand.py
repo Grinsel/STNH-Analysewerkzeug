@@ -23,6 +23,7 @@ from pathlib import Path
 from tkinter import ttk
 
 import guard
+import newversion
 from lang import tr
 
 NAME, DOTTED = "ARGUS", "A.R.G.U.S."
@@ -157,6 +158,8 @@ SCRIPT = ("$ErrorActionPreference = 'Stop'; $f = Join-Path ([Environment]::GetFo
 def starter() -> tuple[str, str]:
     """(Programm, Angaben) ohne schwarzes Fenster, in derselben Reihenfolge wie Starten.bat."""
     script = f'"{HERE / "STNH Loc Scanner.pyw"}"'
+    if own := newversion.runner():               # das mitgelieferte Python, auch wenn es daneben ein anderes gibt
+        return str(own), script
     if (py := shutil.which("pyw")) and os.path.isabs(py):      # ohne vollen Pfad läge es im gerade offenen Ordner
         return py, "-3 " + script
     if (py := shutil.which("pythonw")) and os.path.isabs(py):

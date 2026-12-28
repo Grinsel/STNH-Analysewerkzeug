@@ -21,13 +21,13 @@ Interface: German, British English, Finnish. Translations are in `sprachen.json`
 
 ## Requirements
 
-- Windows, Python 3.12 or newer (standard library only, no packages to install)
+- Windows, and Python 3.12 or newer (standard library only, no packages to install). The package `ARGUS_….zip` under Releases brings its own Python
 - Stellaris and a local copy of the mod
 - Optional: [Ollama](https://ollama.com) for the local AI, Claude Code for the cross-check
 
 ## Start
 
-Double-click `Starten.bat`, then pick a level. The tool looks for the mod and Stellaris by itself; if it cannot find them, set the folders under ⚙ Settings.
+Double-click `Starten.bat` (or `ARGUS.bat` in the package without Python), then pick a level. The tool looks for the mod and Stellaris by itself; if it cannot find them, set the folders under ⚙ Settings.
 Guides (German): [beginners](anleitung/anfaenger.md), [advanced](anleitung/fortgeschritten.md), [experts](anleitung/experte.md). In the tool, the button “❓ Guide” opens the one for your level.
 
 ## Contributing

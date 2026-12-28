@@ -1,6 +1,6 @@
 # Dreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: übernehmen, testen, Fragen am Ende)
+Status: offen (wartet auf Spock: übernehmen, testen, Fragen im Abschnitt davor)
 
 ## 2026-12-28 · Spock (eingetragen von Claude für Spock)
 
@@ -367,3 +367,41 @@ Durchgesehen ist alles Neue dieser Runde, die Zeile steht in `SICHERHEIT.md`.
    ```
 
 **Die beiden zurückgehaltenen Fälle** habe ich weder benutzt noch untersucht.
+
+### F5: Start ohne Python-Installation (1.211.0)
+
+**Schritt 1, die Wege im Vergleich**
+
+| | Mitgeliefertes Python im Unterordner | Eine einzelne Programmdatei | Programmdatei mit Ordner |
+|---|---|---|---|
+| Größe | **15,5 MB** als Zip, 45 MB entpackt (gemessen) | nicht gemessen | nicht gemessen |
+| Unterschrift | Python ist von der Python Software Foundation unterschrieben (nachgesehen), nur `ARGUS.bat` ist es nicht | keine, ein Zertifikat kostet Geld | keine |
+| Virenscanner | Python ist unterschrieben, der übrige Code ist lesbarer Text. Nicht selbst geprüft | Fehlalarme bei solchen selbst gebauten Dateien sind bekannt, nicht selbst geprüft | wie links |
+| `APP_DIR` | bleibt der Ordner des Werkzeugs | zeigt in einen Ordner, der beim Beenden verschwindet | in einem Unterordner |
+| Neue Version | nur geänderte Dateien | alles neu | fast alles neu |
+| Zusätzliche Software | keine | PyInstaller oder ähnlich | wie links |
+
+**Empfehlung und gebaut: das mitgelieferte Python.** Deine Vermutung stimmt, mit einer Einschränkung: Dem kleinen „embeddable“ Python fehlt die Oberfläche (`tkinter`). Genommen ist darum das volle Paket von python.org (3.13.17), ohne Handbuch, pip und Entwicklerdateien.
+
+**Schritt 2**
+- **`package.py`** baut `ARGUS_<Version>.zip` und die Prüfsumme dazu. Hinein kommt nur, was im Verlauf von Git steht, dazu Python von einer festen Adresse mit fester Prüfsumme.
+- **`ARGUS.bat`** startet. Liegt sie noch im Zip, sagt sie, dass man zuerst alles entpacken muss.
+- **`Starten.bat`** geht wie bisher. Nur wenn sie kein Python findet und das Paket daneben liegt, nimmt sie dieses. Das ist eine neue Zeile.
+- **Neue Version:** ⚙ → Wartung → „⬆ Nach neuer Version sehen …“, nur im Paket. Lädt, prüft die Prüfsumme, sichert, tauscht, startet neu. Bricht es mittendrin ab, kommt der alte Stand zurück. Die Sicherung enthält das Werkzeug, Fälle, Vorschläge, Testplan und Einstellungen. Bilder und Spielstände sind nicht darin, weil sie groß sind und nicht angefasst werden.
+- Fälle und alles andere Eigene liegen im selben Ordner mit denselben Namen. Neustart, Verknüpfung und Anheften nehmen das mitgelieferte Python.
+- **Ordner ohne Schreibrecht:** Beim Start kommt eine Meldung mit der Frage, ob es trotzdem starten soll. Voreingestellt ist Nein. Das gilt auch für `Starten.bat`.
+
+**Das musst du selbst übernehmen:** der Ablauf, der das Paket auf GitHub baut. Er liegt als Text in `convo/2026-12-28_ablauf-paket.yml.txt` und gehört nach `.github/workflows/paket.yml`:
+1. Nach dem Übernehmen dieses Pull Requests auf GitHub **Add file → Create new file**, Name `.github/workflows/paket.yml`, den Text hineinkopieren, **Commit changes**.
+2. **Actions → Paket → Run workflow**. Das dauert einige Minuten.
+3. Unter **Releases** liegt dann ein **Entwurf**. Den siehst nur du und wer im Repo schreiben darf. Herunterladen, ausprobieren.
+4. Erst **Publish release** veröffentlicht ihn. Das entscheidest du. Ab dann finden ihn auch die Knöpfe „Nach neuer Version sehen“.
+
+**Wichtig zur Sicherheit:** Wer in diesem Repo veröffentlichen darf, bringt Code auf alle PCs mit dem Paket. Bitte die Anmeldung in zwei Schritten bei GitHub einschalten, falls sie noch aus ist.
+
+**Kommt darum zuletzt:** Lässt du diesen Pull Request weg, fehlt sonst nichts. Seine wenigen neuen Texte erscheinen in den weiteren Sprachen auf Englisch.
+
+**Geprüft auf GitHub:** Das echte Paket startet über `ARGUS.bat` und über `Starten.bat`, wenn im Suchpfad kein Python steht, in einem Ordner mit Leerzeichen und Umlaut. Ein von außen in `faelle` gelegter Fall wird gefunden.
+**Nicht geprüft:** ein Windows, auf dem nie Python war, die Warnung von Windows beim ersten Start, andere Virenscanner, das Einspielen aus einem echten Release (es gibt noch keins) und das Anheften.
+
+**Testliste zu F5:** 1. Nach „Run workflow“ das Zip aus dem Entwurf laden, ganz entpacken, `ARGUS.bat` doppelklicken. Am besten auf einem PC ohne Python. 2. Einen Fall anlegen, schließen, neu starten: Er ist noch da. 3. Den Ordner testweise nach „Programme“ kopieren und starten: Es kommt die Warnung. 4. `Starten.bat` in deinem gewohnten Ordner geht wie bisher. 5. Wenn es eine zweite Veröffentlichung gibt: ⚙ → Wartung → „⬆ Nach neuer Version sehen …“, danach sind alle Fälle noch da.

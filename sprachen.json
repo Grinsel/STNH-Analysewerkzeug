@@ -13362,5 +13362,97 @@
  "Zu jeder Stufe gibt es eine eigene. Später öffnet sie der Knopf „❓ Anleitung“.": {
   "en": "There is one for each level. Later the button “❓ Guide” opens it.",
   "fi": "Jokaiselle tasolle on oma opas. Myöhemmin sen avaa painike ”❓ Opas”."
+ },
+ "Neue Version": {
+  "en": "New version",
+  "fi": "Uusi versio"
+ },
+ "⬆ Nach neuer Version sehen …": {
+  "en": "⬆ Check for a new version …",
+  "fi": "⬆ Tarkista uusi versio …"
+ },
+ "Sieht bei GitHub nach und spielt sie auf Wunsch ein. Vorher wird der alte Stand gesichert.": {
+  "en": "Checks GitHub and installs it if you want. The old state is backed up first.",
+  "fi": "Tarkistaa GitHubista ja asentaa halutessasi. Vanha tila varmuuskopioidaan ensin."
+ },
+ "Sehe nach …": {
+  "en": "Checking …",
+  "fi": "Tarkistan …"
+ },
+ "Deine Fälle, Bilder, Vorschläge und Einstellungen bleiben, wie sie sind. Vorher wird der alte Stand gesichert.": {
+  "en": "Your cases, images, suggestions and settings stay as they are. The old state is backed up first.",
+  "fi": "Tapauksesi, kuvasi, ehdotuksesi ja asetuksesi säilyvät ennallaan. Vanha tila varmuuskopioidaan ensin."
+ },
+ "⬆ Einspielen und neu starten": {
+  "en": "⬆ Install and restart",
+  "fi": "⬆ Asenna ja käynnistä uudelleen"
+ },
+ "Version {} ist die neueste.": {
+  "en": "Version {} is the latest.",
+  "fi": "Versio {} on uusin."
+ },
+ "Es ist noch keine Version als Paket veröffentlicht.": {
+  "en": "No version has been published as a package yet.",
+  "fi": "Yhtään versiota ei ole vielä julkaistu pakettina."
+ },
+ "Version {} ist da, du hast {}. Zu laden sind {} MB.": {
+  "en": "Version {} is available, you have {}. The download is {} MB.",
+  "fi": "Versio {} on saatavilla, sinulla on {}. Ladattavaa on {} Mt."
+ },
+ "Gerade läuft noch etwas. Einspielen geht danach.": {
+  "en": "Something is still running. You can install afterwards.",
+  "fi": "Jotain on vielä käynnissä. Asennus onnistuu sen jälkeen."
+ },
+ "Lade die neue Version …": {
+  "en": "Downloading the new version …",
+  "fi": "Lataan uutta versiota …"
+ },
+ "Sichere den alten Stand …": {
+  "en": "Backing up the old state …",
+  "fi": "Varmuuskopioin vanhaa tilaa …"
+ },
+ "Packe die neue Version aus …": {
+  "en": "Unpacking the new version …",
+  "fi": "Puran uutta versiota …"
+ },
+ "Spiele die neue Version ein …": {
+  "en": "Installing the new version …",
+  "fi": "Asennan uutta versiota …"
+ },
+ "Neue Version eingespielt. Der alte Stand liegt in {}.": {
+  "en": "New version installed. The old state is in {}.",
+  "fi": "Uusi versio asennettu. Vanha tila on kansiossa {}."
+ },
+ "Die Prüfsumme passt nicht. Die Datei wurde verworfen, geändert ist nichts.": {
+  "en": "The checksum does not match. The file was discarded, nothing was changed.",
+  "fi": "Tarkistussumma ei täsmää. Tiedosto hylättiin, mitään ei muutettu."
+ },
+ "Das Zip ist größer als erwartet.": {
+  "en": "The zip is larger than expected.",
+  "fi": "Zip on odotettua suurempi."
+ },
+ "Das ist kein Paket von A.R.G.U.S.": {
+  "en": "This is not an A.R.G.U.S. package.",
+  "fi": "Tämä ei ole A.R.G.U.S.-paketti."
+ },
+ "Das Paket ist beschädigt.": {
+  "en": "The package is damaged.",
+  "fi": "Paketti on vioittunut."
+ },
+ "Dieser Ordner kam nicht als Paket.": {
+  "en": "This folder did not come as a package.",
+  "fi": "Tämä kansio ei tullut pakettina."
+ },
+ "Im Ordner liegt eine Verknüpfung nach außen. Geändert ist nichts.": {
+  "en": "The folder contains a link to somewhere outside. Nothing was changed.",
+  "fi": "Kansiossa on linkki sen ulkopuolelle. Mitään ei muutettu."
+ },
+ "Das ging nicht, der alte Stand ist wieder da: {}": {
+  "en": "That did not work, the old state is back: {}",
+  "fi": "Se ei onnistunut, vanha tila on palautettu: {}"
+ },
+ "In diesem Ordner lässt sich nichts speichern:\n{}\n\nFälle und Einstellungen gingen verloren. Bitte den ganzen Ordner an eine andere Stelle legen, zum Beispiel nach Dokumente, nicht nach „Programme“.\n\nTrotzdem starten?": {
+  "en": "Nothing can be saved in this folder:\n{}\n\nCases and settings would be lost. Please move the whole folder somewhere else, for example to Documents, not to “Program Files”.\n\nStart anyway?",
+  "fi": "Tähän kansioon ei voi tallentaa mitään:\n{}\n\nTapaukset ja asetukset katoaisivat. Siirrä koko kansio muualle, esimerkiksi Tiedostot-kansioon, ei kansioon ”Program Files”.\n\nKäynnistetäänkö silti?"
  }
 }

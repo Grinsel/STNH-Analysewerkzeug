@@ -93,6 +93,7 @@ import settings
 import setupwin
 import spell
 import similar
+import standfolder
 import steps
 import suggest
 import stages
@@ -114,7 +115,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.210.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.211.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 GUIDES = "https://github.com/Spock55000/STNH-Analysewerkzeug/blob/master/anleitung/"      # je Stufe eine: <Stufe>.md
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
@@ -5011,6 +5012,19 @@ class App(tk.Tk):
         self.var_info.set("Text in die Zwischenablage kopiert.")
 
 
+def start_anyway() -> bool:
+    """Der Ordner des Werkzeugs lässt sich nicht beschreiben. Lieber jetzt sagen als später Fälle verlieren."""
+    lang.install()
+    got = load_config().get("lang")
+    lang.current = got if got in lang.LANGS else "de"
+    root = tk.Tk()
+    root.withdraw()
+    try:
+        return messagebox.askyesno(brand.NAME, f"In diesem Ordner lässt sich nichts speichern:\n{APP_DIR}\n\nFälle und Einstellungen gingen verloren. Bitte den ganzen Ordner an eine andere Stelle legen, zum Beispiel nach Dokumente, nicht nach „Programme“.\n\nTrotzdem starten?", icon="warning", default="no", parent=root)
+    finally:
+        root.destroy()
+
+
 def main():
     guard.prepare()
     brand.own_place()
@@ -5020,6 +5034,8 @@ def main():
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
         except (AttributeError, OSError):
             pass
+    if not standfolder.writable(APP_DIR) and not start_anyway():
+        return
     errors = journal.Journal(APP_DIR, VERSION)
     trace = lambda exc: "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
     threading.excepthook = lambda a: a.exc_value and errors.error("", trace(a.exc_value))
