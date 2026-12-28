@@ -133,7 +133,7 @@ class InTheTool(AppCase):
         self.assertFalse((app.CASES / f"{b}.json").exists())
         other = self.saved(b, True)
         self.assertEqual(other.pop("merged_into"), {"id": a, "title": "Hauptsache"})
-        self.assertEqual(other, before)                      # sonst unverändert
+        self.assertEqual({**other, "when": ""}, {**before, "when": ""})      # sonst unverändert. Zwischen beidem kann eine Minute umspringen
         self.assertEqual((app.case_id(), app.txt_desc.get("1.0", "end").strip()), (a, got["desc"]))       # einer der beiden war offen: jetzt der Hauptfall
         app.cases_page.fill()
         self.assertIn("→ Hauptsache", app.cases_page.tree.set(b, "where"))
