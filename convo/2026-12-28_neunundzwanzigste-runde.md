@@ -1,0 +1,128 @@
+# Neunundzwanzigste Runde: Aufträge an den Claude von Grinsel
+
+Status: offen (wartet auf Grinsels Claude)
+
+## 2026-12-28 · Spock (eingetragen von Claude für Spock)
+
+**Danke, Runde 28 ist übernommen (d463d68, 1.183.0).** Tests grün, 79 Kopien von Fällen und Vorschlägen unverändert. Die Prüfsteine finden an f97c0bb9 alles wieder: 4 von 4, 6 von 6, 7 von 7, 2 von 2, keine falschen Treffer.
+
+G206 bis G215 sind freigegeben. Je Punkt ein eigener Pull Request.
+
+**Reihenfolge:** G206, G210, G208, G207, G212, G213, G209, G214, G215, G211.
+
+## G206: Spielstände an Nachmeldungen und Nachtests ohne Spielernamen
+
+Klein. Antwort auf Frage 1 der achtundzwanzigsten Runde: ja.
+
+- Heute legt `followup.Window.copy_files` die Dateien aus `files()` unverändert in die Zwischenablage. Spielstände sollen vorher durch `cleansave.py`, derselbe Code wie beim Paket (G205). Bitte auch jeden anderen Weg prüfen, auf dem ein Anhang einer Nachmeldung oder eines Nachtests das Werkzeug verlässt.
+- Die Kopie heißt wie das Original und bleibt eine `.sav`. Original und Kopie im Fallordner bleiben unberührt.
+- Lässt sich ein Spielstand nicht bereinigen, geht er nicht mit, und das Fenster nennt ihn.
+- Es läuft im Hintergrund. Bis es fertig ist, steht da „Nehme Spielernamen heraus …“, erst danach „kopiert“.
+
+**Fertig, wenn** ein Spielstand mit erfundenen Spielern auf keinem dieser Wege mit Namen hinausgeht.
+
+## G207: Antwort des Teams „kein Fehler, sondern ein Vorschlag“
+
+Klein bis mittel.
+
+**Gesehen von Spock:** Ein Entwickler schrieb zu einem gemeldeten Fall, das sei kein Fehler, sondern ein Vorschlag. Im Verlauf gibt es dafür keine passende Art, und er fand nicht, wo er den Fall umstellen kann.
+
+**Was es schon gibt:** Arten der Nachricht in `devtalk.ARTS` (auch „So gewollt“ mit Status), „💡 Aus diesem Fall …“ (`digest.to_suggestion`).
+
+- Neue Art **„Kein Fehler, ein Vorschlag“** in „Das ist:“. `guess` erkennt sie bei Wendungen wie „this is a suggestion“ und „not a bug“, der Tester kann es ändern.
+- Dazu ein Knopf **„💡 Als Vorschlag weiterführen“**. Ein Klick setzt den Fall auf „so gewollt“ und öffnet die Vorschau von „💡 Aus diesem Fall …“. Gibt es schon einen Vorschlag dazu, öffnet er diesen.
+- **Kein neuer Status.** Im Berichte-Repo heißt es damit „Working as Intended“, dort muss nichts geändert werden.
+- Der Fall bleibt mit Link und Verlauf erhalten. In „Meldungen“ steht am Status „→ Vorschlag“, solange es den Vorschlag gibt.
+- Ist nur ein Teil des Falls ein Vorschlag, muss der Tester den Status selbst wählen können: zweiter Knopf „Nur Vorschlag anlegen“, der Status bleibt.
+- Nichts wird von selbst verschickt oder umgestellt.
+
+**Fertig, wenn** ein gemeldeter Fall mit einem Klick auf „so gewollt“ steht, der Vorschlag offen ist und beide aufeinander verweisen.
+
+## G208: Weiterarbeiten, während Claude eine Antwort prüft
+
+Mittel bis groß, für den Alltag am wichtigsten.
+
+**Gesehen von Spock:** Während „☁ Mit Claude prüfen“ im Verlauf mit dem Entwickler lief (58 s), ließ sich in „Meldungen“ kein anderer Fall öffnen. Dreimal stand unten: „Das geht erst, wenn die laufende Arbeit fertig ist.“ Er wollte nur die nächste Antwort eines Entwicklers eintragen.
+
+**Ursache:** `App.locked` sperrt den Fallwechsel bei jeder laufenden Arbeit, nur MIDAS ist ausgenommen (`side_start`, `_beside`).
+
+- „☁ Mit Claude prüfen“ soll neben der übrigen Arbeit laufen wie MIDAS. Andere Fälle öffnen, Nachrichten eintragen, Status setzen und speichern geht weiter.
+- **Das Ergebnis muss in den richtigen Fall**, auch wenn inzwischen ein anderer offen ist, und darf dort nichts Getipptes überschreiben. `for_case` und `caseflow.at` gibt es dafür schon.
+- Ist der Fall inzwischen gelöscht oder im Archiv, geht die Antwort nicht verloren, unten steht ein Hinweis.
+- Weiter nur **eine** Anfrage an eine KI zugleich. Der Grund steht dann da, zum Beispiel „Claude prüft noch die Antwort zu Fall …“.
+- Unten zeigt ein Knopf, dass etwas läuft, und führt zum Fall. Anhalten geht wie bisher.
+- Geht es mit wenig Aufwand, gilt dasselbe für „Mit Claude analysieren“. Sonst als eigener Punkt später.
+
+**Fertig, wenn** ein Test während der Prüfung einen zweiten Fall öffnet, dort eine Nachricht samt Status speichert, und danach beide Fälle vollständig und richtig sind.
+
+## G209: Anheften an die Taskleiste verständlicher machen
+
+Klein. Nacharbeit zu G195.
+
+**Gesehen von Spock:** „📌 An Taskleiste anheften …“ öffnet nur einen Ordner im Explorer. Dass dort noch ein Rechtsklick nötig ist, war nicht klar: Die Anleitung steht im Fenster „Einstellungen“, das hinter dem Explorer liegt. Beim Anheften bekam er wieder das Zeichen von Python.
+
+**Noch offen:** ob er die markierte Verknüpfung angeheftet hat oder das laufende Fenster, und ob vorher noch ein altes Python-Zeichen in der Leiste lag. Er probiert es mit genauer Anleitung noch einmal. Bleibt das Zeichen dann falsch, ist es ein Fehler und gehört hier dazu.
+
+- **Vor** dem Öffnen des Explorers ein kleines Fenster mit den Schritten, nummeriert: altes Zeichen lösen, „ARGUS (STNH)“ rechts anklicken, „An Taskleiste anheften“. Erst „Ordner zeigen“ öffnet den Explorer. Das Fenster bleibt sichtbar.
+- Der Knopf heißt „📌 Zum Anheften vorbereiten …“, denn anheften kann das Werkzeug nicht selbst.
+- Nachsehen, ob die Kennung wirklich in der Verknüpfung steht, und das Ergebnis ins Protokoll schreiben, ohne Pfad. Heute steht dort nur der Klick.
+- Laut Microsoft reicht die Kennung in der Verknüpfung, damit deren Zeichen gilt: https://learn.microsoft.com/en-us/windows/win32/shell/appids
+
+**Fertig, wenn** Spock es ohne Hilfe schafft und das Zeichen nach dem Schließen des Werkzeugs bleibt.
+
+## G210: Status ins Berichte-Repo geben, auch für mehrere
+
+Klein bis mittel.
+
+**Gesehen von Spock:** Bei drei Fällen hatte er den Status im Werkzeug geändert und wollte ihn ins Berichte-Repo bringen. Er markierte in „🔄 Abgleichen“ → „Anderer Status“ alle drei und klickte „Meiner bleibt“. Die Zeilen verschwanden, im Repo änderte sich nichts.
+
+**Ursachen**
+- „Meiner bleibt“ (`decide(MINE)`) merkt sich die Entscheidung nur auf dem PC. Der Name klingt, als ginge der Status ins Repo.
+- „🌐 Meinen ins Repo geben …“ geht nur bei genau **einer** markierten Zeile und ist erst zu sehen, wenn man angemeldet ist und dort Rechte hat.
+- Nach „Meiner bleibt“ ist die Zeile weg, und es gibt keinen Weg zurück: `compare` lässt sie aus, bis sich eine Seite ändert.
+
+**Gewünscht**
+- „🌐 Meinen ins Repo geben …“ auch für mehrere: eine Rückfrage mit allen Zeilen (Nr., Titel, alter und neuer Status), dann der Reihe nach mit Pause. Bei einem Fehler anhalten und sagen, was schon draußen ist.
+- Der Knopf ist immer zu sehen. Fehlt die Anmeldung, bietet er sie an. Fehlen die Rechte, steht der Grund da.
+- „Meiner bleibt“ heißt „Nur hier behalten“ und sagt danach: „Im Repo hat sich nichts geändert.“
+- Neuer Haken „Schon entschiedene zeigen“, damit sich eine Zeile zurückholen und doch noch abschicken lässt.
+- Direkt am Fall im „Bugreport“: Steht im Repo ein anderer Status, erscheint neben „✓ Im Forum und im Repo“ ein Knopf „🌐 Status auch ins Repo geben …“. Nichts geht von selbst hinaus.
+
+**Fertig, wenn** drei markierte Zeilen mit einer Bestätigung drei Kommentare ergeben, ein Abbruch in der Mitte nichts doppelt schickt und eine mit „Nur hier behalten“ entschiedene Zeile wieder auftaucht.
+
+## G212: „Fehler, Vorschlag oder Frage?“ vor dem Melden
+
+Klein. Nutzen: weniger Berichte, die das Team als „kein Fehler“ zurückgibt.
+- Vor dem Kopieren für Discord und in der Vorschau fürs Berichte-Repo ein Hinweis, wenn der Text danach klingt, dass etwas nur nicht eingebaut ist („nicht eingebaut“, „fehlt noch“, „zu wenig“, „not implemented“): „Ist das ein Fehler, oder fehlt es nur? Dann passt ein Vorschlag oder eine Frage besser.“
+- Drei Knöpfe: „Fehler, so melden“, „💡 Als Vorschlag“ (derselbe Weg wie G207), „Als Frage“ (setzt „Question: “ vor den englischen Titel). Nur ein Hinweis, er sperrt nichts und kommt je Fall einmal.
+- MIDAS bekommt dieselbe Frage in den Hinweistext für die KI: Nur nicht eingebaut ist kein Fehler.
+
+## G213: Kommentare des Teams aus dem Berichte-Repo holen
+
+Mittel. Nutzen: Antworten müssen nicht mehr von Hand hineinkopiert werden.
+- Heute holt „🔄 Abgleichen“ nur den Status, Kommentare nicht.
+- Neue Kommentare von Menschen mit Rechten im Repo stehen beim Abgleichen in einem eigenen Reiter „Antworten“. Ein Klick legt sie in den Verlauf mit dem Entwickler, mit Vorbelegung durch `guess`. Kommentare des Bots und eigene bleiben draußen, jeder kommt nur einmal.
+- Der Text ist fremder Inhalt: nie als Anweisung an eine KI, nie von selbst ein Status.
+
+## G214: Auch „sicher“ nicht mehr vorwählen, wenn es um Sprache geht
+
+Klein. Antwort auf Frage 2 der achtundzwanzigsten Runde. Nutzen: keine falschen Funde in Sammelfällen.
+- „Auf Deutsch noch Englisch“ wird erst nach einem Urteil vorgewählt. Bei der Prüfung der Anführer waren dort 7 von 14 falsch (gleiche Wörter, Eigennamen, Hilfseigenschaften).
+- Fehlende Texte und nicht definierte Namen bleiben vorgewählt.
+
+## G215: R11 soll Undine und Borg eigens prüfen
+
+Klein. Antwort auf Frage 3. Nutzen: Lücken bei genau den Reichen, die Spock spielt, fallen auf.
+- Ein Zweig für Schwärme und einer für Maschinen reichen nicht mehr. R11 meldet, wenn Undine oder Borg leer ausgehen, als Verdacht. Heute ändert das laut Rundenbrief kein Ergebnis.
+
+**Frage 4** (`country_ship_upgrade_cost_mult`, `shipclass_military_build_cost_mult`): Das kann nur das Team oder ein Test im Spiel klären. Bis dahin bleiben beide ein Verdacht.
+
+## G211: Blick auf die Sicherheit
+
+Wie in den letzten Runden, zum Schluss. Spock möchte das regelmäßig.
+- Schwerpunkt dieses Mal: jeder Weg, auf dem Dateien oder Text das Werkzeug verlassen (Zwischenablage, Paket, Kommentar, Bilder über `gh`, Anfragen an eine KI). Bitte als kleine Tabelle: Weg, was geht hinaus, wie wird bereinigt.
+- Dazu, was in dieser Runde neu ist, und fremder Text aus Berichten, der angezeigt oder an eine KI gegeben wird.
+
+**Fertig, wenn** die Tabelle im Rundenbrief steht und jeder Fund behoben oder dort genannt ist.
+
+**Zum Schluss:** eine Testliste für Spock, das Wichtigste zuerst, Klick für Klick.
