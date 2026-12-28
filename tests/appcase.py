@@ -1,4 +1,5 @@
 """Gemeinsamer Aufbau für Tests, die das ganze Werkzeug brauchen."""
+import faulthandler
 import functools
 import gc
 import sys
@@ -85,9 +86,12 @@ def graphic_objects() -> int:
 
 class AppCase(unittest.TestCase):
     """Werkzeug mit eigenem Ordner und zwei leeren Mods, Beta und öffentliche Fassung. Das Fenster bleibt unsichtbar."""
+    LONGEST = 300                                           # Sekunden je Test. Danach steht im Protokoll, wo jeder Faden gerade ist, und der Lauf endet, statt still bis zum Abbruch zu warten
     objects: list[int] = []                                 # Grafikobjekte nach jedem geschlossenen Werkzeug
 
     def setUp(self):
+        faulthandler.dump_traceback_later(self.LONGEST, exit=True, file=sys.__stderr__)
+        self.addCleanup(faulthandler.cancel_dump_traceback_later)
         tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)      # ein Hintergrundfaden schreibt vielleicht noch sein Protokoll
         self.addCleanup(tmp.cleanup)
         base = Path(tmp.name)
