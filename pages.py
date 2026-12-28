@@ -315,7 +315,8 @@ class ReportPage(stepkeys.StepKeys):
         self.btn_step = ttk.Button(st, text="", style="Accent.TButton", command=self.next_step)
         self.btn_step.pack(side="left", fill="x", expand=True)
         ttk.Button(st, text="↺ von vorn", command=self.reset_steps).pack(side="left", padx=4)
-        self.btn_forum = ttk.Button(hr, text="↗ Forum", command=self.open_forum)     # nur öffentliche Fassung
+        self.btn_forum = ttk.Button(hr, text="↗ Forum", command=self.open_forum)
+        self.btn_forum.pack(side="right")
         self._wait = 0                                  # Sekunden bis zum Ende der Forumssperre
         self.init_keys(app)
         ttk.Checkbutton(st, text=f"⌨ Mit Taste {self.hotkey_name}", variable=self.var_hotkey,
@@ -1200,10 +1201,6 @@ class ReportPage(stepkeys.StepKeys):
                                  "gekürzt – bitte das Feld „Kurzfassung“ ausfüllen" if r.is_short() else "")
         self._flow_parts()
         self._update_step_label()
-        if self.public and not self.btn_forum.winfo_manager():
-            self.btn_forum.pack(side="right")
-        elif not self.public:
-            self.btn_forum.pack_forget()
 
     @property
     def public(self) -> bool:
@@ -1211,7 +1208,8 @@ class ReportPage(stepkeys.StepKeys):
         return (self.edition or self.app.edition) == locate.PUBLIC
 
     def open_forum(self):
-        self.show_post(rp.PUBLIC_FORUM)
+        """Das Forum für Fehler, passend zur Fassung dieses Berichts."""
+        self.show_post(rp.FORUMS["public" if self.public else "beta"])
 
     # ---------- Status und frühere Fälle ----------
     def _earlier(self) -> list:

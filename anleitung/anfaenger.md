@@ -61,7 +61,7 @@ Ergänze Reich, Jahr und Karte, wenn sie fehlen. Unten steht der Beitrag, darüb
 
 ### Schritt 4: Nach Discord
 
-1. Öffne in Discord das Forum für Fehler. Wie es heißt, steht oben im Fenster. Für die öffentliche Fassung gibt es dort einen Knopf dorthin. Du musst schon Mitglied auf dem Discord-Server der Mod sein.
+1. Öffne das Forum für Fehler mit dem Knopf oben im Fenster. Neu auf dem Discord-Server der Mod? Zuerst **↗ Einladung zum Discord-Server** ([discord.gg/pdg](https://discord.gg/pdg)).
 2. Drücke den großen Knopf und füge die Suchwörter in Discord mit Strg + V ein. Gibt es den Fehler schon, antworte dort, statt neu zu melden.
 3. Drücke wieder den Knopf und füge ein: erst den Titel, dann den Text, dann die Anhänge. Der Knopf sagt immer, was dran ist.
 4. Wähle in Discord die Tags (Schlagwörter), die der Knopf am Ende nennt, und sende den Beitrag. Weitere Nachrichten kommen als Antwort darunter.
