@@ -104,6 +104,7 @@ class Beside(test_sweep.InTheTool):
         self.assertEqual(app.var_info.get(), "Etwas anderes ist fertig.")
         self.assertRegex(app.btn_side.cget("text"), r"^MIDAS: \d+ von \d+$")
         self.assertTrue(app.btn_side.winfo_manager())
+        self.assertEqual((app.btn_side.master, app.btn_marked.cget("text")), (app.btn_cancel.master, "＋ Neuer Fall aus Markierung"))      # bis 1.183.0 hießen beide gleich
         self.finish()
         self.assertFalse(app.btn_side.winfo_manager())
 
