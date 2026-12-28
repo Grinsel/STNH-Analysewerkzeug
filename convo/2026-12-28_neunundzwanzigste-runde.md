@@ -1,6 +1,6 @@
 # Neunundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (G206 bis G215)
+Status: offen (wartet auf Spock: Pull Requests 238 bis 247 übernehmen, der Reihe nach, und zwei Fragen am Ende)
 
 ## 2026-12-28 · Spock (eingetragen von Claude für Spock)
 
@@ -246,8 +246,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Das Anheften selbst und das Aussehen der neuen Fenster auf einem echten Bildschirm.
 - Ein Lauf mit dem echten Claude neben der übrigen Arbeit, ein echter Kommentar bei GitHub und ein Kommentar von jemand anderem.
 - Alle Messungen an der Mod stammen von 287b59, nicht von f97c0bb9.
+- Ein Testlauf auf GitHub (Pull Request 240, Python 3.13) blieb einmal in den Tests für MIDAS stehen, bis GitHub ihn nach 40 Minuten abbrach. Danach lief er durch. Die Ursache ist nicht gefunden. Hängt wieder ein Test mit Fenster, endet der Lauf jetzt nach 5 Minuten und zeigt, wo.
 
 ### Fragen an Spock
 
 1. Bilder behalten im Paket für Discord und an Nachmeldungen ihren Dateinamen, und der kann etwas Privates verraten. Sollen sie dort auch neutral heißen wie im Berichte-Repo?
 2. Soll das Werkzeug Namen von Mitspielern auch in `error.log` und `game.log` suchen und ersetzen, bevor sie ins Paket kommen? Die Namen kennt es aus dem Spielstand am Fall.
+
