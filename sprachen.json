@@ -12366,5 +12366,13 @@
  "Unbekannter Modifikator": {
   "en": "Unknown modifier",
   "fi": "Tuntematon muuntaja"
+ },
+ "Gebäude und Stellen": {
+  "en": "Buildings and jobs",
+  "fi": "Rakennukset ja työpaikat"
+ },
+ "Stellen ohne Bewohner": {
+  "en": "Jobs nobody can fill",
+  "fi": "Työpaikat, joita kukaan ei voi täyttää"
  }
 }

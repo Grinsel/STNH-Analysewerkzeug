@@ -108,7 +108,7 @@ class Jobs(unittest.TestCase):
         def one(name, *parts, may="always = yes"):
             return f"{name} = {{ leader_class = {{ official }} leader_potential_add = {{ {may} }} " + " ".join(f"triggered_planet_modifier = {{ potential = {{ {when} }} {mod} = 1 }}" for when, mod in parts) + " }\n"
         w = world(one("t_bad", ("", "pop_worker_bonus_workforce_mult")) + one("t_beside", ("trait_is_gestalt_check = no", "pop_worker_bonus_workforce_mult"), ("trait_is_gestalt_check = yes", "pop_drone_bonus_workforce_mult")) + one("t_group", ("", "worker_jobs_bonus_workforce_mult"))
-                  + one("t_never", ("", "pop_worker_bonus_workforce_mult"), may="owner = { is_gestalt = no }") + one("t_same", ("", "pop_worker_bonus_workforce_mult")) + one("t_other", ("", "pop_slave_bonus_workforce_mult")), one("t_same", ("", "pop_worker_bonus_workforce_mult")))
+                  + one("t_never", ("", "pop_worker_bonus_workforce_mult"), may="owner = { is_gestalt = no }") + one("t_same", ("", "pop_worker_bonus_workforce_mult")) + one("t_civic", ("owner = { has_valid_civic = civic_x }", "pop_worker_bonus_workforce_mult")) + one("t_other", ("", "pop_slave_bonus_workforce_mult")), one("t_same", ("", "pop_worker_bonus_workforce_mult")))
         self.assertEqual(rf.jobs(w, w.old), [])              # ohne die Liste der Stellen keine Behauptung
         w.jobs = self.j
         f, = rf.jobs(w, w.old)

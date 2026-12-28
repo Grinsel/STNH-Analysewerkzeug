@@ -71,9 +71,9 @@ def home(w, old: dict[str, Item]) -> list[Finding]:
 
 
 def vacant(j: realmjobs.Jobs, body: list, realm: realmjobs.Realm) -> list[str]:
-    """Boni auf Stellen, die diese Reichsart nicht hat. Leer, sobald auch nur einer passt."""
-    meant = {k: got for k, _ in j.reaching(body, realm) if (got := j.meant(k))}
-    return [] if any(j.has(x, realm) for got in meant.values() for x in got) else list(meant)
+    """Boni auf Stellen, die diese Reichsart nicht hat. Leer, sobald auch nur einer passen könnte. Hängt ein Bonus an etwas, das erst im Spiel feststeht, zählt er nicht."""
+    meant = lambda surely: {k: got for k, _ in j.reaching(body, realm, surely) if (got := j.meant(k))}
+    return [] if any(j.has(x, realm) for got in meant(False).values() for x in got) else list(meant(True))
 
 
 def jobs(w, old: dict[str, Item]) -> list[Finding]:
@@ -83,9 +83,8 @@ def jobs(w, old: dict[str, Item]) -> list[Finding]:
         may = [v for v in t.get("leader_potential_add") if isinstance(v, list)]
         body = w.jobs.full([(k, v) for k, v in t.body if k != "leader_potential_add"])
         lost = {r: got for r in realmjobs.REALMS if not any(w.jobs.judges[r.name].holds(v) is False for v in may) and (got := vacant(w.jobs, body, r))}
-        was = {k for k, _ in w.jobs.reaching(old[t.key].body, realmjobs.NORMAL)} if t.key in old else set()
         names = list(dict.fromkeys(x for got in lost.values() for x in got))
-        if not lost or set(names) <= was:                    # im Grundspiel genauso
+        if not lost or t.key in old and all(vacant(w.jobs, old[t.key].body, r) for r in lost):      # im Grundspiel gehen dieselben leer aus
             continue
         out.append(Finding(REICH, t.key, f"stelle {t.base}", f"Gibt einen Bonus auf Stellen, die es dort nicht gibt: {', '.join(names)}. Davon haben nichts: {', '.join(r.name for r in lost)}. Einen passenden Bonus daneben gibt es nicht",
                            f"gives a bonus to jobs that do not exist there (`{'`, `'.join(names)}`). No use for: {', '.join(r.english for r in lost)}", level=MAYBE, clear=True))

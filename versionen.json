@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.180.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Neuer Bereich in MIDAS: „Gebäude und Stellen“ findet Gebäude, Distrikte und Zonen mit einem Bonus auf Stellen, die ihre Reiche gar nicht haben, und Zonen mit Stellen, die niemand besetzen darf."
+  ],
+  "en": [
+   "New area in MIDAS: “Buildings and jobs” finds buildings, districts and zones with a bonus for jobs their empires do not have, and zones with jobs nobody can fill."
+  ],
+  "fi": [
+   "Uusi alue MIDASissa: ”Rakennukset ja työpaikat” löytää rakennukset, alueet ja vyöhykkeet, joiden bonus koskee valtakunnalta puuttuvia työpaikkoja, sekä vyöhykkeet, joiden työpaikkoja kukaan ei voi täyttää."
+  ]
+ },
+ {
   "version": "1.179.0",
   "datum": "28.12.2026",
   "de": [

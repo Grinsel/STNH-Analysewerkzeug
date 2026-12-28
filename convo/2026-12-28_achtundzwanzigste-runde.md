@@ -323,3 +323,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - An jeder Karte steht, was stattdessen wirken müsste, bei `station_researchers` auch, dass Umbenennen nicht reicht. Steht dieselbe Zeile im Grundspiel, steht das dabei.
 - Die Einträge in `15_static_modifiers_overlord.txt` und `16_…` haben dieselben Namen. Welcher gilt, hat das Werkzeug nicht entschieden: Beide Stellen stehen in einer Zeile, mit dem Hinweis, dass nur eine davon gilt.
 - **Zwei Namen, die noch niemand genannt hatte** („Unbekannter Modifikator“, 15 Stellen): `country_ship_upgrade_cost_mult` (13 Stellen, zum Beispiel `STH_recycle.txt:160`) und `shipclass_military_build_cost_mult` (`STH_edicts.txt:1932`, `STH_ruler_traits.txt:90`). Keine Kategorie erzeugt sie, und das Grundspiel benutzt sie nirgends. Ob das Spiel sie trotzdem kennt, ist **nicht geprüft**.
+
+### G200: Boni auf Stellen, die das Reich nicht hat (1.180.0)
+
+- Neuer Bereich „Gebäude und Stellen“ in MIDAS (`buildings.py`), dieselbe Prüfung wie R10 (`realmjobs.py`).
+- **Genau die vier Undine-Farmen**, zusammen eine Zeile. `building_hydroponics_farm_2` bis `_4` sind kein Fund, `destroy_trigger` wird mitgelesen. Gemeldet wird nur, wenn **keine** Reichsart etwas davon hat, die es bauen darf.
+- Wer eine Stelle besetzen darf, liest das Werkzeug aus `common/game_rules` (`can_fill_worker_job` und Verwandte). In der Mod dürfen Kollektive weder Arbeiter noch Herrscher sein. Das gilt jetzt auch für R10 bei den Eigenschaften, dort bleibt es bei keinem Fund. `trait_imperial_heir` wäre einer gewesen, sein Bonus hängt aber an einem Staatselement und zählt deshalb nicht.
+- Das Umgekehrte steht unter „Stellen ohne Bewohner“, nur für Zonen. Die Psi-Kommune ist dabei (`zone_unity`, `00_zones.txt:285`), dazu `zone_unity_spiritualist`, `zone_embassy` und die beiden Erholungszonen `zone_resort_hunting_ground` und `zone_resort_spiritual_retreat`. **Nicht geprüft:** ob Kollektive diese Zonen im Spiel wirklich bekommen
+- Gruppen (`slave`, `cat_worker`) und eigene Modifikatoren (`job_soldier_stability_add`) lösen nichts aus.

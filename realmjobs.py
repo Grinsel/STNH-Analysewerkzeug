@@ -19,7 +19,6 @@ OTHERS = ("common/deposits/", "common/situations/", "common/ideologies/", "commo
 GIVES = re.compile(r"job_(\w+)_add")
 BONUS = re.compile(r"pop_(\w+)_bonus_workforce_mult")
 GROUP = re.compile(r"(\w+)_jobs_bonus_workforce_mult")
-FILLS = {"can_fill_drone_job": True, "can_fill_worker_job": False, "can_fill_specialist_job": False, "can_fill_ruler_job": None}      # verlangt ein Kollektiv? Herrscher gibt es überall
 SCOPES = {"owner", "from", "root", "this", "prev", "hidden_trigger", "custom_tooltip", "planet"}
 WHEN = ("potential", "trigger", "limit", "allow")
 DEEP = 12
@@ -31,17 +30,17 @@ class Realm:
     english: str
     facts: tuple                                 # ((Auslöser, yes oder no), …)
     authority: str = ""                          # leer: irgendeine der gewöhnlichen
-    flag: str = ""
+    flags: tuple = ()                            # die erste gehört nur zu dieser Reichsart
 
-    @property
-    def gestalt(self) -> bool:
-        return ("is_gestalt", "yes") in self.facts
+
+GESTALT = "sth_gestalt_country"                  # merkt sich die Mod an jedem Kollektiv
 
 
 def _realm(name: str, english: str, authority: str = "", flag: str = "", **more) -> Realm:
     facts = {"is_gestalt": "no", "is_undine_empire": "no", "is_borg_empire": "no", "is_assimilator": "no", "is_machine_empire": "no", "is_hive_empire": "no", "is_scope_valid": "yes"} | more
     facts["trait_is_gestalt_check"], facts["trait_is_hive_check"], facts["trait_is_machine_check"] = facts["is_gestalt"], facts["is_hive_empire"], facts["is_machine_empire"]
-    return Realm(name, english, tuple(facts.items()), authority, flag)
+    facts["is_gestalt_country"] = facts["is_gestalt"]
+    return Realm(name, english, tuple(facts.items()), authority, (flag,) * bool(flag) + (GESTALT,) * (facts["is_gestalt"] == "yes"))
 
 
 UNDINE = _realm("Undine", "Undine", "auth_psionic_consensus", "undine_vanguard", is_gestalt="yes", is_undine_empire="yes", has_any_drone_authority="yes", has_synthetic_drone_authority="yes")
@@ -86,7 +85,7 @@ class Judge:
         if low == "has_authority":
             return v == self.realm.authority if self.realm.authority else False if v in OWN else None
         if low == "has_country_flag":
-            return True if v == self.realm.flag else False if v in {r.flag for r in REALMS if r.flag} else None
+            return True if v in self.realm.flags else False if v in {f for r in REALMS for f in r.flags} else None
         if low == "text":                                    # Tooltip in einer Bedingung
             return True
         if v in ("yes", "no") and (got := self.named(low, depth)) is not None:
@@ -112,6 +111,10 @@ class Jobs:
             if rel.startswith("common/scripted_triggers/"):
                 for k, v, *_ in parse("\n".join(text)):
                     if isinstance(v, list):
+                        self.triggers.setdefault(k.lower(), []).append(v)
+            elif rel.startswith("common/game_rules/"):       # wer eine Stelle besetzen darf: can_fill_worker_job und Verwandte
+                for k, v, *_ in parse("\n".join(text)):
+                    if isinstance(v, list) and k.startswith("can_fill_"):
                         self.triggers.setdefault(k.lower(), []).append(v)
             elif rel.startswith("common/pop_jobs/"):
                 for k, v, *_ in parse("\n".join(text)):
@@ -156,13 +159,13 @@ class Jobs:
         return not any(k in ("potential", "allow") and isinstance(v, list) and j.holds(v) is False or k == "destroy_trigger" and isinstance(v, list) and v and j.holds(v) is True for k, v in body)
 
 
-    def reaching(self, body: list, realm: Realm) -> list[tuple[str, object]]:
-        """Alle einfachen Angaben darin, die für diese Reichsart gelten können."""
+    def reaching(self, body: list, realm: Realm, surely: bool = False) -> list[tuple[str, object]]:
+        """Alle einfachen Angaben darin, die für diese Reichsart gelten können. surely: nur, was sicher gilt."""
         j, out, todo = self.judges[realm.name], [], [body]
         while todo:
             now = todo.pop()
-            if any(k in ("potential", "trigger") and isinstance(v, list) and j.holds(v) is False for k, v in now):
-                continue
+            if any(k in ("potential", "trigger") and isinstance(v, list) and now is not body and ((said := j.holds(v)) is False or surely and said is None) for k, v in now):
+                continue                                     # ob das Ganze gebaut werden darf, sagt open_to
             for k, v in now:
                 if not isinstance(v, list):
                     out.append((k, v))
@@ -193,8 +196,8 @@ class Jobs:
             for k, v in self.jobs.get(job, ()):
                 if k == "possible" and isinstance(v, list) and j.holds(v) is False:
                     ok = False
-                elif k == "possible_precalc" and (want := FILLS.get(v)) is not None and want != realm.gestalt and want:
-                    ok = False                               # Drohnenstellen gibt es nur in Kollektiven. Umgekehrt haben auch sie Arbeiter
+                elif k == "possible_precalc" and isinstance(v, str) and any(j.named(x, 0) is False for x in (v, f"{v}_old", f"{v}_trigger_old")):
+                    ok = False                               # die Mod merkt sich das Ergebnis in einer Flagge, die eigentliche Bedingung steht in …_old
                 elif k == "weight" and isinstance(v, list):
                     if any(a == "modifier" and isinstance(x, list) and ("factor", "0") in x and j.holds([y for y in x if y[0] != "factor"]) is True for a, x in v):
                         ok = False
