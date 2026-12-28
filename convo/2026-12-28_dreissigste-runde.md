@@ -258,3 +258,14 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - `Starten.bat` erklärt einem Neuling jetzt in drei Schritten, wie er zu Python kommt, und öffnet die Seite nach einem Tastendruck.
 - **Dabei gefunden:** Windows bringt ein eigenes `python` mit, das nur den Store öffnet. `Starten.bat` hielt es für ein echtes, und auf einem frischen PC ging das Fenster ohne Hinweis wieder zu. Jetzt zählt nur ein Python, das wirklich läuft.
 - **Nicht geprüft:** ein echter Download, eine echte Installation von Ollama oder Claude Code und was dabei abgefragt wird. Alles nachgestellt.
+
+### G216: Stellaris-Fassungen vergleichen, Teil 2 (1.200.0)
+
+- **„Was ist wahrscheinlich kaputt?“** steht jetzt über den drei Gruppen, die alle bleiben (`vanillafix.py`). Reihenfolge: weggefallene Namen, die die Mod noch benutzt, dann eigene Fassungen der Mod, denen etwas Neues aus dem Grundspiel fehlt, dann Texte. Je Zeile ein Satz mit Stelle.
+- **„Etwas Neues“** heißt: Im Eintrag des Grundspiels steht ein Name vor einem Gleichheitszeichen, den es dort vorher nicht gab und den die Mod in ihrem Eintrag nicht hat. Ändern sich nur Zahlen, steht es weiter unten in der Gruppe, aber nicht in der Liste.
+- **Texte:** Neue Schlüssel zählen, wenn die Mod dieselbe Datei ganz ersetzt, denn nur dann fehlen sie im Spiel. Weggefallene zählen, wenn die Mod sie noch benutzt.
+- „Vielleicht schon in“ und „Bekanntes ausblenden“ gibt es für alle Gruppen. Der Haken ist zuerst aus, weil derselbe Name auch einen anderen Fehler haben kann.
+- **Nach einem Update der Mod:** „Seit Mod-Version … vom …: 3 erledigt, 5 geblieben, 1 neu.“ Verglichen wird immer mit dem letzten Lauf einer anderen Mod-Version.
+- **Karten:** neuer Bereich „Update des Grundspiels“ in MIDAS, erreichbar mit „🔬 In MIDAS weiter prüfen“. Die lokale KI bekommt je Karte eine Frage, Claude nur auf Klick.
+- Gespeichert werden Namen, Pfade und Ausschnitte der Mod. Aus dem Grundspiel stehen dort nur Namen, das prüft ein Test.
+- **Nicht geprüft:** ein echtes großes Update. Getestet ist mit einem nachgestellten.

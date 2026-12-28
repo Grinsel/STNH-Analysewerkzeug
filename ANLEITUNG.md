@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.199.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.200.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -456,7 +456,10 @@ Am Fall gibt es dafür den Haken **Braucht ein neues Spiel** (Bugreport und „�
 
 - **🪐 Stellaris-Fassungen vergleichen …** (Reiter Mod-Versionen) zeigt, was ein Update des Grundspiels für die Mod heißt:
   - **📦 Stand sichern** vor dem Update drücken, danach ist der alte Stand weg. Das Werkzeug erinnert mit einer Zeile daran. Gesichert werden nur Textdateien, gepackt rund 15 MB. Der Spielordner wird nur gelesen, die Datei bleibt auf deinem PC. Wo die Stände liegen, steht im selben Fenster, **Ordner ändern …** zieht sie auf Wunsch um.
-  - Danach zwei Fassungen wählen und **▶ Vergleichen**. Oben steht, was die Mod überschreibt und sich geändert hat, dann Weggefallenes, das die Mod noch benutzt. Der Rest ist zugeklappt.
+  - Danach zwei Fassungen wählen und **▶ Vergleichen**. Ganz oben steht eine kurze Liste **Was ist wahrscheinlich kaputt?**, das Schwerste zuerst: Namen, die es im Grundspiel nicht mehr gibt und die die Mod noch benutzt, dann eigene Fassungen der Mod, denen etwas Neues aus dem Grundspiel fehlt, dann fehlende Texte. Darunter zugeklappt die drei vollständigen Gruppen.
+  - **Vielleicht schon in** nennt einen Fall, in dem derselbe Name steht. **Bekanntes ausblenden** lässt diese Zeilen weg. Derselbe Name kann aber auch einen anderen Fehler haben.
+  - **Nach einem Update der Mod** noch einmal vergleichen: Unten steht, was erledigt ist, was geblieben ist und was neu dazukam, und das Erledigte hat eine eigene Gruppe.
+  - **🔬 In MIDAS weiter prüfen** öffnet die Liste als Bereich „Update des Grundspiels“. Dort entscheidest du selbst, oder du fragst die lokale KI oder Claude. Alles bleibt bis dahin ein Verdacht.
   - Jeder Treffer ist ein Hinweis, kein Fehler. **＋ Fall aus markierten Treffern** macht daraus einen Entwurf mit Namen und Pfaden, ohne den Code des Spiels.
 Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.
 

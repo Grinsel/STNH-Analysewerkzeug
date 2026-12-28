@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.200.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Der Vergleich zweier Stellaris-Fassungen zeigt oben, was in der Mod wahrscheinlich kaputt ist, und nach einem Update der Mod, was davon erledigt ist."
+  ],
+  "en": [
+   "Comparing two Stellaris versions shows at the top what is probably broken in the mod and, after a mod update, what of it is done."
+  ],
+  "fi": [
+   "Kahden Stellaris-version vertailu näyttää ylhäällä, mikä modissa on todennäköisesti rikki, ja modin päivityksen jälkeen, mikä siitä on valmista."
+  ]
+ },
+ {
   "version": "1.199.0",
   "datum": "28.12.2026",
   "de": [

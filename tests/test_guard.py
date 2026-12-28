@@ -46,6 +46,7 @@ PLACES = {
     "vanilla.Stands.save": (GONE, "eigene Zwischendatei im Ordner für gesicherte Stände, erst vollständig geschrieben"),
     "vanilla.Window.drop": (GONE, "Papierkorb, nach Rückfrage, ein eigener gesicherter Stand"),
     "timeline.keep": (GONE, "eigene Zwischendatei mit den Funden aus den Spielständen, erst vollständig geschrieben"),
+    "vanillafix.Book.keep": (GONE, "eigene Zwischendatei mit den Funden des Vergleichs, erst vollständig geschrieben"),
     "verdicts.Book.save": (GONE, "eigene Zwischendatei der Urteile zu Funden, erst vollständig geschrieben"),
     "versions._git": (START, "git, nur log, mit den Schaltern aus guard.GIT"),
     "winhelp.clipboard_image": (START, "powershell mit festem Text, der Pfad geht als Umgebungsvariable mit"),
@@ -193,6 +194,7 @@ WRITES = {
     "trouble.emergency": "eigene Datei debug/startfehler.md, wenn das Werkzeug nicht startet",
     "troublewin.Window.save": "Datei, die man im Speichern-Fenster selbst wählt",
     "vanilla.Stands.save": "eigene Zwischendatei im Ordner für gesicherte Stände",
+    "vanillafix.Book.keep": "eigene Zwischendatei, ersetzt erst danach die Funde der letzten Vergleiche. Aus dem Grundspiel nur Namen, nie Code",
     "verdicts.Book.save": "Urteile zu Funden, nur im Ordner grosspruefung",
 }
 

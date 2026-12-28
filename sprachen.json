@@ -13234,5 +13234,73 @@
  "Ollama meldet: {}": {
   "en": "Ollama says: {}",
   "fi": "Ollama ilmoittaa: {}"
+ },
+ "Was ist wahrscheinlich kaputt?": {
+  "en": "What is probably broken?",
+  "fi": "Mikä on todennäköisesti rikki?"
+ },
+ "Erledigt seit dem letzten Vergleich": {
+  "en": "Done since the last comparison",
+  "fi": "Valmiina edellisen vertailun jälkeen"
+ },
+ "Bekanntes ausblenden": {
+  "en": "Hide known ones",
+  "fi": "Piilota tunnetut"
+ },
+ "🔬 In MIDAS weiter prüfen": {
+  "en": "🔬 Check further in MIDAS",
+  "fi": "🔬 Tarkista lisää MIDASissa"
+ },
+ "Dort stehen die wahrscheinlich kaputten Stellen als Karten, für dich, die lokale KI oder Claude": {
+  "en": "The places that are probably broken are there as cards, for you, the local AI or Claude",
+  "fi": "Todennäköisesti rikkinäiset kohdat ovat siellä kortteina, sinulle, paikalliselle tekoälylle tai Claudelle"
+ },
+ "🪐 Fassungen vergleichen …": {
+  "en": "🪐 Compare versions …",
+  "fi": "🪐 Vertaa versioita …"
+ },
+ "Zwei Fassungen des Grundspiels vergleichen. Danach stehen die Funde hier": {
+  "en": "Compare two versions of the base game. The findings are here afterwards",
+  "fi": "Vertaa kahta peruspelin versiota. Löydöt ovat sen jälkeen täällä"
+ },
+ "Sehe nach, was davon kaputt sein kann …": {
+  "en": "Checking what may be broken …",
+  "fi": "Tarkistan, mikä voi olla rikki …"
+ },
+ "Seit Mod-Version {} vom {}: {} erledigt, {} geblieben, {} neu.": {
+  "en": "Since mod version {} of {}: {} done, {} remaining, {} new.",
+  "fi": "Modiversion {} ({}) jälkeen: {} valmiina, {} jäljellä, {} uutta."
+ },
+ "Weggefallen, noch benutzt": {
+  "en": "Removed, still used",
+  "fi": "Poistettu, yhä käytössä"
+ },
+ "Neues fehlt in der Fassung der Mod": {
+  "en": "The mod's version lacks something new",
+  "fi": "Modin versiosta puuttuu uutta"
+ },
+ "Diesen Text gibt es im Grundspiel nicht mehr, die Mod benutzt ihn noch: {}": {
+  "en": "This text no longer exists in the base game, the mod still uses it: {}",
+  "fi": "Tätä tekstiä ei enää ole peruspelissä, modi käyttää sitä yhä: {}"
+ },
+ "Das gibt es im Grundspiel nicht mehr, die Mod benutzt es noch: {}": {
+  "en": "This no longer exists in the base game, the mod still uses it: {}",
+  "fi": "Tätä ei enää ole peruspelissä, modi käyttää sitä yhä: {}"
+ },
+ "Der Text ist im Grundspiel neu. Die Mod ersetzt diese ganze Datei, und dort fehlt er: Im Spiel steht dann der rohe Schlüssel": {
+  "en": "The text is new in the base game. The mod replaces this whole file, and it is missing there: the game then shows the raw key",
+  "fi": "Teksti on uusi peruspelissä. Modi korvaa koko tiedoston, ja siitä se puuttuu: pelissä näkyy silloin raaka avain"
+ },
+ "Das ist im Grundspiel neu. Die Mod ersetzt diese ganze Datei, und dort fehlt es": {
+  "en": "This is new in the base game. The mod replaces this whole file, and it is missing there",
+  "fi": "Tämä on uutta peruspelissä. Modi korvaa koko tiedoston, ja siitä se puuttuu"
+ },
+ "Das Grundspiel hat hier etwas hinzugefügt, das der Fassung der Mod fehlt: {}": {
+  "en": "The base game has added something here that the mod's version lacks: {}",
+  "fi": "Peruspeli on lisännyt tähän jotain, mikä puuttuu modin versiosta: {}"
+ },
+ "Update des Grundspiels": {
+  "en": "Base game update",
+  "fi": "Peruspelin päivitys"
  }
 }
