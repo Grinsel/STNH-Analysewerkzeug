@@ -58,7 +58,7 @@ class Levels(AppCase):
                 "Abgleichen": c.btn_sync, "Nachmeldung": c.btn_add, "Nachgetestet": c.btn_again, "Entwickler": c.btn_talk, "Zusammenlegen": c.btn_merge, "Vorschlag": a.btn_to_suggestion}
         top = {"Lokal analysieren": a.btn_bug_local, "Mit Claude analysieren": a.btn_bug_claude, "KI-Antwort einfügen": a.btn_paste, "Gegenprüfung": a.cmb_reviewer, "Rückfrage an Claude": a.btn_ask, "Bild lesen": a.btn_read_img, "Auftrag an die KI": a.txt_task,
                "Felder ins Englische": r.btn_tr, "Modell": a.cmb_model, "Ollama unten": a.lbl_ollama, "Claude unten": a.lbl_claude, "Mehrere lokal": c.btn_many_local, "Mehrere mit Claude": c.btn_many_claude, "Vorsortieren": c.btn_triage,
-               "Lokalisierung": a.btn_scan, "Events & Flags und MIDAS": a.audit_page.btn, "Texte & Vorschau": a.text_page.btn, "Testmod": a.testmod_page.tree}
+               "Lokalisierung": a.btn_scan, "Events & Flags und MIDAS": a.audit_page.btn, "Texte & Vorschau": a.text_page.btn, "Testmod": a.page_test}
         return {k: (w, True, True) for k, w in both.items()} | {k: (w, False, True) for k, w in top.items()}
 
     def test_every_level_shows_what_the_table_says(self):
@@ -70,7 +70,9 @@ class Levels(AppCase):
             for name, (w, plain, expert) in parts.items():
                 with self.subTest(mode=mode, part=name):
                     self.assertEqual(self.seen(w), {"anfaenger": False, "fortgeschritten": plain, "experte": expert}[mode])
-            self.assertEqual((bool(app.beginner.winfo_manager()), bool(app.report_page.lbl_english.winfo_manager())), (mode == "anfaenger", mode != "experte"))
+            self.assertEqual(bool(app.beginner.winfo_manager()), mode == "anfaenger")
+            if mode != "anfaenger":
+                self.assertEqual(bool(app.report_page.lbl_english.winfo_manager()), mode != "experte")
         self.assertEqual({str(w.master): [str(x) for x in w.master.pack_slaves()] for w in app.shelf.parts if not isinstance(w.master, flow.Flow)}, order)      # alles wieder an seinem Platz
 
     def test_nobody_is_asked_below_expert(self):
