@@ -4573,6 +4573,8 @@ class App(tk.Tk):
                     ans = self._run_claude(pr, mod, game, resume)
                 finally:
                     self.files.tidy()
+            if stopped():                                    # Abgebrochen, während die Antwort unterwegs war: Vielleicht läuft schon die nächste, da darf nichts mehr dazwischenschreiben
+                raise Cancelled()
             role = ("Änderungsvorschlag" if pr.startswith(proposals.MARK) else "Regelentwurf" if pr.startswith(rulelab.MARK) else "Großprüfung" if pr.startswith(sweep.MARK) else "Sprachlücken" if pr.startswith(langgaps.MARK) else "Zusammenführung" if pr.startswith(stages.MARK) else "Vorsortieren" if pr.startswith(triage.MARK) else "Zusammenfassung" if pr.startswith(digest.MARK) else "Rückfrage" if "Rückfrage des Testers" in pr or devtalk.WHO in pr else "Gegenprüfung" if "strenger, skeptischer Gutachter" in pr else
                     "Überarbeitung" if "Eine erste Analyse lautete" in pr else "Analyse")
             self._last_ask = {"by": self.engine_name(eng), "model": used, "role": role, "prompt": pr, "answer": ans}

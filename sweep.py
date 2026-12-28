@@ -223,6 +223,9 @@ def second(pack: list, answer: str) -> list[tuple]:
 # Zwischenstand
 # --------------------------------------------------------------------------
 
+SAVING = threading.Lock()
+
+
 class State:
     def __init__(self, file: Path):
         self.file, self.sure, self.items, self.version, self.total, self.skipped = Path(file), [], {}, "", 0, 0
@@ -236,10 +239,11 @@ class State:
             self.sure, self.items = [], {}
 
     def save(self) -> None:
-        self.file.parent.mkdir(parents=True, exist_ok=True)
-        new = self.file.with_suffix(".tmp")
-        new.write_text(json.dumps({"version": self.version, "total": self.total, "skipped": self.skipped, "asked": self.asked, "sure": self.sure, "items": self.items}, ensure_ascii=False, indent=1), encoding="utf-8")
-        new.replace(self.file)
+        with SAVING:                                         # zwei Läufe dicht hintereinander benutzen dieselbe Zwischendatei
+            self.file.parent.mkdir(parents=True, exist_ok=True)
+            new = self.file.with_suffix(".tmp")
+            new.write_text(json.dumps({"version": self.version, "total": self.total, "skipped": self.skipped, "asked": self.asked, "sure": self.sure, "items": self.items}, ensure_ascii=False, indent=1), encoding="utf-8")
+            new.replace(self.file)
 
     def checked(self, area, world, version: str) -> None:
         """Ergebnis der Prüfung ohne KI. Was es nicht mehr gibt, fällt auch bei der KI weg. Urteile von Claude bleiben, solange der Eintrag derselbe ist."""
