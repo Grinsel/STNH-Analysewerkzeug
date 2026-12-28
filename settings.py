@@ -296,6 +296,8 @@ class Settings(tk.Toplevel):
 
     def _ways(self):
         """Zustand je KI. Gefragt wird dafür keine."""
+        if not hasattr(self, "ways"):                        # in dieser Stufe gibt es den Bereich KI nicht
+            return
         app = self.app
         n = len(getattr(app, "_engines", ([], False))[0])
         said = {"local": (f"bereit, {n} Modelle" if n != 1 else "bereit, 1 Modell") if n else "Ollama antwortet nicht", "claude": "gefunden" if app.engine_ready("claude") else "nicht gefunden", "paste": "geht immer", "paste2": "geht immer"}
@@ -341,7 +343,7 @@ class Settings(tk.Toplevel):
 
     def _cloud_show(self):
         self._ways()
-        for engine, w in self.clouds.items():
+        for engine, w in getattr(self, "clouds", {}).items():
             p, has_key = cloud.PROVIDERS[engine], cloud.ready(engine)
             w["cmb"].configure(values=[m.id + (f" ({tr(m.note)})" if m.note else "") for m in p.models])
             w["cmb"].current(p.models.index(cloud.model(p, self.app.cfg)))
