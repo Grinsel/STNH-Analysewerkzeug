@@ -270,3 +270,21 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Karten:** neuer Bereich „Update des Grundspiels“ in MIDAS, erreichbar mit „🔬 In MIDAS weiter prüfen“. Die lokale KI bekommt je Karte eine Frage, Claude nur auf Klick.
 - Gespeichert werden Namen, Pfade und Ausschnitte der Mod. Aus dem Grundspiel stehen dort nur Namen, das prüft ein Test.
 - **Nicht geprüft:** ein echtes großes Update. Getestet ist mit einem nachgestellten.
+
+### G222: Drei Anleitungen (1.201.0)
+
+- **`anleitung/anfaenger.md`** (rund 900 Wörter, sechs Bilder), **`fortgeschritten.md`**, **`experte.md`**. `ANLEITUNG.md` ist jetzt die Übersicht mit Verweisen und behält die Versionszeile.
+- Alles aus der alten Anleitung ist in „Fortgeschritten“ oder „Experte“ aufgegangen. Dabei fielen einige Stellen auf, die nicht mehr zum Werkzeug passten, sie sind berichtigt.
+- **Knopf „❓ Anleitung“** in jeder Stufe, auf den Startkarten „❓ Anleitung für Anfänger“. Er öffnet die Seite auf GitHub, weil dort Bilder und Überschriften zu sehen sind und nicht jeder PC ein Programm für `.md` hat. Ohne Internet liegen dieselben Dateien im Ordner `anleitung`.
+- **Bilder:** ein erfundener Fall, auf GitHub aufgenommen (`tests/guide_pictures.py`), nicht auf einem privaten PC. Ändert sich die Oberfläche, lassen sie sich dort neu aufnehmen. Sie zeigten gleich zwei Fehler, die behoben sind: ein abgeschnittener Satz in Schritt 4, und „6. Antwort der Entwickler“, obwohl es dort nur vier Schritte gibt.
+- **Test:** Jeder fett gedruckte Name muss im Werkzeug genauso vorkommen, jeder Verweis und jedes Bild muss es geben.
+- **Länger als gedacht:** „Fortgeschritten“ hat etwa 7.800 Wörter statt mittel. „Nichts geht verloren“ und „alles ohne KI gehört dorthin“ ließen nicht mehr Kürzung zu. **Frage an Spock:** Sollen Tabellen, Aussehen und das Format der Textliste in den Nachschlageteil von „Experte“?
+
+**Im Kopf durchgegangen: Hier hakt es für einen Neuen noch**
+1. **Discord.** Nirgends steht, wie man auf den Server kommt. **Frage an Spock:** Gibt es einen Einladungslink, der öffentlich stehen darf? Und wie heißt das Beta-Forum genau?
+2. **Fehlt die Mod-Version,** ist die Ampel rot, und im Anfänger-Modus gibt es dafür kein Feld. Man muss nach „Fortgeschritten“ wechseln.
+3. **Kein Link oder ein falscher:** Das steht nur klein in der Zeile unten.
+4. **Neue Version als ZIP** in einen neuen Ordner entpackt: Die Fälle liegen dann noch im alten. F5 löst das.
+5. **`Starten.bat` aus einer geladenen ZIP:** Windows fragt vielleicht nach. Nicht geprüft.
+
+**Nicht geprüft, bitte ausprobieren:** Fragt der heutige Installer von Python noch nach „Add python.exe to PATH“? Findet das laufende Werkzeug Claude Code gleich nach der Installation oder erst nach einem Neustart? Was die Installer von Ollama und Claude Code abfragen, ist nur auf den offiziellen Seiten nachgesehen (28.12.2026).

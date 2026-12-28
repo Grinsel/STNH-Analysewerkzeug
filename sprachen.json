@@ -13302,5 +13302,21 @@
  "Update des Grundspiels": {
   "en": "Base game update",
   "fi": "Peruspelin päivitys"
+ },
+ "❓ Anleitung": {
+  "en": "❓ Guide",
+  "fi": "❓ Opas"
+ },
+ "❓ Anleitung für Anfänger": {
+  "en": "❓ Guide for beginners",
+  "fi": "❓ Opas aloittelijoille"
+ },
+ "Zu jeder Stufe gibt es eine eigene. Später öffnet sie der Knopf „❓ Anleitung“ oben rechts.": {
+  "en": "There is one for each level. Later the button “❓ Guide” at the top right opens it.",
+  "fi": "Jokaiselle tasolle on oma opas. Myöhemmin sen avaa painike ”❓ Opas” oikeassa yläkulmassa."
+ },
+ "Antwort der Entwickler": {
+  "en": "Answer from the developers",
+  "fi": "Kehittäjien vastaus"
  }
 }

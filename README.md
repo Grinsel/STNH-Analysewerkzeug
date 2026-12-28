@@ -27,8 +27,8 @@ Interface: German, British English, Finnish. Translations are in `sprachen.json`
 
 ## Start
 
-Double-click `Starten.bat`, then set the mod folder and the Stellaris folder at the top of the window.
-The full manual is `ANLEITUNG.md` (German).
+Double-click `Starten.bat`, then pick a level. The tool looks for the mod and Stellaris by itself; if it cannot find them, set the folders under ⚙ Settings.
+Guides (German): [beginners](anleitung/anfaenger.md), [advanced](anleitung/fortgeschritten.md), [experts](anleitung/experte.md). In the tool, the button “❓ Guide” opens the one for your level.
 
 ## Contributing
 

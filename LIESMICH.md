@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Lokalisierung & Fehlersuche für STNH
 
-> Schritt-für-Schritt-Anleitung mit Versionsliste: **ANLEITUNG.md**. Diese Datei hier ist das ausführliche Nachschlagewerk.
+> Die Anleitungen für Anfänger, Fortgeschrittene und Experten stehen in **ANLEITUNG.md**. Diese Datei hier ist ein älteres Nachschlagewerk, im Zweifel gelten die Anleitungen.
 
 Der Mod-Ordner wird **nur gelesen**, Fork bekommt also keine Änderungen zu sehen.
 Start: Doppelklick auf `Starten.bat` (fehlt Python, sagt sie, wo es das gibt). Nur Python-Standardbibliothek.

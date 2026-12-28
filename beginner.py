@@ -19,7 +19,6 @@ import locate
 import nature
 import report as rp
 import settings
-import steps
 import tellrepo
 from lang import tr
 from tips import tip
@@ -40,6 +39,7 @@ class BeginnerPage(ttk.Frame):
         ttk.Label(head, text="Fehler melden", style="Title.TLabel").pack(side="left")
         ttk.Button(head, text="Mehr Funktionen …", command=lambda: app.set_mode("fortgeschritten")).pack(side="right")
         app.gear(head).pack(side="right", padx=(0, 6))
+        app.help_button(head).pack(side="right", padx=(0, 6))
         self.var_steps = tk.StringVar()
         ttk.Label(self, textvariable=self.var_steps, style="Head.TLabel").pack(anchor="w", pady=(8, 10))
 
@@ -183,12 +183,22 @@ class BeginnerPage(ttk.Frame):
         self.lbl_done = ttk.Label(p, style="Head.TLabel")
         self.lbl_done.pack(anchor="w", pady=8)
         self.row_talk = ttk.Frame(p)                         # kommt erst, wenn der Fall gemeldet ist
-        ttk.Label(self.row_talk, text=steps.HEADS[6], style="Head.TLabel").pack(side="left")
+        ttk.Label(self.row_talk, text="Antwort der Entwickler", style="Head.TLabel").pack(side="left")
         self.btn_talk = ttk.Button(self.row_talk, text=devtalk.button(0), command=app.dev_talk)
         self.btn_talk.pack(side="left", padx=8)
         self.lbl_talk = ttk.Label(self.row_talk, style="Muted.TLabel")
         self.lbl_talk.pack(side="left")
         app.var_image.trace_add("write", lambda *_: self._show_shot())
+        self.long = [(w, 24 if "24" in str(w.pack_info().get("padx")) else 0) if w.winfo_manager() else (w, 0) for p in self.pages for w in p.winfo_children() if isinstance(w, ttk.Label) and str(w.cget("wraplength")) == str(wrap)]
+        self._wide = 0
+        body.bind("<Configure>", lambda e: self._wrap(min(wrap, e.width)))
+
+    def _wrap(self, wide: int):
+        """Lange Sätze brechen auch im schmalen Fenster um."""
+        if wide > 200 and wide != self._wide:
+            self._wide = wide
+            for w, left in self.long:
+                w.configure(wraplength=wide - left - 4)
 
     # ---------- Bausteine ----------
     @staticmethod

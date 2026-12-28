@@ -113,7 +113,8 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.200.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.201.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+GUIDES = "https://github.com/Spock55000/STNH-Analysewerkzeug/blob/master/anleitung/"      # je Stufe eine: <Stufe>.md
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -985,7 +986,8 @@ class App(tk.Tk):
         self.gears: list[ttk.Button] = []
         tip(ttk.Button(top, text=VERSION, style="Small.TButton", command=self.show_versions), "Was ist neu?").pack(side="right", padx=(near, 0))
         self.gear(top).pack(side="right")
-        ttk.Button(top, text="✅ Testplan", command=self.show_testplan).pack(side="right", padx=near)
+        self.help_button(top).pack(side="right", padx=(near, near))
+        ttk.Button(top, text="✅ Testplan", command=self.show_testplan).pack(side="right", padx=(near, 0))
         self.cmb_mode = ttk.Combobox(top, state="readonly", width=14, values=[tr(x) for x in MODES.values()])
         self.cmb_mode.bind("<<ComboboxSelected>>", lambda e: self._mode_chosen())
         self.cmb_mode.pack(side="right")
@@ -1532,6 +1534,13 @@ class App(tk.Tk):
         b = ttk.Button(parent, text="⚙ Einstellungen", compound="right", image=self._flags[lang.current], command=self.show_settings)
         self.gears.append(b)
         return b
+
+    def help_button(self, parent, **kw) -> ttk.Button:
+        """Öffnet die Anleitung zur eingestellten Stufe. Auf GitHub, denn dort sind Überschriften und Bilder zu sehen, und nicht jeder PC hat ein Programm für .md."""
+        return ttk.Button(parent, text="❓ Anleitung", command=self.show_guide, **kw)
+
+    def show_guide(self):
+        webbrowser.open(GUIDES + (self.mode if self.mode in MODES else "anfaenger") + ".md")
 
     def version_button(self, parent) -> ttk.Button:
         return ttk.Button(parent, text=f"ℹ Version {VERSION} – was ist neu?", command=self.show_versions)

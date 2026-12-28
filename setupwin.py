@@ -437,5 +437,7 @@ class Cards(ttk.Frame):
             ttk.Label(card, text=needs, style="Muted.TLabel", wraplength=int(230 * s), justify="left").pack(anchor="w", pady=(0, 16))
             self.btns[mode] = b = ttk.Button(card, text="Hier anfangen" if not n else "Auswählen", style="Accent.TButton" if not n else "TButton", command=lambda mode=mode: chosen(mode))
             b.pack(side="bottom", fill="x")
+        ttk.Button(self, text="❓ Anleitung für Anfänger", command=app.show_guide).pack(pady=(24, 0))
+        app._wrapped(ttk.Label(self, text="Zu jeder Stufe gibt es eine eigene. Später öffnet sie der Knopf „❓ Anleitung“ oben rechts.", style="Muted.TLabel", anchor="center")).pack(fill="x", pady=(6, 0))
         self.btns["anfaenger"].bind("<Return>", lambda e: chosen("anfaenger"))
         self.btns["anfaenger"].focus_set()

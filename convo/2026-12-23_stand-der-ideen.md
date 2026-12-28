@@ -300,6 +300,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G183 | „Fortgeschritten“ einfacher, KI nur noch in „Experte“ | 1.198.0 |
 | G221 | Einrichtung Schritt für Schritt | 1.199.0 |
 | G216 | Stellaris-Fassungen vergleichen, Teil 2 | 1.200.0 |
+| G222 | Drei Anleitungen | 1.201.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

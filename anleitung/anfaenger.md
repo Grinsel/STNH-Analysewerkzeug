@@ -1,0 +1,80 @@
+# A.R.G.U.S. für Anfänger
+
+A.R.G.U.S. (Automated Report Generator & Unified Scanner) hilft dir, Fehler in der Stellaris-Mod Star Trek: New Horizons (STNH) zu melden. Du beschreibst, was passiert ist, das Werkzeug macht daraus einen fertigen Bericht. An Mod, Spiel und Spielständen ändert es nichts. Du brauchst Windows, Stellaris, die Mod und Discord.
+
+## 1. Herunterladen und starten
+
+1. Öffne [die Seite des Werkzeugs](https://github.com/Spock55000/STNH-Analysewerkzeug), klicke auf „Code“ und dann auf „Download ZIP“.
+2. Rechtsklick auf die Datei, „Alle extrahieren …“. Wähle einen Ordner, in dem du speichern darfst, zum Beispiel in deinen Dokumenten.
+3. Doppelklicke im neuen Ordner auf `Starten.bat`.
+4. Fehlt das kostenlose Programm Python, sagt das Fenster es und öffnet nach einem Tastendruck die Seite dafür. Installiere Python 3.12 oder neuer. Fragt es nach „Add python.exe to PATH“, kreuze das an. Danach `Starten.bat` noch einmal doppelklicken.
+
+## 2. Welche Stufe passt zu mir?
+
+Beim ersten Start siehst du drei Karten:
+
+- **Anfänger**: Fehler melden, Schritt für Schritt. Klicke auf **Hier anfangen**.
+- **Fortgeschritten**: selbst suchen, viele Meldungen verwalten ([Anleitung](fortgeschritten.md)).
+- **Experte**: für die Fehlersuche im Code, braucht weitere Programme ([Anleitung](experte.md)).
+
+![Erster Start: „Willkommen bei A.R.G.U.S.“ mit den drei Karten Anfänger, Fortgeschritten und Experte, der Knopf „Hier anfangen“ ist hervorgehoben](bilder/anfaenger_1.png)
+
+Umschalten geht jederzeit, dein Bericht bleibt: **Mehr Funktionen …** oben rechts führt zu Fortgeschritten, dort bringt dich **Stufe:** zurück.
+
+Mod und Stellaris sucht das Werkzeug selbst. Findet es sie nicht, steht oben **Ordner wählen …**. Hast du beide Fassungen der Mod, fragt es, welche du spielst: **Beta** oder **Öffentliche Fassung (Steam-Workshop)**.
+
+## 3. Dein erster Bericht
+
+**Weiter ▶** geht zum nächsten der vier Schritte, **◀ Zurück** zum vorigen.
+
+### Schritt 1: Was ist passiert?
+
+1. **Kurzer Titel**: zum Beispiel „Event window shows no empire name“.
+2. Schreibe darunter, was passiert ist und was du erwartet hättest. Bitte auf Englisch, das Forum ist englisch. Texte aus dem Spiel in Anführungszeichen dürfen in deiner Sprache bleiben.
+3. **Event-ID oder Text aus dem Spiel**: Die Überschrift des Ereignisfensters genügt. Die Event-ID ist seine Nummer. Darunter steht, wie du sie anzeigst.
+4. „Letzte Aktion“: was du kurz vorher getan hast.
+5. Bild: im Spiel Win + Shift + S, Bereich wählen, dann hier **📋 Bild aus Zwischenablage**.
+
+![Schritt 1 ausgefüllt: Titel „Event window shows no empire name“, zwei Sätze Beschreibung auf Englisch, ein Bild ist angehängt](bilder/anfaenger_2.png)
+
+### Schritt 2: Das wurde gefunden
+
+Das Werkzeug sucht Event (Ereignis), neuesten Spielstand, Versionen und `error.log`, die Fehlerliste von Stellaris. Beim ersten Mal dauert das länger. Passen mehrere Events, klicke eines an. Findet es keines, ist das nicht schlimm. Falscher Spielstand? Nimm **Anderen Spielstand wählen …**.
+
+![Schritt 2 nach der Suche: Zeilen mit Häkchen für Event, Spielstand, Versionen, error.log und Screenshot, darunter die Liste mit zwei passenden Events](bilder/anfaenger_3.png)
+
+### Schritt 3: Bericht prüfen
+
+Ergänze Reich, Jahr und Karte, wenn sie fehlen. Unten steht der Beitrag, darüber eine Ampel. Rot: Es fehlt etwas Nötiges, oder es steht noch deutscher Text da. Gelb: Etwas Nützliches fehlt. Grün: fertig. Mit **◀ Zurück** änderst du. Was auf deinem Bild zu sehen ist, prüft das Werkzeug nicht.
+
+![Schritt 3 mit grüner Ampel: Reich, Jahr und Karte sind ausgefüllt, darunter der fertige englische Beitrag](bilder/anfaenger_4.png)
+
+### Schritt 4: Nach Discord
+
+1. Öffne in Discord das Forum für Fehler. Wie es heißt, steht oben im Fenster. Für die öffentliche Fassung gibt es dort einen Knopf dorthin. Du musst schon Mitglied auf dem Discord-Server der Mod sein.
+2. Drücke den großen Knopf und füge die Suchwörter in Discord mit Strg + V ein. Gibt es den Fehler schon, antworte dort, statt neu zu melden.
+3. Drücke wieder den Knopf und füge ein: erst den Titel, dann den Text, dann die Anhänge. Der Knopf sagt immer, was dran ist.
+4. Wähle in Discord die Tags (Schlagwörter), die der Knopf am Ende nennt, und sende den Beitrag. Weitere Nachrichten kommen als Antwort darunter.
+5. Rechtsklick auf deinen Beitrag, „Link kopieren“. Füge den Link im Werkzeug ein und klicke auf **✓ Fertig**.
+
+![Schritt 4: der große Knopf für den nächsten Schritt, darunter das Feld mit eingetragenem Link, der Haken „Auch ins öffentliche Berichte-Repo melden“ ist gesetzt](bilder/anfaenger_5.png)
+
+### Zum Schluss: das Berichte-Repo
+
+Das ist die öffentliche Sammlung der Berichte auf GitHub. Der Haken **Auch ins öffentliche Berichte-Repo melden** ist schon gesetzt, darum geht nach **✓ Fertig** eine Vorschau auf.
+
+- Du brauchst nur ein kostenloses Konto bei GitHub, niemand muss dich freischalten. **Bei GitHub anmelden** zeigt einen Code, den gibst du im Browser ein. Dein Passwort sieht das Werkzeug nie.
+- Erst **🌐 Öffentlich melden** schickt den Bericht ab.
+- Ohne Konto: **Ohne Berichte-Repo fertig**, dann fragt das Werkzeug nicht wieder.
+- Bilder und Spielstände hängst du danach selbst im Browser an: **📂 Ordner öffnen** zeigt die Dateien, **↗ Bericht öffnen** die Seite. Ziehe sie dort in einen Kommentar.
+- Klappt das Absenden nicht, führt **↗ Formular im Browser** zum selben Ziel.
+
+![Fenster „Ins Berichte-Repo melden“, angemeldet: Vorschau des Berichts, unten der Knopf „🌐 Öffentlich melden“](bilder/anfaenger_6.png)
+
+**＋ Neuer Bericht** beginnt den nächsten, **💡 Neuer Vorschlag** ist für Ideen. Schreibt dir ein Entwickler, hilft in Schritt 4 **💬 Entwickler …**.
+
+## 4. Wo liegen meine Daten?
+
+Alles liegt im Ordner des Werkzeugs auf deinem PC, deine Berichte in `faelle`. Lösche den Ordner darum nicht. Gespeichert wird von selbst.
+
+Deinen PC verlässt nur, was du in Discord einfügst und was du mit **🌐 Öffentlich melden** abschickst. Das kann jeder im Internet lesen, es steht unter deinem GitHub-Namen. Dein Windows-Benutzername wird vorher aus Pfaden entfernt, Spielernamen aus Spielständen. In Logs bleiben Namen von Mitspielern stehen.
