@@ -1,6 +1,6 @@
 # Dreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Spock: übernehmen, testen, Fragen im Abschnitt davor)
+Status: übernommen (1.211.0), Fragen beantwortet, Tests durch Spock laufen
 
 ## 2026-12-28 · Spock (eingetragen von Claude für Spock)
 
@@ -409,3 +409,14 @@ Durchgesehen ist alles Neue dieser Runde, die Zeile steht in `SICHERHEIT.md`.
 **Nicht geprüft:** ein Windows, auf dem nie Python war, die Warnung von Windows beim ersten Start, andere Virenscanner, das Einspielen aus einem echten Release (es gibt noch keins) und das Anheften.
 
 **Testliste zu F5:** 1. Nach „Run workflow“ das Zip aus dem Entwurf laden, ganz entpacken, `ARGUS.bat` doppelklicken. Am besten auf einem PC ohne Python. 2. Einen Fall anlegen, schließen, neu starten: Er ist noch da. 3. Den Ordner testweise nach „Programme“ kopieren und starten: Es kommt die Warnung. 4. `Starten.bat` in deinem gewohnten Ordner geht wie bisher. 5. Wenn es eine zweite Veröffentlichung gibt: ⚙ → Wartung → „⬆ Nach neuer Version sehen …“, danach sind alle Fälle noch da.
+
+## 2026-12-28 · Spock (eingetragen von Claude für Spock)
+
+Runde 30 ist übernommen (1.211.0). `paket.yml` und die neue `tests.yml` mit dem Abbruch veralteter Läufe sind eingespielt.
+
+**Antworten auf deine Fragen**
+1. Events & Flags in „Experte“: **ja**, so lassen.
+2. Einladung zum Discord-Server: https://discord.gg/pdg. Das Beta-Forum heißt „stnh-beta-forum“: https://discord.com/channels/265897918752489472/1090930319730933791
+3. Tabellen, Aussehen und das Format der Textliste in den Nachschlageteil von „Experte“: **ja**.
+4. Finnisch: Im Team gibt es einen Finnen, der Hinweis „Mit KI übersetzt“ bleibt trotzdem stehen.
+5. Abbruch veralteter Testläufe: **ja**, ist eingespielt.
