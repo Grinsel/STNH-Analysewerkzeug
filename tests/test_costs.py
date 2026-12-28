@@ -11,6 +11,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import costs  # noqa: E402
 import gui  # noqa: E402
 import precheck  # noqa: E402
+import setupwin  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 CAUSE = "### Ursache\nZeile 1 in common/a.txt\n### Lösung\nx\n### Discord (English)\nEnglish"
@@ -281,9 +282,10 @@ class Asking(AppCase):
 
     def test_local_button_without_a_model_explains_itself(self):
         self.app._engines, said = ([], True), []
-        with mock.patch.object(self.app, "notice", lambda t, m: said.append(m)):
+        with mock.patch.object(setupwin, "show", lambda app, step, why: said.append((step, why))):
             self.app.analyse_bug("ollama")
-        self.assertIn("Mit Claude geht", said[0])
+        self.assertEqual(said[0][0], "ollama")               # die Einrichtung geht beim passenden Schritt auf und sagt, was fehlt
+        self.assertIn("fehlt die lokale KI", said[0][1])
         self.assertFalse(self.app._busy)
 
     def test_picture_goes_to_claude_only_after_yes(self):
