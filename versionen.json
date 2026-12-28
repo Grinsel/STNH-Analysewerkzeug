@@ -3,13 +3,16 @@
   "version": "1.198.0",
   "datum": "28.12.2026",
   "de": [
-   "„Fortgeschritten“ ist einfacher und kommt ohne KI aus. Alles mit KI, dazu Testmod, MIDAS, Lokalisierung und Benchmarks, steht nur noch in „Experte“."
+   "„Fortgeschritten“ ist einfacher und kommt ohne KI aus. Alles mit KI, dazu Testmod, MIDAS, Lokalisierung und Benchmarks, steht nur noch in „Experte“.",
+   "MIDAS lässt sich gleich nach dem Abbrechen neu starten, ohne dass der alte Lauf dazwischenkommt."
   ],
   "en": [
-   "“Advanced” is simpler and works without AI. Everything with AI, plus the test mod, MIDAS, localisation and benchmarks, is now only in “Expert”."
+   "“Advanced” is simpler and works without AI. Everything with AI, plus the test mod, MIDAS, localisation and benchmarks, is now only in “Expert”.",
+   "MIDAS can be restarted right after cancelling without the old run getting in the way."
   ],
   "fi": [
-   "”Edistynyt” on yksinkertaisempi ja toimii ilman tekoälyä. Kaikki tekoälyyn liittyvä sekä testimodi, MIDAS, lokalisointi ja suorituskykytestit ovat nyt vain ”Asiantuntijassa”."
+   "”Edistynyt” on yksinkertaisempi ja toimii ilman tekoälyä. Kaikki tekoälyyn liittyvä sekä testimodi, MIDAS, lokalisointi ja suorituskykytestit ovat nyt vain ”Asiantuntijassa”.",
+   "MIDASin voi käynnistää uudelleen heti perumisen jälkeen ilman, että vanha ajo häiritsee."
   ]
  },
  {
