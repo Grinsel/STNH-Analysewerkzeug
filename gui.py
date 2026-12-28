@@ -111,7 +111,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.185.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.186.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -957,7 +957,7 @@ class App(tk.Tk):
         self.var_mod.trace_add("write", lambda *_: self._show_mod())
         self.var_info = tk.StringVar(value="Bereit.")
         self.btn_cancel = ttk.Button(top, text="⏹ Abbrechen", command=self.cancel, state="disabled")      # beide nur zu sehen, solange etwas läuft
-        self.btn_side = ttk.Button(top, text="", style="Small.TButton", command=lambda: sweep.show(self))      # nur zu sehen, solange MIDAS läuft
+        self.btn_side = ttk.Button(top, text="", style="Small.TButton", command=self.side_go)      # nur zu sehen, solange etwas nebenher läuft
         for kind in ("TButton", "TMenubutton"):
             self.bind_class(kind, "<Button-1>", self._why_held, add="+")
         self.progress = ttk.Progressbar(top, mode="indeterminate", length=int(20 * self.scale))
@@ -1654,7 +1654,7 @@ class App(tk.Tk):
     # ---------- Was gerade läuft ----------
     @property
     def locked(self) -> bool:
-        """Ist der offene Fall gerade in Arbeit? Läuft nur MIDAS, dann nicht: Es gehört zu keinem Fall."""
+        """Ist der offene Fall gerade in Arbeit? Läuft etwas nebenher (MIDAS, Claude zu einem Fall), dann nicht: Belegt ist nur die KI, und das Ergebnis findet seinen Fall."""
         return self._busy and self._beside is None
 
     def why_busy(self) -> str:
@@ -1671,11 +1671,28 @@ class App(tk.Tk):
         if self._busy and any(e.widget is b for b in self._held) and e.widget.instate(["disabled"]):
             self.var_info.set(self.why_busy())
 
-    def side_start(self, why: str, msg: str):
-        """MIDAS beginnt. Bis side_end() bleibt der Rest des Werkzeugs benutzbar."""
-        self._beside = SimpleNamespace(why=why)
-        self.btn_side.configure(text="MIDAS läuft")
+    def side_start(self, why: str, msg: str, case: str = "", talk: bool = False):
+        """Etwas läuft nebenher. Bis side_end() bleibt der Rest des Werkzeugs benutzbar. case: der Fall, zu dem Claude gefragt wird, leer = MIDAS. talk: Es geht um den Verlauf mit dem Entwickler."""
+        self._beside = SimpleNamespace(why=why, case=case, talk=talk)
+        self.btn_side.configure(text="☁ Claude arbeitet, zum Fall" if case else "MIDAS läuft")
         self._set_busy(True, msg, side=True)
+
+    def side_go(self):
+        """Dorthin, wo gerade gearbeitet wird."""
+        b = self._beside
+        if not b or not b.case:
+            sweep.show(self)
+            return
+        if self.case_id(create=False) != b.case:
+            if not (f := self.CASES / f"{b.case}.json").is_file():
+                self.var_info.set("Der Fall dazu ist gelöscht oder liegt im Archiv.")
+                return
+            self.open_case_file(f)
+        if b.talk:
+            self.dev_talk()
+        else:
+            self.main.select(self.page_bug)
+            self.bug_nb.select(1)
 
     def side_tell(self, text: str):
         if self._beside:
@@ -1709,7 +1726,7 @@ class App(tk.Tk):
         if self.var_complex.get():
             self.btn_bug_local.configure(state="disabled")
         if hasattr(self, "btn_cancel"):
-            self.btn_cancel.configure(state="normal" if busy else "disabled", text="⏹ MIDAS abbrechen" if side else "⏹ Abbrechen")
+            self.btn_cancel.configure(state="normal" if busy else "disabled", text="⏹ MIDAS abbrechen" if side and self._beside and not self._beside.case else "⏹ Abbrechen")
         if busy:
             self._cancel = False
             flow.free(self.top_row)
@@ -1743,8 +1760,9 @@ class App(tk.Tk):
         self.jlog("Abgebrochen", meta={"Status vorher": self.var_info.get()}, case=self._ai_of or ("_ohne_fall" if self._apart else ""),
                   title="Fall" if self._apart else self._case_title())
         self._stopped()
-        self._ai_of = ""
-        if self.side_end():
+        self._ai_of, midas = "", self._beside is not None and not self._beside.case
+        self.side_end()
+        if midas:
             self._set_busy(False, "MIDAS abgebrochen. Fertige Häppchen sind gespeichert.")
             if (win := getattr(self, "_sweep", None)) and win.winfo_exists():
                 win.tell_state("Abgebrochen. Ein Klick macht dort weiter.")
@@ -1762,7 +1780,12 @@ class App(tk.Tk):
                 if kind == "translated":
                     self.report_page.btn_tr.configure(state="normal")
                 else:
+                    self.side_end()
                     self._set_busy(False)
+                if kind == "ai_done":                        # gefragt ist gefragt: Die Antwort bleibt wenigstens lesbar
+                    self.jlog("Antwort zu einem gelöschten Fall", files={"antwort_ohne_fall.txt": data[1]}, case=case, title="Fall")
+                    self.var_info.set(f"Den Fall dazu gibt es nicht mehr. Die Antwort liegt im Debug-Ordner unter „{case}“.")
+                    return
                 self.var_info.set("Den Fall dazu gibt es nicht mehr. Das Ergebnis ist verworfen.")
                 return
             getattr(self, f"_on_{kind}")(data)
@@ -1770,7 +1793,7 @@ class App(tk.Tk):
         if then and then[0] == case and not place.other and not self._busy:
             self.after_idle(then[1])
         if place.other:
-            self.var_info.set(f"{self.var_info.get()} · Gehört zum Fall „{place.other[:60]}“ und ist dort gespeichert.")
+            self.var_info.set(f"{self.var_info.get()} · Gehört zum Fall „{place.other[:60]}“ und ist dort gespeichert." + (" · Er liegt im Archiv." if place.archived else ""))
 
     def _on_translated(self, data):
         self.report_page._apply_translation(*data)
@@ -1807,14 +1830,19 @@ class App(tk.Tk):
 
     def _on_info(self, msg):
         if self._beside:                                     # Zwischenmeldungen des Laufs überschrieben sonst, was unten steht
-            self.activity.note("MIDAS", msg)
+            self.activity.note("KI" if self._beside.case else "MIDAS", msg)
             return
         self.var_info.set(msg)
+
+    def _failed(self) -> str:
+        """Der Lauf ist zu Ende. In welches Protokoll gehört der Fehler?"""
+        midas = self.side_end() and not self._ai_of
+        return "_ohne_fall" if midas else self._ai_of or getattr(self, "_case_id", "")
 
     def _on_error(self, msg):
         self.activity.note("FEHLER", msg)
         self._stopped(msg)
-        self.journal.error("_ohne_fall" if self.side_end() else self._ai_of or getattr(self, "_case_id", ""), msg)
+        self.journal.error(self._failed(), msg)
         self._ai_of, self._then = "", None
         self._set_busy(False, msg)
         if self.batch:
@@ -1826,7 +1854,7 @@ class App(tk.Tk):
         """Kontingent leer. Eine getippte Frage bleibt im Feld stehen."""
         self.activity.note("KI", msg)
         self._stopped(msg)
-        self.journal.error("_ohne_fall" if self.side_end() else self._ai_of or getattr(self, "_case_id", ""), msg)
+        self.journal.error(self._failed(), msg)
         self._ai_of = ""
         self._set_busy(False, " ".join(msg.splitlines()[:2]))
         if self.batch:
@@ -3170,7 +3198,8 @@ class App(tk.Tk):
             self.report_page.show_proof()
         self._stage_ctx, step_paths = self._bug_ctx_text, self._paths()
         self._paid = agreed | ({"claude"} if granted[0] else set())
-        self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job)
+        beside = (f"Claude analysiert noch den Fall „{title[:60]}“. Danach geht es wieder.", "Claude arbeitet. Du kannst andere Fälle öffnen und weiterarbeiten.", case) if engine == "claude" and not self.batch and self.mode != "anfaenger" else None
+        self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job, beside=beside)
         run[0] = self._run
         return True
 
@@ -3545,7 +3574,7 @@ class App(tk.Tk):
             return final
         self.follow_up(question, "Rückfrage des Testers", rules, after)
 
-    def follow_up(self, question: str, who: str, rules: str, after, earlier: str = "") -> bool:
+    def follow_up(self, question: str, who: str, rules: str, after, earlier: str = "", talk: bool = False) -> bool:
         """Weitere Frage zum offenen Fall. after(Antwort) gibt zurück, worin eine neue Analyse stecken könnte. earlier: was früher geschrieben wurde,
         für den Fall, dass es die Sitzung nicht mehr gibt. Ergebnis: Wurde gefragt?"""
         if not self.may_ask("claude"):
@@ -3590,10 +3619,12 @@ class App(tk.Tk):
                 if self.report_page.status in cases.UNSENT:
                     self._take_analysis(final)
                 else:                                        # erst, wenn der offene Fall wieder dasteht
-                    case = self.case_id()
-                    self.after(50, lambda: self._offer_analysis(case, final))
+                    case, title = self.case_id(), self._case_title()
+                    self.after(50, lambda: self._offer_analysis(case, final, title))
             self.save_case()
-        self.run_ai("claude", follow, self.txt_bug_ai, self.badge_bug, done, job=job, append=True)
+        title = self._case_title()[:60]
+        self.run_ai("claude", follow, self.txt_bug_ai, self.badge_bug, done, job=job, append=True, beside=(f"Claude prüft noch die Antwort zum Fall „{title}“. Danach geht es wieder." if talk else f"Claude beantwortet noch die Frage zum Fall „{title}“. Danach geht es wieder.",
+                    "Claude prüft. Du kannst andere Fälle öffnen und weiterarbeiten." if talk else "Claude arbeitet. Du kannst andere Fälle öffnen und weiterarbeiten.", self.case_id(), talk))
         return True
 
     def _take_analysis(self, final: str):
@@ -3607,8 +3638,8 @@ class App(tk.Tk):
             self._set_text(self.txt_bug_en, en)
         self._new_glance()
 
-    def _offer_analysis(self, case: str, final: str):
-        if not devtalk.replace_question(self):
+    def _offer_analysis(self, case: str, final: str, title: str = ""):
+        if not devtalk.replace_question(self, title):
             self.var_info.set("Die bisherige Analyse bleibt. Die neue steht unter „KI-Analyse“ im Verlauf.")
             return
         with caseflow.at(self, case) as place:
@@ -4343,8 +4374,8 @@ class App(tk.Tk):
                                   foreground=p["warn"] if has_claude else p["bad"])
 
     def run_ai(self, engine: str, prompt: str, target: tk.Text, badge: ttk.Label, done, job=None,
-               append: bool = False, apart: bool = False, reads: bool = False, beside: tuple[str, str] | None = None):
-        """beside: (Grund für gesperrte Knöpfe, Meldung) für MIDAS, daneben bleibt der Rest benutzbar. apart: Die Anfrage gehört zu keinem Fall, Claude bekommt keine Werkzeuge, außer mit reads: Dann darf es in Mod und Grundspiel lesen. Startet eine KI-Anfrage im Hintergrund. job(complete) kann mehrere Anfragen verketten
+               append: bool = False, apart: bool = False, reads: bool = False, beside: tuple | None = None):
+        """beside: was side_start bekommt (Grund für gesperrte Knöpfe, Meldung, Fall, Verlauf?), daneben bleibt der Rest benutzbar. apart: Die Anfrage gehört zu keinem Fall, Claude bekommt keine Werkzeuge, außer mit reads: Dann darf es in Mod und Grundspiel lesen. Startet eine KI-Anfrage im Hintergrund. job(complete) kann mehrere Anfragen verketten
         (z. B. Analyse -> Gegenprüfung -> Überarbeitung) und gibt den Endtext zurück."""
         if self._beside and self.hindered():                 # Sicherung: nie zwei Anfragen zugleich
             return

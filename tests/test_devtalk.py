@@ -243,7 +243,7 @@ class InTheTool(AppCase):
         self.assertIn("Alt", self.saved()["analysis"])
         self.assertIn("Confirmed", self.saved()["dialog"][0]["answer"])
         w.close()
-        with mock.patch.object(gui.devtalk, "replace_question", lambda app: True):
+        with mock.patch.object(gui.devtalk, "replace_question", lambda *a: True):
             w, _ = self.ask(CHANGED)
         self.assertIn("Etwas anderes", self.saved()["analysis"])
         self.assertIn("New report", self.saved()["report_en"])

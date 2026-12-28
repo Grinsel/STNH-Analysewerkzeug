@@ -148,6 +148,140 @@ class Flow(AppCase):
                 if how == "archiv":
                     self.assertEqual(json.loads((app.CASES / "_archiv" / f.name).read_text(encoding="utf-8"))["analysis"], CAUSE)
 
+    # ---------- neben der übrigen Arbeit ----------
+    TALK = "### Erklärung\nStimmt so.\n### Antwort (English)\nConfirmed."
+
+    def reported(self, text, question=""):
+        """Gemeldeter Fall, auf Wunsch mit einer Nachricht vom Entwickler, die Claude gerade prüft."""
+        cid, app = self.case(text), self.app
+        app._bug_ctx_text = "x"
+        app.report_page.set_status("gemeldet")
+        app.save_case()
+        if question:
+            w = app.dev_talk()
+            app._set_text(w.boxes["q"], question)
+            w.ask()
+            self.wait(self.asked.is_set)
+            self.assertTrue(app._busy and not app.locked)
+        return cid
+
+    def talk(self, cid):
+        return self.saved(cid)["dialog"]
+
+    def open(self, cid):
+        page = self.app.cases_page
+        page.fill()
+        page.tree.selection_set(cid)
+        page.open_case()
+        self.assertEqual(self.app.case_id(create=False), cid)
+
+    def test_the_next_answer_while_claude_checks(self):
+        app = self.app
+        b = self.reported("Fall B")
+        self.answer_with(self.TALK)
+        a = self.reported("Fall A", "Why is that?")
+        self.assertIn("weiterarbeiten", app._devtalk.lbl.cget("text"))
+        self.open(b)
+        w = app.dev_talk()
+        app._set_text(w.boxes["q"], "Which year?")
+        w.keep()
+        w.set_status("bestätigt")
+        app.txt_desc.insert("end-1c", ", ergänzt")
+        w.ask()                                                                 # immer nur eine Anfrage, mit Grund
+        self.assertIn("Fall A", w.lbl.cget("text"))
+        app._set_text(w.boxes["answer"], "Gerade getippt")
+        self.go.set()
+        self.wait(lambda: not app._busy)
+        self.assertEqual((app.case_id(), self.desc(), app.report_page.status, w.typed()["answer"]), (b, "Fall B, ergänzt", "bestätigt", "Gerade getippt"))
+        w.close()
+        app.save_case()
+        (x,), (y,) = self.talk(a), self.talk(b)
+        self.assertEqual((x["q"], x["explain"], x["answer"]), ("Why is that?", "Stimmt so.", "Confirmed."))
+        self.assertEqual((y["q"], y["explain"], y["answer"]), ("Which year?", "", "Gerade getippt"))
+        self.assertEqual([(self.saved(c)["desc"], self.saved(c)["status"]) for c in (a, b)], [("Fall A", "gemeldet"), ("Fall B, ergänzt", "bestätigt")])
+        self.assertIn("Fall A", app.var_info.get())
+        self.assertIsNone(app._beside)
+
+    def answer_with(self, text):
+        def answer(prompt, *rest):
+            self.asked.set()
+            self.go.wait(20)
+            return text
+        p = mock.patch.object(self.app, "_run_claude", answer)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_the_button_leads_back_and_a_new_window_keeps_the_answer(self):
+        app = self.app
+        b = self.reported("Fall B")
+        self.answer_with(self.TALK)
+        a = self.reported("Fall A", "Why?")
+        self.open(b)
+        app.dev_talk()                                                          # das Fenster zu Fall A ist damit zu
+        self.assertTrue(app.btn_side.winfo_manager())
+        app.btn_side.invoke()
+        w = app._devtalk
+        self.assertEqual((app.case_id(), w.case, app.btn_cancel.cget("text")), (a, a, "⏹ Abbrechen"))
+        self.go.set()
+        self.wait(lambda: not app._busy)
+        self.wait(lambda: w.items[0]["answer"])
+        w.close()                                                               # speichert, was es kennt
+        self.assertEqual(self.talk(a)[0]["answer"], "Confirmed.")
+        self.assertFalse(app.btn_side.winfo_manager())
+
+    def test_the_answer_is_not_lost_with_the_case(self):
+        app = self.app
+        for how, said in (("archiv", "Archiv"), ("weg", "Debug-Ordner")):
+            with self.subTest(how):
+                self.go.clear(), self.asked.clear()
+                b = self.reported("Fall B")
+                self.answer_with(self.TALK)
+                a = self.reported("Fall A", "Why?")
+                app._devtalk.close()
+                self.open(b)
+                f = app.CASES / f"{a}.json"
+                app.to_archive([f]) if how == "archiv" else f.unlink()
+                self.go.set()
+                self.wait(lambda: not app._busy)
+                self.assertEqual((app.case_id(), app._beside, f.exists()), (b, None, False))
+                self.assertIn(said, app.var_info.get())
+                if how == "archiv":
+                    self.assertEqual(json.loads((app.CASES / "_archiv" / f.name).read_text(encoding="utf-8"))["dialog"][0]["answer"], "Confirmed.")
+                else:
+                    self.assertTrue([p for p in app.journal.case_dir(a).glob("*antwort_ohne_fall.txt") if "Confirmed." in p.read_text(encoding="utf-8")])
+
+    def test_cancel_and_failure_free_the_tool(self):
+        app = self.app
+        self.answer_with(self.TALK)
+        self.reported("Fall A", "Why?")
+        app.cancel()
+        self.assertEqual((app._busy, app._beside, "MIDAS" in app.var_info.get()), (False, None, False))
+        self.go.set()
+        self.asked.clear()
+
+        def broken(*a):
+            self.asked.set()
+            raise RuntimeError("kaputt")
+        with mock.patch.object(app, "_run_claude", broken), mock.patch.object(gui.messagebox, "showerror") as shown:
+            w = app._devtalk
+            w.ask()
+            self.wait(lambda: not app._busy)
+        self.assertTrue(shown.called)
+        self.assertIsNone(app._beside)
+
+    def test_the_analysis_by_claude_too(self):
+        app = self.app
+        b = self.case("Fall B")
+        a = self.start("claude")
+        self.assertFalse(app.locked)
+        self.open(b)
+        app.txt_desc.insert("end-1c", " mehr")
+        app.analyse_bug("claude")
+        self.assertIn("Fall A", app.var_info.get())
+        self.go.set()
+        self.wait(lambda: not app._busy)
+        self.assertEqual((app.case_id(), self.desc(), app._last_bug_analysis, self.saved(a)["analysis"]), (b, "Fall B mehr", "", CAUSE))
+
     def test_search_goes_to_its_case(self):
         a, app = self.case("foo_bar_x ist falsch"), self.app
         app.start_bug_search()

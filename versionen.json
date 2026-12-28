@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.186.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Während Claude eine Antwort prüft, eine Rückfrage beantwortet oder einen Fall analysiert, lassen sich andere Fälle öffnen und bearbeiten. Das Ergebnis kommt in den richtigen Fall."
+  ],
+  "en": [
+   "While Claude checks an answer, answers a question or analyses a case, you can open and edit other cases. The result goes to the right case."
+  ],
+  "fi": [
+   "Kun Claude tarkistaa vastausta, vastaa kysymykseen tai analysoi tapausta, voit avata ja muokata muita tapauksia. Tulos menee oikeaan tapaukseen."
+  ]
+ },
+ {
   "version": "1.185.0",
   "datum": "28.12.2026",
   "de": [

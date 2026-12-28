@@ -7687,10 +7687,6 @@
   "en": "New analysis",
   "fi": "Uusi analyysi"
  },
- "Claude hat Ursache oder Lösung geändert. Der Fall ist schon gemeldet.\n\nBisherige Analyse und Bericht ersetzen? Die alte Fassung bleibt im Debug-Protokoll des Falls.": {
-  "en": "Claude changed the cause or the solution. The case has already been reported.\n\nReplace the previous analysis and report? The old version stays in the debug log of the case.",
-  "fi": "Claude muutti syytä tai ratkaisua. Tapaus on jo ilmoitettu.\n\nKorvataanko aiempi analyysi ja raportti? Vanha versio säilyy tapauksen virheenkorjauslokissa."
- },
  "Die bisherige Analyse bleibt. Die neue steht unter „KI-Analyse“ im Verlauf.": {
   "en": "The previous analysis stays. The new one is in the history under “AI analysis”.",
   "fi": "Aiempi analyysi säilyy. Uusi on historiassa kohdassa ”Tekoälyanalyysi”."
@@ -12722,5 +12718,49 @@
  "Das geht nicht: Nur wer im Berichte-Repo Rechte hat, darf dort einen Status ändern. „{}“ hat sie nicht. Spock kann sie geben.": {
   "en": "This is not possible: only people with rights in the report repo may change a status there. “{}” does not have them. Spock can grant them.",
   "fi": "Tämä ei onnistu: vain raporttivaraston oikeudet omaava voi muuttaa siellä tilaa. Käyttäjällä ”{}” niitä ei ole. Spock voi antaa ne."
+ },
+ "Fall: {}\n\nClaude hat Ursache oder Lösung geändert. Der Fall ist schon gemeldet.\n\nBisherige Analyse und Bericht ersetzen? Die alte Fassung bleibt im Debug-Protokoll des Falls.": {
+  "en": "Case: {}\n\nClaude has changed the cause or the solution. The case has already been reported.\n\nReplace the previous analysis and report? The old version stays in the debug log of the case.",
+  "fi": "Tapaus: {}\n\nClaude on muuttanut syytä tai ratkaisua. Tapaus on jo ilmoitettu.\n\nKorvataanko aiempi analyysi ja raportti? Vanha versio jää tapauksen vianetsintälokiin."
+ },
+ "Claude prüft … Du kannst andere Fälle öffnen und weiterarbeiten.": {
+  "en": "Claude is checking … You can open other cases and keep working.",
+  "fi": "Claude tarkistaa … Voit avata muita tapauksia ja jatkaa työtä."
+ },
+ "Claude prüft. Du kannst andere Fälle öffnen und weiterarbeiten.": {
+  "en": "Claude is checking. You can open other cases and keep working.",
+  "fi": "Claude tarkistaa. Voit avata muita tapauksia ja jatkaa työtä."
+ },
+ "Claude arbeitet. Du kannst andere Fälle öffnen und weiterarbeiten.": {
+  "en": "Claude is working. You can open other cases and keep working.",
+  "fi": "Claude työskentelee. Voit avata muita tapauksia ja jatkaa työtä."
+ },
+ "Claude prüft noch die Antwort zum Fall „{}“. Danach geht es wieder.": {
+  "en": "Claude is still checking the answer for the case “{}”. It works again after that.",
+  "fi": "Claude tarkistaa vielä vastausta tapaukseen ”{}”. Sen jälkeen onnistuu taas."
+ },
+ "Claude beantwortet noch die Frage zum Fall „{}“. Danach geht es wieder.": {
+  "en": "Claude is still answering the question about the case “{}”. It works again after that.",
+  "fi": "Claude vastaa vielä kysymykseen tapauksesta ”{}”. Sen jälkeen onnistuu taas."
+ },
+ "Claude analysiert noch den Fall „{}“. Danach geht es wieder.": {
+  "en": "Claude is still analysing the case “{}”. It works again after that.",
+  "fi": "Claude analysoi vielä tapausta ”{}”. Sen jälkeen onnistuu taas."
+ },
+ "☁ Claude arbeitet, zum Fall": {
+  "en": "☁ Claude is working, go to the case",
+  "fi": "☁ Claude työskentelee, tapaukseen"
+ },
+ "Der Fall dazu ist gelöscht oder liegt im Archiv.": {
+  "en": "The case for this was deleted or is in the archive.",
+  "fi": "Tähän kuuluva tapaus on poistettu tai arkistossa."
+ },
+ "Den Fall dazu gibt es nicht mehr. Die Antwort liegt im Debug-Ordner unter „{}“.": {
+  "en": "The case for this no longer exists. The answer is in the debug folder under “{}”.",
+  "fi": "Tähän kuuluvaa tapausta ei enää ole. Vastaus on vianetsintäkansiossa kohdassa ”{}”."
+ },
+ "Er liegt im Archiv.": {
+  "en": "It is in the archive.",
+  "fi": "Se on arkistossa."
  }
 }

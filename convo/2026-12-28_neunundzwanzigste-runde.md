@@ -145,3 +145,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - „Nur hier behalten“ statt „Meiner bleibt“, mit dem Satz „Im Repo hat sich nichts geändert.“ Der Haken „Schon entschiedene zeigen“ holt Zeilen zurück.
 - **Am Fall:** „🌐 Status auch ins Repo geben …“ erscheint, wenn dort laut dem letzten Abgleich ein anderer Status steht. Dafür musst du einmal neu abgleichen, der alte Merkzettel kannte den Status noch nicht.
 - Ein Nachtest, der seinen Status schon mitgeschickt hat, bietet ihn nicht noch einmal an.
+
+### G208: Weiterarbeiten, während Claude prüft (1.186.0)
+
+- „☁ Mit Claude prüfen“ läuft jetzt neben der übrigen Arbeit, mit demselben Mechanismus wie MIDAS. **„Mit Claude analysieren“ und die Rückfrage an Claude gehen genauso**, das war wenig Aufwand. Im Anfängermodus bleibt die Analyse wie bisher.
+- **Gefunden und behoben:** Wer das Fenster des ersten Falls schließt und neu öffnet, während Claude prüft, hätte die Antwort mit dem alten Stand überschrieben.
+- Eine zweite Anfrage nennt den Grund mit dem Titel des Falls. „☁ Claude arbeitet, zum Fall“ steht dort, wo sonst MIDAS steht, also oben links. „Abbrechen“ geht wie bisher.
+- Archivierter Fall: Die Antwort steht im Fall im Archiv. Gelöschter Fall: Sie liegt im Debug-Ordner, unten steht der Hinweis.
+- Hat Claude Ursache oder Lösung geändert, nennt die Rückfrage jetzt den Titel, weil inzwischen ein anderer Fall offen sein kann.
+- Nicht geprüft: ein Lauf mit dem echten Claude. Die Tests stellen es nach.

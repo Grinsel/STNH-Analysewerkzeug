@@ -746,14 +746,18 @@ class Window(tk.Toplevel):
             explain, answer, analysis = parts(final)
             now = clean(app._dialog)
             at = next((i for i, m in enumerate(now) if m["q"] == q), len(now))      # davor kann inzwischen eine gelöscht sein
+            win = open_window(app, self.case)                # inzwischen kann es ein neues zu diesem Fall sein, und es darf nicht mit altem Stand speichern
             if at < len(now):
-                typed = self.typed()["answer"] if self.winfo_exists() and self.at == at else now[at]["answer"]
+                typed = win.typed()["answer"] if win and win.at == at else now[at]["answer"]
                 now[at] = take_in(now[at], explain, answer, typed)
-                app._dialog = now
-            app.after_idle(lambda: self.winfo_exists() and self.reload())
+            else:                                            # die Nachricht ist inzwischen geändert oder gelöscht: Die Antwort geht trotzdem nicht verloren
+                now.append(clean([{"q": q, "art": x["art"], "who": x["who"], "date": x["date"], "explain": explain, "answer": answer}])[0])
+            app._dialog = now
+            if win:
+                win.after_idle(lambda: win.winfo_exists() and win.reload())
             return analysis
-        if app.follow_up(q, WHO, RULES + kind, after, before(self.items, self.at)):
-            self.lbl.configure(text="Claude prüft …")
+        if app.follow_up(q, WHO, RULES + kind, after, before(self.items, self.at), talk=True):
+            self.lbl.configure(text="Claude prüft … Du kannst andere Fälle öffnen und weiterarbeiten.")
 
     # ---------- Nebenbefund ----------
     def side_finding(self):
@@ -780,6 +784,12 @@ class Window(tk.Toplevel):
     def close(self):
         self.keep()
         self.destroy()
+
+
+def open_window(app, case: str) -> Window | None:
+    """Das offene Fenster zu diesem Fall."""
+    w = app._devtalk
+    return w if w and w.winfo_exists() and w.case == case else None
 
 
 def side_case(app, text: str, case: str, parent) -> tuple["Path | None", str]:
@@ -824,6 +834,6 @@ def side_draft(text: str, title: str, case: str, link: str, version: str, editio
             "bugreport": {"edition": edition, "vars": {"title": name, "mod_version": version, **({"recent_event": events[0]} if events else {})}, "txt": {}}}
 
 
-def replace_question(app) -> bool:
-    """Bei einem gemeldeten Fall nie ungefragt."""
-    return messagebox.askyesno("Neue Analyse", "Claude hat Ursache oder Lösung geändert. Der Fall ist schon gemeldet.\n\nBisherige Analyse und Bericht ersetzen? Die alte Fassung bleibt im Debug-Protokoll des Falls.", default="no", parent=app)
+def replace_question(app, title: str = "") -> bool:
+    """Bei einem gemeldeten Fall nie ungefragt. Mit Titel, denn inzwischen kann ein anderer offen sein."""
+    return messagebox.askyesno("Neue Analyse", f"Fall: {title[:120]}\n\nClaude hat Ursache oder Lösung geändert. Der Fall ist schon gemeldet.\n\nBisherige Analyse und Bericht ersetzen? Die alte Fassung bleibt im Debug-Protokoll des Falls.", default="no", parent=app)
