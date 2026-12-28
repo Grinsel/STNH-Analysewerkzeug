@@ -34,6 +34,18 @@ class Rules(unittest.TestCase):
         self.assertFalse(set(names) & {"Ollama", "Claude Code", "Gemini", "Bildmodell"})
 
 
+class Names(unittest.TestCase):
+    def test_nobody_overwrites_the_inside_of_tk(self):
+        """Eine eigene Methode namens _setup oder _root ersetzt die von tkinter, und das Fenster geht nicht mehr auf."""
+        bad = []
+        for f in Path(gui.__file__).parent.glob("*.py"):
+            for name, c in vars(sys.modules.get(f.stem)).items() if f.stem in sys.modules else ():
+                if isinstance(c, type) and issubclass(c, tk.Misc) and c.__module__ == f.stem:
+                    inside = {k for x in c.__mro__ if x.__module__.startswith("tkinter") for k in vars(x) if k.startswith("_") and not k.startswith("__")}
+                    bad += [f"{f.stem}.{name}.{k}" for k in vars(c) if k in inside]
+        self.assertEqual(bad, ["scriptedit.Window._do"])     # die braucht tkinter an einem Fenster nicht
+
+
 class Levels(AppCase):
     def seen(self, w: tk.Widget) -> bool:
         """Zu sehen, wenn das Fenster offen wäre: weder ausgeblendet noch auf einem verborgenen Reiter."""
