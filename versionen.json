@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.176.0",
+  "datum": "28.12.2026",
+  "de": [
+   "MIDAS findet Anführereigenschaften, bei denen Kollektive (Undine, Borg, Schwärme, Maschinen) auf dem Heimatplaneten leer ausgehen. Immer nur als Verdacht, unter „Passt nicht zum Reich“."
+  ],
+  "en": [
+   "MIDAS finds leader traits that give gestalt empires (Undine, Borg, hives, machines) nothing on the home planet. Always only as a suspicion, under “Does not fit the empire”."
+  ],
+  "fi": [
+   "MIDAS löytää johtajien ominaisuudet, joista kollektiivit (Undine, Borg, parvet, koneet) eivät saa mitään kotiplaneetalla. Aina vain epäilynä, kohdassa ”Ei sovi valtakunnalle”."
+  ]
+ },
+ {
   "version": "1.175.0",
   "datum": "28.12.2026",
   "de": [

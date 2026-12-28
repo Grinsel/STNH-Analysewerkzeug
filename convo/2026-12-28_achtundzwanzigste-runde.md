@@ -289,3 +289,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **„behoben“ öffnet sich nur, wenn der neue Nachtest selbst ein „weiterhin vorhanden“ enthält.** Trägst du in einem abgeschlossenen Fall nur ein „behoben“ nach und eine andere Karte war vorher kaputt, bleibt er zu. Sonst öffnete ein guter Nachtest einen Fall, den das Team schon geschlossen hat.
 - **Eine Abweichung:** Im Verlauf mit dem Entwickler steht „teilweise behoben“ vor „in Entwicklung behoben“. Schreibt das Team dort „ist eingebaut“ oder „bitte testen“, schlägt das Werkzeug deshalb den passenden Status vor und bleibt nicht auf „teilweise“ stehen.
 - Alte Fälle bleiben, wie sie sind. Bitte **am selben Tag** wie das Repo umstellen, so wie du es beschrieben hast.
+
+### G198, erster Teil: R11 (1.176.0)
+
+- Neues Modul `realmfit.py`, Art „Passt nicht zum Reich“, immer nur ein Verdacht.
+- **Genau deine sechs:** `homesteader`, `entrepreneur` und `scrapper`, je I und II. Kein Fund bei `capitalist`, `private_mines`, `venerated` und `trait_imperial_heir`. Das Grundspiel ergibt keinen Fund. Gemessen an 287b59, das ist der Stand auf Grinsels PC, nicht an f97c0bb9.
+- An jedem Fund steht, wer leer ausgeht und ob das Grundspiel dort einen Zweig hat. Hat es bei allen sechs.
+- Der Fallstrick mit dem Ernennen steht am Fund, in der Anfrage an die KI und in der Anleitung.
+- **Aufgefallen, nicht angepasst:** `trait_is_hive_check` und `trait_is_machine_check` zusammen treffen in der Mod nicht alle Kollektive. Sie fragen nach `auth_hive_mind` und `auth_machine_intelligence`, die Undine haben aber `auth_psionic_consensus` und die Borg `auth_cybernetic_consciousness`. Heute gibt es in der Mod keine Eigenschaft, die beide Zweige einzeln hat, deshalb ändert das kein Ergebnis. Die Regel lässt beide zusammen gelten, wie du es wolltest. Soll sie Undine und Borg dann als leer ausgehend melden?
+- Aus demselben Grund gehen bei `scrapper` auch die Borg leer aus, nicht nur Undine und Schwärme.

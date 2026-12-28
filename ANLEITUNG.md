@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.175.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.176.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -412,6 +412,7 @@ Sicherungen aus `logs\backup`.
   - Jedes Häppchen wird sofort gespeichert. **⏹ Nach diesem Häppchen anhalten** oder das Fenster schließen, später noch einmal klicken: Es geht beim Rest weiter, auch nach einem Neustart.
     Nach einer neuen Mod-Version wird nur geprüft, was sich geändert hat.
   - **Ist es logisch?** Bei den Anführereigenschaften sieht MIDAS auch nach, wer eine bekommt: **Passt nicht zur Klasse** heißt, ein Skript legt zum Beispiel einen Forscher mit einer Eigenschaft an, die nur Beamte haben dürfen. **Gibt es nicht** heißt, eine Eigenschaft wird vergeben, ist aber nirgends definiert. Eine Zeile je Eigenschaft und Klasse, mit allen Stellen. Als Verdacht kommen dazu: eine höhere Stufe, die für weniger Klassen gilt, eine Bedingung, die eine erlaubte Klasse immer ausschließt, eine Wirkung, die einer erlaubten Klasse nichts nützt, ein Symbol für die falsche Klasse und ein Skript, das eine Eigenschaft nach einem Klassenwechsel vergibt. Was im Grundspiel genauso ist, fehlt.
+  - **Passt nicht zum Reich:** Manche Eigenschaften geben dem Heimatplaneten des Anführers Arbeitsplätze, Kollektive (Undine, Borg, Schwärme, Maschinen) gehen bei einigen leer aus. Immer nur ein Verdacht. Vorsicht beim Nachprüfen im Spiel: Der Effekt gilt, sobald der Anführer im Reich ist, auch ohne Posten. Ein Vergleich vor und nach dem Ernennen zeigt deshalb nichts.
   - **Rat im Spielstand …** (rechts oben, nur bei den Anführereigenschaften) zählt in einem Spielstand je Reich, wie viele Ratsmitglieder ab Stufe 4 keine Unterklasse haben. Zur Auswahl stehen nur Spielstände, die mit der installierten Fassung gespeichert sind. Gelesen wird erst nach dem Klick auf **▶ Zählen**. Die Zahl stimmt, ob es ein Fehler ist, entscheidet das Team.
   - **sicher** steht so in den Dateien, kann aber Absicht sein. **Verdacht** kommt meist von der lokalen KI und ist oft falsch, je kleiner das Modell, desto öfter. Behauptungen ohne wörtliches Zitat fallen von selbst weg.
   - **☁ Von Claude gegenprüfen**: Zeilen mit „Verdacht“ markieren und klicken. Vorher steht da, wie viele Anfragen das werden (bis zu fünf Zeilen je Anfrage). Claude sieht selbst in den Dateien nach, das Urteil steht

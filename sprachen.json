@@ -12302,5 +12302,9 @@
  "ohne Karte": {
   "en": "no map",
   "fi": "ei karttaa"
+ },
+ "Passt nicht zum Reich": {
+  "en": "Does not fit the empire",
+  "fi": "Ei sovi valtakunnalle"
  }
 }
