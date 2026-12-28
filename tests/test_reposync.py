@@ -86,6 +86,20 @@ class Rules(unittest.TestCase):
         self.assertEqual([r["number"] for r, _ in rs.compare(rows, []).new], [6, 5])
         self.assertEqual((rs.since(rows[1]), rs.day(5), rs.day("2026-12-26T19:43:18Z"), rs.day("x-y-z")), ("", "", "26.12.2026", ""))
 
+    def test_answers_of_the_team(self):
+        note = lambda text, by="Dev", team=True, date="2026-12-27": {"by": by, "team": team, "date": date, "text": text}
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "a.json"
+            f.write_text(json.dumps({"dialog": [{"q": "Schon da,\n von Hand"}]}), encoding="utf-8")
+            c = cs.Case(id="a", title="A", status="gemeldet", link=f"{LINK}2", file=f)
+            notes = [note("Which year?", date="2026-12-26"), note("Which year?", date="2026-12-26"), note("Von einem anderen Tester", team=False), note("Eigener", "ICH"), note("x", "github-actions[bot]"), note("Status: Fixed in Dev\nKind: Bug"),
+                     note("Schon da, von Hand"), note("Status: Rejected\nNot a bug"), {"by": 5, "team": True}, "x"]
+            rows = [row(2, notes=notes), row(3, notes=[note("Kein Fall dazu")]), row(2, kind="test plan", notes=[note("1 ok")]), row(2, notes="kaputt")]
+            got = rs.answers(rows, [c], set(), "ich")
+            self.assertEqual([(a.text, a.who, a.day, a.art) for a in got], [("Status: Rejected\nNot a bug", "Dev", "27.12.2026", "idea"), ("Which year?", "Dev", "26.12.2026", "question")])
+            self.assertEqual(len(rs.answers(rows, [c], {got[0].id}, "ich")), 1)
+            self.assertEqual(len(rs.answers(rows, [c], set())), 3)              # ohne bekannten Namen ist der eigene dabei
+
     def test_age_of_the_page(self):
         def read(url, most, handler=None, heads=None):
             heads["Last-Modified"] = "Sat, 26 Dec 2026 19:48:52 GMT"
@@ -259,6 +273,30 @@ class InTheTool(AppCase):
             a.comment.assert_not_called()
             p.close()
             w.destroy()
+
+    def test_answers_go_into_the_history_once(self):
+        app = self.app
+        f, g = self.make(2, "gemeldet", f"{LINK}2"), self.make(3, "gemeldet", f"{LINK}3")
+        app.refresh_cases()
+        app._load_case(f)
+        rows = [row(n, notes=[{"by": "Dev", "team": True, "date": "2026-12-26", "text": f"Fixed {n}"}, {"by": "Tester", "team": True, "date": "2026-12-27", "text": "Mein eigener"}]) for n in (2, 3)]
+        w = rs.Window(app, lambda: (rows, ""), mock.Mock(login="Tester"))
+        self.wait(lambda: not w.busy)
+        self.assertEqual((len(w.talk.get_children()), w.nb.index("current")), (2, 3))
+        self.assertNotIn("dialog", json.loads(f.read_text(encoding="utf-8")))   # von selbst passiert nichts
+        w.talk.selection_set(w.talk.get_children())
+        app.update()
+        self.assertIn("Fixed 2", w.box.get("1.0", "end"))
+        w.hear()
+        for x, n in ((f, 2), (g, 3)):
+            d = json.loads(x.read_text(encoding="utf-8"))
+            self.assertEqual(([(m["q"], m["who"], m["date"], m["art"]) for m in d["dialog"]], d["status"]), ([(f"Fixed {n}", "Dev", "26.12.2026", "built")], "gemeldet"))
+        self.assertEqual((w.talk.get_children(), app.case_id()), ((), f.stem))
+        w.destroy()
+        app.repo = rs.Store(app.repo.file)                                      # nach einem Neustart, ohne Anmeldung
+        w = self.window(rows)
+        self.assertEqual(w.talk.get_children(), ())
+        w.destroy()
 
     def test_in_the_bug_report(self):
         app, r = self.app, self.app.report_page

@@ -15,8 +15,10 @@ import costmods  # noqa: E402
 import devtalk  # noqa: E402
 import english  # noqa: E402
 import jobnames  # noqa: E402
+import nature  # noqa: E402
 import newgame  # noqa: E402
 import proposals  # noqa: E402
+import reposync  # noqa: E402
 import scriptfile  # noqa: E402
 import sweep  # noqa: E402
 import testmod  # noqa: E402
@@ -102,6 +104,7 @@ class NeverStuck(unittest.TestCase):
                           "Tabelle": lambda: weapons.table("key;a\n" + ";" * n), "Nachricht": lambda: devtalk.missing("a.b" * n, ["a.b"]), "Anführungszeichen": lambda: english.mask("„" * n + "»" * n + "`" * n, []),
                           "Testliste": lambda: testplan.parse(" " * n + "[\n" + "- " * n), "Skript": lambda: classfit.given({"events/a.txt": ["a = { " * n + "add_trait = x"]}),
                           "Antwort auf eine Karte": lambda: cards.read(cards.Card("r", "k", "c", "q", [cards.Spot("a:1", "x" * n)]), 'P1 | ja | "' + "x…" * n + '" | ' + "|" * n, sweep.quoted), "Kosten": lambda: costmods.USED.findall("a_cost_" * n + " = " + "b" * n),
+                          "Kommentare": lambda: (reposync.ORDER.sub("", "*" * n + "\n" * n + "status" * n), devtalk.guess("this is " * n + "a" * n)), "Vorschlag": lambda: nature.sounds("nicht " * n + "zu" + " " * n),
                           "Namen": lambda: (jobnames.SHOWN.findall("[" + "a" * n + ".Get" * n), jobnames.TAGS.sub("", "[" * n + "$" * n)), "Flotten": lambda: timeline._fleets("\nfleet=\n{" + "\n\t1=\n\t{\n\t\tships= {1 " * n + "\n}")}.items():
             t0 = time.perf_counter()
             run()

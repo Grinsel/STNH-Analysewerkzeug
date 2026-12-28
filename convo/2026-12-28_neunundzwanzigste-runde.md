@@ -168,3 +168,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Er kommt nur, solange du nicht gewählt hast, danach in diesem Fall nie wieder. Bei falschen Texten und Abstürzen kommt er nicht, die sind immer ein Fehler.
 - **„💡 Als Vorschlag“ bei einem Entwurf** lässt den Status „Entwurf“: „so gewollt“ hieße, der Fall sei schon gemeldet. Nach dem Vorschlag fragt das Werkzeug wie bisher, ob der Entwurf ins Archiv soll. Ein gemeldeter Fall wird „so gewollt“ wie bei G207.
 - MIDAS: Der Satz „Nur nicht eingebaut ist kein Fehler …“ steht jetzt in allen drei Anfragen, an die lokale KI, in den Karten und in der Gegenprüfung durch Claude.
+
+### G213: Kommentare des Teams holen (1.189.0)
+
+- Vierter Reiter **„Antworten“** in „🔄 Abgleichen“. Die Kommentare stehen schon in der öffentlichen Liste, die das Werkzeug ohnehin lädt (`notes` in `index.json`). **Es braucht keine Anmeldung und keine weitere Anfrage.** Neue erscheinen darum erst, wenn die Seite neu gebaut ist, nach ein paar Minuten.
+- Draußen bleiben: der Bot, eigene, Kommentare von Leuten ohne Rechte und reine Zeilen für das Repo wie „Status: Fixed in Dev“ oder „Kind: Suggestion“. Was du schon von Hand hineinkopiert hast, kommt nicht noch einmal.
+- **Eigene** erkennt das Werkzeug an deinem Namen bei GitHub von der letzten Anmeldung. Warst du nie angemeldet, steht das dabei.
+- Der Status ändert sich nie von selbst. An Claude geht ein Kommentar erst mit „☁ Mit Claude prüfen“, dort wie bisher ausdrücklich als fremder Text und ohne Namen.
+- Heute gibt es im Repo elf Kommentare, alle von dir. Mit fremden konnte ich es nur nachstellen.

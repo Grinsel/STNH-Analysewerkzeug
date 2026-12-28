@@ -111,7 +111,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.188.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.189.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -3747,9 +3747,9 @@ class App(tk.Tk):
         r = getattr(self, "report_page", None)
         return r is not None and (bool(r.link) or r.status not in cases.UNSENT)
 
-    def talk_from(self, case: str, who: str, text: str) -> bool:
-        """Eine Nachricht, die anderswo gelandet ist, in den Verlauf mit Entwicklern."""
-        x = {"q": text.strip(), "who": " ".join(who.split())[:40], "date": devtalk.today(), "art": devtalk.guess(text), "explain": "", "answer": "", "done": False}
+    def talk_from(self, case: str, who: str, text: str, day: str = "", show: bool = True) -> bool:
+        """Eine Nachricht, die anderswo gelandet ist, in den Verlauf mit Entwicklern. show: beim offenen Fall gleich zeigen."""
+        x = {"q": text.strip(), "who": " ".join(who.split())[:40], "date": day or devtalk.today(), "art": devtalk.guess(text), "explain": "", "answer": "", "done": False}
         if self._devtalk and self._devtalk.winfo_exists() and self._devtalk.case == case:
             self._devtalk.keep()
         with caseflow.at(self, case) as place:
@@ -3760,7 +3760,8 @@ class App(tk.Tk):
         if not place.other:
             self.save_case()
             self.refresh_cases()
-            self.dev_talk().show_last()
+        if show and not place.other or devtalk.open_window(self, case):
+            (devtalk.open_window(self, case) or self.dev_talk()).show_last()
         self.cases_page.fill()
         self.var_info.set("Die Nachricht steht jetzt im Verlauf mit Entwicklern.")
         return True

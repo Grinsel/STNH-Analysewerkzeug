@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.189.0",
+  "datum": "28.12.2026",
+  "de": [
+   "„🔄 Abgleichen“ holt auch die Kommentare des Teams aus dem Berichte-Repo. Ein Klick legt sie in den Verlauf mit dem Entwickler."
+  ],
+  "en": [
+   "“🔄 Compare” also fetches the team's comments from the report repo. One click puts them into the history with the developer."
+  ],
+  "fi": [
+   "”🔄 Vertaa” hakee myös tiimin kommentit raporttivarastosta. Yksi napsautus lisää ne historiaan kehittäjän kanssa."
+  ]
+ },
+ {
   "version": "1.188.0",
   "datum": "28.12.2026",
   "de": [

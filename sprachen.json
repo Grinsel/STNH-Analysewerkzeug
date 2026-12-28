@@ -12814,5 +12814,45 @@
  "Als Frage": {
   "en": "As a question",
   "fi": "Kysymyksenä"
+ },
+ "Antworten": {
+  "en": "Answers",
+  "fi": "Vastaukset"
+ },
+ "💬 In den Verlauf legen": {
+  "en": "💬 Put into the history",
+  "fi": "💬 Lisää historiaan"
+ },
+ "In den Verlauf mit dem Entwickler am Fall. Der Status ändert sich dadurch nicht": {
+  "en": "Into the history with the developer at the case. The status does not change",
+  "fi": "Tapauksen historiaan kehittäjän kanssa. Tila ei muutu"
+ },
+ "Nicht nötig": {
+  "en": "Not needed",
+  "fi": "Ei tarpeen"
+ },
+ "Der Kommentar kommt hier nicht wieder. Im Repo bleibt er stehen": {
+  "en": "The comment does not come back here. It stays in the repo",
+  "fi": "Kommentti ei palaa tänne. Varastossa se säilyy"
+ },
+ "Das ist": {
+  "en": "This is",
+  "fi": "Tämä on"
+ },
+ "Kommentare von Leuten mit Rechten im Berichte-Repo, zu deinen Fällen.": {
+  "en": "Comments on your cases by people with rights in the report repo.",
+  "fi": "Raporttivaraston oikeudet omaavien kommentit tapauksiisi."
+ },
+ "Du warst noch nie bei GitHub angemeldet, darum können auch eigene dabei sein.": {
+  "en": "You have never signed in to GitHub, so your own may be among them.",
+  "fi": "Et ole koskaan kirjautunut GitHubiin, joten omiasikin voi olla mukana."
+ },
+ "1 Nachricht steht jetzt im Verlauf.": {
+  "en": "1 message is now in the history.",
+  "fi": "1 viesti on nyt historiassa."
+ },
+ "{} Nachrichten stehen jetzt im Verlauf.": {
+  "en": "{} messages are now in the history.",
+  "fi": "{} viestiä on nyt historiassa."
  }
 }
