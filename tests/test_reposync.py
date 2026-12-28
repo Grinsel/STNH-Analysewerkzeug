@@ -278,6 +278,9 @@ class InTheTool(AppCase):
             w, p = self.three(a)
             self.assertIn(want, p.lbl.cget("text"))
             self.assertEqual((str(p.btn.cget("state")), str(p.btn_sign.cget("state"))), ("disabled", "normal"))
+            w.look()
+            self.assertEqual(bool(w.btn_push.winfo_manager()), not a.login)     # fest steht: keine Rechte. Dann ist der Knopf weg
+            self.app.repo.rights.clear()
             a.comment.assert_not_called()
             p.close()
             w.destroy()
@@ -350,8 +353,13 @@ class InTheTool(AppCase):
         app._load_case(f)
         r.show_repo()
         self.assertFalse(r.btn_status.winfo_manager())
-        r.set_status("angenommen")
-        self.assertTrue(r.btn_status.winfo_manager())
+        for may in (False, True):                                               # ohne Rechte dort gibt es den Knopf nicht
+            app.repo.rights.clear()
+            r.ask_rights_again()
+            with mock.patch.object(signin, "Account", lambda *x, may=may: self.account(may)):
+                r.set_status("angenommen")
+                self.wait(lambda: bool(app.repo.rights))
+            self.assertEqual(bool(r.btn_status.winfo_manager()), may)
         self.assertIn("gemeldet", r.lbl_repo.cget("text"))
         a = self.account()
         with mock.patch.object(statuspush.signin, "Account", lambda: a):

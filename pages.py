@@ -44,6 +44,7 @@ import report as rp
 import retested
 import scriptedit
 import stepkeys
+import signin
 import statuspush
 import steps
 import tags
@@ -325,14 +326,15 @@ class ReportPage(stepkeys.StepKeys):
         self.var_link = tk.StringVar()
         ent = ttk.Entry(cs_row, textvariable=self.var_link)
         ent.pack(side="left", fill="x", expand=True, padx=4)
-        for ev in ("<Return>", "<FocusOut>"):
-            ent.bind(ev, lambda e: self.link_entered())
+        ent.bind("<Return>", lambda e: tellrepo.after_forum(app))
+        ent.bind("<FocusOut>", lambda e: self.link_entered())
         tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen").pack(side="left")
         about = ttk.Frame(right)                             # eigener Rahmen: Die Reihen darin dürfen kommen und gehen
         about.pack(fill="x", pady=(0, 4))
         fresh = ttk.Frame(about)
         fresh.pack(fill="x")
         tip(ttk.Checkbutton(fresh, text="Braucht ein neues Spiel", variable=app.var_new_game), "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte").pack(side="left")
+        tip(ttk.Checkbutton(fresh, text="Auch ins Berichte-Repo", variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get())), "Nach dem Eintragen des Links mit Enter öffnet sich die Vorschau. Gemeldet wird erst dort").pack(side="right")
         self.lbl_new_game = app._wrapped(ttk.Label(fresh, style="Muted.TLabel"))
         self.lbl_new_game.pack(side="left", fill="x", expand=True, padx=8)
         for v in (app.var_new_game, self.vars["save_start_version"]):
@@ -350,6 +352,7 @@ class ReportPage(stepkeys.StepKeys):
         flow.Wrap(ways, app.scale)
         self._row_fresh = fresh
         self._repo_shown: tuple = ()
+        self._may: bool | None = None                        # darf der Tester im Repo etwas ändern? None = noch nicht nachgesehen
         self.row_repo = ttk.Frame(about)                     # kommt, sobald ein Beitrag in Discord eingetragen ist
         self.row_repo.loose = True
         self.lbl_repo = app._wrapped(ttk.Label(self.row_repo))
@@ -1225,12 +1228,24 @@ class ReportPage(stepkeys.StepKeys):
         if there := statuspush.pending(app, app.case_id(create=False), self.status, followup.issue(app, self._saved_link, app._report)):
             statuspush.show(app, there)
 
+    def _allowed(self, may: bool):
+        self._may = may
+        self.show_repo()
+
+    def ask_rights_again(self):
+        """Eben hat sich jemand angemeldet."""
+        self._may = None
+
     def show_repo(self):
         """Neben dem Beitrag in Discord: Steht der Fall auch im Berichte-Repo? Von selbst geht kein Fenster auf."""
         app = self.app
         on = cs.DISCORD_LINK.fullmatch(self._saved_link) is not None and self.status not in cs.UNSENT
         no = followup.issue(app, self._saved_link, app._report) if on else 0
         there = statuspush.pending(app, app.case_id(create=False), self.status, no)
+        if there and self._may is None:                      # still nachsehen, ohne Rechte dort gibt es den Knopf nicht
+            self._may = False
+            statuspush.rights(app, signin.Account(), self._allowed)
+        there = there if self._may else None
         if (now := (on, no, there and there.theirs)) == self._repo_shown:
             return
         self._repo_shown = now

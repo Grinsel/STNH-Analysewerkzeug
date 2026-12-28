@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.196.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.197.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -63,7 +63,9 @@ Vier Schritte, kein Ollama, kein Claude:
    Screenshot. Texte aus dem Spiel in Anführungszeichen dürfen in deiner Sprache bleiben.
 2. **Das wurde gefunden:** Das Werkzeug sucht Event, neuesten Spielstand, Versionen und Logs. Passen mehrere Events, eines anklicken.
 3. **Bericht prüfen:** Die Ampel zeigt, was fehlt. Mit **◀ Zurück** ändern.
-4. **Nach Discord:** Knopf drücken, in Discord Strg + V, wieder Knopf drücken. Zum Schluss den Link zum Beitrag eintragen.
+4. **Nach Discord:** Knopf drücken, in Discord Strg + V, wieder Knopf drücken. Zum Schluss den Link zum Beitrag eintragen und **✓ Fertig**.
+   **Auch ins öffentliche Berichte-Repo melden** ist angehakt: Mit „✓ Fertig“ geht dann eine Vorschau auf, und erst **🌐 Öffentlich melden** darin schickt den Bericht ab. Dafür genügt ein kostenloses Konto bei GitHub, niemand muss dich freischalten. Ohne Konto: **Ohne Berichte-Repo fertig**, dann fragt das Werkzeug nicht wieder.
+   Bilder und Spielstände hängst du danach selbst im Browser an, der Ordner dafür liegt bereit. Klappt das Absenden nicht, führt **↗ Formular im Browser** zum selben Ziel.
 
 **Mehr Funktionen …** wechselt in die Stufe Fortgeschritten.
 

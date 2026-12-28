@@ -62,6 +62,7 @@ PLACES = {
     "cleansave._nobody": (GONE, "dieselbe Funktion, nur zum Nachsehen"),
     "pages.ReportPage._not_clean": (START, "feste Seite files.html, nach einer Rückfrage"),
     "attach.gather.fits": (GONE, "eigene Kopie im neuen Ordner, die für GitHub zu groß ist"),
+    "tellrepo.Window.form": (START, "feste Adresse: das Formular im Berichte-Repo, dahinter nur der Titel, auf Klick"),
     "tellrepo.Window.send.job": (GONE, "eigene Kopien der Bilder im neuen Ordner, wenn sie schon angehängt sind"),
     "followup.Out._gather.done": (START, "der eigene Bericht im Berichte-Repo, feste Adresse mit einer Zahl, nach dem eigenen Kommentar mit Anhängen"),
     "gui.App.open_debug": (START, "öffnet den eigenen Debug-Ordner"),

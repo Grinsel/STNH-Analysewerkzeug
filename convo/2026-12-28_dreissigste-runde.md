@@ -212,3 +212,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Der Knopf unten und sein Fenster heißen „Protokoll“. Auf Englisch und Finnisch stand dort schon „Log“ und „Loki“, das bleibt.
 - „Rechner“ lässt sich zuklappen, das Werkzeug merkt es sich für alle Fälle. Daneben steht zum Beispiel „Windows 11 · Steam · Mehrspieler“, mit Grafikkarte und Arbeitsspeicher, wenn sie in den Bericht gehen.
 - Als Pflicht zählen dort **Betriebssystem, „Gespielt im“ und die Grafikkarte, wenn „In den Bericht“ angehakt ist**. Fehlt eines, ist der Block offen und sagt warum. Solange du in einem der Felder tippst, klappt er nicht zu.
+
+### G224: Auch Anfänger melden ins Berichte-Repo (1.197.0)
+
+- Schritt 4 hat den vorgewählten Haken „Auch ins öffentliche Berichte-Repo melden“ und einen Knopf **„✓ Fertig“**, den es bisher nicht gab. Er sichert den Link und öffnet die vorhandene Vorschau. Gemeldet wird erst dort.
+- „Ohne Berichte-Repo fertig“ nimmt den Haken heraus, und das Werkzeug fragt nicht wieder. Der Haken lässt sich jederzeit neu setzen.
+- **Ohne Rechte:** Das Werkzeug schickt nur Titel und Text, keine Labels und keinen Status. Knöpfe, die Rechte brauchen, sind ohne sie weg, auch „🌐 Status auch ins Repo geben …“ am Fall. Nur in „Abgleichen“ bleibt „🌐 Meinen ins Repo geben …“, solange du nicht angemeldet bist, denn dort führt er zur Anmeldung (G210).
+- Klappt das Absenden nicht, öffnet „↗ Formular im Browser“ das Formular mit dem Titel, der Text liegt in der Zwischenablage. Leere Berichte ohne Formular sind im Repo abgeschaltet, darum geht es nicht mit einem fertigen Text. Ist unklar, ob er ankam, gibt es den Knopf nicht, sonst stünde er vielleicht zweimal da.
+- **Fortgeschritten und Experte:** derselbe Haken neben „Braucht ein neues Spiel“. Enter im Feld für den Link öffnet die Vorschau, der bisherige Knopf bleibt daneben.
+- Nicht geprüft: ein echtes fremdes Konto. Steht in der Testliste.

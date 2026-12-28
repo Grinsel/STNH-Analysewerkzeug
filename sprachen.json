@@ -12926,5 +12926,57 @@
  "▾ Zuklappen": {
   "en": "▾ Fold",
   "fi": "▾ Sulje"
+ },
+ "Auch ins öffentliche Berichte-Repo melden": {
+  "en": "Also report to the public report repo",
+  "fi": "Ilmoita myös julkiseen raporttivarastoon"
+ },
+ "Dort sehen Entwickler und andere Tester alle Berichte auf einen Blick. Er steht öffentlich im Internet unter deinem GitHub-Namen. Vorher siehst du genau, was hinausgeht.": {
+  "en": "There, developers and other testers see all reports at a glance. Yours is public on the internet under your GitHub name. You see exactly what goes out beforehand.",
+  "fi": "Siellä kehittäjät ja muut testaajat näkevät kaikki raportit kerralla. Raporttisi on julkinen internetissä GitHub-nimelläsi. Näet etukäteen tarkalleen, mitä lähtee."
+ },
+ "Das Berichte-Repo liegt auf GitHub. Du brauchst dafür nur ein kostenloses Konto, niemand muss dich freischalten. Angemeldet wird im Browser, dein Passwort sieht das Werkzeug nie.": {
+  "en": "The report repo is on GitHub. All you need is a free account, nobody has to approve you. You sign in in the browser, the tool never sees your password.",
+  "fi": "Raporttivarasto on GitHubissa. Tarvitset vain ilmaisen tilin, kenenkään ei tarvitse hyväksyä sinua. Kirjaudut selaimessa, työkalu ei koskaan näe salasanaasi."
+ },
+ "Ohne Berichte-Repo fertig": {
+  "en": "Finish without the report repo",
+  "fi": "Valmis ilman raporttivarastoa"
+ },
+ "↗ Formular im Browser": {
+  "en": "↗ Form in the browser",
+  "fi": "↗ Lomake selaimessa"
+ },
+ "Fertig. Der Beitrag in Discord genügt.": {
+  "en": "Done. The post in Discord is enough.",
+  "fi": "Valmis. Discord-viesti riittää."
+ },
+ "Das Formular geht im Browser auf. Dein Text liegt in der Zwischenablage, füge ihn dort bei „Problem“ ein (Strg + V).": {
+  "en": "The form opens in the browser. Your text is in the clipboard, paste it there at “Problem” (Ctrl + V).",
+  "fi": "Lomake avautuu selaimessa. Tekstisi on leikepöydällä, liitä se kohtaan ”Problem” (Ctrl + V)."
+ },
+ "⚠ Ein Teil ist noch deutsch. Das Repo ist englisch, bitte vorher ändern.": {
+  "en": "⚠ Part of it is still German. The repo is in English, please change it first.",
+  "fi": "⚠ Osa on vielä saksaksi. Varasto on englanninkielinen, muuta se ensin."
+ },
+ "✓ Fertig": {
+  "en": "✓ Done",
+  "fi": "✓ Valmis"
+ },
+ "✓ Gemeldet, danke! Er steht auch im Berichte-Repo, Nr. {}.": {
+  "en": "✓ Reported, thank you! It is also in the report repo, no. {}.",
+  "fi": "✓ Ilmoitettu, kiitos! Se on myös raporttivarastossa, nro {}."
+ },
+ "Bitte zuerst den Link zum Beitrag eintragen. In Discord: Rechtsklick auf den Beitrag → Link kopieren.": {
+  "en": "Please enter the link to the post first. In Discord: right-click the post → Copy Link.",
+  "fi": "Lisää ensin linkki viestiin. Discordissa: napsauta viestiä oikealla painikkeella → Kopioi linkki."
+ },
+ "Auch ins Berichte-Repo": {
+  "en": "Also to the report repo",
+  "fi": "Myös raporttivarastoon"
+ },
+ "Nach dem Eintragen des Links mit Enter öffnet sich die Vorschau. Gemeldet wird erst dort": {
+  "en": "After entering the link and pressing Enter, the preview opens. It is only reported there",
+  "fi": "Kun linkki on lisätty ja painat Enter, esikatselu avautuu. Ilmoitus tehdään vasta siellä"
  }
 }

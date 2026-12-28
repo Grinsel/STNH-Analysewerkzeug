@@ -450,6 +450,9 @@ class Window(tk.Toplevel):
         for b in (self.btn_mine, self.btn_theirs, self.btn_later):
             b.configure(state=on(sel and not busy))
         want = {x.proposal if not x.both else "" for x in sel}
+        may = self.app.repo.rights.get(self.account.login) is not False      # steht fest, dass er dort nichts ändern darf, gibt es den Knopf nicht
+        if may != bool(self.btn_push.winfo_manager()):
+            self.btn_push.pack(side="left", padx=(6, 0)) if may else self.btn_push.pack_forget()
         self.btn_push.configure(state=on(any(x.mine in SHOWN for x in sel) and not busy))
         self.btn_theirs.configure(style="Accent.TButton" if want == {THEIRS} else "TButton")
         self.btn_mine.configure(style="Accent.TButton" if want == {MINE} else "TButton")

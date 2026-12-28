@@ -296,6 +296,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G223 | Neutrale Bildnamen auch für Discord | 1.194.0 |
 | G219 | „Kein Fehler, ein Vorschlag“ auch im Berichte-Repo | 1.195.0 |
 | G218 | „Verlauf“ heißt „Protokoll“, „Rechner“ zuklappbar | 1.196.0 |
+| G224 | Auch Anfänger melden ins Berichte-Repo | 1.197.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

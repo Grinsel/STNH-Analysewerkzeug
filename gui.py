@@ -111,7 +111,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.196.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.197.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -127,6 +127,7 @@ DEFAULTS = {
     "ollama_keep_alive": "3m",   # so lange bleibt ein Modell nach Gebrauch im Grafikspeicher
     "log_dir": str(PARADOX / "logs"),
     "save_root": str(PARADOX / "save games"),
+    "repo_too": True,            # nach Discord auch die Vorschau fürs Berichte-Repo öffnen (tellrepo.after_forum)
     "mode": "experte",           # anfaenger, fortgeschritten (ohne Testmod), experte; beim ersten Start: anfaenger
     "review": True,              # Gegenprüfung nach jeder Analyse
     "review_engine": "lokal",    # "lokal" oder "Claude"
@@ -541,6 +542,7 @@ class App(tk.Tk):
         self._claude_session = ""                                            # für Rückfragen
         self._triage: dict = {}                                              # Einschätzung beim Vorsortieren (triage.py)
         self._proof = ""                                                     # wer den Fund bestätigt hat (proof.py), nur bei vom Werkzeug angelegten Fällen
+        self.var_repo_too = tk.BooleanVar(self, value=bool(self.cfg.get("repo_too", True)))
         self.var_new_game = tk.BooleanVar(self, value=False)                 # Haken „Braucht ein neues Spiel“ (newgame.py)
         self._to_suggestion = ""                                             # Vorschlag, der aus diesem Fall entstanden ist
         self._retested = ""                                                  # Mod-Version des letzten Nachtests
@@ -1477,6 +1479,11 @@ class App(tk.Tk):
     def _relabel_settings(self):
         if self._settings and self._settings.winfo_exists():
             self._settings.relabel()
+
+    def set_repo_too(self, on: bool):
+        """Haken „Auch ins öffentliche Berichte-Repo melden“, im Anfänger-Modus und im Bugreport derselbe."""
+        self.var_repo_too.set(on)
+        self.set_option("repo_too", on)
 
     def set_option(self, key: str, value):
         self.cfg[key] = value

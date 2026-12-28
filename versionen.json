@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.197.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Auch im Anfänger-Modus geht ein Bericht ins öffentliche Berichte-Repo, nach einer Vorschau und mit jedem kostenlosen GitHub-Konto."
+  ],
+  "en": [
+   "Beginner mode can now also report to the public report repo, after a preview and with any free GitHub account."
+  ],
+  "fi": [
+   "Myös aloittelijatilassa raportin voi lähettää julkiseen raporttivarastoon, esikatselun jälkeen ja millä tahansa ilmaisella GitHub-tilillä."
+  ]
+ },
+ {
   "version": "1.196.0",
   "datum": "28.12.2026",
   "de": [
