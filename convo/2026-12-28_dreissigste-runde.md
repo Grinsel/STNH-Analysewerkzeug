@@ -206,3 +206,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Im Verlauf mit dem Entwickler erscheint bei „Kein Fehler, ein Vorschlag“ der Knopf **„🌐 Auch im Berichte-Repo als Vorschlag kennzeichnen …“**, aber nur mit Rechten dort. Dasselbe Fenster wie beim Status zeigt den Kommentar, erst der Klick darin schickt ihn. Er geht nie zweimal hinaus.
 - Beim Abgleichen ist ein solcher Bericht weder „nur bei dir“ noch „neu“ noch „anderer Status“, auch in den Minuten, bis die Seite neu gebaut ist. In „Meldungen“ bleibt seine Repo-Nr. stehen, und noch einmal anlegen lässt er sich nicht.
 - **Der Status bleibt dort, wie er ist.** „Working as Intended“ schlösse den Bericht, ein Vorschlag soll aber offen bleiben.
+
+### G218: „Protokoll“ und „Rechner“ (1.196.0)
+
+- Der Knopf unten und sein Fenster heißen „Protokoll“. Auf Englisch und Finnisch stand dort schon „Log“ und „Loki“, das bleibt.
+- „Rechner“ lässt sich zuklappen, das Werkzeug merkt es sich für alle Fälle. Daneben steht zum Beispiel „Windows 11 · Steam · Mehrspieler“, mit Grafikkarte und Arbeitsspeicher, wenn sie in den Bericht gehen.
+- Als Pflicht zählen dort **Betriebssystem, „Gespielt im“ und die Grafikkarte, wenn „In den Bericht“ angehakt ist**. Fehlt eines, ist der Block offen und sagt warum. Solange du in einem der Felder tippst, klappt er nicht zu.

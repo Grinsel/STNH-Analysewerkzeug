@@ -62,6 +62,9 @@ tr_ = tr                    # in ReportPage.__init__ heißt ein Rahmen „tr“
 # ==========================================================================
 # Bugreport
 # ==========================================================================
+PC = "Rechner"                                   # Block, der sich zuklappen lässt
+
+
 class ReportPage(stepkeys.StepKeys):
     # Oberfläche durchgehend deutsch – der Forumsbeitrag wird erst am Ende übersetzt
     FIELDS = [("title", "Titel (kurz)"), ("title_en", "Titel im Forum (englisch)"), ("mod_version", "Mod-Version"), ("game_version", "Spielversion"),
@@ -73,7 +76,7 @@ class ReportPage(stepkeys.StepKeys):
     BLOCKS = (("Fall", (("title", 3), ("title_en", 3), ("kind", 1), ("tags", 2))),
               ("Wo und wann", (("what_where", 2), ("area", 1), ("recent_action", 2), ("recent_event", 1))),
               ("Partie", (("empire", 1), ("year", 1), ("map", 1), ("mod_version", 1), ("game_version", 1), ("save_start_version", 1))),
-              ("Rechner", (("system", 1), ("store", 1), ("game_mode", 1), ("gpu", 2), ("ram", 1))))
+              (PC, (("system", 1), ("store", 1), ("game_mode", 1), ("gpu", 2), ("ram", 1))))
     COMBOS = ("mod_version", "save_start_version", "area", "map", "system", "store", "gpu")
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
     HINTS = {
@@ -132,6 +135,11 @@ class ReportPage(stepkeys.StepKeys):
             head = sheet.block(name)
             if name == "Fall":
                 self.btn_fold = ttk.Button(head, style="Small.TButton", command=self._fold)
+            if name == PC:
+                self.btn_pc = tip(ttk.Button(head, style="Small.TButton", command=self._fold_pc), "Zugeklappt geht alles genauso mit")
+                self.btn_pc.pack(side="right")
+                self.lbl_pc = app._wrapped(ttk.Label(head, style="Muted.TLabel"))
+                self.lbl_pc.pack(side="left", fill="x", expand=True, padx=8)
             for key, span in keys:
                 if key == "kind":
                     self.kind_box(sheet.cell(key, "Art des Fehlers", span).body).pack(fill="x")
@@ -415,6 +423,29 @@ class ReportPage(stepkeys.StepKeys):
         self.unfolded = not self.unfolded
         self._show_cells(fresh=True)
 
+    def pc_missing(self) -> list[str]:
+        """Was im Block „Rechner“ fehlt. Grafikkarte nur, wenn sie in den Bericht soll."""
+        need = [k for k in ("system", "game_mode") if k in self._shown] + ["gpu"] * self.var_hw.get()
+        return [k for k in need if not self.vars[k].get().strip()]
+
+    def _fold_pc(self):
+        self.app.set_option("fold_pc", PC not in self.sheet.closed)
+        self._show_pc(asked=True)
+
+    def _show_pc(self, asked: bool = False):
+        """Zugeklappt, wenn der Tester das will und nichts fehlt. Solange er in einem der Felder ist, bleibt der Block, wie er ist."""
+        gone, focus = self.pc_missing(), self.app.focus_get_safe()
+        inside = any(focus is not None and str(focus).startswith(str(self.sheet.cells[k][0])) for b, keys in self.BLOCKS if b == PC for k, _ in keys)
+        closed = bool(self.app.cfg.get("fold_pc")) and not gone
+        if asked or not inside or not closed:
+            self.sheet.fold(PC, closed)
+        closed = PC in self.sheet.closed
+        said = [tr(self.GAME_MODES.get(self.vars[k].get(), "")) if k == "game_mode" else self.vars[k].get().split(",")[0].strip() for k in ("system", "store", "game_mode", *(("gpu", "ram") if self.var_hw.get() else ()))]
+        text = " · ".join(x for x in said if x) if closed else tr("Hier fehlt noch etwas, darum ist es offen.") if gone and self.app.cfg.get("fold_pc") else ""
+        if text != self.lbl_pc.cget("text"):
+            self.lbl_pc.configure(text=text)
+        self.btn_pc.configure(text="▸ Aufklappen" if closed else "▾ Zuklappen", state="disabled" if gone and not closed and self.app.cfg.get("fold_pc") else "normal")
+
     def _show_cells(self, fresh: bool = False):
         """Nur die nötigen Felder zeigen. fresh=False: höchstens etwas dazu, damit beim Tippen nichts verschwindet."""
         every = set(self.vars)
@@ -433,6 +464,7 @@ class ReportPage(stepkeys.StepKeys):
             return
         self._shown = want
         self.sheet.show(want | {"kind", "tags"})
+        self._show_pc()
 
     # ---------- Grafikkarte und Arbeitsspeicher ----------
     def hw_box(self, parent) -> ttk.Checkbutton:
@@ -1103,6 +1135,7 @@ class ReportPage(stepkeys.StepKeys):
     def preview(self):
         self._show_cells()
         self._hw_look()
+        self._show_pc()
         self.show_tags()
         self._show_crash()
         r = self.build()

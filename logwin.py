@@ -1,5 +1,5 @@
 """
-Verlauf und Debug-Verlauf in eigenen Fenstern, zum Beispiel am Rand des zweiten Bildschirms.
+Protokoll und Debug-Verlauf in eigenen Fenstern, zum Beispiel am Rand des zweiten Bildschirms.
 
   Messages  die Statusmeldungen, wie sie oben links erscheinen
   Trace     was gerade im Hintergrund passiert: dasselbe, was in debug/_laeufe steht (activity.py), mit Filter
@@ -103,7 +103,7 @@ class Window(tk.Toplevel):
 
 
 class Messages(Window):
-    KEY, TITLE = "log", "Verlauf"
+    KEY, TITLE = "log", "Protokoll"
 
     def update_text(self):
         new, old = self.app.txt_log.get("1.0", "end-1c"), self.txt.get("1.0", "end-1c")

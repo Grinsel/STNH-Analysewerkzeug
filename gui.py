@@ -111,7 +111,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.195.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.196.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -967,7 +967,7 @@ class App(tk.Tk):
         self._sock = None        # Verbindung der laufenden Ollama-Anfrage
         self._proc = None        # laufender Claude-Prozess
 
-        # Verlauf und Debug-Verlauf haben eigene Fenster (logwin.py). Hier unten stehen nur ihre Knöpfe.
+        # Protokoll und Debug-Verlauf haben eigene Fenster (logwin.py). Hier unten stehen nur ihre Knöpfe.
         logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 6))
         logf.pack(side="bottom", fill="x")
         self.log_windows: dict[str, logwin.Window] = {}
@@ -977,14 +977,14 @@ class App(tk.Tk):
         self.btn_trace.pack(side="right")
         tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
             "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.").pack(side="right", padx=(6, 0))
-        tip(ttk.Button(logf, text="Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "log")),
+        tip(ttk.Button(logf, text="Protokoll", style="Small.TButton", command=lambda: logwin.show(self, "log")),
             "Alle Meldungen seit dem Start").pack(side="right", padx=6)
         self.lbl_claude = ttk.Label(logf, text="Claude: ?", style="Badge.TLabel")
         self.lbl_claude.pack(side="right")
         self.lbl_ollama = ttk.Label(logf, text="Ollama: ?", style="Badge.TLabel")
         self.lbl_ollama.pack(side="right")
         self._wrapped(ttk.Label(logf, textvariable=self.var_info, style="Muted.TLabel")).pack(side="left", fill="x", expand=True)
-        self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Verlauf“
+        self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Protokoll“
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
 
         self.main = ttk.Notebook(self, style="Big.TNotebook")

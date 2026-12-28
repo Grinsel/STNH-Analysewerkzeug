@@ -411,10 +411,6 @@
   "en": "Local model:",
   "fi": "Paikallinen malli:"
  },
- "Verlauf": {
-  "en": "Log",
-  "fi": "Loki"
- },
  "📋 Prompt kopieren": {
   "en": "📋 Copy prompt",
   "fi": "📋 Kopioi kehote"
@@ -12910,5 +12906,25 @@
  "Unter den Bericht kommt dieser Kommentar, öffentlich und unter deinem GitHub-Namen: „Kind: Suggestion“. Das Repo macht daraus einen Vorschlag. Der Bericht bleibt mit Nummer und Verlauf bestehen.": {
   "en": "This comment is added under the report, publicly and under your GitHub name: “Kind: Suggestion”. The repo turns the report into a suggestion. It keeps its number and history.",
   "fi": "Raportin alle lisätään tämä kommentti, julkisesti ja GitHub-nimelläsi: ”Kind: Suggestion”. Varasto muuttaa raportin ehdotukseksi. Numero ja historia säilyvät."
+ },
+ "Protokoll": {
+  "en": "Log",
+  "fi": "Loki"
+ },
+ "Zugeklappt geht alles genauso mit": {
+  "en": "Folded or not, everything goes along just the same",
+  "fi": "Suljettunakin kaikki lähtee mukaan"
+ },
+ "Hier fehlt noch etwas, darum ist es offen.": {
+  "en": "Something is still missing here, so it stays open.",
+  "fi": "Täältä puuttuu vielä jotain, siksi se on auki."
+ },
+ "▸ Aufklappen": {
+  "en": "▸ Unfold",
+  "fi": "▸ Avaa"
+ },
+ "▾ Zuklappen": {
+  "en": "▾ Fold",
+  "fi": "▾ Sulje"
  }
 }

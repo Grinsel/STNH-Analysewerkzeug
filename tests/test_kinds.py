@@ -86,6 +86,41 @@ class InTheReport(AppCase):
             w.layout()
             self.assertEqual((w.columns, {c for _, c in self.places().values()}), (1, {0}))
 
+    def test_the_pc_folds_and_opens_when_something_is_missing(self):
+        app, r = self.app, self.app.report_page
+        own = {"system", "store", "game_mode", "gpu", "ram"}
+        r.vars["system"].set("Windows 11")
+        r.vars["game_mode"].set("multi")
+        r.vars["title"].set("T")
+        before = r.build().body()
+        r.btn_pc.invoke()
+        self.assertFalse(self.visible() & own)
+        self.assertTrue(r.sheet.blocks[3][0].winfo_manager())                   # der Kopf bleibt stehen
+        self.assertEqual((r.lbl_pc.cget("text"), app.cfg["fold_pc"]), (" · ".join(x for x in ("Windows 11", r.vars["store"].get(), "Mehrspieler") if x), True))
+        self.assertEqual(r.build().body(), before)                              # zugeklappt geht alles genauso mit
+        r.vars["game_mode"].set("")
+        r.preview()
+        self.assertTrue(own <= self.visible())
+        self.assertIn("fehlt", r.lbl_pc.cget("text"))
+        r.vars["game_mode"].set("single")
+        r.preview()
+        self.assertFalse(self.visible() & own)
+        with mock.patch.object(r, "_hw_look"):
+            r.vars["gpu"].set("")
+            r.var_hw.set(True)
+            r.preview()
+            self.assertTrue(own <= self.visible())
+            r.var_hw.set(False)
+            r.preview()
+        app.new_case()                                                          # gilt für alle Fälle
+        r.vars["system"].set("Windows 11")
+        r.vars["game_mode"].set("single")
+        r.preview()
+        self.assertFalse(self.visible() & own)
+        r.btn_pc.invoke()
+        self.assertTrue(own <= self.visible())
+        self.assertFalse(app.cfg["fold_pc"])
+
     def test_tab_key_follows_the_eye(self):
         r = self.app.report_page
         for box, _, keys in r.sheet.blocks:

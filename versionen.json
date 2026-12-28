@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.196.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Der Knopf „Verlauf“ unten heißt jetzt „Protokoll“. Im Bugreport lässt sich „Rechner“ zuklappen."
+  ],
+  "en": [
+   "The “Log” button keeps its name in English. In the bug report, “PC” can be folded."
+  ],
+  "fi": [
+   "Alareunan ”Loki” säilyttää nimensä. Vikaraportissa ”Tietokone”-osion voi sulkea."
+  ]
+ },
+ {
   "version": "1.195.0",
   "datum": "28.12.2026",
   "de": [

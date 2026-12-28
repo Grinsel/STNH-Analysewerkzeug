@@ -295,6 +295,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G211 | Sicherheit, Blick auf Runde 29: jeder Weg hinaus | 1.193.0 |
 | G223 | Neutrale Bildnamen auch für Discord | 1.194.0 |
 | G219 | „Kein Fehler, ein Vorschlag“ auch im Berichte-Repo | 1.195.0 |
+| G218 | „Verlauf“ heißt „Protokoll“, „Rechner“ zuklappbar | 1.196.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

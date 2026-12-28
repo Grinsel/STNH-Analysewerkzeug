@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.195.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.196.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -238,7 +238,7 @@ wieder rückgängig machen und nicht als Lösung melden.
    **Kurzfassung / Frage an die Entwickler**, ein bis drei Sätze: das Ergebnis und was du wissen willst. Nach einer KI-Analyse
    steht dort ein englischer Vorschlag, bitte prüfen und anpassen. Eigenen Text überschreibt das Werkzeug nicht.
    Das Feld steht immer ungekürzt oben im Beitrag.
-   Links stehen die Felder in vier Blöcken: **Fall**, **Wo und wann**, **Partie** und **Rechner**. In einem schmalen Fenster sind es weniger Spalten.
+   Links stehen die Felder in vier Blöcken: **Fall**, **Wo und wann**, **Partie** und **Rechner**. In einem schmalen Fenster sind es weniger Spalten. „Rechner“ lässt sich zuklappen, daneben steht dann kurz, was darin steht. Mit geht trotzdem alles. Fehlt dort das Betriebssystem, die Spielart oder eine gewünschte Grafikkarte, klappt er von selbst auf.
    **Art des Fehlers** (freiwillig, im Block „Fall“): Text, Event, Absturz, Balance oder Grafik. Dann stehen nur die nötigen Felder da, **▸ Weitere Felder** zeigt den Rest. Was ausgefüllt ist, bleibt sichtbar.
 2. **Kopffelder** auf Deutsch ausfüllen: Titel, Reich, Jahr, Karte (1400+ Map / 1400+ Map with borders / 3K Map),
    Was / Wo, Zuständig, Letzte Aktion, Letztes Event. „Spielstand begonnen mit“ = Mod-Version, mit der die
@@ -457,7 +457,7 @@ Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.
 - **Betrifft** zeigt oben, was zu deinen Fällen gehört (auch archivierten): vielleicht ist ein Fehler behoben.
 - „Testmod-Datei – Kopie ist veraltet“: Datei in der Testmod herausnehmen, neu übernehmen, Änderung neu eintragen.
   Sonst überschreibt deine alte Kopie die neue Version.
-- Holt Fork eine neue Beta, meldet das Werkzeug das im Verlauf und liest die Mod-Dateien neu ein.
+- Holt Fork eine neue Beta, meldet das Werkzeug das im Protokoll und liest die Mod-Dateien neu ein.
 
 ---
 
@@ -555,9 +555,9 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **📂 Debug** in der Fehlersuche öffnet den Ordner des aktuellen Falls.
 - **🧹 Debug-Ordner aufräumen** (unter ⚙ Einstellungen): Liste aller Ordner mit Titel, Datum und Größe. „⚠ kein Fall mehr“ heißt, dass es den
   Fall dazu nicht mehr gibt. Ausgewählte kommen nach einer Rückfrage in den Papierkorb. Der offene Fall und `fehler.log` bleiben immer.
-- **Debug-Verlauf** (kleiner Knopf unten rechts): dasselbe Protokoll live in einem eigenen Fenster, nur zum Lesen. „Zeigen“ wählt eine Art, z. B.
+- **Debug-Verlauf** (kleiner Knopf unten rechts): diese Aufzeichnung live in einem eigenen Fenster, nur zum Lesen. „Zeigen“ wählt eine Art, z. B.
   Fall oder KI, Fehler stehen immer dabei. Strg + F sucht, „📂 Ordner öffnen“ führt zu den Dateien. Wer hochrollt, liest in Ruhe weiter.
-- **Verlauf** (daneben): alle Statusmeldungen seit dem Start. Beide Fenster merken sich ihren Platz und gehen beim nächsten Start wieder auf,
+- **Protokoll** (daneben): alle Statusmeldungen seit dem Start. Beide Fenster merken sich ihren Platz und gehen beim nächsten Start wieder auf,
   wenn sie beim Beenden offen waren.
 - **🛠 Problem melden** (kleiner Knopf unten rechts, auch in ⚙ Einstellungen → Wartung und → Über und im Debug-Verlauf, nach einem Fehler im Werkzeug steht „⚠“ am Knopf): für Fehler im Werkzeug selbst, nicht in der Mod. Der frühere Absturzbericht steckt darin.
   Ein Titel und drei kurze Felder, dazu stellt das Werkzeug selbst zusammen: Version, Abstürze und Programmfehler, das Ergebnis von „Einrichtung prüfen“, einige Einstellungen, welche KI benutzt wurde und die letzten Knöpfe. **Der offene Fall**, **die letzte Anfrage an eine KI** und **ein Bild** kommen nur mit, wenn du es willst. Bei einem falschen Ergebnis der KI bitte die Anfrage mitgeben.

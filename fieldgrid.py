@@ -1,7 +1,7 @@
 """
 Felder in Blöcken mit gleich breiten Spalten: Beschriftung klein darüber, lange Felder über mehrere Spalten.
 
-  Sheet   die Blöcke untereinander. show(Schlüssel) zeigt nur diese Felder, die anderen rücken auf, ein leerer Block verschwindet
+  Sheet   die Blöcke untereinander. fold(Block) klappt einen zu, sein Kopf bleibt stehen. show(Schlüssel) zeigt nur diese Felder, die anderen rücken auf, ein leerer Block verschwindet
   place   reine Rechnung: welches Feld in welche Reihe und Spalte kommt
 
 Wie viele Spalten es sind (drei, zwei oder eine), richtet sich nach dem Platz und nach dem breitesten Feld, also auch nach Sprache und Vergrößerung.
@@ -54,6 +54,8 @@ class Sheet(flow.Calm, ttk.Frame):
         self.blocks: list[tuple[ttk.Frame, ttk.Frame, list[str]]] = []      # (Block, Kopf, Schlüssel seiner Felder)
         self.cells: dict[str, tuple[Cell, int]] = {}         # Schlüssel -> (Feld, Spalten)
         self.on: set[str] | None = None                      # sichtbare Felder, None = alle
+        self.closed: set[str] = set()                        # zugeklappte Blöcke
+        self.names: dict[ttk.Frame, str] = {}
         self.columns = 0
         self.bind("<Configure>", lambda e: self.later())
 
@@ -65,6 +67,7 @@ class Sheet(flow.Calm, ttk.Frame):
         head.grid(row=0, column=0, columnspan=MOST, sticky="ew")
         ttk.Label(head, text=name, style="Head.TLabel").pack(side="left")
         self.blocks.append((box, head, []))
+        self.names[box] = name
         return head
 
     def cell(self, key: str, name: str, span: int = 1, least: int = 0) -> Cell:
@@ -81,6 +84,12 @@ class Sheet(flow.Calm, ttk.Frame):
         self._last = None
         self.layout()
 
+    def fold(self, name: str, closed: bool):
+        if closed != (name in self.closed):
+            self.closed ^= {name}
+            self._last = None
+            self.layout()
+
     def shown(self) -> set[str]:
         return {k for k, (c, _) in self.cells.items() if c.winfo_manager()}
 
@@ -96,12 +105,13 @@ class Sheet(flow.Calm, ttk.Frame):
         except tk.TclError:                                  # Fenster ist schon zu
             return
         columns = self.fitting(room) if room > 1 else self.columns or MOST
-        if (columns, self.on) == self._last:
+        if (columns, self.on) == self._last:                 # fold() setzt _last zurück
             return
         self._last = columns, self.on
         self.columns = columns
         for box, _, keys in self.blocks:
-            mine = [k for k in keys if self.on is None or k in self.on]
+            wanted = [k for k in keys if self.on is None or k in self.on]
+            mine = [] if self.names[box] in self.closed else wanted
             for k in keys:
                 if k not in mine:
                     self.cells[k][0].grid_remove()
@@ -109,7 +119,7 @@ class Sheet(flow.Calm, ttk.Frame):
                 box.columnconfigure(n, weight=int(n < columns), uniform="x" if n < columns else "")
             for k, (row, col, span) in zip(mine, place([self.cells[k][1] for k in mine], columns)):
                 self.cells[k][0].grid(row=row + 1, column=col, columnspan=span, sticky="new", padx=(0, self.gap if col + span < columns else 0), pady=(3, 0))
-            if mine:
+            if wanted:
                 box.pack_forget()
                 box.pack(fill="x", pady=(0, self.gap))
             else:

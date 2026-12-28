@@ -57,7 +57,7 @@ BEFORE = [
     "Testmod einrichten",
     "Textkorrektur speichern",
     "Unübersetzt",
-    "Verlauf",
+    "Protokoll",
     "Verweis ins Leere",
     "Weiter ▶",
     "Wählen …",
