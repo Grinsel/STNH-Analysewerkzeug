@@ -57,6 +57,7 @@ class Setup:
     cloud: list[tuple[str, bool]] = field(default_factory=list)      # KI im Internet, Schlüssel hinterlegt?
     spell: bool = True                           # eingeschaltet?
     books: list[str] = field(default_factory=list)
+    ai: bool = True                              # Stufe „Experte“? Sonst fragt hier niemand nach Ollama oder Claude
 
 
 def tags(url: str) -> tuple[list[str] | None, int]:
@@ -108,6 +109,8 @@ def mod(s: Setup):
 
 
 def models(s: Setup):
+    if not s.ai:
+        return
     url = str(s.cfg.get("ollama_url") or "")
     found, ms = tags(url)
     local = any(x in url for x in ("localhost", "127.0.0.1"))
@@ -130,10 +133,16 @@ def models(s: Setup):
         yield Row(NONE, "Bildmodell", "nicht eingerichtet, Screenshots liest dann nur Claude")
 
 
-def rest(s: Setup):
+def assistants(s: Setup):
+    # KI außerhalb dieses PCs. Gefragt wird keine
+    if not s.ai:
+        return
     yield Row(GOOD, "Claude Code", "gefunden, nicht gefragt") if s.claude else Row(NONE, "Claude Code", "nicht eingerichtet")
     for name, has_key in s.cloud:
         yield Row(GOOD, name, "Schlüssel hinterlegt, nicht gefragt") if has_key else Row(NONE, name, "nicht eingerichtet")
+
+
+def rest(s: Setup):
     if not s.spell:
         yield Row(NONE, "Wörterbücher", "ausgeschaltet")
     elif any(b.startswith("de") for b in s.books):
@@ -156,7 +165,7 @@ def rest(s: Setup):
     yield Row(BAD, "Fälle", f"{len(bad)} von {len(files)} nicht lesbar: {', '.join(bad[:5])}", "Die Dateien nicht löschen, sondern eine Kopie aufheben und melden.") if bad else Row(GOOD, "Fälle", f"{len(files)}, alle lesbar")
 
 
-PARTS = [folders, mod, models, rest]
+PARTS = [folders, mod, models, assistants, rest]
 
 
 def rows(s: Setup):
@@ -207,7 +216,7 @@ class Window(tk.Toplevel):
             b.configure(state="disabled")
         self.show()
         words = app.spell.words
-        s, run = Setup(dict(app.cfg), app.cmb_model.get().strip(), app.app_dir, app.CASES, app.version_now(), self.claude, [(p.name, cloud.ready(p.id)) for p in cloud.PROVIDERS.values()], app.spell.on, sorted(words.books) if words else []), self.run
+        s, run = Setup(dict(app.cfg), app.cmb_model.get().strip(), app.app_dir, app.CASES, app.version_now(), self.claude, [(p.name, cloud.ready(p.id)) for p in cloud.PROVIDERS.values()], app.spell.on, sorted(words.books) if words else [], ai=app.expert), self.run
 
         def work():
             for r in rows(s):

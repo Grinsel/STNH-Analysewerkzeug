@@ -442,9 +442,9 @@ STEPS = re.compile(r"^\s*(?:1[.)]|step 1\b)|\bsteps\b|\breproduc|\bnachstell|\bs
 
 
 def checklist(r: rp.Report, german: list[str], found: list | None = None, beginner: bool = False, hardware: bool = False,
-              needs: set[str] | None = None, crash: bool = False) -> tuple[str, list[str]]:
+              needs: set[str] | None = None, crash: bool = False, ai: bool = True) -> tuple[str, list[str]]:
     """(Farbe, Hinweise). rot = so nicht melden, gelb = besser ergänzen, grün = fertig. german: noch deutsche Zeilen. needs: siehe kinds.NEEDS.
-    crash: Es geht um einen Absturz, aber der Bericht von Stellaris fehlt noch."""
+    crash: Es geht um einen Absturz, aber der Bericht von Stellaris fehlt noch. ai: Gibt es in dieser Stufe das Übersetzen mit KI?"""
     needs = {"save", "shot", "steps"} if needs is None else needs
     red, yellow = [], []
     loc = r.what_where.startswith("localisation/")          # Textkorrekturen brauchen keinen Spielstand
@@ -458,7 +458,7 @@ def checklist(r: rp.Report, german: list[str], found: list | None = None, beginn
         red.append("Absturzbericht von Stellaris fehlt: „💥 Stellaris-Absturz anhängen“ klicken. Hat Stellaris keinen angelegt, „Es gibt keinen Absturzbericht“ ankreuzen")
     if german:
         red.append("Noch deutsch. Das Forum ist englisch, bitte umschreiben. Texte aus dem Spiel in Anführungszeichen dürfen bleiben:"
-                   if beginner else
+                   if beginner or not ai else
                    "Noch deutsch (Forum ist englisch) – „🌐 Felder ins Englische“ klicken oder anpassen. Spieltexte in „…“ dürfen "
                    "deutsch bleiben:")
         red += [f"    {g}" for g in german[:4]]

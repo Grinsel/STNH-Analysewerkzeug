@@ -202,7 +202,8 @@ class Out(signwin.Signing, tk.Toplevel):
         top.pack(fill="x", pady=(8, 2))
         ttk.Label(top, text="So geht es hinaus, auf Englisch", style="Head.TLabel").pack(side="left")
         self.btn_tr = tip(ttk.Button(top, text="🌐 Ins Englische", style="Small.TButton", command=self.translate), "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind")
-        self.btn_tr.pack(side="right")
+        if app.expert:                                       # sonst übersetzt man selbst, der Hinweis darunter sagt es
+            self.btn_tr.pack(side="right")
         self.btn_again = tip(ttk.Button(top, text="↻ Vorschau neu", style="Small.TButton", command=self.show), "Verwirft deine Änderungen an der Vorschau und nimmt den Text von oben")
         self.lbl_hint = app._wrapped(ttk.Label(f))
         self.lbl_hint.pack(side="bottom", fill="x", pady=(4, 0))

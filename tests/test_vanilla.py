@@ -12,7 +12,9 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import modnews  # noqa: E402
 import standfolder as sf  # noqa: E402
+import sweep  # noqa: E402
 import vanilla as v  # noqa: E402
+import vanillafix as vf  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 OLD = {"common/technology/a.txt": "tech_a = { cost = 1 }\ntech_gone = { cost = 1 }\ntech_quiet = { x = 1 }\ntech_moves = { x = 1 }\n", "common/buildings/b.txt": "building_b = { x = 1 }\n", "common/buildings/c.txt": "building_c = { x = 1 }\n",
@@ -67,6 +69,59 @@ class Compare(unittest.TestCase):
         self.assertEqual(got[v.OVER], {"building_b": ("geändert", "Die Mod ersetzt diese ganze Datei"), "building_c": ("geändert", "Die Mod hat eine eigene Fassung davon"), "key_a": ("geändert", "Die Mod hat eine eigene Fassung davon")})
         self.assertEqual(got[v.USED], {"tech_gone": ("entfernt", "Noch benutzt in events/m.txt:2")})
         self.assertEqual(set(got[v.REST]), {"tech_a", "tech_quiet", "tech_moves", "building_new", "key_b"})      # nur im Kommentar genannt oder nur umgezogen
+
+    # Ein nachgestelltes Update: ein Name fällt weg, eine Definition bekommt etwas dazu, ein Text ist neu. Der Rest geht die Mod nichts an
+    BEFORE = {"common/technology/a.txt": "tech_gone = { cost = 1 }\ntech_far = { cost = 1 }\n", "common/buildings/b.txt": "building_b = { potential = { x = yes } cost = 1 }\nbuilding_c = { cost = 1 }\n", "localisation/english/l_english.yml": 'l_english:\n key_a:0 "Old"\n'}
+    AFTER = {"common/technology/a.txt": "tech_far = { cost = 2 }\ntech_new = { cost = 1 }\n", "common/buildings/b.txt": "building_b = { potential = { x = yes } new_rule = { y = yes } cost = 1 }\nbuilding_c = { cost = 9 }\n",
+             "localisation/english/l_english.yml": 'l_english:\n key_a:0 "New"\n key_new:0 "Secret words of the game"\n'}
+    MINE = {"common/buildings/my.txt": "# Eigenes\nbuilding_b = {\n\tpotential = { z = yes } # new_rule = kommt später\n\tcost = 5\n}\nbuilding_c = { cost = 5 }\n", "events/m.txt": "country_event = {\n\tid = m.1\n\ttrigger = { has_technology = tech_gone }\n}\n", "localisation/english/l_english.yml": 'l_english:\n key_a:0 "Mine"\n'}
+
+    def update(self, mine=None):
+        root = Path(tempfile.mkdtemp(dir=self.root))
+        old, new, mod = write(root / "a", self.BEFORE, "v4.6.2"), write(root / "b", self.AFTER, "v4.7"), write(root / "m", self.MINE | (mine or {}))
+        changes, _ = modnews.compare(v.Between(v.Game(old), v.Game(new)), "a", "b")
+        return vf.broken(v.sort_out(changes, mod), mod)
+
+    def test_exactly_what_is_broken(self):
+        got = self.update()
+        self.assertEqual([(x.kind, x.name) for x in got], [(vf.GONE, "tech_gone"), (vf.LACKS, "building_b"), (vf.TEXTS, "key_new")])      # das Schwerste zuerst, und nichts Unbeteiligtes
+        self.assertIn("events/m.txt:3", got[0].why)
+        self.assertIn("new_rule, y", got[1].why)
+        self.assertEqual((got[0].spots[0][0], got[1].spots[0][0]), ("events/m.txt:3", "common/buildings/my.txt:2"))
+        self.assertIn("rohe Schlüssel", got[2].why)
+
+    def test_what_the_mod_fixed_is_done(self):
+        first = self.update()
+        book = vf.Book(self.root / "staende" / "fassungen.json")
+        book.keep("a → b", "1111", first, "v4.6.2", "v4.7")
+        self.assertIsNone(book.before("a → b", "1111"))      # noch dieselbe Mod-Version
+        self.assertIsNone(book.before("b → c", "2222"))
+        later = self.update({"events/m.txt": "country_event = { id = m.1 }\n"})
+        book = vf.Book(book.file)
+        done, stay, fresh = vf.since(book.before("a → b", "2222"), later)
+        self.assertEqual(([i["name"] for i in done], stay, fresh), (["tech_gone"], 2, 0))
+        book.keep("a → b", "2222", later, "v4.6.2", "v4.7")
+        book.keep("a → b", "2222", later, "v4.6.2", "v4.7")
+        self.assertEqual([s["mod"] for s in vf.Book(book.file).pairs["a → b"]], ["1111", "2222"])
+        text = book.file.read_text(encoding="utf-8")
+        self.assertNotIn("Secret words", text)               # nichts vom Text und Code des Grundspiels
+        self.assertNotIn("new_rule = {", text)
+        for broken in ("[]", "{", '{"pairs": {"x": 3, "y": [1]}}'):
+            book.file.write_text(broken, encoding="utf-8")
+            self.assertIsNone(vf.Book(book.file).before("x", ""))
+
+    def test_as_cards_in_midas(self):
+        with mock.patch.object(vf, "FILE", self.root / "fassungen.json"):
+            self.assertEqual(vf.sure(vf.build()), [])
+            vf.Book(vf.FILE).keep("a → b", "1111", self.update(), "v4.6.2", "v4.7")
+            w = vf.build()
+            found = vf.sure(w)
+            self.assertEqual([(f.kind, f.level) for f in found], [(k, vf.MAYBE) for k in vf.KINDS])
+            for f in found:
+                c = vf.cards.make(w, f)
+                self.assertEqual((c.clear, c.question), (False, vf.ASK[f.kind]))
+                self.assertNotIn("Secret words", vf.cards.tell(c))
+            self.assertIn("has_technology = tech_gone", vf.cards.tell(vf.cards.make(w, found[0])))
 
     def test_a_case_never_holds_code_of_the_game(self):
         c = modnews.Change("Skript", "tech_a", "common/technology/a.txt", "geändert", "tech_a = { cost = 1 }", "tech_a = { cost = 2 }", "Die Mod hat eine eigene Fassung davon")
@@ -205,6 +260,9 @@ class InTheTool(AppCase):
             w.run()
             wait()
             self.assertEqual([len(w.tree.get_children(g)) for g in v.GROUPS], [3, 1, 6])        # was umzog, steht mit alter und neuer Stelle da
+            top, = w.tree.get_children("broken")
+            self.assertEqual((w.tree.item(top, "text"), w.tree.index("broken"), w.tree.item("broken", "open")), ("tech_gone", 0, True))
+            self.assertNotIn("done", w.tree.get_children())
             self.assertFalse(w.tree.item(v.REST, "open"))
             w.tree.selection_set(w.tree.get_children(v.USED))
             w.show()
@@ -212,6 +270,21 @@ class InTheTool(AppCase):
         f, = app.CASES.glob("*.json")
         d = json.loads(f.read_text(encoding="utf-8"))
         self.assertEqual((d["status"], d["bugreport"]["vars"]["game_version"], d["terms"]), ("Entwurf", "v4.7", "tech_gone"))
+        self.assertTrue(w.tree.set("broken|0", "known"))                        # steht jetzt in einem Fall
+        w.var_known.set(True)
+        w.fill()
+        self.assertEqual(w.tree.get_children("broken"), ())
+        w.var_known.set(False)
+        w.midas()
+        win = sweep.show(app)
+        self.assertEqual((win.area, [g.kind for g in win.found]), (vf, [vf.GONE]))
+        win.destroy()
+        write(mod, {"events/m.txt": "country_event = { id = m.1 }\n"})
+        with mock.patch.object(app, "_paths", lambda: (mod, game)), mock.patch.object(app, "version", "cccc3333"):
+            w.run()
+            wait()
+        self.assertIn("1 erledigt, 0 geblieben, 0 neu", w.lbl.cget("text"))
+        self.assertEqual(w.tree.item(w.tree.get_children("done")[0], "text"), "tech_gone")
         w.destroy()
 
 

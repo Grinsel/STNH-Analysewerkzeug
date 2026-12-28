@@ -19,11 +19,13 @@ import flow
 import lang
 import locate
 import look
+import newversion
 import pinwin
 import places
 import sample
 import standfolder
 import tags
+import wrongtext
 import zoom
 from lang import tr
 from online import NotThere
@@ -61,10 +63,11 @@ class Settings(tk.Toplevel):
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(12, 0))
         ttk.Button(low, text="Schließen", style="Accent.TButton", command=self.close).pack(side="right")
-        self.nav = tk.Listbox(f, width=17, height=len(PAGES), relief="flat", highlightthickness=0, borderwidth=0, activestyle="none", exportselection=False, font=("Segoe UI", 12))
+        self.keys = [k for k in PAGES if k != "ai" or app.expert]      # KI gibt es nur in „Experte“
+        self.nav = tk.Listbox(f, width=17, height=len(self.keys), relief="flat", highlightthickness=0, borderwidth=0, activestyle="none", exportselection=False, font=("Segoe UI", 12))
         self.nav.pack(side="left", fill="y", padx=(0, 16))
         self.nav.log_name = "Bereich"
-        self.nav.bind("<<ListboxSelect>>", lambda e: self.nav.curselection() and self.open(list(PAGES)[self.nav.curselection()[0]]))
+        self.nav.bind("<<ListboxSelect>>", lambda e: self.nav.curselection() and self.open(self.keys[self.nav.curselection()[0]]))
         app.texts_extra.append(self.nav)
         self.nav.bind("<Destroy>", lambda e: self.nav in app.texts_extra and app.texts_extra.remove(self.nav))
         self.stage = ttk.Frame(f)
@@ -73,14 +76,15 @@ class Settings(tk.Toplevel):
         self.stage.grid_columnconfigure(0, weight=1)
         self.pages: dict[str, ttk.Frame] = {}
         self.notes: list[ttk.Label] = []
-        for key, name in PAGES.items():
+        for key in self.keys:
+            name = PAGES[key]
             self.pages[key] = ttk.Frame(self.stage)
             ttk.Label(self.pages[key], text=name, style="Title.TLabel").pack(anchor="w", pady=(0, 6))
             getattr(self, "_page_" + key)(self.pages[key])
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
         self.now = ""
-        self.open(page if page in PAGES else app.cfg.get("settings_page") if app.cfg.get("settings_page") in PAGES else "general")
+        self.open(page if page in self.keys else app.cfg.get("settings_page") if app.cfg.get("settings_page") in self.keys else "general")
         app.apply_theme()                                    # ruft auch relabel
         self.relabel()
         self._watch()
@@ -97,8 +101,8 @@ class Settings(tk.Toplevel):
             if self.app.cfg.get("settings_page") != key:
                 self.app.set_option("settings_page", key)
         self.nav.selection_clear(0, "end")
-        self.nav.selection_set(list(PAGES).index(key))
-        self.nav.activate(list(PAGES).index(key))
+        self.nav.selection_set(self.keys.index(key))
+        self.nav.activate(self.keys.index(key))
 
     def _fit(self):
         """So groß wie der größte Bereich, dann ändert sich beim Wechseln nichts."""
@@ -152,6 +156,13 @@ class Settings(tk.Toplevel):
         place = self.item(page, "Sprache", "Gilt für das Werkzeug. Berichte fürs Forum bleiben englisch.")
         self.picker = lang.Picker(place, app._flags, app.set_language, lambda: app.pal)
         self.picker.pack()
+        self.row_lang = ttk.Frame(page)
+        self.lbl_lang = ttk.Label(self.row_lang, style="Muted.TLabel", wraplength=int(460 * app.scale), justify="left")
+        self.lbl_lang.pack(side="left", fill="x", expand=True)
+        ttk.Button(self.row_lang, text="✏ Falschen Text melden …", style="Small.TButton", command=lambda: wrongtext.show(app)).pack(side="right", anchor="n", padx=(16, 0))
+        self.at_lang = ttk.Frame(page)                       # hält den Platz: Die Zeile steht nur da, wenn es etwas zu sagen gibt
+        self.at_lang.pack(fill="x")
+        self._lang_note()
         place = self.item(page, "Fassung der Mod", "Welche du gerade spielst und prüfst")
         self.cmb_edition = self._box(place, 34, lambda i: self._choose_edition())
         self.lbl_misfit = ttk.Label(page, wraplength=int(680 * app.scale), justify="left")
@@ -163,6 +174,13 @@ class Settings(tk.Toplevel):
         self._spell_state()
         place = self.item(page, "Editor für die Testmod", "Damit öffnen sich deine Kopien. Der eingebaute zeigt die Lösung der Analyse und den Unterschied zum Original daneben.")
         self.cmb_editor = self._box(place, 34, self._choose_editor)
+
+    def _lang_note(self):
+        text = lang.note(lang.current)
+        self.lbl_lang.configure(text=text)
+        self.row_lang.pack(fill="x", pady=(0, 10), before=self.at_lang) if text else self.row_lang.pack_forget()
+        if hasattr(self, "lbl_about"):
+            self.lbl_about.configure(text=text)
 
     def _editors(self) -> list[tuple[str, str]]:
         """(Wert, Name) der Auswahl. Ein selbst gewähltes Programm bleibt in der Liste."""
@@ -281,6 +299,7 @@ class Settings(tk.Toplevel):
                     self.ways[text] = lbl
         row = ttk.Frame(page)
         row.pack(fill="x", pady=(6, 0))
+        ttk.Button(row, text="🧭 Experte einrichten …", command=self._expert).pack(side="left", padx=(0, 6))
         ttk.Button(row, text="ChatGPT: So geht es", command=lambda: messagebox.showinfo("ChatGPT: So geht es", self.HOW, parent=self)).pack(side="left")
         ttk.Separator(page).pack(fill="x", pady=(8, 8))
         self._ways()
@@ -292,8 +311,14 @@ class Settings(tk.Toplevel):
             self._cloud(page, p)
         self.roll.canvas.configure(height=int(300 * self.app.scale))
 
+    def _expert(self):
+        import setupwin
+        setupwin.show(self.app)
+
     def _ways(self):
         """Zustand je KI. Gefragt wird dafür keine."""
+        if not hasattr(self, "ways"):                        # in dieser Stufe gibt es den Bereich KI nicht
+            return
         app = self.app
         n = len(getattr(app, "_engines", ([], False))[0])
         said = {"local": (f"bereit, {n} Modelle" if n != 1 else "bereit, 1 Modell") if n else "Ollama antwortet nicht", "claude": "gefunden" if app.engine_ready("claude") else "nicht gefunden", "paste": "geht immer", "paste2": "geht immer"}
@@ -339,7 +364,7 @@ class Settings(tk.Toplevel):
 
     def _cloud_show(self):
         self._ways()
-        for engine, w in self.clouds.items():
+        for engine, w in getattr(self, "clouds", {}).items():
             p, has_key = cloud.PROVIDERS[engine], cloud.ready(engine)
             w["cmb"].configure(values=[m.id + (f" ({tr(m.note)})" if m.note else "") for m in p.models])
             w["cmb"].current(p.models.index(cloud.model(p, self.app.cfg)))
@@ -417,6 +442,8 @@ class Settings(tk.Toplevel):
 
     def _page_care(self, page):
         app = self.app
+        if newversion.packed():                              # wer es über Fork holt, bekommt neue Versionen dort
+            ttk.Button(self.item(page, "Neue Version", "Sieht bei GitHub nach und spielt sie auf Wunsch ein. Vorher wird der alte Stand gesichert."), text="⬆ Nach neuer Version sehen …", command=lambda: newversion.show(app)).pack()
         for title, note, text, command in (("Läuft alles?", "Ordner, Git, KI, Wörterbücher, Platz und Fälle. Liest nur und kostet nichts.", "🔎 Einrichtung prüfen", app.show_checkup),
                                            ("Problem mit A.R.G.U.S.?", "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.", "🛠 Problem melden …", app.show_trouble),
                                            ("Debug-Ordner", "Alte Protokolle löschen, nach einer Vorschau.", "🧹 Debug-Ordner aufräumen", lambda: debugclean.Window(app)),
@@ -427,6 +454,9 @@ class Settings(tk.Toplevel):
         app = self.app
         app.version_button(self.item(page, "Version", "Was in jeder Version dazugekommen ist")).pack()
         ttk.Button(self.item(page, "Problem mit A.R.G.U.S.?", "Für Fehler im Werkzeug selbst, nicht in der Mod"), text="🛠 Problem melden …", command=app.show_trouble).pack()
+        self.lbl_about = ttk.Label(page, style="Muted.TLabel", wraplength=int(680 * app.scale), justify="left")
+        self.lbl_about.pack(anchor="w")
+        self._lang_note()
         brand.about(page, app)
 
     def _look(self, key: str, value: str):
@@ -527,6 +557,7 @@ class Settings(tk.Toplevel):
     def relabel(self):
         """Nach einem Wechsel von Sprache, Farbe oder Form."""
         self.picker.show()
+        self._lang_note()
         cfg = self.app.cfg
         for (key, value), b in self.btn_looks.items():       # Farben in der Form von jetzt, Formen in der Farbe von jetzt
             img = sample.show(self.app, f"{key} {value}", *((value, cfg["form"]) if key == "theme" else (cfg["theme"], value)))
@@ -547,9 +578,9 @@ class Settings(tk.Toplevel):
             ok = folder_ok(var.get(), sub)
             fine = fine and ok
             mark.configure(text="✓" if ok else "✗", foreground=self.app.pal["ok" if ok else "bad"])
-        at = list(PAGES).index(self.now)
+        at = self.keys.index(self.now)
         self.nav.delete(0, "end")
-        for key, name in PAGES.items():
+        for key, name in ((k, PAGES[k]) for k in self.keys):
             self.nav.insert("end", f" {tr(name)}" + ("  ⚠" if key == "folders" and not fine else ""))
         self.nav.selection_set(at)
         self.nav.activate(at)

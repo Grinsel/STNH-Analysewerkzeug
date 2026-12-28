@@ -248,7 +248,7 @@ class InTheTool(AppCase):
 
     def test_small_cases_and_claude_as_before(self):
         app = self.app
-        with mock.patch.object(app, "run_ai") as run, mock.patch.object(app, "may_ask", lambda *a: True):
+        with mock.patch.object(app, "run_ai") as run, mock.patch.object(app, "may_ask", lambda *a: True), mock.patch.object(app, "engine_ready", lambda e: True):
             app.analyse_bug("claude")
             app.var_task.set("nur eine Frage?")
             app.analyse_bug("ollama")

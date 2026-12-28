@@ -6035,10 +6035,6 @@
   "en": "short, e.g. Borg end event shows no empire name (this is how your lists show it)",
   "fi": "lyhyt, esim. Borgien loppu-tapahtuma ei näytä imperiumin nimeä (näin se näkyy luetteloissasi)"
  },
- "leer = der Titel darüber, „🌐 Felder ins Englische“ übersetzt ihn hierher": {
-  "en": "empty = the title above, \"🌐 Fields to English\" translates it into this field",
-  "fi": "tyhjä = yllä oleva otsikko, \"🌐 Kentät englanniksi\" kääntää sen tähän"
- },
  "bereit": {
   "en": "ready",
   "fi": "valmis"
@@ -12978,5 +12974,485 @@
  "Nach dem Eintragen des Links mit Enter öffnet sich die Vorschau. Gemeldet wird erst dort": {
   "en": "After entering the link and pressing Enter, the preview opens. It is only reported there",
   "fi": "Kun linkki on lisätty ja painat Enter, esikatselu avautuu. Ilmoitus tehdään vasta siellä"
+ },
+ "Fälle markieren (mehrere: Strg oder Umschalt + Klick), dann erscheinen hier Status setzen, Tags und Zusammenlegen.": {
+  "en": "Select cases (several: Ctrl or Shift + click), then set status, tags and merge appear here.",
+  "fi": "Valitse tapauksia (useita: Ctrl tai Shift + napsautus), niin tähän tulevat tilan asettaminen, tunnisteet ja yhdistäminen."
+ },
+ "Wie weiter: Antwort schreiben, kopieren und im Beitrag einfügen.": {
+  "en": "Next: write an answer, copy it and paste it into the post.",
+  "fi": "Seuraavaksi: kirjoita vastaus, kopioi se ja liitä viestiin."
+ },
+ "Leer. Hier steht eine Erklärung, wenn eine KI die Nachricht geprüft hat (Stufe „Experte“).": {
+  "en": "Empty. An explanation appears here when an AI has checked the message (level “Expert”).",
+  "fi": "Tyhjä. Tähän tulee selitys, kun tekoäly on tarkistanut viestin (taso ”Asiantuntija”)."
+ },
+ "Kein Fehler, sondern eine Idee? Beschreibung und Bericht kommen in die drei Felder des Vorschlags. Bitte auf Englisch schreiben, der Kanal ist englisch. Der Fall bleibt erhalten und verweist danach auf den Vorschlag.": {
+  "en": "Not a bug but an idea? Description and report go into the three fields of the suggestion. Please write in English, the channel is English. The case stays and then points to the suggestion.",
+  "fi": "Ei virhe vaan idea? Kuvaus ja raportti menevät ehdotuksen kolmeen kenttään. Kirjoita englanniksi, kanava on englanninkielinen. Tapaus säilyy ja viittaa sitten ehdotukseen."
+ },
+ "Texte aus dem Fall übernehmen": {
+  "en": "Take over the texts from the case",
+  "fi": "Ota tekstit tapauksesta"
+ },
+ "Ablauf: Im Spiel Win + Shift + S → Bereich wählen → hier „Bild aus Zwischenablage“. Den wichtigsten Text aus dem Bild bitte in die Beschreibung tippen. Danach „Im Mod suchen“.": {
+  "en": "Steps: in the game Win + Shift + S → choose an area → here “Picture from clipboard”. Please type the most important text from the picture into the description. Then “Search the mod”.",
+  "fi": "Vaiheet: pelissä Win + Shift + S → valitse alue → täällä ”Kuva leikepöydältä”. Kirjoita kuvan tärkein teksti kuvaukseen. Sitten ”Etsi modista”."
+ },
+ "leer = der Titel darüber. Das Forum ist englisch": {
+  "en": "empty = the title above. The forum is in English",
+  "fi": "tyhjä = yllä oleva otsikko. Foorumi on englanninkielinen"
+ },
+ "Bitte auf Englisch schreiben oder selbst übersetzen, das Forum ist englisch. Texte aus dem Spiel in Anführungszeichen dürfen bleiben.": {
+  "en": "Please write in English or translate it yourself, the forum is in English. Texts from the game in quotation marks may stay.",
+  "fi": "Kirjoita englanniksi tai käännä itse, foorumi on englanninkielinen. Pelin tekstit lainausmerkeissä saavat jäädä."
+ },
+ "4. Bugreport (Reiter oben)": {
+  "en": "4. Bug report (tab above)",
+  "fi": "4. Vikaraportti (välilehti ylhäällä)"
+ },
+ "5. Antwort der Entwickler": {
+  "en": "5. Answer from the developers",
+  "fi": "5. Kehittäjien vastaus"
+ },
+ "„Fortgeschritten“ ist jetzt einfacher und kommt ganz ohne KI aus. Nach „Experte“ umgezogen sind die Analyse mit lokaler KI, Claude und Gemini, das Übersetzen, die Reiter Lokalisierung, Events & Flags, Texte & Vorschau, MIDAS und die Benchmarks.\n\nDeine Fälle und Analysen sind alle noch da.\n\nZu „Experte“ wechseln?": {
+  "en": "“Advanced” is now simpler and works entirely without AI. Moved to “Expert”: the analysis with local AI, Claude and Gemini, translating, the tabs Localisation, Events & Flags, Texts & Preview, MIDAS and the benchmarks.\n\nAll your cases and analyses are still there.\n\nSwitch to “Expert”?",
+  "fi": "”Edistynyt” on nyt yksinkertaisempi ja toimii kokonaan ilman tekoälyä. ”Asiantuntijaan” siirtyivät analyysi paikallisella tekoälyllä, Claudella ja Geminillä, kääntäminen, välilehdet Lokalisointi, Tapahtumat ja liput, Tekstit ja esikatselu, MIDAS sekä suorituskykytestit.\n\nKaikki tapauksesi ja analyysisi ovat tallella.\n\nVaihdetaanko ”Asiantuntijaan”?"
+ },
+ "„{}“ gibt es nur in der Stufe „Experte“.\n\nJetzt umschalten? Der offene Fall bleibt, wie er ist.": {
+  "en": "“{}” only exists in the level “Expert”.\n\nSwitch now? The open case stays as it is.",
+  "fi": "”{}” on vain tasolla ”Asiantuntija”.\n\nVaihdetaanko nyt? Avoin tapaus säilyy ennallaan."
+ },
+ "Das gibt es nur in der Stufe „Experte“.\n\nJetzt umschalten? Der offene Fall bleibt, wie er ist.": {
+  "en": "This only exists in the level “Expert”.\n\nSwitch now? The open case stays as it is.",
+  "fi": "Tämä on vain tasolla ”Asiantuntija”.\n\nVaihdetaanko nyt? Avoin tapaus säilyy ennallaan."
+ },
+ "Stufe „Experte“": {
+  "en": "Level “Expert”",
+  "fi": "Taso ”Asiantuntija”"
+ },
+ "In dieser Stufe wird keine KI gefragt.": {
+  "en": "No AI is asked in this level.",
+  "fi": "Tällä tasolla ei kysytä tekoälyltä."
+ },
+ "Neu in dieser Version": {
+  "en": "New in this version",
+  "fi": "Uutta tässä versiossa"
+ },
+ "Claude Code wurde nicht gefunden. Unter ⚙ Einstellungen, „KI“ hilft „Experte einrichten“.": {
+  "en": "Claude Code was not found. “Set up Expert” under ⚙ Settings, “AI” helps.",
+  "fi": "Claude Codea ei löytynyt. ”Asiantuntijan käyttöönotto” kohdassa ⚙ Asetukset, ”Tekoäly” auttaa."
+ },
+ "🧭 Experte einrichten …": {
+  "en": "🧭 Set up Expert …",
+  "fi": "🧭 Asiantuntijan käyttöönotto …"
+ },
+ "Experte einrichten": {
+  "en": "Set up Expert",
+  "fi": "Asiantuntijan käyttöönotto"
+ },
+ "Liest Event-ID und Text aus Bildern.": {
+  "en": "Reads event ID and text from pictures.",
+  "fi": "Lukee tapahtumatunnuksen ja tekstin kuvista."
+ },
+ "Mit echten Fällen gemessen, das empfohlene Modell.": {
+  "en": "Measured with real cases, the recommended model.",
+  "fi": "Mitattu oikeilla tapauksilla, suositeltu malli."
+ },
+ "Kleiner. Mit diesem Werkzeug nicht gemessen.": {
+  "en": "Smaller. Not measured with this tool.",
+  "fi": "Pienempi. Ei mitattu tällä työkalulla."
+ },
+ "Am kleinsten. Mit diesem Werkzeug nicht gemessen, bei schwierigen Fällen hilft es wenig.": {
+  "en": "Smallest. Not measured with this tool, helps little with difficult cases.",
+  "fi": "Pienin. Ei mitattu tällä työkalulla, vaikeissa tapauksissa siitä on vain vähän apua."
+ },
+ "Ab {} GB Grafikspeicher.": {
+  "en": "From {} GB of graphics memory.",
+  "fi": "Vähintään {} Gt näyttömuistia."
+ },
+ "✓ schon da": {
+  "en": "✓ already there",
+  "fi": "✓ on jo"
+ },
+ "– fehlt": {
+  "en": "– missing",
+  "fi": "– puuttuu"
+ },
+ "wird geprüft …": {
+  "en": "checking …",
+  "fi": "tarkistetaan …"
+ },
+ "Ollama ist ein kostenloses Programm. Es lässt eine KI auf deinem PC laufen, ohne Konto. Deine Texte bleiben dabei hier.\n\nDu brauchst Windows 10 (22H2) oder neuer, etwa 4 GB Platz und für ein brauchbares Tempo eine Grafikkarte mit viel Speicher. Administratorrechte sind nicht nötig. Auf der Seite „Download“ klicken, die Datei öffnen und hierher zurückkommen.": {
+  "en": "Ollama is a free program. It runs an AI on your PC, without an account. Your texts stay here.\n\nYou need Windows 10 (22H2) or newer, about 4 GB of space and, for usable speed, a graphics card with plenty of memory. Administrator rights are not needed. Click “Download” on the page, open the file and come back here.",
+  "fi": "Ollama on ilmainen ohjelma. Se ajaa tekoälyä tietokoneellasi ilman tiliä. Tekstisi pysyvät täällä.\n\nTarvitset Windows 10:n (22H2) tai uudemman, noin 4 Gt tilaa ja kelvolliseen nopeuteen näytönohjaimen, jossa on paljon muistia. Järjestelmänvalvojan oikeuksia ei tarvita. Napsauta sivulla ”Download”, avaa tiedosto ja palaa tänne."
+ },
+ "Das Modell ist die eigentliche KI. Je größer, desto besser die Antworten, aber es muss in den Speicher deiner Grafikkarte passen. Sonst wird es sehr langsam.": {
+  "en": "The model is the actual AI. The larger, the better the answers, but it must fit into the memory of your graphics card. Otherwise it becomes very slow.",
+  "fi": "Malli on varsinainen tekoäly. Mitä suurempi, sitä paremmat vastaukset, mutta sen täytyy mahtua näytönohjaimesi muistiin. Muuten siitä tulee hyvin hidas."
+ },
+ "Nicht nötig. Es liest den Text aus deinen Bildern vor und schreibt ihn in die Beschreibung. Ohne es tippst du das Wichtigste selbst ab.": {
+  "en": "Not necessary. It reads the text in your pictures and writes it into the description. Without it you type the most important part yourself.",
+  "fi": "Ei välttämätön. Se lukee tekstin kuvistasi ja kirjoittaa sen kuvaukseen. Ilman sitä kirjoitat tärkeimmän itse."
+ },
+ "Claude findet schwierige Ursachen am besten und prüft, was die lokale KI sagt. Claude Code ist ein Programm von Anthropic. Es braucht ein bezahltes Konto (zum Beispiel Pro oder Max), und jede Anfrage kostet Kontingent. Das Werkzeug fragt vorher.\n\nAuf der Seite steht, wie man es installiert. Danach einmal das Programm „claude“ starten und im Browser anmelden. Das Werkzeug meldet dich nirgends an.": {
+  "en": "Claude is best at finding difficult causes and checks what the local AI says. Claude Code is a program by Anthropic. It needs a paid account (for example Pro or Max), and every request uses quota. The tool asks first.\n\nThe page explains how to install it. Then start the program “claude” once and sign in in the browser. The tool does not sign you in anywhere.",
+  "fi": "Claude löytää vaikeat syyt parhaiten ja tarkistaa, mitä paikallinen tekoäly sanoo. Claude Code on Anthropicin ohjelma. Se tarvitsee maksullisen tilin (esimerkiksi Pro tai Max), ja jokainen pyyntö kuluttaa kiintiötä. Työkalu kysyy ensin.\n\nSivulla kerrotaan asennus. Käynnistä sitten ohjelma ”claude” kerran ja kirjaudu selaimessa. Työkalu ei kirjaa sinua minnekään."
+ },
+ "Nicht nötig. Gemini ist die KI von Google und braucht einen eigenen Schlüssel. Ausschnitte der Mod und deine Beschreibung gehen dabei an Google. Je nach Konto darf Google sie weiterverwenden, die Bedingungen stehen unter ⚙ Einstellungen, „KI“. Dort trägst du auch den Schlüssel ein.": {
+  "en": "Not necessary. Gemini is Google's AI and needs its own key. Excerpts of the mod and your description go to Google. Depending on the account, Google may use them further, the terms are under ⚙ Settings, “AI”. You also enter the key there.",
+  "fi": "Ei välttämätön. Gemini on Googlen tekoäly ja tarvitsee oman avaimen. Otteita modista ja kuvauksesi menevät Googlelle. Tilistä riippuen Google saa käyttää niitä edelleen, ehdot ovat kohdassa ⚙ Asetukset, ”Tekoäly”. Sinne syötät myös avaimen."
+ },
+ "Wie viel Speicher deine Grafikkarte hat, ließ sich nicht lesen. Vorgeschlagen ist das kleinste Modell.": {
+  "en": "The memory of your graphics card could not be read. The smallest model is suggested.",
+  "fi": "Näytönohjaimesi muistia ei voitu lukea. Ehdotuksena on pienin malli."
+ },
+ "Deine Grafikkarte hat {} GB. Auch das kleinste Modell passt nicht ganz hinein und wird langsam sein. „Experte“ geht auch ohne lokale KI.": {
+  "en": "Your graphics card has {} GB. Even the smallest model does not fit completely and will be slow. “Expert” also works without a local AI.",
+  "fi": "Näytönohjaimessasi on {} Gt. Pieninkään malli ei mahdu kokonaan ja on hidas. ”Asiantuntija” toimii myös ilman paikallista tekoälyä."
+ },
+ "Deine Grafikkarte hat {} GB, dazu passt {}.": {
+  "en": "Your graphics card has {} GB, {} fits.",
+  "fi": "Näytönohjaimessasi on {} Gt, siihen sopii {}."
+ },
+ "In deinen Benchmarks fand es {} von {} Fehlern.": {
+  "en": "In your benchmarks it found {} of {} bugs.",
+  "fi": "Suorituskykytesteissäsi se löysi {}/{} virhettä."
+ },
+ "{} von {} Analysen waren richtig.": {
+  "en": "{} of {} analyses were right.",
+  "fi": "{}/{} analyysia oli oikein."
+ },
+ "Ollama hat den Download nicht abgeschlossen. Bitte noch einmal versuchen, er geht dort weiter.": {
+  "en": "Ollama did not finish the download. Please try again, it continues from there.",
+  "fi": "Ollama ei saanut latausta valmiiksi. Yritä uudelleen, se jatkuu siitä."
+ },
+ "Überspringen": {
+  "en": "Skip",
+  "fi": "Ohita"
+ },
+ "↗ Seite von Ollama öffnen": {
+  "en": "↗ Open the Ollama page",
+  "fi": "↗ Avaa Ollaman sivu"
+ },
+ "↗ Anleitung von Anthropic öffnen": {
+  "en": "↗ Open Anthropic's guide",
+  "fi": "↗ Avaa Anthropicin ohje"
+ },
+ "⚙ Einstellungen, „KI“ öffnen": {
+  "en": "⚙ Open Settings, “AI”",
+  "fi": "⚙ Avaa Asetukset, ”Tekoäly”"
+ },
+ "Schon auf diesem PC:": {
+  "en": "Already on this PC:",
+  "fi": "Jo tällä tietokoneella:"
+ },
+ "Dieses benutzen": {
+  "en": "Use this one",
+  "fi": "Käytä tätä"
+ },
+ "⬇ Herunterladen": {
+  "en": "⬇ Download",
+  "fi": "⬇ Lataa"
+ },
+ "Dafür muss Ollama laufen, siehe den ersten Schritt.": {
+  "en": "Ollama must be running for this, see the first step.",
+  "fi": "Tähän Ollaman on oltava käynnissä, katso ensimmäinen vaihe."
+ },
+ "Zu wenig Platz: frei sind {} GB, nötig {} GB.": {
+  "en": "Not enough space: {} GB free, {} GB needed.",
+  "fi": "Liian vähän tilaa: vapaana {} Gt, tarvitaan {} Gt."
+ },
+ "Frei sind {} GB. Geladen wird erst mit dem Klick.": {
+  "en": "{} GB are free. The download only starts when you click.",
+  "fi": "Vapaana {} Gt. Lataus alkaa vasta napsautuksesta."
+ },
+ "Geladen wird erst mit dem Klick.": {
+  "en": "The download only starts when you click.",
+  "fi": "Lataus alkaa vasta napsautuksesta."
+ },
+ "Abgebrochen. Beim nächsten Mal geht es dort weiter.": {
+  "en": "Cancelled. Next time it continues from there.",
+  "fi": "Keskeytetty. Ensi kerralla se jatkuu siitä."
+ },
+ "{}: {} von {} GB": {
+  "en": "{}: {} of {} GB",
+  "fi": "{}: {}/{} Gt"
+ },
+ "{} ist geladen.": {
+  "en": "{} is downloaded.",
+  "fi": "{} on ladattu."
+ },
+ "Dafür fehlt Claude Code.": {
+  "en": "Claude Code is missing for this.",
+  "fi": "Tähän puuttuu Claude Code."
+ },
+ "Dafür fehlt die lokale KI: Entweder läuft Ollama nicht, oder es ist noch kein Modell da.": {
+  "en": "The local AI is missing for this: either Ollama is not running, or there is no model yet.",
+  "fi": "Tähän puuttuu paikallinen tekoäly: joko Ollama ei ole käynnissä tai mallia ei vielä ole."
+ },
+ "Dafür fehlt der Schlüssel für Gemini.": {
+  "en": "The key for Gemini is missing for this.",
+  "fi": "Tähän puuttuu Geminin avain."
+ },
+ "Fehler melden, Schritt für Schritt.": {
+  "en": "Report bugs, step by step.",
+  "fi": "Ilmoita virheitä vaihe vaiheelta."
+ },
+ "Selbst suchen, viele Meldungen verwalten.": {
+  "en": "Search yourself, manage many reports.",
+  "fi": "Etsi itse, hallitse monia ilmoituksia."
+ },
+ "Mit KI, für die Fehlersuche im Code.": {
+  "en": "With AI, for finding bugs in the code.",
+  "fi": "Tekoälyn kanssa, virheiden etsintään koodista."
+ },
+ "Mehr brauchst du nicht zu installieren.": {
+  "en": "You do not need to install anything else.",
+  "fi": "Muuta sinun ei tarvitse asentaa."
+ },
+ "Braucht weitere Programme.": {
+  "en": "Needs further programs.",
+  "fi": "Tarvitsee lisää ohjelmia."
+ },
+ "Willkommen bei A.R.G.U.S.": {
+  "en": "Welcome to A.R.G.U.S.",
+  "fi": "Tervetuloa A.R.G.U.S.-työkaluun"
+ },
+ "Hier anfangen": {
+  "en": "Start here",
+  "fi": "Aloita tästä"
+ },
+ "Auswählen": {
+  "en": "Choose",
+  "fi": "Valitse"
+ },
+ "Das Werkzeug hilft dir, Fehler in Star Trek: New Horizons zu finden und zu melden. Wie möchtest du anfangen? Umschalten geht jederzeit.": {
+  "en": "The tool helps you find and report bugs in Star Trek: New Horizons. How would you like to start? You can switch at any time.",
+  "fi": "Työkalu auttaa sinua löytämään ja ilmoittamaan virheitä Star Trek: New Horizonsissa. Miten haluat aloittaa? Voit vaihtaa milloin tahansa."
+ },
+ "Ollama meldet: {}": {
+  "en": "Ollama says: {}",
+  "fi": "Ollama ilmoittaa: {}"
+ },
+ "Was ist wahrscheinlich kaputt?": {
+  "en": "What is probably broken?",
+  "fi": "Mikä on todennäköisesti rikki?"
+ },
+ "Erledigt seit dem letzten Vergleich": {
+  "en": "Done since the last comparison",
+  "fi": "Valmiina edellisen vertailun jälkeen"
+ },
+ "Bekanntes ausblenden": {
+  "en": "Hide known ones",
+  "fi": "Piilota tunnetut"
+ },
+ "🔬 In MIDAS weiter prüfen": {
+  "en": "🔬 Check further in MIDAS",
+  "fi": "🔬 Tarkista lisää MIDASissa"
+ },
+ "Dort stehen die wahrscheinlich kaputten Stellen als Karten, für dich, die lokale KI oder Claude": {
+  "en": "The places that are probably broken are there as cards, for you, the local AI or Claude",
+  "fi": "Todennäköisesti rikkinäiset kohdat ovat siellä kortteina, sinulle, paikalliselle tekoälylle tai Claudelle"
+ },
+ "🪐 Fassungen vergleichen …": {
+  "en": "🪐 Compare versions …",
+  "fi": "🪐 Vertaa versioita …"
+ },
+ "Zwei Fassungen des Grundspiels vergleichen. Danach stehen die Funde hier": {
+  "en": "Compare two versions of the base game. The findings are here afterwards",
+  "fi": "Vertaa kahta peruspelin versiota. Löydöt ovat sen jälkeen täällä"
+ },
+ "Sehe nach, was davon kaputt sein kann …": {
+  "en": "Checking what may be broken …",
+  "fi": "Tarkistan, mikä voi olla rikki …"
+ },
+ "Seit Mod-Version {} vom {}: {} erledigt, {} geblieben, {} neu.": {
+  "en": "Since mod version {} of {}: {} done, {} remaining, {} new.",
+  "fi": "Modiversion {} ({}) jälkeen: {} valmiina, {} jäljellä, {} uutta."
+ },
+ "Weggefallen, noch benutzt": {
+  "en": "Removed, still used",
+  "fi": "Poistettu, yhä käytössä"
+ },
+ "Neues fehlt in der Fassung der Mod": {
+  "en": "The mod's version lacks something new",
+  "fi": "Modin versiosta puuttuu uutta"
+ },
+ "Diesen Text gibt es im Grundspiel nicht mehr, die Mod benutzt ihn noch: {}": {
+  "en": "This text no longer exists in the base game, the mod still uses it: {}",
+  "fi": "Tätä tekstiä ei enää ole peruspelissä, modi käyttää sitä yhä: {}"
+ },
+ "Das gibt es im Grundspiel nicht mehr, die Mod benutzt es noch: {}": {
+  "en": "This no longer exists in the base game, the mod still uses it: {}",
+  "fi": "Tätä ei enää ole peruspelissä, modi käyttää sitä yhä: {}"
+ },
+ "Der Text ist im Grundspiel neu. Die Mod ersetzt diese ganze Datei, und dort fehlt er: Im Spiel steht dann der rohe Schlüssel": {
+  "en": "The text is new in the base game. The mod replaces this whole file, and it is missing there: the game then shows the raw key",
+  "fi": "Teksti on uusi peruspelissä. Modi korvaa koko tiedoston, ja siitä se puuttuu: pelissä näkyy silloin raaka avain"
+ },
+ "Das ist im Grundspiel neu. Die Mod ersetzt diese ganze Datei, und dort fehlt es": {
+  "en": "This is new in the base game. The mod replaces this whole file, and it is missing there",
+  "fi": "Tämä on uutta peruspelissä. Modi korvaa koko tiedoston, ja siitä se puuttuu"
+ },
+ "Das Grundspiel hat hier etwas hinzugefügt, das der Fassung der Mod fehlt: {}": {
+  "en": "The base game has added something here that the mod's version lacks: {}",
+  "fi": "Peruspeli on lisännyt tähän jotain, mikä puuttuu modin versiosta: {}"
+ },
+ "Update des Grundspiels": {
+  "en": "Base game update",
+  "fi": "Peruspelin päivitys"
+ },
+ "❓ Anleitung": {
+  "en": "❓ Guide",
+  "fi": "❓ Opas"
+ },
+ "❓ Anleitung für Anfänger": {
+  "en": "❓ Guide for beginners",
+  "fi": "❓ Opas aloittelijoille"
+ },
+ "Antwort der Entwickler": {
+  "en": "Answer from the developers",
+  "fi": "Kehittäjien vastaus"
+ },
+ "Mit KI übersetzt, nicht von Muttersprachlern geprüft.": {
+  "en": "Translated by AI, not checked by native speakers.",
+  "fi": "Tekoälyn kääntämä, äidinkielisten tarkistamaton."
+ },
+ "Mit KI übersetzt, nicht von Muttersprachlern geprüft. Wie gut die lokale KI in dieser Sprache antwortet, ist nicht gemessen.": {
+  "en": "Translated by AI, not checked by native speakers. How well the local AI answers in this language has not been measured.",
+  "fi": "Tekoälyn kääntämä, äidinkielisten tarkistamaton. Paikallisen tekoälyn vastausten laatua tällä kielellä ei ole mitattu."
+ },
+ "Nur Reiter und wichtige Knöpfe, alles andere bleibt Englisch. Qapla'!": {
+  "en": "Only tabs and important buttons, everything else stays English. Qapla'!",
+  "fi": "Vain välilehdet ja tärkeät painikkeet, kaikki muu pysyy englanniksi. Qapla'!"
+ },
+ "✏ Falschen Text melden …": {
+  "en": "✏ Report a wrong text …",
+  "fi": "✏ Ilmoita väärästä tekstistä …"
+ },
+ "Falschen Text melden": {
+  "en": "Report a wrong text",
+  "fi": "Ilmoita väärästä tekstistä"
+ },
+ "1. Welcher Text ist falsch? Suchen oder abtippen:": {
+  "en": "1. Which text is wrong? Search for it or type it:",
+  "fi": "1. Mikä teksti on väärin? Etsi tai kirjoita se:"
+ },
+ "2. Wie muss es heißen?": {
+  "en": "2. What should it say?",
+  "fi": "2. Miten sen pitäisi olla?"
+ },
+ "3. Das steht dann im Bericht. Er ist öffentlich, verschickt wird nichts von selbst:": {
+  "en": "3. This is what the report will say. It is public, nothing is sent automatically:",
+  "fi": "3. Tämä tulee raporttiin. Se on julkinen, mitään ei lähetetä itsestään:"
+ },
+ "🌐 Auf GitHub öffnen": {
+  "en": "🌐 Open on GitHub",
+  "fi": "🌐 Avaa GitHubissa"
+ },
+ "Kopiert.": {
+  "en": "Copied.",
+  "fi": "Kopioitu."
+ },
+ "Kopiert. Im Browser in das große Textfeld klicken, Strg + A, dann Strg + V, und selbst abschicken.": {
+  "en": "Copied. In the browser, click the large text field, press Ctrl + A, then Ctrl + V, and submit it yourself.",
+  "fi": "Kopioitu. Napsauta selaimessa suurta tekstikenttää, paina Ctrl + A, sitten Ctrl + V, ja lähetä itse."
+ },
+ "Zu jeder Stufe gibt es eine eigene. Später öffnet sie der Knopf „❓ Anleitung“.": {
+  "en": "There is one for each level. Later the button “❓ Guide” opens it.",
+  "fi": "Jokaiselle tasolle on oma opas. Myöhemmin sen avaa painike ”❓ Opas”."
+ },
+ "Neue Version": {
+  "en": "New version",
+  "fi": "Uusi versio"
+ },
+ "⬆ Nach neuer Version sehen …": {
+  "en": "⬆ Check for a new version …",
+  "fi": "⬆ Tarkista uusi versio …"
+ },
+ "Sieht bei GitHub nach und spielt sie auf Wunsch ein. Vorher wird der alte Stand gesichert.": {
+  "en": "Checks GitHub and installs it if you want. The old state is backed up first.",
+  "fi": "Tarkistaa GitHubista ja asentaa halutessasi. Vanha tila varmuuskopioidaan ensin."
+ },
+ "Sehe nach …": {
+  "en": "Checking …",
+  "fi": "Tarkistan …"
+ },
+ "Deine Fälle, Bilder, Vorschläge und Einstellungen bleiben, wie sie sind. Vorher wird der alte Stand gesichert.": {
+  "en": "Your cases, images, suggestions and settings stay as they are. The old state is backed up first.",
+  "fi": "Tapauksesi, kuvasi, ehdotuksesi ja asetuksesi säilyvät ennallaan. Vanha tila varmuuskopioidaan ensin."
+ },
+ "⬆ Einspielen und neu starten": {
+  "en": "⬆ Install and restart",
+  "fi": "⬆ Asenna ja käynnistä uudelleen"
+ },
+ "Version {} ist die neueste.": {
+  "en": "Version {} is the latest.",
+  "fi": "Versio {} on uusin."
+ },
+ "Es ist noch keine Version als Paket veröffentlicht.": {
+  "en": "No version has been published as a package yet.",
+  "fi": "Yhtään versiota ei ole vielä julkaistu pakettina."
+ },
+ "Version {} ist da, du hast {}. Zu laden sind {} MB.": {
+  "en": "Version {} is available, you have {}. The download is {} MB.",
+  "fi": "Versio {} on saatavilla, sinulla on {}. Ladattavaa on {} Mt."
+ },
+ "Gerade läuft noch etwas. Einspielen geht danach.": {
+  "en": "Something is still running. You can install afterwards.",
+  "fi": "Jotain on vielä käynnissä. Asennus onnistuu sen jälkeen."
+ },
+ "Lade die neue Version …": {
+  "en": "Downloading the new version …",
+  "fi": "Lataan uutta versiota …"
+ },
+ "Sichere den alten Stand …": {
+  "en": "Backing up the old state …",
+  "fi": "Varmuuskopioin vanhaa tilaa …"
+ },
+ "Packe die neue Version aus …": {
+  "en": "Unpacking the new version …",
+  "fi": "Puran uutta versiota …"
+ },
+ "Spiele die neue Version ein …": {
+  "en": "Installing the new version …",
+  "fi": "Asennan uutta versiota …"
+ },
+ "Neue Version eingespielt. Der alte Stand liegt in {}.": {
+  "en": "New version installed. The old state is in {}.",
+  "fi": "Uusi versio asennettu. Vanha tila on kansiossa {}."
+ },
+ "Die Prüfsumme passt nicht. Die Datei wurde verworfen, geändert ist nichts.": {
+  "en": "The checksum does not match. The file was discarded, nothing was changed.",
+  "fi": "Tarkistussumma ei täsmää. Tiedosto hylättiin, mitään ei muutettu."
+ },
+ "Das Zip ist größer als erwartet.": {
+  "en": "The zip is larger than expected.",
+  "fi": "Zip on odotettua suurempi."
+ },
+ "Das ist kein Paket von A.R.G.U.S.": {
+  "en": "This is not an A.R.G.U.S. package.",
+  "fi": "Tämä ei ole A.R.G.U.S.-paketti."
+ },
+ "Das Paket ist beschädigt.": {
+  "en": "The package is damaged.",
+  "fi": "Paketti on vioittunut."
+ },
+ "Dieser Ordner kam nicht als Paket.": {
+  "en": "This folder did not come as a package.",
+  "fi": "Tämä kansio ei tullut pakettina."
+ },
+ "Im Ordner liegt eine Verknüpfung nach außen. Geändert ist nichts.": {
+  "en": "The folder contains a link to somewhere outside. Nothing was changed.",
+  "fi": "Kansiossa on linkki sen ulkopuolelle. Mitään ei muutettu."
+ },
+ "Das ging nicht, der alte Stand ist wieder da: {}": {
+  "en": "That did not work, the old state is back: {}",
+  "fi": "Se ei onnistunut, vanha tila on palautettu: {}"
+ },
+ "In diesem Ordner lässt sich nichts speichern:\n{}\n\nFälle und Einstellungen gingen verloren. Bitte den ganzen Ordner an eine andere Stelle legen, zum Beispiel nach Dokumente, nicht nach „Programme“.\n\nTrotzdem starten?": {
+  "en": "Nothing can be saved in this folder:\n{}\n\nCases and settings would be lost. Please move the whole folder somewhere else, for example to Documents, not to “Program Files”.\n\nStart anyway?",
+  "fi": "Tähän kansioon ei voi tallentaa mitään:\n{}\n\nTapaukset ja asetukset katoaisivat. Siirrä koko kansio muualle, esimerkiksi Tiedostot-kansioon, ei kansioon ”Program Files”.\n\nKäynnistetäänkö silti?"
  }
 }

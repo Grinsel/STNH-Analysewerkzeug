@@ -128,7 +128,7 @@ def case_part(app, engine: str) -> tuple[str, list[str], list[dict]]:
 class Preview(tk.Toplevel):
     """Vorschlag für mehrere Felder: ansehen, ändern, ankreuzen, übernehmen. Bleibt beim Fall, für den es geöffnet wurde."""
 
-    TITLE = HINT = ""
+    TITLE = HINT = PLAIN = ""                   # PLAIN: ohne KI
     FIELDS: tuple = ()                          # (Feld, Beschriftung, Zeilen)
     NAMES: tuple[str, ...] = ()                 # Abschnitte der Antwort
 
@@ -144,12 +144,12 @@ class Preview(tk.Toplevel):
         self.transient(app)
         f = ttk.Frame(self, padding=12)
         f.pack(fill="both", expand=True)
-        app._wrapped(ttk.Label(f, text=self.HINT, style="Muted.TLabel")).pack(fill="x")
+        app._wrapped(ttk.Label(f, text=self.HINT if app.expert else self.PLAIN or self.HINT, style="Muted.TLabel")).pack(fill="x")
         row = ttk.Frame(f)
         row.pack(fill="x", pady=8)
         self.btns = {"ollama": ttk.Button(row, text="🖥  Lokal zusammenfassen", command=lambda: self.ask("ollama")),
                      "claude": ttk.Button(row, text="☁  Mit Claude zusammenfassen", command=lambda: self.ask("claude"))}
-        for b in self.btns.values():
+        for b in self.btns.values() if app.expert else ():
             b.pack(side="left", padx=(0, 6))
         self.more(row)
         self.badge = ttk.Label(row, text="", style="Badge.TLabel")
@@ -386,12 +386,15 @@ class ToSuggestion(Preview):
     TITLE = "Vorschlag aus diesem Fall"
     HINT = ("Kein Fehler, sondern eine Idee? Beschreibung, Analyse und Rückfragen werden auf die drei Felder des Vorschlags verteilt, mit KI auf Englisch. "
             "Der Fall bleibt erhalten und verweist danach auf den Vorschlag.")
+    PLAIN = "Kein Fehler, sondern eine Idee? Beschreibung und Bericht kommen in die drei Felder des Vorschlags. Bitte auf Englisch schreiben, der Kanal ist englisch. Der Fall bleibt erhalten und verweist danach auf den Vorschlag."
     FIELDS = (("title", "Kurzer Titel", 1), ("now", "Wie ist es jetzt?", 5), ("idea", "Was schlage ich vor?", 5), ("why", "Warum?", 5))
     NAMES = ("TITLE", "NOW", "SUGGESTION", "WHY", "LEFT OUT")
 
     def more(self, row):
         self.btn_plain = ttk.Button(row, text="Ohne KI: Texte übernehmen", command=self.plain)
         self.btn_plain.pack(side="left")
+        if not self.app.expert:
+            self.btn_plain.configure(text="Texte aus dem Fall übernehmen", style="Accent.TButton")
 
     def current(self) -> dict[str, str]:
         return {}                                               # es entsteht immer ein neuer Vorschlag

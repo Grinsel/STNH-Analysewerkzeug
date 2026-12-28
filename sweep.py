@@ -48,6 +48,8 @@ import timelinewin
 import touchstones
 import traditions
 import traits
+import vanilla
+import vanillafix
 import verdicts
 import weapons
 import winhelp
@@ -55,7 +57,7 @@ from lang import tr
 from sweepbase import MAYBE, SURE
 from tips import tip
 
-AREAS = {"traits": traits, "civics": civics, "origins": origins, "councilors": councilors, "weapons": weapons, "traditions": traditions, "texts": textrefs, "buildings": buildings, "jobs": jobnames, "costs": costmods, "saves": timeline}
+AREAS = {"traits": traits, "civics": civics, "origins": origins, "councilors": councilors, "weapons": weapons, "traditions": traditions, "texts": textrefs, "buildings": buildings, "jobs": jobnames, "costs": costmods, "saves": timeline, "update": vanillafix}
 MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
 AUTO = "sweep"                                   # Kennzeichen im gespeicherten Fall
 SAYS = ("bestätigt", "widerlegt", "unklar")      # Urteil zu einem Verdacht
@@ -221,6 +223,9 @@ def second(pack: list, answer: str) -> list[tuple]:
 # Zwischenstand
 # --------------------------------------------------------------------------
 
+SAVING = threading.Lock()
+
+
 class State:
     def __init__(self, file: Path):
         self.file, self.sure, self.items, self.version, self.total, self.skipped = Path(file), [], {}, "", 0, 0
@@ -234,10 +239,11 @@ class State:
             self.sure, self.items = [], {}
 
     def save(self) -> None:
-        self.file.parent.mkdir(parents=True, exist_ok=True)
-        new = self.file.with_suffix(".tmp")
-        new.write_text(json.dumps({"version": self.version, "total": self.total, "skipped": self.skipped, "asked": self.asked, "sure": self.sure, "items": self.items}, ensure_ascii=False, indent=1), encoding="utf-8")
-        new.replace(self.file)
+        with SAVING:                                         # zwei Läufe dicht hintereinander benutzen dieselbe Zwischendatei
+            self.file.parent.mkdir(parents=True, exist_ok=True)
+            new = self.file.with_suffix(".tmp")
+            new.write_text(json.dumps({"version": self.version, "total": self.total, "skipped": self.skipped, "asked": self.asked, "sure": self.sure, "items": self.items}, ensure_ascii=False, indent=1), encoding="utf-8")
+            new.replace(self.file)
 
     def checked(self, area, world, version: str) -> None:
         """Ergebnis der Prüfung ohne KI. Was es nicht mehr gibt, fällt auch bei der KI weg. Urteile von Claude bleiben, solange der Eintrag derselbe ist."""
@@ -506,6 +512,7 @@ class Window(tk.Toplevel):
         self.btn_stones.pack(side="right", anchor="n", padx=(0, 6))
         self.btn_council = tip(ttk.Button(hit, text="Rat im Spielstand …", style="Small.TButton", command=self.council), "Wie viele Ratsmitglieder ab Stufe 4 haben keine Unterklasse? Nur lesen")
         self.btn_saves = tip(ttk.Button(hit, text="Spielstände auswerten …", style="Small.TButton", command=self.saves), "Mehrere Spielstände desselben Spiels: Wer geht bankrott, wem fehlt etwas, wer verliert Schiffe? Nur lesen")
+        self.btn_update = tip(ttk.Button(hit, text="🪐 Fassungen vergleichen …", style="Small.TButton", command=lambda: vanilla.show(self.app)), "Zwei Fassungen des Grundspiels vergleichen. Danach stehen die Funde hier")
         self.var_rate = tk.StringVar(self)
         self.rate = ttk.Frame(hit)
         self.rate.pack(side="left", fill="x", expand=True)
@@ -576,6 +583,7 @@ class Window(tk.Toplevel):
         self.area_id, self.edition = name, self.app.edition
         self.book = verdicts.Book(self.app.app_dir / "grosspruefung" / "urteile.json")
         self.world, self.only = None, None
+        vanillafix.FILE = self.app.app_dir / "staende" / "fassungen.json"
         timeline.FILE = self.app.app_dir / "grosspruefung" / f"{self.app.edition}_verlauf.json"
         kinds = list(dict.fromkeys([*self.area.KINDS] + [c[0] for c in self.area.CHECKS.values()]))
         self.kinds = [self.ALL, *kinds]
@@ -585,16 +593,17 @@ class Window(tk.Toplevel):
         self.tell_state()
         self.btn_council.pack(side="right", anchor="n", padx=(0, 6), before=self.rate) if name == "traits" else self.btn_council.pack_forget()
         self.btn_saves.pack(side="right", anchor="n", padx=(0, 6), before=self.rate) if name == "saves" else self.btn_saves.pack_forget()
+        self.btn_update.pack(side="right", anchor="n", padx=(0, 6), before=self.rate) if name == "update" else self.btn_update.pack_forget()
 
     def saves(self):
         old = next((w for w in self.winfo_children() if isinstance(w, timelinewin.Window)), None)
         old.lift() if old else timelinewin.Window(self)
 
     def saves_changed(self):
-        """Neue Funde aus den Spielständen. Dafür muss niemand die Mod einlesen."""
-        if self.area is timeline and not self.running:
+        """Neue Funde aus Spielständen oder aus dem Vergleich zweier Stellaris-Fassungen. Dafür muss niemand die Mod einlesen."""
+        if self.area in (timeline, vanillafix) and not self.running:
             self.world = None
-            self.state_.checked(timeline, timeline.build(), rp.mod_hash(self.app.version))
+            self.state_.checked(self.area, self.area.build(), rp.mod_hash(self.app.version))
             self.regroup()
             self.tell_state()
 

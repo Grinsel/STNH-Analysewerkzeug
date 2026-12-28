@@ -20,3 +20,8 @@ testmod_archiv/
 _sicherung_*/
 __pycache__/
 *.pyc
+# Nur im Paket ohne Python-Installation (package.py)
+/python_*/
+/ARGUS.bat
+/paket.json
+/_neu/

@@ -1,0 +1,52 @@
+# Diese Datei gehört nach .github/workflows/paket.yml. Bitte selbst anlegen, siehe Rundenbrief 30, Abschnitt F5.
+# Baut das Paket für PCs ohne Python und legt es als Entwurf unter „Releases“ ab. Veröffentlicht wird erst, wenn ein Mensch dort auf „Publish release“ klickt.
+name: Paket
+
+on:
+  workflow_dispatch:                 # nur von Hand: Actions, Paket, Run workflow
+
+permissions:
+  contents: read
+
+jobs:
+  bauen:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -X utf8 -m unittest -v test_newversion test_guard
+        env:
+          PYTHONPATH: tests
+      - run: python -X utf8 package.py fertig
+      - uses: actions/upload-artifact@v7
+        with:
+          name: paket
+          path: fertig/
+          if-no-files-found: error
+
+  entwurf:
+    needs: bauen
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write                # nur dieser Teil darf schreiben, und er führt nichts aus dem Repo aus
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: paket
+          path: fertig
+      - run: |
+          cd fertig
+          sha256sum --check *.sha256
+          version="$(ls ARGUS_*.zip | sed -E 's/^ARGUS_([0-9.]+)\.zip$/\1/')"
+          printf '**Download:** `ARGUS_%s.zip`, unpack all of it, double-click `ARGUS.bat`. No Python needed.\n\nSHA-256: `%s`\n' "$version" "$(cut -d' ' -f1 *.sha256)" > ../text.md
+          gh release create "v$version" ARGUS_*.zip ARGUS_*.sha256 --draft --target "$GITHUB_SHA" --title "A.R.G.U.S. $version" --notes-file ../text.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

@@ -5,12 +5,13 @@ Stellaris-Fassungen vergleichen: Was hat sich im Grundspiel geändert, und was h
   stands     die eine Stelle, die sagt, wo sie liegen: neben dem Werkzeug in grundspiel/ oder in dem Ordner, den man wählt (standfolder.py)
   Between    zwei Stände oder ein Stand und das installierte Spiel, passend für modnews.compare: verglichen wird nach Definitionen, nicht nach Zeilen
   sort_out   drei Gruppen: was die Mod überschreibt, was sie noch benutzt und es nicht mehr gibt, und der Rest
-  Window     sichern, vergleichen, ansehen. Ein Fall entsteht nur auf Klick
+  Window     sichern, vergleichen, ansehen. Ein Fall entsteht nur auf Klick. Ganz oben steht, was wahrscheinlich kaputt ist (vanillafix.py)
 
 Die Dateien gehören Paradox. Sie bleiben auf diesem PC, der Ordner steht in .gitignore, und in einem Fall stehen nur Namen und Pfade, nie der Code.
 """
 from __future__ import annotations
 
+import dataclasses
 import json
 import re
 import threading
@@ -33,6 +34,7 @@ import tables
 import widetable
 import winhelp
 from lang import num, tr
+from tips import tip
 
 FOLDERS = ("common", "events", "interface", "localisation/english", "localisation/german")
 META = "stand.json"
@@ -235,7 +237,8 @@ def draft(chosen: list[modnews.Change], old: str, new: str, version: str, editio
 # --------------------------------------------------------------------------
 
 class Window(tk.Toplevel):
-    COLUMNS = (("kind", "Art", 80), ("state", "Änderung", 110), ("file", "Datei", 330), ("hint", "Bezug zur Mod", 380))
+    COLUMNS = (("kind", "Art", 80), ("state", "Änderung", 110), ("file", "Datei", 300), ("hint", "Bezug zur Mod", 400), ("known", "Vielleicht schon in", 200))
+    BROKEN, DONE = "Was ist wahrscheinlich kaputt?", "Erledigt seit dem letzten Vergleich"
 
     def __init__(self, app):
         super().__init__(app)
@@ -268,10 +271,15 @@ class Window(tk.Toplevel):
             c.bind("<<ComboboxSelected>>", lambda e: self.look())
         self.btn = ttk.Button(row, text="▶ Vergleichen", style="Accent.TButton", command=self.run)
         self.btn.pack(side="left")
+        self.var_known = tk.BooleanVar(self, False)
+        ttk.Checkbutton(row, text="Bekanntes ausblenden", variable=self.var_known, command=self.fill).pack(side="left", padx=(12, 0))
+        self.broken, self.done, self.total = [], [], ""
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn_case = ttk.Button(low, text="＋ Fall aus markierten Treffern", command=self.make, state="disabled")
         self.btn_case.pack(side="left")
+        self.btn_midas = tip(ttk.Button(low, text="🔬 In MIDAS weiter prüfen", command=self.midas, state="disabled"), "Dort stehen die wahrscheinlich kaputten Stellen als Karten, für dich, die lokale KI oder Claude")
+        self.btn_midas.pack(side="left", padx=(6, 0))
         ttk.Button(low, text="Schließen", command=self.destroy).pack(side="right")
         self.lbl = app._wrapped(ttk.Label(low, style="Muted.TLabel"))
         self.lbl.pack(side="left", fill="x", expand=True, padx=8)
@@ -378,24 +386,58 @@ class Window(tk.Toplevel):
         def job(say):
             new = other or Game(game)
             changes, files = modnews.compare(Between(old, new), "a", "b", say)
-            return sort_out(changes, mod, say), len(files), old.version, new.version
+            found = sort_out(changes, mod, say)
+            say("Sehe nach, was davon kaputt sein kann …")
+            rows, pair, book = vanillafix.broken(found, mod), f"{old.build or old.version} → {new.build or new.version}", vanillafix.book(app)
+            before = book.before(pair, version)
+            book.keep(pair, version, rows, old.version, new.version)
+            return found, len(files), old.version, new.version, rows, before
+        version = rp.mod_hash(app.version)
         self._work("Vergleiche die Fassungen …", job, self._compared)
 
     def _compared(self, got):
-        self.found, files, old, new = got
+        self.found, files, old, new, self.broken, before = got
         self.names = old, new
+        self.done, stay, fresh = vanillafix.since(before, self.broken)
+        self.total = f"{old} → {new}: {files} Dateien geändert. Jeder Treffer ist ein Hinweis und kein Fehler."
+        if before:
+            self.total = " ".join((tr(self.total), tr(f"Seit Mod-Version {before.get('mod') or '?'} vom {before.get('date', '')}: {len(self.done)} erledigt, {stay} geblieben, {fresh} neu.")))
+        self.fill()
+
+    def fill(self):
+        """Zeilen neu, ohne noch einmal zu vergleichen."""
+        if not self.found:
+            return
         self.tree.delete(*self.tree.get_children())
-        self.rows = {}
+        self.rows, cases_ = {}, self.app.known_cases
+
+        def group(gid: str, title: str, items: list, open_: bool):
+            """items: (Name, Werte, Änderung oder None)"""
+            named = [(*x, vanillafix.known(x[0], cases_)) for x in items[:MANY]]
+            shown = [x for x in named if not (self.var_known.get() and x[3])]
+            top = self.tree.insert("", "end", iid=gid, text=f"{tr(title)} ({len(items) - len(named) + len(shown)})", open=open_)
+            for n, (name, values, c, case) in enumerate(shown):
+                iid = f"{gid}|{n}"
+                if c is not None:
+                    self.rows[iid] = c
+                self.tree.insert(top, "end", iid=iid, text=name, values=(*values, case.title[:80] if case else ""))
+        group("broken", self.BROKEN, [(r.name, (tr(r.kind), tr(r.change.state), r.change.file, r.why), dataclasses.replace(r.change, hint=r.why)) for r in self.broken], True)
+        if self.done:
+            group("done", self.DONE, [(str(i.get("name")), (tr(str(i.get("kind"))), "✓", str(i.get("file")), str(i.get("why"))), None) for i in self.done], False)
         for g in GROUPS:
-            items = self.found[g]
-            top = self.tree.insert("", "end", iid=g, text=f"{tr(g)} ({len(items)})", open=g != REST)
-            for n, c in enumerate(items[:MANY]):
-                iid = f"{g}|{n}"
-                self.rows[iid] = c
-                self.tree.insert(top, "end", iid=iid, text=plain(c.name), values=(tr(c.kind), tr(c.state), c.file, c.hint))
-        self.lbl.configure(text=f"{old} → {new}: {files} Dateien geändert. Jeder Treffer ist ein Hinweis und kein Fehler.")
+            group(g, g, [(plain(c.name), (tr(c.kind), tr(c.state), c.file, c.hint), c) for c in self.found[g]], False)
+        self.lbl.configure(text=self.total)
+        self.btn_midas.configure(state="normal" if self.broken else "disabled")
         self.show()
         self.look()
+
+    def midas(self):
+        import sweep
+        win = sweep.show(self.app)
+        if not self.app._busy:
+            win.cmb_area.current(list(sweep.AREAS).index("update"))
+            win.load()
+            win.saves_changed()
 
     def chosen(self) -> list[modnews.Change]:
         return [self.rows[i] for i in self.tree.selection() if i in self.rows]
@@ -418,6 +460,7 @@ class Window(tk.Toplevel):
             return
         app.refresh_cases()
         app.cases_page.fill()
+        self.fill()                                          # „Vielleicht schon in“ nennt ihn jetzt
         self.lbl.configure(text="1 Entwurf angelegt. Er steht in „Meldungen“.")
 
 
@@ -428,3 +471,6 @@ def show(app) -> Window:
         return win
     win = app._vanilla = Window(app)
     return win
+
+
+import vanillafix  # noqa: E402 – braucht selbst die Funktionen von hier

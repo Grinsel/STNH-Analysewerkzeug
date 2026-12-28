@@ -29,6 +29,7 @@ import gamecrash
 import guard
 import hardware
 import kinds
+import level
 import locate
 import modnews
 import nature
@@ -82,7 +83,7 @@ class ReportPage(stepkeys.StepKeys):
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
     HINTS = {
         "title": "kurz, z. B. Borg-Ende-Event zeigt keinen Reichsnamen (so steht er in deinen Listen)",
-        "title_en": "leer = der Titel darüber, „🌐 Felder ins Englische“ übersetzt ihn hierher",
+        "title_en": "leer = der Titel darüber. Das Forum ist englisch",
         "empire": "Name deines Reichs",
         "map": "wählen oder eintragen",
         "year": "Spieljahr",
@@ -229,6 +230,9 @@ class ReportPage(stepkeys.StepKeys):
         ttk.Label(left, textvariable=self.var_files, style="Muted.TLabel").pack(anchor="w")
 
         # --- Freitexte
+        self.row_english = ttk.Frame(left)                   # nur zu sehen, wenn keine KI übersetzt
+        self.row_english.pack(fill="x")
+        self.lbl_english = app._wrapped(ttk.Label(self.row_english, style="Head.TLabel", text="Bitte auf Englisch schreiben oder selbst übersetzen, das Forum ist englisch. Texte aus dem Spiel in Anführungszeichen dürfen bleiben."))
         self.txt = {}
         for key, label in (("summary", "Kurzfassung / Frage an die Entwickler (steht immer ganz oben im Beitrag)"),
                            ("problem", "Problem"), ("cause", "Mögliche Ursache"), ("fix", "Lösungsvorschlag")):
@@ -240,8 +244,10 @@ class ReportPage(stepkeys.StepKeys):
             else:
                 lbl.pack(side="left")
             if key == "problem":
-                tip(ttk.Button(head, text="Σ Aus dem ganzen Fall …", command=lambda: digest.to_report(app)),
-                    "Eine KI fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, mit Vorschau").pack(side="right")
+                whole = tip(ttk.Button(head, text="Σ Aus dem ganzen Fall …", command=lambda: digest.to_report(app)),
+                            "Eine KI fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, mit Vorschau")
+                whole.pack(side="right")
+                app.shelf.add(whole)
             t = app._textbox(left, height=2, mono=(key == "fix"))      # Mindesthöhe, bei Platz wachsen sie
             t.master.pack(fill="both", expand=key != "summary")
             t.bind("<KeyRelease>", lambda e: self.preview())
@@ -266,6 +272,7 @@ class ReportPage(stepkeys.StepKeys):
         self.btn_tr.pack(side="left", padx=6)
         self.btn_undo_tr = ttk.Button(bt, text="↶ Deutsch zurück", command=self.undo_translation, state="disabled")
         self.btn_undo_tr.pack(side="left")
+        app.shelf.add(self.btn_tr, self.btn_undo_tr)
         self._before_tr: dict | None = None
         ttk.Button(bt, text="Leeren", command=self.clear_clicked).pack(side="right")
 
@@ -346,7 +353,10 @@ class ReportPage(stepkeys.StepKeys):
         ways = ttk.Frame(self.row_proof)
         ways.pack(fill="x", pady=(2, 4))
         for text, command in (("☁ Von Claude prüfen", self._to_claude), ("👁 Im Spiel gesehen", lambda: app.prove(proof.SEEN)), ("Verwerfen …", app.discard_case)):
-            ttk.Button(ways, text=text, style="Small.TButton", command=command).pack(side="left", padx=(0, 6))
+            b = ttk.Button(ways, text=text, style="Small.TButton", command=command)
+            b.pack(side="left", padx=(0, 6))
+            if command == self._to_claude:
+                app.shelf.add(b)
         self.btn_anyway = ttk.Button(ways, text="Trotzdem melden …", style="Small.TButton", command=self._anyway)
         self.btn_anyway.pack(side="left")
         flow.Wrap(ways, app.scale)
@@ -379,6 +389,10 @@ class ReportPage(stepkeys.StepKeys):
                        "Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort.")).pack(fill="x", pady=4)
         flow.stack(right, round(40 * app.scale))
         self.refresh_logs()
+
+    def show_level(self):
+        self.lbl_english.pack_forget() if self.app.expert else self.lbl_english.pack(fill="x", pady=(8, 0))
+        self.preview()
 
     # ---------- Tags ----------
     def tag_proposal(self) -> list[str]:
@@ -966,6 +980,8 @@ class ReportPage(stepkeys.StepKeys):
         facts = getattr(app, "_bug_facts", []) or []
         fact_txt = ("Gesicherter Befund (automatischer Abgleich, keine KI):\n" +
                     "\n".join(f"- {f}" for f in facts)) if facts else ""
+        if not app.expert:                                   # der Befund ist deutsch, und hier übersetzt ihn niemand. Er bleibt unter „Fundstellen“
+            fact_txt = ""
         if fact_txt:
             self._set(self.txt["cause"], fact_txt)
         analysis = getattr(app, "_last_bug_analysis", "")
@@ -998,7 +1014,7 @@ class ReportPage(stepkeys.StepKeys):
         app.jlog("Bugreport aus Fehlersuche übernommen", files={"bugreport_entwurf.json": json.dumps(
             self.export(), ensure_ascii=False, indent=1)})
         app.save_case()
-        if app.cmb_model.get().strip() and getattr(app, "_engines", ([], False))[0]:
+        if english.model(app):
             self.translate(own_title="title_en" in self.typed())    # Forum ist englisch -> gleich übersetzen
 
     @staticmethod
@@ -1047,7 +1063,7 @@ class ReportPage(stepkeys.StepKeys):
         """Der Titel bleibt, wie er ist, seine Übersetzung kommt in das Feld für das Forum.
         own_title: Dort steht schon etwas Getipptes, das wird nicht ungefragt ersetzt. Beim Klick auf „🌐 Felder ins Englische“ schon."""
         app = self.app
-        if app._beside and app.hindered():                   # die lokale KI arbeitet schon
+        if app._beside and app.hindered() or not level.asked(app, "🌐 Felder ins Englische (lokal)"):      # die lokale KI arbeitet schon
             return
         raw = {k: self.vars[k].get() for k in ("title", "what_where", "recent_action", "map") if k != "title" or not own_title}
         raw.update({k: self.txt[k].get("1.0", "end").strip() for k in ("summary", "problem", "cause", "fix")})
@@ -1157,7 +1173,7 @@ class ReportPage(stepkeys.StepKeys):
         about = cs.case_names({"desc": self.app.txt_desc.get("1.0", "end"), "terms": self.app.var_terms.get(), "bugreport": {"vars": {k: v.get() for k, v in self.vars.items()}}})
         there = self.app.repo.like(set(about), self.link) if self.status in cs.UNSENT else None      # vor dem Melden: Kennt das Berichte-Repo es schon?
         light, notes = cs.checklist(r, left, self._earlier(), self.app.mode == "anfaenger", self.var_hw.get(), needs,
-                                   self.crash_need() == "must" and not gamecrash.attached(self.files) and not self.var_no_crash.get())
+                                   self.crash_need() == "must" and not gamecrash.attached(self.files) and not self.var_no_crash.get(), self.app.expert)
         if there:
             notes, light = [*notes, f"Das Berichte-Repo kennt dazu schon Nr. {there['no']}: {there['title'][:80]} ({pullcase.REPO}/issues/{there['no']})"], "gelb" if light == "grün" else light
         head, colour = {"rot": ("● Noch nicht melden", "bad"), "gelb": ("● Kann raus, besser wäre mehr", "warn"),
@@ -2388,7 +2404,9 @@ class NewsPage:
         row = self._row_game = ttk.Frame(page)
         row.pack(fill="x", pady=(0, 6))
         self.lbl_need = app._wrapped(ttk.Label(page))        # kommt und geht
-        tip(ttk.Button(row, text="🪐 Stellaris-Fassungen vergleichen …", command=lambda: vanilla.show(app)), "Was hat sich im Grundspiel geändert, und betrifft es die Mod?").pack(side="left")
+        b = tip(ttk.Button(row, text="🪐 Stellaris-Fassungen vergleichen …", command=lambda: vanilla.show(app)), "Was hat sich im Grundspiel geändert, und betrifft es die Mod?")
+        b.pack(side="left")
+        app.shelf.add(b)
         self.lbl_game = app._wrapped(ttk.Label(row))
         self.lbl_game.pack(side="left", fill="x", expand=True, padx=8)
         app.after_idle(self.remind)

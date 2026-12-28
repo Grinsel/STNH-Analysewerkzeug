@@ -1,6 +1,6 @@
 # Dreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit
+Status: offen (wartet auf Spock: übernehmen, testen, Fragen im Abschnitt davor)
 
 ## 2026-12-28 · Spock (eingetragen von Claude für Spock)
 
@@ -222,3 +222,190 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Klappt das Absenden nicht, öffnet „↗ Formular im Browser“ das Formular mit dem Titel, der Text liegt in der Zwischenablage. Leere Berichte ohne Formular sind im Repo abgeschaltet, darum geht es nicht mit einem fertigen Text. Ist unklar, ob er ankam, gibt es den Knopf nicht, sonst stünde er vielleicht zweimal da.
 - **Fortgeschritten und Experte:** derselbe Haken neben „Braucht ein neues Spiel“. Enter im Feld für den Link öffnet die Vorschau, der bisherige Knopf bleibt daneben.
 - Nicht geprüft: ein echtes fremdes Konto. Steht in der Testliste.
+
+### G183: Was gibt es in welcher Stufe? (1.198.0)
+
+| Teil | Anfänger | Fortgeschritten | Experte |
+|---|---|---|---|
+| Geführter Ablauf in vier Schritten | ja | – | – |
+| Fehlersuche: beschreiben, Bilder, Spielstände auswerten, „Im Mod suchen“, „Ähnliche Fehler suchen“, Fundstellen, Abhängigkeiten | Suche im Hintergrund | ja | ja |
+| Bugreport mit allen Feldern, Paket, Melden ins Berichte-Repo | in Schritt 3 und 4 | ja | ja |
+| Meldungen, Tags, Abgleichen, Fall holen, Zusammenlegen, „Bitte nachtesten?“ | – | ja | ja |
+| Verlauf mit dem Entwickler, Nachmeldung, Nachgetestet | nur der Verlauf | ja | ja |
+| Log-Fehler, Mod-Versionen, Testplan, Vorschläge | nur Vorschläge | ja | ja |
+| „Lokal analysieren“, „Mit Claude analysieren“, Gemini, „Prompt kopieren“, „KI-Antwort einfügen …“, Gegenprüfung, Auftrag an die KI, Komplexes Thema | – | – | ja |
+| Rückfrage an Claude, „☁ Mit Claude prüfen“, „☁ Von Claude prüfen“ | – | – | ja |
+| „🌐 Felder ins Englische“, „🌐 Ins Englische“, „Kommentar übersetzen“, „👁 Bild lesen“, „Σ Aus dem ganzen Fall …“ | – | – | ja |
+| Meldungen: mehrere analysieren, Vorsortieren | – | – | ja |
+| Reiter Lokalisierung, Texte & Vorschau, Events & Flags mit MIDAS, Testmod | – | – | ja |
+| Benchmarks, Regeln messen, Stellaris-Fassungen vergleichen | – | – | ja |
+| Einstellungen „KI“, Anzeige von Ollama und Claude Code unten | – | – | ja |
+
+- **Events & Flags** steht in keiner deiner beiden Listen. Ich habe den Reiter zu „Experte“ gelegt, weil MIDAS darin steckt und er das Skript der ganzen Mod prüft. Sag Bescheid, wenn er in „Fortgeschritten“ bleiben soll.
+- **Auf Englisch schreiben:** Der Satz steht im Bugreport fett über den Textfeldern. Aus demselben Grund trägt „⇦ Aus Fehlersuche übernehmen“ dort den deutschen Befund nicht mehr in „Mögliche Ursache“ ein, er bleibt unter „Fundstellen“.
+- Außerhalb von „Experte“ wird Ollama weder gesucht noch gestartet und Claude Code nicht gesucht. Vor jeder Anfrage steht zusätzlich eine Sperre im Code. Auch „Einrichtung prüfen“ fragt dort nicht danach.
+- „KI-Analyse“ und „Fehleranalyse“ bleiben als Reiter da, sobald im Fall etwas darin steht. Die Schritte heißen ohne Schritt 4 dann 1, 2, 3, 4, 5.
+- Was in „Experte“ begonnen hat, läuft nach dem Umschalten zu Ende.
+- Wer „Fortgeschritten“ eingestellt hatte, bekommt einmal gesagt, was umgezogen ist, und kann mit „Ja“ gleich zu „Experte“ wechseln.
+
+### G221: Einrichtung Schritt für Schritt (1.199.0)
+
+- **Erster Start:** drei Karten, Anfänger ist vorgewählt (großer Knopf, Enter genügt). Sie kommen nur, wenn es noch gar keine Einstellungen gibt.
+- **„Experte einrichten“** (`setupwin.py`) geht beim ersten Wechsel auf „Experte“ auf und steht unter ⚙ Einstellungen → KI. Es benutzt die Prüfung aus `checkup.py`. Geschlossen geht es dort weiter, wo man war.
+- Fehlt später etwas, öffnen „Lokal analysieren“, „Mit Claude analysieren“, Gemini, die Rückfrage, „☁ Mit Claude prüfen“, „Kommentar übersetzen“ und „mehrere analysieren“ genau den passenden Schritt.
+- **Modelle zur Auswahl:** `qwen3.8:27b` (17,7 GB, ab 24 GB Grafikspeicher), `qwen3:14b` (9,3 GB) und `qwen3:8b` (5,2 GB). Die Größen habe ich am 28.12.2026 bei Ollama nachgesehen. **Nur das große ist mit euren Fällen gemessen.** Ab welcher Karte die kleineren passen (16 und 10 GB), ist geschätzt, und das steht im Fenster als „nicht gemessen“. Eigene Ergebnisse aus den Benchmarks stehen daneben.
+- **Nachgesehen auf den offiziellen Seiten (28.12.2026):** Ollama braucht Windows 10 22H2 und keine Administratorrechte. Claude Code braucht ein bezahltes Konto, das kostenlose genügt nicht.
+- **Claude Code:** Die Anleitung von Anthropic nennt zuerst einen Befehl, der ein Skript aus dem Netz ausführt. Das Werkzeug zeigt ihn nicht, sondern öffnet nur die Seite. Dort gibt es auch den Weg über WinGet.
+- `Starten.bat` erklärt einem Neuling jetzt in drei Schritten, wie er zu Python kommt, und öffnet die Seite nach einem Tastendruck.
+- **Dabei gefunden:** Windows bringt ein eigenes `python` mit, das nur den Store öffnet. `Starten.bat` hielt es für ein echtes, und auf einem frischen PC ging das Fenster ohne Hinweis wieder zu. Jetzt zählt nur ein Python, das wirklich läuft.
+- **Nicht geprüft:** ein echter Download, eine echte Installation von Ollama oder Claude Code und was dabei abgefragt wird. Alles nachgestellt.
+
+### G216: Stellaris-Fassungen vergleichen, Teil 2 (1.200.0)
+
+- **„Was ist wahrscheinlich kaputt?“** steht jetzt über den drei Gruppen, die alle bleiben (`vanillafix.py`). Reihenfolge: weggefallene Namen, die die Mod noch benutzt, dann eigene Fassungen der Mod, denen etwas Neues aus dem Grundspiel fehlt, dann Texte. Je Zeile ein Satz mit Stelle.
+- **„Etwas Neues“** heißt: Im Eintrag des Grundspiels steht ein Name vor einem Gleichheitszeichen, den es dort vorher nicht gab und den die Mod in ihrem Eintrag nicht hat. Ändern sich nur Zahlen, steht es weiter unten in der Gruppe, aber nicht in der Liste.
+- **Texte:** Neue Schlüssel zählen, wenn die Mod dieselbe Datei ganz ersetzt, denn nur dann fehlen sie im Spiel. Weggefallene zählen, wenn die Mod sie noch benutzt.
+- „Vielleicht schon in“ und „Bekanntes ausblenden“ gibt es für alle Gruppen. Der Haken ist zuerst aus, weil derselbe Name auch einen anderen Fehler haben kann.
+- **Nach einem Update der Mod:** „Seit Mod-Version … vom …: 3 erledigt, 5 geblieben, 1 neu.“ Verglichen wird immer mit dem letzten Lauf einer anderen Mod-Version.
+- **Karten:** neuer Bereich „Update des Grundspiels“ in MIDAS, erreichbar mit „🔬 In MIDAS weiter prüfen“. Die lokale KI bekommt je Karte eine Frage, Claude nur auf Klick.
+- Gespeichert werden Namen, Pfade und Ausschnitte der Mod. Aus dem Grundspiel stehen dort nur Namen, das prüft ein Test.
+- **Nicht geprüft:** ein echtes großes Update. Getestet ist mit einem nachgestellten.
+
+### G222: Drei Anleitungen (1.201.0)
+
+- **`anleitung/anfaenger.md`** (rund 900 Wörter, sechs Bilder), **`fortgeschritten.md`**, **`experte.md`**. `ANLEITUNG.md` ist jetzt die Übersicht mit Verweisen und behält die Versionszeile.
+- Alles aus der alten Anleitung ist in „Fortgeschritten“ oder „Experte“ aufgegangen. Dabei fielen einige Stellen auf, die nicht mehr zum Werkzeug passten, sie sind berichtigt.
+- **Knopf „❓ Anleitung“** in jeder Stufe: im Anfänger-Modus oben rechts, sonst unten neben „🛠 Problem melden“, weil oben im kleinsten Fenster kein Platz mehr ist. Auf den Startkarten heißt er „❓ Anleitung für Anfänger“. Er öffnet die Seite auf GitHub, weil dort Bilder und Überschriften zu sehen sind und nicht jeder PC ein Programm für `.md` hat. Ohne Internet liegen dieselben Dateien im Ordner `anleitung`.
+- **Bilder:** ein erfundener Fall, auf GitHub aufgenommen (`tests/guide_pictures.py`), nicht auf einem privaten PC. Ändert sich die Oberfläche, lassen sie sich dort neu aufnehmen. Sie zeigten gleich zwei Fehler, die behoben sind: ein abgeschnittener Satz in Schritt 4, und „6. Antwort der Entwickler“, obwohl es dort nur vier Schritte gibt.
+- **Test:** Jeder fett gedruckte Name muss im Werkzeug genauso vorkommen, jeder Verweis und jedes Bild muss es geben.
+- **Länger als gedacht:** „Fortgeschritten“ hat etwa 7.800 Wörter statt mittel. „Nichts geht verloren“ und „alles ohne KI gehört dorthin“ ließen nicht mehr Kürzung zu. **Frage an Spock:** Sollen Tabellen, Aussehen und das Format der Textliste in den Nachschlageteil von „Experte“?
+
+**Im Kopf durchgegangen: Hier hakt es für einen Neuen noch**
+1. **Discord.** Nirgends steht, wie man auf den Server kommt. **Frage an Spock:** Gibt es einen Einladungslink, der öffentlich stehen darf? Und wie heißt das Beta-Forum genau?
+2. **Fehlt die Mod-Version,** ist die Ampel rot, und im Anfänger-Modus gibt es dafür kein Feld. Man muss nach „Fortgeschritten“ wechseln.
+3. **Kein Link oder ein falscher:** Das steht nur klein in der Zeile unten.
+4. **Neue Version als ZIP** in einen neuen Ordner entpackt: Die Fälle liegen dann noch im alten. F5 löst das.
+5. **`Starten.bat` aus einer geladenen ZIP:** Windows fragt vielleicht nach. Nicht geprüft.
+
+**Nicht geprüft, bitte ausprobieren:** Fragt der heutige Installer von Python noch nach „Add python.exe to PATH“? Findet das laufende Werkzeug Claude Code gleich nach der Installation oder erst nach einem Neustart? Was die Installer von Ollama und Claude Code abfragen, ist nur auf den offiziellen Seiten nachgesehen (28.12.2026).
+
+### G220: Mehr Sprachen, zuerst die Grundlage (1.202.0)
+
+- **Je Sprache eine eigene Datei** in `sprachen/`, zum Beispiel `sprachen/fr.json`. Sie wird erst gelesen, wenn jemand die Sprache wählt. Ohne Datei steht die Sprache nicht zur Wahl. So ist jeder Pull Request für eine Sprache nur diese eine Datei mit ihrer Versionszeile.
+- Englisch und Finnisch bleiben in `sprachen.json`, und nur sie sind bei neuen Texten Pflicht. Das prüft weiter ein Test.
+- **Fehlt ein Text, erscheint er auf Englisch.** Lücken zählt `lang.gaps`, der Testlauf druckt sie aus. `langgaps.py` habe ich dafür nicht genommen: Es zählt die Lücken der Mod, nicht die des Werkzeugs.
+- Reihenfolge, Kürzel, Namen und Flaggen wie bestellt, Klingonisch unten abgesetzt. Die Farben stammen aus dem Berichte-Repo, der walisische Drache ist für die kleine Flagge selbst und sehr grob gezeichnet.
+- Zahlen: Punkt in Englisch, Walisisch und Klingonisch, sonst Komma.
+- **Hinweis** „Mit KI übersetzt, nicht von Muttersprachlern geprüft.“ steht unter der Auswahl und unter „Über“. Bei den neuen Sprachen steht dabei, dass die lokale KI dort nicht gemessen ist.
+- **„✏ Falschen Text melden …“** (`wrongtext.py`): suchen oder abtippen, richtigen Text eintippen, kopieren, GitHub öffnen. Im Bericht stehen nur Sprache, Version und die Texte. Benutzernamen in Pfaden fallen heraus.
+- **Frage an Spock:** Den Hinweis zeige ich auch bei **Finnisch**, weil zumindest die Texte aus unseren Runden von einer KI stammen und niemand sie geprüft hat. Hat sie jemand geprüft, der Finnisch spricht, nehme ich ihn dort weg.
+
+### G220: Französisch (1.203.0)
+
+- 3341 von 3341 Texten, Datei `sprachen/fr.json`. Mit KI übersetzt, niemand mit dieser Muttersprache hat es geprüft.
+
+### G220: Russisch (1.204.0)
+
+- 3341 von 3341 Texten, Datei `sprachen/ru.json`. Mit KI übersetzt, niemand mit dieser Muttersprache hat es geprüft.
+
+### G220: Walisisch (1.205.0)
+
+- 3341 von 3341 Texten, Datei `sprachen/cy.json`. Mit KI übersetzt, niemand mit dieser Muttersprache hat es geprüft.
+
+### G220: Italienisch (1.206.0)
+
+- 3341 von 3341 Texten, Datei `sprachen/it.json`. Mit KI übersetzt, niemand mit dieser Muttersprache hat es geprüft.
+
+### G220: Spanisch (1.207.0)
+
+- 3341 von 3341 Texten, Datei `sprachen/es.json`. Mit KI übersetzt, niemand mit dieser Muttersprache hat es geprüft.
+
+### G220: Portugiesisch (Brasilien) (1.208.0)
+
+- 3341 von 3341 Texten, Datei `sprachen/pt.json`. Mit KI übersetzt, niemand mit dieser Muttersprache hat es geprüft.
+
+### G220: Polnisch (1.209.0)
+
+- 3341 von 3341 Texten, Datei `sprachen/pl.json`. Mit KI übersetzt, niemand mit dieser Muttersprache hat es geprüft.
+
+### G220: Klingonisch (1.210.0)
+
+- 49 von 3341 Texten, Datei `sprachen/tlh.json`. Die Wörter stammen aus dem Berichte-Repo oder sind im gebräuchlichen Wortschatz belegt. Warnungen, Rückfragen und Fehler sind nicht dabei, das prüft ein Test.
+
+### In dieser Reihenfolge übernehmen
+
+#248, #249, #250, #251, #252, #253, #254, **#257, #256**, #258 bis #265 und ganz zum Schluss **#255** (F5). Bei #256 und #257 sind die Nummern vertauscht. Reicht dir ein Schritt: #265 enthält alles außer F5, #255 enthält alles.
+
+### Blick auf die Sicherheit
+
+Durchgesehen ist alles Neue dieser Runde, die Zeile steht in `SICHERHEIT.md`.
+- **Neue Wege nach draußen:** feste Seiten von Ollama und Anthropic, das Laden eines Modells über das eingestellte Ollama (nur aus einer festen Liste), das Formular im Berichte-Repo, die Anleitungen und die Issues des Werkzeugs. Alles nur auf Klick, der Text eines Berichts steht dabei nie in der Adresse.
+- **Behoben:** Bilder gingen auf einem Weg noch mit altem Namen hinaus (G223). `Starten.bat` hielt das Python aus dem Store für ein echtes (G221).
+- **F5:** Python nur von einer festen Adresse mit fester Prüfsumme. Beim Einspielen wird ein Paket ganz abgelehnt, wenn es aus dem Ordner hinausführt oder etwas enthält, das dir gehört, auch in der kurzen Schreibweise von Windows (`FALLOR~1`).
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **MIDAS bleibt nicht mehr stehen.** MIDAS öffnen, einen Bereich mit offenen Verdachtsfällen wählen, das Fenster langsam schmaler und breiter ziehen. Es muss immer reagieren.
+2. **Stufen.** Rechts oben „Fortgeschritten“ wählen. Nirgends darf ein Knopf für eine KI stehen. ⚙ Einstellungen öffnen: geht auf, ohne den Bereich „KI“. Zurück auf „Experte“: Alles ist wieder da, der offene Fall unverändert.
+3. **Erster Start.** Das Werkzeug in einen neuen, leeren Ordner kopieren (ohne `einstellungen.json`) und starten. Drei Karten erscheinen. „Hier anfangen“, dann einen Bericht bis Schritt 4 durchklicken. Bitte nichts wirklich melden.
+4. **Fremdes Konto bei GitHub** (falls jemand helfen kann, der im Berichte-Repo keine Rechte hat): Schritt 4, „✓ Fertig“, anmelden. Die Vorschau erscheint, Knöpfe für den Status fehlen.
+5. **Neutrale Bildnamen.** Einen Fall mit Bild nehmen, dessen Dateiname etwas verrät, „📦 Paket-Ordner erstellen und öffnen“. Im Paket heißt es `picture_1.png`, auch im Text.
+6. **Experte einrichten.** ⚙ → KI → „🧭 Experte einrichten …“. Bei allem, was schon da ist, steht ✓. Schließen und neu öffnen: Es geht dort weiter.
+7. **Rechner zuklappen.** Im Bugreport „Rechner“ zuklappen, anderen Fall öffnen: Es bleibt zu und nennt das Wichtigste in einer Zeile.
+8. **Als Vorschlag kennzeichnen.** Bei einem gemeldeten Fall „💬 Entwickler …“, „Kein Fehler, ein Vorschlag“, dann der neue Knopf. Nur die Vorschau ansehen.
+9. **Stellaris-Fassungen.** „Mod-Versionen“, „🪐 Stellaris-Fassungen vergleichen …“, zwei Stände wählen, „▶ Vergleichen“. Oben steht die kurze Liste. Ergibt sie Sinn?
+10. **Anleitung.** In jeder Stufe „❓ Anleitung“ drücken. Bitte die erste ganz lesen: Käme ein Neuling damit zurecht?
+11. **Sprachen.** ⚙ → Allgemein → Sprache. Jede einmal wählen, durch die Reiter gehen. Wer eine davon spricht: Was klingt falsch? Dann „✏ Falschen Text melden …“ ausprobieren, ohne abzuschicken.
+
+### Fragen an dich, gesammelt
+
+1. Events & Flags in „Experte“: in Ordnung?
+2. Gibt es einen Einladungslink zum Discord-Server, der öffentlich stehen darf? Wie heißt das Beta-Forum genau?
+3. Sollen Tabellen, Aussehen und das Format der Textliste aus „Fortgeschritten“ in den Nachschlageteil von „Experte“?
+4. Hat jemand die finnischen Texte geprüft, der Finnisch spricht?
+5. **Vorschlag für die Tests auf GitHub:** Kommt zu einem Pull Request ein neuer Stand dazu, läuft der alte Test heute zu Ende. Bei vielen Pull Requests stauen sie sich stundenlang. Diese drei Zeilen in `.github/workflows/tests.yml`, unter `permissions`, brechen den veralteten ab:
+   ```yaml
+   concurrency:
+     group: tests-${{ github.ref }}
+     cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+   ```
+
+**Die beiden zurückgehaltenen Fälle** habe ich weder benutzt noch untersucht.
+
+### F5: Start ohne Python-Installation (1.211.0)
+
+**Schritt 1, die Wege im Vergleich**
+
+| | Mitgeliefertes Python im Unterordner | Eine einzelne Programmdatei | Programmdatei mit Ordner |
+|---|---|---|---|
+| Größe | **15,5 MB** als Zip, 45 MB entpackt (gemessen) | nicht gemessen | nicht gemessen |
+| Unterschrift | Python ist von der Python Software Foundation unterschrieben (nachgesehen), nur `ARGUS.bat` ist es nicht | keine, ein Zertifikat kostet Geld | keine |
+| Virenscanner | Python ist unterschrieben, der übrige Code ist lesbarer Text. Nicht selbst geprüft | Fehlalarme bei solchen selbst gebauten Dateien sind bekannt, nicht selbst geprüft | wie links |
+| `APP_DIR` | bleibt der Ordner des Werkzeugs | zeigt in einen Ordner, der beim Beenden verschwindet | in einem Unterordner |
+| Neue Version | nur geänderte Dateien | alles neu | fast alles neu |
+| Zusätzliche Software | keine | PyInstaller oder ähnlich | wie links |
+
+**Empfehlung und gebaut: das mitgelieferte Python.** Deine Vermutung stimmt, mit einer Einschränkung: Dem kleinen „embeddable“ Python fehlt die Oberfläche (`tkinter`). Genommen ist darum das volle Paket von python.org (3.13.17), ohne Handbuch, pip und Entwicklerdateien.
+
+**Schritt 2**
+- **`package.py`** baut `ARGUS_<Version>.zip` und die Prüfsumme dazu. Hinein kommt nur, was im Verlauf von Git steht, dazu Python von einer festen Adresse mit fester Prüfsumme.
+- **`ARGUS.bat`** startet. Liegt sie noch im Zip, sagt sie, dass man zuerst alles entpacken muss.
+- **`Starten.bat`** geht wie bisher. Nur wenn sie kein Python findet und das Paket daneben liegt, nimmt sie dieses. Das ist eine neue Zeile.
+- **Neue Version:** ⚙ → Wartung → „⬆ Nach neuer Version sehen …“, nur im Paket. Lädt, prüft die Prüfsumme, sichert, tauscht, startet neu. Bricht es mittendrin ab, kommt der alte Stand zurück. Die Sicherung enthält das Werkzeug, Fälle, Vorschläge, Testplan und Einstellungen. Bilder und Spielstände sind nicht darin, weil sie groß sind und nicht angefasst werden.
+- Fälle und alles andere Eigene liegen im selben Ordner mit denselben Namen. Neustart, Verknüpfung und Anheften nehmen das mitgelieferte Python.
+- **Ordner ohne Schreibrecht:** Beim Start kommt eine Meldung mit der Frage, ob es trotzdem starten soll. Voreingestellt ist Nein. Das gilt auch für `Starten.bat`.
+
+**Das musst du selbst übernehmen:** der Ablauf, der das Paket auf GitHub baut. Er liegt als Text in `convo/2026-12-28_ablauf-paket.yml.txt` und gehört nach `.github/workflows/paket.yml`:
+1. Nach dem Übernehmen dieses Pull Requests auf GitHub **Add file → Create new file**, Name `.github/workflows/paket.yml`, den Text hineinkopieren, **Commit changes**.
+2. **Actions → Paket → Run workflow**. Das dauert einige Minuten.
+3. Unter **Releases** liegt dann ein **Entwurf**. Den siehst nur du und wer im Repo schreiben darf. Herunterladen, ausprobieren.
+4. Erst **Publish release** veröffentlicht ihn. Das entscheidest du. Ab dann finden ihn auch die Knöpfe „Nach neuer Version sehen“.
+
+**Wichtig zur Sicherheit:** Wer in diesem Repo veröffentlichen darf, bringt Code auf alle PCs mit dem Paket. Bitte die Anmeldung in zwei Schritten bei GitHub einschalten, falls sie noch aus ist.
+
+**Kommt darum zuletzt:** Lässt du diesen Pull Request weg, fehlt sonst nichts. Seine wenigen neuen Texte erscheinen in den weiteren Sprachen auf Englisch.
+
+**Geprüft auf GitHub:** Das echte Paket startet über `ARGUS.bat` und über `Starten.bat`, wenn im Suchpfad kein Python steht, in einem Ordner mit Leerzeichen und Umlaut. Ein von außen in `faelle` gelegter Fall wird gefunden.
+**Nicht geprüft:** ein Windows, auf dem nie Python war, die Warnung von Windows beim ersten Start, andere Virenscanner, das Einspielen aus einem echten Release (es gibt noch keins) und das Anheften.
+
+**Testliste zu F5:** 1. Nach „Run workflow“ das Zip aus dem Entwurf laden, ganz entpacken, `ARGUS.bat` doppelklicken. Am besten auf einem PC ohne Python. 2. Einen Fall anlegen, schließen, neu starten: Er ist noch da. 3. Den Ordner testweise nach „Programme“ kopieren und starten: Es kommt die Warnung. 4. `Starten.bat` in deinem gewohnten Ordner geht wie bisher. 5. Wenn es eine zweite Veröffentlichung gibt: ⚙ → Wartung → „⬆ Nach neuer Version sehen …“, danach sind alle Fälle noch da.

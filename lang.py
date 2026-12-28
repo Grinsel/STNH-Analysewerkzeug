@@ -1,12 +1,13 @@
 """
-Sprache der Oberfläche: Deutsch, britisches Englisch, Finnisch.
+Sprache der Oberfläche.
 
-Im Programm stehen überall die deutschen Texte. Dieses Modul übersetzt sie erst beim Anzeigen – anhand von
-sprachen.json: {"deutscher Text": {"en": "…", "fi": "…"}}. {} steht für eingesetzte Werte (Zahlen, Namen).
-Wer eine Übersetzung verbessern will, ändert nur sprachen.json. Fehlt ein Eintrag, erscheint der deutsche Text.
+Im Programm stehen überall die deutschen Texte. Dieses Modul übersetzt sie erst beim Anzeigen:
+  sprachen.json         Englisch und Finnisch: {"deutscher Text": {"en": "…", "fi": "…"}}. Beide sind bei jedem neuen Text Pflicht (tests/test_lang.py)
+  sprachen/<Kürzel>.json  jede weitere Sprache für sich: {"deutscher Text": "…"}. Sie wird erst gelesen, wenn jemand sie wählt, und darf Lücken haben
+{} steht für eingesetzte Werte (Zahlen, Namen). Fehlt ein Text in einer Sprache, erscheint der englische.
+Wer eine Übersetzung verbessern will, ändert nur diese Dateien, oder meldet sie im Werkzeug (wrongtext.py).
 
-Neue Sprache: eine Zeile in LANGUAGES und die Texte unter ihrem Kürzel in sprachen.json. Die Auswahl oben rechts, die Flagge
-und die Antwortsprache der KI ergeben sich daraus.
+Neue Sprache: eine Zeile in LANGUAGES und die Datei. Ohne Datei steht sie nicht zur Wahl. Auswahl, Flagge und die Antwortsprache der KI ergeben sich daraus.
 """
 from __future__ import annotations
 
@@ -19,16 +20,31 @@ from tkinter import ttk
 
 # Kürzel -> (Name in der eigenen Sprache, Anweisung an die KI, Seitenverhältnis der Flagge, Streifen von oben nach unten).
 # Flaggen, die nicht nur aus Querstreifen bestehen, zeichnet _flag_colour (Streifen = None).
+# Die Reihenfolge ist die der Auswahl.
 LANGUAGES = {
-    "de": ("Deutsch", "auf Deutsch", 5 / 3, ("#000000", "#dd0000", "#ffce00")),
     "en": ("English (UK)", "auf Englisch (britische Schreibweise)", 2.0, None),
+    "de": ("Deutsch", "auf Deutsch", 5 / 3, ("#000000", "#dd0000", "#ffce00")),
+    "fr": ("Français", "auf Französisch", 1.5, None),
     "fi": ("Suomi", "auf Finnisch", 18 / 11, None),
+    "es": ("Español", "auf Spanisch", 1.5, ("#aa151b", "#f1bf00", "#f1bf00", "#aa151b")),
+    "it": ("Italiano", "auf Italienisch", 1.5, None),
+    "pt": ("Português (Brasil)", "auf Portugiesisch (Brasilien)", 10 / 7, None),
+    "pl": ("Polski", "auf Polnisch", 1.6, ("#ffffff", "#dc143c")),
+    "ru": ("Русский", "auf Russisch", 1.5, ("#ffffff", "#0039a6", "#d52b1e")),
+    "cy": ("Cymraeg", "auf Walisisch", 5 / 3, None),
+    "tlh": ("tlhIngan Hol", "auf Englisch (britische Schreibweise)", 1.5, None),
 }
-LANGS = {code: entry[0] for code, entry in LANGUAGES.items()}
+MUST = ("en", "fi")                              # müssen vollständig sein
+EGG = "tlh"                                      # steht abgesetzt am Ende: nur Reiter und Knöpfe, alles Wichtige bleibt Englisch
+POINT = ("en", "cy", "tlh")                      # Zahlen mit Punkt, sonst mit Komma
 TABLE_FILE = Path(__file__).resolve().parent / "sprachen.json"
+FOLDER = TABLE_FILE.with_name("sprachen")
+LANGS = {code: entry[0] for code, entry in LANGUAGES.items() if code == "de" or code in MUST or (FOLDER / f"{code}.json").is_file()}
+AI_MADE = "Mit KI übersetzt, nicht von Muttersprachlern geprüft."
 current = "de"
 
 _table: dict[str, dict[str, str]] = {}
+_more: dict[str, dict[str, str]] = {}                    # weitere Sprachen, erst bei Bedarf gelesen
 _templates: list[tuple[str, re.Pattern, str]] = []       # (fester Anfang, Muster, deutscher Schlüssel)
 _cache: dict[tuple[str, str], str] = {}
 _shown: "weakref.WeakKeyDictionary[tk.Misc, str]" = weakref.WeakKeyDictionary()     # Widget -> deutscher Text
@@ -44,6 +60,7 @@ def load() -> None:
         _table = json.loads(TABLE_FILE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         _table = {}
+    _more.clear()
     _templates.clear()
     _cache.clear()
     for de in _table:
@@ -53,10 +70,41 @@ def load() -> None:
     _templates.sort(key=lambda t: -len(t[2].replace("{}", "")))      # genauestes Muster zuerst
 
 
+def more(code: str) -> dict[str, str]:
+    """Texte einer weiteren Sprache."""
+    if code not in _more:
+        try:
+            got = json.loads((FOLDER / f"{code}.json").read_text(encoding="utf-8"))
+            _more[code] = {k: v for k, v in got.items() if isinstance(v, str)}
+        except (OSError, ValueError, AttributeError):
+            _more[code] = {}
+    return _more[code]
+
+
+def word(de: str) -> str | None:
+    """Übersetzung genau dieses Textes, sonst die englische. None: Er steht gar nicht in der Tabelle."""
+    both = _table.get(de, {})
+    return both.get(current) or current not in MUST and more(current).get(de) or both.get("en")
+
+
+def gaps(code: str) -> int:
+    """So viele Texte erscheinen in dieser Sprache auf Englisch."""
+    return 0 if code == "de" else sum(not t.get(code) for t in _table.values()) if code in MUST else len(_table.keys() - more(code).keys())
+
+
+def note(code: str) -> str:
+    """Hinweis zur gewählten Sprache. Welche Antworten die lokale KI gibt, ist nur in Deutsch, Englisch und Finnisch ausprobiert."""
+    if code in ("de", "en"):
+        return ""
+    if code == EGG:
+        return "Nur Reiter und wichtige Knöpfe, alles andere bleibt Englisch. Qapla'!"
+    return AI_MADE if code in MUST else AI_MADE + " Wie gut die lokale KI in dieser Sprache antwortet, ist nicht gemessen."
+
+
 def num(value: float, digits: int | None = 1) -> str:
-    """Zahl zum Anzeigen: Deutsch und Finnisch mit Komma, Englisch mit Punkt. digits=None: nur so viele Stellen wie nötig. Nicht für Dateien und nicht fürs Bug-Forum."""
+    """Zahl zum Anzeigen: mit Komma, nur in den Sprachen aus POINT mit Punkt. digits=None: nur so viele Stellen wie nötig. Nicht für Dateien und nicht fürs Bug-Forum."""
     text = f"{value:g}" if digits is None else f"{value:.{digits}f}"
-    return text if current == "en" else text.replace(".", ",")
+    return text if current in POINT else text.replace(".", ",")
 
 
 def _fill(target: str, values: list[str]) -> str:
@@ -83,19 +131,19 @@ def _translate(text: str, depth: int) -> str:
     core = text.strip()
     a = text.index(core)
     pre, post = text[:a], text[a + len(core):]
-    hit = _table.get(core, {}).get(current)
+    hit = word(core)
     if hit:
         return pre + hit + post
-    if core.endswith(":") and (hit := _table.get(core[:-1], {}).get(current)):
+    if core.endswith(":") and (hit := word(core[:-1])):
         return pre + hit + ":" + post
     m = re.fullmatch(r"(.+?)( \(\d+\))", core, re.S)               # Zähler, z. B. „DE fehlt (4487)“
-    if m and (hit := _table.get(m.group(1), {}).get(current)):
+    if m and (hit := word(m.group(1))):
         return pre + hit + m.group(2) + post
     if depth > 4:
         return text
     for start, rx, de in _templates:
-        if core.startswith(start) and (m := rx.fullmatch(core)) and _table[de].get(current):
-            return pre + _fill(_table[de][current], [tr(g, depth + 1) for g in m.groups()]) + post
+        if core.startswith(start) and (m := rx.fullmatch(core)) and (hit := word(de)):
+            return pre + _fill(hit, [tr(g, depth + 1) for g in m.groups()]) + post
     for sep in (" · ", "\n"):                                       # zusammengesetzte Meldungen
         if sep in core:
             return pre + sep.join(tr(p, depth + 1) for p in core.split(sep)) + post
@@ -212,6 +260,21 @@ def answer_note() -> str:
 # Flaggen (gezeichnet – Windows zeigt Flaggen-Emojis nur als Buchstaben)
 # --------------------------------------------------------------------------
 
+DRAGON = ("                         ",         # der rote Drache von Wales, so grob, wie eine kleine Flagge es zeigt
+          "      ##       ###       ",
+          "    ####     #####    #  ",
+          "   ## ##   #######   ### ",
+          "      ### ########    #  ",
+          "   #   #############  #  ",
+          "    ################ ##  ",
+          "       ###########  ##   ",
+          "   ##  ####   #######    ",
+          "    ####  ##   ### ##    ",
+          "     #    ###  ##   ##   ",
+          "         ## # ###  ###   ",
+          "                         ")
+
+
 def _flag_colour(code: str, x: float, y: float) -> tuple[int, int, int]:
     """Farbe an der Stelle x, y (0…1)."""
     stripes = LANGUAGES[code][3]
@@ -220,6 +283,22 @@ def _flag_colour(code: str, x: float, y: float) -> tuple[int, int, int]:
         return int(c[1:3], 16), int(c[3:5], 16), int(c[5:7], 16)
     if code == "fi":                                                 # 18 : 11, Kreuz 5-3-10 / 4-3-4
         return (0, 47, 108) if 5 / 18 <= x < 8 / 18 or 4 / 11 <= y < 7 / 11 else (255, 255, 255)
+    if code in ("fr", "it"):                                         # drei Streifen nebeneinander
+        return (((0, 38, 84), (255, 255, 255), (206, 17, 38)) if code == "fr" else ((0, 146, 70), (255, 255, 255), (206, 43, 55)))[min(int(x * 3), 2)]
+    if code == "pt":                                                 # Brasilien: Raute und Kreis im Raster 30 x 20
+        u, v = x * 30 - 15, y * 20 - 10
+        if u * u + v * v < 4.7 ** 2:
+            return (255, 255, 255) if abs(v + .4 - u * .12) < .5 else (1, 33, 105)
+        return (254, 221, 0) if abs(u) / 12.4 + abs(v) / 7.6 < 1 else (0, 151, 57)
+    if code == "cy":
+        if DRAGON[min(int(y * len(DRAGON)), len(DRAGON) - 1)][min(int(x * len(DRAGON[0])), len(DRAGON[0]) - 1)] == "#":
+            return 210, 16, 52
+        return (255, 255, 255) if y < .5 else (0, 171, 57)
+    if code == "tlh":
+        u, v = x * 3, y * 2
+        if .55 < u < 2.45 and .55 + 1.1 * (1 - ((u - 1.5) / .95) ** 2) * .5 < v < .55 + 1.1 * (1 - ((u - 1.5) / .95) ** 2):
+            return 232, 179, 58
+        return (17, 17, 17) if u < 1.1 + v / 2 else (139, 15, 20)
     blue, white, red = (1, 33, 105), (255, 255, 255), (200, 16, 46)
     u, v = x * 60 - 30, y * 30 - 15                                  # Union Jack im Raster 60 x 30
     if abs(u) < 3 or abs(v) < 3:
@@ -262,6 +341,8 @@ class Picker(ttk.Menubutton):
         self._flags, self._colours = flags, colours
         self.menu = tk.Menu(self, tearoff=False, postcommand=self._paint)
         for code, name in LANGS.items():
+            if code == EGG:
+                self.menu.add_separator()
             self.menu.add_command(label="  " + name, image=flags[code], compound="left", command=lambda c=code: choose(c))
         self.configure(menu=self.menu)
         self.show()
