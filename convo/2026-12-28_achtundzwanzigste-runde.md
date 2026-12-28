@@ -266,3 +266,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Ein Spielstand, den jemand unter „Dateien“ angehängt hat, wird genauso behandelt.
 - Das Paket entsteht im Hintergrund. Öffnest du inzwischen einen anderen Fall, landet nichts in der Zwischenablage, der Ordner liegt trotzdem bereit.
 - Neben dem Haken „nur verlinken“ steht, dass im verlinkten Spielstand noch Namen stehen können.
+
+### G195: An Taskleiste anheften (1.173.0)
+
+- „📌 An Taskleiste anheften …“ steht neben „🔗 Verknüpfung anlegen“. Es legt die Verknüpfung ins Startmenü oder frischt sie auf, mit Icon und Kennung `STNH.ARGUS`, und zeigt sie markiert im Explorer. Die auf dem Desktop bekommt die Kennung dabei mit, wenn es sie gibt. `relink` pflegt beide.
+- Die Kennung setzt `brand.mark` über `IPropertyStore` mit ctypes. Ein Test legt eine echte Verknüpfung in einem Testordner an und lässt Windows selbst die Kennung wieder auslesen.
+- Die Datei heißt „ARGUS (STNH)“, wie die auf dem Desktop. Deshalb steht dieser Name im Satz statt „A.R.G.U.S.“.
+- **Weggelassen:** `TaskbarManager.RequestPinCurrentAppAsync`. Ohne neues Paket müsste man WinRT von Hand über ctypes ansprechen, das ist viel Code für einen gesparten Klick.
+- **Nicht geprüft:** das Anheften selbst. Steht in der Testliste.

@@ -12250,5 +12250,17 @@
  "Im verlinkten Spielstand können noch Spielernamen stehen. Dort kann das Werkzeug sie nicht herausnehmen.": {
   "en": "The linked save may still contain player names. The tool cannot remove them there.",
   "fi": "Linkitetyssä tallennuksessa voi vielä olla pelaajien nimiä. Työkalu ei voi poistaa niitä sieltä."
+ },
+ "📌 An Taskleiste anheften …": {
+  "en": "📌 Pin to taskbar …",
+  "fi": "📌 Kiinnitä tehtäväpalkkiin …"
+ },
+ "Legt eine Verknüpfung ins Startmenü und zeigt sie dir. Anheften musst du sie selbst, das erlaubt Windows keinem Programm": {
+  "en": "Puts a shortcut into the Start menu and shows it to you. You have to pin it yourself, Windows lets no program do that",
+  "fi": "Lisää pikakuvakkeen Käynnistä-valikkoon ja näyttää sen sinulle. Kiinnitä se itse, Windows ei salli sitä ohjelmille"
+ },
+ "Rechtsklick auf „ARGUS (STNH)“, dann „An Taskleiste anheften“. Unter Windows 11 steht es vielleicht unter „Weitere Optionen anzeigen“. Ein altes Python-Zeichen vorher mit Rechtsklick lösen.": {
+  "en": "Right-click “ARGUS (STNH)”, then “Pin to taskbar”. On Windows 11 it may be under “Show more options”. Unpin an old Python icon first with a right-click.",
+  "fi": "Napsauta ”ARGUS (STNH)” hiiren oikealla painikkeella ja valitse ”Kiinnitä tehtäväpalkkiin”. Windows 11:ssä se voi olla kohdassa ”Näytä lisää vaihtoehtoja”. Irrota vanha Python-kuvake ensin."
  }
 }

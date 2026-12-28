@@ -5,7 +5,8 @@ Name und Zeichen des Werkzeugs. Nur was man sieht: Ordner, Einstellungen, Fälle
   sharpen   dasselbe noch einmal in der Größe, die Windows wirklich braucht. Tk nimmt immer nur die Bilder mit 16 und 32 Pixeln, die zieht Windows bei
             Vergrößerung groß, und sie werden unscharf
   small     Bild für Kopfzeile und Einstellungen, in der nächsten vorhandenen Größe
-  shortcut  Verknüpfung auf dem Desktop, nur auf Knopfdruck
+  shortcut  Verknüpfung auf dem Desktop oder im Startmenü, nur auf Knopfdruck. Sie trägt dieselbe Kennung wie das laufende Werkzeug (mark), sonst
+            findet Windows beim Anheften an die Taskleiste nicht zu ihr und nimmt pythonw.exe samt Zeichen von Python
   about     Langformen und Gruß, unter ⚙ Einstellungen
 Fehlt eine Bilddatei, bleibt das Zeichen von Python. Das Werkzeug startet trotzdem.
 """
@@ -33,6 +34,7 @@ FILES = {"cross": "argus-fadenkreuz", "ring": "argus-ring", "midas": "midas", "s
 SIZES = (16, 20, 24, 28, 32, 36, 40, 48, 56, 60, 64, 72, 80, 96, 128, 144, 192, 256)      # jede ist eigens gezeichnet, umgerechnet wird nichts
 APP_ID = "STNH.ARGUS"                            # unter Windows: eigener Platz in der Taskleiste statt des Zeichens von Python
 LINK = "ARGUS (STNH).lnk"
+DESKTOP, MENU = "DesktopDirectory", "Programs"    # Namen aus Environment.SpecialFolder
 
 
 def chosen(cfg: dict) -> str:
@@ -137,11 +139,11 @@ def small(root: tk.Misc, which: str, size: int) -> tk.PhotoImage | None:
 
 
 # --------------------------------------------------------------------------
-# Verknüpfung auf dem Desktop
+# Verknüpfung auf dem Desktop und im Startmenü
 # --------------------------------------------------------------------------
 
 # Alle Angaben kommen über die Umgebung: So kann kein Zeichen in einem Pfad den Befehl verändern
-SCRIPT = ("$ErrorActionPreference = 'Stop'; $f = Join-Path ([Environment]::GetFolderPath('Desktop')) $env:ARGUS_LINK; "
+SCRIPT = ("$ErrorActionPreference = 'Stop'; $f = Join-Path ([Environment]::GetFolderPath($env:ARGUS_PLACE)) $env:ARGUS_LINK; "
           "$l = (New-Object -ComObject WScript.Shell).CreateShortcut($f); $l.TargetPath = $env:ARGUS_EXE; $l.Arguments = $env:ARGUS_ARGS; "
           "$l.WorkingDirectory = $env:ARGUS_DIR; $l.IconLocation = $env:ARGUS_ICON; $l.Save(); [Console]::Out.Write($f)")
 
@@ -156,38 +158,111 @@ def starter() -> tuple[str, str]:
     return str(Path(sys.executable).with_name("pythonw.exe")), script
 
 
-def desktop() -> Path | None:
-    """Ordner des Desktops, auch wenn er in OneDrive liegt."""
+def folder(place: str) -> Path | None:
+    """Ordner des Desktops, auch wenn er in OneDrive liegt, oder der Programme im Startmenü dieses Benutzers."""
     if sys.platform != "win32":
         return None
     try:
         import ctypes
         got = ctypes.create_unicode_buffer(260)
-        return Path(got.value) if ctypes.WinDLL("shell32").SHGetFolderPathW(None, 0x10, None, 0, got) == 0 and got.value else None      # CSIDL_DESKTOPDIRECTORY
+        return Path(got.value) if ctypes.WinDLL("shell32").SHGetFolderPathW(None, {DESKTOP: 0x10, MENU: 0x02}[place], None, 0, got) == 0 and got.value else None
     except (AttributeError, OSError):
         return None
 
 
 def relink(which: str) -> bool:
-    """Gibt es die Verknüpfung schon, bekommt sie das neue Zeichen. Angelegt wird hier keine."""
-    d = desktop()
-    if not d or not (d / LINK).is_file():
-        return False
-    try:
-        return bool(shortcut(which))
-    except (OSError, subprocess.SubprocessError):
-        return False
+    """Verknüpfungen, die es schon gibt, bekommen das neue Zeichen und die Kennung. Angelegt wird hier keine."""
+    done = False
+    for place in (DESKTOP, MENU):
+        d = folder(place)
+        if d and (d / LINK).is_file():
+            try:
+                done = bool(shortcut(which, place)) or done
+            except (OSError, subprocess.SubprocessError):
+                continue
+    return done
 
 
-def shortcut(which: str) -> str:
+def shortcut(which: str, place: str = DESKTOP) -> str:
     """Legt die Verknüpfung an und nennt ihren Ort. Gibt es sie schon, bekommt sie nur das gewählte Zeichen."""
     exe, args = starter()
-    env = os.environ | {"ARGUS_LINK": LINK, "ARGUS_EXE": exe, "ARGUS_ARGS": args, "ARGUS_DIR": str(HERE), "ARGUS_ICON": f"{path(which, '.ico')},0"}
+    env = os.environ | {"ARGUS_PLACE": place, "ARGUS_LINK": LINK, "ARGUS_EXE": exe, "ARGUS_ARGS": args, "ARGUS_DIR": str(HERE), "ARGUS_ICON": f"{path(which, '.ico')},0"}
     out = subprocess.run([guard.system("powershell.exe"), "-NoProfile", "-Command", SCRIPT], capture_output=True, text=True, errors="replace", timeout=30, env=env,
                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     if out.returncode:
         raise OSError(out.stderr.strip().splitlines()[0] if out.stderr.strip() else "powershell")
+    d = folder(place)                            # nicht aus der Ausgabe: Umlaute im Pfad kämen dort je nach Einstellung falsch an
+    if d:
+        mark(d / LINK)
     return out.stdout.strip()
+
+
+def pin(which: str) -> Path:
+    """Verknüpfung im Startmenü anlegen oder auffrischen und ihren Ort nennen. Anheften muss der Mensch selbst, Windows lässt es kein Programm heimlich tun."""
+    shortcut(which, MENU)
+    relink(which)
+    return folder(MENU) / LINK
+
+
+def _shell():
+    """shell32 und ole32 für diesen Faden. (shell32, schließen)"""
+    import ctypes
+    from ctypes import wintypes as w
+    ole, shell = ctypes.WinDLL("ole32"), ctypes.WinDLL("shell32")
+    started = ole.CoInitializeEx(None, 2) >= 0       # hat der Faden schon eine andere Art, geht es damit genauso
+    shell.SHGetPropertyStoreFromParsingName.argtypes = [w.LPCWSTR, ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p)]
+    shell.ILCreateFromPathW.argtypes, shell.ILCreateFromPathW.restype = [w.LPCWSTR], ctypes.c_void_p
+    shell.ILFree.argtypes, shell.ILFree.restype = [ctypes.c_void_p], None
+    shell.SHOpenFolderAndSelectItems.argtypes = [ctypes.c_void_p, w.UINT, ctypes.c_void_p, w.DWORD]
+    return shell, ole.CoUninitialize if started else lambda: None
+
+
+def mark(link: Path) -> None:
+    """Kennung des Werkzeugs in die Verknüpfung schreiben (System.AppUserModel.ID, über IPropertyStore)."""
+    import ctypes
+    import uuid
+
+    class Key(ctypes.Structure):
+        _fields_ = [("id", ctypes.c_byte * 16), ("pid", ctypes.c_uint32)]
+
+    class Value(ctypes.Structure):                   # PROPVARIANT, hier immer ein Text
+        _fields_ = [("kind", ctypes.c_ushort), ("_", ctypes.c_ushort * 3), ("text", ctypes.c_wchar_p), ("more", ctypes.c_void_p)]
+
+    def guid(text: str):
+        return (ctypes.c_byte * 16).from_buffer_copy(uuid.UUID(text).bytes_le)
+    shell, close = _shell()
+    store = ctypes.c_void_p()
+    try:
+        def call(n: int, kinds: tuple, *args) -> int:
+            """Funktion n der Schnittstelle: 2 Release, 6 SetValue, 7 Commit."""
+            table = ctypes.cast(ctypes.cast(store, ctypes.POINTER(ctypes.c_void_p))[0], ctypes.POINTER(ctypes.c_void_p))
+            return ctypes.WINFUNCTYPE(ctypes.c_long, ctypes.c_void_p, *kinds)(table[n])(store, *args)
+        got = shell.SHGetPropertyStoreFromParsingName(str(link), None, 2, guid("886d8eeb-8cf2-4446-8d02-cdba1dbdcf99"), ctypes.byref(store))      # GPS_READWRITE
+        if got >= 0:
+            key, value = Key(guid("9f4c2855-9f79-4b39-a8d0-e1d42de1d5f3"), 5), Value(31, text=APP_ID)      # VT_LPWSTR
+            got = call(6, (ctypes.c_void_p, ctypes.c_void_p), ctypes.byref(key), ctypes.byref(value))
+            if got >= 0:
+                got = call(7, ())
+            call(2, ())
+        if got < 0:
+            raise OSError(f"0x{got & 0xffffffff:08x}")
+    finally:
+        close()
+
+
+def reveal(file: Path) -> bool:
+    """Die Datei im Explorer zeigen, schon markiert."""
+    shell, close = _shell()
+    try:
+        item = shell.ILCreateFromPathW(str(file))
+        if not item:
+            return False
+        try:
+            return shell.SHOpenFolderAndSelectItems(item, 0, None, 0) >= 0
+        finally:
+            shell.ILFree(item)
+    finally:
+        close()
 
 
 # --------------------------------------------------------------------------

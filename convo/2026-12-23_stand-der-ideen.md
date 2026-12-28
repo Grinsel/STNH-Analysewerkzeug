@@ -272,6 +272,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G193 | „🌐 Alle fehlenden melden …“ im Abgleich: Liste mit Vorschau und Hinweisen, der Reihe nach, anhaltbar, ohne doppelte Berichte | 1.170.0 |
 | G194 | Anhänge fürs Berichte-Repo: Spielstände ohne Spielernamen, Liste fehlender Dateien mit Haken, Bilder über GitHub CLI, wenn es geht | 1.171.0 |
 | G205 | Auch im Paket für Discord stecken Spielstände ohne Spielernamen, das Paket entsteht im Hintergrund | 1.172.0 |
+| G195 | An Taskleiste anheften mit dem Zeichen von A.R.G.U.S.: Verknüpfung im Startmenü mit eigener Kennung | 1.173.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

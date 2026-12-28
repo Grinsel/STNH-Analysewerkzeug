@@ -3,6 +3,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -40,12 +41,29 @@ class Files(unittest.TestCase):
         self.assertTrue(brand._icon(brand._windows(), brand.path("ring", ".ico"), 72))
 
     def test_a_shortcut_is_only_changed_never_made(self):
-        with tempfile.TemporaryDirectory() as d, mock.patch.object(brand, "desktop", lambda: Path(d)), mock.patch.object(brand, "shortcut", return_value="x") as made:
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(brand, "folder", lambda place: Path(d) / place), mock.patch.object(brand, "shortcut", return_value="x") as made:
             self.assertFalse(brand.relink("ring"))
             made.assert_not_called()
-            (Path(d) / brand.LINK).write_bytes(b"")
-            self.assertTrue(brand.relink("ring"))
-            made.assert_called_once_with("ring")
+            for place in (brand.DESKTOP, brand.MENU):
+                (Path(d) / place).mkdir()
+                (Path(d) / place / brand.LINK).write_bytes(b"")
+                self.assertTrue(brand.relink("ring"))
+                made.assert_called_with("ring", place)
+            self.assertEqual(made.call_count, 3)             # erst eine, dann beide
+
+    @unittest.skipUnless(sys.platform == "win32", "nur Windows")
+    def test_the_shortcut_carries_the_name_windows_knows_the_tool_by(self):
+        with tempfile.TemporaryDirectory() as d:
+            link = Path(d) / "Prüfung ä.lnk"
+            ask = lambda text: subprocess.run([brand.guard.system("powershell.exe"), "-NoProfile", "-Command", text], capture_output=True, text=True, timeout=60, env=brand.os.environ | {"T_DIR": d, "T_LINK": str(link), "T_NAME": link.name}, creationflags=0x08000000).stdout.strip()
+            ask("$l = (New-Object -ComObject WScript.Shell).CreateShortcut($env:T_LINK); $l.TargetPath = $env:ComSpec; $l.Arguments = '/k x'; $l.Save()")
+            self.assertTrue(link.is_file())
+            brand.mark(link)
+            brand.mark(link)                                 # auch ein zweites Mal
+            seen = ask("$i = (New-Object -ComObject Shell.Application).NameSpace($env:T_DIR).ParseName($env:T_NAME); $i.ExtendedProperty('System.AppUserModel.ID') + '|' + $i.GetLink.Arguments")
+            self.assertEqual(seen, brand.APP_ID + "|/k x")   # und sonst ändert sich nichts
+            with self.assertRaises(OSError):
+                brand.mark(Path(d) / "fehlt.lnk")
 
     def test_unknown_choice(self):
         self.assertEqual([brand.chosen(c) for c in ({}, {"icon": "ring"}, {"icon": "midas"}, {"icon": 3})], ["cross", "ring", "cross", "cross"])
@@ -56,8 +74,11 @@ class Files(unittest.TestCase):
 
     def test_shortcut_starts_the_tool_without_a_black_window(self):
         with mock.patch.object(brand.shutil, "which", lambda n: {"pyw": r"C:\\Windows\\pyw.exe"}.get(n)), \
+                mock.patch.object(brand, "folder", lambda place: Path("C:/") / place), mock.patch.object(brand, "mark") as marked, \
                 mock.patch.object(brand.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "C:/Desktop/ARGUS (STNH).lnk", "")) as run:
-            self.assertEqual(brand.shortcut("ring"), "C:/Desktop/ARGUS (STNH).lnk")
+            self.assertEqual(brand.shortcut("ring", brand.MENU), "C:/Desktop/ARGUS (STNH).lnk")
+        marked.assert_called_once_with(Path("C:/") / brand.MENU / brand.LINK)
+        self.assertEqual(run.call_args.kwargs["env"]["ARGUS_PLACE"], "Programs")
         env = run.call_args.kwargs["env"]
         self.assertTrue(env["ARGUS_EXE"].endswith("pyw.exe"))
         self.assertTrue(env["ARGUS_ARGS"].startswith("-3 ") and "STNH Loc Scanner.pyw" in env["ARGUS_ARGS"])
@@ -67,6 +88,22 @@ class Files(unittest.TestCase):
 
 
 class InTheTool(AppCase):
+    @unittest.skipUnless(sys.platform == "win32", "nur Windows")
+    def test_pinning_ends_with_the_person(self):
+        w = settings.Settings(self.app)
+        w.open("look")
+        for shown, want in ((True, "Rechtsklick"), (False, "Angelegt: ")):
+            with mock.patch.object(brand, "pin", return_value=Path("C:/x.lnk")) as pin, mock.patch.object(brand, "reveal", return_value=shown):
+                w.btn_pin.invoke()
+                self.assertEqual(str(w.btn_pin.cget("state")), "disabled")
+                end = time.time() + 10
+                while str(w.btn_pin.cget("state")) == "disabled" and time.time() < end:
+                    self.app.update()
+                    time.sleep(.01)
+            pin.assert_called_once()
+            self.assertTrue(str(w.lbl_link.cget("text")).startswith(want))
+            self.assertIn("An Taskleiste anheften", w.lbl_link.cget("text"))
+
     def test_title_header_and_choice(self):
         app = self.app
         self.assertTrue(app.title().startswith(f"A.R.G.U.S. {gui.VERSION} – "))
