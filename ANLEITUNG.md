@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.184.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.185.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -664,8 +664,10 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   - In „Meldungen“ zeigt die Spalte **Nachträge**, was dazugekommen ist: „➕ 1“ ist eine Nachmeldung, „🔁 1“ ein Nachtest. Was noch nicht weitergegeben ist, steht mit „offen“ da. Danach lässt sich filtern, auch oben unter „Status“. Im Fenster steht dasselbe in der Spalte **Art**. Hängst du aus MIDAS Funde an einen gemeldeten Fall, liegt der Text dafür ebenfalls hier.
 - **🔄 Abgleichen** (oben in „Meldungen“) vergleicht deine Fälle mit dem Berichte-Repo, nur lesend. Zugeordnet wird über den Link zum Beitrag.
   - **Neu im Repo:** Markierte holen, auch mehrere auf einmal. Steht dahinter „Vielleicht dasselbe wie“, geht es um dasselbe Event oder denselben Schlüssel.
-  - **Anderer Status:** Beide Stände nebeneinander, das Werkzeug schlägt den weiteren vor. **Der vom Repo**, **Meiner bleibt** oder **Später** entscheidest du. Nach „Meiner bleibt“ fragt es erst wieder, wenn sich eine Seite ändert.
-    Hast du im Repo Rechte und bist angemeldet, steht hier auch **🌐 Meinen ins Repo geben …**: Nach einer Rückfrage kommt dein Status dort als Kommentar an. „beide geändert“ heißt, dass sich seit dem letzten Abgleich beide Seiten geändert haben, dann schlägt das Werkzeug nichts vor.
+  - **Anderer Status:** Beide Stände nebeneinander, das Werkzeug schlägt den weiteren vor. „beide geändert“ heißt, dass sich seit dem letzten Abgleich beide Seiten geändert haben, dann schlägt es nichts vor.
+    **Der vom Repo** übernimmt den Status von dort. **Nur hier behalten** ändert im Repo nichts, das Werkzeug fragt danach erst wieder, wenn sich eine Seite ändert. **Später** verschiebt es auf den nächsten Abgleich. Mit dem Haken **Schon entschiedene zeigen** kommt eine Zeile zurück.
+    **🌐 Meinen ins Repo geben …** geht auch für mehrere markierte: Ein Fenster zeigt alle Zeilen mit altem und neuem Status. Erst der Klick dort schreibt die Kommentare, einen nach dem anderen mit kurzer Pause. **Anhalten** geht jederzeit. Kommt ein Fehler, hält es selbst an und sagt, was schon draußen ist. Dafür musst du bei GitHub angemeldet sein und im Berichte-Repo Rechte haben, sonst steht der Grund da.
+    Dasselbe gibt es am Fall: Steht im Repo ein anderer Status, erscheint im Bugreport **🌐 Status auch ins Repo geben …**.
   - **Nur bei dir:** gemeldete Fälle, die dort fehlen. **🌐 Melden …** öffnet den Fall mit der Vorschau.
     **🌐 Alle fehlenden melden …** zeigt eine Liste aller Fälle mit einem Beitrag in Discord, oder nur die markierten, wenn du mehrere markiert hast und „Melden …“ klickst. Ein Klick auf eine Zeile zeigt genau den Text, der öffentlich wird. Wo etwas auffällt (deutsche Reste, dein Benutzername, vielleicht schon vorhanden), ist der Haken nicht gesetzt.
     Erst **🌐 12 öffentlich melden** schickt sie ab, einen nach dem anderen mit kurzer Pause. **Anhalten** geht jederzeit, der nächste Lauf macht beim Rest weiter. Vor jedem Bericht sieht das Werkzeug bei GitHub nach, ob es ihn schon gibt.

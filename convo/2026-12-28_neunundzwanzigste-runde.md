@@ -137,3 +137,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - „📎 Anhänge kopieren“ legt Spielstände als bereinigte `.sav` mit demselben Namen in die Zwischenablage. Das Bereinigen läuft im Hintergrund, so lange steht „Nehme Spielernamen heraus …“ da.
 - **Zweiter Weg gefunden:** Nach „🌐 Ins Berichte-Repo“ ging nur die Seite auf, und man hängte den Spielstand selbst an, also das Original mit Namen. Jetzt liegt daneben ein Ordner mit fertigen Dateien: Spielstände bereinigt als `.zip`, Bilder mit neutralen Namen.
 - Was sich nicht bereinigen lässt, geht auf beiden Wegen nicht mit, und das Fenster nennt die Datei.
+
+### G210: Status ins Berichte-Repo geben (1.185.0)
+
+- **Ein Fenster für alle Zeilen** (`statuspush.py`): Nr., Titel, Stand im Repo, neuer Stand. Ein Klick schreibt die Kommentare der Reihe nach, mit 3 s Pause und „Anhalten“. Dort stehen auch die Anmeldung und, wenn Rechte fehlen, der Grund.
+- **Nichts doppelt:** Vor jedem Kommentar merkt sich das Werkzeug, dass er unterwegs ist. Antwortet GitHub nicht oder endet das Werkzeug mittendrin, steht die Zeile danach mit „vielleicht schon abgeschickt“ da, und vor einem zweiten Versuch kommt eine Rückfrage.
+- „Nur hier behalten“ statt „Meiner bleibt“, mit dem Satz „Im Repo hat sich nichts geändert.“ Der Haken „Schon entschiedene zeigen“ holt Zeilen zurück.
+- **Am Fall:** „🌐 Status auch ins Repo geben …“ erscheint, wenn dort laut dem letzten Abgleich ein anderer Status steht. Dafür musst du einmal neu abgleichen, der alte Merkzettel kannte den Status noch nicht.
+- Ein Nachtest, der seinen Status schon mitgeschickt hat, bietet ihn nicht noch einmal an.

@@ -412,7 +412,8 @@ class Out(signwin.Signing, tk.Toplevel):
             return
         self.sending = True
         self.lbl.configure(text="Sende …")
-        self._work(lambda: self.account.comment(no, body), lambda _, exc: self._sent(no, exc))
+        told = self.goes() if self.order() else ""
+        self._work(lambda: self.account.comment(no, body), lambda _, exc: (self._sent(no, exc), told and not exc and self.told(no, told)))
 
     def _sent(self, no: int, exc):
         self.sending = False
@@ -450,6 +451,16 @@ class Out(signwin.Signing, tk.Toplevel):
                 self.app.report_page._open(kit.folder)
                 webbrowser.open(f"{pullcase.REPO}/issues/{no}")
         self._work(job, done)
+
+    def goes(self) -> str:
+        """Status, der mit dem Kommentar ins Repo geht, leer = keiner."""
+        return ""
+
+    def told(self, no: int, status: str):
+        """Merken, dass dieser Status schon draußen ist. Sonst böte das Werkzeug an, ihn noch einmal zu schicken."""
+        import reposync
+        if theirs := next((v.get("status") for v in self.app.repo.links.values() if v["no"] == no), ""):
+            self.app.repo.decide(self.case, status, theirs, reposync.SENT)
 
     def order(self) -> str:
         """Zeile für das Repo, die nicht aus dem Text stammt."""

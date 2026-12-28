@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.185.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Der eigene Status lässt sich für mehrere Fälle auf einmal ins Berichte-Repo geben, mit einer Rückfrage für alle, und auch direkt am Fall.",
+   "„Meiner bleibt“ heißt jetzt „Nur hier behalten“. Entschiedene Zeilen lassen sich wieder anzeigen."
+  ],
+  "en": [
+   "Your own status can be given to the report repo for several cases at once, with one confirmation for all, and also directly at the case.",
+   "“Keep mine” is now called “Keep only here”. Decided lines can be shown again."
+  ],
+  "fi": [
+   "Oman tilan voi viedä raporttivarastoon usealle tapaukselle kerralla, yhdellä vahvistuksella, ja myös suoraan tapauksesta.",
+   "”Pidä oma” on nyt ”Pidä vain täällä”. Jo päätetyt rivit saa taas näkyviin."
+  ]
+ },
+ {
   "version": "1.184.0",
   "datum": "28.12.2026",
   "de": [
