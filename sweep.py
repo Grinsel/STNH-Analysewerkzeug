@@ -583,8 +583,8 @@ class Window(tk.Toplevel):
         self.cmb_kind.current(0)
         self.regroup()
         self.tell_state()
-        self.btn_council.pack(side="right", anchor="n", padx=(0, 6)) if name == "traits" else self.btn_council.pack_forget()
-        self.btn_saves.pack(side="right", anchor="n", padx=(0, 6)) if name == "saves" else self.btn_saves.pack_forget()
+        self.btn_council.pack(side="right", anchor="n", padx=(0, 6), before=self.rate) if name == "traits" else self.btn_council.pack_forget()
+        self.btn_saves.pack(side="right", anchor="n", padx=(0, 6), before=self.rate) if name == "saves" else self.btn_saves.pack_forget()
 
     def saves(self):
         old = next((w for w in self.winfo_children() if isinstance(w, timelinewin.Window)), None)

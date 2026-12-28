@@ -398,6 +398,26 @@ class InTheTool(AppCase):
                     self.assertEqual((self.tight(), waits), ([], []))
         app.set_language("de")
 
+    def test_a_wrapping_line_never_goes_round_in_circles(self):
+        """Bis 1.193.0 stand MIDAS bei bestimmten Breiten still: ein- und zweizeilig im Wechsel, ohne Ende."""
+        win = tk.Toplevel(self.app)
+        row = ttk.Frame(win)
+        row.pack(fill="x")
+        ttk.Button(row, text="Trefferquote …").pack(side="right")
+        rate = ttk.Frame(row)
+        rate.pack(side="left", fill="x", expand=True)
+        line = ttk.Frame(rate)
+        line.pack(fill="x")
+        ttk.Button(line, text="1 Verdachtsfall wartet auf ein Urteil").pack(side="right", padx=(8, 0))
+        self.app._wrapped(ttk.Label(line, text="Ohne KI gefundene Verdachtsfälle: 0 von 0 geprüften Funden bestätigt, 1 offen.")).pack(side="left", fill="x", expand=True)
+        ttk.Button(row, text="Rat im Spielstand …").pack(side="right")      # bekommt seinen Platz zuletzt, das war der Auslöser
+        for wide in range(row.winfo_reqwidth() + 340, row.winfo_reqwidth() + 700, 2):
+            win.geometry(f"{wide}x200")
+            end = time.time() + 5
+            while self.app.tk.dooneevent(2):                 # 2 = nicht warten, wie update()
+                self.assertLess(time.time(), end, wide)
+        win.destroy()
+
     def test_cancel_only_while_something_runs(self):
         app = self.app
         app.deiconify()
