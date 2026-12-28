@@ -283,7 +283,7 @@ class Settings(tk.Toplevel):
                     self.ways[text] = lbl
         row = ttk.Frame(page)
         row.pack(fill="x", pady=(6, 0))
-        ttk.Button(row, text="🧭 Experte einrichten …", command=self._setup).pack(side="left", padx=(0, 6))
+        ttk.Button(row, text="🧭 Experte einrichten …", command=self._expert).pack(side="left", padx=(0, 6))
         ttk.Button(row, text="ChatGPT: So geht es", command=lambda: messagebox.showinfo("ChatGPT: So geht es", self.HOW, parent=self)).pack(side="left")
         ttk.Separator(page).pack(fill="x", pady=(8, 8))
         self._ways()
@@ -295,7 +295,7 @@ class Settings(tk.Toplevel):
             self._cloud(page, p)
         self.roll.canvas.configure(height=int(300 * self.app.scale))
 
-    def _setup(self):
+    def _expert(self):
         import setupwin
         setupwin.show(self.app)
 
