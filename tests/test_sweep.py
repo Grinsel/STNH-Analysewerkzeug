@@ -311,6 +311,31 @@ class InTheTool(AppCase):
         self.wait()
         self.assertEqual(len(win.state_.items), win.state_.total)
 
+    def test_cards_go_one_by_one_and_a_no_is_folded(self):
+        win = self.win
+        f = lambda cause: sweep.cards.Card("Aufstieg", "leader_trait_good", "n", "Stimmt das?", [sweep.cards.Spot("a.txt:1", "leader_class = official")])
+        row = lambda cause: {"level": sweep.MAYBE, "kind": "Aufstieg", "key": "leader_trait_good", "cause": cause, "note": "n", "english": "e", "place": "a.txt:1", "name": cause, "mark": "m", "card": f(cause).dump()}
+        win.run()
+        self.wait()
+        win.state_.sure = [row("eins"), row("zwei")]
+        said = iter(("ja", "nein"))
+        self.answer = lambda p: f'P1 | {next(said)} | "leader_class" | x' if "Einzelfrage" in p else "\n".join(f"P{n} | ok" for n in range(1, 14))
+        win.run_ai()
+        self.wait()
+        self.assertEqual(sum("Einzelfrage" in p for p in self.asked), 2)
+        shown = lambda: [win.tree.set(i, "claude") for i in win.tree.get_children()]
+        self.assertEqual(shown(), ["lokale KI: ja"])
+        self.assertIn("„nein“ sagt: 1", win.var_count.get())
+        win.tree.selection_set(win.tree.get_children())
+        self.app.update()
+        self.assertEqual(len(win.doubtful()), 2)                                              # die Stichprobe geht mit
+        self.assertIn("vom Werkzeug gefunden → lokale KI: ja", win.txt.get("1.0", "end"))
+        win.cmb_stage.current(1 + sweep.STAGES.index("lokale KI: nein"))
+        win.every()
+        self.assertEqual(shown(), ["lokale KI: nein"])
+        win.judge(win.chosen() or list(win.rows.values()), "Tester", "widerlegt", "x")
+        sweep.Rates(win).destroy()
+
     def test_two_failures_in_a_row_end_it_and_keep_the_rest(self):
         win = self.win
         self.answer = lambda p: "\n".join(f"P{n} | ok" for n in range(1, 14)) if len(self.asked) < 2 else RuntimeError("Ollama weg")

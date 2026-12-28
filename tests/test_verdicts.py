@@ -212,7 +212,7 @@ class InMidas(test_sweep.InTheTool):
         self.assertEqual({win.rows[i].level for i, x in cell().items() if x == "sicher"}, {sweep.SURE})
         self.assertEqual(set(win.waits), {"m", v.OWN})                                         # beide Quellen
         for model in ("m", v.OWN):
-            waiting = [i for i, x in cell().items() if x == sweep.WAITING and win.rows[i].own == (model == v.OWN)]
+            waiting = [i for i, x in cell().items() if x == ("vom Werkzeug gefunden" if model == v.OWN else "lokale KI: ja")]
             self.assertTrue(win.waits[model].told.startswith(f"{len(waiting)} "), (model, win.waits[model].told))
             win.var_search.set("gibt es nicht")
             win.waits[model].invoke()                                                          # der Klick zeigt genau diese, andere Filter gelten nicht

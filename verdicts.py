@@ -30,6 +30,7 @@ class Find:
     cause: str
     mark: str = ""
     model: str = ""
+    local: str = ""                              # Antwort der lokalen KI auf die Karte (cards.py), nur bei Funden des Werkzeugs
 
 
 class Book:
@@ -64,7 +65,7 @@ class Book:
         old = next((r for r in self.rows if r["by"] == by and self._same(r, f)), None)
         if old and (old["says"], old.get("why", "")) == (says, why or old.get("why", "")):
             return False
-        new = {"edition": f.edition, "area": f.area, "kind": f.kind, "cause": f.cause, "mark": f.mark, "model": f.model, "by": by, "says": says, "why": why, "date": time.strftime("%Y-%m-%d")}
+        new = {"edition": f.edition, "area": f.area, "kind": f.kind, "cause": f.cause, "mark": f.mark, "model": f.model, **({"local": f.local} if f.local else {}), "by": by, "says": says, "why": why, "date": time.strftime("%Y-%m-%d")}
         self.rows = [r for r in self.rows if r is not old] + [new]
         if save:
             self.save()
@@ -121,4 +122,16 @@ def rates(book: Book, edition: str, area: str, now: list[Find]) -> dict[tuple[st
     for f in now:
         if (f.kind, f.cause, f.mark) not in known:
             count(f.model, f.kind, "left")
+    return out
+
+
+def stages(book: Book, edition: str, area: str) -> dict[tuple[str, str], Rate]:
+    """Dasselbe je Stufe: Wie oft stimmt ein Verdacht des Werkzeugs, zu dem die lokale KI „ja“, „nein“ oder „unklar“ sagt? „bestätigt“ bei „nein“ heißt: Sie hat ihn übersehen."""
+    out: dict[tuple[str, str], Rate] = {}
+    for r in book.valid(edition, area):
+        if r.get("model") == OWN and r.get("local"):
+            for kind in ("", str(r.get("kind"))):
+                x = out.setdefault((f"lokale KI: {r['local']}", kind), Rate())
+                field = {YES: "yes", NO: "no", OPEN: "unclear"}[r["says"]]
+                setattr(x, field, getattr(x, field) + 1)
     return out

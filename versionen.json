@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.178.0",
+  "datum": "28.12.2026",
+  "de": [
+   "MIDAS legt zu jedem eigenen Verdacht eine Karte mit den Codestellen aus Mod und Grundspiel an. Die lokale KI beantwortet dazu genau eine Frage: ja, nein oder unklar. Was sie verneint, ist zugeklappt.",
+   "In der Spalte „Urteil“ steht, wo die Karte gerade ist, und der neue Filter „Stand“ zeigt nur diese. Bestätigen kann einen Verdacht weiterhin nur Claude, ein Mensch oder ein Test im Spiel."
+  ],
+  "en": [
+   "For each of its own suspicions MIDAS makes a card with the places in the code of the mod and the base game. The local AI answers exactly one question about it: yes, no or unclear. What it denies is folded away.",
+   "The column “Verdict” says where a card currently is, and the new filter “State” shows only those. A suspicion can still only be confirmed by Claude, a person or a test in the game."
+  ],
+  "fi": [
+   "MIDAS tekee jokaisesta omasta epäilystään kortin, jossa on kohdat modin ja peruspelin koodista. Paikallinen tekoäly vastaa siihen täsmälleen yhteen kysymykseen: kyllä, ei tai epäselvä. Sen kieltämät piilotetaan.",
+   "Arviosarake kertoo, missä vaiheessa kortti on, ja uusi suodatin ”Tila” näyttää vain ne. Epäilyn voi edelleen vahvistaa vain Claude, ihminen tai testi pelissä."
+  ]
+ },
+ {
   "version": "1.177.0",
   "datum": "28.12.2026",
   "de": [

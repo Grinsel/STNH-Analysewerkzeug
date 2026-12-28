@@ -11711,10 +11711,6 @@
   "en": "Remove link",
   "fi": "Poista linkki"
  },
- "wartet auf Urteil": {
-  "en": "waiting for a verdict",
-  "fi": "odottaa arviota"
- },
  "Urteil": {
   "en": "Verdict",
   "fi": "Arvio"
@@ -12306,5 +12302,53 @@
  "Passt nicht zum Reich": {
   "en": "Does not fit the empire",
   "fi": "Ei sovi valtakunnalle"
+ },
+ "Markierte Zeilen mit Verdacht: {}\nDazu Stichproben, zu denen die lokale KI „nein“ sagt: {}\nAnfragen an Claude: {}\n\nDas kostet Kontingent. Claude sieht dabei in den Dateien von Mod und Grundspiel nach. Nach jeder Anfrage wird gespeichert.": {
+  "en": "Selected suspicious rows: {}\nPlus samples the local AI said “no” to: {}\nRequests to Claude: {}\n\nThis uses up quota. Claude looks into the files of the mod and the base game. Results are saved after every request.",
+  "fi": "Valittuja epäilyrivejä: {}\nLisäksi otoksia, joihin paikallinen tekoäly vastasi ”ei”: {}\nPyyntöjä Claudelle: {}\n\nTämä kuluttaa kiintiötä. Claude katsoo modin ja peruspelin tiedostoja. Tulokset tallennetaan jokaisen pyynnön jälkeen."
+ },
+ "vom Werkzeug gefunden": {
+  "en": "found by the tool",
+  "fi": "työkalun löytämä"
+ },
+ "lokale KI: ja": {
+  "en": "local AI: yes",
+  "fi": "paikallinen tekoäly: kyllä"
+ },
+ "lokale KI: nein": {
+  "en": "local AI: no",
+  "fi": "paikallinen tekoäly: ei"
+ },
+ "lokale KI: unklar": {
+  "en": "local AI: unclear",
+  "fi": "paikallinen tekoäly: epäselvä"
+ },
+ "steht im Code": {
+  "en": "is in the code",
+  "fi": "on koodissa"
+ },
+ "im Spielstand nachgezählt": {
+  "en": "counted in a save",
+  "fi": "laskettu tallennuksesta"
+ },
+ "nur in der Anzeige gesehen": {
+  "en": "only seen in the display",
+  "fi": "nähty vain näytöllä"
+ },
+ "{} sichere Zeilen, {} mit Verdacht. Zugeklappt, weil die lokale KI „nein“ sagt: {}.": {
+  "en": "{} certain rows, {} suspicions. Folded because the local AI says “no”: {}.",
+  "fi": "{} varmaa riviä, {} epäilyä. Piilotettu, koska paikallinen tekoäly sanoo ”ei”: {}."
+ },
+ "Stand:": {
+  "en": "State:",
+  "fi": "Tila:"
+ },
+ "Beleg": {
+  "en": "Evidence",
+  "fi": "Todiste"
+ },
+ "Grundspiel": {
+  "en": "base game",
+  "fi": "peruspeli"
  }
 }

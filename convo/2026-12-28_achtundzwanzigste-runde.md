@@ -305,3 +305,13 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Skriptauslöser werden mit ausgerechnet. Was unbekannt bleibt, zählt immer zugunsten der Mod.
 - **An 287b59 ergibt R10 bei den Anführereigenschaften keinen einzigen Fund.** Nach R11 bleibt dort nichts übrig. Dass die Regel überhaupt etwas findet, zeigen die nachgebauten Tests und G200.
 - Sammelmodifikatoren wie `technician_jobs_bonus_workforce_mult` stehen für alle Stellen mit derselben Wirtschaftskategorie. Heißt eine Gruppe nicht wie eine Stelle (`trader_jobs`, `bureaucrat_jobs`), wird nichts gemeldet.
+
+### G199: Wer prüft was (1.178.0)
+
+- Neues Modul `cards.py`. Jeder Verdacht des Werkzeugs bekommt eine Karte mit Regel, Codestellen aus Mod **und** Grundspiel, Beleg und einer Frage. Je Karte geht genau eine Anfrage an die lokale KI, ohne ihre Werkzeuge zum Nachsehen.
+- „nein“ ist zugeklappt und steht unter dem neuen Filter „Stand“. Lässt jemand Claude gegenprüfen, gehen je Regel bis zu zwei „nein“ mit. Die Rückfrage nennt die Zahl vorher.
+- Der Weg steht an jeder Karte, zum Beispiel „vom Werkzeug gefunden → lokale KI: ja → bestätigt (Claude)“. In „Trefferquote …“ zählt je Regel jede Stufe eigens.
+- Ein Beleg aus einem Spielstand ohne Datum im Spiel wird abgelehnt, dann gibt es keine Karte.
+- Kommt von einem Modell keine brauchbare Antwort, fragt das Werkzeug dieses Modell zu dieser Karte nicht noch einmal.
+- **R10 und R11 überspringen die lokale KI.** Ob ein Zweig fehlt, hat das Werkzeug schon ausgezählt.
+- **Bitte entscheiden:** „Ohne Bestätigung wird nichts vorgewählt, das gilt auch für Funde ohne KI“ habe ich für jeden **Verdacht** umgesetzt. Funde mit „sicher“ (Text fehlt, Name nicht definiert) sind in den Sammelfällen weiter vorgewählt wie bisher. Sonst müsste Claude auch jede fehlende Übersetzung bestätigen. Soll das auch für „sicher“ gelten?

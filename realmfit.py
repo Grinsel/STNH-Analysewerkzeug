@@ -66,7 +66,7 @@ def home(w, old: dict[str, Item]) -> list[Finding]:
         out.append(Finding(REICH, t.key, f"heimat {t.base}", f"Auf dem Heimatplaneten bekommen nur gewöhnliche Reiche etwas ({have}). {de} gehen leer aus, können die Eigenschaft aber haben. "
                            + (f"Im Grundspiel gibt es an dieser Stelle einen Zweig für sie: {', '.join(there)}. " if there else "Auch im Grundspiel gibt es an dieser Stelle keinen Zweig für sie. " if was else "Im Grundspiel gibt es die Eigenschaft nicht. ") + HINT,
                            f"`{HOME}` has no branch for {en}, they get nothing on the home planet of the leader (others get `{have}`)" + (f". The base game has a branch for them here: {', '.join(f'`{x}`' for x in there)}" if there else ""),
-                           f"{t.file}:{_line(w, t)}", MAYBE))
+                           f"{t.file}:{_line(w, t)}", MAYBE, clear=True))
     return out
 
 
@@ -88,5 +88,5 @@ def jobs(w, old: dict[str, Item]) -> list[Finding]:
         if not lost or set(names) <= was:                    # im Grundspiel genauso
             continue
         out.append(Finding(REICH, t.key, f"stelle {t.base}", f"Gibt einen Bonus auf Stellen, die es dort nicht gibt: {', '.join(names)}. Davon haben nichts: {', '.join(r.name for r in lost)}. Einen passenden Bonus daneben gibt es nicht",
-                           f"gives a bonus to jobs that do not exist there (`{'`, `'.join(names)}`). No use for: {', '.join(r.english for r in lost)}", level=MAYBE))
+                           f"gives a bonus to jobs that do not exist there (`{'`, `'.join(names)}`). No use for: {', '.join(r.english for r in lost)}", level=MAYBE, clear=True))
     return out
