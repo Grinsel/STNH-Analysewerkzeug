@@ -108,6 +108,8 @@ def gather(r: rp.Report, base: Path, no: int, strict: bool = False) -> Kit:
                 kit.left.append(f"{src.name} ({tr('gibt es nicht mehr')})")
             elif kind in (".dmp", ".mdmp") or kind == ".zip" and _dump(src):
                 kit.left.append(f"{src.name} ({tr('Abbild des Arbeitsspeichers, geht nie mit')})")
+            elif kind == ".zip" and not cleansave.bare(src):
+                kit.left.append(f"{src.name} ({tr('die Spielernamen ließen sich nicht herausnehmen')})")
             elif kind in PICTURES:
                 p = folder / f"picture_{len(kit.pictures) + 1}{kind}"
                 shutil.copy2(src, p)

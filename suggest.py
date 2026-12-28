@@ -332,11 +332,11 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
         for n, part in enumerate(parts, 1):
             ttk.Button(self.btns, text="📋 Beitrag kopieren" if len(parts) == 1 else f"📋 Nachricht {n}", style="Accent.TButton",
                        command=lambda p=part, last=n == len(parts): self.copy_post(p, last)).pack(side="left", padx=(0, 6))
-        ttk.Button(self.btns, text="📋 Titel kopieren", command=lambda: self.app.copy_str(self.s.title.strip())).pack(side="left")
+        ttk.Button(self.btns, text="📋 Titel kopieren", command=lambda: self.app.copy_str(cs.private(self.s.title.strip()))).pack(side="left")
 
     # ---------- Titel und Beitrag nacheinander ----------
     def steps(self) -> list[tuple[str, str]]:
-        return [("Titel", self.s.title.strip())] * bool(self.s.title.strip()) + [
+        return [("Titel", cs.private(self.s.title.strip()))] * bool(self.s.title.strip()) + [
             ("Beitrag" if len(self._parts) == 1 else f"Nachricht {n}", part) for n, part in enumerate(self._parts, 1)]
 
     def _step_label(self):

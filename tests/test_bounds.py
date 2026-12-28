@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import cards  # noqa: E402
 import classfit  # noqa: E402
+import cleansave  # noqa: E402
 import costmods  # noqa: E402
 import devtalk  # noqa: E402
 import english  # noqa: E402
@@ -104,7 +105,7 @@ class NeverStuck(unittest.TestCase):
                           "Tabelle": lambda: weapons.table("key;a\n" + ";" * n), "Nachricht": lambda: devtalk.missing("a.b" * n, ["a.b"]), "Anführungszeichen": lambda: english.mask("„" * n + "»" * n + "`" * n, []),
                           "Testliste": lambda: testplan.parse(" " * n + "[\n" + "- " * n), "Skript": lambda: classfit.given({"events/a.txt": ["a = { " * n + "add_trait = x"]}),
                           "Antwort auf eine Karte": lambda: cards.read(cards.Card("r", "k", "c", "q", [cards.Spot("a:1", "x" * n)]), 'P1 | ja | "' + "x…" * n + '" | ' + "|" * n, sweep.quoted), "Kosten": lambda: costmods.USED.findall("a_cost_" * n + " = " + "b" * n),
-                          "Kommentare": lambda: (reposync.ORDER.sub("", "*" * n + "\n" * n + "status" * n), devtalk.guess("this is " * n + "a" * n)), "Vorschlag": lambda: nature.sounds("nicht " * n + "zu" + " " * n),
+                          "Liste der Spieler": lambda: (cleansave.rename(b"\nplayer={" * n * 5), cleansave.PLAYERS.search(b"\nplayer=" + b" " * n * 5)), "Kommentare": lambda: (reposync.ORDER.sub("", "*" * n + "\n" * n + "status" * n), devtalk.guess("this is " * n + "a" * n)), "Vorschlag": lambda: nature.sounds("nicht " * n + "zu" + " " * n),
                           "Namen": lambda: (jobnames.SHOWN.findall("[" + "a" * n + ".Get" * n), jobnames.TAGS.sub("", "[" * n + "$" * n)), "Flotten": lambda: timeline._fleets("\nfleet=\n{" + "\n\t1=\n\t{\n\t\tships= {1 " * n + "\n}")}.items():
             t0 = time.perf_counter()
             run()

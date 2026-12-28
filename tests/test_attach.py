@@ -87,6 +87,28 @@ class ForTheClipboard(Case):
         self.assertEqual(cleansave.several([pic], self.dir / "neu"), ([pic], []))
         self.assertFalse((self.dir / "neu").exists())
 
+    def test_a_save_in_other_packing(self):
+        """Als .zip angehängt ginge ein Spielstand sonst mit Namen hinaus, im Paket und ins Berichte-Repo."""
+        d = self.dir
+        named = save(d / "a.sav")
+        with zipfile.ZipFile(d / "mit.zip", "w") as z:
+            z.write(named, "a.sav")
+        a.clean_save(named, d / "ohne.zip")
+        with zipfile.ZipFile(d / "anderes.zip", "w") as z:
+            z.writestr("error.log", "x")
+        with zipfile.ZipFile(d / "lose.zip", "w") as z:
+            z.writestr("x/gamestate", PLAYERS)
+        with zipfile.ZipFile(d / "tief.zip", "w") as z:
+            z.write(d / "mit.zip", "mit.zip")
+        (d / "kaputt.zip").write_bytes(b"PK")
+        files = [d / f"{n}.zip" for n in ("mit", "ohne", "anderes", "lose", "tief", "kaputt")]
+        self.assertEqual([cleansave.bare(p) for p in files], [False, True, True, False, False, False])
+        left = []
+        folder = rp.make_package(rp.Report(title="T", files=files), d / "paket", left=left)
+        self.assertEqual((sorted(p.name for p in rp.attachments(folder)), len(left)), (["anderes.zip", "ohne.zip"], 4))
+        kit = a.gather(rp.Report(files=files), d / "repo", 7)
+        self.assertEqual((sorted(p.name for p in kit.files), len(kit.left)), (["anderes.zip", "ohne.zip"], 4))
+
     def test_strict(self):
         kit = a.gather(rp.Report(saves=[save(self.dir / "gut.sav"), save(self.dir / "fremd.sav", REST)]), self.dir / "out", 7, strict=True)
         self.assertEqual(([p.name for p in kit.folder.iterdir()], kit.page, len(kit.left)), (["gut.zip"], [], 1))

@@ -292,6 +292,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G209 | Anheften an die Taskleiste verständlicher | 1.190.0 |
 | G214 | „Auf Deutsch noch Englisch“ nicht mehr vorgewählt | 1.191.0 |
 | G215 | R11 prüft Undine und Borg eigens | 1.192.0 |
+| G211 | Sicherheit, Blick auf Runde 29: jeder Weg hinaus | 1.193.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

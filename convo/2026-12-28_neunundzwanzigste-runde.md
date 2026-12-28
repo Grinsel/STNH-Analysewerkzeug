@@ -193,3 +193,60 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 
 - Jedes Kollektiv zählt jetzt für sich: Undine, Borg, Schwärme, Maschinenreiche. Gibt es nur Zweige für Schwärme und für Maschinen, meldet R11 „Undine und Borg gehen leer aus“, als Verdacht. Auch ein eigener Zweig nur für Undine zählt nur für sie.
 - Gemessen an 287b59 (die Beta auf dem Rechner hier): **dieselben 6 Funde wie vorher**, keiner mehr und keiner weniger. An f97c0bb9 konnte ich es nicht messen. Die Prüfsteine laufen bei dir mit „Prüfsteine …“.
+
+### G211: Sicherheit, jeder Weg hinaus (1.193.0)
+
+| Weg | Was geht hinaus | Wie wird bereinigt |
+|---|---|---|
+| Bericht nach Discord (Zwischenablage) | Titel, Suchwörter, Nachrichten | Benutzer- und Rechnername fallen aus Pfaden heraus |
+| Paket-Ordner und „Anhänge kopieren“ | Spielstände, Bilder, Logs, andere Dateien | Spielstände ohne Spielernamen, sonst gar nicht. Textdateien ohne Benutzernamen in Pfaden, danach sucht das Werkzeug noch einmal und warnt. **Bilder bleiben, wie sie sind, auch ihr Dateiname** |
+| Nachmeldung, Nachtest: Text | der Text der Vorschau | wie beim Bericht |
+| Nachmeldung, Nachtest: Dateien | Bilder, Spielstände | seit G206 wie im Paket |
+| Antwort an einen Entwickler, Vorschlag | der Text im Feld | wie beim Bericht. **Behoben:** Der Titel eines Vorschlags ging unbereinigt mit |
+| Bericht und Kommentar im Berichte-Repo | die Vorschau, wörtlich | wie beim Bericht, dazu keine Zeile, auf die das Repo hören würde, und niemand wird mit @ benachrichtigt |
+| Status ins Berichte-Repo (neu) | nur „Status: …“ aus einer festen Liste | nichts Eigenes darin |
+| Bilder über `gh` | angehakte Bilder | neutrale Namen (`picture_1.png`). **Der Inhalt und versteckte Angaben im Bild bleiben**, darum der Hinweis zum Ansehen |
+| Ordner fürs Berichte-Repo | was du dort in den Browser ziehst | Spielstände bereinigt als `.zip`. Was sich nicht bereinigen lässt, liegt beim Bericht mit dem Hinweis auf die Seite im Ordner, bei Nachmeldungen gar nicht |
+| Anfrage an Claude | Beschreibung, Fundstellen, Analyse. Lesen darf es Mod, Spiel, Fallordner, Testmod und Protokoll | **Behoben:** Entpackte Spielstände enthielten die Namen aller Mitspieler. Pfade mit deinem Benutzernamen bleiben, Claude braucht sie zum Lesen |
+| Anfrage an Gemini | dieselben Angaben | Benutzername fällt aus Pfaden heraus |
+| Prompt für eine KI im Browser | der Prompt | wie beim Bericht |
+| Prompt für Claude Code zum Einfügen | der Prompt als Datei und in der Zwischenablage | **nichts**, er braucht die Pfade. Nur für dein eigenes Claude gedacht |
+| Problem mit A.R.G.U.S. melden | die Vorschau | Schlüssel, Namen, Pfade und Adressen fallen heraus |
+| Zellen und Zeilen aus Tabellen kopieren | was du markierst | **nichts**, der Text ist für dich |
+
+**Behoben**
+
+- **Claude las die Namen der Mitspieler** aus dem entpackten Spielstand. Jetzt steht dort „Player 1“ und so weiter. Sieht die Liste anders aus als erwartet, wird der Spielstand für Claude gar nicht entpackt.
+- **Ein Spielstand in einer `.zip`** wäre mit Namen in Paket und Ordner gelandet. Jetzt bleibt sie da, und das Fenster nennt sie.
+- Der Titel eines Vorschlags, siehe Tabelle.
+- Ein eigens gebauter Spielstand hätte das Bereinigen sehr lange aufhalten können.
+- Verknüpfung und Fenster nehmen das Startprogramm nur noch mit vollem Pfad.
+
+**Das Neue in dieser Runde**
+
+- **Fremder Text:** Kommentare des Teams sind auf 6000 Zeichen begrenzt, ohne Steuerzeichen, ändern nie einen Status und gehen erst mit „☁ Mit Claude prüfen“ an Claude, dort ausdrücklich als fremder Text und ohne Namen.
+- **Status:** Hinaus geht nur ein Wort aus der festen Liste, nach einer Rückfrage mit allen Zeilen.
+- **Nicht behoben, nur genannt:** Namen von Mitspielern in `error.log` und `game.log` sucht das Werkzeug nicht. Die Seite files.html im Berichte-Repo kann das. Siehe Frage 2.
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **Weiterarbeiten (G208):** gemeldeten Fall öffnen, „💬 Entwickler …“, eine Nachricht einfügen, „☁ Mit Claude prüfen“. Sofort in „Meldungen“ einen anderen Fall öffnen, dort eine Nachricht eintragen und den Status setzen. Oben links steht „☁ Claude arbeitet, zum Fall“, ein Klick führt zurück. Am Ende stehen Erklärung und Antwort im ersten Fall, und im zweiten fehlt nichts.
+2. **Status ins Repo (G210):** „🔄 Abgleichen“, „Anderer Status“, zwei oder drei Zeilen markieren, „🌐 Meinen ins Repo geben …“. Das Fenster zeigt alle Zeilen, erst „🌐 3 Kommentare öffentlich schreiben“ schickt sie ab. Die drei Zeilen vom letzten Mal holt der Haken „Schon entschiedene zeigen“ zurück.
+3. **Am Fall (G210):** Danach in einem gemeldeten Fall den Status ändern. Neben „✓ Im Forum und im Repo“ erscheint „🌐 Status auch ins Repo geben …“.
+4. **Anheften (G209):** „⚙ Einstellungen“, „Aussehen“, „📌 Zum Anheften vorbereiten …“ und die vier Schritte im Fenster befolgen. Das Zeichen muss nach dem Schließen des Werkzeugs bleiben.
+5. **Kein Fehler, ein Vorschlag (G207):** in „💬 Entwickler …“ den Text „This is a suggestion, not a bug“ eintragen, bei „Das ist:“ „Kein Fehler, ein Vorschlag“ wählen, „💡 Als Vorschlag weiterführen“. Der Fall steht auf „so gewollt“, nach „Angekreuztes übernehmen“ ist der Vorschlag offen. In „Meldungen“ steht „→ Vorschlag“.
+6. **Spielstand an einer Nachmeldung (G206):** „➕ Nachmeldung …“, „💾 Spielstand …“, „📎 Anhänge kopieren“, in Discord in einen eigenen Entwurf einfügen, nicht absenden. In der Datei steht im Block `player` nur „Player 1“ und so weiter.
+7. **Antworten (G213):** Lass jemanden aus dem Team einen Kommentar unter einen deiner Berichte schreiben, warte ein paar Minuten, dann „🔄 Abgleichen“, Reiter „Antworten“, „💬 In den Verlauf legen“.
+8. **Fehler oder Frage? (G212):** in einem Entwurf als Problem „Not implemented“ eintragen. Über dem Beitrag erscheinen drei Knöpfe, „Als Frage“ setzt „Question: “ vor den Titel.
+9. **MIDAS (G214, G215):** „💡 Sammelfälle vorschlagen …“: „ist auf Deutsch noch Englisch“ hat keinen Haken. „Prüfsteine …“ muss wieder 4 von 4, 6 von 6, 7 von 7 und 2 von 2 zeigen.
+
+### Nicht geprüft
+
+- Das Anheften selbst und das Aussehen der neuen Fenster auf einem echten Bildschirm.
+- Ein Lauf mit dem echten Claude neben der übrigen Arbeit, ein echter Kommentar bei GitHub und ein Kommentar von jemand anderem.
+- Alle Messungen an der Mod stammen von 287b59, nicht von f97c0bb9.
+
+### Fragen an Spock
+
+1. Bilder behalten im Paket für Discord und an Nachmeldungen ihren Dateinamen, und der kann etwas Privates verraten. Sollen sie dort auch neutral heißen wie im Berichte-Repo?
+2. Soll das Werkzeug Namen von Mitspielern auch in `error.log` und `game.log` suchen und ersetzen, bevor sie ins Paket kommen? Die Namen kennt es aus dem Spielstand am Fall.

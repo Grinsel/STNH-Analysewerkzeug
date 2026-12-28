@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.193.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Sicherheit: Claude bekommt entpackte Spielstände ohne Spielernamen, und eine .zip mit einem Spielstand darin geht nicht mehr mit Namen hinaus."
+  ],
+  "en": [
+   "Security: Claude gets unpacked saves without player names, and a .zip containing a save no longer leaves with names in it."
+  ],
+  "fi": [
+   "Tietoturva: Claude saa puretut tallennukset ilman pelaajien nimiä, eikä tallennuksen sisältävä .zip enää lähde nimineen."
+  ]
+ },
+ {
   "version": "1.192.0",
   "datum": "28.12.2026",
   "de": [
