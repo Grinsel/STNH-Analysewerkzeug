@@ -12,6 +12,7 @@ from unittest import mock
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import attach as a  # noqa: E402
+import cleansave  # noqa: E402
 import report as rp  # noqa: E402
 import signin  # noqa: E402
 from appcase import AppCase  # noqa: E402
@@ -66,6 +67,51 @@ class Saves(Case):
         with self.assertRaises(a.Unknown):
             a.clean_save(self.dir / "x.sav", self.dir / "x.zip")
         self.assertEqual([p.name for p in self.dir.iterdir()], ["x.sav"])
+
+
+class ForTheClipboard(Case):
+    def test_several(self):
+        (self.dir / "b").mkdir()
+        pic = self.dir / "a.png"
+        pic.write_bytes(b"x")
+        one, two, odd = save(self.dir / "autosave.sav"), save(self.dir / "b" / "autosave.sav"), save(self.dir / "fremd.sav", REST)
+        before = [p.read_bytes() for p in (one, two, odd)]
+        good, left = cleansave.several([one, pic, odd, two], self.dir / "out")
+        self.assertEqual(([p.name for p in good], left, good[1]), (["autosave.sav", "a.png", "autosave.sav"], [odd], pic))
+        for p in (good[0], good[2]):
+            self.assertTrue(p.is_relative_to(self.dir / "out"))
+            with zipfile.ZipFile(p) as z:
+                self.assertNotIn(b"Kirk", z.read("gamestate"))
+        self.assertEqual([p.read_bytes() for p in (one, two, odd)], before)
+        self.assertNotEqual(cleansave.several([one], self.dir / "out")[0], good[:1])         # nie in einen alten Ordner
+        self.assertEqual(cleansave.several([pic], self.dir / "neu"), ([pic], []))
+        self.assertFalse((self.dir / "neu").exists())
+
+    def test_a_save_in_other_packing(self):
+        """Als .zip angehängt ginge ein Spielstand sonst mit Namen hinaus, im Paket und ins Berichte-Repo."""
+        d = self.dir
+        named = save(d / "a.sav")
+        with zipfile.ZipFile(d / "mit.zip", "w") as z:
+            z.write(named, "a.sav")
+        a.clean_save(named, d / "ohne.zip")
+        with zipfile.ZipFile(d / "anderes.zip", "w") as z:
+            z.writestr("error.log", "x")
+        with zipfile.ZipFile(d / "lose.zip", "w") as z:
+            z.writestr("x/gamestate", PLAYERS)
+        with zipfile.ZipFile(d / "tief.zip", "w") as z:
+            z.write(d / "mit.zip", "mit.zip")
+        (d / "kaputt.zip").write_bytes(b"PK")
+        files = [d / f"{n}.zip" for n in ("mit", "ohne", "anderes", "lose", "tief", "kaputt")]
+        self.assertEqual([cleansave.bare(p) for p in files], [False, True, True, False, False, False])
+        left = []
+        folder = rp.make_package(rp.Report(title="T", files=files), d / "paket", left=left)
+        self.assertEqual((sorted(p.name for p in rp.attachments(folder)), len(left)), (["anderes.zip", "ohne.zip"], 4))
+        kit = a.gather(rp.Report(files=files), d / "repo", 7)
+        self.assertEqual((sorted(p.name for p in kit.files), len(kit.left)), (["anderes.zip", "ohne.zip"], 4))
+
+    def test_strict(self):
+        kit = a.gather(rp.Report(saves=[save(self.dir / "gut.sav"), save(self.dir / "fremd.sav", REST)]), self.dir / "out", 7, strict=True)
+        self.assertEqual(([p.name for p in kit.folder.iterdir()], kit.page, len(kit.left)), (["gut.zip"], [], 1))
 
 
 class Folder(Case):

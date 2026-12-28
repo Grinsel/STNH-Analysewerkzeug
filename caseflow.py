@@ -56,22 +56,22 @@ def _back(app, k: SimpleNamespace) -> None:
 @contextmanager
 def at(app, case: str):
     """Kurz in den Fall wechseln, zu dem ein Ergebnis gehört, danach steht der offene wieder da wie vorher.
-    Ergebnis: other = Titel des Falls, wenn gewechselt wurde; gone = den Fall gibt es nicht mehr."""
+    Ergebnis: other = Titel des Falls, wenn gewechselt wurde; gone = den Fall gibt es nicht mehr; archived = er liegt im Archiv und bleibt dort."""
     if not case or case == app.case_id(create=False):
-        yield SimpleNamespace(other="", gone=False)
+        yield SimpleNamespace(other="", gone=False, archived=False)
         return
     f, stored = app.CASES / f"{case}.json", app.CASES / "_archiv" / f"{case}.json"
     archived = not f.is_file() and stored.is_file()
     try:
         data = json.loads((stored if archived else f).read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        yield SimpleNamespace(other="", gone=True)
+        yield SimpleNamespace(other="", gone=True, archived=False)
         return
     kept = _look(app)
     app.activity.note("Fall", f"Ergebnis für {case}, offen ist {kept.case or 'keiner'}: kurz gewechselt und zurück")
     try:
         app.show_case(data, case)
-        yield SimpleNamespace(other=app.report_page.vars["title"].get().strip() or data.get("title", case), gone=False)
+        yield SimpleNamespace(other=app.report_page.vars["title"].get().strip() or data.get("title", case), gone=False, archived=archived)
         app.save_case()
         if archived:                                            # bleibt im Archiv, sonst gäbe es ihn doppelt
             f.replace(stored)

@@ -7,11 +7,13 @@ Name und Zeichen des Werkzeugs. Nur was man sieht: Ordner, Einstellungen, Fälle
   small     Bild für Kopfzeile und Einstellungen, in der nächsten vorhandenen Größe
   shortcut  Verknüpfung auf dem Desktop oder im Startmenü, nur auf Knopfdruck. Sie trägt dieselbe Kennung wie das laufende Werkzeug (mark), sonst
             findet Windows beim Anheften an die Taskleiste nicht zu ihr und nimmt pythonw.exe samt Zeichen von Python
+  adopt     dasselbe für das laufende Fenster, falls jemand das anheftet
   about     Langformen und Gruß, unter ⚙ Einstellungen
 Fehlt eine Bilddatei, bleibt das Zeichen von Python. Das Werkzeug startet trotzdem.
 """
 from __future__ import annotations
 
+import functools
 import os
 import shutil
 import subprocess
@@ -128,6 +130,10 @@ def sharpen(win: tk.Tk | tk.Toplevel, which: str) -> bool:
             if icon := _icon(u, file, size):
                 u.SendMessageW(hwnd, 0x80, kind, icon)                                # WM_SETICON
                 done = True
+        try:
+            adopt(hwnd, which)
+        except (AttributeError, OSError):        # dann zählt nur die Verknüpfung
+            pass
         return done
     except (AttributeError, OSError, ValueError, tk.TclError):
         return False
@@ -151,9 +157,9 @@ SCRIPT = ("$ErrorActionPreference = 'Stop'; $f = Join-Path ([Environment]::GetFo
 def starter() -> tuple[str, str]:
     """(Programm, Angaben) ohne schwarzes Fenster, in derselben Reihenfolge wie Starten.bat."""
     script = f'"{HERE / "STNH Loc Scanner.pyw"}"'
-    if py := shutil.which("pyw"):
+    if (py := shutil.which("pyw")) and os.path.isabs(py):      # ohne vollen Pfad läge es im gerade offenen Ordner
         return py, "-3 " + script
-    if py := shutil.which("pythonw"):
+    if (py := shutil.which("pythonw")) and os.path.isabs(py):
         return py, script
     return str(Path(sys.executable).with_name("pythonw.exe")), script
 
@@ -211,14 +217,19 @@ def _shell():
     ole, shell = ctypes.WinDLL("ole32"), ctypes.WinDLL("shell32")
     started = ole.CoInitializeEx(None, 2) >= 0       # hat der Faden schon eine andere Art, geht es damit genauso
     shell.SHGetPropertyStoreFromParsingName.argtypes = [w.LPCWSTR, ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p)]
+    shell.SHGetPropertyStoreForWindow.argtypes = [w.HWND, ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p)]
     shell.ILCreateFromPathW.argtypes, shell.ILCreateFromPathW.restype = [w.LPCWSTR], ctypes.c_void_p
     shell.ILFree.argtypes, shell.ILFree.restype = [ctypes.c_void_p], None
     shell.SHOpenFolderAndSelectItems.argtypes = [ctypes.c_void_p, w.UINT, ctypes.c_void_p, w.DWORD]
     return shell, ole.CoUninitialize if started else lambda: None
 
 
-def mark(link: Path) -> None:
-    """Kennung des Werkzeugs in die Verknüpfung schreiben (System.AppUserModel.ID, über IPropertyStore)."""
+GROUP = "9f4c2855-9f79-4b39-a8d0-e1d42de1d5f3"     # System.AppUserModel, darin:
+COMMAND, ICON, LABEL, IDENT = 2, 3, 4, 5
+
+
+def _properties(shell, get, values: dict[int, str], commit: bool = False, ask: int = 0) -> str:
+    """Eigenschaften über IPropertyStore. get(Schnittstelle, wohin) öffnet sie. values: was hineinkommt. ask: diese lesen."""
     import ctypes
     import uuid
 
@@ -230,22 +241,67 @@ def mark(link: Path) -> None:
 
     def guid(text: str):
         return (ctypes.c_byte * 16).from_buffer_copy(uuid.UUID(text).bytes_le)
+    store, said, P = ctypes.c_void_p(), "", ctypes.c_void_p
+
+    def call(n: int, kinds: tuple, *args) -> int:
+        """Funktion n der Schnittstelle: 2 Release, 5 GetValue, 6 SetValue, 7 Commit."""
+        table = ctypes.cast(ctypes.cast(store, ctypes.POINTER(P))[0], ctypes.POINTER(P))
+        return ctypes.WINFUNCTYPE(ctypes.c_long, P, *kinds)(table[n])(store, *args)
+    got = get(guid("886d8eeb-8cf2-4446-8d02-cdba1dbdcf99"), ctypes.byref(store))
+    if got >= 0:
+        for pid, text in values.items():
+            key, value = Key(guid(GROUP), pid), Value(31, text=text)      # VT_LPWSTR
+            got = call(6, (P, P), ctypes.byref(key), ctypes.byref(value)) if got >= 0 else got
+        if commit and got >= 0:
+            got = call(7, ())
+        if ask and got >= 0:
+            key, value = Key(guid(GROUP), ask), Value()
+            got = call(5, (P, P), ctypes.byref(key), ctypes.byref(value))
+            said = (value.text or "") if got >= 0 and value.kind == 31 else ""
+            ctypes.WinDLL("ole32").PropVariantClear(ctypes.byref(value))
+        call(2, ())
+    if got < 0:
+        raise OSError(f"0x{got & 0xffffffff:08x}")
+    return said
+
+
+def mark(link: Path) -> None:
+    """Kennung des Werkzeugs in die Verknüpfung schreiben (System.AppUserModel.ID)."""
     shell, close = _shell()
-    store = ctypes.c_void_p()
     try:
-        def call(n: int, kinds: tuple, *args) -> int:
-            """Funktion n der Schnittstelle: 2 Release, 6 SetValue, 7 Commit."""
-            table = ctypes.cast(ctypes.cast(store, ctypes.POINTER(ctypes.c_void_p))[0], ctypes.POINTER(ctypes.c_void_p))
-            return ctypes.WINFUNCTYPE(ctypes.c_long, ctypes.c_void_p, *kinds)(table[n])(store, *args)
-        got = shell.SHGetPropertyStoreFromParsingName(str(link), None, 2, guid("886d8eeb-8cf2-4446-8d02-cdba1dbdcf99"), ctypes.byref(store))      # GPS_READWRITE
-        if got >= 0:
-            key, value = Key(guid("9f4c2855-9f79-4b39-a8d0-e1d42de1d5f3"), 5), Value(31, text=APP_ID)      # VT_LPWSTR
-            got = call(6, (ctypes.c_void_p, ctypes.c_void_p), ctypes.byref(key), ctypes.byref(value))
-            if got >= 0:
-                got = call(7, ())
-            call(2, ())
-        if got < 0:
-            raise OSError(f"0x{got & 0xffffffff:08x}")
+        _properties(shell, lambda kind, to: shell.SHGetPropertyStoreFromParsingName(str(link), None, 2, kind, to), {IDENT: APP_ID}, commit=True)      # GPS_READWRITE
+    finally:
+        close()
+
+
+def carried(link: Path) -> str:
+    """Welche Kennung steht wirklich in der Verknüpfung?"""
+    shell, close = _shell()
+    try:
+        return _properties(shell, lambda kind, to: shell.SHGetPropertyStoreFromParsingName(str(link), None, 0, kind, to), {}, ask=IDENT)
+    finally:
+        close()
+
+
+@functools.cache
+def _command() -> str:
+    return '"{}" {}'.format(*starter())
+
+
+def adopt(hwnd: int, which: str) -> None:
+    """Dem Fenster sagen, womit und mit welchem Zeichen es wieder gestartet wird. Sonst nähme Windows pythonw.exe, wenn jemand das laufende Fenster anheftet statt der Verknüpfung."""
+    shell, close = _shell()
+    try:
+        _properties(shell, lambda kind, to: shell.SHGetPropertyStoreForWindow(hwnd, kind, to), {IDENT: APP_ID, COMMAND: _command(), LABEL: LINK.removesuffix(".lnk"), ICON: f"{path(which, '.ico')},0"})
+    finally:
+        close()
+
+
+def adopted(hwnd: int, what: int) -> str:
+    """Was davon am Fenster steht."""
+    shell, close = _shell()
+    try:
+        return _properties(shell, lambda kind, to: shell.SHGetPropertyStoreForWindow(hwnd, kind, to), {}, ask=what)
     finally:
         close()
 

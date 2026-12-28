@@ -79,8 +79,8 @@ def names(r: rp.Report) -> list[str]:
     return [p.name for p in [*r.screenshots, *(p for p in r.saves if p not in r.save_links), *r.files, *r.logs] if p.suffix.lower() not in (".dmp", ".mdmp")] + list(r.excerpts)
 
 
-def gather(r: rp.Report, base: Path, no: int) -> Kit:
-    """Neuer eigener Ordner. Die Vorlagen bleiben, wie sie sind. Bilder bekommen neutrale Namen: Im Dateinamen kann etwas Privates stehen."""
+def gather(r: rp.Report, base: Path, no: int, strict: bool = False) -> Kit:
+    """Neuer eigener Ordner. Die Vorlagen bleiben, wie sie sind. strict: Ein Spielstand, der sich nicht bereinigen lässt, kommt auch nicht in den Ordner. Bilder bekommen neutrale Namen: Im Dateinamen kann etwas Privates stehen."""
     folder, n = base / f"repo_{no}", 1
     while folder.exists():
         n += 1
@@ -108,6 +108,8 @@ def gather(r: rp.Report, base: Path, no: int) -> Kit:
                 kit.left.append(f"{src.name} ({tr('gibt es nicht mehr')})")
             elif kind in (".dmp", ".mdmp") or kind == ".zip" and _dump(src):
                 kit.left.append(f"{src.name} ({tr('Abbild des Arbeitsspeichers, geht nie mit')})")
+            elif kind == ".zip" and not cleansave.bare(src):
+                kit.left.append(f"{src.name} ({tr('die Spielernamen ließen sich nicht herausnehmen')})")
             elif kind in PICTURES:
                 p = folder / f"picture_{len(kit.pictures) + 1}{kind}"
                 shutil.copy2(src, p)
@@ -118,6 +120,9 @@ def gather(r: rp.Report, base: Path, no: int) -> Kit:
                 try:
                     clean_save(src, p)
                 except Unknown:
+                    if strict:
+                        kit.left.append(f"{src.name} ({tr('die Spielernamen ließen sich nicht herausnehmen')})")
+                        continue
                     p = free(src.name)
                     shutil.copy2(src, p)
                     kit.page.append(p.name)

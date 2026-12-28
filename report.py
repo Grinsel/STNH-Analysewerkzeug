@@ -387,6 +387,10 @@ def make_package(report: Report, base: Path, clean=None, left: list[Path] | None
     for src in [p for p in report.saves if p not in report.save_links] + report.screenshots + report.files:
         if not src.is_file():
             continue
+        if src.suffix.lower() == ".zip" and not cleansave.bare(src):      # ein Spielstand mit Namen, nur anders verpackt
+            if left is not None:
+                left.append(src)
+            continue
         if src.suffix.lower() != ".sav":
             shutil.copy2(src, folder / src.name)
             continue

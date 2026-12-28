@@ -29,17 +29,32 @@ def world(now, before=""):
 
 
 class Home(unittest.TestCase):
+    def lost(self, text):
+        w = world(text)
+        got = [tuple(r.name for r in rf.left_out(w.items["leader_trait_a"], judges)) for judges in (None, rj.Jobs({}).judges)]
+        self.assertEqual(got[0], got[1])
+        return got[0]
+
     def test_who_gets_nothing(self):
-        normal = (NORMAL, "job_x_add")
-        for name, branches, want in (("nur gewöhnliche", [normal], (True, True)), ("alle Kollektive", [normal, (ALL, "job_y_add")], (False, False)), ("nur Maschinen", [normal, (MACHINE, "job_y_add")], (True, False)), ("nur Schwärme", [normal, (HIVE, "job_y_add")], (False, True)),
-                                     ("beide einzeln", [normal, (HIVE, "job_y_add"), (MACHINE, "job_y_add")], (False, False)), ("fragt nicht danach", [("", "job_x_add")], (False, False)), ("nur für Kollektive", [(ALL, "job_y_add")], (False, False)), ("keiner", [], (False, False))):
-            t = world(trait("leader_trait_a", *branches)).items["leader_trait_a"]
-            self.assertEqual(rf.left_out(t), want, name)
+        normal, u, b, h, m = (NORMAL, "job_x_add"), "Undine", "Borg", "Schwärme", "Maschinenreiche"
+        for name, branches, want in (("nur gewöhnliche", [normal], (u, b, h, m)), ("alle Kollektive", [normal, (ALL, "job_y_add")], ()), ("nur Maschinen", [normal, (MACHINE, "job_y_add")], (u, b, h)), ("nur Schwärme", [normal, (HIVE, "job_y_add")], (u, b, m)),
+                                     ("beide einzeln", [normal, (HIVE, "job_y_add"), (MACHINE, "job_y_add")], (u, b)), ("dazu Undine", [normal, (HIVE, "job_y_add"), (MACHINE, "job_y_add"), ("owner = { is_undine_empire = yes }", "job_y_add")], (b,)),
+                                     ("dazu die Behörde der Borg", [normal, (HIVE, "job_y_add"), (MACHINE, "job_y_add"), ("owner = { has_authority = auth_cybernetic_consciousness }", "job_y_add")], (u,)),
+                                     ("fragt nicht danach", [("", "job_x_add")], ()), ("nur für Kollektive", [(ALL, "job_y_add")], ()), ("im Zweifel nicht", [normal, ("owner = { has_technology = x }", "job_y_add")], ()), ("keiner", [], ())):
+            self.assertEqual(self.lost(trait("leader_trait_a", *branches)), want, name)
 
     def test_no_finding_where_they_cannot_have_it(self):
-        normal = (NORMAL, "job_x_add")
-        for may, want in (("owner = { is_gestalt = no }", (False, False)), ("owner = { is_machine_empire = no }", (True, False)), ("owner = { country_uses_consumer_goods = yes }", (True, True)), ("trait_is_gestalt_check = no", (False, False))):
-            self.assertEqual(rf.left_out(world(trait("leader_trait_a", normal, may=may)).items["leader_trait_a"]), want, may)
+        normal, every = (NORMAL, "job_x_add"), ("Undine", "Borg", "Schwärme", "Maschinenreiche")
+        for may, want in (("owner = { is_gestalt = no }", ()), ("owner = { is_machine_empire = no }", every[:3]), ("owner = { country_uses_consumer_goods = yes }", every), ("trait_is_gestalt_check = no", ()), ("owner = { NOR = { is_undine_empire = yes is_borg_empire = yes } }", every[2:])):
+            self.assertEqual(self.lost(trait("leader_trait_a", normal, may=may)), want, may)
+
+    def test_undine_and_borg_on_their_own(self):
+        now = trait("leader_trait_a", (NORMAL, "job_x_add"), (HIVE, "job_y_add"), (MACHINE, "job_y_add"))
+        w = world(now, trait("leader_trait_a", (NORMAL, "job_x_add"), (ALL, "job_y_add")))
+        f, = rf.home(w, w.old)
+        self.assertEqual(f.level, rf.MAYBE)
+        self.assertIn("Undine und Borg gehen leer aus", f.note)
+        self.assertIn("no branch for Undine and Borg", f.english)
 
     def test_the_finding(self):
         now = trait("leader_trait_a", (NORMAL, "job_x_add")) + trait("leader_trait_a_2", (NORMAL, "job_x_add"), more="\treplace_traits = { leader_trait_a }\n") + trait("leader_trait_b", (NORMAL, "job_x_add")) + trait("leader_trait_c", (NORMAL, "job_x_add"), (MACHINE, "job_z_add"))

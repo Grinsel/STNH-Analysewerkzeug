@@ -7687,10 +7687,6 @@
   "en": "New analysis",
   "fi": "Uusi analyysi"
  },
- "Claude hat Ursache oder Lösung geändert. Der Fall ist schon gemeldet.\n\nBisherige Analyse und Bericht ersetzen? Die alte Fassung bleibt im Debug-Protokoll des Falls.": {
-  "en": "Claude changed the cause or the solution. The case has already been reported.\n\nReplace the previous analysis and report? The old version stays in the debug log of the case.",
-  "fi": "Claude muutti syytä tai ratkaisua. Tapaus on jo ilmoitettu.\n\nKorvataanko aiempi analyysi ja raportti? Vanha versio säilyy tapauksen virheenkorjauslokissa."
- },
  "Die bisherige Analyse bleibt. Die neue steht unter „KI-Analyse“ im Verlauf.": {
   "en": "The previous analysis stays. The new one is in the history under “AI analysis”.",
   "fi": "Aiempi analyysi säilyy. Uusi on historiassa kohdassa ”Tekoälyanalyysi”."
@@ -8355,10 +8351,6 @@
   "en": "The repo’s",
   "fi": "Repon tila"
  },
- "Meiner bleibt": {
-  "en": "Keep mine",
-  "fi": "Pidä oma"
- },
  "Später": {
   "en": "Later",
   "fi": "Myöhemmin"
@@ -8386,10 +8378,6 @@
  "der vom Repo": {
   "en": "the repo’s",
   "fi": "repon tila"
- },
- "Vorschlag ist der weitere Stand. Steht dort nichts, schließen sich die beiden aus. Ohne Klick ändert sich nichts. Nach „Meiner bleibt“ fragt das Werkzeug erst wieder, wenn sich eine Seite ändert.": {
-  "en": "The suggestion is the more advanced status. If it is empty, the two exclude each other. Nothing changes without a click. After “Keep mine” the tool only asks again when one side changes.",
-  "fi": "Ehdotus on pidemmällä oleva tila. Jos se on tyhjä, tilat sulkevat toisensa pois. Mikään ei muutu ilman napsautusta. ”Pidä oma” -valinnan jälkeen työkalu kysyy uudelleen vasta, kun jompikumpi muuttuu."
  },
  "Lade die Berichte …": {
   "en": "Loading the reports …",
@@ -8898,26 +8886,6 @@
  "Status ins Repo geben": {
   "en": "Send status to the repo",
   "fi": "Lähetä tila repoon"
- },
- "Achtung: Seit dem letzten Abgleich haben sich beide Seiten geändert.": {
-  "en": "Note: both sides have changed since the last comparison.",
-  "fi": "Huomaa: molemmat puolet ovat muuttuneet edellisen vertailun jälkeen."
- },
- "Im Bericht Nr. {} steht jetzt „{}“. Öffentlich und unter deinem Namen {} kommt dieser Kommentar dazu:": {
-  "en": "Report no. {} now says “{}”. This comment is added publicly under your name {}:",
-  "fi": "Raportissa nro {} lukee nyt ”{}”. Tämä kommentti lisätään julkisesti nimelläsi {}:"
- },
- "Das Repo stellt den Status danach selbst um. Abschicken?": {
-  "en": "The repo then changes the status itself. Send?",
-  "fi": "Repo vaihtaa tilan sitten itse. Lähetetäänkö?"
- },
- "Schicke den Status …": {
-  "en": "Sending the status …",
-  "fi": "Lähetetään tilaa …"
- },
- "Abgeschickt. Die Seite zeigt es in ein paar Minuten: {}": {
-  "en": "Sent. The page will show it in a few minutes: {}",
-  "fi": "Lähetetty. Sivu näyttää sen muutaman minuutin kuluttua: {}"
  },
  "Hoher Kontrast": {
   "en": "High contrast",
@@ -11403,10 +11371,6 @@
   "en": "It is now below report no. {}.",
   "fi": "Se on nyt raportin nro {} alla."
  },
- "Bild und Spielstand bitte dort im Browser anhängen, die Seite geht gerade auf.": {
-  "en": "Please attach the picture and the save game there in the browser, the page is just opening.",
-  "fi": "Liitä kuva ja tallennus siellä selaimessa, sivu avautuu juuri."
- },
  "Tag": {
   "en": "Day",
   "fi": "Päivä"
@@ -12235,18 +12199,6 @@
   "en": "The linked save may still contain player names. The tool cannot remove them there.",
   "fi": "Linkitetyssä tallennuksessa voi vielä olla pelaajien nimiä. Työkalu ei voi poistaa niitä sieltä."
  },
- "📌 An Taskleiste anheften …": {
-  "en": "📌 Pin to taskbar …",
-  "fi": "📌 Kiinnitä tehtäväpalkkiin …"
- },
- "Legt eine Verknüpfung ins Startmenü und zeigt sie dir. Anheften musst du sie selbst, das erlaubt Windows keinem Programm": {
-  "en": "Puts a shortcut into the Start menu and shows it to you. You have to pin it yourself, Windows lets no program do that",
-  "fi": "Lisää pikakuvakkeen Käynnistä-valikkoon ja näyttää sen sinulle. Kiinnitä se itse, Windows ei salli sitä ohjelmille"
- },
- "Rechtsklick auf „ARGUS (STNH)“, dann „An Taskleiste anheften“. Unter Windows 11 steht es vielleicht unter „Weitere Optionen anzeigen“. Ein altes Python-Zeichen vorher mit Rechtsklick lösen.": {
-  "en": "Right-click “ARGUS (STNH)”, then “Pin to taskbar”. On Windows 11 it may be under “Show more options”. Unpin an old Python icon first with a right-click.",
-  "fi": "Napsauta ”ARGUS (STNH)” hiiren oikealla painikkeella ja valitse ”Kiinnitä tehtäväpalkkiin”. Windows 11:ssä se voi olla kohdassa ”Näytä lisää vaihtoehtoja”. Irrota vanha Python-kuvake ensin."
- },
  "Nachträge": {
   "en": "Addenda",
   "fi": "Lisäykset"
@@ -12638,5 +12590,309 @@
  "Dafür braucht es die Spielstände. In MIDAS den Bereich „Verlauf im Spielstand“ wählen und die Spielstände von 2152 und 2162 auswerten: Die schlafenden Riesen (origin_sleeping_giant) müssen mit „Bankrott“ dastehen, die übrigen Reiche nicht.": {
   "en": "This needs the saves. In MIDAS choose the area “Save game timeline” and evaluate the saves from 2152 and 2162: the sleeping giants (origin_sleeping_giant) must show “Bankruptcy”, the other empires must not.",
   "fi": "Tähän tarvitaan tallennukset. Valitse MIDASissa alue ”Tallennusten aikajana” ja arvioi vuosien 2152 ja 2162 tallennukset: nukkuvien jättiläisten (origin_sleeping_giant) kohdalla on oltava ”Konkurssi”, muiden ei."
+ },
+ "Nehme Spielernamen heraus …": {
+  "en": "Removing player names …",
+  "fi": "Poistan pelaajien nimiä …"
+ },
+ "Stelle die Dateien zusammen …": {
+  "en": "Collecting the files …",
+  "fi": "Kokoan tiedostoja …"
+ },
+ "Nicht dabei: {}. Das Werkzeug konnte die Spielernamen nicht sicher herausnehmen.": {
+  "en": "Not included: {}. The tool could not remove the player names safely.",
+  "fi": "Ei mukana: {}. Työkalu ei voinut poistaa pelaajien nimiä varmasti."
+ },
+ "die Spielernamen ließen sich nicht herausnehmen": {
+  "en": "the player names could not be removed",
+  "fi": "pelaajien nimiä ei voitu poistaa"
+ },
+ "In Discord mit Strg + V einfügen. Spielstände gehen als Kopie ohne Spielernamen mit": {
+  "en": "Paste in Discord with Ctrl + V. Saves go along as a copy without player names",
+  "fi": "Liitä Discordiin painamalla Ctrl + V. Tallennukset lähtevät kopiona ilman pelaajien nimiä"
+ },
+ "Im Repo steht „{}“.": {
+  "en": "In the repo it is “{}”.",
+  "fi": "Varastossa on ”{}”."
+ },
+ "Nur hier behalten": {
+  "en": "Keep only here",
+  "fi": "Pidä vain täällä"
+ },
+ "nur hier behalten": {
+  "en": "kept only here",
+  "fi": "pidetty vain täällä"
+ },
+ "schon abgeschickt": {
+  "en": "already sent",
+  "fi": "jo lähetetty"
+ },
+ "vielleicht schon abgeschickt": {
+  "en": "maybe already sent",
+  "fi": "ehkä jo lähetetty"
+ },
+ "✓ abgeschickt": {
+  "en": "✓ sent",
+  "fi": "✓ lähetetty"
+ },
+ "{} davon haben einen Status, den das Repo nicht kennt.": {
+  "en": "{} of them have a status the repo does not know.",
+  "fi": "{} niistä on tilassa, jota varasto ei tunne."
+ },
+ "Schon entschiedene zeigen": {
+  "en": "Show decided ones",
+  "fi": "Näytä jo päätetyt"
+ },
+ "Vorschlag ist der weitere Stand. Steht dort nichts, schließen sich die beiden aus. Ohne Klick ändert sich nichts. „Nur hier behalten“ ändert im Repo nichts, das Werkzeug fragt danach erst wieder, wenn sich eine Seite ändert.": {
+  "en": "The suggestion is the more advanced status. If it is empty, the two exclude each other. Nothing changes without a click. “Keep only here” changes nothing in the repo, and the tool only asks again when one side changes.",
+  "fi": "Ehdotus on pidemmällä oleva tila. Jos se on tyhjä, tilat sulkevat toisensa pois. Mikään ei muutu ilman napsautusta. ”Pidä vain täällä” ei muuta varastossa mitään, ja työkalu kysyy uudelleen vasta, kun jompikumpi muuttuu."
+ },
+ "Im Repo hat sich nichts geändert.": {
+  "en": "Nothing has changed in the repo.",
+  "fi": "Varastossa ei muuttunut mitään."
+ },
+ "🌐 Status auch ins Repo geben …": {
+  "en": "🌐 Give the status to the repo too …",
+  "fi": "🌐 Vie tila myös varastoon …"
+ },
+ "Hält nach diesem Kommentar an …": {
+  "en": "Stopping after this comment …",
+  "fi": "Pysähtyy tämän kommentin jälkeen …"
+ },
+ "Schreibe unter Bericht Nr. {} …": {
+  "en": "Writing under report no. {} …",
+  "fi": "Kirjoitan raportin nro {} alle …"
+ },
+ "🌐 1 Kommentar öffentlich schreiben": {
+  "en": "🌐 Write 1 public comment",
+  "fi": "🌐 Kirjoita 1 julkinen kommentti"
+ },
+ "🌐 {} Kommentare öffentlich schreiben": {
+  "en": "🌐 Write {} public comments",
+  "fi": "🌐 Kirjoita {} julkista kommenttia"
+ },
+ "Dafür brauchst du eine Anmeldung bei GitHub.": {
+  "en": "You need to sign in to GitHub for this.",
+  "fi": "Tähän tarvitset kirjautumisen GitHubiin."
+ },
+ "Diese sind vielleicht schon abgeschickt: {}\n\nBitte zuerst im Bericht nachsehen. Trotzdem noch einmal schreiben?\n\nNein lässt sie aus.": {
+  "en": "These may already have been sent: {}\n\nPlease check the report first. Write them again anyway?\n\nNo leaves them out.",
+  "fi": "Nämä on ehkä jo lähetetty: {}\n\nKatso ensin raportista. Kirjoitetaanko silti uudelleen?\n\nEi jättää ne pois."
+ },
+ "Abgeschickt. Die Seite zeigt es in ein paar Minuten.": {
+  "en": "Sent. The page shows it in a few minutes.",
+  "fi": "Lähetetty. Sivu näyttää sen muutaman minuutin kuluttua."
+ },
+ "Schon draußen: {}.": {
+  "en": "Already out: {}.",
+  "fi": "Jo lähetetty: {}."
+ },
+ "Noch nicht: {}. Ein Klick macht dort weiter.": {
+  "en": "Not yet: {}. One click continues there.",
+  "fi": "Ei vielä: {}. Yksi napsautus jatkaa siitä."
+ },
+ "Nichts ist hinausgegangen.": {
+  "en": "Nothing was sent.",
+  "fi": "Mitään ei lähetetty."
+ },
+ "Je Zeile kommt unter den Bericht ein Kommentar „Status: …“, öffentlich und unter deinem GitHub-Namen. Das Repo stellt den Status danach selbst um.": {
+  "en": "Each line adds a comment “Status: …” under the report, publicly and under your GitHub name. The repo then changes the status itself.",
+  "fi": "Jokainen rivi lisää raportin alle kommentin ”Status: …”, julkisesti ja GitHub-nimelläsi. Varasto muuttaa tilan sitten itse."
+ },
+ "Das Werkzeug konnte nicht nachsehen, ob du dort Rechte hast.": {
+  "en": "The tool could not check whether you have rights there.",
+  "fi": "Työkalu ei voinut tarkistaa, onko sinulla siellä oikeuksia."
+ },
+ "Das geht nicht: Nur wer im Berichte-Repo Rechte hat, darf dort einen Status ändern. „{}“ hat sie nicht. Spock kann sie geben.": {
+  "en": "This is not possible: only people with rights in the report repo may change a status there. “{}” does not have them. Spock can grant them.",
+  "fi": "Tämä ei onnistu: vain raporttivaraston oikeudet omaava voi muuttaa siellä tilaa. Käyttäjällä ”{}” niitä ei ole. Spock voi antaa ne."
+ },
+ "Fall: {}\n\nClaude hat Ursache oder Lösung geändert. Der Fall ist schon gemeldet.\n\nBisherige Analyse und Bericht ersetzen? Die alte Fassung bleibt im Debug-Protokoll des Falls.": {
+  "en": "Case: {}\n\nClaude has changed the cause or the solution. The case has already been reported.\n\nReplace the previous analysis and report? The old version stays in the debug log of the case.",
+  "fi": "Tapaus: {}\n\nClaude on muuttanut syytä tai ratkaisua. Tapaus on jo ilmoitettu.\n\nKorvataanko aiempi analyysi ja raportti? Vanha versio jää tapauksen vianetsintälokiin."
+ },
+ "Claude prüft … Du kannst andere Fälle öffnen und weiterarbeiten.": {
+  "en": "Claude is checking … You can open other cases and keep working.",
+  "fi": "Claude tarkistaa … Voit avata muita tapauksia ja jatkaa työtä."
+ },
+ "Claude prüft. Du kannst andere Fälle öffnen und weiterarbeiten.": {
+  "en": "Claude is checking. You can open other cases and keep working.",
+  "fi": "Claude tarkistaa. Voit avata muita tapauksia ja jatkaa työtä."
+ },
+ "Claude arbeitet. Du kannst andere Fälle öffnen und weiterarbeiten.": {
+  "en": "Claude is working. You can open other cases and keep working.",
+  "fi": "Claude työskentelee. Voit avata muita tapauksia ja jatkaa työtä."
+ },
+ "Claude prüft noch die Antwort zum Fall „{}“. Danach geht es wieder.": {
+  "en": "Claude is still checking the answer for the case “{}”. It works again after that.",
+  "fi": "Claude tarkistaa vielä vastausta tapaukseen ”{}”. Sen jälkeen onnistuu taas."
+ },
+ "Claude beantwortet noch die Frage zum Fall „{}“. Danach geht es wieder.": {
+  "en": "Claude is still answering the question about the case “{}”. It works again after that.",
+  "fi": "Claude vastaa vielä kysymykseen tapauksesta ”{}”. Sen jälkeen onnistuu taas."
+ },
+ "Claude analysiert noch den Fall „{}“. Danach geht es wieder.": {
+  "en": "Claude is still analysing the case “{}”. It works again after that.",
+  "fi": "Claude analysoi vielä tapausta ”{}”. Sen jälkeen onnistuu taas."
+ },
+ "☁ Claude arbeitet, zum Fall": {
+  "en": "☁ Claude is working, go to the case",
+  "fi": "☁ Claude työskentelee, tapaukseen"
+ },
+ "Der Fall dazu ist gelöscht oder liegt im Archiv.": {
+  "en": "The case for this was deleted or is in the archive.",
+  "fi": "Tähän kuuluva tapaus on poistettu tai arkistossa."
+ },
+ "Den Fall dazu gibt es nicht mehr. Die Antwort liegt im Debug-Ordner unter „{}“.": {
+  "en": "The case for this no longer exists. The answer is in the debug folder under “{}”.",
+  "fi": "Tähän kuuluvaa tapausta ei enää ole. Vastaus on vianetsintäkansiossa kohdassa ”{}”."
+ },
+ "Er liegt im Archiv.": {
+  "en": "It is in the archive.",
+  "fi": "Se on arkistossa."
+ },
+ "Wie weiter: Als Vorschlag weiterführen. Der Fall bleibt mit Link und Verlauf erhalten.": {
+  "en": "Next: continue as a suggestion. The case stays, with its link and history.",
+  "fi": "Seuraavaksi: jatka ehdotuksena. Tapaus säilyy linkkeineen ja historioineen."
+ },
+ "Kein Fehler, ein Vorschlag": {
+  "en": "Not a bug, a suggestion",
+  "fi": "Ei virhe vaan ehdotus"
+ },
+ "Der Status bleibt. Wenn nur ein Teil des Falls ein Vorschlag ist": {
+  "en": "The status stays. For when only part of the case is a suggestion",
+  "fi": "Tila säilyy. Kun vain osa tapauksesta on ehdotus"
+ },
+ "💡 Als Vorschlag weiterführen": {
+  "en": "💡 Continue as a suggestion",
+  "fi": "💡 Jatka ehdotuksena"
+ },
+ "Nur Vorschlag anlegen": {
+  "en": "Only create a suggestion",
+  "fi": "Luo vain ehdotus"
+ },
+ "Der Fall wird dabei „{}“.": {
+  "en": "The case becomes “{}”.",
+  "fi": "Tapauksen tilaksi tulee ”{}”."
+ },
+ "Den Vorschlag dazu gibt es schon.": {
+  "en": "The suggestion for this already exists.",
+  "fi": "Ehdotus tästä on jo olemassa."
+ },
+ "↗ Fall dazu": {
+  "en": "↗ Its case",
+  "fi": "↗ Tapaus"
+ },
+ "Aus diesem Fall ist der Vorschlag entstanden": {
+  "en": "The suggestion came from this case",
+  "fi": "Ehdotus syntyi tästä tapauksesta"
+ },
+ "Ist das ein Fehler, oder fehlt es nur? Dann passt ein Vorschlag oder eine Frage besser.": {
+  "en": "Is this a bug, or is it just missing? Then a suggestion or a question fits better.",
+  "fi": "Onko tämä virhe, vai puuttuuko se vain? Silloin ehdotus tai kysymys sopii paremmin."
+ },
+ "Fehler, so melden": {
+  "en": "It is a bug, report it",
+  "fi": "Virhe, ilmoita näin"
+ },
+ "💡 Als Vorschlag": {
+  "en": "💡 As a suggestion",
+  "fi": "💡 Ehdotuksena"
+ },
+ "Als Frage": {
+  "en": "As a question",
+  "fi": "Kysymyksenä"
+ },
+ "Antworten": {
+  "en": "Answers",
+  "fi": "Vastaukset"
+ },
+ "💬 In den Verlauf legen": {
+  "en": "💬 Put into the history",
+  "fi": "💬 Lisää historiaan"
+ },
+ "In den Verlauf mit dem Entwickler am Fall. Der Status ändert sich dadurch nicht": {
+  "en": "Into the history with the developer at the case. The status does not change",
+  "fi": "Tapauksen historiaan kehittäjän kanssa. Tila ei muutu"
+ },
+ "Nicht nötig": {
+  "en": "Not needed",
+  "fi": "Ei tarpeen"
+ },
+ "Der Kommentar kommt hier nicht wieder. Im Repo bleibt er stehen": {
+  "en": "The comment does not come back here. It stays in the repo",
+  "fi": "Kommentti ei palaa tänne. Varastossa se säilyy"
+ },
+ "Das ist": {
+  "en": "This is",
+  "fi": "Tämä on"
+ },
+ "Kommentare von Leuten mit Rechten im Berichte-Repo, zu deinen Fällen.": {
+  "en": "Comments on your cases by people with rights in the report repo.",
+  "fi": "Raporttivaraston oikeudet omaavien kommentit tapauksiisi."
+ },
+ "Du warst noch nie bei GitHub angemeldet, darum können auch eigene dabei sein.": {
+  "en": "You have never signed in to GitHub, so your own may be among them.",
+  "fi": "Et ole koskaan kirjautunut GitHubiin, joten omiasikin voi olla mukana."
+ },
+ "1 Nachricht steht jetzt im Verlauf.": {
+  "en": "1 message is now in the history.",
+  "fi": "1 viesti on nyt historiassa."
+ },
+ "{} Nachrichten stehen jetzt im Verlauf.": {
+  "en": "{} messages are now in the history.",
+  "fi": "{} viestiä on nyt historiassa."
+ },
+ "📌 Zum Anheften vorbereiten …": {
+  "en": "📌 Prepare for pinning …",
+  "fi": "📌 Valmistele kiinnitys …"
+ },
+ "Legt eine Verknüpfung ins Startmenü und zeigt dir Schritt für Schritt, wie du sie anheftest. Den letzten Klick erlaubt Windows keinem Programm": {
+  "en": "Puts a shortcut into the Start menu and shows you step by step how to pin it. Windows lets no program do the last click",
+  "fi": "Lisää pikakuvakkeen Käynnistä-valikkoon ja näyttää vaihe vaiheelta, miten se kiinnitetään. Viimeistä napsautusta Windows ei salli ohjelmille"
+ },
+ "An die Taskleiste anheften": {
+  "en": "Pin to the taskbar",
+  "fi": "Kiinnitä tehtäväpalkkiin"
+ },
+ "Steht in der Taskleiste noch ein altes Zeichen, zum Beispiel von Python? Rechtsklick darauf, dann „Von Taskleiste lösen“.": {
+  "en": "Is there still an old icon in the taskbar, for example from Python? Right-click it, then “Unpin from taskbar”.",
+  "fi": "Onko tehtäväpalkissa vielä vanha kuvake, esimerkiksi Pythonin? Napsauta sitä oikealla painikkeella ja valitse ”Irrota tehtäväpalkista”."
+ },
+ "Unten auf „📂 Ordner zeigen“ klicken. Der Explorer geht auf, „ARGUS (STNH)“ ist schon markiert.": {
+  "en": "Click “📂 Show folder” below. Explorer opens, “ARGUS (STNH)” is already selected.",
+  "fi": "Napsauta alta ”📂 Näytä kansio”. Resurssienhallinta avautuu, ”ARGUS (STNH)” on jo valittuna."
+ },
+ "Rechtsklick auf „ARGUS (STNH)“, dann „An Taskleiste anheften“. In Windows 11 steht es vielleicht erst unter „Weitere Optionen anzeigen“.": {
+  "en": "Right-click “ARGUS (STNH)”, then “Pin to taskbar”. On Windows 11 it may only be under “Show more options”.",
+  "fi": "Napsauta ”ARGUS (STNH)” oikealla painikkeella ja valitse ”Kiinnitä tehtäväpalkkiin”. Windows 11:ssä se voi olla vasta kohdassa ”Näytä lisää vaihtoehtoja”."
+ },
+ "A.R.G.U.S. schließen und über das neue Zeichen in der Taskleiste starten.": {
+  "en": "Close A.R.G.U.S. and start it with the new icon in the taskbar.",
+  "fi": "Sulje A.R.G.U.S. ja käynnistä se tehtäväpalkin uudesta kuvakkeesta."
+ },
+ "📂 Ordner zeigen": {
+  "en": "📂 Show folder",
+  "fi": "📂 Näytä kansio"
+ },
+ "✓ Die Verknüpfung ist fertig und trägt das Zeichen von A.R.G.U.S.": {
+  "en": "✓ The shortcut is ready and carries the icon of A.R.G.U.S.",
+  "fi": "✓ Pikakuvake on valmis ja siinä on A.R.G.U.S.-kuvake."
+ },
+ "⚠ Die Verknüpfung ist da, aber Windows hat die Kennung nicht gespeichert. Das Zeichen kann das von Python werden, bitte über „Problem mit A.R.G.U.S. melden“ weitergeben.": {
+  "en": "⚠ The shortcut is there, but Windows did not store its identifier. The icon may become Python's, please pass this on via “Report a problem with A.R.G.U.S.”.",
+  "fi": "⚠ Pikakuvake on olemassa, mutta Windows ei tallentanut tunnistetta. Kuvakkeeksi voi tulla Pythonin, ilmoita tästä kohdassa ”Ilmoita ongelmasta A.R.G.U.S.-työkalussa”."
+ },
+ "Weiter mit Schritt 3 im Explorer. Dieses Fenster bleibt davor stehen.": {
+  "en": "Continue with step 3 in Explorer. This window stays in front.",
+  "fi": "Jatka vaiheesta 3 Resurssienhallinnassa. Tämä ikkuna pysyy päällä."
+ },
+ "Der Explorer ließ sich nicht öffnen.": {
+  "en": "Explorer could not be opened.",
+  "fi": "Resurssienhallintaa ei voitu avata."
+ },
+ "Die Verknüpfung liegt hier: {}": {
+  "en": "The shortcut is here: {}",
+  "fi": "Pikakuvake on täällä: {}"
  }
 }

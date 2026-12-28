@@ -19,6 +19,7 @@ import shutil
 import zipfile
 from pathlib import Path
 
+import cleansave
 import guard
 
 UNPACKED = "_gamestate.txt"
@@ -168,9 +169,9 @@ class CaseFiles:
                     if z.getinfo("gamestate").file_size > guard.LARGE:
                         continue
                     with z.open("gamestate") as src, to.open("wb") as dst:
-                        shutil.copyfileobj(src, dst, 1 << 20)
+                        cleansave.text(src, dst)             # auch zu Claude ohne die Namen der Spieler
                 out.append(to)
-            except (OSError, KeyError, zipfile.BadZipFile):
+            except (OSError, KeyError, zipfile.BadZipFile, cleansave.Unknown):
                 to.unlink(missing_ok=True)
         return out
 

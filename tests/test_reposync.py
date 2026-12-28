@@ -14,6 +14,8 @@ import online  # noqa: E402
 import pullcase  # noqa: E402
 import activity  # noqa: E402
 import reposync as rs  # noqa: E402
+import signin  # noqa: E402
+import statuspush  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 LINK = "https://discord.com/channels/1/"
@@ -46,6 +48,8 @@ class Rules(unittest.TestCase):
         known = [case(2, "angenommen", f"{LINK}2")]
         decided = {known[0].id: {"mine": "angenommen", "theirs": "gemeldet"}}
         self.assertEqual(rs.compare([row(2)], known, decided).differs, [])
+        self.assertEqual(len(rs.compare([row(2)], known, decided).settled), 1)
+        self.assertEqual(len(rs.compare([row(2)], known, {known[0].id: decided[known[0].id] | {"sent": rs.UNSURE}}).differs), 1)
         self.assertEqual(len(rs.compare([row(2, "fixed")], known, decided).differs), 1)
         known[0].status = "behoben"
         self.assertEqual(len(rs.compare([row(2)], known, decided).differs), 1)
@@ -68,6 +72,9 @@ class Rules(unittest.TestCase):
             s = rs.Store(f)
             self.assertEqual((s.of(case(1, link=f"{LINK}7/"))["no"], s.of(case(1, link=f"{LINK}8")), s.when), (7, None, "27.12.2026 10:00"))
             self.assertEqual(s.decided, {"a": {"mine": "gemeldet", "theirs": "behoben"}})
+            s.decide("a", "gemeldet", "behoben", rs.SENT)
+            s.decide("a", "gemeldet", "behoben")                                # was hinausging, bleibt gemerkt
+            self.assertEqual((s.told("a", "gemeldet", "behoben"), s.told("a", "bestätigt", "behoben"), s.told("b", "", "")), (rs.SENT, None, None))
             self.assertEqual(s.like({"sth_borg.1007"})["no"], 7)
             self.assertIsNone(s.like({"sth_borg.1007"}, f"{LINK}7"))            # das ist er selbst
             for broken in ("[]", "{", '{"links": 3, "decided": [1]}', '{"links": {"x": 1}}'):
@@ -78,6 +85,20 @@ class Rules(unittest.TestCase):
         rows = [{"number": 5, "kind": "bug"}, row(6, reporter=["x"], history="x", created=5, title=None, recent_event={"a": 1})]
         self.assertEqual([r["number"] for r, _ in rs.compare(rows, []).new], [6, 5])
         self.assertEqual((rs.since(rows[1]), rs.day(5), rs.day("2026-12-26T19:43:18Z"), rs.day("x-y-z")), ("", "", "26.12.2026", ""))
+
+    def test_answers_of_the_team(self):
+        note = lambda text, by="Dev", team=True, date="2026-12-27": {"by": by, "team": team, "date": date, "text": text}
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "a.json"
+            f.write_text(json.dumps({"dialog": [{"q": "Schon da,\n von Hand"}]}), encoding="utf-8")
+            c = cs.Case(id="a", title="A", status="gemeldet", link=f"{LINK}2", file=f)
+            notes = [note("Which year?", date="2026-12-26"), note("Which year?", date="2026-12-26"), note("Von einem anderen Tester", team=False), note("Eigener", "ICH"), note("x", "github-actions[bot]"), note("Status: Fixed in Dev\nKind: Bug"),
+                     note("Schon da, von Hand"), note("Status: Rejected\nNot a bug"), {"by": 5, "team": True}, "x"]
+            rows = [row(2, notes=notes), row(3, notes=[note("Kein Fall dazu")]), row(2, kind="test plan", notes=[note("1 ok")]), row(2, notes="kaputt")]
+            got = rs.answers(rows, [c], set(), "ich")
+            self.assertEqual([(a.text, a.who, a.day, a.art) for a in got], [("Status: Rejected\nNot a bug", "Dev", "27.12.2026", "idea"), ("Which year?", "Dev", "26.12.2026", "question")])
+            self.assertEqual(len(rs.answers(rows, [c], {got[0].id}, "ich")), 1)
+            self.assertEqual(len(rs.answers(rows, [c], set())), 3)              # ohne bekannten Namen ist der eigene dabei
 
     def test_age_of_the_page(self):
         def read(url, most, handler=None, heads=None):
@@ -144,42 +165,160 @@ class InTheTool(AppCase):
         self.assertEqual(w.differs.get_children(), ())       # schon entschieden
         w.destroy()
 
-    def account(self, may):
+    def account(self, may=True, fail=None):
         a = mock.Mock(login="Tester")
         a.trusted.return_value = may
+        a.sent = []
+
+        def comment(no, text):
+            exc = (fail or {}).pop(no, None)
+            if exc is None or isinstance(exc, signin.Unsure):
+                a.sent.append((no, text))
+            if exc:
+                raise exc
+        a.comment.side_effect = comment
         return a
 
-    def test_my_status_goes_there_only_with_rights_and_a_yes(self):
+    def three(self, a):
+        """Drei Fälle mit anderem Status, alle markiert, das Fenster mit der Rückfrage ist offen."""
+        for n in (2, 3, 4):
+            self.make(n, "angenommen", f"{LINK}{n}")
+        self.app.refresh_cases()
+        w = rs.Window(self.app, lambda: ([row(n) for n in (2, 3, 4)], ""), a)
+        self.wait(lambda: not w.busy)
+        return w, self.push(w)
+
+    def push(self, w):
+        w.differs.selection_set(w.differs.get_children())
+        self.app.update()
+        self.assertEqual(str(w.btn_push.cget("state")), "normal")
+        p = w.push()
+        self.wait(lambda: not p.busy)
+        return p
+
+    def run_it(self, p):
+        with mock.patch.object(statuspush, "PAUSE", 1):
+            p.btn.invoke()
+            self.wait(lambda: not p.running)
+
+    def test_three_with_one_confirmation(self):
+        a = self.account()
+        w, p = self.three(a)
+        self.assertEqual((len(p.tree.get_children()), a.sent), (3, []))         # erst der Klick schickt
+        self.run_it(p)
+        self.assertEqual(sorted(a.sent), [(n, "Status: To be Fixed") for n in (2, 3, 4)])
+        self.assertEqual((w.differs.get_children(), str(p.btn.cget("state"))), ((), "disabled"))
+        p.close()
+        w.var_settled.set(True)
+        w.fill()
+        self.assertEqual({w.differs.set(i, "hint") for i in w.differs.get_children()}, {"schon abgeschickt"})
+        w.destroy()
+
+    def test_a_stop_in_the_middle_sends_nothing_twice(self):
+        a = self.account(fail={3: online.NotThere("weg")})
+        w, p = self.three(a)
+        self.run_it(p)
+        self.assertEqual([n for n, _ in a.sent], [4])                           # der neueste zuerst, bei 3 war Schluss
+        for part in ("weg", "Schon draußen: #4", "#3, #2"):
+            self.assertIn(part, p.lbl.cget("text"))
+        self.run_it(p)
+        self.assertEqual([n for n, _ in a.sent], [4, 3, 2])
+        p.close()
+        w.destroy()
+
+    def test_unsure_is_asked_and_left_out(self):
+        a = self.account(fail={3: signin.Unsure("unklar")})
+        w, p = self.three(a)
+        self.run_it(p)
+        p.close()
+        w.destroy()
+        self.app.repo = rs.Store(self.app.repo.file)                            # auch nach einem Neustart
+        w = rs.Window(self.app, lambda: ([row(n) for n in (2, 3, 4)], ""), a)
+        self.wait(lambda: not w.busy)
+        self.assertEqual(len(w.differs.get_children()), 2)
+        p = self.push(w)
+        p.btn.invoke()                                                          # die Tests brechen ab
+        self.assertFalse(p.running)
+        with mock.patch.object(statuspush.messagebox, "askyesnocancel", lambda *x, **k: False):
+            self.run_it(p)
+        self.assertEqual([n for n, _ in a.sent], [4, 3, 2])
+        p.close()
+        w.destroy()
+
+    def test_kept_only_here_comes_back(self):
+        a = self.account()
         self.make(2, "angenommen", f"{LINK}2")
         self.app.refresh_cases()
-        for may in (False, True):
-            a = self.account(may)
-            w = rs.Window(self.app, lambda: ([row(2)], ""), a)
-            self.wait(lambda: not w.busy and a.trusted.called)
-            end = time.time() + .5
-            while time.time() < end:
-                self.app.update()
-                time.sleep(.01)
-            self.assertEqual(bool(w.btn_push.winfo_manager()), may)
-            w.differs.selection_set("2026-12-01_100002")
-            self.app.update()
-            w.push()                                         # die Tests sagen Nein
-            a.comment.assert_not_called()
-            if may:
-                self.assertIn("Status: To be Fixed", self.dialogs[-1]["message"])
-                with mock.patch.object(rs.messagebox, "askyesno", lambda *x, **k: True):
-                    w.push()
-                self.wait(lambda: not w.busy)
-                a.comment.assert_called_once_with(2, "Status: To be Fixed")
-                self.assertEqual(w.differs.get_children(), ())
-            w.destroy()
-
-    def test_nobody_signed_in_is_not_asked(self):
-        a = mock.Mock(login="")
         w = rs.Window(self.app, lambda: ([row(2)], ""), a)
         self.wait(lambda: not w.busy)
-        a.trusted.assert_not_called()
+        w.differs.selection_set(w.differs.get_children())
+        self.app.update()
+        w.decide(rs.MINE)
+        self.assertIn("Im Repo hat sich nichts geändert", w.told.cget("text"))
+        self.assertEqual((w.differs.get_children(), a.sent), ((), []))
+        w.var_settled.set(True)
+        w.fill()
+        self.assertEqual(w.differs.set("2026-12-01_100002", "hint"), "nur hier behalten")
+        p = self.push(w)
+        self.run_it(p)
+        self.assertEqual(a.sent, [(2, "Status: To be Fixed")])
+        p.close()
         w.destroy()
+
+    def test_the_reason_is_there(self):
+        for a, want in ((mock.Mock(login=""), "Anmeldung bei GitHub"), (self.account(False), "Rechte")):
+            w, p = self.three(a)
+            self.assertIn(want, p.lbl.cget("text"))
+            self.assertEqual((str(p.btn.cget("state")), str(p.btn_sign.cget("state"))), ("disabled", "normal"))
+            a.comment.assert_not_called()
+            p.close()
+            w.destroy()
+
+    def test_answers_go_into_the_history_once(self):
+        app = self.app
+        f, g = self.make(2, "gemeldet", f"{LINK}2"), self.make(3, "gemeldet", f"{LINK}3")
+        app.refresh_cases()
+        app._load_case(f)
+        rows = [row(n, notes=[{"by": "Dev", "team": True, "date": "2026-12-26", "text": f"Fixed {n}"}, {"by": "Tester", "team": True, "date": "2026-12-27", "text": "Mein eigener"}]) for n in (2, 3)]
+        w = rs.Window(app, lambda: (rows, ""), mock.Mock(login="Tester"))
+        self.wait(lambda: not w.busy)
+        self.assertEqual((len(w.talk.get_children()), w.nb.index("current")), (2, 3))
+        self.assertNotIn("dialog", json.loads(f.read_text(encoding="utf-8")))   # von selbst passiert nichts
+        w.talk.selection_set(w.talk.get_children())
+        app.update()
+        self.assertIn("Fixed 2", w.box.get("1.0", "end"))
+        w.hear()
+        for x, n in ((f, 2), (g, 3)):
+            d = json.loads(x.read_text(encoding="utf-8"))
+            self.assertEqual(([(m["q"], m["who"], m["date"], m["art"]) for m in d["dialog"]], d["status"]), ([(f"Fixed {n}", "Dev", "26.12.2026", "built")], "gemeldet"))
+        self.assertEqual((w.talk.get_children(), app.case_id()), ((), f.stem))
+        w.destroy()
+        app.repo = rs.Store(app.repo.file)                                      # nach einem Neustart, ohne Anmeldung
+        w = self.window(rows)
+        self.assertEqual(w.talk.get_children(), ())
+        w.destroy()
+
+    def test_in_the_bug_report(self):
+        app, r = self.app, self.app.report_page
+        f = self.make(2, "gemeldet", f"{LINK}2")
+        app.repo.take([row(2)], "")
+        app.refresh_cases()
+        app._load_case(f)
+        r.show_repo()
+        self.assertFalse(r.btn_status.winfo_manager())
+        r.set_status("angenommen")
+        self.assertTrue(r.btn_status.winfo_manager())
+        self.assertIn("gemeldet", r.lbl_repo.cget("text"))
+        a = self.account()
+        with mock.patch.object(statuspush.signin, "Account", lambda: a):
+            r.btn_status.invoke()
+        p = next(x for x in app.winfo_children() if isinstance(x, statuspush.Window))
+        self.wait(lambda: not p.busy)
+        self.assertEqual(a.sent, [])
+        self.run_it(p)
+        self.assertEqual(a.sent, [(2, "Status: To be Fixed")])
+        self.assertFalse(r.btn_status.winfo_manager())
+        p.close()
 
     def test_several_at_once_and_the_name_stays_out_of_the_case(self):
         w = self.window([row(5, reporter="Geheimname"), row(6)])

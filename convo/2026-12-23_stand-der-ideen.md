@@ -283,6 +283,16 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G204 | MIDAS: Prüfsteine, je Regel wiedergefunden, übersehen, hier behoben, falsche Treffer und neu | 1.181.0 |
 | G202 | MIDAS: neuer Bereich „Namen der Stellen“, Name gegen Rohstoff und Tooltips zu Stellen, die es nicht gibt | 1.182.0 |
 | G203 | MIDAS: Verlauf über mehrere Spielstände, Bankrott, Mangel und verlorene Schiffe je Gruppe gegen die übrigen | 1.183.0 |
+| G206 | Spielstände an Nachmeldungen und Nachtests ohne Spielernamen | 1.184.0 |
+| G210 | Status ins Berichte-Repo geben, auch für mehrere und direkt am Fall | 1.185.0 |
+| G208 | Weiterarbeiten, während Claude an einem Fall arbeitet | 1.186.0 |
+| G207 | Antwort des Teams „kein Fehler, sondern ein Vorschlag“ | 1.187.0 |
+| G212 | „Fehler, Vorschlag oder Frage?“ vor dem Melden | 1.188.0 |
+| G213 | Kommentare des Teams aus dem Berichte-Repo holen | 1.189.0 |
+| G209 | Anheften an die Taskleiste verständlicher | 1.190.0 |
+| G214 | „Auf Deutsch noch Englisch“ nicht mehr vorgewählt | 1.191.0 |
+| G215 | R11 prüft Undine und Borg eigens | 1.192.0 |
+| G211 | Sicherheit, Blick auf Runde 29: jeder Weg hinaus | 1.193.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

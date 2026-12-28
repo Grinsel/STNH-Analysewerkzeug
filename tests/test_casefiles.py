@@ -64,6 +64,18 @@ class Files(unittest.TestCase):
         self.assertTrue(copy.is_file())
         self.assertEqual(len([n for n in self.names() if n.endswith(".sav")]), 1)
 
+    def test_unpacked_without_player_names(self):
+        """Claude liest das Entpackte. Die Namen der Mitspieler braucht es dafür nicht."""
+        players = 'version="x"\nplayer=\n{\n\t{\n\t\tname="Kirk"\n\t\tcountry=0\n\t}\n}\ncountry=\n{\n\tname="Reich"\n}\n'
+        for text, want in ((players, players.replace("Kirk", "Player 1")), (players.replace("country=0", ""), None), ("country=1", "country=1")):
+            src = self.root / "auto.sav"
+            with zipfile.ZipFile(src, "w") as z:
+                z.writestr("gamestate", text)
+            self.files.sync(CASE, [src], again=[src])
+            got = self.files.unpack(CASE)
+            self.assertEqual(got[0].read_bytes().decode("utf-8") if got else None, want)
+            self.files.tidy()
+
     def test_unpack_and_tidy(self):
         bad = self.root / "kaputt.sav"
         bad.write_bytes(b"kein Archiv")

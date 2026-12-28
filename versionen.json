@@ -1,5 +1,138 @@
 [
  {
+  "version": "1.193.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Sicherheit: Claude bekommt entpackte Spielstände ohne Spielernamen, und eine .zip mit einem Spielstand darin geht nicht mehr mit Namen hinaus."
+  ],
+  "en": [
+   "Security: Claude gets unpacked saves without player names, and a .zip containing a save no longer leaves with names in it."
+  ],
+  "fi": [
+   "Tietoturva: Claude saa puretut tallennukset ilman pelaajien nimiä, eikä tallennuksen sisältävä .zip enää lähde nimineen."
+  ]
+ },
+ {
+  "version": "1.192.0",
+  "datum": "28.12.2026",
+  "de": [
+   "MIDAS prüft bei Heimatwelt-Effekten Undine und Borg eigens. Ein Zweig für Schwärme und einer für Maschinen reichen nicht mehr."
+  ],
+  "en": [
+   "MIDAS now checks Undine and Borg on their own for home world effects. A branch for hive minds and one for machines is no longer enough."
+  ],
+  "fi": [
+   "MIDAS tarkistaa kotimaailman vaikutuksissa Undinen ja Borgin erikseen. Haara parvimielille ja haara koneille ei enää riitä."
+  ]
+ },
+ {
+  "version": "1.191.0",
+  "datum": "28.12.2026",
+  "de": [
+   "MIDAS wählt „auf Deutsch noch Englisch“ in Sammelfällen erst nach einem Urteil vor. Oft ist derselbe Text richtig."
+  ],
+  "en": [
+   "MIDAS only preselects “still English in German” in collective cases after a verdict. The same text is often correct."
+  ],
+  "fi": [
+   "MIDAS valitsee ”saksaksi vielä englantia” kokoomatapauksiin vasta arvion jälkeen. Sama teksti on usein oikein."
+  ]
+ },
+ {
+  "version": "1.190.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Anheften an die Taskleiste: Ein Fenster zeigt die Schritte und bleibt über dem Explorer stehen. Auch das laufende Fenster trägt jetzt Zeichen und Startbefehl von A.R.G.U.S."
+  ],
+  "en": [
+   "Pinning to the taskbar: a window shows the steps and stays above Explorer. The running window now carries the icon and start command of A.R.G.U.S. too."
+  ],
+  "fi": [
+   "Kiinnitys tehtäväpalkkiin: ikkuna näyttää vaiheet ja pysyy Resurssienhallinnan päällä. Myös käynnissä olevalla ikkunalla on nyt A.R.G.U.S.-kuvake ja käynnistyskomento."
+  ]
+ },
+ {
+  "version": "1.189.0",
+  "datum": "28.12.2026",
+  "de": [
+   "„🔄 Abgleichen“ holt auch die Kommentare des Teams aus dem Berichte-Repo. Ein Klick legt sie in den Verlauf mit dem Entwickler."
+  ],
+  "en": [
+   "“🔄 Compare” also fetches the team's comments from the report repo. One click puts them into the history with the developer."
+  ],
+  "fi": [
+   "”🔄 Vertaa” hakee myös tiimin kommentit raporttivarastosta. Yksi napsautus lisää ne historiaan kehittäjän kanssa."
+  ]
+ },
+ {
+  "version": "1.188.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Klingt ein Bericht danach, dass etwas nur nicht eingebaut ist, fragt das Werkzeug vor dem Melden: Fehler, Vorschlag oder Frage?"
+  ],
+  "en": [
+   "If a report sounds as if something is just not implemented, the tool asks before reporting: bug, suggestion or question?"
+  ],
+  "fi": [
+   "Jos raportti kuulostaa siltä, että jokin vain puuttuu, työkalu kysyy ennen ilmoittamista: virhe, ehdotus vai kysymys?"
+  ]
+ },
+ {
+  "version": "1.187.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Schreibt das Team „kein Fehler, sondern ein Vorschlag“, wird daraus mit einem Klick ein Vorschlag. Fall und Vorschlag verweisen aufeinander."
+  ],
+  "en": [
+   "If the team writes “not a bug but a suggestion”, one click turns it into a suggestion. Case and suggestion point to each other."
+  ],
+  "fi": [
+   "Jos tiimi kirjoittaa ”ei virhe vaan ehdotus”, siitä tulee yhdellä napsautuksella ehdotus. Tapaus ja ehdotus viittaavat toisiinsa."
+  ]
+ },
+ {
+  "version": "1.186.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Während Claude eine Antwort prüft, eine Rückfrage beantwortet oder einen Fall analysiert, lassen sich andere Fälle öffnen und bearbeiten. Das Ergebnis kommt in den richtigen Fall."
+  ],
+  "en": [
+   "While Claude checks an answer, answers a question or analyses a case, you can open and edit other cases. The result goes to the right case."
+  ],
+  "fi": [
+   "Kun Claude tarkistaa vastausta, vastaa kysymykseen tai analysoi tapausta, voit avata ja muokata muita tapauksia. Tulos menee oikeaan tapaukseen."
+  ]
+ },
+ {
+  "version": "1.185.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Der eigene Status lässt sich für mehrere Fälle auf einmal ins Berichte-Repo geben, mit einer Rückfrage für alle, und auch direkt am Fall.",
+   "„Meiner bleibt“ heißt jetzt „Nur hier behalten“. Entschiedene Zeilen lassen sich wieder anzeigen."
+  ],
+  "en": [
+   "Your own status can be given to the report repo for several cases at once, with one confirmation for all, and also directly at the case.",
+   "“Keep mine” is now called “Keep only here”. Decided lines can be shown again."
+  ],
+  "fi": [
+   "Oman tilan voi viedä raporttivarastoon usealle tapaukselle kerralla, yhdellä vahvistuksella, ja myös suoraan tapauksesta.",
+   "”Pidä oma” on nyt ”Pidä vain täällä”. Jo päätetyt rivit saa taas näkyviin."
+  ]
+ },
+ {
+  "version": "1.184.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Spielstände an Nachmeldungen und Nachtests gehen nur noch ohne Spielernamen hinaus, in die Zwischenablage und ins Berichte-Repo."
+  ],
+  "en": [
+   "Saves attached to follow-ups and retests now only leave without player names, both to the clipboard and to the report repo."
+  ],
+  "fi": [
+   "Jälki-ilmoitusten ja uusintatestien tallennukset lähtevät nyt aina ilman pelaajien nimiä, sekä leikepöydälle että raporttivarastoon."
+  ]
+ },
+ {
   "version": "1.183.0",
   "datum": "28.12.2026",
   "de": [
