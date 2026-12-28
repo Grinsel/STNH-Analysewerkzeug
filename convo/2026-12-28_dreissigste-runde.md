@@ -1,6 +1,6 @@
 # Dreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit
+Status: offen (wartet auf Spock: übernehmen, testen, Fragen am Ende)
 
 ## 2026-12-28 · Spock (eingetragen von Claude für Spock)
 
@@ -331,3 +331,39 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 ### G220: Klingonisch (1.210.0)
 
 - 49 von 3341 Texten, Datei `sprachen/tlh.json`. Die Wörter stammen aus dem Berichte-Repo oder sind im gebräuchlichen Wortschatz belegt. Warnungen, Rückfragen und Fehler sind nicht dabei, das prüft ein Test.
+
+### Blick auf die Sicherheit
+
+Durchgesehen ist alles Neue dieser Runde, die Zeile steht in `SICHERHEIT.md`.
+- **Neue Wege nach draußen:** feste Seiten von Ollama und Anthropic, das Laden eines Modells über das eingestellte Ollama (nur aus einer festen Liste), das Formular im Berichte-Repo, die Anleitungen und die Issues des Werkzeugs. Alles nur auf Klick, der Text eines Berichts steht dabei nie in der Adresse.
+- **Behoben:** Bilder gingen auf einem Weg noch mit altem Namen hinaus (G223). `Starten.bat` hielt das Python aus dem Store für ein echtes (G221).
+- **F5:** Python nur von einer festen Adresse mit fester Prüfsumme. Beim Einspielen wird ein Paket ganz abgelehnt, wenn es aus dem Ordner hinausführt oder etwas enthält, das dir gehört, auch in der kurzen Schreibweise von Windows (`FALLOR~1`).
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **MIDAS bleibt nicht mehr stehen.** MIDAS öffnen, einen Bereich mit offenen Verdachtsfällen wählen, das Fenster langsam schmaler und breiter ziehen. Es muss immer reagieren.
+2. **Stufen.** Rechts oben „Fortgeschritten“ wählen. Nirgends darf ein Knopf für eine KI stehen. ⚙ Einstellungen öffnen: geht auf, ohne den Bereich „KI“. Zurück auf „Experte“: Alles ist wieder da, der offene Fall unverändert.
+3. **Erster Start.** Das Werkzeug in einen neuen, leeren Ordner kopieren (ohne `einstellungen.json`) und starten. Drei Karten erscheinen. „Hier anfangen“, dann einen Bericht bis Schritt 4 durchklicken. Bitte nichts wirklich melden.
+4. **Fremdes Konto bei GitHub** (falls jemand helfen kann, der im Berichte-Repo keine Rechte hat): Schritt 4, „✓ Fertig“, anmelden. Die Vorschau erscheint, Knöpfe für den Status fehlen.
+5. **Neutrale Bildnamen.** Einen Fall mit Bild nehmen, dessen Dateiname etwas verrät, „📦 Paket-Ordner erstellen und öffnen“. Im Paket heißt es `picture_1.png`, auch im Text.
+6. **Experte einrichten.** ⚙ → KI → „🧭 Experte einrichten …“. Bei allem, was schon da ist, steht ✓. Schließen und neu öffnen: Es geht dort weiter.
+7. **Rechner zuklappen.** Im Bugreport „Rechner“ zuklappen, anderen Fall öffnen: Es bleibt zu und nennt das Wichtigste in einer Zeile.
+8. **Als Vorschlag kennzeichnen.** Bei einem gemeldeten Fall „💬 Entwickler …“, „Kein Fehler, ein Vorschlag“, dann der neue Knopf. Nur die Vorschau ansehen.
+9. **Stellaris-Fassungen.** „Mod-Versionen“, „🪐 Stellaris-Fassungen vergleichen …“, zwei Stände wählen, „▶ Vergleichen“. Oben steht die kurze Liste. Ergibt sie Sinn?
+10. **Anleitung.** In jeder Stufe „❓ Anleitung“ drücken. Bitte die erste ganz lesen: Käme ein Neuling damit zurecht?
+11. **Sprachen.** ⚙ → Allgemein → Sprache. Jede einmal wählen, durch die Reiter gehen. Wer eine davon spricht: Was klingt falsch? Dann „✏ Falschen Text melden …“ ausprobieren, ohne abzuschicken.
+
+### Fragen an dich, gesammelt
+
+1. Events & Flags in „Experte“: in Ordnung?
+2. Gibt es einen Einladungslink zum Discord-Server, der öffentlich stehen darf? Wie heißt das Beta-Forum genau?
+3. Sollen Tabellen, Aussehen und das Format der Textliste aus „Fortgeschritten“ in den Nachschlageteil von „Experte“?
+4. Hat jemand die finnischen Texte geprüft, der Finnisch spricht?
+5. **Vorschlag für die Tests auf GitHub:** Kommt zu einem Pull Request ein neuer Stand dazu, läuft der alte Test heute zu Ende. Bei vielen Pull Requests stauen sie sich stundenlang. Diese drei Zeilen in `.github/workflows/tests.yml`, unter `permissions`, brechen den veralteten ab:
+   ```yaml
+   concurrency:
+     group: tests-${{ github.ref }}
+     cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+   ```
+
+**Die beiden zurückgehaltenen Fälle** habe ich weder benutzt noch untersucht.
