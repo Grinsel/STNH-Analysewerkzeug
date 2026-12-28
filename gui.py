@@ -1315,7 +1315,7 @@ class App(tk.Tk):
         self.btn_gaps = ttk.Button(right, text="🌐 Sprachlücken …", style="Small.TButton", command=lambda: langgaps.Window(self))      # erst zu sehen, wenn es welche gibt
         self.btn_comment = tip(ttk.Button(right, text="💬 Kommentar übersetzen", style="Small.TButton", command=self.translate_comments),
                                "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen")      # nur zu sehen, wenn es welche gibt
-        self.btn_side = tip(ttk.Button(right, text="＋ Neuer Fall aus Markierung", style="Small.TButton", command=self.side_case), "Macht aus dem markierten Text einen eigenen Entwurf, ohne KI. Der offene Fall bleibt offen.")      # nur bei „KI-Analyse“
+        self.btn_marked = tip(ttk.Button(right, text="＋ Neuer Fall aus Markierung", style="Small.TButton", command=self.side_case), "Macht aus dem markierten Text einen eigenen Entwurf, ohne KI. Der offene Fall bleibt offen.")      # nur bei „KI-Analyse“
         self.btn_side_open = ttk.Button(right, text="↗ Fall öffnen", style="Small.TButton", command=self.open_side_case)
         self._side_file: Path | None = None
         self._side_shown = None
@@ -3658,7 +3658,7 @@ class App(tk.Tk):
             return
         self._side_shown = now
         x = -int(50 * self.scale) - sum(b.winfo_reqwidth() + int(6 * self.scale) for b in left)
-        for b, want in ((self.btn_side, on), (self.btn_side_open, on and bool(self._side_file))):
+        for b, want in ((self.btn_marked, on), (self.btn_side_open, on and bool(self._side_file))):
             if want:
                 b.place(in_=self.bug_nb, relx=1, x=x, y=int(4 * self.scale), anchor="ne")
                 x -= b.winfo_reqwidth() + int(6 * self.scale)
