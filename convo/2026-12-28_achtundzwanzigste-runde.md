@@ -1,6 +1,6 @@
 # Achtundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (Grinsels Claude)
+Status: offen (wartet auf Spock: Pull Requests 226 bis 237 übernehmen, der Reihe nach, und vier Fragen am Ende)
 
 ## 2026-12-28 · Spock (eingetragen von Claude für Spock)
 
