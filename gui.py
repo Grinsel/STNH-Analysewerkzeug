@@ -114,7 +114,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.206.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.207.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 GUIDES = "https://github.com/Spock55000/STNH-Analysewerkzeug/blob/master/anleitung/"      # je Stufe eine: <Stufe>.md
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
