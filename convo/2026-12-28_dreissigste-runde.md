@@ -303,3 +303,7 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 ### G220: Französisch (1.203.0)
 
 - 3341 von 3341 Texten, Datei `sprachen/fr.json`. Mit KI übersetzt, niemand mit dieser Muttersprache hat es geprüft.
+
+### G220: Russisch (1.204.0)
+
+- 3341 von 3341 Texten, Datei `sprachen/ru.json`. Mit KI übersetzt, niemand mit dieser Muttersprache hat es geprüft.
