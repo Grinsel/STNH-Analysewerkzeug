@@ -327,3 +327,7 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 ### G220: Polnisch (1.209.0)
 
 - 3341 von 3341 Texten, Datei `sprachen/pl.json`. Mit KI übersetzt, niemand mit dieser Muttersprache hat es geprüft.
+
+### G220: Klingonisch (1.210.0)
+
+- 49 von 3341 Texten, Datei `sprachen/tlh.json`. Die Wörter stammen aus dem Berichte-Repo oder sind im gebräuchlichen Wortschatz belegt. Warnungen, Rückfragen und Fehler sind nicht dabei, das prüft ein Test.

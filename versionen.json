@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.210.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Neue Sprache: Klingonisch. Nur Reiter und wichtige Knöpfe, alles andere bleibt Englisch."
+  ],
+  "en": [
+   "New language: Klingon. Only tabs and important buttons, everything else stays English."
+  ],
+  "fi": [
+   "Uusi kieli: klingon. Vain välilehdet ja tärkeät painikkeet, kaikki muu pysyy englanniksi."
+  ]
+ },
+ {
   "version": "1.209.0",
   "datum": "28.12.2026",
   "de": [
