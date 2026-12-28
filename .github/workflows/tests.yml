@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# Kommt zu einem Pull Request ein neuer Stand dazu, bricht der veraltete Lauf ab
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   windows:
     runs-on: windows-latest
