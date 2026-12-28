@@ -10,6 +10,7 @@ from unittest import mock
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import cases as cs  # noqa: E402
+import devtalk  # noqa: E402
 import online  # noqa: E402
 import pullcase  # noqa: E402
 import activity  # noqa: E402
@@ -43,6 +44,13 @@ class Rules(unittest.TestCase):
         got = rs.compare(rows, known)
         self.assertEqual(([(r["number"], like) for r, like in got.new], [(x.row["number"], x.mine, x.theirs, x.proposal) for x in got.differs]), ([(8, "Fall 4"), (3, "")], [(2, "gemeldet", "angenommen", rs.THEIRS)]))
         self.assertEqual(([(c.title, like) for c, like in got.only], got.rest, got.news), ([("Fall 4", "#8 Bericht 8")], 3, 3))
+
+    def test_a_suggestion_there_is_not_missing_here(self):
+        known = [case(2, "so gewollt", f"{LINK}2"), case(3, "gemeldet", "", report=f"{pullcase.REPO}/issues/3"), case(4, "so gewollt", f"{LINK}4")]
+        rows = [row(2, kind="suggestion"), row(3, kind="suggestion"), row(4), row(9, kind="suggestion")]
+        got = rs.compare(rows, known, {f"{known[2].id} {rs.KIND}": {"mine": rs.SUGGESTION, "theirs": rs.BUG, "sent": rs.SENT}})      # Nr. 4 ist eben gekennzeichnet, die Seite zeigt es noch nicht
+        self.assertEqual((got.new, got.differs, got.settled, got.only, got.soon), ([], [], [], [], 0))
+        self.assertEqual(len(rs.compare(rows, known).differs), 1)
 
     def test_a_decision_holds_until_something_changes(self):
         known = [case(2, "angenommen", f"{LINK}2")]
@@ -297,6 +305,42 @@ class InTheTool(AppCase):
         w = self.window(rows)
         self.assertEqual(w.talk.get_children(), ())
         w.destroy()
+
+    def test_marked_as_a_suggestion_there(self):
+        app = self.app
+        f = self.make(2, "gemeldet", f"{LINK}2")
+        app.repo.take([row(2)], "")
+        app.refresh_cases()
+        app._load_case(f)
+        for may in (False, True):
+            app.repo.rights.clear()
+            a = self.account(may)
+            with mock.patch.object(signin, "Account", lambda *x: a):
+                w = app.dev_talk()
+                app._set_text(w.boxes["q"], "This is a suggestion, not a bug.")
+                w.cmb_art.current(list(devtalk.ARTS).index(devtalk.IDEA))
+                w.show_status()
+                self.wait(lambda: bool(app.repo.rights))
+                self.assertEqual(bool(w.row_kind.winfo_manager()), may)          # ohne Rechte kein Knopf
+                if may:
+                    w.tell_kind()
+                    p = next(x for x in w.winfo_children() if isinstance(x, statuspush.Window))
+                    self.wait(lambda: not p.busy)
+                    self.assertEqual(a.sent, [])
+                    self.run_it(p)
+                    self.assertEqual(a.sent, [(2, "Kind: Suggestion")])
+                    self.assertFalse(w.row_kind.winfo_manager())                 # nicht noch einmal
+                    p.close()
+                w.close()
+        w = rs.Window(app, lambda: ([row(2, kind="suggestion")], ""), a)
+        self.wait(lambda: not w.busy)
+        self.assertEqual((w.only.get_children(), w.new.get_children(), w.posts()), ((), (), []))
+        w.destroy()
+        app.cases_page.fill()
+        self.assertEqual(app.cases_page.tree.set(f.stem, "repo"), "#2")
+        r = app.report_page
+        r.set_status("so gewollt")
+        self.assertFalse(r.btn_status.winfo_manager())                          # sein Status zählt dort anders
 
     def test_in_the_bug_report(self):
         app, r = self.app, self.app.report_page

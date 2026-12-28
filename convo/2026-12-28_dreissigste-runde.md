@@ -199,3 +199,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Zwei gleichnamige Bilder aus verschiedenen Ordnern überschrieben sich im Paket, jetzt sind beide dabei.
 - Claude sieht auf deinem PC weiter die echten Namen im Fallordner, sonst könnte es die Dateien nicht öffnen.
 - Namen von Mitspielern in den Logs bleiben, wie du entschieden hast. Das steht jetzt in `SICHERHEIT.md`.
+
+### G219: Als Vorschlag kennzeichnen, auch im Berichte-Repo (1.195.0)
+
+- Nachgesehen in `tools/triage.py` (586efab): Es zählt die Zeile `Kind: Suggestion`, nur von Leuten mit Rechten. Genau das schickt das Werkzeug.
+- Im Verlauf mit dem Entwickler erscheint bei „Kein Fehler, ein Vorschlag“ der Knopf **„🌐 Auch im Berichte-Repo als Vorschlag kennzeichnen …“**, aber nur mit Rechten dort. Dasselbe Fenster wie beim Status zeigt den Kommentar, erst der Klick darin schickt ihn. Er geht nie zweimal hinaus.
+- Beim Abgleichen ist ein solcher Bericht weder „nur bei dir“ noch „neu“ noch „anderer Status“, auch in den Minuten, bis die Seite neu gebaut ist. In „Meldungen“ bleibt seine Repo-Nr. stehen, und noch einmal anlegen lässt er sich nicht.
+- **Der Status bleibt dort, wie er ist.** „Working as Intended“ schlösse den Bericht, ein Vorschlag soll aber offen bleiben.

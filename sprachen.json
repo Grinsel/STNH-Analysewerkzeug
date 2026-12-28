@@ -12894,5 +12894,21 @@
  "Die Verknüpfung liegt hier: {}": {
   "en": "The shortcut is here: {}",
   "fi": "Pikakuvake on täällä: {}"
+ },
+ "🌐 Auch im Berichte-Repo als Vorschlag kennzeichnen …": {
+  "en": "🌐 Also mark it as a suggestion in the report repo …",
+  "fi": "🌐 Merkitse ehdotukseksi myös raporttivarastossa …"
+ },
+ "Öffentlich, mit einer Vorschau. Abgeschickt wird erst dort": {
+  "en": "Public, with a preview. It is only sent there",
+  "fi": "Julkinen, esikatselun kanssa. Lähetys tapahtuu vasta siellä"
+ },
+ "Als Vorschlag kennzeichnen": {
+  "en": "Mark as a suggestion",
+  "fi": "Merkitse ehdotukseksi"
+ },
+ "Unter den Bericht kommt dieser Kommentar, öffentlich und unter deinem GitHub-Namen: „Kind: Suggestion“. Das Repo macht daraus einen Vorschlag. Der Bericht bleibt mit Nummer und Verlauf bestehen.": {
+  "en": "This comment is added under the report, publicly and under your GitHub name: “Kind: Suggestion”. The repo turns the report into a suggestion. It keeps its number and history.",
+  "fi": "Raportin alle lisätään tämä kommentti, julkisesti ja GitHub-nimelläsi: ”Kind: Suggestion”. Varasto muuttaa raportin ehdotukseksi. Numero ja historia säilyvät."
  }
 }

@@ -1,13 +1,17 @@
 """
 Den eigenen Status ins Berichte-Repo geben, für einen oder mehrere Fälle. Je Zeile ein öffentlicher Kommentar „Status: …“, auf den das Repo hört.
+Auf demselben Weg wird dort aus einem Fehler ein Vorschlag: „Kind: Suggestion“ (tools/triage.py im Berichte-Repo).
 
   Item     eine Zeile: Fall, Nummer, Stand im Repo, eigener Stand
   pending  steht zu diesem Fall im Repo ein anderer Status? Für den Knopf im Bugreport
+  idea     dasselbe für „Das ist ein Vorschlag“
+  rights   darf dieser Mensch dort etwas ändern? Einmal je Anmeldung gefragt, still und nur lesend
   Window   die eine Rückfrage mit allen Zeilen, danach der Reihe nach mit Pause. Vor jedem Kommentar steht im Merkzettel (reposync.Store), dass er unterwegs ist,
            und danach, dass er da ist. Ein Abbruch schickt darum nichts doppelt
 """
 from __future__ import annotations
 
+import threading
 import tkinter as tk
 from dataclasses import dataclass
 from tkinter import messagebox, ttk
@@ -21,6 +25,7 @@ from lang import tr
 
 PAUSE = 3000                                     # Millisekunden zwischen zwei Kommentaren, wie beim Melden mehrerer Fälle
 BUTTON = "🌐 Status auch ins Repo geben …"
+KIND, BUG, SUGGESTION = reposync.KIND, reposync.BUG, reposync.SUGGESTION
 
 
 @dataclass
@@ -32,6 +37,16 @@ class Item:
     mine: str
     state: str = ""                              # was daraus wurde
     ok: bool = False
+    text: str = ""                               # der Kommentar, leer = der Status
+
+    @property
+    def said(self) -> str:
+        return self.text or f"Status: {reposync.SHOWN[self.mine]}"
+
+    @property
+    def key(self) -> str:
+        """Unter dieser Kennung steht im Merkzettel, ob er schon draußen ist."""
+        return f"{self.case} {self.text}" if self.text else self.case
 
 
 def join(*parts: str) -> str:
@@ -40,11 +55,38 @@ def join(*parts: str) -> str:
 
 def pending(app, case: str, status: str, no: int) -> Item | None:
     """None: gleich, schon abgeschickt, oder das Repo kennt diesen Status nicht. Gilt für den Stand vom letzten Abgleich."""
-    got = next((v for v in app.repo.links.values() if v["no"] == no), None) if no else None
-    theirs = str((got or {}).get("status") or "")
-    if not theirs or theirs == status or status not in reposync.SHOWN or app.repo.told(case, status, theirs) == reposync.SENT:
+    got = _row(app, no)
+    theirs = str(got.get("status") or "")
+    if not theirs or got.get("kind") == "suggestion" or app.repo.told(case + " " + KIND, SUGGESTION, BUG) or theirs == status or status not in reposync.SHOWN or app.repo.told(case, status, theirs) == reposync.SENT:
         return None
     return Item(case, no, "", theirs, status)
+
+
+def _row(app, no: int) -> dict:
+    return next((v for v in app.repo.links.values() if v["no"] == no), {}) if no else {}
+
+
+def idea(app, case: str, title: str, no: int) -> Item | None:
+    """None: Dort gibt es keinen Bericht, er ist schon ein Vorschlag, oder der Kommentar ging schon hinaus."""
+    if not no or _row(app, no).get("kind") == "suggestion" or app.repo.told(case + " " + KIND, SUGGESTION, BUG) == reposync.SENT:
+        return None
+    return Item(case, no, title, BUG, SUGGESTION, text=KIND)
+
+
+def rights(app, account: signin.Account, then) -> None:
+    """then(True oder False). Ohne Anmeldung geht nichts ins Netz."""
+    who, known = account.login, app.repo.rights
+    if not who or who in known:
+        then(known.get(who, False))
+        return
+
+    def work():
+        try:
+            known[who] = account.trusted() is True
+        except signin.NotThere:                              # beim nächsten Mal noch einmal
+            return
+        app.q.put(("callback", lambda: then(known[who])))
+    threading.Thread(target=work, daemon=True).start()
 
 
 class Window(signwin.Signing, tk.Toplevel):
@@ -58,16 +100,16 @@ class Window(signwin.Signing, tk.Toplevel):
         self.running = self.halt = False
         self.skip: list[Item] = []                           # vielleicht schon abgeschickt, darum ausgelassen
         for x in items:
-            if how := app.repo.told(x.case, x.mine, x.theirs):
+            if how := app.repo.told(x.key, x.mine, x.theirs):
                 x.state = "schon abgeschickt" if how == reposync.SENT else "vielleicht schon abgeschickt"
-        self.title("Status ins Repo geben")
+        self.title("Als Vorschlag kennzeichnen" if items[0].text else "Status ins Repo geben")
         s = app.scale
         places.remember(app, self, "statuspush", (int(860 * s), int(440 * s)))
         self.minsize(int(620 * s), int(340 * s))
         self.transient(parent)
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
-        app._wrapped(ttk.Label(f, text="Je Zeile kommt unter den Bericht ein Kommentar „Status: …“, öffentlich und unter deinem GitHub-Namen. Das Repo stellt den Status danach selbst um.")).pack(fill="x", pady=(0, 8))
+        app._wrapped(ttk.Label(f, text="Unter den Bericht kommt dieser Kommentar, öffentlich und unter deinem GitHub-Namen: „Kind: Suggestion“. Das Repo macht daraus einen Vorschlag. Der Bericht bleibt mit Nummer und Verlauf bestehen." if items[0].text else "Je Zeile kommt unter den Bericht ein Kommentar „Status: …“, öffentlich und unter deinem GitHub-Namen. Das Repo stellt den Status danach selbst um.")).pack(fill="x", pady=(0, 8))
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn = ttk.Button(low, style="Accent.TButton", command=self.start)
@@ -111,6 +153,8 @@ class Window(signwin.Signing, tk.Toplevel):
 
         def done(got, exc):
             self.may = got is True
+            if not exc:
+                self.app.repo.rights[self.account.login] = self.may
             self.lbl.configure(text=join("Das Werkzeug konnte nicht nachsehen, ob du dort Rechte hast.", str(exc)) if exc else "" if self.may else
                                f"Das geht nicht: Nur wer im Berichte-Repo Rechte hat, darf dort einen Status ändern. „{self.account.login}“ hat sie nicht. Spock kann sie geben.")
         self._work(self.account.trusted, done)
@@ -155,21 +199,21 @@ class Window(signwin.Signing, tk.Toplevel):
             return
         self.lbl.configure(text=f"Schreibe unter Bericht Nr. {x.no} …")
         self.sending = True
-        self.app.repo.decide(x.case, x.mine, x.theirs, reposync.UNSURE)      # endet das Werkzeug jetzt, weiß es das beim nächsten Mal
-        self._work(lambda: self.account.comment(x.no, f"Status: {reposync.SHOWN[x.mine]}"), lambda _, exc: self.sent(x, exc))
+        self.app.repo.decide(x.key, x.mine, x.theirs, reposync.UNSURE)      # endet das Werkzeug jetzt, weiß es das beim nächsten Mal
+        self._work(lambda: self.account.comment(x.no, x.said), lambda _, exc: self.sent(x, exc))
 
     def sent(self, x: Item, exc):
         self.sending = False
         if exc:
             unsure = isinstance(exc, signin.Unsure)
             if not unsure:
-                self.app.repo.forget(x.case)
+                self.app.repo.forget(x.key)
             x.state = "vielleicht schon abgeschickt" if unsure else ""
             self.show(x)
             self.end(join("Angehalten.", str(exc)))
             return
         x.ok, x.state = True, "✓ abgeschickt"
-        self.app.repo.decide(x.case, x.mine, x.theirs, reposync.SENT)      # bis die Seite neu gebaut ist, steht dort noch der alte
+        self.app.repo.decide(x.key, x.mine, x.theirs, reposync.SENT)      # bis die Seite neu gebaut ist, steht dort noch der alte
         self.show(x)
         self.after(PAUSE if self.open() and not self.halt else 1, lambda: self.winfo_exists() and self.running and self.next())
 

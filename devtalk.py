@@ -394,6 +394,10 @@ class Window(tk.Toplevel):
         self.btn_idea = ttk.Button(self.hint, text="💡 Als Vorschlag weiterführen", style="Accent.TButton", command=lambda: self.as_idea(True))
         self.lbl_fit = ttk.Label(self.hint)
         self.lbl_fit.pack(side="left")
+        self.row_kind = ttk.Frame(r)                         # kommt und geht
+        self.row_kind.loose = True
+        tip(ttk.Button(self.row_kind, text="🌐 Auch im Berichte-Repo als Vorschlag kennzeichnen …", command=self.tell_kind), "Öffentlich, mit einer Vorschau. Abgeschickt wird erst dort").pack(side="right")
+        self.may = self.asked_may = False
         self.line = line
         self.lbl_next = app._wrapped(ttk.Label(r))
         self.lbl_next.pack(fill="x", pady=(6, 0))
@@ -612,6 +616,13 @@ class Window(tk.Toplevel):
             self.hint.pack(fill="x", pady=(8, 2), after=self.lbl_next)
         elif not want and not idea:
             self.hint.pack_forget()
+        offer = idea and self.kind_item() is not None
+        if offer and not self.may:                           # ohne Rechte dort steht hier kein Knopf
+            self._ask_may()
+        if offer and self.may:
+            self.row_kind.pack(fill="x", pady=(4, 0), after=self.hint)
+        else:
+            self.row_kind.pack_forget()
         self.lbl_next.configure(text=NEXT[self.typed()["art"]] if self.typed()["q"] else "")
         self.var_new.set(self.new_game)
         if newgame.said(self.typed()["q"]) and not self.new_game:
@@ -647,6 +658,30 @@ class Window(tk.Toplevel):
         got = digest.to_suggestion(app)
         self.show_status()
         return got
+
+    def kind_item(self):
+        import followup
+        import statuspush
+        app, c = self.app, self._case()
+        here = app.case_id(create=False) == self.case
+        return statuspush.idea(app, self.case, app._case_title() if here else c.title if c else "", followup.issue(app, self.link, app._report if here else c.report if c else ""))
+
+    def _ask_may(self):
+        import signin
+        import statuspush
+        if not self.asked_may:
+            self.asked_may = True
+            statuspush.rights(self.app, signin.Account(), self._allowed)
+
+    def _allowed(self, may: bool):
+        if may and self.winfo_exists() and not self.may:
+            self.may = True
+            self.show_status()
+
+    def tell_kind(self):
+        import statuspush
+        if x := self.kind_item():
+            statuspush.Window(self.app, self, [x], done=lambda: self.winfo_exists() and self.show_status())
 
     def set_status(self, status: str):
         """In den richtigen Fall, auch wenn inzwischen ein anderer offen ist."""

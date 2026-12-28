@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.195.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Ein gemeldeter Fall lässt sich auch im Berichte-Repo als Vorschlag kennzeichnen. Beim Abgleichen gilt er dann nicht mehr als fehlend."
+  ],
+  "en": [
+   "A reported case can also be marked as a suggestion in the report repo. When comparing, it no longer counts as missing."
+  ],
+  "fi": [
+   "Ilmoitetun tapauksen voi merkitä ehdotukseksi myös raporttivarastossa. Vertailussa se ei enää näy puuttuvana."
+  ]
+ },
+ {
   "version": "1.194.0",
   "datum": "28.12.2026",
   "de": [
