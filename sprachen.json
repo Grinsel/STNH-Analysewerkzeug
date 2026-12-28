@@ -13311,10 +13311,6 @@
   "en": "❓ Guide for beginners",
   "fi": "❓ Opas aloittelijoille"
  },
- "Zu jeder Stufe gibt es eine eigene. Später öffnet sie der Knopf „❓ Anleitung“ oben rechts.": {
-  "en": "There is one for each level. Later the button “❓ Guide” at the top right opens it.",
-  "fi": "Jokaiselle tasolle on oma opas. Myöhemmin sen avaa painike ”❓ Opas” oikeassa yläkulmassa."
- },
  "Antwort der Entwickler": {
   "en": "Answer from the developers",
   "fi": "Kehittäjien vastaus"
@@ -13362,5 +13358,9 @@
  "Kopiert. Im Browser in das große Textfeld klicken, Strg + A, dann Strg + V, und selbst abschicken.": {
   "en": "Copied. In the browser, click the large text field, press Ctrl + A, then Ctrl + V, and submit it yourself.",
   "fi": "Kopioitu. Napsauta selaimessa suurta tekstikenttää, paina Ctrl + A, sitten Ctrl + V, ja lähetä itse."
+ },
+ "Zu jeder Stufe gibt es eine eigene. Später öffnet sie der Knopf „❓ Anleitung“.": {
+  "en": "There is one for each level. Later the button “❓ Guide” opens it.",
+  "fi": "Jokaiselle tasolle on oma opas. Myöhemmin sen avaa painike ”❓ Opas”."
  }
 }
