@@ -238,6 +238,7 @@ class Following(AppCase):
                 mock.patch.object(signin.Account, "ask", lambda s, url, data=None: {}), mock.patch.object(fu.messagebox, "askyesno", lambda *a, **k: True):
             for make in (lambda: fu.Window(app, self.file.stem, account=account), lambda: retested.Window(app, self.file.stem, account, works=True, version="aaaa1111")):
                 w = make()
+                self.wait(lambda: not w.busy)                                   # sieht zuerst still nach, was dieser Mensch dort darf
                 if isinstance(w, fu.Window):
                     self.write(w, "New")
                 w.attach([str(good), str(odd)])
