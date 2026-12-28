@@ -163,7 +163,7 @@ class BeginnerPage(ttk.Frame):
         self.lbl_where.pack(anchor="w")
         row = ttk.Frame(p)
         row.pack(anchor="w", pady=(10, 0))
-        self.btn_forum = ttk.Button(row, command=r.open_forum)                    # Name je Fassung, siehe _show_where
+        self.btn_forum = ttk.Button(row, text="↗ stnh_bugs_forum in Discord öffnen", command=r.open_forum)     # Name je Fassung, siehe _show_where
         self.btn_forum.pack(side="left")
         ttk.Button(row, text="↗ Einladung zum Discord-Server", command=lambda: webbrowser.open(rp.INVITE)).pack(side="left", padx=8)
         row = ttk.Frame(p)
