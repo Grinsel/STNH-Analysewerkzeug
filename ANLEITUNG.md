@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.173.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.174.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -648,7 +648,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   - Darunter steht der englische Text, du kannst ihn ändern. **🌐 Ins Englische** übersetzt mit der lokalen KI. Ohne lokale KI steht dein Text unübersetzt da.
   - **📋 Kopieren** ist für das Forum. Kopiert heißt noch nicht gesendet: Hake danach **steht im Forum** an. **🌐 Ins Berichte-Repo** gibt es, wenn der Fall dort einen Bericht hat. Nach einer Rückfrage steht der Text dort als Kommentar, und das Werkzeug setzt den Haken selbst.
   - Was schon längst im Forum steht, kannst du hier eintragen und gleich anhaken.
-  - In „Meldungen“ zeigt die Spalte **Nachmeldung**, was noch offen ist, zum Beispiel „➕ 1 offen“. Danach lässt sich filtern, auch oben unter „Status“. Hängst du aus MIDAS Funde an einen gemeldeten Fall, liegt der Text dafür ebenfalls hier.
+  - In „Meldungen“ zeigt die Spalte **Nachträge**, was dazugekommen ist: „➕ 1“ ist eine Nachmeldung, „🔁 1“ ein Nachtest. Was noch nicht weitergegeben ist, steht mit „offen“ da. Danach lässt sich filtern, auch oben unter „Status“. Im Fenster steht dasselbe in der Spalte **Art**. Hängst du aus MIDAS Funde an einen gemeldeten Fall, liegt der Text dafür ebenfalls hier.
 - **🔄 Abgleichen** (oben in „Meldungen“) vergleicht deine Fälle mit dem Berichte-Repo, nur lesend. Zugeordnet wird über den Link zum Beitrag.
   - **Neu im Repo:** Markierte holen, auch mehrere auf einmal. Steht dahinter „Vielleicht dasselbe wie“, geht es um dasselbe Event oder denselben Schlüssel.
   - **Anderer Status:** Beide Stände nebeneinander, das Werkzeug schlägt den weiteren vor. **Der vom Repo**, **Meiner bleibt** oder **Später** entscheidest du. Nach „Meiner bleibt“ fragt es erst wieder, wenn sich eine Seite ändert.

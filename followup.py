@@ -2,7 +2,7 @@
 Nachmeldungen: was zu einem schon gemeldeten Fall später dazukommt, ohne den Fall oder seinen Bericht zu ändern.
 
   Der Fall bekommt eine Liste „adds“, je Nachmeldung: day, version, said (wie eingetippt), english (davon die Übersetzung), text (so geht es hinaus), where, files (Bilder und Spielstände),
-  copied (lag schon in der Zwischenablage), forum und repo (steht wirklich dort), by (leer = von Hand, MIDAS = aus einem Sammelfall, retested.BY = Nachtest), key (nur bei Nachtests, dieselbe wie dort).
+  copied (lag schon in der Zwischenablage), forum und repo (steht wirklich dort), by (leer = von Hand, MIDAS = aus einem Sammelfall, RETEST = Nachtest), key (nur bei Nachtests, dieselbe wie dort).
   Kopiert heißt nicht gesendet: Für das Forum setzt der Tester den Haken selbst, für das Berichte-Repo setzt ihn das Werkzeug, wenn GitHub den Kommentar angenommen hat.
 
   Out      unterer Teil des Fensters: englische Vorschau, übersetzen, kopieren, ins Repo, Haken
@@ -33,9 +33,9 @@ import winhelp
 from lang import tr
 from tips import tip
 
-SIGN = "➕"
-OPEN, GONE = "Nachmeldung offen", "nachgetragen"        # Filter in „Meldungen“
-MIDAS = "midas"
+SIGN, AGAIN = "➕", "🔁"
+OPEN, TEST_OPEN, GONE = "Nachmeldung offen", "Nachtest offen", "nachgetragen"        # Filter in „Meldungen“
+MIDAS, RETEST = "midas", "retest"
 BUTTON = f"{SIGN} Nachmeldung …"
 SAV = ".sav"
 
@@ -59,13 +59,27 @@ def is_open(x: dict, link: str = "") -> bool:
     return not x["forum"] and (not x["repo"] or cs.DISCORD_LINK.fullmatch(link) is not None)
 
 
-def waiting(v, link: str = "") -> int:
-    return sum(is_open(x, link) for x in clean(v))
+def kind(x: dict) -> str:
+    return "Nachtest" if x["by"] == RETEST else "MIDAS" if x["by"] == MIDAS else "Nachmeldung"
 
 
-def standing(n: int, still: int) -> str:
+def count(v, link: str = "") -> dict[str, int]:
+    """Nachmeldungen und Nachtests getrennt, dazu wie viele davon noch fehlen."""
+    all_ = clean(v)
+    tests = [x for x in all_ if x["by"] == RETEST]
+    return {"adds": len(all_) - len(tests), "adds_open": sum(is_open(x, link) for x in all_ if x["by"] != RETEST), "tests": len(tests), "tests_open": sum(is_open(x, link) for x in tests)}
+
+
+def standing(adds: int, adds_open: int, tests: int, tests_open: int) -> str:
     """Zelle in „Meldungen“"""
-    return f"{SIGN} {still} {tr('offen')}" if still else f"✓ {n}" if n else ""
+    return " · ".join(f"{sign} {still} {tr('offen')}" if still else f"{sign} {n}" for sign, n, still in ((AGAIN, tests, tests_open), (SIGN, adds, adds_open)) if n)
+
+
+def unsent(n: dict[str, int]) -> str:
+    """Satz unter dem Bericht, leer = nichts offen"""
+    a, t = n["adds_open"], n["tests_open"]
+    return join("" if not t else "1 Nachtest ist noch nicht weitergegeben." if t == 1 else f"{t} Nachtests sind noch nicht weitergegeben.",
+                "" if not a else "1 Nachmeldung ist noch nicht hinausgegangen." if a == 1 else f"{a} Nachmeldungen sind noch nicht hinausgegangen.")
 
 
 def button(n: int) -> str:
@@ -435,7 +449,7 @@ class Window(Out):
     def fields(self, f):
         app, s = self.app, self.app.scale
         app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Für Neues zu einem Fall, der schon gemeldet ist. Der Bericht und der Status bleiben, wie sie sind. Von selbst geht nichts hinaus.")).pack(fill="x", pady=(2, 6))
-        self.tree = app._tree(f, (("day", "Tag", 100, False), ("version", "Mod-Version", 110, False), ("text", "Nachmeldung", 330, True), ("forum", "Im Forum", 90, False), ("repo", "Im Repo", 90, False)), sort=False, name="followups")
+        self.tree = app._tree(f, (("day", "Tag", 100, False), ("version", "Mod-Version", 110, False), ("kind", "Art", 110, False), ("text", "Text", 330, True), ("forum", "Im Forum", 90, False), ("repo", "Im Repo", 90, False)), sort=False, name="followups")
         self.tree.configure(height=3, selectmode="browse")
         self.tree.master.pack_configure(expand=False)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.picked())
@@ -482,7 +496,7 @@ class Window(Out):
         t.delete(*t.get_children())
         for i, x in enumerate(self.items):
             words = " ".join((x["said"] or x["text"].partition("\n")[2] or x["text"]).split())
-            t.insert("", "end", iid=str(i), values=(x["day"], x["version"], words[:120], "✓" if x["forum"] else tr("kopiert") if x["copied"] else tr("nein"), "✓" if x["repo"] else tr("nein") if self.no else "–"))
+            t.insert("", "end", iid=str(i), values=(x["day"], x["version"], tr(kind(x)), words[:120], "✓" if x["forum"] else tr("kopiert") if x["copied"] else tr("nein"), "✓" if x["repo"] else tr("nein") if self.no else "–"))
         if self.at >= 0:
             t.selection_set(str(self.at))
             t.see(str(self.at))
@@ -545,7 +559,7 @@ class Window(Out):
             return
         x = self.items[self.at]
         words = " ".join((x["said"] or x["text"]).split())
-        if not messagebox.askyesno("Nachmeldung löschen", f"Diese Nachmeldung löschen?\n\n{x['day']}: {words[:200]}{' …' if len(words) > 200 else ''}\n\nWas schon im Forum oder im Repo steht, bleibt dort.", icon="warning", default="no", parent=self):
+        if not messagebox.askyesno("Nachtrag löschen", f"Diesen Nachtrag löschen?\n\n{x['day']}: {words[:200]}{' …' if len(words) > 200 else ''}\n\nWas schon im Forum oder im Repo steht, bleibt dort.", icon="warning", default="no", parent=self):
             return
         self.items.pop(self.at)
         at, self.at = min(self.at, len(self.items) - 1), -1

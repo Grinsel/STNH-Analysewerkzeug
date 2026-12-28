@@ -294,4 +294,4 @@ class Window(tk.Toplevel):
         if len(notes) == 1:
             followup.show(app, notes[0], last=True)
         elif notes:                                          # nicht für jeden ein Fenster
-            app.var_info.set(f"{len(notes)} Nachmeldungen liegen bereit. In „Meldungen“ stehen sie in der Spalte „Nachmeldung“.")
+            app.var_info.set(f"{len(notes)} Nachmeldungen liegen bereit. In „Meldungen“ stehen sie in der Spalte „Nachträge“.")

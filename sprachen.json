@@ -11267,10 +11267,6 @@
   "en": "Only yours",
   "fi": "Vain sinulla"
  },
- "{} Nachmeldungen liegen bereit. In „Meldungen“ stehen sie in der Spalte „Nachmeldung“.": {
-  "en": "{} follow-ups are ready. “Messages” shows them in the column “Follow-up”.",
-  "fi": "{} lisäilmoitusta on valmiina. ”Viestit” näyttää ne sarakkeessa ”Lisäilmoitus”."
- },
  "Nachmeldung": {
   "en": "Follow-up",
   "fi": "Lisäilmoitus"
@@ -11366,14 +11362,6 @@
  "Anhänge herausnehmen": {
   "en": "Remove attachments",
   "fi": "Poista liitteet"
- },
- "Nachmeldung löschen": {
-  "en": "Delete follow-up",
-  "fi": "Poista lisäilmoitus"
- },
- "Diese Nachmeldung löschen?\n\n{}: {}{}\n\nWas schon im Forum oder im Repo steht, bleibt dort.": {
-  "en": "Delete this follow-up?\n\n{}: {}{}\n\nWhat is already in the forum or in the repo stays there.",
-  "fi": "Poistetaanko tämä lisäilmoitus?\n\n{}: {}{}\n\nSe, mikä on jo foorumilla tai repossa, säilyy siellä."
  },
  "📎 Anhänge kopieren": {
   "en": "📎 Copy attachments",
@@ -12262,5 +12250,37 @@
  "Rechtsklick auf „ARGUS (STNH)“, dann „An Taskleiste anheften“. Unter Windows 11 steht es vielleicht unter „Weitere Optionen anzeigen“. Ein altes Python-Zeichen vorher mit Rechtsklick lösen.": {
   "en": "Right-click “ARGUS (STNH)”, then “Pin to taskbar”. On Windows 11 it may be under “Show more options”. Unpin an old Python icon first with a right-click.",
   "fi": "Napsauta ”ARGUS (STNH)” hiiren oikealla painikkeella ja valitse ”Kiinnitä tehtäväpalkkiin”. Windows 11:ssä se voi olla kohdassa ”Näytä lisää vaihtoehtoja”. Irrota vanha Python-kuvake ensin."
+ },
+ "Nachträge": {
+  "en": "Addenda",
+  "fi": "Lisäykset"
+ },
+ "Nachtest": {
+  "en": "Retest",
+  "fi": "Uusintatesti"
+ },
+ "Nachtest offen": {
+  "en": "retest open",
+  "fi": "uusintatesti avoinna"
+ },
+ "1 Nachtest ist noch nicht weitergegeben.": {
+  "en": "1 retest has not been passed on yet.",
+  "fi": "1 uusintatestiä ei ole vielä välitetty."
+ },
+ "{} Nachtests sind noch nicht weitergegeben.": {
+  "en": "{} retests have not been passed on yet.",
+  "fi": "{} uusintatestiä ei ole vielä välitetty."
+ },
+ "Nachtrag löschen": {
+  "en": "Delete addendum",
+  "fi": "Poista lisäys"
+ },
+ "Diesen Nachtrag löschen?\n\n{}: {}{}\n\nWas schon im Forum oder im Repo steht, bleibt dort.": {
+  "en": "Delete this addendum?\n\n{}: {}{}\n\nWhat is already in the forum or in the repo stays there.",
+  "fi": "Poistetaanko tämä lisäys?\n\n{}: {}{}\n\nSe, mikä on jo foorumilla tai repossa, säilyy siellä."
+ },
+ "{} Nachmeldungen liegen bereit. In „Meldungen“ stehen sie in der Spalte „Nachträge“.": {
+  "en": "{} follow-ups are ready. “Messages” shows them in the column “Addenda”.",
+  "fi": "{} lisäilmoitusta on valmiina. ”Viestit” näyttää ne sarakkeessa ”Lisäykset”."
  }
 }

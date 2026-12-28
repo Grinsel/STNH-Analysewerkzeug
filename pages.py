@@ -1204,10 +1204,11 @@ class ReportPage(stepkeys.StepKeys):
         app, on = self.app, self.app.reported
         if on != bool(self.row_after.winfo_manager()):
             self.row_after.pack(fill="x", pady=(4, 0), after=self._row_fresh) if on else self.row_after.pack_forget()
-        text, still = tr(followup.button(len(app._adds))), followup.waiting(app._adds, self._saved_link)
+        n = followup.count(app._adds, self._saved_link)
+        text = tr(followup.button(n["adds"]))
         if self.btn_add.cget("text") != text:
             self.btn_add.configure(text=text)
-        said = tr("" if not still else "1 Nachmeldung ist noch nicht hinausgegangen." if still == 1 else f"{still} Nachmeldungen sind noch nicht hinausgegangen.")
+        said = followup.unsent(n)
         if self.lbl_add.cget("text") != said:
             self.lbl_add.configure(text=said)
 

@@ -23,7 +23,7 @@ from lang import tr
 from tips import tip
 
 BUTTON = "🔁 Nachgetestet …"
-BY = "retest"
+BY = followup.RETEST
 SEEN = "bestätigt"
 CLOSED = ("behoben", "so gewollt", "Bedienfehler", "abgelehnt")      # hat das Team abgeschlossen. „Geht bei mir“ ändert daran nichts
 

@@ -17,6 +17,16 @@ from appcase import AppCase, NoKey  # noqa: E402
 POST, REPORT = "https://discord.com/channels/1/2/3", "https://github.com/Spock55000/stnh-reports/issues/12"
 
 
+class Kinds(unittest.TestCase):
+    def test_a_retest_is_not_a_follow_up(self):
+        x = lambda by, forum: {"text": "t", "by": by, "forum": forum}
+        for v, n, cell, said in (([], (0, 0, 0, 0), "", ""), ([x("retest", False)], (0, 0, 1, 1), "🔁 1 offen", "1 Nachtest ist noch nicht weitergegeben."), ([x("retest", True), x("", True), x("midas", True)], (2, 0, 1, 0), "🔁 1 · ➕ 2", ""),
+                                 ([x("retest", False), x("retest", False), x("", False)], (1, 1, 2, 2), "🔁 2 offen · ➕ 1 offen", "2 Nachtests sind noch nicht weitergegeben. 1 Nachmeldung ist noch nicht hinausgegangen.")):
+            got = fu.count(v)
+            self.assertEqual((tuple(got.values()), fu.standing(**got), fu.unsent(got)), (n, cell, said))
+        self.assertEqual([fu.kind(fu.clean([x(by, False)])[0]) for by in ("retest", "midas", "", "anderes")], ["Nachtest", "MIDAS", "Nachmeldung", "Nachmeldung"])
+
+
 class TheList(unittest.TestCase):
     def test_old_and_broken_cases(self):
         self.assertEqual([fu.clean(x) for x in (None, "x", [1, {}, {"said": " "}])], [[]] * 3)

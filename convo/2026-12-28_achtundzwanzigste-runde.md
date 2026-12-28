@@ -274,3 +274,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Die Datei heißt „ARGUS (STNH)“, wie die auf dem Desktop. Deshalb steht dieser Name im Satz statt „A.R.G.U.S.“.
 - **Weggelassen:** `TaskbarManager.RequestPinCurrentAppAsync`. Ohne neues Paket müsste man WinRT von Hand über ctypes ansprechen, das ist viel Code für einen gesparten Klick.
 - **Nicht geprüft:** das Anheften selbst. Steht in der Testliste.
+
+### G196: Nachtest und Nachmeldung unterscheiden (1.174.0)
+
+- Spalte „Nachträge“ mit „🔁 1“ und „➕ 1“, offene mit „offen“, beides zusammen als „🔁 1 · ➕ 2 offen“. Im Fenster gibt es die Spalte „Art“ mit „Nachtest“, „Nachmeldung“ und „MIDAS“.
+- Der Knopf „➕ Nachmeldung (n)“ zählt Nachtests nicht mehr mit. Unter dem Bericht steht „1 Nachtest ist noch nicht weitergegeben.“
+- Neuer Filter „Nachtest offen“ neben „Nachmeldung offen“. Beim Löschen heißt es jetzt „Nachtrag“, das passt für beide.
+- Gespeichert wird nichts anders.

@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.174.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Nachtests und Nachmeldungen sind jetzt auseinanderzuhalten: In „Meldungen“ steht in der Spalte „Nachträge“ 🔁 für einen Nachtest und ➕ für eine Nachmeldung, im Fenster die Spalte „Art“."
+  ],
+  "en": [
+   "Retests and follow-ups can now be told apart: in “Messages” the column “Addenda” shows 🔁 for a retest and ➕ for a follow-up, the window has a column “Type”."
+  ],
+  "fi": [
+   "Uusintatestit ja lisäilmoitukset erottuvat nyt toisistaan: ”Viestit”-välilehden sarakkeessa ”Lisäykset” 🔁 on uusintatesti ja ➕ lisäilmoitus, ikkunassa on sarake ”Tyyppi”."
+  ]
+ },
+ {
   "version": "1.173.0",
   "datum": "28.12.2026",
   "de": [
