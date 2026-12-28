@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.179.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Neuer Bereich in MIDAS: „Kosten ohne Wirkung“ findet Modifikatoren für Kosten, Unterhalt und Ertrag, die im Tooltip stehen, aber vermutlich nichts tun."
+  ],
+  "en": [
+   "New area in MIDAS: “Costs without effect” finds modifiers for costs, upkeep and output that show in the tooltip but probably do nothing."
+  ],
+  "fi": [
+   "Uusi alue MIDASissa: ”Kustannukset ilman vaikutusta” löytää kustannusten, ylläpidon ja tuoton muuntajat, jotka näkyvät työkaluvihjeessä mutta eivät luultavasti tee mitään."
+  ]
+ },
+ {
   "version": "1.178.0",
   "datum": "28.12.2026",
   "de": [

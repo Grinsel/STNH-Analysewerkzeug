@@ -315,3 +315,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Kommt von einem Modell keine brauchbare Antwort, fragt das Werkzeug dieses Modell zu dieser Karte nicht noch einmal.
 - **R10 und R11 überspringen die lokale KI.** Ob ein Zweig fehlt, hat das Werkzeug schon ausgezählt.
 - **Bitte entscheiden:** „Ohne Bestätigung wird nichts vorgewählt, das gilt auch für Funde ohne KI“ habe ich für jeden **Verdacht** umgesetzt. Funde mit „sicher“ (Text fehlt, Name nicht definiert) sind in den Sammelfällen weiter vorgewählt wie bisher. Sonst müsste Claude auch jede fehlende Übersetzung bestätigen. Soll das auch für „sicher“ gelten?
+
+### G201: Wird angezeigt, wirkt aber nicht (1.179.0)
+
+- Neuer Bereich „Kosten ohne Wirkung“ in MIDAS (`costmods.py`), ohne KI. Die Funde gehen gleich zu Claude, denn ob ein Wert eingerechnet wird, steht in keiner Codestelle.
+- **Genau deine 13 Stellen** an 287b59: 7 für Bergbau und Forschung, 6 militärische getrennt als „Erst im Spiel prüfen“. `sth_industry_tech.txt` steht hier in Zeile 1311 statt 1310. `station_gatherers_cost_mult` löst nichts aus.
+- An jeder Karte steht, was stattdessen wirken müsste, bei `station_researchers` auch, dass Umbenennen nicht reicht. Steht dieselbe Zeile im Grundspiel, steht das dabei.
+- Die Einträge in `15_static_modifiers_overlord.txt` und `16_…` haben dieselben Namen. Welcher gilt, hat das Werkzeug nicht entschieden: Beide Stellen stehen in einer Zeile, mit dem Hinweis, dass nur eine davon gilt.
+- **Zwei Namen, die noch niemand genannt hatte** („Unbekannter Modifikator“, 15 Stellen): `country_ship_upgrade_cost_mult` (13 Stellen, zum Beispiel `STH_recycle.txt:160`) und `shipclass_military_build_cost_mult` (`STH_edicts.txt:1932`, `STH_ruler_traits.txt:90`). Keine Kategorie erzeugt sie, und das Grundspiel benutzt sie nirgends. Ob das Spiel sie trotzdem kennt, ist **nicht geprüft**.

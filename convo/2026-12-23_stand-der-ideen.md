@@ -278,6 +278,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G198 (R11) | MIDAS: Heimatwelt-Effekte, von denen Kollektive nichts haben | 1.176.0 |
 | G198 (R10) | MIDAS: Boni auf Stellen, die eine Reichsart nicht hat, zuerst für Anführereigenschaften | 1.177.0 |
 | G199 | MIDAS: Karten vom Werkzeug über die lokale KI zu Claude, mit Beleg, Stand und Trefferquote je Regel und Stufe | 1.178.0 |
+| G201 | MIDAS: neuer Bereich „Kosten ohne Wirkung“ (R12), Modifikatoren gegen Wirtschaftskategorien | 1.179.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

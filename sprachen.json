@@ -12350,5 +12350,21 @@
  "Grundspiel": {
   "en": "base game",
   "fi": "peruspeli"
+ },
+ "Kosten ohne Wirkung": {
+  "en": "Costs without effect",
+  "fi": "Kustannukset ilman vaikutusta"
+ },
+ "Angezeigt, wirkt aber nicht": {
+  "en": "Shown but without effect",
+  "fi": "Näkyy mutta ei vaikuta"
+ },
+ "Erst im Spiel prüfen": {
+  "en": "Check in the game first",
+  "fi": "Tarkista ensin pelissä"
+ },
+ "Unbekannter Modifikator": {
+  "en": "Unknown modifier",
+  "fi": "Tuntematon muuntaja"
  }
 }

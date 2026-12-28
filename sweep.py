@@ -30,6 +30,7 @@ import civics
 import bundles
 import cards
 import collect
+import costmods
 import costs
 import councilors
 import councilstat
@@ -48,7 +49,7 @@ from lang import tr
 from sweepbase import MAYBE, SURE
 from tips import tip
 
-AREAS = {"traits": traits, "civics": civics, "origins": origins, "councilors": councilors, "weapons": weapons, "traditions": traditions, "texts": textrefs}
+AREAS = {"traits": traits, "civics": civics, "origins": origins, "councilors": councilors, "weapons": weapons, "traditions": traditions, "texts": textrefs, "costs": costmods}
 MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
 AUTO = "sweep"                                   # Kennzeichen im gespeicherten Fall
 SAYS = ("bestätigt", "widerlegt", "unklar")      # Urteil zu einem Verdacht
@@ -284,6 +285,8 @@ class State:
         def open_(t) -> bool:
             had = self.items.get(t.key, {})
             return had.get("mark") != self.mark(area, world, t) or bool(had.get("found")) and had.get("more", "") != self.extra(area, world, t)
+        if not area.CHECKS:                                  # keine Fragen zu Einträgen. Karten kann es trotzdem geben
+            return []
         return [t for t in sorted(world.items.values(), key=lambda t: (t.file, world.items[t.base].line, t.tier, t.line)) if asks(area, world, t) and open_(t)]
 
     @staticmethod
