@@ -167,6 +167,47 @@ class TheText(unittest.TestCase):
             self.assertTrue(t.named("von muster geprüft") and not t.named("Mustermann"))
 
 
+class NoDoubles(unittest.TestCase):
+    POST = "https://discord.com/channels/1/222"
+
+    def issue(self, no, link, **more):
+        return {"number": no, "body": f"### Summary\n\nx\n\n### Discord\n\n{link}\n"} | more
+
+    def test_the_same_post_in_every_spelling(self):
+        for link in (self.POST, self.POST + "/", "https://ptb.discord.com/channels/1/222", "https://discordapp.com/channels/1/222/222"):
+            self.assertEqual(t.posted([self.issue(5, link)], self.POST), 5, link)
+            self.assertIn("### Discord\n\nhttps://discord.com/channels/1/222", t.body(rp.Report(title="x"), [], link))      # so sucht der Import im Repo
+        for link in ("https://discord.com/channels/1/223", "https://discord.com/channels/2/222", "https://discord.com/channels/1/222/7", "https://boese.example/channels/1/222", ""):
+            self.assertEqual(t.posted([self.issue(5, link)], self.POST), 0, link)
+        self.assertEqual(t.posted([{"number": 5, "body": None}, {"number": 6, "body": f"### Problem\n\n{self.POST}"}, self.issue(7, self.POST).copy() | {"body": f"<!-- report 3 -->\n### Discord\r\n\r\n{self.POST}\r\n"}], self.POST), 7)
+
+    def test_all_pages_or_nothing(self):
+        account, asked = signin.Account(Memory(dict(IN))), []
+        pages = [[{"number": n, "body": ""} for n in range(100)], [self.issue(500, self.POST), {"number": 501, "pull_request": {}}, {"number": "x"}, 3]]
+
+        def send(url, data=None, token="", form=False, many=False):
+            asked.append((url, data, many))
+            return 200, pages[len(asked) - 1]
+        with mock.patch.object(signin, "send", send):
+            got = account.issues()
+        self.assertEqual((len(got), got[-1]["number"], len(asked)), (101, 500, 2))
+        self.assertTrue(all("state=all" in u and d is None and many for u, d, many in asked))
+        for answer in ((200, {}), (500, {})):                # abgeschnitten oder Fehler
+            with mock.patch.object(signin, "send", lambda *a, **k: answer), self.assertRaises(NotThere):
+                account.issues()
+
+    def test_nothing_is_reported_without_looking_first(self):
+        account = mock.Mock()
+        account.issues.side_effect = NotThere("weg")
+        with self.assertRaises(NotThere):
+            t.post(account, "a", "b", self.POST)
+        account.report.assert_not_called()
+        account.issues.side_effect, account.issues.return_value, account.report.return_value = None, [self.issue(9, self.POST)], 10
+        self.assertEqual(t.post(account, "a", "b", self.POST), (9, False))
+        account.report.assert_not_called()
+        self.assertEqual(t.post(account, "a", "b", ""), (10, True))
+
+
 class InTheTool(AppCase):
     def setUp(self):
         super().setUp()
@@ -183,6 +224,10 @@ class InTheTool(AppCase):
         self.sent = []
         self.account = signin.Account(Memory(dict(IN)))
         self.account.report = lambda head, body: self.sent.append((head, body)) or 77
+        self.issues, self.comments = [], []
+        self.account.issues = lambda: self.issues
+        self.account.trusted = lambda: False
+        self.account.comment = lambda no, text: self.comments.append((no, text))
 
     def wait(self, w):
         end = time.time() + 5
@@ -216,12 +261,13 @@ class InTheTool(AppCase):
     def test_which_files_are_still_missing(self):
         folder = self.app.app_dir / "quelle"
         folder.mkdir()
-        for name in ("a.sav", "liste.csv"):
+        for name in ("a.sav", "liste.csv", "bild.png"):
             (folder / name).write_bytes(b"x")
         r = self.app.report_page
-        r.saves, r.files = [folder / "a.sav"], [folder / "liste.csv"]
+        r.saves, r.files, r.shots = [folder / "a.sav"], [folder / "liste.csv"], [folder / "bild.png"]
         w = t.Window(self.app, self.account)
-        self.assertEqual(w.files(), 2)
+        self.wait(w)
+        self.assertEqual((w.files(), w.choice), (3, None))                      # ohne gh keine Auswahl der Bilder, alles wie bisher
         w.sending = True
         w.close()                                                               # während des Meldens bleibt es offen
         self.assertTrue(w.winfo_exists())
@@ -231,14 +277,40 @@ class InTheTool(AppCase):
             w.send()
             self.wait(w)
             text = w.box.get("1.0", "end-1c")
-            self.assertRegex(text, r"(?m)^\d\. a\.sav   \(zuerst über die Seite\)$")
+            self.assertRegex(text, r"(?m)^\d\. a\.sav   \(zuerst über die Seite\)$")      # kein echter Spielstand: hier nicht bereinigt
             self.assertRegex(text, r"(?m)^\d\. liste\.csv$")
+            self.assertRegex(text, r"(?m)^\d\. picture_1\.png$")
             self.assertEqual((self.opened, shown), ([], []))                     # erst auf Klick
-            for b in w.todo.winfo_children():
+            for b in w.todo.winfo_children()[:3]:
                 b.invoke()
-        self.assertEqual((len(shown), self.opened), (1, [t.FILES, t.pullcase.REPO + "/issues/77"]))
+        self.assertEqual((len(shown), self.opened), (1, [t.attach.PAGE, t.pullcase.REPO + "/issues/77"]))
         self.assertTrue((shown[0] / "a.sav").is_file())
+        self.assertEqual((self.saved()["due"]["no"], len(self.saved()["due"]["names"]), self.saved()["due"]["done"]), (77, 3, False))
+        w.chk_done.invoke()
+        self.assertTrue(self.saved()["due"]["done"])
         w.close()
+
+    def test_pictures_go_along_when_gh_can(self):
+        folder = self.app.app_dir / "quelle"
+        folder.mkdir()
+        for name in ("a.png", "b.png"):
+            (folder / name).write_bytes(name.encode())
+        self.app.report_page.shots = [folder / "a.png", folder / "b.png"]
+        self.account.may_push, sent = lambda: True, []
+        for fails in ("", "kaputt"):
+            self.app._report, self.sent[:] = "", []
+            cli = mock.Mock(can=lambda: True, send=lambda no, pics, key: sent.append((no, [p.read_bytes() for p in pics], key)) or fails)
+            with mock.patch.object(t.attach, "Cli", lambda: cli):
+                w = t.Window(self.app, self.account)
+            self.wait(w)
+            w.choice.vars[folder / "b.png"].set(False)
+            with mock.patch.object(t.messagebox, "askyesno", lambda *a, **k: True):
+                w.send()
+            self.wait(w)
+            self.assertEqual(sent[-1], (77, [b"a.png"], "ghu_geheim"))
+            self.assertEqual(self.saved().get("due", {}).get("names", []), ["picture_1.png"] if fails else [])      # klappt es nicht, steht es in der Liste. Abgewähltes nie
+            self.assertEqual("kaputt" in w.lbl_warn.cget("text"), bool(fails))
+            w.close()
 
     def test_signing_in_and_out(self):
         self.account.vault.kept = None
@@ -266,6 +338,72 @@ class InTheTool(AppCase):
         d = self.saved()
         self.assertEqual((d["link"], d["report"]), ("https://discord.com/channels/1/2", t.pullcase.REPO + "/issues/77"))
         w.close()
+
+    def linked(self, status=""):
+        r = self.app.report_page
+        r.var_link.set("https://discord.com/channels/1/2")
+        r.link_entered()
+        if status:
+            r.set_status(status)
+        r.show_after()
+        return r
+
+    def test_two_clicks_after_the_link(self):
+        r = self.app.report_page
+        r.show_after()
+        self.assertFalse(r.row_repo.winfo_manager())
+        r = self.linked()
+        self.assertTrue(r.row_repo.winfo_manager() and r.btn_repo.winfo_manager())
+        self.assertFalse([w for w in self.app.winfo_children() if isinstance(w, t.Window)])      # nichts springt auf
+        with mock.patch.object(signin, "Account", lambda: self.account):
+            r.btn_repo.invoke()
+        w = self.app._tellrepo
+        w.btn.invoke()
+        self.wait(w)
+        r.show_after()
+        self.assertIn("Nr. 77", r.lbl_repo.cget("text"))
+        self.assertEqual([b.winfo_manager() for b in (r.btn_repo, *r.btns_there)], ["", "pack", "pack"])
+        w.close()
+        f = self.app.CASES / f"{self.app.case_id()}.json"
+        self.app.new_case()
+        r.show_after()
+        self.assertFalse(r.row_repo.winfo_manager())
+        self.app._load_case(f)                                                  # wie nach einem Neustart
+        r.show_after()
+        self.assertIn("Nr. 77", r.lbl_repo.cget("text"))
+        self.assertEqual(r.link, "https://discord.com/channels/1/2")
+
+    def test_only_a_link_to_the_repo_needs_no_line(self):
+        r = self.app.report_page
+        r.var_link.set(t.pullcase.REPO + "/issues/5")
+        r.link_entered()
+        r.show_after()
+        self.assertFalse(r.row_repo.winfo_manager())
+
+    def test_already_there_from_the_import(self):
+        self.linked()
+        self.issues.append({"number": 31, "body": "<!-- report x -->\n### Discord\n\nhttps://discord.com/channels/1/2\n"})
+        w = t.Window(self.app, self.account)
+        w.send()
+        self.wait(w)
+        self.assertEqual((self.sent, self.saved()["report"], self.saved()["link"]), ([], t.pullcase.REPO + "/issues/31", "https://discord.com/channels/1/2"))
+        self.assertIn("kein zweiter", w.lbl.cget("text"))
+        w.close()
+
+    def test_the_status_goes_along_only_with_rights(self):
+        for rights in (False, True):
+            self.sent.clear()
+            self.app._report = ""
+            self.linked("bestätigt")
+            self.account.trusted = lambda: rights
+            w = t.Window(self.app, self.account)
+            self.wait(w)
+            self.assertEqual(bool(w.chk_status.winfo_manager()), rights)
+            w.send()
+            self.wait(w)
+            self.assertEqual((len(self.sent), self.comments), (1, [(77, "Status: Confirmed")] * rights))
+            self.assertEqual(self.saved()["status"], "bestätigt")
+            w.close()
 
 
 if __name__ == "__main__":

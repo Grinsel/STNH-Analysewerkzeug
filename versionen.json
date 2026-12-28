@@ -1,5 +1,65 @@
 [
  {
+  "version": "1.171.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Spielstände für das Berichte-Repo: Das Werkzeug legt gleich eine Kopie ohne Spielernamen an, gepackt, wie GitHub sie annimmt. Das Original bleibt unberührt",
+   "„📎 Dateien nachreichen …“ im Abgleich zeigt alle Berichte, bei denen noch Dateien fehlen, mit Haken „angehängt“",
+   "Bilder hängt das Werkzeug selbst an, wenn eine neue Fassung von GitHub CLI da ist und du im Repo schreiben darfst. Jedes lässt sich vorher ansehen und abwählen"
+  ],
+  "en": [
+   "Save games for the report repo: the tool now makes a copy without player names right away, packed the way GitHub accepts it. The original is not touched",
+   "“📎 Add files later …” in the comparison shows all reports that still need files, with a tick “attached”",
+   "The tool attaches pictures itself if a recent version of GitHub CLI is there and you may write in the repo. Each one can be viewed and left out beforehand"
+  ],
+  "fi": [
+   "Tallennukset raporttirepoon: työkalu tekee heti kopion ilman pelaajien nimiä, pakattuna GitHubin hyväksymään muotoon. Alkuperäiseen ei kosketa",
+   "”📎 Lisää tiedostoja jälkikäteen …” vertailussa näyttää kaikki raportit, joista puuttuu vielä tiedostoja, ja rastin ”liitetty”",
+   "Työkalu liittää kuvat itse, jos GitHub CLI:n uusi versio on asennettu ja saat kirjoittaa repoon. Jokaisen voi katsoa ja jättää pois etukäteen"
+  ]
+ },
+ {
+  "version": "1.170.0",
+  "datum": "28.12.2026",
+  "de": [
+   "„🔄 Abgleichen“, „Nur bei dir“: „🌐 Alle fehlenden melden …“ gibt mehrere Fälle auf einmal ins Berichte-Repo. Jeder Text ist vorher zu lesen, wo etwas auffällt, ist der Haken nicht gesetzt",
+   "Es läuft der Reihe nach, mit Fortschritt und „Anhalten“. Ein Abbruch kostet nichts und ergibt keine doppelten Berichte",
+   "Gemeldete Fälle bleiben beim Öffnen genau, wie sie sind: Felder, die leer sind, füllt ein Spielstand nicht mehr nach",
+   "Behoben: Ein von Hand gesetzter Haken bei Grafikkarte und Arbeitsspeicher galt nach dem Wiederöffnen des Falls nicht mehr"
+  ],
+  "en": [
+   "“🔄 Compare”, “Only with you”: “🌐 Report all missing …” puts several cases into the report repo at once. Every text can be read beforehand, and where something looks odd the tick is not set",
+   "It runs one after the other, with progress and “Stop”. Breaking off costs nothing and creates no duplicate reports",
+   "Reported cases stay exactly as they are when opened: empty fields are no longer filled in from a save game",
+   "Fixed: a tick set by hand for graphics card and memory no longer counted after reopening the case"
+  ],
+  "fi": [
+   "”🔄 Vertaa”, ”Vain sinulla”: ”🌐 Ilmoita kaikki puuttuvat …” vie useita tapauksia kerralla raporttirepoon. Jokaisen tekstin voi lukea etukäteen, ja jos jokin herättää huomiota, rastia ei ole",
+   "Se etenee yksi kerrallaan, edistyminen ja ”Pysäytä” näkyvissä. Keskeytys ei haittaa eikä synnytä kaksoisraportteja",
+   "Ilmoitetut tapaukset säilyvät avattaessa täsmälleen ennallaan: tallennus ei enää täytä tyhjiä kenttiä",
+   "Korjattu: käsin asetettu rasti näytönohjaimelle ja muistille ei enää pätenyt, kun tapaus avattiin uudelleen"
+  ]
+ },
+ {
+  "version": "1.169.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Nach dem Melden in Discord: Unter dem Link zum Beitrag steht jetzt „Auch ins Berichte-Repo?“. Zwei Klicks genügen, danach stehen dort beide Links",
+   "Vor dem Anlegen sieht das Werkzeug direkt bei GitHub nach, ob zu diesem Beitrag schon ein Bericht gehört. Einen zweiten gibt es nicht mehr",
+   "Ist der Fall schon weiter als „gemeldet“, geht der Status auf Wunsch gleich mit (nur mit Rechten im Repo)"
+  ],
+  "en": [
+   "After reporting in Discord: below the link to the post it now says “Also into the report repo?”. Two clicks are enough, afterwards both links are there",
+   "Before creating a report, the tool checks directly on GitHub whether this post already has one. There is no second one any more",
+   "If the case is already further than “reported”, the status goes along if you like (only with rights in the repo)"
+  ],
+  "fi": [
+   "Discordiin ilmoittamisen jälkeen: viestiketjun linkin alla lukee nyt ”Myös raporttirepoon?”. Kaksi napsautusta riittää, sen jälkeen molemmat linkit ovat siinä",
+   "Ennen raportin luomista työkalu tarkistaa suoraan GitHubista, onko viestiketjulla jo raportti. Toista ei enää synny",
+   "Jos tapaus on jo pidemmällä kuin ”ilmoitettu”, tila lähtee halutessasi mukaan (vain repon oikeuksilla)"
+  ]
+ },
+ {
   "version": "1.168.1",
   "datum": "27.12.2026",
   "de": [

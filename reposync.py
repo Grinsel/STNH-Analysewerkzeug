@@ -90,6 +90,7 @@ class Overview:
     new: list[tuple[dict, str]] = field(default_factory=list)          # (Bericht, Hinweis)
     differs: list[Differs] = field(default_factory=list)
     only: list[tuple[cs.Case, str]] = field(default_factory=list)      # (Fall, Hinweis)
+    soon: int = 0                                                      # schon gemeldet, die Seite zeigt es nur noch nicht
     rest: int = 0                                                      # Entwürfe, Vorschläge und Archiviertes, die hier nicht zählen
 
     @property
@@ -118,6 +119,9 @@ def compare(rows: list[dict], known: list[cs.Case], decided: dict[str, dict] | N
             continue
         if c.kind or c.archived or c.status in cs.UNSENT:
             out.rest += 1
+            continue
+        if c.report:
+            out.soon += 1
             continue
         like = next((r for r in bugs if names(r) & c.names.keys()), None)
         out.only.append((c, f"#{like['number']} {online.title(like)}" if like else ""))
@@ -261,6 +265,9 @@ class Window(tk.Toplevel):
         self.btn_open.pack(side="left")
         self.btn_tell = ttk.Button(bar, text="🌐 Melden …", command=self.tell, state="disabled")
         self.btn_tell.pack(side="left", padx=6)
+        self.btn_all = ttk.Button(bar, text="🌐 Alle fehlenden melden …", command=self.tell_all, state="disabled")
+        self.btn_all.pack(side="left")
+        self.btn_files = ttk.Button(bar, command=self.files)      # nur, wenn bei einem Bericht noch Dateien fehlen
         self.lbl_rest = app._wrapped(ttk.Label(bar, style="Muted.TLabel"))
         self.lbl_rest.pack(side="left", fill="x", expand=True, padx=8)
         self.only = app._tree(self.pages[2], (("title", "Titel", 380, True), ("status", "Status", 165, False), ("day", "Angelegt", 95, False), ("like", "Vielleicht dasselbe wie", 300, True)), name="repo-only", picks=("status",), count=True)
@@ -326,8 +333,13 @@ class Window(tk.Toplevel):
             self.only.insert("", "end", iid=c.id, values=(c.title, tr(c.status), c.day, like))
         for i, (name, n) in enumerate((("Neu im Repo", len(d.new)), ("Anderer Status", len(d.differs)), ("Nur bei dir", len(d.only)))):
             self.nb.add(self.pages[i], text=f"{name} ({n})")
-        self.lbl_rest.configure(text=f"Entwürfe, Vorschläge und Archiviertes zählen hier nicht: {d.rest}." if d.rest else "")
+        self.lbl_rest.configure(text=" ".join(tr(x) for x in (f"Schon gemeldet, auf der Seite in ein paar Minuten zu sehen: {d.soon}." if d.soon else "", f"Entwürfe, Vorschläge und Archiviertes zählen hier nicht: {d.rest}." if d.rest else "") if x))
         app.cases_page.show_news(d.news)
+        if n := sum(bool(c.due) for c in app.known_cases):
+            self.btn_files.configure(text=f"📎 Dateien nachreichen ({n}) …")
+            self.btn_files.pack(side="left", padx=6, before=self.lbl_rest)
+        else:
+            self.btn_files.pack_forget()
         self.look()
 
     def look(self):
@@ -342,8 +354,9 @@ class Window(tk.Toplevel):
         self.btn_theirs.configure(style="Accent.TButton" if want == {THEIRS} else "TButton")
         self.btn_mine.configure(style="Accent.TButton" if want == {MINE} else "TButton")
         self.btn_post.configure(state=on(len(sel) == 1))
-        for b in (self.btn_open, self.btn_tell):
-            b.configure(state=on(len(self.only.selection()) == 1 and not busy))
+        self.btn_open.configure(state=on(len(self.only.selection()) == 1 and not busy))
+        self.btn_tell.configure(state=on(self.only.selection() and not busy))
+        self.btn_all.configure(state=on(self.posts() and not busy))
 
     def chosen(self) -> list[Differs]:
         marked = set(self.differs.selection())
@@ -468,10 +481,32 @@ class Window(tk.Toplevel):
         return False
 
     def tell(self):
-        """Fall öffnen und die Vorschau zeigen. Gemeldet wird erst dort."""
+        """Fall öffnen und die Vorschau zeigen. Gemeldet wird erst dort. Bei mehreren eine Liste mit allen."""
         import tellrepo
+        if len(marked := set(self.only.selection())) > 1:
+            self.tell_all([c for c in self.posts() if c.id in marked])
+            return
         if self.open_case():
             tellrepo.show(self.app)
+
+    def files(self):
+        import attach
+        attach.Window(self.app, self, self.account)
+
+    def posts(self) -> list[cs.Case]:
+        """Was dort fehlt und einen Beitrag im Forum hat."""
+        import reportmany
+        return reportmany.fitting([c for c, _ in self.data.only])
+
+    def tell_all(self, chosen: list[cs.Case] | None = None):
+        import reportmany
+        if self.busy or self.app.locked:
+            return
+        chosen = self.posts() if chosen is None else chosen
+        if not chosen:
+            self.told.configure(text="Dafür braucht ein Fall den Link zu seinem Beitrag in Discord.")
+            return
+        reportmany.Window(self.app, self, chosen, self.account)
 
 
 def _changed(f: Path) -> str:

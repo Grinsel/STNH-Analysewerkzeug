@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.168.1 · Stand 27.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.171.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -632,9 +632,15 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **Eine KI legt den Fall an:** Hast du Claude, ChatGPT oder eine andere KI, die auf deinem PC Dateien schreiben darf, kannst du ihr einen Fund einfach erzählen, auch wenn das Werkzeug zu ist. Zeig ihr dazu die Datei `FAELLE_FUER_KI.md` im Ordner des Werkzeugs, darin steht genau, wie es geht.
   Der neue Entwurf erscheint in „Meldungen“, sobald du zu diesem Reiter wechselst oder das Fenster wieder nach vorn holst. Ein Konto oder eine Anmeldung im Werkzeug braucht es dafür nicht.
 - **🌐 Ins Berichte-Repo melden …** (Reiter Bugreport, unter dem Paket-Ordner) legt den Bericht öffentlich auf GitHub an. Der Weg nach Discord bleibt daneben.
+  - **Direkt nach Discord:** Sobald du den Link zum Beitrag eingetragen hast, steht darunter „Steht im Forum. Auch ins Berichte-Repo?“. **🌐 Vorschau und melden …** öffnet dasselbe Fenster. Danach steht dort „✓ Im Forum und im Repo“ mit beiden Links.
+  - **Keine doppelten Berichte:** Vor dem Anlegen sieht das Werkzeug bei GitHub nach, ob zu diesem Beitrag schon ein Bericht gehört. Dann legt es keinen zweiten an und merkt sich nur den Link. Klappt das Nachsehen nicht, wird nicht gemeldet.
+  - Ist der Fall schon weiter als „gemeldet“ und hast du im Repo Rechte, geht der Status auf Wunsch gleich als Kommentar mit.
   - Einmal **Bei GitHub anmelden:** Das Werkzeug zeigt einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie. Gib nie einen Code ein, den dir jemand anderes geschickt hat. Der Zugang liegt im Anmeldespeicher von Windows, **Abmelden** löscht ihn.
   - Die Vorschau zeigt genau, was öffentlich wird. Erst **🌐 Öffentlich melden** schickt es ab. Danach steht der Link im Fall.
-  - Dateien kann das Werkzeug dort nicht anhängen. Nach dem Melden steht im Fenster, **welche Dateien du noch anhängen musst**, mit Knöpfen für Ordner und Bericht. Zieh sie im Browser in einen Kommentar. Spielstände und Logs vorher über die Seite [files.html](https://spock55000.github.io/stnh-reports/files.html) schicken, auch dafür ist ein Knopf da.
+  - Nach dem Melden steht im Fenster, **welche Dateien du noch anhängen musst**, mit Knöpfen für Ordner und Bericht. Zieh sie im Browser in einen Kommentar und hake **angehängt** an.
+  - **Spielstände** liegen im Ordner schon als Kopie ohne Spielernamen, gepackt als .zip, denn .sav nimmt GitHub nicht an. Dein Original bleibt, wie es ist. Ist ein Spielstand ungewöhnlich aufgebaut, macht das Werkzeug keine bereinigte Kopie und verweist auf die Seite [files.html](https://spock55000.github.io/stnh-reports/files.html). Logs gehen immer über diese Seite. Ein Abbild des Arbeitsspeichers (`minidump.dmp`) geht nie mit.
+  - **Bilder** hängt das Werkzeug selbst an, wenn das Programm GitHub CLI (`gh`) in einer neuen Fassung da ist und du im Repo schreiben darfst. Jedes Bild lässt sich vorher ansehen und abwählen. Sonst stehen sie mit in der Liste.
+  - **📎 Dateien nachreichen …** (in „🔄 Abgleichen“ unter „Nur bei dir“) zeigt alle Berichte, bei denen noch Dateien fehlen.
   - Grafikkarte und Arbeitsspeicher gehen mit, wenn sie im Bugreport stehen.
 - **➕ Nachmeldung …** (Bugreport und „Meldungen“, dort auch im Rechtsklick, nur bei gemeldeten Fällen): Dir ist später noch etwas aufgefallen? Schreib es unter „Was ist neu?“, auf Wunsch mit Stelle, Bild oder Spielstand. Der Bericht und der Status bleiben, wie sie sind.
   - Darunter steht der englische Text, du kannst ihn ändern. **🌐 Ins Englische** übersetzt mit der lokalen KI. Ohne lokale KI steht dein Text unübersetzt da.
@@ -646,6 +652,8 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   - **Anderer Status:** Beide Stände nebeneinander, das Werkzeug schlägt den weiteren vor. **Der vom Repo**, **Meiner bleibt** oder **Später** entscheidest du. Nach „Meiner bleibt“ fragt es erst wieder, wenn sich eine Seite ändert.
     Hast du im Repo Rechte und bist angemeldet, steht hier auch **🌐 Meinen ins Repo geben …**: Nach einer Rückfrage kommt dein Status dort als Kommentar an. „beide geändert“ heißt, dass sich seit dem letzten Abgleich beide Seiten geändert haben, dann schlägt das Werkzeug nichts vor.
   - **Nur bei dir:** gemeldete Fälle, die dort fehlen. **🌐 Melden …** öffnet den Fall mit der Vorschau.
+    **🌐 Alle fehlenden melden …** zeigt eine Liste aller Fälle mit einem Beitrag in Discord, oder nur die markierten, wenn du mehrere markiert hast und „Melden …“ klickst. Ein Klick auf eine Zeile zeigt genau den Text, der öffentlich wird. Wo etwas auffällt (deutsche Reste, dein Benutzername, vielleicht schon vorhanden), ist der Haken nicht gesetzt.
+    Erst **🌐 12 öffentlich melden** schickt sie ab, einen nach dem anderen mit kurzer Pause. **Anhalten** geht jederzeit, der nächste Lauf macht beim Rest weiter. Vor jedem Bericht sieht das Werkzeug bei GitHub nach, ob es ihn schon gibt.
   - Danach zeigen in „Meldungen“ die Spalten **Repo-Nr.** und **Von**, was dort steht. Der Name bleibt in dieser Liste, er kommt in keinen Fall, kein Paket und keine Anfrage an eine KI. Kennt das Repo ein Event schon, steht das im Bugreport unter der Ampel.
   - Unter ⚙ Einstellungen → Meldungen lässt sich **Beim Start nach neuen Meldungen sehen** einschalten. Dann steht am Knopf eine Zahl. Ohne Internet passiert nichts.
 - **🌐 Fall holen …** (oben in „Meldungen“) öffnet einen Bericht aus dem [Berichte-Repo](https://spock55000.github.io/stnh-reports/) als eigenen Fall: Nummer oder Link eintragen, ansehen, **Fall anlegen**. Titel, Texte, Tags, Version, Karte, Reich, Status und Link kommen mit.
