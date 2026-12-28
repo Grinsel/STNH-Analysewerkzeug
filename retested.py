@@ -23,7 +23,7 @@ from lang import tr
 from tips import tip
 
 BUTTON = "🔁 Nachgetestet …"
-BY = "retest"
+BY = followup.RETEST
 SEEN = "bestätigt"
 CLOSED = ("behoben", "so gewollt", "Bedienfehler", "abgelehnt")      # hat das Team abgeschlossen. „Geht bei mir“ ändert daran nichts
 
@@ -47,13 +47,33 @@ def latest(tests: list[dict]) -> dict[str, dict]:
     return {x["map"].casefold(): x for x in tests}
 
 
+def tally(tests) -> tuple:
+    """(Version, ((Karte, behoben?), …)): der letzte Nachtest je Karte, nur mit der zuletzt getesteten Version. Leer = nie getestet."""
+    tests = clean(tests)
+    version = tests[-1]["version"] if tests else ""
+    return (version, tuple((x["map"], x["works"]) for x in latest([x for x in tests if x["version"] == version]).values())) if tests else ()
+
+
+def share(got: tuple) -> str:
+    """„2 von 3 behoben“, leer bei nur einer Karte: Dann sagt es schon der Status."""
+    return f"{sum(works for _, works in got[1])} von {len(got[1])} behoben" if got and len(got[1]) > 1 else ""
+
+
+def each(got: tuple) -> str:
+    """Dasselbe mit den Karten dahinter, zum Draufzeigen."""
+    return f"{tr(share(got))} ({got[0]}): " + ", ".join(("✓ " if works else "✗ ") + (where or tr("ohne Karte")) for where, works in got[1]) if share(got) else ""
+
+
 def outcome(status: str, version: str, rows: list[dict], before: list[dict] = ()) -> str:
-    """Status nach diesem Nachtest. before: frühere, denn eine andere Karte kann mit derselben Beta noch kaputt sein."""
-    if any(not r["works"] for r in rows):
-        return SEEN if status in (cs.RETEST, cs.TESTED, "behoben") else status
-    now = {r["map"].casefold() for r in rows}
-    rest = any(not x["works"] and x["version"] == version for m, x in latest(before).items() if m not in now)
-    return status if rest or status in CLOSED or not rows else cs.TESTED
+    """Status nach diesem Nachtest. Je Karte zählt der letzte mit derselben Mod-Version, frühere (before) und gerade eingetragene zusammen."""
+    if not rows:
+        return status
+    found = {x["works"] for x in latest([*(x for x in before if x["version"] == version), *rows]).values()}
+    if not all(r["works"] for r in rows) and status == "behoben":
+        return cs.PARTLY if True in found else SEEN              # das Team hat abgeschlossen, aber etwas ist noch da: wieder offen
+    if status in CLOSED:
+        return status
+    return cs.TESTED if found == {True} else cs.PARTLY if True in found else SEEN if status in (cs.RETEST, cs.PARTLY, cs.TESTED) else status
 
 
 def left(tests: list[dict], version: str, about: str, maps: list[str]) -> list[str]:
@@ -251,13 +271,14 @@ class Window(followup.Out):
 
     def order(self) -> str:
         """Nur wer im Repo Rechte hat, darf dort einen Status setzen. Er kommt allein aus der Auswahl hier, nie aus einem Text."""
-        return f"Status: {reposync.SHOWN[self.goes()]}" if self.may and self.goes() in (cs.TESTED, SEEN) else ""
+        return f"Status: {reposync.SHOWN[self.goes()]}" if self.may and self.goes() in (cs.TESTED, cs.PARTLY, SEEN) else ""
 
     def look(self):
         super().look()
         rows, new, now = self.results(), self.goes(), self.status
-        said = "" if not rows else followup.join(f"Status: „{tr(new)}“." if self.item and new else f"Der Fall wird danach „{tr(new)}“." if new else f"Der Status bleibt „{tr(now) or '–'}“.",
-                                                 "Er war schon „behoben“, der Bericht im Repo ist dann geschlossen." if new == SEEN and now == "behoben" else "",
+        parts = share(tally([*self.tests, *([] if self.item else [{"version": self.version()} | r for r in rows])]))
+        said = "" if not rows else followup.join(f"Status: „{tr(new)}“." if self.item and new else f"Der Fall wird danach „{tr(new)}“." if new else f"Der Status bleibt „{tr(now) or '–'}“.", parts and parts + ".",
+                                                 "Er war schon „behoben“, der Bericht im Repo ist dann geschlossen." if new in (SEEN, cs.PARTLY) and now == "behoben" else "",
                                                  f"Im Repo kommt dazu: {self.order()}" if self.order() and self.no else "")
         self.lbl_next.configure(text=said or "Bitte je Karte „behoben“ oder „weiterhin vorhanden“ wählen.")
         self.btn_put.configure(state="disabled" if self.item or not rows else "normal", text="✓ Eingetragen" if self.item else "✓ Eintragen")

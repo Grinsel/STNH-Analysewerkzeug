@@ -77,11 +77,17 @@ class Private(unittest.TestCase):
             raw = b"\xef\xbb\xbf[12:00] C:\\Users\\Max\\mod\\a.txt \xff kaputtes Byte\r\n"
             log.write_bytes(raw)
             save = Path(d) / "a.sav"
-            save.write_bytes(raw)
+            text = 'player=\n{\n\t{\n\t\tname="%s"\n\t\tcountry=0\n\t}\n}\nrest="Spock"\n'
+            with zipfile.ZipFile(save, "w") as z:
+                z.writestr("meta", "m")
+                z.writestr("gamestate", text % "Spock")
+            before = save.read_bytes()
             folder = rp.make_package(rp.Report(title="T", logs=[log], saves=[save]), Path(d) / "out", cases.clean_file)
             got = {p.suffix: p.read_bytes() for p in rp.attachments(folder)}
             self.assertEqual(got[".log"], raw.replace(b"Max", b"<user>"))
-            self.assertEqual(got[".sav"], raw)
+            with zipfile.ZipFile(folder / "a.sav") as z:
+                self.assertEqual((z.read("gamestate").decode(), z.read("meta")), (text % "Player 1", b"m"))
+            self.assertEqual(save.read_bytes(), before)
             self.assertEqual(log.read_bytes(), raw)
 
 

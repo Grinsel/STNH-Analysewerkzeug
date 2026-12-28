@@ -271,6 +271,18 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G192 | Nach dem Eintragen des Discord-Links „Auch ins Berichte-Repo?“ neben dem Fall, Abgleich über GitHub selbst gegen doppelte Berichte, Status auf Wunsch gleich mit | 1.169.0 |
 | G193 | „🌐 Alle fehlenden melden …“ im Abgleich: Liste mit Vorschau und Hinweisen, der Reihe nach, anhaltbar, ohne doppelte Berichte | 1.170.0 |
 | G194 | Anhänge fürs Berichte-Repo: Spielstände ohne Spielernamen, Liste fehlender Dateien mit Haken, Bilder über GitHub CLI, wenn es geht | 1.171.0 |
+| G205 | Auch im Paket für Discord stecken Spielstände ohne Spielernamen, das Paket entsteht im Hintergrund | 1.172.0 |
+| G195 | An Taskleiste anheften mit dem Zeichen von A.R.G.U.S.: Verknüpfung im Startmenü mit eigener Kennung | 1.173.0 |
+| G196 | Nachtest und Nachmeldung unterscheiden: Spalte „Nachträge“ mit 🔁 und ➕, Spalte „Art“ im Fenster | 1.174.0 |
+| G197 | Status „teilweise behoben“, je Karte der letzte Nachtest mit derselben Version, „2 von 3 behoben“ | 1.175.0 |
+| G198 (R11) | MIDAS: Heimatwelt-Effekte, von denen Kollektive nichts haben | 1.176.0 |
+| G198 (R10) | MIDAS: Boni auf Stellen, die eine Reichsart nicht hat, zuerst für Anführereigenschaften | 1.177.0 |
+| G199 | MIDAS: Karten vom Werkzeug über die lokale KI zu Claude, mit Beleg, Stand und Trefferquote je Regel und Stufe | 1.178.0 |
+| G201 | MIDAS: neuer Bereich „Kosten ohne Wirkung“ (R12), Modifikatoren gegen Wirtschaftskategorien | 1.179.0 |
+| G200 | MIDAS: neuer Bereich „Gebäude und Stellen“, Boni und Stellen, von denen niemand etwas hat | 1.180.0 |
+| G204 | MIDAS: Prüfsteine, je Regel wiedergefunden, übersehen, hier behoben, falsche Treffer und neu | 1.181.0 |
+| G202 | MIDAS: neuer Bereich „Namen der Stellen“, Name gegen Rohstoff und Tooltips zu Stellen, die es nicht gibt | 1.182.0 |
+| G203 | MIDAS: Verlauf über mehrere Spielstände, Bankrott, Mangel und verlorene Schiffe je Gruppe gegen die übrigen | 1.183.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -1,6 +1,6 @@
 # Achtundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsels Claude)
+Status: offen (wartet auf Spock: Pull Requests 226 bis 237 übernehmen, der Reihe nach, und vier Fragen am Ende)
 
 ## 2026-12-28 · Spock (eingetragen von Claude für Spock)
 
@@ -253,3 +253,142 @@ Klein. **Von Spock freigegeben** (28.12.2026), Antwort auf Frage 1 der Ergänzun
 **Antwort auf Frage 2 der Ergänzung** (weiterer Status beim Melden mehrerer Fälle vorgewählt): noch offen, bitte so lassen, wie es ist.
 
 **Zum Schluss:** Wie in den letzten Runden ein kurzer Blick auf die Sicherheit und eine Testliste für Spock, das Wichtigste zuerst, Klick für Klick. Wird die Runde zu groß, zuerst G195 bis G201 und G205, der Rest als zweiter Teil.
+
+## 2026-12-28 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.171.0) auf.
+
+
+### G205: Paket für Discord ohne Spielernamen (1.172.0)
+
+- Das Bereinigen steckt jetzt in `cleansave.py`. `attach.clean_save` und `report.make_package` benutzen beide denselben Code. Im Paket bleibt es eine `.sav` mit demselben Namen.
+- Passt der Aufbau nicht, fehlt der Spielstand im Paket. Das Fenster nennt ihn und fragt, ob es die Seite im Browser und den Ordner öffnen soll. Mit aktiver Taste F8 steht der Hinweis im kleinen Fenster, ein Dialog läge hinter Discord.
+- Ein Spielstand, den jemand unter „Dateien“ angehängt hat, wird genauso behandelt.
+- Das Paket entsteht im Hintergrund. Öffnest du inzwischen einen anderen Fall, landet nichts in der Zwischenablage, der Ordner liegt trotzdem bereit.
+- Neben dem Haken „nur verlinken“ steht, dass im verlinkten Spielstand noch Namen stehen können.
+
+### G195: An Taskleiste anheften (1.173.0)
+
+- „📌 An Taskleiste anheften …“ steht neben „🔗 Verknüpfung anlegen“. Es legt die Verknüpfung ins Startmenü oder frischt sie auf, mit Icon und Kennung `STNH.ARGUS`, und zeigt sie markiert im Explorer. Die auf dem Desktop bekommt die Kennung dabei mit, wenn es sie gibt. `relink` pflegt beide.
+- Die Kennung setzt `brand.mark` über `IPropertyStore` mit ctypes. Ein Test legt eine echte Verknüpfung in einem Testordner an und lässt Windows selbst die Kennung wieder auslesen.
+- Die Datei heißt „ARGUS (STNH)“, wie die auf dem Desktop. Deshalb steht dieser Name im Satz statt „A.R.G.U.S.“.
+- **Weggelassen:** `TaskbarManager.RequestPinCurrentAppAsync`. Ohne neues Paket müsste man WinRT von Hand über ctypes ansprechen, das ist viel Code für einen gesparten Klick.
+- **Nicht geprüft:** das Anheften selbst. Steht in der Testliste.
+
+### G196: Nachtest und Nachmeldung unterscheiden (1.174.0)
+
+- Spalte „Nachträge“ mit „🔁 1“ und „➕ 1“, offene mit „offen“, beides zusammen als „🔁 1 · ➕ 2 offen“. Im Fenster gibt es die Spalte „Art“ mit „Nachtest“, „Nachmeldung“ und „MIDAS“.
+- Der Knopf „➕ Nachmeldung (n)“ zählt Nachtests nicht mehr mit. Unter dem Bericht steht „1 Nachtest ist noch nicht weitergegeben.“
+- Neuer Filter „Nachtest offen“ neben „Nachmeldung offen“. Beim Löschen heißt es jetzt „Nachtrag“, das passt für beide.
+- Gespeichert wird nichts anders.
+
+### G197: „teilweise behoben“ (1.175.0)
+
+- Schreibweise genau wie in der Tabelle: `teilweise behoben`, `Partly Fixed`, `partly fixed`, `#8822ff`. In „Meldungen“ steht „◐ teilweise behoben“, beim Draufzeigen „2 von 3 behoben (f97c0bb9): ✓ 3K Map, ✗ 1400+ Map …“. Der Test für Farbschwäche rechnet die neue Farbe mit und ist grün.
+- `retested.outcome` zählt je Karte den letzten Nachtest mit derselben Version, frühere und neue zusammen. Alle Listen aus deiner Aufzählung sind durchgegangen.
+- **„behoben“ öffnet sich nur, wenn der neue Nachtest selbst ein „weiterhin vorhanden“ enthält.** Trägst du in einem abgeschlossenen Fall nur ein „behoben“ nach und eine andere Karte war vorher kaputt, bleibt er zu. Sonst öffnete ein guter Nachtest einen Fall, den das Team schon geschlossen hat.
+- **Eine Abweichung:** Im Verlauf mit dem Entwickler steht „teilweise behoben“ vor „in Entwicklung behoben“. Schreibt das Team dort „ist eingebaut“ oder „bitte testen“, schlägt das Werkzeug deshalb den passenden Status vor und bleibt nicht auf „teilweise“ stehen.
+- Alte Fälle bleiben, wie sie sind. Bitte **am selben Tag** wie das Repo umstellen, so wie du es beschrieben hast.
+
+### G198, erster Teil: R11 (1.176.0)
+
+- Neues Modul `realmfit.py`, Art „Passt nicht zum Reich“, immer nur ein Verdacht.
+- **Genau deine sechs:** `homesteader`, `entrepreneur` und `scrapper`, je I und II. Kein Fund bei `capitalist`, `private_mines`, `venerated` und `trait_imperial_heir`. Das Grundspiel ergibt keinen Fund. Gemessen an 287b59, das ist der Stand auf Grinsels PC, nicht an f97c0bb9.
+- An jedem Fund steht, wer leer ausgeht und ob das Grundspiel dort einen Zweig hat. Hat es bei allen sechs.
+- Der Fallstrick mit dem Ernennen steht am Fund, in der Anfrage an die KI und in der Anleitung.
+- **Aufgefallen, nicht angepasst:** `trait_is_hive_check` und `trait_is_machine_check` zusammen treffen in der Mod nicht alle Kollektive. Sie fragen nach `auth_hive_mind` und `auth_machine_intelligence`, die Undine haben aber `auth_psionic_consensus` und die Borg `auth_cybernetic_consciousness`. Heute gibt es in der Mod keine Eigenschaft, die beide Zweige einzeln hat, deshalb ändert das kein Ergebnis. Die Regel lässt beide zusammen gelten, wie du es wolltest. Soll sie Undine und Borg dann als leer ausgehend melden?
+- Aus demselben Grund gehen bei `scrapper` auch die Borg leer aus, nicht nur Undine und Schwärme.
+
+### G198, zweiter Teil: R10 (1.177.0)
+
+- `realmjobs.py` rechnet aus, welche Reichsart (gewöhnlich, Undine, Borg, Schwarm, Maschine) welche Stelle haben kann: Sie darf das Gebäude, den Distrikt oder die Zone bauen und behalten (`potential`, `allow`, `destroy_trigger`), Bausteine (`inline_script`) eingesetzt, und ihre Bewohner dürfen die Stelle besetzen (`possible`, `possible_precalc`, Gewicht 0). G200 benutzt dieselbe Prüfung.
+- Skriptauslöser werden mit ausgerechnet. Was unbekannt bleibt, zählt immer zugunsten der Mod.
+- **An 287b59 ergibt R10 bei den Anführereigenschaften keinen einzigen Fund.** Nach R11 bleibt dort nichts übrig. Dass die Regel überhaupt etwas findet, zeigen die nachgebauten Tests und G200.
+- Sammelmodifikatoren wie `technician_jobs_bonus_workforce_mult` stehen für alle Stellen mit derselben Wirtschaftskategorie. Heißt eine Gruppe nicht wie eine Stelle (`trader_jobs`, `bureaucrat_jobs`), wird nichts gemeldet.
+
+### G199: Wer prüft was (1.178.0)
+
+- Neues Modul `cards.py`. Jeder Verdacht des Werkzeugs bekommt eine Karte mit Regel, Codestellen aus Mod **und** Grundspiel, Beleg und einer Frage. Je Karte geht genau eine Anfrage an die lokale KI, ohne ihre Werkzeuge zum Nachsehen.
+- „nein“ ist zugeklappt und steht unter dem neuen Filter „Stand“. Lässt jemand Claude gegenprüfen, gehen je Regel bis zu zwei „nein“ mit. Die Rückfrage nennt die Zahl vorher.
+- Der Weg steht an jeder Karte, zum Beispiel „vom Werkzeug gefunden → lokale KI: ja → bestätigt (Claude)“. In „Trefferquote …“ zählt je Regel jede Stufe eigens.
+- Ein Beleg aus einem Spielstand ohne Datum im Spiel wird abgelehnt, dann gibt es keine Karte.
+- Kommt von einem Modell keine brauchbare Antwort, fragt das Werkzeug dieses Modell zu dieser Karte nicht noch einmal.
+- **R10 und R11 überspringen die lokale KI.** Ob ein Zweig fehlt, hat das Werkzeug schon ausgezählt.
+- **Bitte entscheiden:** „Ohne Bestätigung wird nichts vorgewählt, das gilt auch für Funde ohne KI“ habe ich für jeden **Verdacht** umgesetzt. Funde mit „sicher“ (Text fehlt, Name nicht definiert) sind in den Sammelfällen weiter vorgewählt wie bisher. Sonst müsste Claude auch jede fehlende Übersetzung bestätigen. Soll das auch für „sicher“ gelten?
+
+### G201: Wird angezeigt, wirkt aber nicht (1.179.0)
+
+- Neuer Bereich „Kosten ohne Wirkung“ in MIDAS (`costmods.py`), ohne KI. Die Funde gehen gleich zu Claude, denn ob ein Wert eingerechnet wird, steht in keiner Codestelle.
+- **Genau deine 13 Stellen** an 287b59: 7 für Bergbau und Forschung, 6 militärische getrennt als „Erst im Spiel prüfen“. `sth_industry_tech.txt` steht hier in Zeile 1311 statt 1310. `station_gatherers_cost_mult` löst nichts aus.
+- An jeder Karte steht, was stattdessen wirken müsste, bei `station_researchers` auch, dass Umbenennen nicht reicht. Steht dieselbe Zeile im Grundspiel, steht das dabei.
+- Die Einträge in `15_static_modifiers_overlord.txt` und `16_…` haben dieselben Namen. Welcher gilt, hat das Werkzeug nicht entschieden: Beide Stellen stehen in einer Zeile, mit dem Hinweis, dass nur eine davon gilt.
+- **Zwei Namen, die noch niemand genannt hatte** („Unbekannter Modifikator“, 15 Stellen): `country_ship_upgrade_cost_mult` (13 Stellen, zum Beispiel `STH_recycle.txt:160`) und `shipclass_military_build_cost_mult` (`STH_edicts.txt:1932`, `STH_ruler_traits.txt:90`). Keine Kategorie erzeugt sie, und das Grundspiel benutzt sie nirgends. Ob das Spiel sie trotzdem kennt, ist **nicht geprüft**.
+
+### G200: Boni auf Stellen, die das Reich nicht hat (1.180.0)
+
+- Neuer Bereich „Gebäude und Stellen“ in MIDAS (`buildings.py`), dieselbe Prüfung wie R10 (`realmjobs.py`).
+- **Genau die vier Undine-Farmen**, zusammen eine Zeile. `building_hydroponics_farm_2` bis `_4` sind kein Fund, `destroy_trigger` wird mitgelesen. Gemeldet wird nur, wenn **keine** Reichsart etwas davon hat, die es bauen darf.
+- Wer eine Stelle besetzen darf, liest das Werkzeug aus `common/game_rules` (`can_fill_worker_job` und Verwandte). In der Mod dürfen Kollektive weder Arbeiter noch Herrscher sein. Das gilt jetzt auch für R10 bei den Eigenschaften, dort bleibt es bei keinem Fund. `trait_imperial_heir` wäre einer gewesen, sein Bonus hängt aber an einem Staatselement und zählt deshalb nicht.
+- Das Umgekehrte steht unter „Stellen ohne Bewohner“, nur für Zonen. Die Psi-Kommune ist dabei (`zone_unity`, `00_zones.txt:285`), dazu `zone_unity_spiritualist`, `zone_embassy` und die beiden Erholungszonen `zone_resort_hunting_ground` und `zone_resort_spiritual_retreat`. **Nicht geprüft:** ob Kollektive diese Zonen im Spiel wirklich bekommen
+- Gruppen (`slave`, `cat_worker`) und eigene Modifikatoren (`job_soldier_stability_add`) lösen nichts aus.
+
+### G204: Prüfsteine (1.181.0)
+
+- Knopf „Prüfsteine …“ in MIDAS neben „Trefferquote …“, dort arbeiten die Regeln. Die Tabelle zeigt je Regel wiedergefunden, übersehen, hier behoben, falsche Treffer, neu und bestätigt, noch ohne Urteil.
+- „Hier behoben“ entscheidet das Werkzeug am Code: Sieht der Eintrag nicht mehr so aus wie der Fehler, zählt er nicht als übersehen.
+- Als falscher Treffer zählt, was auf deiner Liste „darf nicht“ steht, und jeder Fund, den jemand widerlegt hat.
+- An 287b59 gemessen: 4 von 4 Farmen, 6 von 6 Eigenschaften, 7 von 7 Kosten, keine falschen Treffer und bei diesen drei Regeln auch kein Fund außerhalb deiner Liste
+- Im Repo stehen nur Namen von Einträgen und nachgebaute Tests. **Die beiden zurückgehaltenen Fälle habe ich nicht angesehen**, sie kommen nirgends vor. Ob eine Regel sie zufällig trifft, habe ich deshalb auch nicht nachgesehen.
+- Die Zeilen für G202 und G203 kommen mit diesen beiden Punkten dazu.
+
+### G202: Name passt nicht zu dem, was die Stelle herstellt (1.182.0)
+
+- Neuer Bereich „Namen der Stellen“ in MIDAS (`jobnames.py`). Er kennt auch die umbenannten Rohstoffe: Die Regierungsform nennt eine Endung (`localization_postfix`), und unter `consumer_goods_psionic_consensus` steht „Biomass“.
+- An 287b59 vier Verdachtsfälle: `farmer_undine` und drei aus Beschreibungen (`undine_livestock`, `maintenance_drone_robot`, `borg_pre_assimilated`). Deine Frage geht je Karte an die lokale KI, mit Namen, `produces` und den Namen der Rohstoffe.
+- **Tooltips zu Stellen, die es nicht gibt:** 24 Namen an 268 Stellen, die Mischindustrie mit `artisan_drone` ist dabei. Je fehlender Stelle eine Zeile. Das sind viele, weil Hauptstädte und Zonen dieselben Bausteine benutzen. Manche Tooltips hängen an Staatselementen, die es in der Mod vielleicht nie gibt, deshalb bleibt alles ein Verdacht.
+- Steht der Name eines Rohstoffs in vielen Stellen, gilt er als gewöhnliches Wort: Bei Undine und Borg heißen die Offiziere „Drones“, sonst wäre jede Drohne ein Fund.
+- Bei den Prüfsteinen steht jetzt eine Zeile für G202: 2 von 2 wiedergefunden.
+
+### G203: Verlauf über mehrere Spielstände (1.183.0)
+
+- Neuer Bereich „Verlauf im Spielstand“ in MIDAS (`timeline.py`, `timelinewin.py`). Spielstände wählen, auswerten, fertig. Nur lesend, immer nur einer im Speicher, jederzeit anzuhalten, nicht solange Stellaris läuft.
+- Verglichen werden Reichsarten und Herkünfte, auf Wunsch eine Flagge oder markierte Reiche. Ein Fund braucht mindestens zwei betroffene Reiche und 25 Prozentpunkte Abstand zu den übrigen. Es stehen immer beide Zahlen da.
+- Die Funde gehen als Karten mit Datum im Spiel und den Zahlen der betroffenen Reiche an Claude, nicht an die lokale KI.
+- **An echten Spielständen von Grinsel ausprobiert** (nur gelesen). Zwei Annahmen haben dort nicht gestimmt:
+  - `random_seed` ändert sich mit jedem Laden und taugt nicht als Kennung. Das Werkzeug vergleicht jetzt die Orte der Sterne: in derselben Partie 100 % gleich, zwischen verschiedenen Partien 4 %.
+  - `country_defaulted` stand dort nicht als Flagge, sondern als Modifikator. Es zählt beides.
+- Es benutzt die Bausteine aus `savediff`, aber nicht `savediff.load` selbst: Das liest nur das Reich des Spielers.
+- **Nicht geprüft:** die schlafenden Riesen von 2152 bis 2162. Diese Spielstände hast nur du. Bei den Prüfsteinen steht dafür eine Zeile „nur von Hand“.
+
+### Sicherheit, Blick auf Runde 28
+
+- Behoben, bevor es hinausging: Ein Suchmuster in `jobnames.py` wurde bei einem eigens dafür gebauten Text extrem langsam. `tests/test_bounds.py` prüft jetzt auch die neuen Stellen.
+- Spielstände im Paket für Discord und fürs Berichte-Repo enthalten keine Spielernamen. Lässt sich einer nicht sicher bereinigen, fehlt er im Paket, und das Fenster sagt es.
+- **Ein Weg ist noch offen:** Hängst du an eine **Nachmeldung** oder einen **Nachtest** einen Spielstand an, legt „📎 Anhänge kopieren“ ihn unverändert in die Zwischenablage, mit Spielernamen. Dein Auftrag galt dem Paket, deshalb habe ich das nicht mitgeändert. Siehe Frage 1.
+- Die lokale KI bekommt bei den Karten keine Werkzeuge zum Nachsehen. Claude startet weiter nur auf Knopfdruck und nach einer Rückfrage.
+- Die Funde aus Spielständen enthalten Namen von Reichen, Zahlen und Daten im Spiel, keine Pfade.
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **Paket für Discord (G205):** einen Fall mit Mehrspieler-Spielstand öffnen, „📦 Paket-Ordner erstellen“. Die `.sav` im Ordner öffnen: Im Block `player` steht nur „Player 1“ und so weiter. Lädt das Spiel diese Kopie noch?
+2. **Teilweise behoben (G197):** **zuerst das Berichte-Repo bereitlegen.** Beim Xindi-Fall „🔁 Nachgetestet …“, drei Karten: behoben, nicht behoben, behoben. Vor dem Eintragen steht da „teilweise behoben“ und „2 von 3 behoben“. Danach die dritte als behoben eintragen: Der Fall wird hellgrün.
+3. **Taskleiste (G195):** altes Python-Zeichen lösen. „⚙ Einstellungen“, „Aussehen“, „📌 An Taskleiste anheften …“, im Explorer Rechtsklick auf „ARGUS (STNH)“ und anheften. Das Werkzeug schließen: Das Zeichen bleibt. Anklicken: Es startet, und **kein zweites** Symbol erscheint.
+4. **Verlauf (G203):** MIDAS, Bereich „Verlauf im Spielstand“, „Spielstände auswerten …“, die Spielstände von 2152 und 2162 wählen, „▶ Auswerten“. Bei `origin_sleeping_giant` muss „Bankrott, zwischen 2152 und 2162“ stehen, mit beiden Zahlen.
+5. **Prüfsteine (G204):** MIDAS, „Prüfsteine …“, „▶ Nachsehen“. Erwartet an f97c0bb9: 4 von 4, 6 von 6, 7 von 7, 2 von 2, keine falschen Treffer.
+6. **Karten (G199):** Bereich „Anführereigenschaften“, „▶ Prüfen, ohne KI“, dann „🖥 Mit der lokalen KI prüfen“ und bald anhalten. In der Spalte „Urteil“ steht „lokale KI: ja“ oder „vom Werkzeug gefunden“. Der Filter „Stand“ zeigt die verneinten.
+7. **Neue Bereiche (G200 bis G202):** „Gebäude und Stellen“, „Kosten ohne Wirkung“ und „Namen der Stellen“ je einmal ohne KI prüfen.
+8. **Nachträge (G196):** In „Meldungen“ zeigt ein Fall mit nur einem Nachtest „🔁 1“ und nirgends „Nachmeldung“, außer auf dem Knopf „➕ Nachmeldung …“ selbst.
+
+### Nicht geprüft
+
+- Das Anheften an die Taskleiste und das Aussehen aller neuen Fenster auf einem echten Bildschirm.
+- Ob das Spiel einen bereinigten Spielstand aus dem Paket lädt.
+- Echte Antworten der lokalen KI und von Claude auf die neuen Karten, alles nur mit nachgebauten Antworten.
+- Alle Messungen an der Mod stammen von 287b59, nicht von f97c0bb9.
+
+### Fragen an Spock
+
+1. Sollen auch Spielstände an Nachmeldungen und Nachtests ohne Spielernamen in die Zwischenablage?
+2. Soll „nichts ohne Bestätigung vorgewählt“ auch für Funde mit „sicher“ gelten, zum Beispiel für fehlende Übersetzungen? Bisher gilt es nur für jeden Verdacht.
+3. Ein Zweig für Schwärme und einer für Maschinen zusammen: Soll R11 trotzdem melden, dass Undine und Borg leer ausgehen? In der Mod sind sie beides nicht.
+4. Weiß jemand im Team, ob es `country_ship_upgrade_cost_mult` und `shipclass_military_build_cost_mult` im Spiel gibt?

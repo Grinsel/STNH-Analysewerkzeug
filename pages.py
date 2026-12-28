@@ -18,6 +18,7 @@ import casefiles
 import casereport
 import cases as cs
 import chain
+import cleansave
 import devtalk
 import digest
 import editors
@@ -193,6 +194,7 @@ class ReportPage(stepkeys.StepKeys):
         tip(ttk.Button(b, text="✕", width=3, command=lambda: self._remove(self.lst_shots, self.shots)), "Markierte Bilder entfernen").pack(side="left")
         self._att_row, self.var_upload = att, tk.BooleanVar(value=False)
         self.chk_upload = ttk.Checkbutton(left, variable=self.var_upload, command=self._link_saves)      # nur zu sehen, wenn es etwas zu verweisen gibt
+        self.lbl_upload = app._wrapped(ttk.Label(left, style="Muted.TLabel", text="Im verlinkten Spielstand können noch Spielernamen stehen. Dort kann das Werkzeug sie nicht herausnehmen."))
         lg = ttk.Frame(left)
         lg.pack(fill="x", pady=(4, 0))
         self.var_log = tk.BooleanVar(value=True)
@@ -288,7 +290,7 @@ class ReportPage(stepkeys.StepKeys):
         right.bind("<Configure>", lambda e: self._flow_parts(e.width - 8), add="+")
         st = ttk.Frame(right)
         st.pack(fill="x", pady=(0, 4))
-        self._step = 0
+        self._step, self._packing = 0, False
         self.btn_step = ttk.Button(st, text="", style="Accent.TButton", command=self.next_step)
         self.btn_step.pack(side="left", fill="x", expand=True)
         ttk.Button(st, text="↺ von vorn", command=self.reset_steps).pack(side="left", padx=4)
@@ -668,12 +670,17 @@ class ReportPage(stepkeys.StepKeys):
     def _show_uploads(self):
         if not self.known_saves and not self.save_links:
             self.chk_upload.pack_forget()
+            self.lbl_upload.pack_forget()
             return
         titles = list(dict.fromkeys(c.title[:50] for c, _ in self.known_saves.values()))
         self.chk_upload.configure(text=f"Nicht hochladen, nur verlinken: Derselbe Spielstand hängt schon an „{titles[0]}“" if titles else
                                   "Nicht hochladen, nur verlinken: Derselbe Spielstand hängt schon an einem Beitrag")
         self.var_upload.set(bool(self.save_links))
         self.chk_upload.pack(fill="x", pady=(2, 0), after=self._att_row)
+        if self.save_links:
+            self.lbl_upload.pack(fill="x", padx=(24, 0), after=self.chk_upload)
+        else:
+            self.lbl_upload.pack_forget()
 
     def _link_saves(self):
         self.save_links = ({p: link for p, (_, link) in self.known_saves.items()} or self.save_links) if self.var_upload.get() else {}
@@ -1197,10 +1204,11 @@ class ReportPage(stepkeys.StepKeys):
         app, on = self.app, self.app.reported
         if on != bool(self.row_after.winfo_manager()):
             self.row_after.pack(fill="x", pady=(4, 0), after=self._row_fresh) if on else self.row_after.pack_forget()
-        text, still = tr(followup.button(len(app._adds))), followup.waiting(app._adds, self._saved_link)
+        n = followup.count(app._adds, self._saved_link)
+        text = tr(followup.button(n["adds"]))
         if self.btn_add.cget("text") != text:
             self.btn_add.configure(text=text)
-        said = tr("" if not still else "1 Nachmeldung ist noch nicht hinausgegangen." if still == 1 else f"{still} Nachmeldungen sind noch nicht hinausgegangen.")
+        said = followup.unsent(n)
         if self.lbl_add.cget("text") != said:
             self.lbl_add.configure(text=said)
 
@@ -1309,6 +1317,9 @@ class ReportPage(stepkeys.StepKeys):
 
     def _write_step_label(self):
         steps, wait = self._steps(), self._wait
+        if self._packing:
+            self.btn_step.configure(text="⏳ Stelle die Anhänge zusammen …", state="disabled")
+            return
         if self._step >= len(steps):
             self.btn_step.configure(text=f"✓ Alles kopiert – Tags anklicken: {tags.with_open(self.chosen_tags())}. Dann unten den Link eintragen", state="normal")
             return
@@ -1325,7 +1336,7 @@ class ReportPage(stepkeys.StepKeys):
     def next_step(self):
         if not self.app.may_send():
             return
-        if self._wait:                                   # per Taste erreichbar, auch wenn der Knopf gesperrt ist
+        if self._wait or self._packing:                  # per Taste erreichbar, auch wenn der Knopf gesperrt ist
             return
         steps = self._steps()
         if self._step >= len(steps):
@@ -1336,12 +1347,21 @@ class ReportPage(stepkeys.StepKeys):
         label, what = steps[self._step]
         self._note = ""
         if callable(what):
-            if not what():
-                self._show_bubble("", label)
-                return
-        else:
-            self.app.copy_str(what)
-            self.app.var_info.set(f"Kopiert: {label} – jetzt in Discord einfügen (Strg + V).")
+            at = self._step
+
+            def after(ok: bool):
+                if ok and self._step == at:              # inzwischen „von vorn“: dabei bleibt es
+                    self._advance(label)
+                else:
+                    self._show_bubble("", label)
+            what(after)
+            return
+        self.app.copy_str(what)
+        self.app.var_info.set(f"Kopiert: {label} – jetzt in Discord einfügen (Strg + V).")
+        self._advance(label)
+
+    def _advance(self, label: str):
+        steps = self._steps()
         self._step += 1
         # Ab der zweiten Nachricht gilt die Sperre (Slowmode) des Forums
         nxt = steps[self._step][0] if self._step < len(steps) else ""
@@ -1376,12 +1396,11 @@ class ReportPage(stepkeys.StepKeys):
                 self.app.after(1000, lambda: tick(left - 1))
             tick(wait)
 
-    def copy_attachments(self) -> bool:
-        """Paket erstellen und alle Dateien daraus in die Zwischenablage legen."""
-        made = self._make_package()
-        if not made:
-            return False
-        folder, r, big = made
+    def copy_attachments(self, then=lambda ok: None):
+        """Paket erstellen und alle Dateien daraus in die Zwischenablage legen. then(hat es geklappt?) kommt danach."""
+        self._make_package(lambda made: then(bool(made) and self._copy_files(*made)))
+
+    def _copy_files(self, folder: Path, r: rp.Report, big: list[str]) -> bool:
         files = rp.attachments(folder)
         if not files:
             self.app.var_info.set("Keine Anhänge in diesem Bericht – weiter mit dem nächsten Schritt.")
@@ -1408,31 +1427,71 @@ class ReportPage(stepkeys.StepKeys):
         return (f"Hinweis: {', '.join(big)} ist größer als {limit:g} MB (Grenze in einstellungen.json: "
                 "discord_upload_mb) – Discord könnte das ablehnen.")
 
-    def _make_package(self) -> tuple[Path, rp.Report, list[str]] | None:
-        """(Ordner, Bericht, zu große Dateien) – None, wenn der Titel fehlt oder der Fund unbestätigt ist."""
-        if not self.app.may_send():
-            return None
+    def _make_package(self, then=lambda made: None):
+        """then((Ordner, Bericht, zu große Dateien)). then(None), wenn der Titel fehlt, der Fund unbestätigt ist oder etwas schiefging.
+        Läuft im Hintergrund: Spielstände sind groß, und ihre Kopien enthalten keine Spielernamen."""
+        app = self.app
+        if self._packing:
+            return
+        if not app.may_send():
+            then(None)
+            return
         r = self.build()
         if not r.title.strip():
             self._tell("Bugreport", "Bitte zuerst einen Titel eingeben.")
-            return None
-        self.app.save_cfg()
-        self.app.save_case()
-        folder = rp.make_package(r, self.app.app_dir / "bugreports", cs.clean_file)
+            then(None)
+            return
+        app.save_cfg()
+        app.save_case()
+        case, limit = app.case_id(create=False), float(app.cfg.get("discord_upload_mb", 50))
+        self._packing = True
+        self._update_step_label()
+        app.var_info.set("Stelle das Paket zusammen und nehme Spielernamen heraus …")
+
+        def work():
+            left: list[Path] = []
+            try:
+                folder = rp.make_package(r, app.app_dir / "bugreports", cs.clean_file, left)
+                big = [p.name for p in rp.attachments(folder) if p.stat().st_size > limit * 1_048_576]
+                got, why = (folder, cs.still_named(folder), big), ""
+            except OSError as exc:
+                got, why = None, str(exc)
+            app.q.put(("callback", lambda: self._packed(case, r, got, left, why, then)))
+        threading.Thread(target=work, daemon=True).start()
+
+    def _packed(self, case: str, r: rp.Report, got: tuple | None, left: list[Path], why: str, then):
+        self._packing = False
+        self._update_step_label()
+        if got is None:
+            self._tell("Bugreport", f"Das ging nicht: {why}")
+            then(None)
+            return
+        folder, named, big = got
+        self.app.var_info.set(f"Bugreport-Paket: {folder}")
+        if self.app.case_id(create=False) != case:       # inzwischen ist ein anderer Fall offen: nichts kopieren, der Ordner liegt bereit
+            return
         self.app.jlog("Bugreport-Paket erstellt", meta={"Ordner": str(folder), "Nachrichten": len(r.parts())},
                       files={"forum_titel.txt": r.full_title(),
                              "forum_beitrag.md": ("\n\n----- nächste Nachricht -----\n\n").join(r.parts())})
-        limit = float(self.app.cfg.get("discord_upload_mb", 50))
-        self.app.var_info.set(f"Bugreport-Paket: {folder}")
-        if named := cs.still_named(folder):
+        if left:
+            self._not_clean(left)
+        if named:
             self._tell("Bugreport", f"Bitte vor dem Senden prüfen: Dein Benutzername steht noch in {', '.join(named)}.\n\nEs kann auch ein gewöhnliches Wort sein. Das Werkzeug ändert diese Dateien nicht.")
-        return folder, r, [p.name for p in rp.attachments(folder) if p.stat().st_size > limit * 1_048_576]
+        then((folder, r, big))
+
+    def _not_clean(self, left: list[Path]):
+        """Diese Spielstände sind nicht im Paket. Mit aktiver Taste nur ein Hinweis, sonst mit dem Weg zur Seite."""
+        text = f"Nicht im Paket: {', '.join(p.name for p in left)}. Das Werkzeug konnte die Spielernamen nicht sicher herausnehmen."
+        if self.var_hotkey.get():
+            self._tell("Bugreport", text)
+        elif messagebox.askyesno("Bugreport", followup.join(text, "Eine Seite im Browser kann es versuchen, die Datei bleibt dabei auf deinem PC. Danach hängst du sie selbst an. Seite und Ordner jetzt öffnen?")):
+            webbrowser.open(cleansave.PAGE)
+            self._open(left[0].parent)
 
     def package(self):
-        made = self._make_package()
-        if not made:
-            return
-        folder, r, big = made
+        self._make_package(lambda made: made and self._show_package(*made))
+
+    def _show_package(self, folder: Path, r: rp.Report, big: list[str]):
         msg = f"Paket erstellt:\n{folder}"
         if big:
             msg += "\n\n" + self._big_note(big)

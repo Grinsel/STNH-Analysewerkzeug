@@ -4,7 +4,7 @@ Bereich „Anführereigenschaften“ der Großprüfung (sweep.py): auflisten, oh
   collect   alle Eigenschaften für Anführer aus common/traits der Mod, höhere Stufen bei ihrer ersten
   sure      was sich ohne KI sicher sagen lässt: Texte, Wirkung, Grundgewicht
   tell      eine Eigenschaft als Text für die KI, more dazu: wo Events und Skriptwerte sie abfragen
-Was beim Stufenaufstieg zu wählen ist, prüft levelup.py. Wer eine Eigenschaft bekommt und ob er sie haben darf, prüft classfit.py.
+Was beim Stufenaufstieg zu wählen ist, prüft levelup.py. Wer eine Eigenschaft bekommt und ob er sie haben darf, prüft classfit.py. Ob jede Reichsart etwas davon hat, prüft realmfit.py.
 
 Höhere Stufen ohne eigenen Text sind kein Fehler: Das Spiel nimmt dort den Text der ersten Stufe.
 """
@@ -16,6 +16,8 @@ from pathlib import Path
 
 import classfit
 import levelup
+import realmfit
+import realmjobs
 import sweepbase
 from sweepbase import acting, MAYBE, NUMBER, TEXT, Finding, Item, check_text, parse, said, short, values, variables
 
@@ -23,7 +25,7 @@ NAME, ENGLISH = "Anführereigenschaften", "Leader trait"
 FOLDER = "common/traits/"
 CLASSES = {"commander": "Kommandant", "official": "Beamter", "scientist": "Forscher", "legend": "legendär"}
 WIRKUNG, GEWICHT, DOPPELT, ERSETZT = "Keine Wirkung", "Grundgewicht", "Doppelter Wert", "Falsche Vorstufe"
-KINDS = (TEXT, WIRKUNG, GEWICHT, DOPPELT, ERSETZT, classfit.KLASSE, classfit.FEHLT, levelup.AUFSTIEG)
+KINDS = (TEXT, WIRKUNG, GEWICHT, DOPPELT, ERSETZT, classfit.KLASSE, classfit.FEHLT, levelup.AUFSTIEG, realmfit.REICH)
 FAR = 3.0                                        # so viel mehr oder weniger als im Grundspiel gilt als starke Abweichung
 # Blöcke und Angaben, die im Spiel etwas bewirken. Wer nichts davon hat, zeigt höchstens Text an
 EFFECTS = re.compile(r"modifier$|^on_gained_effect$|^(?:immortal_leaders|ftl_inhibitor|can_retreat|assembly_score|fleet_specialization_tag)$")
@@ -89,6 +91,7 @@ class World(sweepbase.World):
     every: dict[str, Trait] = field(default_factory=dict)    # auch die, die nur im Grundspiel stehen
     known: set[str] = field(default_factory=set)             # alle definierten Eigenschaften, auch von Spezies
     later: list = field(default_factory=list)                # classfit.later: add_trait, wo die Klasse schon feststeht
+    jobs: realmjobs.Jobs | None = None                       # welche Reichsart welche Stelle hat
     copied: set[str] = field(default_factory=set)            # Dateien, die es unter demselben Namen auch im Grundspiel gibt
     acted: dict[str, list[tuple[str, int]]] = field(default_factory=dict)      # Eigenschaft -> Stellen in Events, Skripteffekten und Skriptwerten, die etwas von ihr abhängig machen
 
@@ -122,6 +125,7 @@ def build(ix, index, game_root: Path) -> World:
                     w.acted.setdefault(key, []).append((rel, no))
     w.given, w.every, w.known = classfit.given(mod), collect(ix.lines), classfit.defined(ix.lines)
     w.later = classfit.later(mod)
+    w.jobs = realmjobs.Jobs(ix.lines)
     w.copied = classfit.copied({g.file for g in w.given}, game_root)
     gone = _off(w)
     w.items = {k: t for k, t in w.items.items() if k not in gone}
@@ -250,6 +254,7 @@ def sure(w: World) -> list[Finding]:
             out.append(Finding(GEWICHT, t.key, f"gewicht {said} {was_said} {n} {o}", f"Grundgewicht {n}, im Grundspiel {o}{named}", f"base weight is {n}, {o} in the base game" + (f" (`{said}` instead of `{was_said}`)" if named else "")))
     out += classfit.sure(w, w.every, w.given, w.known, w.copied)
     out += classfit.doubt(w, w.every, w.old, w.later)
+    out += realmfit.home(w, w.old) + realmfit.jobs(w, w.old)
     out += levelup.sure(w.traits, w.lines, lambda t: weight(t, w.vars)[1], w.old, w.vars, w.old_vars)
     return out
 
@@ -266,7 +271,7 @@ CHECKS = {
     "D": ("Hohe Stufe", "Nur bei Stufe 2 und höher: Ist die Stufe nicht besser als die davor?", "higher tier is not better"),
 }
 CONTEXT = """Es geht um Eigenschaften von Anführern. Klassen: Kommandant (commander: Flotten, Armeen, auch Planeten), Beamter (official: Planeten, Sektoren, Diplomatie), Forscher (scientist: Forschungsschiffe, Forschung, auch Planeten), legendär (legend).
-Wo eine Wirkung gilt: modifier und fleet_modifier = dort, wo der Anführer eingesetzt ist; planet_modifier = als Gouverneur; sector_modifier = im ganzen Sektor; councilor_modifier = im Rat, das geht mit jeder Klasse; self_modifier = beim Anführer selbst.
+Wo eine Wirkung gilt: modifier und fleet_modifier = dort, wo der Anführer eingesetzt ist; planet_modifier = als Gouverneur; sector_modifier = im ganzen Sektor; councilor_modifier = im Rat, das geht mit jeder Klasse; self_modifier = beim Anführer selbst; triggered_background_planet_modifier = auf seinem Heimatplaneten, sobald er im Reich ist, auch ohne Posten oder auf einem Schiff. Ein Vergleich vor und nach dem Ernennen beweist dort nichts.
 Werte mit _mult sind Anteile: 0.05 heißt +5 %. Bei Kosten, Unterhalt (upkeep) und Zeit ist ein negativer Wert gut.
 Steht unter dem Eintrag „Wirkt auch über ein Skript“, kommt ein Teil der Wirkung von dort: Dass sie im Eintrag selbst fehlt, ist dann kein Fehler.
 Normal und kein Fehler: Höhere Stufen haben andere Werte und eigene Tooltips. „-10 %“ im Text und -0.1 im Skript sind dasselbe. Der Text nennt nicht jede Wirkung. „friendly territory“ und „friendly systems“ meinen dasselbe. Was in [ ] steht, ersetzt das Spiel."""

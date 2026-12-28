@@ -1,5 +1,167 @@
 [
  {
+  "version": "1.183.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Neu in MIDAS: „Verlauf im Spielstand“ vergleicht mehrere Spielstände derselben Partie. Du siehst, wer bankrott geht, wem über Jahre etwas fehlt und wer viele Schiffe verliert, immer im Vergleich zu den übrigen Reichen. Nur lesend, ohne KI."
+  ],
+  "en": [
+   "New in MIDAS: “Save game timeline” compares several saves of the same game. You see who goes bankrupt, who is short of something for years and who loses many ships, always compared with the other empires. Read only, without AI."
+  ],
+  "fi": [
+   "Uutta MIDASissa: ”Tallennusten aikajana” vertaa useita saman pelin tallennuksia. Näet, kuka menee konkurssiin, keneltä puuttuu jotain vuosia ja kuka menettää paljon aluksia, aina muihin valtakuntiin verrattuna. Vain luku, ilman tekoälyä."
+  ]
+ },
+ {
+  "version": "1.182.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Neuer Bereich in MIDAS: „Namen der Stellen“ findet Stellen, deren Name einen anderen Rohstoff nennt, als sie herstellen, und Tooltips zu Stellen, die es nicht gibt."
+  ],
+  "en": [
+   "New area in MIDAS: “Names of jobs” finds jobs whose name mentions a different resource than they produce, and tooltips about jobs that do not exist."
+  ],
+  "fi": [
+   "Uusi alue MIDASissa: ”Työpaikkojen nimet” löytää työpaikat, joiden nimi mainitsee muun resurssin kuin ne tuottavat, sekä työkaluvihjeet työpaikoista, joita ei ole."
+  ]
+ },
+ {
+  "version": "1.181.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Neu in MIDAS: „Prüfsteine …“ zeigt je Regel, ob sie die bekannten Fehler wiederfindet, was sie übersieht und wo sie danebenliegt. Ohne KI."
+  ],
+  "en": [
+   "New in MIDAS: “Touchstones …” shows for each rule whether it finds the known bugs again, what it misses and where it is wrong. Without AI."
+  ],
+  "fi": [
+   "Uutta MIDASissa: ”Koetinkivet …” näyttää säännöittäin, löytääkö se tunnetut viat uudelleen, mitä siltä jää huomaamatta ja missä se erehtyy. Ilman tekoälyä."
+  ]
+ },
+ {
+  "version": "1.180.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Neuer Bereich in MIDAS: „Gebäude und Stellen“ findet Gebäude, Distrikte und Zonen mit einem Bonus auf Stellen, die ihre Reiche gar nicht haben, und Zonen mit Stellen, die niemand besetzen darf."
+  ],
+  "en": [
+   "New area in MIDAS: “Buildings and jobs” finds buildings, districts and zones with a bonus for jobs their empires do not have, and zones with jobs nobody can fill."
+  ],
+  "fi": [
+   "Uusi alue MIDASissa: ”Rakennukset ja työpaikat” löytää rakennukset, alueet ja vyöhykkeet, joiden bonus koskee valtakunnalta puuttuvia työpaikkoja, sekä vyöhykkeet, joiden työpaikkoja kukaan ei voi täyttää."
+  ]
+ },
+ {
+  "version": "1.179.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Neuer Bereich in MIDAS: „Kosten ohne Wirkung“ findet Modifikatoren für Kosten, Unterhalt und Ertrag, die im Tooltip stehen, aber vermutlich nichts tun."
+  ],
+  "en": [
+   "New area in MIDAS: “Costs without effect” finds modifiers for costs, upkeep and output that show in the tooltip but probably do nothing."
+  ],
+  "fi": [
+   "Uusi alue MIDASissa: ”Kustannukset ilman vaikutusta” löytää kustannusten, ylläpidon ja tuoton muuntajat, jotka näkyvät työkaluvihjeessä mutta eivät luultavasti tee mitään."
+  ]
+ },
+ {
+  "version": "1.178.0",
+  "datum": "28.12.2026",
+  "de": [
+   "MIDAS legt zu jedem eigenen Verdacht eine Karte mit den Codestellen aus Mod und Grundspiel an. Die lokale KI beantwortet dazu genau eine Frage: ja, nein oder unklar. Was sie verneint, ist zugeklappt.",
+   "In der Spalte „Urteil“ steht, wo die Karte gerade ist, und der neue Filter „Stand“ zeigt nur diese. Bestätigen kann einen Verdacht weiterhin nur Claude, ein Mensch oder ein Test im Spiel."
+  ],
+  "en": [
+   "For each of its own suspicions MIDAS makes a card with the places in the code of the mod and the base game. The local AI answers exactly one question about it: yes, no or unclear. What it denies is folded away.",
+   "The column “Verdict” says where a card currently is, and the new filter “State” shows only those. A suspicion can still only be confirmed by Claude, a person or a test in the game."
+  ],
+  "fi": [
+   "MIDAS tekee jokaisesta omasta epäilystään kortin, jossa on kohdat modin ja peruspelin koodista. Paikallinen tekoäly vastaa siihen täsmälleen yhteen kysymykseen: kyllä, ei tai epäselvä. Sen kieltämät piilotetaan.",
+   "Arviosarake kertoo, missä vaiheessa kortti on, ja uusi suodatin ”Tila” näyttää vain ne. Epäilyn voi edelleen vahvistaa vain Claude, ihminen tai testi pelissä."
+  ]
+ },
+ {
+  "version": "1.177.0",
+  "datum": "28.12.2026",
+  "de": [
+   "MIDAS weiß jetzt, welche Reichsart welche Stelle haben kann, und meldet Anführereigenschaften mit einem Bonus auf Stellen, die es dort nicht gibt. Immer nur als Verdacht."
+  ],
+  "en": [
+   "MIDAS now knows which kind of empire can have which job and reports leader traits with a bonus for jobs that do not exist there. Always only as a suspicion."
+  ],
+  "fi": [
+   "MIDAS tietää nyt, millä valtakuntatyypillä voi olla mikäkin työpaikka, ja ilmoittaa johtajien ominaisuudet, joiden bonus koskee siellä puuttuvia työpaikkoja. Aina vain epäilynä."
+  ]
+ },
+ {
+  "version": "1.176.0",
+  "datum": "28.12.2026",
+  "de": [
+   "MIDAS findet Anführereigenschaften, bei denen Kollektive (Undine, Borg, Schwärme, Maschinen) auf dem Heimatplaneten leer ausgehen. Immer nur als Verdacht, unter „Passt nicht zum Reich“."
+  ],
+  "en": [
+   "MIDAS finds leader traits that give gestalt empires (Undine, Borg, hives, machines) nothing on the home planet. Always only as a suspicion, under “Does not fit the empire”."
+  ],
+  "fi": [
+   "MIDAS löytää johtajien ominaisuudet, joista kollektiivit (Undine, Borg, parvet, koneet) eivät saa mitään kotiplaneetalla. Aina vain epäilynä, kohdassa ”Ei sovi valtakunnalle”."
+  ]
+ },
+ {
+  "version": "1.175.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Neuer Status „teilweise behoben“ (violett): Ist ein Fehler auf einer Karte weg und auf einer anderen noch da, steht der Fall nicht mehr auf „bestätigt“. „2 von 3 behoben“ mit den Karten siehst du, wenn du in „Meldungen“ auf den Status zeigst."
+  ],
+  "en": [
+   "New status “partly fixed” (purple): if a bug is gone on one map and still there on another, the case no longer says “confirmed”. Point at the status in “Messages” to see “2 of 3 fixed” with the maps."
+  ],
+  "fi": [
+   "Uusi tila ”osittain korjattu” (violetti): jos vika on poissa yhdellä kartalla mutta yhä toisella, tapaus ei enää ole ”vahvistettu”. Osoita tilaa ”Viestit”-välilehdellä, niin näet ”2/3 korjattu” ja kartat."
+  ]
+ },
+ {
+  "version": "1.174.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Nachtests und Nachmeldungen sind jetzt auseinanderzuhalten: In „Meldungen“ steht in der Spalte „Nachträge“ 🔁 für einen Nachtest und ➕ für eine Nachmeldung, im Fenster die Spalte „Art“."
+  ],
+  "en": [
+   "Retests and follow-ups can now be told apart: in “Messages” the column “Addenda” shows 🔁 for a retest and ➕ for a follow-up, the window has a column “Type”."
+  ],
+  "fi": [
+   "Uusintatestit ja lisäilmoitukset erottuvat nyt toisistaan: ”Viestit”-välilehden sarakkeessa ”Lisäykset” 🔁 on uusintatesti ja ➕ lisäilmoitus, ikkunassa on sarake ”Tyyppi”."
+  ]
+ },
+ {
+  "version": "1.173.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Neu unter ⚙ Einstellungen → Aussehen: „📌 An Taskleiste anheften …“. Damit bleibt das Zeichen von A.R.G.U.S. in der Taskleiste, auch wenn das Werkzeug zu ist."
+  ],
+  "en": [
+   "New under ⚙ Settings → Appearance: “📌 Pin to taskbar …”. The A.R.G.U.S. icon then stays in the taskbar even when the tool is closed."
+  ],
+  "fi": [
+   "Uutta kohdassa ⚙ Asetukset → Ulkoasu: ”📌 Kiinnitä tehtäväpalkkiin …”. A.R.G.U.S.-kuvake pysyy tehtäväpalkissa, vaikka työkalu on suljettu."
+  ]
+ },
+ {
+  "version": "1.172.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Spielstände im Paket für Discord enthalten keine Spielernamen mehr. Dein Original bleibt, wie es ist. Lässt sich ein Spielstand nicht sicher bereinigen, kommt er nicht ins Paket, und das Werkzeug sagt es dir.",
+   "Das Paket entsteht jetzt im Hintergrund, das Fenster bleibt dabei bedienbar."
+  ],
+  "en": [
+   "Saves in the package for Discord no longer contain player names. Your original stays as it is. If a save cannot be cleaned for sure, it is left out of the package and the tool tells you.",
+   "The package is now built in the background, the window stays usable meanwhile."
+  ],
+  "fi": [
+   "Discordiin menevän paketin tallennuksissa ei enää ole pelaajien nimiä. Alkuperäinen tiedostosi pysyy ennallaan. Jos tallennusta ei voi puhdistaa varmasti, se jää pois paketista ja työkalu kertoo siitä.",
+   "Paketti kootaan nyt taustalla, ja ikkunaa voi käyttää sillä välin."
+  ]
+ },
+ {
   "version": "1.171.0",
   "datum": "28.12.2026",
   "de": [

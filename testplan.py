@@ -576,7 +576,7 @@ class Window(tk.Toplevel):
         c = next((c for c in self.app.known_cases if c.id == p["linked"]), None) if p and p["linked"] else None
         self.btn_link.configure(text="🔗 Ändern …" if c else "🔗 Fall verknüpfen …", state="normal" if p else "disabled")
         self.lbl_link.configure(text=f"🔗 {c.title[:90]} · {tr(c.status)}" if c else "Den verknüpften Fall gibt es nicht mehr." if p and p["linked"] else "")
-        if c and c.adds_open:
+        if c and (c.adds_open or c.tests_open):
             self.btn_add.pack(side="right", padx=6)
         else:
             self.btn_add.pack_forget()

@@ -29,11 +29,11 @@ import tags
 from lang import num, tr
 
 # Weiter ist, was später kommt. Was hier fehlt (so gewollt, Bedienfehler, abgelehnt), schließt sich mit den anderen aus: Dann schlägt das Werkzeug nichts vor
-WAY = ("", "Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", cs.RETEST, cs.TESTED, "behoben")
+WAY = ("", "Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", cs.RETEST, cs.PARTLY, cs.TESTED, "behoben")
 MINE, THEIRS = "meiner", "der vom Repo"
 BOTH = "beide geändert"
 # Status hier -> Name, auf den das Repo in einem Kommentar „Status: …“ hört (labels.json dort). Was fehlt, lässt sich dort nicht setzen
-SHOWN = {"gemeldet": "Open", "bestätigt": "Confirmed", "angenommen": "To be Fixed", "in Entwicklung behoben": "Fixed in Dev", cs.RETEST: "Pending Beta Testing", cs.TESTED: "Tester Says Fixed", "behoben": "Fixed", "so gewollt": "Working as Intended",
+SHOWN = {"gemeldet": "Open", "bestätigt": "Confirmed", "angenommen": "To be Fixed", "in Entwicklung behoben": "Fixed in Dev", cs.RETEST: "Pending Beta Testing", cs.PARTLY: "Partly Fixed", cs.TESTED: "Tester Says Fixed", "behoben": "Fixed", "so gewollt": "Working as Intended",
          "Bedienfehler": "User Error", "abgelehnt": "Rejected"}
 EDITIONS = {"beta": "Beta", "release": "Öffentliche Fassung"}
 

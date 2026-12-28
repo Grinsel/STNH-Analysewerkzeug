@@ -9,14 +9,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import cards  # noqa: E402
 import classfit  # noqa: E402
+import costmods  # noqa: E402
 import devtalk  # noqa: E402
 import english  # noqa: E402
+import jobnames  # noqa: E402
 import newgame  # noqa: E402
 import proposals  # noqa: E402
 import scriptfile  # noqa: E402
+import sweep  # noqa: E402
 import testmod  # noqa: E402
 import testplan  # noqa: E402
+import timeline  # noqa: E402
 import trouble  # noqa: E402
 import weapons  # noqa: E402
 
@@ -95,7 +100,9 @@ class NeverStuck(unittest.TestCase):
                           "Schlüssel": lambda: trouble.scrub("basic " + "aB" * n + " key=" + "?key=" * n + "AQ." * n, ["max"]), "Adressen": lambda: trouble.scrub("fe80:" * n + "fd00::" * n, ["max"]), "Ordner": lambda: trouble.scrub("C:\\Users\\a " * n + "/home/" * n, ["max"]),
                           "Kennung": lambda: trouble.mark_of('File "' + "a" * n + '" line 3, in x\nValueError'), "Klammern": lambda: scriptfile.brackets("{" * n), "Karte": lambda: newgame.scenario("a = {\n" + "system = { id = 1 " * n, "a = {\n"),
                           "Tabelle": lambda: weapons.table("key;a\n" + ";" * n), "Nachricht": lambda: devtalk.missing("a.b" * n, ["a.b"]), "Anführungszeichen": lambda: english.mask("„" * n + "»" * n + "`" * n, []),
-                          "Testliste": lambda: testplan.parse(" " * n + "[\n" + "- " * n), "Skript": lambda: classfit.given({"events/a.txt": ["a = { " * n + "add_trait = x"]})}.items():
+                          "Testliste": lambda: testplan.parse(" " * n + "[\n" + "- " * n), "Skript": lambda: classfit.given({"events/a.txt": ["a = { " * n + "add_trait = x"]}),
+                          "Antwort auf eine Karte": lambda: cards.read(cards.Card("r", "k", "c", "q", [cards.Spot("a:1", "x" * n)]), 'P1 | ja | "' + "x…" * n + '" | ' + "|" * n, sweep.quoted), "Kosten": lambda: costmods.USED.findall("a_cost_" * n + " = " + "b" * n),
+                          "Namen": lambda: (jobnames.SHOWN.findall("[" + "a" * n + ".Get" * n), jobnames.TAGS.sub("", "[" * n + "$" * n)), "Flotten": lambda: timeline._fleets("\nfleet=\n{" + "\n\t1=\n\t{\n\t\tships= {1 " * n + "\n}")}.items():
             t0 = time.perf_counter()
             run()
             self.assertLess(time.perf_counter() - t0, 2, name)

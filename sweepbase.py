@@ -47,6 +47,7 @@ class World:
     vars: dict[str, str]
     low: dict[str, set[str]] = field(default_factory=dict)
     skipped: int = 0                             # abgeschaltete Einträge, sie werden nicht geprüft
+    shelf: object = None                         # cards.Shelf: dieselben Einträge im Grundspiel, für die Karten
     ghosts: dict[str, Item] = field(default_factory=dict)    # Einträge, zu denen es Funde gibt, die aber nicht in items stehen, zum Beispiel weil es sie gar nicht gibt
 
     def item(self, key: str) -> Item:
@@ -66,6 +67,12 @@ class Finding:
     english: str = ""                            # für den Bericht
     place: str = ""                              # Datei:Zeile, wenn es nicht im Eintrag selbst steht
     level: str = SURE                            # MAYBE: ohne KI gefunden, kann aber anders gemeint sein
+    # Nur für die Karte (cards.py), alles freiwillig
+    ask: str = ""                                # eigene Frage an die lokale KI
+    spots: list = field(default_factory=list)    # eigene Codestellen: (Datei:Zeile, Text, aus dem Grundspiel?)
+    proof: str = ""                              # Art des Belegs, leer = steht im Code
+    date: str = ""                               # Datum im Spiel, Pflicht bei einem Beleg aus einem Spielstand
+    clear: bool = False                          # am Code eindeutig: überspringt die lokale KI
 
 
 def parse(text: str) -> list[tuple[str, object, int, int]]:

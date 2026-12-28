@@ -7,11 +7,12 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
 
 import cases  # noqa: E402
 import report as rp  # noqa: E402
 import winhelp  # noqa: E402
+from test_attach import PLAYERS, REST, save as savegame  # noqa: E402
 
 LONG = "The event window shows an empty name. " * 80
 
@@ -115,7 +116,7 @@ class Package(unittest.TestCase):
     def test_second_package_has_no_removed_files(self):
         with tempfile.TemporaryDirectory() as d:
             save = Path(d) / "a.sav"
-            save.write_bytes(b"s")
+            savegame(save)
             r = rp.Report(title="T", problem="P", saves=[save])
             first = rp.make_package(r, Path(d) / "out")
             r.saves = []
@@ -126,12 +127,22 @@ class Package(unittest.TestCase):
     def test_details_and_attachments(self):
         with tempfile.TemporaryDirectory() as d:
             save, shot = Path(d) / "a.sav", Path(d) / "z.png"
-            save.write_bytes(b"s")
+            savegame(save)
             shot.write_bytes(b"p")
             r = rp.Report(title="T", problem=LONG, fix="x = y", saves=[save], screenshots=[shot], short=True)
             folder = rp.make_package(r, Path(d) / "out")
             self.assertEqual([p.name for p in rp.attachments(folder)], [rp.DETAILS, "z.png", "a.sav"])
             self.assertIn(LONG.strip(), (folder / rp.DETAILS).read_text(encoding="utf-8"))
+
+    def test_saves_only_without_the_names_of_the_players(self):
+        with tempfile.TemporaryDirectory() as d:
+            good, odd, linked = savegame(Path(d) / "a.sav"), savegame(Path(d) / "b.sav", REST), savegame(Path(d) / "c.sav")
+            before, left = [p.read_bytes() for p in (good, odd)], []
+            folder = rp.make_package(rp.Report(title="T", problem="P", saves=[good, odd, linked], save_links={linked: "x"}), Path(d) / "out", cases.clean_file, left)
+            self.assertEqual(([p.name for p in rp.attachments(folder)], left), (["a.sav"], [odd]))      # lieber keiner als einer mit Namen
+            with zipfile.ZipFile(folder / "a.sav") as z:
+                self.assertEqual(z.read("gamestate").decode("utf-8"), PLAYERS.replace('Käpt\\"n Kirk', "Player 1").replace("Spock", "Player 2") + REST)
+            self.assertEqual([p.read_bytes() for p in (good, odd)], before)
 
     def test_no_details_without_shortening(self):
         with tempfile.TemporaryDirectory() as d:

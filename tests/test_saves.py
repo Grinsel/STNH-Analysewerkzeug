@@ -1,6 +1,7 @@
 """Derselbe Spielstand in mehreren Fällen: verlinken statt hochladen (pages.py, report.py). Start: python -m unittest discover tests"""
 import json
 import sys
+import time
 import unittest
 import zipfile
 from pathlib import Path
@@ -12,6 +13,7 @@ import casefiles  # noqa: E402
 import gui  # noqa: E402
 import report as rp  # noqa: E402
 from appcase import AppCase  # noqa: E402
+from test_attach import PLAYERS  # noqa: E402
 
 LINK, OTHER = "https://discord.com/channels/265897918752489472/1086291862945546300", "https://discord.com/channels/265897918752489472/1086291862945546301"
 
@@ -24,10 +26,19 @@ class Uploads(AppCase):
         self.sav = Path(app.CASES).parent / "autosave.sav"
         self.write("alt")
 
+    def wait(self, done):
+        end = time.time() + 10
+
+        def poll():
+            self.app.quit() if done() or time.time() > end else self.app.after(20, poll)
+        self.app.after(20, poll)
+        self.app.mainloop()
+        self.assertTrue(done())
+
     def write(self, text):
         with zipfile.ZipFile(self.sav, "w") as z:
             z.writestr("meta", 'version="v4.6.2"\nname="Undine"\ndate="2250.01.01"\n')
-            z.writestr("gamestate", text)
+            z.writestr("gamestate", PLAYERS + text)
 
     def case(self, title, link="", status="gemeldet", edition=None):
         """Fall mit diesem Spielstand anlegen und offen lassen."""
@@ -69,6 +80,7 @@ class Uploads(AppCase):
         body = r.build().body()
         self.assertIn(f"**Save:** `autosave.sav` is the same file as in {LINK}", body)
         self.assertNotIn("save `autosave.sav`", body)
+        self.assertEqual(r.lbl_upload.winfo_manager(), "pack")                                # dort können noch Namen stehen
         folder = rp.make_package(r.build(), Path(app.CASES).parent / "pakete")
         self.assertEqual([p.name for p in folder.glob("*.sav")], [])
         app.new_case()
@@ -98,7 +110,41 @@ class Uploads(AppCase):
         self.write("neu")
         folder = rp.make_package(r.build(), Path(app.CASES).parent / "pakete")
         with zipfile.ZipFile(folder / "autosave.sav") as z:
-            self.assertEqual(z.read("gamestate"), b"alt")
+            self.assertTrue(z.read("gamestate").endswith(b"alt"))
+
+    def test_attachments_come_from_the_background(self):
+        app, r = self.app, self.app.report_page
+        self.case("Erster")
+        r._step = next(i for i, (_, what) in enumerate(r._steps()) if callable(what))
+        at = r._step
+        with mock.patch.object(gui.pages.winhelp, "copy_files", return_value=True) as copied:
+            r.next_step()
+            self.assertTrue(r._packing)
+            self.assertEqual(str(r.btn_step.cget("state")), "disabled")
+            r.next_step()                                                                     # noch einmal drücken ändert nichts
+            self.wait(lambda: not r._packing)
+            self.assertEqual((r._step, [p.name for p in copied.call_args.args[0]], copied.call_count), (at + 1, ["autosave.sav"], 1))
+            r._step = at
+            r.next_step()
+            app.new_case()                                                                    # inzwischen ein anderer Fall: nichts kopieren
+            self.wait(lambda: not r._packing)
+            self.assertEqual((r._step, copied.call_count), (at, 1))
+        self.assertEqual(self.dialogs, [])
+
+    def test_a_save_that_cannot_be_cleaned_stays_out(self):
+        r = self.app.report_page
+        with zipfile.ZipFile(self.sav, "w") as z:
+            z.writestr("meta", 'version="v4.6.2"\nname="Undine"\ndate="2250.01.01"\n')
+            z.writestr("gamestate", "country=1")
+        self.case("Erster")
+        got = []
+        with mock.patch.object(gui.pages.webbrowser, "open") as opened:
+            r._make_package(got.append)
+            self.wait(lambda: got)
+        self.assertEqual(rp.attachments(got[0][0]), [])
+        self.assertIn("autosave.sav", self.dialogs[-1]["message"])
+        self.assertEqual(self.dialogs[-1]["type"], "yesno")
+        opened.assert_not_called()                                                            # erst mit einem Ja
 
     def test_text_errors_need_no_save(self):
         app, r = self.app, self.app.report_page

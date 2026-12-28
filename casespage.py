@@ -36,7 +36,7 @@ from tips import CellTip, tip
 ALL, NONE, AUTO = "alle", "ohne Status", "automatisch gefunden"
 ARCHIVE = "Archiv"
 IN_REPO, ME = "im Repo", "ich"
-COLUMNS = (("status", "Status", 165), ("kind", "Art", 175), ("title", "Titel", 300), ("plan", "Einschätzung", 190), ("result", "Analyse", 135), ("adds", "Nachmeldung", 125), ("about", "Event / Schlüssel", 170), ("tags", "Tags", 190), ("day", "Angelegt", 100),
+COLUMNS = (("status", "Status", 165), ("kind", "Art", 175), ("title", "Titel", 300), ("plan", "Einschätzung", 190), ("result", "Analyse", 135), ("adds", "Nachträge", 170), ("about", "Event / Schlüssel", 170), ("tags", "Tags", 190), ("day", "Angelegt", 100),
            ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190), ("repo", "Repo-Nr.", 80), ("who", "Von", 110), ("forum", "Titel im Forum", 260))
 
 
@@ -53,7 +53,7 @@ class CasesPage:
         ttk.Button(top, text="Fall öffnen", style="Accent.TButton", command=self.open_case).pack(side="right", anchor="n", padx=6)
         find = flow.Flow(top, app.scale)
         find.pack(side="left", fill="x", expand=True)
-        self.filters = (ALL, *cs.STATUS, NONE, AUTO, devtalk.ASKED, followup.OPEN)
+        self.filters = (ALL, *cs.STATUS, NONE, AUTO, devtalk.ASKED, followup.OPEN, followup.TEST_OPEN)
         self.cmb = ttk.Combobox(find, state="readonly", width=20)
         self.cmb.log_name = "Status"                         # fürs Protokoll: Die Beschriftung entsteht erst danach
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.fill())
@@ -135,7 +135,7 @@ class CasesPage:
         self.tree.bind("<<TreeviewSelect>>", lambda e: (self._show_hint(), self._show_bar()))
         self.tree.bind("<Button-3>", self._menu)
         self.tree.bind("<Button-1>", self._sign_clicked)
-        CellTip(self.tree, "status", lambda i: cs.in_forum(self.shown[i].status) if i in self.shown else "")
+        CellTip(self.tree, "status", lambda i: "\n".join(x for x in (cs.in_forum(self.shown[i].status), retested.each(self.shown[i].tally)) if x) if i in self.shown else "")
         self.dots = glance.Dots(self.tree, "result", int(10 * app.scale), lambda i: glance.colour(self.shown[i].level, app.dark) if i in self.shown and self.shown[i].level else "")
         self.pills = look.Pills(app, self.tree, "status", lambda i: (self.shown[i].status, self._status(self.shown[i])) if i in self.shown else ("", ""))
         self.var_hint = tk.StringVar()
@@ -195,7 +195,7 @@ class CasesPage:
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
                "plan": lambda c: (cs.SIZES.index(c.size) if c.size in cs.SIZES else 9, cs.WAYS.index(c.way) if c.way in cs.WAYS else 9),
                "result": lambda c: glance.LEVELS.index(c.level) if c.level in glance.LEVELS else 9,
-               "adds": lambda c: (-c.adds_open, -c.adds), "where": lambda c: c.archived, "tags": lambda c: (not c.tags, ", ".join(c.tags).lower()), "forum": lambda c: (not c.forum, c.forum.lower()), "retest": lambda c: self._hint_rank(c),
+               "adds": lambda c: (-c.adds_open - c.tests_open, -c.adds - c.tests), "where": lambda c: c.archived, "tags": lambda c: (not c.tags, ", ".join(c.tags).lower()), "forum": lambda c: (not c.forum, c.forum.lower()), "retest": lambda c: self._hint_rank(c),
                "repo": lambda c: r["no"] if (r := app.repo.of(c)) else 10 ** 9, "who": lambda c: self._who(c).lower()}
         self._ask_hints(known)
         if self.var_only.get():
@@ -214,7 +214,7 @@ class CasesPage:
         for c in rows:
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
-            self.tree.insert("", "end", iid=c.id, values=(self._status(c), tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", followup.standing(c.adds, c.adds_open), self._about(c), ", ".join(c.tags), c.day,
+            self.tree.insert("", "end", iid=c.id, values=(self._status(c), tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", followup.standing(c.adds, c.adds_open, c.tests, c.tests_open), self._about(c), ", ".join(c.tags), c.day,
                                                           "✓" if c.link else "", (tr(ARCHIVE) if c.archived else "") + (f" → {c.into}" if c.into else ""),
                                                           self._hint_text(c), f"#{r['no']}" if (r := app.repo.of(c)) else "", tr(self._who(c)) if self._who(c) == ME else self._who(c), c.forum))
         self.tree.selection_set([i for i in chosen if i in self.shown])
@@ -255,10 +255,10 @@ class CasesPage:
     def _parts(self, c: cs.Case, col: str) -> list[str]:
         """Werte einer Zelle zum Filtern, deutsch."""
         got = {"status": lambda: [c.status], "kind": lambda: [self._kind(c)] + [AUTO] * c.unproven, "title": lambda: [devtalk.ASKED] * bool(c.asked) + [devtalk.TALKED] * bool(c.talks), "plan": lambda: [c.size, c.way, "wartet auf Claude" if c.wait else ""],
-               "result": lambda: [c.level_word if c.level else ""], "adds": lambda: [followup.OPEN if c.adds_open else followup.GONE] * bool(c.adds), "tags": lambda: list(c.tags), "where": lambda: [ARCHIVE if c.archived else ""], "retest": lambda: self._hint_parts(c), "repo": lambda: [IN_REPO] if self.app.repo.of(c) else [], "who": lambda: [self._who(c)]}[col]()
+               "result": lambda: [c.level_word if c.level else ""], "adds": lambda: [followup.OPEN] * bool(c.adds_open) + [followup.TEST_OPEN] * bool(c.tests_open) or [followup.GONE] * bool(c.adds + c.tests), "tags": lambda: list(c.tags), "where": lambda: [ARCHIVE if c.archived else ""], "retest": lambda: self._hint_parts(c), "repo": lambda: [IN_REPO] if self.app.repo.of(c) else [], "who": lambda: [self._who(c)]}[col]()
         return [x for x in got if x]
 
-    QUICK = {AUTO: ("kind", AUTO), devtalk.ASKED: ("title", devtalk.ASKED), followup.OPEN: ("adds", followup.OPEN), NONE: ("status", "")}      # was die Auswahlliste „Status“ sonst noch anbietet
+    QUICK = {AUTO: ("kind", AUTO), devtalk.ASKED: ("title", devtalk.ASKED), followup.OPEN: ("adds", followup.OPEN), followup.TEST_OPEN: ("adds", followup.TEST_OPEN), NONE: ("status", "")}      # was die Auswahlliste „Status“ sonst noch anbietet
 
     BOX = ("status", "kind", "title", "adds")                # Spalten, die diese Auswahlliste filtert
 
@@ -430,8 +430,8 @@ class CasesPage:
 
     @staticmethod
     def _status(c: cs.Case) -> str:
-        """Mit Zeichen davor, wenn die Korrektur erst in einem neuen Spiel wirkt."""
-        return (newgame.SIGN + " " if c.new_game else "") + (tr(c.status) if c.status else "–")
+        """Mit Zeichen davor, wenn die Korrektur erst in einem neuen Spiel wirkt oder nur einen Teil behebt."""
+        return (newgame.SIGN + " " if c.new_game else "") + ("◐ " if c.status == cs.PARTLY else "") + (tr(c.status) if c.status else "–")
 
     def _show_hint(self):
         sel = [i for i in self.tree.selection() if i in self.hints]

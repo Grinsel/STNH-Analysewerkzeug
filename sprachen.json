@@ -11267,10 +11267,6 @@
   "en": "Only yours",
   "fi": "Vain sinulla"
  },
- "{} Nachmeldungen liegen bereit. In „Meldungen“ stehen sie in der Spalte „Nachmeldung“.": {
-  "en": "{} follow-ups are ready. “Messages” shows them in the column “Follow-up”.",
-  "fi": "{} lisäilmoitusta on valmiina. ”Viestit” näyttää ne sarakkeessa ”Lisäilmoitus”."
- },
  "Nachmeldung": {
   "en": "Follow-up",
   "fi": "Lisäilmoitus"
@@ -11366,14 +11362,6 @@
  "Anhänge herausnehmen": {
   "en": "Remove attachments",
   "fi": "Poista liitteet"
- },
- "Nachmeldung löschen": {
-  "en": "Delete follow-up",
-  "fi": "Poista lisäilmoitus"
- },
- "Diese Nachmeldung löschen?\n\n{}: {}{}\n\nWas schon im Forum oder im Repo steht, bleibt dort.": {
-  "en": "Delete this follow-up?\n\n{}: {}{}\n\nWhat is already in the forum or in the repo stays there.",
-  "fi": "Poistetaanko tämä lisäilmoitus?\n\n{}: {}{}\n\nSe, mikä on jo foorumilla tai repossa, säilyy siellä."
  },
  "📎 Anhänge kopieren": {
   "en": "📎 Copy attachments",
@@ -11722,10 +11710,6 @@
  "Verknüpfung lösen": {
   "en": "Remove link",
   "fi": "Poista linkki"
- },
- "wartet auf Urteil": {
-  "en": "waiting for a verdict",
-  "fi": "odottaa arviota"
  },
  "Urteil": {
   "en": "Verdict",
@@ -12230,5 +12214,429 @@
  "Bild {}": {
   "en": "Picture {}",
   "fi": "Kuva {}"
+ },
+ "⏳ Stelle die Anhänge zusammen …": {
+  "en": "⏳ Collecting the attachments …",
+  "fi": "⏳ Kootaan liitteitä …"
+ },
+ "Stelle das Paket zusammen und nehme Spielernamen heraus …": {
+  "en": "Building the package and removing player names …",
+  "fi": "Kootaan pakettia ja poistetaan pelaajien nimiä …"
+ },
+ "Nicht im Paket: {}. Das Werkzeug konnte die Spielernamen nicht sicher herausnehmen.": {
+  "en": "Not in the package: {}. The tool could not remove the player names for sure.",
+  "fi": "Ei paketissa: {}. Työkalu ei voinut poistaa pelaajien nimiä varmasti."
+ },
+ "Eine Seite im Browser kann es versuchen, die Datei bleibt dabei auf deinem PC. Danach hängst du sie selbst an. Seite und Ordner jetzt öffnen?": {
+  "en": "A page in the browser can try it, the file stays on your PC. After that you attach it yourself. Open the page and the folder now?",
+  "fi": "Selaimessa oleva sivu voi yrittää sitä, tiedosto pysyy koneellasi. Sen jälkeen liität sen itse. Avataanko sivu ja kansio nyt?"
+ },
+ "Im verlinkten Spielstand können noch Spielernamen stehen. Dort kann das Werkzeug sie nicht herausnehmen.": {
+  "en": "The linked save may still contain player names. The tool cannot remove them there.",
+  "fi": "Linkitetyssä tallennuksessa voi vielä olla pelaajien nimiä. Työkalu ei voi poistaa niitä sieltä."
+ },
+ "📌 An Taskleiste anheften …": {
+  "en": "📌 Pin to taskbar …",
+  "fi": "📌 Kiinnitä tehtäväpalkkiin …"
+ },
+ "Legt eine Verknüpfung ins Startmenü und zeigt sie dir. Anheften musst du sie selbst, das erlaubt Windows keinem Programm": {
+  "en": "Puts a shortcut into the Start menu and shows it to you. You have to pin it yourself, Windows lets no program do that",
+  "fi": "Lisää pikakuvakkeen Käynnistä-valikkoon ja näyttää sen sinulle. Kiinnitä se itse, Windows ei salli sitä ohjelmille"
+ },
+ "Rechtsklick auf „ARGUS (STNH)“, dann „An Taskleiste anheften“. Unter Windows 11 steht es vielleicht unter „Weitere Optionen anzeigen“. Ein altes Python-Zeichen vorher mit Rechtsklick lösen.": {
+  "en": "Right-click “ARGUS (STNH)”, then “Pin to taskbar”. On Windows 11 it may be under “Show more options”. Unpin an old Python icon first with a right-click.",
+  "fi": "Napsauta ”ARGUS (STNH)” hiiren oikealla painikkeella ja valitse ”Kiinnitä tehtäväpalkkiin”. Windows 11:ssä se voi olla kohdassa ”Näytä lisää vaihtoehtoja”. Irrota vanha Python-kuvake ensin."
+ },
+ "Nachträge": {
+  "en": "Addenda",
+  "fi": "Lisäykset"
+ },
+ "Nachtest": {
+  "en": "Retest",
+  "fi": "Uusintatesti"
+ },
+ "Nachtest offen": {
+  "en": "retest open",
+  "fi": "uusintatesti avoinna"
+ },
+ "1 Nachtest ist noch nicht weitergegeben.": {
+  "en": "1 retest has not been passed on yet.",
+  "fi": "1 uusintatestiä ei ole vielä välitetty."
+ },
+ "{} Nachtests sind noch nicht weitergegeben.": {
+  "en": "{} retests have not been passed on yet.",
+  "fi": "{} uusintatestiä ei ole vielä välitetty."
+ },
+ "Nachtrag löschen": {
+  "en": "Delete addendum",
+  "fi": "Poista lisäys"
+ },
+ "Diesen Nachtrag löschen?\n\n{}: {}{}\n\nWas schon im Forum oder im Repo steht, bleibt dort.": {
+  "en": "Delete this addendum?\n\n{}: {}{}\n\nWhat is already in the forum or in the repo stays there.",
+  "fi": "Poistetaanko tämä lisäys?\n\n{}: {}{}\n\nSe, mikä on jo foorumilla tai repossa, säilyy siellä."
+ },
+ "{} Nachmeldungen liegen bereit. In „Meldungen“ stehen sie in der Spalte „Nachträge“.": {
+  "en": "{} follow-ups are ready. “Messages” shows them in the column “Addenda”.",
+  "fi": "{} lisäilmoitusta on valmiina. ”Viestit” näyttää ne sarakkeessa ”Lisäykset”."
+ },
+ "teilweise behoben": {
+  "en": "partly fixed",
+  "fi": "osittain korjattu"
+ },
+ "Ein Teil ist behoben, der Rest wartet auf das Team.": {
+  "en": "Part of it is fixed, the rest is waiting for the team.",
+  "fi": "Osa on korjattu, loput odottavat tiimiä."
+ },
+ "{} von {} behoben": {
+  "en": "{} of {} fixed",
+  "fi": "{}/{} korjattu"
+ },
+ "{} von {} behoben.": {
+  "en": "{} of {} fixed.",
+  "fi": "{}/{} korjattu."
+ },
+ "ohne Karte": {
+  "en": "no map",
+  "fi": "ei karttaa"
+ },
+ "Passt nicht zum Reich": {
+  "en": "Does not fit the empire",
+  "fi": "Ei sovi valtakunnalle"
+ },
+ "Markierte Zeilen mit Verdacht: {}\nDazu Stichproben, zu denen die lokale KI „nein“ sagt: {}\nAnfragen an Claude: {}\n\nDas kostet Kontingent. Claude sieht dabei in den Dateien von Mod und Grundspiel nach. Nach jeder Anfrage wird gespeichert.": {
+  "en": "Selected suspicious rows: {}\nPlus samples the local AI said “no” to: {}\nRequests to Claude: {}\n\nThis uses up quota. Claude looks into the files of the mod and the base game. Results are saved after every request.",
+  "fi": "Valittuja epäilyrivejä: {}\nLisäksi otoksia, joihin paikallinen tekoäly vastasi ”ei”: {}\nPyyntöjä Claudelle: {}\n\nTämä kuluttaa kiintiötä. Claude katsoo modin ja peruspelin tiedostoja. Tulokset tallennetaan jokaisen pyynnön jälkeen."
+ },
+ "vom Werkzeug gefunden": {
+  "en": "found by the tool",
+  "fi": "työkalun löytämä"
+ },
+ "lokale KI: ja": {
+  "en": "local AI: yes",
+  "fi": "paikallinen tekoäly: kyllä"
+ },
+ "lokale KI: nein": {
+  "en": "local AI: no",
+  "fi": "paikallinen tekoäly: ei"
+ },
+ "lokale KI: unklar": {
+  "en": "local AI: unclear",
+  "fi": "paikallinen tekoäly: epäselvä"
+ },
+ "steht im Code": {
+  "en": "is in the code",
+  "fi": "on koodissa"
+ },
+ "im Spielstand nachgezählt": {
+  "en": "counted in a save",
+  "fi": "laskettu tallennuksesta"
+ },
+ "nur in der Anzeige gesehen": {
+  "en": "only seen in the display",
+  "fi": "nähty vain näytöllä"
+ },
+ "{} sichere Zeilen, {} mit Verdacht. Zugeklappt, weil die lokale KI „nein“ sagt: {}.": {
+  "en": "{} certain rows, {} suspicions. Folded because the local AI says “no”: {}.",
+  "fi": "{} varmaa riviä, {} epäilyä. Piilotettu, koska paikallinen tekoäly sanoo ”ei”: {}."
+ },
+ "Stand:": {
+  "en": "State:",
+  "fi": "Tila:"
+ },
+ "Beleg": {
+  "en": "Evidence",
+  "fi": "Todiste"
+ },
+ "Grundspiel": {
+  "en": "base game",
+  "fi": "peruspeli"
+ },
+ "Kosten ohne Wirkung": {
+  "en": "Costs without effect",
+  "fi": "Kustannukset ilman vaikutusta"
+ },
+ "Angezeigt, wirkt aber nicht": {
+  "en": "Shown but without effect",
+  "fi": "Näkyy mutta ei vaikuta"
+ },
+ "Erst im Spiel prüfen": {
+  "en": "Check in the game first",
+  "fi": "Tarkista ensin pelissä"
+ },
+ "Unbekannter Modifikator": {
+  "en": "Unknown modifier",
+  "fi": "Tuntematon muuntaja"
+ },
+ "Gebäude und Stellen": {
+  "en": "Buildings and jobs",
+  "fi": "Rakennukset ja työpaikat"
+ },
+ "Stellen ohne Bewohner": {
+  "en": "Jobs nobody can fill",
+  "fi": "Työpaikat, joita kukaan ei voi täyttää"
+ },
+ "Prüfsteine": {
+  "en": "Touchstones",
+  "fi": "Koetinkivet"
+ },
+ "Prüfsteine …": {
+  "en": "Touchstones …",
+  "fi": "Koetinkivet …"
+ },
+ "Finden die Regeln die bekannten Fehler wieder, und wie oft liegen sie daneben? Ohne KI": {
+  "en": "Do the rules find the known bugs again, and how often are they wrong? Without AI",
+  "fi": "Löytävätkö säännöt tunnetut viat uudelleen, ja kuinka usein ne erehtyvät? Ilman tekoälyä"
+ },
+ "Findet MIDAS die bekannten Fehler wieder? Ohne KI, dauert wenige Sekunden.": {
+  "en": "Does MIDAS find the known bugs again? Without AI, takes a few seconds.",
+  "fi": "Löytääkö MIDAS tunnetut viat uudelleen? Ilman tekoälyä, kestää muutaman sekunnin."
+ },
+ "Diese Fehler waren auch die Vorlagen der Regeln. Alle wiederzufinden beweist deshalb wenig. Wichtiger ist, wie viele Treffer falsch sind und ob eine Regel etwas findet, das noch niemand kannte.": {
+  "en": "These bugs were also the models for the rules, so finding all of them again proves little. What matters more is how many hits are wrong and whether a rule finds something nobody knew yet.",
+  "fi": "Nämä viat olivat myös sääntöjen malleja, joten niiden löytyminen uudelleen todistaa vain vähän. Tärkeämpää on, kuinka moni osuma on väärä ja löytääkö sääntö jotain, mitä kukaan ei vielä tiennyt."
+ },
+ "▶ Nachsehen": {
+  "en": "▶ Check",
+  "fi": "▶ Tarkista"
+ },
+ "Lese die Mod …": {
+  "en": "Reading the mod …",
+  "fi": "Luetaan modia …"
+ },
+ "Prüfsteine: Lese die Mod …": {
+  "en": "Touchstones: reading the mod …",
+  "fi": "Koetinkivet: luetaan modia …"
+ },
+ "Prüfsteine: fertig.": {
+  "en": "Touchstones: done.",
+  "fi": "Koetinkivet: valmis."
+ },
+ "Gebaut an {}, geprüft an {}.": {
+  "en": "Built for {}, checked against {}.",
+  "fi": "Tehty versiolle {}, tarkistettu versiolla {}."
+ },
+ "Regel": {
+  "en": "Rule",
+  "fi": "Sääntö"
+ },
+ "wiedergefunden": {
+  "en": "found again",
+  "fi": "löytyi uudelleen"
+ },
+ "übersehen": {
+  "en": "missed",
+  "fi": "jäi huomaamatta"
+ },
+ "hier behoben": {
+  "en": "fixed here",
+  "fi": "korjattu tässä"
+ },
+ "falsche Treffer": {
+  "en": "false hits",
+  "fi": "vääriä osumia"
+ },
+ "neu und bestätigt": {
+  "en": "new and confirmed",
+  "fi": "uusi ja vahvistettu"
+ },
+ "noch ohne Urteil": {
+  "en": "no verdict yet",
+  "fi": "ei vielä arviota"
+ },
+ "R10, Gebäude (G200)": {
+  "en": "R10, buildings (G200)",
+  "fi": "R10, rakennukset (G200)"
+ },
+ "R11, Heimatwelt (G198)": {
+  "en": "R11, home planet (G198)",
+  "fi": "R11, kotiplaneetta (G198)"
+ },
+ "R12, Kosten (G201)": {
+  "en": "R12, costs (G201)",
+  "fi": "R12, kustannukset (G201)"
+ },
+ "Namen der Stellen": {
+  "en": "Names of jobs",
+  "fi": "Työpaikkojen nimet"
+ },
+ "Name passt nicht zum Rohstoff": {
+  "en": "Name does not fit the resource",
+  "fi": "Nimi ei sovi resurssiin"
+ },
+ "Stelle gibt es nicht": {
+  "en": "Job does not exist",
+  "fi": "Työpaikkaa ei ole"
+ },
+ "Namen der Stellen (G202)": {
+  "en": "Names of jobs (G202)",
+  "fi": "Työpaikkojen nimet (G202)"
+ },
+ "Verlauf im Spielstand": {
+  "en": "Save game timeline",
+  "fi": "Tallennusten aikajana"
+ },
+ "Verlauf über Spielstände": {
+  "en": "Timeline over saves",
+  "fi": "Aikajana tallennuksista"
+ },
+ "Verlauf (G203)": {
+  "en": "Timeline (G203)",
+  "fi": "Aikajana (G203)"
+ },
+ "nur von Hand": {
+  "en": "by hand only",
+  "fi": "vain käsin"
+ },
+ "Spielstände auswerten …": {
+  "en": "Evaluate saves …",
+  "fi": "Arvioi tallennuksia …"
+ },
+ "Mehrere Spielstände desselben Spiels: Wer geht bankrott, wem fehlt etwas, wer verliert Schiffe? Nur lesen": {
+  "en": "Several saves of the same game: who goes bankrupt, who is short of something, who loses ships? Read only",
+  "fi": "Useita saman pelin tallennuksia: kuka menee konkurssiin, keneltä puuttuu jotain, kuka menettää aluksia? Vain luku"
+ },
+ "Mehrere Spielstände desselben Spiels wählen. Das Werkzeug vergleicht, was bei jedem Reich über die Jahre passiert. Es liest nur, ohne KI.": {
+  "en": "Choose several saves of the same game. The tool compares what happens to each empire over the years. It only reads, without AI.",
+  "fi": "Valitse useita saman pelin tallennuksia. Työkalu vertaa, mitä kullekin valtakunnalle tapahtuu vuosien mittaan. Se vain lukee, ilman tekoälyä."
+ },
+ "Spielstände wählen …": {
+  "en": "Choose saves …",
+  "fi": "Valitse tallennukset …"
+ },
+ "Spielstände wählen": {
+  "en": "Choose saves",
+  "fi": "Valitse tallennukset"
+ },
+ "▶ Auswerten": {
+  "en": "▶ Evaluate",
+  "fi": "▶ Arvioi"
+ },
+ "⏹ Anhalten": {
+  "en": "⏹ Stop",
+  "fi": "⏹ Pysäytä"
+ },
+ "Auch nach dieser Flagge vergleichen:": {
+  "en": "Also compare by this flag:",
+  "fi": "Vertaa myös tämän lipun mukaan:"
+ },
+ "Markierte Reiche mit den übrigen vergleichen": {
+  "en": "Compare selected empires with the others",
+  "fi": "Vertaa valittuja valtakuntia muihin"
+ },
+ "Reichsart": {
+  "en": "Kind of empire",
+  "fi": "Valtakuntatyyppi"
+ },
+ "Was": {
+  "en": "What",
+  "fi": "Mitä"
+ },
+ "Wann": {
+  "en": "When",
+  "fi": "Milloin"
+ },
+ "Einzelheiten": {
+  "en": "Details",
+  "fi": "Tiedot"
+ },
+ "Bitte mindestens zwei Spielstände desselben Spiels wählen.": {
+  "en": "Please choose at least two saves of the same game.",
+  "fi": "Valitse vähintään kaksi saman pelin tallennusta."
+ },
+ "{} Spielstände gewählt.": {
+  "en": "{} saves chosen.",
+  "fi": "{} tallennusta valittu."
+ },
+ "Hält nach diesem Spielstand an …": {
+  "en": "Stops after this save …",
+  "fi": "Pysähtyy tämän tallennuksen jälkeen …"
+ },
+ "Stellaris läuft gerade. Bitte zuerst beenden, Spielstände sind groß.": {
+  "en": "Stellaris is running. Please close it first, saves are big.",
+  "fi": "Stellaris on käynnissä. Sulje se ensin, tallennukset ovat suuria."
+ },
+ "Lese Spielstand {} von {} …": {
+  "en": "Reading save {} of {} …",
+  "fi": "Luetaan tallennusta {}/{} …"
+ },
+ "Es ließen sich weniger als zwei Spielstände lesen.": {
+  "en": "Fewer than two saves could be read.",
+  "fi": "Alle kaksi tallennusta voitiin lukea."
+ },
+ "Diese beiden gehören nicht zum selben Spiel: {} und {}.": {
+  "en": "These two do not belong to the same game: {} and {}.",
+  "fi": "Nämä kaksi eivät kuulu samaan peliin: {} ja {}."
+ },
+ "{} Spielstände, {} bis {}, {} Reiche.": {
+  "en": "{} saves, {} to {}, {} empires.",
+  "fi": "{} tallennusta, {}–{}, {} valtakuntaa."
+ },
+ "Vorher angehalten, der Rest fehlt.": {
+  "en": "Stopped before the end, the rest is missing.",
+  "fi": "Pysäytetty kesken, loput puuttuvat."
+ },
+ "Nicht lesbar: {}.": {
+  "en": "Not readable: {}.",
+  "fi": "Ei luettavissa: {}."
+ },
+ "Mehr als 10 Jahre liegen zwischen: {}. Dort kann ein Bankrott fehlen.": {
+  "en": "More than 10 years lie between: {}. A bankruptcy may be missing there.",
+  "fi": "Yli 10 vuotta on välillä: {}. Sieltä voi puuttua konkurssi."
+ },
+ "Keine Gruppe hebt sich deutlich von den übrigen Reichen ab.": {
+  "en": "No group stands out clearly from the other empires.",
+  "fi": "Mikään ryhmä ei erotu selvästi muista valtakunnista."
+ },
+ "Bankrott": {
+  "en": "Bankruptcy",
+  "fi": "Konkurssi"
+ },
+ "Mangel über Jahre": {
+  "en": "Shortage over years",
+  "fi": "Puutetta vuosia"
+ },
+ "Ausgaben über Einnahmen": {
+  "en": "Expenses above income",
+  "fi": "Menot yli tulojen"
+ },
+ "Viele Schiffe verloren": {
+  "en": "Lost many ships",
+  "fi": "Menetti paljon aluksia"
+ },
+ "gewöhnliche Reiche": {
+  "en": "regular empires",
+  "fi": "tavalliset valtakunnat"
+ },
+ "Schwärme": {
+  "en": "hive minds",
+  "fi": "parvet"
+ },
+ "Maschinenreiche": {
+  "en": "machine empires",
+  "fi": "konevaltakunnat"
+ },
+ "eigene Auswahl": {
+  "en": "own selection",
+  "fi": "oma valinta"
+ },
+ "zwischen {} und {}": {
+  "en": "between {} and {}",
+  "fi": "välillä {}–{}"
+ },
+ "vor {} oder früher": {
+  "en": "in {} or earlier",
+  "fi": "{} tai aiemmin"
+ },
+ "{} bis {}": {
+  "en": "{} to {}",
+  "fi": "{}–{}"
+ },
+ "{} von {} Reichen der Gruppe, {} von {} der übrigen": {
+  "en": "{} of {} empires in the group, {} of {} of the others",
+  "fi": "{}/{} ryhmän valtakunnista, {}/{} muista"
+ },
+ "Dafür braucht es die Spielstände. In MIDAS den Bereich „Verlauf im Spielstand“ wählen und die Spielstände von 2152 und 2162 auswerten: Die schlafenden Riesen (origin_sleeping_giant) müssen mit „Bankrott“ dastehen, die übrigen Reiche nicht.": {
+  "en": "This needs the saves. In MIDAS choose the area “Save game timeline” and evaluate the saves from 2152 and 2162: the sleeping giants (origin_sleeping_giant) must show “Bankruptcy”, the other empires must not.",
+  "fi": "Tähän tarvitaan tallennukset. Valitse MIDASissa alue ”Tallennusten aikajana” ja arvioi vuosien 2152 ja 2162 tallennukset: nukkuvien jättiläisten (origin_sleeping_giant) kohdalla on oltava ”Konkurssi”, muiden ei."
  }
 }

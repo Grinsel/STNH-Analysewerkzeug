@@ -36,8 +36,9 @@ def result_of(analysis: str, verdict: str) -> str:
     return "" if not analysis else {"BESTÄTIGT": "belegt", "KORRIGIERT": "Claude"}.get(verdict, "unklar")
 
 
-STATUS = ("Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", "bitte nachtesten", "Tester sagt: behoben", "so gewollt", "Bedienfehler", "behoben", "abgelehnt")
+STATUS = ("Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", "bitte nachtesten", "teilweise behoben", "Tester sagt: behoben", "so gewollt", "Bedienfehler", "behoben", "abgelehnt")
 RETEST = "bitte nachtesten"              # im Forum „Pending Beta Testing“, steht in „Meldungen“ von selbst unter „Bitte nachtesten?“
+PARTLY = "teilweise behoben"             # nachgetestet: mit derselben Beta auf einer Karte weg, auf einer anderen nicht. Zählt überall als offen, das Forum kennt ihn nicht
 TESTED = "Tester sagt: behoben"          # nachgetestet und weg, das Team hat noch nicht abgeschlossen. „behoben“ setzt nur das Team
 FORUM = {"gemeldet": "Open", "angenommen": "To be Fixed", "in Entwicklung behoben": "Fixed in Dev", RETEST: "Pending Beta Testing", TESTED: "Pending Beta Testing", "so gewollt": "Working as Intended", "Bedienfehler": "User Error",
          "behoben": "Closed", "abgelehnt": "Closed"}      # Name im Bug-Forum auf Discord
@@ -199,6 +200,9 @@ class Case:
     due: int = 0                # Dateien, die beim Bericht im Berichte-Repo noch fehlen (attach.py)
     adds: int = 0               # Nachmeldungen (followup.py)
     adds_open: int = 0          # … davon noch nicht dort, wo der Fall steht
+    tests: int = 0              # Nachtests, die als Nachtrag am Fall liegen (retested.py)
+    tests_open: int = 0
+    tally: tuple = ()           # letzter Nachtest je Karte mit der zuletzt getesteten Version: (Version, ((Karte, behoben?), …))
     talks: int = 0              # Nachrichten im Verlauf mit dem Entwickler
     into: str = ""              # Titel des Hauptfalls, in dem dieser aufgegangen ist (merge.py)
     words: frozenset = frozenset()                          # Wörter mit Unterstrich aus Titel und Beschreibung, klein: mögliche Schlüssel
@@ -352,6 +356,7 @@ class CaseIndex:
                 import followup
                 import glance
                 import proof
+                import retested
                 sent = str(d.get("status", "")), str(d.get("link", ""))
                 unproven = proof.unproven(str(d.get("auto") or ""), *sent, proof.of(d))
                 own, forum = titles(d.get("bugreport", {}))
@@ -363,7 +368,7 @@ class CaseIndex:
                                              case_files(d), what.startswith("localisation/"),
                                              d.get("bugreport", {}).get("edition", ""),
                                              result=d["result"] if d.get("result") in RESULTS else result_of(d.get("analysis", ""), d.get("verdict", "")),
-                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), unproven=unproven, proof=proof.of(d), held=unproven and not proof.of(d), new_game=bool(d.get("new_game")), begun=str(d.get("bugreport", {}).get("vars", {}).get("save_start_version") or "").strip(), empire=" ".join(str(d.get("bugreport", {}).get("vars", {}).get("empire") or "").split())[:120], suggestion=str(d.get("suggestion") or ""), auto=d.get("auto", ""), forum=forum, tags=tuple(tags_of(d.get("bugreport", {})) or ()), level=glance.level(d), level_word=glance.word(d), asked=devtalk.waiting(d.get("dialog")), talks=len(devtalk.clean(d.get("dialog"))), due=len(d["due"]["names"]) if isinstance(d.get("due"), dict) and isinstance(d["due"].get("names"), list) and d["due"].get("done") is not True else 0, adds=len(followup.clean(d.get("adds"))), adds_open=followup.waiting(d.get("adds"), sent[1]), report=str(d.get("report") or ""), sent=d.get("sent") is True,
+                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), unproven=unproven, proof=proof.of(d), held=unproven and not proof.of(d), new_game=bool(d.get("new_game")), begun=str(d.get("bugreport", {}).get("vars", {}).get("save_start_version") or "").strip(), empire=" ".join(str(d.get("bugreport", {}).get("vars", {}).get("empire") or "").split())[:120], suggestion=str(d.get("suggestion") or ""), auto=d.get("auto", ""), forum=forum, tags=tuple(tags_of(d.get("bugreport", {})) or ()), level=glance.level(d), level_word=glance.word(d), asked=devtalk.waiting(d.get("dialog")), talks=len(devtalk.clean(d.get("dialog"))), due=len(d["due"]["names"]) if isinstance(d.get("due"), dict) and isinstance(d["due"].get("names"), list) and d["due"].get("done") is not True else 0, **followup.count(d.get("adds"), sent[1]), tally=retested.tally(d.get("retests")), report=str(d.get("report") or ""), sent=d.get("sent") is True,
                                              into=str(d["merged_into"].get("title", "")) if isinstance(d.get("merged_into"), dict) else "", words=_words(f"{title}\n{forum}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None

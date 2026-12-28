@@ -35,14 +35,25 @@ class Rules(unittest.TestCase):
         self.assertEqual(len(AGAIN.findall(text)), 2)
 
     def test_status_afterwards(self):
-        good, bad = [row("a", True)], [row("a", True), row("b", False)]
-        for now, rows, want in (("gemeldet", good, cs.TESTED), (cs.RETEST, good, cs.TESTED), ("behoben", good, "behoben"), ("so gewollt", good, "so gewollt"), (cs.RETEST, bad, "bestätigt"), (cs.TESTED, bad, "bestätigt"),
-                                ("behoben", bad, "bestätigt"), ("gemeldet", bad, "gemeldet"), ("angenommen", bad, "angenommen")):
-            self.assertEqual(rt.outcome(now, "v2", rows), want, (now, rows))
-        before = [row("b", False) | {"version": "v2"}]
-        self.assertEqual(rt.outcome("gemeldet", "v2", good, before), "gemeldet")                  # dieselbe Beta, andere Karte: noch kaputt
-        self.assertEqual(rt.outcome("gemeldet", "v3", good, before), cs.TESTED)
-        self.assertEqual(rt.outcome("gemeldet", "v2", [row("B", True)], before), cs.TESTED)
+        good, mixed, bad = [row("a", True)], [row("a", True), row("b", False)], [row("b", False)]
+        for now, all_, some, none in (("gemeldet", cs.TESTED, cs.PARTLY, "gemeldet"), ("angenommen", cs.TESTED, cs.PARTLY, "angenommen"), (cs.RETEST, cs.TESTED, cs.PARTLY, "bestätigt"), (cs.PARTLY, cs.TESTED, cs.PARTLY, "bestätigt"),
+                                      (cs.TESTED, cs.TESTED, cs.PARTLY, "bestätigt"), ("behoben", "behoben", cs.PARTLY, "bestätigt"), *((x, x, x, x) for x in ("so gewollt", "Bedienfehler", "abgelehnt"))):
+            self.assertEqual([rt.outcome(now, "v2", rows) for rows in (good, mixed, bad, [])], [all_, some, none, now], now)
+
+    def test_only_the_last_retest_of_each_map_with_the_same_version_counts(self):
+        old = lambda where, works, version="v2": row(where, works) | {"version": version}
+        self.assertEqual(rt.outcome("gemeldet", "v2", [row("a", True)], [old("b", False)]), cs.PARTLY)              # in zwei Schritten
+        self.assertEqual(rt.outcome(cs.PARTLY, "v2", [row("B", True)], [old("a", True), old("b", False)]), cs.TESTED)
+        self.assertEqual(rt.outcome(cs.PARTLY, "v3", [row("a", True)], [old("b", False)]), cs.TESTED)               # andere Version
+        self.assertEqual(rt.outcome("bestätigt", "v3", [row("a", False)], [old("b", True)]), "bestätigt")
+        self.assertEqual(rt.outcome("behoben", "v2", [row("a", True)], [old("b", False)]), "behoben")               # ein „geht bei mir“ öffnet nichts
+        self.assertEqual(rt.outcome("behoben", "v2", [row("a", False)], [old("b", True)]), cs.PARTLY)
+
+    def test_two_of_three(self):
+        t = lambda where, works, version: {"map": where, "works": works, "version": version}
+        got = rt.tally([t("A", False, "v1"), t("A", False, "v2"), t("B", True, "v2"), t("", False, "v2"), t("a", True, "v2")])
+        self.assertEqual((got, rt.share(got), rt.each(got)), (("v2", (("a", True), ("B", True), ("", False))), "2 von 3 behoben", "2 von 3 behoben (v2): ✓ a, ✓ B, ✗ ohne Karte"))
+        self.assertEqual([rt.share(rt.tally(x)) for x in (None, [], [t("A", True, "v1")])], ["", "", ""])
 
     def test_what_is_missing(self):
         done = [row("3k map", False) | {"version": "v2"}]
@@ -91,23 +102,47 @@ class Window(AppCase):
         w = self.open()
         self.assertEqual((w.rows[0].var_map.get(), str(w.btn_put.cget("state"))), ("3K Map", "disabled"))
         self.two(w)
-        self.assertIn("„bestätigt“", w.lbl_next.cget("text"))
+        self.assertIn("„teilweise behoben“. 1 von 2 behoben.", w.lbl_next.cget("text"))
         self.assertNotIn("retests", self.saved())                                               # noch nichts eingetragen
         w.btns[0].invoke()
         self.assertEqual(self.app.clipboard_get(), "Retested:\nworks now in f97c0bb9: 3K Map, new game\nstill there in f97c0bb9: 1400+ Map, new game\nNew: The Xindi are missing from the start.")
         d = self.saved()
-        self.assertEqual((d["status"], d["retested"], [(x["map"], x["works"]) for x in d["retests"]], d["desc"], d["link"]), ("bestätigt", "f97c0bb9", [("3K Map", True), ("1400+ Map", False)], "Alt", POST))
+        self.assertEqual((d["status"], d["retested"], [(x["map"], x["works"]) for x in d["retests"]], d["desc"], d["link"]), (cs.PARTLY, "f97c0bb9", [("3K Map", True), ("1400+ Map", False)], "Alt", POST))
         x, = d["adds"]
         self.assertEqual((x["by"], x["copied"], x["forum"], x["text"]), (rt.BY, True, False, self.app.clipboard_get()))
         w.btns[0].invoke()                                                                      # noch einmal kopieren trägt nichts doppelt ein
-        self.assertEqual((len(self.saved()["retests"]), len(self.saved()["adds"]), self.app.report_page.status), (2, 1, "bestätigt"))
+        self.assertEqual((len(self.saved()["retests"]), len(self.saved()["adds"]), self.app.report_page.status), (2, 1, cs.PARTLY))
         self.assertIn("with borders", w.lbl_left.cget("text"))
+        app, page = self.app, self.app.cases_page                                               # überall ein Nachtest, nirgends eine Nachmeldung
+        app.report_page.show_after()
+        page.fill()
+        self.assertEqual((page.tree.set(self.file.stem, "adds"), app.report_page.lbl_add.cget("text"), app.report_page.btn_add.cget("text")), ("🔁 1 offen", "1 Nachtest ist noch nicht weitergegeben.", followup.BUTTON))
+        for want, rows in ((followup.TEST_OPEN, (self.file.stem,)), (followup.OPEN, ())):
+            page.cmb.current(page.filters.index(want))
+            page.fill()
+            self.assertEqual(page.tree.get_children(), rows)
+        page.cmb.current(0)
+        page.fill()
+        other = followup.show(app, self.file.stem)
+        self.assertEqual([other.tree.set(i, "kind") for i in other.tree.get_children()], ["Nachtest"])
+        other.close()
         w.var_forum.set(True)
         w.ticked()
         self.assertTrue(self.saved()["adds"][0]["forum"])
+        page.fill()
+        self.assertEqual((page.tree.set(self.file.stem, "adds"), page._parts(page.app.known_cases[0], "adds")), ("🔁 1", [followup.GONE]))
         w.close()
         self.assertFalse(self.dialogs)
         self.assertIn("3K Map", rt.for_ai(self.app._retests))
+        self.assertTrue(page.tree.set(self.file.stem, "status").startswith("◐ "))
+        w = self.open()                                                                         # ein andermal, dieselbe Beta: die fehlende Karte
+        w.rows[0].var_map.set("1400+ Map")
+        w.rows[0].var_works.set("yes")
+        w.follow()
+        self.assertIn("2 von 2 behoben.", w.lbl_next.cget("text"))
+        self.assertTrue(w.record())
+        w.close()
+        self.assertEqual(self.saved()["status"], cs.TESTED)
 
     def test_nothing_without_a_result_and_a_question_before_closing(self):
         w = self.open()
@@ -151,6 +186,19 @@ class Window(AppCase):
             self.assertTrue(self.saved()["adds"][-1]["repo"])
             self.assertEqual(self.saved()["status"], cs.TESTED)
 
+    def test_partly_goes_to_the_repo_as_well(self):
+        w = rt.Window(self.app, self.file.stem, signin.Account(NoKey("Test")))
+        w.may = True
+        w.var_version.set("f97c0bb9")
+        w.btn_more.invoke()
+        for r, how in zip(w.rows, ("yes", "no")):
+            r.var_map.set(how)
+            r.var_works.set(how)
+        w.follow()
+        self.assertEqual(w.order(), "Status: Partly Fixed")
+        with mock.patch.object(rt.messagebox, "askyesnocancel", lambda *a, **k: False):
+            w.close()
+
     def wait(self, ready):
         end = time.time() + 10
         while not ready() and time.time() < end:
@@ -169,12 +217,12 @@ class Window(AppCase):
         w.var_version.set("f97c0bb9")
         self.two(w)
         self.assertTrue(w.record())
-        self.assertEqual((self.saved()["status"], app.case_id(create=False)), ("bestätigt", ""))
+        self.assertEqual((self.saved()["status"], app.case_id(create=False)), (cs.PARTLY, ""))
         w.tree.selection_set("0")
         with mock.patch.object(rt.messagebox, "askyesno", lambda *a, **k: True):
             w.drop()
         self.assertEqual([x["map"] for x in self.saved()["retests"]], ["1400+ Map"])
-        self.assertEqual(self.saved()["status"], "bestätigt")
+        self.assertEqual(self.saved()["status"], cs.PARTLY)
         w.close()
 
 

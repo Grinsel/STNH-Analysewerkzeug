@@ -6,6 +6,7 @@ nur auf Knopfdruck zu markierten Zeilen mit „Verdacht“.
   packs     Häppchen: Stufen derselben Eigenschaft bleiben zusammen
   read      Antwort der KI. Was sie nicht wörtlich belegen kann oder nachweislich nicht stimmt, zählt nicht
   second    Antwort von Claude auf die Gegenprüfung
+  Karten    Was das Werkzeug ohne KI für verdächtig hält, geht einzeln an die lokale KI und dann an Claude, siehe cards.py
   State     Zwischenstand auf der Platte (grosspruefung/<Fassung>_<Bereich>.json), nach jedem Häppchen gespeichert
   Window    Tabelle, Filter, Start und Halt. Entwürfe entstehen nur aus dem, was markiert ist
 
@@ -24,19 +25,26 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 
 import brand
+import buildings
 import cases as cs
 import civics
 import bundles
+import cards
 import collect
+import costmods
 import costs
 import councilors
 import councilstat
+import jobnames
 import lang
 import origins
 import places
 import proof
 import report as rp
 import textrefs
+import timeline
+import timelinewin
+import touchstones
 import traditions
 import traits
 import verdicts
@@ -46,11 +54,11 @@ from lang import tr
 from sweepbase import MAYBE, SURE
 from tips import tip
 
-AREAS = {"traits": traits, "civics": civics, "origins": origins, "councilors": councilors, "weapons": weapons, "traditions": traditions, "texts": textrefs}
+AREAS = {"traits": traits, "civics": civics, "origins": origins, "councilors": councilors, "weapons": weapons, "traditions": traditions, "texts": textrefs, "buildings": buildings, "jobs": jobnames, "costs": costmods, "saves": timeline}
 MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
 AUTO = "sweep"                                   # Kennzeichen im gespeicherten Fall
 SAYS = ("bestätigt", "widerlegt", "unklar")      # Urteil zu einem Verdacht
-WAITING = "wartet auf Urteil"                    # … und wenn es noch keines gibt. Die lokale KI ändert daran nichts, sie findet nur
+STAGES = (cards.FOUND, *cards.LOCAL.values(), *SAYS)         # Filter „Stand“: wo eine Karte gerade ist
 PROVEN = {verdicts.CLAUDE: "AI", verdicts.HAND: "the tester", verdicts.TEST: "a test in the game", verdicts.DEV: "the developers"}
 QUOTE, EXCUSED = "Zitat falsch", "nachweislich falsch"        # warum eine Behauptung der KI nicht zählt
 CHECK = 5                                        # Zeilen je Anfrage an Claude: Es sieht zu jeder selbst in den Dateien nach
@@ -170,11 +178,15 @@ def second_prompt(area, world, pack: list) -> str:
     items = []
     for n, g in enumerate(pack, 1):
         said = "\n".join(f"- {r['key']} ({r['place']}): {r['note']}" + (f" Zitat: {r['quote']}" if r.get("quote") else "") for r in g.rows[:6])
+        if g.own:
+            said += "".join(f"\nDie lokale KI sagt dazu „{x['says']}“: {x['why']} Zitat: {x['quote']}" for r in g.rows[:3] if (x := r.get("local") or {}).get("says"))
+            said += "".join(f"\n\nKarte:\n{cards.tell(c)}" for r in g.rows[:3] if (c := cards.load(r.get("card"))))
         items.append(f"## P{n}\n{'Vom Werkzeug ohne KI gefunden' if g.own else 'Behauptung der lokalen KI'} ({g.kind}):\n{said}\n\nEintrag:\n" + "\n\n".join(told(area, world, world.item(r["key"])) for r in g.rows[:3]))
     return f"""{MARK}, Gegenprüfung: {area.NAME}
 
 Es geht um Verdachtsfälle in der Stellaris-Mod „Star Trek: New Horizons“. Bei jedem steht, woher er kommt: von einer kleinen lokalen KI, viele ihrer Behauptungen sind falsch, oder vom Werkzeug selbst, das ohne KI nur an bestimmten Stellen nachsieht. Prüfe jeden streng nach.
 Der Arbeitsordner ist die Mod, das Grundspiel liegt daneben. Sieh mit Grep und Read nach, statt zu raten: Die Wirkung kann in Events, Bausteinen (inline_scripts) oder anderen Dateien stehen.
+Achte darauf, was belegt ist: „steht im Code“, „im Spielstand nachgezählt“ oder „nur in der Anzeige gesehen“. Eine Anzeige im Tooltip ist kein Beleg, dass etwas wirkt.
 {area.CONTEXT}
 
 Urteile:
@@ -229,12 +241,22 @@ class State:
         """Ergebnis der Prüfung ohne KI. Was es nicht mehr gibt, fällt auch bei der KI weg. Urteile von Claude bleiben, solange der Eintrag derselbe ist."""
         same = lambda f: (f.get("kind"), f.get("key"), f.get("cause"), f.get("mark"))
         judged = {same(f): f["claude"] for f in self.sure if f.get("claude")}
+        asked = {same(f): (f.get("card"), f["local"]) for f in self.sure if f.get("local")}
+        found = area.sure(world)
         self.sure = [{"level": f.level, "kind": f.kind, "key": f.key, "cause": f.cause, "note": f.note, "english": f.english, "place": f.place or f"{world.item(f.key).file}:{world.item(f.key).line}",
-                      "name": area.said(world, "german", world.item(f.key).base) or area.said(world, "english", world.item(f.key).base)} for f in area.sure(world)]
-        for f in self.sure:
+                      "name": area.said(world, "german", world.item(f.key).base) or area.said(world, "english", world.item(f.key).base)} for f in found]
+        for f, x in zip(self.sure, found):
             f["mark"] = self.mark(area, world, world.item(f["key"]))
-            if f["level"] == MAYBE and (said := judged.get(same(f))):
+            if f["level"] != MAYBE:
+                continue
+            if said := judged.get(same(f)):
                 f["claude"] = said
+            try:
+                f["card"] = cards.make(world, x).dump()
+            except cards.Refused:                            # ohne gültigen Beleg gibt es keine Karte, der Verdacht bleibt
+                continue
+            if (had := asked.get(same(f))) and self._same_card(had[0], f["card"]):
+                f["local"] = had[1]
         self.items = {k: v for k, v in self.items.items() if k in world.items}
         for k, v in self.items.items():                      # eine neue Fassung verschiebt oft nur die Zeilen
             t = world.items[k]
@@ -242,6 +264,21 @@ class State:
                 v["place"] = place
         self.version, self.total, self.skipped = version, len(world.items), world.skipped
         self.asked = sum(asks(area, world, t) for t in world.items.values()) if hasattr(area, "asks") else 0
+        self.save()
+
+    @staticmethod
+    def _same_card(a, b: dict) -> bool:
+        """Dieselbe Frage zu denselben Stellen? Verschobene Zeilen zählen nicht."""
+        bare = lambda c: (c.get("question"), c.get("proof"), c.get("date"), [(s.get("text"), s.get("game")) for s in c.get("spots", ())]) if isinstance(c, dict) else None
+        return bare(a) == bare(b)
+
+    def open_cards(self, model: str = "") -> list[dict]:
+        """Karten für die lokale KI: noch kein Urteil und noch keine Antwort. Kam von diesem Modell schon nichts Brauchbares, fragt es nicht noch einmal."""
+        return [f for f in self.sure if f.get("level") == MAYBE and not f.get("claude") and (c := cards.load(f.get("card"))) and not c.clear
+                and not (x := f.get("local") or {}).get("says") and (not x or x.get("model") != model)]
+
+    def answered(self, f: dict, got: dict, model: str) -> None:
+        f["local"] = (got or {"says": ""}) | {"model": model}
         self.save()
 
     @staticmethod
@@ -253,6 +290,8 @@ class State:
         def open_(t) -> bool:
             had = self.items.get(t.key, {})
             return had.get("mark") != self.mark(area, world, t) or bool(had.get("found")) and had.get("more", "") != self.extra(area, world, t)
+        if not area.CHECKS:                                  # keine Fragen zu Einträgen. Karten kann es trotzdem geben
+            return []
         return [t for t in sorted(world.items.values(), key=lambda t: (t.file, world.items[t.base].line, t.tier, t.line)) if asks(area, world, t) and open_(t)]
 
     @staticmethod
@@ -302,7 +341,7 @@ class Group:
 
     def find(self, edition: str, area: str) -> verdicts.Find:
         first = self.rows[0]
-        return verdicts.Find(edition, area, self.kind, self.cause, str(first.get("mark") or ""), verdicts.CERTAIN if self.level == SURE else verdicts.OWN if self.own else str(first.get("model") or ""))
+        return verdicts.Find(edition, area, self.kind, self.cause, str(first.get("mark") or ""), verdicts.CERTAIN if self.level == SURE else verdicts.OWN if self.own else str(first.get("model") or ""), self.local if self.own else "")
 
     @property
     def own(self) -> bool:
@@ -325,10 +364,31 @@ class Group:
         return self.said["by"] if self.said.get("by") in verdicts.SOURCES else verdicts.CLAUDE if self.said else ""
 
     @property
+    def local(self) -> str:
+        """Was die lokale KI zu dieser Karte sagt. Hat sie den Verdacht selbst gemeldet, ist es ein Ja."""
+        return cards.YES if not self.own else "" if self.level == SURE else cards.together([(r.get("local") or {}).get("says", "") for r in self.rows])
+
+    @property
+    def stage(self) -> str:
+        """Wo die Karte gerade ist, siehe STAGES."""
+        return self.says or cards.LOCAL.get(self.local, cards.FOUND)
+
+    @property
+    def folded(self) -> bool:
+        """Die lokale KI sagt „nein“, sonst noch niemand etwas: bleibt da, steht aber nur unter seinem eigenen Stand."""
+        return self.level == MAYBE and self.own and self.local == cards.NO and not self.says
+
+    @property
+    def trail(self) -> str:
+        """Der ganze Weg der Karte."""
+        way = [cards.FOUND] * self.own + [cards.LOCAL.get(self.local, "")] * bool(self.local) + [f"{tr(self.says)} ({tr(self.by)})"] * bool(self.says)
+        return " → ".join(tr(x) for x in way)
+
+    @property
     def standing(self) -> str:
         """Zelle „Urteil“. Sie ist nie leer."""
         if not self.says:
-            return tr(SURE if self.level == SURE else WAITING)
+            return tr(SURE if self.level == SURE else self.stage)
         return f"{tr('kein Fehler' if self.level == SURE and self.refuted else self.says)} ({tr(self.by)})"
 
     def ids(self) -> dict[str, str]:
@@ -377,7 +437,7 @@ def draft(area, g: Group, version: str, edition: str) -> dict:
     return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": desc[0], "desc": "\n".join(desc).strip(), "status": "Entwurf", "auto": AUTO, "proof": proof.SURE if sure else proof.CLAUDE if g.says == SAYS[0] else "", "log_ids": g.ids(),
             "terms": ", ".join(dict.fromkeys(r["key"] for r in g.rows[:5])),
             "task": "Prüfe, ob das wirklich ein Fehler ist oder so gewollt sein kann. Vergleiche mit dem Grundspiel.",
-            "bugreport": {"edition": edition, "vars": {"title": f"{area.ENGLISH} {first['key']}: {first['english'].split('. ')[0]}"[:90], "what_where": f"{file}, line {line}", "mod_version": version},
+            "bugreport": {"edition": edition, "vars": {"title": f"{area.ENGLISH} {first['key']}: {first['english'].split('. ')[0]}"[:90], "what_where": f"{file}, line {line}" if file else first["place"], "mod_version": version},
                           "txt": {"problem": "\n".join(problem)}}}
 
 
@@ -435,7 +495,10 @@ class Window(tk.Toplevel):
         hit = ttk.Frame(f)
         hit.pack(fill="x", pady=(4, 0))
         tip(ttk.Button(hit, text="Trefferquote …", style="Small.TButton", command=lambda: Rates(self)), "Wie oft stimmen die Funde? Je Modell und Art der Frage").pack(side="right", anchor="n")
+        self.btn_stones = tip(ttk.Button(hit, text="Prüfsteine …", style="Small.TButton", command=self.stones), "Finden die Regeln die bekannten Fehler wieder, und wie oft liegen sie daneben? Ohne KI")
+        self.btn_stones.pack(side="right", anchor="n", padx=(0, 6))
         self.btn_council = tip(ttk.Button(hit, text="Rat im Spielstand …", style="Small.TButton", command=self.council), "Wie viele Ratsmitglieder ab Stufe 4 haben keine Unterklasse? Nur lesen")
+        self.btn_saves = tip(ttk.Button(hit, text="Spielstände auswerten …", style="Small.TButton", command=self.saves), "Mehrere Spielstände desselben Spiels: Wer geht bankrott, wem fehlt etwas, wer verliert Schiffe? Nur lesen")
         self.var_rate = tk.StringVar(self)
         self.rate = ttk.Frame(hit)
         self.rate.pack(side="left", fill="x", expand=True)
@@ -453,9 +516,14 @@ class Window(tk.Toplevel):
             ttk.Label(find, text=text).pack(side="left")
             box.pack(side="left", padx=(4, 10))
             box.bind("<<ComboboxSelected>>", lambda e: self.every())
+        self.cmb_stage = ttk.Combobox(find, state="readonly", width=20, values=[tr(x) for x in (self.ALL, *STAGES)])
+        self.cmb_stage.current(0)
+        ttk.Label(find, text="Stand:").pack(side="left")
+        self.cmb_stage.pack(side="left", padx=(4, 10))
+        self.cmb_stage.bind("<<ComboboxSelected>>", lambda e: self.every())
         ttk.Label(find, text="Suche:").pack(side="left")
         self.var_search = tk.StringVar(self)
-        ttk.Entry(find, textvariable=self.var_search, width=30).pack(side="left", padx=4)
+        ttk.Entry(find, textvariable=self.var_search, width=22).pack(side="left", padx=4)
         self.var_search.trace_add("write", lambda *_: self.every())
         self.btn_bundle = tip(ttk.Button(find, text="💡 Sammelfälle vorschlagen …", command=self.bundle, state="disabled"), "Welche Funde gehören zusammen? Ohne KI, angelegt wird erst auf deinen Klick")
         self.btn_bundle.pack(side="right")
@@ -501,6 +569,7 @@ class Window(tk.Toplevel):
         self.area_id, self.edition = name, self.app.edition
         self.book = verdicts.Book(self.app.app_dir / "grosspruefung" / "urteile.json")
         self.world, self.only = None, None
+        timeline.FILE = self.app.app_dir / "grosspruefung" / f"{self.app.edition}_verlauf.json"
         kinds = list(dict.fromkeys([*self.area.KINDS] + [c[0] for c in self.area.CHECKS.values()]))
         self.kinds = [self.ALL, *kinds]
         self.cmb_kind.configure(values=[tr(k) for k in self.kinds])
@@ -508,6 +577,23 @@ class Window(tk.Toplevel):
         self.regroup()
         self.tell_state()
         self.btn_council.pack(side="right", anchor="n", padx=(0, 6)) if name == "traits" else self.btn_council.pack_forget()
+        self.btn_saves.pack(side="right", anchor="n", padx=(0, 6)) if name == "saves" else self.btn_saves.pack_forget()
+
+    def saves(self):
+        old = next((w for w in self.winfo_children() if isinstance(w, timelinewin.Window)), None)
+        old.lift() if old else timelinewin.Window(self)
+
+    def saves_changed(self):
+        """Neue Funde aus den Spielständen. Dafür muss niemand die Mod einlesen."""
+        if self.area is timeline and not self.running:
+            self.world = None
+            self.state_.checked(timeline, timeline.build(), rp.mod_hash(self.app.version))
+            self.regroup()
+            self.tell_state()
+
+    def stones(self):
+        old = next((w for w in self.winfo_children() if isinstance(w, touchstones.Window)), None)
+        old.lift() if old else touchstones.Window(self)
 
     def council(self):
         old = next((w for w in self.winfo_children() if isinstance(w, councilstat.Window)), None)
@@ -519,7 +605,7 @@ class Window(tk.Toplevel):
         text = [f"{st.total} Einträge geprüft ohne KI, {done} davon auch mit der lokalen KI." if self.area.CHECKS else f"{st.total} Einträge geprüft ohne KI. Mehr braucht es in diesem Bereich nicht."] if st.version else ["Noch nichts geprüft."]
         if st.version and not st.sure:
             text.append("Ohne KI wurde hier nichts gefunden.")
-        if self.area.CHECKS and self.world is not None and not self.running and not extra and (n := len(packs(st.todo(self.area, self.world)))):      # rechnet über alle Einträge, darum nicht mitten im Lauf
+        if self.world is not None and not self.running and not extra and (n := len(packs(st.todo(self.area, self.world))) + len(st.open_cards(self.app.cmb_model.get().strip()))):      # rechnet über alle Einträge, darum nicht mitten im Lauf
             pace = self.app.cfg.get("sweep_pace")
             secs = pace.get(self.app.cmb_model.get().strip(), 0) if isinstance(pace, dict) else 0
             text.append(f"Mit der lokalen KI wären es noch {n} Häppchen, etwa {max(1, round(n * secs / 60))} Minuten." if secs else f"Mit der lokalen KI wären es noch {n} Häppchen. Wie lange das etwa dauert, steht nach dem ersten da.")
@@ -534,7 +620,7 @@ class Window(tk.Toplevel):
         if self.winfo_exists():
             busy = self.app._busy
             self.btn_sure.configure(state="disabled" if busy else "normal")
-            self.btn_ai.configure(state="disabled" if busy or not self.area.CHECKS else "normal")
+            self.btn_ai.configure(state="disabled" if busy or not (self.area.CHECKS or self.state_.open_cards()) else "normal")
             self.cmb_area.configure(state="disabled" if busy else "readonly")
             self.btn_stop.configure(state="normal" if self.running and not self.stop else "disabled")
             self.after(300, self._look)
@@ -550,6 +636,7 @@ class Window(tk.Toplevel):
         if self.world is None or self.world_of is not app.search:
             app.q.put(("info", "Großprüfung: Lese alle Einträge …"))
             self.world, self.world_of = self.area.build(app.deps_page.index(), app.index, game), app.search
+            self.world.shelf = cards.Shelf(game)
             self.state_.checked(self.area, self.world, rp.mod_hash(app.version))
         return self.world
 
@@ -609,7 +696,7 @@ class Window(tk.Toplevel):
             winhelp.stay_awake()                             # gilt, solange dieser Hintergrund-Lauf besteht
             world = self._build()
             app.q.put(("callback", self._more))
-            queue = [(p, False) for p in packs(self.state_.todo(area, world))]
+            queue = [(p, False) for p in packs(self.state_.todo(area, world))] + [(f, True) for f in self.state_.open_cards(model)]      # erst die Einträge, dann je Karte eine Frage
             count, left, spent, failed, silent = len(queue), len(queue), 0.0, 0, 0
             self.idle = not queue
             while queue and not self.stop and not app._cancel:
@@ -624,14 +711,19 @@ class Window(tk.Toplevel):
                 pack, again = queue.pop(0)
                 rest = f", noch etwa {max(1, round(spent / (count - left) * left / 60))} Minuten" if count > left else ""
                 say(f"Häppchen {min(count, count - left + 1)} von {count}{rest}. Gespeichert wird nach jedem.", f"MIDAS: {min(count, count - left + 1)} von {count}")
-                t0 = time.time()
+                t0, card = time.time(), cards.load(pack["card"]) if isinstance(pack, dict) else None
                 try:
-                    answer = complete("ollama", prompt(area, world, pack))
+                    answer = complete("ollama", cards.prompt(MARK, area.NAME, area.CONTEXT, card, lang.ANSWER_IN[lang.current]) if card else prompt(area, world, pack))
                     failed = 0
                 except Exception:  # noqa: BLE001
                     failed += 1
                     if app._cancel or failed >= 2:           # beim zweiten Mal in Folge liegt es nicht am Häppchen
                         raise
+                    continue
+                if card:
+                    self.state_.answered(pack, cards.read(card, answer, quoted), model)
+                    spent, left = spent + time.time() - t0, left - 1
+                    app.q.put(("callback", self._more))
                     continue
                 got = read(area, world, pack, answer)
                 self.state_.add(area, world, got, model)
@@ -650,8 +742,9 @@ class Window(tk.Toplevel):
 
     # ---------- Schritt 3: Claude, nur auf Knopfdruck ----------
     def doubtful(self) -> list[Group]:
-        """Markierte Zeilen mit Verdacht, zu denen es noch kein Urteil gibt."""
-        return [g for g in self.chosen() if g.level == MAYBE and not g.says]
+        """Markierte Zeilen mit Verdacht, zu denen es noch kein Urteil gibt. Dazu je Regel ein paar, zu denen die lokale KI „nein“ sagt."""
+        mine = [g for g in self.chosen() if g.level == MAYBE and not g.says]
+        return mine + cards.sample(self.found, mine)
 
     @staticmethod
     def requests(n: int) -> int:
@@ -664,8 +757,8 @@ class Window(tk.Toplevel):
         if not app.engine_ready("claude"):
             self.tell_state("Claude Code wurde nicht gefunden.")
             return
-        n = self.requests(len(rows))
-        if not messagebox.askyesno("Von Claude gegenprüfen", f"Markierte Zeilen mit Verdacht: {len(rows)}\nAnfragen an Claude: {n}\n\nDas kostet Kontingent. Claude sieht dabei in den Dateien von Mod und Grundspiel nach. "
+        n, extra = self.requests(len(rows)), len(rows) - sum(g.level == MAYBE and not g.says for g in self.chosen())
+        if not messagebox.askyesno("Von Claude gegenprüfen", f"Markierte Zeilen mit Verdacht: {len(rows) - extra}\n" + (f"Dazu Stichproben, zu denen die lokale KI „nein“ sagt: {extra}\n" if extra else "") + f"Anfragen an Claude: {n}\n\nDas kostet Kontingent. Claude sieht dabei in den Dateien von Mod und Grundspiel nach. "
                                    "Nach jeder Anfrage wird gespeichert.", default="no", parent=self):
             return
         self.stop, wanted = False, [self._id(g) for g in rows]
@@ -721,7 +814,7 @@ class Window(tk.Toplevel):
     def _ai_done(self, silent: str):
         if not self.winfo_exists():
             return
-        left = self.world and len(self.state_.todo(self.area, self.world))
+        left = self.world and len(self.state_.todo(self.area, self.world)) + len(self.state_.open_cards(self.app.cmb_model.get().strip()))
         self.badge.configure(text="")
         self.regroup()
         n = sum(g.level != SURE and not g.says for g in self.found)
@@ -803,6 +896,7 @@ class Window(tk.Toplevel):
         if only is not None and self.only != only:
             self.cmb_level.current(0)
             self.cmb_kind.current(0)
+            self.cmb_stage.current(0)
             self.var_search.set("")                          # ruft every() ohne Angabe auf, darum erst danach merken
             self.tree.table.clear()
         self.only = only
@@ -822,7 +916,9 @@ class Window(tk.Toplevel):
     def visible(self, g: Group) -> bool:
         if self.only is not None and (g.level == SURE or g.says or g.find(self.edition, self.area_id).model != self.only):
             return False
-        level, kind = (self.ALL, SURE, MAYBE)[self.cmb_level.current()], self.kinds[max(0, self.cmb_kind.current())]
+        level, kind, stage = (self.ALL, SURE, MAYBE)[self.cmb_level.current()], self.kinds[max(0, self.cmb_kind.current())], (self.ALL, *STAGES)[self.cmb_stage.current()]
+        if stage != self.ALL and (g.level == SURE or g.stage != stage) or stage == self.ALL and g.folded and self.only is None:
+            return False
         text = " ".join([g.kind, g.cause, *(f"{r['key']} {r['name']} {r['note']} {r['place']}" for r in g.rows)]).lower()
         return level in (self.ALL, g.level) and kind in (self.ALL, g.kind) and all(w in text for w in self.var_search.get().lower().split())
 
@@ -854,11 +950,26 @@ class Window(tk.Toplevel):
         ask = self.doubtful()
         self.btn_claude.configure(text=f"☁ Von Claude gegenprüfen (Anfragen: {self.requests(len(ask))})" if ask else "☁ Von Claude gegenprüfen", state="normal" if ask and not self.app._busy else "disabled")
         count = {x: sum(g.level == x for g in self.found) for x in (SURE, MAYBE)}
+        folded = sum(g.folded for g in self.found) if self.cmb_stage.current() == 0 and self.only is None else 0
         self.var_count.set(("1 Entwurf wird angelegt." if len(new) == 1 else f"{len(new)} Entwürfe werden angelegt, einer je Zeile.") if new else "Dafür gibt es schon einen Fall." if any(g.known for g in sel) else "Kein Fehler. Stimmt das nicht, zuerst das Urteil ändern." if any(g.level == SURE and g.refuted for g in sel) else "Widerlegt. Stimmt das nicht, zuerst das Urteil ändern." if sel else
-                           f"{count[SURE]} sichere Zeilen, {count[MAYBE]} mit Verdacht. Mehrere auswählen: Strg oder Umschalt + Klick.")
+                           f"{count[SURE]} sichere Zeilen, {count[MAYBE]} mit Verdacht. Zugeklappt, weil die lokale KI „nein“ sagt: {folded}." if folded else f"{count[SURE]} sichere Zeilen, {count[MAYBE]} mit Verdacht. Mehrere auswählen: Strg oder Umschalt + Klick.")
         g = sel[0] if len(sel) == 1 else None
         said = g and (g.said or next((r["claude"] for r in g.rows if r.get("claude")), None))
-        self.app._set_text(self.txt, "" if g is None else (f"{tr(said.get('by') or 'Claude')}: {tr(said['says'])}. {said.get('why', '')}\n\n" if said else "") + "\n".join(f"{r['key']}  ({r['place']})\n   {tr(r['note'])}" + (f"\n   Zitat: {r['quote']}" if r.get("quote") else "") + (f"\n   {tr('Die lokale KI meldet dasselbe')}: {r['also']}" if r.get("also") else "") for r in g.rows[:40]))
+        self.app._set_text(self.txt, "" if g is None else (f"{tr(said.get('by') or 'Claude')}: {tr(said['says'])}. {said.get('why', '')}\n\n" if said else "") + "\n".join(f"{r['key']}  ({r['place']})\n   {tr(r['note'])}" + (f"\n   Zitat: {r['quote']}" if r.get("quote") else "") + (f"\n   {tr('Die lokale KI meldet dasselbe')}: {r['also']}" if r.get("also") else "") for r in g.rows[:40]) + self._card(g))
+
+    @staticmethod
+    def _card(g: Group) -> str:
+        """Was die Karte dazu sagt: Weg, Beleg, Antwort der lokalen KI und Stellen."""
+        card = cards.load(g.rows[0].get("card")) if g.level == MAYBE else None
+        if g.level == SURE:
+            return ""
+        out = ["", f"{tr('Stand')}: {g.trail}"]
+        if card:
+            out.append(f"{tr('Beleg')}: {tr(card.proof)}" + (f" ({card.date})" if card.date else ""))
+        out += [f"{tr(cards.LOCAL[x['says']])}. {x['why']} „{x['quote']}“" for r in g.rows[:3] if (x := r.get("local") or {}).get("says")]
+        if card:
+            out.append(f"{tr('Stellen')}: " + ", ".join((tr("Grundspiel") + " " if s.game else "") + s.place for s in card.spots))
+        return "\n" + "\n".join(out)
 
     def collect(self):
         """Alle markierten Funde in einen Fall, neu oder an einen bestehenden."""
@@ -961,9 +1072,9 @@ class Rates(tk.Toplevel):
                                        "Widersprechen sie sich, gelten die Entwickler vor dem Test und der Test vor Claude.", style="Muted.TLabel")).pack(fill="x", pady=(0, 8))
         ttk.Button(f, text="Schließen", command=self.destroy).pack(side="bottom", anchor="e", pady=(10, 0))
         self.tree = app._tree(f, [("model", "Modell", 190, False), ("kind", "Art", 190, True), ("yes", "bestätigt", 80, False), ("no", "widerlegt", 80, False), ("unclear", "unklar", 70, False), ("left", "ohne Urteil", 90, False), ("rate", "Quote", 70, False)], name="rates")
-        got = win.rates()
+        got = win.rates() | verdicts.stages(win.book, win.edition, win.area_id)
         for (model, kind), r in sorted(got.items(), key=lambda x: (x[0][0] == verdicts.OWN, x[0][0], x[0][1] != "", x[0][1])):
-            self.tree.insert("", "end", values=(tr(model) if model == verdicts.OWN else model or "?", tr(kind) if kind else tr("alle zusammen"), r.yes, r.no, r.unclear, r.left, r.percent or "–"))
+            self.tree.insert("", "end", values=(tr(model) if model == verdicts.OWN or model in cards.LOCAL.values() else model or "?", tr(kind) if kind else tr("alle zusammen"), r.yes, r.no, r.unclear, r.left, r.percent or "–"))
         self.bind("<Escape>", lambda e: self.destroy())
         app.apply_theme()
 

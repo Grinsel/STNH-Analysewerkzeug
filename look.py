@@ -70,7 +70,8 @@ CALL, CALL_LIT, CALL_INK = "#ffb24a", "#ffc879", "#1b1f24"      # Orange für de
 
 NEW, SEEN, BUSY, DONE, NO, DRAFT = ("#b34700", "#ffffff"), ("#f2c200", "#1b1f24"), ("#7cc8f5", "#1b1f24"), ("#1a7f37", "#ffffff"), ("#8c1c3a", "#ffffff"), ("#5d6675", "#ffffff")
 NEAR = ("#a6e3a1", "#1b1f24")                     # hellgrün: fast fertig. Unterscheidet sich auch bei Farbschwäche von allen anderen
-PILLS = {"Entwurf": DRAFT, "bereit": BUSY, "gemeldet": NEW, "bestätigt": SEEN, "angenommen": BUSY, "in Entwicklung behoben": BUSY, "bitte nachtesten": BUSY, "Tester sagt: behoben": NEAR,
+HALF = ("#8822ff", "#ffffff")                     # violett: teilweise. Dieselbe Farbe wie im Berichte-Repo, für beide nachgerechnet
+PILLS = {"Entwurf": DRAFT, "bereit": BUSY, "gemeldet": NEW, "bestätigt": SEEN, "angenommen": BUSY, "in Entwicklung behoben": BUSY, "bitte nachtesten": BUSY, "teilweise behoben": HALF, "Tester sagt: behoben": NEAR,
          "so gewollt": NO, "Bedienfehler": NO, "abgelehnt": NO, "behoben": DONE}
 SAFE_PILLS = {DONE: ("#0b4f96", "#ffffff"), NO: ("#4a1238", "#ffffff")}
 SKY = ("#0a1030", "#24407f")                     # Verlauf der Kopfzeile, in allen Farben gleich

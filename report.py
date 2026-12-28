@@ -17,6 +17,7 @@ import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import cleansave
 import guard
 
 DISCORD_LIMIT = 2000      # je Nachricht, Leerzeichen und Zeilenumbrüche zählen mit
@@ -368,9 +369,10 @@ def split_message(text: str, limit: int = MSG_LIMIT) -> list[str]:
     return [text] if msg_len(text) <= limit else list(_split(text, limit))
 
 
-def make_package(report: Report, base: Path, clean=None) -> Path:
+def make_package(report: Report, base: Path, clean=None, left: list[Path] | None = None) -> Path:
     """Legt einen Ordner mit Text und allen Anhängen an (zum Hineinziehen in Discord).
-    clean(Pfad) bereinigt jede Datei im Paket, die Originale bleiben unberührt."""
+    clean(Pfad) bereinigt jede Datei im Paket, die Originale bleiben unberührt. Spielstände gehen immer nur ohne Spielernamen mit.
+    left: dort stehen danach die Spielstände, die nicht dabei sind, weil sich die Namen nicht sicher herausnehmen ließen."""
     slug = re.sub(r"[^\w\-]+", "_", report.title.strip())[:40].strip("_") or "bugreport"
     name = f"{time.strftime('%Y-%m-%d_%H%M')}_{slug}"
     folder, n = base / name, 1
@@ -383,8 +385,16 @@ def make_package(report: Report, base: Path, clean=None) -> Path:
         text += [f"===== NACHRICHT {i} =====", p, ""]
     (folder / "bugreport.txt").write_text("\n".join(text), encoding="utf-8")
     for src in [p for p in report.saves if p not in report.save_links] + report.screenshots + report.files:
-        if src.is_file():
+        if not src.is_file():
+            continue
+        if src.suffix.lower() != ".sav":
             shutil.copy2(src, folder / src.name)
+            continue
+        try:
+            cleansave.copy(src, folder / src.name)
+        except cleansave.Unknown:
+            if left is not None:
+                left.append(src)
     if report.is_short():
         (folder / DETAILS).write_text(f"# {report.full_title()}\n\n{report.body()}\n", encoding="utf-8")
     for name, text in report.excerpts.items():
