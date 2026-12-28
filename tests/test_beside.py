@@ -129,6 +129,23 @@ class Beside(test_sweep.InTheTool):
         self.wait()
         self.assertEqual(len(self.win.state_.items), self.win.state_.total)
 
+    def test_a_late_answer_of_the_cancelled_run_counts_no_more(self):
+        """Die Antwort der abgebrochenen Anfrage kommt erst, wenn schon der nächste Lauf arbeitet."""
+        app, late, quick = self.app, threading.Event(), self.answer
+        self.start()
+        app.cancel()
+        self.answer = lambda p: late.wait(30) and quick(p)                                    # der neue Lauf wartet, der alte bekommt jetzt seine Antwort
+        self.win.run_ai()
+        self.go.set()
+        end = time.time() + 1
+        while time.time() < end:
+            app.update()
+            time.sleep(.01)
+        self.assertEqual((len(self.win.state_.items), app._busy), (0, True))
+        late.set()
+        self.wait()
+        self.assertEqual((len(self.win.state_.items), self.errors), (self.win.state_.total, []))
+
     def test_new_cases_are_noticed(self):
         app = self.app
         app.main.select(app.page_cases)
