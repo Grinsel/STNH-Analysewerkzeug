@@ -12,6 +12,7 @@ from unittest import mock
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import attach as a  # noqa: E402
+import casereport  # noqa: E402
 import cleansave  # noqa: E402
 import report as rp  # noqa: E402
 import signin  # noqa: E402
@@ -77,15 +78,38 @@ class ForTheClipboard(Case):
         one, two, odd = save(self.dir / "autosave.sav"), save(self.dir / "b" / "autosave.sav"), save(self.dir / "fremd.sav", REST)
         before = [p.read_bytes() for p in (one, two, odd)]
         good, left = cleansave.several([one, pic, odd, two], self.dir / "out")
-        self.assertEqual(([p.name for p in good], left, good[1]), (["autosave.sav", "a.png", "autosave.sav"], [odd], pic))
+        self.assertEqual(([p.name for p in good], left), (["autosave.sav", "picture_1.png", "autosave.sav"], [odd]))
         for p in (good[0], good[2]):
             self.assertTrue(p.is_relative_to(self.dir / "out"))
             with zipfile.ZipFile(p) as z:
                 self.assertNotIn(b"Kirk", z.read("gamestate"))
         self.assertEqual([p.read_bytes() for p in (one, two, odd)], before)
         self.assertNotEqual(cleansave.several([one], self.dir / "out")[0], good[:1])         # nie in einen alten Ordner
-        self.assertEqual(cleansave.several([pic], self.dir / "neu"), ([pic], []))
+        plain = self.dir / "liste.csv"
+        plain.write_bytes(b"x")
+        self.assertEqual(cleansave.several([plain], self.dir / "neu"), ([plain], []))
         self.assertFalse((self.dir / "neu").exists())
+        (copy,), _ = cleansave.several([pic], self.dir / "neu")
+        self.assertEqual((copy.name, copy.read_bytes(), pic.read_bytes()), ("picture_1.png", b"x", b"x"))
+
+    def test_the_name_of_a_picture_never_leaves(self):
+        d = self.dir
+        shots = [d / n for n in ("Bild von Max.png", "picture_1.png", "Handy.JPG")]
+        for p in (*shots, d / "Max.webp"):
+            p.write_bytes(p.name.encode())
+        said = "See Bild von Max.png and `picture_1.png`, C:\\x\\handy.jpg. Max.webp shows it, not NichtHandy.jpg"
+        r = casereport.compose({"title": "Bild von Max.png is wrong"}, {"problem": said}, False, screenshots=shots, files=[d / "Max.webp"])
+        self.assertEqual((r.title, r.problem), ("picture_1.png is wrong", "See picture_1.png and `picture_2.png`, C:\\x\\picture_3.jpg. picture_4.webp shows it, not NichtHandy.jpg"))
+        folder = rp.make_package(r, d / "paket")
+        self.assertEqual({p.name: p.read_bytes() for p in rp.attachments(folder)}, {"picture_1.png": b"Bild von Max.png", "picture_2.png": b"picture_1.png", "picture_3.jpg": b"Handy.JPG", "picture_4.webp": b"Max.webp"})
+        self.assertNotIn("Max", (folder / "bugreport.txt").read_text(encoding="utf-8"))
+        kit = a.gather(r, d / "repo", 7)
+        self.assertEqual(sorted(p.name for p in kit.files), ["picture_1.png", "picture_2.png", "picture_3.jpg", "picture_4.webp.zip"])
+        with zipfile.ZipFile(kit.others[0]) as z:
+            self.assertEqual(z.namelist(), ["picture_4.webp"])
+        part = a.gather(rp.Report(screenshots=shots[1:]), d / "repo", 7, names=r.pictures)      # eines abgewählt: Die Nummern im Text stimmen weiter
+        self.assertEqual([p.name for p in part.pictures], ["picture_2.png", "picture_3.jpg"])
+        self.assertTrue(all(p.is_file() for p in shots))
 
     def test_a_save_in_other_packing(self):
         """Als .zip angehängt ginge ein Spielstand sonst mit Namen hinaus, im Paket und ins Berichte-Repo."""
@@ -127,7 +151,7 @@ class Folder(Case):
             kit = a.gather(rp.Report(screenshots=[d / "Bild von Max.png", d / "groß.jpg", d / "b.webp"], saves=[good, odd, linked], save_links={linked: "x"}, files=[d / n for n in ("liste.csv", "text.yml", "minidump.dmp", "absturz.zip", "weg.txt")]), d / "out", 7)
         self.assertEqual(sorted(p.name for p in kit.folder.iterdir()), sorted(p.name for p in kit.files))
         self.assertEqual([p.name for p in kit.pictures], ["picture_1.png"])
-        self.assertEqual(sorted(p.name for p in kit.others), ["b.webp.zip", "fremd.sav", "gut.zip", "liste.csv", "text.yml.txt"])
+        self.assertEqual(sorted(p.name for p in kit.others), ["fremd.sav", "gut.zip", "liste.csv", "picture_3.webp.zip", "text.yml.txt"])
         self.assertEqual(kit.page, ["fremd.sav"])            # hier nicht bereinigt: über die Seite
         self.assertEqual(sorted(x.split(" (")[0] for x in kit.left), ["absturz.zip", "groß.jpg", "minidump.dmp", "weg.txt"])
         self.assertTrue(all((d / n).exists() for n in ("minidump.dmp", "groß.jpg", "gut.sav")))

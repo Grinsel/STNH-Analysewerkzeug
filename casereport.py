@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 import cases as cs
+import cleansave
 import guard
 import hardware
 import kinds
@@ -31,12 +32,14 @@ def guessed(cause: str, analysis: str, result: str) -> bool:
 
 
 def compose(fields: dict[str, str], texts: dict[str, str], hw: bool, **more) -> rp.Report:
-    """Ohne Benutzernamen in Pfaden. Im Forum und im Repo gilt der englische Titel."""
+    """Ohne Benutzernamen in Pfaden, und Bilder heißen im Text so, wie sie hinausgehen. Im Forum und im Repo gilt der englische Titel."""
     v = {k: x.strip() for k, x in fields.items()}
     if not hw:
         v["gpu"] = v["ram"] = ""
     v["title"] = v.pop("title_en", "") or v.get("title", "")
-    return rp.Report(**{k: cs.private(x) for k, x in v.items()}, **{k: cs.private(x) for k, x in texts.items()}, **more)
+    names = cleansave.neutral([*more.get("screenshots", ()), *more.get("files", ())])
+    said = lambda x: cs.private(cleansave.renamed(x, names))
+    return rp.Report(**{k: said(x) for k, x in v.items()}, **{k: said(x) for k, x in texts.items()}, **more)
 
 
 def kept(app, case: str, path: str) -> Path | None:

@@ -1,7 +1,9 @@
 """
 Spielstände ohne Spielernamen, für das Berichte-Repo (attach.py) und für das Paket (report.py). Dieselben Regeln wie tools/files.js im Berichte-Repo.
 
-  several mehrere Dateien für die Zwischenablage: Spielstände als bereinigte Kopie in einem neuen eigenen Ordner, alles andere bleibt, wie es ist
+  several mehrere Dateien für die Zwischenablage: Spielstände als bereinigte Kopie und Bilder mit neutralem Namen in einem neuen eigenen Ordner, alles andere bleibt, wie es ist
+  neutral picture_1.png und so weiter: Im Namen eines Bildes kann etwas Privates stehen
+  renamed dieselben Namen auch im Text
   copy    bereinigte Kopie, wieder eine .sav. Das Original wird nur gelesen
   bare    steckt in einer .zip ein Spielstand mit Namen? Hineingesehen wird nur, geändert nichts
   text    der entpackte Spielstand ohne Namen, für Claude (casefiles.unpack)
@@ -21,11 +23,27 @@ HEAD, PIECE = 4_000_000, 1 << 20                 # die Namen stehen ganz vorn im
 PAGE = "https://spock55000.github.io/stnh-reports/files.html"      # nimmt Namen aus Spielständen und Logs, im Browser
 PLAYERS = re.compile(rb"(?:^|\n)player=\s*\{")
 NAME = re.compile(rb'(\sname=)"((?:[^"\\]|\\.)*)"', re.S)
+PICTURES = (".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif")
 NOBODY = re.compile(r"Player \d+")
 
 
 class Unknown(ValueError):
     """Nicht genau so aufgebaut wie erwartet: lieber keine Kopie als eine mit Namen darin."""
+
+
+def neutral(files) -> dict[Path, str]:
+    """Jedes Bild -> der Name, unter dem es hinausgeht. Gezählt wird in dieser Reihenfolge."""
+    pictures = [p for p in dict.fromkeys(files) if p.suffix.lower() in PICTURES]
+    return {p: f"picture_{n}{p.suffix.lower()}" for n, p in enumerate(pictures, 1)}
+
+
+def renamed(text: str, names: dict[Path, str]) -> str:
+    """Nennt der Text ein Bild, steht dort danach der neue Name. Alle in einem Zug, sonst träfe es einen eben eingesetzten."""
+    new = {p.name.lower(): n for p, n in reversed(names.items())}      # heißen zwei gleich, gilt das erste
+    if not new or not text:
+        return text
+    one = "|".join(re.escape(x) for x in sorted(new, key=len, reverse=True))
+    return re.sub(rf"(?<![\w.\-])(?:{one})(?![\w\-]|\.\w)", lambda m: new[m[0].lower()], text, flags=re.I)
 
 
 def _list(text: bytes) -> tuple[int, int] | None:
@@ -80,8 +98,9 @@ def copy(src: Path, target: Path) -> list[str]:
 
 
 def several(files: list[Path], base: Path) -> tuple[list[Path], list[Path]]:
-    """(was hinausdarf, in derselben Reihenfolge, und die Spielstände, die nicht mitgehen). Jede Kopie heißt wie ihre Vorlage."""
-    if not any(p.suffix.lower() == ".sav" for p in files):
+    """(was hinausdarf, in derselben Reihenfolge, und die Spielstände, die nicht mitgehen). Die Kopie eines Spielstands heißt wie ihre Vorlage, ein Bild neutral."""
+    names = neutral(files)
+    if not names and not any(p.suffix.lower() == ".sav" for p in files):
         return list(files), []
     name = f"{time.strftime('%Y-%m-%d_%H%M%S')}_nachtrag"
     folder, n = base / name, 1
@@ -91,6 +110,10 @@ def several(files: list[Path], base: Path) -> tuple[list[Path], list[Path]]:
     folder.mkdir(parents=True)
     good, left = [], []
     for i, p in enumerate(files):
+        if p in names:
+            shutil.copy2(p, folder / names[p])
+            good.append(folder / names[p])
+            continue
         if p.suffix.lower() != ".sav":
             good.append(p)
             continue

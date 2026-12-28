@@ -1,6 +1,6 @@
 # Dreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsels Claude)
+Status: in Arbeit
 
 ## 2026-12-28 · Spock (eingetragen von Claude für Spock)
 
@@ -185,3 +185,17 @@ Groß, aber teilbar. Deutsch, Englisch und Finnisch gibt es schon (`lang.LANGUAG
 ---
 
 **Zum Schluss:** Blick auf die Sicherheit, bei F5 vor allem Herkunft und Prüfsumme des Pakets, und eine Testliste für Spock, das Wichtigste zuerst, Klick für Klick.
+
+## 2026-12-28 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.193.0) auf.
+
+
+### G223: Neutrale Bildnamen (1.194.0)
+
+- Bilder heißen im Paket, in der Zwischenablage, an Nachmeldungen und Nachtests und im Berichte-Repo überall `picture_1.png` und so weiter. Umbenannt wird nur die Kopie.
+- Nennt der Bericht oder die Nachmeldung ein Bild beim Namen, steht dort der neue, auch in Titel und Pfaden. Wählst du vor dem Melden ein Bild ab, behalten die übrigen ihre Nummer, damit sie zum Text passen.
+- **Dabei gefunden:** Bilder, die GitHub nicht direkt nimmt (`.webp`), gingen bisher in einer `.zip` mit altem Namen ins Berichte-Repo. Auch das ist behoben.
+- Zwei gleichnamige Bilder aus verschiedenen Ordnern überschrieben sich im Paket, jetzt sind beide dabei.
+- Claude sieht auf deinem PC weiter die echten Namen im Fallordner, sonst könnte es die Dateien nicht öffnen.
+- Namen von Mitspielern in den Logs bleiben, wie du entschieden hast. Das steht jetzt in `SICHERHEIT.md`.

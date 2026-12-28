@@ -135,6 +135,7 @@ WRITES = {
     "activity.Log._write": "hängt an das eigene Protokoll in debug/_laeufe an",
     "attach.clean_save": "bereinigte Kopie eines Spielstands im neuen eigenen Ordner",
     "cleansave.copy": "bereinigte Kopie eines Spielstands im neuen eigenen Ordner",
+    "cleansave.several": "Kopien von Bildern unter neutralem Namen im neuen eigenen Ordner",
     "cleansave.text": "in die eben angelegte *_gamestate.txt im Fallordner (casefiles.unpack), ohne Spielernamen",
     "attach.gather": "immer ein neuer eigener Ordner",
     "auditpage.AuditPage.export": "Datei, die man im Speichern-Fenster von Windows selbst wählt",

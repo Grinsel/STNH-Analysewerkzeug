@@ -131,7 +131,7 @@ class Package(unittest.TestCase):
             shot.write_bytes(b"p")
             r = rp.Report(title="T", problem=LONG, fix="x = y", saves=[save], screenshots=[shot], short=True)
             folder = rp.make_package(r, Path(d) / "out")
-            self.assertEqual([p.name for p in rp.attachments(folder)], [rp.DETAILS, "z.png", "a.sav"])
+            self.assertEqual([p.name for p in rp.attachments(folder)], [rp.DETAILS, "picture_1.png", "a.sav"])
             self.assertIn(LONG.strip(), (folder / rp.DETAILS).read_text(encoding="utf-8"))
 
     def test_saves_only_without_the_names_of_the_players(self):

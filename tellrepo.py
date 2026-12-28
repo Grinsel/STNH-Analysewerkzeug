@@ -255,7 +255,7 @@ class Window(signwin.Signing, tk.Toplevel):
                     late.append(followup.join("Der Status kam nicht an.", str(exc)))
             if new and attach.names(r):
                 try:
-                    kit = attach.gather(r, base, no)
+                    kit = attach.gather(r, base, no, names=self.r.pictures)
                     if shots and kit.pictures:
                         if why := self.cli.send(no, kit.pictures, self.account.key()):
                             late.append(followup.join("Die Bilder ließen sich nicht anhängen, sie stehen unten in der Liste.", why))

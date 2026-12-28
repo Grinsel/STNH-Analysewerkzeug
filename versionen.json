@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.194.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Bilder gehen auch nach Discord nur noch mit neutralem Namen hinaus (picture_1.png). Nennt der Bericht eines beim Namen, steht dort der neue."
+  ],
+  "en": [
+   "Pictures now also go to Discord with neutral names only (picture_1.png). If the report names one, the new name appears there."
+  ],
+  "fi": [
+   "Kuvat lähtevät myös Discordiin vain neutraaleilla nimillä (picture_1.png). Jos raportti mainitsee kuvan nimeltä, siinä lukee uusi nimi."
+  ]
+ },
+ {
   "version": "1.193.0",
   "datum": "28.12.2026",
   "de": [

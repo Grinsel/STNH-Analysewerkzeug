@@ -271,6 +271,13 @@ class Following(AppCase):
         pic.unlink()
         kept, = w.files()
         self.assertEqual((kept.read_bytes(), app.images, app.report_page.shots), (b"bild", [], []))      # nicht im Bericht
+        self.write(w, "Siehe neu.png")
+        self.assertIn("Siehe picture_1.png", w.outgoing())                      # hinaus geht weder im Text noch als Datei der alte Name
+        sent = []
+        with mock.patch.object(fu.winhelp, "copy_files", side_effect=lambda files, hwnd: sent.extend(files) or True):
+            w.btn_files.invoke()
+            self.wait(lambda: not w.busy)
+        self.assertEqual([p.name for p in sent], ["picture_1.png"])
         w.close()
 
 
