@@ -323,7 +323,7 @@ class InTheTool(AppCase):
                 app._set_text(w.boxes["q"], "This is a suggestion, not a bug.")
                 w.cmb_art.current(list(devtalk.ARTS).index(devtalk.IDEA))
                 w.show_status()
-                self.wait(lambda: bool(app.repo.rights))
+                self.wait(lambda: bool(app.repo.rights) and bool(w.row_kind.winfo_manager()) == may)
                 self.assertEqual(bool(w.row_kind.winfo_manager()), may)          # ohne Rechte kein Knopf
                 if may:
                     w.tell_kind()
@@ -358,7 +358,7 @@ class InTheTool(AppCase):
             r.ask_rights_again()
             with mock.patch.object(signin, "Account", lambda *x, may=may: self.account(may)):
                 r.set_status("angenommen")
-                self.wait(lambda: bool(app.repo.rights))
+                self.wait(lambda: bool(app.repo.rights) and r._may == may)
             self.assertEqual(bool(r.btn_status.winfo_manager()), may)
         self.assertIn("gemeldet", r.lbl_repo.cget("text"))
         a = self.account()

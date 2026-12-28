@@ -3655,6 +3655,8 @@ class App(tk.Tk):
 
     def ask_claude(self):
         """Stellt Claude eine weitere Frage zum Fall. Läuft die alte Sitzung noch, kennt Claude den Verlauf."""
+        if not level.asked(self, "Rückfrage an Claude"):
+            return
         question = self.txt_ask.get("1.0", "end").strip()
         if not question:
             messagebox.showinfo("Rückfrage", "Bitte zuerst eine Frage eingeben.")
