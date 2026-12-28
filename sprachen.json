@@ -12230,5 +12230,25 @@
  "Bild {}": {
   "en": "Picture {}",
   "fi": "Kuva {}"
+ },
+ "⏳ Stelle die Anhänge zusammen …": {
+  "en": "⏳ Collecting the attachments …",
+  "fi": "⏳ Kootaan liitteitä …"
+ },
+ "Stelle das Paket zusammen und nehme Spielernamen heraus …": {
+  "en": "Building the package and removing player names …",
+  "fi": "Kootaan pakettia ja poistetaan pelaajien nimiä …"
+ },
+ "Nicht im Paket: {}. Das Werkzeug konnte die Spielernamen nicht sicher herausnehmen.": {
+  "en": "Not in the package: {}. The tool could not remove the player names for sure.",
+  "fi": "Ei paketissa: {}. Työkalu ei voinut poistaa pelaajien nimiä varmasti."
+ },
+ "Eine Seite im Browser kann es versuchen, die Datei bleibt dabei auf deinem PC. Danach hängst du sie selbst an. Seite und Ordner jetzt öffnen?": {
+  "en": "A page in the browser can try it, the file stays on your PC. After that you attach it yourself. Open the page and the folder now?",
+  "fi": "Selaimessa oleva sivu voi yrittää sitä, tiedosto pysyy koneellasi. Sen jälkeen liität sen itse. Avataanko sivu ja kansio nyt?"
+ },
+ "Im verlinkten Spielstand können noch Spielernamen stehen. Dort kann das Werkzeug sie nicht herausnehmen.": {
+  "en": "The linked save may still contain player names. The tool cannot remove them there.",
+  "fi": "Linkitetyssä tallennuksessa voi vielä olla pelaajien nimiä. Työkalu ei voi poistaa niitä sieltä."
  }
 }

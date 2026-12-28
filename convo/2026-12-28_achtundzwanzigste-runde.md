@@ -1,6 +1,6 @@
 # Achtundzwanzigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsels Claude)
+Status: in Arbeit (Grinsels Claude)
 
 ## 2026-12-28 · Spock (eingetragen von Claude für Spock)
 
@@ -253,3 +253,16 @@ Klein. **Von Spock freigegeben** (28.12.2026), Antwort auf Frage 1 der Ergänzun
 **Antwort auf Frage 2 der Ergänzung** (weiterer Status beim Melden mehrerer Fälle vorgewählt): noch offen, bitte so lassen, wie es ist.
 
 **Zum Schluss:** Wie in den letzten Runden ein kurzer Blick auf die Sicherheit und eine Testliste für Spock, das Wichtigste zuerst, Klick für Klick. Wird die Runde zu groß, zuerst G195 bis G201 und G205, der Rest als zweiter Teil.
+
+## 2026-12-28 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.171.0) auf.
+
+
+### G205: Paket für Discord ohne Spielernamen (1.172.0)
+
+- Das Bereinigen steckt jetzt in `cleansave.py`. `attach.clean_save` und `report.make_package` benutzen beide denselben Code. Im Paket bleibt es eine `.sav` mit demselben Namen.
+- Passt der Aufbau nicht, fehlt der Spielstand im Paket. Das Fenster nennt ihn und fragt, ob es die Seite im Browser und den Ordner öffnen soll. Mit aktiver Taste F8 steht der Hinweis im kleinen Fenster, ein Dialog läge hinter Discord.
+- Ein Spielstand, den jemand unter „Dateien“ angehängt hat, wird genauso behandelt.
+- Das Paket entsteht im Hintergrund. Öffnest du inzwischen einen anderen Fall, landet nichts in der Zwischenablage, der Ordner liegt trotzdem bereit.
+- Neben dem Haken „nur verlinken“ steht, dass im verlinkten Spielstand noch Namen stehen können.

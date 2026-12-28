@@ -56,6 +56,8 @@ PLACES = {
     "attach.Window.report": (START, "der eigene Bericht im Berichte-Repo, feste Adresse mit einer Zahl, auf Klick"),
     "attach.view": (START, "zeigt ein eigenes Bild (nur .png, .jpg, .gif auf diesem PC), auf Klick"),
     "attach.clean_save": (GONE, "eigene Zwischendateien neben der bereinigten Kopie, das Original wird nur gelesen"),
+    "cleansave.copy": (GONE, "eigene Zwischendatei neben der bereinigten Kopie, das Original wird nur gelesen"),
+    "pages.ReportPage._not_clean": (START, "feste Seite files.html, nach einer Rückfrage"),
     "attach.gather.fits": (GONE, "eigene Kopie im neuen Ordner, die für GitHub zu groß ist"),
     "tellrepo.Window.send.job": (GONE, "eigene Kopien der Bilder im neuen Ordner, wenn sie schon angehängt sind"),
     "followup.Out._sent": (START, "der eigene Bericht im Berichte-Repo, feste Adresse mit einer Zahl, nach dem eigenen Kommentar mit Anhängen"),
@@ -129,6 +131,7 @@ PLACES = {
 WRITES = {
     "activity.Log._write": "hängt an das eigene Protokoll in debug/_laeufe an",
     "attach.clean_save": "bereinigte Kopie eines Spielstands im neuen eigenen Ordner",
+    "cleansave.copy": "bereinigte Kopie eines Spielstands im neuen eigenen Ordner",
     "attach.gather": "immer ein neuer eigener Ordner",
     "auditpage.AuditPage.export": "Datei, die man im Speichern-Fenster von Windows selbst wählt",
     "bench.Run.save": "eigene Zwischendatei, ersetzt erst danach das Ergebnis",

@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.172.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Spielstände im Paket für Discord enthalten keine Spielernamen mehr. Dein Original bleibt, wie es ist. Lässt sich ein Spielstand nicht sicher bereinigen, kommt er nicht ins Paket, und das Werkzeug sagt es dir.",
+   "Das Paket entsteht jetzt im Hintergrund, das Fenster bleibt dabei bedienbar."
+  ],
+  "en": [
+   "Saves in the package for Discord no longer contain player names. Your original stays as it is. If a save cannot be cleaned for sure, it is left out of the package and the tool tells you.",
+   "The package is now built in the background, the window stays usable meanwhile."
+  ],
+  "fi": [
+   "Discordiin menevän paketin tallennuksissa ei enää ole pelaajien nimiä. Alkuperäinen tiedostosi pysyy ennallaan. Jos tallennusta ei voi puhdistaa varmasti, se jää pois paketista ja työkalu kertoo siitä.",
+   "Paketti kootaan nyt taustalla, ja ikkunaa voi käyttää sillä välin."
+  ]
+ },
+ {
   "version": "1.171.0",
   "datum": "28.12.2026",
   "de": [

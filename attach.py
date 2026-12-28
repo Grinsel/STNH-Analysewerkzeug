@@ -1,7 +1,7 @@
 """
 Bilder, Spielstände und andere Dateien zu einem Bericht im Berichte-Repo.
 
-  clean_save  Kopie eines Spielstands ohne Spielernamen, nach denselben Regeln wie tools/files.js im Berichte-Repo. Das Original bleibt unberührt
+  clean_save  Kopie eines Spielstands ohne Spielernamen (cleansave.py), als .zip. Das Original bleibt unberührt
   gather      legt alles in einen eigenen Ordner, so wie GitHub es annimmt. minidump.dmp geht nie mit
   Cli         Bilder mit dem Programm GitHub CLI (gh) anhängen, wenn es da ist und das kann. Der Zugang steht dabei nur in der Umgebung dieses einen Aufrufs,
               nie in der Befehlszeile und nie in einem Protokoll
@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -27,71 +26,31 @@ from tkinter import ttk
 import caseflow
 import casereport
 import cases as cs
+import cleansave
 import followup
 import guard
 import places
 import pullcase
 import report as rp
 import signin
+from cleansave import PAGE, Unknown
 from lang import tr
 
-HEAD, PIECE = 4_000_000, 1 << 20                 # die Namen stehen ganz vorn im Spielstand, sonst ist es keiner, den wir kennen
 MOST, MOST_PICTURE = 25 << 20, 10 << 20          # mehr nimmt GitHub nicht an
 PICTURES = (".png", ".jpg", ".jpeg", ".gif")     # .webp nimmt GitHub nicht
 PLAIN = (".txt", ".log", ".csv", ".md", ".json")
-PAGE = "https://spock55000.github.io/stnh-reports/files.html"      # nimmt Namen aus Spielständen und Logs, im Browser
-PLAYERS = re.compile(rb"(?:^|\n)player=\s*\{.*?\n\}", re.S)
-NAME = re.compile(rb'(\sname=)"((?:[^"\\]|\\.)*)"', re.S)
-
-
-class Unknown(ValueError):
-    """Nicht genau so aufgebaut wie erwartet: lieber keine Kopie als eine mit Namen darin."""
-
-
-# --------------------------------------------------------------------------
-# Spielstand
-# --------------------------------------------------------------------------
-
-def rename(text: bytes) -> tuple[list[str], bytes] | None:
-    """(Namen, neuer Text). None, wenn die Liste der Spieler noch nicht vollständig da ist."""
-    m = PLAYERS.search(text)
-    if not m:
-        return None
-    names: list[str] = []
-
-    def one(x) -> bytes:
-        names.append(x[2].decode("utf-8", "replace"))
-        return x[1] + f'"Player {len(names)}"'.encode()
-    block = NAME.sub(one, m[0])
-    if not names or len(names) != len(re.findall(rb"\scountry=", m[0])):
-        raise Unknown("Die Liste der Spieler sieht anders aus als erwartet.")
-    return names, text[:m.start()] + block + text[m.end():]
 
 
 def clean_save(src: Path, target: Path) -> list[str]:
     """target: eine .zip mit dem Spielstand darin, .sav selbst nimmt GitHub nicht an. Ergebnis: die Namen, die ersetzt wurden."""
     inner, new = target.with_name(target.name + ".sav.neu"), target.with_name(target.name + ".neu")
     try:
-        with zipfile.ZipFile(src) as z:
-            if sorted(i.filename for i in z.infolist()) != ["gamestate", "meta"] or any(i.flag_bits & 1 or i.file_size > guard.LARGE for i in z.infolist()):
-                raise Unknown("In der Datei steckt etwas Unbekanntes.")
-            with zipfile.ZipFile(inner, "w", zipfile.ZIP_DEFLATED) as out:
-                with z.open("gamestate") as a, out.open("gamestate", "w", force_zip64=False) as b:
-                    head, got = b"", None
-                    while got is None:
-                        piece = a.read(PIECE)
-                        head += piece
-                        got = rename(head)
-                        if got is None and (not piece or len(head) > HEAD):
-                            raise Unknown("Die Liste der Spieler fehlt am Anfang.")
-                    b.write(got[1])
-                    shutil.copyfileobj(a, b, PIECE)
-                out.writestr("meta", guard.member(z, "meta", guard.SMALL))
+        names = cleansave.copy(src, inner)
         with zipfile.ZipFile(new, "w", zipfile.ZIP_STORED) as z:
             z.write(inner, src.name if src.suffix.lower() == ".sav" else src.name + ".sav")
         new.replace(target)
-        return got[0]
-    except (OSError, zipfile.BadZipFile, KeyError, RuntimeError, NotImplementedError, EOFError) as exc:
+        return names
+    except (OSError, zipfile.LargeZipFile) as exc:
         raise Unknown(str(exc)) from None
     finally:
         inner.unlink(missing_ok=True)

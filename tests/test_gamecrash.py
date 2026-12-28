@@ -205,7 +205,10 @@ class InTheTool(AppCase):
         r.import_(d)
         self.assertEqual(r.files, [z])
         r.vars["title"].set("Crash")
-        folder, *_ = r._make_package()
+        got = []
+        r._make_package(got.append)
+        self.wait(lambda: got)
+        folder = got[0][0]
         with zipfile.ZipFile(folder / z.name) as f:
             self.assertNotIn("minidump.dmp", f.namelist())
         r.drop_crash()
@@ -215,12 +218,14 @@ class InTheTool(AppCase):
         r = self.app.report_page
         r.vars["title"].set("T")
         r._make_package()
+        self.wait(lambda: not r._packing)
         self.assertEqual(self.dialogs, [])
         extra = self.app.CASES.parent / "liste.bin"
         extra.write_bytes(b"D:/Eigene/Benutzerin7/x")
         r.files = [extra]
         with mock.patch.dict(os.environ, USERNAME="Benutzerin7"):
             r._make_package()
+            self.wait(lambda: not r._packing)
         self.assertIn("liste.bin", self.dialogs[-1]["message"])
 
     def test_after_the_game(self):

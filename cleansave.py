@@ -1,0 +1,66 @@
+"""
+Spielstände ohne Spielernamen, für das Berichte-Repo (attach.py) und für das Paket (report.py). Dieselben Regeln wie tools/files.js im Berichte-Repo.
+
+  copy    bereinigte Kopie, wieder eine .sav. Das Original wird nur gelesen
+  Unknown nicht genau so aufgebaut wie erwartet: dann gibt es keine Kopie, und das Original geht auch nicht mit
+"""
+from __future__ import annotations
+
+import re
+import shutil
+import zipfile
+from pathlib import Path
+
+import guard
+
+HEAD, PIECE = 4_000_000, 1 << 20                 # die Namen stehen ganz vorn im Spielstand, sonst ist es keiner, den wir kennen
+PAGE = "https://spock55000.github.io/stnh-reports/files.html"      # nimmt Namen aus Spielständen und Logs, im Browser
+PLAYERS = re.compile(rb"(?:^|\n)player=\s*\{.*?\n\}", re.S)
+NAME = re.compile(rb'(\sname=)"((?:[^"\\]|\\.)*)"', re.S)
+
+
+class Unknown(ValueError):
+    """Nicht genau so aufgebaut wie erwartet: lieber keine Kopie als eine mit Namen darin."""
+
+
+def rename(text: bytes) -> tuple[list[str], bytes] | None:
+    """(Namen, neuer Text). None, wenn die Liste der Spieler noch nicht vollständig da ist."""
+    m = PLAYERS.search(text)
+    if not m:
+        return None
+    names: list[str] = []
+
+    def one(x) -> bytes:
+        names.append(x[2].decode("utf-8", "replace"))
+        return x[1] + f'"Player {len(names)}"'.encode()
+    block = NAME.sub(one, m[0])
+    if not names or len(names) != len(re.findall(rb"\scountry=", m[0])):
+        raise Unknown("Die Liste der Spieler sieht anders aus als erwartet.")
+    return names, text[:m.start()] + block + text[m.end():]
+
+
+def copy(src: Path, target: Path) -> list[str]:
+    """Ergebnis: die Namen, die ersetzt wurden. target entsteht erst, wenn alles geklappt hat."""
+    new = target.with_name(target.name + ".neu")
+    try:
+        with zipfile.ZipFile(src) as z:
+            if sorted(i.filename for i in z.infolist()) != ["gamestate", "meta"] or any(i.flag_bits & 1 or i.file_size > guard.LARGE for i in z.infolist()):
+                raise Unknown("In der Datei steckt etwas Unbekanntes.")
+            with zipfile.ZipFile(new, "w", zipfile.ZIP_DEFLATED) as out:
+                with z.open("gamestate") as a, out.open("gamestate", "w", force_zip64=False) as b:
+                    head, got = b"", None
+                    while got is None:
+                        piece = a.read(PIECE)
+                        head += piece
+                        got = rename(head)
+                        if got is None and (not piece or len(head) > HEAD):
+                            raise Unknown("Die Liste der Spieler fehlt am Anfang.")
+                    b.write(got[1])
+                    shutil.copyfileobj(a, b, PIECE)
+                out.writestr("meta", guard.member(z, "meta", guard.SMALL))
+        new.replace(target)
+        return got[0]
+    except (OSError, zipfile.BadZipFile, zipfile.LargeZipFile, KeyError, RuntimeError, NotImplementedError, EOFError) as exc:
+        raise Unknown(str(exc)) from None
+    finally:
+        new.unlink(missing_ok=True)
