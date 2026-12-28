@@ -307,6 +307,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G220 | Sprache Walisisch | 1.205.0 |
 | G220 | Sprache Italienisch | 1.206.0 |
 | G220 | Sprache Spanisch | 1.207.0 |
+| G220 | Sprache Portugiesisch (Brasilien) | 1.208.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
