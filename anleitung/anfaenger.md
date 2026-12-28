@@ -67,7 +67,7 @@ Ergänze Reich, Jahr und Karte, wenn sie fehlen. Unten steht der Beitrag, darüb
 4. Wähle in Discord die Tags (Schlagwörter), die der Knopf am Ende nennt, und sende den Beitrag. Weitere Nachrichten kommen als Antwort darunter.
 5. Rechtsklick auf deinen Beitrag, „Link kopieren“. Füge den Link im Werkzeug ein und klicke auf **✓ Fertig**.
 
-![Schritt 4: der große Knopf für den nächsten Schritt, darunter das Feld mit eingetragenem Link, der Haken „Auch ins öffentliche Berichte-Repo melden“ ist gesetzt](bilder/anfaenger_5.png)
+![Schritt 4: oben die Knöpfe zum Forum und zur Einladung, dann der große Knopf für den nächsten Schritt, darunter das Feld mit eingetragenem Link, der Haken „Auch ins öffentliche Berichte-Repo melden“ ist gesetzt](bilder/anfaenger_5.png)
 
 ### Zum Schluss: das Berichte-Repo
 
