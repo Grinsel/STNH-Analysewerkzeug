@@ -16,10 +16,10 @@ import costs
 import debugclean
 import editors
 import flow
-import followup
 import lang
 import locate
 import look
+import pinwin
 import places
 import sample
 import standfolder
@@ -217,7 +217,7 @@ class Settings(tk.Toplevel):
         ttk.Label(line, text="Icon").pack(side="left")
         self.btn_link = tip(ttk.Button(line, text="🔗 Verknüpfung anlegen", style="Small.TButton", command=self._shortcut), "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat")
         low = ttk.Frame(page)                                # ganz unten, neben der Rückmeldung: Oben wäre das Fenster damit zu breit
-        self.btn_pin = tip(ttk.Button(low, text="📌 An Taskleiste anheften …", style="Small.TButton", command=self._pin), "Legt eine Verknüpfung ins Startmenü und zeigt sie dir. Anheften musst du sie selbst, das erlaubt Windows keinem Programm")
+        self.btn_pin = tip(ttk.Button(low, text=pinwin.BUTTON, style="Small.TButton", command=lambda: pinwin.Window(app, self)), "Legt eine Verknüpfung ins Startmenü und zeigt dir Schritt für Schritt, wie du sie anheftest. Den letzten Klick erlaubt Windows keinem Programm")
         if sys.platform == "win32":
             self.btn_link.pack(side="right")                 # in derselben Zeile, sonst passt das Fenster bei 1080 Zeilen und 150 % nicht mehr
             self.btn_pin.pack(side="right", anchor="n", padx=(12, 0))
@@ -497,28 +497,9 @@ class Settings(tk.Toplevel):
             self.app.q.put(("callback", lambda: self._linked(told)))
         threading.Thread(target=work, daemon=True).start()
 
-    def _pin(self):
-        """Der letzte Schritt bleibt beim Menschen: keine nachgeahmten Klicks, keine Einträge in der Registry."""
-        for b in (self.btn_link, self.btn_pin):
-            b.configure(state="disabled")
-        self.lbl_link.configure(text="Verknüpfung wird angelegt …")
-        which = brand.chosen(self.app.cfg)
-
-        def work():
-            try:
-                shown = brand.reveal(link := brand.pin(which))
-                told = "Rechtsklick auf „ARGUS (STNH)“, dann „An Taskleiste anheften“. Unter Windows 11 steht es vielleicht unter „Weitere Optionen anzeigen“. Ein altes Python-Zeichen vorher mit Rechtsklick lösen."
-                if not shown:
-                    told = followup.join(f"Angelegt: {link}", told)
-            except (OSError, AttributeError, subprocess.SubprocessError) as exc:
-                told = f"Die Verknüpfung ließ sich nicht anlegen: {exc}"
-            self.app.q.put(("callback", lambda: self._linked(told)))
-        threading.Thread(target=work, daemon=True).start()
-
     def _linked(self, told: str):
         if self.winfo_exists():
-            for b in (self.btn_link, self.btn_pin):
-                b.configure(state="normal")
+            self.btn_link.configure(state="normal")
             self.lbl_link.configure(text=told)
 
     def _tags(self):

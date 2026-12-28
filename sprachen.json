@@ -12199,18 +12199,6 @@
   "en": "The linked save may still contain player names. The tool cannot remove them there.",
   "fi": "Linkitetyssä tallennuksessa voi vielä olla pelaajien nimiä. Työkalu ei voi poistaa niitä sieltä."
  },
- "📌 An Taskleiste anheften …": {
-  "en": "📌 Pin to taskbar …",
-  "fi": "📌 Kiinnitä tehtäväpalkkiin …"
- },
- "Legt eine Verknüpfung ins Startmenü und zeigt sie dir. Anheften musst du sie selbst, das erlaubt Windows keinem Programm": {
-  "en": "Puts a shortcut into the Start menu and shows it to you. You have to pin it yourself, Windows lets no program do that",
-  "fi": "Lisää pikakuvakkeen Käynnistä-valikkoon ja näyttää sen sinulle. Kiinnitä se itse, Windows ei salli sitä ohjelmille"
- },
- "Rechtsklick auf „ARGUS (STNH)“, dann „An Taskleiste anheften“. Unter Windows 11 steht es vielleicht unter „Weitere Optionen anzeigen“. Ein altes Python-Zeichen vorher mit Rechtsklick lösen.": {
-  "en": "Right-click “ARGUS (STNH)”, then “Pin to taskbar”. On Windows 11 it may be under “Show more options”. Unpin an old Python icon first with a right-click.",
-  "fi": "Napsauta ”ARGUS (STNH)” hiiren oikealla painikkeella ja valitse ”Kiinnitä tehtäväpalkkiin”. Windows 11:ssä se voi olla kohdassa ”Näytä lisää vaihtoehtoja”. Irrota vanha Python-kuvake ensin."
- },
  "Nachträge": {
   "en": "Addenda",
   "fi": "Lisäykset"
@@ -12854,5 +12842,57 @@
  "{} Nachrichten stehen jetzt im Verlauf.": {
   "en": "{} messages are now in the history.",
   "fi": "{} viestiä on nyt historiassa."
+ },
+ "📌 Zum Anheften vorbereiten …": {
+  "en": "📌 Prepare for pinning …",
+  "fi": "📌 Valmistele kiinnitys …"
+ },
+ "Legt eine Verknüpfung ins Startmenü und zeigt dir Schritt für Schritt, wie du sie anheftest. Den letzten Klick erlaubt Windows keinem Programm": {
+  "en": "Puts a shortcut into the Start menu and shows you step by step how to pin it. Windows lets no program do the last click",
+  "fi": "Lisää pikakuvakkeen Käynnistä-valikkoon ja näyttää vaihe vaiheelta, miten se kiinnitetään. Viimeistä napsautusta Windows ei salli ohjelmille"
+ },
+ "An die Taskleiste anheften": {
+  "en": "Pin to the taskbar",
+  "fi": "Kiinnitä tehtäväpalkkiin"
+ },
+ "Steht in der Taskleiste noch ein altes Zeichen, zum Beispiel von Python? Rechtsklick darauf, dann „Von Taskleiste lösen“.": {
+  "en": "Is there still an old icon in the taskbar, for example from Python? Right-click it, then “Unpin from taskbar”.",
+  "fi": "Onko tehtäväpalkissa vielä vanha kuvake, esimerkiksi Pythonin? Napsauta sitä oikealla painikkeella ja valitse ”Irrota tehtäväpalkista”."
+ },
+ "Unten auf „📂 Ordner zeigen“ klicken. Der Explorer geht auf, „ARGUS (STNH)“ ist schon markiert.": {
+  "en": "Click “📂 Show folder” below. Explorer opens, “ARGUS (STNH)” is already selected.",
+  "fi": "Napsauta alta ”📂 Näytä kansio”. Resurssienhallinta avautuu, ”ARGUS (STNH)” on jo valittuna."
+ },
+ "Rechtsklick auf „ARGUS (STNH)“, dann „An Taskleiste anheften“. In Windows 11 steht es vielleicht erst unter „Weitere Optionen anzeigen“.": {
+  "en": "Right-click “ARGUS (STNH)”, then “Pin to taskbar”. On Windows 11 it may only be under “Show more options”.",
+  "fi": "Napsauta ”ARGUS (STNH)” oikealla painikkeella ja valitse ”Kiinnitä tehtäväpalkkiin”. Windows 11:ssä se voi olla vasta kohdassa ”Näytä lisää vaihtoehtoja”."
+ },
+ "A.R.G.U.S. schließen und über das neue Zeichen in der Taskleiste starten.": {
+  "en": "Close A.R.G.U.S. and start it with the new icon in the taskbar.",
+  "fi": "Sulje A.R.G.U.S. ja käynnistä se tehtäväpalkin uudesta kuvakkeesta."
+ },
+ "📂 Ordner zeigen": {
+  "en": "📂 Show folder",
+  "fi": "📂 Näytä kansio"
+ },
+ "✓ Die Verknüpfung ist fertig und trägt das Zeichen von A.R.G.U.S.": {
+  "en": "✓ The shortcut is ready and carries the icon of A.R.G.U.S.",
+  "fi": "✓ Pikakuvake on valmis ja siinä on A.R.G.U.S.-kuvake."
+ },
+ "⚠ Die Verknüpfung ist da, aber Windows hat die Kennung nicht gespeichert. Das Zeichen kann das von Python werden, bitte über „Problem mit A.R.G.U.S. melden“ weitergeben.": {
+  "en": "⚠ The shortcut is there, but Windows did not store its identifier. The icon may become Python's, please pass this on via “Report a problem with A.R.G.U.S.”.",
+  "fi": "⚠ Pikakuvake on olemassa, mutta Windows ei tallentanut tunnistetta. Kuvakkeeksi voi tulla Pythonin, ilmoita tästä kohdassa ”Ilmoita ongelmasta A.R.G.U.S.-työkalussa”."
+ },
+ "Weiter mit Schritt 3 im Explorer. Dieses Fenster bleibt davor stehen.": {
+  "en": "Continue with step 3 in Explorer. This window stays in front.",
+  "fi": "Jatka vaiheesta 3 Resurssienhallinnassa. Tämä ikkuna pysyy päällä."
+ },
+ "Der Explorer ließ sich nicht öffnen.": {
+  "en": "Explorer could not be opened.",
+  "fi": "Resurssienhallintaa ei voitu avata."
+ },
+ "Die Verknüpfung liegt hier: {}": {
+  "en": "The shortcut is here: {}",
+  "fi": "Pikakuvake on täällä: {}"
  }
 }

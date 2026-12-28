@@ -176,3 +176,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Eigene** erkennt das Werkzeug an deinem Namen bei GitHub von der letzten Anmeldung. Warst du nie angemeldet, steht das dabei.
 - Der Status ändert sich nie von selbst. An Claude geht ein Kommentar erst mit „☁ Mit Claude prüfen“, dort wie bisher ausdrücklich als fremder Text und ohne Namen.
 - Heute gibt es im Repo elf Kommentare, alle von dir. Mit fremden konnte ich es nur nachstellen.
+
+### G209: Anheften verständlicher (1.190.0)
+
+- „📌 Zum Anheften vorbereiten …“ öffnet ein kleines Fenster mit vier Schritten, das über dem Explorer stehen bleibt. Der Explorer geht erst mit „📂 Ordner zeigen“ auf.
+- Das Werkzeug **liest nach**, ob die Kennung wirklich in der Verknüpfung steht, und schreibt das Ergebnis ohne Pfad ins Protokoll, dazu ob der Explorer aufging. Fehlt sie, steht es auch im Fenster.
+- **Wahrscheinliche Ursache des falschen Zeichens mit behoben:** Wer statt der Verknüpfung das laufende Fenster anheftete, bekam das Zeichen von Python, denn das Fenster trug nur die Kennung. Jetzt trägt es auch Zeichen, Namen und Startbefehl (System.AppUserModel.Relaunch…).
+- Nicht geprüft: das Anheften selbst. Das kann kein Test, darum bitte einmal mit gelöstem altem Zeichen probieren. Wird es wieder das von Python, brauche ich aus dem Debug-Verlauf die Zeilen mit „Anheften“.

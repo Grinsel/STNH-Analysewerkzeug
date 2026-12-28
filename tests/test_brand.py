@@ -13,6 +13,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import brand  # noqa: E402
 import gui  # noqa: E402
 import look  # noqa: E402
+import pinwin  # noqa: E402
 import settings  # noqa: E402
 import sweep  # noqa: E402
 from appcase import AppCase  # noqa: E402
@@ -62,6 +63,10 @@ class Files(unittest.TestCase):
             brand.mark(link)                                 # auch ein zweites Mal
             seen = ask("$i = (New-Object -ComObject Shell.Application).NameSpace($env:T_DIR).ParseName($env:T_NAME); $i.ExtendedProperty('System.AppUserModel.ID') + '|' + $i.GetLink.Arguments")
             self.assertEqual(seen, brand.APP_ID + "|/k x")   # und sonst ändert sich nichts
+            self.assertEqual(brand.carried(link), brand.APP_ID)
+            bare = Path(d) / "ohne.lnk"
+            ask("$l = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $env:T_DIR 'ohne.lnk')); $l.TargetPath = $env:ComSpec; $l.Save()")
+            self.assertEqual(brand.carried(bare), "")
             with self.assertRaises(OSError):
                 brand.mark(Path(d) / "fehlt.lnk")
 
@@ -88,21 +93,49 @@ class Files(unittest.TestCase):
 
 
 class InTheTool(AppCase):
-    @unittest.skipUnless(sys.platform == "win32", "nur Windows")
+    def until(self, ready):
+        end = time.time() + 10
+        while not ready() and time.time() < end:
+            self.app.update()
+            time.sleep(.01)
+        self.assertTrue(ready())
+
     def test_pinning_ends_with_the_person(self):
-        w = settings.Settings(self.app)
+        app = self.app
+        w = settings.Settings(app)
         w.open("look")
-        for shown, want in ((True, "Rechtsklick"), (False, "Angelegt: ")):
-            with mock.patch.object(brand, "pin", return_value=Path("C:/x.lnk")) as pin, mock.patch.object(brand, "reveal", return_value=shown):
+        for has, shown, first, then in ((brand.APP_ID, True, "✓", "Schritt 3"), ("", False, "Kennung nicht", "Die Verknüpfung liegt hier")):
+            with mock.patch.object(brand, "pin", return_value=Path("C:/geheim/x.lnk")) as made, mock.patch.object(brand, "carried", return_value=has), mock.patch.object(brand, "reveal", return_value=shown) as opened:
                 w.btn_pin.invoke()
-                self.assertEqual(str(w.btn_pin.cget("state")), "disabled")
-                end = time.time() + 10
-                while str(w.btn_pin.cget("state")) == "disabled" and time.time() < end:
-                    self.app.update()
-                    time.sleep(.01)
-            pin.assert_called_once()
-            self.assertTrue(str(w.lbl_link.cget("text")).startswith(want))
-            self.assertIn("An Taskleiste anheften", w.lbl_link.cget("text"))
+                p = next(x for x in w.winfo_children() if isinstance(x, pinwin.Window))
+                self.until(lambda: str(p.btn.cget("state")) == "normal")
+                self.assertIn(first, p.lbl.cget("text"))
+                opened.assert_not_called()                                      # der Explorer erst nach dem Klick
+                self.assertTrue(p.attributes("-topmost"))
+                p.btn.invoke()
+                self.until(lambda: then in p.lbl.cget("text"))
+                made.assert_called_once()
+                p.destroy()
+        log = "".join(line for _, line in app.activity.since(0)[0])
+        self.assertIn("Kennung stimmt", log)
+        self.assertIn("Kennung steht nicht darin", log)
+        self.assertNotIn("geheim", log)
+        with mock.patch.object(brand, "pin", side_effect=OSError("kein Zugriff")):
+            p = pinwin.Window(app, w)
+            self.until(lambda: "kein Zugriff" in p.lbl.cget("text"))
+            self.assertEqual(str(p.btn.cget("state")), "disabled")
+            p.destroy()
+
+    @unittest.skipUnless(sys.platform == "win32", "nur Windows")
+    def test_the_running_window_carries_icon_and_command(self):
+        app = self.app
+        app.deiconify()
+        app.update()
+        brand.sharpen(app, "ring")
+        hwnd = brand._windows().GetParent(app.winfo_id())
+        self.assertEqual(brand.adopted(hwnd, brand.IDENT), brand.APP_ID)
+        self.assertTrue(brand.adopted(hwnd, brand.ICON).endswith("argus-ring.ico,0"))
+        self.assertIn("STNH Loc Scanner.pyw", brand.adopted(hwnd, brand.COMMAND))
 
     def test_title_header_and_choice(self):
         app = self.app

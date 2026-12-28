@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.190.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Anheften an die Taskleiste: Ein Fenster zeigt die Schritte und bleibt über dem Explorer stehen. Auch das laufende Fenster trägt jetzt Zeichen und Startbefehl von A.R.G.U.S."
+  ],
+  "en": [
+   "Pinning to the taskbar: a window shows the steps and stays above Explorer. The running window now carries the icon and start command of A.R.G.U.S. too."
+  ],
+  "fi": [
+   "Kiinnitys tehtäväpalkkiin: ikkuna näyttää vaiheet ja pysyy Resurssienhallinnan päällä. Myös käynnissä olevalla ikkunalla on nyt A.R.G.U.S.-kuvake ja käynnistyskomento."
+  ]
+ },
+ {
   "version": "1.189.0",
   "datum": "28.12.2026",
   "de": [

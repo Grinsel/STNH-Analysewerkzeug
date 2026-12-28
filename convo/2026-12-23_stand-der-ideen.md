@@ -289,6 +289,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G207 | Antwort des Teams „kein Fehler, sondern ein Vorschlag“ | 1.187.0 |
 | G212 | „Fehler, Vorschlag oder Frage?“ vor dem Melden | 1.188.0 |
 | G213 | Kommentare des Teams aus dem Berichte-Repo holen | 1.189.0 |
+| G209 | Anheften an die Taskleiste verständlicher | 1.190.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
