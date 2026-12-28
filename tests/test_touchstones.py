@@ -48,7 +48,7 @@ class InTheTool(AppCase):
         win = sweep.show(self.app)
         win.btn_stones.invoke()
         w, = [x for x in win.winfo_children() if isinstance(x, t.Window)]
-        self.assertEqual(len(w.tree.get_children()), len(t.STONES))
+        self.assertEqual(len(w.tree.get_children()), len(t.STONES) + 1)                        # dazu die Zeile für die Spielstände
         r = t.Result(t.STONES[0], hit=["a"], open=["neu"])
         w._done(object(), [r], "v9.9 (abcdef12)", "")
         self.assertEqual((w.tree.set("0", "open"), str(w.btn_copy.cget("state"))), ("1", "normal"))

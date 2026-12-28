@@ -28,7 +28,7 @@ PARTS = (("", "Name"), ("_plural", "Mehrzahl"), ("_desc", "Beschreibung"))
 SHOWN = re.compile(r"\[(\w+)\.Get(?:Icon|Name|NamePlural)\]")
 OFTEN = 5                                        # in mehr Stellen gilt ein Name als gewöhnliches Wort
 EFFECT = re.compile(r"job_(\w+?)_effect_desc")
-TAGS = re.compile(r"\[[^\]]*\]|\$[^$]*\$")
+TAGS = re.compile(r"\[[^\[\]]*\]|\$[^$]*\$")
 
 
 @dataclass

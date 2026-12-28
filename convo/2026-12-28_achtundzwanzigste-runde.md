@@ -348,3 +348,47 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Tooltips zu Stellen, die es nicht gibt:** 24 Namen an 268 Stellen, die Mischindustrie mit `artisan_drone` ist dabei. Je fehlender Stelle eine Zeile. Das sind viele, weil Hauptstädte und Zonen dieselben Bausteine benutzen. Manche Tooltips hängen an Staatselementen, die es in der Mod vielleicht nie gibt, deshalb bleibt alles ein Verdacht.
 - Steht der Name eines Rohstoffs in vielen Stellen, gilt er als gewöhnliches Wort: Bei Undine und Borg heißen die Offiziere „Drones“, sonst wäre jede Drohne ein Fund.
 - Bei den Prüfsteinen steht jetzt eine Zeile für G202: 2 von 2 wiedergefunden.
+
+### G203: Verlauf über mehrere Spielstände (1.183.0)
+
+- Neuer Bereich „Verlauf im Spielstand“ in MIDAS (`timeline.py`, `timelinewin.py`). Spielstände wählen, auswerten, fertig. Nur lesend, immer nur einer im Speicher, jederzeit anzuhalten, nicht solange Stellaris läuft.
+- Verglichen werden Reichsarten und Herkünfte, auf Wunsch eine Flagge oder markierte Reiche. Ein Fund braucht mindestens zwei betroffene Reiche und 25 Prozentpunkte Abstand zu den übrigen. Es stehen immer beide Zahlen da.
+- Die Funde gehen als Karten mit Datum im Spiel und den Zahlen der betroffenen Reiche an Claude, nicht an die lokale KI.
+- **An echten Spielständen von Grinsel ausprobiert** (nur gelesen). Zwei Annahmen haben dort nicht gestimmt:
+  - `random_seed` ändert sich mit jedem Laden und taugt nicht als Kennung. Das Werkzeug vergleicht jetzt die Orte der Sterne: in derselben Partie 100 % gleich, zwischen verschiedenen Partien 4 %.
+  - `country_defaulted` stand dort nicht als Flagge, sondern als Modifikator. Es zählt beides.
+- Es benutzt die Bausteine aus `savediff`, aber nicht `savediff.load` selbst: Das liest nur das Reich des Spielers.
+- **Nicht geprüft:** die schlafenden Riesen von 2152 bis 2162. Diese Spielstände hast nur du. Bei den Prüfsteinen steht dafür eine Zeile „nur von Hand“.
+
+### Sicherheit, Blick auf Runde 28
+
+- Behoben, bevor es hinausging: Ein Suchmuster in `jobnames.py` wurde bei einem eigens dafür gebauten Text extrem langsam. `tests/test_bounds.py` prüft jetzt auch die neuen Stellen.
+- Spielstände im Paket für Discord und fürs Berichte-Repo enthalten keine Spielernamen. Lässt sich einer nicht sicher bereinigen, fehlt er im Paket, und das Fenster sagt es.
+- **Ein Weg ist noch offen:** Hängst du an eine **Nachmeldung** oder einen **Nachtest** einen Spielstand an, legt „📎 Anhänge kopieren“ ihn unverändert in die Zwischenablage, mit Spielernamen. Dein Auftrag galt dem Paket, deshalb habe ich das nicht mitgeändert. Siehe Frage 1.
+- Die lokale KI bekommt bei den Karten keine Werkzeuge zum Nachsehen. Claude startet weiter nur auf Knopfdruck und nach einer Rückfrage.
+- Die Funde aus Spielständen enthalten Namen von Reichen, Zahlen und Daten im Spiel, keine Pfade.
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **Paket für Discord (G205):** einen Fall mit Mehrspieler-Spielstand öffnen, „📦 Paket-Ordner erstellen“. Die `.sav` im Ordner öffnen: Im Block `player` steht nur „Player 1“ und so weiter. Lädt das Spiel diese Kopie noch?
+2. **Teilweise behoben (G197):** **zuerst das Berichte-Repo bereitlegen.** Beim Xindi-Fall „🔁 Nachgetestet …“, drei Karten: behoben, nicht behoben, behoben. Vor dem Eintragen steht da „teilweise behoben“ und „2 von 3 behoben“. Danach die dritte als behoben eintragen: Der Fall wird hellgrün.
+3. **Taskleiste (G195):** altes Python-Zeichen lösen. „⚙ Einstellungen“, „Aussehen“, „📌 An Taskleiste anheften …“, im Explorer Rechtsklick auf „ARGUS (STNH)“ und anheften. Das Werkzeug schließen: Das Zeichen bleibt. Anklicken: Es startet, und **kein zweites** Symbol erscheint.
+4. **Verlauf (G203):** MIDAS, Bereich „Verlauf im Spielstand“, „Spielstände auswerten …“, die Spielstände von 2152 und 2162 wählen, „▶ Auswerten“. Bei `origin_sleeping_giant` muss „Bankrott, zwischen 2152 und 2162“ stehen, mit beiden Zahlen.
+5. **Prüfsteine (G204):** MIDAS, „Prüfsteine …“, „▶ Nachsehen“. Erwartet an f97c0bb9: 4 von 4, 6 von 6, 7 von 7, 2 von 2, keine falschen Treffer.
+6. **Karten (G199):** Bereich „Anführereigenschaften“, „▶ Prüfen, ohne KI“, dann „🖥 Mit der lokalen KI prüfen“ und bald anhalten. In der Spalte „Urteil“ steht „lokale KI: ja“ oder „vom Werkzeug gefunden“. Der Filter „Stand“ zeigt die verneinten.
+7. **Neue Bereiche (G200 bis G202):** „Gebäude und Stellen“, „Kosten ohne Wirkung“ und „Namen der Stellen“ je einmal ohne KI prüfen.
+8. **Nachträge (G196):** In „Meldungen“ zeigt ein Fall mit nur einem Nachtest „🔁 1“ und nirgends „Nachmeldung“, außer auf dem Knopf „➕ Nachmeldung …“ selbst.
+
+### Nicht geprüft
+
+- Das Anheften an die Taskleiste und das Aussehen aller neuen Fenster auf einem echten Bildschirm.
+- Ob das Spiel einen bereinigten Spielstand aus dem Paket lädt.
+- Echte Antworten der lokalen KI und von Claude auf die neuen Karten, alles nur mit nachgebauten Antworten.
+- Alle Messungen an der Mod stammen von 287b59, nicht von f97c0bb9.
+
+### Fragen an Spock
+
+1. Sollen auch Spielstände an Nachmeldungen und Nachtests ohne Spielernamen in die Zwischenablage?
+2. Soll „nichts ohne Bestätigung vorgewählt“ auch für Funde mit „sicher“ gelten, zum Beispiel für fehlende Übersetzungen? Bisher gilt es nur für jeden Verdacht.
+3. Ein Zweig für Schwärme und einer für Maschinen zusammen: Soll R11 trotzdem melden, dass Undine und Borg leer ausgehen? In der Mod sind sie beides nicht.
+4. Weiß jemand im Team, ob es `country_ship_upgrade_cost_mult` und `shipclass_military_build_cost_mult` im Spiel gibt?

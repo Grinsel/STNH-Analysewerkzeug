@@ -42,6 +42,8 @@ import places
 import proof
 import report as rp
 import textrefs
+import timeline
+import timelinewin
 import touchstones
 import traditions
 import traits
@@ -52,7 +54,7 @@ from lang import tr
 from sweepbase import MAYBE, SURE
 from tips import tip
 
-AREAS = {"traits": traits, "civics": civics, "origins": origins, "councilors": councilors, "weapons": weapons, "traditions": traditions, "texts": textrefs, "buildings": buildings, "jobs": jobnames, "costs": costmods}
+AREAS = {"traits": traits, "civics": civics, "origins": origins, "councilors": councilors, "weapons": weapons, "traditions": traditions, "texts": textrefs, "buildings": buildings, "jobs": jobnames, "costs": costmods, "saves": timeline}
 MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
 AUTO = "sweep"                                   # Kennzeichen im gespeicherten Fall
 SAYS = ("bestätigt", "widerlegt", "unklar")      # Urteil zu einem Verdacht
@@ -435,7 +437,7 @@ def draft(area, g: Group, version: str, edition: str) -> dict:
     return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": desc[0], "desc": "\n".join(desc).strip(), "status": "Entwurf", "auto": AUTO, "proof": proof.SURE if sure else proof.CLAUDE if g.says == SAYS[0] else "", "log_ids": g.ids(),
             "terms": ", ".join(dict.fromkeys(r["key"] for r in g.rows[:5])),
             "task": "Prüfe, ob das wirklich ein Fehler ist oder so gewollt sein kann. Vergleiche mit dem Grundspiel.",
-            "bugreport": {"edition": edition, "vars": {"title": f"{area.ENGLISH} {first['key']}: {first['english'].split('. ')[0]}"[:90], "what_where": f"{file}, line {line}", "mod_version": version},
+            "bugreport": {"edition": edition, "vars": {"title": f"{area.ENGLISH} {first['key']}: {first['english'].split('. ')[0]}"[:90], "what_where": f"{file}, line {line}" if file else first["place"], "mod_version": version},
                           "txt": {"problem": "\n".join(problem)}}}
 
 
@@ -496,6 +498,7 @@ class Window(tk.Toplevel):
         self.btn_stones = tip(ttk.Button(hit, text="Prüfsteine …", style="Small.TButton", command=self.stones), "Finden die Regeln die bekannten Fehler wieder, und wie oft liegen sie daneben? Ohne KI")
         self.btn_stones.pack(side="right", anchor="n", padx=(0, 6))
         self.btn_council = tip(ttk.Button(hit, text="Rat im Spielstand …", style="Small.TButton", command=self.council), "Wie viele Ratsmitglieder ab Stufe 4 haben keine Unterklasse? Nur lesen")
+        self.btn_saves = tip(ttk.Button(hit, text="Spielstände auswerten …", style="Small.TButton", command=self.saves), "Mehrere Spielstände desselben Spiels: Wer geht bankrott, wem fehlt etwas, wer verliert Schiffe? Nur lesen")
         self.var_rate = tk.StringVar(self)
         self.rate = ttk.Frame(hit)
         self.rate.pack(side="left", fill="x", expand=True)
@@ -566,6 +569,7 @@ class Window(tk.Toplevel):
         self.area_id, self.edition = name, self.app.edition
         self.book = verdicts.Book(self.app.app_dir / "grosspruefung" / "urteile.json")
         self.world, self.only = None, None
+        timeline.FILE = self.app.app_dir / "grosspruefung" / f"{self.app.edition}_verlauf.json"
         kinds = list(dict.fromkeys([*self.area.KINDS] + [c[0] for c in self.area.CHECKS.values()]))
         self.kinds = [self.ALL, *kinds]
         self.cmb_kind.configure(values=[tr(k) for k in self.kinds])
@@ -573,6 +577,19 @@ class Window(tk.Toplevel):
         self.regroup()
         self.tell_state()
         self.btn_council.pack(side="right", anchor="n", padx=(0, 6)) if name == "traits" else self.btn_council.pack_forget()
+        self.btn_saves.pack(side="right", anchor="n", padx=(0, 6)) if name == "saves" else self.btn_saves.pack_forget()
+
+    def saves(self):
+        old = next((w for w in self.winfo_children() if isinstance(w, timelinewin.Window)), None)
+        old.lift() if old else timelinewin.Window(self)
+
+    def saves_changed(self):
+        """Neue Funde aus den Spielständen. Dafür muss niemand die Mod einlesen."""
+        if self.area is timeline and not self.running:
+            self.world = None
+            self.state_.checked(timeline, timeline.build(), rp.mod_hash(self.app.version))
+            self.regroup()
+            self.tell_state()
 
     def stones(self):
         old = next((w for w in self.winfo_children() if isinstance(w, touchstones.Window)), None)

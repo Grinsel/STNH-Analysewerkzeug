@@ -12470,5 +12470,173 @@
  "Namen der Stellen (G202)": {
   "en": "Names of jobs (G202)",
   "fi": "Työpaikkojen nimet (G202)"
+ },
+ "Verlauf im Spielstand": {
+  "en": "Save game timeline",
+  "fi": "Tallennusten aikajana"
+ },
+ "Verlauf über Spielstände": {
+  "en": "Timeline over saves",
+  "fi": "Aikajana tallennuksista"
+ },
+ "Verlauf (G203)": {
+  "en": "Timeline (G203)",
+  "fi": "Aikajana (G203)"
+ },
+ "nur von Hand": {
+  "en": "by hand only",
+  "fi": "vain käsin"
+ },
+ "Spielstände auswerten …": {
+  "en": "Evaluate saves …",
+  "fi": "Arvioi tallennuksia …"
+ },
+ "Mehrere Spielstände desselben Spiels: Wer geht bankrott, wem fehlt etwas, wer verliert Schiffe? Nur lesen": {
+  "en": "Several saves of the same game: who goes bankrupt, who is short of something, who loses ships? Read only",
+  "fi": "Useita saman pelin tallennuksia: kuka menee konkurssiin, keneltä puuttuu jotain, kuka menettää aluksia? Vain luku"
+ },
+ "Mehrere Spielstände desselben Spiels wählen. Das Werkzeug vergleicht, was bei jedem Reich über die Jahre passiert. Es liest nur, ohne KI.": {
+  "en": "Choose several saves of the same game. The tool compares what happens to each empire over the years. It only reads, without AI.",
+  "fi": "Valitse useita saman pelin tallennuksia. Työkalu vertaa, mitä kullekin valtakunnalle tapahtuu vuosien mittaan. Se vain lukee, ilman tekoälyä."
+ },
+ "Spielstände wählen …": {
+  "en": "Choose saves …",
+  "fi": "Valitse tallennukset …"
+ },
+ "Spielstände wählen": {
+  "en": "Choose saves",
+  "fi": "Valitse tallennukset"
+ },
+ "▶ Auswerten": {
+  "en": "▶ Evaluate",
+  "fi": "▶ Arvioi"
+ },
+ "⏹ Anhalten": {
+  "en": "⏹ Stop",
+  "fi": "⏹ Pysäytä"
+ },
+ "Auch nach dieser Flagge vergleichen:": {
+  "en": "Also compare by this flag:",
+  "fi": "Vertaa myös tämän lipun mukaan:"
+ },
+ "Markierte Reiche mit den übrigen vergleichen": {
+  "en": "Compare selected empires with the others",
+  "fi": "Vertaa valittuja valtakuntia muihin"
+ },
+ "Reichsart": {
+  "en": "Kind of empire",
+  "fi": "Valtakuntatyyppi"
+ },
+ "Was": {
+  "en": "What",
+  "fi": "Mitä"
+ },
+ "Wann": {
+  "en": "When",
+  "fi": "Milloin"
+ },
+ "Einzelheiten": {
+  "en": "Details",
+  "fi": "Tiedot"
+ },
+ "Bitte mindestens zwei Spielstände desselben Spiels wählen.": {
+  "en": "Please choose at least two saves of the same game.",
+  "fi": "Valitse vähintään kaksi saman pelin tallennusta."
+ },
+ "{} Spielstände gewählt.": {
+  "en": "{} saves chosen.",
+  "fi": "{} tallennusta valittu."
+ },
+ "Hält nach diesem Spielstand an …": {
+  "en": "Stops after this save …",
+  "fi": "Pysähtyy tämän tallennuksen jälkeen …"
+ },
+ "Stellaris läuft gerade. Bitte zuerst beenden, Spielstände sind groß.": {
+  "en": "Stellaris is running. Please close it first, saves are big.",
+  "fi": "Stellaris on käynnissä. Sulje se ensin, tallennukset ovat suuria."
+ },
+ "Lese Spielstand {} von {} …": {
+  "en": "Reading save {} of {} …",
+  "fi": "Luetaan tallennusta {}/{} …"
+ },
+ "Es ließen sich weniger als zwei Spielstände lesen.": {
+  "en": "Fewer than two saves could be read.",
+  "fi": "Alle kaksi tallennusta voitiin lukea."
+ },
+ "Diese beiden gehören nicht zum selben Spiel: {} und {}.": {
+  "en": "These two do not belong to the same game: {} and {}.",
+  "fi": "Nämä kaksi eivät kuulu samaan peliin: {} ja {}."
+ },
+ "{} Spielstände, {} bis {}, {} Reiche.": {
+  "en": "{} saves, {} to {}, {} empires.",
+  "fi": "{} tallennusta, {}–{}, {} valtakuntaa."
+ },
+ "Vorher angehalten, der Rest fehlt.": {
+  "en": "Stopped before the end, the rest is missing.",
+  "fi": "Pysäytetty kesken, loput puuttuvat."
+ },
+ "Nicht lesbar: {}.": {
+  "en": "Not readable: {}.",
+  "fi": "Ei luettavissa: {}."
+ },
+ "Mehr als 10 Jahre liegen zwischen: {}. Dort kann ein Bankrott fehlen.": {
+  "en": "More than 10 years lie between: {}. A bankruptcy may be missing there.",
+  "fi": "Yli 10 vuotta on välillä: {}. Sieltä voi puuttua konkurssi."
+ },
+ "Keine Gruppe hebt sich deutlich von den übrigen Reichen ab.": {
+  "en": "No group stands out clearly from the other empires.",
+  "fi": "Mikään ryhmä ei erotu selvästi muista valtakunnista."
+ },
+ "Bankrott": {
+  "en": "Bankruptcy",
+  "fi": "Konkurssi"
+ },
+ "Mangel über Jahre": {
+  "en": "Shortage over years",
+  "fi": "Puutetta vuosia"
+ },
+ "Ausgaben über Einnahmen": {
+  "en": "Expenses above income",
+  "fi": "Menot yli tulojen"
+ },
+ "Viele Schiffe verloren": {
+  "en": "Lost many ships",
+  "fi": "Menetti paljon aluksia"
+ },
+ "gewöhnliche Reiche": {
+  "en": "regular empires",
+  "fi": "tavalliset valtakunnat"
+ },
+ "Schwärme": {
+  "en": "hive minds",
+  "fi": "parvet"
+ },
+ "Maschinenreiche": {
+  "en": "machine empires",
+  "fi": "konevaltakunnat"
+ },
+ "eigene Auswahl": {
+  "en": "own selection",
+  "fi": "oma valinta"
+ },
+ "zwischen {} und {}": {
+  "en": "between {} and {}",
+  "fi": "välillä {}–{}"
+ },
+ "vor {} oder früher": {
+  "en": "in {} or earlier",
+  "fi": "{} tai aiemmin"
+ },
+ "{} bis {}": {
+  "en": "{} to {}",
+  "fi": "{}–{}"
+ },
+ "{} von {} Reichen der Gruppe, {} von {} der übrigen": {
+  "en": "{} of {} empires in the group, {} of {} of the others",
+  "fi": "{}/{} ryhmän valtakunnista, {}/{} muista"
+ },
+ "Dafür braucht es die Spielstände. In MIDAS den Bereich „Verlauf im Spielstand“ wählen und die Spielstände von 2152 und 2162 auswerten: Die schlafenden Riesen (origin_sleeping_giant) müssen mit „Bankrott“ dastehen, die übrigen Reiche nicht.": {
+  "en": "This needs the saves. In MIDAS choose the area “Save game timeline” and evaluate the saves from 2152 and 2162: the sleeping giants (origin_sleeping_giant) must show “Bankruptcy”, the other empires must not.",
+  "fi": "Tähän tarvitaan tallennukset. Valitse MIDASissa alue ”Tallennusten aikajana” ja arvioi vuosien 2152 ja 2162 tallennukset: nukkuvien jättiläisten (origin_sleeping_giant) kohdalla on oltava ”Konkurssi”, muiden ei."
  }
 }

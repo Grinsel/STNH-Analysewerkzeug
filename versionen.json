@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.183.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Neu in MIDAS: „Verlauf im Spielstand“ vergleicht mehrere Spielstände derselben Partie. Du siehst, wer bankrott geht, wem über Jahre etwas fehlt und wer viele Schiffe verliert, immer im Vergleich zu den übrigen Reichen. Nur lesend, ohne KI."
+  ],
+  "en": [
+   "New in MIDAS: “Save game timeline” compares several saves of the same game. You see who goes bankrupt, who is short of something for years and who loses many ships, always compared with the other empires. Read only, without AI."
+  ],
+  "fi": [
+   "Uutta MIDASissa: ”Tallennusten aikajana” vertaa useita saman pelin tallennuksia. Näet, kuka menee konkurssiin, keneltä puuttuu jotain vuosia ja kuka menettää paljon aluksia, aina muihin valtakuntiin verrattuna. Vain luku, ilman tekoälyä."
+  ]
+ },
+ {
   "version": "1.182.0",
   "datum": "28.12.2026",
   "de": [

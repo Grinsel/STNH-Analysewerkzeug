@@ -26,6 +26,7 @@ import verdicts
 from lang import tr
 
 STAND = "f97c0bb9"
+SAVES = "Verlauf (G203)"                          # braucht Spielstände, die nur der Tester hat. Dafür gibt es hier nur eine Zeile, keine Prüfung
 
 
 @dataclass(frozen=True)
@@ -158,8 +159,13 @@ class Window(tk.Toplevel):
             r = next((r for r in self.results if r.stone is stone), None)
             self.tree.insert("", "end", iid=str(n), values=(tr(stone.rule), *((tr(f"{len(r.hit)} von {len(stone.must) - len(r.fixed)}"), len(r.missed), len(r.fixed), len(r.false), len(r.new), len(r.open)) if r else ("–",) * 6)))
 
+        self.tree.insert("", "end", iid="saves", values=(tr(SAVES), tr("nur von Hand"), *("–",) * 5))
+
     def look(self):
         got = self.tree.selection()
+        if got == ("saves",):
+            self.app._set_text(self.txt, tr("Dafür braucht es die Spielstände. In MIDAS den Bereich „Verlauf im Spielstand“ wählen und die Spielstände von 2152 und 2162 auswerten: Die schlafenden Riesen (origin_sleeping_giant) müssen mit „Bankrott“ dastehen, die übrigen Reiche nicht."))
+            return
         r = next((r for r in self.results if got and r.stone is STONES[int(got[0])]), None)
         self.app._set_text(self.txt, "" if r is None else "\n".join(f"{tr(what)}: {', '.join(xs)}" for what, xs in (("wiedergefunden", r.hit), ("übersehen", r.missed), ("hier behoben", r.fixed), ("falsche Treffer", r.false), ("neu und bestätigt", r.new), ("noch ohne Urteil", r.open)) if xs))
 
