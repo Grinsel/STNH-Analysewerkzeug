@@ -20,6 +20,7 @@ from tkinter import messagebox, ttk
 import attach
 import cases as cs
 import followup
+import nature
 import places
 import proof
 import pullcase
@@ -141,6 +142,8 @@ class Window(signwin.Signing, tk.Toplevel):
         self.box = app._textbox(f, height=16, mono=False)
         self.box.master.pack(fill="both", expand=True, pady=(8, 0))
         self.box.bind("<Destroy>", lambda e: self.box in app.texts and app.texts.remove(self.box))
+        self.row_nature = nature.Row(f, app, self.chosen)
+        self.row_nature.show(nature.wanted(app) and not self.there(), before=self.box.master)
         app._set_text(self.box, f"{self.head}\n\n{self.text}")
         self.box.configure(state="disabled")
         self.protocol("WM_DELETE_WINDOW", self.close)
@@ -149,6 +152,16 @@ class Window(signwin.Signing, tk.Toplevel):
         self.lbl_warn.configure(text="\n".join(tr(w) for w in self.warnings()))
         self.look()
         self.ask_may()
+
+    def chosen(self, what: str):
+        """Bei einer Frage ändert sich der Titel, bei einem Vorschlag gibt es hier nichts mehr zu melden."""
+        if what == nature.BUG:
+            self.row_nature.show(False)
+            return
+        app = self.app
+        self.close()
+        if what == nature.ASK:
+            app.after_idle(lambda: show(app))
 
     @property
     def order(self) -> str:

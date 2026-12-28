@@ -161,3 +161,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **„💡 Als Vorschlag weiterführen“** setzt „so gewollt“ und öffnet die Vorschau oder den vorhandenen Vorschlag. **„Nur Vorschlag anlegen“** lässt den Status. Ist inzwischen ein anderer Fall offen, geht zuerst der richtige auf.
 - In „Meldungen“ steht am Status „→ Vorschlag“, solange es ihn gibt. Neu ist auch der Weg zurück: „↗ Fall dazu“ im Vorschlag, bisher stand die Verbindung nur in der Datei.
 - Mit einem Klick ist die Vorschau offen, der Vorschlag selbst entsteht erst mit „Übernehmen“ dort, wie sonst auch.
+
+### G212: Fehler, Vorschlag oder Frage? (1.188.0)
+
+- Der Hinweis steht als Zeile mit drei Knöpfen über dem Beitrag, in der Vorschau fürs Berichte-Repo und auch im Anfängermodus. **Kein eigenes Fenster**, denn mit der Taste F8 bist du beim Kopieren gerade in Discord, und es nähme dir den Fokus.
+- Er kommt nur, solange du nicht gewählt hast, danach in diesem Fall nie wieder. Bei falschen Texten und Abstürzen kommt er nicht, die sind immer ein Fehler.
+- **„💡 Als Vorschlag“ bei einem Entwurf** lässt den Status „Entwurf“: „so gewollt“ hieße, der Fall sei schon gemeldet. Nach dem Vorschlag fragt das Werkzeug wie bisher, ob der Entwurf ins Archiv soll. Ein gemeldeter Fall wird „so gewollt“ wie bei G207.
+- MIDAS: Der Satz „Nur nicht eingebaut ist kein Fehler …“ steht jetzt in allen drei Anfragen, an die lokale KI, in den Karten und in der Gegenprüfung durch Claude.

@@ -12798,5 +12798,21 @@
  "Aus diesem Fall ist der Vorschlag entstanden": {
   "en": "The suggestion came from this case",
   "fi": "Ehdotus syntyi tästä tapauksesta"
+ },
+ "Ist das ein Fehler, oder fehlt es nur? Dann passt ein Vorschlag oder eine Frage besser.": {
+  "en": "Is this a bug, or is it just missing? Then a suggestion or a question fits better.",
+  "fi": "Onko tämä virhe, vai puuttuuko se vain? Silloin ehdotus tai kysymys sopii paremmin."
+ },
+ "Fehler, so melden": {
+  "en": "It is a bug, report it",
+  "fi": "Virhe, ilmoita näin"
+ },
+ "💡 Als Vorschlag": {
+  "en": "💡 As a suggestion",
+  "fi": "💡 Ehdotuksena"
+ },
+ "Als Frage": {
+  "en": "As a question",
+  "fi": "Kysymyksenä"
  }
 }

@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.188.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Klingt ein Bericht danach, dass etwas nur nicht eingebaut ist, fragt das Werkzeug vor dem Melden: Fehler, Vorschlag oder Frage?"
+  ],
+  "en": [
+   "If a report sounds as if something is just not implemented, the tool asks before reporting: bug, suggestion or question?"
+  ],
+  "fi": [
+   "Jos raportti kuulostaa siltä, että jokin vain puuttuu, työkalu kysyy ennen ilmoittamista: virhe, ehdotus vai kysymys?"
+  ]
+ },
+ {
   "version": "1.187.0",
   "datum": "28.12.2026",
   "de": [

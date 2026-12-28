@@ -15,6 +15,7 @@ import bugsearch
 import cases as cs
 import devtalk
 import locate
+import nature
 import report as rp
 import settings
 import steps
@@ -146,6 +147,7 @@ class BeginnerPage(ttk.Frame):
         self.lbl_light.pack(anchor="w", pady=(10, 0))
         self.lbl_check = ttk.Label(p, style="Muted.TLabel", justify="left", wraplength=wrap)
         self.lbl_check.pack(anchor="w")
+        self.row_nature = nature.Row(self.lbl_check.master, app, lambda what: self._show_report())      # kommt und geht
         ttk.Label(p, text="So sieht der Beitrag aus", style="Head.TLabel").pack(anchor="w", pady=(10, 2))
         self.txt_prev = app._textbox(p, height=14)
         self.txt_prev.master.pack(fill="both", expand=True)
@@ -466,6 +468,7 @@ class BeginnerPage(ttk.Frame):
         self.cmb_gpu.configure(values=r.combos["gpu"].cget("values"))
         self.lbl_light.configure(text=r.lbl_light.cget("text"), foreground=r.lbl_light.cget("foreground"))
         self.lbl_check.configure(text=r.lbl_check.cget("text"))
+        self.row_nature.show(r.status in cs.UNSENT and nature.wanted(self.app), after=self.lbl_check)
         self.app._set_text(self.txt_prev, f"{r.var_full_title.get()}\n\n{r.txt_prev.get('1.0', 'end').strip()}")
 
     def relabel(self):

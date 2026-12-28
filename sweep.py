@@ -37,6 +37,7 @@ import councilors
 import councilstat
 import jobnames
 import lang
+import nature
 import origins
 import places
 import proof
@@ -110,6 +111,7 @@ Regeln:
 - Behaupte nie, dass etwas in der Mod fehlt. Du siehst nur diese Einträge.
 - Das Zitat ist die Stelle, die nicht stimmt. Der Grund sagt, was stattdessen dort stehen müsste.
 - Rechtschreibung, Stil und fehlende Übersetzungen sind hier nicht gefragt.
+- {nature.RULE}
 
 Antworte nur mit Zeilen in dieser Form, für jeden Eintrag mindestens eine, ohne weiteren Text:
 P1 | ok
@@ -191,7 +193,7 @@ Achte darauf, was belegt ist: „steht im Code“, „im Spielstand nachgezählt
 
 Urteile:
 BESTÄTIGT: Es ist wirklich ein Fehler, du kannst ihn mit Datei und Zeile belegen.
-WIDERLEGT: Es stimmt nicht, oder es ist normal und so gewollt.
+WIDERLEGT: Es stimmt nicht, oder es ist normal und so gewollt. {nature.RULE}
 UNKLAR: Aus den Dateien nicht zu entscheiden.
 
 Antworte am Ende nur mit einer Zeile je Punkt, in genau dieser Form:

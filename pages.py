@@ -31,6 +31,7 @@ import hardware
 import kinds
 import locate
 import modnews
+import nature
 import newgame
 import proof
 import places
@@ -277,6 +278,7 @@ class ReportPage(stepkeys.StepKeys):
         self.lbl_light.pack(anchor="w", pady=(6, 0))
         self.lbl_check = app._wrapped(ttk.Label(right, text="", style="Muted.TLabel"))
         self.lbl_check.pack(fill="x")
+        self.row_nature = nature.Row(right, app, lambda what: None)      # kommt und geht mit preview()
         hr = ttk.Frame(right)
         hr.loose = True                                      # der Knopf „↗ Forum“ kommt und geht
         hr.pack(fill="x", pady=(8, 2))
@@ -1124,6 +1126,7 @@ class ReportPage(stepkeys.StepKeys):
                         "grün": ("● Vollständig, kann gemeldet werden", "ok")}[light]
         self.lbl_light.configure(text=head, foreground=p[colour])
         self.lbl_check.configure(text="\n".join(notes))
+        self.row_nature.show(self.status in cs.UNSENT and nature.wanted(self.app), after=self.lbl_check)
         self.var_files.set("Weitere Anhänge: " + ", ".join(f.name for f in self.files) if self.files else "")
         if self.vars["save_start_version"].get() and self.vars["mod_version"].get() and \
                 self.vars["save_start_version"].get() != self.vars["mod_version"].get():

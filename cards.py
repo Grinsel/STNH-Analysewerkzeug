@@ -13,6 +13,8 @@ import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+import nature
+
 CODE, SAVE, SHOWN = PROOFS = ("steht im Code", "im Spielstand nachgezählt", "nur in der Anzeige gesehen")
 YES, NO, OPEN = ANSWERS = ("ja", "nein", "unklar")
 FOUND = "vom Werkzeug gefunden"                  # der erste Stand jeder Karte
@@ -151,6 +153,7 @@ Regeln:
 - Beantworte nur diese Frage und nur mit dem, was oben steht. Suche und rate nichts dazu.
 - Belege jede Antwort mit einem wörtlichen Zitat aus den Stellen oben.
 - Reicht das Gezeigte nicht, antworte „unklar“.
+- {nature.RULE}
 
 Antworte nur mit einer Zeile in dieser Form, ohne weiteren Text:
 P1 | ja oder nein oder unklar | "wörtliches Zitat" | Grund in höchstens 25 Wörtern
