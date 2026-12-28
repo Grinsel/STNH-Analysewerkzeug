@@ -281,6 +281,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G201 | MIDAS: neuer Bereich „Kosten ohne Wirkung“ (R12), Modifikatoren gegen Wirtschaftskategorien | 1.179.0 |
 | G200 | MIDAS: neuer Bereich „Gebäude und Stellen“, Boni und Stellen, von denen niemand etwas hat | 1.180.0 |
 | G204 | MIDAS: Prüfsteine, je Regel wiedergefunden, übersehen, hier behoben, falsche Treffer und neu | 1.181.0 |
+| G202 | MIDAS: neuer Bereich „Namen der Stellen“, Name gegen Rohstoff und Tooltips zu Stellen, die es nicht gibt | 1.182.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

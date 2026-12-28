@@ -35,6 +35,7 @@ import costmods
 import costs
 import councilors
 import councilstat
+import jobnames
 import lang
 import origins
 import places
@@ -51,7 +52,7 @@ from lang import tr
 from sweepbase import MAYBE, SURE
 from tips import tip
 
-AREAS = {"traits": traits, "civics": civics, "origins": origins, "councilors": councilors, "weapons": weapons, "traditions": traditions, "texts": textrefs, "buildings": buildings, "costs": costmods}
+AREAS = {"traits": traits, "civics": civics, "origins": origins, "councilors": councilors, "weapons": weapons, "traditions": traditions, "texts": textrefs, "buildings": buildings, "jobs": jobnames, "costs": costmods}
 MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
 AUTO = "sweep"                                   # Kennzeichen im gespeicherten Fall
 SAYS = ("bestätigt", "widerlegt", "unklar")      # Urteil zu einem Verdacht

@@ -340,3 +340,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - An 287b59 gemessen: 4 von 4 Farmen, 6 von 6 Eigenschaften, 7 von 7 Kosten, keine falschen Treffer und bei diesen drei Regeln auch kein Fund außerhalb deiner Liste
 - Im Repo stehen nur Namen von Einträgen und nachgebaute Tests. **Die beiden zurückgehaltenen Fälle habe ich nicht angesehen**, sie kommen nirgends vor. Ob eine Regel sie zufällig trifft, habe ich deshalb auch nicht nachgesehen.
 - Die Zeilen für G202 und G203 kommen mit diesen beiden Punkten dazu.
+
+### G202: Name passt nicht zu dem, was die Stelle herstellt (1.182.0)
+
+- Neuer Bereich „Namen der Stellen“ in MIDAS (`jobnames.py`). Er kennt auch die umbenannten Rohstoffe: Die Regierungsform nennt eine Endung (`localization_postfix`), und unter `consumer_goods_psionic_consensus` steht „Biomass“.
+- An 287b59 vier Verdachtsfälle: `farmer_undine` und drei aus Beschreibungen (`undine_livestock`, `maintenance_drone_robot`, `borg_pre_assimilated`). Deine Frage geht je Karte an die lokale KI, mit Namen, `produces` und den Namen der Rohstoffe.
+- **Tooltips zu Stellen, die es nicht gibt:** 24 Namen an 268 Stellen, die Mischindustrie mit `artisan_drone` ist dabei. Je fehlender Stelle eine Zeile. Das sind viele, weil Hauptstädte und Zonen dieselben Bausteine benutzen. Manche Tooltips hängen an Staatselementen, die es in der Mod vielleicht nie gibt, deshalb bleibt alles ein Verdacht.
+- Steht der Name eines Rohstoffs in vielen Stellen, gilt er als gewöhnliches Wort: Bei Undine und Borg heißen die Offiziere „Drones“, sonst wäre jede Drohne ein Fund.
+- Bei den Prüfsteinen steht jetzt eine Zeile für G202: 2 von 2 wiedergefunden.

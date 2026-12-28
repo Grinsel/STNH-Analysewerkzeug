@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.182.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Neuer Bereich in MIDAS: „Namen der Stellen“ findet Stellen, deren Name einen anderen Rohstoff nennt, als sie herstellen, und Tooltips zu Stellen, die es nicht gibt."
+  ],
+  "en": [
+   "New area in MIDAS: “Names of jobs” finds jobs whose name mentions a different resource than they produce, and tooltips about jobs that do not exist."
+  ],
+  "fi": [
+   "Uusi alue MIDASissa: ”Työpaikkojen nimet” löytää työpaikat, joiden nimi mainitsee muun resurssin kuin ne tuottavat, sekä työkaluvihjeet työpaikoista, joita ei ole."
+  ]
+ },
+ {
   "version": "1.181.0",
   "datum": "28.12.2026",
   "de": [

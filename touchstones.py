@@ -19,6 +19,7 @@ from tkinter import ttk
 import buildings
 import cards
 import costmods
+import jobnames
 import places
 import realmfit
 import verdicts
@@ -56,6 +57,7 @@ STONES = (
           (Must("tech_engineering_private_568", _mining), Must("prospectorium_1_overlord_modifier", _mining), Must("tech_physics_computing_67", _research),
            *(Must(f"specialist_prospectorium_{x}_modifier", _mining, file=f"common/static_modifiers/{n}_static_modifiers_overlord.txt") for n in (15, 16) for x in ("overlord", "subject"))),
           ("station_gatherers_cost_mult",)),
+    Stone("Namen der Stellen (G202)", "jobs", jobnames.KINDS, (Must("farmer_undine", r"food\s*="), Must("zone_industrial", r"job_artisan_drone_effect_desc")), ("priest", "ambassador", "politician", "administrator")),
 )
 
 

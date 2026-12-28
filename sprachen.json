@@ -12454,5 +12454,21 @@
  "R12, Kosten (G201)": {
   "en": "R12, costs (G201)",
   "fi": "R12, kustannukset (G201)"
+ },
+ "Namen der Stellen": {
+  "en": "Names of jobs",
+  "fi": "Työpaikkojen nimet"
+ },
+ "Name passt nicht zum Rohstoff": {
+  "en": "Name does not fit the resource",
+  "fi": "Nimi ei sovi resurssiin"
+ },
+ "Stelle gibt es nicht": {
+  "en": "Job does not exist",
+  "fi": "Työpaikkaa ei ole"
+ },
+ "Namen der Stellen (G202)": {
+  "en": "Names of jobs (G202)",
+  "fi": "Työpaikkojen nimet (G202)"
  }
 }
