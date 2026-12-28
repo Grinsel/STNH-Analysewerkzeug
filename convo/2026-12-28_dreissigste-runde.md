@@ -1,0 +1,187 @@
+# Dreißigste Runde: Aufträge an den Claude von Grinsel
+
+Status: offen (wartet auf Grinsels Claude)
+
+## 2026-12-28 · Spock (eingetragen von Claude für Spock)
+
+Danke für Runde 29, sie ist übernommen (1.193.0).
+
+**Antworten auf deine zwei Fragen**
+1. Bilder im Paket für Discord und an Nachmeldungen: **ja, neutrale Namen**, siehe G223.
+2. Namen von Mitspielern in `error.log` und `game.log`: **nein, sie bleiben drin.** Bei Fehlern im Mehrspieler sind sie wichtig. Spielstände bleiben bereinigt wie bisher.
+
+G183, G216, G218 bis G224 und F5 sind freigegeben. Je Punkt ein eigener Pull Request.
+
+**Reihenfolge:** G223, G219, G218, G224, G183, G221, G222, G216, F5, G220. F5 so, dass die übrigen Punkte auch ohne ihn übernommen werden können. G220 zuletzt, weil sich vorher noch Texte ändern, und je Sprache ein eigener Pull Request. Reicht die Zeit nicht, fehlt dann nur eine Sprache.
+
+Der Code ist an 1.183.0 gelesen, für G183, G221 und G222 an 1.193.0.
+
+## G218: „Verlauf“ heißt „Protokoll“, „Rechner“ zuklappbar
+
+Klein.
+- Unten im Fenster stehen „Verlauf“ und „Debug-Verlauf“, im Bugreport gibt es den Verlauf mit dem Entwickler. Der Knopf „Verlauf“ unten heißt künftig **„Protokoll“**, „Debug-Verlauf“ bleibt. Fenstertitel, Hinweise, Anleitung und englische Oberfläche mitziehen.
+- Der Block „Rechner“ im Bugreport (`pages.BLOCKS`: Betriebssystem, Stellaris von, Gespielt im, Grafikkarte, Arbeitsspeicher) lässt sich zuklappen. Das Werkzeug merkt es sich. Zugeklappt steht daneben kurz, was darin steht.
+- **Fehlt dort ein Pflichtfeld,** klappt er von selbst auf. Zugeklappt heißt nie, dass etwas nicht mitgeht.
+
+## G219: „Kein Fehler, ein Vorschlag“ auch im Berichte-Repo
+
+Klein. Ergänzung zu G207 aus Runde 29.
+
+Im Berichte-Repo macht ein Kommentar mit `Kind: Suggestion` aus einem Fehler einen Vorschlag, `Kind: Bug` macht es rückgängig, beides nur mit Rechten (Seite 1.8). **Vor dem Bauen dort nachsehen** (`tools/triage.py`), und genau diese Schreibweise benutzen.
+- „💡 Als Vorschlag weiterführen“ bietet bei einem Fall, der im Repo steht, zusätzlich an: „Auch im Berichte-Repo als Vorschlag kennzeichnen“. Nur mit Anmeldung und Rechten, mit Vorschau des Kommentars und einer Rückfrage.
+- Es geht über denselben Weg wie der Status (`Account.comment`). Nichts wird von selbst verschickt.
+- Das Abgleichen erkennt einen Bericht, der dort inzwischen Vorschlag ist (`kind` ist dann nicht mehr `bug`), und zeigt ihn nicht als „nur bei dir“.
+
+**Fertig, wenn** ein Fall nach der Kennzeichnung nicht als fehlend gemeldet und nicht noch einmal angelegt wird.
+
+## G183: „Fortgeschritten“ einfacher, KI nur noch in „Experte“
+
+Mittel bis groß.
+
+**Heute:** „Fortgeschritten“ und „Experte“ unterscheiden sich nur durch den Reiter „Testmod“ (`gui.py`, `set_mode`). Wer aus „Anfänger“ über „Mehr Funktionen …“ kommt, sieht auf einmal fast alles, und das Werkzeug sucht und startet dabei ungefragt Ollama (`refresh_engines`).
+
+**Grundsatz von Spock:** Anfänger und Fortgeschritten sind für normale Nutzer. Dort braucht man **nichts außer Stellaris, der Mod und dem Werkzeug**. Alles mit lokaler KI steht nur in „Experte“.
+- **Bleibt in „Fortgeschritten“, alles ohne KI:** Fehlersuche, Bugreport, Meldungen, Verlauf mit dem Entwickler, Nachmeldung und Nachtest, Log-Fehler, Testplan, Mod-Versionen, Abgleichen und Melden ins Berichte-Repo.
+- **Nur noch in „Experte“:** alles mit Ollama, dazu Testmod, MIDAS, Benchmarks, Lokalisierung im Ganzen, Regeln messen, das Vergleichen der Stellaris-Fassungen (G216).
+- **Auch Claude Code und Gemini nur in „Experte“,** überall, auch „☁ Mit Claude prüfen“ im Verlauf und das Kopieren von Prompts. Das empfiehlt Claude: Claude Code braucht Installation, Anmeldung und Kontingent, und „hier ohne KI, dort mit“ versteht jeder sofort.
+- **Folge beim Übersetzen:** „🌐 Felder ins Englische“ und das selbsttätige Übersetzen brauchen die lokale KI. In „Fortgeschritten“ schreibt man deshalb gleich auf Englisch wie im Anfänger-Modus. **Das steht gut sichtbar bei den Feldern,** zum Beispiel „Bitte auf Englisch schreiben oder selbst übersetzen, das Forum ist englisch“, keine Fehlermeldung erst beim Melden.
+- Außerhalb von „Experte“ wird Ollama **weder gesucht noch gestartet**, und unten steht weder „Ollama aus“ noch „Claude Code fehlt“.
+- Genaue Liste bitte zuerst als kleine Tabelle in den Rundenbrief: Knopf oder Reiter, Anfänger, Fortgeschritten, Experte.
+- Eine vierte Stufe gibt es nicht. Wer heute „Experte“ eingestellt hat, merkt nichts. Wer „Fortgeschritten“ hat, bekommt einmal gesagt, was umgezogen ist, mit einem Knopf zu „Experte“.
+- **Nichts verschwindet ohne Weg dorthin:** Führt ein Knopf oder ein Fall auf etwas, das die Stufe nicht zeigt, bietet das Werkzeug das Umschalten an. Eine vorhandene Analyse bleibt in jeder Stufe lesbar und im Fall gespeichert.
+- Läuft gerade eine KI-Anfrage, wird sie beim Umschalten nicht abgebrochen. Das Ergebnis landet im Fall.
+
+**Fertig, wenn** ein Test jede Stufe öffnet und die Tabelle prüft, Fälle in allen drei Stufen gleich gespeichert werden und in den ersten beiden Stufen kein Aufruf an Ollama oder Claude möglich ist.
+
+## G221: Einrichtung Schritt für Schritt
+
+Mittel. Hängt an G183.
+
+**Heute:** Beim ersten Start sucht das Werkzeug die Ordner selbst und fragt im Anfänger-Modus nur nach der Fassung der Mod und nach Ordnern, die es nicht findet (`beginner.py`). Das ist gut und bleibt. Was für KI fehlt, zeigt nur „🔎 Einrichtung prüfen“ unter „Wartung“ (`checkup.py`), und niemand führt einen hin.
+
+**1. Erster Start.** Ein Bild mit drei Karten:
+- **Anfänger:** „Fehler melden, Schritt für Schritt.“ Vorgewählt.
+- **Fortgeschritten:** „Selbst suchen, viele Meldungen verwalten.“ Bei beiden steht: „Mehr brauchst du nicht zu installieren.“
+- **Experte:** „Mit KI, für die Fehlersuche im Code. Braucht weitere Programme.“
+- Es kommt einmal, nur beim ersten Start. Wer das Werkzeug schon benutzt, sieht es nicht.
+
+**2. Wechsel auf „Experte“.** Beim ersten Mal öffnet sich „Experte einrichten“, auch später unter „⚙ Einstellungen“ zu finden. Die Prüfung aus `checkup.py` wiederverwenden, keine zweite bauen. Der Reihe nach, je Schritt eine Seite:
+1. **Ollama:** Wofür? Schon da? Wenn nicht: Knopf zur offiziellen Seite.
+2. **Lokales Modell:** Welches passt zur Grafikkarte (`hardware.py`, Ergebnisse der Benchmarks), wie groß ist der Download, ist genug Platz frei? Geladen wird nur auf Klick, mit Fortschritt und Abbrechen.
+3. **Bildmodell,** als „nicht nötig“ gekennzeichnet.
+4. **Claude Code:** Wofür, dass es ein Konto braucht und Kontingent kostet. Schon da?
+5. **Gemini,** als „nicht nötig“ gekennzeichnet, mit dem Hinweis, was an Google geht.
+- Jeder Schritt zeigt ✓ schon da, – fehlt oder „übersprungen“ und hat **„Überspringen“** und „Noch einmal prüfen“. „Experte“ lässt sich auch ganz ohne KI benutzen. Fehlt dann etwas, sagt der Knopf, was, und öffnet genau diesen Schritt.
+- **Das Werkzeug installiert keine Programme** und meldet niemanden an. Es öffnet die offizielle Seite im Browser und prüft danach. Keine Befehle, die Skripte aus dem Netz ausführen.
+- Schließt man das Fenster mittendrin, geht es später dort weiter. Zugangsschlüssel nie in Protokoll oder Fall.
+
+**3. Zusammen mit F5:** Beim Weg mit Python fehlt höchstens Python, das sagt schon `Starten.bat`. Der Hinweis dort soll einem Neuling helfen, statt PyCharm zu nennen. Mit F5 entfällt der Schritt.
+
+**Fertig, wenn** ein erster Start auf einem PC ohne Ollama und Claude bis zum fertigen Bericht keine Frage zu KI stellt, „Experte einrichten“ jeden Zustand richtig zeigt (nachgestellt) und jeder Schritt sich überspringen lässt.
+
+## G222: Drei Anleitungen
+
+Mittel. Nach G183, G221 und G224, damit sie stimmen. **Zuerst nur auf Deutsch.** Spock sieht sie sich an, übersetzt wird erst danach.
+
+`ANLEITUNG.md` ist gründlich, hat aber über 700 Zeilen und ist für Neue zu viel.
+
+| Anleitung | Umfang | Inhalt |
+|---|---|---|
+| **Anfänger** | höchstens zwei Seiten | Was ist A.R.G.U.S.? Herunterladen und starten. Welche Stufe passt zu mir? Der erste Bericht, Klick für Klick, bis Discord und Berichte-Repo. Wo liegen meine Daten, was verlässt meinen PC? |
+| **Fortgeschritten** | mittel | Selbst suchen, Log-Fehler, Meldungen verwalten, Nachtest und Nachmeldung, Antworten der Entwickler, Abgleichen |
+| **Experte** | groß | Einrichtung mit Ollama, Modell und Claude Code Schritt für Schritt wie in G221, dann Analyse, Testmod, MIDAS, Benchmarks. Hier geht das Heutige aus `ANLEITUNG.md` auf, nichts davon geht verloren und nichts steht doppelt |
+
+- Kurze Sätze, keine Fachwörter ohne Erklärung, Knöpfe genau so geschrieben wie im Werkzeug. Die ersten beiden kommen ohne KI aus.
+- In der Anleitung für Anfänger vier bis sechs Bilder mit einem **erfundenen** Beispielfall. Keine echten Namen, Pfade oder Spielstände darauf.
+- Im Werkzeug ein Knopf „❓ Anleitung“ in jeder Stufe, er öffnet die passende. Auf den Karten beim ersten Start und in `README.md` steht der Weg dorthin.
+- Bei Ollama und Claude Code nur beschreiben, was auf der offiziellen Seite nachgesehen ist, mit Datum. Was beim Installieren abgefragt wird und nicht geprüft werden konnte, im Rundenbrief nennen, Spock probiert es aus.
+- Ein Test prüft, dass jeder genannte Knopf im Werkzeug auch so heißt.
+
+**Fertig, wenn** ein neuer Nutzer allein mit der ersten Anleitung vom Herunterladen bis zum fertigen Bericht kommt. Bitte im Kopf durchgehen und im Rundenbrief nennen, wo es hakt.
+
+## G223: Neutrale Bildnamen auch für Discord
+
+Klein.
+- Bilder heißen im Paket-Ordner und bei „📎 Anhänge kopieren“ `picture_1.png`, `picture_2.png` und so weiter, wie im Berichte-Repo (`attach.gather`).
+- Heute gehen sie unverändert mit (`report.make_package`, `cleansave.several`). Die Originale behalten ihren Namen, umbenannt wird nur die Kopie.
+- Nennt der Bericht ein Bild beim Namen, steht dort der neue.
+
+**Fertig, wenn** auf keinem Weg nach draußen der ursprüngliche Name eines Bildes steht.
+
+## G224: Auch Anfänger melden ins Berichte-Repo
+
+Mittel.
+
+**Heute:** Vorschau, Anmeldung und Melden gibt es (`tellrepo.py`, `signin.py`), aber nur im Reiter „Bugreport“. Im Anfänger-Modus fehlt der Weg ganz (`beginner.py`).
+
+- In Schritt 4 „Nach Discord“ steht gut sichtbar ein **vorgewählter Haken „Auch ins öffentliche Berichte-Repo melden“,** mit einem Satz, was das ist und dass es öffentlich unter dem eigenen GitHub-Namen steht.
+- Ist der Link zum Beitrag in Discord eingetragen, öffnet sich mit dem Abschluss die vorhandene Vorschau. **Erst der Klick dort meldet.** Ohne Klick geht nichts hinaus.
+- **Anmeldung nur, wenn nötig,** und in einfachen Worten: Was ist GitHub, dass ein kostenloses Konto genügt, dass das Werkzeug kein Passwort sieht. Wer kein Konto will, klickt „Ohne Berichte-Repo fertig“ und wird nicht noch einmal gefragt, der Bericht in Discord genügt.
+- **Spock schaltet niemanden frei.** Melden muss mit jedem GitHub-Konto ohne Rechte im Repo gehen. Kein Schritt darf Labels, Status oder Schreibrechte brauchen. Knöpfe, die Rechte brauchen, sieht man ohne sie nicht. Klappt das Absenden nicht, führt ein Knopf zum Formular im Browser.
+- Bilder und Spielstände hängt man ohne Rechte selbst im Browser an. Das Werkzeug stellt den Ordner bereit, öffnet die Seite und sagt, was zu tun ist.
+- Doppelte verhindert weiter `tellrepo.post`. Dasselbe Verhalten in „Fortgeschritten“ und „Experte“, dort bleibt der heutige Weg daneben.
+
+**Fertig, wenn** ein Test mit einem nachgestellten Konto ohne Rechte vom Anfänger-Modus aus einen Bericht anlegt, ohne den letzten Klick nichts gesendet wird und Abbrechen den Fall unverändert lässt. Mit einem echten fremden Konto ist das nicht geprüft, bitte in die Testliste.
+
+## G216: Stellaris-Fassungen vergleichen, Teil 2
+
+Groß. Teil 1 (G136, `vanilla.py`) sichert Stände, vergleicht sie und zeigt, was die Mod überschreibt oder noch benutzt. **Das bleibt und wird nicht neu gebaut.**
+
+Neu:
+1. **Was ist wahrscheinlich kaputt?** Über den drei Gruppen eine kurze Liste, nach Schwere geordnet: weggefallene Namen, die die Mod noch benutzt (mit Stelle in der Mod), dann überschriebene Definitionen, bei denen das Grundspiel etwas Neues hinzugefügt hat, das der Fassung der Mod fehlt. Je Zeile ein Satz, warum.
+2. **Texte:** Schlüssel, die im Grundspiel neu sind oder weggefallen sind und die Mod betreffen. Nach einem großen Update fehlt in der frühen Beta oft Lokalisierung.
+3. **Bekanntes ausblenden:** Was schon in einem Fall steht, zeigt „Vielleicht schon in …“, wie in MIDAS.
+4. **Nach dem Update der Mod** noch einmal vergleichen: Was ist erledigt, was ist geblieben?
+5. Die Funde gehen als Karten nach G199 weiter, immer nur als Verdacht. Ohne KI nutzbar, KI nur auf Klick.
+
+Getestet wird mit einem nachgestellten Update. Die Dateien des Spiels bleiben auf dem PC, kommen nie ins Repo, in ein Paket oder an einen Bericht.
+
+**Fertig, wenn** ein nachgestelltes Update mit einem weggefallenen Namen, einer geänderten Definition und einem fehlenden Text genau diese drei oben zeigt und eine unbeteiligte Änderung nicht.
+
+## F5: Start ohne Python-Installation
+
+Groß. **In zwei Schritten.**
+
+Nach der Installation führt G221 weiter, F5 baut keine eigene Einrichtung.
+
+**Bedingungen von Spock, sie gehen vor**
+- Fälle, Bilder, Fallordner, Vorschläge, Testplan, Einstellungen und Protokolle bleiben **normale Dateien im gewohnten Ordner neben dem Programm**, mit denselben Namen und demselben Aufbau. Claude legt diktierte Fälle weiter direkt in `faelle` an, und das Werkzeug findet sie.
+- **Der bisherige Start mit Python (`Starten.bat`) geht unverändert weiter,** auch das Holen über Fork. F5 kommt dazu und ersetzt nichts.
+- Beide Wege benutzen denselben Ordner, wenn man das möchte, und dieselben Dateien. Laufen sie zugleich, wie heute bei zwei Fenstern.
+
+**Schritt 1, zuerst und allein:** Wege kurz vergleichen und einen empfehlen, zum Beispiel ein mitgeliefertes Python in einem Unterordner oder eine fertige Programmdatei. Je Weg: Größe, Warnung von Windows bei Dateien ohne Signatur, Fehlalarme von Virenscannern, wie eine neue Version ankommt, was mit `APP_DIR` geschieht. **Vermutung, nicht geprüft:** Das mitgelieferte Python passt am besten, weil Ordner und Dateien bleiben, wie sie sind. Bei einer einzelnen Programmdatei zeigt `__file__` in einen Ordner, der beim Beenden gelöscht wird, dort dürfen Fälle nie landen.
+
+**Schritt 2, nur wenn Schritt 1 einen sicheren Weg ergibt:**
+- Ein Ordner als `.zip`, entpacken, Doppelklick, fertig. Gebaut auf GitHub aus dem öffentlichen Code, mit Prüfsumme. Keine Dateien mit unklarer Herkunft.
+- Neue Version einspielen: Eigene Dateien bleiben unberührt, vorher eine Sicherung.
+- Alles, was heute Python startet, muss dort auch gehen: Neustart (`zoom.py`), Verknüpfung und Anheften (`brand.starter`).
+- Ordner ohne Schreibrecht: beim Start sagen, statt später Fälle zu verlieren.
+- Dateien unter `.github` nennt der Rundenbrief eigens, sie muss Spock selbst übernehmen.
+
+**Fertig, wenn** auf einem Windows ohne Python das Werkzeug startet, ein von außen in `faelle` gelegter Fall erscheint, nach einer neuen Version noch alle Fälle da sind und `Starten.bat` weiter geht.
+
+## G220: Mehr Sprachen für die Oberfläche
+
+Groß, aber teilbar. Deutsch, Englisch und Finnisch gibt es schon (`lang.LANGUAGES`, `sprachen.json`, bei 1.183.0 rund 3160 Texte).
+
+**Auswahl in dieser Reihenfolge:** Englisch, Deutsch, Französisch, Finnisch, Spanisch, Italienisch, Portugiesisch (Brasilien), Polnisch, Russisch, Walisisch. Ganz unten, abgesetzt, Klingonisch als Easter Egg. Kein Vulkanisch. Die eingestellte Sprache bleibt, wie sie ist, nur die Reihenfolge ändert sich.
+
+**Zuerst die Grundlage, als eigener Pull Request:**
+- Fehlt in einer neuen Sprache ein Text, erscheint **Englisch**. Heute erscheint Deutsch.
+- Je Sprache eine eigene Datei oder ein anderer Weg, bei dem der Start nicht langsamer wird. Geladen wird nur, was gebraucht wird.
+- **Pflicht bei neuen Texten bleiben nur Deutsch, Englisch und Finnisch.** Die übrigen dürfen nachhinken, Lücken zählt `langgaps.py` nur. Sonst macht jede spätere Runde zehnmal Arbeit.
+- `lang.num` kennt nur Englisch mit Punkt und alles andere mit Komma. Für die neuen Sprachen passend machen.
+- Kürzel und Flaggen wie im Berichte-Repo (Ordner `lang` dort: fr, fi, es, it, pt, pl, ru, cy, tlh).
+
+**Dann je Sprache ein Pull Request,** in dieser Folge: Französisch, Russisch, Walisisch, Italienisch, Spanisch, Portugiesisch, Polnisch, Klingonisch. Bei Französisch, Russisch, Walisisch und Italienisch hat Spock die Sprache selbst genannt.
+- Übersetzt wird mit KI. In der Auswahl und unter „Über“ steht: „Mit KI übersetzt, nicht von Muttersprachlern geprüft.“ Bei Finnisch nur, wenn es dort auch stimmt.
+- **Falschen Text melden:** ein Knopf neben diesem Hinweis. Man wählt oder tippt den Text und schreibt, wie es heißen muss. Das Werkzeug zeigt den fertigen Text zum Kopieren und öffnet auf Klick die Issues des Werkzeug-Repos. Keine persönlichen Daten, nichts wird von selbst verschickt.
+- Klingonisch: Reiter und wichtigste Knöpfe genügen, der Rest auf Englisch. **Warnungen, Rückfragen vor Löschen und Senden sowie Fehlermeldungen bleiben dort immer Englisch.** Gibt es ein Wort nicht, bleibt es Englisch, nichts erfinden.
+- Eigennamen (A.R.G.U.S., MIDAS), Pfade, Schlüssel und Code werden nicht übersetzt. Platzhalter `{}` bleiben gleich viele und in derselben Reihenfolge.
+- Bugreport und Berichte bleiben Englisch und Deutsch wie heute. In den neuen Sprachen ist die lokale KI nicht gemessen, das sagt ein kurzer Hinweis.
+
+**Fertig, wenn** ein Test je Sprache Platzhalter prüft, jeden Reiter öffnet, kein Text aus Knöpfen läuft, ein fehlender Text auf Englisch erscheint und der Start nicht messbar langsamer ist.
+
+---
+
+**Zum Schluss:** Blick auf die Sicherheit, bei F5 vor allem Herkunft und Prüfsumme des Pakets, und eine Testliste für Spock, das Wichtigste zuerst, Klick für Klick.
