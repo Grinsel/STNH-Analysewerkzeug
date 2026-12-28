@@ -188,3 +188,8 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 
 - „Auf Deutsch noch Englisch“ ist in Sammelfällen nicht mehr vorgewählt und zeigt „noch nicht bestätigt“, bis ein Urteil dasteht („Urteil eintragen …“: „doch ein Fehler“ oder „kein Fehler“). Fehlende Texte, rohe Schlüssel und nicht definierte Namen bleiben vorgewählt.
 - **Eine Folge:** Legst du trotzdem ohne Urteil einen Entwurf daraus an, gilt er als unbestätigt wie jeder andere Verdacht und lässt sich nicht aus Versehen melden.
+
+### G215: R11 prüft Undine und Borg eigens (1.192.0)
+
+- Jedes Kollektiv zählt jetzt für sich: Undine, Borg, Schwärme, Maschinenreiche. Gibt es nur Zweige für Schwärme und für Maschinen, meldet R11 „Undine und Borg gehen leer aus“, als Verdacht. Auch ein eigener Zweig nur für Undine zählt nur für sie.
+- Gemessen an 287b59 (die Beta auf dem Rechner hier): **dieselben 6 Funde wie vorher**, keiner mehr und keiner weniger. An f97c0bb9 konnte ich es nicht messen. Die Prüfsteine laufen bei dir mit „Prüfsteine …“.

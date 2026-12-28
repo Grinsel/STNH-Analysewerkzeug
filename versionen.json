@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.192.0",
+  "datum": "28.12.2026",
+  "de": [
+   "MIDAS prüft bei Heimatwelt-Effekten Undine und Borg eigens. Ein Zweig für Schwärme und einer für Maschinen reichen nicht mehr."
+  ],
+  "en": [
+   "MIDAS now checks Undine and Borg on their own for home world effects. A branch for hive minds and one for machines is no longer enough."
+  ],
+  "fi": [
+   "MIDAS tarkistaa kotimaailman vaikutuksissa Undinen ja Borgin erikseen. Haara parvimielille ja haara koneille ei enää riitä."
+  ]
+ },
+ {
   "version": "1.191.0",
   "datum": "28.12.2026",
   "de": [

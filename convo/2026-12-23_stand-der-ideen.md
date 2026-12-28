@@ -291,6 +291,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G213 | Kommentare des Teams aus dem Berichte-Repo holen | 1.189.0 |
 | G209 | Anheften an die Taskleiste verständlicher | 1.190.0 |
 | G214 | „Auf Deutsch noch Englisch“ nicht mehr vorgewählt | 1.191.0 |
+| G215 | R11 prüft Undine und Borg eigens | 1.192.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
