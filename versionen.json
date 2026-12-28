@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.175.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Neuer Status „teilweise behoben“ (violett): Ist ein Fehler auf einer Karte weg und auf einer anderen noch da, steht der Fall nicht mehr auf „bestätigt“. „2 von 3 behoben“ mit den Karten siehst du, wenn du in „Meldungen“ auf den Status zeigst."
+  ],
+  "en": [
+   "New status “partly fixed” (purple): if a bug is gone on one map and still there on another, the case no longer says “confirmed”. Point at the status in “Messages” to see “2 of 3 fixed” with the maps."
+  ],
+  "fi": [
+   "Uusi tila ”osittain korjattu” (violetti): jos vika on poissa yhdellä kartalla mutta yhä toisella, tapaus ei enää ole ”vahvistettu”. Osoita tilaa ”Viestit”-välilehdellä, niin näet ”2/3 korjattu” ja kartat."
+  ]
+ },
+ {
   "version": "1.174.0",
   "datum": "28.12.2026",
   "de": [

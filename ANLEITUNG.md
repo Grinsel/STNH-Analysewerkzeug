@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.174.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.175.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -559,7 +559,7 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - Du kannst den Fall wechseln, während die KI, die Suche oder die Übersetzung läuft: Das Ergebnis kommt in den Fall, für den es gestartet wurde.
 - Gespeichert wird automatisch: kurz nach dem Tippen, nach der Suche, nach der Analyse, nach der Übersetzung, beim Paket, beim Laden eines anderen Falls und beim Schließen
   (`faelle\<Anlagezeit>.json`). Die Liste zeigt „zuletzt“ und „angelegt“, der geladene Fall ist **◀ aktuell**.
-- Vorn in der Liste steht der **Status**: Entwurf, bereit, gemeldet (Open), bestätigt, angenommen (To be Fixed), in Entwicklung behoben (Fixed in Dev), bitte nachtesten (Pending Beta Testing), Tester sagt: behoben (im Forum ebenfalls Pending Beta Testing), so gewollt (Working as Intended),
+- Vorn in der Liste steht der **Status**: Entwurf, bereit, gemeldet (Open), bestätigt, angenommen (To be Fixed), in Entwicklung behoben (Fixed in Dev), bitte nachtesten (Pending Beta Testing), teilweise behoben (violett, gibt es im Forum nicht), Tester sagt: behoben (im Forum ebenfalls Pending Beta Testing), so gewollt (Working as Intended),
   Bedienfehler (User Error), behoben und abgelehnt (Closed). In Klammern steht der Name im Forum, er erscheint auch beim Draufzeigen. **bitte nachtesten** steht von selbst unter „Bitte nachtesten?“: Ist es weg, macht „🔁 Nachgetestet …“ daraus **Tester sagt: behoben** (hellgrün), sonst wieder bestätigt. „behoben“ ist für den Abschluss durch das Team und lässt sich weiter von Hand wählen. **bereit** heißt: Der Bericht ist fertig und muss nur noch
   eingefügt werden. Vorsortieren, mehrere analysieren und Zusammenlegen lassen ihn in Ruhe, mit dem Link wird er „gemeldet“. Ältere Fälle haben keinen, bis du
   im Reiter Bugreport einen wählst.
@@ -619,7 +619,8 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
 - **🔁 Nachgetestet …** (Bugreport und „Meldungen“, dort auch im Rechtsklick, nur bei gemeldeten Fällen) hält das Ergebnis eines Nachtests fest, ganz ohne KI:
   - Mod-Version prüfen, Karte wählen (leer, wenn sie egal ist), bei Bedarf „in einem neuen Spiel“ anhaken und **✓ Ist behoben** oder **✗ Problem ist weiterhin vorhanden** wählen. **＋ Noch eine Karte** gibt eine zweite Zeile mit eigenem Ergebnis.
   - Darunter, was neu oder anders ist, auf Wunsch mit Bild oder Spielstand. Der englische Nachtrag setzt sich von selbst zusammen.
-  - **✓ Eintragen**, **📋 Kopieren** und **🌐 Ins Berichte-Repo** halten das Ergebnis am Fall fest. Neben „✓ Eintragen“ steht vorher, welcher Status daraus wird: Ist alles behoben, „Tester sagt: behoben“. War der Fall schon weiter und das Problem ist noch da, wieder „bestätigt“.
+  - **✓ Eintragen**, **📋 Kopieren** und **🌐 Ins Berichte-Repo** halten das Ergebnis am Fall fest. Neben „✓ Eintragen“ steht vorher, welcher Status daraus wird: Ist alles behoben, „Tester sagt: behoben“. Geht es auf einer Karte und auf einer anderen nicht, „teilweise behoben“, dahinter steht „2 von 3 behoben“. War der Fall schon weiter und das Problem ist überall noch da, wieder „bestätigt“.
+  - Gezählt wird je Karte der letzte Nachtest mit derselben Mod-Version, auch über mehrere Tage. Kommt die letzte fehlende Karte dazu, wird der Fall hellgrün. In „Meldungen“ siehst du die Karten, wenn du mit der Maus auf den Status zeigst.
   - Oben stehen alle Nachtests und welche Karte mit dieser Beta noch fehlt. Wird der Fall später doch analysiert, erfährt auch die KI davon.
 - **Schon gemeldet?** Nach der Suche und beim Laden erscheint unter der Liste ein Hinweis, wenn ein anderer Fall (auch
   aus dem Archiv) dieselbe Event-ID oder denselben Schlüssel nennt. Geprüft werden nur deine eigenen Fälle, nicht das Forum.

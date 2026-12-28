@@ -20,7 +20,7 @@ import tips  # noqa: E402
 import verdicts  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
-NEW = ("angenommen", "in Entwicklung behoben", "bitte nachtesten", "Tester sagt: behoben", "so gewollt", "Bedienfehler")
+NEW = ("angenommen", "in Entwicklung behoben", "bitte nachtesten", "teilweise behoben", "Tester sagt: behoben", "so gewollt", "Bedienfehler")
 LINK = "https://discord.com/channels/1/2/3"
 
 
@@ -44,6 +44,13 @@ class Names(unittest.TestCase):
         self.assertNotIn("nachtesten", devtalk.standing([{"q": "x", "art": "test"}], t, True))
         self.assertNotIn(look.pill(t), (look.pill("behoben"), look.pill("gemeldet"), look.pill("bitte nachtesten"), None))
         self.assertEqual(set(cases.STATUS), set(look.PILLS))                                 # jeder Status hat ein Schild
+
+    def test_partly_fixed_is_written_the_same_way_in_the_repo(self):
+        p = cases.PARTLY
+        self.assertEqual((p, reposync.SHOWN[p], pullcase.STATUS["partly fixed"], look.pill(p)), ("teilweise behoben", "Partly Fixed", p, ("#8822ff", "#ffffff")))
+        self.assertEqual([reposync.further(p, x) for x in ("bitte nachtesten", cases.TESTED, "behoben", "abgelehnt", p)], [reposync.MINE, reposync.THEIRS, reposync.THEIRS, "", ""])
+        self.assertTrue(p in retest.OPEN and p in rulelab.SETTLED and p in verdicts.RIGHT and p not in bundles.CLOSED and p not in cases.FORUM and p not in cases.UNSENT)
+        self.assertEqual((devtalk.fits("fix", p), devtalk.fits("built", p), devtalk.fits("test", p)), ("", "in Entwicklung behoben", "bitte nachtesten"))      # das Team macht mit dem Rest weiter
 
 
 class InTheTool(AppCase):

@@ -12282,5 +12282,25 @@
  "{} Nachmeldungen liegen bereit. In „Meldungen“ stehen sie in der Spalte „Nachträge“.": {
   "en": "{} follow-ups are ready. “Messages” shows them in the column “Addenda”.",
   "fi": "{} lisäilmoitusta on valmiina. ”Viestit” näyttää ne sarakkeessa ”Lisäykset”."
+ },
+ "teilweise behoben": {
+  "en": "partly fixed",
+  "fi": "osittain korjattu"
+ },
+ "Ein Teil ist behoben, der Rest wartet auf das Team.": {
+  "en": "Part of it is fixed, the rest is waiting for the team.",
+  "fi": "Osa on korjattu, loput odottavat tiimiä."
+ },
+ "{} von {} behoben": {
+  "en": "{} of {} fixed",
+  "fi": "{}/{} korjattu"
+ },
+ "{} von {} behoben.": {
+  "en": "{} of {} fixed.",
+  "fi": "{}/{} korjattu."
+ },
+ "ohne Karte": {
+  "en": "no map",
+  "fi": "ei karttaa"
  }
 }

@@ -56,7 +56,7 @@ Nur wenn sich durch deine Antwort die Ursache oder die Lösung ändert, gib dana
 QUESTION = "question"
 ARTS = {QUESTION: ("Frage", ""), "bug": ("Fehler bestätigt", "bestätigt"), "fix": ("Lösung bestätigt", "angenommen"), "built": ("Ist eingebaut", "in Entwicklung behoben"), "gone": ("Entfernt", "in Entwicklung behoben"),
         "test": ("Bitte testen", cs.RETEST), "intended": ("So gewollt", "so gewollt"), "info": ("Nur zur Kenntnis", "")}
-WAY = ("", "Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", cs.RETEST, cs.TESTED)      # was hier fehlt, ist abgeschlossen
+WAY = ("", "Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", cs.PARTLY, "in Entwicklung behoben", cs.RETEST, cs.TESTED)      # was hier fehlt, ist abgeschlossen. „teilweise“ steht vor „in Entwicklung behoben“: Baut das Team den Rest ein, geht es dort weiter
 
 
 # Wie geht es nach dieser Nachricht weiter?
@@ -102,6 +102,8 @@ def standing(v, status: str, reported: bool) -> str:
         return "nach dem Melden"
     if status == cs.TESTED and not waiting(items):
         return "Du hast es nachgetestet, jetzt ist das Team dran."
+    if status == cs.PARTLY and not waiting(items):
+        return "Ein Teil ist behoben, der Rest wartet auf das Team."
     if status in (cs.RETEST, "in Entwicklung behoben") or items and items[-1]["art"] in ("test", "built", "gone") and status not in (cs.TESTED, "behoben", "abgelehnt", "so gewollt", "Bedienfehler"):
         return "Bitte nachtesten: Eine Lösung ist da." if status == cs.RETEST or items and items[-1]["art"] == "test" else "Nach dem nächsten Update nachtesten."
     if n := waiting(items):

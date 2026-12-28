@@ -281,3 +281,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Der Knopf „➕ Nachmeldung (n)“ zählt Nachtests nicht mehr mit. Unter dem Bericht steht „1 Nachtest ist noch nicht weitergegeben.“
 - Neuer Filter „Nachtest offen“ neben „Nachmeldung offen“. Beim Löschen heißt es jetzt „Nachtrag“, das passt für beide.
 - Gespeichert wird nichts anders.
+
+### G197: „teilweise behoben“ (1.175.0)
+
+- Schreibweise genau wie in der Tabelle: `teilweise behoben`, `Partly Fixed`, `partly fixed`, `#8822ff`. In „Meldungen“ steht „◐ teilweise behoben“, beim Draufzeigen „2 von 3 behoben (f97c0bb9): ✓ 3K Map, ✗ 1400+ Map …“. Der Test für Farbschwäche rechnet die neue Farbe mit und ist grün.
+- `retested.outcome` zählt je Karte den letzten Nachtest mit derselben Version, frühere und neue zusammen. Alle Listen aus deiner Aufzählung sind durchgegangen.
+- **„behoben“ öffnet sich nur, wenn der neue Nachtest selbst ein „weiterhin vorhanden“ enthält.** Trägst du in einem abgeschlossenen Fall nur ein „behoben“ nach und eine andere Karte war vorher kaputt, bleibt er zu. Sonst öffnete ein guter Nachtest einen Fall, den das Team schon geschlossen hat.
+- **Eine Abweichung:** Im Verlauf mit dem Entwickler steht „teilweise behoben“ vor „in Entwicklung behoben“. Schreibt das Team dort „ist eingebaut“ oder „bitte testen“, schlägt das Werkzeug deshalb den passenden Status vor und bleibt nicht auf „teilweise“ stehen.
+- Alte Fälle bleiben, wie sie sind. Bitte **am selben Tag** wie das Repo umstellen, so wie du es beschrieben hast.

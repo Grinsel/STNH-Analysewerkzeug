@@ -135,7 +135,7 @@ class CasesPage:
         self.tree.bind("<<TreeviewSelect>>", lambda e: (self._show_hint(), self._show_bar()))
         self.tree.bind("<Button-3>", self._menu)
         self.tree.bind("<Button-1>", self._sign_clicked)
-        CellTip(self.tree, "status", lambda i: cs.in_forum(self.shown[i].status) if i in self.shown else "")
+        CellTip(self.tree, "status", lambda i: "\n".join(x for x in (cs.in_forum(self.shown[i].status), retested.each(self.shown[i].tally)) if x) if i in self.shown else "")
         self.dots = glance.Dots(self.tree, "result", int(10 * app.scale), lambda i: glance.colour(self.shown[i].level, app.dark) if i in self.shown and self.shown[i].level else "")
         self.pills = look.Pills(app, self.tree, "status", lambda i: (self.shown[i].status, self._status(self.shown[i])) if i in self.shown else ("", ""))
         self.var_hint = tk.StringVar()
@@ -430,8 +430,8 @@ class CasesPage:
 
     @staticmethod
     def _status(c: cs.Case) -> str:
-        """Mit Zeichen davor, wenn die Korrektur erst in einem neuen Spiel wirkt."""
-        return (newgame.SIGN + " " if c.new_game else "") + (tr(c.status) if c.status else "–")
+        """Mit Zeichen davor, wenn die Korrektur erst in einem neuen Spiel wirkt oder nur einen Teil behebt."""
+        return (newgame.SIGN + " " if c.new_game else "") + ("◐ " if c.status == cs.PARTLY else "") + (tr(c.status) if c.status else "–")
 
     def _show_hint(self):
         sel = [i for i in self.tree.selection() if i in self.hints]
