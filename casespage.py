@@ -184,7 +184,8 @@ class CasesPage:
     def fill(self):
         app = self.app
         self.show_models()
-        known = app.known_cases + suggest.listed(app.SUGGESTIONS)
+        ideas = suggest.listed(app.SUGGESTIONS)
+        known, there = app.known_cases + ideas, {c.id for c in ideas}
         chosen = self.tree.selection()                      # bleibt markiert, z. B. beim Sortieren vor „Mit Claude analysieren“
         self.shown.clear()
         self.tree.delete(*self.tree.get_children())
@@ -214,7 +215,7 @@ class CasesPage:
         for c in rows:
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
-            self.tree.insert("", "end", iid=c.id, values=(self._status(c), tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", followup.standing(c.adds, c.adds_open, c.tests, c.tests_open), self._about(c), ", ".join(c.tags), c.day,
+            self.tree.insert("", "end", iid=c.id, values=(self._status(c) + (f" → {tr('Vorschlag')}" if not c.kind and self._idea_of(c) in there else ""), tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", followup.standing(c.adds, c.adds_open, c.tests, c.tests_open), self._about(c), ", ".join(c.tags), c.day,
                                                           "✓" if c.link else "", (tr(ARCHIVE) if c.archived else "") + (f" → {c.into}" if c.into else ""),
                                                           self._hint_text(c), f"#{r['no']}" if (r := app.repo.of(c)) else "", tr(self._who(c)) if self._who(c) == ME else self._who(c), c.forum))
         self.tree.selection_set([i for i in chosen if i in self.shown])

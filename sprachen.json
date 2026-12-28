@@ -12762,5 +12762,41 @@
  "Er liegt im Archiv.": {
   "en": "It is in the archive.",
   "fi": "Se on arkistossa."
+ },
+ "Wie weiter: Als Vorschlag weiterführen. Der Fall bleibt mit Link und Verlauf erhalten.": {
+  "en": "Next: continue as a suggestion. The case stays, with its link and history.",
+  "fi": "Seuraavaksi: jatka ehdotuksena. Tapaus säilyy linkkeineen ja historioineen."
+ },
+ "Kein Fehler, ein Vorschlag": {
+  "en": "Not a bug, a suggestion",
+  "fi": "Ei virhe vaan ehdotus"
+ },
+ "Der Status bleibt. Wenn nur ein Teil des Falls ein Vorschlag ist": {
+  "en": "The status stays. For when only part of the case is a suggestion",
+  "fi": "Tila säilyy. Kun vain osa tapauksesta on ehdotus"
+ },
+ "💡 Als Vorschlag weiterführen": {
+  "en": "💡 Continue as a suggestion",
+  "fi": "💡 Jatka ehdotuksena"
+ },
+ "Nur Vorschlag anlegen": {
+  "en": "Only create a suggestion",
+  "fi": "Luo vain ehdotus"
+ },
+ "Der Fall wird dabei „{}“.": {
+  "en": "The case becomes “{}”.",
+  "fi": "Tapauksen tilaksi tulee ”{}”."
+ },
+ "Den Vorschlag dazu gibt es schon.": {
+  "en": "The suggestion for this already exists.",
+  "fi": "Ehdotus tästä on jo olemassa."
+ },
+ "↗ Fall dazu": {
+  "en": "↗ Its case",
+  "fi": "↗ Tapaus"
+ },
+ "Aus diesem Fall ist der Vorschlag entstanden": {
+  "en": "The suggestion came from this case",
+  "fi": "Ehdotus syntyi tästä tapauksesta"
  }
 }

@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.187.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Schreibt das Team „kein Fehler, sondern ein Vorschlag“, wird daraus mit einem Klick ein Vorschlag. Fall und Vorschlag verweisen aufeinander."
+  ],
+  "en": [
+   "If the team writes “not a bug but a suggestion”, one click turns it into a suggestion. Case and suggestion point to each other."
+  ],
+  "fi": [
+   "Jos tiimi kirjoittaa ”ei virhe vaan ehdotus”, siitä tulee yhdellä napsautuksella ehdotus. Tapaus ja ehdotus viittaavat toisiinsa."
+  ]
+ },
+ {
   "version": "1.186.0",
   "datum": "28.12.2026",
   "de": [

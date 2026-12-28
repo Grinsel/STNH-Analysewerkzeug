@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.186.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.187.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -679,7 +679,8 @@ Testergebnisse, Bugreport, Programmfehler (`debug\fehler.log`).
   - Gibt es zu diesem Bericht schon einen Fall, wird er auf Wunsch **ergänzt**: Er bekommt nur, was ihm fehlt, deine Texte bleiben.
   - Der Text stammt von anderen. Das steht auch im Fall dabei, damit eine KI ihn nicht für eine Anweisung hält. Gelesen wird nur, geschickt wird nichts.
 - **💬 Entwickler …** (in der Fehlersuche als Schritt 6, sobald der Fall gemeldet ist, im Bugreport neben „Status des Falls“ und in „Meldungen“ für den markierten Fall, dort auch im Rechtsklick; in Klammern steht die Zahl der Nachrichten): Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text hier ein. Der Fall bekommt so einen Verlauf, links stehen alle Nachrichten, rechts die gewählte. Speichern geht ohne KI.
-  - **Das ist:** Wähle, was für eine Nachricht es ist: Frage, Fehler bestätigt, Lösung bestätigt, Ist eingebaut, Entfernt, Bitte testen, So gewollt oder Nur zur Kenntnis. Darunter steht, wie es weitergeht. Nennt die Nachricht nur einen Teil der Schlüssel aus dem Fall, steht auch das da, bevor du den Status wechselst. Passt dazu ein anderer Status des Falls, steht er darunter, mit **Status übernehmen** stellst du ihn um. Von selbst ändert er sich nie.
+  - **Das ist:** Wähle, was für eine Nachricht es ist: Frage, Fehler bestätigt, Lösung bestätigt, Ist eingebaut, Entfernt, Bitte testen, So gewollt, Kein Fehler, ein Vorschlag oder Nur zur Kenntnis. Darunter steht, wie es weitergeht. Nennt die Nachricht nur einen Teil der Schlüssel aus dem Fall, steht auch das da, bevor du den Status wechselst. Passt dazu ein anderer Status des Falls, steht er darunter, mit **Status übernehmen** stellst du ihn um. Von selbst ändert er sich nie.
+  - **Kein Fehler, ein Vorschlag:** Schreibt das Team, dein Fall sei eigentlich ein Vorschlag, erscheinen zwei Knöpfe. **💡 Als Vorschlag weiterführen** setzt den Fall auf „so gewollt“ und öffnet die Vorschau für den Vorschlag, oder den Vorschlag, den es schon gibt. **Nur Vorschlag anlegen** lässt den Status, wenn nur ein Teil gemeint ist. Der Fall bleibt mit Link und Verlauf erhalten. In „Meldungen“ steht am Status „→ Vorschlag“, im Vorschlag führt „↗ Fall dazu“ zurück. Verschickt wird nichts.
     Den Status siehst und änderst du auch oben im Fenster, es ist derselbe wie im Bugreport. Dahinter steht, wie er im Forum heißt, zum Beispiel „bitte nachtesten · Pending Beta Testing“.
   - **🗑 Löschen** über der Nachricht (oder Entf auf ihrer Karte) entfernt genau diese eine, nach einer Rückfrage. **↶ Rückgängig** holt sie zurück, solange das Fenster offen ist.
   - **Am falschen Platz eingefügt?** Steht der Text eines Entwicklers in „KI-Analyse“, hilft dort der Rechtsklick **In den Verlauf mit Entwicklern verschieben**. Eine frühere Analyse kommt dabei zurück.

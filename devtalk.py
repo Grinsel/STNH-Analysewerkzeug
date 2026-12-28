@@ -53,22 +53,23 @@ Nur wenn sich durch deine Antwort die Ursache oder die Lösung ändert, gib dana
 
 
 # Art der Nachricht -> (Name, Status, der dazu passt)
-QUESTION = "question"
+QUESTION, IDEA = "question", "idea"
 ARTS = {QUESTION: ("Frage", ""), "bug": ("Fehler bestätigt", "bestätigt"), "fix": ("Lösung bestätigt", "angenommen"), "built": ("Ist eingebaut", "in Entwicklung behoben"), "gone": ("Entfernt", "in Entwicklung behoben"),
-        "test": ("Bitte testen", cs.RETEST), "intended": ("So gewollt", "so gewollt"), "info": ("Nur zur Kenntnis", "")}
+        "test": ("Bitte testen", cs.RETEST), "intended": ("So gewollt", "so gewollt"), IDEA: ("Kein Fehler, ein Vorschlag", "so gewollt"), "info": ("Nur zur Kenntnis", "")}
 WAY = ("", "Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", cs.PARTLY, "in Entwicklung behoben", cs.RETEST, cs.TESTED)      # was hier fehlt, ist abgeschlossen. „teilweise“ steht vor „in Entwicklung behoben“: Baut das Team den Rest ein, geht es dort weiter
 
 
 # Wie geht es nach dieser Nachricht weiter?
 NEXT = {QUESTION: "Wie weiter: Antwort schreiben oder mit Claude prüfen, kopieren und im Beitrag einfügen.", "bug": "Wie weiter: Jetzt ist das Team dran. Du musst nichts tun.",
         "fix": "Wie weiter: Das Team baut die Lösung ein. Danach nachtesten.", "built": "Wie weiter: Nach dem nächsten Update nachtesten.", "gone": "Wie weiter: Nach dem nächsten Update nachsehen, ob es wirklich weg ist.",
-        "test": "Wie weiter: Im Spiel testen und das Ergebnis im Beitrag schreiben.", "intended": "Wie weiter: Es ist kein Fehler. Der Fall kann abgeschlossen werden.", "info": "Wie weiter: Nichts zu tun."}
+        "test": "Wie weiter: Im Spiel testen und das Ergebnis im Beitrag schreiben.", "intended": "Wie weiter: Es ist kein Fehler. Der Fall kann abgeschlossen werden.",
+        IDEA: "Wie weiter: Als Vorschlag weiterführen. Der Fall bleibt mit Link und Verlauf erhalten.", "info": "Wie weiter: Nichts zu tun."}
 
 
 def guess(text: str) -> str:
     """Vorbelegung für „Das ist:“, wenn eine Nachricht von anderswo herüberkommt. Der Tester kann es ändern."""
     low = text.lower()
-    for art, rx in (("gone", r"\b(?:removed|deleted|remove it|legacy|entfernt|gelöscht)\b"), ("intended", r"\b(?:working as intended|intended|by design|so gewollt)\b"),
+    for art, rx in ((IDEA, r"\b(?:this|that|it)(?:['’]s| is| sounds like| seems like| looks like)(?: (?!not\b)\w+){0,3} (?:suggestion|feature request)\b|\bmore of a suggestion\b|\bist (?:eher )?ein vorschlag\b"), ("gone", r"\b(?:removed|deleted|remove it|legacy|entfernt|gelöscht)\b"), ("intended", r"\b(?:working as intended|intended|by design|so gewollt)\b"), (IDEA, r"\b(?:not (?:really |actually )?a bug|isn['’]t (?:really )?a bug|kein (?:fehler|bug))\b"),
                     ("test", r"\b(?:please (?:re)?test|can you (?:re)?test|bitte testen)\b"), ("built", r"\b(?:fixed|has been added|pushed|eingebaut|behoben)\b")):
         if re.search(rx, low):
             return art
@@ -389,6 +390,8 @@ class Window(tk.Toplevel):
         self.hint.loose = True
         self.btn_take = ttk.Button(self.hint, text="Status übernehmen", style="Accent.TButton", command=lambda: self.set_status(self.fitting))
         self.btn_take.pack(side="right")
+        self.btn_only = tip(ttk.Button(self.hint, text="Nur Vorschlag anlegen", command=lambda: self.as_idea(False)), "Der Status bleibt. Wenn nur ein Teil des Falls ein Vorschlag ist")
+        self.btn_idea = ttk.Button(self.hint, text="💡 Als Vorschlag weiterführen", style="Accent.TButton", command=lambda: self.as_idea(True))
         self.lbl_fit = ttk.Label(self.hint)
         self.lbl_fit.pack(side="left")
         self.line = line
@@ -601,10 +604,13 @@ class Window(tk.Toplevel):
         now, want = self.status, self.fitting
         self.cmb_status.set(cs.with_forum(now) if now else "")
         self.btn_post.configure(state="normal" if self.link else "disabled")
-        self.lbl_fit.configure(text=f"Dazu passt der Status „{cs.with_forum(want)}“." if want else "")
-        if want and not self.hint.winfo_manager():
+        idea, there = self.typed()["art"] == IDEA and bool(self.typed()["q"]), self.idea_there()
+        self.lbl_fit.configure(text=f"Der Fall wird dabei „{cs.with_forum(want)}“." if want and idea else f"Dazu passt der Status „{cs.with_forum(want)}“." if want else "Den Vorschlag dazu gibt es schon." if idea and there else "")
+        for b, on in ((self.btn_take, bool(want) and not idea), (self.btn_idea, idea), (self.btn_only, idea and not there)):
+            b.pack(side="right", padx=(6, 0)) if on else b.pack_forget()
+        if (want or idea) and not self.hint.winfo_manager():
             self.hint.pack(fill="x", pady=(8, 2), after=self.lbl_next)
-        elif not want:
+        elif not want and not idea:
             self.hint.pack_forget()
         self.lbl_next.configure(text=NEXT[self.typed()["art"]] if self.typed()["q"] else "")
         self.var_new.set(self.new_game)
@@ -618,6 +624,29 @@ class Window(tk.Toplevel):
             self.lbl_part.pack(fill="x", pady=(6, 0), after=self.lbl_next)
         elif not left:
             self.lbl_part.pack_forget()
+
+    def idea_there(self) -> bool:
+        """Gibt es zu diesem Fall schon einen Vorschlag?"""
+        import suggest
+        app, c = self.app, self._case()
+        return suggest.find(app.SUGGESTIONS, app._to_suggestion if app.case_id(create=False) == self.case else c.suggestion if c else "") is not None
+
+    def as_idea(self, close: bool):
+        """Aus der Meldung wird ein Vorschlag, mit derselben Vorschau wie „💡 Aus diesem Fall …“. close: Der Fall gilt danach als „so gewollt“."""
+        import digest
+        app = self.app
+        self.keep()
+        if app.case_id(create=False) != self.case:
+            f = app.CASES / f"{self.case}.json"
+            if app.locked or not f.is_file():
+                self.lbl.configure(text=app.why_busy() if app.locked else "Der Fall dazu ist gelöscht oder liegt im Archiv.")
+                return None
+            app.open_case_file(f)
+        if close:
+            self.set_status(ARTS[IDEA][1])
+        got = digest.to_suggestion(app)
+        self.show_status()
+        return got
 
     def set_status(self, status: str):
         """In den richtigen Fall, auch wenn inzwischen ein anderer offen ist."""

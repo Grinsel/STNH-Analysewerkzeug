@@ -286,6 +286,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G206 | Spielstände an Nachmeldungen und Nachtests ohne Spielernamen | 1.184.0 |
 | G210 | Status ins Berichte-Repo geben, auch für mehrere und direkt am Fall | 1.185.0 |
 | G208 | Weiterarbeiten, während Claude an einem Fall arbeitet | 1.186.0 |
+| G207 | Antwort des Teams „kein Fehler, sondern ein Vorschlag“ | 1.187.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

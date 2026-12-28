@@ -63,6 +63,8 @@ class Rules(unittest.TestCase):
     def test_guess_and_what_is_missing(self):
         said = "tech_engineering_12901 - removed as legacy tech"
         self.assertEqual([dt.guess(x) for x in (said, "Fixed in the next build", "Working as intended", "From which year?", "Thanks")], ["gone", "built", "intended", "question", "info"])
+        for text, want in (("This is a suggestion, not a bug.", "idea"), ("That's more of a feature request", "idea"), ("Not a bug", "idea"), ("Not a bug, working as intended", "intended"), ("Das ist kein Fehler", "idea"), ("It is not a suggestion, it is a bug", "info"), ("I have a suggestion", "info")):
+            self.assertEqual(dt.guess(text), want, text)
         self.assertEqual(dt.missing(said, ["tech_engineering_12901", "tech_engineering_12902", "tech_engineering_129"]), ["tech_engineering_12902", "tech_engineering_129"])
         self.assertEqual(dt.missing("Fixed.", ["tech_a", "tech_b"]), [])                          # nennt keinen: gilt wohl dem ganzen Fall
 
@@ -142,6 +144,38 @@ class InTheTool(AppCase):
             app.update()
             time.sleep(0.01)
         return w, sent[0]
+
+    def test_one_click_makes_a_suggestion(self):
+        app, page = self.app, self.app.cases_page
+        cell = lambda: (page.fill(), page.tree.set(self.file.stem, "status"))[1]
+        w = app.dev_talk()
+        app._set_text(w.boxes["q"], "This is a suggestion, not a bug.")
+        w.cmb_art.current(list(dt.ARTS).index(dt.IDEA))
+        w.show_status()
+        self.assertEqual([bool(b.winfo_manager()) for b in (w.btn_idea, w.btn_only, w.btn_take)], [True, True, False])
+        self.assertEqual(self.saved()["status"], "gemeldet")                    # von selbst passiert nichts
+        w.as_idea(False).destroy()                                              # nur ein Teil: Der Status bleibt
+        self.assertEqual(self.saved()["status"], "gemeldet")
+        self.assertNotIn("→", cell())
+        p = w.as_idea(True)
+        self.assertEqual(self.saved()["status"], "so gewollt")
+        p.btn_plain.invoke()
+        p.take()
+        app.update()
+        app.update()
+        s = app._suggestion
+        got = self.saved()
+        self.assertEqual((s.s.case, s.file.stem, got["dialog"][0]["art"], got["status"]), (self.file.stem, got["suggestion"], dt.IDEA, "so gewollt"))
+        self.assertIn("→ Vorschlag", cell())
+        w.show_status()
+        self.assertFalse(w.btn_only.winfo_manager())
+        app.new_case()
+        s.open_case()                                                           # und zurück
+        self.assertEqual(app.case_id(), self.file.stem)
+        app.close_suggestion()
+        s.file.unlink()
+        self.assertNotIn("→", cell())
+        w.close()
 
     def test_kept_without_ai(self):
         app = self.app

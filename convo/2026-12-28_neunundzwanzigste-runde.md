@@ -154,3 +154,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Archivierter Fall: Die Antwort steht im Fall im Archiv. Gelöschter Fall: Sie liegt im Debug-Ordner, unten steht der Hinweis.
 - Hat Claude Ursache oder Lösung geändert, nennt die Rückfrage jetzt den Titel, weil inzwischen ein anderer Fall offen sein kann.
 - Nicht geprüft: ein Lauf mit dem echten Claude. Die Tests stellen es nach.
+
+### G207: Kein Fehler, ein Vorschlag (1.187.0)
+
+- Neue Art in „Das ist:“, erkannt bei „this is a suggestion“, „not a bug“, „kein Fehler“ und Ähnlichem. „Not a bug, working as intended“ bleibt „So gewollt“.
+- **„💡 Als Vorschlag weiterführen“** setzt „so gewollt“ und öffnet die Vorschau oder den vorhandenen Vorschlag. **„Nur Vorschlag anlegen“** lässt den Status. Ist inzwischen ein anderer Fall offen, geht zuerst der richtige auf.
+- In „Meldungen“ steht am Status „→ Vorschlag“, solange es ihn gibt. Neu ist auch der Weg zurück: „↗ Fall dazu“ im Vorschlag, bisher stand die Verbindung nur in der Datei.
+- Mit einem Klick ist die Vorschau offen, der Vorschlag selbst entsteht erst mit „Übernehmen“ dort, wie sonst auch.

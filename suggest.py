@@ -154,6 +154,19 @@ def income_lines(st: savediff.State, names: dict[str, str] | None = None) -> lis
 class Window(tk.Toplevel, stepkeys.StepKeys):
     """Ein Vorschlag. Jede Änderung wird von selbst gespeichert."""
 
+    def open_case(self):
+        app = self.app
+        c = next((c for c in app.known_cases if c.id == self.s.case), None)
+        if c is None:
+            app.var_info.set("Den Fall dazu gibt es nicht mehr.")
+        elif c.id == app.case_id(create=False):
+            app.main.select(app.page_rep)
+        elif app.locked:
+            app.var_info.set(app.why_busy())
+        else:
+            app.open_case_file(c.file)
+        app.lift()
+
     LAST = "Letzter Schritt – danach unten den Link eintragen"
 
     def __init__(self, app, folder: Path, file: Path | None = None):
@@ -180,6 +193,8 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
         ttk.Label(top, text=KINDS[self.s.edition], style="Head.TLabel").pack(side="left")
         ttk.Label(top, text=f"geht nach {where}", style="Muted.TLabel").pack(side="left", padx=10)
         ttk.Button(top, text="↗ Kanal in Discord öffnen", command=lambda: app.report_page.show_post(url)).pack(side="right")
+        if self.s.case:
+            tip(ttk.Button(top, text="↗ Fall dazu", command=self.open_case), "Aus diesem Fall ist der Vorschlag entstanden").pack(side="right", padx=(0, 6))
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(8, 0))
         self.vars = {k: tk.StringVar(self, getattr(self.s, k)) for k in ("title", "mod_version", "game_version", "link")}
