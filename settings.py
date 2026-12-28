@@ -24,6 +24,7 @@ import places
 import sample
 import standfolder
 import tags
+import wrongtext
 import zoom
 from lang import tr
 from online import NotThere
@@ -154,6 +155,13 @@ class Settings(tk.Toplevel):
         place = self.item(page, "Sprache", "Gilt für das Werkzeug. Berichte fürs Forum bleiben englisch.")
         self.picker = lang.Picker(place, app._flags, app.set_language, lambda: app.pal)
         self.picker.pack()
+        self.row_lang = ttk.Frame(page)
+        self.lbl_lang = ttk.Label(self.row_lang, style="Muted.TLabel", wraplength=int(460 * app.scale), justify="left")
+        self.lbl_lang.pack(side="left", fill="x", expand=True)
+        ttk.Button(self.row_lang, text="✏ Falschen Text melden …", style="Small.TButton", command=lambda: wrongtext.show(app)).pack(side="right", anchor="n", padx=(16, 0))
+        self.at_lang = ttk.Frame(page)                       # hält den Platz: Die Zeile steht nur da, wenn es etwas zu sagen gibt
+        self.at_lang.pack(fill="x")
+        self._lang_note()
         place = self.item(page, "Fassung der Mod", "Welche du gerade spielst und prüfst")
         self.cmb_edition = self._box(place, 34, lambda i: self._choose_edition())
         self.lbl_misfit = ttk.Label(page, wraplength=int(680 * app.scale), justify="left")
@@ -165,6 +173,13 @@ class Settings(tk.Toplevel):
         self._spell_state()
         place = self.item(page, "Editor für die Testmod", "Damit öffnen sich deine Kopien. Der eingebaute zeigt die Lösung der Analyse und den Unterschied zum Original daneben.")
         self.cmb_editor = self._box(place, 34, self._choose_editor)
+
+    def _lang_note(self):
+        text = lang.note(lang.current)
+        self.lbl_lang.configure(text=text)
+        self.row_lang.pack(fill="x", pady=(0, 10), before=self.at_lang) if text else self.row_lang.pack_forget()
+        if hasattr(self, "lbl_about"):
+            self.lbl_about.configure(text=text)
 
     def _editors(self) -> list[tuple[str, str]]:
         """(Wert, Name) der Auswahl. Ein selbst gewähltes Programm bleibt in der Liste."""
@@ -434,6 +449,9 @@ class Settings(tk.Toplevel):
         app = self.app
         app.version_button(self.item(page, "Version", "Was in jeder Version dazugekommen ist")).pack()
         ttk.Button(self.item(page, "Problem mit A.R.G.U.S.?", "Für Fehler im Werkzeug selbst, nicht in der Mod"), text="🛠 Problem melden …", command=app.show_trouble).pack()
+        self.lbl_about = ttk.Label(page, style="Muted.TLabel", wraplength=int(680 * app.scale), justify="left")
+        self.lbl_about.pack(anchor="w")
+        self._lang_note()
         brand.about(page, app)
 
     def _look(self, key: str, value: str):
@@ -534,6 +552,7 @@ class Settings(tk.Toplevel):
     def relabel(self):
         """Nach einem Wechsel von Sprache, Farbe oder Form."""
         self.picker.show()
+        self._lang_note()
         cfg = self.app.cfg
         for (key, value), b in self.btn_looks.items():       # Farben in der Form von jetzt, Formen in der Farbe von jetzt
             img = sample.show(self.app, f"{key} {value}", *((value, cfg["form"]) if key == "theme" else (cfg["theme"], value)))

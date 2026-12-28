@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.202.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Das Werkzeug ist für weitere Sprachen vorbereitet. Fehlt dort ein Text, erscheint er auf Englisch.",
+   "Falsch übersetzte Texte lassen sich unter ⚙ Einstellungen melden."
+  ],
+  "en": [
+   "The tool is prepared for more languages. If a text is missing there, it appears in English.",
+   "Wrongly translated texts can be reported under ⚙ Settings."
+  ],
+  "fi": [
+   "Työkalu on valmis uusille kielille. Jos teksti puuttuu, se näkyy englanniksi.",
+   "Väärin käännetyistä teksteistä voi ilmoittaa kohdassa ⚙ Asetukset."
+  ]
+ },
+ {
   "version": "1.201.0",
   "datum": "28.12.2026",
   "de": [

@@ -13318,5 +13318,49 @@
  "Antwort der Entwickler": {
   "en": "Answer from the developers",
   "fi": "Kehittäjien vastaus"
+ },
+ "Mit KI übersetzt, nicht von Muttersprachlern geprüft.": {
+  "en": "Translated by AI, not checked by native speakers.",
+  "fi": "Tekoälyn kääntämä, äidinkielisten tarkistamaton."
+ },
+ "Mit KI übersetzt, nicht von Muttersprachlern geprüft. Wie gut die lokale KI in dieser Sprache antwortet, ist nicht gemessen.": {
+  "en": "Translated by AI, not checked by native speakers. How well the local AI answers in this language has not been measured.",
+  "fi": "Tekoälyn kääntämä, äidinkielisten tarkistamaton. Paikallisen tekoälyn vastausten laatua tällä kielellä ei ole mitattu."
+ },
+ "Nur Reiter und wichtige Knöpfe, alles andere bleibt Englisch. Qapla'!": {
+  "en": "Only tabs and important buttons, everything else stays English. Qapla'!",
+  "fi": "Vain välilehdet ja tärkeät painikkeet, kaikki muu pysyy englanniksi. Qapla'!"
+ },
+ "✏ Falschen Text melden …": {
+  "en": "✏ Report a wrong text …",
+  "fi": "✏ Ilmoita väärästä tekstistä …"
+ },
+ "Falschen Text melden": {
+  "en": "Report a wrong text",
+  "fi": "Ilmoita väärästä tekstistä"
+ },
+ "1. Welcher Text ist falsch? Suchen oder abtippen:": {
+  "en": "1. Which text is wrong? Search for it or type it:",
+  "fi": "1. Mikä teksti on väärin? Etsi tai kirjoita se:"
+ },
+ "2. Wie muss es heißen?": {
+  "en": "2. What should it say?",
+  "fi": "2. Miten sen pitäisi olla?"
+ },
+ "3. Das steht dann im Bericht. Er ist öffentlich, verschickt wird nichts von selbst:": {
+  "en": "3. This is what the report will say. It is public, nothing is sent automatically:",
+  "fi": "3. Tämä tulee raporttiin. Se on julkinen, mitään ei lähetetä itsestään:"
+ },
+ "🌐 Auf GitHub öffnen": {
+  "en": "🌐 Open on GitHub",
+  "fi": "🌐 Avaa GitHubissa"
+ },
+ "Kopiert.": {
+  "en": "Copied.",
+  "fi": "Kopioitu."
+ },
+ "Kopiert. Im Browser in das große Textfeld klicken, Strg + A, dann Strg + V, und selbst abschicken.": {
+  "en": "Copied. In the browser, click the large text field, press Ctrl + A, then Ctrl + V, and submit it yourself.",
+  "fi": "Kopioitu. Napsauta selaimessa suurta tekstikenttää, paina Ctrl + A, sitten Ctrl + V, ja lähetä itse."
  }
 }

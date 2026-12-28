@@ -366,6 +366,10 @@ Abschalten: Haken **Nach dem Spielen zeigen** im Fenster oder **Übersicht nach 
 - **Wartung**: **🔎 Einrichtung prüfen** zeigt mit ✓ und ✗, ob alles läuft, und sagt, was fehlt. **🧹 Debug-Ordner aufräumen** listet alle Ordner mit Titel, Datum und Größe. „⚠ kein Fall mehr“ heißt, dass es den Fall dazu nicht mehr gibt. Ausgewählte kommen nach einer Rückfrage in den Papierkorb. Der offene Fall und `fehler.log` bleiben immer.
 - **Über A.R.G.U.S.**: Version und Problem melden.
 
+### Sprache
+
+**Sprache** steht unter ⚙ Einstellungen, Bereich Allgemein. Deutsch, Englisch und Finnisch sind vollständig. Fehlt in einer anderen Sprache ein Text, steht er auf Englisch da. Was eine KI übersetzt hat, ist dort so gekennzeichnet. **✏ Falschen Text melden …** daneben hilft, es zu verbessern: Text suchen, richtigen Text eintippen, kopieren und selbst auf GitHub abschicken.
+
 ## 15. Tabellen und Fenster
 
 - Sortieren: Ein Klick auf eine Überschrift sortiert aufsteigend (▲), der zweite absteigend (▼), der dritte stellt die alte Ordnung wieder her. Umschalt + Klick nimmt eine weitere Spalte dazu, z. B. erst nach „Analyse“ (▲1) und darin nach „Status“ (▲2), höchstens drei. Buchstaben tippen springt zum ersten passenden Eintrag, zuerst in der sortierten Spalte. Bei den Abhängigkeiten bleibt die Reihenfolge, sie zeigt die Verschachtelung.

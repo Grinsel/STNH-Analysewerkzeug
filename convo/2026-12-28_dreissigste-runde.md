@@ -288,3 +288,14 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 5. **`Starten.bat` aus einer geladenen ZIP:** Windows fragt vielleicht nach. Nicht geprüft.
 
 **Nicht geprüft, bitte ausprobieren:** Fragt der heutige Installer von Python noch nach „Add python.exe to PATH“? Findet das laufende Werkzeug Claude Code gleich nach der Installation oder erst nach einem Neustart? Was die Installer von Ollama und Claude Code abfragen, ist nur auf den offiziellen Seiten nachgesehen (28.12.2026).
+
+### G220: Mehr Sprachen, zuerst die Grundlage (1.202.0)
+
+- **Je Sprache eine eigene Datei** in `sprachen/`, zum Beispiel `sprachen/fr.json`. Sie wird erst gelesen, wenn jemand die Sprache wählt. Ohne Datei steht die Sprache nicht zur Wahl. So ist jeder Pull Request für eine Sprache nur diese eine Datei mit ihrer Versionszeile.
+- Englisch und Finnisch bleiben in `sprachen.json`, und nur sie sind bei neuen Texten Pflicht. Das prüft weiter ein Test.
+- **Fehlt ein Text, erscheint er auf Englisch.** Lücken zählt `lang.gaps`, der Testlauf druckt sie aus. `langgaps.py` habe ich dafür nicht genommen: Es zählt die Lücken der Mod, nicht die des Werkzeugs.
+- Reihenfolge, Kürzel, Namen und Flaggen wie bestellt, Klingonisch unten abgesetzt. Die Farben stammen aus dem Berichte-Repo, der walisische Drache ist für die kleine Flagge selbst und sehr grob gezeichnet.
+- Zahlen: Punkt in Englisch, Walisisch und Klingonisch, sonst Komma.
+- **Hinweis** „Mit KI übersetzt, nicht von Muttersprachlern geprüft.“ steht unter der Auswahl und unter „Über“. Bei den neuen Sprachen steht dabei, dass die lokale KI dort nicht gemessen ist.
+- **„✏ Falschen Text melden …“** (`wrongtext.py`): suchen oder abtippen, richtigen Text eintippen, kopieren, GitHub öffnen. Im Bericht stehen nur Sprache, Version und die Texte. Benutzernamen in Pfaden fallen heraus.
+- **Frage an Spock:** Den Hinweis zeige ich auch bei **Finnisch**, weil zumindest die Texte aus unseren Runden von einer KI stammen und niemand sie geprüft hat. Hat sie jemand geprüft, der Finnisch spricht, nehme ich ihn dort weg.

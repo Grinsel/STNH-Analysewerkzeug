@@ -82,6 +82,7 @@ PLACES = {
     "tellrepo.Window._sent": (START, "der eben angelegte Bericht, feste Adresse mit einer Zahl"),
     "tellrepo.Window.still": (START, "derselbe Bericht und die feste Seite files.html, je auf Klick"),
     "gui.App.show_guide": (START, "feste Seite: die Anleitung zur Stufe in diesem Repo, auf Klick"),
+    "wrongtext.Window.browser": (START, "feste Adresse: ein neues Issue im Repo des Werkzeugs (trouble.ISSUE), nur auf Klick. Der Bericht steht nicht in der Adresse, man fügt ihn selbst ein"),
     "zoom.again": (START, "das Werkzeug selbst: dasselbe Python, dieselbe Datei neben dem Programm, keine weiteren Angaben"),
     # Netz
     "bench.ask_json": (NET, "Ollama, Adresse aus den eigenen Einstellungen"),
