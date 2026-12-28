@@ -331,3 +331,12 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Wer eine Stelle besetzen darf, liest das Werkzeug aus `common/game_rules` (`can_fill_worker_job` und Verwandte). In der Mod dürfen Kollektive weder Arbeiter noch Herrscher sein. Das gilt jetzt auch für R10 bei den Eigenschaften, dort bleibt es bei keinem Fund. `trait_imperial_heir` wäre einer gewesen, sein Bonus hängt aber an einem Staatselement und zählt deshalb nicht.
 - Das Umgekehrte steht unter „Stellen ohne Bewohner“, nur für Zonen. Die Psi-Kommune ist dabei (`zone_unity`, `00_zones.txt:285`), dazu `zone_unity_spiritualist`, `zone_embassy` und die beiden Erholungszonen `zone_resort_hunting_ground` und `zone_resort_spiritual_retreat`. **Nicht geprüft:** ob Kollektive diese Zonen im Spiel wirklich bekommen
 - Gruppen (`slave`, `cat_worker`) und eigene Modifikatoren (`job_soldier_stability_add`) lösen nichts aus.
+
+### G204: Prüfsteine (1.181.0)
+
+- Knopf „Prüfsteine …“ in MIDAS neben „Trefferquote …“, dort arbeiten die Regeln. Die Tabelle zeigt je Regel wiedergefunden, übersehen, hier behoben, falsche Treffer, neu und bestätigt, noch ohne Urteil.
+- „Hier behoben“ entscheidet das Werkzeug am Code: Sieht der Eintrag nicht mehr so aus wie der Fehler, zählt er nicht als übersehen.
+- Als falscher Treffer zählt, was auf deiner Liste „darf nicht“ steht, und jeder Fund, den jemand widerlegt hat.
+- An 287b59 gemessen: 4 von 4 Farmen, 6 von 6 Eigenschaften, 7 von 7 Kosten, keine falschen Treffer und bei diesen drei Regeln auch kein Fund außerhalb deiner Liste
+- Im Repo stehen nur Namen von Einträgen und nachgebaute Tests. **Die beiden zurückgehaltenen Fälle habe ich nicht angesehen**, sie kommen nirgends vor. Ob eine Regel sie zufällig trifft, habe ich deshalb auch nicht nachgesehen.
+- Die Zeilen für G202 und G203 kommen mit diesen beiden Punkten dazu.

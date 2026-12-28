@@ -1,6 +1,6 @@
 # A.R.G.U.S. – Anleitung zum STNH-Werkzeug
 
-Version 1.180.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.181.0 · Stand 28.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -424,6 +424,7 @@ Sicherungen aus `logs\backup`.
     in der Spalte „Urteil“, der Grund unten. Widerlegtes wird grau. Ist das Kontingent leer, bleibt der Rest markiert und lässt sich später fortsetzen. Von selbst fragt die Großprüfung Claude nie.
   - **Urteil:** Diese Spalte ist nie leer: „sicher“, „bestätigt“, „widerlegt“ oder „unklar“ mit der Quelle dahinter (Entwickler, Test im Spiel, Claude). Gibt es noch keines, steht dort, wo die Karte gerade ist: „vom Werkzeug gefunden“ oder „lokale KI: ja“. Ein Urteil kommt nie von der lokalen KI. Rechts neben der Trefferquote steht, wie viele Verdachtsfälle noch warten. Ein Klick darauf zeigt genau diese.
   - **Trefferquote:** Unter dem Stand steht, wie viele geprüfte Funde der lokalen KI gestimmt haben, zum Beispiel „13 von 21“. **Trefferquote …** zeigt das je Modell und Art der Frage. Prozent erscheint erst ab 20 geprüften Funden. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks.
+  - **Prüfsteine …** (rechts neben der Trefferquote) sieht nach, ob die Regeln die bekannten Fehler wiederfinden, ohne KI. Je Regel steht da: wiedergefunden, übersehen, hier behoben (den Fehler gibt es in dieser Fassung nicht mehr), falsche Treffer, neu und bestätigt, noch ohne Urteil. Die bekannten Fehler waren auch die Vorlagen der Regeln. Wichtiger als alles wiederzufinden sind deshalb wenige falsche Treffer und Funde, die noch niemand kannte.
   - **✎ Urteil eintragen …** ist für Funde, die außerhalb von MIDAS geprüft wurden, oder um ein Urteil zu ändern. Auch ein sicherer Fund lässt sich so als **kein Fehler** ablegen, zum Beispiel eine Hilfseigenschaft. Er fehlt danach in den Vorschlägen und kommt erst wieder, wenn sich der Eintrag ändert. Urteile bleiben, auch wenn der Eintrag später neu geprüft wird.
   - **Unbestätigtes geht nicht hinaus:** Ein Fall aus einem Verdacht trägt das Schild „Unbestätigt“. Kopieren für Discord, Melden ins Berichte-Repo und der Status „bereit“ sind gesperrt, bis Claude den Fund bestätigt oder du ihn im Spiel gesehen hast. **Trotzdem melden …** geht nach einer Rückfrage, dann steht es ganz oben im Bericht. Fälle, die du selbst angelegt hast, sind nie gesperrt.
   - **Weiterarbeiten, während MIDAS läuft:** Fälle öffnen, bearbeiten, anlegen, melden, Status, Tags, Verlauf mit Entwicklern, Testplan und Testmod gehen weiter. Gesperrt ist nur, was KI oder Suche braucht, und der Wechsel des Mod-Ordners. Ein Klick darauf nennt unten den Grund. Oben links steht, wie weit MIDAS ist, ein Klick holt das Fenster nach vorn.

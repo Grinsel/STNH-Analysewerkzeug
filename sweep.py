@@ -41,6 +41,7 @@ import places
 import proof
 import report as rp
 import textrefs
+import touchstones
 import traditions
 import traits
 import verdicts
@@ -491,6 +492,8 @@ class Window(tk.Toplevel):
         hit = ttk.Frame(f)
         hit.pack(fill="x", pady=(4, 0))
         tip(ttk.Button(hit, text="Trefferquote …", style="Small.TButton", command=lambda: Rates(self)), "Wie oft stimmen die Funde? Je Modell und Art der Frage").pack(side="right", anchor="n")
+        self.btn_stones = tip(ttk.Button(hit, text="Prüfsteine …", style="Small.TButton", command=self.stones), "Finden die Regeln die bekannten Fehler wieder, und wie oft liegen sie daneben? Ohne KI")
+        self.btn_stones.pack(side="right", anchor="n", padx=(0, 6))
         self.btn_council = tip(ttk.Button(hit, text="Rat im Spielstand …", style="Small.TButton", command=self.council), "Wie viele Ratsmitglieder ab Stufe 4 haben keine Unterklasse? Nur lesen")
         self.var_rate = tk.StringVar(self)
         self.rate = ttk.Frame(hit)
@@ -569,6 +572,10 @@ class Window(tk.Toplevel):
         self.regroup()
         self.tell_state()
         self.btn_council.pack(side="right", anchor="n", padx=(0, 6)) if name == "traits" else self.btn_council.pack_forget()
+
+    def stones(self):
+        old = next((w for w in self.winfo_children() if isinstance(w, touchstones.Window)), None)
+        old.lift() if old else touchstones.Window(self)
 
     def council(self):
         old = next((w for w in self.winfo_children() if isinstance(w, councilstat.Window)), None)

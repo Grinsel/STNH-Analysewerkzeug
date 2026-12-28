@@ -12374,5 +12374,85 @@
  "Stellen ohne Bewohner": {
   "en": "Jobs nobody can fill",
   "fi": "Työpaikat, joita kukaan ei voi täyttää"
+ },
+ "Prüfsteine": {
+  "en": "Touchstones",
+  "fi": "Koetinkivet"
+ },
+ "Prüfsteine …": {
+  "en": "Touchstones …",
+  "fi": "Koetinkivet …"
+ },
+ "Finden die Regeln die bekannten Fehler wieder, und wie oft liegen sie daneben? Ohne KI": {
+  "en": "Do the rules find the known bugs again, and how often are they wrong? Without AI",
+  "fi": "Löytävätkö säännöt tunnetut viat uudelleen, ja kuinka usein ne erehtyvät? Ilman tekoälyä"
+ },
+ "Findet MIDAS die bekannten Fehler wieder? Ohne KI, dauert wenige Sekunden.": {
+  "en": "Does MIDAS find the known bugs again? Without AI, takes a few seconds.",
+  "fi": "Löytääkö MIDAS tunnetut viat uudelleen? Ilman tekoälyä, kestää muutaman sekunnin."
+ },
+ "Diese Fehler waren auch die Vorlagen der Regeln. Alle wiederzufinden beweist deshalb wenig. Wichtiger ist, wie viele Treffer falsch sind und ob eine Regel etwas findet, das noch niemand kannte.": {
+  "en": "These bugs were also the models for the rules, so finding all of them again proves little. What matters more is how many hits are wrong and whether a rule finds something nobody knew yet.",
+  "fi": "Nämä viat olivat myös sääntöjen malleja, joten niiden löytyminen uudelleen todistaa vain vähän. Tärkeämpää on, kuinka moni osuma on väärä ja löytääkö sääntö jotain, mitä kukaan ei vielä tiennyt."
+ },
+ "▶ Nachsehen": {
+  "en": "▶ Check",
+  "fi": "▶ Tarkista"
+ },
+ "Lese die Mod …": {
+  "en": "Reading the mod …",
+  "fi": "Luetaan modia …"
+ },
+ "Prüfsteine: Lese die Mod …": {
+  "en": "Touchstones: reading the mod …",
+  "fi": "Koetinkivet: luetaan modia …"
+ },
+ "Prüfsteine: fertig.": {
+  "en": "Touchstones: done.",
+  "fi": "Koetinkivet: valmis."
+ },
+ "Gebaut an {}, geprüft an {}.": {
+  "en": "Built for {}, checked against {}.",
+  "fi": "Tehty versiolle {}, tarkistettu versiolla {}."
+ },
+ "Regel": {
+  "en": "Rule",
+  "fi": "Sääntö"
+ },
+ "wiedergefunden": {
+  "en": "found again",
+  "fi": "löytyi uudelleen"
+ },
+ "übersehen": {
+  "en": "missed",
+  "fi": "jäi huomaamatta"
+ },
+ "hier behoben": {
+  "en": "fixed here",
+  "fi": "korjattu tässä"
+ },
+ "falsche Treffer": {
+  "en": "false hits",
+  "fi": "vääriä osumia"
+ },
+ "neu und bestätigt": {
+  "en": "new and confirmed",
+  "fi": "uusi ja vahvistettu"
+ },
+ "noch ohne Urteil": {
+  "en": "no verdict yet",
+  "fi": "ei vielä arviota"
+ },
+ "R10, Gebäude (G200)": {
+  "en": "R10, buildings (G200)",
+  "fi": "R10, rakennukset (G200)"
+ },
+ "R11, Heimatwelt (G198)": {
+  "en": "R11, home planet (G198)",
+  "fi": "R11, kotiplaneetta (G198)"
+ },
+ "R12, Kosten (G201)": {
+  "en": "R12, costs (G201)",
+  "fi": "R12, kustannukset (G201)"
  }
 }
