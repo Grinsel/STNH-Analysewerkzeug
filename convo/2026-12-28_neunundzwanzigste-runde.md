@@ -153,4 +153,5 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Eine zweite Anfrage nennt den Grund mit dem Titel des Falls. „☁ Claude arbeitet, zum Fall“ steht dort, wo sonst MIDAS steht, also oben links. „Abbrechen“ geht wie bisher.
 - Archivierter Fall: Die Antwort steht im Fall im Archiv. Gelöschter Fall: Sie liegt im Debug-Ordner, unten steht der Hinweis.
 - Hat Claude Ursache oder Lösung geändert, nennt die Rückfrage jetzt den Titel, weil inzwischen ein anderer Fall offen sein kann.
+- **Alter Fehler dabei gefunden und behoben:** Der Knopf „MIDAS läuft“ hieß intern wie „＋ Neuer Fall aus Markierung“. Seine Beschriftung landete deshalb auf dem falschen Knopf, und ein Klick führte nicht zu MIDAS.
 - Nicht geprüft: ein Lauf mit dem echten Claude. Die Tests stellen es nach.
