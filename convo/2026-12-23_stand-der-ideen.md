@@ -302,6 +302,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G216 | Stellaris-Fassungen vergleichen, Teil 2 | 1.200.0 |
 | G222 | Drei Anleitungen | 1.201.0 |
 | G220 | Mehr Sprachen für die Oberfläche: Grundlage | 1.202.0 |
+| G220 | Sprache Französisch | 1.203.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

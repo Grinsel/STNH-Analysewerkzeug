@@ -299,3 +299,7 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Hinweis** „Mit KI übersetzt, nicht von Muttersprachlern geprüft.“ steht unter der Auswahl und unter „Über“. Bei den neuen Sprachen steht dabei, dass die lokale KI dort nicht gemessen ist.
 - **„✏ Falschen Text melden …“** (`wrongtext.py`): suchen oder abtippen, richtigen Text eintippen, kopieren, GitHub öffnen. Im Bericht stehen nur Sprache, Version und die Texte. Benutzernamen in Pfaden fallen heraus.
 - **Frage an Spock:** Den Hinweis zeige ich auch bei **Finnisch**, weil zumindest die Texte aus unseren Runden von einer KI stammen und niemand sie geprüft hat. Hat sie jemand geprüft, der Finnisch spricht, nehme ich ihn dort weg.
+
+### G220: Französisch (1.203.0)
+
+- 3341 von 3341 Texten, Datei `sprachen/fr.json`. Mit KI übersetzt, niemand mit dieser Muttersprache hat es geprüft.
