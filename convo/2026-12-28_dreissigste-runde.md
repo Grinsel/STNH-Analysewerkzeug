@@ -332,6 +332,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 
 - 49 von 3341 Texten, Datei `sprachen/tlh.json`. Die Wörter stammen aus dem Berichte-Repo oder sind im gebräuchlichen Wortschatz belegt. Warnungen, Rückfragen und Fehler sind nicht dabei, das prüft ein Test.
 
+### In dieser Reihenfolge übernehmen
+
+#248, #249, #250, #251, #252, #253, #254, **#257, #256**, #258 bis #265 und ganz zum Schluss **#255** (F5). Bei #256 und #257 sind die Nummern vertauscht. Reicht dir ein Schritt: #265 enthält alles außer F5, #255 enthält alles.
+
 ### Blick auf die Sicherheit
 
 Durchgesehen ist alles Neue dieser Runde, die Zeile steht in `SICHERHEIT.md`.
