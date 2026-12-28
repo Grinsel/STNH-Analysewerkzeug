@@ -506,3 +506,30 @@ Ist Windows selbst abgestürzt (Bluescreen) oder ging der PC ohne Herunterfahren
 ### Die Regeln für die KI
 
 Neue Erkenntnisse über Stellaris (z. B. was funktioniert und was nicht) stehen in `regeln.md` und gehen in jeden KI-Prompt ein. Nur Beobachtetes eintragen, keine Vermutungen. Erkenntnisse zu Namen und Texten gehören unter „## Nur bei Textfehlern“, sonst sucht die lokale KI auch bei Mechanikfehlern danach.
+
+### Tabellen im Einzelnen
+
+- Sortieren: Ein Klick auf eine Überschrift sortiert aufsteigend (▲), der zweite absteigend (▼), der dritte stellt die alte Ordnung wieder her. Umschalt + Klick nimmt eine weitere Spalte dazu, z. B. erst nach „Analyse“ (▲1) und darin nach „Status“ (▲2), höchstens drei. Buchstaben tippen springt zum ersten passenden Eintrag, zuerst in der sortierten Spalte. Bei den Abhängigkeiten bleibt die Reihenfolge, sie zeigt die Verschachtelung.
+- Filtern: Klick auf das kleine **▾** an einer Überschrift (oder Rechtsklick darauf → **▾ Filtern …**) zeigt alle Werte der Spalte mit Haken und Anzahl. Mehrere Haken heißt „eins davon“, Filter in mehreren Spalten gelten alle zugleich. Über der Liste steht, was gefiltert ist, ein Klick darauf nimmt es weg, **Alle Filter löschen** alles. Strg + Umschalt + L öffnet das ohne Maus.
+- Filter merken: **💾 Merken …** speichert sie unter einem Namen, zum Beispiel „Offene Undine-Fälle“. Du findest sie im Rechtsklick auf eine Überschrift unter **Gemerkte Filter**, dort lassen sie sich auch umbenennen und löschen. Beim nächsten Start ist nichts gefiltert. Filter gibt es in Meldungen, Mod-Versionen, den Treffern der Fehlersuche und „Ähnliche Fehler“, für Experten auch in MIDAS, Lokalisierung, Texte und den Benchmarks.
+- Breite: Passt etwas nicht hinein, erscheint unten ein Rollbalken (oder das Mausrad zur Seite kippen, oder Umschalt + Mausrad). Zwischen den Überschriften stehen dünne Linien: Ziehen ändert die Breite, Doppelklick passt sie dem Inhalt an, wie in Excel. Rechtsklick auf eine Überschrift passt eine oder alle Breiten an oder setzt sie zurück.
+- Spalten: Unter Rechtsklick auf eine Überschrift → **Spalten** blendest du sie ein und aus. Die Überschrift mit der Maus ziehen verschiebt eine Spalte, ohne Maus geht es mit **Nach links** und **Nach rechts**. **Standard wiederherstellen** setzt beides zurück. Breiten, Auswahl und Reihenfolge merkt sich das Werkzeug je Tabelle.
+- Kopieren: Strg + A markiert alle sichtbaren Zeilen, wo man mehrere markieren kann. Strg + C kopiert die markierten mit Überschriften, in Excel landet jede Angabe in ihrer Spalte, nie als Formel. Rechtsklick auf eine Zeile hat auch **Nur diese Zelle kopieren**. **Als CSV speichern …** schreibt, was gerade zu sehen ist, für Excel.
+
+### Aussehen im Einzelnen
+
+Alles steht unter **⚙ Einstellungen** im Bereich **Aussehen** und gilt in jeder Stufe.
+
+- **Farbe** (Hell, Hellgrau, Grau, Schwarz, Dunkelblau, Sternentag, Sternennacht, Hoher Kontrast) und **Form** lassen sich frei kombinieren. **Klassisch** ist wie früher, **Eckig** und **Rund** haben eine Kopfzeile, einen orangen Knopf für das Wichtigste und den Status in „Meldungen“ als farbiges Schild.
+- **Bei Farbschwäche: Blau und Orange statt Grün und Rot** gilt in jedem Design. Ein Zeichen oder Wort steht immer dabei. **Hoher Kontrast** ist etwas anderes: Weiß auf Schwarz, für schwache Augen oder grelles Licht.
+- **Größe** geht von 80 bis 150 %. **Auf Standard zurücksetzen** stellt das ganze Aussehen zurück.
+- **Icon**: **Fadenkreuz** oder **Ring**. **🔗 Verknüpfung anlegen** legt eine auf dem Desktop mit diesem Icon an, sie startet dasselbe wie `Starten.bat`. Wechselst du später das Icon, bekommt die Verknüpfung es mit.
+- **📌 Zum Anheften vorbereiten …** legt dieselbe Verknüpfung ins Startmenü und zeigt ein Fenster mit vier Schritten: altes Zeichen lösen, **📂 Ordner zeigen**, Rechtsklick auf „ARGUS (STNH)“ und „An Taskleiste anheften“, danach neu starten. Das Fenster bleibt über dem Explorer stehen. Den Klick zum Anheften musst du selbst machen, Windows erlaubt ihn keinem Programm.
+
+### Format der Textliste
+
+Für **Aus Datei …** im Fenster **✅ Testplan**:
+
+- Je Punkt eine Zeile `[ ] 1.2 Handel` (`[x]` = schon in Ordnung), darunter eingerückt die Beschreibung.
+- Zeilen mit `Richtig: …`, `Fehler: …`, `Reich: …` und `Notiz: …` (auf Englisch `Expected: …`, `Wrong: …`, `Empire: …`) kommen an ihren Platz.
+- Nicht eingerückte Zeilen davor sind die Überschrift. Was sich nicht zuordnen lässt, zeigt ein Klick auf die Überschrift.

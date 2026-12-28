@@ -119,7 +119,9 @@ def mod_hash(beta_version: str) -> str:
 UNPROVEN = "**Unconfirmed suspicion:** found automatically, nobody has seen it in the game yet."
 EDITIONS = {"beta": "Beta", "public": "Public (Steam Workshop)"}
 GAME_MODES = {"single": "Singleplayer", "multi": "Multiplayer"}
-PUBLIC_FORUM = "https://discord.com/channels/265897918752489472/1086291862945546300"      # stnh_bugs_forum
+FORUMS = {"beta": "https://discord.com/channels/265897918752489472/1090930319730933791",        # stnh-beta-forum
+          "public": "https://discord.com/channels/265897918752489472/1086291862945546300"}      # stnh_bugs_forum
+INVITE = "https://discord.gg/pdg"                                                               # Server der Mod, von Spock genannt
 
 
 def box(text: str) -> str:

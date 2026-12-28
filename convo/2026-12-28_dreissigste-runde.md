@@ -1,6 +1,6 @@
 # Dreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: übernommen (1.211.0), Fragen beantwortet, Tests durch Spock laufen
+Status: übernommen (1.211.0), Fragen beantwortet, Tests durch Spock laufen. Nachtrag aus den Antworten: 1.212.0, wartet auf Spock
 
 ## 2026-12-28 · Spock (eingetragen von Claude für Spock)
 
@@ -420,3 +420,15 @@ Runde 30 ist übernommen (1.211.0). `paket.yml` und die neue `tests.yml` mit dem
 3. Tabellen, Aussehen und das Format der Textliste in den Nachschlageteil von „Experte“: **ja**.
 4. Finnisch: Im Team gibt es einen Finnen, der Hinweis „Mit KI übersetzt“ bleibt trotzdem stehen.
 5. Abbruch veralteter Testläufe: **ja**, ist eingespielt.
+
+## 2026-12-28 · Claude (für Grinsel)
+
+Danke für die Antworten. Daraus wurde ein kleiner Nachtrag, **1.212.0**:
+
+- **Discord (Antwort 2):** Der Knopf zum Forum führt jetzt auch bei der Beta ins richtige, „stnh-beta-forum“. Bisher gab es ihn nur für die öffentliche Fassung. Im Anfänger-Modus steht daneben „↗ Einladung zum Discord-Server“. Die Einladung steht auch in den Anleitungen für Anfänger und Fortgeschrittene. Die Knöpfe gibt es in allen Sprachen, auf Klingonisch stehen sie auf Englisch da.
+- **Nachschlageteil (Antwort 3):** Tabellen, Aussehen und das Format der Textliste stehen jetzt in „Experte“, Abschnitt 14. In „Fortgeschritten“ blieb je ein kurzer Satz mit Link dorthin. Die Suche in Texten und der zweite Monitor sind dort geblieben, weil man beides ständig braucht. „Fortgeschritten“ hat damit etwa 7.400 statt 7.900 Wörter.
+- **Antworten 1, 4 und 5:** nichts zu ändern.
+
+**Nicht geprüft:** Ob die Einladung dauerhaft gilt und ob jemand ohne Zugang zur Beta das Beta-Forum sieht, geht von hier aus nicht.
+
+**Testliste:** 1. Anfänger-Modus, Schritt 4, Fassung Beta: „↗ stnh-beta-forum in Discord öffnen“ führt ins Beta-Forum. 2. Auf die öffentliche Fassung umschalten: Der Knopf heißt „↗ stnh_bugs_forum …“ und führt dorthin. 3. „↗ Einladung zum Discord-Server“ öffnet die Einladung im Browser. 4. Reiter „📝 Bugreport“: „↗ Forum“ ist auch bei der Beta da.

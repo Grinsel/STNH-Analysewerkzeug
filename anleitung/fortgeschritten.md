@@ -150,6 +150,8 @@ Klingt dein Text danach, dass etwas nur nicht eingebaut ist („fehlt noch“, �
 
 ## 4. Discord
 
+Auf den Discord-Server der Mod kommst du mit der Einladung [discord.gg/pdg](https://discord.gg/pdg). **↗ Forum** über der Vorschau öffnet das Forum für Fehler, passend zur Fassung des Falls: „stnh-beta-forum“ oder „stnh_bugs_forum“.
+
 1. Drücke den Knopf **▶ Schritt** der Reihe nach und füge jeweils in Discord ein (Strg + V): Suchwörter (Duplikate prüfen) → Titel → Nachricht 1 → Anhänge → weitere Nachrichten als Antwort. Auch die Anhänge kommen mit Strg + V hinein, alle auf einmal (Discord nimmt 10 Dateien je Nachricht). Den Paket-Ordner legt der Schritt selbst an. Der Knopf wartet die Sperre des Forums von 5 Sekunden ab.
 2. Klicke die Tags an, die der letzte Schritt nennt, zum Beispiel „Open“, „Bug“, „Event“.
 3. Trage den **Link zum Beitrag:** ein (in Discord: Rechtsklick auf den Beitrag → Link kopieren). Der Fall steht damit auf „gemeldet“. Später stellst du ihn auf bestätigt, behoben oder abgelehnt. **↗** öffnet den Beitrag in der Discord-App, ohne App im Browser. Mit Enter im Feld öffnet sich gleich die Vorschau fürs [Berichte-Repo](#10-berichte-repo), wenn **Auch ins Berichte-Repo** angehakt ist.
@@ -315,7 +317,7 @@ Reiter **🔄 Mod-Versionen**, nur Beta. **▶ Was ist neu?** vergleicht zwei Be
 ### Punkte holen
 
 - **🌐 Pläne der Entwickler …** holt offene Testpläne von der Seite des Berichte-Repos: auswählen, ansehen, einlesen. Stand und Notizen bleiben, wenn du einen Plan später noch einmal holst. Deine eigenen Punkte ändert ein Plan nie, auch wenn sie genauso heißen. Am Punkt steht, aus welchem Plan er stammt. Ergebnisse schickt das Werkzeug nicht zurück. Es geht dabei nur nach deinem Klick ins Internet, nur lesend und nur zu dieser einen Seite, ohne Anmeldung und ohne Angaben über dich oder deinen PC.
-- **Aus Datei …** liest eine Textliste: je Punkt eine Zeile `[ ] 1.2 Handel` (`[x]` = schon in Ordnung), darunter eingerückt die Beschreibung. Zeilen mit `Richtig: …`, `Fehler: …`, `Reich: …` und `Notiz: …` (auf Englisch `Expected: …`, `Wrong: …`, `Empire: …`) kommen an ihren Platz. Nicht eingerückte Zeilen davor sind die Überschrift. Was sich nicht zuordnen lässt, zeigt ein Klick auf die Überschrift.
+- **Aus Datei …** liest eine Textliste: je Punkt eine Zeile `[ ] 1.2 Handel`, darunter eingerückt die Beschreibung. Mehr dazu: [Format der Textliste](experte.md#format-der-textliste).
 - **Letzte Datei neu einlesen** oder dieselbe Datei noch einmal wählen: Geänderte Texte kommen herein, Stand und Notizen bleiben, gelöscht wird nichts.
 - **＋ Punkt** und **✎ Ändern** zum Eintippen. Sortiert wird nach Reich, darin nach Überschrift.
 - **Reich …** trägt das Reich für alle Punkte ohne eigenes ein, auch für eine schon eingelesene Liste. Beim Einlesen kommt die Frage von selbst, mit einem Vorschlag aus dem Text.
@@ -355,12 +357,7 @@ Abschalten: Haken **Nach dem Spielen zeigen** im Fenster oder **Übersicht nach 
 **⚙ Einstellungen** oben rechts gibt es in jeder Stufe. Links wählst du den Bereich, alles wirkt sofort.
 
 - **Allgemein**: Fassung der Mod, Rechtschreibung (**Unbekannte Wörter unterstreichen**), Übersicht nach dem Spielen und **Sprache**. Die Auswahl mit Flagge (Deutsch, Englisch, Finnisch) schaltet die ganze Oberfläche sofort um (Englisch = britisch), der Forumsbeitrag bleibt Englisch. Debug-Protokoll, Spielstand-Auswertung und CSV bleiben deutsch. Übersetzungen verbessern: `sprachen.json` (deutscher Text → `en`, `fi`), danach das Werkzeug neu starten.
-- **Aussehen**:
-  - **Farbe** (Hell, Hellgrau, Grau, Schwarz, Dunkelblau, Sternentag, Sternennacht, Hoher Kontrast) und **Form** lassen sich frei kombinieren. **Klassisch** ist wie früher, **Eckig** und **Rund** haben eine Kopfzeile, einen orangen Knopf für das Wichtigste und den Status in „Meldungen“ als farbiges Schild.
-  - **Bei Farbschwäche: Blau und Orange statt Grün und Rot** gilt in jedem Design. Ein Zeichen oder Wort steht immer dabei. **Hoher Kontrast** ist etwas anderes: Weiß auf Schwarz, für schwache Augen oder grelles Licht.
-  - **Größe** geht von 80 bis 150 %. **Auf Standard zurücksetzen** stellt das ganze Aussehen zurück.
-  - **Icon**: **Fadenkreuz** oder **Ring**. **🔗 Verknüpfung anlegen** legt eine auf dem Desktop mit diesem Icon an, sie startet dasselbe wie `Starten.bat`. Wechselst du später das Icon, bekommt die Verknüpfung es mit.
-  - **📌 Zum Anheften vorbereiten …** legt dieselbe Verknüpfung ins Startmenü und zeigt ein Fenster mit vier Schritten: altes Zeichen lösen, **📂 Ordner zeigen**, Rechtsklick auf „ARGUS (STNH)“ und „An Taskleiste anheften“, danach neu starten. Das Fenster bleibt über dem Explorer stehen. Den Klick zum Anheften musst du selbst machen, Windows erlaubt ihn keinem Programm.
+- **Aussehen**: Farbe, Form, Größe, Farbschwäche, Icon und das Anheften an die Taskleiste. Was es gibt, steht unter [Aussehen im Einzelnen](experte.md#aussehen-im-einzelnen).
 - **Ordner**: Mod, Stellaris, Logs, Spielstände und gesicherte Stellaris-Stände. ✓ heißt gefunden. Steht ⚠ hinter „Ordner“, wurde einer nicht gefunden. Ein Klick auf den Mod-Ordner oben links im Hauptfenster öffnet gleich diesen Bereich.
 - **Meldungen**: Archiv, Tags und das Nachsehen beim Start.
 - **Wartung**: **🔎 Einrichtung prüfen** zeigt mit ✓ und ✗, ob alles läuft, und sagt, was fehlt. **🧹 Debug-Ordner aufräumen** listet alle Ordner mit Titel, Datum und Größe. „⚠ kein Fall mehr“ heißt, dass es den Fall dazu nicht mehr gibt. Ausgewählte kommen nach einer Rückfrage in den Papierkorb. Der offene Fall und `fehler.log` bleiben immer.
@@ -373,12 +370,7 @@ Abschalten: Haken **Nach dem Spielen zeigen** im Fenster oder **Übersicht nach 
 
 ## 15. Tabellen und Fenster
 
-- Sortieren: Ein Klick auf eine Überschrift sortiert aufsteigend (▲), der zweite absteigend (▼), der dritte stellt die alte Ordnung wieder her. Umschalt + Klick nimmt eine weitere Spalte dazu, z. B. erst nach „Analyse“ (▲1) und darin nach „Status“ (▲2), höchstens drei. Buchstaben tippen springt zum ersten passenden Eintrag, zuerst in der sortierten Spalte. Bei den Abhängigkeiten bleibt die Reihenfolge, sie zeigt die Verschachtelung.
-- Filtern: Klick auf das kleine **▾** an einer Überschrift (oder Rechtsklick darauf → **▾ Filtern …**) zeigt alle Werte der Spalte mit Haken und Anzahl. Mehrere Haken heißt „eins davon“, Filter in mehreren Spalten gelten alle zugleich. Über der Liste steht, was gefiltert ist, ein Klick darauf nimmt es weg, **Alle Filter löschen** alles. Strg + Umschalt + L öffnet das ohne Maus.
-- Filter merken: **💾 Merken …** speichert sie unter einem Namen, zum Beispiel „Offene Undine-Fälle“. Du findest sie im Rechtsklick auf eine Überschrift unter **Gemerkte Filter**, dort lassen sie sich auch umbenennen und löschen. Beim nächsten Start ist nichts gefiltert. Filter gibt es in Meldungen, Mod-Versionen, den Treffern der Fehlersuche und „Ähnliche Fehler“, für Experten auch in MIDAS, Lokalisierung, Texte und den Benchmarks.
-- Breite: Passt etwas nicht hinein, erscheint unten ein Rollbalken (oder das Mausrad zur Seite kippen, oder Umschalt + Mausrad). Zwischen den Überschriften stehen dünne Linien: Ziehen ändert die Breite, Doppelklick passt sie dem Inhalt an, wie in Excel. Rechtsklick auf eine Überschrift passt eine oder alle Breiten an oder setzt sie zurück.
-- Spalten: Unter Rechtsklick auf eine Überschrift → **Spalten** blendest du sie ein und aus. Die Überschrift mit der Maus ziehen verschiebt eine Spalte, ohne Maus geht es mit **Nach links** und **Nach rechts**. **Standard wiederherstellen** setzt beides zurück. Breiten, Auswahl und Reihenfolge merkt sich das Werkzeug je Tabelle.
-- Kopieren: Strg + A markiert alle sichtbaren Zeilen, wo man mehrere markieren kann. Strg + C kopiert die markierten mit Überschriften, in Excel landet jede Angabe in ihrer Spalte, nie als Formel. Rechtsklick auf eine Zeile hat auch **Nur diese Zelle kopieren**. **Als CSV speichern …** schreibt, was gerade zu sehen ist, für Excel.
+- Tabellen: Ein Klick auf eine Überschrift sortiert, das kleine **▾** daran filtert. Rechtsklick auf eine Überschrift hat Spalten und Breiten, Rechtsklick auf eine Zeile das Kopieren. Alles Weitere steht unter [Tabellen im Einzelnen](experte.md#tabellen-im-einzelnen).
 - Suche in Texten: Strg + F in jedem Textfeld, z. B. in den Fundstellen. Eingabe springt weiter, Umschalt + Eingabe zurück, Esc schließt. Ein markiertes Wort wird gleich übernommen.
 - Zweiter Monitor: Alle Fenster öffnen sich dort wieder, wo du sie zuletzt hattest. **⧉** (rechts neben den Reitern „Fundstellen“ … und über der Vorschau des Bugreports) zeigt den Text im eigenen Fenster. Er läuft dort mit, und das Fenster bleibt stehen, wenn das Werkzeug verkleinert ist. Ändern lässt er sich dort nicht.
 

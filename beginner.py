@@ -8,6 +8,7 @@ Der Ablauf benutzt dieselben Felder wie die Reiter Fehlersuche und Bugreport. Be
 from __future__ import annotations
 
 import tkinter as tk
+import webbrowser
 from pathlib import Path
 from tkinter import filedialog, ttk
 
@@ -160,7 +161,11 @@ class BeginnerPage(ttk.Frame):
         p = self.pages[3]
         self.lbl_where = ttk.Label(p, justify="left", wraplength=wrap)
         self.lbl_where.pack(anchor="w")
-        self.btn_forum = ttk.Button(p, text="↗ stnh_bugs_forum in Discord öffnen", command=r.open_forum)     # nur öffentliche Fassung
+        row = ttk.Frame(p)
+        row.pack(anchor="w", pady=(10, 0))
+        self.btn_forum = ttk.Button(row, text="↗ stnh_bugs_forum in Discord öffnen", command=r.open_forum)     # Name je Fassung, siehe _show_where
+        self.btn_forum.pack(side="left")
+        ttk.Button(row, text="↗ Einladung zum Discord-Server", command=lambda: webbrowser.open(rp.INVITE)).pack(side="left", padx=8)
         row = ttk.Frame(p)
         row.pack(fill="x", pady=14)
         self.btn_step = ttk.Button(row, style="Accent.TButton", command=r.next_step)
@@ -308,13 +313,11 @@ class BeginnerPage(ttk.Frame):
     def _show_where(self):
         """Schritte für Discord mit dem richtigen Forum."""
         public = self.app.report_page.public
-        self.lbl_where.configure(text=("1. In Discord stnh_bugs_forum öffnen.\n" if public else "1. In Discord das Beta-Forum öffnen.\n")
+        self.lbl_where.configure(text=("1. In Discord stnh_bugs_forum öffnen.\n" if public else "1. In Discord stnh-beta-forum öffnen.\n")
                                  + "2. Den Knopf drücken, in Discord mit Strg + V einfügen, wieder den Knopf drücken. "
                                    "Er sagt immer, was gerade kopiert ist.\n3. Zuerst kommen Suchwörter: Gibt es den Fehler schon, dort "
                                    "antworten statt neu melden.")
-        self.btn_forum.pack_forget()
-        if public:
-            self.btn_forum.pack(anchor="w", pady=(10, 0), after=self.lbl_where)
+        self.btn_forum.configure(text="↗ stnh_bugs_forum in Discord öffnen" if public else "↗ stnh-beta-forum in Discord öffnen")
 
     def _label(self):
         self.var_steps.set("   ".join(("● " if i == self.step else "○ ") + f"{i + 1}. {tr(s)}" for i, s in enumerate(STEPS)))

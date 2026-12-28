@@ -2763,9 +2763,9 @@
   "en": "This is what the post looks like",
   "fi": "Viesti näyttää tältä"
  },
- "1. In Discord das Beta-Forum öffnen.\n2. Den Knopf drücken, in Discord mit Strg + V einfügen, wieder den Knopf drücken. Er sagt immer, was gerade kopiert ist.\n3. Zuerst kommen Suchwörter: Gibt es den Fehler schon, dort antworten statt neu melden.": {
-  "en": "1. Open the beta forum in Discord.\n2. Press the button, paste into Discord with Ctrl + V, press the button again. It always says what has been copied.\n3. Search words come first: if the bug already exists, reply there instead of reporting it again.",
-  "fi": "1. Avaa beetafoorumi Discordissa.\n2. Paina painiketta, liitä Discordiin näppäimillä Ctrl + V ja paina painiketta uudelleen. Se kertoo aina, mitä on kopioitu.\n3. Ensin tulevat hakusanat: jos virhe on jo ilmoitettu, vastaa siihen uuden ilmoituksen sijaan."
+ "1. In Discord stnh-beta-forum öffnen.\n2. Den Knopf drücken, in Discord mit Strg + V einfügen, wieder den Knopf drücken. Er sagt immer, was gerade kopiert ist.\n3. Zuerst kommen Suchwörter: Gibt es den Fehler schon, dort antworten statt neu melden.": {
+  "en": "1. Open stnh-beta-forum in Discord.\n2. Press the button, paste into Discord with Ctrl + V, press the button again. It always says what has been copied.\n3. Search words come first: if the bug already exists, reply there instead of reporting it again.",
+  "fi": "1. Avaa stnh-beta-forum Discordissa.\n2. Paina painiketta, liitä Discordiin näppäimillä Ctrl + V ja paina painiketta uudelleen. Se kertoo aina, mitä on kopioitu.\n3. Ensin tulevat hakusanat: jos virhe on jo ilmoitettu, vastaa siihen uuden ilmoituksen sijaan."
  },
  "Fertig? Dann hier den Link zum Beitrag eintragen (in Discord: Rechtsklick auf den Beitrag → Link kopieren).": {
   "en": "Done? Then enter the link to the post here (in Discord: right-click the post → Copy Link).",
@@ -3466,6 +3466,14 @@
  "↗ stnh_bugs_forum in Discord öffnen": {
   "en": "↗ Open stnh_bugs_forum in Discord",
   "fi": "↗ Avaa stnh_bugs_forum Discordissa"
+ },
+ "↗ stnh-beta-forum in Discord öffnen": {
+  "en": "↗ Open stnh-beta-forum in Discord",
+  "fi": "↗ Avaa stnh-beta-forum Discordissa"
+ },
+ "↗ Einladung zum Discord-Server": {
+  "en": "↗ Invitation to the Discord server",
+  "fi": "↗ Kutsu Discord-palvelimelle"
  },
  "„Spielstand begonnen mit“ lässt sich bei der öffentlichen Fassung nicht ermitteln. Wenn du es weißt, trag es bitte ein.": {
   "en": "With the public version, “Save started with” cannot be determined. If you know it, please enter it.",

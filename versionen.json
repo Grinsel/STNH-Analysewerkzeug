@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.212.0",
+  "datum": "28.12.2026",
+  "de": [
+   "Vom Bericht aus mit einem Klick ins richtige Forum, jetzt auch ins Beta-Forum. Im Anfänger-Modus gibt es dazu die Einladung zum Discord-Server.",
+   "Anleitung für Fortgeschrittene kürzer: Tabellen, Aussehen und das Format der Textliste stehen im Nachschlageteil für Experten."
+  ],
+  "en": [
+   "One click takes you from the report to the right forum, now also to the beta forum. Beginner mode also has the invitation to the Discord server.",
+   "Shorter guide for the advanced level: tables, appearance and the format of the text list are now in the reference part for experts."
+  ],
+  "fi": [
+   "Raportista pääsee yhdellä napsautuksella oikealle foorumille, nyt myös beetafoorumille. Aloittelijatilassa on lisäksi kutsu Discord-palvelimelle.",
+   "Edistyneiden ohje on lyhyempi: taulukot, ulkoasu ja tekstiluettelon muoto ovat nyt asiantuntijoiden hakuosassa."
+  ]
+ },
+ {
   "version": "1.211.0",
   "datum": "28.12.2026",
   "de": [
