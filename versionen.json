@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.177.0",
+  "datum": "28.12.2026",
+  "de": [
+   "MIDAS weiß jetzt, welche Reichsart welche Stelle haben kann, und meldet Anführereigenschaften mit einem Bonus auf Stellen, die es dort nicht gibt. Immer nur als Verdacht."
+  ],
+  "en": [
+   "MIDAS now knows which kind of empire can have which job and reports leader traits with a bonus for jobs that do not exist there. Always only as a suspicion."
+  ],
+  "fi": [
+   "MIDAS tietää nyt, millä valtakuntatyypillä voi olla mikäkin työpaikka, ja ilmoittaa johtajien ominaisuudet, joiden bonus koskee siellä puuttuvia työpaikkoja. Aina vain epäilynä."
+  ]
+ },
+ {
   "version": "1.176.0",
   "datum": "28.12.2026",
   "de": [

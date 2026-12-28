@@ -298,3 +298,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Der Fallstrick mit dem Ernennen steht am Fund, in der Anfrage an die KI und in der Anleitung.
 - **Aufgefallen, nicht angepasst:** `trait_is_hive_check` und `trait_is_machine_check` zusammen treffen in der Mod nicht alle Kollektive. Sie fragen nach `auth_hive_mind` und `auth_machine_intelligence`, die Undine haben aber `auth_psionic_consensus` und die Borg `auth_cybernetic_consciousness`. Heute gibt es in der Mod keine Eigenschaft, die beide Zweige einzeln hat, deshalb ändert das kein Ergebnis. Die Regel lässt beide zusammen gelten, wie du es wolltest. Soll sie Undine und Borg dann als leer ausgehend melden?
 - Aus demselben Grund gehen bei `scrapper` auch die Borg leer aus, nicht nur Undine und Schwärme.
+
+### G198, zweiter Teil: R10 (1.177.0)
+
+- `realmjobs.py` rechnet aus, welche Reichsart (gewöhnlich, Undine, Borg, Schwarm, Maschine) welche Stelle haben kann: Sie darf das Gebäude, den Distrikt oder die Zone bauen und behalten (`potential`, `allow`, `destroy_trigger`), Bausteine (`inline_script`) eingesetzt, und ihre Bewohner dürfen die Stelle besetzen (`possible`, `possible_precalc`, Gewicht 0). G200 benutzt dieselbe Prüfung.
+- Skriptauslöser werden mit ausgerechnet. Was unbekannt bleibt, zählt immer zugunsten der Mod.
+- **An 287b59 ergibt R10 bei den Anführereigenschaften keinen einzigen Fund.** Nach R11 bleibt dort nichts übrig. Dass die Regel überhaupt etwas findet, zeigen die nachgebauten Tests und G200.
+- Sammelmodifikatoren wie `technician_jobs_bonus_workforce_mult` stehen für alle Stellen mit derselben Wirtschaftskategorie. Heißt eine Gruppe nicht wie eine Stelle (`trader_jobs`, `bureaucrat_jobs`), wird nichts gemeldet.

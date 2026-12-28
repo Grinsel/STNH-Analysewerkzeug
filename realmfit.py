@@ -3,12 +3,14 @@ Passt es zum Reich? Boni, von denen eine Reichsart nichts hat. Ohne KI, und imme
 
   home   R11  Eine Eigenschaft gibt dem Heimatplaneten des Anführers etwas (triggered_background_planet_modifier), aber nur gewöhnlichen Reichen.
               Kollektive bekommen die Eigenschaft auch und gehen leer aus
+  jobs   R10  Eine Eigenschaft gibt Boni auf Stellen, die es für eine Reichsart nicht gibt, und nichts Passendes daneben. Welche Reichsart welche Stelle hat, weiß realmjobs.py
 Kollektive (is_gestalt) sind Undine, Borg, Schwärme und Maschinenreiche. Was erst beim Spielen feststeht, zählt nie als Fund.
 """
 from __future__ import annotations
 
 import re
 
+import realmjobs
 from levelup import holds
 from sweepbase import MAYBE, Finding, Item
 
@@ -65,4 +67,26 @@ def home(w, old: dict[str, Item]) -> list[Finding]:
                            + (f"Im Grundspiel gibt es an dieser Stelle einen Zweig für sie: {', '.join(there)}. " if there else "Auch im Grundspiel gibt es an dieser Stelle keinen Zweig für sie. " if was else "Im Grundspiel gibt es die Eigenschaft nicht. ") + HINT,
                            f"`{HOME}` has no branch for {en}, they get nothing on the home planet of the leader (others get `{have}`)" + (f". The base game has a branch for them here: {', '.join(f'`{x}`' for x in there)}" if there else ""),
                            f"{t.file}:{_line(w, t)}", MAYBE))
+    return out
+
+
+def vacant(j: realmjobs.Jobs, body: list, realm: realmjobs.Realm) -> list[str]:
+    """Boni auf Stellen, die diese Reichsart nicht hat. Leer, sobald auch nur einer passt."""
+    meant = {k: got for k, _ in j.reaching(body, realm) if (got := j.meant(k))}
+    return [] if any(j.has(x, realm) for got in meant.values() for x in got) else list(meant)
+
+
+def jobs(w, old: dict[str, Item]) -> list[Finding]:
+    """w.jobs: realmjobs.Jobs, oder None, wenn es niemand gebaut hat."""
+    out = []
+    for t in w.items.values() if w.jobs else ():
+        may = [v for v in t.get("leader_potential_add") if isinstance(v, list)]
+        body = w.jobs.full([(k, v) for k, v in t.body if k != "leader_potential_add"])
+        lost = {r: got for r in realmjobs.REALMS if not any(w.jobs.judges[r.name].holds(v) is False for v in may) and (got := vacant(w.jobs, body, r))}
+        was = {k for k, _ in w.jobs.reaching(old[t.key].body, realmjobs.NORMAL)} if t.key in old else set()
+        names = list(dict.fromkeys(x for got in lost.values() for x in got))
+        if not lost or set(names) <= was:                    # im Grundspiel genauso
+            continue
+        out.append(Finding(REICH, t.key, f"stelle {t.base}", f"Gibt einen Bonus auf Stellen, die es dort nicht gibt: {', '.join(names)}. Davon haben nichts: {', '.join(r.name for r in lost)}. Einen passenden Bonus daneben gibt es nicht",
+                           f"gives a bonus to jobs that do not exist there (`{'`, `'.join(names)}`). No use for: {', '.join(r.english for r in lost)}", level=MAYBE))
     return out
