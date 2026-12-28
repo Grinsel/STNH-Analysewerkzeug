@@ -128,7 +128,7 @@ class Uploads(AppCase):
             r.next_step()
             app.new_case()                                                                    # inzwischen ein anderer Fall: nichts kopieren
             self.wait(lambda: not r._packing)
-            self.assertEqual((r._step, copied.call_count), (0, 1))
+            self.assertEqual((r._step, copied.call_count), (at, 1))
         self.assertEqual(self.dialogs, [])
 
     def test_a_save_that_cannot_be_cleaned_stays_out(self):

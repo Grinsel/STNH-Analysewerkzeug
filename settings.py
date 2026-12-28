@@ -216,10 +216,11 @@ class Settings(tk.Toplevel):
         line.pack(fill="x")
         ttk.Label(line, text="Icon").pack(side="left")
         self.btn_link = tip(ttk.Button(line, text="🔗 Verknüpfung anlegen", style="Small.TButton", command=self._shortcut), "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat")
-        self.btn_pin = tip(ttk.Button(line, text="📌 An Taskleiste anheften …", style="Small.TButton", command=self._pin), "Legt eine Verknüpfung ins Startmenü und zeigt sie dir. Anheften musst du sie selbst, das erlaubt Windows keinem Programm")
+        low = ttk.Frame(page)                                # ganz unten, neben der Rückmeldung: Oben wäre das Fenster damit zu breit
+        self.btn_pin = tip(ttk.Button(low, text="📌 An Taskleiste anheften …", style="Small.TButton", command=self._pin), "Legt eine Verknüpfung ins Startmenü und zeigt sie dir. Anheften musst du sie selbst, das erlaubt Windows keinem Programm")
         if sys.platform == "win32":
             self.btn_link.pack(side="right")                 # in derselben Zeile, sonst passt das Fenster bei 1080 Zeilen und 150 % nicht mehr
-            self.btn_pin.pack(side="right", padx=(0, 4))
+            self.btn_pin.pack(side="right", anchor="n", padx=(12, 0))
         place = ttk.Frame(side)
         place.pack()
         self.btn_icons: dict[str, ttk.Button] = {}
@@ -235,8 +236,9 @@ class Settings(tk.Toplevel):
         self.cmb_zoom.log_name = "Größe"
         self.cmb_zoom.pack(side="right")
         self.cmb_zoom.bind("<<ComboboxSelected>>", lambda e: (app.set_option("zoom", self.levels[self.cmb_zoom.current()]), self._zoomed()))
-        self.lbl_link = ttk.Label(page, style="Muted.TLabel", wraplength=int(680 * app.scale), justify="left")
-        self.lbl_link.pack(anchor="w")
+        low.pack(fill="x")
+        self.lbl_link = ttk.Label(low, style="Muted.TLabel", wraplength=int(520 * app.scale), justify="left")
+        self.lbl_link.pack(side="left", anchor="w")
 
     def _page_folders(self, page):
         app = self.app
