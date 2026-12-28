@@ -304,6 +304,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G220 | Mehr Sprachen für die Oberfläche: Grundlage | 1.202.0 |
 | G220 | Sprache Französisch | 1.203.0 |
 | G220 | Sprache Russisch | 1.204.0 |
+| G220 | Sprache Walisisch | 1.205.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
