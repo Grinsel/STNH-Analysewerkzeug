@@ -217,12 +217,12 @@ class Window(AppCase):
         w.var_version.set("f97c0bb9")
         self.two(w)
         self.assertTrue(w.record())
-        self.assertEqual((self.saved()["status"], app.case_id(create=False)), ("bestätigt", ""))
+        self.assertEqual((self.saved()["status"], app.case_id(create=False)), (cs.PARTLY, ""))
         w.tree.selection_set("0")
         with mock.patch.object(rt.messagebox, "askyesno", lambda *a, **k: True):
             w.drop()
         self.assertEqual([x["map"] for x in self.saved()["retests"]], ["1400+ Map"])
-        self.assertEqual(self.saved()["status"], "bestätigt")
+        self.assertEqual(self.saved()["status"], cs.PARTLY)
         w.close()
 
 
