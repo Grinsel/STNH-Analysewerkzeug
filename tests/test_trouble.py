@@ -14,6 +14,7 @@ sys.path[:0] = [str(HERE), str(Path(__file__).resolve().parent)]
 
 import cloud  # noqa: E402
 import signin  # noqa: E402
+import lang  # noqa: E402
 import trouble as tb  # noqa: E402
 import troublewin  # noqa: E402
 from appcase import AppCase  # noqa: E402
@@ -83,7 +84,30 @@ class Text(unittest.TestCase):
         self.assertEqual(tb.settings({"mode": "experte", "ollama_url": "http://x", "editor": "C:\\a b\\Mein.exe", "zustaendig": {"a": "b"}, "paste_draft": {"text": "geheim"}}), "mode: experte\neditor: Mein.exe" if sys.platform == "win32" else tb.settings({"mode": "experte", "editor": "C:\\a b\\Mein.exe"}))
         got = tb.steps([("Knopf", "1  Knopf  Suchen\n"), ("Meldung", "2  Fall geladen: Titel\n"), ("Auswahl", "3  Auswahl  Fall = Mein Titel  [Reiter]\n"), ("Fenster", "4  Fenster  offen: „Antworten der KIs: Mein Titel“\n")])
         self.assertNotIn("Titel", got)
-        self.assertEqual(len(got.split("\n")), 3)
+        self.assertEqual(len(got.split("\n")), 4)
+
+    def test_messages_go_along_as_patterns(self):
+        lang.load()
+        line = lambda kind, text: (kind, f"20:05:42.302  {kind:<12}{text}\n")
+        got = tb.steps([line("Meldung", "Keiner der markierten Fälle lässt sich so analysieren: schon gemeldet."), line("Meldung", "Fall geladen: Kirk trifft Khan (ohne neue KI-Anfrage)"), line("Meldung", "Kirk trifft Khan"),
+                        line("Fenster", "Rückfrage „Fall verwerfen“ Kirk trifft Khan"), line("Antwort", "khan.sav"), line("Antwort", "yes"), line("Fall", "ins Berichte-Repo gemeldet: Nr. 73")]).split("\n")
+        self.assertNotRegex("".join(got), "(?i)khan|kirk")
+        for n, want in enumerate(("so analysieren: schon gemeldet.", "Fall geladen: … (ohne neue KI-Anfrage)", "(16 Zeichen)", "„Fall verwerfen“ (16 Zeichen)", "(8 Zeichen)", "yes", "Nr. 73")):
+            self.assertIn(want, got[n])
+
+    def test_the_whole_session_as_far_as_there_is_room(self):
+        lines = [("Knopf", f"{n:05d}  Knopf  Suchen\n") for n in range(3000)]
+        self.assertEqual(len(tb.steps(lines, 5000).split("\n")), 3000)
+        got = tb.steps(lines, 5000, 4000)
+        self.assertLessEqual(len(got), 4000)
+        self.assertGreater(len(got), 3000)
+        self.assertIn("02999", got)
+
+    def test_a_hang_has_a_mark_too(self):
+        entry = ('=== 2026-12-29 20:05:59  Version 1: Fenster reagiert seit 15 s nicht\nFenster = Thread 0xdf0\nThread 0x00010964 (most recent call first):\n  File "<Werkzeug>\\pages.py", line 78 in other\n\n'
+                 'Thread 0x00000df0 (most recent call first):\n  File "C:\\x\\commondialog.py", line 45 in show\n  File "<Werkzeug>\\activity.py", line 224 in new_show\n  File "<Werkzeug>\\beginner.py", line 516 in _pick_save\n  File "<Werkzeug>\\gui.py", line 1 in main\n')
+        self.assertRegex(tb.mark_of(entry), r"^Hang-beginner\._pick_save-[0-9a-f]{6}$")
+        self.assertEqual(tb.mark_of(entry), tb.mark_of(entry.replace("516", "530")))
 
     def test_the_form_in_the_repo_has_the_same_headings(self):
         form = (HERE / ".github" / "ISSUE_TEMPLATE" / "werkzeug.md").read_text(encoding="utf-8")

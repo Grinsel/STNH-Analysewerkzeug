@@ -284,6 +284,7 @@ class Window(signwin.Signing, tk.Toplevel):
     # ---------- Unter dem Link steht schon etwas anderes ----------
     def ask(self, taken: Taken):
         self.taken = taken
+        self.app.activity.note("Fall", f"Rückfrage beim Melden: Unter dem Link steht Nr. {taken.no}")
         self.lbl_taken.configure(text=f"⚠ {taken} {tr('Ist das derselbe Fehler? Es wurde noch nichts gemeldet.')}")
         self.row_taken.pack(side="bottom", fill="x", pady=(8, 0), before=self.lbl_warn)
         self.lbl.configure(text="Noch nicht gemeldet. Bitte zuerst die Frage darüber beantworten.")

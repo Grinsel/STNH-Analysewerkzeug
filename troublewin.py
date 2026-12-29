@@ -10,6 +10,7 @@ import zipfile
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
+import activity
 import checkup
 import cloud
 import crash
@@ -147,13 +148,15 @@ class Window(signwin.Signing, tk.Toplevel):
         newest = crash.last_entries(app.app_dir / "debug" / "fehler.log", 1, trouble.MOST)
         edition = f"Mod {app.version_now() or '?'} ({app.edition})"
         out = {"Version": f"{self.version}\n{system or 'unbekannt'} · Python {sys.version.split()[0]} · Tk {app.tk.call('info', 'patchlevel')}\n{edition}", "Kind of problem": f"{kind} ({trouble.KINDS[kind]})",
-               "What I wanted to do": now["want"], "What happened": now["got"], "What I expected": now["hoped"], "Fingerprint": trouble.mark_of(newest) if kind in ("error", "crash") else "",
+               "What I wanted to do": now["want"], "What happened": now["got"], "What I expected": now["hoped"], "Fingerprint": trouble.mark_of(newest if kind in ("error", "crash") else crash.last_entries(app.app_dir / "debug" / "haenger.log", 1, trouble.MOST) if kind == "hang" else ""),
                "Error report": crash.build(app.app_dir, self.version, system, str(app.tk.call("info", "patchlevel"))), "Setup check": self.checks or "(läuft noch)", "Settings": trouble.settings(app.cfg | {"mode": app.mode}),
-               "AI": "\n".join(f"{name}: {n}" for name, n in app._ai_used.items()) or "in diesem Lauf keine benutzt", "Last steps": trouble.steps(app.activity.since(0)[0])}
+               "AI": "\n".join(f"{name}: {n}" for name, n in app._ai_used.items()) or "in diesem Lauf keine benutzt"}
         if self.extra["case"].get():
             out["Open case"] = self._case()
         if self.extra["ask"].get() and (a := app._last_ask):
             out["Last AI request"] = f"{a['by']} {a['model']}, {a['role']}\n\n===== Anfrage =====\n{a['prompt'][:20000]}\n\n===== Antwort =====\n{a['answer'][:12000]}"
+        room = trouble.MOST - 1500 - sum(len(x) for x in out.values())      # die ganze Sitzung, soweit Platz ist
+        out["Last steps"] = trouble.steps(app.activity.since(0)[0], activity.SHOWN, max(6000, room))
         return out
 
     def _case(self) -> str:

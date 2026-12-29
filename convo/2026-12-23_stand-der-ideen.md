@@ -325,6 +325,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G235 | Ein Link zum Beitrag von jemand anderem: Rückfrage mit drei Antworten, kein Status an fremde Berichte, lösen, melden ohne Discord | 1.231.0 |
 | G236 | „Weiter“ nennt den Grund am Feld, melden ohne Stellaris und ohne Mod | 1.232.0 |
 | G237 | Gemeldete und geholte Fälle analysieren, Gründe sichtbar beim Mauszeiger | 1.233.0 |
+| G238 | Offene Dateiauswahl ist kein Hänger, Problem-Bericht mit Meldungen und ganzer Sitzung | 1.234.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

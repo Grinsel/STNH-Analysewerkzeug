@@ -21,6 +21,7 @@ from pathlib import Path
 from tkinter import commondialog, ttk
 
 import lang
+import winstate
 from cases import private
 
 KEEP_RUNS, PART = 20, 1_000_000         # so viele Läufe bleiben liegen; ein Lauf belegt höchstens zwei Teile zu je 1 MB
@@ -32,6 +33,7 @@ CHECKS = (ttk.Checkbutton, tk.Checkbutton)
 BOXES = CHECKS + (ttk.Radiobutton, tk.Radiobutton)
 DIALOGS = {"tk_getOpenFilename": "Dateiauswahl", "tk_getOpenFile": "Dateiauswahl", "tk_getSaveFile": "Speichern unter", "tk_chooseDirectory": "Ordnerauswahl"}
 
+asking: "tuple[str, int] | None" = None      # gerade offenes Fenster von Windows: (Art, so viele eigene Fenster waren vorher zu sehen). crash.py fragt danach
 current: "Log | None" = None            # Protokoll des laufenden Programms
 
 
@@ -221,7 +223,13 @@ def _patch() -> None:
         kind = DIALOGS.get(self.command, "Rückfrage" if "yes" in str(o.get("type", "")) or "cancel" in str(o.get("type", "")) else "Hinweis")
         line = next((x for x in str(o.get("message", "")).splitlines() if x.strip()), "")
         note("Fenster", f"{kind} „{o.get('title', '')}“ {line[:200]}")
-        got = show(self, **opts)
+        global asking
+        before, now = asking, winstate.look(threading.get_native_id())
+        asking = kind, now.windows if now else 0
+        try:
+            got = show(self, **opts)
+        finally:
+            asking = before
         if kind in DIALOGS.values():
             files = [got] if isinstance(got, str) else list(got or ())
             got_text = ", ".join(Path(str(f)).name for f in files[:5] if f) + (f" … ({len(files)})" if len(files) > 5 else "") or "abgebrochen"

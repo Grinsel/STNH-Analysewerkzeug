@@ -260,6 +260,7 @@ class BeginnerPage(ttk.Frame):
         self._fine()
         head, field = self.needs[name]
         self._needed, self._said = name, str(head.cget("text"))
+        self.app.activity.note("Meldung", text)
         head.configure(text=f"⚠ {tr(self._said)}   {tr(text)}", foreground=self.app.pal["warn"])
         field.focus_set()
 

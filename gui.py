@@ -120,7 +120,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.233.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.234.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1727,6 +1727,7 @@ class App(tk.Tk):
             self.q.put(("callback", self.show_failure))
             self.q.put(("info", f"Das Werkzeug hat {secs:.0f} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden."))
         run.on_hang, run.note = slow, self.activity.note
+        run.asking = lambda: activity.asking
         run.recent = lambda: trouble.steps(self.activity.since(0)[0], 5)      # ohne Titel und Texte
 
         def alive():

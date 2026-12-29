@@ -295,3 +295,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Der Grund ist zu sehen:** ein kleiner Zettel beim Mauszeiger. Er geht nach einigen Sekunden oder mit einem Klick darauf und nimmt niemandem die Tastatur weg.
 - Ich habe alle Stellen durchgesehen, an denen ein Klick nur die Zeile unten ändert. 29 davon im Hauptfenster zeigen jetzt den Zettel. In den eigenen Fenstern (Vorsortieren, Zusammenlegen, Testplan) steht der Grund schon im selben Fenster, die habe ich so gelassen.
 - Archivierte Fälle, Vorschläge und Fälle der anderen Fassung werden weiter ausgelassen, jetzt mit sichtbarem Grund.
+
+### G238 (1.234.0)
+
+- **Offene Dateiauswahl oder Rückfrage:** kein Hänger mehr. Das Werkzeug merkt sich, dass es eine geöffnet hat, und zählt nach, ob wirklich ein Fenster mehr zu sehen ist. Ist nach 15 Sekunden keines da, bleibt es ein Hänger, und im Eintrag steht, dass die Dateiauswahl noch nicht aufgegangen ist. Ob es bei Grinsel so war oder ob sie nur offen stand, lässt sich im Nachhinein nicht mehr sagen, das alte Protokoll hat es nicht festgehalten.
+- **Meldungen im Bericht:** Jede Meldung geht durch die Vorlagen aus `sprachen.json`. Eingesetztes wird zu „…“, Zahlen bleiben. Passt keine Vorlage, steht nur die Länge da. Dasselbe gilt jetzt auch für den Text von Rückfragen, der bisher ungefiltert mitging. Dazu kommen Antworten auf Rückfragen und die Einträge zum Fall, dort stehen nur Kennungen und Nummern.
+- **Ganze Sitzung:** alles, was in den Bericht passt, die neuesten Zeilen zuerst behalten.
+- **„Fingerprint“ bei Hängern:** zum Beispiel `Hang-beginner._pick_save-…`, mit der ersten eigenen Stelle unter der Dateiauswahl.
+- Issue #285 kann danach zu. Der Wunsch mit der Tabulator-Taste daraus ist G242.

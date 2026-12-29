@@ -6,7 +6,7 @@ Absturzbericht für das Werkzeug selbst. Es wird nichts versendet, alles bleibt 
                             Bei einem harten Absturz schreibt Python noch hinein, wo es gerade war.
   debug/absturz.log         gesammelte harte Abstürze
   debug/haenger.log         das Fenster hat länger als HANG Sekunden nicht reagiert, an welcher Stelle, und was Windows über das Fenster weiß (winstate.py).
-                            Ist nur ein Menü offen oder wird das Fenster festgehalten, steht das im laufenden Protokoll und nicht hier
+                            Ist nur ein Menü, eine Dateiauswahl oder eine Rückfrage offen oder wird das Fenster festgehalten, steht das im laufenden Protokoll und nicht hier
   debug/fehler.log          Programmfehler (schreibt journal.py)
 
 build macht daraus einen Text zum Weitergeben, ohne Benutzernamen in den Pfaden.
@@ -70,6 +70,7 @@ class Run:
         self._end = threading.Event()
         self._main, self._thread = threading.get_ident(), threading.get_native_id()
         self.note = lambda kind, text: None             # laufendes Protokoll (activity.py)
+        self.asking = lambda: None                      # offenes Fenster von Windows (activity.asking)
         self.recent = lambda: ""                        # die letzte Bedienung, ohne Titel und Texte
 
     def leftovers(self) -> int:
@@ -148,10 +149,15 @@ class Run:
         if state and state.held and not told:           # Windows wartet auf den Menschen
             self.note("Fenster", f"wartet seit {secs:.0f} s: {state.held}. Kein Fehler")
             return False
+        ask = self.asking()
+        if ask and not told and (state is None or state.windows > ask[1]):      # sie ist zu sehen und wartet auf eine Antwort
+            self.note("Fenster", f"wartet seit {secs:.0f} s: {ask[0]} ist offen. Kein Fehler")
+            return False
+        slow = f"{ask[0]} ist nach {secs:.0f} s noch nicht zu sehen. Sie kommt von Windows, oft antwortet ein Laufwerk oder ein Ordner im Netz nicht." if ask else ""
         self.note("Fenster", f"reagiert seit {secs:.0f} s nicht. {state.text() if state else ''}")
         head = f"=== {now()}  Version {self.version}: Fenster reagiert seit {secs:.0f} s nicht" if first or not told else f"    {now()}  immer noch, seit {secs:.0f} s"
         recent = self.recent() if not told else ""
-        _append(self.debug / "haenger.log", "\n".join(x for x in (head, state.text() if state else "", self._stacks(not told), f"Letzte Bedienung:\n{recent}" if recent else "") if x))
+        _append(self.debug / "haenger.log", "\n".join(x for x in (head, slow, state.text() if state else "", self._stacks(not told), f"Letzte Bedienung:\n{recent}" if recent else "") if x))
         return True
 
     def _stacks(self, every: bool = True) -> str:
