@@ -280,3 +280,10 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Lösen:** „Vom Bericht lösen …“ im Bugreport. Im Anfänger-Modus steht „Falscher Link“ in der Frage.
 - **Ohne Discord:** neuer Knopf im Anfänger-Modus, „🌐 Ohne Discord: nur ins Berichte-Repo melden …“.
 - **Mehrere auf einmal melden:** Fälle mit fremdem Link werden ausgelassen, mit Grund in der Zeile.
+
+### G236 (1.232.0)
+
+- Der Grund steht neben der Überschrift des Feldes, die Überschrift ist gefärbt, und die Schreibmarke steht im Feld. Sobald etwas eingetragen ist, verschwindet der Hinweis. Läuft gerade noch etwas anderes, kommt ein kleines Fenster.
+- **Ohne Mod geht es weiter.** Im zweiten Schritt steht einmal, was dadurch fehlt: Das Werkzeug sucht die betroffene Stelle nicht heraus. Darunter stehen Fassung, Mod-Version und Spielversion zum Angeben. Fassung und Mod-Version sind Pflicht, sonst passt das Forum nicht.
+- Bei „Gespielt im“ steht ein Hinweis, solange nichts gewählt ist.
+- Der Test ohne jeden Ordner geht vom ersten Feld bis zum fertigen Bericht.

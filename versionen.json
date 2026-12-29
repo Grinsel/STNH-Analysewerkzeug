@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.232.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Anfänger-Modus: Geht „Weiter“ nicht, steht der Grund jetzt direkt am Feld.",
+   "Melden geht auch ohne Stellaris und ohne die Mod auf dem Rechner. Fassung und Version gibst du dann selbst an."
+  ],
+  "en": [
+   "Beginner mode: if “Next” does not work, the reason is now right at the field.",
+   "You can report without Stellaris and without the mod on the computer. You then enter edition and version yourself."
+  ],
+  "fi": [
+   "Aloittelijatila: jos ”Seuraava” ei toimi, syy näkyy nyt suoraan kentän vieressä.",
+   "Voit ilmoittaa myös ilman Stellarista ja ilman modia koneella. Annat silloin julkaisun ja version itse."
+  ]
+ },
+ {
   "version": "1.231.0",
   "datum": "29.12.2026",
   "de": [

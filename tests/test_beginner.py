@@ -66,6 +66,80 @@ class Beginner(AppCase):
             b.btn_finish.invoke()
             goes_on.assert_called_once()
 
+    def none(self):
+        """Ein Rechner ohne Stellaris, ohne die Mod, ohne Spielstände."""
+        app = self.app
+        for v in (app.var_mod, app.var_game):
+            v.set("")
+        app.cfg.update(mod_root="", game_root="", save_root=str(app.CASES.parent / "nichts"), log_dir="")
+        app.version = ""
+        for k in ("mod_version", "game_version", "game_mode"):
+            self.r.vars[k].set("")
+        self.r.edition = ""
+        self.b.go(0)
+
+    def test_every_reason_stands_at_its_field(self):
+        app, b, r = self.app, self.b, self.r
+        for name, before, after in (("edition", lambda: app.cfg.update(ask_edition=True), lambda: app.cfg.update(ask_edition=False)),
+                                    ("title", lambda: None, lambda: r.vars["title"].set("Window is empty")),
+                                    ("text", lambda: None, lambda: app._set_text(b.txt, "Nothing there"))):
+            before()
+            b.go(0)
+            b.btn_next.invoke()
+            head, field = b.needs[name]
+            self.assertEqual((b.step, b._needed), (0, name))
+            self.assertIn("⚠", str(head.cget("text")))
+            self.assertEqual(str(app.focus_lastfor()), str(field))
+            after()
+            b._fine()
+            self.assertNotIn("⚠", str(head.cget("text")))
+        with mock.patch.object(app, "start_bug_search") as search:
+            b.btn_next.invoke()
+        search.assert_called_once()
+        self.assertEqual(b.step, 1)
+
+    def test_a_click_while_something_runs_is_answered(self):
+        self.write()
+        with mock.patch.object(type(self.app), "hindered", lambda s: True):
+            self.b.next()
+        self.assertEqual((self.b.step, len(self.dialogs)), (0, 1))
+
+    def test_from_the_first_field_to_the_report_without_any_folder(self):
+        app, b, r = self.app, self.b, self.r
+        self.none()
+        self.assertTrue(b.lbl_anyway.winfo_manager())
+        self.assertTrue(b.lbl_mode.winfo_manager())
+        r._mode_boxes[0].current(0)
+        r._mode_chosen(r._mode_boxes[0])
+        self.assertFalse(b.lbl_mode.winfo_manager())
+        r.vars["title"].set("Event window shows no name")
+        app._set_text(b.txt, "The window has an empty space.")
+        with mock.patch.object(app, "start_bug_search") as search:
+            b.btn_next.invoke()
+        search.assert_not_called()                                                            # es gibt nichts zu durchsuchen
+        self.assertEqual(b.step, 1)
+        self.assertTrue(b.row_own.winfo_manager())
+        self.assertIn("nicht auf diesem Rechner", b.lbl_found.cget("text"))
+        b.btn_next.invoke()
+        self.assertEqual((b.step, b._needed), (1, "own"))
+        b.cmb_own.current(1)
+        b._own_edition()
+        b.btn_next.invoke()
+        self.assertEqual((b.step, b._needed), (1, "mod_version"))
+        r.vars["mod_version"].set("287b59")
+        r.vars["game_version"].set("v4.6.2")
+        self.assertEqual(b._needed, "")
+        b.btn_next.invoke()
+        self.assertEqual(b.step, 2)
+        self.assertTrue(r.public)                                                             # ins richtige Forum
+        self.assertNotIn("Noch nicht melden", b.lbl_light.cget("text"), b.lbl_check.cget("text"))
+        b.btn_next.invoke()
+        self.assertEqual(b.step, 3)
+        self.assertIn("stnh_bugs_forum", b.lbl_where.cget("text"))
+        built = r.build()
+        self.assertEqual((built.edition, built.mod_version, tellrepo.missing(built)), ("public", "287b59", []))
+        self.assertIn("287b59 (release)", tellrepo.body(built, []))
+
     def test_the_example_is_a_link_we_accept(self):
         self.assertTrue(cases.DISCORD_LINK.fullmatch(beginner.EXAMPLE))
 

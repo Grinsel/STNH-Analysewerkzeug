@@ -44,6 +44,7 @@ import pullcase
 import realms
 import report as rp
 import retested
+import settings
 import scriptedit
 import stepkeys
 import signin
@@ -895,7 +896,8 @@ class ReportPage(stepkeys.StepKeys):
         """Versionen automatisch eintragen."""
         app = self.app
         if not self.vars["mod_version"].get():
-            self.edition = app.edition
+            if settings.folder_ok(app.var_mod.get(), "localisation"):      # ohne die Mod auf diesem Rechner wählt der Tester die Fassung selbst
+                self.edition = app.edition
             self.vars["mod_version"].set(rp.mod_hash(app.version))
             self.auto["mod_version"] = self.vars["mod_version"].get()
         elif not self.edition and app.version and self.vars["mod_version"].get() == rp.mod_hash(app.version):

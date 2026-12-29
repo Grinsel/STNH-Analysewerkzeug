@@ -2775,10 +2775,6 @@
   "en": "✓ Reported, thank you! The case has been saved.",
   "fi": "✓ Ilmoitettu, kiitos! Tapaus on tallennettu."
  },
- "Bitte Titel und Beschreibung ausfüllen.": {
-  "en": "Please fill in the title and the description.",
-  "fi": "Täytä otsikko ja kuvaus."
- },
  "Suche läuft … Beim ersten Mal dauert das etwas länger.": {
   "en": "Searching … The first time takes a little longer.",
   "fi": "Haetaan … Ensimmäisellä kerralla se kestää hieman pidempään."
@@ -3407,10 +3403,6 @@
   "en": "STNH (folder with common, events, localisation)",
   "fi": "STNH (kansio, jossa common, events, localisation)"
  },
- "Bitte zuerst den Ordner der Mod wählen.": {
-  "en": "Please choose the mod folder first.",
-  "fi": "Valitse ensin modin kansio."
- },
  "Fassung der Mod": {
   "en": "Version of the mod",
   "fi": "Modin versio"
@@ -3430,10 +3422,6 @@
  "Welche Fassung der Mod spielst du?": {
   "en": "Which version of the mod do you play?",
   "fi": "Mitä modin versiota pelaat?"
- },
- "Bitte oben wählen, welche Fassung der Mod du spielst.": {
-  "en": "Please choose above which version of the mod you play.",
-  "fi": "Valitse yltä, mitä modin versiota pelaat."
  },
  "Ändern kannst du das jederzeit unter ⚙ Einstellungen.": {
   "en": "You can change this at any time under ⚙ Settings.",
@@ -13750,5 +13738,45 @@
  "✓ Dein Fall gehört zu Bericht Nr. {}.": {
   "en": "✓ Your case belongs to report no. {}.",
   "fi": "✓ Tapauksesi kuuluu raporttiin nro {}."
+ },
+ "Ist die Mod nicht auf diesem Rechner? Dann schreib einfach weiter, melden geht auch so.": {
+  "en": "The mod is not on this computer? Then just keep writing, you can report anyway.",
+  "fi": "Eikö modi ole tällä koneella? Jatka vain kirjoittamista, ilmoittaminen onnistuu silti."
+ },
+ "„Gespielt im“ ließ sich nicht erraten, bitte auswählen.": {
+  "en": "“Game mode” could not be guessed, please choose.",
+  "fi": "”Pelimuoto” ei selvinnyt itsestään, valitse se."
+ },
+ "Spielversion:": {
+  "en": "Game version:",
+  "fi": "Pelin versio:"
+ },
+ "Sie steht im Hauptmenü des Spiels.": {
+  "en": "It is shown in the main menu of the game.",
+  "fi": "Se näkyy pelin päävalikossa."
+ },
+ "z. B. v4.6.2, sie steht im Startprogramm und im Hauptmenü.": {
+  "en": "e.g. v4.6.2, it is shown in the launcher and in the main menu.",
+  "fi": "esim. v4.6.2, se näkyy käynnistimessä ja päävalikossa."
+ },
+ "Bitte hier auswählen.": {
+  "en": "Please choose here.",
+  "fi": "Valitse tästä."
+ },
+ "Bitte hier eintragen.": {
+  "en": "Please enter it here.",
+  "fi": "Kirjoita se tähän."
+ },
+ "Bitte hier einen Titel eintragen.": {
+  "en": "Please enter a title here.",
+  "fi": "Kirjoita otsikko tähän."
+ },
+ "Bitte hier beschreiben, was passiert ist.": {
+  "en": "Please describe here what happened.",
+  "fi": "Kuvaile tässä, mitä tapahtui."
+ },
+ "Die Mod ist nicht auf diesem Rechner. Dein Bericht geht trotzdem, nur sucht das Werkzeug die betroffene Stelle nicht heraus. Gib bitte an, womit du gespielt hast.": {
+  "en": "The mod is not on this computer. You can still report, the tool just cannot look up the affected place. Please state what you played with.",
+  "fi": "Modi ei ole tällä koneella. Voit silti ilmoittaa, työkalu ei vain voi etsiä kyseistä kohtaa. Kerro, millä pelasit."
  }
 }
