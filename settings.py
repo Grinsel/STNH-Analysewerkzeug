@@ -296,6 +296,7 @@ class Settings(tk.Toplevel):
         far = next(iter(cloud.PROVIDERS.values()))
         rows = (("KI", "Von", "Weg im Werkzeug", "Kosten", "Zustand"), ("Lokale KI", "eigener PC", "Knopf „Lokal analysieren“, über Ollama", "keine", "local"),
                 ("Claude", "Anthropic", "Knopf „Mit Claude analysieren“, über Claude Code", "Kontingent", "claude"), (far.name, far.company, f"Knopf „Mit {far.name} analysieren“, mit eigenem Schlüssel", "je nach Konto", far.id),
+                ("ChatGPT", "OpenAI", "Knopf „Mit ChatGPT analysieren“, über Codex", "Kontingent", "chatgpt"),
                 ("ChatGPT", "OpenAI", "„Prompt kopieren → für den Browser“, Antwort einfügen", "je nach Konto", "paste"), ("Andere", "–", "wie ChatGPT", "je nach Konto", "paste2"))
         for y, row in enumerate(rows):
             for x, text in enumerate(row):
@@ -312,6 +313,7 @@ class Settings(tk.Toplevel):
         self.var_look = self._switch(page, "Lokale KI darf selbst nachsehen", "In Mod, Stellaris und Fallordner. Sie liest nur.", "local_tools")
         self.var_more = self._switch(page, "Mehr für die KI nachschlagen und nachprüfen", "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.", "look_more")
         self.var_costs = self._switch(page, "Vor jeder Anfrage an Claude fragen", "Jede Anfrage kostet Kontingent.", "ask_costs")
+        self.var_costs_gpt = self._switch(page, "Vor jeder Anfrage an ChatGPT fragen", "Gilt für den Weg über Codex. Jede Anfrage zählt auf das Kontingent deines ChatGPT-Kontos.", costs.OPTIONS[ais.CHATGPT])
         ttk.Label(page, text="Weitere KI", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
         self.clouds: dict[str, dict] = {}
         for p in cloud.PROVIDERS.values():
@@ -410,10 +412,10 @@ class Settings(tk.Toplevel):
             return
         app = self.app
         n = len(getattr(app, "_engines", ([], False))[0])
-        said = {"local": (f"bereit, {n} Modelle" if n != 1 else "bereit, 1 Modell") if n else "Ollama antwortet nicht", "claude": "gefunden" if app.engine_ready("claude") else "nicht gefunden", "paste": "geht immer", "paste2": "geht immer"}
+        said = {"local": (f"bereit, {n} Modelle" if n != 1 else "bereit, 1 Modell") if n else "Ollama antwortet nicht", "chatgpt": {"": "bereit", "signed_out": "nicht angemeldet", "unsafe": "hier nicht sicher"}.get(app.codex_state, "nicht gefunden"), "claude": "gefunden" if app.engine_ready("claude") else "nicht gefunden", "paste": "geht immer", "paste2": "geht immer"}
         said |= {p: "Schlüssel hinterlegt" if cloud.ready(p) else "kein Schlüssel" for p in cloud.PROVIDERS}
         for key, lbl in self.ways.items():
-            lbl.configure(text=said[key], foreground=app.pal["muted" if said[key] in ("Ollama antwortet nicht", "nicht gefunden", "kein Schlüssel") else "ok"])
+            lbl.configure(text=said[key], foreground=app.pal["muted" if said[key] in ("Ollama antwortet nicht", "nicht gefunden", "kein Schlüssel", "nicht angemeldet", "hier nicht sicher") else "ok"])
 
     def _cloud(self, page, p: cloud.Provider):
         """Eine KI im Internet: Schlüssel, Modell, Verbindung prüfen. Das Feld zeigt den gespeicherten Schlüssel nie."""

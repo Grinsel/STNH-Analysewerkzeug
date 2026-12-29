@@ -14042,5 +14042,101 @@
  "{}: {} von {} geprüften Funden bestätigt, {} widerlegt, {} unklar.": {
   "en": "{}: {} of {} checked findings confirmed, {} refuted, {} unclear.",
   "fi": "{}: {}/{} tarkistetusta löydöstä vahvistettu, {} kumottu, {} epäselvää."
+ },
+ "Codex ist nicht eingerichtet.": {
+  "en": "Codex is not set up.",
+  "fi": "Codexia ei ole asennettu."
+ },
+ "Codex ist das Programm von OpenAI, mit dem das Werkzeug ChatGPT fragt. Es braucht ein bezahltes ChatGPT-Konto. Ohne geht weiter „Prompt kopieren“ und „KI-Antwort einfügen“.": {
+  "en": "Codex is OpenAI's program that the tool uses to ask ChatGPT. It needs a paid ChatGPT account. Without it, “Copy prompt” and “Paste AI answer” still work.",
+  "fi": "Codex on OpenAI:n ohjelma, jolla työkalu kysyy ChatGPT:ltä. Se vaatii maksullisen ChatGPT-tilin. Ilman sitä ”Kopioi kehote” ja ”Liitä tekoälyn vastaus” toimivat yhä."
+ },
+ "Codex ist nicht angemeldet.": {
+  "en": "Codex is not signed in.",
+  "fi": "Codex ei ole kirjautunut."
+ },
+ "Öffne die Eingabeaufforderung, gib „codex login“ ein und melde dich im Browser an. Danach hier auf ↻ klicken. Das Werkzeug sieht dein Passwort nie.": {
+  "en": "Open the command prompt, enter “codex login” and sign in in the browser. Then click ↻ here. The tool never sees your password.",
+  "fi": "Avaa komentokehote, kirjoita ”codex login” ja kirjaudu selaimessa. Napsauta sitten tässä ↻. Työkalu ei koskaan näe salasanaasi."
+ },
+ "Codex lässt sich auf diesem PC nicht sicher eingrenzen.": {
+  "en": "Codex cannot be safely confined on this PC.",
+  "fi": "Codexia ei voi rajata turvallisesti tällä koneella."
+ },
+ "Das Werkzeug fragt ChatGPT nur, wenn Windows dafür sorgt, dass es nur Mod, Spiel und Fallordner lesen kann. Dafür braucht es Windows 11 mit Version 24H2 oder neuer und ein aktuelles Codex. „Prompt kopieren“ und „KI-Antwort einfügen“ gehen weiter.": {
+  "en": "The tool only asks ChatGPT if Windows makes sure that it can read nothing but the mod, the game and the case folder. That needs Windows 11 version 24H2 or newer and a current Codex. “Copy prompt” and “Paste AI answer” still work.",
+  "fi": "Työkalu kysyy ChatGPT:ltä vain, jos Windows varmistaa, että se voi lukea vain modia, peliä ja tapauskansiota. Siihen tarvitaan Windows 11:n versio 24H2 tai uudempi ja ajantasainen Codex. ”Kopioi kehote” ja ”Liitä tekoälyn vastaus” toimivat yhä."
+ },
+ "ChatGPT ist nicht bereit. Unter ⚙ Einstellungen, „KI“ hilft „Experte einrichten“.": {
+  "en": "ChatGPT is not ready. Under ⚙ Settings, “AI”, “Set up expert” helps.",
+  "fi": "ChatGPT ei ole valmis. Kohdassa ⚙ Asetukset, ”Tekoäly” auttaa ”Määritä asiantuntija”."
+ },
+ "Diese Anfrage geht an {}. Das zählt auf das Kontingent deines ChatGPT-Kontos. Ausschnitte der Mod gehen dabei an OpenAI.": {
+  "en": "This request goes to {}. It counts towards the quota of your ChatGPT account. Excerpts of the mod go to OpenAI.",
+  "fi": "Tämä pyyntö menee tekoälylle {}. Se kuluttaa ChatGPT-tilisi kiintiötä. Osia modista lähetetään OpenAI:lle."
+ },
+ "Dabei gehen höchstens {} Anfragen an {}. Das zählt auf das Kontingent deines ChatGPT-Kontos. Ausschnitte der Mod gehen dabei an OpenAI.": {
+  "en": "At most {} requests go to {}. This counts towards the quota of your ChatGPT account. Excerpts of the mod go to OpenAI.",
+  "fi": "Enintään {} pyyntöä menee tekoälylle {}. Se kuluttaa ChatGPT-tilisi kiintiötä. Osia modista lähetetään OpenAI:lle."
+ },
+ "Codex gefunden, angemeldet und sicher eingegrenzt, nicht gefragt": {
+  "en": "Codex found, signed in and safely confined, not asked",
+  "fi": "Codex löytyi, on kirjautunut ja turvallisesti rajattu, ei kysytty"
+ },
+ "Codex ist nicht angemeldet, dafür „codex login“ eingeben": {
+  "en": "Codex is not signed in, enter “codex login”",
+  "fi": "Codex ei ole kirjautunut, kirjoita ”codex login”"
+ },
+ "Windows kann Codex auf diesem PC nicht sicher eingrenzen, darum bleibt es aus": {
+  "en": "Windows cannot safely confine Codex on this PC, so it stays off",
+  "fi": "Windows ei voi rajata Codexia turvallisesti tällä koneella, joten se pysyy pois päältä"
+ },
+ "Über Codex, mit deinem ChatGPT-Konto. Sieht selbst in Mod und Grundspiel nach, liest nur": {
+  "en": "Via Codex, with your ChatGPT account. Looks into mod and base game itself, only reads",
+  "fi": "Codexin kautta ChatGPT-tililläsi. Katsoo itse modia ja peruspeliä, vain lukee"
+ },
+ "Codex wollte etwas benutzen, das es hier nicht darf ({}). Die Anfrage wurde beendet.": {
+  "en": "Codex wanted to use something it may not use here ({}). The request was ended.",
+  "fi": "Codex halusi käyttää jotain, mitä se ei täällä saa ({}). Pyyntö lopetettiin."
+ },
+ "ChatGPT hat zu lange gebraucht (claude_timeout_s bzw. claude_timeout_complex_s in einstellungen.json).": {
+  "en": "ChatGPT took too long (claude_timeout_s or claude_timeout_complex_s in einstellungen.json).",
+  "fi": "ChatGPT kesti liian kauan (claude_timeout_s tai claude_timeout_complex_s tiedostossa einstellungen.json)."
+ },
+ "Codex endete ohne Antwort (Code {}).": {
+  "en": "Codex ended without an answer (code {}).",
+  "fi": "Codex päättyi ilman vastausta (koodi {})."
+ },
+ "Nicht nötig. Das Werkzeug fragt ChatGPT über Codex, das Programm von OpenAI. Es braucht ein bezahltes ChatGPT-Konto, das kostenlose reicht dafür nicht. Jede Anfrage zählt auf dein Kontingent, das Werkzeug fragt vorher.\n\nAuf der Seite steht, wie man Codex installiert. Danach in der Eingabeaufforderung „codex login“ eingeben und im Browser anmelden. Das Werkzeug fasst deine Anmeldung nicht an.\n\nEs benutzt Codex nur, wenn Windows es sicher eingrenzen kann. Das probiert es vorher selbst aus, ohne eine Anfrage. Nötig ist Windows 11 mit Version 24H2 oder neuer.": {
+  "en": "Not necessary. The tool asks ChatGPT through Codex, OpenAI's program. It needs a paid ChatGPT account, the free one is not enough. Every request counts towards your quota, the tool asks first.\n\nThe page explains how to install Codex. Then enter “codex login” in the command prompt and sign in in the browser. The tool does not touch your sign-in.\n\nIt only uses Codex if Windows can safely confine it. It tries this out itself beforehand, without a request. You need Windows 11 version 24H2 or newer.",
+  "fi": "Ei pakollinen. Työkalu kysyy ChatGPT:ltä Codexin, OpenAI:n ohjelman, kautta. Se vaatii maksullisen ChatGPT-tilin, ilmainen ei riitä. Jokainen pyyntö kuluttaa kiintiötäsi, työkalu kysyy ensin.\n\nSivulla kerrotaan, miten Codex asennetaan. Kirjoita sitten komentokehotteeseen ”codex login” ja kirjaudu selaimessa. Työkalu ei koske kirjautumiseesi.\n\nSe käyttää Codexia vain, jos Windows voi rajata sen turvallisesti. Työkalu kokeilee sen itse etukäteen ilman pyyntöä. Tarvitaan Windows 11:n versio 24H2 tai uudempi."
+ },
+ "↗ Anleitung von OpenAI öffnen": {
+  "en": "↗ Open OpenAI's guide",
+  "fi": "↗ Avaa OpenAI:n ohje"
+ },
+ "Dafür fehlt Codex, oder es ist noch nicht angemeldet.": {
+  "en": "Codex is missing for this, or it is not signed in yet.",
+  "fi": "Tähän puuttuu Codex, tai se ei ole vielä kirjautunut."
+ },
+ "Knopf „Mit ChatGPT analysieren“, über Codex": {
+  "en": "Button “Analyse with ChatGPT”, via Codex",
+  "fi": "Painike ”Analysoi ChatGPT:llä”, Codexin kautta"
+ },
+ "Vor jeder Anfrage an ChatGPT fragen": {
+  "en": "Ask before every request to ChatGPT",
+  "fi": "Kysy ennen jokaista pyyntöä ChatGPT:lle"
+ },
+ "Gilt für den Weg über Codex. Jede Anfrage zählt auf das Kontingent deines ChatGPT-Kontos.": {
+  "en": "Applies to the way via Codex. Every request counts towards the quota of your ChatGPT account.",
+  "fi": "Koskee Codexin kautta kulkevaa tapaa. Jokainen pyyntö kuluttaa ChatGPT-tilisi kiintiötä."
+ },
+ "nicht angemeldet": {
+  "en": "not signed in",
+  "fi": "ei kirjautunut"
+ },
+ "hier nicht sicher": {
+  "en": "not safe here",
+  "fi": "ei turvallinen täällä"
  }
 }

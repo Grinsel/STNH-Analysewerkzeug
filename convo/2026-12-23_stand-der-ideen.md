@@ -332,6 +332,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G242 | Tabulator-Taste geht durch alle Felder in Lesereihenfolge | 1.238.0 |
 | G243 | Von selbst abgleichen, beim Start und in Abständen | 1.239.0 |
 | G244 | KI frei wählbar: Hauptkraft und Prüfer, ohne lokale KI (MIDAS folgt eigens) | 1.241.0 |
+| G245 | ChatGPT direkt über Codex, in der Sandbox von Windows und nur lesend | 1.243.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

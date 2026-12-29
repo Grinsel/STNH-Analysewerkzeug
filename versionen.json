@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.243.0",
+  "datum": "30.12.2026",
+  "de": [
+   "ChatGPT lässt sich direkt fragen, über Codex, das Programm von OpenAI. Nötig sind ein bezahltes ChatGPT-Konto und Windows 11 ab Version 24H2. Das Werkzeug prüft vorher selbst, dass Codex nur Mod, Spiel und Fallordner lesen kann. „KI-Antwort einfügen“ bleibt für alle anderen."
+  ],
+  "en": [
+   "ChatGPT can be asked directly, through Codex, OpenAI's program. You need a paid ChatGPT account and Windows 11 version 24H2 or newer. The tool first checks itself that Codex can only read the mod, the game and the case folder. “Paste AI answer” stays for everyone else."
+  ],
+  "fi": [
+   "ChatGPT:ltä voi kysyä suoraan Codexin, OpenAI:n ohjelman, kautta. Tarvitset maksullisen ChatGPT-tilin ja Windows 11:n version 24H2 tai uudemman. Työkalu tarkistaa ensin itse, että Codex voi lukea vain modia, peliä ja tapauskansiota. ”Liitä tekoälyn vastaus” jää kaikille muille."
+  ]
+ },
+ {
   "version": "1.242.0",
   "datum": "29.12.2026",
   "de": [

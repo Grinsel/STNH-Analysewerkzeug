@@ -21,6 +21,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import traceback
@@ -51,6 +52,7 @@ import casespage
 import chain
 import cleaner
 import cloud
+import codexcli
 import cited
 import column
 import costs
@@ -123,7 +125,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.242.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.243.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -542,6 +544,7 @@ class App(tk.Tk):
         self._busy = False
         self._beside = None                                  # läuft gerade MIDAS? Dann ist nur die KI belegt, nicht der offene Fall
         self.engines_known = self.ollama_runs = self._no_model = False      # siehe aibutton.py
+        self.codex_state = codexcli.MISSING                                  # leer = ChatGPT ist bereit (codexcli.state)
         self._own_model = self.cfg["ollama_model"]
         self.ai_parts: list[aibutton.Button] = []
         self._held: tuple = ()                               # Knöpfe, die gerade deswegen gesperrt sind
@@ -807,7 +810,7 @@ class App(tk.Tk):
         """Wen der Tester benutzt. Gemini nur, wenn es eingerichtet ist. „automatisch“ prüft lokal und gibt Zweifelhaftes an ais.boss."""
         here = ais.used(self, ais.LOCAL)
         rows = (["lokal"] if here else []) + (["automatisch"] if here and ais.boss(self) else [])
-        return (*rows, *(a.name for a in ais.table().values() if not ais.local(a.id) and ais.used(self, a.id) and (not ais.online(a.id) or cloud.ready(a.id)))) or ("lokal",)
+        return (*rows, *(a.name for a in ais.table().values() if not ais.local(a.id) and ais.offered(self, a.id))) or ("lokal",)
 
     def reviewer(self) -> str:
         """Gewählter Prüfer, unabhängig von der Anzeigesprache."""
@@ -1119,7 +1122,8 @@ class App(tk.Tk):
         flow.Wrap(top, self.scale)
         self._cancel = False
         self._sock = None        # Verbindung der laufenden Ollama-Anfrage
-        self._proc = None        # laufender Claude-Prozess
+        self._proc = None        # laufender Claude- oder Codex-Prozess
+        self._pictures: list = []                             # Bilder, die Codex mit der nächsten Anfrage bekommt
 
         # Protokoll und Debug-Verlauf haben eigene Fenster (logwin.py). Hier unten stehen nur ihre Knöpfe.
         logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 6))
@@ -1270,15 +1274,15 @@ class App(tk.Tk):
         row.add(self.btn_paste)
         self.ai_row = row
         self.btn_cloud = {}
-        for p in cloud.PROVIDERS.values():                   # zu sehen erst, wenn ein Schlüssel da ist
-            b = self.btn_cloud[p.id] = tip(aibutton.Button(row, self, p.id, fixed=True, text=f"☁  Mit {p.name} analysieren", command=lambda e=p.id: self.analyse_bug(e)), "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur")
+        for p in (a for a in ais.table().values() if a.id not in (ais.LOCAL, ais.CLAUDE)):      # zu sehen erst, wenn sie eingerichtet ist
+            b = self.btn_cloud[p.id] = tip(aibutton.Button(row, self, p.id, fixed=True, text=f"☁  Mit {p.name} analysieren", command=lambda e=p.id: self.analyse_bug(e)), "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur" if ais.online(p.id) else "Über Codex, mit deinem ChatGPT-Konto. Sieht selbst in Mod und Grundspiel nach, liest nur")
             b.bind("<Configure>", lambda e: row.later(), add="+")
             if self._own_button(p.id):
                 row.groups.insert(2, (b,))
 
     def _own_button(self, engine: str) -> bool:
         """Mit eigener Reihenfolge steht sie im Menü „Andere KI“ oder ist selbst die Hauptkraft."""
-        return cloud.ready(engine) and ais.used(self, engine) and not ais.ranked(self)
+        return ais.there(self, engine) and ais.used(self, engine) and not ais.ranked(self)
 
     def paste_answer(self):
         win = next((w for w in self.winfo_children() if isinstance(w, paste_box.Window)), None)
@@ -2084,7 +2088,7 @@ class App(tk.Tk):
 
     def program_there(self, engine: str) -> bool:
         """Ist das eigene Programm dieser KI installiert?"""
-        return engine == ais.CLAUDE and find_claude() is not None
+        return find_claude() is not None if engine == ais.CLAUDE else engine == ais.CHATGPT and not self.codex_state
 
     def _paths(self) -> tuple[Path, Path | None]:
         mod, game = Path(self.var_mod.get()), Path(self.var_game.get())
@@ -2614,6 +2618,7 @@ class App(tk.Tk):
             try:
                 for path, shown in send:
                     t0, used = time.time(), dict(self._usage)
+                    self._pictures = [shown] if engine == ais.CHATGPT else []
                     text = self._run_program(engine, f"{READ_IMAGE}\n\nBild (mit Read ansehen): {shown}\nÖffne keine anderen Dateien.", mod, None)
                     if self._run is not run:
                         return
@@ -3081,12 +3086,13 @@ class App(tk.Tk):
         task = "\n".join([self.var_task.get().strip()] + task_lines).strip()
         more = bool(self.cfg.get("look_more", True))
         prompt = bugsearch.build_bug_prompt(desc, ctx, with_tools=(deep or engine == "copy"),
-                                            images=[str(p) for p in images] if deep else [], task=task, complex_topic=hard,
+                                            images=[str(p) for p in images] if deep and engine != ais.CHATGPT else [], task=task, complex_topic=hard,
                                             look=online or here and self.can_look(), more=more)
         look, self._looked, self._looks = online or here and self.can_look(), "", []
         self._no_tools = False
         lost = {str(p.parent) for p in images if p not in copies.values()}        # ließ sich nicht in den Fallordner kopieren
         self._extra_dirs = sorted(lost) if deep else []
+        self._pictures = list(images) if engine == ais.CHATGPT else []      # hängen an der Anfrage selbst
         if deep and getattr(self, "_last_bug_analysis", ""):     # zweite Analyse: Teststand mitgeben
             prompt += self._case_state()
             self._extra_dirs += self._state_dirs()
@@ -3699,7 +3705,7 @@ class App(tk.Tk):
         files = count(len(pics), "1 Bild", "Bilder") + count(sum(p.is_file() for p in self.report_page.saves), "1 Spielstand", "Spielstände")
         more = [tr("bisherige Analyse"), tr("Stand der Testmod"), tr("Log-Zeilen")] if getattr(self, "_last_bug_analysis", "") else []
         out = []
-        for e in (e for e in ais.order(self) if ais.deep(e)):
+        for e in (e for e in ais.order(self) if ais.deep(e) and ais.offered(self, e)):
             out.append(ais.say(tr("An Claude gehen: ") + ", ".join(text + files + more) + ". "
                + tr("Lesen darf Claude auch Mod, Stellaris, Testmod und das Debug-Protokoll des Falls." if more else
                     "Lesen darf Claude auch Mod und Stellaris."), e))
@@ -4652,6 +4658,7 @@ class App(tk.Tk):
                             break
             self._abilities = {m: ollama_abilities(url, m) for m in models}
             self.ollama_runs = runs
+            self.codex_state = codexcli.state() if ais.used(self, ais.CHATGPT) else codexcli.MISSING
             self.q.put(("engines", (models, find_claude() is not None)))
         threading.Thread(target=work, daemon=True).start()
 
@@ -4696,6 +4703,8 @@ class App(tk.Tk):
                                   foreground=p["warn"] if has_claude else p["bad"] if known else p["muted"])
         for b in list(self.ai_parts):
             b.show()
+        if self.btn_cloud:                                   # ein eigenes Programm kann jetzt dazugekommen sein
+            self.cloud_changed()
 
     def model(self) -> str:
         """Eingestelltes lokales Modell. Ist gerade keines da, steht in der Auswahl nur ein Hinweis, das hier ist weiter die Einstellung."""
@@ -5010,9 +5019,60 @@ class App(tk.Tk):
 
     def _run_program(self, engine: str, prompt: str, mod: Path, game: Path | None, resume: str = "") -> str:
         """Eine KI mit eigenem Programm."""
-        if engine != ais.CLAUDE:
-            raise RuntimeError(f"Für {self.engine_name(engine)} gibt es hier kein Programm.")
-        return self._run_claude(prompt, mod, game, resume)
+        return self._run_codex(prompt, mod, game) if engine == ais.CHATGPT else self._run_claude(prompt, mod, game, resume)
+
+    def _run_codex(self, prompt: str, mod: Path, game: Path | None) -> str:
+        """ChatGPT über Codex, in der Sandbox von Windows und nur lesend (codexcli.py)."""
+        level.check(self)
+        exe = codexcli.find()
+        if not exe or codexcli.state(exe):                   # noch einmal, gleich vor der Anfrage: Ohne die Probe geht nichts hinaus
+            raise RuntimeError(ais.missing(ais.CHATGPT))
+        of, extra = self._run_of
+        images = [str(p) for p in self._pictures if guard.there(p)]
+        self._pictures = []
+        reads = not self._apart or self._reads
+        with tempfile.TemporaryDirectory(prefix="argus_leer_", ignore_cleanup_errors=True) as empty:
+            home = str(mod) if reads else empty              # ohne Leserecht arbeitet es in einem leeren Ordner
+            folders = [str(game) if game else "", *extra, *([str(self.files.dir(of))] if of and self.files.dir(of).is_dir() else [])] if reads else []
+            self.q.put(("ai_chunk", "(ChatGPT arbeitet …)\n"))
+            run, seen = self._run, codexcli.Reader(lambda text: self.q.put(("ai_chunk", text)))
+            proc = self._proc = subprocess.Popen(codexcli.args(exe, home, [d for d in folders if d], images), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace",
+                                                 cwd=home, creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0)
+            late, noise = threading.Event(), []
+            clock = threading.Timer(self._claude_timeout(), lambda: (late.set(), proc.kill()))
+            clock.daemon = True
+            clock.start()
+            listener = threading.Thread(target=lambda: noise.extend(proc.stderr), daemon=True)      # sonst läuft die Leitung voll, und beide warten
+            listener.start()
+            try:
+                proc.stdin.write(codexcli.words(prompt))
+                proc.stdin.close()
+                for line in proc.stdout:
+                    seen.line(line)
+                rc = proc.wait()
+            except (OSError, ValueError):                    # von außen beendet
+                rc = proc.wait()
+            finally:
+                clock.cancel()
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait()
+                listener.join(2)
+                if self._proc is proc:
+                    self._proc = None
+        if self._cancel or self._run is not run:
+            raise Cancelled()
+        if late.is_set():
+            raise RuntimeError("ChatGPT hat zu lange gebraucht (claude_timeout_s bzw. claude_timeout_complex_s in einstellungen.json).")
+        for k, v in seen.usage.items():
+            self._usage[k] += v
+        self._usage["turns"] += seen.turns
+        if seen.error or rc or not seen.answer.strip():
+            said = seen.error or "".join(noise).strip()[-800:]
+            if empty := costs.used_up(said):
+                raise costs.UsedUp(ais.say(empty, ais.CHATGPT))
+            raise RuntimeError(cases.private(said) or f"Codex endete ohne Antwort (Code {rc}).")
+        return seen.answer
 
     def _run_claude(self, prompt: str, mod: Path, game: Path | None, resume: str = "") -> str:
         level.check(self)

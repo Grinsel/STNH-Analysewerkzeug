@@ -26,6 +26,9 @@ SAYS = {
     "model": ("Es ist kein lokales Modell da.", "Ollama läuft, aber es hat noch kein Modell. Das Modell ist die eigentliche KI."),
     "picture": ("Das Bildmodell fehlt.", "Es liest den Text aus deinen Bildern vor. Mit Claude Code ginge es auch, das fehlt ebenfalls."),
     "claude": ("Claude Code ist nicht eingerichtet.", "Claude Code ist ein Programm von Anthropic und braucht ein bezahltes Konto."),
+    "chatgpt_missing": ("Codex ist nicht eingerichtet.", "Codex ist das Programm von OpenAI, mit dem das Werkzeug ChatGPT fragt. Es braucht ein bezahltes ChatGPT-Konto. Ohne geht weiter „Prompt kopieren“ und „KI-Antwort einfügen“."),
+    "chatgpt_signed_out": ("Codex ist nicht angemeldet.", "Öffne die Eingabeaufforderung, gib „codex login“ ein und melde dich im Browser an. Danach hier auf ↻ klicken. Das Werkzeug sieht dein Passwort nie."),
+    "chatgpt_unsafe": ("Codex lässt sich auf diesem PC nicht sicher eingrenzen.", "Das Werkzeug fragt ChatGPT nur, wenn Windows dafür sorgt, dass es nur Mod, Spiel und Fallordner lesen kann. Dafür braucht es Windows 11 mit Version 24H2 oder neuer und ein aktuelles Codex. „Prompt kopieren“ und „KI-Antwort einfügen“ gehen weiter."),
     "gemini": ("Für Gemini fehlt der Schlüssel.", "Den Schlüssel trägst du unter ⚙ Einstellungen, „KI“ ein."),
 }
 
@@ -36,6 +39,8 @@ def lacks(app, engine: str) -> str:
         return "" if cloud.ready(engine) else engine
     if not app.engines_known:
         return ""
+    if engine == ais.CHATGPT:
+        return f"chatgpt_{app.codex_state}" if app.codex_state else ""
     models, claude = app._engines
     local = "" if models else "model" if app.ollama_runs else "ollama"
     if engine == PICTURE:
@@ -188,7 +193,7 @@ class Answer(tk.Toplevel):
     def go(self):
         import setupwin
         self.destroy()
-        setupwin.show(self.app, self.key)
+        setupwin.show(self.app, "chatgpt" if self.key.startswith("chatgpt") else self.key)
 
 
 def answer(app, key: str, over: tk.Misc | None = None) -> Answer | None:

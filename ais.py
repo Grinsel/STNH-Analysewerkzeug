@@ -22,9 +22,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import cloud
+import codexcli
 from lang import tr
 
-LOCAL, CLAUDE = "ollama", "claude"
+LOCAL, CLAUDE, CHATGPT = "ollama", "claude", codexcli.ID
 HERE, PROGRAM, KEY = "here", "program", "key"    # eigener PC, eigenes Programm mit Konto, Schlüssel
 
 
@@ -40,7 +41,7 @@ class AI:
 
 
 def table() -> dict[str, AI]:
-    out = [AI(LOCAL, "lokal", "eigener PC", HERE, 45000, 8, 24000), AI(CLAUDE, "Claude", "Anthropic", PROGRAM, 120000, 20, 60000)]
+    out = [AI(LOCAL, "lokal", "eigener PC", HERE, 45000, 8, 24000), AI(CLAUDE, "Claude", "Anthropic", PROGRAM, 120000, 20, 60000), AI(CHATGPT, "ChatGPT", "OpenAI", PROGRAM, 120000, 20, 60000)]
     out += [AI(p.id, p.name, p.company, KEY, 120000, 20, 60000) for p in cloud.PROVIDERS.values()]
     return {a.id: a for a in out}
 
@@ -88,6 +89,11 @@ def ranked(app) -> bool:
     return bool(app.cfg.get(ORDER))
 
 
+def offered(app, engine: str) -> bool:
+    """Soll sie von selbst dastehen? Lokale KI und Claude immer, die übrigen erst, wenn sie eingerichtet oder ausdrücklich gewählt sind."""
+    return used(app, engine) and (engine in (LOCAL, CLAUDE) or engine in (app.cfg.get(ORDER) or ()) or there(app, engine))
+
+
 def order(app) -> list[str]:
     own = app.cfg.get(ORDER) if isinstance(app.cfg.get(ORDER), list) else []
     return [e for e in dict.fromkeys([*(e for e in own if isinstance(e, str)), *table()]) if used(app, e)]
@@ -109,12 +115,13 @@ def pick(app, usual: str) -> str:
 
 def boss(app, but: str = "") -> str:
     """but: diese nicht, sie war schon dran. Leer, wenn es keine gibt."""
-    return next((e for e in order(app) if deep(e) and e != but), "")
+    rows = [e for e in order(app) if deep(e) and e != but]
+    return next((e for e in rows if offered(app, e)), "")
 
 
 def missing(engine: str) -> str:
     """Ein Satz, wenn diese KI gerade nicht da ist."""
-    return "Es ist kein lokales Modell da. Läuft Ollama?" if local(engine) or not engine else say("Claude Code wurde nicht gefunden.", engine) if deep(engine) else f"Für {get(engine).name} ist kein Schlüssel hinterlegt. Eintragen unter ⚙ Einstellungen, „KI“."
+    return "Es ist kein lokales Modell da. Läuft Ollama?" if local(engine) or not engine else "ChatGPT ist nicht bereit. Unter ⚙ Einstellungen, „KI“ hilft „Experte einrichten“." if engine == CHATGPT else say("Claude Code wurde nicht gefunden.", engine) if deep(engine) else f"Für {get(engine).name} ist kein Schlüssel hinterlegt. Eintragen unter ⚙ Einstellungen, „KI“."
 
 
 def strong(app) -> str:

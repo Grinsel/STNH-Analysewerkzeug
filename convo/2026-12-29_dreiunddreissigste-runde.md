@@ -354,3 +354,21 @@ Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergr�
 **MIDAS (1.242.0):** Die Hauptkraft sucht nach Verdachtsfällen, die nächste KI der Reihenfolge prüft nach. Gibt es nur eine, prüft sie selbst. Vor dem Start zählt MIDAS, wie viele Anfragen es werden, und fragt dann. Anhalten und Fortsetzen bleiben, ein leeres Kontingent hält an, ohne etwas zu verlieren. Auf Stellaris wartet MIDAS nur mit lokaler KI. Urteile einer anderen KI als Claude heißen „andere KI“, der Name steht im Grund. Ein unbestätigter Verdacht wird weiter nicht gemeldet.
 
 **Vorsicht bei großen Bereichen:** Jedes Häppchen ist eine Anfrage, das können Hunderte sein. Die Zahl steht vorher da, eine Obergrenze gibt es nicht.
+
+### G245 (1.243.0)
+
+**Nachgelesen am 30.12.2026 und unter Windows 11 mit Codex 0.167 ausprobiert:** `codex exec` läuft so, wie ihr es beschreibt. In der Kommandozeile gibt es Codex laut Preisseite ab dem Plus-Konto, „Free“ und „Go“ nennen nur die Desktop-App. „Astra“ ist dort das Modell GPT-6.3 Astra.
+
+**Die Grenzen halten, aber nicht von selbst.** „Nur lesen“ heißt bei Codex: Es darf den ganzen PC lesen. Darum bekommt es ein eigenes Rechteprofil, das nur Mod, Spiel und Fallordner nennt. Ausprobiert ohne eine Anfrage an die KI:
+
+| Probe | Ergebnis |
+|---|---|
+| lesen im erlaubten Ordner, mit cmd und PowerShell | geht |
+| lesen daneben, Dokumente, Anmeldung von Codex | verweigert |
+| schreiben | verweigert |
+| Internet aus einem Befehl heraus | gesperrt |
+
+- **Das Werkzeug macht diese Probe auf jedem PC selbst**, bevor es zum ersten Mal fragt. Hält die Grenze nicht, bleibt ChatGPT dort aus. Nötig ist die Sandbox „mxc“, also Windows 11 ab 24H2 mit aktuellen Updates. Die älteren Arten benutze ich nicht: Eine richtet Konten auf dem PC ein, die andere sperrt fremde Ordner nicht.
+- **Abgeschaltet** ist alles, was an der Sandbox vorbeigeht: Browser, Apps, PC-Steuerung, Erweiterungen, Websuche. Taucht trotzdem so etwas auf, endet die Anfrage.
+- **Bilder** gehen mit der Anfrage mit. Anmelden macht der Nutzer mit `codex login`, dafür gibt es einen Schritt in „Experte einrichten“.
+- **Noch nicht geprüft: eine echte Anfrage.** Die kostet Kontingent, darum warte ich dafür auf ein Ja von Grinsel. Alles bis zum Absenden ist mit dem echten Programm geprüft, das Lesen der Antworten mit einem nachgestellten.
