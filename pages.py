@@ -330,10 +330,10 @@ class ReportPage(stepkeys.StepKeys):
         cs_row = ttk.Frame(right)
         cs_row.pack(fill="x", pady=(0, 4))
         ttk.Label(cs_row, text="Status des Falls:").pack(side="left")
-        self.cmb_status = ttk.Combobox(cs_row, state="readonly", width=38, height=len(cs.STATUS), values=[cs.with_forum(x) for x in cs.STATUS])
+        self.cmb_status = ttk.Combobox(cs_row, state="readonly", width=38, height=len(cs.STATUS) + 1, values=self.states())
         self.tip_status = tip(self.cmb_status, "")._tip
         self.cmb_status.pack(side="left", padx=4)
-        self.cmb_status.bind("<<ComboboxSelected>>", lambda e: self.set_status(cs.STATUS[self.cmb_status.current()]))
+        self.cmb_status.bind("<<ComboboxSelected>>", lambda e: self._status_chosen(self.cmb_status.current()))
         app.btns_talk.append(tip(ttk.Button(cs_row, text=devtalk.button(0), command=app.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten"))
         app.btns_talk[-1].pack(side="left", padx=(4, 0))
         ttk.Label(cs_row, text="Link zum Beitrag:").pack(side="left", padx=(8, 0))
@@ -1244,7 +1244,7 @@ class ReportPage(stepkeys.StepKeys):
         for box in self._mode_boxes:                    # Wörter in der gewählten Sprache
             box.configure(values=[tr(x) for x in self.GAME_MODES.values()])
             box.set(tr(self.GAME_MODES.get(self.vars["game_mode"].get(), "")))
-        self.cmb_status.configure(values=[cs.with_forum(x) for x in cs.STATUS])
+        self.cmb_status.configure(values=self.states())
         self.cmb_status.set(cs.with_forum(self.status) if self.status else "")
         self.tip_status.text = cs.in_forum(self.status) or cs.forum_list()
         self.show_proof()
@@ -1344,6 +1344,19 @@ class ReportPage(stepkeys.StepKeys):
 
     def show_new_game(self):
         self.lbl_new_game.configure(text=newgame.advice(self.app.var_new_game.get(), self.vars["save_start_version"].get().strip(), rp.mod_hash(self.app.version)))
+
+    @staticmethod
+    def states() -> list[str]:
+        """Alle Status, darunter die Meldung, die gar kein Fehler ist."""
+        return [*(cs.with_forum(x) for x in cs.STATUS), "💡 " + tr("Kein Fehler, ein Vorschlag") + " …"]
+
+    def _status_chosen(self, n: int):
+        if n < len(cs.STATUS):
+            self.set_status(cs.STATUS[n])
+            return
+        import digest
+        self.show_status()                                   # der Status selbst ändert sich erst, wenn der Vorschlag angelegt ist
+        digest.as_kind(self.app)
 
     def set_status(self, status: str):
         if status == "bereit" and not self.app.may_send():

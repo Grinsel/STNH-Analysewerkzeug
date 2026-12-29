@@ -125,7 +125,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.245.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.246.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1457,6 +1457,7 @@ class App(tk.Tk):
         self.bug_tree = self._tree(left, [("art", "Art", 70, False), ("key", "Schlüssel", 260, True),
                                           ("text", "Text / Codezeile", 330, True), ("ort", "Datei : Zeile", 300, True)], name="hits", picks=("art",))
         self.bug_tree.bind("<<TreeviewSelect>>", lambda e: self.show_bug_hit())
+        self.bug_tree.bind("<ButtonRelease-1>", lambda e: self.bug_tree.identify_row(e.y) in self.bug_tree.selection() and self.show_bug_hit(), add="+")      # auch ein zweiter Klick auf denselben Treffer
         self.bug_tree.configure(height=4)                    # so viele Zeilen sind immer zu sehen, meist sind es mehr
         line = lambda t: tkfont.Font(font=t.cget("font")).metrics("linespace")
         self.column.wish = lambda least: [least[0] + 3 * line(self.txt_desc), least[1], least[2]]
@@ -1526,6 +1527,8 @@ class App(tk.Tk):
         self._side_file: Path | None = None
         self._side_shown = None
         self.txt_bug_ctx = self._textbox(self.bug_nb)
+        self.btn_counted = tip(ttk.Button(self.txt_bug_ctx.master, style="Small.TButton", command=self.show_counted), "Diese Tabelle hat das Werkzeug ohne KI erstellt, sie ist vollständig")      # nur zu sehen, wenn es eine gibt
+        self._counted_in = ""
         self.txt_bug_ai = self._textbox(self.bug_nb, mono=False)
         self.txt_bug_ai.bind("<Button-3>", self._ai_menu)
         self.glance_box = glance.Box(self, self.txt_bug_ai)
@@ -1816,6 +1819,7 @@ class App(tk.Tk):
             else:
                 self.btn_gaps.place_forget()
         self._show_side()
+        self._show_counted()
         if self.lbl_title.cget("text") != (guess := self.guessed_title()):
             self.lbl_title.configure(text=guess)
         if not self.locked:
@@ -2952,7 +2956,7 @@ class App(tk.Tk):
 
     def show_bug_hit(self):
         sel = self.bug_tree.selection()
-        if not sel or not self.search:
+        if not sel:
             return
         self._show_hit(self.bug_hits[int(sel[0])])
 
@@ -2968,6 +2972,31 @@ class App(tk.Tk):
         self.main.select(self.page_bug)
         self.var_info.set(f"In den Suchbegriffen: {name}")
 
+    def _snippet(self, h, radius: int) -> tuple[str, int]:
+        """Zeilen um die Fundstelle, direkt aus der Datei. Sie kann aus der Mod oder aus dem Grundspiel stammen."""
+        got = read_snippet(Path(self.var_mod.get()) / h.file, h.line, radius=radius)
+        return got if got[1] else read_snippet(Path(self.var_game.get()) / h.file, h.line, radius=radius)
+
+    def show_counted(self):
+        """Zur vollständigen Tabelle in den Fundstellen, siehe lookup.table."""
+        t = self.txt_bug_ctx
+        if not (at := t.search(lookup.HEAD, "1.0")):         # dort steht gerade ein einzelner Treffer
+            self._set_text(t, self._bug_ctx_text)
+            at = t.search(lookup.HEAD, "1.0")
+        if at:
+            t.tag_add("head", at, f"{at} lineend")
+            t.yview(at)
+
+    def _show_counted(self):
+        if self._bug_ctx_text is self._counted_in:
+            return
+        self._counted_in = self._bug_ctx_text
+        if names := re.findall(rf"^{re.escape(lookup.HEAD)} ([^,\n]+)", self._bug_ctx_text, re.M):
+            self.btn_counted.configure(text=f"📋 Vollständig ausgezählt: {', '.join(dict.fromkeys(names))}. Zur Tabelle ↓")
+            self.btn_counted.pack(fill="x", side="top", before=next(w for w in self.txt_bug_ctx.master.pack_slaves() if w is not self.btn_counted), pady=(0, 4))
+        else:
+            self.btn_counted.pack_forget()
+
     def _show_hit(self, h):
         t = self.txt_bug_ctx
         t.delete("1.0", "end")
@@ -2980,16 +3009,15 @@ class App(tk.Tk):
             if rel_line:
                 t.tag_add("hit", f"{start + rel_line - 1}.0", f"{start + rel_line - 1}.end")
         elif h.art == "Text":
-            # Treffer kann aus der Mod oder aus Vanilla stammen
-            snippet, rel_line = read_snippet(Path(self.var_mod.get()) / h.file, h.line, radius=3)
-            if snippet.startswith("(Datei nicht lesbar"):
-                snippet, rel_line = read_snippet(Path(self.var_game.get()) / h.file, h.line, radius=3)
+            snippet, rel_line = self._snippet(h, 3)
             start = int(t.index("end-1c").split(".")[0])
             t.insert("end", snippet + "\n")
             if rel_line:
                 t.tag_add("hit", f"{start + rel_line - 1}.0", f"{start + rel_line - 1}.end")
         else:  # Skript oder Event
-            block = self.search.block_at(h.file, h.line, max_lines=120 if h.art == "Event" else 60)
+            block = self.search.block_at(h.file, h.line, max_lines=120 if h.art == "Event" else 60) if self.search else ""
+            if not block:                                    # geladener Fall, noch nicht gesucht, oder eine Datei des Grundspiels
+                block = self._snippet(h, 25)[0]
             start = int(t.index("end-1c").split(".")[0])
             t.insert("end", block + "\n")
             for i, line in enumerate(block.splitlines()):

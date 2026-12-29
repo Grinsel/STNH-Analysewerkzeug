@@ -14154,5 +14154,73 @@
  "Der Vorschlag ist in einer anderen Sprache als das Feld: {}. „Markierte als Textkorrektur speichern“ übernimmt ihn direkt, oder wähle diese Sprache in „Texte & Vorschau“.": {
   "en": "The suggestion is in another language than the field: {}. “Save selected as text fix” uses it directly, or choose this language in “Texts & preview”.",
   "fi": "Ehdotus on eri kielellä kuin kenttä: {}. ”Tallenna valitut tekstikorjauksina” käyttää sen suoraan, tai valitse tämä kieli kohdassa ”Tekstit ja esikatselu”."
+ },
+ "gelöscht": {
+  "en": "deleted",
+  "fi": "poistettu"
+ },
+ "📋 Vollständig ausgezählt: {}. Zur Tabelle ↓": {
+  "en": "📋 Counted completely: {}. To the table ↓",
+  "fi": "📋 Laskettu kokonaan: {}. Taulukkoon ↓"
+ },
+ "Diese Tabelle hat das Werkzeug ohne KI erstellt, sie ist vollständig": {
+  "en": "The tool made this table without AI, it is complete",
+  "fi": "Työkalu teki tämän taulukon ilman tekoälyä, se on täydellinen"
+ },
+ "Alle Läufe sind auf dem neuesten Stand.": {
+  "en": "All runs are up to date.",
+  "fi": "Kaikki ajot ovat ajan tasalla."
+ },
+ "➤ Kein Unterschied: Alle haben {} von {} gemeinsamen Aufgaben richtig.": {
+  "en": "➤ No difference: all have {} of {} shared tasks right.",
+  "fi": "➤ Ei eroa: kaikilla on oikein {}/{} yhteistä tehtävää."
+ },
+ "➤ Am besten: {} mit {} von {} gemeinsamen Aufgaben richtig. Für „besser“ oder „schlechter“ wähle genau zwei Läufe aus.": {
+  "en": "➤ Best: {} with {} of {} shared tasks right. For “better” or “worse” select exactly two runs.",
+  "fi": "➤ Paras: {}, oikein {}/{} yhteistä tehtävää. Valitse täsmälleen kaksi ajoa, niin näet kumpi on parempi."
+ },
+ "➤ Kein Unterschied: Beide haben {} von {} gemeinsamen Aufgaben richtig. Es sind aber nicht dieselben, {} fallen verschieden aus.": {
+  "en": "➤ No difference: both have {} of {} shared tasks right. But they are not the same ones, {} turned out differently.",
+  "fi": "➤ Ei eroa: molemmilla on oikein {}/{} yhteistä tehtävää. Ne eivät kuitenkaan ole samat, {} päättyi eri tavalla."
+ },
+ "➤ Kein Unterschied: Beide haben {} von {} gemeinsamen Aufgaben richtig. Es sind dieselben.": {
+  "en": "➤ No difference: both have {} of {} shared tasks right. They are the same ones.",
+  "fi": "➤ Ei eroa: molemmilla on oikein {}/{} yhteistä tehtävää. Ne ovat samat."
+ },
+ "➤ {} ist {} als {}: {} statt {} von {} gemeinsamen Aufgaben richtig.": {
+  "en": "➤ {} is {} than {}: {} instead of {} of {} shared tasks right.",
+  "fi": "➤ {} on {} kuin {}: oikein {}, ennen {}, yhteisiä tehtäviä {}."
+ },
+ "Verschieden ausgefallen sind {}.": {
+  "en": "{} turned out differently.",
+  "fi": "Eri tavalla päättyi {}."
+ },
+ "Das ist kaum noch Zufall.": {
+  "en": "This is hardly chance any more.",
+  "fi": "Tämä tuskin on enää sattumaa."
+ },
+ "Das kann noch Zufall sein.": {
+  "en": "This can still be chance.",
+  "fi": "Tämä voi vielä olla sattumaa."
+ },
+ "Im Berichte-Repo hat noch niemand aus dem Team etwas geschrieben.": {
+  "en": "Nobody from the team has written anything in the reports repo yet.",
+  "fi": "Kukaan tiimistä ei ole vielä kirjoittanut mitään raporttirepoon."
+ },
+ "Keine neue Antwort. Nachgesehen: {} Kommentare aus dem Team.": {
+  "en": "No new answer. Checked: {} comments from the team.",
+  "fi": "Ei uutta vastausta. Tarkistettu: {} kommenttia tiimiltä."
+ },
+ "Von dir selbst: {}.": {
+  "en": "By yourself: {}.",
+  "fi": "Sinulta itseltäsi: {}."
+ },
+ "Zu Berichten ohne eigenen Fall hier: {}.": {
+  "en": "On reports without a case of your own here: {}.",
+  "fi": "Raporteista, joista sinulla ei ole täällä tapausta: {}."
+ },
+ "Schon im Verlauf, abgelehnt oder nur ein Befehl: {}.": {
+  "en": "Already in the conversation, dismissed or only a command: {}.",
+  "fi": "Jo keskustelussa, hylätty tai pelkkä komento: {}."
  }
 }

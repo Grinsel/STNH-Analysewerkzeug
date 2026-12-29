@@ -172,6 +172,36 @@ class InTheTool(AppCase):
         self.win.fill()
         self.app.update()
 
+    def test_the_case_of_a_point_and_the_height_of_the_note(self):
+        win, app = self.win, self.app
+        app.CASES.mkdir(exist_ok=True)
+        (app.CASES / "2026-12-01_100001.json").write_text(json.dumps({"title": "Falle klemmt", "desc": "x", "status": "gemeldet"}), encoding="utf-8")
+        app.refresh_cases()
+        p, q = win.plan.points[:2]
+        p["linked"], q["linked"] = "2026-12-01_100001", "2020-01-01_000000"
+        win.fill()
+        self.assertEqual((win.tree.set(p["id"], "case"), win.tree.set(q["id"], "case")), ("🔗 Falle klemmt", "🔗 gelöscht"))
+        p["linked"] = q["linked"] = ""
+        win.fill()
+        self.assertEqual(win.tree.set(p["id"], "case"), "")
+        win.deiconify()
+        win.update()
+        before = win.below.winfo_height()
+        win.pan.sashpos(1, win.pan.sashpos(1) - 60)
+        win.update()
+        win.pan.event_generate("<ButtonRelease-1>")
+        self.assertGreater(win.below.winfo_height(), before + 40)
+        kept = win.below.winfo_height()
+        win.close()
+        app.show_testplan()
+        again = app._testplan
+        again.deiconify()
+        for _ in range(5):
+            again.update()
+        self.assertAlmostEqual(again.below.winfo_height(), kept, delta=12)
+        self.assertGreater(again.buttons[tp.BUG].winfo_rooty() + again.buttons[tp.BUG].winfo_height(), again.winfo_rooty())
+        self.assertLessEqual(again.buttons[tp.BUG].winfo_rooty() + again.buttons[tp.BUG].winfo_height(), again.winfo_rooty() + again.winfo_height())
+
     def picture(self, target):
         if self.clip:
             target.parent.mkdir(exist_ok=True)

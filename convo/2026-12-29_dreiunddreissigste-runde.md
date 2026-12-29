@@ -386,3 +386,16 @@ Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergr�
 - Angefangenes bleibt je Sprache erhalten. Wer von Deutsch auf Französisch und zurück schaltet, findet seinen deutschen Text wieder.
 - **Vorschläge aus einer Analyse** nennen Texte nur auf Deutsch und Englisch. Steht eine andere Sprache daneben, sagt das Werkzeug das, statt den deutschen Vorschlag still fallen zu lassen.
 - Der Test läuft mit Französisch und Russisch durch.
+
+### G248 (1.246.0)
+
+1. **Testplan, Notiz:** Die Grenze darüber lässt sich ziehen, die Höhe wird gemerkt. Der Rollbalken ist da.
+2. **Testplan, Spalte „Fall“:** 🔗 steht vor einem verknüpften Fall, ✎ vor dem Entwurf, der aus dem Punkt entstanden ist.
+3. **„Kein Fehler, ein Vorschlag“** steht unten in der Auswahl des Status am Bericht. Es öffnet die Vorschau des Vorschlags. Erst wenn er angelegt ist, wird ein gemeldeter Fall „so gewollt“, und für das Berichte-Repo öffnet sich die Vorschau, in der ihr zustimmt. Wer vorher schließt, ändert nichts.
+4. **Treffer in der Fehlersuche:** Nachgestellt, es waren zwei Ursachen. Bei einem geladenen Fall ohne neue Suche geschah beim Klick gar nichts. Und ein zweiter Klick auf denselben Treffer holte die Fundstellen nicht nach vorn, wenn inzwischen „KI-Analyse“ offen war. Beides geht jetzt, auch bei Stellen im Grundspiel.
+5. **„Ausgezählt“:** Gibt es so eine Tabelle, steht über den Fundstellen ein Knopf mit dem Namen des Objekts. Ein Klick springt hin.
+6. **Leere Stellen:** Bei den Benchmarks steht „Alle Läufe sind auf dem neuesten Stand.“ Bei „Antworten“ steht, wie viele Kommentare geprüft wurden und warum keiner davon hier erscheint. **Übersehen wurde nichts:** Alle 15 Kommentare aus dem Team im Berichte-Repo sind von Spock55000, und eigene Kommentare zeigt die Liste absichtlich nicht. Zwei davon stehen an Vorschlägen. Kommentare zu Vorschlägen zeigt die Liste bei niemandem, bisher nur die zu Fehlern. Sollen sie dazukommen?
+7. **Webseite:** Der Knopf „nach oben“ kommt, sobald man etwa anderthalb Bildschirme weit gerollt ist.
+8. **Benchmarks:** Bei zwei Läufen sagt der erste Satz „besser“, „schlechter“ oder „Kein Unterschied“, mit der Zahl der gemeinsamen Aufgaben und wie viele verschieden ausgefallen sind. Dazu steht, ob das noch Zufall sein kann.
+
+**Damit ist Teil B gebaut.** Teil A (#286 bis #291) ist freigegeben und kann übernommen werden.

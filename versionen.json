@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.246.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Kleines aus Spocks Testliste: Ein Klick auf einen Treffer zeigt die Stelle auch bei einem geladenen Fall. Im Testplan lässt sich die Notiz größer ziehen, und eine Spalte nennt den Fall. „Kein Fehler, ein Vorschlag“ steht jetzt auch in der Auswahl des Status. Der Vergleich der Benchmarks sagt in einem Satz, ob ein Lauf besser ist. Leere Stellen erklären sich, und die Webseite hat einen Knopf nach oben."
+  ],
+  "en": [
+   "Small things from Spock's test list: a click on a hit shows the place for a loaded case too. In the test plan you can drag the note larger, and a column names the case. “Not a bug, a suggestion” is now in the status list as well. The benchmark comparison says in one sentence whether a run is better. Empty places explain themselves, and the website has a button to go back to the top."
+  ],
+  "fi": [
+   "Pieniä asioita Spockin testilistalta: osuman napsautus näyttää kohdan myös ladatussa tapauksessa. Testisuunnitelmassa muistiinpanoa voi venyttää, ja sarake kertoo tapauksen. ”Ei virhe, vaan ehdotus” on nyt myös tilaluettelossa. Vertailu kertoo yhdellä lauseella, onko ajo parempi. Tyhjät kohdat selittävät itsensä, ja verkkosivulla on painike takaisin ylös."
+  ]
+ },
+ {
   "version": "1.245.0",
   "datum": "30.12.2026",
   "de": [

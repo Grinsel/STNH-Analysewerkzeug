@@ -184,6 +184,36 @@ class Window(AppCase):
         self.app.update()
         return [suggest.read(f) for f in self.app.SUGGESTIONS.glob("*.json")]
 
+    def test_no_bug_but_an_idea_stands_in_the_status_list(self):
+        app, r = self.app, self.app.report_page
+        r.set_status("gemeldet")
+        self.assertIn("Kein Fehler, ein Vorschlag", r.cmb_status.cget("values")[-1])
+        item, shown = object(), []
+        with mock.patch("statuspush.idea", lambda *a: item), mock.patch("statuspush.Window", lambda *a, **k: shown.append(a[2])):
+            for take in (False, True):
+                r.cmb_status.current(len(digest.cs.STATUS))
+                r.cmb_status.event_generate("<<ComboboxSelected>>")
+                app.update()
+                w = next(x for x in app.winfo_children() if isinstance(x, digest.ToSuggestion))
+                self.assertEqual((r.status, r.cmb_status.get()), ("gemeldet", digest.cs.with_forum("gemeldet")))      # bis hierher ist nichts geändert
+                if not take:
+                    w.destroy()
+                    app.update()
+                    self.assertEqual((r.status, self.made(), shown), ("gemeldet", [], []))
+                    continue
+                w.plain()
+                w.take()
+            self.assertEqual((len(self.made()), r.status, shown), (1, "so gewollt", [[item]]))      # ein Zug: Vorschlag, Status, Vorschau fürs Berichte-Repo
+
+    def test_a_draft_stays_a_draft(self):
+        app = self.app
+        with mock.patch("statuspush.Window") as shown, mock.patch("digest.messagebox.askyesno", return_value=False):
+            w = digest.as_kind(app)
+            w.plain()
+            w.take()
+            self.assertEqual((len(self.made()), app.report_page.status), (1, "Entwurf"))
+        self.assertFalse(shown.called)
+
     def test_case_becomes_a_suggestion(self):
         app, self.kind, self.says = self.app, "to_suggestion", IDEA
         case, before = app.case_id(), app.txt_desc.get("1.0", "end")

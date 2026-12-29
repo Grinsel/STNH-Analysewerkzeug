@@ -261,6 +261,7 @@ class Site:
 <main id="text">{notes}
 {body}
 </main></div>
+<a class="up" href="#" hidden aria-label="{say("up")}" title="{say("up")}">↑</a>
 <footer class="foot"><span>{say("version")} {self.version}</span><a href="{HOME}" rel="noopener">{say("source")}</a><a href="{REPORTS}" rel="noopener">STNH Reports</a><a href="{HOME}/blob/master/{g.file.resolve().relative_to(self.folder.resolve().parent).as_posix()}" rel="noopener">{say("markdown")}</a></footer>
 </body></html>
 """

@@ -134,6 +134,7 @@ class InTheTool(AppCase):
         self.search("fleet")
         self.type_("german", "Meine Flotte")
         for lang, texts, code in (("french", self.FR, "FR"), ("russian", self.RU, "RU")):
+            self.search("fleet")
             self.choose(lang)
             self.assertEqual((page.lang, page.key, page._value(lang)), (lang, "fleet_other", texts["fleet_other"]))      # derselbe Eintrag, andere Sprache
             self.search(texts["fleet_trace"][:9])                                # auch die Suche kennt sie

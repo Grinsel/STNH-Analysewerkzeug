@@ -117,6 +117,16 @@ class Rules(unittest.TestCase):
         self.assertEqual((rows, when[:10]), ([], "26.12.2026"))
 
 
+class NoAnswers(unittest.TestCase):
+    def test_an_empty_list_explains_itself(self):
+        said = lambda by, team=True: {"by": by, "team": team, "text": "ok", "date": "2026-12-20"}
+        self.assertIn("noch niemand aus dem Team", rs.why_none([row(1) | {"notes": [said("Jemand", False)]}], [], set()))
+        text = rs.why_none([row(1) | {"kind": "bug", "notes": [said("Ich"), said("Chef")]}, row(2) | {"kind": "suggestion", "notes": [said("Chef")]}], [], set(), "ich")
+        for part in ("Nachgesehen: 3 Kommentare", "Von dir selbst: 1.", "ohne eigenen Fall hier: 2."):
+            self.assertIn(part, text)
+        self.assertNotIn("Schon im Verlauf", text)
+
+
 class InTheTool(AppCase):
     def make(self, i, status, link):
         f = self.app.CASES / f"2026-12-01_10000{i}.json"

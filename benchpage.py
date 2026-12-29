@@ -95,7 +95,7 @@ class Window(tk.Toplevel):
         top, low = ttk.Frame(pan), ttk.Frame(pan)
         pan.add(top, weight=2)
         pan.add(low, weight=3)
-        self.old = ttk.Frame(top)                            # kommt nur, wenn es etwas neu zu bewerten gibt
+        self.old = ttk.Frame(top)                            # steht da, sobald es eigene Läufe gibt, der Knopf nur bei alten Bewertungen
         self.lbl_old = ttk.Label(self.old, foreground=app.pal["warn"])
         self.lbl_old.pack(side="left")
         self.btn_again = tip(ttk.Button(self.old, text="↻ Neu bewerten", style="Small.TButton", command=self.judge_again),
@@ -469,6 +469,12 @@ class Window(tk.Toplevel):
         self.tree.selection_set([i for i in chosen if i in self.runs])
         if n := sum(self.own(r) and r.dated and i not in self.stuck for i, r in self.runs.items()):
             self.lbl_old.configure(text="Ein Lauf hat eine alte Bewertung." if n == 1 else f"{n} Läufe haben eine alte Bewertung.")
+            self.lbl_old.configure(foreground=self.app.pal["warn"])
+            self.btn_again.pack(side="left", padx=8)
+        else:
+            self.lbl_old.configure(text="Alle Läufe sind auf dem neuesten Stand.", foreground=self.app.pal["muted"])
+            self.btn_again.pack_forget()
+        if any(self.own(r) for r in self.runs.values()):
             self.old.pack(fill="x", pady=(0, 4), before=self.find)
         else:
             self.old.pack_forget()
@@ -583,8 +589,9 @@ class Window(tk.Toplevel):
         elif not same:
             self.var_both.set("Diese Läufe haben keinen Fall gemeinsam. Wähle oben weniger aus.")
         else:
+            text = [self.verdict(runs, same)]
             most = max(len({c for _, _, c, _, _ in r.verdicts()}) for r in runs)
-            text = [f"Verglichen werden {len(runs)} Läufe an den {len(same)} Fällen, die alle in derselben Fassung haben." + (" Alles andere zählt hier nicht mit." if most > len(same) else "")]
+            text += [f"Verglichen werden {len(runs)} Läufe an den {len(same)} Fällen, die alle in derselben Fassung haben." + (" Alles andere zählt hier nicht mit." if most > len(same) else "")]
             if len({(r.d["options"].get("num_ctx"), r.d["options"].get("temperature"), r.d["options"].get("local_tools"), r.d["options"].get("look_more")) for r in runs}) > 1:
                 text.append("Achtung: Kontext, Temperatur oder das Nachsehen waren nicht überall gleich eingestellt.")
             if len({r.d.get("question") or "" for r in runs}) > 1:
@@ -606,6 +613,26 @@ class Window(tk.Toplevel):
                     (yes if n * 2 > of else no).append(self.name_of(r, runs) + (f" {n}/{of}" if of > 1 else ""))
                 self.both.insert("", "end", iid=c, values=(tr(self.cases[c].title) if c in self.cases else c, tr(KINDS[c[0]]), ", ".join(yes) or "–", ", ".join(no) or "–"))
         self.paint()
+
+    def verdict(self, runs: list[bench.Run], same: set[str]) -> str:
+        """Ein Satz: besser, schlechter oder kein Unterschied, und wie viele Aufgaben dafür zählen."""
+        runs = sorted(runs, key=lambda r: r.d["when"])
+        right = {id(r): {c for c in same if (got := br.solved(r, c))[0] * 2 > got[1]} for r in runs}
+        name = lambda r: self.name_of(r, runs)
+        if len(runs) > 2:
+            best = max(len(x) for x in right.values())
+            if best == min(len(x) for x in right.values()):
+                return f"➤ Kein Unterschied: Alle haben {best} von {len(same)} gemeinsamen Aufgaben richtig."
+            return f"➤ Am besten: {', '.join(name(r) for r in runs if len(right[id(r)]) == best)} mit {best} von {len(same)} gemeinsamen Aufgaben richtig. Für „besser“ oder „schlechter“ wähle genau zwei Läufe aus."
+        old, new = runs
+        a, b = right[id(old)], right[id(new)]
+        gain, loss = len(b - a), len(a - b)
+        if gain == loss:
+            return f"➤ Kein Unterschied: Beide haben {len(a)} von {len(same)} gemeinsamen Aufgaben richtig." + (f" Es sind aber nicht dieselben, {gain + loss} fallen verschieden aus." if gain else " Es sind dieselben.")
+        how = tr("besser" if gain > loss else "schlechter")
+        said = f"➤ {name(new)} ist {how} als {name(old)}: {len(b)} statt {len(a)} von {len(same)} gemeinsamen Aufgaben richtig."
+        sure = br.chance(gain, loss) <= .05
+        return " ".join(tr(x) for x in (said, f"Verschieden ausgefallen sind {gain + loss}.", "Das ist kaum noch Zufall." if sure else "Das kann noch Zufall sein."))
 
     def paint(self):
         """Zwei Balken je Lauf: gefundene Fehler und Dauer."""

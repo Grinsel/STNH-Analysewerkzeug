@@ -332,21 +332,25 @@ class Window(tk.Toplevel):
         low.columnconfigure((0, 1), weight=1, uniform="x")
         self.var_info = tk.StringVar()
         ttk.Label(f, textvariable=self.var_info, style="Muted.TLabel").pack(side="bottom", anchor="w", pady=(6, 0))
-        self.note = app._textbox(f, height=3, mono=False)
-        self.note.master.pack(side="bottom", fill="x")
-        line = ttk.Frame(f)
-        line.pack(side="bottom", fill="x", pady=(8, 2))
+        pan = self.pan = ttk.PanedWindow(f, orient="vertical")
+        pan.pack(fill="both", expand=True)
+        upper, lower, below = ttk.Frame(pan), ttk.Frame(pan), ttk.Frame(pan)
+        line = ttk.Frame(below)
+        line.pack(fill="x", pady=(8, 2))
+        self.note = app._textbox(below, height=3, mono=False)
+        self.note.master.pack(fill="both", expand=True)
         ttk.Label(line, text="Notiz", style="Head.TLabel").pack(side="left")
         self.lbl_saved = ttk.Label(line, style="Muted.TLabel")
         self.lbl_saved.pack(side="right")
         self.note.bind("<<Modified>>", self._typed)
 
-        pan = ttk.PanedWindow(f, orient="vertical")
-        pan.pack(fill="both", expand=True)
-        upper, lower = ttk.Frame(pan), ttk.Frame(pan)
         pan.add(upper, weight=1)
         pan.add(lower, weight=1)
-        self.tree = app._tree(upper, (("title", "Punkt", 430, True), ("state", "Stand", 150, False)), sort=False, wide=False)      # schmal am Bildschirmrand soll „Stand“ zu sehen bleiben
+        pan.add(below, weight=0)                             # die Notiz behält ihre Höhe, wenn das Fenster größer wird
+        pan.bind("<ButtonRelease-1>", lambda e: self._note_moved())
+        pan.bind("<Map>", lambda e: self.after_idle(self._note_height), add="+")
+        self.below = below
+        self.tree = app._tree(upper, (("title", "Punkt", 340, True), ("case", "Fall", 150, True), ("state", "Stand", 130, False)), sort=False, wide=False)      # schmal am Bildschirmrand soll „Stand“ zu sehen bleiben
         self.tree.configure(selectmode="browse", style="Touch.Treeview")
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._chosen())
         head = ttk.Frame(lower)
@@ -413,7 +417,25 @@ class Window(tk.Toplevel):
         self.app.save_cfg()
         self.destroy()
 
+    def _note_height(self):
+        """Gemerkte Höhe der Notiz wiederherstellen, höchstens die Hälfte: Liste und Schritte bleiben zu sehen."""
+        want, all_ = self.app.cfg.get("testplan_note"), self.pan.winfo_height() if self.winfo_exists() else 0
+        if isinstance(want, (int, float)) and all_ > 1:
+            self.pan.sashpos(1, all_ - min(max(int(want * self.app.scale), self.below.winfo_reqheight() // 2), all_ // 2))
+
+    def _note_moved(self):
+        if (now := round(self.below.winfo_height() / self.app.scale)) != self.app.cfg.get("testplan_note"):
+            self._option("testplan_note", now)
+
     # ---------- Liste ----------
+    def case_name(self, p: dict) -> str:
+        """Fall, den der Punkt nachprüft, sonst der Entwurf, der aus ihm entstanden ist."""
+        if p["linked"]:
+            c = next((c for c in self.app.known_cases if c.id == p["linked"]), None)
+            return "🔗 " + (c.title if c else tr("gelöscht"))
+        c = self.app.known.read(f) if (f := self.case_file(p)) else None
+        return "✎ " + c.title if c else ""
+
     def fill(self, choose: str = ""):
         self._filling = True
         shut = {self.tree.item(i, "text") for i in self.tree.get_children() if not self.tree.item(i, "open")}
@@ -425,10 +447,10 @@ class Window(tk.Toplevel):
                 continue
             left = sum(p["state"] in TODO for p in points)
             row = self.tree.insert("", "end", iid=f"g{n}", text=name, open=name not in shut, tags=("head",),
-                                   values=(tr(name) if name == NO_EMPIRE else name, (tr(f"{left} offen") if left else tr("fertig")) if points else ""))
+                                   values=(tr(name) if name == NO_EMPIRE else name, "", (tr(f"{left} offen") if left else tr("fertig")) if points else ""))
             for p in shown:
                 ids.append(p["id"])
-                self.tree.insert(row, "end", iid=p["id"], tags=(p["state"],), values=("      " + self.name(p), tr(STATES[p["state"]])))
+                self.tree.insert(row, "end", iid=p["id"], tags=(p["state"],), values=("      " + self.name(p), self.case_name(p), tr(STATES[p["state"]])))
         self._filling = False
         want = choose or self.now
         want = want if want in ids else self.plan.next_after("") if self.plan.next_after("") in ids else ids[0] if ids else ""

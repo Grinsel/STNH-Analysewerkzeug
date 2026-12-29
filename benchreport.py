@@ -236,6 +236,12 @@ def seconds(run: bench.Run, only: set[str]) -> float:
     return total / max(1, len({n for _, n, _, _, _ in run.verdicts()}))
 
 
+def chance(gain: int, loss: int) -> float:
+    """Wie oft käme ein so ungleiches Ergebnis zustande, wenn jede verschieden ausgefallene Aufgabe nur ein Münzwurf wäre? (Vorzeichentest)"""
+    n = gain + loss
+    return min(1.0, 2 * sum(math.comb(n, k) for k in range(max(gain, loss), n + 1)) / 2 ** n) if n else 1.0
+
+
 def solved(run: bench.Run, case: str) -> tuple[int, int]:
     got = [bench.verdict(g) in bc.GOOD for _, _, c, g, _ in run.verdicts() if c == case]
     return sum(got), len(got)

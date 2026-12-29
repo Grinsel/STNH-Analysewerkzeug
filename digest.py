@@ -385,6 +385,7 @@ def to_report(app) -> ToReport | None:
 
 class ToSuggestion(Preview):
     TITLE = "Vorschlag aus diesem Fall"
+    close = False                                           # der Fall gilt danach als „so gewollt“, siehe as_kind
     HINT = ("Kein Fehler, sondern eine Idee? Beschreibung, Analyse und Rückfragen werden auf die drei Felder des Vorschlags verteilt, mit KI auf Englisch. "
             "Der Fall bleibt erhalten und verweist danach auf den Vorschlag.")
     PLAIN = "Kein Fehler, sondern eine Idee? Beschreibung und Bericht kommen in die drei Felder des Vorschlags. Bitte auf Englisch schreiben, der Kanal ist englisch. Der Fall bleibt erhalten und verweist danach auf den Vorschlag."
@@ -443,16 +444,44 @@ Seine Gründe. Nennt er keine, bleibt der Abschnitt leer.
         suggest.write(f, s)
         app._to_suggestion = f.stem
         app.jlog("Vorschlag aus dem Fall gemacht", meta={"Datei": f.name})
-        app.after_idle(lambda: made(app, self.case, f))
+        app.after_idle(lambda: made(app, self.case, f, self.close))
 
 
-def made(app, case: str, f: Path):
+def made(app, case: str, f: Path, close: bool = False):
     """Der Vorschlag ist angelegt, der Fall gespeichert. Ein Entwurf bliebe sonst doppelt offen: einmal fragen, dann den Vorschlag zeigen."""
     c = app.known.read(app.CASES / f"{case}.json")
     if c and c.status in cs.UNSENT and messagebox.askyesno("Vorschlag angelegt", "Soll der Fall jetzt ins Archiv? Er bleibt dort mit allem Inhalt erhalten und verweist auf den Vorschlag.\n\n"
                                                            "Bei „Nein“ bleibt er als Entwurf in der Liste."):
         app.to_archive([c.file])
     app.open_suggestion(f)
+    if close:
+        settled(app, case)
+
+
+def as_kind(app) -> ToSuggestion | None:
+    """„Kein Fehler, ein Vorschlag“ aus der Auswahl des Status: Vorschlag anlegen, den Fall schließen und im Berichte-Repo Bescheid geben. Wer das Fenster schließt, ändert nichts."""
+    case = app.case_id(create=False)
+    got = to_suggestion(app)
+    if got:
+        got.close = True
+    elif suggest.find(app.SUGGESTIONS, app._to_suggestion):
+        settled(app, case)
+    return got
+
+
+def settled(app, case: str):
+    """Ein gemeldeter Fall gilt als „so gewollt“. Steht er im Berichte-Repo, öffnet sich dort die Vorschau, abgeschickt wird erst mit dem Knopf darin."""
+    import followup
+    import statuspush
+    if app.case_id(create=False) != case or (r := app.report_page).status in cs.UNSENT:
+        return
+    if r.status != "so gewollt":
+        r.set_status("so gewollt")
+        app.refresh_cases()
+        app.cases_page.fill()
+    item = statuspush.idea(app, case, app._case_title(), followup.issue(app, r.link, app._report))
+    if item:
+        statuspush.Window(app, app, [item])
 
 
 def to_suggestion(app) -> ToSuggestion | None:

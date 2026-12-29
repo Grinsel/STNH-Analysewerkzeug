@@ -111,6 +111,18 @@ def answers(rows: list[dict], known: list[cs.Case], done, me: str = "") -> list[
     return sorted(out.values(), key=lambda a: (a.day[6:], a.day[3:5], a.day[:2], a.row["number"]), reverse=True)
 
 
+def why_none(rows: list[dict], known: list[cs.Case], done, me: str = "") -> str:
+    """Warum „Antworten“ leer ist, mit Zahlen: So ist zu sehen, dass nichts übersehen wurde."""
+    team = [(r, n) for r in rows if isinstance(r.get("notes"), list) for n in r["notes"] if isinstance(n, dict) and n.get("team") is True]
+    if not team:
+        return "Im Berichte-Repo hat noch niemand aus dem Team etwas geschrieben."
+    mine = [(r, n) for r, n in team if me and " ".join(online.text(n.get("by"), 40).split()).lower() == me.lower()]
+    rest = [(r, n) for r, n in team if (r, n) not in mine]
+    strange = sum(r.get("kind") != "bug" or pullcase.same(r, known) is None for r, n in rest)
+    return " ".join(tr(x) for x in (f"Keine neue Antwort. Nachgesehen: {len(team)} Kommentare aus dem Team.", f"Von dir selbst: {len(mine)}." if mine else "",
+                                    f"Zu Berichten ohne eigenen Fall hier: {strange}." if strange else "", f"Schon im Verlauf, abgelehnt oder nur ein Befehl: {len(rest) - strange}." if len(rest) > strange else "") if x)
+
+
 def _talked(c: cs.Case) -> set[str]:
     try:
         return {" ".join(x["q"].split()) for x in devtalk.clean(json.loads(c.file.read_text(encoding="utf-8")).get("dialog"))}
@@ -444,6 +456,8 @@ class Window(tk.Toplevel):
         for a in self.told_me:
             self.talk.insert("", "end", iid=a.id, values=(f"#{a.row['number']}", a.case.title, a.who, a.day, tr(devtalk.ARTS[a.art][0]), " ".join(a.text.split())[:160]))
         self.lbl_me.configure(text=" ".join(tr(x) for x in ("Kommentare von Leuten mit Rechten im Berichte-Repo, zu deinen Fällen.", "" if app.repo.me else "Du warst noch nie bei GitHub angemeldet, darum können auch eigene dabei sein.") if x))
+        if not self.told_me:
+            self.lbl_me.configure(text=why_none(self.rows, app.known_cases, app.repo.heard, app.repo.me))
         for r, like in d.new:
             self.new.insert("", "end", iid=str(r["number"]), values=(f"#{r['number']}", online.title(r), tr(EDITIONS.get(r.get("edition"), "")), online.text(r.get("mod_version"), 30), " ".join(online.text(r.get("reporter"), 40).split()), day(r.get("created")), tr(status(r)), like))
         for x in self.shown():

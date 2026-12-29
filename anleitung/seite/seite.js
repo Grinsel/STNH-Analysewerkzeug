@@ -85,6 +85,12 @@ addEventListener("DOMContentLoaded", () => {
   choose(location.hash);
   mark();
 
+  // Nach oben: erst, wenn man weit unten ist
+  const up = document.querySelector(".up"), far = () => { up.hidden = scrollY < innerHeight * 1.5; };
+  up.addEventListener("click", e => { e.preventDefault(); moved = true; chosen = 0; history.replaceState(null, "", location.pathname + location.search); handled = ""; scrollTo({top: 0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); document.querySelector(".top .home").focus({preventScroll: true}); });
+  addEventListener("scroll", far, {passive: true});
+  far();
+
   // Suche in allen drei Stufen dieser Sprache
   addEventListener("load", () => {
     if (!window.GUIDE) return;
