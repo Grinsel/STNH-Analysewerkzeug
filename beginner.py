@@ -18,6 +18,7 @@ import devtalk
 import followup
 import locate
 import nature
+import newversion
 import report as rp
 import settings
 import tellrepo
@@ -42,6 +43,7 @@ class BeginnerPage(ttk.Frame):
         ttk.Button(head, text="Mehr Funktionen …", command=lambda: app.set_mode("fortgeschritten")).pack(side="right")
         app.gear(head).pack(side="right", padx=(0, 6))
         app.help_button(head).pack(side="right", padx=(0, 6))
+        self.btn_newer = ttk.Button(head, style="SmallNew.TButton", command=lambda: newversion.show(app))      # nur mit einer neuen Version
         self.var_steps = tk.StringVar()
         ttk.Label(self, textvariable=self.var_steps, style="Head.TLabel").pack(anchor="w", pady=(8, 10))
 
@@ -325,6 +327,10 @@ class BeginnerPage(ttk.Frame):
             self.lbl_link.configure(text="")
             self._show_where()
         self._label()
+
+    def show_newer(self, version: str):
+        self.btn_newer.configure(text=f"⬆ Neue Version {version}")
+        self.btn_newer.pack(side="right", padx=(0, 6)) if version else self.btn_newer.pack_forget()
 
     def _show_where(self):
         """Schritte für Discord mit dem richtigen Forum."""

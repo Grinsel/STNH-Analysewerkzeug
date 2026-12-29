@@ -3,7 +3,9 @@ Baut das Paket für PCs ohne Python: ein Ordner ARGUS mit dem Werkzeug, einem ei
 Ganz oben unter den Dateien stehen _ARGUS_START.bat und eine kurze Lies-mich-Datei (FIRST), denn daneben liegen über hundert andere. Der Code bleibt trotzdem in diesem Ordner:
 Er legt Fälle und Einstellungen neben sich ab, und ältere Pakete nehmen nur eine neue Version an, in der gui.py und ARGUS.bat dort liegen.
 
-  python package.py <Zielordner> [vorhandenes Zip von python.org]
+  python package.py <Zielordner> [--since <Version>] [vorhandenes Zip von python.org]
+
+  --since: letzte veröffentlichte Version. Daneben entsteht text.md für die Seite „Releases“, mit den Änderungen seitdem aus versionen.json, auf Englisch.
 
   Python kommt von python.org, feste Adresse und feste Prüfsumme (PYTHON). Passt sie nicht, entsteht kein Paket.
   Das Werkzeug kommt aus dem Verlauf von Git: nur Dateien, die dort stehen, nie eigene Fälle oder Einstellungen dieses PCs.
@@ -106,6 +108,24 @@ def version(files: dict[str, bytes]) -> str:
     return re.search(r'^VERSION = "([\d.]+)"', files["gui.py"].decode("utf-8"), re.M)[1]
 
 
+MOST = 40                                        # so viele Zeilen nennt der Text zur Veröffentlichung höchstens
+
+
+def order(v: str) -> tuple:
+    return tuple(int(x) for x in re.findall(r"\d+", v)[:4])
+
+
+def news(files: dict[str, bytes], since: str) -> str:
+    """Text für „Releases“. Ohne eine frühere Veröffentlichung nur, was in dieser Version neu ist."""
+    now = version(files)
+    rows = [r for r in json.loads(files["versionen.json"]) if (order(since) < order(r["version"]) if since else r["version"] == now) and order(r["version"]) <= order(now)]
+    lines = [" ".join(x.split()) for r in rows for x in r.get("en") or []]
+    out = [f"**Download:** `ARGUS_{now}.zip`, unpack all of it, double-click `_ARGUS_START.bat`. No Python needed.", "", f"## What is new since {since}" if since else "## What is new in this version", "", *(f"- {x}" for x in lines[:MOST])]
+    if len(lines) > MOST:
+        out.append(f"- … and {len(lines) - MOST} more, see “What is new?” in the tool.")
+    return "\n".join(out) + "\n"
+
+
 def pack(files: dict[str, bytes], target: Path) -> Path:
     """Zip mit paket.json, daneben die Prüfsumme."""
     v = version(files)
@@ -121,7 +141,15 @@ def pack(files: dict[str, bytes], target: Path) -> Path:
 
 
 def main(args: list[str]) -> None:
-    out = pack(tool() | python(Path(args[1]) if len(args) > 1 else None) | FIRST, Path(args[0]))
+    since = ""
+    if "--since" in args:
+        i = args.index("--since")
+        since, args = args[i + 1].removeprefix("v"), args[:i] + args[i + 2:]
+        if since and not re.fullmatch(r"\d+\.\d+\.\d+", since):
+            raise SystemExit(f"Keine Version: {since}")
+    files = tool()
+    out = pack(files | python(Path(args[1]) if len(args) > 1 else None) | FIRST, Path(args[0]))
+    (out.parent / "text.md").write_text(news(files, since) + f"\nSHA-256: `{hashlib.sha256(out.read_bytes()).hexdigest()}`\n", encoding="utf-8")
     print(out, f"{out.stat().st_size / 1_048_576:.1f} MB")
 
 

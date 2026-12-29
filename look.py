@@ -292,6 +292,7 @@ class Look:
               foreground=[("disabled", p["muted"])])
         s.configure("Small.TButton", font=("Segoe UI", 8), padding=(int(8 * app.scale), int(1 * app.scale)))
         s.configure("SmallBad.TButton", font=("Segoe UI", 8, "bold"), padding=(int(8 * app.scale), int(1 * app.scale)), foreground=p["bad"])
+        s.configure("SmallNew.TButton", font=("Segoe UI", 8, "bold"), padding=(int(8 * app.scale), int(1 * app.scale)), foreground=p["accent"])
         s.configure("Accent.TButton", font=f_bold)
         s.configure("Touch.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * app.scale), int(16 * app.scale)))      # auch mit dem Finger zu treffen
         s.configure("TouchOn.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * app.scale), int(16 * app.scale)), background=p["sel"], foreground=p["selfg"])
@@ -359,6 +360,7 @@ class Look:
         s.configure("TButton", padding=px(8, 3), background=p["bg"])
         s.configure("Small.TButton", padding=px(7, 1))
         s.configure("SmallBad.TButton", padding=px(7, 1))
+        s.configure("SmallNew.TButton", padding=px(7, 1))
         s.configure("Accent.TButton", foreground=CALL_INK)
         s.map("Accent.TButton", foreground=[("disabled", p["muted"])])
         s.map("TouchOn.TButton", background=[])

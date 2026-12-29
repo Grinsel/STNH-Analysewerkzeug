@@ -10,6 +10,7 @@ import webbrowser
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
+import backups
 import brand
 import cloud
 import costs
@@ -444,6 +445,8 @@ class Settings(tk.Toplevel):
         app = self.app
         if newversion.packed():                              # wer es über Fork holt, bekommt neue Versionen dort
             ttk.Button(self.item(page, "Neue Version", "Sieht bei GitHub nach und spielt sie auf Wunsch ein. Vorher wird der alte Stand gesichert."), text="⬆ Nach neuer Version sehen …", command=lambda: newversion.show(app)).pack()
+            self.var_daily = self._switch(page, "Einmal am Tag nach neuer Version sehen", "Fragt nur die Seite dieses Werkzeugs bei GitHub. Gibt es eine, steht oben ein Hinweis. Eingespielt wird nur auf Klick.", "news_daily", default=False)
+            ttk.Button(self.item(page, "Alte Sicherungen", "Vor jeder neuen Version entsteht eine. Du wählst aus, was weg kann, die neueste bleibt."), text="🧹 Alte Sicherungen aufräumen", command=lambda: backups.Window(app)).pack()
         for title, note, text, command in (("Läuft alles?", "Ordner, Git, KI, Wörterbücher, Platz und Fälle. Liest nur und kostet nichts.", "🔎 Einrichtung prüfen", app.show_checkup),
                                            ("Problem mit A.R.G.U.S.?", "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.", "🛠 Problem melden …", app.show_trouble),
                                            ("Debug-Ordner", "Alte Protokolle löschen, nach einer Vorschau.", "🧹 Debug-Ordner aufräumen", lambda: debugclean.Window(app)),

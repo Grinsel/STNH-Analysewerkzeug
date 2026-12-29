@@ -72,6 +72,7 @@ import level
 import localtools
 import locate
 import modnews
+import newversion
 import savediff
 import loclang
 import logpage
@@ -133,6 +134,7 @@ DEFAULTS = {
     "ollama_keep_alive": "3m",   # so lange bleibt ein Modell nach Gebrauch im Grafikspeicher
     "log_dir": str(PARADOX / "logs"),
     "save_root": str(PARADOX / "save games"),
+    "news_daily": None,          # einmal am Tag nach einer neuen Version sehen, nur im Paket. None = noch nicht gefragt, siehe newversion.started
     "repo_too": True,            # nach Discord auch die Vorschau fürs Berichte-Repo öffnen (tellrepo.after_forum)
     "choose_level": False,       # allererster Start: erst die drei Karten (setupwin.Cards)
     "setup_seen": True,          # „Experte einrichten“ ging schon einmal auf. Wer „Experte“ schon benutzt, sieht es nicht von selbst
@@ -818,6 +820,13 @@ class App(tk.Tk):
             self._ver_win.destroy()
             self.show_versions()
 
+    def show_newer(self, version: str):
+        """Hinweis auf eine neue Version, in jeder Stufe oben. Leer = keiner."""
+        self.newer = version
+        self.btn_version.configure(text=f"⬆ {version}" if version else VERSION, style="SmallNew.TButton" if version else "Small.TButton")
+        self.btn_version._tip.text = "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst." if version else "Was ist neu?"
+        self.beginner.show_newer(version)
+
     def show_versions(self):
         """Fenster mit allen Versionen des Werkzeugs und ihren Änderungen (aus versionen.json)."""
         if getattr(self, "_ver_win", None) and self._ver_win.winfo_exists():
@@ -993,7 +1002,9 @@ class App(tk.Tk):
         self._flags = {code: lang.flag(self, code, int(14 * self.scale)) for code in lang.LANGS}   # Referenz halten
         self._settings = self._testplan = self._devtalk = None
         self.gears: list[ttk.Button] = []
-        tip(ttk.Button(top, text=VERSION, style="Small.TButton", command=self.show_versions), "Was ist neu?").pack(side="right", padx=(near, 0))
+        self.newer = ""                                      # neuere Version, von der das Paket weiß (newversion.tell)
+        self.btn_version = tip(ttk.Button(top, text=VERSION, style="Small.TButton", command=lambda: newversion.show(self) if self.newer else self.show_versions()), "Was ist neu?")
+        self.btn_version.pack(side="right", padx=(near, 0))
         self.gear(top).pack(side="right")
         ttk.Button(top, text="✅ Testplan", command=self.show_testplan).pack(side="right", padx=near)
         self.cmb_mode = ttk.Combobox(top, state="readonly", width=14, values=[tr(x) for x in MODES.values()])
@@ -5095,6 +5106,8 @@ def main():
             app.after(6000, lambda: app._busy or app.news_page.lbl_game.cget("text") and app.var_info.set(app.news_page.lbl_game.cget("text")))
         if app.cfg.get("repo_at_start") is True:
             app.after(4000, lambda: reposync.at_start(app))
+        if app.cfg.get("levels_told") and not ended_badly:    # nicht zwei Fragen beim selben Start
+            app.after(3000, lambda: newversion.started(app))
         app.mainloop()
         restart = app.restart
     except Exception as exc:  # noqa: BLE001 – ohne Konsole verschwände das Werkzeug sonst ohne ein Wort
