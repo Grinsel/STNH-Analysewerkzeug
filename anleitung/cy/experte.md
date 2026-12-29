@@ -25,7 +25,7 @@ Ar y lefel hon gelli ysgrifennu yn dy iaith di, a chyfieithir yr adroddiad ar y 
 
 ## 1. Gosod Arbenigwr
 
-Y tro cyntaf i ti newid i “Arbenigwr”, mae'r ffenestr “Gosod Arbenigwr” yn agor ohoni ei hun. Yn nes ymlaen cei hyd iddi o dan **⚙ Gosodiadau** → **AI** → **🧭 Gosod Arbenigwr …**. Mae clic ar y gwaelod ar **○ Ollama wedi'i ddiffodd** neu **○ Claude Code ar goll** yn agor y cam addas yn syth. Mae pum cam iddi: Ollama, model lleol, model delweddau, Claude Code a Gemini.
+Y tro cyntaf i ti newid i “Arbenigwr”, mae'r ffenestr “Gosod Arbenigwr” yn agor ohoni ei hun. Yn nes ymlaen cei hyd iddi o dan **⚙ Gosodiadau** → **AI** → **🧭 Gosod Arbenigwr …**. Ar waelod y brif ffenestr mae pob AI rwyt ti'n ei ddefnyddio, gyda'i gyflwr. Mae clic ar ei enw yn agor y cam addas yn syth. Mae chwe cham iddi: Ollama, model lleol, model delweddau, Claude Code, ChatGPT a Gemini.
 
 - Mae pob cam yn dangos “✓ yno eisoes”, “– ar goll” neu “hepgorwyd”. Mae **Hepgor** bob amser yn gweithio, ac mae **Gwirio eto** yn edrych beth sydd yno erbyn hyn. Mae “Arbenigwr” yn gweithio heb unrhyw AI hefyd.
 - Ti sy'n gosod y rhaglenni o'r dudalen swyddogol, ac mae'r botwm yn ei hagor. Nid yw'r offeryn yn gosod dim ac nid yw'n dy fewngofnodi yn unman. Dim ond ar glic mae'n llwytho modelau.

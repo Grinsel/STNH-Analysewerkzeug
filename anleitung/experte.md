@@ -25,7 +25,7 @@ In dieser Stufe kannst du auf Deutsch schreiben, der Bericht wird am Ende übers
 
 ## 1. Experte einrichten
 
-Beim ersten Wechsel auf „Experte“ geht das Fenster „Experte einrichten“ von selbst auf. Später findest du es unter **⚙ Einstellungen** → **KI** → **🧭 Experte einrichten …**. Ein Klick unten auf **○ Ollama aus** oder **○ Claude Code fehlt** öffnet gleich den passenden Schritt. Es hat fünf Schritte: Ollama, lokales Modell, Bildmodell, Claude Code und Gemini.
+Beim ersten Wechsel auf „Experte“ geht das Fenster „Experte einrichten“ von selbst auf. Später findest du es unter **⚙ Einstellungen** → **KI** → **🧭 Experte einrichten …**. Unten im Hauptfenster steht jede KI, die du benutzt, mit ihrem Zustand. Ein Klick auf ihren Namen öffnet gleich den passenden Schritt. Es hat sechs Schritte: Ollama, lokales Modell, Bildmodell, Claude Code, ChatGPT und Gemini.
 
 - Jeder Schritt zeigt „✓ schon da“, „– fehlt“ oder „übersprungen“. **Überspringen** geht immer, **Noch einmal prüfen** sieht nach, was inzwischen da ist. „Experte“ geht auch ganz ohne KI.
 - Programme installierst du selbst von der offiziellen Seite, der Knopf öffnet sie. Das Werkzeug installiert nichts und meldet dich nirgends an. Modelle lädt es nur auf Klick.

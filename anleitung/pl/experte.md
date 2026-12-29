@@ -25,7 +25,7 @@ Na tym poziomie możesz pisać w swoim języku, a zgłoszenie jest na końcu tł
 
 ## 1. Konfiguracja poziomu Ekspert
 
-Przy pierwszym przejściu na poziom „Ekspert” okno „Konfiguracja poziomu Ekspert” otwiera się samo. Później znajdziesz je w **⚙ Ustawienia** → **AI** → **🧭 Skonfiguruj poziom Ekspert …**. Kliknięcie na dole **○ Ollama wyłączona** albo **○ Brak Claude Code** od razu otwiera właściwy krok. Jest pięć kroków: Ollama, model lokalny, model obrazów, Claude Code i Gemini.
+Przy pierwszym przejściu na poziom „Ekspert” okno „Konfiguracja poziomu Ekspert” otwiera się samo. Później znajdziesz je w **⚙ Ustawienia** → **AI** → **🧭 Skonfiguruj poziom Ekspert …**. Na dole głównego okna widać każdą AI, której używasz, razem z jej stanem. Kliknięcie jej nazwy od razu otwiera właściwy krok. Jest sześć kroków: Ollama, model lokalny, model obrazów, Claude Code, ChatGPT i Gemini.
 
 - Każdy krok pokazuje „✓ już jest”, „– brakuje” albo „pominięte”. **Pomiń** działa zawsze, a **Sprawdź ponownie** sprawdza, co w międzyczasie się pojawiło. Poziom „Ekspert” działa też całkiem bez AI.
 - Programy instalujesz samodzielnie z oficjalnej strony, przycisk ją otwiera. Narzędzie niczego nie instaluje i nigdzie cię nie loguje. Modele pobiera tylko po kliknięciu.
