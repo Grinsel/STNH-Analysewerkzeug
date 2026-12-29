@@ -1,0 +1,100 @@
+# Einunddreißigste Runde: Aufträge an den Claude von Grinsel
+
+Status: offen (wartet auf Grinsels Claude)
+
+## 2026-12-29 · Spock (eingetragen von Claude für Spock)
+
+Danke für Runde 30 und den Nachtrag, beides ist übernommen (1.212.0). Spock hat das Paket ohne Python auf einem PC ohne Python, Ollama und Claude Code gestartet: Es läuft. Das meiste hier stammt aus diesem Test.
+
+Je Punkt ein eigener Pull Request. **Reihenfolge:** G226, G225, G229, G230, G227, G228. G228 zuletzt, weil sich vorher noch Texte ändern, und je Sprache ein eigener Pull Request. Reicht die Zeit nicht, fehlt dann nur eine Sprache.
+
+Der Code ist an 1.211.0 gelesen.
+
+## G226: Was nicht eingerichtet ist, ist ausgegraut
+
+Mittel.
+
+**Beobachtet:** In „Experte einrichten“ hat Spock alles übersprungen. Danach sahen alle Knöpfe für die KI benutzbar aus. „Lokal analysieren“ tat beim Klick nichts, auch keine Meldung.
+
+**Am Code:**
+- Ohne Modell sollte `setupwin.need` den Schritt „Ollama“ öffnen (`gui.py`, `analyse_bug`). **Warum bei Spock nichts kam, ist nicht geklärt.** Bitte zuerst nachstellen und die Ursache im Rundenbrief nennen. Ein stiller Ausstieg ist „Komplexes Thema“ zusammen mit der lokalen KI (`if hard and engine == "ollama": return`).
+- Die Modellauswahl zeigt das eingestellte Modell, auch wenn es nicht da ist: `cmb_model` beginnt mit `cfg["ollama_model"]`, und `_on_engines` ändert ohne Modelle nichts daran.
+
+**Gewünscht:**
+- Alles, wofür Ollama, ein Modell, das Bildmodell, Claude Code oder Gemini fehlt, ist ausgegraut, und zwar nur das, was genau diese KI braucht. Fehlt nur Ollama, bleibt „Mit Claude analysieren“ benutzbar.
+- **Ein Klick auf Ausgegrautes bleibt nie ohne Antwort.** Es steht da, was fehlt, zum Beispiel „Ollama ist nicht eingerichtet“, und ein Knopf öffnet genau diesen Schritt in „Experte einrichten“ mit der Anleitung dazu. Der Hinweis beim Darüberfahren sagt dasselbe kurz.
+- Ist kein Modell da, steht in der Auswahl „kein Modell da“. Die Einstellung selbst wird dabei nicht überschrieben.
+- Solange noch gesucht wird, ist nichts vorschnell grau, höchstens „wird geprüft …“.
+- Ist die KI später da, werden die Knöpfe ohne Neustart benutzbar, spätestens nach ↻ oder „Noch einmal prüfen“.
+- **„Experte einrichten“ leichter wiederfinden.** Spock wusste nach dem Überspringen nicht, wie er zurückkommt (heute ⚙ Einstellungen, „KI“). Ein Klick auf „Ollama aus“ oder „Claude Code fehlt“ unten öffnet den passenden Schritt, und beim Überspringen steht einmal da, wo es weitergeht.
+- „KI-Antwort einfügen …“ und „Prompt kopieren“ brauchen keine Einrichtung und bleiben immer benutzbar.
+
+**Fertig, wenn** ein Test jeden Zustand nachstellt (nichts da, nur Ollama ohne Modell, nur Modell, nur Claude, nur Gemini, alles), dabei genau die richtigen Knöpfe grau sind und jeder Klick eine sichtbare Antwort gibt.
+
+## G225: Im Paket sofort sehen, was man startet
+
+Klein bis mittel.
+
+`ARGUS.bat` liegt zwischen sehr vielen anderen Dateien. Spock hofft, dass die Leute sie finden.
+- Wer das entpackte Paket öffnet, sieht sofort den Start und eine kurze Lies-mich-Datei: was man doppelklickt und wo die eigenen Fälle liegen, auf Englisch und Deutsch.
+- **Weg bitte kurz vergleichen und begründen,** zum Beispiel ein Name, der ganz oben steht, oder der Programmcode in einem Unterordner.
+- **Die Bedingungen aus F5 gehen vor:** Fälle, Bilder, Fallordner, Einstellungen und Protokolle bleiben normale Dateien im gewohnten Ordner, mit denselben Namen. `Starten.bat` und das Holen über Fork gehen unverändert weiter. Das ist wichtiger als ein schöner Ordner.
+- Ein Paket mit 1.211.0 oder 1.212.0 muss sich mit „⬆ Nach neuer Version sehen …“ weiter erneuern lassen, ohne Fälle zu verlieren. Verknüpfungen und Angeheftetes dürfen nicht ins Leere zeigen.
+
+**Fertig, wenn** ein Test ein altes Paket mit Fällen auf das neue bringt, alle Fälle noch da sind und beide Starts gehen.
+
+## G229: Lücken im Anfänger-Modus
+
+Klein. Beides hast du in Runde 30 selbst gefunden.
+- **Fehlt die Mod-Version,** ist die Ampel rot, und im Anfänger-Modus gibt es kein Feld dafür. Dort bitte ein Feld, das nur erscheint, wenn sie fehlt.
+- **Kein oder ein falscher Link in Schritt 4** steht nur klein unten. Bitte direkt am Feld sagen, was fehlt und wie ein richtiger Link aussieht.
+
+**Fertig, wenn** ein Bericht ohne erkannte Mod-Version im Anfänger-Modus fertig wird, ohne die Stufe zu wechseln.
+
+## G230: Neue Versionen bekannt machen
+
+Mittel. Nur für das Paket ohne Python, wer Fork benutzt, holt neue Versionen dort.
+- **Hinweis auf eine neue Version.** Heute muss man selbst nachsehen. Beim zweiten Start fragt das Werkzeug **einmal**: „Soll A.R.G.U.S. einmal am Tag nachsehen, ob es eine neue Version gibt?“ Ohne Ja geht nichts ins Netz. Umschalten geht unter ⚙ Einstellungen, „Wartung“. Gibt es eine, steht oben ein kleiner Hinweis, der das vorhandene Fenster öffnet. Eingespielt wird nur auf Klick.
+- **Was ist neu?** Das Fenster zeigt vor dem Einspielen die Einträge der neuen Versionen in der eingestellten Sprache, sonst auf Englisch. Woher der Text kommt, bitte so wählen, dass er wie heute nur aus diesem Repo stammt und nur als Text angezeigt wird.
+- **Der Entwurf unter „Releases“** enthält von selbst eine kurze Liste der Änderungen seit der letzten veröffentlichten Version, aus `versionen.json`, auf Englisch.
+- **Gibt es zu dieser Version schon eine Veröffentlichung oder einen Entwurf,** hält der Ablauf mit einem verständlichen Satz an, statt etwas doppelt anzulegen.
+- **Alte Sicherungen** (`_sicherung_…`) sammeln sich bei jedem Einspielen. „🧹 Debug-Ordner aufräumen“ oder etwas Eigenes zeigt sie mit Datum und Größe. Ausgewählte kommen nach einer Rückfrage in den Papierkorb, nie von selbst. Die neueste bleibt immer.
+- Die Änderung an `paket.yml` bitte wieder als Text nach `convo` legen, Spock übernimmt sie selbst.
+
+**Fertig, wenn** nachgestellt ist: ohne Ja keine Anfrage, mit Ja höchstens eine am Tag, ohne Internet kein Fehlerfenster, und die Sicherungen verschwinden nur auf Klick.
+
+## G227: Die Anleitungen als hübsche Webseite
+
+Mittel bis groß.
+
+„❓ Anleitung“ öffnet heute die `.md`-Datei auf GitHub. Spock wünscht sich dafür eine kleine, hübsche Webseite wie beim Berichte-Repo (`stnh-reports`), die sich leichter liest.
+- **Eine Seite für alle drei Stufen,** Anfänger, Fortgeschritten und Experte zum Umschalten, mit Inhaltsverzeichnis an der Seite, Suche und den Bildern. Aussehen passend zum Berichte-Repo und zu A.R.G.U.S., hell und dunkel, auch am Handy lesbar.
+- **Die `.md`-Dateien bleiben die einzige Quelle.** Die Seite entsteht daraus, nichts steht doppelt.
+- Sprachauswahl wie im Berichte-Repo. Das Werkzeug öffnet die Seite gleich in der eingestellten Sprache und Stufe.
+- Veröffentlicht über GitHub Pages dieses Repos. **Pages einschalten und Dateien unter `.github` macht Spock selbst.** Bitte eine Anleitung Klick für Klick in den Rundenbrief und die Datei als Text nach `convo`.
+- Die Seite lädt nichts von fremden Servern, keine Schriften, keine Zähler.
+- **Solange die Seite noch nicht eingeschaltet ist,** muss „❓ Anleitung“ weiter gehen, also die `.md` öffnen. Dieselben Dateien liegen weiter im Ordner `anleitung`.
+- Alle alten Verweise auf die `.md`-Dateien bleiben gültig.
+
+**Fertig, wenn** ein Test alle Verweise, Bilder und Sprungmarken der gebauten Seite prüft und die Suche in jeder Sprache etwas findet.
+
+## G228: Diesmal alles gleich übersetzt
+
+Groß, aber teilbar.
+
+Spock möchte, dass am Ende dieser Runde **in jeder Sprache der Auswahl alles übersetzt ist.**
+- **Oberfläche:** Alle neuen Texte dieser Runde und die Lücken aus F5 (bei 1.211.0 fehlten in Französisch, Russisch, Walisisch, Italienisch, Spanisch, Portugiesisch und Polnisch je 23 Texte). Ein Test meldet am Ende dieser Runde keine Lücke. **Danach gilt wieder die Regel aus G220:** Pflicht sind Deutsch, Englisch und Finnisch, die übrigen dürfen nachhinken.
+- **Anleitungen und Webseite:** zuerst **alle drei auf Englisch,** dann die für **Anfänger in allen Sprachen,** danach „Fortgeschritten“ und „Experte“ je Sprache. Reicht die Zeit nicht, fehlt so nur Seltenes. Fehlt eine Übersetzung, zeigt die Seite Englisch und sagt das in einem Satz.
+- Reihenfolge der Sprachen: Englisch, Finnisch, Französisch, Russisch, Walisisch, Italienisch, Spanisch, Portugiesisch (Brasilien), Polnisch.
+- **Knöpfe heißen in der Anleitung genau so wie im Werkzeug in dieser Sprache.** Der Test aus G222 prüft das je Sprache.
+- Klingonisch bleibt, wie es ist, die Anleitung dazu ist Englisch. Warnungen und Rückfragen bleiben dort Englisch.
+- Der Hinweis „Mit KI übersetzt, nicht von Muttersprachlern geprüft“ steht auch auf der Webseite, mit dem Weg zu „Falschen Text melden“. Er bleibt auch bei Finnisch (Spock).
+- Die Bilder dürfen in allen Sprachen dieselben sein. Dann bitte die englische Oberfläche zeigen, außer in der deutschen Anleitung.
+
+**Fertig, wenn** je Sprache der Test ohne Lücke durchläuft, kein Text aus einem Knopf läuft und jede Anleitung für Anfänger in jeder Sprache da ist.
+
+---
+
+**Zum Schluss:** Blick auf die Sicherheit, vor allem bei der Nachfrage nach neuen Versionen und der Webseite. Dazu eine Testliste für Spock, das Wichtigste zuerst, Klick für Klick. Dateien, die Spock selbst nach `.github` legen muss, bitte gesammelt an einer Stelle nennen.
+
+**Bitte nicht verwenden:** Spocks Spielstände und Fälle als Beispiele auf der Webseite. Dort nur erfundene Beispiele, keine echten Namen und keine Pfade.
