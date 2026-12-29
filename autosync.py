@@ -54,7 +54,7 @@ class Clock:
         """False: Gerade läuft etwas, beim nächsten Blick auf die Uhr noch einmal."""
         app = self.app
         if app._busy or app.batch or app._beside or app.cfg.get("choose_level"):
-            self.last = 0 if every(app.cfg) else self.last
+            self.last = float("-inf") if every(app.cfg) else self.last      # nicht 0: Die Uhr zählt ab dem Hochfahren des PCs
             return False
         self.last = time.monotonic()
         if not app.cfg.get("repo_told"):                     # einmal sagen, was da von selbst geschieht
