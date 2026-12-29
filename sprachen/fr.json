@@ -3413,5 +3413,7 @@
  "Deine heutigen Fälle und Einstellungen bleiben.": "Tes cas et réglages actuels restent.",
  "{} Sicherungen in den Papierkorb gelegt.{}": "{} copies de secours mises à la corbeille.{}",
  "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst.": "Une nouvelle version est disponible. Un clic montre les nouveautés. Elle n’est installée qu’ensuite, si tu le souhaites.",
- "⬆ Neue Version {}": "⬆ Nouvelle version {}"
+ "⬆ Neue Version {}": "⬆ Nouvelle version {}",
+ "Mehr für die KI nachschlagen und nachprüfen": "Chercher et vérifier plus pour l’IA",
+ "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Empire tiré de la sauvegarde, tableaux comptés, comparaison avec le jeu de base, longs fichiers. Sans demander à une IA."
 }

@@ -6,7 +6,7 @@ A.R.G.U.S. (Automated Report Generator & Unified Scanner) pomaga ci zgłaszać b
 
 Najprościej jest z gotową paczką, nie musisz wtedy niczego instalować:
 
-1. Otwórz [stronę z gotowymi paczkami](https://github.com/Spock55000/STNH-Analysewerkzeug/releases/latest) i pobierz `ARGUS_….zip`.
+1. Otwórz [stronę z gotowymi paczkami](https://github.com/Spock55000/STNH-ARGUS/releases/latest) i pobierz `ARGUS_….zip`.
 2. Kliknij plik prawym przyciskiem i wybierz „Wyodrębnij wszystkie …”. Wskaż folder w swoich Dokumentach, a nie „Program Files”: tam narzędzie nie może niczego zapisywać.
 3. W folderze ARGUS kliknij dwukrotnie `_ARGUS_START.bat`, pierwszy plik pod folderami. Jeśli Windows pyta, czy uruchomić plik, to dlatego, że nie jest podpisany.
 
@@ -14,7 +14,7 @@ Nowe wersje pobierzesz później w **⚙ Ustawienia**, w części „Konserwacja
 
 Jeśli nie ma tam jeszcze paczki albo chcesz użyć własnego Pythona:
 
-1. Otwórz [stronę narzędzia](https://github.com/Spock55000/STNH-Analysewerkzeug), kliknij „Code”, a potem „Download ZIP”.
+1. Otwórz [stronę narzędzia](https://github.com/Spock55000/STNH-ARGUS), kliknij „Code”, a potem „Download ZIP”.
 2. Kliknij plik prawym przyciskiem i wybierz „Wyodrębnij wszystkie …”. Wskaż folder, w którym możesz zapisywać, na przykład w swoich Dokumentach.
 3. W nowym folderze kliknij dwukrotnie `Starten.bat`.
 4. Jeśli brakuje darmowego programu Python, okno to powie i po naciśnięciu klawisza otworzy właściwą stronę. Zainstaluj Python 3.12 lub nowszy. Jeśli instalator pyta o „Add python.exe to PATH”, zaznacz to pole. Potem jeszcze raz kliknij dwukrotnie `Starten.bat`.

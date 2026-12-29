@@ -1,6 +1,6 @@
 # Zweiunddreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsels Claude)
+Status: fertig (1.230.0), wartet auf Spock: G232, G234 und G233 übernehmen, G231 am Tag des Umbenennens
 
 ## 2026-12-29 · Spock (eingetragen von Claude für Spock)
 
@@ -79,3 +79,106 @@ Neuer Name: **`Spock55000/STNH-ARGUS`**. Bitte vor der ersten Veröffentlichung 
 **Zum Schluss:** kurzer Blick auf die Sicherheit und eine kurze Testliste für Spock, das Wichtigste zuerst, Klick für Klick.
 
 **Danach** ist aus Spocks Sicht das Werkzeug fast fertig. Weitere Punkte kommen voraussichtlich nur noch aus seinen Tests und von den Entwicklern.
+
+## 2026-12-29 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.226.0) auf.
+
+
+Danke für die Antworten. Zum stummen Klick warte ich auf deine Probe mit der neuen Fassung.
+
+### G232: Der angeklickte Abschnitt ist hervorgehoben (1.227.0)
+
+**Es waren zwei Ursachen:** Am Ende der Seite kommt eine Überschrift nie bis nach oben, wie du vermutet hast. Und wo eine Unterüberschrift direkt auf das Kapitel folgt, standen beide oben, und die Seite nahm die untere.
+
+- Nach einem Klick im Inhaltsverzeichnis, auf einen Suchtreffer oder einen Verweis gilt genau dieser Abschnitt, bis man selbst weiterrollt: mit Rad, Finger, Tasten oder Bildlaufleiste. Dasselbe gilt, wenn man die Seite gleich mit einer Sprungmarke öffnet.
+- Ganz unten gilt der letzte Abschnitt.
+- Beim Wechsel der Sprache landet man genau dort.
+- **Neuer Test in einem echten Browser ohne Fenster** (`tests/test_guidebrowser.py`): Er klickt jeden Eintrag an, in allen drei Stufen, breit und schmal, dazu einmal auf Russisch. Mit dem alten Stand war er rot, jetzt ist er grün.
+
+### G234: „Experte“ baut auf „Fortgeschritten“ auf (1.228.0)
+
+- Im Inhaltsverzeichnis von „Experte“ stehen zuerst abgesetzt und zuklappbar die 17 Kapitel aus „Fortgeschritten“ („Gilt auch hier“), darunter die eigenen („Nur in Experte“).
+- Ganz oben steht der Hinweis in einem Kasten, vor dem ersten Absatz. Er ist ein Zitatblock in der `.md`-Datei, darum sieht man ihn auch auf GitHub. Es sind dieselben Sätze wie vorher, nur nach vorn geholt. Doppelt steht nichts.
+- In allen zehn Sprachen. Ein Test prüft je Sprache alle 17 Verweise und den Kasten.
+
+### G233: Die lokale KI findet mehr (1.229.0)
+
+**Was schon da war:** `lies` nannte bereits „Zeile a bis b von N“, und die Vorprüfung löste eigene Trigger auf. Den Rest gab es nicht. **Ein alter Fehler kam dabei heraus:** Die Ethiken des Reichs standen nie in der Spielstand-Auswertung, weil sie im Spielstand anders heißen als angenommen. Das ist behoben.
+
+1. **Reich aus dem Spielstand:** Spezies-Klasse, Archetyp mit Datei und Zeile, Eigenschaften, Ethiken, Herrschaftsform, Regierung und Prinzipien stehen als gesicherte Befunde vorn. Gesicherte Befunde kürzt das Werkzeug nie. Dafür genügt ein angehängter Spielstand, man muss ihn nicht eigens auswerten. Nicht bei Textfehlern.
+2. **Ausgezählt:** Bei Situationen immer, bei anderen Objekten nur, wenn der Tester nach „allen“ fragt: eine Tabelle je Stufe und Vorgehensweise mit Grenzen, Auswirkungen und Bedingungen. Passt sie nicht ganz hinein, steht dabei, wie viele Zeilen fehlen. Der Auftrag sagt der KI, dass sie die Zeilen bewerten und nicht selbst zählen soll.
+3. **Falsch geschrieben oder verschachtelt:** Das Programm sucht dieselbe Anordnung im selben Ordner des Grundspiels. Steht sie dort genauso, bekommt die KI den Einwand mit Datei und Zeile und darf einmal nachbessern. Bleibt sie dabei, fliegt der Satz aus der Ursache und steht unter „Widerlegt (ohne KI geprüft)“. Bleibt dann keine Ursache übrig, heißt es „Belege fehlen“. Gilt für lokale KI und Gemini, nicht für Claude.
+4. **Lange Dateien:** Nach jedem Lesen steht da, wie viele Zeilen noch kommen. Das neue Werkzeug `bloecke` zeigt, welcher Block in welchen Zeilen steht, auch innerhalb eines Blocks. Vor der Antwort erfährt die KI noch einmal, welche Teile sie nicht gelesen hat. Der Prüfer sieht das auch.
+
+**Abschaltbar:** ⚙ Einstellungen → KI → „Mehr für die KI nachschlagen und nachprüfen“, für alle vier Punkte zusammen. Ausgeschaltet bekommt die KI dieselbe Anfrage wie vorher.
+
+**Deine zwei Testfälle habe ich nicht benutzt.** Sie waren als Prüfstein zurückgehalten, darum gibt es keine Regel, kein Beispiel und keinen Test dazu, und ich habe sie mir nicht angesehen. Gebaut ist nur Allgemeines, geprüft mit erfundenen Beispielen und Dateien des Grundspiels. Damit taugen sie weiter als ehrliche Probe.
+
+**Tests:** alle vier Punkte nachgestellt, dazu im ganzen Werkzeug, was genau in der Anfrage steht. Eine KI wird dabei nie gefragt. Ob die Antworten wirklich besser werden, **weiß ich nicht**, das zeigt erst deine Messung.
+
+**So misst du, Klick für Klick** (Stellaris geschlossen):
+1. ⚙ Einstellungen → KI: „Mehr für die KI nachschlagen und nachprüfen“ **ausschalten**.
+2. Oben „📊 Benchmarks“, Größe „groß“, dein Modell ankreuzen, „▶ Start“. Warten, bis der Lauf fertig ist.
+3. Den Haken in den Einstellungen wieder **setzen**, denselben Lauf noch einmal starten.
+4. Beide Läufe markieren (Strg + Klick), Reiter „Vergleich“.
+5. Es zählen nur die fünf Analysen a1, a4, a5, a6 und a7, je dreimal. Alle übrigen Aufgaben betreffen die Großprüfung, die ist nicht geändert. Zum schnellen Ansehen genügt die Größe „mittel“ mit a1, a4 und a5, je einmal.
+6. Danach deine beiden zurückgehaltenen Fälle, einmal mit und einmal ohne Haken, mit demselben Modell.
+
+Schlechter ist es, wenn mit Haken weniger Analysen „richtig“ sind oder mehr „falsch“. „Belege fehlen“ statt „falsch“ ist eine Verbesserung. Dann bitte den Haken auslassen und mir den Bericht geben („Bericht speichern …“).
+
+### Blick auf die Sicherheit (G232 bis G234)
+
+- **Neues Werkzeug `bloecke`:** liest nur, mit denselben Grenzen wie `suche` und `lies`. Pfade außerhalb werden abgelehnt, ein Test versucht es. Eine Liste von Blöcken zählt nicht als Beleg.
+- **Vergleich mit dem Grundspiel:** Die KI liefert nur den Namen und die Stelle. Gesucht wird danach mit festen Mustern, ihre Antwort wird nie als Muster oder Pfad benutzt.
+- **Aus dem Spielstand** gehen Klasse, Archetyp, Eigenschaften, Ethiken und Regierung an die KI, keine Namen von Spielern.
+- **Webseite:** nichts Neues von fremden Servern. Gemerkt wird weiter nur Sprache und hell oder dunkel.
+
+### Testliste (G232 bis G234)
+
+1. **Webseite, Hervorhebung:** „Fortgeschritten“ öffnen, Kapitel 17 anklicken: Es ist hervorgehoben. Danach Kapitel 7, dann ein Unterkapitel. Mit dem Rad weiterrollen: Die Hervorhebung geht wieder mit.
+2. **Webseite, Sprache:** Bei Kapitel 17 auf Englisch umschalten: Du landest bei Kapitel 17.
+3. **„Experte“:** Oben steht der Kasten, links zuerst „Gilt auch hier“. Ein Klick auf „12. Testplan“ führt nach „Fortgeschritten“.
+4. **Lokale KI:** Einen Fall mit einer Situation und angehängtem Spielstand suchen. Unter „Fundstellen“ steht „Ausgezählt“, im Reiter „Spielstände“ das Reich mit Archetyp.
+5. **Messen:** wie oben bei G233 beschrieben.
+
+### G231: Das Repo heißt künftig STNH-ARGUS (1.230.0)
+
+**Bitte erst übernehmen, wenn du am selben Tag umbenennst.** Die anderen drei Pull Requests gehen ohne diesen.
+
+Der Name steht im Code nur noch in `ourrepo.py`. Ein Test findet den alten außerhalb von `convo` und `versionen.json` nirgends mehr. In den Anleitungen führen alle Verweise zum neuen Namen.
+
+**Was nach dem Umbenennen geschieht.** Ausprobiert habe ich es an einem fremden Repo, das früher einmal umbenannt wurde, denn an deinem geht das vorher nicht:
+
+| | Unter der alten Adresse |
+|---|---|
+| Seite des Repos, Issues, Releases, Dateien im Browser | wird weitergeleitet |
+| Git, also Fork: holen und senden | geht weiter, die Adresse trotzdem bald ändern |
+| Rohdateien (`raw.githubusercontent.com`) | gehen weiter |
+| Schnittstelle von GitHub (`api.github.com`) | leitet auf eine Adresse mit Nummer weiter. **Ältere Fassungen des Werkzeugs lehnen das ab:** „Nach neuer Version sehen“ und „Auf GitHub melden“ gehen dort erst nach dem Erneuern wieder. Deine Vermutung stimmt |
+| **Webseite der Anleitungen** | **wird nicht weitergeleitet** (steht so in der Hilfe von GitHub). Ältere Fassungen öffnen dann die `.md`-Datei auf GitHub, das geht |
+
+- **Abläufe unter `.github`:** Den Namen nennt keiner, sie nehmen ihn von GitHub. Nichts zu ändern.
+- **Anmeldung bei GitHub:** Der Zugang im Werkzeug bleibt. Ob die GitHub-App für das umbenannte Repo ohne Weiteres weiter gilt, konnte ich nicht prüfen. Darum steht es unten in der Liste.
+- **Grinsels Fork und offene Pull Requests** bleiben verbunden. Den Fork stelle ich selbst um.
+- **Berichte-Repo:** Der alte Name steht dort an genau einer Stelle, `tools/argus.py`, Zeile 4 (`TOOL = …`). Dank der Weiterleitung geht der Verweis auch ohne Änderung.
+- **Betroffen ist nur dein Testpaket** auf dem mobilen Rechner. Dort das neue Zip in denselben Ordner entpacken und überschreiben, die Fälle bleiben.
+
+**Klick für Klick, in dieser Reihenfolge:**
+1. **Umbenennen:** im Repo auf **Settings**, ganz oben bei **Repository name** `STNH-ARGUS` eintragen, **Rename**.
+2. **Diesen Pull Request übernehmen:** **Merge pull request**, **Confirm merge**.
+3. **Webseite:** **Actions → Anleitung**. Der Lauf startet von selbst, sonst **Run workflow**. Danach `https://spock55000.github.io/STNH-ARGUS/` öffnen.
+4. **Fork auf deinem PC:** oben **Repository → Manage Remotes** (oder links Rechtsklick auf **origin → Edit**), Adresse `https://github.com/Spock55000/STNH-ARGUS.git`, speichern, dann **Fetch** und **Pull**. Der Ordner auf deinem PC heißt weiter wie bisher. Wie die Menüpunkte in deiner Fassung von Fork genau heißen, konnte ich nicht nachsehen.
+5. **Alten Entwurf löschen:** unter **Releases** den Entwurf mit dem alten Stand, falls es einen gibt.
+6. **Paket bauen:** **Actions → Paket → Run workflow**. Den neuen Entwurf laden und ausprobieren.
+7. **Nachsehen,** im Werkzeug mit 1.230.0:
+   - „❓ Anleitung“ öffnet die Webseite unter dem neuen Namen.
+   - „🛠 Problem melden“ → „Auf GitHub melden“ zeigt die Vorschau. Kommt dort eine Meldung über fehlende Rechte: auf GitHub unter **Settings → Applications → Installed GitHub Apps** beim Werkzeug nachsehen, ob STNH-ARGUS angehakt ist.
+   - Fork holt ohne Fehler.
+8. Erst danach das Paket veröffentlichen.
+
+**Nie wieder ein Repo mit dem alten Namen anlegen,** sonst enden alle Weiterleitungen.
+
+**Rückgängig machen:** unter **Settings → Repository name** wieder den alten Namen eintragen. Dann den Pull Request auf GitHub öffnen, unten **Revert** anklicken und den neuen Pull Request übernehmen. **Actions → Anleitung → Run workflow**. Danach ist alles wie vorher.
+
+**Sicherheit:** Die Liste der Adressen, an die der Zugang gehen darf, enthält jetzt den neuen Namen statt des alten. Weiterleitungen lehnt das Werkzeug weiter überall ab, sonst könnte jemand mit einem neuen Repo unter altem Namen sie ausnutzen.

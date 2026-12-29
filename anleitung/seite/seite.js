@@ -38,7 +38,17 @@ addEventListener("DOMContentLoaded", () => {
   look();
 
   // Sprache: derselbe Abschnitt. Die Überschriften stehen in jeder Sprache in derselben Reihenfolge, darum genügt die Nummer
-  const heads = JSON.parse(body.dataset.heads), here = () => { let n = 0; heads.forEach((h, i) => { const e = i && id(h); if (e && e.getBoundingClientRect().top < 120) n = i; }); return n; };
+  const heads = JSON.parse(body.dataset.heads);
+  // Wo liest man gerade? Nach einem Klick auf einen Verweis gilt genau dieser Abschnitt, bis man selbst weiterrollt: Am Ende der Seite kommt eine Überschrift nie bis nach oben, und oft stehen zwei dicht beieinander
+  let chosen = 0, moved = false;
+  const here = () => {
+    if (chosen) return chosen;
+    if (scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 2) return heads.length - 1;
+    let n = 0;
+    heads.forEach((h, i) => { const e = i && id(h); if (e && e.getBoundingClientRect().top < 60) n = i; });
+    return n;
+  };
+  const choose = hash => { let mark = ""; try { mark = decodeURIComponent(hash.slice(1)); } catch { /* keine Sprungmarke von hier */ } chosen = Math.max(0, heads.indexOf(mark)); moved = false; };
   const menu = id("lang");
   menu.addEventListener("click", e => { const a = e.target.closest("a"); if (!a) return; memory.set("lang", a.lang); const n = here(); if (n) a.hash = "nr-" + n; });
   document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.open = false; });
@@ -51,7 +61,7 @@ addEventListener("DOMContentLoaded", () => {
   const fit = () => { toc.open = !small.matches; };
   small.addEventListener("change", fit);
   fit();
-  const links = new Map([...toc.querySelectorAll("a")].map(a => [decodeURIComponent(a.hash.slice(1)), a]));
+  const links = new Map([...toc.querySelectorAll("#toc>ul a")].map(a => [decodeURIComponent(a.hash.slice(1)), a]));
   let job = 0;
   const mark = () => {
     job = 0;
@@ -63,8 +73,16 @@ addEventListener("DOMContentLoaded", () => {
     chapter.classList.add("on");
     if (!small.matches) { const box = toc.closest("aside"), r = a.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top + 60 || r.bottom > b.bottom - 20) box.scrollTop += r.top - b.top - b.height / 3; }
   };
-  addEventListener("scroll", () => { job = job || setTimeout(mark, 60); }, {passive: true});
+  // Von Hand gerollt: Rad, Finger, Tasten oder Bildlaufleiste. Erst wenn sich die Seite danach wirklich bewegt, gilt wieder die Stelle, an der man ist
+  for (const kind of ["wheel", "touchmove"]) addEventListener(kind, () => { moved = true; }, {passive: true});
+  addEventListener("keydown", e => { if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key) && !e.target.closest("input,button,summary")) moved = true; });
+  addEventListener("mousedown", e => { if (e.button === 1 || e.clientX >= root.clientWidth) moved = true; });
+  addEventListener("scroll", () => { if (moved) chosen = 0; job = job || setTimeout(mark, 60); }, {passive: true});
+  let handled = location.hash;                                     // das Ereignis zu einem Klick kommt später, vielleicht rollt man da schon wieder
+  addEventListener("hashchange", () => { if (location.hash === handled) return; handled = location.hash; choose(handled); mark(); });
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a"); if (a && a.hash && a.pathname === location.pathname && !menu.contains(a)) { handled = a.hash; choose(a.hash); mark(); } });
   toc.addEventListener("click", e => { if (e.target.closest("a") && small.matches) toc.open = false; });
+  choose(location.hash);
   mark();
 
   // Suche in allen drei Stufen dieser Sprache

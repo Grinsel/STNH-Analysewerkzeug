@@ -1,6 +1,8 @@
 # A.R.G.U.S. für Experten
 
-Für die Fehlersuche im Code der Mod, auf Wunsch mit KI. Das Fenster, Fehlersuche, Bugreport, Meldungen, Berichte-Repo, Testplan und Einstellungen stehen in der [Anleitung für Fortgeschrittene](fortgeschritten.md) und gelten hier genauso. Diese Anleitung ergänzt nur, was es in der Stufe Experte zusätzlich gibt.
+> Diese Anleitung ergänzt nur, was es in der Stufe Experte zusätzlich gibt. Das Fenster, Fehlersuche, Bugreport, Meldungen, Berichte-Repo, Testplan und Einstellungen stehen in der [Anleitung für Fortgeschrittene](fortgeschritten.md) und gelten hier genauso.
+
+Für die Fehlersuche im Code der Mod, auf Wunsch mit KI.
 
 Grundsatz: Was im Bericht steht, ist entweder im Spiel getestet oder in den Dateien belegt. Die KI hilft beim Suchen und Erklären, sie entscheidet nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert, die Mod selbst bleibt unverändert.
 
@@ -198,6 +200,7 @@ Kann das gewählte Modell Werkzeuge benutzen, darf es in Mod, Stellaris und Fall
 - Es kann nur lesen. Pfade außerhalb dieser Ordner werden abgelehnt, auch über `..` oder Verknüpfungen.
 - Grenzen je Antwort: 12 Schritte, 8 Minuten, 40.000 Zeichen. **⏹ Abbrechen** wirkt sofort.
 - Abschalten: **⚙ Einstellungen** → **KI** → **Lokale KI darf selbst nachsehen**. Modelle ohne Werkzeuge kennen nur die Fundstellen. Das steht dann über den Ergebnissen und in der Analyse.
+- Ohne KI schlägt das Werkzeug vorher nach und prüft danach: Spezies-Klasse, Archetyp, Ethiken und Regierung aus dem Spielstand, eine vollständige Tabelle der Stufen einer Situation, die Länge der Dateien. Nennt die KI etwas falsch geschrieben oder falsch verschachtelt, das im Grundspiel genauso steht, gilt das als widerlegt und nicht als Ursache. Abschalten: **Mehr für die KI nachschlagen und nachprüfen** im selben Bereich.
 - Denkende Modelle (z. B. `qwen3.8:27b`): Die Statuszeile zeigt „denkt nach …“, der Gedankengang steht nicht in der Antwort. Damit Platz dafür bleibt, bekommen sie bei langen Fällen weniger Fundstellen mit. Die weggelassenen stehen als Zeile „weitere Fundstelle“ da.
 
 ## 4. Bugreport mit KI und Übersetzen

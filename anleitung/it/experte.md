@@ -1,6 +1,8 @@
 # A.R.G.U.S. per esperti
 
-Per la ricerca dei bug nel codice della mod, se vuoi con l’IA. La finestra, Caccia ai bug, la segnalazione bug, le segnalazioni, il repo delle segnalazioni, il piano di test e le impostazioni sono spiegati nella [guida per avanzati](fortgeschritten.md) e valgono anche qui. Questa guida aggiunge solo ciò che c’è in più al livello Esperto.
+> Questa guida aggiunge solo ciò che c’è in più al livello Esperto. La finestra, Caccia ai bug, la segnalazione bug, le segnalazioni, il repo delle segnalazioni, il piano di test e le impostazioni sono spiegati nella [guida per avanzati](fortgeschritten.md) e valgono anche qui.
+
+Per la ricerca dei bug nel codice della mod, se vuoi con l’IA.
 
 Principio di base: ciò che sta nella segnalazione è stato provato nel gioco oppure è documentato nei file. L’IA aiuta a cercare e a spiegare, non decide nulla. Le correzioni si provano in una piccola mod a parte, la mod stessa resta invariata.
 
@@ -198,6 +200,7 @@ Se il modello scelto sa usare strumenti, può cercare e leggere nella mod, in St
 - Può solo leggere. I percorsi fuori da queste cartelle vengono rifiutati, anche tramite `..` o collegamenti.
 - Limiti per risposta: 12 passi, 8 minuti, 40.000 caratteri. **⏹ Annullare** agisce subito.
 - Disattivare: **⚙ Impostazioni** → **IA** → **L’IA locale può guardare da sé**. I modelli senza strumenti conoscono solo i riscontri. Questo è scritto sopra i risultati e nell’analisi.
+- Senza IA, lo strumento cerca prima e controlla dopo: classe di specie, archetipo, etiche e governo dal salvataggio, una tabella completa delle fasi di una situazione, la lunghezza dei file. Se l’IA dice che qualcosa è scritto male o annidato male, ma nel gioco base è scritto allo stesso modo, vale come confutato e non come causa. Per disattivarlo: **Cercare e controllare di più per l’IA** nella stessa sezione.
 - Modelli che ragionano (per es. `qwen3.8:27b`): la barra di stato mostra «sta pensando …», il ragionamento non è nella risposta. Per lasciargli spazio, nei casi lunghi ricevono meno riscontri. Quelli omessi compaiono come riga «altro riscontro».
 
 ## 4. Segnalazione bug con IA e traduzione

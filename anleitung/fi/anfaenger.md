@@ -6,7 +6,7 @@ A.R.G.U.S. (Automated Report Generator & Unified Scanner) auttaa sinua ilmoittam
 
 Helpoimmalla pääset valmiilla paketilla. Sitä varten sinun ei tarvitse asentaa mitään:
 
-1. Avaa [valmiiden pakettien sivu](https://github.com/Spock55000/STNH-Analysewerkzeug/releases/latest) ja lataa `ARGUS_….zip`.
+1. Avaa [valmiiden pakettien sivu](https://github.com/Spock55000/STNH-ARGUS/releases/latest) ja lataa `ARGUS_….zip`.
 2. Napsauta tiedostoa hiiren oikealla painikkeella ja valitse ”Pura kaikki …”. Valitse kansio Tiedostot-kansiostasi, älä Ohjelmatiedostot-kansiota: sinne työkalu ei saa tallentaa mitään.
 3. Kaksoisnapsauta ARGUS-kansiossa tiedostoa `_ARGUS_START.bat`. Se on ensimmäinen tiedosto kansioiden alapuolella. Jos Windows kysyy, saako tiedoston käynnistää, syy on se, ettei sitä ole allekirjoitettu.
 
@@ -14,7 +14,7 @@ Uudet versiot haet myöhemmin kohdassa **⚙ Asetukset**, osiossa ”Ylläpito�
 
 Jos sivulla ei vielä ole pakettia tai haluat käyttää omaa Pythoniasi:
 
-1. Avaa [työkalun sivu](https://github.com/Spock55000/STNH-Analysewerkzeug), napsauta ”Code” ja sitten ”Download ZIP”.
+1. Avaa [työkalun sivu](https://github.com/Spock55000/STNH-ARGUS), napsauta ”Code” ja sitten ”Download ZIP”.
 2. Napsauta tiedostoa hiiren oikealla painikkeella ja valitse ”Pura kaikki …”. Valitse kansio, johon saat tallentaa, esimerkiksi Tiedostot-kansiostasi.
 3. Kaksoisnapsauta uudessa kansiossa tiedostoa `Starten.bat`.
 4. Jos ilmainen Python-ohjelma puuttuu, ikkuna kertoo sen ja avaa näppäimen painalluksen jälkeen Pythonin sivun. Asenna Python 3.12 tai uudempi. Jos asennus kysyy ”Add python.exe to PATH”, rastita se. Kaksoisnapsauta sen jälkeen `Starten.bat` uudelleen.

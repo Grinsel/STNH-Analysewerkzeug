@@ -56,7 +56,7 @@ def _texts(v) -> list[str]:
 
 FIELDS = {"when": _text, "size": _text, "tool": _text, "mod": _text, "edition": _text, "ollama": _text, "question": _text, "stops": _number, "judged": _number, "load_s": _number, "gpu": _number, "run": _text,
           "model": {"name": _text, "digest": _text, "bytes": _number, "params": _text, "quant": _text},
-          "options": {"num_ctx": _number, "temperature": _number, "seed": _number, "answers": _text, "local_tools": lambda v: v is True},
+          "options": {"num_ctx": _number, "temperature": _number, "seed": _number, "answers": _text, "local_tools": lambda v: v is True, "look_more": lambda v: v if isinstance(v, bool) else None},
           "machine": {"gpu": _texts, "ram": _text, "cpu": _text, "system": _text}}
 TASK = {"secs": _number, "read_s": _number, "write_s": _number, "in": _number, "out": _number, "looks": _number}
 

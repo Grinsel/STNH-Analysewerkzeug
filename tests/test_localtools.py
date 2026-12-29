@@ -64,7 +64,7 @@ class Tools(unittest.TestCase):
         self.assertNotIn("geheim", self.out("suche", text="pc_arid", ordner="mod/common"))
 
     def test_there_is_nothing_to_write_with(self):
-        self.assertEqual([t["function"]["name"] for t in lt.SPEC], ["suche", "lies", "ordner"])
+        self.assertEqual([t["function"]["name"] for t in lt.SPEC], ["suche", "lies", "ordner", "bloecke"])
         for name in ("schreibe", "path", "call", "__init__", "", "used_up"):
             self.assertIn("gibt es nicht", self.out(name, datei="mod/x.txt"))
         source = Path(lt.__file__).read_text(encoding="utf-8")
@@ -84,8 +84,8 @@ class Tools(unittest.TestCase):
 
     def test_read(self):
         got = self.out("lies", datei="common/terraform/links.txt", ab="2", zeilen=2)
-        self.assertEqual(got, "mod/common/terraform/links.txt, Zeile 2 bis 3 von 303\n     2  from = pc_arid\n     3  to = pc_proto")
-        self.assertEqual(len(self.out("lies", datei="common/terraform/links.txt", zeilen=9999).splitlines()), lt.LINES + 1)
+        self.assertEqual(got.split("\n(Das")[0], "mod/common/terraform/links.txt, Zeile 2 bis 3 von 303\n     2  from = pc_arid\n     3  to = pc_proto")
+        self.assertEqual(len(self.out("lies", datei="common/terraform/links.txt", zeilen=9999).splitlines()), lt.LINES + 2)       # Kopf, Zeilen und der Hinweis, dass noch etwas kommt
         self.assertIn("keine lesbare", self.out("lies", datei="mod/bild.dds"))
         self.assertIn("Ordner", self.out("lies", datei="mod/common"))
         self.assertIn("Zeile 303 bis 303", self.out("lies", datei="common/terraform/links.txt", ab=99999))

@@ -22,11 +22,14 @@ import sys
 import urllib.parse
 from pathlib import Path
 
+import ourrepo
+
 ROOT = Path(__file__).resolve().parent
 GUIDES, OWN = ROOT / "anleitung", ROOT / "anleitung" / "seite"
 LEVELS = {"anfaenger": "Anfänger", "fortgeschritten": "Fortgeschritten", "experte": "Experte"}
+BUILT_ON = {"experte": "fortgeschritten"}         # diese Anleitung ergänzt nur die andere, deren Kapitel stehen darum mit im Inhaltsverzeichnis
 LANGUAGES = {"de": "Deutsch", "en": "English", "fr": "Français", "fi": "Suomi", "es": "Español", "it": "Italiano", "pt": "Português (Brasil)", "pl": "Polski", "ru": "Русский", "cy": "Cymraeg"}      # Reihenfolge der Auswahl. Klingonisch hat keine eigene Anleitung
-HOME, REPORTS = "https://github.com/Spock55000/STNH-Analysewerkzeug", "https://spock55000.github.io/stnh-reports/"
+HOME, REPORTS = ourrepo.HOME, ourrepo.PAGES + "/stnh-reports/"
 POLICY = "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
 AI_MADE = "Mit KI übersetzt, nicht von Muttersprachlern geprüft."
 
@@ -68,7 +71,7 @@ class Guide:
                 i += 1
                 out.append([self.heads[i][1], self.heads[i][2] if i else "", []])
             elif out and not re.fullmatch(r"[-| :]*", line) and not contents(line):
-                out[-1][2].append(plain(re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", line)).replace("|", " ").strip())
+                out[-1][2].append(plain(re.sub(r"^\s*(?:[-*>]|\d+\.)\s+", "", line)).replace("|", " ").strip())
         return [(h, a, " ".join(" ".join(t).split())) for h, a, t in out]
 
 
@@ -115,6 +118,9 @@ class Writer:
                 src = html.escape(self.image(m[2]), quote=True)
                 out.append(f'<a class="shot" href="{src}"><img src="{src}" alt="{html.escape(m[1], quote=True)}" loading="lazy"></a>')
                 i += 1
+            elif line.startswith("> "):
+                out.append(f'<p class="note">{self.inline(line[2:])}</p>')
+                i += 1
             elif line.startswith("|"):
                 rows = []
                 while i < len(lines) and lines[i].startswith("|"):
@@ -130,7 +136,7 @@ class Writer:
                 i = j
             elif line.strip():
                 j = i
-                while j < len(lines) and lines[j].strip() and not re.match(r"#{1,3} |[-|!]|\d+\. ", lines[j]):
+                while j < len(lines) and lines[j].strip() and not re.match(r"#{1,3} |[-|!>]|\d+\. ", lines[j]):
                     j += 1
                 j = max(j, i + 1)
                 out.append(f"<p>{self.inline(' '.join(lines[i:j]))}</p>")
@@ -226,6 +232,11 @@ class Site:
             else:
                 toc.append(f"<li>{a}</li>")
         toc.append("</ul></li>" if inside else "")
+        named = lambda key, x: self.say(key, lang).replace("{}", level_name(x))
+        before = ""
+        if base := BUILT_ON.get(level):
+            rows = "".join(f'<li><a href="{base}.html#{urllib.parse.quote(mark)}">{html.escape(text)}</a></li>' for deep, text, mark in self.guide(lang, base).heads if deep == 2)
+            before = f'<details class="also" open><summary>{named("also", base)}</summary><ul>{rows}</ul></details><p class="only">{named("only", level)}</p>'
         where = json.dumps([h[2] for h in g.heads], ensure_ascii=False)
         notes = ""
         if g.lang != lang:
@@ -246,7 +257,7 @@ class Site:
 <button type="button" id="theme" hidden></button>
 <nav aria-label="{say("levels")}">{"".join(f'<a href="{x}.html"{current if x == level else ""}>{level_name(x)}</a>' for x in LEVELS)}</nav></div></header>
 <div class="both"><aside><div id="search" hidden><input type="search" id="find" placeholder="{say("search")}" aria-label="{say("search")}" autocomplete="off"><div id="hits" aria-live="polite"></div></div>
-<details id="toc" open><summary>{say("contents")}</summary><ul>{"".join(toc)}</ul></details></aside>
+<details id="toc" open><summary>{say("contents")}</summary>{before}<ul>{"".join(toc)}</ul></details></aside>
 <main id="text">{notes}
 {body}
 </main></div>

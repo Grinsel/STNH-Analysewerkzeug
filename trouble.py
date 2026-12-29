@@ -21,11 +21,13 @@ import time
 import urllib.parse
 from pathlib import Path
 
+import ourrepo
+
 HEADS = ("Version", "Kind of problem", "What I wanted to do", "What happened", "What I expected", "Fingerprint", "Error report", "Setup check", "Settings", "AI", "Last steps", "Open case", "Last AI request")
 KINDS = {"crash": "Absturz", "error": "Fehlermeldung", "wrong": "falsches Ergebnis", "hang": "hängt", "unclear": "unverständlich", "wish": "Wunsch"}
 SETTINGS = ("mode", "lang", "theme", "form", "safe_colours", "zoom", "icon", "ollama_model", "vision_model", "ollama_num_ctx", "local_tools", "review", "review_engine", "review_rounds", "loc_lang", "editor")      # nur diese, nie die ganze Datei
 STEPS = {"Knopf", "Haken", "Auswahl", "Taste", "Reiter", "Fenster", "Start", "KI", "FEHLER"}      # was im Ende des Verlaufs stehen darf. Meldungen, Rückfragen und Fälle nennen Titel
-ISSUE = "https://github.com/Spock55000/STNH-Analysewerkzeug/issues/new"
+ISSUE = ourrepo.HOME + "/issues/new"
 HEAD, TITLE = "[A.R.G.U.S.]", 120                # Anfang und Länge des Titels
 MOST = 60000                                     # Zeichen, mehr nimmt GitHub in einem Bericht nicht an
 

@@ -3413,5 +3413,7 @@
  "Deine heutigen Fälle und Einstellungen bleiben.": "I tuoi casi e le impostazioni attuali restano.",
  "{} Sicherungen in den Papierkorb gelegt.{}": "{} backup spostati nel cestino.{}",
  "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst.": "È disponibile una nuova versione. Con un clic vedi le novità. Viene installata solo dopo, se vuoi.",
- "⬆ Neue Version {}": "⬆ Nuova versione {}"
+ "⬆ Neue Version {}": "⬆ Nuova versione {}",
+ "Mehr für die KI nachschlagen und nachprüfen": "Cercare e controllare di più per l’IA",
+ "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Impero dal salvataggio, tabelle contate, confronto con il gioco base, file lunghi. Senza chiedere a un’IA."
 }

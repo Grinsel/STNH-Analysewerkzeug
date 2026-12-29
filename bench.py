@@ -429,8 +429,9 @@ class Engine:
             self.contexts[c.id] = app.look_up(app.plain_ask(desc), game)[0][2]
         can = app._abilities.get(model, set())
         look = bool(online(model)) or bool(app.cfg.get("local_tools", True)) and "tools" in can
-        reader = localtools.Reader({"mod": mod, "stellaris": game}, self.stopped) if look else None
-        prompt = bugsearch.build_bug_prompt(desc, self.contexts[c.id], with_tools=False, look=look, rules=rules)
+        more = bool(app.cfg.get("look_more", True))
+        reader = localtools.Reader({"mod": mod, "stellaris": game}, self.stopped, more) if look else None
+        prompt = bugsearch.build_bug_prompt(desc, self.contexts[c.id], with_tools=False, look=look, rules=rules, more=more)
         extra = extra | {"num_predict": 2 * localtools.ANSWER + (localtools.THINKING if "thinking" in can else 0)}
         out = self._ask(prompt, model, extra, reader, (lambda answer: bool(reader.looks)) if reader else None)
         out["looks"] = len(reader.looks) if reader else 0

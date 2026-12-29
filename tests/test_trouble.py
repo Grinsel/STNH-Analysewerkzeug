@@ -55,7 +55,7 @@ class Text(unittest.TestCase):
             self.assertEqual((tb.scrub(said, []), tb.leaks(said, [])), (said, []), said)
 
     def test_what_helps_stays(self):
-        for said in ("common/traits/a.txt Zeile 12", "events/b.txt:7", "Version 1.152.0, 10.0.26300, Tk 8.6.15", "http://localhost:11434/api/tags", "https://github.com/Spock55000/STNH-Analysewerkzeug", "12:30:15.123  Knopf", "qwen3:27b", "a // b"):
+        for said in ("common/traits/a.txt Zeile 12", "events/b.txt:7", "Version 1.152.0, 10.0.26300, Tk 8.6.15", "http://localhost:11434/api/tags", "https://github.com/Spock55000/STNH-ARGUS", "12:30:15.123  Knopf", "qwen3:27b", "a // b"):
             self.assertEqual(tb.scrub(said, **OWN), said)
         self.assertIn('gui.py", line 12, in _poll', tb.scrub(TRACE, **OWN))
 
@@ -226,7 +226,7 @@ class InTheTool(AppCase):
                 w.github()
             self.wait(w)
             self.assertEqual(sent, [("[A.R.G.U.S.] falsches Ergebnis: Kaputt bei <name>", shown, signin.TOOL_API)])
-            opened.assert_called_once_with("https://github.com/Spock55000/STNH-Analysewerkzeug/issues/7")
+            opened.assert_called_once_with("https://github.com/Spock55000/STNH-ARGUS/issues/7")
             w.github()                                                                        # noch einmal: fragt zuerst
         self.assertIn("schon gemeldet", self.dialogs[-1]["message"])
         self.assertEqual((len(sent), self.app.cfg[troublewin.DRAFT]), (1, {}))

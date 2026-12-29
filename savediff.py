@@ -117,6 +117,8 @@ class State:
     countries: dict[str, str] = field(default_factory=dict)   # id -> Name ("" = zerstört)
     open_events: list[str] = field(default_factory=list)
     planets: dict[str, Planet] = field(default_factory=dict)
+    species_class: str = ""                                   # der Spezies, die das Reich gegründet hat
+    species_traits: list[str] = field(default_factory=list)
     budget: dict[str, tuple] = field(default_factory=dict)    # Rohstoff -> (Einnahmen, Ausgaben, Markt und Verträge)
 
 
@@ -206,6 +208,9 @@ def load(path: Path) -> State:
         elif k in SCALARS:
             scal[SCALARS[k]] = block[s:e].split("=", 1)[1].strip().strip('"')
     st.values["Kennzahlen"] = scal
+    if (m := re.search(r"^\t\tfounder_species_ref=(\d+)", block, re.M)) and (m := re.search(rf"\n\t{m[1]}=\n\t\{{(.*?)\n\t\}}", _top(g, "species_db"), re.S)):
+        st.species_class = (re.search(r'\n\t\tclass="(\w+)"', m[1]) or ("", ""))[1]
+        st.species_traits = re.findall(r'\n\t\t\ttrait="(\w+)"', m[1])
 
     last = None
     for k, v in _pairs(sec.get("tech_status")):
@@ -227,7 +232,7 @@ def load(path: Path) -> State:
     ev = sec.get("events") or []
     st.sets["Spezialprojekte"] = {v for k, p in _pairs(ev) if k == "special_project" and isinstance(p, list)
                                   for kk, v in _pairs(p) if kk == "special_project" and isinstance(v, str)}
-    st.sets["Ethiken und Staatsprinzipien"] = _names(_get(sec.get("ethos"), "ethics")) | \
+    st.sets["Ethiken und Staatsprinzipien"] = _names(_get(sec.get("ethos"), "ethics")) | {v for k, v in _pairs(sec.get("ethos")) if k == "ethic" and isinstance(v, str)} | \
         _names(_get(sec.get("government"), "civics"))
     st.sets["Verzögerte Events"] = {v for k, p in _pairs(_get(sec.get("modules"), "standard_event_module"))
                                     if k == "delayed_event" and isinstance(p, list)

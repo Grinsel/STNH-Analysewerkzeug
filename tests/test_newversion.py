@@ -156,7 +156,7 @@ class Online(unittest.TestCase):
             self.assertEqual(nv.notes({"version": "1.3.0"}, "1.1.0", "en", lambda *a: bad), [])
         asked = []
         nv.notes({"version": "1.3.0"}, "1.1.0", "en", lambda url, *a: asked.append(url) or raw)
-        self.assertEqual(asked, ["https://raw.githubusercontent.com/Spock55000/STNH-Analysewerkzeug/v1.3.0/versionen.json"])
+        self.assertEqual(asked, ["https://raw.githubusercontent.com/Spock55000/STNH-ARGUS/v1.3.0/versionen.json"])
 
 
 class Backups(unittest.TestCase):

@@ -1,5 +1,66 @@
 [
  {
+  "version": "1.230.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Das Repo des Werkzeugs heißt jetzt STNH-ARGUS. Alle Verweise und die Webseite der Anleitungen führen dorthin."
+  ],
+  "en": [
+   "The tool's repo is now called STNH-ARGUS. All links and the website of the guides lead there."
+  ],
+  "fi": [
+   "Työkalun repo on nyt nimeltään STNH-ARGUS. Kaikki linkit ja ohjeiden verkkosivu johtavat sinne."
+  ]
+ },
+ {
+  "version": "1.229.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Die lokale KI bekommt mehr nachgeschlagen: Spezies-Klasse, Archetyp, Ethiken und Regierung aus dem Spielstand, eine vollständige Tabelle der Stufen einer Situation und die Länge der Dateien. In langen Dateien kann sie nach Blöcken suchen.",
+   "Nennt sie etwas falsch geschrieben oder falsch verschachtelt, das im Grundspiel genauso steht, gilt das als widerlegt und nicht mehr als Ursache.",
+   "Die Ethiken deines Reichs fehlten bisher in der Auswertung von Spielständen, jetzt stehen sie da.",
+   "Abschalten: ⚙ Einstellungen, „KI“, „Mehr für die KI nachschlagen und nachprüfen“."
+  ],
+  "en": [
+   "The local AI now gets more looked up for it: species class, archetype, ethics and government from the save, a complete table of the stages of a situation and the length of the files. In long files it can look for blocks.",
+   "If it calls something misspelled or wrongly nested that is written the same way in the base game, this counts as refuted and no longer as the cause.",
+   "The ethics of your empire were missing from the evaluation of saves, now they are there.",
+   "To switch it off: ⚙ Settings, “AI”, “Look up and check more for the AI”."
+  ],
+  "fi": [
+   "Paikalliselle tekoälylle haetaan nyt enemmän tietoja: lajiluokka, arkkityyppi, etiikat ja hallinto tallennuksesta, täydellinen taulukko tilanteen vaiheista ja tiedostojen pituus. Pitkistä tiedostoista se voi hakea lohkoja.",
+   "Jos se sanoo jonkin olevan väärin kirjoitettu tai väärin sisäkkäin, vaikka se on peruspelissä samoin, väite on kumottu eikä enää kelpaa syyksi.",
+   "Imperiumisi etiikat puuttuivat tallennusten arvioinnista, nyt ne näkyvät.",
+   "Pois päältä: ⚙ Asetukset, ”Tekoäly”, ”Hae ja tarkista tekoälylle enemmän”."
+  ]
+ },
+ {
+  "version": "1.228.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Webseite der Anleitungen: Bei „Experte“ stehen jetzt auch die Kapitel aus „Fortgeschritten“ im Inhaltsverzeichnis, und ein Kasten oben sagt, dass sie dort ebenso gelten."
+  ],
+  "en": [
+   "Website of the guides: the contents for “Expert” now also list the chapters from “Advanced”, and a box at the top says that they apply there too."
+  ],
+  "fi": [
+   "Ohjeiden verkkosivu: asiantuntijan sisällysluettelossa ovat nyt myös edistyneen tason luvut, ja ylhäällä oleva laatikko kertoo, että ne pätevät sielläkin."
+  ]
+ },
+ {
+  "version": "1.227.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Webseite der Anleitungen: Im Inhaltsverzeichnis ist jetzt immer der angeklickte Abschnitt hervorgehoben, auch am Ende der Seite."
+  ],
+  "en": [
+   "Website of the guides: the contents now always highlight the section you clicked, also at the end of the page."
+  ],
+  "fi": [
+   "Ohjeiden verkkosivu: sisällysluettelossa korostuu nyt aina napsautettu osio, myös sivun lopussa."
+  ]
+ },
+ {
   "version": "1.226.0",
   "datum": "29.12.2026",
   "de": [

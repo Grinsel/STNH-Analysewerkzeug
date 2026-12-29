@@ -729,7 +729,7 @@ def languages_of(s, game: Path | None) -> Languages:
     return s._languages
 
 
-def run(s, index, objects: list[str], own: list[str], got: Asked, said: str, text_issue: bool, game: Path | None, say=lambda m: None) -> tuple[list[str], str]:
+def run(s, index, objects: list[str], own: list[str], got: Asked, said: str, text_issue: bool, game: Path | None, say=lambda m: None, more: bool = True) -> tuple[list[str], str]:
     """(gesicherte Befunde, Abschnitt für die Fundstellen). objects: Objekte des Falls, own: Schlüssel ihrer Texte und Events,
     got: siehe asked, said: Beschreibung und Auftrag. Texte, die nur ähnlich klingen, bleiben draußen: Sie führen in die Irre."""
     say("Vorprüfung ohne KI: Textbefehle und Bedingungen …")
@@ -745,6 +745,10 @@ def run(s, index, objects: list[str], own: list[str], got: Asked, said: str, tex
     parts = []
     if got.notes:
         parts.append("### Namen aus dem Fall\n" + "\n".join(got.notes))
+    if more and not text_issue:
+        import lookup                                        # erst hier: lookup braucht savediff
+        if text := lookup.table(s, objects, said):
+            parts.append(text)
     if lost and text_issue:
         parts.append("### Verlorene Textbefehle, so stehen sie im Grundspiel\nDamit einer wieder geht, muss sein Block in einer Datei der Mod unter common/scripted_loc stehen.\n" + lost)
     if text := variants(s, index, got, objects):

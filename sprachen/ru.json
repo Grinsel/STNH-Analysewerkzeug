@@ -3413,5 +3413,7 @@
  "Deine heutigen Fälle und Einstellungen bleiben.": "Твои нынешние случаи и настройки останутся.",
  "{} Sicherungen in den Papierkorb gelegt.{}": "Перемещено копий в корзину: {}.{}",
  "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst.": "Доступна новая версия. Щёлкни, чтобы увидеть, что нового. Установится она только потом, если захочешь.",
- "⬆ Neue Version {}": "⬆ Новая версия {}"
+ "⬆ Neue Version {}": "⬆ Новая версия {}",
+ "Mehr für die KI nachschlagen und nachprüfen": "Больше искать и проверять для ИИ",
+ "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Империя из сохранения, подсчитанные таблицы, сравнение с основной игрой, длинные файлы. Без запроса к ИИ."
 }

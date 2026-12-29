@@ -1,6 +1,8 @@
 # A.R.G.U.S. para especialistas
 
-Para caçar erros no código do mod, com IA se você quiser. A janela, a caça a bugs, o relatório de bug, os relatórios, o repo de relatórios, o plano de teste e as configurações estão no [guia para usuários avançados](fortgeschritten.md) e valem aqui do mesmo jeito. Este guia só acrescenta o que existe a mais no nível especialista.
+> Este guia só acrescenta o que existe a mais no nível especialista. A janela, a caça a bugs, o relatório de bug, os relatórios, o repo de relatórios, o plano de teste e as configurações estão no [guia para usuários avançados](fortgeschritten.md) e valem aqui do mesmo jeito.
+
+Para caçar erros no código do mod, com IA se você quiser.
 
 Princípio: o que está no relatório foi testado no jogo ou está comprovado nos arquivos. A IA ajuda a procurar e explicar, ela não decide nada. As correções são testadas em um pequeno mod próprio, e o mod em si continua sem alterações.
 
@@ -198,6 +200,7 @@ Se o modelo escolhido souber usar ferramentas, ele pode buscar e ler no mod, no 
 - Ele só pode ler. Caminhos fora dessas pastas são recusados, também por `..` ou atalhos.
 - Limites por resposta: 12 passos, 8 minutos, 40.000 caracteres. **⏹ Cancelar** vale na hora.
 - Para desligar: **⚙ Configurações** → **IA** → **IA local pode consultar sozinha**. Modelos sem ferramentas só conhecem as ocorrências. Isso aparece acima dos resultados e na análise.
+- Sem IA, a ferramenta consulta antes e verifica depois: classe da espécie, arquétipo, éticas e governo do jogo salvo, uma tabela completa das etapas de uma situação, o tamanho dos arquivos. Se a IA disser que algo está escrito errado ou aninhado errado, mas no jogo base está igual, isso conta como refutado e não como causa. Para desligar: **Consultar e verificar mais para a IA** na mesma seção.
 - Modelos que pensam (por ex. `qwen3.8:27b`): a barra de status mostra “pensando …”, e o raciocínio não aparece na resposta. Para sobrar espaço, eles recebem menos ocorrências em casos longos. As que ficaram de fora aparecem como uma linha “outra ocorrência”.
 
 ## 4. Relatório de bug com IA e tradução

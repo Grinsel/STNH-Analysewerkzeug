@@ -1,6 +1,8 @@
 # A.R.G.U.S. para expertos
 
-Para buscar errores en el código del mod, con IA si quieres. La ventana, la caza de errores, el informe de error, «Informes», el repo de informes, el plan de pruebas y los ajustes están en la [guía para nivel avanzado](fortgeschritten.md) y aquí valen igual. Esta guía solo añade lo que hay además en el nivel Experto.
+> Esta guía solo añade lo que hay además en el nivel Experto. La ventana, la caza de errores, el informe de error, «Informes», el repo de informes, el plan de pruebas y los ajustes están en la [guía para nivel avanzado](fortgeschritten.md) y aquí valen igual.
+
+Para buscar errores en el código del mod, con IA si quieres.
 
 Principio básico: lo que aparece en el informe está probado en el juego o demostrado en los archivos. La IA ayuda a buscar y a explicar, pero no decide nada. Las correcciones se prueban en un pequeño mod propio; el mod en sí no cambia.
 
@@ -198,6 +200,7 @@ Si el modelo elegido sabe usar herramientas, puede buscar y leer en el mod, en S
 - Solo puede leer. Las rutas fuera de esas carpetas se rechazan, también mediante `..` o enlaces.
 - Límites por respuesta: 12 pasos, 8 minutos, 40.000 caracteres. **⏹ Cancelar** actúa al momento.
 - Para desactivarlo: **⚙ Ajustes** → **IA** → **La IA local puede consultar por sí misma**. Los modelos sin herramientas solo conocen los hallazgos. Entonces pone eso encima de los resultados y en el análisis.
+- Sin IA, la herramienta busca antes y comprueba después: clase de especie, arquetipo, éticas y gobierno de la partida, una tabla completa de las fases de una situación, la longitud de los archivos. Si la IA dice que algo está mal escrito o mal anidado y en el juego base está igual, eso queda refutado y no cuenta como causa. Para desactivarlo: **Buscar y comprobar más para la IA** en la misma sección.
 - Modelos que razonan (p. ej. `qwen3.8:27b`): la línea de estado muestra «La IA local está pensando …» y el razonamiento no está en la respuesta. Para que quede sitio para ello, en casos largos reciben menos hallazgos. Los omitidos aparecen en una línea «más coincidencias».
 
 ## 4. Informe de error con IA y traducción

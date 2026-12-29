@@ -79,6 +79,21 @@ class Built(unittest.TestCase):
                     if mark:
                         self.assertIn(urllib.parse.unquote(mark), self.pages[file.relative_to(self.out.resolve()).as_posix() if path else name].ids)
 
+    def test_the_expert_reaches_every_chapter_of_the_level_before(self):
+        """„Experte“ ergänzt nur „Fortgeschritten“: Jedes Kapitel von dort steht mit einem Klick im Inhaltsverzeichnis, und oben steht ein Kasten."""
+        for lang in gs.LANGUAGES:
+            chapters = [f"fortgeschritten.html#{urllib.parse.quote(a)}" for deep, _, a in self.site.guide(lang, "fortgeschritten").heads if deep == 2]
+            text = (self.out / lang / "experte.html").read_text(encoding="utf-8")
+            with self.subTest(lang=lang):
+                self.assertEqual(len(chapters), 17)
+                box = re.search(r'<details class="also" open>(.*?)</details>', text, re.S)[1]
+                self.assertEqual([urllib.parse.unquote(x) for x in re.findall(r'href="([^"]+)"', box)], [urllib.parse.unquote(x) for x in chapters])
+                self.assertRegex(text, r'</h1>\n<p class="note">[^\n]*href="fortgeschritten.html"')
+                self.assertNotIn("{}", text)
+                self.assertTrue(self.site.guide(lang, "experte").lines[2].startswith("> "))       # auch auf GitHub zu sehen
+                for level in ("anfaenger", "fortgeschritten"):
+                    self.assertNotIn('class="also"', (self.out / lang / f"{level}.html").read_text(encoding="utf-8"))
+
     def test_nothing_from_the_text_is_lost(self):
         """Jedes Wort der .md-Datei steht auch auf der Seite."""
         words = lambda s: re.findall(r"\w{3,}", s)

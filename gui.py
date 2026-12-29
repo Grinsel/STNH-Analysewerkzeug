@@ -76,6 +76,7 @@ import newversion
 import savediff
 import loclang
 import logpage
+import lookup
 import logwin
 import look
 import logs
@@ -117,7 +118,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.226.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.230.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -127,6 +128,7 @@ DEFAULTS = {
     "ollama_url": "http://localhost:11434",
     "ollama_model": "qwen3.8:27b",  # nur für neue Einrichtungen, ein gewähltes Modell bleibt
     "ollama_num_ctx": 32768,
+    "look_more": True,           # mehr nachschlagen und nachprüfen, siehe lookup.py
     "local_tools": True,         # lokale KI darf in Mod, Stellaris und Fallordner selbst nachsehen, nur lesend
     "vision_model": "qwen3-vl:8b-instruct",
     "vision_url": "",            # leer = gleicher Ollama wie oben; sonst z. B. http://192.168.1.20:11434
@@ -2633,7 +2635,7 @@ class App(tk.Tk):
             attached = [self.files.copies(self.case_id()).get(str(attached[0]), attached[0])]
 
         ask = SimpleNamespace(desc=desc, named=named, terms=terms, asked=asked, event_ids=event_ids, text_search=text_search, task_text=task_text, case_title=case_title,
-                              states=states, attached=attached, typos_ok=typos_ok, logs=True)
+                              states=states, attached=attached, typos_ok=typos_ok, logs=True, expert=self.expert)
 
         def work():
             try:
@@ -2650,14 +2652,14 @@ class App(tk.Tk):
         ids = bugsearch.find_event_ids(desc)
         found = [t for t in bugsearch.extract_terms(desc) if t.lower() not in {e.lower() for e in ids}]
         return SimpleNamespace(desc=desc, named=desc, terms=found, asked=[], event_ids=ids, text_search=bool(re.search(r'[„"“»]', desc)), task_text="", case_title="",
-                               states=None, attached=[], typos_ok=[], logs=False)
+                               states=None, attached=[], typos_ok=[], logs=False, expert=False)
 
     def look_up(self, ask: SimpleNamespace, game: Path | None) -> tuple:
         """Suche im Mod, im Hintergrund und nach _ensure_index. Ergibt (Treffer, Skriptstellen, Kontext für die KI, Befunde, Spielstände), unbekannte Namen, Events."""
         desc, named, terms, asked, event_ids = ask.desc, ask.named, ask.terms, ask.asked, ask.event_ids
         text_search, task_text, case_title, states, attached, typos_ok = ask.text_search, ask.task_text, ask.case_title, ask.states, ask.attached, ask.typos_ok
         mod = self.search.mod_root
-        s = self.search
+        s, more = self.search, bool(self.cfg.get("look_more", True))
         ev_hits, ev_part = s.search_events(event_ids, progress=lambda m: self.q.put(("info", m)))
         s._load_files(lambda m: self.q.put(("info", m)))
         dbg = bugsearch.find_debug_keys(named, known=lambda k: k in s.defs)
@@ -2702,7 +2704,7 @@ class App(tk.Tk):
         pre_part = ""                         # ein Fehler hier darf die Suche nicht verhindern
         try:
             pre_facts, pre_part = precheck.run(s, self.index, dbg, [h.key for h in ev_hits if h.art == "Text"], got,
-                                               named, chain.is_text_issue(desc, task_text), game, lambda m: self.q.put(("info", m)))
+                                               named, chain.is_text_issue(desc, task_text), game, lambda m: self.q.put(("info", m)), more)
             facts = pre_facts + facts
         except Exception as exc:  # noqa: BLE001
             self.q.put(("info", f"Vorprüfung nicht möglich: {exc}"))
@@ -2731,6 +2733,7 @@ class App(tk.Tk):
         ev_part = "\n\n".join(p for p in (pre_part, ev_part) if p)
         ctx = bugsearch.build_context_text(desc, loc_hits, script_hits, s, event_part=ev_part,
                                            facts=facts, log_part=log_part)
+        ctx += lookup.lengths(s, ctx) if more else ""
         log_as_hits = [bugsearch.Hit("Log", h.file, h.text, h.file, h.line, 0) for h in log_hits]
         saves = None                          # Befunde aus den Spielständen auf den neuen Stand des Falls bringen
         try:
@@ -2739,6 +2742,10 @@ class App(tk.Tk):
                 self.q.put(("info", "Sehe im Spielstand nach …"))
                 look = [savediff.load(attached[0])]
             saves = savediff.report(look, named, ctx, mod, game, self.index) if look else None
+            if more and ask.expert and (look or attached) and not chain.is_text_issue(desc, task_text):      # für eine KI: Wer spielt da eigentlich?
+                self.q.put(("info", "Sehe im Spielstand nach …"))
+                own = lookup.player(savediff.in_order(look)[-1] if look else savediff.load(attached[0]), mod, game)
+                saves = (saves[0], own + saves[1]) if saves else ("", own)
         except Exception as exc:  # noqa: BLE001
             self.q.put(("info", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
         return (ev_hits + loc_hits, script_hits + log_as_hits, ctx, facts, saves), unknown, dep_events
@@ -2967,9 +2974,10 @@ class App(tk.Tk):
         images = [copies.get(str(p), p) for p in self.case_images()]
         desc, task_lines = bugsearch.split_task(desc)
         task = "\n".join([self.var_task.get().strip()] + task_lines).strip()
+        more = bool(self.cfg.get("look_more", True))
         prompt = bugsearch.build_bug_prompt(desc, ctx, with_tools=engine in ("claude", "copy"),
                                             images=[str(p) for p in images] if engine == "claude" else [], task=task, complex_topic=hard,
-                                            look=online or engine == "ollama" and self.can_look())
+                                            look=online or engine == "ollama" and self.can_look(), more=more)
         look, self._looked, self._looks = online or engine == "ollama" and self.can_look(), "", []
         self._no_tools = False
         lost = {str(p.parent) for p in images if p not in copies.values()}        # ließ sich nicht in den Fallordner kopieren
@@ -3027,11 +3035,35 @@ class App(tk.Tk):
             blind += " Darum geht der Fall danach an Claude."
         if blind:
             self.jlog("Hinweis", blind)
+        vanilla = lookup.Vanilla(self._paths()[1]) if more else None
         shown = text_issue and not self._auto                # einen Verdacht des Werkzeugs soll die KI nicht bloß abnicken
 
         def claims(analysis: str) -> list[str]:
             searched = [step for name, step in self._looks if name == "suche"] if look else None
-            return chain.check_claims(self.search, analysis, "\n".join(seen) + self._looked, searched)
+            return [why for _, why in refuted(analysis)] + chain.check_claims(self.search, analysis, "\n".join(seen) + self._looked, searched)
+
+        def refuted(analysis: str) -> list[tuple[str, str]]:
+            """Schreibweisen, die die Ursache falsch nennt und die das Grundspiel genauso benutzt. Ein Fehler hier darf die Analyse nicht verhindern."""
+            if not more or engine != "ollama" and not online:
+                return []
+            try:
+                return lookup.refuted(self.search, vanilla, analysis)
+            except Exception as exc:  # noqa: BLE001
+                self.q.put(("info", f"Vergleich mit dem Grundspiel nicht möglich: {exc}"))
+                return []
+
+        def cleaned(analysis: str) -> str:
+            """Widerlegtes steht am Ende nicht mehr als Ursache da."""
+            wrong = [] if self._replaced or bugsearch.missing_evidence(analysis) else refuted(analysis)
+            if not wrong:
+                return analysis
+            left = lookup.strip(analysis, wrong)
+            self.q.put(("ai_chunk", "\n\n═══ Vergleich mit dem Grundspiel ═══\n" + "\n".join(f"- {why}" for _, why in wrong) + ("" if left else "\nDamit ist die genannte Ursache widerlegt, eine andere nennt die KI nicht.") + "\n"))
+            self.jlog("Prüfung ohne KI", "\n".join(f"- {why}" for _, why in wrong), case=case, title=title)
+            if left:
+                return left
+            self._ai_verdict = cases.NO_EVIDENCE
+            return guessed("eine Ursache. Die genannte ist widerlegt:\n" + "\n".join(f"  {why}" for _, why in wrong))
 
         def enough(analysis: str) -> bool:
             """Zählt die Antwort der lokalen KI? Ohne nachzusehen nur bei einem Textfehler, dessen Beleg schon dasteht."""
@@ -3115,7 +3147,7 @@ class App(tk.Tk):
                     self._ensure_index(*step_paths)
                 part = stages.findings(self.search, saves + self._stage_ctx, s["text"])
                 seen[:], start[0] = [evidence, part], len(self._looks)
-                current[0] = bugsearch.build_bug_prompt(desc, part, with_tools=False, task=stages.about(s["text"], n, total, whole), look=look, part=True)
+                current[0] = bugsearch.build_bug_prompt(desc, part, with_tools=False, task=stages.about(s["text"], n, total, whole), look=look, part=True, more=more)
                 answer = checked(complete, ask(complete, current[0]))
                 gap = bugsearch.missing_evidence(answer)
                 s.update(answer=gap or answer, state=stages.UNCLEAR if gap else stages.DONE)
@@ -3189,6 +3221,9 @@ class App(tk.Tk):
             return gap
 
         def job(complete):
+            return cleaned(analysed(complete))
+
+        def analysed(complete):
             put = lambda s: self.q.put(("ai_chunk", s))
             if blind:
                 put(f"({blind})\n\n")
@@ -3409,12 +3444,13 @@ class App(tk.Tk):
         case = self.case_id()
         ctx, case_text = self._bug_ctx_text, self._case_text()
         mod, game = self._paths()
-        index = self.index
+        index, more = self.index, bool(self.cfg.get("look_more", True)) and self.expert
 
         def work():
             try:
                 states = savediff.in_order([savediff.load(p) for p in paths])
-                self.q.put(("for_case", (case, "saves_done", (states, *savediff.report(states, case_text, ctx, mod, game, index)))))
+                text, facts = savediff.report(states, case_text, ctx, mod, game, index)
+                self.q.put(("for_case", (case, "saves_done", (states, text, (lookup.player(states[-1], mod, game) if more else []) + facts))))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
         threading.Thread(target=work, daemon=True).start()
@@ -3459,11 +3495,11 @@ class App(tk.Tk):
         return bugsearch.MULTIPLAYER_NOTE if self.report_page.multiplayer else ""
 
     def _save_part(self) -> str:
-        if not self._save_text:
+        if not self._save_text and not self._save_facts:
             return ""
         facts = ("## GESICHERTER BEFUND aus den Spielständen\n" + "\n".join(f"- {f}" for f in self._save_facts) + "\n\n"
                  if self._save_facts else "")
-        return facts + self._save_text[:9000] + "\n\n"
+        return facts + (self._save_text[:9000] + "\n\n" if self._save_text else "")
 
     # ---------- Stand des Falls für Claude ----------
     def _state_dirs(self) -> list[str]:
@@ -4593,7 +4629,7 @@ class App(tk.Tk):
             if eng == "ollama" or eng in cloud.PROVIDERS:
                 if look:
                     reader = localtools.Reader({"mod": mod, "stellaris": game, "fall": self.files.dir(of) if of else None},
-                                               stopped)
+                                               stopped, bool(self.cfg.get("look_more", True)))
                 try:
                     if eng == "ollama":
                         if same_server and vision and vision != model:
