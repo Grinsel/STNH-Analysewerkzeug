@@ -2105,7 +2105,6 @@
  "{} Fälle angelegt.": "Utworzone sprawy: {}.",
  "Das Berichte-Repo kennt dazu schon Nr. {}: {} ({})": "Repozytorium zgłoszeń ma już nr {} na ten temat: {} ({})",
  "Beim Start nach neuen Meldungen sehen": "Szukaj nowych zgłoszeń przy starcie",
- "Liest einmal still die öffentliche Seite des Berichte-Repos. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.": "Raz po cichu czyta publiczną stronę repozytorium zgłoszeń. Przycisk „🔄 Porównaj” pokazuje wtedy liczbę.",
  "wie heute": "jak dzisiaj",
  "frühere": "wcześniejsze",
  "Achtung: Nicht alle Läufe haben der KI dieselbe Frage gestellt, siehe Spalte „Frage“.": "Uwaga: nie we wszystkich przebiegach zadano AI to samo pytanie, patrz kolumna „Pytanie”.",

@@ -10,6 +10,7 @@ import webbrowser
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
+import autosync
 import backups
 import brand
 import cloud
@@ -434,7 +435,9 @@ class Settings(tk.Toplevel):
     def _page_cases(self, page):
         app = self.app
         self.cmb_archive = self._box(self.item(page, "Archivierte Fälle in „Meldungen“", "Ausgeblendet nennt ein Knopf über der Tabelle ihre Zahl und zeigt sie."), 18, lambda i: self._archive())
-        self.var_repo = self._switch(page, "Beim Start nach neuen Meldungen sehen", "Liest einmal still die öffentliche Seite des Berichte-Repos. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.", "repo_at_start", default=False)
+        self.var_repo = self._switch(page, "Beim Start nach neuen Meldungen sehen", "Liest still die öffentliche Seite des Berichte-Repos und schickt nichts. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.", autosync.START)
+        self.every = autosync.Choice(self.item(page, "Danach wieder nachsehen, alle", "Während einer Analyse wartet das Werkzeug damit. In deine Fälle kommt erst etwas, wenn du auf „🔄 Abgleichen“ klickst."), app)
+        self.every.pack()
         place = self.item(page, "Tags im Bug-Forum", "Mit Komma getrennt. Schon vergebene Tags in deinen Fällen bleiben.", under=True)
         self.var_tags = tk.StringVar(self, ", ".join(tags.names(app.cfg)))
         ttk.Button(place, text="Standard", command=lambda: (self.var_tags.set(", ".join(tags.DEFAULT)), self._tags())).pack(side="right", padx=(6, 0))

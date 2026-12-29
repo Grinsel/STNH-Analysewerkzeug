@@ -8423,10 +8423,6 @@
   "en": "Look for new reports at startup",
   "fi": "Etsi uusia raportteja käynnistettäessä"
  },
- "Liest einmal still die öffentliche Seite des Berichte-Repos. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.": {
-  "en": "Quietly reads the public page of the reports repo once. The “🔄 Compare” button then shows a number.",
-  "fi": "Lukee kerran hiljaa raporttirepon julkisen sivun. Painikkeessa ”🔄 Vertaa” näkyy sitten luku."
- },
  "wie heute": {
   "en": "as today",
   "fi": "kuten nyt"
@@ -13882,5 +13878,37 @@
  "✓ Fertig, danke! „{}“ ist abgeschlossen.": {
   "en": "✓ Done, thank you! “{}” is finished.",
   "fi": "✓ Valmis, kiitos! ”{}” on viimeistelty."
+ },
+ "Das Werkzeug liest beim Start und alle 30 Minuten die öffentliche Seite mit den Berichten, es schickt nichts. Abschalten geht unter ⚙ Einstellungen, „Meldungen“.": {
+  "en": "The tool reads the public page with the reports at the start and every 30 minutes, it sends nothing. You can turn this off under ⚙ Settings, “Messages”.",
+  "fi": "Työkalu lukee julkisen raporttisivun käynnistyksessä ja 30 minuutin välein, se ei lähetä mitään. Voit poistaa tämän käytöstä kohdassa ⚙ Asetukset, ”Viestit”."
+ },
+ "Liest still die öffentliche Seite des Berichte-Repos und schickt nichts. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.": {
+  "en": "Quietly reads the public page of the report repo and sends nothing. The button “🔄 Compare” then shows a number.",
+  "fi": "Lukee hiljaa raporttirepon julkisen sivun eikä lähetä mitään. Painikkeessa ”🔄 Vertaa” on sitten luku."
+ },
+ "Danach wieder nachsehen, alle": {
+  "en": "Then look again every",
+  "fi": "Katso sen jälkeen uudelleen, väli"
+ },
+ "Während einer Analyse wartet das Werkzeug damit. In deine Fälle kommt erst etwas, wenn du auf „🔄 Abgleichen“ klickst.": {
+  "en": "The tool waits with this during an analysis. Nothing goes into your cases until you click “🔄 Compare”.",
+  "fi": "Työkalu odottaa analyysin ajan. Tapauksiisi ei tule mitään ennen kuin napsautat ”🔄 Vertaa”."
+ },
+ "30 Minuten": {
+  "en": "30 minutes",
+  "fi": "30 minuuttia"
+ },
+ "6 Stunden": {
+  "en": "6 hours",
+  "fi": "6 tuntia"
+ },
+ "eigene Zahl": {
+  "en": "own number",
+  "fi": "oma luku"
+ },
+ "nie": {
+  "en": "never",
+  "fi": "ei koskaan"
  }
 }

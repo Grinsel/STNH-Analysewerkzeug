@@ -332,3 +332,9 @@ Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergr�
 - Im mehrzeiligen Feld schreibt Tab keinen Tabulator mehr. Der Editor der Testmod bleibt, wie er war.
 - Steht das nächste Feld außer Sicht, rollt die Seite hin. Das gab es schon.
 - Der Test geht in allen drei Stufen einmal rundherum, vor und zurück, und prüft, dass kein sichtbares Feld fehlt.
+
+### G243 (1.239.0)
+
+- ⚙ Einstellungen, „Meldungen“: beim Start (an) und danach alle 30 Minuten, 6 Stunden, eigene Zahl oder nie. Vorgabe sind 30 Minuten, die eigene Zahl geht ab 5 Minuten.
+- Während einer Analyse, einer Reihe oder MIDAS wartet es und holt es danach nach. Ohne Internet bleibt es still, ein Fenster geht nie auf.
+- **Auch wer das Werkzeug schon benutzt, hat es jetzt an.** Die alte Einstellung war bei allen von selbst aus, daran ließ sich nicht erkennen, wer es wirklich nicht wollte. Beim ersten Mal steht einmal unten in der Zeile, was gelesen wird und wo man es abschaltet. Bei der Wahl der Stufe steht derselbe Satz.

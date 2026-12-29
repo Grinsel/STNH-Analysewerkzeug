@@ -2105,7 +2105,6 @@
  "{} Fälle angelegt.": "{} cas créés.",
  "Das Berichte-Repo kennt dazu schon Nr. {}: {} ({})": "Le dépôt des rapports a déjà le n° {} à ce sujet : {} ({})",
  "Beim Start nach neuen Meldungen sehen": "Chercher les nouveaux rapports au démarrage",
- "Liest einmal still die öffentliche Seite des Berichte-Repos. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.": "Lit discrètement une fois la page publique du dépôt des rapports. Le bouton « 🔄 Comparer » affiche ensuite un nombre.",
  "wie heute": "comme aujourd’hui",
  "frühere": "antérieures",
  "Achtung: Nicht alle Läufe haben der KI dieselbe Frage gestellt, siehe Spalte „Frage“.": "Remarque : tous les essais n’ont pas posé la même question à l’IA, voir la colonne « Question ».",

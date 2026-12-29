@@ -2105,7 +2105,6 @@
  "{} Fälle angelegt.": "{} casos criados.",
  "Das Berichte-Repo kennt dazu schon Nr. {}: {} ({})": "O repositório de relatórios já tem o nº {} sobre isto: {} ({})",
  "Beim Start nach neuen Meldungen sehen": "Procurar novos relatórios ao iniciar",
- "Liest einmal still die öffentliche Seite des Berichte-Repos. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.": "Lê uma vez, discretamente, a página pública do repositório de relatórios. O botão “🔄 Comparar” mostra então um número.",
  "wie heute": "como hoje",
  "frühere": "anteriores",
  "Achtung: Nicht alle Läufe haben der KI dieselbe Frage gestellt, siehe Spalte „Frage“.": "Observação: nem todas as execuções fizeram a mesma pergunta à IA, veja a coluna “Pergunta”.",

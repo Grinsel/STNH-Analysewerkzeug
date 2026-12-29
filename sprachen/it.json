@@ -2105,7 +2105,6 @@
  "{} Fälle angelegt.": "{} casi creati.",
  "Das Berichte-Repo kennt dazu schon Nr. {}: {} ({})": "Nel repo segnalazioni c’è già il n. {} su questo: {} ({})",
  "Beim Start nach neuen Meldungen sehen": "Cercare nuove segnalazioni all’avvio",
- "Liest einmal still die öffentliche Seite des Berichte-Repos. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.": "Legge in silenzio la pagina pubblica del repo segnalazioni una volta. Il pulsante «🔄 Confrontare» mostra poi un numero.",
  "wie heute": "come oggi",
  "frühere": "precedenti",
  "Achtung: Nicht alle Läufe haben der KI dieselbe Frage gestellt, siehe Spalte „Frage“.": "Nota: non tutte le esecuzioni hanno posto all’IA la stessa domanda, vedi la colonna «Domanda».",

@@ -410,7 +410,6 @@ class InTheTool(AppCase):
     def test_quiet_at_the_start(self):
         def nothing():
             raise online.NotThere("weg")
-        self.assertFalse(self.app.cfg.get("repo_at_start"))  # zuerst aus
         rs.at_start(self.app, nothing)
         rs.at_start(self.app, lambda: ([row(1), row(2)], ""))
         self.wait(lambda: "(2)" in self.app.cases_page.btn_sync.cget("text"))

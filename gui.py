@@ -37,6 +37,7 @@ import activity
 import attach
 import aftergame
 import auditpage
+import autosync
 import bars
 import beginner
 import benchpage
@@ -121,7 +122,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.238.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.239.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -5201,8 +5202,7 @@ def main():
             app.after(1500, lambda: level.moved(app))
         if app.mode != "anfaenger":
             app.after(6000, lambda: app._busy or app.news_page.lbl_game.cget("text") and app.var_info.set(app.news_page.lbl_game.cget("text")))
-        if app.cfg.get("repo_at_start") is True:
-            app.after(4000, lambda: (reposync.at_start(app), reposync.editions_known(app)))
+        autosync.Clock(app).start()
         if app.cfg.get("levels_told") and not ended_badly:    # nicht zwei Fragen beim selben Start
             app.after(3000, lambda: newversion.started(app))
         app.mainloop()

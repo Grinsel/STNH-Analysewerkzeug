@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.239.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Das Werkzeug sieht beim Start und danach alle 30 Minuten von selbst im Berichte-Repo nach. Es liest nur, schickt nichts und öffnet kein Fenster. Einstellen und abschalten unter ⚙ Einstellungen, „Meldungen“."
+  ],
+  "en": [
+   "The tool looks into the report repo by itself at the start and then every 30 minutes. It only reads, sends nothing and opens no window. Change it or turn it off under ⚙ Settings, “Messages”."
+  ],
+  "fi": [
+   "Työkalu katsoo raporttirepon itse käynnistyksessä ja sen jälkeen 30 minuutin välein. Se vain lukee, ei lähetä mitään eikä avaa ikkunoita. Muuta tai poista käytöstä kohdassa ⚙ Asetukset, ”Viestit”."
+  ]
+ },
+ {
   "version": "1.238.0",
   "datum": "29.12.2026",
   "de": [

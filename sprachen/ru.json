@@ -2105,7 +2105,6 @@
  "{} Fälle angelegt.": "Создано случаев: {}.",
  "Das Berichte-Repo kennt dazu schon Nr. {}: {} ({})": "В репозитории отчётов об этом уже есть № {}: {} ({})",
  "Beim Start nach neuen Meldungen sehen": "Искать новые отчёты при запуске",
- "Liest einmal still die öffentliche Seite des Berichte-Repos. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.": "Один раз незаметно читает публичную страницу репозитория отчётов. Тогда на кнопке «🔄 Сверить» стоит число.",
  "wie heute": "как сегодня",
  "frühere": "прежние",
  "Achtung: Nicht alle Läufe haben der KI dieselbe Frage gestellt, siehe Spalte „Frage“.": "Внимание: не все прогоны задавали ИИ один и тот же вопрос, см. столбец «Вопрос».",
