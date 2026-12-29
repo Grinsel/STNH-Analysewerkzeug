@@ -8,7 +8,7 @@ Am einfachsten geht es mit dem fertigen Paket, dafür musst du nichts installier
 
 1. Öffne [die Seite mit den fertigen Paketen](https://github.com/Spock55000/STNH-Analysewerkzeug/releases/latest) und lade `ARGUS_….zip`.
 2. Rechtsklick auf die Datei, „Alle extrahieren …“. Wähle einen Ordner in deinen Dokumenten, nicht „Programme“: Dort darf das Werkzeug nichts speichern.
-3. Doppelklicke im Ordner ARGUS auf `ARGUS.bat`. Fragt Windows, ob die Datei gestartet werden darf, liegt das daran, dass sie nicht unterschrieben ist.
+3. Doppelklicke im Ordner ARGUS auf `_ARGUS_START.bat`, die erste Datei unter den Ordnern. Fragt Windows, ob die Datei gestartet werden darf, liegt das daran, dass sie nicht unterschrieben ist.
 
 Neue Versionen holst du später unter **⚙ Einstellungen** bei „Wartung“ mit **⬆ Nach neuer Version sehen …**. Deine Berichte bleiben.
 

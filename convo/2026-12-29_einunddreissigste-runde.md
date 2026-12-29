@@ -114,3 +114,19 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - Unterschieden wird auch: Ollama fehlt, oder Ollama läuft und hat nur kein Modell. Bisher hieß beides „Ollama aus“, und das Werkzeug versuchte dann bis zu 20 Sekunden, das laufende Ollama zu starten.
 - **Gemini:** Der Knopf bleibt ohne Schlüssel unsichtbar wie bisher, statt grau dazustehen. Die meisten brauchen ihn nie.
 - Der Test stellt alle sechs verlangten Zustände nach und einen siebten mit Bildmodell. Er klickt in jedem auf jeden benutzbaren KI-Knopf im Hauptfenster.
+
+### G225: Im Paket sofort sehen, was man startet (1.214.0)
+
+| | Name, der ganz oben steht | Programmcode in einen Unterordner |
+|---|---|---|
+| Man sieht | die Ordner, darunter als Erstes den Start und die Lies-mich-Datei | fast nur den Start |
+| Fälle, Bilder, Einstellungen | bleiben, wo sie sind | Das Werkzeug legt sie neben seinen Code. Sie zögen mit um, oder viele Stellen müssten geändert werden |
+| `Starten.bat` und Fork | unverändert | Der Code läge im Repo woanders als im Paket |
+| Pakete mit 1.211.0 und 1.212.0 | nehmen die neue Version an | **lehnen sie ab:** Sie verlangen `gui.py` im obersten Ordner |
+
+**Gebaut ist der erste Weg.** Der zweite verstößt gegen F5 und ließe deine Tester mit altem Paket stehen.
+
+- `_ARGUS_START.bat` ist die erste Datei, `_README_LIESMICH.txt` die zweite. Der Explorer zeigt Ordner immer davor, das lässt sich nicht ändern. Ein Test sortiert mit derselben Funktion wie der Explorer.
+- In der Lies-mich-Datei steht zuerst auf Englisch, dann auf Deutsch: entpacken, was man doppelklickt, wo Fälle, Bilder und Einstellungen liegen und wie eine neue Version kommt.
+- `ARGUS.bat` bleibt, weil Verknüpfungen darauf zeigen können und ältere Pakete sie in jeder neuen Version verlangen. Beide tun dasselbe.
+- **Geprüft:** Mit dem echten Programmcode von 1.211.0 wurde ein Ordner mit Fällen auf dieses Paket gebracht. Alle Fälle waren danach noch da. Die Starts `_ARGUS_START.bat`, `ARGUS.bat` und `Starten.bat` probiert der Test auf GitHub mit dem fertigen Paket.

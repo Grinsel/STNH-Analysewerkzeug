@@ -23,5 +23,7 @@ __pycache__/
 # Nur im Paket ohne Python-Installation (package.py)
 /python_*/
 /ARGUS.bat
+/_ARGUS_START.bat
+/_README_LIESMICH.txt
 /paket.json
 /_neu/

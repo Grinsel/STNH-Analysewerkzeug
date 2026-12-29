@@ -3,7 +3,7 @@
 > Die Anleitungen für Anfänger, Fortgeschrittene und Experten stehen in **ANLEITUNG.md**. Diese Datei hier ist ein älteres Nachschlagewerk, im Zweifel gelten die Anleitungen.
 
 Der Mod-Ordner wird **nur gelesen**, Fork bekommt also keine Änderungen zu sehen.
-Start: Doppelklick auf `Starten.bat` (fehlt Python, sagt sie, wo es das gibt), im Paket ohne Python-Installation auf `ARGUS.bat`. Nur Python-Standardbibliothek.
+Start: Doppelklick auf `Starten.bat` (fehlt Python, sagt sie, wo es das gibt), im Paket ohne Python-Installation auf `_ARGUS_START.bat`. Nur Python-Standardbibliothek.
 **⚙ Einstellungen** oben rechts: Sprache, Farbe (Hell, Hellgrau, Grau, Schwarz, Dunkelblau, Sternentag, Sternennacht), Form (Klassisch, Eckig, Rund), Icon (Fadenkreuz, Ring) und alle Ordner. Wird sofort gespeichert.
 
 ## Reiter „🔎 Fehlersuche“ – Spielfehler aus einer Beschreibung finden

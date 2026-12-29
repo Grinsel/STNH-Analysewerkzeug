@@ -1,5 +1,7 @@
 """
 Baut das Paket für PCs ohne Python: ein Ordner ARGUS mit dem Werkzeug, einem eigenen Python und ARGUS.bat, dazu die Prüfsumme.
+Ganz oben unter den Dateien stehen _ARGUS_START.bat und eine kurze Lies-mich-Datei (FIRST), denn daneben liegen über hundert andere. Der Code bleibt trotzdem in diesem Ordner:
+Er legt Fälle und Einstellungen neben sich ab, und ältere Pakete nehmen nur eine neue Version an, in der gui.py und ARGUS.bat dort liegen.
 
   python package.py <Zielordner> [vorhandenes Zip von python.org]
 
@@ -43,6 +45,40 @@ echo   Rechtsklick auf die Zip-Datei, "Alle extrahieren".
 echo.
 pause
 """).replace("\n", "\r\n")
+README = """A.R.G.U.S.
+==========
+
+ENGLISH
+
+  1. Unpack everything first: right-click the zip file, "Extract All".
+  2. Double-click _ARGUS_START.bat
+     You do not need Python or anything else. Windows may ask once whether
+     you want to run it.
+
+  Your cases are in the folder "faelle", their pictures and saves in
+  "fallordner". Both appear with your first case. Settings are in
+  "einstellungen.json". To move to another PC, copy the whole ARGUS folder.
+
+  New version: Settings, "Maintenance", "Look for a new version".
+  Your cases stay where they are.
+
+
+DEUTSCH
+
+  1. Zuerst alles entpacken: Rechtsklick auf die Zip-Datei, "Alle extrahieren".
+  2. _ARGUS_START.bat doppelt anklicken
+     Du brauchst kein Python und auch sonst nichts. Vielleicht fragt Windows
+     einmal nach, ob du die Datei ausführen willst.
+
+  Deine Fälle liegen im Ordner "faelle", ihre Bilder und Spielstände in
+  "fallordner". Beide entstehen mit dem ersten Fall. Die Einstellungen stehen
+  in "einstellungen.json". Für einen anderen PC den ganzen Ordner ARGUS kopieren.
+
+  Neue Version: Einstellungen, "Wartung", "Nach neuer Version sehen".
+  Deine Fälle bleiben, wo sie sind.
+""".replace("\n", "\r\n")
+# Der Unterstrich stellt sie im Explorer vor alle anderen Dateien. ARGUS.bat bleibt daneben: Verknüpfungen zeigen darauf, und ältere Pakete verlangen sie in jeder neuen Version
+FIRST = {"_ARGUS_START.bat": START.encode("ascii"), "_README_LIESMICH.txt": README.encode("utf-8-sig"), "ARGUS.bat": START.encode("ascii")}
 
 
 def tool(root: Path = ROOT) -> dict[str, bytes]:
@@ -85,7 +121,7 @@ def pack(files: dict[str, bytes], target: Path) -> Path:
 
 
 def main(args: list[str]) -> None:
-    out = pack(tool() | python(Path(args[1]) if len(args) > 1 else None) | {"ARGUS.bat": START.encode("ascii")}, Path(args[0]))
+    out = pack(tool() | python(Path(args[1]) if len(args) > 1 else None) | FIRST, Path(args[0]))
     print(out, f"{out.stat().st_size / 1_048_576:.1f} MB")
 
 

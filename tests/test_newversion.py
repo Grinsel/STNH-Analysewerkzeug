@@ -1,8 +1,10 @@
 """Paket ohne Python-Installation (package.py) und neue Version einspielen (newversion.py). Start: python -m unittest discover tests"""
+import fnmatch
 import hashlib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -109,7 +111,7 @@ class Put(unittest.TestCase):
     def test_own_folders_are_all_known(self):
         lines = [x.strip("/") for x in (Path(nv.__file__).parent / ".gitignore").read_text(encoding="utf-8").splitlines() if x and not x.startswith("#")]
         for x in lines:
-            if x not in ("benchmarks/ergebnisse", "__pycache__", "*.pyc", "python_*", nv.START, nv.LIST):
+            if x not in ("benchmarks/ergebnisse", "__pycache__", "*.pyc", "python_*", nv.LIST, *pk.FIRST):
                 self.assertFalse(nv.fine(x.replace("*", "x")), x)
 
 
@@ -147,6 +149,36 @@ class Package(unittest.TestCase):
         self.assertTrue(all(map(nv.fine, files)))
         self.assertFalse([n for n in files if n.startswith(("tests/", "convo/", ".git"))])
 
+    @unittest.skipUnless(sys.platform == "win32", "Reihenfolge im Explorer von Windows")
+    def test_the_start_is_the_first_file_one_sees(self):
+        """So sortiert der Explorer: erst die Ordner, dann die Dateien, nach StrCmpLogicalW."""
+        import ctypes
+        import functools
+        cmp = ctypes.WinDLL("shlwapi").StrCmpLogicalW
+        cmp.argtypes = [ctypes.c_wchar_p, ctypes.c_wchar_p]
+        try:
+            files = pk.tool()
+        except (OSError, subprocess.SubprocessError):
+            self.skipTest("kein Git")
+        top = sorted({n for n in (*files, *pk.FIRST, pk.LIST, "einstellungen.json", "testplan.json") if "/" not in n}, key=functools.cmp_to_key(cmp))
+        self.assertEqual(top[:2], ["_ARGUS_START.bat", "_README_LIESMICH.txt"])
+
+    def test_the_first_words_are_true(self):
+        text = pk.FIRST["_README_LIESMICH.txt"].decode("utf-8-sig")
+        self.assertEqual((text.count("_ARGUS_START.bat"), text.count('"faelle"'), text.count('"fallordner"'), text.count('"einstellungen.json"')), (2, 2, 2, 2))
+        self.assertTrue({"faelle", "fallordner", "einstellungen.json"} <= set(nv.OWN))
+
+    def test_older_packages_accept_the_new_one(self):
+        """Der Knopf in 1.211.0 und 1.212.0 prüft mit seinen eigenen Regeln. Was hier steht, darf sich darum nie ändern."""
+        home = ("faelle", "fallordner", "vorschlaege", "testplan*.json", "einstellungen.json", "bugreports", "screenshots", "staende", "grosspruefung", "prompts", "debug", "grundspiel", "testmod_archiv", "_sicherung_*", "_neu", ".git", "*.sav", "*.log")
+        try:
+            names = [*pk.tool(), *pk.FIRST]
+        except (OSError, subprocess.SubprocessError):
+            self.skipTest("kein Git")
+        self.assertTrue({"gui.py", "ARGUS.bat"} <= set(names))
+        self.assertEqual((pk.TOP, pk.LIST), ("ARGUS", "paket.json"))
+        self.assertEqual([n for n in names if any(fnmatch.fnmatch(n.split("/")[0].lower(), o) for o in home) or re.search(r'[\\:*?"<>|]|~\d', n)], [])
+
     def test_a_wrong_python_is_never_packed(self):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "p.zip").write_bytes(b"falsch")
@@ -168,7 +200,7 @@ class WithoutPython(unittest.TestCase):
     def test_unpack_start_and_find_a_case(self):
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
             root = Path(d).resolve() / "Ordner mit Leerzeichen & Ümlaut"
-            out = pk.pack(pk.tool() | pk.python() | {"ARGUS.bat": pk.START.encode("ascii")}, root)
+            out = pk.pack(pk.tool() | pk.python() | pk.FIRST, root)
             print("Paket:", out.name, f"{out.stat().st_size / 1_048_576:.1f} MB")
             nv.look(out.read_bytes())
             with zipfile.ZipFile(out) as z:
@@ -184,7 +216,7 @@ class WithoutPython(unittest.TestCase):
             self.assertEqual(seen.returncode, 0, seen.stderr)
             self.assertIn("pythonw.exe", seen.stdout)
             self.assertIn("Von außen", seen.stdout)
-            for bat in ("ARGUS.bat", "Starten.bat"):             # der alte Weg findet hier kein Python und nimmt dann das mitgelieferte
+            for bat in ("_ARGUS_START.bat", "ARGUS.bat", "Starten.bat"):             # der alte Weg findet hier kein Python und nimmt dann das mitgelieferte
                 with self.subTest(bat=bat):
                     subprocess.run([rf"{system}\System32\cmd.exe", "/c", bat], cwd=home, env=env, timeout=60, stdin=subprocess.DEVNULL)
                     self._runs(home, env)

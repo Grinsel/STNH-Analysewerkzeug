@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.214.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Im Paket ohne Python steht der Start jetzt ganz oben unter den Dateien: `_ARGUS_START.bat`, daneben eine kurze Lies-mich-Datei auf Englisch und Deutsch. `ARGUS.bat` geht weiter."
+  ],
+  "en": [
+   "In the package without Python the start is now the first of the files: `_ARGUS_START.bat`, next to a short read-me in English and German. `ARGUS.bat` still works."
+  ],
+  "fi": [
+   "Ilman Pythonia toimivassa paketissa käynnistystiedosto on nyt tiedostoista ensimmäisenä: `_ARGUS_START.bat`, ja sen vieressä on lyhyt lueminut-tiedosto englanniksi ja saksaksi. `ARGUS.bat` toimii edelleen."
+  ]
+ },
+ {
   "version": "1.213.0",
   "datum": "29.12.2026",
   "de": [
