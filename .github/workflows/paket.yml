@@ -1,3 +1,4 @@
+# Ersetzt .github/workflows/paket.yml. Bitte selbst übernehmen, siehe Rundenbrief 31, Abschnitt „Dateien für .github“.
 name: Paket
 
 on:
@@ -20,7 +21,17 @@ jobs:
       - run: python -X utf8 -m unittest -v test_newversion test_guard
         env:
           PYTHONPATH: tests
-      - run: python -X utf8 package.py fertig
+      - id: vorher                       # die letzte veröffentlichte Version, leer = noch keine
+        shell: bash
+        run: |
+          tag="$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // ""')"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+      - run: python -X utf8 package.py fertig --since "$env:VORHER"
+        env:
+          VORHER: ${{ steps.vorher.outputs.tag }}
       - uses: actions/upload-artifact@v7
         with:
           name: paket
@@ -43,8 +54,11 @@ jobs:
           cd fertig
           sha256sum --check *.sha256
           version="$(ls ARGUS_*.zip | sed -E 's/^ARGUS_([0-9.]+)\.zip$/\1/')"
-          printf '**Download:** `ARGUS_%s.zip`, unpack all of it, double-click `ARGUS.bat`. No Python needed.\n\nSHA-256: `%s`\n' "$version" "$(cut -d' ' -f1 *.sha256)" > ../text.md
-          gh release create "v$version" ARGUS_*.zip ARGUS_*.sha256 --draft --target "$GITHUB_SHA" --title "A.R.G.U.S. $version" --notes-file ../text.md
+          if gh release list --limit 200 --json tagName --jq '.[].tagName' | grep -qxF "v$version"; then
+            echo "::error::Zu Version $version gibt es unter Releases schon eine Veröffentlichung oder einen Entwurf. Einen alten Entwurf dort löschen und diesen Ablauf noch einmal starten. Ist die Version schon veröffentlicht, braucht es zuerst eine neue Versionsnummer."
+            exit 1
+          fi
+          gh release create "v$version" ARGUS_*.zip ARGUS_*.sha256 --draft --target "$GITHUB_SHA" --title "A.R.G.U.S. $version" --notes-file text.md
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

@@ -1,0 +1,49 @@
+# Diese Datei gehört nach .github/workflows/anleitung.yml. Bitte selbst anlegen, siehe Rundenbrief 31, Abschnitt „Dateien für .github“.
+# Baut aus den Dateien im Ordner anleitung die Webseite und veröffentlicht sie über GitHub Pages dieses Repos.
+name: Anleitung
+
+on:
+  push:
+    branches: [master]
+    paths: ["anleitung/**", "guidesite.py", "gui.py", "sprachen.json", "sprachen/**", "icons/argus-fadenkreuz-128.png", ".github/workflows/anleitung.yml"]
+  workflow_dispatch:                 # auch von Hand: Actions, Anleitung, Run workflow
+
+permissions:
+  contents: read
+
+concurrency:
+  group: anleitung
+  cancel-in-progress: true
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -X utf8 -m unittest -v test_guidesite
+        env:
+          PYTHONPATH: tests
+      - run: python -X utf8 guidesite.py seite
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: seite
+
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write                   # nur dieser Teil darf veröffentlichen, und er führt nichts aus dem Repo aus
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.seite.outputs.page_url }}
+    steps:
+      - id: seite
+        uses: actions/deploy-pages@v5
