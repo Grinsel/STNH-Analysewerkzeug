@@ -277,7 +277,8 @@ class InTheTool(AppCase):
         self.assertEqual(len(self.prompts), 2)                                                # einmal darf sie nachbessern und erfährt, warum
         self.assertIn("genauso verschachtelt wie im Grundspiel (stellaris/common/situations/storm.txt:5)", self.prompts[1])
         self.assertEqual((self.app._last_bug_analysis, self.app._verdict), ("", cases.NO_EVIDENCE))
-        self.assertIn("Die genannte ist widerlegt", self.app.txt_bug_ai.get("1.0", "end"))
+        self.assertIn("Die genannte ist widerlegt", self.app.txt_bug_de.get("1.0", "end"))
+        self.assertIn("Damit ist die genannte Ursache widerlegt", self.app.txt_bug_ai.get("1.0", "end"))
 
     def test_the_rest_of_the_cause_stays(self):
         self.run_it("### Ursache\nIn common/situations/fog.txt, Zeile 13 ist `triggered_modifier` falsch verschachtelt. Vermutung: Die Bedingung in Zeile 14 trifft bei diesem Reich nie zu, darum wirkt der Bonus nicht.\n### Lösung\nx\n")
