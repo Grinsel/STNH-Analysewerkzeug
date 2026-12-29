@@ -423,3 +423,70 @@ Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergr�
 1. **Was zuerst testen?** Eine Reihenfolge der Änderungen nach Folgen: Events und Karten vor Texten, dazu alles, wozu es schon Berichte gab. Als Knopf „In den Testplan übernehmen“.
 2. **Wer hat es zuletzt geändert?** Bei einer Änderung den letzten Commit dazu nennen, mit Datum und Betreff. Nur bei Quellen mit Git, und beim Entwicklungsstand nie in der Zusammenfassung.
 3. **Fehlende Texte:** Neue Objekte ohne englischen oder deutschen Text gleich markieren. Das findet die Lokalisierung heute erst danach.
+
+### G251: Testpool, nur beschrieben
+
+**Kurz:** Der Pool ist eine Liste von Testplänen im Berichte-Repo, wie es sie heute schon gibt. Neu ist, dass jeder sagen kann „das teste ich“ und dass alle es sehen. Gebaut ist nichts.
+
+**Ablauf für einen Tester**
+
+1. Im Testplan auf „🌐 Testpool …“ klicken. Die Liste zeigt je Punkt: Titel, Reich, wer ihn gerade testet und seit wann, und was bisher herauskam.
+2. „Das teste ich“ wählen. Das Werkzeug sieht zuerst frisch auf GitHub nach, ob ihn inzwischen jemand hat, und zeigt den Kommentar, der gleich hinausgeht. Erst der Knopf darin schickt ihn ab. Der Punkt steht danach im eigenen Testplan.
+3. Testen und wie heute abhaken: passt, Fehler, nicht prüfbar. Aus „Fehler“ wird wie heute ein Entwurf.
+4. „Ergebnis melden …“ zeigt wieder den Kommentar vorher. Mehrere Ergebnisse gehen in einem Kommentar hinaus. Bei „Fehler“ kommt die Nummer des Berichts dazu, sobald es ihn gibt.
+5. „Zurückgeben“ geht jederzeit.
+
+**Ablauf für einen Entwickler:** Testplan anlegen wie heute, über das Formular des Berichte-Repos. Mehr braucht es nicht. Wer eine neue Runde will, schreibt einen neuen Plan.
+
+**Was im Kommentar steht:** englische Zeilen, die auch ein Mensch ohne das Werkzeug tippen kann, so wie heute `works now`:
+
+```
+Taking: 1.2, 1.4
+Giving back: 1.4
+Result 1.2: passed | failed | cannot test (Mod 7e555e79) see #123
+```
+
+**Regeln**
+
+- **Zwei nehmen dasselbe:** Beide stehen dort, der Frühere zuerst. Niemand wird ausgesperrt, zwei Ergebnisse schaden nicht.
+- **Es tut sich nichts:** 14 Tage nach dem letzten Lebenszeichen gilt der Punkt wieder als frei. Der Name bleibt sichtbar, mit „seit 20 Tagen still“. Wer weitermacht, schreibt noch einmal `Taking`.
+- **Wer darf was:** Annehmen und Ergebnisse melden kann jeder mit einem GitHub-Konto. Zurückgeben wirkt nur für einen selbst. Leute mit Rechten im Repo können einen Punkt für alle schließen.
+- **Ein Ergebnis ändert keinen Status eines Berichts.** Das bleibt bei `works now` und bei euch.
+
+**Was das Berichte-Repo braucht (Claude von Spock)**
+
+- `plans.py` liest die Kommentare eines Testplans und macht daraus je Punkt: wer testet, seit wann, Ergebnisse mit Name und Mod-Version. Nur Zeilen am Zeilenanfang, nicht in Zitaten oder Codeblöcken, und nur Nummern, die es im Plan gibt.
+- `bugs.json` bekommt das je Punkt dazu, zum Beispiel `"takers": [{"by", "since"}]` und `"results": [{"by", "date", "result", "mod", "report"}]`. Ältere Fassungen des Werkzeugs übergehen das.
+- Die Seite des Testplans zeigt es an.
+- Die Nummern der Punkte müssen fest bleiben. Heute kann man sie im Plan ändern, dann zeigte ein alter Kommentar auf den falschen Punkt. Vorschlag: Steht der Titel nicht mehr unter dieser Nummer, gilt das Ergebnis als „zu einer alten Fassung des Plans“.
+
+**Was das Werkzeug braucht:** ein Fenster für den Pool, die Vorschau, das Nachsehen vor dem Annehmen und einen Merker, welcher Punkt des Testplans aus welchem Plan stammt. Den Merker gibt es schon.
+
+**Größe:** im Werkzeug etwa wie G250, im Berichte-Repo klein bis mittel. Reihenfolge: erst das Repo, dann das Werkzeug.
+
+**Bitte entscheiden:** Sind 14 Tage recht? Sollen Ergebnisse ohne Kommentar an euch vorbeigehen oder eine Benachrichtigung auslösen? Jeder Kommentar benachrichtigt sonst alle, die dem Plan folgen.
+
+### G252: Zugang für KIs zum Nachsehen (MCP), nur ein Vorschlag
+
+**Was Grinsel meint:** Claude Code und Codex laufen in der Kommandozeile. Sie sollen **das Werkzeug selbst** prüfen können, während es läuft: Was zeigt das Fenster, was steht im Protokoll, warum ging etwas nicht?
+
+**Nutzen:** Heute rät eine KI anhand des Codes, oder ein Mensch beschreibt ihr, was er sieht. Drei der vier Fehler, mit denen diese Runde begann (falscher Bericht, rotes Feld ohne Hinweis, Knopf ohne Antwort), waren Fehler am laufenden Fenster. Mit dem Zugang sähe eine KI das Fenster und das Protokoll direkt. Gedacht ist er für alle, die am Werkzeug bauen, nicht für Tester.
+
+**Was die KI sehen dürfte**
+
+- Fassung, Stufe, Sprache und welche Ordner gefunden wurden (Ja oder Nein, keine Pfade)
+- den Aufbau des Fensters: welche Knöpfe da sind, wie sie heißen, ob sie gesperrt sind und warum
+- das Protokoll und Programmfehler, in derselben geschwärzten Form wie bei „Problem melden“
+
+**Was nicht:** Inhalte von Fällen, Berichten und Spielständen, Bilder, Schlüssel und Anmeldungen, der Entwicklungsstand. Kein Klick, kein Tippen, kein Schreiben, nichts Richtung Internet.
+
+**Wie es sicher bleibt**
+
+- Aus als Vorgabe. Einschalten in den Einstellungen, es gilt nur, bis das Werkzeug zugeht. Solange es an ist, steht unten im Fenster ein Zeichen.
+- **Kein offener Anschluss im Netz.** Die KI startet ein kleines Programm, das über eine Datei im Ordner des Werkzeugs mit ihm spricht. So kommt keine Webseite und kein anderer Rechner heran.
+- Jede Frage der KI steht im Protokoll.
+- **Eine Grenze:** Was die KI liest, geht an ihren Anbieter. Darum die Schwärzung, und darum bleiben Fälle draußen. Texte im Protokoll können von anderen stammen. Die KI darf sie nicht als Anweisung verstehen, deshalb kann der Zugang selbst auch nichts auslösen.
+
+**Aufwand:** mittel, etwa zwei Pull Requests: erst Auskunft und Schwärzung, dann der Anschluss für MCP. Nur mit der Standardbibliothek machbar, denn MCP über die Kommandozeile ist JSON, Zeile für Zeile.
+
+**Kleinerer Anfang:** ein Knopf „Zustand für eine KI kopieren“, der genau diese Auskunft als Text in die Zwischenablage legt. Das ist ein kleiner Pull Request, braucht keinen dauernden Zugang und zeigt, ob die Auskunft überhaupt hilft. **Das würde ich zuerst machen.**
