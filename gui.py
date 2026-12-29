@@ -826,10 +826,10 @@ class App(tk.Tk):
         for b in list(self.ai_parts):
             b.follow()
             b.show()
-        for engine, badge in self.badges.items():            # Schlüssel eingetragen oder gelöscht
+        for engine in self.badges:                           # Schlüssel eingetragen oder gelöscht
             if ais.online(engine) and self.engines_known:
                 on = ais.there(self, engine)
-                badge.configure(text=f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden", foreground=self.pal["ok" if on else "bad"])
+                self.say_badge(engine, f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden", self.pal["ok" if on else "bad"])
         self.shelf.show(self.expert)
         for engine, b in self.btn_cloud.items():
             shown = any(b in g for g in self.ai_row.groups)
@@ -1151,9 +1151,13 @@ class App(tk.Tk):
         for engine, badge in self.badges.items():
             badge.gate = lambda engine=engine: ais.used(self, engine)
         self.shelf.add(*self.badges.values())
+        self.badge_said: dict[str, str] = {}                # der ganze Satz, im schmalen Fenster steht nur das Zeichen und der Name da
+        self.badge_tips = {}
         for engine, badge in self.badges.items():
-            tip(badge, "Klick: „Experte einrichten“ öffnen").configure(cursor="hand2")
+            self.badge_tips[engine] = tip(badge.configure(cursor="hand2") or badge, "")._tip
             badge.bind("<Button-1>", lambda e, engine=engine: setupwin.show(self, engine if engine == ais.CHATGPT else aibutton.lacks(self, engine) or engine))
+        for seq in ("<Configure>", "<Map>"):                 # auch, wenn das Fenster erst später zu sehen ist
+            logf.bind(seq, lambda e: e.widget is logf and self.fit_badges(), add="+")
         self._wrapped(ttk.Label(logf, textvariable=self.var_info, style="Muted.TLabel")).pack(side="left", fill="x", expand=True)
         self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Protokoll“
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
@@ -4711,24 +4715,46 @@ class App(tk.Tk):
         self.cmb_model.configure(values=models or [], state="disabled" if self._no_model else "normal")
         if models:
             self.cmb_model.set(name if name in models else models[0])
-            self.lbl_ollama.configure(text="● Ollama bereit", foreground=p["ok"])
+            self.say_badge(ais.LOCAL, "● Ollama bereit", p["ok"])
         elif known:
             self._own_model = name                           # die Einstellung bleibt, nur die Anzeige sagt, was ist
             self.cmb_model.set(tr("kein Modell da"))
-            self.lbl_ollama.configure(text="○ Ollama ohne Modell" if self.ollama_runs else "○ Ollama aus", foreground=p["bad"])
+            self.say_badge(ais.LOCAL, "○ Ollama ohne Modell" if self.ollama_runs else "○ Ollama aus", p["bad"])
         else:
-            self.lbl_ollama.configure(text="Ollama: wird geprüft …", foreground=p["muted"])
+            self.say_badge(ais.LOCAL, "Ollama: wird geprüft …", p["muted"])
         if hasattr(self, "cases_page"):
             self.cases_page.show_models()
-        for engine, badge in self.badges.items():
+        for engine in self.badges:
             if not ais.local(engine):
                 on = has_claude if engine == ais.CLAUDE else ais.there(self, engine)
-                badge.configure(text=f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden" if known else f"{ais.get(engine).name}: wird geprüft …", foreground=p["ok"] if on else p["bad"] if known else p["muted"])
+                self.say_badge(engine, f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden" if known else f"{ais.get(engine).name}: wird geprüft …", p["ok"] if on else p["bad"] if known else p["muted"])
         for b in list(self.ai_parts):
             b.show()
         if self._codex_shown != self.codex_state:            # nur dann: Das hier läuft auch bei jedem neuen Fenster, und cloud_changed setzt den Prüfer neu
             self._codex_shown = self.codex_state
             self.cloud_changed()
+
+    def say_badge(self, engine: str, text: str, colour: str):
+        self.badge_said[engine] = text
+        self.badges[engine].configure(foreground=colour)
+        self.badge_tips[engine].text = "\n".join((tr(text), tr("Klick: „Experte einrichten“ öffnen")))
+        self.fit_badges()
+
+    def fit_badges(self):
+        """Der ganze Satz, wenn alle nebeneinander passen und für die Meldung links noch Platz bleibt. Sonst Zeichen und Name."""
+        shown = [e for e, b in self.badges.items() if e in self.badge_said and b.gate()]
+        if not shown or not self.log_row.winfo_ismapped():
+            return
+        others = sum(w.winfo_reqwidth() + int(6 * self.scale) for w in self.log_row.pack_slaves() if w not in self.badges.values() and isinstance(w, ttk.Button))
+        face = tkfont.Font(self, ("Segoe UI", 10, "bold"))
+        need = sum(face.measure(tr(self.badge_said[e])) + int(20 * self.scale) for e in shown)
+        short = need + others + int(260 * self.scale) > self.log_row.winfo_width()
+        for e in shown:
+            text = self.badge_said[e]
+            if short:
+                text = f"{text[0] if text[0] in '●○' else '…'} {'Ollama' if ais.local(e) else ais.get(e).name}"
+            if self.badges[e].cget("text") != tr(text):
+                self.badges[e].configure(text=text)
 
     def model(self) -> str:
         """Eingestelltes lokales Modell. Ist gerade keines da, steht in der Auswahl nur ein Hinweis, das hier ist weiter die Einstellung."""
