@@ -28,6 +28,7 @@ import proof
 import pullcase
 import report as rp
 import refuse
+import role
 import signin
 import signwin
 import whose
@@ -341,6 +342,9 @@ class Window(signwin.Signing, tk.Toplevel):
         self.close()
 
     def form(self):
+        if role.told(self.head + "\n" + by_hand(self.r)):     # derselbe Riegel wie in signin.Account, dieser Weg geht daran vorbei
+            self.lbl.configure(text=role.SECRET)
+            return
         self.app.copy_str(by_hand(self.r))
         webbrowser.open(FORM + urllib.parse.quote(self.head[:200]))
         self.lbl.configure(text="Das Formular geht im Browser auf. Dein Text liegt in der Zwischenablage, füge ihn dort bei „Problem“ ein (Strg + V).")

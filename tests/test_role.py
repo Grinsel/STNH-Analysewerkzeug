@@ -14,6 +14,7 @@ import role  # noqa: E402
 import setupwin  # noqa: E402
 import signin  # noqa: E402
 import standfolder  # noqa: E402
+import tellrepo  # noqa: E402
 import trouble  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -120,6 +121,18 @@ class InTheTool(AppCase):
         self.assertTrue(w.dev.winfo_manager() and role.told("hidden-mod-dev"))
         app.copy_str("steht in hidden-mod-dev")
         self.assertIn("nicht öffentlich", app.var_info.get())
+
+    def test_the_form_in_the_browser_is_barred_too(self):
+        role.keep({"dev_root": str(self.dev)})
+        said = mock.Mock()
+        win = mock.Mock(app=self.app, head="Something", r=None, lbl=said)
+        with mock.patch.object(tellrepo, "by_hand", lambda r: "seen in hidden-mod-dev"), mock.patch.object(tellrepo.webbrowser, "open") as opened, mock.patch.object(self.app, "copy_str") as copied:
+            tellrepo.Window.form(win)
+            self.assertFalse(opened.called or copied.called)
+            said.configure.assert_called_once_with(text=role.SECRET)
+            role.keep({})
+            tellrepo.Window.form(win)
+            self.assertTrue(opened.called and copied.called)
 
     def test_the_development_state_is_never_the_mod(self):
         app = self.app
