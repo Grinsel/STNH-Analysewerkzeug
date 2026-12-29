@@ -338,3 +338,15 @@ Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergr�
 - ⚙ Einstellungen, „Meldungen“: beim Start (an) und danach alle 30 Minuten, 6 Stunden, eigene Zahl oder nie. Vorgabe sind 30 Minuten, die eigene Zahl geht ab 5 Minuten.
 - Während einer Analyse, einer Reihe oder MIDAS wartet es und holt es danach nach. Ohne Internet bleibt es still, ein Fenster geht nie auf.
 - **Auch wer das Werkzeug schon benutzt, hat es jetzt an.** Die alte Einstellung war bei allen von selbst aus, daran ließ sich nicht erkennen, wer es wirklich nicht wollte. Beim ersten Mal steht einmal unten in der Zeile, was gelesen wird und wo man es abschaltet. Bei der Wahl der Stufe steht derselbe Satz.
+
+### G244 (1.240.0 und 1.241.0)
+
+**Drei Pull Requests:** erst die gemeinsame Stelle ohne sichtbare Änderung (`ais.py`, 1.240.0), dann die Wahl (1.241.0), MIDAS folgt als dritter.
+
+- **⚙ Einstellungen, „KI“:** je KI ein Haken, dazu Hauptkraft und Prüfer 1 bis 3. „Ich benutze keine lokale KI“ steht extra darunter. „↺ Wie von Anfang an“ stellt alles zurück.
+- **Ohne lokale KI** verschwinden Modellauswahl, Benchmarks, die Anzeige „Ollama“ und die lokalen Knöpfe. Ollama wird weder gesucht noch gestartet, und die Prüfung der Einrichtung meldet nicht mehr, dass etwas fehlt.
+- **Knöpfe:** Mit eigener Reihenfolge steht dort die Hauptkraft, die übrigen sind im Menü „Andere KI“. Das gilt für Fehlersuche, Meldungen, Lokalisierung, Übersetzen, Nachfragen, Entwickler-Verlauf, Zusammenfassen, Vorsortieren, Editor der Testmod und Regelentwurf.
+- **Bilder** liest nur eine KI mit eigenem Programm, zurzeit Claude. Gemini bekommt über diesen Weg keine Bilder.
+- **Prüfer 2 und 3** springen ein, wenn der davor ausfällt, zum Beispiel weil sein Kontingent leer ist. Kostet der nächste etwas, wird vorher gefragt. In einer Reihe springt keiner ein, der nicht schon vorher genannt war.
+- **Nachfragen:** Den bisherigen Verlauf kennt nur Claude. Andere bekommen den Fall mit der letzten Analyse neu.
+- **Nicht umgestellt** ist die Anleitung. Sie nennt weiter „Lokal analysieren“ und „Mit Claude analysieren“, das stimmt für alle, die nichts umstellen.
