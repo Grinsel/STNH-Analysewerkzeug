@@ -84,7 +84,7 @@ class Missing(AppCase):
         app = self.app
         self.assertFalse(app.engines_known)
         self.assertFalse([b for b in self.parts() if b.needs != "gemini" and b.instate(["disabled"])])      # der Knopf für Gemini ist ohne Schlüssel gar nicht zu sehen
-        self.assertIn("wird geprüft", app.lbl_ollama.cget("text"))
+        self.assertIn("wird geprüft", app.badge_said["ollama"])
 
     def test_a_state_set_elsewhere_does_not_wake_it(self):
         b = self.app.btn_bug_local

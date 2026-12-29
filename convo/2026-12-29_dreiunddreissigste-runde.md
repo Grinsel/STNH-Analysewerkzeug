@@ -375,6 +375,6 @@ Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergr�
 
 ### G246 (1.244.0)
 
-- **Leiste unten:** jede KI, die man benutzt, mit Zeichen und Wort: „● Claude: bereit“ oder rot „○ ChatGPT: nicht verbunden“. Bei Ollama steht wie bisher genauer, was ist. Ein Klick führt zum passenden Schritt der Einrichtung. Abgewählte stehen nicht da, so wie ihr es vorschlagt.
+- **Leiste unten:** jede KI, die man benutzt, mit Zeichen und Wort: „● Claude: bereit“ oder rot „○ ChatGPT: nicht verbunden“. Bei Ollama steht wie bisher genauer, was ist. Ein Klick führt zum passenden Schritt der Einrichtung. Abgewählte stehen nicht da, so wie ihr es vorschlagt. Im schmalen Fenster stehen nur Zeichen und Name, der ganze Satz kommt beim Darüberfahren.
 - **Weinrot** sind überall Abbrechen, Anhalten, Verwerfen und Löschen (31 Knöpfe). „Schließen“ bleibt neutral, ebenso ✕ zum Herausnehmen eines Anhangs und „Alle Filter löschen“, denn da geht nichts verloren. Ein Test findet jeden neuen Knopf dieser Art, der die Farbe nicht hat.
 - **Bei Farbschwäche** gilt dasselbe dunkle Violett wie beim Schild „abgelehnt“. Alle Farben des Werkzeugs sind auf Lesbarkeit nachgerechnet, die neuen Knöpfe mit einem Kontrast von mindestens 7 zu 1.
