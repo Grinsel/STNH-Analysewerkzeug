@@ -10,7 +10,7 @@ from __future__ import annotations
 import tkinter as tk
 import webbrowser
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, ttk
 
 import bugsearch
 import cases as cs
@@ -444,7 +444,6 @@ class BeginnerPage(ttk.Frame):
     def next(self):
         app = self.app
         if app.hindered():
-            messagebox.showinfo("Fehler melden", app.why_busy(), parent=self)
             return
         self._fine()
         if self.step == 0:

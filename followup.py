@@ -29,6 +29,7 @@ import places
 import aibutton
 import pullcase
 import report as rp
+import refuse
 import signin
 import signwin
 import whose
@@ -654,7 +655,7 @@ def settle(app, case: str) -> bool:
 def show(app, case: str, last: bool = False) -> Window | None:
     """Ein Fenster je Fall. Nur für gemeldete: In einen Entwurf gehört Neues direkt hinein."""
     if not reported(app, case):
-        app.var_info.set("Nachmeldungen gibt es erst für gemeldete Fälle. In einen Entwurf schreibst du Neues direkt hinein.")
+        refuse.why(app, "Nachmeldungen gibt es erst für gemeldete Fälle. In einen Entwurf schreibst du Neues direkt hinein.")
         return None
     for w in [w for w in app.winfo_children() if isinstance(w, Window) and w.case == case]:
         w.lift()

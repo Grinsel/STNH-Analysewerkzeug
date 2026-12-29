@@ -43,6 +43,7 @@ import pullcase
 
 import realms
 import report as rp
+import refuse
 import retested
 import settings
 import scriptedit
@@ -1090,7 +1091,7 @@ class ReportPage(stepkeys.StepKeys):
             fields[k] = masked
             marks[k] = english.marks(masked)
         if not fields:
-            app.var_info.set("Nichts zu übersetzen – Code und Spieltexte in „…“ bleiben bewusst deutsch.")
+            refuse.why(app, "Nichts zu übersetzen – Code und Spieltexte in „…“ bleiben bewusst deutsch.")
             return
         model = app.model()
         case = app.case_id()                       # dorthin kommt die Übersetzung, auch wenn dann ein anderer Fall offen ist
@@ -1348,7 +1349,7 @@ class ReportPage(stepkeys.StepKeys):
         if self.link == self._saved_link:
             return
         if self.link and not cs.DISCORD_LINK.fullmatch(self.link) and not cs.REPORT_LINK.fullmatch(self.link):
-            self.app.var_info.set("Das ist kein Link zu einem Discord-Beitrag (https://discord.com/channels/…) – nicht gespeichert.")
+            refuse.why(self.app, "Das ist kein Link zu einem Discord-Beitrag (https://discord.com/channels/…) – nicht gespeichert.")
             return
         app = self.app
         if app._belongs == whose.OTHER or not self.link and self._saved_link == app._report:      # diese Zuordnung kam nur vom alten Link
@@ -1369,7 +1370,7 @@ class ReportPage(stepkeys.StepKeys):
         elif cs.REPORT_LINK.fullmatch(link):
             webbrowser.open(link)
         else:
-            self.app.var_info.set("Kein Link zum Beitrag eingetragen. In Discord: Rechtsklick auf den Beitrag → Link kopieren.")
+            refuse.why(self.app, "Kein Link zum Beitrag eingetragen. In Discord: Rechtsklick auf den Beitrag → Link kopieren.")
 
     def _part_label(self, i: int) -> str:
         return f"📋 {'Nachricht ' if len(self._parts) <= 6 else ''}{i} ({rp.msg_len(self._parts[i - 1])}/{rp.DISCORD_LIMIT})"

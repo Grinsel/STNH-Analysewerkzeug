@@ -18,6 +18,7 @@ import devtalk
 import flow
 import followup
 import report as rp
+import refuse
 import reposync
 import whose
 from lang import tr
@@ -397,7 +398,7 @@ class Window(followup.Out):
 def show(app, case: str, **start) -> Window | None:
     """Ein Fenster je Fall, nur für gemeldete."""
     if not followup.reported(app, case):
-        app.var_info.set("Nachtesten gibt es erst für gemeldete Fälle.")
+        refuse.why(app, "Nachtesten gibt es erst für gemeldete Fälle.")
         return None
     for w in [w for w in app.winfo_children() if isinstance(w, Window) and w.case == case]:
         if not start:

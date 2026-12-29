@@ -73,6 +73,7 @@ import localtools
 import locate
 import modnews
 import newversion
+import refuse
 import savediff
 import loclang
 import logpage
@@ -119,7 +120,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.232.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.233.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1603,7 +1604,7 @@ class App(tk.Tk):
         if path == self.cfg.get(key, ""):
             return True
         if self._busy:
-            self.var_info.set("Ordner lassen sich erst ändern, wenn MIDAS fertig ist." if self._beside else "Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
+            refuse.why(self, "Ordner lassen sich erst ändern, wenn MIDAS fertig ist." if self._beside else "Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
             return False
         before = self.edition
         self.cfg[key] = path
@@ -1779,13 +1780,13 @@ class App(tk.Tk):
     def hindered(self) -> bool:
         """Läuft schon etwas, das KI oder Suche braucht? Dann steht der Grund da, kein Klick bleibt ohne Antwort."""
         if self._busy or self.batch:
-            self.var_info.set(self.why_busy())
+            refuse.why(self, self.why_busy())
             return True
         return False
 
     def _why_held(self, e):
         if self._busy and any(e.widget is b for b in self._held) and e.widget.instate(["disabled"]):
-            self.var_info.set(self.why_busy())
+            refuse.why(self, self.why_busy())
 
     def side_start(self, why: str, msg: str, case: str = "", talk: bool = False):
         """Etwas läuft nebenher. Bis side_end() bleibt der Rest des Werkzeugs benutzbar. case: der Fall, zu dem Claude gefragt wird, leer = MIDAS. talk: Es geht um den Verlauf mit dem Entwickler."""
@@ -1801,7 +1802,7 @@ class App(tk.Tk):
             return
         if self.case_id(create=False) != b.case:
             if not (f := self.CASES / f"{b.case}.json").is_file():
-                self.var_info.set("Der Fall dazu ist gelöscht oder liegt im Archiv.")
+                refuse.why(self, "Der Fall dazu ist gelöscht oder liegt im Archiv.")
                 return
             self.open_case_file(f)
         if b.talk:
@@ -3701,7 +3702,7 @@ class App(tk.Tk):
         page = self.bug_nb.select()
         t = next((t for t in self.texts if str(t.master) == page), None)
         if t is None:
-            self.var_info.set("Ein eigenes Fenster gibt es für „Fundstellen“, „KI-Analyse“ und die anderen Texte.")
+            refuse.why(self, "Ein eigenes Fenster gibt es für „Fundstellen“, „KI-Analyse“ und die anderen Texte.")
             return
         names = {str(self.txt_bug_ctx): "hits", str(self.txt_bug_ai): "analysis"}
         places.mirror(self, t, "own_" + names.get(str(t), str(self.bug_nb.index(page))), self.bug_nb.tab(page, "text"))
@@ -3836,7 +3837,7 @@ class App(tk.Tk):
         t = self.txt_bug_ai
         text = t.get("sel.first", "sel.last").strip() if t.tag_ranges("sel") else ""
         if not text:
-            self.var_info.set("Bitte zuerst in „KI-Analyse“ den Text markieren, aus dem ein Fall werden soll.")
+            refuse.why(self, "Bitte zuerst in „KI-Analyse“ den Text markieren, aus dem ein Fall werden soll.")
             return
         f, said = devtalk.side_case(self, text, self.case_id(), self)
         self.var_info.set(said)
@@ -3878,7 +3879,7 @@ class App(tk.Tk):
         """Vor jedem Weg nach draußen. Der Grund und die Wege daraus stehen im Bugreport."""
         if self.held:
             self.report_page.show_proof()
-            self.var_info.set(proof.WHY)
+            refuse.why(self, proof.WHY)
             return False
         return True
 
@@ -4235,7 +4236,7 @@ class App(tk.Tk):
         back = f.parent.name == "_archiv"
         if back:
             if (self.CASES / f.name).exists():
-                self.var_info.set("Dieser Fall liegt schon in der Liste der gespeicherten Fälle.")
+                refuse.why(self, "Dieser Fall liegt schon in der Liste der gespeicherten Fälle.")
                 return
             f = Path(shutil.move(str(f), str(self.CASES / f.name)))
         self._load_case(f)
@@ -4386,7 +4387,7 @@ class App(tk.Tk):
         """Offenen Fall verwerfen: nach einer Rückfrage in den Papierkorb, oder nur die Felder leeren, wenn er nie gespeichert war."""
         r, cid = self.report_page, self.case_id(create=False)
         if self.locked:
-            self.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
+            refuse.why(self, "Das geht erst, wenn die laufende Arbeit fertig ist.")
             return
         saved = self.known.read(self.CASES / f"{cid}.json") if cid else None
         if saved:
@@ -4397,7 +4398,7 @@ class App(tk.Tk):
                 self.delete_cases([now])
             return
         if not self.has_content():
-            self.var_info.set("Es ist kein Fall offen, den man verwerfen könnte.")
+            refuse.why(self, "Es ist kein Fall offen, den man verwerfen könnte.")
             return
         title = r.vars["title"].get().strip() or self._case_title()
         if messagebox.askyesno("Fall verwerfen", f"Diesen Entwurf verwerfen?\n\n• {title}\n\n"
@@ -5061,7 +5062,7 @@ class App(tk.Tk):
     def start_again(self):
         """Schließen wie immer, also mit allem Speichern, danach startet main() das Werkzeug neu."""
         if self.working:
-            self.var_info.set("Gerade läuft noch etwas. Neu starten geht danach.")
+            refuse.why(self, "Gerade läuft noch etwas. Neu starten geht danach.")
             return
         self.restart = True
         self._on_close()

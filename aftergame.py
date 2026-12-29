@@ -22,6 +22,7 @@ import errorlog as el
 import gamecrash
 import places
 import report as rp
+import refuse
 import winhelp
 from lang import tr
 
@@ -252,7 +253,7 @@ class Window(tk.Toplevel):
         save = left.save if self.var_save.get() and left.save and left.save.is_file() else None
         crash = left.crash if self.var_crash.get() else None
         if not (errors or files or save or crash):
-            app.var_info.set("Es ist nichts ausgewählt.")
+            refuse.why(app, "Es ist nichts ausgewählt.")
             return
         app.CASES.mkdir(exist_ok=True)
         cid = cs.new_id(app.CASES)

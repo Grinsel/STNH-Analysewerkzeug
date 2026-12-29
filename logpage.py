@@ -10,6 +10,7 @@ import bars
 import bugsearch
 import errorlog as el
 import report as rp
+import refuse
 import tables
 import widetable
 from emptyhint import EmptyHint
@@ -197,7 +198,7 @@ class LogPage:
         if es and app.hindered():                            # sucht gleich die Skriptstellen
             return
         if not es:
-            app.var_info.set("Bitte zuerst eine Meldung auswählen.")
+            refuse.why(app, "Bitte zuerst eine Meldung auswählen.")
             return
         res, n = self.res, sum(e.count for e in es)
         code = lambda t: "`" + t.replace("`", "'").replace("\n", " ")[:600] + "`"

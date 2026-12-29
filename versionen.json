@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.233.0",
+  "datum": "29.12.2026",
+  "de": [
+   "„Meldungen“: Schon gemeldete und geholte Fälle lassen sich nach einer Rückfrage analysieren. Status und Bericht bleiben unverändert.",
+   "Kann das Werkzeug einen Klick nicht ausführen, steht der Grund jetzt in einem kleinen Zettel beim Mauszeiger, nicht nur unten in der Zeile."
+  ],
+  "en": [
+   "“Messages”: cases that are already reported or were fetched can be analysed after a question. Status and report stay unchanged.",
+   "If the tool cannot carry out a click, the reason now appears in a small note at the mouse pointer, not just in the line at the bottom."
+  ],
+  "fi": [
+   "”Viestit”: jo ilmoitetut ja haetut tapaukset voi analysoida kysymyksen jälkeen. Tila ja raportti pysyvät ennallaan.",
+   "Jos työkalu ei voi toteuttaa napsautusta, syy näkyy nyt pienessä lapussa osoittimen vieressä eikä vain alarivillä."
+  ]
+ },
+ {
   "version": "1.232.0",
   "datum": "29.12.2026",
   "de": [

@@ -13,6 +13,7 @@ import bars
 import logpage
 import pictures
 import report as rp
+import refuse
 import sweep
 import tables
 import widetable
@@ -217,7 +218,7 @@ class AuditPage:
         if i and app.hindered():                             # sucht gleich die Skriptstellen
             return
         if not i:
-            app.var_info.set("Bitte zuerst einen Befund auswählen.")
+            refuse.why(app, "Bitte zuerst einen Befund auswählen.")
             return
         app.new_case()                                      # eigener Fall, nichts wird überschrieben
         app._set_text(app.txt_desc, f"{i.kind}: `{i.name}` {i.note.rstrip('.')}. "

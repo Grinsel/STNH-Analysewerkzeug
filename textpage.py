@@ -9,6 +9,7 @@ from pathlib import Path
 from tkinter import ttk, messagebox
 
 import preview as pv
+import refuse
 import suggestbox
 import textdrafts
 import textquick
@@ -241,7 +242,7 @@ class TextPage:
             messagebox.showinfo("Texte", "Bitte einen Text oder Schlüssel eingeben (mindestens zwei Zeichen).")
             return
         if getattr(app, "_busy", False):
-            app.var_info.set(app.why_busy() if app._beside else "Es läuft gerade noch etwas – bitte kurz warten.")
+            refuse.why(app, app.why_busy() if app._beside else "Es läuft gerade noch etwas – bitte kurz warten.")
             return
         self.box.close()
         self.var_q.set(q)
@@ -314,7 +315,7 @@ class TextPage:
         key = self._key_of(sel[0])
         if self._translating and self.app.locked and key != self._translating:      # die Antwort läuft gerade in das Feld „Deutsch“
             self.tree.selection_set([str(i) for i, r in enumerate(self._res) if r[1] == self._translating])
-            self.app.var_info.set("Erst die Übersetzung abwarten oder abbrechen.")
+            refuse.why(self.app, "Erst die Übersetzung abwarten oder abbrechen.")
             return
         self.show(key)
 

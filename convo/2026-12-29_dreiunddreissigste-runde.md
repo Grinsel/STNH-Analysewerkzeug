@@ -287,3 +287,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Ohne Mod geht es weiter.** Im zweiten Schritt steht einmal, was dadurch fehlt: Das Werkzeug sucht die betroffene Stelle nicht heraus. Darunter stehen Fassung, Mod-Version und Spielversion zum Angeben. Fassung und Mod-Version sind Pflicht, sonst passt das Forum nicht.
 - Bei „Gespielt im“ steht ein Hinweis, solange nichts gewählt ist.
 - Der Test ohne jeden Ordner geht vom ersten Feld bis zum fertigen Bericht.
+
+### G237 (1.233.0)
+
+- **Gemeldete und geholte Fälle** laufen nach einer Rückfrage mit, einzeln und in einer Reihe, mit Claude und lokal. Die Rückfrage nennt die Fälle, ihren Status und wie viele schon eine Analyse haben. Bei „Nein“ laufen nur die Entwürfe.
+- **Status, Link und Bericht bleiben, wie sie waren**, auch der englische Text. Nur die Analyse kommt in den Fall, die alte liegt im Debug-Protokoll des Falls.
+- **Der Grund ist zu sehen:** ein kleiner Zettel beim Mauszeiger. Er geht nach einigen Sekunden oder mit einem Klick darauf und nimmt niemandem die Tastatur weg.
+- Ich habe alle Stellen durchgesehen, an denen ein Klick nur die Zeile unten ändert. 29 davon im Hauptfenster zeigen jetzt den Zettel. In den eigenen Fenstern (Vorsortieren, Zusammenlegen, Testplan) steht der Grund schon im selben Fenster, die habe ich so gelassen.
+- Archivierte Fälle, Vorschläge und Fälle der anderen Fassung werden weiter ausgelassen, jetzt mit sichtbarem Grund.

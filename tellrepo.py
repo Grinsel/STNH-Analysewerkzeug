@@ -27,6 +27,7 @@ import places
 import proof
 import pullcase
 import report as rp
+import refuse
 import signin
 import signwin
 import whose
@@ -469,7 +470,7 @@ def show(app, closing: bool = False) -> Window | None:
             return win
         win.close()
     if not app.has_content():
-        app.var_info.set("Bitte zuerst einen Fall öffnen oder beschreiben.")
+        refuse.why(app, "Bitte zuerst einen Fall öffnen oder beschreiben.")
         return None
     if not app.may_send():
         app.main.select(app.page_rep)

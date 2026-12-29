@@ -24,6 +24,7 @@ import aibutton
 import report as rp
 import merge
 import pullcase
+import refuse
 import reposync
 import retest
 import retested
@@ -308,7 +309,7 @@ class CasesPage:
         app, sel = self.app, [c for c in self._chosen() if not c.kind]
         if not sel:
             if self.tree.selection():
-                app.var_info.set("Vorschläge haben im Forum eigene Tags, hier geht es nur um Fehler.")
+                refuse.why(app, "Vorschläge haben im Forum eigene Tags, hier geht es nur um Fehler.")
             return None
         ids = [c.id for c in sel]
         now = {c.id: list(c.tags) for c in sel}
@@ -458,7 +459,7 @@ class CasesPage:
     def _chosen(self) -> list[cs.Case]:
         out = [self.shown[i] for i in self.tree.selection() if i in self.shown]
         if not out:
-            self.app.var_info.set("Bitte zuerst einen Fall auswählen.")
+            refuse.why(self.app, "Bitte zuerst einen Fall auswählen.")
         return out
 
     # ---------- Automatisch gefundene (similar.py) ----------
@@ -491,7 +492,7 @@ class CasesPage:
             return None
         todo, skipped = batch.split(sel, "claude", app.edition)
         if not todo:
-            app.var_info.set("Keiner der markierten Fälle lässt sich so analysieren: " + ", ".join(dict.fromkeys(tr(w) for _, w in skipped)) + ".")
+            refuse.why(app, "Keiner der markierten Fälle lässt sich so analysieren: " + ", ".join(dict.fromkeys(tr(w) for _, w in skipped)) + ".")
             return None
         self._presort = triage.Window(app, self, todo)
         return self._presort
@@ -501,7 +502,7 @@ class CasesPage:
         """Markierte Entwürfe mit derselben Ursache zu einem machen, erst mit Vorschau (merge.py)."""
         app = self.app
         if app.locked or app.batch:
-            app.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
+            refuse.why(app, "Das geht erst, wenn die laufende Arbeit fertig ist.")
             return None
         app.report_page.link_entered()
         app.keep_case()                                     # sonst fehlte dem offenen Entwurf das zuletzt Getippte
@@ -509,7 +510,7 @@ class CasesPage:
         now = {c.id: c for c in app.known_cases}
         group, why = merge.fitting([now.get(i, self.shown[i]) for i in self.tree.selection() if i in self.shown])
         if why:
-            app.var_info.set(why)
+            refuse.why(app, why)
             return None
         return merge.Window(app, group)
 
@@ -523,13 +524,17 @@ class CasesPage:
         now = {c.id: c for c in app.known_cases}
         sel = [now.get(c.id, c) for c in self._chosen()]
         if not sel:
-            app.var_info.set("Bitte zuerst Entwürfe markieren.")
+            refuse.why(app, "Bitte zuerst Entwürfe markieren.")
             return
         if app.hindered():
             return
-        todo, skipped = batch.split(sel, engine, app.edition)
+        known = [c for c in sel if batch.reported(c) and not any(c is x for x, why in batch.split([c], engine, app.edition, True)[1])]
+        again = bool(known) and batch.again_question(app, known)
+        todo, skipped = batch.split(sel, engine, app.edition, again)
+        if known and not again and not todo:                 # gerade selbst Nein gesagt
+            return
         if not todo:
-            app.var_info.set("Keiner der markierten Fälle lässt sich so analysieren: " + ", ".join(dict.fromkeys(tr(w) for _, w in skipped)) + ".")
+            refuse.why(app, "Keiner der markierten Fälle lässt sich so analysieren: " + ", ".join(dict.fromkeys(tr(w) for _, w in skipped)) + ".")
             return
         if not setupwin.need(app, engine):
             return

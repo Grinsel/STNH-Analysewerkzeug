@@ -14,7 +14,7 @@ import json
 import re
 import time
 import tkinter as tk
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 import cases as cs
 import costs
@@ -27,11 +27,15 @@ from lang import tr
 QUOTA = re.compile(r"\b(?:Kontingent|limit|quota|credit|billing|log ?in|authenticat\w*|401|429|529)|überlastet|nicht gefunden|nicht erreichbar", re.I)
 
 
-def split(chosen: list[cs.Case], engine: str, edition: str) -> tuple[list[cs.Case], list[tuple[cs.Case, str]]]:
-    """(die drankommen, übersprungene mit Grund). Älteste zuerst."""
+def reported(c: cs.Case) -> bool:
+    return not c.kind and not c.archived and c.status not in cs.UNSENT
+
+
+def split(chosen: list[cs.Case], engine: str, edition: str, again: bool = False) -> tuple[list[cs.Case], list[tuple[cs.Case, str]]]:
+    """(die drankommen, übersprungene mit Grund). Älteste zuerst. again: auch schon gemeldete, der Mensch hat zugestimmt."""
     todo, skipped = [], []
     for c in sorted(chosen, key=lambda c: c.id):
-        why = ("ist ein Vorschlag" if c.kind else "liegt im Archiv" if c.archived else "schon gemeldet" if c.status not in cs.UNSENT else "schon bereit zum Melden" if c.status == cs.STATUS[1] else
+        why = ("ist ein Vorschlag" if c.kind else "liegt im Archiv" if c.archived else "schon gemeldet" if reported(c) and not again else "schon bereit zum Melden" if c.status == cs.STATUS[1] else
                "gehört zur anderen Fassung der Mod" if c.edition and c.edition != edition else
                "keine Beschreibung" if not c.described else
                "komplexes Thema, nur mit Claude" if c.hard and engine == "ollama" else "")
@@ -95,6 +99,20 @@ def keep_choice(app, on: bool) -> bool:
         app.cfg["batch_steps"] = on
         app.save_cfg()
     return on
+
+
+def again_question(app, known: list[cs.Case]) -> bool:
+    """Bei gemeldeten Fällen nie ungefragt. Status und Bericht bleiben, nur die Analyse ist neu."""
+    had = sum(bool(c.result) for c in known)
+    lines = ["1 markierter Fall ist schon gemeldet:" if len(known) == 1 else f"{len(known)} markierte Fälle sind schon gemeldet:", ""] + [f"• {c.day} – {c.title[:70]} ({tr(c.status)})" for c in known[:10]]
+    lines += [cs.more_cases(len(known) - 10)] if len(known) > 10 else []
+    lines += ["", "Trotzdem analysieren? Status und Bericht bleiben, wie sie sind. Die Analyse kommt nur in den Fall."]
+    if had:
+        lines += ["", "Bei 1 davon ersetzt sie die bisherige Analyse, die alte bleibt im Debug-Protokoll des Falls." if had == 1 else f"Bei {had} davon ersetzt sie die bisherige Analyse, die alte bleibt im Debug-Protokoll des Falls."]
+    return messagebox.askyesno("Schon gemeldete Fälle", "\n".join(tr(x) for x in lines), default="no", parent=app)
+
+
+KEEP = ("status", "link", "report", "sent", "belongs", "bugreport", "report_en", "title", "due")      # das bleibt bei einem gemeldeten Fall, wie es war
 
 
 def question(todo: list[cs.Case], skipped: list, check: int = 0, more: dict[str, str] | None = None) -> str:
@@ -266,6 +284,7 @@ class Batch(tk.Toplevel):
         self.list.set(c.id, "result", tr("läuft …"))
         self.list.see(c.id)
         self.app._load_case(c.file)
+        self.before = json.loads(c.file.read_text(encoding="utf-8")) if reported(c) else None
         self.step = "search"
 
     def _search(self):
@@ -287,6 +306,8 @@ class Batch(tk.Toplevel):
 
     def _result(self):
         c, got = self.todo[self.pos], self.app._result
+        if self.before is not None:
+            self._as_before(c)
         if self.error and self.error == self.empty:          # Claude war dran und hat nichts geliefert
             self._wait(c, cs.WAITS[0] if self._way(c)[2] else cs.WAITS[1])
         elif got and self.app._unchecked:                    # die lokale Analyse ist gespeichert, nur die Prüfung fehlt
@@ -304,6 +325,19 @@ class Batch(tk.Toplevel):
             self.list.set(c.id, "result", tr(got) + typos.note(self.app._typos))
         self.bar.configure(value=self.pos + 1)
         self.step = "next"
+
+    def _as_before(self, c: cs.Case):
+        """Gemeldeter Fall: Die Analyse bleibt, Status und Bericht stehen wieder wie vorher da."""
+        app, old, self.before = self.app, self.before, None
+        kept = {"analyse_vorher.md": old.get("analysis"), "erklaerung_vorher.md": old.get("report_de")}
+        if app._result and any(kept.values()):
+            app.jlog("Analyse ersetzt, der Fall war schon gemeldet", files={k: str(v) for k, v in kept.items() if v})
+        got, unchecked = app._result, app._unchecked
+        app.save_case()
+        now = json.loads(c.file.read_text(encoding="utf-8"))
+        cs.write_fields(c.file, **{k: old[k] for k in KEEP if k in old and old[k] != now.get(k)})
+        app._load_case(c.file)                               # sonst schriebe das nächste Speichern den anderen Stand zurück
+        app._result, app._unchecked = got, unchecked
 
     def _finish(self):
         self.over = True

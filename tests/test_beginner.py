@@ -100,9 +100,12 @@ class Beginner(AppCase):
 
     def test_a_click_while_something_runs_is_answered(self):
         self.write()
-        with mock.patch.object(type(self.app), "hindered", lambda s: True):
+        self.app._busy = True
+        with mock.patch.object(beginner.settings, "folder_ok", lambda *a: True), mock.patch("refuse.Note") as note, mock.patch.object(self.app, "winfo_viewable", lambda: 1):
             self.b.next()
-        self.assertEqual((self.b.step, len(self.dialogs)), (0, 1))
+        self.app._busy = False
+        self.assertEqual(self.b.step, 0)
+        self.assertIn("laufende Arbeit", note.call_args[0][1])
 
     def test_from_the_first_field_to_the_report_without_any_folder(self):
         app, b, r = self.app, self.b, self.r

@@ -13778,5 +13778,29 @@
  "Die Mod ist nicht auf diesem Rechner. Dein Bericht geht trotzdem, nur sucht das Werkzeug die betroffene Stelle nicht heraus. Gib bitte an, womit du gespielt hast.": {
   "en": "The mod is not on this computer. You can still report, the tool just cannot look up the affected place. Please state what you played with.",
   "fi": "Modi ei ole tällä koneella. Voit silti ilmoittaa, työkalu ei vain voi etsiä kyseistä kohtaa. Kerro, millä pelasit."
+ },
+ "Schon gemeldete Fälle": {
+  "en": "Cases already reported",
+  "fi": "Jo ilmoitetut tapaukset"
+ },
+ "1 markierter Fall ist schon gemeldet:": {
+  "en": "1 marked case is already reported:",
+  "fi": "1 merkitty tapaus on jo ilmoitettu:"
+ },
+ "{} markierte Fälle sind schon gemeldet:": {
+  "en": "{} marked cases are already reported:",
+  "fi": "{} merkittyä tapausta on jo ilmoitettu:"
+ },
+ "Trotzdem analysieren? Status und Bericht bleiben, wie sie sind. Die Analyse kommt nur in den Fall.": {
+  "en": "Analyse them anyway? Status and report stay as they are. The analysis only goes into the case.",
+  "fi": "Analysoidaanko silti? Tila ja raportti pysyvät ennallaan. Analyysi tallentuu vain tapaukseen."
+ },
+ "Bei 1 davon ersetzt sie die bisherige Analyse, die alte bleibt im Debug-Protokoll des Falls.": {
+  "en": "For 1 of them it replaces the previous analysis, the old one stays in the case's debug log.",
+  "fi": "Yhdessä niistä se korvaa aiemman analyysin, vanha jää tapauksen virheenkorjauslokiin."
+ },
+ "Bei {} davon ersetzt sie die bisherige Analyse, die alte bleibt im Debug-Protokoll des Falls.": {
+  "en": "For {} of them it replaces the previous analysis, the old one stays in the case's debug log.",
+  "fi": "{} tapauksessa se korvaa aiemman analyysin, vanha jää tapauksen virheenkorjauslokiin."
  }
 }
