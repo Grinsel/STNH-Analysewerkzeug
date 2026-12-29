@@ -13,6 +13,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+import guard
+
 PLAYER, TESTER, DEV = "player", "tester", "dev"
 ROLES = {PLAYER: "Spieler", TESTER: "Beta-Tester", DEV: "Entwickler"}
 WHAT = {PLAYER: "Du spielst und meldest, was dir auffällt.", TESTER: "Du prüfst die Beta, bevor sie erscheint.", DEV: "Du arbeitest an der Mod und vergleichst ihre Fassungen."}
@@ -50,14 +52,28 @@ def misfit(key: str, path: str, cfg: dict) -> str:
     return ""
 
 
-def git_config(folder: Path) -> Path | None:
-    """Auch, wenn .git nur eine Datei mit einem Verweis ist (zweiter Arbeitsordner desselben Repos)."""
+def git_dir(folder: Path) -> Path | None:
+    """Wo HEAD steht. Bei einem zweiten Arbeitsordner desselben Repos ist .git nur eine Datei mit einem Verweis. Sie kann aus einer fremden Mod stammen:
+    Auf einen anderen Rechner führt der Verweis nie, schon das Nachsehen schickte Windows dort mit den eigenen Anmeldedaten hin."""
     at = folder / ".git"
+    if not at.is_file():
+        return at if at.is_dir() else None
+    m = re.match(r"gitdir:\s*(.+)", at.read_text(encoding="utf-8", errors="replace")[:2000])
+    return _local(folder / m[1].strip()) if m else None
+
+
+def _local(path: Path) -> Path | None:
+    return path.resolve() if guard.near(path) else None
+
+
+def git_config(folder: Path) -> Path | None:
+    """Einstellungen des Repos, dort liegen auch Zweige und Verlauf."""
     try:
-        if at.is_file() and (m := re.match(r"gitdir:\s*(.+)", at.read_text(encoding="utf-8", errors="replace"))):
-            at = (folder / m[1].strip()).resolve()
-            if (common := at / "commondir").is_file():
-                at = (at / common.read_text(encoding="utf-8").strip()).resolve()
+        at = git_dir(folder)
+        if at and (common := at / "commondir").is_file():
+            at = _local(at / common.read_text(encoding="utf-8").strip()[:2000])
+        if at is None:
+            return None
     except OSError:
         return None
     return at / "config" if (at / "config").is_file() else None

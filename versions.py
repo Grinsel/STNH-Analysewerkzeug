@@ -188,7 +188,9 @@ class MiniGit:
         return self.ref(ref[4:].strip())
 
     def ref(self, name: str) -> str:
-        """Commit zu refs/heads/… oder refs/remotes/…"""
+        """Commit zu refs/heads/… oder refs/remotes/…. Der Name kann aus einer fremden Mod stammen: Er führt nie aus dem Repo heraus, schon gar nicht auf einen anderen Rechner."""
+        if not re.fullmatch(r"refs/[^\\:]+", name) or ".." in name:
+            raise KeyError(name)
         p = self.d / name
         if p.is_file():
             return p.read_text(encoding="utf-8").strip()
