@@ -143,7 +143,7 @@ BEFORE = [
     "🖼 Bilder prüfen",
     "🖼 Datei …",
     "🗄",
-    "🗑"
+    "🗑 Verwerfen"
 ]
 
 
