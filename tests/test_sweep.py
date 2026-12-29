@@ -375,12 +375,11 @@ class WithoutLocal(InTheTool):
         """Vor der Rückfrage wird gezählt, im Hintergrund."""
         self.win.run_ai()
         end = time.time() + 20
-        while (self.win.counting or not self.questions) and time.time() < end:
-            self.app.update()
-            time.sleep(.01)
 
-    # Die Tests der lokalen KI gelten hier nicht
-    test_from_the_check_to_the_drafts = test_stop_go_on_and_after_a_restart = test_never_next_to_stellaris = None
+        def poll():
+            self.app.after(10, poll) if (self.win.counting or not self.questions) and time.time() < end else self.app.quit()
+        self.app.after(0, poll)
+        self.app.mainloop()                                                                   # nicht update(): Der Hintergrund liest Felder des Werkzeugs
 
     def test_asked_with_the_number_before(self):
         self.yes = False
@@ -420,6 +419,10 @@ class WithoutLocal(InTheTool):
         self.assertTrue(self.win.state_.items)
         self.assertIn("Leer.", self.win.var_state.get())
         self.assertIn("Angehalten", self.win.var_state.get())
+
+
+for _name in [n for n in dir(InTheTool) if n.startswith("test_") and n not in vars(WithoutLocal)]:
+    setattr(WithoutLocal, _name, None)                                                        # die Tests der lokalen KI gelten dort nicht
 
 
 if __name__ == "__main__":
