@@ -31,6 +31,7 @@ import hardware
 import kinds
 import level
 import locate
+import loclang
 import modnews
 import nature
 import newgame
@@ -1684,13 +1685,16 @@ class TestmodPage:
         h_texts.add(texts, 2).pack(fill="x")
         g = ttk.Frame(texts)
         g.pack(fill="x", pady=(4, 0))
-        self.var_key, self.var_de, self.var_en = tk.StringVar(), tk.StringVar(), tk.StringVar()
+        self.var_key, self.var_de, self.var_en = tk.StringVar(), tk.StringVar(), tk.StringVar()      # var_de: die Sprache neben Englisch, welche es auch ist
+        self.lbl_lang: ttk.Label | None = None
         ttk.Label(g, text="Schlüssel:").grid(row=0, column=0, sticky="w")
         self.cmb_key = ttk.Combobox(g, textvariable=self.var_key)
         self.cmb_key.grid(row=0, column=1, sticky="ew", pady=1)
         self.cmb_key.bind("<<ComboboxSelected>>", lambda e: self.load_loc(quiet=True))
-        for r, (lbl, var) in enumerate((("Deutsch", self.var_de), ("Englisch", self.var_en)), 1):
-            ttk.Label(g, text=lbl + ":").grid(row=r, column=0, sticky="w")
+        for r, (lbl, var) in enumerate(((loclang.name(app.text_lang), self.var_de), ("Englisch", self.var_en)), 1):
+            name = ttk.Label(g, text=lbl + ":")
+            name.grid(row=r, column=0, sticky="w")
+            self.lbl_lang = name if var is self.var_de else self.lbl_lang      # dieselbe Sprache wie in „Texte & Vorschau“
             ttk.Entry(g, textvariable=var).grid(row=r, column=1, sticky="ew", pady=1)
         g.columnconfigure(1, weight=1)
         lb = ttk.Frame(texts)
@@ -1785,7 +1789,7 @@ class TestmodPage:
                 res = t.result("loc", key)
                 mark = {"ok": "✓", "fail": "✗"}.get(res, "–")
                 self.lst_loc.insert("end", f"{mark} {key}  –  " + " | ".join(
-                    f"{ {'german': 'DE', 'english': 'EN'}.get(l, l)}: {v[:60]}" for l, v in langs.items()))
+                    f"{loclang.code(l)}: {v[:60]}" for l, v in langs.items()))
         self.refresh_suggestions()
         table = self.tree.master
         table.holds_table = True
@@ -1889,7 +1893,7 @@ class TestmodPage:
             if missing:
                 self._sugg_warn[i] = missing
             self.lst_sugg.insert("end", ("⚠ " if missing else "") +
-                                 f"{ {'german': 'DE', 'english': 'EN'}[lang]}  {key}:  {text[:110]}")
+                                 f"{loclang.code(lang)}  {key}:  {text[:110]}")
         warn = sorted({n for m in self._sugg_warn.values() for n in m})
         if warn:
             self.var_sugg_info.set("⚠ event_target:" + ", ".join(warn) + " wird nirgends gespeichert – der Text "
@@ -2065,6 +2069,12 @@ class TestmodPage:
             self.refresh()
 
     # ---------- Texte ----------
+    def show_lang(self):
+        """In „Texte & Vorschau“ steht jetzt eine andere Sprache neben Englisch."""
+        self.lbl_lang.configure(text=loclang.name(self.app.text_lang) + ":")
+        key = self.var_key.get().strip()
+        self.var_de.set(self.tm.loc_entries().get(key, {}).get(self.app.text_lang, "") if key and self.tm.exists else "")
+
     def _sel_keys(self) -> list[str]:
         keys = list(self.tm.loc_entries())
         return [keys[i] for i in self.lst_loc.curselection() if i < len(keys)]
@@ -2076,7 +2086,7 @@ class TestmodPage:
         if len(sel) == 1:
             langs = self.tm.loc_entries()[sel[0]]
             self.var_key.set(sel[0])
-            self.var_de.set(langs.get("german", ""))
+            self.var_de.set(langs.get(self.app.text_lang, ""))
             self.var_en.set(langs.get("english", ""))
             self.var_src.set("In den Feldern: deine Korrektur aus der Testmod")
 
@@ -2087,7 +2097,7 @@ class TestmodPage:
             app.var_info.set("Lese Lokalisierung …")
             app.update_idletasks()
             app.index = scanner.build_loc_index(Path(app.var_mod.get()), Path(app.var_game.get()))
-        return app.index
+        return app.with_texts(app.index)
 
     def load_loc(self, quiet: bool = False):
         """Holt den Text des Schlüssels aus der STNH-Beta (nie aus der Testmod)."""
@@ -2095,7 +2105,7 @@ class TestmodPage:
         if not key:
             return
         idx = self._index()
-        de = idx.entries.get("german", {}).get(key)
+        de = idx.entries.get(self.app.text_lang, {}).get(key)
         en = idx.entries.get("english", {}).get(key)
         if not de and not en:
             similar = self._similar_keys(key)
@@ -2118,7 +2128,7 @@ class TestmodPage:
     def _similar_keys(self, key: str) -> list[str]:
         import difflib
         idx = self._index()
-        pool = set(idx.entries.get("english", {})) | set(idx.entries.get("german", {}))
+        pool = set(idx.entries.get("english", {})) | set(idx.entries.get(self.app.text_lang, {}))
         stem = key.rsplit(".", 1)[0] if "." in key else key.rsplit("_", 1)[0]
         near = sorted(k for k in pool if k.startswith(stem))[:6]
         return near or difflib.get_close_matches(key, pool, n=4, cutoff=0.8)
@@ -2161,15 +2171,15 @@ class TestmodPage:
             messagebox.showinfo("Textkorrektur", "Schlüssel und mindestens einen Text eingeben.")
             return
         idx = self._index()
-        is_new = key not in idx.entries.get("german", {}) and key not in idx.entries.get("english", {}) \
+        is_new = key not in idx.entries.get(self.app.text_lang, {}) and key not in idx.entries.get("english", {}) \
             and key not in (self.tm.loc_entries() if self.tm.exists else {})
         if is_new and not self.confirm_new(key):
             return
         if not self._ensure():
             return
-        texts = {"german": self.var_de.get(), "english": self.var_en.get()}
+        texts = {self.app.text_lang: self.var_de.get(), "english": self.var_en.get()}
         self.tm.set_loc(key, texts, case=self.app.case_id())
-        self.app.jlog("Testmod: Textkorrektur gespeichert", f"DE: {texts['german']}\nEN: {texts['english']}",
+        self.app.jlog("Testmod: Textkorrektur gespeichert", "\n".join(f"{loclang.code(x)}: {t}" for x, t in texts.items()),
                       meta={"Schlüssel": key})
         self.app.var_info.set(f"Textkorrektur gespeichert: {key} – Spiel neu starten zum Testen.")
         self.var_src.set("In den Feldern: deine Korrektur aus der Testmod")
@@ -2192,13 +2202,15 @@ class TestmodPage:
         if not sel:
             return
         key = sel[0][1]
+        if other := sorted({x for x, k, _ in self._sugg if k == key} - {"english", self.app.text_lang}):
+            refuse.why(self.app, f"Der Vorschlag ist in einer anderen Sprache als das Feld: {', '.join(tr(loclang.name(x)) for x in other)}. „Markierte als Textkorrektur speichern“ übernimmt ihn direkt, oder wähle diese Sprache in „Texte & Vorschau“.")
         self.var_key.set(key)
         self.var_de.set("")
         self.var_en.set("")
         self.load_loc(quiet=True)                       # Original als Grundlage, dann Vorschlag drüber
         for lang, k, text in self._sugg:
             if k == key:
-                (self.var_de if lang == "german" else self.var_en).set(text)
+                (self.var_en if lang == "english" else self.var_de if lang == self.app.text_lang else tk.StringVar()).set(text)
         self.var_src.set("In den Feldern: Vorschlag der KI (noch nicht gespeichert)")
 
     def sugg_save(self):
@@ -2275,7 +2287,7 @@ class TestmodPage:
         idx = self._index()
         lines = []
         for key in keys:
-            for lang in ("english", "german"):
+            for lang in sorted(loc.get(key, {}), key=lambda x: (x != "english", x)):
                 new = loc.get(key, {}).get(lang)
                 if not new:
                     continue

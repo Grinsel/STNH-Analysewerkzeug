@@ -21,9 +21,9 @@ def clean(text: str) -> str:
 
 
 class Quick:
-    def __init__(self, index: "scanner.LocIndex"):
-        self.index = index
-        en, de = index.entries.get("english", {}), index.entries.get("german", {})
+    def __init__(self, index: "scanner.LocIndex", lang: str = "german"):
+        self.index, self.lang = index, lang
+        en, de = index.entries.get("english", {}), index.entries.get(lang, {})
         self.rows: list[tuple[str, str, str, str]] = []      # (Schlüssel, klein, Englisch, Deutsch)
         for n, key in enumerate(dict.fromkeys([*en, *de])):
             self.rows.append((key, key.lower(), clean(e.text) if (e := en.get(key)) else "", clean(d.text) if (d := de.get(key)) else ""))

@@ -2117,6 +2117,19 @@ class App(tk.Tk):
     # ======================================================================
     # Lokalisierung
     # ======================================================================
+    @property
+    def text_lang(self) -> str:
+        """Sprache neben Englisch in „Texte & Vorschau“ und bei den Texten der Testmod."""
+        return loclang.pick(self.cfg, self.loc_langs, lang.current)
+
+    def with_texts(self, index):
+        """Der Index kennt zuerst nur Englisch und Deutsch, die gewählte Sprache kommt beim ersten Mal dazu. Auch aus dem Hintergrund aufrufbar."""
+        if (want := self.text_lang) not in index.entries:
+            self.q.put(("info", "Lese Lokalisierung …"))
+            game = Path(self.cfg["game_root"]) if settings.folder_ok(self.cfg["game_root"]) else None
+            scanner.build_loc_index(Path(self.cfg["mod_root"]), game, (want,), index)
+        return index
+
     def _refresh_loc_langs(self):
         """Auswahl aus den Sprachordnern der Mod, Namen in der Sprache des Werkzeugs."""
         self.loc_langs = loclang.available(Path(self.cfg["mod_root"])) or ["german"]

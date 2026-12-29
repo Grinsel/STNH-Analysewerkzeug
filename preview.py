@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import bugsearch
+import loclang
 import scanner
 
 
@@ -164,9 +165,10 @@ class Info:
 WORST = ("fehlt EN + DE", "EN fehlt", "DE fehlt", "unübersetzt")
 
 
-def status_of(index: "scanner.LocIndex", key: str) -> str:
+def status_of(index: "scanner.LocIndex", key: str, lang: str = "german") -> str:
+    """„DE“ steht in diesen Wörtern für die Sprache neben Englisch, welche es auch ist. Anzeigen mit loclang.adapt."""
     e = index.entries.get("english", {}).get(key)
-    d = index.entries.get("german", {}).get(key)
+    d = index.entries.get(lang, {}).get(key)
     if e is None and d is None:
         return "fehlt EN + DE"
     if d is None:
@@ -181,7 +183,9 @@ def status_of(index: "scanner.LocIndex", key: str) -> str:
 class Catalog:
     """Verzeichnis für die Vorschau. Aufbau im Hintergrund-Thread, danach nur noch lesen."""
 
-    def __init__(self, search: "bugsearch.ModSearch", game_root: Path | None, progress=None):
+    def __init__(self, search: "bugsearch.ModSearch", game_root: Path | None, progress=None, lang: str = "german"):
+        """lang: die Sprache neben Englisch, siehe loclang.pick"""
+        self.lang = lang
         self.s = search
         self.index = search.index
         self.mod = search.mod_root
@@ -344,7 +348,7 @@ class Catalog:
         qk = query.strip().lower().replace(" ", "_")
         if len(q) < 2:
             return []
-        en, de = self.index.entries.get("english", {}), self.index.entries.get("german", {})
+        en, de = self.index.entries.get("english", {}), self.index.entries.get(self.lang, {})
         found: list[tuple[int, int, tuple[str, str, str, str]]] = []
         for key in dict.fromkeys([*en, *de]):
             e, d = en.get(key), de.get(key)
@@ -362,7 +366,7 @@ class Catalog:
                 continue
             found.append((rank, len(te or td), (st, key, td, te)))
         for key in self.parts:                                 # Bauteile ganz ohne Text
-            if qk in key.lower() and self.raw("english", key) is None and self.raw("german", key) is None:
+            if qk in key.lower() and self.raw("english", key) is None and self.raw(self.lang, key) is None:
                 found.append((0 if key.lower() == qk else 2, 0, ("fehlt EN + DE", key, "", "")))
         words = [w for w in re.findall(r"[^\W\d_]{3,}", q)]
         if not found and len(words) > 1:                       # Text mit eingesetzten Namen/Zahlen: alle Wörter
@@ -378,13 +382,13 @@ class Catalog:
         return [f[2] for f in found[:limit]]
 
     def status(self, key: str) -> str:
-        return status_of(self.index, key)
+        return status_of(self.index, key, self.lang)
 
     def problems(self) -> list[tuple[str, str, str, str]]:
         """Alles, was fehlt oder unübersetzt ist, das Schlimmste zuerst. Zeilen wie bei search_text."""
-        en, de = self.index.entries.get("english", {}), self.index.entries.get("german", {})
+        en, de = self.index.entries.get("english", {}), self.index.entries.get(self.lang, {})
         rows = [(st, key, d.text if (d := de.get(key)) else "", e.text if (e := en.get(key)) else "") for key in dict.fromkeys([*en, *de]) if (st := self.status(key)) in WORST]
-        rows += [(WORST[0], key, "", "") for key in self.parts if self.raw("english", key) is None and self.raw("german", key) is None]
+        rows += [(WORST[0], key, "", "") for key in self.parts if self.raw("english", key) is None and self.raw(self.lang, key) is None]
         return sorted(rows, key=lambda r: (WORST.index(r[0]), r[1].lower()))
 
     # ---------- Zuordnung ----------
@@ -418,10 +422,10 @@ class Catalog:
 
     def name(self, key: str) -> str:
         """Anzeigename eines Objekts (deutsch, sonst englisch, sonst Schlüssel), ohne Formatzeichen."""
-        t = self.raw("german", key) or self.raw("english", key)
+        t = self.raw(self.lang, key) or self.raw("english", key)
         if not t:
             return key
-        t = re.sub(r"§.|£[^£\s]*[£ ]", "", self.resolve("german", t)).replace("\\n", " ").strip()
+        t = re.sub(r"§.|£[^£\s]*[£ ]", "", self.resolve(self.lang, t)).replace("\\n", " ").strip()
         return f"{t} ({key})" if t else key
 
     def info(self, key: str) -> Info:
@@ -464,7 +468,7 @@ class Catalog:
         seen: set[str] = set()
 
         def add(role: str, k: str):
-            if k and k.lower() not in seen and (self.raw("english", k) is not None or self.raw("german", k) is not None
+            if k and k.lower() not in seen and (self.raw("english", k) is not None or self.raw(self.lang, k) is not None
                                         or k == key):
                 seen.add(k.lower())
                 r.texts.append((role, k))
@@ -594,7 +598,7 @@ def check_translation(en: str, de: str) -> str:
 def translation_prompt(cat: Catalog, key: str, en: str, info: Info | None) -> str:
     """Prompt mit bereits übersetzten STNH-Texten als Vorbild (gleiche Wortwahl)."""
     words = {w.lower() for w in re.findall(r"[A-Za-z]{4,}", en)} - scanner.EN_STOPWORDS
-    E, D = cat.index.entries.get("english", {}), cat.index.entries.get("german", {})
+    E, D = cat.index.entries.get("english", {}), cat.index.entries.get(cat.lang, {})
     scored = []
     for k, e in E.items():
         d = D.get(k)
@@ -605,11 +609,11 @@ def translation_prompt(cat: Catalog, key: str, en: str, info: Info | None) -> st
         if n:
             scored.append((n / (len(w) + 1), n, k, e.text, d.text))
     scored.sort(key=lambda x: (-x[1], -x[0]))
-    ex = "\n".join(f'EN "{a}" -> DE "{b}"' for _, _, _, a, b in scored[:12])
+    ex = "\n".join(f'EN "{a}" -> {loclang.code(cat.lang)} "{b}"' for _, _, _, a, b in scored[:12])
     what = f"Der Text gehört zu: {info.kind}." if info and info.kind else ""
-    return ("Übersetze den englischen Spieltext der Stellaris-Mod Star Trek New Horizons ins Deutsche. "
+    return (f"Übersetze den englischen Spieltext der Stellaris-Mod Star Trek New Horizons in diese Sprache: {loclang.english(cat.lang)}. "
             f"{what} Schlüssel: {key}\n"
             "Regeln: kurz und natürlich wie in einem Spielmenü; Eigennamen aus Star Trek bleiben; "
             "[…], $…$, £…£, §-Farbcodes und \\n unverändert übernehmen; vor einem [Namen] keinen Artikel setzen. "
-            "Benutze dieselben Begriffe wie die Beispiele. Gib NUR den deutschen Text aus, ohne Anführungszeichen.\n\n"
+            "Benutze dieselben Begriffe wie die Beispiele. Gib NUR den übersetzten Text aus, ohne Anführungszeichen.\n\n"
             + (f"Schon übersetzte Texte der Mod:\n{ex}\n\n" if ex else "") + f"Englisch:\n{en}")
