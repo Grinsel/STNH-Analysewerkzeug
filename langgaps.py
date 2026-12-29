@@ -25,7 +25,7 @@ import caseflow
 import loclang
 import places
 import precheck
-import missing
+import aibutton
 import preview
 import scanner
 from lang import tr
@@ -234,7 +234,7 @@ class Window(tk.Toplevel):
         row.pack(side="bottom", fill="x", pady=(8, 0))
         self.btn_file = ttk.Button(row, text="📄 Datei mit den Lücken", command=self.save, state="disabled")
         self.btn_file.pack(side="left")
-        self.btn_ai = missing.Button(row, app, "ollama", text="🖥  Lücken übersetzen (lokal)", command=self.ask, state="disabled")
+        self.btn_ai = aibutton.Button(row, app, "ollama", text="🖥  Lücken übersetzen (lokal)", command=self.ask, state="disabled")
         self.btn_ai.pack(side="left", padx=8)
         self.badge = ttk.Label(row, text="", style="Badge.TLabel")
         self.badge.pack(side="left")

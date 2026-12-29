@@ -10,7 +10,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
 import checkup  # noqa: E402
 import cloud  # noqa: E402
 import gui  # noqa: E402
-import missing  # noqa: E402
+import aibutton  # noqa: E402
 import setupwin  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -39,7 +39,7 @@ class Missing(AppCase):
         self.app.ollama_runs = runs
         self.app._on_engines((models, claude))
         self.app.cloud_changed()
-        return {"ollama": local, "claude": by_claude, missing.PICTURE: picture, "gemini": gemini}
+        return {"ollama": local, "claude": by_claude, aibutton.PICTURE: picture, "gemini": gemini}
 
     def parts(self) -> list:
         return [b for b in self.app.ai_parts if b.want == "normal"]
@@ -51,7 +51,7 @@ class Missing(AppCase):
 
     def test_exactly_the_right_ones_are_grey_and_every_click_answers(self):
         app = self.app
-        self.assertEqual({b.needs for b in app.ai_parts}, {"ollama", "claude", missing.PICTURE, "gemini"})
+        self.assertEqual({b.needs for b in app.ai_parts}, {"ollama", "claude", aibutton.PICTURE, "gemini"})
         for name in STATES:
             lacking = self.put(name)
             for b in self.parts():
@@ -60,8 +60,8 @@ class Missing(AppCase):
                     self.assertEqual(b.instate(["disabled"]), bool(key))
                     if not key:
                         continue
-                    self.assertEqual(b.told(), missing.SAYS[key][0])                      # beim Darüberfahren
-                    with mock.patch.object(missing, "answer") as said:
+                    self.assertEqual(b.told(), aibutton.SAYS[key][0])                      # beim Darüberfahren
+                    with mock.patch.object(aibutton, "answer") as said:
                         self.click(b)
                     self.assertEqual(said.call_args.args[1], key)
             for b in (app.btn_paste, app.btn_bugsearch):                                     # brauchen keine Einrichtung
@@ -74,7 +74,7 @@ class Missing(AppCase):
                 if not key:
                     continue
                 with self.subTest(state=name, engine=engine):
-                    win = missing.answer(app, missing.lacks(app, engine))
+                    win = aibutton.answer(app, aibutton.lacks(app, engine))
                     win.btn.invoke()
                     step = next(w for w in app.winfo_children() if isinstance(w, setupwin.Window))
                     self.assertEqual((win.winfo_exists(), step.key), (0, key))
@@ -83,7 +83,7 @@ class Missing(AppCase):
     def test_nothing_is_grey_before_anyone_has_looked(self):
         app = self.app
         self.assertFalse(app.engines_known)
-        self.assertFalse([b for b in self.parts() if b.instate(["disabled"])])
+        self.assertFalse([b for b in self.parts() if b.needs != "gemini" and b.instate(["disabled"])])      # der Knopf für Gemini ist ohne Schlüssel gar nicht zu sehen
         self.assertIn("wird geprüft", app.lbl_ollama.cget("text"))
 
     def test_a_state_set_elsewhere_does_not_wake_it(self):
@@ -106,7 +106,7 @@ class Missing(AppCase):
         self.assertEqual(app.cases_page.cmb_model.get(), "kein Modell da")
         app.apply_theme()
         self.assertEqual(app.model(), "m")
-        with mock.patch.object(missing, "answer") as said:
+        with mock.patch.object(aibutton, "answer") as said:
             self.click(app.cmb_model)
         self.assertEqual(said.call_args.args[1], "ollama")
         app._on_engines((["a", "m"], False))

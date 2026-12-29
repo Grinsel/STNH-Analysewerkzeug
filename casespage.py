@@ -20,7 +20,7 @@ import look
 import modnews
 import newgame
 import proof
-import missing
+import aibutton
 import report as rp
 import merge
 import pullcase
@@ -89,7 +89,7 @@ class CasesPage:
         many.add(self.btn_add)
         self.btn_again = tip(ttk.Button(many, text=retested.BUTTON, command=self.tested, state="disabled"), "Ergebnis eines Nachtests festhalten, ohne KI. Der Status ändert sich mit")
         many.add(self.btn_again)
-        self.btn_many_local = missing.Button(many, app, "ollama", text="🖥  Lokal analysieren", command=lambda: self.analyse("ollama"))
+        self.btn_many_local = aibutton.Button(many, app, "ollama", text="🖥  Lokal analysieren", command=lambda: self.analyse("ollama"))
         self.model = ""                                     # leer = wie oben eingestellt
         self.cmb_model = ttk.Combobox(many, state="readonly", width=20)
         self.cmb_model.log_name = "Modell"
@@ -97,7 +97,7 @@ class CasesPage:
         self.cmb_review = ttk.Combobox(many, state="readonly", width=11)
         self.cmb_review.log_name = "Prüfer"
         many.add(self.btn_many_local, ttk.Label(many, text="Modell:"), self.cmb_model, ttk.Label(many, text="Prüfer:"), self.cmb_review)
-        self.btn_many_claude = tip(missing.Button(many, app, "claude", text="☁  Mit Claude analysieren", command=lambda: self.analyse("claude")), "Ohne Prüfer")
+        self.btn_many_claude = tip(aibutton.Button(many, app, "claude", text="☁  Mit Claude analysieren", command=lambda: self.analyse("claude")), "Ohne Prüfer")
         self.btn_triage = ttk.Button(many, text="⚖ Vorsortieren …", command=self.presort)
         self.btn_merge = ttk.Button(many, text="⧉ Zusammenlegen …", command=self.join)
         for b in (self.btn_many_claude, self.btn_triage, self.btn_merge):
