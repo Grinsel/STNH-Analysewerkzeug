@@ -25,7 +25,7 @@ Principe : ce qui figure dans le rapport est soit testé en jeu, soit prouvé pa
 
 ## 1. Configurer Expert
 
-Au premier passage au niveau « Expert », la fenêtre « Configurer Expert » s’ouvre d’elle-même. Plus tard, tu la trouves sous **⚙ Réglages** → **IA** → **🧭 Configurer Expert …**. Un clic en bas sur **○ Ollama arrêté** ou **○ Claude Code absent** ouvre directement l’étape correspondante. Il y a cinq étapes : Ollama, modèle local, modèle d’image, Claude Code et Gemini.
+Au premier passage au niveau « Expert », la fenêtre « Configurer Expert » s’ouvre d’elle-même. Plus tard, tu la trouves sous **⚙ Réglages** → **IA** → **🧭 Configurer Expert …**. En bas de la fenêtre principale figure chaque IA que tu utilises, avec son état. Un clic sur son nom ouvre directement l’étape correspondante. Il y a six étapes : Ollama, modèle local, modèle d’image, Claude Code, ChatGPT et Gemini.
 
 - Chaque étape affiche « ✓ déjà là », « – manquant » ou « ignoré ». **Passer** marche toujours, **Vérifier à nouveau** regarde ce qui est là entre-temps. « Expert » fonctionne aussi sans aucune IA.
 - Tu installes toi-même les programmes depuis la page officielle, le bouton l’ouvre. L’outil n’installe rien et ne te connecte nulle part. Il ne télécharge des modèles que sur un clic.

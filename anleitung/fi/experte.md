@@ -25,7 +25,7 @@ Tällä tasolla voit kirjoittaa omalla kielelläsi, ja raportti käännetään l
 
 ## 1. Asiantuntijan käyttöönotto
 
-Kun vaihdat ensimmäisen kerran tasolle ”Asiantuntija”, ikkuna ”Asiantuntijan käyttöönotto” avautuu itsestään. Myöhemmin löydät sen kohdasta **⚙ Asetukset** → **Tekoäly** → **🧭 Asiantuntijan käyttöönotto …**. Alhaalla olevan **○ Ollama pois päältä** - tai **○ Claude Code puuttuu** -kohdan napsautus avaa suoraan sopivan vaiheen. Vaiheita on viisi: Ollama, paikallinen malli, kuvamalli, Claude Code ja Gemini.
+Kun vaihdat ensimmäisen kerran tasolle ”Asiantuntija”, ikkuna ”Asiantuntijan käyttöönotto” avautuu itsestään. Myöhemmin löydät sen kohdasta **⚙ Asetukset** → **Tekoäly** → **🧭 Asiantuntijan käyttöönotto …**. Pääikkunan alareunassa näkyy jokainen käyttämäsi tekoäly ja sen tila. Nimen napsautus avaa suoraan sopivan vaiheen. Vaiheita on kuusi: Ollama, paikallinen malli, kuvamalli, Claude Code, ChatGPT ja Gemini.
 
 - Jokaisessa vaiheessa lukee ”✓ on jo”, ”– puuttuu” tai ”ohitettu”. **Ohita** onnistuu aina, ja **Tarkista uudelleen** katsoo, mitä sillä välin on tullut. ”Asiantuntija” toimii myös kokonaan ilman tekoälyä.
 - Ohjelmat asennat itse viralliselta sivulta, jonka painike avaa. Työkalu ei asenna mitään eikä kirjaa sinua sisään mihinkään. Malleja se lataa vain, kun napsautat.
