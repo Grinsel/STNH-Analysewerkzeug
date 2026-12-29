@@ -277,7 +277,7 @@ def reflog(mod_root: Path) -> list[tuple[float, str]]:
                 res.append((float(head[-2]), head[1]))
     except (OSError, ValueError):
         pass
-    return sorted(res)
+    return sorted(res, key=lambda x: x[0])               # in derselben Sekunde gilt die Reihenfolge der Datei
 
 
 def subject_of(mod_root: Path, sha: str) -> str:
