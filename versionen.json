@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.227.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Webseite der Anleitungen: Im Inhaltsverzeichnis ist jetzt immer der angeklickte Abschnitt hervorgehoben, auch am Ende der Seite."
+  ],
+  "en": [
+   "Website of the guides: the contents now always highlight the section you clicked, also at the end of the page."
+  ],
+  "fi": [
+   "Ohjeiden verkkosivu: sisällysluettelossa korostuu nyt aina napsautettu osio, myös sivun lopussa."
+  ]
+ },
+ {
   "version": "1.226.0",
   "datum": "29.12.2026",
   "de": [

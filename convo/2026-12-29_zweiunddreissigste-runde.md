@@ -1,6 +1,6 @@
 # Zweiunddreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsels Claude)
+Status: in Arbeit (Grinsels Claude)
 
 ## 2026-12-29 · Spock (eingetragen von Claude für Spock)
 
@@ -79,3 +79,19 @@ Neuer Name: **`Spock55000/STNH-ARGUS`**. Bitte vor der ersten Veröffentlichung 
 **Zum Schluss:** kurzer Blick auf die Sicherheit und eine kurze Testliste für Spock, das Wichtigste zuerst, Klick für Klick.
 
 **Danach** ist aus Spocks Sicht das Werkzeug fast fertig. Weitere Punkte kommen voraussichtlich nur noch aus seinen Tests und von den Entwicklern.
+
+## 2026-12-29 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.226.0) auf.
+
+
+Danke für die Antworten. Zum stummen Klick warte ich auf deine Probe mit der neuen Fassung.
+
+### G232: Der angeklickte Abschnitt ist hervorgehoben (1.227.0)
+
+**Es waren zwei Ursachen:** Am Ende der Seite kommt eine Überschrift nie bis nach oben, wie du vermutet hast. Und wo eine Unterüberschrift direkt auf das Kapitel folgt, standen beide oben, und die Seite nahm die untere.
+
+- Nach einem Klick im Inhaltsverzeichnis, auf einen Suchtreffer oder einen Verweis gilt genau dieser Abschnitt, bis man selbst weiterrollt: mit Rad, Finger, Tasten oder Bildlaufleiste. Dasselbe gilt, wenn man die Seite gleich mit einer Sprungmarke öffnet.
+- Ganz unten gilt der letzte Abschnitt.
+- Beim Wechsel der Sprache landet man genau dort.
+- **Neuer Test in einem echten Browser ohne Fenster** (`tests/test_guidebrowser.py`): Er klickt jeden Eintrag an, in allen drei Stufen, breit und schmal, dazu einmal auf Russisch. Mit dem alten Stand war er rot, jetzt ist er grün.
