@@ -181,7 +181,7 @@ def between(a, b, progress=None, start=lambda: set()) -> tuple[list[Change], lis
         if not path.lower().endswith(TEXT_EXT):
             out.append(Change("Datei", path.rsplit("/", 1)[-1], path, state))
             continue
-        ta, tb = a.text(path) if sa else "", b.text(path) if sb else ""
+        ta, tb = a.text(path, sa) if sa else "", b.text(path, sb) if sb else ""
         if path.startswith("map/setup_scenarios/"):          # ein einziger Block mit über tausend Systemen
             short, text = newgame.scenario(ta, tb)
             out.append(Change("Karte" if short else "Datei", path.rsplit("/", 1)[-1], path, state if short or state != "geändert" else "nur Kommentare/Leerzeichen", text=f"{short}\n\n{text}" if short else ""))

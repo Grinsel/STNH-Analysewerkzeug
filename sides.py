@@ -61,7 +61,7 @@ class Folder:
                             say(f"Lese Dateien … {len(self._files)}")
         return self._files
 
-    def text(self, path: str) -> str:
+    def text(self, path: str, blob: str = "") -> str:
         try:
             return (self.root / path).read_bytes().decode("utf-8-sig", "replace").replace("\r\n", "\n")
         except OSError:
@@ -90,20 +90,20 @@ class Commit:
                     walk(top, at)
         return self._files
 
-    def text(self, path: str) -> str:
-        return self.repo.text(self.files().get(path, ""))
+    def text(self, path: str, blob: str = "") -> str:
+        return self.repo.text(blob or self.files().get(path, ""))
 
 
-def differing(a, b, say=lambda m: None) -> list[tuple[str, bool, bool]]:
-    """[(Pfad, gibt es links, gibt es rechts)]"""
-    if isinstance(a, Commit) and isinstance(b, Commit) and a.repo.d == b.repo.d:      # derselbe Verlauf: gleiche Ordner werden gar nicht erst gelesen
-        return [(p, bool(x), bool(y)) for p, x, y in a.repo.changed_files(a.sha, b.sha)]
+def differing(a, b, say=lambda m: None) -> list[tuple[str, str, str]]:
+    """[(Pfad, Prüfsumme links, Prüfsumme rechts)], leer, wenn es die Datei dort nicht gibt"""
+    if isinstance(a, Commit) and isinstance(b, Commit) and (a.repo is b.repo or a.repo.d == b.repo.d):      # derselbe Verlauf: gleiche Ordner werden gar nicht erst gelesen
+        return a.repo.changed_files(a.sha, b.sha)
     x, y = a.files(say), b.files(say)
     out = []
     for p in sorted(set(x) | set(y)):
         if x.get(p) == y.get(p) or p in x and p in y and p.lower().endswith(modnews.TEXT_EXT) and a.text(p) == b.text(p):      # nur andere Zeilenenden
             continue
-        out.append((p, p in x, p in y))
+        out.append((p, x.get(p, ""), y.get(p, "")))
     return out
 
 
