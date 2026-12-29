@@ -95,3 +95,9 @@ Danke für die Antworten. Zum stummen Klick warte ich auf deine Probe mit der ne
 - Ganz unten gilt der letzte Abschnitt.
 - Beim Wechsel der Sprache landet man genau dort.
 - **Neuer Test in einem echten Browser ohne Fenster** (`tests/test_guidebrowser.py`): Er klickt jeden Eintrag an, in allen drei Stufen, breit und schmal, dazu einmal auf Russisch. Mit dem alten Stand war er rot, jetzt ist er grün.
+
+### G234: „Experte“ baut auf „Fortgeschritten“ auf (1.228.0)
+
+- Im Inhaltsverzeichnis von „Experte“ stehen zuerst abgesetzt und zuklappbar die 17 Kapitel aus „Fortgeschritten“ („Gilt auch hier“), darunter die eigenen („Nur in Experte“).
+- Ganz oben steht der Hinweis in einem Kasten, vor dem ersten Absatz. Er ist ein Zitatblock in der `.md`-Datei, darum sieht man ihn auch auf GitHub. Es sind dieselben Sätze wie vorher, nur nach vorn geholt. Doppelt steht nichts.
+- In allen zehn Sprachen. Ein Test prüft je Sprache alle 17 Verweise und den Kasten.

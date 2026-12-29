@@ -1,6 +1,8 @@
 # A.R.G.U.S. para expertos
 
-Para buscar errores en el código del mod, con IA si quieres. La ventana, la caza de errores, el informe de error, «Informes», el repo de informes, el plan de pruebas y los ajustes están en la [guía para nivel avanzado](fortgeschritten.md) y aquí valen igual. Esta guía solo añade lo que hay además en el nivel Experto.
+> Esta guía solo añade lo que hay además en el nivel Experto. La ventana, la caza de errores, el informe de error, «Informes», el repo de informes, el plan de pruebas y los ajustes están en la [guía para nivel avanzado](fortgeschritten.md) y aquí valen igual.
+
+Para buscar errores en el código del mod, con IA si quieres.
 
 Principio básico: lo que aparece en el informe está probado en el juego o demostrado en los archivos. La IA ayuda a buscar y a explicar, pero no decide nada. Las correcciones se prueban en un pequeño mod propio; el mod en sí no cambia.
 

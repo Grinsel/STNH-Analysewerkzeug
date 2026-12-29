@@ -1,6 +1,8 @@
 # A.R.G.U.S. i arbenigwyr
 
-Ar gyfer chwilio am namau yng nghod y mod, gydag AI os wyt ti eisiau. Mae'r ffenestr, Hela namau, yr adroddiad nam, yr adroddiadau, y repo adroddiadau, y cynllun profi a'r gosodiadau yn y [canllaw ar gyfer y lefel uwch](fortgeschritten.md), ac maen nhw'n wir yma yn yr un modd. Dim ond yr hyn sydd ar gael yn ychwanegol ar y lefel Arbenigwr mae'r canllaw hwn yn ei ychwanegu.
+> Dim ond yr hyn sydd ar gael yn ychwanegol ar y lefel Arbenigwr mae'r canllaw hwn yn ei ychwanegu. Mae'r ffenestr, Hela namau, yr adroddiad nam, yr adroddiadau, y repo adroddiadau, y cynllun profi a'r gosodiadau yn y [canllaw ar gyfer y lefel uwch](fortgeschritten.md), ac maen nhw'n wir yma yn yr un modd.
+
+Ar gyfer chwilio am namau yng nghod y mod, gydag AI os wyt ti eisiau.
 
 Yr egwyddor: mae'r hyn sydd yn yr adroddiad naill ai wedi'i brofi yn y gêm neu wedi'i ategu yn y ffeiliau. Mae'r AI yn helpu i chwilio ac esbonio, nid yw'n penderfynu dim. Rhoddir cynnig ar drwsiadau mewn mod bach ar wahân, ac mae'r mod ei hun yn aros heb ei newid.
 

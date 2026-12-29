@@ -1,6 +1,8 @@
 # A.R.G.U.S. asiantuntijoille
 
-Vikojen etsimiseen modin koodista, halutessasi tekoälyn kanssa. Ikkuna, vianetsintä, vikaraportti, ilmoitukset, raporttivarasto, testaussuunnitelma ja asetukset kerrotaan [edistyneen ohjeessa](fortgeschritten.md), ja ne pätevät tässä samalla tavalla. Tämä ohje täydentää vain sen, mitä asiantuntijan tasolla on lisäksi.
+> Tämä ohje täydentää vain sen, mitä asiantuntijan tasolla on lisäksi. Ikkuna, vianetsintä, vikaraportti, ilmoitukset, raporttivarasto, testaussuunnitelma ja asetukset kerrotaan [edistyneen ohjeessa](fortgeschritten.md), ja ne pätevät tässä samalla tavalla.
+
+Vikojen etsimiseen modin koodista, halutessasi tekoälyn kanssa.
 
 Periaate: kaikki, mitä raportissa sanotaan, on joko testattu pelissä tai todennettu tiedostoista. Tekoäly auttaa etsimään ja selittämään, mutta se ei päätä mitään. Korjauksia kokeillaan omassa pienessä modissa, ja itse modi pysyy muuttumattomana.
 

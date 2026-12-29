@@ -1,6 +1,8 @@
 # A.R.G.U.S. para especialistas
 
-Para caçar erros no código do mod, com IA se você quiser. A janela, a caça a bugs, o relatório de bug, os relatórios, o repo de relatórios, o plano de teste e as configurações estão no [guia para usuários avançados](fortgeschritten.md) e valem aqui do mesmo jeito. Este guia só acrescenta o que existe a mais no nível especialista.
+> Este guia só acrescenta o que existe a mais no nível especialista. A janela, a caça a bugs, o relatório de bug, os relatórios, o repo de relatórios, o plano de teste e as configurações estão no [guia para usuários avançados](fortgeschritten.md) e valem aqui do mesmo jeito.
+
+Para caçar erros no código do mod, com IA se você quiser.
 
 Princípio: o que está no relatório foi testado no jogo ou está comprovado nos arquivos. A IA ajuda a procurar e explicar, ela não decide nada. As correções são testadas em um pequeno mod próprio, e o mod em si continua sem alterações.
 

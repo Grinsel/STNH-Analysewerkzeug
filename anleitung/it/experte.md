@@ -1,6 +1,8 @@
 # A.R.G.U.S. per esperti
 
-Per la ricerca dei bug nel codice della mod, se vuoi con l’IA. La finestra, Caccia ai bug, la segnalazione bug, le segnalazioni, il repo delle segnalazioni, il piano di test e le impostazioni sono spiegati nella [guida per avanzati](fortgeschritten.md) e valgono anche qui. Questa guida aggiunge solo ciò che c’è in più al livello Esperto.
+> Questa guida aggiunge solo ciò che c’è in più al livello Esperto. La finestra, Caccia ai bug, la segnalazione bug, le segnalazioni, il repo delle segnalazioni, il piano di test e le impostazioni sono spiegati nella [guida per avanzati](fortgeschritten.md) e valgono anche qui.
+
+Per la ricerca dei bug nel codice della mod, se vuoi con l’IA.
 
 Principio di base: ciò che sta nella segnalazione è stato provato nel gioco oppure è documentato nei file. L’IA aiuta a cercare e a spiegare, non decide nulla. Le correzioni si provano in una piccola mod a parte, la mod stessa resta invariata.
 

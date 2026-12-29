@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.228.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Webseite der Anleitungen: Bei „Experte“ stehen jetzt auch die Kapitel aus „Fortgeschritten“ im Inhaltsverzeichnis, und ein Kasten oben sagt, dass sie dort ebenso gelten."
+  ],
+  "en": [
+   "Website of the guides: the contents for “Expert” now also list the chapters from “Advanced”, and a box at the top says that they apply there too."
+  ],
+  "fi": [
+   "Ohjeiden verkkosivu: asiantuntijan sisällysluettelossa ovat nyt myös edistyneen tason luvut, ja ylhäällä oleva laatikko kertoo, että ne pätevät sielläkin."
+  ]
+ },
+ {
   "version": "1.227.0",
   "datum": "29.12.2026",
   "de": [

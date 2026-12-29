@@ -27,14 +27,14 @@ PROBE = """addEventListener("load", async () => {
   const heads = JSON.parse(document.body.dataset.heads);
   await wait(100);
   out.first = on();
-  for (const a of toc.querySelectorAll("a")) {
+  for (const a of toc.querySelectorAll("#toc>ul a")) {
     out.n++;
     a.click();
     await told();
     const nr = says(french);
     if (on() !== a.hash || "#" + encodeURIComponent(heads[nr]) !== a.hash) out.clicks.push([a.hash, on(), heads[nr]]);
   }
-  const all = [...toc.querySelectorAll("a")], roll = async y => {                    // solange Bilder nachladen, springt der Browser von selbst zur Sprungmarke zurück: dann noch einmal
+  const all = [...toc.querySelectorAll("#toc>ul a")], roll = async y => {                    // solange Bilder nachladen, springt der Browser von selbst zur Sprungmarke zurück: dann noch einmal
     for (let n = 0; n < 9; n++) {
       dispatchEvent(new WheelEvent("wheel"));
       scrollTo(0, y);

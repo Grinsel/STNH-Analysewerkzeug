@@ -68,7 +68,7 @@ class Guides(unittest.TestCase):
     def test_translations_say_the_same_and_name_the_buttons_right(self):
         """Gleich viele Abschnitte, Listenpunkte, Bilder und Tabellenzeilen, derselbe Code, und jeder Knopf heißt wie im Werkzeug in dieser Sprache."""
         code = lambda t: Counter(re.findall(r"`([^`]+)`", t))
-        shape = lambda t: [len(re.findall(rx, t, re.M)) for rx in (r"^- ", r"^  - ", r"^\d+\. ", r"^\|", r"^!\[")]
+        shape = lambda t: [len(re.findall(rx, t, re.M)) for rx in (r"^> ", r"^- ", r"^  - ", r"^\d+\. ", r"^\|", r"^!\[")]
         for f in OTHERS:
             lang, german = f.parent.name, ROOT / "anleitung" / f.name
             here, there = sections(f), sections(german)

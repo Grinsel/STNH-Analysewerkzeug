@@ -1,6 +1,8 @@
 # A.R.G.U.S. pour experts
 
-Pour traquer les bugs dans le code du mod, avec l’IA si tu veux. La fenêtre, la chasse aux bugs, le rapport de bug, les messages, le dépôt des rapports, le plan de test et les réglages sont décrits dans le [guide pour utilisateurs avancés](fortgeschritten.md) et valent ici de la même façon. Ce guide ajoute seulement ce qu’il y a en plus au niveau Expert.
+> Ce guide ajoute seulement ce qu’il y a en plus au niveau Expert. La fenêtre, la chasse aux bugs, le rapport de bug, les rapports, le dépôt des rapports, le plan de test et les réglages sont décrits dans le [guide pour utilisateurs avancés](fortgeschritten.md) et valent ici de la même façon.
+
+Pour traquer les bugs dans le code du mod, avec l’IA si tu veux.
 
 Principe : ce qui figure dans le rapport est soit testé en jeu, soit prouvé par les fichiers. L’IA aide à chercher et à expliquer, elle ne décide rien. Les corrections sont essayées dans un petit mod à part, le mod lui-même reste inchangé.
 

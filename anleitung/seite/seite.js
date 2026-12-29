@@ -61,7 +61,7 @@ addEventListener("DOMContentLoaded", () => {
   const fit = () => { toc.open = !small.matches; };
   small.addEventListener("change", fit);
   fit();
-  const links = new Map([...toc.querySelectorAll("a")].map(a => [decodeURIComponent(a.hash.slice(1)), a]));
+  const links = new Map([...toc.querySelectorAll("#toc>ul a")].map(a => [decodeURIComponent(a.hash.slice(1)), a]));
   let job = 0;
   const mark = () => {
     job = 0;

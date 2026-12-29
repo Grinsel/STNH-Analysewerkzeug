@@ -1,6 +1,8 @@
 # A.R.G.U.S. dla ekspertów
 
-Do szukania błędów w kodzie moda, na życzenie z AI. Okno, szukanie błędów, zgłoszenie błędu, zgłoszenia, repozytorium zgłoszeń, plan testów i ustawienia opisuje [instrukcja dla zaawansowanych](fortgeschritten.md) i tutaj działają tak samo. Ta instrukcja dodaje tylko to, co jest dodatkowo na poziomie Ekspert.
+> Ta instrukcja dodaje tylko to, co jest dodatkowo na poziomie Ekspert. Okno, szukanie błędów, zgłoszenie błędu, zgłoszenia, repozytorium zgłoszeń, plan testów i ustawienia opisuje [instrukcja dla zaawansowanych](fortgeschritten.md) i tutaj działają tak samo.
+
+Do szukania błędów w kodzie moda, na życzenie z AI.
 
 Zasada: to, co jest w zgłoszeniu, zostało albo przetestowane w grze, albo potwierdzone w plikach. AI pomaga szukać i wyjaśniać, o niczym nie decyduje. Poprawki wypróbowuje się we własnym małym modzie, a sam mod zostaje bez zmian.
 

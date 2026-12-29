@@ -1,6 +1,8 @@
 # A.R.G.U.S. für Experten
 
-Für die Fehlersuche im Code der Mod, auf Wunsch mit KI. Das Fenster, Fehlersuche, Bugreport, Meldungen, Berichte-Repo, Testplan und Einstellungen stehen in der [Anleitung für Fortgeschrittene](fortgeschritten.md) und gelten hier genauso. Diese Anleitung ergänzt nur, was es in der Stufe Experte zusätzlich gibt.
+> Diese Anleitung ergänzt nur, was es in der Stufe Experte zusätzlich gibt. Das Fenster, Fehlersuche, Bugreport, Meldungen, Berichte-Repo, Testplan und Einstellungen stehen in der [Anleitung für Fortgeschrittene](fortgeschritten.md) und gelten hier genauso.
+
+Für die Fehlersuche im Code der Mod, auf Wunsch mit KI.
 
 Grundsatz: Was im Bericht steht, ist entweder im Spiel getestet oder in den Dateien belegt. Die KI hilft beim Suchen und Erklären, sie entscheidet nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert, die Mod selbst bleibt unverändert.
 

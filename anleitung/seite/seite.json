@@ -154,5 +154,29 @@
   "pl": "Tego przewodnika nie ma jeszcze po polsku, tu jest wersja angielska.",
   "ru": "Этого руководства пока нет на русском, здесь английское.",
   "cy": "Nid yw'r canllaw hwn ar gael yn Gymraeg eto, dyma'r un Saesneg."
+ },
+ "also": {
+  "de": "Gilt auch hier, aus „{}“",
+  "en": "Also applies here, from “{}”",
+  "fr": "Vaut aussi ici, de « {} »",
+  "fi": "Pätee myös tässä, tasolta ”{}”",
+  "es": "También vale aquí, de «{}»",
+  "it": "Vale anche qui, da «{}»",
+  "pt": "Também vale aqui, de “{}”",
+  "pl": "Obowiązuje też tutaj, z „{}”",
+  "ru": "Действует и здесь, из «{}»",
+  "cy": "Yn wir yma hefyd, o “{}”"
+ },
+ "only": {
+  "de": "Nur in „{}“",
+  "en": "Only in “{}”",
+  "fr": "Seulement dans « {} »",
+  "fi": "Vain tasolla ”{}”",
+  "es": "Solo en «{}»",
+  "it": "Solo in «{}»",
+  "pt": "Só em “{}”",
+  "pl": "Tylko w „{}”",
+  "ru": "Только в «{}»",
+  "cy": "Dim ond yn “{}”"
  }
 }

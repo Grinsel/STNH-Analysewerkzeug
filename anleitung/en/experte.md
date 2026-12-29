@@ -1,6 +1,8 @@
 # A.R.G.U.S. for experts
 
-For hunting bugs in the mod's code, with AI if you like. The window, bug hunting, bug report, reports, report repo, test plan and settings are covered in the [guide for advanced users](fortgeschritten.md) and apply here just the same. This guide only adds what the Expert level offers on top.
+> This guide only adds what the Expert level offers on top. The window, bug hunting, bug report, reports, report repo, test plan and settings are covered in the [guide for advanced users](fortgeschritten.md) and apply here just the same.
+
+For hunting bugs in the mod's code, with AI if you like.
 
 The principle: whatever is in the report has either been tested in the game or is backed up by the files. The AI helps with searching and explaining; it decides nothing. Fixes are tried out in a small mod of their own, and the mod itself stays unchanged.
 
