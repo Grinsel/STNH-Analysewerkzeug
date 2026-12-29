@@ -1,4 +1,5 @@
 """Viele Entwürfe vorsortieren (triage.py). Start: python -m unittest discover tests"""
+import dataclasses
 import json
 import sys
 import time
@@ -379,7 +380,8 @@ class Window(AppCase):
         app = self.app
         app.cfg[costs.OPTION] = True
         win = self.open()
-        self.patch(triage, "MANY", {"ollama": 8, "claude": 2})
+        rows = triage.ais.table()
+        self.patch(triage.ais, "table", lambda: rows | {"claude": dataclasses.replace(rows["claude"], many=2)})
         asked = []
         with mock.patch.object(costs, "allowed", lambda a, text: asked.append(text) or False):
             win.ask("claude")

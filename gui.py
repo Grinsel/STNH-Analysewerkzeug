@@ -2968,6 +2968,7 @@ class App(tk.Tk):
             self.notice("Fehlersuche", "Bitte zuerst den Fehler beschreiben.")
             return
         hard = self.var_complex.get()
+        here, deep, online = ais.local(engine), ais.deep(engine), ais.online(engine)
         if hard and here:
             self.notice("Fehlersuche", self.ONLY_CLAUDE)
             return
@@ -2978,7 +2979,6 @@ class App(tk.Tk):
         reviewer = self.reviewer() if review is None else review
         rev_engine = ais.named(reviewer)
         boss = rev_engine if ais.deep(rev_engine) else ais.boss(self)      # wer drankommt, wenn die erste KI nicht weiterkommt
-        here, deep, online = ais.local(engine), ais.deep(engine), ais.online(engine)
         rev_here, rev_deep = ais.local(rev_engine), ais.deep(rev_engine)
         me = self.engine_name(engine) if online else "Die lokale KI"
         review_on = (self.var_review.get() if review is None else bool(review)) and (not hard or not rev_here)
