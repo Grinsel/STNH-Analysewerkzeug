@@ -84,7 +84,7 @@ import places
 import proof
 import proposals
 import precheck
-import missing
+import aibutton
 import reposync
 import retested
 import rulelab
@@ -530,9 +530,9 @@ class App(tk.Tk):
         self.mode = self.cfg["mode"]
         self._busy = False
         self._beside = None                                  # läuft gerade MIDAS? Dann ist nur die KI belegt, nicht der offene Fall
-        self.engines_known = self.ollama_runs = self._no_model = False      # siehe missing.py
+        self.engines_known = self.ollama_runs = self._no_model = False      # siehe aibutton.py
         self._own_model = self.cfg["ollama_model"]
-        self.ai_parts: list[missing.Button] = []
+        self.ai_parts: list[aibutton.Button] = []
         self._held: tuple = ()                               # Knöpfe, die gerade deswegen gesperrt sind
         self.mirrors: dict[str, places.Mirror] = {}         # Texte im eigenen Fenster
         if not places.remember(self, self, "main") and sys.platform == "win32":
@@ -1049,7 +1049,7 @@ class App(tk.Tk):
         self.shelf.add(self.lbl_claude, self.lbl_ollama)
         for badge, engine in ((self.lbl_claude, "claude"), (self.lbl_ollama, "ollama")):
             tip(badge, "Klick: „Experte einrichten“ öffnen").configure(cursor="hand2")
-            badge.bind("<Button-1>", lambda e, engine=engine: setupwin.show(self, missing.lacks(self, engine) or engine))
+            badge.bind("<Button-1>", lambda e, engine=engine: setupwin.show(self, aibutton.lacks(self, engine) or engine))
         self._wrapped(ttk.Label(logf, textvariable=self.var_info, style="Muted.TLabel")).pack(side="left", fill="x", expand=True)
         self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Protokoll“
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
@@ -1150,8 +1150,8 @@ class App(tk.Tk):
         badge.pack(side="right", anchor="n")
         row = flow.Flow(outer, self.scale)
         row.pack(side="left", fill="x", expand=True)
-        b1 = missing.Button(row, self, "ollama", text="🖥  Lokal analysieren", command=cmd_local)
-        b2 = missing.Button(row, self, "claude", text="☁  Mit Claude analysieren", command=cmd_claude)
+        b1 = aibutton.Button(row, self, "ollama", text="🖥  Lokal analysieren", command=cmd_local)
+        b2 = aibutton.Button(row, self, "claude", text="☁  Mit Claude analysieren", command=cmd_claude)
         row.add(b1)
         row.add(b2)
         if isinstance(cmd_copy, dict):
@@ -1177,7 +1177,7 @@ class App(tk.Tk):
         self.ai_row = row
         self.btn_cloud = {}
         for p in cloud.PROVIDERS.values():                   # zu sehen erst, wenn ein Schlüssel da ist
-            b = self.btn_cloud[p.id] = tip(missing.Button(row, self, p.id, text=f"☁  Mit {p.name} analysieren", command=lambda e=p.id: self.analyse_bug(e)), "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur")
+            b = self.btn_cloud[p.id] = tip(aibutton.Button(row, self, p.id, text=f"☁  Mit {p.name} analysieren", command=lambda e=p.id: self.analyse_bug(e)), "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur")
             b.bind("<Configure>", lambda e: row.later(), add="+")
             if cloud.ready(p.id):
                 row.groups.insert(2, (b,))
@@ -1279,7 +1279,7 @@ class App(tk.Tk):
         self.btn_clip = ttk.Button(img_row, text="📋 Bild aus Zwischenablage", command=self.image_from_clipboard)
         self.btn_clip.pack(side="left")
         ttk.Button(img_row, text="🖼 Datei …", command=self.pick_image).pack(side="left", padx=6)
-        self.btn_read_img = missing.Button(img_row, self, missing.PICTURE, text="👁 Bild lesen", command=self.read_image)
+        self.btn_read_img = aibutton.Button(img_row, self, aibutton.PICTURE, text="👁 Bild lesen", command=self.read_image)
         self.btn_read_img.pack(side="left")
         self.shelf.add(self.btn_read_img)
         tip(ttk.Button(img_row, text="✕", width=3, command=self.clear_image), "Bild entfernen").pack(side="left", padx=6)
@@ -1388,7 +1388,7 @@ class App(tk.Tk):
         ttk.Label(ask, text="Rückfrage an Claude:").pack(side="left", anchor="n")
         side = ttk.Frame(ask)
         side.pack(side="right", anchor="n")                  # vor dem Textfeld packen, sonst wird er verdrängt
-        self.btn_ask = missing.Button(side, self, "claude", text="☁ Fragen", command=self.ask_claude)
+        self.btn_ask = aibutton.Button(side, self, "claude", text="☁ Fragen", command=self.ask_claude)
         self.btn_ask.pack(fill="x")
         ttk.Button(side, text="⤢ Großes Fenster", command=self.ask_window).pack(fill="x", pady=(4, 0))
         self.txt_ask = self._textbox(ask, height=4, mono=False)
@@ -1401,7 +1401,7 @@ class App(tk.Tk):
         tip(ttk.Button(right, text="⧉", width=3, command=self.own_window), "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").place(
             in_=self.bug_nb, relx=1, y=0, anchor="ne")
         self.btn_gaps = ttk.Button(right, text="🌐 Sprachlücken …", style="Small.TButton", command=lambda: langgaps.Window(self))      # erst zu sehen, wenn es welche gibt
-        self.btn_comment = tip(missing.Button(right, self, "ollama", text="💬 Kommentar übersetzen", style="Small.TButton", command=self.translate_comments),
+        self.btn_comment = tip(aibutton.Button(right, self, "ollama", text="💬 Kommentar übersetzen", style="Small.TButton", command=self.translate_comments),
                                "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen")      # nur zu sehen, wenn es welche gibt
         self.btn_marked = tip(ttk.Button(right, text="＋ Neuer Fall aus Markierung", style="Small.TButton", command=self.side_case), "Macht aus dem markierten Text einen eigenen Entwurf, ohne KI. Der offene Fall bleibt offen.")      # nur bei „KI-Analyse“
         self.btn_side_open = ttk.Button(right, text="↗ Fall öffnen", style="Small.TButton", command=self.open_side_case)
@@ -3603,7 +3603,7 @@ class App(tk.Tk):
         row = ttk.Frame(body)
         row.pack(side="bottom", fill="x", pady=(10, 0))
         if ask:
-            btn = missing.Button(row, self, "claude", text="☁ Fragen", style="Accent.TButton")
+            btn = aibutton.Button(row, self, "claude", text="☁ Fragen", style="Accent.TButton")
             btn.pack(side="right")
         ttk.Button(row, text="Schließen", command=win.destroy).pack(side="right", padx=8)
         ttk.Label(row, text="Strg + Enter = fragen. Schließen behält den Text." if ask else "Schließen behält den Text.", style="Muted.TLabel").pack(side="left")
@@ -4518,7 +4518,7 @@ class App(tk.Tk):
 
     def _model_clicked(self, _=None):
         if self._no_model:
-            missing.answer(self, missing.lacks(self, "ollama"))
+            aibutton.answer(self, aibutton.lacks(self, "ollama"))
 
     def run_ai(self, engine: str, prompt: str, target: tk.Text, badge: ttk.Label, done, job=None,
                append: bool = False, apart: bool = False, reads: bool = False, beside: tuple | None = None):

@@ -108,7 +108,7 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 
 **Warum bei dir nichts kam:** Nachgestellt auf GitHub, auf einem PC ohne Ollama und Claude Code: „Experte“ gewählt, alles übersprungen, gesucht, geklickt. Fehlt nur Ollama, ging der passende Schritt dort jedes Mal auf. **Stumm blieb der Klick nur, wenn „Komplexes Thema“ angehakt war.** Dann war der Knopf gesperrt, das war im dunklen Design kaum zu sehen, und nichts sagte warum. Das ist die wahrscheinliche Ursache, sicher weiß ich es nicht. **Frage an Spock:** War der Haken gesetzt? Wenn nicht, hilft mir die neueste Datei in `debug\_laeufe` von dem Test-PC, dort steht jeder Klick.
 
-- Knöpfe, die eine KI brauchen, sperren sich jetzt selbst (`missing.py`), in allen Fenstern, auch in Vorsortieren, Zusammenfassen, MIDAS, Testmod, Regeln messen und beim Übersetzen. Grau ist nur, was genau diese KI braucht. „Bild lesen“ geht mit Bildmodell oder Claude.
+- Knöpfe, die eine KI brauchen, sperren sich jetzt selbst (`aibutton.py`), in allen Fenstern, auch in Vorsortieren, Zusammenfassen, MIDAS, Testmod, Regeln messen und beim Übersetzen. Grau ist nur, was genau diese KI braucht. „Bild lesen“ geht mit Bildmodell oder Claude.
 - Ein Klick auf Graues öffnet ein kleines Fenster: Das fehlt, dazu „🧭 Schritt für Schritt einrichten“ genau zu diesem Schritt. Der Hinweis beim Darüberfahren sagt es kurz.
 - „Komplexes Thema“ sperrt die lokale KI weiter, der Klick sagt jetzt den Grund.
 - Unterschieden wird auch: Ollama fehlt, oder Ollama läuft und hat nur kein Modell. Bisher hieß beides „Ollama aus“, und das Werkzeug versuchte dann bis zu 20 Sekunden, das laufende Ollama zu starten.

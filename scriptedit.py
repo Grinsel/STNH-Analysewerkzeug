@@ -17,7 +17,7 @@ import cloud
 import devtalk
 import places
 import proposals
-import missing
+import aibutton
 import scriptfile as sf
 from lang import tr
 from tips import tip
@@ -574,7 +574,7 @@ class Window(tk.Toplevel):
             return False
         if not app.engine_ready(engine):
             self.tell("Diese KI ist gerade nicht bereit.", "warn")
-            missing.answer(app, missing.lacks(app, engine), self.winfo_toplevel())
+            aibutton.answer(app, aibutton.lacks(app, engine), self.winfo_toplevel())
             return False
         lines = self.text.split("\n")
         if t.tag_ranges("sel"):
