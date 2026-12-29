@@ -120,7 +120,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.235.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.236.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -242,6 +242,7 @@ def load_config() -> dict:
 
 
 def _trust(cfg: dict) -> None:
+    locate.choose(cfg.get("edition_of"))
     guard.trust(APP_DIR, *(cfg.get(k) for k in ("mod_root", "mod_beta", "mod_public", "game_root", "log_dir", "save_root", "stands_dir", "last_save_dir")))
 
 
@@ -507,6 +508,7 @@ class NoAnswer(RuntimeError):
 class App(tk.Tk):
     def __init__(self):
         self.cfg = load_config()
+        locate.choose(self.cfg.get("edition_of"))
         lang.install()
         lang.current = self.cfg.get("lang", "de") if self.cfg.get("lang") in lang.LANGS else "de"
         super().__init__()
@@ -590,6 +592,7 @@ class App(tk.Tk):
         self._ai_used: dict[str, int] = {}                                   # welche KI auf welchem Weg, in diesem Lauf
         self._pasted_by = ""                                                 # von welcher KI die zuletzt eingefügte Antwort stammt
         self._answers: list[dict] = []                                       # letzte Antwort je KI, damit sie sich später vergleichen lassen (rulelab.py)
+        self._asked_what: tuple = ()                                         # danach wurde in dieser Sitzung schon gefragt (ask_what_it_is)
         self._belongs = ""                                                   # gehört dieser Bericht dem Tester oder jemand anderem? (whose.py)
         self._sent = False                                                   # selbst dorthin gemeldet (tellrepo.py)
         self._nature = False                                                 # „Fehler, Vorschlag oder Frage?“ ist beantwortet (nature.py)
@@ -665,6 +668,52 @@ class App(tk.Tk):
         used = {ed: self.cfg.get(f"mod_{ed}", "") for ed in (locate.BETA, locate.PUBLIC)} | {self.edition: self.cfg["mod_root"]}
         got.update({ed: p for ed, p in used.items() if settings.folder_ok(p, "localisation")})
         return got
+
+    PUBLISHED = ("287b59",)                                  # schon bekannt, bevor das Werkzeug zum ersten Mal im Berichte-Repo nachsieht
+
+    def declare(self, ed: str) -> bool:
+        """Was im eingestellten Ordner der Mod liegt, legt der Tester fest. Was der Ort schon sagt, wird nicht gemerkt."""
+        path, before = self.cfg["mod_root"], self.edition
+        if self._busy:
+            refuse.why(self, "Ordner lassen sich erst ändern, wenn MIDAS fertig ist." if self._beside else "Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
+            return False
+        rows = {k: v for k, v in (self.cfg.get("edition_of") or {}).items() if k != locate.key(path)}
+        self.cfg["edition_of"] = rows | {locate.key(path): ed}
+        locate.choose(self.cfg["edition_of"])
+        if ed != before:
+            if locate.key(self.cfg.get(f"mod_{before}") or "?") == locate.key(path):      # sonst stünde derselbe Ordner für beide Fassungen
+                self.cfg[f"mod_{before}"] = ""
+            self.cfg[f"mod_{ed}"] = path
+            self.cfg["edition_log"] = (self.cfg.get("edition_log") or [[0, before]]) + [[time.time(), ed]]
+        save_config(self.cfg)
+        if ed != before:
+            r, ver = self.report_page, pages.rp.mod_hash(self.version)
+            started = self.case_started()
+            self._forget_results()
+            if started and r.status in cases.UNSENT and r.edition == before and r.vars["mod_version"].get() == ver:
+                r.edition = ed
+                self.save_case()
+                r.preview()
+            now = self.case_id(create=False)
+            for c in self.known_cases:                       # Entwürfe mit genau dieser Version. Gemeldete bleiben, wie sie hinausgingen
+                if c.id != now and not c.kind and not c.archived and c.status in cases.UNSENT and c.edition == before and c.since == ver:
+                    cases.write_report(c.file, edition=ed)
+            self.refresh_cases()
+            self._show_mod()
+            self.header.show(self._header_line())
+            self.check_mod_version()
+        return True
+
+    def ask_what_it_is(self):
+        """Der Ordner gilt nur wegen seines Orts als Beta, die Version ist aber veröffentlicht: einmal fragen, statt „Beta“ in den Bericht zu schreiben."""
+        path, ver = self.cfg["mod_root"], pages.rp.mod_hash(self.version)
+        if self._busy or self.batch or not ver or self.cfg.get("choose_level") or self.cfg.get("ask_edition") or self._asked_what == (path, ver) or locate.key(path) in locate.chosen or self.edition != locate.BETA:
+            return
+        shop = next((p for lib in locate.steam_libraries() if (p := lib / locate.WORKSHOP).is_dir()), None)
+        if ver not in {*self.PUBLISHED, *self.repo.published} and not (shop and pages.rp.mod_hash(read_beta_version(shop)) == ver):
+            return
+        self._asked_what = (path, ver)
+        self.declare(locate.PUBLIC if messagebox.askyesno("Welche Fassung ist das?", f"In deinem Ordner der Mod liegt die Version {ver}. Sie ist als öffentliche Fassung von STNH bekannt.\n\n{path}\n\nIst das die öffentliche Fassung? Bei „Nein“ gilt der Ordner als Beta. Ändern geht unter ⚙ Einstellungen, „Ordner“.", parent=self) else locate.BETA)
 
     def set_edition(self, ed: str) -> bool:
         path = self.editions().get(ed, "")
@@ -1667,6 +1716,7 @@ class App(tk.Tk):
     def _show_mod(self):
         path = self.var_mod.get()
         ok = settings.folder_ok(path, "localisation")
+        self.after_idle(self.ask_what_it_is)
         if ok and locate.edition(path) == locate.PUBLIC:     # für Beta-Tester bleibt die Zeile, wie sie war
             hint = self.misfit()
             self.lbl_mod.configure(text="\n".join(["Öffentliche Fassung"] + ([hint] if hint else [])),
@@ -3993,6 +4043,7 @@ class App(tk.Tk):
         self.version = self.version or read_beta_version(Path(self.cfg["mod_root"]))
         self.report_page.fill_auto()
         self.report_page.preview()
+        self.after(1500, self.ask_what_it_is)
 
     def check_mod_version(self):
         """Hat Fork inzwischen eine neue Beta geholt? Dann alte Indizes verwerfen und Bescheid geben."""
@@ -5145,7 +5196,7 @@ def main():
         if app.mode != "anfaenger":
             app.after(6000, lambda: app._busy or app.news_page.lbl_game.cget("text") and app.var_info.set(app.news_page.lbl_game.cget("text")))
         if app.cfg.get("repo_at_start") is True:
-            app.after(4000, lambda: reposync.at_start(app))
+            app.after(4000, lambda: (reposync.at_start(app), reposync.editions_known(app)))
         if app.cfg.get("levels_told") and not ended_badly:    # nicht zwei Fragen beim selben Start
             app.after(3000, lambda: newversion.started(app))
         app.mainloop()

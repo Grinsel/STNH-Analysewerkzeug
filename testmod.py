@@ -38,10 +38,20 @@ def inside(rel) -> bool:
     return ":" not in rel and all(p.strip() and p.strip(". ") for p in parts)
 
 
+def _own_name(mod_root: Path) -> str:
+    try:
+        m = re.search(r'^\s*name\s*=\s*"([^"\n]{1,120})"', (Path(mod_root) / "descriptor.mod").read_text(encoding="utf-8-sig", errors="replace"), re.M)
+    except OSError:
+        return ""
+    return m[1] if m else ""
+
+
 class TestMod:
     def __init__(self, mod_root: Path):
         self.mod_root = Path(mod_root)                  # …/mod/newhorizons
         self.name, self.folder, self.base_mod_name = NAMES[locate.edition(mod_root)]
+        if locate.by_place(mod_root) != locate.edition(mod_root):      # selbst festgelegt: Im Launcher heißt sie, wie es in ihrer eigenen Datei steht
+            self.base_mod_name = _own_name(self.mod_root) or self.base_mod_name
         self.mods_dir = locate.mods_dir(self.mod_root)  # …/mod
         self.root = self.mods_dir / self.folder
         self.manifest_path = self.root / "testfixes.json"

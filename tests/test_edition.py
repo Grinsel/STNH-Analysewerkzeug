@@ -1,4 +1,5 @@
 """Umschalten zwischen Beta und öffentlicher Fassung: Version und Fassung müssen zusammenpassen. Start: python -m unittest discover tests"""
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -8,6 +9,8 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import gui  # noqa: E402
 import locate  # noqa: E402
+import tellrepo  # noqa: E402
+import testmod  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 
@@ -44,6 +47,66 @@ class SwitchEdition(AppCase):
         self.app.beginner.txt.insert("1.0", "Planet ohne Namen")
         self.app.set_edition(locate.PUBLIC)
         self.assertEqual(self.shown(), ("aaaa1111", locate.BETA))
+
+    def test_a_folder_outside_the_workshop_is_the_public_edition(self):
+        """Grinsel hat dort die Fassung liegen, die in den Workshop geht. Im Bericht stand „beta“."""
+        app, r = self.app, self.app.report_page
+        app.txt_desc.insert("1.0", "Planet ohne Namen")
+        r.vars["title"].set("Planet without a name")
+        r._set(r.txt["problem"], "1. Look")
+        app.save_case()
+        draft = app.case_id()
+        app.new_case(keep=False)
+        self.assertEqual(self.shown(), ("aaaa1111", locate.BETA))
+        self.assertTrue(app.declare(locate.PUBLIC))
+        self.assertEqual(self.shown(), ("aaaa1111", locate.PUBLIC))
+        self.assertEqual((app.cfg["mod_public"], app.cfg["mod_beta"]), (self.mods[locate.BETA], ""))
+        self.assertEqual(json.loads((app.CASES / f"{draft}.json").read_text(encoding="utf-8"))["bugreport"]["edition"], locate.PUBLIC)      # der Entwurf dazu geht mit
+        app._load_case(app.CASES / f"{draft}.json")
+        self.assertTrue(r.public)
+        self.assertIn("aaaa1111 (release)", tellrepo.body(r.build(), []))
+        self.assertEqual(testmod.TestMod(self.mods[locate.BETA]).mods_dir, Path(self.mods[locate.BETA]).parent)      # neben dem Ordner, nicht dort, wo Steam aufräumt
+        self.assertTrue(app.declare(locate.BETA))                    # und zurück
+        self.assertEqual(app.edition, locate.BETA)
+        app._busy = True
+        self.assertFalse(app.declare(locate.PUBLIC))
+        app._busy = False
+        self.assertEqual(app.edition, locate.BETA)
+
+    def test_a_reported_case_keeps_what_went_out(self):
+        app = self.app
+        app.txt_desc.insert("1.0", "Planet ohne Namen")
+        app.report_page.set_status("gemeldet")
+        case = app.case_id()
+        app.new_case(keep=False)
+        app.declare(locate.PUBLIC)
+        self.assertEqual(json.loads((app.CASES / f"{case}.json").read_text(encoding="utf-8"))["bugreport"]["edition"], locate.BETA)
+
+    def test_asked_once_when_the_version_is_published(self):
+        app, asked = self.app, []
+        app.ask_what_it_is()
+        self.assertEqual(app.edition, locate.BETA)                    # unbekannte Version: keine Frage
+        app.repo.published = ["aaaa1111"]
+        for answer, want in ((False, locate.BETA), (True, locate.PUBLIC)):
+            app.cfg["edition_of"], app._asked_what = {}, ()
+            locate.choose({})
+            with mock.patch.object(gui.messagebox, "askyesno", lambda *a, answer=answer, **k: asked.append(a[1]) or answer):
+                app.ask_what_it_is()
+                app.ask_what_it_is()
+            self.assertEqual(app.edition, want)
+        self.assertEqual(len(asked), 2)
+        self.assertIn("aaaa1111", asked[0])
+
+    def test_chosen_in_the_settings(self):
+        app = self.app
+        app.show_settings()
+        win = app._settings
+        self.assertEqual(win.cmb_what.current(), 0)
+        win.cmb_what.current(1)
+        win.cmb_what.event_generate("<<ComboboxSelected>>")
+        app.update()
+        self.assertEqual((app.edition, win.cmb_what.current()), (locate.PUBLIC, 1))
+        win.close()
 
     def test_stands_of_the_other_edition_are_ignored(self):
         app, old = self.app, {"x": "X"}

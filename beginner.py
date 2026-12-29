@@ -448,6 +448,7 @@ class BeginnerPage(ttk.Frame):
             return
         self._fine()
         if self.step == 0:
+            app.ask_what_it_is()
             text, title = self.txt.get("1.0", "end").strip(), app.report_page.vars["title"].get().strip()
             if app.cfg.get("ask_edition"):
                 self._need("edition", "Bitte hier auswählen.")

@@ -103,6 +103,7 @@ PLACES = {
     "gui.App._ollama_turn": (NET, "Ollama"),
     "english.ask": (NET, "Ollama"),
     "online._Stay": (NET, "lässt keine Weiterleitung auf eine fremde Seite zu"),
+    "online._StayRaw": (NET, "lässt keine Weiterleitung auf eine fremde Seite zu"),
     "online.read": (NET, "liest von der Seite des Berichte-Repos, nur auf Klick, begrenzt"),
     "pullcase._OnlyGithub": (NET, "lässt keine Weiterleitung auf eine fremde Seite zu"),
     "pullcase.measure": (NET, "fragt die Größe eines Anhangs bei GitHub, Adressen vorher geprüft (pullcase.SAFE)"),

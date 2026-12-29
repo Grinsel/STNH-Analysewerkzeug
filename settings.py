@@ -274,6 +274,8 @@ class Settings(tk.Toplevel):
             for ev in ("<Return>", "<FocusOut>"):
                 e.bind(ev, lambda _, k=key: self.apply(k))
             self.rows[key] = (var, mark, sub)
+        place = self.item(page, "Was liegt im Ordner der Mod?", "Danach richten sich Bericht, Forum und Vergleich. Das Werkzeug schlägt es nach dem Ort vor.")
+        self.cmb_what = self._box(place, 34, lambda n: (app.declare(list(EDITIONS)[n]), self.relabel()))
         self.stands = standfolder.Place(self.item(page, "Gesicherte Stellaris-Stände", under=True), app, self._stands_moved)
         self.stands.pack(fill="x")
         ttk.Label(page, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").pack(anchor="w")
@@ -576,6 +578,8 @@ class Settings(tk.Toplevel):
         self.found = [ed for ed in EDITIONS if ed in self.app.editions()]
         self.cmb_edition.configure(values=[tr(EDITIONS[ed]) for ed in self.found])
         self.cmb_edition.set(tr(EDITIONS[self.app.edition]))
+        self.cmb_what.configure(values=[tr(x) for x in EDITIONS.values()])
+        self.cmb_what.current(list(EDITIONS).index(self.app.edition))
         self.lbl_misfit.configure(text=self.app.misfit(), foreground=self.app.pal["warn"])
         fine = True
         for var, mark, sub in self.rows.values():

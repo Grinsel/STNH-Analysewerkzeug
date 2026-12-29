@@ -206,6 +206,7 @@ class Store:
         self.links = {str(k): v for k, v in part("links").items() if isinstance(v, dict) and isinstance(v.get("no"), int)}      # Link -> {no, who, title, names}
         self.decided = {str(k): v for k, v in part("decided").items() if isinstance(v, dict)}
         self.when = str(d.get("when") or "")
+        self.published = [v for v in d.get("published") or [] if isinstance(v, str)] if isinstance(d.get("published"), list) else []      # Versionen der öffentlichen Fassung
         self.me = str(d.get("me") or "")                     # Name bei GitHub von der letzten Anmeldung, damit eigene Kommentare auch ohne sie erkannt werden
         self.heard = {str(x) for x in d["heard"]} if isinstance(d.get("heard"), list) else set()      # Kommentare, die erledigt sind
         self.last = {str(k): v for k, v in part("last").items() if isinstance(v, dict)}      # Fall-ID -> beide Stände beim letzten Abgleich
@@ -214,7 +215,7 @@ class Store:
         try:
             self.file.parent.mkdir(parents=True, exist_ok=True)
             new = self.file.with_suffix(".tmp")
-            new.write_text(json.dumps({"when": self.when, "links": self.links, "decided": self.decided, "last": self.last, "me": self.me, "heard": sorted(self.heard)}, ensure_ascii=False, indent=1), encoding="utf-8")
+            new.write_text(json.dumps({"when": self.when, "published": self.published, "links": self.links, "decided": self.decided, "last": self.last, "me": self.me, "heard": sorted(self.heard)}, ensure_ascii=False, indent=1), encoding="utf-8")
             new.replace(self.file)
         except OSError:                                      # dann gilt es nur bis zum Schließen
             pass
@@ -267,6 +268,23 @@ def fetch() -> tuple[list[dict], str]:
     except (TypeError, ValueError):
         when = ""
     return rows, when
+
+
+def editions_known(app, get=online.published) -> None:
+    """Welche Versionen sind veröffentlicht? Still, neben dem Abgleich. Klappt es nicht, gilt die Liste vom letzten Mal."""
+    def work():
+        try:
+            got = get()
+        except online.NotThere:
+            return
+
+        def keep():
+            if got and got != app.repo.published:
+                app.repo.published = got
+                app.repo.save()
+            app.ask_what_it_is()
+        app.q.put(("callback", keep))
+    threading.Thread(target=work, daemon=True).start()
 
 
 def at_start(app, get=fetch):
@@ -402,6 +420,8 @@ class Window(tk.Toplevel):
             return
         self.rows, when = got
         self.app.repo.take(self.rows, when)
+        if self.get is fetch:                                # Tests reichen eigene Zeilen herein und gehen nie ins Netz
+            editions_known(self.app)
         self.lbl.configure(text="Gelesen wird nur die öffentliche Seite des Berichte-Repos, ohne Anmeldung." + (f" Stand der Seite: {when}." if when else ""))
         self.app.refresh_cases()
         self.app.cases_page.fill()

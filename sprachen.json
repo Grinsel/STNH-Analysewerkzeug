@@ -13802,5 +13802,21 @@
  "Bei {} davon ersetzt sie die bisherige Analyse, die alte bleibt im Debug-Protokoll des Falls.": {
   "en": "For {} of them it replaces the previous analysis, the old one stays in the case's debug log.",
   "fi": "{} tapauksessa se korvaa aiemman analyysin, vanha jää tapauksen virheenkorjauslokiin."
+ },
+ "Welche Fassung ist das?": {
+  "en": "Which edition is this?",
+  "fi": "Mikä julkaisu tämä on?"
+ },
+ "In deinem Ordner der Mod liegt die Version {}. Sie ist als öffentliche Fassung von STNH bekannt.\n\n{}\n\nIst das die öffentliche Fassung? Bei „Nein“ gilt der Ordner als Beta. Ändern geht unter ⚙ Einstellungen, „Ordner“.": {
+  "en": "Your mod folder contains version {}. It is known as a public edition of STNH.\n\n{}\n\nIs this the public edition? With “No” the folder counts as the beta. You can change this under ⚙ Settings, “Folders”.",
+  "fi": "Modikansiossasi on versio {}. Se tunnetaan STNH:n julkisena julkaisuna.\n\n{}\n\nOnko tämä julkinen julkaisu? Jos vastaat ”Ei”, kansio lasketaan betaksi. Voit muuttaa sitä kohdassa ⚙ Asetukset, ”Kansiot”."
+ },
+ "Was liegt im Ordner der Mod?": {
+  "en": "What is in the mod folder?",
+  "fi": "Mitä modikansiossa on?"
+ },
+ "Danach richten sich Bericht, Forum und Vergleich. Das Werkzeug schlägt es nach dem Ort vor.": {
+  "en": "Report, forum and comparison depend on this. The tool suggests it from the location.",
+  "fi": "Raportti, foorumi ja vertailu riippuvat tästä. Työkalu ehdottaa sitä sijainnin perusteella."
  }
 }

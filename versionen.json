@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.236.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Die Fassung der Mod ist einstellbar: Auch ein Ordner außerhalb des Workshops kann die öffentliche Fassung sein (⚙ Einstellungen, „Ordner“).",
+   "Ist die Version als veröffentlicht bekannt, fragt das Werkzeug einmal nach, statt „Beta“ in den Bericht zu schreiben."
+  ],
+  "en": [
+   "You can set the edition of the mod: a folder outside the workshop can be the public edition too (⚙ Settings, “Folders”).",
+   "If the version is known to be published, the tool asks once instead of writing “beta” into the report."
+  ],
+  "fi": [
+   "Modin julkaisun voi asettaa: myös Workshopin ulkopuolinen kansio voi olla julkinen julkaisu (⚙ Asetukset, ”Kansiot”).",
+   "Jos versio tunnetaan julkaistuksi, työkalu kysyy kerran eikä kirjoita raporttiin ”beta”."
+  ]
+ },
+ {
   "version": "1.235.0",
   "datum": "29.12.2026",
   "de": [

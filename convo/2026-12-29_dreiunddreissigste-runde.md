@@ -309,3 +309,13 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 Die Schilder und die Marken der Ampel sind beim Scrollen kurz weg und stehen 0,12 Sekunden nach dem letzten Ruck wieder da. Beim Mausrad verschwinden sie, bevor die Tabelle rollt. Mitlaufen lassen ginge nur mit einem Bild Verzögerung, genau das war der Fehler. Der Test geht Mausrad, Balken, Seite und Sprung ans Ende durch, in allen drei Formen.
 
 Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergrößerung ändert am Ablauf nichts, bitte trotzdem kurz ansehen.
+
+### G240 (1.236.0)
+
+- **Einstellbar:** ⚙ Einstellungen, „Ordner“, „Was liegt im Ordner der Mod?“. Der Vorschlag kommt weiter vom Ort.
+- **Rückfrage:** Gilt der Ordner nur wegen seines Orts als Beta, die Version ist aber veröffentlicht, fragt das Werkzeug einmal. Bekannt ist sie aus `versions.json` im Berichte-Repo, aus dem eigenen Workshop-Ordner oder weil sie fest im Werkzeug steht (287b59).
+- **`versions.json`** liegt nur im Repo, nicht auf der Webseite. Das Werkzeug liest sie darum direkt aus dem öffentlichen Repo, zusammen mit dem Abgleich. Kommt sie auf die Webseite, wäre es eine Adresse weniger.
+- **Was mitgeht:** Bericht, Forum, Vergleich, Nachtesten und Testmod. Entwürfe mit genau dieser Version wechseln mit. **Gemeldete Fälle bleiben, wie sie hinausgingen**, sonst passte der Fall nicht mehr zum Bericht.
+- „Mod-Versionen“ ist bei der öffentlichen Fassung wie bisher ausgeblendet. Das ändert sich mit G250.
+
+**Damit ist Teil A gebaut (G235 bis G240).**
