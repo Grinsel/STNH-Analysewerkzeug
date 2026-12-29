@@ -224,7 +224,7 @@ def same(r: dict, known: list[cs.Case]) -> cs.Case | None:
     links = {address(r), link_of(r)}
     flat = lambda s: s.rstrip("/").lower()
     want = {flat(x) for x in links}
-    return next((c for c in known if not c.kind and ({flat(c.link), flat(c.report)} & want)), None)
+    return next((c for c in known if not c.kind and flat(c.report or c.link) in want), None)         # steht der eigene Bericht fest, zählt der Beitrag in Discord nicht mehr
 
 
 # --------------------------------------------------------------------------

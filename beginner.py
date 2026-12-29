@@ -22,6 +22,7 @@ import newversion
 import report as rp
 import settings
 import tellrepo
+import whose
 from lang import tr
 from tips import tip
 
@@ -188,14 +189,17 @@ class BeginnerPage(ttk.Frame):
         self.btn_finish.pack(side="right", padx=(8, 0))
         ent = ttk.Entry(row, textvariable=r.var_link)
         ent.pack(side="left", fill="x", expand=True)
+        self.ent_link = ent
         ent.bind("<Return>", lambda e: self.finish())
         ent.bind("<FocusOut>", lambda e: (r.link_entered(), self._show_link()))
         self.lbl_link = ttk.Label(p, justify="left", wraplength=wrap)      # direkt am Feld: Was fehlt, und wie sieht ein richtiger aus?
         self.lbl_link.pack(anchor="w", pady=(2, 0))
+        self.row_whose = whose.Row(p, app, self.lbl_link, wrap=wrap, corrected=ent.focus_set)
         r.var_link.trace_add("write", lambda *_: self.lbl_link.configure(text=""))
         self.chk_repo = ttk.Checkbutton(p, text=tellrepo.TOO, variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get()))
         self.chk_repo.pack(anchor="w", pady=(10, 0))
         ttk.Label(p, text=tellrepo.ABOUT, style="Muted.TLabel", wraplength=wrap, justify="left").pack(anchor="w", padx=(24, 0))
+        ttk.Button(p, text="🌐 Ohne Discord: nur ins Berichte-Repo melden …", command=lambda: tellrepo.show(app)).pack(anchor="w", pady=(8, 0))
         self.lbl_done = ttk.Label(p, style="Head.TLabel")
         self.lbl_done.pack(anchor="w", pady=8)
         self.row_talk = ttk.Frame(p)                         # kommt erst, wenn der Fall gemeldet ist
@@ -354,7 +358,9 @@ class BeginnerPage(ttk.Frame):
         self._label()
         self.btn_step.configure(text=r.btn_step.cget("text"), state=str(r.btn_step.cget("state")))
         no = followup.issue(self.app, r._saved_link, self.app._report) if r._saved_link else 0
-        self.lbl_done.configure(text=f"✓ Gemeldet, danke! Er steht auch im Berichte-Repo, Nr. {no}." if no else "✓ Gemeldet, danke! Der Fall ist gespeichert." if r._saved_link else "")
+        self.row_whose.look()
+        alien = bool(self.row_whose.shown)
+        self.lbl_done.configure(text="" if alien and self.app._belongs != whose.OTHER else f"✓ Dein Fall gehört zu Bericht Nr. {no}." if alien else f"✓ Gemeldet, danke! Er steht auch im Berichte-Repo, Nr. {no}." if no else "✓ Gemeldet, danke! Der Fall ist gespeichert." if r._saved_link else "")
         if self.app.reported != bool(self.row_talk.winfo_manager()):
             self.row_talk.pack(anchor="w") if self.app.reported else self.row_talk.pack_forget()
         self.btn_talk.configure(text=devtalk.button(len(self.app._dialog)))

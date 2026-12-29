@@ -230,7 +230,7 @@ class Store:
 
     def of(self, c: cs.Case) -> dict | None:
         """Was das Repo zu diesem Fall kennt."""
-        return next((self.links[k] for x in (c.link, c.report) if x and (k := flat(x)) in self.links), None)
+        return next((self.links[k] for x in (c.report, c.link) if x and (k := flat(x)) in self.links), None)
 
     def like(self, about: set[str], link: str = "") -> dict | None:
         """Bericht mit demselben Event oder Schlüssel, aber einem anderen Beitrag."""
@@ -561,11 +561,15 @@ class Window(tk.Toplevel):
     def push(self):
         """Den eigenen Status öffentlich machen, auch für mehrere. Anmeldung, Rechte und die Rückfrage stehen im nächsten Fenster."""
         import statuspush
-        sel = [x for x in self.chosen() if x.mine in SHOWN]
-        if not sel or self.busy or self.app.locked:
+        import whose
+        own = [x for x in self.chosen() if not whose.strange(self.app, x.case.id)]
+        sel = [x for x in own if x.mine in SHOWN]
+        if self.busy or self.app.locked:
             return None
-        less = len(self.chosen()) - len(sel)
-        self.told.configure(text=f"{less} davon haben einen Status, den das Repo nicht kennt." if less else "")
+        less, alien = len(own) - len(sel), len(self.chosen()) - len(own)
+        self.told.configure(text=" ".join(tr(x) for x in (f"{less} davon haben einen Status, den das Repo nicht kennt." if less else "", f"{alien} davon zeigen auf den Bericht von jemand anderem, dorthin geht kein Status." if alien else "") if x))
+        if not sel:
+            return None
         return statuspush.Window(self.app, self, [statuspush.Item(x.case.id, x.row["number"], x.case.title, x.theirs, x.mine) for x in sel], self.account, lambda: self.winfo_exists() and self.fill())
 
     def put_off(self):

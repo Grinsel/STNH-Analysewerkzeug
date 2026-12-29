@@ -54,6 +54,7 @@ import tellrepo
 import testmod as tm
 import vanilla
 import versions as vs
+import whose
 import winhelp
 from lang import tr
 from tips import tip
@@ -335,6 +336,7 @@ class ReportPage(stepkeys.StepKeys):
         self.var_link = tk.StringVar()
         ent = ttk.Entry(cs_row, textvariable=self.var_link)
         ent.pack(side="left", fill="x", expand=True, padx=4)
+        self.ent_link = ent
         ent.bind("<Return>", lambda e: tellrepo.after_forum(app))
         ent.bind("<FocusOut>", lambda e: self.link_entered())
         tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen").pack(side="left")
@@ -372,6 +374,9 @@ class ReportPage(stepkeys.StepKeys):
         self.btns_there = [ttk.Button(self.row_repo, text=text, style="Small.TButton", command=command) for text, command in (("↗ Bericht", self.open_report), ("↗ Forum", self.open_link))]
         self.btn_status = ttk.Button(self.row_repo, text=statuspush.BUTTON, style="Small.TButton", command=self.push_status)      # nur, wenn dort ein anderer Status steht
         self.lbl_repo.pack(side="left", fill="x", expand=True)
+        self.row_whose = whose.Row(about, app, fresh, corrected=self.ent_link.focus_set)
+        self.row_whose.loose = True
+        self.btn_undo = ttk.Button(self.row_repo, text="Vom Bericht lösen …", style="Small.TButton", command=lambda: whose.undo(app))
         self.row_after = ttk.Frame(about)                    # kommt mit dem Melden
         self.btn_add = tip(ttk.Button(self.row_after, command=lambda: followup.show(app, app.case_id(create=False))), "Neues zu diesem Fall festhalten und weitergeben, ohne den Bericht zu ändern")
         self.btn_add.pack(side="left")
@@ -1261,16 +1266,17 @@ class ReportPage(stepkeys.StepKeys):
             self._may = False
             statuspush.rights(app, signin.Account(), self._allowed)
         there = there if self._may else None
+        self.row_whose.look()
         if (now := (on, no, there and there.theirs)) == self._repo_shown:
             return
         self._repo_shown = now
-        for b in (self.btn_repo, self.btn_status, *self.btns_there):
+        for b in (self.btn_repo, self.btn_status, self.btn_undo, *self.btns_there):
             b.pack_forget()
         if not on:
             self.row_repo.pack_forget()
             return
         self.lbl_repo.configure(text=followup.join(f"✓ Im Forum und im Repo (Nr. {no})" if no else "Steht im Forum. Auch ins Berichte-Repo?", f"Im Repo steht „{tr(there.theirs)}“." if there else ""))
-        for b in (*self.btns_there, *[self.btn_status] * bool(there)) if no else (self.btn_repo,):
+        for b in (*self.btns_there, self.btn_undo, *[self.btn_status] * bool(there)) if no else (self.btn_repo,):
             b.pack(side="right", padx=(6, 0))
         self.row_repo.pack(fill="x", pady=(4, 0), after=self._row_fresh)
 
@@ -1342,6 +1348,9 @@ class ReportPage(stepkeys.StepKeys):
         if self.link and not cs.DISCORD_LINK.fullmatch(self.link) and not cs.REPORT_LINK.fullmatch(self.link):
             self.app.var_info.set("Das ist kein Link zu einem Discord-Beitrag (https://discord.com/channels/…) – nicht gespeichert.")
             return
+        app = self.app
+        if app._belongs == whose.OTHER or not self.link and self._saved_link == app._report:      # diese Zuordnung kam nur vom alten Link
+            app._report, app._sent, app._belongs = "", False, ""
         self._saved_link = self.link
         if self.link and self.tags is None and self.status in cs.UNSENT:
             self.tags = self.chosen_tags()              # mit diesen Tags steht er jetzt im Forum

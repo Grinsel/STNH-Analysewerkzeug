@@ -31,6 +31,7 @@ import pullcase
 import report as rp
 import signin
 import signwin
+import whose
 import winhelp
 from lang import tr
 from tips import tip
@@ -233,6 +234,9 @@ class Out(signwin.Signing, tk.Toplevel):
     def no(self) -> int:
         return issue(self.app, self.link, self.app._report if self.there() else c.report if (c := self._case()) else "")
 
+    def _belongs(self) -> str:
+        return self.app._belongs if self.there() else c.belongs if (c := self._case()) else ""
+
     def write(self, change) -> bool:
         ok = write(self.app, self.case, change)
         if not ok:
@@ -414,7 +418,8 @@ class Out(signwin.Signing, tk.Toplevel):
         if self.busy or not no or not self.text() or not self.keep():
             return
         body = "\n\n".join(x for x in (tellrepo.calm(self.outgoing()), self.order()) if x)
-        ask = ["⚠ Vielleicht steht das schon dort."] * (self.var_repo.get() or self.unsure) + ["⚠ Dein Benutzername kommt im Text vor."] * tellrepo.named(body) + ["⚠ Ein Teil ist noch deutsch."] * bool(rp.german_left(body))
+        other = whose.strange(self.app, self.case)
+        ask = [f"⚠ {tr('Das ist der Bericht von jemand anderem:')} {other['title']}"] * bool(other and self._belongs() != whose.OTHER) + ["⚠ Vielleicht steht das schon dort."] * (self.var_repo.get() or self.unsure) + ["⚠ Dein Benutzername kommt im Text vor."] * tellrepo.named(body) + ["⚠ Ein Teil ist noch deutsch."] * bool(rp.german_left(body))
         if not messagebox.askyesno("Ins Berichte-Repo", "\n\n".join([f"Diesen Text öffentlich unter Bericht Nr. {no} schreiben, unter deinem GitHub-Namen?", *ask, body[:700] + (" …" if len(body) > 700 else "")]),
                                    icon="warning" if ask else "question", default="no" if ask else "yes", parent=self):
             return

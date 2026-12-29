@@ -322,6 +322,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G234 | Webseite: „Experte“ zeigt die Kapitel aus „Fortgeschritten“ mit | 1.228.0 |
 | G233 | Die lokale KI findet mehr: Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, Blöcke in langen Dateien | 1.229.0 |
 | G231 | Das Repo heißt STNH-ARGUS, der Name steht im Code nur an einer Stelle | 1.230.0 |
+| G235 | Ein Link zum Beitrag von jemand anderem: Rückfrage mit drei Antworten, kein Status an fremde Berichte, lösen, melden ohne Discord | 1.231.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -241,7 +241,7 @@ class CasesPage:
 
     def _who(self, c: cs.Case) -> str:
         """Von wem ist die Meldung? Der Name aus dem Repo steht nur hier in der Liste, nie im Fall."""
-        return ((self.app.repo.of(c) or {}).get("who") or "–") if c.report and not c.sent else "" if c.kind else ME
+        return ((self.app.repo.of(c) or {}).get("who") or "–") if c.report and not c.sent and not c.belongs else "" if c.kind else ME
 
     def show_news(self, n: int):
         self.btn_sync.configure(text=f"🔄 Abgleichen ({n})" if n else "🔄 Abgleichen")

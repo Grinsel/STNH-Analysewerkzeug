@@ -1,6 +1,6 @@
 # Dreiunddreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Claude von Grinsel)
+Status: in Arbeit (Claude für Grinsel)
 
 ## 2026-12-29 · Spock (eingetragen von Claude für Spock)
 
@@ -258,3 +258,25 @@ Je Rolle: Wo bliebst du hängen? Welcher Knopf gab keine Antwort? Was hieß ande
 Danach wie immer ein kurzer Blick auf die Sicherheit und eine kurze Testliste für Spock, das Wichtigste zuerst, Klick für Klick.
 
 **Nächste freie Nummer: G254.**
+
+## 2026-12-29 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.230.0) auf.
+
+
+### Antworten von Grinsel
+
+- **KIs (G244, G245):** Grinsel benutzt Claude und GPT. Claude läuft über Claude Code in der Kommandozeile, GPT über Codex. „Astra“ ist ein Modell von GPT, also keine weitere KI zum Anbinden.
+- **MCP (G252):** Gemeint ist ein Zugang für die KIs in der Kommandozeile, um **das Werkzeug selbst** zu prüfen. Der Vorschlag dazu kommt mit G252.
+
+### G235 (1.231.0)
+
+**Eure Vermutung stimmt.** In Grinsels Fall steht genau der Discord-Link aus Nr. 73, dazu Nr. 73 als „selbst gemeldet“ und der Status „so gewollt“. Unter Nr. 73 ist nichts von Grinsel gelandet.
+
+- **Vor dem Absenden** fragt das Werkzeug, wenn unter dem Link ein Bericht mit anderem Titel steht. Drei Antworten: „Gehört dazu“, „Falscher Link“, „Trotzdem einen eigenen Bericht anlegen“. Bis dahin ist nichts gemeldet, und das steht auch so da. Der eigene Bericht geht ohne den Discord-Link hinaus, sonst stünden im Repo zwei Berichte zum selben Beitrag.
+- **Schon beim Eintragen** kommt die Warnung, im Anfänger-Modus und im Bugreport. Sie kennt nur, was der letzte Abgleich geholt hat. Ohne Abgleich fragt das Werkzeug erst beim Absenden, dann mit frischer Liste von GitHub. Mit G243 wird das besser.
+- **Kein Status an fremde Berichte:** gilt für den Knopf im Bugreport, den Abgleich, „Das ist ein Vorschlag“ und Nachtests. Nachmeldungen gehen nach „Gehört dazu“ weiter hinaus, sonst steht eine Warnung mit dem Titel des Berichts davor. Geholte Berichte bleiben, wie sie waren, ein Entwickler setzt dort weiter den Status.
+- **Ältere Fälle** wie der von Grinsel werden erkannt, wenn weder Titel noch Melder passen. Dann steht die Frage im Bugreport.
+- **Lösen:** „Vom Bericht lösen …“ im Bugreport. Im Anfänger-Modus steht „Falscher Link“ in der Frage.
+- **Ohne Discord:** neuer Knopf im Anfänger-Modus, „🌐 Ohne Discord: nur ins Berichte-Repo melden …“.
+- **Mehrere auf einmal melden:** Fälle mit fremdem Link werden ausgelassen, mit Grund in der Zeile.

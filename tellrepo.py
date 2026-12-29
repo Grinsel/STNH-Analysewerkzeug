@@ -3,6 +3,7 @@ Aus dem Werkzeug ins Berichte-Repo melden: Vorschau, Anmeldung, Absenden (signin
 
   body     der Bericht mit denselben Überschriften wie das Formular im Repo, sonst versteht die Seite ihn nicht. Labels setzt das Repo selbst aus dem Text
   post     anlegen, aber erst nach einem Blick in die Berichte bei GitHub selbst: Steht der Beitrag aus Discord dort schon, gibt es keinen zweiten
+  Taken    unter diesem Link steht ein Bericht mit anderem Titel. Dann entscheidet der Mensch, ob er dazugehört, der Link falsch ist oder er trotzdem einen eigenen anlegt
   calm     fremde Überschriften, Befehle an das Repo und @Namen in einem Feld entschärfen
   Window   zeigt genau, was öffentlich wird. Erst ein weiterer Klick legt den Bericht an
 
@@ -28,6 +29,7 @@ import pullcase
 import report as rp
 import signin
 import signwin
+import whose
 from lang import tr
 from online import NotThere
 
@@ -62,6 +64,7 @@ def body(r: rp.Report, tags: list[str], link: str = "") -> str:
     return text if len(text) <= BODY else text[:BODY].rstrip() + "\n\n… (shortened)"
 
 
+FIELD_ALL = re.compile(r"^### +Discord[ \t]*\r?\n\s*https://\S+\s*", re.M)
 FIELD = re.compile(r"^### +Discord[ \t]*\r?\n\s*(https://\S+)", re.M)       # so sucht auch der Import im Repo (tools/import_reports.py)
 
 
@@ -82,10 +85,24 @@ def posted(issues: list[dict], link: str) -> int:
     return next((i["number"] for i in issues if (m := FIELD.search(str(i.get("body") or ""))) and same_post(m[1], link)), 0)
 
 
+class Taken(Exception):
+    """Unter dem Link steht schon ein Bericht, und nichts zeigt, dass es derselbe ist. Angelegt wurde nichts."""
+
+    def __init__(self, issue: dict):
+        user = issue.get("user")
+        self.no, self.title, self.who = issue["number"], str(issue.get("title") or ""), str(user.get("login") or "") if isinstance(user, dict) else ""
+        super().__init__(whose.said(self.no, self.title, self.who))
+
+
 def post(account: signin.Account, head: str, text: str, link: str, issues: list[dict] | None = None) -> tuple[int, bool]:
-    """(Nummer, neu angelegt?). Die veröffentlichte Seite hinkt hinterher, darum zählt die Liste von GitHub. Kommt sie nicht, wird nicht gemeldet."""
+    """(Nummer, neu angelegt?). Die veröffentlichte Seite hinkt hinterher, darum zählt die Liste von GitHub. Kommt sie nicht, wird nicht gemeldet.
+    Hat der Bericht zu diesem Link einen anderen Titel, kommt Taken: Der Link kann falsch sein, und eine fremde Nummer wird nie still die eigene."""
     if forum(link):
-        if no := posted(account.issues() if issues is None else issues, link):
+        rows = account.issues() if issues is None else issues
+        if no := posted(rows, link):
+            row = next(i for i in rows if i["number"] == no)
+            if not whose.alike(head, str(row.get("title") or "")):
+                raise Taken(row)
             return no, False
     return account.report(head, text), True
 
@@ -153,6 +170,17 @@ class Window(signwin.Signing, tk.Toplevel):
         self.may, self.cli = False, attach.Cli()
         self.choice: attach.Choice | None = None
         self.under = f
+        self.taken: Taken | None = None
+        self.alone = False                                   # eigener Bericht, obwohl der Link zu einem anderen gehört
+        self.row_taken = ttk.Frame(f)                        # kommt, wenn unter dem Link der Bericht von jemand anderem steht
+        self.lbl_taken = app._wrapped(ttk.Label(self.row_taken, foreground=app.pal["warn"]))
+        self.lbl_taken.pack(fill="x")
+        ways = ttk.Frame(self.row_taken)
+        ways.pack(fill="x", pady=(4, 0))
+        self.btns_taken = {}
+        for answer, text in ((whose.SAME, "Gehört dazu"), (whose.WRONG, "Falscher Link"), (whose.NEW, "Trotzdem einen eigenen Bericht anlegen")):
+            b = self.btns_taken[answer] = ttk.Button(ways, text=text, command=lambda a=answer: self.answer(a))
+            b.pack(side="left", padx=(0, 8))
         self.var_status = tk.BooleanVar(self, True)          # nur zu sehen, wenn der Status schon weiter ist und der Mensch dort Rechte hat
         self.chk_status = ttk.Checkbutton(f, variable=self.var_status)
         self.lbl_warn = app._wrapped(ttk.Label(f, foreground=app.pal["warn"]))
@@ -170,6 +198,8 @@ class Window(signwin.Signing, tk.Toplevel):
         self.lbl_warn.configure(text="\n".join(tr(w) for w in self.warnings()))
         self.look()
         self.ask_may()
+        if (row := whose.strange(app, self.case)) and app._belongs != whose.OTHER:      # schon vom letzten Abgleich bekannt
+            self.ask(Taken({"number": row["no"], "title": row.get("title"), "user": {"login": row.get("who")}}))
 
     def chosen(self, what: str):
         """Bei einer Frage ändert sich der Titel, bei einem Vorschlag gibt es hier nichts mehr zu melden."""
@@ -248,7 +278,56 @@ class Window(signwin.Signing, tk.Toplevel):
             self.lbl_about.pack_forget()
         elif not self.lbl_about.winfo_manager():
             self.lbl_about.pack(fill="x", pady=(8, 0), before=self.line)
-        self.btn.configure(state="normal" if self.account.login and not self.busy and not missing(self.r) else "disabled")
+        self.btn.configure(state="normal" if self.account.login and not self.busy and not missing(self.r) and not self.taken else "disabled")
+
+    # ---------- Unter dem Link steht schon etwas anderes ----------
+    def ask(self, taken: Taken):
+        self.taken = taken
+        self.lbl_taken.configure(text=f"⚠ {taken} {tr('Ist das derselbe Fehler? Es wurde noch nichts gemeldet.')}")
+        self.row_taken.pack(side="bottom", fill="x", pady=(8, 0), before=self.lbl_warn)
+        self.lbl.configure(text="Noch nicht gemeldet. Bitte zuerst die Frage darüber beantworten.")
+        self.look()
+
+    def answer(self, a: str):
+        """Nur NEW legt etwas an, und das ohne den Link: Er gehört zum anderen Bericht."""
+        app, taken = self.app, self.taken
+        if self.busy or not taken:
+            return
+        if a == whose.NEW:
+            if not self.account.login:
+                self.lbl.configure(text="Bitte zuerst anmelden.")
+                return
+            self.taken, self.link, self.alone = None, "", True
+            self.text = body(self.r, app.report_page.chosen_tags(), "") if app.case_id(create=False) == self.case else FIELD_ALL.sub("", self.text).rstrip()
+            self.row_taken.pack_forget()
+            self.look()
+            self.send(fresh=True)
+            return
+        url = f"{pullcase.REPO}/issues/{taken.no}"
+        import caseflow
+        with caseflow.at(app, self.case) as place:
+            if not place.gone:
+                if a == whose.SAME:
+                    app._report = url
+                whose.settle(app, whose.OTHER if a == whose.SAME else whose.WRONG)
+        app.refresh_cases()
+        app.cases_page.fill()
+        self.taken = None
+        if a == whose.WRONG:
+            app.var_info.set("Der Link ist aus dem Fall genommen. Gemeldet wurde nichts. Bitte den richtigen Link eintragen.")
+            self.close()
+            self.back()
+            return
+        self.row_taken.pack_forget()
+        self.btn.pack_forget()                               # hier gibt es nichts mehr zu melden
+        self.btn_without.pack_forget()
+        self.lbl.configure(text=f"Es wurde kein eigener Bericht angelegt. Dein Fall gehört jetzt zu Nr. {taken.no}. Neues dazu gibst du mit „Nachmeldung …“ weiter.")
+
+    def back(self):
+        """Zum Feld für den Link, in dem Modus, der gerade offen ist."""
+        app = self.app
+        ent = app.beginner.ent_link if app.mode == "anfaenger" else app.report_page.ent_link
+        ent.focus_set()
 
     # ---------- Ohne Konto, oder wenn es nicht klappt ----------
     def without(self):
@@ -265,13 +344,14 @@ class Window(signwin.Signing, tk.Toplevel):
         self.lbl.configure(text="Das Formular geht im Browser auf. Dein Text liegt in der Zwischenablage, füge ihn dort bei „Problem“ ein (Strg + V).")
 
     # ---------- Melden ----------
-    def send(self):
-        if self.busy or missing(self.r):
+    def send(self, fresh: bool = False):
+        """fresh: Der Mensch hat gerade gesagt, dass er trotz eines anderen Berichts einen eigenen will."""
+        if self.busy or missing(self.r) or self.taken:
             return
         if self.app.case_id(create=False) == self.case and not self.app.may_send():
             self.lbl.configure(text=proof.WHY)
             return
-        if (self.there() or self.unsure) and not forum(self.link) and not messagebox.askyesno("Noch einmal melden", "Dieser Fall steht schon im Repo, oder es ist unklar, ob er angekommen ist.\n\nWirklich noch einen Bericht anlegen?", icon="warning", default="no", parent=self):
+        if not fresh and (self.there() or self.unsure) and not forum(self.link) and not messagebox.askyesno("Noch einmal melden", "Dieser Fall steht schon im Repo, oder es ist unklar, ob er angekommen ist.\n\nWirklich noch einen Bericht anlegen?", icon="warning", default="no", parent=self):
             return
         self.lbl.configure(text="Sehe nach, ob es dort schon steht, und melde …" if forum(self.link) else "Melde …")
         self.sending = True
@@ -282,7 +362,10 @@ class Window(signwin.Signing, tk.Toplevel):
         base = self.app.app_dir / "bugreports"
 
         def job():
-            no, new = post(self.account, self.head, self.text, self.link)
+            try:
+                no, new = post(self.account, self.head, self.text, self.link)
+            except Taken as exc:
+                return exc
             late, kit = [], None
             if new and status:
                 try:
@@ -306,6 +389,9 @@ class Window(signwin.Signing, tk.Toplevel):
 
     def _sent(self, got, exc):
         self.sending = False
+        if isinstance(got, Taken):
+            self.ask(got)
+            return
         no, new, late, kit = got or (0, False, [], None)
         if exc:
             self.unsure = self.unsure or isinstance(exc, signin.Unsure)
@@ -319,11 +405,11 @@ class Window(signwin.Signing, tk.Toplevel):
         app, url = self.app, f"{pullcase.REPO}/issues/{no}"
         with caseflow.at(app, self.case) as place:           # vielleicht ist inzwischen ein anderer Fall offen
             if not place.gone:
-                app._report, app._sent = url, True
+                app._report, app._sent, app._belongs = url, True, whose.OWN
                 if new:
                     app._due = attach.due(no, [p.name for p in kit.files] if kit else attach.names(self.r), kit.folder if kit else None)
                 page = app.report_page
-                if not page.link:
+                if not page.link or self.alone:      # der Link gehörte zum anderen Bericht
                     page.var_link.set(url)
                     page.link_entered()
                 elif page.status in cs.UNSENT:
@@ -370,7 +456,7 @@ def after_forum(app) -> bool:
     """Der Link zum Beitrag in Discord ist eingetragen: jetzt die Vorschau, wenn der Tester das will. Gemeldet wird erst mit dem Klick darin. Ergebnis: Ist sie offen?"""
     page = app.report_page
     page.link_entered()
-    if not app.cfg.get("repo_too", True) or not cs.DISCORD_LINK.fullmatch(page._saved_link) or page.status in cs.UNSENT or followup.issue(app, page._saved_link, app._report):
+    if not app.cfg.get("repo_too", True) or not cs.DISCORD_LINK.fullmatch(page._saved_link) or page.status in cs.UNSENT or followup.issue(app, page._saved_link, app._report) and (app._belongs == whose.OTHER or not whose.strange(app, app.case_id())):
         return False
     return show(app, closing=True) is not None
 

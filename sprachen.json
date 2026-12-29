@@ -13666,5 +13666,89 @@
  "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": {
   "en": "Empire from the save, counted tables, comparison with the base game, long files. Without asking an AI.",
   "fi": "Imperiumi tallennuksesta, lasketut taulukot, vertailu peruspeliin, pitkät tiedostot. Ilman tekoälykyselyä."
+ },
+ "Unter diesem Link steht schon Nr. {}: „{}“ von {}.": {
+  "en": "No. {} is already behind this link: “{}” by {}.",
+  "fi": "Tämän linkin takana on jo nro {}: ”{}”, ilmoittaja {}."
+ },
+ "Unter diesem Link steht schon Nr. {}: „{}“.": {
+  "en": "No. {} is already behind this link: “{}”.",
+  "fi": "Tämän linkin takana on jo nro {}: ”{}”."
+ },
+ "Vom Bericht lösen": {
+  "en": "Detach from the report",
+  "fi": "Irrota raportista"
+ },
+ "Vom Bericht lösen …": {
+  "en": "Detach from the report …",
+  "fi": "Irrota raportista …"
+ },
+ "Den Fall von diesem Bericht lösen? Der Link wird aus dem Fall genommen, und er ist wieder ein Entwurf.\n\nIm Berichte-Repo und in Discord ändert sich nichts.": {
+  "en": "Detach the case from this report? The link is removed from the case, and it becomes a draft again.\n\nNothing changes in the report repo or in Discord.",
+  "fi": "Irrotetaanko tapaus tästä raportista? Linkki poistetaan tapauksesta, ja siitä tulee taas luonnos.\n\nRaporttirepossa ja Discordissa ei muutu mitään."
+ },
+ "Gehört dazu": {
+  "en": "Belongs to it",
+  "fi": "Kuuluu siihen"
+ },
+ "Falscher Link": {
+  "en": "Wrong link",
+  "fi": "Väärä linkki"
+ },
+ "Das ist mein eigener Bericht": {
+  "en": "This is my own report",
+  "fi": "Tämä on oma raporttini"
+ },
+ "Trotzdem einen eigenen Bericht anlegen": {
+  "en": "Create a report of my own anyway",
+  "fi": "Luo silti oma raportti"
+ },
+ "Dein Fall gehört zu Nr. {}, dem Bericht von jemand anderem. Dein Status geht nicht dorthin.": {
+  "en": "Your case belongs to no. {}, someone else's report. Your status is not sent there.",
+  "fi": "Tapauksesi kuuluu numeroon {}, joka on jonkun toisen raportti. Tilaasi ei lähetetä sinne."
+ },
+ "Ist das derselbe Fehler? Bis du antwortest, geht kein Status dorthin.": {
+  "en": "Is it the same bug? Until you answer, no status is sent there.",
+  "fi": "Onko se sama virhe? Ennen vastaustasi sinne ei lähetetä tilaa."
+ },
+ "Ist das derselbe Fehler? Es wurde noch nichts gemeldet.": {
+  "en": "Is it the same bug? Nothing has been reported yet.",
+  "fi": "Onko se sama virhe? Mitään ei ole vielä ilmoitettu."
+ },
+ "Noch nicht gemeldet. Bitte zuerst die Frage darüber beantworten.": {
+  "en": "Not reported yet. Please answer the question above first.",
+  "fi": "Ei vielä ilmoitettu. Vastaa ensin yllä olevaan kysymykseen."
+ },
+ "Bitte zuerst anmelden.": {
+  "en": "Please sign in first.",
+  "fi": "Kirjaudu ensin sisään."
+ },
+ "Der Link ist aus dem Fall genommen. Gemeldet wurde nichts. Bitte den richtigen Link eintragen.": {
+  "en": "The link was removed from the case. Nothing was reported. Please enter the right link.",
+  "fi": "Linkki poistettiin tapauksesta. Mitään ei ilmoitettu. Anna oikea linkki."
+ },
+ "Es wurde kein eigener Bericht angelegt. Dein Fall gehört jetzt zu Nr. {}. Neues dazu gibst du mit „Nachmeldung …“ weiter.": {
+  "en": "No report of your own was created. Your case now belongs to no. {}. Pass on anything new with “Follow-up …”.",
+  "fi": "Omaa raporttia ei luotu. Tapauksesi kuuluu nyt numeroon {}. Uudet tiedot välität painikkeella ”Lisäilmoitus …”."
+ },
+ "{} davon zeigen auf den Bericht von jemand anderem, dorthin geht kein Status.": {
+  "en": "{} of them point to someone else's report, no status is sent there.",
+  "fi": "{} niistä osoittaa jonkun toisen raporttiin, sinne ei lähetetä tilaa."
+ },
+ "Das ist der Bericht von jemand anderem:": {
+  "en": "This is someone else's report:",
+  "fi": "Tämä on jonkun toisen raportti:"
+ },
+ "nicht gemeldet: Der Link gehört zu Nr. {}, bitte einzeln melden": {
+  "en": "not reported: the link belongs to no. {}, please report it on its own",
+  "fi": "ei ilmoitettu: linkki kuuluu numeroon {}, ilmoita erikseen"
+ },
+ "🌐 Ohne Discord: nur ins Berichte-Repo melden …": {
+  "en": "🌐 Without Discord: report to the report repo only …",
+  "fi": "🌐 Ilman Discordia: ilmoita vain raporttirepoon …"
+ },
+ "✓ Dein Fall gehört zu Bericht Nr. {}.": {
+  "en": "✓ Your case belongs to report no. {}.",
+  "fi": "✓ Tapauksesi kuuluu raporttiin nro {}."
  }
 }

@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.231.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Gehört der Link in deinem Fall zum Bericht von jemand anderem, fragt das Werkzeug vor dem Melden: gehört dazu, falscher Link oder trotzdem ein eigener Bericht. Bisher bekam der Fall still die fremde Nummer.",
+   "Ein Status geht nie mehr an den Bericht von jemand anderem.",
+   "„Vom Bericht lösen …“ nimmt eine falsche Zuordnung zurück.",
+   "Anfänger-Modus: Melden geht auch ohne Discord, nur ins Berichte-Repo."
+  ],
+  "en": [
+   "If the link in your case belongs to someone else's report, the tool asks before reporting: belongs to it, wrong link, or a report of your own anyway. Until now the case silently got the other number.",
+   "A status is never sent to someone else's report again.",
+   "“Detach from the report …” takes back a wrong link.",
+   "Beginner mode: you can report without Discord, to the report repo only."
+  ],
+  "fi": [
+   "Jos tapauksesi linkki kuuluu jonkun toisen raporttiin, työkalu kysyy ennen ilmoittamista: kuuluu siihen, väärä linkki vai silti oma raportti. Tähän asti tapaus sai vaivihkaa vieraan numeron.",
+   "Tilaa ei enää koskaan lähetetä jonkun toisen raporttiin.",
+   "”Irrota raportista …” peruu väärän liitoksen.",
+   "Aloittelijatila: voit ilmoittaa myös ilman Discordia, vain raporttirepoon."
+  ]
+ },
+ {
   "version": "1.230.0",
   "datum": "29.12.2026",
   "de": [

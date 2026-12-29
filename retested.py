@@ -19,6 +19,7 @@ import flow
 import followup
 import report as rp
 import reposync
+import whose
 from lang import tr
 from tips import tip
 
@@ -271,7 +272,7 @@ class Window(followup.Out):
 
     def order(self) -> str:
         """Nur wer im Repo Rechte hat, darf dort einen Status setzen. Er kommt allein aus der Auswahl hier, nie aus einem Text."""
-        return f"Status: {reposync.SHOWN[self.goes()]}" if self.may and self.goes() in (cs.TESTED, cs.PARTLY, SEEN) else ""
+        return f"Status: {reposync.SHOWN[self.goes()]}" if self.may and self.goes() in (cs.TESTED, cs.PARTLY, SEEN) and not whose.strange(self.app, self.case) else ""
 
     def look(self):
         super().look()
