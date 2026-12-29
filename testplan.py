@@ -351,7 +351,7 @@ class Window(tk.Toplevel):
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._chosen())
         head = ttk.Frame(lower)
         head.pack(fill="x", pady=(8, 4))
-        tip(ttk.Button(head, text="🗑", width=3, command=self.remove), "Diesen Punkt löschen").pack(side="right")
+        tip(ttk.Button(head, text="🗑", style="Stop.TButton", width=3, command=self.remove), "Diesen Punkt löschen").pack(side="right")
         self.btn_case = ttk.Button(head, text="↗ Entwurf öffnen", command=self.open_case)
         self.btn_edit = ttk.Button(head, text="✎ Ändern", command=lambda: self.now and Edit(self, self.plan.get(self.now)))
         self.btn_edit.pack(side="right", padx=6)
@@ -859,7 +859,7 @@ class Link(tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn = ttk.Button(low, text="Verknüpfen", style="Touch.TButton", command=self.save, state="disabled")
         self.btn.pack(side="right")
-        ttk.Button(low, text="Abbrechen", style="Touch.TButton", command=self.destroy).pack(side="right", padx=8)
+        ttk.Button(low, text="Abbrechen", style="TouchStop.TButton", command=self.destroy).pack(side="right", padx=8)
         self.btn_off = ttk.Button(low, text="Verknüpfung lösen", style="Touch.TButton", command=lambda: self.put(""), state="normal" if point["linked"] else "disabled")
         self.btn_off.pack(side="left")
         self.tree = app._tree(f, (("title", "Titel", 380, True), ("status", "Status", 160, False), ("day", "Angelegt", 95, False)), name="plan-link")
@@ -954,7 +954,7 @@ class Edit(tk.Toplevel):
         row = ttk.Frame(f)
         row.pack(side="bottom", fill="x", pady=(12, 0))
         ttk.Button(row, text="Speichern", style="Touch.TButton", command=self.save).pack(side="right")
-        ttk.Button(row, text="Abbrechen", style="Touch.TButton", command=self.destroy).pack(side="right", padx=8)
+        ttk.Button(row, text="Abbrechen", style="TouchStop.TButton", command=self.destroy).pack(side="right", padx=8)
         now = win.plan.get(win.now)
         have = point or {"no": "", "title": "", "empire": now["empire"] if now else "", "steps": "", "expect": "", "wrong": ""}
         self.vars = {k: tk.StringVar(value=have[k]) for k in ("no", "title", "empire")}

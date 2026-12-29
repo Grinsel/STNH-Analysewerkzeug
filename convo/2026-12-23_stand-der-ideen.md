@@ -333,6 +333,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G243 | Von selbst abgleichen, beim Start und in Abständen | 1.239.0 |
 | G244 | KI frei wählbar: Hauptkraft und Prüfer, ohne lokale KI (MIDAS folgt eigens) | 1.241.0 |
 | G245 | ChatGPT direkt über Codex, in der Sandbox von Windows und nur lesend | 1.243.0 |
+| G246 | Zustand jeder KI in der Leiste, weinrote Knöpfe zum Abbrechen und Löschen | 1.244.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

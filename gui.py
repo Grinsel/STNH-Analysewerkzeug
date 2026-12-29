@@ -125,7 +125,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.243.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.244.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -826,6 +826,10 @@ class App(tk.Tk):
         for b in list(self.ai_parts):
             b.follow()
             b.show()
+        for engine, badge in self.badges.items():            # Schlüssel eingetragen oder gelöscht
+            if ais.online(engine) and self.engines_known:
+                on = ais.there(self, engine)
+                badge.configure(text=f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden", foreground=self.pal["ok" if on else "bad"])
         self.shelf.show(self.expert)
         for engine, b in self.btn_cloud.items():
             shown = any(b in g for g in self.ai_row.groups)
@@ -1115,7 +1119,7 @@ class App(tk.Tk):
         self.lbl_mod.pack(side="left", fill="x", expand=True)
         self.var_mod.trace_add("write", lambda *_: self._show_mod())
         self.var_info = tk.StringVar(value="Bereit.")
-        self.btn_cancel = ttk.Button(top, text="⏹ Abbrechen", command=self.cancel, state="disabled")      # beide nur zu sehen, solange etwas läuft
+        self.btn_cancel = ttk.Button(top, text="⏹ Abbrechen", style="Stop.TButton", command=self.cancel, state="disabled")      # beide nur zu sehen, solange etwas läuft
         self.btn_side = ttk.Button(top, text="", style="Small.TButton", command=self.side_go)      # nur zu sehen, solange etwas nebenher läuft
         for kind in ("TButton", "TMenubutton"):
             self.bind_class(kind, "<Button-1>", self._why_held, add="+")
@@ -1139,15 +1143,17 @@ class App(tk.Tk):
         self.help_button(logf, style="Small.TButton").pack(side="right", padx=(6, 0))      # oben ist im kleinsten Fenster kein Platz mehr
         tip(ttk.Button(logf, text="Protokoll", style="Small.TButton", command=lambda: logwin.show(self, "log")),
             "Alle Meldungen seit dem Start").pack(side="right", padx=6)
-        self.lbl_claude = ttk.Label(logf, text="Claude: ?", style="Badge.TLabel")
-        self.lbl_claude.pack(side="right")
-        self.lbl_ollama = ttk.Label(logf, text="Ollama: ?", style="Badge.TLabel")
-        self.lbl_ollama.pack(side="right")
-        self.lbl_claude.gate, self.lbl_ollama.gate = lambda: ais.used(self, ais.CLAUDE), lambda: ais.used(self, ais.LOCAL)
-        self.shelf.add(self.lbl_claude, self.lbl_ollama)
-        for badge, engine in ((self.lbl_claude, "claude"), (self.lbl_ollama, "ollama")):
+        self.badges: dict[str, ttk.Label] = {}               # jede KI, die der Tester benutzt, mit ihrem Zustand als Wort und Zeichen
+        for a in reversed(list(ais.table().values())):
+            self.badges[a.id] = lbl = ttk.Label(logf, text=f"{'Ollama' if ais.local(a.id) else a.name}: ?", style="Badge.TLabel")
+            lbl.pack(side="right")
+        self.lbl_claude, self.lbl_ollama = self.badges[ais.CLAUDE], self.badges[ais.LOCAL]
+        for engine, badge in self.badges.items():
+            badge.gate = lambda engine=engine: ais.used(self, engine)
+        self.shelf.add(*self.badges.values())
+        for engine, badge in self.badges.items():
             tip(badge, "Klick: „Experte einrichten“ öffnen").configure(cursor="hand2")
-            badge.bind("<Button-1>", lambda e, engine=engine: setupwin.show(self, aibutton.lacks(self, engine) or engine))
+            badge.bind("<Button-1>", lambda e, engine=engine: setupwin.show(self, engine if engine == ais.CHATGPT else aibutton.lacks(self, engine) or engine))
         self._wrapped(ttk.Label(logf, textvariable=self.var_info, style="Muted.TLabel")).pack(side="left", fill="x", expand=True)
         self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Protokoll“
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
@@ -1332,7 +1338,7 @@ class App(tk.Tk):
         cr = ttk.Frame(left)
         cr.pack(fill="x", pady=(0, 6))
         ttk.Label(cr, text="Gespeicherte Fälle:").pack(side="left")
-        tip(ttk.Button(cr, text="🗑 Verwerfen", command=self.discard_case), "Offenen Fall verwerfen (Papierkorb)").pack(side="right", padx=(4, 0))
+        tip(ttk.Button(cr, text="🗑 Verwerfen", style="Stop.TButton", command=self.discard_case), "Offenen Fall verwerfen (Papierkorb)").pack(side="right", padx=(4, 0))
         tip(ttk.Button(cr, text="🗄", width=3, command=self.archive_case), "Fälle ins Archiv verschieben").pack(side="right", padx=(4, 0))
         ttk.Button(cr, text="📂 Debug", command=self.open_debug).pack(side="right")
         ttk.Button(cr, text="＋ Neuer Fall", command=self.new_case).pack(side="right", padx=4)
@@ -4701,8 +4707,10 @@ class App(tk.Tk):
             self.lbl_ollama.configure(text="Ollama: wird geprüft …", foreground=p["muted"])
         if hasattr(self, "cases_page"):
             self.cases_page.show_models()
-        self.lbl_claude.configure(text="● Claude Code" if has_claude else "○ Claude Code fehlt" if known else "Claude: wird geprüft …",
-                                  foreground=p["warn"] if has_claude else p["bad"] if known else p["muted"])
+        for engine, badge in self.badges.items():
+            if not ais.local(engine):
+                on = has_claude if engine == ais.CLAUDE else ais.there(self, engine)
+                badge.configure(text=f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden" if known else f"{ais.get(engine).name}: wird geprüft …", foreground=p["ok"] if on else p["bad"] if known else p["muted"])
         for b in list(self.ai_parts):
             b.show()
         if self._codex_shown != self.codex_state:            # nur dann: Das hier läuft auch bei jedem neuen Fenster, und cloud_changed setzt den Prüfer neu

@@ -104,7 +104,7 @@ class Window(signwin.Signing, tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn = ttk.Button(low, style="Accent.TButton", command=self.start)
         self.btn.pack(side="right", anchor="n")
-        self.btn_halt = ttk.Button(low, text="Anhalten", command=self.stop_it, state="disabled")
+        self.btn_halt = ttk.Button(low, text="Anhalten", style="Stop.TButton", command=self.stop_it, state="disabled")
         self.btn_halt.pack(side="right", padx=8, anchor="n")
         self.btn_files = ttk.Button(low, text="📎 Dateien nachreichen …", command=lambda: attach.Window(app, self, self.account))      # kommt, wenn es etwas nachzureichen gibt
         ttk.Button(low, text="Schließen", command=self.close).pack(side="right", anchor="n")

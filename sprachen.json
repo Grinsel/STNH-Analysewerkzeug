@@ -223,10 +223,6 @@
   "en": "New case started.",
   "fi": "Uusi tapaus aloitettu."
  },
- "○ Claude Code fehlt": {
-  "en": "○ Claude Code missing",
-  "fi": "○ Claude Code puuttuu"
- },
  "KI-Analyse läuft …": {
   "en": "AI analysis running …",
   "fi": "Tekoälyanalyysi käynnissä …"
@@ -13523,10 +13519,6 @@
   "en": "Please select drafts first.",
   "fi": "Valitse ensin luonnoksia."
  },
- "Übersprungen. Später geht es hier weiter: unten im Hauptfenster auf „Ollama aus“ oder „Claude Code fehlt“ klicken, oder ⚙ Einstellungen, „KI“, „🧭 Experte einrichten …“.": {
-  "en": "Skipped. You can continue here later: click “Ollama off” or “Claude Code missing” at the bottom of the main window, or ⚙ Settings, “AI”, “🧭 Set up Expert …”.",
-  "fi": "Ohitettu. Voit jatkaa tästä myöhemmin: napsauta pääikkunan alareunassa ”Ollama pois päältä” tai ”Claude Code puuttuu”, tai ⚙ Asetukset, ”Tekoäly”, ”🧭 Asiantuntijan käyttöönotto …”."
- },
  "Bitte eintragen, sie ließ sich nicht lesen. Sie steht im Hauptmenü des Spiels.": {
   "en": "Please enter it, it could not be read. It is shown in the main menu of the game.",
   "fi": "Kirjoita se tähän, sitä ei voitu lukea. Se näkyy pelin päävalikossa."
@@ -14138,5 +14130,21 @@
  "hier nicht sicher": {
   "en": "not safe here",
   "fi": "ei turvallinen täällä"
+ },
+ "Übersprungen. Später geht es hier weiter: unten im Hauptfenster auf den Namen einer KI klicken, oder ⚙ Einstellungen, „KI“, „🧭 Experte einrichten …“.": {
+  "en": "Skipped. To go on here later: click the name of an AI at the bottom of the main window, or ⚙ Settings, “AI”, “🧭 Set up expert …”.",
+  "fi": "Ohitettu. Jatka myöhemmin tästä: napsauta tekoälyn nimeä pääikkunan alareunassa tai ⚙ Asetukset, ”Tekoäly”, ”🧭 Määritä asiantuntija …”."
+ },
+ "● {}: bereit": {
+  "en": "● {}: ready",
+  "fi": "● {}: valmis"
+ },
+ "○ {}: nicht verbunden": {
+  "en": "○ {}: not connected",
+  "fi": "○ {}: ei yhteyttä"
+ },
+ "{}: wird geprüft …": {
+  "en": "{}: checking …",
+  "fi": "{}: tarkistetaan …"
  }
 }

@@ -59,6 +59,9 @@ class Safe(unittest.TestCase):
             self.assertGreaterEqual(contrast(back, ink), 4.5)
         self.assertIsNone(look.pill("erfunden"))
 
+    def test_stop_and_go_look_different(self):
+        self.assertGreater(apart(look.stop()[0], look.CALL), 50)
+
     def test_off_means_as_before(self):
         glance.safe = False
         self.assertEqual({n: look.palette(n) for n in look.THEMES}, look.THEMES)

@@ -159,7 +159,7 @@ class Preview(tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn_take = ttk.Button(low, text="Angekreuztes übernehmen", style="Accent.TButton", command=self.take, state="disabled")
         self.btn_take.pack(side="right")
-        ttk.Button(low, text="Abbrechen", command=self.close).pack(side="right", padx=8)
+        ttk.Button(low, text="Abbrechen", style="Stop.TButton", command=self.close).pack(side="right", padx=8)
         self.var_info = tk.StringVar(self)
         ttk.Label(low, textvariable=self.var_info, style="Muted.TLabel").pack(side="left")
         self.txt, self.use, self.lbl, self.seen = {}, {}, {}, {}

@@ -372,3 +372,9 @@ Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergr�
 - **Abgeschaltet** ist alles, was an der Sandbox vorbeigeht: Browser, Apps, PC-Steuerung, Erweiterungen, Websuche. Taucht trotzdem so etwas auf, endet die Anfrage.
 - **Bilder** gehen mit der Anfrage mit. Anmelden macht der Nutzer mit `codex login`, dafür gibt es einen Schritt in „Experte einrichten“.
 - **Noch nicht geprüft: eine echte Anfrage.** Die kostet Kontingent, darum warte ich dafür auf ein Ja von Grinsel. Alles bis zum Absenden ist mit dem echten Programm geprüft, das Lesen der Antworten mit einem nachgestellten.
+
+### G246 (1.244.0)
+
+- **Leiste unten:** jede KI, die man benutzt, mit Zeichen und Wort: „● Claude: bereit“ oder rot „○ ChatGPT: nicht verbunden“. Bei Ollama steht wie bisher genauer, was ist. Ein Klick führt zum passenden Schritt der Einrichtung. Abgewählte stehen nicht da, so wie ihr es vorschlagt.
+- **Weinrot** sind überall Abbrechen, Anhalten, Verwerfen und Löschen (31 Knöpfe). „Schließen“ bleibt neutral, ebenso ✕ zum Herausnehmen eines Anhangs und „Alle Filter löschen“, denn da geht nichts verloren. Ein Test findet jeden neuen Knopf dieser Art, der die Farbe nicht hat.
+- **Bei Farbschwäche** gilt dasselbe dunkle Violett wie beim Schild „abgelehnt“. Alle Farben des Werkzeugs sind auf Lesbarkeit nachgerechnet, die neuen Knöpfe mit einem Kontrast von mindestens 7 zu 1.

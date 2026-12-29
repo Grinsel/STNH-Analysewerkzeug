@@ -215,7 +215,7 @@ class Window(tk.Toplevel):
         self.btn = ttk.Button(low, style="Accent.TButton", command=self.start)
         self.btn.pack(side="right")
         ttk.Button(low, text="Alles in einer Anfrage", command=lambda: self.leave(None)).pack(side="right", padx=8)
-        ttk.Button(low, text="Abbrechen", command=self.destroy).pack(side="right")
+        ttk.Button(low, text="Abbrechen", style="Stop.TButton", command=self.destroy).pack(side="right")
         ttk.Button(low, text="＋ Schritt", command=lambda: self.add({"text": "", "answer": "", "state": ""}).focus_set()).pack(side="left")
         self.var_info = tk.StringVar(self)
         app._wrapped(ttk.Label(f, textvariable=self.var_info, style="Muted.TLabel")).pack(side="bottom", fill="x", pady=(6, 0))

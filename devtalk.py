@@ -377,7 +377,7 @@ class Window(tk.Toplevel):
                 self.btn_side = tip(ttk.Button(top, text="＋ Nebenbefund als neuer Fall", style="Small.TButton", command=self.side_finding), "Macht aus dem markierten Text der Erklärung einen eigenen Entwurf, ohne KI")
                 self.btn_side.pack(side="right")
             if key == "q":
-                self.btn_drop = tip(ttk.Button(top, text="🗑 Löschen", style="Small.TButton", command=self.drop), "Diese eine Nachricht mit Erklärung und Antwort löschen. Der Status des Falls bleibt.")
+                self.btn_drop = tip(ttk.Button(top, text="🗑 Löschen", style="SmallStop.TButton", command=self.drop), "Diese eine Nachricht mit Erklärung und Antwort löschen. Der Status des Falls bleibt.")
                 self.btn_drop.pack(side="right")
             t = self.boxes[key] = app._textbox(r, height=high, mono=False)
             t.master.pack(fill="both", expand=True)

@@ -193,7 +193,7 @@ class Window(followup.Out):
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.btn_drop.configure(state="normal" if self.tree.selection() else "disabled"))
         row = ttk.Frame(b)
         row.pack(fill="x", pady=(2, 0))
-        self.btn_drop = ttk.Button(row, text="🗑 Löschen", style="Small.TButton", command=self.drop, state="disabled")
+        self.btn_drop = ttk.Button(row, text="🗑 Löschen", style="SmallStop.TButton", command=self.drop, state="disabled")
         self.btn_drop.pack(side="right")
         self.lbl_left = app._wrapped(ttk.Label(row, style="Muted.TLabel"))
         self.lbl_left.pack(side="left", fill="x", expand=True)

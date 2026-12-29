@@ -534,7 +534,7 @@ class Window(Out):
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(6, 0))
         ttk.Label(row, text="Was ist neu?", style="Head.TLabel").pack(side="left")
-        self.btn_drop = ttk.Button(row, text="🗑 Löschen", style="Small.TButton", command=self.drop)
+        self.btn_drop = ttk.Button(row, text="🗑 Löschen", style="SmallStop.TButton", command=self.drop)
         self.btn_drop.pack(side="right")
         self.btn_new = ttk.Button(row, text="＋ Noch eine", style="Small.TButton", command=self.new)
         self.btn_new.pack(side="right", padx=6)

@@ -224,7 +224,7 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
         ttk.Label(nav, textvariable=self.var_no).pack(side="left", padx=6)
         tip(ttk.Button(nav, text="▶", width=3, command=lambda: self.go(self.cur + 1)), "Nächster Punkt").pack(side="left")
         ttk.Button(nav, text="＋ Punkt", command=self.add).pack(side="left", padx=6)
-        tip(ttk.Button(nav, text="✕", width=3, command=self.drop), "Diesen Punkt löschen").pack(side="right")
+        tip(ttk.Button(nav, text="✕", style="Stop.TButton", width=3, command=self.drop), "Diesen Punkt löschen").pack(side="right")
         self.var_use = tk.BooleanVar(self, True)
         ttk.Checkbutton(nav, text="im Beitrag", variable=self.var_use, command=self.changed).pack(side="right", padx=8)
         self.txt: dict[str, tk.Text] = {}
@@ -454,7 +454,7 @@ class IncomePicker(tk.Toplevel):
         row.pack(side="bottom", fill="x", pady=(8, 0))
         self.btn = ttk.Button(row, text="Einfügen", style="Accent.TButton", command=self.take, state="disabled")
         self.btn.pack(side="left")
-        ttk.Button(row, text="Abbrechen", command=self.destroy).pack(side="right")
+        ttk.Button(row, text="Abbrechen", style="Stop.TButton", command=self.destroy).pack(side="right")
         self.lst = tk.Listbox(f, selectmode="multiple", relief="flat", highlightthickness=0, activestyle="none", bg=p["field"], fg=p["fg"],
                               selectbackground=p["sel"], selectforeground=p["selfg"], font=("Segoe UI", 10))
         bars.upright(self.lst)

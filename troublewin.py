@@ -84,7 +84,7 @@ class Window(signwin.Signing, tk.Toplevel):
         self.btn_send.pack(side="right")
         ttk.Button(low, text="📋 Kopieren", command=self.copy).pack(side="right", padx=6)
         ttk.Button(low, text="💾 Speichern …", command=self.save).pack(side="right")
-        self.btn_old = ttk.Button(low, text="🗑 Alte Einträge löschen", command=self.clear, state="normal" if crash.old_logs(app.app_dir) else "disabled")
+        self.btn_old = ttk.Button(low, text="🗑 Alte Einträge löschen", style="Stop.TButton", command=self.clear, state="normal" if crash.old_logs(app.app_dir) else "disabled")
         self.btn_old.pack(side="left")
         self.lbl = app._wrapped(ttk.Label(f, style="Muted.TLabel"))
         self.lbl.pack(side="bottom", fill="x", pady=(6, 0))

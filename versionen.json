@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.244.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Unten in der Leiste steht jede KI, die du benutzt, mit ihrem Zustand: bereit oder nicht verbunden. Ein Klick führt zur Einrichtung.",
+   "Abbrechen, Anhalten, Verwerfen und Löschen sind überall weinrot. „Schließen“ bleibt neutral."
+  ],
+  "en": [
+   "The bar at the bottom shows every AI you use with its state: ready or not connected. A click leads to the setup.",
+   "Cancel, stop, discard and delete are wine red everywhere. “Close” stays neutral."
+  ],
+  "fi": [
+   "Alapalkissa näkyy jokainen käyttämäsi tekoäly ja sen tila: valmis tai ei yhteyttä. Napsautus vie määritykseen.",
+   "Peruuta, pysäytä, hylkää ja poista ovat kaikkialla viininpunaisia. ”Sulje” pysyy neutraalina."
+  ]
+ },
+ {
   "version": "1.243.0",
   "datum": "30.12.2026",
   "de": [

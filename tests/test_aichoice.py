@@ -181,6 +181,18 @@ class InTheTool(AppCase):
         app.update()
         self.assertTrue(app.cmb_model.winfo_ismapped() and app.lbl_ollama.winfo_ismapped())      # und wieder da, an derselben Stelle
 
+    def test_every_ai_with_its_state_below(self):
+        app = self.app
+        app.deiconify()
+        app._on_engines((["m"], True))
+        app.update()
+        said = {e: b.cget("text") for e, b in app.badges.items()}
+        self.assertEqual(said, {"ollama": "● Ollama bereit", "claude": "● Claude: bereit", "chatgpt": "○ ChatGPT: nicht verbunden", "gemini": "● Gemini: bereit"})
+        self.assertEqual([str(app.badges[e].cget("foreground")) for e in ("chatgpt", "claude")], [app.pal["bad"], app.pal["ok"]])
+        self.choose("claude", off=("ollama", "chatgpt"))
+        app.update()
+        self.assertEqual([e for e, b in app.badges.items() if b.winfo_ismapped()], ["gemini", "claude"])      # Abgewählte stehen nicht da
+
     def test_without_any_ai(self):
         app = self.app
         app.deiconify()

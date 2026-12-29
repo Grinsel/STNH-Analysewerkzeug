@@ -429,7 +429,7 @@ class Settings(tk.Toplevel):
         ent.pack(side="left", fill="x", expand=True, padx=6)
         ent.bind("<Return>", lambda e: self._cloud_key(p))
         ttk.Button(row, text="Speichern", command=lambda: self._cloud_key(p)).pack(side="left")
-        drop = ttk.Button(row, text="Schlüssel löschen", command=lambda: self._cloud_drop(p))
+        drop = ttk.Button(row, text="Schlüssel löschen", style="Stop.TButton", command=lambda: self._cloud_drop(p))
         drop.pack(side="left", padx=(6, 0))
         tip(ttk.Button(row, text="↗ Schlüssel holen", command=lambda: webbrowser.open(p.key_page)), "Öffnet die Seite des Anbieters im Browser. Mit dem Google-Konto anmelden, „Create API key“ wählen und den Schlüssel hierher kopieren").pack(side="left", padx=(6, 0))
         row = ttk.Frame(place)

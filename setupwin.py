@@ -69,7 +69,7 @@ STEPS = {
     "gemini": ("Gemini", "Nicht nötig. Gemini ist die KI von Google und braucht einen eigenen Schlüssel. Ausschnitte der Mod und deine Beschreibung gehen dabei an Google. Je nach Konto darf Google sie weiterverwenden, die Bedingungen stehen unter ⚙ Einstellungen, „KI“. Dort trägst du auch den Schlüssel ein."),
 }
 KEYS = tuple(STEPS)
-LATER = "Übersprungen. Später geht es hier weiter: unten im Hauptfenster auf „Ollama aus“ oder „Claude Code fehlt“ klicken, oder ⚙ Einstellungen, „KI“, „🧭 Experte einrichten …“."
+LATER = "Übersprungen. Später geht es hier weiter: unten im Hauptfenster auf den Namen einer KI klicken, oder ⚙ Einstellungen, „KI“, „🧭 Experte einrichten …“."
 ROWS = {"ollama": "Ollama", "model": "Gewähltes Modell", "picture": "Bildmodell", "claude": "Claude Code", "chatgpt": "ChatGPT"}      # so heißen die Zeilen in checkup.py
 FINE, MISSING, SKIPPED, LOOKING = "✓ schon da", "– fehlt", "übersprungen", "wird geprüft …"
 
@@ -327,7 +327,7 @@ class Window(tk.Toplevel):
         row.pack(fill="x", pady=(10, 0))
         self.btn_load = ttk.Button(row, text="⬇ Herunterladen", style="Accent.TButton", command=lambda: self.load(next(m for m in models if m.name == self.pick.get()), option))
         self.btn_load.pack(side="left")
-        self.btn_stop = ttk.Button(row, text="Abbrechen", command=self.halt, state="disabled")
+        self.btn_stop = ttk.Button(row, text="Abbrechen", style="Stop.TButton", command=self.halt, state="disabled")
         self.btn_stop.pack(side="left", padx=8)
         self.bar = ttk.Progressbar(row, maximum=100)
         self.bar.pack(side="left", fill="x", expand=True)

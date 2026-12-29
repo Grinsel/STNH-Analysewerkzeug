@@ -360,7 +360,7 @@ class ReportPage(stepkeys.StepKeys):
         ways = ttk.Frame(self.row_proof)
         ways.pack(fill="x", pady=(2, 4))
         for text, command in (("☁ Von Claude prüfen", self._to_claude), ("👁 Im Spiel gesehen", lambda: app.prove(proof.SEEN)), ("Verwerfen …", app.discard_case)):
-            b = ttk.Button(ways, text=text, style="Small.TButton", command=command)
+            b = ttk.Button(ways, text=text, style="SmallStop.TButton" if command == app.discard_case else "Small.TButton", command=command)
             b.pack(side="left", padx=(0, 6))
             if command == self._to_claude:
                 app.shelf.add(b)

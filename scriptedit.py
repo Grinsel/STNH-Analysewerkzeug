@@ -544,7 +544,7 @@ class Window(tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(4, 6))
         self.btn_take = ttk.Button(low, text="✓ Einbauen", style="Accent.TButton", command=self.take)
         self.btn_take.pack(side="left")
-        ttk.Button(low, text="Verwerfen", command=self.drop).pack(side="left", padx=6)
+        ttk.Button(low, text="Verwerfen", style="Stop.TButton", command=self.drop).pack(side="left", padx=6)
         self.lbl_odd = self.app._wrapped(ttk.Label(f, foreground=self.app.pal["warn"]))
         self.lbl_odd.pack(side="bottom", fill="x", pady=(4, 0))
         self.box = self.app._textbox(f, height=12)

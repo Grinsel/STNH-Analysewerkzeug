@@ -62,7 +62,7 @@ class BeginnerPage(ttk.Frame):
         self.btn_next.pack(side="right")
         ttk.Button(nav, text="＋ Neuer Bericht", command=self.new).pack(side="right", padx=8)
         ttk.Button(nav, text="💡 Neuer Vorschlag", command=app.new_suggestion).pack(side="right")
-        self.btn_discard = ttk.Button(nav, text="🗑 Verwerfen", command=self.discard)
+        self.btn_discard = ttk.Button(nav, text="🗑 Verwerfen", style="Stop.TButton", command=self.discard)
         self.btn_discard.pack(side="left", padx=(8, 0))
         ttk.Label(nav, textvariable=app.var_info, style="Muted.TLabel").pack(side="left", padx=14)
         self.needs: dict[str, tuple] = {}                    # Name -> (Überschrift, Feld): Dort steht, warum es nicht weitergeht

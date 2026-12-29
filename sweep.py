@@ -505,7 +505,7 @@ class Window(tk.Toplevel):
         self.btn_ai.pack(side="left", padx=6)
         app.shelf.add(self.btn_ai)
         self.counting = False                                # zählt gerade, wie viele Anfragen es würden
-        self.btn_stop = ttk.Button(row, text="⏹ Nach diesem Häppchen anhalten", command=self.halt, state="disabled")
+        self.btn_stop = ttk.Button(row, text="⏹ Nach diesem Häppchen anhalten", style="Stop.TButton", command=self.halt, state="disabled")
         self.btn_stop.pack(side="left")
         self.badge = ttk.Label(row, text="", style="Badge.TLabel")
         self.badge.pack(side="right")
@@ -1125,7 +1125,7 @@ class Judge(tk.Toplevel):
         low.pack(fill="x", pady=(12, 0))
         self.btn = ttk.Button(low, text="Speichern", style="Accent.TButton", command=self.save)
         self.btn.pack(side="right")
-        ttk.Button(low, text="Abbrechen", command=self.destroy).pack(side="right", padx=8)
+        ttk.Button(low, text="Abbrechen", style="Stop.TButton", command=self.destroy).pack(side="right", padx=8)
         self.bind("<Escape>", lambda e: self.destroy())
         self.bind("<Return>", lambda e: self.save())
         app.apply_theme()
