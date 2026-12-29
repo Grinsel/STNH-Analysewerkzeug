@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.225.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Alle drei Anleitungen gibt es jetzt auf Portugiesisch (Brasilien). Dazu alle neuen Texte der Oberfläche, auch die für das Paket ohne Python."
+  ],
+  "en": [
+   "All three guides are now available in Brazilian Portuguese. Also all new texts of the interface, including those for the package without Python."
+  ],
+  "fi": [
+   "Kaikki kolme ohjetta ovat nyt saatavilla brasilianportugaliksi. Lisäksi kaikki käyttöliittymän uudet tekstit, myös ilman Pythonia toimivan paketin."
+  ]
+ },
+ {
   "version": "1.224.0",
   "datum": "29.12.2026",
   "de": [
