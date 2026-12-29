@@ -88,6 +88,15 @@ class Guides(unittest.TestCase):
                     self.assertEqual(wanted - got, Counter(), "fehlt")
                     self.assertEqual(sum((got - wanted).values()), open_, f"zu viel: {got - wanted}")
 
+    def test_the_tab_for_the_cases_has_its_own_name(self):
+        """„Meldungen“ ist der Reiter. Allein steht das Wort im Werkzeug auch für andere Nachrichten und heißt dann in vielen Sprachen anders."""
+        for f in OTHERS:
+            tab = guidewords.name("📋 Meldungen", f.parent.name).replace("📋", "").strip()
+            for mine, de in zip(sections(f), sections(ROOT / "anleitung" / f.name)):
+                if n := de.count("„Meldungen“"):
+                    with self.subTest(file=f"{f.parent.name}/{f.name}", part=de.split("\n")[0]):
+                        self.assertGreaterEqual(mine.count(tab[:6]), n)               # nur der Anfang: Finnisch beugt ihn und schreibt „Ilmoitukset-välilehti“
+
     def test_every_language_has_the_first_one(self):
         for lang in guidesite.LANGUAGES:
             if lang != "de" and any(f.parent.name == lang for f in OTHERS):
