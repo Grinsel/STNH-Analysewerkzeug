@@ -20,6 +20,7 @@ import look
 import modnews
 import newgame
 import proof
+import aibutton
 import report as rp
 import merge
 import pullcase
@@ -88,7 +89,7 @@ class CasesPage:
         many.add(self.btn_add)
         self.btn_again = tip(ttk.Button(many, text=retested.BUTTON, command=self.tested, state="disabled"), "Ergebnis eines Nachtests festhalten, ohne KI. Der Status ändert sich mit")
         many.add(self.btn_again)
-        self.btn_many_local = ttk.Button(many, text="🖥  Lokal analysieren", command=lambda: self.analyse("ollama"))
+        self.btn_many_local = aibutton.Button(many, app, "ollama", text="🖥  Lokal analysieren", command=lambda: self.analyse("ollama"))
         self.model = ""                                     # leer = wie oben eingestellt
         self.cmb_model = ttk.Combobox(many, state="readonly", width=20)
         self.cmb_model.log_name = "Modell"
@@ -96,7 +97,7 @@ class CasesPage:
         self.cmb_review = ttk.Combobox(many, state="readonly", width=11)
         self.cmb_review.log_name = "Prüfer"
         many.add(self.btn_many_local, ttk.Label(many, text="Modell:"), self.cmb_model, ttk.Label(many, text="Prüfer:"), self.cmb_review)
-        self.btn_many_claude = tip(ttk.Button(many, text="☁  Mit Claude analysieren", command=lambda: self.analyse("claude")), "Ohne Prüfer")
+        self.btn_many_claude = tip(aibutton.Button(many, app, "claude", text="☁  Mit Claude analysieren", command=lambda: self.analyse("claude")), "Ohne Prüfer")
         self.btn_triage = ttk.Button(many, text="⚖ Vorsortieren …", command=self.presort)
         self.btn_merge = ttk.Button(many, text="⧉ Zusammenlegen …", command=self.join)
         for b in (self.btn_many_claude, self.btn_triage, self.btn_merge):
@@ -172,11 +173,11 @@ class CasesPage:
         self.cmb_model.configure(values=main.cget("values"))
         if self.model not in main.cget("values"):
             self.model = ""
-        self.cmb_model.set(self.model or main.get())
+        self.cmb_model.set(self.model or main.get())             # auch „kein Modell da“
 
     def _model_chosen(self):
         got = self.cmb_model.get()
-        self.model = "" if got == self.app.cmb_model.get() else got
+        self.model = "" if got == self.app.model() else got
 
     # ---------- Liste ----------
     @staticmethod
@@ -521,7 +522,10 @@ class CasesPage:
         app.refresh_cases()
         now = {c.id: c for c in app.known_cases}
         sel = [now.get(c.id, c) for c in self._chosen()]
-        if not sel or app.hindered():
+        if not sel:
+            app.var_info.set("Bitte zuerst Entwürfe markieren.")
+            return
+        if app.hindered():
             return
         todo, skipped = batch.split(sel, engine, app.edition)
         if not todo:

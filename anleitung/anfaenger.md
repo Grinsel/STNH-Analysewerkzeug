@@ -8,7 +8,7 @@ Am einfachsten geht es mit dem fertigen Paket, dafür musst du nichts installier
 
 1. Öffne [die Seite mit den fertigen Paketen](https://github.com/Spock55000/STNH-Analysewerkzeug/releases/latest) und lade `ARGUS_….zip`.
 2. Rechtsklick auf die Datei, „Alle extrahieren …“. Wähle einen Ordner in deinen Dokumenten, nicht „Programme“: Dort darf das Werkzeug nichts speichern.
-3. Doppelklicke im Ordner ARGUS auf `ARGUS.bat`. Fragt Windows, ob die Datei gestartet werden darf, liegt das daran, dass sie nicht unterschrieben ist.
+3. Doppelklicke im Ordner ARGUS auf `_ARGUS_START.bat`, die erste Datei unter den Ordnern. Fragt Windows, ob die Datei gestartet werden darf, liegt das daran, dass sie nicht unterschrieben ist.
 
 Neue Versionen holst du später unter **⚙ Einstellungen** bei „Wartung“ mit **⬆ Nach neuer Version sehen …**. Deine Berichte bleiben.
 
@@ -55,7 +55,7 @@ Das Werkzeug sucht Event (Ereignis), neuesten Spielstand, Versionen und `error.l
 
 ### Schritt 3: Bericht prüfen
 
-Ergänze Reich, Jahr und Karte, wenn sie fehlen. Unten steht der Beitrag, darüber eine Ampel. Rot: Es fehlt etwas Nötiges, oder es steht noch deutscher Text da. Gelb: Etwas Nützliches fehlt. Grün: fertig. Mit **◀ Zurück** änderst du. Was auf deinem Bild zu sehen ist, prüft das Werkzeug nicht.
+Ergänze Reich, Jahr und Karte, wenn sie fehlen. Unten steht der Beitrag, darüber eine Ampel. Rot: Es fehlt etwas Nötiges, oder es steht noch deutscher Text da. Gelb: Etwas Nützliches fehlt. Grün: fertig. Fehlt die Mod-Version, erscheint dafür ein Feld. Sie steht im Hauptmenü des Spiels. Mit **◀ Zurück** änderst du. Was auf deinem Bild zu sehen ist, prüft das Werkzeug nicht.
 
 ![Schritt 3 mit grüner Ampel: Reich, Jahr und Karte sind ausgefüllt, darunter der fertige englische Beitrag](bilder/anfaenger_4.png)
 

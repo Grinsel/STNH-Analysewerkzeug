@@ -1,0 +1,90 @@
+# A.R.G.U.S. pour débutants
+
+A.R.G.U.S. (Automated Report Generator & Unified Scanner) t’aide à signaler les bugs du mod Stellaris Star Trek: New Horizons (STNH). Tu décris ce qui s’est passé, l’outil en fait un rapport complet. Il ne modifie rien dans le mod, le jeu ou les sauvegardes. Il te faut Windows, Stellaris, le mod et Discord.
+
+## 1. Télécharger et démarrer
+
+Le plus simple est le paquet tout prêt, tu n’as rien à installer pour cela :
+
+1. Ouvre [la page des paquets tout prêts](https://github.com/Spock55000/STNH-Analysewerkzeug/releases/latest) et télécharge `ARGUS_….zip`.
+2. Clic droit sur le fichier, « Extraire tout… ». Choisis un dossier dans tes documents, pas « Programmes » : l’outil ne peut rien y enregistrer.
+3. Dans le dossier ARGUS, double-clique sur `_ARGUS_START.bat`, le premier fichier sous les dossiers. Si Windows demande si le fichier peut être lancé, c’est parce qu’il n’est pas signé.
+
+Plus tard, tu obtiens les nouvelles versions dans **⚙ Réglages**, sous « Maintenance », avec **⬆ Chercher une nouvelle version …**. Tes rapports restent.
+
+Si aucun paquet n’y est encore, ou si tu veux utiliser ton propre Python :
+
+1. Ouvre [la page de l’outil](https://github.com/Spock55000/STNH-Analysewerkzeug), clique sur « Code » puis sur « Download ZIP ».
+2. Clic droit sur le fichier, « Extraire tout… ». Choisis un dossier où tu as le droit d’enregistrer, par exemple dans tes documents.
+3. Dans le nouveau dossier, double-clique sur `Starten.bat`.
+4. Si le programme gratuit Python manque, la fenêtre le dit et ouvre la page correspondante après une touche. Installe Python 3.12 ou plus récent. S’il propose « Add python.exe to PATH », coche la case. Ensuite, double-clique de nouveau sur `Starten.bat`.
+
+## 2. Quel niveau me convient ?
+
+Au premier lancement, tu vois trois cartes :
+
+- **Débutant** : signaler des bugs, pas à pas. Clique sur **Commencer ici**.
+- **Avancé** : chercher toi-même, gérer beaucoup de rapports ([guide](fortgeschritten.md)).
+- **Expert** : pour traquer les bugs dans le code, demande d’autres programmes ([guide](experte.md)).
+
+![Premier lancement : « Welcome to A.R.G.U.S. » avec les trois cartes Beginner, Advanced et Expert, le bouton « Start here » est mis en évidence](../en/bilder/anfaenger_1.png)
+
+Tu peux changer à tout moment, ton rapport reste : **Plus de fonctions …** en haut à droite mène à Avancé, et là, **Niveau :** te ramène.
+
+L’outil cherche lui-même le mod et Stellaris. S’il ne les trouve pas, **Choisir un dossier …** s’affiche en haut. Si tu as les deux versions du mod, il demande à laquelle tu joues : **Bêta** ou **Version publique (Steam Workshop)**.
+
+## 3. Ton premier rapport
+
+**Suivant ▶** passe à la suivante des quatre étapes, **◀ Retour** à la précédente.
+
+### Étape 1 : que s’est-il passé ?
+
+1. **Titre court** : par exemple « Event window shows no empire name ».
+2. Écris en dessous ce qui s’est passé et ce à quoi tu t’attendais. En anglais, s’il te plaît : le forum est en anglais. Les textes du jeu entre guillemets peuvent rester dans ta langue.
+3. **ID d’événement ou texte du jeu** : le titre de la fenêtre d’événement suffit. L’ID d’événement est son numéro. En dessous, on t’explique comment l’afficher.
+4. « Dernière action » : ce que tu as fait juste avant.
+5. Image : dans le jeu, Win + Shift + S, choisis la zone, puis ici **📋 Image du presse-papiers**.
+
+![Étape 1 remplie : titre « Event window shows no empire name », deux phrases de description en anglais, une image est jointe](../en/bilder/anfaenger_2.png)
+
+### Étape 2 : ce qui a été trouvé
+
+L’outil cherche l’événement, la sauvegarde la plus récente, les versions et `error.log`, la liste des erreurs de Stellaris. La première fois, c’est plus long. Si plusieurs événements correspondent, clique sur l’un d’eux. S’il n’en trouve aucun, ce n’est pas grave. Mauvaise sauvegarde ? Prends **Choisir une autre sauvegarde …**.
+
+![Étape 2 après la recherche : lignes cochées pour l’événement, la sauvegarde, les versions, error.log et la capture d’écran, avec en dessous la liste de deux événements correspondants](../en/bilder/anfaenger_3.png)
+
+### Étape 3 : vérifier le rapport
+
+Ajoute l’empire, l’année et la carte s’ils manquent. En bas se trouve le post, au-dessus un feu tricolore. Rouge : il manque quelque chose d’indispensable, ou il reste du texte en allemand. Jaune : il manque quelque chose d’utile. Vert : terminé. Si la version du mod manque, un champ apparaît pour elle. Elle est affichée dans le menu principal du jeu. Avec **◀ Retour**, tu modifies. L’outil ne vérifie pas ce que montre ton image.
+
+![Étape 3 avec le feu vert : empire, année et carte sont remplis, avec en dessous le post terminé en anglais](../en/bilder/anfaenger_4.png)
+
+### Étape 4 : vers Discord
+
+1. Ouvre le forum des bugs avec le bouton en haut de la fenêtre. Nouveau sur le serveur Discord du mod ? D’abord **↗ Invitation au serveur Discord** ([discord.gg/pdg](https://discord.gg/pdg)).
+2. Appuie sur le grand bouton et colle les mots de recherche dans Discord avec Ctrl + V. Si le bug existe déjà, réponds-y au lieu de le signaler à nouveau.
+3. Appuie encore sur le bouton et colle : d’abord le titre, puis le texte, puis les pièces jointes. Le bouton indique toujours ce qui vient ensuite.
+4. Dans Discord, choisis les tags (mots-clés) que le bouton indique à la fin, et envoie le post. Les messages suivants viennent en réponse en dessous.
+5. Clic droit sur ton post, « Copier le lien ». Colle le lien dans l’outil et clique sur **✓ Terminé**.
+
+![Étape 4 : en haut les boutons vers le forum et l’invitation, puis le grand bouton pour l’étape suivante, avec en dessous le champ contenant le lien, la case « Also report to the public report repo » est cochée](../en/bilder/anfaenger_5.png)
+
+### Pour finir, le dépôt des rapports
+
+C’est la collection publique des rapports sur GitHub. La case **Signaler aussi au dépôt public des rapports** est déjà cochée, c’est pourquoi un aperçu s’ouvre après **✓ Terminé**.
+
+- Il te faut seulement un compte GitHub gratuit, personne n’a besoin de t’autoriser. **Se connecter à GitHub** affiche un code que tu saisis dans le navigateur. L’outil ne voit jamais ton mot de passe.
+- Seul **🌐 Signaler publiquement** envoie le rapport.
+- Sans compte : **Terminer sans le dépôt**, et l’outil ne demande plus.
+- Les images et les sauvegardes, tu les joins ensuite toi-même dans le navigateur : **📂 Ouvrir le dossier** montre les fichiers, **↗ Ouvrir le rapport** la page. Glisse-les là dans un commentaire.
+- Si l’envoi échoue, **↗ Formulaire du navigateur** mène au même but.
+
+![Fenêtre « Report to the reports repo », connecté : aperçu du rapport, en bas le bouton « 🌐 Report publicly »](../en/bilder/anfaenger_6.png)
+
+**＋ Nouveau rapport** commence le suivant, **💡 Nouvelle suggestion** sert aux idées. Si un développeur t’écrit, **💬 Développeur …** t’aide à l’étape 4.
+
+## 4. Où sont mes données ?
+
+Tout se trouve dans le dossier de l’outil sur ton PC, tes rapports dans `faelle`. Ne supprime donc pas ce dossier. L’enregistrement est automatique.
+
+Seul quitte ton PC ce que tu colles dans Discord et ce que tu envoies avec **🌐 Signaler publiquement**. Tout le monde sur Internet peut le lire, sous ton nom GitHub. Ton nom d’utilisateur Windows est d’abord retiré des chemins, les noms de joueurs des sauvegardes. Dans les logs, les noms des autres joueurs restent.

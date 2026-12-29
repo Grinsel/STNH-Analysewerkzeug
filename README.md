@@ -17,7 +17,7 @@ The tool only reads the mod. It never changes it.
 - **Bug report** – split into Discord-sized messages, with saves and logs
 - **Mod versions** – what changed between two versions
 
-Interface: German, British English, Finnish. Translations are in `sprachen.json`; corrections are welcome.
+Interface: British English, German, French, Finnish, Spanish, Italian, Brazilian Portuguese, Polish, Russian, Welsh and a little Klingon. Most of it was translated by AI and not checked by native speakers; corrections are welcome.
 
 ## Requirements
 
@@ -27,8 +27,8 @@ Interface: German, British English, Finnish. Translations are in `sprachen.json`
 
 ## Start
 
-Double-click `Starten.bat` (or `ARGUS.bat` in the package without Python), then pick a level. The tool looks for the mod and Stellaris by itself; if it cannot find them, set the folders under ⚙ Settings.
-Guides (German): [beginners](anleitung/anfaenger.md), [advanced](anleitung/fortgeschritten.md), [experts](anleitung/experte.md). In the tool, the button “❓ Guide” opens the one for your level.
+Double-click `Starten.bat` (or `_ARGUS_START.bat` in the package without Python), then pick a level. The tool looks for the mod and Stellaris by itself; if it cannot find them, set the folders under ⚙ Settings.
+Guides: [beginners](anleitung/en/anfaenger.md), [advanced](anleitung/en/fortgeschritten.md), [experts](anleitung/en/experte.md). Other languages are next to them in the folder `anleitung`, the German originals are at its top level. In the tool, the button “❓ Guide” opens the one for your level.
 
 ## Contributing
 

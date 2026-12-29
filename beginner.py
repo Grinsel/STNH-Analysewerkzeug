@@ -18,12 +18,14 @@ import devtalk
 import followup
 import locate
 import nature
+import newversion
 import report as rp
 import settings
 import tellrepo
 from lang import tr
 from tips import tip
 
+EXAMPLE = "https://discord.com/channels/265897918752489472/1234567890123456789"      # so eine Nummer hat dort kein Beitrag
 STEPS = ("Was ist passiert?", "Das wurde gefunden", "Bericht prüfen", "Nach Discord")
 
 class BeginnerPage(ttk.Frame):
@@ -41,6 +43,7 @@ class BeginnerPage(ttk.Frame):
         ttk.Button(head, text="Mehr Funktionen …", command=lambda: app.set_mode("fortgeschritten")).pack(side="right")
         app.gear(head).pack(side="right", padx=(0, 6))
         app.help_button(head).pack(side="right", padx=(0, 6))
+        self.btn_newer = ttk.Button(head, style="SmallNew.TButton", command=lambda: newversion.show(app))      # nur mit einer neuen Version
         self.var_steps = tk.StringVar()
         ttk.Label(self, textvariable=self.var_steps, style="Head.TLabel").pack(anchor="w", pady=(8, 10))
 
@@ -128,7 +131,12 @@ class BeginnerPage(ttk.Frame):
                 r.realms.attach(e, r.vars[key])
         ttk.Label(row, text="Karte:").pack(side="left", padx=(0, 4))
         ttk.Combobox(row, textvariable=r.vars["map"], values=r.MAPS, width=24).pack(side="left")
-        row = ttk.Frame(p)
+        self.row_version = ttk.Frame(p)                      # nur, wenn das Werkzeug sie nicht lesen konnte
+        ttk.Label(self.row_version, text="Mod-Version:").pack(side="left", padx=(0, 4))
+        self.cmb_version = ttk.Combobox(self.row_version, textvariable=r.vars["mod_version"], width=14)
+        self.cmb_version.pack(side="left")
+        ttk.Label(self.row_version, text="Bitte eintragen, sie ließ sich nicht lesen. Sie steht im Hauptmenü des Spiels.", style="Muted.TLabel").pack(side="left", padx=8)
+        row = self.row_system = ttk.Frame(p)
         row.pack(fill="x", pady=(8, 0))
         ttk.Label(row, text="Betriebssystem:").pack(side="left", padx=(0, 4))
         self.cmb_system = ttk.Combobox(row, textvariable=r.vars["system"], width=30)
@@ -154,7 +162,7 @@ class BeginnerPage(ttk.Frame):
         ttk.Label(p, text="So sieht der Beitrag aus", style="Head.TLabel").pack(anchor="w", pady=(10, 2))
         self.txt_prev = app._textbox(p, height=14)
         self.txt_prev.master.pack(fill="both", expand=True)
-        for key in ("empire", "year", "map", "system", "store", "gpu", "ram"):
+        for key in ("empire", "year", "map", "mod_version", "system", "store", "gpu", "ram"):
             r.vars[key].trace_add("write", lambda *_: app.mode == "anfaenger" and self.step == 2 and self._show_report())
 
         # --- 4 Nach Discord
@@ -181,7 +189,10 @@ class BeginnerPage(ttk.Frame):
         ent = ttk.Entry(row, textvariable=r.var_link)
         ent.pack(side="left", fill="x", expand=True)
         ent.bind("<Return>", lambda e: self.finish())
-        ent.bind("<FocusOut>", lambda e: r.link_entered())
+        ent.bind("<FocusOut>", lambda e: (r.link_entered(), self._show_link()))
+        self.lbl_link = ttk.Label(p, justify="left", wraplength=wrap)      # direkt am Feld: Was fehlt, und wie sieht ein richtiger aus?
+        self.lbl_link.pack(anchor="w", pady=(2, 0))
+        r.var_link.trace_add("write", lambda *_: self.lbl_link.configure(text=""))
         self.chk_repo = ttk.Checkbutton(p, text=tellrepo.TOO, variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get()))
         self.chk_repo.pack(anchor="w", pady=(10, 0))
         ttk.Label(p, text=tellrepo.ABOUT, style="Muted.TLabel", wraplength=wrap, justify="left").pack(anchor="w", padx=(24, 0))
@@ -305,10 +316,21 @@ class BeginnerPage(ttk.Frame):
             self.box_setup.pack(fill="x", pady=(0, 14))
         self.pages[self.step].pack(fill="both", expand=True)
         if self.step == 2:
+            r = self.app.report_page
+            self.cmb_version.configure(values=r.combos["mod_version"].cget("values"))
+            if r.vars["mod_version"].get().strip():          # beim Tippen bleibt das Feld stehen, es entscheidet der Stand beim Betreten
+                self.row_version.pack_forget()
+            else:
+                self.row_version.pack(fill="x", pady=(8, 0), before=self.row_system)
             self._show_report()
         if self.step == 3:
+            self.lbl_link.configure(text="")
             self._show_where()
         self._label()
+
+    def show_newer(self, version: str):
+        self.btn_newer.configure(text=f"⬆ Neue Version {version}")
+        self.btn_newer.pack(side="right", padx=(0, 6)) if version else self.btn_newer.pack_forget()
 
     def _show_where(self):
         """Schritte für Discord mit dem richtigen Forum."""
@@ -342,10 +364,20 @@ class BeginnerPage(ttk.Frame):
     def finish(self):
         """Nach Discord: Link sichern und, wenn gewünscht, die Vorschau fürs Berichte-Repo zeigen."""
         r = self.app.report_page
-        if not r.link:
-            self.app.var_info.set("Bitte zuerst den Link zum Beitrag eintragen. In Discord: Rechtsklick auf den Beitrag → Link kopieren.")
+        if not self._show_link(done=True):
             return
         tellrepo.after_forum(self.app)
+
+    def _show_link(self, done: bool = False) -> bool:
+        """Stimmt der Link? Sonst steht am Feld, was fehlt. done: Es wurde auf „Fertig“ geklickt, dann zählt auch ein leeres Feld."""
+        link = self.app.report_page.link
+        fine = bool(cs.DISCORD_LINK.fullmatch(link) or cs.REPORT_LINK.fullmatch(link))
+        said = ("" if fine or not link and not done else
+                "Der Link zu deinem Beitrag fehlt noch. In Discord: Rechtsklick auf den Beitrag → Link kopieren, dann hier einfügen." if not link else
+                "Das ist eine Einladung zum Server, kein Link zu deinem Beitrag. In Discord: Rechtsklick auf den Beitrag → Link kopieren." if "discord.gg/" in link or "/invite/" in link else
+                "Das ist kein Link zu einem Beitrag in Discord. In Discord: Rechtsklick auf den Beitrag → Link kopieren.")
+        self.lbl_link.configure(text=f"⚠ {tr(said)}\n{tr('So sieht ein richtiger aus:')} {EXAMPLE}" if said else "", foreground=self.app.pal["warn"])
+        return fine
 
     def next(self):
         app = self.app

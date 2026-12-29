@@ -1,5 +1,208 @@
 [
  {
+  "version": "1.226.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Alle drei Anleitungen gibt es jetzt auf Polnisch. Dazu alle neuen Texte der Oberfläche, auch die für das Paket ohne Python."
+  ],
+  "en": [
+   "All three guides are now available in Polish. Also all new texts of the interface, including those for the package without Python."
+  ],
+  "fi": [
+   "Kaikki kolme ohjetta ovat nyt saatavilla puolaksi. Lisäksi kaikki käyttöliittymän uudet tekstit, myös ilman Pythonia toimivan paketin."
+  ]
+ },
+ {
+  "version": "1.225.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Alle drei Anleitungen gibt es jetzt auf Portugiesisch (Brasilien). Dazu alle neuen Texte der Oberfläche, auch die für das Paket ohne Python."
+  ],
+  "en": [
+   "All three guides are now available in Brazilian Portuguese. Also all new texts of the interface, including those for the package without Python."
+  ],
+  "fi": [
+   "Kaikki kolme ohjetta ovat nyt saatavilla brasilianportugaliksi. Lisäksi kaikki käyttöliittymän uudet tekstit, myös ilman Pythonia toimivan paketin."
+  ]
+ },
+ {
+  "version": "1.224.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Alle drei Anleitungen gibt es jetzt auf Spanisch. Dazu alle neuen Texte der Oberfläche, auch die für das Paket ohne Python."
+  ],
+  "en": [
+   "All three guides are now available in Spanish. Also all new texts of the interface, including those for the package without Python."
+  ],
+  "fi": [
+   "Kaikki kolme ohjetta ovat nyt saatavilla espanjaksi. Lisäksi kaikki käyttöliittymän uudet tekstit, myös ilman Pythonia toimivan paketin."
+  ]
+ },
+ {
+  "version": "1.223.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Alle drei Anleitungen gibt es jetzt auf Italienisch. Dazu alle neuen Texte der Oberfläche, auch die für das Paket ohne Python."
+  ],
+  "en": [
+   "All three guides are now available in Italian. Also all new texts of the interface, including those for the package without Python."
+  ],
+  "fi": [
+   "Kaikki kolme ohjetta ovat nyt saatavilla italiaksi. Lisäksi kaikki käyttöliittymän uudet tekstit, myös ilman Pythonia toimivan paketin."
+  ]
+ },
+ {
+  "version": "1.222.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Alle drei Anleitungen gibt es jetzt auf Walisisch. Dazu alle neuen Texte der Oberfläche, auch die für das Paket ohne Python."
+  ],
+  "en": [
+   "All three guides are now available in Welsh. Also all new texts of the interface, including those for the package without Python."
+  ],
+  "fi": [
+   "Kaikki kolme ohjetta ovat nyt saatavilla kymriksi. Lisäksi kaikki käyttöliittymän uudet tekstit, myös ilman Pythonia toimivan paketin."
+  ]
+ },
+ {
+  "version": "1.221.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Alle drei Anleitungen gibt es jetzt auf Russisch. Dazu alle neuen Texte der Oberfläche, auch die für das Paket ohne Python."
+  ],
+  "en": [
+   "All three guides are now available in Russian. Also all new texts of the interface, including those for the package without Python."
+  ],
+  "fi": [
+   "Kaikki kolme ohjetta ovat nyt saatavilla venäjäksi. Lisäksi kaikki käyttöliittymän uudet tekstit, myös ilman Pythonia toimivan paketin."
+  ]
+ },
+ {
+  "version": "1.220.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Alle drei Anleitungen gibt es jetzt auf Französisch. Dazu alle neuen Texte der Oberfläche, auch die für das Paket ohne Python."
+  ],
+  "en": [
+   "All three guides are now available in French. Also all new texts of the interface, including those for the package without Python."
+  ],
+  "fi": [
+   "Kaikki kolme ohjetta ovat nyt saatavilla ranskaksi. Lisäksi kaikki käyttöliittymän uudet tekstit, myös ilman Pythonia toimivan paketin."
+  ]
+ },
+ {
+  "version": "1.219.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Alle drei Anleitungen gibt es jetzt auf Finnisch."
+  ],
+  "en": [
+   "All three guides are now available in Finnish."
+  ],
+  "fi": [
+   "Kaikki kolme ohjetta ovat nyt saatavilla suomeksi."
+  ]
+ },
+ {
+  "version": "1.218.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Alle drei Anleitungen gibt es jetzt auch auf Englisch, mit Bildern der englischen Oberfläche.",
+   "„Felder ins Englische“ versteht jetzt auch Texte in der Sprache, die unter ⚙ Einstellungen gewählt ist, zum Beispiel Russisch."
+  ],
+  "en": [
+   "All three guides are now also available in English, with pictures of the English interface.",
+   "“Fields into English” now also understands texts in the language chosen under ⚙ Settings, for example Russian."
+  ],
+  "fi": [
+   "Kaikki kolme ohjetta ovat nyt saatavilla myös englanniksi, kuvissa on englanninkielinen käyttöliittymä.",
+   "Kenttien kääntäminen englanniksi ymmärtää nyt myös tekstejä kielellä, joka on valittu kohdassa ⚙ Asetukset, esimerkiksi venäjäksi."
+  ]
+ },
+ {
+  "version": "1.217.0",
+  "datum": "29.12.2026",
+  "de": [
+   "„❓ Anleitung“ öffnet jetzt eine eigene Webseite mit Inhaltsverzeichnis, Suche, hell und dunkel, gleich in deiner Sprache und Stufe. Solange sie noch nicht eingeschaltet ist, öffnet der Knopf die Datei auf GitHub wie bisher."
+  ],
+  "en": [
+   "“❓ Guide” now opens its own website with contents, search, light and dark, right in your language and level. As long as it is not switched on yet, the button opens the file on GitHub as before."
+  ],
+  "fi": [
+   "”❓ Ohje” avaa nyt oman verkkosivun, jossa on sisällysluettelo, haku sekä vaalea ja tumma ulkoasu, suoraan omalla kielelläsi ja tasollasi. Kunnes se on otettu käyttöön, painike avaa tiedoston GitHubissa kuten ennenkin."
+  ]
+ },
+ {
+  "version": "1.216.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Paket ohne Python: Auf Wunsch sieht A.R.G.U.S. einmal am Tag nach, ob es eine neue Version gibt, und zeigt dann oben einen Hinweis. Es fragt beim zweiten Start einmal danach.",
+   "Das Fenster für die neue Version zeigt vor dem Einspielen, was neu ist.",
+   "Alte Sicherungen lassen sich unter ⚙ Einstellungen, „Wartung“ aufräumen."
+  ],
+  "en": [
+   "Package without Python: if you want, A.R.G.U.S. checks once a day for a new version and then shows a note at the top. It asks you once, at the second start.",
+   "The window for the new version shows what is new before installing.",
+   "Old backups can be cleaned up under ⚙ Settings, “Maintenance”."
+  ],
+  "fi": [
+   "Ilman Pythonia toimiva paketti: halutessasi A.R.G.U.S. tarkistaa kerran päivässä uuden version ja näyttää siitä huomautuksen ylhäällä. Se kysyy asiaa kerran, toisella käynnistyksellä.",
+   "Uuden version ikkuna näyttää ennen asennusta, mitä uutta on.",
+   "Vanhat varmuuskopiot voi siivota kohdassa ⚙ Asetukset, ”Ylläpito”."
+  ]
+ },
+ {
+  "version": "1.215.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Anfänger-Modus: Lässt sich die Mod-Version nicht lesen, erscheint in Schritt 3 ein Feld dafür.",
+   "Anfänger-Modus: Fehlt in Schritt 4 der Link oder ist er falsch, steht direkt am Feld, was fehlt und wie ein richtiger aussieht."
+  ],
+  "en": [
+   "Beginner mode: if the mod version cannot be read, step 3 shows a field for it.",
+   "Beginner mode: if the link in step 4 is missing or wrong, the field itself says what is missing and what a correct link looks like."
+  ],
+  "fi": [
+   "Aloittelijatila: jos modin versiota ei voi lukea, vaiheessa 3 on sille kenttä.",
+   "Aloittelijatila: jos vaiheen 4 linkki puuttuu tai on väärä, kentän vieressä kerrotaan, mitä puuttuu ja miltä oikea linkki näyttää."
+  ]
+ },
+ {
+  "version": "1.214.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Im Paket ohne Python steht der Start jetzt ganz oben unter den Dateien: `_ARGUS_START.bat`, daneben eine kurze Lies-mich-Datei auf Englisch und Deutsch. `ARGUS.bat` geht weiter."
+  ],
+  "en": [
+   "In the package without Python the start is now the first of the files: `_ARGUS_START.bat`, next to a short read-me in English and German. `ARGUS.bat` still works."
+  ],
+  "fi": [
+   "Ilman Pythonia toimivassa paketissa käynnistystiedosto on nyt tiedostoista ensimmäisenä: `_ARGUS_START.bat`, ja sen vieressä on lyhyt lueminut-tiedosto englanniksi ja saksaksi. `ARGUS.bat` toimii edelleen."
+  ]
+ },
+ {
+  "version": "1.213.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Knöpfe für eine KI, die nicht eingerichtet ist, sind jetzt grau. Ein Klick darauf sagt, was fehlt, und führt zum passenden Schritt.",
+   "Ein Klick unten auf „Ollama aus“ oder „Claude Code fehlt“ öffnet „Experte einrichten“ an der richtigen Stelle.",
+   "Ist kein lokales Modell da, steht das in der Auswahl. Die Einstellung bleibt dabei erhalten.",
+   "Ist „Komplexes Thema“ angehakt, sagt „Lokal analysieren“ jetzt, warum es nicht geht."
+  ],
+  "en": [
+   "Buttons for an AI that is not set up are now greyed out. A click on them says what is missing and leads to the right step.",
+   "A click on “Ollama off” or “Claude Code missing” at the bottom opens “Set up Expert” in the right place.",
+   "If there is no local model, the selection says so. The setting itself is kept.",
+   "If “Complex topic” is ticked, “Analyse locally” now says why it does not work."
+  ],
+  "fi": [
+   "Painikkeet, joiden tekoälyä ei ole otettu käyttöön, ovat nyt harmaita. Napsautus kertoo, mitä puuttuu, ja vie oikeaan vaiheeseen.",
+   "Napsautus alareunan kohtaan ”Ollama pois päältä” tai ”Claude Code puuttuu” avaa käyttöönoton oikeasta kohdasta.",
+   "Jos paikallista mallia ei ole, valinnassa lukee niin. Asetus säilyy.",
+   "Jos ”Monimutkainen aihe” on valittuna, paikallisen analyysin painike kertoo nyt, miksi se ei toimi."
+  ]
+ },
+ {
   "version": "1.212.0",
   "datum": "28.12.2026",
   "de": [

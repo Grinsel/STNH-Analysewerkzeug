@@ -26,6 +26,7 @@ import benchcases as bc
 import bugsearch
 import cases as cs
 import places
+import aibutton
 from lang import tr
 
 MARK = "REGELENTWURF"                            # daran erkennt das Debug-Protokoll die Anfrage
@@ -304,7 +305,7 @@ class Window(tk.Toplevel):
         self.btns = [ttk.Button(bar, text=x, command=lambda x=x: self.judge(x)) for x in SAYS]
         for b in self.btns:
             b.pack(side="left", padx=(0, 6))
-        self.btn_draft = ttk.Button(bar, text="☁ Regelentwurf aus markierten Fehlgriffen", style="Accent.TButton", command=self.ask)
+        self.btn_draft = aibutton.Button(bar, app, "claude", text="☁ Regelentwurf aus markierten Fehlgriffen", style="Accent.TButton", command=self.ask)
         self.btn_draft.pack(side="right")
         both = ttk.Frame(one)
         both.pack(side="bottom", fill="both", expand=True, pady=(8, 0))
@@ -398,7 +399,7 @@ class Window(tk.Toplevel):
         self.btn_draft.configure(state="normal" if self.missed() and not busy else "disabled")
         n = len(tasks(list(self.found.values())))
         self.btn_run.configure(state="normal" if self.text() and n and not busy else "disabled")
-        self.lbl_run.configure(text=f"{n} eigene Fälle und die Analysen der Benchmarks, mit {self.app.cmb_model.get().strip() or '?'}. Das dauert, Anhalten geht im Fenster „Benchmarks“.")
+        self.lbl_run.configure(text=f"{n} eigene Fälle und die Analysen der Benchmarks, mit {self.app.model() or '?'}. Das dauert, Anhalten geht im Fenster „Benchmarks“.")
         self.lbl.configure(text="Noch kein Fall hat beides, eine Antwort der lokalen KI und eine geklärte Ursache." if not self.found else
                            "Für einen Regelentwurf Zeilen markieren, die du mit „teilweise“ oder „falsch“ beurteilt hast." if not self.missed() else f"In den Auftrag kommen {len(self.missed())} Fälle.")
 
@@ -444,7 +445,7 @@ class Window(tk.Toplevel):
     def run(self):
         self.typed()
         own = tasks(list(self.found.values()))
-        if self.text() and own and self.page.start_rules(self.app.cmb_model.get().strip(), own, with_draft(self.text()), [number(i) for i in self.store.draft["from"]], bc.BIG if self.var_three.get() else bc.MIDDLE):
+        if self.text() and own and self.page.start_rules(self.app.model(), own, with_draft(self.text()), [number(i) for i in self.store.draft["from"]], bc.BIG if self.var_three.get() else bc.MIDDLE):
             self.lbl.configure(text="Der Vergleich läuft im Fenster „Benchmarks“. Danach steht das Ergebnis hier.")
 
     def show_pair(self):

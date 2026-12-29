@@ -40,6 +40,7 @@ import lang
 import nature
 import origins
 import places
+import aibutton
 import proof
 import report as rp
 import textrefs
@@ -497,7 +498,7 @@ class Window(tk.Toplevel):
         self.cmb_area.pack(side="left", padx=(4, 10))
         self.btn_sure = ttk.Button(row, text="▶ Prüfen, ohne KI", style="Accent.TButton", command=self.run)
         self.btn_sure.pack(side="left")
-        self.btn_ai = ttk.Button(row, text="🖥 Mit der lokalen KI prüfen", command=self.run_ai)
+        self.btn_ai = aibutton.Button(row, app, "ollama", text="🖥 Mit der lokalen KI prüfen", command=self.run_ai)
         self.btn_ai.pack(side="left", padx=6)
         self.btn_stop = ttk.Button(row, text="⏹ Nach diesem Häppchen anhalten", command=self.halt, state="disabled")
         self.btn_stop.pack(side="left")
@@ -547,7 +548,7 @@ class Window(tk.Toplevel):
         self.btn_make.pack(side="left")
         self.btn_one = ttk.Button(low, text="Als ein Sammelfall …", command=self.collect, state="disabled")
         self.btn_one.pack(side="left", padx=(6, 0))
-        self.btn_claude = ttk.Button(low, text="☁ Von Claude gegenprüfen", command=self.run_claude, state="disabled")
+        self.btn_claude = aibutton.Button(low, app, "claude", text="☁ Von Claude gegenprüfen", command=self.run_claude, state="disabled")
         self.btn_claude.pack(side="left", padx=6)
         self.btn_judge = tip(ttk.Button(low, text="✎ Urteil eintragen …", command=lambda: Judge(self), state="disabled"), "Für Funde, die außerhalb von MIDAS geprüft wurden, und für sichere, die kein Fehler sind")
         self.btn_judge.pack(side="left", padx=(0, 6))
@@ -621,9 +622,9 @@ class Window(tk.Toplevel):
         text = [f"{st.total} Einträge geprüft ohne KI, {done} davon auch mit der lokalen KI." if self.area.CHECKS else f"{st.total} Einträge geprüft ohne KI. Mehr braucht es in diesem Bereich nicht."] if st.version else ["Noch nichts geprüft."]
         if st.version and not st.sure:
             text.append("Ohne KI wurde hier nichts gefunden.")
-        if self.world is not None and not self.running and not extra and (n := len(packs(st.todo(self.area, self.world))) + len(st.open_cards(self.app.cmb_model.get().strip()))):      # rechnet über alle Einträge, darum nicht mitten im Lauf
+        if self.world is not None and not self.running and not extra and (n := len(packs(st.todo(self.area, self.world))) + len(st.open_cards(self.app.model()))):      # rechnet über alle Einträge, darum nicht mitten im Lauf
             pace = self.app.cfg.get("sweep_pace")
-            secs = pace.get(self.app.cmb_model.get().strip(), 0) if isinstance(pace, dict) else 0
+            secs = pace.get(self.app.model(), 0) if isinstance(pace, dict) else 0
             text.append(f"Mit der lokalen KI wären es noch {n} Häppchen, etwa {max(1, round(n * secs / 60))} Minuten." if secs else f"Mit der lokalen KI wären es noch {n} Häppchen. Wie lange das etwa dauert, steht nach dem ersten da.")
         if st.version and st.skipped:
             text.append(tr(getattr(self.area, "SKIPPED", "Abgeschaltet und deshalb nicht geprüft: {}.")).replace("{}", str(st.skipped)))
@@ -702,7 +703,7 @@ class Window(tk.Toplevel):
         if not app.engine_ready("ollama"):
             self.tell_state("Es ist kein lokales Modell da. Läuft Ollama?")
             return
-        self.stop, area, model = False, self.area, app.cmb_model.get().strip()
+        self.stop, area, model = False, self.area, app.model()
         playing = lambda: winhelp.running("stellaris.exe")
 
         def say(text: str, short: str):
@@ -830,7 +831,7 @@ class Window(tk.Toplevel):
     def _ai_done(self, silent: str):
         if not self.winfo_exists():
             return
-        left = self.world and len(self.state_.todo(self.area, self.world)) + len(self.state_.open_cards(self.app.cmb_model.get().strip()))
+        left = self.world and len(self.state_.todo(self.area, self.world)) + len(self.state_.open_cards(self.app.model()))
         self.badge.configure(text="")
         self.regroup()
         n = sum(g.level != SURE and not g.says for g in self.found)

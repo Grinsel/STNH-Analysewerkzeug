@@ -29,7 +29,6 @@ import tkinter as tk
 import urllib.error
 import urllib.parse
 import urllib.request
-import webbrowser
 from pathlib import Path
 from types import SimpleNamespace
 from tkinter import ttk, filedialog, font as tkfont, messagebox
@@ -67,11 +66,13 @@ import journal
 import lang
 import glance
 import guard
+import guide
 import langgaps
 import level
 import localtools
 import locate
 import modnews
+import newversion
 import savediff
 import loclang
 import logpage
@@ -84,6 +85,7 @@ import places
 import proof
 import proposals
 import precheck
+import aibutton
 import reposync
 import retested
 import rulelab
@@ -115,8 +117,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.212.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
-GUIDES = "https://github.com/Spock55000/STNH-Analysewerkzeug/blob/master/anleitung/"      # je Stufe eine: <Stufe>.md
+VERSION = "1.226.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -132,6 +133,7 @@ DEFAULTS = {
     "ollama_keep_alive": "3m",   # so lange bleibt ein Modell nach Gebrauch im Grafikspeicher
     "log_dir": str(PARADOX / "logs"),
     "save_root": str(PARADOX / "save games"),
+    "news_daily": None,          # einmal am Tag nach einer neuen Version sehen, nur im Paket. None = noch nicht gefragt, siehe newversion.started
     "repo_too": True,            # nach Discord auch die Vorschau fürs Berichte-Repo öffnen (tellrepo.after_forum)
     "choose_level": False,       # allererster Start: erst die drei Karten (setupwin.Cards)
     "setup_seen": True,          # „Experte einrichten“ ging schon einmal auf. Wer „Experte“ schon benutzt, sieht es nicht von selbst
@@ -529,6 +531,9 @@ class App(tk.Tk):
         self.mode = self.cfg["mode"]
         self._busy = False
         self._beside = None                                  # läuft gerade MIDAS? Dann ist nur die KI belegt, nicht der offene Fall
+        self.engines_known = self.ollama_runs = self._no_model = False      # siehe aibutton.py
+        self._own_model = self.cfg["ollama_model"]
+        self.ai_parts: list[aibutton.Button] = []
         self._held: tuple = ()                               # Knöpfe, die gerade deswegen gesperrt sind
         self.mirrors: dict[str, places.Mirror] = {}         # Texte im eigenen Fenster
         if not places.remember(self, self, "main") and sys.platform == "win32":
@@ -754,6 +759,8 @@ class App(tk.Tk):
         names, now = self.REVIEWERS, self.cfg.get("review_engine", "lokal")
         self.cmb_reviewer.configure(values=[tr(x) for x in names])
         self.cmb_reviewer.current(names.index(now) if now in names else 0)
+        for b in self.ai_parts:
+            b.show()
         for engine, b in self.btn_cloud.items():
             shown = any(b in g for g in self.ai_row.groups)
             if cloud.ready(engine) != shown:
@@ -779,6 +786,7 @@ class App(tk.Tk):
         save_config(self.cfg)
         self._mark_language()
         self.header.show(self._header_line())
+        self._on_engines(getattr(self, "_engines", ([], False)), self.engines_known)      # „kein Modell da“
         flow.renew(self)
         self.cmb_reviewer.configure(values=[tr(x) for x in self.REVIEWERS])
         self.cmb_reviewer.current(self.REVIEWERS.index(rev))
@@ -810,6 +818,13 @@ class App(tk.Tk):
         if getattr(self, "_ver_win", None) and self._ver_win.winfo_exists():
             self._ver_win.destroy()
             self.show_versions()
+
+    def show_newer(self, version: str):
+        """Hinweis auf eine neue Version, in jeder Stufe oben. Leer = keiner."""
+        self.newer = version
+        self.btn_version.configure(text=f"⬆ {version}" if version else VERSION, style="SmallNew.TButton" if version else "Small.TButton")
+        self.btn_version._tip.text = "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst." if version else "Was ist neu?"
+        self.beginner.show_newer(version)
 
     def show_versions(self):
         """Fenster mit allen Versionen des Werkzeugs und ihren Änderungen (aus versionen.json)."""
@@ -898,7 +913,7 @@ class App(tk.Tk):
                              "-selectbackground", p["sel"], "-selectforeground", p["selfg"])
         for win in self.windows():
             self._dark_titlebar(win)
-        self._on_engines(getattr(self, "_engines", ([], False)))
+        self._on_engines(getattr(self, "_engines", ([], False)), self.engines_known)
 
     def _header_line(self) -> str:
         """Fassung, Mod- und Spielversion für die Kopfzeile."""
@@ -986,7 +1001,9 @@ class App(tk.Tk):
         self._flags = {code: lang.flag(self, code, int(14 * self.scale)) for code in lang.LANGS}   # Referenz halten
         self._settings = self._testplan = self._devtalk = None
         self.gears: list[ttk.Button] = []
-        tip(ttk.Button(top, text=VERSION, style="Small.TButton", command=self.show_versions), "Was ist neu?").pack(side="right", padx=(near, 0))
+        self.newer = ""                                      # neuere Version, von der das Paket weiß (newversion.tell)
+        self.btn_version = tip(ttk.Button(top, text=VERSION, style="Small.TButton", command=lambda: newversion.show(self) if self.newer else self.show_versions()), "Was ist neu?")
+        self.btn_version.pack(side="right", padx=(near, 0))
         self.gear(top).pack(side="right")
         ttk.Button(top, text="✅ Testplan", command=self.show_testplan).pack(side="right", padx=near)
         self.cmb_mode = ttk.Combobox(top, state="readonly", width=14, values=[tr(x) for x in MODES.values()])
@@ -1002,6 +1019,7 @@ class App(tk.Tk):
         self.cmb_model.set(self.cfg["ollama_model"])
         self.cmb_model.pack(side="right")
         tip(self.cmb_model, "Lokales Modell")
+        self.cmb_model.bind("<Button-1>", self._model_clicked, add="+")
         name = ttk.Label(top, text="Modell:")
         name.pack(side="right", padx=(far, near))
         self.shelf.add(bench_, again, self.cmb_model, name)
@@ -1039,6 +1057,9 @@ class App(tk.Tk):
         self.lbl_ollama = ttk.Label(logf, text="Ollama: ?", style="Badge.TLabel")
         self.lbl_ollama.pack(side="right")
         self.shelf.add(self.lbl_claude, self.lbl_ollama)
+        for badge, engine in ((self.lbl_claude, "claude"), (self.lbl_ollama, "ollama")):
+            tip(badge, "Klick: „Experte einrichten“ öffnen").configure(cursor="hand2")
+            badge.bind("<Button-1>", lambda e, engine=engine: setupwin.show(self, aibutton.lacks(self, engine) or engine))
         self._wrapped(ttk.Label(logf, textvariable=self.var_info, style="Muted.TLabel")).pack(side="left", fill="x", expand=True)
         self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Protokoll“
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
@@ -1139,8 +1160,8 @@ class App(tk.Tk):
         badge.pack(side="right", anchor="n")
         row = flow.Flow(outer, self.scale)
         row.pack(side="left", fill="x", expand=True)
-        b1 = ttk.Button(row, text="🖥  Lokal analysieren", command=cmd_local)
-        b2 = ttk.Button(row, text="☁  Mit Claude analysieren", command=cmd_claude)
+        b1 = aibutton.Button(row, self, "ollama", text="🖥  Lokal analysieren", command=cmd_local)
+        b2 = aibutton.Button(row, self, "claude", text="☁  Mit Claude analysieren", command=cmd_claude)
         row.add(b1)
         row.add(b2)
         if isinstance(cmd_copy, dict):
@@ -1166,7 +1187,7 @@ class App(tk.Tk):
         self.ai_row = row
         self.btn_cloud = {}
         for p in cloud.PROVIDERS.values():                   # zu sehen erst, wenn ein Schlüssel da ist
-            b = self.btn_cloud[p.id] = tip(ttk.Button(row, text=f"☁  Mit {p.name} analysieren", command=lambda e=p.id: self.analyse_bug(e)), "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur")
+            b = self.btn_cloud[p.id] = tip(aibutton.Button(row, self, p.id, text=f"☁  Mit {p.name} analysieren", command=lambda e=p.id: self.analyse_bug(e)), "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur")
             b.bind("<Configure>", lambda e: row.later(), add="+")
             if cloud.ready(p.id):
                 row.groups.insert(2, (b,))
@@ -1268,7 +1289,7 @@ class App(tk.Tk):
         self.btn_clip = ttk.Button(img_row, text="📋 Bild aus Zwischenablage", command=self.image_from_clipboard)
         self.btn_clip.pack(side="left")
         ttk.Button(img_row, text="🖼 Datei …", command=self.pick_image).pack(side="left", padx=6)
-        self.btn_read_img = ttk.Button(img_row, text="👁 Bild lesen", command=self.read_image)
+        self.btn_read_img = aibutton.Button(img_row, self, aibutton.PICTURE, text="👁 Bild lesen", command=self.read_image)
         self.btn_read_img.pack(side="left")
         self.shelf.add(self.btn_read_img)
         tip(ttk.Button(img_row, text="✕", width=3, command=self.clear_image), "Bild entfernen").pack(side="left", padx=6)
@@ -1343,6 +1364,7 @@ class App(tk.Tk):
         self.btn_bug_local, self.btn_bug_claude, self.badge_bug = self._ai_buttons(
             right, lambda: self.analyse_bug("ollama"), lambda: self.analyse_bug("claude"),
             {"für Claude Code": lambda: self.analyse_bug("copy"), "für den Browser (ChatGPT, Gemini und andere)": lambda: self.analyse_bug("browser")}, self._more_ai)
+        self.btn_bug_local.why = lambda: self.ONLY_CLAUDE if self.var_complex.get() else ""
         rev = ttk.Frame(right)
         rev.pack(fill="x", pady=(0, 6))
         self.var_review = tk.BooleanVar(value=bool(self.cfg.get("review", True)))
@@ -1376,7 +1398,7 @@ class App(tk.Tk):
         ttk.Label(ask, text="Rückfrage an Claude:").pack(side="left", anchor="n")
         side = ttk.Frame(ask)
         side.pack(side="right", anchor="n")                  # vor dem Textfeld packen, sonst wird er verdrängt
-        self.btn_ask = ttk.Button(side, text="☁ Fragen", command=self.ask_claude)
+        self.btn_ask = aibutton.Button(side, self, "claude", text="☁ Fragen", command=self.ask_claude)
         self.btn_ask.pack(fill="x")
         ttk.Button(side, text="⤢ Großes Fenster", command=self.ask_window).pack(fill="x", pady=(4, 0))
         self.txt_ask = self._textbox(ask, height=4, mono=False)
@@ -1389,7 +1411,7 @@ class App(tk.Tk):
         tip(ttk.Button(right, text="⧉", width=3, command=self.own_window), "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").place(
             in_=self.bug_nb, relx=1, y=0, anchor="ne")
         self.btn_gaps = ttk.Button(right, text="🌐 Sprachlücken …", style="Small.TButton", command=lambda: langgaps.Window(self))      # erst zu sehen, wenn es welche gibt
-        self.btn_comment = tip(ttk.Button(right, text="💬 Kommentar übersetzen", style="Small.TButton", command=self.translate_comments),
+        self.btn_comment = tip(aibutton.Button(right, self, "ollama", text="💬 Kommentar übersetzen", style="Small.TButton", command=self.translate_comments),
                                "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen")      # nur zu sehen, wenn es welche gibt
         self.btn_marked = tip(ttk.Button(right, text="＋ Neuer Fall aus Markierung", style="Small.TButton", command=self.side_case), "Macht aus dem markierten Text einen eigenen Entwurf, ohne KI. Der offene Fall bleibt offen.")      # nur bei „KI-Analyse“
         self.btn_side_open = ttk.Button(right, text="↗ Fall öffnen", style="Small.TButton", command=self.open_side_case)
@@ -1542,7 +1564,7 @@ class App(tk.Tk):
         return ttk.Button(parent, text="❓ Anleitung", command=self.show_guide, **kw)
 
     def show_guide(self):
-        webbrowser.open(GUIDES + (self.mode if self.mode in MODES else "anfaenger") + ".md")
+        guide.show(self, self.mode if self.mode in MODES else "anfaenger")
 
     def version_button(self, parent) -> ttk.Button:
         return ttk.Button(parent, text=f"ℹ Version {VERSION} – was ist neu?", command=self.show_versions)
@@ -2262,6 +2284,8 @@ class App(tk.Tk):
         if fs:
             self.text_page.open_key(fs[0].key)
 
+    ONLY_CLAUDE = "„Komplexes Thema“ ist angehakt, dann arbeitet nur Claude. Für die lokale KI bitte links den Haken wegnehmen."
+
     def _complex_changed(self):
         on = self.var_complex.get()
         self.btn_bug_local.configure(state="disabled" if on or getattr(self, "_busy", False) else "normal")
@@ -2442,7 +2466,7 @@ class App(tk.Tk):
             self._read_with_claude(paths)
             return
         send = [(p, self._shrink_image(p)) for p in paths]
-        coder = self.cmb_model.get().strip()
+        coder = self.model()
         same_server = self._vision_url() == self.cfg["ollama_url"].rstrip("/")
         self._set_busy(True, f"Lese Screenshot mit {model} …")
         case = self.case_id()
@@ -2875,6 +2899,7 @@ class App(tk.Tk):
             return
         hard = self.var_complex.get()
         if hard and engine == "ollama":
+            self.notice("Fehlersuche", self.ONLY_CLAUDE)
             return
         if not self._bug_ctx_text and not hard and engine != "paste":
             self.notice("Fehlersuche", "Bitte zuerst „Im Mod suchen“ ausführen.")
@@ -3354,13 +3379,13 @@ class App(tk.Tk):
 
     def blind(self) -> str:
         """Hinweis, wenn das gewählte lokale Modell nicht selbst nachsehen kann. Leer, wenn es das kann, abgeschaltet oder unbekannt ist."""
-        model = self.cmb_model.get().strip()
+        model = self.model()
         known = self._abilities.get(model)
         return f"Das Modell {model} kann nicht selbst in den Dateien nachsehen, es kennt nur die Fundstellen." if self.cfg.get("local_tools", True) and known and "tools" not in known else ""
 
     def can_look(self) -> bool:
         """Darf und kann das gewählte lokale Modell selbst nachsehen?"""
-        return bool(self.cfg.get("local_tools", True)) and "tools" in self._abilities.get(self.cmb_model.get().strip(), ())
+        return bool(self.cfg.get("local_tools", True)) and "tools" in self._abilities.get(self.model(), ())
 
     # ---------- Spielstände auswerten ----------
     SAVES_HINT = "einer = Zustand deines Reichs, zwei (vor und nach dem Fehler) = was sich geändert hat"
@@ -3588,7 +3613,7 @@ class App(tk.Tk):
         row = ttk.Frame(body)
         row.pack(side="bottom", fill="x", pady=(10, 0))
         if ask:
-            btn = ttk.Button(row, text="☁ Fragen", style="Accent.TButton")
+            btn = aibutton.Button(row, self, "claude", text="☁ Fragen", style="Accent.TButton")
             btn.pack(side="right")
         ttk.Button(row, text="Schließen", command=win.destroy).pack(side="right", padx=8)
         ttk.Label(row, text="Strg + Enter = fragen. Schließen behält den Text." if ask else "Schließen behält den Text.", style="Muted.TLabel").pack(side="left")
@@ -4434,16 +4459,19 @@ class App(tk.Tk):
 
         def work():
             models = ollama_models(url)
-            if not models and sys.platform == "win32" and ("localhost" in url or "127.0.0.1" in url):
+            runs = bool(models) or checkup.tags(url)[0] is not None
+            if not runs and sys.platform == "win32" and ("localhost" in url or "127.0.0.1" in url):
                 if self._start_ollama():
                     self.q.put(("info", "Ollama lief nicht – wird gestartet …"))
                     for _ in range(20):
                         time.sleep(1)
                         models = ollama_models(url)
-                        if models:
+                        runs = bool(models) or checkup.tags(url)[0] is not None
+                        if runs:
                             self.q.put(("info", "Ollama gestartet."))
                             break
             self._abilities = {m: ollama_abilities(url, m) for m in models}
+            self.ollama_runs = runs
             self.q.put(("engines", (models, find_claude() is not None)))
         threading.Thread(target=work, daemon=True).start()
 
@@ -4463,22 +4491,44 @@ class App(tk.Tk):
             pass
         return False
 
-    def _on_engines(self, payload):
-        self._engines = payload
+    def _on_engines(self, payload, known: bool = True):
+        """known: False, solange noch niemand nachgesehen hat. Dann ist nichts grau."""
+        self._engines, self.engines_known = payload, known
         models, has_claude = payload
-        self.activity.note("KI", f"Modelle: {', '.join(models) or 'keine'}; Claude Code: {'da' if has_claude else 'nicht gefunden'}")
+        if known:
+            self.activity.note("KI", f"Modelle: {', '.join(models) or 'keine'}; Claude Code: {'da' if has_claude else 'nicht gefunden'}")
         p = self.pal
+        name = self.model()
+        self._no_model = known and not models
+        self.cmb_model.configure(values=models or [], state="disabled" if self._no_model else "normal")
         if models:
-            self.cmb_model.configure(values=models)
-            if self.cmb_model.get() not in models:
-                self.cmb_model.set(models[0])
+            self.cmb_model.set(name if name in models else models[0])
             self.lbl_ollama.configure(text="● Ollama bereit", foreground=p["ok"])
+        elif known:
+            self._own_model = name                           # die Einstellung bleibt, nur die Anzeige sagt, was ist
+            self.cmb_model.set(tr("kein Modell da"))
+            self.lbl_ollama.configure(text="○ Ollama ohne Modell" if self.ollama_runs else "○ Ollama aus", foreground=p["bad"])
         else:
-            self.lbl_ollama.configure(text="○ Ollama aus", foreground=p["bad"])
+            self.lbl_ollama.configure(text="Ollama: wird geprüft …", foreground=p["muted"])
         if hasattr(self, "cases_page"):
             self.cases_page.show_models()
-        self.lbl_claude.configure(text="● Claude Code" if has_claude else "○ Claude Code fehlt",
-                                  foreground=p["warn"] if has_claude else p["bad"])
+        self.lbl_claude.configure(text="● Claude Code" if has_claude else "○ Claude Code fehlt" if known else "Claude: wird geprüft …",
+                                  foreground=p["warn"] if has_claude else p["bad"] if known else p["muted"])
+        for b in list(self.ai_parts):
+            b.show()
+
+    def model(self) -> str:
+        """Eingestelltes lokales Modell. Ist gerade keines da, steht in der Auswahl nur ein Hinweis, das hier ist weiter die Einstellung."""
+        return self._own_model if self._no_model else self.cmb_model.get().strip()
+
+    def use_model(self, name: str):
+        self._no_model = False
+        self.cmb_model.set(name)
+        self.set_option("ollama_model", name)
+
+    def _model_clicked(self, _=None):
+        if self._no_model:
+            aibutton.answer(self, aibutton.lacks(self, "ollama"))
 
     def run_ai(self, engine: str, prompt: str, target: tk.Text, badge: ttk.Label, done, job=None,
                append: bool = False, apart: bool = False, reads: bool = False, beside: tuple | None = None):
@@ -4486,7 +4536,7 @@ class App(tk.Tk):
         (z. B. Analyse -> Gegenprüfung -> Überarbeitung) und gibt den Endtext zurück."""
         if self._beside and self.hindered() or not level.asked(self):      # Sicherung: nie zwei Anfragen zugleich, und keine außerhalb von „Experte“
             return
-        model = self.cmb_model.get().strip()
+        model = self.model()
         self.cfg["ollama_model"] = model
         save_config(self.cfg)
         p = self.pal
@@ -5055,6 +5105,8 @@ def main():
             app.after(6000, lambda: app._busy or app.news_page.lbl_game.cget("text") and app.var_info.set(app.news_page.lbl_game.cget("text")))
         if app.cfg.get("repo_at_start") is True:
             app.after(4000, lambda: reposync.at_start(app))
+        if app.cfg.get("levels_told") and not ended_badly:    # nicht zwei Fragen beim selben Start
+            app.after(3000, lambda: newversion.started(app))
         app.mainloop()
         restart = app.restart
     except Exception as exc:  # noqa: BLE001 – ohne Konsole verschwände das Werkzeug sonst ohne ein Wort

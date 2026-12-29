@@ -63,6 +63,7 @@ STEPS = {
     "gemini": ("Gemini", "Nicht nötig. Gemini ist die KI von Google und braucht einen eigenen Schlüssel. Ausschnitte der Mod und deine Beschreibung gehen dabei an Google. Je nach Konto darf Google sie weiterverwenden, die Bedingungen stehen unter ⚙ Einstellungen, „KI“. Dort trägst du auch den Schlüssel ein."),
 }
 KEYS = tuple(STEPS)
+LATER = "Übersprungen. Später geht es hier weiter: unten im Hauptfenster auf „Ollama aus“ oder „Claude Code fehlt“ klicken, oder ⚙ Einstellungen, „KI“, „🧭 Experte einrichten …“."
 ROWS = {"ollama": "Ollama", "model": "Gewähltes Modell", "picture": "Bildmodell", "claude": "Claude Code"}      # so heißen die Zeilen in checkup.py
 FINE, MISSING, SKIPPED, LOOKING = "✓ schon da", "– fehlt", "übersprungen", "wird geprüft …"
 
@@ -210,7 +211,7 @@ class Window(tk.Toplevel):
         app = self.app
         self.run += 1
         self.looking, self.state_, run = True, {}, self.run
-        s = checkup.Setup(dict(app.cfg), app.cmb_model.get().strip(), app.app_dir, app.CASES, "", app.engine_ready("claude"))
+        s = checkup.Setup(dict(app.cfg), app.model(), app.app_dir, app.CASES, "", app.engine_ready("claude"))
         self.show()
 
         def work():
@@ -261,8 +262,14 @@ class Window(tk.Toplevel):
         self.go(self.at + 1)
 
     def skip(self):
+        first = not self.skipped                             # einmal sagen, wo es später weitergeht
         self.app.set_option("setup_skipped", list(dict.fromkeys([*self.skipped, self.key])))
         self.next()
+        if first and self.winfo_exists():
+            self.why = LATER
+            self.show()
+        elif not self.winfo_exists():
+            self.app.var_info.set(LATER)
 
     def _open(self, box, url: str, text: str):
         ttk.Button(box, text=text, style="Accent.TButton", command=lambda: webbrowser.open(url)).pack(anchor="w")
@@ -281,7 +288,7 @@ class Window(tk.Toplevel):
         app = self.app
         memory = card_size(hardware.cards())
         best, why = choices(memory)
-        now = app.cmb_model.get().strip()
+        now = app.model()
         have = list(getattr(app, "_engines", ([], False))[0])
         if have:
             row = ttk.Frame(box)
@@ -292,8 +299,7 @@ class Window(tk.Toplevel):
             cmb.pack(side="left", padx=8)
 
             def use():
-                app.cmb_model.set(cmb.get())
-                app.set_option("ollama_model", cmb.get())
+                app.use_model(cmb.get())
                 self.look()
             ttk.Button(row, text="Dieses benutzen", command=use).pack(side="left")
         app._wrapped(ttk.Label(box, text=why)).pack(fill="x", pady=(0, 6))
@@ -366,9 +372,7 @@ class Window(tk.Toplevel):
         app, self.loading = self.app, ""
         app.activity.note("Einrichtung", f"{m.name}: {'geladen' if not why else 'nicht geladen'}")
         if not why:
-            app.set_option(option, m.name)
-            if option == "ollama_model":
-                app.cmb_model.set(m.name)
+            app.use_model(m.name) if option == "ollama_model" else app.set_option(option, m.name)
         if not self.winfo_exists():
             app.refresh_engines()
             app.var_info.set(why or f"{m.name} ist geladen.")

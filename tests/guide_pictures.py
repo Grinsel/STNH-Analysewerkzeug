@@ -1,7 +1,9 @@
 """
 Nimmt die Bilder für anleitung/anfaenger.md auf, mit einem erfundenen Beispielfall. Läuft nur auf GitHub: Dort stört es niemanden, und es gibt keine echten Namen und Pfade.
 
-  python tests/guide_pictures.py <Zielordner>
+  python tests/guide_pictures.py <Zielordner> [Sprache]
+
+Deutsch gehört nach anleitung/bilder, Englisch nach anleitung/en/bilder. Alle übrigen Sprachen zeigen die englischen.
 """
 import json
 import os
@@ -22,6 +24,7 @@ import signin  # noqa: E402
 import tellrepo  # noqa: E402
 
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path("bilder").resolve()
+LANG = sys.argv[2] if len(sys.argv) > 2 else "de"
 EVENTS = """namespace = STH_example
 country_event = {
 	id = STH_example.12
@@ -91,6 +94,7 @@ class Case(appcase.AppCase):
             z.writestr("meta", 'version="v4.6.2"\nname="Example Federation"\ndate="2245.03.01"\n')
             z.writestr("gamestate", 'galaxy={ template="huge" }\nplayer={ { name="x" country=0 } }\n')
         app.withdraw = lambda: None
+        app.set_language(LANG)
         self.tk_show(app, "1100x760+0+0")
         app.cfg["choose_level"] = True
         app.set_mode("anfaenger")
@@ -123,7 +127,7 @@ class Case(appcase.AppCase):
         self.shoot(app, "5")
         account = signin.Account(appcase.NoKey("Test")) if signin.Account.__init__.__code__.co_argcount > 1 else signin.Account()
         account.vault = appcase.NoKey("Test")
-        account.vault.kept = {"token": "x", "until": time.time() + 9999, "refresh": "", "refresh_until": 0, "login": "beispiel"}
+        account.vault.kept = {"token": "x", "until": time.time() + 9999, "refresh": "", "refresh_until": 0, "login": "beispiel" if LANG == "de" else "example"}
         page.link_entered()
         with mock.patch.object(tellrepo.Window, "ask_may", lambda s: None):
             win = tellrepo.Window(app, account, closing=True)

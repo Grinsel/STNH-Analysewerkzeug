@@ -1,0 +1,64 @@
+# Ersetzt .github/workflows/paket.yml. Bitte selbst übernehmen, siehe Rundenbrief 31, Abschnitt „Dateien für .github“.
+name: Paket
+
+on:
+  workflow_dispatch:                 # nur von Hand: Actions, Paket, Run workflow
+
+permissions:
+  contents: read
+
+jobs:
+  bauen:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -X utf8 -m unittest -v test_newversion test_guard
+        env:
+          PYTHONPATH: tests
+      - id: vorher                       # die letzte veröffentlichte Version, leer = noch keine
+        shell: bash
+        run: |
+          tag="$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // ""')"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+      - run: python -X utf8 package.py fertig --since "$env:VORHER"
+        env:
+          VORHER: ${{ steps.vorher.outputs.tag }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: paket
+          path: fertig/
+          if-no-files-found: error
+
+  entwurf:
+    needs: bauen
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write                # nur dieser Teil darf schreiben, und er führt nichts aus dem Repo aus
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: paket
+          path: fertig
+      - run: |
+          cd fertig
+          sha256sum --check *.sha256
+          version="$(ls ARGUS_*.zip | sed -E 's/^ARGUS_([0-9.]+)\.zip$/\1/')"
+          if gh release list --limit 200 --json tagName --jq '.[].tagName' | grep -qxF "v$version"; then
+            echo "::error::Zu Version $version gibt es unter Releases schon eine Veröffentlichung oder einen Entwurf. Einen alten Entwurf dort löschen und diesen Ablauf noch einmal starten. Ist die Version schon veröffentlicht, braucht es zuerst eine neue Versionsnummer."
+            exit 1
+          fi
+          gh release create "v$version" ARGUS_*.zip ARGUS_*.sha256 --draft --target "$GITHUB_SHA" --title "A.R.G.U.S. $version" --notes-file text.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

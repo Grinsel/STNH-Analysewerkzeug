@@ -45,7 +45,7 @@ class Languages(unittest.TestCase):
                 order = lambda k: [f"{{{n}}}" for n in range(k.count("{}"))]                      # {1} … {0}: dieselben Werte in anderer Reihenfolge, siehe lang._fill
                 self.assertEqual([k for k, v in texts.items() if marks(k) != marks(v) and sorted(marks(v)) != order(k)], [])
                 self.assertEqual([k for k, v in texts.items() if k.count("\n") != v.count("\n")], [])
-                names = ("A.R.G.U.S.", "MIDAS", "Starten.bat", "ARGUS.bat", "GitHub", "Discord", "Stellaris", "error.log", "game.log")
+                names = ("A.R.G.U.S.", "MIDAS", "Starten.bat", "ARGUS.bat", "_ARGUS_START.bat", "GitHub", "Discord", "Stellaris", "error.log", "game.log")
                 self.assertEqual([(k, n) for k, v in texts.items() for n in names if n in k and n not in v], [])
                 if code == lang.EGG:                         # Warnungen, Rückfragen und Fehler bleiben Englisch
                     self.assertEqual([k for k in texts if len(k) > 40 or re.search(r"[?!⚠]|lösch|Papierkorb|Fehler:|nicht", k)], [])

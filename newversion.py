@@ -1,7 +1,9 @@
 """
 Eine neue Version einspielen, nur im Paket ohne Python-Installation (package.py). Wer das Werkzeug über Fork holt, braucht das nicht.
 
-  latest    die neueste veröffentlichte Version auf GitHub, feste Adresse, nur auf Klick
+  latest    die neueste veröffentlichte Version auf GitHub, feste Adresse
+  notes     was in den neuen Versionen anders ist, aus versionen.json dieser Veröffentlichung. Es bleibt reiner Text
+  started   beim Start: einmal fragen, ob täglich nachgesehen werden soll (beim zweiten Start), und nur mit einem Ja höchstens einmal am Tag nachsehen
   load      lädt das Zip und vergleicht es mit der Prüfsumme, die GitHub dazu nennt. Passt sie nicht, bleibt alles, wie es ist
   look      sieht in das Zip: Es darf nur Dateien des Werkzeugs enthalten, keinen Weg nach außen und nichts, was dem Tester gehört
   put       erst alles auspacken und prüfen, dann sichern, dann tauschen. Geht etwas schief, kommt der alte Stand zurück
@@ -25,21 +27,28 @@ import urllib.request
 import zipfile
 from fnmatch import fnmatch
 from pathlib import Path
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 import guard
+import lang
 import online
 from lang import num, tr
 
 HERE = Path(__file__).resolve().parent
 LIST, TOP, START, STAGE, KEPT = "paket.json", "ARGUS/", "ARGUS.bat", "_neu", "_sicherung_"
 API = "https://api.github.com/repos/Spock55000/STNH-Analysewerkzeug/releases/latest"
+NOTES = "https://raw.githubusercontent.com/Spock55000/STNH-Analysewerkzeug/v{}/versionen.json"      # dieselbe Datei wie im Paket, an der Marke der Veröffentlichung
 FILES = "https://github.com/Spock55000/STNH-Analysewerkzeug/releases/download/"
 HOSTS = (FILES, "https://release-assets.githubusercontent.com/", "https://objects.githubusercontent.com/")      # dorthin leitet GitHub beim Laden weiter
 BIGGEST, UNPACKED = 80 << 20, 400 << 20
+LINES, LONG = 60, 600                             # so viele Zeilen zeigt „Was ist neu?“ höchstens, und so lang darf eine sein
 # Gehört dem Tester. Steht so etwas in einem Zip, wird es ganz abgelehnt
 OWN = ("faelle", "fallordner", "vorschlaege", "testplan*.json", "einstellungen.json", "bugreports", "screenshots", "staende", "grosspruefung", "prompts", "debug", "grundspiel", "testmod_archiv", KEPT + "*", STAGE, ".git", "*.sav", "*.log")
 SAVED = ("faelle", "vorschlaege", "testplan*.json", "einstellungen.json")      # klein und nicht zu ersetzen. Bilder und Spielstände bleiben ohnehin liegen
+
+
+ASK = ("Soll A.R.G.U.S. einmal am Tag nachsehen, ob es eine neue Version gibt?\n\nDabei fragt es nur die Seite dieses Werkzeugs bei GitHub und schickt nichts über dich oder deine Fälle. Eingespielt wird nie von selbst. "
+       "Ändern geht unter ⚙ Einstellungen, „Wartung“.")
 
 
 class Refused(ValueError):
@@ -81,6 +90,33 @@ def latest(read=online.read) -> dict | None:
         if (m := re.fullmatch(r"ARGUS_(\d+\.\d+\.\d+)\.zip", str(name))) and str(url).startswith(FILES) and (s := re.fullmatch(r"sha256:([0-9a-f]{64})", str(digest))) and isinstance(size, int):
             return {"version": m[1], "url": url, "size": size, "sha256": s[1]}
     return None
+
+
+def changes(raw: bytes, old: str, new: str, code: str) -> list[tuple[str, list[str]]]:
+    """[(Version, Zeilen)] nach old bis new, die neueste zuerst. In der eingestellten Sprache, sonst auf Englisch."""
+    try:
+        rows = json.loads(raw.decode("utf-8"))
+    except ValueError as exc:
+        raise online.NotThere("Die Seite hat etwas geschickt, das sich nicht lesen lässt.") from exc
+    out, room = [], LINES
+    for r in rows if isinstance(rows, list) else []:
+        v = r.get("version") if isinstance(r, dict) else None
+        if not isinstance(v, str) or not re.fullmatch(r"\d+\.\d+\.\d+", v) or not order(old) < order(v) <= order(new):
+            continue
+        said = next((r[k] for k in (code, "en", "de") if isinstance(r.get(k), list) and r[k]), [])
+        lines = [t for x in said if (t := " ".join(online.text(x, LONG).split()))][:room]
+        room -= len(lines)
+        if lines:
+            out.append((v, lines))
+    return sorted(out, key=lambda x: order(x[0]), reverse=True)
+
+
+def notes(new: dict, old: str, code: str, read=online.read) -> list[tuple[str, list[str]]]:
+    """Leer, wenn es sich nicht laden ließ. Einspielen geht trotzdem."""
+    try:
+        return changes(read(NOTES.format(new["version"]), 8 << 20, _Github), old, new["version"], code)
+    except online.NotThere:
+        return []
 
 
 def load(new: dict, read=online.read) -> bytes:
@@ -195,7 +231,11 @@ class Window(tk.Toplevel):
         f.pack(fill="both", expand=True)
         self.lbl = ttk.Label(f, text="Sehe nach …", wraplength=int(520 * s), justify="left")
         self.lbl.pack(anchor="w")
-        ttk.Label(f, text="Deine Fälle, Bilder, Vorschläge und Einstellungen bleiben, wie sie sind. Vorher wird der alte Stand gesichert.", style="Muted.TLabel", wraplength=int(520 * s), justify="left").pack(anchor="w", pady=(8, 12))
+        self.box = app._textbox(f, height=12, mono=False)    # was ist neu? Zu sehen erst, wenn es etwas gibt
+        self.box.configure(width=70, state="disabled")
+        self.box.bind("<Destroy>", lambda e: self.box in app.texts and app.texts.remove(self.box))
+        self.under = ttk.Label(f, text="Deine Fälle, Bilder, Vorschläge und Einstellungen bleiben, wie sie sind. Vorher wird der alte Stand gesichert.", style="Muted.TLabel", wraplength=int(520 * s), justify="left")
+        self.under.pack(anchor="w", pady=(8, 12))
         row = ttk.Frame(f)
         row.pack(fill="x")
         self.btn = ttk.Button(row, text="⬆ Einspielen und neu starten", style="Accent.TButton", command=self.go, state="disabled")
@@ -204,7 +244,13 @@ class Window(tk.Toplevel):
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
         app.apply_theme()
-        self._work(lambda: latest(self.read), self._found)
+        import gui
+        code = lang.current
+
+        def job():
+            new = latest(self.read)
+            return new, notes(new, gui.VERSION, code, self.read) if new and order(new["version"]) > order(gui.VERSION) else []
+        self._work(job, self._found)
 
     def close(self):
         if not self.busy:                                    # mitten im Tausch bleibt das Fenster stehen
@@ -226,14 +272,24 @@ class Window(tk.Toplevel):
             self.app.q.put(("callback", end))
         threading.Thread(target=run, daemon=True).start()
 
-    def _found(self, new: dict | None):
+    def _found(self, got: tuple):
         import gui
+        new, said = got
         if not new or order(new["version"]) <= order(gui.VERSION):
+            tell(self.app, "")
             self.lbl.configure(text=f"Version {gui.VERSION} ist die neueste." if new else "Es ist noch keine Version als Paket veröffentlicht.")
             return
         self.new = new
         self.lbl.configure(text=f"Version {new['version']} ist da, du hast {gui.VERSION}. Zu laden sind {num(new['size'] / 1_048_576, 0)} MB.")
         self.btn.configure(state="normal")
+        tell(self.app, new["version"])
+        if said:
+            self.box.configure(state="normal")
+            self.app._set_text(self.box, "\n\n".join(f"{v}\n" + "\n".join("•  " + x for x in lines) for v, lines in said))
+            self.box.configure(state="disabled")
+            self.box.master.pack(fill="both", expand=True, pady=(8, 0), before=self.under)
+        else:
+            self.lbl.configure(text=self.lbl.cget("text") + " " + tr("Was neu ist, ließ sich nicht laden."))
 
     def go(self):
         if self.busy or not self.new:
@@ -258,6 +314,49 @@ class Window(tk.Toplevel):
         self.destroy()
         self.app.var_info.set(tr(f"Neue Version eingespielt. Der alte Stand liegt in {kept.name}."))
         self.app.start_again()
+
+
+# --------------------------------------------------------------------------
+# Einmal am Tag nachsehen, nur mit einem Ja
+# --------------------------------------------------------------------------
+
+def tell(app, version: str) -> None:
+    """Kleiner Hinweis oben im Fenster. Leer = es gibt keine neuere."""
+    if app.cfg.get("news_found", "") != version:
+        app.set_option("news_found", version)
+    app.show_newer(version)
+
+
+def started(app, read=online.read, folder: Path = HERE, today: str = "") -> None:
+    """Nach dem Start aufrufen. Ohne Paket und ohne Ja geht hier nichts ins Netz."""
+    import gui
+    if packed(folder) is None:
+        return
+    cfg = app.cfg
+    if cfg.get("news_daily") not in (True, False):
+        starts = cfg.get("news_starts") if isinstance(cfg.get("news_starts"), int) else 0
+        if cfg.get("choose_level"):                          # die drei Karten stehen da, das zählt noch nicht als Start
+            return
+        app.set_option("news_starts", starts + 1)
+        if starts < 1:
+            return
+        app.set_option("news_daily", messagebox.askyesno("Neue Versionen", ASK, parent=app))
+    found = cfg.get("news_found")
+    if isinstance(found, str) and found and order(found) > order(gui.VERSION):
+        app.show_newer(found)                                # schon gefunden: auch ohne neue Anfrage zeigen
+    today = today or time.strftime("%Y-%m-%d")
+    if cfg.get("news_daily") is not True or cfg.get("news_day") == today:
+        return
+    app.set_option("news_day", today)                        # vorher gemerkt: auch eine misslungene Anfrage zählt
+
+    def work():
+        try:
+            new = latest(read)
+        except online.NotThere:                              # ohne Internet: morgen wieder, ohne ein Wort
+            return
+        if new and order(new["version"]) > order(gui.VERSION):
+            app.q.put(("callback", lambda: tell(app, new["version"])))
+    threading.Thread(target=work, name="news", daemon=True).start()
 
 
 def show(app) -> Window:

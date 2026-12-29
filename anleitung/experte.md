@@ -23,12 +23,13 @@ In dieser Stufe kannst du auf Deutsch schreiben, der Bericht wird am Ende übers
 
 ## 1. Experte einrichten
 
-Beim ersten Wechsel auf „Experte“ geht das Fenster „Experte einrichten“ von selbst auf. Später findest du es unter **⚙ Einstellungen** → **KI** → **🧭 Experte einrichten …**. Es hat fünf Schritte: Ollama, lokales Modell, Bildmodell, Claude Code und Gemini.
+Beim ersten Wechsel auf „Experte“ geht das Fenster „Experte einrichten“ von selbst auf. Später findest du es unter **⚙ Einstellungen** → **KI** → **🧭 Experte einrichten …**. Ein Klick unten auf **○ Ollama aus** oder **○ Claude Code fehlt** öffnet gleich den passenden Schritt. Es hat fünf Schritte: Ollama, lokales Modell, Bildmodell, Claude Code und Gemini.
 
 - Jeder Schritt zeigt „✓ schon da“, „– fehlt“ oder „übersprungen“. **Überspringen** geht immer, **Noch einmal prüfen** sieht nach, was inzwischen da ist. „Experte“ geht auch ganz ohne KI.
 - Programme installierst du selbst von der offiziellen Seite, der Knopf öffnet sie. Das Werkzeug installiert nichts und meldet dich nirgends an. Modelle lädt es nur auf Klick.
 - **Schließen** mittendrin ist kein Problem, beim nächsten Mal geht es dort weiter.
-- Fehlt später etwas für einen Knopf, sagt er es und öffnet genau diesen Schritt.
+- Fehlt etwas für einen Knopf, ist er grau. Ein Klick darauf sagt, was fehlt, und **🧭 Schritt für Schritt einrichten** öffnet genau diesen Schritt. Die anderen Knöpfe gehen weiter. Ist die KI später da, wird er ohne Neustart benutzbar, spätestens nach **↻** oder **Noch einmal prüfen**.
+- Der Knopf für Gemini erscheint erst, wenn ein Schlüssel eingetragen ist.
 
 Die Angaben zu Ollama und Claude Code sind am 28.12.2026 auf den offiziellen Seiten nachgesehen.
 

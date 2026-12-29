@@ -216,7 +216,7 @@ class Window(tk.Toplevel):
             b.configure(state="disabled")
         self.show()
         words = app.spell.words
-        s, run = Setup(dict(app.cfg), app.cmb_model.get().strip(), app.app_dir, app.CASES, app.version_now(), self.claude, [(p.name, cloud.ready(p.id)) for p in cloud.PROVIDERS.values()], app.spell.on, sorted(words.books) if words else [], ai=app.expert), self.run
+        s, run = Setup(dict(app.cfg), app.model(), app.app_dir, app.CASES, app.version_now(), self.claude, [(p.name, cloud.ready(p.id)) for p in cloud.PROVIDERS.values()], app.spell.on, sorted(words.books) if words else [], ai=app.expert), self.run
 
         def work():
             for r in rows(s):
