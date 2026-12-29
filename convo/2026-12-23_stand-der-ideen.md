@@ -326,6 +326,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G236 | „Weiter“ nennt den Grund am Feld, melden ohne Stellaris und ohne Mod | 1.232.0 |
 | G237 | Gemeldete und geholte Fälle analysieren, Gründe sichtbar beim Mauszeiger | 1.233.0 |
 | G238 | Offene Dateiauswahl ist kein Hänger, Problem-Bericht mit Meldungen und ganzer Sitzung | 1.234.0 |
+| G239 | Farbige Schilder sind beim Scrollen kurz weg | 1.235.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -303,3 +303,9 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Ganze Sitzung:** alles, was in den Bericht passt, die neuesten Zeilen zuerst behalten.
 - **„Fingerprint“ bei Hängern:** zum Beispiel `Hang-beginner._pick_save-…`, mit der ersten eigenen Stelle unter der Dateiauswahl.
 - Issue #285 kann danach zu. Der Wunsch mit der Tabulator-Taste daraus ist G242.
+
+### G239 (1.235.0)
+
+Die Schilder und die Marken der Ampel sind beim Scrollen kurz weg und stehen 0,12 Sekunden nach dem letzten Ruck wieder da. Beim Mausrad verschwinden sie, bevor die Tabelle rollt. Mitlaufen lassen ginge nur mit einem Bild Verzögerung, genau das war der Fehler. Der Test geht Mausrad, Balken, Seite und Sprung ans Ende durch, in allen drei Formen.
+
+Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergrößerung ändert am Ablauf nichts, bitte trotzdem kurz ansehen.

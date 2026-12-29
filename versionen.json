@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.235.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Tabellen: Beim Scrollen sind die farbigen Schilder und Marken kurz weg, statt auf der falschen Zeile zu stehen."
+  ],
+  "en": [
+   "Tables: while scrolling, the coloured labels and marks are briefly hidden instead of sitting on the wrong row."
+  ],
+  "fi": [
+   "Taulukot: vieritettäessä värilliset kyltit ja merkit ovat hetken piilossa eivätkä väärällä rivillä."
+  ]
+ },
+ {
   "version": "1.234.0",
   "datum": "29.12.2026",
   "de": [
