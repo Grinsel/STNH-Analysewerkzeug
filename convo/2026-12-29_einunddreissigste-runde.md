@@ -146,3 +146,16 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Schon vorhanden:** Gibt es zu dieser Version einen Entwurf oder eine Veröffentlichung, hält der Ablauf an und sagt, was zu tun ist.
 - **Alte Sicherungen:** eigener Knopf unter „Wartung“, weil „Debug-Ordner aufräumen“ zu Fällen gehört. Die neueste lässt sich nicht löschen, auch nicht, wenn alle markiert sind. Ordner, die nur ähnlich heißen, stehen nicht in der Liste.
 - Der neue Ablauf liegt in `convo/2026-12-29_ablauf-paket.yml.txt`, siehe „Dateien für .github“ am Ende.
+
+### G227: Die Anleitungen als Webseite (1.217.0)
+
+- **`guidesite.py`** baut aus den `.md`-Dateien je Sprache und Stufe eine Seite. Sie bleiben die einzige Quelle. Oben schaltet man die Stufe um, daneben Sprache und hell oder dunkel. Links steht das Inhaltsverzeichnis, es zeigt den Abschnitt, den man gerade liest. Farben und Sternenhimmel sind die vom Berichte-Repo, die Knopfnamen sind hervorgehoben.
+- **Suche** über alle drei Stufen, ohne Akzente und Groß- oder Kleinschreibung zu beachten. Treffer in der Überschrift stehen zuerst.
+- **Sprache wechseln** bleibt beim selben Abschnitt. Sprache und hell oder dunkel gelten zusammen mit dem Berichte-Repo, weil beide unter derselben Adresse liegen.
+- **Nichts von fremden Servern:** Schriften, Bilder und Skripte liegen dabei, keine Zähler. Eine Richtlinie in jeder Seite verbietet dem Browser alles andere. Ohne Skript bleibt alles lesbar, nur Suche und Umschalter für hell und dunkel fehlen.
+- **„❓ Anleitung“** fragt beim Klick eine kleine Datei auf der Seite ab. Ist sie da, öffnet sich die Seite in Sprache und Stufe des Werkzeugs, sonst wie bisher die `.md`-Datei. Du musst also nichts umstellen, wenn du die Seite einschaltest.
+- Alle alten Adressen der `.md`-Dateien gelten weiter. Übersetzungen liegen daneben, zum Beispiel `anleitung/en/anfaenger.md`.
+- **Tests:** Jeder Verweis, jedes Bild und jede Sprungmarke auf allen 30 Seiten, jedes Wort der Datei steht auf der Seite, und die Suche findet in jeder Sprache etwas.
+- **Nicht geprüft:** die Seite auf einem echten Handy. Angesehen habe ich sie in Chrome, breit und schmal.
+
+Was du dafür einschalten musst, steht am Ende unter „Dateien für .github“.

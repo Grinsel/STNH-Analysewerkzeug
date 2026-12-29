@@ -81,7 +81,7 @@ PLACES = {
     "signwin.Signing.sign_code": (START, "feste Seite von GitHub zum Eingeben des Codes"),
     "tellrepo.Window._sent": (START, "der eben angelegte Bericht, feste Adresse mit einer Zahl"),
     "tellrepo.Window.still": (START, "derselbe Bericht und die feste Seite files.html, je auf Klick"),
-    "gui.App.show_guide": (START, "feste Seite: die Anleitung zur Stufe in diesem Repo, auf Klick"),
+    "guide.show.go": (START, "feste Seite: die Anleitung zur Stufe, auf der Webseite dieses Repos oder als Datei in diesem Repo, auf Klick"),
     "wrongtext.Window.browser": (START, "feste Adresse: ein neues Issue im Repo des Werkzeugs (trouble.ISSUE), nur auf Klick. Der Bericht steht nicht in der Adresse, man fügt ihn selbst ein"),
     "newversion._Github": (NET, "Weiterleitung nur zu den festen Adressen, von denen GitHub Dateien ausliefert"),
     "newversion.put": (GONE, "nur Dateien des Werkzeugs im Paket, nie eigene (OWN), erst nach einer Sicherung. Sonst nur der eigene Zwischenordner _neu"),

@@ -29,7 +29,6 @@ import tkinter as tk
 import urllib.error
 import urllib.parse
 import urllib.request
-import webbrowser
 from pathlib import Path
 from types import SimpleNamespace
 from tkinter import ttk, filedialog, font as tkfont, messagebox
@@ -67,6 +66,7 @@ import journal
 import lang
 import glance
 import guard
+import guide
 import langgaps
 import level
 import localtools
@@ -117,8 +117,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.216.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
-GUIDES = "https://github.com/Spock55000/STNH-Analysewerkzeug/blob/master/anleitung/"      # je Stufe eine: <Stufe>.md
+VERSION = "1.217.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1565,7 +1564,7 @@ class App(tk.Tk):
         return ttk.Button(parent, text="❓ Anleitung", command=self.show_guide, **kw)
 
     def show_guide(self):
-        webbrowser.open(GUIDES + (self.mode if self.mode in MODES else "anfaenger") + ".md")
+        guide.show(self, self.mode if self.mode in MODES else "anfaenger")
 
     def version_button(self, parent) -> ttk.Button:
         return ttk.Button(parent, text=f"ℹ Version {VERSION} – was ist neu?", command=self.show_versions)

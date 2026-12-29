@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.217.0",
+  "datum": "29.12.2026",
+  "de": [
+   "„❓ Anleitung“ öffnet jetzt eine eigene Webseite mit Inhaltsverzeichnis, Suche, hell und dunkel, gleich in deiner Sprache und Stufe. Solange sie noch nicht eingeschaltet ist, öffnet der Knopf die Datei auf GitHub wie bisher."
+  ],
+  "en": [
+   "“❓ Guide” now opens its own website with contents, search, light and dark, right in your language and level. As long as it is not switched on yet, the button opens the file on GitHub as before."
+  ],
+  "fi": [
+   "”❓ Ohje” avaa nyt oman verkkosivun, jossa on sisällysluettelo, haku sekä vaalea ja tumma ulkoasu, suoraan omalla kielelläsi ja tasollasi. Kunnes se on otettu käyttöön, painike avaa tiedoston GitHubissa kuten ennenkin."
+  ]
+ },
+ {
   "version": "1.216.0",
   "datum": "29.12.2026",
   "de": [

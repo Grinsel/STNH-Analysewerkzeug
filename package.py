@@ -32,7 +32,7 @@ SHA256 = "b26ca4b4ee51e157836049934d2b8eabd55939be296f3130254251b6df96ec2f"
 TOP = "ARGUS"                                    # so heißt der Ordner im Zip
 RUNTIME = f"python_{PYTHON}"                     # mit Nummer: Ein neues Python kommt daneben, denn das laufende lässt sich nicht ersetzen
 LIST = "paket.json"
-NOT_TOOL = ("convo/", "tests/", ".github/", ".gitignore", "package.py")
+NOT_TOOL = ("convo/", "tests/", ".github/", ".gitignore", "package.py", "guidesite.py", "anleitung/seite/")
 NOT_PYTHON = ("Doc/", "include/", "libs/", "Lib/ensurepip/", "Lib/site-packages/", "Lib/idlelib/", "Lib/venv/", "Lib/pydoc_data/", "Lib/turtledemo/", "Lib/test/", "Lib/tkinter/test/", "Scripts/", "__install__.json")
 # Eine ._pth neben python.exe: Dieses Python nimmt nur seine eigenen Ordner, nichts aus Umgebung oder Registry
 PATHS = "Lib\r\nDLLs\r\n"

@@ -316,6 +316,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G225 | Im Paket stehen Start und Lies-mich-Datei ganz oben | 1.214.0 |
 | G229 | Anfänger-Modus: Feld für eine fehlende Mod-Version, Hinweis direkt am Link | 1.215.0 |
 | G230 | Neue Versionen bekannt machen: Frage beim zweiten Start, Hinweis, „Was ist neu?“, Text zur Veröffentlichung, alte Sicherungen | 1.216.0 |
+| G227 | Anleitungen als Webseite: alle Stufen und Sprachen, Suche, hell und dunkel, gebaut aus den .md-Dateien | 1.217.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
