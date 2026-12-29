@@ -120,7 +120,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.236.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.237.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1293,7 +1293,7 @@ class App(tk.Tk):
         cr = ttk.Frame(left)
         cr.pack(fill="x", pady=(0, 6))
         ttk.Label(cr, text="Gespeicherte Fälle:").pack(side="left")
-        tip(ttk.Button(cr, text="🗑", width=3, command=self.discard_case), "Offenen Fall verwerfen (Papierkorb)").pack(side="right", padx=(4, 0))
+        tip(ttk.Button(cr, text="🗑 Verwerfen", command=self.discard_case), "Offenen Fall verwerfen (Papierkorb)").pack(side="right", padx=(4, 0))
         tip(ttk.Button(cr, text="🗄", width=3, command=self.archive_case), "Fälle ins Archiv verschieben").pack(side="right", padx=(4, 0))
         ttk.Button(cr, text="📂 Debug", command=self.open_debug).pack(side="right")
         ttk.Button(cr, text="＋ Neuer Fall", command=self.new_case).pack(side="right", padx=4)
@@ -1677,7 +1677,7 @@ class App(tk.Tk):
             self.report_page.refresh_logs()
             self.log_page.refresh()
         self._show_mod()
-        if self.mode == "anfaenger" and self.beginner.step == 0:
+        if self.mode == "anfaenger" and self.beginner.step == 0 and not self.beginner.listed:
             self.beginner.go(0)                              # Hinweis auf fehlende Ordner nachführen
         return True
 
@@ -4440,6 +4440,9 @@ class App(tk.Tk):
         r, cid = self.report_page, self.case_id(create=False)
         if self.locked:
             refuse.why(self, "Das geht erst, wenn die laufende Arbeit fertig ist.")
+            return
+        if self.reported:                                    # Löschen geht nur bewusst, in der Liste der Meldungen
+            refuse.why(self, "Dieser Fall ist schon gemeldet, er wird hier nicht verworfen. Du kannst jederzeit einen neuen beginnen.")
             return
         saved = self.known.read(self.CASES / f"{cid}.json") if cid else None
         if saved:

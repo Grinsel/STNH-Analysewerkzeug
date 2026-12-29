@@ -8,7 +8,11 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import beginner  # noqa: E402
 import cases  # noqa: E402
+import gui  # noqa: E402
+import myreports  # noqa: E402
+import pullcase  # noqa: E402
 import tellrepo  # noqa: E402
+import whose  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 
@@ -143,6 +147,93 @@ class Beginner(AppCase):
         built = r.build()
         self.assertEqual((built.edition, built.mod_version, tellrepo.missing(built)), ("public", "287b59", []))
         self.assertIn("287b59 (release)", tellrepo.body(built, []))
+
+    def reported(self, no=0):
+        self.write()
+        self.r.vars["mod_version"].set("aaaa1111")
+        self.r.var_link.set(beginner.EXAMPLE)
+        self.r.link_entered()
+        if no:
+            self.app._report, self.app._sent, self.app._belongs = f"{pullcase.REPO}/issues/{no}", True, whose.OWN
+        self.app.save_case()
+        return self.app.case_id()
+
+    def test_finished_reports_stand_in_the_list(self):
+        app, b, r = self.app, self.b, self.r
+        old = self.reported()
+        b.new()
+        r.vars["title"].set("Second one")
+        app._set_text(b.txt, "Another thing is broken")
+        b._to_app("Another thing is broken")
+        app.save_case()
+        case = app.case_id()
+        b.go(3)
+        b._label()
+        self.assertEqual((b.btn_next.cget("text"), str(b.btn_next.cget("state"))), ("✓ Bericht abschließen", "normal"))
+        with mock.patch.object(beginner.refuse, "why") as why:                                # noch nicht gemeldet: bleibt hier, mit Grund
+            b.btn_next.invoke()
+        why.assert_called_once()
+        self.assertEqual((b.step, b.listed), (3, False))
+        r.var_link.set(beginner.EXAMPLE[:-1] + "1")
+        b.btn_next.invoke()
+        page = b.list_page
+        self.assertTrue(b.listed)
+        self.assertEqual((page.tree.get_children(), page.tree.selection()), ((case, old), (case,)))      # der neue oben und markiert
+        self.assertIn("Second one", page.lbl_done.cget("text"))
+        self.assertEqual((page.tree.set(case, "title"), page.tree.set(case, "status"), page.tree.set(case, "where")), ("Second one", "gemeldet", "Discord"))
+        self.assertFalse(b.nav.winfo_manager())
+        self.assertFalse(app.has_content() or b.txt.get("1.0", "end").strip())                # leer für den nächsten
+        page.begin()
+        self.assertEqual((b.listed, b.step, bool(b.nav.winfo_manager())), (False, 0, True))
+
+    def test_what_the_list_can_do(self):
+        app, b = self.app, self.b
+        here = self.reported()
+        b.new()
+        there = self.reported(77)
+        b.new()
+        b.show_list()
+        page = b.list_page
+        self.assertIn("Nr. 77", page.tree.set(there, "where"))
+        states = lambda: [str(x.cget("state")) for x in (page.btn_open, page.btn_talk, page.btn_post, page.btn_report, page.btn_tell)]
+        page.tree.selection_set(there)
+        page.look()
+        self.assertEqual(states(), ["normal"] * 4 + ["disabled"])
+        page.tree.selection_set(here)
+        page.look()
+        self.assertEqual(states(), ["normal"] * 3 + ["disabled", "normal"])                   # fehlt noch im Berichte-Repo
+        with mock.patch.object(myreports.tellrepo, "show", lambda a: None) as _:
+            page.tell()
+        self.assertEqual(app.case_id(), here)
+        page.open()
+        self.assertEqual((b.listed, b.step), (False, 0))
+        self.assertIn("empty space", b.txt.get("1.0", "end"))
+        b.show_list()
+        b.btn_list.invoke()                                                                   # zurück zum offenen Bericht
+        self.assertFalse(b.listed)
+
+    def test_only_own_cases(self):
+        c = lambda i, **k: cases.Case(str(i), file=Path(k.pop("at", "faelle")) / f"{i}.json", **k)
+        got = myreports.own([c(1), c(2, report="x"), c(3, report="x", sent=True), c(4, report="x", belongs="other"), c(5, kind="suggestion"), c(6, at="_archiv")])
+        self.assertEqual([x.id for x in got], ["4", "3", "1"])
+
+    def test_discard_only_what_is_not_reported(self):
+        app, b = self.app, self.b
+        with mock.patch.object(beginner.refuse, "why") as why:
+            b.discard()                                                                       # nichts da
+            why.assert_called_once()
+        self.write()
+        app.save_case()
+        draft = app.CASES / f"{app.case_id()}.json"
+        for yes in (False, True):
+            with mock.patch.object(gui.messagebox, "askyesno", lambda *a, yes=yes, **k: yes), mock.patch.object(gui.winhelp, "recycle", lambda paths: [p.unlink() for p in paths if p.is_file()] or True):
+                b.btn_discard.invoke()
+            self.assertEqual((draft.is_file(), bool(b.txt.get("1.0", "end").strip())), (not yes, not yes))
+        case = self.reported()
+        with mock.patch.object(gui.refuse, "why") as why:
+            b.btn_discard.invoke()
+        self.assertIn("schon gemeldet", why.call_args[0][1])
+        self.assertTrue((app.CASES / f"{case}.json").is_file())
 
     def test_the_example_is_a_link_we_accept(self):
         self.assertTrue(cases.DISCORD_LINK.fullmatch(beginner.EXAMPLE))

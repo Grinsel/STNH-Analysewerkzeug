@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.237.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Anfänger-Modus: „✓ Bericht abschließen“ beendet einen gemeldeten Bericht. Danach siehst du deine Meldungen und kannst den nächsten schreiben.",
+   "„📋 Meine Meldungen“ gibt es jetzt auch für Anfänger: Titel, Datum, Status, Antwort der Entwickler.",
+   "„🗑 Verwerfen“ setzt einen angefangenen Bericht zurück, in jeder Stufe. Gemeldete Fälle verwirft der Knopf nicht mehr."
+  ],
+  "en": [
+   "Beginner mode: “✓ Finish report” completes a sent report. Then you see your reports and can write the next one.",
+   "“📋 My reports” is now there for beginners too: title, date, status, answer of the developers.",
+   "“🗑 Discard” resets a report you have started, at every level. The button no longer discards reported cases."
+  ],
+  "fi": [
+   "Aloittelijatila: ”✓ Viimeistele raportti” päättää ilmoitetun raportin. Sen jälkeen näet ilmoituksesi ja voit kirjoittaa seuraavan.",
+   "”📋 Ilmoitukseni” on nyt myös aloittelijoille: otsikko, päivä, tila, kehittäjien vastaus.",
+   "”🗑 Hylkää” nollaa aloitetun raportin joka tasolla. Painike ei enää hylkää ilmoitettuja tapauksia."
+  ]
+ },
+ {
   "version": "1.236.0",
   "datum": "29.12.2026",
   "de": [

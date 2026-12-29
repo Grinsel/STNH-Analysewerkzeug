@@ -13818,5 +13818,69 @@
  "Danach richten sich Bericht, Forum und Vergleich. Das Werkzeug schlägt es nach dem Ort vor.": {
   "en": "Report, forum and comparison depend on this. The tool suggests it from the location.",
   "fi": "Raportti, foorumi ja vertailu riippuvat tästä. Työkalu ehdottaa sitä sijainnin perusteella."
+ },
+ "📋 Meine Meldungen": {
+  "en": "📋 My reports",
+  "fi": "📋 Ilmoitukseni"
+ },
+ "Meine Meldungen": {
+  "en": "My reports",
+  "fi": "Ilmoitukseni"
+ },
+ "◀ Zurück zum Bericht": {
+  "en": "◀ Back to the report",
+  "fi": "◀ Takaisin raporttiin"
+ },
+ "✓ Bericht abschließen": {
+  "en": "✓ Finish report",
+  "fi": "✓ Viimeistele raportti"
+ },
+ "🗑 Verwerfen": {
+  "en": "🗑 Discard",
+  "fi": "🗑 Hylkää"
+ },
+ "Dieser Bericht ist noch nicht gemeldet. Trag den Link zu deinem Beitrag ein, oder melde ohne Discord nur ins Berichte-Repo.": {
+  "en": "This report has not been reported yet. Enter the link to your post, or report without Discord to the report repo only.",
+  "fi": "Tätä raporttia ei ole vielä ilmoitettu. Lisää linkki viestiketjuusi tai ilmoita ilman Discordia vain raporttirepoon."
+ },
+ "Dieser Fall ist schon gemeldet, er wird hier nicht verworfen. Du kannst jederzeit einen neuen beginnen.": {
+  "en": "This case is already reported, it is not discarded here. You can start a new one at any time.",
+  "fi": "Tämä tapaus on jo ilmoitettu, sitä ei hylätä tästä. Voit aloittaa uuden milloin tahansa."
+ },
+ "＋ Noch einen Bericht schreiben": {
+  "en": "＋ Write another report",
+  "fi": "＋ Kirjoita toinen raportti"
+ },
+ "Hier stehen deine Berichte, sobald du einen angefangen hast.": {
+  "en": "Your reports appear here as soon as you have started one.",
+  "fi": "Raporttisi näkyvät täällä heti, kun olet aloittanut yhden."
+ },
+ "↗ Beitrag in Discord": {
+  "en": "↗ Post in Discord",
+  "fi": "↗ Viestiketju Discordissa"
+ },
+ "↗ Bericht im Berichte-Repo": {
+  "en": "↗ Report in the report repo",
+  "fi": "↗ Raportti raporttirepossa"
+ },
+ "🌐 Auch ins Berichte-Repo melden …": {
+  "en": "🌐 Also report to the report repo …",
+  "fi": "🌐 Ilmoita myös raporttirepoon …"
+ },
+ "Steht in": {
+  "en": "Stands in",
+  "fi": "Paikka"
+ },
+ "Berichte-Repo": {
+  "en": "Report repo",
+  "fi": "Raporttirepo"
+ },
+ "Discord": {
+  "en": "Discord",
+  "fi": "Discord"
+ },
+ "✓ Fertig, danke! „{}“ ist abgeschlossen.": {
+  "en": "✓ Done, thank you! “{}” is finished.",
+  "fi": "✓ Valmis, kiitos! ”{}” on viimeistelty."
  }
 }

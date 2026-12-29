@@ -319,3 +319,9 @@ Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergr�
 - „Mod-Versionen“ ist bei der öffentlichen Fassung wie bisher ausgeblendet. Das ändert sich mit G250.
 
 **Damit ist Teil A gebaut (G235 bis G240).**
+
+### G241 (1.237.0)
+
+- **Schluss:** Im letzten Schritt heißt „Weiter“ jetzt „✓ Bericht abschließen“. Danach kommt die Liste, der neue Bericht steht oben und ist markiert. Ist er noch nicht gemeldet, sagt der Knopf das und bleibt stehen.
+- **„📋 Meine Meldungen“** oben im Anfänger-Modus: Titel, Datum, Status und wo der Bericht steht (Discord, Berichte-Repo mit Nummer). Dazu öffnen, Beitrag, Bericht, „Antwort der Entwickler“ und „🌐 Auch ins Berichte-Repo melden …“ für alles, was dort noch fehlt. Geholte Berichte anderer, Vorschläge und Archiviertes stehen dort nicht.
+- **„🗑 Verwerfen“** steht in allen Stufen als Wort da, mit Rückfrage und Papierkorb. **Neu:** Ein gemeldeter Fall lässt sich damit nicht mehr löschen, das geht nur noch bewusst im Reiter „Meldungen“.

@@ -328,6 +328,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G238 | Offene Dateiauswahl ist kein Hänger, Problem-Bericht mit Meldungen und ganzer Sitzung | 1.234.0 |
 | G239 | Farbige Schilder sind beim Scrollen kurz weg | 1.235.0 |
 | G240 | Fassung je Ordner einstellbar, Rückfrage bei veröffentlichter Version | 1.236.0 |
+| G241 | Anfänger: Bericht abschließen, „Meine Meldungen“, Verwerfen in jeder Stufe | 1.237.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

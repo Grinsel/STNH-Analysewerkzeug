@@ -2,6 +2,7 @@
 Anfänger-Modus: ein Fenster, vier Schritte, ohne KI.
 
   1 Was ist passiert?   2 Gefunden   3 Bericht prüfen   4 Nach Discord
+  Danach „✓ Bericht abschließen“ und die Liste der eigenen Meldungen (myreports.py)
 
 Der Ablauf benutzt dieselben Felder wie die Reiter Fehlersuche und Bugreport. Beim Wechsel der Stufe bleibt der Fall erhalten.
 """
@@ -17,8 +18,10 @@ import cases as cs
 import devtalk
 import followup
 import locate
+import myreports
 import nature
 import newversion
+import refuse
 import report as rp
 import settings
 import tellrepo
@@ -32,7 +35,7 @@ STEPS = ("Was ist passiert?", "Das wurde gefunden", "Bericht prüfen", "Nach Dis
 class BeginnerPage(ttk.Frame):
     def __init__(self, app):
         super().__init__(app, padding=(24, 14))
-        self.app, self.step = app, 0
+        self.app, self.step, self._clock = app, 0, None
         self._events: list[tuple[str, str]] = []
         self._searched = ""                             # Eingaben der letzten Suche
         self._shown = ("", "")                          # was der offene Fall schon enthält (Beschreibung, Text aus dem Spiel)
@@ -44,11 +47,14 @@ class BeginnerPage(ttk.Frame):
         ttk.Button(head, text="Mehr Funktionen …", command=lambda: app.set_mode("fortgeschritten")).pack(side="right")
         app.gear(head).pack(side="right", padx=(0, 6))
         app.help_button(head).pack(side="right", padx=(0, 6))
+        self.btn_list = ttk.Button(head, text="📋 Meine Meldungen", command=self.show_list)
+        self.btn_list.pack(side="right", padx=(0, 6))
         self.btn_newer = ttk.Button(head, style="SmallNew.TButton", command=lambda: newversion.show(app))      # nur mit einer neuen Version
         self.var_steps = tk.StringVar()
-        ttk.Label(self, textvariable=self.var_steps, style="Head.TLabel").pack(anchor="w", pady=(8, 10))
+        self.lbl_steps = ttk.Label(self, textvariable=self.var_steps, style="Head.TLabel")
+        self.lbl_steps.pack(anchor="w", pady=(8, 10))
 
-        nav = ttk.Frame(self)
+        nav = self.nav = ttk.Frame(self)
         nav.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn_back = ttk.Button(nav, text="◀ Zurück", command=lambda: self.go(self.step - 1))
         self.btn_back.pack(side="left")
@@ -56,13 +62,16 @@ class BeginnerPage(ttk.Frame):
         self.btn_next.pack(side="right")
         ttk.Button(nav, text="＋ Neuer Bericht", command=self.new).pack(side="right", padx=8)
         ttk.Button(nav, text="💡 Neuer Vorschlag", command=app.new_suggestion).pack(side="right")
+        self.btn_discard = ttk.Button(nav, text="🗑 Verwerfen", command=self.discard)
+        self.btn_discard.pack(side="left", padx=(8, 0))
         ttk.Label(nav, textvariable=app.var_info, style="Muted.TLabel").pack(side="left", padx=14)
         self.needs: dict[str, tuple] = {}                    # Name -> (Überschrift, Feld): Dort steht, warum es nicht weitergeht
         self._needed = self._said = ""
 
-        body = ttk.Frame(self)
+        body = self.body = ttk.Frame(self)
         body.pack(fill="both", expand=True)
         self.pages = [ttk.Frame(body) for _ in STEPS]
+        self.list_page = myreports.Page(body, app, self.new, self.enter)
         wrap = int(1000 * s)
 
         # --- 0 Einrichtung, nur wenn etwas fehlt
@@ -357,6 +366,10 @@ class BeginnerPage(ttk.Frame):
 
     def go(self, step: int):
         self._fine()
+        self.list_page.pack_forget()
+        if not self.nav.winfo_manager():
+            self.nav.pack(side="bottom", fill="x", pady=(10, 0), before=self.body)
+        self.btn_list.configure(text="📋 Meine Meldungen", command=self.show_list)
         self.step = max(0, min(step, len(STEPS) - 1))
         for p in self.pages:
             p.pack_forget()
@@ -403,12 +416,61 @@ class BeginnerPage(ttk.Frame):
         self.btn_forum.configure(text="↗ stnh_bugs_forum in Discord öffnen" if public else "↗ stnh-beta-forum in Discord öffnen")
 
     def _label(self):
+        if self.listed:
+            self.var_steps.set(tr("Meine Meldungen"))
+            return
         self.var_steps.set("   ".join(("● " if i == self.step else "○ ") + f"{i + 1}. {tr(s)}" for i, s in enumerate(STEPS)))
         self.btn_back.configure(state="normal" if self.step else "disabled")
-        self.btn_next.configure(state="disabled" if self.step == 3 or self.app._busy else "normal")
+        self.btn_next.configure(state="disabled" if self.app._busy else "normal", text="✓ Bericht abschließen" if self.step == 3 else "Weiter ▶")
+
+    # ---------- Die eigene Liste ----------
+    @property
+    def listed(self) -> bool:
+        return bool(self.list_page.winfo_manager())
+
+    def show_list(self, done: str = ""):
+        """Statt der vier Schritte. Der offene Bericht bleibt, der Knopf oben führt zu ihm zurück."""
+        self.keep_typed()
+        self.app.report_page.link_entered()
+        self.app.keep_case()
+        for p in (*self.pages, self.box_setup, self.nav):
+            p.pack_forget()
+        self.list_page.pack(fill="both", expand=True)
+        self.list_page.fill(done)
+        self.btn_list.configure(text="◀ Zurück zum Bericht", command=lambda: self.go(self.step))
+        self._label()
+
+    def complete(self):
+        """Der Bericht ist draußen: zur Liste, und die Felder sind leer für den nächsten."""
+        app = self.app
+        app.report_page.link_entered()
+        self.row_whose.look()
+        if not app.reported or self.row_whose.shown and app._belongs != whose.OTHER:
+            self._show_link(done=True)
+            refuse.why(app, "Dieser Bericht ist noch nicht gemeldet. Trag den Link zu deinem Beitrag ein, oder melde ohne Discord nur ins Berichte-Repo.")
+            return
+        case = app.case_id()
+        app.save_case()
+        self._blank()
+        self.step = 0
+        self.show_list(case)
+
+    def discard(self):
+        """Den angefangenen Bericht auf null zurück. Ein gemeldeter bleibt."""
+        self.keep_typed()
+        if not any(self._typed()) and not self.app.has_content():
+            refuse.why(self.app, "Es ist kein Fall offen, den man verwerfen könnte.")
+            return
+        self.app.discard_case()
+        if not self.app.has_content():
+            self._empty()
+            self.go(0)
 
     def _tick(self):
         """Zustand nachführen, solange der Anfänger-Modus sichtbar ist (Suche fertig, Schritt-Knopf, Sperrzeit)."""
+        if self._clock:                                      # ein zweites Betreten startet keine zweite Uhr
+            self.after_cancel(self._clock)
+            self._clock = None
         if self.app.mode != "anfaenger":
             return
         r = self.app.report_page
@@ -422,7 +484,7 @@ class BeginnerPage(ttk.Frame):
             self.row_talk.pack(anchor="w") if self.app.reported else self.row_talk.pack_forget()
         self.btn_talk.configure(text=devtalk.button(len(self.app._dialog)))
         self.lbl_talk.configure(text=devtalk.standing(self.app._dialog, r.status, self.app.reported))
-        self.after(300, self._tick)
+        self._clock = self.after(300, self._tick)
 
     def finish(self):
         """Nach Discord: Link sichern und, wenn gewünscht, die Vorschau fürs Berichte-Repo zeigen."""
@@ -467,6 +529,9 @@ class BeginnerPage(ttk.Frame):
                 return
             if self._searched != self._inputs():
                 self._search()
+            return
+        if self.step == 3:
+            self.complete()
             return
         if self.step == 1:
             r = app.report_page
@@ -625,7 +690,9 @@ class BeginnerPage(ttk.Frame):
     def relabel(self):
         """Nach einem Sprachwechsel zusammengesetzte Texte neu bauen."""
         self._label()
-        if self.step == 1 and not self.app._busy:
+        if self.listed:
+            self.list_page.fill()
+        elif self.step == 1 and not self.app._busy:
             self._show_found()
         elif self.step == 2:
             self._show_report()
@@ -636,12 +703,19 @@ class BeginnerPage(ttk.Frame):
             self._to_app(self._typed()[0], leaving=True)
 
     def new(self):
+        self._blank()
+        self.go(0)
+
+    def _blank(self):
         self.keep_typed()
         self.app.new_case()
+        self._empty()
+
+    def _empty(self):
+        """Die Felder dieser Seiten. Der Fall dahinter ist schon ein neuer."""
         self.app._set_text(self.txt, "")
         self.var_game_text.set("")
         self._shown = ("", "")
         self._searched = ""
         self.app.report_page.reset_steps()
         self._guess_mode()
-        self.go(0)
