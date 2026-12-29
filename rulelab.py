@@ -26,7 +26,7 @@ import benchcases as bc
 import bugsearch
 import cases as cs
 import places
-import missing
+import aibutton
 from lang import tr
 
 MARK = "REGELENTWURF"                            # daran erkennt das Debug-Protokoll die Anfrage
@@ -305,7 +305,7 @@ class Window(tk.Toplevel):
         self.btns = [ttk.Button(bar, text=x, command=lambda x=x: self.judge(x)) for x in SAYS]
         for b in self.btns:
             b.pack(side="left", padx=(0, 6))
-        self.btn_draft = missing.Button(bar, app, "claude", text="☁ Regelentwurf aus markierten Fehlgriffen", style="Accent.TButton", command=self.ask)
+        self.btn_draft = aibutton.Button(bar, app, "claude", text="☁ Regelentwurf aus markierten Fehlgriffen", style="Accent.TButton", command=self.ask)
         self.btn_draft.pack(side="right")
         both = ttk.Frame(one)
         both.pack(side="bottom", fill="both", expand=True, pady=(8, 0))
