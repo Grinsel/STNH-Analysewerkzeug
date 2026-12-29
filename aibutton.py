@@ -12,6 +12,7 @@ from __future__ import annotations
 import tkinter as tk
 from tkinter import ttk
 
+import ais
 import cloud
 from tips import Tip
 
@@ -27,7 +28,7 @@ SAYS = {
 
 def lacks(app, engine: str) -> str:
     """Schritt aus setupwin.STEPS, leer = bereit oder noch nicht nachgesehen."""
-    if engine in cloud.PROVIDERS:
+    if ais.online(engine):
         return "" if cloud.ready(engine) else engine
     if not app.engines_known:
         return ""
@@ -35,7 +36,7 @@ def lacks(app, engine: str) -> str:
     local = "" if models else "model" if app.ollama_runs else "ollama"
     if engine == PICTURE:
         return "" if claude or app.has_vision() else "ollama" if local == "ollama" else PICTURE
-    return ("" if claude else "claude") if engine == "claude" else local
+    return ("" if claude else engine) if engine == ais.CLAUDE else local
 
 
 class Button(ttk.Button):

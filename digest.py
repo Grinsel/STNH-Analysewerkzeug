@@ -21,13 +21,13 @@ import cases as cs
 import lang
 import places
 import aibutton
+import ais
 import report as rp
 import retested
 import suggest
 from lang import tr
 
 MARK = "ZUSAMMENFASSUNG EINES FALLS"            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
-LIMIT = {"ollama": 45000, "claude": 120000}     # Zeichen des Verlaufs, die in eine Anfrage passen
 FINAL = re.compile(r"(\d+)_R(\d+)_endergebnis\.txt")
 CAUSE = re.compile(r"^#+\s*\**Ursache\b", re.M)
 ASSUMED = "Assumption, not confirmed yet:"
@@ -113,7 +113,7 @@ def case_part(app, engine: str) -> tuple[str, list[str], list[dict]]:
     """Der offene Fall als Text für die KI, dazu was gekürzt wurde, und die Runden."""
     case = app.case_id(create=False)
     rounds = history(app.journal.case_dir(case) if case else None, app.txt_bug_ai.get("1.0", "end"))
-    limit = LIMIT[engine] if engine != "ollama" else min(LIMIT[engine], int(int(app.cfg.get("ollama_num_ctx", 32768)) * 1.5))
+    limit = ais.get(engine).talk if not ais.local(engine) else min(ais.get(engine).talk, int(int(app.cfg.get("ollama_num_ctx", 32768)) * 1.5))
     valid, notes = overtaken(rounds)
     text, cut = told(valid, limit)
     desc = app.txt_desc.get("1.0", "end").strip()
@@ -251,7 +251,7 @@ class Preview(tk.Toplevel):
         said = "\n".join(v for k, v in found.items() if k not in ("LEFT OUT", "CERTAINTY"))
         odd = [n for n in dict.fromkeys(re.findall(r"[A-Za-z]\w*_\w+", said)) if n.lower() not in self.source]
         return ([tr(f"⚠ Steht nicht im Fall: {', '.join(odd[:6])}")] if odd else []) + (
-            [tr("⚠ Lokale Modelle verwechseln leicht ähnliche Namen. Bitte mit dem Fall vergleichen.")] if self.engine == "ollama" else [])
+            [tr("⚠ Lokale Modelle verwechseln leicht ähnliche Namen. Bitte mit dem Fall vergleichen.")] if ais.local(self.engine) else [])
 
     def fill(self, new: dict[str, str], left: str = ""):
         now = self.current()
@@ -353,7 +353,7 @@ Belegt ist nur, was eine gezeigte Zeile, der Befund oder ein Test im Spiel zeigt
         out = {"title_en": got["TITLE"].splitlines()[0].strip(" .*") if got["TITLE"] else "", "problem": got["PROBLEM"], "cause": got["CAUSE"], "fix": got["FIX"]}
         # Dem Wort der KI allein wird nicht geglaubt: Eine Lösung ist erst nach einem Test sicher, eine Ursache nicht gegen das Urteil des Prüfers.
         # Die lokale KI darf eine Ursache nur belegt nennen, wenn die Gegenprüfung sie bestätigt hat
-        doubt = app._verdict in ("TEILWEISE", "UNKLAR", "WIDERLEGT", cs.NO_EVIDENCE) or self.engine == "ollama" and app._verdict != "BESTÄTIGT"
+        doubt = app._verdict in ("TEILWEISE", "UNKLAR", "WIDERLEGT", cs.NO_EVIDENCE) or ais.local(self.engine) and app._verdict != "BESTÄTIGT"
         if out["cause"] and (not sure("cause") or doubt):
             out["cause"] = f"{ASSUMED}\n{out['cause']}"
         if out["fix"] and not (sure("fix") and self.tested):

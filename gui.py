@@ -89,6 +89,7 @@ import proof
 import proposals
 import precheck
 import aibutton
+import ais
 import reposync
 import retested
 import rulelab
@@ -122,7 +123,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.239.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.240.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1262,7 +1263,7 @@ class App(tk.Tk):
         return win or paste_box.Window(self)
 
     def engine_name(self, engine: str) -> str:
-        return {"ollama": "lokal", "paste": self._pasted_by}.get(engine) or costs.PAID.get(engine, engine)
+        return self._pasted_by if engine == "paste" and self._pasted_by else a.name if (a := ais.get(engine)) else engine
 
     def _report_tab(self, nb, title: str = "Bugreport") -> tuple[tk.Text, tk.Text]:
         rep = ttk.Frame(nb, padding=6)
@@ -2045,7 +2046,11 @@ class App(tk.Tk):
         return self.expert and self._engine_there(engine)
 
     def _engine_there(self, engine: str) -> bool:
-        return cloud.ready(engine) if engine in cloud.PROVIDERS else bool(find_claude()) if engine == "claude" else bool(getattr(self, "_engines", ([], False))[0])
+        return ais.there(self, engine)
+
+    def program_there(self, engine: str) -> bool:
+        """Ist das eigene Programm dieser KI installiert?"""
+        return engine == ais.CLAUDE and find_claude() is not None
 
     def _paths(self) -> tuple[Path, Path | None]:
         mod, game = Path(self.var_mod.get()), Path(self.var_game.get())
@@ -2963,7 +2968,7 @@ class App(tk.Tk):
             self.notice("Fehlersuche", "Bitte zuerst den Fehler beschreiben.")
             return
         hard = self.var_complex.get()
-        if hard and engine == "ollama":
+        if hard and here:
             self.notice("Fehlersuche", self.ONLY_CLAUDE)
             return
         if not self._bug_ctx_text and not hard and engine != "paste":
@@ -2971,13 +2976,14 @@ class App(tk.Tk):
             return
         # Komplexes Thema: die lokale KI prüft nicht mit; ein zweiter Claude-Durchgang nur bei Prüfer „Claude“
         reviewer = self.reviewer() if review is None else review
-        rev_engine = {"Claude": "claude"} | {p.name: p.id for p in cloud.PROVIDERS.values()}
-        rev_engine = rev_engine.get(reviewer, "ollama")
-        online = engine in cloud.PROVIDERS                   # KI im Internet, die mit den Werkzeugen der lokalen nachsieht
+        rev_engine = ais.named(reviewer)
+        boss = rev_engine if ais.deep(rev_engine) else ais.boss(self)      # wer drankommt, wenn die erste KI nicht weiterkommt
+        here, deep, online = ais.local(engine), ais.deep(engine), ais.online(engine)
+        rev_here, rev_deep = ais.local(rev_engine), ais.deep(rev_engine)
         me = self.engine_name(engine) if online else "Die lokale KI"
-        review_on = (self.var_review.get() if review is None else bool(review)) and (not hard or rev_engine != "ollama")
+        review_on = (self.var_review.get() if review is None else bool(review)) and (not hard or not rev_here)
         auto = reviewer == "automatisch"
-        rounds = max(1, int(self.cfg.get("review_rounds" if rev_engine == "ollama" else "review_rounds_claude", 2)))
+        rounds = max(1, int(self.cfg.get("review_rounds" if rev_here else "review_rounds_claude", 2)))
         rounds = 1 if ready or engine == "paste" else rounds      # eine eingefügte Antwort kann niemand überarbeiten
         have, origin, headless = "", "", False
         if engine == "paste":
@@ -2987,13 +2993,13 @@ class App(tk.Tk):
             shown = re.sub(r"^═══ Analyse ═══\n", "", self.txt_bug_ai.get("1.0", "end").lstrip()).split("\n═══")[0]
             have = self._last_bug_analysis or bugsearch.missing_evidence(shown) or "### Belege fehlen\n- Es fehlt: ein Beleg für die Ursache."
         no_local = hasattr(self, "_engines") and not self._engines[0]
-        if engine == "ollama" and no_local:
+        if here and no_local:
             if self.batch:
                 self.notice("Fehlersuche", "Es ist kein lokales Modell da. Läuft Ollama? Mit Claude geht die Analyse auch ohne.")
             else:
-                setupwin.need(self, "ollama")
+                setupwin.need(self, engine)
             return
-        if engine == "claude" and not self.batch and not setupwin.need(self, "claude"):
+        if deep and not self.batch and not setupwin.need(self, engine):
             return
         if online and not cloud.ready(engine):
             if self.batch:
@@ -3001,18 +3007,18 @@ class App(tk.Tk):
             else:
                 setupwin.need(self, engine)
             return
-        if (engine == "ollama" or online) and not self.batch and not searched and precheck.HEAD not in self._bug_ctx_text and self.report_page.edition in ("", self.edition):
+        if (here or online) and not self.batch and not searched and precheck.HEAD not in self._bug_ctx_text and self.report_page.edition in ("", self.edition):
             self.start_bug_search()                          # Fall aus der Zeit vor der Vorprüfung; ein Suchlauf der Reihe steht in batch.py
             if self._busy:
                 self._then = (self.case_id(), lambda: self.analyse_bug(engine, review, ready, searched=True))
                 self.var_info.set("Den Fundstellen fehlt die Vorprüfung: Es wird neu gesucht, danach beginnt die Analyse.")
                 return
-        if engine == "ollama" and steps is None and not self.batch and not ready:
+        if here and steps is None and not self.batch and not ready:
             state = stages.fresh(desc, self.var_task.get().strip(), self._stages)
             if len(state["steps"]) > 1:
                 stages.Window(self, state, lambda got: self.analyse_bug(engine, review, ready, searched, got or {}))
                 return
-        no_check = "Ohne Gegenprüfung: Es ist kein lokales Modell da. Soll geprüft werden, wähle als Prüfer Claude." if engine != "ollama" and review_on and rev_engine == "ollama" and no_local else ""
+        no_check = "Ohne Gegenprüfung: Es ist kein lokales Modell da. Soll geprüft werden, wähle als Prüfer Claude." if not here and review_on and rev_here and no_local else ""
         review_on = review_on and not no_check
         if engine not in ("copy", "browser") and not self.batch and not self.may_ask(engine, self.paid_requests(engine, review_on, rev_engine, auto, rounds)):
             if engine != "paste":
@@ -3021,7 +3027,7 @@ class App(tk.Tk):
         agreed = set() if self.batch else set(self._paid)    # wozu der Tester gerade Ja gesagt hat
         saves = self._mode_note() + retested.for_ai(self._retests) + self._save_part()
         ctx = self._bug_ctx_text or "(Es wurde vorher nicht gesucht – bitte selbst in den Dateien suchen.)"
-        if engine in ("claude", "copy") and len(ctx) > 15000:
+        if (deep or engine == "copy") and len(ctx) > 15000:
             ctx = ctx[:15000] + "\n… (gekürzt – bitte bei Bedarf selbst in den Dateien nachsehen)"
         if engine == "browser" and len(ctx) > self.BROWSER:
             ctx = ctx[:self.BROWSER] + "\n… (gekürzt)"
@@ -3033,14 +3039,14 @@ class App(tk.Tk):
         desc, task_lines = bugsearch.split_task(desc)
         task = "\n".join([self.var_task.get().strip()] + task_lines).strip()
         more = bool(self.cfg.get("look_more", True))
-        prompt = bugsearch.build_bug_prompt(desc, ctx, with_tools=engine in ("claude", "copy"),
-                                            images=[str(p) for p in images] if engine == "claude" else [], task=task, complex_topic=hard,
-                                            look=online or engine == "ollama" and self.can_look(), more=more)
-        look, self._looked, self._looks = online or engine == "ollama" and self.can_look(), "", []
+        prompt = bugsearch.build_bug_prompt(desc, ctx, with_tools=(deep or engine == "copy"),
+                                            images=[str(p) for p in images] if deep else [], task=task, complex_topic=hard,
+                                            look=online or here and self.can_look(), more=more)
+        look, self._looked, self._looks = online or here and self.can_look(), "", []
         self._no_tools = False
         lost = {str(p.parent) for p in images if p not in copies.values()}        # ließ sich nicht in den Fallordner kopieren
-        self._extra_dirs = sorted(lost) if engine == "claude" else []
-        if engine == "claude" and getattr(self, "_last_bug_analysis", ""):     # zweite Analyse: Teststand mitgeben
+        self._extra_dirs = sorted(lost) if deep else []
+        if deep and getattr(self, "_last_bug_analysis", ""):     # zweite Analyse: Teststand mitgeben
             prompt += self._case_state()
             self._extra_dirs += self._state_dirs()
         if engine == "copy":
@@ -3058,7 +3064,7 @@ class App(tk.Tk):
             self._pasted_by = origin
             way = troublewin.used_name(origin)
             self._ai_used[way] = self._ai_used.get(way, 0) + 1
-        if (engine == "ollama" or online) and images:
+        if (here or online) and images:
             self.var_info.set(f"Hinweis: {me} sieht den Screenshot nicht, nur die Beschreibung." if online else "Hinweis: Das lokale Modell sieht den Screenshot nicht – nur die Beschreibung.")
         self.bug_nb.select(1)
         title = self._case_title()
@@ -3067,16 +3073,16 @@ class App(tk.Tk):
         self.journal.start_round(self.case_id(), "Analyse", task)
 
         self._escalated, self._ai_note, self._unchecked = False, "\n".join(x for x in (f"Eingefügte Antwort von {origin}." if origin else "", paste_box.NO_HEADS if headless else "", no_check) if x), ""
-        granted = [engine == "claude" or rev_engine == "claude" or bool(self.batch)]       # schon gefragt? Sonst erst, wenn Claude wirklich gebraucht wird
+        granted = [boss in (engine, rev_engine) or bool(self.batch)]      # schon gefragt? Sonst erst, wenn Claude wirklich gebraucht wird
         run_stopped = lambda: self._cancel or (run[0] is not None and self._run is not run[0])
         run = [None]
-        full_ctx = saves + self._bug_ctx_text if rev_engine != "claude" else ctx
+        full_ctx = saves + self._bug_ctx_text if not rev_deep else ctx
         self._ai_verdict = ""
         places = [h.file for h in self.bug_hits if h.art == "Skript" and not bugsearch.name_list(h.file)]
         places = list(dict.fromkeys(places))
         self._claims, self._replaced = [], False
         evidence = "\n".join((ctx, desc, task))
-        if engine == "ollama" and not chain.has_script_evidence(ctx) and not chain.is_text_issue(desc, task, ctx):
+        if here and not chain.has_script_evidence(ctx) and not chain.is_text_issue(desc, task, ctx):
             self.var_info.set("Hinweis: Kein Event und keine Auslösekette gefunden – besser error.log auswerten (Reiter „Log-Fehler“) "
                               "oder Claude nehmen." if self.report_page.multiplayer else
                               "Hinweis: Kein Event und keine Auslösekette gefunden – besser den Schlüssel aus dem "
@@ -3088,7 +3094,7 @@ class App(tk.Tk):
         no_place = "error.log und game.log" if self.report_page.multiplayer else "den Schlüssel aus dem Debug-Tooltip im Spiel"
 
         text_issue = chain.is_text_issue(desc, task, ctx)
-        blind = self.blind() if engine == "ollama" else ""
+        blind = self.blind() if here else ""
         if blind and auto and review_on and not text_issue:  # sein eigenes BESTÄTIGT zählt nicht, siehe unten
             blind += " Darum geht der Fall danach an Claude."
         if blind:
@@ -3102,7 +3108,7 @@ class App(tk.Tk):
 
         def refuted(analysis: str) -> list[tuple[str, str]]:
             """Schreibweisen, die die Ursache falsch nennt und die das Grundspiel genauso benutzt. Ein Fehler hier darf die Analyse nicht verhindern."""
-            if not more or engine != "ollama" and not online:
+            if not more or not here and not online:
                 return []
             try:
                 return lookup.refuted(self.search, vanilla, analysis)
@@ -3164,7 +3170,7 @@ class App(tk.Tk):
 
         def checked(complete, analysis: str) -> str:
             """Antwort der lokalen KI ohne KI prüfen; bei erfundenen Belegen einmal lokal nachbessern lassen."""
-            if engine != "ollama" and not online or bugsearch.missing_evidence(analysis):
+            if not here and not online or bugsearch.missing_evidence(analysis):
                 return analysis
             self._claims = claims(analysis)
             if not self._claims or online:                   # eine zweite Runde kostete noch einmal, der Einwand steht am Ergebnis
@@ -3223,9 +3229,9 @@ class App(tk.Tk):
             """Darf der Fall jetzt weiter an Claude? Gefragt wird erst hier, weil es vorher niemand weiß."""
             if not granted[0]:
                 granted[0] = costs.allowed_from_thread(self, (blind.split(" Darum")[0] + "\n" if blind else "") + f"{why}\nSoll Claude den Fall „{title[:60]}“ prüfen? Das kostet Kontingent.", run_stopped)
-                self._paid = agreed | ({"claude"} if granted[0] else set())
+                self._paid = agreed | ({boss} if granted[0] else set())
                 if not granted[0] and not run_stopped():
-                    self._ai_note = "Claude wurde nicht gefragt. Es bleibt beim Ergebnis der lokalen KI." if engine == "ollama" else "Claude wurde nicht gefragt. Es bleibt beim Ergebnis von oben."
+                    self._ai_note = "Claude wurde nicht gefragt. Es bleibt beim Ergebnis der lokalen KI." if here else "Claude wurde nicht gefragt. Es bleibt beim Ergebnis von oben."
                     self.q.put(("ai_chunk", f"\n\n({self._ai_note})\n"))
             return granted[0]
 
@@ -3234,7 +3240,7 @@ class App(tk.Tk):
             try:
                 if self.batch and self.batch.empty:          # in dieser Reihe schon leer: nicht bei jedem Entwurf wieder fragen
                     raise costs.UsedUp(self.batch.empty)
-                return complete("claude", pr)
+                return complete(boss, pr)
             except costs.UsedUp as exc:
                 self._unchecked = str(exc)
                 self._ai_note = f"{exc}\nDie Analyse steht unten, aber ohne Prüfung durch Claude."
@@ -3246,9 +3252,9 @@ class App(tk.Tk):
             try:
                 return complete(rev_engine, pr)
             except Exception as exc:  # noqa: BLE001
-                if engine == rev_engine == "ollama" or run_stopped() or isinstance(exc, Cancelled):
+                if engine == rev_engine and here or run_stopped() or isinstance(exc, Cancelled):
                     raise
-                self._ai_note = f"Ohne Gegenprüfung: Die lokale KI antwortet nicht ({str(exc)[:120]})." if rev_engine == "ollama" else f"Ohne Gegenprüfung: {' '.join(str(exc).split())[:300]}"
+                self._ai_note = f"Ohne Gegenprüfung: Die lokale KI antwortet nicht ({str(exc)[:120]})." if rev_here else f"Ohne Gegenprüfung: {' '.join(str(exc).split())[:300]}"
                 self.q.put(("ai_chunk", f"\n\n({self._ai_note})\n"))
                 return ""
 
@@ -3262,10 +3268,10 @@ class App(tk.Tk):
         def settle(complete, analysis: str) -> str:
             """Lokale KI ohne Beleg: nicht prüfen lassen, sondern an Claude geben (wenn er prüfen darf) oder so stehen lassen."""
             gap = bugsearch.missing_evidence(analysis)
-            if review_on and (auto or rev_engine == "claude"):
-                if find_claude() and not claude_may(f"{me} hat keinen Beleg gefunden."):
+            if review_on and (auto or rev_deep):
+                if ais.there(self, boss) and not claude_may(f"{me} hat keinen Beleg gefunden."):
                     pass
-                elif find_claude():
+                elif ais.there(self, boss):
                     self.q.put(("ai_chunk", "\n\n═══ Belege fehlen → Claude sucht selbst ═══\n"))
                     fixed = claude_fix(by_claude(complete, bugsearch.build_review_prompt(desc, ctx, gap, task=task, with_fix=True, gap=True)))
                     self._escalated = not self._ai_note
@@ -3299,7 +3305,7 @@ class App(tk.Tk):
                 if self.search is None and step_paths[0].is_dir():
                     self._ensure_index(*step_paths)
                 self._claims = claims(have)
-            no_cause = lambda: (engine == "ollama" or online) and not self._replaced and bugsearch.missing_evidence(analysis)
+            no_cause = lambda: (here or online) and not self._replaced and bugsearch.missing_evidence(analysis)
             if no_cause():
                 return settle(complete, analysis)
             if not review_on:
@@ -3307,18 +3313,18 @@ class App(tk.Tk):
             verdict = "UNKLAR"
             for r in range(rounds):
                 put(f"\n\n═══ Gegenprüfung {r + 1} ({self.engine_name(rev_engine)}) ═══\n")
-                ask_for = bugsearch.build_review_prompt(desc, full_ctx + (looked() + quoted(analysis) if rev_engine != "claude" else ""), analysis, task=task,
-                                                        with_fix=rev_engine == "claude", origin=origin)
-                review = by_claude(complete, ask_for) if rev_engine == "claude" else by_other(complete, ask_for)
+                ask_for = bugsearch.build_review_prompt(desc, full_ctx + (looked() + quoted(analysis) if not rev_deep else ""), analysis, task=task,
+                                                        with_fix=rev_deep, origin=origin)
+                review = by_claude(complete, ask_for) if rev_deep else by_other(complete, ask_for)
                 if not review and self._ai_note:
-                    if rev_engine != "claude":        # gar nicht geprüft, also auch kein Urteil
+                    if not rev_deep:        # gar nicht geprüft, also auch kein Urteil
                         self._ai_verdict = ""
                         return analysis
                     break
                 verdict = bugsearch.parse_verdict(review)
                 if verdict == "BESTÄTIGT":
                     break
-                fixed = claude_fix(review) if rev_engine == "claude" else ""
+                fixed = claude_fix(review) if rev_deep else ""
                 if fixed:
                     analysis = fixed
                     break
@@ -3326,18 +3332,18 @@ class App(tk.Tk):
                     break
                 put(f"\n\n═══ Überarbeitung {r + 1} ═══\n")
                 try:
-                    analysis = again(complete, analysis, review, must=rev_engine != "claude")
+                    analysis = again(complete, analysis, review, must=not rev_deep)
                 except costs.UsedUp as exc:           # die erste Fassung ist besser als nichts
                     self._ai_note = f"{exc}\nDie Analyse steht unten, die Einwände der Gegenprüfung sind nicht eingearbeitet."
                     put(f"\n\n({self._ai_note})\n")
                     break
                 if no_cause():                        # nach den Einwänden gibt sie zu, dass der Beleg fehlt
                     return settle(complete, analysis)
-            if verdict == "BESTÄTIGT" and engine == rev_engine != "claude" and not self._looks and not (shown and not self._claims):
+            if verdict == "BESTÄTIGT" and engine == rev_engine and not rev_deep and not self._looks and not (shown and not self._claims):
                 verdict = "UNKLAR"                    # dasselbe Modell nickt seine eigene Vermutung ab
                 put("\n\n═══ Das eigene BESTÄTIGT zählt nicht: Für die Analyse wurde nichts nachgesehen ═══\n")
             # Automatisch: Claude nur, wenn die lokale Prüfung nicht eindeutig ist oder eine Prüfung ohne KI anschlägt
-            if auto and rev_engine == "ollama":
+            if auto and rev_here:
                 files = getattr(self.search, "_files", None) or []
                 missing = bugsearch.unsaved_event_targets(analysis, files)
                 if verdict == "BESTÄTIGT" and self._claims:
@@ -3346,9 +3352,9 @@ class App(tk.Tk):
                     why = (f"Urteil {verdict}" if verdict != "BESTÄTIGT" else "") + \
                           (f"{' und ' if verdict != 'BESTÄTIGT' else ''}event_target ohne Speicherung: "
                            f"{', '.join(missing)}" if missing else "")
-                    if find_claude() and not claude_may(f"Die lokale Prüfung ist nicht eindeutig ({why})."):
+                    if ais.there(self, boss) and not claude_may(f"Die lokale Prüfung ist nicht eindeutig ({why})."):
                         pass
-                    elif find_claude():
+                    elif ais.there(self, boss):
                         put(f"\n\n═══ Lokale Prüfung nicht eindeutig ({why}) → Claude prüft ═══\n")
                         review = by_claude(complete, bugsearch.build_review_prompt(
                             desc, ctx, analysis, task=task, with_fix=True, origin=origin))
@@ -3366,7 +3372,7 @@ class App(tk.Tk):
                     else:
                         put(f"\n\n(Lokale Prüfung nicht eindeutig: {why}. Claude Code nicht gefunden – "
                             "nicht weiter geprüft.)\n")
-            if verdict == "BESTÄTIGT" and self._claims and rev_engine != "claude" and not self._escalated:
+            if verdict == "BESTÄTIGT" and self._claims and not rev_deep and not self._escalated:
                 verdict = "TEILWEISE"
             self._ai_verdict = "KORRIGIERT" if self._replaced else verdict
             return analysis
@@ -3411,15 +3417,15 @@ class App(tk.Tk):
             self._set_text(self.txt_bug_de, self._bug_report_de(desc, de))
             if en:
                 self._set_text(self.txt_bug_en, en)
-            self._result = "Claude" if engine == "claude" and not v and final.strip() else cases.result_of(final, v)
-            if self._auto and v == "BESTÄTIGT" and not self._proof and (rev_engine == "claude" or getattr(self, "_escalated", False)):
+            self._result = "Claude" if deep and not v and final.strip() else cases.result_of(final, v)
+            if self._auto and v == "BESTÄTIGT" and not self._proof and (rev_deep or getattr(self, "_escalated", False)):
                 self._proof = proof.CLAUDE
             self._new_glance()
             self.save_case()
             self.report_page.show_proof()
         self._stage_ctx, step_paths = self._bug_ctx_text, self._paths()
-        self._paid = agreed | ({"claude"} if granted[0] else set())
-        beside = (f"Claude analysiert noch den Fall „{title[:60]}“. Danach geht es wieder.", "Claude arbeitet. Du kannst andere Fälle öffnen und weiterarbeiten.", case) if engine == "claude" and not self.batch and self.mode != "anfaenger" else None
+        self._paid = agreed | ({boss} if granted[0] else set())
+        beside = (f"Claude analysiert noch den Fall „{title[:60]}“. Danach geht es wieder.", "Claude arbeitet. Du kannst andere Fälle öffnen und weiterarbeiten.", case) if deep and not self.batch and self.mode != "anfaenger" else None
         self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job, beside=beside)
         run[0] = self._run
         return True
@@ -4641,11 +4647,11 @@ class App(tk.Tk):
         p = self.pal
         self._run_of = (self._ai_case, list(self._extra_dirs))      # von jetzt an zählt der offene Fall nicht mehr
         of = self._ai_case
-        if engine == "ollama":
+        if ais.local(engine):
             badge.configure(text=f"🖥 lokal · {model}", foreground=p["ok"])
         elif engine == "paste":
             badge.configure(text=f"📥 {self._pasted_by}", foreground=p["muted"])
-        elif engine in cloud.PROVIDERS:
+        elif ais.online(engine):
             badge.configure(text=f"☁ {self.engine_name(engine)} · {cloud.model(cloud.PROVIDERS[engine], self.cfg).id}", foreground=p["warn"])
         else:
             badge.configure(text="☁ Claude Code", foreground=p["warn"])
@@ -4664,7 +4670,7 @@ class App(tk.Tk):
             self.side_start(*beside)
         else:
             self._set_busy(True, "Eingefügte Antwort wird geprüft …" if engine == "paste" else "KI-Analyse läuft …")
-        if engine == "ollama" and stellaris_running():
+        if ais.local(engine) and stellaris_running():
             self.var_info.set("Hinweis: Stellaris läuft und belegt Grafikspeicher – die lokale KI kann dadurch "
                               "sehr langsam werden (Spiel beenden oder Claude nehmen).")
         mod, game = self._paths()
@@ -4673,7 +4679,7 @@ class App(tk.Tk):
         self._usage, self._shortened = {"in": 0, "out": 0, "cached": 0, "turns": 0}, ""
         self._ending, self._unfinished = "", ""              # endete die letzte Antwort zu früh, und gilt das für die Analyse?
         run = self._run = object()
-        self._paid = self._paid | ({"claude"} if self.batch else set())      # vor einer Reihe wird nur nach Claude gefragt
+        self._paid = self._paid | ({ais.boss(self)} if self.batch else set())      # vor einer Reihe wird nur nach Claude gefragt
         stopped = lambda: self._cancel or self._run is not run      # auch, wenn inzwischen eine neue Anfrage läuft
 
         def complete(eng: str, pr: str, resume: str = "", look=None) -> str:
@@ -4688,13 +4694,13 @@ class App(tk.Tk):
             if ("### Ursache" in pr or "URTEIL:" in pr) and not pr.startswith(digest.MARK):
                 pr += lang.answer_note()
             t0, u0, self._ending = time.time(), dict(self._usage), ""
-            used = model if eng == "ollama" else cloud.model(cloud.PROVIDERS[eng], self.cfg).id if eng in cloud.PROVIDERS else ""
-            if eng == "ollama" or eng in cloud.PROVIDERS:
+            used = model if ais.local(eng) else cloud.model(cloud.PROVIDERS[eng], self.cfg).id if ais.online(eng) else ""
+            if ais.local(eng) or ais.online(eng):
                 if look:
                     reader = localtools.Reader({"mod": mod, "stellaris": game, "fall": self.files.dir(of) if of else None},
                                                stopped, bool(self.cfg.get("look_more", True)))
                 try:
-                    if eng == "ollama":
+                    if ais.local(eng):
                         if same_server and vision and vision != model:
                             self._ollama_unload(vision)   # Platz im Grafikspeicher für das große Modell
                         ans = self._run_ollama(pr, model, stopped, reader, look)

@@ -1,6 +1,6 @@
 # A.R.G.U.S.: Anleitungen zum STNH-Werkzeug
 
-Version 1.239.0 · Stand 29.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.240.0 · Stand 29.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 A.R.G.U.S. hilft beim Finden, Testen und Melden von Fehlern in Star Trek: New Horizons, in der Beta und in der öffentlichen Fassung aus dem Steam-Workshop. Es gibt drei Anleitungen, passend zu den drei Stufen des Werkzeugs. Fang mit der ersten an, die beiden anderen bauen darauf auf.
 

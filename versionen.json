@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.240.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Alle KIs stehen jetzt an einer Stelle im Code. Zu sehen ist davon nichts, es ist die Vorarbeit für die freie Wahl der KI."
+  ],
+  "en": [
+   "All AIs are now defined in one place in the code. Nothing visible changes, this prepares the free choice of AI."
+  ],
+  "fi": [
+   "Kaikki tekoälyt on nyt määritelty yhdessä paikassa koodissa. Mitään näkyvää ei muutu, tämä valmistelee tekoälyn vapaata valintaa."
+  ]
+ },
+ {
   "version": "1.239.0",
   "datum": "29.12.2026",
   "de": [

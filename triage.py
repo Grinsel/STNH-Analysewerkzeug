@@ -23,6 +23,7 @@ import costs
 import lang
 import places
 import aibutton
+import ais
 import steps
 import tables
 from lang import tr
@@ -31,8 +32,6 @@ MARK = "VORSORTIEREN VON ENTWÜRFEN"              # daran erkennt das Debug-Prot
 SIZES, WAYS = cs.SIZES, cs.WAYS
 LOCAL, CHECKED, CLAUDE = WAYS
 UNCLEAR = "unklar"
-MANY = {"ollama": 8, "claude": 20}               # Entwürfe je Anfrage. Kleine Modelle verlieren sonst den Überblick
-ROOM = {"ollama": 24000, "claude": 60000}        # Zeichen je Anfrage
 DESC, TASK, WHY = 1500, 500, 160
 LINE = re.compile(r"^\W*E\s?(\d+)\W*\|(.+)$", re.M)
 ON, OFF = "☑", "☐"
@@ -58,11 +57,11 @@ def told(n: int, d: dict) -> str:
 
 def parcels(drafts: list[dict], engine: str, context: int = 32768) -> list[list[dict]]:
     """Bündel für je eine Anfrage."""
-    room = min(ROOM[engine], int(context * 1.5)) if engine == "ollama" else ROOM[engine]
+    room = min(ais.get(engine).room, int(context * 1.5)) if ais.local(engine) else ais.get(engine).room
     out, used = [], 0
     for d in drafts:
         size = len(told(1, d))
-        if not out or len(out[-1]) >= MANY[engine] or used + size > room:
+        if not out or len(out[-1]) >= ais.get(engine).many or used + size > room:
             out.append([])
             used = 0
         out[-1].append(d)
