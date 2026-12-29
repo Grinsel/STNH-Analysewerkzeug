@@ -14060,8 +14060,8 @@
   "fi": "Työkalu kysyy ChatGPT:ltä vain, jos Windows varmistaa, että se voi lukea vain modia, peliä ja tapauskansiota. Siihen tarvitaan Windows 11:n versio 24H2 tai uudempi ja ajantasainen Codex. ”Kopioi kehote” ja ”Liitä tekoälyn vastaus” toimivat yhä."
  },
  "ChatGPT ist nicht bereit. Unter ⚙ Einstellungen, „KI“ hilft „Experte einrichten“.": {
-  "en": "ChatGPT is not ready. Under ⚙ Settings, “AI”, “Set up expert” helps.",
-  "fi": "ChatGPT ei ole valmis. Kohdassa ⚙ Asetukset, ”Tekoäly” auttaa ”Määritä asiantuntija”."
+  "en": "ChatGPT is not ready. Under ⚙ Settings, “AI”, “Set up Expert” helps.",
+  "fi": "ChatGPT ei ole valmis. Kohdassa ⚙ Asetukset, ”Tekoäly” auttaa ”Asiantuntijan käyttöönotto”."
  },
  "Diese Anfrage geht an {}. Das zählt auf das Kontingent deines ChatGPT-Kontos. Ausschnitte der Mod gehen dabei an OpenAI.": {
   "en": "This request goes to {}. It counts towards the quota of your ChatGPT account. Excerpts of the mod go to OpenAI.",
@@ -14132,8 +14132,8 @@
   "fi": "ei turvallinen täällä"
  },
  "Übersprungen. Später geht es hier weiter: unten im Hauptfenster auf den Namen einer KI klicken, oder ⚙ Einstellungen, „KI“, „🧭 Experte einrichten …“.": {
-  "en": "Skipped. To go on here later: click the name of an AI at the bottom of the main window, or ⚙ Settings, “AI”, “🧭 Set up expert …”.",
-  "fi": "Ohitettu. Jatka myöhemmin tästä: napsauta tekoälyn nimeä pääikkunan alareunassa tai ⚙ Asetukset, ”Tekoäly”, ”🧭 Määritä asiantuntija …”."
+  "en": "Skipped. To go on here later: click the name of an AI at the bottom of the main window, or ⚙ Settings, “AI”, “🧭 Set up Expert …”.",
+  "fi": "Ohitettu. Jatka myöhemmin tästä: napsauta tekoälyn nimeä pääikkunan alareunassa tai ⚙ Asetukset, ”Tekoäly”, ”🧭 Asiantuntijan käyttöönotto …”."
  },
  "● {}: bereit": {
   "en": "● {}: ready",
