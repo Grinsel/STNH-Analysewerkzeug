@@ -529,6 +529,7 @@ class App(tk.Tk):
         self._extra_dirs: list[str] = []                     # Ordner, die Claude zusätzlich lesen darf
         self._ai_of, self._ai_text = "", ""                 # Fall, für den die KI gerade arbeitet, und ihre Antwort bis hierher
         self._last_status = self._ai_note = ""
+        self._looks, self._looked, self._no_tools = [], "", False      # was eine KI selbst nachgesehen hat. Auch ohne vorherige Analyse da, zum Beispiel für MIDAS und Nachfragen
         self._unchecked = ""                                 # Meldung, wenn Claude nicht mehr prüfen konnte, weil das Kontingent leer ist
         self._paid: set[str] = set()                         # welchen KIs hat der Tester für die laufende Anfrage zugestimmt? Ein Ja gilt nie für eine andere
         self._ai_verdict = self._ai_session = ""            # Urteil und Sitzung dieser Anfrage; in den Fall kommen sie erst am Ende
@@ -3903,6 +3904,7 @@ class App(tk.Tk):
         self.sync_files()
         self._ai_case = self.case_id()
         self._follow = True
+        self._looks, self._looked = [], ""
         self.journal.start_round(self.case_id(), "Rückfrage", question)
         self._verdict_before = getattr(self, "_verdict", "")
         self.bug_nb.select(1)

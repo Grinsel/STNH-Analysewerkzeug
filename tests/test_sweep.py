@@ -406,6 +406,7 @@ class WithoutLocal(InTheTool):
         self.wait()
         self.assertEqual(set(self.far), {"gemini"})
         self.assertIn("Gemini", self.questions[-1][1])
+        self.assertEqual(self.errors, [])
         done = [g for g in win.found if g.says]
         self.assertTrue(done)
         self.assertEqual({(g.by, g.says) for g in done}, {(sweep.verdicts.OTHER, sweep.verdicts.YES)})

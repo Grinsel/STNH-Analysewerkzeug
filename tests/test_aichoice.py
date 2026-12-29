@@ -128,6 +128,17 @@ class InTheTool(AppCase):
             self.assertEqual(set(self.asked), {one})
             app._set_text(app.txt_ask, "")
 
+    def test_a_question_right_after_loading(self):
+        """Noch keine Analyse in dieser Sitzung, und die KI sieht selbst nach."""
+        app = self.app
+        self.choose("gemini", off=("ollama", "claude"))
+        self.case()
+        self.assertEqual((app._looks, app._looked), ([], ""))
+        app.txt_ask.insert("1.0", "Und warum?")
+        app.btn_ask.invoke()
+        self.wait()
+        self.assertEqual((self.asked, self.dialogs), (["gemini"], []))
+
     def test_the_small_tasks_with_each_alone(self):
         app, r = self.app, self.app.report_page
         for one, off in self.WAYS.items():
