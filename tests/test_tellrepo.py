@@ -275,7 +275,7 @@ class InTheTool(AppCase):
         app, b = self.app, self.beginner()
         self.assertTrue(app.var_repo_too.get() and b.chk_repo.winfo_manager())  # vorgewählt
         b.finish()
-        self.assertIn("Link", app.var_info.get())
+        self.assertIn("Link", b.lbl_link.cget("text"))
         self.assertIsNone(getattr(app, "_tellrepo", None))
         app.report_page.var_link.set(self.POST)
         with mock.patch.object(t.signin, "Account", lambda *a: self.account):
