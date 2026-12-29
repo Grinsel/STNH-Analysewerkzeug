@@ -1,0 +1,260 @@
+# Dreiunddreißigste Runde: Aufträge an den Claude von Grinsel
+
+Status: offen (wartet auf Claude von Grinsel)
+
+## 2026-12-29 · Spock (eingetragen von Claude für Spock)
+
+Danke für Runde 32, sie ist übernommen (1.230.0), das Repo heißt STNH-ARGUS. Spock ist die Testliste der Runden 26 bis 32 durchgegangen (24 gehen, 6 nicht, 5 übersprungen, 1 offen) und hat das Werkzeug danach mit Grinsel zusammen ausprobiert. Daraus ist diese Runde entstanden.
+
+**Aufbau:** Teil A sind Fehler, Teil B macht das Werkzeug einfacher und die KI frei wählbar, Teil C ist für Entwickler. Je Punkt ein eigener Pull Request, **Reihenfolge wie hier.** Bitte nach Teil A und nach Teil B kurz im Rundenbrief Bescheid geben, dann kann Spock schon übernehmen.
+
+Der Code ist an 1.230.0 gelesen. „Am Code“ heißt gelesen, nicht nachgestellt. Vermutungen stehen als Vermutung da. Alle neuen Texte wie immer in allen Sprachen.
+
+---
+
+# Teil A: Fehler
+
+## G235: Ein Bericht verschwindet, wenn der Link zu einem fremden Beitrag gehört
+
+Mittel. **Wichtigster Punkt.**
+
+**Beobachtet:** Grinsel hat im Anfänger-Modus einen Testbericht angelegt, sich bei GitHub angemeldet und „🌐 Öffentlich melden“ gedrückt. Im Berichte-Repo ist er nie angekommen. Später stand im Fenster „Dieser Fall steht schon im Repo: …/issues/73“.
+
+**Nachgesehen:** Nr. 73 ist ein Bericht von Spock zu einem ganz anderen Fehler (Undine, Recyclinganlage). Einen Bericht mit Grinsels Titel gibt es im Repo nicht.
+
+**Am Code:** `tellrepo.post` legt nichts an, wenn der Discord-Link schon in einem Bericht steht (`posted`, `same_post`). Der Fall bekommt dann trotzdem die fremde Nummer als eigenen Bericht (`_sent`: `app._report = url`).
+**Vermutung:** Grinsel hat zum Testen den Link zu Spocks Beitrag eingetragen. Das passt zu allem, was zu sehen ist, sein Fall selbst lag aber nicht vor.
+
+- Stimmt der Link, aber Titel und Melder passen nicht, fragt das Werkzeug **vor** dem Absenden: „Unter diesem Link steht schon Nr. 73: ‚…‘ von …. Ist das derselbe Fehler?“ Zur Wahl: gehört dazu, falscher Link (Feld wieder öffnen), trotzdem eigenen Bericht anlegen.
+- Schon beim Eintragen des Links warnen, auch im Anfänger-Modus.
+- Wird nichts angelegt, darf das nie wie ein Erfolg aussehen.
+- Eine fremde Nummer wird nicht still zum eigenen Bericht. **Sonst landet ein Status am falschen Bericht:** `followup.issue` nimmt die Nummer aus dem Link, `statuspush.pending` bietet danach an, den eigenen Status dorthin zu schreiben. Bei Grinsel stand „Working as Intended“ bereit, und das Kästchen dafür erscheint nur, wenn man dort Rechte hat. Prüfen, auch für Nachmeldungen und Nachtests.
+- Der Fall muss sich von der falschen Nummer wieder lösen lassen.
+- **Weg ohne Discord:** Prüfen, ob ein Anfänger auch nur ins Berichte-Repo melden kann, ohne Beitrag in Discord. Heute verlangt „✓ Fertig“ einen Link.
+
+**Fertig, wenn** Tests alle drei Antworten nachstellen und keiner davon einen Status an einen fremden Bericht schickt.
+
+## G236: „Weiter“ im Anfänger-Modus bleibt stumm
+
+Mittel.
+
+**Beobachtet:** Auf Spocks Rechner ohne Stellaris führte „Weiter ▶“ nach dem ersten Schritt nirgendwohin. „Gespielt im“ war leer.
+
+**Am Code:** `beginner.next` hält an, wenn Titel oder Beschreibung fehlen, der Ordner der Mod fehlt oder die Fassung nicht gewählt ist. Den Grund schreibt es nur klein und grau in die Zeile unten. Auf diesem Rechner war es **vermutlich** der fehlende Ordner der Mod. „Gespielt im“ wird aus dem neuesten Spielstand geraten, ohne Spielstände bleibt es leer.
+
+- Der Grund steht deutlich direkt am Feld, das Feld ist markiert und bekommt den Cursor. Das gilt für jede Bedingung.
+- **Melden geht auch ohne Stellaris und ohne die Mod auf dem Rechner.** Dann überspringt das Werkzeug die Suche und lässt Fassung und Version auswählen oder eintragen. Es sagt einmal, was dadurch fehlt.
+- Bei „Gespielt im“ steht ein Hinweis zum Auswählen, wenn es sich nicht erraten lässt.
+
+**Fertig, wenn** ein Test ganz ohne Ordner bis zum fertigen Bericht kommt.
+
+## G237: „Mit Claude analysieren“ in „Meldungen“ tut scheinbar nichts
+
+Klein bis mittel.
+
+**Beobachtet:** Grinsel hat Berichte aus dem Repo geholt, markiert und über zwanzigmal geklickt. Bei einem einzeln geöffneten Fall ging es.
+
+**Am Code:** `batch.split` überspringt alles, was nicht mehr Entwurf ist. Im Protokoll stand jedes Mal „Keiner der markierten Fälle lässt sich so analysieren: schon gemeldet.“ Das steht nur in der Zeile unten, er hat es nicht gesehen.
+
+- Der Grund kommt sichtbar, zum Beispiel als kleines Fenster beim Knopf. Bitte alle Stellen durchsehen, an denen ein Klick nur `var_info` setzt und sonst nichts geschieht.
+- **Gemeldete und geholte Fälle lassen sich auf Wunsch analysieren.** Für einen Entwickler ist genau das der Zweck. Nach einer Rückfrage, welche Fälle schon gemeldet sind. Status und Bericht bleiben unverändert, die Analyse kommt in den Fall. Bei einer neuen Analyse gilt dieselbe Rückfrage wie heute in `devtalk.py`.
+
+**Fertig, wenn** mehrere geholte Fälle nacheinander durchlaufen und kein Bericht sich dabei ändert.
+
+## G238: Falscher Hänger, und der Bericht darüber ist lückenhaft
+
+Klein bis mittel. Dazu gehört Issue #285 in diesem Repo.
+
+**Am Bericht gelesen:** Die 17 Sekunden waren sehr wahrscheinlich kein Hänger. Das Fenster stand in `filedialog.askopenfilename`, aufgerufen aus `beginner._pick_save`. Grinsel hatte „Anderen Spielstand wählen …“ gedrückt und die Dateiauswahl war offen. `winstate` hat das nicht erkannt („Fenster festgehalten nein“).
+
+- Eine offene Dateiauswahl oder Rückfrage ist kein Hänger. Das Werkzeug weiß selbst, wann es eine öffnet (`activity.new_show`), darauf kann sich `crash.py` stützen. War die Dateiauswahl wirklich langsam, soll es das auch so sagen.
+- **„Debug-Log nicht enthalten“** (Spock, er war sich nicht sicher): Unter „Last steps“ fehlen die Meldungen des Werkzeugs, weil sie Titel nennen können. Dadurch war im Bericht nicht zu sehen, warum G235 und G237 schiefgingen. Bitte die Meldungen mitgeben, Titel, Namen und Pfade darin ersetzt, zum Beispiel über feste Vorlagen. Außerdem die ganze Sitzung statt nur der letzten 40 Zeilen, soweit der Platz reicht.
+- „Fingerprint“ bleibt bei Hängern leer. Bitte auch dort füllen, oder die Überschrift weglassen.
+
+**Fertig, wenn** eine lange offene Dateiauswahl nichts mehr meldet, ein echter Hänger aber schon.
+
+## G239: Farbige Schilder hängen beim Scrollen hinterher
+
+Klein bis mittel.
+
+**Beobachtet:** In „Meldungen“ überlagern sich beim Scrollen kurz die farbigen Felder und die Zeilen darunter.
+
+**Am Code:** `look.Pills` legt für jede sichtbare Zeile ein eigenes `Label` über die Tabelle und setzt es nach dem Scrollen neu. Die Tabelle ist dann schon weiter. Die Marken der Ampel (`Dots`) arbeiten genauso.
+
+- Die Schilder laufen mit oder sind beim Scrollen kurz weg. Welche Lösung am saubersten ist, entscheidest du.
+- Alle drei Formen, 100 bis 150 %, mit Mausrad, Balken und Tasten. „Klassisch“ hat keine Schilder.
+
+**Fertig, wenn** beim Scrollen nie ein Schild auf der falschen Zeile steht. Die Probe unter Windows macht Spock.
+
+## G240: Die Fassung der Mod wird falsch erkannt
+
+Mittel. Grundlage für G249 und G250.
+
+**Beobachtet:** In Grinsels Bericht steht „287b59 (beta)“. 287b59 ist die veröffentlichte Fassung. Bei ihm liegt im Ordner `mod` die Fassung, die er in den Workshop lädt.
+
+**Am Code:** `locate.edition` entscheidet nur am Pfad: Alles außerhalb des Workshops gilt als Beta.
+
+- Die Fassung zu jedem Ordner ist einstellbar, der Vorschlag kommt weiter von selbst.
+- Passt die Version zu einer bekannten Veröffentlichung (die Liste führt das Berichte-Repo in `versions.json`), fragt das Werkzeug nach, statt „Beta“ zu schreiben.
+- Alles, was daran hängt, muss mitgehen: Berichte, Forum, Vergleich, Nachtesten.
+
+**Fertig, wenn** ein Ordner außerhalb des Workshops als öffentliche Fassung gelten kann und der Bericht das richtige Forum nennt.
+
+---
+
+# Teil B: Einfacher bedienen, KI frei wählen
+
+## G241: Der Anfänger-Modus bekommt einen klaren Schluss und eine Liste
+
+Mittel bis groß.
+
+- **Schluss:** Nach dem Melden gibt es heute kein „Beenden“, man müsste „＋ Neuer Bericht“ drücken. Gewünscht ist ein deutlicher Abschluss: „✓ Bericht abschließen“, danach die Liste der eigenen Meldungen mit dem neuen Bericht oben und „Noch einen Bericht schreiben“.
+- **„Meldungen“ auch für Anfänger:** eine einfache Liste mit Titel, Datum, Status und Link, dazu öffnen, Antwort der Entwickler und fehlende Berichte ins Berichte-Repo geben. Ohne KI, ohne Vorsortieren und Zusammenlegen.
+- **Verwerfen:** Ein Knopf „🗑 Verwerfen“ setzt den angefangenen Bericht auf null zurück, in allen Stufen. Mit Rückfrage, der Fall kommt in den Papierkorb. Ein schon gemeldeter Fall wird so nicht gelöscht, dann sagt der Knopf das.
+
+**Fertig, wenn** ein Anfänger ohne Anleitung vom ersten Feld bis zur Liste kommt und seinen Bericht dort wiederfindet.
+
+## G242: Mit der Tabulator-Taste ins nächste Feld
+
+Klein.
+
+In mehrzeiligen Feldern fügt Tab heute einen Tabulator ein. Am Code: `gui._textbox` hat keine Bindung für Tab.
+- Tab geht ins nächste, Umschalt + Tab ins vorige Feld, überall in der Reihenfolge, in der man liest. Im Editor der Testmod bleibt Tab ein Tabulator.
+- Auch durch Auswahllisten und Knöpfe, und der Cursor ist immer zu sehen.
+
+**Fertig, wenn** ein Test in jeder Stufe alle Felder in der richtigen Reihenfolge erreicht.
+
+## G243: Von selbst abgleichen
+
+Klein bis mittel.
+
+Heute gibt es nur „Beim Start nach neuen Meldungen sehen“ (`repo_at_start`), und das ist aus.
+- Einstellung mit zwei Teilen: **beim Start** und **alle …** mit Auswahl 30 Minuten, 6 Stunden, eigene Zahl, nie. Vorgabe: beim Start an, alle 30 Minuten an.
+- Es liest nur und zeigt die Zahl am Knopf. In Fälle übernommen wird weiter erst auf Klick.
+- Ohne Internet still. Nicht während einer Analyse. Kein Fenster drängt sich vor.
+- Wer das Werkzeug zum ersten Mal startet, erfährt in einem Satz, dass es die öffentliche Seite liest und wo man das abschaltet.
+
+## G244: Jeder wählt seine KI selbst
+
+Groß. **Für Spock, Grinsel und Russ sehr wichtig.**
+
+**Beobachtet:** Grinsel will keine lokale KI und hat mehrere andere. Russ benutzt ChatGPT. Das Werkzeug geht heute überall von „lokal zuerst, Claude danach“ aus.
+
+- **⚙ Einstellungen → KI, neu geordnet:** Liste aller KIs mit Zustand. Je KI ein Haken „benutzen“. Dazu eine Reihenfolge: Hauptkraft, danach Prüfer 1, 2 und 3. Der Rest richtet sich danach.
+- **„Ich benutze keine lokale KI“:** Dann verschwinden Ollama, lokale Knöpfe, Modellauswahl und die Hinweise, dass etwas fehlt, überall. Das Werkzeug startet Ollama auch nicht mehr von selbst.
+- **Knöpfe folgen der Auswahl:** Wo heute „Lokal analysieren“ und „Mit Claude analysieren“ steht, steht die gewählte Hauptkraft, die übrigen in einem Menü daneben. Bitte alle Stellen: Fehlersuche, Meldungen, Lokalisierung, Übersetzen, Bilder lesen, Fragen, Entwickler-Verlauf, Zusammenfassen, Editor der Testmod, Regelentwurf.
+- **MIDAS genauso:** Verdachtsfälle auch direkt mit Claude, ChatGPT oder einer anderen KI prüfen und von einer zweiten gegenprüfen lassen, ganz ohne lokale. Vorher steht da, wie viele Anfragen das werden. Anhalten und fortsetzen bleibt.
+- **Bleiben muss:** die Rückfrage vor jeder Anfrage, die Kontingent oder Geld kostet, je KI getrennt. Unbestätigtes wird weiter nicht gemeldet. Wer nichts umstellt, bei dem bleibt alles wie heute.
+- Steht im Code an vielen Stellen fest „claude“ oder „ollama“, bitte zuerst eine gemeinsame Stelle dafür schaffen, als eigenen Pull Request ohne sichtbare Änderung.
+
+**Fertig, wenn** Tests alle Bereiche einmal nur mit Claude, einmal nur mit ChatGPT, einmal nur lokal und einmal ohne KI durchlaufen, mit nachgestellten Antworten.
+
+## G245: ChatGPT direkt benutzen, nicht nur zum Einfügen
+
+Mittel. Baut auf G244 auf.
+
+**Weg:** Codex, das Programm von OpenAI, ähnlich wie Claude Code. Laut OpenAI (nachgesehen am 29.12.2026, https://learn.chatgpt.com/docs/non-interactive-mode.md) läuft `codex exec` ohne Rückfragen, darf von sich aus nur lesen, nimmt den Auftrag über die Standardeingabe (`codex exec -`), schreibt die Antwort mit `-o` in eine Datei oder mit `--json` als Ereignisse und braucht außerhalb eines Git-Ordners `--skip-git-repo-check`. **Bitte selbst noch einmal nachlesen,** ob das unter Windows so geht und welche ChatGPT-Konten es enthalten. Nach unserem Stand vom 27.12.2026 reicht das kostenlose Konto nicht.
+
+- Dieselben Grenzen wie bei Claude: nur lesen, nur Mod, Spiel und Fallordner, nichts aus Einstellungen oder Anweisungen im Mod-Ordner. Lässt sich das bei Codex nicht sicherstellen, bitte melden, bevor du es einbaust.
+- Anmelden macht der Nutzer in Codex selbst. Das Werkzeug fasst dessen Anmeldung nicht an.
+- „Antwort einfügen“ bleibt für alle ohne passendes Konto.
+- Grinsel erwähnte eine weitere KI, verstanden hat Spock „Astra“. **Bitte Grinsel fragen,** welche er benutzt, und kurz schreiben, ob sie sich genauso anbinden lässt.
+
+## G246: Zustand der KIs und Abbrechen auf einen Blick
+
+Klein bis mittel.
+
+- **Unten in der Leiste** steht jede KI, die man benutzen will, mit Zustand: bereit, oder rot mit „nicht verbunden“. Klick führt zur Einrichtung. Spock stellt sich vor, dass ChatGPT und Gemini bei ihm rot sind, weil sie nicht verbunden sind. Vorschlag: abgewählte KIs erscheinen nicht.
+- **Abbrechen, Anhalten, Verwerfen und Löschen** sind weinrot, überall gleich. Reines „Schließen“ bleibt neutral.
+- Mit „Bei Farbschwäche“ gilt die Ersatzfarbe. Zustand und Zweck stehen immer auch als Wort oder Zeichen da, nie nur als Farbe. Alle Farben des Werkzeugs auf Lesbarkeit prüfen.
+
+## G247: „Texte & Vorschau“ in der eigenen Sprache
+
+Mittel.
+
+**Am Code:** `textpage.py` kennt nur Englisch und Deutsch, bei den Feldern, in der Tabelle und in den gemerkten Entwürfen.
+- Neben Englisch steht die Sprache des Nutzers, wenn die Mod sie hat, sonst wählbar. Welche es gibt, weiß `loclang.available`.
+- Auch „Lokal übersetzen“, Suche, Sammlung, Testmod und Bugreport benutzen diese Sprache.
+- Angefangene deutsche Korrekturen bleiben beim Umschalten erhalten.
+
+**Fertig, wenn** ein Test mit Französisch und Russisch durchläuft und eine Sprache ohne Texte in der Mod verständlich abgelehnt wird.
+
+## G248: Kleines aus der Testliste
+
+Klein, ein gemeinsamer Pull Request.
+
+1. **Testplan, Notiz:** Das Feld hat fest drei Zeilen. Es soll sich nach oben und unten ziehen lassen, mit Rollbalken, und die Höhe merken.
+2. **Testplan, Spalte „Fall“:** zeigt, mit welchem Fall ein Punkt verknüpft ist.
+3. **„Kein Fehler, ein Vorschlag“** gibt es unter „💬 Entwickler …“, nicht aber in der Auswahl des Status, wo Spock gesucht hat. Bitte dort auch anbieten. Es soll in einem Zug den Falltyp auf Vorschlag ändern und, wenn man zustimmt, den Bericht im Berichte-Repo als Vorschlag kennzeichnen. „So gewollt“ allein sagt dafür zu wenig.
+4. **Treffer in der Fehlersuche:** Spock klickt auf einen Treffer, und der Text der Fundstelle erscheint nicht. Am Code sollte er unter „Fundstellen“ stehen, nachgestellt ist es nicht. Bitte auch mit einem geladenen Fall ohne neue Suche prüfen.
+5. **„Ausgezählt“** hat Spock nicht gefunden. Es kommt nur bei Situationen oder wenn nach „allen“ gefragt ist. Bitte dort, wo es kommt, deutlicher zeigen.
+6. **Leere Stellen erklären sich:** „↻ Neu bewerten“ erscheint nur, wenn es alte Läufe gibt, und „Antworten“ bleibt leer, wenn niemand aus dem Team geschrieben hat. Beides hielt Spock für Fehler. Ein Satz genügt: „Alle Läufe sind auf dem neuesten Stand.“ Bei „Antworten“ bitte auch prüfen, ob wirklich nichts übersehen wird.
+7. **Webseite:** auf langen Seiten ein Knopf „nach oben“.
+8. **Benchmarks:** Bei zwei Läufen mit gleichem Ergebnis war nicht zu erkennen, ob G233 etwas bringt. Bitte im Vergleich in einem Satz sagen: besser, schlechter oder kein Unterschied, und wie viele Aufgaben dafür zählen.
+
+---
+
+# Teil C: Für Entwickler
+
+## G249: „Ich bin Entwickler“
+
+Mittel. Baut auf G240 auf.
+
+- In den Einstellungen und beim ersten Start: Spieler, Beta-Tester oder Entwickler. Das ist unabhängig von Anfänger, Fortgeschritten und Experte.
+- Entwickler können zusätzliche Ordner angeben: den Entwicklungsstand (Repo oder Fork) und den Ordner, aus dem sie veröffentlichen. Dazu wie bisher Beta und Workshop.
+- Das Werkzeug liest in allen nur. `standfolder.forbidden`, `guard` und die Liste der erlaubten Ordner müssen die neuen kennen.
+- **Der Entwicklungsstand ist nicht öffentlich.** Adresse, Name und Inhalt dieses Repos kommen nie in Berichte, Problem-Meldungen oder dieses Repo.
+
+## G250: Beliebige Fassungen vergleichen
+
+Groß.
+
+**Beobachtet:** Unter „Mod-Versionen“ fand das Werkzeug bei Grinsel nichts. **Am Code:** Der Vergleich braucht einen `.git`-Ordner im eingestellten Mod-Ordner und vergleicht nur Stände daraus.
+
+- Links und rechts lässt sich jede Quelle wählen: Workshop, Veröffentlichungsordner, Beta, Entwicklungsstand, und wo es Git gibt, ein bestimmter Stand. Zum Beispiel: letzte Workshop-Version gegen letzten Entwicklungsstand. Ordner ohne Git werden Datei für Datei verglichen.
+- Entwickler-Repos haben andere Commit-Texte als die Beta. Dort Datum und Betreff zeigen statt eines Mod-Hashs. Zweige beachten.
+- Gibt es nichts zu vergleichen, sagt das Werkzeug, welcher Ordner fehlt, und führt dorthin.
+- **Zweck laut Grinsel:** Moderatoren in Discord sollen sehen, ob ein Fehler schon behoben ist, und in welcher Fassung. Darum eine kurze Zusammenfassung zum Kopieren, auf Englisch: Was ist neu, was ist behoben, was ist nur in der Entwicklung. Ist eine Quelle nicht öffentlich, steht eine Warnung dabei, bevor man kopiert.
+- Mit den Berichten verbinden: Welche betreffen geänderte Stellen? Geändert heißt nicht behoben, das muss dabeistehen.
+- Spock fragt, welche Zusatzinfos ein Vergleich noch bieten könnte. Bitte zwei oder drei Vorschläge im Rundenbrief, noch nicht bauen.
+
+**Fertig, wenn** ein Test zwei Ordner ohne Git, einen mit und einen ohne, und zwei Git-Stände vergleicht.
+
+## G251: Testpool
+
+Groß. Idee von Grinsel.
+
+Entwickler legen Testaufgaben in einen gemeinsamen Pool. Ein Tester nimmt sich eine, alle sehen dann „Spock testet das“, und sie steht in seinem Testplan.
+
+- **Ort:** das öffentliche Berichte-Repo, unter dem GitHub-Namen. Das ist die Empfehlung von Claude. Sagt Spock etwas anderes, steht es unten als Nachtrag. Andere Tester brauchen dafür keine Freischaltung.
+- Annehmen, zurückgeben, Ergebnis eintragen (passt, Fehler, nicht prüfbar). Aus „Fehler“ wird wie heute ein Entwurf.
+- Nichts geht ohne Klick hinaus. Nehmen zwei dieselbe Aufgabe, sehen beide es. Angenommene Aufgaben, bei denen sich nichts tut, werden nach einer Weile wieder frei.
+- Vorhandenes nutzen: `testplan.py` und die Testpläne, die das Berichte-Repo heute schon ausliefert.
+- **Bitte zuerst nur beschreiben,** wie es ablaufen soll und welche Änderung das Berichte-Repo braucht. Den Teil dort baut Claude von Spock. Erst nach Spocks Ja bauen.
+
+## G252: Zugang für KIs zum Nachsehen (MCP)
+
+Nur ein Vorschlag, **noch nicht bauen.**
+
+Grinsel hat „MCP-Debugging“ empfohlen: Eine KI wie Claude Code soll direkt ins Werkzeug sehen können. Bitte mit Grinsel klären, was genau er meint, und auf einer halben Seite schreiben: Nutzen, Aufwand, was die KI sehen dürfte und wie es sicher bleibt. Ausgangspunkt: nur auf diesem PC, nur lesen, ausgeschaltet als Vorgabe.
+
+---
+
+# Zum Schluss
+
+## G253: Du als Testnutzer
+
+Von Grinsel ausdrücklich gewünscht.
+
+Benutze das fertige Werkzeug einmal selbst wie ein Mensch, der es nicht kennt, nicht wie jemand, der den Code gelesen hat. Bitte mit Bildern vom Fenster ansehen, nicht nur mit Tests.
+
+1. **Anfänger** auf einem Rechner ohne Stellaris und ohne KI: vom ersten Start bis zum fertigen Bericht.
+2. **Beta-Tester** ohne lokale KI, nur mit ChatGPT.
+3. **Entwickler** mit mehreren KIs: Berichte holen, mehrere analysieren, zwei Fassungen vergleichen.
+4. **Nur mit der Tastatur,** und einmal mit „Bei Farbschwäche“.
+
+Je Rolle: Wo bliebst du hängen? Welcher Knopf gab keine Antwort? Was hieß anders als erwartet? Kleines gleich beheben, Größeres als Liste in den Rundenbrief. **Dabei nichts öffentlich absenden** und keine echten Fälle benutzen.
+
+Danach wie immer ein kurzer Blick auf die Sicherheit und eine kurze Testliste für Spock, das Wichtigste zuerst, Klick für Klick.
+
+**Nächste freie Nummer: G254.**
