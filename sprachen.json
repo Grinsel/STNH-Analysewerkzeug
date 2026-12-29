@@ -1599,10 +1599,6 @@
   "en": "⚠ Check the translation – game commands do not match: {}",
   "fi": "⚠ Tarkista käännös – pelikomennot eivät täsmää: {}"
  },
- "Übersetzungsvorschlag steht im Feld „Deutsch“ – bitte lesen und erst dann übernehmen.": {
-  "en": "The suggested translation is in the ‘German’ field – please read it before accepting.",
-  "fi": "Käännösehdotus on kentässä ”Saksa” – lue se ennen hyväksymistä."
- },
  "Erst links einen Text auswählen.": {
   "en": "First select a text on the left.",
   "fi": "Valitse ensin teksti vasemmalta."
@@ -1678,10 +1674,6 @@
  "Spielbefehle": {
   "en": "Game commands",
   "fi": "Pelikomennot"
- },
- "Deutsch und Englisch enthalten verschiedene Spielbefehle ([…], $…$, £…£, §):\n\n{}\n\nIm Spiel kann dadurch etwas fehlen. Trotzdem übernehmen?": {
-  "en": "German and English contain different game commands ([…], $…$, £…£, §):\n\n{}\n\nSomething may be missing in the game as a result. Accept anyway?",
-  "fi": "Saksan- ja englanninkielisessä tekstissä on eri pelikomennot ([…], $…$, £…£, §):\n\n{}\n\nPelistä voi siksi puuttua jotain. Hyväksytäänkö silti?"
  },
  "fehlt – im Spiel steht der Schlüssel oder nichts": {
   "en": "missing – the game shows the key or nothing",
@@ -9251,10 +9243,6 @@
   "en": "Copy key",
   "fi": "Kopioi avain"
  },
- "Deutschen Text kopieren": {
-  "en": "Copy German text",
-  "fi": "Kopioi saksankielinen teksti"
- },
  "Englischen Text kopieren": {
   "en": "Copy English text",
   "fi": "Kopioi englanninkielinen teksti"
@@ -14146,5 +14134,25 @@
  "{}: wird geprüft …": {
   "en": "{}: checking …",
   "fi": "{}: tarkistetaan …"
+ },
+ "Text kopieren: {}": {
+  "en": "Copy text: {}",
+  "fi": "Kopioi teksti: {}"
+ },
+ "Übersetzungsvorschlag steht im Feld „{}“ – bitte lesen und erst dann übernehmen.": {
+  "en": "The suggested translation is in the field “{}” – please read it before you use it.",
+  "fi": "Käännösehdotus on kentässä ”{}” – lue se ennen käyttöä."
+ },
+ "{} und Englisch enthalten verschiedene Spielbefehle ([…], $…$, £…£, §):\n\n{}\n\nIm Spiel kann dadurch etwas fehlen. Trotzdem übernehmen?": {
+  "en": "{} and English contain different game commands ([…], $…$, £…£, §):\n\n{}\n\nSomething may be missing in the game because of this. Use it anyway?",
+  "fi": "{} ja englanti sisältävät eri pelikomentoja ([…], $…$, £…£, §):\n\n{}\n\nPelistä voi sen vuoksi puuttua jotain. Käytetäänkö silti?"
+ },
+ "In deiner Sprache hat die Mod keine Texte. Neben Englisch steht darum: {}. Eine andere wählst du links am Feld.": {
+  "en": "The mod has no texts in your language. That is why this stands next to English: {}. You choose another one at the field on the left.",
+  "fi": "Modissa ei ole tekstejä sinun kielelläsi. Siksi englannin vieressä on: {}. Voit valita toisen vasemmalla kentän vierestä."
+ },
+ "Der Vorschlag ist in einer anderen Sprache als das Feld: {}. „Markierte als Textkorrektur speichern“ übernimmt ihn direkt, oder wähle diese Sprache in „Texte & Vorschau“.": {
+  "en": "The suggestion is in another language than the field: {}. “Save selected as text fix” uses it directly, or choose this language in “Texts & preview”.",
+  "fi": "Ehdotus on eri kielellä kuin kenttä: {}. ”Tallenna valitut tekstikorjauksina” käyttää sen suoraan, tai valitse tämä kieli kohdassa ”Tekstit ja esikatselu”."
  }
 }

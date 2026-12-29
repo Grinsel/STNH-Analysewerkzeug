@@ -378,3 +378,11 @@ Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergr�
 - **Leiste unten:** jede KI, die man benutzt, mit Zeichen und Wort: „● Claude: bereit“ oder rot „○ ChatGPT: nicht verbunden“. Bei Ollama steht wie bisher genauer, was ist. Ein Klick führt zum passenden Schritt der Einrichtung. Abgewählte stehen nicht da, so wie ihr es vorschlagt. Im schmalen Fenster stehen nur Zeichen und Name, der ganze Satz kommt beim Darüberfahren.
 - **Weinrot** sind überall Abbrechen, Anhalten, Verwerfen und Löschen (31 Knöpfe). „Schließen“ bleibt neutral, ebenso ✕ zum Herausnehmen eines Anhangs und „Alle Filter löschen“, denn da geht nichts verloren. Ein Test findet jeden neuen Knopf dieser Art, der die Farbe nicht hat.
 - **Bei Farbschwäche** gilt dasselbe dunkle Violett wie beim Schild „abgelehnt“. Alle Farben des Werkzeugs sind auf Lesbarkeit nachgerechnet, die neuen Knöpfe mit einem Kontrast von mindestens 7 zu 1.
+
+### G247 (1.245.0)
+
+- Neben Englisch steht die Sprache des Nutzers, wenn die Mod sie hat, sonst Deutsch. Links am Feld lässt sich jede andere wählen, die die Mod mitbringt. Finnisch, Italienisch und Walisisch kennt Stellaris nicht, dort steht das als Satz auf der Startseite des Reiters.
+- Suche, Vorschläge beim Tippen, Übersetzen, Sammlung, die Textfelder der Testmod und der Bugreport benutzen dieselbe Sprache. Beim Übersetzen bekommt die KI Beispiele in dieser Sprache.
+- Angefangenes bleibt je Sprache erhalten. Wer von Deutsch auf Französisch und zurück schaltet, findet seinen deutschen Text wieder.
+- **Vorschläge aus einer Analyse** nennen Texte nur auf Deutsch und Englisch. Steht eine andere Sprache daneben, sagt das Werkzeug das, statt den deutschen Vorschlag still fallen zu lassen.
+- Der Test läuft mit Französisch und Russisch durch.

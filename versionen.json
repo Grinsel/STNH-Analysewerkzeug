@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.245.0",
+  "datum": "30.12.2026",
+  "de": [
+   "„Texte & Vorschau“ zeigt neben Englisch deine eigene Sprache, wenn die Mod sie hat. Eine andere wählst du am Feld. Suche, Übersetzen, Sammlung, Testmod und Bugreport benutzen sie mit. Angefangene Korrekturen bleiben beim Umschalten erhalten."
+  ],
+  "en": [
+   "“Texts & preview” shows your own language next to English if the mod has it. You choose another one at the field. Search, translation, collection, test mod and bug report use it too. Corrections you have started stay when you switch."
+  ],
+  "fi": [
+   "”Tekstit ja esikatselu” näyttää englannin vieressä oman kielesi, jos modissa on se. Toisen valitset kentän vierestä. Haku, kääntäminen, kokoelma, testimodi ja vikaraportti käyttävät samaa kieltä. Aloitetut korjaukset säilyvät vaihdettaessa."
+  ]
+ },
+ {
   "version": "1.244.0",
   "datum": "30.12.2026",
   "de": [

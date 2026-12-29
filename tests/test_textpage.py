@@ -12,6 +12,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import scanner  # noqa: E402
 import textdrafts  # noqa: E402
+import textpage  # noqa: E402
 import textquick  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -109,6 +110,80 @@ class InTheTool(AppCase):
 
     def shown(self) -> str:
         return self.page.view.get("1.0", "end")
+
+    FR = {"fleet_trace": "Suivre les déploiements", "fleet_other": "Flotte", "ship_a": "Flotte de vaisseaux", "same": "Warp Core Breach now"}
+    RU = {"fleet_trace": "Отследить флот", "fleet_other": "Флот"}
+
+    def more_languages(self, **texts):
+        for lang, rows in texts.items():
+            d = Path(self.app.cfg["mod_root"]) / "localisation" / lang
+            d.mkdir(parents=True, exist_ok=True)
+            (d / f"a_l_{lang}.yml").write_text(f"l_{lang}:\n" + "".join(f' {k}:0 "{t}"\n' for k, t in rows.items()), encoding="utf-8-sig")
+        self.app._refresh_loc_langs()
+        self.page._show_lang()
+
+    def choose(self, lang):
+        self.page.cmb_lang.current(self.app.loc_langs.index(lang))
+        self.page._lang_chosen()
+        self.wait(lambda: not self.app._busy)
+        self.app.update()
+
+    def test_beside_english_stands_any_language_of_the_mod(self):
+        app, page = self.app, self.page
+        self.more_languages(french=self.FR, russian=self.RU)
+        self.search("fleet")
+        self.type_("german", "Meine Flotte")
+        for lang, texts, code in (("french", self.FR, "FR"), ("russian", self.RU, "RU")):
+            self.choose(lang)
+            self.assertEqual((page.lang, page.key, page._value(lang)), (lang, "fleet_other", texts["fleet_other"]))      # derselbe Eintrag, andere Sprache
+            self.search(texts["fleet_trace"][:9])                                # auch die Suche kennt sie
+            self.assertEqual((page.key, page._value(lang)), ("fleet_trace", texts["fleet_trace"]))
+            self.assertIn(f"{code}  ", self.shown())
+            page.var_prob.set(True)
+            self.search("quantum")
+            page.var_prob.set(False)
+            self.assertEqual(page.tree.set(page.tree.selection()[0], "status"), f"{code} fehlt")
+            self.type_(lang, f"Neu {code}")
+            asked = []
+            app._engines = (["m"], True)
+            with mock.patch.object(app, "_run_ollama", lambda prompt, *a: asked.append(prompt) or f"Text {code}"), mock.patch.object(app, "_ollama_unload", lambda *a: None), mock.patch("gui.stellaris_running", lambda: False):
+                page.translate()
+                self.wait(lambda: not app._busy)
+            self.assertEqual(page._value(lang), f"Text {code}")
+            self.assertIn({"FR": "French", "RU": "Russian"}[code], asked[0])
+            self.assertNotIn("Flotte\"", asked[0].split("Englisch:")[0] if code == "RU" else "")      # keine deutschen Beispiele
+        self.choose("german")
+        self.search("fleet")
+        self.assertEqual(page._value("german"), "Meine Flotte")                 # Angefangenes ist noch da
+        self.assertEqual(page.drafts.texts["only_en"], {"french": "Text FR", "russian": "Text RU"})      # und die anderen Sprachen auch
+
+    def test_collected_and_reported_in_the_chosen_language(self):
+        app, page = self.app, self.page
+        self.more_languages(french=self.FR)
+        self.choose("french")
+        self.search("fleet")
+        self.type_("french", "Flottes")
+        with mock.patch("textpage.messagebox.askyesno", return_value=True), mock.patch.object(app.testmod_page, "_ensure", lambda: page.tm.setup() or True):
+            page.save()
+        self.assertEqual(page.tm.loc_entries(), {"fleet_other": {"french": "Flottes"}})
+        self.assertIn("FR: Flottes", page.lst.get(0))
+        self.assertIn("Französisch", app.testmod_page.lbl_lang.cget("text"))
+        app.testmod_page.var_key.set("fleet_trace")
+        app.testmod_page.load_loc()
+        self.assertEqual(app.testmod_page.var_de.get(), self.FR["fleet_trace"])
+        page.to_report()
+        r = app.report_page
+        self.assertEqual(r.vars["what_where"].get(), "localisation/french")
+        self.assertIn("a_l_french.yml", r.txt["problem"].get("1.0", "end"))
+        self.assertIn('fleet_other:0 "Flottes"', r.txt["fix"].get("1.0", "end"))
+
+    def test_which_language_comes_first(self):
+        pick = textpage.loclang.pick
+        self.assertEqual([pick(c, there, own) for c, there, own in (({}, ["german", "french"], "fr"), ({}, ["german", "french"], "fi"), ({"texts_lang": "russian"}, ["german", "russian"], "fr"), ({"texts_lang": "weg"}, ["german"], "de"), ({}, ["polish"], "de"), ({}, [], "de"))],
+                         ["french", "german", "russian", "german", "polish", "german"])
+        with mock.patch.object(textpage, "current_language", lambda: "fi"):
+            self.page._welcome()
+        self.assertIn("In deiner Sprache hat die Mod keine Texte", self.shown())
 
     def test_help_until_something_is_chosen(self):
         self.assertIn("In die Sammlung", self.shown())
