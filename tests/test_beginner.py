@@ -85,11 +85,12 @@ class Beginner(AppCase):
                                     ("text", lambda: None, lambda: app._set_text(b.txt, "Nothing there"))):
             before()
             b.go(0)
-            b.btn_next.invoke()
             head, field = b.needs[name]
+            with mock.patch.object(field, "focus_set") as there:                              # im unsichtbaren Fenster gibt es keine Schreibmarke
+                b.btn_next.invoke()
+            there.assert_called_once()
             self.assertEqual((b.step, b._needed), (0, name))
             self.assertIn("⚠", str(head.cget("text")))
-            self.assertEqual(str(app.focus_lastfor()), str(field))
             after()
             b._fine()
             self.assertNotIn("⚠", str(head.cget("text")))
