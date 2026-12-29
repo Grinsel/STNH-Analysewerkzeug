@@ -177,3 +177,4 @@ Was du dafür einschalten musst, steht am Ende unter „Dateien für .github“.
 - Italienisch: 1.223.0, 72 neue Texte der Oberfläche
 - Spanisch: 1.224.0, 72 neue Texte der Oberfläche
 - Portugiesisch (Brasilien): 1.225.0, 72 neue Texte der Oberfläche
+- Polnisch: 1.226.0, 72 neue Texte der Oberfläche
