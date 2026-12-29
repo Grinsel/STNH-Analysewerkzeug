@@ -52,6 +52,12 @@ class TheList(unittest.TestCase):
         self.assertEqual(english.unmask("The key ⟦0⟧ shows ⟦1⟧", english.marks(masked), store), "The key `a_b` shows „Sprung“")
         self.assertEqual([english.unmask(x, english.marks(masked), store) for x in ("The key ⟦0⟧", "", None, 5)], [""] * 4)
         self.assertFalse(english.worth("⟦0⟧ 12"))
+        self.assertTrue(english.worth("Не хватает названия"))                                  # nicht nur lateinische Buchstaben
+        store = []
+        self.assertEqual((english.mask("Le texte « Signal » manque, «Сигнал» тоже", store), store), ("Le texte ⟦0⟧ manque, ⟦1⟧ тоже", ["« Signal »", "«Сигнал»"]))
+        for code, name in (("ru", "German (or Russian)"), ("de", "German (or Finnish)"), ("en", "German (or Finnish)")):
+            with mock.patch.object(english.lang, "current", code):
+                self.assertIn(name, english.prompt({"title": "x"}))
 
 
 class Following(AppCase):

@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.218.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Alle drei Anleitungen gibt es jetzt auch auf Englisch, mit Bildern der englischen Oberfläche.",
+   "„Felder ins Englische“ versteht jetzt auch Texte in der Sprache, die unter ⚙ Einstellungen gewählt ist, zum Beispiel Russisch."
+  ],
+  "en": [
+   "All three guides are now also available in English, with pictures of the English interface.",
+   "“Fields into English” now also understands texts in the language chosen under ⚙ Settings, for example Russian."
+  ],
+  "fi": [
+   "Kaikki kolme ohjetta ovat nyt saatavilla myös englanniksi, kuvissa on englanninkielinen käyttöliittymä.",
+   "Kenttien kääntäminen englanniksi ymmärtää nyt myös tekstejä kielellä, joka on valittu kohdassa ⚙ Asetukset, esimerkiksi venäjäksi."
+  ]
+ },
+ {
   "version": "1.217.0",
   "datum": "29.12.2026",
   "de": [

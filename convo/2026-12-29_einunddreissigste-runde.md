@@ -159,3 +159,11 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Nicht geprüft:** die Seite auf einem echten Handy. Angesehen habe ich sie in Chrome, breit und schmal.
 
 Was du dafür einschalten musst, steht am Ende unter „Dateien für .github“.
+
+### G228: Alles übersetzt (ab 1.218.0)
+
+**Zuerst Englisch (1.218.0):** alle drei Anleitungen unter `anleitung/en/`, mit Bildern der englischen Oberfläche. Alle anderen Sprachen zeigen dieselben Bilder.
+
+- **Der Test aus G222 gilt jetzt je Sprache und ist strenger:** Je Abschnitt müssen genau dieselben Knöpfe vorkommen, und zwar mit dem Namen, den sie im Werkzeug in dieser Sprache haben. Dazu gleich viele Listenpunkte, Nummern, Tabellenzeilen und Bilder, und derselbe Code.
+- **Beim Übersetzen gefunden und behoben:** „🌐 Felder ins Englische“ ging nur von Deutsch oder Finnisch aus. Bei russischem Text sagte es sogar „Nichts zu übersetzen“. Jetzt nennt der Auftrag an die lokale KI auch die eingestellte Sprache. Wie gut das Ergebnis ist, ist nur für Deutsch ausprobiert.
+- **Bekannte Grenze:** Die Ampel erkennt weiter nur deutschen Text im Bericht, keinen in anderen Sprachen. Die Anleitungen sagen das so.

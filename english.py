@@ -11,8 +11,10 @@ import json
 import re
 import urllib.request
 
+import lang
+
 # Die Längen sind begrenzt: Ein Text aus lauter öffnenden Zeichen hielte das Werkzeug sonst minutenlang an
-PROTECT = re.compile(r"```.{0,20000}?```|`[^`\n]{1,2000}`|„[^“”\n]{0,2000}[“”]|»[^«\n]{0,2000}«|“[^”\n]{0,2000}”|\"[^\"\n]{1,2000}\"", re.S)
+PROTECT = re.compile(r"```.{0,20000}?```|`[^`\n]{1,2000}`|„[^“”\n]{0,2000}[“”]|»[^«\n]{0,2000}«|«[^»\n]{0,2000}»|“[^”\n]{0,2000}”|\"[^\"\n]{1,2000}\"", re.S)
 MARK = re.compile(r"⟦(\d+)⟧")
 
 
@@ -29,7 +31,7 @@ def marks(masked: str) -> list[str]:
 
 def worth(masked: str) -> bool:
     """Gibt es außer Marken und Zahlen überhaupt etwas zu übersetzen?"""
-    return re.search(r"[A-Za-zÄÖÜäöüß]{2,}", MARK.sub("", masked)) is not None
+    return re.search(r"[^\W\d_]{2,}", MARK.sub("", masked)) is not None
 
 
 def unmask(answer, tokens: list[str], store: list[str]) -> str:
@@ -39,10 +41,14 @@ def unmask(answer, tokens: list[str], store: list[str]) -> str:
     return MARK.sub(lambda m: store[int(m.group(1))], answer).strip()
 
 
+# Sprache der Oberfläche auf Englisch: In ihr schreibt der Tester vermutlich. Gemessen ist nur Deutsch
+WRITTEN = {"fi": "Finnish", "fr": "French", "es": "Spanish", "it": "Italian", "pt": "Brazilian Portuguese", "pl": "Polish", "ru": "Russian", "cy": "Welsh"}
+
+
 def prompt(fields: dict[str, str]) -> str:
-    return ("Translate the values of this JSON from German (or Finnish) to clear, concise British English for a bug report in the "
+    return (f"Translate the values of this JSON from German (or {WRITTEN.get(lang.current, 'Finnish')}) to clear, concise British English for a bug report in the "
             "Discord forum of the Stellaris mod 'Star Trek New Horizons'. Markers like ⟦0⟧ stand for code or "
-            "quoted German in-game text: copy every marker exactly once, unchanged, at the matching place. "
+            "quoted in-game text: copy every marker exactly once, unchanged, at the matching place. "
             "Keep file paths, keys, event IDs and [commands] unchanged. Do not add information. "
             "Keep 'title' under 80 characters. Return ONLY the JSON with the same keys.\n\n"
             + json.dumps(fields, ensure_ascii=False, indent=1))
