@@ -276,7 +276,7 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - **Vor dem Absenden** fragt das Werkzeug, wenn unter dem Link ein Bericht mit anderem Titel steht. Drei Antworten: „Gehört dazu“, „Falscher Link“, „Trotzdem einen eigenen Bericht anlegen“. Bis dahin ist nichts gemeldet, und das steht auch so da. Der eigene Bericht geht ohne den Discord-Link hinaus, sonst stünden im Repo zwei Berichte zum selben Beitrag.
 - **Schon beim Eintragen** kommt die Warnung, im Anfänger-Modus und im Bugreport. Sie kennt nur, was der letzte Abgleich geholt hat. Ohne Abgleich fragt das Werkzeug erst beim Absenden, dann mit frischer Liste von GitHub. Mit G243 wird das besser.
 - **Kein Status an fremde Berichte:** gilt für den Knopf im Bugreport, den Abgleich, „Das ist ein Vorschlag“ und Nachtests. Nachmeldungen gehen nach „Gehört dazu“ weiter hinaus, sonst steht eine Warnung mit dem Titel des Berichts davor. Geholte Berichte bleiben, wie sie waren, ein Entwickler setzt dort weiter den Status.
-- **Ältere Fälle** wie der von Grinsel werden erkannt, wenn weder Titel noch Melder passen. Dann steht die Frage im Bugreport.
+- **Ältere Fälle** wie der von Grinsel werden erkannt, wenn weder Titel noch Melder passen und kein Schlüssel und keine Event-ID gemeinsam ist. Dann steht die Frage im Bugreport.
 - **Lösen:** „Vom Bericht lösen …“ im Bugreport. Im Anfänger-Modus steht „Falscher Link“ in der Frage.
 - **Ohne Discord:** neuer Knopf im Anfänger-Modus, „🌐 Ohne Discord: nur ins Berichte-Repo melden …“.
 - **Mehrere auf einmal melden:** Fälle mit fremdem Link werden ausgelassen, mit Grund in der Zeile.

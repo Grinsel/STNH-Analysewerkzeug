@@ -419,7 +419,8 @@ class Out(signwin.Signing, tk.Toplevel):
             return
         body = "\n\n".join(x for x in (tellrepo.calm(self.outgoing()), self.order()) if x)
         other = whose.strange(self.app, self.case)
-        ask = [f"⚠ {tr('Das ist der Bericht von jemand anderem:')} {other['title']}"] * bool(other and self._belongs() != whose.OTHER) + ["⚠ Vielleicht steht das schon dort."] * (self.var_repo.get() or self.unsure) + ["⚠ Dein Benutzername kommt im Text vor."] * tellrepo.named(body) + ["⚠ Ein Teil ist noch deutsch."] * bool(rp.german_left(body))
+        ask = [f"⚠ {tr('Das ist der Bericht von jemand anderem:')} {other['title']}"] if other and self._belongs() != whose.OTHER else []
+        ask += ["⚠ Vielleicht steht das schon dort."] * (self.var_repo.get() or self.unsure) + ["⚠ Dein Benutzername kommt im Text vor."] * tellrepo.named(body) + ["⚠ Ein Teil ist noch deutsch."] * bool(rp.german_left(body))
         if not messagebox.askyesno("Ins Berichte-Repo", "\n\n".join([f"Diesen Text öffentlich unter Bericht Nr. {no} schreiben, unter deinem GitHub-Namen?", *ask, body[:700] + (" …" if len(body) > 700 else "")]),
                                    icon="warning" if ask else "question", default="no" if ask else "yes", parent=self):
             return

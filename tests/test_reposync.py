@@ -121,7 +121,7 @@ class InTheTool(AppCase):
     def make(self, i, status, link):
         f = self.app.CASES / f"2026-12-01_10000{i}.json"
         self.app.CASES.mkdir(exist_ok=True)
-        f.write_text(json.dumps({"title": f"Fall {i}", "desc": "x", "status": status, "link": link}), encoding="utf-8")
+        f.write_text(json.dumps({"title": f"Fall {i}", "desc": "x", "status": status, "link": link, "bugreport": {"vars": {"title": f"Fall {i}", "title_en": f"Bericht {i}"}, "txt": {}}}), encoding="utf-8")
         return f
 
     def wait(self, ready):

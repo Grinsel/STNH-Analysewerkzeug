@@ -113,7 +113,7 @@ class Many(AppCase):
     def test_one_after_the_other_and_nothing_twice(self):
         for n in range(4):
             self.case(n)
-        self.repo.rows.append({"number": 7, "body": f"<!-- report x -->\n### Discord\n\n{POST.format(2)}\n"})      # vom Import angelegt
+        self.repo.rows.append({"number": 7, "title": "Case 2", "body": f"<!-- report x -->\n### Discord\n\n{POST.format(2)}\n"})      # vom Import angelegt
         self.app._load_case(self.app.CASES / "2026-12-01_100001.json")
         self.app.txt_desc.insert("end", " eben getippt")
         w = self.window()

@@ -160,6 +160,9 @@ class InTheTool(AppCase):
         app._sent = True
         self.know(title="Borg text missing")
         self.assertTrue(self.offers()[0])
+        self.know()
+        app.repo.links[POST]["names"] = ["sth_borg.7"]                             # derselbe Schlüssel, anderer Titel
+        self.assertTrue(self.offers()[0])
         app.repo.me = "Someone"
         self.know(title="Titel dort geändert")
         self.assertTrue(self.offers()[0])

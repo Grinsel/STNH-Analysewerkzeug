@@ -1,7 +1,8 @@
 """
 Wem gehört der Bericht, auf den ein Fall zeigt? Ein Link zum falschen Beitrag führt sonst still zu einem fremden Bericht, und der eigene Status landet dort.
 
-  Im Fall steht dazu „belongs“: OWN = der eigene Bericht, OTHER = ein fremder, zu dem dieser Fall gehört. Leer = nie gefragt, dann entscheiden Titel und Melder.
+  Im Fall steht dazu „belongs“: OWN = der eigene Bericht, OTHER = ein fremder, zu dem dieser Fall gehört. Leer = nie gefragt, dann entscheiden Titel, Melder und
+  gemeinsame Event-IDs und Schlüssel.
 
   alike    derselbe Titel? Groß und klein, Satzzeichen und „[Bug]“ zählen nicht
   strange  der fremde Bericht zu einem Fall. Dorthin geht nie ein Status
@@ -42,9 +43,10 @@ def said(no: int, title: str, who: str) -> str:
 def _about(app, case: str) -> dict | None:
     if case == app.case_id(create=False):
         page = app.report_page
-        return {"titles": (app._case_title(), page.vars["title"].get(), page.vars["title_en"].get()), "link": page._saved_link, "report": app._report, "sent": app._sent, "belongs": app._belongs}
+        return {"titles": (app._case_title(), page.vars["title"].get(), page.vars["title_en"].get()), "link": page._saved_link, "report": app._report, "sent": app._sent, "belongs": app._belongs,
+                "names": set(cs.case_names({"desc": "\n".join((app.txt_desc.get("1.0", "end"), page.vars["title"].get(), page.vars["title_en"].get(), page.vars["recent_event"].get()))}))}
     c = next((c for c in app.known_cases if c.id == case), None)
-    return c and {"titles": (c.title, c.forum), "link": c.link, "report": c.report, "sent": c.sent, "belongs": c.belongs}
+    return c and {"titles": (c.title, c.forum), "link": c.link, "report": c.report, "sent": c.sent, "belongs": c.belongs, "names": c.words}
 
 
 def strange(app, case: str) -> dict | None:
@@ -59,7 +61,7 @@ def strange(app, case: str) -> dict | None:
     row = next((v for v in app.repo.links.values() if v["no"] == no), None)
     if x["belongs"] == OTHER:
         return row or {"no": no, "title": "", "who": ""}
-    if not row or row.get("who") and str(row["who"]).lower() == app.repo.me.lower() or alike(row.get("title", ""), *x["titles"]):
+    if not row or row.get("who") and str(row["who"]).lower() == app.repo.me.lower() or alike(row.get("title", ""), *x["titles"]) or set(row.get("names") or ()) & x["names"]:
         return None
     return row
 
