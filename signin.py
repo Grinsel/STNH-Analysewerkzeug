@@ -18,13 +18,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import ourrepo
 from online import NotThere
 
 CLIENT = "Iv23liD122zn4e0kYND8"                  # Kennung der GitHub-App von Spock. Sie ist öffentlich, ein „Client secret“ gibt es hier nicht
 REPO = "Spock55000/stnh-reports"
-TOOL = "Spock55000/STNH-Analysewerkzeug"         # Berichte über das Werkzeug selbst (troublewin.py)
+TOOL = ourrepo.NAME                              # Berichte über das Werkzeug selbst (troublewin.py)
 API = f"https://api.github.com/repos/{REPO}"
-TOOL_API = f"https://api.github.com/repos/{TOOL}"
+TOOL_API = ourrepo.API
 OURS = (API, TOOL_API)
 CODE, TOKEN, ME = "https://github.com/login/device/code", "https://github.com/login/oauth/access_token", "https://api.github.com/user"
 PLACE = "https://github.com/login/device"        # nur diese Seite wird geöffnet, egal was die Antwort nennt

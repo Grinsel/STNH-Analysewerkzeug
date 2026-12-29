@@ -6,7 +6,7 @@ A.R.G.U.S. (Automated Report Generator & Unified Scanner) helps you report bugs 
 
 The easiest way is the ready-made package, which means you don't have to install anything:
 
-1. Open [the page with the ready-made packages](https://github.com/Spock55000/STNH-Analysewerkzeug/releases/latest) and download `ARGUS_….zip`.
+1. Open [the page with the ready-made packages](https://github.com/Spock55000/STNH-ARGUS/releases/latest) and download `ARGUS_….zip`.
 2. Right-click the file and choose “Extract All …”. Pick a folder in your Documents, not “Program Files”: the tool isn't allowed to save anything there.
 3. In the ARGUS folder, double-click `_ARGUS_START.bat`, the first file below the folders. If Windows asks whether the file may be run, that's because it isn't signed.
 
@@ -14,7 +14,7 @@ Later you get new versions under **⚙ Settings** at “Maintenance” with **�
 
 If there is no package there yet, or you'd like to use your own Python:
 
-1. Open [the tool's page](https://github.com/Spock55000/STNH-Analysewerkzeug), click “Code” and then “Download ZIP”.
+1. Open [the tool's page](https://github.com/Spock55000/STNH-ARGUS), click “Code” and then “Download ZIP”.
 2. Right-click the file and choose “Extract All …”. Pick a folder you're allowed to save in, for example in your Documents.
 3. In the new folder, double-click `Starten.bat`.
 4. If the free program Python is missing, the window tells you and, after a key press, opens the page for it. Install Python 3.12 or newer. If it asks about “Add python.exe to PATH”, tick the box. Then double-click `Starten.bat` again.

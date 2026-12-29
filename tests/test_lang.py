@@ -139,7 +139,7 @@ class InTheTool(AppCase):
         self.assertIn("German original", win.out.get("1.0", "end"))
         with mock.patch.object(wrongtext.webbrowser, "open") as go:
             win.browser()
-        self.assertTrue(go.call_args[0][0].startswith("https://github.com/Spock55000/STNH-Analysewerkzeug/issues/new?"))
+        self.assertTrue(go.call_args[0][0].startswith("https://github.com/Spock55000/STNH-ARGUS/issues/new?"))
         self.assertNotIn("Kiinni", go.call_args[0][0])
         win.destroy()
         w.close()

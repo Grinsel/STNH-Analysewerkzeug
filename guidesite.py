@@ -22,12 +22,14 @@ import sys
 import urllib.parse
 from pathlib import Path
 
+import ourrepo
+
 ROOT = Path(__file__).resolve().parent
 GUIDES, OWN = ROOT / "anleitung", ROOT / "anleitung" / "seite"
 LEVELS = {"anfaenger": "Anfänger", "fortgeschritten": "Fortgeschritten", "experte": "Experte"}
 BUILT_ON = {"experte": "fortgeschritten"}         # diese Anleitung ergänzt nur die andere, deren Kapitel stehen darum mit im Inhaltsverzeichnis
 LANGUAGES = {"de": "Deutsch", "en": "English", "fr": "Français", "fi": "Suomi", "es": "Español", "it": "Italiano", "pt": "Português (Brasil)", "pl": "Polski", "ru": "Русский", "cy": "Cymraeg"}      # Reihenfolge der Auswahl. Klingonisch hat keine eigene Anleitung
-HOME, REPORTS = "https://github.com/Spock55000/STNH-Analysewerkzeug", "https://spock55000.github.io/stnh-reports/"
+HOME, REPORTS = ourrepo.HOME, ourrepo.PAGES + "/stnh-reports/"
 POLICY = "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
 AI_MADE = "Mit KI übersetzt, nicht von Muttersprachlern geprüft."
 

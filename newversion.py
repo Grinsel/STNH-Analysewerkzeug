@@ -32,13 +32,14 @@ from tkinter import messagebox, ttk
 import guard
 import lang
 import online
+import ourrepo
 from lang import num, tr
 
 HERE = Path(__file__).resolve().parent
 LIST, TOP, START, STAGE, KEPT = "paket.json", "ARGUS/", "ARGUS.bat", "_neu", "_sicherung_"
-API = "https://api.github.com/repos/Spock55000/STNH-Analysewerkzeug/releases/latest"
-NOTES = "https://raw.githubusercontent.com/Spock55000/STNH-Analysewerkzeug/v{}/versionen.json"      # dieselbe Datei wie im Paket, an der Marke der Veröffentlichung
-FILES = "https://github.com/Spock55000/STNH-Analysewerkzeug/releases/download/"
+API = ourrepo.API + "/releases/latest"
+NOTES = ourrepo.RAW + "/v{}/versionen.json"      # dieselbe Datei wie im Paket, an der Marke der Veröffentlichung
+FILES = ourrepo.HOME + "/releases/download/"
 HOSTS = (FILES, "https://release-assets.githubusercontent.com/", "https://objects.githubusercontent.com/")      # dorthin leitet GitHub beim Laden weiter
 BIGGEST, UNPACKED = 80 << 20, 400 << 20
 LINES, LONG = 60, 600                             # so viele Zeilen zeigt „Was ist neu?“ höchstens, und so lang darf eine sein

@@ -6,7 +6,7 @@ A.R.G.U.S. (Automated Report Generator & Unified Scanner) hilft dir, Fehler in d
 
 Am einfachsten geht es mit dem fertigen Paket, dafür musst du nichts installieren:
 
-1. Öffne [die Seite mit den fertigen Paketen](https://github.com/Spock55000/STNH-Analysewerkzeug/releases/latest) und lade `ARGUS_….zip`.
+1. Öffne [die Seite mit den fertigen Paketen](https://github.com/Spock55000/STNH-ARGUS/releases/latest) und lade `ARGUS_….zip`.
 2. Rechtsklick auf die Datei, „Alle extrahieren …“. Wähle einen Ordner in deinen Dokumenten, nicht „Programme“: Dort darf das Werkzeug nichts speichern.
 3. Doppelklicke im Ordner ARGUS auf `_ARGUS_START.bat`, die erste Datei unter den Ordnern. Fragt Windows, ob die Datei gestartet werden darf, liegt das daran, dass sie nicht unterschrieben ist.
 
@@ -14,7 +14,7 @@ Neue Versionen holst du später unter **⚙ Einstellungen** bei „Wartung“ mi
 
 Steht dort noch kein Paket, oder möchtest du dein eigenes Python benutzen:
 
-1. Öffne [die Seite des Werkzeugs](https://github.com/Spock55000/STNH-Analysewerkzeug), klicke auf „Code“ und dann auf „Download ZIP“.
+1. Öffne [die Seite des Werkzeugs](https://github.com/Spock55000/STNH-ARGUS), klicke auf „Code“ und dann auf „Download ZIP“.
 2. Rechtsklick auf die Datei, „Alle extrahieren …“. Wähle einen Ordner, in dem du speichern darfst, zum Beispiel in deinen Dokumenten.
 3. Doppelklicke im neuen Ordner auf `Starten.bat`.
 4. Fehlt das kostenlose Programm Python, sagt das Fenster es und öffnet nach einem Tastendruck die Seite dafür. Installiere Python 3.12 oder neuer. Fragt es nach „Add python.exe to PATH“, kreuze das an. Danach `Starten.bat` noch einmal doppelklicken.

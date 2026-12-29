@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.230.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Das Repo des Werkzeugs heißt jetzt STNH-ARGUS. Alle Verweise und die Webseite der Anleitungen führen dorthin."
+  ],
+  "en": [
+   "The tool's repo is now called STNH-ARGUS. All links and the website of the guides lead there."
+  ],
+  "fi": [
+   "Työkalun repo on nyt nimeltään STNH-ARGUS. Kaikki linkit ja ohjeiden verkkosivu johtavat sinne."
+  ]
+ },
+ {
   "version": "1.229.0",
   "datum": "29.12.2026",
   "de": [

@@ -6,7 +6,7 @@ Mae A.R.G.U.S. (Automated Report Generator & Unified Scanner) yn dy helpu i roi 
 
 Y ffordd hawsaf yw defnyddio'r pecyn parod, does dim rhaid gosod dim ar ei gyfer:
 
-1. Agor [y dudalen gyda'r pecynnau parod](https://github.com/Spock55000/STNH-Analysewerkzeug/releases/latest) a lawrlwytha `ARGUS_….zip`.
+1. Agor [y dudalen gyda'r pecynnau parod](https://github.com/Spock55000/STNH-ARGUS/releases/latest) a lawrlwytha `ARGUS_….zip`.
 2. Clic de ar y ffeil, yna “Extract All …”. Dewisa ffolder yn dy Ddogfennau, nid “Program Files”: chaiff yr offeryn ddim cadw dim yno.
 3. Yn y ffolder ARGUS, clicia ddwywaith ar `_ARGUS_START.bat`, y ffeil gyntaf o dan y ffolderi. Os yw Windows yn gofyn a gaiff y ffeil redeg, y rheswm yw nad yw wedi'i llofnodi.
 
@@ -14,7 +14,7 @@ Yn nes ymlaen, cei fersiynau newydd o dan **⚙ Gosodiadau**, yn “Cynnal a cha
 
 Os nad oes pecyn yno eto, neu os wyt ti eisiau defnyddio dy Python dy hun:
 
-1. Agor [tudalen yr offeryn](https://github.com/Spock55000/STNH-Analysewerkzeug), clicia “Code” ac yna “Download ZIP”.
+1. Agor [tudalen yr offeryn](https://github.com/Spock55000/STNH-ARGUS), clicia “Code” ac yna “Download ZIP”.
 2. Clic de ar y ffeil, yna “Extract All …”. Dewisa ffolder lle cei di gadw ffeiliau, er enghraifft yn dy Ddogfennau.
 3. Yn y ffolder newydd, clicia ddwywaith ar `Starten.bat`.
 4. Os yw'r rhaglen rad ac am ddim Python ar goll, bydd y ffenestr yn dweud hynny ac yn agor ei thudalen ar ôl i ti bwyso bysell. Gosod Python 3.12 neu fwy diweddar. Os yw'n gofyn am “Add python.exe to PATH”, ticia hwnnw. Wedyn clicia ddwywaith ar `Starten.bat` eto.

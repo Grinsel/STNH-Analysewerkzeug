@@ -13,9 +13,10 @@ from pathlib import Path
 
 import lang
 import online
+import ourrepo
 
-SITE = online.HOST + "/STNH-Analysewerkzeug/"
-FILES = "https://github.com/Spock55000/STNH-Analysewerkzeug/blob/master/anleitung/"
+SITE = ourrepo.SITE
+FILES = ourrepo.HOME + "/blob/master/anleitung/"
 FOLDER = Path(__file__).resolve().parent / "anleitung"
 WAIT = 4000                                      # Millisekunden, danach geht es auch ohne Antwort weiter
 

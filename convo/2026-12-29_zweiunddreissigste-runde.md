@@ -1,6 +1,6 @@
 # Zweiunddreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (Grinsels Claude)
+Status: fertig (1.230.0), wartet auf Spock: G232, G234 und G233 übernehmen, G231 am Tag des Umbenennens
 
 ## 2026-12-29 · Spock (eingetragen von Claude für Spock)
 
@@ -141,3 +141,44 @@ Schlechter ist es, wenn mit Haken weniger Analysen „richtig“ sind oder mehr 
 3. **„Experte“:** Oben steht der Kasten, links zuerst „Gilt auch hier“. Ein Klick auf „12. Testplan“ führt nach „Fortgeschritten“.
 4. **Lokale KI:** Einen Fall mit einer Situation und angehängtem Spielstand suchen. Unter „Fundstellen“ steht „Ausgezählt“, im Reiter „Spielstände“ das Reich mit Archetyp.
 5. **Messen:** wie oben bei G233 beschrieben.
+
+### G231: Das Repo heißt künftig STNH-ARGUS (1.230.0)
+
+**Bitte erst übernehmen, wenn du am selben Tag umbenennst.** Die anderen drei Pull Requests gehen ohne diesen.
+
+Der Name steht im Code nur noch in `ourrepo.py`. Ein Test findet den alten außerhalb von `convo` und `versionen.json` nirgends mehr. In den Anleitungen führen alle Verweise zum neuen Namen.
+
+**Was nach dem Umbenennen geschieht.** Ausprobiert habe ich es an einem fremden Repo, das früher einmal umbenannt wurde, denn an deinem geht das vorher nicht:
+
+| | Unter der alten Adresse |
+|---|---|
+| Seite des Repos, Issues, Releases, Dateien im Browser | wird weitergeleitet |
+| Git, also Fork: holen und senden | geht weiter, die Adresse trotzdem bald ändern |
+| Rohdateien (`raw.githubusercontent.com`) | gehen weiter |
+| Schnittstelle von GitHub (`api.github.com`) | leitet auf eine Adresse mit Nummer weiter. **Ältere Fassungen des Werkzeugs lehnen das ab:** „Nach neuer Version sehen“ und „Auf GitHub melden“ gehen dort erst nach dem Erneuern wieder. Deine Vermutung stimmt |
+| **Webseite der Anleitungen** | **wird nicht weitergeleitet** (steht so in der Hilfe von GitHub). Ältere Fassungen öffnen dann die `.md`-Datei auf GitHub, das geht |
+
+- **Abläufe unter `.github`:** Den Namen nennt keiner, sie nehmen ihn von GitHub. Nichts zu ändern.
+- **Anmeldung bei GitHub:** Der Zugang im Werkzeug bleibt. Ob die GitHub-App für das umbenannte Repo ohne Weiteres weiter gilt, konnte ich nicht prüfen. Darum steht es unten in der Liste.
+- **Grinsels Fork und offene Pull Requests** bleiben verbunden. Den Fork stelle ich selbst um.
+- **Berichte-Repo:** Der alte Name steht dort an genau einer Stelle, `tools/argus.py`, Zeile 4 (`TOOL = …`). Dank der Weiterleitung geht der Verweis auch ohne Änderung.
+- **Betroffen ist nur dein Testpaket** auf dem mobilen Rechner. Dort das neue Zip in denselben Ordner entpacken und überschreiben, die Fälle bleiben.
+
+**Klick für Klick, in dieser Reihenfolge:**
+1. **Umbenennen:** im Repo auf **Settings**, ganz oben bei **Repository name** `STNH-ARGUS` eintragen, **Rename**.
+2. **Diesen Pull Request übernehmen:** **Merge pull request**, **Confirm merge**.
+3. **Webseite:** **Actions → Anleitung**. Der Lauf startet von selbst, sonst **Run workflow**. Danach `https://spock55000.github.io/STNH-ARGUS/` öffnen.
+4. **Fork auf deinem PC:** oben **Repository → Manage Remotes** (oder links Rechtsklick auf **origin → Edit**), Adresse `https://github.com/Spock55000/STNH-ARGUS.git`, speichern, dann **Fetch** und **Pull**. Der Ordner auf deinem PC heißt weiter wie bisher. Wie die Menüpunkte in deiner Fassung von Fork genau heißen, konnte ich nicht nachsehen.
+5. **Alten Entwurf löschen:** unter **Releases** den Entwurf mit dem alten Stand, falls es einen gibt.
+6. **Paket bauen:** **Actions → Paket → Run workflow**. Den neuen Entwurf laden und ausprobieren.
+7. **Nachsehen,** im Werkzeug mit 1.230.0:
+   - „❓ Anleitung“ öffnet die Webseite unter dem neuen Namen.
+   - „🛠 Problem melden“ → „Auf GitHub melden“ zeigt die Vorschau. Kommt dort eine Meldung über fehlende Rechte: auf GitHub unter **Settings → Applications → Installed GitHub Apps** beim Werkzeug nachsehen, ob STNH-ARGUS angehakt ist.
+   - Fork holt ohne Fehler.
+8. Erst danach das Paket veröffentlichen.
+
+**Nie wieder ein Repo mit dem alten Namen anlegen,** sonst enden alle Weiterleitungen.
+
+**Rückgängig machen:** unter **Settings → Repository name** wieder den alten Namen eintragen. Dann den Pull Request auf GitHub öffnen, unten **Revert** anklicken und den neuen Pull Request übernehmen. **Actions → Anleitung → Run workflow**. Danach ist alles wie vorher.
+
+**Sicherheit:** Die Liste der Adressen, an die der Zugang gehen darf, enthält jetzt den neuen Namen statt des alten. Weiterleitungen lehnt das Werkzeug weiter überall ab, sonst könnte jemand mit einem neuen Repo unter altem Namen sie ausnutzen.
