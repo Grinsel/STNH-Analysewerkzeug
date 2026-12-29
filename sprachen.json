@@ -13910,5 +13910,101 @@
  "nie": {
   "en": "never",
   "fi": "ei koskaan"
+ },
+ "(Belege fehlen. Nicht weiter geprüft.)": {
+  "en": "(No evidence. Not checked any further.)",
+  "fi": "(Todisteet puuttuvat. Ei tarkistettu pidemmälle.)"
+ },
+ "(Lokale Prüfung nicht eindeutig: {}. Nicht weiter geprüft.)": {
+  "en": "(Local check not conclusive: {}. Not checked any further.)",
+  "fi": "(Paikallinen tarkistus ei yksiselitteinen: {}. Ei tarkistettu pidemmälle.)"
+ },
+ "Abgewählte verschwinden aus dem ganzen Werkzeug. Gefragt wird vor jeder Anfrage, die Kontingent oder Geld kostet, auch weiterhin.": {
+  "en": "The ones you untick disappear from the whole tool. You are still asked before every request that costs quota or money.",
+  "fi": "Poistetut katoavat koko työkalusta. Sinulta kysytään yhä ennen jokaista pyyntöä, joka kuluttaa kiintiötä tai rahaa."
+ },
+ "Andere KI": {
+  "en": "Other AI",
+  "fi": "Muu tekoäly"
+ },
+ "Auf den Knöpfen steht deine Hauptkraft, die übrigen sind im Menü „Andere KI“. Fällt ein Prüfer aus, kommt der nächste dran.": {
+  "en": "The buttons show your main AI, the others are in the menu “Other AI”. If a checker fails, the next one takes over.",
+  "fi": "Painikkeissa on pääasiallinen tekoälysi, muut ovat valikossa ”Muu tekoäly”. Jos tarkistaja ei vastaa, seuraava jatkaa."
+ },
+ "Bild angehängt.": {
+  "en": "Picture attached.",
+  "fi": "Kuva liitetty."
+ },
+ "Darum geht der Fall danach an Claude.": {
+  "en": "That is why the case goes to Claude afterwards.",
+  "fi": "Siksi tapaus menee sen jälkeen Claudelle."
+ },
+ "Die KI hat keine brauchbare Übersetzung geliefert.": {
+  "en": "The AI did not deliver a usable translation.",
+  "fi": "Tekoäly ei tuottanut käyttökelpoista käännöstä."
+ },
+ "Die KI übersetzt in kleinen Portionen. „Abbrechen“ hält an, Fertiges bleibt in der Datei.": {
+  "en": "The AI translates in small portions. “Cancel” stops it, what is finished stays in the file.",
+  "fi": "Tekoäly kääntää pienissä erissä. ”Peruuta” pysäyttää, valmis jää tiedostoon."
+ },
+ "Du benutzt keine KI. Alles, was eine braucht, ist ausgeblendet.": {
+  "en": "You use no AI. Everything that needs one is hidden.",
+  "fi": "Et käytä tekoälyä. Kaikki sitä tarvitseva on piilotettu."
+ },
+ "Felder ins Englische": {
+  "en": "Fields into English",
+  "fi": "Kentät englanniksi"
+ },
+ "Ins Englische": {
+  "en": "Into English",
+  "fi": "Englanniksi"
+ },
+ "Kommentar übersetzen": {
+  "en": "Translate comment",
+  "fi": "Käännä kommentti"
+ },
+ "Lücken übersetzen": {
+  "en": "Translate gaps",
+  "fi": "Käännä puuttuvat"
+ },
+ "Für {} gibt es hier kein Programm.": {
+  "en": "There is no program for {} here.",
+  "fi": "Tekoälylle {} ei ole täällä ohjelmaa."
+ },
+ "Ich benutze keine lokale KI (Ollama wird dann weder gesucht noch gestartet)": {
+  "en": "I do not use a local AI (Ollama is then neither looked for nor started)",
+  "fi": "En käytä paikallista tekoälyä (Ollamaa ei silloin etsitä eikä käynnistetä)"
+ },
+ "Noch wie von Anfang an: Lokale KI und Claude haben je einen eigenen Knopf. Sobald du hier etwas wählst, gilt deine Reihenfolge.": {
+  "en": "Still as at the beginning: local AI and Claude each have their own button. As soon as you choose something here, your order applies.",
+  "fi": "Vielä kuten alussa: paikallisella tekoälyllä ja Claudella on omat painikkeensa. Kun valitset tästä jotain, oma järjestyksesi on voimassa."
+ },
+ "Hauptkraft": {
+  "en": "Main AI",
+  "fi": "Pääasiallinen"
+ },
+ "Prüfer 1": {
+  "en": "Checker 1",
+  "fi": "Tarkistaja 1"
+ },
+ "Prüfer 2": {
+  "en": "Checker 2",
+  "fi": "Tarkistaja 2"
+ },
+ "Prüfer 3": {
+  "en": "Checker 3",
+  "fi": "Tarkistaja 3"
+ },
+ "Welche KI benutzt du?": {
+  "en": "Which AI do you use?",
+  "fi": "Mitä tekoälyä käytät?"
+ },
+ "„🌐 Ins Englische“ macht das.": {
+  "en": "“🌐 Into English” does that.",
+  "fi": "”🌐 Englanniksi” tekee sen."
+ },
+ "↺ Wie von Anfang an": {
+  "en": "↺ As at the beginning",
+  "fi": "↺ Kuten alussa"
  }
 }

@@ -37,6 +37,7 @@ import newgame
 import proof
 import places
 import aibutton
+import ais
 import logs
 import osinfo
 import pullcase
@@ -272,7 +273,7 @@ class ReportPage(stepkeys.StepKeys):
         bt = ttk.Frame(left)
         bt.pack(fill="x", pady=6)
         ttk.Button(bt, text="⇦ Aus Fehlersuche übernehmen", command=self.from_bugsearch).pack(side="left")
-        self.btn_tr = aibutton.Button(bt, app, "ollama", text="🌐 Felder ins Englische (lokal)", command=self.translate)
+        self.btn_tr = aibutton.Button(bt, app, "ollama", other="Felder ins Englische", text="🌐 Felder ins Englische (lokal)", command=self.translate)
         self.btn_tr.pack(side="left", padx=6)
         self.btn_undo_tr = ttk.Button(bt, text="↶ Deutsch zurück", command=self.undo_translation, state="disabled")
         self.btn_undo_tr.pack(side="left")
@@ -1024,7 +1025,7 @@ class ReportPage(stepkeys.StepKeys):
         app.jlog("Bugreport aus Fehlersuche übernommen", files={"bugreport_entwurf.json": json.dumps(
             self.export(), ensure_ascii=False, indent=1)})
         app.save_case()
-        if english.model(app):
+        if english.model(app) and ais.local(ais.pick(app, ais.LOCAL)):      # eine KI, die etwas kostet, fragt nie von selbst
             self.translate(own_title="title_en" in self.typed())    # Forum ist englisch -> gleich übersetzen
 
     @staticmethod
@@ -1092,6 +1093,17 @@ class ReportPage(stepkeys.StepKeys):
             marks[k] = english.marks(masked)
         if not fields:
             refuse.why(app, "Nichts zu übersetzen – Code und Spieltexte in „…“ bleiben bewusst deutsch.")
+            return
+        engine = ais.pick(app, ais.LOCAL)
+        if engine and not ais.local(engine):
+            case, busy = app.case_id(), app._busy
+            if busy:
+                app.hindered()
+                return
+            self.btn_tr.configure(state="disabled")
+            free = lambda: self.btn_tr.configure(state="normal")
+            if not english.far(app, engine, fields, lambda out: app.q.put(("for_case", (case, "translated", (out, raw, marks, store)))), free):
+                free()
             return
         model = app.model()
         case = app.case_id()                       # dorthin kommt die Übersetzung, auch wenn dann ein anderer Fall offen ist
@@ -1312,9 +1324,13 @@ class ReportPage(stepkeys.StepKeys):
         app = self.app
         app.main.select(app.page_bug)
         app.var_review.set(True)
-        app.cmb_reviewer.current(app.REVIEWERS.index("Claude"))
+        far = ais.strong(app)
+        if not far or ais.get(far).name not in app.REVIEWERS:
+            refuse.why(app, ais.missing(far or ais.CLAUDE))
+            return
+        app.cmb_reviewer.current(app.REVIEWERS.index(ais.get(far).name))
         app._save_review_cfg()
-        app.var_info.set("Prüfer ist jetzt Claude. „Lokal analysieren“ starten: Bestätigt Claude die Ursache, ist der Fund bestätigt. Vor der Anfrage wirst du gefragt.")
+        app.var_info.set(ais.say("Prüfer ist jetzt Claude. „Lokal analysieren“ starten: Bestätigt Claude die Ursache, ist der Fund bestätigt. Vor der Anfrage wirst du gefragt.", far))
 
     def _anyway(self):
         if messagebox.askyesno("Trotzdem melden", "Diesen Fund hat noch niemand bestätigt. Viele Funde der lokalen KI stimmen nicht, und die Entwickler müssten ihn umsonst prüfen.\n\n"

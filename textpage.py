@@ -15,6 +15,7 @@ import textdrafts
 import textquick
 import level
 import aibutton
+import ais
 from lang import tr
 
 STATUS_TAG = {"fehlt EN + DE": "FEHLT_BEIDE", "DE fehlt": "FEHLT_DE", "EN fehlt": "FEHLT_BESCHREIBUNG",
@@ -105,7 +106,7 @@ class TextPage:
         eb = ttk.Frame(edit)
         eb.pack(fill="x", pady=4)
         ttk.Button(eb, text="＋ In die Sammlung", style="Accent.TButton", command=self.save).pack(side="left")
-        self.btn_tr = aibutton.Button(eb, app, "ollama", text="🖥 Lokal übersetzen", command=self.translate)
+        self.btn_tr = aibutton.Button(eb, app, "ollama", other="Übersetzen", text="🖥 Lokal übersetzen", command=self.translate)
         self.btn_tr.pack(side="left", padx=4)
         ttk.Button(eb, text="↺ Original", command=self.reset).pack(side="left")
         self.badge = ttk.Label(eb, text="", style="Badge.TLabel")
@@ -482,6 +483,9 @@ class TextPage:
         if not self.key or not en.strip():
             messagebox.showinfo("Übersetzen", "Erst einen Eintrag mit englischem Text auswählen.")
             return
+        engine = ais.pick(self.app, ais.LOCAL)
+        if not engine or not self.app.may_ask(engine):
+            return
         key, before = self.key, self.txt["german"].get("1.0", "end-1c")
         target = self.txt["german"]
         self._keep()
@@ -494,7 +498,7 @@ class TextPage:
 
         def job(complete):
             try:
-                return complete("ollama", pv.translation_prompt(self.cat, key, en, self.info))
+                return complete(engine, pv.translation_prompt(self.cat, key, en, self.info))
             except Exception:
                 self.app.q.put(("callback", back))
                 raise
@@ -514,7 +518,7 @@ class TextPage:
             self.app.var_info.set("⚠ Übersetzung prüfen – Spielbefehle stimmen nicht: " + bad if bad else
                                   "Übersetzungsvorschlag steht im Feld „Deutsch“ – bitte lesen und erst dann übernehmen.")
             self.render()
-        self.app.run_ai("ollama", "", target, self.badge, done, job=job)
+        self.app.run_ai(engine, "", target, self.badge, done, job=job)
 
     # ---------- Sammlung ----------
     @property

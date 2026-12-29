@@ -123,7 +123,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.240.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.241.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -804,24 +804,28 @@ class App(tk.Tk):
 
     @property
     def REVIEWERS(self) -> tuple[str, ...]:                  # noqa: N802
-        """Gemini steht nur dabei, wenn es eingerichtet ist. „automatisch“ meint immer Claude."""
-        return ("lokal", "automatisch", "Claude", *(p.name for p in cloud.PROVIDERS.values() if cloud.ready(p.id)))
+        """Wen der Tester benutzt. Gemini nur, wenn es eingerichtet ist. „automatisch“ prüft lokal und gibt Zweifelhaftes an ais.boss."""
+        here = ais.used(self, ais.LOCAL)
+        rows = (["lokal"] if here else []) + (["automatisch"] if here and ais.boss(self) else [])
+        return (*rows, *(a.name for a in ais.table().values() if not ais.local(a.id) and ais.used(self, a.id) and (not ais.online(a.id) or cloud.ready(a.id)))) or ("lokal",)
 
     def reviewer(self) -> str:
         """Gewählter Prüfer, unabhängig von der Anzeigesprache."""
         i = self.cmb_reviewer.current()
-        return self.REVIEWERS[i] if 0 <= i < len(self.REVIEWERS) else "lokal"
+        return self.REVIEWERS[i] if 0 <= i < len(self.REVIEWERS) else self.REVIEWERS[0]
 
     def cloud_changed(self):
         """Schlüssel eingetragen, gelöscht oder anderes Modell: Knopf und Prüfer ziehen nach."""
         names, now = self.REVIEWERS, self.cfg.get("review_engine", "lokal")
         self.cmb_reviewer.configure(values=[tr(x) for x in names])
         self.cmb_reviewer.current(names.index(now) if now in names else 0)
-        for b in self.ai_parts:
+        for b in list(self.ai_parts):
+            b.follow()
             b.show()
+        self.shelf.show(self.expert)
         for engine, b in self.btn_cloud.items():
             shown = any(b in g for g in self.ai_row.groups)
-            if cloud.ready(engine) != shown:
+            if self._own_button(engine) != shown:
                 if shown:
                     self.ai_row.groups = [g for g in self.ai_row.groups if b not in g]
                     b.place_forget()
@@ -829,6 +833,23 @@ class App(tk.Tk):
                     self.ai_row.groups.insert(2, (b,))
                 self.ai_row.later()
         self.var_ai.set(self.ai_line())
+
+    def ais_changed(self):
+        """Andere Auswahl oder Reihenfolge in den Einstellungen."""
+        if ais.ranked(self):                                 # der erste Prüfer ist jetzt der eingestellte, ohne einen gibt es keine Gegenprüfung
+            rows = ais.chain(self)
+            self.cfg["review"] = len(rows) > 1
+            self.var_review.set(len(rows) > 1)
+            self.cfg["review_engine"] = ais.get(rows[1]).name if len(rows) > 1 else self.cfg.get("review_engine", "lokal")
+        save_config(self.cfg)
+        self.cloud_changed()
+        self.lbl_auto.configure(text=self.AUTO if self.REVIEWERS[:2] == ("lokal", "automatisch") else "")
+        if hasattr(self, "cases_page"):
+            self.cases_page.ais_changed()
+        if ais.used(self, ais.LOCAL) and not self._engines[0]:
+            self.refresh_engines()                           # wieder angehakt: nachsehen, ob Ollama da ist
+
+    AUTO = "automatisch = lokal prüfen, Claude nur wenn uneindeutig"
 
     def _mark_language(self):
         for b in self.gears:
@@ -847,7 +868,7 @@ class App(tk.Tk):
         self._on_engines(getattr(self, "_engines", ([], False)), self.engines_known)      # „kein Modell da“
         flow.renew(self)
         self.cmb_reviewer.configure(values=[tr(x) for x in self.REVIEWERS])
-        self.cmb_reviewer.current(self.REVIEWERS.index(rev))
+        self.cmb_reviewer.current(self.REVIEWERS.index(rev) if rev in self.REVIEWERS else 0)
         tables.relabel()
         # Listen neu füllen: ihre Zeilen enthalten übersetzte Wörter
         self._refresh_loc_langs()
@@ -1080,6 +1101,9 @@ class App(tk.Tk):
         self.cmb_model.bind("<Button-1>", self._model_clicked, add="+")
         name = ttk.Label(top, text="Modell:")
         name.pack(side="right", padx=(far, near))
+        for w in (bench_, self.cmb_model, name):
+            w.gate = lambda: ais.used(self, ais.LOCAL)
+        again.gate = lambda: bool(ais.order(self))
         self.shelf.add(bench_, again, self.cmb_model, name)
         self.lbl_mod = ttk.Label(top, cursor="hand2")        # Ordner ändern: ⚙ Einstellungen, ein Klick öffnet gleich den Bereich
         self.lbl_mod.bind("<Button-1>", lambda e: self.show_settings("folders"))
@@ -1114,6 +1138,7 @@ class App(tk.Tk):
         self.lbl_claude.pack(side="right")
         self.lbl_ollama = ttk.Label(logf, text="Ollama: ?", style="Badge.TLabel")
         self.lbl_ollama.pack(side="right")
+        self.lbl_claude.gate, self.lbl_ollama.gate = lambda: ais.used(self, ais.CLAUDE), lambda: ais.used(self, ais.LOCAL)
         self.shelf.add(self.lbl_claude, self.lbl_ollama)
         for badge, engine in ((self.lbl_claude, "claude"), (self.lbl_ollama, "ollama")):
             tip(badge, "Klick: „Experte einrichten“ öffnen").configure(cursor="hand2")
@@ -1211,18 +1236,18 @@ class App(tk.Tk):
         label.bind("<Configure>", fit)
         return label
 
-    def _ai_buttons(self, parent, cmd_local, cmd_claude, cmd_copy, more=lambda row: None):
-        """cmd_copy: ein Befehl oder {Name: Befehl} für ein Menü. more(Reihe): weitere Knöpfe anfügen. Was nicht nebeneinander passt, kommt in die nächste Reihe."""
+    def _ai_buttons(self, parent, go, cmd_copy, more=lambda row: None):
+        """go(KI). cmd_copy: ein Befehl oder {Name: Befehl} für ein Menü. more(Reihe): weitere Knöpfe anfügen. Was nicht nebeneinander passt, kommt in die nächste Reihe."""
         outer = ttk.Frame(parent)
         outer.pack(fill="x", pady=(0, 6))
         badge = ttk.Label(outer, text="", style="Badge.TLabel")
         badge.pack(side="right", anchor="n")
         row = flow.Flow(outer, self.scale)
         row.pack(side="left", fill="x", expand=True)
-        b1 = aibutton.Button(row, self, "ollama", text="🖥  Lokal analysieren", command=cmd_local)
-        b2 = aibutton.Button(row, self, "claude", text="☁  Mit Claude analysieren", command=cmd_claude)
-        row.add(b1)
-        row.add(b2)
+        pair = aibutton.Pair(row, self, "🖥  Lokal analysieren", "☁  Mit Claude analysieren", go)
+        for b in pair.parts:
+            row.add(b)
+        self.shelf.add(*pair.parts)
         if isinstance(cmd_copy, dict):
             b3 = ttk.Menubutton(row, text="📋 Prompt kopieren")
             b3.menu = tables.new_menu(b3)
@@ -1238,7 +1263,7 @@ class App(tk.Tk):
             b3 = ttk.Button(row, text="📋 Prompt kopieren", command=cmd_copy)
         row.add(b3)
         more(row)
-        return b1, b2, badge
+        return pair.first, pair.second, badge
 
     def _more_ai(self, row):
         self.btn_paste = tip(ttk.Button(row, text="📥 KI-Antwort einfügen …", command=self.paste_answer), "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen")
@@ -1246,10 +1271,14 @@ class App(tk.Tk):
         self.ai_row = row
         self.btn_cloud = {}
         for p in cloud.PROVIDERS.values():                   # zu sehen erst, wenn ein Schlüssel da ist
-            b = self.btn_cloud[p.id] = tip(aibutton.Button(row, self, p.id, text=f"☁  Mit {p.name} analysieren", command=lambda e=p.id: self.analyse_bug(e)), "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur")
+            b = self.btn_cloud[p.id] = tip(aibutton.Button(row, self, p.id, fixed=True, text=f"☁  Mit {p.name} analysieren", command=lambda e=p.id: self.analyse_bug(e)), "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur")
             b.bind("<Configure>", lambda e: row.later(), add="+")
-            if cloud.ready(p.id):
+            if self._own_button(p.id):
                 row.groups.insert(2, (b,))
+
+    def _own_button(self, engine: str) -> bool:
+        """Mit eigener Reihenfolge steht sie im Menü „Andere KI“ oder ist selbst die Hauptkraft."""
+        return cloud.ready(engine) and ais.used(self, engine) and not ais.ranked(self)
 
     def paste_answer(self):
         win = next((w for w in self.winfo_children() if isinstance(w, paste_box.Window)), None)
@@ -1421,9 +1450,9 @@ class App(tk.Tk):
         four = self.steps.add(right, 4)
         four.pack(fill="x", pady=(0, 2))
         self.btn_bug_local, self.btn_bug_claude, self.badge_bug = self._ai_buttons(
-            right, lambda: self.analyse_bug("ollama"), lambda: self.analyse_bug("claude"),
+            right, self.analyse_bug,
             {"für Claude Code": lambda: self.analyse_bug("copy"), "für den Browser (ChatGPT, Gemini und andere)": lambda: self.analyse_bug("browser")}, self._more_ai)
-        self.btn_bug_local.why = lambda: self.ONLY_CLAUDE if self.var_complex.get() else ""
+        self.btn_bug_local.why = lambda: self.ONLY_CLAUDE if self.var_complex.get() and ais.local(self.btn_bug_local.needs) else ""
         rev = ttk.Frame(right)
         rev.pack(fill="x", pady=(0, 6))
         self.var_review = tk.BooleanVar(value=bool(self.cfg.get("review", True)))
@@ -1435,10 +1464,13 @@ class App(tk.Tk):
         self.cmb_reviewer.current(self.REVIEWERS.index(eng) if eng in self.REVIEWERS else 0)
         self.cmb_reviewer.bind("<<ComboboxSelected>>", lambda e: self._save_review_cfg())
         self.cmb_reviewer.pack(side="left", padx=4)
-        self._wrapped(ttk.Label(rev, text="automatisch = lokal prüfen, Claude nur wenn uneindeutig", style="Muted.TLabel")).pack(side="left", fill="x", expand=True, padx=(6, 0))
+        self.lbl_auto = self._wrapped(ttk.Label(rev, text=self.AUTO if self.REVIEWERS[:2] == ("lokal", "automatisch") else "", style="Muted.TLabel"))
+        self.lbl_auto.pack(side="left", fill="x", expand=True, padx=(6, 0))
         self.var_ai = tk.StringVar()                         # was beim nächsten Klick an die KI geht
         said = self._wrapped(ttk.Label(right, textvariable=self.var_ai, style="Muted.TLabel"))
         said.pack(fill="x", pady=(0, 6))
+        for w in (rev, said):
+            w.gate = lambda: bool(ais.order(self))
         self.shelf.add(four, self.ai_row.master, rev, said)
         last = self.steps.add(right, 5)
         last.pack(side="bottom", fill="x", pady=(6, 0))
@@ -1453,8 +1485,10 @@ class App(tk.Tk):
         # Rückfrage an Claude (unter den Ergebnissen)
         ask = ttk.Frame(right)
         ask.pack(side="bottom", fill="x", pady=(6, 0))
+        ask.gate = lambda: bool(ais.order(self))
         self.shelf.add(ask)
-        ttk.Label(ask, text="Rückfrage an Claude:").pack(side="left", anchor="n")
+        self.lbl_ask = ttk.Label(ask, text="Rückfrage an Claude:")
+        self.lbl_ask.pack(side="left", anchor="n")
         side = ttk.Frame(ask)
         side.pack(side="right", anchor="n")                  # vor dem Textfeld packen, sonst wird er verdrängt
         self.btn_ask = aibutton.Button(side, self, "claude", text="☁ Fragen", command=self.ask_claude)
@@ -1470,7 +1504,7 @@ class App(tk.Tk):
         tip(ttk.Button(right, text="⧉", width=3, command=self.own_window), "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").place(
             in_=self.bug_nb, relx=1, y=0, anchor="ne")
         self.btn_gaps = ttk.Button(right, text="🌐 Sprachlücken …", style="Small.TButton", command=lambda: langgaps.Window(self))      # erst zu sehen, wenn es welche gibt
-        self.btn_comment = tip(aibutton.Button(right, self, "ollama", text="💬 Kommentar übersetzen", style="Small.TButton", command=self.translate_comments),
+        self.btn_comment = tip(aibutton.Button(right, self, "ollama", other="Kommentar übersetzen", text="💬 Kommentar übersetzen", style="Small.TButton", command=self.translate_comments),
                                "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen")      # nur zu sehen, wenn es welche gibt
         self.btn_marked = tip(ttk.Button(right, text="＋ Neuer Fall aus Markierung", style="Small.TButton", command=self.side_case), "Macht aus dem markierten Text einen eigenen Entwurf, ohne KI. Der offene Fall bleibt offen.")      # nur bei „KI-Analyse“
         self.btn_side_open = ttk.Button(right, text="↗ Fall öffnen", style="Small.TButton", command=self.open_side_case)
@@ -1599,7 +1633,7 @@ class App(tk.Tk):
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.preview_loc())
 
         self.btn_local, self.btn_claude, self.badge_loc = self._ai_buttons(
-            right, lambda: self.analyse_loc("ollama"), lambda: self.analyse_loc("claude"),
+            right, self.analyse_loc,
             lambda: self.analyse_loc("copy"))
         self._wrapped(ttk.Label(right, style="Muted.TLabel", text="An die KI geht der markierte Befund mit seinen Texten und der Codestelle. "
                                 "Claude darf außerdem Mod und Stellaris lesen.")).pack(fill="x", pady=(0, 6))
@@ -1897,7 +1931,7 @@ class App(tk.Tk):
                 held.append(b)
         self._held = tuple(held)
         if self.var_complex.get():
-            self.btn_bug_local.configure(state="disabled")
+            self.btn_bug_local.configure(state="disabled" if ais.local(self.btn_bug_local.needs) else state)
         if hasattr(self, "btn_cancel"):
             self.btn_cancel.configure(state="normal" if busy else "disabled", text="⏹ MIDAS abbrechen" if side and self._beside and not self._beside.case else "⏹ Abbrechen")
         if busy:
@@ -2353,7 +2387,7 @@ class App(tk.Tk):
 
     def _complex_changed(self):
         on = self.var_complex.get()
-        self.btn_bug_local.configure(state="disabled" if on or getattr(self, "_busy", False) else "normal")
+        self.btn_bug_local.configure(state="disabled" if on and ais.local(self.btn_bug_local.needs) or getattr(self, "_busy", False) else "normal")
         if on:
             self.var_info.set("Komplexes Thema: „Mit Claude analysieren“ geht auch ohne vorherige Suche. Es startet "
                               "nichts von selbst – Token kostet erst der Klick.")
@@ -2492,8 +2526,10 @@ class App(tk.Tk):
         vision = self.cfg.get("vision_model", "")
         if self.has_vision():
             self.read_image(paths)
-        elif self.engine_ready("claude"):                    # kostet Kontingent, darum nie von selbst
-            self.var_info.set("Bild angehängt. Ein lokales Bildmodell gibt es nicht: „Bild lesen“ gibt das Bild an Claude, „Mit Claude analysieren“ nimmt es ohnehin mit.")
+        elif (eye := self.eye()):                            # kostet Kontingent, darum nie von selbst
+            self.var_info.set(ais.say("Bild angehängt. Ein lokales Bildmodell gibt es nicht: „Bild lesen“ gibt das Bild an Claude, „Mit Claude analysieren“ nimmt es ohnehin mit.", eye))
+        elif not ais.used(self, ais.LOCAL):
+            self.var_info.set("Bild angehängt.")
         else:
             self.var_info.set(f"Bildmodell fehlt – PowerShell: ollama pull {vision}  (danach ↻ klicken)")
 
@@ -2527,8 +2563,8 @@ class App(tk.Tk):
         if self._beside and self.hindered() or not level.asked(self, "👁 Bild lesen"):
             return
         model = self.cfg.get("vision_model", "qwen3-vl:8b-instruct")
-        if not self.has_vision() and self.engine_ready("claude"):
-            self._read_with_claude(paths)
+        if not self.has_vision() and (eye := self.eye()):
+            self._read_with_claude(paths, eye)
             return
         send = [(p, self._shrink_image(p)) for p in paths]
         coder = self.model()
@@ -2552,11 +2588,15 @@ class App(tk.Tk):
 
     def has_vision(self) -> bool:
         """Gibt es ein lokales Bildmodell? Auf einem anderen Rechner lässt es sich nicht nachsehen, dann gilt es als vorhanden."""
-        return self.cfg.get("vision_model", "") in getattr(self, "_engines", ([], False))[0] or self._vision_url() != self.cfg["ollama_url"].rstrip("/")
+        return ais.used(self, ais.LOCAL) and (self.cfg.get("vision_model", "") in getattr(self, "_engines", ([], False))[0] or self._vision_url() != self.cfg["ollama_url"].rstrip("/"))
 
-    def _read_with_claude(self, paths: list[Path]):
-        """Ohne lokales Bildmodell liest Claude das Bild vor, nur nach Rückfrage."""
-        if not self.may_ask("claude", len(paths)):
+    def eye(self) -> str:
+        """Welche KI kann Bilder ansehen, wenn es kein Bildmodell gibt? Nur ein eigenes Programm, die mit Schlüssel bekommen keine Bilder. Leer = keine."""
+        return next((e for e in ais.order(self) if ais.deep(e) and self.engine_ready(e)), "")
+
+    def _read_with_claude(self, paths: list[Path], engine: str = ais.CLAUDE):
+        """Ohne lokales Bildmodell liest Claude oder ein anderes Programm das Bild vor, nur nach Rückfrage."""
+        if not self.may_ask(engine, len(paths)):
             return
         self.sync_files()
         case = self.case_id()
@@ -2567,14 +2607,14 @@ class App(tk.Tk):
         self._run_of = ("", self._extra_dirs)
         self.ai_target = self.ai_done = None                 # die Antwort gehört in die Beschreibung, nicht in „KI-Analyse“
         self._usage = {"in": 0, "out": 0, "cached": 0, "turns": 0}
-        self._set_busy(True, "Claude liest das Bild …")
+        self._set_busy(True, ais.say("Claude liest das Bild …", engine))
         run = self._run = object()
 
         def work():
             try:
                 for path, shown in send:
                     t0, used = time.time(), dict(self._usage)
-                    text = self._run_claude(f"{READ_IMAGE}\n\nBild (mit Read ansehen): {shown}\nÖffne keine anderen Dateien.", mod, None)
+                    text = self._run_program(engine, f"{READ_IMAGE}\n\nBild (mit Read ansehen): {shown}\nÖffne keine anderen Dateien.", mod, None)
                     if self._run is not run:
                         return
                     tok = (self._usage["in"] - used["in"], self._usage["out"] - used["out"])
@@ -2978,7 +3018,8 @@ class App(tk.Tk):
         # Komplexes Thema: die lokale KI prüft nicht mit; ein zweiter Claude-Durchgang nur bei Prüfer „Claude“
         reviewer = self.reviewer() if review is None else review
         rev_engine = ais.named(reviewer)
-        boss = rev_engine if ais.deep(rev_engine) else ais.boss(self)      # wer drankommt, wenn die erste KI nicht weiterkommt
+        boss = rev_engine if ais.deep(rev_engine) else ais.boss(self, engine)      # wer drankommt, wenn die erste KI nicht weiterkommt
+        by_boss, by_me = (lambda text: ais.say(text, boss)), (lambda text: ais.say(text, engine))
         rev_here, rev_deep = ais.local(rev_engine), ais.deep(rev_engine)
         me = self.engine_name(engine) if online else "Die lokale KI"
         review_on = (self.var_review.get() if review is None else bool(review)) and (not hard or not rev_here)
@@ -3096,7 +3137,7 @@ class App(tk.Tk):
         text_issue = chain.is_text_issue(desc, task, ctx)
         blind = self.blind() if here else ""
         if blind and auto and review_on and not text_issue:  # sein eigenes BESTÄTIGT zählt nicht, siehe unten
-            blind += " Darum geht der Fall danach an Claude."
+            blind += " " + by_boss("Darum geht der Fall danach an Claude.")
         if blind:
             self.jlog("Hinweis", blind)
         vanilla = lookup.Vanilla(self._paths()[1]) if more else None
@@ -3228,10 +3269,10 @@ class App(tk.Tk):
         def claude_may(why: str) -> bool:
             """Darf der Fall jetzt weiter an Claude? Gefragt wird erst hier, weil es vorher niemand weiß."""
             if not granted[0]:
-                granted[0] = costs.allowed_from_thread(self, (blind.split(" Darum")[0] + "\n" if blind else "") + f"{why}\nSoll Claude den Fall „{title[:60]}“ prüfen? Das kostet Kontingent.", run_stopped)
+                granted[0] = costs.allowed_from_thread(self, (blind.split(" Darum")[0] + "\n" if blind else "") + by_boss(f"{why}\nSoll Claude den Fall „{title[:60]}“ prüfen? Das kostet Kontingent."), run_stopped, boss)
                 self._paid = agreed | ({boss} if granted[0] else set())
                 if not granted[0] and not run_stopped():
-                    self._ai_note = "Claude wurde nicht gefragt. Es bleibt beim Ergebnis der lokalen KI." if here else "Claude wurde nicht gefragt. Es bleibt beim Ergebnis von oben."
+                    self._ai_note = by_boss("Claude wurde nicht gefragt. Es bleibt beim Ergebnis der lokalen KI." if here else "Claude wurde nicht gefragt. Es bleibt beim Ergebnis von oben.")
                     self.q.put(("ai_chunk", f"\n\n({self._ai_note})\n"))
             return granted[0]
 
@@ -3243,9 +3284,26 @@ class App(tk.Tk):
                 return complete(boss, pr)
             except costs.UsedUp as exc:
                 self._unchecked = str(exc)
-                self._ai_note = f"{exc}\nDie Analyse steht unten, aber ohne Prüfung durch Claude."
+                self._ai_note = f"{exc}\n{by_boss('Die Analyse steht unten, aber ohne Prüfung durch Claude.')}"
                 self.q.put(("ai_chunk", f"\n\n({self._ai_note})\n"))
                 return ""
+
+        def next_one() -> bool:
+            """Der nächste Prüfer nach dem, der gerade ausgefallen ist. Nur mit eigener Reihenfolge, und nur nach einem Ja, wenn er etwas kostet."""
+            nonlocal rev_engine, rev_here, rev_deep, boss, by_boss
+            rows = ais.chain(self)[1:] if ais.ranked(self) else []
+            rows = [e for e in rows[rows.index(rev_engine) + 1:] if e != engine and ais.there(self, e)] if rev_engine in rows else []
+            if not rows or run_stopped():
+                return False
+            new = rows[0]
+            if not ais.local(new) and new not in self._paid:
+                if self.batch or not costs.allowed_from_thread(self, f"{self._ai_note.splitlines()[0]}\n\n{costs.text(1, '', new)}", run_stopped, new):
+                    return False
+                self._paid = self._paid | {new}
+            rev_engine, rev_here, rev_deep = new, ais.local(new), ais.deep(new)
+            boss = new if rev_deep else boss
+            by_boss = lambda text: ais.say(text, boss)
+            return True
 
         def by_other(complete, pr: str) -> str:
             """Lokaler Prüfer oder Gemini. Leer, wenn er ausfällt: Claudes fertige und bezahlte Analyse soll dann nicht verloren gehen."""
@@ -3262,7 +3320,7 @@ class App(tk.Tk):
             fixed = bugsearch.corrected_analysis(review)
             if fixed:
                 self._replaced, self._claims = True, []
-                self.q.put(("ai_chunk", "\n\n═══ Claudes korrigierte Fassung wird übernommen ═══\n"))
+                self.q.put(("ai_chunk", by_boss("\n\n═══ Claudes korrigierte Fassung wird übernommen ═══\n")))
             return fixed
 
         def settle(complete, analysis: str) -> str:
@@ -3272,14 +3330,14 @@ class App(tk.Tk):
                 if ais.there(self, boss) and not claude_may(f"{me} hat keinen Beleg gefunden."):
                     pass
                 elif ais.there(self, boss):
-                    self.q.put(("ai_chunk", "\n\n═══ Belege fehlen → Claude sucht selbst ═══\n"))
+                    self.q.put(("ai_chunk", by_boss("\n\n═══ Belege fehlen → Claude sucht selbst ═══\n")))
                     fixed = claude_fix(by_claude(complete, bugsearch.build_review_prompt(desc, ctx, gap, task=task, with_fix=True, gap=True)))
                     self._escalated = not self._ai_note
                     if fixed:
                         self._ai_verdict = "KORRIGIERT"
                         return fixed
                 else:
-                    self.q.put(("ai_chunk", "\n\n(Belege fehlen. Claude Code nicht gefunden – nicht weiter geprüft.)\n"))
+                    self.q.put(("ai_chunk", by_boss("\n\n(Belege fehlen. Claude Code nicht gefunden – nicht weiter geprüft.)\n") if boss else "\n\n(Belege fehlen. Nicht weiter geprüft.)\n"))
             self._ai_verdict = cases.NO_EVIDENCE
             self._claims = [c for c in chain.check_claims(self.search, gap, evidence) if c.endswith("gibt es in der Mod nicht.")]
             return gap
@@ -3288,6 +3346,7 @@ class App(tk.Tk):
             return cleaned(analysed(complete))
 
         def analysed(complete):
+            # Prüfer kann unterwegs wechseln (next_one), darum gelten rev_engine und die übrigen immer so, wie sie gerade sind
             put = lambda s: self.q.put(("ai_chunk", s))
             if blind:
                 put(f"({blind})\n\n")
@@ -3316,6 +3375,12 @@ class App(tk.Tk):
                 ask_for = bugsearch.build_review_prompt(desc, full_ctx + (looked() + quoted(analysis) if not rev_deep else ""), analysis, task=task,
                                                         with_fix=rev_deep, origin=origin)
                 review = by_claude(complete, ask_for) if rev_deep else by_other(complete, ask_for)
+                while not review and self._ai_note and next_one():      # der Prüfer ist ausgefallen: der nächste aus den Einstellungen
+                    put(f"\n\n═══ Gegenprüfung {r + 1} ({self.engine_name(rev_engine)}) ═══\n")
+                    ask_for = bugsearch.build_review_prompt(desc, (ctx if rev_deep else saves + self._stage_ctx) + ("" if rev_deep else looked() + quoted(analysis)), analysis, task=task, with_fix=rev_deep, origin=origin)
+                    before, self._ai_note, self._unchecked = self._ai_note, "", ""
+                    review = by_claude(complete, ask_for) if rev_deep else by_other(complete, ask_for)
+                    self._ai_note = self._ai_note or ("" if review else before)
                 if not review and self._ai_note:
                     if not rev_deep:        # gar nicht geprüft, also auch kein Urteil
                         self._ai_verdict = ""
@@ -3355,7 +3420,7 @@ class App(tk.Tk):
                     if ais.there(self, boss) and not claude_may(f"Die lokale Prüfung ist nicht eindeutig ({why})."):
                         pass
                     elif ais.there(self, boss):
-                        put(f"\n\n═══ Lokale Prüfung nicht eindeutig ({why}) → Claude prüft ═══\n")
+                        put(by_boss(f"\n\n═══ Lokale Prüfung nicht eindeutig ({why}) → Claude prüft ═══\n"))
                         review = by_claude(complete, bugsearch.build_review_prompt(
                             desc, ctx, analysis, task=task, with_fix=True, origin=origin))
                         verdict = bugsearch.parse_verdict(review) if review else verdict
@@ -3364,14 +3429,13 @@ class App(tk.Tk):
                         if fixed:
                             analysis = fixed
                         elif verdict != "BESTÄTIGT" and review and engine != "paste":
-                            put("\n\n═══ Überarbeitung nach Claudes Einwänden ═══\n")
+                            put(by_boss("\n\n═══ Überarbeitung nach Claudes Einwänden ═══\n"))
                             analysis = again(complete, analysis, review, must=False)
                             if no_cause():            # Claude war schon dran
                                 self._ai_verdict = cases.NO_EVIDENCE
                                 return bugsearch.missing_evidence(analysis)
                     else:
-                        put(f"\n\n(Lokale Prüfung nicht eindeutig: {why}. Claude Code nicht gefunden – "
-                            "nicht weiter geprüft.)\n")
+                        put(by_boss(f"\n\n(Lokale Prüfung nicht eindeutig: {why}. Claude Code nicht gefunden – nicht weiter geprüft.)\n") if boss else f"\n\n(Lokale Prüfung nicht eindeutig: {why}. Nicht weiter geprüft.)\n")
             if verdict == "BESTÄTIGT" and self._claims and not rev_deep and not self._escalated:
                 verdict = "TEILWEISE"
             self._ai_verdict = "KORRIGIERT" if self._replaced else verdict
@@ -3395,11 +3459,12 @@ class App(tk.Tk):
                         "WIDERLEGT": "Gegenprüfung: WIDERLEGT – Ergebnis nicht melden, erst klären!"}.get(
                     v, "Gegenprüfung: kein klares Urteil – vor dem Melden prüfen!")
                 if getattr(self, "_escalated", False):
-                    head += "\n(Die lokale Prüfung war nicht eindeutig – Claude hat geprüft.)"
+                    head += "\n" + by_boss("(Die lokale Prüfung war nicht eindeutig – Claude hat geprüft.)")
                 elif rev_engine == engine and not self._replaced:
                     head += "\n(Hinweis: Analyse und Prüfung mit demselben Modell – dieselben Wissenslücken, "\
                             "darum nur eingeschränkt aussagekräftig. Vor dem Melden: Prüfer = Claude.)"
-                de = tr(head) + "\n\n" + de
+                de_head = by_boss(head) if boss else head.split(" Vor dem Melden")[0]
+                de = tr(de_head) + "\n\n" + de
                 self.var_info.set(self.var_info.get() + f" · {head.split(' –')[0]}")
             elif hard:
                 de = tr("Ohne Gegenprüfung (komplexes Thema). Für einen zweiten Durchgang: Prüfer = Claude oder "
@@ -3417,7 +3482,7 @@ class App(tk.Tk):
             self._set_text(self.txt_bug_de, self._bug_report_de(desc, de))
             if en:
                 self._set_text(self.txt_bug_en, en)
-            self._result = "Claude" if deep and not v and final.strip() else cases.result_of(final, v)
+            self._result = cases.SOLO if deep and not v and final.strip() else cases.result_of(final, v)
             if self._auto and v == "BESTÄTIGT" and not self._proof and (rev_deep or getattr(self, "_escalated", False)):
                 self._proof = proof.CLAUDE
             self._new_glance()
@@ -3425,7 +3490,7 @@ class App(tk.Tk):
             self.report_page.show_proof()
         self._stage_ctx, step_paths = self._bug_ctx_text, self._paths()
         self._paid = agreed | ({boss} if granted[0] else set())
-        beside = (f"Claude analysiert noch den Fall „{title[:60]}“. Danach geht es wieder.", "Claude arbeitet. Du kannst andere Fälle öffnen und weiterarbeiten.", case) if deep and not self.batch and self.mode != "anfaenger" else None
+        beside = (by_me(f"Claude analysiert noch den Fall „{title[:60]}“. Danach geht es wieder."), by_me("Claude arbeitet. Du kannst andere Fälle öffnen und weiterarbeiten."), case) if deep and not self.batch and self.mode != "anfaenger" else None
         self.run_ai(engine, prompt, self.txt_bug_ai, self.badge_bug, done, job=job, beside=beside)
         run[0] = self._run
         return True
@@ -3633,15 +3698,17 @@ class App(tk.Tk):
         pics = self.case_images()
         files = count(len(pics), "1 Bild", "Bilder") + count(sum(p.is_file() for p in self.report_page.saves), "1 Spielstand", "Spielstände")
         more = [tr("bisherige Analyse"), tr("Stand der Testmod"), tr("Log-Zeilen")] if getattr(self, "_last_bug_analysis", "") else []
-        out = [tr("An Claude gehen: ") + ", ".join(text + files + more) + ". "
+        out = []
+        for e in (e for e in ais.order(self) if ais.deep(e)):
+            out.append(ais.say(tr("An Claude gehen: ") + ", ".join(text + files + more) + ". "
                + tr("Lesen darf Claude auch Mod, Stellaris, Testmod und das Debug-Protokoll des Falls." if more else
-                    "Lesen darf Claude auch Mod und Stellaris.")]
-        if not self.var_complex.get():
+                    "Lesen darf Claude auch Mod und Stellaris."), e))
+        if not self.var_complex.get() and ais.used(self, ais.LOCAL):
             out.append(tr("An die lokale KI gehen: ") + ", ".join(text) + "."
                        + (" " + tr("Lesen darf sie auch Mod, Stellaris und Fallordner.") if self.can_look() else " " + tr(self.blind()) if self.blind() else "")
                        + (" " + tr("Bilder sieht sie nicht, nur den vorgelesenen Text in der Beschreibung.") if pics else ""))
         for p in cloud.PROVIDERS.values():
-            if cloud.ready(p.id):
+            if cloud.ready(p.id) and ais.used(self, p.id):
                 out.append(tr(f"An {p.name} gehen dieselben Angaben. Lesen darf es auch Mod, Stellaris und Fallordner."))
         return "\n".join(out)
 
@@ -3669,7 +3736,7 @@ class App(tk.Tk):
                 return False
             self.ask_claude()
             return self._busy                                # nur wenn die Frage wirklich unterwegs ist
-        self._big_window("ask", self.txt_ask, "Rückfrage an Claude", ask)
+        self._big_window("ask", self.txt_ask, ais.say("Rückfrage an Claude", ais.pick(self, ais.CLAUDE)), ask)
 
     def task_window(self):
         self._big_window("task", self.txt_task, "Auftrag an die KI")
@@ -3739,10 +3806,11 @@ class App(tk.Tk):
         """Kommentare der Entwickler mit der lokalen KI übersetzen. Das Ergebnis kommt in den Fall, für den es gestartet wurde."""
         if self.hindered():
             return
-        if not setupwin.need(self, "ollama"):
+        engine = ais.pick(self, ais.LOCAL)
+        if not engine or not setupwin.need(self, engine) or not self.may_ask(engine):
             return
         case, raw = self.case_id(), tk.Text(self)
-        self._ai_case, self._extra_dirs, self._paid = "", [], set()
+        self._ai_case, self._extra_dirs = "", []
 
         def done(answer: str):
             raw.destroy()
@@ -3755,8 +3823,8 @@ class App(tk.Tk):
                     self._bug_ctx_text = new
                     self._set_text(self.txt_bug_ctx, new)
                     self.save_case()
-            self.var_info.set("Kommentar übersetzt. Er steht in den Fundstellen unter dem Original." if found else "Die lokale KI hat keine brauchbare Übersetzung geliefert.")
-        self.run_ai("ollama", precheck.translation_prompt(self._bug_ctx_text, lang.ANSWER_IN[lang.current]), raw, ttk.Label(self), done, apart=True)
+            self.var_info.set("Kommentar übersetzt. Er steht in den Fundstellen unter dem Original." if found else "Die KI hat keine brauchbare Übersetzung geliefert.")
+        self.run_ai(engine, precheck.translation_prompt(self._bug_ctx_text, lang.ANSWER_IN[lang.current]), raw, ttk.Label(self), done, apart=True)
 
     def own_window(self):
         """Den Text des gewählten Reiters (Fundstellen, KI-Analyse …) in ein eigenes Fenster holen."""
@@ -3806,8 +3874,12 @@ class App(tk.Tk):
     def follow_up(self, question: str, who: str, rules: str, after, earlier: str = "", talk: bool = False) -> bool:
         """Weitere Frage zum offenen Fall. after(Antwort) gibt zurück, worin eine neue Analyse stecken könnte. earlier: was früher geschrieben wurde,
         für den Fall, dass es die Sitzung nicht mehr gibt. Ergebnis: Wurde gefragt?"""
-        if not setupwin.need(self, "claude") or not self.may_ask("claude"):
+        engine = ais.pick(self, ais.CLAUDE)
+        if not engine or not setupwin.need(self, engine) or not self.may_ask(engine):
             return False
+        deep, look = ais.deep(engine), ais.online(engine) or ais.local(engine) and self.can_look()
+        if not deep:                                         # sie sieht mit den Werkzeugen des Programms nach, die heißen anders
+            rules = rules.replace("mit Read/Grep/Glob ", "")
         follow = f"{who} zum selben Fall:\n\"\"\"{question}\"\"\"" + rules
         state = self._case_state()
         follow += state
@@ -3816,11 +3888,11 @@ class App(tk.Tk):
         desc = bugsearch.split_task(self.txt_desc.get("1.0", "end").strip())[0]
         follow += "\n\n" + self._mode_note() if self._mode_note() else ""
         follow += "\n\n" + retested.for_ai(self._retests) if self._retests else ""
-        fresh = bugsearch.build_bug_prompt(desc, self._mode_note() + retested.for_ai(self._retests) + self._save_part() + self._bug_ctx_text[:15000], with_tools=True)
+        fresh = bugsearch.build_bug_prompt(desc, self._mode_note() + retested.for_ai(self._retests) + self._save_part() + self._bug_ctx_text[:15000], with_tools=deep, look=look)
         if getattr(self, "_last_bug_analysis", ""):
             fresh += "\n\nBisherige Analyse (kann falsch sein):\n\"\"\"" + self._last_bug_analysis + "\"\"\""
         fresh += state + earlier + f"\n\n{who}:\n\"\"\"{question}\"\"\"" + rules
-        session = self._claude_session
+        session = self._claude_session if engine == ais.CLAUDE else ""      # nur Claude kennt den Verlauf noch
         self._extra_dirs = self._state_dirs()
         self.sync_files()
         self._ai_case = self.case_id()
@@ -3830,17 +3902,17 @@ class App(tk.Tk):
         self.bug_nb.select(1)
 
         def job(complete):
-            self.q.put(("ai_chunk", f"\n\n═══ Rückfrage ═══\n{question}\n\n═══ Claude ═══\n"))
+            self.q.put(("ai_chunk", f"\n\n═══ Rückfrage ═══\n{question}\n\n═══ {self.engine_name(engine)} ═══\n"))
             if session:
                 try:
-                    return complete("claude", follow, resume=session)
+                    return complete(engine, follow, resume=session)
                 except Cancelled:
                     raise
                 except RuntimeError as exc:
                     if self._cancel or not re.search(r"session|conversation|resume", str(exc), re.I):
                         raise
                     self.q.put(("ai_chunk", "(Alte Sitzung nicht mehr vorhanden – ich gebe Claude den Fall neu mit.)\n"))
-            return complete("claude", fresh)
+            return complete(engine, fresh, look=(lambda text: True) if look else None)
 
         def done(final: str):
             final = after(final)
@@ -3852,15 +3924,17 @@ class App(tk.Tk):
                     self.after(50, lambda: self._offer_analysis(case, final, title))
             self.save_case()
         title = self._case_title()[:60]
-        self.run_ai("claude", follow, self.txt_bug_ai, self.badge_bug, done, job=job, append=True, beside=(f"Claude prüft noch die Antwort zum Fall „{title}“. Danach geht es wieder." if talk else f"Claude beantwortet noch die Frage zum Fall „{title}“. Danach geht es wieder.",
-                    "Claude prüft. Du kannst andere Fälle öffnen und weiterarbeiten." if talk else "Claude arbeitet. Du kannst andere Fälle öffnen und weiterarbeiten.", self.case_id(), talk))
+        said = lambda text: ais.say(text, engine)
+        beside = (said(f"Claude prüft noch die Antwort zum Fall „{title}“. Danach geht es wieder." if talk else f"Claude beantwortet noch die Frage zum Fall „{title}“. Danach geht es wieder."),
+                  said("Claude prüft. Du kannst andere Fälle öffnen und weiterarbeiten." if talk else "Claude arbeitet. Du kannst andere Fälle öffnen und weiterarbeiten."), self.case_id(), talk)
+        self.run_ai(engine, follow, self.txt_bug_ai, self.badge_bug, done, job=job, append=True, beside=beside if deep else None)
         return True
 
     def _take_analysis(self, final: str):
         old = {"analyse_vorher.md": self._last_bug_analysis, "bericht_vorher.md": self.txt_bug_en.get("1.0", "end").strip(), "erklaerung_vorher.md": self.txt_bug_de.get("1.0", "end").strip()}
         if any(old.values()):
             self.jlog("Analyse durch eine Rückfrage ersetzt", files={k: v for k, v in old.items() if v})
-        self._last_bug_analysis, self._verdict, self._result = final, "", "Claude"
+        self._last_bug_analysis, self._verdict, self._result = final, "", cases.SOLO
         de, en = split_answer(final)
         self._set_text(self.txt_bug_de, self._bug_report_de(bugsearch.split_task(self.txt_desc.get("1.0", "end").strip())[0], de))
         if en:
@@ -4563,9 +4637,10 @@ class App(tk.Tk):
         url = self.cfg["ollama_url"]
 
         def work():
-            models = ollama_models(url)
-            runs = bool(models) or checkup.tags(url)[0] is not None
-            if not runs and sys.platform == "win32" and ("localhost" in url or "127.0.0.1" in url):
+            here = ais.used(self, ais.LOCAL)                 # wer keine lokale KI will, bei dem wird Ollama weder gesucht noch gestartet
+            models = ollama_models(url) if here else []
+            runs = bool(models) or here and checkup.tags(url)[0] is not None
+            if here and not runs and sys.platform == "win32" and ("localhost" in url or "127.0.0.1" in url):
                 if self._start_ollama():
                     self.q.put(("info", "Ollama lief nicht – wird gestartet …"))
                     for _ in range(20):
@@ -4679,7 +4754,7 @@ class App(tk.Tk):
         self._usage, self._shortened = {"in": 0, "out": 0, "cached": 0, "turns": 0}, ""
         self._ending, self._unfinished = "", ""              # endete die letzte Antwort zu früh, und gilt das für die Analyse?
         run = self._run = object()
-        self._paid = self._paid | ({ais.boss(self)} if self.batch else set())      # vor einer Reihe wird nur nach Claude gefragt
+        self._paid = self._paid | (self.batch.agreed if self.batch else set())      # danach wurde vor der Reihe gefragt
         stopped = lambda: self._cancel or self._run is not run      # auch, wenn inzwischen eine neue Anfrage läuft
 
         def complete(eng: str, pr: str, resume: str = "", look=None) -> str:
@@ -4720,13 +4795,13 @@ class App(tk.Tk):
             else:
                 if of:                            # Spielstände für Claude lesbar machen, nur für diese Anfrage
                     if self.files.has_saves(of):
-                        self.q.put(("info", "Entpacke Spielstände für Claude …"))
+                        self.q.put(("info", ais.say("Entpacke Spielstände für Claude …", eng)))
                         self.files.unpack(of)
                         self.q.put(("info", "KI-Analyse läuft …"))
                     if note := self.files.note(of):
                         pr += note
                 try:
-                    ans = self._run_claude(pr, mod, game, resume)
+                    ans = self._run_program(eng, pr, mod, game, resume)
                 finally:
                     self.files.tidy()
             if stopped():                                    # Abgebrochen, während die Antwort unterwegs war: Vielleicht läuft schon die nächste, da darf nichts mehr dazwischenschreiben
@@ -4932,6 +5007,12 @@ class App(tk.Tk):
         except (urllib.error.URLError, OSError, ValueError):
             pass
         return None
+
+    def _run_program(self, engine: str, prompt: str, mod: Path, game: Path | None, resume: str = "") -> str:
+        """Eine KI mit eigenem Programm."""
+        if engine != ais.CLAUDE:
+            raise RuntimeError(f"Für {self.engine_name(engine)} gibt es hier kein Programm.")
+        return self._run_claude(prompt, mod, game, resume)
 
     def _run_claude(self, prompt: str, mod: Path, game: Path | None, resume: str = "") -> str:
         level.check(self)

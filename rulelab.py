@@ -27,6 +27,7 @@ import bugsearch
 import cases as cs
 import places
 import aibutton
+import ais
 from lang import tr
 
 MARK = "REGELENTWURF"                            # daran erkennt das Debug-Protokoll die Anfrage
@@ -411,10 +412,11 @@ class Window(tk.Toplevel):
     # ---------- Entwurf ----------
     def ask(self):
         app, sel = self.app, self.missed()
-        if not sel or app._busy or not app.may_ask("claude"):
+        engine = ais.pick(app, ais.CLAUDE)
+        if not sel or app._busy or not engine or not app.may_ask(engine):
             return
-        self.lbl.configure(text="Claude schreibt den Entwurf …")
-        app.run_ai("claude", prompt(sel), self.raw, self.badge, lambda answer: self.winfo_exists() and self.drafted(sel, answer), apart=True)
+        self.lbl.configure(text=ais.say("Claude schreibt den Entwurf …", engine))
+        app.run_ai(engine, prompt(sel), self.raw, self.badge, lambda answer: self.winfo_exists() and self.drafted(sel, answer), apart=True)
 
     def drafted(self, sel: list[Solved], answer: str):
         got = parse(answer)

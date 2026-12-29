@@ -27,6 +27,7 @@ import flow
 import guard
 import places
 import aibutton
+import ais
 import pullcase
 import report as rp
 import refuse
@@ -204,7 +205,7 @@ class Out(signwin.Signing, tk.Toplevel):
         top.loose = True                                     # „Vorschau neu“ kommt und geht
         top.pack(fill="x", pady=(8, 2))
         ttk.Label(top, text="So geht es hinaus, auf Englisch", style="Head.TLabel").pack(side="left")
-        self.btn_tr = tip(aibutton.Button(top, app, "ollama", text="🌐 Ins Englische", style="Small.TButton", command=self.translate), "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind")
+        self.btn_tr = tip(aibutton.Button(top, app, "ollama", other="Ins Englische", text="🌐 Ins Englische", style="Small.TButton", command=self.translate), "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind")
         if app.expert:                                       # sonst übersetzt man selbst, der Hinweis darunter sagt es
             self.btn_tr.pack(side="right")
         self.btn_again = tip(ttk.Button(top, text="↻ Vorschau neu", style="Small.TButton", command=self.show), "Verwirft deine Änderungen an der Vorschau und nimmt den Text von oben")
@@ -289,7 +290,7 @@ class Out(signwin.Signing, tk.Toplevel):
         self.btn_tr.configure(state="normal" if raw and model and not self.busy else "disabled")
         said = ("Der Text oben hat sich seitdem geändert." if old else
                 "" if not text or not raw and not german else
-                join("Noch nicht übersetzt." if raw else "⚠ Ein Teil ist noch deutsch.", "„🌐 Ins Englische“ macht das mit der lokalen KI." if raw and model else "Forum und Repo sind englisch, bitte hier selbst übersetzen."))
+                join("Noch nicht übersetzt." if raw else "⚠ Ein Teil ist noch deutsch.", "„🌐 Ins Englische“ macht das." if raw and model else "Forum und Repo sind englisch, bitte hier selbst übersetzen."))
         self.lbl_hint.configure(text=said, foreground=app.pal["warn"] if german or old else app.pal["muted"])
         parts = rp.split_message(self.outgoing()) if text else []
         if len(parts) != len(self.btns):
@@ -352,9 +353,9 @@ class Out(signwin.Signing, tk.Toplevel):
         if not english.worth(masked):
             self.lbl.configure(text="Nichts zu übersetzen.")
             return
-        cfg, able = dict(app.cfg), app._abilities.get(name, ())
+        cfg, able, engine = dict(app.cfg), app._abilities.get(name, ()), ais.pick(app, ais.LOCAL)
         self.busy = True
-        self.lbl.configure(text=f"Übersetze mit {name} …")
+        self.lbl.configure(text=f"Übersetze mit {name if ais.local(engine) else aibutton.named(engine)} …")
         self.look()
 
         def done(got: str, why: str):
@@ -368,7 +369,7 @@ class Out(signwin.Signing, tk.Toplevel):
                     self.keep()
                 self.lbl.configure(text="Übersetzt. Bitte lesen, bevor du es weitergibst.")
             else:
-                self.lbl.configure(text=f"Übersetzen fehlgeschlagen: {why}" if why else "Inzwischen hat sich der Text geändert. Bitte noch einmal übersetzen." if got else "Die lokale KI hat keine brauchbare Übersetzung geliefert.")
+                self.lbl.configure(text=f"Übersetzen fehlgeschlagen: {why}" if why else "Inzwischen hat sich der Text geändert. Bitte noch einmal übersetzen." if got else "Die KI hat keine brauchbare Übersetzung geliefert.")
                 self.look()
 
         def work():
@@ -377,7 +378,12 @@ class Out(signwin.Signing, tk.Toplevel):
             except Exception as exc:  # noqa: BLE001
                 got, why = "", str(exc)
             app.q.put(("callback", lambda: done(got, why)))
-        threading.Thread(target=work, daemon=True).start()
+        if ais.local(engine):
+            threading.Thread(target=work, daemon=True).start()
+        elif not english.far(app, engine, {"text": masked}, lambda out: done(english.unmask(out.get("text"), english.marks(masked), store), ""), lambda: done("", "")):
+            self.busy = False
+            self.lbl.configure(text="")
+            self.look()
 
     # ---------- Hinaus ----------
     def copy(self, n: int):

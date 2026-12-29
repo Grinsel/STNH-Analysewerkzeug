@@ -148,10 +148,10 @@ class Preview(tk.Toplevel):
         app._wrapped(ttk.Label(f, text=self.HINT if app.expert else self.PLAIN or self.HINT, style="Muted.TLabel")).pack(fill="x")
         row = ttk.Frame(f)
         row.pack(fill="x", pady=8)
-        self.btns = {"ollama": aibutton.Button(row, app, "ollama", text="🖥  Lokal zusammenfassen", command=lambda: self.ask("ollama")),
-                     "claude": aibutton.Button(row, app, "claude", text="☁  Mit Claude zusammenfassen", command=lambda: self.ask("claude"))}
-        for b in self.btns.values() if app.expert else ():
-            b.pack(side="left", padx=(0, 6))
+        self.pair = aibutton.Pair(row, app, "🖥  Lokal zusammenfassen", "☁  Mit Claude zusammenfassen", self.ask)
+        self.btns = {"ollama": self.pair.first, "claude": self.pair.second}
+        if app.expert:
+            self.pair.place(app.shelf, padx=(0, 6))
         self.more(row)
         self.badge = ttk.Label(row, text="", style="Badge.TLabel")
         self.badge.pack(side="left", padx=8)
@@ -222,11 +222,11 @@ class Preview(tk.Toplevel):
             self.var_info.set("Dieses Fenster gehört zu einem anderen Fall. Bitte dort öffnen.")
             return
         if not app.engine_ready(engine):
-            self.var_info.set("Claude Code wurde nicht gefunden." if engine == "claude" else "Es ist kein lokales Modell da. Läuft Ollama?")
+            self.var_info.set(ais.missing(engine))
             return
         text = self.prompt(engine)
         if not app.may_ask(engine):
-            self.var_info.set("Nicht gestartet, Claude wurde nicht gefragt.")
+            self.var_info.set(ais.say("Nicht gestartet, Claude wurde nicht gefragt.", engine))
             return
         self.engine, self.source = engine, text.lower()
         app._ai_case, app._extra_dirs = "", []                  # alles Nötige steht im Auftrag

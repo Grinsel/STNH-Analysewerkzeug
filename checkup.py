@@ -109,7 +109,8 @@ def mod(s: Setup):
 
 
 def models(s: Setup):
-    if not s.ai:
+    use = s.cfg.get("ai_use")
+    if not s.ai or isinstance(use, dict) and use.get("ollama") is False:      # der Tester will keine lokale KI
         return
     url = str(s.cfg.get("ollama_url") or "")
     found, ms = tags(url)
@@ -137,8 +138,12 @@ def assistants(s: Setup):
     # KI außerhalb dieses PCs. Gefragt wird keine
     if not s.ai:
         return
-    yield Row(GOOD, "Claude Code", "gefunden, nicht gefragt") if s.claude else Row(NONE, "Claude Code", "nicht eingerichtet")
+    use = s.cfg.get("ai_use") if isinstance(s.cfg.get("ai_use"), dict) else {}
+    if use.get("claude") is not False:
+        yield Row(GOOD, "Claude Code", "gefunden, nicht gefragt") if s.claude else Row(NONE, "Claude Code", "nicht eingerichtet")
     for name, has_key in s.cloud:
+        if use.get(name.lower()) is False:
+            continue
         yield Row(GOOD, name, "Schlüssel hinterlegt, nicht gefragt") if has_key else Row(NONE, name, "nicht eingerichtet")
 
 

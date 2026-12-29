@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.241.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Du wählst selbst, welche KI du benutzt: ⚙ Einstellungen, „KI“. Eine ist die Hauptkraft, bis zu drei prüfen. Danach richten sich die Knöpfe im ganzen Werkzeug, die übrigen stehen im Menü „Andere KI“.",
+   "„Ich benutze keine lokale KI“ blendet alles dazu aus, und Ollama wird nicht mehr gestartet.",
+   "Übersetzen, Nachfragen, Zusammenfassen und Vorsortieren gehen jetzt mit jeder KI. Wer nichts umstellt, bei dem bleibt alles wie bisher."
+  ],
+  "en": [
+   "You choose which AI you use: ⚙ Settings, “AI”. One is the main AI, up to three check. The buttons in the whole tool follow this, the others are in the menu “Other AI”.",
+   "“I do not use a local AI” hides everything about it, and Ollama is no longer started.",
+   "Translating, asking back, summarising and presorting now work with every AI. If you change nothing, everything stays as it was."
+  ],
+  "fi": [
+   "Valitset itse, mitä tekoälyä käytät: ⚙ Asetukset, ”Tekoäly”. Yksi on pääasiallinen, enintään kolme tarkistaa. Painikkeet koko työkalussa seuraavat tätä, muut ovat valikossa ”Muu tekoäly”.",
+   "”En käytä paikallista tekoälyä” piilottaa kaiken siihen liittyvän, eikä Ollamaa enää käynnistetä.",
+   "Kääntäminen, lisäkysymykset, tiivistäminen ja esilajittelu toimivat nyt jokaisella tekoälyllä. Jos et muuta mitään, kaikki pysyy ennallaan."
+  ]
+ },
+ {
   "version": "1.240.0",
   "datum": "29.12.2026",
   "de": [

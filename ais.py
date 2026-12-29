@@ -10,13 +10,19 @@ Eine neue KI kommt nur hier dazu. Gemini und andere mit Schlüssel stehen in clo
   deep     eigenes Programm, das Mod und Spiel selbst durchsucht. Nur so eine KI schreibt als Prüfer eine berichtigte Fassung
   named    vom Namen des Prüfers (REVIEWERS) zur Kennung
   there    ist sie eingerichtet? Gefragt wird sie dafür nicht
+  used     benutzt der Tester sie überhaupt? (Einstellung „ai_use“)
+  order    seine Reihenfolge: Hauptkraft, dann die Prüfer (Einstellung „ai_order“). Ohne eigene Wahl gilt die von immer: lokal, Claude, Gemini
+  chain    davon die, die der Tester als Hauptkraft und Prüfer eingetragen hat
+  pick     wer eine Aufgabe übernimmt, die ohne eigene Wahl bei einer bestimmten KI liegt
   boss     wer gefragt wird, wenn die lokale KI nicht weiterkommt
+  say      ein Text, der Claude nennt, für eine andere KI. Übersetzt wird vorher, darum braucht es dafür keine eigenen Texte
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
 
 import cloud
+from lang import tr
 
 LOCAL, CLAUDE = "ollama", "claude"
 HERE, PROGRAM, KEY = "here", "program", "key"    # eigener PC, eigenes Programm mit Konto, Schlüssel
@@ -69,5 +75,54 @@ def there(app, engine: str) -> bool:
     return bool(a) and (cloud.ready(engine) if a.kind == KEY else app.program_there(engine) if a.kind == PROGRAM else bool(getattr(app, "_engines", ([], False))[0]))
 
 
-def boss(app) -> str:
-    return CLAUDE
+USE, ORDER = "ai_use", "ai_order"
+
+
+def used(app, engine: str) -> bool:
+    rows = app.cfg.get(USE)
+    return engine in table() and (rows.get(engine) if isinstance(rows, dict) else True) is not False
+
+
+def ranked(app) -> bool:
+    """Hat der Tester selbst eine Reihenfolge festgelegt?"""
+    return bool(app.cfg.get(ORDER))
+
+
+def order(app) -> list[str]:
+    own = app.cfg.get(ORDER) if isinstance(app.cfg.get(ORDER), list) else []
+    return [e for e in dict.fromkeys([*(e for e in own if isinstance(e, str)), *table()]) if used(app, e)]
+
+
+def chain(app) -> list[str]:
+    """Hauptkraft und Prüfer, höchstens vier. Fällt ein Prüfer aus, kommt der nächste dran."""
+    if not ranked(app):
+        rows = order(app)
+        return rows[:1] + [e for e in rows[1:] if e == boss(app, rows[0])]
+    return [e for e in dict.fromkeys(app.cfg[ORDER]) if isinstance(e, str) and used(app, e)][:4] if isinstance(app.cfg[ORDER], list) else order(app)[:1]
+
+
+def pick(app, usual: str) -> str:
+    """Leer, wenn der Tester gar keine KI benutzt."""
+    rows = order(app)
+    return usual if usual in rows and not ranked(app) else rows[0] if rows else ""
+
+
+def boss(app, but: str = "") -> str:
+    """but: diese nicht, sie war schon dran. Leer, wenn es keine gibt."""
+    return next((e for e in order(app) if deep(e) and e != but), "")
+
+
+def missing(engine: str) -> str:
+    """Ein Satz, wenn diese KI gerade nicht da ist."""
+    return "Es ist kein lokales Modell da. Läuft Ollama?" if local(engine) or not engine else say("Claude Code wurde nicht gefunden.", engine) if deep(engine) else f"Für {get(engine).name} ist kein Schlüssel hinterlegt. Eintragen unter ⚙ Einstellungen, „KI“."
+
+
+def strong(app) -> str:
+    """Die beste, die nicht auf diesem PC läuft: für schwierige Fälle beim Vorsortieren. Leer, wenn der Tester nur lokal arbeitet."""
+    rows = [e for e in order(app) if not local(e)]
+    return next((e for e in rows if there(app, e)), rows[0] if rows else "")
+
+
+def say(text: str, engine: str) -> str:
+    a = get(engine)
+    return text if not a or engine == CLAUDE else tr(text).replace("Claude Code", a.name).replace("Claude", a.name)

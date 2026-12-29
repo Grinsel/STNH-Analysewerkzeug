@@ -26,6 +26,7 @@ import loclang
 import places
 import precheck
 import aibutton
+import ais
 import preview
 import scanner
 from lang import tr
@@ -234,7 +235,7 @@ class Window(tk.Toplevel):
         row.pack(side="bottom", fill="x", pady=(8, 0))
         self.btn_file = ttk.Button(row, text="📄 Datei mit den Lücken", command=self.save, state="disabled")
         self.btn_file.pack(side="left")
-        self.btn_ai = aibutton.Button(row, app, "ollama", text="🖥  Lücken übersetzen (lokal)", command=self.ask, state="disabled")
+        self.btn_ai = aibutton.Button(row, app, "ollama", other="Lücken übersetzen", text="🖥  Lücken übersetzen (lokal)", command=self.ask, state="disabled")
         self.btn_ai.pack(side="left", padx=8)
         self.badge = ttk.Label(row, text="", style="Badge.TLabel")
         self.badge.pack(side="left")
@@ -339,12 +340,23 @@ class Window(tk.Toplevel):
         self._attach(path)
         self.var_info.set(f"{n} Lücken gespeichert und an den Bugreport gehängt: {path.name}")
 
+    def requests(self) -> int:
+        """So viele Anfragen werden es höchstens: jede Portion einmal, was nicht stimmte, noch einmal einzeln."""
+        n = 0
+        for x in self.langs():
+            for part in parcels(list(dict.fromkeys(self.gaps.texts[k] for k in self.gaps.keys(x, only_used=self.var_used.get())))):
+                n += 1 + (len(part) if len(part) > 1 else 0)
+        return max(1, n)
+
     def ask(self):
         app = self.app
         if app._busy or not self.total():
             return
-        if not app.engine_ready("ollama"):
-            self.var_info.set("Es ist kein lokales Modell da. Läuft Ollama?")
+        engine = ais.pick(app, ais.LOCAL)
+        if not app.engine_ready(engine):
+            self.var_info.set(ais.missing(engine))
+            return
+        if not app.may_ask(engine, self.requests() if not ais.local(engine) else 1):
             return
         path, g, langs, used, version, model = self._path(), self.gaps, self.langs(), self.var_used.get(), app.version, app.model()
         state = {"n": 0}
@@ -366,11 +378,11 @@ class Window(tk.Toplevel):
 
         def job(complete) -> str:
             try:
-                translate(lambda pr: complete("ollama", pr), g, langs, used, saved)
+                translate(lambda pr: complete(engine, pr), g, langs, used, saved)
             except Exception:
                 app.q.put(("callback", lambda: finish(True)))      # abgebrochen oder Ollama ist weg: Was da ist, bleibt
                 raise
             return ""
-        app._ai_case, app._extra_dirs, app._paid = "", [], set()
-        app.run_ai("ollama", "", self.raw, self.badge, lambda _: finish(False), job=job, apart=True)
-        self.var_info.set("Die lokale KI übersetzt in kleinen Portionen. „Abbrechen“ hält an, Fertiges bleibt in der Datei.")
+        app._ai_case, app._extra_dirs = "", []
+        app.run_ai(engine, "", self.raw, self.badge, lambda _: finish(False), job=job, apart=True)
+        self.var_info.set("Die KI übersetzt in kleinen Portionen. „Abbrechen“ hält an, Fertiges bleibt in der Datei.")

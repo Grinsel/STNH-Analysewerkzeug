@@ -17,6 +17,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 import cases as cs
+import ais
 import costs
 import places
 import precheck
@@ -38,7 +39,7 @@ def split(chosen: list[cs.Case], engine: str, edition: str, again: bool = False)
         why = ("ist ein Vorschlag" if c.kind else "liegt im Archiv" if c.archived else "schon gemeldet" if reported(c) and not again else "schon bereit zum Melden" if c.status == cs.STATUS[1] else
                "gehört zur anderen Fassung der Mod" if c.edition and c.edition != edition else
                "keine Beschreibung" if not c.described else
-               "komplexes Thema, nur mit Claude" if c.hard and engine == "ollama" else "")
+               "komplexes Thema, nur mit Claude" if c.hard and ais.local(engine) else "")
         if why:
             skipped.append((c, why))
         else:
@@ -115,14 +116,19 @@ def again_question(app, known: list[cs.Case]) -> bool:
 KEEP = ("status", "link", "report", "sent", "belongs", "bugreport", "report_en", "title", "due")      # das bleibt bei einem gemeldeten Fall, wie es war
 
 
-def question(todo: list[cs.Case], skipped: list, check: int = 0, more: dict[str, str] | None = None) -> str:
-    """Rückfrage vor Claude: Anzahl und Titel. check: Claude prüft nur, höchstens so oft je Entwurf."""
-    one = len(todo) == 1
-    lines = [("1 Entwurf lokal analysieren und Claude prüfen lassen?" if one else f"{len(todo)} Entwürfe lokal analysieren und Claude prüfen lassen?") if check else
-             "1 Entwurf von Claude analysieren lassen?" if one else f"{len(todo)} Entwürfe nacheinander von Claude analysieren lassen?", ""] + [f"• {c.day} – {c.title[:70]}{(more or {}).get(c.id, '')}" for c in todo[:10]]
+def question(todo: list[cs.Case], skipped: list, check: int = 0, more: dict[str, str] | None = None, engine: str = ais.CLAUDE, checker: str = "") -> str:
+    """Rückfrage vor Claude oder einer anderen KI im Internet: Anzahl und Titel. check: So oft prüft checker höchstens je Entwurf. Arbeiten zwei solche KIs, werden beide genannt."""
+    if check and not checker:                                # lokal analysieren, Claude prüft
+        engine, checker = ais.LOCAL, ais.CLAUDE
+    one, far = len(todo) == 1, not ais.local(engine)
+    said = lambda text: ais.say(text, engine if far else checker or ais.CLAUDE)
+    lines = [said(("1 Entwurf lokal analysieren und Claude prüfen lassen?" if one else f"{len(todo)} Entwürfe lokal analysieren und Claude prüfen lassen?") if check and not (far and checker) else
+             "1 Entwurf von Claude analysieren lassen?" if one else f"{len(todo)} Entwürfe nacheinander von Claude analysieren lassen?"), ""] + [f"• {c.day} – {c.title[:70]}{(more or {}).get(c.id, '')}" for c in todo[:10]]
     lines += [cs.more_cases(len(todo) - 10)] if len(todo) > 10 else []
-    lines += ["", (costs.text(1) if check * len(todo) == 1 else costs.text(check * len(todo))) if check else
-              "Je Entwurf geht eine Anfrage an Claude, ohne Gegenprüfung. Das kostet Kontingent."]
+    if far and not checker:
+        lines += ["", said("Je Entwurf geht eine Anfrage an Claude, ohne Gegenprüfung. Das kostet Kontingent.")]
+    else:
+        lines += [x for who, n in ((engine if far else "", len(todo)), (checker, check * len(todo))) if who for x in ("", costs.text(n, "", who))]
     return "\n".join(lines + (["Übersprungen wird 1 markierter Fall." if len(skipped) == 1 else f"Übersprungen werden {len(skipped)} markierte Fälle."] if skipped else []))
 
 
@@ -158,6 +164,7 @@ class Batch(tk.Toplevel):
         self.how = how or {}
         self.review, self.model, self.model_before = review, model, app.model()
         self.app, self.engine, self.finished = app, engine, finished
+        self.agreed = self._asked()                          # an diese KIs darf die Reihe Anfragen schicken, danach wurde vorher gefragt
         self.todo, self.pos, self.stop, self.step, self.over = todo, -1, False, "next", False
         self.done: dict[str, str] = {}                      # Fall -> Ergebnis
         self.failed: list[str] = []
@@ -202,6 +209,12 @@ class Batch(tk.Toplevel):
         except tk.TclError:                                  # Fenster noch nicht zu sehen
             self.after(100, lambda: self.winfo_exists() and not self.over and self.grab_set())
         self._tick()
+
+    def _asked(self) -> set[str]:
+        """Alle KIs dieser Reihe, die nicht auf diesem PC laufen."""
+        ways = [(self.engine, self.review), *(h[:2] for h in self.how.values())]
+        who = {e for e, _ in ways} | {ais.boss(self.app) if r == "automatisch" else ais.named(r) for _, r in ways if r not in ("", "ohne", "lokal")}
+        return {e for e in who if e and not ais.local(e)}
 
     # ---------- offener Fall ----------
     def _keep(self):
@@ -254,7 +267,7 @@ class Batch(tk.Toplevel):
 
     def _wait(self, c: cs.Case, what: str):
         self.waiting[c.id] = what
-        keep_wait(self.app, c, what, cs.WAYS[2] if self._way(c)[0] == "claude" else cs.WAYS[1])
+        keep_wait(self.app, c, what, cs.WAYS[2] if not ais.local(self._way(c)[0]) else cs.WAYS[1])
         self.list.set(c.id, "result", tr("analysiert, wartet auf Claude") if what == cs.WAITS[0] else tr("wartet auf Claude"))
 
     def _tick(self):
@@ -276,7 +289,7 @@ class Batch(tk.Toplevel):
         c = self.todo[self.pos]
         self.error = ""
         engine, _, ready = self._way(c)
-        if self.empty and (engine == "claude" or ready):
+        if self.empty and (not ais.local(engine) or ready):
             self._wait(c, cs.WAITS[0] if ready else cs.WAITS[1])
             self.bar.configure(value=self.pos + 1)
             return
@@ -299,7 +312,7 @@ class Batch(tk.Toplevel):
             self.app._result = self.app._unchecked = ""
             engine, review, ready = self._way(self.todo[self.pos])
             app, state = self.app, None
-            if self.steps and engine == "ollama" and not ready:
+            if self.steps and ais.local(engine) and not ready:
                 state = stages.fresh(app.txt_desc.get("1.0", "end").strip(), app.var_task.get().strip(), app._stages)
                 state = state if len(state["steps"]) > 1 else None
             app.analyse_bug(engine, review=review, ready=ready, **({"steps": state} if state else {}))
@@ -355,7 +368,7 @@ class Batch(tk.Toplevel):
         self.var_head.set(f"Fertig: {len(self.done)} von {len(self.todo)} analysiert." + (f" {len(rest)} sind noch übrig." if rest else ""))
         self.var_now.set("Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort auf „Vorsortieren …“ klicken, die Wege sind gespeichert." if rest and self.how else
                          "Die übrigen sind in „Meldungen“ markiert. Zum Weitermachen dort noch einmal klicken." if rest else
-                         "Was nicht belegt ist, ist in „Meldungen“ markiert." if self.engine == "ollama" else "")
+                         "Was nicht belegt ist, ist in „Meldungen“ markiert." if ais.local(self.engine) else "")
         self.btn.configure(text="Schließen", state="normal")
         if self.waiting:
             self._offer()
@@ -408,13 +421,14 @@ class Batch(tk.Toplevel):
         app.keep_case()
         app.refresh_cases()
         now = {c.id: c for c in app.known_cases}
-        todo, skipped = split([now[i] for i in self.waiting if i in now], "claude", app.edition)
-        how = {c.id: ("ollama", "Claude", True) if self.waiting[c.id] == cs.WAITS[0] else ("claude", "") for c in todo}
+        todo, skipped = split([now[i] for i in self.waiting if i in now], ais.CLAUDE, app.edition)
+        far = ais.strong(app) or ais.CLAUDE
+        how = {c.id: (ais.LOCAL if ais.used(app, ais.LOCAL) else far, ais.get(far).name, True) if self.waiting[c.id] == cs.WAITS[0] else (far, "") for c in todo}
         if not todo:
             self.var_wait.set("Die wartenden Entwürfe gibt es nicht mehr, oder sie sind schon gemeldet.")
             return False
-        if not app.engine_ready("claude") or (any(h[0] == "ollama" for h in how.values()) and not app.engine_ready("ollama")):
-            self.var_wait.set("Claude Code oder Ollama ist gerade nicht bereit. Im Werkzeug rechts oben auf ↻ klicken.")
+        if not all(app.engine_ready(h[0]) for h in how.values()) or not app.engine_ready(far):
+            self.var_wait.set(ais.say("Claude Code oder Ollama ist gerade nicht bereit. Im Werkzeug rechts oben auf ↻ klicken.", far))
             return False
         alone, engine, finished, model, steps = self.var_alone.get(), self.engine, self.finished, self.model, self.steps
         self.waiting = {}

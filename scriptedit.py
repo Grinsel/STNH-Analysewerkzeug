@@ -557,7 +557,7 @@ class Window(tk.Toplevel):
         m.delete(0, "end")
         m.configure(bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"], disabledforeground=p["muted"])
         for a in ais.table().values():
-            if not ais.online(a.id) or cloud.ready(a.id):
+            if ais.used(app, a.id) and (not ais.online(a.id) or cloud.ready(a.id)):
                 m.add_command(label=tr("Lokale KI") if ais.local(a.id) else a.name, command=lambda e=a.id: self.suggest(e))
 
     def suggest(self, engine: str) -> bool:

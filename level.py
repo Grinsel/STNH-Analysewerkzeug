@@ -40,12 +40,16 @@ class Shelf:
         for w in self.parts:
             row = w.master
             if isinstance(row, flow.Flow):
-                row.off = {p for p in self.parts if p.master is row} if not on else set()
+                row.off = {p for p in self.parts if p.master is row and not self.wanted(p)}
                 row.layout_soon()
-            elif on:
+            elif self.wanted(w):
                 self._back(w)
             else:
                 self._away(w)
+
+    def wanted(self, w: tk.Widget) -> bool:
+        """Ein Element darf selbst sagen, ob es gerade gebraucht wird: mit einer Funktion „gate“."""
+        return self.on and getattr(w, "gate", lambda: True)()
 
     def _away(self, w: tk.Widget) -> None:
         row, key = w.master, str(w)

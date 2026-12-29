@@ -26,7 +26,8 @@ import report as rp
 from lang import tr
 
 NO_EVIDENCE = "BELEGE FEHLEN"        # Urteil, wenn die lokale KI keine Ursache belegen kann
-RESULTS = ("belegt", "unklar", "Belege fehlen", "Claude")      # Claude: von Claude analysiert, ohne Gegenprüfung
+SOLO = "Claude"                          # von Claude oder einer anderen KI mit eigenem Programm analysiert, ohne Gegenprüfung. In den Fällen steht seit jeher dieses Wort
+RESULTS = ("belegt", "unklar", "Belege fehlen", SOLO)
 
 
 def result_of(analysis: str, verdict: str) -> str:

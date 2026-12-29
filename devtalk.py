@@ -21,6 +21,7 @@ import flow
 import newgame
 import places
 import aibutton
+import ais
 import report as rp
 import tags
 from lang import tr
@@ -340,7 +341,7 @@ class Window(tk.Toplevel):
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn_ask = aibutton.Button(low, app, "claude", text="☁ Mit Claude prüfen", command=self.ask)
-        if app.expert:
+        if app.expert and self.btn_ask.needs:
             self.btn_ask.pack(side="left")
         self.btn_copy = ttk.Button(low, text="📋 Antwort kopieren", style="Accent.TButton", command=self.copy)
         self.btn_copy.pack(side="left", padx=6)
@@ -829,7 +830,7 @@ class Window(tk.Toplevel):
                 win.after_idle(lambda: win.winfo_exists() and win.reload())
             return analysis
         if app.follow_up(q, WHO, RULES + kind, after, before(self.items, self.at), talk=True):
-            self.lbl.configure(text="Claude prüft … Du kannst andere Fälle öffnen und weiterarbeiten.")
+            self.lbl.configure(text=ais.say("Claude prüft … Du kannst andere Fälle öffnen und weiterarbeiten.", self.btn_ask.needs))
 
     # ---------- Nebenbefund ----------
     def side_finding(self):

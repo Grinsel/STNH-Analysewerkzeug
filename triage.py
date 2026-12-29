@@ -166,10 +166,9 @@ class Window(tk.Toplevel):
         self.steps.add(f, 1).pack(fill="x", pady=(8, 0))
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(4, 8))
-        self.btns = {"ollama": aibutton.Button(row, app, "ollama", text="🖥  Lokal einschätzen", command=lambda: self.ask("ollama")),
-                     "claude": aibutton.Button(row, app, "claude", text="☁  Mit Claude einschätzen", command=lambda: self.ask("claude"))}
-        for b in self.btns.values():
-            b.pack(side="left", padx=(0, 6))
+        self.pair = aibutton.Pair(row, app, "🖥  Lokal einschätzen", "☁  Mit Claude einschätzen", self.ask)
+        self.btns = {"ollama": self.pair.first, "claude": self.pair.second}
+        self.pair.place(app.shelf, padx=(0, 6))
         self.badge = ttk.Label(row, text="", style="Badge.TLabel")
         self.badge.pack(side="left", padx=8)
         self.steps.add(f, 2).pack(fill="x")
@@ -317,7 +316,7 @@ class Window(tk.Toplevel):
         if app._busy:
             return
         if not app.engine_ready(engine):
-            self.var_info.set("Claude Code wurde nicht gefunden." if engine == "claude" else "Es ist kein lokales Modell da. Läuft Ollama?")
+            self.var_info.set(ais.missing(engine))
             return
         self.fresh()
         open_ones = [i for i in self.todo if not self.plan[i].get("size")] or list(self.todo)
@@ -325,8 +324,8 @@ class Window(tk.Toplevel):
         if not drafts:
             return
         parts = parcels(drafts, engine, int(app.cfg.get("ollama_num_ctx", 32768)))
-        if engine in costs.PAID and not costs.allowed(app, costs.text(len(parts))):
-            self.var_info.set("Nicht gestartet, Claude wurde nicht gefragt.")
+        if engine in costs.PAID and not costs.allowed(app, costs.text(len(parts)) if engine == ais.CLAUDE else costs.text(len(parts), "", engine), *(() if engine == ais.CLAUDE else (engine,))):
+            self.var_info.set(ais.say("Nicht gestartet, Claude wurde nicht gefragt.", engine))
             return
         app._paid = {engine} & set(costs.PAID)
         texts = [prompt(p) for p in parts]
@@ -394,14 +393,15 @@ class Window(tk.Toplevel):
         self.fresh()
         ways, skipped, todo = self.ways(), [], []
         for i, way in ways.items():
-            ok, no = batch.split([self.todo[i]], "claude" if way == CLAUDE else "ollama", app.edition)
+            ok, no = batch.split([self.todo[i]], ais.CLAUDE if way == CLAUDE else ais.LOCAL, app.edition)
             todo += ok
             skipped += no
         ways = {c.id: ways[c.id] for c in todo}
         if not todo:
             self.var_info.set("Es ist kein Entwurf angekreuzt, der sich analysieren lässt.")
             return
-        if any(w != CLAUDE for w in ways.values()) and not app.engine_ready("ollama"):
+        far, here = ais.strong(app), ais.used(app, ais.LOCAL)      # ohne lokale KI übernimmt die andere alle drei Wege
+        if here and any(w != CLAUDE for w in ways.values()) and not app.engine_ready("ollama"):
             self.var_info.set("Ollama ist nicht bereit. Rechts oben auf ↻ klicken.")
             return
         if not self.warned and not any(self.plan[i].get("size") for i in ways):
@@ -409,14 +409,15 @@ class Window(tk.Toplevel):
                 self.var_info.set("Oben bei Schritt 1 auf „Lokal einschätzen“ klicken.")
                 return
             self.warned = True                               # einmal reicht
-        paid = any(w != LOCAL for w in ways.values())
-        if paid and not app.engine_ready("claude"):
-            self.var_info.set("Claude Code wurde nicht gefunden.")
+        paid = not here or any(w != LOCAL for w in ways.values())
+        if paid and not app.engine_ready(far):
+            self.var_info.set(ais.missing(far))
             return
-        if paid and not messagebox.askyesno("Entwürfe analysieren", question(ways), default="no", parent=self):
+        if paid and not messagebox.askyesno("Entwürfe analysieren", ais.say(question(ways if here else dict.fromkeys(ways, CLAUDE)), far), default="no", parent=self):
             return
-        how = {i: ("ollama", "Claude", True) if w == CHECKED and self.todo[i].wait == cs.WAITS[0] else
-               {LOCAL: ("ollama", "lokal"), CHECKED: ("ollama", "automatisch"), CLAUDE: ("claude", "")}[w] for i, w in ways.items()}
+        name = ais.get(far).name if far else ""
+        how = {i: (far, "") if not here else ("ollama", name, True) if w == CHECKED and self.todo[i].wait == cs.WAITS[0] else
+               {LOCAL: ("ollama", "lokal"), CHECKED: ("ollama", "automatisch" if ais.deep(far) else name), CLAUDE: (far, "")}[w] for i, w in ways.items()}
         page, model, steps = self.page, self.page.cmb_model.get(), batch.keep_choice(app, self.var_steps.get())
         self.destroy()
-        batch.Batch(app, sorted(todo, key=lambda c: c.id), skipped, "ollama", page._analysed, model=model, how=how, steps=steps)
+        batch.Batch(app, sorted(todo, key=lambda c: c.id), skipped, "ollama" if here else far, page._analysed, model=model, how=how, steps=steps)

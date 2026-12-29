@@ -331,6 +331,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G241 | Anfänger: Bericht abschließen, „Meine Meldungen“, Verwerfen in jeder Stufe | 1.237.0 |
 | G242 | Tabulator-Taste geht durch alle Felder in Lesereihenfolge | 1.238.0 |
 | G243 | Von selbst abgleichen, beim Start und in Abständen | 1.239.0 |
+| G244 | KI frei wählbar: Hauptkraft und Prüfer, ohne lokale KI (MIDAS folgt eigens) | 1.241.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

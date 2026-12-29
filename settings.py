@@ -10,6 +10,7 @@ import webbrowser
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
+import ais
 import autosync
 import backups
 import brand
@@ -287,6 +288,7 @@ class Settings(tk.Toplevel):
         self.roll = flow.Scroll(page, self.app.scale, (0, 0, int(20 * self.app.scale), 0))        # der Bereich ist höher als die anderen, das Fenster soll nicht mitwachsen
         self.roll.pack(fill="both", expand=True)
         page = self.roll.body
+        self._choice(page)
         ttk.Label(page, text="Welche KI geht auf welchem Weg?", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
         table = ttk.Frame(page)
         table.pack(fill="x")
@@ -315,6 +317,88 @@ class Settings(tk.Toplevel):
         for p in cloud.PROVIDERS.values():
             self._cloud(page, p)
         self.roll.canvas.configure(height=int(300 * self.app.scale))
+
+    ROLES = ("Hauptkraft", "Prüfer 1", "Prüfer 2", "Prüfer 3")
+
+    def _choice(self, page):
+        """Welche KI benutzt der Tester, und in welcher Reihenfolge? Davon hängt ab, was überall auf den Knöpfen steht."""
+        app = self.app
+        ttk.Label(page, text="Welche KI benutzt du?", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
+        app._wrapped(ttk.Label(page, style="Muted.TLabel", text="Abgewählte verschwinden aus dem ganzen Werkzeug. Gefragt wird vor jeder Anfrage, die Kontingent oder Geld kostet, auch weiterhin.")).pack(fill="x")
+        row = ttk.Frame(page)
+        row.pack(fill="x", pady=(4, 0))
+        self.uses: dict[str, tk.BooleanVar] = {}
+        for a in ais.table().values():
+            var = self.uses[a.id] = tk.BooleanVar(self, ais.used(app, a.id))
+            ttk.Checkbutton(row, text="Lokale KI" if ais.local(a.id) else a.name, variable=var, command=self._used).pack(side="left", padx=(0, 16))
+        self.var_none = tk.BooleanVar(self, not ais.used(app, ais.LOCAL))
+        box = ttk.Checkbutton(page, text="Ich benutze keine lokale KI (Ollama wird dann weder gesucht noch gestartet)", variable=self.var_none, command=lambda: (self.uses[ais.LOCAL].set(not self.var_none.get()), self._used()))
+        box.log_name = "Ich benutze keine lokale KI"
+        box.pack(anchor="w", pady=(4, 6))
+        row = ttk.Frame(page)
+        row.pack(fill="x")
+        self.roles: list[ttk.Combobox] = []
+        for n, name in enumerate(self.ROLES):
+            ttk.Label(row, text=name + ":").grid(row=0, column=2 * n, sticky="w", padx=(0 if not n else 12, 4))
+            box = ttk.Combobox(row, state="readonly", width=11)
+            box.log_name = name
+            box.grid(row=0, column=2 * n + 1)
+            box.bind("<<ComboboxSelected>>", lambda e, n=n: self._role(n))
+            self.roles.append(box)
+        self.btn_usual = ttk.Button(page, text="↺ Wie von Anfang an", style="Small.TButton", command=self._usual)
+        self.lbl_roles = app._wrapped(ttk.Label(page, style="Muted.TLabel"))
+        self.lbl_roles.pack(fill="x", pady=(4, 0))
+        self.at_usual = ttk.Frame(page)
+        self.at_usual.pack(fill="x")
+        ttk.Separator(page).pack(fill="x", pady=(8, 8))
+        self._show_choice()
+
+    def _names(self) -> dict[str, str]:
+        return {a.id: tr("Lokale KI") if ais.local(a.id) else a.name for a in ais.table().values() if ais.used(self.app, a.id)}
+
+    def _show_choice(self):
+        if not hasattr(self, "roles"):
+            return
+        app, names, own = self.app, self._names(), ais.ranked(self.app)
+        rows, chain = ais.order(app), ais.chain(app)
+        for e, var in self.uses.items():
+            var.set(ais.used(app, e))
+        self.var_none.set(not ais.used(app, ais.LOCAL))
+        self.offers = []
+        for n, box in enumerate(self.roles):
+            can = [e for e in rows if e not in chain[:n]] if n <= len(chain) else []
+            can = can + [""] if n and can else can           # „–“: ab hier prüft niemand mehr
+            self.offers.append(can)
+            box.configure(values=[names.get(e, "–") for e in can], state="readonly" if can else "disabled")
+            box.set(names.get(chain[n], "–") if n < len(chain) else "–")
+        self.lbl_roles.configure(text="Du benutzt keine KI. Alles, was eine braucht, ist ausgeblendet." if not rows else
+                                 "Auf den Knöpfen steht deine Hauptkraft, die übrigen sind im Menü „Andere KI“. Fällt ein Prüfer aus, kommt der nächste dran." if own else
+                                 "Noch wie von Anfang an: Lokale KI und Claude haben je einen eigenen Knopf. Sobald du hier etwas wählst, gilt deine Reihenfolge.")
+        self.btn_usual.pack(in_=self.at_usual, anchor="w", pady=(4, 0)) if own or len(rows) < len(self.uses) else self.btn_usual.pack_forget()
+
+    def _used(self):
+        app, off = self.app, {e: False for e, var in self.uses.items() if not var.get()}
+        app.cfg[ais.USE] = off
+        if isinstance(own := app.cfg.get(ais.ORDER), list):
+            app.cfg[ais.ORDER] = [e for e in own if e not in off]
+        self._ais_done()
+
+    def _role(self, n: int):
+        """Wer hier gewählt wird, rückt an diese Stelle, die anderen rutschen nach."""
+        app, new = self.app, self.offers[n][self.roles[n].current()]
+        rows = ais.chain(app)
+        app.cfg[ais.ORDER] = ([e for e in rows[:n] if e != new] + [new] + [e for e in rows[n:] if e != new])[:4] if new else rows[:n]
+        self._ais_done()
+
+    def _usual(self):
+        for key in (ais.USE, ais.ORDER):
+            self.app.cfg.pop(key, None)
+        self._ais_done()
+
+    def _ais_done(self):
+        self.app.ais_changed()
+        self._show_choice()
+        self._cloud_show()
 
     def _expert(self):
         import setupwin
@@ -573,6 +657,7 @@ class Settings(tk.Toplevel):
             b.configure(image=img, style="Pick.TButton" if value == cfg[key] else "Choice.TButton")
         self._zoomed()
         self._show_editor()
+        self._show_choice()
         self._cloud_show()
         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
         self.cmb_archive.current(self.app.cfg.get("archive") == "show")
