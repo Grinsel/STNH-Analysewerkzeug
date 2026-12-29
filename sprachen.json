@@ -14035,8 +14035,12 @@
   "en": "{} entries checked without AI, {} of them also with an AI.",
   "fi": "{} kohtaa tarkistettu ilman tekoälyä, niistä {} myös tekoälyllä."
  },
- "{}: {} von {} geprüften Funden bestätigt": {
-  "en": "{}: {} of {} checked findings confirmed",
-  "fi": "{}: {}/{} tarkistetusta löydöstä vahvistettu"
+ "{}: {} von {} geprüften Funden bestätigt, {} widerlegt.": {
+  "en": "{}: {} of {} checked findings confirmed, {} refuted.",
+  "fi": "{}: {}/{} tarkistetusta löydöstä vahvistettu, {} kumottu."
+ },
+ "{}: {} von {} geprüften Funden bestätigt, {} widerlegt, {} unklar.": {
+  "en": "{}: {} of {} checked findings confirmed, {} refuted, {} unclear.",
+  "fi": "{}: {}/{} tarkistetusta löydöstä vahvistettu, {} kumottu, {} epäselvää."
  }
 }
