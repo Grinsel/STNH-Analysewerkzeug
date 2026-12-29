@@ -2694,7 +2694,7 @@ class NewsPage:
 
     def copy(self):
         """Vor dem Kopieren zu sehen, denn es geht an andere. Mit Warnung, wenn eine Seite nicht öffentlich ist."""
-        if self.secret and not messagebox.askyesno("Nicht öffentlich", f"Der Vergleich enthält Angaben aus einer Quelle, die nicht jeder sehen darf: {', '.join(self.secret)}.\n\nBitte nur dort einfügen, wo das alle wissen dürfen, nicht in einem öffentlichen Kanal. Trotzdem kopieren?", icon="warning", default="no"):
+        if self.secret and not messagebox.askyesno("Nicht öffentlich", f"Der Vergleich enthält Angaben aus einer Quelle, die nicht jeder sehen darf: {', '.join(tr(sides.NAMES[k]) for k, e in sides.ENGLISH.items() if e in self.secret)}.\n\nBitte nur dort einfügen, wo das alle wissen dürfen, nicht in einem öffentlichen Kanal. Trotzdem kopieren?", icon="warning", default="no"):
             return
         self.app._set_text(self.txt, self.summary)
         self.app.copy_str(self.summary)

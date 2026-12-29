@@ -205,7 +205,7 @@ class InTheTool(Temp, AppCase):
             self.assertNotIn(word, log)
         with mock.patch("pages.messagebox.askyesno", return_value=False) as asked, mock.patch.object(app, "copy_str") as copied:
             page.btn_copy.invoke()
-            self.assertIn("development", asked.call_args[0][1])
+            self.assertIn("Entwicklungsstand", asked.call_args[0][1])
             self.assertFalse(copied.called)
             asked.return_value = True
             page.btn_copy.invoke()
