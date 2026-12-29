@@ -314,6 +314,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G222, Nachtrag | Knopf zum Beta-Forum, Einladung zum Discord-Server, Tabellen und Aussehen im Nachschlageteil für Experten | 1.212.0 |
 | G226 | Was nicht eingerichtet ist, ist ausgegraut, und ein Klick darauf sagt, was fehlt | 1.213.0 |
 | G225 | Im Paket stehen Start und Lies-mich-Datei ganz oben | 1.214.0 |
+| G229 | Anfänger-Modus: Feld für eine fehlende Mod-Version, Hinweis direkt am Link | 1.215.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

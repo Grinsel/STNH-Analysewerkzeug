@@ -13546,5 +13546,25 @@
  "Übersprungen. Später geht es hier weiter: unten im Hauptfenster auf „Ollama aus“ oder „Claude Code fehlt“ klicken, oder ⚙ Einstellungen, „KI“, „🧭 Experte einrichten …“.": {
   "en": "Skipped. You can continue here later: click “Ollama off” or “Claude Code missing” at the bottom of the main window, or ⚙ Settings, “AI”, “🧭 Set up Expert …”.",
   "fi": "Ohitettu. Voit jatkaa tästä myöhemmin: napsauta pääikkunan alareunassa ”Ollama pois päältä” tai ”Claude Code puuttuu”, tai ⚙ Asetukset, ”Tekoäly”, ”🧭 Asiantuntijan käyttöönotto …”."
+ },
+ "Bitte eintragen, sie ließ sich nicht lesen. Sie steht im Hauptmenü des Spiels.": {
+  "en": "Please enter it, it could not be read. It is shown in the main menu of the game.",
+  "fi": "Kirjoita se tähän, sitä ei voitu lukea. Se näkyy pelin päävalikossa."
+ },
+ "Der Link zu deinem Beitrag fehlt noch. In Discord: Rechtsklick auf den Beitrag → Link kopieren, dann hier einfügen.": {
+  "en": "The link to your post is still missing. In Discord: right-click the post → Copy Link, then paste it here.",
+  "fi": "Linkki viestiisi puuttuu vielä. Discordissa: napsauta viestiä hiiren oikealla → Kopioi linkki ja liitä se tähän."
+ },
+ "Das ist eine Einladung zum Server, kein Link zu deinem Beitrag. In Discord: Rechtsklick auf den Beitrag → Link kopieren.": {
+  "en": "That is an invitation to the server, not a link to your post. In Discord: right-click the post → Copy Link.",
+  "fi": "Tämä on kutsu palvelimelle, ei linkki viestiisi. Discordissa: napsauta viestiä hiiren oikealla → Kopioi linkki."
+ },
+ "Das ist kein Link zu einem Beitrag in Discord. In Discord: Rechtsklick auf den Beitrag → Link kopieren.": {
+  "en": "That is not a link to a post in Discord. In Discord: right-click the post → Copy Link.",
+  "fi": "Tämä ei ole linkki Discord-viestiin. Discordissa: napsauta viestiä hiiren oikealla → Kopioi linkki."
+ },
+ "So sieht ein richtiger aus:": {
+  "en": "A correct one looks like this:",
+  "fi": "Oikea linkki näyttää tältä:"
  }
 }

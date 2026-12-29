@@ -55,7 +55,7 @@ Das Werkzeug sucht Event (Ereignis), neuesten Spielstand, Versionen und `error.l
 
 ### Schritt 3: Bericht prüfen
 
-Ergänze Reich, Jahr und Karte, wenn sie fehlen. Unten steht der Beitrag, darüber eine Ampel. Rot: Es fehlt etwas Nötiges, oder es steht noch deutscher Text da. Gelb: Etwas Nützliches fehlt. Grün: fertig. Mit **◀ Zurück** änderst du. Was auf deinem Bild zu sehen ist, prüft das Werkzeug nicht.
+Ergänze Reich, Jahr und Karte, wenn sie fehlen. Unten steht der Beitrag, darüber eine Ampel. Rot: Es fehlt etwas Nötiges, oder es steht noch deutscher Text da. Gelb: Etwas Nützliches fehlt. Grün: fertig. Fehlt die Mod-Version, erscheint dafür ein Feld. Sie steht im Hauptmenü des Spiels. Mit **◀ Zurück** änderst du. Was auf deinem Bild zu sehen ist, prüft das Werkzeug nicht.
 
 ![Schritt 3 mit grüner Ampel: Reich, Jahr und Karte sind ausgefüllt, darunter der fertige englische Beitrag](bilder/anfaenger_4.png)
 

@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.215.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Anfänger-Modus: Lässt sich die Mod-Version nicht lesen, erscheint in Schritt 3 ein Feld dafür.",
+   "Anfänger-Modus: Fehlt in Schritt 4 der Link oder ist er falsch, steht direkt am Feld, was fehlt und wie ein richtiger aussieht."
+  ],
+  "en": [
+   "Beginner mode: if the mod version cannot be read, step 3 shows a field for it.",
+   "Beginner mode: if the link in step 4 is missing or wrong, the field itself says what is missing and what a correct link looks like."
+  ],
+  "fi": [
+   "Aloittelijatila: jos modin versiota ei voi lukea, vaiheessa 3 on sille kenttä.",
+   "Aloittelijatila: jos vaiheen 4 linkki puuttuu tai on väärä, kentän vieressä kerrotaan, mitä puuttuu ja miltä oikea linkki näyttää."
+  ]
+ },
+ {
   "version": "1.214.0",
   "datum": "29.12.2026",
   "de": [

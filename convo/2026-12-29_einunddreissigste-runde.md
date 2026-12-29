@@ -130,3 +130,8 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - In der Lies-mich-Datei steht zuerst auf Englisch, dann auf Deutsch: entpacken, was man doppelklickt, wo Fälle, Bilder und Einstellungen liegen und wie eine neue Version kommt.
 - `ARGUS.bat` bleibt, weil Verknüpfungen darauf zeigen können und ältere Pakete sie in jeder neuen Version verlangen. Beide tun dasselbe.
 - **Geprüft:** Mit dem echten Programmcode von 1.211.0 wurde ein Ordner mit Fällen auf dieses Paket gebracht. Alle Fälle waren danach noch da. Die Starts `_ARGUS_START.bat`, `ARGUS.bat` und `Starten.bat` probiert der Test auf GitHub mit dem fertigen Paket.
+
+### G229: Lücken im Anfänger-Modus (1.215.0)
+
+- **Mod-Version:** Konnte das Werkzeug sie nicht lesen, steht in Schritt 3 ein Feld dafür, mit den letzten Versionen zur Auswahl, soweit bekannt. Sonst ist es nicht zu sehen. Beim Tippen verschwindet es nicht.
+- **Link in Schritt 4:** Direkt unter dem Feld steht jetzt, was fehlt, und darunter ein Beispiel. Eine Einladung zum Server wird eigens erkannt, denn der Knopf dafür steht gleich darüber. „✓ Fertig“ macht mit einem falschen Link nicht mehr weiter.
