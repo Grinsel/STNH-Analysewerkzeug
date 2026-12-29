@@ -101,7 +101,7 @@ La suite est en haut dans l’onglet **📝 Rapport de bug**. Quand le cas est s
 - C’est un soupçon, pas une preuve. En gris : ce qui est probablement sans danger, ou ce qui a déjà un cas.
 - Les trouvailles de même cause tiennent sur une ligne et deviennent un seul brouillon. En bas, on voit combien il y en aura. Aucun n’est créé pour ce qui est connu.
 - **Remarque** indique ce que le script dit d’autre sur ce nom : seulement défini comme flag, enregistrement mis en commentaire, un nom proche (faute de frappe ?).
-- Dans « Messages », les brouillons portent la mention **trouvé automatiquement**. Rien n’est jamais signalé tout seul. Dans le menu du clic droit, on peut les supprimer tous ensemble, ceux déjà signalés restent.
+- Dans « Rapports », les brouillons portent la mention **trouvé automatiquement**. Rien n’est jamais signalé tout seul. Dans le menu du clic droit, on peut les supprimer tous ensemble, ceux déjà signalés restent.
 
 ## 3. Rapport de bug
 
@@ -206,7 +206,7 @@ Si plusieurs brouillons ont la même cause, sélectionne-les et clique sur **⧉
 
 ### Archives et suppression
 
-- Clic droit dans « Messages » : déplacer des cas vers les archives ou les supprimer, aussi plusieurs à la fois. Les cas supprimés vont avec leur dossier dans la corbeille de Windows. Une confirmation avec tous les titres précède, avec un avertissement pour les cas signalés. Le journal de débogage et le dossier du rapport de bug restent.
+- Clic droit dans « Rapports » : déplacer des cas vers les archives ou les supprimer, aussi plusieurs à la fois. Les cas supprimés vont avec leur dossier dans la corbeille de Windows. Une confirmation avec tous les titres précède, avec un avertissement pour les cas signalés. Le journal de débogage et le dossier du rapport de bug restent.
 - **🗄** dans la chasse aux bugs déplace des cas vers les archives (`faelle\_archiv`) : Oui = le cas choisi, Non = tous sauf l’actuel.
 - **🗑** dans la chasse aux bugs abandonne le cas ouvert : après confirmation, à la corbeille, avec un avertissement pour les cas signalés. S’il n’a jamais été enregistré, seuls les champs sont vidés.
 
@@ -222,12 +222,12 @@ Chaque cas a un fichier `faelle\<Anlagezeit>.json` et un dossier `fallordner\<Fa
 
 ### Noter le résultat
 
-**🔁 Retesté …** existe pour les cas signalés dans le rapport de bug et dans « Messages », là aussi par clic droit.
+**🔁 Retesté …** existe pour les cas signalés dans le rapport de bug et dans « Rapports », là aussi par clic droit.
 
 - Vérifie la version du mod, choisis la carte (vide si elle n’a pas d’importance), coche au besoin **dans une nouvelle partie** et choisis **✓ Corrigé** ou **✗ Le problème persiste**. **＋ Autre carte** ajoute une deuxième ligne avec son propre résultat.
 - En dessous, ce qui est nouveau ou différent, avec une image ou une sauvegarde si tu veux. Le complément en anglais se compose tout seul.
 - **✓ Enregistrer**, **📋 Copier** et **🌐 Vers le dépôt des rapports** consignent le résultat sur le cas. À côté de « ✓ Enregistrer », le statut qui en résultera est indiqué d’avance : si tout est corrigé, « testeur : corrigé ». Si cela marche sur une carte et pas sur une autre, « corrigé en partie », suivi de « 2 sur 3 corrigés ». Si le cas était déjà plus avancé et que le problème est toujours là partout, de nouveau « confirmé ».
-- Pour chaque carte, c’est le dernier retest avec la même version du mod qui compte, même sur plusieurs jours. Quand la dernière carte manquante s’ajoute, le cas devient vert clair. Dans « Messages », tu vois les cartes en mettant la souris sur le statut.
+- Pour chaque carte, c’est le dernier retest avec la même version du mod qui compte, même sur plusieurs jours. Quand la dernière carte manquante s’ajoute, le cas devient vert clair. Dans « Rapports », tu vois les cartes en mettant la souris sur le statut.
 - En haut figurent tous les retests et la carte qui manque encore avec cette Bêta.
 
 ### Complément
@@ -237,31 +237,31 @@ Chaque cas a un fichier `faelle\<Anlagezeit>.json` et un dossier `fallordner\<Fa
 - En dessous se trouve le texte anglais, tu peux le modifier. À ce niveau, ton texte y figure sans traduction.
 - **📋 Copier** sert pour le forum. Copié ne veut pas encore dire envoyé : coche ensuite **est sur le forum**. **🌐 Vers le dépôt des rapports** est disponible si le cas y a un rapport. Après confirmation, le texte y figure en commentaire, et l’outil coche lui-même la case. Ce qui est sur le forum depuis longtemps, tu peux le saisir ici et cocher tout de suite.
 - Les sauvegardes ne sortent alors que sous forme de copie sans noms de joueurs, que tu les copies pour Discord ou que tu les donnes au dépôt. Si les noms ne peuvent pas être retirés de manière sûre, la sauvegarde ne part pas, et la fenêtre la cite.
-- Dans « Messages », la colonne **Ajouts** montre ce qui s’est ajouté : « ➕ 1 » est un complément, « 🔁 1 » un retest. Ce qui n’a pas encore été transmis est marqué « ouvert ». On peut filtrer là-dessus, aussi en haut sous « Statut ». Dans la fenêtre, la même chose est dans la colonne **Type**.
+- Dans « Rapports », la colonne **Ajouts** montre ce qui s’est ajouté : « ➕ 1 » est un complément, « 🔁 1 » un retest. Ce qui n’a pas encore été transmis est marqué « ouvert ». On peut filtrer là-dessus, aussi en haut sous « Statut ». Dans la fenêtre, la même chose est dans la colonne **Type**.
 
 ## 8. Réponses des développeurs
 
-Quand un développeur écrit sous ton post sur le forum, colle son texte sous **💬 Développeur …**. Le bouton se trouve dans la chasse aux bugs comme dernière étape dès que le cas est signalé, dans le rapport de bug à côté de « Statut du cas » et dans « Messages » pour le cas sélectionné, là aussi par clic droit. Le nombre de messages est entre parenthèses. Le cas a ainsi des échanges : à gauche tous les messages, à droite celui choisi.
+Quand un développeur écrit sous ton post sur le forum, colle son texte sous **💬 Développeur …**. Le bouton se trouve dans la chasse aux bugs comme dernière étape dès que le cas est signalé, dans le rapport de bug à côté de « Statut du cas » et dans « Rapports » pour le cas sélectionné, là aussi par clic droit. Le nombre de messages est entre parenthèses. Le cas a ainsi des échanges : à gauche tous les messages, à droite celui choisi.
 
 - **C’est :** Choisis de quel genre de message il s’agit : question, bug confirmé, correction confirmée, est intégré, retiré, à tester, voulu, pas un bug, une suggestion, ou juste pour information. En dessous, on voit la suite. Si le message ne cite qu’une partie des clés du cas, c’est indiqué aussi avant que tu changes le statut.
 - Si un autre statut convient, il est affiché en dessous, et **Utiliser ce statut** le change. Il ne change jamais tout seul. En haut de la fenêtre, tu le vois et le modifies aussi, c’est le même que dans le rapport de bug. Derrière figure son nom sur le forum, par exemple « à retester · Pending Beta Testing ».
 - Écris ta réponse toi-même. **📋 Copier la réponse** la place dans le presse-papiers, le message compte ensuite comme répondu. Rien n’est envoyé automatiquement.
-- « Pas un bug, une suggestion » : deux boutons apparaissent alors. **💡 Continuer comme suggestion** met le cas sur « comportement voulu » et ouvre l’aperçu de la suggestion, ou la suggestion qui existe déjà. **Créer seulement la suggestion** laisse le statut, si seule une partie est visée. Le cas est conservé avec le lien et les échanges. Dans « Messages », le statut affiche « → Suggestion », et dans la suggestion **↗ Son cas** ramène au cas. Rien n’est envoyé. Si le cas est dans le dépôt des rapports et que tu y as des droits, apparaît aussi **🌐 Aussi le marquer comme suggestion dans le dépôt …** : après un aperçu, le commentaire « Kind: Suggestion » y arrive, et le rapport devient une suggestion.
+- « Pas un bug, une suggestion » : deux boutons apparaissent alors. **💡 Continuer comme suggestion** met le cas sur « comportement voulu » et ouvre l’aperçu de la suggestion, ou la suggestion qui existe déjà. **Créer seulement la suggestion** laisse le statut, si seule une partie est visée. Le cas est conservé avec le lien et les échanges. Dans « Rapports », le statut affiche « → Suggestion », et dans la suggestion **↗ Son cas** ramène au cas. Rien n’est envoyé. Si le cas est dans le dépôt des rapports et que tu y as des droits, apparaît aussi **🌐 Aussi le marquer comme suggestion dans le dépôt …** : après un aperçu, le commentaire « Kind: Suggestion » y arrive, et le rapport devient une suggestion.
 - **🗑 Supprimer** au-dessus du message (ou Suppr sur sa carte) retire exactement ce message, après confirmation. **↶ Annuler** le ramène tant que la fenêtre est ouverte.
-- Dans « Messages », 💬 précède chaque cas avec des messages, un clic dessus ouvre les échanges. 💬❓ veut dire : une question attend une réponse. Le filtre **question ouverte** ne montre que ceux-là. Les autres messages n’attendent aucune réponse.
+- Dans « Rapports », 💬 précède chaque cas avec des messages, un clic dessus ouvre les échanges. 💬❓ veut dire : une question attend une réponse. Le filtre **question ouverte** ne montre que ceux-là. Les autres messages n’attendent aucune réponse.
 - Le nom du développeur reste sur ton PC, il n’entre dans aucun paquet ni dans aucune requête.
 
 ## 9. Suggestions
 
-**💡 Nouvelle suggestion** (dans « Messages », en mode débutant et dans la chasse aux bugs sous la forme **💡 Pas un bug ? Nouvelle suggestion**) est là quand quelque chose n’est pas un bug, p. ex. un entretien trop élevé.
+**💡 Nouvelle suggestion** (dans « Rapports », en mode débutant et dans la chasse aux bugs sous la forme **💡 Pas un bug ? Nouvelle suggestion**) est là quand quelque chose n’est pas un bug, p. ex. un entretien trop élevé.
 
-- Trois champs par point : comment est-ce maintenant ? Qu’est-ce que je propose ? Pourquoi ? En anglais, s’il te plaît. **＋ Point** en ajoute d’autres, même sur plusieurs jours. L’enregistrement est automatique, un double-clic dans « Messages » rouvre la suggestion.
+- Trois champs par point : comment est-ce maintenant ? Qu’est-ce que je propose ? Pourquoi ? En anglais, s’il te plaît. **＋ Point** en ajoute d’autres, même sur plusieurs jours. L’enregistrement est automatique, un double-clic dans « Rapports » rouvre la suggestion.
 - C’est réglé ? Décoche **dans le post** ou supprime le point avec ✕.
 - **📊 Revenus depuis une sauvegarde …** insère une ligne par ressource, aussi plusieurs à la fois. Les noms sont ceux de ton empire, p. ex. `sr_crew` s’appelle « Bio-Forms » chez les Undine.
 - Le bouton **▶ Schritt** copie d’abord le titre, puis le post. Avec la case **⌨ Avec la touche F8**, cela se fait sans quitter Discord. **Textes en encadrés** peut être désactivé. Après la copie, la suite est indiquée : envoyer, créer un fil si tu veux, saisir le lien.
 - En haut est indiqué dans quel salon elle doit aller : Bêta dans `stnh_beta_suggestions`, version publique dans `stnh_suggestions`. Cela reste ainsi, même si tu changes ensuite de version.
 
-**💡 Depuis ce cas …** (chasse aux bugs) fait une suggestion à partir du cas ouvert. **Reprendre les textes du cas** copie la description et le rapport dans les trois champs. Lis et modifie d’abord l’aperçu, puis applique. Le cas est conservé, ensuite le même bouton ouvre la suggestion correspondante. La même chose est possible dans « Messages » par clic droit sur un cas : **💡 En faire une suggestion …**. Si le cas est encore un brouillon, l’outil demande ensuite une fois s’il doit aller aux archives.
+**💡 Depuis ce cas …** (chasse aux bugs) fait une suggestion à partir du cas ouvert. **Reprendre les textes du cas** copie la description et le rapport dans les trois champs. Lis et modifie d’abord l’aperçu, puis applique. Le cas est conservé, ensuite le même bouton ouvre la suggestion correspondante. La même chose est possible dans « Rapports » par clic droit sur un cas : **💡 En faire une suggestion …**. Si le cas est encore un brouillon, l’outil demande ensuite une fois s’il doit aller aux archives.
 
 ## 10. Dépôt des rapports
 
@@ -281,7 +281,7 @@ La case **Aussi au dépôt des rapports** se trouve à côté de « Nécessite u
 
 ### Comparer avec le dépôt
 
-**🔄 Comparer** (en haut dans « Messages ») compare tes cas avec le dépôt des rapports, en lecture seule. L’association se fait par le lien vers le post.
+**🔄 Comparer** (en haut dans « Rapports ») compare tes cas avec le dépôt des rapports, en lecture seule. L’association se fait par le lien vers le post.
 
 - **Nouveau dans le dépôt** : récupérer les sélectionnés, aussi plusieurs à la fois. S’il y a derrière « Peut-être le même que », il s’agit du même événement ou de la même clé.
 - **Statut différent** : les deux états sont côte à côte, l’outil propose le plus avancé. « les deux modifiés » veut dire que les deux côtés ont changé depuis la dernière comparaison, il ne propose alors rien.
@@ -290,12 +290,12 @@ La case **Aussi au dépôt des rapports** se trouve à côté de « Nécessite u
   - La même chose existe sur le cas : si le dépôt a un autre statut, **🌐 Donner aussi le statut au dépôt …** apparaît dans le rapport de bug.
 - **Réponses** : les commentaires que l’équipe a écrits sous tes cas dans le dépôt des rapports. **💬 Mettre dans les échanges** inscrit les sélectionnés dans les échanges avec le développeur, avec le nom, la date et une valeur préremplie pour « C’est : ». **Pas nécessaire** les masque. Chaque commentaire ne vient qu’une fois. Les tiens, ceux du bot et les simples lignes comme « Status: Fixed » n’y figurent pas, et rien ne change tout seul dans le statut.
 - **Seulement chez toi** : les cas signalés qui manquent là-bas. **🌐 Signaler …** ouvre le cas avec l’aperçu. **🌐 Signaler tous les manquants …** montre une liste de tous les cas ayant un post sur Discord, ou seulement les sélectionnés si tu en as sélectionné plusieurs et cliqué sur « Signaler … ». Un clic sur une ligne montre exactement le texte qui sera public. Quand quelque chose attire l’attention (restes en allemand, ton nom d’utilisateur, peut-être déjà présent), la case n’est pas cochée. Seul **🌐 Signaler 12 publiquement** (le nombre est celui des cochés) les envoie, l’un après l’autre avec une courte pause. **Arrêter** est possible à tout moment, la prochaine exécution reprend avec le reste. Ici aussi, l’outil vérifie avant chaque rapport s’il existe déjà.
-- Ensuite, dans « Messages », les colonnes **N° dépôt** et **De** montrent ce qui s’y trouve. Le nom reste dans cette liste, il n’entre dans aucun cas, aucun paquet et aucune requête à une IA. Si le dépôt connaît déjà un événement, c’est indiqué dans le rapport de bug sous le feu tricolore.
+- Ensuite, dans « Rapports », les colonnes **N° dépôt** et **De** montrent ce qui s’y trouve. Le nom reste dans cette liste, il n’entre dans aucun cas, aucun paquet et aucune requête à une IA. Si le dépôt connaît déjà un événement, c’est indiqué dans le rapport de bug sous le feu tricolore.
 - Dans **⚙ Réglages** → **Messages**, on peut activer **Chercher les nouveaux rapports au démarrage**. Un nombre s’affiche alors sur le bouton. Sans Internet, il ne se passe rien.
 
 ### Récupérer un cas
 
-**🌐 Récupérer un cas …** (en haut dans « Messages ») ouvre un rapport du dépôt comme ton propre cas : saisis le numéro ou le lien, regarde, **Créer un cas**. Titre, textes, tags, version, carte, empire, statut et lien suivent.
+**🌐 Récupérer un cas …** (en haut dans « Rapports ») ouvre un rapport du dépôt comme ton propre cas : saisis le numéro ou le lien, regarde, **Créer un cas**. Titre, textes, tags, version, carte, empire, statut et lien suivent.
 
 - L’outil ne télécharge les pièces jointes et les images qu’avec ton accord. Avant, le nom et la taille sont affichés. On ne télécharge que depuis GitHub, et seulement ce qui est connu comme image, texte, archive ou sauvegarde.
 - S’il existe déjà un cas pour ce rapport, il est complété si tu le souhaites : il ne reçoit que ce qui lui manque, tes textes restent.
@@ -307,7 +307,7 @@ Onglet **🔄 Versions du mod**, Bêta seulement. **▶ Quoi de neuf ?** compare
 
 - La comparaison porte sur les événements, les objets de script et les clés de texte, pas sur les lignes. Un clic montre l’ancien et le nouveau.
 - **Concerne** montre en haut ce qui touche tes cas (archivés compris) : peut-être qu’un bug est corrigé.
-- Nouvelle partie ? Certains changements n’agissent pas dans une partie en cours. Pour les cartes, « Nouvelle partie nécessaire » ; pour les empires prédéfinis, les systèmes de départ, les origines et les événements qui ne tournent qu’au début de la partie, « Nouvelle partie probablement nécessaire ». La seconde est une supposition. S’il n’y a rien, l’outil ne le sait pas. Sur le cas, il y a pour cela la case **Nécessite une nouvelle partie** (rapport de bug et « 💬 Développeur … »). Dans « Messages », 🆕 précède alors le statut.
+- Nouvelle partie ? Certains changements n’agissent pas dans une partie en cours. Pour les cartes, « Nouvelle partie nécessaire » ; pour les empires prédéfinis, les systèmes de départ, les origines et les événements qui ne tournent qu’au début de la partie, « Nouvelle partie probablement nécessaire ». La seconde est une supposition. S’il n’y a rien, l’outil ne le sait pas. Sur le cas, il y a pour cela la case **Nécessite une nouvelle partie** (rapport de bug et « 💬 Développeur … »). Dans « Rapports », 🆕 précède alors le statut.
 - Quand Fork récupère une nouvelle Bêta, l’outil le signale dans le journal et relit les fichiers du mod.
 
 ## 12. Plan de test
@@ -348,7 +348,7 @@ Si l’outil tourne en parallèle pendant que tu joues, il affiche une courte vu
 - La dernière sauvegarde et les nouvelles captures depuis le démarrage, du jeu (F11) et de Windows. Décoche ce qui n’a rien à voir.
 - Si Stellaris a planté, c’est écrit en haut, avec la date et l’heure. Avec la case, le rapport de plantage va dans le brouillon.
 - Un brouillon vaut-il la peine ? L’outil explique les messages connus en mots simples quand tu cliques sur la ligne. Il ne dit que ce que dit le message lui-même. Les inconnus restent sans explication.
-- **→ Créer un brouillon** en fait un cas dans « Messages ». Le cas ouvert reste tel quel.
+- **→ Créer un brouillon** en fait un cas dans « Rapports ». Le cas ouvert reste tel quel.
 
 Pour désactiver : la case **Afficher après la partie** dans la fenêtre ou **Vue d’ensemble après la partie** dans **⚙ Réglages**. En mode débutant, elle n’apparaît pas. L’outil ne modifie rien dans le jeu, il regarde seulement s’il tourne.
 
