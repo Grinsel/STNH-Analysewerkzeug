@@ -112,6 +112,15 @@ class WithGit(Temp, unittest.TestCase):
             self.assertRaises(KeyError, repo.ref, name)
         self.assertEqual(len(repo.ref("refs/heads/feature/x")), 40)
 
+    def test_git_is_not_started_for_a_repo_that_points_elsewhere(self):
+        import versions
+        self.assertTrue(versions.own(self.repo / ".git"))
+        self.assertTrue(versions.recent_versions(self.repo))
+        (self.repo / ".git" / "objects" / "info").mkdir(exist_ok=True)
+        (self.repo / ".git" / "objects" / "info" / "alternates").write_text("//evil.example/share\n", encoding="utf-8")
+        with mock.patch("versions.subprocess.run", side_effect=AssertionError("git gestartet")):
+            self.assertEqual(versions.recent_versions(self.repo)[0][0], "22222222")      # der eigene Teil ist weiter lesbar
+
     def test_a_broken_history_leaves_the_folder(self):
         (self.repo / ".git" / "HEAD").write_text("ref: refs/heads/gibtsnicht", encoding="utf-8")
         s = sides.Source(sides.BETA, self.repo)

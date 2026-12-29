@@ -417,6 +417,7 @@ Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergr�
 - **Berichte**, die eine geänderte Stelle nennen, stehen mit Nummer in der Spalte „Betrifft“ und im Text. Überall steht dabei, dass geändert nicht behoben heißt. Die Liste kommt vom letzten Abgleich.
 - **Entwicklungsstand:** Von so einem Vergleich bleibt keine Datei auf der Platte, und im Protokoll stehen weder Namen noch Commit-Texte.
 - **Nicht geprüft:** das echte Repo der Entwickler, dazu habe ich keinen Zugang.
+- **Sicherheit:** Eine fremde Mod kann eine Git-Einstellung mitbringen, die auf einen anderen Rechner zeigt. Schon das Nachsehen dort schickte die Windows-Anmeldung mit. Das Werkzeug folgt solchen Verweisen nicht mehr, auch nicht über `git.exe`. Über `git.exe` war das schon vor dieser Runde möglich.
 
 **Drei Vorschläge für weitere Angaben, nicht gebaut:**
 

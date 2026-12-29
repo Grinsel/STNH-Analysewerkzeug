@@ -230,8 +230,14 @@ def _mini(mod_root: Path) -> MiniGit | None:
     return MiniGit(d) if d.is_dir() else None
 
 
+def own(git: Path) -> bool:
+    """Ein gewöhnlicher Verlauf in seinem eigenen Ordner. Verweise nach draußen könnten in einer fremden Mod auf einen anderen Rechner zeigen, dorthin geht git.exe nie.
+    Solche Repos liest MiniGit, das ihnen nicht folgt."""
+    return git.is_dir() and not any((git / x).exists() for x in ("commondir", "objects/info/alternates", "objects/info/http-alternates"))
+
+
 def _git(mod_root: Path, *args) -> str:
-    exe = find_git() if (Path(mod_root) / ".git").exists() else ""      # ohne Verlauf (Steam-Fassung) gar nicht erst ein Programm starten
+    exe = find_git() if own(Path(mod_root) / ".git") else ""      # ohne Verlauf (Steam-Fassung) gar nicht erst ein Programm starten
     if not exe:
         return ""
     flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
