@@ -14358,5 +14358,9 @@
  "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. {} Änderungen betreffen deine Fälle, Berichte oder die Testmod (stehen oben).": {
   "en": "{} → {}: {} files, {} new, {} changed, {} removed. {} changes concern your cases, reports or the test mod (listed at the top).",
   "fi": "{} → {}: {} tiedostoa, {} uutta, {} muutettua, {} poistettua. {} muutosta koskee tapauksiasi, raportteja tai testimodia (ylimpänä)."
+ },
+ "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. 1 Änderung betrifft deine Fälle, Berichte oder die Testmod (steht oben).": {
+  "en": "{} → {}: {} files, {} new, {} changed, {} removed. 1 change concerns your cases, reports or the test mod (listed at the top).",
+  "fi": "{} → {}: {} tiedostoa, {} uutta, {} muutettua, {} poistettua. 1 muutos koskee tapauksiasi, raportteja tai testimodia (ylimpänä)."
  }
 }

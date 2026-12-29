@@ -420,7 +420,13 @@ class Window(tk.Toplevel):
     def _note_height(self):
         """Gemerkte Höhe der Notiz wiederherstellen, höchstens die Hälfte: Liste und Schritte bleiben zu sehen."""
         want, all_ = self.app.cfg.get("testplan_note"), self.pan.winfo_height() if self.winfo_exists() else 0
-        if isinstance(want, (int, float)) and all_ > 1:
+        if all_ <= 1:
+            return
+        if not isinstance(want, (int, float)):               # noch nie gezogen: Von allein bekäme die Beschreibung des Punkts in einem niedrigen Fenster nichts ab
+            note = min(self.below.winfo_reqheight(), all_ // 4)
+            self.pan.sashpos(1, all_ - note)
+            self.pan.sashpos(0, (all_ - note) * 2 // 5)
+        else:
             self.pan.sashpos(1, all_ - min(max(int(want * self.app.scale), self.below.winfo_reqheight() // 2), all_ // 2))
 
     def _note_moved(self):

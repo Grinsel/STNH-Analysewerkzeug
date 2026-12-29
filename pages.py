@@ -2678,7 +2678,7 @@ class NewsPage:
         n = {s: sum(c.state == s for c in ch) for s in ("neu", "geändert", "entfernt")}
         hits = sum(1 for c in ch if c.hint)
         self.var_sum.set(" ".join(tr(x) for x in (f"{old} → {new}: {len(files)} Dateien, " + ", ".join(f"{v} {k}" for k, v in n.items()) +
-                         (f". {hits} Änderungen betreffen deine Fälle, Berichte oder die Testmod (stehen oben)." if hits else
+                         (". 1 Änderung betrifft deine Fälle, Berichte oder die Testmod (steht oben)." if hits == 1 else f". {hits} Änderungen betreffen deine Fälle, Berichte oder die Testmod (stehen oben)." if hits else
                           ". Keine Änderung betrifft direkt deine Fälle oder die Testmod."), "" if self.app.repo.when else "Berichte aus dem Berichte-Repo sind nicht dabei: Es wurde noch nie abgeglichen („Meldungen“, „Abgleichen“).") if x))
         self.show_need()
         self.fill()

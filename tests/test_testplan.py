@@ -202,6 +202,15 @@ class InTheTool(AppCase):
         self.assertGreater(again.buttons[tp.BUG].winfo_rooty() + again.buttons[tp.BUG].winfo_height(), again.winfo_rooty())
         self.assertLessEqual(again.buttons[tp.BUG].winfo_rooty() + again.buttons[tp.BUG].winfo_height(), again.winfo_rooty() + again.winfo_height())
 
+    def test_the_description_of_a_point_is_always_to_be_seen(self):
+        win = self.win
+        win.geometry("%dx%d" % win.minsize())
+        win.deiconify()
+        for _ in range(8):
+            win.update()
+        self.assertGreater(win.txt.winfo_height(), 30)
+        self.assertGreater(win.note.winfo_height(), 30)
+
     def picture(self, target):
         if self.clip:
             target.parent.mkdir(exist_ok=True)

@@ -17,6 +17,31 @@ from appcase import AppCase  # noqa: E402
 
 
 class Beginner(AppCase):
+    def test_every_field_can_be_reached_in_the_smallest_window(self):
+        app, b = self.app, self.app.beginner
+        app.cfg.update(mod_root="", game_root="")
+        app.var_mod.set("")
+        app.var_game.set("")
+        app.set_mode("anfaenger")
+        app.deiconify()
+        app.geometry("%dx%d" % app.minsize())
+        for step in range(4):
+            b.go(step)
+            for _ in range(8):
+                app.update()
+            page = b.pages[step]
+            low = max(w.winfo_y() + w.winfo_height() for w in page.pack_slaves())
+            self.assertGreaterEqual(page.winfo_height(), max(w.winfo_y() + w.winfo_reqheight() for w in page.pack_slaves()) - 2, step)      # nichts wird gequetscht oder abgeschnitten
+            self.assertTrue(b.scroll.scrolls() or low <= b.scroll.winfo_height(), step)
+        b.go(0)
+        for _ in range(8):
+            app.update()
+        self.assertTrue(b.scroll.scrolls())
+        b.scroll.canvas.yview_moveto(1)
+        app.update()
+        last = b.pages[0].pack_slaves()[-1]
+        self.assertLessEqual(last.winfo_rooty() + last.winfo_height(), b.nav.winfo_rooty())
+
     def setUp(self):
         super().setUp()
         self.app.set_mode("anfaenger")

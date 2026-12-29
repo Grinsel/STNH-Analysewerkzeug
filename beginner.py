@@ -16,6 +16,7 @@ from tkinter import filedialog, ttk
 import bugsearch
 import cases as cs
 import devtalk
+import flow
 import followup
 import locate
 import myreports
@@ -30,6 +31,7 @@ from lang import tr
 from tips import tip
 
 EXAMPLE = "https://discord.com/channels/265897918752489472/1234567890123456789"      # so eine Nummer hat dort kein Beitrag
+UNSENT = "Dieser Bericht ist noch nicht gemeldet. Trag den Link zu deinem Beitrag ein, oder melde ohne Discord nur ins Berichte-Repo."
 STEPS = ("Was ist passiert?", "Das wurde gefunden", "Bericht prüfen", "Nach Discord")
 
 class BeginnerPage(ttk.Frame):
@@ -68,8 +70,9 @@ class BeginnerPage(ttk.Frame):
         self.needs: dict[str, tuple] = {}                    # Name -> (Überschrift, Feld): Dort steht, warum es nicht weitergeht
         self._needed = self._said = ""
 
-        body = self.body = ttk.Frame(self)
-        body.pack(fill="both", expand=True)
+        self.scroll = flow.Scroll(self, s)                   # im kleinen Fenster ist der erste Schritt höher als der Platz
+        self.scroll.pack(fill="both", expand=True)
+        body = self.body = self.scroll.body
         self.pages = [ttk.Frame(body) for _ in STEPS]
         self.list_page = myreports.Page(body, app, self.new, self.enter)
         wrap = int(1000 * s)
@@ -98,7 +101,7 @@ class BeginnerPage(ttk.Frame):
         self.needs["title"] = self._field(p, "Kurzer Titel", r.vars["title"], "z. B. Event window shows no empire name")
         head = ttk.Label(p, text="Was ist passiert, und was hättest du erwartet?", style="Head.TLabel")
         head.pack(anchor="w", pady=(8, 2))
-        self.txt = app._textbox(p, height=7, mono=False)
+        self.txt = app._textbox(p, height=5, mono=False)     # wächst mit dem Fenster
         self.txt.master.pack(fill="both", expand=True)
         self.needs["text"] = head, self.txt
         self.txt.bind("<KeyRelease>", lambda e: self._needed == "text" and self._fine(), add="+")
@@ -194,7 +197,7 @@ class BeginnerPage(ttk.Frame):
         self.lbl_check.pack(anchor="w")
         self.row_nature = nature.Row(self.lbl_check.master, app, lambda what: self._show_report())      # kommt und geht
         ttk.Label(p, text="So sieht der Beitrag aus", style="Head.TLabel").pack(anchor="w", pady=(10, 2))
-        self.txt_prev = app._textbox(p, height=14)
+        self.txt_prev = app._textbox(p, height=8)
         self.txt_prev.master.pack(fill="both", expand=True)
         for key in ("empire", "year", "map", "mod_version", "system", "store", "gpu", "ram"):
             r.vars[key].trace_add("write", lambda *_: app.mode == "anfaenger" and self.step == 2 and self._show_report())
@@ -368,9 +371,12 @@ class BeginnerPage(ttk.Frame):
         self._fine()
         self.list_page.pack_forget()
         if not self.nav.winfo_manager():
-            self.nav.pack(side="bottom", fill="x", pady=(10, 0), before=self.body)
+            self.nav.pack(side="bottom", fill="x", pady=(10, 0), before=self.scroll)
         self.btn_list.configure(text="📋 Meine Meldungen", command=self.show_list)
+        if step != self.step and self.app.var_info.get() in (UNSENT, tr(UNSENT)):      # gilt nur für den letzten Schritt
+            self.app.var_info.set("")
         self.step = max(0, min(step, len(STEPS) - 1))
+        self.scroll.canvas.yview_moveto(0)
         for p in self.pages:
             p.pack_forget()
         self.box_setup.pack_forget()
@@ -447,7 +453,7 @@ class BeginnerPage(ttk.Frame):
         self.row_whose.look()
         if not app.reported or self.row_whose.shown and app._belongs != whose.OTHER:
             self._show_link(done=True)
-            refuse.why(app, "Dieser Bericht ist noch nicht gemeldet. Trag den Link zu deinem Beitrag ein, oder melde ohne Discord nur ins Berichte-Repo.")
+            refuse.why(app, UNSENT)
             return
         case = app.case_id()
         app.save_case()
@@ -558,7 +564,7 @@ class BeginnerPage(ttk.Frame):
             return "", ""
         if bugsearch.find_event_ids(game):
             return f"\n{game}", ""                      # Event-IDs haben im Bericht ihr eigenes Feld
-        said = f"\nText in game: „{game.strip('„“”\" ')}“"
+        said = f"\nText in game: “{game.strip('„“”\" ')}”"
         return said, said
 
     def _to_app(self, text: str, leaving: bool = False):
