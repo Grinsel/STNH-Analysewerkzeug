@@ -491,3 +491,61 @@ Result 1.2: passed | failed | cannot test (Mod 7e555e79) see #123
 **Aufwand:** mittel, etwa zwei Pull Requests: erst Auskunft und Schwärzung, dann der Anschluss für MCP. Nur mit der Standardbibliothek machbar, denn MCP über die Kommandozeile ist JSON, Zeile für Zeile.
 
 **Kleinerer Anfang:** ein Knopf „Zustand für eine KI kopieren“, der genau diese Auskunft als Text in die Zwischenablage legt. Das ist ein kleiner Pull Request, braucht keinen dauernden Zugang und zeigt, ob die Auskunft überhaupt hilft. **Das würde ich zuerst machen.**
+
+### G253 (1.249.0): Rundgang als Testnutzer
+
+Mit Bildern vom Fenster, auf einem Rechner von GitHub, mit erfundenen Fällen. Abgeschickt wurde nichts.
+
+**Anfänger, ohne Stellaris, Mod und KI**
+
+- **Hängen geblieben: im ersten Schritt.** Fehlen die Ordner, waren „Letzte Aktion“ und die Knöpfe für Bilder unten abgeschnitten, sogar in der üblichen Fenstergröße. Hinrollen ging nicht. **Behoben:** Der Schritt rollt jetzt, auch mit der Tabulatortaste.
+- Die Meldung „Dieser Bericht ist noch nicht gemeldet“ blieb unten stehen, wenn man zurückging. **Behoben.**
+- Im englischen Beitrag standen deutsche Anführungszeichen. **Behoben.**
+
+**Beta-Tester, nur mit ChatGPT**
+
+- **Testplan:** In einem niedrigen Fenster blieb für die Beschreibung des Punkts kein Platz, man sah nur den Titel. **Behoben.** Das kam erst mit G248 dazu.
+- Suche, Klick auf einen Treffer, „Kein Fehler, ein Vorschlag“ und der Vergleich gingen ohne Rückfragen.
+- **Nicht geprüft:** eine echte Anfrage an ChatGPT. Dazu fehlt das Okay von Grinsel, es kostet Kontingent.
+
+**Entwickler**
+
+- Die Rückfrage vor dem Kopieren nannte die Quelle auf Englisch („development“). **Behoben.**
+- „1 Änderungen betreffen“ heißt jetzt „1 Änderung betrifft“.
+- „Berichte holen“ und „mehrere analysieren“ habe ich nur bis zum letzten Klick angesehen, nicht mit echtem Netz oder echter KI.
+
+**Nur Tastatur, und „Bei Farbschwäche“**
+
+- Mit der Tabulatortaste kommt man im Anfänger-Modus und in der Fehlersuche durch alle Felder, im Kreis und in der Reihenfolge des Fensters. Escape schließt die Einstellungen.
+- Bei „Bei Farbschwäche“ trägt nirgends die Farbe allein: Die KIs unten haben ● und ○, die Status sind Wörter.
+
+**Größeres, nicht gebaut**
+
+1. **Reiter abgeschnitten:** Ist das Fenster nur 1000 breit, steht bei „Experte“ in der runden Form „Fehlersu“, „Testm“, „Bugrep“. Neun Reiter passen dort nicht. Möglich wären schmalere Reiter ohne Symbol oder ein Menü „Mehr“.
+2. **Zwei Knöpfe für dasselbe:** Im letzten Schritt des Anfänger-Modus stehen „✓ Fertig“ neben dem Link und „✓ Bericht abschließen“ unten. Einer würde genügen. Welcher soll bleiben?
+3. **Bugreport im kleinen Fenster:** Vom Beitrag ist dort nur eine Zeile zu sehen, der große Rest sind Knöpfe.
+
+**Sprachen:** Alle neuen Texte dieser Runde gibt es jetzt in allen zehn Sprachen, dazu der neue Abschnitt der Anleitung. Übersetzt von einer KI, von keinem Muttersprachler gelesen. Unsicher bin ich beim Walisischen.
+
+**Sicherheit**
+
+- **Gefunden und behoben:** der Verweis auf einen anderen Rechner in einer fremden Mod, siehe G250.
+- Der Entwicklungsstand geht nicht hinaus, siehe G249. Protokoll, Problem-Meldung und Kopieren sind einzeln getestet.
+- Neue Wege ins Netz gibt es in Teil C nicht.
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **Dein eigener Fall mit fremdem Link (G235):** Einen Testfall anlegen, den Link eines fremden Berichts eintragen. Erwartet: eine Frage mit drei Antworten, und es geht nichts hinaus. Danach „Falscher Link“.
+2. **ChatGPT (G245):** ⚙ Einstellungen, KI, „🧭 Experte einrichten …“, ChatGPT. Steht dort „bereit“, eine kurze Analyse mit ChatGPT starten. Vorher muss eine Rückfrage kommen. **Das hat noch niemand echt ausprobiert.**
+3. **KIs wählen (G244):** In den Einstellungen Claude abwählen. Erwartet: Claude verschwindet überall, auch unten in der Leiste.
+4. **Vergleich (G250):** Mod-Versionen, links Workshop, rechts Beta, „▶ Was ist neu?“. Danach „📋 Zusammenfassung …“. Es muss gewarnt werden, dass die Beta nicht öffentlich ist.
+5. **Entwickler (G249):** ⚙ Einstellungen, „Ich bin“: Entwickler. Unter „Ordner“ den Entwicklungsstand eintragen. In einem Testfall den Namen des Repos in die Beschreibung schreiben und „Ins Berichte-Repo melden …“ bis zur Vorschau gehen. **Beim Absenden muss es ablehnen.** Bitte mit einem erfundenen Fall, falls doch etwas schiefgeht.
+6. **Anfänger (G236, G241, G253):** Stufe Anfänger, Fenster klein ziehen, einen Bericht bis zum letzten Schritt schreiben. „✓ Bericht abschließen“ ohne Link muss sagen, was fehlt.
+7. **Treffer (G248):** Einen alten Fall laden, nicht neu suchen, auf einen Treffer klicken. Rechts muss die Stelle stehen.
+8. **Testplan (G248):** Die Grenze über der Notiz ziehen, Fenster schließen, wieder öffnen. Die Höhe muss bleiben.
+9. **Texte (G247):** Texte & Vorschau, links am Feld Französisch wählen und nach einem Wort suchen.
+10. **Webseite (G248):** auf dem Handy eine lange Seite öffnen und rollen. Unten rechts muss „↑“ kommen.
+
+**Damit ist Runde 33 gebaut.** Offen sind eure Antworten zu G251 (Testpool), G252 (Zugang für KIs) und den drei Punkten oben.
+
+Noch ein Hinweis für das Berichte-Repo: In `convo/README.md` und `tools/argus.py` steht der alte Name des Repos. Die Links leiten weiter, es eilt also nicht.

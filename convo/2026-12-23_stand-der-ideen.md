@@ -338,6 +338,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G248 | Kleines aus der Testliste | 1.246.0 |
 | G249 | „Ich bin Entwickler“: Rolle und zusätzliche Ordner | 1.247.0 |
 | G250 | Beliebige Fassungen der Mod vergleichen | 1.248.0 |
+| G253 | Rundgang als Testnutzer in vier Rollen | 1.249.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

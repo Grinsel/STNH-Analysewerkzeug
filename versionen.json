@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.249.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Im Anfänger-Modus lässt sich der erste Schritt jetzt rollen, wenn das Fenster zu klein ist. Vorher waren das letzte Feld und die Knöpfe für Bilder abgeschnitten.",
+   "Im Testplan ist die Beschreibung eines Punkts auch in einem niedrigen Fenster zu sehen.",
+   "Alle neuen Texte gibt es in allen zehn Sprachen."
+  ],
+  "en": [
+   "In Beginner mode the first step can now be scrolled if the window is too small. Before, the last field and the buttons for pictures were cut off.",
+   "In the test plan the description of a point can be seen in a low window too.",
+   "All new texts exist in all ten languages."
+  ],
+  "fi": [
+   "Aloittelijan tilassa ensimmäistä vaihetta voi nyt vierittää, jos ikkuna on liian pieni. Aiemmin viimeinen kenttä ja kuvapainikkeet jäivät piiloon.",
+   "Testisuunnitelmassa kohdan kuvaus näkyy myös matalassa ikkunassa.",
+   "Kaikki uudet tekstit ovat kaikilla kymmenellä kielellä."
+  ]
+ },
+ {
   "version": "1.248.0",
   "datum": "30.12.2026",
   "de": [
