@@ -200,6 +200,7 @@ Jos valittu malli osaa käyttää työkaluja, se saa etsiä ja lukea modista, St
 - Se voi vain lukea. Näiden kansioiden ulkopuoliset polut hylätään, myös `..`-merkintöjen tai linkkien kautta.
 - Rajat vastausta kohti: 12 vaihetta, 8 minuuttia, 40 000 merkkiä. **⏹ Keskeytä** vaikuttaa heti.
 - Pois kytkeminen: **⚙ Asetukset** → **Tekoäly** → **Paikallinen tekoäly saa itse katsoa tietoja**. Mallit, jotka eivät osaa käyttää työkaluja, tuntevat vain löydöt. Se lukee silloin tulosten yläpuolella ja analyysissa.
+- Työkalu hakee tietoja etukäteen ja tarkistaa jälkikäteen ilman tekoälyä: lajiluokka, arkkityyppi, etiikat ja hallinto tallennuksesta, täydellinen taulukko tilanteen vaiheista, tiedostojen pituus. Jos tekoäly sanoo jonkin olevan väärin kirjoitettu tai väärin sisäkkäin, vaikka se on peruspelissä samoin, väite on kumottu eikä kelpaa syyksi. Pois päältä: **Hae ja tarkista tekoälylle enemmän** samassa osiossa.
 - Ajattelevat mallit (esim. `qwen3.8:27b`): tilarivi näyttää, että malli miettii, eikä ajatusketju ole vastauksessa. Jotta sille jää tilaa, ne saavat pitkissä tapauksissa vähemmän löytöjä mukaansa. Pois jätetyt näkyvät rivinä ”weitere Fundstelle” (muu löytö).
 
 ## 4. Vikaraportti tekoälyllä ja kääntäminen

@@ -283,9 +283,9 @@ class Window(tk.Toplevel):
         app = self.app
         if bench.online(name):                               # gerechnet wird beim Anbieter, der eigene PC sagt nichts darüber
             return {"tool": gui.VERSION, "mod": mod, "edition": app.edition, "ollama": "", "machine": {"gpu": [], "ram": "", "cpu": "", "system": ""},
-                    "options": {"num_ctx": cloud.ROOM, "temperature": None, "seed": None, "answers": "de", "local_tools": True}}
+                    "options": {"num_ctx": cloud.ROOM, "temperature": None, "seed": None, "answers": "de", "local_tools": True, "look_more": bool(app.cfg.get("look_more", True))}}
         return {"tool": gui.VERSION, "mod": mod, "edition": app.edition, "ollama": self.ollama, "machine": bench.machine(),
-                "options": {"num_ctx": int(app.cfg.get("ollama_num_ctx", 32768)), "temperature": bench.TEMPERATURE, "seed": 1, "answers": "de", "local_tools": bool(app.cfg.get("local_tools", True))}}
+                "options": {"num_ctx": int(app.cfg.get("ollama_num_ctx", 32768)), "temperature": bench.TEMPERATURE, "seed": 1, "answers": "de", "local_tools": bool(app.cfg.get("local_tools", True)), "look_more": bool(app.cfg.get("look_more", True))}}
 
     def start(self, models: list[str] | None = None, size: str = ""):
         import level
@@ -585,7 +585,7 @@ class Window(tk.Toplevel):
         else:
             most = max(len({c for _, _, c, _, _ in r.verdicts()}) for r in runs)
             text = [f"Verglichen werden {len(runs)} Läufe an den {len(same)} Fällen, die alle in derselben Fassung haben." + (" Alles andere zählt hier nicht mit." if most > len(same) else "")]
-            if len({(r.d["options"].get("num_ctx"), r.d["options"].get("temperature"), r.d["options"].get("local_tools")) for r in runs}) > 1:
+            if len({(r.d["options"].get("num_ctx"), r.d["options"].get("temperature"), r.d["options"].get("local_tools"), r.d["options"].get("look_more")) for r in runs}) > 1:
                 text.append("Achtung: Kontext, Temperatur oder das Nachsehen waren nicht überall gleich eingestellt.")
             if len({r.d.get("question") or "" for r in runs}) > 1:
                 text.append("Achtung: Nicht alle Läufe haben der KI dieselbe Frage gestellt, siehe Spalte „Frage“.")

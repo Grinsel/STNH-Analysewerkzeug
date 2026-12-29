@@ -3413,5 +3413,7 @@
  "Deine heutigen Fälle und Einstellungen bleiben.": "Mae dy achosion a gosodiadau presennol yn aros.",
  "{} Sicherungen in den Papierkorb gelegt.{}": "Symudwyd {} copi wrth gefn i'r bin ailgylchu.{}",
  "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst.": "Mae fersiwn newydd ar gael. Mae clic yn dangos beth sy'n newydd. Dim ond wedyn y caiff ei gosod, os wyt ti eisiau.",
- "⬆ Neue Version {}": "⬆ Fersiwn newydd {}"
+ "⬆ Neue Version {}": "⬆ Fersiwn newydd {}",
+ "Mehr für die KI nachschlagen und nachprüfen": "Chwilio a gwirio mwy i'r AI",
+ "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Ymerodraeth o'r gêm a gadwyd, tablau wedi'u cyfrif, cymharu â'r gêm sylfaenol, ffeiliau hir. Heb ofyn i AI."
 }

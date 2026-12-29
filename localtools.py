@@ -4,6 +4,7 @@ Werkzeuge für die lokale KI: Sie darf in Mod, Stellaris und Fallordner suchen u
   suche    Text in den Dateien finden (kein regulärer Ausdruck, sonst könnte ein Muster das Werkzeug aufhalten)
   lies     einen Ausschnitt einer Datei lesen
   ordner   Inhalt eines Ordners auflisten
+  bloecke  Blöcke einer langen Datei mit erster und letzter Zeile, abschaltbar (look_more)
 
 Es gibt keine Funktion, die schreibt, löscht oder etwas startet. Jeder Pfad wird aufgelöst, auch durch „..“ und Verknüpfungen
 hindurch, und muss danach noch in einem der erlaubten Ordner liegen. Feste Grenzen gelten für Schritte, Zeit und Textmenge.
@@ -37,7 +38,11 @@ SPEC = [{"type": "function", "function": {"name": name, "description": about, "p
         ("lies", "Liest einen Ausschnitt einer Datei mit Zeilennummern.",
          {"datei": ("string", "Pfad aus einem Suchergebnis, z. B. mod/common/buildings/STH_buildings.txt"),
           "ab": ("integer", "erste Zeile, Vorgabe 1"), "zeilen": ("integer", f"wie viele Zeilen, höchstens {LINES}, Vorgabe 60")}, ["datei"]),
-        ("ordner", "Listet Dateien und Unterordner auf.", {"pfad": ("string", "z. B. mod/common oder stellaris/common")}, ["pfad"]))]
+        ("ordner", "Listet Dateien und Unterordner auf.", {"pfad": ("string", "z. B. mod/common oder stellaris/common")}, ["pfad"]),
+        ("bloecke", "Zeigt, welche Blöcke in einer Datei stehen, mit erster und letzter Zeile. Damit findest du in einer langen Datei die richtige Stelle und liest danach mit lies genau diesen Block.",
+         {"datei": ("string", "Pfad der Datei"), "text": ("string", "nur Blöcke, deren Name das enthält. Ohne Angabe: alle"),
+          "in": ("string", "Name eines Blocks: zeigt, was direkt darin steht, z. B. stages")}, ["datei"]))]
+FEWER = SPEC[:3]                                # ohne look_more
 
 
 class Denied(Exception):
@@ -47,9 +52,11 @@ class Denied(Exception):
 class Reader:
     """Führt die Aufrufe einer Antwort aus und zählt mit."""
 
-    def __init__(self, roots: dict[str, Path | None], stopped=lambda: False):
+    def __init__(self, roots: dict[str, Path | None], stopped=lambda: False, more: bool = True):
         self.roots = {k: Path(p).resolve() for k, p in roots.items() if p and Path(p).is_dir()}
-        self.stopped = stopped
+        self.stopped, self.more = stopped, more
+        self.spec = SPEC if more else FEWER
+        self.read: dict[str, tuple[int, set[int]]] = {}  # Datei -> (Zeilen insgesamt, gelesene)
         self.start, self.chars = time.monotonic(), 0
         self.log: list[tuple[str, str]] = []            # (Aufruf, Ergebnis) für Protokoll und Gegenprüfung
         self._seen: set[str] = set()
@@ -149,8 +156,31 @@ class Reader:
         lines = p.read_text(encoding="utf-8-sig", errors="replace").splitlines()
         first = max(1, min(_number(ab, 1), max(1, len(lines))))
         part = lines[first - 1:first - 1 + max(1, min(_number(zeilen, 60), LINES))]
-        return "\n".join([f"{self.name(p)}, Zeile {first} bis {first + len(part) - 1} von {len(lines)}"]
-                         + [f"{first + i:>6}  {line[:400]}" for i, line in enumerate(part)])
+        last = first + len(part) - 1
+        self.read.setdefault(self.name(p), (len(lines), set()))[1].update(range(first, last + 1))
+        rest = f"\n(Das ist nicht die ganze Datei. Danach kommen noch {len(lines) - last} Zeilen, weiter mit ab={last + 1}. Mit bloecke siehst du, was wo steht.)" if self.more and last < len(lines) else ""
+        return "\n".join([f"{self.name(p)}, Zeile {first} bis {last} von {len(lines)}"]
+                         + [f"{first + i:>6}  {line[:400]}" for i, line in enumerate(part)]) + rest
+
+    def bloecke(self, datei: str = "", text: str = "", **inner) -> str:
+        p, into = self.path(datei), str(inner.get("in") or "").strip()
+        if not p.is_file():
+            raise Denied(f"{datei} gibt es nicht." if not p.is_dir() else f"{datei} ist ein Ordner, bitte ordner benutzen.")
+        if p.suffix.lower() not in TEXT or p.stat().st_size > MAX_FILE:
+            raise Denied("Das ist keine lesbare Textdatei.")
+        lines = p.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+        rows = blocks(lines)
+        parents = [r for r in rows if r[0].lower() == into.lower()] if into else [("", 1, len(lines), -1)]
+        if not parents:
+            raise Denied(f"Einen Block {into} gibt es in dieser Datei nicht.")
+        show = [r for r in rows if str(text).strip().lower() in r[0].lower() and any(a <= r[1] and r[2] <= b and r[3] == d + 1 for _, a, b, d in parents)]
+        head = f"{self.name(p)}, {len(lines)} Zeilen, {len(show)} Blöcke" + (f" direkt in {into}" if into else " auf oberster Ebene") + (f" mit „{text}“" if str(text).strip() else "")
+        return "\n".join([head] + [f"{a:>6}–{b}  {name}" for name, a, b, _ in show[:ENTRIES]] + ([f"… {len(show) - ENTRIES} weitere, bitte mit text eingrenzen"] if len(show) > ENTRIES else []))
+
+    def seen(self) -> str:
+        """Was sie aus langen Dateien gelesen hat, für sie selbst und für den Prüfer. Leer, wenn alles ganz gelesen ist."""
+        rows = [f"{f}: Zeile {_spans(got)} von {n}" for f, (n, got) in self.read.items() if len(got) < n]
+        return "Nur teilweise gelesen: " + "; ".join(rows) + ". Was in den übrigen Zeilen steht, weißt du nicht." if rows and self.more else ""
 
     def ordner(self, pfad: str = "mod") -> str:
         p = self.path(pfad or "mod")
@@ -171,19 +201,20 @@ class Reader:
                 broken = True
         broken = broken or not isinstance(args, dict) and args is not None
         args = {str(k): v for k, v in args.items() if isinstance(v, (str, int, float))} if isinstance(args, dict) else {}
-        tool = {"suche": self.suche, "lies": self.lies, "ordner": self.ordner}.get(name)
+        tool = {"suche": self.suche, "lies": self.lies, "ordner": self.ordner} | ({"bloecke": self.bloecke} if self.more else {})
+        tool = tool.get(name)
         step = f"{name} " + ", ".join(str(v)[:120] for v in args.values())
-        known = {"suche": ("text", "ordner"), "lies": ("datei", "ab", "zeilen"), "ordner": ("pfad",)}.get(name, ())
+        known = {"suche": ("text", "ordner"), "lies": ("datei", "ab", "zeilen"), "ordner": ("pfad",), "bloecke": ("datei", "text", "in")}.get(name, ())
         try:
             if broken:
                 raise Denied("Die Angaben zu diesem Aufruf sind kein gültiges JSON-Objekt. Bitte noch einmal aufrufen.")
             if tool is None:
-                raise Denied("Dieses Werkzeug gibt es nicht. Vorhanden: suche, lies, ordner.")
+                raise Denied("Dieses Werkzeug gibt es nicht. Vorhanden: " + ", ".join(t["function"]["name"] for t in self.spec) + ".")
             if step in self._seen:
                 raise Denied("Diesen Aufruf gab es schon, das Ergebnis steht oben.")
             self._seen.add(step)
             out = tool(**{k: v for k, v in args.items() if k in known})
-            if name != "ordner":                        # eine Dateiliste belegt nichts
+            if name not in ("ordner", "bloecke"):       # eine Liste von Namen belegt nichts
                 self.looks.append((name, step))
         except Denied as exc:
             out = str(exc)
@@ -197,7 +228,7 @@ class Reader:
         return step, out
 
     def transcript(self, limit: int = 0) -> str:
-        text = "\n\n".join(f"### {step}\n{out}" for step, out in self.log)
+        text = "\n\n".join([*([self.seen()] if self.seen() else []), *(f"### {step}\n{out}" for step, out in self.log)])
         return text if not limit or len(text) <= limit else text[:limit].rsplit("\n", 1)[0] + "\n… (gekürzt)"
 
 
@@ -224,10 +255,10 @@ def converse(turn, prompt: str, context: int, reader: Reader | None = None, thin
     messages, used, tools, pushed = [{"role": "user", "content": prompt}], tokens(prompt), reader, False
     while True:
         if tools and (why := reader.used_up() or ("Platz" if context - keep - used < 500 else "")):
-            messages.append({"role": "user", "content": STOP.format(why=why)})
+            messages.append({"role": "user", "content": STOP.format(why=why) + (f" {reader.seen()}" if reader.seen() else "")})
             tools = None
         try:
-            got = turn(messages, SPEC if tools else None, think)
+            got = turn(messages, reader.spec if tools else None, think)
         except RuntimeError as exc:                         # Ollama kennt das Modell besser als wir
             if tools and "support tools" in str(exc):
                 tools, reader.refused = None, True
@@ -271,6 +302,33 @@ def converse(turn, prompt: str, context: int, reader: Reader | None = None, thin
             tools, think = None, False
             continue
         return answer
+
+
+def blocks(lines: list[str]) -> list[tuple[str, int, int, int]]:
+    """(Name, erste, letzte Zeile, Tiefe) jedes Blocks „name = {“, in der Reihenfolge der Datei."""
+    out, stack = [], []
+    for no, line in enumerate(lines, 1):
+        code = re.sub(r'"[^"]*"', '""', line).split("#", 1)[0]
+        for m in re.finditer(r"([\w.:@\-]+)\s*=\s*\{|([{}])", code):
+            if m[1] or m[2] == "{":
+                stack.append(len(out))
+                out.append([m[1] or "", no, no, len(stack) - 1])
+            elif stack:
+                out[stack.pop()][2] = no
+    for i in stack:                                          # nie geschlossen
+        out[i][2] = len(lines)
+    return [tuple(x) for x in out if x[0]]
+
+
+def _spans(got: set[int]) -> str:
+    """{1,2,3,7} -> „1–3, 7“"""
+    out: list[list[int]] = []
+    for n in sorted(got):
+        if out and n == out[-1][1] + 1:
+            out[-1][1] = n
+        else:
+            out.append([n, n])
+    return ", ".join(f"{a}–{b}" if a != b else str(a) for a, b in out)
 
 
 def _number(x, default: int) -> int:

@@ -101,3 +101,28 @@ Danke für die Antworten. Zum stummen Klick warte ich auf deine Probe mit der ne
 - Im Inhaltsverzeichnis von „Experte“ stehen zuerst abgesetzt und zuklappbar die 17 Kapitel aus „Fortgeschritten“ („Gilt auch hier“), darunter die eigenen („Nur in Experte“).
 - Ganz oben steht der Hinweis in einem Kasten, vor dem ersten Absatz. Er ist ein Zitatblock in der `.md`-Datei, darum sieht man ihn auch auf GitHub. Es sind dieselben Sätze wie vorher, nur nach vorn geholt. Doppelt steht nichts.
 - In allen zehn Sprachen. Ein Test prüft je Sprache alle 17 Verweise und den Kasten.
+
+### G233: Die lokale KI findet mehr (1.229.0)
+
+**Was schon da war:** `lies` nannte bereits „Zeile a bis b von N“, und die Vorprüfung löste eigene Trigger auf. Den Rest gab es nicht. **Ein alter Fehler kam dabei heraus:** Die Ethiken des Reichs standen nie in der Spielstand-Auswertung, weil sie im Spielstand anders heißen als angenommen. Das ist behoben.
+
+1. **Reich aus dem Spielstand:** Spezies-Klasse, Archetyp mit Datei und Zeile, Eigenschaften, Ethiken, Herrschaftsform, Regierung und Prinzipien stehen als gesicherte Befunde vorn. Gesicherte Befunde kürzt das Werkzeug nie. Dafür genügt ein angehängter Spielstand, man muss ihn nicht eigens auswerten. Nicht bei Textfehlern.
+2. **Ausgezählt:** Bei Situationen immer, bei anderen Objekten nur, wenn der Tester nach „allen“ fragt: eine Tabelle je Stufe und Vorgehensweise mit Grenzen, Auswirkungen und Bedingungen. Passt sie nicht ganz hinein, steht dabei, wie viele Zeilen fehlen. Der Auftrag sagt der KI, dass sie die Zeilen bewerten und nicht selbst zählen soll.
+3. **Falsch geschrieben oder verschachtelt:** Das Programm sucht dieselbe Anordnung im selben Ordner des Grundspiels. Steht sie dort genauso, bekommt die KI den Einwand mit Datei und Zeile und darf einmal nachbessern. Bleibt sie dabei, fliegt der Satz aus der Ursache und steht unter „Widerlegt (ohne KI geprüft)“. Bleibt dann keine Ursache übrig, heißt es „Belege fehlen“. Gilt für lokale KI und Gemini, nicht für Claude.
+4. **Lange Dateien:** Nach jedem Lesen steht da, wie viele Zeilen noch kommen. Das neue Werkzeug `bloecke` zeigt, welcher Block in welchen Zeilen steht, auch innerhalb eines Blocks. Vor der Antwort erfährt die KI noch einmal, welche Teile sie nicht gelesen hat. Der Prüfer sieht das auch.
+
+**Abschaltbar:** ⚙ Einstellungen → KI → „Mehr für die KI nachschlagen und nachprüfen“, für alle vier Punkte zusammen. Ausgeschaltet bekommt die KI dieselbe Anfrage wie vorher.
+
+**Deine zwei Testfälle habe ich nicht benutzt.** Sie waren als Prüfstein zurückgehalten, darum gibt es keine Regel, kein Beispiel und keinen Test dazu, und ich habe sie mir nicht angesehen. Gebaut ist nur Allgemeines, geprüft mit erfundenen Beispielen und Dateien des Grundspiels. Damit taugen sie weiter als ehrliche Probe.
+
+**Tests:** alle vier Punkte nachgestellt, dazu im ganzen Werkzeug, was genau in der Anfrage steht. Eine KI wird dabei nie gefragt. Ob die Antworten wirklich besser werden, **weiß ich nicht**, das zeigt erst deine Messung.
+
+**So misst du, Klick für Klick** (Stellaris geschlossen):
+1. ⚙ Einstellungen → KI: „Mehr für die KI nachschlagen und nachprüfen“ **ausschalten**.
+2. Oben „📊 Benchmarks“, Größe „groß“, dein Modell ankreuzen, „▶ Start“. Warten, bis der Lauf fertig ist.
+3. Den Haken in den Einstellungen wieder **setzen**, denselben Lauf noch einmal starten.
+4. Beide Läufe markieren (Strg + Klick), Reiter „Vergleich“.
+5. Es zählen nur die fünf Analysen a1, a4, a5, a6 und a7, je dreimal. Alle übrigen Aufgaben betreffen die Großprüfung, die ist nicht geändert. Zum schnellen Ansehen genügt die Größe „mittel“ mit a1, a4 und a5, je einmal.
+6. Danach deine beiden zurückgehaltenen Fälle, einmal mit und einmal ohne Haken, mit demselben Modell.
+
+Schlechter ist es, wenn mit Haken weniger Analysen „richtig“ sind oder mehr „falsch“. „Belege fehlen“ statt „falsch“ ist eine Verbesserung. Dann bitte den Haken auslassen und mir den Bericht geben („Bericht speichern …“).

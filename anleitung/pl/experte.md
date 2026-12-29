@@ -200,6 +200,7 @@ Jeśli wybrany model potrafi używać narzędzi, może szukać i czytać w modzi
 - Może tylko czytać. Ścieżki poza tymi folderami są odrzucane, także przez `..` czy dowiązania.
 - Limity na odpowiedź: 12 kroków, 8 minut, 40 000 znaków. **⏹ Anuluj** działa natychmiast.
 - Wyłączanie: **⚙ Ustawienia** → **AI** → **Lokalna AI może sama sprawdzać w plikach**. Modele bez narzędzi znają tylko dopasowania. Widać to wtedy nad wynikami i w analizie.
+- Bez AI narzędzie najpierw wyszukuje, a potem sprawdza: klasę gatunku, archetyp, etyki i rząd z zapisu gry, pełną tabelę etapów sytuacji, długość plików. Jeśli AI twierdzi, że coś jest źle zapisane albo źle zagnieżdżone, a w podstawowej grze jest tak samo, uznaje się to za obalone, a nie za przyczynę. Wyłączanie: **Więcej wyszukiwania i sprawdzania dla AI** w tej samej sekcji.
 - Modele myślące (np. `qwen3.8:27b`): pasek stanu pokazuje „myśli …”, a tok myślenia nie trafia do odpowiedzi. Żeby było na niego miejsce, przy długich sprawach dostają mniej dopasowań. Pominięte są wymienione jako wiersz „weitere Fundstelle”.
 
 ## 4. Zgłoszenie błędu z AI i tłumaczenie

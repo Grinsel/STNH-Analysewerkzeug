@@ -13658,5 +13658,13 @@
  "⬆ Neue Version {}": {
   "en": "⬆ New version {}",
   "fi": "⬆ Uusi versio {}"
+ },
+ "Mehr für die KI nachschlagen und nachprüfen": {
+  "en": "Look up and check more for the AI",
+  "fi": "Hae ja tarkista tekoälylle enemmän"
+ },
+ "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": {
+  "en": "Empire from the save, counted tables, comparison with the base game, long files. Without asking an AI.",
+  "fi": "Imperiumi tallennuksesta, lasketut taulukot, vertailu peruspeliin, pitkät tiedostot. Ilman tekoälykyselyä."
  }
 }

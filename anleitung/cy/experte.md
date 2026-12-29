@@ -200,6 +200,7 @@ Os gall y model a ddewiswyd ddefnyddio offer, caiff chwilio a darllen yn y mod, 
 - Dim ond darllen y gall. Gwrthodir llwybrau y tu allan i'r ffolderi hyn, hefyd drwy `..` neu lwybrau byr.
 - Terfynau i bob ateb: 12 cam, 8 munud, 40,000 o nodau. Mae **⏹ Canslo** yn gweithio'n syth.
 - Diffodd: **⚙ Gosodiadau** → **AI** → **Caiff yr AI lleol chwilio am bethau ei hun**. Dim ond y lleoedd a ganfuwyd mae modelau heb offer yn eu gwybod. Mae hynny wedyn uwchben y canlyniadau ac yn y dadansoddiad.
+- Heb AI, mae'r offeryn yn chwilio ymlaen llaw ac yn gwirio wedyn: dosbarth rhywogaeth, archdeip, moesegau a llywodraeth o'r gêm a gadwyd, tabl llawn o gamau sefyllfa, hyd y ffeiliau. Os yw'r AI yn dweud bod rhywbeth wedi'i sillafu neu ei nythu'n anghywir, ond ei fod yr un fath yn y gêm sylfaenol, mae hynny wedi'i wrthbrofi ac nid yw'n cyfrif fel yr achos. I'w ddiffodd: **Chwilio a gwirio mwy i'r AI** yn yr un adran.
 - Modelau sy'n meddwl (e.e. `qwen3.8:27b`): mae'r llinell statws yn dangos “yn meddwl …”, ac nid yw'r meddwl yn yr ateb. Er mwyn gadael lle iddo, maen nhw'n cael llai o leoedd gydag achosion hir. Mae'r rhai a adawyd allan yno fel llinell “lle arall”.
 
 ## 4. Adroddiad nam gydag AI a chyfieithu

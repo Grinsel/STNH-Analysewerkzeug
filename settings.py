@@ -305,6 +305,7 @@ class Settings(tk.Toplevel):
         ttk.Separator(page).pack(fill="x", pady=(8, 8))
         self._ways()
         self.var_look = self._switch(page, "Lokale KI darf selbst nachsehen", "In Mod, Stellaris und Fallordner. Sie liest nur.", "local_tools")
+        self.var_more = self._switch(page, "Mehr für die KI nachschlagen und nachprüfen", "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.", "look_more")
         self.var_costs = self._switch(page, "Vor jeder Anfrage an Claude fragen", "Jede Anfrage kostet Kontingent.", "ask_costs")
         ttk.Label(page, text="Weitere KI", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
         self.clouds: dict[str, dict] = {}

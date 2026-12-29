@@ -1033,6 +1033,11 @@ Mod, stellaris/ das Grundspiel, fall/ der Ordner zu diesem Fall. Vorgehen: zuers
 Abschnitt lesen. Suche nicht zweimal dasselbe. Du hast höchstens 12 Aufrufe. Ergebnisse der Werkzeuge gelten als gezeigte Zeilen.
 """
 
+MORE_RULE = """Bei langen Dateien steht dabei, wie viele Zeilen sie haben. Behaupte nichts über Zeilen, die du nicht gesehen hast. Das Werkzeug bloecke zeigt,
+welcher Block in welchen Zeilen steht. Nennst du etwas falsch geschrieben oder falsch verschachtelt, sieh vorher nach, wie das Grundspiel es schreibt (stellaris/).
+Eine Tabelle „Ausgezählt“ hat das Programm erstellt: Bewerte jede Zeile, zähle nicht selbst nach.
+"""
+
 GAP_CHOICE = """Entscheide zuerst: Welche gezeigte Zeile belegt die Ursache?
 - Es gibt eine: Nenne sie unter ### Ursache mit Datei und Zeilennummer und nimm die Überschriften unten.
 - Es gibt keine: Schreibe NUR den Abschnitt ### Belege fehlen und höre danach auf.
@@ -1069,14 +1074,14 @@ braucht. Eine fehlende Event-ID ist kein Mangel. error.log und game.log gibt es 
 
 
 def build_bug_prompt(description: str, context: str, with_tools: bool, images: list[str] = (), task: str = "",
-                     complex_topic: bool = False, look: bool = False, part: bool = False, rules: str | None = None) -> str:
+                     complex_topic: bool = False, look: bool = False, part: bool = False, rules: str | None = None, more: bool = False) -> str:
     """rules: andere Regeln als in regeln.md. part: nur ein Schritt eines großen Falls (stages.py), ohne Kurzfassung und Discord-Text.
-    look: Die lokale KI darf selbst nachsehen (localtools)."""
+    look: Die lokale KI darf selbst nachsehen (localtools). more: mit allem aus lookup.py."""
     text_issue = chain.is_text_issue(description, task, context)
     tools = ("\nDu darfst die Mod-Dateien im aktuellen Ordner und die Vanilla-Dateien mit Read/Grep/Glob "
              "selbst durchsuchen, um die Ursache zu bestätigen oder weiterzuverfolgen. Ändere keine Dateien.\n"
              if with_tools else
-             "\n" + (LOOK_RULE if look else "Du hast nur die unten gezeigten Ausschnitte.\n") + GAP_RULE)
+             "\n" + (LOOK_RULE + (MORE_RULE if more else "") if look else "Du hast nur die unten gezeigten Ausschnitte.\n") + GAP_RULE)
     if len(images) == 1:
         tools += (f"\nDer Tester hat einen Screenshot des Fehlers beigefügt: {images[0]}\n"
                   "Sieh ihn dir zuerst mit dem Read-Werkzeug an (Debug-Tooltips zeigen oft Event-ID und Scopes).\n")

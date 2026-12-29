@@ -200,6 +200,7 @@ Si le modèle choisi sait utiliser des outils, il peut chercher et lire dans le 
 - Il ne peut que lire. Les chemins hors de ces dossiers sont refusés, même via `..` ou des raccourcis.
 - Limites par réponse : 12 étapes, 8 minutes, 40.000 caractères. **⏹ Annuler** agit aussitôt.
 - Pour désactiver : **⚙ Réglages** → **IA** → **L’IA locale peut consulter elle-même**. Les modèles sans outils ne connaissent que les occurrences. C’est alors indiqué au-dessus des résultats et dans l’analyse.
+- Sans IA, l’outil cherche avant et vérifie après : classe d’espèce, archétype, éthiques et gouvernement dans la sauvegarde, un tableau complet des étapes d’une situation, la longueur des fichiers. Si l’IA dit qu’une chose est mal écrite ou mal imbriquée alors qu’elle est écrite pareil dans le jeu de base, c’est réfuté et ne compte pas comme cause. Pour désactiver : **Chercher et vérifier plus pour l’IA** au même endroit.
 - Modèles qui réfléchissent (p. ex. `qwen3.8:27b`) : la barre d’état montre « réfléchit … », le raisonnement n’est pas dans la réponse. Pour lui laisser de la place, ils reçoivent moins d’occurrences pour les longs cas. Celles qui sont omises apparaissent sous la ligne « autre occurrence ».
 
 ## 4. Rapport de bug avec IA et traduction

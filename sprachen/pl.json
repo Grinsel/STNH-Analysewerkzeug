@@ -3413,5 +3413,7 @@
  "Deine heutigen Fälle und Einstellungen bleiben.": "Twoje obecne sprawy i ustawienia zostają.",
  "{} Sicherungen in den Papierkorb gelegt.{}": "Kopie zapasowe przeniesione do Kosza: {}.{}",
  "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst.": "Jest nowa wersja. Kliknięcie pokazuje, co nowego. Instalacja następuje dopiero potem, jeśli chcesz.",
- "⬆ Neue Version {}": "⬆ Nowa wersja {}"
+ "⬆ Neue Version {}": "⬆ Nowa wersja {}",
+ "Mehr für die KI nachschlagen und nachprüfen": "Więcej wyszukiwania i sprawdzania dla AI",
+ "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Imperium z zapisu gry, policzone tabele, porównanie z podstawową grą, długie pliki. Bez pytania AI."
 }

@@ -200,6 +200,7 @@ If the chosen model can use tools, it may search and read in the mod, Stellaris 
 - It can only read. Paths outside these folders are rejected, including via `..` or links.
 - Limits per answer: 12 steps, 8 minutes, 40,000 characters. **⏹ Cancel** takes effect immediately.
 - To switch it off: **⚙ Settings** → **AI** → **Local AI may look things up itself**. Models without tools only know the places found. This is then noted above the results and in the analysis.
+- Without AI, the tool looks things up beforehand and checks afterwards: species class, archetype, ethics and government from the save, a complete table of the stages of a situation, the length of the files. If the AI calls something misspelled or wrongly nested that is written the same way in the base game, this counts as refuted and not as the cause. Switch it off: **Look up and check more for the AI** in the same section.
 - Thinking models (e.g. `qwen3.8:27b`): the status line shows “is thinking …”, and the train of thought isn't in the answer. To leave room for it, they get fewer places found with long cases. The omitted ones are listed as a line “further place”.
 
 ## 4. Bug report with AI and translation

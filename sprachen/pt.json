@@ -3413,5 +3413,7 @@
  "Deine heutigen Fälle und Einstellungen bleiben.": "Seus casos e configurações atuais continuam.",
  "{} Sicherungen in den Papierkorb gelegt.{}": "{} backups movidos para a lixeira.{}",
  "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst.": "Há uma nova versão disponível. Um clique mostra as novidades. Ela só é instalada depois, se você quiser.",
- "⬆ Neue Version {}": "⬆ Nova versão {}"
+ "⬆ Neue Version {}": "⬆ Nova versão {}",
+ "Mehr für die KI nachschlagen und nachprüfen": "Consultar e verificar mais para a IA",
+ "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Império do jogo salvo, tabelas contadas, comparação com o jogo base, arquivos longos. Sem perguntar a uma IA."
 }

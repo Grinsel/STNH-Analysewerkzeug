@@ -200,6 +200,7 @@ Se il modello scelto sa usare strumenti, può cercare e leggere nella mod, in St
 - Può solo leggere. I percorsi fuori da queste cartelle vengono rifiutati, anche tramite `..` o collegamenti.
 - Limiti per risposta: 12 passi, 8 minuti, 40.000 caratteri. **⏹ Annullare** agisce subito.
 - Disattivare: **⚙ Impostazioni** → **IA** → **L’IA locale può guardare da sé**. I modelli senza strumenti conoscono solo i riscontri. Questo è scritto sopra i risultati e nell’analisi.
+- Senza IA, lo strumento cerca prima e controlla dopo: classe di specie, archetipo, etiche e governo dal salvataggio, una tabella completa delle fasi di una situazione, la lunghezza dei file. Se l’IA dice che qualcosa è scritto male o annidato male, ma nel gioco base è scritto allo stesso modo, vale come confutato e non come causa. Per disattivarlo: **Cercare e controllare di più per l’IA** nella stessa sezione.
 - Modelli che ragionano (per es. `qwen3.8:27b`): la barra di stato mostra «sta pensando …», il ragionamento non è nella risposta. Per lasciargli spazio, nei casi lunghi ricevono meno riscontri. Quelli omessi compaiono come riga «altro riscontro».
 
 ## 4. Segnalazione bug con IA e traduzione

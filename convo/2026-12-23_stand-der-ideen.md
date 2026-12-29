@@ -320,6 +320,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G228 | Alles übersetzt: Oberfläche und Anleitungen in jeder Sprache der Auswahl | ab 1.218.0, je Sprache ein Schritt |
 | G232 | Webseite: der angeklickte Abschnitt ist hervorgehoben | 1.227.0 |
 | G234 | Webseite: „Experte“ zeigt die Kapitel aus „Fortgeschritten“ mit | 1.228.0 |
+| G233 | Die lokale KI findet mehr: Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, Blöcke in langen Dateien | 1.229.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
