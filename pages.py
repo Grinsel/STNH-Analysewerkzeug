@@ -36,7 +36,7 @@ import nature
 import newgame
 import proof
 import places
-import missing
+import aibutton
 import logs
 import osinfo
 import pullcase
@@ -269,7 +269,7 @@ class ReportPage(stepkeys.StepKeys):
         bt = ttk.Frame(left)
         bt.pack(fill="x", pady=6)
         ttk.Button(bt, text="⇦ Aus Fehlersuche übernehmen", command=self.from_bugsearch).pack(side="left")
-        self.btn_tr = missing.Button(bt, app, "ollama", text="🌐 Felder ins Englische (lokal)", command=self.translate)
+        self.btn_tr = aibutton.Button(bt, app, "ollama", text="🌐 Felder ins Englische (lokal)", command=self.translate)
         self.btn_tr.pack(side="left", padx=6)
         self.btn_undo_tr = ttk.Button(bt, text="↶ Deutsch zurück", command=self.undo_translation, state="disabled")
         self.btn_undo_tr.pack(side="left")

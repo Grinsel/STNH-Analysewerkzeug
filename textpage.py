@@ -13,7 +13,7 @@ import suggestbox
 import textdrafts
 import textquick
 import level
-import missing
+import aibutton
 from lang import tr
 
 STATUS_TAG = {"fehlt EN + DE": "FEHLT_BEIDE", "DE fehlt": "FEHLT_DE", "EN fehlt": "FEHLT_BESCHREIBUNG",
@@ -104,7 +104,7 @@ class TextPage:
         eb = ttk.Frame(edit)
         eb.pack(fill="x", pady=4)
         ttk.Button(eb, text="＋ In die Sammlung", style="Accent.TButton", command=self.save).pack(side="left")
-        self.btn_tr = missing.Button(eb, app, "ollama", text="🖥 Lokal übersetzen", command=self.translate)
+        self.btn_tr = aibutton.Button(eb, app, "ollama", text="🖥 Lokal übersetzen", command=self.translate)
         self.btn_tr.pack(side="left", padx=4)
         ttk.Button(eb, text="↺ Original", command=self.reset).pack(side="left")
         self.badge = ttk.Label(eb, text="", style="Badge.TLabel")

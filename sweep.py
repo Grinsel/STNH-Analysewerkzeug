@@ -40,7 +40,7 @@ import lang
 import nature
 import origins
 import places
-import missing
+import aibutton
 import proof
 import report as rp
 import textrefs
@@ -498,7 +498,7 @@ class Window(tk.Toplevel):
         self.cmb_area.pack(side="left", padx=(4, 10))
         self.btn_sure = ttk.Button(row, text="▶ Prüfen, ohne KI", style="Accent.TButton", command=self.run)
         self.btn_sure.pack(side="left")
-        self.btn_ai = missing.Button(row, app, "ollama", text="🖥 Mit der lokalen KI prüfen", command=self.run_ai)
+        self.btn_ai = aibutton.Button(row, app, "ollama", text="🖥 Mit der lokalen KI prüfen", command=self.run_ai)
         self.btn_ai.pack(side="left", padx=6)
         self.btn_stop = ttk.Button(row, text="⏹ Nach diesem Häppchen anhalten", command=self.halt, state="disabled")
         self.btn_stop.pack(side="left")
@@ -548,7 +548,7 @@ class Window(tk.Toplevel):
         self.btn_make.pack(side="left")
         self.btn_one = ttk.Button(low, text="Als ein Sammelfall …", command=self.collect, state="disabled")
         self.btn_one.pack(side="left", padx=(6, 0))
-        self.btn_claude = missing.Button(low, app, "claude", text="☁ Von Claude gegenprüfen", command=self.run_claude, state="disabled")
+        self.btn_claude = aibutton.Button(low, app, "claude", text="☁ Von Claude gegenprüfen", command=self.run_claude, state="disabled")
         self.btn_claude.pack(side="left", padx=6)
         self.btn_judge = tip(ttk.Button(low, text="✎ Urteil eintragen …", command=lambda: Judge(self), state="disabled"), "Für Funde, die außerhalb von MIDAS geprüft wurden, und für sichere, die kein Fehler sind")
         self.btn_judge.pack(side="left", padx=(0, 6))
