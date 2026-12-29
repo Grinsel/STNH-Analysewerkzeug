@@ -385,7 +385,7 @@ def to_report(app) -> ToReport | None:
 
 class ToSuggestion(Preview):
     TITLE = "Vorschlag aus diesem Fall"
-    close = False                                           # der Fall gilt danach als „so gewollt“, siehe as_kind
+    settles = False                                         # der Fall gilt danach als „so gewollt“, siehe as_kind
     HINT = ("Kein Fehler, sondern eine Idee? Beschreibung, Analyse und Rückfragen werden auf die drei Felder des Vorschlags verteilt, mit KI auf Englisch. "
             "Der Fall bleibt erhalten und verweist danach auf den Vorschlag.")
     PLAIN = "Kein Fehler, sondern eine Idee? Beschreibung und Bericht kommen in die drei Felder des Vorschlags. Bitte auf Englisch schreiben, der Kanal ist englisch. Der Fall bleibt erhalten und verweist danach auf den Vorschlag."
@@ -444,7 +444,7 @@ Seine Gründe. Nennt er keine, bleibt der Abschnitt leer.
         suggest.write(f, s)
         app._to_suggestion = f.stem
         app.jlog("Vorschlag aus dem Fall gemacht", meta={"Datei": f.name})
-        app.after_idle(lambda: made(app, self.case, f, self.close))
+        app.after_idle(lambda: made(app, self.case, f, self.settles))
 
 
 def made(app, case: str, f: Path, close: bool = False):
@@ -463,7 +463,7 @@ def as_kind(app) -> ToSuggestion | None:
     case = app.case_id(create=False)
     got = to_suggestion(app)
     if got:
-        got.close = True
+        got.settles = True
     elif suggest.find(app.SUGGESTIONS, app._to_suggestion):
         settled(app, case)
     return got
