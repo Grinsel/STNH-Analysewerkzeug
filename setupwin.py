@@ -34,6 +34,7 @@ import followup
 import hardware
 import level
 import places
+import role
 from lang import num, tr
 
 GB = 1000 ** 3                                   # Ollama rechnet Downloads so
@@ -450,6 +451,19 @@ class Cards(ttk.Frame):
             ttk.Label(card, text=needs, style="Muted.TLabel", wraplength=int(230 * s), justify="left").pack(anchor="w", pady=(0, 16))
             self.btns[mode] = b = ttk.Button(card, text="Hier anfangen" if not n else "Auswählen", style="Accent.TButton" if not n else "TButton", command=lambda mode=mode: chosen(mode))
             b.pack(side="bottom", fill="x")
+        who = ttk.Frame(self)
+        who.pack(pady=(24, 0))
+        ttk.Label(who, text="Ich bin:").pack(side="left", padx=(0, 8))
+        self.var_role = tk.StringVar(self, role.of(app.cfg))
+        self.lbl_role = ttk.Label(self, style="Muted.TLabel")
+
+        def told():
+            app.cfg["role"] = self.var_role.get()
+            self.lbl_role.configure(text=role.WHAT[self.var_role.get()])
+        for key, name in role.ROLES.items():
+            ttk.Radiobutton(who, text=name, value=key, variable=self.var_role, command=told).pack(side="left", padx=8)
+        self.lbl_role.configure(text=role.WHAT[self.var_role.get()])
+        self.lbl_role.pack(pady=(6, 0))
         ttk.Button(self, text="❓ Anleitung für Anfänger", command=app.show_guide).pack(pady=(24, 0))
         app._wrapped(ttk.Label(self, text="Zu jeder Stufe gibt es eine eigene. Später öffnet sie der Knopf „❓ Anleitung“.", style="Muted.TLabel", anchor="center")).pack(fill="x", pady=(6, 0))
         app._wrapped(ttk.Label(self, text=autosync.TOLD, style="Muted.TLabel", anchor="center")).pack(fill="x", pady=(18, 0))

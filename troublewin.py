@@ -16,6 +16,7 @@ import cloud
 import crash
 import pasted
 import places
+import role
 import signin
 import signwin
 import trouble
@@ -171,7 +172,7 @@ class Window(signwin.Signing, tk.Toplevel):
         """Was in diesem Fall nie hinausgeht: eingestellte Adressen, hinterlegte Schlüssel, Namen aus dem Verlauf mit Entwicklern."""
         app = self.app
         devs = {str(x.get("who") or "").strip() for x in app._dialog} | {str(x) for x in (app.cfg.get("zustaendig") or {}).values() if " " in str(x) or any(c.isdigit() or c == "-" for c in str(x))}
-        return {"names": [*trouble.me(), *(n for n in devs if len(n) > 2)], "addresses": [str(app.cfg.get(k) or "") for k in ("ollama_url", "vision_url")], "secrets": [cloud.key(p) or "" for p in cloud.PROVIDERS.values()]}
+        return {"names": [*trouble.me(), *(n for n in devs if len(n) > 2)], "addresses": [str(app.cfg.get(k) or "") for k in ("ollama_url", "vision_url")], "secrets": [cloud.key(p) or "" for p in cloud.PROVIDERS.values()] + list(role.known())}
 
     def changed(self):
         self.keep()

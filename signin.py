@@ -19,6 +19,7 @@ import urllib.parse
 import urllib.request
 
 import ourrepo
+import role
 from online import NotThere
 
 CLIENT = "Iv23liD122zn4e0kYND8"                  # Kennung der GitHub-App von Spock. Sie ist öffentlich, ein „Client secret“ gibt es hier nicht
@@ -226,6 +227,8 @@ class Account:
     def ask(self, url: str, data: dict | None = None, many: bool = False) -> dict | list:
         if not any(url == x or url.startswith(x + "/") for x in OURS) or "/." in url:      # der Zugang geht nie woandershin
             raise NotThere("Diese Adresse gehört zu keinem der beiden Repos.")
+        if data and role.told("\n".join(str(x) for x in data.values())):      # Name oder Adresse des Entwicklungsstands gehen nie hinaus
+            raise Refused(role.SECRET)
         code, d = send(url, data, self._token(), **({"many": True} if many else {}))
         if code in (200, 201):
             return d

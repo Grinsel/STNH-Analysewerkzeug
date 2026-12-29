@@ -94,6 +94,7 @@ import aibutton
 import ais
 import reposync
 import retested
+import role
 import rulelab
 import scanner
 import scriptedit
@@ -125,7 +126,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.246.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.247.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -171,6 +172,9 @@ DEFAULTS = {
     "zoom": 100,                 # Größe der Oberfläche in Prozent, zusätzlich zu der von Windows, siehe zoom.py
     "icon": "cross",             # Zeichen der Fenster, siehe brand.py
     "editor": "eingebaut",       # Editor für die Testmod, siehe editors.py: leer = Standard von Windows, sonst eine .exe
+    "role": "",                  # player, tester oder dev, siehe role.py. Leer = nach der Fassung
+    "dev_root": "",              # Ordner der Entwickler, nur lesen
+    "release_root": "",
     "stands_dir": "",            # Ordner für gesicherte Stellaris-Stände, leer = grundspiel neben dem Werkzeug
     "archive": "hide",           # archivierte Fälle in „Meldungen“: hide = ausblenden, show = immer anzeigen
     "lang": "de",                # Oberfläche: de, en (britisch), fi
@@ -248,7 +252,8 @@ def load_config() -> dict:
 
 def _trust(cfg: dict) -> None:
     locate.choose(cfg.get("edition_of"))
-    guard.trust(APP_DIR, *(cfg.get(k) for k in ("mod_root", "mod_beta", "mod_public", "game_root", "log_dir", "save_root", "stands_dir", "last_save_dir")))
+    guard.trust(APP_DIR, *(cfg.get(k) for k in ("mod_root", "mod_beta", "mod_public", "game_root", "log_dir", "save_root", "stands_dir", "last_save_dir", *role.KEYS)))
+    role.keep(cfg)
 
 
 def save_config(cfg: dict) -> None:
@@ -1712,6 +1717,9 @@ class App(tk.Tk):
         if self._busy:
             refuse.why(self, "Ordner lassen sich erst ändern, wenn MIDAS fertig ist." if self._beside else "Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
             return False
+        if why := role.misfit(key, path, self.cfg):
+            refuse.why(self, why)
+            return False
         before = self.edition
         self.cfg[key] = path
         if key == "mod_root":
@@ -1730,7 +1738,7 @@ class App(tk.Tk):
             self._refresh_loc_langs()
             if key == "mod_root":
                 self._forget_results()
-        else:
+        elif key not in role.KEYS:
             self.report_page.refresh_logs()
             self.log_page.refresh()
         self._show_mod()
@@ -5357,6 +5365,9 @@ class App(tk.Tk):
     def copy_str(self, s: str):
         self.clipboard_clear()
         self.clipboard_append(s)
+        if role.told(s):
+            refuse.why(self, COPIED)
+            return
         self.var_info.set(f"In die Zwischenablage kopiert ({len(s)} Zeichen).")
 
     def _on_callback(self, fn):
@@ -5385,7 +5396,13 @@ class App(tk.Tk):
     def copy_text(self, t: tk.Text):
         self.clipboard_clear()
         self.clipboard_append(t.get("1.0", "end-1c"))
+        if role.told(t.get("1.0", "end-1c")):
+            refuse.why(self, COPIED)
+            return
         self.var_info.set("Text in die Zwischenablage kopiert.")
+
+
+COPIED = "Kopiert. Achtung: Im Text steht der Name oder die Adresse des Entwicklungsstands. Er ist nicht öffentlich."
 
 
 def start_anyway() -> bool:

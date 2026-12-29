@@ -17,6 +17,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 import locate
+import role
 import vanilla
 import winhelp
 from lang import num, tr
@@ -33,7 +34,7 @@ def forbidden(new: Path, cfg: dict) -> str:
     new = new.resolve()
     if any(p.lower() == "workshop" for p in new.parts):
         return "Das ist ein Ordner im Steam-Workshop. Steam räumt dort selbst auf."
-    for keys, why in ((("mod_root", "mod_beta", "mod_public"), "Das ist ein Ordner in der Mod. Dort ändert das Werkzeug nichts."), (("game_root",), "Das ist ein Ordner im Spiel. Dort ändert das Werkzeug nichts."),
+    for keys, why in ((("mod_root", "mod_beta", "mod_public"), "Das ist ein Ordner in der Mod. Dort ändert das Werkzeug nichts."), (role.KEYS, "Das ist ein Ordner der Entwickler. Dort ändert das Werkzeug nichts."), (("game_root",), "Das ist ein Ordner im Spiel. Dort ändert das Werkzeug nichts."),
                       (("log_dir", "save_root"), "Das ist ein Ordner mit Daten von Stellaris. Dort ändert das Werkzeug nichts.")):
         for key in keys:
             if (path := str(cfg.get(key) or "").strip()) and new.is_relative_to(Path(path).resolve()):

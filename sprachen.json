@@ -14222,5 +14222,69 @@
  "Schon im Verlauf, abgelehnt oder nur ein Befehl: {}.": {
   "en": "Already in the conversation, dismissed or only a command: {}.",
   "fi": "Jo keskustelussa, hylätty tai pelkkä komento: {}."
+ },
+ "Spieler": {
+  "en": "Player",
+  "fi": "Pelaaja"
+ },
+ "Beta-Tester": {
+  "en": "Beta tester",
+  "fi": "Betatestaaja"
+ },
+ "Du spielst und meldest, was dir auffällt.": {
+  "en": "You play and report what you notice.",
+  "fi": "Pelaat ja ilmoitat, mitä huomaat."
+ },
+ "Du prüfst die Beta, bevor sie erscheint.": {
+  "en": "You check the beta before it is released.",
+  "fi": "Tarkistat betan ennen sen julkaisua."
+ },
+ "Du arbeitest an der Mod und vergleichst ihre Fassungen.": {
+  "en": "You work on the mod and compare its editions.",
+  "fi": "Työskentelet modin parissa ja vertailet sen versioita."
+ },
+ "Entwicklungsstand (Repo oder Fork)": {
+  "en": "Development state (repo or fork)",
+  "fi": "Kehitysversio (repo tai fork)"
+ },
+ "Ordner, aus dem ihr veröffentlicht": {
+  "en": "Folder you publish from",
+  "fi": "Kansio, josta julkaisette"
+ },
+ "Im Text steht der Name oder die Adresse des Entwicklungsstands. Er ist nicht öffentlich, darum geht das nicht hinaus. Bitte nimm die Stelle heraus.": {
+  "en": "The text contains the name or the address of the development state. It is not public, so this is not sent. Please take that part out.",
+  "fi": "Tekstissä on kehitysversion nimi tai osoite. Se ei ole julkinen, joten tätä ei lähetetä. Poista kohta."
+ },
+ "Das ist der Entwicklungsstand. Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen. Vergleichen kannst du ihn unter „Mod-Versionen“.": {
+  "en": "This is the development state. It is not public, and no reports should come from it. You can compare it under “Mod versions”.",
+  "fi": "Tämä on kehitysversio. Se ei ole julkinen, eikä siitä tehdä raportteja. Voit vertailla sitä kohdassa ”Modin versiot”."
+ },
+ "Aus diesem Ordner entstehen schon deine Berichte. Der Entwicklungsstand braucht einen eigenen.": {
+  "en": "Your reports already come from this folder. The development state needs its own.",
+  "fi": "Raporttisi tehdään jo tästä kansiosta. Kehitysversio tarvitsee oman kansion."
+ },
+ "Kopiert. Achtung: Im Text steht der Name oder die Adresse des Entwicklungsstands. Er ist nicht öffentlich.": {
+  "en": "Copied. Careful: the text contains the name or the address of the development state. It is not public.",
+  "fi": "Kopioitu. Huomio: tekstissä on kehitysversion nimi tai osoite. Se ei ole julkinen."
+ },
+ "Das ist ein Ordner der Entwickler. Dort ändert das Werkzeug nichts.": {
+  "en": "This is a folder of the developers. The tool changes nothing there.",
+  "fi": "Tämä on kehittäjien kansio. Työkalu ei muuta siellä mitään."
+ },
+ "Ich bin": {
+  "en": "I am",
+  "fi": "Olen"
+ },
+ "Ich bin:": {
+  "en": "I am:",
+  "fi": "Olen:"
+ },
+ "Ändert nicht, wie viel das Werkzeug zeigt, das tut die Stufe oben im Fenster. Entwickler bekommen unter „Ordner“ zwei Zeilen mehr.": {
+  "en": "Does not change how much the tool shows, the level at the top of the window does that. Developers get two more rows under “Folders”.",
+  "fi": "Ei muuta sitä, kuinka paljon työkalu näyttää, sen tekee ikkunan yläosan taso. Kehittäjät saavat kaksi riviä lisää kohtaan ”Kansiot”."
+ },
+ "Beide sind nicht öffentlich. Ihr Inhalt kommt in keinen Bericht, und Texte mit Namen oder Adresse des Entwicklungsstands schickt das Werkzeug nicht ab.": {
+  "en": "Both are not public. Their content goes into no report, and the tool does not send texts with the name or address of the development state.",
+  "fi": "Kumpikaan ei ole julkinen. Niiden sisältö ei päädy raportteihin, eikä työkalu lähetä tekstejä, joissa on kehitysversion nimi tai osoite."
  }
 }

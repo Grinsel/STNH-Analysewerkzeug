@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.247.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Du kannst jetzt sagen, wer du bist: Spieler, Beta-Tester oder Entwickler, beim ersten Start und in den Einstellungen. Entwickler tragen dort auch ihren Entwicklungsstand und den Ordner zum Veröffentlichen ein. Das Werkzeug liest dort nur, und Name oder Adresse des Entwicklungsstands gehen in keinen Bericht."
+  ],
+  "en": [
+   "You can now say who you are: player, beta tester or developer, at the first start and in the settings. Developers also enter their development state and the folder they publish from there. The tool only reads there, and the name or address of the development state goes into no report."
+  ],
+  "fi": [
+   "Voit nyt kertoa, kuka olet: pelaaja, betatestaaja tai kehittäjä, ensimmäisellä käynnistyksellä ja asetuksissa. Kehittäjät antavat siellä myös kehitysversion ja julkaisukansion. Työkalu vain lukee niitä, eikä kehitysversion nimi tai osoite päädy mihinkään raporttiin."
+  ]
+ },
+ {
   "version": "1.246.0",
   "datum": "30.12.2026",
   "de": [

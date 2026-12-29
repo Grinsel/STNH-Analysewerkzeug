@@ -1,0 +1,134 @@
+"""Spieler, Beta-Tester oder Entwickler, und was vom Entwicklungsstand nie hinausgeht (role.py). Start: python -m unittest discover tests"""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
+
+import guard  # noqa: E402
+import gui  # noqa: E402
+import role  # noqa: E402
+import setupwin  # noqa: E402
+import signin  # noqa: E402
+import standfolder  # noqa: E402
+import trouble  # noqa: E402
+from appcase import AppCase  # noqa: E402
+
+URL = "https://someone:pass123@git.example.org/secret-team/hidden-mod-dev.git"
+
+
+def repo(folder: Path, url: str = URL) -> Path:
+    (folder / ".git").mkdir(parents=True)
+    (folder / "common").mkdir()
+    (folder / ".git" / "config").write_text(f'[core]\n\tbare = false\n[remote "origin"]\n\turl = {url}\n', encoding="utf-8")
+    return folder
+
+
+class Words(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(role.keep, {})
+        self.dir = Path(tmp.name)
+        self.dev = repo(self.dir / "MeinDevOrdner")
+
+    def test_name_and_address_are_recognised(self):
+        for url in (URL, "git@git.example.org:secret-team/hidden-mod-dev.git", "ssh://git@git.example.org:2222/secret-team/hidden-mod-dev"):
+            (self.dev / ".git" / "config").write_text(f"[remote \"o\"]\n url = {url}\n", encoding="utf-8")
+            role.keep({"dev_root": str(self.dev)})
+            for text in ("siehe secret-team/hidden-mod-dev", "Repo HIDDEN-MOD-DEV, Zweig x", "in MeinDevOrdner/common", str(self.dev / "common" / "a.txt")):
+                self.assertTrue(role.told(text), (url, text))
+            self.assertFalse(role.told("ein ganz normaler Bericht über hidden mods"))
+            self.assertFalse(any("pass123" in w for w in role.known()))
+
+    def test_a_common_name_does_not_block_every_report(self):
+        role.keep({"dev_root": str(repo(self.dir / "stnh", "https://example.org/team/star-trek-new-horizons.git"))})
+        self.assertFalse(role.told("Star-Trek-New-Horizons, STNH und Stellaris"))
+        self.assertTrue(role.told("team/star-trek-new-horizons"))
+
+    def test_a_second_working_folder_of_the_same_repo(self):
+        two = self.dir / "zweiter"
+        at = self.dev / ".git" / "worktrees" / "zweiter"
+        at.mkdir(parents=True)
+        two.mkdir()
+        (at / "commondir").write_text("../..\n", encoding="utf-8")
+        (two / ".git").write_text(f"gitdir: {at}\n", encoding="utf-8")
+        role.keep({"dev_root": str(two)})
+        self.assertTrue(role.told("hidden-mod-dev"))
+
+    def test_it_never_leaves_through_github(self):
+        role.keep({"dev_root": str(self.dev)})
+        a = signin.Account(mock.Mock(read=lambda: {"token": "t", "login": "x"}))
+        with mock.patch.object(signin, "send", return_value=(201, {"number": 5})) as sent:
+            for go in (lambda: a.report("Titel", "steht in hidden-mod-dev"), lambda: a.report("hidden-mod-dev", "x"), lambda: a.comment(3, "secret-team/hidden-mod-dev")):
+                self.assertRaises(signin.Refused, go)
+            self.assertFalse(sent.called)
+            self.assertEqual(a.report("Titel", "alles gut"), 5)
+        clean = trouble.scrub("Fehler in hidden-mod-dev", (), secrets=role.known())
+        self.assertNotIn("hidden", clean)
+
+    def test_folders_do_not_overlap_and_nothing_is_written_there(self):
+        cfg = {"dev_root": str(self.dev), "release_root": str(self.dir / "raus"), "mod_root": str(self.dir / "mod")}
+        self.assertTrue(role.misfit("mod_root", str(self.dev), cfg))
+        self.assertTrue(role.misfit("mod_root", str(self.dev / "common"), cfg))
+        self.assertTrue(role.misfit("dev_root", str(self.dir / "mod"), cfg))
+        self.assertFalse(role.misfit("mod_root", str(self.dir / "raus"), cfg))
+        self.assertFalse(role.misfit("dev_root", "", cfg))
+        for key in role.KEYS:
+            self.assertIn("Ordner der Entwickler", standfolder.forbidden(Path(cfg[key]) / "x", cfg))
+
+
+class InTheTool(AppCase):
+    def setUp(self):
+        super().setUp()
+        self.addCleanup(role.keep, {})
+        self.dev = repo(Path(self.app.CASES).parent / "MeinDevOrdner")
+
+    def settings(self):
+        self.app.deiconify()
+        self.app.show_settings("folders")
+        self.app.update()
+        return self.app._settings
+
+    def test_developers_get_two_more_folders(self):
+        app, w = self.app, self.settings()
+        w._choose_role(0)
+        self.assertFalse(w.dev.winfo_manager())
+        w._choose_role(list(role.ROLES).index(role.DEV))
+        app.update()
+        self.assertTrue(w.dev.winfo_ismapped())
+        w.rows["dev_root"][0].set(str(self.dev))
+        w.apply("dev_root")
+        self.assertEqual((w.rows["dev_root"][1].cget("text"), w.rows["release_root"][1].cget("text")), ("✓", "–"))
+        saved = json.loads(gui.CONFIG_FILE.read_text(encoding="utf-8"))
+        self.assertEqual((saved["role"], saved["dev_root"]), (role.DEV, str(self.dev)))
+        self.assertTrue(guard.near(self.dev / "common"))
+        w._choose_role(0)                                                       # Eingetragenes bleibt sichtbar und geheim
+        self.assertTrue(w.dev.winfo_manager() and role.told("hidden-mod-dev"))
+        app.copy_str("steht in hidden-mod-dev")
+        self.assertIn("nicht öffentlich", app.var_info.get())
+
+    def test_the_development_state_is_never_the_mod(self):
+        app = self.app
+        before = app.cfg["mod_root"]
+        self.assertTrue(app.set_folder("dev_root", str(self.dev)))
+        self.assertFalse(app.set_folder("mod_root", str(self.dev)))
+        self.assertEqual((app.cfg["mod_root"], app.var_mod.get()), (before, before))
+        self.assertFalse(app.set_folder("dev_root", before))
+
+    def test_first_start_asks_who_you_are(self):
+        app, got = self.app, []
+        card = setupwin.Cards(app, got.append)
+        self.addCleanup(card.destroy)
+        for b in card.winfo_children():
+            for r in b.winfo_children():
+                if r.winfo_class() == "TRadiobutton" and str(r.cget("value")) == role.DEV:
+                    r.invoke()
+        self.assertEqual((app.cfg["role"], card.lbl_role.cget("text"), got), (role.DEV, role.WHAT[role.DEV], []))
+
+
+if __name__ == "__main__":
+    unittest.main()

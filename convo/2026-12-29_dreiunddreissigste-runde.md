@@ -399,3 +399,11 @@ Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergr�
 8. **Benchmarks:** Bei zwei Läufen sagt der erste Satz „besser“, „schlechter“ oder „Kein Unterschied“, mit der Zahl der gemeinsamen Aufgaben und wie viele verschieden ausgefallen sind. Dazu steht, ob das noch Zufall sein kann.
 
 **Damit ist Teil B gebaut.** Teil A (#286 bis #291) ist freigegeben und kann übernommen werden.
+
+### G249 (1.247.0)
+
+- **„Ich bin“** steht beim ersten Start unter den drei Karten und in ⚙ Einstellungen, „Allgemein“. Wer nichts wählt und die Beta benutzt, gilt als Beta-Tester. Die Stufe ändert sich dadurch nicht.
+- **Entwickler** bekommen unter „Ordner“ zwei Zeilen: Entwicklungsstand und der Ordner, aus dem veröffentlicht wird. Beide dürfen leer bleiben. `guard`, `standfolder.forbidden` und die Liste der erlaubten Ordner kennen sie.
+- **Was nie hinausgeht:** Pfad und Name des Ordners, dazu Adresse und Name des Repos aus der Git-Einstellung. Die Sperre sitzt an der einen Stelle, durch die alles zu GitHub geht. Steht so etwas in einem Bericht oder Kommentar, lehnt das Werkzeug das Absenden ab und sagt warum. Aus Problem-Meldungen nimmt es die Stelle heraus. Beim Kopieren, zum Beispiel für Discord, kommt eine Warnung, verhindern kann es das dort nicht.
+- **Eine Grenze:** Namen, die in vielen Berichten stehen („stnh“, „star-trek-new-horizons“), sperrt das Werkzeug allein nicht, sonst ginge fast nichts mehr hinaus. Mit dem Namen des Besitzers davor schon. Inhalte erkennt es nicht: Wer selbst eine Zeile aus dem Entwicklungsstand in einen Bericht tippt, wird nicht gewarnt.
+- **Der Entwicklungsstand lässt sich nicht als Ordner der Mod eintragen**, denn daraus entstehen Analysen, Berichte und Testmods. Sollen Entwickler ihn auch analysieren können, sagt es bitte, dann bräuchte es Fälle, die sich nicht melden lassen.
