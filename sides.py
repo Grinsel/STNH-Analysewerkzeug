@@ -152,9 +152,8 @@ class Source:
 
     def here(self) -> tuple[str, str]:
         """Zweig und Commit, der im Ordner gerade ausgecheckt ist. Bei einem zweiten Arbeitsordner steht das nicht im Repo selbst."""
-        at = self.root / ".git"
-        if at.is_file() and (m := re.match(r"gitdir:\s*(.+)", at.read_text(encoding="utf-8", errors="replace"))):
-            at = (self.root / m[1].strip()).resolve()
+        if not (at := role.git_dir(self.root)):
+            raise OSError(".git")
         ref = (at / "HEAD").read_text(encoding="utf-8").strip()
         if not ref.startswith("ref:"):
             return ref[:8], ref

@@ -106,6 +106,12 @@ class WithGit(Temp, unittest.TestCase):
         self.assertEqual(s.problem, "")
         self.assertEqual(names(sides.Folder(two), s.side(s.stands()[0])), set())
 
+    def test_names_never_lead_out_of_the_repo(self):
+        repo = sides.Source(sides.WORKSHOP, self.repo).repo
+        for name in ("//evil.example/share/x", "\\\\evil.example\\share", "refs/../../../x", "C:/x", "refs/heads/C:/x"):
+            self.assertRaises(KeyError, repo.ref, name)
+        self.assertEqual(len(repo.ref("refs/heads/feature/x")), 40)
+
     def test_a_broken_history_leaves_the_folder(self):
         (self.repo / ".git" / "HEAD").write_text("ref: refs/heads/gibtsnicht", encoding="utf-8")
         s = sides.Source(sides.BETA, self.repo)
