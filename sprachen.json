@@ -13566,5 +13566,97 @@
  "So sieht ein richtiger aus:": {
   "en": "A correct one looks like this:",
   "fi": "Oikea linkki näyttää tältä:"
+ },
+ "Soll A.R.G.U.S. einmal am Tag nachsehen, ob es eine neue Version gibt?\n\nDabei fragt es nur die Seite dieses Werkzeugs bei GitHub und schickt nichts über dich oder deine Fälle. Eingespielt wird nie von selbst. Ändern geht unter ⚙ Einstellungen, „Wartung“.": {
+  "en": "Should A.R.G.U.S. check once a day whether there is a new version?\n\nIt only asks this tool's page on GitHub and sends nothing about you or your cases. Nothing is ever installed by itself. You can change this under ⚙ Settings, “Maintenance”.",
+  "fi": "Tarkistaako A.R.G.U.S. kerran päivässä, onko uutta versiota?\n\nSe kysyy vain tämän työkalun sivulta GitHubissa eikä lähetä mitään sinusta tai tapauksistasi. Mitään ei koskaan asenneta itsestään. Voit muuttaa tätä kohdassa ⚙ Asetukset, ”Ylläpito”."
+ },
+ "Neue Versionen": {
+  "en": "New versions",
+  "fi": "Uudet versiot"
+ },
+ "Was neu ist, ließ sich nicht laden.": {
+  "en": "What is new could not be loaded.",
+  "fi": "Uutuuksia ei voitu ladata."
+ },
+ "Einmal am Tag nach neuer Version sehen": {
+  "en": "Check for a new version once a day",
+  "fi": "Tarkista uusi versio kerran päivässä"
+ },
+ "Fragt nur die Seite dieses Werkzeugs bei GitHub. Gibt es eine, steht oben ein Hinweis. Eingespielt wird nur auf Klick.": {
+  "en": "Only asks this tool's page on GitHub. If there is one, a note appears at the top. It is only installed on a click.",
+  "fi": "Kysyy vain tämän työkalun sivulta GitHubissa. Jos uusi versio löytyy, ylhäällä näkyy huomautus. Se asennetaan vain napsautuksesta."
+ },
+ "Alte Sicherungen": {
+  "en": "Old backups",
+  "fi": "Vanhat varmuuskopiot"
+ },
+ "Vor jeder neuen Version entsteht eine. Du wählst aus, was weg kann, die neueste bleibt.": {
+  "en": "One is made before every new version. You choose what can go, the newest one stays.",
+  "fi": "Sellainen tehdään ennen jokaista uutta versiota. Valitset, mitkä voi poistaa, uusin säilyy."
+ },
+ "🧹 Alte Sicherungen aufräumen": {
+  "en": "🧹 Clean up old backups",
+  "fi": "🧹 Siivoa vanhat varmuuskopiot"
+ },
+ "Alte Sicherungen aufräumen": {
+  "en": "Clean up old backups",
+  "fi": "Siivoa vanhat varmuuskopiot"
+ },
+ "Vor jeder neuen Version sichert A.R.G.U.S. den alten Stand samt Fällen und Einstellungen. Die neueste Sicherung bleibt immer. Gelöscht wird nur, was du auswählst, und nur in den Papierkorb.": {
+  "en": "Before every new version A.R.G.U.S. backs up the old state including cases and settings. The newest backup always stays. Only what you select is deleted, and only to the recycle bin.",
+  "fi": "Ennen jokaista uutta versiota A.R.G.U.S. varmuuskopioi vanhan tilan tapauksineen ja asetuksineen. Uusin varmuuskopio säilyy aina. Vain valitsemasi poistetaan, ja vain roskakoriin."
+ },
+ "Alle außer der neuesten auswählen": {
+  "en": "Select all but the newest",
+  "fi": "Valitse kaikki paitsi uusin"
+ },
+ "Alte Version": {
+  "en": "Old version",
+  "fi": "Vanha versio"
+ },
+ "die neueste, sie bleibt": {
+  "en": "the newest, it stays",
+  "fi": "uusin, se säilyy"
+ },
+ "Die neueste Sicherung bleibt immer.": {
+  "en": "The newest backup always stays.",
+  "fi": "Uusin varmuuskopio säilyy aina."
+ },
+ "{} Sicherungen, zusammen {}": {
+  "en": "{} backups, {} in total",
+  "fi": "{} varmuuskopiota, yhteensä {}"
+ },
+ "Es gibt keine Sicherungen.": {
+  "en": "There are no backups.",
+  "fi": "Varmuuskopioita ei ole."
+ },
+ "Diese Sicherungen in den Papierkorb legen?": {
+  "en": "Move these backups to the recycle bin?",
+  "fi": "Siirretäänkö nämä varmuuskopiot roskakoriin?"
+ },
+ "• {}, Version {}  ({})": {
+  "en": "• {}, version {}  ({})",
+  "fi": "• {}, versio {}  ({})"
+ },
+ "… und {} weitere": {
+  "en": "… and {} more",
+  "fi": "… ja {} muuta"
+ },
+ "Deine heutigen Fälle und Einstellungen bleiben.": {
+  "en": "Your current cases and settings stay.",
+  "fi": "Nykyiset tapauksesi ja asetuksesi säilyvät."
+ },
+ "{} Sicherungen in den Papierkorb gelegt.{}": {
+  "en": "{} backups moved to the recycle bin.{}",
+  "fi": "{} varmuuskopiota siirretty roskakoriin.{}"
+ },
+ "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst.": {
+  "en": "A new version is available. A click shows what is new. It is only installed afterwards, if you want.",
+  "fi": "Uusi versio on saatavilla. Napsautus näyttää, mitä uutta on. Se asennetaan vasta sen jälkeen, jos haluat."
+ },
+ "⬆ Neue Version {}": {
+  "en": "⬆ New version {}",
+  "fi": "⬆ Uusi versio {}"
  }
 }

@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 import zipfile
@@ -16,7 +17,9 @@ from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
+import backups  # noqa: E402
 import brand  # noqa: E402
+import gui  # noqa: E402
 import newversion as nv  # noqa: E402
 import online  # noqa: E402
 import package as pk  # noqa: E402
@@ -139,7 +142,55 @@ class Online(unittest.TestCase):
                 h.redirect_request(None, None, 302, "", {}, url)
 
 
+    def test_what_is_new_is_only_text_from_this_release(self):
+        rows = [{"version": "1.3.0", "de": ["drei"], "en": ["three"]}, {"version": "1.2.0", "de": ["zwei"], "en": ["two\x07 \n\n more", "x" * 5000]}, {"version": "1.1.0", "de": ["eins"], "en": ["one"]}, {"version": "1.4.0", "de": ["später"]}, {"version": "../../x", "en": ["nein"]}, "Unsinn", {"version": 7}]
+        raw = json.dumps(rows).encode()
+        got = nv.changes(raw, "1.1.0", "1.3.0", "fr")
+        self.assertEqual([v for v, _ in got], ["1.3.0", "1.2.0"])                             # weder die eigene noch eine spätere
+        self.assertEqual(got[1][1][0], "two more")
+        self.assertLess(len(got[1][1][1]), nv.LONG + 5)
+        self.assertEqual(nv.changes(raw, "1.2.0", "1.3.0", "de"), [("1.3.0", ["drei"])])
+        many = json.dumps([{"version": f"1.{n}.0", "en": ["x"] * 9} for n in range(1, 50)]).encode()
+        self.assertLessEqual(sum(len(x) for _, x in nv.changes(many, "1.0.0", "1.49.0", "en")), nv.LINES)
+        for bad in (b"kein json", b"\xff", b"{}", b"3"):
+            self.assertEqual(nv.notes({"version": "1.3.0"}, "1.1.0", "en", lambda *a: bad), [])
+        asked = []
+        nv.notes({"version": "1.3.0"}, "1.1.0", "en", lambda url, *a: asked.append(url) or raw)
+        self.assertEqual(asked, ["https://raw.githubusercontent.com/Spock55000/STNH-Analysewerkzeug/v1.3.0/versionen.json"])
+
+
+class Backups(unittest.TestCase):
+    def test_only_ours_and_never_the_newest(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            for n in ("_sicherung_1.211.0_2026-12-28_120000", "_sicherung_1.213.0_2026-12-29_090000", "_sicherung_1.212.0_2026-12-29_080000", "_sicherung_von_hand", "_sicherung_1.1.0_2026-12-29_080000_kopie", "faelle"):
+                (base / n).mkdir()
+                (base / n / "a").write_bytes(b"x" * 10)
+            rows = backups.folders(base)
+            self.assertEqual([(b.version, b.day, b.newest) for b in rows], [("1.213.0", "29.12.2026 09:00", True), ("1.212.0", "29.12.2026 08:00", False), ("1.211.0", "28.12.2026 12:00", False)])
+            with mock.patch.object(backups.winhelp, "recycle", return_value=True) as bin_:
+                self.assertEqual([b.version for b in backups.remove(rows, base)], ["1.212.0", "1.211.0"])      # auch wenn jemand alle übergibt
+                self.assertEqual(bin_.call_count, 2)
+                strange = backups.Backup(base / "faelle", "1", "")
+                self.assertEqual(backups.remove([strange], base), [])
+
+    def test_the_name_is_the_one_the_update_gives(self):
+        self.assertTrue(backups.NAME.fullmatch(f"{nv.KEPT}1.216.0_{time.strftime('%Y-%m-%d_%H%M%S')}"))
+
+
 class Package(unittest.TestCase):
+    def test_the_text_for_the_release(self):
+        rows = [{"version": "1.3.0", "en": ["three", "three b"]}, {"version": "1.2.0", "en": ["two"]}, {"version": "1.1.0", "en": ["one"]}]
+        files = {"gui.py": b'VERSION = "1.3.0"\n', "versionen.json": json.dumps(rows).encode()}
+        self.assertIn("since 1.1.0\n\n- three\n- three b\n- two\n", pk.news(files, "1.1.0"))
+        first = pk.news(files, "")
+        self.assertIn("- three b", first)
+        self.assertNotIn("two", first)
+        files["versionen.json"] = json.dumps([{"version": "1.3.0", "en": [f"line {n}" for n in range(99)]}]).encode()
+        self.assertIn(f"and {99 - pk.MOST} more", pk.news(files, "1.1.0"))
+        with self.assertRaises(SystemExit):
+            pk.main(["x", "--since", "v1; rm"])
+
     def test_same_content_and_nothing_private(self):
         try:
             files = pk.tool()
@@ -256,14 +307,97 @@ class InTheTool(AppCase):
             self.assertIn("noch keine Version", w.lbl.cget("text"))
             self.assertEqual(str(w.btn.cget("state")), "disabled")
             w.close()
-            w = nv.Window(app, lambda url, *a: json.dumps(offer).encode() if url == nv.API else two, root / "ARGUS")
+            news = json.dumps([{"version": "99.0.0", "de": ["Alles neu"], "en": ["All new"]}]).encode()
+            w = nv.Window(app, lambda url, *a: json.dumps(offer).encode() if url == nv.API else news if url.endswith("versionen.json") else two, root / "ARGUS")
             wait(w)
+            self.assertIn("Alles neu", w.box.get("1.0", "end"))
+            self.assertTrue(w.box.master.winfo_manager())
             self.assertIn("99.0.0", w.lbl.cget("text"))
             with mock.patch.object(app, "start_again") as again:
                 w.go()
                 wait(w)
             again.assert_called_once()
             self.assertEqual((root / "ARGUS" / "regeln.md").read_bytes(), b"neu")
+
+    def test_nobody_is_asked_for_without_a_yes(self):
+        """Ohne Ja keine Anfrage, mit Ja höchstens eine am Tag, ohne Internet kein Fenster."""
+        app, asked = self.app, []
+        offer = lambda v: json.dumps({"assets": [{"name": f"ARGUS_{v}.zip", "browser_download_url": nv.FILES + f"v{v}/ARGUS_{v}.zip", "digest": "sha256:" + "0" * 64, "size": 1}]}).encode()
+
+        def read(url, *a):
+            asked.append(url)
+            if self.offline:
+                raise online.NotThere("Die Seite ist nicht zu erreichen.")
+            return offer("99.0.0")
+
+        def start(day, packed=True):
+            with mock.patch.object(nv, "packed", return_value={"files": {}} if packed else None):
+                nv.started(app, read, today=day)
+            end = time.time() + 5
+            while any(t.name.startswith("news") for t in threading.enumerate()) and time.time() < end:
+                time.sleep(.01)
+            end = time.time() + .3
+            while time.time() < end:
+                app.update()
+                time.sleep(.01)
+        self.offline = True
+        for key in ("news_daily", "news_day", "news_found", "news_starts"):
+            app.cfg.pop(key, None)
+        with mock.patch.object(nv.messagebox, "askyesno", return_value=False) as question:
+            start("2026-12-29", packed=False)
+            app.cfg["choose_level"] = True
+            start("2026-12-29")
+            app.cfg["choose_level"] = False
+            start("2026-12-29")
+            question.assert_not_called()                                                      # erst beim zweiten Start
+            for _ in range(3):
+                start("2026-12-30")
+            self.assertEqual((question.call_count, app.cfg["news_daily"], asked), (1, False, []))
+        app.cfg["news_daily"] = True                                                          # so, wie es der Schalter in den Einstellungen tut
+        with mock.patch.object(nv.messagebox, "askyesno", side_effect=AssertionError("noch einmal gefragt")):
+            for _ in range(3):
+                start("2026-12-30")
+            self.assertEqual((len(asked), self.dialogs, app.newer), (1, [], ""))              # auch ohne Internet zählt der Versuch
+            self.offline = False
+            start("2026-12-31")
+            self.assertEqual((asked, app.newer), ([nv.API, nv.API], "99.0.0"))
+            self.assertIn("99.0.0", app.btn_version.cget("text"))
+            self.assertTrue(app.beginner.btn_newer.winfo_manager())
+            app.show_newer("")
+            start("2026-12-31")                                                               # derselbe Tag: keine Anfrage, der Hinweis ist trotzdem da
+            self.assertEqual((len(asked), app.newer), (2, "99.0.0"))
+        with mock.patch.object(nv, "show") as opened:
+            app.btn_version.invoke()
+            app.beginner.btn_newer.invoke()
+            self.assertEqual(opened.call_count, 2)
+        app.cfg["news_found"] = "1.0.0"                                                       # inzwischen eingespielt
+        app.show_newer("")
+        start("2026-12-31")
+        self.assertEqual((app.newer, app.btn_version.cget("text")), ("", gui.VERSION))
+
+    def test_old_backups_go_only_on_a_click(self):
+        app = self.app
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("_sicherung_1.211.0_2026-12-28_120000", "_sicherung_1.213.0_2026-12-29_090000"):
+                (Path(d) / n).mkdir()
+            w = backups.Window(app, Path(d))
+            end = time.time() + 10
+            while not w.rows and time.time() < end:
+                app.update()
+                time.sleep(.01)
+            self.assertEqual(str(w.btn.cget("state")), "disabled")
+            w.tree.selection_set("0")
+            w.count()
+            self.assertEqual(str(w.btn.cget("state")), "disabled")                            # die neueste
+            w.pick_old()
+            w.count()
+            with mock.patch.object(backups.winhelp, "recycle", return_value=True) as bin_:
+                w.btn.invoke()                                                                # die Tests sagen Nein
+                bin_.assert_not_called()
+                with mock.patch.object(backups.messagebox, "askyesno", return_value=True):
+                    w.btn.invoke()
+                self.assertEqual([p.name for p in bin_.call_args.args[0]], ["_sicherung_1.211.0_2026-12-28_120000"])
+            w.destroy()
 
     def test_the_button_is_only_in_a_package(self):
         texts = lambda w: [c.cget("text") for c in w.winfo_children() if "text" in c.keys()] + [t for c in w.winfo_children() for t in texts(c)]

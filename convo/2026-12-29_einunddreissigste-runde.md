@@ -135,3 +135,14 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 
 - **Mod-Version:** Konnte das Werkzeug sie nicht lesen, steht in Schritt 3 ein Feld dafür, mit den letzten Versionen zur Auswahl, soweit bekannt. Sonst ist es nicht zu sehen. Beim Tippen verschwindet es nicht.
 - **Link in Schritt 4:** Direkt unter dem Feld steht jetzt, was fehlt, und darunter ein Beispiel. Eine Einladung zum Server wird eigens erkannt, denn der Knopf dafür steht gleich darüber. „✓ Fertig“ macht mit einem falschen Link nicht mehr weiter.
+
+### G230: Neue Versionen bekannt machen (1.216.0)
+
+- **Frage beim zweiten Start,** genau einmal, nur im Paket. Ohne Ja geht nichts ins Netz. Umschalten unter ⚙ Einstellungen, „Wartung“. Kommt beim selben Start schon eine andere Frage, wartet diese bis zum nächsten.
+- **Mit Ja höchstens eine Anfrage am Tag.** Auch eine misslungene zählt. Ohne Internet passiert nichts, kein Fenster, keine Meldung.
+- **Hinweis:** In „Fortgeschritten“ und „Experte“ wird aus der Versionsnummer oben rechts „⬆ 1.217.0“, denn daneben ist im kleinsten Fenster kein Platz mehr. Im Anfänger-Modus erscheint ein eigener Knopf. Beide öffnen das vorhandene Fenster.
+- **Was ist neu?** steht im Fenster vor dem Einspielen. Der Text ist `versionen.json` aus diesem Repo, genau an der Marke der Veröffentlichung, also dieselbe Datei wie im Paket. Er bleibt reiner Text und ist in der Länge begrenzt. Lässt er sich nicht laden, geht das Einspielen trotzdem.
+- **Text im Entwurf:** `package.py` schreibt die Änderungen seit der letzten veröffentlichten Version auf Englisch, höchstens 40 Zeilen. Gibt es noch keine Veröffentlichung, nur die der neuen Version.
+- **Schon vorhanden:** Gibt es zu dieser Version einen Entwurf oder eine Veröffentlichung, hält der Ablauf an und sagt, was zu tun ist.
+- **Alte Sicherungen:** eigener Knopf unter „Wartung“, weil „Debug-Ordner aufräumen“ zu Fällen gehört. Die neueste lässt sich nicht löschen, auch nicht, wenn alle markiert sind. Ordner, die nur ähnlich heißen, stehen nicht in der Liste.
+- Der neue Ablauf liegt in `convo/2026-12-29_ablauf-paket.yml.txt`, siehe „Dateien für .github“ am Ende.

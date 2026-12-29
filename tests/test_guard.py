@@ -90,6 +90,7 @@ PLACES = {
     "package.python": (NET, "nur beim Bauen des Pakets: feste Adresse bei python.org mit fester Prüfsumme"),
     "zoom.again": (START, "das Werkzeug selbst: dasselbe Python, dieselbe Datei neben dem Programm, keine weiteren Angaben"),
     # Netz
+    "backups.remove": (GONE, "alte Sicherungen mit genau dem Namen, den newversion.put vergibt, nur ausgewählte, nie die neueste, nur in den Papierkorb"),
     "beginner.BeginnerPage.__init__": (START, "feste Einladung zum Discord-Server der Mod (report.INVITE), auf Klick"),
     "bench.ask_json": (NET, "Ollama, Adresse aus den eigenen Einstellungen"),
     "cloud.connect": (NET, "KI im Internet, nur die festen Adressen aus cloud.PROVIDERS, verschlüsselt, ohne Weiterleitung. Gefragt wird vorher (costs.py)"),
@@ -178,6 +179,7 @@ WRITES = {
     "langgaps.write": "Datei, die man im Speichern-Fenster selbst wählt, oder ein Anhang im eigenen Ordner",
     "newversion.put": "neue Dateien des Werkzeugs, erst in den Zwischenordner _neu, dazu die Sicherung in einem neuen Ordner",
     "newversion._back": "legt nach einem Fehler die gesicherten Dateien des Werkzeugs zurück",
+    "package.main": "Text zur Veröffentlichung im selben Zielordner",
     "package.pack": "nur beim Bauen: Paket und Prüfsumme im genannten Zielordner",
     "pages.NewsPage._done": "Vergleich zweier Mod-Versionen im eigenen Debug-Ordner",
     "pullcase.load": "Anhang im eigenen Ordner, eine andere Datei gleichen Namens bleibt",

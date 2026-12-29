@@ -315,6 +315,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G226 | Was nicht eingerichtet ist, ist ausgegraut, und ein Klick darauf sagt, was fehlt | 1.213.0 |
 | G225 | Im Paket stehen Start und Lies-mich-Datei ganz oben | 1.214.0 |
 | G229 | Anfänger-Modus: Feld für eine fehlende Mod-Version, Hinweis direkt am Link | 1.215.0 |
+| G230 | Neue Versionen bekannt machen: Frage beim zweiten Start, Hinweis, „Was ist neu?“, Text zur Veröffentlichung, alte Sicherungen | 1.216.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

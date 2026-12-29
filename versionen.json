@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.216.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Paket ohne Python: Auf Wunsch sieht A.R.G.U.S. einmal am Tag nach, ob es eine neue Version gibt, und zeigt dann oben einen Hinweis. Es fragt beim zweiten Start einmal danach.",
+   "Das Fenster für die neue Version zeigt vor dem Einspielen, was neu ist.",
+   "Alte Sicherungen lassen sich unter ⚙ Einstellungen, „Wartung“ aufräumen."
+  ],
+  "en": [
+   "Package without Python: if you want, A.R.G.U.S. checks once a day for a new version and then shows a note at the top. It asks you once, at the second start.",
+   "The window for the new version shows what is new before installing.",
+   "Old backups can be cleaned up under ⚙ Settings, “Maintenance”."
+  ],
+  "fi": [
+   "Ilman Pythonia toimiva paketti: halutessasi A.R.G.U.S. tarkistaa kerran päivässä uuden version ja näyttää siitä huomautuksen ylhäällä. Se kysyy asiaa kerran, toisella käynnistyksellä.",
+   "Uuden version ikkuna näyttää ennen asennusta, mitä uutta on.",
+   "Vanhat varmuuskopiot voi siivota kohdassa ⚙ Asetukset, ”Ylläpito”."
+  ]
+ },
+ {
   "version": "1.215.0",
   "datum": "29.12.2026",
   "de": [

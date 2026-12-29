@@ -356,7 +356,7 @@ def started(app, read=online.read, folder: Path = HERE, today: str = "") -> None
             return
         if new and order(new["version"]) > order(gui.VERSION):
             app.q.put(("callback", lambda: tell(app, new["version"])))
-    threading.Thread(target=work, daemon=True).start()
+    threading.Thread(target=work, name="news", daemon=True).start()
 
 
 def show(app) -> Window:
