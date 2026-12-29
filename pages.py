@@ -2550,9 +2550,10 @@ class NewsPage:
         before, self.sources, self.stands = {k: self._chosen(k) if same else None for k in self.pick}, sources, stands
         lost = sides.missing(sources, role.of(app.cfg) == role.DEV)
         bad = [s.problem for s in sources if s.problem]
-        said = [tr(f"Noch nicht eingetragen oder nicht gefunden: {', '.join(tr(sides.NAMES[k]) for k in lost)}.")] if lost and len(sources) < 2 or role.of(app.cfg) == role.DEV and lost else []
-        if len(sources) == 1 and len(stands[sources[0].key]) < 2:
-            said.insert(0, tr("Zum Vergleichen braucht es zwei Fassungen oder eine mit Git-Verlauf."))
+        alone = not sources or len(sources) == 1 and len(stands[sources[0].key]) < 2
+        said = [tr("Zum Vergleichen braucht es zwei Fassungen oder eine mit Git-Verlauf.")] if alone else []
+        if lost and (alone or role.of(app.cfg) == role.DEV):
+            said.append(tr(f"Noch nicht eingetragen oder nicht gefunden: {', '.join(tr(sides.NAMES[k]) for k in lost)}."))
         self.lbl_gone.configure(text=" ".join([*said, *(tr(b) for b in bad)]))
         if said or bad:
             self.gone.pack(fill="x", pady=(0, 6), before=self._row_game)
