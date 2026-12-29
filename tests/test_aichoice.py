@@ -21,20 +21,20 @@ CAUSE = "### Ursache\nZeile 1 in common/a.txt\n### Lösung\nx\n### Discord (Engl
 
 
 def app_with(**cfg):
-    return SimpleNamespace(cfg=cfg)
+    return SimpleNamespace(cfg=cfg, program_there=lambda e: False)
 
 
 class Order(unittest.TestCase):
     def test_without_a_choice_all_is_as_ever(self):
         a = app_with()
-        self.assertEqual((ais.order(a), ais.chain(a), ais.boss(a), ais.ranked(a)), (["ollama", "claude", "gemini"], ["ollama", "claude"], "claude", False))
+        self.assertEqual((ais.order(a), ais.chain(a), ais.boss(a), ais.ranked(a)), (["ollama", "claude", "chatgpt", "gemini"], ["ollama", "claude"], "claude", False))
         self.assertEqual([ais.pick(a, e) for e in ("ollama", "claude")], ["ollama", "claude"])
 
     def test_own_order(self):
         a = app_with(ai_order=["gemini", "claude"])
-        self.assertEqual((ais.order(a), ais.chain(a), ais.pick(a, "ollama"), ais.boss(a)), (["gemini", "claude", "ollama"], ["gemini", "claude"], "gemini", "claude"))
+        self.assertEqual((ais.order(a), ais.chain(a), ais.pick(a, "ollama"), ais.boss(a)), (["gemini", "claude", "ollama", "chatgpt"], ["gemini", "claude"], "gemini", "claude"))
         a = app_with(ai_order=["claude"], ai_use={"ollama": False})
-        self.assertEqual((ais.order(a), ais.chain(a), ais.pick(a, "ollama"), ais.boss(a, "claude")), (["claude", "gemini"], ["claude"], "claude", ""))
+        self.assertEqual((ais.order(a), ais.chain(a), ais.pick(a, "ollama"), ais.boss(a, "claude")), (["claude", "chatgpt", "gemini"], ["claude"], "claude", ""))
 
     def test_only_unticked(self):
         a = app_with(ai_use={"ollama": False})
@@ -45,7 +45,7 @@ class Order(unittest.TestCase):
     def test_broken_settings_do_no_harm(self):
         for bad in ({"ai_use": 5, "ai_order": "x"}, {"ai_use": [], "ai_order": [3, None, "weg", "claude", "claude"]}):
             a = app_with(**bad)
-            self.assertEqual(sorted(ais.order(a)), ["claude", "gemini", "ollama"])
+            self.assertEqual(sorted(ais.order(a)), ["chatgpt", "claude", "gemini", "ollama"])
             self.assertTrue(ais.chain(a))
 
     def test_the_name_in_a_text(self):

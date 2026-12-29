@@ -545,7 +545,7 @@ class App(tk.Tk):
         self._busy = False
         self._beside = None                                  # läuft gerade MIDAS? Dann ist nur die KI belegt, nicht der offene Fall
         self.engines_known = self.ollama_runs = self._no_model = False      # siehe aibutton.py
-        self.codex_state = codexcli.MISSING                                  # leer = ChatGPT ist bereit (codexcli.state)
+        self.codex_state = self._codex_shown = codexcli.MISSING                                  # leer = ChatGPT ist bereit (codexcli.state)
         self._own_model = self.cfg["ollama_model"]
         self.ai_parts: list[aibutton.Button] = []
         self._held: tuple = ()                               # Knöpfe, die gerade deswegen gesperrt sind
@@ -4705,7 +4705,8 @@ class App(tk.Tk):
                                   foreground=p["warn"] if has_claude else p["bad"] if known else p["muted"])
         for b in list(self.ai_parts):
             b.show()
-        if self.btn_cloud:                                   # ein eigenes Programm kann jetzt dazugekommen sein
+        if self._codex_shown != self.codex_state:            # nur dann: Das hier läuft auch bei jedem neuen Fenster, und cloud_changed setzt den Prüfer neu
+            self._codex_shown = self.codex_state
             self.cloud_changed()
 
     def model(self) -> str:
