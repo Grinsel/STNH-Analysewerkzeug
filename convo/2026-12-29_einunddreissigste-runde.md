@@ -173,3 +173,4 @@ Was du dafür einschalten musst, steht am Ende unter „Dateien für .github“.
 - Finnisch: 1.219.0, die Oberfläche war schon vollständig
 - Französisch: 1.220.0, 72 neue Texte der Oberfläche
 - Russisch: 1.221.0, 72 neue Texte der Oberfläche
+- Walisisch: 1.222.0, 72 neue Texte der Oberfläche
