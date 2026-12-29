@@ -4,7 +4,7 @@ Do szukania błędów w kodzie moda, na życzenie z AI. Okno, szukanie błędów
 
 Zasada: to, co jest w zgłoszeniu, zostało albo przetestowane w grze, albo potwierdzone w plikach. AI pomaga szukać i wyjaśniać, o niczym nie decyduje. Poprawki wypróbowuje się we własnym małym modzie, a sam mod zostaje bez zmian.
 
-Na tym poziomie możesz pisać po niemiecku, a zgłoszenie jest na końcu tłumaczone. Pogrubione są przyciski, karty, pola i pola wyboru.
+Na tym poziomie możesz pisać w swoim języku, a zgłoszenie jest na końcu tłumaczone. Pogrubione są przyciski, karty, pola i pola wyboru.
 
 - [1. Konfiguracja poziomu Ekspert](#1-konfiguracja-poziomu-ekspert)
 - [2. Okno na tym poziomie](#2-okno-na-tym-poziomie)
@@ -132,7 +132,7 @@ To samo dotyczy „☁ Sprawdź z Claude” w historii z deweloperem, pytania do
 
 ## 3. Analiza z AI
 
-W szukaniu błędów dochodzi „4. Analizuj (opcjonalnie)”, więc zgłoszenie błędu i odpowiedź deweloperów to kroki 5 i 6. Opisywać możesz tutaj po niemiecku.
+W szukaniu błędów dochodzi „4. Analizuj (opcjonalnie)”, więc zgłoszenie błędu i odpowiedź deweloperów to kroki 5 i 6. Opisywać możesz tutaj w swoim języku.
 
 ### Odczytywanie obrazu
 
@@ -202,7 +202,7 @@ Jeśli wybrany model potrafi używać narzędzi, może szukać i czytać w modzi
 
 ## 4. Zgłoszenie błędu z AI i tłumaczenie
 
-Pola opisuje [instrukcja dla zaawansowanych](fortgeschritten.md#3-zgłoszenie-błędu). Na tym poziomie wypełniasz je po niemiecku i na końcu tłumaczysz.
+Pola opisuje [instrukcja dla zaawansowanych](fortgeschritten.md#3-zgłoszenie-błędu). Na tym poziomie wypełniasz je w swoim języku i na końcu tłumaczysz.
 
 1. **⇦ Pobierz z szukania błędów** dodatkowo wpisuje możliwą przyczynę (AI i potwierdzone znaleziska). Sprawdź ją: jeśli wyjaśnienie AI jest błędne, zastąp je potwierdzonym tekstem. Po analizie AI w streszczeniu jest angielska propozycja, sprawdź ją i dopasuj. Twojego własnego tekstu narzędzie nie nadpisuje.
 2. **Σ Z całej sprawy …** (obok „Problem”) bierze wszystkie rundy zamiast tylko ostatniej odpowiedzi: streść lokalnie albo z Claude, przeczytaj i popraw w podglądzie, zaznacz i przejmij. Na dole widać, co pominięto. Tam, gdzie coś już jest, pole nie jest zaznaczone. To, co było tam przedtem, leży potem w dzienniku debugowania sprawy (`bugreport_vorher.json`).

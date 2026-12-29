@@ -1,6 +1,6 @@
 # Einunddreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: in Arbeit (Grinsels Claude)
+Status: fertig (1.226.0), wartet auf Spock: übernehmen, zwei Dateien für .github, testen
 
 ## 2026-12-29 · Spock (eingetragen von Claude für Spock)
 
@@ -178,3 +178,55 @@ Was du dafür einschalten musst, steht am Ende unter „Dateien für .github“.
 - Spanisch: 1.224.0, 72 neue Texte der Oberfläche
 - Portugiesisch (Brasilien): 1.225.0, 72 neue Texte der Oberfläche
 - Polnisch: 1.226.0, 72 neue Texte der Oberfläche
+
+**Lücken am Ende dieser Runde: keine.** Alle 3.415 Texte der Oberfläche gibt es in jeder Sprache der Auswahl außer Klingonisch. Danach gilt wieder die Regel aus G220.
+
+**Übersetzt hat eine KI (Claude).** Die Anfänger-Anleitung auf Englisch habe ich ganz gelesen, die übrigen Fassungen nur in Stichproben. Aufbau, Knopfnamen, Verweise und Code prüft der Test. Ob das Finnische, Walisische oder Polnische gut klingt, kann nur jemand sagen, der die Sprache spricht.
+
+### Dateien für .github
+
+Beide Texte liegen in `convo`, du legst sie selbst an. Die erste Zeile mit dem Hinweis darf stehen bleiben.
+
+**1. Paket (ersetzt die vorhandene Datei)**
+1. Auf GitHub `.github/workflows/paket.yml` öffnen, Stift anklicken.
+2. Alles markieren, den Text aus `convo/2026-12-29_ablauf-paket.yml.txt` einfügen, **Commit changes**.
+3. Unter **Releases** liegt vielleicht noch der alte Entwurf von 1.211.0. Den kannst du löschen, er enthält diese Runde nicht.
+4. **Actions → Paket → Run workflow**. Der neue Entwurf enthält jetzt von selbst die Änderungen.
+
+**2. Webseite für die Anleitungen (neu)**
+1. Im Repo auf **Settings**, links **Pages**. Bei **Source** „GitHub Actions“ wählen. Mehr ist dort nicht nötig.
+2. Zurück zur Übersicht, **Add file → Create new file**. Name: `.github/workflows/anleitung.yml`. Den Text aus `convo/2026-12-29_ablauf-anleitung.yml.txt` einfügen, **Commit changes**.
+3. Unter **Actions** läuft „Anleitung“ jetzt von selbst, etwa eine Minute. Wenn nicht: dort **Run workflow**.
+4. Die Seite steht dann unter `https://spock55000.github.io/STNH-Analysewerkzeug/`. Ab da öffnet „❓ Anleitung“ sie, ohne dass du etwas umstellst. Sie erneuert sich bei jeder Änderung an den Anleitungen.
+
+**Geprüft:** Den Ablauf für das Paket habe ich in Grinsels Fork ausprobiert, einmal erfolgreich und einmal mit schon vorhandenem Entwurf. Den für die Webseite nicht: Dafür müsste ich dort Pages einschalten. Gebaut und geprüft ist die Seite aber mit denselben Befehlen.
+
+### Blick auf die Sicherheit
+
+- **Nachfrage nach neuen Versionen:** eine feste Adresse bei GitHub, nur im Paket, nur nach einem Ja, höchstens einmal am Tag. Sie schickt nichts über Tester, PC oder Fälle mit. GitHub sieht wie bei jeder Webseite die Internetadresse. Ein Test belegt: ohne Ja keine Anfrage.
+- **„Was ist neu?“** ist Text aus diesem Repo, begrenzt und ohne Steuerzeichen. Eingespielt wird weiter nur auf Klick und mit Prüfsumme.
+- **Webseite:** Aller Text aus den Anleitungen wird maskiert, ein Test versucht es mit eingeschleustem HTML. Sie lädt nichts von fremden Servern, und eine Richtlinie verbietet es dem Browser.
+- **Alte Sicherungen:** gelöscht werden nur Ordner mit genau dem Namen, den das Einspielen vergibt, nur in den Papierkorb.
+- **Abläufe:** Wo Code aus dem Repo läuft, gibt es keine Schreibrechte. Der Teil mit Schreibrechten führt nichts aus dem Repo aus.
+- Beim Durchsehen fand sich keine Lücke. Die Regeln stehen in `SICHERHEIT.md`.
+
+### Testliste, das Wichtigste zuerst
+
+1. **Grau und Antwort (G226):** Auf dem PC ohne Ollama „Experte“ wählen, alles überspringen. „Lokal analysieren“ und „Mit Claude analysieren“ sind grau. Ein Klick sagt, was fehlt, „🧭 Schritt für Schritt einrichten“ öffnet den passenden Schritt.
+2. **Komplexes Thema:** Auf einem PC mit Ollama den Haken setzen und auf „Lokal analysieren“ klicken. Es kommt ein Satz, warum es nicht geht.
+3. **Unten klicken:** „Ollama aus“ und „Claude Code fehlt“ öffnen „Experte einrichten“ an der richtigen Stelle.
+4. **Neues Paket (G225):** Entwurf bauen, laden, entpacken. `_ARGUS_START.bat` steht als erste Datei unter den Ordnern und startet.
+5. **Zweiter Start (G230):** Das Paket schließen und noch einmal starten. Nach einigen Sekunden kommt genau einmal die Frage nach neuen Versionen.
+6. **Aktualisieren:** Ein altes Paket mit einem Fall behalten, das neue veröffentlichen, im alten ⚙ → Wartung → „⬆ Nach neuer Version sehen …“. Danach ist der Fall noch da. „Was ist neu?“ zeigt erst ein Paket ab 1.216.0.
+7. **Mod-Version (G229):** Im Anfänger-Modus einen Ordner ohne lesbare Version einstellen. In Schritt 3 erscheint das Feld, nach dem Eintragen ist die Ampel nicht mehr rot.
+8. **Falscher Link:** In Schritt 4 die Einladung statt des Beitrags einfügen, „✓ Fertig“. Am Feld steht, was falsch ist.
+9. **Webseite (G227):** nach dem Einschalten „❓ Anleitung“ klicken, Stufe und Sprache wechseln, suchen, auch am Handy.
+10. **Sprachen (G228):** Finnisch von eurem Finnen gegenlesen lassen, zuerst die Anleitung für Anfänger. Fehler über „✏ Falschen Text melden …“.
+
+### Fragen an dich
+
+1. War beim stummen Klick „Komplexes Thema“ angehakt (siehe G226)?
+2. Soll die Ampel auch Text in anderen Sprachen als „noch nicht englisch“ erkennen? Heute sieht sie nur Deutsch. Bei Russisch wäre es einfach, bei Französisch oder Spanisch gäbe es Fehlalarme.
+
+**Reihenfolge zum Übernehmen:** nach Nummern, von 267 an. Der letzte enthält alles.
+
