@@ -126,3 +126,18 @@ Danke für die Antworten. Zum stummen Klick warte ich auf deine Probe mit der ne
 6. Danach deine beiden zurückgehaltenen Fälle, einmal mit und einmal ohne Haken, mit demselben Modell.
 
 Schlechter ist es, wenn mit Haken weniger Analysen „richtig“ sind oder mehr „falsch“. „Belege fehlen“ statt „falsch“ ist eine Verbesserung. Dann bitte den Haken auslassen und mir den Bericht geben („Bericht speichern …“).
+
+### Blick auf die Sicherheit (G232 bis G234)
+
+- **Neues Werkzeug `bloecke`:** liest nur, mit denselben Grenzen wie `suche` und `lies`. Pfade außerhalb werden abgelehnt, ein Test versucht es. Eine Liste von Blöcken zählt nicht als Beleg.
+- **Vergleich mit dem Grundspiel:** Die KI liefert nur den Namen und die Stelle. Gesucht wird danach mit festen Mustern, ihre Antwort wird nie als Muster oder Pfad benutzt.
+- **Aus dem Spielstand** gehen Klasse, Archetyp, Eigenschaften, Ethiken und Regierung an die KI, keine Namen von Spielern.
+- **Webseite:** nichts Neues von fremden Servern. Gemerkt wird weiter nur Sprache und hell oder dunkel.
+
+### Testliste (G232 bis G234)
+
+1. **Webseite, Hervorhebung:** „Fortgeschritten“ öffnen, Kapitel 17 anklicken: Es ist hervorgehoben. Danach Kapitel 7, dann ein Unterkapitel. Mit dem Rad weiterrollen: Die Hervorhebung geht wieder mit.
+2. **Webseite, Sprache:** Bei Kapitel 17 auf Englisch umschalten: Du landest bei Kapitel 17.
+3. **„Experte“:** Oben steht der Kasten, links zuerst „Gilt auch hier“. Ein Klick auf „12. Testplan“ führt nach „Fortgeschritten“.
+4. **Lokale KI:** Einen Fall mit einer Situation und angehängtem Spielstand suchen. Unter „Fundstellen“ steht „Ausgezählt“, im Reiter „Spielstände“ das Reich mit Archetyp.
+5. **Messen:** wie oben bei G233 beschrieben.
