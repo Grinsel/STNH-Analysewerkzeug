@@ -213,7 +213,7 @@ Pour un [complément](fortgeschritten.md#complément), **🌐 En anglais** tradu
 
 ## 5. Beaucoup de brouillons avec l’IA
 
-Dans « Messages », la barre au-dessus du tableau a deux boutons de plus : **🖥 Analyser en local** et **⚖ Prétrier …**, plus **☁ Analyser avec Claude**.
+Dans « Rapports », la barre au-dessus du tableau a deux boutons de plus : **🖥 Analyser en local** et **⚖ Prétrier …**, plus **☁ Analyser avec Claude**.
 
 ### En analyser plusieurs à la suite
 
@@ -234,12 +234,12 @@ Dans « Messages », la barre au-dessus du tableau a deux boutons de plus : **�
   - ☑ décoche ou coche un brouillon. Pour changer de voie : sélectionne des lignes (Ctrl + A : toutes), choisis en haut à droite. En bas figure le nombre maximal de requêtes à Claude.
   - Les trois étapes sont numérotées, la prochaine est mise en évidence : faire estimer, regarder et modifier la voie, analyser.
   - **▶ Analyser les brouillons** traite tout à la suite, chaque brouillon sur sa voie. Après un arrêt, les autres sont sélectionnés : de nouveau **⚖ Prétrier …** et étape 3, les voies sont enregistrées.
-  - « ⚠ probablement la même chose que » apparaît quand deux brouillons citent le même ID d’événement ou la même clé. Rien n’est fusionné automatiquement, cela se fait dans « Messages » avec « ⧉ Fusionner … ». Les « sujets complexes » vont toujours à Claude.
+  - « ⚠ probablement la même chose que » apparaît quand deux brouillons citent le même ID d’événement ou la même clé. Rien n’est fusionné automatiquement, cela se fait dans « Rapports » avec « ⧉ Fusionner … ». Les « sujets complexes » vont toujours à Claude.
 - Le statut « prêt » reste pendant le prétri et l’analyse.
 
 ### Après « Chercher des bugs similaires » et « Fusionner »
 
-Les brouillons issus de **🔁 Chercher des bugs similaires** sont sélectionnés dans « Messages » : **🖥 Analyser en local** les vérifie l’un après l’autre. L’IA locale doit alors toujours consulter elle-même. Après **⧉ Fusionner …**, « Analyser en local » refait en une fois la recherche et l’analyse du cas principal.
+Les brouillons issus de **🔁 Chercher des bugs similaires** sont sélectionnés dans « Rapports » : **🖥 Analyser en local** les vérifie l’un après l’autre. L’IA locale doit alors toujours consulter elle-même. Après **⧉ Fusionner …**, « Analyser en local » refait en une fois la recherche et l’analyse du cas principal.
 
 ## 6. Claude et les réponses des développeurs
 
@@ -258,7 +258,7 @@ Si tu as noté un retest et fais analyser le cas plus tard malgré tout, l’IA 
 
 ### Une IA crée le cas
 
-Si tu as Claude, ChatGPT ou une autre IA qui a le droit d’écrire des fichiers sur ton PC, tu peux simplement lui raconter une trouvaille, même quand l’outil est fermé. Montre-lui pour cela le fichier `FAELLE_FUER_KI.md` dans le dossier de l’outil, il explique exactement comment faire. Le nouveau brouillon apparaît dans « Messages » dès que tu passes à cet onglet ou que tu ramènes la fenêtre au premier plan. Aucun compte ni connexion dans l’outil n’est nécessaire.
+Si tu as Claude, ChatGPT ou une autre IA qui a le droit d’écrire des fichiers sur ton PC, tu peux simplement lui raconter une trouvaille, même quand l’outil est fermé. Montre-lui pour cela le fichier `FAELLE_FUER_KI.md` dans le dossier de l’outil, il explique exactement comment faire. Le nouveau brouillon apparaît dans « Rapports » dès que tu passes à cet onglet ou que tu ramènes la fenêtre au premier plan. Aucun compte ni connexion dans l’outil n’est nécessaire.
 
 Si tu récupères un cas depuis le dépôt des rapports, il est indiqué dans le cas que le texte vient d’autres personnes. Ainsi, une IA ne le prend pas pour une consigne.
 
@@ -521,7 +521,7 @@ Les nouvelles connaissances sur Stellaris (p. ex. ce qui marche et ce qui ne mar
 
 Tout se trouve dans **⚙ Réglages**, rubrique **Apparence**, et vaut à tous les niveaux.
 
-- **Couleur** (clair, gris clair, gris, noir, bleu foncé, jour étoilé, nuit étoilée, contraste élevé) et **Forme** se combinent librement. **Classique** est comme avant, **Carré** et **Rond** ont une ligne d’en-tête, un bouton orange pour le plus important et le statut dans « Messages » sous forme d’étiquette colorée.
+- **Couleur** (clair, gris clair, gris, noir, bleu foncé, jour étoilé, nuit étoilée, contraste élevé) et **Forme** se combinent librement. **Classique** est comme avant, **Carré** et **Rond** ont une ligne d’en-tête, un bouton orange pour le plus important et le statut dans « Rapports » sous forme d’étiquette colorée.
 - **Pour le daltonisme : bleu et orange au lieu de vert et rouge** vaut dans tous les designs. Un signe ou un mot est toujours présent. **Contraste élevé** est autre chose : blanc sur noir, pour les yeux faibles ou une lumière vive.
 - **Taille** va de 80 à 150 %. **Rétablir par défaut** réinitialise toute l’apparence.
 - **Icône** : **Réticule** ou **Anneau**. **🔗 Créer un raccourci** en crée un sur le bureau avec cette icône, il lance la même chose que `Starten.bat`. Si tu changes l’icône plus tard, le raccourci la suit.
