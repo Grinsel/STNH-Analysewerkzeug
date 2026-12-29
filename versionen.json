@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.238.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Tab springt ins nächste Feld, Umschalt + Tab ins vorige, überall in der Reihenfolge, in der man liest."
+  ],
+  "en": [
+   "Tab moves to the next field, Shift + Tab to the previous one, everywhere in reading order."
+  ],
+  "fi": [
+   "Sarkain siirtyy seuraavaan kenttään, Vaihto + sarkain edelliseen, kaikkialla lukujärjestyksessä."
+  ]
+ },
+ {
   "version": "1.237.0",
   "datum": "29.12.2026",
   "de": [

@@ -325,3 +325,10 @@ Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergr�
 - **Schluss:** Im letzten Schritt heißt „Weiter“ jetzt „✓ Bericht abschließen“. Danach kommt die Liste, der neue Bericht steht oben und ist markiert. Ist er noch nicht gemeldet, sagt der Knopf das und bleibt stehen.
 - **„📋 Meine Meldungen“** oben im Anfänger-Modus: Titel, Datum, Status und wo der Bericht steht (Discord, Berichte-Repo mit Nummer). Dazu öffnen, Beitrag, Bericht, „Antwort der Entwickler“ und „🌐 Auch ins Berichte-Repo melden …“ für alles, was dort noch fehlt. Geholte Berichte anderer, Vorschläge und Archiviertes stehen dort nicht.
 - **„🗑 Verwerfen“** steht in allen Stufen als Wort da, mit Rückfrage und Papierkorb. **Neu:** Ein gemeldeter Fall lässt sich damit nicht mehr löschen, das geht nur noch bewusst im Reiter „Meldungen“.
+
+### G242 (1.238.0)
+
+- Tab und Umschalt + Tab gehen durch alle Felder, Auswahllisten und Knöpfe, in jedem Fenster. Die Reihenfolge richtet sich danach, was wo zu sehen ist: erst Reihe für Reihe, nebeneinander stehende Spalten nacheinander. Tk ging bisher danach, was zuerst gebaut wurde.
+- Im mehrzeiligen Feld schreibt Tab keinen Tabulator mehr. Der Editor der Testmod bleibt, wie er war.
+- Steht das nächste Feld außer Sicht, rollt die Seite hin. Das gab es schon.
+- Der Test geht in allen drei Stufen einmal rundherum, vor und zurück, und prüft, dass kein sichtbares Feld fehlt.

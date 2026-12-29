@@ -329,6 +329,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G239 | Farbige Schilder sind beim Scrollen kurz weg | 1.235.0 |
 | G240 | Fassung je Ordner einstellbar, Rückfrage bei veröffentlichter Version | 1.236.0 |
 | G241 | Anfänger: Bericht abschließen, „Meine Meldungen“, Verwerfen in jeder Stufe | 1.237.0 |
+| G242 | Tabulator-Taste geht durch alle Felder in Lesereihenfolge | 1.238.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

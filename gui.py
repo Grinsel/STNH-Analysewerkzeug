@@ -102,6 +102,7 @@ import steps
 import suggest
 import stages
 import sweep
+import tabkey
 import tables
 import testplan
 import textfind
@@ -120,7 +121,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.237.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.238.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -514,6 +515,7 @@ class App(tk.Tk):
         super().__init__()
         cleaner.start(self)                                  # vor dem ersten Hintergrund-Thread
         self.activity = activity.install(self, APP_DIR / "debug" / "_laeufe")     # was wurde bedient? Je Programmlauf
+        tabkey.install(self)
         self.bind("<Destroy>", lambda e: e.widget is self and self.activity.close(), add="+")
         self.journal = journal.Journal(APP_DIR, VERSION)        # Debug-Protokoll je Fall (Ordner debug)
         self._case_id = ""
@@ -1163,6 +1165,7 @@ class App(tk.Tk):
         t = tk.Text(frame, wrap="word", font=("Consolas", 10) if mono else ("Segoe UI", 10), height=height,
                     relief="flat", padx=8, pady=6, undo=True, borderwidth=0)
         bars.upright(t)
+        tabkey.field(t)
         t.tag_configure("head", font=("Segoe UI", 10, "bold"))
         self.texts.append(t)
         return t
