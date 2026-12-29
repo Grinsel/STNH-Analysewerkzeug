@@ -24,12 +24,15 @@ class Tip:
     def show(self):
         self._job = None
         w = self.widget
+        text = (w.told() if hasattr(w, "told") else "") or self.text      # missing.Button: Was fehlt, geht vor
+        if not text:
+            return
         p = w.nametowidget(".").pal                          # Farben des gewählten Designs
         win = self.win = tk.Toplevel(w)
         win.withdraw()
         win.overrideredirect(True)
         win.configure(bg=p["border"])
-        tk.Label(win, text=tr(self.text), bg=p["field"], fg=p["fg"], font=("Segoe UI", 9), padx=8, pady=4, justify="left",
+        tk.Label(win, text=tr(text), bg=p["field"], fg=p["fg"], font=("Segoe UI", 9), padx=8, pady=4, justify="left",
                  wraplength=360).pack(padx=1, pady=1)
         win.update_idletasks()
         left, y, top = self._place(w)
@@ -98,5 +101,8 @@ class CellTip(HeadTip):
 
 def tip(widget, text: str):
     """Erklärung anhängen. Gibt den Knopf zurück, damit .pack() oder .grid() gleich folgen kann."""
-    widget._tip = Tip(widget, text)
+    if isinstance(getattr(widget, "_tip", None), Tip):
+        widget._tip.text = text
+    else:
+        widget._tip = Tip(widget, text)
     return widget

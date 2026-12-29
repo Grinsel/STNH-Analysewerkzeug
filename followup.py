@@ -26,6 +26,7 @@ import english
 import flow
 import guard
 import places
+import missing
 import pullcase
 import report as rp
 import signin
@@ -201,7 +202,7 @@ class Out(signwin.Signing, tk.Toplevel):
         top.loose = True                                     # „Vorschau neu“ kommt und geht
         top.pack(fill="x", pady=(8, 2))
         ttk.Label(top, text="So geht es hinaus, auf Englisch", style="Head.TLabel").pack(side="left")
-        self.btn_tr = tip(ttk.Button(top, text="🌐 Ins Englische", style="Small.TButton", command=self.translate), "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind")
+        self.btn_tr = tip(missing.Button(top, app, "ollama", text="🌐 Ins Englische", style="Small.TButton", command=self.translate), "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind")
         if app.expert:                                       # sonst übersetzt man selbst, der Hinweis darunter sagt es
             self.btn_tr.pack(side="right")
         self.btn_again = tip(ttk.Button(top, text="↻ Vorschau neu", style="Small.TButton", command=self.show), "Verwirft deine Änderungen an der Vorschau und nimmt den Text von oben")

@@ -1,6 +1,6 @@
 # Einunddreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Grinsels Claude)
+Status: in Arbeit (Grinsels Claude)
 
 ## 2026-12-29 · Spock (eingetragen von Claude für Spock)
 
@@ -98,3 +98,19 @@ Spock möchte, dass am Ende dieser Runde **in jeder Sprache der Auswahl alles ü
 **Zum Schluss:** Blick auf die Sicherheit, vor allem bei der Nachfrage nach neuen Versionen und der Webseite. Dazu eine Testliste für Spock, das Wichtigste zuerst, Klick für Klick. Dateien, die Spock selbst nach `.github` legen muss, bitte gesammelt an einer Stelle nennen.
 
 **Bitte nicht verwenden:** Spocks Spielstände und Fälle als Beispiele auf der Webseite. Dort nur erfundene Beispiele, keine echten Namen und keine Pfade.
+
+## 2026-12-29 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.212.0) auf.
+
+
+### G226: Was nicht eingerichtet ist, ist ausgegraut (1.213.0)
+
+**Warum bei dir nichts kam:** Nachgestellt auf GitHub, auf einem PC ohne Ollama und Claude Code: „Experte“ gewählt, alles übersprungen, gesucht, geklickt. Fehlt nur Ollama, ging der passende Schritt dort jedes Mal auf. **Stumm blieb der Klick nur, wenn „Komplexes Thema“ angehakt war.** Dann war der Knopf gesperrt, das war im dunklen Design kaum zu sehen, und nichts sagte warum. Das ist die wahrscheinliche Ursache, sicher weiß ich es nicht. **Frage an Spock:** War der Haken gesetzt? Wenn nicht, hilft mir die neueste Datei in `debug\_laeufe` von dem Test-PC, dort steht jeder Klick.
+
+- Knöpfe, die eine KI brauchen, sperren sich jetzt selbst (`missing.py`), in allen Fenstern, auch in Vorsortieren, Zusammenfassen, MIDAS, Testmod, Regeln messen und beim Übersetzen. Grau ist nur, was genau diese KI braucht. „Bild lesen“ geht mit Bildmodell oder Claude.
+- Ein Klick auf Graues öffnet ein kleines Fenster: Das fehlt, dazu „🧭 Schritt für Schritt einrichten“ genau zu diesem Schritt. Der Hinweis beim Darüberfahren sagt es kurz.
+- „Komplexes Thema“ sperrt die lokale KI weiter, der Klick sagt jetzt den Grund.
+- Unterschieden wird auch: Ollama fehlt, oder Ollama läuft und hat nur kein Modell. Bisher hieß beides „Ollama aus“, und das Werkzeug versuchte dann bis zu 20 Sekunden, das laufende Ollama zu starten.
+- **Gemini:** Der Knopf bleibt ohne Schlüssel unsichtbar wie bisher, statt grau dazustehen. Die meisten brauchen ihn nie.
+- Der Test stellt alle sechs verlangten Zustände nach und einen siebten mit Bildmodell. Er klickt in jedem auf jeden benutzbaren KI-Knopf im Hauptfenster.

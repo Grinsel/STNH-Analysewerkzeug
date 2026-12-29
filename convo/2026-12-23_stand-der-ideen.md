@@ -312,6 +312,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G220 | Sprache Klingonisch | 1.210.0 |
 | F5 | Start ohne Python-Installation | 1.211.0 |
 | G222, Nachtrag | Knopf zum Beta-Forum, Einladung zum Discord-Server, Tabellen und Aussehen im Nachschlageteil für Experten | 1.212.0 |
+| G226 | Was nicht eingerichtet ist, ist ausgegraut, und ein Klick darauf sagt, was fehlt | 1.213.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -138,7 +138,7 @@ class Batch(tk.Toplevel):
         super().__init__(app)
         self.steps = steps                                  # große Fälle Punkt für Punkt, ohne Rückfrage
         self.how = how or {}
-        self.review, self.model, self.model_before = review, model, app.cmb_model.get()
+        self.review, self.model, self.model_before = review, model, app.model()
         self.app, self.engine, self.finished = app, engine, finished
         self.todo, self.pos, self.stop, self.step, self.over = todo, -1, False, "next", False
         self.done: dict[str, str] = {}                      # Fall -> Ergebnis
@@ -309,7 +309,7 @@ class Batch(tk.Toplevel):
         self.over = True
         self.app.batch = None
         if self.model and self.model != self.model_before:   # oben rechts steht wieder das eigene
-            self.app.cmb_model.set(self.model_before)
+            self.app.use_model(self.model_before)
             self.app.cfg["ollama_model"] = self.model_before
             self.app.save_cfg()
         self.grab_release()

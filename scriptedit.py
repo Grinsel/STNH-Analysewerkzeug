@@ -17,6 +17,7 @@ import cloud
 import devtalk
 import places
 import proposals
+import missing
 import scriptfile as sf
 from lang import tr
 from tips import tip
@@ -556,7 +557,7 @@ class Window(tk.Toplevel):
         m.configure(bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"], disabledforeground=p["muted"])
         for engine, name in (("ollama", tr("Lokale KI")), ("claude", "Claude"), *((x.id, x.name) for x in cloud.PROVIDERS.values())):
             if engine in ("ollama", "claude") or cloud.ready(engine):
-                m.add_command(label=name, command=lambda e=engine: self.suggest(e), state="normal" if app.engine_ready(engine) else "disabled")
+                m.add_command(label=name, command=lambda e=engine: self.suggest(e))
 
     def suggest(self, engine: str) -> bool:
         """Eine Anfrage, nach der üblichen Rückfrage. Gefragt wird nur nach der Stelle, die der Fall nennt oder die markiert ist."""
@@ -573,6 +574,7 @@ class Window(tk.Toplevel):
             return False
         if not app.engine_ready(engine):
             self.tell("Diese KI ist gerade nicht bereit.", "warn")
+            missing.answer(app, missing.lacks(app, engine), self.winfo_toplevel())
             return False
         lines = self.text.split("\n")
         if t.tag_ranges("sel"):

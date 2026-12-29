@@ -117,7 +117,7 @@ class Window(signwin.Signing, tk.Toplevel):
         """Einrichtung prüfen, im Hintergrund. Sie fragt keine bezahlte KI."""
         app = self.app
         words = app.spell.words
-        s = checkup.Setup(dict(app.cfg), app.cmb_model.get().strip(), app.app_dir, app.CASES, app.version_now(), app.engine_ready("claude"), [(p.name, cloud.ready(p.id)) for p in cloud.PROVIDERS.values()], app.spell.on, sorted(words.books) if words else [], ai=app.expert)
+        s = checkup.Setup(dict(app.cfg), app.model(), app.app_dir, app.CASES, app.version_now(), app.engine_ready("claude"), [(p.name, cloud.ready(p.id)) for p in cloud.PROVIDERS.values()], app.spell.on, sorted(words.books) if words else [], ai=app.expert)
 
         def work():
             text = "\n".join(r.text() for r in checkup.rows(s))

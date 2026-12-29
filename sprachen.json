@@ -13462,5 +13462,89 @@
  "In diesem Ordner lässt sich nichts speichern:\n{}\n\nFälle und Einstellungen gingen verloren. Bitte den ganzen Ordner an eine andere Stelle legen, zum Beispiel nach Dokumente, nicht nach „Programme“.\n\nTrotzdem starten?": {
   "en": "Nothing can be saved in this folder:\n{}\n\nCases and settings would be lost. Please move the whole folder somewhere else, for example to Documents, not to “Program Files”.\n\nStart anyway?",
   "fi": "Tähän kansioon ei voi tallentaa mitään:\n{}\n\nTapaukset ja asetukset katoaisivat. Siirrä koko kansio muualle, esimerkiksi Tiedostot-kansioon, ei kansioon ”Program Files”.\n\nKäynnistetäänkö silti?"
+ },
+ "Ollama ist nicht eingerichtet.": {
+  "en": "Ollama is not set up.",
+  "fi": "Ollamaa ei ole otettu käyttöön."
+ },
+ "Ollama ist das Programm, mit dem eine KI auf deinem PC läuft. Entweder fehlt es, oder es ist gerade nicht gestartet.": {
+  "en": "Ollama is the program that runs an AI on your PC. Either it is missing or it is not running right now.",
+  "fi": "Ollama on ohjelma, jolla tekoäly toimii tietokoneellasi. Se joko puuttuu tai ei ole nyt käynnissä."
+ },
+ "Es ist kein lokales Modell da.": {
+  "en": "There is no local model.",
+  "fi": "Paikallista mallia ei ole."
+ },
+ "Ollama läuft, aber es hat noch kein Modell. Das Modell ist die eigentliche KI.": {
+  "en": "Ollama is running, but it has no model yet. The model is the actual AI.",
+  "fi": "Ollama on käynnissä, mutta sillä ei ole vielä mallia. Malli on varsinainen tekoäly."
+ },
+ "Das Bildmodell fehlt.": {
+  "en": "The picture model is missing.",
+  "fi": "Kuvamalli puuttuu."
+ },
+ "Es liest den Text aus deinen Bildern vor. Mit Claude Code ginge es auch, das fehlt ebenfalls.": {
+  "en": "It reads the text in your pictures. Claude Code could do that too, but it is missing as well.",
+  "fi": "Se lukee tekstin kuvistasi. Claude Code osaisi sen myös, mutta sekin puuttuu."
+ },
+ "Claude Code ist nicht eingerichtet.": {
+  "en": "Claude Code is not set up.",
+  "fi": "Claude Codea ei ole otettu käyttöön."
+ },
+ "Claude Code ist ein Programm von Anthropic und braucht ein bezahltes Konto.": {
+  "en": "Claude Code is a program by Anthropic and needs a paid account.",
+  "fi": "Claude Code on Anthropicin ohjelma ja vaatii maksullisen tilin."
+ },
+ "Für Gemini fehlt der Schlüssel.": {
+  "en": "The key for Gemini is missing.",
+  "fi": "Geminin avain puuttuu."
+ },
+ "Den Schlüssel trägst du unter ⚙ Einstellungen, „KI“ ein.": {
+  "en": "Enter the key under ⚙ Settings, “AI”.",
+  "fi": "Avain syötetään kohdassa ⚙ Asetukset, ”Tekoäly”."
+ },
+ "Dieser Knopf geht gerade nicht": {
+  "en": "This button does not work right now",
+  "fi": "Tämä painike ei toimi juuri nyt"
+ },
+ "Noch nicht eingerichtet": {
+  "en": "Not set up yet",
+  "fi": "Ei vielä käytössä"
+ },
+ "🧭 Schritt für Schritt einrichten": {
+  "en": "🧭 Set up step by step",
+  "fi": "🧭 Ota käyttöön vaihe vaiheelta"
+ },
+ "„Komplexes Thema“ ist angehakt, dann arbeitet nur Claude. Für die lokale KI bitte links den Haken wegnehmen.": {
+  "en": "“Complex topic” is ticked, so only Claude works. For the local AI please remove the tick on the left.",
+  "fi": "”Monimutkainen aihe” on valittuna, joten vain Claude toimii. Poista valinta vasemmalta, jos haluat käyttää paikallista tekoälyä."
+ },
+ "kein Modell da": {
+  "en": "no model",
+  "fi": "ei mallia"
+ },
+ "○ Ollama ohne Modell": {
+  "en": "○ Ollama without a model",
+  "fi": "○ Ollama ilman mallia"
+ },
+ "Ollama: wird geprüft …": {
+  "en": "Ollama: checking …",
+  "fi": "Ollama: tarkistetaan …"
+ },
+ "Claude: wird geprüft …": {
+  "en": "Claude: checking …",
+  "fi": "Claude: tarkistetaan …"
+ },
+ "Klick: „Experte einrichten“ öffnen": {
+  "en": "Click: open “Set up Expert”",
+  "fi": "Napsautus: avaa ”Asiantuntijan käyttöönotto”"
+ },
+ "Bitte zuerst Entwürfe markieren.": {
+  "en": "Please select drafts first.",
+  "fi": "Valitse ensin luonnoksia."
+ },
+ "Übersprungen. Später geht es hier weiter: unten im Hauptfenster auf „Ollama aus“ oder „Claude Code fehlt“ klicken, oder ⚙ Einstellungen, „KI“, „🧭 Experte einrichten …“.": {
+  "en": "Skipped. You can continue here later: click “Ollama off” or “Claude Code missing” at the bottom of the main window, or ⚙ Settings, “AI”, “🧭 Set up Expert …”.",
+  "fi": "Ohitettu. Voit jatkaa tästä myöhemmin: napsauta pääikkunan alareunassa ”Ollama pois päältä” tai ”Claude Code puuttuu”, tai ⚙ Asetukset, ”Tekoäly”, ”🧭 Asiantuntijan käyttöönotto …”."
  }
 }

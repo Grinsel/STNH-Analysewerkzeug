@@ -36,6 +36,7 @@ import nature
 import newgame
 import proof
 import places
+import missing
 import logs
 import osinfo
 import pullcase
@@ -268,7 +269,7 @@ class ReportPage(stepkeys.StepKeys):
         bt = ttk.Frame(left)
         bt.pack(fill="x", pady=6)
         ttk.Button(bt, text="⇦ Aus Fehlersuche übernehmen", command=self.from_bugsearch).pack(side="left")
-        self.btn_tr = ttk.Button(bt, text="🌐 Felder ins Englische (lokal)", command=self.translate)
+        self.btn_tr = missing.Button(bt, app, "ollama", text="🌐 Felder ins Englische (lokal)", command=self.translate)
         self.btn_tr.pack(side="left", padx=6)
         self.btn_undo_tr = ttk.Button(bt, text="↶ Deutsch zurück", command=self.undo_translation, state="disabled")
         self.btn_undo_tr.pack(side="left")
@@ -1084,7 +1085,7 @@ class ReportPage(stepkeys.StepKeys):
         if not fields:
             app.var_info.set("Nichts zu übersetzen – Code und Spieltexte in „…“ bleiben bewusst deutsch.")
             return
-        model = app.cmb_model.get().strip()
+        model = app.model()
         case = app.case_id()                       # dorthin kommt die Übersetzung, auch wenn dann ein anderer Fall offen ist
         self.btn_tr.configure(state="disabled")
         app.var_info.set(f"Übersetze Bugreport mit {model} …")

@@ -50,7 +50,7 @@ def prompt(fields: dict[str, str]) -> str:
 
 def model(app) -> str:
     """Das eingestellte lokale Modell, leer ohne Ollama und außerhalb von „Experte“."""
-    return app.cmb_model.get().strip() if app.expert and getattr(app, "_engines", ([], False))[0] else ""
+    return app.model() if app.expert and getattr(app, "_engines", ([], False))[0] else ""
 
 
 def ask(cfg: dict, name: str, abilities, fields: dict[str, str]) -> dict:

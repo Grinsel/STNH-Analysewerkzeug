@@ -20,6 +20,7 @@ import caseflow
 import cases as cs
 import lang
 import places
+import missing
 import report as rp
 import retested
 import suggest
@@ -147,8 +148,8 @@ class Preview(tk.Toplevel):
         app._wrapped(ttk.Label(f, text=self.HINT if app.expert else self.PLAIN or self.HINT, style="Muted.TLabel")).pack(fill="x")
         row = ttk.Frame(f)
         row.pack(fill="x", pady=8)
-        self.btns = {"ollama": ttk.Button(row, text="🖥  Lokal zusammenfassen", command=lambda: self.ask("ollama")),
-                     "claude": ttk.Button(row, text="☁  Mit Claude zusammenfassen", command=lambda: self.ask("claude"))}
+        self.btns = {"ollama": missing.Button(row, app, "ollama", text="🖥  Lokal zusammenfassen", command=lambda: self.ask("ollama")),
+                     "claude": missing.Button(row, app, "claude", text="☁  Mit Claude zusammenfassen", command=lambda: self.ask("claude"))}
         for b in self.btns.values() if app.expert else ():
             b.pack(side="left", padx=(0, 6))
         self.more(row)

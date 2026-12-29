@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.213.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Knöpfe für eine KI, die nicht eingerichtet ist, sind jetzt grau. Ein Klick darauf sagt, was fehlt, und führt zum passenden Schritt.",
+   "Ein Klick unten auf „Ollama aus“ oder „Claude Code fehlt“ öffnet „Experte einrichten“ an der richtigen Stelle.",
+   "Ist kein lokales Modell da, steht das in der Auswahl. Die Einstellung bleibt dabei erhalten.",
+   "Ist „Komplexes Thema“ angehakt, sagt „Lokal analysieren“ jetzt, warum es nicht geht."
+  ],
+  "en": [
+   "Buttons for an AI that is not set up are now greyed out. A click on them says what is missing and leads to the right step.",
+   "A click on “Ollama off” or “Claude Code missing” at the bottom opens “Set up Expert” in the right place.",
+   "If there is no local model, the selection says so. The setting itself is kept.",
+   "If “Complex topic” is ticked, “Analyse locally” now says why it does not work."
+  ],
+  "fi": [
+   "Painikkeet, joiden tekoälyä ei ole otettu käyttöön, ovat nyt harmaita. Napsautus kertoo, mitä puuttuu, ja vie oikeaan vaiheeseen.",
+   "Napsautus alareunan kohtaan ”Ollama pois päältä” tai ”Claude Code puuttuu” avaa käyttöönoton oikeasta kohdasta.",
+   "Jos paikallista mallia ei ole, valinnassa lukee niin. Asetus säilyy.",
+   "Jos ”Monimutkainen aihe” on valittuna, paikallisen analyysin painike kertoo nyt, miksi se ei toimi."
+  ]
+ },
+ {
   "version": "1.212.0",
   "datum": "28.12.2026",
   "de": [

@@ -25,6 +25,7 @@ import caseflow
 import loclang
 import places
 import precheck
+import missing
 import preview
 import scanner
 from lang import tr
@@ -233,7 +234,7 @@ class Window(tk.Toplevel):
         row.pack(side="bottom", fill="x", pady=(8, 0))
         self.btn_file = ttk.Button(row, text="📄 Datei mit den Lücken", command=self.save, state="disabled")
         self.btn_file.pack(side="left")
-        self.btn_ai = ttk.Button(row, text="🖥  Lücken übersetzen (lokal)", command=self.ask, state="disabled")
+        self.btn_ai = missing.Button(row, app, "ollama", text="🖥  Lücken übersetzen (lokal)", command=self.ask, state="disabled")
         self.btn_ai.pack(side="left", padx=8)
         self.badge = ttk.Label(row, text="", style="Badge.TLabel")
         self.badge.pack(side="left")
@@ -345,7 +346,7 @@ class Window(tk.Toplevel):
         if not app.engine_ready("ollama"):
             self.var_info.set("Es ist kein lokales Modell da. Läuft Ollama?")
             return
-        path, g, langs, used, version, model = self._path(), self.gaps, self.langs(), self.var_used.get(), app.version, app.cmb_model.get().strip()
+        path, g, langs, used, version, model = self._path(), self.gaps, self.langs(), self.var_used.get(), app.version, app.model()
         state = {"n": 0}
 
         def saved(done, n, total):

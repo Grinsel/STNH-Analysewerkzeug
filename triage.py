@@ -22,6 +22,7 @@ import cases as cs
 import costs
 import lang
 import places
+import missing
 import steps
 import tables
 from lang import tr
@@ -166,8 +167,8 @@ class Window(tk.Toplevel):
         self.steps.add(f, 1).pack(fill="x", pady=(8, 0))
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(4, 8))
-        self.btns = {"ollama": ttk.Button(row, text="🖥  Lokal einschätzen", command=lambda: self.ask("ollama")),
-                     "claude": ttk.Button(row, text="☁  Mit Claude einschätzen", command=lambda: self.ask("claude"))}
+        self.btns = {"ollama": missing.Button(row, app, "ollama", text="🖥  Lokal einschätzen", command=lambda: self.ask("ollama")),
+                     "claude": missing.Button(row, app, "claude", text="☁  Mit Claude einschätzen", command=lambda: self.ask("claude"))}
         for b in self.btns.values():
             b.pack(side="left", padx=(0, 6))
         self.badge = ttk.Label(row, text="", style="Badge.TLabel")

@@ -20,6 +20,7 @@ import cases as cs
 import flow
 import newgame
 import places
+import missing
 import report as rp
 import tags
 from lang import tr
@@ -338,7 +339,7 @@ class Window(tk.Toplevel):
 
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
-        self.btn_ask = ttk.Button(low, text="☁ Mit Claude prüfen", command=self.ask)
+        self.btn_ask = missing.Button(low, app, "claude", text="☁ Mit Claude prüfen", command=self.ask)
         if app.expert:
             self.btn_ask.pack(side="left")
         self.btn_copy = ttk.Button(low, text="📋 Antwort kopieren", style="Accent.TButton", command=self.copy)
