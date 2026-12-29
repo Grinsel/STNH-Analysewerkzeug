@@ -27,7 +27,7 @@ class Files(unittest.TestCase):
 
     def save(self, text):
         with zipfile.ZipFile(self.sav, "w") as z:
-            z.writestr("gamestate", text)
+            z.writestr(zipfile.ZipInfo("gamestate"), text)          # festes Datum, sonst wären zwei gleiche nach einem Sekundenwechsel verschieden
 
     def names(self):
         d = self.files.dir(CASE)
