@@ -171,3 +171,4 @@ Was du dafür einschalten musst, steht am Ende unter „Dateien für .github“.
 **Je Sprache ein eigener Pull Request.** In jeder gibt es alle drei Anleitungen, und in der Oberfläche fehlt kein Text mehr:
 
 - Finnisch: 1.219.0, die Oberfläche war schon vollständig
+- Französisch: 1.220.0, 72 neue Texte der Oberfläche
