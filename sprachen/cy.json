@@ -1410,7 +1410,6 @@
  "🖥 Mit der lokalen KI prüfen": "🖥 Gwirio gyda'r AI lleol",
  "⏹ Nach diesem Häppchen anhalten": "⏹ Stopio ar ôl y gyfran hon",
  "Noch nichts geprüft.": "Dim wedi'i wirio eto.",
- "{} Einträge geprüft ohne KI, {} davon auch mit der lokalen KI.": "Gwiriwyd {} cofnod heb AI, {} ohonynt gyda'r AI lleol hefyd.",
  "Der Stand ist von Mod-Version {}, jetzt gibt es {}. Neu geprüft wird nur, was sich geändert hat.": "Daw'r canlyniad hwn o fersiwn {} y mod, nawr mae {}. Dim ond yr hyn sydd wedi newid sy'n cael ei wirio eto.",
  "Großprüfung: Lese alle Einträge …": "Gwiriad llawn: yn darllen pob cofnod …",
  "Hält nach dem laufenden Häppchen an …": "Yn stopio ar ôl y gyfran bresennol …",

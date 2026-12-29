@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.242.0",
+  "datum": "29.12.2026",
+  "de": [
+   "MIDAS geht jetzt auch ganz ohne lokale KI: Deine Hauptkraft sucht nach Verdachtsfällen, eine zweite KI prüft sie nach. Vorher steht da, wie viele Anfragen das werden."
+  ],
+  "en": [
+   "MIDAS now works without any local AI: your main AI looks for suspicions, a second AI checks them. Before it starts you see how many requests it will be."
+  ],
+  "fi": [
+   "MIDAS toimii nyt myös ilman paikallista tekoälyä: pääasiallinen tekoälysi etsii epäilyjä ja toinen tarkistaa ne. Ennen aloitusta näet, montako pyyntöä tulee."
+  ]
+ },
+ {
   "version": "1.241.0",
   "datum": "29.12.2026",
   "de": [

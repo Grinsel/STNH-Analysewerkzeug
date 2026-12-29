@@ -5643,10 +5643,6 @@
   "en": "Nothing checked yet.",
   "fi": "Mitään ei ole vielä tarkistettu."
  },
- "{} Einträge geprüft ohne KI, {} davon auch mit der lokalen KI.": {
-  "en": "{} entries checked without AI, {} of them also with the local AI.",
-  "fi": "{} kohdetta tarkistettu ilman tekoälyä, niistä {} myös paikallisella tekoälyllä."
- },
  "Der Stand ist von Mod-Version {}, jetzt gibt es {}. Neu geprüft wird nur, was sich geändert hat.": {
   "en": "This result is from mod version {}, now there is {}. Only what has changed is checked again.",
   "fi": "Tulos on modin versiosta {}, nyt on {}. Vain muuttuneet tarkistetaan uudelleen."
@@ -14006,5 +14002,41 @@
  "↺ Wie von Anfang an": {
   "en": "↺ As at the beginning",
   "fi": "↺ Kuten alussa"
+ },
+ "Verdachtsfälle suchen": {
+  "en": "Look for suspicions",
+  "fi": "Etsi epäilyjä"
+ },
+ "Mit KI prüfen": {
+  "en": "Check with AI",
+  "fi": "Tarkista tekoälyllä"
+ },
+ "Für die KI ist hier nichts mehr zu tun.": {
+  "en": "There is nothing left for the AI to do here.",
+  "fi": "Tekoälylle ei ole täällä enää tehtävää."
+ },
+ "Es können etwas mehr werden, wenn eine Antwort nicht zu brauchen ist.": {
+  "en": "It can be a few more if an answer is not usable.",
+  "fi": "Niitä voi tulla hieman enemmän, jos vastaus ei kelpaa."
+ },
+ "Nach jeder Anfrage wird gespeichert. Du kannst jederzeit anhalten und später dort weitermachen.": {
+  "en": "It saves after every request. You can stop at any time and go on from there later.",
+  "fi": "Tallennus tehdään jokaisen pyynnön jälkeen. Voit pysäyttää milloin tahansa ja jatkaa siitä myöhemmin."
+ },
+ "Zähle zuerst, wie viele Anfragen es werden …": {
+  "en": "Counting first how many requests it will be …",
+  "fi": "Lasken ensin, montako pyyntöä tulee …"
+ },
+ "Mit {} wären es noch {} Anfragen.": {
+  "en": "With {} it would be {} more requests.",
+  "fi": "Tekoälyllä {} pyyntöjä olisi vielä {}."
+ },
+ "{} Einträge geprüft ohne KI, {} davon auch mit einer KI.": {
+  "en": "{} entries checked without AI, {} of them also with an AI.",
+  "fi": "{} kohtaa tarkistettu ilman tekoälyä, niistä {} myös tekoälyllä."
+ },
+ "{}: {} von {} geprüften Funden bestätigt": {
+  "en": "{}: {} of {} checked findings confirmed",
+  "fi": "{}: {}/{} tarkistetusta löydöstä vahvistettu"
  }
 }

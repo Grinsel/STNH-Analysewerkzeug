@@ -1410,7 +1410,6 @@
  "🖥 Mit der lokalen KI prüfen": "🖥 Vérifier avec l’IA locale",
  "⏹ Nach diesem Häppchen anhalten": "⏹ Arrêter après ce lot",
  "Noch nichts geprüft.": "Rien n’a encore été vérifié.",
- "{} Einträge geprüft ohne KI, {} davon auch mit der lokalen KI.": "{} entrées vérifiées sans IA, dont {} aussi avec l’IA locale.",
  "Der Stand ist von Mod-Version {}, jetzt gibt es {}. Neu geprüft wird nur, was sich geändert hat.": "Ce résultat vient de la version {} du mod, il y a maintenant la {}. Seul ce qui a changé est revérifié.",
  "Großprüfung: Lese alle Einträge …": "Vérification complète : lecture de toutes les entrées …",
  "Hält nach dem laufenden Häppchen an …": "Arrêt après le lot en cours …",

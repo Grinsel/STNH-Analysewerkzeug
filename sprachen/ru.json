@@ -1410,7 +1410,6 @@
  "🖥 Mit der lokalen KI prüfen": "🖥 Проверить локальным ИИ",
  "⏹ Nach diesem Häppchen anhalten": "⏹ Остановить после этой порции",
  "Noch nichts geprüft.": "Пока ничего не проверено.",
- "{} Einträge geprüft ohne KI, {} davon auch mit der lokalen KI.": "Проверено записей без ИИ: {}, из них и локальным ИИ: {}.",
  "Der Stand ist von Mod-Version {}, jetzt gibt es {}. Neu geprüft wird nur, was sich geändert hat.": "Этот результат от версии мода {}, сейчас {}. Заново проверяется только то, что изменилось.",
  "Großprüfung: Lese alle Einträge …": "Полная проверка: чтение всех записей …",
  "Hält nach dem laufenden Häppchen an …": "Остановка после текущей порции …",

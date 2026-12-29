@@ -350,3 +350,7 @@ Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergr�
 - **Prüfer 2 und 3** springen ein, wenn der davor ausfällt, zum Beispiel weil sein Kontingent leer ist. Kostet der nächste etwas, wird vorher gefragt. In einer Reihe springt keiner ein, der nicht schon vorher genannt war.
 - **Nachfragen:** Den bisherigen Verlauf kennt nur Claude. Andere bekommen den Fall mit der letzten Analyse neu.
 - **Nicht umgestellt** ist die Anleitung. Sie nennt weiter „Lokal analysieren“ und „Mit Claude analysieren“, das stimmt für alle, die nichts umstellen.
+
+**MIDAS (1.242.0):** Die Hauptkraft sucht nach Verdachtsfällen, die nächste KI der Reihenfolge prüft nach. Gibt es nur eine, prüft sie selbst. Vor dem Start zählt MIDAS, wie viele Anfragen es werden, und fragt dann. Anhalten und Fortsetzen bleiben, ein leeres Kontingent hält an, ohne etwas zu verlieren. Auf Stellaris wartet MIDAS nur mit lokaler KI. Urteile einer anderen KI als Claude heißen „andere KI“, der Name steht im Grund. Ein unbestätigter Verdacht wird weiter nicht gemeldet.
+
+**Vorsicht bei großen Bereichen:** Jedes Häppchen ist eine Anfrage, das können Hunderte sein. Die Zahl steht vorher da, eine Obergrenze gibt es nicht.
