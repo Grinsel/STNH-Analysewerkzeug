@@ -3058,6 +3058,7 @@ class App(tk.Tk):
             if not wrong:
                 return analysis
             left = lookup.strip(analysis, wrong)
+            self.q.put(("ai_chunk", "\n\n═══ Vergleich mit dem Grundspiel ═══\n" + "\n".join(f"- {why}" for _, why in wrong) + ("" if left else "\nDamit ist die genannte Ursache widerlegt, eine andere nennt die KI nicht.") + "\n"))
             self.jlog("Prüfung ohne KI", "\n".join(f"- {why}" for _, why in wrong), case=case, title=title)
             if left:
                 return left
