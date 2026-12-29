@@ -40,7 +40,7 @@ Em **⚙ Configurações**, em **Edição do mod**, você escolhe a beta ou a ve
 |---|---|
 | Fórum | `stnh_bugs_forum`, o botão **↗ Fórum** abre |
 | Relatório | igual, com a linha “Mod Edition: Public (Steam Workshop)” |
-| “Versões do mod”, “Pode retestar?” | ocultos, não há histórico de mudanças |
+| “Pode retestar?” | ocultos, não há histórico de mudanças |
 | “Save iniciado com” | fica vazio, preencha à mão se souber |
 
 Onde os guias dizem “beta”, entenda a edição que você escolheu.
@@ -303,8 +303,12 @@ A caixa **Também no repo de relatórios** fica ao lado de “Precisa de um novo
 
 ## 11. Versões do mod
 
-Aba **🔄 Versões do mod**, só na beta. **▶ O que há de novo?** compara duas versões da beta a partir do histórico Git (só leitura, o Fork não precisa estar aberto). Já vem escolhida a sua última versão instalada contra a atual.
+A aba **🔄 Versões do mod** mostra o que muda entre duas edições do mod. À esquerda e à direita você escolhe uma fonte e um estado: Workshop, beta e, para desenvolvedores, a pasta de publicação e o estado de desenvolvimento. **▶ O que há de novo?** compara os dois, só leitura, o Fork não precisa estar aberto. Na beta já vem escolhida a sua última versão instalada contra a atual, senão o Workshop contra a mais nova no seu PC.
 
+- Se uma fonte tem histórico Git, os últimos estados dela estão na lista, também os de outros ramos. Sem Git há só a pasta como está agora, e a ferramenta compara arquivo por arquivo.
+- Se falta uma pasta, em cima está escrito qual. **⚙ Informar pastas …** leva você até lá.
+- **📋 Resumo …** copia uma versão curta em inglês, por exemplo para o Discord: o que é novo, o que está corrigido segundo o status e o que por enquanto só existe no desenvolvimento. Se um lado não é público, a ferramenta pergunta antes.
+- Os relatos do repositório que citam um lugar alterado aparecem com o número. Alterado não quer dizer corrigido, só o status diz isso.
 - A comparação é por eventos, objetos de script e chaves de texto, não por linhas. Um clique mostra antigo e novo.
 - **Afeta** mostra no topo o que pertence aos seus casos (também arquivados): talvez um erro tenha sido corrigido.
 - Novo jogo? Algumas mudanças não têm efeito em um save em andamento. Em mapas aparece “Precisa de novo jogo”; em impérios predefinidos, sistemas iniciais, origens e eventos que rodam só no começo do jogo, “Provavelmente precisa de novo jogo”. O segundo é uma suposição. Se não aparecer nada, a ferramenta não sabe. No caso, existe para isso a caixa **Precisa de um novo jogo** (relatório de bug e “💬 Desenvolvedor …”). Em “Relatórios”, aparece então 🆕 antes do status.

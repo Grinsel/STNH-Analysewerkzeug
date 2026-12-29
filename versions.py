@@ -185,7 +185,10 @@ class MiniGit:
         ref = (self.d / "HEAD").read_text(encoding="utf-8").strip()
         if not ref.startswith("ref:"):
             return ref
-        name = ref[4:].strip()
+        return self.ref(ref[4:].strip())
+
+    def ref(self, name: str) -> str:
+        """Commit zu refs/heads/… oder refs/remotes/…"""
         p = self.d / name
         if p.is_file():
             return p.read_text(encoding="utf-8").strip()
@@ -193,6 +196,31 @@ class MiniGit:
             if line.endswith(" " + name):
                 return line.split()[0]
         raise KeyError(name)
+
+    def branches(self) -> dict[str, str]:
+        """Zweige mit ihrem Commit, zuletzt geänderte zuerst. Steht derselbe Commit auch beim Server, genügt der eigene Name."""
+        got: dict[str, str] = {}
+        try:
+            for line in (self.d / "packed-refs").read_text(encoding="utf-8").splitlines():
+                if m := re.fullmatch(r"([0-9a-f]{40}) refs/((?:heads|remotes)/.+)", line):
+                    got[m[2]] = m[1]
+        except OSError:
+            pass
+        for kind in ("heads", "remotes"):
+            for f in (self.d / "refs" / kind).rglob("*"):
+                if f.is_file() and re.fullmatch(r"[0-9a-f]{40}", text := f.read_text(encoding="utf-8", errors="replace").strip()):
+                    got[f.relative_to(self.d / "refs").as_posix()] = text
+        out: dict[str, str] = {}
+        for name, sha in sorted(got.items()):                # heads kommt vor remotes
+            if not name.endswith("/HEAD") and sha not in out.values():
+                out[name.split("/", 1)[1]] = sha
+        when = {}
+        for name, sha in out.items():
+            try:
+                when[name] = self.commit(sha)["time"]
+            except (OSError, KeyError, ValueError, zlib.error, IndexError):
+                when[name] = 0.0
+        return {n: out[n] for n in sorted(out, key=lambda n: -when[n])[:20]}
 
 
 def _mini(mod_root: Path) -> MiniGit | None:

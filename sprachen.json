@@ -907,10 +907,6 @@
   "en": "▶  What is new?",
   "fi": "▶  Mitä uutta?"
  },
- "Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht offen sein. Es zählen Versionen, die Fork schon geholt hat.": {
-  "en": "Only reads the Git history of your beta – changes nothing, Fork need not be open. Only versions Fork has already fetched count.",
-  "fi": "Lukee vain betasi Git-historian – ei muuta mitään, Forkin ei tarvitse olla auki. Mukana ovat versiot, jotka Fork on jo hakenut."
- },
  "Name": {
   "en": "Name",
   "fi": "Nimi"
@@ -926,10 +922,6 @@
  "Vergleiche Versionen …": {
   "en": "Comparing versions …",
   "fi": "Verrataan versioita …"
- },
- "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. {} Änderungen betreffen deine Fälle oder die Testmod (stehen oben).": {
-  "en": "{} → {}: {} files, {} new, {} changed, {} removed. {} changes concern your cases or the test mod (listed first).",
-  "fi": "{} → {}: {} tiedostoa, {} uutta, {} muutettua, {} poistettua. {} muutosta koskee tapauksiasi tai testimodia (ylimpänä)."
  },
  "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. Keine Änderung betrifft direkt deine Fälle oder die Testmod.": {
   "en": "{} → {}: {} files, {} new, {} changed, {} removed. No change directly concerns your cases or the test mod.",
@@ -1158,10 +1150,6 @@
  "Im Feld „Suggested fix“ steht schon etwas.\n\nJa = ersetzen\nNein = darunter anhängen\nAbbrechen = nichts tun": {
   "en": "The ‘Suggested fix’ field already contains text.\n\nYes = replace\nNo = append below\nCancel = do nothing",
   "fi": "Kentässä ”Suggested fix” on jo tekstiä.\n\nKyllä = korvaa\nEi = lisää alle\nPeruuta = älä tee mitään"
- },
- "Im Mod-Ordner gibt es keinen Git-Verlauf (.git) – Vergleich nicht möglich.": {
-  "en": "There is no Git history (.git) in the mod folder – comparison not possible.",
-  "fi": "Modin kansiossa ei ole Git-historiaa (.git) – vertailu ei onnistu."
  },
  "Mod-Versionen": {
   "en": "Mod versions",
@@ -14286,5 +14274,89 @@
  "Beide sind nicht öffentlich. Ihr Inhalt kommt in keinen Bericht, und Texte mit Namen oder Adresse des Entwicklungsstands schickt das Werkzeug nicht ab.": {
   "en": "Both are not public. Their content goes into no report, and the tool does not send texts with the name or address of the development state.",
   "fi": "Kumpikaan ei ole julkinen. Niiden sisältö ei päädy raportteihin, eikä työkalu lähetä tekstejä, joissa on kehitysversion nimi tai osoite."
+ },
+ "Workshop": {
+  "en": "Workshop",
+  "fi": "Workshop"
+ },
+ "Zum Veröffentlichen": {
+  "en": "For publishing",
+  "fi": "Julkaistavaksi"
+ },
+ "Entwicklungsstand": {
+  "en": "Development state",
+  "fi": "Kehitysversio"
+ },
+ "Ordner, wie er jetzt ist": {
+  "en": "Folder as it is now",
+  "fi": "Kansio sellaisena kuin se on nyt"
+ },
+ "Lese Dateien … {}": {
+  "en": "Reading files … {}",
+  "fi": "Luetaan tiedostoja … {}"
+ },
+ "Lese den Git-Verlauf … {}": {
+  "en": "Reading the Git history … {}",
+  "fi": "Luetaan Git-historiaa … {}"
+ },
+ "Liest nur, ändert nichts. Fork muss nicht offen sein, es zählen Versionen, die Fork schon geholt hat.": {
+  "en": "Only reads, changes nothing. Fork does not have to be open, only versions that Fork has already fetched count.",
+  "fi": "Vain lukee, ei muuta mitään. Forkin ei tarvitse olla auki, mukana ovat versiot, jotka Fork on jo hakenut."
+ },
+ "📋 Zusammenfassung …": {
+  "en": "📋 Summary …",
+  "fi": "📋 Yhteenveto …"
+ },
+ "Kurz und auf Englisch, zum Beispiel für Discord": {
+  "en": "Short and in English, for example for Discord",
+  "fi": "Lyhyesti ja englanniksi, esimerkiksi Discordiin"
+ },
+ "⚙ Ordner eintragen …": {
+  "en": "⚙ Enter folders …",
+  "fi": "⚙ Anna kansiot …"
+ },
+ "Noch nicht eingetragen oder nicht gefunden: {}.": {
+  "en": "Not entered yet or not found: {}.",
+  "fi": "Ei vielä annettu tai ei löydy: {}."
+ },
+ "Zum Vergleichen braucht es zwei Fassungen oder eine mit Git-Verlauf.": {
+  "en": "Comparing needs two editions, or one with a Git history.",
+  "fi": "Vertailuun tarvitaan kaksi versiota tai yksi, jossa on Git-historia."
+ },
+ "Es gibt noch nichts zu vergleichen. Oben steht, welcher Ordner fehlt.": {
+  "en": "There is nothing to compare yet. Above you see which folder is missing.",
+  "fi": "Vertailtavaa ei vielä ole. Yllä lukee, mikä kansio puuttuu."
+ },
+ "Versionsvergleich fehlgeschlagen.": {
+  "en": "Version comparison failed.",
+  "fi": "Versiovertailu epäonnistui."
+ },
+ "Versionsvergleich mit dem Entwicklungsstand fertig.": {
+  "en": "Comparison with the development state finished.",
+  "fi": "Vertailu kehitysversioon valmis."
+ },
+ "Bericht {}": {
+  "en": "Report {}",
+  "fi": "Raportti {}"
+ },
+ "Berichte, die eine geänderte Stelle nennen. Geändert heißt nicht behoben:": {
+  "en": "Reports that name a changed place. Changed does not mean fixed:",
+  "fi": "Raportit, joissa mainitaan muutettu kohta. Muutettu ei tarkoita korjattua:"
+ },
+ "Berichte aus dem Berichte-Repo sind nicht dabei: Es wurde noch nie abgeglichen („Meldungen“, „Abgleichen“).": {
+  "en": "Reports from the reports repo are not included: nothing has been compared with it yet (“Reports”, “Compare”).",
+  "fi": "Raporttirepon raportit eivät ole mukana: siihen ei ole vielä verrattu (”Ilmoitukset”, ”Vertaa”)."
+ },
+ "Nicht öffentlich": {
+  "en": "Not public",
+  "fi": "Ei julkinen"
+ },
+ "Der Vergleich enthält Angaben aus einer Quelle, die nicht jeder sehen darf: {}.\n\nBitte nur dort einfügen, wo das alle wissen dürfen, nicht in einem öffentlichen Kanal. Trotzdem kopieren?": {
+  "en": "The comparison contains information from a source that not everybody may see: {}.\n\nPlease paste it only where everybody may know this, not in a public channel. Copy anyway?",
+  "fi": "Vertailussa on tietoja lähteestä, jota kaikki eivät saa nähdä: {}.\n\nLiitä se vain sinne, missä kaikki saavat tietää tämän, ei julkiselle kanavalle. Kopioidaanko silti?"
+ },
+ "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. {} Änderungen betreffen deine Fälle, Berichte oder die Testmod (stehen oben).": {
+  "en": "{} → {}: {} files, {} new, {} changed, {} removed. {} changes concern your cases, reports or the test mod (listed at the top).",
+  "fi": "{} → {}: {} tiedostoa, {} uutta, {} muutettua, {} poistettua. {} muutosta koskee tapauksiasi, raportteja tai testimodia (ylimpänä)."
  }
 }

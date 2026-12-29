@@ -226,12 +226,10 @@
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": "Aggiunto alla segnalazione bug: {} file, {} correzione/i testo",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": "Aggiunto alla segnalazione bug: {} file, {} correzione/i testo – NON tutto è segnato come funzionante",
  "▶  Was ist neu?": "▶  Cosa c’è di nuovo?",
- "Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht offen sein. Es zählen Versionen, die Fork schon geholt hat.": "Legge solo la cronologia Git della tua beta – non cambia nulla, Fork non deve essere aperto. Contano solo le versioni già scaricate da Fork.",
  "Name": "Nome",
  "Änderung": "Modifica",
  "Betrifft": "Riguarda",
  "Vergleiche Versionen …": "Confronto versioni …",
- "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. {} Änderungen betreffen deine Fälle oder die Testmod (stehen oben).": "{} → {}: {} file, {} nuovi, {} modificati, {} rimossi. {} modifiche riguardano i tuoi casi o la mod di test (elencate per prime).",
  "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. Keine Änderung betrifft direkt deine Fälle oder die Testmod.": "{} → {}: {} file, {} nuovi, {} modificati, {} rimossi. Nessuna modifica riguarda direttamente i tuoi casi o la mod di test.",
  "Versionsvergleich {} → {} fertig (Text: debug\\versionen\\{}).": "Confronto versioni {} → {} completato (testo: debug\\versionen\\{}).",
  "Versionsvergleich fehlgeschlagen: {}": "Confronto versioni non riuscito: {}",
@@ -289,7 +287,6 @@
  "Die Testmod ist noch nicht eingerichtet.": "La mod di test non è ancora configurata.",
  "Keine Änderungen gegenüber dem Original gefunden.": "Nessuna modifica rispetto all’originale trovata.",
  "Im Feld „Suggested fix“ steht schon etwas.\n\nJa = ersetzen\nNein = darunter anhängen\nAbbrechen = nichts tun": "Il campo «Soluzione proposta» contiene già del testo.\n\nSì = sostituire\nNo = aggiungere sotto\nAnnulla = non fare nulla",
- "Im Mod-Ordner gibt es keinen Git-Verlauf (.git) – Vergleich nicht möglich.": "Nella cartella della mod non c’è la cronologia Git (.git) – confronto impossibile.",
  "Mod-Versionen": "Versioni mod",
  "Bitte zwei verschiedene Versionen wählen.": "Scegli due versioni diverse.",
  "Neuester": "Più recente",
@@ -3405,5 +3402,7 @@
  "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst.": "È disponibile una nuova versione. Con un clic vedi le novità. Viene installata solo dopo, se vuoi.",
  "⬆ Neue Version {}": "⬆ Nuova versione {}",
  "Mehr für die KI nachschlagen und nachprüfen": "Cercare e controllare di più per l’IA",
- "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Impero dal salvataggio, tabelle contate, confronto con il gioco base, file lunghi. Senza chiedere a un’IA."
+ "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Impero dal salvataggio, tabelle contate, confronto con il gioco base, file lunghi. Senza chiedere a un’IA.",
+ "⚙ Ordner eintragen …": "⚙ Indica cartelle …",
+ "📋 Zusammenfassung …": "📋 Riassunto …"
 }

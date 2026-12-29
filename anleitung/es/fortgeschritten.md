@@ -40,7 +40,7 @@ En **⚙ Ajustes**, en **Edición del mod**, eliges la beta o la versión públi
 |---|---|
 | Foro | `stnh_bugs_forum`, lo abre el botón **↗ Foro** |
 | Informe | igual, con la línea «Mod Edition: Public (Steam Workshop)» |
-| «Versiones del mod», «¿Volver a probar?» | ocultos, no hay historial de cambios |
+| «¿Volver a probar?» | ocultos, no hay historial de cambios |
 | «Partida empezada con» | se queda vacío; escríbelo a mano si lo sabes |
 
 Donde las guías dicen «Beta», en los demás casos se refieren a la edición elegida.
@@ -303,8 +303,12 @@ La casilla **También al repo de informes** está junto a «Necesita una partida
 
 ## 11. Versiones del mod
 
-Pestaña **🔄 Versiones del mod**, solo beta. **▶ ¿Qué hay de nuevo?** compara dos versiones beta del historial de Git (solo lectura, Fork no tiene que estar abierto). Por defecto compara tu última versión instalada con la actual.
+La pestaña **🔄 Versiones del mod** muestra qué cambia entre dos ediciones del mod. A la izquierda y a la derecha eliges una fuente y un estado: Workshop, beta y, para desarrolladores, la carpeta de publicación y el estado de desarrollo. **▶ ¿Qué hay de nuevo?** las compara, solo lectura, Fork no tiene que estar abierto. Por defecto, en la beta compara tu última versión instalada con la actual; si no, el Workshop con la más nueva de tu PC.
 
+- Si una fuente tiene historial de Git, sus últimos estados están en la lista, también los de otras ramas. Sin Git solo está la carpeta tal como está ahora, y la herramienta compara archivo por archivo.
+- Si falta una carpeta, arriba pone cuál. **⚙ Indicar carpetas …** te lleva allí.
+- **📋 Resumen …** copia una versión corta en inglés, por ejemplo para Discord: qué es nuevo, qué está corregido según el estado y qué existe por ahora solo en desarrollo. Si un lado no es público, la herramienta pregunta antes.
+- Los informes del repositorio de informes que nombran un lugar cambiado aparecen con su número. Cambiado no significa corregido, eso solo lo dice el estado.
 - Se compara por eventos, objetos de script y claves de texto, no por líneas. Un clic muestra lo antiguo y lo nuevo.
 - **Afecta a** muestra arriba lo que tiene que ver con tus casos (también los archivados): quizá un error está corregido.
 - ¿Partida nueva? Algunos cambios no tienen efecto en una partida en curso. En los mapas pone «Hace falta partida nueva»; en imperios predefinidos, sistemas iniciales, orígenes y eventos que solo se ejecutan al empezar, «Probablemente haga falta partida nueva». Lo segundo es una suposición. Si no pone nada, la herramienta no lo sabe. En el caso, para esto está la casilla **Necesita una partida nueva** (informe de error y «Desarrollador»). En «Informes» aparece entonces 🆕 delante del estado.

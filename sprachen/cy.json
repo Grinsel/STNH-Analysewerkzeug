@@ -226,12 +226,10 @@
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": "Ychwanegwyd at yr adroddiad nam: {} ffeil, {} trwsiad testun",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": "Ychwanegwyd at yr adroddiad nam: {} ffeil, {} trwsiad testun – NID yw popeth wedi'i nodi fel rhywbeth sy'n gweithio",
  "▶  Was ist neu?": "▶  Beth sy'n newydd?",
- "Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht offen sein. Es zählen Versionen, die Fork schon geholt hat.": "Dim ond darllen hanes Git dy beta – yn newid dim, does dim rhaid i Fork fod ar agor. Dim ond fersiynau mae Fork eisoes wedi'u nôl sy'n cyfrif.",
  "Name": "Enw",
  "Änderung": "Newid",
  "Betrifft": "Yn ymwneud â",
  "Vergleiche Versionen …": "Yn cymharu fersiynau …",
- "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. {} Änderungen betreffen deine Fälle oder die Testmod (stehen oben).": "{} → {}: {} ffeil, {} newydd, {} wedi newid, {} wedi'u tynnu. Mae {} newid yn ymwneud â dy achosion neu'r mod prawf (rhestrir yn gyntaf).",
  "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. Keine Änderung betrifft direkt deine Fälle oder die Testmod.": "{} → {}: {} ffeil, {} newydd, {} wedi newid, {} wedi'u tynnu. Does dim newid yn ymwneud yn uniongyrchol â dy achosion na'r mod prawf.",
  "Versionsvergleich {} → {} fertig (Text: debug\\versionen\\{}).": "Cymhariaeth fersiynau {} → {} wedi gorffen (testun: debug\\versionen\\{}).",
  "Versionsvergleich fehlgeschlagen: {}": "Methodd y gymhariaeth fersiynau: {}",
@@ -289,7 +287,6 @@
  "Die Testmod ist noch nicht eingerichtet.": "Dydy'r mod prawf ddim wedi'i osod eto.",
  "Keine Änderungen gegenüber dem Original gefunden.": "Heb ganfod newidiadau o gymharu â'r gwreiddiol.",
  "Im Feld „Suggested fix“ steht schon etwas.\n\nJa = ersetzen\nNein = darunter anhängen\nAbbrechen = nichts tun": "Mae'r maes “Trwsiad awgrymedig” eisoes yn cynnwys testun.\n\nIe = disodli\nNa = ychwanegu isod\nCanslo = gwneud dim",
- "Im Mod-Ordner gibt es keinen Git-Verlauf (.git) – Vergleich nicht möglich.": "Does dim hanes Git (.git) yn ffolder y mod – does dim modd cymharu.",
  "Mod-Versionen": "Fersiynau'r mod",
  "Bitte zwei verschiedene Versionen wählen.": "Dewisa ddwy fersiwn wahanol.",
  "Neuester": "Diweddaraf",
@@ -3405,5 +3402,7 @@
  "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst.": "Mae fersiwn newydd ar gael. Mae clic yn dangos beth sy'n newydd. Dim ond wedyn y caiff ei gosod, os wyt ti eisiau.",
  "⬆ Neue Version {}": "⬆ Fersiwn newydd {}",
  "Mehr für die KI nachschlagen und nachprüfen": "Chwilio a gwirio mwy i'r AI",
- "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Ymerodraeth o'r gêm a gadwyd, tablau wedi'u cyfrif, cymharu â'r gêm sylfaenol, ffeiliau hir. Heb ofyn i AI."
+ "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Ymerodraeth o'r gêm a gadwyd, tablau wedi'u cyfrif, cymharu â'r gêm sylfaenol, ffeiliau hir. Heb ofyn i AI.",
+ "⚙ Ordner eintragen …": "⚙ Nodi ffolderi …",
+ "📋 Zusammenfassung …": "📋 Crynodeb …"
 }

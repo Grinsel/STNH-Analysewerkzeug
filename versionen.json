@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.248.0",
+  "datum": "30.12.2026",
+  "de": [
+   "„Mod-Versionen“ vergleicht jetzt beliebige Fassungen: Workshop, Beta, Veröffentlichungsordner und Entwicklungsstand, auch ohne Git-Verlauf. Dazu stehen Berichte, die eine geänderte Stelle nennen, und eine kurze Zusammenfassung auf Englisch zum Kopieren. Fehlt ein Ordner, sagt das Werkzeug welcher."
+  ],
+  "en": [
+   "“Mod versions” now compares any editions: Workshop, beta, publishing folder and development state, even without a Git history. It also shows reports that name a changed place, and a short summary in English to copy. If a folder is missing, the tool says which one."
+  ],
+  "fi": [
+   "”Modin versiot” vertaa nyt mitä tahansa versioita: Workshop, beta, julkaisukansio ja kehitysversio, myös ilman Git-historiaa. Lisäksi näkyvät raportit, joissa mainitaan muutettu kohta, ja lyhyt englanninkielinen yhteenveto kopioitavaksi. Jos kansio puuttuu, työkalu kertoo mikä."
+  ]
+ },
+ {
   "version": "1.247.0",
   "datum": "30.12.2026",
   "de": [

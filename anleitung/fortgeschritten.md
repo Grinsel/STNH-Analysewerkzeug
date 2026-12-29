@@ -40,7 +40,7 @@ Unter **⚙ Einstellungen** wählst du bei **Fassung der Mod** die Beta oder die
 |---|---|
 | Forum | `stnh_bugs_forum`, der Knopf **↗ Forum** öffnet es |
 | Bericht | gleich, mit der Zeile „Mod Edition: Public (Steam Workshop)“ |
-| „Mod-Versionen“, „Bitte nachtesten?“ | ausgeblendet, es gibt keinen Verlauf der Änderungen |
+| „Bitte nachtesten?“ | ausgeblendet, es gibt keinen Verlauf der Änderungen |
 | „Spielstand begonnen mit“ | bleibt leer, von Hand eintragen, wenn du es weißt |
 
 Wo in den Anleitungen „Beta“ steht, ist sonst die gewählte Fassung gemeint.
@@ -303,8 +303,12 @@ Der Haken **Auch ins Berichte-Repo** steht neben „Braucht ein neues Spiel“. 
 
 ## 11. Mod-Versionen
 
-Reiter **🔄 Mod-Versionen**, nur Beta. **▶ Was ist neu?** vergleicht zwei Beta-Versionen aus dem Git-Verlauf (nur lesen, Fork muss nicht offen sein). Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.
+Reiter **🔄 Mod-Versionen** zeigt, was zwischen zwei Fassungen der Mod anders ist. Links und rechts wählst du je eine Quelle und einen Stand: Workshop, Beta und, für Entwickler, der Ordner zum Veröffentlichen und der Entwicklungsstand. **▶ Was ist neu?** vergleicht sie, nur lesend, Fork muss nicht offen sein. Voreingestellt ist bei der Beta deine zuletzt installierte Version gegen die aktuelle, sonst der Workshop gegen das Neueste auf deinem PC.
 
+- Hat eine Quelle einen Git-Verlauf, stehen ihre letzten Stände in der Auswahl, auch die von anderen Zweigen. Ohne Git gibt es dort nur den Ordner, wie er jetzt ist, und das Werkzeug vergleicht Datei für Datei.
+- Fehlt ein Ordner, steht oben welcher. **⚙ Ordner eintragen …** führt dorthin.
+- **📋 Zusammenfassung …** kopiert eine kurze Fassung auf Englisch, zum Beispiel für Discord: was neu ist, was laut Status behoben ist und was es bisher nur in der Entwicklung gibt. Ist eine Seite nicht öffentlich, fragt das Werkzeug vorher.
+- Berichte aus dem Berichte-Repo, die eine geänderte Stelle nennen, stehen mit Nummer dabei. Geändert heißt nicht behoben, das sagt nur der Status.
 - Verglichen wird nach Events, Skriptobjekten und Textschlüsseln, nicht nach Zeilen. Klick zeigt alt und neu.
 - **Betrifft** zeigt oben, was zu deinen Fällen gehört (auch archivierten): vielleicht ist ein Fehler behoben.
 - Neues Spiel? Manche Änderung wirkt nicht in einem laufenden Spielstand. Bei Karten steht „Neues Spiel nötig“, bei vorgegebenen Reichen, Startsystemen, Ursprüngen und Events, die nur beim Spielstart laufen, „Wahrscheinlich neues Spiel nötig“. Das zweite ist eine Vermutung. Steht nichts da, weiß das Werkzeug es nicht. Am Fall gibt es dafür den Haken **Braucht ein neues Spiel** (Bugreport und „💬 Entwickler …“). In „Meldungen“ steht dann 🆕 vor dem Status.

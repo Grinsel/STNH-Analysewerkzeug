@@ -226,12 +226,10 @@
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": "Добавлено в баг-репорт: файлов: {}, правок текста: {}",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": "Добавлено в баг-репорт: файлов: {}, правок текста: {} – НЕ всё отмечено как работающее",
  "▶  Was ist neu?": "▶  Что нового?",
- "Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht offen sein. Es zählen Versionen, die Fork schon geholt hat.": "Только читает историю Git твоей беты – ничего не меняет, Fork открывать не нужно. Учитываются только версии, которые Fork уже загрузил.",
  "Name": "Имя",
  "Änderung": "Изменение",
  "Betrifft": "Касается",
  "Vergleiche Versionen …": "Сравнение версий …",
- "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. {} Änderungen betreffen deine Fälle oder die Testmod (stehen oben).": "{} → {}: файлов: {}, новых: {}, изменённых: {}, удалённых: {}. Изменений, которые касаются твоих случаев или тестового мода: {} (они в начале).",
  "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. Keine Änderung betrifft direkt deine Fälle oder die Testmod.": "{} → {}: файлов: {}, новых: {}, изменённых: {}, удалённых: {}. Ни одно изменение прямо не касается твоих случаев или тестового мода.",
  "Versionsvergleich {} → {} fertig (Text: debug\\versionen\\{}).": "Сравнение версий {} → {} готово (текст: debug\\versionen\\{}).",
  "Versionsvergleich fehlgeschlagen: {}": "Сравнение версий не удалось: {}",
@@ -289,7 +287,6 @@
  "Die Testmod ist noch nicht eingerichtet.": "Тестовый мод ещё не настроен.",
  "Keine Änderungen gegenüber dem Original gefunden.": "Изменений по сравнению с оригиналом не найдено.",
  "Im Feld „Suggested fix“ steht schon etwas.\n\nJa = ersetzen\nNein = darunter anhängen\nAbbrechen = nichts tun": "В поле «Предлагаемое решение» уже есть текст.\n\nДа = заменить\nНет = добавить ниже\nОтмена = ничего не делать",
- "Im Mod-Ordner gibt es keinen Git-Verlauf (.git) – Vergleich nicht möglich.": "В папке мода нет истории Git (.git) – сравнение невозможно.",
  "Mod-Versionen": "Версии мода",
  "Bitte zwei verschiedene Versionen wählen.": "Выбери две разные версии.",
  "Neuester": "Новейшее",
@@ -3405,5 +3402,7 @@
  "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst.": "Доступна новая версия. Щёлкни, чтобы увидеть, что нового. Установится она только потом, если захочешь.",
  "⬆ Neue Version {}": "⬆ Новая версия {}",
  "Mehr für die KI nachschlagen und nachprüfen": "Больше искать и проверять для ИИ",
- "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Империя из сохранения, подсчитанные таблицы, сравнение с основной игрой, длинные файлы. Без запроса к ИИ."
+ "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Империя из сохранения, подсчитанные таблицы, сравнение с основной игрой, длинные файлы. Без запроса к ИИ.",
+ "⚙ Ordner eintragen …": "⚙ Указать папки …",
+ "📋 Zusammenfassung …": "📋 Сводка …"
 }

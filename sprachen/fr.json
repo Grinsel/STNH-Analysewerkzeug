@@ -226,12 +226,10 @@
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": "Ajouté au rapport de bug : {} fichier(s), {} correction(s) de texte",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": "Ajouté au rapport de bug : {} fichier(s), {} correction(s) de texte – TOUT n’est PAS marqué comme fonctionnel",
  "▶  Was ist neu?": "▶  Quoi de neuf ?",
- "Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht offen sein. Es zählen Versionen, die Fork schon geholt hat.": "Lit seulement l’historique Git de ta bêta – ne modifie rien, Fork n’a pas besoin d’être ouvert. Seules les versions déjà récupérées par Fork comptent.",
  "Name": "Nom",
  "Änderung": "Changement",
  "Betrifft": "Concerne",
  "Vergleiche Versionen …": "Comparaison des versions …",
- "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. {} Änderungen betreffen deine Fälle oder die Testmod (stehen oben).": "{} → {} : {} fichiers, {} nouveaux, {} modifiés, {} supprimés. {} changements concernent tes cas ou le mod de test (listés en premier).",
  "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. Keine Änderung betrifft direkt deine Fälle oder die Testmod.": "{} → {} : {} fichiers, {} nouveaux, {} modifiés, {} supprimés. Aucun changement ne concerne directement tes cas ou le mod de test.",
  "Versionsvergleich {} → {} fertig (Text: debug\\versionen\\{}).": "Comparaison des versions {} → {} terminée (texte : debug\\versionen\\{}).",
  "Versionsvergleich fehlgeschlagen: {}": "Échec de la comparaison des versions : {}",
@@ -289,7 +287,6 @@
  "Die Testmod ist noch nicht eingerichtet.": "Le mod de test n’est pas encore configuré.",
  "Keine Änderungen gegenüber dem Original gefunden.": "Aucune modification trouvée par rapport à l’original.",
  "Im Feld „Suggested fix“ steht schon etwas.\n\nJa = ersetzen\nNein = darunter anhängen\nAbbrechen = nichts tun": "Le champ « Correction proposée » contient déjà du texte.\n\nOui = remplacer\nNon = ajouter à la suite\nAnnuler = ne rien faire",
- "Im Mod-Ordner gibt es keinen Git-Verlauf (.git) – Vergleich nicht möglich.": "Il n’y a pas d’historique Git (.git) dans le dossier du mod – comparaison impossible.",
  "Mod-Versionen": "Versions du mod",
  "Bitte zwei verschiedene Versionen wählen.": "Choisis deux versions différentes.",
  "Neuester": "La plus récente",
@@ -3405,5 +3402,7 @@
  "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst.": "Une nouvelle version est disponible. Un clic montre les nouveautés. Elle n’est installée qu’ensuite, si tu le souhaites.",
  "⬆ Neue Version {}": "⬆ Nouvelle version {}",
  "Mehr für die KI nachschlagen und nachprüfen": "Chercher et vérifier plus pour l’IA",
- "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Empire tiré de la sauvegarde, tableaux comptés, comparaison avec le jeu de base, longs fichiers. Sans demander à une IA."
+ "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Empire tiré de la sauvegarde, tableaux comptés, comparaison avec le jeu de base, longs fichiers. Sans demander à une IA.",
+ "⚙ Ordner eintragen …": "⚙ Indiquer les dossiers …",
+ "📋 Zusammenfassung …": "📋 Résumé …"
 }

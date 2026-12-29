@@ -226,12 +226,10 @@
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": "Adicionado ao relatório de bug: {} arquivo(s), {} correção(ões) de texto",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": "Adicionado ao relatório de bug: {} arquivo(s), {} correção(ões) de texto – NEM tudo está marcado como funcionando",
  "▶  Was ist neu?": "▶  O que há de novo?",
- "Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht offen sein. Es zählen Versionen, die Fork schon geholt hat.": "Só lê o histórico Git da sua beta – não altera nada, o Fork não precisa estar aberto. Só contam as versões que o Fork já buscou.",
  "Name": "Nome",
  "Änderung": "Mudança",
  "Betrifft": "Afeta",
  "Vergleiche Versionen …": "Comparando versões …",
- "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. {} Änderungen betreffen deine Fälle oder die Testmod (stehen oben).": "{} → {}: {} arquivos, {} novos, {} alterados, {} removidos. {} mudanças afetam seus casos ou o mod de teste (listadas primeiro).",
  "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. Keine Änderung betrifft direkt deine Fälle oder die Testmod.": "{} → {}: {} arquivos, {} novos, {} alterados, {} removidos. Nenhuma mudança afeta diretamente seus casos ou o mod de teste.",
  "Versionsvergleich {} → {} fertig (Text: debug\\versionen\\{}).": "Comparação de versões {} → {} concluída (texto: debug\\versionen\\{}).",
  "Versionsvergleich fehlgeschlagen: {}": "Falha na comparação de versões: {}",
@@ -289,7 +287,6 @@
  "Die Testmod ist noch nicht eingerichtet.": "O mod de teste ainda não está configurado.",
  "Keine Änderungen gegenüber dem Original gefunden.": "Nenhuma mudança em relação ao original.",
  "Im Feld „Suggested fix“ steht schon etwas.\n\nJa = ersetzen\nNein = darunter anhängen\nAbbrechen = nichts tun": "O campo “Correção sugerida” já contém texto.\n\nSim = substituir\nNão = acrescentar abaixo\nCancelar = não fazer nada",
- "Im Mod-Ordner gibt es keinen Git-Verlauf (.git) – Vergleich nicht möglich.": "Não há histórico Git (.git) na pasta do mod – não é possível comparar.",
  "Mod-Versionen": "Versões do mod",
  "Bitte zwei verschiedene Versionen wählen.": "Escolha duas versões diferentes.",
  "Neuester": "Mais recente",
@@ -3405,5 +3402,7 @@
  "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst.": "Há uma nova versão disponível. Um clique mostra as novidades. Ela só é instalada depois, se você quiser.",
  "⬆ Neue Version {}": "⬆ Nova versão {}",
  "Mehr für die KI nachschlagen und nachprüfen": "Consultar e verificar mais para a IA",
- "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Império do jogo salvo, tabelas contadas, comparação com o jogo base, arquivos longos. Sem perguntar a uma IA."
+ "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Império do jogo salvo, tabelas contadas, comparação com o jogo base, arquivos longos. Sem perguntar a uma IA.",
+ "⚙ Ordner eintragen …": "⚙ Informar pastas …",
+ "📋 Zusammenfassung …": "📋 Resumo …"
 }

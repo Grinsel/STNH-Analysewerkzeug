@@ -337,6 +337,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G247 | „Texte & Vorschau“ mit der eigenen Sprache neben Englisch | 1.245.0 |
 | G248 | Kleines aus der Testliste | 1.246.0 |
 | G249 | „Ich bin Entwickler“: Rolle und zusätzliche Ordner | 1.247.0 |
+| G250 | Beliebige Fassungen der Mod vergleichen | 1.248.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

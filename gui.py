@@ -126,7 +126,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.247.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.248.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1741,15 +1741,16 @@ class App(tk.Tk):
         elif key not in role.KEYS:
             self.report_page.refresh_logs()
             self.log_page.refresh()
+        if self.main.select() == str(self.page_news):
+            self.news_page.refresh()
         self._show_mod()
         if self.mode == "anfaenger" and self.beginner.step == 0 and not self.beginner.listed:
             self.beginner.go(0)                              # Hinweis auf fehlende Ordner nachführen
         return True
 
     def _show_edition(self):
-        """Ohne Verlauf der Änderungen gibt es keine „Mod-Versionen“ und kein „Bitte nachtesten“."""
+        """Ohne Verlauf der Änderungen gibt es kein „Bitte nachtesten“."""
         beta = self.edition == locate.BETA
-        self.main.tab(self.page_news, state="normal" if beta else "hidden")
         self.cases_page.show_retest(beta)
         self.testmod_page.show_edition()
 

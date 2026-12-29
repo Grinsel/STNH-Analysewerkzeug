@@ -407,3 +407,19 @@ Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergr�
 - **Was nie hinausgeht:** Pfad und Name des Ordners, dazu Adresse und Name des Repos aus der Git-Einstellung. Die Sperre sitzt an der einen Stelle, durch die alles zu GitHub geht. Steht so etwas in einem Bericht oder Kommentar, lehnt das Werkzeug das Absenden ab und sagt warum. Aus Problem-Meldungen nimmt es die Stelle heraus. Beim Kopieren, zum Beispiel für Discord, kommt eine Warnung, verhindern kann es das dort nicht.
 - **Eine Grenze:** Namen, die in vielen Berichten stehen („stnh“, „star-trek-new-horizons“), sperrt das Werkzeug allein nicht, sonst ginge fast nichts mehr hinaus. Mit dem Namen des Besitzers davor schon. Inhalte erkennt es nicht: Wer selbst eine Zeile aus dem Entwicklungsstand in einen Bericht tippt, wird nicht gewarnt.
 - **Der Entwicklungsstand lässt sich nicht als Ordner der Mod eintragen**, denn daraus entstehen Analysen, Berichte und Testmods. Sollen Entwickler ihn auch analysieren können, sagt es bitte, dann bräuchte es Fälle, die sich nicht melden lassen.
+
+### G250 (1.248.0)
+
+- **Links und rechts** je eine Quelle und ein Stand: Workshop, Zum Veröffentlichen, Beta, Entwicklungsstand. Mit Git-Verlauf stehen die letzten 30 Stände je Zweig in der Auswahl, sonst der Ordner, wie er daliegt. Ordner ohne Git, gemischt und zwei Git-Stände sind getestet. Zeilenenden zählen nicht als Unterschied.
+- **Commit-Texte:** Bei der Beta steht die Version der Mod da. Beim Entwicklungsstand stehen Datum, Zweig und Betreff.
+- **Es fehlt etwas:** Der Reiter sagt, welche Quelle fehlt, und führt zu den Ordnern. Er ist jetzt auch bei der öffentlichen Fassung zu sehen.
+- **„📋 Zusammenfassung …“** ist englisch und kurz: neu, entfernt, laut Status behoben, und was es nur in der Entwicklung gibt. Für das Letzte liest das Werkzeug die Beta als dritte Fassung mit. Ist eine Seite nicht öffentlich, kommt vor dem Kopieren eine Rückfrage, und im Text steht oben eine Warnung. **Als öffentlich zählt nur der Workshop**, auch die Beta nicht. Ist euch das zu streng, sagt es bitte.
+- **Berichte**, die eine geänderte Stelle nennen, stehen mit Nummer in der Spalte „Betrifft“ und im Text. Überall steht dabei, dass geändert nicht behoben heißt. Die Liste kommt vom letzten Abgleich.
+- **Entwicklungsstand:** Von so einem Vergleich bleibt keine Datei auf der Platte, und im Protokoll stehen weder Namen noch Commit-Texte.
+- **Nicht geprüft:** das echte Repo der Entwickler, dazu habe ich keinen Zugang.
+
+**Drei Vorschläge für weitere Angaben, nicht gebaut:**
+
+1. **Was zuerst testen?** Eine Reihenfolge der Änderungen nach Folgen: Events und Karten vor Texten, dazu alles, wozu es schon Berichte gab. Als Knopf „In den Testplan übernehmen“.
+2. **Wer hat es zuletzt geändert?** Bei einer Änderung den letzten Commit dazu nennen, mit Datum und Betreff. Nur bei Quellen mit Git, und beim Entwicklungsstand nie in der Zusammenfassung.
+3. **Fehlende Texte:** Neue Objekte ohne englischen oder deutschen Text gleich markieren. Das findet die Lokalisierung heute erst danach.

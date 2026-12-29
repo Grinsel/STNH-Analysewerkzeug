@@ -226,12 +226,10 @@
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": "Dodano do zgłoszenia błędu – pliki: {}, poprawki tekstu: {}",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": "Dodano do zgłoszenia błędu – pliki: {}, poprawki tekstu: {} – NIE wszystko jest oznaczone jako działające",
  "▶  Was ist neu?": "▶  Co nowego?",
- "Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht offen sein. Es zählen Versionen, die Fork schon geholt hat.": "Czyta tylko historię Git twojej bety – niczego nie zmienia, Fork nie musi być otwarty. Liczą się tylko wersje już pobrane przez Fork.",
  "Name": "Nazwa",
  "Änderung": "Zmiana",
  "Betrifft": "Dotyczy",
  "Vergleiche Versionen …": "Porównywanie wersji …",
- "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. {} Änderungen betreffen deine Fälle oder die Testmod (stehen oben).": "{} → {}: pliki: {}, nowe: {}, zmienione: {}, usunięte: {}. Zmiany dotyczące twoich spraw lub moda testowego: {} (na początku listy).",
  "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. Keine Änderung betrifft direkt deine Fälle oder die Testmod.": "{} → {}: pliki: {}, nowe: {}, zmienione: {}, usunięte: {}. Żadna zmiana nie dotyczy bezpośrednio twoich spraw ani moda testowego.",
  "Versionsvergleich {} → {} fertig (Text: debug\\versionen\\{}).": "Zakończono porównanie wersji {} → {} (tekst: debug\\versionen\\{}).",
  "Versionsvergleich fehlgeschlagen: {}": "Porównanie wersji nieudane: {}",
@@ -289,7 +287,6 @@
  "Die Testmod ist noch nicht eingerichtet.": "Mod testowy nie jest jeszcze skonfigurowany.",
  "Keine Änderungen gegenüber dem Original gefunden.": "Nie znaleziono zmian względem oryginału.",
  "Im Feld „Suggested fix“ steht schon etwas.\n\nJa = ersetzen\nNein = darunter anhängen\nAbbrechen = nichts tun": "Pole „Proponowana poprawka” zawiera już tekst.\n\nTak = zastąp\nNie = dopisz poniżej\nAnuluj = nic nie rób",
- "Im Mod-Ordner gibt es keinen Git-Verlauf (.git) – Vergleich nicht möglich.": "W folderze moda nie ma historii Git (.git) – porównanie niemożliwe.",
  "Mod-Versionen": "Wersje moda",
  "Bitte zwei verschiedene Versionen wählen.": "Wybierz dwie różne wersje.",
  "Neuester": "Najnowsza",
@@ -3405,5 +3402,7 @@
  "Eine neue Version ist da. Ein Klick zeigt, was neu ist. Eingespielt wird erst danach, wenn du willst.": "Jest nowa wersja. Kliknięcie pokazuje, co nowego. Instalacja następuje dopiero potem, jeśli chcesz.",
  "⬆ Neue Version {}": "⬆ Nowa wersja {}",
  "Mehr für die KI nachschlagen und nachprüfen": "Więcej wyszukiwania i sprawdzania dla AI",
- "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Imperium z zapisu gry, policzone tabele, porównanie z podstawową grą, długie pliki. Bez pytania AI."
+ "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.": "Imperium z zapisu gry, policzone tabele, porównanie z podstawową grą, długie pliki. Bez pytania AI.",
+ "⚙ Ordner eintragen …": "⚙ Podaj foldery …",
+ "📋 Zusammenfassung …": "📋 Podsumowanie …"
 }

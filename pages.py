@@ -47,8 +47,10 @@ import realms
 import report as rp
 import refuse
 import retested
+import role
 import settings
 import scriptedit
+import sides
 import stepkeys
 import signin
 import statuspush
@@ -2426,32 +2428,50 @@ class TestmodPage:
 # Mod-Versionen
 # ==========================================================================
 class NewsPage:
-    """Was ist neu zwischen zwei Beta-Versionen? Nach Definitionen, mit Bezug zu Fällen und Testmod."""
+    """Was ist zwischen zwei Fassungen der Mod anders? Nach Definitionen, mit Bezug zu Fällen, Berichten und Testmod. Jede Seite ist frei wählbar, siehe sides.py."""
+
+    HOW = "Liest nur, ändert nichts. Fork muss nicht offen sein, es zählen Versionen, die Fork schon geholt hat."
 
     def __init__(self, app, page: ttk.Frame):
         self.app = app
-        self.commits: list[tuple[str, str, str]] = []
+        self.sources: list[sides.Source] = []
+        self.stands: dict[str, list[sides.Stand]] = {}
+        self._looking = 0
+        self.summary = ""
         self.changes: list[modnews.Change] = []
         self.shown: list[modnews.Change] = []
+        self.pick: dict[str, tuple[ttk.Combobox, ttk.Combobox]] = {}
+        both = ttk.Frame(page)
+        both.pack(fill="x", pady=(0, 6))
+        for side, head in (("old", "Von:"), ("new", "bis:")):
+            ttk.Label(both, text=head).pack(side="left")
+            where, which = ttk.Combobox(both, state="readonly", width=19), ttk.Combobox(both, state="readonly", width=34)
+            where.pack(side="left", padx=4)
+            which.pack(side="left", padx=(0, 10))
+            where.bind("<<ComboboxSelected>>", lambda e, side=side: self._source_chosen(side))
+            which.log_name = "Stand"
+            which.log_value = lambda w=which: f"Nr. {w.current() + 1}"      # im Entwicklungsstand steht dort, was andere geschrieben haben
+            self.pick[side] = (where, which)
+        self.cmb_old, self.cmb_new = self.pick["old"][1], self.pick["new"][1]
+        self.btn = ttk.Button(both, text="▶  Was ist neu?", style="Accent.TButton", command=self.run)
+        self.btn.pack(side="left")
+        self.btn_copy = tip(ttk.Button(both, text="📋 Zusammenfassung …", command=self.copy, state="disabled"), "Kurz und auf Englisch, zum Beispiel für Discord")
+        self.btn_copy.pack(side="left", padx=6)
+        flow.Wrap(both, app.scale)
+        self.gone = ttk.Frame(page)                          # nur, wenn eine Fassung fehlt
+        ttk.Button(self.gone, text="⚙ Ordner eintragen …", style="Small.TButton", command=lambda: app.show_settings("folders")).pack(side="right", padx=(8, 0))
+        self.lbl_gone = app._wrapped(ttk.Label(self.gone, style="Muted.TLabel"))
+        self.lbl_gone.pack(side="left", fill="x", expand=True)
         top = ttk.Frame(page)
         top.pack(fill="x", pady=(0, 6))
-        ttk.Label(top, text="Von:").pack(side="left")
-        self.cmb_old = ttk.Combobox(top, state="readonly", width=30)
-        self.cmb_old.pack(side="left", padx=(4, 10))
-        ttk.Label(top, text="bis:").pack(side="left")
-        self.cmb_new = ttk.Combobox(top, state="readonly", width=30)
-        self.cmb_new.pack(side="left", padx=(4, 10))
-        self.btn = ttk.Button(top, text="▶  Was ist neu?", style="Accent.TButton", command=self.run)
-        self.btn.pack(side="left")
         self.var_hits = tk.BooleanVar(value=False)
         ttk.Checkbutton(top, text="nur was meine Fälle oder die Testmod betrifft", variable=self.var_hits,
-                        command=self.fill).pack(side="left", padx=12)
+                        command=self.fill).pack(side="left", padx=(0, 12))
         ttk.Label(top, text="Suche:").pack(side="left")
         self.var_search = tk.StringVar()
         ttk.Entry(top, textvariable=self.var_search, width=24).pack(side="left", padx=4)
         self.var_search.trace_add("write", lambda *_: self.fill())
-        self.var_sum = tk.StringVar(value="Liest nur den Git-Verlauf deiner Beta – ändert nichts, Fork muss nicht "
-                                          "offen sein. Es zählen Versionen, die Fork schon geholt hat.")
+        self.var_sum = tk.StringVar(value=self.HOW)
         app._wrapped(ttk.Label(page, textvariable=self.var_sum, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
         row = self._row_game = ttk.Frame(page)
         row.pack(fill="x", pady=(0, 6))
@@ -2470,6 +2490,7 @@ class NewsPage:
         self.tree = app._tree(left, [("kind", "Art", 70, False), ("name", "Name", 280, True),
                                      ("state", "Änderung", 110, False), ("need", "Neues Spiel?", 170, False), ("file", "Datei", 280, True),
                                      ("hint", "Betrifft", 260, True)], name="versions", picks=("kind", "state", "need", "hint"), count=True)
+        self.tree.log_ids = True                             # Namen aus dem Entwicklungsstand kommen nicht ins Protokoll
         self.tree.table.total = lambda: len(self.changes)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         ttk.Label(right, text="Unterschied (- alt, + neu)", style="Head.TLabel").pack(anchor="w")
@@ -2485,8 +2506,10 @@ class NewsPage:
 
     def forget(self):
         """Vergleich gehört zu einem anderen Mod-Ordner."""
-        self.commits, self.changes = [], []
-        for c in (self.cmb_old, self.cmb_new):
+        self.sources, self.stands, self.changes, self.summary = [], {}, [], ""
+        self._looking += 1
+        self.btn_copy.configure(state="disabled")
+        for c in (*self.pick["old"], *self.pick["new"]):
             c.configure(values=[])
             c.set("")
         self.app._set_text(self.txt, "")
@@ -2507,26 +2530,72 @@ class NewsPage:
             self.lbl_need.pack_forget()
 
     def refresh(self):
-        """Versionsliste laden; Vorgabe: zuletzt installierte Version -> aktuelle."""
-        mod = Path(self.app.var_mod.get())
-        if not (mod / ".git").is_dir():
-            self.var_sum.set("Im Mod-Ordner gibt es keinen Git-Verlauf (.git) – Vergleich nicht möglich.")
+        """Quellen und ihre Stände laden, im Hintergrund: Ein Ordner kann auf einer Platte liegen, die erst anlaufen muss."""
+        app = self.app
+        self._looking += 1
+        now, sources = self._looking, sides.found(app.editions(), app.cfg)
+
+        def work():
+            stands = {s.key: s.stands() for s in sources}
+            app.q.put(("callback", lambda: now == self._looking and self._loaded(sources, stands)))
+        threading.Thread(target=work, daemon=True).start()
+
+    def _loaded(self, sources: list[sides.Source], stands: dict[str, list[sides.Stand]]):
+        app, mod = self.app, Path(self.app.cfg["mod_root"])
+        for s in sources:
+            if s.root == mod and app.version and not stands[s.key][-1].short:
+                stands[s.key][-1].short = rp.mod_hash(app.version)
+        top = lambda st: next((x.sha for x in st.get(sides.BETA, ())), "")
+        same = top(self.stands) == top(stands)               # neue Beta geholt: wieder die Vorgabe zeigen
+        before, self.sources, self.stands = {k: self._chosen(k) if same else None for k in self.pick}, sources, stands
+        lost = sides.missing(sources, role.of(app.cfg) == role.DEV)
+        bad = [s.problem for s in sources if s.problem]
+        said = [tr(f"Noch nicht eingetragen oder nicht gefunden: {', '.join(tr(sides.NAMES[k]) for k in lost)}.")] if lost and len(sources) < 2 or role.of(app.cfg) == role.DEV and lost else []
+        if len(sources) == 1 and len(stands[sources[0].key]) < 2:
+            said.insert(0, tr("Zum Vergleichen braucht es zwei Fassungen oder eine mit Git-Verlauf."))
+        self.lbl_gone.configure(text=" ".join([*said, *(tr(b) for b in bad)]))
+        if said or bad:
+            self.gone.pack(fill="x", pady=(0, 6), before=self._row_game)
+        else:
+            self.gone.pack_forget()
+        for side in self.pick:
+            self.pick[side][0].configure(values=[tr(sides.NAMES[s.key]) for s in sources])
+        if not sources:
             return
-        try:
-            commits = modnews.Repo(mod / ".git").commits(12)
-        except Exception as exc:  # noqa: BLE001
-            self.var_sum.set(f"Git-Verlauf nicht lesbar: {exc}")
-            return
-        if not commits or commits == self.commits:
-            return
-        self.commits = commits
-        vals = [f"{v}  ({d})" for _, v, d in commits]
-        self.cmb_old.configure(values=vals)
-        self.cmb_new.configure(values=vals)
-        self.cmb_new.current(0)
-        shas = [c[0] for c in commits]
-        before = [s for _, s in vs.reflog(mod) if s in shas and s != shas[0]]
-        self.cmb_old.current(shas.index(before[-1]) if before else min(1, len(vals) - 1))
+        start = self._usual()
+        for side in self.pick:
+            s, st = before[side] or (None, None)
+            if s and s.key in stands and (at := next((n for n, x in enumerate(stands[s.key]) if x.sha == st.sha), None)) is not None:
+                self._set(side, s.key, at)
+            else:
+                self._set(side, *start[side])
+
+    def _usual(self) -> dict[str, tuple[str, int]]:
+        """Vorgabe. Mit Git-Verlauf: zuletzt installierte Version gegen die aktuelle. Sonst Workshop gegen das Neueste, was da ist."""
+        keys = [s.key for s in self.sources]
+        if sides.BETA in keys and len(shas := [x.sha for x in self.stands[sides.BETA] if x.sha]) > 1:
+            root = next(s.root for s in self.sources if s.key == sides.BETA)
+            before = [s for _, s in vs.reflog(root) if s in shas and s != shas[0]]
+            return {"old": (sides.BETA, shas.index(before[-1]) if before else 1), "new": (sides.BETA, 0)}
+        if len(keys) > 1:
+            return {"old": (keys[0], 0), "new": (keys[-1], 0)}
+        return {"old": (keys[0], min(1, len(self.stands[keys[0]]) - 1)), "new": (keys[0], 0)}
+
+    def _set(self, side: str, key: str, n: int):
+        where, which = self.pick[side]
+        where.current([s.key for s in self.sources].index(key))
+        which.configure(values=[x.label for x in self.stands[key]])
+        which.current(n)
+
+    def _source_chosen(self, side: str):
+        self._set(side, self.sources[self.pick[side][0].current()].key, 0)
+
+    def _chosen(self, side: str) -> tuple[sides.Source, sides.Stand] | None:
+        where, which = self.pick[side]
+        if where.current() < 0 or which.current() < 0 or where.current() >= len(self.sources):
+            return None
+        s = self.sources[where.current()]
+        return s, self.stands[s.key][which.current()]
 
     def _cases(self) -> list[tuple[str, set[str]]]:
         out = []
@@ -2547,16 +2616,19 @@ class NewsPage:
         return out
 
     def run(self):
-        self.refresh()
-        i, j = self.cmb_old.current(), self.cmb_new.current()
-        if i < 0 or j < 0 or i == j:
-            messagebox.showinfo("Mod-Versionen", "Bitte zwei verschiedene Versionen wählen.")
+        a, b = self._chosen("old"), self._chosen("new")
+        if not a or not b:
+            refuse.why(self.app, "Es gibt noch nichts zu vergleichen. Oben steht, welcher Ordner fehlt.")
             return
-        if i < j:                       # Liste ist neueste zuerst: „von“ muss die ältere sein
-            i, j = j, i
-            self.cmb_old.current(i)
-            self.cmb_new.current(j)
-        old, new = self.commits[i], self.commits[j]
+        if a[0] is b[0]:
+            i, j = self.cmb_old.current(), self.cmb_new.current()
+            if i == j:
+                messagebox.showinfo("Mod-Versionen", "Bitte zwei verschiedene Versionen wählen.")
+                return
+            if a[1].sha and b[1].sha and (self._times(a[0], a[1].sha), -i) > (self._times(b[0], b[1].sha), -j):      # „von“ muss die ältere sein
+                self.cmb_old.current(j)
+                self.cmb_new.current(i)
+                a, b = b, a
         app = self.app
         if app._beside and app.hindered():
             return
@@ -2564,39 +2636,67 @@ class NewsPage:
         t = tm.TestMod(mod)
         testfiles = [x["rel"] for x in t.status()] if t.exists else []
         testkeys = list(t.loc_entries()) if t.exists else []
-        cases = self._cases()
+        cases, rows = self._cases(), list(app.repo.links.values())
+        beta = next((s for s in self.sources if s.key == sides.BETA), None) if b[0].key == sides.DEV and a[0].key != sides.BETA else None
         app._set_busy(True, "Vergleiche Versionen …")
+        say = lambda m: app.q.put(("info", m))
 
         def begins() -> set[str]:
-            app.q.put(("info", "Sehe nach, welche Events beim Spielstart laufen …"))
-            return newgame.read_start_events(mod, modnews.definitions)
+            say("Sehe nach, welche Events beim Spielstart laufen …")
+            return newgame.read_start_events(b[0].root, modnews.definitions)
 
         def work():
             try:
-                ch, files = modnews.compare(modnews.Repo(mod / ".git"), old[0], new[0],
-                                            lambda m: app.q.put(("info", m)), begins)
+                ch, files = modnews.between(a[0].side(a[1]), b[0].side(b[1]), say, begins)
                 modnews.mark(ch, files, cases, testfiles, testkeys)
-                app.q.put(("callback", lambda: self._done(ch, files, old[1], new[1])))
+                reports = sides.touched(ch, rows)
+                for r, hit in reports:
+                    for c in hit:
+                        if (word := f"#{r['no']}") not in c.hint:
+                            c.hint = f"{c.hint} · {word}" if c.hint else f"Bericht {word}"
+                only = sides.not_yet(ch, beta.side(self.stands[sides.BETA][0])) if beta else None
+                app.q.put(("callback", lambda: self._done(ch, files, a, b, reports, only)))
             except Exception as exc:  # noqa: BLE001
-                err = f"Versionsvergleich fehlgeschlagen: {exc}"
+                err = "Versionsvergleich fehlgeschlagen" + ("." if sides.DEV in (a[0].key, b[0].key) else f": {exc}")      # die Meldung kann Namen von dort enthalten
                 app.q.put(("error", err))
         threading.Thread(target=work, daemon=True).start()
 
-    def _done(self, ch, files, old, new):
+    def _times(self, source: sides.Source, sha: str) -> float:
+        return source.repo.commit(sha)["time"]
+
+    def _done(self, ch, files, a, b, reports=(), only=None):
         self.changes = ch
+        old, new = sides.title(*a), sides.title(*b)
+        secret = tuple(dict.fromkeys(sides.ENGLISH[s.key] for s, _ in (a, b) if not s.public))
+        self.summary = sides.summary(ch, sides.title(*a, True), sides.title(*b, True), reports, secret, only, lambda st: next((e for e, d in pullcase.STATUS.items() if d == st), "reported"))
+        self.secret = secret
+        self.btn_copy.configure(state="normal")
         text = modnews.report(ch, old, new)
+        if reports:
+            text = tr("Berichte, die eine geänderte Stelle nennen. Geändert heißt nicht behoben:") + "\n" + "\n".join(f"  #{r['no']} {r['title']} ({tr(r.get('status') or '–')}): {', '.join(dict.fromkeys(c.name for c in hit[:5]))}" for r, hit in reports[:40]) + "\n\n" + text
         n = {s: sum(c.state == s for c in ch) for s in ("neu", "geändert", "entfernt")}
         hits = sum(1 for c in ch if c.hint)
-        self.var_sum.set(f"{old} → {new}: {len(files)} Dateien, " + ", ".join(f"{v} {k}" for k, v in n.items()) +
-                         (f". {hits} Änderungen betreffen deine Fälle oder die Testmod (stehen oben)." if hits else
-                          ". Keine Änderung betrifft direkt deine Fälle oder die Testmod."))
+        self.var_sum.set(" ".join(tr(x) for x in (f"{old} → {new}: {len(files)} Dateien, " + ", ".join(f"{v} {k}" for k, v in n.items()) +
+                         (f". {hits} Änderungen betreffen deine Fälle, Berichte oder die Testmod (stehen oben)." if hits else
+                          ". Keine Änderung betrifft direkt deine Fälle oder die Testmod."), "" if self.app.repo.when else "Berichte aus dem Berichte-Repo sind nicht dabei: Es wurde noch nie abgeglichen („Meldungen“, „Abgleichen“).") if x))
         self.show_need()
         self.fill()
         self.app._set_text(self.txt, text)
+        if sides.DEV in (a[0].key, b[0].key):                # davon bleibt nichts auf der Platte, und im Protokoll steht nur, dass verglichen wurde
+            self.app._set_busy(False, "Versionsvergleich mit dem Entwicklungsstand fertig.")
+            return
         out = self.app.journal.base / "versionen"
         out.mkdir(parents=True, exist_ok=True)
-        (out / f"{old}_{new}.txt").write_text(text, encoding="utf-8")
-        self.app._set_busy(False, f"Versionsvergleich {old} → {new} fertig (Text: debug\\versionen\\{old}_{new}.txt).")
+        name = "_".join(re.sub(r"\W+", "-", x) for x in (old, new))
+        (out / f"{name}.txt").write_text(text, encoding="utf-8")
+        self.app._set_busy(False, f"Versionsvergleich {old} → {new} fertig (Text: debug\\versionen\\{name}.txt).")
+
+    def copy(self):
+        """Vor dem Kopieren zu sehen, denn es geht an andere. Mit Warnung, wenn eine Seite nicht öffentlich ist."""
+        if self.secret and not messagebox.askyesno("Nicht öffentlich", f"Der Vergleich enthält Angaben aus einer Quelle, die nicht jeder sehen darf: {', '.join(self.secret)}.\n\nBitte nur dort einfügen, wo das alle wissen dürfen, nicht in einem öffentlichen Kanal. Trotzdem kopieren?", icon="warning", default="no"):
+            return
+        self.app._set_text(self.txt, self.summary)
+        self.app.copy_str(self.summary)
 
     def fill(self):
         term = self.var_search.get().strip().lower()
