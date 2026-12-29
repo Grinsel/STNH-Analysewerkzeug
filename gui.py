@@ -1156,7 +1156,8 @@ class App(tk.Tk):
         for engine, badge in self.badges.items():
             self.badge_tips[engine] = tip(badge.configure(cursor="hand2") or badge, "")._tip
             badge.bind("<Button-1>", lambda e, engine=engine: setupwin.show(self, engine if engine == ais.CHATGPT else aibutton.lacks(self, engine) or engine))
-        logf.bind("<Configure>", lambda e: e.widget is logf and self.fit_badges(), add="+")
+        for seq in ("<Configure>", "<Map>"):                 # auch, wenn das Fenster erst später zu sehen ist
+            logf.bind(seq, lambda e: e.widget is logf and self.fit_badges(), add="+")
         self._wrapped(ttk.Label(logf, textvariable=self.var_info, style="Muted.TLabel")).pack(side="left", fill="x", expand=True)
         self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Protokoll“
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
