@@ -59,6 +59,16 @@ class Words(unittest.TestCase):
         role.keep({"dev_root": str(two)})
         self.assertTrue(role.told("hidden-mod-dev"))
 
+    def test_a_strange_mod_never_leads_to_another_computer(self):
+        two = self.dir / "fremd"
+        two.mkdir()
+        for to in ("//evil.example/share/x", "\\\\evil.example\\share\\x"):
+            (two / ".git").write_text(f"gitdir: {to}\n", encoding="utf-8")
+            with mock.patch.object(Path, "resolve", side_effect=AssertionError("nachgesehen")):
+                self.assertIsNone(role.git_config(two))
+        (self.dev / ".git" / "commondir").write_text("//evil.example/share\n", encoding="utf-8")
+        self.assertIsNone(role.git_config(self.dev))
+
     def test_it_never_leaves_through_github(self):
         role.keep({"dev_root": str(self.dev)})
         a = signin.Account(mock.Mock(read=lambda: {"token": "t", "login": "x"}))
