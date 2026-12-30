@@ -175,8 +175,8 @@ class More(ttk.Menubutton):
         self.menu = tk.Menu(self, tearoff=False, postcommand=self.fill)
         self.configure(menu=self.menu)
         self.gate = lambda: bool(self.rest())
-        app.ai_parts.append(self)
-        self.bind("<Destroy>", lambda e: e.widget is self and self in app.ai_parts and app.ai_parts.remove(self), add="+")
+        app.ai_menus.append(self)
+        self.bind("<Destroy>", lambda e: e.widget is self and self in app.ai_menus and app.ai_menus.remove(self), add="+")
 
     def rest(self) -> list[str]:
         return [e for e in ais.order(self.app) if e != self.button.needs and ais.there(self.app, e)]
@@ -187,9 +187,6 @@ class More(ttk.Menubutton):
         m.configure(bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"], disabledforeground=p["muted"])
         for e in self.rest():
             m.add_command(label=f"{'🖥' if ais.local(e) else '☁'}  {tr(self.words)} ({named(e)})", command=lambda e=e: self.go(e), state=str(self.button.want))
-
-    def follow(self) -> None:
-        self.show()
 
     def show(self) -> None:
         self.app.shelf.look(self)
