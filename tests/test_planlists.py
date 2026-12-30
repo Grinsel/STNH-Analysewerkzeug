@@ -360,7 +360,9 @@ class Overview(AppCase):
         win.note.event_generate("<ButtonPress-1>", x=5, y=5)                                    # daneben
         self.assertFalse(p.open)
         p.show(win.btn_lists)
-        win.event_generate("<Escape>")
+        p.tree.focus_force()
+        self.app.update()
+        p.tree.event_generate("<Escape>")
         self.app.update()
         self.assertEqual((p.open, win.winfo_exists()), (False, 1))                              # Esc schließt erst die Auswahl, nicht das Fenster
 
