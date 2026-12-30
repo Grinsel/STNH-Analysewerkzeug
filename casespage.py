@@ -150,7 +150,7 @@ class CasesPage:
         self.dots = glance.Dots(self.tree, "result", int(10 * app.scale), lambda i: glance.colour(self.shown[i].level, app.dark) if i in self.shown and self.shown[i].level else "")
         self.pills = look.Pills(app, self.tree, "status", lambda i: (self.shown[i].status, self._status(self.shown[i])) if i in self.shown else ("", ""))
         self.var_hint = tk.StringVar()
-        app._wrapped(ttk.Label(page, textvariable=self.var_hint)).pack(fill="x", pady=(4, 0))
+        app._wrapped(ttk.Label(page, textvariable=self.var_hint)).pack(side="bottom", fill="x", pady=(4, 0), before=page.pack_slaves()[-1])      # vor der Tabelle: Wird es eng, gibt sie nach
         self.relabel(0)
 
     MARK_AI = "Fälle markieren (mehrere: Strg oder Umschalt + Klick), dann erscheinen hier Status setzen, Tags, Analysieren, Vorsortieren und Zusammenlegen."
