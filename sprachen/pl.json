@@ -2170,7 +2170,6 @@
  "⚠ Das gibt es dort vielleicht schon: Nr. {}, {} ({})": "⚠ To może już tam być: nr {}, {} ({})",
  "Angemeldet als {}.": "Zalogowano jako {}.",
  "Nicht angemeldet. Das Werkzeug zeigt dir einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie.": "Nie zalogowano. Narzędzie pokazuje kod, który wpisujesz na GitHub w przeglądarce. Nigdy nie widzi twojego hasła.",
- "Abmelden": "Wyloguj",
  "Bei GitHub anmelden": "Zaloguj się do GitHub",
  "Abgemeldet. Der Zugang ist von diesem PC gelöscht. Bei GitHub lässt er sich unter Settings → Applications widerrufen.": "Wylogowano. Dostęp usunięto z tego PC. Na GitHub możesz go cofnąć w Settings → Applications.",
  "Hole einen Code …": "Pobieranie kodu …",
@@ -3845,5 +3844,6 @@
  "Alle übernehmen": "Przejmij wszystkie",
  "↩ Rückgängig": "↩ Cofnij",
  "Neu für dich": "Nowe dla ciebie",
- "Bitte entscheiden": "Zdecyduj"
+ "Bitte entscheiden": "Zdecyduj",
+ "Von GitHub abmelden": "Wyloguj z GitHuba"
 }

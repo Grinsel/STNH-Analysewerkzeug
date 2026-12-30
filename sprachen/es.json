@@ -2170,7 +2170,6 @@
  "⚠ Das gibt es dort vielleicht schon: Nr. {}, {} ({})": "⚠ Puede que esto ya esté allí: n.º {}, {} ({})",
  "Angemeldet als {}.": "Sesión iniciada como {}.",
  "Nicht angemeldet. Das Werkzeug zeigt dir einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie.": "Sin sesión iniciada. La herramienta te muestra un código que introduces en GitHub desde el navegador. Nunca ve tu contraseña.",
- "Abmelden": "Cerrar sesión",
  "Bei GitHub anmelden": "Iniciar sesión en GitHub",
  "Abgemeldet. Der Zugang ist von diesem PC gelöscht. Bei GitHub lässt er sich unter Settings → Applications widerrufen.": "Sesión cerrada. El acceso se ha borrado de este PC. En GitHub puedes revocarlo en Settings → Applications.",
  "Hole einen Code …": "Obteniendo un código …",
@@ -3845,5 +3844,6 @@
  "Alle übernehmen": "Aceptar todos",
  "↩ Rückgängig": "↩ Deshacer",
  "Neu für dich": "Nuevo para ti",
- "Bitte entscheiden": "Decide, por favor"
+ "Bitte entscheiden": "Decide, por favor",
+ "Von GitHub abmelden": "Cerrar sesión de GitHub"
 }

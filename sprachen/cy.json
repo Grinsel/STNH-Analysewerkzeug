@@ -2170,7 +2170,6 @@
  "⚠ Das gibt es dort vielleicht schon: Nr. {}, {} ({})": "⚠ Gall hyn fod yno eisoes: rhif {}, {} ({})",
  "Angemeldet als {}.": "Wedi mewngofnodi fel {}.",
  "Nicht angemeldet. Das Werkzeug zeigt dir einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie.": "Heb fewngofnodi. Mae'r offeryn yn dangos cod i ti ei roi i GitHub yn y porwr. Dydy e byth yn gweld dy gyfrinair.",
- "Abmelden": "Allgofnodi",
  "Bei GitHub anmelden": "Mewngofnodi i GitHub",
  "Abgemeldet. Der Zugang ist von diesem PC gelöscht. Bei GitHub lässt er sich unter Settings → Applications widerrufen.": "Wedi allgofnodi. Dilëwyd y mynediad o'r cyfrifiadur hwn. Ar GitHub gelli ei ddiddymu o dan Settings → Applications.",
  "Hole einen Code …": "Yn nôl cod …",
@@ -3845,5 +3844,6 @@
  "Alle übernehmen": "Derbyn popeth",
  "↩ Rückgängig": "↩ Dadwneud",
  "Neu für dich": "Newydd i ti",
- "Bitte entscheiden": "Penderfyna"
+ "Bitte entscheiden": "Penderfyna",
+ "Von GitHub abmelden": "Allgofnodi o GitHub"
 }

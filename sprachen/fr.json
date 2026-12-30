@@ -2170,7 +2170,6 @@
  "⚠ Das gibt es dort vielleicht schon: Nr. {}, {} ({})": "⚠ Cela y est peut-être déjà : n° {}, {} ({})",
  "Angemeldet als {}.": "Connecté en tant que {}.",
  "Nicht angemeldet. Das Werkzeug zeigt dir einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie.": "Non connecté. L’outil t’affiche un code que tu saisis sur GitHub dans le navigateur. Il ne voit jamais ton mot de passe.",
- "Abmelden": "Se déconnecter",
  "Bei GitHub anmelden": "Se connecter à GitHub",
  "Abgemeldet. Der Zugang ist von diesem PC gelöscht. Bei GitHub lässt er sich unter Settings → Applications widerrufen.": "Déconnecté. L’accès est supprimé de ce PC. Sur GitHub, tu peux le révoquer sous Settings → Applications.",
  "Hole einen Code …": "Obtention d’un code …",
@@ -3845,5 +3844,6 @@
  "Alle übernehmen": "Tout reprendre",
  "↩ Rückgängig": "↩ Annuler l’action",
  "Neu für dich": "Nouveau pour toi",
- "Bitte entscheiden": "À décider"
+ "Bitte entscheiden": "À décider",
+ "Von GitHub abmelden": "Se déconnecter de GitHub"
 }

@@ -280,7 +280,7 @@ Jos kehittäjä kirjoittaa foorumilla viestisi alle, liitä hänen tekstinsä ko
 
 Valintaruutu **Myös raporttivarastoon** on kohdan ”Vaatii uuden pelin” vieressä. Kun se on rastitettu, esikatselu avautuu heti, kun olet kirjannut viestin linkin ja painanut Enter. Muuten linkin alla lukee ”Se on foorumilla. Myös raporttirepoon?” ja sen vieressä **🌐 Esikatsele ja ilmoita …**. Saman ikkunan avaa **🌐 Ilmoita raporttirepoon …** pakettikansion alla. Kirjautuminen ja lähetys toimivat kuten [aloittelijan ohjeessa](anfaenger.md#lopuksi-raporttivarasto). Lisäksi:
 
-- Älä koskaan syötä koodia, jonka joku muu on lähettänyt sinulle. Kirjautumistieto on Windowsin tunnistetietojen säilössä, ja **Kirjaudu ulos** poistaa sen.
+- Älä koskaan syötä koodia, jonka joku muu on lähettänyt sinulle. Kirjautumistieto on Windowsin tunnistetietojen säilössä, ja **Kirjaudu ulos GitHubista** poistaa sen.
 - Ennen raportin luomista työkalu katsoo GitHubista, onko tälle viestille jo raportti. Silloin se ei luo toista, vaan vain muistaa linkin. Jos tarkistus epäonnistuu, mitään ei ilmoiteta. Sen jälkeen tapauksessa lukee ”✓ Foorumilla ja repossa” ja molemmat linkit.
 - Jos linkkisi takana olevan raportin on kirjoittanut joku muu, työkalu kysyy: Oletko se sinä? ”Kyllä” muistaa nimen, jos raportti on tuotu Discordista, eikä kysy enää koskaan. Jos kyse on vain samasta virheestä, tapaus pysyy siihen yhdistettynä. Jos linkki oli väärä, tapaus on sen jälkeen taas luonnos. Ennen vastaustasi sinne ei mene tilaa. Nimesi ovat kohdassa **⚙ Asetukset** → **Viestit** → **Nimesi vanhemmissa raporteissa**.
 - Jos tapaus on jo pidemmällä kuin ”ilmoitettu” ja sinulla on repossa oikeudet, tila menee halutessasi heti mukaan kommenttina. Näytönohjain ja muisti menevät mukaan, jos ne ovat vikaraportissa.

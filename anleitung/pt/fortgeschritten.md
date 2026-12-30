@@ -280,7 +280,7 @@ O [repo de relatórios](https://spock55000.github.io/stnh-reports/) é a coleç�
 
 A caixa **Também no repo de relatórios** fica ao lado de “Precisa de um novo jogo”. Com ela marcada, a prévia se abre assim que você colar o link da postagem e apertar Enter. Senão, abaixo do link aparece “Está no fórum. Também no repo de relatórios?” com **🌐 Prévia e relatar …**. A mesma janela é aberta por **🌐 Relatar no repositório de relatórios …**, abaixo da pasta do pacote. O login e o envio funcionam como no [guia para iniciantes](anfaenger.md#por-fim-o-repo-de-relatórios). Além disso:
 
-- Nunca digite um código que outra pessoa mandou para você. O acesso fica no cofre de credenciais do Windows, e **Sair** o apaga.
+- Nunca digite um código que outra pessoa mandou para você. O acesso fica no cofre de credenciais do Windows, e **Sair do GitHub** o apaga.
 - Antes de criar, a ferramenta verifica no GitHub se essa postagem já tem um relatório. Se tiver, ela não cria outro e só guarda o link. Se a verificação falhar, nada é relatado. Depois, o caso mostra “✓ No fórum e no repo” com os dois links.
 - Se outra pessoa escreveu o relatório que está atrás do seu link, a ferramenta pergunta: é você? Um “Sim” guarda o nome se o relatório veio do Discord e nunca mais pergunta. Se for só o mesmo erro, o caso continua ligado a ele. Se o link estava errado, o caso volta a ser um rascunho. Até você responder, nenhum status vai para lá. Seus nomes ficam em **⚙ Configurações** → **Relatórios**, em **Seu nome em relatórios antigos**.
 - Se o caso já estiver além de “relatado” e você tiver permissão no repo, o status também vai, se quiser, como comentário. A placa de vídeo e a memória RAM vão junto se estiverem no relatório de bug.

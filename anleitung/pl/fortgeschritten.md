@@ -280,7 +280,7 @@ Jeśli deweloper odpisze na forum pod twoim postem, wklej jego tekst w **💬 De
 
 Pole **Też do repozytorium zgłoszeń** stoi obok „Wymaga nowej gry”. Gdy jest zaznaczone, podgląd otwiera się po wpisaniu linku do posta i naciśnięciu Enter. W przeciwnym razie pod linkiem jest „Jest na forum. Dodać też do repozytorium zgłoszeń?” z przyciskiem **🌐 Podgląd i zgłoszenie …**. To samo okno otwiera **🌐 Zgłoś do repozytorium zgłoszeń …** pod folderem paczki. Logowanie i wysyłanie działają jak w [instrukcji dla początkujących](anfaenger.md#na-koniec-repozytorium-zgłoszeń). Dodatkowo:
 
-- Nigdy nie wpisuj kodu, który przysłał ci ktoś inny. Dostęp leży w magazynie poświadczeń Windows, **Wyloguj** go usuwa.
+- Nigdy nie wpisuj kodu, który przysłał ci ktoś inny. Dostęp leży w magazynie poświadczeń Windows, **Wyloguj z GitHuba** go usuwa.
 - Przed utworzeniem narzędzie sprawdza na GitHub, czy do tego posta należy już jakieś zgłoszenie. Wtedy nie tworzy drugiego i zapamiętuje tylko link. Jeśli sprawdzenie się nie uda, nic nie jest zgłaszane. Potem przy sprawie widać „✓ Na forum i w repo” z oboma linkami.
 - Jeśli zgłoszenie pod twoim linkiem napisał ktoś inny, narzędzie pyta: czy to ty? „Tak” zapamiętuje nazwę, jeśli zgłoszenie pochodzi z Discorda, i nigdy więcej nie pyta. Jeśli to tylko ten sam błąd, sprawa pozostaje z nim połączona. Jeśli link był zły, sprawa staje się znowu szkicem. Dopóki nie odpowiesz, żaden status tam nie trafi. Twoje nazwy są w **⚙ Ustawienia** → **Komunikaty** przy **Twoja nazwa w starszych zgłoszeniach**.
 - Jeśli sprawa jest już dalej niż „zgłoszone” i masz uprawnienia w repo, status może od razu pójść jako komentarz. Karta graficzna i pamięć RAM idą razem, jeśli są w zgłoszeniu błędu.

@@ -8683,10 +8683,6 @@
   "en": "Not signed in. The tool shows you a code that you enter at GitHub in the browser. It never sees your password.",
   "fi": "Et ole kirjautunut. Työkalu näyttää koodin, jonka syötät GitHubissa selaimessa. Se ei koskaan näe salasanaasi."
  },
- "Abmelden": {
-  "en": "Sign out",
-  "fi": "Kirjaudu ulos"
- },
  "Bei GitHub anmelden": {
   "en": "Sign in to GitHub",
   "fi": "Kirjaudu GitHubiin"
@@ -15882,5 +15878,21 @@
  "Klappt die Auswahl zu. Die Haken gelten sofort und bleiben gemerkt.": {
   "en": "Closes the selection. The ticks apply at once and are remembered.",
   "fi": "Sulkee valinnan. Valinnat ovat voimassa heti ja ne muistetaan."
+ },
+ "Von GitHub abmelden": {
+  "en": "Sign out of GitHub",
+  "fi": "Kirjaudu ulos GitHubista"
+ },
+ "Löscht den Zugang zu GitHub von diesem PC. Deine Fälle bleiben.": {
+  "en": "Deletes the access to GitHub from this PC. Your cases stay.",
+  "fi": "Poistaa pääsyn GitHubiin tältä koneelta. Tapauksesi säilyvät."
+ },
+ "Zeigt dir einen Code, den du im Browser bei GitHub eingibst. Dein Passwort sieht das Werkzeug nie.": {
+  "en": "Shows you a code to enter at GitHub in the browser. The tool never sees your password.",
+  "fi": "Näyttää koodin, jonka syötät GitHubiin selaimessa. Työkalu ei koskaan näe salasanaasi."
+ },
+ "Von GitHub abmelden?\n\nDer Zugang wird von diesem PC gelöscht, zum Senden musst du dich dann neu anmelden. Deine Fälle bleiben.": {
+  "en": "Sign out of GitHub?\n\nThe access is deleted from this PC, you then have to sign in again to send something. Your cases stay.",
+  "fi": "Kirjaudutaanko ulos GitHubista?\n\nPääsy poistetaan tältä koneelta, ja lähettämistä varten sinun on kirjauduttava uudelleen. Tapauksesi säilyvät."
  }
 }

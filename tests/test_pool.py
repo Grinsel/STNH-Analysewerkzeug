@@ -194,6 +194,15 @@ class InTheTool(AppCase):
         self.assertEqual((w.tree.set("10 1.1", "who"), w.tree.set("10 1.1", "state"), w.todo), ("Tester (du)", pool.TESTING, {}))
         w.close()
 
+    def test_signing_out_is_far_from_the_other_buttons(self):
+        w = self.open()
+        w.deiconify()
+        for _ in range(8):
+            w.update()
+        out = w.btn_sign
+        self.assertLess(out.winfo_rootx() + out.winfo_width(), min(b.winfo_rootx() for b in (w.btn, *(x for x in w.btn.master.winfo_children() if x.cget("text") == "Schließen"))))
+        w.close()
+
     def test_someone_began_in_the_meantime(self):
         """Vor dem Senden wird noch einmal nachgesehen. Es sagt es, hält aber nicht auf."""
         rows = [row()]

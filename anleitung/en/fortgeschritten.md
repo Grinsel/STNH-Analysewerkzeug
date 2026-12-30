@@ -280,7 +280,7 @@ The [report repo](https://spock55000.github.io/stnh-reports/) is the public coll
 
 The tick **Also to the report repo** is next to “Needs a new game”. With it, the preview opens as soon as you have entered the link to the post and pressed Enter. Otherwise, below the link you see “It is in the forum. Also into the report repo?” with **🌐 Preview and report …**. The same window is opened by **🌐 Report to the reports repo …** below the package folder. Signing in and sending work as in the [guide for beginners](anfaenger.md#finally-the-report-repo). In addition:
 
-- Never enter a code that someone else has sent you. The access is stored in the Windows credential store, and **Sign out** deletes it.
+- Never enter a code that someone else has sent you. The access is stored in the Windows credential store, and **Sign out of GitHub** deletes it.
 - Before creating anything, the tool checks on GitHub whether a report already belongs to this post. If so, it doesn't create a second one and only remembers the link. If the check fails, nothing is reported. Afterwards the case shows “✓ In the forum and in the repo” with both links.
 - If someone else wrote the report behind your link, the tool asks: Is that you? A “Yes” remembers the name if the report was imported from Discord, and never asks again. If it is only the same bug, the case stays linked to it. If the link was wrong, the case is a draft again afterwards. Until you answer, no status goes there. Your names are under **⚙ Settings** → **Messages** at **Your name in older reports**.
 - If the case is already further than “reported” and you have rights in the repo, the status can go along straight away as a comment if you wish. Graphics card and RAM go along if they are in the bug report.

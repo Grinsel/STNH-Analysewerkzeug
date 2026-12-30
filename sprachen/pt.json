@@ -2170,7 +2170,6 @@
  "⚠ Das gibt es dort vielleicht schon: Nr. {}, {} ({})": "⚠ Isto talvez já esteja lá: nº {}, {} ({})",
  "Angemeldet als {}.": "Conectado como {}.",
  "Nicht angemeldet. Das Werkzeug zeigt dir einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie.": "Não conectado. A ferramenta mostra um código que você digita no GitHub, no navegador. Ela nunca vê sua senha.",
- "Abmelden": "Sair",
  "Bei GitHub anmelden": "Entrar no GitHub",
  "Abgemeldet. Der Zugang ist von diesem PC gelöscht. Bei GitHub lässt er sich unter Settings → Applications widerrufen.": "Você saiu. O acesso foi excluído deste PC. No GitHub, você pode revogá-lo em Settings → Applications.",
  "Hole einen Code …": "Obtendo um código …",
@@ -3845,5 +3844,6 @@
  "Alle übernehmen": "Aceitar todos",
  "↩ Rückgängig": "↩ Desfazer",
  "Neu für dich": "Novo para você",
- "Bitte entscheiden": "Decida, por favor"
+ "Bitte entscheiden": "Decida, por favor",
+ "Von GitHub abmelden": "Sair do GitHub"
 }

@@ -2170,7 +2170,6 @@
  "⚠ Das gibt es dort vielleicht schon: Nr. {}, {} ({})": "⚠ Возможно, там это уже есть: № {}, {} ({})",
  "Angemeldet als {}.": "Вход выполнен как {}.",
  "Nicht angemeldet. Das Werkzeug zeigt dir einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie.": "Вход не выполнен. Программа покажет код, который нужно ввести на GitHub в браузере. Твоего пароля она никогда не видит.",
- "Abmelden": "Выйти",
  "Bei GitHub anmelden": "Войти в GitHub",
  "Abgemeldet. Der Zugang ist von diesem PC gelöscht. Bei GitHub lässt er sich unter Settings → Applications widerrufen.": "Выход выполнен. Доступ удалён с этого ПК. На GitHub его можно отозвать в Settings → Applications.",
  "Hole einen Code …": "Получение кода …",
@@ -3845,5 +3844,6 @@
  "Alle übernehmen": "Принять все",
  "↩ Rückgängig": "↩ Отменить",
  "Neu für dich": "Новое для тебя",
- "Bitte entscheiden": "Нужно решить"
+ "Bitte entscheiden": "Нужно решить",
+ "Von GitHub abmelden": "Выйти из GitHub"
 }

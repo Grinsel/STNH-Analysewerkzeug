@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.294.0",
+  "datum": "30.12.2026",
+  "de": [
+   "GitHub: Der Knopf heißt jetzt „Von GitHub abmelden“ und steht klein hinter deinem Namen, nicht mehr über „Schließen“. Vor dem Abmelden fragt das Werkzeug."
+  ],
+  "en": [
+   "GitHub: the button is now called “Sign out of GitHub” and sits small behind your name, no longer above “Close”. The tool asks before signing you out."
+  ],
+  "fi": [
+   "GitHub: painikkeen nimi on nyt ”Kirjaudu ulos GitHubista”, ja se on pienenä nimesi perässä, ei enää ”Sulje”-painikkeen yllä. Työkalu kysyy ennen uloskirjautumista."
+  ]
+ },
+ {
   "version": "1.293.0",
   "datum": "30.12.2026",
   "de": [
