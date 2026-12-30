@@ -78,10 +78,10 @@ class Panel(ttk.Frame):
         flow.Wrap(low, s)
         self.lbl = app._wrapped(ttk.Label(self, style="Muted.TLabel"))
         self.lbl.pack(side="bottom", fill="x", pady=(4, 0))
-        self.tree = app._tree(self, self.COLUMNS, name="mods", picks=("kind",))
+        self.tree = app._tree(self, self.COLUMNS, name="mods", picks=("kind",), wide=False)
         self.tree.log_ids = True                             # Pfade und Namen gehören nicht ins Protokoll
         self.tree.configure(height=4)
-        hold = self.tree.master                              # lange Pfade sollen das Fenster nicht breiter machen, die Tabelle rollt waagerecht
+        hold = self.tree.master                              # lange Pfade sollen das Fenster nicht breiter machen, der ganze steht unter der Tabelle
         hold.configure(width=int(740 * s), height=int(170 * s))
         hold.pack_propagate(False)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look())
@@ -124,6 +124,7 @@ class Panel(ttk.Frame):
             b.configure(state="normal" if on else "disabled")
         f = one and self.fact(one)
         said = "" if not f else tr("Diesen Ordner gibt es nicht mehr.") if f.why == "-" else f"{tr('Vorschlag')}: {tr(modlist.KINDS[f.kind])}. {tr(f.why)}" if f.kind and not one["kind"] else tr(f.why) if not one["kind"] else ""
+        said = f"{one['path']}\n{said}".strip() if one else said      # in der schmalen Spalte ist er oft abgeschnitten
         self.lbl.configure(text=said if one else "Markiere eine Zeile, um sie zu ändern." if self.rows else "Noch keine Fassung eingetragen. „＋ Ordner …“ nimmt die erste auf.")
 
     # ---------- Nachsehen, neben dem Fenster ----------
