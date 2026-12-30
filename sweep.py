@@ -36,6 +36,7 @@ import costs
 import councilors
 import councilstat
 import jobnames
+import flow
 import followup
 import lang
 import nature
@@ -592,6 +593,8 @@ class Window(tk.Toplevel):
         self.btn_judge.pack(side="left", padx=(0, 6))
         self.var_count = tk.StringVar(self)
         ttk.Label(low, textvariable=self.var_count, style="Muted.TLabel").pack(side="left", padx=10)
+        for x in (row, find, low):                           # im schmalen Fenster brechen die Reihen um, sonst wären Knöpfe abgeschnitten
+            flow.Wrap(x, s)
         self.txt = app._textbox(f, height=9)
         self.txt.master.pack(side="bottom", fill="x", pady=(8, 0))
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))

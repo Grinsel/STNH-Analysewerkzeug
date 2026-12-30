@@ -445,6 +445,18 @@ class WithoutLocal(InTheTool):
         self.wait()
         self.assertEqual((set(self.far), {g.whose for g in win.found if g.says}), ({"claude"}, {"Claude"}))
 
+    def test_no_button_is_cut_off_in_a_narrow_window(self):
+        win, s = self.win, self.app.scale
+        win.minsize(1, 1)
+        win.geometry(f"{int(860 * s)}x{int(700 * s)}+0+0")
+        win.deiconify()
+        for _ in range(12):
+            win.update()
+        for b in (win.btn_sure, win.btn_ai, win.more_ai, win.btn_stop, win.btn_bundle, win.btn_claude, win.more_claude, win.btn_judge, win.btn_make, win.btn_one):
+            self.assertTrue(b.winfo_viewable(), b.cget("text"))
+            self.assertGreaterEqual(b.winfo_width(), b.winfo_reqwidth(), b.cget("text"))
+            self.assertLessEqual(b.winfo_y() + b.winfo_height(), b.master.winfo_height() + 1, b.cget("text"))
+
     def test_an_ai_that_is_not_ready_is_grey_and_explains_itself(self):
         app, win = self.app, self.win
         app.cfg["ai_order"], app.codex_state, app.engines_known = ["claude", "gemini", "chatgpt"], "missing", True
