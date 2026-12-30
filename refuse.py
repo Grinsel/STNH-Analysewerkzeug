@@ -23,7 +23,7 @@ class Note(tk.Toplevel):
         p, self.text = app.pal, text
         self.configure(bg=p[colour])
         self.lbl = tk.Label(self, text=tr(text), bg=p["field"], fg=p["fg"], font=("Segoe UI", 10), padx=12, pady=8, justify="left", wraplength=int(420 * app.scale))
-        self.lbl.pack(padx=2, pady=2, fill="x")
+        self.lbl.pack(padx=2, pady=(2, 0 if way else 2), fill="x")
         self.btn = None
         if way:
             row = tk.Frame(self, bg=p["field"])
