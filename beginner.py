@@ -39,6 +39,7 @@ class BeginnerPage(ttk.Frame):
     def __init__(self, app):
         super().__init__(app, padding=(24, 14))
         self.app, self.step, self._clock = app, 0, None
+        self._offered = ""                              # Fall, zu dem die Vorschau fürs Berichte-Repo schon einmal aufging
         self._events: list[tuple[str, str]] = []
         self._searched = ""                             # Eingaben der letzten Suche
         self._shown = ("", "")                          # was der offene Fall schon enthält (Beschreibung, Text aus dem Spiel)
@@ -226,12 +227,10 @@ class BeginnerPage(ttk.Frame):
         self.with_forum += [row, key, ask]
         row = ttk.Frame(p)
         row.pack(fill="x")
-        self.btn_finish = ttk.Button(row, text="✓ Fertig", style="Accent.TButton", command=self.finish)
-        self.btn_finish.pack(side="right", padx=(8, 0))
         ent = ttk.Entry(row, textvariable=r.var_link)
         ent.pack(side="left", fill="x", expand=True)
         self.ent_link = ent
-        ent.bind("<Return>", lambda e: self.finish())
+        ent.bind("<Return>", lambda e: self.complete())      # wie „✓ Bericht abschließen“
         ent.bind("<FocusOut>", lambda e: (r.link_entered(), self._show_link()))
         self.lbl_link = ttk.Label(p, justify="left", wraplength=wrap)      # direkt am Feld: Was fehlt, und wie sieht ein richtiger aus?
         self.lbl_link.pack(anchor="w", pady=(2, 0))
@@ -477,10 +476,21 @@ class BeginnerPage(ttk.Frame):
             refuse.why(app, UNSENT)
             return
         case = app.case_id()
+        if self._offered != case and self.finish():          # einmal je Bericht die Vorschau fürs Berichte-Repo, danach geht es von selbst weiter
+            self._offered = case
+            win = app._tellrepo
+            win.bind("<Destroy>", lambda e: e.widget is win and app.after_idle(lambda: self._go_on(case)), add="+")
+            return
         app.save_case()
         self._blank()
         self.step = 0
         self.show_list(case)
+
+    def _go_on(self, case: str):
+        """Die Vorschau ist zu, gemeldet oder nicht."""
+        app = self.app
+        if app.mode == "anfaenger" and not self.listed and self.step == 3 and app.case_id(create=False) == case and app.report_page._saved_link:      # über „Zum Feld für den Link“ kam man vielleicht zum Berichtigen zurück
+            self.complete()
 
     def discard(self):
         """Den angefangenen Bericht auf null zurück. Ein gemeldeter bleibt."""
@@ -513,15 +523,12 @@ class BeginnerPage(ttk.Frame):
         self.lbl_talk.configure(text=devtalk.standing(self.app._dialog, r.status, self.app.reported))
         self._clock = self.after(300, self._tick)
 
-    def finish(self):
-        """Nach Discord: Link sichern und, wenn gewünscht, die Vorschau fürs Berichte-Repo zeigen."""
-        r = self.app.report_page
-        if not self._show_link(done=True):
-            return
-        tellrepo.after_forum(self.app)
+    def finish(self) -> bool:
+        """Nach Discord: Link sichern und, wenn gewünscht, die Vorschau fürs Berichte-Repo zeigen. Ergebnis: Ist sie offen?"""
+        return self._show_link(done=True) and tellrepo.after_forum(self.app)
 
     def _show_link(self, done: bool = False) -> bool:
-        """Stimmt der Link? Sonst steht am Feld, was fehlt. done: Es wurde auf „Fertig“ geklickt, dann zählt auch ein leeres Feld."""
+        """Stimmt der Link? Sonst steht am Feld, was fehlt. done: Es wurde auf „Bericht abschließen“ geklickt, dann zählt auch ein leeres Feld."""
         link = self.app.report_page.link
         fine = bool(cs.DISCORD_LINK.fullmatch(link) or cs.REPORT_LINK.fullmatch(link))
         said = ("" if fine or not link and not done else

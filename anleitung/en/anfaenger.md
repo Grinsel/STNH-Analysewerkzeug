@@ -65,13 +65,13 @@ Add empire, year and map if they are missing. The post is shown at the bottom, w
 2. Press the big button and paste the search words into Discord with Ctrl + V. If the bug has already been reported, reply there instead of posting it again.
 3. Press the button again and paste: first the title, then the text, then the attachments. The button always tells you what comes next.
 4. In Discord, choose the tags that the button names at the end, and send the post. Any further messages go underneath as replies.
-5. Right-click your post and choose “Copy Link”. Paste the link into the tool and click **✓ Done**.
+5. Right-click your post and choose “Copy Link”. Paste the link into the tool and click **✓ Finish report**.
 
 ![Step 4: at the top the buttons for the forum and the invitation, then the big button for the next step, below it the field with the link entered, the tick at “Also report to the public report repo” is set](bilder/anfaenger_5.png)
 
 ### Finally: the report repo
 
-This is the public collection of reports on GitHub. The tick at **Also report to the public report repo** is already set, so a preview opens after **✓ Done**.
+This is the public collection of reports on GitHub. The tick at **Also report to the public report repo** is already set, so a preview opens after **✓ Finish report**.
 
 - All you need is a free GitHub account, nobody has to approve you. **Sign in to GitHub** shows a code, which you type into your browser. The tool never sees your password.
 - The report is only sent when you click **🌐 Report publicly**.

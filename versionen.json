@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.258.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Im letzten Schritt des Anfänger-Modus gibt es nur noch „✓ Bericht abschließen“. Der Knopf prüft den Link, zeigt einmal die Vorschau fürs Berichte-Repo und führt dann zu deinen Meldungen."
+  ],
+  "en": [
+   "In the last step of Beginner mode there is only “✓ Finish report” now. The button checks the link, shows the preview for the report repo once and then takes you to your reports."
+  ],
+  "fi": [
+   "Aloittelijan tilan viimeisessä vaiheessa on nyt vain ”✓ Viimeistele raportti”. Painike tarkistaa linkin, näyttää kerran raporttirepon esikatselun ja vie sitten viesteihisi."
+  ]
+ },
+ {
   "version": "1.257.0",
   "datum": "30.12.2026",
   "de": [

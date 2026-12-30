@@ -65,13 +65,13 @@ Ajoute l’empire, l’année et la carte s’ils manquent. En bas se trouve le 
 2. Appuie sur le grand bouton et colle les mots de recherche dans Discord avec Ctrl + V. Si le bug existe déjà, réponds-y au lieu de le signaler à nouveau.
 3. Appuie encore sur le bouton et colle : d’abord le titre, puis le texte, puis les pièces jointes. Le bouton indique toujours ce qui vient ensuite.
 4. Dans Discord, choisis les tags (mots-clés) que le bouton indique à la fin, et envoie le post. Les messages suivants viennent en réponse en dessous.
-5. Clic droit sur ton post, « Copier le lien ». Colle le lien dans l’outil et clique sur **✓ Terminé**.
+5. Clic droit sur ton post, « Copier le lien ». Colle le lien dans l’outil et clique sur **✓ Terminer le rapport**.
 
 ![Étape 4 : en haut les boutons vers le forum et l’invitation, puis le grand bouton pour l’étape suivante, avec en dessous le champ contenant le lien, la case « Also report to the public report repo » est cochée](../en/bilder/anfaenger_5.png)
 
 ### Pour finir, le dépôt des rapports
 
-C’est la collection publique des rapports sur GitHub. La case **Signaler aussi au dépôt public des rapports** est déjà cochée, c’est pourquoi un aperçu s’ouvre après **✓ Terminé**.
+C’est la collection publique des rapports sur GitHub. La case **Signaler aussi au dépôt public des rapports** est déjà cochée, c’est pourquoi un aperçu s’ouvre après **✓ Terminer le rapport**.
 
 - Il te faut seulement un compte GitHub gratuit, personne n’a besoin de t’autoriser. **Se connecter à GitHub** affiche un code que tu saisis dans le navigateur. L’outil ne voit jamais ton mot de passe.
 - Seul **🌐 Signaler publiquement** envoie le rapport.

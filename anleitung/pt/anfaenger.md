@@ -65,13 +65,13 @@ Complete o império, o ano e o mapa, se estiverem faltando. Embaixo fica a posta
 2. Aperte o botão grande e cole as palavras de busca no Discord com Ctrl + V. Se o erro já existir, responda lá em vez de relatar de novo.
 3. Aperte o botão outra vez e cole: primeiro o título, depois o texto, depois os anexos. O botão sempre diz o que vem a seguir.
 4. No Discord, escolha as tags (etiquetas) que o botão indica no final e envie a postagem. As outras mensagens vão como resposta, logo abaixo.
-5. Clique com o botão direito na sua postagem, “Copiar link”. Cole o link na ferramenta e clique em **✓ Pronto**.
+5. Clique com o botão direito na sua postagem, “Copiar link”. Cole o link na ferramenta e clique em **✓ Concluir relatório**.
 
 ![Passo 4: em cima os botões do fórum e do convite, depois o botão grande do próximo passo, embaixo o campo com o link colado, a caixa “Also report to the public report repo” está marcada](../en/bilder/anfaenger_5.png)
 
 ### Por fim: o repo de relatórios
 
-É a coleção pública de relatórios no GitHub. A caixa **Relatar também no repositório público de relatórios** já vem marcada, por isso uma prévia se abre depois de **✓ Pronto**.
+É a coleção pública de relatórios no GitHub. A caixa **Relatar também no repositório público de relatórios** já vem marcada, por isso uma prévia se abre depois de **✓ Concluir relatório**.
 
 - Você só precisa de uma conta gratuita no GitHub, ninguém precisa liberar o seu acesso. **Entrar no GitHub** mostra um código, que você digita no navegador. A ferramenta nunca vê a sua senha.
 - O relatório só é enviado com **🌐 Relatar publicamente**.

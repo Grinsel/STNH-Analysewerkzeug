@@ -65,13 +65,13 @@ Aggiungi impero, anno e mappa, se mancano. In basso c’è il post, sopra un sem
 2. Premi il pulsante grande e incolla le parole di ricerca in Discord con Ctrl + V. Se il bug c’è già, rispondi lì invece di segnalarlo di nuovo.
 3. Premi di nuovo il pulsante e incolla: prima il titolo, poi il testo, poi gli allegati. Il pulsante dice sempre cosa viene ora.
 4. In Discord scegli i tag (parole chiave) che il pulsante indica alla fine e invia il post. Gli altri messaggi vanno sotto, come risposta.
-5. Clic destro sul tuo post, «Copia link». Incolla il link nello strumento e clicca su **✓ Fatto**.
+5. Clic destro sul tuo post, «Copia link». Incolla il link nello strumento e clicca su **✓ Chiudere la segnalazione**.
 
 ![Passo 4: in alto i pulsanti per il forum e l’invito, poi il pulsante grande per il passo successivo, sotto il campo con il link inserito, la spunta «Also report to the public report repo» è attiva](../en/bilder/anfaenger_5.png)
 
 ### Per finire: il repo delle segnalazioni
 
-È la raccolta pubblica delle segnalazioni su GitHub. La spunta **Segnalare anche al repo pubblico** è già attiva, perciò dopo **✓ Fatto** si apre un’anteprima.
+È la raccolta pubblica delle segnalazioni su GitHub. La spunta **Segnalare anche al repo pubblico** è già attiva, perciò dopo **✓ Chiudere la segnalazione** si apre un’anteprima.
 
 - Ti serve solo un account gratuito su GitHub, nessuno deve autorizzarti. **Accedere a GitHub** mostra un codice, che inserisci nel browser. Lo strumento non vede mai la tua password.
 - La segnalazione parte solo con **🌐 Segnalare pubblicamente**.

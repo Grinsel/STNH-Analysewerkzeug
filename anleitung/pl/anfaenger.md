@@ -65,13 +65,13 @@ Uzupełnij imperium, rok i mapę, jeśli ich brakuje. Na dole jest post, a nad n
 2. Naciśnij duży przycisk i wklej w Discordzie szukane słowa skrótem Ctrl + V. Jeśli ten błąd już tam jest, odpowiedz pod nim, zamiast zgłaszać go od nowa.
 3. Naciskaj przycisk ponownie i wklejaj: najpierw tytuł, potem tekst, na końcu załączniki. Przycisk zawsze mówi, co jest teraz.
 4. Wybierz w Discordzie tagi (słowa kluczowe), które przycisk wymienia na końcu, i wyślij post. Kolejne wiadomości dodaj pod nim jako odpowiedzi.
-5. Kliknij swój post prawym przyciskiem i wybierz „Kopiuj link”. Wklej link w narzędziu i kliknij **✓ Gotowe**.
+5. Kliknij swój post prawym przyciskiem i wybierz „Kopiuj link”. Wklej link w narzędziu i kliknij **✓ Zakończ zgłoszenie**.
 
 ![Krok 4: na górze przyciski do forum i zaproszenia, niżej duży przycisk następnego kroku, pod nim pole z wpisanym linkiem, zaznaczone jest pole „Also report to the public report repo”](../en/bilder/anfaenger_5.png)
 
 ### Na koniec: repozytorium zgłoszeń
 
-To publiczny zbiór zgłoszeń na GitHub. Pole **Zgłoś też do publicznego repozytorium zgłoszeń** jest już zaznaczone, dlatego po **✓ Gotowe** otwiera się podgląd.
+To publiczny zbiór zgłoszeń na GitHub. Pole **Zgłoś też do publicznego repozytorium zgłoszeń** jest już zaznaczone, dlatego po **✓ Zakończ zgłoszenie** otwiera się podgląd.
 
 - Potrzebujesz tylko darmowego konta na GitHub, nikt nie musi cię dopuszczać. **Zaloguj się do GitHub** pokazuje kod, który wpisujesz w przeglądarce. Narzędzie nigdy nie widzi twojego hasła.
 - Zgłoszenie zostaje wysłane dopiero po kliknięciu **🌐 Zgłoś publicznie**.
