@@ -170,6 +170,7 @@ class InTheTool(AppCase):
     def test_my_name_in_discord(self):
         """Übernommene Berichte nennen den Namen aus Discord, nicht das Konto bei GitHub."""
         app = self.app
+        self.know()
         app.save_case()
         case = app.case_id()
         self.assertIsNotNone(whose.strange(app, case))
