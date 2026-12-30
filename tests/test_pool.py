@@ -198,7 +198,7 @@ class InTheTool(AppCase):
         p = row()["points"][0]
         w = self.open([row(points=[p | {"steps": "Do it\nSee #10"}, p | {"no": "2", "steps": "Compare See #11 with #12"}])])
         self.assertEqual([w.tree.set(i, "report") for i in w.tree.get_children()], ["#10", ""])
-        m = tk.Menu(self.app)
+        m = tk.Menu(self.app, tearoff=False)
         w.tree.table.extra(m, "10 1.1")
         with mock.patch("whatnext.webbrowser.open") as opened:
             m.invoke(0)

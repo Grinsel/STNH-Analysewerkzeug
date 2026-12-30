@@ -570,6 +570,7 @@ class App(tk.Tk):
         self.codex_state = self._codex_shown = codexcli.MISSING                                  # leer = ChatGPT ist bereit (codexcli.state)
         self._own_model = self.cfg["ollama_model"]
         self.ai_parts: list[aibutton.Button] = []
+        self.ai_menus: list[aibutton.More] = []
         self._held: tuple = ()                               # Knöpfe, die gerade deswegen gesperrt sind
         self.mirrors: dict[str, places.Mirror] = {}         # Texte im eigenen Fenster
         if not places.remember(self, self, "main", (int(1500 * self.scale), int(900 * self.scale)), first=False) and sys.platform == "win32":
@@ -852,6 +853,8 @@ class App(tk.Tk):
         for b in list(self.ai_parts):
             b.follow()
             b.show()
+        for m in list(self.ai_menus):
+            m.show()
         for engine in self.badges:                           # Schlüssel eingetragen oder gelöscht
             if ais.online(engine) and self.engines_known:
                 on = ais.there(self, engine)
@@ -4927,7 +4930,7 @@ class App(tk.Tk):
             if not ais.local(engine):
                 on = has_claude if engine == ais.CLAUDE else ais.there(self, engine)
                 self.say_badge(engine, f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden" if known else f"{ais.get(engine).name}: wird geprüft …", p["ok"] if on else p["bad"] if known else p["muted"])
-        for b in list(self.ai_parts):
+        for b in (*self.ai_parts, *self.ai_menus):
             b.show()
         if self._codex_shown != self.codex_state:            # nur dann: Das hier läuft auch bei jedem neuen Fenster, und cloud_changed setzt den Prüfer neu
             self._codex_shown = self.codex_state

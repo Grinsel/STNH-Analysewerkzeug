@@ -199,7 +199,7 @@ class InTheTool(Temp, AppCase):
         self.assertIn("Bericht #7: Event broken", page.tree.set("0", "hint"))
         self.assertEqual([str(c) for c in page.tree["columns"]][:2], ["first", "hint"])
         m = page.tree.table.extra
-        menu = tk.Menu(app)
+        menu = tk.Menu(app, tearoff=False)
         with mock.patch("whatnext.webbrowser.open") as opened:
             m(menu, "0")
             menu.invoke(0)
