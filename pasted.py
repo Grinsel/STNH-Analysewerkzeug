@@ -170,11 +170,11 @@ class Window(tk.Toplevel):
 class Answers(tk.Toplevel):
     """Nur zum Lesen."""
 
-    def __init__(self, app, answers: list[dict], title: str):
+    def __init__(self, app, answers: list[dict], title: str, head: str = "Antworten der KIs"):
         super().__init__(app)
         s = app.scale
         self.answers = answers
-        self.title(f"Antworten der KIs: {title[:60]}")
+        self.title(f"{tr(head)}: {title[:60]}")
         places.remember(app, self, "answers", (int(760 * s), int(620 * s)))
         self.minsize(int(420 * s), int(300 * s))
         f = ttk.Frame(self, padding=14)

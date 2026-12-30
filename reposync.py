@@ -93,13 +93,28 @@ class Answer:
     def art(self) -> str:
         return devtalk.guess(self.text)
 
+    @property
+    def idea(self) -> bool:
+        return self.row.get("kind") == "suggestion"
 
-def answers(rows: list[dict], known: list[cs.Case], done, me: str = "") -> list[Answer]:
-    """Neueste zuerst. done: Kennungen, die schon im Verlauf stehen oder nicht nötig waren. me: der eigene Name bei GitHub, eigene Kommentare bleiben draußen."""
+
+HEARD = ("bug", "suggestion")                    # Kommentare zu Testplänen gehören zum Testplan
+
+
+def mine(r: dict, known: list[cs.Case], ideas: list[cs.Case] = ()) -> cs.Case | None:
+    """Der eigene Fall zu diesem Bericht, bei einem Vorschlag auch der eigene Vorschlag."""
+    if (c := pullcase.same(r, known)) or r.get("kind") != "suggestion":
+        return c
+    want = {flat(pullcase.address(r)), flat(pullcase.link_of(r))}
+    return next((c for c in ideas if c.link and flat(c.link) in want), None)
+
+
+def answers(rows: list[dict], known: list[cs.Case], done, me: str = "", ideas: list[cs.Case] = ()) -> list[Answer]:
+    """Neueste zuerst. ideas: eigene Vorschläge (suggest.listed). done: Kennungen, die schon im Verlauf stehen oder nicht nötig waren. me: der eigene Name bei GitHub, eigene Kommentare bleiben draußen."""
     out: dict[str, Answer] = {}
     for r in rows:
-        notes = [n for n in r.get("notes") or [] if isinstance(n, dict) and n.get("team") is True] if r.get("kind") == "bug" and isinstance(r.get("notes"), list) else []
-        if not notes or (c := pullcase.same(r, known)) is None:
+        notes = [n for n in r.get("notes") or [] if isinstance(n, dict) and n.get("team") is True] if r.get("kind") in HEARD and isinstance(r.get("notes"), list) else []
+        if not notes or (c := mine(r, known, ideas)) is None:
             continue
         there = None
         for n in notes[-100:]:
@@ -114,21 +129,21 @@ def answers(rows: list[dict], known: list[cs.Case], done, me: str = "") -> list[
     return sorted(out.values(), key=lambda a: (a.day[6:], a.day[3:5], a.day[:2], a.row["number"]), reverse=True)
 
 
-def why_none(rows: list[dict], known: list[cs.Case], done, me: str = "") -> str:
+def why_none(rows: list[dict], known: list[cs.Case], done, me: str = "", ideas: list[cs.Case] = ()) -> str:
     """Warum „Antworten“ leer ist, mit Zahlen: So ist zu sehen, dass nichts übersehen wurde."""
-    team = [(r, n) for r in rows if isinstance(r.get("notes"), list) for n in r["notes"] if isinstance(n, dict) and n.get("team") is True]
+    team = [(r, n) for r in rows if r.get("kind") in HEARD and isinstance(r.get("notes"), list) for n in r["notes"] if isinstance(n, dict) and n.get("team") is True]
     if not team:
         return "Im Berichte-Repo hat noch niemand aus dem Team etwas geschrieben."
-    mine = [(r, n) for r, n in team if me and " ".join(online.text(n.get("by"), 40).split()).lower() == me.lower()]
-    rest = [(r, n) for r, n in team if (r, n) not in mine]
-    strange = sum(r.get("kind") != "bug" or pullcase.same(r, known) is None for r, n in rest)
-    return " ".join(tr(x) for x in (f"Keine neue Antwort. Nachgesehen: {len(team)} Kommentare aus dem Team.", f"Von dir selbst: {len(mine)}." if mine else "",
-                                    f"Zu Berichten ohne eigenen Fall hier: {strange}." if strange else "", f"Schon im Verlauf, abgelehnt oder nur ein Befehl: {len(rest) - strange}." if len(rest) > strange else "") if x)
+    own = [(r, n) for r, n in team if me and " ".join(online.text(n.get("by"), 40).split()).lower() == me.lower()]
+    rest = [(r, n) for r, n in team if (r, n) not in own]
+    strange = sum(mine(r, known, ideas) is None for r, n in rest)
+    return " ".join(tr(x) for x in (f"Keine neue Antwort. Nachgesehen: {len(team)} Kommentare aus dem Team.", f"Von dir selbst: {len(own)}." if own else "",
+                                    f"Zu Berichten und Vorschlägen, die nicht von hier sind: {strange}." if strange else "", f"Schon im Verlauf, abgelehnt oder nur ein Befehl: {len(rest) - strange}." if len(rest) > strange else "") if x)
 
 
 def _talked(c: cs.Case) -> set[str]:
     try:
-        return {" ".join(x["q"].split()) for x in devtalk.clean(json.loads(c.file.read_text(encoding="utf-8")).get("dialog"))}
+        return {" ".join(x["q"].split()) for x in devtalk.clean(json.loads(c.file.read_text(encoding="utf-8")).get("talk" if c.kind else "dialog"))}
     except (OSError, ValueError, AttributeError):
         return set()
 
@@ -308,6 +323,11 @@ def editions_known(app, get=online.versions) -> None:
     threading.Thread(target=work, daemon=True).start()
 
 
+def own_ideas(app) -> list[cs.Case]:
+    import suggest
+    return suggest.listed(app.SUGGESTIONS)
+
+
 def at_start(app, get=fetch):
     """Nur mit der Einstellung: still nachsehen und die Zahl an den Knopf schreiben. Ohne Internet passiert nichts."""
     def work():
@@ -315,7 +335,7 @@ def at_start(app, get=fetch):
             rows, when = get()
         except online.NotThere:
             return
-        app.q.put(("callback", lambda: (app.repo.take(rows, when), vanished.at_start(app, rows), app.cases_page.fill(), app.cases_page.show_news(compare(rows, app.known_cases, app.repo.decided).news + len(answers(rows, app.known_cases, app.repo.heard, app.repo.me)) + len(app.repo.gone.open(app.known_cases))))))
+        app.q.put(("callback", lambda: (app.repo.take(rows, when), vanished.at_start(app, rows), app.cases_page.fill(), app.cases_page.show_news(compare(rows, app.known_cases, app.repo.decided).news + len(answers(rows, app.known_cases, app.repo.heard, app.repo.me, own_ideas(app))) + len(app.repo.gone.open(app.known_cases))))))
     threading.Thread(target=work, daemon=True).start()
 
 
@@ -475,14 +495,15 @@ class Window(tk.Toplevel):
         if self.account.login and self.account.login != app.repo.me:
             app.repo.me = self.account.login
             app.repo.save()
-        self.told_me = answers(self.rows, app.known_cases, app.repo.heard, app.repo.me)
+        ideas = own_ideas(app)
+        self.told_me = answers(self.rows, app.known_cases, app.repo.heard, app.repo.me, ideas)
         for t in (self.new, self.differs, self.only, self.talk):
             t.delete(*t.get_children())
         for a in self.told_me:
-            self.talk.insert("", "end", iid=a.id, values=(f"#{a.row['number']}", a.case.title, a.who, a.day, tr(devtalk.ARTS[a.art][0]), " ".join(a.text.split())[:160]))
-        self.lbl_me.configure(text=" ".join(tr(x) for x in ("Kommentare von Leuten mit Rechten im Berichte-Repo, zu deinen Fällen.", "" if app.repo.me else "Du warst noch nie bei GitHub angemeldet, darum können auch eigene dabei sein.") if x))
+            self.talk.insert("", "end", iid=a.id, values=(f"#{a.row['number']}", (f"💡 {tr('Vorschlag')}: " if a.idea else "") + a.case.title, a.who, a.day, tr(devtalk.ARTS[a.art][0]), " ".join(a.text.split())[:160]))
+        self.lbl_me.configure(text=" ".join(tr(x) for x in ("Kommentare von Leuten mit Rechten im Berichte-Repo, zu deinen Fällen und Vorschlägen.", "" if app.repo.me else "Du warst noch nie bei GitHub angemeldet, darum können auch eigene dabei sein.") if x))
         if not self.told_me:
-            self.lbl_me.configure(text=why_none(self.rows, app.known_cases, app.repo.heard, app.repo.me))
+            self.lbl_me.configure(text=why_none(self.rows, app.known_cases, app.repo.heard, app.repo.me, ideas))
         for r, like in d.new:
             self.new.insert("", "end", iid=str(r["number"]), values=(f"#{r['number']}", online.title(r), tr(EDITIONS.get(r.get("edition"), "")), online.text(r.get("mod_version"), 30), " ".join(online.text(r.get("reporter"), 40).split()), day(r.get("created")), tr(status(r)), like))
         for x in self.shown():
@@ -548,10 +569,15 @@ class Window(tk.Toplevel):
         if app.locked:
             return
         for a in reversed(got):
-            if app.talk_from(a.case.id, a.who, a.text, a.day, show=False):
+            if self._to_idea(a) if a.case.kind else app.talk_from(a.case.id, a.who, a.text, a.day, show=False):
                 ok.append(a.id)
         self.heard(ok)
         self.told.configure(text="1 Nachricht steht jetzt im Verlauf." if len(ok) == 1 else f"{len(ok)} Nachrichten stehen jetzt im Verlauf.")
+
+    def _to_idea(self, a: Answer) -> bool:
+        """Zu einem eigenen Vorschlag: Die Nachricht steht dann in seinem Fenster unter „💬 Antworten“."""
+        import suggest
+        return suggest.answered(self.app, a.case.file, devtalk.message(a.text, a.who, a.day))
 
     def heard(self, ids: list[str]):
         self.app.repo.heard |= set(ids)

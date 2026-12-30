@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.260.0",
+  "datum": "30.12.2026",
+  "de": [
+   "„Antworten“ in „🔄 Abgleichen“ zeigt jetzt auch, was das Team zu deinen Vorschlägen schreibt. „In den Verlauf legen“ geht auch dort, am Vorschlag steht danach „💬 Antworten“."
+  ],
+  "en": [
+   "“Answers” in “🔄 Compare” now also shows what the team writes about your suggestions. “Put into the history” works there too, and the suggestion then has “💬 Answers”."
+  ],
+  "fi": [
+   "”Vastaukset” kohdassa ”🔄 Vertaa” näyttää nyt myös, mitä tiimi kirjoittaa ehdotuksistasi. Ne voi siirtää historiaan sielläkin, ja ehdotuksessa näkyy sitten ”💬 Vastaukset”."
+  ]
+ },
+ {
   "version": "1.259.0",
   "datum": "30.12.2026",
   "de": [

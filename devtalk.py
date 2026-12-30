@@ -118,6 +118,11 @@ def standing(v, status: str, reported: bool) -> str:
     return "Noch keine Nachricht." if not items else "1 Nachricht, keine offen." if len(items) == 1 else f"{len(items)} Nachrichten, keine offen."
 
 
+def message(text: str, who: str, day: str = "") -> dict:
+    """Eine Nachricht, wie sie im Verlauf steht."""
+    return {"q": text.strip(), "who": " ".join(who.split())[:40], "date": day or today(), "art": guess(text), "explain": "", "answer": "", "done": False}
+
+
 def clean(v) -> list[dict]:
     """Aus einem gespeicherten Fall. Ältere haben keinen Verlauf."""
     out = []

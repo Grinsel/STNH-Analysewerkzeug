@@ -9299,10 +9299,6 @@
   "en": "Discard the pasted text?",
   "fi": "Hylätäänkö liitetty teksti?"
  },
- "Antworten der KIs: {}": {
-  "en": "Answers of the AIs: {}",
-  "fi": "Tekoälyjen vastaukset: {}"
- },
  "Antworten aller KIs zeigen …": {
   "en": "Show the answers of all AIs …",
   "fi": "Näytä kaikkien tekoälyjen vastaukset …"
@@ -12775,10 +12771,6 @@
   "en": "This is",
   "fi": "Tämä on"
  },
- "Kommentare von Leuten mit Rechten im Berichte-Repo, zu deinen Fällen.": {
-  "en": "Comments on your cases by people with rights in the report repo.",
-  "fi": "Raporttivaraston oikeudet omaavien kommentit tapauksiisi."
- },
  "Du warst noch nie bei GitHub angemeldet, darum können auch eigene dabei sein.": {
   "en": "You have never signed in to GitHub, so your own may be among them.",
   "fi": "Et ole koskaan kirjautunut GitHubiin, joten omiasikin voi olla mukana."
@@ -14199,10 +14191,6 @@
   "en": "By yourself: {}.",
   "fi": "Sinulta itseltäsi: {}."
  },
- "Zu Berichten ohne eigenen Fall hier: {}.": {
-  "en": "On reports without a case of your own here: {}.",
-  "fi": "Raporteista, joista sinulla ei ole täällä tapausta: {}."
- },
  "Schon im Verlauf, abgelehnt oder nur ein Befehl: {}.": {
   "en": "Already in the conversation, dismissed or only a command: {}.",
   "fi": "Jo keskustelussa, hylätty tai pelkkä komento: {}."
@@ -14746,5 +14734,25 @@
  "Kopiert. Im Browser „Suggestion“ wählen, den Text einfügen (Strg + V) und selbst abschicken.": {
   "en": "Copied. Choose “Suggestion” in the browser, paste the text (Ctrl + V) and send it yourself.",
   "fi": "Kopioitu. Valitse selaimessa ”Suggestion”, liitä teksti (Ctrl + V) ja lähetä se itse."
+ },
+ "Zu Berichten und Vorschlägen, die nicht von hier sind: {}.": {
+  "en": "On reports and suggestions that are not from here: {}.",
+  "fi": "Raportteihin ja ehdotuksiin, jotka eivät ole täältä: {}."
+ },
+ "Kommentare von Leuten mit Rechten im Berichte-Repo, zu deinen Fällen und Vorschlägen.": {
+  "en": "Comments by people with rights in the report repo, on your cases and suggestions.",
+  "fi": "Raporttirepossa oikeuksia omaavien kommentteja tapauksiisi ja ehdotuksiisi."
+ },
+ "💬 Antworten ({})": {
+  "en": "💬 Answers ({})",
+  "fi": "💬 Vastaukset ({})"
+ },
+ "Antworten der Entwickler": {
+  "en": "Answers of the developers",
+  "fi": "Kehittäjien vastaukset"
+ },
+ "Antworten der KIs": {
+  "en": "Answers of the AIs",
+  "fi": "Tekoälyjen vastaukset"
  }
 }

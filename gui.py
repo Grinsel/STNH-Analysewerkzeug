@@ -131,7 +131,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.259.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.260.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -4229,7 +4229,7 @@ class App(tk.Tk):
 
     def talk_from(self, case: str, who: str, text: str, day: str = "", show: bool = True) -> bool:
         """Eine Nachricht, die anderswo gelandet ist, in den Verlauf mit Entwicklern. show: beim offenen Fall gleich zeigen."""
-        x = {"q": text.strip(), "who": " ".join(who.split())[:40], "date": day or devtalk.today(), "art": devtalk.guess(text), "explain": "", "answer": "", "done": False}
+        x = devtalk.message(text, who, day)
         if self._devtalk and self._devtalk.winfo_exists() and self._devtalk.case == case:
             self._devtalk.keep()
         with caseflow.at(self, case) as place:
