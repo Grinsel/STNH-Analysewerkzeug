@@ -441,7 +441,7 @@ class ReportPage(stepkeys.StepKeys):
         f, need = self.right_, self.more.body.winfo_reqheight()
         if f.winfo_height() <= 1:
             return
-        pads = lambda w: [int(str(x)) for x in f.tk.splitlist(w.grid_info()["pady"])]
+        pads = lambda w: [int(str(x)) for x in (p if isinstance(p := w.grid_info()["pady"], tuple) else f.tk.splitlist(str(p)))]      # Tk liefert Zahl, Paar oder Text
         rest = sum(w.winfo_reqheight() + (sum(p) if len(p := pads(w)) > 1 else 2 * p[0]) for w in f.grid_slaves() if w not in (self.more, self.txt_prev.master))
         least = int(str(f.grid_rowconfigure(self.txt_prev.master.grid_info()["row"])["minsize"]))
         high = max(round(60 * self.app.scale), min(need, f.winfo_height() - rest - least))
