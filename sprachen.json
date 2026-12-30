@@ -3463,10 +3463,6 @@
   "en": "Copy the log",
   "fi": "Kopioi loki"
  },
- "Beitrag in Discord öffnen": {
-  "en": "Open the post in Discord",
-  "fi": "Avaa viesti Discordissa"
- },
  "Screenshots wählen": {
   "en": "Choose screenshots",
   "fi": "Valitse kuvakaappaukset"
@@ -6315,10 +6311,6 @@
   "en": "Tags …",
   "fi": "Tunnisteet …"
  },
- "Welche Tags der Beitrag im Forum bekommt": {
-  "en": "Which tags the post gets in the forum",
-  "fi": "Mitkä tunnisteet viesti saa foorumilla"
- },
  "Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort.": {
   "en": "In the forum: paste the search words into \"Search and Create Post\" (check for duplicates) → paste the title → paste message 1 → paste the attachments (Ctrl + V) → click the tags, the last step names them → further messages as replies.",
   "fi": "Foorumilla: liitä hakusanat kohtaan \"Search and Create Post\" (tarkista kaksoiskappaleet) → liitä otsikko → liitä viesti 1 → liitä liitteet (Ctrl + V) → napsauta tunnisteita, viimeinen vaihe nimeää ne → muut viestit vastauksina."
@@ -8478,10 +8470,6 @@
  "🌐  Ins Berichte-Repo melden …": {
   "en": "🌐  Report to the reports repo …",
   "fi": "🌐  Ilmoita raporttirepoon …"
- },
- "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben": {
-  "en": "Public on GitHub, with a preview first. The way to Discord stays as it is",
-  "fi": "Julkisesti GitHubissa, ensin esikatselu. Tie Discordiin säilyy ennallaan"
  },
  "Ins Berichte-Repo melden": {
   "en": "Report to the reports repo",
@@ -13887,10 +13875,6 @@
   "en": "📋 Summary …",
   "fi": "📋 Yhteenveto …"
  },
- "Kurz und auf Englisch, zum Beispiel für Discord": {
-  "en": "Short and in English, for example for Discord",
-  "fi": "Lyhyesti ja englanniksi, esimerkiksi Discordiin"
- },
  "⚙ Ordner eintragen …": {
   "en": "⚙ Enter folders …",
   "fi": "⚙ Anna kansiot …"
@@ -14155,14 +14139,6 @@
   "en": "↗ Old post",
   "fi": "↗ Vanha viesti"
  },
- "Alten Beitrag öffnen": {
-  "en": "Open the old post",
-  "fi": "Avaa vanha viesti"
- },
- "Welche Tags der Bericht bekommt": {
-  "en": "Which tags the report gets",
-  "fi": "Mitkä tunnisteet raportti saa"
- },
  "Höchstens {} Tags je Bericht, „{}“ zählt mit. Bitte {} weniger.": {
   "en": "At most {} tags per report, “{}” counts too. Please {} fewer.",
   "fi": "Enintään {} tunnistetta raporttia kohti, ”{}” lasketaan mukaan. Poista {}."
@@ -14203,10 +14179,6 @@
   "en": "Report and comparison depend on it. The tool suggests it by the location.",
   "fi": "Raportti ja vertailu määräytyvät sen mukaan. Työkalu ehdottaa sitä sijainnin perusteella."
  },
- "Öffentlich auf GitHub, zuerst mit einer Vorschau": {
-  "en": "Public on GitHub, with a preview first",
-  "fi": "Julkisesti GitHubissa, ensin esikatselu"
- },
  "Berichte sind englisch, bitte hier selbst übersetzen.": {
   "en": "Reports are in English, please translate it here yourself.",
   "fi": "Raportit ovat englanninkielisiä, käännä tässä itse."
@@ -14226,10 +14198,6 @@
  "Dieser Bericht ist noch nicht gemeldet. Klicke auf „🌐  Ins Berichte-Repo melden …“.": {
   "en": "This report has not been sent yet. Click “🌐 Report to the report repo …”.",
   "fi": "Tätä raporttia ei ole vielä lähetetty. Napsauta ”🌐 Ilmoita raporttirepoon …”."
- },
- "Kurz und auf Englisch, zum Weitergeben": {
-  "en": "Short and in English, for passing on",
-  "fi": "Lyhyesti ja englanniksi, jaettavaksi"
  },
  "Der Fall ist danach wieder ein Entwurf. Gibt es einen Beitrag von früher, gilt er weiter als gemeldet": {
   "en": "The case is a draft again afterwards. If there is an earlier post, it still counts as reported",
@@ -16662,5 +16630,21 @@
  "Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.": {
   "en": "This looks like the development state. Is the entry right? It is not public, and no reports should come from it.",
   "fi": "Tämä näyttää kehitysversiolta. Onko tieto oikein? Se ei ole julkinen, eikä siitä pidä tehdä raportteja."
+ },
+ "Alten Beitrag öffnen.": {
+  "en": "Open the old post.",
+  "fi": "Avaa vanha viesti."
+ },
+ "Welche Tags der Bericht bekommt.": {
+  "en": "Which tags the report gets.",
+  "fi": "Mitkä tunnisteet raportti saa."
+ },
+ "Öffentlich auf GitHub, zuerst mit einer Vorschau.": {
+  "en": "Public on GitHub, with a preview first.",
+  "fi": "Julkisesti GitHubissa, ensin esikatselu."
+ },
+ "Kurz und auf Englisch, zum Weitergeben.": {
+  "en": "Short and in English, for passing on.",
+  "fi": "Lyhyesti ja englanniksi, jaettavaksi."
  }
 }
