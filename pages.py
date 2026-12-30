@@ -1339,8 +1339,6 @@ class ReportPage(stepkeys.StepKeys):
             statuspush.rights(app, signin.Account(), self._allowed)
         there = there if self._may else None
         self.row_whose.look()
-        for b, first in ((self.btn_pack, outlets.discord()), (self.btn_out, not outlets.discord())):      # ohne Discord ist das Melden der Hauptknopf
-            b.configure(style="Accent.TButton" if first else "TButton")
         if (now := (on, forum, no, lost, there and there.theirs)) == self._repo_shown:
             return
         self._repo_shown = now

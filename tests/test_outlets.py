@@ -90,6 +90,12 @@ class InTheTool(AppCase):
         bad = [(t, str(w)) for t, w in self.seen(top) if WORD.search(t)]
         self.assertEqual(bad, [], where)
 
+    def test_the_main_button_of_the_report(self):
+        r = self.app.report_page
+        for on in (True, False, True):
+            self.app.use_discord(on)
+            self.assertEqual((str(r.btn_pack.cget("style")), str(r.btn_out.cget("style"))), ("Accent.TButton", "TButton") if on else ("TButton", "Accent.TButton"))
+
     def case(self, i=1, **more):
         f = self.app.CASES / f"2026-12-01_10000{i}.json"
         self.app.CASES.mkdir(exist_ok=True)
