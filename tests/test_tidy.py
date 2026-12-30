@@ -398,6 +398,22 @@ class InTheTool(AppCase):
                     self.assertEqual((self.tight(), waits), ([], []))
         app.set_language("de")
 
+    def test_the_main_window_comes_to_rest(self):
+        """Mit seiner eigenen Größe, ohne dass jemand eine vorgibt: Eine Reihe mit einem gewöhnlich gepackten Rest rechnete einmal ohne Ende."""
+        app, real, calls = self.app, flow.Wrap.layout, []
+        app.deiconify()
+        with mock.patch.object(flow.Wrap, "layout", lambda s: (calls.append(1), real(s))[1]):
+            for page in app.main.tabs():
+                app.main.select(page)
+                end = time.time() + .5
+                while time.time() < end:
+                    app.tk.dooneevent(2)
+                calls.clear()
+                end = time.time() + .3
+                while time.time() < end:
+                    app.tk.dooneevent(2)
+                self.assertLess(len(calls), 40, page)
+
     def test_a_wrapping_line_never_goes_round_in_circles(self):
         """Bis 1.193.0 stand MIDAS bei bestimmten Breiten still: ein- und zweizeilig im Wechsel, ohne Ende."""
         win = tk.Toplevel(self.app)
