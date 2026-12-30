@@ -607,6 +607,7 @@ class InTheTool(AppCase):
     def test_a_file_again_and_saved_is_visible(self):
         win, f = self.win, self.app.save_root / "liste.txt"
         f.write_text(LIST, encoding="utf-8")
+        win.plan.drop(win.plan.lists[0])
         win.read_file(f)
         win.note.insert("1.0", "bleibt")
         win.buttons[tp.SKIP].invoke()

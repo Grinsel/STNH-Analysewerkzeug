@@ -247,6 +247,7 @@ class Overview(AppCase):
         self.assertEqual((undine["on"], self.panel.tree.set(undine["id"], "n"), self.win.plan.inside(undine)[0]["note"]), (True, "1 von 3", "bleibt"))
 
     def test_from_elsewhere_the_file_is_copied_and_the_dialog_starts_in_the_folder(self):
+        self.app.save_root.mkdir(exist_ok=True)
         f = self.app.save_root / "Voth.txt"
         f.write_text("[ ] 1 Kontakt\n    Reich: Voth\n", encoding="utf-8")
         with mock.patch.object(tp.filedialog, "askopenfilename", return_value=str(f)) as ask:
@@ -256,6 +257,7 @@ class Overview(AppCase):
         self.assertEqual(self.win.plan.lists[0]["name"], "Voth")
 
     def test_the_last_file_from_before_waits_in_the_folder(self):
+        self.app.save_root.mkdir(exist_ok=True)
         f = self.app.save_root / "Alt.txt"
         f.write_text(UNDINE, encoding="utf-8")
         self.win.close()
@@ -267,6 +269,7 @@ class Overview(AppCase):
     def test_rename_and_remove(self):
         borg, undine = self.both()
         self.win.plan.inside(borg)[0]["note"] = "weg"
+        self.win.fill()
         with mock.patch.object(tp.simpledialog, "askstring", return_value="  Undine "):
             self.win.rename_list(borg)
         self.assertEqual(borg["name"], "Undine (2)")
