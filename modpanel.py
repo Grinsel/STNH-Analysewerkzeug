@@ -44,7 +44,7 @@ def at_start(app, look=whichmod.look) -> None:
 
 
 class Panel(ttk.Frame):
-    COLUMNS = (("used", "", 34, False), ("name", "Name", 150, True), ("kind", "Was ist es?", 160, False), ("version", "Version", 85, False), ("when", "Stand vom", 105, False), ("root", "Ordner", 250, True))
+    COLUMNS = (("used", "", 34, False), ("name", "Name", 130, True), ("kind", "Was ist es?", 160, False), ("version", "Version", 85, False), ("when", "Stand vom", 105, False), ("root", "Ordner", 180, True))
 
     def __init__(self, parent, app, changed=lambda: None):
         super().__init__(parent)
