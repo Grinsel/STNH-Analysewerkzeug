@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.276.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Testpool: Ist die Liste leer, steht dort jetzt der Grund, und ein Knopf öffnet die Seite „Neuer Testplan“, auf der Entwickler Punkte sammeln.",
+   "Stammt ein Punkt aus einem Bericht, steht dessen Nummer in der Spalte „Bericht“. Ein Doppelklick oder das Menü der rechten Maustaste öffnet ihn."
+  ],
+  "en": [
+   "Test pool: if the list is empty, the reason is now shown, and a button opens the page “New test plan” where developers collect points.",
+   "If a point comes from a report, its number is in the column “Report”. A double-click or the right-click menu opens it."
+  ],
+  "fi": [
+   "Testipooli: jos luettelo on tyhjä, syy näkyy nyt siinä, ja painike avaa sivun ”New test plan”, jolla kehittäjät keräävät kohtia.",
+   "Jos kohta on peräisin raportista, sen numero on sarakkeessa ”Raportti”. Kaksoisnapsautus tai hiiren oikean painikkeen valikko avaa sen."
+  ]
+ },
+ {
   "version": "1.275.1",
   "datum": "30.12.2026",
   "de": [

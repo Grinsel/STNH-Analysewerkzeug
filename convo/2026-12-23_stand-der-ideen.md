@@ -367,6 +367,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G278 | Mod-Versionen: „Betrifft“ vorn, mit Nummer, Titel und Weg zum Bericht | 1.274.0 |
 | G279 | Discord für alle zugleich abschalten (settings.json im Berichte-Repo) | 1.275.0 |
 | G280 | „Nicht benutzen“ gilt auch für den gerade benutzten Ordner | 1.275.1 |
+| G281 | Testpool: sagt, warum er leer ist, und führt zum Bericht | 1.276.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

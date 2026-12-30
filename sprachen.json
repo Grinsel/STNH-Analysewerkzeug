@@ -15070,5 +15070,21 @@
  "Dann bliebe kein Ordner der Mod übrig. Bitte stelle zuerst einen anderen auf „Beta“ oder „Veröffentlichte Fassung“.": {
   "en": "Then no mod folder would be left. Please set another one to “Beta” or “Published version” first.",
   "fi": "Silloin yhtään modin kansiota ei jäisi. Aseta ensin jokin toinen kohtaan ”Beta” tai ”Julkaistu versio”."
+ },
+ "Der Testpool ist leer, weil es zurzeit keinen offenen Testplan mit Punkten gibt. Entwickler legen einen auf der Seite „Neuer Testplan“ an, danach steht er nach ein paar Minuten hier.": {
+  "en": "The test pool is empty because there is currently no open test plan with points. Developers create one on the page “New test plan”; a few minutes later it shows up here.",
+  "fi": "Testipooli on tyhjä, koska avointa testisuunnitelmaa kohtineen ei juuri nyt ole. Kehittäjät luovat sellaisen sivulla ”New test plan”, ja muutaman minuutin kuluttua se näkyy täällä."
+ },
+ "↗ Seite „Neuer Testplan“": {
+  "en": "↗ Page “New test plan”",
+  "fi": "↗ Sivu ”New test plan”"
+ },
+ "Gerade ist kein Punkt frei. Ohne den Haken bei „Nur freie Punkte“ siehst du alle.": {
+  "en": "No point is free right now. Untick “Only free points” to see all of them.",
+  "fi": "Yhtään kohtaa ei ole juuri nyt vapaana. Poista valinta kohdasta ”Vain vapaat kohdat”, niin näet kaikki."
+ },
+ "Bericht": {
+  "en": "Report",
+  "fi": "Raportti"
  }
 }

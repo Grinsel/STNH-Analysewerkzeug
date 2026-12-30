@@ -15,7 +15,8 @@ import datetime
 import re
 import time
 import tkinter as tk
-from dataclasses import dataclass
+import webbrowser
+from dataclasses import dataclass, field
 from tkinter import messagebox, ttk
 
 import cases as cs
@@ -28,9 +29,12 @@ import report as rp
 import reposync
 import signin
 import signwin
+import whatnext
 from lang import tr
 
 QUIET = 14                                       # Tage ohne ein Wort, dann ist ein Punkt wieder frei
+SEE = re.compile(r"(?m)^\s*See #(\d{1,6})\s*$")    # so steht im Plan, aus welchem Bericht ein Punkt stammt
+NO_PLAN = "Der Testpool ist leer, weil es zurzeit keinen offenen Testplan mit Punkten gibt. Entwickler legen einen auf der Seite „Neuer Testplan“ an, danach steht er nach ein paar Minuten hier."
 MARK = "<!-- A.R.G.U.S. test pool -->"           # steht am Anfang des eigenen Kommentars. Nur so einen ändert das Werkzeug
 MOST = 60000                                     # Zeichen je Kommentar
 NOTE = 200                                       # Zeichen je Notiz
@@ -63,6 +67,7 @@ class Point:
     takers: list[dict]
     results: list[dict]
     closed: str
+    reports: dict[int, str] = field(default_factory=dict)      # Nummern der Berichte, aus denen er stammt
 
     @property
     def key(self) -> str:
@@ -75,7 +80,7 @@ def points(r: dict) -> list[Point]:
     for raw, p in zip([p for p in r.get("points") or [] if isinstance(p, dict) and " ".join(online.text(p.get("title"), 200).split())], online.points(r)):
         rows = lambda k, raw=raw: [x for x in raw.get(k) or [] if isinstance(x, dict) and name(x.get("by"))] if isinstance(raw.get(k), list) else []
         out.append(Point(r["number"], p["no"], p["title"], p["empire"], [{"by": name(x["by"]), "since": _day(x.get("since")), "last": _day(x.get("last")) or _day(x.get("since"))} for x in rows("takers")],
-                         [{"by": name(x["by"]), "state": x["state"], "note": online.text(x.get("note"), 300), "date": _day(x.get("date")), "old": x.get("old") is True} for x in rows("results") if x.get("state") in SAYS], _day(raw.get("closed"))))
+                         [{"by": name(x["by"]), "state": x["state"], "note": online.text(x.get("note"), 300), "date": _day(x.get("date")), "old": x.get("old") is True} for x in rows("results") if x.get("state") in SAYS], _day(raw.get("closed")), dict.fromkeys((int(n) for n in SEE.findall(p["steps"])), "")))
     return out
 
 
@@ -161,7 +166,7 @@ class Window(signwin.Signing, tk.Toplevel):
         self.rows: dict[str, Point] = {}
         self.plans: list[dict] = []
         self.todo: dict[str, str] = {}                       # Schlüssel -> was gesendet werden soll
-        self.may = False
+        self.may = self.loaded = False
         app, s = win.app, win.app.scale
         self.title("Testpool")
         self.attributes("-topmost", win.var_top.get())
@@ -202,8 +207,15 @@ class Window(signwin.Signing, tk.Toplevel):
         self.var_free = tk.BooleanVar(self, False)
         ttk.Checkbutton(top, text="Nur freie Punkte", variable=self.var_free, command=self.fill).pack(side="left")
         ttk.Button(top, text="↻ Neu laden", command=self.load).pack(side="right")
-        self.tree = app._tree(f, (("no", "Nr.", 60, False), ("title", "Punkt", 330, True), ("empire", "Reich", 130, True), ("plan", "Plan", 60, False), ("state", "Stand", 110, False), ("who", "Wer und was", 260, True)), name="pool", picks=("plan", "state", "empire"), count=True)
+        self.tree = app._tree(f, (("no", "Nr.", 60, False), ("title", "Punkt", 330, True), ("empire", "Reich", 130, True), ("plan", "Plan", 60, False), ("report", "Bericht", 80, False), ("state", "Stand", 110, False), ("who", "Wer und was", 260, True)), name="pool", picks=("plan", "state", "empire"), count=True)
         self.tree.log_ids = True
+        whatnext.reports(self.tree, self.rows.__getitem__)
+        self.none = ttk.Frame(f)                             # nur, wenn die Tabelle leer ist
+        self.btn_new = ttk.Button(self.none, text="↗ Seite „Neuer Testplan“", command=self.new_plan)
+        self.btn_new.pack(side="right", padx=(10, 0), anchor="n")
+        self.lbl_none = app._wrapped(ttk.Label(self.none))
+        self.lbl_none.pack(side="left", fill="x", expand=True)
+        self.top = top
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look())
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
@@ -227,10 +239,12 @@ class Window(signwin.Signing, tk.Toplevel):
         self.lbl.configure(text="Lade die Testpläne …")
 
         def done(got, exc):
-            self.lbl.configure(text=str(exc) if exc else "" if got else "Zurzeit gibt es keine offenen Testpläne der Entwickler.")
+            self.lbl.configure(text=str(exc) if exc else "")
             if got is not None:
+                self.loaded = True
                 self.plans = got
-                self.rows = {p.key: p for r in got for p in points(r)}
+                self.rows.clear()
+                self.rows.update({p.key: p for r in got for p in points(r)})
                 self.todo = {k: v for k, v in self.todo.items() if k in self.rows}
                 self.fill()
         self._work(lambda: online.plans(self.get()), done)
@@ -260,9 +274,22 @@ class Window(signwin.Signing, tk.Toplevel):
             what, who = state(p, self.me, today, sent.get(key))
             if self.var_free.get() and what != FREE and key not in self.todo:
                 continue
-            self.tree.insert("", "end", iid=key, values=(p.no, p.title, p.empire, f"#{p.plan}", ("➤ " if key in self.todo else "") + tr(what), who))
+            self.tree.insert("", "end", iid=key, values=(p.no, p.title, p.empire, f"#{p.plan}", ", ".join(f"#{n}" for n in p.reports), ("➤ " if key in self.todo else "") + tr(what), who))
         self.tree.selection_set([k for k in chosen if self.tree.exists(k)])
+        self.tell_none()
         self.look()
+
+    def tell_none(self):
+        """Warum ist die Tabelle leer?"""
+        if not self.loaded or self.tree.get_children():
+            self.none.pack_forget()
+            return
+        self.lbl_none.configure(text="Gerade ist kein Punkt frei. Ohne den Haken bei „Nur freie Punkte“ siehst du alle." if self.rows else NO_PLAN)
+        self.btn_new.pack_forget() if self.rows else self.btn_new.pack(side="right", padx=(10, 0), anchor="n", before=self.lbl_none)
+        self.none.pack(fill="x", pady=(0, 8), after=self.top)
+
+    def new_plan(self):
+        webbrowser.open(online.NEW_PLAN)
 
     def look(self):
         super().look()

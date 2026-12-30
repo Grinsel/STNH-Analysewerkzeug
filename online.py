@@ -28,6 +28,7 @@ HOST = "https://spock55000.github.io"
 INDEX = HOST + "/stnh-reports/index.json"
 RAW = "https://raw.githubusercontent.com"
 VERSIONS = RAW + "/Spock55000/stnh-reports/main/versions.json"      # welche Mod-Version zu welcher Fassung gehört, nur im Repo, nicht auf der Seite
+NEW_PLAN = "https://spock55000.github.io/stnh-reports/plan.html"      # Seite, auf der Entwickler Punkte sammeln
 SETTINGS = RAW + "/Spock55000/stnh-reports/main/settings.json"      # was für alle zugleich gilt, siehe discord_wanted
 ISSUES = "https://api.github.com/repos/Spock55000/stnh-reports/issues"
 BIGGEST = 20 << 20                               # so groß darf die Liste höchstens sein
