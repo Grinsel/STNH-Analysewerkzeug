@@ -85,6 +85,10 @@ def graphic_objects() -> int:
     return u.GetGuiResources(k.GetCurrentProcess(), 0)
 
 
+def _nothing(*_):
+    """Statt der Befehle eines geschlossenen Werkzeugs"""
+
+
 class AppCase(unittest.TestCase):
     """Werkzeug mit eigenem Ordner und zwei leeren Mods, Beta und öffentliche Fassung. Das Fenster bleibt unsichtbar."""
     LONGEST = 300                                           # Sekunden je Test. Danach steht im Protokoll, wo jeder Faden gerade ist, und der Lauf endet, statt still bis zum Abbruch zu warten
@@ -132,6 +136,10 @@ class AppCase(unittest.TestCase):
     def close(self):
         for job in self.app.tk.splitlist(self.app.tk.call("after", "info")):
             self.app.tk.call("after", "cancel", job)                       # sonst meldet Tk für jeden offenen Zeitgeber einen Fehler
+        tcl = self.app.tk
         self.app.destroy()
+        for name in tcl.splitlist(tcl.call("info", "commands", "[0-9]*")):
+            tcl.createcommand(name, _nothing)               # Beobachter auf Variablen hält Tcl fest, für Python unsichtbar. Sonst bliebe jedes Werkzeug im Speicher, und jeder Test räumte länger auf
+        del tcl, self.app
         gc.collect()                                        # von selbst räumt Python nicht mehr auf, siehe cleaner.py
         AppCase.objects.append(graphic_objects())
