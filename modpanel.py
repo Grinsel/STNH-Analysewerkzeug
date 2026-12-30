@@ -82,7 +82,7 @@ class Panel(ttk.Frame):
         self.tree.log_ids = True                             # Pfade und Namen gehören nicht ins Protokoll
         self.tree.configure(height=6)
         hold = self.tree.master                              # lange Pfade sollen das Fenster nicht breiter machen, die Tabelle rollt waagerecht
-        hold.configure(width=int(740 * s), height=int(210 * s))
+        hold.configure(width=int(740 * s), height=int(170 * s))
         hold.pack_propagate(False)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look())
         self.tree.bind("<ButtonRelease-1>", self._clicked, add="+")
