@@ -215,6 +215,10 @@ Kann das gewählte Modell Werkzeuge benutzen, darf es in Mod, Stellaris und Fall
 - Ohne KI schlägt das Werkzeug vorher nach und prüft danach: Spezies-Klasse, Archetyp, Ethiken und Regierung aus dem Spielstand, eine vollständige Tabelle der Stufen einer Situation, die Länge der Dateien. Nennt die KI etwas falsch geschrieben oder falsch verschachtelt, das im Grundspiel genauso steht, gilt das als widerlegt und nicht als Ursache. Abschalten: **Mehr für die KI nachschlagen und nachprüfen** im selben Bereich.
 - Denkende Modelle (z. B. `qwen3.8:27b`): Die Statuszeile zeigt „denkt nach …“, der Gedankengang steht nicht in der Antwort. Damit Platz dafür bleibt, bekommen sie bei langen Fällen weniger Fundstellen mit. Die weggelassenen stehen als Zeile „weitere Fundstelle“ da.
 
+### Claude Code und Codex nachsehen lassen (Versuch)
+
+Arbeitest du mit Claude Code oder Codex auf demselben PC, können sie im Werkzeug nachsehen: einen Fall lesen, Berichte suchen, ein Event oder einen Schlüssel finden, zwei Fassungen an einer Stelle vergleichen und das letzte Protokoll lesen. Einschalten unter **⚙ Einstellungen** → **KI**, dann zeigt **📋 Eintrag zeigen …** die fertige Zeile zum Kopieren. Die Einstellungen von Claude Code oder Codex ändert das Werkzeug nie selbst. Die KI kann nur lesen, nichts ändern, löschen oder senden. Entwicklungsstand, Spielstände, Namen und volle Pfade bekommt sie nicht. Was sie abfragt, geht an ihren Anbieter und kostet Kontingent.
+
 ## 4. Bugreport mit KI und Übersetzen
 
 Die Felder stehen in der [Anleitung für Fortgeschrittene](fortgeschritten.md#3-bugreport). In dieser Stufe füllst du sie auf Deutsch aus und übersetzt am Ende.

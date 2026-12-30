@@ -215,6 +215,10 @@ If the chosen model can use tools, it may search and read in the mod, Stellaris 
 - Without AI, the tool looks things up beforehand and checks afterwards: species class, archetype, ethics and government from the save, a complete table of the stages of a situation, the length of the files. If the AI calls something misspelled or wrongly nested that is written the same way in the base game, this counts as refuted and not as the cause. Switch it off: **Look up and check more for the AI** in the same section.
 - Thinking models (e.g. `qwen3.8:27b`): the status line shows “is thinking …”, and the train of thought isn't in the answer. To leave room for it, they get fewer places found with long cases. The omitted ones are listed as a line “further place”.
 
+### Letting Claude Code and Codex take a look (experiment)
+
+If you work with Claude Code or Codex on the same PC, they can look things up in the tool: read a case, search reports, find an event or a key, compare two versions at one place and read the last log. Switch it on under **⚙ Settings** → **AI**, then **📋 Show entry …** shows the ready-made line to copy. The tool never changes the settings of Claude Code or Codex itself. The AI can only read, not change, delete or send anything. It does not get the development state, saves, names or full paths. What it asks for goes to its provider and uses up quota.
+
 ## 4. Bug report with AI and translation
 
 The fields are described in the [guide for advanced users](fortgeschritten.md#3-bug-report). At this level you fill them in in your own language and translate at the end.

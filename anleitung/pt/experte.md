@@ -215,6 +215,10 @@ Se o modelo escolhido souber usar ferramentas, ele pode buscar e ler no mod, no 
 - Sem IA, a ferramenta consulta antes e verifica depois: classe da espécie, arquétipo, éticas e governo do jogo salvo, uma tabela completa das etapas de uma situação, o tamanho dos arquivos. Se a IA disser que algo está escrito errado ou aninhado errado, mas no jogo base está igual, isso conta como refutado e não como causa. Para desligar: **Consultar e verificar mais para a IA** na mesma seção.
 - Modelos que pensam (por ex. `qwen3.8:27b`): a barra de status mostra “pensando …”, e o raciocínio não aparece na resposta. Para sobrar espaço, eles recebem menos ocorrências em casos longos. As que ficaram de fora aparecem como uma linha “outra ocorrência”.
 
+### Deixar o Claude Code e o Codex consultarem (experimento)
+
+Se você trabalha com o Claude Code ou o Codex no mesmo PC, eles podem consultar a ferramenta: ler um caso, procurar relatórios, achar um evento ou uma chave, comparar duas edições em um trecho e ler o último log. Ative em **⚙ Configurações** → **IA**, e então **📋 Mostrar a entrada …** mostra a linha pronta para copiar. A ferramenta nunca muda sozinha as configurações do Claude Code ou do Codex. A IA só pode ler, não pode alterar, apagar nem enviar nada. Ela não recebe o estado de desenvolvimento, os saves, os nomes nem os caminhos completos. O que ela consulta vai para o provedor dela e gasta a sua cota.
+
 ## 4. Relatório de bug com IA e tradução
 
 Os campos estão no [guia para usuários avançados](fortgeschritten.md#3-relatório-de-bug). Neste nível, você preenche no seu idioma e traduz no final.

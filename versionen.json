@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.297.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Anleitungen und alle neuen Texte in zehn Sprachen: Fassungen der Mod, A mit B, „Noch aktuell?“, Abgleichen, Testpool, Listen im Testplan und der Zugang für Claude Code und Codex."
+  ],
+  "en": [
+   "Guides and all new texts in ten languages: versions of the mod, A with B, “Still current?”, comparing, test pool, lists in the test plan and the access for Claude Code and Codex."
+  ],
+  "fi": [
+   "Ohjeet ja kaikki uudet tekstit kymmenellä kielellä: modin versiot, A ja B, ”Vieläkö ajankohtainen?”, vertailu, testipooli, testisuunnitelman listat ja pääsy Claude Codelle ja Codexille."
+  ]
+ },
+ {
   "version": "1.296.0",
   "datum": "31.12.2026",
   "de": [

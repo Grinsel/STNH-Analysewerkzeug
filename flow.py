@@ -278,6 +278,7 @@ class Scroll(Calm, ttk.Frame):
         if wide <= 1 or (wide, high, need) == self._last:
             return
         self._last = wide, high, need
+        self.canvas.configure(bg=ttk.Style(self).lookup("TFrame", "background") or self.canvas.cget("bg"))      # beim Rollen bis ganz unten bleibt manchmal ein schmaler Streifen frei
         self.hull.rowconfigure(0, weight=1, minsize=high)
         self.canvas.itemconfigure(self.item, width=wide)
         self.canvas.configure(scrollregion=(0, 0, wide, max(high, need)))

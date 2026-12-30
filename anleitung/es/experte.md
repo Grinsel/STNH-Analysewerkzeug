@@ -215,6 +215,10 @@ Si el modelo elegido sabe usar herramientas, puede buscar y leer en el mod, en S
 - Sin IA, la herramienta busca antes y comprueba después: clase de especie, arquetipo, éticas y gobierno de la partida, una tabla completa de las fases de una situación, la longitud de los archivos. Si la IA dice que algo está mal escrito o mal anidado y en el juego base está igual, eso queda refutado y no cuenta como causa. Para desactivarlo: **Buscar y comprobar más para la IA** en la misma sección.
 - Modelos que razonan (p. ej. `qwen3.8:27b`): la línea de estado muestra «La IA local está pensando …» y el razonamiento no está en la respuesta. Para que quede sitio para ello, en casos largos reciben menos hallazgos. Los omitidos aparecen en una línea «más coincidencias».
 
+### Dejar que Claude Code y Codex consulten (ensayo)
+
+Si trabajas con Claude Code o Codex en el mismo PC, pueden consultar cosas en la herramienta: leer un caso, buscar informes, encontrar un evento o una clave, comparar dos ediciones en un punto y leer el último registro. Se activa en **⚙ Ajustes** → **IA**, y entonces **📋 Mostrar entrada …** muestra la línea lista para copiar. La herramienta nunca cambia por sí misma los ajustes de Claude Code o de Codex. La IA solo puede leer, no puede cambiar, borrar ni enviar nada. No recibe el estado de desarrollo, las partidas, los nombres ni las rutas completas. Lo que consulta va a su proveedor y gasta cuota.
+
 ## 4. Informe de error con IA y traducción
 
 Los campos están en la [guía para nivel avanzado](fortgeschritten.md#3-informe-de-error). En este nivel los rellenas en tu idioma y traduces al final.

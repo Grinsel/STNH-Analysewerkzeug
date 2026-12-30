@@ -19,10 +19,10 @@ from tips import tip  # noqa: E402
 
 END = (".", "!", "?", "…")
 # Fenster, die noch keine Hinweise zu allem haben. Die Liste soll nur kürzer werden
-LATER = {"aftergame", "attach", "auditpage", "autosync", "backups", "batch", "benchpage", "bundles", "checkup", "collect", "costs", "councilstat", "debugclean", "depspage", "devtalk", "digest", "emptyhint", "followup",
-         "forai", "gamecrash", "langgaps", "logpage", "logwin", "merge", "myreports", "nature", "newversion", "online", "pasted", "pinwin", "places", "pullcase", "refuse", "reportmany", "retested", "rulelab", "scriptedit", "setupwin",
-         "similar", "stages", "standfolder", "statuspush", "suggest", "sweep", "tablefilter", "tags", "textfind", "textpage", "timelinewin", "touchstones", "triage", "typos", "vanilla", "vanished", "whatnext", "whose", "wrongtext", "modpanel",
-         "aibutton", "testmod", "zoom", "myreports", "levelup", "sample", "steps", "column", "setup", "whichmod", "bluescreen", "mapwin", "trait", "traitwin", "savefix", "verdicts"}
+LATER = {"aftergame", "aibutton", "attach", "auditpage", "autosync", "backups", "batch", "benchpage", "bundles", "checkup", "collect", "costs", "councilstat", "debugclean",
+         "depspage", "devtalk", "digest", "emptyhint", "followup", "gamecrash", "langgaps", "logpage", "logwin", "merge", "myreports", "nature", "newversion", "online", "pasted",
+         "pinwin", "pullcase", "refuse", "reportmany", "retested", "rulelab", "scriptedit", "setupwin", "similar", "stages", "standfolder", "statuspush", "suggest", "sweep",
+         "tablefilter", "tags", "textfind", "textpage", "timelinewin", "touchstones", "triage", "typos", "vanilla", "whatnext", "whose", "wrongtext"}
 
 
 def words_of(node) -> list[str]:
