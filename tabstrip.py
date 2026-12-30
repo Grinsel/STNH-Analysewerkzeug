@@ -10,9 +10,9 @@ verschiebt das Mausrad die Reihe. Kein Reiter wird unerreichbar.
 from __future__ import annotations
 
 import tkinter as tk
-from tkinter import font as tkfont
 from tkinter import ttk
 
+import faces
 import flow
 from tips import tip
 
@@ -61,10 +61,10 @@ class Strip(flow.Calm, ttk.Frame):
 
     def _measure(self, pages: list[str]) -> tuple[list[int], list[int]]:
         style = ttk.Style(self)
-        font = tkfont.Font(font=style.lookup("Strip.TLabel", "font") or "TkDefaultFont")
+        font = style.lookup("Strip.TLabel", "font") or "TkDefaultFont"
         pad = [int(float(str(x))) for x in self.tk.splitlist(style.lookup("Strip.TLabel", "padding") or "0")] or [0]
         room = 2 * pad[0] + round(8 * self.app.scale)        # Rand der Fläche dazu
-        return [font.measure(self.name(p)) + room for p in pages], [font.measure(self.name(p).split(" ")[0]) + room for p in pages]
+        return [faces.wide(self, font, self.name(p)) + room for p in pages], [faces.wide(self, font, self.name(p).split(" ")[0]) + room for p in pages]
 
     def own(self, page: str) -> int:
         kept = self.app.cfg.get(KEY)

@@ -62,6 +62,7 @@ import deps
 import devtalk
 import depspage
 import errorlog
+import faces
 import flow
 import foldersfound
 import followup
@@ -131,7 +132,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.287.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.287.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -4954,8 +4955,7 @@ class App(tk.Tk):
         if not shown or not self.log_row.winfo_ismapped():
             return
         others = sum(w.winfo_reqwidth() + int(6 * self.scale) for w in self.log_row.pack_slaves() if w not in self.badges.values() and isinstance(w, ttk.Button))
-        face = tkfont.Font(self, ("Segoe UI", 10, "bold"))
-        need = sum(face.measure(tr(self.badge_said[e])) + int(20 * self.scale) for e in shown)
+        need = sum(faces.wide(self, ("Segoe UI", 10, "bold"), tr(self.badge_said[e])) + int(20 * self.scale) for e in shown)
         short = need + others + int(260 * self.scale) > self.log_row.winfo_width()
         for e in shown:
             text = self.badge_said[e]

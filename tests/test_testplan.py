@@ -188,8 +188,15 @@ class InTheTool(AppCase):
 
     # ---------- Aufteilung ----------
     def settle(self, win=None):
+        win = win or self.win
         for _ in range(12):
-            (win or self.win).update()
+            win.update()
+        end = time.time() + 5
+        while getattr(win, "_fit_job", None) and time.time() < end:      # beim Ziehen rechnet es erst, wenn es ruhig ist
+            time.sleep(.01)
+            win.update()
+        for _ in range(6):
+            win.update()
 
     def open_at(self, wide, high):
         """Fenster in dieser Größe. Der Bildschirm bei GitHub ist kleiner als das Fenster mindestens sein will."""
@@ -291,6 +298,27 @@ class InTheTool(AppCase):
         self.settle()
         self.assertEqual(again.held_note.at(), usual)
         self.assertNotIn("testplan_note", app.cfg)
+
+    def test_dragging_the_window_measures_nothing_again(self):
+        """Bei Spock hing das Fenster beim Größerziehen: Jeder Schritt maß jede Schrift neu (G291)."""
+        s = self.app.scale
+        win = self.open_at(int(620 * s), int(760 * s))
+        fits, real = [], win._fit
+
+        def drag(steps):
+            fits.clear()
+            before = tp.faces.asked
+            for n in range(steps):
+                win.geometry(f"{int((620 + 500 * n / steps) * s)}x{int((760 + 100 * n / steps) * s)}")
+                win.update()
+            self.settle()
+            return tp.faces.asked - before, len(fits)
+        with mock.patch.object(win, "_fit", lambda: (fits.append(1), real())):
+            drag(10)                                         # danach sind alle Formen einmal dagewesen
+            few, many = drag(10), drag(60)
+        self.assertEqual((few[0], many[0]), (0, 0))
+        self.assertLess(many[1], 60)
+        self.all_there(win)
 
     def test_little_room(self):
         """Zuerst geben die Knöpfe nach, dann die Liste, zuletzt rollt der Rest. Verschwinden darf nichts."""

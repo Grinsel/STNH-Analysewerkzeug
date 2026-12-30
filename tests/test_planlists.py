@@ -2,6 +2,7 @@
 import json
 import sys
 import tempfile
+import time
 import tkinter as tk
 import unittest
 from pathlib import Path
@@ -174,6 +175,12 @@ class Overview(AppCase):
     def settle(self):
         for _ in range(12):
             self.win.update()
+        end = time.time() + 5
+        while self.win._fit_job and time.time() < end:       # beim Ziehen rechnet es erst, wenn es ruhig ist
+            time.sleep(.01)
+            self.win.update()
+        for _ in range(6):
+            self.win.update()
 
     def open_at(self, wide, high):
         s = self.app.scale
@@ -231,8 +238,8 @@ class Overview(AppCase):
         t.event_generate("<ButtonRelease-1>", x=x + 20, y=y + h // 2 + 2 * h)
         self.app.update()
         self.assertTrue(borg["on"] and undine["on"])
-        for time in (1000, 1050, 1100, 1150):
-            t.event_generate("<ButtonPress-1>" if time % 100 == 0 else "<ButtonRelease-1>", x=x + 20, y=y + h // 2, time=time)
+        for at in (1000, 1050, 1100, 1150):
+            t.event_generate("<ButtonPress-1>" if at % 100 == 0 else "<ButtonRelease-1>", x=x + 20, y=y + h // 2, time=at)
         self.app.update()
         self.assertTrue(borg["on"])
         self.assertGreaterEqual(h, int(36 * self.app.scale))

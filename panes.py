@@ -9,8 +9,9 @@ from __future__ import annotations
 
 import tkinter as tk
 import weakref
-from tkinter import font as tkfont
 from tkinter import ttk
+
+import faces
 
 WIDE, HIGH = 300, 80                             # so viel bleibt von einem Teil wenigstens übrig, bei Vergrößerung 1
 STEPS = ((3, 2), (2, 2), (2, 1), (1, 1))         # Zeilen je Tabelle und je Textfeld, die immer zu sehen sind. Passt das nicht, die nächste Stufe
@@ -47,16 +48,16 @@ def _kids(w: tk.Misc, high) -> int | None:
 def _wrapped(w: ttk.Label, wide: int) -> int:
     """Höhe eines umbrechenden Texts bei dieser Breite, gemessen. Auf einem Reiter, der noch nie offen war, ist er einen Bildpunkt breit und meldet das Zigfache."""
     var = str(w.cget("textvariable"))
-    text, f = str(w.tk.globalgetvar(var) if var else w.cget("text")), tkfont.Font(font=w.cget("font") or ttk.Style(w).lookup(str(w.cget("style")) or "TLabel", "font") or "TkDefaultFont")
+    text, f = str(w.tk.globalgetvar(var) if var else w.cget("text")), w.cget("font") or ttk.Style(w).lookup(str(w.cget("style")) or "TLabel", "font") or "TkDefaultFont"
     n = 0
     for part in text.split("\n"):
         n, used = n + 1, 0
         for word in part.split(" "):
-            long = f.measure(word + " ")
+            long = faces.wide(w, f, word + " ")
             if used and used + long > wide:
                 n, used = n + 1, 0
             used += long
-    return n * f.metrics("linespace") + 4
+    return n * faces.high(w, f) + 4
 
 
 def need(w: tk.Misc, rows: int = 3, lines: int = 2, wide: int = 0) -> int:
@@ -66,7 +67,7 @@ def need(w: tk.Misc, rows: int = 3, lines: int = 2, wide: int = 0) -> int:
     if wide and isinstance(w, ttk.Label) and str(w.cget("wraplength")) not in ("", "0") and not w.winfo_viewable():
         return min(want, _wrapped(w, wide))
     if isinstance(w, tk.Text):
-        return want - max(0, int(str(w.cget("height"))) - lines) * tkfont.Font(font=w.cget("font")).metrics("linespace")
+        return want - max(0, int(str(w.cget("height"))) - lines) * faces.high(w, w.cget("font"))
     if isinstance(w, ttk.Treeview):
         row = int(float(str(ttk.Style(w).lookup(str(w.cget("style")) or "Treeview", "rowheight") or 20)))
         return want - max(0, int(str(w.cget("height"))) - rows) * row

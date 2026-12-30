@@ -18,10 +18,11 @@ import threading
 import time
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, font as tkfont, messagebox, simpledialog, ttk
+from tkinter import filedialog, messagebox, simpledialog, ttk
 
 import caseflow
 import cases as cs
+import faces
 import flow
 import followup
 import newgame
@@ -452,7 +453,7 @@ class Window(tk.Toplevel):
         self.txt.master.pack(fill="both", expand=True)
         self.txt.configure(font=("Segoe UI", 12))
         self.txt.tag_configure("right", font=("Segoe UI", 12, "bold"), spacing1=8)
-        self.head, self.about, self._fit_job = head, about, None
+        self.head, self.about, self._fit_job, self._at_once, self._stirred, self._fitted = head, about, None, False, 0.0, 0.0
         for w in (f, *self.fixed, head, about):
             w.bind("<Configure>", lambda e: self._fit_soon(), add="+")
         self.box = f
@@ -544,7 +545,7 @@ class Window(tk.Toplevel):
     @staticmethod
     def _lines(t: tk.Text, n: int) -> int:
         """Höhe eines Textfelds mit n Zeilen, samt Rahmen."""
-        return t.master.winfo_reqheight() - (int(str(t.cget("height"))) - n) * tkfont.Font(font=t.cget("font")).metrics("linespace")
+        return t.master.winfo_reqheight() - (int(str(t.cget("height"))) - n) * faces.high(t, t.cget("font"))
 
     def _least_about(self) -> int:
         """Titel, die Reihe mit „Fall verknüpfen“ und drei Zeilen Text."""
@@ -659,8 +660,8 @@ class Window(tk.Toplevel):
         look = ttk.Style(self)
 
         def inner(b, name):
-            font, pad = tkfont.Font(font=look.lookup(name, "font")), [int(str(x)) for x in self.tk.splitlist(look.lookup(name, "padding"))]
-            return font.measure(b.cget("text")) + 2 * pad[0], font.metrics("linespace") + 2 * pad[1]
+            font, pad = look.lookup(name, "font"), [int(str(x)) for x in self.tk.splitlist(look.lookup(name, "padding"))]
+            return faces.wide(b, font, b.cget("text")) + 2 * pad[0], faces.high(b, font) + 2 * pad[1]
         now, then = ("TouchLow.TButton" if x else "Touch.TButton" for x in (self.flat, flat))
         sizes = [(b.winfo_reqwidth() - inner(b, now)[0] + inner(b, then)[0], b.winfo_reqheight() - inner(b, now)[1] + inner(b, then)[1]) for b in self.buttons.values()]
         return max(w for w, _ in sizes), max(h for _, h in sizes)
@@ -682,13 +683,22 @@ class Window(tk.Toplevel):
     def _style(self, on: bool) -> str:
         return ("TouchLow" if self.flat else "Touch") + ("On" if on else "") + ".TButton"
 
+    REST, LONG = .06, .25                                    # so lange muss Ruhe sein, bevor neu gerechnet wird, und so lange wartet es beim Ziehen höchstens
+
     def _fit_soon(self):
-        if self._fit_job is None:
-            self._fit_job = self.after_idle(self._fit)
+        """Nach einer Pause sofort. Kommen die Meldungen dicht hintereinander, zieht gerade jemand am Fenster: dann erst, wenn es ruhig ist."""
+        now = time.monotonic()
+        quiet, self._stirred = now - self._stirred > self.REST, now
+        if self._fit_job is not None:
+            if self._at_once or now - self._fitted > self.LONG:
+                return
+            self.after_cancel(self._fit_job)
+        self._at_once = quiet
+        self._fit_job = self.after_idle(self._fit) if quiet else self.after(int(self.REST * 1000), self._fit)
 
     def _fit(self):
         """Wird es eng, geben zuerst die großen Knöpfe nach, dann die Liste, zuletzt rollen Beschreibung und Notiz."""
-        self._fit_job = None
+        self._fit_job, self._fitted = None, time.monotonic()
         if not self.winfo_exists() or self.box.winfo_height() <= 1 or not self.box.winfo_ismapped():
             return
         s, wide_, high = self.app.scale, self.box.winfo_width(), self.box.winfo_height()

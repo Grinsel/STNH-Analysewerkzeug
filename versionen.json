@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.287.1",
+  "datum": "30.12.2026",
+  "de": [
+   "Testplan: Das Fenster hängt beim schnellen Größerziehen nicht mehr. Schriften werden nur noch einmal gemessen."
+  ],
+  "en": [
+   "Test plan: the window no longer hangs when you resize it quickly. Fonts are only measured once."
+  ],
+  "fi": [
+   "Testisuunnitelma: ikkuna ei enää jumitu, kun sen kokoa muuttaa nopeasti. Kirjasimet mitataan vain kerran."
+  ]
+ },
+ {
   "version": "1.287.0",
   "datum": "30.12.2026",
   "de": [
