@@ -188,7 +188,7 @@ class Row(ttk.Frame):
                            f"⚠ {said(got['no'], got.get('title', ''), got.get('who', ''))} {tr('Bis du antwortest, geht kein Status dorthin.')}")
         self.then[OWN].configure(text=after_yes(got))
         self.btns[OTHER].configure(state="disabled" if mine else "normal")
-        self.pack(fill="x", pady=(4, 0), after=self.place)
+        self.pack(fill="x", pady=(4, 8), after=self.place)
 
     def answer(self, a: str):
         settle(self.app, a)
