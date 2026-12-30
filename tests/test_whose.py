@@ -167,6 +167,26 @@ class InTheTool(AppCase):
         self.know(title="Titel dort geändert")
         self.assertTrue(self.offers()[0])
 
+    def test_my_name_in_discord(self):
+        """Übernommene Berichte nennen den Namen aus Discord, nicht das Konto bei GitHub."""
+        app = self.app
+        self.know()
+        app.save_case()
+        case = app.case_id()
+        self.assertIsNotNone(whose.strange(app, case))
+        row = app.repo.links[POST]
+        for nick, bot, mine in (("  someone ", True, True), ("someone", None, False), ("Anders", True, False), ("", True, False), (None, True, False)):
+            app.cfg[whose.NICK] = nick
+            row["bot"] = bot
+            self.assertEqual(whose.strange(app, case) is None, mine, (nick, bot))
+        row["who"], app.cfg[whose.NICK] = "", ""
+        self.assertIsNotNone(whose.strange(app, case))       # beide leer heißt nicht gleich
+        app.show_settings("cases")
+        win = app._settings
+        win.var_nick.set("  Some   One ")
+        win.close()
+        self.assertEqual(app.cfg[whose.NICK], "Some One")
+
     def test_warns_when_the_link_is_entered(self):
         app = self.app
         self.know()

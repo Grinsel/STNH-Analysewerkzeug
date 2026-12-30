@@ -44,9 +44,9 @@ class Locate(unittest.TestCase):
     def test_published_versions(self):
         for raw, want in ((b'{"beta": ["aaaa1111"], "release": ["287b59", 5, "../x", "bbbb2222"]}', ["287b59", "bbbb2222"]), (b"[]", []), (b'{"release": 3}', [])):
             with mock.patch.object(online, "read", lambda *a, raw=raw: raw):
-                self.assertEqual(online.published(), want)
+                self.assertEqual(online.versions(), (want, ["aaaa1111"] if want else []))
         with mock.patch.object(online, "read", lambda *a: b"<html>"), self.assertRaises(online.NotThere):
-            online.published()
+            online.versions()
 
     def test_libraries(self):
         (self.dir / "steamapps").mkdir()
@@ -54,26 +54,21 @@ class Locate(unittest.TestCase):
         self.assertEqual(locate.libraries(self.dir), [self.dir, Path("D:\\Spiele\\Steam")])
         self.assertEqual(locate.libraries(self.dir / "fehlt"), [self.dir / "fehlt"])
 
-    def test_beta_wins_over_workshop_and_submods(self):
+    def test_only_what_is_sure_is_taken(self):
         docs = self.dir / "docs"
         self.stnh(docs / "mod" / "stnh_testfixes", events=2)
         shop = self.stnh(self.dir / "workshop" / "content" / "1")
         (docs / "mod" / "ugc_1.mod").write_text(f'name="STNH"\npath="{shop.as_posix()}"', encoding="utf-8")
         self.assertEqual(locate.mod([docs]), shop)
-        copy = self.stnh(docs / "mod" / "a")
-        self.assertEqual(locate.mod([docs]), copy)
-        beta = self.stnh(docs / "mod" / "newhorizons_beta")
-        (beta / ".git").mkdir()
-        self.assertEqual(locate.mod([docs]), beta)
+        self.stnh(docs / "mod" / "a")                        # niemand weiß, was das ist
+        self.assertEqual((locate.mod([docs]), locate.editions([docs])), (shop, {"public": shop}))
         self.assertIsNone(locate.mod([]))
 
     def test_workshop_is_found_without_mod_file(self):
         shop = self.stnh(self.dir / "steam" / locate.WORKSHOP)
         self.assertEqual(locate.editions([]), {"public": shop})
         self.assertEqual(locate.mod([]), shop)
-        beta = self.stnh(self.dir / "docs" / "mod" / "newhorizons")
-        self.assertEqual(locate.editions([self.dir / "docs"]), {"beta": beta, "public": shop})
-        self.assertEqual((locate.edition(beta), locate.edition(shop), locate.edition(str(shop).upper())), ("beta", "public", "public"))
+        self.assertEqual((locate.edition(self.dir / "docs" / "mod" / "newhorizons"), locate.edition(shop), locate.edition(str(shop).upper())), ("beta", "public", "public"))
 
     def test_nothing_is_written_next_to_the_workshop(self):
         shop = self.dir / "steam" / locate.WORKSHOP

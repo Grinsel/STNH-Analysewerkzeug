@@ -29,6 +29,7 @@ Kirjoita heti englanniksi, sillä tällä tasolla mitään ei käännetä. Pelis
 - Ylärivi: vasemmalla modin kansio (vie hiiri päälle, niin näet koko polun), oikealla **Taso:**, **✅ Testaussuunnitelma**, **⚙ Asetukset** ja versionumero. Numero näkyy myös otsikkopalkissa. Numeron napsautus näyttää kaikki versiot ja niiden muutokset. Jos tila loppuu, jokainen painikerivi rivittyy. Mitään ei koskaan jää puuttumaan.
 - Onko painikkeessa pelkkä kuvake? Pidä hiirtä hetki sen päällä, niin näet, mitä se tekee.
 - Välilehdet ovat työjärjestyksessä: **🔎 Vianetsintä**, **📄 Lokivirheet**, **📝 Vikaraportti** sekä **📋 Ilmoitukset** (yleiskuva kaikista tapauksista) ja **🔄 Modin versiot**.
+- Välilehteä levennät tai kavennat vetämällä sen oikeasta reunasta, kaksoisnapsautus palauttaa sen. Kun tila käy vähiin, viimeiset näyttävät vain symbolinsa, ja nimi näkyy hiiren kohdalla.
 - Aivan alhaalla näkyy, mitä työkalu juuri tekee (tilarivi). **⏹ Keskeytä** näkyy ylhäällä niin kauan kuin käynnissä on jotain pysäytettävää.
 - **Taso:** vaihdetaan milloin tahansa, ja avoin tapaus säilyy. Jos painike vie johonkin ”Asiantuntija”-tason toimintoon, työkalu tarjoaa tason vaihtoa. Valmis analyysi on luettavissa joka tasolla.
 
@@ -44,6 +45,8 @@ Kohdassa **⚙ Asetukset** valitset asetuksesta **Modin versio** joko betan tai 
 | ”Tallennus aloitettu versiolla” | jää tyhjäksi, täytä itse, jos tiedät |
 
 Kun ohjeissa lukee ”beta”, muuten tarkoitetaan valittua versiota.
+
+**🔍 Löydetyt modikansiot …** kohdassa **⚙ Asetukset** → **Kansiot** näyttää, mitkä modin kopiot ovat koneellasi, ja ehdottaa, mikä kukin on. Vahvistat ehdotuksen painikkeella **✓ Ota käyttöön**. Ensimmäisellä käynnistyksellä työkalu kysyy vain, jos jokin on epäselvää. Kehitysversiosta ei koskaan tule betaa itsestään.
 
 ## 2. Vianetsintä
 
@@ -89,6 +92,8 @@ Löytöjen viereinen välilehti **Riippuvuudet** näyttää: kuka laukaisee tapa
 - Työkalu lukee muuttamattoman modin ja peruspelin (vanilla), ei testimodiasi.
 
 Vähän tilaa: pienillä näytöillä ensin ohjetekstit ja sitten kuvan esikatselu taittuvat itsestään piiloon, ja sen jälkeen vasenta saraketta voi vierittää. **ⓘ** ja **▾ Esikatselu** vaihtavat ne käsin. Kuvauksen ja osumien välisiä viivoja voi vetää, ja kaksoisnapsautus viivaan palauttaa ne.
+
+Osuman napsautus näyttää vain sen kohdan. Sen yläpuolella oleva **← Kaikki löydöt** (tai Esc) vie takaisin koko tekstiin, siihen kohtaan, jota luit.
 
 ### Vaiheet 4 ja 5: Vikaraportti ja vastaus
 
@@ -160,6 +165,8 @@ Modin Discord-palvelimelle pääset kutsulla [discord.gg/pdg](https://discord.gg
 **⌨ Näppäimellä F8**: rastita ja pysy sitten Discordissa: F8 → Ctrl + V → F8 → Ctrl + V … Pieni ikkuna oikeassa yläkulmassa näyttää, mitä juuri nyt on kopioitu, ja myös huomautukset, esim. jos tiedostoja on yli 10. Viimeisen vaiheen jälkeen F8 vapautuu taas. Niin kauan kuin rasti on päällä, F8 ei toimi missään muussa ohjelmassa, ei Stellariksessakaan. Muu näppäin: tiedostossa `einstellungen.json` kohdassa `discord_hotkey`, esim. `Strg+Alt+N`.
 
 **Pitkä raportti: lyhyt viesti, loput tiedostona**: jos raportti ei mahdu yhteen viestiin, viestiin tulee lyhennetty versio ja liitteeksi koko teksti nimellä `report_details.md`. Tiivistelmä säilyy aina kokonaisena, vain ongelmaa ja syytä lyhennetään. Pitkä ratkaisu on liitteessä, ja viesti viittaa siihen. Ilman rastia raportti jaetaan useaan viestiin.
+
+**Käytä Discordia** kohdassa **⚙ Asetukset** → **Viestit** poistaa kaiken tämän käytöstä. Raportit menevät silloin vain [raporttirepoon](#10-raporttivarasto), myös lisäilmoitukset ja uusintatestit. Tapauksissasi jo olevat linkit säilyvät.
 
 ## 5. Lokivirheet
 
@@ -273,6 +280,7 @@ Valintaruutu **Myös raporttivarastoon** on kohdan ”Vaatii uuden pelin” vier
 
 - Älä koskaan syötä koodia, jonka joku muu on lähettänyt sinulle. Kirjautumistieto on Windowsin tunnistetietojen säilössä, ja **Kirjaudu ulos** poistaa sen.
 - Ennen raportin luomista työkalu katsoo GitHubista, onko tälle viestille jo raportti. Silloin se ei luo toista, vaan vain muistaa linkin. Jos tarkistus epäonnistuu, mitään ei ilmoiteta. Sen jälkeen tapauksessa lukee ”✓ Foorumilla ja repossa” ja molemmat linkit.
+- Jos linkkisi takana on jonkun muun raportti, työkalu kysyy: **Kuuluu siihen**, **Väärä linkki** tai **Tämä on oma raporttini**. Ennen vastaustasi sinne ei mene tilaa. Vanhemmat omat raporttisi se tunnistaa, jos nimesi on kohdassa **Nimesi Discordissa** (**⚙ Asetukset** → **Viestit**).
 - Jos tapaus on jo pidemmällä kuin ”ilmoitettu” ja sinulla on repossa oikeudet, tila menee halutessasi heti mukaan kommenttina. Näytönohjain ja muisti menevät mukaan, jos ne ovat vikaraportissa.
 - Ilmoittamisen jälkeen ikkunassa lukee, mitkä tiedostot sinun pitää vielä liittää, ja siinä on painikkeet kansiolle ja raportille. Vedä tiedostot selaimessa kommenttiin ja rastita **liitetty**.
 - Tallennukset ovat kansiossa valmiina kopioina ilman pelaajanimiä, pakattuina .zip-tiedostoiksi, koska GitHub ei hyväksy .sav-tiedostoja. Jos tallennus on rakenteeltaan epätavallinen, työkalu ei tee siivottua kopiota vaan ohjaa sivulle [files.html](https://spock55000.github.io/stnh-reports/files.html). Lokit menevät aina tämän sivun kautta. Työmuistin vedos (`minidump.dmp`) ei lähde koskaan mukaan.
@@ -288,10 +296,11 @@ Valintaruutu **Myös raporttivarastoon** on kohdan ”Vaatii uuden pelin” vier
   - **Repon tila** ottaa tilan sieltä. **Pidä vain täällä** ei muuta repossa mitään, ja työkalu kysyy uudelleen vasta, kun jompikumpi puoli muuttuu. **Myöhemmin** siirtää asian seuraavaan vertailuun. Valintaruutu **Näytä jo päätetyt** tuo rivin takaisin.
   - **🌐 Lähetä omani repoon …** toimii myös usealle valitulle: ikkuna näyttää kaikki rivit vanhoine ja uusine tiloineen. Vasta napsautus siellä kirjoittaa kommentit, yksi kerrallaan pienin tauoin. **Pysäytä** onnistuu milloin tahansa. Jos tulee virhe, työkalu pysähtyy itse ja kertoo, mitä on jo lähtenyt. Tätä varten sinun pitää olla kirjautunut GitHubiin ja sinulla pitää olla oikeudet raporttivarastoon, muuten syy kerrotaan.
   - Sama on tarjolla tapauksessa: jos repossa on eri tila, vikaraportissa näkyy **🌐 Vie tila myös varastoon …**.
-- **Vastaukset**: kommentit, jotka tiimi on kirjoittanut raporttivarastoon tapaustesi alle. **💬 Lisää historiaan** vie valitut kehittäjän kanssa käytyyn historiaan, mukana nimi, päivämäärä ja esivalinta kohtaan ”Tämä on:”. **Ei tarpeen** piilottaa ne. Jokainen kommentti tulee vain kerran. Omat kommenttisi, botin kommentit ja pelkät rivit kuten ”Status: Fixed” eivät näy tässä, eikä tilassa muutu mitään itsestään.
+- **Vastaukset**: kommentit, jotka tiimi on kirjoittanut raporttivarastoon tapaustesi alle. **💬 Lisää historiaan** vie valitut kehittäjän kanssa käytyyn historiaan, mukana nimi, päivämäärä ja esivalinta kohtaan ”Tämä on:”. **Ei tarpeen** piilottaa ne. Jokainen kommentti tulee vain kerran. Omat kommenttisi, botin kommentit ja pelkät rivit kuten ”Status: Fixed” eivät näy tässä, eikä tilassa muutu mitään itsestään. Sama koskee ehdotuksiasi, niissä ne ovat sen jälkeen kohdassa **💬 Vastaukset**.
 - **Vain sinulla**: ilmoitetut tapaukset, jotka puuttuvat sieltä. **🌐 Ilmoita …** avaa tapauksen ja esikatselun. **🌐 Ilmoita kaikki puuttuvat …** näyttää luettelon kaikista tapauksista, joilla on viesti Discordissa, tai vain valituista, jos olet valinnut useita ja napsautat ”Ilmoita …”. Rivin napsautus näyttää tarkalleen tekstin, josta tulee julkinen. Jos jokin pistää silmään (saksankielisiä jäänteitä, käyttäjänimesi, ehkä jo olemassa), rastia ei ole. Vasta **🌐 Ilmoita 12 julkisesti** (luku on rastitettujen määrä) lähettää ne, yksi kerrallaan pienin tauoin. **Pysäytä** onnistuu milloin tahansa, ja seuraava ajo jatkaa lopuista. Tässäkin työkalu katsoo ennen jokaista raporttia, onko se jo olemassa.
+- **Poistettu reposta** ilmestyy, kun jotakin raporttiasi ei siellä enää ole. Valitse kullekin tapaukselle **Irrota raportista**, **Ilmoita uudelleen …**, **Jätä ennalleen** tai **🗑 Tapaus roskakoriin …**. Mikään ei muutu itsestään, eikä poistettuihin raportteihin enää lähetetä mitään.
 - Sen jälkeen Ilmoitukset-välilehden sarakkeet **Repon nro** ja **Keneltä** näyttävät, mitä repossa on. Nimi pysyy tässä luettelossa, eikä se mene mihinkään tapaukseen, pakettiin tai tekoälylle lähtevään kyselyyn. Jos repo tuntee jo tapahtuman, se lukee vikaraportissa liikennevalon alla.
-- Kohdassa **⚙ Asetukset** → **Viestit** voi kytkeä päälle valinnan **Etsi uusia raportteja käynnistettäessä**. Silloin painikkeessa näkyy luku. Ilman nettiä ei tapahdu mitään.
+- Käynnistyksessä ja sen jälkeen 30 minuutin välein työkalu katsoo itse, vain lukien. Painikkeessa näkyy silloin luku. Kohdassa **⚙ Asetukset** → **Viestit** poistat sen käytöstä (**Etsi uusia raportteja käynnistettäessä**) tai muutat väliä (**Katso sen jälkeen uudelleen, väli**). Tapauksiisi tulee jotain vasta, kun napsautat.
 
 ### Tapauksen hakeminen
 
@@ -310,6 +319,8 @@ Välilehti **🔄 Modin versiot** näyttää, mitä eroa kahdella modin versioll
 - **📋 Yhteenveto …** kopioi lyhyen englanninkielisen version, esimerkiksi Discordiin: mikä on uutta, mikä on tilan mukaan korjattu ja mikä on toistaiseksi vain kehityksessä. Jos toinen puoli ei ole julkinen, työkalu kysyy ensin.
 - Raporttirepon raportit, joissa mainitaan muutettu kohta, näkyvät numeroineen. Muutettu ei tarkoita korjattua, sen kertoo vain tila.
 - Vertailu tehdään tapahtumittain, skriptikohteittain ja tekstiavaimittain, ei riveittäin. Napsautus näyttää vanhan ja uuden.
+- Mitä testata ensin? Tapahtumat, kartat ja kaikki, joista on jo raportteja, ovat ylimpänä. **✅ Lisää testisuunnitelmaan …** tekee niistä kohtia testisuunnitelmaan, ja valitset ne etukäteen. Kehitysversiosta se ei tarkoituksella onnistu.
+- **Teksti puuttuu** näyttää uudet objektit, joilla ei ole englannin- tai saksankielistä tekstiä. Jos lähteellä on Git-historia, rivin napsautus näyttää myös, milloin tiedostoa on viimeksi muutettu.
 - **Koskee** näyttää ylhäällä, mikä liittyy tapauksiisi (myös arkistoituihin): ehkä jokin vika on korjattu.
 - Uusi peli? Osa muutoksista ei vaikuta käynnissä olevaan tallennukseen. Karttojen kohdalla lukee ”Uusi peli tarvitaan”, valmiiden imperiumien, aloitusjärjestelmien, alkuperien ja vain pelin alussa ajettavien tapahtumien kohdalla ”Uusi peli luultavasti tarvitaan”. Jälkimmäinen on arvaus. Jos mitään ei lue, työkalu ei tiedä. Tapauksessa tätä varten on valintaruutu **Vaatii uuden pelin** (vikaraportissa ja ”💬 Kehittäjä …” -ikkunassa). Ilmoitukset-välilehdellä tilan edessä näkyy silloin 🆕.
 - Kun Fork hakee uuden betan, työkalu ilmoittaa siitä lokissa ja lukee modin tiedostot uudelleen.
@@ -320,7 +331,8 @@ Välilehti **🔄 Modin versiot** näyttää, mitä eroa kahdella modin versioll
 
 ### Kohtien hakeminen
 
-- **🌐 Kehittäjien suunnitelmat …** hakee avoimet testaussuunnitelmat raporttivaraston sivulta: valitse, katso ja tuo. Tulokset ja muistiinpanot säilyvät, jos haet saman suunnitelman myöhemmin uudelleen. Omia kohtiasi suunnitelma ei muuta koskaan, vaikka niillä olisi sama nimi. Kohdassa lukee, mistä suunnitelmasta se on. Tuloksia työkalu ei lähetä takaisin. Nettiin mennään vain napsautuksestasi, vain lukien ja vain tälle yhdelle sivulle, ilman kirjautumista ja ilman tietoja sinusta tai koneestasi.
+- **🌐 Kehittäjien suunnitelmat …** hakee avoimet testaussuunnitelmat raporttivaraston sivulta: valitse, katso ja tuo. Tulokset ja muistiinpanot säilyvät, jos haet saman suunnitelman myöhemmin uudelleen. Omia kohtiasi suunnitelma ei muuta koskaan, vaikka niillä olisi sama nimi. Kohdassa lukee, mistä suunnitelmasta se on. Nettiin mennään vain napsautuksestasi, vain lukien ja vain tälle yhdelle sivulle, ilman kirjautumista ja ilman tietoja sinusta tai koneestasi.
+- **🧪 Testipooli …** näyttää, kuka testaa mitäkin näiden suunnitelmien kohtaa juuri nyt. **✋ Minä testaan tämän** ottaa kohdan ja tuo sen testisuunnitelmaasi, **↩ Palauta** vapauttaa sen. **Tulokset testisuunnitelmastani** kerää, mitä olet siellä merkinnyt tehdyksi. Alhaalla näkyy tarkasti, mitä lähtee, ja vasta **🌐 Lähetä julkisesti** lähettää sen kommenttinasi suunnitelman alle. Siihen sinun on oltava kirjautuneena GitHubiin. Ketään ei suljeta pois, ja 14 hiljaisen päivän jälkeen kohta on taas vapaa.
 - **Tiedostosta …** lukee tekstiluettelon: jokainen kohta on yksi rivi `[ ] 1.2 Handel` ja sen alla sisennettynä kuvaus. Lisätietoa: [Tekstiluettelon muoto](experte.md#tekstiluettelon-muoto).
 - **Lue viimeisin tiedosto uudelleen** tai sama tiedosto uudestaan valittuna: muuttuneet tekstit tulevat mukaan, tulokset ja muistiinpanot säilyvät, eikä mitään poisteta.
 - **＋ Kohta** ja **✎ Muokkaa** ovat käsin kirjoittamista varten. Lajittelu tapahtuu imperiumin ja sen sisällä otsikon mukaan.
@@ -331,6 +343,7 @@ Välilehti **🔄 Modin versiot** näyttää, mitä eroa kahdella modin versioll
 - **✓ Kyllä, kunnossa**, **– Ei testattavissa** ja **⏳ Myöhemmin** hyppäävät seuraavaan avoimeen kohtaan. Valinnalla **✗ Ei, virhe** kohta pysyy näkyvissä, jotta voit kirjoittaa muistiinpanon.
 - **✗ Ei, virhe** luo lisäksi luonnoksen, jossa on kellonaika, kuva ja uusin tallennus. Siis: paina pelissä Win + Shift + S, valitse alue ja napauta sitten ”Ei, virhe”. Avoin tapaus pysyy ennallaan, eikä mitään analysoida. **↗ Avaa luonnos** vie siihen. Kuva käytetään vain kerran. Jos leikepöydällä on vielä vanha kuva, poista se luonnoksesta painikkeella ✕.
 - Sormella: pyyhkäisy vierittää luetteloa, tekstiä ja muistiinpanoa, ja napautus valitsee kohdan. Vierityspalkit ovat sitä varten leveämmät.
+- Listan, kuvauksen ja muistiinpanon välisiä rajoja voi vetää, kaksoisnapsautus palauttaa ne. Leveässä ikkunassa lista on vasemmalla. Pienessä ikkunassa ensin pienenevät neljä suurta painiketta, ja lopuksi kuvauksen ja muistiinpanon osa vierii.
 - Pelin päällä ikkuna näkyy vain ikkunatilassa tai reunattomassa tilassa, ei aidossa koko näytön tilassa.
 - **Avaa kaikki uudelleen** aloittaa uuden kierroksen: tulokset ja muistiinpanot tyhjennetään. Ensin kaikki tallennetaan tiedostoon `testplan_<Datum>_<Uhrzeit>.json`. Luonnokset pysyvät ennallaan.
 - Jokaisen muutoksen jälkeen tallennetaan itsestään tiedostoon `testplan.json` työkalun viereen. Muistiinpanon yläpuolella oikealla lukee, milloin viimeksi.
@@ -361,9 +374,10 @@ Kytke pois: valintaruutu **Näytä pelaamisen jälkeen** ikkunassa tai **Yhteenv
 **⚙ Asetukset** oikealla ylhäällä on joka tasolla. Valitse vasemmalta osio, ja kaikki vaikuttaa heti.
 
 - **Yleiset**: modin versio, oikeinkirjoitus (**Alleviivaa tuntemattomat sanat**), yhteenveto pelaamisen jälkeen ja **Kieli**. Lipullinen valinta (saksa, englanti, suomi) vaihtaa koko käyttöliittymän heti (englanti on brittienglantia), ja foorumiviesti pysyy englanniksi. Debug-loki, tallennusten arviointi ja CSV pysyvät saksaksi. Käännösten parantaminen: `sprachen.json` (saksankielinen teksti → `en`, `fi`) ja sitten työkalun uudelleenkäynnistys.
+- **Olen** (kohdassa ”Yleiset”): pelaaja, betatestaaja tai kehittäjä. Kehittäjät saavat kohtaan ”Kansiot” kaksi riviä lisää, kehitysversiolle ja julkaisukansiolle. Kumpikaan ei ole julkinen, eikä niistä tule mitään raporttiin.
 - **Ulkoasu**: väri, muoto, koko, värisokeus, kuvake ja kiinnittäminen tehtäväpalkkiin. Vaihtoehdot kerrotaan kohdassa [Ulkoasu yksityiskohtaisesti](experte.md#ulkoasu-yksityiskohtaisesti).
 - **Kansiot**: modi, Stellaris, lokit, tallennukset ja talteen otetut Stellaris-versiot. ✓ tarkoittaa löytynyttä. Jos ”Kansiot”-sanan perässä on ⚠, jotakin kansiota ei löytynyt. Pääikkunan vasemmassa yläkulmassa olevan modikansion napsautus avaa suoraan tämän osion.
-- **Viestit**: arkisto, tagit ja tarkistus käynnistyksen yhteydessä.
+- **Viestit**: arkisto, tunnisteet, **Käytä Discordia** ja kuinka usein työkalu katsoo raporttirepoon.
 - **Ylläpito**: **🔎 Tarkista asetukset** näyttää merkeillä ✓ ja ✗, toimiiko kaikki, ja kertoo, mitä puuttuu. **🧹 Siivoa debug-kansio** luetteloi kaikki kansiot otsikoineen, päivämäärineen ja kokoineen. ”⚠ tapausta ei enää ole” tarkoittaa, että kansion tapausta ei enää ole. Valitut siirretään vahvistuksen jälkeen roskakoriin. Avoin tapaus ja `fehler.log` säilyvät aina.
   **⬆ Tarkista uusi versio …** on vain paketissa, jossa ei tarvita Python-asennusta, muuten Fork hakee uuden version. Ennen asennusta työkalu varmuuskopioi vanhan tilan tapauksineen, ehdotuksineen, testaussuunnitelmineen ja asetuksineen kansioon `_sicherung_…`. Kuviin ja tallennuksiin se ei koske. Ennen kuin napsautat **⬆ Asenna ja käynnistä uudelleen**, ikkunassa lukee, mitä uutta on.
   **Tarkista uusi versio kerran päivässä**: paketti kysyy tätä kerran toisella käynnistyksellä. Ilman myöntävää vastausta mitään ei mene nettiin. Jos uusi versio on tarjolla, oikealla ylhäällä on versionumeron tilalla nuoli ja uusi numero, ja napsautus avaa saman ikkunan.
@@ -390,6 +404,7 @@ Oikealla alhaalla on kolme pientä painiketta:
   - Otsikko ja kolme lyhyttä kenttää riittävät. Työkalu kerää itse lisäksi: version, kaatumiset ja ohjelmavirheet, asetusten tarkistuksen tuloksen, joitakin asetuksia ja viimeksi painetut painikkeet. Avoin tapaus ja kuva tulevat mukaan vain, jos haluat.
   - Avaimet, kirjautumiset, nimesi, koneesi nimen, täydet polut ja verkkosi osoitteet työkalu poistaa. Alhaalla näkyy kaikki, mitä lähtee, ja voit muuttaa sitä.
   - **📋 Kopioi** ja **💾 Tallenna …** ovat edelleen välittämistä varten, ja **🌐 Ilmoita GitHubissa …** luo raportin julkisesti työkalun repoon. GitHub-kirjautumisella tämä onnistuu suoraan, ja näet ensin otsikon ja tekstin. Ilman kirjautumista selain avautuu: otsikko on jo valmiina, ja raportin liität näppäimillä Ctrl + A ja Ctrl + V. Mitään ei lähetetä itsestään.
+  - **🤖 Kopioi tila tekoälylle …** kuvaa tekstinä, mitä työkalu näyttää juuri nyt, tekoälylle, joka auttaa sinua. Näet sen ensin. Tapaukset, kirjoitettu teksti, avaimet ja polut eivät ole mukana.
   - Kaatumisen jälkeen työkalu kysyy asiasta seuraavalla käynnistyksellä. Näin käy myös, jos Windows sulkee sen koneen sammuttamisen yhteydessä. Jos työkalu ei käynnisty ollenkaan, raportti on tiedostossa `debug/startfehler.md`.
 
 **📂 Debug** vianetsinnässä avaa kansion, jossa ovat nykyisen tapauksen kaikki vaiheet. Mitä tässä kansiossa on ja mitä työkalu kirjaa jumiutumisista ja kaatumisista, kerrotaan [asiantuntijan hakuosassa](experte.md#debug-kansio).

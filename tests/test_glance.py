@@ -122,7 +122,7 @@ class InTheTool(AppCase):
         page.sort_by("result")
         self.assertEqual(list(page.tree.get_children()), [ids[1], ids[3], ids[0], ids[2]])
         self.assertEqual([page.tree.set(i, "result").strip() for i in ids], ["✗ widerlegt", "✓ bestätigt", "", "? Belege fehlen"])
-        self.assertEqual([page.dots.colour(i) for i in ids], [glance.COLOURS[x][int(app.dark)] if x else "" for x in (glance.RED, glance.GREEN, "", glance.ORANGE)])
+        self.assertEqual([page._light(i) for i in ids], [glance.COLOURS[x][int(app.dark)] if x else "" for x in (glance.RED, glance.GREEN, "", glance.ORANGE)])
 
     def run_ai(self, stop):
         app = self.app

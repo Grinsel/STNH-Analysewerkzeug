@@ -15,6 +15,7 @@ from tkinter import messagebox, simpledialog, ttk
 import bars
 import cloud
 import devtalk
+import panes
 import places
 import proposals
 import aibutton
@@ -70,8 +71,11 @@ class Window(tk.Toplevel):
         self.btn_ai.configure(menu=self.menu_ai)
         self.lbl_at = ttk.Label(top, style="Muted.TLabel")
         self.lbl_at.pack(side="right")
-        self.lbl = app._wrapped(ttk.Label(f))
-        self.lbl.pack(side="bottom", fill="x", pady=(6, 0))
+        low = ttk.Frame(f)
+        low.pack(side="bottom", fill="x", pady=(6, 0))
+        ttk.Button(low, text="Schließen", command=self.close).pack(side="right", anchor="s", padx=(12, 0))
+        self.lbl = app._wrapped(ttk.Label(low))
+        self.lbl.pack(side="left", fill="x", expand=True)
         self.find = ttk.Frame(f)                             # kommt und geht
         self._build_find()
 
@@ -80,6 +84,8 @@ class Window(tk.Toplevel):
         left, right = ttk.Frame(pan), ttk.PanedWindow(pan, orient="vertical")
         pan.add(left, weight=3)
         pan.add(right, weight=2)
+        panes.Panes(pan, s)
+        panes.Panes(right, s)
         box = app.look.frame(left)
         box.pack(fill="both", expand=True)
         self.numbers = tk.Canvas(box, width=int(48 * s), highlightthickness=0, borderwidth=0, bg=p["bg"])

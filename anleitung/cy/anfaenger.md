@@ -31,7 +31,7 @@ Y tro cyntaf i ti gychwyn, fe weli di dri cherdyn:
 
 Gelli newid unrhyw bryd, ac mae dy adroddiad yn aros: mae **Mwy o nodweddion …** ar y dde uchaf yn mynd â thi i'r lefel uwch, ac yno mae **Lefel:** yn dod â thi yn ôl.
 
-Mae'r offeryn yn chwilio am y mod a Stellaris ei hun. Os nad yw'n eu canfod, mae **Dewis ffolder …** i'w weld ar y brig. Os oes gen ti'r ddwy fersiwn o'r mod, mae'n gofyn pa un rwyt ti'n ei chwarae: **Beta** neu **Fersiwn gyhoeddus (Steam Workshop)**.
+Mae'r offeryn yn chwilio am y mod a Stellaris ei hun. Os nad yw'n eu canfod, mae **Dewis ffolder …** i'w weld ar y brig. Os nad yw'n glir pa ffolder yw pa un, mae'n dangos pob un ac yn gofyn. Os oes gen ti'r ddwy fersiwn o'r mod, mae'n gofyn pa un rwyt ti'n ei chwarae: **Beta** neu **Fersiwn gyhoeddus (Steam Workshop)**.
 
 ## 3. Dy adroddiad cyntaf
 
@@ -65,13 +65,15 @@ Ychwanega'r ymerodraeth, y flwyddyn a'r map os ydyn nhw ar goll. Ar y gwaelod ma
 2. Pwysa'r botwm mawr a gluda'r geiriau chwilio yn Discord gyda Ctrl + V. Os yw'r nam yno eisoes, ateba yno yn lle adrodd o'r newydd.
 3. Pwysa'r botwm eto a gluda: y teitl yn gyntaf, wedyn y testun, wedyn yr atodiadau. Mae'r botwm bob amser yn dweud beth sydd nesaf.
 4. Yn Discord, dewisa'r tagiau (geiriau allweddol) mae'r botwm yn eu henwi ar y diwedd, ac anfona'r postiad. Mae negeseuon pellach yn dod oddi tano fel atebion.
-5. Clic de ar dy bostiad, yna “Copy Link”. Gluda'r ddolen i'r offeryn a chlicia **✓ Wedi gorffen**.
+5. Clic de ar dy bostiad, yna “Copy Link”. Gluda'r ddolen i'r offeryn a chlicia **✓ Gorffen yr adroddiad**.
 
 ![Cam 4: ar y brig y botymau ar gyfer y fforwm a'r gwahoddiad, wedyn y botwm mawr ar gyfer y cam nesaf, ac oddi tano'r maes gyda'r ddolen wedi'i rhoi i mewn; mae'r tic “Also report to the public report repo” wedi'i osod](../en/bilder/anfaenger_5.png)
 
+Mae'n gweithio heb Discord hefyd: diffodda **Defnyddio Discord** o dan **⚙ Gosodiadau** → **Negeseuon**. “Anfon yr adroddiad” yw enw'r cam wedyn, a dim ond i'r repo adroddiadau rwyt ti'n adrodd.
+
 ### Yn olaf: y repo adroddiadau
 
-Dyma'r casgliad cyhoeddus o adroddiadau ar GitHub. Mae'r tic **Adrodd i'r repo adroddiadau cyhoeddus hefyd** wedi'i osod yn barod, felly mae rhagolwg yn agor ar ôl **✓ Wedi gorffen**.
+Dyma'r casgliad cyhoeddus o adroddiadau ar GitHub. Mae'r tic **Adrodd i'r repo adroddiadau cyhoeddus hefyd** wedi'i osod yn barod, felly mae rhagolwg yn agor ar ôl **✓ Gorffen yr adroddiad**.
 
 - Dim ond cyfrif rhad ac am ddim ar GitHub sydd ei angen, does dim rhaid i neb dy gymeradwyo. Mae **Mewngofnodi i GitHub** yn dangos cod, a ti sy'n ei roi i mewn yn y porwr. Nid yw'r offeryn byth yn gweld dy gyfrinair.
 - Dim ond **🌐 Adrodd yn gyhoeddus** sy'n anfon yr adroddiad.

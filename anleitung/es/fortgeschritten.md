@@ -29,6 +29,7 @@ Escribe directamente en inglés, porque en este nivel no se traduce nada. Los te
 - Fila superior: a la izquierda, la carpeta del mod (pasa el ratón por encima para ver la ruta completa); a la derecha, **Nivel:**, **✅ Plan de pruebas**, **⚙ Ajustes** y el número de versión. El número también está en la barra de título. Al hacer clic en él se ven todas las versiones con sus cambios. Si falta sitio, cada fila de botones pasa a la línea siguiente. Nunca desaparece nada.
 - ¿Un botón solo con un símbolo? Deja el ratón un momento encima y verás lo que hace.
 - Las pestañas siguen el orden del trabajo: **🔎 Caza de errores**, **📄 Errores del registro**, **📝 Informe de error**, además de **📋 Informes** (resumen de todos los casos) y **🔄 Versiones del mod**.
+- Arrastra una pestaña por su borde derecho para ensancharla o estrecharla; un doble clic ahí la deja como antes. Si falta sitio, las últimas solo muestran su símbolo y el nombre aparece junto al ratón.
 - Abajo del todo se ve lo que la herramienta está haciendo (la línea de estado). **⏹ Cancelar** aparece arriba mientras hay algo en marcha que se puede parar.
 - Puedes cambiar **Nivel:** cuando quieras y el caso abierto se mantiene. Si un botón lleva a algo de «Experto», la herramienta te ofrece cambiar. Un análisis ya hecho se puede leer en cualquier nivel.
 
@@ -44,6 +45,8 @@ En **⚙ Ajustes**, en **Edición del mod**, eliges la beta o la versión públi
 | «Partida empezada con» | se queda vacío; escríbelo a mano si lo sabes |
 
 Donde las guías dicen «Beta», en los demás casos se refieren a la edición elegida.
+
+**🔍 Carpetas del mod encontradas …** en **⚙ Ajustes** → **Carpetas** muestra qué copias del mod hay en tu PC, cada una con una propuesta de qué es. La confirmas con **✓ Aplicar**. En el primer inicio la herramienta solo pregunta si algo no está claro. Un estado de desarrollo nunca pasa a ser la beta por sí solo.
 
 ## 2. Caza de errores
 
@@ -89,6 +92,8 @@ La pestaña **Dependencias**, junto a las coincidencias, muestra: quién dispara
 - Se leen el mod sin cambios y el juego base (vanilla), no tu mod de prueba.
 
 Poco espacio: en pantallas pequeñas se pliegan solos primero los textos de ayuda y luego la vista previa de la imagen; después se puede desplazar la columna izquierda. **ⓘ** y **▾ Vista previa** activan y desactivan ambas cosas a mano. Las líneas entre la descripción y los resultados se pueden arrastrar; con doble clic vuelven a su sitio.
+
+Un clic en un resultado muestra solo ese lugar. **← Todas las coincidencias** encima (o Esc) te devuelve al texto completo, a donde estabas leyendo.
 
 ### Pasos 4 y 5: Informe de error y respuesta
 
@@ -160,6 +165,8 @@ Entras en el servidor de Discord del mod con la invitación [discord.gg/pdg](htt
 **⌨ Con la tecla F8**: marca la casilla y quédate en Discord: F8 → Ctrl + V → F8 → Ctrl + V … Una ventanita arriba a la derecha muestra lo que está copiado en ese momento y también avisos, p. ej. si hay más de 10 archivos. Después del último paso, la tecla F8 queda libre otra vez. Mientras la casilla esté marcada, F8 no responde en ningún otro programa, tampoco en Stellaris. Otra tecla: en el archivo `einstellungen.json`, en `discord_hotkey`, p. ej. `Strg+Alt+N`.
 
 **Informe largo: publicación corta, el resto como archivo**: si el informe no cabe en un mensaje, la publicación lleva una versión recortada y el texto completo va como adjunto en `report_details.md`. El resumen siempre queda entero; solo se recortan el problema y la causa. Una solución larga va en el adjunto y la publicación remite a él. Sin la casilla, se divide en varios mensajes.
+
+**Usar Discord** en **⚙ Ajustes** → **Mensajes** lo desactiva todo. Entonces solo se informa en el [repo de informes](#10-repo-de-informes), también los añadidos y las repeticiones de pruebas. Los enlaces que ya están en tus casos se quedan.
 
 ## 5. Errores del registro
 
@@ -273,6 +280,7 @@ La casilla **También al repo de informes** está junto a «Necesita una partida
 
 - Nunca introduzcas un código que te haya enviado otra persona. El acceso se guarda en el almacén de credenciales de Windows, y **Cerrar sesión** lo borra.
 - Antes de crear nada, la herramienta comprueba en GitHub si ya hay un informe de esa publicación. En ese caso no crea otro y solo recuerda el enlace. Si la comprobación falla, no se informa. Después, en el caso pone «✓ En el foro y en el repo» con los dos enlaces.
+- Si detrás de tu enlace está el informe de otra persona, la herramienta pregunta: **Es parte de él**, **Enlace equivocado** o **Es mi propio informe**. Hasta que respondas no se envía ningún estado. Reconoce tus informes antiguos si tu nombre figura en **Tu nombre en Discord**, en **⚙ Ajustes** → **Mensajes**.
 - Si el caso ya va más allá de «informado» y tienes permisos en el repo, el estado se puede enviar enseguida como comentario. La tarjeta gráfica y la memoria RAM van incluidas si están en el informe de error.
 - Después de informar, la ventana dice qué archivos te falta adjuntar, con botones para la carpeta y el informe. Arrástralos en el navegador a un comentario y marca **adjuntado**.
 - Las partidas ya están en la carpeta como copia sin nombres de jugador, comprimidas en .zip, porque GitHub no admite .sav. Si una partida tiene una estructura inusual, la herramienta no crea una copia limpia y te remite a la página [files.html](https://spock55000.github.io/stnh-reports/files.html). Los registros siempre van por esa página. Un volcado de la memoria (`minidump.dmp`) nunca se envía.
@@ -288,10 +296,11 @@ La casilla **También al repo de informes** está junto a «Necesita una partida
   - **El del repo** toma el estado de allí. **Conservar solo aquí** no cambia nada en el repo, y la herramienta no vuelve a preguntar hasta que cambie uno de los lados. **Más tarde** lo deja para la próxima comparación. Con la casilla **Mostrar los ya decididos** vuelve a aparecer una línea.
   - **🌐 Enviar el mío al repo …** también funciona con varios seleccionados: una ventana muestra todas las líneas con el estado antiguo y el nuevo. Solo el clic de allí escribe los comentarios, uno tras otro con una pausa corta. **Parar** se puede usar en cualquier momento. Si hay un error, se para solo y dice qué se ha enviado ya. Para esto tienes que haber iniciado sesión en GitHub y tener permisos en el repo de informes; si no, allí aparece el motivo.
   - Lo mismo existe en el caso: si en el repo hay otro estado, en el informe de error aparece **🌐 Pasar también el estado al repo …**.
-- **Respuestas**: comentarios que el equipo ha escrito en el repo de informes bajo tus casos. **💬 Poner en el historial** lleva los marcados al historial con el desarrollador, con nombre, fecha y una opción ya elegida en «Esto es:». **No hace falta** los oculta. Cada comentario llega solo una vez. Los tuyos, los del bot y las líneas sueltas como «Status: Fixed» no aparecen aquí, y el estado no cambia solo.
+- **Respuestas**: comentarios que el equipo ha escrito en el repo de informes bajo tus casos. **💬 Poner en el historial** lleva los marcados al historial con el desarrollador, con nombre, fecha y una opción ya elegida en «Esto es:». **No hace falta** los oculta. Cada comentario llega solo una vez. Los tuyos, los del bot y las líneas sueltas como «Status: Fixed» no aparecen aquí, y el estado no cambia solo. Lo mismo vale para tus sugerencias; allí aparecen después en **💬 Respuestas**.
 - **Solo tuyo**: casos informados que faltan allí. **🌐 Informar …** abre el caso con la vista previa. **🌐 Informar de los que faltan …** muestra una lista de todos los casos con publicación en Discord, o solo los seleccionados si marcas varios y haces clic en «Informar …». Al hacer clic en una línea se ve exactamente el texto que se hará público. Donde hay algo llamativo (restos en alemán, tu nombre de usuario, quizá ya existe), la casilla no está marcada. Solo **🌐 Informar 12 en público** (el número es el de los marcados) los envía, uno tras otro con una pausa corta. **Parar** se puede usar en cualquier momento, y la próxima vez sigue con el resto. También aquí la herramienta comprueba antes de cada informe si ya existe.
+- **Borrado del repo** aparece cuando uno de tus informes ya no existe allí. Elige para cada caso **Desvincular del informe**, **Informar de nuevo …**, **Dejar como está** o **🗑 Caso a la papelera …**. Nada cambia solo, y a los informes borrados ya no se envía nada.
 - Después, en «Informes», las columnas **N.º repo** y **De** muestran lo que hay allí. El nombre se queda en esa lista; no va a ningún caso, paquete ni consulta a una IA. Si el repo ya conoce un evento, el informe de error lo indica debajo del semáforo.
-- En **⚙ Ajustes** → **Mensajes** se puede activar **Buscar informes nuevos al iniciar**. Entonces el botón muestra un número. Sin internet no pasa nada.
+- Al iniciar y después cada 30 minutos la herramienta mira por sí sola, solo para leer. Entonces el botón muestra un número. En **⚙ Ajustes** → **Mensajes** lo desactivas (**Buscar informes nuevos al iniciar**) o cambias el intervalo (**Después volver a mirar cada**). A tus casos no llega nada hasta que haces clic.
 
 ### Traer un caso
 
@@ -310,6 +319,8 @@ La pestaña **🔄 Versiones del mod** muestra qué cambia entre dos ediciones d
 - **📋 Resumen …** copia una versión corta en inglés, por ejemplo para Discord: qué es nuevo, qué está corregido según el estado y qué existe por ahora solo en desarrollo. Si un lado no es público, la herramienta pregunta antes.
 - Los informes del repositorio de informes que nombran un lugar cambiado aparecen con su número. Cambiado no significa corregido, eso solo lo dice el estado.
 - Se compara por eventos, objetos de script y claves de texto, no por líneas. Un clic muestra lo antiguo y lo nuevo.
+- ¿Qué probar primero? Los eventos, los mapas y todo lo que ya tenía informes están arriba. **✅ Pasar al plan de pruebas …** los convierte en puntos del plan de pruebas, y antes eliges. Desde el estado de desarrollo no se puede, a propósito.
+- **Falta texto** muestra objetos nuevos sin texto inglés o alemán. Si la fuente tiene historial de Git, un clic en la fila muestra también cuándo se cambió el archivo por última vez.
 - **Afecta a** muestra arriba lo que tiene que ver con tus casos (también los archivados): quizá un error está corregido.
 - ¿Partida nueva? Algunos cambios no tienen efecto en una partida en curso. En los mapas pone «Hace falta partida nueva»; en imperios predefinidos, sistemas iniciales, orígenes y eventos que solo se ejecutan al empezar, «Probablemente haga falta partida nueva». Lo segundo es una suposición. Si no pone nada, la herramienta no lo sabe. En el caso, para esto está la casilla **Necesita una partida nueva** (informe de error y «Desarrollador»). En «Informes» aparece entonces 🆕 delante del estado.
 - Si Fork descarga una beta nueva, la herramienta lo anota en el registro y vuelve a leer los archivos del mod.
@@ -320,7 +331,8 @@ La pestaña **🔄 Versiones del mod** muestra qué cambia entre dos ediciones d
 
 ### Traer puntos
 
-- **🌐 Planes de los desarrolladores …** trae los planes de pruebas abiertos de la página del repo de informes: elegir, mirar e importar. El avance y las notas se conservan si más tarde traes un plan otra vez. Un plan nunca cambia tus propios puntos, aunque se llamen igual. En cada punto pone de qué plan viene. La herramienta no devuelve resultados. Solo se conecta a internet cuando haces clic, solo para leer y solo a esa página, sin iniciar sesión y sin datos sobre ti ni tu PC.
+- **🌐 Planes de los desarrolladores …** trae los planes de pruebas abiertos de la página del repo de informes: elegir, mirar e importar. El avance y las notas se conservan si más tarde traes un plan otra vez. Un plan nunca cambia tus propios puntos, aunque se llamen igual. En cada punto pone de qué plan viene. Solo se conecta a internet cuando haces clic, solo para leer y solo a esa página, sin iniciar sesión y sin datos sobre ti ni tu PC.
+- **🧪 Grupo de pruebas …** muestra quién está probando qué punto de estos planes. **✋ Yo pruebo esto** toma un punto y lo pasa a tu plan de pruebas, **↩ Devolver** lo libera. **Resultados de mi plan de pruebas** reúne lo que has marcado allí. Abajo ves exactamente lo que sale; solo **🌐 Enviar públicamente** lo envía como comentario tuyo bajo el plan. Para eso tienes que haber iniciado sesión en GitHub. No se excluye a nadie, y tras 14 días sin noticias un punto vuelve a estar libre.
 - **De archivo …** lee una lista de texto: una línea por punto, `[ ] 1.2 Handel`, y debajo la descripción con sangría. Más información: [formato de la lista de texto](experte.md#formato-de-la-lista-de-texto).
 - **Releer el último archivo**, o elegir otra vez el mismo archivo: los textos cambiados entran, el avance y las notas se conservan y no se borra nada.
 - **＋ Punto** y **✎ Editar** para escribirlos a mano. Se ordena por imperio y, dentro, por encabezado.
@@ -331,6 +343,7 @@ La pestaña **🔄 Versiones del mod** muestra qué cambia entre dos ediciones d
 - **✓ Sí, bien**, **– No se puede probar** y **⏳ Más tarde** saltan al siguiente punto abierto. Con **✗ No, hay error**, el punto se queda para que puedas escribir una nota.
 - **✗ No, hay error** crea además un borrador, con la hora, la imagen y la partida más reciente. Es decir: en el juego pulsa Win + Shift + S, elige la zona y luego pulsa «No, hay error». El caso abierto queda como está y no se analiza nada. **↗ Abrir borrador** te lleva a él. Una imagen solo se usa una vez. Si queda una antigua en el portapapeles, quítala en el borrador con ✕.
 - Con el dedo: deslizando se desplazan la lista, el texto y la nota, y tocando se elige un punto. Por eso las barras de desplazamiento son más anchas.
+- Las divisiones entre la lista, la descripción y la nota se pueden arrastrar; un doble clic las restablece. En una ventana ancha la lista está a la izquierda. En una pequeña ceden primero los cuatro botones grandes y al final la parte con descripción y nota se desplaza.
 - Encima del juego, la ventana solo se ve en modo ventana o sin bordes, no en pantalla completa real.
 - **Reabrir todo** empieza una ronda nueva: se vacían el avance y las notas. Antes se guarda todo en `testplan_<Datum>_<Uhrzeit>.json`. Los borradores quedan como están.
 - Después de cada cambio se guarda solo en `testplan.json`, junto a la herramienta. A la derecha, encima de la nota, pone cuándo fue la última vez.
@@ -361,9 +374,10 @@ Para desactivarlo: la casilla **Mostrar tras jugar** en la ventana o **Resumen t
 **⚙ Ajustes**, arriba a la derecha, está en todos los niveles. A la izquierda eliges la sección y todo se aplica enseguida.
 
 - **General**: edición del mod, ortografía (**Subrayar palabras desconocidas**), resumen después de jugar e **Idioma**. La selección con bandera (alemán, inglés, finés) cambia toda la interfaz al momento (inglés = británico); la publicación del foro sigue en inglés. El registro de depuración, la evaluación de partidas y el CSV siguen en alemán. Para mejorar las traducciones: `sprachen.json` (texto alemán → `en`, `fi`) y luego reinicia la herramienta.
+- **Soy** (en «General»): jugador, probador de la beta o desarrollador. Los desarrolladores tienen dos líneas más en «Carpetas», para el estado de desarrollo y para la carpeta de publicación. Ninguno es público y nada de ellos llega a un informe.
 - **Apariencia**: color, forma, tamaño, daltonismo, icono y anclar a la barra de tareas. Lo que hay está en [la apariencia en detalle](experte.md#la-apariencia-en-detalle).
 - **Carpetas**: mod, Stellaris, registros, partidas y versiones guardadas de Stellaris. ✓ significa encontrada. Si aparece ⚠ detrás de «Carpetas», alguna no se ha encontrado. Un clic en la carpeta del mod, arriba a la izquierda en la ventana principal, abre esta sección.
-- **Mensajes**: archivo, etiquetas y la comprobación al iniciar.
+- **Mensajes**: archivo, etiquetas, **Usar Discord** y con qué frecuencia mira la herramienta en el repo de informes.
 - **Mantenimiento**: **🔎 Revisar configuración** muestra con ✓ y ✗ si todo funciona y dice qué falta. **🧹 Limpiar carpeta de depuración** enumera todas las carpetas con título, fecha y tamaño. «⚠ el caso ya no existe» significa que ese caso ya no está. Las que selecciones van a la papelera de reciclaje tras una confirmación. El caso abierto y `fehler.log` siempre se conservan.
   **⬆ Buscar una versión nueva …** solo está en el paquete sin instalación de Python; si no, la versión nueva la trae Fork. Antes de instalar, la herramienta guarda el estado anterior, con casos, sugerencias, plan de pruebas y ajustes, en una carpeta `_sicherung_…`. No toca las imágenes ni las partidas. Antes de hacer clic en **⬆ Instalar y reiniciar**, la ventana muestra las novedades.
   **Buscar una versión nueva una vez al día**: el paquete lo pregunta una vez, en el segundo inicio. Sin un sí, no se conecta a internet. Si hay una versión nueva, arriba a la derecha, en lugar del número de versión, aparece una flecha con la nueva, y un clic abre la misma ventana.
@@ -390,6 +404,7 @@ Abajo a la derecha hay tres botones pequeños:
   - Bastan un título y tres campos cortos. La herramienta añade por sí misma: la versión, los cierres y errores del programa, el resultado de «Revisar configuración», algunos ajustes y los últimos botones usados. El caso abierto y una imagen solo se incluyen si tú quieres.
   - La herramienta quita las claves, los inicios de sesión, tu nombre, el nombre de tu equipo, las rutas completas y las direcciones de tu red. Abajo se ve todo lo que se envía, y puedes cambiarlo.
   - **📋 Copiar** y **💾 Guardar …** son para pasarlo a otros; **🌐 Informar en GitHub …** publica el informe en el repo de la herramienta. Con la sesión de GitHub iniciada va directo, y antes ves el título y el texto. Sin sesión se abre el navegador: el título ya está allí y el informe lo pegas con Ctrl + A y Ctrl + V. No se envía nada solo.
+  - **🤖 Copiar el estado para una IA …** describe como texto lo que la herramienta muestra ahora, para una IA que te ayude. Lo ves antes. No incluye casos, lo que has escrito, claves ni rutas.
   - Después de un cierre inesperado, la herramienta pregunta por ello en el siguiente inicio. Esto también pasa si Windows la cierra al apagar. Si no llega a arrancar, el informe está en `debug/startfehler.md`.
 
 **📂 Debug**, en la caza de errores, abre la carpeta con todos los pasos del caso actual. Qué hay en esa carpeta y qué anota la herramienta cuando se cuelga o se cierra está en la [parte de consulta para expertos](experte.md#la-carpeta-de-depuración).

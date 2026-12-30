@@ -63,6 +63,7 @@ import devtalk
 import depspage
 import errorlog
 import flow
+import foldersfound
 import followup
 import ingame
 import journal
@@ -76,6 +77,7 @@ import localtools
 import locate
 import modnews
 import newversion
+import panes
 import refuse
 import savediff
 import loclang
@@ -84,6 +86,7 @@ import lookup
 import logwin
 import look
 import logs
+import outlets
 import pages
 import pasted as paste_box
 import places
@@ -109,6 +112,7 @@ import stages
 import sweep
 import tabkey
 import tables
+import tabstrip
 import testplan
 import textfind
 import touch
@@ -117,6 +121,7 @@ import trouble
 import troublewin
 import typos
 import textpage
+import whichmod
 import whose
 import widetable
 import winhelp
@@ -126,7 +131,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.249.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.266.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -144,6 +149,7 @@ DEFAULTS = {
     "log_dir": str(PARADOX / "logs"),
     "save_root": str(PARADOX / "save games"),
     "news_daily": None,          # einmal am Tag nach einer neuen Version sehen, nur im Paket. None = noch nicht gefragt, siehe newversion.started
+    "use_discord": True,         # siehe outlets.py
     "repo_too": True,            # nach Discord auch die Vorschau fürs Berichte-Repo öffnen (tellrepo.after_forum)
     "choose_level": False,       # allererster Start: erst die drei Karten (setupwin.Cards)
     "setup_seen": True,          # „Experte einrichten“ ging schon einmal auf. Wer „Experte“ schon benutzt, sieht es nicht von selbst
@@ -236,7 +242,7 @@ def load_config() -> dict:
         cfg["mode"], cfg["levels_told"] = "anfaenger", True      # erster Start
         cfg["choose_level"], cfg["setup_seen"] = True, False
         cfg["theme"], cfg["form"] = look.FIRST
-        cfg["ask_edition"] = len(locate.editions(locate.documents())) > 1      # beide Fassungen da: einmal fragen
+        cfg["mod_root"] = ""                                 # auch der übliche Ordner kann ein Entwicklungsstand sein: Es gilt nur, was locate sicher erkennt
     except (OSError, ValueError):
         pass
     if cfg["mode"] not in MODES:
@@ -246,12 +252,21 @@ def load_config() -> dict:
     if cfg["form"] not in look.FORMS:
         cfg["form"] = look.CLASSIC
     _trust(cfg)
+    try:                                                # Versionen, die das Berichte-Repo beim letzten Abgleich nannte
+        known = json.loads((APP_DIR / "staende" / "repo.json").read_text(encoding="utf-8"))
+        whichmod.know(*([v for v in known.get(k) or [] if isinstance(v, str)] for k in ("published", "tested")))
+    except (OSError, ValueError, AttributeError, TypeError):
+        pass
+    if "ask_edition" not in cfg and cfg.get("choose_level"):
+        cfg["ask_edition"] = len(locate.editions(locate.documents())) > 1      # beide Fassungen da: einmal fragen
     cfg.update(locate.settings(cfg))                    # sucht nur Ordner, die es unter dem eingetragenen Pfad nicht gibt
+    _trust(cfg)
     return cfg
 
 
 def _trust(cfg: dict) -> None:
     locate.choose(cfg.get("edition_of"))
+    whichmod.keep(cfg)
     guard.trust(APP_DIR, *(cfg.get(k) for k in ("mod_root", "mod_beta", "mod_public", "game_root", "log_dir", "save_root", "stands_dir", "last_save_dir", *role.KEYS)))
     role.keep(cfg)
 
@@ -547,6 +562,7 @@ class App(tk.Tk):
         self.scale, self.restart = zoom.start(self), False   # vor der ersten Schrift
         widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
+        outlets.start(self.cfg)
         self._busy = False
         self._beside = None                                  # läuft gerade MIDAS? Dann ist nur die KI belegt, nicht der offene Fall
         self.engines_known = self.ollama_runs = self._no_model = False      # siehe aibutton.py
@@ -679,7 +695,7 @@ class App(tk.Tk):
         """Vorhandene Fassungen: zuletzt benutzter Ordner, sonst der gefundene."""
         got = {k: str(v) for k, v in locate.editions(locate.documents()).items()}
         used = {ed: self.cfg.get(f"mod_{ed}", "") for ed in (locate.BETA, locate.PUBLIC)} | {self.edition: self.cfg["mod_root"]}
-        got.update({ed: p for ed, p in used.items() if settings.folder_ok(p, "localisation")})
+        got.update({ed: p for ed, p in used.items() if settings.folder_ok(p, "localisation") and not whichmod.set_apart(p)})      # Entwicklungsstand und Veröffentlichungsordner sind nie eine Beta
         return got
 
     PUBLISHED = ("287b59",)                                  # schon bekannt, bevor das Werkzeug zum ersten Mal im Berichte-Repo nachsieht
@@ -762,7 +778,7 @@ class App(tk.Tk):
         first = mode == level.EXPERT != self.mode and not self.cfg.get("setup_seen")
         self.mode = self.cfg["mode"] = mode
         save_config(self.cfg)
-        full = (self.top_row, self.log_row, self.main)
+        full = (self.top_row, self.log_row, self.strip, self.main)
         for w in (*full, self.beginner):
             w.pack_forget()
         if self.cfg.get("choose_level"):
@@ -775,9 +791,11 @@ class App(tk.Tk):
             return
         self.top_row.pack(fill="x")
         self.log_row.pack(side="bottom", fill="x")
+        self.strip.pack(fill="x", padx=10)
         self.main.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         for page in (self.page_loc, self.page_audit, self.page_text, self.page_test):
             self.main.tab(page, state="normal" if self.expert else "hidden")
+        self.strip.later()
         self.shelf.show(self.expert)
         self.steps.relabel({} if self.expert else steps.PLAIN)
         self._hints[1][0].configure(text=self.HINT_PICTURE if self.expert else self.HINT_PLAIN)
@@ -799,6 +817,7 @@ class App(tk.Tk):
         self.cfg["choose_level"] = False
         self.cards.destroy()
         self.set_mode(mode)
+        foldersfound.at_start(self)
 
     def _ai_tabs(self):
         """„KI-Analyse“ und „Fehleranalyse“: außerhalb von „Experte“ nur, wenn darin schon etwas steht. Eine vorhandene Analyse bleibt immer lesbar."""
@@ -874,6 +893,7 @@ class App(tk.Tk):
             return
         rev = self.reviewer()
         lang.switch(code)
+        self.strip.later()
         self.cfg["lang"] = lang.current
         save_config(self.cfg)
         self._mark_language()
@@ -935,6 +955,10 @@ class App(tk.Tk):
         places.remember(self, win, "versions", (int(760 * self.scale), int(620 * self.scale)))
         win.transient(self)
         win.bind("<Escape>", lambda e: win.destroy())
+        win.minsize(int(420 * self.scale), int(260 * self.scale))
+        low = ttk.Frame(win, padding=8)
+        low.pack(side="bottom", fill="x")
+        ttk.Button(low, text="Schließen", command=win.destroy).pack(side="right")
         t = tk.Text(win, wrap="word", font=("Segoe UI", 10), relief="flat", padx=16, pady=12, borderwidth=0,
                     bg=p["field"], fg=p["fg"], highlightthickness=0)
         bars.upright(t)
@@ -994,8 +1018,7 @@ class App(tk.Tk):
             tree.tag_configure("Log", foreground=p["bad"])
         self.glance_box.show(self.glance_box.data)
         if hasattr(self, "cases_page"):
-            self.cases_page.dots.later()
-            self.cases_page.pills.later()
+            self.cases_page.skin.later()
         self._show_mod()
         flow.renew(self)
         self._relabel_settings()
@@ -1045,7 +1068,7 @@ class App(tk.Tk):
 
     def reset_look(self):
         """Farbe, Form, Icon, Größe und Fensterplätze wie beim ersten Start. Alles andere bleibt."""
-        for key in ("zoom", "testplan_window", "testplan_scale", "testplan_zoomed"):
+        for key in ("zoom", "testplan_window", "testplan_scale", "testplan_zoomed", "testplan_note", "testplan_list", "testplan_wide", "tab_widths"):
             self.cfg.pop(key, None)
         if isinstance(self.cfg.get("windows"), dict):
             self.cfg["windows"].clear()                      # dasselbe Verzeichnis, offene Fenster schreiben weiter hinein
@@ -1075,6 +1098,7 @@ class App(tk.Tk):
 
     def _recolour(self):
         self.apply_theme()
+        self.strip.later()
         self.report_page.preview()                           # Ampel und Hinweise tragen ihre Farbe selbst
         self.show_earlier()
         if self.mode == "anfaenger":
@@ -1103,6 +1127,7 @@ class App(tk.Tk):
         self.cmb_mode.pack(side="right")
         ttk.Label(top, text="Stufe:").pack(side="right", padx=(far, near))
         self.shelf = level.Shelf()                           # was es nur in „Experte“ gibt
+        self.outlets = level.Shelf()                         # was es nur mit Discord gibt
         bench_ = tip(ttk.Button(top, text="📊 Benchmarks", command=lambda: benchpage.show(self)), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung")
         bench_.pack(side="right")
         again = tip(ttk.Button(top, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen")
@@ -1167,7 +1192,7 @@ class App(tk.Tk):
         self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Protokoll“
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
 
-        self.main = ttk.Notebook(self, style="Big.TNotebook")
+        self.main = ttk.Notebook(self, style="Bare.TNotebook", takefocus=0)      # die Reiter selbst zeigt tabstrip.Strip
         self.main.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         page_loc = self.page_loc = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         page_bug = self.page_bug = ttk.Frame(self.main, padding=(0, 6, 0, 0))
@@ -1199,6 +1224,7 @@ class App(tk.Tk):
         self.news_page = pages.NewsPage(self, self.page_news)
         self.text_page = textpage.TextPage(self, self.page_text)
         self.beginner = beginner.BeginnerPage(self)
+        self.show_outlets()
         self.spell = spell.Watch(self)
         for t in (self.txt_desc, *self.report_page.txt.values()):
             self.spell.text(t)
@@ -1206,6 +1232,8 @@ class App(tk.Tk):
             self.spell.entry(e)
         flow.everywhere(self.main, self.scale)
         self.main.bind("<<NotebookTabChanged>>", lambda e: self._tab_changed())
+        self.strip = tabstrip.Strip(self, self.main, {page_bug: "bug", page_loc: "loc", page_log: "log", page_audit: "audit", self.page_text: "text", page_test: "test", self.page_rep: "rep", self.page_cases: "cases", self.page_news: "news"})
+        self.strip.pack(fill="x", padx=10, before=self.main)
 
     def _textbox(self, parent, height=20, mono=True) -> tk.Text:
         frame = self.look.frame(parent)
@@ -1336,6 +1364,7 @@ class App(tk.Tk):
     # ---------- Seite: Fehlersuche ----------
     def _build_bug_page(self, page):
         pan = ttk.PanedWindow(page, orient="horizontal")
+        panes.Panes(pan, self.scale)
         pan.pack(fill="both", expand=True)
         left = ttk.Frame(pan, padding=(0, 0, 6, 0))
         right = ttk.Frame(pan, padding=(6, 0, 0, 0))
@@ -1534,6 +1563,10 @@ class App(tk.Tk):
         self.txt_bug_ctx = self._textbox(self.bug_nb)
         self.btn_counted = tip(ttk.Button(self.txt_bug_ctx.master, style="Small.TButton", command=self.show_counted), "Diese Tabelle hat das Werkzeug ohne KI erstellt, sie ist vollständig")      # nur zu sehen, wenn es eine gibt
         self._counted_in = ""
+        self.btn_all_hits = tip(ttk.Button(self.txt_bug_ctx.master, text="← Alle Fundstellen", command=self.show_all_hits), "Zurück zum ganzen Text der Fundstellen, dorthin, wo du zuletzt gelesen hast. Esc tut dasselbe.")      # nur bei einem einzelnen Treffer
+        self._read_at = ""                                   # wo der ganze Text stand, solange ein einzelner Treffer zu sehen ist
+        for w in (self.txt_bug_ctx, self.bug_tree):
+            w.bind("<Escape>", lambda e: self.show_all_hits())
         self.txt_bug_ai = self._textbox(self.bug_nb, mono=False)
         self.txt_bug_ai.bind("<Button-3>", self._ai_menu)
         self.glance_box = glance.Box(self, self.txt_bug_ai)
@@ -1631,6 +1664,7 @@ class App(tk.Tk):
         self.var_search.trace_add("write", lambda *_: self.apply_filter())
 
         pan = ttk.PanedWindow(page, orient="horizontal")
+        panes.Panes(pan, self.scale)
         pan.pack(fill="both", expand=True)
         left = ttk.Frame(pan, padding=(0, 0, 6, 0))
         right = ttk.Frame(pan, padding=(6, 0, 0, 0))
@@ -1699,6 +1733,30 @@ class App(tk.Tk):
         if self._settings and self._settings.winfo_exists():
             self._settings.relabel()
 
+    def use_discord(self, on: bool):
+        """Einstellung „Discord benutzen“. Links in den Fällen bleiben, wie sie sind."""
+        if not on and self.key_owner:
+            self.key_owner.hotkey_off()
+        self.set_option(outlets.KEY, on)
+        outlets.use(on)
+        self.show_outlets()
+        tables.relabel()
+        self.refresh_cases()
+        self.cases_page.relabel()
+        self.cases_page.fill()
+        self.report_page.preview()
+        self.beginner.relabel()
+        self._relabel_settings()
+
+    def show_outlets(self):
+        self.outlets.show(outlets.discord())
+        self.report_page._repo_shown = ()
+        self.report_page.show_repo()
+        for b, first in ((self.report_page.btn_pack, outlets.discord()), (self.report_page.btn_out, not outlets.discord())):      # ohne Discord ist das Melden der Hauptknopf
+            b.configure(style="Accent.TButton" if first else "TButton")
+        self.report_page._share_soon()                       # der Teil über dem Beitrag braucht jetzt mehr oder weniger Platz
+        self.beginner.show_outlets()
+
     def set_repo_too(self, on: bool):
         """Haken „Auch ins öffentliche Berichte-Repo melden“, im Anfänger-Modus und im Bugreport derselbe."""
         self.var_repo_too.set(on)
@@ -1746,6 +1804,40 @@ class App(tk.Tk):
         self._show_mod()
         if self.mode == "anfaenger" and self.beginner.step == 0 and not self.beginner.listed:
             self.beginner.go(0)                              # Hinweis auf fehlende Ordner nachführen
+        return True
+
+    def take_folders(self, got: dict[str, str]) -> bool:
+        """Vom Menschen bestätigt (foldersfound.py): Art -> Ordner. Was dort fehlt, bleibt, wie es war."""
+        if self._busy:
+            refuse.why(self, "Ordner lassen sich erst ändern, wenn MIDAS fertig ist." if self._beside else "Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
+            return False
+        cfg, same = self.cfg, lambda a, b: bool(a and b) and locate.key(a) == locate.key(b)
+        hidden = [got[k] for k in (whichmod.DEV, whichmod.RELEASE) if k in got]
+        for key in ("mod_beta", "mod_public"):               # aus einem Ordner, der nicht öffentlich ist, soll nichts mehr entstehen
+            if any(same(cfg.get(key), p) for p in hidden):
+                cfg[key] = ""
+        rows = dict(cfg.get("edition_of") or {})
+        for kind, path in got.items():
+            cfg[whichmod.FOLDER[kind]] = path
+            rows.pop(locate.key(path), None)
+            if kind in (locate.BETA, locate.PUBLIC):
+                rows[locate.key(path)] = kind
+        cfg["edition_of"] = rows
+        now = cfg["mod_root"]
+        want = now if settings.folder_ok(now, "localisation") and not any(same(now, p) for p in hidden) else got.get(locate.BETA) or got.get(locate.PUBLIC) or cfg.get("mod_public") or ""
+        cfg["ask_edition"] = bool(got.get(locate.BETA) and got.get(locate.PUBLIC) and cfg.get("ask_edition"))
+        save_config(cfg)
+        if not same(want, now):
+            self.set_folder("mod_root", want)
+        else:                                                # derselbe Ordner, vielleicht jetzt als andere Fassung
+            self._show_mod()
+            self.header.show(self._header_line())
+            self._show_edition()
+        if self._settings and self._settings.winfo_exists():
+            for key, (var, *_) in self._settings.rows.items():
+                var.set(cfg[key])
+            self._settings._show_dev()
+            self._settings.relabel()
         return True
 
     def _show_edition(self):
@@ -2918,7 +3010,7 @@ class App(tk.Tk):
         self.deps_page.set_events(events)
         if events:
             self.jlog("Abhängigkeiten", "\n".join(f"- {x}" for x in self.deps_page.save_case_csv(events, self.case_id())))
-        self._set_text(self.txt_bug_ctx, ctx)
+        self._show_ctx()
         self.bug_nb.select(0)
         desc = self.txt_desc.get("1.0", "end").strip()
         self._set_text(self.txt_bug_de, self._bug_report_de(desc))
@@ -2965,9 +3057,27 @@ class App(tk.Tk):
 
     def show_bug_hit(self):
         sel = self.bug_tree.selection()
-        if not sel:
+        if sel:
+            self._show_hit(self.bug_hits[int(sel[0])])
+        else:
+            self.show_all_hits()
+
+    def _show_ctx(self):
+        """Der ganze Text der Fundstellen, von vorn."""
+        self._read_at = ""
+        self.btn_all_hits.pack_forget()
+        self._set_text(self.txt_bug_ctx, self._bug_ctx_text)
+
+    def show_all_hits(self):
+        """Vom einzelnen Treffer zurück zum ganzen Text, an die Stelle, an der man vorher war."""
+        if not (at := self._read_at) or not self._bug_ctx_text:
             return
-        self._show_hit(self.bug_hits[int(sel[0])])
+        held = self.focus_get_safe() is self.btn_all_hits
+        self._show_ctx()
+        self.txt_bug_ctx.yview(at)
+        self.bug_tree.selection_set(())
+        if held:                                             # der Knopf ist weg, die Tastatur soll nicht ins Leere gehen
+            self.txt_bug_ctx.focus_set()
 
     def show_place(self, file: str, line: int, name: str = ""):
         """Eine Stelle im Skript der Mod in der Fehlersuche zeigen, nur zum Lesen. Der offene Fall ändert sich nicht."""
@@ -2990,7 +3100,8 @@ class App(tk.Tk):
         """Zur vollständigen Tabelle in den Fundstellen, siehe lookup.table."""
         t = self.txt_bug_ctx
         if not (at := t.search(lookup.HEAD, "1.0")):         # dort steht gerade ein einzelner Treffer
-            self._set_text(t, self._bug_ctx_text)
+            self.show_all_hits()
+            self._show_ctx()
             at = t.search(lookup.HEAD, "1.0")
         if at:
             t.tag_add("head", at, f"{at} lineend")
@@ -3008,6 +3119,9 @@ class App(tk.Tk):
 
     def _show_hit(self, h):
         t = self.txt_bug_ctx
+        self._read_at = self._read_at or t.index("@0,0")
+        if self._bug_ctx_text and not self.btn_all_hits.winfo_manager():
+            self.btn_all_hits.pack(side="top", anchor="w", before=t.master.pack_slaves()[0], pady=(0, 4))
         t.delete("1.0", "end")
         t.insert("end", f"{h.key}\n", "head")
         t.insert("end", f"{h.file}  (Zeile {h.line})\n\n", "head")
@@ -3034,7 +3148,6 @@ class App(tk.Tk):
                     t.tag_add("hit", f"{start + i}.0", f"{start + i}.end")
                     t.see(f"{start + i}.0")
                     break
-        t.insert("end", "\n" + tr("(Alle Fundstellen: Auswahl in der Trefferliste aufheben oder neu suchen.)") + "\n")
         self.bug_nb.select(0)
 
     def _bug_report_de(self, desc: str, ai: str = "") -> str:
@@ -3888,7 +4001,7 @@ class App(tk.Tk):
                 found = new != self._bug_ctx_text
                 if found:
                     self._bug_ctx_text = new
-                    self._set_text(self.txt_bug_ctx, new)
+                    self._show_ctx()
                     self.save_case()
             self.var_info.set("Kommentar übersetzt. Er steht in den Fundstellen unter dem Original." if found else "Die KI hat keine brauchbare Übersetzung geliefert.")
         self.run_ai(engine, precheck.translation_prompt(self._bug_ctx_text, lang.ANSWER_IN[lang.current]), raw, ttk.Label(self), done, apart=True)
@@ -4119,7 +4232,7 @@ class App(tk.Tk):
 
     def talk_from(self, case: str, who: str, text: str, day: str = "", show: bool = True) -> bool:
         """Eine Nachricht, die anderswo gelandet ist, in den Verlauf mit Entwicklern. show: beim offenen Fall gleich zeigen."""
-        x = {"q": text.strip(), "who": " ".join(who.split())[:40], "date": day or devtalk.today(), "art": devtalk.guess(text), "explain": "", "answer": "", "done": False}
+        x = devtalk.message(text, who, day)
         if self._devtalk and self._devtalk.winfo_exists() and self._devtalk.case == case:
             self._devtalk.keep()
         with caseflow.at(self, case) as place:
@@ -4516,7 +4629,7 @@ class App(tk.Tk):
         for n, h in enumerate(self.bug_hits):
             self.bug_tree.insert("", "end", iid=str(n), tags=(h.art,),
                                  values=(tr(h.art), h.key, h.text if h.art == "Text" else tr(h.text), f"{h.file} : {h.line}"))
-        self._set_text(self.txt_bug_ctx, self._bug_ctx_text)
+        self._show_ctx()
         self.deps_page.set_events(re.findall(r"^## ABHÄNGIGKEITEN von (\S+)", self._bug_ctx_text, re.M), show=False)
         self._set_text(self.txt_bug_ai, self._ai_text if case and case == self._ai_of else d.get("ai", ""))
         self._side_file = None
@@ -4665,6 +4778,7 @@ class App(tk.Tk):
         self._complex_changed()
         self.clear_images()
         self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict, self._result = [], "", "", "", ""
+        self._show_ctx()
         self._glance = {}
         self.glance_box.show({})
         self._save_text, self._save_facts, self._save_states = "", [], None

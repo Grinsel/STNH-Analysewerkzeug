@@ -1,5 +1,250 @@
 [
  {
+  "version": "1.266.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Bugreport ohne Discord: „Ins Berichte-Repo melden …“ ist jetzt der hervorgehobene Knopf"
+  ],
+  "en": [
+   "Bug report without Discord: “Report to the reports repo …” is now the highlighted button"
+  ],
+  "fi": [
+   "Virheraportti ilman Discordia: ”Ilmoita raporttirepoon …” on nyt korostettu painike"
+  ]
+ },
+ {
+  "version": "1.265.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Alle Anleitungen beschreiben die Neuerungen der letzten Runden: gelöschte Berichte, ohne Discord, Testpool, ChatGPT und mehr",
+   "Die neuen Texte gibt es in allen Sprachen"
+  ],
+  "en": [
+   "All guides describe what's new in the last rounds: deleted reports, without Discord, test pool, ChatGPT and more",
+   "The new texts exist in every language"
+  ],
+  "fi": [
+   "Kaikki ohjeet kuvaavat viime kierrosten uutuudet: poistetut raportit, ilman Discordia, testipooli, ChatGPT ja muuta",
+   "Uudet tekstit ovat kaikilla kielillä"
+  ]
+ },
+ {
+  "version": "1.264.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Neu im Testplan: „🧪 Testpool …“. Dort siehst du, wer welchen Punkt aus den Plänen der Entwickler testet. Du kannst Punkte nehmen und zurückgeben und deine Ergebnisse senden, immer mit Vorschau. Das Werkzeug führt dafür je Plan einen einzigen Kommentar von dir und ergänzt ihn."
+  ],
+  "en": [
+   "New in the test plan: “🧪 Test pool …”. There you see who is testing which point from the plans of the developers. You can take points and give them back and send your results, always with a preview. The tool keeps one single comment of yours per plan for this and adds to it."
+  ],
+  "fi": [
+   "Uutta testisuunnitelmassa: ”🧪 Testipooli …”. Siellä näet, kuka testaa mitäkin kohtaa kehittäjien suunnitelmista. Voit ottaa ja palauttaa kohtia ja lähettää tuloksesi, aina esikatselun kanssa. Työkalu pitää sitä varten yhtä kommenttiasi suunnitelmaa kohti ja täydentää sitä."
+  ]
+ },
+ {
+  "version": "1.263.0",
+  "datum": "30.12.2026",
+  "de": [
+   "In „Meldungen“ laufen die farbigen Schilder und die Marken der Ampel beim Rollen jetzt mit. Vorher waren sie dabei kurz weg. Lange Texte enden in ihrer Spalte mit „…“."
+  ],
+  "en": [
+   "In “Messages” the coloured labels and the marks of the traffic light now move along when you scroll. Before, they disappeared for a moment. Long texts end with “…” in their column."
+  ],
+  "fi": [
+   "”Viesteissä” värilliset kyltit ja liikennevalon merkit kulkevat nyt mukana vieritettäessä. Aiemmin ne katosivat hetkeksi. Pitkät tekstit päättyvät sarakkeessaan merkkiin ”…”."
+  ]
+ },
+ {
+  "version": "1.262.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Neu bei „Problem melden“: „🤖 Zustand für eine KI kopieren …“. Der Text beschreibt, was das Werkzeug gerade zeigt, für eine KI, die dir bei einem Problem hilft. Du siehst ihn vor dem Kopieren. Fälle, Berichte, Getipptes, Schlüssel und Pfade sind nicht dabei.",
+   "Das Werkzeug merkt sich geschlossene Fenster nicht mehr und braucht bei langer Benutzung weniger Speicher."
+  ],
+  "en": [
+   "New in “Report a problem”: “🤖 Copy state for an AI …”. The text describes what the tool is showing right now, for an AI that helps you with a problem. You see it before copying. Cases, reports, typed text, keys and paths are not included.",
+   "The tool no longer holds on to closed windows and needs less memory when used for a long time."
+  ],
+  "fi": [
+   "Uutta kohdassa ”Ilmoita ongelmasta”: ”🤖 Kopioi tila tekoälylle …”. Teksti kuvaa, mitä työkalu näyttää juuri nyt, tekoälylle, joka auttaa sinua ongelmassa. Näet sen ennen kopiointia. Tapaukset, raportit, kirjoitettu teksti, avaimet ja polut eivät ole mukana.",
+   "Työkalu ei enää pidä suljettuja ikkunoita muistissa ja tarvitsee pitkässä käytössä vähemmän muistia."
+  ]
+ },
+ {
+  "version": "1.261.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Der Vergleich der Mod-Versionen zeigt jetzt, was zuerst zu testen ist: Events, Karten und alles, wozu es schon Berichte gab, stehen oben. Mit „✅ In den Testplan übernehmen …“ wählst du aus, was du testen willst.",
+   "Dazu siehst du, wann eine Datei zuletzt geändert wurde und mit welchem Betreff, und neue Objekte ohne englischen oder deutschen Text sind markiert. Aus dem Entwicklungsstand geht nichts in den Testplan."
+  ],
+  "en": [
+   "The comparison of mod versions now shows what to test first: events, maps and everything that already had reports are at the top. With “✅ Put into the test plan …” you choose what you want to test.",
+   "You also see when a file was last changed and with which subject, and new objects without English or German text are marked. Nothing from the development state goes into the test plan."
+  ],
+  "fi": [
+   "Modiversioiden vertailu näyttää nyt, mitä kannattaa testata ensin: tapahtumat, kartat ja kaikki, joista on jo raportteja, ovat ylimpänä. Painikkeella ”✅ Lisää testisuunnitelmaan …” valitset, mitä haluat testata.",
+   "Lisäksi näet, milloin tiedostoa on viimeksi muutettu ja millä otsikolla, ja uudet objektit ilman englannin- tai saksankielistä tekstiä on merkitty. Kehitysversiosta ei mene mitään testisuunnitelmaan."
+  ]
+ },
+ {
+  "version": "1.260.0",
+  "datum": "30.12.2026",
+  "de": [
+   "„Antworten“ in „🔄 Abgleichen“ zeigt jetzt auch, was das Team zu deinen Vorschlägen schreibt. „In den Verlauf legen“ geht auch dort, am Vorschlag steht danach „💬 Antworten“."
+  ],
+  "en": [
+   "“Answers” in “🔄 Compare” now also shows what the team writes about your suggestions. “Put into the history” works there too, and the suggestion then has “💬 Answers”."
+  ],
+  "fi": [
+   "”Vastaukset” kohdassa ”🔄 Vertaa” näyttää nyt myös, mitä tiimi kirjoittaa ehdotuksistasi. Ne voi siirtää historiaan sielläkin, ja ehdotuksessa näkyy sitten ”💬 Vastaukset”."
+  ]
+ },
+ {
+  "version": "1.259.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Im Bugreport sind vom fertigen Beitrag jetzt auch im kleinsten Fenster wenigstens acht Zeilen zu sehen. Wird es eng, rollt der Teil darüber mit Status, Link und Hinweisen. Die Knöpfe zum Melden stehen unter dem Beitrag und bleiben immer da."
+  ],
+  "en": [
+   "In the bug report at least eight lines of the finished post can now be seen even in the smallest window. If space gets tight, the part above it with status, link and hints scrolls. The buttons for reporting are below the post and always stay there."
+  ],
+  "fi": [
+   "Virheraportissa valmiista viestistä näkyy nyt vähintään kahdeksan riviä myös pienimmässä ikkunassa. Kun tila käy vähiin, sen yläpuolinen osa, jossa ovat tila, linkki ja ohjeet, vierii. Ilmoituspainikkeet ovat viestin alla ja pysyvät aina näkyvissä."
+  ]
+ },
+ {
+  "version": "1.258.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Im letzten Schritt des Anfänger-Modus gibt es nur noch „✓ Bericht abschließen“. Der Knopf prüft den Link, zeigt einmal die Vorschau fürs Berichte-Repo und führt dann zu deinen Meldungen."
+  ],
+  "en": [
+   "In the last step of Beginner mode there is only “✓ Finish report” now. The button checks the link, shows the preview for the report repo once and then takes you to your reports."
+  ],
+  "fi": [
+   "Aloittelijan tilan viimeisessä vaiheessa on nyt vain ”✓ Viimeistele raportti”. Painike tarkistaa linkin, näyttää kerran raporttirepon esikatselun ja vie sitten viesteihisi."
+  ]
+ },
+ {
+  "version": "1.257.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Die Reiter oben lassen sich am rechten Rand mit der Maus breiter und schmaler ziehen. Ein Doppelklick auf den Rand stellt die Breite zurück. Passen nicht alle nebeneinander, zeigen die hinteren nur ihr Symbol, der Name steht beim Mauszeiger. Abgeschnittene Namen gibt es nicht mehr."
+  ],
+  "en": [
+   "The tabs at the top can be dragged wider and narrower at their right edge. A double click on the edge resets the width. If they do not all fit, the last ones only show their symbol, and the name appears at the mouse pointer. No name is cut off any more."
+  ],
+  "fi": [
+   "Yläreunan välilehtiä voi leventää ja kaventaa vetämällä niiden oikeasta reunasta. Reunan kaksoisnapsautus palauttaa leveyden. Jos kaikki eivät mahdu, viimeiset näyttävät vain symbolinsa, ja nimi näkyy hiiren kohdalla. Nimiä ei enää katkaista."
+  ]
+ },
+ {
+  "version": "1.256.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Neu unter ⚙ Einstellungen, „Meldungen“: „Discord benutzen“. Schaltest du es aus, meldest du nur noch im Berichte-Repo. Das Feld für den Link, die Schritte zum Kopieren und alle Hinweise auf Discord verschwinden. Deine vorhandenen Links bleiben erhalten."
+  ],
+  "en": [
+   "New under ⚙ Settings, “Messages”: “Use Discord”. If you switch it off, you only report to the report repo. The field for the link, the copying steps and all hints about Discord disappear. Your existing links are kept."
+  ],
+  "fi": [
+   "Uutta kohdassa ⚙ Asetukset, ”Viestit”: ”Käytä Discordia”. Jos poistat sen käytöstä, ilmoitat vain raporttirepoon. Linkkikenttä, kopiointivaiheet ja kaikki Discord-ohjeet katoavat. Olemassa olevat linkkisi säilyvät."
+  ]
+ },
+ {
+  "version": "1.255.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Wurde ein Bericht im Berichte-Repo gelöscht, sagt „🔄 Abgleichen“ das jetzt, in der Gruppe „Im Repo gelöscht“. Du kannst den Fall davon lösen, neu melden, in den Papierkorb legen oder so lassen. Von selbst ändert sich nichts, und an gelöschte Berichte geht nichts mehr hinaus.",
+   "Auch Fälle, die nur im Berichte-Repo stehen, zeigen im Bugreport die Zeile dazu, mit „Vom Bericht lösen …“."
+  ],
+  "en": [
+   "If a report was deleted in the report repo, “🔄 Compare” now says so, in the group “Deleted in the repo”. You can detach the case, report it again, put it in the recycle bin or leave it. Nothing changes by itself, and nothing is sent to deleted reports any more.",
+   "Cases that are only in the report repo now show the line about it in the bug report too, with “Detach from the report …”."
+  ],
+  "fi": [
+   "Jos raportti on poistettu raporttireposta, ”🔄 Vertaa” kertoo sen nyt ryhmässä ”Poistettu reposta”. Voit irrottaa tapauksen, ilmoittaa sen uudelleen, siirtää sen roskakoriin tai jättää sen näin. Mikään ei muutu itsestään, eikä poistettuihin raportteihin enää lähetetä mitään.",
+   "Myös vain raporttirepossa olevat tapaukset näyttävät nyt siitä rivin virheraportissa, painikkeella ”Irrota raportista …”."
+  ]
+ },
+ {
+  "version": "1.254.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Ältere Berichte aus Discord erkennt das Werkzeug als deine, wenn du unter ⚙ Einstellungen, „Meldungen“ deinen Namen in Discord einträgst. Vorher fragte es dort, ob der Bericht von jemand anderem ist."
+  ],
+  "en": [
+   "The tool recognises older reports from Discord as yours if you enter your Discord name under ⚙ Settings, “Messages”. Before, it asked there whether the report was someone else's."
+  ],
+  "fi": [
+   "Työkalu tunnistaa vanhemmat Discord-raportit omiksesi, jos kirjoitat Discord-nimesi kohtaan ⚙ Asetukset, ”Viestit”. Aiemmin se kysyi, onko raportti jonkun muun."
+  ]
+ },
+ {
+  "version": "1.253.0",
+  "datum": "30.12.2026",
+  "de": [
+   "In allen Fenstern gibt es unten rechts „Schließen“, wo es bisher fehlte: Protokoll, Debug-Verlauf, Versionsgeschichte, Antworten der KIs, Text im eigenen Fenster, Problem melden, Editor der Testmod und Benchmarks.",
+   "Esc schließt jetzt auch Testplan, Benchmarks und Großprüfung. Läuft dort gerade etwas, bricht Esc es nicht ab. Beim Ändern eines Testpunkts fragt das Werkzeug, bevor Eingetipptes verloren geht."
+  ],
+  "en": [
+   "Every window now has “Close” at the bottom right where it was missing: log, debug history, version history, answers of the AIs, text in its own window, report a problem, editor of the test mod and benchmarks.",
+   "Esc now also closes test plan, benchmarks and the big check. If something is running there, Esc does not stop it. When you change a test point, the tool asks before typed text is lost."
+  ],
+  "fi": [
+   "Kaikissa ikkunoissa on nyt oikealla alhaalla ”Sulje” niissäkin, joista se puuttui: loki, vianetsintähistoria, versiohistoria, tekoälyjen vastaukset, teksti omassa ikkunassa, ongelmasta ilmoittaminen, testimodin editori ja suorituskykytestit.",
+   "Esc sulkee nyt myös testisuunnitelman, suorituskykytestit ja suurtarkastuksen. Jos siellä on jotain käynnissä, Esc ei keskeytä sitä. Testikohtaa muutettaessa työkalu kysyy ennen kuin kirjoitettu teksti katoaa."
+  ]
+ },
+ {
+  "version": "1.252.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Das Werkzeug zeigt alle Kopien der Mod auf deinem PC, mit einem Vorschlag, was sie sind: veröffentlichte Fassung, Beta, zum Veröffentlichen oder Entwicklungsstand. Du findest sie unter ⚙ Einstellungen, „Ordner“. Beim ersten Start fragt es nur, wenn etwas nicht eindeutig ist.",
+   "Ein Entwicklungsstand gilt nie mehr von selbst als Beta, auch nicht im üblichen Ordner der Mod. Im Zweifel fragt das Werkzeug."
+  ],
+  "en": [
+   "The tool shows all copies of the mod on your PC, with a suggestion of what they are: published version, beta, for publishing or development state. You find them under ⚙ Settings, “Folders”. On the first start it only asks if something is not clear.",
+   "A development state never counts as the beta by itself any more, not even in the usual folder of the mod. If in doubt, the tool asks."
+  ],
+  "fi": [
+   "Työkalu näyttää kaikki tietokoneesi modikopiot ja ehdottaa, mitä ne ovat: julkaistu versio, beta, julkaistava tai kehitysversio. Ne löytyvät kohdasta ⚙ Asetukset, ”Kansiot”. Ensimmäisellä käynnistyksellä se kysyy vain, jos jokin on epäselvää.",
+   "Kehitysversiota ei enää koskaan pidetä itsestään betana, ei edes modin tavallisessa kansiossa. Epäselvissä tapauksissa työkalu kysyy."
+  ]
+ },
+ {
+  "version": "1.251.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Testplan: Beim Ziehen an den Grenzen verschwindet nichts mehr. Liste, Beschreibung und Notiz behalten immer eine Mindesthöhe, und was mitgeschoben wurde, kommt beim Zurückziehen wieder. Ein Doppelklick auf eine Grenze stellt die übliche Aufteilung her.",
+   "Im breiten Testplan-Fenster steht die Liste links, Beschreibung und Notiz stehen rechts. Wird es eng, geben zuerst die vier großen Knöpfe nach, zuletzt lässt sich der Teil mit Beschreibung und Notiz rollen. „Schließen“ steht jetzt oben.",
+   "Auch in allen anderen Fenstern mit ziehbaren Grenzen bleibt jeder Teil zu sehen. Die Grenzen sind breiter und als Griff zu erkennen."
+  ],
+  "en": [
+   "Test plan: nothing disappears any more when you drag the dividers. List, description and note always keep a minimum height, and whatever was pushed along comes back when you drag back. A double click on a divider restores the usual layout.",
+   "In a wide test plan window the list is on the left, description and note are on the right. If space gets tight, the four big buttons give way first, and in the end the part with description and note can be scrolled. “Close” is now at the top.",
+   "In all other windows with dividers every part stays visible too. The dividers are wider and look like a handle."
+  ],
+  "fi": [
+   "Testisuunnitelma: rajoja vetäessä mikään ei enää katoa. Lista, kuvaus ja muistiinpano säilyttävät aina vähimmäiskorkeuden, ja mukana siirtynyt palaa takaisin vedettäessä. Rajan kaksoisnapsautus palauttaa tavallisen jaon.",
+   "Leveässä testisuunnitelman ikkunassa lista on vasemmalla, kuvaus ja muistiinpano oikealla. Kun tila käy vähiin, ensin pienenevät neljä suurta painiketta, ja lopuksi kuvausta ja muistiinpanoa voi vierittää. ”Sulje” on nyt ylhäällä.",
+   "Myös kaikissa muissa ikkunoissa, joissa on vedettäviä rajoja, jokainen osa pysyy näkyvissä. Rajat ovat leveämpiä ja näyttävät kahvalta."
+  ]
+ },
+ {
+  "version": "1.250.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Fehlersuche: Über einem einzelnen Treffer steht jetzt „← Alle Fundstellen“. Damit kommst du zum ganzen Text zurück, an die Stelle, an der du gelesen hast. Esc oder das Aufheben der Auswahl tun dasselbe."
+  ],
+  "en": [
+   "Bug search: above a single hit there is now “← All matches”. It takes you back to the whole text, to where you were reading. Esc or clearing the selection does the same."
+  ],
+  "fi": [
+   "Virheenhaku: yksittäisen osuman yläpuolella on nyt ”← Kaikki löydöt”. Se vie takaisin koko tekstiin, siihen kohtaan, jota luit. Esc tai valinnan poistaminen tekee saman."
+  ]
+ },
+ {
   "version": "1.249.0",
   "datum": "30.12.2026",
   "de": [

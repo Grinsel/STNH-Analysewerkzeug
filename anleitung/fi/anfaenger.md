@@ -31,7 +31,7 @@ Ensimmäisellä käynnistyksellä näet kolme korttia:
 
 Voit vaihtaa tasoa milloin tahansa, ja raporttisi säilyy: oikean yläkulman **Lisää toimintoja …** vie edistyneen tasolle, ja siellä **Taso:** tuo sinut takaisin.
 
-Työkalu etsii modin ja Stellariksen itse. Jos se ei löydä niitä, ylhäällä näkyy **Valitse kansio …**. Jos sinulla on modista molemmat versiot, työkalu kysyy, kumpaa pelaat: **Beta** vai **Julkinen versio (Steam Workshop)**.
+Työkalu etsii modin ja Stellariksen itse. Jos se ei löydä niitä, ylhäällä näkyy **Valitse kansio …**. Jos on epäselvää, mikä kansio on mikä, se näyttää kaikki ja kysyy. Jos sinulla on modista molemmat versiot, työkalu kysyy, kumpaa pelaat: **Beta** vai **Julkinen versio (Steam Workshop)**.
 
 ## 3. Ensimmäinen raporttisi
 
@@ -65,13 +65,15 @@ Täydennä imperiumi, vuosi ja kartta, jos ne puuttuvat. Alhaalla näkyy viesti 
 2. Paina isoa painiketta ja liitä hakusanat Discordiin näppäimillä Ctrl + V. Jos vika on jo ilmoitettu, vastaa siihen äläkä tee uutta ilmoitusta.
 3. Paina painiketta uudelleen ja liitä: ensin otsikko, sitten teksti ja lopuksi liitteet. Painike kertoo aina, mikä on vuorossa.
 4. Valitse Discordissa tagit (tunnisteet), jotka painike lopuksi nimeää, ja lähetä viesti. Muut viestit lähetetään vastauksina sen alle.
-5. Napsauta viestiäsi hiiren oikealla painikkeella ja valitse ”Kopioi linkki”. Liitä linkki työkaluun ja napsauta **✓ Valmis**.
+5. Napsauta viestiäsi hiiren oikealla painikkeella ja valitse ”Kopioi linkki”. Liitä linkki työkaluun ja napsauta **✓ Viimeistele raportti**.
 
 ![Vaihe 4: ylhäällä painikkeet foorumille ja kutsuun, sitten iso painike seuraavaa vaihetta varten, sen alla kenttä, johon linkki on lisätty, ja kohta ”Also report to the public report repo” on rastitettu](../en/bilder/anfaenger_5.png)
 
+Ilman Discordiakin onnistuu: poista **Käytä Discordia** käytöstä kohdassa **⚙ Asetukset** → **Viestit**. Vaiheen nimi on silloin ”Lähetä raportti”, ja ilmoitat vain raporttirepoon.
+
 ### Lopuksi: raporttivarasto
 
-Se on julkinen raporttikokoelma GitHubissa. Kohta **Ilmoita myös julkiseen raporttivarastoon** on valmiiksi rastitettu, joten painikkeen **✓ Valmis** jälkeen avautuu esikatselu.
+Se on julkinen raporttikokoelma GitHubissa. Kohta **Ilmoita myös julkiseen raporttivarastoon** on valmiiksi rastitettu, joten painikkeen **✓ Viimeistele raportti** jälkeen avautuu esikatselu.
 
 - Tarvitset vain ilmaisen GitHub-tilin, eikä kenenkään tarvitse antaa sinulle lupaa. **Kirjaudu GitHubiin** näyttää koodin, jonka kirjoitat selaimeen. Työkalu ei koskaan näe salasanaasi.
 - Raportti lähtee vasta, kun napsautat **🌐 Ilmoita julkisesti**.

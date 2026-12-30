@@ -13,12 +13,18 @@ import shutil
 import threading
 import time
 import tkinter as tk
+import webbrowser
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 import bars
 import cases as cs
+import devtalk
+import online
+import outlets
+import panes
+import pasted
 import places
 import report as rp
 import savediff
@@ -27,6 +33,7 @@ import stepkeys
 from lang import tr
 from tips import tip
 
+FORM = online.HOST + "/stnh-reports/new.html"      # Formular des Berichte-Repos
 CHANNELS = {"beta": ("stnh_beta_suggestions", "https://discord.com/channels/265897918752489472/1094567094059814912"),
             "public": ("stnh_suggestions", "https://discord.com/channels/265897918752489472/322387354591428608")}
 KINDS = {"beta": "Vorschlag (Beta)", "public": "Vorschlag (öffentlich)"}
@@ -54,6 +61,7 @@ class Suggestion:
     status: str = "Entwurf"
     link: str = ""
     case: str = ""              # Kennung des Falls, aus dem er entstanden ist
+    talk: list[dict] = field(default_factory=list)      # Antworten der Entwickler aus dem Berichte-Repo, siehe devtalk.clean
     points: list[Point] = field(default_factory=list)
 
     @property
@@ -92,6 +100,7 @@ def read(f: Path) -> Suggestion | None:
         known = Suggestion.__dataclass_fields__
         s = Suggestion(**{k: v for k, v in d.items() if k in known and k != "points"})
         s.points = [Point(**{k: v for k, v in p.items() if k in Point.__dataclass_fields__}) for p in d.get("points", [])]
+        s.talk = devtalk.clean(s.talk)
         s.edition = s.edition if s.edition in CHANNELS else "beta"
         return s
     except (OSError, ValueError, TypeError, AttributeError):
@@ -103,6 +112,25 @@ def write(f: Path, s: Suggestion) -> None:
     new = f.with_suffix(".tmp")
     new.write_text(json.dumps(asdict(s), ensure_ascii=False, indent=1), encoding="utf-8")
     new.replace(f)
+
+
+def answered(app, f: Path, x: dict) -> bool:
+    """Antwort zu einem eigenen Vorschlag festhalten. Ist er gerade offen, kommt sie dort hinein, sonst überschriebe das nächste Speichern sie."""
+    win = getattr(app, "_suggestion", None)
+    if win and win.winfo_exists() and win.file == f:
+        win.s.talk.append(x)
+        win.save()
+        win.show_talk()
+        return True
+    s = read(f)
+    if not s:
+        return False
+    s.talk.append(x)
+    try:
+        write(f, s)
+    except OSError:
+        return False
+    return True
 
 
 def find(folder: Path, name: str) -> Path | None:
@@ -192,9 +220,14 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
         top.pack(fill="x")
         ttk.Label(top, text=KINDS[self.s.edition], style="Head.TLabel").pack(side="left")
         ttk.Label(top, text=f"geht nach {where}", style="Muted.TLabel").pack(side="left", padx=10)
-        ttk.Button(top, text="↗ Kanal in Discord öffnen", command=lambda: app.report_page.show_post(url)).pack(side="right")
+        if outlets.discord():
+            ttk.Button(top, text="↗ Kanal in Discord öffnen", command=lambda: app.report_page.show_post(url)).pack(side="right")
+        else:                                                # ein Vorschlag geht dort über das Formular der Seite
+            tip(ttk.Button(top, text="🌐 Kopieren und Formular öffnen", style="Accent.TButton", command=self.to_form), "Öffnet das Formular des Berichte-Repos im Browser. Dort „Suggestion“ wählen, einfügen und selbst abschicken").pack(side="right")
         if self.s.case:
             tip(ttk.Button(top, text="↗ Fall dazu", command=self.open_case), "Aus diesem Fall ist der Vorschlag entstanden").pack(side="right", padx=(0, 6))
+        self.btn_talk = ttk.Button(top, command=lambda: pasted.Answers(app, [{"by": x["who"], "date": x["date"], "text": x["q"]} for x in self.s.talk], self.s.title, "Antworten der Entwickler"))      # erst zu sehen, wenn es welche gibt
+        self.show_talk()
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(8, 0))
         self.vars = {k: tk.StringVar(self, getattr(self.s, k)) for k in ("title", "mod_version", "game_version", "link")}
@@ -208,11 +241,12 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
         self.btns.pack(side="left")
         ttk.Button(bottom, text="Schließen", command=self.close).pack(side="right")
         ttk.Entry(bottom, textvariable=self.vars["link"], width=34).pack(side="right", padx=(4, 12))
-        ttk.Label(bottom, text="Link zum Beitrag:").pack(side="right")
+        ttk.Label(bottom, text="Link zum Beitrag:" if outlets.discord() else "Link zum Bericht:").pack(side="right")
 
         self.lbl_next = ttk.Label(f, style="Head.TLabel", justify="left", wraplength=int(980 * app.scale))
 
         pan = ttk.PanedWindow(f, orient="horizontal")
+        panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True, pady=(10, 0))
         left, right = ttk.Frame(pan, padding=(0, 0, 8, 0)), ttk.Frame(pan, padding=(8, 0, 0, 0))
         pan.add(left, weight=1)
@@ -252,6 +286,8 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
         ttk.Button(keys, text="↺ von vorn", command=self.reset_steps).pack(side="right", padx=4)
         self.btn_step = ttk.Button(keys, command=self.next_step)       # zuletzt: In schmalen Fenstern gibt er Platz ab
         self.btn_step.pack(side="left", fill="x", expand=True)
+        if not outlets.discord():
+            keys.pack_forget()
         self.lbl_hint.pack(anchor="w", pady=(2, 4))
         self.prev = app._textbox(right, height=10)
         self.prev.configure(width=30)
@@ -335,6 +371,10 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
         ttk.Button(self.btns, text="📋 Titel kopieren", command=lambda: self.app.copy_str(cs.private(self.s.title.strip()))).pack(side="left")
 
     # ---------- Titel und Beitrag nacheinander ----------
+    def show_talk(self):
+        self.btn_talk.configure(text=f"💬 Antworten ({len(self.s.talk)})")
+        self.btn_talk.pack(side="right", padx=(0, 6)) if self.s.talk else self.btn_talk.pack_forget()
+
     def steps(self) -> list[tuple[str, str]]:
         return [("Titel", cs.private(self.s.title.strip()))] * bool(self.s.title.strip()) + [
             ("Beitrag" if len(self._parts) == 1 else f"Nachricht {n}", part) for n, part in enumerate(self._parts, 1)]
@@ -364,9 +404,20 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
         self._step_label()
         self._show_bubble(label, steps[self._step][0] if self._step < len(steps) else "")
 
+    def to_form(self):
+        """Ohne Discord: alles kopieren und das Formular im Browser zeigen. Abgeschickt wird erst dort, von Hand."""
+        self._take()
+        self.show()
+        self.app.copy_str("\n\n".join(text for _, text in self.steps()))
+        webbrowser.open(FORM)
+        self.app.var_info.set("Kopiert. Im Browser „Suggestion“ wählen, den Text einfügen (Strg + V) und selbst abschicken.")
+
     def copy_post(self, text: str, last: bool):
         """Kopieren und sagen, wie es in Discord weitergeht. Der Thread ist ein Vorschlag, kein Muss."""
         self.app.copy_str(text)
+        if not outlets.discord():
+            self.app.var_info.set("Kopiert.")
+            return
         self.lbl_next.configure(text="Kopiert. In Discord einfügen und senden, danach hier weiter mit der nächsten Nachricht." if not last else
                                 "Kopiert. So geht es weiter: 1. In Discord einfügen und senden.  2. Rechtsklick auf den Beitrag → Thread erstellen. "
                                 "Das muss nicht sein, aber so lässt sich der Vorschlag besser verfolgen.  3. Unten den Link eintragen.")
@@ -413,7 +464,7 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
             self._job = None
         self._take()
         s = self.s
-        if s.link and not cs.DISCORD_LINK.fullmatch(s.link):
+        if s.link and not cs.DISCORD_LINK.fullmatch(s.link) and not cs.REPORT_LINK.fullmatch(s.link):
             self.app.var_info.set("Das ist kein Link zu einem Discord-Beitrag (https://discord.com/channels/…) – nicht gespeichert.")
             s.link = ""
         elif s.link and s.status in cs.UNSENT:

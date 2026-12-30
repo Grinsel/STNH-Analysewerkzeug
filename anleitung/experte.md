@@ -91,7 +91,15 @@ So geht es:
 4. Gib einmal `claude` ein und melde dich im Browser an.
 5. Zurück im Werkzeug auf **Noch einmal prüfen** klicken. Fehlt Claude Code dort noch, das Werkzeug einmal schließen und neu starten. Es sieht nur nach, ob das Programm da ist, nicht ob du angemeldet bist.
 
-### Schritt 5: Gemini
+### Schritt 5: ChatGPT
+
+Nicht nötig. Das Werkzeug fragt ChatGPT über [Codex](https://learn.chatgpt.com/docs/codex/cli), das Programm von OpenAI. Du brauchst ein bezahltes ChatGPT-Konto, das kostenlose reicht dafür nicht, und Windows 11 mit Version 24H2 oder neuer. Jede Anfrage zählt auf dein Kontingent, das Werkzeug fragt vorher.
+
+1. Klicke auf **↗ Anleitung von OpenAI öffnen** und installiere Codex.
+2. Gib in der Eingabeaufforderung `codex login` ein und melde dich im Browser an. Das Werkzeug fasst deine Anmeldung nicht an.
+3. Klicke auf **Noch einmal prüfen**. Das Werkzeug probiert dabei auch aus, ob Windows Codex sicher eingrenzen kann, ohne eine Anfrage zu stellen. Sonst benutzt es ChatGPT nicht.
+
+### Schritt 6: Gemini
 
 Nicht nötig. Gemini ist die KI von Google und braucht einen eigenen Schlüssel, eine Art Passwort für Programme. Ausschnitte der Mod und deine Beschreibung gehen dabei an Google. Je nach Konto darf Google sie weiterverwenden.
 
@@ -109,12 +117,15 @@ Unten im Hauptfenster stehen rechts zwei Schilder: „Ollama bereit“ (lokale K
 
 - Text- und Tooltip-Fehler: lokal, Prüfer „automatisch“. Mechanik, Abstürze, Performance (Tempo des Spiels): gleich Claude.
 - Die lokale KI findet die Ursache, wenn die Belege im Kontext stehen, also in dem Text, den sie mitbekommt. Ihre Lösungsvorschläge und ihre eigene Gegenprüfung sind nicht verlässlich, die Gegenprüfung nickt gern ab. Darum Prüfer „automatisch“ oder „Claude“ wählen und Vorschläge immer testen.
+- Womit du arbeitest, wählst du unter **⚙ Einstellungen** → **KI** bei **Welche KI benutzt du?**. Abgewählte verschwinden aus dem ganzen Werkzeug. **Hauptkraft** ist die KI auf den Knöpfen, die Prüfer kommen der Reihe nach dran. Ganz ohne lokale KI geht es auch, Ollama wird dann weder gesucht noch gestartet.
 - Ohne lokale KI geht alles auch nur mit Claude: Ist als Prüfer „lokal“ eingestellt und kein Modell da, entfällt die Gegenprüfung, und das steht dann über der Analyse. **👁 Bild lesen** gibt das Bild nach einer Rückfrage an Claude, wenn es kein lokales Bildmodell gibt. Von selbst wird kein Bild verschickt.
 - Ohne beide KIs bleiben Suche, Bugreport und Vorschläge benutzbar.
 
 ### Was kostet das?
 
 Die lokale KI kostet nichts. Vor jeder Anfrage an Claude fragt das Werkzeug und nennt, wie viele es höchstens werden. „Automatisch“ fragt erst, wenn die lokale KI unsicher ist; bei „Nein“ bleibt ihr Ergebnis stehen. „Nicht mehr fragen“ schaltet das ab, unter **⚙ Einstellungen** lässt es sich mit **Vor jeder Anfrage an Claude fragen** wieder einschalten. Ist das Kontingent aufgebraucht, steht da, ab wann es weitergeht, wenn Claude Code es nennt. Geschätzt wird nichts.
+
+Für ChatGPT gilt dasselbe, der Haken heißt dort **Vor jeder Anfrage an ChatGPT fragen**. Jede Anfrage zählt auf das Kontingent deines ChatGPT-Kontos.
 
 ## 2. Das Fenster in dieser Stufe
 
@@ -170,6 +181,7 @@ Die Knöpfe:
   - Passt ein langer Fall nicht in den Kontext des Modells (`ollama_num_ctx` in `einstellungen.json`), fallen erst Auslöser und hintere Fundstellen weg, zuletzt werden lange Texte gekürzt. Was fehlt, steht in der Statuszeile.
 - **☁ Mit Claude analysieren**: Claude sucht selbst in Mod und Vanilla und schlägt eine Lösung vor (kostet Token).
 - **☁ Mit Gemini analysieren** erscheint, wenn unter **⚙ Einstellungen** → **KI** ein eigener Schlüssel von Google steht. Gemini sieht wie die lokale KI selbst nach und liest nur. Jeder Schritt zählt als Anfrage, vorher kommt eine Rückfrage mit der höchsten Zahl. Ausschnitte der Mod gehen an Google. Auch als **Prüfer** wählbar, „automatisch“ fragt aber immer Claude.
+- **☁ Mit ChatGPT analysieren** erscheint, wenn du ChatGPT benutzt und Codex bereit ist ([Schritt 5](#schritt-5-chatgpt)). ChatGPT sieht selbst in Mod und Grundspiel nach und liest nur. Es zählt auf dein Kontingent, vorher kommt eine Rückfrage.
 - ChatGPT, Gemini und andere im Browser: **📋 Prompt kopieren**, dann „für den Browser (ChatGPT, Gemini und andere)“ wählen, dort einfügen (Bilder dazu ins Eingabefeld ziehen) und die Antwort mit **📥 KI-Antwort einfügen …** zurückholen. Das Werkzeug prüft sie ohne KI. Auf Wunsch prüft danach die lokale KI oder Claude. Rechtsklick in „KI-Analyse“ zeigt die letzte Antwort jeder KI.
 - **Gegenprüfung**: Als Prüfer ist „automatisch“ empfohlen: lokal prüfen, Claude nur, wenn die lokale Prüfung nicht eindeutig ist (Urteil nicht BESTÄTIGT, Widerspruch in der Prüfliste oder ein `event_target`, das nirgends gespeichert wird).
 - Automatische Prüfung (ohne KI): Nennt die lokale KI Dateien, Events oder Befehle, die in den Fundstellen nicht stehen, oder keine Zeilennummer, muss sie einmal nachbessern. Was danach noch unbelegt ist, steht über der Analyse.

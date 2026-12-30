@@ -27,6 +27,7 @@ import caseflow
 import cases as cs
 import guard
 import modnews
+import panes
 import places
 import report as rp
 import standfolder
@@ -284,6 +285,7 @@ class Window(tk.Toplevel):
         self.lbl = app._wrapped(ttk.Label(low, style="Muted.TLabel"))
         self.lbl.pack(side="left", fill="x", expand=True, padx=8)
         pan = ttk.PanedWindow(f, orient="vertical")
+        panes.Panes(pan, s)
         pan.pack(fill="both", expand=True)
         up, down = ttk.Frame(pan), ttk.Frame(pan)
         pan.add(up, weight=3)

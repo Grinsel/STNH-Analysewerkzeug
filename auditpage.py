@@ -11,6 +11,7 @@ from tkinter import filedialog, ttk
 import audit
 import bars
 import logpage
+import panes
 import pictures
 import report as rp
 import refuse
@@ -57,6 +58,7 @@ class AuditPage:
                                            "Manches setzt oder startet das Spiel selbst, oder jemand startet es mit der Konsole.")
         app._wrapped(ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
         pan = ttk.PanedWindow(page, orient="vertical")
+        panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True)
         fr = ttk.Frame(pan)
         pan.add(fr, weight=3)

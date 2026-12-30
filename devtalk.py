@@ -19,6 +19,7 @@ import caseflow
 import cases as cs
 import flow
 import newgame
+import outlets
 import places
 import aibutton
 import ais
@@ -115,6 +116,11 @@ def standing(v, status: str, reported: bool) -> str:
     if n := waiting(items):
         return "1 Nachricht wartet auf Antwort." if n == 1 else f"{n} Nachrichten warten auf Antwort."
     return "Noch keine Nachricht." if not items else "1 Nachricht, keine offen." if len(items) == 1 else f"{len(items)} Nachrichten, keine offen."
+
+
+def message(text: str, who: str, day: str = "") -> dict:
+    """Eine Nachricht, wie sie im Verlauf steht."""
+    return {"q": text.strip(), "who": " ".join(who.split())[:40], "date": day or today(), "art": guess(text), "explain": "", "answer": "", "done": False}
 
 
 def clean(v) -> list[dict]:
@@ -746,7 +752,7 @@ class Window(tk.Toplevel):
         now = self.typed()
         n, art = len(now["answer"]), now["art"]
         self.btn_copy.configure(state="normal" if n else "disabled")
-        self.lbl.configure(text=f"Antwort: {n} von {MOST} Zeichen." + (" Das ist zu lang für eine Nachricht in Discord." if n > MOST else "") if n else "")
+        self.lbl.configure(text=f"Antwort: {n} von {MOST} Zeichen." + (" Das ist zu lang für eine Nachricht in Discord." if n > MOST and outlets.discord() else "") if n else "")
         x = self.items[self.at] if 0 <= self.at < len(self.items) else {}
         self.btn_new.configure(state="disabled" if self.at < 0 and not now["q"] else "normal")      # das leere Formular ist schon offen
         self.btn_done.configure(text="Wieder öffnen" if x.get("done") else "✓ Beantwortet", state="normal" if now["q"] else "disabled")

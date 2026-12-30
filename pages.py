@@ -11,6 +11,7 @@ import time
 import tkinter as tk
 import webbrowser
 from pathlib import Path
+from tkinter import font as tkfont
 from tkinter import ttk, filedialog, messagebox
 
 import bugsearch
@@ -35,6 +36,8 @@ import loclang
 import modnews
 import nature
 import newgame
+import outlets
+import panes
 import proof
 import places
 import aibutton
@@ -48,6 +51,7 @@ import report as rp
 import refuse
 import retested
 import role
+import scanner
 import settings
 import scriptedit
 import sides
@@ -60,6 +64,8 @@ import tellrepo
 import testmod as tm
 import vanilla
 import versions as vs
+import vanished
+import whatnext
 import whose
 import winhelp
 from lang import tr
@@ -124,6 +130,7 @@ class ReportPage(stepkeys.StepKeys):
         self._hw_here: tuple[list[str], str] | None = None
         self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
+        panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True)
         self.scroll = flow.Scroll(pan, app.scale, (0, 0, 8, 0))      # im kleinen Fenster passen die Felder nicht alle untereinander
         left = self.scroll.body
@@ -285,27 +292,32 @@ class ReportPage(stepkeys.StepKeys):
         ttk.Button(bt, text="Leeren", command=self.clear_clicked).pack(side="right")
 
         # --- Vorschau / Ausgabe
-        ttk.Label(right, text="Forum-Titel", style="Head.TLabel").pack(anchor="w")
-        tr = ttk.Frame(right)
-        tr.pack(fill="x")
-        self.var_full_title = tk.StringVar()
-        ttk.Entry(tr, textvariable=self.var_full_title, state="readonly").pack(side="left", fill="x", expand=True)
-        tip(ttk.Button(tr, text="📋", width=3, command=lambda: app.may_send() and app.copy_str(self.var_full_title.get())), "Titel kopieren").pack(side="left", padx=4)
-        ttk.Label(right, text="Suchwörter für die Duplikat-Suche im Forum", style="Muted.TLabel").pack(anchor="w", pady=(6, 0))
-        sr = ttk.Frame(right)
-        sr.pack(fill="x")
-        self.var_search = tk.StringVar()
-        ttk.Entry(sr, textvariable=self.var_search, state="readonly").pack(side="left", fill="x", expand=True)
-        tip(ttk.Button(sr, text="📋", width=3, command=lambda: app.copy_str(self.var_search.get())), "Suchwörter kopieren").pack(side="left", padx=4)
-
+        # Der Beitrag behält immer LINES Zeilen. Wird es eng, rollt der Teil darüber. Die Knöpfe zum Melden stehen darunter und sind immer zu sehen
+        frame, self.more = right, flow.Scroll(right, app.scale)
+        self.more.pack(fill="x")
+        right = self.more.body
+        post = ttk.Frame(frame)
         self.lbl_light = ttk.Label(right, text="", style="Head.TLabel")          # Ampel: was fehlt noch?
-        self.lbl_light.pack(anchor="w", pady=(6, 0))
+        self.lbl_light.pack(anchor="w")
         said = ttk.Frame(right)                              # eigener Rahmen: Der Hinweis darunter darf kommen und gehen
         said.pack(fill="x")
         self.lbl_check = app._wrapped(ttk.Label(said, text="", style="Muted.TLabel"))
         self.lbl_check.pack(fill="x")
         self.row_nature = nature.Row(said, app, lambda what: None)      # kommt und geht mit preview()
-        hr = ttk.Frame(right)
+        ttk.Label(right, text="Forum-Titel", style="Head.TLabel").pack(anchor="w", pady=(6, 0))
+        tr = ttk.Frame(right)
+        tr.pack(fill="x")
+        self.var_full_title = tk.StringVar()
+        ttk.Entry(tr, textvariable=self.var_full_title, state="readonly").pack(side="left", fill="x", expand=True)
+        tip(ttk.Button(tr, text="📋", width=3, command=lambda: app.may_send() and app.copy_str(self.var_full_title.get())), "Titel kopieren").pack(side="left", padx=4)
+        find = ttk.Label(right, text="Suchwörter für die Duplikat-Suche im Forum", style="Muted.TLabel")
+        find.pack(anchor="w", pady=(6, 0))
+        sr = ttk.Frame(right)
+        sr.pack(fill="x")
+        self.var_search = tk.StringVar()
+        ttk.Entry(sr, textvariable=self.var_search, state="readonly").pack(side="left", fill="x", expand=True)
+        tip(ttk.Button(sr, text="📋", width=3, command=lambda: app.copy_str(self.var_search.get())), "Suchwörter kopieren").pack(side="left", padx=4)
+        hr = ttk.Frame(post)
         hr.loose = True                                      # der Knopf „↗ Forum“ kommt und geht
         hr.pack(fill="x", pady=(8, 2))
         ttk.Label(hr, text="Beitrag (Discord-Markdown)", style="Head.TLabel").pack(side="left")
@@ -313,12 +325,12 @@ class ReportPage(stepkeys.StepKeys):
         self.lbl_parts.pack(side="left", padx=10)
         tip(ttk.Button(hr, text="⧉", width=3, command=lambda: places.mirror(app, self.txt_prev, "own_preview", "Beitrag (Discord-Markdown)")),
             "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").pack(side="right")
-        self.part_btns = ttk.Frame(right)               # eigene Zeile, bricht bei vielen Nachrichten um
+        self.part_btns = ttk.Frame(post)               # eigene Zeile, bricht bei vielen Nachrichten um
         self.part_btns.pack(fill="x", pady=(0, 4))
         self._part_buttons = []
-        right.bind("<Configure>", lambda e: self._flow_parts(e.width - 8), add="+")
-        st = ttk.Frame(right)
-        st.pack(fill="x", pady=(0, 4))
+        post.bind("<Configure>", lambda e: self._flow_parts(e.width - 8), add="+")
+        post.pack(fill="x")
+        st = ttk.Frame(frame)
         self._step, self._packing = 0, False
         self.btn_step = ttk.Button(st, text="", style="Accent.TButton", command=self.next_step)
         self.btn_step.pack(side="left", fill="x", expand=True)
@@ -329,6 +341,7 @@ class ReportPage(stepkeys.StepKeys):
         self.init_keys(app)
         ttk.Checkbutton(st, text=f"⌨ Mit Taste {self.hotkey_name}", variable=self.var_hotkey,
                         command=self._toggle_hotkey).pack(side="left", padx=4)
+        app.outlets.add(find, sr, self.btn_forum, self.lbl_parts, self.part_btns, st)
         cs_row = ttk.Frame(right)
         cs_row.pack(fill="x", pady=(0, 4))
         ttk.Label(cs_row, text="Status des Falls:").pack(side="left")
@@ -338,20 +351,25 @@ class ReportPage(stepkeys.StepKeys):
         self.cmb_status.bind("<<ComboboxSelected>>", lambda e: self._status_chosen(self.cmb_status.current()))
         app.btns_talk.append(tip(ttk.Button(cs_row, text=devtalk.button(0), command=app.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten"))
         app.btns_talk[-1].pack(side="left", padx=(4, 0))
-        ttk.Label(cs_row, text="Link zum Beitrag:").pack(side="left", padx=(8, 0))
+        lbl = ttk.Label(cs_row, text="Link zum Beitrag:")
+        lbl.pack(side="left", padx=(8, 0))
         self.var_link = tk.StringVar()
         ent = ttk.Entry(cs_row, textvariable=self.var_link)
         ent.pack(side="left", fill="x", expand=True, padx=4)
         self.ent_link = ent
         ent.bind("<Return>", lambda e: tellrepo.after_forum(app))
         ent.bind("<FocusOut>", lambda e: self.link_entered())
-        tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen").pack(side="left")
+        there = tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen")
+        there.pack(side="left")
+        app.outlets.add(lbl, ent, there)
         about = ttk.Frame(right)                             # eigener Rahmen: Die Reihen darin dürfen kommen und gehen
         about.pack(fill="x", pady=(0, 4))
         fresh = ttk.Frame(about)
         fresh.pack(fill="x")
         tip(ttk.Checkbutton(fresh, text="Braucht ein neues Spiel", variable=app.var_new_game), "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte").pack(side="left")
-        tip(ttk.Checkbutton(fresh, text="Auch ins Berichte-Repo", variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get())), "Nach dem Eintragen des Links mit Enter öffnet sich die Vorschau. Gemeldet wird erst dort").pack(side="right")
+        too = tip(ttk.Checkbutton(fresh, text="Auch ins Berichte-Repo", variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get())), "Nach dem Eintragen des Links mit Enter öffnet sich die Vorschau. Gemeldet wird erst dort")
+        too.pack(side="right")
+        app.outlets.add(too)
         self.lbl_new_game = app._wrapped(ttk.Label(fresh, style="Muted.TLabel"))
         self.lbl_new_game.pack(side="left", fill="x", expand=True, padx=8)
         for v in (app.var_new_game, self.vars["save_start_version"]):
@@ -391,17 +409,52 @@ class ReportPage(stepkeys.StepKeys):
         self.lbl_add.pack(side="left", fill="x", expand=True, padx=8)
         self.status, self._saved_link = cs.STATUS[0], ""
         self.show_status()
-        self.txt_prev = app._textbox(right, height=16)
+        self.txt_prev = app._textbox(frame, height=16)
         self.txt_prev.master.pack(fill="both", expand=True)
-        tip(ttk.Button(right, text="📦  Paket-Ordner erstellen und öffnen", style="Accent.TButton", command=self.package),
-            "Der Ordner enthält den Text und alle Anhänge").pack(fill="x", pady=(6, 0))
-        tip(ttk.Button(right, text="🌐  Ins Berichte-Repo melden …", command=lambda: tellrepo.show(app)), "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben").pack(fill="x", pady=(4, 0))
-        app._wrapped(ttk.Label(right, style="Muted.TLabel",
+        st.pack(fill="x", pady=(4, 0))
+        out = ttk.Frame(frame)
+        out.pack(fill="x", pady=(4, 0))
+        self.btn_pack = tip(ttk.Button(out, text="📦  Paket-Ordner erstellen und öffnen", style="Accent.TButton", command=self.package),
+            "Der Ordner enthält den Text und alle Anhänge")
+        self.btn_pack.pack(side="left", fill="x", expand=True)
+        self.btn_out = tip(ttk.Button(out, text="🌐  Ins Berichte-Repo melden …", command=lambda: tellrepo.show(app)), "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben")
+        self.btn_out.pack(side="left", fill="x", expand=True, padx=(6, 0))
+        how = app._wrapped(ttk.Label(right, style="Muted.TLabel",
                   text="Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → "
                        "Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → "
-                       "Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort.")).pack(fill="x", pady=4)
-        flow.stack(right, round(40 * app.scale))
+                       "Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort."))
+        how.pack(fill="x", pady=4)
+        app.outlets.add(how)
+        high = self.LINES * tkfont.Font(font=self.txt_prev.cget("font")).metrics("linespace") + round(20 * app.scale)
+        flow.stack(frame, high)
+        self.right_ = frame
+        for w in (frame, right, *right.pack_slaves(), post, st, out):      # auch die Teile selbst: Der rollbare Rahmen ist wenigstens so hoch wie sein Platz und merkt nicht, wenn sie weniger brauchen
+            w.bind("<Configure>", lambda e: self._share_soon(), add="+")
         self.refresh_logs()
+
+    LINES = 8                                                # so viele Zeilen des Beitrags sind immer zu sehen
+    _sharing, _high = None, 0
+
+    def _share_soon(self):
+        if self._sharing is None:
+            self._sharing = self.app.after_idle(self._share)
+
+    def _share(self):
+        """Der rollbare Teil bekommt, was der Beitrag und die Knöpfe übrig lassen, höchstens so viel, wie er braucht."""
+        self._sharing = None
+        f, need = self.right_, self.more.body.winfo_reqheight()
+        if f.winfo_height() <= 1:
+            return
+        # Mit Rollbalken ist der Inhalt schmaler und darum etwas höher als ohne. Ohne Spielraum käme und ginge der Balken ohne Ende
+        self._high = need = self._high if need < self._high < need + 40 * self.app.scale else need
+        def pads(w):                                         # Tk liefert eine Zahl, ein Paar oder Text
+            p = w.grid_info()["pady"]
+            return [int(str(x)) for x in f.tk.splitlist(p if isinstance(p, tuple) else str(p))]
+        rest = sum(w.winfo_reqheight() + (sum(p) if len(p := pads(w)) > 1 else 2 * p[0]) for w in f.grid_slaves() if w not in (self.more, self.txt_prev.master))
+        least = int(str(f.grid_rowconfigure(self.txt_prev.master.grid_info()["row"])["minsize"]))
+        high = max(round(60 * self.app.scale), min(need, f.winfo_height() - rest - least))
+        if int(float(str(self.more.canvas.cget("height")))) != high:
+            self.more.canvas.configure(height=high)
 
     def show_level(self):
         self.lbl_english.pack_forget() if self.app.expert else self.lbl_english.pack(fill="x", pady=(8, 0))
@@ -1277,15 +1330,16 @@ class ReportPage(stepkeys.StepKeys):
     def show_repo(self):
         """Neben dem Beitrag in Discord: Steht der Fall auch im Berichte-Repo? Von selbst geht kein Fenster auf."""
         app = self.app
-        on = cs.DISCORD_LINK.fullmatch(self._saved_link) is not None and self.status not in cs.UNSENT
-        no = followup.issue(app, self._saved_link, app._report) if on else 0
+        forum = cs.DISCORD_LINK.fullmatch(self._saved_link) is not None
+        no = followup.issue(app, self._saved_link, app._report) if self.status not in cs.UNSENT else 0
+        on, lost = self.status not in cs.UNSENT and (forum or bool(no) or not outlets.discord()), vanished.gone(app, no)      # auch ohne Beitrag in Discord
         there = statuspush.pending(app, app.case_id(create=False), self.status, no)
         if there and self._may is None:                      # still nachsehen, ohne Rechte dort gibt es den Knopf nicht
             self._may = False
             statuspush.rights(app, signin.Account(), self._allowed)
         there = there if self._may else None
         self.row_whose.look()
-        if (now := (on, no, there and there.theirs)) == self._repo_shown:
+        if (now := (on, forum, no, lost, there and there.theirs)) == self._repo_shown:
             return
         self._repo_shown = now
         for b in (self.btn_repo, self.btn_status, self.btn_undo, *self.btns_there):
@@ -1293,8 +1347,10 @@ class ReportPage(stepkeys.StepKeys):
         if not on:
             self.row_repo.pack_forget()
             return
-        self.lbl_repo.configure(text=followup.join(f"✓ Im Forum und im Repo (Nr. {no})" if no else "Steht im Forum. Auch ins Berichte-Repo?", f"Im Repo steht „{tr(there.theirs)}“." if there else ""))
-        for b in (*self.btns_there, self.btn_undo, *[self.btn_status] * bool(there)) if no else (self.btn_repo,):
+        self.lbl_repo.configure(foreground=app.pal["warn"] if lost else "", text=f"⚠ {tr(f'Bericht Nr. {no} ist im Berichte-Repo gelöscht. Dorthin geht nichts mehr hinaus.')}" if lost else
+                                followup.join(f"✓ Im Berichte-Repo (Nr. {no})" if no and not (forum and outlets.discord()) else f"✓ Im Forum und im Repo (Nr. {no})" if no else "Steht im Forum. Auch ins Berichte-Repo?", f"Im Repo steht „{tr(there.theirs)}“." if there else ""))
+        report, post = self.btns_there
+        for b in (*[report] * (not lost), *[post] * forum, self.btn_undo, *[self.btn_status] * bool(there)) if no else (self.btn_repo,):
             b.pack(side="right", padx=(6, 0))
         self.row_repo.pack(fill="x", pady=(4, 0), after=self._row_fresh)
 
@@ -1614,9 +1670,9 @@ class ReportPage(stepkeys.StepKeys):
 
     def _show_package(self, folder: Path, r: rp.Report, big: list[str]):
         msg = f"Paket erstellt:\n{folder}"
-        if big:
+        if big and outlets.discord():
             msg += "\n\n" + self._big_note(big)
-        if len(r.parts()) > 1:
+        if len(r.parts()) > 1 and outlets.discord():
             msg += (f"\n\nDer Beitrag hat {len(r.parts())} Nachrichten. Das Forum hat eine Sperre von 5 s: "
                     "der Knopf für die nächste Nachricht wird nach dem Kopieren kurz gesperrt.")
         messagebox.showinfo("Bugreport", msg)
@@ -1652,6 +1708,7 @@ class TestmodPage:
         self.lbl_old = app._wrapped(ttk.Label(page))         # kommt und geht
 
         pan = self._pan = ttk.PanedWindow(page, orient="horizontal")
+        panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True)
         self.nb = ttk.Notebook(pan)
         right = ttk.Frame(pan, padding=(12, 0, 0, 0))
@@ -2438,6 +2495,7 @@ class NewsPage:
         self.stands: dict[str, list[sides.Stand]] = {}
         self._looking = 0
         self.summary = ""
+        self.compared = self._asked = None                   # verglichene Seiten; Zeile, zu der gerade der letzte Commit gesucht wird
         self.changes: list[modnews.Change] = []
         self.shown: list[modnews.Change] = []
         self.pick: dict[str, tuple[ttk.Combobox, ttk.Combobox]] = {}
@@ -2455,6 +2513,8 @@ class NewsPage:
         self.cmb_old, self.cmb_new = self.pick["old"][1], self.pick["new"][1]
         self.btn = ttk.Button(both, text="▶  Was ist neu?", style="Accent.TButton", command=self.run)
         self.btn.pack(side="left")
+        self.btn_plan = tip(ttk.Button(both, text="✅ In den Testplan übernehmen …", command=self.to_plan, state="disabled"), "")
+        self.btn_plan.pack(side="right", padx=(6, 0))
         self.btn_copy = tip(ttk.Button(both, text="📋 Zusammenfassung …", command=self.copy, state="disabled"), "Kurz und auf Englisch, zum Beispiel für Discord")
         self.btn_copy.pack(side="left", padx=6)
         flow.Wrap(both, app.scale)
@@ -2483,13 +2543,14 @@ class NewsPage:
         self.lbl_game.pack(side="left", fill="x", expand=True, padx=8)
         app.after_idle(self.remind)
         pan = ttk.PanedWindow(page, orient="horizontal")
+        panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True)
         left, right = ttk.Frame(pan, padding=(0, 0, 8, 0)), ttk.Frame(pan, padding=(8, 0, 0, 0))
         pan.add(left, weight=3)
         pan.add(right, weight=2)
-        self.tree = app._tree(left, [("kind", "Art", 70, False), ("name", "Name", 280, True),
+        self.tree = app._tree(left, [("first", "Testen", 95, False), ("kind", "Art", 70, False), ("name", "Name", 280, True), ("gap", "Text fehlt", 130, False),
                                      ("state", "Änderung", 110, False), ("need", "Neues Spiel?", 170, False), ("file", "Datei", 280, True),
-                                     ("hint", "Betrifft", 260, True)], name="versions", picks=("kind", "state", "need", "hint"), count=True)
+                                     ("hint", "Betrifft", 260, True)], name="versions", picks=("first", "kind", "gap", "state", "need", "hint"), count=True)
         self.tree.log_ids = True                             # Namen aus dem Entwicklungsstand kommen nicht ins Protokoll
         self.tree.table.total = lambda: len(self.changes)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
@@ -2507,6 +2568,8 @@ class NewsPage:
     def forget(self):
         """Vergleich gehört zu einem anderen Mod-Ordner."""
         self.sources, self.stands, self.changes, self.summary = [], {}, [], ""
+        self.compared = None
+        self.btn_plan.configure(state="disabled")
         self._looking += 1
         self.btn_copy.configure(state="disabled")
         for c in (*self.pick["old"], *self.pick["new"]):
@@ -2642,6 +2705,11 @@ class NewsPage:
         app._set_busy(True, "Vergleiche Versionen …")
         say = lambda m: app.q.put(("info", m))
 
+        def vanilla(code: str) -> set[str]:
+            index = scanner.LocIndex()
+            scanner.load_loc_dir(Path(app.cfg["game_root"]), code, "vanilla", index)
+            return {k.lower() for k in index.entries.get(code, {})}
+
         def begins() -> set[str]:
             say("Sehe nach, welche Events beim Spielstart laufen …")
             return newgame.read_start_events(b[0].root, modnews.definitions)
@@ -2655,6 +2723,8 @@ class NewsPage:
                     for c in hit:
                         if (word := f"#{r['no']}") not in c.hint:
                             c.hint = f"{c.hint} · {word}" if c.hint else f"Bericht {word}"
+                say("Sehe nach, ob neue Objekte Texte haben …")
+                whatnext.gaps(ch, b[0].side(b[1]), vanilla)
                 only = sides.not_yet(ch, beta.side(self.stands[sides.BETA][0])) if beta else None
                 app.q.put(("callback", lambda: self._done(ch, files, a, b, reports, only)))
             except Exception as exc:  # noqa: BLE001
@@ -2666,7 +2736,10 @@ class NewsPage:
         return source.repo.commit(sha)["time"]
 
     def _done(self, ch, files, a, b, reports=(), only=None):
-        self.changes = ch
+        self.changes, self.compared = ch, (a, b)
+        dev = any(s.key == sides.DEV for s, _ in (a, b))
+        self.btn_plan.configure(state="disabled" if dev or not ch else "normal")
+        self.btn_plan._tip.text = whatnext.WHY if dev else "Was zuerst zu testen ist, steht oben. Vorher siehst du alles und wählst aus"
         old, new = sides.title(*a), sides.title(*b)
         secret = tuple(dict.fromkeys(sides.ENGLISH[s.key] for s, _ in (a, b) if not s.public))
         self.summary = sides.summary(ch, sides.title(*a, True), sides.title(*b, True), reports, secret, only, lambda st: next((e for e, d in pullcase.STATUS.items() if d == st), "reported"))
@@ -2703,14 +2776,40 @@ class NewsPage:
         term = self.var_search.get().strip().lower()
         self.shown = [c for c in self.changes if (c.hint or not self.var_hits.get()) and
                       (not term or term in c.name.lower() or term in c.file.lower())]
-        self.shown.sort(key=lambda c: (not c.hint, not c.need, c.kind, c.file))
+        self.shown.sort(key=whatnext.order)
         self.tree.delete(*self.tree.get_children())
         for i, c in enumerate(self.shown[:5000]):
             self.tree.insert("", "end", iid=str(i), tags=("FEHLT_BEIDE",) if c.hint else (),
-                             values=(tr(c.kind), c.name, tr(c.state), f"{tr(c.need)} ({tr(c.why)})" if c.need else "", c.file, tr(c.hint)))
+                             values=(tr(whatnext.LEVELS[whatnext.level(c)]), tr(c.kind), c.name, whatnext.gap_word(c), tr(c.state), f"{tr(c.need)} ({tr(c.why)})" if c.need else "", c.file, tr(c.hint)))
 
     def show(self):
         sel = self.tree.selection()
         if sel:
             c = self.shown[int(sel[0])]
-            self.app._set_text(self.txt, f"{c.name}  ({c.state})\n{c.file}\n\n" + (c.diff() or "(kein Textunterschied)"))
+            miss = "".join(f"⚠ {tr('Text fehlt')} ({tr(name)}): {', '.join(c.gap[code][:6])}\n" for code, name in whatnext.LANGS if code in c.gap)
+            self.app._set_text(self.txt, f"{c.name}  ({tr(c.state)})\n{c.file}\n{miss}\n" + (c.diff() or tr("(kein Textunterschied)")))
+            self._say_when(c)
+
+    def _say_when(self, c: modnews.Change):
+        """Letzter Commit an dieser Datei, neben dem Fenster gesucht. Steht nur hier auf dem Bildschirm."""
+        self._asked = c
+        source, stand = self.compared[c.state != "entfernt"] if self.compared else (None, None)
+        if not source or not source.repo:
+            return
+
+        def work():
+            try:
+                got = whatnext.touched(source.repo, stand.sha or source.here()[1], c.file)
+                text = tr("Die letzte Änderung liegt weiter zurück, als der Git-Verlauf hier reicht.") if got is None else f"{tr('Datei zuletzt geändert')}: {time.strftime('%d.%m.%Y %H:%M', time.localtime(got[1]))}, „{got[0][:120]}“"
+            except Exception:  # noqa: BLE001 – fremdes Repo: dann steht es eben nicht da
+                return
+            self.app.q.put(("callback", lambda: self._asked is c and self.txt.insert("3.0", text + "\n")))
+        threading.Thread(target=work, daemon=True).start()
+
+    def to_plan(self):
+        """Vorher ansehen und auswählen. Aus dem Entwicklungsstand nie."""
+        if not self.compared or any(s.key == sides.DEV for s, _ in self.compared):
+            refuse.why(self.app, whatnext.WHY)
+            return
+        marked = [self.shown[int(i)] for i in self.tree.selection()]
+        whatnext.Take(self.app, self.changes, marked if len(marked) > 1 else [], *(sides.title(*x) for x in self.compared))

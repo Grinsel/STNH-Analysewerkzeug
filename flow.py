@@ -238,7 +238,7 @@ class Wrap(Calm):
                 x += gap - self.line
             y += high + self.line
         high = y - self.line + top + bottom
-        if int(row.cget("height") or 0) != high:
+        if first or int(row.cget("height") or 0) != high:      # first: Die Reihe war zwischendurch gewöhnlich gepackt, dann gilt noch deren Höhe
             row.configure(height=high)
 
 
@@ -258,6 +258,7 @@ class Scroll(Calm, ttk.Frame):
         self.body.grid(row=0, column=0, sticky="nsew")
         self.item = self.canvas.create_window(0, 0, anchor="nw", window=self.hull, width=round(500 * scale))      # layout setzt die richtige. Ohne feste Breite schöben umbrechende Hinweise sie hin und her
         self._job = self._last = self._want = None
+        self._hid: list[tuple] = []                          # wann und bei welchen Maßen der Balken zuletzt ging
         for w in (self.canvas, self.hull, self.body):
             w.bind("<Configure>", lambda e: self.later(), add="+")
         top = self.winfo_toplevel()
@@ -282,9 +283,15 @@ class Scroll(Calm, ttk.Frame):
         self.canvas.configure(scrollregion=(0, 0, wide, max(high, need)))
         if need > high and not self.scrolls():
             self.bar.pack(side="right", fill="y", before=self.canvas)
-        elif need <= high and self.scrolls():
+        elif need <= high and self.scrolls() and not self._swings((self.winfo_width(), high, need)):
             self.bar.pack_forget()
             self.canvas.yview_moveto(0)
+
+    def _swings(self, now: tuple) -> bool:
+        """Ist der Inhalt schmal niedriger als breit, käme und ginge der Balken ohne Ende. Beim vierten Mal in einer Sekunde bleibt er."""
+        t = time.monotonic()
+        self._hid = [(k, at) for k, at in self._hid if t - at < 1] + [(now, t)]
+        return sum(k == now for k, _ in self._hid) > 3
 
     def scrolls(self) -> bool:
         return bool(self.bar.winfo_manager())

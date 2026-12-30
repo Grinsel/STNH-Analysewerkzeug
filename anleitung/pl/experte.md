@@ -91,7 +91,15 @@ Jak to zrobić:
 4. Wpisz raz `claude` i zaloguj się w przeglądarce.
 5. Wróć do narzędzia i kliknij **Sprawdź ponownie**. Jeśli nadal brakuje tam Claude Code, zamknij narzędzie i uruchom je ponownie. Sprawdza ono tylko, czy program istnieje, a nie czy logowanie się udało.
 
-### Krok 5: Gemini
+### Krok 5: ChatGPT
+
+Niekonieczne. Narzędzie pyta ChatGPT przez [Codex](https://learn.chatgpt.com/docs/codex/cli), program OpenAI. Potrzebujesz płatnego konta ChatGPT, darmowe nie wystarczy, oraz Windows 11 w wersji 24H2 lub nowszej. Każde zapytanie liczy się do twojego limitu, narzędzie najpierw pyta.
+
+1. Kliknij **↗ Otwórz instrukcję OpenAI** i zainstaluj Codex.
+2. Wpisz `codex login` w wierszu polecenia i zaloguj się w przeglądarce. Narzędzie nie rusza twojego logowania.
+3. Kliknij **Sprawdź ponownie**. Narzędzie sprawdza też, bez żadnego zapytania, czy Windows potrafi bezpiecznie odizolować Codex. W przeciwnym razie nie używa ChatGPT.
+
+### Krok 6: Gemini
 
 Niekonieczny. Gemini to AI firmy Google i wymaga własnego klucza, rodzaju hasła dla programów. Fragmenty moda i twój opis trafiają przy tym do Google. Zależnie od konta Google może je dalej wykorzystywać.
 
@@ -109,12 +117,15 @@ Na dole głównego okna po prawej są dwie tabliczki: „Ollama gotowa” (lokal
 
 - Błędy tekstów i dymków: lokalnie, kontroler „automatycznie”. Mechanika, awarie, wydajność (szybkość gry): od razu Claude.
 - Lokalna AI znajduje przyczynę, gdy dowody są w kontekście, czyli w tekście, który dostaje. Jej propozycje poprawek i jej własna kontrola krzyżowa nie są pewne, kontrola krzyżowa chętnie przytakuje. Dlatego wybieraj kontrolera „automatycznie” albo „Claude” i zawsze testuj propozycje.
+- Z czym pracujesz, wybierasz w **⚙ Ustawienia** → **AI** przy **Jakiej AI używasz?**. Odznaczone znikają z całego narzędzia. **Główna AI** to AI na przyciskach, a sprawdzający wchodzą po kolei. Można też całkiem bez lokalnej AI, wtedy Ollama nie jest ani szukana, ani uruchamiana.
 - Bez lokalnej AI wszystko działa też tylko z Claude: jeśli kontroler jest ustawiony na „lokalnie”, a modelu nie ma, kontrola krzyżowa odpada i widać to nad analizą. **👁 Odczytaj obraz** po zapytaniu przekazuje obraz do Claude, gdy nie ma lokalnego modelu obrazów. Sam z siebie żaden obraz nie jest wysyłany.
 - Bez obu AI wyszukiwanie, zgłoszenie błędu i sugestie nadal działają.
 
 ### Ile to kosztuje?
 
 Lokalna AI nic nie kosztuje. Przed każdym zapytaniem do Claude narzędzie pyta i podaje, ile ich najwyżej będzie. „automatycznie” pyta dopiero, gdy lokalna AI nie ma pewności; po odpowiedzi „Nie” zostaje jej wynik. „Nie pytaj ponownie” to wyłącza, a w **⚙ Ustawienia** można włączyć ponownie polem **Pytaj przed każdym zapytaniem do Claude**. Gdy limit się wyczerpie, widać, od kiedy będzie dalej, jeśli Claude Code to podaje. Niczego się nie szacuje.
+
+To samo dotyczy ChatGPT, tam opcja nazywa się **Pytaj przed każdym zapytaniem do ChatGPT**. Każde zapytanie liczy się do limitu twojego konta ChatGPT.
 
 ## 2. Okno na tym poziomie
 
@@ -170,6 +181,7 @@ Przyciski:
   - Jeśli długa sprawa nie mieści się w kontekście modelu (`ollama_num_ctx` w `einstellungen.json`), najpierw odpadają wyzwalacze i dalsze dopasowania, a na końcu skracane są długie teksty. Czego brakuje, widać na pasku stanu.
 - **☁ Analizuj z Claude**: Claude sam szuka w modzie i vanilli i proponuje rozwiązanie (kosztuje tokeny).
 - **☁ Analizuj z Gemini** pojawia się, gdy w **⚙ Ustawienia** → **AI** jest własny klucz Google. Gemini, tak jak lokalna AI, sprawdza samo i tylko czyta. Każdy krok liczy się jako zapytanie, przedtem pada pytanie z największą liczbą. Fragmenty moda trafiają do Google. Można je też wybrać jako pozycję **Kontroler**, ale „automatycznie” zawsze pyta Claude.
+- **☁ Analizuj z ChatGPT** pojawia się, gdy używasz ChatGPT, a Codex jest gotowy ([krok 5](#krok-5-chatgpt)). ChatGPT sam zagląda do moda i gry podstawowej i tylko czyta. Liczy się to do twojego limitu, a przedtem pada pytanie.
 - ChatGPT, Gemini i inne w przeglądarce: **📋 Kopiuj prompt**, potem wybierz „dla przeglądarki (ChatGPT, Gemini i inne)”, wklej tam (obrazy przeciągnij też do pola wpisywania) i przenieś odpowiedź z powrotem przyciskiem **📥 Wklej odpowiedź AI …**. Narzędzie sprawdza ją bez AI. Na życzenie potem sprawdza lokalna AI albo Claude. Kliknięcie prawym przyciskiem w „Analiza AI” pokazuje ostatnią odpowiedź każdej AI.
 - **Kontrola krzyżowa**: jako kontroler zalecane jest „automatycznie”: sprawdzanie lokalne, a Claude tylko wtedy, gdy lokalne nie jest jednoznaczne (werdykt inny niż POTWIERDZONE, sprzeczność na liście kontrolnej albo `event_target`, który nigdzie nie jest zapisywany).
 - Kontrola automatyczna (bez AI): jeśli lokalna AI wymienia pliki, wydarzenia lub komendy, których nie ma w dopasowaniach, albo nie podaje numeru wiersza, musi raz poprawić odpowiedź. Co potem nadal nie jest potwierdzone, widać nad analizą.

@@ -29,6 +29,7 @@ Write in English from the start, as nothing is translated at this level. Text fr
 - Top row: on the left the mod folder (hover over it to see the full path), on the right **Level:**, **✅ Test plan**, **⚙ Settings** and the version number. The number is also in the title bar. Clicking it shows all versions with their changes. If space gets tight, each row of buttons wraps. Nothing is ever missing.
 - A button with only an icon? Rest the mouse on it for a moment and it will tell you what it does.
 - Tabs in the order you work: **🔎 Bug hunting**, **📄 Log errors**, **📝 Bug report**, plus **📋 Reports** (an overview of all cases) and **🔄 Mod versions**.
+- Drag a tab wider or narrower at its right edge; a double click there resets it. If space gets tight, the last ones only show their symbol, and the name appears at the mouse pointer.
 - Right at the bottom you can see what the tool is currently doing (status line). **⏹ Cancel** appears at the top while something is running that can be stopped.
 - **Level:** can be switched at any time, and the open case stays. If a button leads to something from “Expert”, the tool offers to switch. An existing analysis stays readable at every level.
 
@@ -44,6 +45,8 @@ Under **⚙ Settings**, at **Version of the mod**, you choose the beta or the pu
 | “Save started with” | stays empty, enter it by hand if you know it |
 
 Wherever the guides say “Beta”, they otherwise mean the selected version.
+
+**🔍 Mod folders found …** under **⚙ Settings** → **Folders** shows which copies of the mod are on your PC, each with a suggestion of what it is. You confirm it with **✓ Apply**. On the first start the tool only asks if something isn't clear. A development state never becomes the beta by itself.
 
 ## 2. Bug hunting
 
@@ -89,6 +92,8 @@ The **Dependencies** tab next to the matches shows: who fires the event, what do
 - The unmodified mod and the base game (vanilla) are read, not your test mod.
 
 Short of space: on small screens, first the hint texts and then the picture preview collapse by themselves, after which the left column can be scrolled. **ⓘ** and **▾ Preview** switch both by hand. The lines between the description and the results can be dragged, and double-clicking one puts it back.
+
+A click on a hit shows only that place. **← All matches** above it (or Esc) takes you back to the whole text, to where you were reading.
 
 ### Steps 4 and 5: Bug report and answer
 
@@ -160,6 +165,8 @@ You get onto the mod's Discord server with the invitation [discord.gg/pdg](https
 **⌨ With key F8**: set the tick, then stay in Discord: F8 → Ctrl + V → F8 → Ctrl + V … A small window at the top right shows what is currently copied, as well as notes, e.g. for more than 10 files. After the last step the F8 key is released again. As long as the tick is set, F8 does nothing in any other program, not even in Stellaris. For a different key: in the file `einstellungen.json` at `discord_hotkey`, e.g. `Strg+Alt+N`.
 
 **Long report: short post, rest as a file**: if the report doesn't fit into one message, a shortened version goes into the post and the full text is attached as `report_details.md`. The summary always stays complete; only problem and cause are shortened. A long fix is in the attachment, and the post refers to it. Without the tick, the report is split into several messages.
+
+**Use Discord** under **⚙ Settings** → **Messages** switches all of this off. Reports then only go to the [report repo](#10-report-repo), follow-ups and retests too. Links that are already in your cases stay.
 
 ## 5. Log errors
 
@@ -273,6 +280,7 @@ The tick **Also to the report repo** is next to “Needs a new game”. With it,
 
 - Never enter a code that someone else has sent you. The access is stored in the Windows credential store, and **Sign out** deletes it.
 - Before creating anything, the tool checks on GitHub whether a report already belongs to this post. If so, it doesn't create a second one and only remembers the link. If the check fails, nothing is reported. Afterwards the case shows “✓ In the forum and in the repo” with both links.
+- If someone else's report is behind your link, the tool asks: **Belongs to it**, **Wrong link** or **This is my own report**. Until you answer, no status goes there. It recognises older reports of your own if your name is entered at **Your name on Discord** under **⚙ Settings** → **Messages**.
 - If the case is already further than “reported” and you have rights in the repo, the status can go along straight away as a comment if you wish. Graphics card and RAM go along if they are in the bug report.
 - After reporting, the window shows which files you still need to attach, with buttons for the folder and report. Drag them into a comment in the browser and tick **attached**.
 - Saves are already in the folder as copies without player names, packed as .zip, because GitHub doesn't accept .sav. If a save has an unusual structure, the tool makes no cleaned copy and refers you to the page [files.html](https://spock55000.github.io/stnh-reports/files.html). Logs always go via this page. A dump of the RAM (`minidump.dmp`) is never included.
@@ -288,10 +296,11 @@ The tick **Also to the report repo** is next to “Needs a new game”. With it,
   - **The repo’s** takes over the status from there. **Keep only here** changes nothing in the repo, and the tool only asks again once one of the sides changes. **Later** puts it off until the next comparison. With the tick **Show decided ones**, a line comes back.
   - **🌐 Send mine to the repo …** also works for several selected: a window shows all lines with old and new status. Only your click there writes the comments, one after another with a short pause. **Stop** works at any time. If an error occurs, it stops by itself and says what has already gone out. For this you must be signed in to GitHub and have rights in the report repo, otherwise the reason is shown.
   - The same exists on the case: if the repo has a different status, **🌐 Give the status to the repo too …** appears in the bug report.
-- **Answers**: comments that the team has written under your cases in the report repo. **💬 Put into the history** adds the selected ones to the history with the developer, with name, date and a preset for “This is:”. **Not needed** hides them. Each comment only comes in once. Your own, those from the bot and bare lines such as “Status: Fixed” are not listed here, and nothing changes the status by itself.
+- **Answers**: comments that the team has written under your cases in the report repo. **💬 Put into the history** adds the selected ones to the history with the developer, with name, date and a preset for “This is:”. **Not needed** hides them. Each comment only comes in once. Your own, those from the bot and bare lines such as “Status: Fixed” are not listed here, and nothing changes the status by itself. The same goes for your suggestions; there you find them afterwards under **💬 Answers**.
 - **Only yours**: reported cases that are missing there. **🌐 Report …** opens the case with the preview. **🌐 Report all missing …** shows a list of all cases with a post in Discord, or only the selected ones if you have selected several and click “Report …”. Clicking a line shows exactly the text that will be made public. Where something stands out (leftover German, your user name, possibly already there), the tick isn't set. Only **🌐 Report 12 publicly** (the number is that of the ticked ones) sends them off, one after another with a short pause. **Stop** works at any time, and the next run carries on with the rest. Here too, the tool checks before each report whether it already exists.
+- **Deleted in the repo** appears when one of your reports no longer exists there. For each case choose **Detach from the report**, **Report again …**, **Leave as is** or **🗑 Case to the recycle bin …**. Nothing changes by itself, and nothing is sent to deleted reports any more.
 - Afterwards, in “Reports”, the columns **Repo no.** and **From** show what is there. The name stays in this list and doesn't go into any case, package or request to an AI. If the repo already knows an event, the bug report says so below the traffic light.
-- Under **⚙ Settings** → **Messages** you can switch on **Look for new reports at startup**. Then a number appears on the button. Without the internet, nothing happens.
+- At the start and every 30 minutes after that the tool looks by itself, read-only. The button then shows a number. Under **⚙ Settings** → **Messages** you switch this off (**Look for new reports at startup**) or change the interval (**Then look again every**). Nothing gets into your cases until you click.
 
 ### Fetching a case
 
@@ -310,6 +319,8 @@ Tab **🔄 Mod versions** shows what differs between two editions of the mod. On
 - **📋 Summary …** copies a short version in English, for example for Discord: what is new, what is fixed according to its status, and what exists only in development so far. If one side is not public, the tool asks first.
 - Reports from the reports repo that name a changed place are shown with their number. Changed does not mean fixed, only the status says that.
 - The comparison is by events, script objects and text keys, not by lines. A click shows old and new.
+- What to test first? Events, maps and everything that already had reports are at the top. **✅ Put into the test plan …** turns them into points for the test plan, and you choose beforehand. On purpose, this doesn't work from the development state.
+- **Text missing** shows new objects without English or German text. If the source has a Git history, a click on the row also shows when the file was last changed.
 - **Concerns** shows at the top what belongs to your cases (including archived ones): perhaps a bug has been fixed.
 - New game? Some changes don't take effect in a running save. For maps it says “New game needed”, and for preset empires, start systems, origins and events that only run at game start, “New game probably needed”. The second is a guess. If nothing is shown, the tool doesn't know. On the case there is the tick **Needs a new game** for this (bug report and “💬 Developer …”). In “Reports”, 🆕 then appears before the status.
 - When Fork fetches a new beta, the tool reports it in the log and reads the mod files in again.
@@ -320,7 +331,8 @@ Tab **🔄 Mod versions** shows what differs between two editions of the mod. On
 
 ### Getting items
 
-- **🌐 Plans from the developers …** fetches open test plans from the report repo's page: select, look, import. State and notes are kept if you fetch a plan again later. A plan never changes your own items, even if they have the same name. Each item shows which plan it comes from. The tool doesn't send results back. It only goes online after your click, read-only and only to this one page, without signing in and without any information about you or your PC.
+- **🌐 Plans from the developers …** fetches open test plans from the report repo's page: select, look, import. State and notes are kept if you fetch a plan again later. A plan never changes your own items, even if they have the same name. Each item shows which plan it comes from. It only goes online after your click, read-only and only to this one page, without signing in and without any information about you or your PC.
+- **🧪 Test pool …** shows who is testing which point from these plans right now. **✋ I test this** takes a point and puts it into your test plan, **↩ Give back** frees it again. **Results from my test plan** collects what you have ticked off there. At the bottom you see exactly what goes out, and only **🌐 Send publicly** sends it as your comment under the plan. You need to be signed in to GitHub for that. Nobody is locked out, and after 14 quiet days a point is free again.
 - **From file …** reads a text list: one line per item, `[ ] 1.2 Handel`, with the description indented below it. More on this: [format of the text list](experte.md#format-of-the-text-list).
 - **Read last file again**, or choose the same file once more: changed texts come in, state and notes are kept, nothing is deleted.
 - **＋ Point** and **✎ Edit** for typing them in. They are sorted by empire, then by heading.
@@ -331,6 +343,7 @@ Tab **🔄 Mod versions** shows what differs between two editions of the mod. On
 - **✓ Yes, fine**, **– Cannot be tested** and **⏳ Later** jump to the next open item. With **✗ No, a bug**, the item stays put so that you can write a note.
 - **✗ No, a bug** also creates a draft, with the time, picture and newest save. So: in the game press Win + Shift + S, select an area, then tap “No, a bug”. The open case stays as it is, and nothing is analysed. **↗ Open draft** takes you there. A picture is only used once. If an old one is still on the clipboard, please remove it from the draft with ✕.
 - By touch: swiping scrolls the list, text and note, and tapping selects an item. The scroll bars are wider for this.
+- You can drag the dividers between list, description and note; a double click resets them. In a wide window the list is on the left. In a small one the four big buttons give way first, and in the end the part with description and note scrolls.
 - The window is only visible over the game in windowed or borderless mode, not in true full screen.
 - **Reopen all** starts a new round: state and notes are cleared. Beforehand, everything is backed up in `testplan_<Datum>_<Uhrzeit>.json`. Drafts stay as they are.
 - After every change it saves automatically to `testplan.json` next to the tool. On the right above the note you see when it was last saved.
@@ -361,9 +374,10 @@ To switch it off: the tick **Show after playing** in the window or **Overview af
 **⚙ Settings** at the top right is there at every level. On the left you choose the area, and everything takes effect immediately.
 
 - **General**: version of the mod, spelling (**Underline unknown words**), overview after playing and **Language**. The choice with the flag (German, English, Finnish) switches the whole interface at once (English = British); the forum post stays English. The debug log, save evaluation and CSV stay in German. To improve translations: `sprachen.json` (German text → `en`, `fi`), then restart the tool.
+- **I am** (under “General”): player, beta tester or developer. Developers get two more lines under “Folders”, for the development state and for the folder for publishing. Both are not public, and nothing from them gets into a report.
 - **Appearance**: colour, shape, size, colour blindness, icon and pinning to the taskbar. What is available is listed under [appearance in detail](experte.md#appearance-in-detail).
 - **Folders**: mod, Stellaris, logs, saves and saved Stellaris states. ✓ means found. If ⚠ appears after “Folders”, one of them wasn't found. Clicking the mod folder at the top left of the main window opens this area directly.
-- **Messages**: archive, tags and checking at startup.
+- **Messages**: archive, tags, **Use Discord** and how often the tool looks in the report repo.
 - **Maintenance**: **🔎 Check the setup** shows with ✓ and ✗ whether everything is running, and says what is missing. **🧹 Clean up debug folder** lists all folders with title, date and size. “⚠ case no longer exists” means that the case for it no longer exists. Selected ones go to the Recycle Bin after a confirmation. The open case and `fehler.log` always stay.
   **⬆ Check for a new version …** only exists in the package without a Python installation; otherwise Fork fetches the new version. Before installing, the tool backs up the old state, including cases, suggestions, test plan and settings, into a folder `_sicherung_…`. It doesn't touch pictures and saves. Before you click **⬆ Install and restart**, the window shows what is new.
   **Check for a new version once a day**: the package asks about this once, on the second start. Nothing goes to the internet without a yes. If there is a new version, an arrow with the new number appears at the top right instead of the version number, and a click opens the same window.
@@ -390,6 +404,7 @@ There are three small buttons at the bottom right:
   - A title and three short fields are enough. The tool adds the rest itself: version, crashes and program errors, the result of “Check the setup”, a few settings and the last buttons pressed. The open case and a picture only go along if you want them to.
   - The tool removes keys, sign-ins, your name, your computer's name, full paths and addresses from your network. Everything that goes out is shown at the bottom, and you can change it.
   - **📋 Copy** and **💾 Save …** are for passing it on, **🌐 Report on GitHub …** creates the report publicly in the tool's repo. If you are signed in to GitHub, this happens directly, and you see the title and text first. Without signing in, the browser opens: the title is already there, and you paste the report with Ctrl + A and Ctrl + V. Nothing is sent automatically.
+  - **🤖 Copy state for an AI …** describes as text what the tool is showing right now, for an AI that helps you. You see it first. Cases, typed text, keys and paths aren't included.
   - After a crash, the tool asks about it at the next start. This also happens if Windows ends it while shutting down. If it doesn't start at all, the report is there as `debug/startfehler.md`.
 
 **📂 Debug** in bug hunting opens the folder with all the steps of the current case. What is in this folder and what the tool records on freezes and crashes is described in the [reference section for experts](experte.md#the-debug-folder).

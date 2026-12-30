@@ -29,6 +29,7 @@ Les dossiers, les réglages, les cas et le fichier de démarrage gardent leurs n
 - Rangée du haut : à gauche le dossier du mod (souris dessus : chemin complet), à droite **Niveau :**, **✅ Plan de test**, **⚙ Réglages** et le numéro de version. Ce numéro figure aussi dans la barre de titre. Un clic dessus affiche toutes les versions et leurs changements. Si la place manque, chaque rangée de boutons passe à la ligne. Rien ne disparaît.
 - Un bouton avec seulement un symbole ? Laisse la souris un instant dessus, et ce qu’il fait s’affiche.
 - Les onglets suivent l’ordre du travail : **🔎 Chasse aux bugs**, **📄 Erreurs du log**, **📝 Rapport de bug**, puis **📋 Rapports** (vue d’ensemble de tous les cas) et **🔄 Versions du mod**.
+- Tire un onglet par son bord droit pour l’élargir ou le rétrécir, un double-clic à cet endroit le remet comme avant. S’il y a peu de place, les derniers ne montrent que leur symbole, le nom apparaît sous la souris.
 - Tout en bas s’affiche ce que l’outil est en train de faire (barre d’état). **⏹ Annuler** apparaît en haut tant que tourne quelque chose qui peut être arrêté.
 - **Niveau :** peut être changé à tout moment, le cas ouvert reste. Si un bouton mène à quelque chose du niveau « Expert », l’outil propose de changer de niveau. Une analyse existante reste lisible à tous les niveaux.
 
@@ -44,6 +45,8 @@ Dans **⚙ Réglages**, à **Version du mod**, tu choisis la Bêta ou la version
 | « Partie commencée avec » | reste vide, à saisir à la main si tu le sais |
 
 Partout où les guides disent « Bêta », c’est sinon la version choisie qui est visée.
+
+**🔍 Dossiers du mod trouvés …** sous **⚙ Réglages** → **Dossiers** montre quelles copies du mod sont sur ton PC, chacune avec une proposition de ce qu’elle est. Tu la confirmes avec **✓ Appliquer**. Au premier démarrage, l’outil ne demande que si quelque chose n’est pas clair. Un état de développement ne devient jamais la bêta de lui-même.
 
 ## 2. Chasse aux bugs
 
@@ -89,6 +92,8 @@ L’onglet **Dépendances** à côté des occurrences montre qui déclenche l’
 - On lit le mod non modifié et le jeu de base (vanilla), pas ton mod de test.
 
 Peu de place : sur les petits écrans, les textes d’aide puis l’aperçu de l’image se replient d’eux-mêmes, ensuite la colonne de gauche peut défiler. **ⓘ** et **▾ Aperçu** les affichent ou les masquent à la main. Les lignes entre la description et les résultats se déplacent à la souris, un double-clic dessus les remet en place.
+
+Un clic sur un résultat ne montre que cet endroit. **← Toutes les occurrences** au-dessus (ou Échap) ramène au texte complet, là où tu lisais.
 
 ### Étapes 4 et 5 : rapport de bug et réponse
 
@@ -160,6 +165,8 @@ Tu rejoins le serveur Discord du mod avec l’invitation [discord.gg/pdg](https:
 **⌨ Avec la touche F8** : coche la case, puis reste dans Discord : F8 → Ctrl + V → F8 → Ctrl + V … Une petite fenêtre en haut à droite montre ce qui vient d’être copié, et aussi des remarques, p. ex. au-delà de 10 fichiers. Après la dernière étape, F8 libère la touche. Tant que la case est cochée, F8 ne réagit dans aucun autre programme, pas même dans Stellaris. Autre touche : dans le fichier `einstellungen.json`, à `discord_hotkey`, p. ex. `Strg+Alt+N`.
 
 **Rapport long : post court, le reste en fichier** : si le rapport ne tient pas dans un message, une version raccourcie va dans le post et le texte complet en pièce jointe sous `report_details.md`. Le résumé reste toujours entier, seuls le problème et la cause sont raccourcis. Une longue correction figure dans la pièce jointe, le post y renvoie. Sans la case, le texte est découpé en plusieurs messages.
+
+**Utiliser Discord** sous **⚙ Réglages** → **Messages** désactive tout cela. On ne signale alors plus que dans le [dépôt des rapports](#10-dépôt-des-rapports), y compris les ajouts et les nouveaux tests. Les liens déjà dans tes cas restent.
 
 ## 5. Erreurs du log
 
@@ -273,6 +280,7 @@ La case **Aussi au dépôt des rapports** se trouve à côté de « Nécessite u
 
 - Ne saisis jamais un code que quelqu’un d’autre t’a envoyé. L’accès est rangé dans le gestionnaire d’identification de Windows, **Se déconnecter** le supprime.
 - Avant de créer, l’outil vérifie sur GitHub si un rapport existe déjà pour ce post. Si oui, il n’en crée pas un second et retient seulement le lien. Si la vérification échoue, rien n’est signalé. Ensuite, le cas affiche « ✓ Sur le forum et dans le dépôt » avec les deux liens.
+- Si le rapport de quelqu’un d’autre se trouve derrière ton lien, l’outil demande : **C’est le même**, **Mauvais lien** ou **C’est mon propre rapport**. Tant que tu n’as pas répondu, aucun statut n’y va. Il reconnaît tes rapports plus anciens si ton nom est inscrit à **Ton nom sur Discord** sous **⚙ Réglages** → **Messages**.
 - Si le cas est déjà plus avancé que « signalé » et que tu as des droits dans le dépôt, le statut part aussitôt en commentaire si tu veux. La carte graphique et la RAM partent si elles figurent dans le rapport de bug.
 - Après le signalement, la fenêtre indique quels fichiers il te reste à joindre, avec des boutons pour le dossier et le rapport. Glisse-les dans un commentaire dans le navigateur et coche **joint**.
 - Les sauvegardes sont déjà dans le dossier sous forme de copie sans noms de joueurs, compressées en .zip, car GitHub n’accepte pas .sav. Si une sauvegarde a une structure inhabituelle, l’outil ne fait pas de copie nettoyée et renvoie vers la page [files.html](https://spock55000.github.io/stnh-reports/files.html). Les logs passent toujours par cette page. Une image de la mémoire vive (`minidump.dmp`) ne part jamais.
@@ -288,10 +296,11 @@ La case **Aussi au dépôt des rapports** se trouve à côté de « Nécessite u
   - **Celui du dépôt** reprend le statut de là-bas. **Garder seulement ici** ne change rien dans le dépôt, l’outil ne redemande que lorsqu’un côté change. **Plus tard** reporte à la prochaine comparaison. Avec la case **Afficher les décidés**, une ligne revient.
   - **🌐 Envoyer le mien au dépôt …** marche aussi pour plusieurs sélectionnés : une fenêtre montre toutes les lignes avec l’ancien et le nouveau statut. Seul le clic là-bas écrit les commentaires, l’un après l’autre avec une courte pause. **Arrêter** est possible à tout moment. En cas d’erreur, il s’arrête de lui-même et dit ce qui est déjà parti. Il faut pour cela être connecté à GitHub et avoir des droits dans le dépôt des rapports, sinon la raison est indiquée.
   - La même chose existe sur le cas : si le dépôt a un autre statut, **🌐 Donner aussi le statut au dépôt …** apparaît dans le rapport de bug.
-- **Réponses** : les commentaires que l’équipe a écrits sous tes cas dans le dépôt des rapports. **💬 Mettre dans les échanges** inscrit les sélectionnés dans les échanges avec le développeur, avec le nom, la date et une valeur préremplie pour « C’est : ». **Pas nécessaire** les masque. Chaque commentaire ne vient qu’une fois. Les tiens, ceux du bot et les simples lignes comme « Status: Fixed » n’y figurent pas, et rien ne change tout seul dans le statut.
+- **Réponses** : les commentaires que l’équipe a écrits sous tes cas dans le dépôt des rapports. **💬 Mettre dans les échanges** inscrit les sélectionnés dans les échanges avec le développeur, avec le nom, la date et une valeur préremplie pour « C’est : ». **Pas nécessaire** les masque. Chaque commentaire ne vient qu’une fois. Les tiens, ceux du bot et les simples lignes comme « Status: Fixed » n’y figurent pas, et rien ne change tout seul dans le statut. Cela vaut aussi pour tes suggestions, tu les y trouves ensuite sous **💬 Réponses**.
 - **Seulement chez toi** : les cas signalés qui manquent là-bas. **🌐 Signaler …** ouvre le cas avec l’aperçu. **🌐 Signaler tous les manquants …** montre une liste de tous les cas ayant un post sur Discord, ou seulement les sélectionnés si tu en as sélectionné plusieurs et cliqué sur « Signaler … ». Un clic sur une ligne montre exactement le texte qui sera public. Quand quelque chose attire l’attention (restes en allemand, ton nom d’utilisateur, peut-être déjà présent), la case n’est pas cochée. Seul **🌐 Signaler 12 publiquement** (le nombre est celui des cochés) les envoie, l’un après l’autre avec une courte pause. **Arrêter** est possible à tout moment, la prochaine exécution reprend avec le reste. Ici aussi, l’outil vérifie avant chaque rapport s’il existe déjà.
+- **Supprimé du dépôt** apparaît quand l’un de tes rapports n’y existe plus. Pour chaque cas, choisis **Détacher du rapport**, **Signaler à nouveau …**, **Laisser tel quel** ou **🗑 Mettre le cas à la corbeille …**. Rien ne change tout seul, et plus rien n’est envoyé aux rapports supprimés.
 - Ensuite, dans « Rapports », les colonnes **N° dépôt** et **De** montrent ce qui s’y trouve. Le nom reste dans cette liste, il n’entre dans aucun cas, aucun paquet et aucune requête à une IA. Si le dépôt connaît déjà un événement, c’est indiqué dans le rapport de bug sous le feu tricolore.
-- Dans **⚙ Réglages** → **Messages**, on peut activer **Chercher les nouveaux rapports au démarrage**. Un nombre s’affiche alors sur le bouton. Sans Internet, il ne se passe rien.
+- Au démarrage puis toutes les 30 minutes, l’outil regarde de lui-même, en lecture seule. Un nombre apparaît alors sur le bouton. Sous **⚙ Réglages** → **Messages**, tu le désactives (**Chercher les nouveaux rapports au démarrage**) ou tu changes l’intervalle (**Puis regarder à nouveau, toutes les**). Rien n’entre dans tes cas tant que tu ne cliques pas.
 
 ### Récupérer un cas
 
@@ -310,6 +319,8 @@ L’onglet **🔄 Versions du mod** montre ce qui diffère entre deux éditions 
 - **📋 Résumé …** copie une version courte en anglais, par exemple pour Discord : ce qui est nouveau, ce qui est corrigé selon le statut et ce qui n’existe encore qu’en développement. Si un des côtés n’est pas public, l’outil demande avant.
 - Les rapports du dépôt de rapports qui citent un endroit modifié sont affichés avec leur numéro. Modifié ne veut pas dire corrigé, seul le statut le dit.
 - La comparaison porte sur les événements, les objets de script et les clés de texte, pas sur les lignes. Un clic montre l’ancien et le nouveau.
+- Que tester d’abord ? Les événements, les cartes et tout ce qui a déjà des rapports sont en haut. **✅ Ajouter au plan de test …** en fait des points pour le plan de test, tu choisis avant. Depuis l’état de développement, c’est volontairement impossible.
+- **Texte manquant** montre les nouveaux objets sans texte anglais ou allemand. Si la source a un historique Git, un clic sur la ligne montre aussi quand le fichier a été modifié pour la dernière fois.
 - **Concerne** montre en haut ce qui touche tes cas (archivés compris) : peut-être qu’un bug est corrigé.
 - Nouvelle partie ? Certains changements n’agissent pas dans une partie en cours. Pour les cartes, « Nouvelle partie nécessaire » ; pour les empires prédéfinis, les systèmes de départ, les origines et les événements qui ne tournent qu’au début de la partie, « Nouvelle partie probablement nécessaire ». La seconde est une supposition. S’il n’y a rien, l’outil ne le sait pas. Sur le cas, il y a pour cela la case **Nécessite une nouvelle partie** (rapport de bug et « 💬 Développeur … »). Dans « Rapports », 🆕 précède alors le statut.
 - Quand Fork récupère une nouvelle Bêta, l’outil le signale dans le journal et relit les fichiers du mod.
@@ -320,7 +331,8 @@ L’onglet **🔄 Versions du mod** montre ce qui diffère entre deux éditions 
 
 ### Récupérer des points
 
-- **🌐 Plans des développeurs …** récupère les plans de test ouverts sur la page du dépôt des rapports : choisir, regarder, importer. L’état et les notes restent si tu récupères un plan une nouvelle fois plus tard. Un plan ne modifie jamais tes propres points, même s’ils portent le même nom. Chaque point indique de quel plan il vient. L’outil ne renvoie pas les résultats. Il ne va sur Internet qu’après ton clic, en lecture seule et seulement vers cette page, sans connexion et sans informations sur toi ou ton PC.
+- **🌐 Plans des développeurs …** récupère les plans de test ouverts sur la page du dépôt des rapports : choisir, regarder, importer. L’état et les notes restent si tu récupères un plan une nouvelle fois plus tard. Un plan ne modifie jamais tes propres points, même s’ils portent le même nom. Chaque point indique de quel plan il vient. Il ne va sur Internet qu’après ton clic, en lecture seule et seulement vers cette page, sans connexion et sans informations sur toi ou ton PC.
+- **🧪 Pool de tests …** montre qui teste en ce moment quel point de ces plans. **✋ Je teste ça** prend un point et l’ajoute à ton plan de test, **↩ Rendre** le libère. **Résultats de mon plan de test** rassemble ce que tu y as coché. En bas, tu vois exactement ce qui part, seul **🌐 Envoyer publiquement** l’envoie comme ton commentaire sous le plan. Il faut pour cela être connecté à GitHub. Personne n’est exclu, et après 14 jours sans nouvelles un point est de nouveau libre.
 - **Depuis un fichier …** lit une liste en texte : une ligne par point, `[ ] 1.2 Handel`, avec la description en retrait en dessous. Pour en savoir plus : [format de la liste texte](experte.md#format-de-la-liste-texte).
 - **Relire le dernier fichier** ou choisir le même fichier à nouveau : les textes modifiés entrent, l’état et les notes restent, rien n’est supprimé.
 - **＋ Point** et **✎ Modifier** pour saisir à la main. Le tri se fait par empire, puis par titre.
@@ -331,6 +343,7 @@ L’onglet **🔄 Versions du mod** montre ce qui diffère entre deux éditions 
 - **✓ Oui, ça va**, **– Impossible à tester** et **⏳ Plus tard** sautent au prochain point ouvert. Avec **✗ Non, un bug**, le point reste en place pour que tu puisses écrire une note.
 - **✗ Non, un bug** crée en plus un brouillon, avec l’heure, l’image et la sauvegarde la plus récente. Donc : dans le jeu, Win + Shift + S, choisis la zone, puis appuie sur « Non, un bug ». Le cas ouvert reste tel quel, rien n’est analysé. **↗ Ouvrir le brouillon** y mène. Une image n’est utilisée qu’une fois. S’il en reste une vieille dans le presse-papiers, retire-la dans le brouillon avec ✕.
 - Au doigt : glisser fait défiler la liste, le texte et la note, toucher sélectionne un point. Les barres de défilement sont plus larges pour cela.
+- Les séparations entre la liste, la description et la note se déplacent, un double-clic les remet en place. Dans une fenêtre large, la liste est à gauche. Dans une petite, les quatre grands boutons cèdent d’abord, enfin la partie avec description et note défile.
 - Par-dessus le jeu, la fenêtre n’est visible qu’en mode fenêtré ou sans bordure, pas en vrai plein écran.
 - **Tout rouvrir** commence un nouveau passage : l’état et les notes sont vidés. Avant, tout est sauvegardé dans `testplan_<Datum>_<Uhrzeit>.json`. Les brouillons restent tels quels.
 - Après chaque changement, l’enregistrement se fait tout seul dans `testplan.json` à côté de l’outil. À droite au-dessus de la note figure la date du dernier.
@@ -361,9 +374,10 @@ Pour désactiver : la case **Afficher après la partie** dans la fenêtre ou **V
 **⚙ Réglages** en haut à droite existe à tous les niveaux. À gauche tu choisis la rubrique, tout prend effet aussitôt.
 
 - **Général** : version du mod, orthographe (**Souligner les mots inconnus**), vue d’ensemble après la partie et **Langue**. Le choix avec drapeau (allemand, anglais, finnois) change aussitôt toute l’interface (anglais = britannique), le post du forum reste en anglais. Le journal de débogage, l’évaluation des sauvegardes et le CSV restent en allemand. Pour améliorer les traductions : `sprachen.json` (texte allemand → `en`, `fi`), puis redémarre l’outil.
+- **Je suis** (sous « Général ») : joueur, testeur de la bêta ou développeur. Les développeurs ont deux lignes de plus sous « Dossiers », pour l’état de développement et pour le dossier de publication. Aucun des deux n’est public, rien n’en passe dans un rapport.
 - **Apparence** : couleur, forme, taille, daltonisme, icône et l’épinglage à la barre des tâches. Ce qui existe est décrit sous [apparence en détail](experte.md#apparence-en-détail).
 - **Dossiers** : mod, Stellaris, logs, sauvegardes et états de Stellaris conservés. ✓ veut dire trouvé. Si ⚠ suit « Dossiers », l’un n’a pas été trouvé. Un clic sur le dossier du mod en haut à gauche de la fenêtre principale ouvre directement cette rubrique.
-- **Messages** : archives, tags et la recherche au démarrage.
+- **Messages** : archives, tags, **Utiliser Discord** et la fréquence à laquelle l’outil regarde dans le dépôt des rapports.
 - **Maintenance** : **🔎 Vérifier la configuration** montre avec ✓ et ✗ si tout fonctionne et dit ce qui manque. **🧹 Nettoyer le dossier de débogage** liste tous les dossiers avec titre, date et taille. « ⚠ cas inexistant » veut dire que le cas correspondant n’existe plus. Les sélectionnés vont à la corbeille après confirmation. Le cas ouvert et `fehler.log` restent toujours.
   **⬆ Chercher une nouvelle version …** n’existe que dans le paquet sans installation de Python, sinon c’est Fork qui récupère la nouvelle version. Avant l’installation, l’outil sauvegarde l’ancien état, avec les cas, suggestions, plan de test et réglages, dans un dossier `_sicherung_…`. Il ne touche pas aux images ni aux sauvegardes. Avant le clic sur **⬆ Installer et redémarrer**, la fenêtre indique ce qui est nouveau.
   **Chercher une nouvelle version une fois par jour** : au deuxième démarrage, le paquet pose une fois la question. Sans un oui, rien ne va sur Internet. S’il y a une nouvelle version, une flèche avec la nouvelle remplace en haut à droite le numéro de version, un clic ouvre la même fenêtre.
@@ -390,6 +404,7 @@ Trois petits boutons se trouvent en bas à droite :
   - Un titre et trois courts champs suffisent. L’outil y ajoute lui-même : la version, les plantages et les erreurs du programme, le résultat de « Vérifier la configuration », quelques réglages et les derniers boutons. Le cas ouvert et une image ne partent que si tu le veux.
   - L’outil retire les clés, les connexions, ton nom, le nom de ton ordinateur, les chemins complets et les adresses de ton réseau. En bas figure tout ce qui part, tu peux le modifier.
   - **📋 Copier** et **💾 Enregistrer …** servent à transmettre, **🌐 Signaler sur GitHub …** crée le rapport publiquement dans le dépôt de l’outil. Avec une connexion à GitHub, c’est direct, tu vois d’abord le titre et le texte. Sans connexion, le navigateur s’ouvre : le titre y est déjà, tu colles le rapport avec Ctrl + A et Ctrl + V. Rien n’est envoyé automatiquement.
+  - **🤖 Copier l’état pour une IA …** décrit en texte ce que l’outil montre en ce moment, pour une IA qui t’aide. Tu le vois avant. Les cas, ce que tu as tapé, les clés et les chemins n’y sont pas.
   - Après un plantage, l’outil pose la question au prochain démarrage. Cela arrive aussi si Windows le ferme à l’extinction. S’il ne démarre pas du tout, le rapport se trouve sous `debug/startfehler.md`.
 
 **📂 Debug** dans la chasse aux bugs ouvre le dossier avec toutes les étapes du cas actuel. Ce que contient ce dossier et ce que l’outil enregistre en cas de blocage ou de plantage se trouve dans la [partie à consulter pour experts](experte.md#le-dossier-de-débogage).

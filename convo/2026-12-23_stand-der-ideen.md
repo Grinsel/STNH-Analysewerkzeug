@@ -339,6 +339,23 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G249 | „Ich bin Entwickler“: Rolle und zusätzliche Ordner | 1.247.0 |
 | G250 | Beliebige Fassungen der Mod vergleichen | 1.248.0 |
 | G253 | Rundgang als Testnutzer in vier Rollen | 1.249.0 |
+| G259 | Fehlersuche: „← Alle Fundstellen“ führt vom einzelnen Treffer zurück | 1.250.0 |
+| G263 | Testplan: Mindesthöhen beim Ziehen, breite Aufteilung, Griffe. Gilt für alle Fenster mit ziehbaren Grenzen (`panes.py`) | 1.251.0 |
+| G269 | Ordner der Mod: alle mit Vorschlag zeigen, Entwicklungsstand nie von selbst als Beta (`whichmod.py`, `foldersfound.py`) | 1.252.0 |
+| G254 | „Schließen“ und Esc in allen Fenstern, Test dazu (`tests/test_wayout.py`) | 1.253.0 |
+| G255 | Berichte aus Discord am eigenen Namen dort erkennen | 1.254.0 |
+| G262 | Gelöschte Berichte erkennen und eigene Gruppe in „Abgleichen“ (`vanished.py`) | 1.255.0 |
+| G256 | Discord abschaltbar (`outlets.py`), Vorgabe an | 1.256.0 |
+| G257 | Reiter ziehen, im schmalen Fenster nur Symbole (`tabstrip.py`) | 1.257.0 |
+| G258 | Anfänger-Modus: nur „✓ Bericht abschließen“ | 1.258.0 |
+| G266 | Bugreport im kleinen Fenster: wenigstens acht Zeilen vom Beitrag | 1.259.0 |
+| G267 | „Antworten“ zeigt auch Kommentare zu Vorschlägen | 1.260.0 |
+| G268 | Vergleich: Testreihenfolge, letzter Commit, fehlende Texte, Weg in den Testplan (`whatnext.py`) | 1.261.0 |
+| G265 | „Zustand für eine KI kopieren“ (`forai.py`) | 1.262.0 |
+| G264 | Schilder und Ampel laufen beim Rollen mit (`skin.py`) | 1.263.0 |
+| G251 | Testpool: Punkte nehmen, zurückgeben, Ergebnisse senden (`pool.py`) | 1.264.0 |
+| G260 | Anleitungen und Übersetzungen für die Runden 33 und 34 nachgezogen | 1.265.0 |
+| G261 | Zweiter Rundgang als Testnutzer, Kleines behoben | 1.266.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

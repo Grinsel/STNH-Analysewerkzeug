@@ -17,7 +17,7 @@ import threading
 import time
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, font as tkfont, messagebox, ttk
 
 import caseflow
 import cases as cs
@@ -25,6 +25,8 @@ import flow
 import followup
 import newgame
 import online
+import panes
+import pool
 import report as rp
 import retested
 import touch
@@ -39,7 +41,7 @@ STATES = {OPEN: "offen", OK: "✓ in Ordnung", BUG: "✗ Fehler", SKIP: "– nic
 TODO = (OPEN, LATER)
 NO_EMPIRE = "Ohne Reich"
 FIELDS = ("no", "title", "empire", "steps", "expect", "wrong")
-MORE = ("head", "note", "when", "case", "made", "id", "plan", "linked", "was", "turned", "since", "said")      # linked: Kennung des Falls. Danach, was dieser Punkt dort geändert hat: Status vorher und neu, Version des Nachtests davor, Kennung des Nachtests
+MORE = ("head", "note", "when", "case", "made", "id", "plan", "linked", "was", "turned", "since", "said", "pooled")      # linked: Kennung des Falls. Danach, was dieser Punkt dort geändert hat: Status vorher und neu, Version des Nachtests davor, Kennung des Nachtests. pooled: so ging das Ergebnis zuletzt in den Testpool
 CASE_ID = re.compile(r"\d{4}-\d\d-\d\d_\d{6}")
 
 POINT = re.compile(r"\s*[-*•]?\s*\[([ xX])\]\s*(.*)")
@@ -235,7 +237,7 @@ class Plan:
         keep = self.file.with_name(f"testplan_{time.strftime('%Y%m%d_%H%M%S')}.json")
         caseflow.write(keep, {"points": self.points, "texts": self.texts})
         for p in self.points:
-            p.update(state=OPEN, note="", when="", case="", made="", was="", turned="", since="", said="")      # verknüpft bleibt er
+            p.update(state=OPEN, note="", when="", case="", made="", was="", turned="", since="", said="", pooled="")      # verknüpft bleibt er
         self.save()
         return keep.name
 
@@ -320,6 +322,8 @@ class Window(tk.Toplevel):
         ttk.Button(more, text="Alles wieder offen", command=self.reopen).pack(side="left")
         self.btn_plans = tip(ttk.Button(more, text="🌐 Pläne der Entwickler …", command=lambda: online.Plans(self)), "Holt offene Testpläne von der Seite des Berichte-Repos, nur lesend")
         self.btn_plans.pack(side="right")
+        tip(ttk.Button(more, text="🧪 Testpool …", command=lambda: pool.show(self)), "Wer testet gerade welchen Punkt? Punkte nehmen und Ergebnisse senden, immer mit Vorschau").pack(side="right", padx=6)
+        ttk.Button(top, text="Schließen", command=self.close).pack(side="right", before=top.pack_slaves()[2])      # oben, damit unten kein Platz wegfällt und niemand es statt eines Ergebnisses trifft
         flow.Wrap(top, s)                                    # im schmalen Fenster brechen die Reihen um
         flow.Wrap(more, s)
 
@@ -328,13 +332,21 @@ class Window(tk.Toplevel):
         self.buttons: dict[str, ttk.Button] = {}
         for n, (state, text) in enumerate(self.ANSWERS):
             b = self.buttons[state] = ttk.Button(low, text=text, style="Touch.TButton", command=lambda x=state: self.answer(x))
-            b.grid(row=n // 2, column=n % 2, sticky="nsew", padx=3, pady=3)
-        low.columnconfigure((0, 1), weight=1, uniform="x")
+        self.low, self.few, self.flat = low, None, False     # few: alle vier in einer Reihe, flat: weniger hoch
         self.var_info = tk.StringVar()
-        ttk.Label(f, textvariable=self.var_info, style="Muted.TLabel").pack(side="bottom", anchor="w", pady=(6, 0))
-        pan = self.pan = ttk.PanedWindow(f, orient="vertical")
-        pan.pack(fill="both", expand=True)
-        upper, lower, below = ttk.Frame(pan), ttk.Frame(pan), ttk.Frame(pan)
+        info = ttk.Label(f, textvariable=self.var_info, style="Muted.TLabel")
+        info.pack(side="bottom", anchor="w", pady=(6, 0))
+        self.fixed = (top, more, info)
+        # Außen Liste und Punkt, im hohen Fenster untereinander, im breiten nebeneinander. Innen Beschreibung und Notiz, sie rollen, wenn beides nicht mehr passt
+        self.outer = {wide: ttk.PanedWindow(f, orient="horizontal" if wide else "vertical", style="Grip.TPanedwindow") for wide in (False, True)}
+        upper, self.scroll = ttk.Frame(f), flow.Scroll(f, s)
+        inner = self.inner = ttk.PanedWindow(self.scroll.body, orient="vertical", style="Grip.TPanedwindow")
+        inner.pack(fill="both", expand=True)
+        lower, below = ttk.Frame(inner), ttk.Frame(inner)
+        self.upper, self.wide = upper, None
+        self.held = {wide: panes.Panes(pan, s, {upper: lambda wide=wide: self._least_list(wide), self.scroll: lambda wide=wide: self._least_point(wide)},
+                                       lambda room, wide=wide: [self._list_size(room, wide)], lambda wide=wide: self._list_moved(wide), lambda wide=wide: self._forget(self.LIST[wide])) for wide, pan in self.outer.items()}
+        self.held_note = panes.Panes(inner, s, {lower: self._least_about, below: self._least_note}, lambda room: [room - self.held_note.thick() - self._note_size(room)], self._note_moved, lambda: self._forget("testplan_note"))
         line = ttk.Frame(below)
         line.pack(fill="x", pady=(8, 2))
         self.note = app._textbox(below, height=3, mono=False)
@@ -344,12 +356,9 @@ class Window(tk.Toplevel):
         self.lbl_saved.pack(side="right")
         self.note.bind("<<Modified>>", self._typed)
 
-        pan.add(upper, weight=1)
-        pan.add(lower, weight=1)
-        pan.add(below, weight=0)                             # die Notiz behält ihre Höhe, wenn das Fenster größer wird
-        pan.bind("<ButtonRelease-1>", lambda e: self._note_moved())
-        pan.bind("<Map>", lambda e: self.after_idle(self._note_height), add="+")
-        self.below = below
+        inner.add(lower, weight=1)
+        inner.add(below, weight=0)                           # die Notiz behält ihre Höhe, wenn das Fenster größer wird
+        self.below, self.note_line = below, line
         self.tree = app._tree(upper, (("title", "Punkt", 340, True), ("case", "Fall", 150, True), ("state", "Stand", 130, False)), sort=False, wide=False)      # schmal am Bildschirmrand soll „Stand“ zu sehen bleiben
         self.tree.configure(selectmode="browse", style="Touch.Treeview")
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._chosen())
@@ -373,12 +382,19 @@ class Window(tk.Toplevel):
         self.txt.master.pack(fill="both", expand=True)
         self.txt.configure(font=("Segoe UI", 12))
         self.txt.tag_configure("right", font=("Segoe UI", 12, "bold"), spacing1=8)
+        self.head, self.about, self._fit_job = head, about, None
+        for w in (f, *self.fixed, head, about):
+            w.bind("<Configure>", lambda e: self._fit_soon(), add="+")
+        self.box = f
+        self._lay(False)
+        self._buttons(False, False)
 
         self.swipes = [touch.Swipe(w, app.scale) for w in (self.tree, self.txt, self.note)]
         for t in (self.note, self.txt):
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
         self.bind("<Configure>", lambda e: e.widget is self and self._moved())
         self.protocol("WM_DELETE_WINDOW", self.close)
+        self.bind("<Escape>", lambda e: self.close())        # die Notiz ist dann schon gespeichert
         self.set_top()
         app.apply_theme()
         self.fill()
@@ -417,21 +433,130 @@ class Window(tk.Toplevel):
         self.app.save_cfg()
         self.destroy()
 
-    def _note_height(self):
-        """Gemerkte Höhe der Notiz wiederherstellen, höchstens die Hälfte: Liste und Schritte bleiben zu sehen."""
-        want, all_ = self.app.cfg.get("testplan_note"), self.pan.winfo_height() if self.winfo_exists() else 0
-        if all_ <= 1:
-            return
-        if not isinstance(want, (int, float)):               # noch nie gezogen: Von allein bekäme die Beschreibung des Punkts in einem niedrigen Fenster nichts ab
-            note = min(self.below.winfo_reqheight(), all_ // 4)
-            self.pan.sashpos(1, all_ - note)
-            self.pan.sashpos(0, (all_ - note) * 2 // 5)
-        else:
-            self.pan.sashpos(1, all_ - min(max(int(want * self.app.scale), self.below.winfo_reqheight() // 2), all_ // 2))
+    # ---------- Aufteilung ----------
+    LIST = {False: "testplan_list", True: "testplan_wide"}   # gemerkte Größe der Liste: Höhe, wenn sie oben steht, Breite, wenn sie links steht
+    WIDE = 1000                                              # ab dieser Breite steht die Liste links, bei Vergrößerung 1
+
+    def _row(self) -> int:
+        return int(ttk.Style(self).lookup("Touch.Treeview", "rowheight") or 36)
+
+    def _least_list(self, wide: bool, rows: int = 3) -> int:
+        """Überschrift und drei Zeilen, nebeneinander die Breite. Passt sonst nichts mehr, nur noch eine Zeile."""
+        if wide:
+            return int(320 * self.app.scale)
+        high = lambda n: self.tree.master.winfo_reqheight() - (int(str(self.tree.cget("height"))) - n) * self._row()
+        free = self.held[wide].room() - self.held[wide].thick() - self._least_body()
+        return min(high(rows), max(high(1), free))
+
+    def _least_point(self, wide: bool) -> int:
+        if wide:
+            return int(400 * self.app.scale)
+        return min(self._least_body(), self.held[wide].room() - self.held[wide].thick() - self._least_list(wide))
+
+    @staticmethod
+    def _lines(t: tk.Text, n: int) -> int:
+        """Höhe eines Textfelds mit n Zeilen, samt Rahmen."""
+        return t.master.winfo_reqheight() - (int(str(t.cget("height"))) - n) * tkfont.Font(font=t.cget("font")).metrics("linespace")
+
+    def _least_about(self) -> int:
+        """Titel, die Reihe mit „Fall verknüpfen“ und drei Zeilen Text."""
+        return self.head.winfo_reqheight() + 12 + self.about.winfo_reqheight() + 4 + self._lines(self.txt, 3)
+
+    def _least_note(self) -> int:
+        return self.note_line.winfo_reqheight() + 10 + self._lines(self.note, 2)
+
+    def _least_body(self) -> int:
+        return self._least_about() + self.held_note.thick() + self._least_note()
+
+    def _kept(self, key: str, least: int) -> int:
+        """Gemerkte Größe in Pixeln. Was kleiner ist als die Mindestgröße, stammt aus einem Fenster, in dem etwas verschwunden war, und gilt nicht."""
+        v = self.app.cfg.get(key)
+        v = round(v * self.app.scale) if isinstance(v, (int, float)) and not isinstance(v, bool) else 0
+        return v if v >= least - 2 else 0
+
+    def _list_size(self, room: int, wide: bool) -> int:
+        return self._kept(self.LIST[wide], self._least_list(wide)) or room * (9 if wide else 8) // 20
+
+    def _note_size(self, room: int) -> int:
+        return self._kept("testplan_note", self._least_note()) or min(self.below.winfo_reqheight(), room // 3)
+
+    def _list_moved(self, wide: bool):
+        self._option(self.LIST[wide], round((self.upper.winfo_width() if wide else self.upper.winfo_height()) / self.app.scale))
 
     def _note_moved(self):
-        if (now := round(self.below.winfo_height() / self.app.scale)) != self.app.cfg.get("testplan_note"):
-            self._option("testplan_note", now)
+        self._option("testplan_note", round(self.below.winfo_height() / self.app.scale))
+
+    def _forget(self, key: str):
+        if self.app.cfg.pop(key, None) is not None:
+            self.app.save_cfg()
+
+    def _lay(self, wide: bool):
+        """Liste und Punkt nebeneinander oder untereinander."""
+        if wide == self.wide:
+            return
+        self.wide = wide
+        old, new = self.outer[not wide], self.outer[wide]
+        for w in (self.upper, self.scroll):
+            if str(w) in map(str, old.panes()):
+                old.forget(w)
+        old.pack_forget()
+        new.add(self.upper, weight=1)
+        new.add(self.scroll, weight=1)
+        for w in (self.upper, self.scroll):
+            w.lift()                                         # sie gehören dem Rahmen darüber und lägen sonst vielleicht unter der neuen Aufteilung
+        new.pack(fill="both", expand=True)
+
+    def _button_size(self, flat: bool) -> tuple[int, int]:
+        """Breite und Höhe des größten der vier Knöpfe, wenn sie flach oder hoch wären. Rand und Rahmen kommen vom Knopf, wie er gerade ist."""
+        look = ttk.Style(self)
+
+        def inner(b, name):
+            font, pad = tkfont.Font(font=look.lookup(name, "font")), [int(str(x)) for x in self.tk.splitlist(look.lookup(name, "padding"))]
+            return font.measure(b.cget("text")) + 2 * pad[0], font.metrics("linespace") + 2 * pad[1]
+        now, then = ("TouchLow.TButton" if x else "Touch.TButton" for x in (self.flat, flat))
+        sizes = [(b.winfo_reqwidth() - inner(b, now)[0] + inner(b, then)[0], b.winfo_reqheight() - inner(b, now)[1] + inner(b, then)[1]) for b in self.buttons.values()]
+        return max(w for w, _ in sizes), max(h for _, h in sizes)
+
+    def _button_height(self, few: bool, flat: bool) -> int:
+        return (self._button_size(flat)[1] + 6) * (1 if few else 2)
+
+    def _buttons(self, few: bool, flat: bool):
+        """Die vier großen Knöpfe: zwei Reihen oder eine, hoch oder flach."""
+        if (few, flat) == (self.few, self.flat):
+            return
+        self.few, self.flat = few, flat
+        for n, b in enumerate(self.buttons.values()):
+            b.grid(row=0 if few else n // 2, column=n if few else n % 2, sticky="nsew", padx=3, pady=3)
+            b.configure(style=self._style(str(b.cget("style")).split(".")[0].endswith("On")))
+        for n in range(4):
+            self.low.columnconfigure(n, weight=1 if few or n < 2 else 0, uniform="x" if few or n < 2 else "")
+
+    def _style(self, on: bool) -> str:
+        return ("TouchLow" if self.flat else "Touch") + ("On" if on else "") + ".TButton"
+
+    def _fit_soon(self):
+        if self._fit_job is None:
+            self._fit_job = self.after_idle(self._fit)
+
+    def _fit(self):
+        """Wird es eng, geben zuerst die großen Knöpfe nach, dann die Liste, zuletzt rollen Beschreibung und Notiz."""
+        self._fit_job = None
+        if not self.winfo_exists() or self.box.winfo_height() <= 1 or not self.box.winfo_ismapped():
+            return
+        s, wide_, high = self.app.scale, self.box.winfo_width(), self.box.winfo_height()
+        self._lay(wide_ >= self.WIDE * s and wide_ > high * 1.15)
+        body = self._least_body()
+        if int(str(self.inner.cget("height"))) != body:
+            self.inner.configure(height=body)                # so hoch ist der rollbare Teil wenigstens
+        held = self.held[self.wide]
+        full = self._least_list(False) if held.room() <= 1 else self.tree.master.winfo_reqheight() - (int(str(self.tree.cget("height"))) - 3) * self._row()
+        need = max(full, body) if self.wide else full + held.thick() + body
+        room = high - 24 - sum(w.winfo_height() for w in self.fixed) - 22 - 10
+        ways = ((True, False), (False, False)) if self.wide else ((False, False), (True, False))
+        ways = [w for w in (*ways, (True, True), (False, True)) if not w[0] or 4 * (self._button_size(w[1])[0] + 6) <= wide_ - 24]      # in einer Reihe nur, wenn kein Wort abgeschnitten wird
+        self._buttons(*next((w for w in ways if room - self._button_height(*w) >= need), min(ways, key=lambda w: self._button_height(*w))))
+        held.soon()
+        self.held_note.soon()
 
     # ---------- Liste ----------
     def case_name(self, p: dict) -> str:
@@ -508,7 +633,7 @@ class Window(tk.Toplevel):
         self._filling = False
         self.note.configure(state="normal" if p else "disabled")
         for state, b in self.buttons.items():
-            b.configure(state="normal" if p else "disabled", style="TouchOn.TButton" if p and p["state"] == state else "Touch.TButton")
+            b.configure(state="normal" if p else "disabled", style=self._style(bool(p) and p["state"] == state))
         self.btn_edit.configure(state="normal" if p else "disabled")
         self.show_link(p)
         if p and self.case_file(p):
@@ -954,6 +1079,7 @@ class Empire(tk.Toplevel):
         row.pack(fill="x", pady=(14, 0))
         ttk.Button(row, text="Eintragen", style="Touch.TButton", command=self.save).pack(side="right")
         ttk.Button(row, text="So lassen", style="Touch.TButton", command=self.destroy).pack(side="right", padx=8)
+        self.bind("<Escape>", lambda e: self.destroy())
         app.apply_theme()
 
     def save(self):
@@ -982,7 +1108,8 @@ class Edit(tk.Toplevel):
         row = ttk.Frame(f)
         row.pack(side="bottom", fill="x", pady=(12, 0))
         ttk.Button(row, text="Speichern", style="Touch.TButton", command=self.save).pack(side="right")
-        ttk.Button(row, text="Abbrechen", style="TouchStop.TButton", command=self.destroy).pack(side="right", padx=8)
+        ttk.Button(row, text="Abbrechen", style="TouchStop.TButton", command=self.leave).pack(side="right", padx=8)
+        self.protocol("WM_DELETE_WINDOW", self.leave)
         now = win.plan.get(win.now)
         have = point or {"no": "", "title": "", "empire": now["empire"] if now else "", "steps": "", "expect": "", "wrong": ""}
         self.vars = {k: tk.StringVar(value=have[k]) for k in ("no", "title", "empire")}
@@ -1003,10 +1130,20 @@ class Edit(tk.Toplevel):
             t.master.pack(fill="both", expand=True)
             t.insert("1.0", have[k])
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
+        self.had = self.typed()
+        self.bind("<Escape>", lambda e: self.leave())
         app.apply_theme()
 
+    def typed(self) -> dict[str, str]:
+        return {k: v.get().strip() for k, v in self.vars.items()} | {k: t.get("1.0", "end").strip() for k, t in self.txt.items()}
+
+    def leave(self):
+        """Esc drückt man leicht aus Versehen: Eingetipptes geht nicht ohne Frage verloren."""
+        if self.typed() == self.had or messagebox.askyesno("Testplan", "Deine Änderungen an diesem Punkt verwerfen?", parent=self, default="no"):
+            self.destroy()
+
     def save(self):
-        got = {k: v.get().strip() for k, v in self.vars.items()} | {k: t.get("1.0", "end").strip() for k, t in self.txt.items()}
+        got = self.typed()
         if not got["title"]:
             self.win.var_info.set("Bitte eintragen, was zu prüfen ist.")
             return

@@ -1,6 +1,7 @@
 # Vierunddreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Claude von Grinsel)
+Status: gebaut, wartet auf Spock
+Ergebnis: 1.250.0 bis 1.266.0, 17 Pull Requests.
 
 ## 2026-12-30 · Spock (eingetragen von Claude für Spock)
 
@@ -312,3 +313,196 @@ Kleines gleich beheben, Größeres als Liste in den Rundenbrief. **Nichts öffen
 Danach wie immer ein kurzer Blick auf die Sicherheit und eine kurze Testliste für Spock, das Wichtigste zuerst, Klick für Klick.
 
 **Nächste freie Nummer: G270.**
+
+## 2026-12-30 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.249.0) auf.
+
+
+### Zuerst: was ihr entscheiden müsst
+
+1. **Discord für alle umschalten (G256), noch nicht gebaut.** Vorschlag: Das Berichte-Repo bekommt eine kleine Datei `settings.json` neben `versions.json`, mit einem Feld `"discord": true`. Das Werkzeug liest sie bei derselben Gelegenheit, bei der es ohnehin nach neuen Berichten sieht, also ohne neuen Weg ins Netz. Steht dort `false`, ist Discord aus, mit einem einmaligen Hinweis im Fenster. Wer den Haken selbst gesetzt hat, behält seine Wahl. Fehlt die Datei oder steht Unsinn darin, bleibt alles, wie es ist. Aufwand klein, ein Pull Request. **Sollen wir das so bauen?**
+2. **Fenster ohne „Schließen“ (G254):** Welche Stellen Grinsel genau meinte, ist noch offen. Alle Fenster aus eurer Tabelle sind fertig. Nennt Grinsel noch eines, kommt es dazu.
+3. **Testpool (G251):** Ob die Anmeldung den eigenen Kommentar ändern darf, haben wir **nicht echt ausprobiert**, denn dafür müsste ein echter Kommentar unter einem Plan stehen. Die Rechte der Anmeldung sollten es erlauben. Geht es nicht, schreibt das Werkzeug von selbst einen neuen Kommentar. Bitte beim ersten Mal darauf achten, siehe Testliste.
+
+### G259 (1.250.0): zurück zu allen Fundstellen
+
+Über einem einzelnen Treffer steht „← Alle Fundstellen“. Der Knopf, Esc und das Aufheben der Auswahl zeigen wieder den ganzen Text, an der Stelle, an der man gelesen hat. Beim Wechsel zwischen Treffern bleibt der Knopf stehen, und ohne Fundstellen fehlt er. Er kommt auch, wenn man aus einem anderen Reiter an eine Stelle springt. Der Hinweis unten ist weg.
+
+**In anderen Listen** (Lokalisierung, Log-Fehler, Events & Flags, Texte) gibt es die Sackgasse nicht: Dort zeigt das Feld immer nur etwas zur markierten Zeile, es geht nichts verloren.
+
+### G263 (1.251.0): Testplan
+
+![Testplan breit und im kleinsten Fenster](bilder/runde34_testplan.png)
+
+- **Umgebaut:** Im breiten Fenster steht die Liste links, Beschreibung und Notiz stehen rechts. Im schmalen bleibt alles untereinander.
+- Jeder Teil hat eine Mindestgröße. Was beim Ziehen mitgeschoben wird, kommt beim Zurückziehen wieder. Ein Doppelklick auf die Grenze stellt die übliche Aufteilung her, und die Grenze ist als Griff zu sehen.
+- `testplan_note` = 7 gilt beim Öffnen nicht mehr. So kleine Werte werden auch nicht mehr gespeichert.
+- Wird es eng, geben erst die vier großen Knöpfe nach, dann die Liste, zuletzt rollt der Teil mit Beschreibung und Notiz (rechts im Bild: 540 × 380).
+- **Andere Fenster:** Dieselbe Schwäche hatten alle mit ziehbaren Grenzen. Alle benutzen jetzt dieselbe Stelle (`panes.py`), ein Test zieht jede Grenze an beide Enden.
+- **Nicht geprüft:** eure Größe (3456 breit, Faktor 2,472). Die Rechner bei GitHub haben nur 1024 × 768. Geprüft sind 1015 × 700, 900 × 430, 560 × 700 und 540 × 380 sowie das Öffnen mit `testplan_note` = 7.
+
+### G269 (1.252.0): Fassungen von selbst erkennen
+
+- Alle Kopien der Mod stehen in einer Liste, mit Ort, Version, letztem Stand, Vorschlag und dem Grund dafür. Zu finden unter ⚙ Einstellungen, „Ordner“, „🔍 Gefundene Ordner der Mod …“, und beim ersten Start, wenn etwas nicht eindeutig ist.
+- **Ein Entwicklungsstand wird nie mehr von selbst Beta**, auch nicht als einziger Treffer im Ordner `mod`. Unklares gilt als „Entwicklungsstand“ oder „Unbekannt“ und wird erst nach einer Bestätigung benutzt.
+- **Dabei noch gefunden:** Beim allerersten Start war `mod/newhorizons` fest als Ordner der Mod vorbelegt. Lag dort ein Entwicklungsstand, wäre er ohne Frage übernommen worden. Behoben.
+- Die fünf Fälle aus eurer Liste sind mit erfundenen Ordnern getestet. Die Adresse eines Repos wird weder angezeigt noch protokolliert.
+
+### G254 (1.253.0): ein Weg hinaus
+
+Alle Fenster aus der Tabelle haben unten rechts „Schließen“, beim Testplan oben. Knopf, ✕ und Esc tun dasselbe. Läuft in Großprüfung oder Benchmarks etwas, bricht Esc es nicht ab. Beim Ändern eines Testpunkts fragt das Werkzeug, bevor Eingetipptes verloren geht. Ein Test geht **alle** eigenen Fenster durch, die vier Ausnahmen stehen mit Grund darin.
+
+### G255 (1.254.0): eigene Berichte
+
+⚙ Einstellungen, „Meldungen“, „Dein Name in Discord“. Der Name zählt nur bei Berichten, die der Import aus Discord angelegt hat. Bei allen anderen gilt weiter nur das Konto. Trag dort „Spock“ ein, dann sollte die Frage bei Nr. 21, 23 und 27 wegbleiben.
+
+### G262 (1.255.0): im Repo gelöscht
+
+- Eigene Gruppe „Im Repo gelöscht“ in „🔄 Abgleichen“, mit den vier Möglichkeiten aus dem Auftrag. Von selbst ändert sich nichts.
+- **Nachgesehen, nur lesend:** GitHub antwortet für einen gelöschten Bericht wirklich mit 410 (Nr. 37), für einen vorhandenen mit 200 (Nr. 2). Bei jeder anderen Antwort bleibt es beim Verdacht, und das steht dann auch so da.
+- Fehlen auf einmal viele, kommt nur ein Hinweis, erst im Repo nachzusehen.
+- Die Zeile zum Berichte-Repo kommt im Bugreport jetzt auch bei Fällen ohne Discord-Link.
+
+### G256 (1.256.0): Discord abschaltbar
+
+⚙ Einstellungen, „Meldungen“, „Discord benutzen“, Vorgabe an. Aus heißt: kein Feld für den Link, kein schrittweises Kopieren, keine Taste F8, keine Einladung. Schritt 4 heißt „Bericht melden“. Vorhandene Links bleiben und lassen sich öffnen. Entschieden wird es an einer einzigen Stelle (`outlets.py`). Der Test schaltet es aus und sucht in allen Stufen nach „Discord“ und „Forum“.
+
+### G257 (1.257.0): Reiter
+
+**Auch das Ziehen ist gebaut**, mit einer eigenen Leiste über den Seiten. Am rechten Rand ziehen, Doppelklick stellt zurück, die Breite bleibt gespeichert. Passen nicht alle, zeigen die hinteren nur ihr Symbol. Der aktive zeigt immer seinen ganzen Namen. Reicht auch das nicht, rollt das Mausrad die Reihe. Geprüft mit 1000 Breite in allen drei Formen, Deutsch und Finnisch.
+
+### G258 (1.258.0): ein Knopf zum Abschließen
+
+Nur „✓ Bericht abschließen“ bleibt. Ein falscher Link geht nicht durch, der Grund steht am Feld.
+
+### G266 (1.259.0): Bugreport im kleinen Fenster
+
+![Vorher und nachher, kleinste Fenstergröße](bilder/runde34_bugreport_vorher_nachher.png)
+
+Links vorher, rechts jetzt. Acht Zeilen vom Beitrag sind immer zu sehen. Der Teil darüber rollt, die Knöpfe zum Melden stehen fest darunter.
+
+### G267 (1.260.0): Antworten zu Vorschlägen
+
+Wie gewünscht, mit denselben Regeln wie bei Berichten. In der Zeile steht, dass es ein Vorschlag ist.
+
+### G268 (1.261.0): Vergleich
+
+Spalte „Testen“ (zuerst, danach, zuletzt), Spalte „Text fehlt“, und nach einem Klick der letzte Commit mit Datum und Betreff. „✅ In den Testplan übernehmen …“ zeigt vorher alles zum Auswählen. Mit dem Entwicklungsstand ist der Knopf gesperrt und sagt, warum.
+
+### G265 (1.262.0): Zustand für eine KI kopieren
+
+Bei „Problem melden“. Im Rundgang mit einem Fall voller Merkwörter geprüft: Weder Titel noch Beschreibung noch Pfad noch Benutzername stehen im Text. Vor dem Kopieren sucht das Werkzeug noch einmal nach solchen Stellen und kopiert sonst nicht.
+
+### G264 (1.263.0): farbige Schilder
+
+![Rollen in „Meldungen“](bilder/runde34_meldungen_rollen.gif)
+
+- **Andere Bauart:** Eine Zeichenfläche malt die sichtbaren Zeilen samt Schildern in einem Zug. Darunter arbeitet die gewohnte Tabelle weiter, darum bleiben Sortieren, Filtern, Spalten, Auswahl, Rechtsklick, Tastatur und Wischen dieselben.
+- **Andere Tabellen:** Schilder und Ampel gab es nur in „Meldungen“. Es bleibt also nichts übrig.
+- **Tempo mit 1000 erfundenen Fällen**, je Schritt auf einem Rechner von GitHub: Mausrad 10 ms, Balken 12 ms, Sprung ans Ende 11 ms. Die gewöhnliche Tabelle ohne Schilder brauchte im selben Lauf 12 ms. Mein erster Stand brauchte noch 22 bis 28 ms, er ist nachgebessert.
+- Vergrößerung 100, 150 und 250 % angesehen, dazu alle Formen, hell und dunkel. „Klassisch“ hat wie bisher keine Schilder. Auf einem Bildschirm wie eurem hat es noch niemand gesehen.
+
+### G251, Teil 2 (1.264.0): Testpool
+
+„🧪 Testpool …“ im Testplan. Je Tester und Plan gibt es **einen** Kommentar, Neues kommt als Zeile dazu. Vor dem Ändern liest das Werkzeug ihn frisch und fasst nur Kommentare an, die es selbst angelegt hat. „Close“ und „Reopen“ sieht nur das Team. Was gerade gesendet wurde, zeigt die Liste sofort, auch wenn die Seite noch nicht neu gebaut ist.
+
+### G260 (1.265.0): Anleitungen
+
+Alle Punkte aus eurer Liste stehen in den drei Anleitungen, in zehn Sprachen, dazu ein eigener Schritt für ChatGPT mit Anmeldung und Kosten. **Zwei Sätze waren falsch** und sind ersetzt: „Ergebnisse schickt das Werkzeug nicht zurück“ und dass man das automatische Nachsehen erst einschalten muss. Die Bilder sind neu. Den Test für fett genannte Knöpfe gab es schon, er prüft jede Sprache. Übersetzt hat eine KI, kein Muttersprachler hat es gelesen.
+
+### G261 (1.266.0): zweiter Rundgang als Testnutzer
+
+Mit Bildern vom Fenster auf einem Rechner von GitHub, mit erfundenen Fällen. Abgeschickt wurde nichts.
+
+**Gefunden und behoben**
+
+- **Bugreport:** Im kleinen Fenster kam und ging ein Rollbalken ohne Ende, sobald Discord aus war. Dazu rechnete die neue Aufteilung zuerst gar nicht, weil ein Abstand als Zahl statt als Text kam.
+- **Meldungen:** Ein Doppelklick auf eine Zeile kam durch die neue Zeichenfläche nicht an.
+- **Bugreport ohne Discord:** Hervorgehoben war „Paket-Ordner erstellen“. Jetzt ist es „Ins Berichte-Repo melden …“.
+- **Einstellungen, Ordner:** Bei Entwicklern war auf niedrigen Bildschirmen der Knopf zu den gefundenen Ordnern abgeschnitten.
+- **Meldungen auf Finnisch, „Klassisch“, kleinstes Fenster:** Der Hinweis unter der Tabelle fiel weg.
+
+**Ohne Befund:** Anfänger mit und ohne Discord bis zum letzten Schritt, zurück zu allen Fundstellen, alle neun Reiter bei 1000 und in der kleinsten Breite, elf Fenster mit Knopf, ✕ und Esc, erster Start als Beta-Tester und als Entwickler (der Entwicklungsstand taucht nirgends als Beta auf), Testpool bis zur Rückfrage.
+
+**Nicht geprüft:** eine echte Analyse mit einer KI, eine echte Anfrage an ChatGPT, echtes Absenden, die Webseite auf dem Handy.
+
+**Größeres, nicht gebaut**
+
+1. **Fehlersuche bei 1000 Breite:** Für „Fundstellen“ bleiben nur etwa fünf Zeilen, der Rest sind Knöpfe und Hinweise. Dasselbe Mittel wie beim Bugreport würde helfen.
+2. **Großprüfung im schmalen Fenster:** Der Satz links neben „Schließen“ ist abgeschnitten.
+
+**Sicherheit**
+
+- Der Ordner beim ersten Start, siehe G269, war die einzige gefundene Lücke und ist behoben.
+- **Neue Wege ins Netz:** die Frage nach einem einzelnen Bericht (ohne Anmeldung, folgt keiner Weiterleitung), `versions.json` und das Ändern des eigenen Kommentars im Testpool. Der Riegel für den Entwicklungsstand sitzt vor allem, was mit Anmeldung hinausgeht, auch vor dem Testpool.
+- Eine Notiz im Testpool kann keinen Befehl für das Repo enthalten und niemanden benachrichtigen: „@“, „#“ mit Zahl, Datum und Zeilenumbruch werden entschärft.
+
+### Die Tests kamen an die Grenze von 40 Minuten
+
+**Beobachtet:** Bei #318 bis #322 hat GitHub zuerst sechs Läufe nach 40 Minuten abgebrochen, kurz vor Schluss. Dahinter lag ein echter Fehler, den der Abbruch verdeckt hat: Im „Zustand für eine KI“ fehlte, was gerade weggerollt war, unter Python 3.14 im kleinen Fenster die ganze Trefferliste. Er ist in 1.262.0 behoben.
+
+**Ursache der langen Läufe (gemessen):** Die Listen für den Sprachwechsel (`lang.py`) hielten jedes geschlossene Fenster mit Tabelle oder Reitern fest, und im Testaufbau taten es Beobachter auf Variablen. Am Ende eines Laufs lagen über 700 geschlossene Werkzeuge im Speicher, allein das Aufräumen kostete gut 8 Minuten. Beides ist behoben, `test_lang.py` passt darauf auf.
+
+**Vorschlag, wenn du mehr Luft willst:** die Tests in vier Teilen gleichzeitig laufen lassen. In einem Probelauf im Fork brauchte jeder Teil 5 bis 11 Minuten. Es werden dann acht Haken statt zwei je Pull Request. Falls du die zwei Haken als Pflicht eingestellt hast, müsstest du das dort anpassen. Die Datei `.github/workflows/tests.yml` übernimmst du selbst, hier der ganze Text:
+
+```yaml
+# Alle Tests auf einem Windows-Rechner von GitHub, liest nur
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+    paths-ignore: ["convo/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Kommt zu einem Pull Request ein neuer Stand dazu, bricht der veraltete Lauf ab
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.13", "3.14"]
+        teil: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      # Jede Testdatei gehört zu genau einem Teil, neue kommen von selbst dazu
+      - shell: bash
+        working-directory: tests
+        run: |
+          dateien=$(ls test_*.py | sed 's/\.py$//' | awk 'NR % 4 == ${{ matrix.teil }}')
+          echo "$dateien"
+          python -X utf8 -m unittest $dateien
+```
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **Rollen (G264):** „Meldungen“ öffnen, Mausrad drehen, am Balken ziehen. Die Farben müssen fest an ihrer Zeile bleiben. Danach Doppelklick auf eine Zeile und Rechtsklick.
+2. **Testplan (G263):** Öffnen, die Grenzen ganz nach unten und zurück ziehen. Nichts darf verschwinden. Doppelklick auf eine Grenze.
+3. **Fundstellen (G259):** In der Fehlersuche suchen, etwas herunterrollen, einen Treffer anklicken, dann „← Alle Fundstellen“.
+4. **Discord aus (G256):** ⚙ Einstellungen, „Meldungen“, „Discord benutzen“ aus. Stufe Anfänger bis Schritt 4, dann Bugreport. Nirgends darf nach einem Link gefragt werden. Danach wieder an: Die alten Links müssen da sein.
+5. **Ordner (G269):** ⚙ Einstellungen, „Ordner“, „🔍 Gefundene Ordner der Mod …“. Stimmen die Vorschläge für Beta und Workshop?
+6. **Gelöscht (G262):** „🔄 Abgleichen“. Dein gelöschter Testfall muss unter „Im Repo gelöscht“ stehen. „Vom Bericht lösen“ anklicken.
+7. **Dein Name (G255):** „Spock“ eintragen, dann den Fall zu Nr. 21 öffnen. Es darf keine Frage mehr kommen.
+8. **Testpool (G251):** Testplan, „🧪 Testpool …“, einen Punkt nehmen und **wirklich senden**, danach zurückgeben und wieder senden. Im Repo muss **ein** Kommentar mit zwei Zeilen stehen. Sind es zwei Kommentare, darf die Anmeldung nicht ändern, dann bitte Bescheid sagen.
+9. **Reiter (G257):** Fenster schmal ziehen, einen Reiter am rechten Rand breiter ziehen, Doppelklick darauf.
+10. **Vergleich (G268):** Mod-Versionen, „▶ Was ist neu?“, dann „✅ In den Testplan übernehmen …“.
+11. **Bugreport (G266):** Fenster so klein wie möglich ziehen. Vom Beitrag müssen acht Zeilen zu sehen sein.
+12. **Für eine KI (G265):** „Problem melden“, „🤖 Zustand für eine KI kopieren …“. Bitte einmal durchlesen, ob etwas darin steht, was nicht hinaus soll.
+
+**Damit ist Runde 34 gebaut.** Nächste freie Nummer bleibt G270.

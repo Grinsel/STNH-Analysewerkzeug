@@ -19,16 +19,19 @@ import costs
 import debugclean
 import editors
 import flow
+import foldersfound
 import lang
 import locate
 import look
 import newversion
+import outlets
 import pinwin
 import places
 import role
 import sample
 import standfolder
 import tags
+import whose
 import wrongtext
 import zoom
 from lang import tr
@@ -66,7 +69,7 @@ class Settings(tk.Toplevel):
         f.pack(fill="both", expand=True)
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(12, 0))
-        ttk.Button(low, text="Schließen", style="Accent.TButton", command=self.close).pack(side="right")
+        ttk.Button(low, text="Schließen", command=self.close).pack(side="right")
         self.keys = [k for k in PAGES if k != "ai" or app.expert]      # KI gibt es nur in „Experte“
         self.nav = tk.Listbox(f, width=17, height=len(self.keys), relief="flat", highlightthickness=0, borderwidth=0, activestyle="none", exportselection=False, font=("Segoe UI", 12))
         self.nav.pack(side="left", fill="y", padx=(0, 16))
@@ -299,6 +302,7 @@ class Settings(tk.Toplevel):
         self.at_dev.pack(fill="x")
         self._show_dev()
         place = self.item(page, "Was liegt im Ordner der Mod?", "Danach richten sich Bericht, Forum und Vergleich. Das Werkzeug schlägt es nach dem Ort vor.")
+        tip(ttk.Button(place, text="🔍 Gefundene Ordner der Mod …", style="Small.TButton", command=lambda: foldersfound.show(app)), "Zeigt alle Kopien von STNH auf diesem PC, mit einem Vorschlag, was sie sind.").pack(side="bottom", anchor="e", pady=(4, 0))
         self.cmb_what = self._box(place, 34, lambda n: (app.declare(list(EDITIONS)[n]), self.relabel()))
         self.stands = standfolder.Place(self.item(page, "Gesicherte Stellaris-Stände", under=True), app, self._stands_moved)
         self.stands.pack(fill="x")
@@ -546,6 +550,14 @@ class Settings(tk.Toplevel):
         self.var_repo = self._switch(page, "Beim Start nach neuen Meldungen sehen", "Liest still die öffentliche Seite des Berichte-Repos und schickt nichts. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.", autosync.START)
         self.every = autosync.Choice(self.item(page, "Danach wieder nachsehen, alle", "Während einer Analyse wartet das Werkzeug damit. In deine Fälle kommt erst etwas, wenn du auf „🔄 Abgleichen“ klickst."), app)
         self.every.pack()
+        self.var_discord = self._switch(page, "Discord benutzen", "Aus: Gemeldet wird nur noch im Berichte-Repo, und niemand fragt nach einem Link. Vorhandene Links bleiben in deinen Fällen.", outlets.KEY, command=lambda: app.use_discord(bool(self.var_discord.get())))
+        place = self.item(page, "Dein Name in Discord", "Ältere Berichte stehen unter diesem Namen im Berichte-Repo. Trägst du ihn ein, erkennt das Werkzeug sie als deine. Der Name geht nirgends hinaus.")
+        self.var_nick = tk.StringVar(self, str(app.cfg.get(whose.NICK) or ""))
+        e = ttk.Entry(place, textvariable=self.var_nick, width=26)
+        e.log_name = "Dein Name in Discord"
+        e.pack()
+        for ev in ("<Return>", "<FocusOut>"):
+            e.bind(ev, lambda _: self._nick())
         place = self.item(page, "Tags im Bug-Forum", "Mit Komma getrennt. Schon vergebene Tags in deinen Fällen bleiben.", under=True)
         self.var_tags = tk.StringVar(self, ", ".join(tags.names(app.cfg)))
         ttk.Button(place, text="Standard", command=lambda: (self.var_tags.set(", ".join(tags.DEFAULT)), self._tags())).pack(side="right", padx=(6, 0))
@@ -554,6 +566,11 @@ class Settings(tk.Toplevel):
         e.pack(side="left", fill="x", expand=True)
         for ev in ("<Return>", "<FocusOut>"):
             e.bind(ev, lambda _: self._tags())
+
+    def _nick(self):
+        if (now := " ".join(self.var_nick.get().split())[:60]) != str(self.app.cfg.get(whose.NICK) or ""):
+            self.app.set_option(whose.NICK, now)
+            self.app.report_page.show_repo()
 
     def _page_care(self, page):
         app = self.app
@@ -732,4 +749,5 @@ class Settings(tk.Toplevel):
         for key in self.rows:                               # auch das Feld, in dem der Mauszeiger noch steht
             self.apply(key)
         self._tags()
+        self._nick()
         self.destroy()

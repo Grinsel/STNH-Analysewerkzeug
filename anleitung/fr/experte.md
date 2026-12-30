@@ -91,7 +91,15 @@ Voici comment faire :
 4. Saisis une fois `claude` et connecte-toi dans le navigateur.
 5. De retour dans l’outil, clique sur **Vérifier à nouveau**. Si Claude Code manque encore, ferme l’outil une fois et relance-le. Il vérifie seulement que le programme est là, pas que tu es connecté.
 
-### Étape 5 : Gemini
+### Étape 5 : ChatGPT
+
+Pas nécessaire. L’outil interroge ChatGPT via [Codex](https://learn.chatgpt.com/docs/codex/cli), le programme d’OpenAI. Il te faut un compte ChatGPT payant, le gratuit ne suffit pas, et Windows 11 version 24H2 ou plus récente. Chaque requête compte dans ton quota, l’outil demande avant.
+
+1. Clique sur **↗ Ouvrir le guide d’OpenAI** et installe Codex.
+2. Tape `codex login` dans l’invite de commandes et connecte-toi dans le navigateur. L’outil ne touche pas à ta connexion.
+3. Clique sur **Vérifier à nouveau**. L’outil essaie aussi, sans requête, si Windows peut confiner Codex en sécurité. Sinon, il n’utilise pas ChatGPT.
+
+### Étape 6 : Gemini
 
 Pas nécessaire. Gemini est l’IA de Google et demande sa propre clé, une sorte de mot de passe pour les programmes. Des extraits du mod et ta description partent alors chez Google. Selon le compte, Google peut les réutiliser.
 
@@ -109,12 +117,15 @@ En bas à droite de la fenêtre principale se trouvent deux étiquettes : « Oll
 
 - Bugs de texte et d’infobulle : local, vérificateur « automatique ». Mécanique, plantages, performance (vitesse du jeu) : directement Claude.
 - L’IA locale trouve la cause quand les preuves sont dans le contexte, c’est-à-dire dans le texte qu’elle reçoit. Ses propositions de correction et sa propre contre-vérification ne sont pas fiables, la contre-vérification approuve volontiers. Choisis donc le vérificateur « automatique » ou « Claude » et teste toujours les propositions.
+- Tu choisis avec quoi tu travailles sous **⚙ Réglages** → **IA**, à **Quelle IA utilises-tu ?**. Celles que tu décoches disparaissent de tout l’outil. **IA principale** est l’IA sur les boutons, les vérificateurs passent l’un après l’autre. Cela marche aussi sans aucune IA locale, Ollama n’est alors ni cherché ni démarré.
 - Sans IA locale, tout marche aussi avec Claude seul : si le vérificateur est réglé sur « local » et qu’il n’y a pas de modèle, la contre-vérification est supprimée, et c’est alors écrit au-dessus de l’analyse. **👁 Lire l’image** donne l’image à Claude après confirmation s’il n’y a pas de modèle d’image local. Aucune image n’est envoyée d’elle-même.
 - Sans les deux IA, la recherche, le rapport de bug et les suggestions restent utilisables.
 
 ### Le coût
 
 L’IA locale ne coûte rien. Avant chaque requête à Claude, l’outil demande et indique combien il y en aura au maximum. « Automatique » ne demande que si l’IA locale est incertaine ; avec « Non », son résultat reste. « Ne plus demander » désactive cela ; dans **⚙ Réglages**, tu peux le réactiver avec **Demander avant chaque requête à Claude**. Si le quota est épuisé, l’heure de reprise est indiquée quand Claude Code la donne. Rien n’est estimé.
+
+C’est pareil pour ChatGPT, l’option s’y appelle **Demander avant chaque requête à ChatGPT**. Chaque requête compte dans le quota de ton compte ChatGPT.
 
 ## 2. La fenêtre à ce niveau
 
@@ -170,6 +181,7 @@ Les boutons :
   - Si un long cas ne tient pas dans le contexte du modèle (`ollama_num_ctx` dans `einstellungen.json`), on retire d’abord les déclencheurs et les dernières occurrences, et en dernier les longs textes sont raccourcis. La barre d’état dit ce qui manque.
 - **☁ Analyser avec Claude** : Claude cherche lui-même dans le mod et vanilla et propose une solution (coûte des tokens).
 - **☁ Analyser avec Gemini** apparaît si une clé personnelle de Google est saisie dans **⚙ Réglages** → **IA**. Comme l’IA locale, Gemini consulte lui-même et ne fait que lire. Chaque étape compte comme une requête, une confirmation avec le nombre maximal précède. Des extraits du mod partent chez Google. Il peut aussi être choisi comme **Vérificateur**, mais « automatique » demande toujours Claude.
+- **☁ Analyser avec ChatGPT** apparaît si tu utilises ChatGPT et que Codex est prêt ([étape 5](#étape-5--chatgpt)). ChatGPT regarde lui-même dans le mod et le jeu de base et ne fait que lire. Cela compte dans ton quota, une question vient avant.
 - ChatGPT, Gemini et d’autres dans le navigateur : **📋 Copier le prompt**, puis choisis « pour le navigateur (ChatGPT, Gemini et autres) », colle-le là-bas (fais glisser les images dans le champ de saisie) et rapporte la réponse avec **📥 Coller la réponse d’une IA …**. L’outil la vérifie sans IA. Si tu veux, l’IA locale ou Claude la vérifie ensuite. Le clic droit dans « Analyse IA » montre la dernière réponse de chaque IA.
 - **Gegenprüfung** (contre-vérification) : comme vérificateur, « automatique » est recommandé : vérification locale, Claude seulement si la vérification locale n’est pas concluante (verdict autre que CONFIRMÉ, contradiction dans la liste de contrôle ou un `event_target` qui n’est enregistré nulle part).
 - Vérification automatique (sans IA) : si l’IA locale cite des fichiers, des événements ou des commandes qui ne sont pas dans les occurrences, ou aucun numéro de ligne, elle doit corriger une fois. Ce qui reste sans preuve ensuite est indiqué au-dessus de l’analyse.

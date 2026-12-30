@@ -69,6 +69,65 @@ class InTheTool(AppCase):
         app._show_counted()
         self.assertFalse(app.btn_counted.winfo_manager())
 
+    def full(self):
+        app = self.app
+        app._bug_ctx_text = "".join(f"Fundstelle {n}\n" for n in range(300))
+        app._show_ctx()
+        app.update()
+        app.txt_bug_ctx.yview("150.0")
+        app.update()
+
+    def back(self):
+        app = self.app
+        app.update()
+        self.assertEqual(self.shown().strip(), app._bug_ctx_text.strip())
+        self.assertEqual(app.txt_bug_ctx.index("@0,0"), "150.0")
+        self.assertFalse(app.btn_all_hits.winfo_manager())
+        self.assertFalse(app.bug_tree.selection())
+
+    def test_back_to_all_places(self):
+        """Knopf, Esc in beiden Feldern und Strg + Klick führen dorthin zurück, wo man gelesen hat, auch nach mehreren Treffern."""
+        app = self.app
+        ways = {"Knopf": app.btn_all_hits.invoke, "aufgehoben": lambda: app.bug_tree.selection_set(()),
+                "Esc im Text": lambda: (app.txt_bug_ctx.focus_force(), app.update(), app.txt_bug_ctx.event_generate("<Escape>")),
+                "Esc in der Liste": lambda: (app.bug_tree.focus_force(), app.update(), app.bug_tree.event_generate("<Escape>"))}
+        self.full()
+        for name, way in ways.items():
+            with self.subTest(name):
+                app.bug_tree.selection_set("0")
+                app.update()
+                at = app.btn_all_hits.winfo_y()
+                self.assertTrue(app.btn_all_hits.winfo_ismapped())
+                self.assertLess(at, app.txt_bug_ctx.winfo_y())
+                app.bug_tree.selection_set("2")
+                app.update()
+                self.assertEqual((app.btn_all_hits.winfo_ismapped(), app.btn_all_hits.winfo_y()), (1, at))
+                self.assertIn("power = 7", self.shown())
+                way()
+                self.back()
+
+    def test_back_from_a_place_of_another_tab(self):
+        app = self.app
+        app.show_place("common/mod.txt", 41, "falle")
+        app.update()
+        self.assertFalse(app.btn_all_hits.winfo_manager())      # nichts gesucht, also kein Weg zurück
+        app.show_all_hits()
+        self.assertIn("power = 7", self.shown())
+        self.full()
+        app.show_place("common/mod.txt", 41, "falle")
+        app.btn_all_hits.invoke()
+        self.back()
+
+    def test_another_case_starts_clean(self):
+        app = self.app
+        self.full()
+        app.bug_tree.selection_set("0")
+        app.update()
+        app._empty_case()
+        app.update()
+        self.assertFalse(app.btn_all_hits.winfo_manager())
+        self.assertEqual((self.shown().strip(), app._read_at), ("", ""))
+
 
 if __name__ == "__main__":
     unittest.main()

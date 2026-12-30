@@ -15,6 +15,7 @@ import online  # noqa: E402
 import pullcase  # noqa: E402
 import activity  # noqa: E402
 import reposync as rs  # noqa: E402
+import suggest  # noqa: E402
 import signin  # noqa: E402
 import statuspush  # noqa: E402
 from appcase import AppCase  # noqa: E402
@@ -117,12 +118,35 @@ class Rules(unittest.TestCase):
         self.assertEqual((rows, when[:10]), ([], "26.12.2026"))
 
 
+class Ideas(unittest.TestCase):
+    def test_comments_on_suggestions(self):
+        note = lambda text, by="Dev": {"by": by, "team": True, "date": "2026-12-27", "text": text}
+        idea = cs.Case(id="1v", title="Billiger bauen", status="gemeldet", link=f"{LINK}5", kind="suggestion", file=Path("gibt es nicht"))
+        fault = cs.Case(id="2", title="Fall", status="so gewollt", link=f"{LINK}6", file=Path("gibt es nicht"))
+        rows = [row(5, kind="suggestion", notes=[note("Good idea"), note("Mein eigener", "Ich")]), row(6, kind="suggestion", notes=[note("Makes sense")]), row(7, kind="suggestion", notes=[note("Kenne ich nicht")]),
+                row(5, kind="test plan", notes=[note("1.2 ok")])]
+        got = rs.answers(rows, [fault], set(), "ich", [idea])
+        self.assertEqual({(a.text, a.case.id, a.idea) for a in got}, {("Good idea", "1v", True), ("Makes sense", "2", True)})
+        self.assertEqual(rs.answers([row(5, notes=[note("x")])], [], set(), "", [idea]), [])      # als Fehler gemeldet gehört er nicht zu einem Vorschlag
+        text = rs.why_none(rows, [fault], {a.id for a in got}, "ich", [idea])
+        for part in ("Nachgesehen: 4 Kommentare", "Von dir selbst: 1.", "die nicht von hier sind: 1.", "nur ein Befehl: 2."):
+            self.assertIn(part, text)
+
+
+class FromDiscord(unittest.TestCase):
+    def test_the_store_knows_which_reports_were_taken_over(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = rs.Store(Path(d) / "x" / "repo.json")
+            s.take([row(1) | {"bot": True}, row(2) | {"bot": False}, row(3) | {"bot": "true"}], "")
+            self.assertEqual({v["no"]: v.get("bot") for v in rs.Store(s.file).links.values()}, {1: True, 2: None, 3: None})
+
+
 class NoAnswers(unittest.TestCase):
     def test_an_empty_list_explains_itself(self):
         said = lambda by, team=True: {"by": by, "team": team, "text": "ok", "date": "2026-12-20"}
         self.assertIn("noch niemand aus dem Team", rs.why_none([row(1) | {"notes": [said("Jemand", False)]}], [], set()))
         text = rs.why_none([row(1) | {"kind": "bug", "notes": [said("Ich"), said("Chef")]}, row(2) | {"kind": "suggestion", "notes": [said("Chef")]}], [], set(), "ich")
-        for part in ("Nachgesehen: 3 Kommentare", "Von dir selbst: 1.", "ohne eigenen Fall hier: 2."):
+        for part in ("Nachgesehen: 3 Kommentare", "Von dir selbst: 1.", "die nicht von hier sind: 2."):
             self.assertIn(part, text)
         self.assertNotIn("Schon im Verlauf", text)
 
@@ -316,6 +340,30 @@ class InTheTool(AppCase):
         w.destroy()
         app.repo = rs.Store(app.repo.file)                                      # nach einem Neustart, ohne Anmeldung
         w = self.window(rows)
+        self.assertEqual(w.talk.get_children(), ())
+        w.destroy()
+
+    def test_an_answer_to_my_own_suggestion(self):
+        app = self.app
+        f = app.SUGGESTIONS / "2026-12-01_100001v.json"
+        suggest.write(f, suggest.Suggestion(title="Billiger bauen", status="gemeldet", link=f"{LINK}5"))
+        rows = [row(5, kind="suggestion", notes=[{"by": "Dev", "team": True, "date": "2026-12-26", "text": text} for text in ("Good idea", "Planned")])]
+        w = self.window(rows)
+        ids = w.talk.get_children()
+        self.assertEqual([w.talk.set(i, "title") for i in ids], ["💡 Vorschlag: Billiger bauen"] * 2)
+        w.talk.selection_set(ids[0])
+        app.update()
+        w.hear()
+        self.assertEqual(len(suggest.read(f).talk), 1)
+        app._suggestion = win = suggest.Window(app, app.SUGGESTIONS, f)      # jetzt ist er offen
+        self.assertEqual((win.btn_talk.cget("text"), win.btn_talk.winfo_manager()), ("💬 Antworten (1)", "pack"))
+        w.talk.selection_set(w.talk.get_children())
+        app.update()
+        w.hear()
+        self.assertEqual(win.btn_talk.cget("text"), "💬 Antworten (2)")
+        win.btn_talk.invoke()
+        win.close()
+        self.assertEqual({x["q"] for x in suggest.read(f).talk}, {"Good idea", "Planned"})
         self.assertEqual(w.talk.get_children(), ())
         w.destroy()
 

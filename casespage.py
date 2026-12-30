@@ -30,6 +30,7 @@ import reposync
 import retest
 import retested
 import setupwin
+import skin
 import suggest
 import tables
 import tags
@@ -147,10 +148,9 @@ class CasesPage:
         self.tree.bind("<Button-3>", self._menu)
         self.tree.bind("<Button-1>", self._sign_clicked)
         CellTip(self.tree, "status", lambda i: "\n".join(x for x in (cs.in_forum(self.shown[i].status), retested.each(self.shown[i].tally)) if x) if i in self.shown else "")
-        self.dots = glance.Dots(self.tree, "result", int(10 * app.scale), lambda i: glance.colour(self.shown[i].level, app.dark) if i in self.shown and self.shown[i].level else "")
-        self.pills = look.Pills(app, self.tree, "status", lambda i: (self.shown[i].status, self._status(self.shown[i])) if i in self.shown else ("", ""))
+        self.skin = skin.Skin(app, self.tree, ("result", int(10 * app.scale), self._light), ("status", self._sign))
         self.var_hint = tk.StringVar()
-        app._wrapped(ttk.Label(page, textvariable=self.var_hint)).pack(fill="x", pady=(4, 0))
+        app._wrapped(ttk.Label(page, textvariable=self.var_hint)).pack(side="bottom", fill="x", pady=(4, 0), before=page.pack_slaves()[-1])      # vor der Tabelle: Wird es eng, gibt sie nach
         self.relabel(0)
 
     MARK_AI = "Fälle markieren (mehrere: Strg oder Umschalt + Klick), dann erscheinen hier Status setzen, Tags, Analysieren, Vorsortieren und Zusammenlegen."
@@ -244,10 +244,18 @@ class CasesPage:
         self.tree.selection_set([i for i in chosen if i in self.shown])
         self.tree.table.arrow()
         self.tree.table.told()
-        self.dots.later()
-        self.pills.later()
         count = {s: sum(c.status == s for c in known) for s in cs.STATUS}
         self.var_info.set(f"{len(rows)} von {len(known)} Fällen · " + " · ".join(f"{s} ({n})" for s, n in count.items() if n or s in cs.STATUS[:3]))
+
+    def _light(self, row: str) -> str:
+        """Farbe der Ampel, leer = keine."""
+        return glance.colour(self.shown[row].level, self.app.dark) if row in self.shown and self.shown[row].level else ""
+
+    def _sign(self, row: str) -> tuple | None:
+        """Der Status als Schild: (Fläche, Schrift, Text)"""
+        c = self.shown.get(row)
+        colours = look.pill(c.status) if c else None
+        return (*colours, self._status(c)) if colours else None
 
     # ---------- Archiv ----------
     @property

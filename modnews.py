@@ -9,7 +9,7 @@ from __future__ import annotations
 import difflib
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import newgame
@@ -31,6 +31,7 @@ class Change:
     text: str = ""   # Zusammenfassung statt Unterschied, bei Karten
     need: str = ""   # „Neues Spiel nötig“, siehe newgame.py
     why: str = ""
+    gap: dict = field(default_factory=dict)      # Sprache -> fehlende Schlüssel, nur bei neuen Objekten, siehe whatnext.gaps
 
     def diff(self) -> str:
         if self.text:

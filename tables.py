@@ -235,6 +235,8 @@ class Table:
                     skip = {i for t in coloured for i in tree.tag_has(t)}      # hat schon eine eigene Farbe
                     rows = [i for i in rows if i not in skip]
                 tree.tk.call(tree._w, "tag", "add", EVEN, rows)
+            for x in getattr(tree, "dots", ()):
+                x.later()
         except tk.TclError:                                  # Fenster ist schon zu
             return
         self.count()

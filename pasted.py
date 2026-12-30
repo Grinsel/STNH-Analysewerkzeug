@@ -170,11 +170,11 @@ class Window(tk.Toplevel):
 class Answers(tk.Toplevel):
     """Nur zum Lesen."""
 
-    def __init__(self, app, answers: list[dict], title: str):
+    def __init__(self, app, answers: list[dict], title: str, head: str = "Antworten der KIs"):
         super().__init__(app)
         s = app.scale
         self.answers = answers
-        self.title(f"Antworten der KIs: {title[:60]}")
+        self.title(f"{tr(head)}: {title[:60]}")
         places.remember(app, self, "answers", (int(760 * s), int(620 * s)))
         self.minsize(int(420 * s), int(300 * s))
         f = ttk.Frame(self, padding=14)
@@ -182,6 +182,9 @@ class Answers(tk.Toplevel):
         self.cmb = ttk.Combobox(f, state="readonly", values=[self.name(x) for x in answers])
         self.cmb.pack(fill="x", pady=(0, 8))
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.show())
+        low = ttk.Frame(f)
+        low.pack(side="bottom", fill="x", pady=(8, 0))
+        ttk.Button(low, text="Schließen", command=self.destroy).pack(side="right")
         self.txt = app._textbox(f, height=16, mono=False)
         self.txt.master.pack(fill="both", expand=True)
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))

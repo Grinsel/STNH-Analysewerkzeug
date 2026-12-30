@@ -1,7 +1,9 @@
 """Anfänger-Modus: Kein Fall bleibt stecken. Start: python -m unittest discover tests"""
 import sys
+import tkinter as tk
 import unittest
 from pathlib import Path
+from tkinter import ttk
 from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
@@ -84,7 +86,7 @@ class Beginner(AppCase):
         with mock.patch.object(tellrepo, "after_forum") as goes_on:
             for link, says in (("", "fehlt noch"), ("https://discord.gg/pdg", "Einladung"), ("https://example.org/x", "kein Link zu einem Beitrag")):
                 r.var_link.set(link)
-                b.btn_finish.invoke()
+                b.btn_next.invoke()
                 self.assertIn(says, b.lbl_link.cget("text"))
                 self.assertIn(beginner.EXAMPLE, b.lbl_link.cget("text"))
                 r.link_entered()
@@ -92,8 +94,37 @@ class Beginner(AppCase):
             goes_on.assert_not_called()
             r.var_link.set(beginner.EXAMPLE)
             self.assertEqual(b.lbl_link.cget("text"), "")
-            b.btn_finish.invoke()
+            b.btn_next.invoke()
             goes_on.assert_called_once()
+
+    def test_one_button_ends_it(self):
+        """„✓ Bericht abschließen“ zeigt einmal die Vorschau fürs Berichte-Repo und geht danach von selbst zur Liste. Enter im Feld tut dasselbe."""
+        app, b, r = self.app, self.b, self.r
+        texts, todo = [], [b.pages[3]]
+        while todo:
+            w = todo.pop()
+            todo += w.winfo_children()
+            if isinstance(w, ttk.Button):
+                texts.append(w.cget("text"))
+        self.assertNotIn("✓ Fertig", texts)
+        for way in (b.btn_next.invoke, lambda: (b.ent_link.focus_force(), app.update(), b.ent_link.event_generate("<Return>"))):
+            app.deiconify()
+            self.write()
+            b.go(3)
+            app.update()
+            r.var_link.set(beginner.EXAMPLE)
+            win, shown = tk.Toplevel(app), []
+            app._tellrepo = win
+            with mock.patch.object(tellrepo, "after_forum", lambda a: shown.append(1) or True):
+                way()
+                app.update()
+                self.assertEqual((len(shown), b.listed), (1, False))
+                win.destroy()
+                for _ in range(3):
+                    app.update()
+                self.assertEqual((len(shown), b.listed), (1, True))      # nicht noch einmal gefragt
+            b.go(0)
+            app.new_case()
 
     def none(self):
         """Ein Rechner ohne Stellaris, ohne die Mod, ohne Spielstände."""
@@ -185,6 +216,7 @@ class Beginner(AppCase):
 
     def test_finished_reports_stand_in_the_list(self):
         app, b, r = self.app, self.b, self.r
+        app.set_repo_too(False)                              # sonst käme vorher die Vorschau fürs Berichte-Repo
         old = self.reported()
         b.new()
         r.vars["title"].set("Second one")

@@ -19,6 +19,7 @@ import cases as cs
 from lang import tr
 
 OWN, OTHER = "own", "other"
+NICK = "discord_name"                             # Einstellung: unter diesem Namen hat der Tester in Discord gemeldet
 SAME, WRONG, NEW = "same", "wrong", "new"        # Antworten beim Melden: gehört dazu, falscher Link, trotzdem ein eigener Bericht
 
 
@@ -32,6 +33,12 @@ def _flat(title: str) -> str:
 
 def alike(a: str, *others: str) -> bool:
     return bool(_flat(a)) and _flat(a) in {_flat(x) for x in others}
+
+
+def from_discord(row: dict, nick) -> bool:
+    """Hat der Tester diesen Bericht unter seinem Namen in Discord geschrieben? Nur bei übernommenen Berichten: Sonst könnte jemand mit demselben Namen bei GitHub gemeint sein."""
+    flat = lambda x: " ".join(str(x or "").split()).lower()
+    return row.get("bot") is True and bool(flat(nick)) and flat(row.get("who")) == flat(nick)
 
 
 def said(no: int, title: str, who: str) -> str:
@@ -61,7 +68,7 @@ def strange(app, case: str) -> dict | None:
     row = next((v for v in app.repo.links.values() if v["no"] == no), None)
     if x["belongs"] == OTHER:
         return row or {"no": no, "title": "", "who": ""}
-    if not row or row.get("who") and str(row["who"]).lower() == app.repo.me.lower() or alike(row.get("title", ""), *x["titles"]) or set(row.get("names") or ()) & x["names"]:
+    if not row or from_discord(row, app.cfg.get(NICK)) or row.get("who") and str(row["who"]).lower() == app.repo.me.lower() or alike(row.get("title", ""), *x["titles"]) or set(row.get("names") or ()) & x["names"]:
         return None
     return row
 
@@ -88,6 +95,10 @@ def settle(app, answer: str):
 
 
 def undo(app, parent=None) -> bool:
+    import followup
+    import vanished
+    if vanished.gone(app, followup.issue(app, app.report_page._saved_link, app._report)):      # hier bleibt ein Link nach Discord stehen
+        return messagebox.askyesno("Vom Bericht lösen", "Den Fall vom gelöschten Bericht lösen? Steht er auch in Discord, gilt er dort weiter als gemeldet. Sonst ist er wieder ein Entwurf.", default="no", parent=parent or app) and vanished.let_go(app, app.case_id())
     if not messagebox.askyesno("Vom Bericht lösen", "Den Fall von diesem Bericht lösen? Der Link wird aus dem Fall genommen, und er ist wieder ein Entwurf.\n\nIm Berichte-Repo und in Discord ändert sich nichts.", default="no", parent=parent or app):
         return False
     settle(app, WRONG)

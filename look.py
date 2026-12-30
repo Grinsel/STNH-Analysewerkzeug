@@ -23,7 +23,6 @@ import bars
 import brand
 import touch
 import glance
-from glance import Dots
 
 # --------------------------------------------------------------------------
 # Farben und Formen
@@ -250,7 +249,8 @@ class Look:
         st.layout("Accent.TButton", inside("Look.call", "Button.padding", "Button.label"))
         for name in STOPS:
             st.layout(name, inside("Look.stop", "Button.padding", "Button.label"))
-        st.layout("TouchOn.TButton", inside("Look.on", "Button.padding", "Button.label"))
+        for name in ("TouchOn.TButton", "TouchLowOn.TButton"):
+            st.layout(name, inside("Look.on", "Button.padding", "Button.label"))
         st.layout("Pick.TButton", inside("Look.pick", "Button.padding", "Button.label"))
         st.layout("TMenubutton", [("Look.button", {"sticky": "nswe", "children": [("Menubutton.indicator", {"side": "right", "sticky": ""}),
                                                                                   ("Menubutton.padding", {"sticky": "we", "children": [("Menubutton.label", {"side": "left", "sticky": ""})]})]})])
@@ -258,6 +258,7 @@ class Look:
         st.layout("TCombobox", [("Look.field", {"sticky": "nswe", "children": [("Combobox.downarrow", {"side": "right", "sticky": "ns"}),
                                                                                ("Combobox.padding", {"sticky": "nswe", "children": [("Combobox.textarea", {"sticky": "nswe"})]})]})])
         st.layout("TNotebook.Tab", inside("Look.tab", "Notebook.padding", "Notebook.label"))
+        st.layout("Strip.TLabel", inside("Look.tab", "Label.padding", "Label.label"))
         st.layout("Box.TFrame", [("Look.box", {"sticky": "nswe"})])
 
     # ---------- Einstellen ----------
@@ -315,6 +316,9 @@ class Look:
         s.configure("Touch.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * app.scale), int(16 * app.scale)))      # auch mit dem Finger zu treffen
         s.configure("TouchOn.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * app.scale), int(16 * app.scale)), background=p["sel"], foreground=p["selfg"])
         s.map("TouchOn.TButton", background=[("active", p["sel"])])
+        s.configure("TouchLow.TButton", font=("Segoe UI", 11, "bold"), padding=(int(6 * app.scale), int(4 * app.scale)))      # dieselben, wenn wenig Platz ist
+        s.configure("TouchLowOn.TButton", font=("Segoe UI", 11, "bold"), padding=(int(6 * app.scale), int(4 * app.scale)), background=p["sel"], foreground=p["selfg"])
+        s.map("TouchLowOn.TButton", background=[("active", p["sel"])])
         s.configure("Choice.TButton", focuscolor=p["accent"])                              # eines von mehreren Bildern: Auch bei „Klassisch“ sieht man, wo Tab gerade steht
         s.configure("Pick.TButton", font=f_bold, background=p["sel"], foreground=p["selfg"], bordercolor=p["accent"], focuscolor=p["selfg"])      # gewählt, aber nicht der wichtigste Knopf
         s.map("Pick.TButton", background=[("active", p["sel"])], foreground=[])
@@ -350,12 +354,18 @@ class Look:
         s.configure("TNotebook.Tab", background=p["head"], foreground=p["muted"], padding=(14, 5),
                     bordercolor=p["border"], lightcolor=p["head"])
         s.map("TNotebook.Tab", background=[("selected", p["field"])], foreground=[("selected", p["fg"])])
-        s.configure("Big.TNotebook.Tab", font=f_bold, padding=(18, 7))
+        s.layout("Bare.TNotebook.Tab", [])                    # nur die Seiten, die Reiter darüber sind tabstrip.Strip
+        s.configure("Bare.TNotebook", tabmargins=0)
+        s.configure("Strip.TLabel", background=p["head"], foreground=p["muted"], font=f_bold, padding=(12, 4), bordercolor=p["border"], relief="flat")
+        s.map("Strip.TLabel", background=[("selected", p["field"]), ("active", p["active"])], foreground=[("selected", p["fg"])])
         s.configure("TPanedwindow", background=p["bg"])
         s.configure("Grip.TFrame", background=p["border"])
         app.column.canvas.configure(bg=p["bg"])
         app.report_page.scroll.canvas.configure(bg=p["bg"])
-        s.configure("Sash", sashthickness=int(6 * app.scale), gripcount=0, background=p["border"])
+        app.report_page.more.canvas.configure(bg=p["bg"])
+        s.configure("Sash", sashthickness=int(8 * app.scale), gripcount=int(12 * app.scale), background=p["border"], bordercolor=p["fg"], lightcolor=p["border"])
+        for way in ("Vertical", "Horizontal"):               # breiter, auch mit dem Finger zu greifen
+            s.configure(f"Grip.TPanedwindow.{way}.Sash", sashthickness=int(14 * app.scale), gripcount=int(20 * app.scale))
         grip = "#%02x%02x%02x" % mix(rgb(p["muted"]), rgb(p["button"]), .5)               # der Griff hebt sich von der Bahn ab
         for orient in ("Vertical", "Horizontal"):
             s.configure(f"{orient}.TScrollbar", background=grip, troughcolor=p["bg"], arrowsize=round(bars.WIDE * app.scale),
@@ -386,6 +396,7 @@ class Look:
         s.configure("SmallStop.TButton", padding=px(7, 1))
         s.map("Accent.TButton", foreground=[("disabled", p["muted"])])
         s.map("TouchOn.TButton", background=[])
+        s.map("TouchLowOn.TButton", background=[])
         s.configure("TMenubutton", padding=px(8, 3), background=p["bg"])
         s.map("TMenubutton", background=[])
         s.configure("TEntry", padding=px(4, 2), background=p["bg"])
@@ -398,7 +409,8 @@ class Look:
         s.configure("TNotebook", bordercolor=p["bg"], lightcolor=p["bg"], darkcolor=p["bg"], tabmargins=(0, 0, 0, round(4 * k)))
         s.configure("TNotebook.Tab", padding=px(8, 3), background=p["bg"])
         s.map("TNotebook.Tab", background=[], foreground=[("selected", p["selfg"])], expand=[], padding=[], lightcolor=[])
-        s.configure("Big.TNotebook.Tab", padding=px(11, 5))
+        s.configure("Strip.TLabel", padding=px(9, 5), background=p["bg"])
+        s.map("Strip.TLabel", background=[], foreground=[("selected", p["selfg"])])
 
     # ---------- Schilder ----------
     def pill(self, colour: str, width: int, height: int) -> tk.PhotoImage:
@@ -406,43 +418,6 @@ class Look:
         if key not in self.pills:
             self.pills[key] = tk.PhotoImage(master=self.app, data=base64.b64encode(box(width, height, height // 2 if self.form == ROUND else 0, 0, colour, colour)))
         return self.pills[key]
-
-
-class Pills(Dots):
-    """Der Status als farbiges Schild mit Wort, bei „Klassisch“ nichts. Liegt wie die Marken der Ampel über der Tabelle und läuft mit."""
-
-    def __init__(self, app, tree: ttk.Treeview, column: str, status):
-        """status(Zeile) -> (Kennwort aus PILLS, Text, wie er in der Tabelle steht)"""
-        self.app, self.status = app, status
-        super().__init__(tree, column, 1, lambda row: (pill(status(row)[0]) or ("",))[0] if app.look.modern else "")
-        tree.bind("<<TreeviewSelect>>", lambda e: self.later(), add="+")
-
-    def new_mark(self) -> tk.Label:
-        m = tk.Label(self.tree, bd=0, padx=0, pady=0, compound="center", highlightthickness=0)
-        for seq in ("<ButtonPress-1>", "<B1-Motion>", "<ButtonRelease-1>", "<ButtonPress-3>", "<Motion>", "<MouseWheel>"):
-            m.bind(seq, lambda e, seq=seq: self._pass(m, e, seq))
-        return m
-
-    def _pass(self, m: tk.Label, e, seq: str):
-        """Alles mit der Maus geht an die Tabelle darunter, auch Strg, Umschalt und der Doppelklick."""
-        more = {"delta": e.delta} if seq == "<MouseWheel>" else {}
-        self.tree.event_generate(seq, x=m.winfo_x() + e.x, y=m.winfo_y() + e.y, rootx=e.x_root, rooty=e.y_root, state=e.state, time=e.time, **more)
-
-    def put(self, m: tk.Label, row: str, box_: tuple, colour: str):
-        app, p, s = self.app, self.app.pal, self.app.scale
-        word, text = self.status(row)
-        face = tkfont.Font(self.tree, ("Segoe UI", 9, "bold"))
-        high = min(box_[3] - 2, face.metrics("linespace") + round(4 * s))
-        room = box_[2] - round(4 * s)
-        wide = min(room, max(face.measure(text) + round(18 * s), 0))
-        if face.measure(text) + round(8 * s) > wide:                         # schmale Spalte
-            while text and face.measure(text + "…") + round(8 * s) > wide:
-                text = text[:-1]
-            text += "…"
-        m.configure(image=app.look.pill(colour, wide, high), text=text, font=face, fg=pill(word)[1],
-                    bg=p["sel"] if row in self.tree.selection() else str(self.tree.tag_configure("even", "background")) if self.tree.tag_has("even", row) else p["field"], width=wide, height=box_[3] - 1)
-        middle = str(self.tree.column(self.column, "anchor")) == "center"
-        m.place(x=box_[0] + (max(0, box_[2] - wide) // 2 if middle else round(2 * s)), y=box_[1], width=wide, height=box_[3])
 
 
 # --------------------------------------------------------------------------

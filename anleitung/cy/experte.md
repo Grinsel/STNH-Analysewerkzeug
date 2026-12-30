@@ -91,7 +91,15 @@ Fel hyn mae'n gweithio:
 4. Rho `claude` i mewn unwaith a mewngofnoda yn y porwr.
 5. Yn ôl yn yr offeryn, clicia **Gwirio eto**. Os yw Claude Code yn dal ar goll yno, caea'r offeryn unwaith a'i gychwyn eto. Dim ond edrych a yw'r rhaglen yno mae'n ei wneud, nid a wyt ti wedi mewngofnodi.
 
-### Cam 5: Gemini
+### Cam 5: ChatGPT
+
+Ddim yn angenrheidiol. Mae'r offeryn yn holi ChatGPT drwy [Codex](https://learn.chatgpt.com/docs/codex/cli), rhaglen OpenAI. Mae angen cyfrif ChatGPT y telir amdano, nid yw'r un am ddim yn ddigon, a Windows 11 fersiwn 24H2 neu fwy newydd. Mae pob cais yn cyfrif tuag at dy gwota, ac mae'r offeryn yn gofyn ymlaen llaw.
+
+1. Clicia **↗ Agor canllaw OpenAI** a gosoda Codex.
+2. Teipia `codex login` yn yr anogwr gorchymyn a mewngofnoda yn y porwr. Nid yw'r offeryn yn cyffwrdd â'th fewngofnodi.
+3. Clicia **Gwirio eto**. Mae'r offeryn hefyd yn profi, heb unrhyw gais, a all Windows gyfyngu Codex yn ddiogel. Fel arall nid yw'n defnyddio ChatGPT.
+
+### Cam 6: Gemini
 
 Nid oes ei angen. Gemini yw AI Google, ac mae angen ei allwedd ei hun arno, sef math o gyfrinair i raglenni. Gyda hyn mae darnau o'r mod a'th ddisgrifiad yn mynd at Google. Yn ôl y cyfrif, caiff Google eu defnyddio ymhellach.
 
@@ -109,12 +117,15 @@ Ar waelod y brif ffenestr, ar y dde, mae dau label: “Ollama yn barod” (AI ll
 
 - Namau testun a tooltip: lleol, gwirydd “awtomatig”. Mecaneg, chwalfeydd, perfformiad (cyflymder y gêm): yn syth at Claude.
 - Mae'r AI lleol yn canfod y rheswm pan fydd y dystiolaeth yn y cyd-destun, hynny yw, yn y testun mae'n ei gael. Nid yw ei awgrymiadau trwsio na'i groeswiriad ei hun yn ddibynadwy, ac mae'r croeswiriad yn dueddol o gytuno. Felly dewisa wirydd “awtomatig” neu “Claude”, a phrofa awgrymiadau bob amser.
+- Rwyt ti'n dewis beth i weithio ag ef o dan **⚙ Gosodiadau** → **AI**, wrth **Pa AI wyt ti'n ei ddefnyddio?**. Mae'r rhai nas dewiswyd yn diflannu o'r offeryn cyfan. **Prif AI** yw'r AI ar y botymau, ac mae'r gwirwyr yn dod yn eu tro. Mae'n gweithio'n llwyr heb AI lleol hefyd, ac ni chwilir am Ollama na'i gychwyn wedyn.
 - Heb AI lleol mae popeth yn gweithio gyda Claude yn unig: os yw'r gwirydd wedi'i osod ar “lleol” a does dim model, nid oes croeswiriad, ac mae hynny uwchben y dadansoddiad. Mae **👁 Darllen delwedd** yn rhoi'r ddelwedd i Claude ar ôl cwestiwn os nad oes model delweddau lleol. Ni anfonir delwedd ohoni ei hun byth.
 - Heb y naill AI na'r llall mae'r chwiliad, yr adroddiad nam a'r awgrymiadau'n dal i weithio.
 
 ### Faint mae'n ei gostio?
 
 Nid yw'r AI lleol yn costio dim. Cyn pob cais i Claude mae'r offeryn yn gofyn ac yn dweud faint fydd ar y mwyaf. Dim ond pan fydd yr AI lleol yn ansicr mae “awtomatig” yn gofyn; gyda “Na” mae ei ganlyniad yn aros. Mae “Peidio â gofyn eto” yn diffodd hyn, ac o dan **⚙ Gosodiadau** gellir ei droi ymlaen eto gyda **Gofyn cyn pob cais i Claude**. Os yw'r cwota wedi'i ddefnyddio i gyd, mae'n dweud o ba bryd mae'n parhau, os yw Claude Code yn ei nodi. Ni ddyfelir dim.
+
+Mae'r un peth yn wir am ChatGPT, lle mae'r dewis yn dwyn yr enw **Gofyn cyn pob cais i ChatGPT**. Mae pob cais yn cyfrif tuag at gwota dy gyfrif ChatGPT.
 
 ## 2. Y ffenestr ar y lefel hon
 
@@ -170,6 +181,7 @@ Y botymau:
   - Os nad yw achos hir yn ffitio yng nghyd-destun y model (`ollama_num_ctx` yn `einstellungen.json`), mae'r sbardunau a'r lleoedd olaf yn mynd yn gyntaf, ac yn olaf cwtogir testunau hir. Mae'r llinell statws yn dweud beth sydd ar goll.
 - **☁ Dadansoddi gyda Claude**: mae Claude yn chwilio ei hun yn y mod a vanilla ac yn awgrymu trwsiad (yn costio tocynnau).
 - Mae **☁ Dadansoddi gyda Gemini** yn ymddangos pan fydd dy allwedd dy hun gan Google o dan **⚙ Gosodiadau** → **AI**. Fel yr AI lleol, mae Gemini yn edrych ei hun ac yn darllen yn unig. Mae pob cam yn cyfrif fel cais, a chyn hynny daw cwestiwn gyda'r nifer uchaf. Mae darnau o'r mod yn mynd at Google. Gellir ei ddewis fel **Gwirydd** hefyd, ond mae “awtomatig” bob amser yn gofyn i Claude.
+- Mae **☁ Dadansoddi gyda ChatGPT** yn ymddangos os wyt ti'n defnyddio ChatGPT a Codex yn barod ([cam 5](#cam-5-chatgpt)). Mae ChatGPT yn edrych ei hun yn y mod a'r gêm sylfaenol ac yn darllen yn unig. Mae'n cyfrif tuag at dy gwota, a daw cwestiwn ymlaen llaw.
 - ChatGPT, Gemini ac eraill yn y porwr: **📋 Copïo'r prompt**, yna dewisa “ar gyfer y porwr (ChatGPT, Gemini ac eraill)”, gluda yno (llusga'r delweddau i'r maes mewnbwn) a nôl yr ateb gyda **📥 Gludo ateb AI …**. Mae'r offeryn yn ei wirio heb AI. Os wyt ti eisiau, mae'r AI lleol neu Claude yn ei wirio wedyn. Mae clic de yn “Dadansoddiad AI” yn dangos ateb diwethaf pob AI.
 - **Croeswirio**: argymhellir “awtomatig” fel gwirydd: gwirio'n lleol, a Claude dim ond os nad yw'r gwiriad lleol yn glir (dyfarniad nid BESTÄTIGT, gwrthddweud yn y rhestr wirio neu `event_target` nad yw'n cael ei gadw yn unman).
 - Gwiriad awtomatig (heb AI): os yw'r AI lleol yn enwi ffeiliau, digwyddiadau neu orchmynion nad ydyn nhw yn y lleoedd a ganfuwyd, neu dim rhif llinell, rhaid iddo wella unwaith. Mae'r hyn sydd heb ei brofi wedyn uwchben y dadansoddiad.

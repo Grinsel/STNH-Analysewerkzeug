@@ -26,10 +26,13 @@ import caseflow
 import cases as cs
 import devtalk
 import online
+import outlets
 import places
 import pullcase
 import signin
 import tags
+import vanished
+import whichmod
 from lang import num, tr
 from tips import tip
 
@@ -90,13 +93,28 @@ class Answer:
     def art(self) -> str:
         return devtalk.guess(self.text)
 
+    @property
+    def idea(self) -> bool:
+        return self.row.get("kind") == "suggestion"
 
-def answers(rows: list[dict], known: list[cs.Case], done, me: str = "") -> list[Answer]:
-    """Neueste zuerst. done: Kennungen, die schon im Verlauf stehen oder nicht nötig waren. me: der eigene Name bei GitHub, eigene Kommentare bleiben draußen."""
+
+HEARD = ("bug", "suggestion")                    # Kommentare zu Testplänen gehören zum Testplan
+
+
+def mine(r: dict, known: list[cs.Case], ideas: list[cs.Case] = ()) -> cs.Case | None:
+    """Der eigene Fall zu diesem Bericht, bei einem Vorschlag auch der eigene Vorschlag."""
+    if (c := pullcase.same(r, known)) or r.get("kind") != "suggestion":
+        return c
+    want = {flat(pullcase.address(r)), flat(pullcase.link_of(r))}
+    return next((c for c in ideas if c.link and flat(c.link) in want), None)
+
+
+def answers(rows: list[dict], known: list[cs.Case], done, me: str = "", ideas: list[cs.Case] = ()) -> list[Answer]:
+    """Neueste zuerst. ideas: eigene Vorschläge (suggest.listed). done: Kennungen, die schon im Verlauf stehen oder nicht nötig waren. me: der eigene Name bei GitHub, eigene Kommentare bleiben draußen."""
     out: dict[str, Answer] = {}
     for r in rows:
-        notes = [n for n in r.get("notes") or [] if isinstance(n, dict) and n.get("team") is True] if r.get("kind") == "bug" and isinstance(r.get("notes"), list) else []
-        if not notes or (c := pullcase.same(r, known)) is None:
+        notes = [n for n in r.get("notes") or [] if isinstance(n, dict) and n.get("team") is True] if r.get("kind") in HEARD and isinstance(r.get("notes"), list) else []
+        if not notes or (c := mine(r, known, ideas)) is None:
             continue
         there = None
         for n in notes[-100:]:
@@ -111,21 +129,21 @@ def answers(rows: list[dict], known: list[cs.Case], done, me: str = "") -> list[
     return sorted(out.values(), key=lambda a: (a.day[6:], a.day[3:5], a.day[:2], a.row["number"]), reverse=True)
 
 
-def why_none(rows: list[dict], known: list[cs.Case], done, me: str = "") -> str:
+def why_none(rows: list[dict], known: list[cs.Case], done, me: str = "", ideas: list[cs.Case] = ()) -> str:
     """Warum „Antworten“ leer ist, mit Zahlen: So ist zu sehen, dass nichts übersehen wurde."""
-    team = [(r, n) for r in rows if isinstance(r.get("notes"), list) for n in r["notes"] if isinstance(n, dict) and n.get("team") is True]
+    team = [(r, n) for r in rows if r.get("kind") in HEARD and isinstance(r.get("notes"), list) for n in r["notes"] if isinstance(n, dict) and n.get("team") is True]
     if not team:
         return "Im Berichte-Repo hat noch niemand aus dem Team etwas geschrieben."
-    mine = [(r, n) for r, n in team if me and " ".join(online.text(n.get("by"), 40).split()).lower() == me.lower()]
-    rest = [(r, n) for r, n in team if (r, n) not in mine]
-    strange = sum(r.get("kind") != "bug" or pullcase.same(r, known) is None for r, n in rest)
-    return " ".join(tr(x) for x in (f"Keine neue Antwort. Nachgesehen: {len(team)} Kommentare aus dem Team.", f"Von dir selbst: {len(mine)}." if mine else "",
-                                    f"Zu Berichten ohne eigenen Fall hier: {strange}." if strange else "", f"Schon im Verlauf, abgelehnt oder nur ein Befehl: {len(rest) - strange}." if len(rest) > strange else "") if x)
+    own = [(r, n) for r, n in team if me and " ".join(online.text(n.get("by"), 40).split()).lower() == me.lower()]
+    rest = [(r, n) for r, n in team if (r, n) not in own]
+    strange = sum(mine(r, known, ideas) is None for r, n in rest)
+    return " ".join(tr(x) for x in (f"Keine neue Antwort. Nachgesehen: {len(team)} Kommentare aus dem Team.", f"Von dir selbst: {len(own)}." if own else "",
+                                    f"Zu Berichten und Vorschlägen, die nicht von hier sind: {strange}." if strange else "", f"Schon im Verlauf, abgelehnt oder nur ein Befehl: {len(rest) - strange}." if len(rest) > strange else "") if x)
 
 
 def _talked(c: cs.Case) -> set[str]:
     try:
-        return {" ".join(x["q"].split()) for x in devtalk.clean(json.loads(c.file.read_text(encoding="utf-8")).get("dialog"))}
+        return {" ".join(x["q"].split()) for x in devtalk.clean(json.loads(c.file.read_text(encoding="utf-8")).get("talk" if c.kind else "dialog"))}
     except (OSError, ValueError, AttributeError):
         return set()
 
@@ -165,8 +183,8 @@ class Overview:
         return len(self.new) + len(self.differs)
 
 
-def compare(rows: list[dict], known: list[cs.Case], decided: dict[str, dict] | None = None, before: dict[str, dict] | None = None) -> Overview:
-    """decided: Fall-ID -> {"mine", "theirs"}, bei welchen Ständen der Tester schon entschieden hat. before: dasselbe vom letzten Abgleich."""
+def compare(rows: list[dict], known: list[cs.Case], decided: dict[str, dict] | None = None, before: dict[str, dict] | None = None, gone: "vanished.Memory | None" = None) -> Overview:
+    """gone: gelöschte Berichte, sie stehen in einer eigenen Gruppe. decided: Fall-ID -> {"mine", "theirs"}, bei welchen Ständen der Tester schon entschieden hat. before: dasselbe vom letzten Abgleich."""
     out, decided, met = Overview(), decided or {}, set()
     bugs = [r for r in rows if r.get("kind") == "bug"]
     met |= {c.id for r in rows if r.get("kind") == "suggestion" and (c := pullcase.same(r, known))}      # dort inzwischen ein Vorschlag: fehlt nicht, und sein Status zählt anders
@@ -185,6 +203,8 @@ def compare(rows: list[dict], known: list[cs.Case], decided: dict[str, dict] | N
             (out.settled if x.settled else out.differs).append(x)
     for c in known:
         if c.id in met:
+            continue
+        if gone and gone.of(c):
             continue
         if c.kind or c.archived or c.status in cs.UNSENT:
             out.rest += 1
@@ -218,16 +238,19 @@ class Store:
         self.links = {str(k): v for k, v in part("links").items() if isinstance(v, dict) and isinstance(v.get("no"), int)}      # Link -> {no, who, title, names}
         self.decided = {str(k): v for k, v in part("decided").items() if isinstance(v, dict)}
         self.when = str(d.get("when") or "")
+        self.tested = [v for v in d.get("tested") or [] if isinstance(v, str)] if isinstance(d.get("tested"), list) else []      # Versionen der Beta
         self.published = [v for v in d.get("published") or [] if isinstance(v, str)] if isinstance(d.get("published"), list) else []      # Versionen der öffentlichen Fassung
         self.me = str(d.get("me") or "")                     # Name bei GitHub von der letzten Anmeldung, damit eigene Kommentare auch ohne sie erkannt werden
         self.heard = {str(x) for x in d["heard"]} if isinstance(d.get("heard"), list) else set()      # Kommentare, die erledigt sind
+        self.pool = {str(k): v for k, v in part("pool").items() if isinstance(v, dict) and isinstance(v.get("at"), (int, float)) and isinstance(v.get("what"), str)}      # eben in den Testpool Gesendetes, siehe pool.known
+        self.gone = vanished.Memory(part("gone"))            # im Repo gelöschte Berichte
         self.last = {str(k): v for k, v in part("last").items() if isinstance(v, dict)}      # Fall-ID -> beide Stände beim letzten Abgleich
 
     def save(self):
         try:
             self.file.parent.mkdir(parents=True, exist_ok=True)
             new = self.file.with_suffix(".tmp")
-            new.write_text(json.dumps({"when": self.when, "published": self.published, "links": self.links, "decided": self.decided, "last": self.last, "me": self.me, "heard": sorted(self.heard)}, ensure_ascii=False, indent=1), encoding="utf-8")
+            new.write_text(json.dumps({"when": self.when, "published": self.published, "tested": self.tested, "links": self.links, "decided": self.decided, "last": self.last, "gone": self.gone.rows, "pool": self.pool, "me": self.me, "heard": sorted(self.heard)}, ensure_ascii=False, indent=1), encoding="utf-8")
             new.replace(self.file)
         except OSError:                                      # dann gilt es nur bis zum Schließen
             pass
@@ -236,7 +259,7 @@ class Store:
         self.links, self.when = {}, when
         for r in rows:
             if r.get("kind") in ("bug", "suggestion"):       # ein Fall, der dort inzwischen ein Vorschlag ist, steht trotzdem dort
-                got = {"no": r["number"], "who": " ".join(online.text(r.get("reporter"), 40).split()), "title": online.title(r), "names": sorted(names(r))[:20], "status": status(r), "kind": r["kind"]}
+                got = {"no": r["number"], "who": " ".join(online.text(r.get("reporter"), 40).split()), "title": online.title(r), "names": sorted(names(r))[:20], "status": status(r), "kind": r["kind"]} | ({"bot": True} if r.get("bot") is True else {})      # bot: aus Discord übernommen, dort steht der Name von Discord
                 for link in {pullcase.address(r), pullcase.link_of(r)}:
                     self.links[flat(link)] = got
         self.save()
@@ -282,7 +305,7 @@ def fetch() -> tuple[list[dict], str]:
     return rows, when
 
 
-def editions_known(app, get=online.published) -> None:
+def editions_known(app, get=online.versions) -> None:
     """Welche Versionen sind veröffentlicht? Still, neben dem Abgleich. Klappt es nicht, gilt die Liste vom letzten Mal."""
     def work():
         try:
@@ -291,12 +314,19 @@ def editions_known(app, get=online.published) -> None:
             return
 
         def keep():
-            if got and got != app.repo.published:
-                app.repo.published = got
+            public, beta = got
+            if public and got != (app.repo.published, app.repo.tested):
+                app.repo.published, app.repo.tested = public, beta
+                whichmod.know(public, beta)
                 app.repo.save()
             app.ask_what_it_is()
         app.q.put(("callback", keep))
     threading.Thread(target=work, daemon=True).start()
+
+
+def own_ideas(app) -> list[cs.Case]:
+    import suggest
+    return suggest.listed(app.SUGGESTIONS)
 
 
 def at_start(app, get=fetch):
@@ -306,13 +336,15 @@ def at_start(app, get=fetch):
             rows, when = get()
         except online.NotThere:
             return
-        app.q.put(("callback", lambda: (app.repo.take(rows, when), app.cases_page.fill(), app.cases_page.show_news(compare(rows, app.known_cases, app.repo.decided).news + len(answers(rows, app.known_cases, app.repo.heard, app.repo.me))))))
+        app.q.put(("callback", lambda: (app.repo.take(rows, when), vanished.at_start(app, rows), app.cases_page.fill(), app.cases_page.show_news(compare(rows, app.known_cases, app.repo.decided).news + len(answers(rows, app.known_cases, app.repo.heard, app.repo.me, own_ideas(app))) + len(app.repo.gone.open(app.known_cases))))))
     threading.Thread(target=work, daemon=True).start()
 
 
 class Window(tk.Toplevel):
-    def __init__(self, app, get=fetch, account: signin.Account | None = None):
+    def __init__(self, app, get=fetch, account: signin.Account | None = None, ask=vanished.check):
+        """ask: sieht bei GitHub nach einem einzelnen Bericht, siehe vanished.check"""
         super().__init__(app)
+        self.ask = ask
         self.app, self.get, self.rows, self.busy, self.later = app, get, [], False, set()
         self.account, self.before = account or signin.Account(), dict(app.repo.last)
         self.data = Overview()
@@ -372,7 +404,8 @@ class Window(tk.Toplevel):
         self.btn_tell = ttk.Button(bar, text="🌐 Melden …", command=self.tell, state="disabled")
         self.btn_tell.pack(side="left", padx=6)
         self.btn_all = ttk.Button(bar, text="🌐 Alle fehlenden melden …", command=self.tell_all, state="disabled")
-        self.btn_all.pack(side="left")
+        if outlets.discord():                                # meldet Fälle nach, die nur in Discord stehen
+            self.btn_all.pack(side="left")
         self.btn_files = ttk.Button(bar, command=self.files)      # nur, wenn bei einem Bericht noch Dateien fehlen
         self.lbl_rest = app._wrapped(ttk.Label(bar, style="Muted.TLabel"))
         self.lbl_rest.pack(side="left", fill="x", expand=True, padx=8)
@@ -394,6 +427,8 @@ class Window(tk.Toplevel):
         self.box.bind("<Destroy>", lambda e: self.box in app.texts and app.texts.remove(self.box))
         self.talk = app._tree(self.pages[3], (("no", "Repo-Nr.", 75, False), ("title", "Titel", 270, True), ("who", "Von", 110, False), ("day", "Datum", 95, False), ("art", "Das ist", 170, False), ("text", "Text", 330, True)), name="repo-talk", picks=("who", "art"), count=True)
         self.talk.configure(height=6)
+        self.lost = vanished.Page(self.nb, app, self.settled_)
+        self.nb.add(self.lost, text="Im Repo gelöscht", state="hidden")      # nur zu sehen, wenn es etwas gibt
         for t in (self.new, self.differs, self.only, self.talk):
             t.log_ids = True                                 # Titel und Namen der Melder bleiben aus dem Protokoll
             t.bind("<<TreeviewSelect>>", lambda e: self.look())
@@ -437,27 +472,39 @@ class Window(tk.Toplevel):
         self.lbl.configure(text="Gelesen wird nur die öffentliche Seite des Berichte-Repos, ohne Anmeldung." + (f" Stand der Seite: {when}." if when else ""))
         self.app.refresh_cases()
         self.app.cases_page.fill()
+        vanished.learn(self.app, self.rows, [(x, None) for x in vanished.suspects(self.rows, self.app.known_cases, self.app.repo.last)])
         self.fill()
         d = self.data
         self.app.activity.note("Fall", f"Abgleich mit dem Berichte-Repo: {len(self.rows)} Berichte, {len(d.new)} neu, {len(d.differs)} mit anderem Status, {len(d.only)} nur hier")
         self.app.repo.seen(self.rows, self.app.known_cases)
-        self.nb.select(3 if self.told_me else next((i for i, x in enumerate((self.data.new, self.data.differs, self.data.only)) if x), 0))
+        self.nb.select(3 if self.told_me else next((i for i, x in enumerate((self.data.new, self.data.differs, self.data.only)) if x), 4 if self.lost.rows else 0))
+        if self.lost.rows:                                   # fehlt etwas: einzeln nachsehen, ob es wirklich gelöscht ist
+            rows, known = self.rows, list(self.app.known_cases)
+            self.after_idle(lambda: self._work(lambda: vanished.look(self.app.repo, rows, known, self.ask), lambda found, why: (vanished.learn(self.app, rows, found or []), self.fill())))
+
+    def settled_(self, text: str):
+        """Nach einer Entscheidung zu einem gelöschten Bericht."""
+        self.app.refresh_cases()
+        self.app.cases_page.fill()
+        self.fill()
+        self.told.configure(text=text)
 
     def fill(self):
         app = self.app
-        d = self.data = compare(self.rows, app.known_cases, app.repo.decided, self.before)
+        d = self.data = compare(self.rows, app.known_cases, app.repo.decided, self.before, app.repo.gone)
         d.differs = [x for x in d.differs if x.case.id not in self.later]
         if self.account.login and self.account.login != app.repo.me:
             app.repo.me = self.account.login
             app.repo.save()
-        self.told_me = answers(self.rows, app.known_cases, app.repo.heard, app.repo.me)
+        ideas = own_ideas(app)
+        self.told_me = answers(self.rows, app.known_cases, app.repo.heard, app.repo.me, ideas)
         for t in (self.new, self.differs, self.only, self.talk):
             t.delete(*t.get_children())
         for a in self.told_me:
-            self.talk.insert("", "end", iid=a.id, values=(f"#{a.row['number']}", a.case.title, a.who, a.day, tr(devtalk.ARTS[a.art][0]), " ".join(a.text.split())[:160]))
-        self.lbl_me.configure(text=" ".join(tr(x) for x in ("Kommentare von Leuten mit Rechten im Berichte-Repo, zu deinen Fällen.", "" if app.repo.me else "Du warst noch nie bei GitHub angemeldet, darum können auch eigene dabei sein.") if x))
+            self.talk.insert("", "end", iid=a.id, values=(f"#{a.row['number']}", (f"💡 {tr('Vorschlag')}: " if a.idea else "") + a.case.title, a.who, a.day, tr(devtalk.ARTS[a.art][0]), " ".join(a.text.split())[:160]))
+        self.lbl_me.configure(text=" ".join(tr(x) for x in ("Kommentare von Leuten mit Rechten im Berichte-Repo, zu deinen Fällen und Vorschlägen.", "" if app.repo.me else "Du warst noch nie bei GitHub angemeldet, darum können auch eigene dabei sein.") if x))
         if not self.told_me:
-            self.lbl_me.configure(text=why_none(self.rows, app.known_cases, app.repo.heard, app.repo.me))
+            self.lbl_me.configure(text=why_none(self.rows, app.known_cases, app.repo.heard, app.repo.me, ideas))
         for r, like in d.new:
             self.new.insert("", "end", iid=str(r["number"]), values=(f"#{r['number']}", online.title(r), tr(EDITIONS.get(r.get("edition"), "")), online.text(r.get("mod_version"), 30), " ".join(online.text(r.get("reporter"), 40).split()), day(r.get("created")), tr(status(r)), like))
         for x in self.shown():
@@ -468,7 +515,9 @@ class Window(tk.Toplevel):
         for i, (name, n) in enumerate((("Neu im Repo", len(d.new)), ("Anderer Status", len(d.differs)), ("Nur bei dir", len(d.only)), ("Antworten", len(self.told_me)))):
             self.nb.add(self.pages[i], text=f"{name} ({n})")
         self.lbl_rest.configure(text=" ".join(tr(x) for x in (f"Schon gemeldet, auf der Seite in ein paar Minuten zu sehen: {d.soon}." if d.soon else "", f"Entwürfe, Vorschläge und Archiviertes zählen hier nicht: {d.rest}." if d.rest else "") if x))
-        app.cases_page.show_news(d.news + len(self.told_me))
+        lost = self.lost.fill()
+        self.nb.add(self.lost, text=f"Im Repo gelöscht ({lost})", state="normal" if lost else "hidden")
+        app.cases_page.show_news(d.news + len(self.told_me) + lost)
         if n := sum(bool(c.due) for c in app.known_cases):
             self.btn_files.configure(text=f"📎 Dateien nachreichen ({n}) …")
             self.btn_files.pack(side="left", padx=6, before=self.lbl_rest)
@@ -494,6 +543,7 @@ class Window(tk.Toplevel):
         self.btn_open.configure(state=on(len(self.only.selection()) == 1 and not busy))
         self.btn_tell.configure(state=on(self.only.selection() and not busy))
         self.btn_all.configure(state=on(self.posts() and not busy))
+        self.lost.look(self.busy)
         got = self.picked()
         self.btn_hear.configure(state=on(got and not busy))
         self.btn_skip.configure(state=on(got))
@@ -520,10 +570,15 @@ class Window(tk.Toplevel):
         if app.locked:
             return
         for a in reversed(got):
-            if app.talk_from(a.case.id, a.who, a.text, a.day, show=False):
+            if self._to_idea(a) if a.case.kind else app.talk_from(a.case.id, a.who, a.text, a.day, show=False):
                 ok.append(a.id)
         self.heard(ok)
         self.told.configure(text="1 Nachricht steht jetzt im Verlauf." if len(ok) == 1 else f"{len(ok)} Nachrichten stehen jetzt im Verlauf.")
+
+    def _to_idea(self, a: Answer) -> bool:
+        """Zu einem eigenen Vorschlag: Die Nachricht steht dann in seinem Fenster unter „💬 Antworten“."""
+        import suggest
+        return suggest.answered(self.app, a.case.file, devtalk.message(a.text, a.who, a.day))
 
     def heard(self, ids: list[str]):
         self.app.repo.heard |= set(ids)
@@ -628,7 +683,10 @@ class Window(tk.Toplevel):
     def tell(self):
         """Fall öffnen und die Vorschau zeigen. Gemeldet wird erst dort. Bei mehreren eine Liste mit allen."""
         import tellrepo
-        if len(marked := set(self.only.selection())) > 1:
+        if len(marked := set(self.only.selection())) > 1 and not outlets.discord():
+            self.told.configure(text="Bitte nur einen Fall auswählen. Jeder wird einzeln gemeldet, mit Vorschau.")
+            return
+        if len(marked) > 1:
             self.tell_all([c for c in self.posts() if c.id in marked])
             return
         if self.open_case():

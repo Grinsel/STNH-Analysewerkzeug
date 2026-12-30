@@ -13,6 +13,7 @@ import benchcases as bc
 import benchreport as br
 import cloud
 import flow
+import panes
 import places
 import rulelab
 import report as rp
@@ -90,7 +91,11 @@ class Window(tk.Toplevel):
         app._wrapped(ttk.Label(f, textvariable=self.var_state)).pack(fill="x", pady=(6, 0))
         self.bar = ttk.Progressbar(f, maximum=1)
         self.bar.pack(fill="x", pady=(4, 6))
+        foot = ttk.Frame(f)
+        foot.pack(side="bottom", fill="x", pady=(8, 0))
+        ttk.Button(foot, text="Schließen", command=self.close).pack(side="right")
         pan = self.pan = ttk.PanedWindow(f, orient="vertical")
+        panes.Panes(pan, s)
         pan.pack(fill="both", expand=True)
         top, low = ttk.Frame(pan), ttk.Frame(pan)
         pan.add(top, weight=2)
@@ -150,6 +155,7 @@ class Window(tk.Toplevel):
         low.rowconfigure(texts.grid_info()["row"], minsize=int(95 * s))      # Überschrift und wenigstens zwei Zeilen Text
         self.pan.bind("<Configure>", lambda e: self.after_idle(self.room))
         self.protocol("WM_DELETE_WINDOW", self.close)
+        self.bind("<Escape>", lambda e: not self.engine and self.close())      # läuft etwas, bricht ein versehentliches Esc es nicht ab
         app.apply_theme()
         self.paint()
         for t in (self.tree, self.tasks):
