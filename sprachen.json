@@ -15822,5 +15822,41 @@
  "{} Stände aus dem Repo übernommen.": {
   "en": "{} statuses taken from the repo.",
   "fi": "{} tilaa otettu reposta."
+ },
+ "wird getestet": {
+  "en": "being tested",
+  "fi": "testataan"
+ },
+ "Ergebnisse gehen auseinander": {
+  "en": "results differ",
+  "fi": "tulokset eroavat"
+ },
+ "Testet gerade": {
+  "en": "Testing now",
+  "fi": "Testaa nyt"
+ },
+ "Noch nicht von mir getestet": {
+  "en": "Not tested by me yet",
+  "fi": "En ole vielä testannut"
+ },
+ "✋ Ich teste es auch": {
+  "en": "✋ I test this too",
+  "fi": "✋ Minäkin testaan tämän"
+ },
+ "für eine ältere Fassung des Punkts": {
+  "en": "for an older version of the point",
+  "fi": "kohdan vanhemmasta versiosta"
+ },
+ "Die Ergebnisse gehen auseinander. Das ist eine wichtige Auskunft, kein Fehler: Vielleicht liegt es an der Version oder am Spielstand.": {
+  "en": "The results differ. That is important information, not a mistake: maybe it is down to the version or the save.",
+  "fi": "Tulokset eroavat. Se on tärkeä tieto, ei virhe: ehkä syynä on versio tai tallennus."
+ },
+ "Sehe noch einmal nach, wer gerade testet …": {
+  "en": "Checking once more who is testing …",
+  "fi": "Katsotaan vielä kerran, kuka testaa …"
+ },
+ "Inzwischen testet das auch jemand anderes. Zwei Ergebnisse schaden nicht:": {
+  "en": "Someone else is testing this too by now. Two results do no harm:",
+  "fi": "Joku muukin testaa tätä nyt. Kahdesta tuloksesta ei ole haittaa:"
  }
 }

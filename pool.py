@@ -1,7 +1,7 @@
 """
 Testpool: Wer testet welchen Punkt aus den Plänen der Entwickler? Der Stand kommt mit der öffentlichen Liste (index.json), geschrieben wird ein Kommentar unter dem Plan.
 
-  state   frei, von wem genommen, getestet oder abgeschlossen. Nach 14 Tagen ohne Lebenszeichen ist ein Punkt wieder frei
+  state   frei, wird getestet, getestet oder abgeschlossen, dazu wer gerade testet und wer was herausbekam. Mehrere am selben Punkt sind gewollt. Nach 14 Tagen ohne Lebenszeichen ist ein Punkt wieder frei
   line    eine Zeile für den Kommentar, so wie sie das Repo versteht: „Taking: 1.2 …“, „1.2 bug … #45“
   body    ein Kommentar je Tester und Plan: Neues kommt als Zeile mit Datum dazu, das verschickt keine Nachricht an alle. Was sonst darin steht, bleibt
   post    vorher frisch lesen, dann den eigenen Kommentar ergänzen, sonst einen neuen schreiben
@@ -46,7 +46,7 @@ TAKE, BACK, OK, BUG, SKIP, CLOSE, REOPEN = "take", "back", "ok", "bug", "skip", 
 RESULTS = {"ok": OK, "fehler": BUG, "nicht": SKIP}      # Stand im eigenen Testplan -> Wort im Repo
 SAYS = {OK: "✓ in Ordnung", BUG: "✗ Fehler", SKIP: "– nicht prüfbar"}
 TEAM = {CLOSE: "Close", REOPEN: "Reopen"}
-FREE, MINE, TAKEN, DONE, CLOSED = "frei", "du", "vergeben", "getestet", "abgeschlossen"
+FREE, TESTING, DONE, APART, CLOSED = "frei", "wird getestet", "getestet", "Ergebnisse gehen auseinander", "abgeschlossen"
 
 
 def _day(v) -> str:
@@ -83,7 +83,7 @@ def points(r: dict) -> list[Point]:
     for raw, p in zip([p for p in r.get("points") or [] if isinstance(p, dict) and " ".join(online.text(p.get("title"), 200).split())], online.points(r)):
         rows = lambda k, raw=raw: [x for x in raw.get(k) or [] if isinstance(x, dict) and name(x.get("by"))] if isinstance(raw.get(k), list) else []
         out.append(Point(r["number"], p["no"], p["title"], p["empire"], [{"by": name(x["by"]), "since": _day(x.get("since")), "last": _day(x.get("last")) or _day(x.get("since"))} for x in rows("takers")],
-                         [{"by": name(x["by"]), "state": x["state"], "note": online.text(x.get("note"), 300), "date": _day(x.get("date")), "old": x.get("old") is True} for x in rows("results") if x.get("state") in SAYS], _day(raw.get("closed")), dict.fromkeys((int(n) for n in SEE.findall(p["steps"])), "")))
+                         [{"by": name(x["by"]), "state": x["state"], "note": online.text(x.get("note"), 300), "date": _day(x.get("date")), "old": x.get("old") is True, "mod": online.text(x.get("mod"), 12)} for x in rows("results") if x.get("state") in SAYS], _day(raw.get("closed")), dict.fromkeys((int(n) for n in SEE.findall(p["steps"])), "")))
     return out
 
 
@@ -93,19 +93,37 @@ def known(repo, now: float | None = None) -> dict[str, dict]:
     return {k: v for k, v in repo.pool.items() if now - v["at"] < FRESH}
 
 
-def state(p: Point, me: str, today: str, sent: dict | None = None) -> tuple[str, str]:
-    """(FREE, MINE …, wer oder was dazu). sent: was man selbst eben abgeschickt hat, die Seite zeigt es erst nach ein paar Minuten."""
-    just, mine = (sent or {}).get("what", ""), lambda x: bool(me) and x["by"].lower() == me.lower()
-    if just == CLOSE or p.closed and just != REOPEN:
-        return CLOSED, _show(p.closed)
-    here = [t for t in p.takers if _gone(t["last"], today) < QUIET and not (mine(t) and just in (BACK, OK, BUG, SKIP))]
-    if just == TAKE or any(map(mine, here)):
-        return MINE, ", ".join(t["by"] for t in here if not mine(t))
-    done = [r for r in p.results if not r["old"] and not (mine(r) and just in SAYS)]
-    said = [f"{tr(SAYS[r['state']])} ({r['by']})" for r in done] + ([f"{tr(SAYS[just])} ({me or '?'})"] if just in SAYS else [])
-    if here:
-        return TAKEN, ", ".join(f"{t['by']}, {_show(t['since'])}" for t in here)
-    return (DONE, ", ".join(said)) if said else (FREE, "")
+@dataclass
+class State:
+    kind: str
+    testing: str = ""                            # „Grinsel, Spock (du)“
+    results: str = ""                            # „✓ Grinsel · ✗ Spock (du)“
+    mine: bool = False                           # man testet ihn selbst gerade
+    tested: bool = False                         # man hat ihn schon getestet
+    others: tuple[str, ...] = ()                 # wer sonst gerade testet
+
+
+def state(p: Point, me: str, today: str, sent: dict | None = None) -> State:
+    """sent: was man selbst eben abgeschickt hat, die Seite zeigt es erst nach ein paar Minuten."""
+    just, own = (sent or {}).get("what", ""), lambda x: bool(me) and x["by"].lower() == me.lower()
+    called = lambda x: f"{x['by']} ({tr('du')})" if own(x) else x["by"]
+    here = [t for t in p.takers if _gone(t["last"], today) < QUIET and not (own(t) and just in (BACK, OK, BUG, SKIP))]
+    if just == TAKE and not any(map(own, here)):
+        here.append({"by": me or "?"})
+    last = {}                                    # je Person zählt ihr letztes Ergebnis zu dieser Fassung
+    for x in p.results:
+        if not x["old"] and not (own(x) and just in SAYS):
+            last[x["by"].lower()] = x
+    if just in SAYS:
+        last[(me or "?").lower()] = {"by": me or "?", "state": just}
+    out = State(FREE, ", ".join(called(t) for t in here), " · ".join(f"{SAYS[x['state']][0]} {called(x)}" for x in last.values()), any(map(own, here)) or just == TAKE, any(map(own, last.values())) or just in SAYS, tuple(t["by"] for t in here if not own(t) and t["by"] != "?"))
+    out.kind = CLOSED if just == CLOSE or p.closed and just != REOPEN else APART if {OK, BUG} <= {x["state"] for x in last.values()} else TESTING if here else DONE if last else FREE
+    return out
+
+
+def each(p: Point) -> str:
+    """Wer was herausbekam, mit Datum, Version der Mod und Notiz."""
+    return "\n".join(f"{SAYS[x['state']][0]} {x['by']}" + "".join(f", {t}" for t in (_show(x["date"]), x.get("mod") and f"Mod {x['mod']}", tr("für eine ältere Fassung des Punkts") if x["old"] else "") if t) + (f": {' '.join(x['note'].split())}" if x["note"] else "") for x in p.results)
 
 
 def _show(day: str) -> str:
@@ -219,12 +237,15 @@ class Window(signwin.Signing, tk.Toplevel):
         top.pack(fill="x", pady=(0, 4))
         self.var_free = tk.BooleanVar(self, False)
         ttk.Checkbutton(top, text="Nur freie Punkte", variable=self.var_free, command=self.fill).pack(side="left")
+        self.var_new = tk.BooleanVar(self, False)
+        ttk.Checkbutton(top, text="Noch nicht von mir getestet", variable=self.var_new, command=self.fill).pack(side="left", padx=(12, 0))
         ttk.Button(top, text="↻ Neu laden", command=self.load).pack(side="right")
         self.btn_point = tip(ttk.Button(top, text="🌐 Punkt für andere Tester …", command=self.new_point), "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text")
         self.btn_point.pack(side="right", padx=(0, 6))
-        self.tree = app._tree(f, (("no", "Nr.", 60, False), ("title", "Punkt", 330, True), ("empire", "Reich", 130, True), ("plan", "Plan", 60, False), ("report", "Bericht", 80, False), ("state", "Stand", 110, False), ("who", "Wer und was", 260, True)), name="pool", picks=("plan", "state", "empire"), count=True)
+        self.tree = app._tree(f, (("no", "Nr.", 60, False), ("title", "Punkt", 330, True), ("empire", "Reich", 130, True), ("plan", "Plan", 60, False), ("report", "Bericht", 80, False), ("state", "Stand", 150, False), ("who", "Testet gerade", 170, True), ("results", "Ergebnisse", 190, True)), name="pool", picks=("plan", "state", "empire"), count=True)
         self.tree.log_ids = True
         whatnext.reports(app, self.tree, self.rows.__getitem__, True)
+        self.lbl_each = app._wrapped(ttk.Label(f))           # nur, wenn es zum markierten Punkt Ergebnisse gibt
         self.none = ttk.Frame(f)                             # nur, wenn die Tabelle leer ist
         self.btn_new = ttk.Button(self.none, text="↗ Seite „Neuer Testplan“", command=self.new_plan)
         self.btn_new.pack(side="right", padx=(10, 0), anchor="n")
@@ -286,10 +307,10 @@ class Window(signwin.Signing, tk.Toplevel):
         chosen, sent, today = self.tree.selection(), known(self.app.repo), self.today()
         self.tree.delete(*self.tree.get_children())
         for key, p in self.rows.items():
-            what, who = state(p, self.me, today, sent.get(key))
-            if self.var_free.get() and what != FREE and key not in self.todo:
+            x = state(p, self.me, today, sent.get(key))
+            if key not in self.todo and (self.var_free.get() and x.kind != FREE or self.var_new.get() and (x.tested or x.kind == CLOSED)):
                 continue
-            self.tree.insert("", "end", iid=key, values=(p.no, p.title, p.empire, f"#{p.plan}", ", ".join(f"#{n}" for n in p.reports), ("➤ " if key in self.todo else "") + tr(what), who))
+            self.tree.insert("", "end", iid=key, values=(p.no, p.title, p.empire, f"#{p.plan}", ", ".join(f"#{n}" for n in p.reports), ("➤ " if key in self.todo else "⚡ " if x.kind == APART else "") + tr(x.kind), x.testing, x.results))
         self.tree.selection_set([k for k in chosen if self.tree.exists(k)])
         self.tell_none()
         self.look()
@@ -318,6 +339,12 @@ class Window(signwin.Signing, tk.Toplevel):
             b.configure(state="normal" if sel and not self.busy else "disabled")
         self.btn_mine.configure(state="normal" if self.mine() and not self.busy else "disabled")
         self.look_ways()
+        p = self.one()
+        busy = p and state(p, self.me, self.today(), known(self.app.repo).get(p.key))
+        self.btns[TAKE].configure(text="✋ Ich teste es auch" if busy and busy.others and not busy.mine else "✋ Ich teste das")
+        said = each(p) if p else ""
+        self.lbl_each.configure(text=(tr("Die Ergebnisse gehen auseinander. Das ist eine wichtige Auskunft, kein Fehler: Vielleicht liegt es an der Version oder am Spielstand.") + "\n" if busy and busy.kind == APART else "") + said)
+        self.lbl_each.pack(side="bottom", fill="x", pady=(6, 0), before=self.tree.master) if said else self.lbl_each.pack_forget()
         if self.todo and not self.busy:
             self.hint("Noch nicht gesendet. Klicke auf „🌐 Öffentlich senden“, dann sehen es die anderen." if self.account.login else "Noch nicht gesendet. Melde dich zuerst bei GitHub an, danach klicke auf „🌐 Öffentlich senden“.")
         elif self.said and not self.busy and str(self.lbl.cget("text")) == self.said:
@@ -417,13 +444,32 @@ class Window(signwin.Signing, tk.Toplevel):
 
     # ---------- Senden ----------
     def send(self):
+        if self.busy or not self.lines() or not self.account.login:
+            return
+        self.lbl.configure(text="Sehe noch einmal nach, wer gerade testet …")
+        self._work(lambda: online.plans(self.get()), lambda fresh, exc: self._ask(fresh))      # klappt das nicht, geht es ohne: Aufhalten soll es niemanden
+
+    def met(self, fresh: list[dict] | None) -> list[str]:
+        """Wer hat inzwischen angefangen, einen Punkt zu testen, den man gerade nehmen will?"""
+        if fresh is None:
+            return []
+        now, today, out = {p.key: p for r in fresh for p in points(r)}, self.today(), []
+        for key, what in self.todo.items():
+            if what == TAKE and key in now:
+                before, after = state(self.rows[key], self.me, today).others, state(now[key], self.me, today).others
+                if new := [n for n in after if n not in before]:
+                    out.append(f"{now[key].no}: {', '.join(new)}")
+        return out
+
+    def _ask(self, fresh: list[dict] | None):
         import tellrepo
-        got = self.lines()
-        if self.busy or not got or not self.account.login:
+        self.lbl.configure(text="")
+        met, got = self.met(fresh), self.lines()
+        if not got:
             return
         text = self.preview()
         warn = ["⚠ Ein Teil ist noch deutsch."] * bool(rp.german_left("\n".join(x for rows in got.values() for x in rows))) + ["⚠ Dein Benutzername kommt im Text vor."] * tellrepo.named(text)
-        if not messagebox.askyesno("Testpool", "\n\n".join([tr("Diese Zeilen öffentlich unter den Plan schreiben, unter deinem GitHub-Namen? Hast du dort schon einen Kommentar des Werkzeugs, kommen sie dort dazu, und niemand bekommt eine Nachricht."), *(tr(w) for w in warn), text[:1200]]),
+        if not messagebox.askyesno("Testpool", "\n\n".join([tr("Diese Zeilen öffentlich unter den Plan schreiben, unter deinem GitHub-Namen? Hast du dort schon einen Kommentar des Werkzeugs, kommen sie dort dazu, und niemand bekommt eine Nachricht."), *([tr("Inzwischen testet das auch jemand anderes. Zwei Ergebnisse schaden nicht:") + "\n" + "\n".join(met)] if met else []), *(tr(w) for w in warn), text[:1200]]),
                                    icon="warning" if warn else "question", default="no" if warn else "yes", parent=self):
             return
         self.took = False

@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.292.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Testpool: Testen mehrere denselben Punkt, stehen alle Namen da, daneben jedes Ergebnis. Gehen die Ergebnisse auseinander, ist das hervorgehoben.",
+   "Testpool: „Noch nicht von mir getestet“ blendet aus, was du schon geprüft hast. Vor dem Senden siehst du, ob inzwischen jemand anderes angefangen hat."
+  ],
+  "en": [
+   "Test pool: when several people test the same point, all names are shown, with each result next to them. Results that differ stand out.",
+   "Test pool: “Not tested by me yet” hides what you have already checked. Before sending you see whether someone else has started in the meantime."
+  ],
+  "fi": [
+   "Testipooli: kun useampi testaa samaa kohtaa, kaikki nimet näkyvät ja niiden vieressä jokainen tulos. Eroavat tulokset korostetaan.",
+   "Testipooli: ”En ole vielä testannut” piilottaa jo tarkistamasi. Ennen lähettämistä näet, onko joku muu aloittanut sillä välin."
+  ]
+ },
+ {
   "version": "1.291.0",
   "datum": "30.12.2026",
   "de": [
