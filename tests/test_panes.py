@@ -57,12 +57,14 @@ class InTheTool(AppCase):
                 if isinstance(book, ttk.Notebook):
                     book.select(w)
                 w = book
-            before, end = None, time.time() + 5
-            while before != held.at() and time.time() < end:      # bis Umbrüche und Spalten der Seite ihren Platz haben
-                before = held.at()
+            seen, quiet, end = None, 0, time.time() + 8
+            while quiet < 5 and time.time() < end:           # bis Umbrüche und Spalten der Seite ihren Platz haben
+                now = held.at(), held.room()
+                quiet, seen = quiet + 1 if now == seen else 0, now
                 for _ in range(5):
                     app.update()
                     time.sleep(.02)
+            before = held.at()
             if not pan.winfo_viewable():
                 continue
             for to in (5000, -5000):
