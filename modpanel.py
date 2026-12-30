@@ -80,7 +80,7 @@ class Panel(ttk.Frame):
         self.lbl.pack(side="bottom", fill="x", pady=(4, 0))
         self.tree = app._tree(self, self.COLUMNS, name="mods", picks=("kind",))
         self.tree.log_ids = True                             # Pfade und Namen gehören nicht ins Protokoll
-        self.tree.configure(height=6)
+        self.tree.configure(height=4)
         hold = self.tree.master                              # lange Pfade sollen das Fenster nicht breiter machen, die Tabelle rollt waagerecht
         hold.configure(width=int(740 * s), height=int(170 * s))
         hold.pack_propagate(False)
