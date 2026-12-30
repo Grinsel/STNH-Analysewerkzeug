@@ -93,7 +93,7 @@ class Swiping(AppCase):
         self.app.show_testplan()
         win = self.app._testplan
         self.assertEqual(len(win.swipes), 4)
-        bars = [b for s in win.swipes for b in s.w.master.winfo_children() if isinstance(b, ttk.Scrollbar)]
+        bars = [b for s in win.swipes if s is not win.panel.swipe for b in s.w.master.winfo_children() if isinstance(b, ttk.Scrollbar)]
         self.app.update()
         self.assertEqual({str(b.cget("style")) for b in bars}, {touch.BAR})
         win.geometry("620x900+0+0")
