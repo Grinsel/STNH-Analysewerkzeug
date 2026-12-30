@@ -381,7 +381,11 @@ class Window(tk.Toplevel):
         bar.pack(side="bottom", fill="x", pady=(8, 0))
         self.btn_take = ttk.Button(bar, text="Markierte holen", style="Accent.TButton", command=self.take, state="disabled")
         self.btn_take.pack(side="left")
-        ttk.Label(bar, text="Sie werden eigene Fälle. Der Text stammt von anderen.", style="Muted.TLabel").pack(side="left", padx=8)
+        self.btn_still = tip(ttk.Button(bar, text="Noch aktuell? …", command=lambda: self.still([int(i) for i in self.new.selection()]), state="disabled"), "Haben sich die Stellen, die der Bericht nennt, in deiner Fassung der Mod geändert? Nur ein Vergleich, ohne KI.")
+        self.btn_still.pack(side="left", padx=6)
+        self.btn_still_all = tip(ttk.Button(bar, text="Alle offenen gegen meine Fassung prüfen …", command=lambda: self.still(None)), "Dasselbe für alle offenen Berichte im Repo, auch wenn du sie nicht geholt hast.")
+        self.btn_still_all.pack(side="left")
+        app._wrapped(ttk.Label(self.pages[0], text="Geholte werden eigene Fälle. Der Text stammt von anderen.", style="Muted.TLabel")).pack(side="bottom", fill="x", pady=(6, 0))
         self.new = app._tree(self.pages[0], (("no", "Repo-Nr.", 75, False), ("title", "Titel", 330, True), ("edition", "Fassung", 130, False), ("version", "Mod-Version", 110, False), ("who", "Von", 110, False), ("day", "Datum", 95, False),
                                              ("status", "Status", 150, False), ("like", "Vielleicht dasselbe wie", 230, True)), name="repo-new", picks=("edition", "version", "who", "status"), count=True)
 
@@ -538,6 +542,7 @@ class Window(tk.Toplevel):
         sel, busy = self.chosen(), self.app.locked
         self.btn_again.configure(state=on(True))
         self.btn_take.configure(state=on(self.new.selection() and not busy))
+        self.btn_still.configure(state=on(self.new.selection()))
         for b in (self.btn_mine, self.btn_theirs, self.btn_later):
             b.configure(state=on(sel and not busy))
         want = {x.proposal if not x.both else "" for x in sel}
@@ -595,6 +600,10 @@ class Window(tk.Toplevel):
         self.fill()
 
     # ---------- Neu im Repo ----------
+    def still(self, numbers: list[int] | None):
+        import uptodate
+        return uptodate.Window(self.app, self, numbers, lambda: (self.rows, ""))      # schon geladen, noch einmal muss es nicht sein
+
     def take(self):
         """Markierte als eigene Fälle anlegen. Anhänge erst nach einer Frage für alle zusammen."""
         marked = {int(i) for i in self.new.selection()}

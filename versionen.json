@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.290.0",
+  "datum": "30.12.2026",
+  "de": [
+   "„Noch aktuell? …“ prüft einen Bericht gegen deine Fassung der Mod: Haben sich die Stellen geändert, die er nennt? Es steht in „Meldungen“ (Rechtsklick), im Testpool und unter „Abgleichen“.",
+   "Für Entwickler: „Alle offenen gegen meine Fassung prüfen …“ macht das für alle offenen Berichte auf einmal. Ohne KI, und nichts geht hinaus."
+  ],
+  "en": [
+   "“Still current? …” checks a report against your version of the mod: have the places it names changed? You find it in “Messages” (right-click), in the test pool and in the window for comparing with the report repo.",
+   "For developers: “Check all open ones against my version …” does this for all open reports at once. Without AI, and nothing is sent."
+  ],
+  "fi": [
+   "”Vieläkö ajankohtainen? …” tarkistaa raportin omaa modiversiotasi vasten: ovatko sen mainitsemat kohdat muuttuneet? Se löytyy kohdasta ”Viestit” (hiiren oikea painike), testipoolista ja vertailuikkunasta.",
+   "Kehittäjille: ”Tarkista kaikki avoimet omaa versiotani vasten …” tekee sen kaikille avoimille raporteille kerralla. Ilman tekoälyä, eikä mitään lähetetä."
+  ]
+ },
+ {
   "version": "1.289.0",
   "datum": "30.12.2026",
   "de": [

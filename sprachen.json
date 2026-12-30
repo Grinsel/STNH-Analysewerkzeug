@@ -8283,10 +8283,6 @@
   "en": "Fetch selected",
   "fi": "Hae valitut"
  },
- "Sie werden eigene Fälle. Der Text stammt von anderen.": {
-  "en": "They become your own cases. The text was written by others.",
-  "fi": "Niistä tulee omia tapauksiasi. Teksti on muiden kirjoittama."
- },
  "Vielleicht dasselbe wie": {
   "en": "Maybe the same as",
   "fi": "Ehkä sama kuin"
@@ -15598,5 +15594,157 @@
  "↔ Mit anderer Fassung vergleichen": {
   "en": "↔ Compare with another version",
   "fi": "↔ Vertaa toiseen versioon"
+ },
+ "Noch aktuell?": {
+  "en": "Still current?",
+  "fi": "Vieläkö ajankohtainen?"
+ },
+ "Noch aktuell? …": {
+  "en": "Still current? …",
+  "fi": "Vieläkö ajankohtainen? …"
+ },
+ "Alle offenen gegen meine Fassung prüfen …": {
+  "en": "Check all open ones against my version …",
+  "fi": "Tarkista kaikki avoimet omaa versiotani vasten …"
+ },
+ "Haben sich die Stellen, die der Bericht nennt, in deiner Fassung der Mod geändert? Nur ein Vergleich, ohne KI.": {
+  "en": "Have the places named in the report changed in your version of the mod? Only a comparison, without AI.",
+  "fi": "Ovatko raportin mainitsemat kohdat muuttuneet sinun modiversiossasi? Vain vertailu, ilman tekoälyä."
+ },
+ "Dasselbe für alle offenen Berichte im Repo, auch wenn du sie nicht geholt hast.": {
+  "en": "The same for all open reports in the repo, even if you have not fetched them.",
+  "fi": "Sama kaikille avoimille raporteille, vaikka et olisi hakenut niitä."
+ },
+ "Geholte werden eigene Fälle. Der Text stammt von anderen.": {
+  "en": "Fetched ones become your own cases. The text is by others.",
+  "fi": "Haetuista tulee omia tapauksiasi. Teksti on muiden kirjoittamaa."
+ },
+ "unverändert": {
+  "en": "unchanged",
+  "fi": "ennallaan"
+ },
+ "nicht vergleichbar": {
+  "en": "not comparable",
+  "fi": "ei vertailtavissa"
+ },
+ "Fassung fehlt": {
+  "en": "version missing",
+  "fi": "versio puuttuu"
+ },
+ "1 Stelle geändert": {
+  "en": "1 place changed",
+  "fi": "1 kohta muuttunut"
+ },
+ "{} Stellen geändert": {
+  "en": "{} places changed",
+  "fi": "{} kohtaa muuttunut"
+ },
+ "Geändert heißt nicht behoben.": {
+  "en": "Changed does not mean fixed.",
+  "fi": "Muuttunut ei tarkoita korjattua."
+ },
+ "Die genannten Stellen sind unverändert. Der Fehler ist wahrscheinlich noch da.": {
+  "en": "The named places are unchanged. The bug is probably still there.",
+  "fi": "Mainitut kohdat ovat ennallaan. Vika on luultavasti yhä olemassa."
+ },
+ "Ein Nachtest lohnt sich vermutlich noch nicht.": {
+  "en": "A retest is probably not worth it yet.",
+  "fi": "Uusintatesti ei luultavasti vielä kannata."
+ },
+ "1 genannte Stelle hat sich geändert.": {
+  "en": "1 named place has changed.",
+  "fi": "1 mainittu kohta on muuttunut."
+ },
+ "{} genannte Stellen haben sich geändert.": {
+  "en": "{} named places have changed.",
+  "fi": "{} mainittua kohtaa on muuttunut."
+ },
+ "Der Bericht nennt keine Stelle, die sich vergleichen lässt.": {
+  "en": "The report names no place that can be compared.",
+  "fi": "Raportti ei mainitse kohtaa, jota voisi verrata."
+ },
+ "Die gemeldete Fassung liegt nicht auf diesem PC. Wähle oben eine andere, mit der verglichen werden soll.": {
+  "en": "The reported version is not on this PC. Choose another one above to compare with.",
+  "fi": "Raportoitu versio ei ole tällä koneella. Valitse yllä toinen, johon verrataan."
+ },
+ "Achtung: Die gemeldete Fassung {} liegt nicht auf diesem PC. Verglichen wurde mit {}.": {
+  "en": "Attention: the reported version {} is not on this PC. It was compared with {}.",
+  "fi": "Huomio: raportoitu versio {} ei ole tällä koneella. Vertailussa käytettiin versiota {}."
+ },
+ "Vergleicht die Fassung, zu der gemeldet wurde, mit deiner. Ohne KI, nur lesend. Ob ein Fehler wirklich weg ist, zeigt nur das Spiel. Das Ergebnis bleibt auf deinem PC, kein Status ändert sich.": {
+  "en": "Compares the version the report was written for with yours. Without AI, only by reading. Only the game shows whether a bug is really gone. The result stays on your PC, no status changes.",
+  "fi": "Vertaa versiota, josta raportoitiin, omaasi. Ilman tekoälyä, vain lukemalla. Vain peli näyttää, onko vika todella poissa. Tulos jää koneellesi, mikään tila ei muutu."
+ },
+ "Meine Fassung:": {
+  "en": "My version:",
+  "fi": "Oma versioni:"
+ },
+ "Fehlt die gemeldete, nimm:": {
+  "en": "If the reported one is missing, take:",
+  "fi": "Jos raportoitu puuttuu, käytä:"
+ },
+ "Mit dieser Fassung wird verglichen. Eintragen kannst du sie unter ⚙ Einstellungen, „Ordner“.": {
+  "en": "This is the version it compares with. You enter it under ⚙ Settings, “Folders”.",
+  "fi": "Tähän versioon verrataan. Lisäät sen kohdassa ⚙ Asetukset, ”Kansiot”."
+ },
+ "Liegt die gemeldete Fassung nicht auf deinem PC, wird diese genommen. Das steht dann beim Ergebnis dabei.": {
+  "en": "If the reported version is not on your PC, this one is used. The result then says so.",
+  "fi": "Jos raportoitu versio ei ole koneellasi, käytetään tätä. Se mainitaan tuloksessa."
+ },
+ "Beginnt den Vergleich. Bei vielen Berichten dauert er etwas, das Werkzeug bleibt benutzbar.": {
+  "en": "Starts the comparison. With many reports it takes a while, the tool stays usable.",
+  "fi": "Aloittaa vertailun. Kun raportteja on paljon, se kestää hetken, mutta työkalua voi käyttää."
+ },
+ "✅ In den Testplan": {
+  "en": "✅ To the test plan",
+  "fi": "✅ Testisuunnitelmaan"
+ },
+ "Legt für die markierten Berichte je einen Punkt an, nur mit Nummer und Titel.": {
+  "en": "Creates one point for each selected report, only with number and title.",
+  "fi": "Luo jokaisesta valitusta raportista kohdan, vain numerolla ja otsikolla."
+ },
+ "Öffnet den Bericht auf der Webseite.": {
+  "en": "Opens the report on the website.",
+  "fi": "Avaa raportin verkkosivulla."
+ },
+ "Gemeldet zu": {
+  "en": "Reported for",
+  "fi": "Raportoitu versiosta"
+ },
+ "nichts, dann nicht vergleichen": {
+  "en": "nothing, then do not compare",
+  "fi": "ei mitään, ei vertailla"
+ },
+ "Es ist noch keine Fassung eingetragen. Das geht unter ⚙ Einstellungen, „Ordner“.": {
+  "en": "No version has been entered yet. You can do that under ⚙ Settings, “Folders”.",
+  "fi": "Yhtään versiota ei ole vielä lisätty. Se onnistuu kohdassa ⚙ Asetukset, ”Kansiot”."
+ },
+ "Diese Berichte gibt es im Repo nicht oder noch nicht.": {
+  "en": "These reports are not in the repo, or not yet.",
+  "fi": "Näitä raportteja ei ole repossa, tai ei vielä."
+ },
+ "Der Vergleich ist fehlgeschlagen.": {
+  "en": "The comparison failed.",
+  "fi": "Vertailu epäonnistui."
+ },
+ "Der Vergleich ist fehlgeschlagen: {}": {
+  "en": "The comparison failed: {}",
+  "fi": "Vertailu epäonnistui: {}"
+ },
+ "Fertig: {} unverändert, {} geändert, {} nicht vergleichbar.": {
+  "en": "Done: {} unchanged, {} changed, {} not comparable.",
+  "fi": "Valmis: {} ennallaan, {} muuttunut, {} ei vertailtavissa."
+ },
+ "Berichte nachtesten": {
+  "en": "Retest reports",
+  "fi": "Testaa raportit uudelleen"
+ },
+ "Steht jetzt im Testplan.": {
+  "en": "Now in the test plan.",
+  "fi": "Nyt testisuunnitelmassa."
+ },
+ "Steht jetzt im Testplan. Unverändertes zu testen lohnt sich vermutlich noch nicht.": {
+  "en": "Now in the test plan. Testing unchanged ones is probably not worth it yet.",
+  "fi": "Nyt testisuunnitelmassa. Ennallaan olevien testaaminen ei luultavasti vielä kannata."
  }
 }

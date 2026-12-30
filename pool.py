@@ -30,6 +30,7 @@ import report as rp
 import reposync
 import signin
 import signwin
+import uptodate
 import whatnext
 from lang import tr
 from tips import tip
@@ -202,7 +203,7 @@ class Window(signwin.Signing, tk.Toplevel):
         look = ttk.Frame(f)                                  # zum markierten Punkt
         look.pack(side="bottom", fill="x", pady=(8, 0))
         self.ways = {}
-        for key, text, command in (("report", "↗ Bericht ansehen", lambda: postlink.report(app, next(iter(self.one().reports)))), ("plan", "↗ Plan ansehen", lambda: postlink.report(app, self.one().plan)), ("case", "Meinen Fall öffnen", self.open_case)):
+        for key, text, command in (("report", "↗ Bericht ansehen", lambda: postlink.report(app, next(iter(self.one().reports)))), ("plan", "↗ Plan ansehen", lambda: postlink.report(app, self.one().plan)), ("still", uptodate.BUTTON, self.still), ("case", "Meinen Fall öffnen", self.open_case)):
             b = self.ways[key] = tip(ttk.Button(look, text=text, command=command, state="disabled"), "")
             b.pack(side="left", padx=(0, 6))
         self.lbl_way = app._wrapped(ttk.Label(look, style="Muted.TLabel"))
@@ -346,10 +347,13 @@ class Window(signwin.Signing, tk.Toplevel):
     def look_ways(self):
         p = self.one()
         none = "" if p else "Bitte zuerst genau einen Punkt auswählen."
-        for key, why in (("report", none or ("" if p.reports else "Dieser Punkt stammt aus keinem Bericht.")), ("plan", none), ("case", none or ("" if self.my_case() else "Du hast keinen Fall zu diesem Bericht." if p.reports else "Dieser Punkt stammt aus keinem Bericht."))):
+        for key, why in (*((k, none or ("" if p.reports else "Dieser Punkt stammt aus keinem Bericht.")) for k in ("report", "still")), ("plan", none), ("case", none or ("" if self.my_case() else "Du hast keinen Fall zu diesem Bericht." if p.reports else "Dieser Punkt stammt aus keinem Bericht."))):
             self.ways[key].configure(state="disabled" if why else "normal")
             self.ways[key]._tip.text = why
         self.lbl_way.configure(text=none if not p else self.ways["report"]._tip.text or self.ways["case"]._tip.text)
+
+    def still(self):
+        uptodate.Window(self.app, self, sorted(self.one().reports))
 
     def open_case(self):
         if self.app.locked:
