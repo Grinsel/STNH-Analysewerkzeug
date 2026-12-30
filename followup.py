@@ -25,6 +25,7 @@ import devtalk
 import english
 import flow
 import guard
+import outlets
 import places
 import aibutton
 import ais
@@ -62,7 +63,7 @@ def clean(v) -> list[dict]:
 
 def is_open(x: dict, link: str = "") -> bool:
     """Fehlt sie noch? Es zählt der Ort, an dem der Fall steht: Mit einem Beitrag in Discord das Forum, sonst genügt auch das Berichte-Repo."""
-    return not x["forum"] and (not x["repo"] or cs.DISCORD_LINK.fullmatch(link) is not None)
+    return not x["forum"] and (not x["repo"] or outlets.discord() and cs.DISCORD_LINK.fullmatch(link) is not None)
 
 
 def kind(x: dict) -> str:
@@ -187,7 +188,9 @@ class Out(signwin.Signing, tk.Toplevel):
         ticks = ttk.Frame(f)
         ticks.pack(side="bottom", fill="x", pady=(6, 0))
         self.var_forum, self.var_repo = tk.BooleanVar(self), tk.BooleanVar(self)
-        ttk.Checkbutton(ticks, text="steht im Forum", variable=self.var_forum, command=self.ticked).pack(side="left")
+        there = ttk.Checkbutton(ticks, text="steht im Forum", variable=self.var_forum, command=self.ticked)
+        if outlets.discord():
+            there.pack(side="left")
         self.chk_repo = ttk.Checkbutton(ticks, text="steht im Berichte-Repo", variable=self.var_repo, command=self.ticked)
         self.chk_repo.pack(side="left", padx=12)
         self.ticks = ticks
@@ -300,7 +303,7 @@ class Out(signwin.Signing, tk.Toplevel):
             self.btns = [ttk.Button(self.copies, text="📋 Kopieren" if len(parts) == 1 else f"📋 Nachricht {n}", style="Accent.TButton", command=lambda n=n: self.copy(n - 1)) for n in range(1, len(parts) + 1)]
             for b in self.btns:
                 b.pack(side="left", padx=(0, 6))
-        self.btn_files.pack(side="left", padx=(0, 6)) if self.files() else self.btn_files.pack_forget()
+        self.btn_files.pack(side="left", padx=(0, 6)) if self.files() and outlets.discord() else self.btn_files.pack_forget()
         self.btn_files.configure(state="disabled" if self.busy else "normal")
         for w, on in ((self.btn_repo, bool(self.no)), (self.chk_repo, bool(self.no) or self.var_repo.get())):
             if on != bool(w.winfo_manager()):
@@ -530,7 +533,7 @@ class Window(Out):
     def fields(self, f):
         app, s = self.app, self.app.scale
         app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Für Neues zu einem Fall, der schon gemeldet ist. Der Bericht und der Status bleiben, wie sie sind. Von selbst geht nichts hinaus.")).pack(fill="x", pady=(2, 6))
-        self.tree = app._tree(f, (("day", "Tag", 100, False), ("version", "Mod-Version", 110, False), ("kind", "Art", 110, False), ("text", "Text", 330, True), ("forum", "Im Forum", 90, False), ("repo", "Im Repo", 90, False)), sort=False, name="followups")
+        self.tree = app._tree(f, (("day", "Tag", 100, False), ("version", "Mod-Version", 110, False), ("kind", "Art", 110, False), ("text", "Text", 330, True), ("forum", "Im Forum" if outlets.discord() else "Weitergegeben", 90, False), ("repo", "Im Repo", 90, False)), sort=False, name="followups")
         self.tree.configure(height=3, selectmode="browse")
         self.tree.master.pack_configure(expand=False)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.picked())

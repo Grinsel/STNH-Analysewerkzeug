@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.256.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Neu unter ⚙ Einstellungen, „Meldungen“: „Discord benutzen“. Schaltest du es aus, meldest du nur noch im Berichte-Repo. Das Feld für den Link, die Schritte zum Kopieren und alle Hinweise auf Discord verschwinden. Deine vorhandenen Links bleiben erhalten."
+  ],
+  "en": [
+   "New under ⚙ Settings, “Messages”: “Use Discord”. If you switch it off, you only report to the report repo. The field for the link, the copying steps and all hints about Discord disappear. Your existing links are kept."
+  ],
+  "fi": [
+   "Uutta kohdassa ⚙ Asetukset, ”Viestit”: ”Käytä Discordia”. Jos poistat sen käytöstä, ilmoitat vain raporttirepoon. Linkkikenttä, kopiointivaiheet ja kaikki Discord-ohjeet katoavat. Olemassa olevat linkkisi säilyvät."
+  ]
+ },
+ {
   "version": "1.255.0",
   "datum": "30.12.2026",
   "de": [

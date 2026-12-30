@@ -19,6 +19,7 @@ import caseflow
 import cases as cs
 import flow
 import newgame
+import outlets
 import places
 import aibutton
 import ais
@@ -746,7 +747,7 @@ class Window(tk.Toplevel):
         now = self.typed()
         n, art = len(now["answer"]), now["art"]
         self.btn_copy.configure(state="normal" if n else "disabled")
-        self.lbl.configure(text=f"Antwort: {n} von {MOST} Zeichen." + (" Das ist zu lang für eine Nachricht in Discord." if n > MOST else "") if n else "")
+        self.lbl.configure(text=f"Antwort: {n} von {MOST} Zeichen." + (" Das ist zu lang für eine Nachricht in Discord." if n > MOST and outlets.discord() else "") if n else "")
         x = self.items[self.at] if 0 <= self.at < len(self.items) else {}
         self.btn_new.configure(state="disabled" if self.at < 0 and not now["q"] else "normal")      # das leere Formular ist schon offen
         self.btn_done.configure(text="Wieder öffnen" if x.get("done") else "✓ Beantwortet", state="normal" if now["q"] else "disabled")

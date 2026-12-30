@@ -14570,5 +14570,185 @@
  "Den Fall vom gelöschten Bericht lösen? Steht er auch in Discord, gilt er dort weiter als gemeldet. Sonst ist er wieder ein Entwurf.": {
   "en": "Detach the case from the deleted report? If it is on Discord too, it still counts as reported there. Otherwise it is a draft again.",
   "fi": "Irrotetaanko tapaus poistetusta raportista? Jos se on myös Discordissa, se on siellä edelleen ilmoitettu. Muuten se on taas luonnos."
+ },
+ "Beitrag von früher": {
+  "en": "Earlier post",
+  "fi": "Aiempi viesti"
+ },
+ "Bericht melden": {
+  "en": "Send the report",
+  "fi": "Lähetä raportti"
+ },
+ "Für den Bericht (English)": {
+  "en": "For the report (English)",
+  "fi": "Raporttiin (English)"
+ },
+ "Titel des Berichts": {
+  "en": "Title of the report",
+  "fi": "Raportin otsikko"
+ },
+ "Titel (englisch)": {
+  "en": "Title (English)",
+  "fi": "Otsikko (englanniksi)"
+ },
+ "leer = der Titel darüber. Berichte sind englisch": {
+  "en": "empty = the title above. Reports are in English",
+  "fi": "tyhjä = yllä oleva otsikko. Raportit ovat englanniksi"
+ },
+ "So sieht der Bericht aus": {
+  "en": "This is what the report looks like",
+  "fi": "Tältä raportti näyttää"
+ },
+ "Bitte auf Englisch schreiben, Berichte sind englisch. Texte aus dem Spiel in Anführungszeichen dürfen in deiner Sprache bleiben.": {
+  "en": "Please write in English, reports are in English. Texts from the game in quotation marks may stay in your language.",
+  "fi": "Kirjoita englanniksi, raportit ovat englanninkielisiä. Lainausmerkeissä olevat pelin tekstit saavat jäädä omalle kielellesi."
+ },
+ "Bitte auf Englisch schreiben oder selbst übersetzen, Berichte sind englisch. Texte aus dem Spiel in Anführungszeichen dürfen bleiben.": {
+  "en": "Please write in English or translate it yourself, reports are in English. Texts from the game in quotation marks may stay.",
+  "fi": "Kirjoita englanniksi tai käännä itse, raportit ovat englanninkielisiä. Lainausmerkeissä olevat pelin tekstit saavat jäädä."
+ },
+ "Noch deutsch. Berichte sind englisch, bitte umschreiben. Texte aus dem Spiel in Anführungszeichen dürfen bleiben:": {
+  "en": "Still German. Reports are in English, please rewrite. Texts from the game in quotation marks may stay:",
+  "fi": "Vielä saksaksi. Raportit ovat englanninkielisiä, kirjoita uudelleen. Lainausmerkeissä olevat pelin tekstit saavat jäädä:"
+ },
+ "Noch deutsch (Berichte sind englisch) – „🌐 Felder ins Englische“ klicken oder anpassen. Spieltexte in „…“ dürfen deutsch bleiben:": {
+  "en": "Still German (reports are in English) – click “🌐 Translate fields into English” or change it. Game texts in “…” may stay German:",
+  "fi": "Vielä saksaksi (raportit ovat englanninkielisiä) – napsauta ”🌐 Kentät englanniksi” tai muuta itse. Pelin tekstit merkeissä ”…” saavat jäädä saksaksi:"
+ },
+ "Zu diesem Fall gibt es noch keinen Bericht.": {
+  "en": "There is no report for this case yet.",
+  "fi": "Tästä tapauksesta ei ole vielä raporttia."
+ },
+ "↗ Alter Beitrag": {
+  "en": "↗ Old post",
+  "fi": "↗ Vanha viesti"
+ },
+ "Alten Beitrag öffnen": {
+  "en": "Open the old post",
+  "fi": "Avaa vanha viesti"
+ },
+ "Welche Tags der Bericht bekommt": {
+  "en": "Which tags the report gets",
+  "fi": "Mitkä tunnisteet raportti saa"
+ },
+ "Höchstens {} Tags je Bericht, „{}“ zählt mit. Bitte {} weniger.": {
+  "en": "At most {} tags per report, “{}” counts too. Please {} fewer.",
+  "fi": "Enintään {} tunnistetta raporttia kohti, ”{}” lasketaan mukaan. Poista {}."
+ },
+ "Vorschläge haben eigene Tags, hier geht es nur um Fehler.": {
+  "en": "Suggestions have their own tags, this is only about bugs.",
+  "fi": "Ehdotuksilla on omat tunnisteensa, tässä on kyse vain virheistä."
+ },
+ "im Repo:": {
+  "en": "in the repo:",
+  "fi": "repossa:"
+ },
+ "gibt es im Repo nicht": {
+  "en": "does not exist in the repo",
+  "fi": "ei ole repossa"
+ },
+ "von Entwicklern erbeten": {
+  "en": "requested by developers",
+  "fi": "kehittäjien pyytämä"
+ },
+ "Antwort auf Englisch": {
+  "en": "Answer in English",
+  "fi": "Vastaus englanniksi"
+ },
+ "Hier den Text des Entwicklers einfügen": {
+  "en": "Paste the developer's text here",
+  "fi": "Liitä kehittäjän teksti tähän"
+ },
+ "Gilt für das Werkzeug. Berichte bleiben englisch.": {
+  "en": "Applies to the tool. Reports stay in English.",
+  "fi": "Koskee työkalua. Raportit pysyvät englanninkielisinä."
+ },
+ "Tags für Berichte": {
+  "en": "Tags for reports",
+  "fi": "Raporttien tunnisteet"
+ },
+ "Danach richten sich Bericht und Vergleich. Das Werkzeug schlägt es nach dem Ort vor.": {
+  "en": "Report and comparison depend on it. The tool suggests it by the location.",
+  "fi": "Raportti ja vertailu määräytyvät sen mukaan. Työkalu ehdottaa sitä sijainnin perusteella."
+ },
+ "Öffentlich auf GitHub, zuerst mit einer Vorschau": {
+  "en": "Public on GitHub, with a preview first",
+  "fi": "Julkisesti GitHubissa, ensin esikatselu"
+ },
+ "Berichte sind englisch, bitte hier selbst übersetzen.": {
+  "en": "Reports are in English, please translate it here yourself.",
+  "fi": "Raportit ovat englanninkielisiä, käännä tässä itse."
+ },
+ "Steht noch nicht im Berichte-Repo.": {
+  "en": "Not in the report repo yet.",
+  "fi": "Ei ole vielä raporttirepossa."
+ },
+ "Diesen Nachtrag löschen?\n\n{}: {}{}\n\nWas schon im Repo steht, bleibt dort.": {
+  "en": "Delete this addendum?\n\n{}: {}{}\n\nWhat is already in the repo stays there.",
+  "fi": "Poistetaanko tämä lisäys?\n\n{}: {}{}\n\nRepossa jo oleva jää sinne."
+ },
+ "Den Fall von diesem Bericht lösen? Der Link wird aus dem Fall genommen, und er ist wieder ein Entwurf.\n\nIm Berichte-Repo ändert sich nichts.": {
+  "en": "Detach the case from this report? The link is removed from the case, and it is a draft again.\n\nNothing changes in the report repo.",
+  "fi": "Irrotetaanko tapaus tästä raportista? Linkki poistetaan tapauksesta, ja se on taas luonnos.\n\nRaporttirepossa mikään ei muutu."
+ },
+ "🌐 Ins Berichte-Repo melden …": {
+  "en": "🌐 Report to the report repo …",
+  "fi": "🌐 Ilmoita raporttirepoon …"
+ },
+ "Dieser Bericht ist noch nicht gemeldet. Klicke auf „🌐 Ins Berichte-Repo melden …“.": {
+  "en": "This report has not been sent yet. Click “🌐 Report to the report repo …”.",
+  "fi": "Tätä raporttia ei ole vielä lähetetty. Napsauta ”🌐 Ilmoita raporttirepoon …”."
+ },
+ "Kurz und auf Englisch, zum Weitergeben": {
+  "en": "Short and in English, for passing on",
+  "fi": "Lyhyesti ja englanniksi, jaettavaksi"
+ },
+ "Der Fall ist danach wieder ein Entwurf. Gibt es einen Beitrag von früher, gilt er weiter als gemeldet": {
+  "en": "The case is a draft again afterwards. If there is an earlier post, it still counts as reported",
+  "fi": "Tapaus on sen jälkeen taas luonnos. Jos siitä on aiempi viesti, se on edelleen ilmoitettu"
+ },
+ "Den Fall vom gelöschten Bericht lösen? Gibt es einen Beitrag von früher, gilt er weiter als gemeldet. Sonst ist er wieder ein Entwurf.": {
+  "en": "Detach the case from the deleted report? If there is an earlier post, it still counts as reported. Otherwise it is a draft again.",
+  "fi": "Irrotetaanko tapaus poistetusta raportista? Jos siitä on aiempi viesti, se on edelleen ilmoitettu. Muuten se on taas luonnos."
+ },
+ "Dein Name in älteren Berichten": {
+  "en": "Your name in older reports",
+  "fi": "Nimesi vanhemmissa raporteissa"
+ },
+ "Kopiert, aber noch nicht gesendet.": {
+  "en": "Copied, but not sent yet.",
+  "fi": "Kopioitu, mutta ei vielä lähetetty."
+ },
+ "Weitergegeben": {
+  "en": "Passed on",
+  "fi": "Välitetty"
+ },
+ "Bitte nur einen Fall auswählen. Jeder wird einzeln gemeldet, mit Vorschau.": {
+  "en": "Please select only one case. Each one is reported separately, with a preview.",
+  "fi": "Valitse vain yksi tapaus. Jokainen ilmoitetaan erikseen, esikatselun kanssa."
+ },
+ "Discord benutzen": {
+  "en": "Use Discord",
+  "fi": "Käytä Discordia"
+ },
+ "Aus: Gemeldet wird nur noch im Berichte-Repo, und niemand fragt nach einem Link. Vorhandene Links bleiben in deinen Fällen.": {
+  "en": "Off: reports only go to the report repo, and nobody asks for a link. Existing links stay in your cases.",
+  "fi": "Pois: raportit menevät vain raporttirepoon, eikä kukaan kysy linkkiä. Olemassa olevat linkit säilyvät tapauksissasi."
+ },
+ "🌐 Kopieren und Formular öffnen": {
+  "en": "🌐 Copy and open the form",
+  "fi": "🌐 Kopioi ja avaa lomake"
+ },
+ "Öffnet das Formular des Berichte-Repos im Browser. Dort „Suggestion“ wählen, einfügen und selbst abschicken": {
+  "en": "Opens the form of the report repo in the browser. Choose “Suggestion” there, paste it and send it yourself",
+  "fi": "Avaa raporttirepon lomakkeen selaimessa. Valitse siellä ”Suggestion”, liitä teksti ja lähetä se itse"
+ },
+ "Link zum Bericht:": {
+  "en": "Link to the report:",
+  "fi": "Linkki raporttiin:"
+ },
+ "Kopiert. Im Browser „Suggestion“ wählen, den Text einfügen (Strg + V) und selbst abschicken.": {
+  "en": "Copied. Choose “Suggestion” in the browser, paste the text (Ctrl + V) and send it yourself.",
+  "fi": "Kopioitu. Valitse selaimessa ”Suggestion”, liitä teksti (Ctrl + V) ja lähetä se itse."
  }
 }

@@ -40,6 +40,7 @@ PLACES = {
     "codexcli._run": (START, "codex.exe mit vollem Pfad: Version der Schalter, Stand der Anmeldung und die Probe der Sandbox, nie eine Anfrage"),
     "gui.App._run_codex": (START, "codex.exe mit den Grenzen aus codexcli.args, der Text geht über stdin, nie als Teil des Befehls"),
     "gui.App._run_claude": (START, "Claude Code mit den Grenzen aus guard.claude, der Text geht über stdin, nie als Teil des Befehls"),
+    "suggest.Window.to_form": (START, "feste Adresse: das Formular des Berichte-Repos, auf Klick. Der Text liegt nur in der Zwischenablage"),
     "standfolder.Place.open": (START, "öffnet den Ordner mit den gesicherten Stellaris-Ständen"),
     "standfolder.Place.move.end": (GONE, "Papierkorb: eigene Stände im alten Ordner, erst wenn jede Kopie geprüft ist"),
     "standfolder.copy": (GONE, "gibt der geprüften Kopie ihren Namen. Geht etwas schief, verschwinden nur die eben angelegten Kopien"),

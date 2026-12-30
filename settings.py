@@ -24,6 +24,7 @@ import lang
 import locate
 import look
 import newversion
+import outlets
 import pinwin
 import places
 import role
@@ -550,6 +551,7 @@ class Settings(tk.Toplevel):
         self.var_repo = self._switch(page, "Beim Start nach neuen Meldungen sehen", "Liest still die öffentliche Seite des Berichte-Repos und schickt nichts. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.", autosync.START)
         self.every = autosync.Choice(self.item(page, "Danach wieder nachsehen, alle", "Während einer Analyse wartet das Werkzeug damit. In deine Fälle kommt erst etwas, wenn du auf „🔄 Abgleichen“ klickst."), app)
         self.every.pack()
+        self.var_discord = self._switch(page, "Discord benutzen", "Aus: Gemeldet wird nur noch im Berichte-Repo, und niemand fragt nach einem Link. Vorhandene Links bleiben in deinen Fällen.", outlets.KEY, command=lambda: app.use_discord(bool(self.var_discord.get())))
         place = self.item(page, "Dein Name in Discord", "Ältere Berichte stehen unter diesem Namen im Berichte-Repo. Trägst du ihn ein, erkennt das Werkzeug sie als deine. Der Name geht nirgends hinaus.")
         self.var_nick = tk.StringVar(self, str(app.cfg.get(whose.NICK) or ""))
         e = ttk.Entry(place, textvariable=self.var_nick, width=26)

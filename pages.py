@@ -35,6 +35,7 @@ import loclang
 import modnews
 import nature
 import newgame
+import outlets
 import panes
 import proof
 import places
@@ -294,7 +295,8 @@ class ReportPage(stepkeys.StepKeys):
         self.var_full_title = tk.StringVar()
         ttk.Entry(tr, textvariable=self.var_full_title, state="readonly").pack(side="left", fill="x", expand=True)
         tip(ttk.Button(tr, text="📋", width=3, command=lambda: app.may_send() and app.copy_str(self.var_full_title.get())), "Titel kopieren").pack(side="left", padx=4)
-        ttk.Label(right, text="Suchwörter für die Duplikat-Suche im Forum", style="Muted.TLabel").pack(anchor="w", pady=(6, 0))
+        find = ttk.Label(right, text="Suchwörter für die Duplikat-Suche im Forum", style="Muted.TLabel")
+        find.pack(anchor="w", pady=(6, 0))
         sr = ttk.Frame(right)
         sr.pack(fill="x")
         self.var_search = tk.StringVar()
@@ -332,6 +334,7 @@ class ReportPage(stepkeys.StepKeys):
         self.init_keys(app)
         ttk.Checkbutton(st, text=f"⌨ Mit Taste {self.hotkey_name}", variable=self.var_hotkey,
                         command=self._toggle_hotkey).pack(side="left", padx=4)
+        app.outlets.add(find, sr, self.btn_forum, self.lbl_parts, self.part_btns, st)
         cs_row = ttk.Frame(right)
         cs_row.pack(fill="x", pady=(0, 4))
         ttk.Label(cs_row, text="Status des Falls:").pack(side="left")
@@ -341,20 +344,25 @@ class ReportPage(stepkeys.StepKeys):
         self.cmb_status.bind("<<ComboboxSelected>>", lambda e: self._status_chosen(self.cmb_status.current()))
         app.btns_talk.append(tip(ttk.Button(cs_row, text=devtalk.button(0), command=app.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten"))
         app.btns_talk[-1].pack(side="left", padx=(4, 0))
-        ttk.Label(cs_row, text="Link zum Beitrag:").pack(side="left", padx=(8, 0))
+        lbl = ttk.Label(cs_row, text="Link zum Beitrag:")
+        lbl.pack(side="left", padx=(8, 0))
         self.var_link = tk.StringVar()
         ent = ttk.Entry(cs_row, textvariable=self.var_link)
         ent.pack(side="left", fill="x", expand=True, padx=4)
         self.ent_link = ent
         ent.bind("<Return>", lambda e: tellrepo.after_forum(app))
         ent.bind("<FocusOut>", lambda e: self.link_entered())
-        tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen").pack(side="left")
+        there = tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen")
+        there.pack(side="left")
+        app.outlets.add(lbl, ent, there)
         about = ttk.Frame(right)                             # eigener Rahmen: Die Reihen darin dürfen kommen und gehen
         about.pack(fill="x", pady=(0, 4))
         fresh = ttk.Frame(about)
         fresh.pack(fill="x")
         tip(ttk.Checkbutton(fresh, text="Braucht ein neues Spiel", variable=app.var_new_game), "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte").pack(side="left")
-        tip(ttk.Checkbutton(fresh, text="Auch ins Berichte-Repo", variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get())), "Nach dem Eintragen des Links mit Enter öffnet sich die Vorschau. Gemeldet wird erst dort").pack(side="right")
+        too = tip(ttk.Checkbutton(fresh, text="Auch ins Berichte-Repo", variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get())), "Nach dem Eintragen des Links mit Enter öffnet sich die Vorschau. Gemeldet wird erst dort")
+        too.pack(side="right")
+        app.outlets.add(too)
         self.lbl_new_game = app._wrapped(ttk.Label(fresh, style="Muted.TLabel"))
         self.lbl_new_game.pack(side="left", fill="x", expand=True, padx=8)
         for v in (app.var_new_game, self.vars["save_start_version"]):
@@ -399,10 +407,12 @@ class ReportPage(stepkeys.StepKeys):
         tip(ttk.Button(right, text="📦  Paket-Ordner erstellen und öffnen", style="Accent.TButton", command=self.package),
             "Der Ordner enthält den Text und alle Anhänge").pack(fill="x", pady=(6, 0))
         tip(ttk.Button(right, text="🌐  Ins Berichte-Repo melden …", command=lambda: tellrepo.show(app)), "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben").pack(fill="x", pady=(4, 0))
-        app._wrapped(ttk.Label(right, style="Muted.TLabel",
+        how = app._wrapped(ttk.Label(right, style="Muted.TLabel",
                   text="Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → "
                        "Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → "
-                       "Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort.")).pack(fill="x", pady=4)
+                       "Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort."))
+        how.pack(fill="x", pady=4)
+        app.outlets.add(how)
         flow.stack(right, round(40 * app.scale))
         self.refresh_logs()
 
@@ -1282,7 +1292,7 @@ class ReportPage(stepkeys.StepKeys):
         app = self.app
         forum = cs.DISCORD_LINK.fullmatch(self._saved_link) is not None
         no = followup.issue(app, self._saved_link, app._report) if self.status not in cs.UNSENT else 0
-        on, lost = self.status not in cs.UNSENT and (forum or bool(no)), vanished.gone(app, no)      # auch ohne Beitrag in Discord
+        on, lost = self.status not in cs.UNSENT and (forum or bool(no) or not outlets.discord()), vanished.gone(app, no)      # auch ohne Beitrag in Discord
         there = statuspush.pending(app, app.case_id(create=False), self.status, no)
         if there and self._may is None:                      # still nachsehen, ohne Rechte dort gibt es den Knopf nicht
             self._may = False
@@ -1298,7 +1308,7 @@ class ReportPage(stepkeys.StepKeys):
             self.row_repo.pack_forget()
             return
         self.lbl_repo.configure(foreground=app.pal["warn"] if lost else "", text=f"⚠ {tr(f'Bericht Nr. {no} ist im Berichte-Repo gelöscht. Dorthin geht nichts mehr hinaus.')}" if lost else
-                                followup.join(f"✓ Im Berichte-Repo (Nr. {no})" if no and not forum else f"✓ Im Forum und im Repo (Nr. {no})" if no else "Steht im Forum. Auch ins Berichte-Repo?", f"Im Repo steht „{tr(there.theirs)}“." if there else ""))
+                                followup.join(f"✓ Im Berichte-Repo (Nr. {no})" if no and not (forum and outlets.discord()) else f"✓ Im Forum und im Repo (Nr. {no})" if no else "Steht im Forum. Auch ins Berichte-Repo?", f"Im Repo steht „{tr(there.theirs)}“." if there else ""))
         report, post = self.btns_there
         for b in (*[report] * (not lost), *[post] * forum, self.btn_undo, *[self.btn_status] * bool(there)) if no else (self.btn_repo,):
             b.pack(side="right", padx=(6, 0))
@@ -1620,9 +1630,9 @@ class ReportPage(stepkeys.StepKeys):
 
     def _show_package(self, folder: Path, r: rp.Report, big: list[str]):
         msg = f"Paket erstellt:\n{folder}"
-        if big:
+        if big and outlets.discord():
             msg += "\n\n" + self._big_note(big)
-        if len(r.parts()) > 1:
+        if len(r.parts()) > 1 and outlets.discord():
             msg += (f"\n\nDer Beitrag hat {len(r.parts())} Nachrichten. Das Forum hat eine Sperre von 5 s: "
                     "der Knopf für die nächste Nachricht wird nach dem Kopieren kurz gesperrt.")
         messagebox.showinfo("Bugreport", msg)

@@ -86,6 +86,7 @@ import lookup
 import logwin
 import look
 import logs
+import outlets
 import pages
 import pasted as paste_box
 import places
@@ -129,7 +130,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.255.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.256.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -147,6 +148,7 @@ DEFAULTS = {
     "log_dir": str(PARADOX / "logs"),
     "save_root": str(PARADOX / "save games"),
     "news_daily": None,          # einmal am Tag nach einer neuen Version sehen, nur im Paket. None = noch nicht gefragt, siehe newversion.started
+    "use_discord": True,         # siehe outlets.py
     "repo_too": True,            # nach Discord auch die Vorschau fürs Berichte-Repo öffnen (tellrepo.after_forum)
     "choose_level": False,       # allererster Start: erst die drei Karten (setupwin.Cards)
     "setup_seen": True,          # „Experte einrichten“ ging schon einmal auf. Wer „Experte“ schon benutzt, sieht es nicht von selbst
@@ -559,6 +561,7 @@ class App(tk.Tk):
         self.scale, self.restart = zoom.start(self), False   # vor der ersten Schrift
         widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
+        outlets.start(self.cfg)
         self._busy = False
         self._beside = None                                  # läuft gerade MIDAS? Dann ist nur die KI belegt, nicht der offene Fall
         self.engines_known = self.ollama_runs = self._no_model = False      # siehe aibutton.py
@@ -1119,6 +1122,7 @@ class App(tk.Tk):
         self.cmb_mode.pack(side="right")
         ttk.Label(top, text="Stufe:").pack(side="right", padx=(far, near))
         self.shelf = level.Shelf()                           # was es nur in „Experte“ gibt
+        self.outlets = level.Shelf()                         # was es nur mit Discord gibt
         bench_ = tip(ttk.Button(top, text="📊 Benchmarks", command=lambda: benchpage.show(self)), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung")
         bench_.pack(side="right")
         again = tip(ttk.Button(top, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen")
@@ -1215,6 +1219,7 @@ class App(tk.Tk):
         self.news_page = pages.NewsPage(self, self.page_news)
         self.text_page = textpage.TextPage(self, self.page_text)
         self.beginner = beginner.BeginnerPage(self)
+        self.show_outlets()
         self.spell = spell.Watch(self)
         for t in (self.txt_desc, *self.report_page.txt.values()):
             self.spell.text(t)
@@ -1720,6 +1725,27 @@ class App(tk.Tk):
     def _relabel_settings(self):
         if self._settings and self._settings.winfo_exists():
             self._settings.relabel()
+
+    def use_discord(self, on: bool):
+        """Einstellung „Discord benutzen“. Links in den Fällen bleiben, wie sie sind."""
+        if not on and self.key_owner:
+            self.key_owner.hotkey_off()
+        self.set_option(outlets.KEY, on)
+        outlets.use(on)
+        self.show_outlets()
+        tables.relabel()
+        self.refresh_cases()
+        self.cases_page.relabel()
+        self.cases_page.fill()
+        self.report_page.preview()
+        self.beginner.relabel()
+        self._relabel_settings()
+
+    def show_outlets(self):
+        self.outlets.show(outlets.discord())
+        self.report_page._repo_shown = ()
+        self.report_page.show_repo()
+        self.beginner.show_outlets()
 
     def set_repo_too(self, on: bool):
         """Haken „Auch ins öffentliche Berichte-Repo melden“, im Anfänger-Modus und im Bugreport derselbe."""

@@ -26,6 +26,7 @@ import caseflow
 import cases as cs
 import devtalk
 import online
+import outlets
 import places
 import pullcase
 import signin
@@ -382,7 +383,8 @@ class Window(tk.Toplevel):
         self.btn_tell = ttk.Button(bar, text="🌐 Melden …", command=self.tell, state="disabled")
         self.btn_tell.pack(side="left", padx=6)
         self.btn_all = ttk.Button(bar, text="🌐 Alle fehlenden melden …", command=self.tell_all, state="disabled")
-        self.btn_all.pack(side="left")
+        if outlets.discord():                                # meldet Fälle nach, die nur in Discord stehen
+            self.btn_all.pack(side="left")
         self.btn_files = ttk.Button(bar, command=self.files)      # nur, wenn bei einem Bericht noch Dateien fehlen
         self.lbl_rest = app._wrapped(ttk.Label(bar, style="Muted.TLabel"))
         self.lbl_rest.pack(side="left", fill="x", expand=True, padx=8)
@@ -654,7 +656,10 @@ class Window(tk.Toplevel):
     def tell(self):
         """Fall öffnen und die Vorschau zeigen. Gemeldet wird erst dort. Bei mehreren eine Liste mit allen."""
         import tellrepo
-        if len(marked := set(self.only.selection())) > 1:
+        if len(marked := set(self.only.selection())) > 1 and not outlets.discord():
+            self.told.configure(text="Bitte nur einen Fall auswählen. Jeder wird einzeln gemeldet, mit Vorschau.")
+            return
+        if len(marked) > 1:
             self.tell_all([c for c in self.posts() if c.id in marked])
             return
         if self.open_case():

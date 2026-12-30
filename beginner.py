@@ -22,6 +22,7 @@ import locate
 import myreports
 import nature
 import newversion
+import outlets
 import refuse
 import report as rp
 import settings
@@ -210,15 +211,19 @@ class BeginnerPage(ttk.Frame):
         row.pack(anchor="w", pady=(10, 0))
         self.btn_forum = ttk.Button(row, text="↗ stnh_bugs_forum in Discord öffnen", command=r.open_forum)     # Name je Fassung, siehe _show_where
         self.btn_forum.pack(side="left")
+        self.with_forum = [self.lbl_where, row]              # alles, was es nur mit Discord gibt
         ttk.Button(row, text="↗ Einladung zum Discord-Server", command=lambda: webbrowser.open(rp.INVITE)).pack(side="left", padx=8)
         row = ttk.Frame(p)
         row.pack(fill="x", pady=14)
         self.btn_step = ttk.Button(row, style="Accent.TButton", command=r.next_step)
         self.btn_step.pack(side="left", fill="x", expand=True, ipady=8)
         ttk.Button(row, text="↺ von vorn", command=r.reset_steps).pack(side="left", padx=8)
-        ttk.Checkbutton(p, text=f"⌨ Mit Taste {r.hotkey_name}", variable=r.var_hotkey, command=r._toggle_hotkey).pack(anchor="w")
-        ttk.Label(p, text="Fertig? Dann hier den Link zum Beitrag eintragen (in Discord: Rechtsklick auf den Beitrag → Link kopieren).",
-                  wraplength=wrap, justify="left").pack(anchor="w", pady=(18, 2))
+        key = ttk.Checkbutton(p, text=f"⌨ Mit Taste {r.hotkey_name}", variable=r.var_hotkey, command=r._toggle_hotkey)
+        key.pack(anchor="w")
+        ask = ttk.Label(p, text="Fertig? Dann hier den Link zum Beitrag eintragen (in Discord: Rechtsklick auf den Beitrag → Link kopieren).",
+                  wraplength=wrap, justify="left")
+        ask.pack(anchor="w", pady=(18, 2))
+        self.with_forum += [row, key, ask]
         row = ttk.Frame(p)
         row.pack(fill="x")
         self.btn_finish = ttk.Button(row, text="✓ Fertig", style="Accent.TButton", command=self.finish)
@@ -230,12 +235,16 @@ class BeginnerPage(ttk.Frame):
         ent.bind("<FocusOut>", lambda e: (r.link_entered(), self._show_link()))
         self.lbl_link = ttk.Label(p, justify="left", wraplength=wrap)      # direkt am Feld: Was fehlt, und wie sieht ein richtiger aus?
         self.lbl_link.pack(anchor="w", pady=(2, 0))
+        self.with_forum += [row, self.lbl_link]
         self.row_whose = whose.Row(p, app, self.lbl_link, wrap=wrap, corrected=ent.focus_set)
         r.var_link.trace_add("write", lambda *_: self.lbl_link.configure(text=""))
         self.chk_repo = ttk.Checkbutton(p, text=tellrepo.TOO, variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get()))
         self.chk_repo.pack(anchor="w", pady=(10, 0))
         ttk.Label(p, text=tellrepo.ABOUT, style="Muted.TLabel", wraplength=wrap, justify="left").pack(anchor="w", padx=(24, 0))
-        ttk.Button(p, text="🌐 Ohne Discord: nur ins Berichte-Repo melden …", command=lambda: tellrepo.show(app)).pack(anchor="w", pady=(8, 0))
+        self.btn_tell = ttk.Button(p, text="🌐 Ohne Discord: nur ins Berichte-Repo melden …", command=lambda: tellrepo.show(app))
+        self.btn_tell.pack(anchor="w", pady=(8, 0))
+        self.with_forum.append(self.chk_repo)
+        app.outlets.add(*self.with_forum)
         self.lbl_done = ttk.Label(p, style="Head.TLabel")
         self.lbl_done.pack(anchor="w", pady=8)
         self.row_talk = ttk.Frame(p)                         # kommt erst, wenn der Fall gemeldet ist
@@ -412,6 +421,17 @@ class BeginnerPage(ttk.Frame):
         self.btn_newer.configure(text=f"⬆ Neue Version {version}")
         self.btn_newer.pack(side="right", padx=(0, 6)) if version else self.btn_newer.pack_forget()
 
+    def show_outlets(self):
+        """Ohne Discord ist das Melden im Berichte-Repo der Hauptknopf."""
+        self.btn_tell.configure(style="TButton" if outlets.discord() else "Accent.TButton")
+        self._label()
+
+    def sent_off(self) -> bool:
+        """Ist der Bericht draußen? Ohne Discord zählt der Bericht im Repo, ein Beitrag von früher auch."""
+        app = self.app
+        link = app.report_page._saved_link
+        return app.reported and (outlets.discord() or bool(cs.DISCORD_LINK.fullmatch(link)) or bool(followup.issue(app, link, app._report)))
+
     def _show_where(self):
         """Schritte für Discord mit dem richtigen Forum."""
         public = self.app.report_page.public
@@ -451,8 +471,9 @@ class BeginnerPage(ttk.Frame):
         app = self.app
         app.report_page.link_entered()
         self.row_whose.look()
-        if not app.reported or self.row_whose.shown and app._belongs != whose.OTHER:
-            self._show_link(done=True)
+        if not self.sent_off() or self.row_whose.shown and app._belongs != whose.OTHER:
+            if outlets.discord():
+                self._show_link(done=True)
             refuse.why(app, UNSENT)
             return
         case = app.case_id()

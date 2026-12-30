@@ -23,6 +23,7 @@ import attach
 import cases as cs
 import followup
 import nature
+import outlets
 import places
 import proof
 import pullcase
@@ -462,7 +463,7 @@ def after_forum(app) -> bool:
     """Der Link zum Beitrag in Discord ist eingetragen: jetzt die Vorschau, wenn der Tester das will. Gemeldet wird erst mit dem Klick darin. Ergebnis: Ist sie offen?"""
     page = app.report_page
     page.link_entered()
-    if not app.cfg.get("repo_too", True) or not cs.DISCORD_LINK.fullmatch(page._saved_link) or page.status in cs.UNSENT or followup.issue(app, page._saved_link, app._report) and (app._belongs == whose.OTHER or not whose.strange(app, app.case_id())):
+    if not outlets.discord() or not app.cfg.get("repo_too", True) or not cs.DISCORD_LINK.fullmatch(page._saved_link) or page.status in cs.UNSENT or followup.issue(app, page._saved_link, app._report) and (app._belongs == whose.OTHER or not whose.strange(app, app.case_id())):
         return False
     return show(app, closing=True) is not None
 

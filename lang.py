@@ -133,8 +133,39 @@ def _fill(target: str, values: list[str]) -> str:
     return re.sub(r"\{(\d?)\}", lambda m: values[int(m.group(1))] if m.group(1) else next(it, ""), target)
 
 
+_swaps: dict[str, str] = {}                              # deutscher Text -> anderer deutscher Text, siehe outlets.py
+_swap_rules: list[tuple[re.Pattern, str]] = []
+
+
+def swap(words: dict[str, str]) -> None:
+    """Diese Texte erscheinen ab jetzt anders, in jeder Sprache. {} steht für beliebigen Text. Alles Sichtbare wird neu beschriftet."""
+    if words == _swaps:
+        return
+    _swaps.clear()
+    _swaps.update(words)
+    _swap_rules[:] = [(re.compile("(.*?)".join(re.escape(p) for p in de.split("{}")), re.S), new) for de, new in words.items() if "{}" in de]
+    _cache.clear()
+    if _shown:
+        switch(current)
+
+
+def _other(text: str) -> str:
+    core = text.strip()
+    if core in _swaps:
+        return text.replace(core, _swaps[core], 1)
+    for rx, new in _swap_rules:
+        if m := rx.fullmatch(core):
+            return text.replace(core, _fill(new, list(m.groups())), 1)
+    for sep in ("\n", " · "):
+        if sep in core and (parts := [_other(p) for p in core.split(sep)]) != core.split(sep):
+            return text.replace(core, sep.join(parts), 1)
+    return text
+
+
 def tr(text, depth: int = 0) -> str:
     """Deutscher Text -> gewählte Sprache."""
+    if _swaps and depth == 0 and isinstance(text, str) and len(text) <= 6000:
+        text = _other(text)
     if current == "de" or not isinstance(text, str) or not re.search(r"[^\W\d_]{2}", text) or len(text) > 6000:
         return text
     key = (current, text)
