@@ -8,6 +8,7 @@ from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
+import gui  # noqa: E402
 import planlists as pl  # noqa: E402
 import testplan as tp  # noqa: E402
 from appcase import AppCase  # noqa: E402
@@ -155,6 +156,9 @@ class Folder(unittest.TestCase):
 class Overview(AppCase):
     def setUp(self):
         super().setUp()
+        self.fill_folder()
+
+    def fill_folder(self):
         self.root = self.app.CASES.parent
         self.folder = self.root / pl.FOLDER
         self.folder.mkdir()
@@ -172,6 +176,7 @@ class Overview(AppCase):
     def open_at(self, wide, high):
         s = self.app.scale
         self.win.minsize(1, 1)
+        self.win.maxsize(6000, 6000)                         # der Bildschirm bei GitHub ist klein
         self.win.geometry(f"{int(wide * s)}x{int(high * s)}")
         self.win.deiconify()
         self.settle()
@@ -341,6 +346,24 @@ class Overview(AppCase):
             side._which = None
             side.usual()
             self.assertNotIn(win.LISTS[across], self.app.cfg)
+
+
+class Large(AppCase):
+    """Vergrößerung 2,472 wie bei Spock."""
+
+    def setUp(self):
+        def start(app):
+            app.tk.call("tk", "scaling", 2.472 * 96 / 72)
+            app.natural, app.zoom = 2.472, 100
+            return 2.472
+        self.addCleanup(lambda: self.app.tk.call("tk", "scaling", gui.zoom._natural[0] if gui.zoom._natural else 1.333))
+        with mock.patch.object(gui.zoom, "start", start):
+            super().setUp()
+        Overview.fill_folder(self)
+        self.assertEqual(self.app.scale, 2.472)
+
+    settle, open_at, both, drag = Overview.settle, Overview.open_at, Overview.both, Overview.drag
+    test_both_borders_hold_in_every_shape = Overview.test_both_borders_hold_in_every_shape
 
 
 if __name__ == "__main__":

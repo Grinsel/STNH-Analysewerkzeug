@@ -15271,10 +15271,6 @@
   "en": "Rename or remove the selected list",
   "fi": "Nimeä valittu lista uudelleen tai poista se"
  },
- "Plan der Entwickler, öffentlich": {
-  "en": "Developers’ plan, public",
-  "fi": "Kehittäjien suunnitelma, julkinen"
- },
  "aus „Mod-Versionen“": {
   "en": "from “Mod versions”",
   "fi": "välilehdeltä ”Modiversiot”"
@@ -15290,10 +15286,6 @@
  "neuer Stand": {
   "en": "new version",
   "fi": "uusi versio"
- },
- "liegt im Ordner, noch nicht geladen": {
-  "en": "in the folder, not loaded yet",
-  "fi": "kansiossa, ei vielä ladattu"
  },
  "Eigene Punkte": {
   "en": "My own points",
@@ -15354,5 +15346,13 @@
  "Liste entfernt. Der alte Stand liegt in {}.": {
   "en": "List removed. The old state is in {}.",
   "fi": "Lista poistettu. Vanha tila on tiedostossa {}."
+ },
+ "Plan der Entwickler": {
+  "en": "Developers’ plan",
+  "fi": "Kehittäjien suunnitelma"
+ },
+ "noch nicht geladen": {
+  "en": "not loaded yet",
+  "fi": "ei vielä ladattu"
  }
 }

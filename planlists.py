@@ -210,7 +210,7 @@ class Panel(ttk.Frame):
         self.btn_more.configure(menu=self.btn_more.menu)
         tip(self.btn_more, "Die markierte Liste umbenennen oder entfernen").pack(side="left")
         flow.Wrap(self.bar, s)
-        self.tree = app._tree(self, (("name", "Liste", 200, True), ("n", "Geprüft", 100, False)), sort=False, wide=False, name="plan-lists")
+        self.tree = app._tree(self, (("name", "Liste", 200, True), ("n", "Geprüft", 118, False)), sort=False, wide=False, name="plan-lists")
         self.tree.configure(show="tree", selectmode="browse", style="Lists.Treeview", height=3)
         self.tree.column("#0", width=int(46 * s), minwidth=int(46 * s), stretch=False)
         self.tree.log_ids = True                             # Namen von Listen sind getippter Text
@@ -237,7 +237,7 @@ class Panel(ttk.Frame):
         empires = {p["empire"] for p in points}
         if x["kind"] == FILE:
             return f"{tr('Datei')} · {next(iter(empires)) if len(empires) == 1 and any(empires) else x['key']}"
-        return tr({PLAN: "Plan der Entwickler, öffentlich", NEWS: "aus „Mod-Versionen“", OWN: "nur für dich", OLD: "aus der Zeit vor den Listen"}[x["kind"]])
+        return tr({PLAN: "Plan der Entwickler", NEWS: "aus „Mod-Versionen“", OWN: "nur für dich", OLD: "aus der Zeit vor den Listen"}[x["kind"]])
 
     def signature(self) -> tuple:
         """Woran sich zeigt, ob sich im Ordner etwas getan hat."""
@@ -255,7 +255,7 @@ class Panel(ttk.Frame):
             t.insert("", "end", iid=x["id"], image=self._boxes[x["on"]], tags=("on" if x["on"] else "off",),
                      values=(f"{tr(x['name'])}\n{self.about(x, points)}", "↻ " + tr("neuer Stand") if self.newer(x) else tr(f"{done} von {len(points)}")))
         for f in self.fresh():
-            t.insert("", "end", iid="file:" + f.name, image=self._boxes[False], tags=("off",), values=(f"{f.name}\n{tr('liegt im Ordner, noch nicht geladen')}", tr("neu")))
+            t.insert("", "end", iid="file:" + f.name, image=self._boxes[False], tags=("off",), values=(f"{f.name}\n{tr('noch nicht geladen')}", tr("neu")))
         t.selection_set([i for i in chosen if t.exists(i)])
         t.yview_moveto(at)
         self.look_more()
