@@ -429,7 +429,7 @@ class ReportPage(stepkeys.StepKeys):
         self.refresh_logs()
 
     LINES = 8                                                # so viele Zeilen des Beitrags sind immer zu sehen
-    _sharing = None
+    _sharing, _high = None, 0
 
     def _share_soon(self):
         if self._sharing is None:
@@ -441,6 +441,8 @@ class ReportPage(stepkeys.StepKeys):
         f, need = self.right_, self.more.body.winfo_reqheight()
         if f.winfo_height() <= 1:
             return
+        # Mit Rollbalken ist der Inhalt schmaler und darum etwas höher als ohne. Ohne Spielraum käme und ginge der Balken ohne Ende
+        self._high = need = self._high if need < self._high < need + 40 * self.app.scale else need
         def pads(w):                                         # Tk liefert eine Zahl, ein Paar oder Text
             p = w.grid_info()["pady"]
             return [int(str(x)) for x in f.tk.splitlist(p if isinstance(p, tuple) else str(p))]
