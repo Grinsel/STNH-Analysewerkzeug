@@ -14854,5 +14854,97 @@
  "Kopiert. Jetzt bei der KI einfügen (Strg + V).": {
   "en": "Copied. Now paste it into the AI (Ctrl + V).",
   "fi": "Kopioitu. Liitä se nyt tekoälylle (Ctrl + V)."
+ },
+ "🧪 Testpool …": {
+  "en": "🧪 Test pool …",
+  "fi": "🧪 Testipooli …"
+ },
+ "Testpool": {
+  "en": "Test pool",
+  "fi": "Testipooli"
+ },
+ "Wer testet gerade welchen Punkt? Punkte nehmen und Ergebnisse senden, immer mit Vorschau": {
+  "en": "Who is testing which point right now? Take points and send results, always with a preview",
+  "fi": "Kuka testaa mitäkin kohtaa juuri nyt? Ota kohtia ja lähetä tuloksia, aina esikatselun kanssa"
+ },
+ "Punkte aus den Plänen der Entwickler. Sag den anderen, was du testest. Niemand wird ausgesperrt, zwei Ergebnisse schaden nicht. Nach 14 stillen Tagen ist ein Punkt wieder frei.": {
+  "en": "Points from the plans of the developers. Tell the others what you are testing. Nobody is locked out, two results do no harm. After 14 quiet days a point is free again.",
+  "fi": "Kohtia kehittäjien suunnitelmista. Kerro muille, mitä testaat. Ketään ei suljeta pois, kaksi tulosta ei haittaa. 14 hiljaisen päivän jälkeen kohta on taas vapaa."
+ },
+ "🌐 Öffentlich senden": {
+  "en": "🌐 Send publicly",
+  "fi": "🌐 Lähetä julkisesti"
+ },
+ "✋ Ich teste das": {
+  "en": "✋ I test this",
+  "fi": "✋ Minä testaan tämän"
+ },
+ "↩ Zurückgeben": {
+  "en": "↩ Give back",
+  "fi": "↩ Palauta"
+ },
+ "Abschließen": {
+  "en": "Close it",
+  "fi": "Päätä"
+ },
+ "Ergebnisse aus meinem Testplan": {
+  "en": "Results from my test plan",
+  "fi": "Tulokset testisuunnitelmastani"
+ },
+ "Doch nicht": {
+  "en": "Never mind",
+  "fi": "Ei sittenkään"
+ },
+ "Nur freie Punkte": {
+  "en": "Only free points",
+  "fi": "Vain vapaat kohdat"
+ },
+ "↻ Neu laden": {
+  "en": "↻ Reload",
+  "fi": "↻ Lataa uudelleen"
+ },
+ "Wer und was": {
+  "en": "Who and what",
+  "fi": "Kuka ja mitä"
+ },
+ "frei": {
+  "en": "free",
+  "fi": "vapaa"
+ },
+ "vergeben": {
+  "en": "taken",
+  "fi": "varattu"
+ },
+ "getestet": {
+  "en": "tested",
+  "fi": "testattu"
+ },
+ "abgeschlossen": {
+  "en": "closed",
+  "fi": "päätetty"
+ },
+ "Unter Plan": {
+  "en": "Under plan",
+  "fi": "Suunnitelman alle"
+ },
+ "Schreibe unter Plan Nr. {} …": {
+  "en": "Writing under plan no. {} …",
+  "fi": "Kirjoitan suunnitelman nro {} alle …"
+ },
+ "Diese Zeilen öffentlich unter den Plan schreiben, unter deinem GitHub-Namen? Hast du dort schon einen Kommentar des Werkzeugs, kommen sie dort dazu, und niemand bekommt eine Nachricht.": {
+  "en": "Write these lines publicly under the plan, under your GitHub name? If you already have a comment by the tool there, they are added to it, and nobody gets a message.",
+  "fi": "Kirjoitetaanko nämä rivit julkisesti suunnitelman alle GitHub-nimelläsi? Jos siellä on jo työkalun kommenttisi, ne lisätään siihen, eikä kukaan saa ilmoitusta."
+ },
+ "Du hast noch nicht gesendet. Trotzdem schließen?": {
+  "en": "You have not sent yet. Close anyway?",
+  "fi": "Et ole vielä lähettänyt. Suljetaanko silti?"
+ },
+ "GitHub hat die Kommentare nicht vollständig geschickt. Bitte später noch einmal versuchen.": {
+  "en": "GitHub did not send the comments completely. Please try again later.",
+  "fi": "GitHub ei lähettänyt kommentteja kokonaan. Yritä myöhemmin uudelleen."
+ },
+ "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": {
+  "en": "There are more comments under this report than the tool can look through.",
+  "fi": "Tämän raportin alla on enemmän kommentteja kuin työkalu pystyy käymään läpi."
  }
 }

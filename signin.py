@@ -65,12 +65,12 @@ class _Never(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def send(url: str, data: dict | None = None, token: str = "", form: bool = False, many: bool = False) -> tuple[int, dict | list]:
-    """(Antwort, Inhalt). form: als Formular statt als JSON, so will es die Anmeldung. many: Die Antwort ist eine Liste, sonst kommt ein leeres {} zurück."""
+def send(url: str, data: dict | None = None, token: str = "", form: bool = False, many: bool = False, method: str = "") -> tuple[int, dict | list]:
+    """(Antwort, Inhalt). form: als Formular statt als JSON, so will es die Anmeldung. many: Die Antwort ist eine Liste, sonst kommt ein leeres {} zurück. method: sonst GET oder, mit data, POST."""
     most = PAGE if many else MOST
     head = {"Accept": "application/json" if form else "application/vnd.github+json", "User-Agent": "ARGUS"} | ({"Authorization": f"Bearer {token}"} if token else {})
     body = None if data is None else urllib.parse.urlencode(data).encode() if form else json.dumps(data).encode("utf-8")
-    req = urllib.request.Request(url, data=body, headers=head | ({} if form or data is None else {"Content-Type": "application/json"}))
+    req = urllib.request.Request(url, data=body, headers=head | ({} if form or data is None else {"Content-Type": "application/json"}), method=method or None)
     try:
         with urllib.request.build_opener(_Never).open(req, timeout=30) as r:
             code, raw = r.status, r.read(most)
@@ -224,12 +224,12 @@ class Account:
         self.sign_out()
         raise SignIn(WHY["bad_refresh_token"])
 
-    def ask(self, url: str, data: dict | None = None, many: bool = False) -> dict | list:
+    def ask(self, url: str, data: dict | None = None, many: bool = False, method: str = "") -> dict | list:
         if not any(url == x or url.startswith(x + "/") for x in OURS) or "/." in url:      # der Zugang geht nie woandershin
             raise NotThere("Diese Adresse gehört zu keinem der beiden Repos.")
         if data and role.told("\n".join(str(x) for x in data.values())):      # Name oder Adresse des Entwicklungsstands gehen nie hinaus
             raise Refused(role.SECRET)
-        code, d = send(url, data, self._token(), **({"many": True} if many else {}))
+        code, d = send(url, data, self._token(), **({"many": True} if many else {}), **({"method": method} if method else {}))
         if code in (200, 201):
             return d
         if code == 401:
@@ -273,6 +273,22 @@ class Account:
 
     def comment(self, no: int, text: str) -> None:
         self.ask(f"{API}/issues/{int(no)}/comments", {"body": text})
+
+    def comments(self, no: int) -> list[dict]:
+        """Alle Kommentare unter einem Bericht, frisch von GitHub, die ältesten zuerst."""
+        out: list[dict] = []
+        for page in range(1, PAGES + 1):
+            got = self.ask(f"{API}/issues/{int(no)}/comments?per_page=100&page={page}", many=True)
+            if not isinstance(got, list):
+                raise NotThere("GitHub hat die Kommentare nicht vollständig geschickt. Bitte später noch einmal versuchen.")
+            out += [x for x in got if isinstance(x, dict)]
+            if len(got) < 100:
+                return out
+        raise NotThere("Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.")
+
+    def edit(self, comment: int, text: str) -> None:
+        """Einen eigenen Kommentar ändern. Welcher das sein darf, entscheidet pool.own."""
+        self.ask(f"{API}/issues/comments/{int(comment)}", {"body": text}, method="PATCH")
 
     def report(self, title: str, body: str, api: str = API) -> int:
         """Bericht anlegen. Ergebnis: seine Nummer."""

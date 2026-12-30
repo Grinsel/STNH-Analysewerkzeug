@@ -114,7 +114,7 @@ PLACES = {
     "pullcase._OnlyGithub": (NET, "lässt keine Weiterleitung auf eine fremde Seite zu"),
     "pullcase.measure": (NET, "fragt die Größe eines Anhangs bei GitHub, Adressen vorher geprüft (pullcase.SAFE)"),
     "signin._Never": (NET, "folgt keiner Weiterleitung, sonst ginge der Zugang mit"),
-    "signin.send": (NET, "Anmeldung bei GitHub und Anfragen an die beiden Repos von Spock (signin.OURS), nur auf Klick (signin.Account.ask prüft die Adresse)"),
+    "signin.send": (NET, "Anmeldung bei GitHub und Anfragen an die beiden Repos von Spock (signin.OURS), nur auf Klick (signin.Account.ask prüft die Adresse). Geändert wird dort nur der eigene Kommentar im Testpool (pool.own)"),
     # Löschen und Verschieben
     "activity.Log._write": (GONE, "alte eigene Protokolle in debug/_laeufe"),
     "bench.Run.save": (GONE, "ersetzt das eigene Ergebnis, erst vollständig geschrieben"),

@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.264.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Neu im Testplan: „🧪 Testpool …“. Dort siehst du, wer welchen Punkt aus den Plänen der Entwickler testet. Du kannst Punkte nehmen und zurückgeben und deine Ergebnisse senden, immer mit Vorschau. Das Werkzeug führt dafür je Plan einen einzigen Kommentar von dir und ergänzt ihn."
+  ],
+  "en": [
+   "New in the test plan: “🧪 Test pool …”. There you see who is testing which point from the plans of the developers. You can take points and give them back and send your results, always with a preview. The tool keeps one single comment of yours per plan for this and adds to it."
+  ],
+  "fi": [
+   "Uutta testisuunnitelmassa: ”🧪 Testipooli …”. Siellä näet, kuka testaa mitäkin kohtaa kehittäjien suunnitelmista. Voit ottaa ja palauttaa kohtia ja lähettää tuloksesi, aina esikatselun kanssa. Työkalu pitää sitä varten yhtä kommenttiasi suunnitelmaa kohti ja täydentää sitä."
+  ]
+ },
+ {
   "version": "1.263.0",
   "datum": "30.12.2026",
   "de": [

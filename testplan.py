@@ -26,6 +26,7 @@ import followup
 import newgame
 import online
 import panes
+import pool
 import report as rp
 import retested
 import touch
@@ -40,7 +41,7 @@ STATES = {OPEN: "offen", OK: "✓ in Ordnung", BUG: "✗ Fehler", SKIP: "– nic
 TODO = (OPEN, LATER)
 NO_EMPIRE = "Ohne Reich"
 FIELDS = ("no", "title", "empire", "steps", "expect", "wrong")
-MORE = ("head", "note", "when", "case", "made", "id", "plan", "linked", "was", "turned", "since", "said")      # linked: Kennung des Falls. Danach, was dieser Punkt dort geändert hat: Status vorher und neu, Version des Nachtests davor, Kennung des Nachtests
+MORE = ("head", "note", "when", "case", "made", "id", "plan", "linked", "was", "turned", "since", "said", "pooled")      # linked: Kennung des Falls. Danach, was dieser Punkt dort geändert hat: Status vorher und neu, Version des Nachtests davor, Kennung des Nachtests. pooled: so ging das Ergebnis zuletzt in den Testpool
 CASE_ID = re.compile(r"\d{4}-\d\d-\d\d_\d{6}")
 
 POINT = re.compile(r"\s*[-*•]?\s*\[([ xX])\]\s*(.*)")
@@ -236,7 +237,7 @@ class Plan:
         keep = self.file.with_name(f"testplan_{time.strftime('%Y%m%d_%H%M%S')}.json")
         caseflow.write(keep, {"points": self.points, "texts": self.texts})
         for p in self.points:
-            p.update(state=OPEN, note="", when="", case="", made="", was="", turned="", since="", said="")      # verknüpft bleibt er
+            p.update(state=OPEN, note="", when="", case="", made="", was="", turned="", since="", said="", pooled="")      # verknüpft bleibt er
         self.save()
         return keep.name
 
@@ -321,6 +322,7 @@ class Window(tk.Toplevel):
         ttk.Button(more, text="Alles wieder offen", command=self.reopen).pack(side="left")
         self.btn_plans = tip(ttk.Button(more, text="🌐 Pläne der Entwickler …", command=lambda: online.Plans(self)), "Holt offene Testpläne von der Seite des Berichte-Repos, nur lesend")
         self.btn_plans.pack(side="right")
+        tip(ttk.Button(more, text="🧪 Testpool …", command=lambda: pool.show(self)), "Wer testet gerade welchen Punkt? Punkte nehmen und Ergebnisse senden, immer mit Vorschau").pack(side="right", padx=6)
         ttk.Button(top, text="Schließen", command=self.close).pack(side="right", before=top.pack_slaves()[2])      # oben, damit unten kein Platz wegfällt und niemand es statt eines Ergebnisses trifft
         flow.Wrap(top, s)                                    # im schmalen Fenster brechen die Reihen um
         flow.Wrap(more, s)
