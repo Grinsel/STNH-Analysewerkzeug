@@ -81,9 +81,6 @@ class Panel(ttk.Frame):
         self.tree = app._tree(self, self.COLUMNS, name="mods", picks=("kind",), wide=False)
         self.tree.log_ids = True                             # Pfade und Namen gehören nicht ins Protokoll
         self.tree.configure(height=4)
-        hold = self.tree.master                              # lange Pfade sollen das Fenster nicht breiter machen, der ganze steht unter der Tabelle
-        hold.configure(width=int(740 * s), height=int(170 * s))
-        hold.pack_propagate(False)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look())
         self.tree.bind("<ButtonRelease-1>", self._clicked, add="+")
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_column(e.x) == "#2" and self.tree.identify_row(e.y) and self.name_it(), add="+")
