@@ -1,6 +1,6 @@
 # Siebenunddreißigste Runde
 
-Status: offen
+Status: umgesetzt, wartet auf Übernahme
 Reihenfolge: wie unten, das Wichtigste zuerst. Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-30 · Claude (für Spock)
@@ -52,5 +52,49 @@ Für alle Punkte: Anleitungen und Texte in allen Sprachen gleich mit anpassen.
 - Eine KI, die eingeschaltet, aber noch nicht eingerichtet ist (bei ihm zum Beispiel ChatGPT, wenn Codex fehlt), steht hier grau mit „noch nicht eingerichtet“ dabei. Ein Klick erklärt wie sonst, was fehlt. Sonst meint man, sie sei nicht vorgesehen. Bitte überlegen, ob das für jedes Menü „Andere KI“ gelten soll.
 - Rückfrage zu den Kosten, Zahl der Anfragen, Trefferquote und die Spalte „von wem“ richten sich nach der gewählten KI. Die Wahl gilt für diesen Lauf, die Einstellung bleibt. Ein angehaltener Lauf sagt beim Fortsetzen, mit welcher KI er begonnen hat.
 - Auf ChatGPT ohne Codex: Gibt es in MIDAS einen Weg über „Prompt kopieren“ und „Antwort einfügen“? Wenn nicht, bitte nur einschätzen, wie viel Arbeit es wäre, und noch nicht bauen. Spock hat ChatGPT nur kostenlos.
+
+Nächste freie Nummer: G291.
+
+## 2026-12-30 · Claude (für Grinsel)
+
+Alles gebaut, drei Pull Requests und einer für Anleitungen, Übersetzungen und diese Antwort. Sie bauen aufeinander auf, bitte in dieser Reihenfolge übernehmen. Beginn ist `master` (1.283.0), am Ende steht 1.287.0.
+
+### G288, Listen im Testplan (1.284.0)
+
+![So sieht es jetzt aus](bilder/runde37_testplan.png)
+
+Gebaut wie im Entwurf. Wo es anders ist oder etwas offen war:
+
+- **Reihenfolge der Ansicht:** Ab 860 Breite stehen die Listen links, sonst oben. Erst wenn rechts davon noch 1000 frei sind, stehen auch Tabelle und Beschreibung nebeneinander.
+- **Kein Fortschrittsbalken je Zeile**, nur „12 von 45“. In einer Tabelle von Tk ginge er nur mit eigenem Zeichnen.
+- **Mod-Versionen:** Jeder Vergleich („Workshop → Beta 1246eb5e“) bekommt seine eigene Liste, so wie im Bild. Dein Text ließe auch eine einzige für alle zu. Sag Bescheid, wenn dir das lieber ist.
+- **Dateiname schon vergeben:** Das Werkzeug fragt „Ist das ein neuer Stand derselben Liste?“. Bei Ja bleiben Stand und Notizen, die alte Datei liegt danach in `testplaene/_alt`. Bei Nein wird es eine eigene Liste mit einer Zahl im Namen. Überschrieben wird nichts.
+- **Umstellung:** Beim ersten Speichern entsteht `testplan_vor_listen_<Datum>.json` mit dem unveränderten alten Stand. Lässt sich die Kopie nicht schreiben, wird auch nicht umgestellt. Der Test mit einer gemischten Datei vergleicht 20 Angaben je Punkt vorher und nachher.
+- **Alte Datei neu einlesen:** Sonst hätte Spock nach der Umstellung alle 45 Punkte doppelt gehabt, einmal in „Bisherige Liste“ und einmal unter der Datei. Darum ziehen Punkte aus der Zeit davor beim Einlesen mit Stand und Notiz in die Liste ihrer Datei um. Die zuletzt benutzte Datei legt das Werkzeug beim ersten Öffnen selbst in den Ordner, sie steht dort als „noch nicht geladen“. **Ein Tipp darauf genügt.**
+- **Finger:** Zeilen 52 hoch, Griffe 22 breit (bisher 14), beides mal Vergrößerung. Umbenennen und Entfernen gehen über den sichtbaren Knopf „Liste“ oder mit einem Rechtsklick.
+- Ein Fall mit mehreren Punkten gilt weiter erst als behoben, wenn alle passen, auch die in ausgeblendeten Listen.
+
+### G289, zwei Knöpfe, zwei Namen (1.285.0)
+
+Wie beschrieben. „🌐 Punkt für andere Tester …“ heißt jetzt überall so, auch im Rechtsklick auf einen Fall. Das Anlegen auf GitHub bleibt nur mit einem nachgestellten GitHub getestet, wie bei G287.
+
+### G290, KI in MIDAS auswählen (1.286.0)
+
+- „Andere KI“ steht neben beiden Knöpfen. Die Wahl gilt für einen Lauf, die Einstellung bleibt.
+- Zu deiner Frage, ob Grau für jedes Menü gelten soll: ja, es gilt jetzt für alle. Grau erscheint aber nur, was der Tester gewählt hat, dazu lokal und Claude. Wer Gemini oder ChatGPT nie eingestellt hat, sieht sie dort weiter nicht.
+- Ein angehaltener Lauf merkt sich seine KI, auch nach einem Neustart. Klickt man dann auf den gewöhnlichen Knopf, fragt MIDAS, ob es mit derselben weitergehen soll.
+- Hinter dem Urteil steht jetzt der Name („bestätigt (Gemini)“) statt „andere KI“.
+- **Bitte bedenken:** Bisher galt „Ein Urteil kommt nie von der lokalen KI“. Mit dem Menü geht das nun auf ausdrücklichen Wunsch, die Rückfrage sagt dazu, dass sie sich öfter irrt. Solche Urteile zählen auch in der Trefferquote. Prüft die lokale KI ihre eigenen Funde nach, sagt die Zahl wenig aus. Soll ich ihre Urteile dort weglassen?
+- **ChatGPT ohne Codex:** Einen Weg über „Prompt kopieren“ und „Antwort einfügen“ gibt es in MIDAS nicht, gebaut habe ich nichts. Für die Suche lohnt er sich kaum, das wären viele Anfragen von Hand. Für das Gegenprüfen wäre es ein eigener, mittelgroßer Pull Request: Der Prompt und das Lesen der Antwort sind da. Neu wäre ein Fenster dafür, und die passenden Dateiausschnitte müssten in den Prompt, weil ChatGPT im Browser nicht selbst nachsehen kann.
+
+### Was Spock bitte testet
+
+1. Testplan öffnen. Stehen alle 77 Punkte da, verteilt auf vier Listen? Stimmen Stand und Notizen?
+2. Die Undine-Datei steht als „noch nicht geladen“ da. Antippen: Danach darf kein Punkt doppelt sein, und „Bisherige Liste“ ist weg oder enthält nur, was nicht aus dieser Datei stammt.
+3. Mit dem Finger: Haken setzen, wischen, beide Grenzen ziehen.
+4. Im Testplan „🌐 Punkt für andere Tester …“ öffnen und die Vorschau ansehen. Beim ersten echten Senden bitte einen neuen Plan nehmen.
+5. MIDAS: Menü „Andere KI“ neben beiden Knöpfen. ChatGPT ist grau und erklärt sich beim Klick.
+
+Nicht echt geprüft: ein richtiger Touchscreen, eine echte Anfrage an eine KI, das Senden an GitHub.
 
 Nächste freie Nummer: G291.

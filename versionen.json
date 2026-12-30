@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.287.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Anleitungen und alle neuen Texte in zehn Sprachen: Listen im Testplan, eigene und öffentliche Punkte, KI-Wahl in MIDAS."
+  ],
+  "en": [
+   "Guides and all new texts in ten languages: lists in the test plan, your own and public points, choosing the AI in MIDAS."
+  ],
+  "fi": [
+   "Ohjeet ja kaikki uudet tekstit kymmenellä kielellä: testisuunnitelman listat, omat ja julkiset kohdat, tekoälyn valinta MIDASissa."
+  ]
+ },
+ {
   "version": "1.286.0",
   "datum": "30.12.2026",
   "de": [
