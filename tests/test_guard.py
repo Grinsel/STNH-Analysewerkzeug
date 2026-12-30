@@ -188,6 +188,7 @@ WRITES = {
     "langgaps.write": "Datei, die man im Speichern-Fenster selbst wählt, oder ein Anhang im eigenen Ordner",
     "newversion.put": "neue Dateien des Werkzeugs, erst in den Zwischenordner _neu, dazu die Sicherung in einem neuen Ordner",
     "newversion._back": "legt nach einem Fehler die gesicherten Dateien des Werkzeugs zurück",
+    "gui.load_config": "Kopie der eigenen Einstellungen, einmal, bevor aus je einem Ordner die Liste der Fassungen wird",
     "guidesite.Site.build": "nur beim Bauen der Webseite, im genannten Zielordner",
     "package.main": "Text zur Veröffentlichung im selben Zielordner",
     "package.pack": "nur beim Bauen: Paket und Prüfsumme im genannten Zielordner",
