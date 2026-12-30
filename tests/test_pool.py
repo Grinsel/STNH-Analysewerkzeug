@@ -128,7 +128,6 @@ class InTheTool(AppCase):
         super().setUp()
         app = self.app
         app.CASES.mkdir(exist_ok=True)
-        app.version = "7e555e79"
         self.win = tp.Window(app, tp.Plan(app.CASES.parent / "testplan.json"))
         self.addCleanup(lambda: self.win.winfo_exists() and self.win.close())
         self.account = mock.Mock(login="Tester")
@@ -188,8 +187,9 @@ class InTheTool(AppCase):
         w = self.open()
         w.btn_mine.invoke()
         rows = w.box.get("1.0", "end").strip().splitlines()[1:]
-        day = w.today()
-        self.assertEqual(rows, [f"1.1 ok {day}, Mod 7e555e79", f"1.2 bug route is missing {day}, Mod 7e555e79 #45"])
+        day, mod = w.today(), app.version
+        self.assertEqual(mod, "aaaa1111")
+        self.assertEqual(rows, [f"1.1 ok {day}, Mod {mod}", f"1.2 bug route is missing {day}, Mod {mod} #45"])
         self.account.comments.return_value = [{"id": 7, "user": {"login": "Tester"}, "body": pool.MARK + "\nTaking: 1.1"}]
         with mock.patch.object(pool.messagebox, "askyesno", return_value=True):
             w.btn.invoke()
