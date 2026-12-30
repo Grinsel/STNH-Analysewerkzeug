@@ -84,7 +84,7 @@ class InTheTool(AppCase):
         self.settle()
         text = forai.state(app, "1.2.3", troublewin.own(app))
         self.assertTrue(text.startswith(forai.HEAD))
-        for part in ("A.R.G.U.S. 1.2.3, level Expert, language de", "Beta: yes", "Logs: no", "Open: 🔎 Fehlersuche", "[🔎 Im Mod suchen]", "Window „Testplan“", "[✓  Ja, passt]", "KeyError", "Table with", "Columns: Art, Schlüssel"):
+        for part in ("A.R.G.U.S. 1.2.3, level Expert, language de", "Beta: yes", "Logs: no", "Open: 🔎 Fehlersuche", "[🔎  Im Mod suchen]", "Window „Testplan“", "[✓  Ja, passt]", "KeyError", "Table with", "Columns: Art, Schlüssel"):
             self.assertIn(part, text)
         (app.CASES.parent / "da").mkdir()
         app.cfg["log_dir"] = str(app.CASES.parent / "da")

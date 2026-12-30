@@ -62,7 +62,8 @@ class Skin:
             tree.bind_class(tag, seq, lambda e: self.later())
         for seq in MOUSE:
             c.bind(seq, lambda e, seq=seq: self._pass(e, seq))
-        c.bind("<Double-ButtonPress-1>", self._twice)
+        c.bind("<ButtonPress-1>", self._press)
+        self._last = None                                    # letzter Klick: Zeit, Ort
 
     def _listen(self, name: str):
         real, reads = getattr(self.tree, name), {"item": 2, "set": 2}.get(name)
@@ -79,11 +80,14 @@ class Skin:
         self.tree.event_generate(seq, x=self.canvas.winfo_x() + e.x, y=self.canvas.winfo_y() + e.y, rootx=e.x_root, rooty=e.y_root, state=e.state, time=e.time, **more)
         return "break"
 
-    def _twice(self, e):
-        """Tk zählt nur Klicks, die in demselben Fenster unmittelbar aufeinander folgen. Der auf der Fläche liegt dazwischen, darum bekommt die Tabelle hier beide noch einmal."""
-        for seq in ("<ButtonPress-1>", "<ButtonRelease-1>", "<ButtonPress-1>") if not e.state & 0x5 else ("<ButtonPress-1>",):
-            self._pass(e, seq)
-        return "break"
+    def _press(self, e):
+        """Tk zählt nur Klicks, die in demselben Fenster unmittelbar aufeinander folgen. Hier liegt immer der weitergereichte dazwischen, darum zählt die Fläche selbst, und die Tabelle bekommt beim zweiten beide am Stück."""
+        last, self._last = self._last, (e.time, e.x, e.y)
+        if not e.state & 0x5 and last and 0 <= e.time - last[0] <= 500 and abs(e.x - last[1]) < 6 and abs(e.y - last[2]) < 6:
+            self._last = None                                # der dritte beginnt von vorn
+            self._pass(e, "<ButtonPress-1>")
+            self._pass(e, "<ButtonRelease-1>")
+        return self._pass(e, "<ButtonPress-1>")
 
     # ---------- Wann? ----------
     def later(self):

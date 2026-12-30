@@ -150,7 +150,7 @@ class CasesPage:
         CellTip(self.tree, "status", lambda i: "\n".join(x for x in (cs.in_forum(self.shown[i].status), retested.each(self.shown[i].tally)) if x) if i in self.shown else "")
         self.skin = skin.Skin(app, self.tree, ("result", int(10 * app.scale), self._light), ("status", self._sign))
         self.var_hint = tk.StringVar()
-        app._wrapped(ttk.Label(page, textvariable=self.var_hint)).pack(fill="x", pady=(4, 0))
+        app._wrapped(ttk.Label(page, textvariable=self.var_hint)).pack(side="bottom", fill="x", pady=(4, 0), before=page.pack_slaves()[-1])      # vor der Tabelle: Wird es eng, gibt sie nach
         self.relabel(0)
 
     MARK_AI = "Fälle markieren (mehrere: Strg oder Umschalt + Klick), dann erscheinen hier Status setzen, Tags, Analysieren, Vorsortieren und Zusammenlegen."
