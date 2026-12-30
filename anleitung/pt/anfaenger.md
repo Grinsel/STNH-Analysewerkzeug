@@ -31,7 +31,7 @@ Na primeira vez que abrir, você vê três cartões:
 
 Você pode trocar quando quiser, o seu relatório continua: **Mais funções …**, no canto superior direito, leva ao nível avançado, e lá o **Nível:** traz você de volta.
 
-A ferramenta procura o mod e o Stellaris sozinha. Se não os encontrar, aparece **Escolher pasta …** no topo. Se você tiver as duas edições do mod, ela pergunta qual você joga: **Beta** ou **Versão pública (Steam Workshop)**.
+A ferramenta procura o mod e o Stellaris sozinha. Se não os encontrar, aparece **Escolher pasta …** no topo. Se não estiver claro qual pasta é qual, ela mostra todas e pergunta. Se você tiver as duas edições do mod, ela pergunta qual você joga: **Beta** ou **Versão pública (Steam Workshop)**.
 
 ## 3. Seu primeiro relatório
 
@@ -68,6 +68,8 @@ Complete o império, o ano e o mapa, se estiverem faltando. Embaixo fica a posta
 5. Clique com o botão direito na sua postagem, “Copiar link”. Cole o link na ferramenta e clique em **✓ Concluir relatório**.
 
 ![Passo 4: em cima os botões do fórum e do convite, depois o botão grande do próximo passo, embaixo o campo com o link colado, a caixa “Also report to the public report repo” está marcada](../en/bilder/anfaenger_5.png)
+
+Também funciona sem o Discord: desligue **Usar o Discord** em **⚙ Configurações** → **Relatórios**. O passo passa a se chamar “Enviar o relatório”, e você relata só no repositório.
 
 ### Por fim: o repo de relatórios
 

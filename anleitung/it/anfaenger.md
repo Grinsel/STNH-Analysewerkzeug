@@ -31,7 +31,7 @@ Al primo avvio vedi tre schede:
 
 Puoi cambiare in qualsiasi momento, la tua segnalazione resta: **Altre funzioni …** in alto a destra porta ad Avanzato, lì **Livello:** ti riporta indietro.
 
-Lo strumento cerca da sé la mod e Stellaris. Se non li trova, in alto c’è **Scegliere cartella …**. Se hai entrambe le edizioni della mod, ti chiede a quale giochi: **Beta** o **Versione pubblica (Steam Workshop)**.
+Lo strumento cerca da sé la mod e Stellaris. Se non li trova, in alto c’è **Scegliere cartella …**. Se non è chiaro quale cartella sia quale, le mostra tutte e chiede. Se hai entrambe le edizioni della mod, ti chiede a quale giochi: **Beta** o **Versione pubblica (Steam Workshop)**.
 
 ## 3. La tua prima segnalazione
 
@@ -68,6 +68,8 @@ Aggiungi impero, anno e mappa, se mancano. In basso c’è il post, sopra un sem
 5. Clic destro sul tuo post, «Copia link». Incolla il link nello strumento e clicca su **✓ Chiudere la segnalazione**.
 
 ![Passo 4: in alto i pulsanti per il forum e l’invito, poi il pulsante grande per il passo successivo, sotto il campo con il link inserito, la spunta «Also report to the public report repo» è attiva](../en/bilder/anfaenger_5.png)
+
+Funziona anche senza Discord: disattiva **Usa Discord** in **⚙ Impostazioni** → **Segnalazioni**. Il passo si chiama allora «Invia la segnalazione» e segnali solo nel repo.
 
 ### Per finire: il repo delle segnalazioni
 

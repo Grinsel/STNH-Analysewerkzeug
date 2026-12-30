@@ -31,7 +31,7 @@ Au premier lancement, tu vois trois cartes :
 
 Tu peux changer à tout moment, ton rapport reste : **Plus de fonctions …** en haut à droite mène à Avancé, et là, **Niveau :** te ramène.
 
-L’outil cherche lui-même le mod et Stellaris. S’il ne les trouve pas, **Choisir un dossier …** s’affiche en haut. Si tu as les deux versions du mod, il demande à laquelle tu joues : **Bêta** ou **Version publique (Steam Workshop)**.
+L’outil cherche lui-même le mod et Stellaris. S’il ne les trouve pas, **Choisir un dossier …** s’affiche en haut. Si l’on ne sait pas quel dossier est quoi, il les montre tous et demande. Si tu as les deux versions du mod, il demande à laquelle tu joues : **Bêta** ou **Version publique (Steam Workshop)**.
 
 ## 3. Ton premier rapport
 
@@ -68,6 +68,8 @@ Ajoute l’empire, l’année et la carte s’ils manquent. En bas se trouve le 
 5. Clic droit sur ton post, « Copier le lien ». Colle le lien dans l’outil et clique sur **✓ Terminer le rapport**.
 
 ![Étape 4 : en haut les boutons vers le forum et l’invitation, puis le grand bouton pour l’étape suivante, avec en dessous le champ contenant le lien, la case « Also report to the public report repo » est cochée](../en/bilder/anfaenger_5.png)
+
+Cela marche aussi sans Discord : désactive **Utiliser Discord** sous **⚙ Réglages** → **Messages**. L’étape s’appelle alors « Envoyer le rapport », et tu ne signales que dans le dépôt des rapports.
 
 ### Pour finir, le dépôt des rapports
 

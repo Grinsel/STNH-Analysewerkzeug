@@ -31,7 +31,7 @@ Y tro cyntaf i ti gychwyn, fe weli di dri cherdyn:
 
 Gelli newid unrhyw bryd, ac mae dy adroddiad yn aros: mae **Mwy o nodweddion …** ar y dde uchaf yn mynd â thi i'r lefel uwch, ac yno mae **Lefel:** yn dod â thi yn ôl.
 
-Mae'r offeryn yn chwilio am y mod a Stellaris ei hun. Os nad yw'n eu canfod, mae **Dewis ffolder …** i'w weld ar y brig. Os oes gen ti'r ddwy fersiwn o'r mod, mae'n gofyn pa un rwyt ti'n ei chwarae: **Beta** neu **Fersiwn gyhoeddus (Steam Workshop)**.
+Mae'r offeryn yn chwilio am y mod a Stellaris ei hun. Os nad yw'n eu canfod, mae **Dewis ffolder …** i'w weld ar y brig. Os nad yw'n glir pa ffolder yw pa un, mae'n dangos pob un ac yn gofyn. Os oes gen ti'r ddwy fersiwn o'r mod, mae'n gofyn pa un rwyt ti'n ei chwarae: **Beta** neu **Fersiwn gyhoeddus (Steam Workshop)**.
 
 ## 3. Dy adroddiad cyntaf
 
@@ -68,6 +68,8 @@ Ychwanega'r ymerodraeth, y flwyddyn a'r map os ydyn nhw ar goll. Ar y gwaelod ma
 5. Clic de ar dy bostiad, yna “Copy Link”. Gluda'r ddolen i'r offeryn a chlicia **✓ Gorffen yr adroddiad**.
 
 ![Cam 4: ar y brig y botymau ar gyfer y fforwm a'r gwahoddiad, wedyn y botwm mawr ar gyfer y cam nesaf, ac oddi tano'r maes gyda'r ddolen wedi'i rhoi i mewn; mae'r tic “Also report to the public report repo” wedi'i osod](../en/bilder/anfaenger_5.png)
+
+Mae'n gweithio heb Discord hefyd: diffodda **Defnyddio Discord** o dan **⚙ Gosodiadau** → **Negeseuon**. “Anfon yr adroddiad” yw enw'r cam wedyn, a dim ond i'r repo adroddiadau rwyt ti'n adrodd.
 
 ### Yn olaf: y repo adroddiadau
 

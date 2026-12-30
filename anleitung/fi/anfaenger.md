@@ -31,7 +31,7 @@ Ensimmäisellä käynnistyksellä näet kolme korttia:
 
 Voit vaihtaa tasoa milloin tahansa, ja raporttisi säilyy: oikean yläkulman **Lisää toimintoja …** vie edistyneen tasolle, ja siellä **Taso:** tuo sinut takaisin.
 
-Työkalu etsii modin ja Stellariksen itse. Jos se ei löydä niitä, ylhäällä näkyy **Valitse kansio …**. Jos sinulla on modista molemmat versiot, työkalu kysyy, kumpaa pelaat: **Beta** vai **Julkinen versio (Steam Workshop)**.
+Työkalu etsii modin ja Stellariksen itse. Jos se ei löydä niitä, ylhäällä näkyy **Valitse kansio …**. Jos on epäselvää, mikä kansio on mikä, se näyttää kaikki ja kysyy. Jos sinulla on modista molemmat versiot, työkalu kysyy, kumpaa pelaat: **Beta** vai **Julkinen versio (Steam Workshop)**.
 
 ## 3. Ensimmäinen raporttisi
 
@@ -68,6 +68,8 @@ Täydennä imperiumi, vuosi ja kartta, jos ne puuttuvat. Alhaalla näkyy viesti 
 5. Napsauta viestiäsi hiiren oikealla painikkeella ja valitse ”Kopioi linkki”. Liitä linkki työkaluun ja napsauta **✓ Viimeistele raportti**.
 
 ![Vaihe 4: ylhäällä painikkeet foorumille ja kutsuun, sitten iso painike seuraavaa vaihetta varten, sen alla kenttä, johon linkki on lisätty, ja kohta ”Also report to the public report repo” on rastitettu](../en/bilder/anfaenger_5.png)
+
+Ilman Discordiakin onnistuu: poista **Käytä Discordia** käytöstä kohdassa **⚙ Asetukset** → **Viestit**. Vaiheen nimi on silloin ”Lähetä raportti”, ja ilmoitat vain raporttirepoon.
 
 ### Lopuksi: raporttivarasto
 

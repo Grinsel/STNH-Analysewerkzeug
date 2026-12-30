@@ -91,7 +91,15 @@ How to do it:
 4. Type `claude` once and sign in in the browser.
 5. Back in the tool, click **Check again**. If Claude Code is still missing there, close the tool once and restart it. It only checks whether the program is there, not whether you are signed in.
 
-### Step 5: Gemini
+### Step 5: ChatGPT
+
+Not necessary. The tool asks ChatGPT through [Codex](https://learn.chatgpt.com/docs/codex/cli), the program from OpenAI. You need a paid ChatGPT account, the free one isn't enough for this, and Windows 11 version 24H2 or newer. Every request counts towards your quota, and the tool asks beforehand.
+
+1. Click **↗ Open OpenAI's guide** and install Codex.
+2. Type `codex login` in the Command Prompt and sign in in the browser. The tool doesn't touch your sign-in.
+3. Click **Check again**. The tool also tries out whether Windows can confine Codex safely, without sending a request. Otherwise it doesn't use ChatGPT.
+
+### Step 6: Gemini
 
 Not necessary. Gemini is Google's AI and needs a key of its own, a kind of password for programs. Excerpts from the mod and your description go to Google. Depending on your account, Google may reuse them.
 
@@ -109,12 +117,15 @@ At the bottom right of the main window there are two badges: “Ollama ready” 
 
 - Text and tooltip bugs: local, reviewer “automatic”. Mechanics, crashes, performance (speed of the game): straight to Claude.
 - The local AI finds the cause if the evidence is in the context, that is, in the text it is given. Its suggested fixes and its own cross-check aren't reliable, as the cross-check likes to nod things through. So choose “automatic” or “Claude” as reviewer and always test suggestions.
+- You choose what you work with under **⚙ Settings** → **AI** at **Which AI do you use?**. Those you deselect disappear from the whole tool. **Main AI** is the AI on the buttons, and the checkers take their turn one after the other. It also works entirely without a local AI; Ollama is then neither searched for nor started.
 - Without a local AI, everything also works with Claude alone: if the reviewer is set to “local” and there is no model, the cross-check is left out, and this is then noted above the analysis. **👁 Read image** passes the picture to Claude after a confirmation if there is no local image model. No picture is ever sent automatically.
 - Without either AI, search, bug report and suggestions remain usable.
 
 ### What does it cost?
 
 The local AI costs nothing. Before every request to Claude, the tool asks and says how many there will be at most. “automatic” only asks when the local AI is unsure; if you say “No”, its result stands. “Do not ask again” switches the question off; under **⚙ Settings** you can turn it back on with **Ask before every request to Claude**. If the quota is used up, it says when it will continue, if Claude Code names the time. Nothing is estimated.
+
+The same goes for ChatGPT, where the option is called **Ask before every request to ChatGPT**. Every request counts towards the quota of your ChatGPT account.
 
 ## 2. The window at this level
 
@@ -170,6 +181,7 @@ The buttons:
   - If a long case doesn't fit into the model's context (`ollama_num_ctx` in `einstellungen.json`), first the triggers and later places are dropped, and finally long texts are shortened. What is missing is shown in the status line.
 - **☁ Analyse with Claude**: Claude searches the mod and vanilla itself and suggests a fix (costs tokens).
 - **☁ Analyse with Gemini** appears if a key of your own from Google is set under **⚙ Settings** → **AI**. Like the local AI, Gemini looks things up itself and only reads. Each step counts as a request, and beforehand you are asked, with the highest number. Excerpts from the mod go to Google. It can also be chosen as **Reviewer**, but “automatic” always asks Claude.
+- **☁ Analyse with ChatGPT** appears if you use ChatGPT and Codex is ready ([step 5](#step-5-chatgpt)). ChatGPT looks into mod and base game itself and only reads. It counts towards your quota, and you are asked beforehand.
 - ChatGPT, Gemini and others in the browser: **📋 Copy prompt**, then choose “for the browser (ChatGPT, Gemini and others)”, paste it there (drag pictures into the input box as well) and bring the answer back with **📥 Paste AI answer …**. The tool checks it without AI. If you wish, the local AI or Claude checks it afterwards. Right-clicking in “AI analysis” shows the last answer of each AI.
 - **Cross-check**: “automatic” is recommended as reviewer: check locally, and use Claude only if the local check isn't clear (verdict not CONFIRMED, a contradiction in the checklist or an `event_target` that is saved nowhere).
 - Automatic check (without AI): if the local AI names files, events or commands that aren't in the places found, or no line number, it has to revise once. Whatever is still not backed up afterwards is noted above the analysis.

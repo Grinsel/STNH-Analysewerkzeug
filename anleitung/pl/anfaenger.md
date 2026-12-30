@@ -31,7 +31,7 @@ Przy pierwszym uruchomieniu zobaczysz trzy karty:
 
 Poziom możesz zmienić w każdej chwili, twoje zgłoszenie zostaje: **Więcej funkcji …** w prawym górnym rogu prowadzi do poziomu Zaawansowany, a stamtąd wrócisz przez **Poziom:**.
 
-Narzędzie samo szuka moda i Stellaris. Jeśli ich nie znajdzie, na górze pojawi się **Wybierz folder …**. Jeśli masz obie wersje moda, zapyta, w którą grasz: **Beta** czy **Wersja publiczna (Steam Workshop)**.
+Narzędzie samo szuka moda i Stellaris. Jeśli ich nie znajdzie, na górze pojawi się **Wybierz folder …**. Jeśli nie wiadomo, który folder jest czym, pokazuje wszystkie i pyta. Jeśli masz obie wersje moda, zapyta, w którą grasz: **Beta** czy **Wersja publiczna (Steam Workshop)**.
 
 ## 3. Twoje pierwsze zgłoszenie
 
@@ -68,6 +68,8 @@ Uzupełnij imperium, rok i mapę, jeśli ich brakuje. Na dole jest post, a nad n
 5. Kliknij swój post prawym przyciskiem i wybierz „Kopiuj link”. Wklej link w narzędziu i kliknij **✓ Zakończ zgłoszenie**.
 
 ![Krok 4: na górze przyciski do forum i zaproszenia, niżej duży przycisk następnego kroku, pod nim pole z wpisanym linkiem, zaznaczone jest pole „Also report to the public report repo”](../en/bilder/anfaenger_5.png)
+
+Można też bez Discorda: wyłącz **Używaj Discorda** w **⚙ Ustawienia** → **Komunikaty**. Krok nazywa się wtedy „Wyślij zgłoszenie”, a zgłaszasz tylko w repozytorium.
 
 ### Na koniec: repozytorium zgłoszeń
 

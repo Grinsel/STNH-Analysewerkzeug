@@ -91,7 +91,15 @@ Näin se käy:
 4. Kirjoita kerran `claude` ja kirjaudu sisään selaimessa.
 5. Palaa työkaluun ja napsauta **Tarkista uudelleen**. Jos Claude Code puuttuu siitä yhä, sulje työkalu ja käynnistä se uudelleen. Se katsoo vain, onko ohjelma paikalla, ei sitä, oletko kirjautunut.
 
-### Vaihe 5: Gemini
+### Vaihe 5: ChatGPT
+
+Ei välttämätön. Työkalu kysyy ChatGPT:ltä [Codexin](https://learn.chatgpt.com/docs/codex/cli) kautta, joka on OpenAI:n ohjelma. Tarvitset maksullisen ChatGPT-tilin, maksuton ei tähän riitä, ja Windows 11:n version 24H2 tai uudemman. Jokainen pyyntö kuluttaa kiintiötäsi, ja työkalu kysyy ensin.
+
+1. Napsauta **↗ Avaa OpenAI:n ohje** ja asenna Codex.
+2. Kirjoita komentokehotteeseen `codex login` ja kirjaudu selaimessa. Työkalu ei koske kirjautumiseesi.
+3. Napsauta **Tarkista uudelleen**. Työkalu kokeilee samalla ilman pyyntöä, pystyykö Windows rajaamaan Codexin turvallisesti. Muuten se ei käytä ChatGPT:tä.
+
+### Vaihe 6: Gemini
 
 Ei välttämätön. Gemini on Googlen tekoäly, ja se tarvitsee oman avaimen, eräänlaisen salasanan ohjelmille. Otteet modista ja kuvauksesi lähetetään silloin Googlelle. Tilistä riippuen Google saa käyttää niitä edelleen.
 
@@ -109,12 +117,15 @@ Pääikkunan alareunassa oikealla on kaksi kylttiä: ”Ollama valmis” (paikal
 
 - Teksti- ja työkaluvihjeviat: paikallinen, tarkistaja ”automaattinen”. Mekaniikka, kaatumiset, suorituskyky (pelin nopeus): suoraan Claude.
 - Paikallinen tekoäly löytää syyn, kun todisteet ovat kontekstissa, eli tekstissä, jonka se saa mukaansa. Sen korjausehdotukset ja oma ristiintarkistus eivät ole luotettavia, sillä ristiintarkistus nyökkää helposti. Valitse siksi tarkistajaksi ”automaattinen” tai ”Claude” ja testaa ehdotukset aina.
+- Valitset käyttämäsi tekoälyt kohdassa **⚙ Asetukset** → **Tekoäly**, **Mitä tekoälyä käytät?**. Pois valitut katoavat koko työkalusta. **Pääasiallinen** on painikkeissa oleva tekoäly, ja tarkistajat tulevat vuorollaan. Kokonaan ilman paikallista tekoälyäkin onnistuu, silloin Ollamaa ei etsitä eikä käynnistetä.
 - Ilman paikallista tekoälyä kaikki onnistuu myös pelkällä Claudella: jos tarkistajaksi on asetettu ”paikallinen” eikä mallia ole, ristiintarkistus jää pois, ja se lukee analyysin yläpuolella. **👁 Lue kuva** antaa kuvan vahvistuksen jälkeen Claudelle, jos paikallista kuvamallia ei ole. Yhtään kuvaa ei lähetetä itsestään.
 - Ilman kumpaakaan tekoälyä haku, vikaraportti ja ehdotukset toimivat yhä.
 
 ### Mitä tämä maksaa?
 
 Paikallinen tekoäly ei maksa mitään. Ennen jokaista pyyntöä Claudelle työkalu kysyy ja kertoo, montako niitä enintään tulee. ”Automaattinen” kysyy vasta, kun paikallinen tekoäly on epävarma, ja jos vastaat ”Ei”, sen tulos jää voimaan. ”Älä kysy enää” kytkee kysymyksen pois, ja kohdassa **⚙ Asetukset** sen saa takaisin valinnalla **Kysy ennen jokaista pyyntöä Claudelle**. Kun kiintiö on käytetty loppuun, näkyy, mistä lähtien voi jatkaa, jos Claude Code kertoo sen. Mitään ei arvioida.
+
+Sama koskee ChatGPT:tä, siellä valinnan nimi on **Kysy ennen jokaista pyyntöä ChatGPT:lle**. Jokainen pyyntö kuluttaa ChatGPT-tilisi kiintiötä.
 
 ## 2. Ikkuna tällä tasolla
 
@@ -170,6 +181,7 @@ Painikkeet:
   - Jos pitkä tapaus ei mahdu mallin kontekstiin (`ollama_num_ctx` tiedostossa `einstellungen.json`), pois jäävät ensin laukaisimet ja viimeiset löydöt, ja lopuksi pitkiä tekstejä lyhennetään. Tilarivillä lukee, mitä puuttuu.
 - **☁ Analysoi Claudella**: Claude etsii itse modista ja vanillasta ja ehdottaa ratkaisua (kuluttaa tokeneita).
 - **☁ Analysoi: Gemini** näkyy, kun kohdassa **⚙ Asetukset** → **Tekoäly** on oma Googlen avain. Gemini katsoo tietoja itse kuten paikallinen tekoäly ja vain lukee. Jokainen vaihe lasketaan kyselyksi, ja ensin kysytään vahvistus, jossa näkyy enimmäismäärä. Otteet modista lähetetään Googlelle. Sen voi valita myös kohtaan **Tarkistaja**, mutta ”automaattinen” kysyy aina Claudelta.
+- **☁ Analysoi: ChatGPT** ilmestyy, kun käytät ChatGPT:tä ja Codex on valmis ([vaihe 5](#vaihe-5-chatgpt)). ChatGPT katsoo itse modia ja peruspeliä ja vain lukee. Se kuluttaa kiintiötäsi, ja sinulta kysytään ensin.
 - ChatGPT, Gemini ja muut selaimessa: **📋 Kopioi kehote**, valitse sitten ”selaimeen (ChatGPT, Gemini ja muut)”, liitä siellä (vedä kuvat mukaan syöttökenttään) ja hae vastaus takaisin painikkeella **📥 Liitä tekoälyn vastaus …**. Työkalu tarkistaa sen ilman tekoälyä. Halutessasi sen jälkeen tarkistaa paikallinen tekoäly tai Claude. Napsautus hiiren oikealla kohdassa ”Tekoälyanalyysi” näyttää jokaisen tekoälyn viimeisen vastauksen.
 - **Ristiintarkistus**: tarkistajaksi suositellaan ”automaattista”: tarkistus paikallisesti ja Claude vain, jos paikallinen tarkistus ei ole yksiselitteinen (tulos ei ole BESTÄTIGT, tarkistuslistassa on ristiriita tai jotain `event_target`-kohdetta ei tallenneta missään).
 - Automaattinen tarkistus (ilman tekoälyä): jos paikallinen tekoäly mainitsee tiedostoja, tapahtumia tai komentoja, joita löydöissä ei ole, tai ei anna rivinumeroa, sen täytyy korjata kerran. Se, mikä on senkin jälkeen todentamatta, lukee analyysin yläpuolella.

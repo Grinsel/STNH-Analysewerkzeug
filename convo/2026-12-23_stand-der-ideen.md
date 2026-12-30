@@ -354,6 +354,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G265 | „Zustand für eine KI kopieren“ (`forai.py`) | 1.262.0 |
 | G264 | Schilder und Ampel laufen beim Rollen mit (`skin.py`) | 1.263.0 |
 | G251 | Testpool: Punkte nehmen, zurückgeben, Ergebnisse senden (`pool.py`) | 1.264.0 |
+| G260 | Anleitungen und Übersetzungen für die Runden 33 und 34 nachgezogen | 1.265.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

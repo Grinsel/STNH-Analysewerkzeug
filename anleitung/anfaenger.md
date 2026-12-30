@@ -31,7 +31,7 @@ Beim ersten Start siehst du drei Karten:
 
 Umschalten geht jederzeit, dein Bericht bleibt: **Mehr Funktionen …** oben rechts führt zu Fortgeschritten, dort bringt dich **Stufe:** zurück.
 
-Mod und Stellaris sucht das Werkzeug selbst. Findet es sie nicht, steht oben **Ordner wählen …**. Hast du beide Fassungen der Mod, fragt es, welche du spielst: **Beta** oder **Öffentliche Fassung (Steam-Workshop)**.
+Mod und Stellaris sucht das Werkzeug selbst. Findet es sie nicht, steht oben **Ordner wählen …**. Ist nicht klar, welcher Ordner was ist, zeigt es alle und fragt. Hast du beide Fassungen der Mod, fragt es, welche du spielst: **Beta** oder **Öffentliche Fassung (Steam-Workshop)**.
 
 ## 3. Dein erster Bericht
 
@@ -68,6 +68,8 @@ Ergänze Reich, Jahr und Karte, wenn sie fehlen. Unten steht der Beitrag, darüb
 5. Rechtsklick auf deinen Beitrag, „Link kopieren“. Füge den Link im Werkzeug ein und klicke auf **✓ Bericht abschließen**.
 
 ![Schritt 4: oben die Knöpfe zum Forum und zur Einladung, dann der große Knopf für den nächsten Schritt, darunter das Feld mit eingetragenem Link, der Haken „Auch ins öffentliche Berichte-Repo melden“ ist gesetzt](bilder/anfaenger_5.png)
+
+Ohne Discord geht es auch: Schalte **Discord benutzen** unter **⚙ Einstellungen** → **Meldungen** aus. Dann heißt der Schritt „Bericht melden“, und du meldest nur im Berichte-Repo.
 
 ### Zum Schluss: das Berichte-Repo
 

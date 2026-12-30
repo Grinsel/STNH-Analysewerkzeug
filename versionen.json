@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.265.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Alle Anleitungen beschreiben die Neuerungen der letzten Runden: gelöschte Berichte, ohne Discord, Testpool, ChatGPT und mehr",
+   "Die neuen Texte gibt es in allen Sprachen"
+  ],
+  "en": [
+   "All guides describe what's new in the last rounds: deleted reports, without Discord, test pool, ChatGPT and more",
+   "The new texts exist in every language"
+  ],
+  "fi": [
+   "Kaikki ohjeet kuvaavat viime kierrosten uutuudet: poistetut raportit, ilman Discordia, testipooli, ChatGPT ja muuta",
+   "Uudet tekstit ovat kaikilla kielillä"
+  ]
+ },
+ {
   "version": "1.264.0",
   "datum": "30.12.2026",
   "de": [

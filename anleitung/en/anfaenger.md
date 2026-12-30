@@ -31,7 +31,7 @@ When you start it for the first time, you see three cards:
 
 You can switch at any time, and your report stays: **More features …** at the top right takes you to Advanced, and there **Level:** brings you back.
 
-The tool looks for the mod and Stellaris by itself. If it can't find them, **Choose folder …** appears at the top. If you have both versions of the mod, it asks which one you play: **Beta** or **Public version (Steam Workshop)**.
+The tool looks for the mod and Stellaris by itself. If it can't find them, **Choose folder …** appears at the top. If it isn't clear which folder is which, it shows all of them and asks. If you have both versions of the mod, it asks which one you play: **Beta** or **Public version (Steam Workshop)**.
 
 ## 3. Your first report
 
@@ -68,6 +68,8 @@ Add empire, year and map if they are missing. The post is shown at the bottom, w
 5. Right-click your post and choose “Copy Link”. Paste the link into the tool and click **✓ Finish report**.
 
 ![Step 4: at the top the buttons for the forum and the invitation, then the big button for the next step, below it the field with the link entered, the tick at “Also report to the public report repo” is set](bilder/anfaenger_5.png)
+
+It also works without Discord: switch off **Use Discord** under **⚙ Settings** → **Messages**. The step is then called “Send the report”, and you only report to the report repo.
 
 ### Finally: the report repo
 

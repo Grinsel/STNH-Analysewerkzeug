@@ -31,7 +31,7 @@ En el primer inicio ves tres tarjetas:
 
 Puedes cambiar cuando quieras y tu informe se conserva: **Más funciones …**, arriba a la derecha, te lleva a Avanzado, y allí **Nivel:** te trae de vuelta.
 
-La herramienta busca sola el mod y Stellaris. Si no los encuentra, arriba aparece **Elegir carpeta …**. Si tienes las dos ediciones del mod, te pregunta cuál juegas: **Beta** o **Versión pública (Steam Workshop)**.
+La herramienta busca sola el mod y Stellaris. Si no los encuentra, arriba aparece **Elegir carpeta …**. Si no está claro qué carpeta es cuál, las muestra todas y pregunta. Si tienes las dos ediciones del mod, te pregunta cuál juegas: **Beta** o **Versión pública (Steam Workshop)**.
 
 ## 3. Tu primer informe
 
@@ -68,6 +68,8 @@ Completa el imperio, el año y el mapa si faltan. Abajo está la publicación y,
 5. Haz clic derecho en tu publicación y elige «Copiar enlace». Pega el enlace en la herramienta y haz clic en **✓ Terminar informe**.
 
 ![Paso 4: arriba, los botones del foro y de la invitación; luego el botón grande para el siguiente paso y debajo el campo con el enlace introducido; la casilla «Also report to the public report repo» está marcada](../en/bilder/anfaenger_5.png)
+
+También funciona sin Discord: desactiva **Usar Discord** en **⚙ Ajustes** → **Mensajes**. El paso se llama entonces «Enviar el informe» y solo informas en el repo de informes.
 
 ### Para terminar: el repo de informes
 

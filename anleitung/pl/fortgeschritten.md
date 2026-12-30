@@ -29,6 +29,7 @@ Pisz od razu po angielsku, na tym poziomie nic nie jest tłumaczone. Teksty z gr
 - Górny rząd: po lewej folder moda (najedź myszą, aby zobaczyć pełną ścieżkę), po prawej **Poziom:**, **✅ Plan testów**, **⚙ Ustawienia** i numer wersji. Numer jest też na pasku tytułu. Kliknięcie go pokazuje wszystkie wersje wraz ze zmianami. Gdy robi się ciasno, każdy rząd przycisków się zawija. Nic nigdy nie znika.
 - Przycisk z samym symbolem? Zatrzymaj na nim na chwilę mysz, a pojawi się opis działania.
 - Karty w kolejności pracy: **🔎 Szukanie błędów**, **📄 Błędy z logów**, **📝 Zgłoszenie błędu**, do tego **📋 Zgłoszenia** (przegląd wszystkich spraw) i **🔄 Wersje moda**.
+- Kartę poszerzysz lub zwęzisz, ciągnąc jej prawą krawędź, dwuklik w tym miejscu przywraca szerokość. Gdy brakuje miejsca, ostatnie pokazują tylko symbol, a nazwa pojawia się przy kursorze.
 - Na samym dole widać, co narzędzie właśnie robi (pasek stanu). **⏹ Anuluj** pojawia się na górze, dopóki działa coś, co da się zatrzymać.
 - **Poziom:** można przełączyć w każdej chwili, otwarta sprawa zostaje. Jeśli przycisk prowadzi do czegoś z poziomu „Ekspert”, narzędzie proponuje przełączenie. Istniejącą analizę można czytać na każdym poziomie.
 
@@ -44,6 +45,8 @@ W **⚙ Ustawienia**, w polu **Wersja moda**, wybierasz betę albo publiczną we
 | „Zapis rozpoczęty na” | zostaje puste, wpisz ręcznie, jeśli to wiesz |
 
 Jeśli w instrukcjach jest „beta”, poza tym chodzi o wybraną wersję.
+
+**🔍 Znalezione foldery moda …** w **⚙ Ustawienia** → **Foldery** pokazuje, jakie kopie moda są na twoim komputerze, każdą z propozycją, czym jest. Potwierdzasz ją przyciskiem **✓ Zastosuj**. Przy pierwszym uruchomieniu narzędzie pyta tylko, gdy coś nie jest jasne. Wersja rozwojowa nigdy sama nie staje się betą.
 
 ## 2. Szukanie błędów
 
@@ -89,6 +92,8 @@ Karta **Zależności** obok dopasowań pokazuje: kto wywołuje wydarzenie, czego
 - Czytane są niezmieniony mod i gra podstawowa (vanilla), nie twój mod testowy.
 
 Mało miejsca: na małych ekranach najpierw same zwijają się teksty z podpowiedziami, potem podgląd obrazu, a później lewą kolumnę można przewijać. **ⓘ** i **▾ Podgląd** przełączają jedno i drugie ręcznie. Linie między opisem a trafieniami można przeciągać, dwukrotne kliknięcie przywraca ich położenie.
+
+Kliknięcie trafienia pokazuje tylko to miejsce. **← Wszystkie dopasowania** nad nim (albo Esc) wraca do całego tekstu, tam gdzie się czytało.
 
 ### Kroki 4 i 5: Zgłoszenie błędu i odpowiedź
 
@@ -160,6 +165,8 @@ Na serwer Discord moda dostaniesz się przez zaproszenie [discord.gg/pdg](https:
 **⌨ Klawiszem F8**: zaznacz pole i zostań w Discordzie: F8 → Ctrl + V → F8 → Ctrl + V … Małe okno w prawym górnym rogu pokazuje, co jest właśnie skopiowane, oraz uwagi, np. przy więcej niż 10 plikach. Po ostatnim kroku klawisz F8 zostaje zwolniony. Dopóki pole jest zaznaczone, F8 nie działa w żadnym innym programie, także w Stellaris. Inny klawisz: w pliku `einstellungen.json` w `discord_hotkey`, np. `Strg+Alt+N`.
 
 **Długie zgłoszenie: krótki post, reszta w pliku**: jeśli zgłoszenie nie mieści się w jednej wiadomości, do posta trafia skrócona wersja, a pełny tekst jako `report_details.md` w załączniku. Streszczenie zawsze zostaje w całości, skracane są tylko problem i przyczyna. Długa poprawka jest w załączniku, a post się do niej odwołuje. Bez zaznaczenia tekst dzieli się na kilka wiadomości.
+
+**Używaj Discorda** w **⚙ Ustawienia** → **Komunikaty** wyłącza to wszystko. Zgłasza się wtedy tylko w [repozytorium zgłoszeń](#10-repozytorium-zgłoszeń), także uzupełnienia i ponowne testy. Linki, które już są w twoich przypadkach, zostają.
 
 ## 5. Błędy z logów
 
@@ -273,6 +280,7 @@ Pole **Też do repozytorium zgłoszeń** stoi obok „Wymaga nowej gry”. Gdy j
 
 - Nigdy nie wpisuj kodu, który przysłał ci ktoś inny. Dostęp leży w magazynie poświadczeń Windows, **Wyloguj** go usuwa.
 - Przed utworzeniem narzędzie sprawdza na GitHub, czy do tego posta należy już jakieś zgłoszenie. Wtedy nie tworzy drugiego i zapamiętuje tylko link. Jeśli sprawdzenie się nie uda, nic nie jest zgłaszane. Potem przy sprawie widać „✓ Na forum i w repo” z oboma linkami.
+- Jeśli pod twoim linkiem jest zgłoszenie kogoś innego, narzędzie pyta: **Należy do tego**, **Zły link** czy **To moje własne zgłoszenie**. Dopóki nie odpowiesz, żaden status tam nie trafi. Twoje starsze zgłoszenia rozpozna, jeśli twoja nazwa jest wpisana w **Twoja nazwa na Discordzie** (**⚙ Ustawienia** → **Komunikaty**).
 - Jeśli sprawa jest już dalej niż „zgłoszone” i masz uprawnienia w repo, status może od razu pójść jako komentarz. Karta graficzna i pamięć RAM idą razem, jeśli są w zgłoszeniu błędu.
 - Po zgłoszeniu okno pokazuje, które pliki musisz jeszcze dołączyć, z przyciskami do folderu i zgłoszenia. Przeciągnij je w przeglądarce do komentarza i zaznacz **załączone**.
 - Zapisy leżą w folderze już jako kopie bez nazw graczy, spakowane do .zip, bo GitHub nie przyjmuje .sav. Jeśli zapis ma nietypową budowę, narzędzie nie tworzy oczyszczonej kopii i odsyła na stronę [files.html](https://spock55000.github.io/stnh-reports/files.html). Logi zawsze idą przez tę stronę. Zrzut pamięci (`minidump.dmp`) nigdy nie jest dołączany.
@@ -288,10 +296,11 @@ Pole **Też do repozytorium zgłoszeń** stoi obok „Wymaga nowej gry”. Gdy j
   - **Z repo** przejmuje tamtejszy status. **Zostaw tylko tutaj** nie zmienia nic w repo, a narzędzie zapyta znów dopiero, gdy któraś strona się zmieni. **Później** przesuwa sprawę na następne porównanie. Po zaznaczeniu pola **Pokaż już rozstrzygnięte** wiersz wraca.
   - **🌐 Wyślij mój do repo …** działa też dla kilku zaznaczonych: okno pokazuje wszystkie wiersze ze starym i nowym statusem. Dopiero kliknięcie tam zapisuje komentarze, jeden po drugim z krótką przerwą. **Zatrzymaj** działa w każdej chwili. Przy błędzie zatrzymuje się samo i mówi, co już poszło. Potrzebne jest do tego logowanie do GitHub i uprawnienia w repozytorium zgłoszeń, w przeciwnym razie widać powód.
   - To samo jest przy sprawie: jeśli w repo jest inny status, w zgłoszeniu błędu pojawia się **🌐 Przekaż status też do repo …**.
-- **Odpowiedzi**: komentarze, które zespół dodał w repozytorium zgłoszeń pod twoimi sprawami. **💬 Dodaj do historii** wpisuje zaznaczone do historii z deweloperem, z imieniem, datą i wstępnym wyborem dla „To jest:”. **Niepotrzebne** je ukrywa. Każdy komentarz pojawia się tylko raz. Twoich własnych, tych od bota i samych wierszy takich jak „Status: Fixed” tu nie ma, a status sam się nie zmienia.
+- **Odpowiedzi**: komentarze, które zespół dodał w repozytorium zgłoszeń pod twoimi sprawami. **💬 Dodaj do historii** wpisuje zaznaczone do historii z deweloperem, z imieniem, datą i wstępnym wyborem dla „To jest:”. **Niepotrzebne** je ukrywa. Każdy komentarz pojawia się tylko raz. Twoich własnych, tych od bota i samych wierszy takich jak „Status: Fixed” tu nie ma, a status sam się nie zmienia. To samo dotyczy twoich propozycji, tam znajdziesz je potem w **💬 Odpowiedzi**.
 - **Tylko u ciebie**: zgłoszone sprawy, których tam brakuje. **🌐 Zgłoś …** otwiera sprawę z podglądem. **🌐 Zgłoś wszystkie brakujące …** pokazuje listę wszystkich spraw z postem na Discordzie albo tylko zaznaczone, gdy przy kilku zaznaczonych klikniesz „Zgłoś …”. Kliknięcie wiersza pokazuje dokładnie ten tekst, który stanie się publiczny. Gdzie coś zwraca uwagę (resztki niemieckiego, twoja nazwa użytkownika, być może już istnieje), pole nie jest zaznaczone. Dopiero **🌐 Zgłoś publicznie: 12** (liczba to zaznaczone) wysyła je, jedno po drugim z krótką przerwą. **Zatrzymaj** działa w każdej chwili, następne uruchomienie dokończy resztę. Tu też narzędzie przed każdym zgłoszeniem sprawdza, czy już istnieje.
+- **Usunięte z repozytorium** pojawia się, gdy któregoś z twoich zgłoszeń już tam nie ma. Dla każdego przypadku wybierz **Odłącz od zgłoszenia**, **Zgłoś ponownie …**, **Zostaw bez zmian** albo **🗑 Przypadek do kosza …**. Nic nie zmienia się samo, a do usuniętych zgłoszeń nic już nie jest wysyłane.
 - Potem w „Zgłoszenia” kolumny **Nr repo** i **Od** pokazują, co tam jest. Nazwa zostaje w tej liście, nie trafia do żadnej sprawy, paczki ani zapytania do AI. Jeśli repo zna już jakieś wydarzenie, widać to w zgłoszeniu błędu pod sygnalizatorem.
-- W **⚙ Ustawienia** → **Komunikaty** można włączyć **Szukaj nowych zgłoszeń przy starcie**. Wtedy na przycisku widać liczbę. Bez internetu nic się nie dzieje.
+- Przy starcie, a potem co 30 minut narzędzie samo zagląda, tylko do odczytu. Na przycisku pojawia się wtedy liczba. W **⚙ Ustawienia** → **Komunikaty** to wyłączysz (**Szukaj nowych zgłoszeń przy starcie**) albo zmienisz odstęp (**Potem sprawdzaj ponownie co**). Do twoich przypadków nic nie trafia, dopóki nie klikniesz.
 
 ### Pobieranie sprawy
 
@@ -310,6 +319,8 @@ Karta **🔄 Wersje moda** pokazuje, czym różnią się dwa wydania moda. Po le
 - **📋 Podsumowanie …** kopiuje krótką wersję po angielsku, na przykład na Discorda: co jest nowe, co według statusu jest naprawione i co na razie istnieje tylko w wersji rozwojowej. Jeśli jedna strona nie jest publiczna, narzędzie najpierw pyta.
 - Zgłoszenia z repozytorium zgłoszeń, które wymieniają zmienione miejsce, są pokazane z numerem. Zmienione nie znaczy naprawione, mówi o tym tylko status.
 - Porównywane są wydarzenia, obiekty skryptów i klucze tekstów, a nie wiersze. Kliknięcie pokazuje stare i nowe.
+- Co testować najpierw? Wydarzenia, mapy i wszystko, do czego były już zgłoszenia, jest na górze. **✅ Dodaj do planu testów …** robi z tego punkty planu testów, a przedtem wybierasz. Z wersji rozwojowej celowo się nie da.
+- **Brak tekstu** pokazuje nowe obiekty bez angielskiego lub niemieckiego tekstu. Jeśli źródło ma historię Git, kliknięcie wiersza pokazuje też, kiedy ostatnio zmieniono plik.
 - **Dotyczy** pokazuje na górze to, co należy do twoich spraw (także zarchiwizowanych): być może jakiś błąd jest naprawiony.
 - Nowa gra? Niektóre zmiany nie działają na trwającym zapisie. Przy mapach widać „Potrzebna nowa gra”, przy gotowych imperiach, układach startowych, pochodzeniach i wydarzeniach działających tylko na początku gry „Pewnie potrzebna nowa gra”. To drugie to przypuszczenie. Jeśli nic tam nie ma, narzędzie tego nie wie. Przy sprawie służy do tego pole **Wymaga nowej gry** (zgłoszenie błędu i „💬 Deweloper …”). W „Zgłoszenia” przed statusem stoi wtedy 🆕.
 - Gdy Fork pobierze nową betę, narzędzie zgłasza to w dzienniku i wczytuje pliki moda od nowa.
@@ -320,7 +331,8 @@ Karta **🔄 Wersje moda** pokazuje, czym różnią się dwa wydania moda. Po le
 
 ### Pobieranie punktów
 
-- **🌐 Plany deweloperów …** pobiera otwarte plany testów ze strony repozytorium zgłoszeń: wybierz, obejrzyj, wczytaj. Stan i notatki zostają, gdy później pobierzesz plan ponownie. Twoich punktów plan nigdy nie zmienia, nawet jeśli nazywają się tak samo. Przy punkcie widać, z którego planu pochodzi. Narzędzie nie odsyła wyników. Do internetu łączy się przy tym tylko po twoim kliknięciu, tylko do odczytu i tylko z tą jedną stroną, bez logowania i bez danych o tobie i twoim komputerze.
+- **🌐 Plany deweloperów …** pobiera otwarte plany testów ze strony repozytorium zgłoszeń: wybierz, obejrzyj, wczytaj. Stan i notatki zostają, gdy później pobierzesz plan ponownie. Twoich punktów plan nigdy nie zmienia, nawet jeśli nazywają się tak samo. Przy punkcie widać, z którego planu pochodzi. Do internetu łączy się przy tym tylko po twoim kliknięciu, tylko do odczytu i tylko z tą jedną stroną, bez logowania i bez danych o tobie i twoim komputerze.
+- **🧪 Pula testów …** pokazuje, kto teraz testuje który punkt z tych planów. **✋ Ja to testuję** bierze punkt i dodaje go do twojego planu testów, **↩ Oddaj** go zwalnia. **Wyniki z mojego planu testów** zbiera to, co tam odhaczono. Na dole widać dokładnie, co zostanie wysłane, a dopiero **🌐 Wyślij publicznie** wysyła to jako twój komentarz pod planem. Do tego trzeba zalogować się na GitHubie. Nikt nie jest wykluczony, a po 14 dniach ciszy punkt znów jest wolny.
 - **Z pliku …** czyta listę tekstową: każdy punkt to wiersz `[ ] 1.2 Handel`, a niżej wcięty opis. Więcej: [format listy tekstowej](experte.md#format-listy-tekstowej).
 - **Wczytaj ostatni plik ponownie** albo wybierz ten sam plik jeszcze raz: zmienione teksty się pojawią, stan i notatki zostaną, nic nie jest usuwane.
 - **＋ Punkt** i **✎ Edytuj** do wpisywania ręcznego. Sortowanie jest według imperium, a w nim według nagłówka.
@@ -331,6 +343,7 @@ Karta **🔄 Wersje moda** pokazuje, czym różnią się dwa wydania moda. Po le
 - **✓ Tak, gra**, **– Nie da się sprawdzić** i **⏳ Później** przeskakują do następnego otwartego punktu. Przy **✗ Nie, błąd** punkt zostaje, żeby można było napisać notatkę.
 - **✗ Nie, błąd** tworzy też szkic, z godziną, obrazem i najnowszym zapisem. Czyli: w grze naciśnij Win + Shift + S, wybierz obszar, a potem dotknij „Nie, błąd”. Otwarta sprawa zostaje bez zmian, nic nie jest analizowane. **↗ Otwórz szkic** prowadzi do niego. Obraz jest używany tylko raz. Jeśli w schowku jest jeszcze stary, usuń go w szkicu przyciskiem ✕.
 - Palcem: przesunięcie przewija listę, tekst i notatkę, dotknięcie wybiera punkt. Paski przewijania są do tego szersze.
+- Granice między listą, opisem i notatką można przeciągać, dwuklik je przywraca. W szerokim oknie lista jest po lewej. W małym najpierw ustępują cztery duże przyciski, a na końcu przewija się część z opisem i notatką.
 - Okno nad grą widać tylko w trybie okienkowym lub bez ramek, nie na prawdziwym pełnym ekranie.
 - **Otwórz wszystkie ponownie** zaczyna nową rundę: stan i notatki są czyszczone. Przedtem wszystko jest zapisywane do `testplan_<Datum>_<Uhrzeit>.json`. Szkice zostają bez zmian.
 - Po każdej zmianie zapis następuje sam do `testplan.json` obok narzędzia. Po prawej nad notatką widać, kiedy ostatnio.
@@ -361,9 +374,10 @@ Wyłączanie: pole **Pokazuj po graniu** w oknie albo **Przegląd po graniu** w 
 **⚙ Ustawienia** w prawym górnym rogu są na każdym poziomie. Po lewej wybierasz dział, wszystko działa od razu.
 
 - **Ogólne**: wersja moda, pisownia (**Podkreślaj nieznane słowa**), przegląd po graniu i **Język**. Wybór z flagą (niemiecki, angielski, fiński) od razu przełącza cały interfejs (angielski = brytyjski), post na forum zostaje po angielsku. Dziennik debugowania, analiza zapisów i CSV zostają po niemiecku. Poprawianie tłumaczeń: `sprachen.json` (tekst niemiecki → `en`, `fi`), potem uruchom narzędzie ponownie.
+- **Jestem** (w „Ogólne”): gracz, tester bety albo deweloper. Deweloperzy mają w „Folderach” dwa wiersze więcej, na wersję rozwojową i na folder do publikacji. Oba nie są publiczne i nic z nich nie trafia do zgłoszenia.
 - **Wygląd**: kolor, kształt, rozmiar, daltonizm, ikona i przypinanie do paska zadań. Co dokładnie jest dostępne, opisuje [wygląd w szczegółach](experte.md#wygląd-w-szczegółach).
 - **Foldery**: mod, Stellaris, logi, zapisy i zabezpieczone stany Stellaris. ✓ znaczy znaleziono. Jeśli za „Foldery” stoi ⚠, któregoś nie znaleziono. Kliknięcie folderu moda w lewym górnym rogu głównego okna od razu otwiera ten dział.
-- **Komunikaty**: archiwum, tagi i sprawdzanie przy starcie.
+- **Komunikaty**: archiwum, tagi, **Używaj Discorda** i jak często narzędzie zagląda do repozytorium zgłoszeń.
 - **Konserwacja**: **🔎 Sprawdź konfigurację** pokazuje znakami ✓ i ✗, czy wszystko działa, i mówi, czego brakuje. **🧹 Posprzątaj folder debug** wypisuje wszystkie foldery z tytułem, datą i rozmiarem. „⚠ sprawy już nie ma” znaczy, że nie istnieje już sprawa do tego folderu. Wybrane po pytaniu trafiają do Kosza. Otwarta sprawa i `fehler.log` zawsze zostają.
   **⬆ Sprawdź, czy jest nowa wersja …** jest tylko w paczce bez instalacji Pythona, w przeciwnym razie nową wersję pobiera Fork. Przed instalacją narzędzie zapisuje stary stan razem ze sprawami, sugestiami, planem testów i ustawieniami w folderze `_sicherung_…`. Obrazów i zapisów nie rusza. Przed kliknięciem **⬆ Zainstaluj i uruchom ponownie** okno pokazuje, co nowego.
   **Raz dziennie sprawdzaj, czy jest nowa wersja**: o to paczka pyta raz przy drugim uruchomieniu. Bez zgody nic nie idzie do internetu. Jeśli jest nowa wersja, w prawym górnym rogu zamiast numeru wersji stoi strzałka z nowym numerem, a kliknięcie otwiera to samo okno.
@@ -390,6 +404,7 @@ Na dole po prawej są trzy małe przyciski:
   - Wystarczy tytuł i trzy krótkie pola. Narzędzie samo dokłada: wersję, awarie i błędy programu, wynik „Sprawdź konfigurację”, kilka ustawień i ostatnie przyciski. Otwarta sprawa i obraz są dołączane tylko, jeśli tego chcesz.
   - Klucze, dane logowania, twoje imię, nazwę twojego komputera, pełne ścieżki i adresy z twojej sieci narzędzie usuwa. Na dole widać wszystko, co wychodzi, możesz to zmienić.
   - **📋 Kopiuj** i **💾 Zapisz …** służą do przekazania dalej, a **🌐 Zgłoś na GitHub …** tworzy publiczne zgłoszenie w repo narzędzia. Po zalogowaniu do GitHub idzie to bezpośrednio, a przedtem widzisz tytuł i tekst. Bez logowania otwiera się przeglądarka: tytuł już tam jest, a zgłoszenie wklejasz przez Ctrl + A i Ctrl + V. Nic nie jest wysyłane samo.
+  - **🤖 Kopiuj stan dla AI …** opisuje tekstem, co narzędzie teraz pokazuje, dla AI, która ci pomaga. Najpierw go widzisz. Przypadków, wpisanego tekstu, kluczy i ścieżek w nim nie ma.
   - Po awarii narzędzie pyta o to przy następnym uruchomieniu. Dzieje się tak też, gdy Windows zakończy je przy zamykaniu systemu. Jeśli w ogóle się nie uruchamia, zgłoszenie leży jako `debug/startfehler.md`.
 
 **📂 Debug** w szukaniu błędów otwiera folder ze wszystkimi krokami bieżącej sprawy. Co w nim jest i co narzędzie zapisuje przy zawieszeniach i awariach, opisuje [część referencyjna dla ekspertów](experte.md#folder-debug).
