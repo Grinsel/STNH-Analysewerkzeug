@@ -58,7 +58,7 @@ class InTheTool(AppCase):
                     book.select(w)
                 w = book
             seen, quiet, end = None, 0, time.time() + 8
-            while quiet < 5 and time.time() < end:           # bis Umbrüche und Spalten der Seite ihren Platz haben
+            while (quiet < 5 or app._busy) and time.time() < end:           # bis Umbrüche und Spalten der Seite ihren Platz haben
                 now = held.at(), held.room()
                 quiet, seen = quiet + 1 if now == seen else 0, now
                 for _ in range(5):
