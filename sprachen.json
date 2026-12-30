@@ -15882,5 +15882,9 @@
  "Klappt die Auswahl zu. Die Haken gelten sofort und bleiben gemerkt.": {
   "en": "Closes the selection. The ticks apply at once and are remembered.",
   "fi": "Sulkee valinnan. Valinnat ovat voimassa heti ja ne muistetaan."
+ },
+ "Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.": {
+  "en": "This looks like the development state. Is the entry right? It is not public, and no reports should come from it.",
+  "fi": "Tämä näyttää kehitysversiolta. Onko tieto oikein? Se ei ole julkinen, eikä siitä pidä tehdä raportteja."
  }
 }
