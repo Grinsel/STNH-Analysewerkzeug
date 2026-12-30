@@ -899,10 +899,6 @@
   "en": "Added to the bug report: {} file(s), {} text fix(es) – NOT everything is marked as working",
   "fi": "Lisätty vikaraporttiin: {} tiedostoa, {} tekstikorjausta – KAIKKEA ei ole merkitty toimivaksi"
  },
- "▶  Was ist neu?": {
-  "en": "▶  What is new?",
-  "fi": "▶  Mitä uutta?"
- },
  "Name": {
   "en": "Name",
   "fi": "Nimi"
@@ -14247,17 +14243,9 @@
   "en": "⚙ Enter folders …",
   "fi": "⚙ Anna kansiot …"
  },
- "Noch nicht eingetragen oder nicht gefunden: {}.": {
-  "en": "Not entered yet or not found: {}.",
-  "fi": "Ei vielä annettu tai ei löydy: {}."
- },
  "Zum Vergleichen braucht es zwei Fassungen oder eine mit Git-Verlauf.": {
   "en": "Comparing needs two editions, or one with a Git history.",
   "fi": "Vertailuun tarvitaan kaksi versiota tai yksi, jossa on Git-historia."
- },
- "Es gibt noch nichts zu vergleichen. Oben steht, welcher Ordner fehlt.": {
-  "en": "There is nothing to compare yet. Above you see which folder is missing.",
-  "fi": "Vertailtavaa ei vielä ole. Yllä lukee, mikä kansio puuttuu."
  },
  "Versionsvergleich fehlgeschlagen.": {
   "en": "Version comparison failed.",
@@ -15522,5 +15510,93 @@
  "Ändert nicht, wie viel das Werkzeug zeigt, das tut die Stufe oben im Fenster. Welche Fassungen der Mod du hast, trägst du unter „Ordner“ ein.": {
   "en": "Does not change how much the tool shows, the level at the top of the window does that. You enter which versions of the mod you have under “Folders”.",
   "fi": "Ei muuta sitä, kuinka paljon työkalu näyttää, sen tekee ikkunan yläosan taso. Omat modiversiosi lisäät kohdassa ”Kansiot”."
+ },
+ "Welche Fassung? Tippe einen Teil von Name, Version oder Datum, dann stehen nur die passenden in der Liste. Eintragen kannst du sie unter ⚙ Einstellungen, „Ordner“.": {
+  "en": "Which version? Type part of the name, version or date, then only matching ones are in the list. You enter them under ⚙ Settings, “Folders”.",
+  "fi": "Mikä versio? Kirjoita osa nimestä, versiosta tai päiväyksestä, niin luettelossa ovat vain sopivat. Lisäät ne kohdassa ⚙ Asetukset, ”Kansiot”."
+ },
+ "Welcher Stand dieses Ordners? Voreingestellt ist er so, wie er jetzt daliegt.": {
+  "en": "Which state of this folder? By default it is taken as it is now.",
+  "fi": "Mikä tämän kansion tila? Oletuksena se on sellaisena kuin se nyt on."
+ },
+ "⇄ Tauschen": {
+  "en": "⇄ Swap",
+  "fi": "⇄ Vaihda"
+ },
+ "Macht A zu B und B zu A.": {
+  "en": "Turns A into B and B into A.",
+  "fi": "Tekee A:sta B:n ja B:stä A:n."
+ },
+ "▶ A mit B vergleichen": {
+  "en": "▶ Compare A with B",
+  "fi": "▶ Vertaa A:ta B:hen"
+ },
+ "Liest beide Fassungen und zeigt, was in B anders ist als in A. Geändert wird nichts.": {
+  "en": "Reads both versions and shows what is different in B from A. Nothing is changed.",
+  "fi": "Lukee molemmat versiot ja näyttää, mikä B:ssä on toisin kuin A:ssa. Mitään ei muuteta."
+ },
+ "🕘 Zuletzt": {
+  "en": "🕘 Recent",
+  "fi": "🕘 Viimeksi"
+ },
+ "Die Paare, die du zuletzt verglichen hast.": {
+  "en": "The pairs you compared most recently.",
+  "fi": "Parit, joita vertasit viimeksi."
+ },
+ "Noch nichts verglichen": {
+  "en": "Nothing compared yet",
+  "fi": "Mitään ei ole vielä verrattu"
+ },
+ "Stand von A:": {
+  "en": "State of A:",
+  "fi": "A:n tila:"
+ },
+ "Stand von B:": {
+  "en": "State of B:",
+  "fi": "B:n tila:"
+ },
+ "Alles zeigen": {
+  "en": "Show everything",
+  "fi": "Näytä kaikki"
+ },
+ "Zeigt wieder alle Änderungen.": {
+  "en": "Shows all changes again.",
+  "fi": "Näyttää taas kaikki muutokset."
+ },
+ "Es gibt noch nichts zu vergleichen. Trage unter ⚙ Einstellungen, „Ordner“ zwei Fassungen ein.": {
+  "en": "There is nothing to compare yet. Enter two versions under ⚙ Settings, “Folders”.",
+  "fi": "Vertailtavaa ei vielä ole. Lisää kaksi versiota kohdassa ⚙ Asetukset, ”Kansiot”."
+ },
+ "Zeigt, was in B anders ist als in A.": {
+  "en": "Shows what is different in B from A.",
+  "fi": "Näyttää, mikä B:ssä on toisin kuin A:ssa."
+ },
+ "A ist neuer als B. Vielleicht möchtest du sie tauschen.": {
+  "en": "A is newer than B. You may want to swap them.",
+  "fi": "A on uudempi kuin B. Ehkä haluat vaihtaa ne."
+ },
+ "Zu „{}“:": {
+  "en": "About “{}”:",
+  "fi": "Kohteesta ”{}”:"
+ },
+ "Klicke auf „▶ A mit B vergleichen“, dann stehen hier die geänderten Stellen.": {
+  "en": "Click “▶ Compare A with B”, then the changed places show up here.",
+  "fi": "Napsauta ”▶ Vertaa A:ta B:hen”, niin muuttuneet kohdat näkyvät tässä."
+ },
+ "{} Stellen sind zwischen A und B geändert. Geändert heißt nicht behoben.": {
+  "en": "{} places changed between A and B. Changed does not mean fixed.",
+  "fi": "{} kohtaa on muuttunut A:n ja B:n välillä. Muuttunut ei tarkoita korjattua."
+ },
+ "1 Stelle ist zwischen A und B geändert. Geändert heißt nicht behoben.": {
+  "en": "1 place changed between A and B. Changed does not mean fixed.",
+  "fi": "1 kohta on muuttunut A:n ja B:n välillä. Muuttunut ei tarkoita korjattua."
+ },
+ "Zwischen A und B hat sich an diesen Stellen nichts geändert.": {
+  "en": "Nothing changed at these places between A and B.",
+  "fi": "Näissä kohdissa mikään ei ole muuttunut A:n ja B:n välillä."
+ },
+ "↔ Mit anderer Fassung vergleichen": {
+  "en": "↔ Compare with another version",
+  "fi": "↔ Vertaa toiseen versioon"
  }
 }

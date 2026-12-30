@@ -314,10 +314,10 @@ Mae **🌐 Nôl achos …** (ar frig “Adroddiadau”) yn agor adroddiad o'r re
 
 ## 11. Fersiynau'r mod
 
-Mae tab **🔄 Fersiynau'r mod** yn dangos beth sy'n wahanol rhwng dau argraffiad o'r mod. Ar y chwith ac ar y dde rwyt ti'n dewis ffynhonnell a chyflwr: Workshop, Beta ac, i ddatblygwyr, y ffolder cyhoeddi a'r cyflwr datblygu. Mae **▶ Beth sy'n newydd?** yn eu cymharu, darllen yn unig, does dim rhaid i Fork fod ar agor. Y rhagosodiad ar gyfer y Beta yw'r fersiwn a osodaist ddiwethaf yn erbyn yr un bresennol, fel arall y Workshop yn erbyn yr un ddiweddaraf ar dy PC.
+Mae tab **🔄 Fersiynau'r mod** yn dangos beth sy'n wahanol rhwng dwy fersiwn o'r mod. Unrhyw ddwy o dy restr yn y gosodiadau yw **A** a **B**, teipia ran o'r enw, y fersiwn neu'r dyddiad i chwilio. Mae **▶ Cymharu A â B** yn dangos beth sy'n wahanol yn B i A, dim ond trwy ddarllen. Mae **⇄ Cyfnewid** yn eu troi, a **🕘 Diweddar** yn dod â phâr cynharach yn ôl. Does dim angen beta.
 
 - Os oes gan ffynhonnell hanes Git, mae ei chyflyrau diweddaraf yn y rhestr, hefyd rhai canghennau eraill. Heb Git dim ond y ffolder fel y mae nawr sydd yno, ac mae'r offeryn yn cymharu ffeil wrth ffeil.
-- Os oes ffolder ar goll, mae'r brig yn dweud pa un. Mae **⚙ Nodi ffolderi …** yn mynd â ti yno.
+- Os yw A yn fwy newydd na B, mae'r offeryn yn dweud hynny ond nid yw'n dy atal. Os nad oes dim i'w ddewis, mae **⚙ Nodi ffolderi …** yn mynd â ti at y rhestr. Clic de ar achos, adroddiad neu ganlyniad: mae **↔ Cymharu â fersiwn arall** yn mynd yn syth at y newidiadau yn y mannau hynny.
 - Mae **📋 Crynodeb …** yn copïo fersiwn fer yn Saesneg, er enghraifft ar gyfer Discord: beth sy'n newydd, beth sydd wedi'i drwsio yn ôl y statws a beth sydd ond yn y datblygiad hyd yma. Os nad yw un ochr yn gyhoeddus, mae'r offeryn yn gofyn yn gyntaf.
 - Mae adroddiadau o'r ystorfa adroddiadau sy'n enwi lle a newidiwyd i'w gweld gyda'u rhif. Nid yw wedi newid yn golygu wedi'i drwsio, dim ond y statws sy'n dweud hynny.
 - Cymharir yn ôl digwyddiadau, gwrthrychau sgript ac allweddi testun, nid yn ôl llinellau. Mae clic yn dangos yr hen a'r newydd.

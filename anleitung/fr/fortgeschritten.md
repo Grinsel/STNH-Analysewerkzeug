@@ -314,10 +314,10 @@ La case **Aussi au dépôt des rapports** se trouve à côté de « Nécessite u
 
 ## 11. Versions du mod
 
-L’onglet **🔄 Versions du mod** montre ce qui diffère entre deux éditions du mod. À gauche et à droite, tu choisis une source et un état : Workshop, bêta et, pour les développeurs, le dossier de publication et l’état de développement. **▶ Quoi de neuf ?** les compare, en lecture seule, Fork n’a pas besoin d’être ouvert. Par défaut, pour la bêta, c’est ta dernière version installée contre l’actuelle, sinon le Workshop contre la plus récente sur ton PC.
+L’onglet **🔄 Versions du mod** montre ce qui diffère entre deux versions du mod. **A** et **B** sont deux versions quelconques de ta liste dans les réglages, tape une partie du nom, de la version ou de la date pour chercher. **▶ Comparer A avec B** montre ce qui est différent dans B par rapport à A, en lecture seule. **⇄ Échanger** les inverse, **🕘 Récents** ramène une paire précédente. Aucune bêta n’est nécessaire.
 
 - Si une source a un historique Git, ses derniers états sont dans la liste, y compris ceux d’autres branches. Sans Git, il n’y a que le dossier tel qu’il est maintenant, et l’outil compare fichier par fichier.
-- S’il manque un dossier, c’est indiqué en haut. **⚙ Indiquer les dossiers …** t’y mène.
+- Si A est plus récent que B, l’outil le dit sans t’arrêter. S’il n’y a rien à choisir, **⚙ Indiquer les dossiers …** mène à la liste. Clic droit sur un cas, un rapport ou un résultat : **↔ Comparer avec une autre version** mène directement aux changements à ces endroits.
 - **📋 Résumé …** copie une version courte en anglais, par exemple pour Discord : ce qui est nouveau, ce qui est corrigé selon le statut et ce qui n’existe encore qu’en développement. Si un des côtés n’est pas public, l’outil demande avant.
 - Les rapports du dépôt de rapports qui citent un endroit modifié sont affichés avec leur numéro. Modifié ne veut pas dire corrigé, seul le statut le dit.
 - La comparaison porte sur les événements, les objets de script et les clés de texte, pas sur les lignes. Un clic montre l’ancien et le nouveau.

@@ -314,10 +314,10 @@ Pole **Też do repozytorium zgłoszeń** stoi obok „Wymaga nowej gry”. Gdy j
 
 ## 11. Wersje moda
 
-Karta **🔄 Wersje moda** pokazuje, czym różnią się dwa wydania moda. Po lewej i po prawej wybierasz źródło i stan: Workshop, beta oraz, dla twórców, folder do publikacji i stan rozwojowy. **▶ Co nowego?** porównuje je, tylko odczyt, Fork nie musi być otwarty. Domyślnie w becie jest to twoja ostatnio zainstalowana wersja wobec aktualnej, a poza tym Workshop wobec najnowszej na twoim PC.
+Karta **🔄 Wersje moda** pokazuje, czym różnią się dwie wersje moda. **A** i **B** to dowolne dwie z twojej listy w ustawieniach, wpisz część nazwy, wersji lub daty, aby wyszukać. **▶ Porównaj A z B** pokazuje, co w B jest inne niż w A, tylko odczytując. **⇄ Zamień** odwraca je, **🕘 Ostatnie** przywraca wcześniejszą parę. Beta nie jest do tego potrzebna.
 
 - Jeśli źródło ma historię Git, jego ostatnie stany są na liście, także te z innych gałęzi. Bez Gita jest tam tylko folder taki, jaki jest teraz, a narzędzie porównuje plik po pliku.
-- Jeśli brakuje folderu, u góry jest napisane którego. **⚙ Podaj foldery …** prowadzi tam.
+- Jeśli A jest nowsza niż B, narzędzie to powie, ale cię nie zatrzyma. Jeśli nie ma czego wybrać, **⚙ Podaj foldery …** prowadzi do listy. Prawy przycisk na sprawie, zgłoszeniu lub trafieniu: **↔ Porównaj z inną wersją** prowadzi prosto do zmian w tych miejscach.
 - **📋 Podsumowanie …** kopiuje krótką wersję po angielsku, na przykład na Discorda: co jest nowe, co według statusu jest naprawione i co na razie istnieje tylko w wersji rozwojowej. Jeśli jedna strona nie jest publiczna, narzędzie najpierw pyta.
 - Zgłoszenia z repozytorium zgłoszeń, które wymieniają zmienione miejsce, są pokazane z numerem. Zmienione nie znaczy naprawione, mówi o tym tylko status.
 - Porównywane są wydarzenia, obiekty skryptów i klucze tekstów, a nie wiersze. Kliknięcie pokazuje stare i nowe.

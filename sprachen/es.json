@@ -224,7 +224,6 @@
  "{} Textkorrektur(en) aus der Analyse gespeichert – Spiel neu starten.": "{} corrección(es) de texto del análisis guardada(s). Reinicia el juego.",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": "Añadido al informe de error: {} archivo(s), {} corrección(es) de texto",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": "Añadido al informe de error: {} archivo(s), {} corrección(es) de texto. NO todo está marcado como que funciona",
- "▶  Was ist neu?": "▶  ¿Qué hay de nuevo?",
  "Name": "Nombre",
  "Änderung": "Cambio",
  "Betrifft": "Afecta a",
@@ -3561,9 +3560,7 @@
  "Lese den Git-Verlauf … {}": "Leyendo el historial Git … {}",
  "Liest nur, ändert nichts. Fork muss nicht offen sein, es zählen Versionen, die Fork schon geholt hat.": "Solo lee, no cambia nada. Fork no tiene que estar abierto; cuentan las versiones que Fork ya ha descargado.",
  "Kurz und auf Englisch, zum Beispiel für Discord": "Breve y en inglés, por ejemplo para Discord",
- "Noch nicht eingetragen oder nicht gefunden: {}.": "Aún sin introducir o no encontrado: {}.",
  "Zum Vergleichen braucht es zwei Fassungen oder eine mit Git-Verlauf.": "Para comparar hacen falta dos versiones, o una con historial Git.",
- "Es gibt noch nichts zu vergleichen. Oben steht, welcher Ordner fehlt.": "Todavía no hay nada que comparar. Arriba se ve qué carpeta falta.",
  "Versionsvergleich fehlgeschlagen.": "Error al comparar versiones.",
  "Versionsvergleich mit dem Entwicklungsstand fertig.": "Comparación con el estado de desarrollo terminada.",
  "Bericht {}": "Informe {}",
@@ -3844,5 +3841,9 @@
  "＋ Ordner …": "＋ Carpeta …",
  "＋ Alle in einem Ordner suchen …": "＋ Buscar todas en una carpeta …",
  "✓ Hieraus berichten": "✓ Informar desde esta",
- "Aus der Liste nehmen": "Quitar de la lista"
+ "Aus der Liste nehmen": "Quitar de la lista",
+ "▶ A mit B vergleichen": "▶ Comparar A con B",
+ "⇄ Tauschen": "⇄ Intercambiar",
+ "🕘 Zuletzt": "🕘 Recientes",
+ "↔ Mit anderer Fassung vergleichen": "↔ Comparar con otra versión"
 }

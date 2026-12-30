@@ -224,7 +224,6 @@
  "{} Textkorrektur(en) aus der Analyse gespeichert – Spiel neu starten.": "Cadwyd {} trwsiad testun o'r dadansoddiad – ailgychwynna'r gêm.",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": "Ychwanegwyd at yr adroddiad nam: {} ffeil, {} trwsiad testun",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": "Ychwanegwyd at yr adroddiad nam: {} ffeil, {} trwsiad testun – NID yw popeth wedi'i nodi fel rhywbeth sy'n gweithio",
- "▶  Was ist neu?": "▶  Beth sy'n newydd?",
  "Name": "Enw",
  "Änderung": "Newid",
  "Betrifft": "Yn ymwneud â",
@@ -3561,9 +3560,7 @@
  "Lese den Git-Verlauf … {}": "Yn darllen hanes Git … {}",
  "Liest nur, ändert nichts. Fork muss nicht offen sein, es zählen Versionen, die Fork schon geholt hat.": "Dim ond darllen, dim newid. Does dim rhaid i Fork fod ar agor, y fersiynau y mae Fork eisoes wedi'u nôl sy'n cyfrif.",
  "Kurz und auf Englisch, zum Beispiel für Discord": "Yn fyr ac yn Saesneg, er enghraifft ar gyfer Discord",
- "Noch nicht eingetragen oder nicht gefunden: {}.": "Heb ei nodi eto neu heb ei ganfod: {}.",
  "Zum Vergleichen braucht es zwei Fassungen oder eine mit Git-Verlauf.": "Mae angen dau argraffiad ar gyfer cymharu, neu un gyda hanes Git.",
- "Es gibt noch nichts zu vergleichen. Oben steht, welcher Ordner fehlt.": "Does dim byd i'w gymharu eto. Uchod gwelir pa ffolder sydd ar goll.",
  "Versionsvergleich fehlgeschlagen.": "Methodd cymhariaeth y fersiynau.",
  "Versionsvergleich mit dem Entwicklungsstand fertig.": "Mae'r gymhariaeth â'r cyflwr datblygu wedi gorffen.",
  "Bericht {}": "Adroddiad {}",
@@ -3844,5 +3841,9 @@
  "＋ Ordner …": "＋ Ffolder …",
  "＋ Alle in einem Ordner suchen …": "＋ Chwilio am bob un mewn ffolder …",
  "✓ Hieraus berichten": "✓ Adrodd o'r un hon",
- "Aus der Liste nehmen": "Tynnu oddi ar y rhestr"
+ "Aus der Liste nehmen": "Tynnu oddi ar y rhestr",
+ "▶ A mit B vergleichen": "▶ Cymharu A â B",
+ "⇄ Tauschen": "⇄ Cyfnewid",
+ "🕘 Zuletzt": "🕘 Diweddar",
+ "↔ Mit anderer Fassung vergleichen": "↔ Cymharu â fersiwn arall"
 }

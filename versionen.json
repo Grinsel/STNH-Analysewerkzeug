@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.289.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Mod-Versionen: A und B sind jetzt zwei beliebige Fassungen aus „Meine Fassungen der Mod“, mit Suche, „⇄ Tauschen“ und den zuletzt benutzten Paaren.",
+   "Rechtsklick auf einen Fall, einen Bericht, eine Fundstelle oder einen Verdacht in MIDAS: „↔ Mit anderer Fassung vergleichen“ zeigt gleich, ob sich dort etwas geändert hat."
+  ],
+  "en": [
+   "Mod versions: A and B are now any two versions from “My versions of the mod”, with search, “⇄ Swap” and the pairs you used last.",
+   "Right-click a case, a report, a hit or a suspicion in MIDAS: “↔ Compare with another version” shows at once whether anything changed there."
+  ],
+  "fi": [
+   "Modiversiot: A ja B ovat nyt mitkä tahansa kaksi versiota kohdasta ”Omat versioni modista”, haulla, painikkeella ”⇄ Vaihda” ja viimeksi käytetyillä pareilla.",
+   "Napsauta hiiren oikealla tapausta, raporttia, osumaa tai MIDASin epäilyä: ”↔ Vertaa toiseen versioon” näyttää heti, onko siellä muuttunut jotain."
+  ]
+ },
+ {
   "version": "1.288.0",
   "datum": "30.12.2026",
   "de": [

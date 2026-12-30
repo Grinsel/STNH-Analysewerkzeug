@@ -600,6 +600,7 @@ class Window(tk.Toplevel):
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
         self.tree = app._tree(f, self.COLUMNS, name="midas", picks=("level", "kind", "note", "claude", "known"), count=True)
         self.tree.table.total = lambda: len(self.found)
+        self.tree.table.extra = lambda m, row: row in self.rows and m.add_command(label=tr(app.COMPARE), command=lambda g=self.rows[row]: app.compare_at(g.title, [r["key"] for r in g.rows], [str(r["place"]).rpartition(":")[0] for r in g.rows]))
         self.tree.tag_configure("off", foreground=app.pal["muted"])
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         self.raw = tk.Text(self)                             # was die KI gerade schreibt, bleibt unsichtbar

@@ -436,6 +436,7 @@ class Window(tk.Toplevel):
         self.talk.configure(height=6)
         self.lost = vanished.Page(self.nb, app, self.settled_)
         self.nb.add(self.lost, text="Im Repo gelöscht", state="hidden")      # nur zu sehen, wenn es etwas gibt
+        self.new.table.extra = lambda m, row: (r := next((r for r in self.data.new if str(r["number"]) == row), None)) and (got := names(r)) and m.add_command(label=tr(app.COMPARE), command=lambda: app.compare_at(f"#{r['number']} {online.title(r)}", got))
         for t in (self.new, self.differs, self.only, self.talk):
             t.log_ids = True                                 # Titel und Namen der Melder bleiben aus dem Protokoll
             t.bind("<<TreeviewSelect>>", lambda e: self.look())

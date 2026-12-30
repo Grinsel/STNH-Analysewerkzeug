@@ -224,7 +224,6 @@
  "{} Textkorrektur(en) aus der Analyse gespeichert – Spiel neu starten.": "Zapisane poprawki tekstu z analizy: {} – uruchom grę ponownie.",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": "Dodano do zgłoszenia błędu – pliki: {}, poprawki tekstu: {}",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": "Dodano do zgłoszenia błędu – pliki: {}, poprawki tekstu: {} – NIE wszystko jest oznaczone jako działające",
- "▶  Was ist neu?": "▶  Co nowego?",
  "Name": "Nazwa",
  "Änderung": "Zmiana",
  "Betrifft": "Dotyczy",
@@ -3561,9 +3560,7 @@
  "Lese den Git-Verlauf … {}": "Odczytywanie historii Git … {}",
  "Liest nur, ändert nichts. Fork muss nicht offen sein, es zählen Versionen, die Fork schon geholt hat.": "Tylko czyta, niczego nie zmienia. Fork nie musi być otwarty, liczą się wersje, które Fork już pobrał.",
  "Kurz und auf Englisch, zum Beispiel für Discord": "Krótko i po angielsku, na przykład do Discord",
- "Noch nicht eingetragen oder nicht gefunden: {}.": "Jeszcze niewpisane lub nieznalezione: {}.",
  "Zum Vergleichen braucht es zwei Fassungen oder eine mit Git-Verlauf.": "Do porównania potrzebne są dwie wersje albo jedna z historią Git.",
- "Es gibt noch nichts zu vergleichen. Oben steht, welcher Ordner fehlt.": "Nie ma jeszcze czego porównywać. Wyżej widać, którego folderu brakuje.",
  "Versionsvergleich fehlgeschlagen.": "Porównanie wersji nie powiodło się.",
  "Versionsvergleich mit dem Entwicklungsstand fertig.": "Porównanie ze stanem rozwojowym zakończone.",
  "Bericht {}": "Zgłoszenie {}",
@@ -3844,5 +3841,9 @@
  "＋ Ordner …": "＋ Folder …",
  "＋ Alle in einem Ordner suchen …": "＋ Znajdź wszystkie w folderze …",
  "✓ Hieraus berichten": "✓ Zgłaszaj z tego",
- "Aus der Liste nehmen": "Zdejmij z listy"
+ "Aus der Liste nehmen": "Zdejmij z listy",
+ "▶ A mit B vergleichen": "▶ Porównaj A z B",
+ "⇄ Tauschen": "⇄ Zamień",
+ "🕘 Zuletzt": "🕘 Ostatnie",
+ "↔ Mit anderer Fassung vergleichen": "↔ Porównaj z inną wersją"
 }

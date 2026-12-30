@@ -224,7 +224,6 @@
  "{} Textkorrektur(en) aus der Analyse gespeichert – Spiel neu starten.": "Сохранено правок текста из анализа: {} – перезапусти игру.",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": "Добавлено в баг-репорт: файлов: {}, правок текста: {}",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": "Добавлено в баг-репорт: файлов: {}, правок текста: {} – НЕ всё отмечено как работающее",
- "▶  Was ist neu?": "▶  Что нового?",
  "Name": "Имя",
  "Änderung": "Изменение",
  "Betrifft": "Касается",
@@ -3561,9 +3560,7 @@
  "Lese den Git-Verlauf … {}": "Чтение истории Git … {}",
  "Liest nur, ändert nichts. Fork muss nicht offen sein, es zählen Versionen, die Fork schon geholt hat.": "Только читает, ничего не меняет. Fork не обязательно должен быть открыт, учитываются версии, которые Fork уже получил.",
  "Kurz und auf Englisch, zum Beispiel für Discord": "Коротко и на английском, например для Discord",
- "Noch nicht eingetragen oder nicht gefunden: {}.": "Ещё не указано или не найдено: {}.",
  "Zum Vergleichen braucht es zwei Fassungen oder eine mit Git-Verlauf.": "Для сравнения нужны две версии или одна с историей Git.",
- "Es gibt noch nichts zu vergleichen. Oben steht, welcher Ordner fehlt.": "Сравнивать пока нечего. Выше видно, какой папки не хватает.",
  "Versionsvergleich fehlgeschlagen.": "Сравнение версий не удалось.",
  "Versionsvergleich mit dem Entwicklungsstand fertig.": "Сравнение с состоянием разработки завершено.",
  "Bericht {}": "Отчёт {}",
@@ -3844,5 +3841,9 @@
  "＋ Ordner …": "＋ Папка …",
  "＋ Alle in einem Ordner suchen …": "＋ Найти все в папке …",
  "✓ Hieraus berichten": "✓ Сообщать отсюда",
- "Aus der Liste nehmen": "Убрать из списка"
+ "Aus der Liste nehmen": "Убрать из списка",
+ "▶ A mit B vergleichen": "▶ Сравнить A с B",
+ "⇄ Tauschen": "⇄ Поменять местами",
+ "🕘 Zuletzt": "🕘 Недавние",
+ "↔ Mit anderer Fassung vergleichen": "↔ Сравнить с другой версией"
 }

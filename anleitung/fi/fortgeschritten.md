@@ -314,10 +314,10 @@ Valintaruutu **Myös raporttivarastoon** on kohdan ”Vaatii uuden pelin” vier
 
 ## 11. Modin versiot
 
-Välilehti **🔄 Modin versiot** näyttää, mitä eroa kahdella modin versiolla on. Vasemmalta ja oikealta valitset lähteen ja tilan: Workshop, beta ja kehittäjille julkaisukansio ja kehitysversio. **▶ Mitä uutta?** vertaa niitä, vain lukee, Forkin ei tarvitse olla auki. Oletuksena betassa verrataan viimeksi asentamaasi versiota nykyiseen, muuten Workshopia tietokoneesi uusimpaan.
+Välilehti **🔄 Modin versiot** näyttää, mitä eroa kahdella modin versiolla on. **A** ja **B** ovat mitkä tahansa kaksi asetusten listastasi, hae kirjoittamalla osa nimestä, versiosta tai päiväyksestä. **▶ Vertaa A:ta B:hen** näyttää, mikä B:ssä on toisin kuin A:ssa, vain lukemalla. **⇄ Vaihda** kääntää ne toisin päin, **🕘 Viimeksi** tuo aiemman parin takaisin. Betaa ei tarvita.
 
 - Jos lähteellä on Git-historia, sen viimeisimmät tilat ovat luettelossa, myös muiden haarojen. Ilman Gitiä siellä on vain kansio sellaisena kuin se on nyt, ja työkalu vertaa tiedosto kerrallaan.
-- Jos kansio puuttuu, ylhäällä lukee mikä. **⚙ Anna kansiot …** vie sinne.
+- Jos A on uudempi kuin B, työkalu kertoo sen, mutta ei estä sinua. Jos valittavaa ei ole, **⚙ Anna kansiot …** vie listaan. Napsauta tapausta, raporttia tai osumaa hiiren oikealla: **↔ Vertaa toiseen versioon** vie suoraan näiden kohtien muutoksiin.
 - **📋 Yhteenveto …** kopioi lyhyen englanninkielisen version, esimerkiksi Discordiin: mikä on uutta, mikä on tilan mukaan korjattu ja mikä on toistaiseksi vain kehityksessä. Jos toinen puoli ei ole julkinen, työkalu kysyy ensin.
 - Raporttirepon raportit, joissa mainitaan muutettu kohta, näkyvät numeroineen. Muutettu ei tarkoita korjattua, sen kertoo vain tila.
 - Vertailu tehdään tapahtumittain, skriptikohteittain ja tekstiavaimittain, ei riveittäin. Napsautus näyttää vanhan ja uuden.

@@ -60,6 +60,7 @@ import stepkeys
 import signin
 import statuspush
 import steps
+import tables
 import tags
 import tellrepo
 import testmod as tm
@@ -2524,26 +2525,54 @@ class NewsPage:
         self.changes: list[modnews.Change] = []
         self.shown: list[modnews.Change] = []
         self.pick: dict[str, tuple[ttk.Combobox, ttk.Combobox]] = {}
+        self.now: dict[str, sides.Source | None] = {"old": None, "new": None}
+        self.want: dict[str, str] = {}                       # Seite -> Ordner, der dort stehen soll, sobald geladen ist
+        self.only: tuple[str, set[str], set[str]] | None = None      # (worum es geht, Namen, Dateien): nur diese Stellen zeigen
         both = ttk.Frame(page)
         both.pack(fill="x", pady=(0, 6))
-        for side, head in (("old", "Von:"), ("new", "bis:")):
-            ttk.Label(both, text=head).pack(side="left")
-            where, which = ttk.Combobox(both, state="readonly", width=19), ttk.Combobox(both, state="readonly", width=34)
-            where.pack(side="left", padx=4)
-            which.pack(side="left", padx=(0, 10))
+        for side, head in (("old", "A"), ("new", "B")):
+            ttk.Label(both, text=head, style="Title.TLabel").pack(side="left")
+            where = tip(ttk.Combobox(both, width=34), "Welche Fassung? Tippe einen Teil von Name, Version oder Datum, dann stehen nur die passenden in der Liste. Eintragen kannst du sie unter ⚙ Einstellungen, „Ordner“.")
+            where.pack(side="left", padx=(4, 8))
+            where.log_name, where.log_value = f"Fassung {head}", lambda w=where: f"Nr. {w.current() + 1}"      # Namen und Pfade gehören nicht ins Protokoll
             where.bind("<<ComboboxSelected>>", lambda e, side=side: self._source_chosen(side))
+            where.bind("<KeyRelease>", lambda e, side=side: self._typed(side, e))
+            for ev in ("<Return>", "<FocusOut>"):
+                where.bind(ev, lambda e, side=side: self._entered(side))
+            which = tip(ttk.Combobox(page, state="readonly", width=34), "Welcher Stand dieses Ordners? Voreingestellt ist er so, wie er jetzt daliegt.")
             which.log_name = "Stand"
             which.log_value = lambda w=which: f"Nr. {w.current() + 1}"      # im Entwicklungsstand steht dort, was andere geschrieben haben
+            which.bind("<<ComboboxSelected>>", lambda e: self._tell())
             self.pick[side] = (where, which)
+            if side == "old":
+                self.btn_swap = tip(ttk.Button(both, text="⇄ Tauschen", command=self.swap), "Macht A zu B und B zu A.")
+                self.btn_swap.pack(side="left", padx=(0, 8))
         self.cmb_old, self.cmb_new = self.pick["old"][1], self.pick["new"][1]
-        self.btn = ttk.Button(both, text="▶  Was ist neu?", style="Accent.TButton", command=self.run)
+        self.btn = tip(ttk.Button(both, text="▶ A mit B vergleichen", style="Accent.TButton", command=self.run), "Liest beide Fassungen und zeigt, was in B anders ist als in A. Geändert wird nichts.")
         self.btn.pack(side="left")
+        self.btn_pairs = tip(ttk.Menubutton(both, text="🕘 Zuletzt"), "Die Paare, die du zuletzt verglichen hast.")
+        self.btn_pairs.menu = tables.new_menu(self.btn_pairs)
+        self.btn_pairs.menu.configure(postcommand=self._fill_pairs)
+        self.btn_pairs.configure(menu=self.btn_pairs.menu)
+        self.btn_pairs.pack(side="left", padx=(6, 0))
         self.btn_plan = tip(ttk.Button(both, text="✅ In den Testplan übernehmen …", command=self.to_plan, state="disabled"), "")
         self.btn_plan.pack(side="right", padx=(6, 0))
         self.btn_copy = tip(ttk.Button(both, text="📋 Zusammenfassung …", command=self.copy, state="disabled"), "Kurz und auf Englisch, zum Beispiel für Discord")
         self.btn_copy.pack(side="left", padx=6)
         flow.Wrap(both, app.scale)
-        self.gone = ttk.Frame(page)                          # nur, wenn eine Fassung fehlt
+        self.row_stand = ttk.Frame(page)                     # nur, wenn eine Seite einen Git-Verlauf hat
+        self.heads = {}
+        for side, head in (("old", "Stand von A:"), ("new", "Stand von B:")):
+            self.heads[side] = ttk.Label(self.row_stand, text=head)
+        self.row_tell = ttk.Frame(page)
+        self.row_tell.pack(fill="x", pady=(0, 6))
+        self.lbl_tell = app._wrapped(ttk.Label(self.row_tell, style="Muted.TLabel"))
+        self.lbl_tell.pack(side="left", fill="x", expand=True)
+        self.row_only = ttk.Frame(page)                      # nur, wenn man von einem Fall oder Bericht kommt
+        tip(ttk.Button(self.row_only, text="Alles zeigen", style="Small.TButton", command=lambda: self.point("", (), ())), "Zeigt wieder alle Änderungen.").pack(side="right", padx=(8, 0))
+        self.lbl_only = app._wrapped(ttk.Label(self.row_only))
+        self.lbl_only.pack(side="left", fill="x", expand=True)
+        self.gone = ttk.Frame(page)                          # nur, wenn es noch nichts zu vergleichen gibt
         ttk.Button(self.gone, text="⚙ Ordner eintragen …", style="Small.TButton", command=lambda: app.show_settings("folders")).pack(side="right", padx=(8, 0))
         self.lbl_gone = app._wrapped(ttk.Label(self.gone, style="Muted.TLabel"))
         self.lbl_gone.pack(side="left", fill="x", expand=True)
@@ -2592,8 +2621,9 @@ class NewsPage:
 
     def forget(self):
         """Vergleich gehört zu einem anderen Mod-Ordner."""
-        self.sources, self.stands, self.changes, self.summary = [], {}, [], ""
-        self.compared = None
+        self.sources, self.stands, self.changes, self.summary, self.now = [], {}, [], "", {"old": None, "new": None}
+        self.compared, self.only = None, None
+        self.row_only.pack_forget()
         self.btn_plan.configure(state="disabled")
         self._looking += 1
         self.btn_copy.configure(state="disabled")
@@ -2617,74 +2647,159 @@ class NewsPage:
         else:
             self.lbl_need.pack_forget()
 
+    PAIRS, KEPT = "mods_pairs", 8                            # zuletzt verglichene Paare, das neueste zuerst
+
     def refresh(self):
-        """Quellen und ihre Stände laden, im Hintergrund: Ein Ordner kann auf einer Platte liegen, die erst anlaufen muss."""
+        """Fassungen laden, im Hintergrund: Ein Ordner kann auf einer Platte liegen, die erst anlaufen muss."""
         app = self.app
         self._looking += 1
-        now, sources = self._looking, sides.found(app.editions(), app.cfg)
+        now, sources = self._looking, sides.found(app.cfg)
 
         def work():
-            stands = {s.key: s.stands() for s in sources}
-            app.q.put(("callback", lambda: now == self._looking and self._loaded(sources, stands)))
+            got = sides.look(sources)
+            app.q.put(("callback", lambda: now == self._looking and self._loaded(got)))
         threading.Thread(target=work, daemon=True).start()
 
-    def _loaded(self, sources: list[sides.Source], stands: dict[str, list[sides.Stand]]):
-        app, mod = self.app, Path(self.app.cfg["mod_root"])
-        for s in sources:
-            if s.root == mod and app.version and not stands[s.key][-1].short:
-                stands[s.key][-1].short = rp.mod_hash(app.version)
-        top = lambda st: next((x.sha for x in st.get(sides.BETA, ())), "")
-        same = top(self.stands) == top(stands)               # neue Beta geholt: wieder die Vorgabe zeigen
-        before, self.sources, self.stands = {k: self._chosen(k) if same else None for k in self.pick}, sources, stands
-        lost = sides.missing(sources, role.of(app.cfg) == role.DEV)
-        bad = [s.problem for s in sources if s.problem]
-        alone = not sources or len(sources) == 1 and len(stands[sources[0].key]) < 2
-        said = [tr("Zum Vergleichen braucht es zwei Fassungen oder eine mit Git-Verlauf.")] if alone else []
-        if lost and (alone or role.of(app.cfg) == role.DEV):
-            said.append(tr(f"Noch nicht eingetragen oder nicht gefunden: {', '.join(tr(sides.NAMES[k]) for k in lost)}."))
-        self.lbl_gone.configure(text=" ".join([*said, *(tr(b) for b in bad)]))
-        if said or bad:
-            self.gone.pack(fill="x", pady=(0, 6), before=self._row_game)
-        else:
-            self.gone.pack_forget()
+    def _loaded(self, sources: list[sides.Source]):
+        before = {side: s.id for side, s in self.now.items() if s}
+        self.sources, self.stands = sources, {}
         for side in self.pick:
-            self.pick[side][0].configure(values=[tr(sides.NAMES[s.key]) for s in sources])
-        if not sources:
-            return
-        start = self._usual()
+            self.pick[side][0].configure(values=[s.label() for s in sources])
+        start = self._usual() | {k: v for k, v in before.items() if self._by(v)} | {k: v for k, v in self.want.items() if self._by(v)}
+        self.want = {}
         for side in self.pick:
-            s, st = before[side] or (None, None)
-            if s and s.key in stands and (at := next((n for n, x in enumerate(stands[s.key]) if x.sha == st.sha), None)) is not None:
-                self._set(side, s.key, at)
-            else:
-                self._set(side, *start[side])
+            self._set(side, self._by(start.get(side, "")))
+        self._tell()
+        self._go_on()
 
-    def _usual(self) -> dict[str, tuple[str, int]]:
-        """Vorgabe. Mit Git-Verlauf: zuletzt installierte Version gegen die aktuelle. Sonst Workshop gegen das Neueste, was da ist."""
-        keys = [s.key for s in self.sources]
-        if sides.BETA in keys and len(shas := [x.sha for x in self.stands[sides.BETA] if x.sha]) > 1:
-            root = next(s.root for s in self.sources if s.key == sides.BETA)
-            before = [s for _, s in vs.reflog(root) if s in shas and s != shas[0]]
-            return {"old": (sides.BETA, shas.index(before[-1]) if before else 1), "new": (sides.BETA, 0)}
-        if len(keys) > 1:
-            return {"old": (keys[0], 0), "new": (keys[-1], 0)}
-        return {"old": (keys[0], min(1, len(self.stands[keys[0]]) - 1)), "new": (keys[0], 0)}
+    def _by(self, key: str) -> sides.Source | None:
+        return next((s for s in self.sources if s.id == key), None)
 
-    def _set(self, side: str, key: str, n: int):
+    def pairs(self) -> list[list[str]]:
+        got = self.app.cfg.get(self.PAIRS)
+        return [p for p in got if isinstance(p, list) and len(p) == 2 and all(isinstance(x, str) for x in p)] if isinstance(got, list) else []
+
+    def _usual(self) -> dict[str, str]:
+        """Vorgabe: das zuletzt verglichene Paar, sonst die veröffentlichte Fassung gegen das Neueste, was da ist."""
+        for a, b in self.pairs():
+            if self._by(a) and self._by(b):
+                return {"old": a, "new": b}
+        if not self.sources:
+            return {}
+        first = next((s for s in self.sources if s.key == sides.WORKSHOP), self.sources[-1])
+        rest = [s for s in self.sources if s is not first]
+        return {"old": first.id, "new": (rest[0] if rest else first).id}
+
+    def _fill_pairs(self):
+        m, n = self.btn_pairs.menu, 0
+        m.delete(0, "end")
+        for a, b in self.pairs():
+            x, y = self._by(a), self._by(b)
+            if x and y:
+                n += 1
+                m.add_command(label=f"{x.label()}  →  {y.label()}", command=lambda x=x, y=y: (self._set("old", x), self._set("new", y), self._tell()))
+        if not n:
+            m.add_command(label=tr("Noch nichts verglichen"), state="disabled")
+
+    def _set(self, side: str, source: sides.Source | None, sha: str = ""):
         where, which = self.pick[side]
-        where.current([s.key for s in self.sources].index(key))
-        which.configure(values=[x.label for x in self.stands[key]])
-        which.current(n)
+        self.now[side] = source
+        where.set(source.label() if source else "")
+        where.configure(values=[s.label() for s in self.sources])
+        which.configure(values=[tr("Ordner, wie er jetzt ist")])
+        which.current(0)
+        if source:
+            self.stands.setdefault(source.id, [sides.Stand(tr("Ordner, wie er jetzt ist"), "", source.version())])
+            self._ask_stands(side, source, sha)
+
+    def _ask_stands(self, side: str, source: sides.Source, sha: str):
+        """Der Git-Verlauf kommt nach, er kann groß sein. Voreingestellt bleibt der Ordner."""
+        app, now = self.app, self._looking
+
+        def show():
+            if now != self._looking or self.now[side] is not source:
+                return
+            rows, which = self.stands[source.id], self.pick[side][1]
+            which.configure(values=[x.label for x in rows])
+            which.current(next((n for n, x in enumerate(rows) if x.sha == sha), len(rows) - 1))
+            self._tell()
+
+        def work():
+            rows = source.stands()
+            app.q.put(("callback", lambda: (self.stands.__setitem__(source.id, rows), show())))
+        show() if len(self.stands[source.id]) > 1 else threading.Thread(target=work, daemon=True).start()
+
+    def _typed(self, side: str, e):
+        """Beim Tippen bleiben nur die passenden Fassungen in der Liste."""
+        if e.keysym in ("Up", "Down", "Return", "Escape", "Tab"):
+            return
+        where = self.pick[side][0]
+        words = where.get().lower().split()
+        where.configure(values=[x for s in self.sources if all(w in (x := s.label()).lower() for w in words)])
+
+    def _entered(self, side: str):
+        """Genau eine passt: die ist es. Sonst steht wieder da, was gewählt war."""
+        where = self.pick[side][0]
+        rows = list(where.cget("values"))
+        hit = next((s for s in self.sources if s.label() == where.get()), None) or (next((s for s in self.sources if s.label() == rows[0]), None) if len(rows) == 1 else None)
+        if hit and hit is not self.now[side]:
+            self._set(side, hit)
+            self._tell()
+        elif where.get() != (label := self.now[side].label() if self.now[side] else ""):
+            where.set(label)
+        where.configure(values=[s.label() for s in self.sources])
 
     def _source_chosen(self, side: str):
-        self._set(side, self.sources[self.pick[side][0].current()].key, 0)
+        self._entered(side)
+
+    def swap(self):
+        a, b = self._chosen("old"), self._chosen("new")
+        if a and b:
+            self._set("old", b[0], b[1].sha)
+            self._set("new", a[0], a[1].sha)
+            self._tell()
 
     def _chosen(self, side: str) -> tuple[sides.Source, sides.Stand] | None:
-        where, which = self.pick[side]
-        if where.current() < 0 or which.current() < 0 or where.current() >= len(self.sources):
-            return None
-        s = self.sources[where.current()]
-        return s, self.stands[s.key][which.current()]
+        s = self.now[side]
+        return (s, self.stands[s.id][min(max(0, self.pick[side][1].current()), len(self.stands[s.id]) - 1)]) if s and s.id in self.stands else None
+
+    def _time(self, side: str) -> float:
+        got = self._chosen(side)
+        try:
+            return 0.0 if not got else self._times(got[0], got[1].sha) if got[1].sha else got[0].when
+        except Exception:  # noqa: BLE001 – fremdes Repo: dann gibt es eben keinen Hinweis
+            return 0.0
+
+    def _tell(self):
+        """Eine Zeile, was herauskommt. Der Stand steht nur da, wenn es mehr als einen gibt."""
+        many = [side for side, s in self.now.items() if s and len(self.stands.get(s.id, ())) > 1]
+        for w in self.row_stand.pack_slaves():
+            w.pack_forget()
+        for side in many:
+            self.heads[side].pack(side="left", padx=(0, 4))
+            self.pick[side][1].pack(in_=self.row_stand, side="left", padx=(0, 12))
+            self.pick[side][1].lift()
+        self.row_stand.pack(fill="x", pady=(0, 6), before=self.row_tell) if many else self.row_stand.pack_forget()
+        alone = not self.sources or len(self.sources) == 1 and not many
+        bad = [s.problem for s in self.now.values() if s and s.problem]
+        self.lbl_gone.configure(text=" ".join(tr(x) for x in (["Zum Vergleichen braucht es zwei Fassungen oder eine mit Git-Verlauf."] if alone else []) + bad))
+        self.gone.pack(fill="x", pady=(0, 6), before=self._row_game) if alone or bad else self.gone.pack_forget()
+        late = (a := self._time("old")) and (b := self._time("new")) and a > b + 60
+        self.lbl_tell.configure(text=followup.join("Zeigt, was in B anders ist als in A.", "A ist neuer als B. Vielleicht möchtest du sie tauschen." if late else ""))
+
+    @staticmethod
+    def _names(d: dict) -> set[str]:
+        """Namen in der Mod, um die es in diesem Fall geht."""
+        hits = d.get("hits", [])
+        names = {h["key"] for h in hits if h.get("art") in ("Event", "Objekt") or h.get("text") in ("vergebene Technologie",)}
+        return names | {h["key"] for h in hits if h.get("art") == "Text" and any(h["key"].startswith(n) for n in names)}
+
+    def names_of(self, f: Path) -> set[str]:
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            return self._names(d) | set(cs.case_names(d).values())
+        except (OSError, ValueError, AttributeError, KeyError, TypeError):
+            return set()
 
     def _cases(self) -> list[tuple]:
         """(Titel, Namen, Nummer im Berichte-Repo oder 0). Mit Nummer steht der Titel von dort da."""
@@ -2697,11 +2812,7 @@ class NewsPage:
             except (OSError, ValueError):
                 continue
             title = (cs.titles(d.get("bugreport", {}))[0] or d.get("title") or f.stem)[:60]
-            hits = d.get("hits", [])
-            names = {h["key"] for h in hits if h.get("art") in ("Event", "Objekt")
-                     or h.get("text") in ("vergebene Technologie",)}
-            names |= {h["key"] for h in hits if h.get("art") == "Text"
-                      and any(h["key"].startswith(n) for n in names)}
+            names = self._names(d)
             no = followup.issue(self.app, str(d.get("link") or ""), str(d.get("report") or ""))
             title = str(titles.get(no) or title)[:60]
             if names and (title, names, no) not in out:
@@ -2711,17 +2822,11 @@ class NewsPage:
     def run(self):
         a, b = self._chosen("old"), self._chosen("new")
         if not a or not b:
-            refuse.why(self.app, "Es gibt noch nichts zu vergleichen. Oben steht, welcher Ordner fehlt.")
+            refuse.why(self.app, "Es gibt noch nichts zu vergleichen. Trage unter ⚙ Einstellungen, „Ordner“ zwei Fassungen ein.")
             return
-        if a[0] is b[0]:
-            i, j = self.cmb_old.current(), self.cmb_new.current()
-            if i == j:
-                messagebox.showinfo("Mod-Versionen", "Bitte zwei verschiedene Versionen wählen.")
-                return
-            if a[1].sha and b[1].sha and (self._times(a[0], a[1].sha), -i) > (self._times(b[0], b[1].sha), -j):      # „von“ muss die ältere sein
-                self.cmb_old.current(j)
-                self.cmb_new.current(i)
-                a, b = b, a
+        if a[0] is b[0] and a[1].sha == b[1].sha:
+            messagebox.showinfo("Mod-Versionen", "Bitte zwei verschiedene Versionen wählen.")
+            return
         app = self.app
         if app._beside and app.hindered():
             return
@@ -2730,7 +2835,9 @@ class NewsPage:
         testfiles = [x["rel"] for x in t.status()] if t.exists else []
         testkeys = list(t.loc_entries()) if t.exists else []
         cases, rows = self._cases(), list(app.repo.links.values())
-        beta = next((s for s in self.sources if s.key == sides.BETA), None) if b[0].key == sides.DEV and a[0].key != sides.BETA else None
+        beta = next((s for s in self.sources if s.key == sides.BETA), None) if b[0].key == sides.DEV and a[0].key != sides.BETA else None      # die neueste
+        app.cfg[self.PAIRS] = [[a[0].id, b[0].id], *(p for p in self.pairs() if p != [a[0].id, b[0].id])][:self.KEPT]
+        app.save_cfg()
         app._set_busy(True, "Vergleiche Versionen …")
         say = lambda m: app.q.put(("info", m))
 
@@ -2754,7 +2861,7 @@ class NewsPage:
                         modnews.named(c)
                 say("Sehe nach, ob neue Objekte Texte haben …")
                 whatnext.gaps(ch, b[0].side(b[1]), vanilla)
-                only = sides.not_yet(ch, beta.side(self.stands[sides.BETA][0])) if beta else None
+                only = sides.not_yet(ch, sides.Folder(beta.root)) if beta else None
                 app.q.put(("callback", lambda: self._done(ch, files, a, b, reports, only)))
             except Exception as exc:  # noqa: BLE001
                 err = "Versionsvergleich fehlgeschlagen" + ("." if sides.DEV in (a[0].key, b[0].key) else f": {exc}")      # die Meldung kann Namen von dort enthalten
@@ -2785,6 +2892,7 @@ class NewsPage:
         self.show_need()
         self.fill()
         self.app._set_text(self.txt, text)
+        self._say_only()
         if sides.DEV in (a[0].key, b[0].key):                # davon bleibt nichts auf der Platte, und im Protokoll steht nur, dass verglichen wurde
             self.app._set_busy(False, "Versionsvergleich mit dem Entwicklungsstand fertig.")
             return
@@ -2803,13 +2911,40 @@ class NewsPage:
 
     def fill(self):
         term = self.var_search.get().strip().lower()
-        self.shown = [c for c in self.changes if (c.hint or not self.var_hits.get()) and
+        self.shown = [c for c in self.changes if (c.hint or not self.var_hits.get()) and self._pointed(c) and
                       (not term or term in c.name.lower() or term in c.file.lower())]
         self.shown.sort(key=whatnext.order)
         self.tree.delete(*self.tree.get_children())
         for i, c in enumerate(self.shown[:5000]):
             self.tree.insert("", "end", iid=str(i), tags=("FEHLT_BEIDE",) if c.hint else (),
                              values=(tr(whatnext.LEVELS[whatnext.level(c)]), whatnext.about(c), tr(c.kind), c.name, whatnext.gap_word(c), tr(c.state), f"{tr(c.need)} ({tr(c.why)})" if c.need else "", c.file))
+
+    # ---------- Von einem Fall, einem Bericht oder einer Fundstelle hierher ----------
+    def point(self, title: str, names=(), files=()):
+        """Nur diese Stellen zeigen. Ohne title wieder alles. Gibt es noch keinen Vergleich, beginnt er mit dem zuletzt benutzten Paar."""
+        self.only = (title, {n.lower() for n in names if n}, {f.replace("\\", "/").lower() for f in files if f}) if title else None
+        self.fill()
+        self._say_only()
+        self._go_on()
+
+    def _go_on(self):
+        """Wer von einem Fall kommt, will das Ergebnis sehen, nicht erst einen Knopf suchen."""
+        if self.only and self.compared is None and not self.app._busy and self._chosen("old") and self._chosen("new") and self.now["old"] is not self.now["new"]:
+            self.run()
+
+    def _pointed(self, c: modnews.Change) -> bool:
+        return not self.only or sides.base(c.name).lower() in self.only[1] or c.file.lower() in self.only[2]
+
+    def _say_only(self):
+        if not self.only:
+            self.row_only.pack_forget()
+            return
+        n = len(self.shown)
+        self.lbl_only.configure(text=followup.join(f"Zu „{self.only[0][:80]}“:", "Klicke auf „▶ A mit B vergleichen“, dann stehen hier die geänderten Stellen." if self.compared is None else f"{n} Stellen sind zwischen A und B geändert. Geändert heißt nicht behoben." if n > 1 else
+                                                   "1 Stelle ist zwischen A und B geändert. Geändert heißt nicht behoben." if n else "Zwischen A und B hat sich an diesen Stellen nichts geändert."))
+        self.row_only.pack(fill="x", pady=(0, 6), after=self.row_tell)
+        if self.shown and self.tree.get_children():
+            self.tree.selection_set("0")
 
     def show(self):
         sel = self.tree.selection()

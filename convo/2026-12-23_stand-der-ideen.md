@@ -379,6 +379,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G290 | MIDAS: KI für Suche und Gegenprüfung je Lauf wählbar, nicht eingerichtete grau mit Erklärung | 1.286.0 |
 | G291 | Testplan hängt beim Ziehen nicht mehr, Schriftmaße gemerkt | 1.287.1 |
 | G292 | Beliebig viele Fassungen der Mod in den Einstellungen, mit Suche, Namen und Art | 1.288.0 |
+| G293 | Mod-Versionen: zwei beliebige Fassungen A und B vergleichen, auch vom Fall und vom Bericht aus | 1.289.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

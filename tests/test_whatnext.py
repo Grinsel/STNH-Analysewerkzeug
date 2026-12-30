@@ -131,13 +131,15 @@ class InTheTool(AppCase):
 
     def compare(self, **found):
         app, page = self.app, self.app.news_page
-        p = mock.patch.object(type(app), "editions", lambda s: {k: str(v) for k, v in found.items()})
-        p.start()
-        self.addCleanup(p.stop)
+        app.cfg["mods"] = [{"path": str(v), "name": v.name, "kind": k} for k, v in found.items()]
+        app.cfg.update(mod_beta="", mod_public="", dev_root="", release_root="", edition_of={})
         app.main.select(app.page_news)
         page.sources = []
         page.refresh()
-        self.wait(lambda: page.sources)
+        self.wait(lambda: page.sources and all(len(page.stands.get(x.id, ())) > (x.repo is not None) for x in page.now.values()))
+        if len(page.sources) == 1:                                              # die beiden letzten Stände desselben Ordners
+            page.cmb_old.current(1)
+            page.cmb_new.current(0)
         page.run()
         self.wait(lambda: not app._busy)
         self.assertTrue(page.changes)
@@ -168,9 +170,8 @@ class InTheTool(AppCase):
     def test_nothing_from_the_development_leaves(self):
         app = self.app
         dev = self.repo("SecretDevRepo", "Fix for the secret thing")
-        app.cfg.update(role=role.DEV, dev_root=str(dev))
+        page = self.compare(public=fill(self.d / "shop", "old"), dev=dev)
         role.keep(app.cfg)
-        page = self.compare(public=fill(self.d / "shop", "old"))
         self.assertEqual(str(page.btn_plan.cget("state")), "disabled")
         self.assertEqual(page.btn_plan._tip.text, wn.WHY)
         page.to_plan()                                       # auch auf anderem Weg nicht

@@ -314,10 +314,10 @@ A caixa **Também no repo de relatórios** fica ao lado de “Precisa de um novo
 
 ## 11. Versões do mod
 
-A aba **🔄 Versões do mod** mostra o que muda entre duas edições do mod. À esquerda e à direita você escolhe uma fonte e um estado: Workshop, beta e, para desenvolvedores, a pasta de publicação e o estado de desenvolvimento. **▶ O que há de novo?** compara os dois, só leitura, o Fork não precisa estar aberto. Na beta já vem escolhida a sua última versão instalada contra a atual, senão o Workshop contra a mais nova no seu PC.
+A aba **🔄 Versões do mod** mostra o que muda entre duas versões do mod. **A** e **B** são duas quaisquer da sua lista nas configurações, digite parte do nome, da versão ou da data para procurar. **▶ Comparar A com B** mostra o que é diferente em B em relação a A, só lendo. **⇄ Trocar** inverte as duas, **🕘 Recentes** traz de volta um par anterior. Não precisa de beta.
 
 - Se uma fonte tem histórico Git, os últimos estados dela estão na lista, também os de outros ramos. Sem Git há só a pasta como está agora, e a ferramenta compara arquivo por arquivo.
-- Se falta uma pasta, em cima está escrito qual. **⚙ Informar pastas …** leva você até lá.
+- Se A for mais nova que B, a ferramenta avisa, mas não impede. Se não houver nada para escolher, **⚙ Informar pastas …** leva à lista. Com um clique direito em um caso, um relato ou um resultado, **↔ Comparar com outra versão** leva direto às mudanças nesses lugares.
 - **📋 Resumo …** copia uma versão curta em inglês, por exemplo para o Discord: o que é novo, o que está corrigido segundo o status e o que por enquanto só existe no desenvolvimento. Se um lado não é público, a ferramenta pergunta antes.
 - Os relatos do repositório que citam um lugar alterado aparecem com o número. Alterado não quer dizer corrigido, só o status diz isso.
 - A comparação é por eventos, objetos de script e chaves de texto, não por linhas. Um clique mostra antigo e novo.

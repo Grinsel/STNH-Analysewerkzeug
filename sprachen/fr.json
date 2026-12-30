@@ -224,7 +224,6 @@
  "{} Textkorrektur(en) aus der Analyse gespeichert – Spiel neu starten.": "{} correction(s) de texte issue(s) de l’analyse enregistrée(s) – redémarre le jeu.",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": "Ajouté au rapport de bug : {} fichier(s), {} correction(s) de texte",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": "Ajouté au rapport de bug : {} fichier(s), {} correction(s) de texte – TOUT n’est PAS marqué comme fonctionnel",
- "▶  Was ist neu?": "▶  Quoi de neuf ?",
  "Name": "Nom",
  "Änderung": "Changement",
  "Betrifft": "Concerne",
@@ -3561,9 +3560,7 @@
  "Lese den Git-Verlauf … {}": "Lecture de l’historique Git … {}",
  "Liest nur, ändert nichts. Fork muss nicht offen sein, es zählen Versionen, die Fork schon geholt hat.": "Lit seulement, ne change rien. Fork n’a pas besoin d’être ouvert, seules comptent les versions que Fork a déjà récupérées.",
  "Kurz und auf Englisch, zum Beispiel für Discord": "Court et en anglais, par exemple pour Discord",
- "Noch nicht eingetragen oder nicht gefunden: {}.": "Pas encore saisi ou introuvable : {}.",
  "Zum Vergleichen braucht es zwei Fassungen oder eine mit Git-Verlauf.": "Pour comparer, il faut deux versions, ou une avec un historique Git.",
- "Es gibt noch nichts zu vergleichen. Oben steht, welcher Ordner fehlt.": "Il n’y a encore rien à comparer. Ci-dessus, tu vois quel dossier manque.",
  "Versionsvergleich fehlgeschlagen.": "La comparaison des versions a échoué.",
  "Versionsvergleich mit dem Entwicklungsstand fertig.": "Comparaison avec l’état de développement terminée.",
  "Bericht {}": "Rapport {}",
@@ -3844,5 +3841,9 @@
  "＋ Ordner …": "＋ Dossier …",
  "＋ Alle in einem Ordner suchen …": "＋ Tout chercher dans un dossier …",
  "✓ Hieraus berichten": "✓ Créer les rapports à partir d’ici",
- "Aus der Liste nehmen": "Retirer de la liste"
+ "Aus der Liste nehmen": "Retirer de la liste",
+ "▶ A mit B vergleichen": "▶ Comparer A avec B",
+ "⇄ Tauschen": "⇄ Échanger",
+ "🕘 Zuletzt": "🕘 Récents",
+ "↔ Mit anderer Fassung vergleichen": "↔ Comparer avec une autre version"
 }

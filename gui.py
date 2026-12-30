@@ -133,7 +133,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.288.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.289.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1515,6 +1515,7 @@ class App(tk.Tk):
                                           ("text", "Text / Codezeile", 330, True), ("ort", "Datei : Zeile", 300, True)], name="hits", picks=("art",))
         self.bug_tree.bind("<<TreeviewSelect>>", lambda e: self.show_bug_hit())
         self.bug_tree.bind("<ButtonRelease-1>", lambda e: self.bug_tree.identify_row(e.y) in self.bug_tree.selection() and self.show_bug_hit(), add="+")      # auch ein zweiter Klick auf denselben Treffer
+        self.bug_tree.table.extra = lambda m, row: m.add_command(label=tr(self.COMPARE), command=lambda h=self.bug_hits[int(row)]: self.compare_at(h.key, (h.key,), (h.file,)))
         self.bug_tree.configure(height=4)                    # so viele Zeilen sind immer zu sehen, meist sind es mehr
         line = lambda t: tkfont.Font(font=t.cget("font")).metrics("linespace")
         self.column.wish = lambda least: [least[0] + 3 * line(self.txt_desc), least[1], least[2]]
@@ -3150,6 +3151,14 @@ class App(tk.Tk):
         self.bug_tree.selection_set(())
         if held:                                             # der Knopf ist weg, die Tastatur soll nicht ins Leere gehen
             self.txt_bug_ctx.focus_set()
+
+    COMPARE = "↔ Mit anderer Fassung vergleichen"
+
+    def compare_at(self, title: str, names=(), files=()):
+        """Zu „Mod-Versionen“, dort stehen nur die Änderungen an diesen Stellen. A und B sind die zuletzt benutzten."""
+        self.main.select(self.page_news)
+        self.lift()
+        self.news_page.point(title, names, files)
 
     def show_place(self, file: str, line: int, name: str = ""):
         """Eine Stelle im Skript der Mod in der Fehlersuche zeigen, nur zum Lesen. Der offene Fall ändert sich nicht."""

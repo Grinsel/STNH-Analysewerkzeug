@@ -314,10 +314,10 @@ La casilla **También al repo de informes** está junto a «Necesita una partida
 
 ## 11. Versiones del mod
 
-La pestaña **🔄 Versiones del mod** muestra qué cambia entre dos ediciones del mod. A la izquierda y a la derecha eliges una fuente y un estado: Workshop, beta y, para desarrolladores, la carpeta de publicación y el estado de desarrollo. **▶ ¿Qué hay de nuevo?** las compara, solo lectura, Fork no tiene que estar abierto. Por defecto, en la beta compara tu última versión instalada con la actual; si no, el Workshop con la más nueva de tu PC.
+La pestaña **🔄 Versiones del mod** muestra qué cambia entre dos versiones del mod. **A** y **B** son dos cualesquiera de tu lista en los ajustes; escribe parte del nombre, la versión o la fecha para buscar. **▶ Comparar A con B** muestra qué es distinto en B respecto a A, solo leyendo. **⇄ Intercambiar** las invierte, **🕘 Recientes** recupera una pareja anterior. No hace falta una beta.
 
 - Si una fuente tiene historial de Git, sus últimos estados están en la lista, también los de otras ramas. Sin Git solo está la carpeta tal como está ahora, y la herramienta compara archivo por archivo.
-- Si falta una carpeta, arriba pone cuál. **⚙ Indicar carpetas …** te lleva allí.
+- Si A es más nueva que B, la herramienta lo dice, pero no te detiene. Si no hay nada que elegir, **⚙ Indicar carpetas …** lleva a la lista. Con un clic derecho en un caso, un informe o un resultado, **↔ Comparar con otra versión** lleva directamente a los cambios en esos lugares.
 - **📋 Resumen …** copia una versión corta en inglés, por ejemplo para Discord: qué es nuevo, qué está corregido según el estado y qué existe por ahora solo en desarrollo. Si un lado no es público, la herramienta pregunta antes.
 - Los informes del repositorio de informes que nombran un lugar cambiado aparecen con su número. Cambiado no significa corregido, eso solo lo dice el estado.
 - Se compara por eventos, objetos de script y claves de texto, no por líneas. Un clic muestra lo antiguo y lo nuevo.

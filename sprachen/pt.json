@@ -224,7 +224,6 @@
  "{} Textkorrektur(en) aus der Analyse gespeichert – Spiel neu starten.": "{} correção(ões) de texto da análise salva(s) – reinicie o jogo.",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": "Adicionado ao relatório de bug: {} arquivo(s), {} correção(ões) de texto",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": "Adicionado ao relatório de bug: {} arquivo(s), {} correção(ões) de texto – NEM tudo está marcado como funcionando",
- "▶  Was ist neu?": "▶  O que há de novo?",
  "Name": "Nome",
  "Änderung": "Mudança",
  "Betrifft": "Afeta",
@@ -3561,9 +3560,7 @@
  "Lese den Git-Verlauf … {}": "Lendo o histórico Git … {}",
  "Liest nur, ändert nichts. Fork muss nicht offen sein, es zählen Versionen, die Fork schon geholt hat.": "Só lê, não muda nada. O Fork não precisa estar aberto; contam as versões que o Fork já baixou.",
  "Kurz und auf Englisch, zum Beispiel für Discord": "Curto e em inglês, por exemplo para o Discord",
- "Noch nicht eingetragen oder nicht gefunden: {}.": "Ainda não informado ou não encontrado: {}.",
  "Zum Vergleichen braucht es zwei Fassungen oder eine mit Git-Verlauf.": "Para comparar são necessárias duas versões, ou uma com histórico Git.",
- "Es gibt noch nichts zu vergleichen. Oben steht, welcher Ordner fehlt.": "Ainda não há nada para comparar. Acima aparece qual pasta falta.",
  "Versionsvergleich fehlgeschlagen.": "Falha na comparação de versões.",
  "Versionsvergleich mit dem Entwicklungsstand fertig.": "Comparação com o estado de desenvolvimento concluída.",
  "Bericht {}": "Relatório {}",
@@ -3844,5 +3841,9 @@
  "＋ Ordner …": "＋ Pasta …",
  "＋ Alle in einem Ordner suchen …": "＋ Procurar todas em uma pasta …",
  "✓ Hieraus berichten": "✓ Relatar a partir desta",
- "Aus der Liste nehmen": "Tirar da lista"
+ "Aus der Liste nehmen": "Tirar da lista",
+ "▶ A mit B vergleichen": "▶ Comparar A com B",
+ "⇄ Tauschen": "⇄ Trocar",
+ "🕘 Zuletzt": "🕘 Recentes",
+ "↔ Mit anderer Fassung vergleichen": "↔ Comparar com outra versão"
 }

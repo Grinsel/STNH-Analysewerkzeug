@@ -314,10 +314,10 @@ La casella **Anche al repo segnalazioni** sta accanto a «Richiede una nuova par
 
 ## 11. Versioni mod
 
-La scheda **🔄 Versioni mod** mostra che cosa cambia tra due edizioni del mod. A sinistra e a destra scegli una fonte e uno stato: Workshop, beta e, per gli sviluppatori, la cartella di pubblicazione e lo stato di sviluppo. **▶ Cosa c’è di nuovo?** li confronta, in sola lettura, Fork non deve essere aperto. Di base, per la beta è la tua ultima versione installata contro quella attuale, altrimenti il Workshop contro la più recente sul tuo PC.
+La scheda **🔄 Versioni mod** mostra che cosa cambia tra due versioni della mod. **A** e **B** sono due qualsiasi del tuo elenco nelle impostazioni, scrivi una parte di nome, versione o data per cercare. **▶ Confronta A con B** mostra che cosa è diverso in B rispetto ad A, solo leggendo. **⇄ Scambia** le inverte, **🕘 Recenti** riporta una coppia precedente. Non serve una beta.
 
 - Se una fonte ha una cronologia Git, i suoi ultimi stati sono nell’elenco, anche quelli di altri rami. Senza Git c’è solo la cartella com’è adesso, e lo strumento confronta file per file.
-- Se manca una cartella, in alto c’è scritto quale. **⚙ Indica cartelle …** ti porta lì.
+- Se A è più recente di B, lo strumento lo dice, ma non ti ferma. Se non c’è nulla da scegliere, **⚙ Indica cartelle …** porta all’elenco. Con un clic destro su un caso, una segnalazione o un risultato, **↔ Confronta con un’altra versione** porta subito alle modifiche in quei punti.
 - **📋 Riassunto …** copia una versione breve in inglese, per esempio per Discord: che cosa è nuovo, che cosa è risolto secondo lo stato e che cosa esiste per ora solo in sviluppo. Se un lato non è pubblico, lo strumento chiede prima.
 - Le segnalazioni del repository che nominano un punto cambiato compaiono con il loro numero. Cambiato non vuol dire risolto, lo dice solo lo stato.
 - Il confronto è per eventi, oggetti di script e chiavi di testo, non per righe. Un clic mostra vecchio e nuovo.

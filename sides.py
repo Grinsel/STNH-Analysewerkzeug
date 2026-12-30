@@ -1,8 +1,7 @@
 """
 Zwei beliebige Fassungen der Mod nebeneinander: jede Seite ist ein Ordner, wie er daliegt, oder ein Stand aus einem Git-Verlauf. Es wird nur gelesen.
 
-  found     Quellen, die es auf diesem PC gibt: Workshop, Veröffentlichungsordner, Beta, Entwicklungsstand
-  missing   welche fehlen, damit das Fenster dorthin führen kann
+  found     alle Fassungen aus „Meine Fassungen der Mod“ (modlist.py), die es auf diesem PC gibt
   Source    eine Quelle mit ihren Ständen. Der erste ist der Ordner selbst, danach kommen die Zweige mit ihren letzten Commits
   Folder, Commit    eine Seite des Vergleichs, beide mit files() und text()
   differing Dateien, die sich unterscheiden. Verglichen wird die Prüfsumme, mit der auch Git arbeitet, und bei Texten der Inhalt ohne Zeilenenden
@@ -19,13 +18,16 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import locate
+import modlist
 import modnews
 import role
+import whichmod
 from lang import tr
 
 WORKSHOP, RELEASE, BETA, DEV = "workshop", "release", "beta", "dev"
 NAMES = {WORKSHOP: "Workshop", RELEASE: "Zum Veröffentlichen", BETA: "Beta", DEV: "Entwicklungsstand"}
 ENGLISH = {WORKSHOP: "Workshop", RELEASE: "release folder", BETA: "beta", DEV: "development"}
+OF = {whichmod.PUBLIC: WORKSHOP, whichmod.BETA: BETA, whichmod.RELEASE: RELEASE, whichmod.DEV: DEV, whichmod.UNKNOWN: DEV}      # von wem noch niemand gesagt hat, was es ist, der gilt als Entwicklungsstand
 OPEN = (WORKSHOP,)                                # nur das kann jeder sehen
 VERSION = re.compile(r"^[0-9a-f]{6,12}\b")        # so beginnen die Commits der Beta: mit der Version der Mod
 COMMITS = 30
@@ -112,7 +114,22 @@ class Source:
     key: str
     root: Path
     problem: str = ""                            # Git-Verlauf nicht lesbar
+    name: str = ""                               # eigener Name aus der Liste, nur für den Bildschirm
+    fact: whichmod.Found | None = None           # Version und Datum
     _repo: modnews.Repo | None = field(default=None, repr=False)
+
+    @property
+    def id(self) -> str:
+        return locate.key(self.root)
+
+    @property
+    def when(self) -> float:
+        return self.fact.when if self.fact else 0.0
+
+    def label(self) -> str:
+        """So steht sie zur Auswahl: Name, Version, Datum."""
+        f = self.fact
+        return " · ".join(x for x in (self.name or tr(NAMES[self.key]), f and f.version, f and f.when and time.strftime("%d.%m.%Y", time.localtime(f.when))) if x)
 
     @property
     def public(self) -> bool:
@@ -161,8 +178,10 @@ class Source:
         return name.removeprefix("refs/heads/"), self.repo.ref(name)
 
     def version(self) -> str:
-        """Version der Mod im Ordner."""
+        """Version der Mod im Ordner. Beim Entwicklungsstand das Datum, seine Version sagt nichts."""
         import versions
+        if self.fact:
+            return self.fact.version if self.key != DEV and self.fact.version else time.strftime("%Y-%m-%d", time.localtime(self.fact.when)) if self.fact.when else ""
         try:
             return versions.recent_versions(self.root, 1)[0][0] if self.key == BETA and self.repo else ""
         except (IndexError, OSError):
@@ -172,15 +191,23 @@ class Source:
         return Commit(self.repo, stand.sha) if stand.sha else Folder(self.root)
 
 
-def found(editions: dict[str, str], cfg: dict) -> list[Source]:
-    """editions: Fassung -> Ordner, siehe gui.App.editions"""
-    at = {WORKSHOP: editions.get(locate.PUBLIC), RELEASE: cfg.get("release_root"), BETA: editions.get(locate.BETA), DEV: cfg.get("dev_root")}
-    return [Source(k, Path(p)) for k, p in at.items() if p and str(p).strip() and (Path(p) / "common").is_dir()]
+def found(cfg: dict) -> list[Source]:
+    """Die neueste zuerst, sobald look nachgesehen hat."""
+    return [Source(OF[x["kind"]], Path(x["path"]), name=x["name"]) for x in modlist.rows(cfg) if x["kind"] != modlist.SKIP and (Path(x["path"]) / "common").is_dir()]
 
 
-def missing(sources: list[Source], developer: bool) -> list[str]:
-    have = {s.key for s in sources}
-    return [k for k in NAMES if k not in have and (developer or k in (WORKSHOP, BETA))]
+def look(sources: list[Source]) -> list[Source]:
+    """Trägt Version und Datum ein, sortiert nach Datum und macht die Beschriftungen eindeutig. Dauert bei vielen Ordnern, darum neben dem Fenster."""
+    for s in sources:
+        s.fact = whichmod.judge(s.root)
+    out, seen = sorted(sources, key=lambda s: -s.when), set()
+    for s in out:
+        n, name = 1, s.name
+        while s.label() in seen:
+            n += 1
+            s.name = f"{name} ({n})"
+        seen.add(s.label())
+    return out
 
 
 def title(source: Source, stand: Stand, english: bool = False) -> str:

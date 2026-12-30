@@ -224,7 +224,6 @@
  "{} Textkorrektur(en) aus der Analyse gespeichert – Spiel neu starten.": "{} correzione/i testo dall’analisi salvate – riavvia il gioco.",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": "Aggiunto alla segnalazione bug: {} file, {} correzione/i testo",
  "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": "Aggiunto alla segnalazione bug: {} file, {} correzione/i testo – NON tutto è segnato come funzionante",
- "▶  Was ist neu?": "▶  Cosa c’è di nuovo?",
  "Name": "Nome",
  "Änderung": "Modifica",
  "Betrifft": "Riguarda",
@@ -3561,9 +3560,7 @@
  "Lese den Git-Verlauf … {}": "Lettura della cronologia Git … {}",
  "Liest nur, ändert nichts. Fork muss nicht offen sein, es zählen Versionen, die Fork schon geholt hat.": "Legge soltanto, non cambia nulla. Fork non deve essere aperto, contano le versioni che Fork ha già scaricato.",
  "Kurz und auf Englisch, zum Beispiel für Discord": "Breve e in inglese, per esempio per Discord",
- "Noch nicht eingetragen oder nicht gefunden: {}.": "Non ancora inserito o non trovato: {}.",
  "Zum Vergleichen braucht es zwei Fassungen oder eine mit Git-Verlauf.": "Per il confronto servono due edizioni, oppure una con cronologia Git.",
- "Es gibt noch nichts zu vergleichen. Oben steht, welcher Ordner fehlt.": "Non c’è ancora nulla da confrontare. In alto vedi quale cartella manca.",
  "Versionsvergleich fehlgeschlagen.": "Confronto delle versioni non riuscito.",
  "Versionsvergleich mit dem Entwicklungsstand fertig.": "Confronto con lo stato di sviluppo terminato.",
  "Bericht {}": "Segnalazione {}",
@@ -3844,5 +3841,9 @@
  "＋ Ordner …": "＋ Cartella …",
  "＋ Alle in einem Ordner suchen …": "＋ Cerca tutte in una cartella …",
  "✓ Hieraus berichten": "✓ Segnala da questa",
- "Aus der Liste nehmen": "Togli dall’elenco"
+ "Aus der Liste nehmen": "Togli dall’elenco",
+ "▶ A mit B vergleichen": "▶ Confronta A con B",
+ "⇄ Tauschen": "⇄ Scambia",
+ "🕘 Zuletzt": "🕘 Recenti",
+ "↔ Mit anderer Fassung vergleichen": "↔ Confronta con un’altra versione"
 }

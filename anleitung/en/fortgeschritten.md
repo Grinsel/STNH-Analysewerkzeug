@@ -314,10 +314,10 @@ The tick **Also to the report repo** is next to “Needs a new game”. With it,
 
 ## 11. Mod versions
 
-Tab **🔄 Mod versions** shows what differs between two editions of the mod. On the left and on the right you choose a source and a state: Workshop, beta and, for developers, the publishing folder and the development state. **▶ What is new?** compares them, read-only, Fork doesn't need to be open. By default, the beta compares your last installed version with the current one, otherwise the Workshop is compared with the newest one on your PC.
+Tab **🔄 Mod versions** shows what differs between two versions of the mod. **A** and **B** are any two from your list in the settings, type part of the name, version or date to search. **▶ Compare A with B** shows what is different in B from A, only by reading. **⇄ Swap** turns them around, **🕘 Recent** brings back an earlier pair. You do not need a beta for this.
 
 - If a source has a Git history, its latest states are in the list, also those of other branches. Without Git there is only the folder as it is now, and the tool compares file by file.
-- If a folder is missing, the top says which one. **⚙ Enter folders …** takes you there.
+- If A is newer than B, the tool says so but does not stop you. If there is nothing to choose, **⚙ Enter folders …** takes you to the list. Right-click a case, a report or a hit: **↔ Compare with another version** goes straight to the changes at these places.
 - **📋 Summary …** copies a short version in English, for example for Discord: what is new, what is fixed according to its status, and what exists only in development so far. If one side is not public, the tool asks first.
 - Reports from the reports repo that name a changed place are shown with their number. Changed does not mean fixed, only the status says that.
 - The comparison is by events, script objects and text keys, not by lines. A click shows old and new.

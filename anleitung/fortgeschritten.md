@@ -314,10 +314,10 @@ Der Haken **Auch ins Berichte-Repo** steht neben „Braucht ein neues Spiel“. 
 
 ## 11. Mod-Versionen
 
-Reiter **🔄 Mod-Versionen** zeigt, was zwischen zwei Fassungen der Mod anders ist. Links und rechts wählst du je eine Quelle und einen Stand: Workshop, Beta und, für Entwickler, der Ordner zum Veröffentlichen und der Entwicklungsstand. **▶ Was ist neu?** vergleicht sie, nur lesend, Fork muss nicht offen sein. Voreingestellt ist bei der Beta deine zuletzt installierte Version gegen die aktuelle, sonst der Workshop gegen das Neueste auf deinem PC.
+Reiter **🔄 Mod-Versionen** zeigt, was zwischen zwei Fassungen der Mod anders ist. **A** und **B** sind zwei beliebige aus deiner Liste in den Einstellungen, tippe einen Teil von Name, Version oder Datum zum Suchen. **▶ A mit B vergleichen** zeigt, was in B anders ist als in A, nur lesend. **⇄ Tauschen** dreht beide um, **🕘 Zuletzt** holt ein früheres Paar zurück. Eine Beta braucht es dafür nicht.
 
 - Hat eine Quelle einen Git-Verlauf, stehen ihre letzten Stände in der Auswahl, auch die von anderen Zweigen. Ohne Git gibt es dort nur den Ordner, wie er jetzt ist, und das Werkzeug vergleicht Datei für Datei.
-- Fehlt ein Ordner, steht oben welcher. **⚙ Ordner eintragen …** führt dorthin.
+- Ist A neuer als B, sagt das Werkzeug es, hält dich aber nicht auf. Steht dort nichts zur Auswahl, führt **⚙ Ordner eintragen …** zur Liste. Mit einem Rechtsklick auf einen Fall, einen Bericht oder eine Fundstelle führt **↔ Mit anderer Fassung vergleichen** gleich zu den Änderungen an diesen Stellen.
 - **📋 Zusammenfassung …** kopiert eine kurze Fassung auf Englisch, zum Beispiel für Discord: was neu ist, was laut Status behoben ist und was es bisher nur in der Entwicklung gibt. Ist eine Seite nicht öffentlich, fragt das Werkzeug vorher.
 - Berichte aus dem Berichte-Repo, die eine geänderte Stelle nennen, stehen mit Nummer dabei. Geändert heißt nicht behoben, das sagt nur der Status.
 - Verglichen wird nach Events, Skriptobjekten und Textschlüsseln, nicht nach Zeilen. Klick zeigt alt und neu.
