@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.271.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Bugreport: Neben „Felder ins Englische“ steht jetzt „Andere KI“ mit allen KIs, die du eingerichtet und eingeschaltet hast. Vor dem Senden ins Internet kommt wie immer die Rückfrage, Code und Spieltexte bleiben unverändert."
+  ],
+  "en": [
+   "Bug report: next to “Fields into English” there is now “Other AI” with every AI you have set up and switched on. Before anything goes to the internet you are asked as always; code and in-game texts stay unchanged."
+  ],
+  "fi": [
+   "Vikaraportti: ”Kentät englanniksi” -painikkeen vieressä on nyt ”Muu tekoäly”, jossa ovat kaikki käyttöön otetut tekoälyt. Ennen lähettämistä internetiin kysytään kuten aina; koodi ja pelin tekstit pysyvät muuttumattomina."
+  ]
+ },
+ {
   "version": "1.270.0",
   "datum": "30.12.2026",
   "de": [

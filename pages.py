@@ -284,11 +284,13 @@ class ReportPage(stepkeys.StepKeys):
         bt = ttk.Frame(left)
         bt.pack(fill="x", pady=6)
         ttk.Button(bt, text="⇦ Aus Fehlersuche übernehmen", command=self.from_bugsearch).pack(side="left")
-        self.btn_tr = aibutton.Button(bt, app, "ollama", other="Felder ins Englische", text="🌐 Felder ins Englische (lokal)", command=self.translate)
+        self.btn_tr = aibutton.Button(bt, app, "ollama", other="Felder ins Englische", text="🌐 Felder ins Englische (lokal)", command=lambda: self.translate())
         self.btn_tr.pack(side="left", padx=6)
+        self.more_tr = aibutton.More(bt, app, self.btn_tr, "Felder ins Englische", lambda engine: self.translate(engine=engine))
+        self.more_tr.pack(side="left", padx=(0, 6))
         self.btn_undo_tr = ttk.Button(bt, text="↶ Deutsch zurück", command=self.undo_translation, state="disabled")
         self.btn_undo_tr.pack(side="left")
-        app.shelf.add(self.btn_tr, self.btn_undo_tr)
+        app.shelf.add(self.btn_tr, self.more_tr, self.btn_undo_tr)
         self._before_tr: dict | None = None
         ttk.Button(bt, text="Leeren", command=self.clear_clicked).pack(side="right")
 
@@ -1130,9 +1132,9 @@ class ReportPage(stepkeys.StepKeys):
             self.app.var_info.set("Deutsche Fassung wiederhergestellt.")
             self.preview()
 
-    def translate(self, own_title: bool = False):
+    def translate(self, own_title: bool = False, engine: str = ""):
         """Der Titel bleibt, wie er ist, seine Übersetzung kommt in das Feld für das Forum.
-        own_title: Dort steht schon etwas Getipptes, das wird nicht ungefragt ersetzt. Beim Klick auf „🌐 Felder ins Englische“ schon."""
+        engine: diese KI, leer = die übliche. own_title: Dort steht schon etwas Getipptes, das wird nicht ungefragt ersetzt. Beim Klick auf „🌐 Felder ins Englische“ schon."""
         app = self.app
         if app._beside and app.hindered() or not level.asked(app, "🌐 Felder ins Englische (lokal)"):      # die lokale KI arbeitet schon
             return
@@ -1154,7 +1156,7 @@ class ReportPage(stepkeys.StepKeys):
         if not fields:
             refuse.why(app, "Nichts zu übersetzen – Code und Spieltexte in „…“ bleiben bewusst deutsch.")
             return
-        engine = ais.pick(app, ais.LOCAL)
+        engine = engine or ais.pick(app, ais.LOCAL)
         if engine and not ais.local(engine):
             case, busy = app.case_id(), app._busy
             if busy:

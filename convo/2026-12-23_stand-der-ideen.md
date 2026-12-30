@@ -361,6 +361,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G272 | Benchmarks: nichts rutscht aus dem Fenster, „Neu bewerten“ fällt auf; Mindesthöhe überall aus dem Inhalt | 1.268.0 |
 | G273 | „Bist du das?“ statt „Gehört dazu / Falscher Link“, mehrere Namen in älteren Berichten | 1.269.0 |
 | G274 | Beiträge in Discord: Rückmeldung, Browser als zweiter Weg, Ergebnis im Protokoll | 1.270.0 |
+| G275 | „Felder ins Englische“ mit jeder eingerichteten KI | 1.271.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

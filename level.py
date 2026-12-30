@@ -38,14 +38,18 @@ class Shelf:
     def show(self, on: bool) -> None:
         self.on = on
         for w in self.parts:
-            row = w.master
-            if isinstance(row, flow.Flow):
-                row.off = {p for p in self.parts if p.master is row and not self.wanted(p)}
-                row.layout_soon()
-            elif self.wanted(w):
-                self._back(w)
-            else:
-                self._away(w)
+            self.look(w)
+
+    def look(self, w: tk.Widget) -> None:
+        """Nur dieses eine Element: Seine Bedingung hat sich vielleicht geändert."""
+        row = w.master
+        if isinstance(row, flow.Flow):
+            row.off = {p for p in self.parts if p.master is row and not self.wanted(p)}
+            row.layout_soon()
+        elif self.wanted(w):
+            self._back(w)
+        else:
+            self._away(w)
 
     def wanted(self, w: tk.Widget) -> bool:
         """Ein Element darf selbst sagen, ob es gerade gebraucht wird: mit einer Funktion „gate“."""
