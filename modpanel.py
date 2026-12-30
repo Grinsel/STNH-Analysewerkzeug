@@ -121,6 +121,8 @@ class Panel(ttk.Frame):
             b.configure(state="normal" if on else "disabled")
         f = one and self.fact(one)
         said = "" if not f else tr("Diesen Ordner gibt es nicht mehr.") if f.why == "-" else f"{tr('Vorschlag')}: {tr(modlist.KINDS[f.kind])}. {tr(f.why)}" if f.kind and not one["kind"] else tr(f.why) if not one["kind"] else ""
+        if f and one["kind"] in modlist.USED and f.kind == whichmod.DEV:      # so eingetragen, sieht aber anders aus: Daraus entstünden Berichte
+            said = f"⚠ {tr('Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.')}"
         said = f"{one['path']}\n{said}".strip() if one else said      # in der schmalen Spalte ist er oft abgeschnitten
         self.lbl.configure(text=said if one else "Markiere eine Zeile, um sie zu ändern." if self.rows else "Noch keine Fassung eingetragen. „＋ Ordner …“ nimmt die erste auf.")
 
