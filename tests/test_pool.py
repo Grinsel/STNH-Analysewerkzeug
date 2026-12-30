@@ -208,18 +208,18 @@ class InTheTool(AppCase):
         app, p = self.app, row()["points"][0]
         w = self.open([row(points=[p | {"steps": "Do it\nSee #35"}, p | {"no": "2"}])])
         state = lambda: [str(b.cget("state")) for b in w.ways.values()]
-        self.assertEqual((state(), "genau einen" in w.lbl_way.cget("text")), (["disabled"] * 3, True))
+        self.assertEqual((state(), "genau einen" in w.lbl_way.cget("text")), (["disabled"] * 4, True))
         w.tree.selection_set("10 2")
         app.update()
-        self.assertEqual((state(), w.ways["report"]._tip.text), (["disabled", "normal", "disabled"], "Dieser Punkt stammt aus keinem Bericht."))
+        self.assertEqual((state(), w.ways["report"]._tip.text), (["disabled", "normal", "disabled", "disabled"], "Dieser Punkt stammt aus keinem Bericht."))
         w.tree.selection_set("10 1.1")
         app.update()
-        self.assertEqual((state(), w.ways["case"]._tip.text), (["normal", "normal", "disabled"], "Du hast keinen Fall zu diesem Bericht."))
+        self.assertEqual((state(), w.ways["case"]._tip.text), (["normal", "normal", "normal", "disabled"], "Du hast keinen Fall zu diesem Bericht."))
         f = app.CASES / "2026-12-01_100001.json"
         f.write_text(json.dumps({"title": "Meiner", "desc": "x", "status": "gemeldet", "report": "https://github.com/Spock55000/stnh-reports/issues/35", "sent": True}), encoding="utf-8")
         app.refresh_cases()
         w.look()
-        self.assertEqual(state(), ["normal"] * 3)
+        self.assertEqual(state(), ["normal"] * 4)
         app.repo.listed = {10, 35}
         with mock.patch("postlink.webbrowser.open") as opened:
             w.ways["report"].invoke()
