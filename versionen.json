@@ -1,5 +1,108 @@
 [
  {
+  "version": "1.283.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Die Neuerungen dieser Runde stehen in den Anleitungen, und alle neuen Texte gibt es in zehn Sprachen."
+  ],
+  "en": [
+   "What is new in this round is in the guides, and all new texts are available in ten languages."
+  ],
+  "fi": [
+   "Tämän kierroksen uutuudet ovat ohjeissa, ja kaikki uudet tekstit ovat saatavilla kymmenellä kielellä."
+  ]
+ },
+ {
+  "version": "1.282.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Entwickler legen Punkte für Tester jetzt direkt im Werkzeug an: im Testpool mit „＋ Punkt für Tester …“ oder mit einem Rechtsklick auf einen Fall, der im Berichte-Repo steht. Titel und Bericht sind dann schon ausgefüllt.",
+   "Der Punkt kommt in einen neuen Testplan oder ans Ende eines vorhandenen. Vorher siehst du den ganzen Text, gesendet wird erst nach einem Ja. Ändert gerade jemand anderes am Plan, wird nichts überschrieben."
+  ],
+  "en": [
+   "Developers can now create points for testers directly in the tool: in the test pool with “＋ Point for testers …” or with a right-click on a case that is in the report repo. Title and report are already filled in then.",
+   "The point goes into a new test plan or to the end of an existing one. You see the whole text first, and it is only sent after a yes. If someone else is changing the plan right now, nothing is overwritten."
+  ],
+  "fi": [
+   "Kehittäjät voivat nyt luoda kohtia testaajille suoraan työkalussa: testipoolissa painikkeella ”＋ Kohta testaajille …” tai napsauttamalla hiiren oikealla tapausta, joka on raporttivarastossa. Otsikko ja raportti on silloin jo täytetty.",
+   "Kohta menee uuteen testisuunnitelmaan tai olemassa olevan loppuun. Näet koko tekstin ensin, ja se lähetetään vasta, kun vastaat kyllä. Jos joku muu muuttaa juuri suunnitelmaa, mitään ei kirjoiteta yli."
+  ]
+ },
+ {
+  "version": "1.281.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Oben unter A.R.G.U.S. steht jetzt auch, als wer du eingetragen bist: Spieler, Beta-Tester oder Entwickler. Das siehst nur du, in Berichte kommt es nicht."
+  ],
+  "en": [
+   "At the top below A.R.G.U.S. it now also says who you are registered as: player, beta tester or developer. Only you see it, it does not go into reports."
+  ],
+  "fi": [
+   "Ylhäällä A.R.G.U.S.-nimen alla näkyy nyt myös, minkä roolin olet valinnut: pelaaja, betatestaaja tai kehittäjä. Vain sinä näet sen, raportteihin se ei mene."
+  ]
+ },
+ {
+  "version": "1.280.0",
+  "datum": "30.12.2026",
+  "de": [
+   "„Problem mit A.R.G.U.S. melden“: Hast du über den Browser gemeldet, fragt das Fenster danach, ob es geklappt hat, und leert die Felder auf ein Ja. Bisher blieb der alte Text für immer stehen.",
+   "Neu dort: „Felder leeren“ und ein Knopf zum Debug-Verlauf."
+  ],
+  "en": [
+   "“Report a problem with A.R.G.U.S.”: if you reported through the browser, the window then asks whether it worked and empties the fields after a yes. Until now the old text stayed forever.",
+   "New there: “Empty the fields” and a button to the debug log."
+  ],
+  "fi": [
+   "”Ilmoita A.R.G.U.S.-ongelmasta”: jos ilmoitit selaimen kautta, ikkuna kysyy sen jälkeen, onnistuiko se, ja tyhjentää kentät, jos vastaat kyllä. Tähän asti vanha teksti jäi pysyvästi.",
+   "Uutta siellä: ”Tyhjennä kentät” ja painike virheenjäljityslokiin."
+  ]
+ },
+ {
+  "version": "1.279.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Testpool: Unter der Tabelle stehen Knöpfe zum markierten Punkt: Bericht ansehen, Plan ansehen und den eigenen Fall öffnen. Geht etwas nicht, steht daneben warum.",
+   "Testpool: Unten steht jetzt immer, was als Nächstes zu tun ist, vor dem Senden und danach."
+  ],
+  "en": [
+   "Test pool: below the table there are buttons for the selected point: view the report, view the plan and open your own case. If something is not possible, it says why.",
+   "Test pool: at the bottom it now always says what to do next, before and after sending."
+  ],
+  "fi": [
+   "Testipooli: taulukon alla on painikkeet valitulle kohdalle: näytä raportti, näytä suunnitelma ja avaa oma tapaus. Jos jokin ei onnistu, vieressä kerrotaan syy.",
+   "Testipooli: alhaalla lukee nyt aina, mitä tehdään seuraavaksi, ennen lähettämistä ja sen jälkeen."
+  ]
+ },
+ {
+  "version": "1.278.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Willst du einen Bericht nur ansehen, geht jetzt überall die Webseite auf statt GitHub. Mit einem Rechtsklick kommst du weiter zu GitHub.",
+   "Zum Schreiben und direkt nach dem Melden bleibt es GitHub. Auch ein ganz neuer Bericht öffnet sich dort, bis die Webseite ihn kennt."
+  ],
+  "en": [
+   "If you only want to view a report, the website now opens everywhere instead of GitHub. A right-click still takes you to GitHub.",
+   "For writing and right after reporting it stays GitHub. A brand-new report also opens there until the website knows it."
+  ],
+  "fi": [
+   "Kun haluat vain katsoa raporttia, kaikkialla avautuu nyt verkkosivu GitHubin sijaan. Hiiren oikealla pääset yhä GitHubiin.",
+   "Kirjoittamiseen ja heti ilmoittamisen jälkeen avautuu edelleen GitHub. Myös aivan uusi raportti avautuu siellä, kunnes verkkosivu tuntee sen."
+  ]
+ },
+ {
+  "version": "1.277.1",
+  "datum": "30.12.2026",
+  "de": [
+   "Behoben: Im Fenster „Benchmarks“ ließ sich die Grenze nicht ziehen, und von der Tabelle der Läufe war fast nichts zu sehen, solange der Reiter „Vergleich“ noch nie offen war."
+  ],
+  "en": [
+   "Fixed: in the “Benchmarks” window the divider could not be dragged and almost nothing of the table of runs was visible as long as the tab “Comparison” had never been opened."
+  ],
+  "fi": [
+   "Korjattu: ”Vertailutestit”-ikkunassa rajaa ei voinut vetää eikä ajojen taulukosta näkynyt juuri mitään, kun ”Vertailu”-välilehteä ei ollut vielä kertaakaan avattu."
+  ]
+ },
+ {
   "version": "1.277.0",
   "datum": "30.12.2026",
   "de": [

@@ -8,6 +8,7 @@ Ziehbare Grenzen, bei denen nichts verschwindet. ttk.PanedWindow kennt keine Min
 from __future__ import annotations
 
 import tkinter as tk
+import weakref
 from tkinter import font as tkfont
 from tkinter import ttk
 
@@ -43,9 +44,27 @@ def _kids(w: tk.Misc, high) -> int | None:
     return None
 
 
-def need(w: tk.Misc, rows: int = 3, lines: int = 2) -> int:
-    """So hoch muss ein Teil sein, damit jede Überschrift und jeder Knopf ganz zu sehen ist, dazu so viele Zeilen je Tabelle und je Textfeld."""
+def _wrapped(w: ttk.Label, wide: int) -> int:
+    """Höhe eines umbrechenden Texts bei dieser Breite, gemessen. Auf einem Reiter, der noch nie offen war, ist er einen Bildpunkt breit und meldet das Zigfache."""
+    var = str(w.cget("textvariable"))
+    text, f = str(w.tk.globalgetvar(var) if var else w.cget("text")), tkfont.Font(font=w.cget("font") or ttk.Style(w).lookup(str(w.cget("style")) or "TLabel", "font") or "TkDefaultFont")
+    n = 0
+    for part in text.split("\n"):
+        n, used = n + 1, 0
+        for word in part.split(" "):
+            long = f.measure(word + " ")
+            if used and used + long > wide:
+                n, used = n + 1, 0
+            used += long
+    return n * f.metrics("linespace") + 4
+
+
+def need(w: tk.Misc, rows: int = 3, lines: int = 2, wide: int = 0) -> int:
+    """So hoch muss ein Teil sein, damit jede Überschrift und jeder Knopf ganz zu sehen ist, dazu so viele Zeilen je Tabelle und je Textfeld.
+    wide: so breit ist der Teil. Damit zählen auch Seiten richtig, die gerade verdeckt sind."""
     want = w.winfo_reqheight()
+    if wide and isinstance(w, ttk.Label) and str(w.cget("wraplength")) not in ("", "0") and not w.winfo_viewable():
+        return min(want, _wrapped(w, wide))
     if isinstance(w, tk.Text):
         return want - max(0, int(str(w.cget("height"))) - lines) * tkfont.Font(font=w.cget("font")).metrics("linespace")
     if isinstance(w, ttk.Treeview):
@@ -53,11 +72,11 @@ def need(w: tk.Misc, rows: int = 3, lines: int = 2) -> int:
         return want - max(0, int(str(w.cget("height"))) - rows) * row
     if isinstance(w, ttk.Notebook):
         pages = [w.nametowidget(t) for t in w.tabs()]
-        return want - max((p.winfo_reqheight() for p in pages), default=0) + max((need(p, rows, lines) for p in pages), default=0)
+        return want - max((p.winfo_reqheight() for p in pages), default=0) + max((need(p, rows, lines, wide) for p in pages), default=0)
     if isinstance(w, (tk.Canvas, ttk.PanedWindow)):          # rollt, oder hält seine Teile selbst
         return want if isinstance(w, tk.Canvas) and not str(w.cget("scrollregion")) else 0
     full = _kids(w, lambda k: k.winfo_reqheight())
-    return want if full is None else max(0, want - full) + _kids(w, lambda k: need(k, rows, lines))
+    return want if full is None else max(0, want - full) + _kids(w, lambda k: need(k, rows, lines, wide))
 
 
 def fair(least: list[int], room: int) -> list[int]:
@@ -90,6 +109,7 @@ class Panes:
         self.flat = str(pan.cget("orient")) == "horizontal"
         self._from: list[int] | None = None                  # Grenzen beim Anfassen
         self._which, self._off, self._job, self._mins = None, 0, None, []
+        self._fresh, self._books = True, weakref.WeakSet()
         pan.panes_kept = self
         pan.bind("<Configure>", lambda e: self.soon(), add="+")
         pan.bind("<Map>", lambda e: self.soon(), add="+")
@@ -122,8 +142,12 @@ class Panes:
     def _least(self, p: tk.Misc, step: tuple[int, int]) -> int:
         x = self.least.get(p)
         if x is None:
-            return round(self.wide * self.scale) if self.flat else max(round(HIGH * self.scale), need(p, *step))
+            return round(self.wide * self.scale) if self.flat else max(round(HIGH * self.scale), need(p, *step, self.inner()))
         return int(x() if callable(x) else x)
+
+    def inner(self) -> int:
+        """Breite für Texte in einem Teil, wenn er über die ganze Breite geht."""
+        return max(200, self.pan.winfo_width() - round(40 * self.scale))
 
     def at(self) -> list[int]:
         return [int(self.pan.sashpos(k)) for k in range(len(self.pan.panes()) - 1)]
@@ -138,11 +162,25 @@ class Panes:
         try:
             if not self.pan.winfo_exists() or not self.pan.winfo_ismapped() or self.room() <= 1 or self._from is not None:
                 return
+            self._watch()
             now = self.at()
+            if self._fresh and not self.flat and not self.want:      # ttk hat nach den gemeldeten Höhen verteilt, und die stimmen auf verdeckten Seiten nicht
+                now = self.natural()
+            self._fresh = False
             if now:
                 self.put(settle(self.want(self.room()) if self.want else now, self.mins(), self.room(), self.thick()))
         except tk.TclError:                                  # Fenster ist schon zu
             return
+
+    def _watch(self) -> None:
+        """Eine Seite, die zum ersten Mal aufgeht, ordnet sich erst dann: danach noch einmal nachrechnen."""
+        todo = self.parts()
+        while todo:
+            w = todo.pop()
+            todo += w.winfo_children()
+            if isinstance(w, ttk.Notebook) and w not in self._books:
+                self._books.add(w)
+                w.bind("<<NotebookTabChanged>>", lambda e: self.pan.after(60, self.soon), add="+")
 
     def put(self, at: list[int]) -> None:
         for _ in range(2):                                   # ttk schiebt beim Setzen den Nachbarn mit
@@ -196,7 +234,7 @@ class Panes:
     def natural(self) -> list[int]:
         """Wie beim ersten Öffnen: Jeder Teil so groß, wie er möchte, der Rest nach Gewicht."""
         parts, thick = self.parts(), self.thick()
-        size = [p.winfo_reqwidth() if self.flat else p.winfo_reqheight() for p in parts]
+        size = [p.winfo_reqwidth() if self.flat else need(p, 999, 999, self.inner()) for p in parts]
         weight = [int(str(self.pan.pane(p, "weight"))) for p in parts]
         free = self.room() - sum(size) - thick * (len(parts) - 1)
         share = weight if free > 0 and sum(weight) else size

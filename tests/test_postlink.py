@@ -9,6 +9,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import outlets  # noqa: E402
 import pages  # noqa: E402
 import postlink  # noqa: E402
+import reposync  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 POST, ISSUE = "https://discord.com/channels/1/2", "https://github.com/Spock55000/stnh-reports/issues/5"
@@ -71,12 +72,24 @@ class Opening(AppCase):
         m.invoke(0)
         m.invoke(1)
         self.assertEqual([x for x, _ in self.opened], ["browser", "app", "browser"])      # der Rechtsklick geht vor
-        self.assertIsNone(postlink.menu(app, lambda: ISSUE))
         self.assertIsNone(postlink.menu(app, lambda: ""))
 
-    def test_a_report_always_goes_to_the_browser(self):
+    def test_a_report_is_shown_on_the_page(self):
+        app, web = self.app, "https://spock55000.github.io/stnh-reports/report/5.html"
+        self.r.show_post(ISSUE)                              # noch nicht in der Liste: Die Seite gibt es vielleicht noch nicht
+        app.repo.take([{"number": 5, "kind": "bug", "title": "A"}, {"number": 9, "kind": "test plan", "title": "B"}], "")
         self.r.show_post(ISSUE)
-        self.assertEqual(self.opened, [("browser", ISSUE)])
+        self.r.show_post(ISSUE, write=True)                  # dort soll etwas eingefügt werden
+        self.assertEqual([x for _, x in self.opened], [ISSUE, web, ISSUE])
+        self.assertTrue(postlink.page(app, 9).endswith("/report/9.html"))
+        self.assertEqual(reposync.Store(app.repo.file).listed, {5, 9})      # auch beim nächsten Start
+        self.opened.clear()
+        app._report = ISSUE
+        self.r.open_report()
+        m = postlink.menu(app, self.r.report_link)
+        m.invoke(0)
+        m.invoke(1)
+        self.assertEqual([x for _, x in self.opened], [web, web, ISSUE])
 
 
 if __name__ == "__main__":

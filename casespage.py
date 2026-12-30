@@ -25,6 +25,7 @@ import ais
 import report as rp
 import merge
 import pullcase
+import newpoint
 import postlink
 import refuse
 import reposync
@@ -622,6 +623,10 @@ class CasesPage:
         m.add_command(label=tr("↗ Beitrag"), command=self.open_link, state="normal" if one and sel[0].link else "disabled")
         if one and cs.DISCORD_LINK.fullmatch(sel[0].link):
             m.add_command(label=tr("↗ Im Browser öffnen"), command=lambda: self.app.report_page.show_post(sel[0].link, True))
+        if one and (no := followup.issue(self.app, sel[0].link, sel[0].report)):
+            m.add_command(label=tr("↗ Bericht ansehen"), command=lambda: postlink.report(self.app, no))
+            m.add_command(label=tr("↗ Auf GitHub öffnen"), command=lambda: postlink.report(self.app, no, True))
+            m.add_command(label=tr("🧪 Punkt für Tester …"), command=lambda: newpoint.from_case(self.app, sel[0]))
         m.add_command(label="🏷 " + tr("Tags …"), command=self.pick_tags, state="normal" if any(not c.kind for c in sel) else "disabled")
         idea = one and not sel[0].kind and suggest.find(self.app.SUGGESTIONS, self._idea_of(sel[0]))
         m.add_command(label=tr("↗ Vorschlag dazu öffnen" if idea else "💡 Vorschlag daraus machen …"), command=(lambda: self.app.open_suggestion(idea)) if idea else self.to_suggestion,

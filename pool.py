@@ -24,6 +24,7 @@ import flow
 import followup
 import online
 import places
+import postlink
 import refuse
 import report as rp
 import reposync
@@ -31,6 +32,7 @@ import signin
 import signwin
 import whatnext
 from lang import tr
+from tips import tip
 
 QUIET = 14                                       # Tage ohne ein Wort, dann ist ein Punkt wieder frei
 SEE = re.compile(r"(?m)^\s*See #(\d{1,6})\s*$")    # so steht im Plan, aus welchem Bericht ein Punkt stammt
@@ -166,7 +168,8 @@ class Window(signwin.Signing, tk.Toplevel):
         self.rows: dict[str, Point] = {}
         self.plans: list[dict] = []
         self.todo: dict[str, str] = {}                       # Schlüssel -> was gesendet werden soll
-        self.may = self.loaded = False
+        self.may = self.loaded = self.chose = False
+        self.said = ""                                       # der eigene Hinweis unten, damit er keine Meldung überschreibt
         app, s = win.app, win.app.scale
         self.title("Testpool")
         self.attributes("-topmost", win.var_top.get())
@@ -188,6 +191,7 @@ class Window(signwin.Signing, tk.Toplevel):
         self.box = app._textbox(f, height=6)
         self.box.master.pack(side="bottom", fill="x", pady=(2, 0))
         self.box.configure(state="disabled")
+        self.box.log_name = "Das geht hinaus"
         self.box.bind("<Destroy>", lambda e: self.box in app.texts and app.texts.remove(self.box))
         ttk.Label(f, text="Das geht hinaus", style="Head.TLabel").pack(side="bottom", anchor="w", pady=(8, 0))
         bar = ttk.Frame(f)
@@ -195,6 +199,14 @@ class Window(signwin.Signing, tk.Toplevel):
         self.btns = {}
         for what, text in ((TAKE, "✋ Ich teste das"), (BACK, "↩ Zurückgeben"), (CLOSE, "Abschließen"), (REOPEN, "Wieder öffnen")):
             self.btns[what] = ttk.Button(bar, text=text, command=lambda w=what: self.mark(w))
+        look = ttk.Frame(f)                                  # zum markierten Punkt
+        look.pack(side="bottom", fill="x", pady=(8, 0))
+        self.ways = {}
+        for key, text, command in (("report", "↗ Bericht ansehen", lambda: postlink.report(app, next(iter(self.one().reports)))), ("plan", "↗ Plan ansehen", lambda: postlink.report(app, self.one().plan)), ("case", "Meinen Fall öffnen", self.open_case)):
+            b = self.ways[key] = tip(ttk.Button(look, text=text, command=command, state="disabled"), "")
+            b.pack(side="left", padx=(0, 6))
+        self.lbl_way = app._wrapped(ttk.Label(look, style="Muted.TLabel"))
+        self.lbl_way.pack(side="left", fill="x", expand=True, padx=(6, 0))
         for what in (TAKE, BACK):
             self.btns[what].pack(side="left", padx=(0, 6))
         self.btn_mine = ttk.Button(bar, text="Ergebnisse aus meinem Testplan", command=self.results)
@@ -207,9 +219,11 @@ class Window(signwin.Signing, tk.Toplevel):
         self.var_free = tk.BooleanVar(self, False)
         ttk.Checkbutton(top, text="Nur freie Punkte", variable=self.var_free, command=self.fill).pack(side="left")
         ttk.Button(top, text="↻ Neu laden", command=self.load).pack(side="right")
+        self.btn_point = tip(ttk.Button(top, text="＋ Punkt für Tester …", command=self.new_point), "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text")
+        self.btn_point.pack(side="right", padx=(0, 6))
         self.tree = app._tree(f, (("no", "Nr.", 60, False), ("title", "Punkt", 330, True), ("empire", "Reich", 130, True), ("plan", "Plan", 60, False), ("report", "Bericht", 80, False), ("state", "Stand", 110, False), ("who", "Wer und was", 260, True)), name="pool", picks=("plan", "state", "empire"), count=True)
         self.tree.log_ids = True
-        whatnext.reports(self.tree, self.rows.__getitem__)
+        whatnext.reports(app, self.tree, self.rows.__getitem__)
         self.none = ttk.Frame(f)                             # nur, wenn die Tabelle leer ist
         self.btn_new = ttk.Button(self.none, text="↗ Seite „Neuer Testplan“", command=self.new_plan)
         self.btn_new.pack(side="right", padx=(10, 0), anchor="n")
@@ -288,6 +302,11 @@ class Window(signwin.Signing, tk.Toplevel):
         self.btn_new.pack_forget() if self.rows else self.btn_new.pack(side="right", padx=(10, 0), anchor="n", before=self.lbl_none)
         self.none.pack(fill="x", pady=(0, 8), after=self.top)
 
+    def new_point(self):
+        """Aus dem markierten Punkt kommt nichts mit: Es wird ein neuer."""
+        import newpoint
+        return newpoint.Window(self.app, self, get=self.get, account=self.account)
+
     def new_plan(self):
         webbrowser.open(online.NEW_PLAN)
 
@@ -297,20 +316,59 @@ class Window(signwin.Signing, tk.Toplevel):
         for b in (*self.btns.values(), self.btn_none):
             b.configure(state="normal" if sel and not self.busy else "disabled")
         self.btn_mine.configure(state="normal" if self.mine() and not self.busy else "disabled")
+        self.look_ways()
+        if self.todo and not self.busy:
+            self.hint("Noch nicht gesendet. Klicke auf „🌐 Öffentlich senden“, dann sehen es die anderen." if self.account.login else "Noch nicht gesendet. Melde dich zuerst bei GitHub an, danach klicke auf „🌐 Öffentlich senden“.")
+        elif self.said and not self.busy and str(self.lbl.cget("text")) == self.said:
+            self.hint("")
         self.btn.configure(state="normal" if text and self.account.login and not self.busy else "disabled")
         self.box.configure(state="normal")
         self.app._set_text(self.box, text)
         self.box.configure(state="disabled")
 
+    def hint(self, text: str):
+        """Was als Nächstes zu tun ist. Eine Fehlermeldung bleibt stehen, bis sich an der Auswahl etwas ändert."""
+        now = str(self.lbl.cget("text"))
+        if not now or now == self.said or self.chose:
+            self.said, self.chose = text, False
+            self.lbl.configure(text=text)
+
+    # ---------- Zum markierten Punkt ----------
+    def one(self) -> Point | None:
+        sel = self.tree.selection()
+        return self.rows.get(sel[0]) if len(sel) == 1 else None
+
+    def my_case(self) -> "cs.Case | None":
+        """Der eigene Fall zu dem Bericht, aus dem der Punkt stammt."""
+        p = self.one()
+        return next((c for c in self.app.known_cases if not c.kind and followup.issue(self.app, c.link, c.report) in p.reports), None) if p and p.reports else None
+
+    def look_ways(self):
+        p = self.one()
+        none = "" if p else "Bitte zuerst genau einen Punkt auswählen."
+        for key, why in (("report", none or ("" if p.reports else "Dieser Punkt stammt aus keinem Bericht.")), ("plan", none), ("case", none or ("" if self.my_case() else "Du hast keinen Fall zu diesem Bericht." if p.reports else "Dieser Punkt stammt aus keinem Bericht."))):
+            self.ways[key].configure(state="disabled" if why else "normal")
+            self.ways[key]._tip.text = why
+        self.lbl_way.configure(text=none if not p else self.ways["report"]._tip.text or self.ways["case"]._tip.text)
+
+    def open_case(self):
+        if self.app.locked:
+            self.app.hindered()
+        elif c := self.my_case():
+            self.app.open_case_file(c.file)
+            self.app.lift()
+
     # ---------- Auswählen ----------
     def mark(self, what: str):
         for key in self.tree.selection():
             self.todo[key] = what
+        self.chose = True
         self.fill()
 
     def unmark(self):
         for key in self.tree.selection():
             self.todo.pop(key, None)
+        self.chose = True
         self.fill()
 
     def mine(self) -> dict[str, dict]:
@@ -331,6 +389,7 @@ class Window(signwin.Signing, tk.Toplevel):
         self.win.keep_note()
         for key, p in self.mine().items():
             self.todo[key] = RESULTS[p["state"]]
+        self.chose = True
         self.fill()
 
     def lines(self) -> dict[int, list[str]]:
@@ -363,11 +422,12 @@ class Window(signwin.Signing, tk.Toplevel):
         if not messagebox.askyesno("Testpool", "\n\n".join([tr("Diese Zeilen öffentlich unter den Plan schreiben, unter deinem GitHub-Namen? Hast du dort schon einen Kommentar des Werkzeugs, kommen sie dort dazu, und niemand bekommt eine Nachricht."), *(tr(w) for w in warn), text[:1200]]),
                                    icon="warning" if warn else "question", default="no" if warn else "yes", parent=self):
             return
+        self.took = False
         self._next(list(got.items()), [])
 
     def _next(self, rest: list, out: list):
         if not rest:
-            self.lbl.configure(text="Abgeschickt. Die Seite zeigt es in ein paar Minuten.")
+            self.lbl.configure(text=followup.join("Gesendet, die anderen sehen es in ein paar Minuten.", "Der Punkt steht jetzt in deinem Testplan. Teste ihn im Spiel, hake ihn dort ab und sende das Ergebnis mit „Ergebnisse aus meinem Testplan“." if self.took else ""))
             return
         (plan, rows), rest = rest[0], rest[1:]
         self.sending = True
@@ -396,6 +456,7 @@ class Window(signwin.Signing, tk.Toplevel):
                 p["pooled"] = self.print(p)
         self.win.save()
         r = next(r for r in self.plans if r["number"] == plan)
+        self.took = self.took or bool(taken)
         if new := [p for p in online.points(r) if p["no"] in taken]:
             self.win.take(new, {})
         for k in keys:

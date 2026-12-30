@@ -258,6 +258,48 @@ class InTheTool(AppCase):
         w.keep()
         self.assertIn("noch etwas", self.app.cfg[troublewin.DRAFT]["got"])                    # Neues geht nicht verloren
 
+    def browse(self, w):
+        with mock.patch.object(troublewin.webbrowser, "open"), mock.patch.object(self.app, "copy_str"), mock.patch("tkinter.messagebox.askyesno", lambda *a, **k: True):
+            w.browser()
+
+    def test_after_the_browser_it_asks_whether_it_is_out(self):
+        """Den Weg über den Browser sieht das Werkzeug nicht bis zum Ende. Der Entwurf blieb sonst für immer stehen."""
+        app, w = self.app, self.win
+        w.boxes["got"].insert("1.0", "Kaputt")
+        self.assertFalse(w.asked.winfo_manager())
+        self.browse(w)
+        self.assertTrue(w.asked.winfo_manager())
+        said = []
+        for answer, left in ((False, "Kaputt"), (True, None)):
+            with mock.patch("tkinter.messagebox.askyesno", lambda title, text, **k: said.append(text) or answer):
+                w.close()
+            self.assertEqual(app.cfg[troublewin.DRAFT].get("got"), left)
+            w = self.win = app.show_trouble("wrong")
+            self.assertFalse(w.asked.winfo_manager())        # beantwortet
+            if left:
+                self.browse(w)
+        self.assertEqual((len(said), "Hast du das gemeldet" in said[0]), (2, True))
+        w.boxes["got"].insert("1.0", "Neu")
+        self.browse(w)
+        w.destroy()                                          # beendet, ohne zu antworten
+        w = self.win = app.show_trouble("wrong")
+        self.assertTrue(w.asked.winfo_manager())
+        w.asked.winfo_children()[1].invoke()                 # „Ja, Felder leeren“
+        self.assertEqual((w.typed()["got"], w.asked.winfo_manager(), app.cfg[troublewin.DRAFT]), ("", "", {}))
+
+    def test_empty_the_fields_only_after_a_yes(self):
+        w = self.win
+        w.boxes["got"].insert("1.0", "Kaputt")
+        w.own_title = "Titel"
+        for answer, left in ((False, "Kaputt"), (True, "")):
+            with mock.patch("tkinter.messagebox.askyesno", lambda *a, **k: answer):
+                w.btn_empty.invoke()
+            self.assertEqual((w.typed()["got"], bool(w.own_title)), (left, bool(left)))
+        with mock.patch("tkinter.messagebox.askyesno", side_effect=AssertionError("nichts zu leeren")):
+            w.btn_empty.invoke()
+        w.btn_trace.invoke()
+        self.assertTrue(self.app.log_windows["trace"].winfo_exists())
+
     def test_not_enabled_there_leads_to_the_browser(self):
         w, sent = self.signed(signin.Closed("noch nicht freigegeben"))
         with mock.patch.object(troublewin.webbrowser, "open") as opened, mock.patch.object(self.app, "copy_str") as copied, mock.patch("tkinter.messagebox.askyesno", lambda *a, **k: True):

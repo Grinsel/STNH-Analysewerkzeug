@@ -15086,5 +15086,177 @@
  "Bericht": {
   "en": "Report",
   "fi": "Raportti"
+ },
+ "↗ Bericht ansehen": {
+  "en": "↗ View report",
+  "fi": "↗ Näytä raportti"
+ },
+ "↗ Auf GitHub öffnen": {
+  "en": "↗ Open on GitHub",
+  "fi": "↗ Avaa GitHubissa"
+ },
+ "↗ Bericht #{} auf GitHub öffnen": {
+  "en": "↗ Open report #{} on GitHub",
+  "fi": "↗ Avaa raportti #{} GitHubissa"
+ },
+ "↗ Plan ansehen": {
+  "en": "↗ View plan",
+  "fi": "↗ Näytä suunnitelma"
+ },
+ "Meinen Fall öffnen": {
+  "en": "Open my case",
+  "fi": "Avaa oma tapaukseni"
+ },
+ "Bitte zuerst genau einen Punkt auswählen.": {
+  "en": "Please select exactly one point first.",
+  "fi": "Valitse ensin tarkalleen yksi kohta."
+ },
+ "Dieser Punkt stammt aus keinem Bericht.": {
+  "en": "This point does not come from a report.",
+  "fi": "Tämä kohta ei ole peräisin raportista."
+ },
+ "Du hast keinen Fall zu diesem Bericht.": {
+  "en": "You have no case for this report.",
+  "fi": "Sinulla ei ole tapausta tästä raportista."
+ },
+ "Noch nicht gesendet. Klicke auf „🌐 Öffentlich senden“, dann sehen es die anderen.": {
+  "en": "Not sent yet. Click “🌐 Send publicly”, then the others will see it.",
+  "fi": "Ei vielä lähetetty. Napsauta ”🌐 Lähetä julkisesti”, niin muut näkevät sen."
+ },
+ "Noch nicht gesendet. Melde dich zuerst bei GitHub an, danach klicke auf „🌐 Öffentlich senden“.": {
+  "en": "Not sent yet. Sign in to GitHub first, then click “🌐 Send publicly”.",
+  "fi": "Ei vielä lähetetty. Kirjaudu ensin GitHubiin ja napsauta sitten ”🌐 Lähetä julkisesti”."
+ },
+ "Gesendet, die anderen sehen es in ein paar Minuten.": {
+  "en": "Sent, the others will see it in a few minutes.",
+  "fi": "Lähetetty, muut näkevät sen muutaman minuutin kuluttua."
+ },
+ "Der Punkt steht jetzt in deinem Testplan. Teste ihn im Spiel, hake ihn dort ab und sende das Ergebnis mit „Ergebnisse aus meinem Testplan“.": {
+  "en": "The point is now in your test plan. Test it in the game, tick it off there and send the result with “Results from my test plan”.",
+  "fi": "Kohta on nyt testisuunnitelmassasi. Testaa se pelissä, merkitse se siellä ja lähetä tulos painikkeella ”Tulokset testisuunnitelmastani”."
+ },
+ "Hast du das gemeldet?": {
+  "en": "Did you report this?",
+  "fi": "Ilmoititko tämän?"
+ },
+ "Hast du das gemeldet?\n\nJa leert die Felder. Nein behält sie für das nächste Mal.": {
+  "en": "Did you report this?\n\nYes empties the fields. No keeps them for next time.",
+  "fi": "Ilmoititko tämän?\n\nKyllä tyhjentää kentät. Ei säilyttää ne seuraavaan kertaan."
+ },
+ "Ja, Felder leeren": {
+  "en": "Yes, empty the fields",
+  "fi": "Kyllä, tyhjennä kentät"
+ },
+ "Nein, behalten": {
+  "en": "No, keep them",
+  "fi": "Ei, säilytä"
+ },
+ "Felder leeren": {
+  "en": "Empty the fields",
+  "fi": "Tyhjennä kentät"
+ },
+ "Titel und die drei Felder darunter, nach einer Rückfrage": {
+  "en": "The title and the three fields below, after asking",
+  "fi": "Otsikko ja kolme kenttää sen alla, varmistuksen jälkeen"
+ },
+ "Titel und die drei Felder leeren? Das lässt sich nicht zurückholen.": {
+  "en": "Empty the title and the three fields? This cannot be undone.",
+  "fi": "Tyhjennetäänkö otsikko ja kolme kenttää? Tätä ei voi perua."
+ },
+ "Punkt für Tester": {
+  "en": "Point for testers",
+  "fi": "Kohta testaajille"
+ },
+ "＋ Punkt für Tester …": {
+  "en": "＋ Point for testers …",
+  "fi": "＋ Kohta testaajille …"
+ },
+ "🧪 Punkt für Tester …": {
+  "en": "🧪 Point for testers …",
+  "fi": "🧪 Kohta testaajille …"
+ },
+ "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text": {
+  "en": "Create a new point, in a new or an existing test plan. You see the whole text first",
+  "fi": "Luo uusi kohta uuteen tai olemassa olevaan testisuunnitelmaan. Näet koko tekstin ensin"
+ },
+ "Wohin?": {
+  "en": "Where to?",
+  "fi": "Minne?"
+ },
+ "Neuer Testplan": {
+  "en": "New test plan",
+  "fi": "Uusi testisuunnitelma"
+ },
+ "Worum geht es im Plan?": {
+  "en": "What is the plan about?",
+  "fi": "Mistä suunnitelmassa on kyse?"
+ },
+ "Was ist zu tun?": {
+  "en": "What is there to do?",
+  "fi": "Mitä pitää tehdä?"
+ },
+ "Bericht dazu (Nummer oder Link):": {
+  "en": "Report on it (number or link):",
+  "fi": "Raportti siitä (numero tai linkki):"
+ },
+ "erst nach der Anmeldung bei GitHub": {
+  "en": "only after signing in to GitHub",
+  "fi": "vasta GitHubiin kirjautumisen jälkeen"
+ },
+ "gehört jemand anderem, ändern darf ihn nur das Team": {
+  "en": "belongs to someone else, only the team may change it",
+  "fi": "kuuluu jollekin toiselle, vain tiimi saa muuttaa sitä"
+ },
+ "Ein neuer Plan geht trotzdem.": {
+  "en": "A new plan still works.",
+  "fi": "Uusi suunnitelma onnistuu silti."
+ },
+ "Der Titel fehlt noch.": {
+  "en": "The title is still missing.",
+  "fi": "Otsikko puuttuu vielä."
+ },
+ "Das ist keine Nummer eines Berichts.": {
+  "en": "That is not the number of a report.",
+  "fi": "Se ei ole raportin numero."
+ },
+ "Die Mod-Version fehlt noch.": {
+  "en": "The mod version is still missing.",
+  "fi": "Modin versio puuttuu vielä."
+ },
+ "In diesem Plan gibt es keinen Abschnitt „Points“. Bitte lege einen neuen Plan an.": {
+  "en": "This plan has no section “Points”. Please create a new plan.",
+  "fi": "Tässä suunnitelmassa ei ole osiota ”Points”. Luo uusi suunnitelma."
+ },
+ "Es ist unklar, ob der Punkt angekommen ist. Bitte sieh im Plan nach, bevor du noch einmal sendest.": {
+  "en": "It is unclear whether the point arrived. Please look in the plan before you send again.",
+  "fi": "On epäselvää, saapuiko kohta perille. Katso suunnitelmasta, ennen kuin lähetät uudelleen."
+ },
+ "Der Punkt steht nicht im Plan, wahrscheinlich hat gerade jemand anderes gespeichert. Bitte noch einmal senden.": {
+  "en": "The point is not in the plan, probably someone else has just saved. Please send again.",
+  "fi": "Kohta ei ole suunnitelmassa, luultavasti joku muu juuri tallensi. Lähetä uudelleen."
+ },
+ "An diesem Plan schreibt gerade jemand anderes. Bitte in einer Minute noch einmal versuchen.": {
+  "en": "Someone else is writing in this plan right now. Please try again in a minute.",
+  "fi": "Joku muu kirjoittaa juuri tähän suunnitelmaan. Yritä minuutin kuluttua uudelleen."
+ },
+ "Es ist unklar, ob der letzte Versuch angekommen ist. Bitte sieh zuerst im Berichte-Repo nach.\n\nTrotzdem noch einmal senden?": {
+  "en": "It is unclear whether the last attempt arrived. Please look in the report repo first.\n\nSend again anyway?",
+  "fi": "On epäselvää, saapuiko viime yritys perille. Katso ensin raporttivarastosta.\n\nLähetetäänkö silti uudelleen?"
+ },
+ "Diesen Punkt öffentlich an den Plan anhängen, unter deinem GitHub-Namen?": {
+  "en": "Add this point publicly to the plan, under your GitHub name?",
+  "fi": "Lisätäänkö tämä kohta suunnitelmaan julkisesti GitHub-nimelläsi?"
+ },
+ "Diesen Testplan öffentlich anlegen, unter deinem GitHub-Namen?": {
+  "en": "Create this test plan publicly, under your GitHub name?",
+  "fi": "Luodaanko tämä testisuunnitelma julkisesti GitHub-nimelläsi?"
+ },
+ "Gesendet: Punkt {} im Plan #{}.": {
+  "en": "Sent: point {} in plan #{}.",
+  "fi": "Lähetetty: kohta {} suunnitelmassa #{}."
+ },
+ "Die Seite zeigt es in ein paar Minuten. Der nächste Punkt kommt in denselben Plan, wenn du oben nichts änderst.": {
+  "en": "The page shows it in a few minutes. The next point goes into the same plan unless you change something at the top.",
+  "fi": "Sivu näyttää sen muutaman minuutin kuluttua. Seuraava kohta menee samaan suunnitelmaan, ellet muuta ylhäällä mitään."
  }
 }

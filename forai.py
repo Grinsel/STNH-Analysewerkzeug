@@ -21,6 +21,7 @@ import lang
 import level
 import logwin
 import places
+import role
 import trouble
 from lang import tr
 
@@ -34,6 +35,8 @@ def _said(w) -> str:
     """Beschriftung ohne Eingesetztes, auf Deutsch wie im Quelltext."""
     try:
         text = lang._shown.get(w) or str(w.cget("text"))
+        for name in role.ROLES.values():                     # wer jemand ist, geht hier niemanden etwas an
+            text = text.removesuffix(f" · {name}").removesuffix(f" · {lang.tr(name)}")
     except tk.TclError:
         return ""
     return lang.outline(text.strip()) if text.strip() else ""

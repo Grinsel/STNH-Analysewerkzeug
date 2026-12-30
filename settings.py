@@ -270,6 +270,7 @@ class Settings(tk.Toplevel):
     def _choose_role(self, n: int):
         self.app.cfg["role"] = list(role.ROLES)[n]
         self.app.save_cfg()
+        self.app.role_changed()
         self._show_dev()
         self._fit()
 

@@ -468,6 +468,48 @@ class InTheTool(AppCase):
             self.assertGreaterEqual(win.txt_right.winfo_height(), 30 * s, seen)
             self.assertGreaterEqual(min(win.tree.winfo_height(), win.tasks.winfo_height()), 2 * row - 4, seen)      # Überschrift und eine Zeile
 
+    def drag(self, win, by: int) -> int:
+        held = win.pan.panes_kept
+        at = held.at()[0] + 1
+        win.pan.event_generate("<ButtonPress-1>", x=20, y=at, time=1000 if by > 0 else 9000)
+        win.pan.event_generate("<B1-Motion>", x=20, y=at + by)
+        win.pan.event_generate("<ButtonRelease-1>", x=20, y=at + by)
+        self.app.update()
+        return held.at()[0]
+
+    def test_a_page_never_opened_does_not_hold_the_sash(self):
+        """Der Reiter „Vergleich“ war noch nie offen, sein Text meldete das Zigfache an Höhe: Von den Läufen blieben sechs Bildpunkte, und die Grenze saß fest."""
+        win, s = self.win, self.app.scale
+        row = int(float(str(ttk.Style(win).lookup("Treeview", "rowheight") or 20)))
+        win.start()
+        self.wait()
+        win.destroy()
+        big = [(0, 0, 3840, 2100, True)]
+        with mock.patch.object(benchpage.places.winhelp, "monitors", lambda: big):
+            win = self.win = benchpage.Window(self.app)
+            win.maxsize(5000, 5000)
+            win.geometry(f"{int(1549 * s)}x{int(808 * s)}")
+            end = time.time() + 1.5
+            while time.time() < end:
+                self.app.update()
+                time.sleep(.01)
+        self.assertGreater(len(win.var_both.get()), 80)
+        held = win.pan.panes_kept
+        seen = held.room(), held.mins(), held.at(), win.tree.winfo_height(), row
+        self.assertLessEqual(sum(held.mins()), held.room() * .85, seen)
+        self.assertGreaterEqual(win.tree.winfo_height(), 3 * row + 18 * s, seen)
+        middle = held.at()[0]
+        low, high = self.drag(win, 5000), self.drag(win, -5000)
+        self.assertTrue(low > high + 2 * row and high <= middle <= low, (seen, low, middle, high))
+        win.book.select(1)                                   # zum ersten Mal offen: Auch diese Seite passt, und die Grenze bleibt beweglich
+        end = time.time() + .6
+        while time.time() < end:
+            self.app.update()
+            time.sleep(.01)
+        both = win.both.winfo_rooty() + win.both.winfo_height()
+        self.assertLessEqual(both, win.pan.winfo_rooty() + win.pan.winfo_height() + 2)
+        self.assertGreater(self.drag(win, 5000), self.drag(win, -5000))
+
     def test_state_and_bar_only_when_there_is_something(self):
         win = self.win
         win.var_state.set("")
@@ -489,6 +531,23 @@ class InTheTool(AppCase):
             (folder / f"{n}.json").write_text(bad, encoding="utf-8")
         self.win.fill()
         self.assertEqual(self.win.runs, {})
+
+
+class Large(InTheTool):
+    """Vergrößerung 2,472 wie bei Spock."""
+
+    def setUp(self):
+        def start(app):
+            app.tk.call("tk", "scaling", 2.472 * 96 / 72)
+            app.natural, app.zoom = 2.472, 100
+            return 2.472
+        with mock.patch.object(gui.zoom, "start", start):
+            super().setUp()
+        self.addCleanup(lambda: self.app.tk.call("tk", "scaling", gui.zoom._natural[0] if gui.zoom._natural else 1.333))
+
+    for _name in [n for n in vars(InTheTool) if n.startswith("test_") and n != "test_a_page_never_opened_does_not_hold_the_sash"]:
+        locals()[_name] = None                               # nur dieser eine noch einmal
+    del _name
 
 
 class FarAway(InTheTool):

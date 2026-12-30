@@ -290,6 +290,15 @@ class Account:
         """Einen eigenen Kommentar ändern. Welcher das sein darf, entscheidet pool.own."""
         self.ask(f"{API}/issues/comments/{int(comment)}", {"body": text}, method="PATCH")
 
+    def body(self, no: int) -> str:
+        """Der erste Beitrag eines Berichts oder Testplans, frisch von GitHub."""
+        got = self.ask(f"{API}/issues/{int(no)}").get("body")
+        return got if isinstance(got, str) else ""
+
+    def rewrite(self, no: int, text: str) -> None:
+        """Den ersten Beitrag ersetzen. Nur für Testpläne, siehe newpoint.append: Davor wird frisch gelesen, danach nachgesehen."""
+        self.ask(f"{API}/issues/{int(no)}", {"body": text}, method="PATCH")
+
     def report(self, title: str, body: str, api: str = API) -> int:
         """Bericht anlegen. Ergebnis: seine Nummer."""
         d = self.ask(api + "/issues", {"title": title, "body": body})
