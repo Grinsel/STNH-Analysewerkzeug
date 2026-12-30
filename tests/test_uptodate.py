@@ -84,10 +84,10 @@ class InTheTool(AppCase):
         super().setUp()
         self.addCleanup(role.keep, {})
         self.d = Path(self.app.CASES).parent / "neue"
-        old, new = version(fill(self.d / "alt", "one"), "aaaa1111"), version(fill(self.d / "SecretDevRepo", "two"), "bbbb2222")
+        old, new = (version(fill(self.d / n, t, {"events/z.txt": "country_event = {\n\tid = STH_z.9\n}\n"}), v) for n, t, v in (("alt", "one", "aaaa1111"), ("SecretDevRepo", "two", "bbbb2222")))
         self.app.cfg.update(mod_beta="", mod_public="", dev_root="", release_root="", edition_of={}, mods=[{"path": str(old), "name": "alt", "kind": "beta"}, {"path": str(new), "name": "meine", "kind": "dev"}],
                             uptodate={"mine": sides.locate.key(new), "instead": ""})
-        self.rows = [report(1, "STH_a.1 is broken"), report(2, "KEY_X is odd"), report(3, "Nothing named"), report(4, "STH_a.1 old", closed="2026-01-01"), report(5, "Idea", kind="suggestion")]
+        self.rows = [report(1, "STH_a.1 is broken"), report(2, "STH_z.9 is odd"), report(3, "Nothing named"), report(4, "STH_a.1 old", closed="2026-01-01"), report(5, "Idea", kind="suggestion")]
 
     def open(self, numbers=None):
         w = up.Window(self.app, numbers=numbers, get=lambda: (self.rows, ""))
@@ -117,7 +117,7 @@ class InTheTool(AppCase):
         app.update()
         w.btn_plan.invoke()
         points = app._testplan.plan.points
-        self.assertEqual([(p["title"], p["steps"], p["expect"]) for p in points], [("#1 STH_a.1 is broken", "", ""), ("#2 KEY_X is odd", "", "")])
+        self.assertEqual([(p["title"], p["steps"], p["expect"]) for p in points], [("#1 STH_a.1 is broken", "", ""), ("#2 STH_z.9 is odd", "", "")])
         plan = (app.CASES.parent / "testplan.json").read_text(encoding="utf-8")
         log = "".join(line for _, line in app.activity.since(0)[0])
         for word in ("SecretDevRepo", "bbbb2222", "two"):                                      # aus dem Entwicklungsstand kommt nichts hinaus
