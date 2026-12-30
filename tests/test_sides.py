@@ -206,9 +206,10 @@ class InTheTool(Temp, AppCase):
             app.deiconify()
             app.update()
             x, y, w, h = page.tree.bbox("0", "hint")
-            page.tree.event_generate("<Double-Button-1>", x=x + 5, y=y + 5)
+            for what, at in (("ButtonPress", 1000), ("ButtonRelease", 1010), ("ButtonPress", 1050), ("ButtonRelease", 1060)):      # daraus macht Tk den Doppelklick
+                page.tree.event_generate(f"<{what}-1>", x=x + 5, y=y + 5, time=at)
         self.assertEqual({str(c.args[0]).rpartition("/")[2] for c in opened.call_args_list}, {"7"})
-        self.assertGreaterEqual(opened.call_count, 1)
+        self.assertEqual(opened.call_count, 2)
         self.assertIn("Geändert heißt nicht behoben", page.txt.get("1.0", "end"))
         self.assertFalse((app.journal.base / "versionen").exists())             # vom Entwicklungsstand bleibt nichts liegen
         page.tree.selection_set("0")
