@@ -16698,5 +16698,9 @@
  "Zeigt, was du bei Claude Code oder Codex eintragen musst. Das Werkzeug ändert dort nichts selbst.": {
   "en": "Shows what you have to enter in Claude Code or Codex. The tool changes nothing there itself.",
   "fi": "Näyttää, mitä sinun on lisättävä Claude Codeen tai Codexiin. Työkalu ei itse muuta siellä mitään."
+ },
+ "Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.": {
+  "en": "This looks like the development state. Is the entry right? It is not public, and no reports should come from it.",
+  "fi": "Tämä näyttää kehitysversiolta. Onko tieto oikein? Se ei ole julkinen, eikä siitä pidä tehdä raportteja."
  }
 }
