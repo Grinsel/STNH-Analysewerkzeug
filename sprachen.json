@@ -14691,11 +14691,7 @@
   "en": "Detach the case from this report? The link is removed from the case, and it is a draft again.\n\nNothing changes in the report repo.",
   "fi": "Irrotetaanko tapaus tästä raportista? Linkki poistetaan tapauksesta, ja se on taas luonnos.\n\nRaporttirepossa mikään ei muutu."
  },
- "🌐 Ins Berichte-Repo melden …": {
-  "en": "🌐 Report to the report repo …",
-  "fi": "🌐 Ilmoita raporttirepoon …"
- },
- "Dieser Bericht ist noch nicht gemeldet. Klicke auf „🌐 Ins Berichte-Repo melden …“.": {
+ "Dieser Bericht ist noch nicht gemeldet. Klicke auf „🌐  Ins Berichte-Repo melden …“.": {
   "en": "This report has not been sent yet. Click “🌐 Report to the report repo …”.",
   "fi": "Tätä raporttia ei ole vielä lähetetty. Napsauta ”🌐 Ilmoita raporttirepoon …”."
  },
