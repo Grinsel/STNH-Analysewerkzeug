@@ -15598,5 +15598,9 @@
  "↔ Mit anderer Fassung vergleichen": {
   "en": "↔ Compare with another version",
   "fi": "↔ Vertaa toiseen versioon"
+ },
+ "Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.": {
+  "en": "This looks like the development state. Is the entry right? It is not public, and no reports should come from it.",
+  "fi": "Tämä näyttää kehitysversiolta. Onko tieto oikein? Se ei ole julkinen, eikä siitä pidä tehdä raportteja."
  }
 }
