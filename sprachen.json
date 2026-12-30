@@ -15910,5 +15910,753 @@
  "Dort stehen die wahrscheinlich kaputten Stellen als Karten, für dich, die lokale KI oder Claude.": {
   "en": "The places that are probably broken are there as cards, for you, the local AI or Claude.",
   "fi": "Todennäköisesti rikkinäiset kohdat ovat siellä kortteina, sinulle, paikalliselle tekoälylle tai Claudelle."
+ },
+ "Öffnet deine Liste mit Punkten, die du im Spiel prüfen willst.": {
+  "en": "Opens your list of points you want to check in the game.",
+  "fi": "Avaa luettelosi kohdista, jotka haluat tarkistaa pelissä."
+ },
+ "Ordner, Aussehen, Sprache und KI einstellen.": {
+  "en": "Set up folders, look, language and AI.",
+  "fi": "Säädä kansiot, ulkoasu, kieli ja tekoäly."
+ },
+ "Öffnet die Anleitung zu deiner Stufe im Browser.": {
+  "en": "Opens the guide for your level in the browser.",
+  "fi": "Avaa tasosi oppaan selaimessa."
+ },
+ "Zeigt, was sich in den letzten Versionen geändert hat.": {
+  "en": "Shows what has changed in the last versions.",
+  "fi": "Näyttää, mikä on muuttunut viime versioissa."
+ },
+ "Hält die laufende Arbeit an. Dein Fall bleibt, wie er ist.": {
+  "en": "Stops the running work. Your case stays as it is.",
+  "fi": "Pysäyttää käynnissä olevan työn. Tapauksesi pysyy ennallaan."
+ },
+ "Schließt den Hinweis.": {
+  "en": "Closes the note.",
+  "fi": "Sulkee huomautuksen."
+ },
+ "Legt den offenen Fall ab und beginnt einen leeren. Nichts geht verloren.": {
+  "en": "Puts the open case away and starts an empty one. Nothing gets lost.",
+  "fi": "Panee avoimen tapauksen talteen ja aloittaa tyhjän. Mitään ei katoa."
+ },
+ "Öffnet den gewählten Fall. Der offene wird vorher gespeichert.": {
+  "en": "Opens the selected case. The open one is saved first.",
+  "fi": "Avaa valitun tapauksen. Avoin tapaus tallennetaan ensin."
+ },
+ "Öffnet den Ordner mit den Protokollen zu diesem Fall.": {
+  "en": "Opens the folder with the logs for this case.",
+  "fi": "Avaa kansion, jossa ovat tämän tapauksen lokit."
+ },
+ "Macht aus dem offenen Fall einen Vorschlag. Der Fall bleibt.": {
+  "en": "Turns the open case into a suggestion. The case stays.",
+  "fi": "Tekee avoimesta tapauksesta ehdotuksen. Tapaus säilyy."
+ },
+ "Gerade läuft noch etwas. Danach geht es wieder.": {
+  "en": "Something is still running right now. After that it works again.",
+  "fi": "Jotain on vielä käynnissä. Sen jälkeen tämä toimii taas."
+ },
+ "Beginnt einen Verbesserungsvorschlag statt eines Fehlers.": {
+  "en": "Starts a suggestion for improvement instead of a bug.",
+  "fi": "Aloittaa parannusehdotuksen vikailmoituksen sijaan."
+ },
+ "Hängt das Bild an, das du zuletzt kopiert hast, zum Beispiel mit Win + Umschalt + S.": {
+  "en": "Attaches the image you copied last, for example with Win + Shift + S.",
+  "fi": "Liittää viimeksi kopioimasi kuvan, esimerkiksi näppäimillä Win + Vaihto + S."
+ },
+ "Hängt ein Bild von deinem PC an den Fall.": {
+  "en": "Attaches an image from your PC to the case.",
+  "fi": "Liittää kuvan tietokoneeltasi tapaukseen."
+ },
+ "Liest den Text aus dem Bild und schreibt ihn in die Beschreibung.": {
+  "en": "Reads the text from the image and writes it into the description.",
+  "fi": "Lukee tekstin kuvasta ja kirjoittaa sen kuvaukseen."
+ },
+ "Hänge zuerst ein Bild an.": {
+  "en": "Attach an image first.",
+  "fi": "Liitä ensin kuva."
+ },
+ "Sucht in deinen Spielständen nach dem, worum es im Fall geht. Es wird nur gelesen.": {
+  "en": "Searches your saves for what the case is about. They are only read.",
+  "fi": "Etsii tallennuksistasi sitä, mistä tapauksessa on kyse. Niitä vain luetaan."
+ },
+ "Sucht in den Dateien der Mod nach den Begriffen aus deiner Beschreibung. Ohne KI, es geht nichts hinaus.": {
+  "en": "Searches the mod’s files for the terms from your description. No AI, nothing goes out.",
+  "fi": "Etsii modin tiedostoista kuvauksesi hakusanoja. Ilman tekoälyä, mitään ei lähetetä ulos."
+ },
+ "Sucht dieselbe Ursache an anderen Stellen der Mod.": {
+  "en": "Looks for the same cause in other places in the mod.",
+  "fi": "Etsii samaa syytä modin muista kohdista."
+ },
+ "Dafür braucht der Fall zuerst eine Analyse.": {
+  "en": "The case needs an analysis first for this.",
+  "fi": "Tätä varten tapaus tarvitsee ensin analyysin."
+ },
+ "Schickt deine Frage mit dem Verlauf an die KI.": {
+  "en": "Sends your question with the history to the AI.",
+  "fi": "Lähettää kysymyksesi ja keskusteluhistorian tekoälylle."
+ },
+ "Zeigt diesen Text in einem eigenen Fenster, auch für den zweiten Bildschirm.": {
+  "en": "Shows this text in its own window, also for the second screen.",
+  "fi": "Näyttää tämän tekstin omassa ikkunassa, myös toista näyttöä varten."
+ },
+ "Kopiert alles, was eine KI im Browser für die Analyse braucht. Es schickt nichts ab.": {
+  "en": "Copies everything an AI in the browser needs for the analysis. It sends nothing off.",
+  "fi": "Kopioi kaiken, mitä selaimessa toimiva tekoäly tarvitsee analyysiin. Se ei lähetä mitään."
+ },
+ "Legt den Text in die Zwischenablage.": {
+  "en": "Puts the text on the clipboard.",
+  "fi": "Vie tekstin leikepöydälle."
+ },
+ "Eine zweite Anfrage prüft die erste Analyse. Das dauert länger und zählt als weitere Anfrage.": {
+  "en": "A second request checks the first analysis. This takes longer and counts as another request.",
+  "fi": "Toinen pyyntö tarkistaa ensimmäisen analyysin. Se kestää kauemmin ja lasketaan uudeksi pyynnöksi."
+ },
+ "Sucht in der Mod nach fehlenden Texten. Es wird nur gelesen.": {
+  "en": "Searches the mod for missing texts. It is only read.",
+  "fi": "Etsii modista puuttuvia tekstejä. Sitä vain luetaan."
+ },
+ "Zeigt Texte, die in einer Sprache fehlen, und hilft beim Ergänzen.": {
+  "en": "Shows texts that are missing in a language and helps you fill them in.",
+  "fi": "Näyttää tekstit, jotka puuttuvat jostain kielestä, ja auttaa täydentämään ne."
+ },
+ "Öffnet den Fall, der zu dieser Zeile gehört.": {
+  "en": "Opens the case that belongs to this row.",
+  "fi": "Avaa tähän riviin kuuluvan tapauksen."
+ },
+ "Zu dieser Zeile gibt es noch keinen Fall.": {
+  "en": "There is no case for this row yet.",
+  "fi": "Tälle riville ei ole vielä tapausta."
+ },
+ "Zeigt nur, was seit der letzten Version der Mod dazugekommen ist.": {
+  "en": "Shows only what has been added since the last version of the mod.",
+  "fi": "Näyttää vain sen, mitä on tullut lisää modin edellisen version jälkeen."
+ },
+ "Dafür braucht es zwei Suchläufe mit verschiedenen Versionen.": {
+  "en": "This needs two scans with different versions.",
+  "fi": "Tähän tarvitaan kaksi hakua eri versioilla."
+ },
+ "Macht aus den markierten Zeilen einen Bericht. Gesendet wird noch nichts.": {
+  "en": "Turns the marked rows into a report. Nothing is sent yet.",
+  "fi": "Tekee merkityistä riveistä raportin. Mitään ei vielä lähetetä."
+ },
+ "Blendet Zeilen aus, bei denen nicht sicher ist, ob das Spiel den Text wirklich braucht.": {
+  "en": "Hides rows where it is not certain that the game really needs the text.",
+  "fi": "Piilottaa rivit, joista ei ole varmaa, tarvitseeko peli tekstiä todella."
+ },
+ "Speichert die Tabelle als Datei, zum Beispiel für Excel.": {
+  "en": "Saves the table as a file, for example for Excel.",
+  "fi": "Tallentaa taulukon tiedostoksi, esimerkiksi Exceliä varten."
+ },
+ "Zeigt, wie der Text im Spiel ungefähr aussieht.": {
+  "en": "Shows roughly what the text looks like in the game.",
+  "fi": "Näyttää suunnilleen, miltä teksti näyttää pelissä."
+ },
+ "Markiere zuerst eine Zeile.": {
+  "en": "Mark a row first.",
+  "fi": "Merkitse ensin rivi."
+ },
+ "Übersetzt deine deutschen Felder mit der KI auf deinem PC. Der deutsche Text lässt sich zurückholen.": {
+  "en": "Translates your German fields with the AI on your PC. You can get the German text back.",
+  "fi": "Kääntää saksankieliset kenttäsi tietokoneesi tekoälyllä. Saksankielisen tekstin voi palauttaa."
+ },
+ "Übersetzt deine deutschen Felder. Der deutsche Text lässt sich zurückholen.": {
+  "en": "Translates your German fields. You can get the German text back.",
+  "fi": "Kääntää saksankieliset kenttäsi. Saksankielisen tekstin voi palauttaa."
+ },
+ "Holt den deutschen Text zurück, der vor dem Übersetzen dastand.": {
+  "en": "Brings back the German text that was there before translating.",
+  "fi": "Palauttaa saksankielisen tekstin, joka oli ennen kääntämistä."
+ },
+ "Es wurde noch nichts übersetzt.": {
+  "en": "Nothing has been translated yet.",
+  "fi": "Mitään ei ole vielä käännetty."
+ },
+ "Hängt deinen neuesten Spielstand an.": {
+  "en": "Attaches your newest save.",
+  "fi": "Liittää uusimman tallennuksesi."
+ },
+ "Wählt einen bestimmten Spielstand aus.": {
+  "en": "Picks a particular save.",
+  "fi": "Valitsee tietyn tallennuksen."
+ },
+ "Hängt weitere Dateien an den Bericht.": {
+  "en": "Attaches more files to the report.",
+  "fi": "Liittää raporttiin lisää tiedostoja."
+ },
+ "Übernimmt die Bilder aus der Fehlersuche.": {
+  "en": "Takes over the images from bug hunting.",
+  "fi": "Tuo kuvat vianetsinnästä."
+ },
+ "Legt das Fehlerprotokoll des Spiels bei. Dein Benutzername wird vorher herausgenommen.": {
+  "en": "Adds the game’s error log. Your user name is removed first.",
+  "fi": "Liittää mukaan pelin virhelokin. Käyttäjänimesi poistetaan ensin."
+ },
+ "Legt die letzten Zeilen des Spielprotokolls bei. Dein Benutzername wird vorher herausgenommen.": {
+  "en": "Adds the last lines of the game log. Your user name is removed first.",
+  "fi": "Liittää mukaan pelilokin viimeiset rivit. Käyttäjänimesi poistetaan ensin."
+ },
+ "Sagt im Bericht, dass die Lösung im Spiel schon funktioniert hat.": {
+  "en": "Says in the report that the fix has already worked in the game.",
+  "fi": "Kertoo raportissa, että ratkaisu on jo toiminut pelissä."
+ },
+ "Stellt beides im Beitrag als Kasten dar, dann ist es leichter zu finden.": {
+  "en": "Shows both as a box in the post, so it is easier to find.",
+  "fi": "Näyttää molemmat viestissä laatikkona, jolloin ne on helpompi löytää."
+ },
+ "Discord erlaubt nur kurze Beiträge. Der Rest kommt dann als Datei dazu.": {
+  "en": "Discord only allows short posts. The rest is then added as a file.",
+  "fi": "Discord sallii vain lyhyet viestit. Loput tulevat silloin mukaan tiedostona."
+ },
+ "Füllt leere Felder aus dem offenen Fall. Was du geschrieben hast, bleibt.": {
+  "en": "Fills empty fields from the open case. What you have written stays.",
+  "fi": "Täyttää tyhjät kentät avoimesta tapauksesta. Se, mitä olet kirjoittanut, säilyy."
+ },
+ "Leert die Felder dieses Berichts, nach einer Rückfrage.": {
+  "en": "Clears the fields of this report, after asking you.",
+  "fi": "Tyhjentää tämän raportin kentät, kun olet ensin vahvistanut sen."
+ },
+ "Beginnt beim Einfügen wieder mit dem ersten Teil.": {
+  "en": "Starts again with the first part when pasting.",
+  "fi": "Aloittaa liittämisen taas ensimmäisestä osasta."
+ },
+ "Öffnet das Bugforum in Discord.": {
+  "en": "Opens the bug forum in Discord.",
+  "fi": "Avaa Discordin vikafoorumin."
+ },
+ "Jeder Druck auf diese Taste kopiert den nächsten Teil des Beitrags.": {
+  "en": "Every press of this button copies the next part of the post.",
+  "fi": "Jokainen painallus kopioi viestin seuraavan osan."
+ },
+ "Zeigt genau, was öffentlich wird. Gesendet wird erst dort und nach einem Ja.": {
+  "en": "Shows exactly what becomes public. It is only sent there and after a yes.",
+  "fi": "Näyttää tarkalleen, mitä julkaistaan. Lähetys tapahtuu vasta siellä ja vasta, kun vastaat kyllä."
+ },
+ "Meldet, obwohl es schon einen ähnlichen Bericht gibt. Vorher siehst du alles.": {
+  "en": "Reports it although there is already a similar report. You see everything first.",
+  "fi": "Ilmoittaa, vaikka samanlainen raportti on jo olemassa. Näet ensin kaiken."
+ },
+ "Trennt den Fall vom Bericht im Repo. Dort ändert sich nichts.": {
+  "en": "Separates the case from the report in the repo. Nothing changes there.",
+  "fi": "Irrottaa tapauksen repossa olevasta raportista. Siellä mikään ei muutu."
+ },
+ "Anklicken, wenn das Spiel keinen Ordner zum Absturz angelegt hat. Dann fragt das Werkzeug nicht mehr danach.": {
+  "en": "Click this if the game did not create a folder for the crash. Then the tool will not ask about it again.",
+  "fi": "Napsauta, jos peli ei luonut kaatumiselle kansiota. Silloin työkalu ei enää kysy siitä."
+ },
+ "Sucht den Absturzbericht des Spiels und legt ihn bei. Vorher siehst du, was darin steht.": {
+  "en": "Finds the game’s crash report and adds it. You see what is in it first.",
+  "fi": "Etsii pelin kaatumisraportin ja liittää sen mukaan. Näet ensin, mitä siinä on."
+ },
+ "Beginnt einen Verbesserungsvorschlag. Gesendet wird nichts.": {
+  "en": "Starts a suggestion for improvement. Nothing is sent.",
+  "fi": "Aloittaa parannusehdotuksen. Mitään ei lähetetä."
+ },
+ "Öffnet den markierten Fall in der Fehlersuche.": {
+  "en": "Opens the marked case in bug hunting.",
+  "fi": "Avaa merkityn tapauksen vianetsinnässä."
+ },
+ "Öffnet den Beitrag oder Bericht zu diesem Fall.": {
+  "en": "Opens the post or report for this case.",
+  "fi": "Avaa tähän tapaukseen kuuluvan viestin tai raportin."
+ },
+ "Dieser Fall ist noch nirgends gemeldet.": {
+  "en": "This case has not been reported anywhere yet.",
+  "fi": "Tätä tapausta ei ole vielä ilmoitettu minnekään."
+ },
+ "Lässt eine KI die Entwürfe durchsehen: Was ist wahrscheinlich ein Fehler, was nicht? Vorher steht da, was es kostet.": {
+  "en": "Lets an AI look through the drafts: what is probably a bug and what is not? You see what it costs first.",
+  "fi": "Antaa tekoälyn käydä luonnokset läpi: mikä on todennäköisesti vika ja mikä ei? Näet ensin, mitä se maksaa."
+ },
+ "Macht aus mehreren Fällen einen. Vorher siehst du, was übernommen wird.": {
+  "en": "Turns several cases into one. You see what gets carried over first.",
+  "fi": "Tekee useasta tapauksesta yhden. Näet ensin, mitä siirretään."
+ },
+ "Markiere zuerst mindestens zwei Fälle.": {
+  "en": "Mark at least two cases first.",
+  "fi": "Merkitse ensin vähintään kaksi tapausta."
+ },
+ "Sucht gemeldete Fälle, deren Stellen sich in der neuen Beta geändert haben.": {
+  "en": "Looks for reported cases whose places have changed in the new beta.",
+  "fi": "Etsii ilmoitetut tapaukset, joiden kohdat ovat muuttuneet uudessa betassa."
+ },
+ "Zeigt nur Fälle, die du bitte nachtestest.": {
+  "en": "Shows only cases you are asked to retest.",
+  "fi": "Näyttää vain tapaukset, jotka sinua pyydetään testaamaan uudelleen."
+ },
+ "Das Fenster bleibt über allen anderen stehen, auch über dem Spiel im Fenstermodus.": {
+  "en": "The window stays on top of all others, also over the game in windowed mode.",
+  "fi": "Ikkuna pysyy kaikkien muiden päällä, myös pelin päällä ikkunatilassa."
+ },
+ "Blendet geprüfte Punkte aus. Gelöscht wird nichts.": {
+  "en": "Hides checked points. Nothing is deleted.",
+  "fi": "Piilottaa tarkistetut kohdat. Mitään ei poisteta."
+ },
+ "Trägt für viele Punkte auf einmal ein, um welches Reich es geht.": {
+  "en": "Enters for many points at once which empire it is about.",
+  "fi": "Merkitsee kerralla monelle kohdalle, mistä imperiumista on kyse."
+ },
+ "Beginnt einen neuen Durchgang mit den angehakten Listen. Der jetzige Stand wird vorher gesichert.": {
+  "en": "Starts a new round with the ticked lists. The current status is backed up first.",
+  "fi": "Aloittaa uuden kierroksen rastitetuilla listoilla. Nykyinen tila varmuuskopioidaan ensin."
+ },
+ "Liest eine Textliste mit Punkten ein und legt eine Kopie in den Ordner „testplaene“.": {
+  "en": "Reads in a text list of points and puts a copy into the folder “testplaene”.",
+  "fi": "Lukee tekstimuotoisen kohtaluettelon ja tallentaa kopion kansioon ”testplaene”."
+ },
+ "Ändert Titel, Schritte und was richtig wäre.": {
+  "en": "Changes the title, the steps and what would be correct.",
+  "fi": "Muuttaa otsikkoa, vaiheita ja sitä, mikä olisi oikein."
+ },
+ "Wähle zuerst einen Punkt.": {
+  "en": "Choose a point first.",
+  "fi": "Valitse ensin kohta."
+ },
+ "Öffnet den Entwurf, der aus diesem Punkt entstanden ist.": {
+  "en": "Opens the draft that was made from this point.",
+  "fi": "Avaa luonnoksen, joka on syntynyt tästä kohdasta."
+ },
+ "Hakt den Punkt ab und springt zum nächsten offenen.": {
+  "en": "Ticks off the point and jumps to the next open one.",
+  "fi": "Kuittaa kohdan tehdyksi ja siirtyy seuraavaan avoimeen."
+ },
+ "Legt einen Entwurf mit Bild und neuestem Spielstand an. Gesendet wird nichts.": {
+  "en": "Creates a draft with an image and the newest save. Nothing is sent.",
+  "fi": "Luo luonnoksen, jossa on kuva ja uusin tallennus. Mitään ei lähetetä."
+ },
+ "Merkt sich, dass sich der Punkt gerade nicht testen lässt.": {
+  "en": "Remembers that the point cannot be tested right now.",
+  "fi": "Panee muistiin, että kohtaa ei voi juuri nyt testata."
+ },
+ "Stellt den Punkt zurück. Er kommt am Ende noch einmal dran.": {
+  "en": "Puts the point aside. It comes up again at the end.",
+  "fi": "Siirtää kohdan myöhemmäksi. Se tulee lopussa vielä uudelleen vastaan."
+ },
+ "Verbindet den Punkt mit diesem Fall. Dein Ergebnis wird dort zum Nachtest.": {
+  "en": "Links the point with this case. Your result becomes a retest there.",
+  "fi": "Yhdistää kohdan tähän tapaukseen. Tuloksestasi tulee siellä uusintatesti."
+ },
+ "Trennt Punkt und Fall. Beide bleiben.": {
+  "en": "Separates point and case. Both stay.",
+  "fi": "Erottaa kohdan ja tapauksen. Molemmat säilyvät."
+ },
+ "Der Punkt ist mit keinem Fall verknüpft.": {
+  "en": "The point is not linked to any case.",
+  "fi": "Kohtaa ei ole liitetty mihinkään tapaukseen."
+ },
+ "Trägt das Reich bei den gewählten Punkten ein.": {
+  "en": "Enters the empire for the selected points.",
+  "fi": "Merkitsee imperiumin valituille kohdille."
+ },
+ "Schließt das Fenster, ohne etwas einzutragen.": {
+  "en": "Closes the window without entering anything.",
+  "fi": "Sulkee ikkunan merkitsemättä mitään."
+ },
+ "Speichert deine Eingabe auf diesem PC.": {
+  "en": "Saves your input on this PC.",
+  "fi": "Tallentaa syötteesi tälle tietokoneelle."
+ },
+ "Dorthin kommt der neue Punkt.": {
+  "en": "The new point goes there.",
+  "fi": "Uusi kohta menee sinne."
+ },
+ "Schickt genau den Text darunter unter deinem GitHub-Namen hinaus, nach einer Rückfrage.": {
+  "en": "Sends exactly the text below under your GitHub name, after asking you.",
+  "fi": "Lähettää täsmälleen alla olevan tekstin GitHub-nimelläsi, kun olet ensin vahvistanut sen."
+ },
+ "Es gibt noch nichts zu senden, oder du bist nicht bei GitHub angemeldet.": {
+  "en": "There is nothing to send yet, or you are not signed in to GitHub.",
+  "fi": "Lähetettävää ei vielä ole, tai et ole kirjautunut GitHubiin."
+ },
+ "Merkt den Punkt für dich vor. Die anderen sehen es erst nach dem Senden.": {
+  "en": "Reserves the point for you. The others only see it after sending.",
+  "fi": "Varaa kohdan sinulle. Muut näkevät sen vasta lähettämisen jälkeen."
+ },
+ "Markiere zuerst einen Punkt.": {
+  "en": "Mark a point first.",
+  "fi": "Merkitse ensin kohta."
+ },
+ "Merkt den Punkt auch für dich vor. Zwei Ergebnisse schaden nicht.": {
+  "en": "Reserves the point for you too. Two results do no harm.",
+  "fi": "Varaa kohdan myös sinulle. Kahdesta tuloksesta ei ole haittaa."
+ },
+ "Gibt den Punkt wieder frei. Die anderen sehen es erst nach dem Senden.": {
+  "en": "Releases the point again. The others only see it after sending.",
+  "fi": "Vapauttaa kohdan taas. Muut näkevät sen vasta lähettämisen jälkeen."
+ },
+ "Nur fürs Team: Niemand muss den Punkt mehr testen.": {
+  "en": "For the team only: nobody needs to test the point any more.",
+  "fi": "Vain tiimille: kenenkään ei tarvitse enää testata kohtaa."
+ },
+ "Nur fürs Team: Der Punkt soll noch einmal getestet werden.": {
+  "en": "For the team only: the point should be tested once more.",
+  "fi": "Vain tiimille: kohta pitää testata vielä kerran."
+ },
+ "Sammelt, was du im Testplan abgehakt hast. Gesendet wird noch nichts.": {
+  "en": "Collects what you have ticked off in the test plan. Nothing is sent yet.",
+  "fi": "Kerää sen, minkä olet kuitannut testisuunnitelmassa. Mitään ei vielä lähetetä."
+ },
+ "In deinem Testplan gibt es noch keine neuen Ergebnisse zu diesen Punkten.": {
+  "en": "There are no new results for these points in your test plan yet.",
+  "fi": "Testisuunnitelmassasi ei ole vielä uusia tuloksia näihin kohtiin."
+ },
+ "Nimmt die Vormerkung für die markierten Punkte zurück.": {
+  "en": "Takes back the reservation for the marked points.",
+  "fi": "Peruu merkittyjen kohtien varauksen."
+ },
+ "Zeigt nur Punkte, die gerade niemand testet und die noch kein Ergebnis haben.": {
+  "en": "Shows only points that nobody is testing right now and that have no result yet.",
+  "fi": "Näyttää vain kohdat, joita kukaan ei juuri nyt testaa ja joilla ei ole vielä tulosta."
+ },
+ "Blendet Punkte aus, zu denen es schon ein Ergebnis von dir gibt.": {
+  "en": "Hides points for which there is already a result from you.",
+  "fi": "Piilottaa kohdat, joille sinulta on jo tulos."
+ },
+ "Holt den neuesten Stand von der Webseite. Es wird nur gelesen.": {
+  "en": "Gets the latest status from the website. It is only read.",
+  "fi": "Hakee uusimman tilan verkkosivulta. Sitä vain luetaan."
+ },
+ "Öffnet die Webseite, auf der Entwickler einen Testplan anlegen.": {
+  "en": "Opens the website where developers create a test plan.",
+  "fi": "Avaa verkkosivun, jolla kehittäjät luovat testisuunnitelman."
+ },
+ "Liest die Berichte noch einmal von der Webseite. Es wird nur gelesen.": {
+  "en": "Reads the reports from the website again. It is only read.",
+  "fi": "Lukee raportit uudelleen verkkosivulta. Sitä vain luetaan."
+ },
+ "Legt aus den markierten Berichten eigene Fälle an. Im Repo ändert sich nichts.": {
+  "en": "Creates your own cases from the marked reports. Nothing changes in the repo.",
+  "fi": "Luo merkityistä raporteista omat tapaukset. Repossa mikään ei muutu."
+ },
+ "Setzt bei dir den Stand, den das Repo hat.": {
+  "en": "Sets your status to the one the repo has.",
+  "fi": "Asettaa sinulle saman tilan kuin repossa on."
+ },
+ "Dein Stand bleibt. Das Werkzeug fragt erst wieder, wenn sich etwas ändert.": {
+  "en": "Your status stays. The tool only asks again when something changes.",
+  "fi": "Sinun tilasi säilyy. Työkalu kysyy uudelleen vasta, kun jokin muuttuu."
+ },
+ "Stellt es bis zum nächsten Abgleich zurück.": {
+  "en": "Puts it aside until the next comparison.",
+  "fi": "Siirtää asian seuraavaan vertailuun asti."
+ },
+ "Öffnet die Vorschau, um deinen Stand öffentlich zu machen. Gesendet wird erst dort.": {
+  "en": "Opens the preview to make your status public. It is only sent there.",
+  "fi": "Avaa esikatselun, jotta voit julkaista oman tilasi. Lähetys tapahtuu vasta siellä."
+ },
+ "Zeigt auch Zeilen, bei denen du dich schon entschieden hast.": {
+  "en": "Also shows rows where you have already decided.",
+  "fi": "Näyttää myös rivit, joista olet jo tehnyt päätöksen."
+ },
+ "Öffnet den Fall mit der Vorschau. Gesendet wird erst dort und nach einem Ja.": {
+  "en": "Opens the case with the preview. It is only sent there and after a yes.",
+  "fi": "Avaa tapauksen esikatselun kanssa. Lähetys tapahtuu vasta siellä ja vasta, kun vastaat kyllä."
+ },
+ "Zeigt eine Liste aller Fälle, die im Repo fehlen. Gesendet wird erst dort.": {
+  "en": "Shows a list of all cases that are missing in the repo. It is only sent there.",
+  "fi": "Näyttää luettelon kaikista tapauksista, jotka puuttuvat reposta. Lähetys tapahtuu vasta siellä."
+ },
+ "Es fehlt kein Fall mit einem Beitrag in Discord.": {
+  "en": "No case with a post in Discord is missing.",
+  "fi": "Yhtään tapausta, jolla on viesti Discordissa, ei puutu."
+ },
+ "Öffnet den Bericht, zu dem die Antwort gehört.": {
+  "en": "Opens the report the answer belongs to.",
+  "fi": "Avaa raportin, johon vastaus kuuluu."
+ },
+ "Schickt den Bericht so hinaus, wie er in der Vorschau steht, nach einer Rückfrage.": {
+  "en": "Sends the report just as it is in the preview, after asking you.",
+  "fi": "Lähettää raportin sellaisena kuin se on esikatselussa, kun olet ensin vahvistanut sen."
+ },
+ "Es fehlt noch etwas, oder du bist nicht bei GitHub angemeldet. Der Grund steht daneben.": {
+  "en": "Something is still missing, or you are not signed in to GitHub. The reason is shown next to it.",
+  "fi": "Jotain puuttuu vielä, tai et ole kirjautunut GitHubiin. Syy näkyy vieressä."
+ },
+ "Schließt den Fall ab, ohne ihn ins Berichte-Repo zu schicken.": {
+  "en": "Closes the case without sending it to the report repo.",
+  "fi": "Päättää tapauksen lähettämättä sitä raporttirepoon."
+ },
+ "Öffnet das ausgefüllte Formular bei GitHub. Abgeschickt wird erst dort von dir.": {
+  "en": "Opens the filled-in form on GitHub. You send it off yourself there.",
+  "fi": "Avaa täytetyn lomakkeen GitHubissa. Lähetät sen vasta siellä itse."
+ },
+ "Anhaken, sobald du die Datei im Browser hineingezogen hast.": {
+  "en": "Tick this as soon as you have dragged the file into the browser.",
+  "fi": "Rastita, kun olet vetänyt tiedoston selaimeen."
+ },
+ "Öffnet den Ordner im Explorer.": {
+  "en": "Opens the folder in Explorer.",
+  "fi": "Avaa kansion Resurssienhallinnassa."
+ },
+ "Öffnet den Bericht bei GitHub.": {
+  "en": "Opens the report on GitHub.",
+  "fi": "Avaa raportin GitHubissa."
+ },
+ "Öffnet eine Hilfe, um Spielernamen aus dem Spielstand zu entfernen.": {
+  "en": "Opens some help for removing player names from the save.",
+  "fi": "Avaa ohjeen pelaajien nimien poistamiseen tallennuksesta."
+ },
+ "Öffnet die Seite von GitHub, auf der du den Code eingibst.": {
+  "en": "Opens the GitHub page where you enter the code.",
+  "fi": "Avaa GitHubin sivun, jolla syötät koodin."
+ },
+ "Zeigt, was das Werkzeug zuletzt getan hat.": {
+  "en": "Shows what the tool did last.",
+  "fi": "Näyttää, mitä työkalu on viimeksi tehnyt."
+ },
+ "Legt ein Bild zu deiner Meldung.": {
+  "en": "Adds an image to your report.",
+  "fi": "Lisää kuvan ilmoitukseesi."
+ },
+ "Öffnet die Vorschau. Gesendet wird erst nach einem Ja.": {
+  "en": "Opens the preview. It is only sent after a yes.",
+  "fi": "Avaa esikatselun. Lähetys tapahtuu vasta, kun vastaat kyllä."
+ },
+ "Schreibe zuerst, was passiert ist.": {
+  "en": "Write down what happened first.",
+  "fi": "Kirjoita ensin, mitä tapahtui."
+ },
+ "Legt alte Fehlermeldungen des Werkzeugs in den Papierkorb, nach einer Rückfrage.": {
+  "en": "Moves old error messages of the tool to the recycle bin, after asking you.",
+  "fi": "Siirtää työkalun vanhat virheilmoitukset roskakoriin, kun olet ensin vahvistanut sen."
+ },
+ "Stellt den Text darunter aus deinen Feldern neu zusammen.": {
+  "en": "Puts the text below together again from your fields.",
+  "fi": "Kokoaa alla olevan tekstin uudelleen kentistäsi."
+ },
+ "Speichert den Text als Datei auf deinem PC.": {
+  "en": "Saves the text as a file on your PC.",
+  "fi": "Tallentaa tekstin tiedostoksi tietokoneellesi."
+ },
+ "Farbe, Form, Icon, Größe und Fensterplätze wie beim ersten Start. Alles andere bleibt.": {
+  "en": "Colour, shape, icon, size and window positions as on the first start. Everything else stays.",
+  "fi": "Väri, muoto, kuvake, koko ja ikkunoiden paikat kuten ensimmäisellä käynnistyksellä. Kaikki muu säilyy."
+ },
+ "Startet das Werkzeug neu, damit die Größe gilt. Dein Fall wird vorher gespeichert.": {
+  "en": "Restarts the tool so that the size takes effect. Your case is saved first.",
+  "fi": "Käynnistää työkalun uudelleen, jotta koko tulee voimaan. Tapauksesi tallennetaan ensin."
+ },
+ "Führt Schritt für Schritt durch alles, was eine KI braucht.": {
+  "en": "Guides you step by step through everything an AI needs.",
+  "fi": "Opastaa vaihe vaiheelta kaiken, mitä tekoäly tarvitsee."
+ },
+ "Erklärt, wie es mit ChatGPT im Browser geht.": {
+  "en": "Explains how it works with ChatGPT in the browser.",
+  "fi": "Selittää, miten se onnistuu ChatGPT:llä selaimessa."
+ },
+ "Stellt Auswahl und Reihenfolge der KIs wieder her.": {
+  "en": "Restores the selection and order of the AIs.",
+  "fi": "Palauttaa tekoälyjen valinnan ja järjestyksen."
+ },
+ "Löscht den Schlüssel von diesem PC. Beim Anbieter bleibt er gültig.": {
+  "en": "Deletes the key from this PC. It stays valid with the provider.",
+  "fi": "Poistaa avaimen tältä tietokoneelta. Palveluntarjoajalla se pysyy voimassa."
+ },
+ "Es ist kein Schlüssel hinterlegt.": {
+  "en": "There is no key stored.",
+  "fi": "Avainta ei ole tallennettu."
+ },
+ "Schickt eine kleine Anfrage, um den Schlüssel zu prüfen. Sie zählt auf dein Kontingent.": {
+  "en": "Sends a small request to check the key. It counts towards your quota.",
+  "fi": "Lähettää pienen pyynnön avaimen tarkistamiseksi. Se lasketaan kiintiöösi."
+ },
+ "Trage zuerst einen Schlüssel ein.": {
+  "en": "Enter a key first.",
+  "fi": "Syötä ensin avain."
+ },
+ "Öffnet die Preisliste des Anbieters im Browser.": {
+  "en": "Opens the provider’s price list in the browser.",
+  "fi": "Avaa palveluntarjoajan hinnaston selaimessa."
+ },
+ "Öffnet die Nutzungsbedingungen des Anbieters im Browser.": {
+  "en": "Opens the provider’s terms of use in the browser.",
+  "fi": "Avaa palveluntarjoajan käyttöehdot selaimessa."
+ },
+ "Stellt die Vorgabe wieder her.": {
+  "en": "Restores the default.",
+  "fi": "Palauttaa oletusarvon."
+ },
+ "Meldet einen Fehler in der Übersetzung dieses Werkzeugs, mit Vorschau.": {
+  "en": "Reports a mistake in this tool’s translation, with a preview.",
+  "fi": "Ilmoittaa virheestä tämän työkalun käännöksessä, esikatselun kanssa."
+ },
+ "Meldet ein Problem mit diesem Werkzeug, nicht mit der Mod.": {
+  "en": "Reports a problem with this tool, not with the mod.",
+  "fi": "Ilmoittaa ongelmasta tässä työkalussa, ei modissa."
+ },
+ "Sieht nach, ob es eine neue Version dieses Werkzeugs gibt. Eingespielt wird nie von selbst.": {
+  "en": "Checks whether there is a new version of this tool. Nothing is ever installed by itself.",
+  "fi": "Tarkistaa, onko tästä työkalusta uutta versiota. Mitään ei koskaan asenneta itsestään."
+ },
+ "Legt alte Programmstände in den Papierkorb, nach einer Rückfrage. Deine Fälle bleiben.": {
+  "en": "Moves old program versions to the recycle bin, after asking you. Your cases stay.",
+  "fi": "Siirtää vanhat ohjelmaversiot roskakoriin, kun olet ensin vahvistanut sen. Tapauksesi säilyvät."
+ },
+ "Gut und schlecht sind dann auch ohne Rot und Grün zu unterscheiden.": {
+  "en": "Good and bad can then be told apart even without red and green.",
+  "fi": "Hyvän ja huonon erottaa silloin myös ilman punaista ja vihreää."
+ },
+ "Zeigt alles, was du schon gemeldet hast.": {
+  "en": "Shows everything you have already reported.",
+  "fi": "Näyttää kaiken, mitä olet jo ilmoittanut."
+ },
+ "Einen Schritt zurück. Deine Eingaben bleiben.": {
+  "en": "One step back. Your input stays.",
+  "fi": "Yksi vaihe taaksepäin. Syötteesi säilyvät."
+ },
+ "Zum nächsten Schritt.": {
+  "en": "On to the next step.",
+  "fi": "Seuraavaan vaiheeseen."
+ },
+ "Auf dieser Seite fehlt noch etwas. Der Grund steht darüber.": {
+  "en": "Something is still missing on this page. The reason is shown above.",
+  "fi": "Tältä sivulta puuttuu vielä jotain. Syy näkyy yläpuolella."
+ },
+ "Wirft diese Meldung weg, nach einer Rückfrage.": {
+  "en": "Throws this report away, after asking you.",
+  "fi": "Hylkää tämän ilmoituksen, kun olet ensin vahvistanut sen."
+ },
+ "Wechselt zu einer Stufe mit mehr Möglichkeiten. Zurück geht es jederzeit.": {
+  "en": "Switches to a level with more options. You can go back at any time.",
+  "fi": "Vaihtaa tasolle, jolla on enemmän mahdollisuuksia. Takaisin pääsee milloin tahansa."
+ },
+ "Beginnt eine neue Meldung. Die offene wird vorher gespeichert.": {
+  "en": "Starts a new report. The open one is saved first.",
+  "fi": "Aloittaa uuden ilmoituksen. Avoin ilmoitus tallennetaan ensin."
+ },
+ "Nimmt einen anderen Spielstand als den neuesten.": {
+  "en": "Takes a save other than the newest one.",
+  "fi": "Ottaa jonkin muun tallennuksen kuin uusimman."
+ },
+ "Zeigt dem Werkzeug, wo dieser Ordner liegt.": {
+  "en": "Shows the tool where this folder is.",
+  "fi": "Näyttää työkalulle, missä tämä kansio on."
+ },
+ "Öffnet das Forum für Fehler in Discord.": {
+  "en": "Opens the forum for bugs in Discord.",
+  "fi": "Avaa Discordin vikafoorumin."
+ },
+ "Öffnet die Einladung im Browser. Du brauchst sie nur einmal.": {
+  "en": "Opens the invitation in the browser. You only need it once.",
+  "fi": "Avaa kutsun selaimessa. Tarvitset sitä vain kerran."
+ },
+ "Zeigt die Vorschau für das öffentliche Berichte-Repo. Gesendet wird erst dort.": {
+  "en": "Shows the preview for the public report repo. It is only sent there.",
+  "fi": "Näyttää julkisen raporttirepon esikatselun. Lähetys tapahtuu vasta siellä."
+ },
+ "Legt eine eigene kleine Mod an, in der du Lösungen ausprobierst. STNH selbst bleibt unverändert.": {
+  "en": "Creates a small mod of your own where you try out fixes. STNH itself stays unchanged.",
+  "fi": "Luo oman pienen modin, jossa voit kokeilla ratkaisuja. Itse STNH pysyy muuttumattomana."
+ },
+ "Kopiert die Datei in deine Testmod und öffnet sie dort.": {
+  "en": "Copies the file into your test mod and opens it there.",
+  "fi": "Kopioi tiedoston testimodiisi ja avaa sen siellä."
+ },
+ "Wählt eine andere Datei aus der Mod.": {
+  "en": "Chooses another file from the mod.",
+  "fi": "Valitsee modista toisen tiedoston."
+ },
+ "Öffnet deine Kopie im Editor.": {
+  "en": "Opens your copy in the editor.",
+  "fi": "Avaa kopiosi editorissa."
+ },
+ "Nimmt die Datei aus der Testmod. Sie kommt ins Archiv und ist nicht weg.": {
+  "en": "Takes the file out of the test mod. It goes into the archive and is not gone.",
+  "fi": "Poistaa tiedoston testimodista. Se siirtyy arkistoon eikä katoa."
+ },
+ "Holt den Vorschlag in die Felder darunter. Geändert wird noch nichts.": {
+  "en": "Brings the suggestion into the fields below. Nothing is changed yet.",
+  "fi": "Tuo ehdotuksen alla oleviin kenttiin. Mitään ei vielä muuteta."
+ },
+ "Speichert die markierten Vorschläge in deiner Testmod.": {
+  "en": "Saves the marked suggestions in your test mod.",
+  "fi": "Tallentaa merkityt ehdotukset testimodiisi."
+ },
+ "Holt den jetzigen Text aus der Mod in die Felder.": {
+  "en": "Brings the current text from the mod into the fields.",
+  "fi": "Hakee modin nykyisen tekstin kenttiin."
+ },
+ "Speichert den Text in deiner Testmod. STNH selbst bleibt unverändert.": {
+  "en": "Saves the text in your test mod. STNH itself stays unchanged.",
+  "fi": "Tallentaa tekstin testimodiisi. Itse STNH pysyy muuttumattomana."
+ },
+ "Nimmt die Korrektur aus deiner Testmod.": {
+  "en": "Takes the fix out of your test mod.",
+  "fi": "Poistaa korjauksen testimodistasi."
+ },
+ "Merkt sich, dass die Änderung im Spiel gewirkt hat.": {
+  "en": "Remembers that the change worked in the game.",
+  "fi": "Panee muistiin, että muutos toimi pelissä."
+ },
+ "Merkt sich, dass die Änderung im Spiel nicht gewirkt hat.": {
+  "en": "Remembers that the change did not work in the game.",
+  "fi": "Panee muistiin, että muutos ei toiminut pelissä."
+ },
+ "Nimmt das Ergebnis wieder zurück.": {
+  "en": "Takes the result back again.",
+  "fi": "Peruu tuloksen."
+ },
+ "Übernimmt deine getestete Lösung in den Bericht. Gesendet wird nichts.": {
+  "en": "Puts your tested fix into the report. Nothing is sent.",
+  "fi": "Lisää testatun ratkaisusi raporttiin. Mitään ei lähetetä."
+ },
+ "Nennt im Bericht auch, was nicht geholfen hat.": {
+  "en": "Also names in the report what did not help.",
+  "fi": "Mainitsee raportissa myös sen, mikä ei auttanut."
+ },
+ "Öffnet die Liste deiner Fassungen in den Einstellungen.": {
+  "en": "Opens the list of your versions in the settings.",
+  "fi": "Avaa versioidesi luettelon asetuksissa."
+ },
+ "Blendet alle anderen Änderungen aus.": {
+  "en": "Hides all other changes.",
+  "fi": "Piilottaa kaikki muut muutokset."
+ },
+ "Wie weit der Fall ist. Das ändert nur deine Liste, im Repo ändert sich nichts.": {
+  "en": "How far along the case is. This only changes your list, nothing changes in the repo.",
+  "fi": "Kuinka pitkällä tapaus on. Tämä muuttaa vain sinun luetteloasi, repossa mikään ei muutu."
+ },
+ "Setzt den Status bei allen markierten Fällen, nur bei dir.": {
+  "en": "Sets the status for all marked cases, only for you.",
+  "fi": "Asettaa tilan kaikille merkityille tapauksille, vain sinulla."
+ },
+ "Zeigt nur Fälle mit diesem Tag.": {
+  "en": "Shows only cases with this tag.",
+  "fi": "Näyttää vain tapaukset, joilla on tämä tunniste."
+ },
+ "Welches Modell auf deinem PC antworten soll.": {
+  "en": "Which model on your PC should answer.",
+  "fi": "Minkä tietokoneellasi olevan mallin pitää vastata."
+ },
+ "Welche KI die erste Analyse gegenprüft.": {
+  "en": "Which AI cross-checks the first analysis.",
+  "fi": "Mikä tekoäly tarkistaa ensimmäisen analyysin."
+ },
+ "Vergrößert Schrift und Knöpfe im ganzen Werkzeug.": {
+  "en": "Makes text and buttons bigger throughout the whole tool.",
+  "fi": "Suurentaa tekstin ja painikkeet koko työkalussa."
+ },
+ "Um welches Reich geht es? Du kannst auch etwas Eigenes eintippen.": {
+  "en": "Which empire is it about? You can also type something of your own.",
+  "fi": "Mistä imperiumista on kyse? Voit kirjoittaa myös jotain omaa."
+ },
+ "Bei welchen Punkten das Reich eingetragen wird.": {
+  "en": "Which points the empire is entered for.",
+  "fi": "Mille kohdille imperiumi merkitään."
+ },
+ "Für welche Version der Mod der Plan gilt.": {
+  "en": "Which version of the mod the plan is for.",
+  "fi": "Mille modin versiolle suunnitelma on tarkoitettu."
+ },
+ "Alles, was die KI auf deinem PC braucht, verschwindet aus dem Werkzeug. Zurück geht es jederzeit.": {
+  "en": "Everything the AI on your PC needs disappears from the tool. You can go back at any time.",
+  "fi": "Kaikki, mitä koneesi tekoäly tarvitsee, katoaa työkalusta. Voit palata milloin tahansa."
+ },
+ "Deine Eingaben bleiben für das nächste Mal stehen.": {
+  "en": "What you typed stays for next time.",
+  "fi": "Kirjoittamasi säilyy seuraavaa kertaa varten."
+ },
+ "Leert die Felder. Das lässt sich nicht zurücknehmen.": {
+  "en": "Clears the fields. This cannot be undone.",
+  "fi": "Tyhjentää kentät. Tätä ei voi kumota."
  }
 }

@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.295.0",
+  "datum": "31.12.2026",
+  "de": [
+   "In den meistbenutzten Fenstern sagt jetzt jeder Knopf in einem Satz, was passiert. Ist er grau, steht dabei, warum.",
+   "Mit dem Finger: Lange drücken zeigt den Hinweis, ohne den Knopf auszulösen."
+  ],
+  "en": [
+   "In the most used windows every button now says in one sentence what happens. If it is grey, it also says why.",
+   "With your finger: a long press shows the hint without triggering the button."
+  ],
+  "fi": [
+   "Eniten käytetyissä ikkunoissa jokainen painike kertoo nyt yhdellä lauseella, mitä tapahtuu. Jos se on harmaa, syykin kerrotaan.",
+   "Sormella: pitkä painallus näyttää vihjeen laukaisematta painiketta."
+  ]
+ },
+ {
   "version": "1.294.0",
   "datum": "30.12.2026",
   "de": [
