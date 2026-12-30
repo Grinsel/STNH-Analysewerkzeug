@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.274.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Mod-Versionen: „Betrifft“ steht jetzt gleich hinter „Testen“, auch im Fenster „In den Testplan übernehmen“.",
+   "Gehört eine Änderung zu einem Bericht im Berichte-Repo, stehen dort Nummer und Titel. Ein Doppelklick oder das Menü der rechten Maustaste öffnet ihn.",
+   "Übernimmst du so eine Änderung in den Testplan, stehen Nummer und Link auch im Testpunkt."
+  ],
+  "en": [
+   "Mod versions: “Concerns” now comes right after “Test”, also in the window “Put into the test plan”.",
+   "If a change belongs to a report in the report repo, its number and title are shown there. A double-click or the right-click menu opens it.",
+   "When you add such a change to the test plan, the number and the link are in the test item, too."
+  ],
+  "fi": [
+   "Modin versiot: ”Koskee” on nyt heti ”Testaa”-sarakkeen jälkeen, myös ikkunassa ”Lisää testisuunnitelmaan”.",
+   "Jos muutos kuuluu raporttivaraston raporttiin, siinä näkyvät numero ja otsikko. Kaksoisnapsautus tai hiiren oikean painikkeen valikko avaa sen.",
+   "Kun lisäät tällaisen muutoksen testisuunnitelmaan, numero ja linkki ovat myös testikohdassa."
+  ]
+ },
+ {
   "version": "1.273.0",
   "datum": "30.12.2026",
   "de": [

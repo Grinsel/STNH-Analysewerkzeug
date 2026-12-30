@@ -15050,5 +15050,9 @@
  "Der Fall ist gelöst. Soll er auch hier in den Papierkorb?\n\n{}\n\n⚠ Es gibt einen Beitrag von früher. Der Link dorthin geht dann verloren.": {
   "en": "The case is detached. Should it go to the recycle bin here, too?\n\n{}\n\n⚠ There is an earlier post. The link to it will then be lost.",
   "fi": "Tapaus on irrotettu. Siirretäänkö se täälläkin roskakoriin?\n\n{}\n\n⚠ Siitä on aiempi viesti. Linkki siihen menetetään silloin."
+ },
+ "↗ Bericht #{} öffnen": {
+  "en": "↗ Open report #{}",
+  "fi": "↗ Avaa raportti #{}"
  }
 }

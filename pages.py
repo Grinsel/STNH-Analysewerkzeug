@@ -2568,11 +2568,11 @@ class NewsPage:
         left, right = ttk.Frame(pan, padding=(0, 0, 8, 0)), ttk.Frame(pan, padding=(8, 0, 0, 0))
         pan.add(left, weight=3)
         pan.add(right, weight=2)
-        self.tree = app._tree(left, [("first", "Testen", 95, False), ("kind", "Art", 70, False), ("name", "Name", 280, True), ("gap", "Text fehlt", 130, False),
-                                     ("state", "Änderung", 110, False), ("need", "Neues Spiel?", 170, False), ("file", "Datei", 280, True),
-                                     ("hint", "Betrifft", 260, True)], name="versions", picks=("first", "kind", "gap", "state", "need", "hint"), count=True)
+        self.tree = app._tree(left, [("first", "Testen", 95, False), ("hint", "Betrifft", 300, True), ("kind", "Art", 70, False), ("name", "Name", 280, True), ("gap", "Text fehlt", 130, False),
+                                     ("state", "Änderung", 110, False), ("need", "Neues Spiel?", 170, False), ("file", "Datei", 280, True)], name="versions", picks=("first", "kind", "gap", "state", "need", "hint"), count=True)
         self.tree.log_ids = True                             # Namen aus dem Entwicklungsstand kommen nicht ins Protokoll
         self.tree.table.total = lambda: len(self.changes)
+        whatnext.reports(self.tree, lambda row: self.shown[int(row)])
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         ttk.Label(right, text="Unterschied (- alt, + neu)", style="Head.TLabel").pack(anchor="w")
         self.txt = app._textbox(right)
@@ -2681,8 +2681,10 @@ class NewsPage:
         s = self.sources[where.current()]
         return s, self.stands[s.key][which.current()]
 
-    def _cases(self) -> list[tuple[str, set[str]]]:
+    def _cases(self) -> list[tuple]:
+        """(Titel, Namen, Nummer im Berichte-Repo oder 0). Mit Nummer steht der Titel von dort da."""
         out = []
+        titles = {v["no"]: v.get("title") for v in self.app.repo.links.values()}
         base = self.app.CASES
         for f in list(base.glob("*.json")) + list((base / "_archiv").glob("*.json")):
             try:
@@ -2695,8 +2697,10 @@ class NewsPage:
                      or h.get("text") in ("vergebene Technologie",)}
             names |= {h["key"] for h in hits if h.get("art") == "Text"
                       and any(h["key"].startswith(n) for n in names)}
-            if names and not any(t == title and n == names for t, n in out):
-                out.append((title, names))
+            no = followup.issue(self.app, str(d.get("link") or ""), str(d.get("report") or ""))
+            title = str(titles.get(no) or title)[:60]
+            if names and (title, names, no) not in out:
+                out.append((title, names, no))
         return out
 
     def run(self):
@@ -2741,8 +2745,8 @@ class NewsPage:
                 reports = sides.touched(ch, rows)
                 for r, hit in reports:
                     for c in hit:
-                        if (word := f"#{r['no']}") not in c.hint:
-                            c.hint = f"{c.hint} · {word}" if c.hint else f"Bericht {word}"
+                        c.reports[r["no"]] = str(r.get("title") or "")[:60] or c.reports.get(r["no"], "")
+                        modnews.named(c)
                 say("Sehe nach, ob neue Objekte Texte haben …")
                 whatnext.gaps(ch, b[0].side(b[1]), vanilla)
                 only = sides.not_yet(ch, beta.side(self.stands[sides.BETA][0])) if beta else None
@@ -2800,7 +2804,7 @@ class NewsPage:
         self.tree.delete(*self.tree.get_children())
         for i, c in enumerate(self.shown[:5000]):
             self.tree.insert("", "end", iid=str(i), tags=("FEHLT_BEIDE",) if c.hint else (),
-                             values=(tr(whatnext.LEVELS[whatnext.level(c)]), tr(c.kind), c.name, whatnext.gap_word(c), tr(c.state), f"{tr(c.need)} ({tr(c.why)})" if c.need else "", c.file, tr(c.hint)))
+                             values=(tr(whatnext.LEVELS[whatnext.level(c)]), whatnext.about(c), tr(c.kind), c.name, whatnext.gap_word(c), tr(c.state), f"{tr(c.need)} ({tr(c.why)})" if c.need else "", c.file))
 
     def show(self):
         sel = self.tree.selection()

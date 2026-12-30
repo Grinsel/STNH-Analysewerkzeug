@@ -5,6 +5,7 @@ Zum Vergleich zweier Fassungen der Mod: Was zuerst testen, wann zuletzt geänder
   gaps     neue Objekte ohne englischen oder deutschen Text
   touched  der letzte Commit, der eine Datei geändert hat
   point    eine Änderung als Punkt für den Testplan
+  reports  Doppelklick und Rechtsklick auf eine Zeile öffnen den Bericht dazu
   Take     Fenster: vorher ansehen und auswählen
 
 Aus dem Entwicklungsstand kommt nichts in den Testplan: Auch der ist eine Datei.
@@ -13,10 +14,12 @@ from __future__ import annotations
 
 import re
 import tkinter as tk
+import webbrowser
 from tkinter import ttk
 
 import modnews
 import places
+import pullcase
 import scanner
 from lang import tr
 
@@ -113,9 +116,39 @@ def touched(repo: modnews.Repo, sha: str, path: str, depth: int = DEPTH) -> tupl
 # In den Testplan
 # --------------------------------------------------------------------------
 
+def about(c: modnews.Change) -> str:
+    """Spalte „Betrifft“. Jeder Teil für sich übersetzt, zusammen kennt sie keine Sprache."""
+    return " · ".join(tr(x) for x in c.hint.split(" · ")) if c.hint else ""
+
+
+def address(no: int) -> str:
+    return f"{pullcase.REPO}/issues/{int(no)}"
+
+
+def open_report(no: int) -> None:
+    webbrowser.open(address(no))
+
+
+def reports(tree, of) -> None:
+    """of(Zeile): die Änderung dazu"""
+    def double(e):
+        row = tree.identify_row(e.y)
+        if row and tree.identify_region(e.x, e.y) in ("cell", "tree") and (got := of(row).reports):
+            open_report(next(iter(got)))
+
+    def extra(m, row):
+        got = of(row).reports
+        for no, title in got.items():
+            m.add_command(label=tr(f"↗ Bericht #{no} öffnen"), command=lambda no=no: open_report(no))
+        if got:
+            m.add_separator()
+    tree.bind("<Double-1>", double, add="+")
+    tree.table.extra = extra
+
+
 def point(c: modnews.Change, old: str, new: str) -> dict:
     name = re.sub(r" \(\d+\)$", "", c.name)
-    lines = [tr(f"Von {old} zu {new}: {tr(c.state)}."), f"{tr('Datei')}: {c.file}", tr(c.hint), f"⚠ {tr(c.need)} ({tr(c.why)})" if c.need else "", f"{tr('Text fehlt')}: {gap_word(c)}" if c.gap else ""]
+    lines = [tr(f"Von {old} zu {new}: {tr(c.state)}."), f"{tr('Datei')}: {c.file}", about(c), *(address(no) for no in c.reports), f"⚠ {tr(c.need)} ({tr(c.why)})" if c.need else "", f"{tr('Text fehlt')}: {gap_word(c)}" if c.gap else ""]
     return {"title": f"{name} ({tr(c.kind)}, {tr(c.state)})", "steps": "\n".join(x for x in lines if x), "head": f"{old} → {new}"}
 
 
@@ -142,9 +175,10 @@ class Take(tk.Toplevel):
         self.txt = app._textbox(f, height=6, mono=False)
         self.txt.master.pack(side="bottom", fill="x", pady=(8, 0))
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
-        self.tree = app._tree(f, (("first", "Testen", 90, False), ("name", "Name", 280, True), ("kind", "Art", 80, False), ("state", "Änderung", 100, False), ("hint", "Betrifft", 240, True)), sort=False, name="take", count=True)
+        self.tree = app._tree(f, (("first", "Testen", 90, False), ("hint", "Betrifft", 280, True), ("name", "Name", 280, True), ("kind", "Art", 80, False), ("state", "Änderung", 100, False)), sort=False, name="take", count=True)
         for i, c in enumerate(self.rows):
-            self.tree.insert("", "end", iid=str(i), values=(tr(LEVELS[level(c)]), c.name, tr(c.kind), tr(c.state), tr(c.hint)))
+            self.tree.insert("", "end", iid=str(i), values=(tr(LEVELS[level(c)]), about(c), c.name, tr(c.kind), tr(c.state)))
+        reports(self.tree, lambda row: self.rows[int(row)])
         want = marked or [c for c in self.rows if level(c) == FIRST][:MOST]
         self.tree.selection_set([str(i) for i, c in enumerate(self.rows) if any(c is x for x in want)])
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look())

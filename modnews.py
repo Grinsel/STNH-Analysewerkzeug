@@ -31,6 +31,7 @@ class Change:
     text: str = ""   # Zusammenfassung statt Unterschied, bei Karten
     need: str = ""   # „Neues Spiel nötig“, siehe newgame.py
     why: str = ""
+    reports: dict = field(default_factory=dict)  # Nummer im Berichte-Repo -> Titel. Steht auch in hint
     gap: dict = field(default_factory=dict)      # Sprache -> fehlende Schlüssel, nur bei neuen Objekten, siehe whatnext.gaps
 
     def diff(self) -> str:
@@ -211,17 +212,26 @@ def between(a, b, progress=None, start=lambda: set()) -> tuple[list[Change], lis
     return out, [f[0] for f in files]
 
 
-def mark(changes: list[Change], files: list[str], cases: list[tuple[str, set[str]]], testfiles: list[str],
+def named(c: Change) -> None:
+    """Berichte mit Nummer und Titel vorn in hint."""
+    rest = [x for x in c.hint.split(" · ") if x and not x.startswith("Bericht #")]
+    c.hint = " · ".join([f"Bericht #{no}: {title}".replace(" · ", " – ") if title else f"Bericht #{no}" for no, title in c.reports.items()] + rest)
+
+
+def mark(changes: list[Change], files: list[str], cases: list[tuple], testfiles: list[str],
          testkeys: list[str]) -> None:
-    """Bezug zu gemeldeten Fällen und zur Testmod eintragen."""
+    """Bezug zu gemeldeten Fällen und zur Testmod eintragen. cases: (Titel, Namen) oder (Titel, Namen, Nummer im Berichte-Repo)"""
     for c in changes:
         base = re.sub(r" \(\d+\)$", "", c.name)
-        hints = [f"Fall: {title}" for title, names in cases if base in names]
+        mine = [(title, no[0] if no else 0) for title, names, *no in cases if base in names]
+        c.reports = {no: title for title, no in mine if no}
+        hints = [f"Fall: {title}" for title, no in mine if not no]
         if c.file in testfiles:
             hints.append("Testmod-Datei – Kopie ist veraltet")
         if c.kind.startswith("Text") and base in testkeys:
             hints.append("Textkorrektur in der Testmod")
         c.hint = " · ".join(dict.fromkeys(hints))
+        named(c)
 
 
 def report(changes: list[Change], old: str, new: str, limit: int = 40) -> str:
