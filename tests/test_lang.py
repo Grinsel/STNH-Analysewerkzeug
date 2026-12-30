@@ -1,10 +1,13 @@
 """Tests für die Sprachen des Werkzeugs. Start: python -m unittest discover tests"""
+import gc
 import json
 import re
 import sys
 import tempfile
 import time
+import tkinter as tk
 import unittest
+import weakref
 from pathlib import Path
 from tkinter import ttk
 from unittest import mock
@@ -100,6 +103,22 @@ class InTheTool(AppCase):
     def tight(self, top):
         """Knöpfe und Beschriftungen, die mehr Platz brauchen, als sie haben."""
         return [str(w.cget("text"))[:60] for w in self.app._widgets(top) if isinstance(w, (ttk.Button, ttk.Checkbutton)) and w.winfo_viewable() and w.winfo_width() < w.winfo_reqwidth() - 2]
+
+    def test_closed_windows_are_forgotten(self):
+        """Die Listen für den Sprachwechsel hielten jedes geschlossene Fenster mit Tabelle oder Reitern bis zum Beenden fest."""
+        top = tk.Toplevel(self.app)
+        top.title("Protokoll")
+        book, tree = ttk.Notebook(top), ttk.Treeview(top, columns=("a",))
+        book.add(ttk.Frame(book), text="Fundstellen")
+        tree.heading("a", text="Schlüssel")
+        ttk.Label(top, textvariable=tk.StringVar(top, value="Bereit.")).pack()
+        before = len(lang._heads), len(lang._tabs)
+        gone = [weakref.ref(w) for w in (top, book, tree)]
+        top.destroy()
+        self.assertEqual((len(lang._heads), len(lang._tabs)), (before[0] - 1, before[1] - 1))
+        del top, book, tree
+        gc.collect()
+        self.assertEqual([r() for r in gone], [None] * 3)
 
     def test_every_tab_in_every_language(self):
         app = self.app

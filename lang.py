@@ -211,7 +211,7 @@ def install() -> None:
         return
     tk.Misc._stnh_lang = True
     load()
-    options, heading, add, wm_title = tk.Misc._options, ttk.Treeview.heading, ttk.Notebook.add, tk.Wm.wm_title
+    options, heading, add, wm_title, destroy = tk.Misc._options, ttk.Treeview.heading, ttk.Notebook.add, tk.Wm.wm_title, tk.Misc.destroy
 
     def new_options(self, cnf, kw=None):
         cnf = tk._cnfmerge((cnf, kw)) if kw else tk._cnfmerge(cnf)
@@ -245,10 +245,25 @@ def install() -> None:
             string = tr(string)
         return wm_title(self, string)
 
+    def new_destroy(self):                                          # Tk ruft das für jedes Element eines Fensters, das zugeht
+        destroy(self)
+        _forget(self)
+
     tk.Misc._options = new_options
+    tk.Misc.destroy = new_destroy
     ttk.Treeview.heading = new_heading
     ttk.Notebook.add = new_add
     tk.Wm.wm_title = tk.Wm.title = new_title
+
+
+def _forget(w) -> None:
+    """Geschlossen: nicht mehr merken. Sonst blieben das Fenster und alles, was daran hängt, bis zum Beenden im Speicher."""
+    for d in (_shown, _shadows, _titles):
+        d.pop(w, None)
+    if isinstance(w, ttk.Treeview):
+        _heads[:] = [x for x in _heads if x[0] is not w]
+    elif isinstance(w, ttk.Notebook):
+        _tabs[:] = [x for x in _tabs if x[0] is not w]
 
 
 def _shadow(widget, var: tk.StringVar) -> tk.StringVar:
