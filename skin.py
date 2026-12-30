@@ -14,6 +14,7 @@ import tkinter as tk
 from tkinter import font as tkfont
 from tkinter import ttk
 
+BARE = "Skin.Treeview"                           # Stil der Tabelle unter der Fläche: Zellen ohne Text. Den sähe niemand, er kostete beim Rollen aber die meiste Zeit
 MOUSE = ("<ButtonPress-1>", "<B1-Motion>", "<ButtonRelease-1>", "<ButtonPress-3>", "<Motion>", "<Leave>", "<MouseWheel>")
 
 
@@ -117,10 +118,18 @@ class Skin:
                 self.canvas.place_forget()
                 if not self.tree.winfo_exists():
                     return
+                self._bare(False)
             except tk.TclError:                              # Fenster ist schon zu
                 return
             self.off = str(exc) or type(exc).__name__
             self.app.activity.note("FEHLER", f"Tabelle ohne Schilder: {self.off}")
+
+    def _bare(self, on: bool):
+        style = ttk.Style(self.tree)
+        if on and "text" in str(style.layout(f"{BARE}.Cell")):      # gilt je Design neu
+            style.layout(f"{BARE}.Cell", [(n, {k: v for k, v in o.items() if k != "children"}) for n, o in style.layout("Treeview.Cell")])
+        if str(self.tree.cget("style")) != (name := BARE if on else ""):
+            self.tree.configure(style=name)
 
     # ---------- Maße und Farben ----------
     def _columns(self, row: str) -> list[tuple[str, int, int, str]]:
@@ -173,6 +182,7 @@ class Skin:
             return
         kids, first, high, y = got
         tree, c = self.tree, self.canvas
+        self._bare(True)
         self._geo, self._look = self._columns(kids[first]), self._looks()
         if len(self._cut) > 20000:
             self._cut.clear()

@@ -170,6 +170,7 @@ class InTheTool(AppCase):
             sk.later()
             self.settle()
         self.assertEqual((sk.off, sk.canvas.winfo_ismapped()), ("Probe", 0))
+        self.assertNotEqual(str(self.page.tree.cget("style")), skin.BARE)      # sonst stünde nichts in den Zellen
         self.page.fill()
         self.settle()
         self.assertTrue(self.page.tree.get_children())
