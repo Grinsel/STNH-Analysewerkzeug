@@ -14754,5 +14754,81 @@
  "Antworten der KIs": {
   "en": "Answers of the AIs",
   "fi": "Tekoälyjen vastaukset"
+ },
+ "1 zuerst": {
+  "en": "1 first",
+  "fi": "1 ensin"
+ },
+ "2 danach": {
+  "en": "2 then",
+  "fi": "2 sitten"
+ },
+ "3 zuletzt": {
+  "en": "3 last",
+  "fi": "3 viimeksi"
+ },
+ "Testen": {
+  "en": "Test",
+  "fi": "Testaa"
+ },
+ "✅ In den Testplan übernehmen …": {
+  "en": "✅ Put into the test plan …",
+  "fi": "✅ Lisää testisuunnitelmaan …"
+ },
+ "In den Testplan übernehmen": {
+  "en": "Put into the test plan",
+  "fi": "Lisää testisuunnitelmaan"
+ },
+ "Was zuerst zu testen ist, steht oben. Vorher siehst du alles und wählst aus": {
+  "en": "What to test first is at the top. You see everything before and choose",
+  "fi": "Ensin testattavat ovat ylimpänä. Näet kaiken etukäteen ja valitset"
+ },
+ "Aus einem Vergleich mit dem Entwicklungsstand geht nichts in den Testplan. Er ist nicht öffentlich, und auch der Testplan ist eine Datei.": {
+  "en": "Nothing from a comparison with the development state goes into the test plan. It is not public, and the test plan is a file too.",
+  "fi": "Kehitysversion vertailusta ei mene mitään testisuunnitelmaan. Se ei ole julkinen, ja testisuunnitelmakin on tiedosto."
+ },
+ "Markiert ist, was übernommen wird (Strg oder Umschalt + Klick ändert die Auswahl). Oben steht, was zuerst zu testen ist.": {
+  "en": "What is selected will be taken over (Ctrl or Shift + click changes the selection). What to test first is at the top.",
+  "fi": "Valitut otetaan mukaan (Ctrl tai Shift + napsautus muuttaa valintaa). Ensin testattavat ovat ylimpänä."
+ },
+ "1 Punkt übernehmen": {
+  "en": "Take over 1 point",
+  "fi": "Ota 1 kohta"
+ },
+ "{} Punkte übernehmen": {
+  "en": "Take over {} points",
+  "fi": "Ota {} kohtaa"
+ },
+ "1 Punkt übernommen.": {
+  "en": "1 point taken over.",
+  "fi": "1 kohta otettu."
+ },
+ "{} Punkte übernommen.": {
+  "en": "{} points taken over.",
+  "fi": "{} kohtaa otettu."
+ },
+ "Schon da: {}.": {
+  "en": "Already there: {}.",
+  "fi": "Jo olemassa: {}."
+ },
+ "Von {} zu {}: {}.": {
+  "en": "From {} to {}: {}.",
+  "fi": "{} → {}: {}."
+ },
+ "Datei zuletzt geändert": {
+  "en": "File last changed",
+  "fi": "Tiedostoa muutettu viimeksi"
+ },
+ "Die letzte Änderung liegt weiter zurück, als der Git-Verlauf hier reicht.": {
+  "en": "The last change is further back than the Git history here goes.",
+  "fi": "Viimeisin muutos on kauempana kuin täällä oleva Git-historia ulottuu."
+ },
+ "Sehe nach, ob neue Objekte Texte haben …": {
+  "en": "Checking whether new objects have texts …",
+  "fi": "Tarkistan, onko uusilla objekteilla tekstejä …"
+ },
+ "(kein Textunterschied)": {
+  "en": "(no text difference)",
+  "fi": "(ei tekstieroa)"
  }
 }

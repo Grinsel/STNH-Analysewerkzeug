@@ -51,6 +51,7 @@ import report as rp
 import refuse
 import retested
 import role
+import scanner
 import settings
 import scriptedit
 import sides
@@ -64,6 +65,7 @@ import testmod as tm
 import vanilla
 import versions as vs
 import vanished
+import whatnext
 import whose
 import winhelp
 from lang import tr
@@ -2487,6 +2489,7 @@ class NewsPage:
         self.stands: dict[str, list[sides.Stand]] = {}
         self._looking = 0
         self.summary = ""
+        self.compared = self._asked = None                   # verglichene Seiten; Zeile, zu der gerade der letzte Commit gesucht wird
         self.changes: list[modnews.Change] = []
         self.shown: list[modnews.Change] = []
         self.pick: dict[str, tuple[ttk.Combobox, ttk.Combobox]] = {}
@@ -2504,6 +2507,8 @@ class NewsPage:
         self.cmb_old, self.cmb_new = self.pick["old"][1], self.pick["new"][1]
         self.btn = ttk.Button(both, text="▶  Was ist neu?", style="Accent.TButton", command=self.run)
         self.btn.pack(side="left")
+        self.btn_plan = tip(ttk.Button(both, text="✅ In den Testplan übernehmen …", command=self.to_plan, state="disabled"), "")
+        self.btn_plan.pack(side="right", padx=(6, 0))
         self.btn_copy = tip(ttk.Button(both, text="📋 Zusammenfassung …", command=self.copy, state="disabled"), "Kurz und auf Englisch, zum Beispiel für Discord")
         self.btn_copy.pack(side="left", padx=6)
         flow.Wrap(both, app.scale)
@@ -2537,9 +2542,9 @@ class NewsPage:
         left, right = ttk.Frame(pan, padding=(0, 0, 8, 0)), ttk.Frame(pan, padding=(8, 0, 0, 0))
         pan.add(left, weight=3)
         pan.add(right, weight=2)
-        self.tree = app._tree(left, [("kind", "Art", 70, False), ("name", "Name", 280, True),
+        self.tree = app._tree(left, [("first", "Testen", 95, False), ("kind", "Art", 70, False), ("name", "Name", 280, True), ("gap", "Text fehlt", 130, False),
                                      ("state", "Änderung", 110, False), ("need", "Neues Spiel?", 170, False), ("file", "Datei", 280, True),
-                                     ("hint", "Betrifft", 260, True)], name="versions", picks=("kind", "state", "need", "hint"), count=True)
+                                     ("hint", "Betrifft", 260, True)], name="versions", picks=("first", "kind", "gap", "state", "need", "hint"), count=True)
         self.tree.log_ids = True                             # Namen aus dem Entwicklungsstand kommen nicht ins Protokoll
         self.tree.table.total = lambda: len(self.changes)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
@@ -2557,6 +2562,8 @@ class NewsPage:
     def forget(self):
         """Vergleich gehört zu einem anderen Mod-Ordner."""
         self.sources, self.stands, self.changes, self.summary = [], {}, [], ""
+        self.compared = None
+        self.btn_plan.configure(state="disabled")
         self._looking += 1
         self.btn_copy.configure(state="disabled")
         for c in (*self.pick["old"], *self.pick["new"]):
@@ -2692,6 +2699,11 @@ class NewsPage:
         app._set_busy(True, "Vergleiche Versionen …")
         say = lambda m: app.q.put(("info", m))
 
+        def vanilla(code: str) -> set[str]:
+            index = scanner.LocIndex()
+            scanner.load_loc_dir(Path(app.cfg["game_root"]), code, "vanilla", index)
+            return {k.lower() for k in index.entries.get(code, {})}
+
         def begins() -> set[str]:
             say("Sehe nach, welche Events beim Spielstart laufen …")
             return newgame.read_start_events(b[0].root, modnews.definitions)
@@ -2705,6 +2717,8 @@ class NewsPage:
                     for c in hit:
                         if (word := f"#{r['no']}") not in c.hint:
                             c.hint = f"{c.hint} · {word}" if c.hint else f"Bericht {word}"
+                say("Sehe nach, ob neue Objekte Texte haben …")
+                whatnext.gaps(ch, b[0].side(b[1]), vanilla)
                 only = sides.not_yet(ch, beta.side(self.stands[sides.BETA][0])) if beta else None
                 app.q.put(("callback", lambda: self._done(ch, files, a, b, reports, only)))
             except Exception as exc:  # noqa: BLE001
@@ -2716,7 +2730,10 @@ class NewsPage:
         return source.repo.commit(sha)["time"]
 
     def _done(self, ch, files, a, b, reports=(), only=None):
-        self.changes = ch
+        self.changes, self.compared = ch, (a, b)
+        dev = any(s.key == sides.DEV for s, _ in (a, b))
+        self.btn_plan.configure(state="disabled" if dev or not ch else "normal")
+        self.btn_plan._tip.text = whatnext.WHY if dev else "Was zuerst zu testen ist, steht oben. Vorher siehst du alles und wählst aus"
         old, new = sides.title(*a), sides.title(*b)
         secret = tuple(dict.fromkeys(sides.ENGLISH[s.key] for s, _ in (a, b) if not s.public))
         self.summary = sides.summary(ch, sides.title(*a, True), sides.title(*b, True), reports, secret, only, lambda st: next((e for e, d in pullcase.STATUS.items() if d == st), "reported"))
@@ -2753,14 +2770,40 @@ class NewsPage:
         term = self.var_search.get().strip().lower()
         self.shown = [c for c in self.changes if (c.hint or not self.var_hits.get()) and
                       (not term or term in c.name.lower() or term in c.file.lower())]
-        self.shown.sort(key=lambda c: (not c.hint, not c.need, c.kind, c.file))
+        self.shown.sort(key=whatnext.order)
         self.tree.delete(*self.tree.get_children())
         for i, c in enumerate(self.shown[:5000]):
             self.tree.insert("", "end", iid=str(i), tags=("FEHLT_BEIDE",) if c.hint else (),
-                             values=(tr(c.kind), c.name, tr(c.state), f"{tr(c.need)} ({tr(c.why)})" if c.need else "", c.file, tr(c.hint)))
+                             values=(tr(whatnext.LEVELS[whatnext.level(c)]), tr(c.kind), c.name, whatnext.gap_word(c), tr(c.state), f"{tr(c.need)} ({tr(c.why)})" if c.need else "", c.file, tr(c.hint)))
 
     def show(self):
         sel = self.tree.selection()
         if sel:
             c = self.shown[int(sel[0])]
-            self.app._set_text(self.txt, f"{c.name}  ({c.state})\n{c.file}\n\n" + (c.diff() or "(kein Textunterschied)"))
+            miss = "".join(f"⚠ {tr('Text fehlt')} ({tr(name)}): {', '.join(c.gap[code][:6])}\n" for code, name in whatnext.LANGS if code in c.gap)
+            self.app._set_text(self.txt, f"{c.name}  ({tr(c.state)})\n{c.file}\n{miss}\n" + (c.diff() or tr("(kein Textunterschied)")))
+            self._say_when(c)
+
+    def _say_when(self, c: modnews.Change):
+        """Letzter Commit an dieser Datei, neben dem Fenster gesucht. Steht nur hier auf dem Bildschirm."""
+        self._asked = c
+        source, stand = self.compared[c.state != "entfernt"] if self.compared else (None, None)
+        if not source or not source.repo:
+            return
+
+        def work():
+            try:
+                got = whatnext.touched(source.repo, stand.sha or source.here()[1], c.file)
+                text = tr("Die letzte Änderung liegt weiter zurück, als der Git-Verlauf hier reicht.") if got is None else f"{tr('Datei zuletzt geändert')}: {time.strftime('%d.%m.%Y %H:%M', time.localtime(got[1]))}, „{got[0][:120]}“"
+            except Exception:  # noqa: BLE001 – fremdes Repo: dann steht es eben nicht da
+                return
+            self.app.q.put(("callback", lambda: self._asked is c and self.txt.insert("3.0", text + "\n")))
+        threading.Thread(target=work, daemon=True).start()
+
+    def to_plan(self):
+        """Vorher ansehen und auswählen. Aus dem Entwicklungsstand nie."""
+        if not self.compared or any(s.key == sides.DEV for s, _ in self.compared):
+            refuse.why(self.app, whatnext.WHY)
+            return
+        marked = [self.shown[int(i)] for i in self.tree.selection()]
+        whatnext.Take(self.app, self.changes, marked if len(marked) > 1 else [], *(sides.title(*x) for x in self.compared))

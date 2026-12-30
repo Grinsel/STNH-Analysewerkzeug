@@ -350,6 +350,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G258 | Anfänger-Modus: nur „✓ Bericht abschließen“ | 1.258.0 |
 | G266 | Bugreport im kleinen Fenster: wenigstens acht Zeilen vom Beitrag | 1.259.0 |
 | G267 | „Antworten“ zeigt auch Kommentare zu Vorschlägen | 1.260.0 |
+| G268 | Vergleich: Testreihenfolge, letzter Commit, fehlende Texte, Weg in den Testplan (`whatnext.py`) | 1.261.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

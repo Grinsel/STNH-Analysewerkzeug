@@ -272,6 +272,11 @@ def scan_script_file(path: Path, rel: str, folder: str, refs: list[Reference], o
         text = path.read_text(encoding="utf-8-sig", errors="replace")
     except OSError:
         return
+    scan_text(text, rel, folder, refs, only_modifiers)
+
+
+def scan_text(text: str, rel: str, folder: str, refs: list[Reference], only_modifiers: bool = False) -> None:
+    """Welche Texte braucht dieses Stück Skript? folder: Ordner unter common, bei Events „events“."""
     has_mod = "modifier" in text   # jeder Name in MOD_BLOCKS enthält das Wort
     if only_modifiers and not has_mod:
         return

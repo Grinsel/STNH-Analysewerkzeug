@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.261.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Der Vergleich der Mod-Versionen zeigt jetzt, was zuerst zu testen ist: Events, Karten und alles, wozu es schon Berichte gab, stehen oben. Mit „✅ In den Testplan übernehmen …“ wählst du aus, was du testen willst.",
+   "Dazu siehst du, wann eine Datei zuletzt geändert wurde und mit welchem Betreff, und neue Objekte ohne englischen oder deutschen Text sind markiert. Aus dem Entwicklungsstand geht nichts in den Testplan."
+  ],
+  "en": [
+   "The comparison of mod versions now shows what to test first: events, maps and everything that already had reports are at the top. With “✅ Put into the test plan …” you choose what you want to test.",
+   "You also see when a file was last changed and with which subject, and new objects without English or German text are marked. Nothing from the development state goes into the test plan."
+  ],
+  "fi": [
+   "Modiversioiden vertailu näyttää nyt, mitä kannattaa testata ensin: tapahtumat, kartat ja kaikki, joista on jo raportteja, ovat ylimpänä. Painikkeella ”✅ Lisää testisuunnitelmaan …” valitset, mitä haluat testata.",
+   "Lisäksi näet, milloin tiedostoa on viimeksi muutettu ja millä otsikolla, ja uudet objektit ilman englannin- tai saksankielistä tekstiä on merkitty. Kehitysversiosta ei mene mitään testisuunnitelmaan."
+  ]
+ },
+ {
   "version": "1.260.0",
   "datum": "30.12.2026",
   "de": [
