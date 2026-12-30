@@ -77,11 +77,12 @@ class InTheTool(AppCase):
                         app.set_theme(form=form)
                         app.use_discord(on)
                         r.set_status(status)
-                        calls.clear()
-                        end = time.time() + .8
-                        while time.time() < end:
-                            app.tk.dooneevent(2)             # nie auf „nichts mehr zu tun“ warten
-                        self.assertLess(len(calls), 20, (form, on, status))
+                        for wait in (.8, .4):                # erst einrichten, dann muss Ruhe sein
+                            calls.clear()
+                            end = time.time() + wait
+                            while time.time() < end:
+                                app.tk.dooneevent(2)         # nie auf „nichts mehr zu tun“ warten
+                        self.assertLess(len(calls), 4, (form, on, status))
 
 
 if __name__ == "__main__":
