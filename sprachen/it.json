@@ -3599,7 +3599,6 @@
  "Der markierte Ordner ist": "La cartella selezionata è",
  "Gefundene Ordner der Mod": "Cartelle della mod trovate",
  "Zeigt alle Kopien von STNH auf diesem PC, mit einem Vorschlag, was sie sind.": "Mostra tutte le copie di STNH su questo PC, con una proposta di che cosa sono.",
- "🔍 Ansehen …": "🔍 Mostra …",
  "Diese Kopien von STNH liegen auf deinem PC. Bitte sieh nach, ob der Vorschlag stimmt. Aus der veröffentlichten Fassung und der Beta entstehen Berichte. Der Entwicklungsstand ist nicht öffentlich, er dient nur zum Vergleichen.": "Queste copie di STNH sono sul tuo PC. Controlla se la proposta è giusta. Le segnalazioni nascono dalla versione pubblicata e dalla beta. Lo stato di sviluppo non è pubblico, serve solo per il confronto.",
  "Nichts gefunden. Den Ordner kannst du unter ⚙ Einstellungen, „Ordner“ selbst wählen.": "Niente trovato. Puoi scegliere la cartella da te in ⚙ Impostazioni, «Cartelle».",
  "Zwei Ordner sind als „{}“ eingetragen. Bitte stelle einen davon auf „Nicht benutzen“.": "Due cartelle sono indicate come «{}». Metti una delle due su «Non usare».",
@@ -3735,5 +3734,6 @@
  "Diese Zeilen öffentlich unter den Plan schreiben, unter deinem GitHub-Namen? Hast du dort schon einen Kommentar des Werkzeugs, kommen sie dort dazu, und niemand bekommt eine Nachricht.": "Scrivere queste righe pubblicamente sotto il piano, con il tuo nome GitHub? Se lì hai già un commento dello strumento, si aggiungono a quello, e nessuno riceve un avviso.",
  "Du hast noch nicht gesendet. Trotzdem schließen?": "Non hai ancora inviato. Chiudere lo stesso?",
  "GitHub hat die Kommentare nicht vollständig geschickt. Bitte später noch einmal versuchen.": "GitHub non ha inviato tutti i commenti. Riprova più tardi.",
- "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": "Sotto questa segnalazione ci sono più commenti di quanti lo strumento possa scorrere."
+ "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": "Sotto questa segnalazione ci sono più commenti di quanti lo strumento possa scorrere.",
+ "🔍 Gefundene Ordner der Mod …": "🔍 Cartelle della mod trovate …"
 }

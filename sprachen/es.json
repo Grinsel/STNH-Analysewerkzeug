@@ -3599,7 +3599,6 @@
  "Der markierte Ordner ist": "La carpeta seleccionada es",
  "Gefundene Ordner der Mod": "Carpetas del mod encontradas",
  "Zeigt alle Kopien von STNH auf diesem PC, mit einem Vorschlag, was sie sind.": "Muestra todas las copias de STNH en este PC, con una propuesta de qué son.",
- "🔍 Ansehen …": "🔍 Ver …",
  "Diese Kopien von STNH liegen auf deinem PC. Bitte sieh nach, ob der Vorschlag stimmt. Aus der veröffentlichten Fassung und der Beta entstehen Berichte. Der Entwicklungsstand ist nicht öffentlich, er dient nur zum Vergleichen.": "Estas copias de STNH están en tu PC. Comprueba si la propuesta es correcta. Los informes salen de la versión publicada y de la beta. El estado de desarrollo no es público, solo sirve para comparar.",
  "Nichts gefunden. Den Ordner kannst du unter ⚙ Einstellungen, „Ordner“ selbst wählen.": "No se ha encontrado nada. Puedes elegir la carpeta tú mismo en ⚙ Ajustes, «Carpetas».",
  "Zwei Ordner sind als „{}“ eingetragen. Bitte stelle einen davon auf „Nicht benutzen“.": "Dos carpetas figuran como «{}». Pon una de ellas en «No usar».",
@@ -3735,5 +3734,6 @@
  "Diese Zeilen öffentlich unter den Plan schreiben, unter deinem GitHub-Namen? Hast du dort schon einen Kommentar des Werkzeugs, kommen sie dort dazu, und niemand bekommt eine Nachricht.": "¿Escribir estas líneas públicamente bajo el plan, con tu nombre de GitHub? Si ya tienes allí un comentario de la herramienta, se añaden a él, y nadie recibe un aviso.",
  "Du hast noch nicht gesendet. Trotzdem schließen?": "Todavía no has enviado nada. ¿Cerrar de todos modos?",
  "GitHub hat die Kommentare nicht vollständig geschickt. Bitte später noch einmal versuchen.": "GitHub no ha enviado todos los comentarios. Inténtalo más tarde.",
- "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": "Bajo este informe hay más comentarios de los que la herramienta puede revisar."
+ "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": "Bajo este informe hay más comentarios de los que la herramienta puede revisar.",
+ "🔍 Gefundene Ordner der Mod …": "🔍 Carpetas del mod encontradas …"
 }

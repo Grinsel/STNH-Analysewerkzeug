@@ -3599,7 +3599,6 @@
  "Der markierte Ordner ist": "Выбранная папка",
  "Gefundene Ordner der Mod": "Найденные папки мода",
  "Zeigt alle Kopien von STNH auf diesem PC, mit einem Vorschlag, was sie sind.": "Показывает все копии STNH на этом компьютере и предполагает, что это такое.",
- "🔍 Ansehen …": "🔍 Показать …",
  "Diese Kopien von STNH liegen auf deinem PC. Bitte sieh nach, ob der Vorschlag stimmt. Aus der veröffentlichten Fassung und der Beta entstehen Berichte. Der Entwicklungsstand ist nicht öffentlich, er dient nur zum Vergleichen.": "Эти копии STNH лежат на твоём компьютере. Проверь, верно ли предположение. Отчёты создаются из опубликованной версии и из беты. Версия разработки не открыта, она нужна только для сравнения.",
  "Nichts gefunden. Den Ordner kannst du unter ⚙ Einstellungen, „Ordner“ selbst wählen.": "Ничего не найдено. Папку можно выбрать самому в ⚙ Настройках, «Папки».",
  "Zwei Ordner sind als „{}“ eingetragen. Bitte stelle einen davon auf „Nicht benutzen“.": "Две папки указаны как «{}». Поставь одной из них «Не использовать».",
@@ -3735,5 +3734,6 @@
  "Diese Zeilen öffentlich unter den Plan schreiben, unter deinem GitHub-Namen? Hast du dort schon einen Kommentar des Werkzeugs, kommen sie dort dazu, und niemand bekommt eine Nachricht.": "Написать эти строки открыто под планом, под твоим именем на GitHub? Если там уже есть твой комментарий от инструмента, они добавятся к нему, и никто не получит уведомления.",
  "Du hast noch nicht gesendet. Trotzdem schließen?": "Ты ещё ничего не отправил. Всё равно закрыть?",
  "GitHub hat die Kommentare nicht vollständig geschickt. Bitte später noch einmal versuchen.": "GitHub прислал не все комментарии. Попробуй позже.",
- "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": "Под этим отчётом больше комментариев, чем инструмент может просмотреть."
+ "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": "Под этим отчётом больше комментариев, чем инструмент может просмотреть.",
+ "🔍 Gefundene Ordner der Mod …": "🔍 Найденные папки мода …"
 }

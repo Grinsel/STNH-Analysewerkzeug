@@ -3599,7 +3599,6 @@
  "Der markierte Ordner ist": "Y ffolder a ddewiswyd yw",
  "Gefundene Ordner der Mod": "Ffolderi'r mod a ganfuwyd",
  "Zeigt alle Kopien von STNH auf diesem PC, mit einem Vorschlag, was sie sind.": "Yn dangos pob copi o STNH ar y cyfrifiadur hwn, gydag awgrym o'r hyn ydyn nhw.",
- "🔍 Ansehen …": "🔍 Dangos …",
  "Diese Kopien von STNH liegen auf deinem PC. Bitte sieh nach, ob der Vorschlag stimmt. Aus der veröffentlichten Fassung und der Beta entstehen Berichte. Der Entwicklungsstand ist nicht öffentlich, er dient nur zum Vergleichen.": "Mae'r copïau hyn o STNH ar dy gyfrifiadur. Gwiria a yw'r awgrym yn gywir. O'r fersiwn a gyhoeddwyd a'r beta y daw adroddiadau. Nid yw'r fersiwn datblygu'n gyhoeddus, dim ond i gymharu y mae.",
  "Nichts gefunden. Den Ordner kannst du unter ⚙ Einstellungen, „Ordner“ selbst wählen.": "Dim wedi'i ganfod. Gelli di ddewis y ffolder dy hun o dan ⚙ Gosodiadau, “Ffolderi”.",
  "Zwei Ordner sind als „{}“ eingetragen. Bitte stelle einen davon auf „Nicht benutzen“.": "Mae dwy ffolder wedi'u nodi fel “{}”. Gosoda un ohonyn nhw i “Peidio â defnyddio”.",
@@ -3735,5 +3734,6 @@
  "Diese Zeilen öffentlich unter den Plan schreiben, unter deinem GitHub-Namen? Hast du dort schon einen Kommentar des Werkzeugs, kommen sie dort dazu, und niemand bekommt eine Nachricht.": "Ysgrifennu'r llinellau hyn yn gyhoeddus o dan y cynllun, o dan dy enw GitHub? Os oes gen ti sylw gan yr offeryn yno eisoes, cân nhw eu hychwanegu ato, ac nid oes neb yn cael neges.",
  "Du hast noch nicht gesendet. Trotzdem schließen?": "Dwyt ti ddim wedi anfon eto. Cau beth bynnag?",
  "GitHub hat die Kommentare nicht vollständig geschickt. Bitte später noch einmal versuchen.": "Nid anfonodd GitHub bob sylw. Rho gynnig arall yn nes ymlaen.",
- "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": "Mae mwy o sylwadau o dan yr adroddiad hwn nag y gall yr offeryn fynd drwyddynt."
+ "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": "Mae mwy o sylwadau o dan yr adroddiad hwn nag y gall yr offeryn fynd drwyddynt.",
+ "🔍 Gefundene Ordner der Mod …": "🔍 Ffolderi'r mod a ganfuwyd …"
 }

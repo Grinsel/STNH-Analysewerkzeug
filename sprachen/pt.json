@@ -3599,7 +3599,6 @@
  "Der markierte Ordner ist": "A pasta selecionada é",
  "Gefundene Ordner der Mod": "Pastas do mod encontradas",
  "Zeigt alle Kopien von STNH auf diesem PC, mit einem Vorschlag, was sie sind.": "Mostra todas as cópias do STNH neste PC, com uma sugestão do que são.",
- "🔍 Ansehen …": "🔍 Ver …",
  "Diese Kopien von STNH liegen auf deinem PC. Bitte sieh nach, ob der Vorschlag stimmt. Aus der veröffentlichten Fassung und der Beta entstehen Berichte. Der Entwicklungsstand ist nicht öffentlich, er dient nur zum Vergleichen.": "Estas cópias do STNH estão no seu PC. Verifique se a sugestão está certa. Os relatórios vêm da versão publicada e da beta. O estado de desenvolvimento não é público, serve só para comparar.",
  "Nichts gefunden. Den Ordner kannst du unter ⚙ Einstellungen, „Ordner“ selbst wählen.": "Nada encontrado. Você pode escolher a pasta em ⚙ Configurações, “Pastas”.",
  "Zwei Ordner sind als „{}“ eingetragen. Bitte stelle einen davon auf „Nicht benutzen“.": "Duas pastas estão registradas como “{}”. Coloque uma delas em “Não usar”.",
@@ -3735,5 +3734,6 @@
  "Diese Zeilen öffentlich unter den Plan schreiben, unter deinem GitHub-Namen? Hast du dort schon einen Kommentar des Werkzeugs, kommen sie dort dazu, und niemand bekommt eine Nachricht.": "Escrever estas linhas publicamente sob o plano, com seu nome do GitHub? Se você já tem lá um comentário da ferramenta, elas entram nele, e ninguém recebe aviso.",
  "Du hast noch nicht gesendet. Trotzdem schließen?": "Você ainda não enviou. Fechar mesmo assim?",
  "GitHub hat die Kommentare nicht vollständig geschickt. Bitte später noch einmal versuchen.": "O GitHub não enviou todos os comentários. Tente de novo mais tarde.",
- "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": "Sob este relatório há mais comentários do que a ferramenta consegue percorrer."
+ "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": "Sob este relatório há mais comentários do que a ferramenta consegue percorrer.",
+ "🔍 Gefundene Ordner der Mod …": "🔍 Pastas do mod encontradas …"
 }

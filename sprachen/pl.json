@@ -3599,7 +3599,6 @@
  "Der markierte Ordner ist": "Zaznaczony folder to",
  "Gefundene Ordner der Mod": "Znalezione foldery moda",
  "Zeigt alle Kopien von STNH auf diesem PC, mit einem Vorschlag, was sie sind.": "Pokazuje wszystkie kopie STNH na tym komputerze, z propozycją, czym są.",
- "🔍 Ansehen …": "🔍 Pokaż …",
  "Diese Kopien von STNH liegen auf deinem PC. Bitte sieh nach, ob der Vorschlag stimmt. Aus der veröffentlichten Fassung und der Beta entstehen Berichte. Der Entwicklungsstand ist nicht öffentlich, er dient nur zum Vergleichen.": "Te kopie STNH są na twoim komputerze. Sprawdź, czy propozycja się zgadza. Zgłoszenia powstają z wersji opublikowanej i z bety. Wersja rozwojowa nie jest publiczna, służy tylko do porównań.",
  "Nichts gefunden. Den Ordner kannst du unter ⚙ Einstellungen, „Ordner“ selbst wählen.": "Nic nie znaleziono. Folder możesz wybrać samodzielnie w ⚙ Ustawieniach, „Foldery”.",
  "Zwei Ordner sind als „{}“ eingetragen. Bitte stelle einen davon auf „Nicht benutzen“.": "Dwa foldery są wpisane jako „{}”. Ustaw jeden z nich na „Nie używaj”.",
@@ -3735,5 +3734,6 @@
  "Diese Zeilen öffentlich unter den Plan schreiben, unter deinem GitHub-Namen? Hast du dort schon einen Kommentar des Werkzeugs, kommen sie dort dazu, und niemand bekommt eine Nachricht.": "Napisać te wiersze publicznie pod planem, pod twoją nazwą z GitHuba? Jeśli masz tam już komentarz narzędzia, zostaną do niego dopisane i nikt nie dostanie wiadomości.",
  "Du hast noch nicht gesendet. Trotzdem schließen?": "Nic jeszcze nie wysłano. Zamknąć mimo to?",
  "GitHub hat die Kommentare nicht vollständig geschickt. Bitte später noch einmal versuchen.": "GitHub nie przysłał wszystkich komentarzy. Spróbuj później.",
- "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": "Pod tym zgłoszeniem jest więcej komentarzy, niż narzędzie może przejrzeć."
+ "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": "Pod tym zgłoszeniem jest więcej komentarzy, niż narzędzie może przejrzeć.",
+ "🔍 Gefundene Ordner der Mod …": "🔍 Znalezione foldery moda …"
 }

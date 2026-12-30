@@ -3599,7 +3599,6 @@
  "Der markierte Ordner ist": "Le dossier sélectionné est",
  "Gefundene Ordner der Mod": "Dossiers du mod trouvés",
  "Zeigt alle Kopien von STNH auf diesem PC, mit einem Vorschlag, was sie sind.": "Montre toutes les copies de STNH sur ce PC, avec une proposition de ce qu’elles sont.",
- "🔍 Ansehen …": "🔍 Voir …",
  "Diese Kopien von STNH liegen auf deinem PC. Bitte sieh nach, ob der Vorschlag stimmt. Aus der veröffentlichten Fassung und der Beta entstehen Berichte. Der Entwicklungsstand ist nicht öffentlich, er dient nur zum Vergleichen.": "Ces copies de STNH sont sur ton PC. Vérifie si la proposition est juste. Les rapports viennent de la version publiée et de la bêta. L’état de développement n’est pas public, il ne sert qu’à comparer.",
  "Nichts gefunden. Den Ordner kannst du unter ⚙ Einstellungen, „Ordner“ selbst wählen.": "Rien trouvé. Tu peux choisir le dossier toi-même sous ⚙ Paramètres, « Dossiers ».",
  "Zwei Ordner sind als „{}“ eingetragen. Bitte stelle einen davon auf „Nicht benutzen“.": "Deux dossiers sont inscrits comme « {} ». Mets l’un d’eux sur « Ne pas utiliser ».",
@@ -3735,5 +3734,6 @@
  "Diese Zeilen öffentlich unter den Plan schreiben, unter deinem GitHub-Namen? Hast du dort schon einen Kommentar des Werkzeugs, kommen sie dort dazu, und niemand bekommt eine Nachricht.": "Écrire ces lignes publiquement sous le plan, sous ton nom GitHub ? Si tu y as déjà un commentaire de l’outil, elles s’y ajoutent, et personne ne reçoit de message.",
  "Du hast noch nicht gesendet. Trotzdem schließen?": "Tu n’as pas encore envoyé. Fermer quand même ?",
  "GitHub hat die Kommentare nicht vollständig geschickt. Bitte später noch einmal versuchen.": "GitHub n’a pas envoyé tous les commentaires. Réessaie plus tard.",
- "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": "Il y a plus de commentaires sous ce rapport que l’outil ne peut en parcourir."
+ "Unter diesem Bericht stehen mehr Kommentare, als das Werkzeug durchsehen kann.": "Il y a plus de commentaires sous ce rapport que l’outil ne peut en parcourir.",
+ "🔍 Gefundene Ordner der Mod …": "🔍 Dossiers du mod trouvés …"
 }
