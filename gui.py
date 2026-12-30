@@ -1753,6 +1753,7 @@ class App(tk.Tk):
         self.outlets.show(outlets.discord())
         self.report_page._repo_shown = ()
         self.report_page.show_repo()
+        self.report_page._share_soon()                       # der Teil über dem Beitrag braucht jetzt mehr oder weniger Platz
         self.beginner.show_outlets()
 
     def set_repo_too(self, on: bool):
