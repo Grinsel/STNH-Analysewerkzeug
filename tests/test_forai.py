@@ -48,7 +48,7 @@ class InTheTool(AppCase):
         plan.fill()
         plan.note.insert("1.0", SECRET[5])
         app.var_info.set(f"Fall geladen: {SECRET[0]}")
-        app.activity.note("Fall", f"geladen: {SECRET[0]} {SECRET[6]}")
+        app.activity.note("Meldung", f"Etwas mit {SECRET[0]} {SECRET[6]}")
         (app.app_dir / "debug").mkdir(exist_ok=True)
         (app.app_dir / "debug" / "fehler.log").write_text(f'===== 2026-12-30 10:00:00 =====\nTraceback (most recent call last):\n  File "{app.app_dir}\\pages.py", line 5, in fill\nKeyError: \'x\' {SECRET[6]}\n', encoding="utf-8")
         self.settle()
@@ -84,8 +84,11 @@ class InTheTool(AppCase):
         self.settle()
         text = forai.state(app, "1.2.3", troublewin.own(app))
         self.assertTrue(text.startswith(forai.HEAD))
-        for part in ("A.R.G.U.S. 1.2.3, level Expert, language de", "Stellaris: yes", "Open: 🔎 Fehlersuche", "[🔎 Im Mod suchen]", "Window „Testplan“", "[✓  Ja, passt]", "KeyError", "Table with", "Columns: Art, Schlüssel"):
+        for part in ("A.R.G.U.S. 1.2.3, level Expert, language de", "Beta: yes", "Logs: no", "Open: 🔎 Fehlersuche", "[🔎 Im Mod suchen]", "Window „Testplan“", "[✓  Ja, passt]", "KeyError", "Table with", "Columns: Art, Schlüssel"):
             self.assertIn(part, text)
+        (app.CASES.parent / "da").mkdir()
+        app.cfg["log_dir"] = str(app.CASES.parent / "da")
+        self.assertIn("Logs: yes", forai.state(app, "1", {}))
         app.cfg["save_root"] = ""
         self.assertIn("Saves: no", forai.state(app, "1", {}))
         app.report_page.btn_step.configure(state="disabled")
