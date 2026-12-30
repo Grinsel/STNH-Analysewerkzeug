@@ -12,6 +12,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import cases as cs  # noqa: E402
 import retested  # noqa: E402
+import places  # noqa: E402
 import testplan as tp  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -146,11 +147,11 @@ class Points(unittest.TestCase):
     def test_window_place(self):
         main, left = (0, 0, 1920, 1040, True), (-1280, 0, 0, 1024, False)
         geo = "800x600+-1200+50"
-        self.assertEqual(tp.place(geo, [main, left], (700, 900)), geo)
-        self.assertEqual(tp.place(geo, [main], (700, 900)), "800x600+560+200")               # Monitor fehlt
-        self.assertEqual(tp.place("", [main], (700, 900)), "700x900+610+50")
-        self.assertEqual(tp.place("3000x2000+-9000+0", [main], (700, 900)), "1920x1000+0+0")
-        self.assertEqual(tp.place(geo, [], (700, 900)), geo)
+        self.assertEqual(places.place(geo, [main, left], (700, 900)), geo)
+        self.assertEqual(places.place(geo, [main], (700, 900)), "800x600+560+200")               # Monitor fehlt
+        self.assertEqual(places.place("", [main], (700, 900)), "700x900+610+50")
+        self.assertEqual(places.place("3000x2000+-9000+0", [main], (700, 900)), "1920x1000+0+0")
+        self.assertEqual(places.place(geo, [], (700, 900)), geo)
 
 
 class InTheTool(AppCase):
@@ -280,6 +281,8 @@ class InTheTool(AppCase):
         win.close()
         app.show_testplan()
         self.win = app._testplan
+        app.after(250, app.quit)                             # erst danach hat das Fenster seine Größe vom Öffnen
+        app.mainloop()
         again = self.open_at(int(1010 * s), int(700 * s))
         self.assertAlmostEqual(again.below.winfo_height(), high, delta=2)
         for _ in range(2):
