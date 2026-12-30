@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.263.0",
+  "datum": "30.12.2026",
+  "de": [
+   "In „Meldungen“ laufen die farbigen Schilder und die Marken der Ampel beim Rollen jetzt mit. Vorher waren sie dabei kurz weg. Lange Texte enden in ihrer Spalte mit „…“."
+  ],
+  "en": [
+   "In “Messages” the coloured labels and the marks of the traffic light now move along when you scroll. Before, they disappeared for a moment. Long texts end with “…” in their column."
+  ],
+  "fi": [
+   "”Viesteissä” värilliset kyltit ja liikennevalon merkit kulkevat nyt mukana vieritettäessä. Aiemmin ne katosivat hetkeksi. Pitkät tekstit päättyvät sarakkeessaan merkkiin ”…”."
+  ]
+ },
+ {
   "version": "1.262.0",
   "datum": "30.12.2026",
   "de": [

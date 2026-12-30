@@ -131,7 +131,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.262.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.263.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1018,7 +1018,7 @@ class App(tk.Tk):
         self.glance_box.show(self.glance_box.data)
         if hasattr(self, "cases_page"):
             self.cases_page.dots.later()
-            self.cases_page.pills.later()
+            self.cases_page.skin.later()
         self._show_mod()
         flow.renew(self)
         self._relabel_settings()

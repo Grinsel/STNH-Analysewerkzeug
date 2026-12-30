@@ -3,7 +3,6 @@ Ergebnis auf einen Blick: Was ist es? Was ist die Lösung? Was machst du jetzt?
 
   build   Angaben aus Analyse, Urteil und Gegenprüfung, ohne KI. Auch für ältere Fälle
   Box     farbiger Kasten über der Analyse
-  Dots    dieselben Farben in einer Spalte einer Tabelle
 
 Vier Stufen: grün = gefunden und bestätigt, gelb = gefunden, etwas ist offen, orange = Belege fehlen, rot = widerlegt oder abgebrochen.
 Neben der Farbe steht immer ein Zeichen und ein Wort. Der Kasten gehört zum Fall (Feld „glance“), in den Bugreport kommt er nicht.
@@ -225,93 +224,3 @@ class Box(tk.Frame):
         first = max([w.winfo_reqwidth() for w in self.body.grid_slaves(column=0)] or [0])
         for w in self.body.grid_slaves(column=2):
             w.configure(wraplength=max(200, width - first - 40))
-
-
-class Dots:
-    """Kleine farbige Marken links in einer Spalte. Eine Tabelle von Tk kann nur ganze Zeilen färben, darum liegen sie darüber.
-    Beim Scrollen sind sie weg, bis die Tabelle steht: Sie kämen sonst immer einen Augenblick zu spät und lägen auf der falschen Zeile."""
-    REST = 120                                           # Millisekunden Ruhe, dann sind sie wieder da
-
-    def __init__(self, tree: ttk.Treeview, column: str, size: int, colour):
-        """colour(Zeile) -> Farbe oder leer"""
-        self.tree, self.column, self.size, self.colour, self._job = tree, column, size, colour, None
-        self.marks: list[tk.Frame] = []
-        self.at: dict[str, tuple] = {}                       # Stand der Rollbalken
-        tree.dots = [*getattr(tree, "dots", ()), self]       # die Tabelle sagt Bescheid, wenn sich ihre Spalten verschieben
-        for name in ("yscrollcommand", "xscrollcommand"):
-            old = tree.cget(name)
-
-            def moved(*a, old=old, name=name):
-                if old:
-                    tree.tk.call(*tree.tk.splitlist(old), *a)
-                if self.at.get(name) not in (None, a):       # wirklich gescrollt, nicht nur neu gemeldet
-                    self.hide()
-                else:
-                    self.later()
-                self.at[name] = a
-            tree.configure(**{name: moved})
-        tag = f"Dots{id(self)}"
-        tree.bindtags((*tree.bindtags(), tag))
-        for seq in ("<Configure>", "<ButtonRelease-1>", "<Map>"):
-            tree.bind_class(tag, seq, lambda e: self.later())
-        first = f"DotsFirst{id(self)}"                       # vor der Tabelle selbst: Wenn sie rollt, sind die Marken schon weg
-        tree.bindtags((first, *tree.bindtags()))
-        tree.bind_class(first, "<MouseWheel>", self._wheel)
-
-    def later(self):
-        if self._job is None:
-            self._job = self.tree.after(30, self.place)
-
-    def hide(self):
-        """Sofort weg, und erst wieder da, wenn die Tabelle eine Weile steht."""
-        for m in self.marks:
-            m.place_forget()
-        if self._job is not None:
-            self.tree.after_cancel(self._job)
-        self._job = self.tree.after(self.REST, self.place)
-
-    def _wheel(self, e):
-        top, bottom = self.tree.yview()
-        if not e.state & 1 and (e.delta > 0 and top > 0 or e.delta < 0 and bottom < 1):      # am Ende der Liste rollt nichts
-            self.hide()
-
-    def place(self):
-        self._job = None
-        tree, used = self.tree, 0
-        try:
-            top, bottom = tree.identify_row(tree.winfo_height() - 2), None
-        except tk.TclError:                                  # Fenster ist schon zu
-            return
-        for row in tree.get_children():
-            box = tree.bbox(row, self.column)
-            if not box:
-                if used and bottom:                          # hinter der letzten sichtbaren Zeile
-                    break
-                continue
-            bottom = row
-            if not (colour := self.colour(row)) or box[2] < self.size * 2:
-                continue
-            if used == len(self.marks):
-                m = self.new_mark()
-                self.marks.append(m)
-            m = self.marks[used]
-            m.row = row
-            self.put(m, row, box, colour)
-            used += 1
-            if row == top:
-                break
-        for m in self.marks[used:]:
-            m.place_forget()
-
-    def new_mark(self) -> tk.Widget:
-        m = tk.Frame(self.tree, width=self.size, height=self.size)
-        m.bind("<Button-1>", lambda e: self._through(m))
-        return m
-
-    def put(self, m: tk.Widget, row: str, box: tuple, colour: str):
-        m.configure(bg=colour)
-        m.place(x=box[0] + 4, y=box[1] + (box[3] - self.size) // 2)
-
-    def _through(self, m: tk.Widget):
-        self.tree.selection_set(m.row)
-        self.tree.focus(m.row)

@@ -23,7 +23,6 @@ import bars
 import brand
 import touch
 import glance
-from glance import Dots
 
 # --------------------------------------------------------------------------
 # Farben und Formen
@@ -419,43 +418,6 @@ class Look:
         if key not in self.pills:
             self.pills[key] = tk.PhotoImage(master=self.app, data=base64.b64encode(box(width, height, height // 2 if self.form == ROUND else 0, 0, colour, colour)))
         return self.pills[key]
-
-
-class Pills(Dots):
-    """Der Status als farbiges Schild mit Wort, bei „Klassisch“ nichts. Liegt wie die Marken der Ampel über der Tabelle und läuft mit."""
-
-    def __init__(self, app, tree: ttk.Treeview, column: str, status):
-        """status(Zeile) -> (Kennwort aus PILLS, Text, wie er in der Tabelle steht)"""
-        self.app, self.status = app, status
-        super().__init__(tree, column, 1, lambda row: (pill(status(row)[0]) or ("",))[0] if app.look.modern else "")
-        tree.bind("<<TreeviewSelect>>", lambda e: self.later(), add="+")
-
-    def new_mark(self) -> tk.Label:
-        m = tk.Label(self.tree, bd=0, padx=0, pady=0, compound="center", highlightthickness=0)
-        for seq in ("<ButtonPress-1>", "<B1-Motion>", "<ButtonRelease-1>", "<ButtonPress-3>", "<Motion>", "<MouseWheel>"):
-            m.bind(seq, lambda e, seq=seq: self._pass(m, e, seq))
-        return m
-
-    def _pass(self, m: tk.Label, e, seq: str):
-        """Alles mit der Maus geht an die Tabelle darunter, auch Strg, Umschalt und der Doppelklick."""
-        more = {"delta": e.delta} if seq == "<MouseWheel>" else {}
-        self.tree.event_generate(seq, x=m.winfo_x() + e.x, y=m.winfo_y() + e.y, rootx=e.x_root, rooty=e.y_root, state=e.state, time=e.time, **more)
-
-    def put(self, m: tk.Label, row: str, box_: tuple, colour: str):
-        app, p, s = self.app, self.app.pal, self.app.scale
-        word, text = self.status(row)
-        face = tkfont.Font(self.tree, ("Segoe UI", 9, "bold"))
-        high = min(box_[3] - 2, face.metrics("linespace") + round(4 * s))
-        room = box_[2] - round(4 * s)
-        wide = min(room, max(face.measure(text) + round(18 * s), 0))
-        if face.measure(text) + round(8 * s) > wide:                         # schmale Spalte
-            while text and face.measure(text + "…") + round(8 * s) > wide:
-                text = text[:-1]
-            text += "…"
-        m.configure(image=app.look.pill(colour, wide, high), text=text, font=face, fg=pill(word)[1],
-                    bg=p["sel"] if row in self.tree.selection() else str(self.tree.tag_configure("even", "background")) if self.tree.tag_has("even", row) else p["field"], width=wide, height=box_[3] - 1)
-        middle = str(self.tree.column(self.column, "anchor")) == "center"
-        m.place(x=box_[0] + (max(0, box_[2] - wide) // 2 if middle else round(2 * s)), y=box_[1], width=wide, height=box_[3])
 
 
 # --------------------------------------------------------------------------

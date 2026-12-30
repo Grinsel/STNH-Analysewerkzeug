@@ -352,6 +352,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G267 | „Antworten“ zeigt auch Kommentare zu Vorschlägen | 1.260.0 |
 | G268 | Vergleich: Testreihenfolge, letzter Commit, fehlende Texte, Weg in den Testplan (`whatnext.py`) | 1.261.0 |
 | G265 | „Zustand für eine KI kopieren“ (`forai.py`) | 1.262.0 |
+| G264 | Schilder und Ampel laufen beim Rollen mit (`skin.py`) | 1.263.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
