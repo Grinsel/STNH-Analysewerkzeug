@@ -259,6 +259,7 @@ class Look:
         st.layout("TCombobox", [("Look.field", {"sticky": "nswe", "children": [("Combobox.downarrow", {"side": "right", "sticky": "ns"}),
                                                                                ("Combobox.padding", {"sticky": "nswe", "children": [("Combobox.textarea", {"sticky": "nswe"})]})]})])
         st.layout("TNotebook.Tab", inside("Look.tab", "Notebook.padding", "Notebook.label"))
+        st.layout("Strip.TLabel", inside("Look.tab", "Label.padding", "Label.label"))
         st.layout("Box.TFrame", [("Look.box", {"sticky": "nswe"})])
 
     # ---------- Einstellen ----------
@@ -354,7 +355,10 @@ class Look:
         s.configure("TNotebook.Tab", background=p["head"], foreground=p["muted"], padding=(14, 5),
                     bordercolor=p["border"], lightcolor=p["head"])
         s.map("TNotebook.Tab", background=[("selected", p["field"])], foreground=[("selected", p["fg"])])
-        s.configure("Big.TNotebook.Tab", font=f_bold, padding=(18, 7))
+        s.layout("Bare.TNotebook.Tab", [])                    # nur die Seiten, die Reiter darüber sind tabstrip.Strip
+        s.configure("Bare.TNotebook", tabmargins=0)
+        s.configure("Strip.TLabel", background=p["head"], foreground=p["muted"], font=f_bold, padding=(12, 7), bordercolor=p["border"], relief="flat")
+        s.map("Strip.TLabel", background=[("selected", p["field"]), ("active", p["active"])], foreground=[("selected", p["fg"])])
         s.configure("TPanedwindow", background=p["bg"])
         s.configure("Grip.TFrame", background=p["border"])
         app.column.canvas.configure(bg=p["bg"])
@@ -405,7 +409,8 @@ class Look:
         s.configure("TNotebook", bordercolor=p["bg"], lightcolor=p["bg"], darkcolor=p["bg"], tabmargins=(0, 0, 0, round(4 * k)))
         s.configure("TNotebook.Tab", padding=px(8, 3), background=p["bg"])
         s.map("TNotebook.Tab", background=[], foreground=[("selected", p["selfg"])], expand=[], padding=[], lightcolor=[])
-        s.configure("Big.TNotebook.Tab", padding=px(11, 5))
+        s.configure("Strip.TLabel", padding=px(9, 5), background=p["bg"])
+        s.map("Strip.TLabel", background=[], foreground=[("selected", p["selfg"])])
 
     # ---------- Schilder ----------
     def pill(self, colour: str, width: int, height: int) -> tk.PhotoImage:

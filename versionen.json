@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.257.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Die Reiter oben lassen sich am rechten Rand mit der Maus breiter und schmaler ziehen. Ein Doppelklick auf den Rand stellt die Breite zurück. Passen nicht alle nebeneinander, zeigen die hinteren nur ihr Symbol, der Name steht beim Mauszeiger. Abgeschnittene Namen gibt es nicht mehr."
+  ],
+  "en": [
+   "The tabs at the top can be dragged wider and narrower at their right edge. A double click on the edge resets the width. If they do not all fit, the last ones only show their symbol, and the name appears at the mouse pointer. No name is cut off any more."
+  ],
+  "fi": [
+   "Yläreunan välilehtiä voi leventää ja kaventaa vetämällä niiden oikeasta reunasta. Reunan kaksoisnapsautus palauttaa leveyden. Jos kaikki eivät mahdu, viimeiset näyttävät vain symbolinsa, ja nimi näkyy hiiren kohdalla. Nimiä ei enää katkaista."
+  ]
+ },
+ {
   "version": "1.256.0",
   "datum": "30.12.2026",
   "de": [

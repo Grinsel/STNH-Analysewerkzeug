@@ -346,6 +346,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G255 | Berichte aus Discord am eigenen Namen dort erkennen | 1.254.0 |
 | G262 | Gelöschte Berichte erkennen und eigene Gruppe in „Abgleichen“ (`vanished.py`) | 1.255.0 |
 | G256 | Discord abschaltbar (`outlets.py`), Vorgabe an | 1.256.0 |
+| G257 | Reiter ziehen, im schmalen Fenster nur Symbole (`tabstrip.py`) | 1.257.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

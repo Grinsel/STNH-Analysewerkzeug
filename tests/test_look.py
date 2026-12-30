@@ -81,7 +81,7 @@ class InTheTool(AppCase):
     def state(self):
         """Alles, was „Klassisch“ ausmacht."""
         st = self.app.style
-        names = ("TButton", "Accent.TButton", "TMenubutton", "TEntry", "TCombobox", "TNotebook", "TNotebook.Tab", "Big.TNotebook.Tab", "Treeview", "Treeview.Heading", "NextStep.TLabel", "Touch.TButton", "Small.TButton")
+        names = ("TButton", "Accent.TButton", "TMenubutton", "TEntry", "TCombobox", "TNotebook", "TNotebook.Tab", "Strip.TLabel", "Treeview", "Treeview.Heading", "NextStep.TLabel", "Touch.TButton", "Small.TButton")
         opts = ("background", "foreground", "bordercolor", "lightcolor", "darkcolor", "padding", "relief", "fieldbackground", "arrowcolor", "tabmargins")
         return st.theme_use(), {n: ([str(st.lookup(n, o)) for o in opts], str(st.layout(n)), str(st.map(n))) for n in names}
 
