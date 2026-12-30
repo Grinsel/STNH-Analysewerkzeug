@@ -24,7 +24,6 @@ from appcase import AppCase  # noqa: E402
 OUT = ("Schließen", "Abbrechen", "Fertig", "Nein", "So lassen")
 # Ohne einen dieser Knöpfe, mit Grund
 WITHOUT = {
-    "batch.Batch": "der Knopf „Nach diesem Fall anhalten“ wird am Ende zu „Schließen“",
     "refuse.Note": "Hinweiszettel, geht nach ein paar Sekunden oder mit einem Klick von selbst zu",
     "stepkeys.StepKeys._show_bubble": "kleine Blase neben der Maus, geht von selbst zu",
     "suggestbox.Box.show": "Liste unter einem Eingabefeld",
