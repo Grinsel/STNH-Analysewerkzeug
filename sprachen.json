@@ -14470,5 +14470,13 @@
  "Deine Änderungen an diesem Punkt verwerfen?": {
   "en": "Discard your changes to this point?",
   "fi": "Hylätäänkö tähän kohtaan tekemäsi muutokset?"
+ },
+ "Dein Name in Discord": {
+  "en": "Your name on Discord",
+  "fi": "Nimesi Discordissa"
+ },
+ "Ältere Berichte stehen unter diesem Namen im Berichte-Repo. Trägst du ihn ein, erkennt das Werkzeug sie als deine. Der Name geht nirgends hinaus.": {
+  "en": "Older reports are in the reports repo under this name. If you enter it, the tool recognises them as yours. The name is not sent anywhere.",
+  "fi": "Vanhemmat raportit ovat raporttirepossa tällä nimellä. Jos kirjoitat sen tähän, työkalu tunnistaa ne omiksesi. Nimeä ei lähetetä minnekään."
  }
 }

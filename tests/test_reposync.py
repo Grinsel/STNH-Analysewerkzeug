@@ -117,6 +117,14 @@ class Rules(unittest.TestCase):
         self.assertEqual((rows, when[:10]), ([], "26.12.2026"))
 
 
+class FromDiscord(unittest.TestCase):
+    def test_the_store_knows_which_reports_were_taken_over(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = rs.Store(Path(d) / "x" / "repo.json")
+            s.take([row(1) | {"bot": True}, row(2) | {"bot": False}, row(3) | {"bot": "true"}], "")
+            self.assertEqual({v["no"]: v.get("bot") for v in rs.Store(s.file).links.values()}, {1: True, 2: None, 3: None})
+
+
 class NoAnswers(unittest.TestCase):
     def test_an_empty_list_explains_itself(self):
         said = lambda by, team=True: {"by": by, "team": team, "text": "ok", "date": "2026-12-20"}

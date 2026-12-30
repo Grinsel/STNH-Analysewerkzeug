@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.254.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Ältere Berichte aus Discord erkennt das Werkzeug als deine, wenn du unter ⚙ Einstellungen, „Meldungen“ deinen Namen in Discord einträgst. Vorher fragte es dort, ob der Bericht von jemand anderem ist."
+  ],
+  "en": [
+   "The tool recognises older reports from Discord as yours if you enter your Discord name under ⚙ Settings, “Messages”. Before, it asked there whether the report was someone else's."
+  ],
+  "fi": [
+   "Työkalu tunnistaa vanhemmat Discord-raportit omiksesi, jos kirjoitat Discord-nimesi kohtaan ⚙ Asetukset, ”Viestit”. Aiemmin se kysyi, onko raportti jonkun muun."
+  ]
+ },
+ {
   "version": "1.253.0",
   "datum": "30.12.2026",
   "de": [

@@ -30,6 +30,7 @@ import role
 import sample
 import standfolder
 import tags
+import whose
 import wrongtext
 import zoom
 from lang import tr
@@ -549,6 +550,13 @@ class Settings(tk.Toplevel):
         self.var_repo = self._switch(page, "Beim Start nach neuen Meldungen sehen", "Liest still die öffentliche Seite des Berichte-Repos und schickt nichts. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.", autosync.START)
         self.every = autosync.Choice(self.item(page, "Danach wieder nachsehen, alle", "Während einer Analyse wartet das Werkzeug damit. In deine Fälle kommt erst etwas, wenn du auf „🔄 Abgleichen“ klickst."), app)
         self.every.pack()
+        place = self.item(page, "Dein Name in Discord", "Ältere Berichte stehen unter diesem Namen im Berichte-Repo. Trägst du ihn ein, erkennt das Werkzeug sie als deine. Der Name geht nirgends hinaus.")
+        self.var_nick = tk.StringVar(self, str(app.cfg.get(whose.NICK) or ""))
+        e = ttk.Entry(place, textvariable=self.var_nick, width=26)
+        e.log_name = "Dein Name in Discord"
+        e.pack()
+        for ev in ("<Return>", "<FocusOut>"):
+            e.bind(ev, lambda _: self._nick())
         place = self.item(page, "Tags im Bug-Forum", "Mit Komma getrennt. Schon vergebene Tags in deinen Fällen bleiben.", under=True)
         self.var_tags = tk.StringVar(self, ", ".join(tags.names(app.cfg)))
         ttk.Button(place, text="Standard", command=lambda: (self.var_tags.set(", ".join(tags.DEFAULT)), self._tags())).pack(side="right", padx=(6, 0))
@@ -557,6 +565,11 @@ class Settings(tk.Toplevel):
         e.pack(side="left", fill="x", expand=True)
         for ev in ("<Return>", "<FocusOut>"):
             e.bind(ev, lambda _: self._tags())
+
+    def _nick(self):
+        if (now := " ".join(self.var_nick.get().split())[:60]) != str(self.app.cfg.get(whose.NICK) or ""):
+            self.app.set_option(whose.NICK, now)
+            self.app.report_page.show_repo()
 
     def _page_care(self, page):
         app = self.app
@@ -735,4 +748,5 @@ class Settings(tk.Toplevel):
         for key in self.rows:                               # auch das Feld, in dem der Mauszeiger noch steht
             self.apply(key)
         self._tags()
+        self._nick()
         self.destroy()
