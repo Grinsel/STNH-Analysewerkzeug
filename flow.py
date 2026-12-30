@@ -238,7 +238,7 @@ class Wrap(Calm):
                 x += gap - self.line
             y += high + self.line
         high = y - self.line + top + bottom
-        if int(row.cget("height") or 0) != high or row.winfo_reqheight() != high:      # war die Reihe zwischendurch wieder gewöhnlich gepackt, gilt noch deren Höhe
+        if first or int(row.cget("height") or 0) != high:      # first: Die Reihe war zwischendurch gewöhnlich gepackt, dann gilt noch deren Höhe
             row.configure(height=high)
 
 
