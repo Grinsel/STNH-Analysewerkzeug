@@ -11,8 +11,8 @@ import tkinter as tk
 from tkinter import font as tkfont
 from tkinter import ttk
 
-WIDE, HIGH = 200, 80                             # so viel bleibt von einem Teil wenigstens übrig, bei Vergrößerung 1
-STEPS = ((3, 2), (2, 2), (1, 2), (1, 1))         # Zeilen je Tabelle und je Textfeld, die immer zu sehen sind. Passt das nicht, die nächste Stufe
+WIDE, HIGH = 300, 80                             # so viel bleibt von einem Teil wenigstens übrig, bei Vergrößerung 1
+STEPS = ((3, 2), (2, 2), (2, 1), (1, 1))         # Zeilen je Tabelle und je Textfeld, die immer zu sehen sind. Passt das nicht, die nächste Stufe
 
 
 def _pad(v) -> int:
