@@ -199,6 +199,16 @@ def last_entries(f: Path, count: int = 3, limit: int = 6000) -> str:
     return "\n\n".join(cut(p) for p in parts[-count:])
 
 
+def since(f: Path, began: str) -> list[tuple[str, str]]:
+    """(Zeit, Eintrag) für alles ab began („2026-12-30 13:22:09“), älteste zuerst."""
+    try:
+        parts = [p.strip() for p in ENTRY.split(f.read_text(encoding="utf-8", errors="replace")) if p.strip()]
+    except OSError:
+        return []
+    out = [(m[1], p) for p in parts if (m := re.match(r"=*\s*(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)", p))]
+    return [(when, p) for when, p in out if when >= began]
+
+
 def clean(text: str, app_dir: Path) -> str:
     """Werkzeugordner und Benutzernamen aus den Pfaden nehmen."""
     for d in {str(app_dir), str(app_dir).replace("\\", "/"), str(app_dir).replace("\\", "\\\\")}:

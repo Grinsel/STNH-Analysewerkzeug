@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.272.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Debug-Verlauf: „Zeigen: Fehler“ zeigt nur, was im Werkzeug schiefging, mit den Einzelheiten darunter und ohne deinen Namen. Ist etwas schiefgegangen, führt der rote Knopf gleich dorthin.",
+   "„Zustand für eine KI kopieren“ hat einen Knopf zum Debug-Verlauf.",
+   "Im Protokoll stehen die Schalter der Einstellungen jetzt mit Namen."
+  ],
+  "en": [
+   "Debug log: “Show: Error” lists only what went wrong in the tool, with the details below and without your name. If something has gone wrong, the red button takes you straight there.",
+   "“Copy state for an AI” has a button that opens the debug log.",
+   "The log now names the switches in the settings."
+  ],
+  "fi": [
+   "Virheenjäljitysloki: ”Näytä: Virhe” näyttää vain sen, mikä työkalussa meni vikaan, yksityiskohtineen ja ilman nimeäsi. Jos jokin on mennyt vikaan, punainen painike vie suoraan sinne.",
+   "”Kopioi tila tekoälylle” -ikkunassa on painike, joka avaa virheenjäljityslokin.",
+   "Lokissa asetusten kytkimillä on nyt nimet."
+  ]
+ },
+ {
   "version": "1.271.0",
   "datum": "30.12.2026",
   "de": [

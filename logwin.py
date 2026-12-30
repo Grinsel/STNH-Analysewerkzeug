@@ -19,11 +19,27 @@ from cases import private
 from lang import tr
 from tips import tip
 
-# Auswahl -> Arten im Protokoll. Fehler und der Start stehen bei „alles“, Fehler außerdem in jeder Auswahl.
-KINDS = {"alles": (), "Bedienung": ("Knopf", "Haken", "Auswahl", "Zeilen", "Taste", "Reiter", "Eingabe", "Schritt"),
+# Auswahl -> Arten im Protokoll. Unter „Fehler“ stehen dazu die Einzelheiten aus debug/fehler.log. Fehler und der Start stehen bei „alles“, Fehler außerdem in jeder Auswahl.
+KINDS = {"alles": (), "Fehler": ("FEHLER",), "Bedienung": ("Knopf", "Haken", "Auswahl", "Zeilen", "Taste", "Reiter", "Eingabe", "Schritt"),
          "Fenster und Rückfragen": ("Fenster", "Antwort"), "Fall": ("Fall", "Testplan"), "KI": ("KI",), "Listen": ("Liste",),
          "Meldungen": ("Meldung",), "Spiel": ("Spiel",)}
 ERROR = "FEHLER"
+NOTHING = "In diesem Lauf ist im Werkzeug nichts schiefgegangen."
+
+
+def _details(lines: list[str], entries: list[tuple[str, str]]) -> str:
+    """Unter jeder Zeile mit FEHLER, was in debug/fehler.log dazu steht. Beide haben nur die Uhrzeit gemeinsam. Was zu keiner Zeile passt, kommt ans Ende."""
+    def seconds(clock: str) -> int:
+        h, m, s = (int(x) for x in clock.split(":"))
+        return h * 3600 + m * 60 + s
+    left, out = list(entries), []
+    for line in lines:
+        out.append(line)
+        got = next((e for e in left if abs(seconds(e[0][11:]) - seconds(line[:8])) <= 1), None)
+        if got:
+            left.remove(got)
+            out += [f"    {x}" for x in got[1].splitlines()] + [""]
+    return "\n".join([*out, *(x for _, text in left for x in (*text.splitlines(), ""))]).rstrip("\n")
 
 
 def wanted(choice: str, kind: str) -> bool:
@@ -134,10 +150,32 @@ class Trace(Window):
         self.btn_crash = tip(ttk.Button(self.row, text="🛠 Problem melden …", command=app.show_trouble), "Für Fehler im Werkzeug selbst, nicht in der Mod")
         self.btn_crash.pack(side="right")
         self.txt.tag_configure("bad", foreground=app.pal["bad"])
-        self.seen = 0
+        self.seen, self._again, self.bad = 0, False, []
+
+    def errors(self):
+        """Gleich zu den Fehlern."""
+        self.cmb.current(list(KINDS).index("Fehler"))
+        self.refill()
+
+    def _errors(self, new: list[str]):
+        """Nur Fehler, mit Einzelheiten und geschwärzt wie beim Melden. Der Eintrag in fehler.log entsteht einen Augenblick nach der Zeile, darum danach noch einmal."""
+        import crash
+        import trouble
+        import troublewin
+        if not new and not self._again:
+            return
+        self.bad += new
+        self._again = bool(new)
+        said = trouble.scrub(_details(self.bad, crash.since(self.app.journal.base / "fehler.log", self.app.activity.began)), **troublewin.own(self.app)) or tr(NOTHING)
+        if said != self.txt.get("1.0", "end-1c"):
+            self.write(said, "1.0")
+        self.txt.tag_configure("bad", foreground=self.app.pal["bad"])
+        for n, line in enumerate(said.split("\n"), 1):
+            if line[14:].startswith(ERROR):
+                self.txt.tag_add("bad", f"{n}.0", f"{n}.end")
 
     def refill(self):
-        self.seen = 0
+        self.seen, self._again, self.bad = 0, True, []
         self.txt.configure(state="normal")
         self.txt.delete("1.0", "end")
         self.txt.configure(state="disabled")
@@ -148,6 +186,9 @@ class Trace(Window):
         self.btn_crash.configure(style="Accent.TButton" if self.app.tool_failed else "TButton")
         choice = list(KINDS)[max(0, self.cmb.current())]
         got, self.seen = self.app.activity.since(self.seen)
+        if choice == "Fehler":
+            self._errors([line.rstrip("\n") for kind, line in got if kind == ERROR])
+            return
         rows = [private(line).rstrip("\n") for kind, line in got if wanted(choice, kind)]
         if not rows:
             return
@@ -178,6 +219,14 @@ def _listed(app) -> list[str]:
 def _remember(app, key: str, on: bool):
     app.cfg["log_windows"] = [k for k in WINDOWS if (on if k == key else k in _listed(app))]
     app.save_cfg()
+
+
+def trace(app) -> Window:
+    """Der Debug-Verlauf. Ist etwas schiefgegangen, gleich die Fehler."""
+    win = show(app, "trace")
+    if app.tool_failed:
+        win.errors()
+    return win
 
 
 def show(app, key: str) -> Window:

@@ -131,7 +131,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.271.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.272.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1165,7 +1165,7 @@ class App(tk.Tk):
         logf.pack(side="bottom", fill="x")
         self.log_windows: dict[str, logwin.Window] = {}
         self.tool_failed = False                             # Programmfehler in diesem Lauf: der Knopf fällt auf
-        self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "trace")),
+        self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.trace(self)),
                              "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden")
         self.btn_trace.pack(side="right")
         tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),

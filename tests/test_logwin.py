@@ -130,6 +130,47 @@ class Windows(AppCase):
         self.assertTrue(any("kaputt" in t.get("1.0", "end") for t in app.texts if t.winfo_toplevel() is report))
 
 
+    def test_only_errors_with_their_details(self):
+        app = self.app
+        app.activity.note("Knopf", "KNOPFTEXT")
+        app.journal.base.mkdir(parents=True, exist_ok=True)
+        (app.journal.base / "fehler.log").write_text("\n=== 2020-01-01 10:00:00  Version 1, Fall -\nALTER LAUF\n", encoding="utf-8")
+        win = logwin.show(app, "trace")
+        win.errors()
+        self.assertEqual(text(win), logwin.NOTHING)
+        try:
+            raise ValueError(r"kaputt in C:\Users\Maxine\Documents\x.txt")
+        except ValueError as exc:
+            app.report_callback_exception(type(exc), exc, exc.__traceback__)
+        app.activity.note(logwin.ERROR, "ohne Eintrag")
+        win.update_text()
+        win.update_text()
+        said = text(win)
+        self.assertIn("Traceback", said)
+        self.assertIn("ohne Eintrag", said)
+        for bad in ("KNOPFTEXT", "ALTER LAUF", "Maxine"):
+            self.assertNotIn(bad, said)
+        first = said.split("\n")[0]
+        self.assertTrue(first[14:].startswith(logwin.ERROR) and said.split("\n")[1].startswith("    "), said[:300])
+        win.cmb.current(0)
+        win.refill()
+        self.assertIn("KNOPFTEXT", text(win))
+        app.btn_trace.invoke()                               # der rote Knopf führt gleich dorthin
+        self.assertEqual((win.cmb.current(), "KNOPFTEXT" in text(win)), (list(logwin.KINDS).index("Fehler"), False))
+
+    def test_the_button_without_a_failure(self):
+        app = self.app
+        app.btn_trace.invoke()
+        self.assertEqual(app.log_windows["trace"].cmb.current(), 0)
+
+
+class Details(unittest.TestCase):
+    def test_each_below_its_line(self):
+        lines = ["13:22:09.100  FEHLER      a", "13:25:00.000  FEHLER      b"]
+        entries = [("2026-12-30 13:22:10", "=== A\nzwei"), ("2026-12-30 14:00:00", "=== ALLEIN")]
+        self.assertEqual(logwin._details(lines, entries).split("\n"), [lines[0], "    === A", "    zwei", "", lines[1], "=== ALLEIN"])
+
+
 class Since(unittest.TestCase):
     def test_only_new_lines(self):
         import tempfile

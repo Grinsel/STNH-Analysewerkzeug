@@ -15030,5 +15030,13 @@
  "Browser": {
   "en": "Browser",
   "fi": "Selain"
+ },
+ "In diesem Lauf ist im Werkzeug nichts schiefgegangen.": {
+  "en": "Nothing has gone wrong in the tool during this run.",
+  "fi": "Työkalussa ei ole mennyt mitään vikaan tämän käynnistyksen aikana."
+ },
+ "Debug-Verlauf öffnen": {
+  "en": "Open debug log",
+  "fi": "Avaa virheenjäljitysloki"
  }
 }
