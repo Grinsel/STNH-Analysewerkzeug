@@ -356,7 +356,7 @@ class Look:
         s.map("TNotebook.Tab", background=[("selected", p["field"])], foreground=[("selected", p["fg"])])
         s.layout("Bare.TNotebook.Tab", [])                    # nur die Seiten, die Reiter darüber sind tabstrip.Strip
         s.configure("Bare.TNotebook", tabmargins=0)
-        s.configure("Strip.TLabel", background=p["head"], foreground=p["muted"], font=f_bold, padding=(12, 7), bordercolor=p["border"], relief="flat")
+        s.configure("Strip.TLabel", background=p["head"], foreground=p["muted"], font=f_bold, padding=(12, 4), bordercolor=p["border"], relief="flat")
         s.map("Strip.TLabel", background=[("selected", p["field"]), ("active", p["active"])], foreground=[("selected", p["fg"])])
         s.configure("TPanedwindow", background=p["bg"])
         s.configure("Grip.TFrame", background=p["border"])
