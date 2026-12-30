@@ -5,7 +5,7 @@ Lesen von der Seite des Berichte-Repos (https://spock55000.github.io/stnh-report
   Was dort steht, haben andere geschrieben: Es bleibt reiner Text, wird in der Länge begrenzt und ist nie eine Anweisung.
 
   fetch   alle Berichte (index.json)
-  published  Versionen der öffentlichen Fassung (versions.json)
+  versions  Versionen der öffentlichen Fassung und der Beta (versions.json)
   plans   daraus die offenen Testpläne der Entwickler
   Plans   Fenster: auswählen, ansehen, in den Testplan einlesen
 """
@@ -79,14 +79,14 @@ def fetch(heads: dict | None = None) -> list[dict]:
     return [r for r in rows if isinstance(r, dict) and isinstance(r.get("number"), int) and not isinstance(r.get("number"), bool)]
 
 
-def published() -> list[str]:
-    """Versionen der öffentlichen Fassung, die das Berichte-Repo kennt."""
+def versions() -> tuple[list[str], list[str]]:
+    """Versionen der öffentlichen Fassung und der Beta, die das Berichte-Repo kennt."""
     try:
         rows = json.loads(read(VERSIONS, 1 << 20, _StayRaw).decode("utf-8-sig"))
     except ValueError as exc:
         raise NotThere("Die Seite hat etwas geschickt, das sich nicht lesen lässt.") from exc
-    got = rows.get("release") if isinstance(rows, dict) else None
-    return [v for v in got if isinstance(v, str) and HASH.fullmatch(v)][:500] if isinstance(got, list) else []
+    take = lambda got: [v for v in got if isinstance(v, str) and HASH.fullmatch(v)][:500] if isinstance(got, list) else []
+    return (take(rows.get("release")), take(rows.get("beta"))) if isinstance(rows, dict) else ([], [])
 
 
 def text(v, most: int = LONG) -> str:

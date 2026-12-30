@@ -14366,5 +14366,105 @@
  "Zurück zum ganzen Text der Fundstellen, dorthin, wo du zuletzt gelesen hast. Esc tut dasselbe.": {
   "en": "Back to the whole text of the matches, to where you were reading last. Esc does the same.",
   "fi": "Takaisin löytöjen koko tekstiin, siihen kohtaan, jota viimeksi luit. Esc tekee saman."
+ },
+ "Veröffentlichte Fassung": {
+  "en": "Published version",
+  "fi": "Julkaistu versio"
+ },
+ "Unbekannt": {
+  "en": "Unknown",
+  "fi": "Tuntematon"
+ },
+ "Letzter Stand": {
+  "en": "Last change",
+  "fi": "Viimeisin tila"
+ },
+ "✓ Übernehmen": {
+  "en": "✓ Apply",
+  "fi": "✓ Ota käyttöön"
+ },
+ "↻ Neu suchen": {
+  "en": "↻ Search again",
+  "fi": "↻ Etsi uudelleen"
+ },
+ "Nicht benutzen": {
+  "en": "Do not use",
+  "fi": "Älä käytä"
+ },
+ "Bitte wählen": {
+  "en": "Please choose",
+  "fi": "Valitse"
+ },
+ "Der markierte Ordner ist:": {
+  "en": "The selected folder is:",
+  "fi": "Valittu kansio on:"
+ },
+ "Der markierte Ordner ist": {
+  "en": "The selected folder is",
+  "fi": "Valittu kansio on"
+ },
+ "Gefundene Ordner der Mod": {
+  "en": "Mod folders found",
+  "fi": "Löydetyt modikansiot"
+ },
+ "Zeigt alle Kopien von STNH auf diesem PC, mit einem Vorschlag, was sie sind.": {
+  "en": "Shows all copies of STNH on this PC, with a suggestion of what they are.",
+  "fi": "Näyttää kaikki tämän tietokoneen STNH-kopiot ja ehdottaa, mitä ne ovat."
+ },
+ "🔍 Ansehen …": {
+  "en": "🔍 Show …",
+  "fi": "🔍 Näytä …"
+ },
+ "Diese Kopien von STNH liegen auf deinem PC. Bitte sieh nach, ob der Vorschlag stimmt. Aus der veröffentlichten Fassung und der Beta entstehen Berichte. Der Entwicklungsstand ist nicht öffentlich, er dient nur zum Vergleichen.": {
+  "en": "These copies of STNH are on your PC. Please check whether the suggestion is right. Reports are made from the published version and the beta. The development state is not public, it is only used for comparing.",
+  "fi": "Nämä STNH-kopiot ovat tietokoneellasi. Tarkista, pitääkö ehdotus paikkansa. Raportit tehdään julkaistusta versiosta ja betasta. Kehitysversio ei ole julkinen, sitä käytetään vain vertailuun."
+ },
+ "Nichts gefunden. Den Ordner kannst du unter ⚙ Einstellungen, „Ordner“ selbst wählen.": {
+  "en": "Nothing found. You can choose the folder yourself under ⚙ Settings, “Folders”.",
+  "fi": "Mitään ei löytynyt. Voit valita kansion itse kohdassa ⚙ Asetukset, ”Kansiot”."
+ },
+ "Zwei Ordner sind als „{}“ eingetragen. Bitte stelle einen davon auf „Nicht benutzen“.": {
+  "en": "Two folders are entered as “{}”. Please set one of them to “Do not use”.",
+  "fi": "Kaksi kansiota on merkitty: ”{}”. Aseta toinen niistä tilaan ”Älä käytä”."
+ },
+ "So steht es in deinen Einstellungen.": {
+  "en": "That is what your settings say.",
+  "fi": "Näin lukee asetuksissasi."
+ },
+ "So hast du es selbst festgelegt.": {
+  "en": "You decided this yourself.",
+  "fi": "Olet itse määrittänyt näin."
+ },
+ "Liegt im Workshop von Steam.": {
+  "en": "It is in the Steam Workshop.",
+  "fi": "Sijaitsee Steamin Workshopissa."
+ },
+ "Jeder Stand im Git-Verlauf ist mit einer Version der Mod beschriftet, so sieht die Beta aus.": {
+  "en": "Every state in the Git history is labelled with a version of the mod, that is what the beta looks like.",
+  "fi": "Jokainen Git-historian tila on nimetty modin versiolla, tältä beta näyttää."
+ },
+ "Der Git-Verlauf ist nicht lesbar.": {
+  "en": "The Git history cannot be read.",
+  "fi": "Git-historiaa ei voi lukea."
+ },
+ "Der Git-Verlauf sieht nach laufender Arbeit aus, nicht nach der Beta.": {
+  "en": "The Git history looks like ongoing work, not like the beta.",
+  "fi": "Git-historia näyttää keskeneräiseltä työltä, ei betalta."
+ },
+ "Diese Version ist veröffentlicht.": {
+  "en": "This version is published.",
+  "fi": "Tämä versio on julkaistu."
+ },
+ "Diese Version ist als Beta bekannt.": {
+  "en": "This version is known as a beta.",
+  "fi": "Tämä versio tunnetaan betana."
+ },
+ "Der Ordner gehört zum Eintrag im Workshop, die Version ist aber noch nicht als veröffentlicht bekannt.": {
+  "en": "The folder belongs to the Workshop entry, but the version is not yet known as published.",
+  "fi": "Kansio kuuluu Workshop-kohteeseen, mutta versiota ei vielä tunneta julkaistuna."
+ },
+ "Weder Git-Verlauf noch Version verraten, was es ist.": {
+  "en": "Neither the Git history nor the version tells what it is.",
+  "fi": "Git-historia tai versio ei kerro, mikä se on."
  }
 }

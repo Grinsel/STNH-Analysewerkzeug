@@ -19,6 +19,7 @@ import costs
 import debugclean
 import editors
 import flow
+import foldersfound
 import lang
 import locate
 import look
@@ -294,6 +295,8 @@ class Settings(tk.Toplevel):
             for ev in ("<Return>", "<FocusOut>"):
                 e.bind(ev, lambda _, k=key: self.apply(k))
             self.rows[key] = (var, mark, sub)
+        place = self.item(page, "Gefundene Ordner der Mod", "Zeigt alle Kopien von STNH auf diesem PC, mit einem Vorschlag, was sie sind.")
+        ttk.Button(place, text="🔍 Ansehen …", command=lambda: foldersfound.show(app)).pack()
         app._wrapped(ttk.Label(self.dev, style="Muted.TLabel", text="Beide sind nicht öffentlich. Ihr Inhalt kommt in keinen Bericht, und Texte mit Namen oder Adresse des Entwicklungsstands schickt das Werkzeug nicht ab.")).pack(fill="x", pady=(0, 8))
         ttk.Frame(self.at_dev, height=1).pack()              # sonst behielte der leere Platz seine alte Höhe
         self.at_dev.pack(fill="x")

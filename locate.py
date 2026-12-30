@@ -3,7 +3,8 @@ Stellaris, STNH (Beta und öffentliche Fassung) und die Dokumente selbst finden 
 
   documents   Ordner „Dokumente“, auch wenn OneDrive oder der Benutzer ihn verlegt hat
   game        Stellaris in allen Steam-Bibliotheken
-  editions    STNH: die Beta (eigene Kopie) und die öffentliche Fassung aus dem Steam-Workshop
+  candidates  alle Ordner, in denen STNH liegt. Was davon was ist, sagt whichmod
+  editions    STNH: die Beta (eigene Kopie) und die öffentliche Fassung. Nur, was feststeht
   edition     Welche der beiden ist das? Entschieden wird das nur am Ordner
 """
 from __future__ import annotations
@@ -11,6 +12,8 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+
+import whichmod
 
 
 def _registry(path: str, name: str) -> str:
@@ -116,8 +119,8 @@ def choose(rows) -> None:
     chosen.update({str(k): v for k, v in rows.items() if v in (BETA, PUBLIC)} if isinstance(rows, dict) else {})
 
 
-def editions(stellaris_docs: list[Path]) -> dict[str, Path]:
-    """Gefundene Fassungen von STNH: „beta“ und „public“."""
+def candidates(stellaris_docs: list[Path]) -> list[Path]:
+    """Alle Ordner, in denen STNH liegt: im Ordner „mod“, dort eingetragen oder im Workshop. Auf anderen Rechnern sucht es nicht."""
     found = []
     for docs in stellaris_docs:
         folder = docs / "mod"
@@ -127,22 +130,24 @@ def editions(stellaris_docs: list[Path]) -> dict[str, Path]:
                 m = re.search(r'^\s*path\s*=\s*"([^"]+)"', f.read_text(encoding="utf-8-sig", errors="replace"), re.M)
             except OSError:
                 continue
-            if m:
-                dirs.append(Path(m.group(1)) if Path(m.group(1)).is_absolute() else docs / m.group(1))
+            if m and not whichmod.far(d := Path(m.group(1)) if Path(m.group(1)).is_absolute() else docs / m.group(1)):
+                dirs.append(d)
         found += [d for d in dict.fromkeys(dirs) if is_mod(d)]
     found += [d for lib in steam_libraries() if is_mod(d := lib / WORKSHOP)]
-    out = {}
-    for ed in (BETA, PUBLIC):                               # die Beta kommt über Git
-        own = [d for d in found if edition(d) == ed]
-        if own:
-            out[ed] = min(own, key=lambda d: (not (d / ".git").is_dir(), len(d.as_posix())))
-    return out
+    return list({key(d): d for d in reversed(found)}.values())[::-1]
+
+
+def editions(stellaris_docs: list[Path]) -> dict[str, Path]:
+    """Gefundene Fassungen von STNH: „beta“ und „public“. Was nicht sicher ist, fehlt hier, vor allem ein Entwicklungsstand. Bei mehreren gilt die mit Git-Verlauf, dann die mit dem kürzeren Pfad."""
+    rows = whichmod.look(stellaris_docs)
+    return {ed: min(own, key=lambda d: (not (d / ".git").is_dir(), len(d.as_posix()))) for ed in (BETA, PUBLIC) if (own := whichmod.sure(rows, ed))}
 
 
 def mod(stellaris_docs: list[Path]) -> Path | None:
-    """Ohne eigene Wahl gilt die Beta, sonst die öffentliche Fassung."""
-    got = editions(stellaris_docs)
-    return got.get(BETA) or got.get(PUBLIC)
+    """Ohne eigene Wahl gilt die Beta, sonst die öffentliche Fassung. Liegen zwei Kopien der Beta da, sagt der Mensch, welche."""
+    rows = whichmod.look(stellaris_docs)
+    beta, public = whichmod.sure(rows, BETA), whichmod.sure(rows, PUBLIC)
+    return beta[0] if len(beta) == 1 else public[0] if public else None
 
 
 def mods_dir(mod_root: Path) -> Path:
@@ -178,16 +183,18 @@ def fits(game_version: str, mod_for: str) -> bool:
     return have[:len(want)] == want
 
 
-def settings(cfg: dict) -> dict[str, str]:
+def settings(cfg: dict) -> dict:
     """Nur die Pfade, die in cfg nicht stimmen und gefunden wurden."""
     out: dict[str, str] = {}
     docs = documents()
     if not (Path(cfg.get("mod_root") or "?") / "localisation").is_dir() and (m := mod(docs)):
         out["mod_root"] = str(m)
+        if whichmod.judge(m).kind == PUBLIC != edition(m):    # die veröffentlichte Fassung im Ordner „mod“: Nach dem Ort allein gälte sie als Beta
+            out["edition_of"] = (cfg.get("edition_of") or {}) | {key(m): PUBLIC}
     if not Path(cfg.get("game_root") or "?").is_dir() and (g := game()):
         out["game_root"] = str(g)
     if docs:
-        for key, sub in (("log_dir", "logs"), ("save_root", "save games")):
-            if not Path(cfg.get(key) or "?").is_dir() and (docs[0] / sub).is_dir():
-                out[key] = str(docs[0] / sub)
+        for name, sub in (("log_dir", "logs"), ("save_root", "save games")):
+            if not Path(cfg.get(name) or "?").is_dir() and (docs[0] / sub).is_dir():
+                out[name] = str(docs[0] / sub)
     return out

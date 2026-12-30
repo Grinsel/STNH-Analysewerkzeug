@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.252.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Das Werkzeug zeigt alle Kopien der Mod auf deinem PC, mit einem Vorschlag, was sie sind: veröffentlichte Fassung, Beta, zum Veröffentlichen oder Entwicklungsstand. Du findest sie unter ⚙ Einstellungen, „Ordner“. Beim ersten Start fragt es nur, wenn etwas nicht eindeutig ist.",
+   "Ein Entwicklungsstand gilt nie mehr von selbst als Beta, auch nicht im üblichen Ordner der Mod. Im Zweifel fragt das Werkzeug."
+  ],
+  "en": [
+   "The tool shows all copies of the mod on your PC, with a suggestion of what they are: published version, beta, for publishing or development state. You find them under ⚙ Settings, “Folders”. On the first start it only asks if something is not clear.",
+   "A development state never counts as the beta by itself any more, not even in the usual folder of the mod. If in doubt, the tool asks."
+  ],
+  "fi": [
+   "Työkalu näyttää kaikki tietokoneesi modikopiot ja ehdottaa, mitä ne ovat: julkaistu versio, beta, julkaistava tai kehitysversio. Ne löytyvät kohdasta ⚙ Asetukset, ”Kansiot”. Ensimmäisellä käynnistyksellä se kysyy vain, jos jokin on epäselvää.",
+   "Kehitysversiota ei enää koskaan pidetä itsestään betana, ei edes modin tavallisessa kansiossa. Epäselvissä tapauksissa työkalu kysyy."
+  ]
+ },
+ {
   "version": "1.251.0",
   "datum": "30.12.2026",
   "de": [

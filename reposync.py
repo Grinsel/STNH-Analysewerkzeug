@@ -30,6 +30,7 @@ import places
 import pullcase
 import signin
 import tags
+import whichmod
 from lang import num, tr
 from tips import tip
 
@@ -218,6 +219,7 @@ class Store:
         self.links = {str(k): v for k, v in part("links").items() if isinstance(v, dict) and isinstance(v.get("no"), int)}      # Link -> {no, who, title, names}
         self.decided = {str(k): v for k, v in part("decided").items() if isinstance(v, dict)}
         self.when = str(d.get("when") or "")
+        self.tested = [v for v in d.get("tested") or [] if isinstance(v, str)] if isinstance(d.get("tested"), list) else []      # Versionen der Beta
         self.published = [v for v in d.get("published") or [] if isinstance(v, str)] if isinstance(d.get("published"), list) else []      # Versionen der öffentlichen Fassung
         self.me = str(d.get("me") or "")                     # Name bei GitHub von der letzten Anmeldung, damit eigene Kommentare auch ohne sie erkannt werden
         self.heard = {str(x) for x in d["heard"]} if isinstance(d.get("heard"), list) else set()      # Kommentare, die erledigt sind
@@ -227,7 +229,7 @@ class Store:
         try:
             self.file.parent.mkdir(parents=True, exist_ok=True)
             new = self.file.with_suffix(".tmp")
-            new.write_text(json.dumps({"when": self.when, "published": self.published, "links": self.links, "decided": self.decided, "last": self.last, "me": self.me, "heard": sorted(self.heard)}, ensure_ascii=False, indent=1), encoding="utf-8")
+            new.write_text(json.dumps({"when": self.when, "published": self.published, "tested": self.tested, "links": self.links, "decided": self.decided, "last": self.last, "me": self.me, "heard": sorted(self.heard)}, ensure_ascii=False, indent=1), encoding="utf-8")
             new.replace(self.file)
         except OSError:                                      # dann gilt es nur bis zum Schließen
             pass
@@ -282,7 +284,7 @@ def fetch() -> tuple[list[dict], str]:
     return rows, when
 
 
-def editions_known(app, get=online.published) -> None:
+def editions_known(app, get=online.versions) -> None:
     """Welche Versionen sind veröffentlicht? Still, neben dem Abgleich. Klappt es nicht, gilt die Liste vom letzten Mal."""
     def work():
         try:
@@ -291,8 +293,10 @@ def editions_known(app, get=online.published) -> None:
             return
 
         def keep():
-            if got and got != app.repo.published:
-                app.repo.published = got
+            public, beta = got
+            if public and got != (app.repo.published, app.repo.tested):
+                app.repo.published, app.repo.tested = public, beta
+                whichmod.know(public, beta)
                 app.repo.save()
             app.ask_what_it_is()
         app.q.put(("callback", keep))

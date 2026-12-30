@@ -63,6 +63,7 @@ import devtalk
 import depspage
 import errorlog
 import flow
+import foldersfound
 import followup
 import ingame
 import journal
@@ -118,6 +119,7 @@ import trouble
 import troublewin
 import typos
 import textpage
+import whichmod
 import whose
 import widetable
 import winhelp
@@ -127,7 +129,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.251.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.252.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -237,7 +239,7 @@ def load_config() -> dict:
         cfg["mode"], cfg["levels_told"] = "anfaenger", True      # erster Start
         cfg["choose_level"], cfg["setup_seen"] = True, False
         cfg["theme"], cfg["form"] = look.FIRST
-        cfg["ask_edition"] = len(locate.editions(locate.documents())) > 1      # beide Fassungen da: einmal fragen
+        cfg["mod_root"] = ""                                 # auch der übliche Ordner kann ein Entwicklungsstand sein: Es gilt nur, was locate sicher erkennt
     except (OSError, ValueError):
         pass
     if cfg["mode"] not in MODES:
@@ -247,12 +249,21 @@ def load_config() -> dict:
     if cfg["form"] not in look.FORMS:
         cfg["form"] = look.CLASSIC
     _trust(cfg)
+    try:                                                # Versionen, die das Berichte-Repo beim letzten Abgleich nannte
+        known = json.loads((APP_DIR / "staende" / "repo.json").read_text(encoding="utf-8"))
+        whichmod.know(*([v for v in known.get(k) or [] if isinstance(v, str)] for k in ("published", "tested")))
+    except (OSError, ValueError, AttributeError, TypeError):
+        pass
+    if "ask_edition" not in cfg and cfg.get("choose_level"):
+        cfg["ask_edition"] = len(locate.editions(locate.documents())) > 1      # beide Fassungen da: einmal fragen
     cfg.update(locate.settings(cfg))                    # sucht nur Ordner, die es unter dem eingetragenen Pfad nicht gibt
+    _trust(cfg)
     return cfg
 
 
 def _trust(cfg: dict) -> None:
     locate.choose(cfg.get("edition_of"))
+    whichmod.keep(cfg)
     guard.trust(APP_DIR, *(cfg.get(k) for k in ("mod_root", "mod_beta", "mod_public", "game_root", "log_dir", "save_root", "stands_dir", "last_save_dir", *role.KEYS)))
     role.keep(cfg)
 
@@ -680,7 +691,7 @@ class App(tk.Tk):
         """Vorhandene Fassungen: zuletzt benutzter Ordner, sonst der gefundene."""
         got = {k: str(v) for k, v in locate.editions(locate.documents()).items()}
         used = {ed: self.cfg.get(f"mod_{ed}", "") for ed in (locate.BETA, locate.PUBLIC)} | {self.edition: self.cfg["mod_root"]}
-        got.update({ed: p for ed, p in used.items() if settings.folder_ok(p, "localisation")})
+        got.update({ed: p for ed, p in used.items() if settings.folder_ok(p, "localisation") and not whichmod.set_apart(p)})      # Entwicklungsstand und Veröffentlichungsordner sind nie eine Beta
         return got
 
     PUBLISHED = ("287b59",)                                  # schon bekannt, bevor das Werkzeug zum ersten Mal im Berichte-Repo nachsieht
@@ -800,6 +811,7 @@ class App(tk.Tk):
         self.cfg["choose_level"] = False
         self.cards.destroy()
         self.set_mode(mode)
+        foldersfound.at_start(self)
 
     def _ai_tabs(self):
         """„KI-Analyse“ und „Fehleranalyse“: außerhalb von „Experte“ nur, wenn darin schon etwas steht. Eine vorhandene Analyse bleibt immer lesbar."""
@@ -1753,6 +1765,40 @@ class App(tk.Tk):
         self._show_mod()
         if self.mode == "anfaenger" and self.beginner.step == 0 and not self.beginner.listed:
             self.beginner.go(0)                              # Hinweis auf fehlende Ordner nachführen
+        return True
+
+    def take_folders(self, got: dict[str, str]) -> bool:
+        """Vom Menschen bestätigt (foldersfound.py): Art -> Ordner. Was dort fehlt, bleibt, wie es war."""
+        if self._busy:
+            refuse.why(self, "Ordner lassen sich erst ändern, wenn MIDAS fertig ist." if self._beside else "Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
+            return False
+        cfg, same = self.cfg, lambda a, b: bool(a and b) and locate.key(a) == locate.key(b)
+        hidden = [got[k] for k in (whichmod.DEV, whichmod.RELEASE) if k in got]
+        for key in ("mod_beta", "mod_public"):               # aus einem Ordner, der nicht öffentlich ist, soll nichts mehr entstehen
+            if any(same(cfg.get(key), p) for p in hidden):
+                cfg[key] = ""
+        rows = dict(cfg.get("edition_of") or {})
+        for kind, path in got.items():
+            cfg[whichmod.FOLDER[kind]] = path
+            rows.pop(locate.key(path), None)
+            if kind in (locate.BETA, locate.PUBLIC):
+                rows[locate.key(path)] = kind
+        cfg["edition_of"] = rows
+        now = cfg["mod_root"]
+        want = now if settings.folder_ok(now, "localisation") and not any(same(now, p) for p in hidden) else got.get(locate.BETA) or got.get(locate.PUBLIC) or cfg.get("mod_public") or ""
+        cfg["ask_edition"] = bool(got.get(locate.BETA) and got.get(locate.PUBLIC) and cfg.get("ask_edition"))
+        save_config(cfg)
+        if not same(want, now):
+            self.set_folder("mod_root", want)
+        else:                                                # derselbe Ordner, vielleicht jetzt als andere Fassung
+            self._show_mod()
+            self.header.show(self._header_line())
+            self._show_edition()
+        if self._settings and self._settings.winfo_exists():
+            for key, (var, *_) in self._settings.rows.items():
+                var.set(cfg[key])
+            self._settings._show_dev()
+            self._settings.relabel()
         return True
 
     def _show_edition(self):
