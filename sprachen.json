@@ -16658,5 +16658,45 @@
  "Leert die Felder. Das lässt sich nicht zurücknehmen.": {
   "en": "Clears the fields. This cannot be undone.",
   "fi": "Tyhjentää kentät. Tätä ei voi kumota."
+ },
+ "Zugang für Claude Code und Codex": {
+  "en": "Access for Claude Code and Codex",
+  "fi": "Pääsy Claude Codelle ja Codexille"
+ },
+ "Damit kann deine KI fünf Dinge nachsehen: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen und das letzte Protokoll. Sie kann nichts ändern, löschen oder senden. Was sie nachsieht, geht an ihren Anbieter. Der Entwicklungsstand, Spielstände und Namen sind gesperrt.": {
+  "en": "With this your AI can look up five things: a case, reports, a key or an event, the difference between two versions, and the last log. It cannot change, delete or send anything. What it looks up goes to its provider. The development state, saves and names are locked.",
+  "fi": "Tällä tekoälysi voi katsoa viittä asiaa: tapausta, raportteja, avainta tai tapahtumaa, kahden version eroa ja viimeisintä lokia. Se ei voi muuttaa, poistaa tai lähettää mitään. Se, mitä se katsoo, menee sen tarjoajalle. Kehitysversio, tallennukset ja nimet on lukittu."
+ },
+ "Claude Code: im Terminal eingeben": {
+  "en": "Claude Code: type into the terminal",
+  "fi": "Claude Code: kirjoita päätteeseen"
+ },
+ "Codex: in die Datei config.toml im Ordner .codex einfügen": {
+  "en": "Codex: paste into the file config.toml in the folder .codex",
+  "fi": "Codex: liitä kansion .codex tiedostoon config.toml"
+ },
+ "Legt den Eintrag in die Zwischenablage. Einfügen musst du ihn selbst.": {
+  "en": "Copies the entry to the clipboard. You have to paste it yourself.",
+  "fi": "Kopioi merkinnän leikepöydälle. Liität sen itse."
+ },
+ "Danach die KI neu starten und zum Beispiel fragen: „Lies meinen neuesten Fall in argus.“ Ausschalten geht jederzeit mit dem Schalter in den Einstellungen, es wirkt sofort.": {
+  "en": "Then restart the AI and ask, for example: “Read my newest case in argus.” You can switch it off at any time in the settings, it takes effect at once.",
+  "fi": "Käynnistä sitten tekoäly uudelleen ja kysy esimerkiksi: ”Lue uusin tapaukseni argusissa.” Voit kytkeä sen pois milloin tahansa asetuksista, se vaikuttaa heti."
+ },
+ "Claude Code und Codex dürfen hier nachsehen (Versuch)": {
+  "en": "Claude Code and Codex may look things up here (trial)",
+  "fi": "Claude Code ja Codex saavat katsoa tietoja täältä (kokeilu)"
+ },
+ "Fünf Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": {
+  "en": "Five queries, read-only. Only applies at the level “Expert”.",
+  "fi": "Viisi kyselyä, vain luku. Koskee vain tasoa ”Asiantuntija”."
+ },
+ "📋 Eintrag zeigen …": {
+  "en": "📋 Show entry …",
+  "fi": "📋 Näytä merkintä …"
+ },
+ "Zeigt, was du bei Claude Code oder Codex eintragen musst. Das Werkzeug ändert dort nichts selbst.": {
+  "en": "Shows what you have to enter in Claude Code or Codex. The tool changes nothing there itself.",
+  "fi": "Näyttää, mitä sinun on lisättävä Claude Codeen tai Codexiin. Työkalu ei itse muuta siellä mitään."
  }
 }

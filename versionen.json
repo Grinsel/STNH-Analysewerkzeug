@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.296.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Für Experten, als Versuch: Claude Code und Codex können im Werkzeug nachsehen, fünf Abfragen, nur lesend. Aus, bis du es unter Einstellungen, „KI“ einschaltest."
+  ],
+  "en": [
+   "For experts, as a trial: Claude Code and Codex can look things up in the tool, five queries, read-only. Off until you switch it on under Settings, “AI”."
+  ],
+  "fi": [
+   "Asiantuntijoille, kokeiluna: Claude Code ja Codex voivat katsoa tietoja työkalusta, viisi kyselyä, vain luku. Pois päältä, kunnes kytket sen päälle kohdassa Asetukset, ”Tekoäly”."
+  ]
+ },
+ {
   "version": "1.295.0",
   "datum": "31.12.2026",
   "de": [

@@ -14,8 +14,10 @@ sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
 
 import locate  # noqa: E402
 import mcpserver as mc  # noqa: E402
+import mcpwin  # noqa: E402
 import role  # noqa: E402
 import whichmod  # noqa: E402
+from appcase import AppCase  # noqa: E402
 from test_sides import fill  # noqa: E402
 
 LINK = "https://github.com/Spock55000/stnh-reports/issues/"
@@ -141,6 +143,28 @@ class Server(unittest.TestCase):
         self.assertEqual((got[0]["result"]["protocolVersion"], len(got[1]["result"]["tools"])), ("2025-03-26", 5))
         self.assertTrue(all(t["annotations"]["readOnlyHint"] for t in got[1]["result"]["tools"]))
         self.assertEqual((got[2]["error"]["code"], got[3]["result"]["isError"], got[4]["error"]["code"]), (-32601, True, -32700))
+
+
+class Switch(AppCase):
+    def test_off_until_the_expert_switches_it_on(self):
+        app = self.app
+        self.assertFalse(app.cfg.get(mc.ON))
+        app.set_mode("experte")
+        app.show_settings("ai")
+        w = app._settings
+        self.assertFalse(w.var_mcp.get())
+        w.btn_mcp.invoke()
+        win, = [x for x in w.winfo_children() if isinstance(x, mcpwin.Window)]
+        self.assertIn("mcpserver.py", win.boxes["claude"].get("1.0", "end"))
+        self.assertIn("[mcp_servers.argus]", win.boxes["codex"].get("1.0", "end"))
+        win.destroy()
+        w.close()
+
+    def test_the_entry_can_be_read_back(self):
+        import tomllib
+        got = tomllib.loads(mcpwin.codex())["mcp_servers"]["argus"]
+        self.assertEqual((got["command"], got["args"]), (mcpwin.python(), [str(mcpwin.FILE)]))
+        self.assertNotIn("pythonw", mcpwin.python().lower())
 
 
 if __name__ == "__main__":
