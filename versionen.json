@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.278.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Willst du einen Bericht nur ansehen, geht jetzt überall die Webseite auf statt GitHub. Mit einem Rechtsklick kommst du weiter zu GitHub.",
+   "Zum Schreiben und direkt nach dem Melden bleibt es GitHub. Auch ein ganz neuer Bericht öffnet sich dort, bis die Webseite ihn kennt."
+  ],
+  "en": [
+   "If you only want to view a report, the website now opens everywhere instead of GitHub. A right-click still takes you to GitHub.",
+   "For writing and right after reporting it stays GitHub. A brand-new report also opens there until the website knows it."
+  ],
+  "fi": [
+   "Kun haluat vain katsoa raporttia, kaikkialla avautuu nyt verkkosivu GitHubin sijaan. Hiiren oikealla pääset yhä GitHubiin.",
+   "Kirjoittamiseen ja heti ilmoittamisen jälkeen avautuu edelleen GitHub. Myös aivan uusi raportti avautuu siellä, kunnes verkkosivu tuntee sen."
+  ]
+ },
+ {
   "version": "1.277.1",
   "datum": "30.12.2026",
   "de": [

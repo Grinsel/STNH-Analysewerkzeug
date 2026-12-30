@@ -736,7 +736,7 @@ class Window(tk.Toplevel):
 
     def post(self):
         if self.link:
-            self.app.report_page.show_post(self.link)
+            self.app.report_page.show_post(self.link, write=True)
 
     def show_last(self):
         """Gerade kam von anderswo eine Nachricht dazu."""

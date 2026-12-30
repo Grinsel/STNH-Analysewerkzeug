@@ -15086,5 +15086,17 @@
  "Bericht": {
   "en": "Report",
   "fi": "Raportti"
+ },
+ "↗ Bericht ansehen": {
+  "en": "↗ View report",
+  "fi": "↗ Näytä raportti"
+ },
+ "↗ Auf GitHub öffnen": {
+  "en": "↗ Open on GitHub",
+  "fi": "↗ Avaa GitHubissa"
+ },
+ "↗ Bericht #{} auf GitHub öffnen": {
+  "en": "↗ Open report #{} on GitHub",
+  "fi": "↗ Avaa raportti #{} GitHubissa"
  }
 }

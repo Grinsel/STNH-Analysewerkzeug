@@ -200,7 +200,7 @@ class InTheTool(AppCase):
         self.assertEqual([w.tree.set(i, "report") for i in w.tree.get_children()], ["#10", ""])
         m = tk.Menu(self.app, tearoff=False)
         w.tree.table.extra(m, "10 1.1")
-        with mock.patch("whatnext.webbrowser.open") as opened:
+        with mock.patch("postlink.webbrowser.open") as opened:
             m.invoke(0)
         self.assertTrue(opened.call_args[0][0].endswith("/stnh-reports/issues/10"))
 

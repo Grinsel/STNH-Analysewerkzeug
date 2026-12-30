@@ -200,7 +200,7 @@ class InTheTool(Temp, AppCase):
         self.assertEqual([str(c) for c in page.tree["columns"]][:2], ["first", "hint"])
         m = page.tree.table.extra
         menu = tk.Menu(app, tearoff=False)
-        with mock.patch("whatnext.webbrowser.open") as opened:
+        with mock.patch("postlink.webbrowser.open") as opened:
             m(menu, "0")
             menu.invoke(0)
             app.deiconify()

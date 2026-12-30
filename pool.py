@@ -209,7 +209,7 @@ class Window(signwin.Signing, tk.Toplevel):
         ttk.Button(top, text="↻ Neu laden", command=self.load).pack(side="right")
         self.tree = app._tree(f, (("no", "Nr.", 60, False), ("title", "Punkt", 330, True), ("empire", "Reich", 130, True), ("plan", "Plan", 60, False), ("report", "Bericht", 80, False), ("state", "Stand", 110, False), ("who", "Wer und was", 260, True)), name="pool", picks=("plan", "state", "empire"), count=True)
         self.tree.log_ids = True
-        whatnext.reports(self.tree, self.rows.__getitem__)
+        whatnext.reports(app, self.tree, self.rows.__getitem__)
         self.none = ttk.Frame(f)                             # nur, wenn die Tabelle leer ist
         self.btn_new = ttk.Button(self.none, text="↗ Seite „Neuer Testplan“", command=self.new_plan)
         self.btn_new.pack(side="right", padx=(10, 0), anchor="n")

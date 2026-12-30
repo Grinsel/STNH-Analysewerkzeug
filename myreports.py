@@ -7,12 +7,12 @@ Anfänger-Modus: „Meine Meldungen“. Eine einfache Liste der eigenen Fälle, 
 """
 from __future__ import annotations
 
-import webbrowser
 from tkinter import ttk
 
 import cases as cs
 import devtalk
 import followup
+import postlink
 import pullcase
 import refuse
 import tellrepo
@@ -45,6 +45,7 @@ class Page(ttk.Frame):
         self.btn_talk = ttk.Button(low, text="Antwort der Entwickler", command=self.talk)
         self.btn_post = ttk.Button(low, text="↗ Beitrag in Discord", command=self.post)
         self.btn_report = ttk.Button(low, text="↗ Bericht im Berichte-Repo", command=self.report)
+        postlink.both_ways(app, self.btn_report, lambda: f"{pullcase.REPO}/issues/{self.number(self.one())}" if self.one() and self.number(self.one()) else "")
         self.btn_tell = ttk.Button(low, text="🌐 Auch ins Berichte-Repo melden …", command=self.tell)
         for b in (self.btn_open, self.btn_talk, self.btn_post, self.btn_report, self.btn_tell):
             b.pack(side="left", padx=(0, 8))
@@ -123,7 +124,7 @@ class Page(ttk.Frame):
 
     def report(self):
         if (c := self.one()) and (no := self.number(c)):
-            webbrowser.open(f"{pullcase.REPO}/issues/{no}")
+            postlink.report(self.app, no)
 
     def tell(self):
         """Fehlt noch im Berichte-Repo: dieselbe Vorschau wie sonst, gemeldet wird erst dort."""

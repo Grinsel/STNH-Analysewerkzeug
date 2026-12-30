@@ -28,6 +28,7 @@ import devtalk
 import online
 import outlets
 import places
+import postlink
 import pullcase
 import signin
 import tags
@@ -243,6 +244,7 @@ class Store:
         self.me = str(d.get("me") or "")                     # Name bei GitHub von der letzten Anmeldung, damit eigene Kommentare auch ohne sie erkannt werden
         self.heard = {str(x) for x in d["heard"]} if isinstance(d.get("heard"), list) else set()      # Kommentare, die erledigt sind
         self.pool = {str(k): v for k, v in part("pool").items() if isinstance(v, dict) and isinstance(v.get("at"), (int, float)) and isinstance(v.get("what"), str)}      # eben in den Testpool Gesendetes, siehe pool.known
+        self.listed = {n for n in d["listed"] if isinstance(n, int)} if isinstance(d.get("listed"), list) else {v["no"] for v in self.links.values()}      # alles, wofür es eine Seite gibt, auch Testpläne
         self.gone = vanished.Memory(part("gone"))            # im Repo gelöschte Berichte
         self.last = {str(k): v for k, v in part("last").items() if isinstance(v, dict)}      # Fall-ID -> beide Stände beim letzten Abgleich
 
@@ -250,13 +252,14 @@ class Store:
         try:
             self.file.parent.mkdir(parents=True, exist_ok=True)
             new = self.file.with_suffix(".tmp")
-            new.write_text(json.dumps({"when": self.when, "published": self.published, "tested": self.tested, "links": self.links, "decided": self.decided, "last": self.last, "gone": self.gone.rows, "pool": self.pool, "me": self.me, "heard": sorted(self.heard)}, ensure_ascii=False, indent=1), encoding="utf-8")
+            new.write_text(json.dumps({"when": self.when, "published": self.published, "tested": self.tested, "links": self.links, "decided": self.decided, "last": self.last, "gone": self.gone.rows, "pool": self.pool, "me": self.me, "heard": sorted(self.heard), "listed": sorted(self.listed)}, ensure_ascii=False, indent=1), encoding="utf-8")
             new.replace(self.file)
         except OSError:                                      # dann gilt es nur bis zum Schließen
             pass
 
     def take(self, rows: list[dict], when: str):
         self.links, self.when = {}, when
+        self.listed = {r["number"] for r in rows}
         for r in rows:
             if r.get("kind") in ("bug", "suggestion"):       # ein Fall, der dort inzwischen ein Vorschlag ist, steht trotzdem dort
                 got = {"no": r["number"], "who": " ".join(online.text(r.get("reporter"), 40).split()), "title": online.title(r), "names": sorted(names(r))[:20], "status": status(r), "kind": r["kind"]} | ({"bot": True} if r.get("bot") is True else {})      # bot: aus Discord übernommen, dort steht der Name von Discord
@@ -423,6 +426,7 @@ class Window(tk.Toplevel):
         self.btn_hear.pack(side="left", padx=(0, 6))
         self.btn_skip.pack(side="left")
         self.btn_there.pack(side="right")
+        postlink.both_ways(app, self.btn_there, lambda: pullcase.address(got[0].row) if (got := self.picked()) else "")
         self.lbl_me = app._wrapped(ttk.Label(self.pages[3], style="Muted.TLabel"))
         self.lbl_me.pack(side="bottom", fill="x", pady=(6, 0))
         self.box = app._textbox(self.pages[3], height=6, mono=False)

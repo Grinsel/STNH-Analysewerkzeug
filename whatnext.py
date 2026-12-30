@@ -14,11 +14,11 @@ from __future__ import annotations
 
 import re
 import tkinter as tk
-import webbrowser
 from tkinter import ttk
 
 import modnews
 import places
+import postlink
 import pullcase
 import scanner
 from lang import tr
@@ -125,21 +125,18 @@ def address(no: int) -> str:
     return f"{pullcase.REPO}/issues/{int(no)}"
 
 
-def open_report(no: int) -> None:
-    webbrowser.open(address(no))
-
-
-def reports(tree, of) -> None:
+def reports(app, tree, of) -> None:
     """of(Zeile): die Änderung dazu"""
     def double(e):
         row = tree.identify_row(e.y)
         if row and tree.identify_region(e.x, e.y) in ("cell", "tree") and (got := of(row).reports):
-            open_report(next(iter(got)))
+            postlink.report(app, next(iter(got)))
 
     def extra(m, row):
         got = of(row).reports
         for no, title in got.items():
-            m.add_command(label=tr(f"↗ Bericht #{no} öffnen"), command=lambda no=no: open_report(no))
+            m.add_command(label=tr(f"↗ Bericht #{no} öffnen"), command=lambda no=no: postlink.report(app, no))
+            m.add_command(label=tr(f"↗ Bericht #{no} auf GitHub öffnen"), command=lambda no=no: postlink.report(app, no, True))
         if got:
             m.add_separator()
     tree.bind("<Double-1>", double, add="+")
@@ -178,7 +175,7 @@ class Take(tk.Toplevel):
         self.tree = app._tree(f, (("first", "Testen", 90, False), ("hint", "Betrifft", 280, True), ("name", "Name", 280, True), ("kind", "Art", 80, False), ("state", "Änderung", 100, False)), sort=False, name="take", count=True)
         for i, c in enumerate(self.rows):
             self.tree.insert("", "end", iid=str(i), values=(tr(LEVELS[level(c)]), about(c), c.name, tr(c.kind), tr(c.state)))
-        reports(self.tree, lambda row: self.rows[int(row)])
+        reports(app, self.tree, lambda row: self.rows[int(row)])
         want = marked or [c for c in self.rows if level(c) == FIRST][:MOST]
         self.tree.selection_set([str(i) for i, c in enumerate(self.rows) if any(c is x for x in want)])
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look())

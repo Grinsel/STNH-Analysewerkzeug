@@ -251,7 +251,7 @@ class Out(signwin.Signing, tk.Toplevel):
 
     def post(self):
         if self.link:
-            self.app.report_page.show_post(self.link)
+            self.app.report_page.show_post(self.link, write=True)
 
     # ---------- Vorschau ----------
     def text(self) -> str:

@@ -402,6 +402,7 @@ class ReportPage(stepkeys.StepKeys):
         self.btn_repo = ttk.Button(self.row_repo, text="🌐 Vorschau und melden …", style="Small.TButton", command=lambda: tellrepo.show(app))
         self.btns_there = [ttk.Button(self.row_repo, text=text, style="Small.TButton", command=command) for text, command in (("↗ Bericht", self.open_report), ("↗ Forum", self.open_link))]
         postlink.both_ways(app, self.btns_there[1], lambda: self.link)
+        postlink.both_ways(app, self.btns_there[0], self.report_link)
         self.btn_status = ttk.Button(self.row_repo, text=statuspush.BUTTON, style="Small.TButton", command=self.push_status)      # nur, wenn dort ein anderer Status steht
         self.lbl_repo.pack(side="left", fill="x", expand=True)
         self.row_whose = whose.Row(about, app, fresh, corrected=self.ent_link.focus_set)
@@ -1316,9 +1317,13 @@ class ReportPage(stepkeys.StepKeys):
         self.var_link.set(link)
         self.show_status()
 
+    def report_link(self) -> str:
+        no = followup.issue(self.app, self._saved_link, self.app._report)
+        return f"{pullcase.REPO}/issues/{no}" if no else ""
+
     def open_report(self):
         if no := followup.issue(self.app, self._saved_link, self.app._report):
-            webbrowser.open(f"{pullcase.REPO}/issues/{no}")
+            postlink.report(self.app, no)
 
     def push_status(self):
         app = self.app
@@ -1456,8 +1461,8 @@ class ReportPage(stepkeys.StepKeys):
     def open_link(self):
         self.show_post(self.link)
 
-    def show_post(self, link: str, browser: bool | None = None):
-        """Beitrag in der Discord-App zeigen, ohne App im Browser. browser: None = wie in den Einstellungen."""
+    def show_post(self, link: str, browser: bool | None = None, write: bool = False):
+        """Beitrag in der Discord-App zeigen, ohne App im Browser. browser: None = wie in den Einstellungen. write: Dort soll gleich etwas geschrieben werden, ein Bericht geht dann auf GitHub auf."""
         if cs.DISCORD_LINK.fullmatch(link):
             app = self.app
             wanted = app.cfg.get(outlets.PLACE) == outlets.BROWSER if browser is None else browser
@@ -1472,8 +1477,8 @@ class ReportPage(stepkeys.StepKeys):
                 app.var_info.set("Beitrag im Browser geöffnet.")
             else:
                 refuse.why(app, "Der Browser ließ sich nicht öffnen.")
-        elif cs.REPORT_LINK.fullmatch(link):
-            webbrowser.open(link)
+        elif no := postlink.number(link):
+            postlink.report(self.app, no, write)
         else:
             refuse.why(self.app, "Kein Link zum Beitrag eingetragen. In Discord: Rechtsklick auf den Beitrag → Link kopieren.")
 
@@ -2572,7 +2577,7 @@ class NewsPage:
                                      ("state", "Änderung", 110, False), ("need", "Neues Spiel?", 170, False), ("file", "Datei", 280, True)], name="versions", picks=("first", "kind", "gap", "state", "need", "hint"), count=True)
         self.tree.log_ids = True                             # Namen aus dem Entwicklungsstand kommen nicht ins Protokoll
         self.tree.table.total = lambda: len(self.changes)
-        whatnext.reports(self.tree, lambda row: self.shown[int(row)])
+        whatnext.reports(app, self.tree, lambda row: self.shown[int(row)])
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         ttk.Label(right, text="Unterschied (- alt, + neu)", style="Head.TLabel").pack(anchor="w")
         self.txt = app._textbox(right)
