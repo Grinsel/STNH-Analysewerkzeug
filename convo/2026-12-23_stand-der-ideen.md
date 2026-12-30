@@ -356,6 +356,18 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G251 | Testpool: Punkte nehmen, zurückgeben, Ergebnisse senden (`pool.py`) | 1.264.0 |
 | G260 | Anleitungen und Übersetzungen für die Runden 33 und 34 nachgezogen | 1.265.0 |
 | G261 | Zweiter Rundgang als Testnutzer, Kleines behoben | 1.266.0 |
+| G270 | Absturz im Anfänger-Modus ohne Discord (Issue #323) | 1.266.1 |
+| G271 | Fenster nie größer als der Monitor, maximiert bleibt maximiert | 1.267.0 |
+| G272 | Benchmarks: nichts rutscht aus dem Fenster, „Neu bewerten“ fällt auf; Mindesthöhe überall aus dem Inhalt | 1.268.0 |
+| G273 | „Bist du das?“ statt „Gehört dazu / Falscher Link“, mehrere Namen in älteren Berichten | 1.269.0 |
+| G274 | Beiträge in Discord: Rückmeldung, Browser als zweiter Weg, Ergebnis im Protokoll | 1.270.0 |
+| G275 | „Felder ins Englische“ mit jeder eingerichteten KI | 1.271.0 |
+| G276 | Debug-Verlauf: Auswahl „Fehler“ mit Einzelheiten, Schalter mit Namen | 1.272.0 |
+| G277 | Im Repo gelöschter Bericht: auch den Fall in den Papierkorb? | 1.273.0 |
+| G278 | Mod-Versionen: „Betrifft“ vorn, mit Nummer, Titel und Weg zum Bericht | 1.274.0 |
+| G279 | Discord für alle zugleich abschalten (settings.json im Berichte-Repo) | 1.275.0 |
+| G280 | „Nicht benutzen“ gilt auch für den gerade benutzten Ordner | 1.275.1 |
+| G281 | Testpool: sagt, warum er leer ist, und führt zum Bericht | 1.276.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

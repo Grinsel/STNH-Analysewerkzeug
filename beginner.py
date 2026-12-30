@@ -23,6 +23,7 @@ import myreports
 import nature
 import newversion
 import outlets
+import postlink
 import refuse
 import report as rp
 import settings
@@ -212,6 +213,7 @@ class BeginnerPage(ttk.Frame):
         row.pack(anchor="w", pady=(10, 0))
         self.btn_forum = ttk.Button(row, text="↗ stnh_bugs_forum in Discord öffnen", command=r.open_forum)     # Name je Fassung, siehe _show_where
         self.btn_forum.pack(side="left")
+        postlink.both_ways(app, self.btn_forum, r.forum_link)
         self.with_forum = [self.lbl_where, row]              # alles, was es nur mit Discord gibt
         ttk.Button(row, text="↗ Einladung zum Discord-Server", command=lambda: webbrowser.open(rp.INVITE)).pack(side="left", padx=8)
         row = ttk.Frame(p)
@@ -235,7 +237,9 @@ class BeginnerPage(ttk.Frame):
         self.lbl_link = ttk.Label(p, justify="left", wraplength=wrap)      # direkt am Feld: Was fehlt, und wie sieht ein richtiger aus?
         self.lbl_link.pack(anchor="w", pady=(2, 0))
         self.with_forum += [row, self.lbl_link]
-        self.row_whose = whose.Row(p, app, self.lbl_link, wrap=wrap, corrected=ent.focus_set)
+        spot = ttk.Frame(p)                                  # Platz für die Frage. Bleibt auch ohne Discord stehen, die Zeilen darüber nicht
+        spot.pack(fill="x")
+        self.row_whose = whose.Row(p, app, spot, wrap=wrap, corrected=ent.focus_set)
         r.var_link.trace_add("write", lambda *_: self.lbl_link.configure(text=""))
         self.chk_repo = ttk.Checkbutton(p, text=tellrepo.TOO, variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get()))
         self.chk_repo.pack(anchor="w", pady=(10, 0))

@@ -1,5 +1,6 @@
 """
 Benutzt der Tester Discord? Die Einstellung „Discord benutzen“, Vorgabe an. Das ist die einzige Stelle, die es entscheidet.
+Solange er den Haken nicht selbst gesetzt hat, gilt der gemeinsame Schalter der Entwickler (settings.json im Berichte-Repo, zuletzt gelesener Stand).
 
   discord  True, solange sie an ist
   use      umschalten: andere Texte (WORDS), und alles in app.outlets kommt oder geht
@@ -12,6 +13,8 @@ from __future__ import annotations
 import lang
 
 KEY = "use_discord"
+OWN, ALL = "discord_own", "discord_for_all"      # hat der Tester den Haken selbst gesetzt? Und was gilt für alle, True, False oder noch nie gelesen
+PLACE, APP, BROWSER = "discord_place", "app", "browser"      # Einstellung: wo Beiträge aufgehen
 _on = True
 
 ENGLISH = "Texte aus dem Spiel in Anführungszeichen dürfen"
@@ -34,6 +37,8 @@ WORDS = {
     "↗ Forum": "↗ Alter Beitrag",
     "↗ Beitrag in Discord": "↗ Alter Beitrag",
     "Beitrag in Discord öffnen": "Alten Beitrag öffnen",
+    "Geöffnet in Discord. Ist dort nichts zu sehen, nimm den Browser. Den gibt es auch mit einem Rechtsklick auf den Knopf.": "Alter Beitrag geöffnet. Ist nichts zu sehen, nimm den Browser. Den gibt es auch mit einem Rechtsklick auf den Knopf.",
+    "↗ In der Discord-App öffnen": "↗ In der App öffnen",
     "Welche Tags der Beitrag im Forum bekommt": "Welche Tags der Bericht bekommt",
     "Discord erlaubt höchstens {} Tags je Beitrag, „{}“ zählt mit. Bitte {} weniger.": "Höchstens {} Tags je Bericht, „{}“ zählt mit. Bitte {} weniger.",
     "Vorschläge haben im Forum eigene Tags, hier geht es nur um Fehler.": "Vorschläge haben eigene Tags, hier geht es nur um Fehler.",
@@ -57,9 +62,9 @@ WORDS = {
     "Kurz und auf Englisch, zum Beispiel für Discord": "Kurz und auf Englisch, zum Weitergeben",
     "Der Fall ist danach wieder ein Entwurf. Steht er auch in Discord, gilt er dort weiter als gemeldet": "Der Fall ist danach wieder ein Entwurf. Gibt es einen Beitrag von früher, gilt er weiter als gemeldet",
     "Den Fall vom gelöschten Bericht lösen? Steht er auch in Discord, gilt er dort weiter als gemeldet. Sonst ist er wieder ein Entwurf.": "Den Fall vom gelöschten Bericht lösen? Gibt es einen Beitrag von früher, gilt er weiter als gemeldet. Sonst ist er wieder ein Entwurf.",
-    "Dein Name in Discord": "Dein Name in älteren Berichten",
     "Kopiert, aber noch nicht gesendet. Im Beitrag einfügen (Strg + V), danach hier „steht im Forum“ anhaken.": "Kopiert, aber noch nicht gesendet.",
     "geht nach {}": "",
+    "Der Fall ist gelöst. Soll er auch hier in den Papierkorb?\n\n{}\n\n⚠ Er steht auch in Discord. Der Link dorthin geht dann verloren.": "Der Fall ist gelöst. Soll er auch hier in den Papierkorb?\n\n{}\n\n⚠ Es gibt einen Beitrag von früher. Der Link dorthin geht dann verloren.",
 }
 
 
@@ -73,5 +78,14 @@ def use(on: bool) -> None:
     lang.swap({} if on else WORDS)
 
 
+def chosen(cfg: dict) -> bool:
+    """Eigene Wahl. Wer Discord schon abgeschaltet hatte, bevor es den gemeinsamen Schalter gab, hat sie getroffen."""
+    return cfg.get(OWN) is True or cfg.get(KEY, True) is False
+
+
+def wanted(cfg: dict) -> bool:
+    return cfg.get(KEY, True) is not False if chosen(cfg) else cfg.get(ALL) is not False
+
+
 def start(cfg: dict) -> None:
-    use(cfg.get(KEY, True) is not False)
+    use(wanted(cfg))

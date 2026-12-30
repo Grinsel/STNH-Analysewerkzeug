@@ -181,9 +181,16 @@ class Window(signwin.Signing, tk.Toplevel):
         ways = ttk.Frame(self.row_taken)
         ways.pack(fill="x", pady=(4, 0))
         self.btns_taken = {}
-        for answer, text in ((whose.SAME, "Gehört dazu"), (whose.WRONG, "Falscher Link"), (whose.NEW, "Trotzdem einen eigenen Bericht anlegen")):
-            b = self.btns_taken[answer] = ttk.Button(ways, text=text, command=lambda a=answer: self.answer(a))
+        for answer, text, then in ((whose.OWN, whose.YES, ""), (whose.SAME, whose.SAME_FAULT, "Es entsteht kein eigener Bericht, dein Fall gehört zu diesem."), (whose.WRONG, whose.WRONG_LINK, "Der Link kommt aus dem Fall, und du trägst den richtigen ein."),
+                                   (whose.NEW, "Nein, eigenen Bericht anlegen", "Dein Fall bekommt einen neuen Bericht, ohne diesen Link.")):
+            way = ttk.Frame(ways)
+            way.pack(fill="x", pady=(0, 2))
+            b = self.btns_taken[answer] = ttk.Button(way, text=text, command=lambda a=answer: self.answer(a))
             b.pack(side="left", padx=(0, 8))
+            lbl = app._wrapped(ttk.Label(way, text=then, style="Muted.TLabel"))
+            lbl.pack(side="left", fill="x", expand=True)
+            if answer == whose.OWN:
+                self.lbl_yes = lbl
         self.var_status = tk.BooleanVar(self, True)          # nur zu sehen, wenn der Status schon weiter ist und der Mensch dort Rechte hat
         self.chk_status = ttk.Checkbutton(f, variable=self.var_status)
         self.lbl_warn = app._wrapped(ttk.Label(f, foreground=app.pal["warn"]))
@@ -285,9 +292,13 @@ class Window(signwin.Signing, tk.Toplevel):
 
     # ---------- Unter dem Link steht schon etwas anderes ----------
     def ask(self, taken: Taken):
+        row = next((v for v in self.app.repo.links.values() if v["no"] == taken.no), {})      # GitHub nennt bei übernommenen Berichten nur den Bot, die Seite den Namen
+        if row.get("bot") is True:
+            taken.who = str(row.get("who") or "")
         self.taken = taken
+        self.lbl_yes.configure(text=whose.after_yes(row))
         self.app.activity.note("Fall", f"Rückfrage beim Melden: Unter dem Link steht Nr. {taken.no}")
-        self.lbl_taken.configure(text=f"⚠ {taken} {tr('Ist das derselbe Fehler? Es wurde noch nichts gemeldet.')}")
+        self.lbl_taken.configure(text=f"⚠ {whose.said(taken.no, taken.title, taken.who)} {tr('Es wurde noch nichts gemeldet.')}")
         self.row_taken.pack(side="bottom", fill="x", pady=(8, 0), before=self.lbl_warn)
         self.lbl.configure(text="Noch nicht gemeldet. Bitte zuerst die Frage darüber beantworten.")
         self.look()
@@ -311,9 +322,9 @@ class Window(signwin.Signing, tk.Toplevel):
         import caseflow
         with caseflow.at(app, self.case) as place:
             if not place.gone:
-                if a == whose.SAME:
+                if a != whose.WRONG:
                     app._report = url
-                whose.settle(app, whose.OTHER if a == whose.SAME else whose.WRONG)
+                whose.settle(app, {whose.SAME: whose.OTHER, whose.OWN: whose.OWN}.get(a, whose.WRONG))
         app.refresh_cases()
         app.cases_page.fill()
         self.taken = None
@@ -325,7 +336,7 @@ class Window(signwin.Signing, tk.Toplevel):
         self.row_taken.pack_forget()
         self.btn.pack_forget()                               # hier gibt es nichts mehr zu melden
         self.btn_without.pack_forget()
-        self.lbl.configure(text=f"Es wurde kein eigener Bericht angelegt. Dein Fall gehört jetzt zu Nr. {taken.no}. Neues dazu gibst du mit „Nachmeldung …“ weiter.")
+        self.lbl.configure(text=f"Das ist schon dein Bericht. Dein Fall gehört jetzt zu Nr. {taken.no}, es wurde kein zweiter angelegt." if a == whose.OWN else f"Es wurde kein eigener Bericht angelegt. Dein Fall gehört jetzt zu Nr. {taken.no}. Neues dazu gibst du mit „Nachmeldung …“ weiter.")
 
     def back(self):
         """Zum Feld für den Link, in dem Modus, der gerade offen ist."""

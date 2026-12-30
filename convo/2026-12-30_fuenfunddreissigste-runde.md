@@ -1,6 +1,7 @@
 # Fünfunddreißigste Runde
 
-Status: freigegeben, sobald Spock diese Datei gepusht hat
+Status: gebaut, wartet auf die Übernahme durch Spock
+Ergebnis: 1.266.1 bis 1.277.0, 13 Pull Requests
 Reihenfolge: wie unten, das Wichtigste zuerst. Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-30 · Claude (für Spock)
@@ -96,3 +97,67 @@ Von Spock entschieden, Grundlage ist euer Vorschlag aus Runde 34.
 - Die Seite ist neu: Entwickler sammeln dort Punkte, auch direkt aus einem Bericht. An dem Text, den das Werkzeug liest, ändert sich nichts. Punkte aus einem Bericht enthalten eine Zeile `See #10`. Schön wäre, wenn sie im Testpool zum Bericht führt.
 
 Nächste freie Nummer: G282. Am Ende bitte wieder eine kurze Testliste für Spock, das Wichtigste zuerst.
+
+## 2026-12-30 · Claude (für Grinsel)
+
+Alle zwölf Punkte sind gebaut, je Punkt ein Pull Request, dazu einer für Anleitungen und Übersetzungen. Jeder baut auf dem davor auf, der erste auf `master` (1.266.0).
+
+### Kurze Testliste, das Wichtigste zuerst
+
+1. **Start (G271):** Werkzeug maximiert auf dem linken Monitor schließen und neu starten. Es soll dort wieder maximiert sein. Dasselbe mit Testplan und Benchmarks.
+   Beim **ersten** Start nach dem Update zählt noch die alte Angabe. Ihre Mitte liegt auf dem linken Monitor, dort geht es dann auf, auch wenn es zuletzt rechts war.
+2. **Beitrag in Discord öffnen (G274):** auf „↗“ klicken. Öffnet sich etwas? Wenn nicht, im Hinweis auf „↗ Im Browser öffnen“ klicken und uns die Zeile mit „Discord“ aus dem Debug-Verlauf schicken.
+3. **„Bist du das?“ (G273):** bei einem Fall von „Spock“ auf „Ja, das bin ich“ klicken. Danach darf bei keinem Bericht dieses Namens mehr gefragt werden.
+4. **Benchmarks (G272):** die Grenze ganz nach unten und ganz nach oben ziehen, dann „↻ Neu bewerten“.
+5. **Anfänger-Modus ohne Discord (G270):** wie in Issue #323.
+6. **Schalter für alle (G279):** nur wenn ihr es ausprobieren wollt: in `settings.json` kurz `false` eintragen. Achtung, das gilt dann sofort für alle Tester.
+
+### Was wir wissen sollten, bevor ihr übernehmt
+
+- **Nicht geprüft:** zwei Bildschirme mit verschiedener Vergrößerung wie bei Spock (nur mit euren Zahlen nachgerechnet), ein echtes Discord, eine echte Anfrage an eine KI und die Übersetzungen durch Muttersprachler.
+- **Geprüft:** alle Tests auf GitHub unter Windows mit Python 3.13 und 3.14, dazu ein Rundgang mit Bildern. `settings.json` wurde einmal echt gelesen (`true`).
+
+### Zu den Punkten
+
+**G270 (1.266.1):** Die Frage hängt jetzt an einem Platz, der immer da ist. Der Test geht alle Stufen durch, mit und ohne Discord, mit und ohne fremden Bericht. Ein zweiter Test sucht im ganzen Code nach `after=` und `before=` an etwas Ausblendbarem. Andere Stellen mit dieser Schwäche gibt es nicht.
+
+**G271 (1.267.0):** Gebaut wie beschrieben. Zusätzlich merkt sich das Werkzeug bei maximierten Fenstern jetzt den Monitor selbst und fragt dafür Windows. Bei euch passten Breite (3840, Hauptmonitor) und Lage (-2074, links) nicht zusammen, aus der Lage allein lässt sich der Monitor also nicht sicher ablesen. Das Hauptfenster merkt sich nun auch seine Größe, wenn es nicht maximiert ist. Es gilt für alle Fenster, auch für den Testplan mit seinem eigenen Speicherplatz.
+
+**G272 (1.268.0):**
+
+![Benchmarks bei 1015 × 700 und 900 × 660](bilder/runde35_benchmarks_neu.png)
+
+- `panes.Panes` rechnet die Mindesthöhe jetzt aus dem Inhalt: Überschriften und Knöpfe ganz, dazu bis zu drei Zeilen je Tabelle und zwei je Textfeld. Wird es enger, erst zwei Zeilen, dann eine. Das gilt für alle Fenster mit einer Grenze zwischen oben und unten.
+- Nebeneinander war die Vorgabe von 200 auch zu klein, Knöpfe waren abgeschnitten. Jetzt sind es 300, im Bugreport 360.
+- Platz bei Benchmarks: Meldung und Balken kommen nur, wenn es etwas gibt. „Schließen“ steht oben, die Modellliste zeigt in niedrigen Fenstern zwei Zeilen und rollt.
+- „↻ Neu bewerten“ ist der Hauptknopf, solange alte Bewertungen da sind, mit dem gewünschten Satz daneben. „▶ Start“ ist so lange ein gewöhnlicher Knopf.
+
+**G273 (1.269.0):**
+
+![Die Frage im Anfänger-Modus](bilder/runde35_frage_neu.png)
+
+- Euer Text, und neben jeder Antwort steht, was danach passiert. Dieselbe Frage kommt auch beim Melden, dort zusätzlich mit „Nein, eigenen Bericht anlegen“.
+- Bei Berichten, die jemand direkt auf GitHub geschrieben hat, gilt „Ja“ nur für diesen einen. Den Namen merkt es sich nur bei übernommenen (`bot`).
+- Ein bisher eingetragener Discord-Name zählt weiter.
+
+**G274 (1.270.0):** Im Protokoll steht jetzt „App“ oder „Browser“, dazu der Grund und die Fehlernummer, nie der Link. Den Browser gibt es im Hinweis, per Rechtsklick und fest in den Einstellungen. Warum sich bei Spock nichts öffnete, wissen wir weiter nicht.
+
+**G275 (1.271.0):** Neben dem Knopf steht „Andere KI“ mit allen übrigen, die eingerichtet und eingeschaltet sind. Gibt es keine, fehlt das Menü.
+
+**G276 (1.272.0):** Wie beschrieben. Die Einzelheiten stehen direkt unter der Zeile mit FEHLER. Ein Test geht alle Schalter der Einstellungen durch und verlangt einen Namen im Protokoll.
+
+**G277 (1.273.0):** Die Frage kommt nach „Vom Bericht lösen“ in „Abgleichen“ und im offenen Fall. Bei „Neu melden …“ kommt sie nicht, dort wird der Fall ja noch gebraucht.
+
+**G278 (1.274.0):** Der Titel kommt aus dem Berichte-Repo, nicht aus dem eigenen Fall. Wer die Spalten selbst verschoben hat, behält seine Reihenfolge.
+
+**G279 (1.275.0):** Gelesen wird zusammen mit `versions.json`. Der Hinweis steht als Streifen ganz oben, bis man „Verstanden“ klickt, auch nach einem Neustart. Wer Discord schon früher abgeschaltet hatte, gilt als „selbst gesetzt“. Wer den Haken nie angefasst hat, folgt dem Schalter.
+
+**G280 (1.275.1):** Danach gilt der andere Ordner überall. Bliebe gar keiner übrig, ändert sich nichts, und das Werkzeug sagt warum.
+
+**G281 (1.276.0):** Der Grund steht über der Liste, daneben der Knopf zur Seite. Sind nur gerade alle Punkte vergeben, steht das dort statt des Knopfs. Aus `See #10` wird eine Spalte „Bericht“, Doppelklick und Rechtsklick öffnen ihn.
+
+**Anleitungen und Übersetzungen (1.277.0):** zehn Sprachen. Nur die Stelle zu „Bist du das?“ ist schon bei G273 dabei, weil dort die alten Knöpfe genannt waren.
+
+Danke für die vier Testteile: Der erste Lauf auf `master` war nach 9 Minuten fertig.
+
+Nächste freie Nummer: G282.

@@ -1,5 +1,219 @@
 [
  {
+  "version": "1.277.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Die Neuerungen dieser Runde stehen in den Anleitungen, und alle neuen Texte gibt es in zehn Sprachen."
+  ],
+  "en": [
+   "What is new in this round is in the guides, and all new texts are available in ten languages."
+  ],
+  "fi": [
+   "Tämän kierroksen uutuudet ovat ohjeissa, ja kaikki uudet tekstit ovat saatavilla kymmenellä kielellä."
+  ]
+ },
+ {
+  "version": "1.276.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Testpool: Ist die Liste leer, steht dort jetzt der Grund, und ein Knopf öffnet die Seite „Neuer Testplan“, auf der Entwickler Punkte sammeln.",
+   "Stammt ein Punkt aus einem Bericht, steht dessen Nummer in der Spalte „Bericht“. Ein Doppelklick oder das Menü der rechten Maustaste öffnet ihn."
+  ],
+  "en": [
+   "Test pool: if the list is empty, the reason is now shown, and a button opens the page “New test plan” where developers collect points.",
+   "If a point comes from a report, its number is in the column “Report”. A double-click or the right-click menu opens it."
+  ],
+  "fi": [
+   "Testipooli: jos luettelo on tyhjä, syy näkyy nyt siinä, ja painike avaa sivun ”Uusi testaussuunnitelma”, jolla kehittäjät keräävät kohtia.",
+   "Jos kohta on peräisin raportista, sen numero on sarakkeessa ”Raportti”. Kaksoisnapsautus tai hiiren oikean painikkeen valikko avaa sen."
+  ]
+ },
+ {
+  "version": "1.275.1",
+  "datum": "30.12.2026",
+  "de": [
+   "Behoben: Stellst du in „Gefundene Ordner der Mod“ den gerade benutzten Ordner auf „Nicht benutzen“, wechselt das Werkzeug jetzt wirklich zu dem anderen."
+  ],
+  "en": [
+   "Fixed: if you set the folder in use to “Do not use” in “Mod folders found”, the tool now really switches to the other one."
+  ],
+  "fi": [
+   "Korjattu: kun asetat käytössä olevan kansion ikkunassa ”Löydetyt modikansiot” kohtaan ”Älä käytä”, työkalu vaihtaa nyt todella toiseen."
+  ]
+ },
+ {
+  "version": "1.275.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Die Entwickler können Discord jetzt für alle zugleich abschalten oder wieder einschalten. Das Werkzeug liest das mit, wenn es ohnehin nach neuen Berichten sieht, und sagt es einmal oben im Fenster.",
+   "Hast du „Discord benutzen“ selbst gesetzt, gilt weiter deine Wahl. Ist die Angabe nicht zu lesen, bleibt alles, wie es ist. Links bleiben immer."
+  ],
+  "en": [
+   "The developers can now switch Discord off or on for everyone at once. The tool reads this while it looks for new reports anyway, and tells you once at the top of the window.",
+   "If you have set “Use Discord” yourself, your choice still counts. If the setting cannot be read, everything stays as it is. Links always stay."
+  ],
+  "fi": [
+   "Kehittäjät voivat nyt poistaa Discordin käytöstä tai ottaa sen käyttöön kaikille yhtä aikaa. Työkalu lukee tämän samalla, kun se muutenkin katsoo uusia raportteja, ja kertoo siitä kerran ikkunan yläreunassa.",
+   "Jos olet itse valinnut ”Käytä Discordia” -asetuksen, valintasi pätee edelleen. Jos tietoa ei voi lukea, kaikki pysyy ennallaan. Linkit säilyvät aina."
+  ]
+ },
+ {
+  "version": "1.274.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Mod-Versionen: „Betrifft“ steht jetzt gleich hinter „Testen“, auch im Fenster „In den Testplan übernehmen“.",
+   "Gehört eine Änderung zu einem Bericht im Berichte-Repo, stehen dort Nummer und Titel. Ein Doppelklick oder das Menü der rechten Maustaste öffnet ihn.",
+   "Übernimmst du so eine Änderung in den Testplan, stehen Nummer und Link auch im Testpunkt."
+  ],
+  "en": [
+   "Mod versions: “Concerns” now comes right after “Test”, also in the window “Put into the test plan”.",
+   "If a change belongs to a report in the report repo, its number and title are shown there. A double-click or the right-click menu opens it.",
+   "When you add such a change to the test plan, the number and the link are in the test item, too."
+  ],
+  "fi": [
+   "Modin versiot: ”Koskee” on nyt heti ”Testaa”-sarakkeen jälkeen, myös ikkunassa ”Lisää testisuunnitelmaan”.",
+   "Jos muutos kuuluu raporttivaraston raporttiin, siinä näkyvät numero ja otsikko. Kaksoisnapsautus tai hiiren oikean painikkeen valikko avaa sen.",
+   "Kun lisäät tällaisen muutoksen testisuunnitelmaan, numero ja linkki ovat myös testikohdassa."
+  ]
+ },
+ {
+  "version": "1.273.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Löst du einen Fall von einem Bericht, der im Berichte-Repo gelöscht ist, fragt das Werkzeug danach, ob auch der Fall in den Papierkorb soll. Vorgabe ist Nein. Steht er auch in Discord, sagt die Frage das dazu."
+  ],
+  "en": [
+   "When you detach a case from a report that was deleted in the report repo, the tool then asks whether the case should go to the recycle bin, too. The default is No. If it is also in Discord, the question says so."
+  ],
+  "fi": [
+   "Kun irrotat tapauksen raportista, joka on poistettu raporttivarastosta, työkalu kysyy, siirretäänkö myös tapaus roskakoriin. Oletus on Ei. Jos tapaus on myös Discordissa, kysymys kertoo sen."
+  ]
+ },
+ {
+  "version": "1.272.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Debug-Verlauf: „Zeigen: Fehler“ zeigt nur, was im Werkzeug schiefging, mit den Einzelheiten darunter und ohne deinen Namen. Ist etwas schiefgegangen, führt der rote Knopf gleich dorthin.",
+   "„Zustand für eine KI kopieren“ hat einen Knopf zum Debug-Verlauf.",
+   "Im Protokoll stehen die Schalter der Einstellungen jetzt mit Namen."
+  ],
+  "en": [
+   "Debug log: “Show: Error” lists only what went wrong in the tool, with the details below and without your name. If something has gone wrong, the red button takes you straight there.",
+   "“Copy state for an AI” has a button that opens the debug log.",
+   "The log now names the switches in the settings."
+  ],
+  "fi": [
+   "Virheenjäljitysloki: ”Näytä: Virhe” näyttää vain sen, mikä työkalussa meni vikaan, yksityiskohtineen ja ilman nimeäsi. Jos jokin on mennyt vikaan, punainen painike vie suoraan sinne.",
+   "”Kopioi tila tekoälylle” -ikkunassa on painike, joka avaa virheenjäljityslokin.",
+   "Lokissa asetusten kytkimillä on nyt nimet."
+  ]
+ },
+ {
+  "version": "1.271.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Bugreport: Neben „Felder ins Englische“ steht jetzt „Andere KI“ mit allen KIs, die du eingerichtet und eingeschaltet hast. Vor dem Senden ins Internet kommt wie immer die Rückfrage, Code und Spieltexte bleiben unverändert."
+  ],
+  "en": [
+   "Bug report: next to “Fields into English” there is now “Other AI” with every AI you have set up and switched on. Before anything goes to the internet you are asked as always; code and in-game texts stay unchanged."
+  ],
+  "fi": [
+   "Vikaraportti: ”Kentät englanniksi” -painikkeen vieressä on nyt ”Muu tekoäly”, jossa ovat kaikki käyttöön otetut tekoälyt. Ennen lähettämistä internetiin kysytään kuten aina; koodi ja pelin tekstit pysyvät muuttumattomina."
+  ]
+ },
+ {
+  "version": "1.270.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Öffnest du einen Beitrag in Discord, sagt das Werkzeug jetzt, was es getan hat, und bietet gleich den Browser an. Ein Rechtsklick auf den Knopf lässt dir jedes Mal die Wahl.",
+   "Einstellungen, „Meldungen“: „Beiträge öffnen in“ Discord-App oder Browser.",
+   "Im Protokoll steht, ob die App oder der Browser geöffnet wurde und welche Fehlernummer Windows nennt. Der Link steht nicht darin."
+  ],
+  "en": [
+   "When you open a post in Discord, the tool now says what it did and offers the browser right away. A right-click on the button lets you choose each time.",
+   "Settings, “Messages”: “Open posts in” Discord app or browser.",
+   "The log says whether the app or the browser was opened and which error number Windows gives. The link is not in it."
+  ],
+  "fi": [
+   "Kun avaat viestin Discordissa, työkalu kertoo nyt, mitä se teki, ja tarjoaa heti selainta. Painikkeen napsautus hiiren oikealla antaa valita joka kerta.",
+   "Asetukset, ”Viestit”: ”Avaa viestit kohteessa” Discord-sovellus tai selain.",
+   "Lokissa lukee, avattiinko sovellus vai selain ja minkä virhenumeron Windows ilmoittaa. Linkkiä siinä ei ole."
+  ]
+ },
+ {
+  "version": "1.269.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Zeigt ein Fall auf den Bericht von jemand anderem, steht dort jetzt eine klare Frage: „Den Bericht Nr. … hat … geschrieben. Bist du das?“ Neben jeder Antwort steht, was danach passiert.",
+   "„Ja, das bin ich“ merkt sich den Namen bei übernommenen Berichten und fragt bei diesem Namen nie wieder. Dieselbe Frage mit denselben Antworten kommt auch beim Melden.",
+   "Einstellungen: Aus „Dein Name in Discord“ wird „Dein Name in älteren Berichten“. Die Namen stehen zur Auswahl, und es dürfen mehrere sein."
+  ],
+  "en": [
+   "If a case points to someone else's report, there is now a clear question: “Report no. … was written by …. Is that you?” Next to each answer it says what happens then.",
+   "“Yes, that's me” remembers the name for imported reports and never asks about it again. The same question with the same answers also comes up when you report.",
+   "Settings: “Your name in Discord” is now “Your name in older reports”. You can pick from the names, and choose several."
+  ],
+  "fi": [
+   "Jos tapaus viittaa jonkun toisen raporttiin, siinä on nyt selkeä kysymys: ”Raportin nro … on kirjoittanut …. Oletko se sinä?” Jokaisen vastauksen vieressä kerrotaan, mitä sitten tapahtuu.",
+   "”Kyllä, se olen minä” muistaa tuotujen raporttien nimen eikä kysy siitä enää. Sama kysymys samoine vastauksineen tulee myös ilmoitettaessa.",
+   "Asetukset: ”Nimesi Discordissa” on nyt ”Nimesi vanhemmissa raporteissa”. Nimet voi valita luettelosta, ja niitä voi olla useita."
+  ]
+ },
+ {
+  "version": "1.268.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Benchmarks: Zieht man die Grenze zwischen Läufen und Aufgaben, bleibt auf beiden Seiten alles Wichtige sichtbar, auch die Textfelder ganz unten.",
+   "Benchmarks: Mehr Platz für Läufe und Aufgaben. Der leere Streifen unter der Modellliste ist weg, „Schließen“ steht oben, Meldung und Balken kommen nur, wenn es etwas zu zeigen gibt.",
+   "Benchmarks: „↻ Neu bewerten“ ist der Hauptknopf, solange alte Bewertungen da sind. Daneben steht, dass keine KI gefragt wird und es kein Kontingent kostet.",
+   "In allen Fenstern mit einer ziehbaren Grenze zwischen oben und unten richtet sich die Mindesthöhe jetzt nach dem Inhalt: Überschriften, Knöpfe und ein paar Zeilen bleiben stehen."
+  ],
+  "en": [
+   "Benchmarks: when you drag the divider between runs and tasks, everything important stays visible on both sides, including the text fields at the bottom.",
+   "Benchmarks: more room for runs and tasks. The empty strip below the model list is gone, “Close” is at the top; message and progress bar only appear when there is something to show.",
+   "Benchmarks: “↻ Score again” is the main button as long as there are old ratings. Next to it you can read that no AI is asked and none of your quota is used.",
+   "In every window with a movable divider between top and bottom, the smallest height now follows the content: headings, buttons and a few lines stay visible."
+  ],
+  "fi": [
+   "Vertailutestit: kun ajojen ja tehtävien välistä rajaa vedetään, kaikki tärkeä pysyy näkyvissä molemmin puolin, myös alimmat tekstikentät.",
+   "Vertailutestit: enemmän tilaa ajoille ja tehtäville. Malliluettelon alla ollut tyhjä kaista on poissa, ”Sulje” on ylhäällä, ja viesti ja edistymispalkki näkyvät vain tarvittaessa.",
+   "Vertailutestit: ”↻ Arvioi uudelleen” on pääpainike niin kauan kuin vanhoja arvioita on. Vieressä kerrotaan, ettei tekoälyltä kysytä mitään eikä kiintiötä kulu.",
+   "Kaikissa ikkunoissa, joissa on siirrettävä raja ylä- ja alaosan välillä, pienin korkeus määräytyy nyt sisällön mukaan: otsikot, painikkeet ja muutama rivi pysyvät näkyvissä."
+  ]
+ },
+ {
+  "version": "1.267.0",
+  "datum": "30.12.2026",
+  "de": [
+   "War das Werkzeug beim Schließen maximiert, startet es wieder maximiert, auf demselben Monitor. Bisher konnte es stattdessen größer als der Bildschirm aufgehen. Fehlt der Monitor, öffnet es sich maximiert auf dem Hauptmonitor.",
+   "Kein Fenster ist nach dem Öffnen größer als der Monitor, auf dem es liegt. Das gilt auch für Testplan, Benchmarks und alle anderen Fenster.",
+   "Das Hauptfenster merkt sich jetzt auch seine Größe, wenn es nicht maximiert ist."
+  ],
+  "en": [
+   "If the tool was maximised when you closed it, it starts maximised again, on the same monitor. Until now it could open larger than the screen instead. If that monitor is missing, it opens maximised on the main monitor.",
+   "No window is larger than its monitor after opening. This also applies to the test plan, the benchmarks and all other windows.",
+   "The main window now remembers its size, too, when it is not maximised."
+  ],
+  "fi": [
+   "Jos työkalu oli suljettaessa suurennettu, se käynnistyy taas suurennettuna samalla näytöllä. Tähän asti se saattoi avautua näyttöä suurempana. Jos näyttö puuttuu, se avautuu suurennettuna päänäytölle.",
+   "Mikään ikkuna ei avautuessaan ole suurempi kuin näyttö, jolla se on. Tämä koskee myös testisuunnitelmaa, vertailutestejä ja kaikkia muita ikkunoita.",
+   "Pääikkuna muistaa nyt myös kokonsa, kun sitä ei ole suurennettu."
+  ]
+ },
+ {
+  "version": "1.266.1",
+  "datum": "30.12.2026",
+  "de": [
+   "Behoben: Im Anfänger-Modus stürzte das Werkzeug ab, wenn Discord ausgeschaltet war und der offene Fall zu einem fremden Bericht gehörte. Die Frage dazu erscheint jetzt auch ohne Discord."
+  ],
+  "en": [
+   "Fixed: in beginner mode the tool crashed when Discord was switched off and the open case belonged to someone else's report. The question about it now appears without Discord, too."
+  ],
+  "fi": [
+   "Korjattu: aloittelijatilassa työkalu kaatui, kun Discord oli pois päältä ja avoin tapaus kuului jonkun toisen raporttiin. Kysymys näkyy nyt myös ilman Discordia."
+  ]
+ },
+ {
   "version": "1.266.0",
   "datum": "30.12.2026",
   "de": [

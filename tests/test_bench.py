@@ -431,18 +431,56 @@ class InTheTool(AppCase):
         """Bei 1320 x 675 blieben von der Tabelle der Läufe elf Bildpunkte."""
         win, s = self.win, self.app.scale
         row = int(ttk.Style(win).lookup("Treeview", "rowheight") or 20)
+        least = 2 * row + int(18 * s)                        # Überschrift und zwei Läufe
         for wide, high in ((1320, 675), (900, 660), (1320, 860), (1320, 675)):
             win.geometry(f"{int(wide * s)}x{int(high * s)}")
             end = time.time() + 5
             while time.time() < end:
                 self.app.update()
                 time.sleep(.01)
-                if win.winfo_height() >= int(min(high, 600) * s) and win.tree.winfo_height() >= 3 * row and win.tasks.winfo_height() >= 2 * row and win.txt_right.winfo_height() >= 40 * s:
+                if win.winfo_height() >= int(min(high, 600) * s) and win.tree.winfo_height() >= least and win.tasks.winfo_height() >= 2 * row and win.txt_right.winfo_height() >= 40 * s:
                     break
             parts = [(str(w).rpartition(".")[2], w.winfo_y(), w.winfo_height(), w.winfo_reqheight()) for box in (win.pan.master, win.tree.master.master, win.tasks.master.master) for w in box.winfo_children()]
-            self.assertGreaterEqual(win.tree.winfo_height(), 3 * row, (wide, high, parts))
+            self.assertGreaterEqual(win.tree.winfo_height(), least, (wide, high, parts))
             self.assertGreaterEqual(win.tasks.winfo_height(), 2 * row, (wide, high, parts))
             self.assertGreaterEqual(win.txt_right.winfo_height(), 40 * s, (wide, high, parts))
+
+    def test_dragging_hides_nothing(self):
+        """Zog man die Grenze nach unten, rutschten die Textfelder aus dem Fenster."""
+        win, s = self.win, self.app.scale
+        row, held = int(ttk.Style(win).lookup("Treeview", "rowheight") or 20), win.pan.panes_kept
+        win.geometry(f"{int(1000 * s)}x{int(700 * s)}")
+        end = time.time() + 1.5
+        while time.time() < end:
+            self.app.update()
+            time.sleep(.01)
+        for to in (5000, -5000):
+            at = held.at()[0] + 1
+            win.pan.event_generate("<ButtonPress-1>", x=20, y=at, time=1000 if to > 0 else 9000)
+            win.pan.event_generate("<B1-Motion>", x=20, y=at + to)
+            win.pan.event_generate("<ButtonRelease-1>", x=20, y=at + to)
+            for _ in range(10):
+                self.app.update()
+                time.sleep(.02)
+            low = win.pan.winfo_rooty() + win.pan.winfo_height()
+            seen = to, held.room(), held.mins(), held.at(), win.tree.winfo_height(), win.tasks.winfo_height(), win.txt_right.winfo_height()
+            self.assertLessEqual(win.txt_right.winfo_rooty() + win.txt_right.winfo_height(), low + 2, seen)
+            self.assertGreaterEqual(win.txt_right.winfo_height(), 30 * s, seen)
+            self.assertGreaterEqual(min(win.tree.winfo_height(), win.tasks.winfo_height()), 2 * row - 4, seen)      # Überschrift und eine Zeile
+
+    def test_state_and_bar_only_when_there_is_something(self):
+        win = self.win
+        win.var_state.set("")
+        self.app.update()
+        self.assertEqual((win.lbl_state.winfo_manager(), win.bar.winfo_manager()), ("", ""))
+        win.var_state.set("Etwas")
+        self.assertEqual(win.lbl_state.winfo_manager(), "pack")
+        with mock.patch.object(benchpage.Window, "engine", SimpleNamespace(halt=False, runs=[])):
+            win.show_state()
+            there = win.bar.master.pack_slaves()
+            self.assertEqual(there.index(win.bar), there.index(win.lbl_state) + 1)
+        win.show_state()
+        self.assertEqual(win.bar.winfo_manager(), "")
 
     def test_broken_results_do_no_harm(self):
         folder = self.app.app_dir / "benchmarks" / "ergebnisse"

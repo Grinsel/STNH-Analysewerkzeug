@@ -53,6 +53,8 @@ PLACES = {
     "verdicts.Book.save": (GONE, "eigene Zwischendatei der Urteile zu Funden, erst vollständig geschrieben"),
     "versions._git": (START, "git, nur log, mit den Schaltern aus guard.GIT"),
     "winhelp.clipboard_image": (START, "powershell mit festem Text, der Pfad geht als Umgebungsvariable mit"),
+    "pool.Window.new_plan": (START, "feste Adresse: die Seite „Neuer Testplan“ des Berichte-Repos, auf Klick"),
+    "whatnext.open_report": (START, "Bericht im Berichte-Repo zu einer Änderung, feste Adresse mit einer Zahl, auf Doppelklick"),
     "winhelp.open_in_discord": (START, "discord://, der Link ist vorher geprüft (cases.DISCORD_LINK, nur Ziffern)"),
     "depspage.DepsPage.export": (START, "öffnet den eigenen Debug-Ordner"),
     "depspage.DepsPage.wiki": (START, "feste Adresse des STNH-Wikis, dahinter die Event-ID"),

@@ -46,7 +46,7 @@ In **⚙ Impostazioni**, alla voce **Edizione della mod**, scegli la beta o la v
 
 Dove le guide dicono «Beta», altrimenti si intende l’edizione scelta.
 
-**🔍 Cartelle della mod trovate …** in **⚙ Impostazioni** → **Cartelle** mostra quali copie della mod ci sono sul tuo PC, ognuna con una proposta di che cosa sia. La confermi con **✓ Applica**. Al primo avvio lo strumento chiede solo se qualcosa non è chiaro. Uno stato di sviluppo non diventa mai la beta da solo.
+**🔍 Cartelle della mod trovate …** in **⚙ Impostazioni** → **Cartelle** mostra quali copie della mod ci sono sul tuo PC, ognuna con una proposta di che cosa sia. La confermi con **✓ Applica**. Al primo avvio lo strumento chiede solo se qualcosa non è chiaro. Uno stato di sviluppo non diventa mai la beta da solo. Se escludi quella in uso, lo strumento passa all’altra.
 
 ## 2. Caccia ai bug
 
@@ -166,7 +166,9 @@ Nel server Discord della mod entri con l’invito [discord.gg/pdg](https://disco
 
 **Segnalazione lunga: post breve, il resto come file**: se la segnalazione non sta in un messaggio, nel post va una versione accorciata e il testo completo va in allegato come `report_details.md`. La sintesi resta sempre intera, vengono accorciati solo problema e causa. Una correzione lunga sta nell’allegato, il post vi rimanda. Senza spunta il testo viene diviso in più messaggi.
 
-**Usa Discord** in **⚙ Impostazioni** → **Segnalazioni** disattiva tutto questo. Si segnala allora solo nel [repo delle segnalazioni](#10-repo-delle-segnalazioni), anche aggiunte e nuove prove. I link già nei tuoi casi restano.
+**Usa Discord** in **⚙ Impostazioni** → **Segnalazioni** disattiva tutto questo. Si segnala allora solo nel [repo delle segnalazioni](#10-repo-delle-segnalazioni), anche aggiunte e nuove prove. I link già nei tuoi casi restano. Anche gli sviluppatori possono disattivare Discord per tutti; in quel caso compare una volta in alto nella finestra. Se hai impostato la spunta di persona, vale la tua scelta.
+
+Se l’app di Discord non fa nulla quando apri un messaggio, fai clic destro sul pulsante e scegli **↗ Apri nel browser**. Per cambiarlo in modo permanente c’è **Apri i messaggi in** nelle impostazioni.
 
 ## 5. Errori di log
 
@@ -280,7 +282,7 @@ La casella **Anche al repo segnalazioni** sta accanto a «Richiede una nuova par
 
 - Non inserire mai un codice che ti ha mandato qualcun altro. L’accesso è nell’archivio credenziali di Windows, **Esci** lo cancella.
 - Prima di creare, lo strumento controlla su GitHub se quel post ha già una segnalazione. In tal caso non ne crea una seconda e si ricorda solo il link. Se il controllo non riesce, non viene segnalato nulla. Poi nel caso c’è «✓ Nel forum e nel repo» con entrambi i link.
-- Se dietro il tuo link c’è la segnalazione di un’altra persona, lo strumento chiede: **È lo stesso**, **Link sbagliato** o **È la mia segnalazione**. Finché non rispondi, lì non va nessuno stato. Riconosce le tue segnalazioni più vecchie se il tuo nome è scritto in **Il tuo nome su Discord**, in **⚙ Impostazioni** → **Segnalazioni**.
+- Se la segnalazione dietro il tuo link l’ha scritta un’altra persona, lo strumento chiede: sei tu? Un «Sì» ricorda il nome se la segnalazione viene da Discord, e non lo chiede mai più. Se è solo lo stesso errore, il caso resta collegato. Se il link era sbagliato, il caso torna a essere una bozza. Finché non rispondi, lì non va nessuno stato. I tuoi nomi sono in **⚙ Impostazioni** → **Segnalazioni**, alla voce **Il tuo nome nelle vecchie segnalazioni**.
 - Se il caso è già oltre «segnalato» e hai i diritti nel repo, lo stato può andare subito come commento, se vuoi. Scheda grafica e RAM vengono inviate se sono nella segnalazione bug.
 - Dopo l’invio la finestra indica quali file devi ancora allegare, con i pulsanti per cartella e segnalazione. Trascinali in un commento nel browser e spunta **allegato**.
 - I salvataggi nella cartella sono già copie senza nomi dei giocatori, compresse in .zip, perché GitHub non accetta .sav. Se un salvataggio ha una struttura insolita, lo strumento non ne fa una copia ripulita e rimanda alla pagina [files.html](https://spock55000.github.io/stnh-reports/files.html). I log passano sempre da questa pagina. Un’immagine della memoria di lavoro (`minidump.dmp`) non viene mai inviata.
@@ -298,7 +300,7 @@ La casella **Anche al repo segnalazioni** sta accanto a «Richiede una nuova par
   - La stessa cosa c’è nel caso: se nel repo lo stato è diverso, nella segnalazione bug compare **🌐 Dare lo stato anche al repo …**.
 - **Risposte**: commenti che il team ha scritto nel repo sotto i tuoi casi. **💬 Mettere nella cronologia** inserisce quelli selezionati nella cronologia con lo sviluppatore, con nome, data e una scelta preimpostata per «Questo è:». **Non serve** li nasconde. Ogni commento arriva una sola volta. I tuoi, quelli del bot e le semplici righe come «Status: Fixed» qui non ci sono, e nello stato nulla cambia da solo. Vale anche per i tuoi suggerimenti, lì le trovi poi sotto **💬 Risposte**.
 - **Solo da te**: casi segnalati che lì mancano. **🌐 Segnalare …** apre il caso con l’anteprima. **🌐 Segnalare tutti i mancanti …** mostra un elenco di tutti i casi con un post in Discord, oppure solo quelli selezionati se ne hai selezionati più di uno e clicchi su «Segnalare …». Un clic su una riga mostra esattamente il testo che diventerà pubblico. Dove si nota qualcosa (resti in tedesco, il tuo nome utente, forse già presente), la spunta non è messa. Solo **🌐 Segnalare 12 pubblicamente** (il numero è quello degli spuntati) li invia, uno dopo l’altro con una breve pausa. **Fermare** si può in qualsiasi momento, il giro successivo continua con il resto. Anche qui lo strumento controlla prima di ogni segnalazione se esiste già.
-- **Cancellato dal repo** appare quando una delle tue segnalazioni lì non esiste più. Per ogni caso scegli **Scollegare dalla segnalazione**, **Segnala di nuovo …**, **Lasciare così** o **🗑 Caso nel cestino …**. Nulla cambia da solo, e alle segnalazioni cancellate non si invia più nulla.
+- **Cancellato dal repo** appare quando una delle tue segnalazioni lì non esiste più. Per ogni caso scegli **Scollegare dalla segnalazione**, **Segnala di nuovo …**, **Lasciare così** o **🗑 Caso nel cestino …**. Nulla cambia da solo, e alle segnalazioni cancellate non si invia più nulla. Dopo il distacco lo strumento chiede se anche il caso deve finire nel cestino.
 - Poi in «Segnalazioni» le colonne **N. repo** e **Da** mostrano cosa c’è lì. Il nome resta in questo elenco, non entra in nessun caso, pacchetto o richiesta a un’IA. Se il repo conosce già un evento, c’è scritto nella segnalazione bug sotto il semaforo.
 - All’avvio e poi ogni 30 minuti lo strumento guarda da solo, in sola lettura. Sul pulsante appare allora un numero. In **⚙ Impostazioni** → **Segnalazioni** lo disattivi (**Cercare nuove segnalazioni all’avvio**) o cambi l’intervallo (**Poi ricontrollare, ogni**). Nei tuoi casi non entra nulla finché non clicchi.
 
@@ -321,7 +323,7 @@ La scheda **🔄 Versioni mod** mostra che cosa cambia tra due edizioni del mod.
 - Il confronto è per eventi, oggetti di script e chiavi di testo, non per righe. Un clic mostra vecchio e nuovo.
 - Che cosa provare prima? Eventi, mappe e tutto ciò che aveva già segnalazioni sono in alto. **✅ Aggiungi al piano di test …** ne fa punti per il piano di test, e prima scegli. Dallo stato di sviluppo non si può, di proposito.
 - **Testo mancante** mostra i nuovi oggetti senza testo inglese o tedesco. Se la fonte ha una cronologia Git, un clic sulla riga mostra anche quando il file è stato modificato l’ultima volta.
-- **Riguarda** mostra in alto ciò che tocca i tuoi casi (anche archiviati): forse un bug è risolto.
+- **Riguarda** mostra in alto ciò che tocca i tuoi casi (anche archiviati): forse un bug è risolto. Se nel repo c’è una segnalazione in merito, lì compaiono numero e titolo, e un doppio clic la apre.
 - Nuova partita? Alcune modifiche non hanno effetto in un salvataggio in corso. Per le mappe c’è «Serve una nuova partita», per imperi predefiniti, sistemi di partenza, origini ed eventi che partono solo all’inizio del gioco «Probabilmente serve una nuova partita». La seconda è una supposizione. Se non c’è scritto nulla, lo strumento non lo sa. Nel caso c’è per questo la casella **Richiede una nuova partita** (segnalazione bug e «💬 Sviluppatore …»). In «Segnalazioni» davanti allo stato compare allora 🆕.
 - Quando Fork scarica una nuova beta, lo strumento lo segnala nel log e rilegge i file della mod.
 
@@ -332,7 +334,7 @@ La scheda **🔄 Versioni mod** mostra che cosa cambia tra due edizioni del mod.
 ### Prendere le voci
 
 - **🌐 Piani degli sviluppatori …** scarica i piani di test aperti dalla pagina del repo delle segnalazioni: scegli, guarda, importa. Stato e note restano se più tardi scarichi di nuovo un piano. Un piano non cambia mai le tue voci, anche se hanno lo stesso nome. Nella voce c’è da quale piano viene. Va su Internet solo dopo il tuo clic, in sola lettura e solo a quella pagina, senza accesso e senza dati su di te o sul tuo PC.
-- **🧪 Pool di test …** mostra chi sta provando quale punto di questi piani. **✋ Lo provo io** prende un punto e lo porta nel tuo piano di test, **↩ Restituisci** lo libera. **Risultati dal mio piano di test** raccoglie ciò che lì hai spuntato. In basso vedi esattamente che cosa esce, solo **🌐 Invia pubblicamente** lo invia come tuo commento sotto il piano. Per questo devi aver fatto l’accesso a GitHub. Nessuno è escluso, e dopo 14 giorni di silenzio un punto è di nuovo libero.
+- **🧪 Pool di test …** mostra chi sta provando quale punto di questi piani. **✋ Lo provo io** prende un punto e lo porta nel tuo piano di test, **↩ Restituisci** lo libera. **Risultati dal mio piano di test** raccoglie ciò che lì hai spuntato. In basso vedi esattamente che cosa esce, solo **🌐 Invia pubblicamente** lo invia come tuo commento sotto il piano. Per questo devi aver fatto l’accesso a GitHub. Nessuno è escluso, e dopo 14 giorni di silenzio un punto è di nuovo libero. Se l’elenco è vuoto, lì c’è scritto perché. Se un punto viene da una segnalazione, un doppio clic la apre.
 - **Da file …** legge una lista di testo: per ogni voce una riga `[ ] 1.2 Handel`, sotto la descrizione rientrata. Per saperne di più: [Formato della lista di testo](experte.md#formato-della-lista-di-testo).
 - **Rileggere ultimo file** o scegli di nuovo lo stesso file: i testi modificati entrano, stato e note restano, non viene eliminato nulla.
 - **＋ Punto** e **✎ Modificare** per scrivere a mano. L’ordine è per impero, poi per titolo.
@@ -399,7 +401,7 @@ Per disattivare: la casella **Mostrare dopo il gioco** nella finestra o **Riepil
 In basso a destra ci sono tre piccoli pulsanti:
 
 - **Log**: tutti i messaggi di stato dall’avvio.
-- **Log di debug**: cosa hai usato nello strumento e cosa succede in background, in diretta e solo da leggere. «Mostrare» sceglie un tipo, per es. Caso, gli errori ci sono sempre. Ctrl + F cerca, **📂 Aprire cartella** porta ai file. Se scorri verso l’alto, puoi leggere con calma. Entrambe le finestre ricordano la posizione e si riaprono al prossimo avvio se erano aperte alla chiusura.
+- **Log di debug**: cosa hai usato nello strumento e cosa succede in background, in diretta e solo da leggere. «Mostrare» sceglie un tipo, per es. Caso, gli errori ci sono sempre. Ctrl + F cerca, **📂 Aprire cartella** porta ai file. Se scorri verso l’alto, puoi leggere con calma. Entrambe le finestre ricordano la posizione e si riaprono al prossimo avvio se erano aperte alla chiusura. La scelta «Errore» mostra solo ciò che è andato storto nello strumento, con i dettagli. Dopo un errore il pulsante rosso porta subito lì.
 - **🛠 Segnalare problema** è per errori dello strumento stesso, non della mod. Il vecchio rapporto di crash è qui dentro. Il pulsante c’è anche in **⚙ Impostazioni** e nel log di debug. Dopo un errore dello strumento sul pulsante c’è «⚠».
   - Bastano un titolo e tre brevi campi. In più lo strumento raccoglie da sé: versione, crash ed errori del programma, il risultato di «Controllare configurazione», alcune impostazioni e gli ultimi pulsanti premuti. Il caso aperto e un’immagine vengono inclusi solo se lo vuoi.
   - Chiavi, accessi, il tuo nome, il nome del tuo computer, percorsi completi e indirizzi della tua rete vengono tolti dallo strumento. In basso c’è tutto ciò che esce, puoi modificarlo.

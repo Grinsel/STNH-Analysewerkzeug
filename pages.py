@@ -37,6 +37,7 @@ import modnews
 import nature
 import newgame
 import outlets
+import postlink
 import panes
 import proof
 import places
@@ -130,7 +131,7 @@ class ReportPage(stepkeys.StepKeys):
         self._hw_here: tuple[list[str], str] | None = None
         self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
-        panes.Panes(pan, app.scale)
+        panes.Panes(pan, app.scale, wide=360)               # darunter wären Knöpfe auf beiden Seiten abgeschnitten
         pan.pack(fill="both", expand=True)
         self.scroll = flow.Scroll(pan, app.scale, (0, 0, 8, 0))      # im kleinen Fenster passen die Felder nicht alle untereinander
         left = self.scroll.body
@@ -283,11 +284,13 @@ class ReportPage(stepkeys.StepKeys):
         bt = ttk.Frame(left)
         bt.pack(fill="x", pady=6)
         ttk.Button(bt, text="⇦ Aus Fehlersuche übernehmen", command=self.from_bugsearch).pack(side="left")
-        self.btn_tr = aibutton.Button(bt, app, "ollama", other="Felder ins Englische", text="🌐 Felder ins Englische (lokal)", command=self.translate)
+        self.btn_tr = aibutton.Button(bt, app, "ollama", other="Felder ins Englische", text="🌐 Felder ins Englische (lokal)", command=lambda: self.translate())
         self.btn_tr.pack(side="left", padx=6)
+        self.more_tr = aibutton.More(bt, app, self.btn_tr, "Felder ins Englische", lambda engine: self.translate(engine=engine))
+        self.more_tr.pack(side="left", padx=(0, 6))
         self.btn_undo_tr = ttk.Button(bt, text="↶ Deutsch zurück", command=self.undo_translation, state="disabled")
         self.btn_undo_tr.pack(side="left")
-        app.shelf.add(self.btn_tr, self.btn_undo_tr)
+        app.shelf.add(self.btn_tr, self.more_tr, self.btn_undo_tr)
         self._before_tr: dict | None = None
         ttk.Button(bt, text="Leeren", command=self.clear_clicked).pack(side="right")
 
@@ -362,6 +365,8 @@ class ReportPage(stepkeys.StepKeys):
         there = tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen")
         there.pack(side="left")
         app.outlets.add(lbl, ent, there)
+        postlink.both_ways(app, there, lambda: self.link)
+        postlink.both_ways(app, self.btn_forum, self.forum_link)
         about = ttk.Frame(right)                             # eigener Rahmen: Die Reihen darin dürfen kommen und gehen
         about.pack(fill="x", pady=(0, 4))
         fresh = ttk.Frame(about)
@@ -396,6 +401,7 @@ class ReportPage(stepkeys.StepKeys):
         self.lbl_repo = app._wrapped(ttk.Label(self.row_repo))
         self.btn_repo = ttk.Button(self.row_repo, text="🌐 Vorschau und melden …", style="Small.TButton", command=lambda: tellrepo.show(app))
         self.btns_there = [ttk.Button(self.row_repo, text=text, style="Small.TButton", command=command) for text, command in (("↗ Bericht", self.open_report), ("↗ Forum", self.open_link))]
+        postlink.both_ways(app, self.btns_there[1], lambda: self.link)
         self.btn_status = ttk.Button(self.row_repo, text=statuspush.BUTTON, style="Small.TButton", command=self.push_status)      # nur, wenn dort ein anderer Status steht
         self.lbl_repo.pack(side="left", fill="x", expand=True)
         self.row_whose = whose.Row(about, app, fresh, corrected=self.ent_link.focus_set)
@@ -1126,9 +1132,9 @@ class ReportPage(stepkeys.StepKeys):
             self.app.var_info.set("Deutsche Fassung wiederhergestellt.")
             self.preview()
 
-    def translate(self, own_title: bool = False):
+    def translate(self, own_title: bool = False, engine: str = ""):
         """Der Titel bleibt, wie er ist, seine Übersetzung kommt in das Feld für das Forum.
-        own_title: Dort steht schon etwas Getipptes, das wird nicht ungefragt ersetzt. Beim Klick auf „🌐 Felder ins Englische“ schon."""
+        engine: diese KI, leer = die übliche. own_title: Dort steht schon etwas Getipptes, das wird nicht ungefragt ersetzt. Beim Klick auf „🌐 Felder ins Englische“ schon."""
         app = self.app
         if app._beside and app.hindered() or not level.asked(app, "🌐 Felder ins Englische (lokal)"):      # die lokale KI arbeitet schon
             return
@@ -1150,7 +1156,7 @@ class ReportPage(stepkeys.StepKeys):
         if not fields:
             refuse.why(app, "Nichts zu übersetzen – Code und Spieltexte in „…“ bleiben bewusst deutsch.")
             return
-        engine = ais.pick(app, ais.LOCAL)
+        engine = engine or ais.pick(app, ais.LOCAL)
         if engine and not ais.local(engine):
             case, busy = app.case_id(), app._busy
             if busy:
@@ -1286,7 +1292,7 @@ class ReportPage(stepkeys.StepKeys):
 
     def open_forum(self):
         """Das Forum für Fehler, passend zur Fassung dieses Berichts."""
-        self.show_post(rp.FORUMS["public" if self.public else "beta"])
+        self.show_post(self.forum_link())
 
     # ---------- Status und frühere Fälle ----------
     def _earlier(self) -> list:
@@ -1450,15 +1456,29 @@ class ReportPage(stepkeys.StepKeys):
     def open_link(self):
         self.show_post(self.link)
 
-    def show_post(self, link: str):
-        """Beitrag in der Discord-App zeigen, ohne App im Browser."""
+    def show_post(self, link: str, browser: bool | None = None):
+        """Beitrag in der Discord-App zeigen, ohne App im Browser. browser: None = wie in den Einstellungen."""
         if cs.DISCORD_LINK.fullmatch(link):
-            if not winhelp.open_in_discord(link):
-                webbrowser.open(link)
+            app = self.app
+            wanted = app.cfg.get(outlets.PLACE) == outlets.BROWSER if browser is None else browser
+            why = "so gewählt" if wanted else winhelp.open_in_discord(link)
+            if not why:
+                app.activity.note("Discord", "Beitrag an die App übergeben")      # nie der Link
+                refuse.tell(app, "Geöffnet in Discord. Ist dort nichts zu sehen, nimm den Browser. Den gibt es auch mit einem Rechtsklick auf den Knopf.", "↗ Im Browser öffnen", lambda: self.show_post(link, True))
+                return
+            fine = webbrowser.open(link)
+            app.activity.note("Discord", f"Beitrag im Browser ({why}): {'geöffnet' if fine else 'ging nicht'}")
+            if fine:
+                app.var_info.set("Beitrag im Browser geöffnet.")
+            else:
+                refuse.why(app, "Der Browser ließ sich nicht öffnen.")
         elif cs.REPORT_LINK.fullmatch(link):
             webbrowser.open(link)
         else:
             refuse.why(self.app, "Kein Link zum Beitrag eingetragen. In Discord: Rechtsklick auf den Beitrag → Link kopieren.")
+
+    def forum_link(self) -> str:
+        return rp.FORUMS["public" if self.public else "beta"]
 
     def _part_label(self, i: int) -> str:
         return f"📋 {'Nachricht ' if len(self._parts) <= 6 else ''}{i} ({rp.msg_len(self._parts[i - 1])}/{rp.DISCORD_LIMIT})"
@@ -2548,11 +2568,11 @@ class NewsPage:
         left, right = ttk.Frame(pan, padding=(0, 0, 8, 0)), ttk.Frame(pan, padding=(8, 0, 0, 0))
         pan.add(left, weight=3)
         pan.add(right, weight=2)
-        self.tree = app._tree(left, [("first", "Testen", 95, False), ("kind", "Art", 70, False), ("name", "Name", 280, True), ("gap", "Text fehlt", 130, False),
-                                     ("state", "Änderung", 110, False), ("need", "Neues Spiel?", 170, False), ("file", "Datei", 280, True),
-                                     ("hint", "Betrifft", 260, True)], name="versions", picks=("first", "kind", "gap", "state", "need", "hint"), count=True)
+        self.tree = app._tree(left, [("first", "Testen", 95, False), ("hint", "Betrifft", 300, True), ("kind", "Art", 70, False), ("name", "Name", 280, True), ("gap", "Text fehlt", 130, False),
+                                     ("state", "Änderung", 110, False), ("need", "Neues Spiel?", 170, False), ("file", "Datei", 280, True)], name="versions", picks=("first", "kind", "gap", "state", "need", "hint"), count=True)
         self.tree.log_ids = True                             # Namen aus dem Entwicklungsstand kommen nicht ins Protokoll
         self.tree.table.total = lambda: len(self.changes)
+        whatnext.reports(self.tree, lambda row: self.shown[int(row)])
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         ttk.Label(right, text="Unterschied (- alt, + neu)", style="Head.TLabel").pack(anchor="w")
         self.txt = app._textbox(right)
@@ -2661,8 +2681,10 @@ class NewsPage:
         s = self.sources[where.current()]
         return s, self.stands[s.key][which.current()]
 
-    def _cases(self) -> list[tuple[str, set[str]]]:
+    def _cases(self) -> list[tuple]:
+        """(Titel, Namen, Nummer im Berichte-Repo oder 0). Mit Nummer steht der Titel von dort da."""
         out = []
+        titles = {v["no"]: v.get("title") for v in self.app.repo.links.values()}
         base = self.app.CASES
         for f in list(base.glob("*.json")) + list((base / "_archiv").glob("*.json")):
             try:
@@ -2675,8 +2697,10 @@ class NewsPage:
                      or h.get("text") in ("vergebene Technologie",)}
             names |= {h["key"] for h in hits if h.get("art") == "Text"
                       and any(h["key"].startswith(n) for n in names)}
-            if names and not any(t == title and n == names for t, n in out):
-                out.append((title, names))
+            no = followup.issue(self.app, str(d.get("link") or ""), str(d.get("report") or ""))
+            title = str(titles.get(no) or title)[:60]
+            if names and (title, names, no) not in out:
+                out.append((title, names, no))
         return out
 
     def run(self):
@@ -2721,8 +2745,8 @@ class NewsPage:
                 reports = sides.touched(ch, rows)
                 for r, hit in reports:
                     for c in hit:
-                        if (word := f"#{r['no']}") not in c.hint:
-                            c.hint = f"{c.hint} · {word}" if c.hint else f"Bericht {word}"
+                        c.reports[r["no"]] = str(r.get("title") or "")[:60] or c.reports.get(r["no"], "")
+                        modnews.named(c)
                 say("Sehe nach, ob neue Objekte Texte haben …")
                 whatnext.gaps(ch, b[0].side(b[1]), vanilla)
                 only = sides.not_yet(ch, beta.side(self.stands[sides.BETA][0])) if beta else None
@@ -2780,7 +2804,7 @@ class NewsPage:
         self.tree.delete(*self.tree.get_children())
         for i, c in enumerate(self.shown[:5000]):
             self.tree.insert("", "end", iid=str(i), tags=("FEHLT_BEIDE",) if c.hint else (),
-                             values=(tr(whatnext.LEVELS[whatnext.level(c)]), tr(c.kind), c.name, whatnext.gap_word(c), tr(c.state), f"{tr(c.need)} ({tr(c.why)})" if c.need else "", c.file, tr(c.hint)))
+                             values=(tr(whatnext.LEVELS[whatnext.level(c)]), whatnext.about(c), tr(c.kind), c.name, whatnext.gap_word(c), tr(c.state), f"{tr(c.need)} ({tr(c.why)})" if c.need else "", c.file))
 
     def show(self):
         sel = self.tree.selection()

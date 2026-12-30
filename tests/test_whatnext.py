@@ -40,6 +40,21 @@ class Reckoning(unittest.TestCase):
             self.assertIn(part, p["steps"])
 
 
+    def test_reports_with_number_and_title(self):
+        rows = [change("Event", name="STH_a.1"), change(name="building_b"), change(name="c")]
+        modnews.mark(rows, [], [("Tradition · kaputt", {"STH_a.1"}, 23), ("Eigener Fall", {"STH_a.1", "building_b"}, 0)], ["common/buildings/x.txt"], [])
+        self.assertEqual([c.hint for c in rows], ["Bericht #23: Tradition – kaputt · Fall: Eigener Fall · Testmod-Datei – Kopie ist veraltet", "Fall: Eigener Fall · Testmod-Datei – Kopie ist veraltet", "Testmod-Datei – Kopie ist veraltet"])
+        rows[1].reports[7] = "Anderer"
+        for _ in range(2):                                   # zweimal ändert nichts
+            modnews.named(rows[1])
+        self.assertTrue(rows[1].hint.startswith("Bericht #7: Anderer · Fall: Eigener Fall"))
+        self.assertEqual(rows[1].hint.count("#7"), 1)
+        p = wn.point(rows[0], "a", "b")
+        self.assertIn("Bericht #23: Tradition", p["steps"])
+        self.assertIn("/issues/23", p["steps"])
+        self.assertEqual(modnews.mark(rows, [], [("Alt", {"c"})], [], []), None)      # ohne Nummer geht es auch
+
+
 class Folders(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)

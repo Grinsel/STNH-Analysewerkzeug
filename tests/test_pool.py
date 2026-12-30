@@ -4,6 +4,7 @@ import re
 import sys
 import tempfile
 import time
+import tkinter as tk
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -175,6 +176,33 @@ class InTheTool(AppCase):
         w.fill()
         self.assertEqual((w.tree.set("10 1.1", "state"), w.todo), ("du", {}))
         w.close()
+
+    def test_empty_says_why(self):
+        for rows in ([{"number": 1, "kind": "bug"}], [row(closed="2026-12-01")], [row(points=[])]):
+            w = self.open(rows)
+            self.assertTrue(w.none.winfo_manager() and w.btn_new.winfo_manager())
+            self.assertIn("keinen offenen Testplan", w.lbl_none.cget("text"))
+            with mock.patch.object(pool.webbrowser, "open") as opened:
+                w.btn_new.invoke()
+            opened.assert_called_once_with("https://spock55000.github.io/stnh-reports/plan.html")
+            w.destroy()
+        w = self.open([row(points=[row()["points"][1]])])
+        self.assertFalse(w.none.winfo_manager())
+        w.var_free.set(True)
+        w.fill()
+        self.assertTrue(w.none.winfo_manager())              # alles vergeben
+        self.assertIn("kein Punkt frei", w.lbl_none.cget("text"))
+        self.assertFalse(w.btn_new.winfo_manager())
+
+    def test_a_point_from_a_report_leads_to_it(self):
+        p = row()["points"][0]
+        w = self.open([row(points=[p | {"steps": "Do it\nSee #10"}, p | {"no": "2", "steps": "Compare See #11 with #12"}])])
+        self.assertEqual([w.tree.set(i, "report") for i in w.tree.get_children()], ["#10", ""])
+        m = tk.Menu(self.app, tearoff=False)
+        w.tree.table.extra(m, "10 1.1")
+        with mock.patch("whatnext.webbrowser.open") as opened:
+            m.invoke(0)
+        self.assertTrue(opened.call_args[0][0].endswith("/stnh-reports/issues/10"))
 
     def test_results_from_my_plan_go_out_once(self):
         app, plan = self.app, self.win.plan

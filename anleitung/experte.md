@@ -222,7 +222,7 @@ Die Felder stehen in der [Anleitung für Fortgeschrittene](fortgeschritten.md#3-
 1. **⇦ Aus Fehlersuche übernehmen** trägt zusätzlich die mögliche Ursache ein (KI und gesicherte Befunde). Prüfe sie: Ist die KI-Erklärung falsch, durch den belegten Text ersetzen. Nach einer KI-Analyse steht in der Kurzfassung ein englischer Vorschlag, bitte prüfen und anpassen. Eigenen Text überschreibt das Werkzeug nicht.
 2. **Σ Aus dem ganzen Fall …** (neben „Problem“) nimmt alle Runden statt nur die letzte Antwort: lokal oder mit Claude zusammenfassen, in der Vorschau lesen und ändern, ankreuzen, übernehmen. Unten steht, was weggelassen wurde. Wo schon etwas steht, ist der Haken aus. Was dort vorher stand, liegt danach im Debug-Protokoll des Falls (`bugreport_vorher.json`).
 3. Die Lösung kommt aus dem Reiter Testmod, siehe [Abschnitt 7](#7-testmod).
-4. **🌐 Felder ins Englische (lokal)**: Code, `Schlüssel` und Spieltexte in „…“ bleiben unverändert. Dein Titel bleibt stehen, der englische kommt in das Feld **Titel im Forum (englisch)**. Er gilt im Beitrag, deine Listen zeigen weiter deinen. **↶ Deutsch zurück** holt die deutsche Fassung wieder. Die Warnung „Noch deutsch“ zeigt Reste.
+4. **🌐 Felder ins Englische (lokal)**: Code, `Schlüssel` und Spieltexte in „…“ bleiben unverändert. Dein Titel bleibt stehen, der englische kommt in das Feld **Titel im Forum (englisch)**. Er gilt im Beitrag, deine Listen zeigen weiter deinen. **↶ Deutsch zurück** holt die deutsche Fassung wieder. Die Warnung „Noch deutsch“ zeigt Reste. Mit **Andere KI** daneben nimmst du eine andere, die eingerichtet ist.
 
 Bei einer [Nachmeldung](fortgeschritten.md#nachmeldung) übersetzt **🌐 Ins Englische** mit der lokalen KI. Ohne lokale KI steht dein Text unübersetzt da.
 

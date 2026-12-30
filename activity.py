@@ -39,6 +39,7 @@ current: "Log | None" = None            # Protokoll des laufenden Programms
 
 class Log:
     def __init__(self, folder: Path):
+        self.began = time.strftime("%Y-%m-%d %H:%M:%S")      # wie in debug/fehler.log
         self.file = Path(folder) / f"{time.strftime('%Y-%m-%d_%H%M%S')}.log"
         self._recent: collections.deque = collections.deque(maxlen=SHOWN)      # für das Fenster „Debug-Verlauf“
         self._count, self._lock = 0, threading.Lock()
@@ -184,9 +185,9 @@ def _quiet(fn):
 @_quiet
 def _pressed(w, label: str = "") -> None:
     if isinstance(w, BOXES):
-        note("Haken" if isinstance(w, CHECKS) else "Auswahl", f"{_text(w)} = {_value(w)}  [{_where(w)}]")
+        note("Haken" if isinstance(w, CHECKS) else "Auswahl", f"{getattr(w, 'log_name', '') or _text(w) or _name(w)} = {_value(w)}  [{_where(w)}]")      # Schalter in den Einstellungen haben keinen Text
     else:
-        note("Knopf", f"{label or _text(w)}  [{_where(w)}]")
+        note("Knopf", f"{label or getattr(w, 'log_name', '') or _text(w)}  [{_where(w)}]")
     look_soon(w)
 
 

@@ -4,6 +4,7 @@ Was nicht eingerichtet ist, ist ausgegraut, und ein Klick darauf sagt, was fehlt
   lacks    was fehlt für diese KI? Name des Schritts in „Experte einrichten“, leer = nichts
   Button   Knopf, der eine KI braucht. Er sperrt sich selbst, solange sie fehlt, und wird von allein wieder benutzbar
   Pair     zwei Knöpfe für dieselbe Aufgabe, lokal und Claude. Hat der Tester eine Reihenfolge festgelegt, steht dort seine Hauptkraft und daneben ein Menü mit den übrigen
+  More     Menü „Andere KI“ neben einem einzelnen Knopf: alle übrigen, die eingerichtet und eingeschaltet sind
   answer   kleines Fenster: Das fehlt, und hier geht es zum passenden Schritt
 
 Welche KI hinter einem Knopf steckt, sagt ais.pick. Benutzt der Tester diese KI nicht, ist der Knopf nicht grau, sondern weg (gate, siehe level.Shelf).
@@ -163,6 +164,32 @@ class Pair:
             w.pack(side="left", **how)
         shelf.add(*self.parts)
         shelf.show(shelf.on)
+
+
+class More(ttk.Menubutton):
+    """button: der Knopf für die übliche KI. go(KI). Gibt es keine andere, ist das Menü weg."""
+
+    def __init__(self, parent, app, button: Button, text: str, go):
+        super().__init__(parent, text="Andere KI")
+        self.app, self.button, self.words, self.go = app, button, text, go
+        self.menu = tk.Menu(self, tearoff=False, postcommand=self.fill)
+        self.configure(menu=self.menu)
+        self.gate = lambda: bool(self.rest())
+        app.ai_menus.append(self)
+        self.bind("<Destroy>", lambda e: e.widget is self and self in app.ai_menus and app.ai_menus.remove(self), add="+")
+
+    def rest(self) -> list[str]:
+        return [e for e in ais.order(self.app) if e != self.button.needs and ais.there(self.app, e)]
+
+    def fill(self) -> None:
+        m, p = self.menu, self.app.pal
+        m.delete(0, "end")
+        m.configure(bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"], disabledforeground=p["muted"])
+        for e in self.rest():
+            m.add_command(label=f"{'🖥' if ais.local(e) else '☁'}  {tr(self.words)} ({named(e)})", command=lambda e=e: self.go(e), state=str(self.button.want))
+
+    def show(self) -> None:
+        self.app.shelf.look(self)
 
 
 class Answer(tk.Toplevel):

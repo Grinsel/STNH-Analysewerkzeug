@@ -551,13 +551,19 @@ class Settings(tk.Toplevel):
         self.every = autosync.Choice(self.item(page, "Danach wieder nachsehen, alle", "Während einer Analyse wartet das Werkzeug damit. In deine Fälle kommt erst etwas, wenn du auf „🔄 Abgleichen“ klickst."), app)
         self.every.pack()
         self.var_discord = self._switch(page, "Discord benutzen", "Aus: Gemeldet wird nur noch im Berichte-Repo, und niemand fragt nach einem Link. Vorhandene Links bleiben in deinen Fällen.", outlets.KEY, command=lambda: app.use_discord(bool(self.var_discord.get())))
-        place = self.item(page, "Dein Name in Discord", "Ältere Berichte stehen unter diesem Namen im Berichte-Repo. Trägst du ihn ein, erkennt das Werkzeug sie als deine. Der Name geht nirgends hinaus.")
-        self.var_nick = tk.StringVar(self, str(app.cfg.get(whose.NICK) or ""))
-        e = ttk.Entry(place, textvariable=self.var_nick, width=26)
-        e.log_name = "Dein Name in Discord"
-        e.pack()
-        for ev in ("<Return>", "<FocusOut>"):
-            e.bind(ev, lambda _: self._nick())
+        self.var_discord.set(outlets.discord())              # ohne eigene Wahl gilt der gemeinsame Schalter
+        self.cmb_place = self._box(self.item(page, "Beiträge öffnen in", "Ein Rechtsklick auf den Knopf lässt dir jedes Mal die Wahl."), 18, lambda i: app.set_option(outlets.PLACE, (outlets.APP, outlets.BROWSER)[i]))
+        self.cmb_place.log_name = "Beiträge öffnen in"
+        place = self.item(page, "Dein Name in älteren Berichten", "So heißt du in Berichten, die aus Discord übernommen sind. Mehrere Namen sind möglich, sie gehen nirgends hinaus.")
+        self.var_nick = tk.StringVar(self)
+        self.cmb_nick = ttk.Combobox(place, textvariable=self.var_nick, width=26, postcommand=lambda: self.cmb_nick.configure(values=whose.offered(app)))
+        self.cmb_nick.log_name = "Dein Name in älteren Berichten"
+        self.cmb_nick.log_value = lambda: "gewählt"          # Namen gehören nicht ins Protokoll
+        self.cmb_nick.pack(anchor="e")
+        for ev in ("<<ComboboxSelected>>", "<Return>", "<FocusOut>"):
+            self.cmb_nick.bind(ev, lambda _: self._nick())
+        self.nicks = ttk.Frame(place)                        # je Name ein Knopf, der ihn wieder herausnimmt
+        self._nicks()
         place = self.item(page, "Tags im Bug-Forum", "Mit Komma getrennt. Schon vergebene Tags in deinen Fällen bleiben.", under=True)
         self.var_tags = tk.StringVar(self, ", ".join(tags.names(app.cfg)))
         ttk.Button(place, text="Standard", command=lambda: (self.var_tags.set(", ".join(tags.DEFAULT)), self._tags())).pack(side="right", padx=(6, 0))
@@ -568,9 +574,26 @@ class Settings(tk.Toplevel):
             e.bind(ev, lambda _: self._tags())
 
     def _nick(self):
-        if (now := " ".join(self.var_nick.get().split())[:60]) != str(self.app.cfg.get(whose.NICK) or ""):
-            self.app.set_option(whose.NICK, now)
-            self.app.report_page.show_repo()
+        """Der Name aus dem Feld kommt dazu, das Feld ist wieder leer."""
+        if now := self.var_nick.get().strip():
+            self.var_nick.set("")
+            whose.learn(self.app, now)
+            self._nicks()
+
+    def _drop_nick(self, name: str):
+        whose.keep_names(self.app, [x for x in whose.names(self.app.cfg) if x != name])
+        self._nicks()
+
+    def _nicks(self):
+        got = whose.names(self.app.cfg)
+        for w in self.nicks.winfo_children():
+            w.destroy()
+        for name in got:
+            b = tip(ttk.Button(self.nicks, text=f"{name}  ✕", style="Small.TButton", command=lambda n=name: self._drop_nick(n)), "Diesen Namen wieder herausnehmen")
+            b.log_name = "Name aus älteren Berichten"
+            b.pack(anchor="e", pady=(4, 0))
+        self.nicks.pack(anchor="e") if got else self.nicks.pack_forget()
+        self.app.report_page.show_repo()
 
     def _page_care(self, page):
         app = self.app
@@ -702,6 +725,9 @@ class Settings(tk.Toplevel):
         self._cloud_show()
         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
         self.cmb_archive.current(self.app.cfg.get("archive") == "show")
+        self.var_discord.set(outlets.discord())              # der gemeinsame Schalter kann sich ändern, während das Fenster offen ist
+        self.cmb_place.configure(values=[tr("Discord-App"), tr("Browser")])
+        self.cmb_place.current(int(self.app.cfg.get(outlets.PLACE) == outlets.BROWSER))
         for which, b in self.btn_icons.items():
             b.configure(style="Pick.TButton" if which == brand.chosen(self.app.cfg) else "Choice.TButton")
         self.found = [ed for ed in EDITIONS if ed in self.app.editions()]

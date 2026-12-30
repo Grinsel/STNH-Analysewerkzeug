@@ -46,7 +46,7 @@ O dan **⚙ Gosodiadau**, yn **Argraffiad o'r mod**, ti sy'n dewis y Beta neu'r 
 
 Lle mae'r canllawiau'n dweud “Beta”, y fersiwn a ddewiswyd a olygir fel arall.
 
-Mae **🔍 Ffolderi'r mod a ganfuwyd …** o dan **⚙ Gosodiadau** → **Ffolderi** yn dangos pa gopïau o'r mod sydd ar dy gyfrifiadur, pob un gydag awgrym o'r hyn ydyw. Rwyt ti'n ei gadarnhau gyda **✓ Defnyddio**. Y tro cyntaf dim ond os nad yw rhywbeth yn glir mae'r offeryn yn gofyn. Nid yw fersiwn datblygu byth yn troi'n beta ohoni'i hun.
+Mae **🔍 Ffolderi'r mod a ganfuwyd …** o dan **⚙ Gosodiadau** → **Ffolderi** yn dangos pa gopïau o'r mod sydd ar dy gyfrifiadur, pob un gydag awgrym o'r hyn ydyw. Rwyt ti'n ei gadarnhau gyda **✓ Defnyddio**. Y tro cyntaf dim ond os nad yw rhywbeth yn glir mae'r offeryn yn gofyn. Nid yw fersiwn datblygu byth yn troi'n beta ohoni'i hun. Os wyt ti'n eithrio'r un sydd ar waith, mae'r offeryn yn newid i'r llall.
 
 ## 2. Hela namau
 
@@ -166,7 +166,9 @@ Cei fynd ar weinydd Discord y mod gyda'r gwahoddiad [discord.gg/pdg](https://dis
 
 **Adroddiad hir: postiad byr, y gweddill fel ffeil**: os nad yw'r adroddiad yn ffitio mewn un neges, mae fersiwn gwtogedig yn mynd i'r postiad a'r testun llawn i'r atodiad fel `report_details.md`. Mae'r crynodeb bob amser yn aros yn gyfan, dim ond y broblem a'r rheswm sy'n cael eu cwtogi. Mae trwsiad hir yn yr atodiad, ac mae'r postiad yn cyfeirio ato. Heb y tic, caiff ei rannu'n sawl neges.
 
-Mae **Defnyddio Discord** o dan **⚙ Gosodiadau** → **Negeseuon** yn diffodd hyn i gyd. Dim ond i'r [repo adroddiadau](#10-y-repo-adroddiadau) yr adroddir wedyn, gan gynnwys ychwanegiadau ac ailbrofion. Mae dolenni sydd eisoes yn dy achosion yn aros.
+Mae **Defnyddio Discord** o dan **⚙ Gosodiadau** → **Negeseuon** yn diffodd hyn i gyd. Dim ond i'r [repo adroddiadau](#10-y-repo-adroddiadau) yr adroddir wedyn, gan gynnwys ychwanegiadau ac ailbrofion. Mae dolenni sydd eisoes yn dy achosion yn aros. Gall y datblygwyr hefyd ddiffodd Discord i bawb; mae hynny wedyn i'w weld unwaith ar frig y ffenestr. Os ti osododd y tic, dy ddewis di sy'n cyfrif.
+
+Os nad yw ap Discord yn gwneud dim wrth agor neges, de-glicia'r botwm a dewis **↗ Agor yn y porwr**. I'w newid am byth, defnyddia **Agor negeseuon yn** yn y gosodiadau.
 
 ## 5. Gwallau log
 
@@ -280,7 +282,7 @@ Mae'r tic **I'r repo adroddiadau hefyd** wrth ymyl “Angen gêm newydd”. Gyda
 
 - Paid byth â rhoi i mewn god y mae rhywun arall wedi'i anfon atat ti. Mae'r mynediad yn storfa fewngofnodi Windows, ac mae **Allgofnodi** yn ei ddileu.
 - Cyn creu, mae'r offeryn yn edrych ar GitHub a oes adroddiad eisoes yn perthyn i'r postiad hwn. Os oes, nid yw'n creu ail un ac mae ond yn cofio'r ddolen. Os yw'r edrych yn methu, ni adroddir. Wedyn mae “✓ Yn y fforwm ac yn y repo” wrth yr achos gyda'r ddwy ddolen.
-- Os adroddiad rhywun arall sydd y tu ôl i'th ddolen, mae'r offeryn yn gofyn: **Mae'n perthyn iddo**, **Dolen anghywir** neu **Fy adroddiad i yw hwn**. Nes i ti ateb, nid oes statws yn mynd yno. Mae'n adnabod dy adroddiadau hŷn os yw dy enw yn **Dy enw ar Discord** o dan **⚙ Gosodiadau** → **Negeseuon**.
+- Os rhywun arall ysgrifennodd yr adroddiad y tu ôl i'th ddolen, mae'r offeryn yn gofyn: ai ti yw hwn? Mae “Ie” yn cofio'r enw os daeth yr adroddiad o Discord, ac nid yw byth yn gofyn eto. Os yr un gwall yn unig ydyw, mae'r achos yn aros yn gysylltiedig ag ef. Os oedd y ddolen yn anghywir, mae'r achos yn ddrafft eto wedyn. Nes i ti ateb, nid oes statws yn mynd yno. Mae dy enwau o dan **⚙ Gosodiadau** → **Negeseuon** yn **Dy enw mewn adroddiadau hŷn**.
 - Os yw'r achos wedi symud ymhellach na “adroddwyd” a bod gen ti hawliau yn y repo, mae'r statws yn mynd fel sylw ar yr un pryd os wyt ti eisiau. Mae'r cerdyn graffeg ac RAM yn mynd gydag ef os ydyn nhw yn yr adroddiad nam.
 - Ar ôl adrodd, mae'r ffenestr yn dweud pa ffeiliau sydd angen i ti eu hatodi o hyd, gyda botymau ar gyfer y ffolder a'r adroddiad. Llusga nhw i mewn i sylw yn y porwr a thicia **atodwyd**.
 - Mae'r ffeiliau cadw yn y ffolder eisoes fel copi heb enwau chwaraewyr, wedi'u pacio fel .zip, achos nid yw GitHub yn derbyn .sav. Os yw ffeil gadw wedi'i hadeiladu'n anarferol, nid yw'r offeryn yn creu copi glân ac mae'n cyfeirio at y dudalen [files.html](https://spock55000.github.io/stnh-reports/files.html). Mae logiau bob amser yn mynd trwy'r dudalen hon. Nid yw llun o gof y cyfrifiadur (`minidump.dmp`) byth yn mynd.
@@ -298,7 +300,7 @@ Mae **🔄 Cymharu** (ar frig “Adroddiadau”) yn cymharu dy achosion â'r rep
   - Mae'r un peth ar gael wrth yr achos: os oes statws gwahanol yn y repo, mae **🌐 Rhoi'r statws i'r repo hefyd …** yn ymddangos yn yr adroddiad nam.
 - **Atebion**: sylwadau mae'r tîm wedi'u hysgrifennu yn y repo adroddiadau o dan dy achosion. Mae **💬 Rhoi yn yr hanes** yn rhoi'r rhai a farciwyd yn yr hanes gyda'r datblygwr, gydag enw, dyddiad a llenwad parod ar gyfer “Dyma:”. Mae **Dim ei angen** yn eu cuddio. Dim ond unwaith mae pob sylw'n dod. Nid yw dy rai dy hun, rhai'r bot a llinellau plaen fel “Status: Fixed” yma, ac nid oes dim yn newid yn y statws ohono'i hun. Mae'r un peth yn wir am dy awgrymiadau, ac yno maen nhw wedyn o dan **💬 Atebion**.
 - **Gen ti yn unig**: achosion a adroddwyd sydd ar goll yno. Mae **🌐 Adrodd …** yn agor yr achos gyda'r rhagolwg. Mae **🌐 Adrodd pob un sydd ar goll …** yn dangos rhestr o bob achos â phostiad yn Discord, neu'r rhai a farciwyd yn unig os wyt ti wedi marcio sawl un ac yn clicio “Adrodd …”. Mae clic ar linell yn dangos yn union y testun a ddaw'n gyhoeddus. Lle mae rhywbeth yn tynnu sylw (gweddillion Almaeneg, dy enw defnyddiwr, efallai eisoes yn bod), nid yw'r tic wedi'i osod. Dim ond **🌐 Adrodd 12 yn gyhoeddus** (y rhif yw nifer y rhai a diciwyd) sy'n eu hanfon, un ar ôl y llall gydag oediad byr. Gelli bwyso **Stopio** unrhyw bryd, ac mae'r tro nesaf yn parhau gyda'r gweddill. Yma hefyd mae'r offeryn yn edrych cyn pob adroddiad a yw eisoes yn bod.
-- Mae **Wedi'i ddileu o'r repo** yn ymddangos pan nad yw un o'th adroddiadau yno mwyach. Dewisa ar gyfer pob achos **Datgysylltu o'r adroddiad**, **Adrodd eto …**, **Gadael fel y mae** neu **🗑 Achos i'r bin …**. Does dim yn newid ohono'i hun, ac nid oes dim yn cael ei anfon at adroddiadau a ddilëwyd mwyach.
+- Mae **Wedi'i ddileu o'r repo** yn ymddangos pan nad yw un o'th adroddiadau yno mwyach. Dewisa ar gyfer pob achos **Datgysylltu o'r adroddiad**, **Adrodd eto …**, **Gadael fel y mae** neu **🗑 Achos i'r bin …**. Does dim yn newid ohono'i hun, ac nid oes dim yn cael ei anfon at adroddiadau a ddilëwyd mwyach. Ar ôl datgysylltu, mae'r offeryn yn gofyn a ddylai'r achos fynd i'r bin hefyd.
 - Wedyn, yn “Adroddiadau”, mae'r colofnau **Rhif repo** ac **Oddi wrth** yn dangos beth sydd yno. Mae'r enw yn aros yn y rhestr hon, nid yw'n mynd i unrhyw achos, pecyn na chais i AI. Os yw'r repo eisoes yn adnabod digwyddiad, mae hynny yn yr adroddiad nam o dan y golau traffig.
 - Wrth gychwyn ac wedyn bob 30 munud mae'r offeryn yn edrych ohono'i hun, gan ddarllen yn unig. Mae rhif ar y botwm wedyn. O dan **⚙ Gosodiadau** → **Negeseuon** gelli di ddiffodd hyn (**Chwilio am adroddiadau newydd wrth gychwyn**) neu newid yr amser (**Wedyn edrych eto bob**). Does dim yn mynd i'th achosion nes i ti glicio.
 
@@ -321,7 +323,7 @@ Mae tab **🔄 Fersiynau'r mod** yn dangos beth sy'n wahanol rhwng dau argraffia
 - Cymharir yn ôl digwyddiadau, gwrthrychau sgript ac allweddi testun, nid yn ôl llinellau. Mae clic yn dangos yr hen a'r newydd.
 - Beth i'w brofi'n gyntaf? Mae digwyddiadau, mapiau a phopeth sydd ag adroddiadau eisoes ar y brig. Mae **✅ Rhoi yn y cynllun profi …** yn gwneud pwyntiau ohonyn nhw i'r cynllun profi, a thithau'n dewis ymlaen llaw. O'r fersiwn datblygu nid yw hyn yn bosibl, yn fwriadol.
 - Mae **Testun ar goll** yn dangos gwrthrychau newydd heb destun Saesneg neu Almaeneg. Os oes hanes Git gan y ffynhonnell, mae clic ar y rhes hefyd yn dangos pryd y newidiwyd y ffeil ddiwethaf.
-- Mae **Yn ymwneud â** yn dangos ar y brig beth sy'n perthyn i dy achosion (rhai a archifwyd hefyd): efallai fod nam wedi'i drwsio.
+- Mae **Yn ymwneud â** yn dangos ar y brig beth sy'n perthyn i dy achosion (rhai a archifwyd hefyd): efallai fod nam wedi'i drwsio. Os oes adroddiad amdano yn y repo, mae ei rif a'i deitl i'w gweld yno, ac mae clic dwbl yn ei agor.
 - Gêm newydd? Nid yw rhai newidiadau'n gweithio mewn ffeil gadw sy'n mynd. Gyda mapiau mae'n dweud “Angen gêm newydd”, a gydag ymerodraethau parod, systemau cychwyn, tarddiadau a digwyddiadau sydd ond yn rhedeg wrth gychwyn gêm, “Angen gêm newydd, mwy na thebyg”. Dyfaliad yw'r ail. Os nad oes dim yno, nid yw'r offeryn yn gwybod. Wrth yr achos mae'r tic **Angen gêm newydd** ar gyfer hyn (adroddiad nam a “💬 Datblygwr …”). Yn “Adroddiadau” wedyn mae 🆕 o flaen y statws.
 - Os yw Fork yn nôl Beta newydd, mae'r offeryn yn dweud hynny yn y log ac yn darllen ffeiliau'r mod o'r newydd.
 
@@ -332,7 +334,7 @@ Mae **✅ Cynllun profi** ar y dde uchaf yn agor ffenestr ar wahân gyda'r pwynt
 ### Nôl pwyntiau
 
 - Mae **🌐 Cynlluniau gan y datblygwyr …** yn nôl cynlluniau profi agored o dudalen y repo adroddiadau: dewis, edrych, darllen i mewn. Mae'r cyflwr a'r nodiadau'n aros os wyt ti'n nôl cynllun eto yn nes ymlaen. Nid yw cynllun byth yn newid dy bwyntiau dy hun, hyd yn oed os oes ganddyn nhw'r un enw. Wrth y pwynt mae'n dweud o ba gynllun y daw. Dim ond ar ôl dy glic mae'n mynd i'r rhyngrwyd at hyn, gan ddarllen yn unig, at yr un dudalen hon yn unig, heb fewngofnodi a heb wybodaeth amdanat ti na dy gyfrifiadur.
-- Mae **🧪 Pwll profi …** yn dangos pwy sy'n profi pa bwynt o'r cynlluniau hyn nawr. Mae **✋ Fi sy'n profi hwn** yn cymryd pwynt ac yn ei roi yn dy gynllun profi, mae **↩ Rhoi yn ôl** yn ei ryddhau. Mae **Canlyniadau o'm cynllun profi** yn casglu'r hyn rwyt ti wedi'i dicio yno. Ar y gwaelod mae'n union beth sy'n mynd allan, a dim ond **🌐 Anfon yn gyhoeddus** sy'n ei anfon fel dy sylw o dan y cynllun. Rhaid dy fod wedi mewngofnodi i GitHub. Does neb yn cael ei gau allan, ac ar ôl 14 diwrnod tawel mae pwynt yn rhydd eto.
+- Mae **🧪 Pwll profi …** yn dangos pwy sy'n profi pa bwynt o'r cynlluniau hyn nawr. Mae **✋ Fi sy'n profi hwn** yn cymryd pwynt ac yn ei roi yn dy gynllun profi, mae **↩ Rhoi yn ôl** yn ei ryddhau. Mae **Canlyniadau o'm cynllun profi** yn casglu'r hyn rwyt ti wedi'i dicio yno. Ar y gwaelod mae'n union beth sy'n mynd allan, a dim ond **🌐 Anfon yn gyhoeddus** sy'n ei anfon fel dy sylw o dan y cynllun. Rhaid dy fod wedi mewngofnodi i GitHub. Does neb yn cael ei gau allan, ac ar ôl 14 diwrnod tawel mae pwynt yn rhydd eto. Os yw'r rhestr yn wag, mae'n dweud pam. Os daw pwynt o adroddiad, mae clic dwbl yn ei agor.
 - Mae **O ffeil …** yn darllen rhestr destun: un llinell i bob pwynt `[ ] 1.2 Handel`, ac oddi tani'r disgrifiad wedi'i fewnoli. Mwy am hyn: [Fformat y rhestr destun](experte.md#fformat-y-rhestr-destun).
 - **Darllen y ffeil olaf eto**, neu ddewis yr un ffeil eto: mae testunau a newidiwyd yn dod i mewn, mae'r cyflwr a'r nodiadau'n aros, ac nid oes dim yn cael ei ddileu.
 - Mae **＋ Pwynt** a **✎ Golygu** ar gyfer teipio. Trefnir yn ôl ymerodraeth, ac o fewn hynny yn ôl pennawd.
@@ -399,7 +401,7 @@ Mae **Iaith** o dan ⚙ Gosodiadau, adran Cyffredinol. Mae Almaeneg, Saesneg a F
 Mae tri botwm bach ar y dde isaf:
 
 - **Log**: pob neges statws ers cychwyn.
-- **Log dadfygio**: beth wnest ti yn yr offeryn a beth sy'n rhedeg yn y cefndir, yn fyw ac i'w ddarllen yn unig. Mae “Dangos” yn dewis math, e.e. achos, ac mae gwallau bob amser yn cael eu cynnwys. Mae Ctrl + F yn chwilio, ac mae **📂 Agor ffolder** yn arwain at y ffeiliau. Os sgroli di i fyny, gelli ddarllen mewn heddwch. Mae'r ddwy ffenestr yn cofio'u lle ac yn agor eto ar y cychwyn nesaf os oedden nhw ar agor wrth gau.
+- **Log dadfygio**: beth wnest ti yn yr offeryn a beth sy'n rhedeg yn y cefndir, yn fyw ac i'w ddarllen yn unig. Mae “Dangos” yn dewis math, e.e. achos, ac mae gwallau bob amser yn cael eu cynnwys. Mae Ctrl + F yn chwilio, ac mae **📂 Agor ffolder** yn arwain at y ffeiliau. Os sgroli di i fyny, gelli ddarllen mewn heddwch. Mae'r ddwy ffenestr yn cofio'u lle ac yn agor eto ar y cychwyn nesaf os oedden nhw ar agor wrth gau. Mae'r dewis “Gwall” yn dangos dim ond yr hyn aeth o'i le yn yr offeryn, gyda'r manylion. Ar ôl gwall mae'r botwm coch yn mynd yn syth yno.
 - Mae **🛠 Adrodd am broblem** ar gyfer namau yn yr offeryn ei hun, nid yn y mod. Mae'r hen adroddiad chwalu ynddo. Mae'r botwm hefyd yn **⚙ Gosodiadau** ac yn y log dadfygio. Ar ôl gwall yn yr offeryn mae “⚠” ar y botwm.
   - Mae teitl a thri maes byr yn ddigon. Mae'r offeryn ei hun yn casglu at hyn: y fersiwn, chwalfeydd a gwallau rhaglen, canlyniad “Gwirio'r gosodiad”, rhai gosodiadau a'r botymau diwethaf. Dim ond os wyt ti eisiau mae'r achos agored a delwedd yn mynd.
   - Mae'r offeryn yn tynnu allan allweddi, manylion mewngofnodi, dy enw, enw dy gyfrifiadur, llwybrau llawn a chyfeiriadau o'th rwydwaith. Ar y gwaelod mae popeth sy'n mynd allan, a gelli ei newid.

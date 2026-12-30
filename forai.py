@@ -19,6 +19,7 @@ import activity
 import crash
 import lang
 import level
+import logwin
 import places
 import trouble
 from lang import tr
@@ -137,6 +138,8 @@ class Window(tk.Toplevel):
         ttk.Button(low, text="Schließen", command=self.destroy).pack(side="right")
         self.btn = ttk.Button(low, text="📋 Kopieren", style="Accent.TButton", command=self.copy)
         self.btn.pack(side="right", padx=8)
+        self.btn_trace = ttk.Button(low, text="Debug-Verlauf öffnen", command=lambda: logwin.trace(app))
+        self.btn_trace.pack(side="right")
         self.lbl = app._wrapped(ttk.Label(low, style="Muted.TLabel"))
         self.lbl.pack(side="left", fill="x", expand=True)
         self.txt = app._textbox(f, height=18)

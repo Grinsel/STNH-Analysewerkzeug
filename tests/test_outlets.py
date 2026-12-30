@@ -2,6 +2,7 @@
 import json
 import re
 import sys
+import time
 import tkinter as tk
 import unittest
 from pathlib import Path
@@ -14,6 +15,7 @@ import cases as cs  # noqa: E402
 import devtalk  # noqa: E402
 import followup  # noqa: E402
 import lang  # noqa: E402
+import online  # noqa: E402
 import outlets  # noqa: E402
 import pullcase  # noqa: E402
 import reposync  # noqa: E402
@@ -56,6 +58,35 @@ class Words(unittest.TestCase):
         outlets.use(False)
         self.assertFalse(followup.is_open(x, POST))          # im Repo genügt jetzt
         self.assertTrue(followup.is_open({"forum": False, "repo": False}, POST))
+
+
+class Anchors(unittest.TestCase):
+    def test_nothing_hangs_on_what_can_be_hidden(self):
+        """pack(after=…) und pack(before=…) scheitern, wenn das andere Teil gerade ausgeblendet ist (Issue #323)."""
+        may = {"devtalk.py hint", "pages.py chk_upload"}     # beide kommen in derselben Funktion unmittelbar davor
+        bad = []
+        for f in sorted(Path(outlets.__file__).parent.glob("*.py")):
+            s = f.read_text(encoding="utf-8")
+            for name in sorted(set(re.findall(r"\b(?:after|before)=(?:self\.)?(\w+)(?=[,)])", s)) - {"None", "self"}):
+                if re.search(rf"\b{name}\.pack_forget\(|(?:shelf|outlets)\.add\([^\n]*\b{name}\b|with_forum[^\n]*\b{name}\b", s):
+                    bad.append(f"{f.name} {name}")
+        self.assertEqual(set(bad), may)
+
+
+class ForAll(unittest.TestCase):
+    """Der gemeinsame Schalter der Entwickler, settings.json im Berichte-Repo."""
+
+    def test_only_true_and_false_count(self):
+        for said, want in ((b'{"discord": true}', True), (b'{"discord": false}', False), (b'{"discord": "false"}', None), (b'{"discord": 0}', None), (b'{"discord": null}', None), (b"{}", None), (b"[]", None), (b"kaputt", None), (b"\xff\xfe", None)):
+            with mock.patch.object(online, "read", lambda *a, **k: said):
+                self.assertIs(online.discord_wanted(), want, said)
+        with mock.patch.object(online, "read", side_effect=online.NotThere("weg")):
+            self.assertIsNone(online.discord_wanted())
+
+    def test_the_own_choice_goes_first(self):
+        for cfg, want in (({}, True), ({outlets.ALL: False}, False), ({outlets.ALL: True}, True), ({outlets.KEY: True, outlets.ALL: False}, False), ({outlets.KEY: True, outlets.OWN: True, outlets.ALL: False}, True),
+                          ({outlets.KEY: False, outlets.ALL: True}, False), ({outlets.KEY: False, outlets.OWN: True, outlets.ALL: True}, False), ({outlets.ALL: "x"}, True)):
+            self.assertIs(outlets.wanted(cfg), want, cfg)
 
 
 class InTheTool(AppCase):
@@ -221,6 +252,57 @@ class InTheTool(AppCase):
         outlets.start({})
         self.assertTrue(outlets.discord())
         outlets.start({outlets.KEY: False})
+        self.assertFalse(outlets.discord())
+
+    def test_switched_off_for_everyone(self):
+        app = self.app
+        f = self.case(1, link=POST)
+        shown = lambda: app.note_all is not None and bool(app.note_all.winfo_manager())
+        app.discord_for_all(True)
+        self.assertEqual((outlets.discord(), shown()), (True, False))
+        app.discord_for_all(False)
+        self.assertEqual((outlets.discord(), shown(), app.cfg[outlets.KEY]), (False, True, True))      # der eigene Haken bleibt, wie er war
+        app._load_case(f)
+        self.assertEqual(app.report_page.var_link.get(), POST)
+        for mode in ("anfaenger", "experte"):
+            app.set_mode(mode)
+            app.update()
+            self.assertTrue(app.note_all.winfo_ismapped(), mode)
+        app.note_all.winfo_children()[0].invoke()            # „Verstanden“
+        self.assertFalse(shown())
+        app.discord_for_all(False)
+        app.show_note()
+        self.assertFalse(shown())                            # nur einmal
+        app.discord_for_all(True)
+        self.assertTrue(outlets.discord())
+        app.use_discord(True)                                # selbst gesetzt
+        app.discord_for_all(False)
+        self.assertEqual((outlets.discord(), shown()), (True, False))
+
+    def test_the_note_survives_a_restart(self):
+        app = self.app
+        app.discord_for_all(False)
+        app.note_all.destroy()
+        app.note_all = None                                  # neu gestartet, noch nicht weggeklickt
+        app.show_note()
+        self.assertIsNotNone(app.note_all)
+        app.show_settings("cases")
+        self.assertFalse(app._settings.var_discord.get())
+        app.use_discord(True)
+        self.assertIsNone(app.note_all)
+
+    def test_read_together_with_the_versions(self):
+        app, end = self.app, time.time() + 5
+        reposync.editions_known(app, lambda: ([], []), lambda: False)
+        while outlets.discord() and time.time() < end:
+            app.update()
+            time.sleep(.01)
+        self.assertFalse(outlets.discord())
+        reposync.editions_known(app, lambda: ([], []), lambda: None)      # nicht erreichbar: bleibt, wie es ist
+        end = time.time() + .5
+        while time.time() < end:
+            app.update()
+            time.sleep(.01)
         self.assertFalse(outlets.discord())
 
     def test_a_suggestion_goes_through_the_form(self):

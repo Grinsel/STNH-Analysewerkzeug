@@ -160,6 +160,21 @@ def running(name: str) -> bool:
         k.CloseHandle(snap)
 
 
+def monitor_of(win) -> tuple[int, int, int, int, bool] | None:
+    """Der Monitor, auf dem das Fenster steht, wie in monitors(). Gefragt wird Windows: Bei einem maximierten Fenster nennt Tk nicht immer die wirkliche Lage."""
+    if sys.platform != "win32":
+        return None
+    import ctypes
+    from ctypes import wintypes as w
+    u, r = ctypes.WinDLL("user32"), w.RECT()
+    u.GetAncestor.argtypes, u.GetAncestor.restype = [w.HWND, w.UINT], w.HWND
+    u.GetWindowRect.argtypes = [w.HWND, ctypes.POINTER(w.RECT)]
+    if not u.GetWindowRect(u.GetAncestor(win.winfo_id(), 2), ctypes.byref(r)):
+        return None
+    x, y = (r.left + r.right) // 2, (r.top + r.bottom) // 2
+    return next((m for m in monitors() if m[0] <= x < m[2] and m[1] <= y < m[3]), None)
+
+
 def monitors() -> list[tuple[int, int, int, int, bool]]:
     """(links, oben, rechts, unten, Hauptmonitor) ohne Taskleiste, Hauptmonitor zuerst. Leer, wenn es sich nicht feststellen lässt."""
     if sys.platform != "win32":
@@ -257,15 +272,19 @@ def discord_uri(link: str) -> str:
     return "discord://-/channels/" + link.split("/channels/", 1)[1].rstrip("/")
 
 
-def open_in_discord(link: str) -> bool:
-    """Beitrag in der Discord-App öffnen. False, wenn sie nicht installiert ist. link muss vorher geprüft sein."""
+def open_in_discord(link: str) -> str:
+    """Beitrag in der Discord-App öffnen. Leer: Windows hat die Adresse angenommen. Ob Discord danach wirklich etwas zeigt, erfährt niemand. Sonst steht da, warum nicht.
+    link muss vorher geprüft sein."""
     if sys.platform != "win32":
-        return False
+        return "nur unter Windows"
     import os
     import winreg
     try:
         winreg.CloseKey(winreg.OpenKey(winreg.HKEY_CLASSES_ROOT, r"discord\shell\open\command"))
-        os.startfile(discord_uri(link))
-        return True
     except OSError:
-        return False
+        return "App nicht eingerichtet"
+    try:
+        os.startfile(discord_uri(link))
+        return ""
+    except OSError as exc:
+        return f"Fehler {getattr(exc, 'winerror', None) or exc.errno}"

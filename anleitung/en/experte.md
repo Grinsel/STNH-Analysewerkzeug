@@ -222,7 +222,7 @@ The fields are described in the [guide for advanced users](fortgeschritten.md#3-
 1. **⇦ Take from bug hunting** additionally enters the possible cause (AI and verified findings). Check it: if the AI explanation is wrong, replace it with the text that is backed up. After an AI analysis, the summary contains an English suggestion; please check and adjust it. The tool doesn't overwrite your own text.
 2. **Σ From the whole case …** (next to “Problem”) takes all rounds instead of just the last answer: summarise locally or with Claude, read and change it in the preview, tick, apply. The bottom shows what was left out. Where something is already filled in, the tick is off. What was there before is then in the case's debug log (`bugreport_vorher.json`).
 3. The fix comes from the Test mod tab, see [section 7](#7-test-mod).
-4. **🌐 Translate fields into English (local)**: code, `Schlüssel` and game texts in “…” stay unchanged. Your title stays, and the English one goes into the field **Title in the forum (English)**. It applies in the post, while your lists keep showing yours. **↶ Undo translation** brings back the original version. The “Still German” warning shows leftovers.
+4. **🌐 Translate fields into English (local)**: code, `Schlüssel` and game texts in “…” stay unchanged. Your title stays, and the English one goes into the field **Title in the forum (English)**. It applies in the post, while your lists keep showing yours. **↶ Undo translation** brings back the original version. The “Still German” warning shows leftovers. With **Other AI** next to it you use another one you have set up.
 
 In a [follow-up](fortgeschritten.md#follow-up), **🌐 Into English** translates with the local AI. Without a local AI, your text stays untranslated.
 

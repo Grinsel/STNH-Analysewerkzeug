@@ -10,6 +10,7 @@ from unittest import mock
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import attach  # noqa: E402
+import gui  # noqa: E402
 import cases as cs  # noqa: E402
 import followup  # noqa: E402
 import myreports  # noqa: E402
@@ -137,6 +138,24 @@ class InTheTool(AppCase):
         self.assertEqual(w.nb.tab(w.lost, "state"), "hidden")
         self.assertEqual(self.app.repo.gone.rows, {})
 
+    def test_the_case_too(self):
+        f, g, h = self.make(1, URL + "5"), self.make(2, URL + "6", POST), self.make(3, URL + "7")
+        w, asked, binned = self.window([row(9)]), [], []
+
+        def ask(title, text, **more):
+            asked.append((text, more["default"]))
+            return self.yes
+        with mock.patch.object(v.messagebox, "askyesno", ask), mock.patch.object(gui.winhelp, "recycle", lambda files: binned.append(files[0]) or files[0].unlink() or True):
+            for x, self.yes in ((f, False), (g, True)):
+                w.lost.tree.selection_set(x.stem)
+                self.app.update()
+                w.lost.btns[0].invoke()
+            self.assertEqual(([d for _, d in asked], ["Discord" in t for t, _ in asked]), (["no", "no"], [False, True]))
+            self.assertEqual((binned, f.is_file(), self.read(f)["status"]), ([g], True, "Entwurf"))
+            self.app._load_case(h)                           # derselbe Weg im offenen Fall
+            self.assertTrue(whose.undo(self.app))
+        self.assertEqual((binned, len(asked), self.app.case_id(create=False)), ([g, h], 4, ""))
+
     def test_leave_it_and_the_bin(self):
         f, g = self.make(1, URL + "5"), self.make(2, URL + "6")
         w = self.window([row(9)])
@@ -205,12 +224,12 @@ class InTheTool(AppCase):
         self.assertEqual([bool(b.winfo_manager()) for b in (*page.btns_there, page.btn_undo)], [False, True, True])
         account = mock.Mock(login="Tester")
         w = followup.Window(app, f.stem, account)
-        with mock.patch.object(type(w), "text", lambda s: "Neu"), mock.patch.object(type(w), "keep", lambda s: True), mock.patch.object(followup.messagebox, "askyesno", return_value=True):
+        with mock.patch.object(type(w), "text", lambda s: "Neu"), mock.patch.object(type(w), "keep", lambda s: True), mock.patch.object(followup.messagebox, "askyesno", lambda title, *a, **k: title == "Vom Bericht lösen"):
             w.send()
         account.comment.assert_not_called()
         self.assertEqual(str(w.lbl.cget("text")), v.WHY)
         w.destroy()
-        with mock.patch.object(whose.messagebox, "askyesno", return_value=True):
+        with mock.patch.object(whose.messagebox, "askyesno", lambda title, *a, **k: title == "Vom Bericht lösen"):
             page.btn_undo.invoke()
         self.assertEqual((app._report, page._saved_link, page.status), ("", POST, "gemeldet"))
 

@@ -9,6 +9,7 @@ from unittest import mock
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import cases as cs  # noqa: E402
+import outlets  # noqa: E402
 import pullcase  # noqa: E402
 import signin  # noqa: E402
 import statuspush  # noqa: E402
@@ -175,17 +176,75 @@ class InTheTool(AppCase):
         case = app.case_id()
         self.assertIsNotNone(whose.strange(app, case))
         row = app.repo.links[POST]
-        for nick, bot, mine in (("  someone ", True, True), ("someone", None, False), ("Anders", True, False), ("", True, False), (None, True, False)):
-            app.cfg[whose.NICK] = nick
+        for nicks, bot, mine in ((["  someone "], True, True), (["A", "Someone"], True, True), (["someone"], None, False), (["Anders"], True, False), ([], True, False), (["", 5], True, False), ("Someone", True, False)):
+            app.cfg[whose.NAMES] = nicks
             row["bot"] = bot
-            self.assertEqual(whose.strange(app, case) is None, mine, (nick, bot))
+            self.assertEqual(whose.strange(app, case) is None, mine, (nicks, bot))
+        app.cfg[whose.NAMES], app.cfg[whose.NICK] = [], "someone"                # von früher, als es nur einen gab
+        row["bot"] = True
+        self.assertIsNone(whose.strange(app, case))
         row["who"], app.cfg[whose.NICK] = "", ""
         self.assertIsNotNone(whose.strange(app, case))       # beide leer heißt nicht gleich
+
+    def test_names_in_the_settings(self):
+        app = self.app
+        self.know()
+        app.repo.links[POST]["bot"] = True
+        app.repo.links["x"] = {"no": 5, "who": "Github User", "title": "a", "names": []}
+        app.cfg[whose.NICK] = "Earlier"
         app.show_settings("cases")
         win = app._settings
-        win.var_nick.set("  Some   One ")
+        texts = lambda: [w.cget("text") for w in win.nicks.winfo_children()]
+        self.assertEqual((whose.offered(app), texts()), (["Someone"], ["Earlier  ✕"]))      # nur Namen aus übernommenen Berichten
+        for typed in ("Someone", "  some   one ", "SOMEONE", ""):
+            win.var_nick.set(typed)
+            win._nick()
+        self.assertEqual((whose.names(app.cfg), win.var_nick.get(), whose.offered(app)), (["Earlier", "Someone", "some one"], "", []))
+        self.assertNotIn(whose.NICK, app.cfg)
+        win.nicks.winfo_children()[0].invoke()
+        self.assertEqual((whose.names(app.cfg), texts()), (["Someone", "some one"], ["Someone  ✕", "some one  ✕"]))
+        win.var_nick.set("Last")
         win.close()
-        self.assertEqual(app.cfg[whose.NICK], "Some One")
+        self.assertEqual(whose.names(app.cfg), ["Someone", "some one", "Last"])
+
+    def test_yes_is_never_asked_again(self):
+        """„Spock“ ist im Berichte-Repo ein Name aus Discord: einmal „Ja“, dann gilt es für alle Berichte mit diesem Namen."""
+        app = self.app
+        self.know(who="Spock")
+        app.repo.links[POST]["bot"] = True
+        app.repo.links["x"] = app.repo.links["y"] = {"no": 80, "who": "Spock", "title": "Ganz anders", "names": [], "bot": True}
+        app._report, app._sent = URL + "73", True
+        app.report_page.show_after()
+        row = app.report_page.row_whose
+        self.assertIn("hat Spock geschrieben. Bist du das?", row.lbl.cget("text"))
+        self.assertIn("nie wieder", row.then[whose.OWN].cget("text"))
+        row.btns[whose.OWN].invoke()
+        self.assertEqual((whose.names(app.cfg), app._belongs, row.winfo_manager()), (["Spock"], whose.OWN, ""))
+        self.assertTrue(whose.from_discord(app.repo.links["x"], whose.names(app.cfg)))
+
+    def test_yes_to_a_name_at_github_counts_once(self):
+        app = self.app
+        self.know()
+        app._report, app._sent = URL + "73", True
+        app.report_page.show_after()
+        row = app.report_page.row_whose
+        self.assertIn("nur für diesen", row.then[whose.OWN].cget("text"))
+        row.btns[whose.OWN].invoke()
+        self.assertEqual((whose.names(app.cfg), app._belongs), ([], whose.OWN))
+
+    def test_yes_while_reporting(self):
+        self.account.issues = lambda: [alien(user={"login": "github-actions[bot]"})]
+        w = t.Window(self.app, self.account)
+        self.wait(w)
+        self.know(who="Spock")
+        self.app.repo.links[POST]["bot"] = True
+        w.send()
+        self.wait(w)
+        self.assertIn("Spock", w.lbl_taken.cget("text"))
+        w.btns_taken[whose.OWN].invoke()
+        self.assertEqual((self.sent, self.app._report, self.app._sent, self.app._belongs, whose.names(self.app.cfg)), ([], URL + "73", True, whose.OWN, ["Spock"]))
+        self.assertIn("schon dein Bericht", w.lbl.cget("text"))
+        w.close()
 
     def test_warns_when_the_link_is_entered(self):
         app = self.app
@@ -203,6 +262,36 @@ class InTheTool(AppCase):
         app.beginner.row_whose.btns[whose.WRONG].invoke()
         self.assertFalse(app.beginner.row_whose.winfo_manager())
         self.assertEqual(app.report_page.link, "")
+
+    def test_the_question_comes_with_and_without_discord(self):
+        """Issue #323: Ohne Discord hing die Zeile an einem ausgeblendeten Feld, und das Werkzeug stürzte ab."""
+        app = self.app
+        self.addCleanup(outlets.use, True)
+        self.know()
+        app._report, app._sent = URL + "73", True
+        for on in (True, False, True):
+            app.use_discord(on)
+            for mode in ("anfaenger", "fortgeschritten", "experte", "anfaenger"):
+                app.set_mode(mode)
+                for known in (True, False, True):            # kommt, geht, kommt
+                    app.repo.links = {}
+                    if known:
+                        self.know()
+                    if mode == "anfaenger":
+                        for step in range(4):
+                            app.beginner.go(step)
+                            app.beginner._tick()
+                        row = app.beginner.row_whose
+                    else:
+                        app.report_page._repo_shown = ()
+                        app.report_page.show_after()
+                        row = app.report_page.row_whose
+                    self.assertEqual(bool(row.winfo_manager()), known, (on, mode))
+        b = app.beginner
+        app.use_discord(False)
+        b._tick()
+        there = b.row_whose.master.pack_slaves()
+        self.assertLess(there.index(b.row_whose), there.index(b.btn_tell))      # über dem Knopf zum Melden
 
     def test_another_link_drops_the_old_report(self):
         app, r = self.app, self.app.report_page

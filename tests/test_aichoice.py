@@ -156,6 +156,26 @@ class InTheTool(AppCase):
             self.reply = lambda who, prompt: CAUSE
             app.save_case()
 
+    def test_the_fields_with_any_other(self):
+        """Neben „Felder ins Englische“ steht jede andere KI, die eingerichtet und eingeschaltet ist."""
+        app, r = self.app, self.app.report_page
+        labels = lambda: r.more_tr.fill() or [r.more_tr.menu.entrycget(i, "label") for i in range((r.more_tr.menu.index("end") or 0) + 1)] if r.more_tr.rest() else []
+        for order, off, rest in (((), (), ["claude", "gemini"]), (("gemini", "claude"), (), ["claude", "ollama"]), (("claude",), ("gemini",), ["ollama"]), ((), ("claude", "gemini"), [])):
+            self.choose(*order, off=off)
+            self.assertEqual((r.more_tr.rest(), bool(r.more_tr.winfo_manager())), (rest, bool(rest)), (order, off))
+            self.assertEqual(len(labels()), len(rest))
+        self.choose()
+        self.case()
+        r.vars["title"].set("Falscher Name")
+        r._set(r.txt["problem"], "Der Name `foo_bar_x` ist falsch")
+        self.reply = lambda who, prompt: '{"title": "Wrong name", "problem": "The name ⟦0⟧ is wrong"}'
+        self.asked.clear()
+        self.paid.clear()
+        self.assertEqual(labels(), ["☁  Felder ins Englische (Claude)", "☁  Felder ins Englische (Gemini)"])
+        r.more_tr.menu.invoke(1)
+        self.wait()
+        self.assertEqual((self.asked, self.paid, r.vars["title_en"].get(), r.txt["problem"].get("1.0", "end").strip()), (["gemini"], ["gemini"], "Wrong name", "The name `foo_bar_x` is wrong"))
+
     def test_nothing_local_is_left_to_see(self):
         app = self.app
         app.deiconify()

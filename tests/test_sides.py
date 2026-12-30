@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import tkinter as tk
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -195,7 +196,20 @@ class InTheTool(Temp, AppCase):
         page.run()
         self.wait(lambda: not app._busy)
         self.assertEqual([(c.name, c.state) for c in page.changes], [("STH_a.1", "geändert")])
-        self.assertIn("#7", page.tree.set("0", "hint"))
+        self.assertIn("Bericht #7: Event broken", page.tree.set("0", "hint"))
+        self.assertEqual([str(c) for c in page.tree["columns"]][:2], ["first", "hint"])
+        m = page.tree.table.extra
+        menu = tk.Menu(app, tearoff=False)
+        with mock.patch("whatnext.webbrowser.open") as opened:
+            m(menu, "0")
+            menu.invoke(0)
+            app.deiconify()
+            app.update()
+            x, y, w, h = page.tree.bbox("0", "hint")
+            for what, at in (("ButtonPress", 1000), ("ButtonRelease", 1010), ("ButtonPress", 1050), ("ButtonRelease", 1060)):      # daraus macht Tk den Doppelklick
+                page.tree.event_generate(f"<{what}-1>", x=x + 5, y=y + 5, time=at)
+        self.assertEqual({str(c.args[0]).rpartition("/")[2] for c in opened.call_args_list}, {"7"})
+        self.assertEqual(opened.call_count, 2)
         self.assertIn("Geändert heißt nicht behoben", page.txt.get("1.0", "end"))
         self.assertFalse((app.journal.base / "versionen").exists())             # vom Entwicklungsstand bleibt nichts liegen
         page.tree.selection_set("0")

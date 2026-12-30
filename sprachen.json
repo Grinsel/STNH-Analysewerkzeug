@@ -13603,14 +13603,6 @@
   "en": "Empire from the save, counted tables, comparison with the base game, long files. Without asking an AI.",
   "fi": "Imperiumi tallennuksesta, lasketut taulukot, vertailu peruspeliin, pitkät tiedostot. Ilman tekoälykyselyä."
  },
- "Unter diesem Link steht schon Nr. {}: „{}“ von {}.": {
-  "en": "No. {} is already behind this link: “{}” by {}.",
-  "fi": "Tämän linkin takana on jo nro {}: ”{}”, ilmoittaja {}."
- },
- "Unter diesem Link steht schon Nr. {}: „{}“.": {
-  "en": "No. {} is already behind this link: “{}”.",
-  "fi": "Tämän linkin takana on jo nro {}: ”{}”."
- },
  "Vom Bericht lösen": {
   "en": "Detach from the report",
   "fi": "Irrota raportista"
@@ -13623,33 +13615,9 @@
   "en": "Detach the case from this report? The link is removed from the case, and it becomes a draft again.\n\nNothing changes in the report repo or in Discord.",
   "fi": "Irrotetaanko tapaus tästä raportista? Linkki poistetaan tapauksesta, ja siitä tulee taas luonnos.\n\nRaporttirepossa ja Discordissa ei muutu mitään."
  },
- "Gehört dazu": {
-  "en": "Belongs to it",
-  "fi": "Kuuluu siihen"
- },
- "Falscher Link": {
-  "en": "Wrong link",
-  "fi": "Väärä linkki"
- },
- "Das ist mein eigener Bericht": {
-  "en": "This is my own report",
-  "fi": "Tämä on oma raporttini"
- },
- "Trotzdem einen eigenen Bericht anlegen": {
-  "en": "Create a report of my own anyway",
-  "fi": "Luo silti oma raportti"
- },
  "Dein Fall gehört zu Nr. {}, dem Bericht von jemand anderem. Dein Status geht nicht dorthin.": {
   "en": "Your case belongs to no. {}, someone else's report. Your status is not sent there.",
   "fi": "Tapauksesi kuuluu numeroon {}, joka on jonkun toisen raportti. Tilaasi ei lähetetä sinne."
- },
- "Ist das derselbe Fehler? Bis du antwortest, geht kein Status dorthin.": {
-  "en": "Is it the same bug? Until you answer, no status is sent there.",
-  "fi": "Onko se sama virhe? Ennen vastaustasi sinne ei lähetetä tilaa."
- },
- "Ist das derselbe Fehler? Es wurde noch nichts gemeldet.": {
-  "en": "Is it the same bug? Nothing has been reported yet.",
-  "fi": "Onko se sama virhe? Mitään ei ole vielä ilmoitettu."
  },
  "Noch nicht gemeldet. Bitte zuerst die Frage darüber beantworten.": {
   "en": "Not reported yet. Please answer the question above first.",
@@ -14455,14 +14423,6 @@
   "en": "Discard your changes to this point?",
   "fi": "Hylätäänkö tähän kohtaan tekemäsi muutokset?"
  },
- "Dein Name in Discord": {
-  "en": "Your name on Discord",
-  "fi": "Nimesi Discordissa"
- },
- "Ältere Berichte stehen unter diesem Namen im Berichte-Repo. Trägst du ihn ein, erkennt das Werkzeug sie als deine. Der Name geht nirgends hinaus.": {
-  "en": "Older reports are in the report repo under this name. If you enter it, the tool recognises them as yours. The name is not sent anywhere.",
-  "fi": "Vanhemmat raportit ovat raporttirepossa tällä nimellä. Jos kirjoitat sen tähän, työkalu tunnistaa ne omiksesi. Nimeä ei lähetetä minnekään."
- },
  "Im Repo gelöscht": {
   "en": "Deleted in the repo",
   "fi": "Poistettu reposta"
@@ -14946,5 +14906,185 @@
  "🔍 Gefundene Ordner der Mod …": {
   "en": "🔍 Mod folders found …",
   "fi": "🔍 Löydetyt modikansiot …"
+ },
+ "Dabei wird keine KI gefragt, und es kostet kein Kontingent.": {
+  "en": "This asks no AI and uses none of your quota.",
+  "fi": "Tekoälyltä ei kysytä mitään, eikä kiintiötä kulu."
+ },
+ "Den Bericht Nr. {} („{}“) hat {} geschrieben. Bist du das?": {
+  "en": "Report no. {} (“{}”) was written by {}. Is that you?",
+  "fi": "Raportin nro {} (”{}”) on kirjoittanut {}. Oletko se sinä?"
+ },
+ "Den Bericht Nr. {} hat {} geschrieben. Bist du das?": {
+  "en": "Report no. {} was written by {}. Is that you?",
+  "fi": "Raportin nro {} on kirjoittanut {}. Oletko se sinä?"
+ },
+ "Unter diesem Link steht schon Nr. {}: „{}“. Ist das dein Bericht?": {
+  "en": "This link already leads to no. {}: “{}”. Is that your report?",
+  "fi": "Tämän linkin takana on jo nro {}: ”{}”. Onko se sinun raporttisi?"
+ },
+ "Ja, das bin ich": {
+  "en": "Yes, that's me",
+  "fi": "Kyllä, se olen minä"
+ },
+ "Nein, aber es ist derselbe Fehler": {
+  "en": "No, but it is the same bug",
+  "fi": "En, mutta se on sama virhe"
+ },
+ "Nein, der Link ist falsch": {
+  "en": "No, the link is wrong",
+  "fi": "En, linkki on väärä"
+ },
+ "Merkt sich „{}“ und fragt bei Berichten mit diesem Namen nie wieder.": {
+  "en": "Remembers “{}” and never asks again about reports with this name.",
+  "fi": "Muistaa nimen ”{}” eikä kysy enää raporteista, joissa on tämä nimi."
+ },
+ "Gilt nur für diesen Bericht.": {
+  "en": "Only applies to this report.",
+  "fi": "Koskee vain tätä raporttia."
+ },
+ "Der Fall bleibt damit verbunden, dein Status geht nicht dorthin.": {
+  "en": "The case stays linked to it, your status does not go there.",
+  "fi": "Tapaus pysyy siihen yhdistettynä, tilasi ei mene sinne."
+ },
+ "Löst den Fall vom Bericht. Er ist danach wieder ein Entwurf.": {
+  "en": "Detaches the case from the report. It is a draft again afterwards.",
+  "fi": "Irrottaa tapauksen raportista. Sen jälkeen se on taas luonnos."
+ },
+ "Bis du antwortest, geht kein Status dorthin.": {
+  "en": "Until you answer, no status goes there.",
+  "fi": "Ennen vastaustasi sinne ei mene tilaa."
+ },
+ "Es entsteht kein eigener Bericht, dein Fall gehört zu diesem.": {
+  "en": "No report of your own is created, your case belongs to this one.",
+  "fi": "Omaa raporttia ei synny, tapauksesi kuuluu tähän."
+ },
+ "Der Link kommt aus dem Fall, und du trägst den richtigen ein.": {
+  "en": "The link is taken out of the case and you enter the right one.",
+  "fi": "Linkki poistetaan tapauksesta, ja sinä syötät oikean."
+ },
+ "Nein, eigenen Bericht anlegen": {
+  "en": "No, create my own report",
+  "fi": "En, luo oma raportti"
+ },
+ "Dein Fall bekommt einen neuen Bericht, ohne diesen Link.": {
+  "en": "Your case gets a new report, without this link.",
+  "fi": "Tapauksesi saa uuden raportin ilman tätä linkkiä."
+ },
+ "Es wurde noch nichts gemeldet.": {
+  "en": "Nothing has been reported yet.",
+  "fi": "Mitään ei ole vielä ilmoitettu."
+ },
+ "Das ist schon dein Bericht. Dein Fall gehört jetzt zu Nr. {}, es wurde kein zweiter angelegt.": {
+  "en": "This is already your report. Your case now belongs to no. {}, no second one was created.",
+  "fi": "Tämä on jo sinun raporttisi. Tapauksesi kuuluu nyt numeroon {}, toista ei luotu."
+ },
+ "Diesen Namen wieder herausnehmen": {
+  "en": "Remove this name again",
+  "fi": "Poista tämä nimi"
+ },
+ "Geöffnet in Discord. Ist dort nichts zu sehen, nimm den Browser. Den gibt es auch mit einem Rechtsklick auf den Knopf.": {
+  "en": "Opened in Discord. If nothing shows up there, use the browser. You also get it with a right-click on the button.",
+  "fi": "Avattu Discordissa. Jos siellä ei näy mitään, käytä selainta. Sen saat myös napsauttamalla painiketta hiiren oikealla painikkeella."
+ },
+ "Alter Beitrag geöffnet. Ist nichts zu sehen, nimm den Browser. Den gibt es auch mit einem Rechtsklick auf den Knopf.": {
+  "en": "Old post opened. If nothing shows up, use the browser. You also get it with a right-click on the button.",
+  "fi": "Vanha viesti avattu. Jos mitään ei näy, käytä selainta. Sen saat myös napsauttamalla painiketta hiiren oikealla painikkeella."
+ },
+ "↗ Im Browser öffnen": {
+  "en": "↗ Open in the browser",
+  "fi": "↗ Avaa selaimessa"
+ },
+ "↗ In der Discord-App öffnen": {
+  "en": "↗ Open in the Discord app",
+  "fi": "↗ Avaa Discord-sovelluksessa"
+ },
+ "↗ In der App öffnen": {
+  "en": "↗ Open in the app",
+  "fi": "↗ Avaa sovelluksessa"
+ },
+ "Beitrag im Browser geöffnet.": {
+  "en": "Post opened in the browser.",
+  "fi": "Viesti avattu selaimessa."
+ },
+ "Der Browser ließ sich nicht öffnen.": {
+  "en": "The browser could not be opened.",
+  "fi": "Selainta ei voitu avata."
+ },
+ "Beiträge öffnen in": {
+  "en": "Open posts in",
+  "fi": "Avaa viestit kohteessa"
+ },
+ "Discord-App": {
+  "en": "Discord app",
+  "fi": "Discord-sovellus"
+ },
+ "Browser": {
+  "en": "Browser",
+  "fi": "Selain"
+ },
+ "In diesem Lauf ist im Werkzeug nichts schiefgegangen.": {
+  "en": "Nothing has gone wrong in the tool during this run.",
+  "fi": "Työkalussa ei ole mennyt mitään vikaan tämän käynnistyksen aikana."
+ },
+ "Debug-Verlauf öffnen": {
+  "en": "Open debug log",
+  "fi": "Avaa virheenjäljitysloki"
+ },
+ "Der Fall ist gelöst. Soll er auch hier in den Papierkorb?\n\n{}": {
+  "en": "The case is detached. Should it go to the recycle bin here, too?\n\n{}",
+  "fi": "Tapaus on irrotettu. Siirretäänkö se täälläkin roskakoriin?\n\n{}"
+ },
+ "Der Fall ist gelöst. Soll er auch hier in den Papierkorb?\n\n{}\n\n⚠ Er steht auch in Discord. Der Link dorthin geht dann verloren.": {
+  "en": "The case is detached. Should it go to the recycle bin here, too?\n\n{}\n\n⚠ It is also in Discord. The link to it will then be lost.",
+  "fi": "Tapaus on irrotettu. Siirretäänkö se täälläkin roskakoriin?\n\n{}\n\n⚠ Se on myös Discordissa. Linkki sinne menetetään silloin."
+ },
+ "Der Fall ist gelöst. Soll er auch hier in den Papierkorb?\n\n{}\n\n⚠ Es gibt einen Beitrag von früher. Der Link dorthin geht dann verloren.": {
+  "en": "The case is detached. Should it go to the recycle bin here, too?\n\n{}\n\n⚠ There is an earlier post. The link to it will then be lost.",
+  "fi": "Tapaus on irrotettu. Siirretäänkö se täälläkin roskakoriin?\n\n{}\n\n⚠ Siitä on aiempi viesti. Linkki siihen menetetään silloin."
+ },
+ "↗ Bericht #{} öffnen": {
+  "en": "↗ Open report #{}",
+  "fi": "↗ Avaa raportti #{}"
+ },
+ "So heißt du in Berichten, die aus Discord übernommen sind. Mehrere Namen sind möglich, sie gehen nirgends hinaus.": {
+  "en": "Your name in reports imported from Discord. You can choose several names, they are not sent anywhere.",
+  "fi": "Nimesi Discordista tuoduissa raporteissa. Nimiä voi olla useita, eikä niitä lähetetä minnekään."
+ },
+ "Ein Rechtsklick auf den Knopf lässt dir jedes Mal die Wahl.": {
+  "en": "A right-click on the button lets you choose each time.",
+  "fi": "Painikkeen napsautus hiiren oikealla antaa valita joka kerta."
+ },
+ "Discord wird für Fehlerberichte nicht mehr benutzt. Melde ab jetzt im Berichte-Repo. Vorhandene Links bleiben in deinen Fällen. Wieder einschalten kannst du es unter ⚙ Einstellungen, „Meldungen“.": {
+  "en": "Discord is no longer used for bug reports. From now on, please report in the report repo. Existing links stay in your cases. You can switch it back on under ⚙ Settings, “Messages”.",
+  "fi": "Discordia ei enää käytetä vikaraportteihin. Ilmoita tästä lähtien raporttivarastossa. Olemassa olevat linkit pysyvät tapauksissasi. Voit ottaa sen takaisin käyttöön kohdassa ⚙ Asetukset, ”Viestit”."
+ },
+ "Discord ist wieder an.": {
+  "en": "Discord is on again.",
+  "fi": "Discord on taas käytössä."
+ },
+ "Verstanden": {
+  "en": "Got it",
+  "fi": "Selvä"
+ },
+ "Dann bliebe kein Ordner der Mod übrig. Bitte stelle zuerst einen anderen auf „Beta“ oder „Veröffentlichte Fassung“.": {
+  "en": "Then no mod folder would be left. Please set another one to “Beta” or “Published version” first.",
+  "fi": "Silloin yhtään modin kansiota ei jäisi. Aseta ensin jokin toinen kohtaan ”Beta” tai ”Julkaistu versio”."
+ },
+ "Der Testpool ist leer, weil es zurzeit keinen offenen Testplan mit Punkten gibt. Entwickler legen einen auf der Seite „Neuer Testplan“ an, danach steht er nach ein paar Minuten hier.": {
+  "en": "The test pool is empty because there is currently no open test plan with points. Developers create one on the page “New test plan”; a few minutes later it shows up here.",
+  "fi": "Testipooli on tyhjä, koska avointa testisuunnitelmaa kohtineen ei juuri nyt ole. Kehittäjät luovat sellaisen sivulla ”Uusi testaussuunnitelma”, ja muutaman minuutin kuluttua se näkyy täällä."
+ },
+ "↗ Seite „Neuer Testplan“": {
+  "en": "↗ Page “New test plan”",
+  "fi": "↗ Sivu ”Uusi testaussuunnitelma”"
+ },
+ "Gerade ist kein Punkt frei. Ohne den Haken bei „Nur freie Punkte“ siehst du alle.": {
+  "en": "No point is free right now. Untick “Only free points” to see all of them.",
+  "fi": "Yhtään kohtaa ei ole juuri nyt vapaana. Poista valinta kohdasta ”Vain vapaat kohdat”, niin näet kaikki."
+ },
+ "Bericht": {
+  "en": "Report",
+  "fi": "Raportti"
  }
 }

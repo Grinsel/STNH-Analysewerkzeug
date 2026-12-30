@@ -1,15 +1,63 @@
 """
 Ziehbare Grenzen, bei denen nichts verschwindet. ttk.PanedWindow kennt keine Mindesthöhe je Teil und schiebt die Grenzen dahinter mit, holt sie beim Zurückziehen aber nicht wieder.
 
-  Panes     hält je Teil eine Mindestgröße. Was beim Ziehen mitgeschoben wird, kommt beim Zurückziehen wieder. Ein Doppelklick stellt die übliche Aufteilung her
+  need      so hoch muss ein Teil wenigstens sein, aus seinem Inhalt gerechnet
+  Panes     hält je Teil eine Mindestgröße, ohne Angabe die aus dem Inhalt. Was beim Ziehen mitgeschoben wird, kommt beim Zurückziehen wieder. Ein Doppelklick stellt die übliche Aufteilung her
   settle    rechnet die Grenzen aus
 """
 from __future__ import annotations
 
 import tkinter as tk
+from tkinter import font as tkfont
 from tkinter import ttk
 
-WIDE, HIGH = 200, 80                             # so viel bleibt von einem Teil wenigstens übrig, bei Vergrößerung 1
+WIDE, HIGH = 300, 80                             # so viel bleibt von einem Teil wenigstens übrig, bei Vergrößerung 1
+STEPS = ((3, 2), (2, 2), (2, 1), (1, 1))         # Zeilen je Tabelle und je Textfeld, die immer zu sehen sind. Passt das nicht, die nächste Stufe
+
+
+def _pad(v) -> int:
+    """Abstand oben und unten zusammen."""
+    v = v if isinstance(v, (tuple, list)) else str(v).split()
+    v = [int(float(str(x))) for x in v] or [0]
+    return v[0] + v[-1]
+
+
+def _kids(w: tk.Misc, high) -> int | None:
+    """Höhe des Inhalts, wenn jedes Kind so hoch ist, wie high sagt. None: hat keinen, der sich so rechnen lässt."""
+    if kids := w.pack_slaves():
+        out = used = 0
+        for k in kids:
+            i = k.pack_info()
+            h = high(k) + _pad(i["pady"]) + 2 * int(str(i["ipady"]))
+            if i["side"] in ("top", "bottom"):
+                used += h
+            else:
+                out = max(out, used + h)
+        return max(out, used)
+    if kids := w.grid_slaves():
+        rows: dict[int, int] = {}
+        for k in kids:
+            i = k.grid_info()
+            rows[int(i["row"])] = max(rows.get(int(i["row"]), 0), high(k) + _pad(i["pady"]) + 2 * int(str(i["ipady"])))
+        return sum(rows.values())
+    return None
+
+
+def need(w: tk.Misc, rows: int = 3, lines: int = 2) -> int:
+    """So hoch muss ein Teil sein, damit jede Überschrift und jeder Knopf ganz zu sehen ist, dazu so viele Zeilen je Tabelle und je Textfeld."""
+    want = w.winfo_reqheight()
+    if isinstance(w, tk.Text):
+        return want - max(0, int(str(w.cget("height"))) - lines) * tkfont.Font(font=w.cget("font")).metrics("linespace")
+    if isinstance(w, ttk.Treeview):
+        row = int(float(str(ttk.Style(w).lookup(str(w.cget("style")) or "Treeview", "rowheight") or 20)))
+        return want - max(0, int(str(w.cget("height"))) - rows) * row
+    if isinstance(w, ttk.Notebook):
+        pages = [w.nametowidget(t) for t in w.tabs()]
+        return want - max((p.winfo_reqheight() for p in pages), default=0) + max((need(p, rows, lines) for p in pages), default=0)
+    if isinstance(w, (tk.Canvas, ttk.PanedWindow)):          # rollt, oder hält seine Teile selbst
+        return want if isinstance(w, tk.Canvas) and not str(w.cget("scrollregion")) else 0
+    full = _kids(w, lambda k: k.winfo_reqheight())
+    return want if full is None else max(0, want - full) + _kids(w, lambda k: need(k, rows, lines))
 
 
 def fair(least: list[int], room: int) -> list[int]:
@@ -35,13 +83,13 @@ def settle(at: list[int], least: list[int], room: int, thick: int, moved: int | 
 
 class Panes:
     """least: Mindestgröße je Teil (Teil -> Zahl oder Funktion). want: gewünschte Anfänge der Griffe für eine Größe, sonst bleibt es bei der Verteilung von ttk.
-    moved: danach, wenn von Hand gezogen wurde. usual: vor der üblichen Aufteilung, z. B. um Gemerktes zu vergessen."""
+    moved: danach, wenn von Hand gezogen wurde. usual: vor der üblichen Aufteilung, z. B. um Gemerktes zu vergessen. wide: Mindestbreite bei Teilen nebeneinander."""
 
-    def __init__(self, pan: ttk.PanedWindow, scale: float = 1.0, least: dict | None = None, want=None, moved=None, usual=None):
-        self.pan, self.scale, self.least, self.want, self.moved, self.usual = pan, scale, least or {}, want, moved, usual
+    def __init__(self, pan: ttk.PanedWindow, scale: float = 1.0, least: dict | None = None, want=None, moved=None, usual=None, wide: int = WIDE):
+        self.pan, self.scale, self.least, self.want, self.moved, self.usual, self.wide = pan, scale, least or {}, want, moved, usual, wide
         self.flat = str(pan.cget("orient")) == "horizontal"
         self._from: list[int] | None = None                  # Grenzen beim Anfassen
-        self._which, self._off, self._job = None, 0, None
+        self._which, self._off, self._job, self._mins = None, 0, None, []
         pan.panes_kept = self
         pan.bind("<Configure>", lambda e: self.soon(), add="+")
         pan.bind("<Map>", lambda e: self.soon(), add="+")
@@ -63,11 +111,19 @@ class Panes:
         return int(float(str(ttk.Style(self.pan).lookup(f"{style}.{'Vertical' if self.flat else 'Horizontal'}.Sash", "sashthickness") or 5)))
 
     def mins(self) -> list[int]:
-        out = []
-        for p in self.parts():
-            x = self.least.get(p, round((WIDE if self.flat else HIGH) * self.scale))
-            out.append(int(x() if callable(x) else x))
+        if self._mins:                                       # beim Ziehen ändert sich der Inhalt nicht
+            return self._mins
+        for step in STEPS:
+            out = [self._least(p, step) for p in self.parts()]
+            if self.flat or sum(out) + (len(out) - 1) * self.thick() <= self.room():
+                break
         return out
+
+    def _least(self, p: tk.Misc, step: tuple[int, int]) -> int:
+        x = self.least.get(p)
+        if x is None:
+            return round(self.wide * self.scale) if self.flat else max(round(HIGH * self.scale), need(p, *step))
+        return int(x() if callable(x) else x)
 
     def at(self) -> list[int]:
         return [int(self.pan.sashpos(k)) for k in range(len(self.pan.panes()) - 1)]
@@ -109,6 +165,7 @@ class Panes:
         if self._from is None:
             return None
         self._off = (e.x if self.flat else e.y) - self._from[self._which]
+        self._mins = self.mins()
         return "break"
 
     def _drag(self, e):
@@ -122,7 +179,7 @@ class Panes:
     def _release(self, e):
         if self._from is None:
             return None
-        changed, self._from = self.at() != self._from, None
+        changed, self._from, self._mins = self.at() != self._from, None, []
         if changed and self.moved and sum(self.mins()) <= self.room() - len(self.at()) * self.thick():      # aus einem zu kleinen Fenster wird nichts gemerkt
             self.moved()
         return "break"
@@ -130,7 +187,7 @@ class Panes:
     def _double(self, e):
         if self.sash(e) is None:
             return None
-        self._from = None
+        self._from, self._mins = None, []
         if self.usual:
             self.usual()
         self.put(settle(self.want(self.room()) if self.want else self.natural(), self.mins(), self.room(), self.thick()))

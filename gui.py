@@ -131,7 +131,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.266.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.277.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -563,15 +563,17 @@ class App(tk.Tk):
         widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
         outlets.start(self.cfg)
+        self.note_all: ttk.Frame | None = None               # Streifen „Discord wird nicht mehr benutzt“
         self._busy = False
         self._beside = None                                  # läuft gerade MIDAS? Dann ist nur die KI belegt, nicht der offene Fall
         self.engines_known = self.ollama_runs = self._no_model = False      # siehe aibutton.py
         self.codex_state = self._codex_shown = codexcli.MISSING                                  # leer = ChatGPT ist bereit (codexcli.state)
         self._own_model = self.cfg["ollama_model"]
         self.ai_parts: list[aibutton.Button] = []
+        self.ai_menus: list[aibutton.More] = []
         self._held: tuple = ()                               # Knöpfe, die gerade deswegen gesperrt sind
         self.mirrors: dict[str, places.Mirror] = {}         # Texte im eigenen Fenster
-        if not places.remember(self, self, "main") and sys.platform == "win32":
+        if not places.remember(self, self, "main", (int(1500 * self.scale), int(900 * self.scale)), first=False) and sys.platform == "win32":
             self.state("zoomed")
         elif sys.platform != "win32":
             self.geometry(f"{int(1500 * self.scale)}x{int(900 * self.scale)}")
@@ -660,6 +662,7 @@ class App(tk.Tk):
         self.after(2000, aftergame.Watch(self).run)
         self.after(1200, self.check_mod_version)
         self.after(400, lambda: self.mode != "anfaenger" and logwin.reopen(self))
+        self.show_note()
         self.protocol("WM_DELETE_WINDOW", self._on_close)
 
     # ======================================================================
@@ -850,6 +853,8 @@ class App(tk.Tk):
         for b in list(self.ai_parts):
             b.follow()
             b.show()
+        for m in list(self.ai_menus):
+            m.show()
         for engine in self.badges:                           # Schlüssel eingetragen oder gelöscht
             if ais.online(engine) and self.engines_known:
                 on = ais.there(self, engine)
@@ -1068,7 +1073,7 @@ class App(tk.Tk):
 
     def reset_look(self):
         """Farbe, Form, Icon, Größe und Fensterplätze wie beim ersten Start. Alles andere bleibt."""
-        for key in ("zoom", "testplan_window", "testplan_scale", "testplan_zoomed", "testplan_note", "testplan_list", "testplan_wide", "tab_widths"):
+        for key in ("zoom", "testplan_window", "testplan_scale", "testplan_zoomed", "testplan_monitor", "testplan_note", "testplan_list", "testplan_wide", "tab_widths"):
             self.cfg.pop(key, None)
         if isinstance(self.cfg.get("windows"), dict):
             self.cfg["windows"].clear()                      # dasselbe Verzeichnis, offene Fenster schreiben weiter hinein
@@ -1165,7 +1170,7 @@ class App(tk.Tk):
         logf.pack(side="bottom", fill="x")
         self.log_windows: dict[str, logwin.Window] = {}
         self.tool_failed = False                             # Programmfehler in diesem Lauf: der Knopf fällt auf
-        self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.show(self, "trace")),
+        self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.trace(self)),
                              "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden")
         self.btn_trace.pack(side="right")
         tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
@@ -1735,9 +1740,49 @@ class App(tk.Tk):
 
     def use_discord(self, on: bool):
         """Einstellung „Discord benutzen“. Links in den Fällen bleiben, wie sie sind."""
+        self.set_option(outlets.KEY, on)
+        self.set_option(outlets.OWN, True)
+        self.away_note()
+        self._discord(on)
+
+    ALL_OFF = "Discord wird für Fehlerberichte nicht mehr benutzt. Melde ab jetzt im Berichte-Repo. Vorhandene Links bleiben in deinen Fällen. Wieder einschalten kannst du es unter ⚙ Einstellungen, „Meldungen“."
+
+    def discord_for_all(self, on: bool):
+        """Der gemeinsame Schalter aus dem Berichte-Repo. Wer den Haken selbst gesetzt hat, behält seine Wahl."""
+        if on is self.cfg.get(outlets.ALL):
+            return
+        self.set_option(outlets.ALL, on)
+        if outlets.chosen(self.cfg) or on == outlets.discord():
+            return
+        self._discord(on)
+        self.activity.note("Discord", f"für alle {'an' if on else 'aus'}")
+        if on:
+            self.away_note()
+            self.var_info.set("Discord ist wieder an.")
+        else:
+            self.set_option("discord_told", False)
+            self.show_note()
+
+    def show_note(self):
+        """Einmal, bis er weggeklickt ist: ein Streifen ganz oben im Fenster, in jeder Stufe. Er überlebt auch einen Neustart."""
+        if self.cfg.get("discord_told") is not False or self.note_all:
+            return
+        f = self.note_all = ttk.Frame(self, padding=(10, 6))
+        ttk.Button(f, text="Verstanden", style="Small.TButton", command=self.away_note).pack(side="right", padx=(10, 0))
+        self._wrapped(ttk.Label(f, text=self.ALL_OFF, foreground=self.pal["warn"])).pack(side="left", fill="x", expand=True)
+        there = self.pack_slaves()
+        f.pack(side="top", fill="x", **({"before": there[0]} if there else {}))
+
+    def away_note(self):
+        self.cfg.pop("discord_told", None)
+        self.save_cfg()
+        if self.note_all:
+            self.note_all.destroy()
+            self.note_all = None
+
+    def _discord(self, on: bool):
         if not on and self.key_owner:
             self.key_owner.hotkey_off()
-        self.set_option(outlets.KEY, on)
         outlets.use(on)
         self.show_outlets()
         tables.relabel()
@@ -1806,15 +1851,22 @@ class App(tk.Tk):
             self.beginner.go(0)                              # Hinweis auf fehlende Ordner nachführen
         return True
 
-    def take_folders(self, got: dict[str, str]) -> bool:
-        """Vom Menschen bestätigt (foldersfound.py): Art -> Ordner. Was dort fehlt, bleibt, wie es war."""
+    def take_folders(self, got: dict[str, str], unused: list[str] | tuple = ()) -> bool:
+        """Vom Menschen bestätigt (foldersfound.py): Art -> Ordner. unused: „Nicht benutzen“, auch nicht als der gerade benutzte. Was nirgends steht, bleibt, wie es war."""
         if self._busy:
             refuse.why(self, "Ordner lassen sich erst ändern, wenn MIDAS fertig ist." if self._beside else "Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
             return False
         cfg, same = self.cfg, lambda a, b: bool(a and b) and locate.key(a) == locate.key(b)
-        hidden = [got[k] for k in (whichmod.DEV, whichmod.RELEASE) if k in got]
-        for key in ("mod_beta", "mod_public"):               # aus einem Ordner, der nicht öffentlich ist, soll nichts mehr entstehen
-            if any(same(cfg.get(key), p) for p in hidden):
+        unused = [p for p in unused if not any(same(p, x) for x in got.values())]
+        hidden = [*(got[k] for k in (whichmod.DEV, whichmod.RELEASE) if k in got), *unused]
+        left = {k: "" if any(same(cfg.get(k), p) for p in hidden) else str(cfg.get(k) or "") for k in ("mod_beta", "mod_public")}      # aus einem Ordner, der nicht öffentlich ist, soll nichts mehr entstehen
+        now, others = cfg["mod_root"], got.get(locate.BETA) or got.get(locate.PUBLIC) or left["mod_public"] or left["mod_beta"]
+        if not others and any(same(now, p) for p in unused):
+            refuse.why(self, "Dann bliebe kein Ordner der Mod übrig. Bitte stelle zuerst einen anderen auf „Beta“ oder „Veröffentlichte Fassung“.")
+            return False
+        cfg.update(left)
+        for key in (whichmod.FOLDER[whichmod.DEV], whichmod.FOLDER[whichmod.RELEASE]):
+            if any(same(cfg.get(key), p) for p in unused):
                 cfg[key] = ""
         rows = dict(cfg.get("edition_of") or {})
         for kind, path in got.items():
@@ -1823,8 +1875,7 @@ class App(tk.Tk):
             if kind in (locate.BETA, locate.PUBLIC):
                 rows[locate.key(path)] = kind
         cfg["edition_of"] = rows
-        now = cfg["mod_root"]
-        want = now if settings.folder_ok(now, "localisation") and not any(same(now, p) for p in hidden) else got.get(locate.BETA) or got.get(locate.PUBLIC) or cfg.get("mod_public") or ""
+        want = now if settings.folder_ok(now, "localisation") and not any(same(now, p) for p in hidden) else others
         cfg["ask_edition"] = bool(got.get(locate.BETA) and got.get(locate.PUBLIC) and cfg.get("ask_edition"))
         save_config(cfg)
         if not same(want, now):
@@ -4879,7 +4930,7 @@ class App(tk.Tk):
             if not ais.local(engine):
                 on = has_claude if engine == ais.CLAUDE else ais.there(self, engine)
                 self.say_badge(engine, f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden" if known else f"{ais.get(engine).name}: wird geprüft …", p["ok"] if on else p["bad"] if known else p["muted"])
-        for b in list(self.ai_parts):
+        for b in (*self.ai_parts, *self.ai_menus):
             b.show()
         if self._codex_shown != self.codex_state:            # nur dann: Das hier läuft auch bei jedem neuen Fenster, und cloud_changed setzt den Prüfer neu
             self._codex_shown = self.codex_state

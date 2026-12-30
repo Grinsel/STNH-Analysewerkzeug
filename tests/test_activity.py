@@ -35,6 +35,24 @@ class InTheTool(AppCase):
             todo += w.winfo_children()
         self.fail(text)
 
+    def test_every_switch_in_the_settings_has_a_name(self):
+        """„Discord benutzen“ stand als „= aus“ ohne Namen im Protokoll."""
+        import settings
+        app, said = self.app, []
+        for page in settings.PAGES:
+            app.show_settings(page)
+            app.update()
+            todo = [app._settings]
+            while todo:
+                w = todo.pop()
+                todo += w.winfo_children()
+                if isinstance(w, activity.BOXES):
+                    with mock.patch.object(activity, "note", lambda kind, text="": said.append(text)):
+                        activity._pressed(w)
+                    self.assertRegex(said[-1], r"^.*\w{2,}.* = ", (page, str(w)))
+            app._settings.close()
+        self.assertTrue(any(x.startswith("Discord benutzen = ") for x in said), said)
+
     def test_buttons_boxes_and_choices(self):
         app = self.app
         self.button(app.page_rep, "game.log-Auszug").invoke()
