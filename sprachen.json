@@ -16658,5 +16658,9 @@
  "Leert die Felder. Das lässt sich nicht zurücknehmen.": {
   "en": "Clears the fields. This cannot be undone.",
   "fi": "Tyhjentää kentät. Tätä ei voi kumota."
+ },
+ "Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.": {
+  "en": "This looks like the development state. Is the entry right? It is not public, and no reports should come from it.",
+  "fi": "Tämä näyttää kehitysversiolta. Onko tieto oikein? Se ei ole julkinen, eikä siitä pidä tehdä raportteja."
  }
 }
