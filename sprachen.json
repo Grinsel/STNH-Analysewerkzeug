@@ -15746,5 +15746,9 @@
  "Steht jetzt im Testplan. Unverändertes zu testen lohnt sich vermutlich noch nicht.": {
   "en": "Now in the test plan. Testing unchanged ones is probably not worth it yet.",
   "fi": "Nyt testisuunnitelmassa. Ennallaan olevien testaaminen ei luultavasti vielä kannata."
+ },
+ "Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.": {
+  "en": "This looks like the development state. Is the entry right? It is not public, and no reports should come from it.",
+  "fi": "Tämä näyttää kehitysversiolta. Onko tieto oikein? Se ei ole julkinen, eikä siitä pidä tehdä raportteja."
  }
 }
