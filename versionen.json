@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.277.1",
+  "datum": "30.12.2026",
+  "de": [
+   "Behoben: Im Fenster „Benchmarks“ ließ sich die Grenze nicht ziehen, und von der Tabelle der Läufe war fast nichts zu sehen, solange der Reiter „Vergleich“ noch nie offen war."
+  ],
+  "en": [
+   "Fixed: in the “Benchmarks” window the divider could not be dragged and almost nothing of the table of runs was visible as long as the tab “Comparison” had never been opened."
+  ],
+  "fi": [
+   "Korjattu: ”Vertailutestit”-ikkunassa rajaa ei voinut vetää eikä ajojen taulukosta näkynyt juuri mitään, kun ”Vertailu”-välilehteä ei ollut vielä kertaakaan avattu."
+  ]
+ },
+ {
   "version": "1.277.0",
   "datum": "30.12.2026",
   "de": [

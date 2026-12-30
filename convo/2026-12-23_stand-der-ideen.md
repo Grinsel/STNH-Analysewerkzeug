@@ -368,6 +368,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G279 | Discord für alle zugleich abschalten (settings.json im Berichte-Repo) | 1.275.0 |
 | G280 | „Nicht benutzen“ gilt auch für den gerade benutzten Ordner | 1.275.1 |
 | G281 | Testpool: sagt, warum er leer ist, und führt zum Bericht | 1.276.0 |
+| G282 | Benchmarks: verdeckter Reiter hält die Grenze nicht mehr fest | 1.277.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
