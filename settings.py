@@ -43,6 +43,7 @@ EDITIONS = {locate.BETA: "Beta", locate.PUBLIC: "Öffentliche Fassung (Steam-Wor
 ARCHIVE = {"hide": "ausblenden", "show": "immer anzeigen"}
 
 # Name, Einstellung, woran man den richtigen Ordner erkennt
+MOD = ("STNH (Ordner mit common, events, localisation)", "mod_root", "localisation")      # gewählt wird er in „Meine Fassungen der Mod“
 FOLDERS = (("Stellaris", "game_root", "common"),
            ("Logs (error.log, game.log)", "log_dir", ""), ("Spielstände", "save_root", ""))
 
