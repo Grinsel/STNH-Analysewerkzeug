@@ -439,12 +439,13 @@ class InTheTool(AppCase):
         self.assertIn("Nr. 77", r.lbl_repo.cget("text"))
         self.assertEqual(r.link, "https://discord.com/channels/1/2")
 
-    def test_only_a_link_to_the_repo_needs_no_line(self):
+    def test_only_a_link_to_the_repo_has_its_line_too(self):
         r = self.app.report_page
         r.var_link.set(t.pullcase.REPO + "/issues/5")
         r.link_entered()
         r.show_after()
-        self.assertFalse(r.row_repo.winfo_manager())
+        self.assertTrue(r.row_repo.winfo_manager())
+        self.assertEqual([bool(b.winfo_manager()) for b in r.btns_there], [True, False])      # kein Beitrag im Forum
 
     def test_already_there_from_the_import(self):
         self.linked()
