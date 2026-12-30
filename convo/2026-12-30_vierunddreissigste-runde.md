@@ -340,7 +340,7 @@ Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut 
 - `testplan_note` = 7 gilt beim Öffnen nicht mehr. So kleine Werte werden auch nicht mehr gespeichert.
 - Wird es eng, geben erst die vier großen Knöpfe nach, dann die Liste, zuletzt rollt der Teil mit Beschreibung und Notiz (rechts im Bild: 540 × 380).
 - **Andere Fenster:** Dieselbe Schwäche hatten alle mit ziehbaren Grenzen. Alle benutzen jetzt dieselbe Stelle (`panes.py`), ein Test zieht jede Grenze an beide Enden.
-- **Geprüft** mit eurer Größe und eurem Faktor nur in der Rechnung, nicht auf so einem Bildschirm. Die Rechner bei GitHub haben 1024 × 768.
+- **Nicht geprüft:** eure Größe (3456 breit, Faktor 2,472). Die Rechner bei GitHub haben nur 1024 × 768. Geprüft sind 1015 × 700, 900 × 430, 560 × 700 und 540 × 380 sowie das Öffnen mit `testplan_note` = 7.
 
 ### G269 (1.252.0): Fassungen von selbst erkennen
 
