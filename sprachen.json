@@ -14411,10 +14411,6 @@
   "en": "Shows all copies of STNH on this PC, with a suggestion of what they are.",
   "fi": "Näyttää kaikki tämän tietokoneen STNH-kopiot ja ehdottaa, mitä ne ovat."
  },
- "🔍 Ansehen …": {
-  "en": "🔍 Show …",
-  "fi": "🔍 Näytä …"
- },
  "Diese Kopien von STNH liegen auf deinem PC. Bitte sieh nach, ob der Vorschlag stimmt. Aus der veröffentlichten Fassung und der Beta entstehen Berichte. Der Entwicklungsstand ist nicht öffentlich, er dient nur zum Vergleichen.": {
   "en": "These copies of STNH are on your PC. Please check whether the suggestion is right. Reports are made from the published version and the beta. The development state is not public, it is only used for comparing.",
   "fi": "Nämä STNH-kopiot ovat tietokoneellasi. Tarkista, pitääkö ehdotus paikkansa. Raportit tehdään julkaistusta versiosta ja betasta. Kehitysversio ei ole julkinen, sitä käytetään vain vertailuun."
@@ -14470,5 +14466,9 @@
  "Deine Änderungen an diesem Punkt verwerfen?": {
   "en": "Discard your changes to this point?",
   "fi": "Hylätäänkö tähän kohtaan tekemäsi muutokset?"
+ },
+ "🔍 Gefundene Ordner der Mod …": {
+  "en": "🔍 Mod folders found …",
+  "fi": "🔍 Löydetyt modikansiot …"
  }
 }
