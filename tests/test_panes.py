@@ -70,7 +70,7 @@ class InTheTool(AppCase):
             for to in (5000, -5000):
                 at = held.at()[0] + 1
                 pt = lambda v: {"x": v, "y": 20} if held.flat else {"x": 20, "y": v}
-                pan.event_generate("<ButtonPress-1>", **pt(at))
+                pan.event_generate("<ButtonPress-1>", time=1000 if to > 0 else 5000, **pt(at))      # weit auseinander, sonst wäre es ein Doppelklick
                 pan.event_generate("<B1-Motion>", **pt(at + to))
                 app.update()
                 size = [p.winfo_width() if held.flat else p.winfo_height() for p in held.parts()]
