@@ -216,6 +216,7 @@ class Beginner(AppCase):
 
     def test_finished_reports_stand_in_the_list(self):
         app, b, r = self.app, self.b, self.r
+        app.set_repo_too(False)                              # sonst käme vorher die Vorschau fürs Berichte-Repo
         old = self.reported()
         b.new()
         r.vars["title"].set("Second one")
