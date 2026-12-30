@@ -156,7 +156,7 @@ class Skin:
         for t in tree.tk.splitlist(tree.tk.call(tree._w, "tag", "names")):
             tags[t] = str(tree.tag_configure(t, "background")), str(tree.tag_configure(t, "foreground"))
         bold = tkfont.Font(tree, ("Segoe UI", 9, "bold"))
-        return {"face": face, "font": tkfont.Font(tree, font=face), "bold": bold, "tags": tags, "bg": p["field"], "fg": p["fg"], "sel": p["sel"], "selfg": p["selfg"], "even": tags.get("even", ("", ""))[0]}
+        return {"cols": [str(x) for x in tree["columns"]], "face": face, "font": tkfont.Font(tree, font=face), "bold": bold, "tags": tags, "bg": p["field"], "fg": p["fg"], "sel": p["sel"], "selfg": p["selfg"], "even": tags.get("even", ("", ""))[0]}
 
     def _place(self) -> tuple | None:
         """(Zeilen, erste sichtbare, Höhe einer Zeile, y der ersten) und die Fläche an ihrem Platz. None: Es gibt nichts zu malen."""
@@ -228,7 +228,7 @@ class Skin:
         y, tag, x0 = (n - self._base) * high, f"r{n}", self._start - self._left
         self.rows[n] = row
         item = tree.tk.call(tree._w, "item", row, "-values"), tree.tk.splitlist(tree.tk.call(tree._w, "item", row, "-tags"))
-        values = dict(zip((str(x) for x in tree["columns"]), tree.tk.splitlist(item[0])))
+        values = dict(zip(look["cols"], tree.tk.splitlist(item[0])))
         own = [look["tags"][str(t)] for t in item[1] if str(t) in look["tags"] and str(t) != "even"]
         back, fore = next((b for b, _ in own if b), ""), next((f for _, f in own if f), "") or look["fg"]
         if row in self._chosen:
@@ -254,7 +254,7 @@ class Skin:
                 self._cut[key] = fit(text.partition("\n")[0], room, measure)
             if text := self._cut[key]:
                 at, side = (x + wide // 2, "center") if anchor == "center" else (x + wide - pad, "e") if anchor == "e" else (x + pad, "w")
-                c.create_text(at, mid, text=text, anchor=side, fill=fore, font=look["face"], tags=tag)
+                c.tk.call(c._w, "create", "text", at, mid, "-text", text, "-anchor", side, "-fill", fore, "-font", look["face"], "-tags", tag)      # unmittelbar, das ist die Schleife, die beim Rollen zählt
 
     def _pill(self, tag: str, sign: tuple, x: int, y: int, wide: int, anchor: str):
         c, face, s = self.canvas, self._look["bold"], self.app.scale
