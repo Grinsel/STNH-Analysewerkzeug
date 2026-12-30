@@ -297,8 +297,6 @@ class Settings(tk.Toplevel):
             for ev in ("<Return>", "<FocusOut>"):
                 e.bind(ev, lambda _, k=key: self.apply(k))
             self.rows[key] = (var, mark, sub)
-        place = self.item(page, "Gefundene Ordner der Mod", "Zeigt alle Kopien von STNH auf diesem PC, mit einem Vorschlag, was sie sind.")
-        ttk.Button(place, text="🔍 Ansehen …", command=lambda: foldersfound.show(app)).pack()
         app._wrapped(ttk.Label(self.dev, style="Muted.TLabel", text="Beide sind nicht öffentlich. Ihr Inhalt kommt in keinen Bericht, und Texte mit Namen oder Adresse des Entwicklungsstands schickt das Werkzeug nicht ab.")).pack(fill="x", pady=(0, 8))
         ttk.Frame(self.at_dev, height=1).pack()              # sonst behielte der leere Platz seine alte Höhe
         self.at_dev.pack(fill="x")
@@ -307,7 +305,10 @@ class Settings(tk.Toplevel):
         self.cmb_what = self._box(place, 34, lambda n: (app.declare(list(EDITIONS)[n]), self.relabel()))
         self.stands = standfolder.Place(self.item(page, "Gesicherte Stellaris-Stände", under=True), app, self._stands_moved)
         self.stands.pack(fill="x")
-        ttk.Label(page, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").pack(anchor="w")
+        last = ttk.Frame(page)
+        last.pack(fill="x")
+        tip(ttk.Button(last, text="🔍 Gefundene Ordner der Mod …", style="Small.TButton", command=lambda: foldersfound.show(app)), "Zeigt alle Kopien von STNH auf diesem PC, mit einem Vorschlag, was sie sind.").pack(side="right")
+        ttk.Label(last, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").pack(side="left")
 
     HOW = "1. In der Fehlersuche „📋 Prompt kopieren“ öffnen und „für den Browser“ wählen.\n2. Im Browser bei ChatGPT einfügen, Bilder zum Fehler dazu ins Eingabefeld ziehen.\n3. Die ganze Antwort kopieren und mit „📥 KI-Antwort einfügen …“ in den Fall holen."
 
