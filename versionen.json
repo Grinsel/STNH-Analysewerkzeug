@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.269.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Zeigt ein Fall auf den Bericht von jemand anderem, steht dort jetzt eine klare Frage: „Den Bericht Nr. … hat … geschrieben. Bist du das?“ Neben jeder Antwort steht, was danach passiert.",
+   "„Ja, das bin ich“ merkt sich den Namen bei übernommenen Berichten und fragt bei diesem Namen nie wieder. Dieselbe Frage mit denselben Antworten kommt auch beim Melden.",
+   "Einstellungen: Aus „Dein Name in Discord“ wird „Dein Name in älteren Berichten“. Die Namen stehen zur Auswahl, und es dürfen mehrere sein."
+  ],
+  "en": [
+   "If a case points to someone else's report, there is now a clear question: “Report no. … was written by …. Is that you?” Next to each answer it says what happens then.",
+   "“Yes, that's me” remembers the name for imported reports and never asks about it again. The same question with the same answers also comes up when you report.",
+   "Settings: “Your name in Discord” is now “Your name in older reports”. You can pick from the names, and choose several."
+  ],
+  "fi": [
+   "Jos tapaus viittaa jonkun toisen raporttiin, siinä on nyt selkeä kysymys: ”Raportin nro … on kirjoittanut …. Oletko se sinä?” Jokaisen vastauksen vieressä kerrotaan, mitä sitten tapahtuu.",
+   "”Kyllä, se olen minä” muistaa tuotujen raporttien nimen eikä kysy siitä enää. Sama kysymys samoine vastauksineen tulee myös ilmoitettaessa.",
+   "Asetukset: ”Nimesi Discordissa” on nyt ”Nimesi vanhemmissa raporteissa”. Nimet voi valita luettelosta, ja niitä voi olla useita."
+  ]
+ },
+ {
   "version": "1.268.0",
   "datum": "30.12.2026",
   "de": [

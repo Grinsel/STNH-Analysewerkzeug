@@ -57,7 +57,6 @@ WORDS = {
     "Kurz und auf Englisch, zum Beispiel für Discord": "Kurz und auf Englisch, zum Weitergeben",
     "Der Fall ist danach wieder ein Entwurf. Steht er auch in Discord, gilt er dort weiter als gemeldet": "Der Fall ist danach wieder ein Entwurf. Gibt es einen Beitrag von früher, gilt er weiter als gemeldet",
     "Den Fall vom gelöschten Bericht lösen? Steht er auch in Discord, gilt er dort weiter als gemeldet. Sonst ist er wieder ein Entwurf.": "Den Fall vom gelöschten Bericht lösen? Gibt es einen Beitrag von früher, gilt er weiter als gemeldet. Sonst ist er wieder ein Entwurf.",
-    "Dein Name in Discord": "Dein Name in älteren Berichten",
     "Kopiert, aber noch nicht gesendet. Im Beitrag einfügen (Strg + V), danach hier „steht im Forum“ anhaken.": "Kopiert, aber noch nicht gesendet.",
     "geht nach {}": "",
 }

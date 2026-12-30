@@ -551,13 +551,15 @@ class Settings(tk.Toplevel):
         self.every = autosync.Choice(self.item(page, "Danach wieder nachsehen, alle", "Während einer Analyse wartet das Werkzeug damit. In deine Fälle kommt erst etwas, wenn du auf „🔄 Abgleichen“ klickst."), app)
         self.every.pack()
         self.var_discord = self._switch(page, "Discord benutzen", "Aus: Gemeldet wird nur noch im Berichte-Repo, und niemand fragt nach einem Link. Vorhandene Links bleiben in deinen Fällen.", outlets.KEY, command=lambda: app.use_discord(bool(self.var_discord.get())))
-        place = self.item(page, "Dein Name in Discord", "Ältere Berichte stehen unter diesem Namen im Berichte-Repo. Trägst du ihn ein, erkennt das Werkzeug sie als deine. Der Name geht nirgends hinaus.")
-        self.var_nick = tk.StringVar(self, str(app.cfg.get(whose.NICK) or ""))
-        e = ttk.Entry(place, textvariable=self.var_nick, width=26)
-        e.log_name = "Dein Name in Discord"
-        e.pack()
-        for ev in ("<Return>", "<FocusOut>"):
-            e.bind(ev, lambda _: self._nick())
+        place = self.item(page, "Dein Name in älteren Berichten", "Ältere Berichte stehen im Berichte-Repo unter einem Namen von früher, nicht unter deinem GitHub-Namen. Wähle ihn aus, dann erkennt das Werkzeug sie als deine. Mehrere sind möglich. Die Namen gehen nirgends hinaus.")
+        self.var_nick = tk.StringVar(self)
+        self.cmb_nick = ttk.Combobox(place, textvariable=self.var_nick, width=26, postcommand=lambda: self.cmb_nick.configure(values=whose.offered(app)))
+        self.cmb_nick.log_name = "Dein Name in älteren Berichten"
+        self.cmb_nick.pack(anchor="e")
+        for ev in ("<<ComboboxSelected>>", "<Return>", "<FocusOut>"):
+            self.cmb_nick.bind(ev, lambda _: self._nick())
+        self.nicks = ttk.Frame(place)                        # je Name ein Knopf, der ihn wieder herausnimmt
+        self._nicks()
         place = self.item(page, "Tags im Bug-Forum", "Mit Komma getrennt. Schon vergebene Tags in deinen Fällen bleiben.", under=True)
         self.var_tags = tk.StringVar(self, ", ".join(tags.names(app.cfg)))
         ttk.Button(place, text="Standard", command=lambda: (self.var_tags.set(", ".join(tags.DEFAULT)), self._tags())).pack(side="right", padx=(6, 0))
@@ -568,9 +570,26 @@ class Settings(tk.Toplevel):
             e.bind(ev, lambda _: self._tags())
 
     def _nick(self):
-        if (now := " ".join(self.var_nick.get().split())[:60]) != str(self.app.cfg.get(whose.NICK) or ""):
-            self.app.set_option(whose.NICK, now)
-            self.app.report_page.show_repo()
+        """Der Name aus dem Feld kommt dazu, das Feld ist wieder leer."""
+        if now := self.var_nick.get().strip():
+            self.var_nick.set("")
+            whose.learn(self.app, now)
+            self._nicks()
+
+    def _drop_nick(self, name: str):
+        whose.keep_names(self.app, [x for x in whose.names(self.app.cfg) if x != name])
+        self._nicks()
+
+    def _nicks(self):
+        got = whose.names(self.app.cfg)
+        for w in self.nicks.winfo_children():
+            w.destroy()
+        for name in got:
+            b = tip(ttk.Button(self.nicks, text=f"{name}  ✕", style="Small.TButton", command=lambda n=name: self._drop_nick(n)), "Diesen Namen wieder herausnehmen")
+            b.log_name = "Name aus älteren Berichten"
+            b.pack(anchor="e", pady=(4, 0))
+        self.nicks.pack(anchor="e") if got else self.nicks.pack_forget()
+        self.app.report_page.show_repo()
 
     def _page_care(self, page):
         app = self.app
