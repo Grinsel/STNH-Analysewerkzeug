@@ -72,6 +72,7 @@ class InTheSource(unittest.TestCase):
 class InTheTool(AppCase):
     def openers(self):
         app = self.app
+        app.deiconify()                                      # Fenster, die zum Hauptfenster gehören, sieht man nur mit ihm
         (app.CASES.parent / "versionen.json").write_text((ROOT / "versionen.json").read_text(encoding="utf-8"), encoding="utf-8")
         return {
             "Protokoll": lambda: logwin.show(app, "log"),
