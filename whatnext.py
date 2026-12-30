@@ -18,6 +18,7 @@ from tkinter import ttk
 
 import modnews
 import places
+import planlists
 import postlink
 import pullcase
 import scanner
@@ -199,9 +200,9 @@ class Take(tk.Toplevel):
         win = app._testplan
         have = {(p["title"], p["head"]) for p in win.plan.points}
         new = [x for x in got if (x["title"], x["head"]) not in have]
-        first = ""
+        first, home = "", win.plan.make(planlists.NEWS, f"{self.old} → {self.new}", f"{self.old} → {self.new}") if new else {}
         for x in new:
-            p = win.plan.add(**x)
+            p = win.plan.add(list=home["id"], **x)
             first = first or p["id"]
         if new and win.save():
             win.fill(first)

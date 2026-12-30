@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.284.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Testplan: „Meine Listen“ zeigt jede Liste mit Herkunft und Stand. Ein Tipp auf die Zeile setzt den Haken, nur Punkte der angehakten Listen stehen in der Tabelle. Abhaken löscht nichts.",
+   "Testplan: eigener Ordner „testplaene“. Dateien darin stehen von selbst in der Übersicht, geänderte zeigen „neuer Stand“.",
+   "Testplan: breite Griffe zwischen Listen, Punkten und Beschreibung. Dein bisheriger Testplan wird beim ersten Speichern aufgeteilt, vorher entsteht eine Kopie."
+  ],
+  "en": [
+   "Test plan: “My lists” shows every list with its source and progress. A tap on the row ticks it, and only points of ticked lists are in the table. Unticking deletes nothing.",
+   "Test plan: its own folder “testplaene”. Files in it show up by themselves, changed ones say “new version”.",
+   "Test plan: wide handles between lists, points and description. Your previous test plan is split up the first time it is saved, after a copy has been made."
+  ],
+  "fi": [
+   "Testisuunnitelma: ”Omat listat” näyttää jokaisen listan lähteen ja tilanteen. Rivin napautus valitsee sen, ja taulukossa ovat vain valittujen listojen kohdat. Valinnan poistaminen ei poista mitään.",
+   "Testisuunnitelma: oma kansio ”testplaene”. Siellä olevat tiedostot näkyvät itsestään, muuttuneissa lukee ”uusi versio”.",
+   "Testisuunnitelma: leveät kahvat listojen, kohtien ja kuvauksen välissä. Aiempi testisuunnitelmasi jaetaan ensimmäisen tallennuksen yhteydessä, sitä ennen siitä tehdään kopio."
+  ]
+ },
+ {
   "version": "1.283.0",
   "datum": "30.12.2026",
   "de": [

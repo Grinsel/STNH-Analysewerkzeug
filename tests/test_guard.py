@@ -146,6 +146,7 @@ PLACES = {
     "sweep.State.save": (GONE, "ersetzt den eigenen Stand, erst vollständig geschrieben"),
     "textdrafts.Store.save": (GONE, "ersetzt die eigenen angefangenen Korrekturen, erst vollständig geschrieben"),
     "testmod.TestMod.remove_file": (GONE, "verschiebt eine Datei der Testmod ins Archiv, bleibt im Ordner (TestMod.place)"),
+    "planlists.Panel.open_folder": (START, "der eigene Ordner „testplaene“ im Explorer, auf Klick"),
     "testplan.Plan.__init__": (GONE, "legt einen unlesbaren Testplan zur Seite"),
     "winhelp.recycle": (GONE, "der Papierkorb selbst, nie endgültig, nie eine Verknüpfung"),
 }

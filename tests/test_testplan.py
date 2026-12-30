@@ -604,20 +604,20 @@ class InTheTool(AppCase):
             win.reopen()
         self.assertEqual((win.plan.points[0]["state"], win.lbl_saved.cget("text")), (tp.OK, "Nicht gespeichert!"))
 
-    def test_last_file_again_and_saved_is_visible(self):
+    def test_a_file_again_and_saved_is_visible(self):
         win, f = self.win, self.app.save_root / "liste.txt"
-        self.assertEqual(str(win.btn_last.cget("state")), "disabled")
         f.write_text(LIST, encoding="utf-8")
         win.read_file(f)
         win.note.insert("1.0", "bleibt")
         win.buttons[tp.SKIP].invoke()
         self.assertEqual(win.lbl_saved.cget("text"), time.strftime("Gespeichert um %H:%M", time.localtime(win.plan.file.stat().st_mtime)))
         f.write_text(LIST.replace("ohne leere Texte", "mit allem") + "[ ] 9 Neu\n    Reich: Undine\n", encoding="utf-8")
-        win.btn_last.invoke()
+        with mock.patch.object(tp.messagebox, "askyesnocancel", lambda *a, **k: True):
+            win.read_file(f)
         p = self.stored()
         self.assertEqual((p["Start"]["expect"], p["Start"]["note"], p["Start"]["state"], "Neu" in p), ("Startbildschirm mit allem", "bleibt", tp.SKIP, True))
         f.unlink()
-        win.btn_last.invoke()
+        win.read_file(f)
         self.assertIn("nicht lesbar", win.var_info.get())
 
     def test_open_case_is_untouched_and_window_opens_once(self):

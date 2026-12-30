@@ -6,6 +6,7 @@ Testplan: Was ist in diesem Durchgang noch zu prüfen? Eigenes Fenster, zum Beis
   draft           Entwurf aus einem Punkt mit Fehler
   guess           Reich, um das es in einer Liste geht
   linked          ein schon gemeldeter Fall, den der Punkt nachprüft: „passt“ und „Fehler“ werden dann zu einem Nachtest (retested.py)
+  planlists       welcher Punkt in welcher Liste steht, der Ordner für Testdateien und „Meine Listen“
   Window          Liste nach Reich, darunter Schritte, was richtig wäre, Notiz und große Knöpfe
 """
 from __future__ import annotations
@@ -17,15 +18,15 @@ import threading
 import time
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, font as tkfont, messagebox, ttk
+from tkinter import filedialog, font as tkfont, messagebox, simpledialog, ttk
 
 import caseflow
 import cases as cs
 import flow
 import followup
 import newgame
-import online
 import panes
+import planlists
 import pool
 import report as rp
 import retested
@@ -40,7 +41,7 @@ STATES = {OPEN: "offen", OK: "✓ in Ordnung", BUG: "✗ Fehler", SKIP: "– nic
 TODO = (OPEN, LATER)
 NO_EMPIRE = "Ohne Reich"
 FIELDS = ("no", "title", "empire", "steps", "expect", "wrong")
-MORE = ("head", "note", "when", "case", "made", "id", "plan", "linked", "was", "turned", "since", "said", "pooled")      # linked: Kennung des Falls. Danach, was dieser Punkt dort geändert hat: Status vorher und neu, Version des Nachtests davor, Kennung des Nachtests. pooled: so ging das Ergebnis zuletzt in den Testpool
+MORE = ("head", "note", "when", "case", "made", "id", "plan", "linked", "was", "turned", "since", "said", "pooled", "list", "before")      # linked: Kennung des Falls. Danach, was dieser Punkt dort geändert hat: Status vorher und neu, Version des Nachtests davor, Kennung des Nachtests. pooled: so ging das Ergebnis zuletzt in den Testpool. list: Kennung seiner Liste. before: aus der Zeit vor den Listen, zieht mit seiner Datei um
 CASE_ID = re.compile(r"\d{4}-\d\d-\d\d_\d{6}")
 
 POINT = re.compile(r"\s*[-*•]?\s*\[([ xX])\]\s*(.*)")
@@ -139,20 +140,30 @@ def read_text(path: Path) -> str:
 # Punkte
 # --------------------------------------------------------------------------
 
-class Plan:
+class Plan(planlists.Lists):
     def __init__(self, file: Path):
         self.file = Path(file)
         self.points: list[dict] = []
-        self.texts: dict[str, str] = {}                      # Überschrift -> Text, der zu keinem Punkt gehört
+        self.lists: list[dict] = []                          # siehe planlists.Lists
         self.broken = ""
+        self._old = b""                                      # Datei von früher, noch ohne Listen. Vor dem ersten Speichern kommt sie zur Seite
         if self.file.is_file():
             try:
-                d = json.loads(self.file.read_text(encoding="utf-8"))
+                raw_file = self.file.read_bytes()
+                d = json.loads(raw_file.decode("utf-8"))
                 self.points = [{k: str(p.get(k) or "") for k in (*FIELDS, *MORE, "state")} for p in d["points"]]
                 for p, raw in zip(self.points, d["points"]):
                     if "wrong" not in raw and (m := WRONG.search(p["expect"])):      # bis 1.51.1 stand „Fehler: …“ mit unter „Richtig wäre“
                         p["expect"], p["wrong"] = p["expect"][:m.start()].strip(), p["expect"][m.end():].strip()
-                self.texts = {str(k): str(v) for k, v in d.get("texts", {}).items()}
+                if "lists" in d:
+                    self.lists = [{k: str(x.get(k) or "") for k in ("id", "name", "kind", "key", "mark")} | {"on": bool(x.get("on")), "texts": {str(k): str(v) for k, v in (x.get("texts") or {}).items()}} for x in d["lists"]]
+                    self.lists = [x for x in self.lists if x["id"] and x["kind"] in planlists.KINDS]
+                    for p in self.points:
+                        if not self.of(p):                   # von Hand geändert: kein Punkt ohne Liste, sonst sähe ihn niemand
+                            p["list"] = self.home(p)["id"]
+                else:
+                    self.sort_out({str(k): str(v) for k, v in d.get("texts", {}).items()})
+                    self._old = raw_file if self.lists else b""
             except (OSError, ValueError, KeyError, TypeError, AttributeError):
                 keep = self.file.with_name(f"testplan_defekt_{time.strftime('%Y%m%d_%H%M%S')}.json")
                 try:                                         # nie überschreiben, was sich nicht lesen ließ
@@ -160,6 +171,7 @@ class Plan:
                 except OSError:
                     keep = self.file
                 self.broken = keep.name
+                self.points, self.lists = [], []
         for p in self.points:
             p["state"] = p["state"] if p["state"] in STATES else OPEN
         self._number()
@@ -172,8 +184,27 @@ class Plan:
                 n += 1
                 p["id"] = str(n)
 
+    @property
+    def texts(self) -> dict[str, str]:
+        """Überschrift -> Text, der zu keinem Punkt gehört."""
+        return {h: t for x in self.lists for h, t in x["texts"].items()}
+
+    def data(self) -> dict:
+        return {"points": self.points, "lists": self.lists}
+
     def save(self):
-        caseflow.write(self.file, {"points": self.points, "texts": self.texts})
+        if self._old:
+            keep = planlists.unused(self.file.with_name(f"testplan_vor_listen_{time.strftime('%Y%m%d_%H%M%S')}.json"))
+            keep.write_bytes(self._old)                      # misslingt das, wird auch nichts umgestellt
+            self._old = b""
+        self.tidy()
+        caseflow.write(self.file, self.data())
+
+    def keep(self) -> str:
+        """Sicherung daneben. Ergebnis: Name dieser Datei."""
+        to = planlists.unused(self.file.with_name(f"testplan_{time.strftime('%Y%m%d_%H%M%S')}.json"))
+        caseflow.write(to, self.data())
+        return to.name
 
     def get(self, pid: str) -> dict | None:
         return next((p for p in self.points if p["id"] == pid), None)
@@ -181,27 +212,40 @@ class Plan:
     def add(self, **fields) -> dict:
         p = {k: "" for k in (*FIELDS, *MORE)} | {"state": OPEN} | fields
         self.points.append(p)
+        if not self.of(p):
+            p["list"] = self.home(p)["id"]
         self._number()
         return p
 
-    def merge(self, points: list[dict], texts: dict[str, str]) -> tuple[int, int]:
-        """(neu, geändert). Derselbe Punkt (Plan der Entwickler, Nummer und Titel) behält Stand und Notiz, nichts wird gelöscht. Eigene Punkte haben keinen
-        Plan, darum ändert ein Plan sie nie, auch wenn beide „1.1 Handel“ heißen."""
-        same = lambda p: (p.get("plan", ""), p["no"].lower(), p["title"].lower())
-        have, new, changed = {}, 0, 0
+    def merge(self, points: list[dict], texts: dict[str, str], into: dict | None = None) -> tuple[int, int]:
+        """(neu, geändert). Derselbe Punkt (Liste, Nummer und Titel) behält Stand und Notiz, nichts wird gelöscht. Eine andere Liste bleibt unberührt, auch wenn in
+        beiden „1.1 Handel“ steht. into: die Liste, sonst die eines Plans der Entwickler oder „Eigene Punkte“."""
+        name = lambda p: (p["no"].lower(), p["title"].lower())
+        have, before, new, changed, heads = {}, {}, 0, 0, {}
         for p in self.points:
-            have.setdefault(same(p), p)
+            have.setdefault((p["list"], *name(p)), p)
+            if p["before"]:
+                before.setdefault(name(p), p)
         for p in points:
-            old = have.get(same(p))
+            home = into or self.home(p)
+            heads.setdefault(p.get("head", ""), home)
+            old = have.get((home["id"], *name(p)))
+            if not old and home["kind"] == planlists.FILE and (old := before.pop(name(p), None)):      # er kam früher aus dieser Datei
+                old["list"], old["before"] = home["id"], ""
+                have[home["id"], *name(p)] = old
             if not old:
-                have[same(p)] = self.add(**p)
+                have[home["id"], *name(p)] = self.add(**p | {"list": home["id"]})
                 new += 1
                 continue
             fresh = {k: p[k] for k in ("empire", "head", "steps", "expect", "wrong", "linked") if p.get(k)}
             if any(old[k] != v for k, v in fresh.items()):
                 old.update(fresh)
                 changed += 1
-        self.texts.update(texts)
+        for head, text in texts.items():
+            (into or heads.get(head) or self.make(planlists.OWN))["texts"][head] = text
+        for x in self.lists:                                 # was mit umgezogen ist, steht nicht zweimal da
+            if x["kind"] == planlists.OLD and into and not self.inside(x):
+                x["texts"] = {h: t for h, t in x["texts"].items() if h not in into["texts"]}
         self.save()
         return new, changed
 
@@ -211,34 +255,52 @@ class Plan:
         a, b = p["empire"], p["head"]
         return f"{a} · {b}" if a and b and a.lower() not in b.lower() else b or a or NO_EMPIRE
 
+    def parts(self) -> list[tuple[str, list[dict], str]]:
+        """(Name, Punkte, freier Text) je Gruppe der angehakten Listen: nach Reich, darin nach Überschrift, in der Reihenfolge der Liste. „Ohne Reich“ steht am Ende."""
+        rows, shown = [], self.shown()
+        for x in shown:
+            points, out = self.inside(x), {}
+            empires = list(dict.fromkeys(p["empire"] or p["head"] for p in points))
+            for p in sorted(points, key=lambda p: empires.index(p["empire"] or p["head"])):
+                out.setdefault(self.group(p), []).append(p)
+            used = {p["head"] for p in points}
+            out |= {t: [] for t in x["texts"] if t not in used and t not in out}
+            for name, ps in sorted(out.items(), key=lambda g: g[0] == NO_EMPIRE):
+                text = x["texts"].get(ps[0]["head"] if ps else name, "")
+                rows.append((self.titled(x, name, ps) if len(shown) > 1 else name, ps, text))
+        return rows
+
+    @staticmethod
+    def titled(x: dict, group: str, points: list[dict]) -> str:
+        """Bei mehreren Listen steht ihr Name davor. Ein Plan und ein Vergleich nennen ihn schon in der Überschrift."""
+        name = tr(x["name"])
+        if x["kind"] in (planlists.PLAN, planlists.NEWS) and points:
+            return f"{name} · {points[0]['empire']}" if points[0]["empire"] else name
+        if points and points[0]["empire"] and points[0]["empire"].lower() in name.lower():      # „Undine Beta · Handel“ statt „Undine Beta · Undine · Handel“
+            group = points[0]["head"] or NO_EMPIRE
+        return name if group == NO_EMPIRE else f"{name} · {group}"
+
     def groups(self) -> list[tuple[str, list[dict]]]:
-        """Nach Reich, darin nach Überschrift, in der Reihenfolge der Liste. „Ohne Reich“ steht am Ende."""
-        out, empires = {}, list(dict.fromkeys(p["empire"] or p["head"] for p in self.points))
-        for p in sorted(self.points, key=lambda p: empires.index(p["empire"] or p["head"])):
-            out.setdefault(self.group(p), []).append(p)
-        used = {p["head"] for p in self.points}
-        out |= {t: [] for t in self.texts if t not in used and t not in out}
-        return sorted(out.items(), key=lambda g: g[0] == NO_EMPIRE)
+        return [(name, points) for name, points, _ in self.parts()]
 
     def text(self, group: str) -> str:
         """Freier Text zu einer Gruppe."""
-        return self.texts.get(next((p["head"] for p in self.points if self.group(p) == group), group), "")
+        return next((text for name, _, text in self.parts() if name == group), "")
 
-    def set_empire(self, old: str, new: str) -> int:
-        """Alle Punkte mit diesem Reich (leer = ohne) umstellen."""
-        hit = [p for p in self.points if p["empire"] == old]
+    def set_empire(self, old: str, new: str, points: list[dict] | None = None) -> int:
+        """Alle Punkte mit diesem Reich (leer = ohne) umstellen. points: nur diese, sonst die der angehakten Listen."""
+        hit = [p for p in (self.active() if points is None else points) if p["empire"] == old]
         for p in hit:
             p["empire"] = new
         return len(hit)
 
     def reopen(self) -> str:
-        """Alles wieder offen, ohne Notizen und ohne Verweis auf die alten Entwürfe. Vorher wird der Stand gesichert; Ergebnis: Name dieser Datei."""
-        keep = self.file.with_name(f"testplan_{time.strftime('%Y%m%d_%H%M%S')}.json")
-        caseflow.write(keep, {"points": self.points, "texts": self.texts})
-        for p in self.points:
+        """Die angehakten Listen wieder offen, ohne Notizen und ohne Verweis auf die alten Entwürfe. Vorher wird der ganze Stand gesichert; Ergebnis: Name dieser Datei."""
+        keep = self.keep()
+        for p in self.active():
             p.update(state=OPEN, note="", when="", case="", made="", was="", turned="", since="", said="", pooled="")      # verknüpft bleibt er
         self.save()
-        return keep.name
+        return keep
 
     def point_to(self, cases: list[str], main: str) -> int:
         """Punkte, deren Entwurf in einem anderen aufgegangen ist, zeigen danach auf diesen. Ergebnis: Anzahl."""
@@ -285,6 +347,7 @@ def draft(p: dict, when: str, version: str, game: str, edition: str, system: str
 class Window(tk.Toplevel):
     """Nicht an das Hauptfenster gebunden: Es bleibt stehen, wenn das Werkzeug verkleinert ist."""
 
+    TODO = TODO
     ANSWERS = ((OK, "✓  Ja, passt"), (BUG, "✗  Nein, Fehler"), (SKIP, "–  Nicht prüfbar"), (LATER, "⏳  Später"))
 
     def __init__(self, app, plan: Plan):
@@ -312,18 +375,15 @@ class Window(tk.Toplevel):
         ttk.Checkbutton(top, text="Immer im Vordergrund", variable=self.var_top, command=self.set_top).pack(side="left")
         self.var_todo = tk.BooleanVar(value=bool(app.cfg.get("testplan_todo")))
         ttk.Checkbutton(top, text="Nur offene", variable=self.var_todo, command=self.todo_only).pack(side="left", padx=12)
-        ttk.Button(top, text="Aus Datei …", command=self.choose_file).pack(side="right")
-        ttk.Button(top, text="＋ Punkt", command=lambda: Edit(self, None)).pack(side="right", padx=6)
+        tip(ttk.Button(top, text="🧪 Testpool …", command=lambda: pool.show(self)), "Wer testet gerade welchen Punkt? Punkte nehmen und Ergebnisse senden, immer mit Vorschau").pack(side="right", padx=6)
 
         more = ttk.Frame(f)
         more.pack(fill="x", pady=(0, 8))
-        self.btn_last = ttk.Button(more, text="Letzte Datei neu einlesen", command=lambda: self.read_file(Path(app.cfg["testplan_file"])))
-        self.btn_last.pack(side="right")
-        ttk.Button(more, text="Reich …", command=lambda: self.plan.points and Empire(self)).pack(side="right", padx=6)
-        ttk.Button(more, text="Alles wieder offen", command=self.reopen).pack(side="left")
-        self.btn_plans = tip(ttk.Button(more, text="🌐 Pläne der Entwickler …", command=lambda: online.Plans(self)), "Holt offene Testpläne von der Seite des Berichte-Repos, nur lesend")
-        self.btn_plans.pack(side="right")
-        tip(ttk.Button(more, text="🧪 Testpool …", command=lambda: pool.show(self)), "Wer testet gerade welchen Punkt? Punkte nehmen und Ergebnisse senden, immer mit Vorschau").pack(side="right", padx=6)
+        self.btn_lists = tip(ttk.Button(more, command=self.fold), "Die Übersicht deiner Listen zeigen oder einklappen")
+        self.btn_lists.pack(side="left")
+        ttk.Button(more, text="＋ Punkt", command=lambda: Edit(self, None)).pack(side="right")
+        ttk.Button(more, text="Reich …", command=lambda: self.plan.active() and Empire(self)).pack(side="right", padx=6)
+        ttk.Button(more, text="Alles wieder offen", command=self.reopen).pack(side="right")
         ttk.Button(top, text="Schließen", command=self.close).pack(side="right", before=top.pack_slaves()[2])      # oben, damit unten kein Platz wegfällt und niemand es statt eines Ergebnisses trifft
         flow.Wrap(top, s)                                    # im schmalen Fenster brechen die Reihen um
         flow.Wrap(more, s)
@@ -338,10 +398,15 @@ class Window(tk.Toplevel):
         info = ttk.Label(f, textvariable=self.var_info, style="Muted.TLabel")
         info.pack(side="bottom", anchor="w", pady=(6, 0))
         self.fixed = (top, more, info)
-        # Außen Liste und Punkt, im hohen Fenster untereinander, im breiten nebeneinander. Innen Beschreibung und Notiz, sie rollen, wenn beides nicht mehr passt
-        self.outer = {wide: ttk.PanedWindow(f, orient="horizontal" if wide else "vertical", style="Grip.TPanedwindow") for wide in (False, True)}
-        upper, self.scroll = ttk.Frame(f), flow.Scroll(f, s)
-        inner = self.inner = ttk.PanedWindow(self.scroll.body, orient="vertical", style="Grip.TPanedwindow")
+        # Ganz außen „Meine Listen“ und der Rest, im breiten Fenster nebeneinander
+        self.side = {across: ttk.PanedWindow(f, orient="horizontal" if across else "vertical", style="Wide.TPanedwindow") for across in (False, True)}
+        self.panel, self.rest, self.across, self.open = planlists.Panel(f, self), ttk.Frame(f), None, None
+        self.held_side = {across: panes.Panes(pan, s, {self.panel: lambda across=across: self._least_panel(across), self.rest: lambda across=across: self._least_rest(across)},
+                                              lambda room, across=across: [self._panel_size(room, across)] if self.open else [], lambda across=across: self._panel_moved(across), lambda across=across: self._forget(self.LISTS[across])) for across, pan in self.side.items()}
+        # Darin Tabelle und Punkt, im hohen Fenster untereinander, im breiten nebeneinander. Innen Beschreibung und Notiz, sie rollen, wenn beides nicht mehr passt
+        self.outer = {wide: ttk.PanedWindow(self.rest, orient="horizontal" if wide else "vertical", style="Wide.TPanedwindow") for wide in (False, True)}
+        upper, self.scroll = ttk.Frame(self.rest), flow.Scroll(self.rest, s)
+        inner = self.inner = ttk.PanedWindow(self.scroll.body, orient="vertical", style="Wide.TPanedwindow")
         inner.pack(fill="both", expand=True)
         lower, below = ttk.Frame(inner), ttk.Frame(inner)
         self.upper, self.wide = upper, None
@@ -387,17 +452,20 @@ class Window(tk.Toplevel):
         for w in (f, *self.fixed, head, about):
             w.bind("<Configure>", lambda e: self._fit_soon(), add="+")
         self.box = f
+        self._split(False, False)
         self._lay(False)
         self._buttons(False, False)
 
-        self.swipes = [touch.Swipe(w, app.scale) for w in (self.tree, self.txt, self.note)]
+        self.swipes = [touch.Swipe(w, app.scale) for w in (self.tree, self.txt, self.note)] + [self.panel.swipe]
         for t in (self.note, self.txt):
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
         self.bind("<Configure>", lambda e: e.widget is self and self._moved())
+        self.bind("<FocusIn>", lambda e: e.widget is self and self.panel.look_again())
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())        # die Notiz ist dann schon gespeichert
         self.set_top()
         app.apply_theme()
+        self._last_file()
         self.fill()
         self.show_saved()
         self.after(600, self._settled)
@@ -430,6 +498,18 @@ class Window(tk.Toplevel):
             self.app.cfg["testplan_monitor"] = list((winhelp.monitor_of(self) or ())[:4]) if now[1] == "zoomed" else []
             self.app.cfg["testplan_window"], self.app.cfg["testplan_scale"] = now[0], round(self.app.scale, 3)
 
+    def _last_file(self):
+        """Bis 1.283.0 merkte sich das Werkzeug nur die letzte Datei, wo auch immer sie lag. Einmal kommt sie in den Ordner und steht dort zum Einlesen bereit."""
+        f = self.app.cfg.pop("testplan_file", None)
+        if f is None:
+            return
+        self.app.save_cfg()
+        if isinstance(f, str) and f.lower().endswith(planlists.ENDS) and (f := Path(f)).is_file():
+            try:
+                planlists.bring(self.panel.folder, f, lambda name: None)
+            except OSError:                                  # dann eben über „Aus Datei …“
+                pass
+
     def close(self):
         self.keep_note()
         self.app.save_cfg()
@@ -437,7 +517,9 @@ class Window(tk.Toplevel):
 
     # ---------- Aufteilung ----------
     LIST = {False: "testplan_list", True: "testplan_wide"}   # gemerkte Größe der Liste: Höhe, wenn sie oben steht, Breite, wenn sie links steht
-    WIDE = 1000                                              # ab dieser Breite steht die Liste links, bei Vergrößerung 1
+    LISTS = {False: "testplan_lists", True: "testplan_lists_wide"}      # dasselbe für „Meine Listen“
+    WIDE = 1000                                              # ab dieser Breite steht die Tabelle links vom Punkt, bei Vergrößerung 1
+    ACROSS = 860                                             # und ab dieser stehen „Meine Listen“ links davon
 
     def _row(self) -> int:
         return int(ttk.Style(self).lookup("Touch.Treeview", "rowheight") or 36)
@@ -492,8 +574,68 @@ class Window(tk.Toplevel):
         if self.app.cfg.pop(key, None) is not None:
             self.app.save_cfg()
 
+    # „Meine Listen“
+    def _least_panel(self, across: bool, rows: int = 2) -> int:
+        """Die Knöpfe und zwei Zeilen, nebeneinander die Breite. Ist es eng, eine."""
+        if across:
+            return int(250 * self.app.scale)
+        row = int(ttk.Style(self).lookup("Lists.Treeview", "rowheight") or 52)
+        high = lambda n: self.panel.bar.winfo_reqheight() + 4 + self.panel.tree.master.winfo_reqheight() - (int(str(self.panel.tree.cget("height"))) - n) * row
+        held = self.held_side[across]
+        return high(min(rows, max(1, self.panel.rows()))) if held.room() - held.thick() - high(rows) >= self._least_rest(across) + self._row() else high(1)
+
+    def _least_rest(self, across: bool) -> int:
+        """Eine Zeile der Tabelle und ein Stück vom Punkt, der rollt dann."""
+        if across:
+            return int(430 * self.app.scale)
+        held = self.held[bool(self.wide)]
+        return self.tree.master.winfo_reqheight() - (int(str(self.tree.cget("height"))) - 1) * self._row() + held.thick() + int(90 * self.app.scale)
+
+    def _panel_size(self, room: int, across: bool) -> int:
+        if kept := self._kept(self.LISTS[across], self._least_panel(across)):
+            return kept
+        if across:
+            return min(int(380 * self.app.scale), room * 2 // 5)
+        row = int(ttk.Style(self).lookup("Lists.Treeview", "rowheight") or 52)
+        return min(self._least_panel(False) + max(0, min(self.panel.rows(), 5) - 2) * row, room * 3 // 10)
+
+    def _panel_moved(self, across: bool):
+        self._option(self.LISTS[across], round((self.panel.winfo_width() if across else self.panel.winfo_height()) / self.app.scale))
+
+    def _unfolded(self) -> bool:
+        """Mit einer einzigen Liste gibt es nichts auszuwählen, dann stört die Übersicht nicht. Wer sie auf- oder zuklappt, behält es so."""
+        want = self.app.cfg.get("testplan_lists_open")
+        return want if isinstance(want, bool) else self.panel.rows() != 1
+
+    def fold(self):
+        self._option("testplan_lists_open", not self._unfolded())
+        self._told_lists()
+        self._fit_soon()
+
+    def _told_lists(self):
+        n, on = len(self.plan.lists), len(self.plan.shown())
+        self.btn_lists.configure(text=("▾ " if self._unfolded() else "▸ ") + tr("Meine Listen") + (" · " + tr(f"{on} von {n}") if n else ""))
+
+    def _split(self, open_: bool, across: bool):
+        """„Meine Listen“ links, darüber oder eingeklappt."""
+        if (open_, across) == (self.open, self.across):
+            return
+        self.open, self.across = open_, across
+        old, new = self.side[not across], self.side[across]
+        for pan in (old, new):
+            for w in (self.panel, self.rest):
+                if str(w) in map(str, pan.panes()):
+                    pan.forget(w)
+        old.pack_forget()
+        if open_:
+            new.add(self.panel, weight=0)
+        new.add(self.rest, weight=1)
+        for w in (self.panel, self.rest):
+            w.lift()
+        new.pack(fill="both", expand=True)
+
     def _lay(self, wide: bool):
-        """Liste und Punkt nebeneinander oder untereinander."""
+        """Tabelle und Punkt nebeneinander oder untereinander."""
         if wide == self.wide:
             return
         self.wide = wide
@@ -546,17 +688,23 @@ class Window(tk.Toplevel):
         if not self.winfo_exists() or self.box.winfo_height() <= 1 or not self.box.winfo_ismapped():
             return
         s, wide_, high = self.app.scale, self.box.winfo_width(), self.box.winfo_height()
-        self._lay(wide_ >= self.WIDE * s and wide_ > high * 1.15)
+        side = self.held_side[True]
+        self._split(self._unfolded(), self._unfolded() and wide_ >= self.ACROSS * s and wide_ > high)
+        rest = wide_ - (self._panel_size(wide_ - 24, True) + side.thick() if self.open and self.across else 0)
+        self._lay(rest >= self.WIDE * s and rest > high * 1.15)
         body = self._least_body()
         if int(str(self.inner.cget("height"))) != body:
             self.inner.configure(height=body)                # so hoch ist der rollbare Teil wenigstens
         held = self.held[self.wide]
         full = self._least_list(False) if held.room() <= 1 else self.tree.master.winfo_reqheight() - (int(str(self.tree.cget("height"))) - 3) * self._row()
         need = max(full, body) if self.wide else full + held.thick() + body
+        if self.open and not self.across:
+            need += self._least_panel(False) + self.held_side[False].thick()
         room = high - 24 - sum(w.winfo_height() for w in self.fixed) - 22 - 10
         ways = ((True, False), (False, False)) if self.wide else ((False, False), (True, False))
         ways = [w for w in (*ways, (True, True), (False, True)) if not w[0] or 4 * (self._button_size(w[1])[0] + 6) <= wide_ - 24]      # in einer Reihe nur, wenn kein Wort abgeschnitten wird
         self._buttons(*next((w for w in ways if room - self._button_height(*w) >= need), min(ways, key=lambda w: self._button_height(*w))))
+        self.held_side[self.across].soon()
         held.soon()
         self.held_note.soon()
 
@@ -573,12 +721,13 @@ class Window(tk.Toplevel):
         self._filling = True
         shut = {self.tree.item(i, "text") for i in self.tree.get_children() if not self.tree.item(i, "open")}
         self.tree.delete(*self.tree.get_children())
-        ids = []
-        for n, (name, points) in enumerate(self.plan.groups()):
+        ids, self._texts = [], {}
+        for n, (name, points, text) in enumerate(self.plan.parts()):
             shown = [p for p in points if not self.var_todo.get() or p["state"] in TODO or p["id"] == (choose or self.now)]
             if self.var_todo.get() and not shown:
                 continue
             left = sum(p["state"] in TODO for p in points)
+            self._texts[f"g{n}"] = text
             row = self.tree.insert("", "end", iid=f"g{n}", text=name, open=name not in shut, tags=("head",),
                                    values=(tr(name) if name == NO_EMPIRE else name, "", (tr(f"{left} offen") if left else tr("fertig")) if points else ""))
             for p in shown:
@@ -593,9 +742,13 @@ class Window(tk.Toplevel):
             self.tree.see(want)
         else:
             self.show("")
-        self.btn_last.configure(state="normal" if self.app.cfg.get("testplan_file") else "disabled")
-        done = sum(p["state"] not in TODO for p in self.plan.points)
-        self.var_info.set(f"{done} von {len(self.plan.points)} geprüft, {sum(p['state'] == BUG for p in self.plan.points)} mit Fehler." if self.plan.points else
+        self.panel.fill()
+        self._told_lists()
+        self._fit_soon()
+        points = self.plan.active()
+        done = sum(p["state"] not in TODO for p in points)
+        self.var_info.set(f"{done} von {len(points)} geprüft, {sum(p['state'] == BUG for p in points)} mit Fehler." if points else
+                          "Keine Liste ist angehakt. Tippe unter „Meine Listen“ auf eine Zeile, dann stehen ihre Punkte hier." if self.plan.points else
                           "Noch leer. Trage einen Punkt ein oder lies eine Textdatei ein, zum Beispiel mit Zeilen wie „[ ] 1.2 Handel“.")
 
     @staticmethod
@@ -613,7 +766,7 @@ class Window(tk.Toplevel):
         """Punkt zeigen, oder den freien Text einer Überschrift."""
         p = self.plan.get(pid)
         self.now = pid if p else ""
-        text = self.plan.text(self.tree.item(pid, "text")) if pid and not p else ""
+        text = self._texts.get(pid, "") if pid and not p else ""
         self.lbl.configure(text=self.name(p) if p else self.tree.set(pid, "title") if pid else "")
         self.txt.configure(state="normal")
         self.app._set_text(self.txt, p["steps"] if p else text)
@@ -917,7 +1070,12 @@ class Window(tk.Toplevel):
         app.lift()
 
     def choose_file(self):
-        f = filedialog.askopenfilename(parent=self, title="Textdatei mit Testpunkten", filetypes=[("Textdateien", "*.txt *.md"), ("Alle", "*.*")])
+        folder = self.panel.folder
+        try:
+            folder.mkdir(exist_ok=True)
+        except OSError:
+            folder = folder.parent
+        f = filedialog.askopenfilename(parent=self, title="Textdatei mit Testpunkten", initialdir=str(folder), filetypes=[("Textdateien", "*.txt *.md"), ("Alle", "*.*")])
         if f:
             self.read_file(Path(f))
 
@@ -930,19 +1088,25 @@ class Window(tk.Toplevel):
         if not points:
             messagebox.showinfo("Testplan", "In der Datei steht kein Testpunkt. Ein Punkt ist eine Zeile wie „[ ] 1.2 Handel“, darunter eingerückt die Beschreibung.", parent=self)
             return
-        if self.take(points, texts, f.name):
-            self._option("testplan_file", str(f))
-            self.btn_last.configure(state="normal")
+        try:
+            here = planlists.bring(self.panel.folder, f, planlists.clash(self))
+        except OSError as exc:
+            self.var_info.set(f"Die Datei ließ sich nicht in den Ordner „testplaene“ kopieren: {exc}")
+            return
+        if here:
+            into = self.plan.make(planlists.FILE, here.name, planlists.nice(here.name))
+            into["mark"] = planlists.mark(here)
+            self.take(points, texts, here.name, into)
 
-    def take(self, points: list[dict], texts: dict[str, str], name: str = "") -> bool:
-        """Punkte aufnehmen, aus einer Datei oder aus einem Plan der Entwickler."""
+    def take(self, points: list[dict], texts: dict[str, str], name: str = "", into: dict | None = None) -> bool:
+        """Punkte aufnehmen, aus einer Datei oder aus einem Plan der Entwickler. into: die Liste, in die sie kommen."""
         self.keep_note()
         there, lost = {c.id for c in self.app.known_cases if not c.kind}, 0
         for p in points:
             if p.get("linked") and p["linked"] not in there:      # die Liste kann von jemand anderem stammen
                 p["linked"], lost = "", lost + 1
         try:
-            new, changed = self.plan.merge(points, texts)
+            new, changed = self.plan.merge(points, texts, into)
         except OSError as exc:
             self.fill()
             self.failed(exc)
@@ -950,19 +1114,20 @@ class Window(tk.Toplevel):
         self.fill()
         self.show_saved()
         if name and new and any(not p["empire"] for p in points):
-            Empire(self)
+            Empire(self, into)
         told = f"{new} neu, {changed} geändert, {len(points) - new - changed} unverändert. Stand und Notizen bleiben."
         told = followup.join(told, f"{lost} genannte Fälle gibt es hier nicht." if lost > 1 else "1 genannten Fall gibt es hier nicht." if lost else "")
         self.var_info.set(f"{name}: {told}" if name else told)
         return True
 
     def reopen(self):
-        """Neuer Durchgang mit derselben Liste."""
-        n = sum(p["state"] != OPEN or bool(p["note"]) for p in self.plan.points)
+        """Neuer Durchgang mit den angehakten Listen."""
+        n = sum(p["state"] != OPEN or bool(p["note"]) for p in self.plan.active())
         if not n:
             self.var_info.set("Es ist schon alles offen.")
             return
-        if not messagebox.askyesno("Testplan", f"Alle Punkte wieder auf „offen“ stellen und ihre Notizen leeren? Betroffen: {n}.\n\nDer jetzige Stand wird vorher gesichert. Schon angelegte Entwürfe "
+        names = "\n".join("• " + tr(x["name"]) for x in self.plan.shown())
+        if not messagebox.askyesno("Testplan", f"Alle Punkte dieser Listen wieder auf „offen“ stellen und ihre Notizen leeren? Betroffen: {n}.\n\n{names}\n\nDer jetzige Stand wird vorher gesichert. Schon angelegte Entwürfe "
                                    "bleiben, wie sie sind.", parent=self, icon="warning", default="no"):
             return
         self.keep_note()
@@ -977,6 +1142,35 @@ class Window(tk.Toplevel):
         self.fill()
         self.show_saved()
         self.var_info.set(f"Alles wieder offen. Der alte Stand mit Notizen liegt in {name}.")
+
+    def rename_list(self, x: dict):
+        got = simpledialog.askstring("Testplan", "Name der Liste:", initialvalue=tr(x["name"]), parent=self)
+        if got and (got := " ".join(got.split())[:80]) and got != tr(x["name"]):
+            self.keep_note()
+            x["name"] = self.plan.free(got, x)
+            if self.save():
+                self.fill()
+
+    def remove_list(self, x: dict):
+        n = len(self.plan.inside(x))
+        more = "Die Datei bleibt im Ordner „testplaene“ und lässt sich wieder einlesen." if x["kind"] == planlists.FILE else ""
+        if not messagebox.askyesno("Testplan", followup.join(f"Diese Liste mit allen Punkten, ihrem Stand und ihren Notizen entfernen? Betroffen: {n}.", "") + f"\n\n• {tr(x['name'])}\n\n"
+                                   + followup.join("Der jetzige Stand wird vorher gesichert. Schon angelegte Entwürfe bleiben, wie sie sind.", more), parent=self, icon="warning", default="no"):
+            return
+        self.keep_note()
+        try:
+            name = self.plan.keep()
+            self.plan.drop(x)
+            self.plan.save()
+        except OSError as exc:
+            self.fill()
+            self.failed(exc)
+            return
+        self.now = ""
+        self.app.activity.note("Testplan", f"Liste entfernt, gesichert als {name}")
+        self.fill()
+        self.show_saved()
+        self.var_info.set(f"Liste entfernt. Der alte Stand liegt in {name}.")
 
     def remove(self):
         p = self.plan.get(self.now)
@@ -1055,9 +1249,11 @@ class Link(tk.Toplevel):
 class Empire(tk.Toplevel):
     """Reich für viele Punkte auf einmal: für alle ohne eigenes, oder ein schon eingetragenes berichtigen."""
 
-    def __init__(self, win: Window):
+    def __init__(self, win: Window, only: dict | None = None):
+        """only: nur diese Liste, sonst alle angehakten"""
         super().__init__(win)
         app, plan, self.win = win.app, win.plan, win
+        lists = [only] if only else plan.shown()
         self.title("Reich eintragen")
         self.transient(win)
         self.attributes("-topmost", win.var_top.get())
@@ -1065,7 +1261,8 @@ class Empire(tk.Toplevel):
         self.resizable(False, False)
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
-        have = [p["empire"] for p in plan.points]
+        points = self.points = plan.inside(only) if only else plan.active()
+        have = [p["empire"] for p in points]
         self.known = sorted(dict.fromkeys(have), key=bool)       # ohne Reich zuerst
         say = lambda e, n: tr(f"{n} Punkte mit „{e}“" if n > 1 else f"1 Punkt mit „{e}“") if e else tr(f"{n} Punkte ohne Reich" if n > 1 else "1 Punkt ohne Reich")
         ttk.Label(f, text="Für welche Punkte?", style="Head.TLabel").pack(anchor="w", pady=(0, 2))
@@ -1073,7 +1270,7 @@ class Empire(tk.Toplevel):
         self.cmb.current(0)
         self.cmb.pack(fill="x")
         ttk.Label(f, text="Reich", style="Head.TLabel").pack(anchor="w", pady=(10, 2))
-        self.var = tk.StringVar(self, guess(plan.points, plan.texts, Path(app.cfg.get("testplan_file") or "").stem))
+        self.var = tk.StringVar(self, guess(points, {h: t for x in lists for h, t in x["texts"].items()}, " ".join(x["name"] for x in lists if x["kind"] == planlists.FILE)))
         entry = ttk.Combobox(f, textvariable=self.var, values=[e for e in self.known if e])
         entry.pack(fill="x")
         entry.focus_set()
@@ -1088,7 +1285,7 @@ class Empire(tk.Toplevel):
         win, old, new = self.win, self.known[self.cmb.current()], self.var.get().strip()
         self.destroy()
         win.keep_note()
-        n = win.plan.set_empire(old, new)
+        n = win.plan.set_empire(old, new, self.points)
         if win.save():
             win.fill()
             win.var_info.set(f"Reich eingetragen: {new} ({n})." if new else f"Reich entfernt ({n}).")

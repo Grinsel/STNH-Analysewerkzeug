@@ -374,6 +374,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G285 | „Problem melden“: fragt nach dem Browser, leert die Felder, Weg zum Debug-Verlauf | 1.280.0 |
 | G286 | Rolle oben im Fenster | 1.281.0 |
 | G287 | Testpunkte im Werkzeug anlegen, in neuen oder vorhandenen Plänen | 1.282.0 |
+| G288 | Testplan mit Übersicht über alle Listen, Ordner „testplaene“, Haken je Liste | 1.284.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

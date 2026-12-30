@@ -4683,10 +4683,6 @@
   "en": "This would be a bug",
   "fi": "Tämä olisi vika"
  },
- "Letzte Datei neu einlesen": {
-  "en": "Read last file again",
-  "fi": "Lue viimeisin tiedosto uudelleen"
- },
  "Reich …": {
   "en": "Empire …",
   "fi": "Valtakunta …"
@@ -4738,10 +4734,6 @@
  "So lassen": {
   "en": "Leave as is",
   "fi": "Jätä ennalleen"
- },
- "Alle Punkte wieder auf „offen“ stellen und ihre Notizen leeren? Betroffen: {}.\n\nDer jetzige Stand wird vorher gesichert. Schon angelegte Entwürfe bleiben, wie sie sind.": {
-  "en": "Set all items back to “open” and clear their notes? Affected: {}.\n\nThe current state is backed up first. Drafts already created stay as they are.",
-  "fi": "Palautetaanko kaikki kohdat tilaan ”avoinna” ja tyhjennetäänkö niiden muistiinpanot? Koskee: {}.\n\nNykyinen tila varmuuskopioidaan ensin. Jo luodut luonnokset pysyvät ennallaan."
  },
  "1 Punkt mit „{}“": {
   "en": "1 item with “{}”",
@@ -15258,5 +15250,109 @@
  "Die Seite zeigt es in ein paar Minuten. Der nächste Punkt kommt in denselben Plan, wenn du oben nichts änderst.": {
   "en": "The page shows it in a few minutes. The next point goes into the same plan unless you change something at the top.",
   "fi": "Sivu näyttää sen muutaman minuutin kuluttua. Seuraava kohta menee samaan suunnitelmaan, ellet muuta ylhäällä mitään."
+ },
+ "Meine Listen": {
+  "en": "My lists",
+  "fi": "Omat listat"
+ },
+ "Die Übersicht deiner Listen zeigen oder einklappen": {
+  "en": "Show or fold the overview of your lists",
+  "fi": "Näytä tai piilota listojesi yleiskuva"
+ },
+ "Testlisten als .txt oder .md, die hier liegen, stehen von selbst in der Übersicht": {
+  "en": "Test lists saved here as .txt or .md show up in the overview by themselves",
+  "fi": "Tänne tallennetut testilistat (.txt tai .md) näkyvät yleiskuvassa itsestään"
+ },
+ "Liste": {
+  "en": "List",
+  "fi": "Lista"
+ },
+ "Die markierte Liste umbenennen oder entfernen": {
+  "en": "Rename or remove the selected list",
+  "fi": "Nimeä valittu lista uudelleen tai poista se"
+ },
+ "Plan der Entwickler, öffentlich": {
+  "en": "Developers’ plan, public",
+  "fi": "Kehittäjien suunnitelma, julkinen"
+ },
+ "aus „Mod-Versionen“": {
+  "en": "from “Mod versions”",
+  "fi": "välilehdeltä ”Modiversiot”"
+ },
+ "nur für dich": {
+  "en": "only for you",
+  "fi": "vain sinulle"
+ },
+ "aus der Zeit vor den Listen": {
+  "en": "from before there were lists",
+  "fi": "ajalta ennen listoja"
+ },
+ "neuer Stand": {
+  "en": "new version",
+  "fi": "uusi versio"
+ },
+ "liegt im Ordner, noch nicht geladen": {
+  "en": "in the folder, not loaded yet",
+  "fi": "kansiossa, ei vielä ladattu"
+ },
+ "Eigene Punkte": {
+  "en": "My own points",
+  "fi": "Omat kohdat"
+ },
+ "Bisherige Liste": {
+  "en": "Previous list",
+  "fi": "Aiempi lista"
+ },
+ "Datei neu einlesen": {
+  "en": "Read the file again",
+  "fi": "Lue tiedosto uudelleen"
+ },
+ "Umbenennen …": {
+  "en": "Rename …",
+  "fi": "Nimeä uudelleen …"
+ },
+ "Entfernen …": {
+  "en": "Remove …",
+  "fi": "Poista …"
+ },
+ "Name der Liste:": {
+  "en": "Name of the list:",
+  "fi": "Listan nimi:"
+ },
+ "Der Ordner ließ sich nicht öffnen: {}": {
+  "en": "The folder could not be opened: {}",
+  "fi": "Kansiota ei voitu avata: {}"
+ },
+ "Im Ordner „testplaene“ liegt schon „{}“ mit anderem Inhalt. Ist das ein neuer Stand derselben Liste?\n\nJa: Stand und Notizen bleiben, die alte Datei liegt danach in „_alt“.\nNein: Es wird eine eigene Liste unter anderem Namen.": {
+  "en": "The folder “testplaene” already has “{}” with different content. Is this a new version of the same list?\n\nYes: Results and notes stay, the old file is then in “_alt”.\nNo: It becomes a list of its own under another name.",
+  "fi": "Kansiossa ”testplaene” on jo ”{}”, jonka sisältö on erilainen. Onko tämä saman listan uusi versio?\n\nKyllä: Tulokset ja muistiinpanot säilyvät, vanha tiedosto on sen jälkeen kansiossa ”_alt”.\nEi: Siitä tulee oma listansa toisella nimellä."
+ },
+ "Die Datei ließ sich nicht in den Ordner „testplaene“ kopieren: {}": {
+  "en": "The file could not be copied to the folder “testplaene”: {}",
+  "fi": "Tiedostoa ei voitu kopioida kansioon ”testplaene”: {}"
+ },
+ "Keine Liste ist angehakt. Tippe unter „Meine Listen“ auf eine Zeile, dann stehen ihre Punkte hier.": {
+  "en": "No list is ticked. Tap a row under “My lists”, then its points show up here.",
+  "fi": "Yhtään listaa ei ole valittu. Napauta riviä kohdassa ”Omat listat”, niin sen kohdat näkyvät täällä."
+ },
+ "Alle Punkte dieser Listen wieder auf „offen“ stellen und ihre Notizen leeren? Betroffen: {}.\n\n{}\n\nDer jetzige Stand wird vorher gesichert. Schon angelegte Entwürfe bleiben, wie sie sind.": {
+  "en": "Set all points of these lists back to “open” and clear their notes? Affected: {}.\n\n{}\n\nThe current state is backed up first. Drafts already created stay as they are.",
+  "fi": "Asetetaanko näiden listojen kaikki kohdat takaisin tilaan ”avoin” ja tyhjennetäänkö niiden muistiinpanot? Koskee: {}.\n\n{}\n\nNykyinen tila varmuuskopioidaan ensin. Jo luodut luonnokset pysyvät ennallaan."
+ },
+ "Diese Liste mit allen Punkten, ihrem Stand und ihren Notizen entfernen? Betroffen: {}.": {
+  "en": "Remove this list with all its points, their results and notes? Affected: {}.",
+  "fi": "Poistetaanko tämä lista kaikkine kohtineen, tuloksineen ja muistiinpanoineen? Koskee: {}."
+ },
+ "Der jetzige Stand wird vorher gesichert. Schon angelegte Entwürfe bleiben, wie sie sind.": {
+  "en": "The current state is backed up first. Drafts already created stay as they are.",
+  "fi": "Nykyinen tila varmuuskopioidaan ensin. Jo luodut luonnokset pysyvät ennallaan."
+ },
+ "Die Datei bleibt im Ordner „testplaene“ und lässt sich wieder einlesen.": {
+  "en": "The file stays in the folder “testplaene” and can be read again.",
+  "fi": "Tiedosto jää kansioon ”testplaene” ja sen voi lukea uudelleen."
+ },
+ "Liste entfernt. Der alte Stand liegt in {}.": {
+  "en": "List removed. The old state is in {}.",
+  "fi": "Lista poistettu. Vanha tila on tiedostossa {}."
  }
 }

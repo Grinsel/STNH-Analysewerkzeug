@@ -6,6 +6,7 @@ benchmarks/ergebnisse/
 fallordner/
 vorschlaege/
 testplan*.json
+/testplaene/
 bugreports/
 screenshots/
 staende/

@@ -92,7 +92,7 @@ class Swiping(AppCase):
     def test_the_test_plan_has_it_with_a_wide_bar(self):
         self.app.show_testplan()
         win = self.app._testplan
-        self.assertEqual(len(win.swipes), 3)
+        self.assertEqual(len(win.swipes), 4)
         bars = [b for s in win.swipes for b in s.w.master.winfo_children() if isinstance(b, ttk.Scrollbar)]
         self.app.update()
         self.assertEqual({str(b.cget("style")) for b in bars}, {touch.BAR})
