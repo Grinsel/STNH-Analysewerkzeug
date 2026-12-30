@@ -428,7 +428,10 @@ class BeginnerPage(ttk.Frame):
     def sent_off(self) -> bool:
         """Ist der Bericht draußen? Ohne Discord zählt der Bericht im Repo, ein Beitrag von früher auch."""
         app = self.app
-        link = app.report_page._saved_link
+        page = app.report_page
+        link = page._saved_link
+        if page.link != link:                                # getippt, aber kein Link zu einem Beitrag
+            return False
         return app.reported and (outlets.discord() or bool(cs.DISCORD_LINK.fullmatch(link)) or bool(followup.issue(app, link, app._report)))
 
     def _show_where(self):
