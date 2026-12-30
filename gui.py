@@ -70,6 +70,7 @@ import journal
 import lang
 import glance
 import guard
+import hints
 import guide
 import langgaps
 import level
@@ -549,6 +550,7 @@ class App(tk.Tk):
         lang.current = self.cfg.get("lang", "de") if self.cfg.get("lang") in lang.LANGS else "de"
         super().__init__()
         cleaner.start(self)                                  # vor dem ersten Hintergrund-Thread
+        hints.install(self)
         self.activity = activity.install(self, APP_DIR / "debug" / "_laeufe")     # was wurde bedient? Je Programmlauf
         tabkey.install(self)
         self.bind("<Destroy>", lambda e: e.widget is self and self.activity.close(), add="+")
@@ -1151,14 +1153,14 @@ class App(tk.Tk):
         ttk.Label(top, text="Stufe:").pack(side="right", padx=(far, near))
         self.shelf = level.Shelf()                           # was es nur in „Experte“ gibt
         self.outlets = level.Shelf()                         # was es nur mit Discord gibt
-        bench_ = tip(ttk.Button(top, text="📊 Benchmarks", command=lambda: benchpage.show(self)), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung")
+        bench_ = tip(ttk.Button(top, text="📊 Benchmarks", command=lambda: benchpage.show(self)), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung.")
         bench_.pack(side="right")
-        again = tip(ttk.Button(top, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen")
+        again = tip(ttk.Button(top, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen.")
         again.pack(side="right", padx=near)
         self.cmb_model = ttk.Combobox(top, width=20, values=[self.cfg["ollama_model"]])
         self.cmb_model.set(self.cfg["ollama_model"])
         self.cmb_model.pack(side="right")
-        tip(self.cmb_model, "Lokales Modell")
+        tip(self.cmb_model, "Lokales Modell.")
         self.cmb_model.bind("<Button-1>", self._model_clicked, add="+")
         name = ttk.Label(top, text="Modell:")
         name.pack(side="right", padx=(far, near))
@@ -1189,13 +1191,13 @@ class App(tk.Tk):
         self.log_windows: dict[str, logwin.Window] = {}
         self.tool_failed = False                             # Programmfehler in diesem Lauf: der Knopf fällt auf
         self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.trace(self)),
-                             "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden")
+                             "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.")
         self.btn_trace.pack(side="right")
         tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
             "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.").pack(side="right", padx=(6, 0))
         self.help_button(logf, style="Small.TButton").pack(side="right", padx=(6, 0))      # oben ist im kleinsten Fenster kein Platz mehr
         tip(ttk.Button(logf, text="Protokoll", style="Small.TButton", command=lambda: logwin.show(self, "log")),
-            "Alle Meldungen seit dem Start").pack(side="right", padx=6)
+            "Alle Meldungen seit dem Start.").pack(side="right", padx=6)
         self.badges: dict[str, ttk.Label] = {}               # jede KI, die der Tester benutzt, mit ihrem Zustand als Wort und Zeichen
         for a in reversed(list(ais.table().values())):
             self.badges[a.id] = lbl = ttk.Label(logf, text=f"{'Ollama' if ais.local(a.id) else a.name}: ?", style="Badge.TLabel")
@@ -1337,12 +1339,12 @@ class App(tk.Tk):
         return pair.first, pair.second, badge
 
     def _more_ai(self, row):
-        self.btn_paste = tip(ttk.Button(row, text="📥 KI-Antwort einfügen …", command=self.paste_answer), "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen")
+        self.btn_paste = tip(ttk.Button(row, text="📥 KI-Antwort einfügen …", command=self.paste_answer), "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen.")
         row.add(self.btn_paste)
         self.ai_row = row
         self.btn_cloud = {}
         for p in (a for a in ais.table().values() if a.id not in (ais.LOCAL, ais.CLAUDE)):      # zu sehen erst, wenn sie eingerichtet ist
-            b = self.btn_cloud[p.id] = tip(aibutton.Button(row, self, p.id, fixed=True, text=f"☁  Mit {p.name} analysieren", command=lambda e=p.id: self.analyse_bug(e)), "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur" if ais.online(p.id) else "Über Codex, mit deinem ChatGPT-Konto. Sieht selbst in Mod und Grundspiel nach, liest nur")
+            b = self.btn_cloud[p.id] = tip(aibutton.Button(row, self, p.id, fixed=True, text=f"☁  Mit {p.name} analysieren", command=lambda e=p.id: self.analyse_bug(e)), "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur." if ais.online(p.id) else "Über Codex, mit deinem ChatGPT-Konto. Sieht selbst in Mod und Grundspiel nach, liest nur.")
             b.bind("<Configure>", lambda e: row.later(), add="+")
             if self._own_button(p.id):
                 row.groups.insert(2, (b,))
@@ -1399,8 +1401,8 @@ class App(tk.Tk):
         cr = ttk.Frame(left)
         cr.pack(fill="x", pady=(0, 6))
         ttk.Label(cr, text="Gespeicherte Fälle:").pack(side="left")
-        tip(ttk.Button(cr, text="🗑 Verwerfen", style="Stop.TButton", command=self.discard_case), "Offenen Fall verwerfen (Papierkorb)").pack(side="right", padx=(4, 0))
-        tip(ttk.Button(cr, text="🗄", width=3, command=self.archive_case), "Fälle ins Archiv verschieben").pack(side="right", padx=(4, 0))
+        tip(ttk.Button(cr, text="🗑 Verwerfen", style="Stop.TButton", command=self.discard_case), "Offenen Fall verwerfen (Papierkorb).").pack(side="right", padx=(4, 0))
+        tip(ttk.Button(cr, text="🗄", width=3, command=self.archive_case), "Fälle ins Archiv verschieben.").pack(side="right", padx=(4, 0))
         ttk.Button(cr, text="📂 Debug", command=self.open_debug).pack(side="right")
         ttk.Button(cr, text="＋ Neuer Fall", command=self.new_case).pack(side="right", padx=4)
         ttk.Button(cr, text="Laden", command=self.load_case).pack(side="right")
@@ -1422,7 +1424,7 @@ class App(tk.Tk):
         ttk.Button(head, text="💡 Kein Fehler? Neuer Vorschlag", command=self.new_suggestion).pack(side="right")
         self.btn_to_suggestion = ttk.Button(head, text="💡 Aus diesem Fall …", command=lambda: digest.to_suggestion(self))
         self.btn_to_suggestion.pack(side="right", padx=6)
-        self.btn_hints = tip(ttk.Button(head, text="ⓘ", width=3, command=lambda: self._fold("hints")), "Hinweistexte zeigen oder ausblenden")
+        self.btn_hints = tip(ttk.Button(head, text="ⓘ", width=3, command=lambda: self._fold("hints")), "Hinweistexte zeigen oder ausblenden.")
         self.btn_hints.pack(side="right")
         self._hints: list[tuple[ttk.Label, dict]] = []       # Hinweistext und wo er hinkommt
 
@@ -1452,13 +1454,13 @@ class App(tk.Tk):
         self.btn_read_img = aibutton.Button(img_row, self, aibutton.PICTURE, text="👁 Bild lesen", command=self.read_image)
         self.btn_read_img.pack(side="left")
         self.shelf.add(self.btn_read_img)
-        tip(ttk.Button(img_row, text="✕", width=3, command=self.clear_image), "Bild entfernen").pack(side="left", padx=6)
+        tip(ttk.Button(img_row, text="✕", width=3, command=self.clear_image), "Bild entfernen.").pack(side="left", padx=6)
         self.images: list[Path] = []                         # alle Bilder des Falls, var_image ist das gezeigte
         self.var_image, self.var_image_no = tk.StringVar(value=""), tk.StringVar(value="")
-        self.btns_image = [tip(ttk.Button(img_row, text="◀", width=3, command=lambda: self.next_image(-1)), "Bild davor"),
-                           tip(ttk.Button(img_row, text="▶", width=3, command=lambda: self.next_image(1)), "Nächstes Bild")]
+        self.btns_image = [tip(ttk.Button(img_row, text="◀", width=3, command=lambda: self.next_image(-1)), "Bild davor."),
+                           tip(ttk.Button(img_row, text="▶", width=3, command=lambda: self.next_image(1)), "Nächstes Bild.")]
         ttk.Label(img_row, textvariable=self.var_image_no, style="Muted.TLabel").pack(side="right")
-        self.btn_thumb = tip(ttk.Button(img_row, text="▾ Vorschau", command=lambda: self._fold("thumb")), "Vorschau des Bildes zeigen oder ausblenden")
+        self.btn_thumb = tip(ttk.Button(img_row, text="▾ Vorschau", command=lambda: self._fold("thumb")), "Vorschau des Bildes zeigen oder ausblenden.")
         self._img_row, self.box_thumb = img_row, ttk.Frame(left)      # Vorschau, ohne Bild ausgeblendet: spart Platz
         self.lbl_thumb = ttk.Label(self.box_thumb)
         self.lbl_thumb.pack(anchor="w", pady=(4, 0))
@@ -1486,7 +1488,7 @@ class App(tk.Tk):
         self._typo_row = row
         hint("Leer lassen = Begriffe werden aus Beschreibung und Auftrag gezogen. Mit Komma trennen.", row)
         self.var_complex = tk.BooleanVar(value=False)
-        hard = tip(ttk.Checkbutton(left, text="Komplexes Thema", variable=self.var_complex, command=self._complex_changed), "Direkt mit Claude, ohne lokale KI")
+        hard = tip(ttk.Checkbutton(left, text="Komplexes Thema", variable=self.var_complex, command=self._complex_changed), "Direkt mit Claude, ohne lokale KI.")
         hard.pack(side="bottom", anchor="w", pady=(6, 4))
         trow = ttk.Frame(left)
         trow.pack(fill="both", expand=True, pady=(4, 0))
@@ -1496,7 +1498,7 @@ class App(tk.Tk):
         line.loose = True                                    # gibt die Breite daneben vor
         line.pack(anchor="w", fill="x")
         ttk.Label(line, text="Auftrag an die KI:").pack(side="left")
-        tip(ttk.Button(line, text="ⓘ", width=2, style="Small.TButton", command=self.show_always), "Was bei Textfehlern von selbst geprüft wird").pack(side="right", padx=(6, 0))
+        tip(ttk.Button(line, text="ⓘ", width=2, style="Small.TButton", command=self.show_always), "Was bei Textfehlern von selbst geprüft wird.").pack(side="right", padx=(6, 0))
         ttk.Button(side, text="⤢ Großes Fenster", command=self.task_window).pack(anchor="w", pady=(4, 0))
         self.txt_task = self._textbox(trow, height=3, mono=False)
         self.txt_task.configure(width=30)
@@ -1554,7 +1556,7 @@ class App(tk.Tk):
         six.pack(side="bottom", fill="x", pady=(2, 0), before=last)
         six.loose = True                                     # Knopf und „als Nächstes“ kommen und gehen
         self.lbl_talk = self._wrapped(ttk.Label(six, style="Muted.TLabel"))
-        self.btns_talk = [tip(ttk.Button(six, text=devtalk.button(0), command=self.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten")]      # der zweite steht im Bugreport
+        self.btns_talk = [tip(ttk.Button(six, text=devtalk.button(0), command=self.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten.")]      # der zweite steht im Bugreport
         self.lbl_talk.pack(side="right", padx=(6, 0), fill="x", expand=True)
         # Rückfrage an Claude (unter den Ergebnissen)
         ask = ttk.Frame(right)
@@ -1575,17 +1577,17 @@ class App(tk.Tk):
         self.txt_ask.master.pack(side="left", fill="x", expand=True, padx=6)
         self.bug_nb = ttk.Notebook(right)
         self.bug_nb.pack(fill="both", expand=True)
-        tip(ttk.Button(right, text="⧉", width=3, command=self.own_window), "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").place(
+        tip(ttk.Button(right, text="⧉", width=3, command=self.own_window), "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor.").place(
             in_=self.bug_nb, relx=1, y=0, anchor="ne")
         self.btn_gaps = ttk.Button(right, text="🌐 Sprachlücken …", style="Small.TButton", command=lambda: langgaps.Window(self))      # erst zu sehen, wenn es welche gibt
         self.btn_comment = tip(aibutton.Button(right, self, "ollama", other="Kommentar übersetzen", text="💬 Kommentar übersetzen", style="Small.TButton", command=self.translate_comments),
-                               "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen")      # nur zu sehen, wenn es welche gibt
+                               "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen.")      # nur zu sehen, wenn es welche gibt
         self.btn_marked = tip(ttk.Button(right, text="＋ Neuer Fall aus Markierung", style="Small.TButton", command=self.side_case), "Macht aus dem markierten Text einen eigenen Entwurf, ohne KI. Der offene Fall bleibt offen.")      # nur bei „KI-Analyse“
         self.btn_side_open = ttk.Button(right, text="↗ Fall öffnen", style="Small.TButton", command=self.open_side_case)
         self._side_file: Path | None = None
         self._side_shown = None
         self.txt_bug_ctx = self._textbox(self.bug_nb)
-        self.btn_counted = tip(ttk.Button(self.txt_bug_ctx.master, style="Small.TButton", command=self.show_counted), "Diese Tabelle hat das Werkzeug ohne KI erstellt, sie ist vollständig")      # nur zu sehen, wenn es eine gibt
+        self.btn_counted = tip(ttk.Button(self.txt_bug_ctx.master, style="Small.TButton", command=self.show_counted), "Diese Tabelle hat das Werkzeug ohne KI erstellt, sie ist vollständig.")      # nur zu sehen, wenn es eine gibt
         self._counted_in = ""
         self.btn_all_hits = tip(ttk.Button(self.txt_bug_ctx.master, text="← Alle Fundstellen", command=self.show_all_hits), "Zurück zum ganzen Text der Fundstellen, dorthin, wo du zuletzt gelesen hast. Esc tut dasselbe.")      # nur bei einem einzelnen Treffer
         self._read_at = ""                                   # wo der ganze Text stand, solange ein einzelner Treffer zu sehen ist

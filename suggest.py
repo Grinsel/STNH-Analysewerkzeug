@@ -223,9 +223,9 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
         if outlets.discord():
             ttk.Button(top, text="↗ Kanal in Discord öffnen", command=lambda: app.report_page.show_post(url)).pack(side="right")
         else:                                                # ein Vorschlag geht dort über das Formular der Seite
-            tip(ttk.Button(top, text="🌐 Kopieren und Formular öffnen", style="Accent.TButton", command=self.to_form), "Öffnet das Formular des Berichte-Repos im Browser. Dort „Suggestion“ wählen, einfügen und selbst abschicken").pack(side="right")
+            tip(ttk.Button(top, text="🌐 Kopieren und Formular öffnen", style="Accent.TButton", command=self.to_form), "Öffnet das Formular des Berichte-Repos im Browser. Dort „Suggestion“ wählen, einfügen und selbst abschicken.").pack(side="right")
         if self.s.case:
-            tip(ttk.Button(top, text="↗ Fall dazu", command=self.open_case), "Aus diesem Fall ist der Vorschlag entstanden").pack(side="right", padx=(0, 6))
+            tip(ttk.Button(top, text="↗ Fall dazu", command=self.open_case), "Aus diesem Fall ist der Vorschlag entstanden.").pack(side="right", padx=(0, 6))
         self.btn_talk = ttk.Button(top, command=lambda: pasted.Answers(app, [{"by": x["who"], "date": x["date"], "text": x["q"]} for x in self.s.talk], self.s.title, "Antworten der Entwickler"))      # erst zu sehen, wenn es welche gibt
         self.show_talk()
         row = ttk.Frame(f)
@@ -253,12 +253,12 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
         pan.add(right, weight=1)
         nav = ttk.Frame(left)
         nav.pack(fill="x")
-        tip(ttk.Button(nav, text="◀", width=3, command=lambda: self.go(self.cur - 1)), "Punkt davor").pack(side="left")
+        tip(ttk.Button(nav, text="◀", width=3, command=lambda: self.go(self.cur - 1)), "Punkt davor.").pack(side="left")
         self.var_no = tk.StringVar(self)
         ttk.Label(nav, textvariable=self.var_no).pack(side="left", padx=6)
-        tip(ttk.Button(nav, text="▶", width=3, command=lambda: self.go(self.cur + 1)), "Nächster Punkt").pack(side="left")
+        tip(ttk.Button(nav, text="▶", width=3, command=lambda: self.go(self.cur + 1)), "Nächster Punkt.").pack(side="left")
         ttk.Button(nav, text="＋ Punkt", command=self.add).pack(side="left", padx=6)
-        tip(ttk.Button(nav, text="✕", style="Stop.TButton", width=3, command=self.drop), "Diesen Punkt löschen").pack(side="right")
+        tip(ttk.Button(nav, text="✕", style="Stop.TButton", width=3, command=self.drop), "Diesen Punkt löschen.").pack(side="right")
         self.var_use = tk.BooleanVar(self, True)
         ttk.Checkbutton(nav, text="im Beitrag", variable=self.var_use, command=self.changed).pack(side="right", padx=8)
         self.txt: dict[str, tk.Text] = {}

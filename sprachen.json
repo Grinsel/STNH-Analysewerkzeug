@@ -1211,10 +1211,6 @@
   "en": "📦  Create and open package folder",
   "fi": "📦  Luo ja avaa pakettikansio"
  },
- "Der Ordner enthält den Text und alle Anhänge": {
-  "en": "The folder contains the text and all attachments",
-  "fi": "Kansio sisältää tekstin ja kaikki liitteet"
- },
  "Savegame-Start-Version {} (Kampagne begonnen um {}, laut Git-Verlauf)": {
   "en": "Save start version {} (campaign started around {}, according to the Git history)",
   "fi": "Tallennuksen aloitusversio {} (kampanja alkoi noin {}, Git-historian mukaan)"
@@ -3463,49 +3459,13 @@
   "en": "Draft discarded.",
   "fi": "Luonnos hylätty."
  },
- "Lokale KI und Claude neu suchen": {
-  "en": "Look for the local AI and Claude again",
-  "fi": "Etsi paikallinen tekoäly ja Claude uudelleen"
- },
  "Verlauf kopieren": {
   "en": "Copy the log",
   "fi": "Kopioi loki"
  },
- "Offenen Fall verwerfen (Papierkorb)": {
-  "en": "Discard the open case (recycle bin)",
-  "fi": "Hylkää avoin tapaus (roskakori)"
- },
- "Fälle ins Archiv verschieben": {
-  "en": "Move cases to the archive",
-  "fi": "Siirrä tapauksia arkistoon"
- },
- "Bild entfernen": {
-  "en": "Remove image",
-  "fi": "Poista kuva"
- },
- "Markierte Spielstände entfernen": {
-  "en": "Remove selected save games",
-  "fi": "Poista valitut tallennukset"
- },
- "Markierte Bilder entfernen": {
-  "en": "Remove selected images",
-  "fi": "Poista valitut kuvat"
- },
- "Titel kopieren": {
-  "en": "Copy title",
-  "fi": "Kopioi otsikko"
- },
- "Suchwörter kopieren": {
-  "en": "Copy search words",
-  "fi": "Kopioi hakusanat"
- },
  "Beitrag in Discord öffnen": {
   "en": "Open the post in Discord",
   "fi": "Avaa viesti Discordissa"
- },
- "Ordner wählen": {
-  "en": "Choose folder",
-  "fi": "Valitse kansio"
  },
  "Screenshots wählen": {
   "en": "Choose screenshots",
@@ -3518,18 +3478,6 @@
  "✓ {} Bilder": {
   "en": "✓ {} images",
   "fi": "✓ {} kuvaa"
- },
- "Letztes Bild entfernen": {
-  "en": "Remove last image",
-  "fi": "Poista viimeisin kuva"
- },
- "Bild davor": {
-  "en": "Previous image",
-  "fi": "Edellinen kuva"
- },
- "Nächstes Bild": {
-  "en": "Next image",
-  "fi": "Seuraava kuva"
  },
  "Auftrag": {
   "en": "task",
@@ -3687,21 +3635,9 @@
   "en": "↗ Open channel in Discord",
   "fi": "↗ Avaa kanava Discordissa"
  },
- "Punkt davor": {
-  "en": "Previous point",
-  "fi": "Edellinen kohta"
- },
- "Nächster Punkt": {
-  "en": "Next point",
-  "fi": "Seuraava kohta"
- },
  "＋ Punkt": {
   "en": "＋ Point",
   "fi": "＋ Kohta"
- },
- "Diesen Punkt löschen": {
-  "en": "Delete this point",
-  "fi": "Poista tämä kohta"
  },
  "im Beitrag": {
   "en": "in the post",
@@ -4767,10 +4703,6 @@
   "en": "In the report:",
   "fi": "Raporttiin:"
  },
- "Bei Abstürzen und Grafikfehlern von selbst angehakt": {
-  "en": "Ticked automatically for crashes and graphics bugs",
-  "fi": "Valitaan itsestään kaatumisissa ja grafiikkavirheissä"
- },
  "Grafikkarte fehlt. Hat der PC mehrere, bitte die wählen, auf der Stellaris läuft": {
   "en": "Graphics card missing. If the PC has several, please choose the one Stellaris runs on",
   "fi": "Näytönohjain puuttuu. Jos koneessa on useita, valitse se, jolla Stellaris toimii"
@@ -4778,10 +4710,6 @@
  "Σ Aus dem ganzen Fall …": {
   "en": "Σ From the whole case …",
   "fi": "Σ Koko tapauksesta …"
- },
- "Eine KI fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, mit Vorschau": {
-  "en": "An AI summarises all rounds into title, problem, cause, fix and area, with a preview",
-  "fi": "Tekoäly tiivistää kaikki kierrokset otsikoksi, ongelmaksi, syyksi, korjaukseksi ja vastuualueeksi, esikatselun kera"
  },
  "Bericht aus dem ganzen Fall": {
   "en": "Report from the whole case",
@@ -5039,21 +4967,9 @@
   "en": "New in error.log:",
   "fi": "Uutta tiedostossa error.log:"
  },
- "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor": {
-  "en": "Show this text in its own window, for example on the second monitor",
-  "fi": "Näytä tämä teksti omassa ikkunassa, esimerkiksi toisella näytöllä"
- },
  "Ein eigenes Fenster gibt es für „Fundstellen“, „KI-Analyse“ und die anderen Texte.": {
   "en": "A separate window is available for “Places found”, “AI analysis” and the other texts.",
   "fi": "Oma ikkuna on saatavilla löydetyille kohdille, tekoälyn analyysille ja muille teksteille."
- },
- "Hinweistexte zeigen oder ausblenden": {
-  "en": "Show or hide the hints",
-  "fi": "Näytä tai piilota vihjeet"
- },
- "Vorschau des Bildes zeigen oder ausblenden": {
-  "en": "Show or hide the picture preview",
-  "fi": "Näytä tai piilota kuvan esikatselu"
  },
  "▾ Vorschau": {
   "en": "▾ Preview",
@@ -5078,10 +4994,6 @@
  "⚠ Debug-Verlauf": {
   "en": "⚠ Debug log",
   "fi": "⚠ Virheenjäljitysloki"
- },
- "Alle Meldungen seit dem Start": {
-  "en": "All messages since the start",
-  "fi": "Kaikki viestit käynnistyksestä lähtien"
  },
  "Zeigen:": {
   "en": "Show:",
@@ -5110,10 +5022,6 @@
  "📂 Ordner öffnen": {
   "en": "📂 Open folder",
   "fi": "📂 Avaa kansio"
- },
- "Hier liegt ein Protokoll je Programmlauf": {
-  "en": "One log per program run is kept here",
-  "fi": "Täällä on yksi loki ohjelman käynnistystä kohti"
  },
  "alles": {
   "en": "everything",
@@ -5318,10 +5226,6 @@
  "Titel:": {
   "en": "Title:",
   "fi": "Otsikko:"
- },
- "Was bei Textfehlern von selbst geprüft wird": {
-  "en": "What is checked automatically for text errors",
-  "fi": "Mitä tekstivirheissä tarkistetaan itsestään"
  },
  "Von selbst geprüft": {
   "en": "Checked automatically",
@@ -5695,10 +5599,6 @@
   "en": "💬 Translate comment",
   "fi": "💬 Käännä kommentti"
  },
- "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen": {
-  "en": "Translate the developers' comments in the findings locally, the original stays",
-  "fi": "Käännä kehittäjien kommentit paikallisesti, alkuperäinen säilyy"
- },
  "Zum Übersetzen fehlt ein lokales Modell. Läuft Ollama?": {
   "en": "A local model is needed for translating. Is Ollama running?",
   "fi": "Kääntämiseen tarvitaan paikallinen malli. Onko Ollama käynnissä?"
@@ -5942,10 +5842,6 @@
  "Fall aus dem Archiv zurückgeholt. Sein Inhalt steht auch in „{}“.": {
   "en": "Case brought back from the archive. Its content is also in \"{}\".",
   "fi": "Tapaus palautettu arkistosta. Sen sisältö on myös kohdassa \"{}\"."
- },
- "Für die lokale KI gekürzt, weggelassen oder kürzer: {}": {
-  "en": "Shortened for the local AI, left out or cut: {}",
-  "fi": "Lyhennetty paikalliselle tekoälylle, jätetty pois tai lyhyempi: {}"
  },
  "Für die lokale KI gekürzt, weggelassen oder kürzer: {}.": {
   "en": "Shortened for the local AI, left out or cut: {}.",
@@ -6359,10 +6255,6 @@
   "en": "is correct",
   "fi": "on oikein"
  },
- "Der Schlüssel ist richtig geschrieben und fehlt wirklich. Danach nicht mehr fragen": {
-  "en": "The key is spelled correctly and really is missing. Do not ask again",
-  "fi": "Avain on kirjoitettu oikein ja puuttuu todella. Älä kysy uudelleen"
- },
  "beim Übernehmen auch in Beschreibung und Auftrag ändern": {
   "en": "also change it in description and task when taking it over",
   "fi": "muuta otettaessa myös kuvaukseen ja tehtävään"
@@ -6426,10 +6318,6 @@
  "Welche Tags der Beitrag im Forum bekommt": {
   "en": "Which tags the post gets in the forum",
   "fi": "Mitkä tunnisteet viesti saa foorumilla"
- },
- "Tags für alle markierten Fälle setzen oder wegnehmen": {
-  "en": "Set or remove tags for all selected cases",
-  "fi": "Aseta tai poista tunnisteita kaikilta valituilta tapauksilta"
  },
  "Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort.": {
   "en": "In the forum: paste the search words into \"Search and Create Post\" (check for duplicates) → paste the title → paste message 1 → paste the attachments (Ctrl + V) → click the tags, the last step names them → further messages as replies.",
@@ -6698,10 +6586,6 @@
  "Benchmarks": {
   "en": "Benchmarks",
   "fi": "Vertailutestit"
- },
- "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung": {
-  "en": "How well do the local AIs work? Cases with a known answer",
-  "fi": "Kuinka hyvin paikalliset tekoälyt toimivat? Tapauksia, joiden ratkaisu tunnetaan"
  },
  "▶ Start": {
   "en": "▶ Start",
@@ -7203,10 +7087,6 @@
   "en": "{} selected",
   "fi": "{} valittu"
  },
- "Ohne Prüfer": {
-  "en": "Without a reviewer",
-  "fi": "Ilman tarkastajaa"
- },
  "Fälle markieren (mehrere: Strg oder Umschalt + Klick), dann erscheinen hier Status setzen, Tags, Analysieren, Vorsortieren und Zusammenlegen.": {
   "en": "Select cases (several: Ctrl or Shift + click), then set status, tags, analyse, presort and merge appear here.",
   "fi": "Valitse tapauksia (useita: Ctrl tai Vaihto + napsautus), niin tähän ilmestyvät tilan asetus, tunnisteet, analysointi, esilajittelu ja yhdistäminen."
@@ -7214,10 +7094,6 @@
  "Komplexes Thema": {
   "en": "Complex topic",
   "fi": "Monimutkainen aihe"
- },
- "Direkt mit Claude, ohne lokale KI": {
-  "en": "Straight to Claude, without the local AI",
-  "fi": "Suoraan Claudelle, ilman paikallista tekoälyä"
  },
  "{}: Aufgabe {} von {}, noch etwa 1 Minute. Gespeichert wird nach jeder.": {
   "en": "{}: task {} of {}, about 1 minute left. Saved after each one.",
@@ -7354,10 +7230,6 @@
  "Dieser Absturz ist älter als ein Tag.": {
   "en": "This crash is more than a day old.",
   "fi": "Tämä kaatuminen on yli päivän vanha."
- },
- "Absturzbericht aus diesem Fall entfernen": {
-  "en": "Remove the crash report from this case",
-  "fi": "Poista kaatumisraportti tästä tapauksesta"
  },
  "Es gibt keinen Absturzbericht": {
   "en": "There is no crash report",
@@ -7643,10 +7515,6 @@
   "en": "Plans from the developers",
   "fi": "Kehittäjien suunnitelmat"
  },
- "Holt offene Testpläne von der Seite des Berichte-Repos, nur lesend": {
-  "en": "Gets open test plans from the page of the reports repo, read only",
-  "fi": "Hakee avoimet testisuunnitelmat raporttisivulta, vain luku"
- },
  "Lade die Testpläne …": {
   "en": "Loading the test plans …",
   "fi": "Ladataan testisuunnitelmia …"
@@ -7702,10 +7570,6 @@
  "Die Seite hat etwas geschickt, das sich nicht lesen lässt.": {
   "en": "The page sent something that cannot be read.",
   "fi": "Sivu lähetti jotain, mitä ei voi lukea."
- },
- "Einen Fall aus dem Berichte-Repo holen, nur lesend": {
-  "en": "Get a case from the reports repo, read only",
-  "fi": "Hae tapaus raporttivarastosta, vain luku"
  },
  "🌐 Fall holen …": {
   "en": "🌐 Get case …",
@@ -8007,10 +7871,6 @@
   "en": "＋ Side finding as new case",
   "fi": "＋ Sivuhavainto uudeksi tapaukseksi"
  },
- "Macht aus dem markierten Text der Erklärung einen eigenen Entwurf, ohne KI": {
-  "en": "Turns the selected text of the explanation into its own draft, without AI",
-  "fi": "Tekee selityksen valitusta tekstistä oman luonnoksen, ilman tekoälyä"
- },
  "↗ Fall öffnen": {
   "en": "↗ Open case",
   "fi": "↗ Avaa tapaus"
@@ -8211,10 +8071,6 @@
   "en": "💬 Developer ({})",
   "fi": "💬 Kehittäjä ({})"
  },
- "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten": {
-  "en": "History with the developer: record, check and answer",
-  "fi": "Keskustelu kehittäjän kanssa: kirjaa, tarkista ja vastaa"
- },
  "mit Nachrichten": {
   "en": "with messages",
   "fi": "on viestejä"
@@ -8266,10 +8122,6 @@
  "🔄 Abgleichen ({})": {
   "en": "🔄 Compare ({})",
   "fi": "🔄 Vertaa ({})"
- },
- "Was ist neu im Berichte-Repo, wo ist der Status anders? Nur lesend": {
-  "en": "What is new in the reports repo, where does the status differ? Read-only",
-  "fi": "Mitä uutta raporttirepossa on, missä tila eroaa? Vain luku"
  },
  "Mit dem Berichte-Repo abgleichen": {
   "en": "Compare with the reports repo",
@@ -8831,10 +8683,6 @@
   "en": "Something is still running. You can restart afterwards.",
   "fi": "Jokin on vielä käynnissä. Voit käynnistää uudelleen sen jälkeen."
  },
- "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat": {
-  "en": "Shortcut with the chosen icon, starts like Starten.bat",
-  "fi": "Pikakuvake valitulla kuvakkeella, käynnistyy kuten Starten.bat"
- },
  "Auf Standard zurücksetzen": {
   "en": "Reset to default",
   "fi": "Palauta oletukset"
@@ -9223,10 +9071,6 @@
   "en": "for the browser (ChatGPT, Gemini and others)",
   "fi": "selaimeen (ChatGPT, Gemini ja muut)"
  },
- "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen": {
-  "en": "Bring an answer from the browser into this case and check it without AI",
-  "fi": "Tuo vastaus selaimesta tähän tapaukseen ja tarkista se ilman tekoälyä"
- },
  "Hier die ganze Antwort aus dem Browser einfügen (Strg + V). Sie wird gespeichert wie eine Analyse und ohne KI geprüft. Steht im Fall schon eine Analyse, bleibt auch sie erhalten.": {
   "en": "Paste the whole answer from the browser here (Ctrl + V). It is saved like an analysis and checked without AI. If the case already has an analysis, that one is kept too.",
   "fi": "Liitä koko vastaus selaimesta tähän (Ctrl + V). Se tallennetaan kuten analyysi ja tarkistetaan ilman tekoälyä. Jos tapauksessa on jo analyysi, sekin säilyy."
@@ -9403,10 +9247,6 @@
   "en": "☁  Analyse with {}",
   "fi": "☁  Analysoi: {}"
  },
- "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur": {
-  "en": "With your own key. Looks into the mod and base game itself, only reads",
-  "fi": "Omalla avaimellasi. Katsoo itse modista ja peruspelistä, vain lukee"
- },
  "Schlüssel:": {
   "en": "Key:",
   "fi": "Avain:"
@@ -9418,10 +9258,6 @@
  "↗ Schlüssel holen": {
   "en": "↗ Get a key",
   "fi": "↗ Hanki avain"
- },
- "Öffnet die Seite des Anbieters im Browser. Mit dem Google-Konto anmelden, „Create API key“ wählen und den Schlüssel hierher kopieren": {
-  "en": "Opens the provider’s page in the browser. Sign in with your Google account, choose “Create API key” and copy the key here",
-  "fi": "Avaa palveluntarjoajan sivun selaimessa. Kirjaudu Google-tililläsi, valitse ”Create API key” ja kopioi avain tähän"
  },
  "Verbindung testen": {
   "en": "Test connection",
@@ -9727,10 +9563,6 @@
   "en": "Needs a new game",
   "fi": "Vaatii uuden pelin"
  },
- "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte": {
-  "en": "The fix does not work in a running save, for example with changes to the map",
-  "fi": "Korjaus ei vaikuta käynnissä olevassa tallennuksessa, esimerkiksi kartan muutoksissa"
- },
  "Die Nachricht spricht von einem neuen Spiel.": {
   "en": "The message mentions a new game.",
   "fi": "Viestissä puhutaan uudesta pelistä."
@@ -9910,10 +9742,6 @@
  "Trefferquote": {
   "en": "Hit rate",
   "fi": "Osumatarkkuus"
- },
- "Wie oft stimmen die Funde? Je Modell und Art der Frage": {
-  "en": "How often are the findings right? By model and kind of question",
-  "fi": "Kuinka usein löydökset pitävät paikkansa? Mallin ja kysymyslajin mukaan"
  },
  "✎ Urteil eintragen …": {
   "en": "✎ Enter verdict …",
@@ -10115,41 +9943,17 @@
   "en": "💾 Save",
   "fi": "💾 Tallenna"
  },
- "Strg + S. Nur in der Testmod, die Mod selbst bleibt unverändert": {
-  "en": "Ctrl + S. Only in the test mod, the mod itself stays unchanged",
-  "fi": "Ctrl + S. Vain testimodissa, itse modi pysyy muuttumattomana"
- },
- "Rückgängig (Strg + Z)": {
-  "en": "Undo (Ctrl + Z)",
-  "fi": "Kumoa (Ctrl + Z)"
- },
- "Wiederholen (Strg + Y)": {
-  "en": "Redo (Ctrl + Y)",
-  "fi": "Tee uudelleen (Ctrl + Y)"
- },
  "🔍 Suchen": {
   "en": "🔍 Search",
   "fi": "🔍 Etsi"
- },
- "Suchen und ersetzen (Strg + F)": {
-  "en": "Search and replace (Ctrl + F)",
-  "fi": "Etsi ja korvaa (Ctrl + F)"
  },
  "Zeile …": {
   "en": "Line …",
   "fi": "Rivi …"
  },
- "Zu einer Zeile springen (Strg + G)": {
-  "en": "Go to a line (Ctrl + G)",
-  "fi": "Siirry riville (Ctrl + G)"
- },
  "⏭ Fundstelle": {
   "en": "⏭ Place",
   "fi": "⏭ Kohta"
- },
- "Zur nächsten Stelle, die der Fall in dieser Datei nennt": {
-  "en": "To the next place in this file that the case names",
-  "fi": "Seuraavaan kohtaan, jonka tapaus mainitsee tässä tiedostossa"
  },
  "Lösung laut KI-Analyse": {
   "en": "Fix from the AI analysis",
@@ -10279,17 +10083,9 @@
   "en": "✨ Have a change suggested",
   "fi": "✨ Pyydä muutosehdotus"
  },
- "Eine KI schreibt die Lösung der Analyse als Änderung an dieser Stelle. Eingebaut wird sie erst, wenn du es willst": {
-  "en": "An AI writes the fix from the analysis as a change at this place. It is only built in when you want it",
-  "fi": "Tekoäly kirjoittaa analyysin ratkaisun muutoksena tähän kohtaan. Se lisätään vasta, kun haluat"
- },
  "⤵ Markiertes einfügen": {
   "en": "⤵ Insert selection",
   "fi": "⤵ Lisää valittu"
- },
- "Fügt den markierten Text an der Schreibmarke ein, ohne KI": {
-  "en": "Inserts the selected text at the cursor, without AI",
-  "fi": "Lisää valitun tekstin kohdistimen kohdalle, ilman tekoälyä"
  },
  "✓ Einbauen": {
   "en": "✓ Build in",
@@ -10847,10 +10643,6 @@
   "en": "Puts a report together. Nothing is sent by itself.",
   "fi": "Kokoaa raportin. Mitään ei lähetetä itsestään."
  },
- "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden": {
-  "en": "What is happening in the background, and the way to report a problem with the tool",
-  "fi": "Mitä taustalla tapahtuu, ja tapa ilmoittaa työkalun ongelmasta"
- },
  "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\nBericht ansehen und weitergeben? Von selbst wird nichts verschickt.": {
   "en": "The tool did not close normally last time.\n\nLook at the report and pass it on? Nothing is sent by itself.",
   "fi": "Työkalu ei sulkeutunut viimeksi normaalisti.\n\nKatsotaanko raportti ja annetaanko se eteenpäin? Mitään ei lähetetä itsestään."
@@ -11043,10 +10835,6 @@
   "en": "Suggest collective cases",
   "fi": "Ehdota kokoomatapauksia"
  },
- "Welche Funde gehören zusammen? Ohne KI, angelegt wird erst auf deinen Klick": {
-  "en": "Which findings belong together? Without AI, nothing is created until you click",
-  "fi": "Mitkä löydöt kuuluvat yhteen? Ilman tekoälyä, mitään ei luoda ennen napsautustasi"
- },
  "neuer Fall": {
   "en": "new case",
   "fi": "uusi tapaus"
@@ -11167,14 +10955,6 @@
   "en": "added",
   "fi": "lisätty"
  },
- "Neues zu einem gemeldeten Fall festhalten und weitergeben, ohne den Bericht zu ändern": {
-  "en": "Record and pass on something new about a reported case without changing the report",
-  "fi": "Kirjaa ja välitä uutta tietoa ilmoitetusta tapauksesta muuttamatta raporttia"
- },
- "Neues zu diesem Fall festhalten und weitergeben, ohne den Bericht zu ändern": {
-  "en": "Record and pass on something new about this case without changing the report",
-  "fi": "Kirjaa ja välitä uutta tietoa tästä tapauksesta muuttamatta raporttia"
- },
  "Der Fall ist schon gemeldet. Danach liegt eine Nachmeldung zum Weitergeben bereit.": {
   "en": "The case has already been reported. Afterwards a follow-up is ready to pass on.",
   "fi": "Tapaus on jo ilmoitettu. Sen jälkeen lisäilmoitus on valmiina välitettäväksi."
@@ -11190,18 +10970,6 @@
  "In Discord mit Strg + V einfügen": {
   "en": "Paste in Discord with Ctrl + V",
   "fi": "Liitä Discordiin näppäimillä Ctrl + V"
- },
- "Öffentlich, als Kommentar unter deinem Bericht auf GitHub": {
-  "en": "Public, as a comment below your report on GitHub",
-  "fi": "Julkisesti, kommenttina raporttisi alle GitHubissa"
- },
- "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind": {
-  "en": "Translates with the local AI. Code and game texts in quotation marks stay as they are",
-  "fi": "Kääntää paikallisella tekoälyllä. Koodi ja lainausmerkeissä olevat pelitekstit säilyvät ennallaan"
- },
- "Verwirft deine Änderungen an der Vorschau und nimmt den Text von oben": {
-  "en": "Discards your changes to the preview and uses the text from above",
-  "fi": "Hylkää muutoksesi esikatseluun ja käyttää yllä olevaa tekstiä"
  },
  "Der Text oben hat sich seitdem geändert.": {
   "en": "The text above has changed since then.",
@@ -11371,10 +11139,6 @@
   "en": "Retested",
   "fi": "Testattu uudelleen"
  },
- "Ergebnis eines Nachtests festhalten, ohne KI. Der Status ändert sich mit": {
-  "en": "Record the result of a retest, without AI. The status changes with it",
-  "fi": "Kirjaa uusintatestin tulos ilman tekoälyä. Tila muuttuu samalla"
- },
  "Die Entwickler bitten um einen Nachtest (Pending Beta Testing). Mit „🔁 Nachgetestet …“ antworten, der Status ändert sich mit.": {
   "en": "The developers ask for a retest (Pending Beta Testing). Answer with “🔁 Retested …”, the status changes with it.",
   "fi": "Kehittäjät pyytävät uusintatestiä (Pending Beta Testing). Vastaa painikkeella ”🔁 Testattu uudelleen …”, tila muuttuu samalla."
@@ -11382,14 +11146,6 @@
  "Zu diesem Fall ist noch ein Fenster offen. Bitte zuerst dort fertig werden.": {
   "en": "A window for this case is still open. Please finish there first.",
   "fi": "Tästä tapauksesta on vielä ikkuna auki. Tee se ensin loppuun."
- },
- "Diese Karte weglassen": {
-  "en": "Leave this map out",
-  "fi": "Jätä tämä kartta pois"
- },
- "Hält das Ergebnis am Fall fest und ändert den Status. Kopieren und Senden tragen es ebenfalls ein": {
-  "en": "Records the result with the case and changes the status. Copying and sending record it as well",
-  "fi": "Kirjaa tuloksen tapaukseen ja muuttaa tilan. Myös kopiointi ja lähetys kirjaavat sen"
  },
  "Bitte die Mod-Version eintragen.": {
   "en": "Please enter the mod version.",
@@ -11402,10 +11158,6 @@
  "in einem neuen Spiel": {
   "en": "in a new game",
   "fi": "uudessa pelissä"
- },
- "Leer lassen, wenn die Karte egal ist": {
-  "en": "Leave empty if the map does not matter",
-  "fi": "Jätä tyhjäksi, jos kartalla ei ole väliä"
  },
  "＋ Noch eine Karte": {
   "en": "＋ Another map",
@@ -11514,10 +11266,6 @@
  "➕ Nachtrag …": {
   "en": "➕ Reply …",
   "fi": "➕ Vastaus …"
- },
- "Den vorbereiteten Nachtrag ansehen, kopieren oder ins Repo senden": {
-  "en": "Look at the prepared reply, copy it or send it to the repo",
-  "fi": "Katso valmisteltua vastausta, kopioi se tai lähetä repoon"
  },
  "Gehört das zu diesem Fall, den du schon gemeldet hast?\n\n• {}\n\nJa trägt es dort als Nachtest ein. Nein legt einen neuen Entwurf an.": {
   "en": "Does this belong to a case you have already reported?\n\n• {}\n\nYes records it there as a retest. No creates a new draft.",
@@ -11659,10 +11407,6 @@
   "en": "Maybe already in “{}”.",
   "fi": "Ehkä jo tapauksessa ”{}”."
  },
- "Für Funde, die außerhalb von MIDAS geprüft wurden, und für sichere, die kein Fehler sind": {
-  "en": "For findings that were checked outside MIDAS, and for certain ones that are not a bug",
-  "fi": "Löydöille, jotka on tarkistettu MIDASin ulkopuolella, ja varmoille, jotka eivät ole vikoja"
- },
  "kein Fehler": {
   "en": "not a bug",
   "fi": "ei vika"
@@ -11754,10 +11498,6 @@
  "{}, {} ohne Sitz im Rat: Für die KI hat keine passende Unterklasse ein Gewicht über 0. Vielleicht bekommen sie auf Stufe 4 keine.": {
   "en": "{}, {} without a council seat: for the AI no fitting subclass has a weight above 0. Maybe they get none at level 4.",
   "fi": "{}, {} ilman neuvostopaikkaa: tekoälylle millään sopivalla alaluokalla ei ole painoa yli 0. Ehkä he eivät saa tasolla 4 mitään."
- },
- "Wie viele Ratsmitglieder ab Stufe 4 haben keine Unterklasse? Nur lesen": {
-  "en": "How many council members from level 4 have no subclass? Read only",
-  "fi": "Kuinka monella neuvoston jäsenellä tasosta 4 alkaen ei ole alaluokkaa? Vain luku"
  },
  "Rat im Spielstand …": {
   "en": "Council in a save game …",
@@ -12151,10 +11891,6 @@
   "en": "Part of it is fixed, the rest is waiting for the team.",
   "fi": "Osa on korjattu, loput odottavat tiimiä."
  },
- "{} von {} behoben": {
-  "en": "{} of {} fixed",
-  "fi": "{}/{} korjattu"
- },
  "{} von {} behoben.": {
   "en": "{} of {} fixed.",
   "fi": "{}/{} korjattu."
@@ -12246,10 +11982,6 @@
  "Prüfsteine …": {
   "en": "Touchstones …",
   "fi": "Koetinkivet …"
- },
- "Finden die Regeln die bekannten Fehler wieder, und wie oft liegen sie daneben? Ohne KI": {
-  "en": "Do the rules find the known bugs again, and how often are they wrong? Without AI",
-  "fi": "Löytävätkö säännöt tunnetut viat uudelleen, ja kuinka usein ne erehtyvät? Ilman tekoälyä"
  },
  "Findet MIDAS die bekannten Fehler wieder? Ohne KI, dauert wenige Sekunden.": {
   "en": "Does MIDAS find the known bugs again? Without AI, takes a few seconds.",
@@ -12354,10 +12086,6 @@
  "Spielstände auswerten …": {
   "en": "Evaluate saves …",
   "fi": "Arvioi tallennuksia …"
- },
- "Mehrere Spielstände desselben Spiels: Wer geht bankrott, wem fehlt etwas, wer verliert Schiffe? Nur lesen": {
-  "en": "Several saves of the same game: who goes bankrupt, who is short of something, who loses ships? Read only",
-  "fi": "Useita saman pelin tallennuksia: kuka menee konkurssiin, keneltä puuttuu jotain, kuka menettää aluksia? Vain luku"
  },
  "Mehrere Spielstände desselben Spiels wählen. Das Werkzeug vergleicht, was bei jedem Reich über die Jahre passiert. Es liest nur, ohne KI.": {
   "en": "Choose several saves of the same game. The tool compares what happens to each empire over the years. It only reads, without AI.",
@@ -12519,10 +12247,6 @@
   "en": "the player names could not be removed",
   "fi": "pelaajien nimiä ei voitu poistaa"
  },
- "In Discord mit Strg + V einfügen. Spielstände gehen als Kopie ohne Spielernamen mit": {
-  "en": "Paste in Discord with Ctrl + V. Saves go along as a copy without player names",
-  "fi": "Liitä Discordiin painamalla Ctrl + V. Tallennukset lähtevät kopiona ilman pelaajien nimiä"
- },
  "Im Repo steht „{}“.": {
   "en": "In the repo it is “{}”.",
   "fi": "Varastossa on ”{}”."
@@ -12667,10 +12391,6 @@
   "en": "Not a bug, a suggestion",
   "fi": "Ei virhe vaan ehdotus"
  },
- "Der Status bleibt. Wenn nur ein Teil des Falls ein Vorschlag ist": {
-  "en": "The status stays. For when only part of the case is a suggestion",
-  "fi": "Tila säilyy. Kun vain osa tapauksesta on ehdotus"
- },
  "💡 Als Vorschlag weiterführen": {
   "en": "💡 Continue as a suggestion",
   "fi": "💡 Jatka ehdotuksena"
@@ -12690,10 +12410,6 @@
  "↗ Fall dazu": {
   "en": "↗ Its case",
   "fi": "↗ Tapaus"
- },
- "Aus diesem Fall ist der Vorschlag entstanden": {
-  "en": "The suggestion came from this case",
-  "fi": "Ehdotus syntyi tästä tapauksesta"
  },
  "Ist das ein Fehler, oder fehlt es nur? Dann passt ein Vorschlag oder eine Frage besser.": {
   "en": "Is this a bug, or is it just missing? Then a suggestion or a question fits better.",
@@ -12719,17 +12435,9 @@
   "en": "💬 Put into the history",
   "fi": "💬 Lisää historiaan"
  },
- "In den Verlauf mit dem Entwickler am Fall. Der Status ändert sich dadurch nicht": {
-  "en": "Into the history with the developer at the case. The status does not change",
-  "fi": "Tapauksen historiaan kehittäjän kanssa. Tila ei muutu"
- },
  "Nicht nötig": {
   "en": "Not needed",
   "fi": "Ei tarpeen"
- },
- "Der Kommentar kommt hier nicht wieder. Im Repo bleibt er stehen": {
-  "en": "The comment does not come back here. It stays in the repo",
-  "fi": "Kommentti ei palaa tänne. Varastossa se säilyy"
  },
  "Das ist": {
   "en": "This is",
@@ -12750,10 +12458,6 @@
  "📌 Zum Anheften vorbereiten …": {
   "en": "📌 Prepare for pinning …",
   "fi": "📌 Valmistele kiinnitys …"
- },
- "Legt eine Verknüpfung ins Startmenü und zeigt dir Schritt für Schritt, wie du sie anheftest. Den letzten Klick erlaubt Windows keinem Programm": {
-  "en": "Puts a shortcut into the Start menu and shows you step by step how to pin it. Windows lets no program do the last click",
-  "fi": "Lisää pikakuvakkeen Käynnistä-valikkoon ja näyttää vaihe vaiheelta, miten se kiinnitetään. Viimeistä napsautusta Windows ei salli ohjelmille"
  },
  "An die Taskleiste anheften": {
   "en": "Pin to the taskbar",
@@ -12803,10 +12507,6 @@
   "en": "🌐 Also mark it as a suggestion in the report repo …",
   "fi": "🌐 Merkitse ehdotukseksi myös raporttivarastossa …"
  },
- "Öffentlich, mit einer Vorschau. Abgeschickt wird erst dort": {
-  "en": "Public, with a preview. It is only sent there",
-  "fi": "Julkinen, esikatselun kanssa. Lähetys tapahtuu vasta siellä"
- },
  "Als Vorschlag kennzeichnen": {
   "en": "Mark as a suggestion",
   "fi": "Merkitse ehdotukseksi"
@@ -12818,10 +12518,6 @@
  "Protokoll": {
   "en": "Log",
   "fi": "Loki"
- },
- "Zugeklappt geht alles genauso mit": {
-  "en": "Folded or not, everything goes along just the same",
-  "fi": "Suljettunakin kaikki lähtee mukaan"
  },
  "Hier fehlt noch etwas, darum ist es offen.": {
   "en": "Something is still missing here, so it stays open.",
@@ -12882,10 +12578,6 @@
  "Auch ins Berichte-Repo": {
   "en": "Also to the report repo",
   "fi": "Myös raporttivarastoon"
- },
- "Nach dem Eintragen des Links mit Enter öffnet sich die Vorschau. Gemeldet wird erst dort": {
-  "en": "After entering the link and pressing Enter, the preview opens. It is only reported there",
-  "fi": "Kun linkki on lisätty ja painat Enter, esikatselu avautuu. Ilmoitus tehdään vasta siellä"
  },
  "Fälle markieren (mehrere: Strg oder Umschalt + Klick), dann erscheinen hier Status setzen, Tags und Zusammenlegen.": {
   "en": "Select cases (several: Ctrl or Shift + click), then set status, tags and merge appear here.",
@@ -13163,17 +12855,9 @@
   "en": "🔬 Check further in MIDAS",
   "fi": "🔬 Tarkista lisää MIDASissa"
  },
- "Dort stehen die wahrscheinlich kaputten Stellen als Karten, für dich, die lokale KI oder Claude": {
-  "en": "The places that are probably broken are there as cards, for you, the local AI or Claude",
-  "fi": "Todennäköisesti rikkinäiset kohdat ovat siellä kortteina, sinulle, paikalliselle tekoälylle tai Claudelle"
- },
  "🪐 Fassungen vergleichen …": {
   "en": "🪐 Compare versions …",
   "fi": "🪐 Vertaa versioita …"
- },
- "Zwei Fassungen des Grundspiels vergleichen. Danach stehen die Funde hier": {
-  "en": "Compare two versions of the base game. The findings are here afterwards",
-  "fi": "Vertaa kahta peruspelin versiota. Löydöt ovat sen jälkeen täällä"
  },
  "Sehe nach, was davon kaputt sein kann …": {
   "en": "Checking what may be broken …",
@@ -13975,10 +13659,6 @@
   "en": "Windows cannot safely confine Codex on this PC, so it stays off",
   "fi": "Windows ei voi rajata Codexia turvallisesti tällä koneella, joten se pysyy pois päältä"
  },
- "Über Codex, mit deinem ChatGPT-Konto. Sieht selbst in Mod und Grundspiel nach, liest nur": {
-  "en": "Via Codex, with your ChatGPT account. Looks into mod and base game itself, only reads",
-  "fi": "Codexin kautta ChatGPT-tililläsi. Katsoo itse modia ja peruspeliä, vain lukee"
- },
  "Codex wollte etwas benutzen, das es hier nicht darf ({}). Die Anfrage wurde beendet.": {
   "en": "Codex wanted to use something it may not use here ({}). The request was ended.",
   "fi": "Codex halusi käyttää jotain, mitä se ei täällä saa ({}). Pyyntö lopetettiin."
@@ -14066,10 +13746,6 @@
  "📋 Vollständig ausgezählt: {}. Zur Tabelle ↓": {
   "en": "📋 Counted completely: {}. To the table ↓",
   "fi": "📋 Laskettu kokonaan: {}. Taulukkoon ↓"
- },
- "Diese Tabelle hat das Werkzeug ohne KI erstellt, sie ist vollständig": {
-  "en": "The tool made this table without AI, it is complete",
-  "fi": "Työkalu teki tämän taulukon ilman tekoälyä, se on täydellinen"
  },
  "Alle Läufe sind auf dem neuesten Stand.": {
   "en": "All runs are up to date.",
@@ -14591,10 +14267,6 @@
   "en": "🌐 Copy and open the form",
   "fi": "🌐 Kopioi ja avaa lomake"
  },
- "Öffnet das Formular des Berichte-Repos im Browser. Dort „Suggestion“ wählen, einfügen und selbst abschicken": {
-  "en": "Opens the form of the report repo in the browser. Choose “Suggestion” there, paste it and send it yourself",
-  "fi": "Avaa raporttirepon lomakkeen selaimessa. Valitse siellä ”Suggestion”, liitä teksti ja lähetä se itse"
- },
  "Link zum Bericht:": {
   "en": "Link to the report:",
   "fi": "Linkki raporttiin:"
@@ -14646,10 +14318,6 @@
  "In den Testplan übernehmen": {
   "en": "Put into the test plan",
   "fi": "Lisää testisuunnitelmaan"
- },
- "Was zuerst zu testen ist, steht oben. Vorher siehst du alles und wählst aus": {
-  "en": "What to test first is at the top. You see everything before and choose",
-  "fi": "Ensin testattavat ovat ylimpänä. Näet kaiken etukäteen ja valitset"
  },
  "Aus einem Vergleich mit dem Entwicklungsstand geht nichts in den Testplan. Er ist nicht öffentlich, und auch der Testplan ist eine Datei.": {
   "en": "Nothing from a comparison with the development state goes into the test plan. It is not public, and the test plan is a file too.",
@@ -14707,10 +14375,6 @@
   "en": "Copy state for an AI",
   "fi": "Kopioi tila tekoälylle"
  },
- "Was das Werkzeug gerade zeigt, als Text für eine KI. Vorher siehst du ihn. Verschickt wird nichts": {
-  "en": "What the tool is showing right now, as text for an AI. You see it first. Nothing is sent",
-  "fi": "Mitä työkalu näyttää juuri nyt, tekstinä tekoälylle. Näet sen ensin. Mitään ei lähetetä"
- },
  "Für eine KI, die dir bei einem Problem mit dem Werkzeug hilft. Genau dieser Text wird kopiert, verschickt wird nichts. Deine Fälle, Berichte, Spielstände, Bilder, Schlüssel und Pfade sind nicht dabei.": {
   "en": "For an AI that helps you with a problem with the tool. Exactly this text is copied, nothing is sent. Your cases, reports, saves, pictures, keys and paths are not included.",
   "fi": "Tekoälylle, joka auttaa sinua työkalun ongelmassa. Juuri tämä teksti kopioidaan, mitään ei lähetetä. Tapauksesi, raporttisi, tallennuksesi, kuvasi, avaimesi ja polkusi eivät ole mukana."
@@ -14730,10 +14394,6 @@
  "Testpool": {
   "en": "Test pool",
   "fi": "Testipooli"
- },
- "Wer testet gerade welchen Punkt? Punkte nehmen und Ergebnisse senden, immer mit Vorschau": {
-  "en": "Who is testing which point right now? Take points and send results, always with a preview",
-  "fi": "Kuka testaa mitäkin kohtaa juuri nyt? Ota kohtia ja lähetä tuloksia, aina esikatselun kanssa"
  },
  "Punkte aus den Plänen der Entwickler. Sag den anderen, was du testest. Niemand wird ausgesperrt, zwei Ergebnisse schaden nicht. Nach 14 stillen Tagen ist ein Punkt wieder frei.": {
   "en": "Points from the plans of the developers. Tell the others what you are testing. Nobody is locked out, two results do no harm. After 14 quiet days a point is free again.",
@@ -14886,10 +14546,6 @@
  "Das ist schon dein Bericht. Dein Fall gehört jetzt zu Nr. {}, es wurde kein zweiter angelegt.": {
   "en": "This is already your report. Your case now belongs to no. {}, no second one was created.",
   "fi": "Tämä on jo sinun raporttisi. Tapauksesi kuuluu nyt numeroon {}, toista ei luotu."
- },
- "Diesen Namen wieder herausnehmen": {
-  "en": "Remove this name again",
-  "fi": "Poista tämä nimi"
  },
  "Geöffnet in Discord. Ist dort nichts zu sehen, nimm den Browser. Den gibt es auch mit einem Rechtsklick auf den Knopf.": {
   "en": "Opened in Discord. If nothing shows up there, use the browser. You also get it with a right-click on the button.",
@@ -15059,10 +14715,6 @@
   "en": "Empty the fields",
   "fi": "Tyhjennä kentät"
  },
- "Titel und die drei Felder darunter, nach einer Rückfrage": {
-  "en": "The title and the three fields below, after asking",
-  "fi": "Otsikko ja kolme kenttää sen alla, varmistuksen jälkeen"
- },
  "Titel und die drei Felder leeren? Das lässt sich nicht zurückholen.": {
   "en": "Empty the title and the three fields? This cannot be undone.",
   "fi": "Tyhjennetäänkö otsikko ja kolme kenttää? Tätä ei voi perua."
@@ -15070,10 +14722,6 @@
  "Punkt für Tester": {
   "en": "Point for testers",
   "fi": "Kohta testaajille"
- },
- "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text": {
-  "en": "Create a new point, in a new or an existing test plan. You see the whole text first",
-  "fi": "Luo uusi kohta uuteen tai olemassa olevaan testisuunnitelmaan. Näet koko tekstin ensin"
  },
  "Wohin?": {
   "en": "Where to?",
@@ -15159,17 +14807,9 @@
   "en": "My lists",
   "fi": "Omat listat"
  },
- "Testlisten als .txt oder .md, die hier liegen, stehen von selbst in der Übersicht": {
-  "en": "Test lists saved here as .txt or .md show up in the overview by themselves",
-  "fi": "Tänne tallennetut testilistat (.txt tai .md) näkyvät yleiskuvassa itsestään"
- },
  "Liste": {
   "en": "List",
   "fi": "Lista"
- },
- "Die markierte Liste umbenennen oder entfernen": {
-  "en": "Rename or remove the selected list",
-  "fi": "Nimeä valittu lista uudelleen tai poista se"
  },
  "aus „Mod-Versionen“": {
   "en": "from “Mod versions”",
@@ -15266,10 +14906,6 @@
  "In welche Liste?": {
   "en": "Into which list?",
   "fi": "Mihin listaan?"
- },
- "Einen Punkt nur für dich eintippen": {
-  "en": "Type in a point only for yourself",
-  "fi": "Kirjoita kohta vain itsellesi"
  },
  "🌐 Auch anderen Testern geben …": {
   "en": "🌐 Give it to other testers too …",
@@ -15894,5 +15530,385 @@
  "Von GitHub abmelden?\n\nDer Zugang wird von diesem PC gelöscht, zum Senden musst du dich dann neu anmelden. Deine Fälle bleiben.": {
   "en": "Sign out of GitHub?\n\nThe access is deleted from this PC, you then have to sign in again to send something. Your cases stay.",
   "fi": "Kirjaudutaanko ulos GitHubista?\n\nPääsy poistetaan tältä koneelta, ja lähettämistä varten sinun on kirjauduttava uudelleen. Tapauksesi säilyvät."
+ },
+ "Letztes Bild entfernen.": {
+  "en": "Remove last image.",
+  "fi": "Poista viimeisin kuva."
+ },
+ "Was ist neu im Berichte-Repo, wo ist der Status anders? Nur lesend.": {
+  "en": "What is new in the reports repo, where does the status differ? Read-only.",
+  "fi": "Mitä uutta raporttirepossa on, missä tila eroaa? Vain luku."
+ },
+ "Ergebnis eines Nachtests festhalten, ohne KI. Der Status ändert sich mit.": {
+  "en": "Record the result of a retest, without AI. The status changes with it.",
+  "fi": "Kirjaa uusintatestin tulos ilman tekoälyä. Tila muuttuu samalla."
+ },
+ "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten.": {
+  "en": "History with the developer: record, check and answer.",
+  "fi": "Keskustelu kehittäjän kanssa: kirjaa, tarkista ja vastaa."
+ },
+ "Einen Fall aus dem Berichte-Repo holen, nur lesend.": {
+  "en": "Get a case from the reports repo, read only.",
+  "fi": "Hae tapaus raporttivarastosta, vain luku."
+ },
+ "Tags für alle markierten Fälle setzen oder wegnehmen.": {
+  "en": "Set or remove tags for all selected cases.",
+  "fi": "Aseta tai poista tunnisteita kaikilta valituilta tapauksilta."
+ },
+ "Neues zu einem gemeldeten Fall festhalten und weitergeben, ohne den Bericht zu ändern.": {
+  "en": "Record and pass on something new about a reported case without changing the report.",
+  "fi": "Kirjaa ja välitä uutta tietoa ilmoitetusta tapauksesta muuttamatta raporttia."
+ },
+ "Ohne Prüfer.": {
+  "en": "Without a reviewer.",
+  "fi": "Ilman tarkastajaa."
+ },
+ "Macht aus dem markierten Text der Erklärung einen eigenen Entwurf, ohne KI.": {
+  "en": "Turns the selected text of the explanation into its own draft, without AI.",
+  "fi": "Tekee selityksen valitusta tekstistä oman luonnoksen, ilman tekoälyä."
+ },
+ "Öffentlich, mit einer Vorschau. Abgeschickt wird erst dort.": {
+  "en": "Public, with a preview. It is only sent there.",
+  "fi": "Julkinen, esikatselun kanssa. Lähetys tapahtuu vasta siellä."
+ },
+ "Der Status bleibt. Wenn nur ein Teil des Falls ein Vorschlag ist.": {
+  "en": "The status stays. For when only part of the case is a suggestion.",
+  "fi": "Tila säilyy. Kun vain osa tapauksesta on ehdotus."
+ },
+ "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte.": {
+  "en": "The fix does not work in a running save, for example with changes to the map.",
+  "fi": "Korjaus ei vaikuta käynnissä olevassa tallennuksessa, esimerkiksi kartan muutoksissa."
+ },
+ "Verwirft deine Änderungen an der Vorschau und nimmt den Text von oben.": {
+  "en": "Discards your changes to the preview and uses the text from above.",
+  "fi": "Hylkää muutoksesi esikatseluun ja käyttää yllä olevaa tekstiä."
+ },
+ "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind.": {
+  "en": "Translates with the local AI. Code and game texts in quotation marks stay as they are.",
+  "fi": "Kääntää paikallisella tekoälyllä. Koodi ja lainausmerkeissä olevat pelitekstit säilyvät ennallaan."
+ },
+ "In Discord mit Strg + V einfügen. Spielstände gehen als Kopie ohne Spielernamen mit.": {
+  "en": "Paste in Discord with Ctrl + V. Saves go along as a copy without player names.",
+  "fi": "Liitä Discordiin painamalla Ctrl + V. Tallennukset lähtevät kopiona ilman pelaajien nimiä."
+ },
+ "Öffentlich, als Kommentar unter deinem Bericht auf GitHub.": {
+  "en": "Public, as a comment below your report on GitHub.",
+  "fi": "Julkisesti, kommenttina raporttisi alle GitHubissa."
+ },
+ "Vorschau des Bildes zeigen oder ausblenden.": {
+  "en": "Show or hide the picture preview.",
+  "fi": "Näytä tai piilota kuvan esikatselu."
+ },
+ "Diese Tabelle hat das Werkzeug ohne KI erstellt, sie ist vollständig.": {
+  "en": "The tool made this table without AI, it is complete.",
+  "fi": "Työkalu teki tämän taulukon ilman tekoälyä, se on täydellinen."
+ },
+ "Was bei Textfehlern von selbst geprüft wird.": {
+  "en": "What is checked automatically for text errors.",
+  "fi": "Mitä tekstivirheissä tarkistetaan itsestään."
+ },
+ "Direkt mit Claude, ohne lokale KI.": {
+  "en": "Straight to Claude, without the local AI.",
+  "fi": "Suoraan Claudelle, ilman paikallista tekoälyä."
+ },
+ "Hinweistexte zeigen oder ausblenden.": {
+  "en": "Show or hide the hints.",
+  "fi": "Näytä tai piilota vihjeet."
+ },
+ "Offenen Fall verwerfen (Papierkorb).": {
+  "en": "Discard the open case (recycle bin).",
+  "fi": "Hylkää avoin tapaus (roskakori)."
+ },
+ "Nächstes Bild.": {
+  "en": "Next image.",
+  "fi": "Seuraava kuva."
+ },
+ "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen.": {
+  "en": "Bring an answer from the browser into this case and check it without AI.",
+  "fi": "Tuo vastaus selaimesta tähän tapaukseen ja tarkista se ilman tekoälyä."
+ },
+ "Über Codex, mit deinem ChatGPT-Konto. Sieht selbst in Mod und Grundspiel nach, liest nur.": {
+  "en": "Via Codex, with your ChatGPT account. Looks into mod and base game itself, only reads.",
+  "fi": "Codexin kautta ChatGPT-tililläsi. Katsoo itse modia ja peruspeliä, vain lukee."
+ },
+ "Fälle ins Archiv verschieben.": {
+  "en": "Move cases to the archive.",
+  "fi": "Siirrä tapauksia arkistoon."
+ },
+ "Lokale KI und Claude neu suchen.": {
+  "en": "Look for the local AI and Claude again.",
+  "fi": "Etsi paikallinen tekoäly ja Claude uudelleen."
+ },
+ "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen.": {
+  "en": "Translate the developers' comments in the findings locally, the original stays.",
+  "fi": "Käännä kehittäjien kommentit paikallisesti, alkuperäinen säilyy."
+ },
+ "Lokales Modell.": {
+  "en": "Local model.",
+  "fi": "Paikallinen malli."
+ },
+ "Alle Meldungen seit dem Start.": {
+  "en": "All messages since the start.",
+  "fi": "Kaikki viestit käynnistyksestä lähtien."
+ },
+ "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung.": {
+  "en": "How well do the local AIs work? Cases with a known answer.",
+  "fi": "Kuinka hyvin paikalliset tekoälyt toimivat? Tapauksia, joiden ratkaisu tunnetaan."
+ },
+ "Bild entfernen.": {
+  "en": "Remove image.",
+  "fi": "Poista kuva."
+ },
+ "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur.": {
+  "en": "With your own key. Looks into the mod and base game itself, only reads.",
+  "fi": "Omalla avaimellasi. Katsoo itse modista ja peruspelistä, vain lukee."
+ },
+ "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor.": {
+  "en": "Show this text in its own window, for example on the second monitor.",
+  "fi": "Näytä tämä teksti omassa ikkunassa, esimerkiksi toisella näytöllä."
+ },
+ "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.": {
+  "en": "What is happening in the background, and the way to report a problem with the tool.",
+  "fi": "Mitä taustalla tapahtuu, ja tapa ilmoittaa työkalun ongelmasta."
+ },
+ "Bild davor.": {
+  "en": "Previous image.",
+  "fi": "Edellinen kuva."
+ },
+ "Für Fehler im Werkzeug selbst, nicht in der Mod.": {
+  "en": "For errors in the tool itself, not in the mod.",
+  "fi": "Työkalun omille virheille, ei modin."
+ },
+ "Hier liegt ein Protokoll je Programmlauf.": {
+  "en": "One log per program run is kept here.",
+  "fi": "Täällä on yksi loki ohjelman käynnistystä kohti."
+ },
+ "Zugeklappt geht alles genauso mit.": {
+  "en": "Folded or not, everything goes along just the same.",
+  "fi": "Suljettunakin kaikki lähtee mukaan."
+ },
+ "Markierte Bilder entfernen.": {
+  "en": "Remove selected images.",
+  "fi": "Poista valitut kuvat."
+ },
+ "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben.": {
+  "en": "Public on GitHub, with a preview first. The way to Discord stays as it is.",
+  "fi": "Julkisesti GitHubissa, ensin esikatselu. Tie Discordiin säilyy ennallaan."
+ },
+ "Kurz und auf Englisch, zum Beispiel für Discord.": {
+  "en": "Short and in English, for example for Discord.",
+  "fi": "Lyhyesti ja englanniksi, esimerkiksi Discordiin."
+ },
+ "Nach dem Eintragen des Links mit Enter öffnet sich die Vorschau. Gemeldet wird erst dort.": {
+  "en": "After entering the link and pressing Enter, the preview opens. It is only reported there.",
+  "fi": "Kun linkki on lisätty ja painat Enter, esikatselu avautuu. Ilmoitus tehdään vasta siellä."
+ },
+ "Eine KI fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, mit Vorschau.": {
+  "en": "An AI summarises all rounds into title, problem, cause, fix and area, with a preview.",
+  "fi": "Tekoäly tiivistää kaikki kierrokset otsikoksi, ongelmaksi, syyksi, korjaukseksi ja vastuualueeksi, esikatselun kera."
+ },
+ "Was zuerst zu testen ist, steht oben. Vorher siehst du alles und wählst aus.": {
+  "en": "What to test first is at the top. You see everything before and choose.",
+  "fi": "Ensin testattavat ovat ylimpänä. Näet kaiken etukäteen ja valitset."
+ },
+ "Bei Abstürzen und Grafikfehlern von selbst angehakt.": {
+  "en": "Ticked automatically for crashes and graphics bugs.",
+  "fi": "Valitaan itsestään kaatumisissa ja grafiikkavirheissä."
+ },
+ "Der Ordner enthält den Text und alle Anhänge.": {
+  "en": "The folder contains the text and all attachments.",
+  "fi": "Kansio sisältää tekstin ja kaikki liitteet."
+ },
+ "Beitrag in Discord öffnen.": {
+  "en": "Open the post in Discord.",
+  "fi": "Avaa viesti Discordissa."
+ },
+ "Markierte Spielstände entfernen.": {
+  "en": "Remove selected save games.",
+  "fi": "Poista valitut tallennukset."
+ },
+ "Welche Tags der Beitrag im Forum bekommt.": {
+  "en": "Which tags the post gets in the forum.",
+  "fi": "Mitkä tunnisteet viesti saa foorumilla."
+ },
+ "Suchwörter kopieren.": {
+  "en": "Copy search words.",
+  "fi": "Kopioi hakusanat."
+ },
+ "Titel kopieren.": {
+  "en": "Copy title.",
+  "fi": "Kopioi otsikko."
+ },
+ "Absturzbericht aus diesem Fall entfernen.": {
+  "en": "Remove the crash report from this case.",
+  "fi": "Poista kaatumisraportti tästä tapauksesta."
+ },
+ "Neues zu diesem Fall festhalten und weitergeben, ohne den Bericht zu ändern.": {
+  "en": "Record and pass on something new about this case without changing the report.",
+  "fi": "Kirjaa ja välitä uutta tietoa tästä tapauksesta muuttamatta raporttia."
+ },
+ "Testlisten als .txt oder .md, die hier liegen, stehen von selbst in der Übersicht.": {
+  "en": "Test lists saved here as .txt or .md show up in the overview by themselves.",
+  "fi": "Tänne tallennetut testilistat (.txt tai .md) näkyvät yleiskuvassa itsestään."
+ },
+ "Holt offene Testpläne von der Seite des Berichte-Repos, nur lesend.": {
+  "en": "Gets open test plans from the page of the reports repo, read only.",
+  "fi": "Hakee avoimet testisuunnitelmat raporttisivulta, vain luku."
+ },
+ "Die markierte Liste umbenennen oder entfernen.": {
+  "en": "Rename or remove the selected list.",
+  "fi": "Nimeä valittu lista uudelleen tai poista se."
+ },
+ "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text.": {
+  "en": "Create a new point, in a new or an existing test plan. You see the whole text first.",
+  "fi": "Luo uusi kohta uuteen tai olemassa olevaan testisuunnitelmaan. Näet koko tekstin ensin."
+ },
+ "In den Verlauf mit dem Entwickler am Fall. Der Status ändert sich dadurch nicht.": {
+  "en": "Into the history with the developer at the case. The status does not change.",
+  "fi": "Tapauksen historiaan kehittäjän kanssa. Tila ei muutu."
+ },
+ "Der Kommentar kommt hier nicht wieder. Im Repo bleibt er stehen.": {
+  "en": "The comment does not come back here. It stays in the repo.",
+  "fi": "Kommentti ei palaa tänne. Varastossa se säilyy."
+ },
+ "Hält das Ergebnis am Fall fest und ändert den Status. Kopieren und Senden tragen es ebenfalls ein.": {
+  "en": "Records the result with the case and changes the status. Copying and sending record it as well.",
+  "fi": "Kirjaa tuloksen tapaukseen ja muuttaa tilan. Myös kopiointi ja lähetys kirjaavat sen."
+ },
+ "Diese Karte weglassen.": {
+  "en": "Leave this map out.",
+  "fi": "Jätä tämä kartta pois."
+ },
+ "Leer lassen, wenn die Karte egal ist.": {
+  "en": "Leave empty if the map does not matter.",
+  "fi": "Jätä tyhjäksi, jos kartalla ei ole väliä."
+ },
+ "Zur nächsten Stelle, die der Fall in dieser Datei nennt.": {
+  "en": "To the next place in this file that the case names.",
+  "fi": "Seuraavaan kohtaan, jonka tapaus mainitsee tässä tiedostossa."
+ },
+ "Wiederholen (Strg + Y).": {
+  "en": "Redo (Ctrl + Y).",
+  "fi": "Tee uudelleen (Ctrl + Y)."
+ },
+ "Eine KI schreibt die Lösung der Analyse als Änderung an dieser Stelle. Eingebaut wird sie erst, wenn du es willst.": {
+  "en": "An AI writes the fix from the analysis as a change at this place. It is only built in when you want it.",
+  "fi": "Tekoäly kirjoittaa analyysin ratkaisun muutoksena tähän kohtaan. Se lisätään vasta, kun haluat."
+ },
+ "Fügt den markierten Text an der Schreibmarke ein, ohne KI.": {
+  "en": "Inserts the selected text at the cursor, without AI.",
+  "fi": "Lisää valitun tekstin kohdistimen kohdalle, ilman tekoälyä."
+ },
+ "Suchen und ersetzen (Strg + F).": {
+  "en": "Search and replace (Ctrl + F).",
+  "fi": "Etsi ja korvaa (Ctrl + F)."
+ },
+ "Strg + S. Nur in der Testmod, die Mod selbst bleibt unverändert.": {
+  "en": "Ctrl + S. Only in the test mod, the mod itself stays unchanged.",
+  "fi": "Ctrl + S. Vain testimodissa, itse modi pysyy muuttumattomana."
+ },
+ "Rückgängig (Strg + Z).": {
+  "en": "Undo (Ctrl + Z).",
+  "fi": "Kumoa (Ctrl + Z)."
+ },
+ "Zu einer Zeile springen (Strg + G).": {
+  "en": "Go to a line (Ctrl + G).",
+  "fi": "Siirry riville (Ctrl + G)."
+ },
+ "Legt eine Verknüpfung ins Startmenü und zeigt dir Schritt für Schritt, wie du sie anheftest. Den letzten Klick erlaubt Windows keinem Programm.": {
+  "en": "Puts a shortcut into the Start menu and shows you step by step how to pin it. Windows lets no program do the last click.",
+  "fi": "Lisää pikakuvakkeen Käynnistä-valikkoon ja näyttää vaihe vaiheelta, miten se kiinnitetään. Viimeistä napsautusta Windows ei salli ohjelmille."
+ },
+ "Öffnet die Seite des Anbieters im Browser. Mit dem Google-Konto anmelden, „Create API key“ wählen und den Schlüssel hierher kopieren.": {
+  "en": "Opens the provider’s page in the browser. Sign in with your Google account, choose “Create API key” and copy the key here.",
+  "fi": "Avaa palveluntarjoajan sivun selaimessa. Kirjaudu Google-tililläsi, valitse ”Create API key” ja kopioi avain tähän."
+ },
+ "Diesen Namen wieder herausnehmen.": {
+  "en": "Remove this name again.",
+  "fi": "Poista tämä nimi."
+ },
+ "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat.": {
+  "en": "Shortcut with the chosen icon, starts like Starten.bat.",
+  "fi": "Pikakuvake valitulla kuvakkeella, käynnistyy kuten Starten.bat."
+ },
+ "Ordner wählen.": {
+  "en": "Choose folder.",
+  "fi": "Valitse kansio."
+ },
+ "Diesen Punkt löschen.": {
+  "en": "Delete this point.",
+  "fi": "Poista tämä kohta."
+ },
+ "Nächster Punkt.": {
+  "en": "Next point.",
+  "fi": "Seuraava kohta."
+ },
+ "Punkt davor.": {
+  "en": "Previous point.",
+  "fi": "Edellinen kohta."
+ },
+ "Öffnet das Formular des Berichte-Repos im Browser. Dort „Suggestion“ wählen, einfügen und selbst abschicken.": {
+  "en": "Opens the form of the report repo in the browser. Choose “Suggestion” there, paste it and send it yourself.",
+  "fi": "Avaa raporttirepon lomakkeen selaimessa. Valitse siellä ”Suggestion”, liitä teksti ja lähetä se itse."
+ },
+ "Aus diesem Fall ist der Vorschlag entstanden.": {
+  "en": "The suggestion came from this case.",
+  "fi": "Ehdotus syntyi tästä tapauksesta."
+ },
+ "Wie oft stimmen die Funde? Je Modell und Art der Frage.": {
+  "en": "How often are the findings right? By model and kind of question.",
+  "fi": "Kuinka usein löydökset pitävät paikkansa? Mallin ja kysymyslajin mukaan."
+ },
+ "Mehrere Spielstände desselben Spiels: Wer geht bankrott, wem fehlt etwas, wer verliert Schiffe? Nur lesen.": {
+  "en": "Several saves of the same game: who goes bankrupt, who is short of something, who loses ships? Read only.",
+  "fi": "Useita saman pelin tallennuksia: kuka menee konkurssiin, keneltä puuttuu jotain, kuka menettää aluksia? Vain luku."
+ },
+ "Welche Funde gehören zusammen? Ohne KI, angelegt wird erst auf deinen Klick.": {
+  "en": "Which findings belong together? Without AI, nothing is created until you click.",
+  "fi": "Mitkä löydöt kuuluvat yhteen? Ilman tekoälyä, mitään ei luoda ennen napsautustasi."
+ },
+ "Für Funde, die außerhalb von MIDAS geprüft wurden, und für sichere, die kein Fehler sind.": {
+  "en": "For findings that were checked outside MIDAS, and for certain ones that are not a bug.",
+  "fi": "Löydöille, jotka on tarkistettu MIDASin ulkopuolella, ja varmoille, jotka eivät ole vikoja."
+ },
+ "Finden die Regeln die bekannten Fehler wieder, und wie oft liegen sie daneben? Ohne KI.": {
+  "en": "Do the rules find the known bugs again, and how often are they wrong? Without AI.",
+  "fi": "Löytävätkö säännöt tunnetut viat uudelleen, ja kuinka usein ne erehtyvät? Ilman tekoälyä."
+ },
+ "Zwei Fassungen des Grundspiels vergleichen. Danach stehen die Funde hier.": {
+  "en": "Compare two versions of the base game. The findings are here afterwards.",
+  "fi": "Vertaa kahta peruspelin versiota. Löydöt ovat sen jälkeen täällä."
+ },
+ "Wie viele Ratsmitglieder ab Stufe 4 haben keine Unterklasse? Nur lesen.": {
+  "en": "How many council members from level 4 have no subclass? Read only.",
+  "fi": "Kuinka monella neuvoston jäsenellä tasosta 4 alkaen ei ole alaluokkaa? Vain luku."
+ },
+ "Den vorbereiteten Nachtrag ansehen, kopieren oder ins Repo senden.": {
+  "en": "Look at the prepared reply, copy it or send it to the repo.",
+  "fi": "Katso valmisteltua vastausta, kopioi se tai lähetä repoon."
+ },
+ "Einen Punkt nur für dich eintippen.": {
+  "en": "Type in a point only for yourself.",
+  "fi": "Kirjoita kohta vain itsellesi."
+ },
+ "Wer testet gerade welchen Punkt? Punkte nehmen und Ergebnisse senden, immer mit Vorschau.": {
+  "en": "Who is testing which point right now? Take points and send results, always with a preview.",
+  "fi": "Kuka testaa mitäkin kohtaa juuri nyt? Ota kohtia ja lähetä tuloksia, aina esikatselun kanssa."
+ },
+ "Was das Werkzeug gerade zeigt, als Text für eine KI. Vorher siehst du ihn. Verschickt wird nichts.": {
+  "en": "What the tool is showing right now, as text for an AI. You see it first. Nothing is sent.",
+  "fi": "Mitä työkalu näyttää juuri nyt, tekstinä tekoälylle. Näet sen ensin. Mitään ei lähetetä."
+ },
+ "Titel und die drei Felder darunter, nach einer Rückfrage.": {
+  "en": "The title and the three fields below, after asking.",
+  "fi": "Otsikko ja kolme kenttää sen alla, varmistuksen jälkeen."
+ },
+ "Der Schlüssel ist richtig geschrieben und fehlt wirklich. Danach nicht mehr fragen.": {
+  "en": "The key is spelled correctly and really is missing. Do not ask again.",
+  "fi": "Avain on kirjoitettu oikein ja puuttuu todella. Älä kysy uudelleen."
+ },
+ "Dort stehen die wahrscheinlich kaputten Stellen als Karten, für dich, die lokale KI oder Claude.": {
+  "en": "The places that are probably broken are there as cards, for you, the local AI or Claude.",
+  "fi": "Todennäköisesti rikkinäiset kohdat ovat siellä kortteina, sinulle, paikalliselle tekoälylle tai Claudelle."
  }
 }

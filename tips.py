@@ -24,7 +24,8 @@ class Tip:
     def show(self):
         self._job = None
         w = self.widget
-        text = (w.told() if hasattr(w, "told") else "") or self.text      # aibutton.Button: Was fehlt, geht vor
+        import hints                                         # erst hier: hints braucht dieses Modul
+        text = (w.told() if hasattr(w, "told") else "") or hints.text_for(w) or self.text      # aibutton.Button: Was fehlt, geht vor
         if not text:
             return
         p = w.nametowidget(".").pal                          # Farben des gewählten Designs

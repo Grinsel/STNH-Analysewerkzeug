@@ -155,7 +155,7 @@ class ReportPage(stepkeys.StepKeys):
             if name == "Fall":
                 self.btn_fold = ttk.Button(head, style="Small.TButton", command=self._fold)
             if name == PC:
-                self.btn_pc = tip(ttk.Button(head, style="Small.TButton", command=self._fold_pc), "Zugeklappt geht alles genauso mit")
+                self.btn_pc = tip(ttk.Button(head, style="Small.TButton", command=self._fold_pc), "Zugeklappt geht alles genauso mit.")
                 self.btn_pc.pack(side="right")
                 self.lbl_pc = app._wrapped(ttk.Label(head, style="Muted.TLabel"))
                 self.lbl_pc.pack(side="left", fill="x", expand=True, padx=8)
@@ -165,7 +165,7 @@ class ReportPage(stepkeys.StepKeys):
                     continue
                 if key == "tags":
                     line = sheet.cell(key, "Tags", span, least=round(150 * app.scale)).body
-                    tip(ttk.Button(line, text="🏷 Ändern …", style="Small.TButton", command=self.pick_tags), "Welche Tags der Beitrag im Forum bekommt").pack(side="right", padx=(6, 0))
+                    tip(ttk.Button(line, text="🏷 Ändern …", style="Small.TButton", command=self.pick_tags), "Welche Tags der Beitrag im Forum bekommt.").pack(side="right", padx=(6, 0))
                     self.lbl_tags = app._wrapped(ttk.Label(line, text="–"))
                     self.lbl_tags.pack(side="left", fill="x", expand=True)
                     continue
@@ -210,7 +210,7 @@ class ReportPage(stepkeys.StepKeys):
         b.pack(fill="x", pady=2)
         ttk.Button(b, text="Neuester", command=self.add_newest_save).pack(side="left")
         ttk.Button(b, text="Wählen …", command=self.pick_saves).pack(side="left", padx=4)
-        tip(ttk.Button(b, text="✕", width=3, command=lambda: self._remove(self.lst_saves, self.saves)), "Markierte Spielstände entfernen").pack(side="left")
+        tip(ttk.Button(b, text="✕", width=3, command=lambda: self._remove(self.lst_saves, self.saves)), "Markierte Spielstände entfernen.").pack(side="left")
         sh = ttk.Frame(att)
         sh.pack(side="left", fill="both", expand=True)
         ttk.Label(sh, text="Screenshots", style="Head.TLabel").pack(anchor="w")
@@ -220,7 +220,7 @@ class ReportPage(stepkeys.StepKeys):
         b.pack(fill="x", pady=2)
         ttk.Button(b, text="Dateien …", command=self.pick_shots).pack(side="left")
         ttk.Button(b, text="Aus Fehlersuche", command=self.shot_from_bug).pack(side="left", padx=4)
-        tip(ttk.Button(b, text="✕", width=3, command=lambda: self._remove(self.lst_shots, self.shots)), "Markierte Bilder entfernen").pack(side="left")
+        tip(ttk.Button(b, text="✕", width=3, command=lambda: self._remove(self.lst_shots, self.shots)), "Markierte Bilder entfernen.").pack(side="left")
         self._att_row, self.var_upload = att, tk.BooleanVar(value=False)
         self.chk_upload = ttk.Checkbutton(left, variable=self.var_upload, command=self._link_saves)      # nur zu sehen, wenn es etwas zu verweisen gibt
         self.lbl_upload = app._wrapped(ttk.Label(left, style="Muted.TLabel", text="Im verlinkten Spielstand können noch Spielernamen stehen. Dort kann das Werkzeug sie nicht herausnehmen."))
@@ -262,7 +262,7 @@ class ReportPage(stepkeys.StepKeys):
                 lbl.pack(side="left")
             if key == "problem":
                 whole = tip(ttk.Button(head, text="Σ Aus dem ganzen Fall …", command=lambda: digest.to_report(app)),
-                            "Eine KI fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, mit Vorschau")
+                            "Eine KI fasst alle Runden zu Titel, Problem, Ursache, Lösung und Zuständigkeit zusammen, mit Vorschau.")
                 whole.pack(side="right")
                 app.shelf.add(whole)
             t = app._textbox(left, height=2, mono=(key == "fix"))      # Mindesthöhe, bei Platz wachsen sie
@@ -313,14 +313,14 @@ class ReportPage(stepkeys.StepKeys):
         tr.pack(fill="x")
         self.var_full_title = tk.StringVar()
         ttk.Entry(tr, textvariable=self.var_full_title, state="readonly").pack(side="left", fill="x", expand=True)
-        tip(ttk.Button(tr, text="📋", width=3, command=lambda: app.may_send() and app.copy_str(self.var_full_title.get())), "Titel kopieren").pack(side="left", padx=4)
+        tip(ttk.Button(tr, text="📋", width=3, command=lambda: app.may_send() and app.copy_str(self.var_full_title.get())), "Titel kopieren.").pack(side="left", padx=4)
         find = ttk.Label(right, text="Suchwörter für die Duplikat-Suche im Forum", style="Muted.TLabel")
         find.pack(anchor="w", pady=(6, 0))
         sr = ttk.Frame(right)
         sr.pack(fill="x")
         self.var_search = tk.StringVar()
         ttk.Entry(sr, textvariable=self.var_search, state="readonly").pack(side="left", fill="x", expand=True)
-        tip(ttk.Button(sr, text="📋", width=3, command=lambda: app.copy_str(self.var_search.get())), "Suchwörter kopieren").pack(side="left", padx=4)
+        tip(ttk.Button(sr, text="📋", width=3, command=lambda: app.copy_str(self.var_search.get())), "Suchwörter kopieren.").pack(side="left", padx=4)
         hr = ttk.Frame(post)
         hr.loose = True                                      # der Knopf „↗ Forum“ kommt und geht
         hr.pack(fill="x", pady=(8, 2))
@@ -328,7 +328,7 @@ class ReportPage(stepkeys.StepKeys):
         self.lbl_parts = ttk.Label(hr, text="", style="Muted.TLabel")
         self.lbl_parts.pack(side="left", padx=10)
         tip(ttk.Button(hr, text="⧉", width=3, command=lambda: places.mirror(app, self.txt_prev, "own_preview", "Beitrag (Discord-Markdown)")),
-            "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").pack(side="right")
+            "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor.").pack(side="right")
         self.part_btns = ttk.Frame(post)               # eigene Zeile, bricht bei vielen Nachrichten um
         self.part_btns.pack(fill="x", pady=(0, 4))
         self._part_buttons = []
@@ -353,7 +353,7 @@ class ReportPage(stepkeys.StepKeys):
         self.tip_status = tip(self.cmb_status, "")._tip
         self.cmb_status.pack(side="left", padx=4)
         self.cmb_status.bind("<<ComboboxSelected>>", lambda e: self._status_chosen(self.cmb_status.current()))
-        app.btns_talk.append(tip(ttk.Button(cs_row, text=devtalk.button(0), command=app.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten"))
+        app.btns_talk.append(tip(ttk.Button(cs_row, text=devtalk.button(0), command=app.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten."))
         app.btns_talk[-1].pack(side="left", padx=(4, 0))
         lbl = ttk.Label(cs_row, text="Link zum Beitrag:")
         lbl.pack(side="left", padx=(8, 0))
@@ -363,7 +363,7 @@ class ReportPage(stepkeys.StepKeys):
         self.ent_link = ent
         ent.bind("<Return>", lambda e: tellrepo.after_forum(app))
         ent.bind("<FocusOut>", lambda e: self.link_entered())
-        there = tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen")
+        there = tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen.")
         there.pack(side="left")
         app.outlets.add(lbl, ent, there)
         postlink.both_ways(app, there, lambda: self.link)
@@ -372,8 +372,8 @@ class ReportPage(stepkeys.StepKeys):
         about.pack(fill="x", pady=(0, 4))
         fresh = ttk.Frame(about)
         fresh.pack(fill="x")
-        tip(ttk.Checkbutton(fresh, text="Braucht ein neues Spiel", variable=app.var_new_game), "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte").pack(side="left")
-        too = tip(ttk.Checkbutton(fresh, text="Auch ins Berichte-Repo", variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get())), "Nach dem Eintragen des Links mit Enter öffnet sich die Vorschau. Gemeldet wird erst dort")
+        tip(ttk.Checkbutton(fresh, text="Braucht ein neues Spiel", variable=app.var_new_game), "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte.").pack(side="left")
+        too = tip(ttk.Checkbutton(fresh, text="Auch ins Berichte-Repo", variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get())), "Nach dem Eintragen des Links mit Enter öffnet sich die Vorschau. Gemeldet wird erst dort.")
         too.pack(side="right")
         app.outlets.add(too)
         self.lbl_new_game = app._wrapped(ttk.Label(fresh, style="Muted.TLabel"))
@@ -410,9 +410,9 @@ class ReportPage(stepkeys.StepKeys):
         self.row_whose.loose = True
         self.btn_undo = ttk.Button(self.row_repo, text="Vom Bericht lösen …", style="Small.TButton", command=lambda: whose.undo(app))
         self.row_after = ttk.Frame(about)                    # kommt mit dem Melden
-        self.btn_add = tip(ttk.Button(self.row_after, command=lambda: followup.show(app, app.case_id(create=False))), "Neues zu diesem Fall festhalten und weitergeben, ohne den Bericht zu ändern")
+        self.btn_add = tip(ttk.Button(self.row_after, command=lambda: followup.show(app, app.case_id(create=False))), "Neues zu diesem Fall festhalten und weitergeben, ohne den Bericht zu ändern.")
         self.btn_add.pack(side="left")
-        tip(ttk.Button(self.row_after, text=retested.BUTTON, command=lambda: retested.show(app, app.case_id(create=False))), "Ergebnis eines Nachtests festhalten, ohne KI. Der Status ändert sich mit").pack(side="left", padx=(6, 0))
+        tip(ttk.Button(self.row_after, text=retested.BUTTON, command=lambda: retested.show(app, app.case_id(create=False))), "Ergebnis eines Nachtests festhalten, ohne KI. Der Status ändert sich mit.").pack(side="left", padx=(6, 0))
         self.lbl_add = app._wrapped(ttk.Label(self.row_after, style="Muted.TLabel"))
         self.lbl_add.pack(side="left", fill="x", expand=True, padx=8)
         self.status, self._saved_link = cs.STATUS[0], ""
@@ -423,9 +423,9 @@ class ReportPage(stepkeys.StepKeys):
         out = ttk.Frame(frame)
         out.pack(fill="x", pady=(4, 0))
         self.btn_pack = tip(ttk.Button(out, text="📦  Paket-Ordner erstellen und öffnen", style="Accent.TButton", command=self.package),
-            "Der Ordner enthält den Text und alle Anhänge")
+            "Der Ordner enthält den Text und alle Anhänge.")
         self.btn_pack.pack(side="left", fill="x", expand=True)
-        self.btn_out = tip(ttk.Button(out, text="🌐  Ins Berichte-Repo melden …", command=lambda: tellrepo.show(app)), "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben")
+        self.btn_out = tip(ttk.Button(out, text="🌐  Ins Berichte-Repo melden …", command=lambda: tellrepo.show(app)), "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben.")
         self.btn_out.pack(side="left", fill="x", expand=True, padx=(6, 0))
         how = app._wrapped(ttk.Label(right, style="Muted.TLabel",
                   text="Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → "
@@ -560,7 +560,7 @@ class ReportPage(stepkeys.StepKeys):
     # ---------- Grafikkarte und Arbeitsspeicher ----------
     def hw_box(self, parent) -> ttk.Checkbutton:
         return tip(ttk.Checkbutton(parent, text="In den Bericht:", variable=self.var_hw, command=self._hw_clicked),
-                   "Bei Abstürzen und Grafikfehlern von selbst angehakt")
+                   "Bei Abstürzen und Grafikfehlern von selbst angehakt.")
 
     def _hw_clicked(self):
         self.hw_own = self.var_hw.get()
@@ -676,7 +676,7 @@ class ReportPage(stepkeys.StepKeys):
         row = ttk.Frame(parent)
         ttk.Button(row, text="💥 Stellaris-Absturz anhängen …", command=self.pick_crash).pack(side="left")
         lbl = ttk.Label(row)
-        drop = tip(ttk.Button(row, text="✕", width=3, command=self.drop_crash), "Absturzbericht aus diesem Fall entfernen")
+        drop = tip(ttk.Button(row, text="✕", width=3, command=self.drop_crash), "Absturzbericht aus diesem Fall entfernen.")
         chk = ttk.Checkbutton(row, text="Es gibt keinen Absturzbericht", variable=self.var_no_crash, command=self._crash_changed)
         self._crash_rows.append((row, after, lbl, drop, chk))
         return row
@@ -2557,7 +2557,7 @@ class NewsPage:
         self.btn_pairs.pack(side="left", padx=(6, 0))
         self.btn_plan = tip(ttk.Button(both, text="✅ In den Testplan übernehmen …", command=self.to_plan, state="disabled"), "")
         self.btn_plan.pack(side="right", padx=(6, 0))
-        self.btn_copy = tip(ttk.Button(both, text="📋 Zusammenfassung …", command=self.copy, state="disabled"), "Kurz und auf Englisch, zum Beispiel für Discord")
+        self.btn_copy = tip(ttk.Button(both, text="📋 Zusammenfassung …", command=self.copy, state="disabled"), "Kurz und auf Englisch, zum Beispiel für Discord.")
         self.btn_copy.pack(side="left", padx=6)
         flow.Wrap(both, app.scale)
         self.row_stand = ttk.Frame(page)                     # nur, wenn eine Seite einen Git-Verlauf hat
@@ -2875,7 +2875,7 @@ class NewsPage:
         self.changes, self.compared = ch, (a, b)
         dev = any(s.key == sides.DEV for s, _ in (a, b))
         self.btn_plan.configure(state="disabled" if dev or not ch else "normal")
-        self.btn_plan._tip.text = whatnext.WHY if dev else "Was zuerst zu testen ist, steht oben. Vorher siehst du alles und wählst aus"
+        self.btn_plan._tip.text = whatnext.WHY if dev else "Was zuerst zu testen ist, steht oben. Vorher siehst du alles und wählst aus."
         old, new = sides.title(*a), sides.title(*b)
         secret = tuple(dict.fromkeys(sides.ENGLISH[s.key] for s, _ in (a, b) if not s.public))
         self.summary = sides.summary(ch, sides.title(*a, True), sides.title(*b, True), reports, secret, only, lambda st: next((e for e, d in pullcase.STATUS.items() if d == st), "reported"))

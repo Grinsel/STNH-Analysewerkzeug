@@ -129,7 +129,7 @@ class BeginnerPage(ttk.Frame):
         ttk.Button(row, text="🖼 Datei …", command=self._pick_image).pack(side="left", padx=6)
         self.var_shot = tk.StringVar()
         ttk.Label(row, textvariable=self.var_shot, style="Muted.TLabel").pack(side="left", padx=6)
-        self.btn_drop = tip(ttk.Button(row, text="✕", width=3, command=self._drop_image), "Letztes Bild entfernen")
+        self.btn_drop = tip(ttk.Button(row, text="✕", width=3, command=self._drop_image), "Letztes Bild entfernen.")
         ttk.Label(p, style="Muted.TLabel", text="Screenshot: im Spiel Win + Shift + S, Bereich wählen, dann hier den linken Knopf.").pack(
             anchor="w", pady=(2, 0))
 

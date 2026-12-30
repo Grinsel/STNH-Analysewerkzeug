@@ -243,9 +243,9 @@ class Settings(tk.Toplevel):
         line = ttk.Frame(side)
         line.pack(fill="x")
         ttk.Label(line, text="Icon").pack(side="left")
-        self.btn_link = tip(ttk.Button(line, text="🔗 Verknüpfung anlegen", style="Small.TButton", command=self._shortcut), "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat")
+        self.btn_link = tip(ttk.Button(line, text="🔗 Verknüpfung anlegen", style="Small.TButton", command=self._shortcut), "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat.")
         low = ttk.Frame(page)                                # ganz unten, neben der Rückmeldung: Oben wäre das Fenster damit zu breit
-        self.btn_pin = tip(ttk.Button(low, text=pinwin.BUTTON, style="Small.TButton", command=lambda: pinwin.Window(app, self)), "Legt eine Verknüpfung ins Startmenü und zeigt dir Schritt für Schritt, wie du sie anheftest. Den letzten Klick erlaubt Windows keinem Programm")
+        self.btn_pin = tip(ttk.Button(low, text=pinwin.BUTTON, style="Small.TButton", command=lambda: pinwin.Window(app, self)), "Legt eine Verknüpfung ins Startmenü und zeigt dir Schritt für Schritt, wie du sie anheftest. Den letzten Klick erlaubt Windows keinem Programm.")
         if sys.platform == "win32":
             self.btn_link.pack(side="right")                 # in derselben Zeile, sonst passt das Fenster bei 1080 Zeilen und 150 % nicht mehr
             self.btn_pin.pack(side="right", anchor="n", padx=(12, 0))
@@ -290,7 +290,7 @@ class Settings(tk.Toplevel):
             e = ttk.Entry(table, textvariable=var, width=50)
             e.log_name = text
             e.grid(row=n, column=2, sticky="we")
-            tip(ttk.Button(table, text="…", width=3, command=lambda k=key: self.pick(k)), "Ordner wählen").grid(row=n, column=3, padx=(6, 0))
+            tip(ttk.Button(table, text="…", width=3, command=lambda k=key: self.pick(k)), "Ordner wählen.").grid(row=n, column=3, padx=(6, 0))
             for ev in ("<Return>", "<FocusOut>"):
                 e.bind(ev, lambda _, k=key: self.apply(k))
             self.rows[key] = (var, mark, sub)
@@ -448,7 +448,7 @@ class Settings(tk.Toplevel):
         ttk.Button(row, text="Speichern", command=lambda: self._cloud_key(p)).pack(side="left")
         drop = ttk.Button(row, text="Schlüssel löschen", style="Stop.TButton", command=lambda: self._cloud_drop(p))
         drop.pack(side="left", padx=(6, 0))
-        tip(ttk.Button(row, text="↗ Schlüssel holen", command=lambda: webbrowser.open(p.key_page)), "Öffnet die Seite des Anbieters im Browser. Mit dem Google-Konto anmelden, „Create API key“ wählen und den Schlüssel hierher kopieren").pack(side="left", padx=(6, 0))
+        tip(ttk.Button(row, text="↗ Schlüssel holen", command=lambda: webbrowser.open(p.key_page)), "Öffnet die Seite des Anbieters im Browser. Mit dem Google-Konto anmelden, „Create API key“ wählen und den Schlüssel hierher kopieren.").pack(side="left", padx=(6, 0))
         row = ttk.Frame(place)
         row.pack(fill="x", pady=(6, 0))
         ttk.Label(row, text="Modell:").pack(side="left")
@@ -580,7 +580,7 @@ class Settings(tk.Toplevel):
         for w in self.nicks.winfo_children():
             w.destroy()
         for name in got:
-            b = tip(ttk.Button(self.nicks, text=f"{name}  ✕", style="Small.TButton", command=lambda n=name: self._drop_nick(n)), "Diesen Namen wieder herausnehmen")
+            b = tip(ttk.Button(self.nicks, text=f"{name}  ✕", style="Small.TButton", command=lambda n=name: self._drop_nick(n)), "Diesen Namen wieder herausnehmen.")
             b.log_name = "Name aus älteren Berichten"
             b.pack(anchor="e", pady=(4, 0))
         self.nicks.pack(anchor="e") if got else self.nicks.pack_forget()

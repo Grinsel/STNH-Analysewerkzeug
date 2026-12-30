@@ -502,8 +502,8 @@ class Window(tk.Toplevel):
         self.told_me: list[Answer] = []
         bar = ttk.Frame(self.pages[3])
         bar.pack(side="bottom", fill="x", pady=(8, 0))
-        self.btn_hear = tip(ttk.Button(bar, text="💬 In den Verlauf legen", style="Accent.TButton", command=self.hear, state="disabled"), "In den Verlauf mit dem Entwickler am Fall. Der Status ändert sich dadurch nicht")
-        self.btn_skip = tip(ttk.Button(bar, text="Nicht nötig", command=lambda: self.heard([a.id for a in self.picked()]), state="disabled"), "Der Kommentar kommt hier nicht wieder. Im Repo bleibt er stehen")
+        self.btn_hear = tip(ttk.Button(bar, text="💬 In den Verlauf legen", style="Accent.TButton", command=self.hear, state="disabled"), "In den Verlauf mit dem Entwickler am Fall. Der Status ändert sich dadurch nicht.")
+        self.btn_skip = tip(ttk.Button(bar, text="Nicht nötig", command=lambda: self.heard([a.id for a in self.picked()]), state="disabled"), "Der Kommentar kommt hier nicht wieder. Im Repo bleibt er stehen.")
         self.btn_there = ttk.Button(bar, text="↗ Bericht", command=lambda: self.app.report_page.show_post(pullcase.address(self.picked()[0].row)), state="disabled")
         self.btn_hear.pack(side="left", padx=(0, 6))
         self.btn_skip.pack(side="left")

@@ -135,7 +135,7 @@ class Panel(ttk.Frame):
             line.pack(fill="x")
             for name in t["like"]:
                 ttk.Button(line, text=name, style="Small.TButton", command=lambda w=t["word"], n=name: self.take(w, n, self.var_desc.get())).pack(side="left", padx=(0, 4))
-            tip(ttk.Button(line, text="stimmt so", style="Small.TButton", command=lambda w=t["word"]: self.leave(w)), "Der Schlüssel ist richtig geschrieben und fehlt wirklich. Danach nicht mehr fragen").pack(side="left")
+            tip(ttk.Button(line, text="stimmt so", style="Small.TButton", command=lambda w=t["word"]: self.leave(w)), "Der Schlüssel ist richtig geschrieben und fehlt wirklich. Danach nicht mehr fragen.").pack(side="left")
         if any(t["like"] for t in found):
             ttk.Checkbutton(self, text="beim Übernehmen auch in Beschreibung und Auftrag ändern", variable=self.var_desc).pack(anchor="w")
         return True

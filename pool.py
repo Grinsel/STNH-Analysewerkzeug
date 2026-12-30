@@ -240,7 +240,7 @@ class Window(signwin.Signing, tk.Toplevel):
         self.var_new = tk.BooleanVar(self, False)
         ttk.Checkbutton(top, text="Noch nicht von mir getestet", variable=self.var_new, command=self.fill).pack(side="left", padx=(12, 0))
         ttk.Button(top, text="↻ Neu laden", command=self.load).pack(side="right")
-        self.btn_point = tip(ttk.Button(top, text="🌐 Punkt für andere Tester …", command=self.new_point), "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text")
+        self.btn_point = tip(ttk.Button(top, text="🌐 Punkt für andere Tester …", command=self.new_point), "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text.")
         self.btn_point.pack(side="right", padx=(0, 6))
         self.tree = app._tree(f, (("no", "Nr.", 60, False), ("title", "Punkt", 330, True), ("empire", "Reich", 130, True), ("plan", "Plan", 60, False), ("report", "Bericht", 80, False), ("state", "Stand", 150, False), ("who", "Testet gerade", 170, True), ("results", "Ergebnisse", 190, True)), name="pool", picks=("plan", "state", "empire"), count=True)
         self.tree.log_ids = True

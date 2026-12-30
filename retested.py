@@ -148,8 +148,8 @@ class Row:
         self.cmb = ttk.Combobox(f, textvariable=self.var_map, values=win.app.report_page.MAPS, width=24)
         self.chk = ttk.Checkbutton(f, text="in einem neuen Spiel", variable=self.var_new, command=win.follow)
         self.picks = [ttk.Radiobutton(f, text=text, value=v, variable=self.var_works, command=win.follow) for text, v in (("✓ Ist behoben", "yes"), ("✗ Problem ist weiterhin vorhanden", "no"))]
-        self.btn = tip(ttk.Button(f, text="✕", width=3, command=lambda: win.less(self)), "Diese Karte weglassen")
-        f.add(tip(ttk.Label(f, text="Karte:"), "Leer lassen, wenn die Karte egal ist"), self.cmb)
+        self.btn = tip(ttk.Button(f, text="✕", width=3, command=lambda: win.less(self)), "Diese Karte weglassen.")
+        f.add(tip(ttk.Label(f, text="Karte:"), "Leer lassen, wenn die Karte egal ist."), self.cmb)
         for w in (self.chk, *self.picks, self.btn):
             f.add(w)
         self.var_map.trace_add("write", lambda *_: win.follow())
@@ -222,7 +222,7 @@ class Window(followup.Out):
         app = self.app
         line = ttk.Frame(f)
         line.pack(side="bottom", fill="x", pady=(8, 0))
-        self.btn_put = tip(ttk.Button(line, text="✓ Eintragen", command=self.record), "Hält das Ergebnis am Fall fest und ändert den Status. Kopieren und Senden tragen es ebenfalls ein")
+        self.btn_put = tip(ttk.Button(line, text="✓ Eintragen", command=self.record), "Hält das Ergebnis am Fall fest und ändert den Status. Kopieren und Senden tragen es ebenfalls ein.")
         self.btn_put.pack(side="right", anchor="n")
         if self.other:
             ttk.Button(line, text="Das ist ein anderer Fehler", command=self.another).pack(side="right", anchor="n", padx=6)
