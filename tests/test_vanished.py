@@ -224,12 +224,12 @@ class InTheTool(AppCase):
         self.assertEqual([bool(b.winfo_manager()) for b in (*page.btns_there, page.btn_undo)], [False, True, True])
         account = mock.Mock(login="Tester")
         w = followup.Window(app, f.stem, account)
-        with mock.patch.object(type(w), "text", lambda s: "Neu"), mock.patch.object(type(w), "keep", lambda s: True), mock.patch.object(followup.messagebox, "askyesno", return_value=True):
+        with mock.patch.object(type(w), "text", lambda s: "Neu"), mock.patch.object(type(w), "keep", lambda s: True), mock.patch.object(followup.messagebox, "askyesno", lambda title, *a, **k: title == "Vom Bericht lösen"):
             w.send()
         account.comment.assert_not_called()
         self.assertEqual(str(w.lbl.cget("text")), v.WHY)
         w.destroy()
-        with mock.patch.object(whose.messagebox, "askyesno", return_value=True):
+        with mock.patch.object(whose.messagebox, "askyesno", lambda title, *a, **k: title == "Vom Bericht lösen"):
             page.btn_undo.invoke()
         self.assertEqual((app._report, page._saved_link, page.status), ("", POST, "gemeldet"))
 
