@@ -15163,10 +15163,6 @@
   "en": "My lists",
   "fi": "Omat listat"
  },
- "Die Übersicht deiner Listen zeigen oder einklappen": {
-  "en": "Show or fold the overview of your lists",
-  "fi": "Näytä tai piilota listojesi yleiskuva"
- },
  "Testlisten als .txt oder .md, die hier liegen, stehen von selbst in der Übersicht": {
   "en": "Test lists saved here as .txt or .md show up in the overview by themselves",
   "fi": "Tänne tallennetut testilistat (.txt tai .md) näkyvät yleiskuvassa itsestään"
@@ -15230,10 +15226,6 @@
  "Die Datei ließ sich nicht in den Ordner „testplaene“ kopieren: {}": {
   "en": "The file could not be copied to the folder “testplaene”: {}",
   "fi": "Tiedostoa ei voitu kopioida kansioon ”testplaene”: {}"
- },
- "Keine Liste ist angehakt. Tippe unter „Meine Listen“ auf eine Zeile, dann stehen ihre Punkte hier.": {
-  "en": "No list is ticked. Tap a row under “My lists”, then its points show up here.",
-  "fi": "Yhtään listaa ei ole valittu. Napauta riviä kohdassa ”Omat listat”, niin sen kohdat näkyvät täällä."
  },
  "Alle Punkte dieser Listen wieder auf „offen“ stellen und ihre Notizen leeren? Betroffen: {}.\n\n{}\n\nDer jetzige Stand wird vorher gesichert. Schon angelegte Entwürfe bleiben, wie sie sind.": {
   "en": "Set all points of these lists back to “open” and clear their notes? Affected: {}.\n\n{}\n\nThe current state is backed up first. Drafts already created stay as they are.",
@@ -15858,5 +15850,37 @@
  "Inzwischen testet das auch jemand anderes. Zwei Ergebnisse schaden nicht:": {
   "en": "Someone else is testing this too by now. Two results do no harm:",
   "fi": "Joku muukin testaa tätä nyt. Kahdesta tuloksesta ei ole haittaa:"
+ },
+ "Hier wählst du, welche deiner Listen in der Tabelle stehen, und holst neue dazu.": {
+  "en": "Choose here which of your lists are in the table, and add new ones.",
+  "fi": "Valitse tästä, mitkä listasi ovat taulukossa, ja lisää uusia."
+ },
+ "1 Liste": {
+  "en": "1 list",
+  "fi": "1 lista"
+ },
+ "{} von {} Listen": {
+  "en": "{} of {} lists",
+  "fi": "{}/{} listaa"
+ },
+ "Keine Liste ist angehakt. Oben unter „📋 … Listen“ wählst du aus, welche Punkte hier stehen.": {
+  "en": "No list is ticked. At the top, under “📋 … lists”, you choose which points show up here.",
+  "fi": "Yhtään listaa ei ole valittu. Ylhäällä kohdassa ”📋 … listaa” valitset, mitkä kohdat näkyvät täällä."
+ },
+ "Nimmt alle Haken weg. Gelöscht wird nichts.": {
+  "en": "Removes all ticks. Nothing is deleted.",
+  "fi": "Poistaa kaikki valinnat. Mitään ei poisteta."
+ },
+ "Setzt bei allen Listen den Haken.": {
+  "en": "Ticks all lists.",
+  "fi": "Valitsee kaikki listat."
+ },
+ "Zeigt nur Listen, in deren Namen das vorkommt.": {
+  "en": "Shows only lists whose name contains this.",
+  "fi": "Näyttää vain listat, joiden nimessä tämä esiintyy."
+ },
+ "Klappt die Auswahl zu. Die Haken gelten sofort und bleiben gemerkt.": {
+  "en": "Closes the selection. The ticks apply at once and are remembered.",
+  "fi": "Sulkee valinnan. Valinnat ovat voimassa heti ja ne muistetaan."
  }
 }

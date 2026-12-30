@@ -380,7 +380,7 @@ class Window(tk.Toplevel):
 
         more = ttk.Frame(f)
         more.pack(fill="x", pady=(0, 8))
-        self.btn_lists = tip(ttk.Button(more, command=self.fold), "Die Übersicht deiner Listen zeigen oder einklappen")
+        self.btn_lists = tip(ttk.Button(more, command=self.fold), "Hier wählst du, welche deiner Listen in der Tabelle stehen, und holst neue dazu.")
         self.btn_lists.pack(side="left")
         self.btn_give = tip(ttk.Button(more, text="🌐 Punkt für andere Tester …", command=self.give), "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text")
         self.btn_give.pack(side="right")
@@ -402,14 +402,10 @@ class Window(tk.Toplevel):
         info = ttk.Label(f, textvariable=self.var_info, style="Muted.TLabel")
         info.pack(side="bottom", anchor="w", pady=(6, 0))
         self.fixed = (top, more, info)
-        # Ganz außen „Meine Listen“ und der Rest, im breiten Fenster nebeneinander
-        self.side = {across: ttk.PanedWindow(f, orient="horizontal" if across else "vertical", style="Wide.TPanedwindow") for across in (False, True)}
-        self.panel, self.rest, self.across, self.open = planlists.Panel(f, self), ttk.Frame(f), None, None
-        self.held_side = {across: panes.Panes(pan, s, {self.panel: lambda across=across: self._least_panel(across), self.rest: lambda across=across: self._least_rest(across)},
-                                              lambda room, across=across: [self._panel_size(room, across)] if self.open else [], lambda across=across: self._panel_moved(across), lambda across=across: self._forget(self.LISTS[across])) for across, pan in self.side.items()}
-        # Darin Tabelle und Punkt, im hohen Fenster untereinander, im breiten nebeneinander. Innen Beschreibung und Notiz, sie rollen, wenn beides nicht mehr passt
-        self.outer = {wide: ttk.PanedWindow(self.rest, orient="horizontal" if wide else "vertical", style="Wide.TPanedwindow") for wide in (False, True)}
-        upper, self.scroll = ttk.Frame(self.rest), flow.Scroll(self.rest, s)
+        self.panel = planlists.Panel(self, self)             # klappt über der Tabelle auf
+        # Außen Tabelle und Punkt, im hohen Fenster untereinander, im breiten nebeneinander. Innen Beschreibung und Notiz, sie rollen, wenn beides nicht mehr passt
+        self.outer = {wide: ttk.PanedWindow(f, orient="horizontal" if wide else "vertical", style="Wide.TPanedwindow") for wide in (False, True)}
+        upper, self.scroll = ttk.Frame(f), flow.Scroll(f, s)
         inner = self.inner = ttk.PanedWindow(self.scroll.body, orient="vertical", style="Wide.TPanedwindow")
         inner.pack(fill="both", expand=True)
         lower, below = ttk.Frame(inner), ttk.Frame(inner)
@@ -432,6 +428,7 @@ class Window(tk.Toplevel):
         self.tree = app._tree(upper, (("title", "Punkt", 340, True), ("case", "Fall", 150, True), ("state", "Stand", 130, False)), sort=False, wide=False)      # schmal am Bildschirmrand soll „Stand“ zu sehen bleiben
         self.tree.configure(selectmode="browse", style="Touch.Treeview")
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._chosen())
+        self.tree.bind("<Configure>", self._columns, add="+")
         self.tree.table.extra = self._menu
         head = ttk.Frame(lower)
         head.pack(fill="x", pady=(8, 4))
@@ -457,7 +454,6 @@ class Window(tk.Toplevel):
         for w in (f, *self.fixed, head, about):
             w.bind("<Configure>", lambda e: self._fit_soon(), add="+")
         self.box = f
-        self._split(False, False)
         self._lay(False)
         self._buttons(False, False)
 
@@ -467,7 +463,7 @@ class Window(tk.Toplevel):
         self.bind("<Configure>", lambda e: e.widget is self and self._moved())
         self.bind("<FocusIn>", lambda e: e.widget is self and self.panel.look_again())
         self.protocol("WM_DELETE_WINDOW", self.close)
-        self.bind("<Escape>", lambda e: self.close())        # die Notiz ist dann schon gespeichert
+        self.bind("<Escape>", lambda e: self.panel.shut() if self.panel.open else self.close())        # die Notiz ist dann schon gespeichert
         self.set_top()
         app.apply_theme()
         self._last_file()
@@ -522,9 +518,7 @@ class Window(tk.Toplevel):
 
     # ---------- Aufteilung ----------
     LIST = {False: "testplan_list", True: "testplan_wide"}   # gemerkte Größe der Liste: Höhe, wenn sie oben steht, Breite, wenn sie links steht
-    LISTS = {False: "testplan_lists", True: "testplan_lists_wide"}      # dasselbe für „Meine Listen“
     WIDE = 1000                                              # ab dieser Breite steht die Tabelle links vom Punkt, bei Vergrößerung 1
-    ACROSS = 860                                             # und ab dieser stehen „Meine Listen“ links davon
 
     def _row(self) -> int:
         return int(ttk.Style(self).lookup("Touch.Treeview", "rowheight") or 36)
@@ -541,6 +535,15 @@ class Window(tk.Toplevel):
         if wide:
             return int(400 * self.app.scale)
         return min(self._least_body(), self.held[wide].room() - self.held[wide].thick() - self._least_list(wide))
+
+    def _columns(self, e):
+        """„Stand“ bleibt immer ganz zu sehen. Tk lässt die Spalten nach dem Öffnen breiter, als Platz ist."""
+        state = int(130 * self.app.scale)
+        rest = max(2 * int(60 * self.app.scale), e.width - state - 4)
+        case = min(int(260 * self.app.scale), rest * 3 // 10)
+        for col, wide in (("state", state), ("case", case), ("title", rest - case)):
+            if int(self.tree.column(col, "width")) != wide:
+                self.tree.column(col, width=wide)
 
     @staticmethod
     def _lines(t: tk.Text, n: int) -> int:
@@ -580,64 +583,20 @@ class Window(tk.Toplevel):
             self.app.save_cfg()
 
     # „Meine Listen“
-    def _least_panel(self, across: bool, rows: int = 2) -> int:
-        """Die Knöpfe und zwei Zeilen, nebeneinander die Breite. Ist es eng, eine."""
-        if across:
-            return int(250 * self.app.scale)
-        row = int(ttk.Style(self).lookup("Lists.Treeview", "rowheight") or 52)
-        high = lambda n: self.panel.bar.winfo_reqheight() + 4 + self.panel.tree.master.winfo_reqheight() - (int(str(self.panel.tree.cget("height"))) - n) * row
-        held = self.held_side[across]
-        return high(min(rows, max(1, self.panel.rows()))) if held.room() - held.thick() - high(rows) >= self._least_rest(across) + self._row() else high(1)
-
-    def _least_rest(self, across: bool) -> int:
-        """Eine Zeile der Tabelle und ein Stück vom Punkt, der rollt dann."""
-        if across:
-            return int(430 * self.app.scale)
-        held = self.held[bool(self.wide)]
-        return self.tree.master.winfo_reqheight() - (int(str(self.tree.cget("height"))) - 1) * self._row() + held.thick() + int(90 * self.app.scale)
-
-    def _panel_size(self, room: int, across: bool) -> int:
-        if kept := self._kept(self.LISTS[across], self._least_panel(across)):
-            return kept
-        if across:
-            return min(int(380 * self.app.scale), room * 2 // 5)
-        row = int(ttk.Style(self).lookup("Lists.Treeview", "rowheight") or 52)
-        return min(self._least_panel(False) + max(0, min(self.panel.rows(), 5) - 2) * row, room * 3 // 10)
-
-    def _panel_moved(self, across: bool):
-        self._option(self.LISTS[across], round((self.panel.winfo_width() if across else self.panel.winfo_height()) / self.app.scale))
-
-    def _unfolded(self) -> bool:
-        """Mit einer einzigen Liste gibt es nichts auszuwählen, dann stört die Übersicht nicht. Wer sie auf- oder zuklappt, behält es so."""
-        want = self.app.cfg.get("testplan_lists_open")
-        return want if isinstance(want, bool) else self.panel.rows() != 1
-
     def fold(self):
-        self._option("testplan_lists_open", not self._unfolded())
-        self._told_lists()
-        self._fit_soon()
+        self.panel.shut() if self.panel.open else self.panel.show(self.btn_lists)
 
     def _told_lists(self):
-        n, on = len(self.plan.lists), len(self.plan.shown())
-        self.btn_lists.configure(text=("▾ " if self._unfolded() else "▸ ") + tr("Meine Listen") + (" · " + tr(f"{on} von {n}") if n else ""))
-
-    def _split(self, open_: bool, across: bool):
-        """„Meine Listen“ links, darüber oder eingeklappt."""
-        if (open_, across) == (self.open, self.across):
-            return
-        self.open, self.across = open_, across
-        old, new = self.side[not across], self.side[across]
-        for pan in (old, new):
-            for w in (self.panel, self.rest):
-                if str(w) in map(str, pan.panes()):
-                    pan.forget(w)
-        old.pack_forget()
-        if open_:
-            new.add(self.panel, weight=0)
-        new.add(self.rest, weight=1)
-        for w in (self.panel, self.rest):
-            w.lift()
-        new.pack(fill="both", expand=True)
+        """„2 von 6 Listen · Undine, Handel ▾“. Passen nicht alle Namen hin, stehen die ersten da."""
+        on, n = self.plan.shown(), len(self.plan.lists)
+        names, text = [tr(x["name"]) for x in on], ""
+        for k, name in enumerate(names):
+            more = ", ".join((text, name)) if text else name
+            if len(more) > 44:
+                text = f"{text or name[:40] + ' …'} +{len(names) - max(1, k)}" if len(names) > max(1, k) else text or name[:40] + " …"
+                break
+            text = more
+        self.btn_lists.configure(text="📋 " + (tr("1 Liste" if n == 1 else f"{len(on)} von {n} Listen") if n else tr("Listen")) + (f" · {text}" if text else "") + "  ▾")
 
     def _lay(self, wide: bool):
         """Tabelle und Punkt nebeneinander oder untereinander."""
@@ -702,23 +661,18 @@ class Window(tk.Toplevel):
         if not self.winfo_exists() or self.box.winfo_height() <= 1 or not self.box.winfo_ismapped():
             return
         s, wide_, high = self.app.scale, self.box.winfo_width(), self.box.winfo_height()
-        side = self.held_side[True]
-        self._split(self._unfolded(), self._unfolded() and wide_ >= self.ACROSS * s and wide_ > high)
-        rest = wide_ - (self._panel_size(wide_ - 24, True) + side.thick() if self.open and self.across else 0)
-        self._lay(rest >= self.WIDE * s and rest > high * 1.15)
+        self._lay(wide_ >= self.WIDE * s and wide_ > high * 1.15)
+        self.panel.follow()
         body = self._least_body()
         if int(str(self.inner.cget("height"))) != body:
             self.inner.configure(height=body)                # so hoch ist der rollbare Teil wenigstens
         held = self.held[self.wide]
         full = self._least_list(False) if held.room() <= 1 else self.tree.master.winfo_reqheight() - (int(str(self.tree.cget("height"))) - 3) * self._row()
         need = max(full, body) if self.wide else full + held.thick() + body
-        if self.open and not self.across:
-            need += self._least_panel(False) + self.held_side[False].thick()
         room = high - 24 - sum(w.winfo_height() for w in self.fixed) - 22 - 10
         ways = ((True, False), (False, False)) if self.wide else ((False, False), (True, False))
         ways = [w for w in (*ways, (True, True), (False, True)) if not w[0] or 4 * (self._button_size(w[1])[0] + 6) <= wide_ - 24]      # in einer Reihe nur, wenn kein Wort abgeschnitten wird
         self._buttons(*next((w for w in ways if room - self._button_height(*w) >= need), min(ways, key=lambda w: self._button_height(*w))))
-        self.held_side[self.across].soon()
         held.soon()
         self.held_note.soon()
 
@@ -762,7 +716,7 @@ class Window(tk.Toplevel):
         points = self.plan.active()
         done = sum(p["state"] not in TODO for p in points)
         self.var_info.set(f"{done} von {len(points)} geprüft, {sum(p['state'] == BUG for p in points)} mit Fehler." if points else
-                          "Keine Liste ist angehakt. Tippe unter „Meine Listen“ auf eine Zeile, dann stehen ihre Punkte hier." if self.plan.points else
+                          "Keine Liste ist angehakt. Oben unter „📋 … Listen“ wählst du aus, welche Punkte hier stehen." if self.plan.points else
                           "Noch leer. Trage einen Punkt ein oder lies eine Textdatei ein, zum Beispiel mit Zeilen wie „[ ] 1.2 Handel“.")
 
     @staticmethod

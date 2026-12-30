@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.293.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Testplan: Die Listen stehen in einer Auswahl zum Aufklappen, mit „Alle“, „Keine“ und ab acht Listen einem Suchfeld. Die Tabelle hat dadurch das ganze Fenster.",
+   "Testplan: Die Spalte „Stand“ ist immer ganz zu sehen."
+  ],
+  "en": [
+   "Test plan: the lists are in a fold-out selection, with “All”, “None” and a search field from eight lists on. This gives the table the whole window.",
+   "Test plan: the status column is always fully visible."
+  ],
+  "fi": [
+   "Testisuunnitelma: listat ovat avattavassa valikossa, jossa on ”Kaikki”, ”Ei mitään” ja kahdeksasta listasta alkaen hakukenttä. Taulukko saa näin koko ikkunan.",
+   "Testisuunnitelma: tilasarake näkyy aina kokonaan."
+  ]
+ },
+ {
   "version": "1.292.0",
   "datum": "30.12.2026",
   "de": [

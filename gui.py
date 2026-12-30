@@ -133,7 +133,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.292.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.293.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1091,7 +1091,7 @@ class App(tk.Tk):
 
     def reset_look(self):
         """Farbe, Form, Icon, Größe und Fensterplätze wie beim ersten Start. Alles andere bleibt."""
-        for key in ("zoom", "testplan_window", "testplan_scale", "testplan_zoomed", "testplan_monitor", "testplan_note", "testplan_list", "testplan_wide", "testplan_lists", "testplan_lists_wide", "testplan_lists_open", "tab_widths"):
+        for key in ("zoom", "testplan_window", "testplan_scale", "testplan_zoomed", "testplan_monitor", "testplan_note", "testplan_list", "testplan_wide", "tab_widths"):
             self.cfg.pop(key, None)
         if isinstance(self.cfg.get("windows"), dict):
             self.cfg["windows"].clear()                      # dasselbe Verzeichnis, offene Fenster schreiben weiter hinein

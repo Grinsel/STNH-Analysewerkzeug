@@ -3,7 +3,7 @@ Die Listen im Testplan: Jeder Punkt gehört zu genau einer, und nur die Punkte d
 
   Lists   Listen anlegen, finden, aufräumen und einen Testplan von früher aufteilen (gehört zu testplan.Plan)
   bring   Datei in den Ordner „testplaene“ holen, ohne dort etwas zu überschreiben
-  Panel   „Meine Listen“: eine Zeile je Liste, dazu die Dateien im Ordner, die noch nicht geladen sind
+  Panel   „Meine Listen“ zum Aufklappen: eine Zeile je Liste, dazu die Dateien im Ordner, die noch nicht geladen sind
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ import online
 import tables
 import touch
 from lang import tr
-from tips import tip
+from tips import Tip, tip
 
 FILE, PLAN, NEWS, OWN, OLD = "file", "plan", "news", "own", "old"
 FOLDER, ASIDE = "testplaene", "_alt"             # ASIDE: darin liegt, was ein neuer Stand derselben Datei abgelöst hat
@@ -191,14 +191,26 @@ def tick(img: tk.PhotoImage, size: int, on: str, ink: str) -> None:
 
 
 class Panel(ttk.Frame):
-    """win: testplan.Window"""
+    """win: testplan.Window. Sie liegt über der Tabelle und bleibt beim Anhaken offen. Zu geht sie mit „Fertig“, Esc oder einem Klick daneben."""
+    MANY = 8                                     # ab so vielen Listen gibt es ein Suchfeld
 
     def __init__(self, parent, win):
-        super().__init__(parent)
-        self.win, self.app = win, win.app
+        super().__init__(parent, padding=2, style="Grip.TFrame")      # der Rand hebt sie von der Tabelle darunter ab
+        self.win, self.app, self.open, self.at = win, win.app, False, None
         app, s = win.app, win.app.scale
-        self._boxes, self._look, self._seen = {}, None, ()
-        self.bar = ttk.Frame(self)
+        self._boxes, self._look, self._seen, self._named = {}, None, (), ""
+        f = ttk.Frame(self, padding=8)
+        f.pack(fill="both", expand=True)
+        top = ttk.Frame(f)
+        top.pack(fill="x", pady=(0, 6))
+        tip(ttk.Button(top, text="Keine", command=lambda: self.all(False)), "Nimmt alle Haken weg. Gelöscht wird nichts.").pack(side="right")
+        tip(ttk.Button(top, text="Alle", command=lambda: self.all(True)), "Setzt bei allen Listen den Haken.").pack(side="right", padx=6)
+        ttk.Label(top, text="Meine Listen", style="Head.TLabel").pack(side="left")
+        self.var = tk.StringVar(self)
+        self.find = tip(ttk.Entry(top, textvariable=self.var, width=18), "Zeigt nur Listen, in deren Namen das vorkommt.")
+        self.find.log_name = "Liste suchen"
+        self.var.trace_add("write", lambda *_: self.fill())
+        self.bar = ttk.Frame(f)
         self.bar.pack(side="bottom", fill="x", pady=(4, 0))
         ttk.Button(self.bar, text="Aus Datei …", command=win.choose_file).pack(side="left", padx=(0, 6))
         tip(ttk.Button(self.bar, text="📂 Ordner öffnen", command=self.open_folder), "Testlisten als .txt oder .md, die hier liegen, stehen von selbst in der Übersicht").pack(side="left", padx=(0, 6))
@@ -209,8 +221,9 @@ class Panel(ttk.Frame):
         self.btn_more.menu.configure(postcommand=lambda: self.fill_menu(self.btn_more.menu))
         self.btn_more.configure(menu=self.btn_more.menu)
         tip(self.btn_more, "Die markierte Liste umbenennen oder entfernen").pack(side="left")
+        tip(ttk.Button(self.bar, text="Fertig", style="Accent.TButton", command=self.shut), "Klappt die Auswahl zu. Die Haken gelten sofort und bleiben gemerkt.").pack(side="right")
         flow.Wrap(self.bar, s)
-        self.tree = app._tree(self, (("name", "Liste", 200, True), ("n", "Geprüft", 118, False)), sort=False, wide=False, name="plan-lists")
+        self.tree = app._tree(f, (("name", "Liste", 200, True), ("n", "Geprüft", 118, False)), sort=False, wide=False, name="plan-lists")
         self.tree.configure(show="tree", selectmode="browse", style="Lists.Treeview", height=3)
         self.tree.column("#0", width=int(46 * s), minwidth=int(46 * s), stretch=False)
         self.tree.log_ids = True                             # Namen von Listen sind getippter Text
@@ -219,6 +232,54 @@ class Panel(ttk.Frame):
         self.tree.bind("<Return>", lambda e: self.toggle(self.one()) or "break")
         self.tree.bind("<Button-3>", self.popup)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look_more())
+        self._tip = Tip(self.tree, "")                       # lange Namen stehen ganz darin
+        self.tree.bind("<Motion>", self._over, add="+")
+        win.bind("<ButtonPress-1>", self._beside, add="+")
+
+    # ---------- Auf und zu ----------
+    def show(self, below: tk.Misc):
+        self.open, self.at = True, below
+        self.fill()
+        self.follow()
+        self.lift()
+        self.tree.focus_set()
+
+    def shut(self):
+        self.open = False
+        self.place_forget()
+
+    def follow(self):
+        """So breit wie nötig, höchstens so groß wie das Fenster. Danach rollt die Liste."""
+        if not self.open:
+            return
+        s, win = self.app.scale, self.win
+        x, y = self.at.winfo_rootx() - win.winfo_rootx(), self.at.winfo_rooty() - win.winfo_rooty() + self.at.winfo_height() + int(4 * s)
+        row = int(ttk.Style(self).lookup("Lists.Treeview", "rowheight") or 52)
+        self.tree.configure(height=max(2, min(self.rows(), 9, max(2, (win.winfo_height() - y - self.winfo_reqheight() + int(str(self.tree.cget("height"))) * row - int(12 * s)) // row))))
+        self.update_idletasks()
+        self.place(x=x, y=y, width=min(int(640 * s), win.winfo_width() - x - int(12 * s)), height=min(self.winfo_reqheight(), win.winfo_height() - y - int(8 * s)))
+
+    def _beside(self, e):
+        """Ein Klick daneben klappt zu. Der auf den Knopf darüber tut das schon selbst."""
+        if self.open and isinstance(e.widget, tk.Misc) and e.widget.winfo_toplevel() is self.win and not str(e.widget).startswith(str(self)) and e.widget is not self.at:
+            self.shut()
+
+    def _over(self, e):
+        row = self.tree.identify_row(e.y)
+        name = self.tree.set(row, "name") if row else ""
+        if name != self._named:
+            self._named = name
+            self._tip.hide()
+            self._tip.text = name
+            if name:
+                self._tip._wait()
+
+    def all(self, on: bool):
+        self.win.keep_note()
+        for x in self.win.plan.lists:
+            x["on"] = on
+        if self.win.save():
+            self.win.fill()
 
     @property
     def folder(self) -> Path:
@@ -245,16 +306,22 @@ class Panel(ttk.Frame):
 
     def fill(self) -> None:
         t, plan = self.tree, self.win.plan
-        chosen, at = t.selection(), t.yview()[0]
+        chosen, at, want = t.selection(), t.yview()[0], self.var.get().strip().lower()
+        many = len(plan.lists) + len(self.fresh()) >= self.MANY or bool(want)
+        self.find.pack(side="left", fill="x", expand=True, padx=(12, 12)) if many else self.find.pack_forget()
         self._seen = self.signature()
         t.delete(*t.get_children())
         self.paint()
         for x in plan.lists:
+            if want and want not in tr(x["name"]).lower():
+                continue
             points = plan.inside(x)
             done = sum(p["state"] not in self.win.TODO for p in points)
             t.insert("", "end", iid=x["id"], image=self._boxes[x["on"]], tags=("on" if x["on"] else "off",),
                      values=(f"{tr(x['name'])}\n{self.about(x, points)}", "↻ " + tr("neuer Stand") if self.newer(x) else tr(f"{done} von {len(points)}")))
         for f in self.fresh():
+            if want and want not in f.name.lower():
+                continue
             t.insert("", "end", iid="file:" + f.name, image=self._boxes[False], tags=("off",), values=(f"{f.name}\n{tr('noch nicht geladen')}", tr("neu")))
         t.selection_set([i for i in chosen if t.exists(i)])
         t.yview_moveto(at)

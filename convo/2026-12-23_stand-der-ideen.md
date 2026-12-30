@@ -383,6 +383,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G294 | „Noch aktuell?“: Bericht gegen die eigene Fassung prüfen, einzeln oder alle offenen | 1.290.0 |
 | G295 | Abgleichen: Übersicht in drei Blöcken, neuere Stände mit einem Klick, letzter gemeinsamer Stand | 1.291.0 |
 | G296 | Testpool: mehrere Tester am selben Punkt mit Namen und Ergebnissen | 1.292.0 |
+| G297 | Testplan: Listen als Aufklapp-Auswahl mit Suche | 1.293.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

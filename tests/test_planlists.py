@@ -189,6 +189,8 @@ class Overview(AppCase):
         self.win.geometry(f"{int(wide * s)}x{int(high * s)}")
         self.win.deiconify()
         self.settle()
+        self.panel.show(self.win.btn_lists)
+        self.settle()
 
     def tap(self, row, col="name"):
         x, y, w, h = self.panel.tree.bbox(row, col)
@@ -341,20 +343,63 @@ class Overview(AppCase):
         win._menu(m, p["id"])
         self.assertIsNone(m.index("end"))                                                      # der ist schon bei allen
 
-    def test_folds_by_itself_with_one_list_and_as_the_tester_likes(self):
-        self.both()
+    def test_the_choice_opens_over_the_table_and_stays_until_done(self):
+        borg, undine = self.both()
+        win, p = self.win, self.panel
+        self.assertEqual((p.open, win.btn_lists.cget("text")), (False, "📋 2 von 2 Listen · Borg, Undine  ▾"))
         self.open_at(700, 900)
-        self.assertTrue(self.panel.winfo_viewable())
-        self.win.btn_lists.invoke()
+        self.assertTrue(p.winfo_viewable())
+        self.tap(borg["id"])
+        self.assertTrue(p.open and p.winfo_viewable())                                         # bleibt beim Anhaken offen
+        self.assertEqual(win.btn_lists.cget("text"), "📋 1 von 2 Listen · Undine  ▾")
+        next(b for b in p.bar.winfo_children() if b.cget("text") == "Fertig").invoke()
         self.settle()
-        self.assertEqual((self.panel.winfo_viewable(), self.app.cfg["testplan_lists_open"], self.win.btn_lists.cget("text")), (0, False, "▸ Meine Listen · 2 von 2"))
-        self.app.cfg.pop("testplan_lists_open")
-        for n in ("Borg", "Undine"):
-            (self.folder / f"{n}.txt").unlink()
-        self.win.plan.drop(self.win.plan.lists[0])
-        self.win.fill()
+        self.assertFalse(p.open or p.winfo_viewable())
+        win.btn_lists.invoke()
         self.settle()
-        self.assertFalse(self.panel.winfo_viewable())
+        win.note.event_generate("<ButtonPress-1>", x=5, y=5)                                    # daneben
+        self.assertFalse(p.open)
+        p.show(win.btn_lists)
+        win.event_generate("<Escape>")
+        self.app.update()
+        self.assertEqual((p.open, win.winfo_exists()), (False, 1))                              # Esc schließt erst die Auswahl, nicht das Fenster
+
+    def test_all_none_and_a_search_with_many(self):
+        self.both()
+        win, p = self.win, self.panel
+        p.all(False)
+        self.assertEqual((self.titles(), len(win.plan.points)), ([], 3))
+        p.all(True)
+        self.assertEqual(len(self.titles()), 3)
+        self.assertFalse(p.find.winfo_manager())
+        for n in range(8):
+            win.plan.add(title=f"Punkt {n}", plan=str(n), head=f"Plan {n}: Ein sehr langer Name für einen Testplan, Nummer {n}")
+        win.save()
+        win.fill()
+        self.open_at(700, 900)
+        self.assertTrue(p.find.winfo_manager())
+        p.var.set("nummer 3")
+        self.assertEqual(len(p.tree.get_children()), 1)
+        p.var.set("")
+        self.assertIn("+", win.btn_lists.cget("text"))                                          # nicht alle Namen passen hin
+        self.assertLessEqual(p.winfo_y() + p.winfo_height(), win.winfo_height())
+        row = win.plan.lists[-1]["id"]
+        p.tree.see(row)
+        self.app.update()
+        x, y, w, h = p.tree.bbox(row, "name")
+        p._over(mock.Mock(x=x + 5, y=y + 5))
+        self.assertIn("Nummer 7", p._tip.text)                                                  # der ganze Name im Hinweis
+
+    def test_the_state_of_a_point_is_never_cut_off(self):
+        self.both()
+        win = self.win
+        for wide in (1500, 700, 1500, 1010, 560):
+            self.open_at(wide, 700)
+            self.panel.shut()
+            self.settle()
+            used = sum(int(win.tree.column(c, "width")) for c in win.tree["columns"])
+            self.assertLessEqual(used, win.tree.winfo_width() + 2, wide)
+            self.assertGreaterEqual(int(win.tree.column("state", "width")), int(130 * self.app.scale) - 1)
 
     def drag(self, held, by):
         pan, at = held.pan, held.at()[0] + held.thick() // 2
@@ -366,30 +411,23 @@ class Overview(AppCase):
         ev("<ButtonRelease-1>", by)
         self.settle()
 
-    def test_both_borders_hold_in_every_shape(self):
-        """Schmal stehen die Listen über den Punkten, breit links davon. Kein Teil lässt sich ganz zuziehen."""
+    def test_the_choice_fits_into_every_window(self):
+        """Schmal und breit: nichts ragt hinaus, und die Grenze darunter hält."""
         self.both()
-        win, s = self.win, self.app.scale
-        for size, across in (((560, 860), False), ((980, 720), True)):
+        win, s, p = self.win, self.app.scale, self.panel
+        for size in ((560, 860), (980, 720), (1500, 800)):
             self.open_at(*size)
-            self.assertEqual(win.across, across)
-            side, outer = win.held_side[across], win.held[win.wide]
-            self.assertGreaterEqual(side.thick(), int(20 * s))                                # mit dem Finger zu greifen
-            for held in (side, outer):
-                for by in (3000, -3000):
-                    self.drag(held, by)
-                    part = (lambda w: w.winfo_width()) if across else (lambda w: w.winfo_height())
-                    self.assertGreaterEqual(part(self.panel) + 2, win._least_panel(across, 1), (size, by))
-                    self.assertGreaterEqual(win.tree.master.winfo_height(), 1.5 * win._row(), (size, by))      # Überschrift und eine Zeile
-                    self.assertGreaterEqual(win.scroll.winfo_height(), int(60 * s), (size, by))
-                    for w in (*win.buttons.values(), *self.panel.bar.winfo_children()):
-                        self.assertTrue(w.winfo_viewable(), (size, by))
-                        self.assertLessEqual(w.winfo_rooty() + w.winfo_height(), win.winfo_rooty() + win.winfo_height() + 1, (size, by))
-            self.drag(side, 40)
-            self.assertIn(win.LISTS[across], self.app.cfg)
-            side._which = None
-            side.usual()
-            self.assertNotIn(win.LISTS[across], self.app.cfg)
+            for w in (*p.bar.winfo_children(), p.tree):
+                self.assertTrue(w.winfo_viewable(), size)
+                self.assertLessEqual(w.winfo_rooty() + w.winfo_height(), win.winfo_rooty() + win.winfo_height() + 1, size)
+                self.assertLessEqual(w.winfo_rootx() + w.winfo_width(), win.winfo_rootx() + win.winfo_width() + 1, size)
+            p.shut()
+            held = win.held[win.wide]
+            self.assertGreaterEqual(held.thick(), int(20 * s))                                  # mit dem Finger zu greifen
+            for by in (3000, -3000):
+                self.drag(held, by)
+                self.assertGreaterEqual(win.tree.master.winfo_height(), 1.5 * win._row(), (size, by))
+                self.assertGreaterEqual(win.scroll.winfo_height(), int(60 * s), (size, by))
 
 
 class Large(AppCase):
@@ -407,7 +445,7 @@ class Large(AppCase):
         self.assertEqual(self.app.scale, 2.472)
 
     settle, open_at, both, drag = Overview.settle, Overview.open_at, Overview.both, Overview.drag
-    test_both_borders_hold_in_every_shape = Overview.test_both_borders_hold_in_every_shape
+    test_the_choice_fits_into_every_window = Overview.test_the_choice_fits_into_every_window
 
 
 if __name__ == "__main__":
