@@ -1,5 +1,6 @@
 """
 Benutzt der Tester Discord? Die Einstellung „Discord benutzen“, Vorgabe an. Das ist die einzige Stelle, die es entscheidet.
+Solange er den Haken nicht selbst gesetzt hat, gilt der gemeinsame Schalter der Entwickler (settings.json im Berichte-Repo, zuletzt gelesener Stand).
 
   discord  True, solange sie an ist
   use      umschalten: andere Texte (WORDS), und alles in app.outlets kommt oder geht
@@ -12,6 +13,7 @@ from __future__ import annotations
 import lang
 
 KEY = "use_discord"
+OWN, ALL = "discord_own", "discord_for_all"      # hat der Tester den Haken selbst gesetzt? Und was gilt für alle, True, False oder noch nie gelesen
 PLACE, APP, BROWSER = "discord_place", "app", "browser"      # Einstellung: wo Beiträge aufgehen
 _on = True
 
@@ -76,5 +78,14 @@ def use(on: bool) -> None:
     lang.swap({} if on else WORDS)
 
 
+def chosen(cfg: dict) -> bool:
+    """Eigene Wahl. Wer Discord schon abgeschaltet hatte, bevor es den gemeinsamen Schalter gab, hat sie getroffen."""
+    return cfg.get(OWN) is True or cfg.get(KEY, True) is False
+
+
+def wanted(cfg: dict) -> bool:
+    return cfg.get(KEY, True) is not False if chosen(cfg) else cfg.get(ALL) is not False
+
+
 def start(cfg: dict) -> None:
-    use(cfg.get(KEY, True) is not False)
+    use(wanted(cfg))

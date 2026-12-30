@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.275.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Die Entwickler können Discord jetzt für alle zugleich abschalten oder wieder einschalten. Das Werkzeug liest das mit, wenn es ohnehin nach neuen Berichten sieht, und sagt es einmal oben im Fenster.",
+   "Hast du „Discord benutzen“ selbst gesetzt, gilt weiter deine Wahl. Ist die Angabe nicht zu lesen, bleibt alles, wie es ist. Links bleiben immer."
+  ],
+  "en": [
+   "The developers can now switch Discord off or on for everyone at once. The tool reads this while it looks for new reports anyway, and tells you once at the top of the window.",
+   "If you have set “Use Discord” yourself, your choice still counts. If the setting cannot be read, everything stays as it is. Links always stay."
+  ],
+  "fi": [
+   "Kehittäjät voivat nyt poistaa Discordin käytöstä tai ottaa sen käyttöön kaikille yhtä aikaa. Työkalu lukee tämän samalla, kun se muutenkin katsoo uusia raportteja, ja kertoo siitä kerran ikkunan yläreunassa.",
+   "Jos olet itse valinnut ”Käytä Discordia” -asetuksen, valintasi pätee edelleen. Jos tietoa ei voi lukea, kaikki pysyy ennallaan. Linkit säilyvät aina."
+  ]
+ },
+ {
   "version": "1.274.0",
   "datum": "30.12.2026",
   "de": [

@@ -551,6 +551,7 @@ class Settings(tk.Toplevel):
         self.every = autosync.Choice(self.item(page, "Danach wieder nachsehen, alle", "Während einer Analyse wartet das Werkzeug damit. In deine Fälle kommt erst etwas, wenn du auf „🔄 Abgleichen“ klickst."), app)
         self.every.pack()
         self.var_discord = self._switch(page, "Discord benutzen", "Aus: Gemeldet wird nur noch im Berichte-Repo, und niemand fragt nach einem Link. Vorhandene Links bleiben in deinen Fällen.", outlets.KEY, command=lambda: app.use_discord(bool(self.var_discord.get())))
+        self.var_discord.set(outlets.discord())              # ohne eigene Wahl gilt der gemeinsame Schalter
         self.cmb_place = self._box(self.item(page, "Beiträge öffnen in", "Ein Rechtsklick auf den Knopf lässt dir jedes Mal die Wahl."), 18, lambda i: app.set_option(outlets.PLACE, (outlets.APP, outlets.BROWSER)[i]))
         self.cmb_place.log_name = "Beiträge öffnen in"
         place = self.item(page, "Dein Name in älteren Berichten", "So heißt du in Berichten, die aus Discord übernommen sind. Mehrere Namen sind möglich, sie gehen nirgends hinaus.")
@@ -724,6 +725,7 @@ class Settings(tk.Toplevel):
         self._cloud_show()
         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
         self.cmb_archive.current(self.app.cfg.get("archive") == "show")
+        self.var_discord.set(outlets.discord())              # der gemeinsame Schalter kann sich ändern, während das Fenster offen ist
         self.cmb_place.configure(values=[tr("Discord-App"), tr("Browser")])
         self.cmb_place.current(int(self.app.cfg.get(outlets.PLACE) == outlets.BROWSER))
         for which, b in self.btn_icons.items():

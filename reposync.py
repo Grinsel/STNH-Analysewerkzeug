@@ -305,9 +305,12 @@ def fetch() -> tuple[list[dict], str]:
     return rows, when
 
 
-def editions_known(app, get=online.versions) -> None:
-    """Welche Versionen sind veröffentlicht? Still, neben dem Abgleich. Klappt es nicht, gilt die Liste vom letzten Mal."""
+def editions_known(app, get=online.versions, switch=online.discord_wanted) -> None:
+    """Welche Versionen sind veröffentlicht, und wird Discord noch benutzt? Still, neben dem Abgleich. Klappt es nicht, gilt das vom letzten Mal."""
     def work():
+        there = switch()
+        if there is not None:
+            app.q.put(("callback", lambda: app.discord_for_all(there)))
         try:
             got = get()
         except online.NotThere:

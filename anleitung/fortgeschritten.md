@@ -166,7 +166,9 @@ Auf den Discord-Server der Mod kommst du mit der Einladung [discord.gg/pdg](http
 
 **Langer Bericht: kurzer Beitrag, Rest als Datei**: Passt der Bericht nicht in eine Nachricht, kommt eine gekürzte Fassung in den Beitrag und der volle Text als `report_details.md` in den Anhang. Die Kurzfassung bleibt immer ganz, gekürzt werden nur Problem und Ursache. Eine lange Lösung steht im Anhang, der Beitrag verweist darauf. Ohne Haken wird in mehrere Nachrichten geteilt.
 
-**Discord benutzen** unter **⚙ Einstellungen** → **Meldungen** schaltet das alles ab. Gemeldet wird dann nur noch im [Berichte-Repo](#10-berichte-repo), auch Nachmeldungen und Nachtests. Links, die schon in deinen Fällen stehen, bleiben.
+**Discord benutzen** unter **⚙ Einstellungen** → **Meldungen** schaltet das alles ab. Gemeldet wird dann nur noch im [Berichte-Repo](#10-berichte-repo), auch Nachmeldungen und Nachtests. Links, die schon in deinen Fällen stehen, bleiben. Auch die Entwickler können Discord für alle abschalten, das steht dann einmal oben im Fenster. Hast du den Haken selbst gesetzt, gilt deine Wahl.
+
+Tut die Discord-App beim Öffnen eines Beitrags nichts, klicke mit der rechten Maustaste auf den Knopf und wähle **↗ Im Browser öffnen**. Für immer stellst du das in den Einstellungen bei **Beiträge öffnen in** um.
 
 ## 5. Log-Fehler
 

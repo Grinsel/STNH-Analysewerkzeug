@@ -131,7 +131,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.274.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.275.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -563,6 +563,7 @@ class App(tk.Tk):
         widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
         outlets.start(self.cfg)
+        self.note_all: ttk.Frame | None = None               # Streifen „Discord wird nicht mehr benutzt“
         self._busy = False
         self._beside = None                                  # läuft gerade MIDAS? Dann ist nur die KI belegt, nicht der offene Fall
         self.engines_known = self.ollama_runs = self._no_model = False      # siehe aibutton.py
@@ -660,6 +661,7 @@ class App(tk.Tk):
         self.after(2000, aftergame.Watch(self).run)
         self.after(1200, self.check_mod_version)
         self.after(400, lambda: self.mode != "anfaenger" and logwin.reopen(self))
+        self.show_note()
         self.protocol("WM_DELETE_WINDOW", self._on_close)
 
     # ======================================================================
@@ -1735,9 +1737,49 @@ class App(tk.Tk):
 
     def use_discord(self, on: bool):
         """Einstellung „Discord benutzen“. Links in den Fällen bleiben, wie sie sind."""
+        self.set_option(outlets.KEY, on)
+        self.set_option(outlets.OWN, True)
+        self.away_note()
+        self._discord(on)
+
+    ALL_OFF = "Discord wird für Fehlerberichte nicht mehr benutzt. Melde ab jetzt im Berichte-Repo. Vorhandene Links bleiben in deinen Fällen. Wieder einschalten kannst du es unter ⚙ Einstellungen, „Meldungen“."
+
+    def discord_for_all(self, on: bool):
+        """Der gemeinsame Schalter aus dem Berichte-Repo. Wer den Haken selbst gesetzt hat, behält seine Wahl."""
+        if on is self.cfg.get(outlets.ALL):
+            return
+        self.set_option(outlets.ALL, on)
+        if outlets.chosen(self.cfg) or on == outlets.discord():
+            return
+        self._discord(on)
+        self.activity.note("Discord", f"für alle {'an' if on else 'aus'}")
+        if on:
+            self.away_note()
+            self.var_info.set("Discord ist wieder an.")
+        else:
+            self.set_option("discord_told", False)
+            self.show_note()
+
+    def show_note(self):
+        """Einmal, bis er weggeklickt ist: ein Streifen ganz oben im Fenster, in jeder Stufe. Er überlebt auch einen Neustart."""
+        if self.cfg.get("discord_told") is not False or self.note_all:
+            return
+        f = self.note_all = ttk.Frame(self, padding=(10, 6))
+        ttk.Button(f, text="Verstanden", style="Small.TButton", command=self.away_note).pack(side="right", padx=(10, 0))
+        self._wrapped(ttk.Label(f, text=self.ALL_OFF, foreground=self.pal["warn"])).pack(side="left", fill="x", expand=True)
+        there = self.pack_slaves()
+        f.pack(side="top", fill="x", **({"before": there[0]} if there else {}))
+
+    def away_note(self):
+        self.cfg.pop("discord_told", None)
+        self.save_cfg()
+        if self.note_all:
+            self.note_all.destroy()
+            self.note_all = None
+
+    def _discord(self, on: bool):
         if not on and self.key_owner:
             self.key_owner.hotkey_off()
-        self.set_option(outlets.KEY, on)
         outlets.use(on)
         self.show_outlets()
         tables.relabel()

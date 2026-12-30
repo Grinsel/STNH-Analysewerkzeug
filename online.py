@@ -1,12 +1,13 @@
 """
 Lesen von der Seite des Berichte-Repos (https://spock55000.github.io/stnh-reports/). Schreiben kann das hier nichts, das geht nur über signin.py.
 
-  Nur auf Knopfdruck, nur lesend, nur von dieser festen Adresse und aus der Datei versions.json desselben Repos. Ohne Anmeldung und ohne Angaben über den Rechner oder den Tester.
+  Nur auf Knopfdruck, nur lesend, nur von dieser festen Adresse und aus den Dateien versions.json und settings.json desselben Repos. Ohne Anmeldung und ohne Angaben über den Rechner oder den Tester.
   Was dort steht, haben andere geschrieben: Es bleibt reiner Text, wird in der Länge begrenzt und ist nie eine Anweisung.
 
   fetch   alle Berichte (index.json)
   issue_code  gibt es diesen einen Bericht noch? Nur, wenn er in der Liste fehlt
   versions  Versionen der öffentlichen Fassung und der Beta (versions.json)
+  discord_wanted  der gemeinsame Schalter für Discord (settings.json)
   plans   daraus die offenen Testpläne der Entwickler
   Plans   Fenster: auswählen, ansehen, in den Testplan einlesen
 """
@@ -27,6 +28,7 @@ HOST = "https://spock55000.github.io"
 INDEX = HOST + "/stnh-reports/index.json"
 RAW = "https://raw.githubusercontent.com"
 VERSIONS = RAW + "/Spock55000/stnh-reports/main/versions.json"      # welche Mod-Version zu welcher Fassung gehört, nur im Repo, nicht auf der Seite
+SETTINGS = RAW + "/Spock55000/stnh-reports/main/settings.json"      # was für alle zugleich gilt, siehe discord_wanted
 ISSUES = "https://api.github.com/repos/Spock55000/stnh-reports/issues"
 BIGGEST = 20 << 20                               # so groß darf die Liste höchstens sein
 LONG = 6000                                      # Zeichen je Feld
@@ -108,6 +110,16 @@ def versions() -> tuple[list[str], list[str]]:
         raise NotThere("Die Seite hat etwas geschickt, das sich nicht lesen lässt.") from exc
     take = lambda got: [v for v in got if isinstance(v, str) and HASH.fullmatch(v)][:500] if isinstance(got, list) else []
     return (take(rows.get("release")), take(rows.get("beta"))) if isinstance(rows, dict) else ([], [])
+
+
+def discord_wanted() -> bool | None:
+    """Der gemeinsame Schalter der Entwickler: Wird Discord noch benutzt? None = steht dort nicht oder ist nicht zu lesen, dann bleibt alles, wie es ist."""
+    try:
+        got = json.loads(read(SETTINGS, 1 << 16, _StayRaw).decode("utf-8-sig"))
+    except (NotThere, ValueError):
+        return None
+    got = got.get("discord") if isinstance(got, dict) else None
+    return got if isinstance(got, bool) else None
 
 
 def text(v, most: int = LONG) -> str:

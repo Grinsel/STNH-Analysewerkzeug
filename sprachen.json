@@ -15054,5 +15054,17 @@
  "Ein Rechtsklick auf den Knopf lässt dir jedes Mal die Wahl.": {
   "en": "A right-click on the button lets you choose each time.",
   "fi": "Painikkeen napsautus hiiren oikealla antaa valita joka kerta."
+ },
+ "Discord wird für Fehlerberichte nicht mehr benutzt. Melde ab jetzt im Berichte-Repo. Vorhandene Links bleiben in deinen Fällen. Wieder einschalten kannst du es unter ⚙ Einstellungen, „Meldungen“.": {
+  "en": "Discord is no longer used for bug reports. From now on, please report in the report repo. Existing links stay in your cases. You can switch it back on under ⚙ Settings, “Messages”.",
+  "fi": "Discordia ei enää käytetä vikaraportteihin. Ilmoita tästä lähtien raporttivarastossa. Olemassa olevat linkit pysyvät tapauksissasi. Voit ottaa sen takaisin käyttöön kohdassa ⚙ Asetukset, ”Viestit”."
+ },
+ "Discord ist wieder an.": {
+  "en": "Discord is on again.",
+  "fi": "Discord on taas käytössä."
+ },
+ "Verstanden": {
+  "en": "Got it",
+  "fi": "Selvä"
  }
 }
