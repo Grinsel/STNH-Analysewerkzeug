@@ -43,7 +43,7 @@ class Window(signwin.Signing, tk.Toplevel):
         self.checks, self.by_hand, self.pictures, self._job = "", False, [], None
         self.title("Problem mit A.R.G.U.S. melden")
         places.remember(app, self, "trouble", (int(900 * s), int(780 * s)))
-        self.minsize(int(640 * s), int(600 * s))
+        self.minsize(int(640 * s), int(640 * s))
         kept = app.cfg.get(DRAFT)
         kept = kept if isinstance(kept, dict) else {}
         f = ttk.Frame(self, padding=14)
@@ -57,8 +57,6 @@ class Window(signwin.Signing, tk.Toplevel):
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.changed())
         self.cmb.pack(side="left", padx=8)
         self.btn_trace = ttk.Button(row, text="Debug-Verlauf öffnen", style="Small.TButton", command=lambda: logwin.trace(app))
-        self.btn_empty = tip(ttk.Button(row, text="Felder leeren", style="Small.TButton", command=self.empty), "Titel und die drei Felder darunter, nach einer Rückfrage")
-        self.btn_empty.pack(side="left")
         self.btn_trace.pack(side="right", padx=(6, 0))
         tip(ttk.Button(row, text="🤖 Zustand für eine KI kopieren …", style="Small.TButton", command=self.for_ai), "Was das Werkzeug gerade zeigt, als Text für eine KI. Vorher siehst du ihn. Verschickt wird nichts").pack(side="right")
         row = ttk.Frame(f)
@@ -66,6 +64,8 @@ class Window(signwin.Signing, tk.Toplevel):
         ttk.Label(row, text="Titel").pack(side="left")
         self.own_title = str(kept.get("title") or "")        # leer: Das Werkzeug schreibt ihn aus Art und „Was ist passiert?“
         self.var_title = tk.StringVar(self, self.own_title)
+        self.btn_empty = tip(ttk.Button(row, text="Felder leeren", style="Small.TButton", command=self.empty), "Titel und die drei Felder darunter, nach einer Rückfrage")
+        self.btn_empty.pack(side="right", padx=(8, 0))
         self.ent = ttk.Entry(row, textvariable=self.var_title)
         self.ent.pack(side="left", fill="x", expand=True, padx=(8, 0))
         for event in ("<KeyRelease>", "<<Paste>>", "<<Cut>>"):
