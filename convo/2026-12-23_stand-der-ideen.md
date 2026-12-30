@@ -356,6 +356,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G251 | Testpool: Punkte nehmen, zurückgeben, Ergebnisse senden (`pool.py`) | 1.264.0 |
 | G260 | Anleitungen und Übersetzungen für die Runden 33 und 34 nachgezogen | 1.265.0 |
 | G261 | Zweiter Rundgang als Testnutzer, Kleines behoben | 1.266.0 |
+| G270 | Absturz im Anfänger-Modus ohne Discord (Issue #323) | 1.266.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

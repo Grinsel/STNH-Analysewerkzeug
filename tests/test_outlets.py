@@ -58,6 +58,19 @@ class Words(unittest.TestCase):
         self.assertTrue(followup.is_open({"forum": False, "repo": False}, POST))
 
 
+class Anchors(unittest.TestCase):
+    def test_nothing_hangs_on_what_can_be_hidden(self):
+        """pack(after=…) und pack(before=…) scheitern, wenn das andere Teil gerade ausgeblendet ist (Issue #323)."""
+        may = {"devtalk.py hint", "pages.py chk_upload"}     # beide kommen in derselben Funktion unmittelbar davor
+        bad = []
+        for f in sorted(Path(outlets.__file__).parent.glob("*.py")):
+            s = f.read_text(encoding="utf-8")
+            for name in sorted(set(re.findall(r"\b(?:after|before)=(?:self\.)?(\w+)(?=[,)])", s)) - {"None", "self"}):
+                if re.search(rf"\b{name}\.pack_forget\(|(?:shelf|outlets)\.add\([^\n]*\b{name}\b|with_forum[^\n]*\b{name}\b", s):
+                    bad.append(f"{f.name} {name}")
+        self.assertEqual(set(bad), may)
+
+
 class InTheTool(AppCase):
     def setUp(self):
         super().setUp()

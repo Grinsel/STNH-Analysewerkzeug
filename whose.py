@@ -109,7 +109,7 @@ class Row(ttk.Frame):
     """Kommt nur, wenn der offene Fall auf einen fremden Bericht zeigt."""
 
     def __init__(self, parent, app, after, wrap: int = 0, corrected=lambda: None):
-        """after: Zeile, unter der sie steht. corrected: danach, wenn der Link falsch war"""
+        """after: Zeile, unter der sie steht. Sie muss immer da sein, auch ohne Discord und in jeder Stufe. corrected: danach, wenn der Link falsch war"""
         super().__init__(parent)
         self.app, self.place, self.corrected, self.shown = app, after, corrected, None
         self.lbl = ttk.Label(self, justify="left", foreground=app.pal["warn"])

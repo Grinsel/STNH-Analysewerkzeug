@@ -9,6 +9,7 @@ from unittest import mock
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import cases as cs  # noqa: E402
+import outlets  # noqa: E402
 import pullcase  # noqa: E402
 import signin  # noqa: E402
 import statuspush  # noqa: E402
@@ -203,6 +204,36 @@ class InTheTool(AppCase):
         app.beginner.row_whose.btns[whose.WRONG].invoke()
         self.assertFalse(app.beginner.row_whose.winfo_manager())
         self.assertEqual(app.report_page.link, "")
+
+    def test_the_question_comes_with_and_without_discord(self):
+        """Issue #323: Ohne Discord hing die Zeile an einem ausgeblendeten Feld, und das Werkzeug stürzte ab."""
+        app = self.app
+        self.addCleanup(outlets.use, True)
+        self.know()
+        app._report, app._sent = URL + "73", True
+        for on in (True, False, True):
+            app.use_discord(on)
+            for mode in ("anfaenger", "fortgeschritten", "experte", "anfaenger"):
+                app.set_mode(mode)
+                for known in (True, False, True):            # kommt, geht, kommt
+                    app.repo.links = {}
+                    if known:
+                        self.know()
+                    if mode == "anfaenger":
+                        for step in range(4):
+                            app.beginner.go(step)
+                            app.beginner._tick()
+                        row = app.beginner.row_whose
+                    else:
+                        app.report_page._repo_shown = ()
+                        app.report_page.show_after()
+                        row = app.report_page.row_whose
+                    self.assertEqual(bool(row.winfo_manager()), known, (on, mode))
+        b = app.beginner
+        app.use_discord(False)
+        b._tick()
+        there = b.row_whose.master.pack_slaves()
+        self.assertLess(there.index(b.row_whose), there.index(b.btn_tell))      # über dem Knopf zum Melden
 
     def test_another_link_drops_the_old_report(self):
         app, r = self.app, self.app.report_page

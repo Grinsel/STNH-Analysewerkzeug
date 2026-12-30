@@ -235,7 +235,9 @@ class BeginnerPage(ttk.Frame):
         self.lbl_link = ttk.Label(p, justify="left", wraplength=wrap)      # direkt am Feld: Was fehlt, und wie sieht ein richtiger aus?
         self.lbl_link.pack(anchor="w", pady=(2, 0))
         self.with_forum += [row, self.lbl_link]
-        self.row_whose = whose.Row(p, app, self.lbl_link, wrap=wrap, corrected=ent.focus_set)
+        spot = ttk.Frame(p)                                  # Platz für die Frage. Bleibt auch ohne Discord stehen, die Zeilen darüber nicht
+        spot.pack(fill="x")
+        self.row_whose = whose.Row(p, app, spot, wrap=wrap, corrected=ent.focus_set)
         r.var_link.trace_add("write", lambda *_: self.lbl_link.configure(text=""))
         self.chk_repo = ttk.Checkbutton(p, text=tellrepo.TOO, variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get()))
         self.chk_repo.pack(anchor="w", pady=(10, 0))

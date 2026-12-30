@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.266.1",
+  "datum": "30.12.2026",
+  "de": [
+   "Behoben: Im Anfänger-Modus stürzte das Werkzeug ab, wenn Discord ausgeschaltet war und der offene Fall zu einem fremden Bericht gehörte. Die Frage dazu erscheint jetzt auch ohne Discord."
+  ],
+  "en": [
+   "Fixed: in beginner mode the tool crashed when Discord was switched off and the open case belonged to someone else's report. The question about it now appears without Discord, too."
+  ],
+  "fi": [
+   "Korjattu: aloittelijatilassa työkalu kaatui, kun Discord oli pois päältä ja avoin tapaus kuului jonkun toisen raporttiin. Kysymys näkyy nyt myös ilman Discordia."
+  ]
+ },
+ {
   "version": "1.266.0",
   "datum": "30.12.2026",
   "de": [
