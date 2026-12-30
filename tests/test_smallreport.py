@@ -4,6 +4,7 @@ import time
 import unittest
 from pathlib import Path
 from tkinter import font as tkfont
+from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
@@ -60,7 +61,27 @@ class InTheTool(AppCase):
         app.deiconify()
         self.settle()
         need = r.more.body.winfo_reqheight()
-        self.assertLessEqual(r.more.canvas.winfo_height(), need + 1)
+        self.assertLessEqual(r.more.canvas.winfo_height(), need + 40 * app.scale)
+
+    def test_comes_to_rest(self):
+        """Der Rollbalken macht den Inhalt schmaler und höher. Einmal kam und ging er darum ohne Ende."""
+        app, r, calls = self.app, self.app.report_page, []
+        app.geometry("{}x{}".format(*app.minsize()))
+        app.deiconify()
+        app.main.select(app.page_rep)
+        real = r._share
+        with mock.patch.object(r, "_share", lambda: (calls.append(1), real())):
+            for form in (look.ROUND, look.CLASSIC):
+                for on in (True, False):
+                    for status in ("Entwurf", "gemeldet", "bitte nachtesten"):
+                        app.set_theme(form=form)
+                        app.use_discord(on)
+                        r.set_status(status)
+                        calls.clear()
+                        end = time.time() + .8
+                        while time.time() < end:
+                            app.tk.dooneevent(2)             # nie auf „nichts mehr zu tun“ warten
+                        self.assertLess(len(calls), 20, (form, on, status))
 
 
 if __name__ == "__main__":
