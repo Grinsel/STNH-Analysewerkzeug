@@ -37,6 +37,7 @@ import modnews
 import nature
 import newgame
 import outlets
+import postlink
 import panes
 import proof
 import places
@@ -362,6 +363,8 @@ class ReportPage(stepkeys.StepKeys):
         there = tip(ttk.Button(cs_row, text="↗", width=3, command=self.open_link), "Beitrag in Discord öffnen")
         there.pack(side="left")
         app.outlets.add(lbl, ent, there)
+        postlink.both_ways(app, there, lambda: self.link)
+        postlink.both_ways(app, self.btn_forum, self.forum_link)
         about = ttk.Frame(right)                             # eigener Rahmen: Die Reihen darin dürfen kommen und gehen
         about.pack(fill="x", pady=(0, 4))
         fresh = ttk.Frame(about)
@@ -396,6 +399,7 @@ class ReportPage(stepkeys.StepKeys):
         self.lbl_repo = app._wrapped(ttk.Label(self.row_repo))
         self.btn_repo = ttk.Button(self.row_repo, text="🌐 Vorschau und melden …", style="Small.TButton", command=lambda: tellrepo.show(app))
         self.btns_there = [ttk.Button(self.row_repo, text=text, style="Small.TButton", command=command) for text, command in (("↗ Bericht", self.open_report), ("↗ Forum", self.open_link))]
+        postlink.both_ways(app, self.btns_there[1], lambda: self.link)
         self.btn_status = ttk.Button(self.row_repo, text=statuspush.BUTTON, style="Small.TButton", command=self.push_status)      # nur, wenn dort ein anderer Status steht
         self.lbl_repo.pack(side="left", fill="x", expand=True)
         self.row_whose = whose.Row(about, app, fresh, corrected=self.ent_link.focus_set)
@@ -1286,7 +1290,7 @@ class ReportPage(stepkeys.StepKeys):
 
     def open_forum(self):
         """Das Forum für Fehler, passend zur Fassung dieses Berichts."""
-        self.show_post(rp.FORUMS["public" if self.public else "beta"])
+        self.show_post(self.forum_link())
 
     # ---------- Status und frühere Fälle ----------
     def _earlier(self) -> list:
@@ -1450,15 +1454,29 @@ class ReportPage(stepkeys.StepKeys):
     def open_link(self):
         self.show_post(self.link)
 
-    def show_post(self, link: str):
-        """Beitrag in der Discord-App zeigen, ohne App im Browser."""
+    def show_post(self, link: str, browser: bool | None = None):
+        """Beitrag in der Discord-App zeigen, ohne App im Browser. browser: None = wie in den Einstellungen."""
         if cs.DISCORD_LINK.fullmatch(link):
-            if not winhelp.open_in_discord(link):
-                webbrowser.open(link)
+            app = self.app
+            wanted = app.cfg.get(outlets.PLACE) == outlets.BROWSER if browser is None else browser
+            why = "so gewählt" if wanted else winhelp.open_in_discord(link)
+            if not why:
+                app.activity.note("Discord", "Beitrag an die App übergeben")      # nie der Link
+                refuse.tell(app, "Geöffnet in Discord. Ist dort nichts zu sehen, nimm den Browser. Den gibt es auch mit einem Rechtsklick auf den Knopf.", "↗ Im Browser öffnen", lambda: self.show_post(link, True))
+                return
+            fine = webbrowser.open(link)
+            app.activity.note("Discord", f"Beitrag im Browser ({why}): {'geöffnet' if fine else 'ging nicht'}")
+            if fine:
+                app.var_info.set("Beitrag im Browser geöffnet.")
+            else:
+                refuse.why(app, "Der Browser ließ sich nicht öffnen.")
         elif cs.REPORT_LINK.fullmatch(link):
             webbrowser.open(link)
         else:
             refuse.why(self.app, "Kein Link zum Beitrag eingetragen. In Discord: Rechtsklick auf den Beitrag → Link kopieren.")
+
+    def forum_link(self) -> str:
+        return rp.FORUMS["public" if self.public else "beta"]
 
     def _part_label(self, i: int) -> str:
         return f"📋 {'Nachricht ' if len(self._parts) <= 6 else ''}{i} ({rp.msg_len(self._parts[i - 1])}/{rp.DISCORD_LIMIT})"

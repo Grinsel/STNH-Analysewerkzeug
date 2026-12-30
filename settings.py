@@ -551,10 +551,13 @@ class Settings(tk.Toplevel):
         self.every = autosync.Choice(self.item(page, "Danach wieder nachsehen, alle", "Während einer Analyse wartet das Werkzeug damit. In deine Fälle kommt erst etwas, wenn du auf „🔄 Abgleichen“ klickst."), app)
         self.every.pack()
         self.var_discord = self._switch(page, "Discord benutzen", "Aus: Gemeldet wird nur noch im Berichte-Repo, und niemand fragt nach einem Link. Vorhandene Links bleiben in deinen Fällen.", outlets.KEY, command=lambda: app.use_discord(bool(self.var_discord.get())))
+        self.cmb_place = self._box(self.item(page, "Beiträge öffnen in", "Tut die Discord-App beim Öffnen nichts, nimm den Browser. Mit einem Rechtsklick auf den Knopf hast du jedes Mal die Wahl."), 18, lambda i: app.set_option(outlets.PLACE, (outlets.APP, outlets.BROWSER)[i]))
+        self.cmb_place.log_name = "Beiträge öffnen in"
         place = self.item(page, "Dein Name in älteren Berichten", "Ältere Berichte stehen im Berichte-Repo unter einem Namen von früher, nicht unter deinem GitHub-Namen. Wähle ihn aus, dann erkennt das Werkzeug sie als deine. Mehrere sind möglich. Die Namen gehen nirgends hinaus.")
         self.var_nick = tk.StringVar(self)
         self.cmb_nick = ttk.Combobox(place, textvariable=self.var_nick, width=26, postcommand=lambda: self.cmb_nick.configure(values=whose.offered(app)))
         self.cmb_nick.log_name = "Dein Name in älteren Berichten"
+        self.cmb_nick.log_value = lambda: "gewählt"          # Namen gehören nicht ins Protokoll
         self.cmb_nick.pack(anchor="e")
         for ev in ("<<ComboboxSelected>>", "<Return>", "<FocusOut>"):
             self.cmb_nick.bind(ev, lambda _: self._nick())
@@ -721,6 +724,8 @@ class Settings(tk.Toplevel):
         self._cloud_show()
         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
         self.cmb_archive.current(self.app.cfg.get("archive") == "show")
+        self.cmb_place.configure(values=[tr("Discord-App"), tr("Browser")])
+        self.cmb_place.current(int(self.app.cfg.get(outlets.PLACE) == outlets.BROWSER))
         for which, b in self.btn_icons.items():
             b.configure(style="Pick.TButton" if which == brand.chosen(self.app.cfg) else "Choice.TButton")
         self.found = [ed for ed in EDITIONS if ed in self.app.editions()]

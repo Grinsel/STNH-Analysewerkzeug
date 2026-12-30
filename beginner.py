@@ -23,6 +23,7 @@ import myreports
 import nature
 import newversion
 import outlets
+import postlink
 import refuse
 import report as rp
 import settings
@@ -212,6 +213,7 @@ class BeginnerPage(ttk.Frame):
         row.pack(anchor="w", pady=(10, 0))
         self.btn_forum = ttk.Button(row, text="↗ stnh_bugs_forum in Discord öffnen", command=r.open_forum)     # Name je Fassung, siehe _show_where
         self.btn_forum.pack(side="left")
+        postlink.both_ways(app, self.btn_forum, r.forum_link)
         self.with_forum = [self.lbl_where, row]              # alles, was es nur mit Discord gibt
         ttk.Button(row, text="↗ Einladung zum Discord-Server", command=lambda: webbrowser.open(rp.INVITE)).pack(side="left", padx=8)
         row = ttk.Frame(p)

@@ -12,6 +12,7 @@ from __future__ import annotations
 import lang
 
 KEY = "use_discord"
+PLACE, APP, BROWSER = "discord_place", "app", "browser"      # Einstellung: wo Beiträge aufgehen
 _on = True
 
 ENGLISH = "Texte aus dem Spiel in Anführungszeichen dürfen"
@@ -34,6 +35,8 @@ WORDS = {
     "↗ Forum": "↗ Alter Beitrag",
     "↗ Beitrag in Discord": "↗ Alter Beitrag",
     "Beitrag in Discord öffnen": "Alten Beitrag öffnen",
+    "Geöffnet in Discord. Ist dort nichts zu sehen, nimm den Browser. Den gibt es auch mit einem Rechtsklick auf den Knopf.": "Alter Beitrag geöffnet. Ist nichts zu sehen, nimm den Browser. Den gibt es auch mit einem Rechtsklick auf den Knopf.",
+    "↗ In der Discord-App öffnen": "↗ In der App öffnen",
     "Welche Tags der Beitrag im Forum bekommt": "Welche Tags der Bericht bekommt",
     "Discord erlaubt höchstens {} Tags je Beitrag, „{}“ zählt mit. Bitte {} weniger.": "Höchstens {} Tags je Bericht, „{}“ zählt mit. Bitte {} weniger.",
     "Vorschläge haben im Forum eigene Tags, hier geht es nur um Fehler.": "Vorschläge haben eigene Tags, hier geht es nur um Fehler.",

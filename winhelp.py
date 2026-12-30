@@ -272,15 +272,19 @@ def discord_uri(link: str) -> str:
     return "discord://-/channels/" + link.split("/channels/", 1)[1].rstrip("/")
 
 
-def open_in_discord(link: str) -> bool:
-    """Beitrag in der Discord-App öffnen. False, wenn sie nicht installiert ist. link muss vorher geprüft sein."""
+def open_in_discord(link: str) -> str:
+    """Beitrag in der Discord-App öffnen. Leer: Windows hat die Adresse angenommen. Ob Discord danach wirklich etwas zeigt, erfährt niemand. Sonst steht da, warum nicht.
+    link muss vorher geprüft sein."""
     if sys.platform != "win32":
-        return False
+        return "nur unter Windows"
     import os
     import winreg
     try:
         winreg.CloseKey(winreg.OpenKey(winreg.HKEY_CLASSES_ROOT, r"discord\shell\open\command"))
-        os.startfile(discord_uri(link))
-        return True
     except OSError:
-        return False
+        return "App nicht eingerichtet"
+    try:
+        os.startfile(discord_uri(link))
+        return ""
+    except OSError as exc:
+        return f"Fehler {getattr(exc, 'winerror', None) or exc.errno}"

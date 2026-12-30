@@ -14986,5 +14986,49 @@
  "Diesen Namen wieder herausnehmen": {
   "en": "Remove this name again",
   "fi": "Poista tämä nimi"
+ },
+ "Geöffnet in Discord. Ist dort nichts zu sehen, nimm den Browser. Den gibt es auch mit einem Rechtsklick auf den Knopf.": {
+  "en": "Opened in Discord. If nothing shows up there, use the browser. You also get it with a right-click on the button.",
+  "fi": "Avattu Discordissa. Jos siellä ei näy mitään, käytä selainta. Sen saat myös napsauttamalla painiketta hiiren oikealla painikkeella."
+ },
+ "Alter Beitrag geöffnet. Ist nichts zu sehen, nimm den Browser. Den gibt es auch mit einem Rechtsklick auf den Knopf.": {
+  "en": "Old post opened. If nothing shows up, use the browser. You also get it with a right-click on the button.",
+  "fi": "Vanha viesti avattu. Jos mitään ei näy, käytä selainta. Sen saat myös napsauttamalla painiketta hiiren oikealla painikkeella."
+ },
+ "↗ Im Browser öffnen": {
+  "en": "↗ Open in the browser",
+  "fi": "↗ Avaa selaimessa"
+ },
+ "↗ In der Discord-App öffnen": {
+  "en": "↗ Open in the Discord app",
+  "fi": "↗ Avaa Discord-sovelluksessa"
+ },
+ "↗ In der App öffnen": {
+  "en": "↗ Open in the app",
+  "fi": "↗ Avaa sovelluksessa"
+ },
+ "Beitrag im Browser geöffnet.": {
+  "en": "Post opened in the browser.",
+  "fi": "Viesti avattu selaimessa."
+ },
+ "Der Browser ließ sich nicht öffnen.": {
+  "en": "The browser could not be opened.",
+  "fi": "Selainta ei voitu avata."
+ },
+ "Beiträge öffnen in": {
+  "en": "Open posts in",
+  "fi": "Avaa viestit kohteessa"
+ },
+ "Tut die Discord-App beim Öffnen nichts, nimm den Browser. Mit einem Rechtsklick auf den Knopf hast du jedes Mal die Wahl.": {
+  "en": "If the Discord app does nothing when opening, use the browser. A right-click on the button lets you choose each time.",
+  "fi": "Jos Discord-sovellus ei tee mitään avattaessa, käytä selainta. Painikkeen napsautus hiiren oikealla antaa valita joka kerta."
+ },
+ "Discord-App": {
+  "en": "Discord app",
+  "fi": "Discord-sovellus"
+ },
+ "Browser": {
+  "en": "Browser",
+  "fi": "Selain"
  }
 }

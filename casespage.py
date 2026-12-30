@@ -25,6 +25,7 @@ import ais
 import report as rp
 import merge
 import pullcase
+import postlink
 import refuse
 import reposync
 import retest
@@ -54,7 +55,9 @@ class CasesPage:
         self._presort: triage.Window | None = None
         top = ttk.Frame(page)
         top.pack(fill="x", pady=(0, 6))
-        ttk.Button(top, text="↗ Beitrag", command=self.open_link).pack(side="right", anchor="n")
+        self.btn_post = ttk.Button(top, text="↗ Beitrag", command=self.open_link)
+        self.btn_post.pack(side="right", anchor="n")
+        postlink.both_ways(app, self.btn_post, lambda: sel[0].link if (sel := self._chosen()) else "")
         ttk.Button(top, text="Fall öffnen", style="Accent.TButton", command=self.open_case).pack(side="right", anchor="n", padx=6)
         find = flow.Flow(top, app.scale)
         find.pack(side="left", fill="x", expand=True)
@@ -617,6 +620,8 @@ class CasesPage:
         one, busy = len(sel) == 1, self.app.locked
         m.add_command(label=tr("Fall öffnen"), command=self.open_case, state="normal" if one and not busy else "disabled")
         m.add_command(label=tr("↗ Beitrag"), command=self.open_link, state="normal" if one and sel[0].link else "disabled")
+        if one and cs.DISCORD_LINK.fullmatch(sel[0].link):
+            m.add_command(label=tr("↗ Im Browser öffnen"), command=lambda: self.app.report_page.show_post(sel[0].link, True))
         m.add_command(label="🏷 " + tr("Tags …"), command=self.pick_tags, state="normal" if any(not c.kind for c in sel) else "disabled")
         idea = one and not sel[0].kind and suggest.find(self.app.SUGGESTIONS, self._idea_of(sel[0]))
         m.add_command(label=tr("↗ Vorschlag dazu öffnen" if idea else "💡 Vorschlag daraus machen …"), command=(lambda: self.app.open_suggestion(idea)) if idea else self.to_suggestion,

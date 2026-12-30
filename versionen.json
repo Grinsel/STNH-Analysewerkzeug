@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.270.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Öffnest du einen Beitrag in Discord, sagt das Werkzeug jetzt, was es getan hat, und bietet gleich den Browser an. Ein Rechtsklick auf den Knopf lässt dir jedes Mal die Wahl.",
+   "Einstellungen, „Meldungen“: „Beiträge öffnen in“ Discord-App oder Browser.",
+   "Im Protokoll steht, ob die App oder der Browser geöffnet wurde und welche Fehlernummer Windows nennt. Der Link steht nicht darin."
+  ],
+  "en": [
+   "When you open a post in Discord, the tool now says what it did and offers the browser right away. A right-click on the button lets you choose each time.",
+   "Settings, “Reports”: “Open posts in” Discord app or browser.",
+   "The log says whether the app or the browser was opened and which error number Windows gives. The link is not in it."
+  ],
+  "fi": [
+   "Kun avaat viestin Discordissa, työkalu kertoo nyt, mitä se teki, ja tarjoaa heti selainta. Painikkeen napsautus hiiren oikealla antaa valita joka kerta.",
+   "Asetukset, ”Ilmoitukset”: ”Avaa viestit kohteessa” Discord-sovellus tai selain.",
+   "Lokissa lukee, avattiinko sovellus vai selain ja minkä virhenumeron Windows ilmoittaa. Linkkiä siinä ei ole."
+  ]
+ },
+ {
   "version": "1.269.0",
   "datum": "30.12.2026",
   "de": [
