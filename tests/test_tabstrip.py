@@ -78,6 +78,8 @@ class InTheTool(AppCase):
         strip.labels[pages[3]].event_generate("<ButtonPress-1>", x=5, y=5)
         self.settle()
         self.assertEqual(self.app.main.select(), pages[3])
+        strip.labels[pages[3]].focus_force()
+        self.settle()
         strip.labels[pages[3]].event_generate("<Right>")
         self.settle()
         self.assertEqual(self.app.main.select(), pages[4])
@@ -122,6 +124,7 @@ class InTheTool(AppCase):
         self.assertGreater(before, 0)
         for _ in range(20):
             strip._wheel(type("E", (), {"delta": 120}), "")
+        self.settle()
         self.assertEqual((strip.at, strip.labels[pages[0]].winfo_x()), (0, 0))
         for _ in range(20):
             strip._wheel(type("E", (), {"delta": -120}), "")

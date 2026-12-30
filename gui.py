@@ -955,6 +955,7 @@ class App(tk.Tk):
         places.remember(self, win, "versions", (int(760 * self.scale), int(620 * self.scale)))
         win.transient(self)
         win.bind("<Escape>", lambda e: win.destroy())
+        win.minsize(int(420 * self.scale), int(260 * self.scale))
         low = ttk.Frame(win, padding=8)
         low.pack(side="bottom", fill="x")
         ttk.Button(low, text="Schließen", command=win.destroy).pack(side="right")
