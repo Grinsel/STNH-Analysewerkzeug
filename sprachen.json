@@ -15858,5 +15858,9 @@
  "Inzwischen testet das auch jemand anderes. Zwei Ergebnisse schaden nicht:": {
   "en": "Someone else is testing this too by now. Two results do no harm:",
   "fi": "Joku muukin testaa tätä nyt. Kahdesta tuloksesta ei ole haittaa:"
+ },
+ "Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.": {
+  "en": "This looks like the development state. Is the entry right? It is not public, and no reports should come from it.",
+  "fi": "Tämä näyttää kehitysversiolta. Onko tieto oikein? Se ei ole julkinen, eikä siitä pidä tehdä raportteja."
  }
 }
