@@ -71,9 +71,10 @@ class InTheSource(unittest.TestCase):
 class InTheTool(AppCase):
     def openers(self):
         app = self.app
+        (app.CASES.parent / "versionen.json").write_text((ROOT / "versionen.json").read_text(encoding="utf-8"), encoding="utf-8")
         return {
             "Protokoll": lambda: logwin.show(app, "log"),
-            "Debug-Verlauf": lambda: logwin.show(app, "steps"),
+            "Debug-Verlauf": lambda: logwin.show(app, logwin.Trace.KEY),
             "Versionsgeschichte": lambda: (app.show_versions(), app._ver_win)[1],
             "Antworten der KIs": lambda: pasted.Answers(app, [{"by": "ChatGPT", "text": "x", "date": "1.1.2026"}], "Fall"),
             "Text im eigenen Fenster": lambda: places.mirror(app, app.txt_bug_ctx, "hits", "Fundstellen"),

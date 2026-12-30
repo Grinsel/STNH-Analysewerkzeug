@@ -549,6 +549,7 @@ class Window(tk.Toplevel):
         self.btn_bundle.pack(side="right")
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
+        ttk.Button(low, text="Schließen", command=self.close).pack(side="right")      # zuerst: Im schmalen Fenster fehlt sonst der Platz dafür
         self.btn_make = ttk.Button(low, text="Entwürfe anlegen", command=self.make, state="disabled")
         self.btn_make.pack(side="left")
         self.btn_one = ttk.Button(low, text="Als ein Sammelfall …", command=self.collect, state="disabled")
@@ -567,7 +568,6 @@ class Window(tk.Toplevel):
         self.btn_judge.pack(side="left", padx=(0, 6))
         self.var_count = tk.StringVar(self)
         ttk.Label(low, textvariable=self.var_count, style="Muted.TLabel").pack(side="left", padx=10)
-        ttk.Button(low, text="Schließen", command=self.close).pack(side="right")
         self.txt = app._textbox(f, height=9)
         self.txt.master.pack(side="bottom", fill="x", pady=(8, 0))
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
