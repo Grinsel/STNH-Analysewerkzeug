@@ -15134,5 +15134,33 @@
  "Der Punkt steht jetzt in deinem Testplan. Teste ihn im Spiel, hake ihn dort ab und sende das Ergebnis mit „Ergebnisse aus meinem Testplan“.": {
   "en": "The point is now in your test plan. Test it in the game, tick it off there and send the result with “Results from my test plan”.",
   "fi": "Kohta on nyt testisuunnitelmassasi. Testaa se pelissä, merkitse se siellä ja lähetä tulos painikkeella ”Tulokset testisuunnitelmastani”."
+ },
+ "Hast du das gemeldet?": {
+  "en": "Did you report this?",
+  "fi": "Ilmoititko tämän?"
+ },
+ "Hast du das gemeldet?\n\nJa leert die Felder. Nein behält sie für das nächste Mal.": {
+  "en": "Did you report this?\n\nYes empties the fields. No keeps them for next time.",
+  "fi": "Ilmoititko tämän?\n\nKyllä tyhjentää kentät. Ei säilyttää ne seuraavaan kertaan."
+ },
+ "Ja, Felder leeren": {
+  "en": "Yes, empty the fields",
+  "fi": "Kyllä, tyhjennä kentät"
+ },
+ "Nein, behalten": {
+  "en": "No, keep them",
+  "fi": "Ei, säilytä"
+ },
+ "Felder leeren": {
+  "en": "Empty the fields",
+  "fi": "Tyhjennä kentät"
+ },
+ "Titel und die drei Felder darunter, nach einer Rückfrage": {
+  "en": "The title and the three fields below, after asking",
+  "fi": "Otsikko ja kolme kenttää sen alla, varmistuksen jälkeen"
+ },
+ "Titel und die drei Felder leeren? Das lässt sich nicht zurückholen.": {
+  "en": "Empty the title and the three fields? This cannot be undone.",
+  "fi": "Tyhjennetäänkö otsikko ja kolme kenttää? Tätä ei voi perua."
  }
 }

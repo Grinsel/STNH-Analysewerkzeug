@@ -15,6 +15,7 @@ import checkup
 import cloud
 import crash
 import forai
+import logwin
 import pasted
 import places
 import role
@@ -28,6 +29,7 @@ from tips import tip
 DRAFT = "trouble_draft"
 FIELDS = (("want", "Was wolltest du tun?"), ("got", "Was ist passiert?"), ("hoped", "Was hättest du erwartet?"))
 EXTRAS = (("case", "Den offenen Fall mitgeben (nur, wenn das Problem mit diesem Fall zu tun hat)"), ("ask", "Die letzte Anfrage an eine KI mit der Antwort"))
+ASK = "Hast du das gemeldet?"
 HINT = "Hier alles markieren (Strg + A) und Strg + V drücken, der Bericht ist schon kopiert."
 
 
@@ -54,6 +56,10 @@ class Window(signwin.Signing, tk.Toplevel):
         self.cmb.current(list(trouble.KINDS).index(kind or (kept.get("kind") if kept.get("kind") in trouble.KINDS else "error")))
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.changed())
         self.cmb.pack(side="left", padx=8)
+        self.btn_trace = ttk.Button(row, text="Debug-Verlauf öffnen", style="Small.TButton", command=lambda: logwin.trace(app))
+        self.btn_empty = tip(ttk.Button(row, text="Felder leeren", style="Small.TButton", command=self.empty), "Titel und die drei Felder darunter, nach einer Rückfrage")
+        self.btn_empty.pack(side="left")
+        self.btn_trace.pack(side="right", padx=(6, 0))
         tip(ttk.Button(row, text="🤖 Zustand für eine KI kopieren …", style="Small.TButton", command=self.for_ai), "Was das Werkzeug gerade zeigt, als Text für eine KI. Vorher siehst du ihn. Verschickt wird nichts").pack(side="right")
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(6, 0))
@@ -94,6 +100,13 @@ class Window(signwin.Signing, tk.Toplevel):
         self.btn_old.pack(side="left")
         self.lbl = app._wrapped(ttk.Label(f, style="Muted.TLabel"))
         self.lbl.pack(side="bottom", fill="x", pady=(6, 0))
+        self.asked = ttk.Frame(f)                            # nach dem Weg über den Browser, bis es beantwortet ist: Das Werkzeug erfährt nicht, ob dort etwas abgeschickt wurde
+        ttk.Button(self.asked, text="Nein, behalten", style="Small.TButton", command=lambda: self.told(False)).pack(side="right", padx=(6, 0))
+        ttk.Button(self.asked, text="Ja, Felder leeren", style="Small.TButton", command=lambda: self.told(True)).pack(side="right")
+        self.lbl_asked = app._wrapped(ttk.Label(self.asked, text=ASK, foreground=app.pal["warn"]))
+        self.lbl_asked.pack(side="left", fill="x", expand=True)
+        self.away = bool(kept.get("browser"))
+        self.show_asked()
         foot = ttk.Frame(f)
         foot.pack(side="bottom", fill="x", pady=(6, 0))
         self.sign_line(foot)
@@ -289,6 +302,8 @@ class Window(signwin.Signing, tk.Toplevel):
             self.unsure = self.unsure or isinstance(exc, signin.Unsure)
             self.lbl.configure(text=str(exc))
             return
+        self.away = False
+        self.show_asked()
         self.sent = typed                                    # der Entwurf ist erledigt, solange nichts Neues dazukommt
         self.keep()
         self.app.activity.note("Fenster", f"Problem mit dem Werkzeug gemeldet: Nr. {no}")
@@ -303,6 +318,34 @@ class Window(signwin.Signing, tk.Toplevel):
         if self.copy():
             webbrowser.open(trouble.address(self.head, tr(HINT)))
             self.tell("Kopiert. Im Browser jetzt in das große Textfeld klicken, Strg + A, dann Strg + V.")
+            self.away = True
+            self.keep()
+            self.show_asked()
+
+    # ---------- Ist es draußen? ----------
+    def show_asked(self):
+        if self.away and any(self.typed().values() if self.boxes else ()):
+            self.asked.pack(side="bottom", fill="x", pady=(6, 0), after=self.lbl)
+        else:
+            self.asked.pack_forget()
+
+    def told(self, yes: bool):
+        self.away = False
+        if yes:
+            self._empty()
+        self.keep()
+        self.show_asked()
+
+    def empty(self):
+        if (any(self.typed().values()) or self.own_title) and messagebox.askyesno("Felder leeren", "Titel und die drei Felder leeren? Das lässt sich nicht zurückholen.", parent=self, default="no"):
+            self.told(True)
+
+    def _empty(self):
+        for t in self.boxes.values():
+            t.delete("1.0", "end")
+        self.own_title, self.sent, self.unsure = "", 0, False
+        self.var_title.set("")
+        self.fill(True)
 
     def clear(self):
         if self.app._clear_crash_logs(self):
@@ -312,11 +355,13 @@ class Window(signwin.Signing, tk.Toplevel):
     # ---------- Nichts geht verloren ----------
     def keep(self):
         now = self.typed() | {"title": self.own_title}
-        self.app.cfg[DRAFT] = now | {"kind": self.kind} if any(now.values()) and now != self.sent else {}
+        self.app.cfg[DRAFT] = now | {"kind": self.kind} | ({"browser": True} if self.away else {}) if any(now.values()) and now != self.sent else {}
 
     def close(self):
         if self.sending:                                     # sonst ginge die Nummer verloren
             return
+        if self.away and any(self.typed().values()):
+            self.told(messagebox.askyesno("Problem mit A.R.G.U.S. melden", ASK + "\n\nJa leert die Felder. Nein behält sie für das nächste Mal.", parent=self, default="no"))
         self.closed = True
         self.keep()
         self.app.set_option(DRAFT, self.app.cfg[DRAFT])

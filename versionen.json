@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.280.0",
+  "datum": "30.12.2026",
+  "de": [
+   "„Problem mit A.R.G.U.S. melden“: Hast du über den Browser gemeldet, fragt das Fenster danach, ob es geklappt hat, und leert die Felder auf ein Ja. Bisher blieb der alte Text für immer stehen.",
+   "Neu dort: „Felder leeren“ und ein Knopf zum Debug-Verlauf."
+  ],
+  "en": [
+   "“Report a problem with A.R.G.U.S.”: if you reported through the browser, the window then asks whether it worked and empties the fields after a yes. Until now the old text stayed forever.",
+   "New there: “Empty the fields” and a button to the debug log."
+  ],
+  "fi": [
+   "”Ilmoita A.R.G.U.S.-ongelmasta”: jos ilmoitit selaimen kautta, ikkuna kysyy sen jälkeen, onnistuiko se, ja tyhjentää kentät, jos vastaat kyllä. Tähän asti vanha teksti jäi pysyvästi.",
+   "Uutta siellä: ”Tyhjennä kentät” ja painike virheenjäljityslokiin."
+  ]
+ },
+ {
   "version": "1.279.0",
   "datum": "30.12.2026",
   "de": [
