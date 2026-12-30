@@ -381,9 +381,12 @@ class Window(tk.Toplevel):
         more.pack(fill="x", pady=(0, 8))
         self.btn_lists = tip(ttk.Button(more, command=self.fold), "Die Übersicht deiner Listen zeigen oder einklappen")
         self.btn_lists.pack(side="left")
-        ttk.Button(more, text="＋ Punkt", command=lambda: Edit(self, None)).pack(side="right")
-        ttk.Button(more, text="Reich …", command=lambda: self.plan.active() and Empire(self)).pack(side="right", padx=6)
-        ttk.Button(more, text="Alles wieder offen", command=self.reopen).pack(side="right")
+        self.btn_give = tip(ttk.Button(more, text="🌐 Punkt für andere Tester …", command=self.give), "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text")
+        self.btn_give.pack(side="right")
+        self.btn_own = tip(ttk.Button(more, text="＋ Eigener Punkt", command=lambda: Edit(self, None)), "Einen Punkt nur für dich eintippen")
+        self.btn_own.pack(side="right", padx=6)
+        ttk.Button(top, text="Reich …", command=lambda: self.plan.active() and Empire(self)).pack(side="right")
+        ttk.Button(top, text="Alles wieder offen", command=self.reopen).pack(side="right", padx=6)
         ttk.Button(top, text="Schließen", command=self.close).pack(side="right", before=top.pack_slaves()[2])      # oben, damit unten kein Platz wegfällt und niemand es statt eines Ergebnisses trifft
         flow.Wrap(top, s)                                    # im schmalen Fenster brechen die Reihen um
         flow.Wrap(more, s)
@@ -428,6 +431,7 @@ class Window(tk.Toplevel):
         self.tree = app._tree(upper, (("title", "Punkt", 340, True), ("case", "Fall", 150, True), ("state", "Stand", 130, False)), sort=False, wide=False)      # schmal am Bildschirmrand soll „Stand“ zu sehen bleiben
         self.tree.configure(selectmode="browse", style="Touch.Treeview")
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._chosen())
+        self.tree.table.extra = self._menu
         head = ttk.Frame(lower)
         head.pack(fill="x", pady=(8, 4))
         tip(ttk.Button(head, text="🗑", style="Stop.TButton", width=3, command=self.remove), "Diesen Punkt löschen").pack(side="right")
@@ -795,6 +799,21 @@ class Window(tk.Toplevel):
             self.btn_case.pack(side="right", before=self.btn_edit)
         else:
             self.btn_case.pack_forget()
+
+    def _menu(self, m: tk.Menu, row: str):
+        """Rechtsklick. Ein Punkt aus einem Plan der Entwickler ist schon bei allen."""
+        if (p := self.plan.get(row)) and not p["plan"]:
+            m.add_command(label=tr("🌐 Auch anderen Testern geben …"), command=lambda: self.give(p))
+            m.add_separator()
+
+    def give(self, p: dict | None = None):
+        """Ein Punkt für alle. p: ein eigener, dann sind die Felder schon ausgefüllt. Gesendet wird erst dort und nach einem Ja."""
+        import newpoint
+        self.keep_note()
+        if not p:
+            return newpoint.Window(self.app, self)
+        c = next((c for c in self.app.known_cases if c.id == (p["linked"] or p["case"])), None) if p["linked"] or p["case"] else None
+        return newpoint.Window(self.app, self, p["title"], followup.issue(self.app, c.link, c.report) if c else 0, p["steps"], p["expect"])
 
     # ---------- Notiz ----------
     def _typed(self, _=None):
@@ -1301,7 +1320,7 @@ class Edit(tk.Toplevel):
         self.transient(win)
         self.attributes("-topmost", win.var_top.get())
         s = app.scale
-        self.geometry(f"{int(560 * s)}x{int(660 * s)}+{win.winfo_rootx() + 40}+{win.winfo_rooty() + 40}")
+        self.geometry(f"{int(560 * s)}x{int((660 if point else 750) * s)}+{win.winfo_rootx() + 40}+{win.winfo_rooty() + 40}")
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
         row = ttk.Frame(f)
@@ -1309,6 +1328,15 @@ class Edit(tk.Toplevel):
         ttk.Button(row, text="Speichern", style="Touch.TButton", command=self.save).pack(side="right")
         ttk.Button(row, text="Abbrechen", style="TouchStop.TButton", command=self.leave).pack(side="right", padx=8)
         self.protocol("WM_DELETE_WINDOW", self.leave)
+        self.lists, self.var_list = [None, *(x for x in win.plan.lists if x["kind"] != planlists.OWN)], tk.StringVar(self)      # None: „Eigene Punkte“, gibt es vielleicht noch nicht
+        if not point:
+            app._wrapped(ttk.Label(f, text="Nur für dich, nichts wird verschickt.")).pack(fill="x")
+            ttk.Label(f, text="In welche Liste?", style="Head.TLabel").pack(anchor="w", pady=(6, 2))
+            own = win.plan.find(planlists.OWN)
+            self.cmb = ttk.Combobox(f, textvariable=self.var_list, state="readonly", values=[tr(x["name"]) if x else tr(own["name"] if own else planlists.NAMES[planlists.OWN]) for x in self.lists])
+            self.cmb.log_name = "In welche Liste?"
+            self.cmb.current(0)
+            self.cmb.pack(fill="x")
         now = win.plan.get(win.now)
         have = point or {"no": "", "title": "", "empire": now["empire"] if now else "", "steps": "", "expect": "", "wrong": ""}
         self.vars = {k: tk.StringVar(value=have[k]) for k in ("no", "title", "empire")}
@@ -1351,7 +1379,9 @@ class Edit(tk.Toplevel):
         if self.point:
             self.point.update(got)
         else:
-            self.point = win.plan.add(**got)
+            home = self.lists[max(0, self.cmb.current())] or win.plan.make(planlists.OWN)
+            home["on"] = True
+            self.point = win.plan.add(list=home["id"], **got)
         win.save()
         self.destroy()
         win.fill(self.point["id"])

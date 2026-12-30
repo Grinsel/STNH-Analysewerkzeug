@@ -15159,14 +15159,6 @@
   "en": "Point for testers",
   "fi": "Kohta testaajille"
  },
- "＋ Punkt für Tester …": {
-  "en": "＋ Point for testers …",
-  "fi": "＋ Kohta testaajille …"
- },
- "🧪 Punkt für Tester …": {
-  "en": "🧪 Point for testers …",
-  "fi": "🧪 Kohta testaajille …"
- },
  "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text": {
   "en": "Create a new point, in a new or an existing test plan. You see the whole text first",
   "fi": "Luo uusi kohta uuteen tai olemassa olevaan testisuunnitelmaan. Näet koko tekstin ensin"
@@ -15354,5 +15346,29 @@
  "noch nicht geladen": {
   "en": "not loaded yet",
   "fi": "ei vielä ladattu"
+ },
+ "＋ Eigener Punkt": {
+  "en": "＋ My own point",
+  "fi": "＋ Oma kohta"
+ },
+ "🌐 Punkt für andere Tester …": {
+  "en": "🌐 Point for other testers …",
+  "fi": "🌐 Kohta muille testaajille …"
+ },
+ "Nur für dich, nichts wird verschickt.": {
+  "en": "Only for you, nothing is sent.",
+  "fi": "Vain sinulle, mitään ei lähetetä."
+ },
+ "In welche Liste?": {
+  "en": "Into which list?",
+  "fi": "Mihin listaan?"
+ },
+ "Einen Punkt nur für dich eintippen": {
+  "en": "Type in a point only for yourself",
+  "fi": "Kirjoita kohta vain itsellesi"
+ },
+ "🌐 Auch anderen Testern geben …": {
+  "en": "🌐 Give it to other testers too …",
+  "fi": "🌐 Anna myös muille testaajille …"
  }
 }

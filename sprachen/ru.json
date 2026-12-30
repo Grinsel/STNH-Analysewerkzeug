@@ -3789,8 +3789,6 @@
  "Titel und die drei Felder darunter, nach einer Rückfrage": "Заголовок и три поля под ним, после подтверждения",
  "Titel und die drei Felder leeren? Das lässt sich nicht zurückholen.": "Очистить заголовок и три поля? Отменить это нельзя.",
  "Punkt für Tester": "Пункт для тестеров",
- "＋ Punkt für Tester …": "＋ Пункт для тестеров …",
- "🧪 Punkt für Tester …": "🧪 Пункт для тестеров …",
  "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text": "Создать новый пункт в новом или существующем плане тестов. Сначала ты видишь весь текст",
  "Wohin?": "Куда?",
  "Neuer Testplan": "Новый план тестов",
@@ -3811,5 +3809,7 @@
  "Diesen Punkt öffentlich an den Plan anhängen, unter deinem GitHub-Namen?": "Добавить этот пункт в план открыто, под твоим именем на GitHub?",
  "Diesen Testplan öffentlich anlegen, unter deinem GitHub-Namen?": "Создать этот план тестов открыто, под твоим именем на GitHub?",
  "Gesendet: Punkt {} im Plan #{}.": "Отправлено: пункт {} в плане #{}.",
- "Die Seite zeigt es in ein paar Minuten. Der nächste Punkt kommt in denselben Plan, wenn du oben nichts änderst.": "Страница покажет это через несколько минут. Следующий пункт попадёт в тот же план, если вверху ничего не менять."
+ "Die Seite zeigt es in ein paar Minuten. Der nächste Punkt kommt in denselben Plan, wenn du oben nichts änderst.": "Страница покажет это через несколько минут. Следующий пункт попадёт в тот же план, если вверху ничего не менять.",
+ "＋ Eigener Punkt": "＋ Свой пункт",
+ "🌐 Punkt für andere Tester …": "🌐 Пункт для других тестеров …"
 }

@@ -3789,8 +3789,6 @@
  "Titel und die drei Felder darunter, nach einer Rückfrage": "Y teitl a'r tri maes oddi tano, ar ôl gofyn",
  "Titel und die drei Felder leeren? Das lässt sich nicht zurückholen.": "Gwagio'r teitl a'r tri maes? Ni ellir dadwneud hyn.",
  "Punkt für Tester": "Pwynt i brofwyr",
- "＋ Punkt für Tester …": "＋ Pwynt i brofwyr …",
- "🧪 Punkt für Tester …": "🧪 Pwynt i brofwyr …",
  "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text": "Creu pwynt newydd, mewn cynllun profi newydd neu un sy'n bod. Rwyt ti'n gweld y testun cyfan yn gyntaf",
  "Wohin?": "I ble?",
  "Neuer Testplan": "Cynllun profi newydd",
@@ -3811,5 +3809,7 @@
  "Diesen Punkt öffentlich an den Plan anhängen, unter deinem GitHub-Namen?": "Ychwanegu'r pwynt hwn at y cynllun yn gyhoeddus, o dan dy enw GitHub?",
  "Diesen Testplan öffentlich anlegen, unter deinem GitHub-Namen?": "Creu'r cynllun profi hwn yn gyhoeddus, o dan dy enw GitHub?",
  "Gesendet: Punkt {} im Plan #{}.": "Wedi'i anfon: pwynt {} yng nghynllun #{}.",
- "Die Seite zeigt es in ein paar Minuten. Der nächste Punkt kommt in denselben Plan, wenn du oben nichts änderst.": "Mae'r dudalen yn ei ddangos ymhen ychydig funudau. Mae'r pwynt nesaf yn mynd i'r un cynllun os nad wyt yn newid dim ar y brig."
+ "Die Seite zeigt es in ein paar Minuten. Der nächste Punkt kommt in denselben Plan, wenn du oben nichts änderst.": "Mae'r dudalen yn ei ddangos ymhen ychydig funudau. Mae'r pwynt nesaf yn mynd i'r un cynllun os nad wyt yn newid dim ar y brig.",
+ "＋ Eigener Punkt": "＋ Fy mhwynt fy hun",
+ "🌐 Punkt für andere Tester …": "🌐 Pwynt i brofwyr eraill …"
 }

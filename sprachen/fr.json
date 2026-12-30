@@ -3789,8 +3789,6 @@
  "Titel und die drei Felder darunter, nach einer Rückfrage": "Le titre et les trois champs en dessous, après confirmation",
  "Titel und die drei Felder leeren? Das lässt sich nicht zurückholen.": "Vider le titre et les trois champs ? C’est irréversible.",
  "Punkt für Tester": "Point pour les testeurs",
- "＋ Punkt für Tester …": "＋ Point pour les testeurs …",
- "🧪 Punkt für Tester …": "🧪 Point pour les testeurs …",
  "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text": "Créer un nouveau point, dans un nouveau plan de test ou un plan existant. Tu vois d’abord tout le texte",
  "Wohin?": "Où ?",
  "Neuer Testplan": "Nouveau plan de test",
@@ -3811,5 +3809,7 @@
  "Diesen Punkt öffentlich an den Plan anhängen, unter deinem GitHub-Namen?": "Ajouter ce point publiquement au plan, sous ton nom GitHub ?",
  "Diesen Testplan öffentlich anlegen, unter deinem GitHub-Namen?": "Créer ce plan de test publiquement, sous ton nom GitHub ?",
  "Gesendet: Punkt {} im Plan #{}.": "Envoyé : point {} dans le plan #{}.",
- "Die Seite zeigt es in ein paar Minuten. Der nächste Punkt kommt in denselben Plan, wenn du oben nichts änderst.": "La page l’affiche dans quelques minutes. Le point suivant ira dans le même plan si tu ne changes rien en haut."
+ "Die Seite zeigt es in ein paar Minuten. Der nächste Punkt kommt in denselben Plan, wenn du oben nichts änderst.": "La page l’affiche dans quelques minutes. Le point suivant ira dans le même plan si tu ne changes rien en haut.",
+ "＋ Eigener Punkt": "＋ Mon propre point",
+ "🌐 Punkt für andere Tester …": "🌐 Point pour d’autres testeurs …"
 }

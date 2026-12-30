@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.285.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Testplan: „＋ Eigener Punkt“ ist nur für dich, „🌐 Punkt für andere Tester …“ ist öffentlich. Beide stehen nebeneinander.",
+   "Testplan: Ein neuer eigener Punkt kommt in die Liste, die du aussuchst. Mit einem Rechtsklick gibst du ihn auch anderen Testern, die Felder sind dann schon ausgefüllt."
+  ],
+  "en": [
+   "Test plan: “＋ My own point” is only for you, “🌐 Point for other testers …” is public. They stand side by side.",
+   "Test plan: a new point of your own goes into the list you choose. Right-click it to give it to other testers too, with the fields already filled in."
+  ],
+  "fi": [
+   "Testisuunnitelma: ”＋ Oma kohta” on vain sinulle, ”🌐 Kohta muille testaajille …” on julkinen. Ne ovat vierekkäin.",
+   "Testisuunnitelma: uusi oma kohta menee valitsemaasi listaan. Hiiren oikealla painikkeella annat sen myös muille testaajille, ja kentät on jo täytetty."
+  ]
+ },
+ {
   "version": "1.284.0",
   "datum": "30.12.2026",
   "de": [

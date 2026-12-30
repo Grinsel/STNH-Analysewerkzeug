@@ -2,6 +2,7 @@
 import json
 import sys
 import tempfile
+import tkinter as tk
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -9,6 +10,7 @@ from unittest import mock
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import gui  # noqa: E402
+import newpoint  # noqa: E402
 import planlists as pl  # noqa: E402
 import testplan as tp  # noqa: E402
 from appcase import AppCase  # noqa: E402
@@ -296,6 +298,37 @@ class Overview(AppCase):
         self.assertIn("• Undine", ask.call_args.args[1])
         self.assertNotIn("Borg", ask.call_args.args[1])
         self.assertEqual({p["empire"]: p["state"] for p in self.win.plan.points}, {"Borg": tp.OK, "Undine": tp.OPEN})
+
+    def test_own_points_and_points_for_others_cannot_be_mixed_up(self):
+        borg, undine = self.both()
+        win = self.win
+        self.assertEqual((win.btn_own.cget("text"), win.btn_give.cget("text")), ("＋ Eigener Punkt", "🌐 Punkt für andere Tester …"))
+        borg["on"] = False
+        e = tp.Edit(win, None)
+        self.assertEqual((e.cmb.get(), list(e.cmb.cget("values"))), ("Eigene Punkte", ["Eigene Punkte", "Borg", "Undine"]))
+        e.cmb.current(1)
+        e.vars["title"].set("Kubus bauen")
+        e.txt["steps"].insert("1.0", "Build a cube.")
+        e.txt["expect"].insert("1.0", "It appears")
+        e.save()
+        self.assertEqual(([p["title"] for p in win.plan.inside(borg)], borg["on"]), (["Handel", "Kubus bauen"], True))
+        e = tp.Edit(win, None)
+        e.vars["title"].set("Nur meiner")
+        e.save()
+        self.assertEqual([p["title"] for p in win.plan.inside(win.plan.find(pl.OWN))], ["Nur meiner"])
+        with mock.patch.object(newpoint.Window, "load"):
+            m = tk.Menu(win, tearoff=False)
+            win._menu(m, win.plan.inside(borg)[1]["id"])
+            m.invoke(0)
+            w, = [x for x in win.winfo_children() if isinstance(x, newpoint.Window)]
+            self.assertEqual((w.var_title.get(), w.txt.get("1.0", "end").strip(), w.var_expect.get()), ("Kubus bauen", "Build a cube.", "It appears"))
+            w.txt.delete("1.0", "end")
+            w.var_expect.set("")
+            w.close()
+        p = win.plan.add(title="Vom Team", plan="82", head="Plan 82: x")
+        m = tk.Menu(win, tearoff=False)
+        win._menu(m, p["id"])
+        self.assertIsNone(m.index("end"))                                                      # der ist schon bei allen
 
     def test_folds_by_itself_with_one_list_and_as_the_tester_likes(self):
         self.both()

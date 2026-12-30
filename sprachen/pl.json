@@ -3789,8 +3789,6 @@
  "Titel und die drei Felder darunter, nach einer Rückfrage": "Tytuł i trzy pola poniżej, po potwierdzeniu",
  "Titel und die drei Felder leeren? Das lässt sich nicht zurückholen.": "Opróżnić tytuł i trzy pola? Nie da się tego cofnąć.",
  "Punkt für Tester": "Punkt dla testerów",
- "＋ Punkt für Tester …": "＋ Punkt dla testerów …",
- "🧪 Punkt für Tester …": "🧪 Punkt dla testerów …",
  "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text": "Utwórz nowy punkt, w nowym lub istniejącym planie testów. Najpierw widzisz cały tekst",
  "Wohin?": "Dokąd?",
  "Neuer Testplan": "Nowy plan testów",
@@ -3811,5 +3809,7 @@
  "Diesen Punkt öffentlich an den Plan anhängen, unter deinem GitHub-Namen?": "Dodać ten punkt publicznie do planu, pod twoją nazwą z GitHuba?",
  "Diesen Testplan öffentlich anlegen, unter deinem GitHub-Namen?": "Utworzyć ten plan testów publicznie, pod twoją nazwą z GitHuba?",
  "Gesendet: Punkt {} im Plan #{}.": "Wysłano: punkt {} w planie #{}.",
- "Die Seite zeigt es in ein paar Minuten. Der nächste Punkt kommt in denselben Plan, wenn du oben nichts änderst.": "Strona pokaże to za kilka minut. Następny punkt trafi do tego samego planu, jeśli nic u góry nie zmienisz."
+ "Die Seite zeigt es in ein paar Minuten. Der nächste Punkt kommt in denselben Plan, wenn du oben nichts änderst.": "Strona pokaże to za kilka minut. Następny punkt trafi do tego samego planu, jeśli nic u góry nie zmienisz.",
+ "＋ Eigener Punkt": "＋ Własny punkt",
+ "🌐 Punkt für andere Tester …": "🌐 Punkt dla innych testerów …"
 }

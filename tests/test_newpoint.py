@@ -245,7 +245,7 @@ class InTheTool(AppCase):
         app.cases_page.fill()
         app.cases_page.tree.selection_set(f.stem)
         m = app.cases_page.menu()
-        self.assertTrue(any("Punkt für Tester" in str(m.entrycget(i, "label")) for i in range(m.index("end") + 1) if m.type(i) == "command"))
+        self.assertTrue(any("Punkt für andere Tester" in str(m.entrycget(i, "label")) for i in range(m.index("end") + 1) if m.type(i) == "command"))
 
 
 if __name__ == "__main__":

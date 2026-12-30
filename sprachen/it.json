@@ -3789,8 +3789,6 @@
  "Titel und die drei Felder darunter, nach einer Rückfrage": "Il titolo e i tre campi sotto, dopo una conferma",
  "Titel und die drei Felder leeren? Das lässt sich nicht zurückholen.": "Svuotare il titolo e i tre campi? Non si può annullare.",
  "Punkt für Tester": "Punto per i tester",
- "＋ Punkt für Tester …": "＋ Punto per i tester …",
- "🧪 Punkt für Tester …": "🧪 Punto per i tester …",
  "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text": "Crea un nuovo punto, in un piano di test nuovo o esistente. Prima vedi tutto il testo",
  "Wohin?": "Dove?",
  "Neuer Testplan": "Nuovo piano di test",
@@ -3811,5 +3809,7 @@
  "Diesen Punkt öffentlich an den Plan anhängen, unter deinem GitHub-Namen?": "Aggiungere questo punto al piano pubblicamente, con il tuo nome GitHub?",
  "Diesen Testplan öffentlich anlegen, unter deinem GitHub-Namen?": "Creare questo piano di test pubblicamente, con il tuo nome GitHub?",
  "Gesendet: Punkt {} im Plan #{}.": "Inviato: punto {} nel piano #{}.",
- "Die Seite zeigt es in ein paar Minuten. Der nächste Punkt kommt in denselben Plan, wenn du oben nichts änderst.": "La pagina lo mostra tra qualche minuto. Il prossimo punto va nello stesso piano se in alto non cambi nulla."
+ "Die Seite zeigt es in ein paar Minuten. Der nächste Punkt kommt in denselben Plan, wenn du oben nichts änderst.": "La pagina lo mostra tra qualche minuto. Il prossimo punto va nello stesso piano se in alto non cambi nulla.",
+ "＋ Eigener Punkt": "＋ Punto mio",
+ "🌐 Punkt für andere Tester …": "🌐 Punto per altri tester …"
 }
