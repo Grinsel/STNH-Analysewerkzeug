@@ -51,18 +51,32 @@ def plan(top: tk.Misc) -> list[str]:
     """Eine Zeile je Bedienelement, eingerückt nach Reitern. Inhalte von Feldern und Zeilen von Tabellen stehen nie darin."""
     out: list[str] = []
 
-    def walk(w: tk.Misc, depth: int):
+    def there(x: tk.Misc, away: bool) -> bool:
+        if not away:
+            return bool(x.winfo_ismapped())
+        how = x.winfo_manager()                              # in einem weggerollten Teil zeigt Tk nichts an, da zählt, was eingeordnet ist
+        return bool(how) and (how != "notebook" or x.master.select() == str(x))
+
+    def walk(w: tk.Misc, depth: int, away: bool = False):
         for x in w.winfo_children():
-            if len(out) >= MOST or isinstance(x, (tk.Toplevel, tk.Menu)) or not x.winfo_viewable():
+            if len(out) >= MOST or isinstance(x, (tk.Toplevel, tk.Menu)):
                 continue
             pad = "  " * depth
+            if not away and x.winfo_manager() == "canvas" and not x.winfo_ismapped():      # nur weggerollt, für den Benutzer gehört es zum Fenster
+                before = len(out)
+                walk(x, depth + 1, True)
+                if len(out) > before:
+                    out.insert(before, f"{pad}(scrolled out of view)")
+                continue
+            if not there(x, away):
+                continue
             off = " (disabled)" if isinstance(x, ttk.Widget) and x.instate(["disabled"]) else ""
             why = f": {t}" if off and (t := _why(x)) else ""
             if isinstance(x, ttk.Notebook):
                 tabs = [lang.outline(next((t for nb, child, t in reversed(lang._tabs) if nb is x and str(child) == tab), "").strip()) or "?" for tab in x.tabs() if str(x.tab(tab, "state")) != "hidden"]
                 now = next((lang.outline(t.strip()) for nb, child, t in reversed(lang._tabs) if nb is x and str(child) == x.select()), "?")
                 out.append(f"{pad}Tabs: {', '.join(tabs)}. Open: {now}")
-                walk(x, depth + 1)
+                walk(x, depth + 1, away)
                 continue
             if isinstance(x, (ttk.Button, ttk.Menubutton)):
                 name = _said(x) or _why(x)
@@ -79,7 +93,7 @@ def plan(top: tk.Misc) -> list[str]:
                 out.append(f"{pad}Table with {len(x.get_children())} rows, {len(x.selection())} selected. Columns: {', '.join(heads)}")
             elif isinstance(x, (ttk.Label, tk.Label)) and (text := _said(x)):
                 out.append(f"{pad}{text}")
-            walk(x, depth)
+            walk(x, depth, away)
     walk(top, 0)
     return out + [f"… (more than {MOST} lines)"] * (len(out) >= MOST)
 

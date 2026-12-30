@@ -96,6 +96,27 @@ class InTheTool(AppCase):
         self.settle()
         self.assertRegex(forai.state(app, "1", {}), r"\[[^\]]*\] \(disabled\)")
 
+    def test_scrolled_away_is_still_in_it(self):
+        """Passt die linke Spalte nicht, sind die Treffer weggerollt. Für die KI gehören sie zum Fenster."""
+        app = self.app
+        app.set_mode("experte")
+        app.main.select(app.page_bug)
+        app.minsize(1, 1)
+        app.geometry("1008x480+0+0")
+        app.deiconify()
+        for _ in range(40):
+            self.settle()
+            if app.column.bar.winfo_manager():
+                break
+            app.column.follow()
+        app.column.canvas.yview_moveto(0)
+        self.settle()
+        self.assertFalse(app.bug_tree.winfo_viewable())      # sonst prüft das hier nichts
+        text = "\n".join(forai.plan(app))
+        self.assertIn("(scrolled out of view)", text)
+        self.assertIn("Columns: Art, Schlüssel", text)
+        self.assertEqual(text.count("Columns: Art, Schlüssel"), 1)
+
     def test_seen_before_it_is_copied(self):
         app = self.app
         win = troublewin.show(app, "1.0")

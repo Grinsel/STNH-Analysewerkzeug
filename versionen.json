@@ -58,13 +58,16 @@
   "version": "1.262.0",
   "datum": "30.12.2026",
   "de": [
-   "Neu bei „Problem melden“: „🤖 Zustand für eine KI kopieren …“. Der Text beschreibt, was das Werkzeug gerade zeigt, für eine KI, die dir bei einem Problem hilft. Du siehst ihn vor dem Kopieren. Fälle, Berichte, Getipptes, Schlüssel und Pfade sind nicht dabei."
+   "Neu bei „Problem melden“: „🤖 Zustand für eine KI kopieren …“. Der Text beschreibt, was das Werkzeug gerade zeigt, für eine KI, die dir bei einem Problem hilft. Du siehst ihn vor dem Kopieren. Fälle, Berichte, Getipptes, Schlüssel und Pfade sind nicht dabei.",
+   "Das Werkzeug merkt sich geschlossene Fenster nicht mehr und braucht bei langer Benutzung weniger Speicher."
   ],
   "en": [
-   "New in “Report a problem”: “🤖 Copy state for an AI …”. The text describes what the tool is showing right now, for an AI that helps you with a problem. You see it before copying. Cases, reports, typed text, keys and paths are not included."
+   "New in “Report a problem”: “🤖 Copy state for an AI …”. The text describes what the tool is showing right now, for an AI that helps you with a problem. You see it before copying. Cases, reports, typed text, keys and paths are not included.",
+   "The tool no longer holds on to closed windows and needs less memory when used for a long time."
   ],
   "fi": [
-   "Uutta kohdassa ”Ilmoita ongelmasta”: ”🤖 Kopioi tila tekoälylle …”. Teksti kuvaa, mitä työkalu näyttää juuri nyt, tekoälylle, joka auttaa sinua ongelmassa. Näet sen ennen kopiointia. Tapaukset, raportit, kirjoitettu teksti, avaimet ja polut eivät ole mukana."
+   "Uutta kohdassa ”Ilmoita ongelmasta”: ”🤖 Kopioi tila tekoälylle …”. Teksti kuvaa, mitä työkalu näyttää juuri nyt, tekoälylle, joka auttaa sinua ongelmassa. Näet sen ennen kopiointia. Tapaukset, raportit, kirjoitettu teksti, avaimet ja polut eivät ole mukana.",
+   "Työkalu ei enää pidä suljettuja ikkunoita muistissa ja tarvitsee pitkässä käytössä vähemmän muistia."
   ]
  },
  {
