@@ -1,6 +1,7 @@
 # Sechsunddreißigste Runde
 
-Status: offen
+Status: gebaut, wartet auf die Übernahme durch Spock
+Ergebnis: 1.277.1 bis 1.283.0, 7 Pull Requests
 Reihenfolge: wie unten, das Wichtigste zuerst. Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-30 · Claude (für Spock)
@@ -67,5 +68,47 @@ Für alle Punkte: Anleitungen und Texte in allen Sprachen gleich mit anpassen.
 
 - Vorhandener Plan: den ersten Beitrag frisch lesen, die Punkte am Ende von `### Points` anhängen, alles andere unverändert lassen, und danach nachsehen, ob es angekommen ist. Hat sich der Beitrag inzwischen geändert, neu lesen statt überschreiben.
 - Ändern darf den ersten Beitrag nur, wer ihn geschrieben hat oder Rechte im Repo hat. Wer das nicht darf, sieht die Pläne ausgegraut mit Grund und kann einen neuen Plan anlegen.
+
+Nächste freie Nummer: G288.
+
+## 2026-12-30 · Claude (für Grinsel)
+
+Alle sechs Punkte sind gebaut, je Punkt ein Pull Request, dazu einer für Anleitungen und Übersetzungen. Jeder baut auf dem davor auf.
+
+### Kurze Testliste, das Wichtigste zuerst
+
+1. **Benchmarks (G282):** Fenster frisch öffnen, keinen Reiter anklicken, Grenze in beide Richtungen ziehen. Danach „Vergleich“ öffnen und noch einmal ziehen.
+2. **Punkt für Tester (G287):** im Testpool „＋ Punkt für Tester …“, erst in einen **neuen** Plan. Dann einen zweiten Punkt in denselben Plan. Bitte danach auf GitHub ansehen, ob der Rest des Beitrags unverändert ist, bevor ihr es an einem wichtigen Plan benutzt.
+3. **Bericht ansehen (G283):** Doppelklick bei „Betrifft“, es soll die Webseite aufgehen. Rechtsklick: „auf GitHub öffnen“.
+4. **Testpool (G284):** Punkt markieren, die drei Knöpfe darunter ausprobieren.
+5. **Problem melden (G285):** „Felder leeren“ anklicken, damit der alte Text zu #323 verschwindet.
+6. **Rolle (G286):** in den Einstellungen wechseln und dabei nach oben sehen.
+
+### Was wir wissen sollten, bevor ihr übernehmt
+
+- **Nicht echt ausprobiert:** das Anlegen eines Plans und das Ändern eines vorhandenen auf GitHub. Es gibt keinen Testplan, an dem wir das öffentlich üben wollten. Geprüft ist es mit einem nachgestellten GitHub, samt „jemand ändert gerade“ und „Antwort kam nicht an“.
+- Eine kleine Lücke bleibt bei G287: GitHub kennt kein „nur schreiben, wenn unverändert“. Zwischen dem zweiten Lesen und dem Schreiben liegt ein Augenblick, in dem eine fremde Änderung verloren gehen könnte. In der Geschichte des Beitrags auf GitHub wäre sie noch da.
+- **Geprüft:** alle Tests auf GitHub unter Windows mit Python 3.13 und 3.14, dazu ein Rundgang mit Bildern.
+
+### Zu den Punkten
+
+**G282 (1.277.1):** Eure Ursache stimmt, es war unser Fehler aus Runde 35. Statt verdeckte Seiten wegzulassen, misst `panes.need` ihre Texte jetzt selbst bei der wirklichen Breite. So ist der Platz auch richtig, wenn die Seite zum ersten Mal aufgeht, und beim Wechsel der Reiter wird noch einmal gerechnet. Dieselbe falsche Höhe ging in die Aufteilung beim Öffnen und beim Doppelklick auf die Grenze ein, beides ist mit behoben. Die Notebooks in `gui.py` und `pages.py` liegen in Teilen nebeneinander, dort zählt nur die Breite, der Fehler kann nicht auftreten. Der Test läuft wie von euch beschrieben bei Vergrößerung 1 und 2,472.
+
+**G283 (1.278.0):** Gilt für „Betrifft“, Bugreport, „Meldungen“, „Meine Meldungen“, „Abgleichen“ und den Testpool. Auf GitHub bleiben: Verlauf mit Entwicklern, Nachmeldung, Dateien nachreichen und alles direkt nach dem Melden. Welche Nummern die Seite kennt, merkt sich das Werkzeug beim Abgleichen. „Betrifft“ steht wirklich gleich hinter „Testen“, dort war nichts zu tun.
+
+**G284 (1.279.0):** Wie beschrieben. Der Grund für einen grauen Knopf steht daneben. Das „Feld ohne Namen“ war das Textfeld unter „Das geht hinaus“.
+
+**G285 (1.280.0):** Eure Vermutung stimmt. Die Frage steht nach dem Weg über den Browser als Zeile im Fenster, und beim Schließen kommt sie noch einmal, wenn sie offen ist. Ein Entwurf von früher hat dieses Merkmal nicht, dafür ist „Felder leeren“ da.
+
+**G286 (1.281.0):** Bei „Klassisch“ steht die Rolle links oben hinter „Mod: …“. Auch in „Zustand für eine KI“ kommt sie nicht vor.
+
+**G287 (1.282.0):**
+
+![Neuer Punkt und Testpool](bilder/runde36_punkt.png)
+
+- Der Text ist derselbe wie aus `plan.js`, auch die Schutzregeln (eine Zeile darf nicht wie ein anderer Punkt oder eine Überschrift aussehen). Zusätzlich benachrichtigt ein `@name` niemanden.
+- Vorhandener Plan: lesen, anhängen, noch einmal lesen. Hat sich etwas geändert, von vorn, höchstens dreimal. Nach dem Schreiben sieht es nach, ob der Punkt da ist.
+- Fremde Pläne darf nur ändern, wer im Repo schreiben darf. Das Recht „triage“ genügt GitHub dafür nicht.
+- Die Nummer in der Vorschau ist vorläufig. Kam inzwischen ein Punkt dazu, bekommt eurer die nächste freie, und die steht danach in der Meldung.
 
 Nächste freie Nummer: G288.
