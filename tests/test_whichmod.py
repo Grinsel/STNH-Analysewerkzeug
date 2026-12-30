@@ -264,6 +264,42 @@ class InTheTool(Clean, AppCase):
         win.save()
         self.assertEqual((app.cfg["mod_root"], app.cfg["mod_beta"]), (str(other), str(other)))
 
+    def test_do_not_use_counts_for_the_one_in_use(self):
+        """Zwei Kopien der Beta, die gerade benutzte auf „Nicht benutzen“: Danach gilt die andere überall."""
+        app = self.app
+        other = stnh(self.d / "beta_bb", BETAS[-1], BETAS)
+        app.cfg.update(mod_root=str(self.beta), mod_beta=str(self.beta), mod_public="")
+        app.var_mod.set(str(self.beta))
+        self.roots = [self.beta, other]
+        win = self.open()
+        app.update()
+        self.mark(win, self.beta, foldersfound.SKIP)
+        self.mark(win, other, wm.BETA)
+        win.save()
+        self.assertEqual((app.cfg["mod_root"], app.cfg["mod_beta"], app.var_mod.get()), (str(other),) * 3)
+
+    def test_the_last_folder_is_not_taken_away(self):
+        app = self.app
+        app.cfg.update(mod_root=str(self.beta), mod_beta=str(self.beta), mod_public="")
+        self.roots = [self.beta]
+        win = self.open()
+        app.update()
+        self.mark(win, self.beta, foldersfound.SKIP)
+        win.save()
+        self.assertTrue(win.winfo_exists())
+        self.assertEqual((app.cfg["mod_root"], app.cfg["mod_beta"]), (str(self.beta), str(self.beta)))
+        self.assertIn("kein Ordner der Mod", app.var_info.get())
+
+    def test_an_unused_public_one_is_forgotten(self):
+        app = self.app
+        app.cfg.update(mod_root=str(self.beta), mod_beta=str(self.beta), mod_public=str(self.public))
+        self.roots = [self.beta, self.public]
+        win = self.open()
+        app.update()
+        self.mark(win, self.public, foldersfound.SKIP)
+        win.save()
+        self.assertEqual((app.cfg["mod_root"], app.cfg["mod_beta"], app.cfg["mod_public"]), (str(self.beta), str(self.beta), ""))
+
     def test_only_asked_when_something_is_open(self):
         app, shown = self.app, []
         with mock.patch.object(foldersfound, "show", lambda *a: shown.append(a)):

@@ -15066,5 +15066,9 @@
  "Verstanden": {
   "en": "Got it",
   "fi": "Selvä"
+ },
+ "Dann bliebe kein Ordner der Mod übrig. Bitte stelle zuerst einen anderen auf „Beta“ oder „Veröffentlichte Fassung“.": {
+  "en": "Then no mod folder would be left. Please set another one to “Beta” or “Published version” first.",
+  "fi": "Silloin yhtään modin kansiota ei jäisi. Aseta ensin jokin toinen kohtaan ”Beta” tai ”Julkaistu versio”."
  }
 }

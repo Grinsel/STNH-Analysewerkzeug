@@ -146,5 +146,5 @@ class Window(tk.Toplevel):
                 refuse.why(app, f"Zwei Ordner sind als „{tr(name)}“ eingetragen. Bitte stelle einen davon auf „Nicht benutzen“.")
                 self.lbl.configure(text=f"Zwei Ordner sind als „{tr(name)}“ eingetragen. Bitte stelle einen davon auf „Nicht benutzen“.")
                 return
-        if app.take_folders({k: str(v[0]) for k, v in got.items() if k in whichmod.FOLDER}):
+        if app.take_folders({k: str(v[0]) for k, v in got.items() if k in whichmod.FOLDER}, [str(p) for p in got.get(SKIP, ())]):
             self.destroy()

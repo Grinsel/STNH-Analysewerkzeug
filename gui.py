@@ -131,7 +131,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.275.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.275.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1848,15 +1848,22 @@ class App(tk.Tk):
             self.beginner.go(0)                              # Hinweis auf fehlende Ordner nachführen
         return True
 
-    def take_folders(self, got: dict[str, str]) -> bool:
-        """Vom Menschen bestätigt (foldersfound.py): Art -> Ordner. Was dort fehlt, bleibt, wie es war."""
+    def take_folders(self, got: dict[str, str], unused: list[str] | tuple = ()) -> bool:
+        """Vom Menschen bestätigt (foldersfound.py): Art -> Ordner. unused: „Nicht benutzen“, auch nicht als der gerade benutzte. Was nirgends steht, bleibt, wie es war."""
         if self._busy:
             refuse.why(self, "Ordner lassen sich erst ändern, wenn MIDAS fertig ist." if self._beside else "Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
             return False
         cfg, same = self.cfg, lambda a, b: bool(a and b) and locate.key(a) == locate.key(b)
-        hidden = [got[k] for k in (whichmod.DEV, whichmod.RELEASE) if k in got]
-        for key in ("mod_beta", "mod_public"):               # aus einem Ordner, der nicht öffentlich ist, soll nichts mehr entstehen
-            if any(same(cfg.get(key), p) for p in hidden):
+        unused = [p for p in unused if not any(same(p, x) for x in got.values())]
+        hidden = [*(got[k] for k in (whichmod.DEV, whichmod.RELEASE) if k in got), *unused]
+        left = {k: "" if any(same(cfg.get(k), p) for p in hidden) else str(cfg.get(k) or "") for k in ("mod_beta", "mod_public")}      # aus einem Ordner, der nicht öffentlich ist, soll nichts mehr entstehen
+        now, others = cfg["mod_root"], got.get(locate.BETA) or got.get(locate.PUBLIC) or left["mod_public"] or left["mod_beta"]
+        if not others and any(same(now, p) for p in unused):
+            refuse.why(self, "Dann bliebe kein Ordner der Mod übrig. Bitte stelle zuerst einen anderen auf „Beta“ oder „Veröffentlichte Fassung“.")
+            return False
+        cfg.update(left)
+        for key in (whichmod.FOLDER[whichmod.DEV], whichmod.FOLDER[whichmod.RELEASE]):
+            if any(same(cfg.get(key), p) for p in unused):
                 cfg[key] = ""
         rows = dict(cfg.get("edition_of") or {})
         for kind, path in got.items():
@@ -1865,8 +1872,7 @@ class App(tk.Tk):
             if kind in (locate.BETA, locate.PUBLIC):
                 rows[locate.key(path)] = kind
         cfg["edition_of"] = rows
-        now = cfg["mod_root"]
-        want = now if settings.folder_ok(now, "localisation") and not any(same(now, p) for p in hidden) else got.get(locate.BETA) or got.get(locate.PUBLIC) or cfg.get("mod_public") or ""
+        want = now if settings.folder_ok(now, "localisation") and not any(same(now, p) for p in hidden) else others
         cfg["ask_edition"] = bool(got.get(locate.BETA) and got.get(locate.PUBLIC) and cfg.get("ask_edition"))
         save_config(cfg)
         if not same(want, now):

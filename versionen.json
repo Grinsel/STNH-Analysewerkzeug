@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.275.1",
+  "datum": "30.12.2026",
+  "de": [
+   "Behoben: Stellst du in „Gefundene Ordner der Mod“ den gerade benutzten Ordner auf „Nicht benutzen“, wechselt das Werkzeug jetzt wirklich zu dem anderen."
+  ],
+  "en": [
+   "Fixed: if you set the folder in use to “Do not use” in “Mod folders found”, the tool now really switches to the other one."
+  ],
+  "fi": [
+   "Korjattu: kun asetat käytössä olevan kansion ikkunassa ”Löydetyt modikansiot” kohtaan ”Älä käytä”, työkalu vaihtaa nyt todella toiseen."
+  ]
+ },
+ {
   "version": "1.275.0",
   "datum": "30.12.2026",
   "de": [
