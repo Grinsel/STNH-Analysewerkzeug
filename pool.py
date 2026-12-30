@@ -219,6 +219,8 @@ class Window(signwin.Signing, tk.Toplevel):
         self.var_free = tk.BooleanVar(self, False)
         ttk.Checkbutton(top, text="Nur freie Punkte", variable=self.var_free, command=self.fill).pack(side="left")
         ttk.Button(top, text="↻ Neu laden", command=self.load).pack(side="right")
+        self.btn_point = tip(ttk.Button(top, text="＋ Punkt für Tester …", command=self.new_point), "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text")
+        self.btn_point.pack(side="right", padx=(0, 6))
         self.tree = app._tree(f, (("no", "Nr.", 60, False), ("title", "Punkt", 330, True), ("empire", "Reich", 130, True), ("plan", "Plan", 60, False), ("report", "Bericht", 80, False), ("state", "Stand", 110, False), ("who", "Wer und was", 260, True)), name="pool", picks=("plan", "state", "empire"), count=True)
         self.tree.log_ids = True
         whatnext.reports(app, self.tree, self.rows.__getitem__)
@@ -299,6 +301,11 @@ class Window(signwin.Signing, tk.Toplevel):
         self.lbl_none.configure(text="Gerade ist kein Punkt frei. Ohne den Haken bei „Nur freie Punkte“ siehst du alle." if self.rows else NO_PLAN)
         self.btn_new.pack_forget() if self.rows else self.btn_new.pack(side="right", padx=(10, 0), anchor="n", before=self.lbl_none)
         self.none.pack(fill="x", pady=(0, 8), after=self.top)
+
+    def new_point(self):
+        """Aus dem markierten Punkt kommt nichts mit: Es wird ein neuer."""
+        import newpoint
+        return newpoint.Window(self.app, self, get=self.get, account=self.account)
 
     def new_plan(self):
         webbrowser.open(online.NEW_PLAN)

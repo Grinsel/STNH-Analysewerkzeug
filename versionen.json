@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.282.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Entwickler legen Punkte für Tester jetzt direkt im Werkzeug an: im Testpool mit „＋ Punkt für Tester …“ oder mit einem Rechtsklick auf einen Fall, der im Berichte-Repo steht. Titel und Bericht sind dann schon ausgefüllt.",
+   "Der Punkt kommt in einen neuen Testplan oder ans Ende eines vorhandenen. Vorher siehst du den ganzen Text, gesendet wird erst nach einem Ja. Ändert gerade jemand anderes am Plan, wird nichts überschrieben."
+  ],
+  "en": [
+   "Developers can now create points for testers directly in the tool: in the test pool with “＋ Point for testers …” or with a right-click on a case that is in the report repo. Title and report are already filled in then.",
+   "The point goes into a new test plan or to the end of an existing one. You see the whole text first, and it is only sent after a yes. If someone else is changing the plan right now, nothing is overwritten."
+  ],
+  "fi": [
+   "Kehittäjät voivat nyt luoda kohtia testaajille suoraan työkalussa: testipoolissa painikkeella ”＋ Kohta testaajille …” tai napsauttamalla hiiren oikealla tapausta, joka on raporttivarastossa. Otsikko ja raportti on silloin jo täytetty.",
+   "Kohta menee uuteen testisuunnitelmaan tai olemassa olevan loppuun. Näet koko tekstin ensin, ja se lähetetään vasta, kun vastaat kyllä. Jos joku muu muuttaa juuri suunnitelmaa, mitään ei kirjoiteta yli."
+  ]
+ },
+ {
   "version": "1.281.0",
   "datum": "30.12.2026",
   "de": [

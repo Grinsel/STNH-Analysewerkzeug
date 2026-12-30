@@ -15162,5 +15162,101 @@
  "Titel und die drei Felder leeren? Das lässt sich nicht zurückholen.": {
   "en": "Empty the title and the three fields? This cannot be undone.",
   "fi": "Tyhjennetäänkö otsikko ja kolme kenttää? Tätä ei voi perua."
+ },
+ "Punkt für Tester": {
+  "en": "Point for testers",
+  "fi": "Kohta testaajille"
+ },
+ "＋ Punkt für Tester …": {
+  "en": "＋ Point for testers …",
+  "fi": "＋ Kohta testaajille …"
+ },
+ "🧪 Punkt für Tester …": {
+  "en": "🧪 Point for testers …",
+  "fi": "🧪 Kohta testaajille …"
+ },
+ "Einen neuen Punkt anlegen, in einem neuen oder vorhandenen Testplan. Vorher siehst du den ganzen Text": {
+  "en": "Create a new point, in a new or an existing test plan. You see the whole text first",
+  "fi": "Luo uusi kohta uuteen tai olemassa olevaan testisuunnitelmaan. Näet koko tekstin ensin"
+ },
+ "Wohin?": {
+  "en": "Where to?",
+  "fi": "Minne?"
+ },
+ "Neuer Testplan": {
+  "en": "New test plan",
+  "fi": "Uusi testisuunnitelma"
+ },
+ "Worum geht es im Plan?": {
+  "en": "What is the plan about?",
+  "fi": "Mistä suunnitelmassa on kyse?"
+ },
+ "Was ist zu tun?": {
+  "en": "What is there to do?",
+  "fi": "Mitä pitää tehdä?"
+ },
+ "Bericht dazu (Nummer oder Link):": {
+  "en": "Report on it (number or link):",
+  "fi": "Raportti siitä (numero tai linkki):"
+ },
+ "erst nach der Anmeldung bei GitHub": {
+  "en": "only after signing in to GitHub",
+  "fi": "vasta GitHubiin kirjautumisen jälkeen"
+ },
+ "gehört jemand anderem, ändern darf ihn nur das Team": {
+  "en": "belongs to someone else, only the team may change it",
+  "fi": "kuuluu jollekin toiselle, vain tiimi saa muuttaa sitä"
+ },
+ "Ein neuer Plan geht trotzdem.": {
+  "en": "A new plan still works.",
+  "fi": "Uusi suunnitelma onnistuu silti."
+ },
+ "Der Titel fehlt noch.": {
+  "en": "The title is still missing.",
+  "fi": "Otsikko puuttuu vielä."
+ },
+ "Das ist keine Nummer eines Berichts.": {
+  "en": "That is not the number of a report.",
+  "fi": "Se ei ole raportin numero."
+ },
+ "Die Mod-Version fehlt noch.": {
+  "en": "The mod version is still missing.",
+  "fi": "Modin versio puuttuu vielä."
+ },
+ "In diesem Plan gibt es keinen Abschnitt „Points“. Bitte lege einen neuen Plan an.": {
+  "en": "This plan has no section “Points”. Please create a new plan.",
+  "fi": "Tässä suunnitelmassa ei ole osiota ”Points”. Luo uusi suunnitelma."
+ },
+ "Es ist unklar, ob der Punkt angekommen ist. Bitte sieh im Plan nach, bevor du noch einmal sendest.": {
+  "en": "It is unclear whether the point arrived. Please look in the plan before you send again.",
+  "fi": "On epäselvää, saapuiko kohta perille. Katso suunnitelmasta, ennen kuin lähetät uudelleen."
+ },
+ "Der Punkt steht nicht im Plan, wahrscheinlich hat gerade jemand anderes gespeichert. Bitte noch einmal senden.": {
+  "en": "The point is not in the plan, probably someone else has just saved. Please send again.",
+  "fi": "Kohta ei ole suunnitelmassa, luultavasti joku muu juuri tallensi. Lähetä uudelleen."
+ },
+ "An diesem Plan schreibt gerade jemand anderes. Bitte in einer Minute noch einmal versuchen.": {
+  "en": "Someone else is writing in this plan right now. Please try again in a minute.",
+  "fi": "Joku muu kirjoittaa juuri tähän suunnitelmaan. Yritä minuutin kuluttua uudelleen."
+ },
+ "Es ist unklar, ob der letzte Versuch angekommen ist. Bitte sieh zuerst im Berichte-Repo nach.\n\nTrotzdem noch einmal senden?": {
+  "en": "It is unclear whether the last attempt arrived. Please look in the report repo first.\n\nSend again anyway?",
+  "fi": "On epäselvää, saapuiko viime yritys perille. Katso ensin raporttivarastosta.\n\nLähetetäänkö silti uudelleen?"
+ },
+ "Diesen Punkt öffentlich an den Plan anhängen, unter deinem GitHub-Namen?": {
+  "en": "Add this point publicly to the plan, under your GitHub name?",
+  "fi": "Lisätäänkö tämä kohta suunnitelmaan julkisesti GitHub-nimelläsi?"
+ },
+ "Diesen Testplan öffentlich anlegen, unter deinem GitHub-Namen?": {
+  "en": "Create this test plan publicly, under your GitHub name?",
+  "fi": "Luodaanko tämä testisuunnitelma julkisesti GitHub-nimelläsi?"
+ },
+ "Gesendet: Punkt {} im Plan #{}.": {
+  "en": "Sent: point {} in plan #{}.",
+  "fi": "Lähetetty: kohta {} suunnitelmassa #{}."
+ },
+ "Die Seite zeigt es in ein paar Minuten. Der nächste Punkt kommt in denselben Plan, wenn du oben nichts änderst.": {
+  "en": "The page shows it in a few minutes. The next point goes into the same plan unless you change something at the top.",
+  "fi": "Sivu näyttää sen muutaman minuutin kuluttua. Seuraava kohta menee samaan suunnitelmaan, ellet muuta ylhäällä mitään."
  }
 }

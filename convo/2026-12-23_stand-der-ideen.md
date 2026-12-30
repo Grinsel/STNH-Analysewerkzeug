@@ -373,6 +373,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G284 | Testpool: Knöpfe zu Bericht, Plan und eigenem Fall, sagt den nächsten Schritt | 1.279.0 |
 | G285 | „Problem melden“: fragt nach dem Browser, leert die Felder, Weg zum Debug-Verlauf | 1.280.0 |
 | G286 | Rolle oben im Fenster | 1.281.0 |
+| G287 | Testpunkte im Werkzeug anlegen, in neuen oder vorhandenen Plänen | 1.282.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
