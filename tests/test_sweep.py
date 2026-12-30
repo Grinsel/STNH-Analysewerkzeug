@@ -418,7 +418,7 @@ class WithoutLocal(InTheTool):
         order = list(app.cfg["ai_order"])
         self.assertEqual((win.more_ai.rest(), win.more_claude.rest()), (["gemini"], ["claude"]))
         self.said["gemini"] = lambda p: gui.costs.UsedUp("Leer.") if len(self.far) > 1 else "\n".join(f"P{n} | ok" for n in range(1, 14))
-        with mock.patch.object(win, "run_ai", lambda real=win.run_ai: real("gemini")):
+        with mock.patch.object(win, "run_ai", lambda *a, real=win.run_ai: real("gemini")):
             self.counted()
         self.wait()
         self.assertIn("Anfragen an Google", self.questions[0][1].replace("Gemini", "Google"))
