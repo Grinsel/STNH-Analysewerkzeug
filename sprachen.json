@@ -14979,10 +14979,6 @@
   "en": "This is already your report. Your case now belongs to no. {}, no second one was created.",
   "fi": "Tämä on jo sinun raporttisi. Tapauksesi kuuluu nyt numeroon {}, toista ei luotu."
  },
- "Ältere Berichte stehen im Berichte-Repo unter einem Namen von früher, nicht unter deinem GitHub-Namen. Wähle ihn aus, dann erkennt das Werkzeug sie als deine. Mehrere sind möglich. Die Namen gehen nirgends hinaus.": {
-  "en": "Older reports are listed in the report repo under a name from earlier, not under your GitHub name. Pick it, and the tool recognises them as yours. You can choose several. The names are not sent anywhere.",
-  "fi": "Vanhemmat raportit ovat raporttivarastossa aiemman nimen alla, eivät GitHub-nimesi alla. Valitse se, niin työkalu tunnistaa ne sinun raporteiksesi. Voit valita useita. Nimiä ei lähetetä minnekään."
- },
  "Diesen Namen wieder herausnehmen": {
   "en": "Remove this name again",
   "fi": "Poista tämä nimi"
@@ -15019,10 +15015,6 @@
   "en": "Open posts in",
   "fi": "Avaa viestit kohteessa"
  },
- "Tut die Discord-App beim Öffnen nichts, nimm den Browser. Mit einem Rechtsklick auf den Knopf hast du jedes Mal die Wahl.": {
-  "en": "If the Discord app does nothing when opening, use the browser. A right-click on the button lets you choose each time.",
-  "fi": "Jos Discord-sovellus ei tee mitään avattaessa, käytä selainta. Painikkeen napsautus hiiren oikealla antaa valita joka kerta."
- },
  "Discord-App": {
   "en": "Discord app",
   "fi": "Discord-sovellus"
@@ -15030,5 +15022,13 @@
  "Browser": {
   "en": "Browser",
   "fi": "Selain"
+ },
+ "So heißt du in Berichten, die aus Discord übernommen sind. Mehrere Namen sind möglich, sie gehen nirgends hinaus.": {
+  "en": "Your name in reports imported from Discord. You can choose several names, they are not sent anywhere.",
+  "fi": "Nimesi Discordista tuoduissa raporteissa. Nimiä voi olla useita, eikä niitä lähetetä minnekään."
+ },
+ "Ein Rechtsklick auf den Knopf lässt dir jedes Mal die Wahl.": {
+  "en": "A right-click on the button lets you choose each time.",
+  "fi": "Painikkeen napsautus hiiren oikealla antaa valita joka kerta."
  }
 }
