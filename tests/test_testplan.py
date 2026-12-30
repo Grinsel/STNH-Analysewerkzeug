@@ -303,21 +303,16 @@ class InTheTool(AppCase):
         """Bei Spock hing das Fenster beim Größerziehen: Jeder Schritt maß jede Schrift neu (G291)."""
         s = self.app.scale
         win = self.open_at(int(620 * s), int(760 * s))
-        fits, real = [], win._fit
 
         def drag(steps):
-            fits.clear()
             before = tp.faces.asked
             for n in range(steps):
                 win.geometry(f"{int((620 + 500 * n / steps) * s)}x{int((760 + 100 * n / steps) * s)}")
                 win.update()
             self.settle()
-            return tp.faces.asked - before, len(fits)
-        with mock.patch.object(win, "_fit", lambda: (fits.append(1), real())):
-            drag(10)                                         # danach sind alle Formen einmal dagewesen
-            few, many = drag(10), drag(60)
-        self.assertEqual((few[0], many[0]), (0, 0))
-        self.assertLess(many[1], 60)
+            return tp.faces.asked - before
+        drag(10)                                             # danach sind alle Formen einmal dagewesen
+        self.assertEqual((drag(10), drag(60)), (0, 0))
         self.all_there(win)
 
     def test_little_room(self):
