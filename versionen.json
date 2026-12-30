@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.255.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Wurde ein Bericht im Berichte-Repo gelöscht, sagt „🔄 Abgleichen“ das jetzt, in der Gruppe „Im Repo gelöscht“. Du kannst den Fall davon lösen, neu melden, in den Papierkorb legen oder so lassen. Von selbst ändert sich nichts, und an gelöschte Berichte geht nichts mehr hinaus.",
+   "Auch Fälle, die nur im Berichte-Repo stehen, zeigen im Bugreport die Zeile dazu, mit „Vom Bericht lösen …“."
+  ],
+  "en": [
+   "If a report was deleted in the report repo, “🔄 Compare” now says so, in the group “Deleted in the repo”. You can detach the case, report it again, put it in the recycle bin or leave it. Nothing changes by itself, and nothing is sent to deleted reports any more.",
+   "Cases that are only in the report repo now show the line about it in the bug report too, with “Detach from the report …”."
+  ],
+  "fi": [
+   "Jos raportti on poistettu raporttireposta, ”🔄 Vertaa” kertoo sen nyt ryhmässä ”Poistettu reposta”. Voit irrottaa tapauksen, ilmoittaa sen uudelleen, siirtää sen roskakoriin tai jättää sen näin. Mikään ei muutu itsestään, eikä poistettuihin raportteihin enää lähetetä mitään.",
+   "Myös vain raporttirepossa olevat tapaukset näyttävät nyt siitä rivin virheraportissa, painikkeella ”Irrota raportista …”."
+  ]
+ },
+ {
   "version": "1.254.0",
   "datum": "30.12.2026",
   "de": [
@@ -2140,7 +2156,7 @@
    "Der Wächter in den Tests kennt jetzt auch jede Stelle, die in eine Datei schreibt"
   ],
   "en": [
-   "When reporting to the reports repo: an indented line such as “  ### Cause” or “ Status: …” now stays plain text too and cannot upset the report",
+   "When reporting to the report repo: an indented line such as “  ### Cause” or “ Status: …” now stays plain text too and cannot upset the report",
    "The guard in the tests now also knows every place that writes to a file"
   ],
   "fi": [
@@ -2155,7 +2171,7 @@
    "„🔄 Abgleichen“ kann deinen Status jetzt auch ins Berichte-Repo geben, einzeln und nach einer Rückfrage. Den Knopf sieht nur, wer dort Rechte hat. Haben sich beide Seiten geändert, steht das dabei."
   ],
   "en": [
-   "“🔄 Compare” can now also send your status to the reports repo, one at a time and after a question. Only people with rights there see the button. If both sides changed, it says so."
+   "“🔄 Compare” can now also send your status to the report repo, one at a time and after a question. Only people with rights there see the button. If both sides changed, it says so."
   ],
   "fi": [
    "”🔄 Vertaa” voi nyt myös lähettää tilasi raporttirepoon, yksi kerrallaan ja kysymyksen jälkeen. Painikkeen näkevät vain ne, joilla on siellä oikeudet. Jos molemmat puolet ovat muuttuneet, se kerrotaan."
@@ -2168,7 +2184,7 @@
    "Neu im Bugreport: „🌐 Ins Berichte-Repo melden …“. Einmal mit einem Code bei GitHub anmelden, die Vorschau ansehen, absenden. Danach steht der Link im Fall. Der Weg nach Discord bleibt."
   ],
   "en": [
-   "New in the bug report: “🌐 Report to the reports repo …”. Sign in to GitHub once with a code, check the preview, send. The link is then in the case. The way to Discord stays."
+   "New in the bug report: “🌐 Report to the report repo …”. Sign in to GitHub once with a code, check the preview, send. The link is then in the case. The way to Discord stays."
   ],
   "fi": [
    "Uutta virheraportissa: ”🌐 Ilmoita raporttirepoon …”. Kirjaudu kerran GitHubiin koodilla, katso esikatselu, lähetä. Sen jälkeen linkki on tapauksessa. Tie Discordiin säilyy."
@@ -2220,7 +2236,7 @@
    "Neu in „Meldungen“: „🔄 Abgleichen“ zeigt, was im Berichte-Repo neu ist, wo der Status anders ist und was dort fehlt. Nur lesend, übernommen wird erst nach deinem Klick. Dazu die Spalten „Repo-Nr.“ und „Von“."
   ],
   "en": [
-   "New in “Messages”: “🔄 Compare” shows what is new in the reports repo, where the status differs and what is missing there. Read-only, nothing is taken over until you click. Plus the columns “Repo no.” and “By”."
+   "New in “Messages”: “🔄 Compare” shows what is new in the report repo, where the status differs and what is missing there. Read-only, nothing is taken over until you click. Plus the columns “Repo no.” and “By”."
   ],
   "fi": [
    "Uutta kohdassa ”Viestit”: ”🔄 Vertaa” näyttää, mitä uutta raporttirepossa on, missä tila eroaa ja mitä sieltä puuttuu. Vain luku, mitään ei oteta käyttöön ennen napsautustasi. Lisäksi sarakkeet ”Repon nro” ja ”Kuka”."
@@ -2473,7 +2489,7 @@
    "Neu in „Meldungen“: „🌐 Fall holen …“ öffnet einen Bericht aus dem Berichte-Repo als eigenen Fall, auf Wunsch mit Anhängen. Einen vorhandenen Fall ergänzt es nur, deine Texte bleiben."
   ],
   "en": [
-   "New in “Messages”: “🌐 Get case …” opens a report from the reports repo as your own case, with attachments if you like. An existing case is only completed, your texts stay."
+   "New in “Messages”: “🌐 Get case …” opens a report from the report repo as your own case, with attachments if you like. An existing case is only completed, your texts stay."
   ],
   "fi": [
    "Uutta kohdassa ”Viestit”: ”🌐 Hae tapaus …” avaa raporttivaraston raportin omana tapauksenasi, halutessasi liitteineen. Olemassa olevaa tapausta vain täydennetään, tekstisi säilyvät."
@@ -2487,7 +2503,7 @@
    "Testlisten aus einer Datei dürfen jetzt auch „Expected:“, „Wrong:“ und „Empire:“ enthalten."
   ],
   "en": [
-   "New in the test plan: “🌐 Plans from the developers …” gets open test plans from the page of the reports repo. Only when you click it, and read only.",
+   "New in the test plan: “🌐 Plans from the developers …” gets open test plans from the page of the report repo. Only when you click it, and read only.",
    "Test lists from a file may now also contain “Expected:”, “Wrong:” and “Empire:”."
   ],
   "fi": [

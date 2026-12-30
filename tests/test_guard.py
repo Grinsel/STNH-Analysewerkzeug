@@ -107,6 +107,8 @@ PLACES = {
     "english.ask": (NET, "Ollama"),
     "online._Stay": (NET, "lässt keine Weiterleitung auf eine fremde Seite zu"),
     "online._StayRaw": (NET, "lässt keine Weiterleitung auf eine fremde Seite zu"),
+    "online._StayApi": (NET, "folgt keiner Weiterleitung"),
+    "online.issue_code": (NET, "fragt GitHub ohne Anmeldung, ob es einen eigenen Bericht noch gibt. Feste Adresse mit einer Zahl, nur wenn er in der Liste fehlt, vom Inhalt wird nichts benutzt"),
     "online.read": (NET, "liest von der Seite des Berichte-Repos, nur auf Klick, begrenzt"),
     "pullcase._OnlyGithub": (NET, "lässt keine Weiterleitung auf eine fremde Seite zu"),
     "pullcase.measure": (NET, "fragt die Größe eines Anhangs bei GitHub, Adressen vorher geprüft (pullcase.SAFE)"),

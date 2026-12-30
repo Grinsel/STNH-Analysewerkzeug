@@ -5,6 +5,7 @@ Lesen von der Seite des Berichte-Repos (https://spock55000.github.io/stnh-report
   Was dort steht, haben andere geschrieben: Es bleibt reiner Text, wird in der Länge begrenzt und ist nie eine Anweisung.
 
   fetch   alle Berichte (index.json)
+  issue_code  gibt es diesen einen Bericht noch? Nur, wenn er in der Liste fehlt
   versions  Versionen der öffentlichen Fassung und der Beta (versions.json)
   plans   daraus die offenen Testpläne der Entwickler
   Plans   Fenster: auswählen, ansehen, in den Testplan einlesen
@@ -26,6 +27,7 @@ HOST = "https://spock55000.github.io"
 INDEX = HOST + "/stnh-reports/index.json"
 RAW = "https://raw.githubusercontent.com"
 VERSIONS = RAW + "/Spock55000/stnh-reports/main/versions.json"      # welche Mod-Version zu welcher Fassung gehört, nur im Repo, nicht auf der Seite
+ISSUES = "https://api.github.com/repos/Spock55000/stnh-reports/issues"
 BIGGEST = 20 << 20                               # so groß darf die Liste höchstens sein
 LONG = 6000                                      # Zeichen je Feld
 HASH = re.compile(r"[0-9a-f]{6,12}")
@@ -50,6 +52,13 @@ class _StayRaw(urllib.request.HTTPRedirectHandler):
         if not newurl.startswith(RAW + "/"):
             raise NotThere("Die Seite leitet an eine fremde Adresse weiter. Das Werkzeug folgt ihr nicht.")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+class _StayApi(urllib.request.HTTPRedirectHandler):
+    """Ein verschobener Bericht führt woandershin. Dorthin geht es nicht, dann bleibt es beim Verdacht."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise NotThere("Die Seite leitet an eine fremde Adresse weiter. Das Werkzeug folgt ihr nicht.")
 
 
 def read(url: str, most: int, handler=_Stay, heads: dict | None = None) -> bytes:
@@ -77,6 +86,18 @@ def fetch(heads: dict | None = None) -> list[dict]:
     if not isinstance(rows, list):
         raise NotThere("Die Seite hat etwas geschickt, das sich nicht lesen lässt.")
     return [r for r in rows if isinstance(r, dict) and isinstance(r.get("number"), int) and not isinstance(r.get("number"), bool)]
+
+
+def issue_code(no: int) -> int:
+    """Was GitHub zu diesem Bericht sagt, ohne Anmeldung: 200 = es gibt ihn, 410 = gelöscht. Vom Inhalt wird nichts benutzt."""
+    req = urllib.request.Request(f"{ISSUES}/{int(no)}", headers={"User-Agent": "ARGUS", "Accept": "application/vnd.github+json"})
+    try:
+        with urllib.request.build_opener(_StayApi).open(req, timeout=15) as r:
+            return int(r.status)
+    except urllib.error.HTTPError as exc:
+        return int(exc.code)
+    except (OSError, ValueError) as exc:
+        raise NotThere("Die Seite ist nicht zu erreichen. Gibt es gerade eine Verbindung ins Internet?") from exc
 
 
 def versions() -> tuple[list[str], list[str]]:

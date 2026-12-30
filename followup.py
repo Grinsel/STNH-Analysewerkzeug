@@ -33,6 +33,7 @@ import report as rp
 import refuse
 import signin
 import signwin
+import vanished
 import whose
 import winhelp
 from lang import tr
@@ -423,6 +424,9 @@ class Out(signwin.Signing, tk.Toplevel):
         import tellrepo
         no = self.no
         if self.busy or not no or not self.text() or not self.keep():
+            return
+        if vanished.gone(self.app, no):
+            self.lbl.configure(text=vanished.WHY)
             return
         body = "\n\n".join(x for x in (tellrepo.calm(self.outgoing()), self.order()) if x)
         other = whose.strange(self.app, self.case)

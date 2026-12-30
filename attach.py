@@ -33,6 +33,7 @@ import places
 import pullcase
 import report as rp
 import signin
+import vanished
 from cleansave import PAGE, Unknown
 from lang import tr
 
@@ -295,8 +296,11 @@ class Window(tk.Toplevel):
 
     def look(self):
         n = len(self.chosen())
+        lost = n == 1 and vanished.gone(self.app, self.rows[self.chosen()[0]][1]["no"])
         for b in (self.btn_folder, self.btn_report, self.btn_pictures):
-            b.configure(state="normal" if n == 1 and not self.busy else "disabled")
+            b.configure(state="normal" if n == 1 and not self.busy and not lost else "disabled")
+        if lost:
+            self.lbl.configure(text=vanished.WHY)
         self.btn_done.configure(state="normal" if n and not self.busy else "disabled")
 
     def folder(self):

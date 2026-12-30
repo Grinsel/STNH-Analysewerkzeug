@@ -7656,7 +7656,7 @@
   "fi": "Kehittäjien suunnitelmat"
  },
  "Holt offene Testpläne von der Seite des Berichte-Repos, nur lesend": {
-  "en": "Gets open test plans from the page of the reports repo, read only",
+  "en": "Gets open test plans from the page of the report repo, read only",
   "fi": "Hakee avoimet testisuunnitelmat raporttisivulta, vain luku"
  },
  "Lade die Testpläne …": {
@@ -7716,7 +7716,7 @@
   "fi": "Sivu lähetti jotain, mitä ei voi lukea."
  },
  "Einen Fall aus dem Berichte-Repo holen, nur lesend": {
-  "en": "Get a case from the reports repo, read only",
+  "en": "Get a case from the report repo, read only",
   "fi": "Hae tapaus raporttivarastosta, vain luku"
  },
  "🌐 Fall holen …": {
@@ -7724,7 +7724,7 @@
   "fi": "🌐 Hae tapaus …"
  },
  "Fall aus dem Berichte-Repo holen": {
-  "en": "Get a case from the reports repo",
+  "en": "Get a case from the report repo",
   "fi": "Hae tapaus raporttivarastosta"
  },
  "Nummer oder Link des Berichts:": {
@@ -7736,7 +7736,7 @@
   "fi": "🌐 Hae"
  },
  "Gelesen wird nur die öffentliche Seite des Berichte-Repos, ohne Anmeldung.": {
-  "en": "Only the public page of the reports repo is read, without signing in.",
+  "en": "Only the public page of the report repo is read, without signing in.",
   "fi": "Vain raporttivaraston julkista sivua luetaan, ilman kirjautumista."
  },
  "Fall anlegen": {
@@ -7800,7 +7800,7 @@
   "fi": "Tapaus täydennetty, uusia tietoja: {}."
  },
  "Fall aus dem Berichte-Repo angelegt und geöffnet.": {
-  "en": "Case from the reports repo created and opened.",
+  "en": "Case from the report repo created and opened.",
   "fi": "Raporttivaraston tapaus luotu ja avattu."
  },
  "Verlauf mit dem Entwickler": {
@@ -8280,11 +8280,11 @@
   "fi": "🔄 Vertaa ({})"
  },
  "Was ist neu im Berichte-Repo, wo ist der Status anders? Nur lesend": {
-  "en": "What is new in the reports repo, where does the status differ? Read-only",
+  "en": "What is new in the report repo, where does the status differ? Read-only",
   "fi": "Mitä uutta raporttirepossa on, missä tila eroaa? Vain luku"
  },
  "Mit dem Berichte-Repo abgleichen": {
-  "en": "Compare with the reports repo",
+  "en": "Compare with the report repo",
   "fi": "Vertaa raporttirepoon"
  },
  "🔄 Neu laden": {
@@ -8340,7 +8340,7 @@
   "fi": "Ladataan raportteja …"
  },
  "Gelesen wird nur die öffentliche Seite des Berichte-Repos, ohne Anmeldung. Stand der Seite: {}.": {
-  "en": "Only the public page of the reports repo is read, without signing in. Page as of: {}.",
+  "en": "Only the public page of the report repo is read, without signing in. Page as of: {}.",
   "fi": "Vain raporttirepon julkinen sivu luetaan, ilman kirjautumista. Sivun tila: {}."
  },
  "Neu im Repo ({})": {
@@ -8384,7 +8384,7 @@
   "fi": "{} tapausta luotu."
  },
  "Das Berichte-Repo kennt dazu schon Nr. {}: {} ({})": {
-  "en": "The reports repo already has no. {} about this: {} ({})",
+  "en": "The report repo already has no. {} about this: {} ({})",
   "fi": "Raporttirepossa on jo nro {} tästä: {} ({})"
  },
  "Beim Start nach neuen Meldungen sehen": {
@@ -8652,7 +8652,7 @@
   "fi": "Tarkistetaan, käyttääkö modi yhä poistettuja …"
  },
  "🌐  Ins Berichte-Repo melden …": {
-  "en": "🌐  Report to the reports repo …",
+  "en": "🌐  Report to the report repo …",
   "fi": "🌐  Ilmoita raporttirepoon …"
  },
  "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben": {
@@ -8660,7 +8660,7 @@
   "fi": "Julkisesti GitHubissa, ensin esikatselu. Tie Discordiin säilyy ennallaan"
  },
  "Ins Berichte-Repo melden": {
-  "en": "Report to the reports repo",
+  "en": "Report to the report repo",
   "fi": "Ilmoita raporttirepoon"
  },
  "🌐 Melden …": {
@@ -8808,11 +8808,11 @@
   "fi": "GitHub ei salli tätä. Joko GitHub-sovellukselta puuttuu oikeus ”Issues: Read and write”, tai pyyntöjä oli juuri liikaa."
  },
  "GitHub findet das Berichte-Repo mit dieser Anmeldung nicht. Ist die GitHub-App dort installiert? Das kann nur Spock einrichten.": {
-  "en": "GitHub cannot find the reports repo with this sign-in. Is the GitHub App installed there? Only Spock can set that up.",
+  "en": "GitHub cannot find the report repo with this sign-in. Is the GitHub App installed there? Only Spock can set that up.",
   "fi": "GitHub ei löydä raporttirepoa tällä kirjautumisella. Onko GitHub-sovellus asennettu sinne? Vain Spock voi tehdä sen."
  },
  "Im Berichte-Repo sind Berichte gerade abgeschaltet.": {
-  "en": "Reports are currently switched off in the reports repo.",
+  "en": "Reports are currently switched off in the report repo.",
   "fi": "Raportit ovat juuri nyt pois käytöstä raporttirepossa."
  },
  "GitHub hat den Bericht nicht angenommen, vielleicht ist er zu lang.": {
@@ -14188,7 +14188,7 @@
   "fi": "Tämä voi vielä olla sattumaa."
  },
  "Im Berichte-Repo hat noch niemand aus dem Team etwas geschrieben.": {
-  "en": "Nobody from the team has written anything in the reports repo yet.",
+  "en": "Nobody from the team has written anything in the report repo yet.",
   "fi": "Kukaan tiimistä ei ole vielä kirjoittanut mitään raporttirepoon."
  },
  "Keine neue Antwort. Nachgesehen: {} Kommentare aus dem Team.": {
@@ -14340,7 +14340,7 @@
   "fi": "Raportit, joissa mainitaan muutettu kohta. Muutettu ei tarkoita korjattua:"
  },
  "Berichte aus dem Berichte-Repo sind nicht dabei: Es wurde noch nie abgeglichen („Meldungen“, „Abgleichen“).": {
-  "en": "Reports from the reports repo are not included: nothing has been compared with it yet (“Reports”, “Compare”).",
+  "en": "Reports from the report repo are not included: nothing has been compared with it yet (“Reports”, “Compare”).",
   "fi": "Raporttirepon raportit eivät ole mukana: siihen ei ole vielä verrattu (”Ilmoitukset”, ”Vertaa”)."
  },
  "Nicht öffentlich": {
@@ -14476,7 +14476,99 @@
   "fi": "Nimesi Discordissa"
  },
  "Ältere Berichte stehen unter diesem Namen im Berichte-Repo. Trägst du ihn ein, erkennt das Werkzeug sie als deine. Der Name geht nirgends hinaus.": {
-  "en": "Older reports are in the reports repo under this name. If you enter it, the tool recognises them as yours. The name is not sent anywhere.",
+  "en": "Older reports are in the report repo under this name. If you enter it, the tool recognises them as yours. The name is not sent anywhere.",
   "fi": "Vanhemmat raportit ovat raporttirepossa tällä nimellä. Jos kirjoitat sen tähän, työkalu tunnistaa ne omiksesi. Nimeä ei lähetetä minnekään."
+ },
+ "Im Repo gelöscht": {
+  "en": "Deleted in the repo",
+  "fi": "Poistettu reposta"
+ },
+ "im Repo gelöscht": {
+  "en": "deleted in the repo",
+  "fi": "poistettu reposta"
+ },
+ "Im Repo gelöscht ({})": {
+  "en": "Deleted in the repo ({})",
+  "fi": "Poistettu reposta ({})"
+ },
+ "Neu melden …": {
+  "en": "Report again …",
+  "fi": "Ilmoita uudelleen …"
+ },
+ "🗑 Fall in den Papierkorb …": {
+  "en": "🗑 Case to the recycle bin …",
+  "fi": "🗑 Tapaus roskakoriin …"
+ },
+ "Der Fall ist danach wieder ein Entwurf. Steht er auch in Discord, gilt er dort weiter als gemeldet": {
+  "en": "The case is a draft again afterwards. If it is on Discord too, it still counts as reported there",
+  "fi": "Tapaus on sen jälkeen taas luonnos. Jos se on myös Discordissa, se on siellä edelleen ilmoitettu"
+ },
+ "Löst den Fall vom alten Bericht und öffnet die Vorschau. Gemeldet wird erst dort": {
+  "en": "Detaches the case from the old report and opens the preview. It is only reported from there",
+  "fi": "Irrottaa tapauksen vanhasta raportista ja avaa esikatselun. Ilmoitus tehdään vasta siellä"
+ },
+ "Nichts ändert sich, und das Werkzeug fragt dazu nicht noch einmal": {
+  "en": "Nothing changes, and the tool does not ask about it again",
+  "fi": "Mikään ei muutu, eikä työkalu kysy tästä uudelleen"
+ },
+ "Nach einer Rückfrage": {
+  "en": "After a question",
+  "fi": "Kysymyksen jälkeen"
+ },
+ "Steht auch in": {
+  "en": "Also in",
+  "fi": "Myös täällä"
+ },
+ "Gelöscht?": {
+  "en": "Deleted?",
+  "fi": "Poistettu?"
+ },
+ "nicht sicher": {
+  "en": "not sure",
+  "fi": "ei varmaa"
+ },
+ "⚠ Auf einmal fehlen {} Berichte. Vielleicht stimmt gerade etwas mit dem Repo nicht. Bitte sieh erst dort nach, bevor du hier etwas änderst.": {
+  "en": "⚠ {} reports are missing all at once. Maybe something is wrong with the repo right now. Please look there first before you change anything here.",
+  "fi": "⚠ {} raporttia puuttuu yhtäkkiä. Ehkä repossa on juuri nyt jokin vialla. Katso ensin sieltä, ennen kuin muutat täällä mitään."
+ },
+ "Diese Berichte stehen nicht mehr im Berichte-Repo. Dorthin geht nichts mehr hinaus. Ohne Klick ändert sich nichts.": {
+  "en": "These reports are no longer in the report repo. Nothing is sent there any more. Nothing changes without a click.",
+  "fi": "Näitä raportteja ei enää ole raporttirepossa. Sinne ei enää lähetetä mitään. Mikään ei muutu ilman napsautusta."
+ },
+ "GitHub sagt: Nr. {} wurde gelöscht.": {
+  "en": "GitHub says: no. {} was deleted.",
+  "fi": "GitHub kertoo: nro {} on poistettu."
+ },
+ "Nr. {} fehlt in der Liste. GitHub hat es nicht bestätigt, vielleicht gibt es den Bericht noch.": {
+  "en": "No. {} is missing from the list. GitHub has not confirmed it, maybe the report still exists.",
+  "fi": "Nro {} puuttuu luettelosta. GitHub ei ole vahvistanut sitä, ehkä raportti on vielä olemassa."
+ },
+ "Gelöst.": {
+  "en": "Detached.",
+  "fi": "Irrotettu."
+ },
+ "Den Fall gibt es hier nicht mehr.": {
+  "en": "The case no longer exists here.",
+  "fi": "Tapausta ei ole täällä enää."
+ },
+ "Bleibt so.": {
+  "en": "Stays as it is.",
+  "fi": "Pysyy ennallaan."
+ },
+ "Der Bericht ist im Berichte-Repo gelöscht. Dorthin geht nichts mehr hinaus.": {
+  "en": "The report has been deleted in the report repo. Nothing is sent there any more.",
+  "fi": "Raportti on poistettu raporttireposta. Sinne ei enää lähetetä mitään."
+ },
+ "Bericht Nr. {} ist im Berichte-Repo gelöscht. Dorthin geht nichts mehr hinaus.": {
+  "en": "Report no. {} has been deleted in the report repo. Nothing is sent there any more.",
+  "fi": "Raportti nro {} on poistettu raporttireposta. Sinne ei enää lähetetä mitään."
+ },
+ "✓ Im Berichte-Repo (Nr. {})": {
+  "en": "✓ In the report repo (no. {})",
+  "fi": "✓ Raporttirepossa (nro {})"
+ },
+ "Den Fall vom gelöschten Bericht lösen? Steht er auch in Discord, gilt er dort weiter als gemeldet. Sonst ist er wieder ein Entwurf.": {
+  "en": "Detach the case from the deleted report? If it is on Discord too, it still counts as reported there. Otherwise it is a draft again.",
+  "fi": "Irrotetaanko tapaus poistetusta raportista? Jos se on myös Discordissa, se on siellä edelleen ilmoitettu. Muuten se on taas luonnos."
  }
 }

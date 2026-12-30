@@ -16,6 +16,7 @@ import followup
 import pullcase
 import refuse
 import tellrepo
+import vanished
 from lang import tr
 
 
@@ -23,9 +24,9 @@ def own(known: list[cs.Case]) -> list[cs.Case]:
     return sorted((c for c in known if not c.kind and not c.archived and (c.sent or c.belongs or not c.report)), key=lambda c: c.id, reverse=True)
 
 
-def where(c: cs.Case, no: int) -> str:
+def where(c: cs.Case, no: int, lost: bool = False) -> str:
     out = [tr("Discord")] if cs.DISCORD_LINK.fullmatch(c.link) else []
-    return " + ".join(out + [f"{tr('Berichte-Repo')} Nr. {no}"] * bool(no)) or "–"
+    return " + ".join(out + [tr("im Repo gelöscht") if lost else f"{tr('Berichte-Repo')} Nr. {no}"] * bool(no)) or "–"
 
 
 class Page(ttk.Frame):
@@ -65,7 +66,7 @@ class Page(ttk.Frame):
         before = self.tree.selection()
         self.tree.delete(*self.tree.get_children())
         for c in self.shown.values():
-            self.tree.insert("", "end", iid=c.id, values=(c.title, c.day, tr(c.status) if c.status else "–", where(c, self.number(c))))
+            self.tree.insert("", "end", iid=c.id, values=(c.title, c.day, tr(c.status) if c.status else "–", where(c, no := self.number(c), vanished.gone(self.app, no))))
         self.lbl_none.pack_forget() if self.shown else self.lbl_none.pack(side="left", padx=12)
         want = done if done in self.shown else before[0] if before and before[0] in self.shown else next(iter(self.shown), "")
         if want:
@@ -86,8 +87,9 @@ class Page(ttk.Frame):
     def look(self):
         c = self.one()
         no = self.number(c) if c else 0
+        no = 0 if vanished.gone(self.app, no) else no        # neu melden geht dann in „Fortgeschritten“, erst nach dem Lösen
         on = {self.btn_open: bool(c), self.btn_talk: bool(c) and c.status not in cs.UNSENT, self.btn_post: bool(c) and bool(cs.DISCORD_LINK.fullmatch(c.link)), self.btn_report: bool(no),
-              self.btn_tell: bool(c) and not no and c.status not in cs.UNSENT}
+              self.btn_tell: bool(c) and not self.number(c) and c.status not in cs.UNSENT}
         for b, yes in on.items():
             b.configure(state="normal" if yes else "disabled")
         self.btn_talk.configure(text=f"{tr('Antwort der Entwickler')} ({c.talks})" if c and c.talks else "Antwort der Entwickler")

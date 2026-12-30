@@ -61,6 +61,7 @@ import tellrepo
 import testmod as tm
 import vanilla
 import versions as vs
+import vanished
 import whose
 import winhelp
 from lang import tr
@@ -1279,15 +1280,16 @@ class ReportPage(stepkeys.StepKeys):
     def show_repo(self):
         """Neben dem Beitrag in Discord: Steht der Fall auch im Berichte-Repo? Von selbst geht kein Fenster auf."""
         app = self.app
-        on = cs.DISCORD_LINK.fullmatch(self._saved_link) is not None and self.status not in cs.UNSENT
-        no = followup.issue(app, self._saved_link, app._report) if on else 0
+        forum = cs.DISCORD_LINK.fullmatch(self._saved_link) is not None
+        no = followup.issue(app, self._saved_link, app._report) if self.status not in cs.UNSENT else 0
+        on, lost = self.status not in cs.UNSENT and (forum or bool(no)), vanished.gone(app, no)      # auch ohne Beitrag in Discord
         there = statuspush.pending(app, app.case_id(create=False), self.status, no)
         if there and self._may is None:                      # still nachsehen, ohne Rechte dort gibt es den Knopf nicht
             self._may = False
             statuspush.rights(app, signin.Account(), self._allowed)
         there = there if self._may else None
         self.row_whose.look()
-        if (now := (on, no, there and there.theirs)) == self._repo_shown:
+        if (now := (on, forum, no, lost, there and there.theirs)) == self._repo_shown:
             return
         self._repo_shown = now
         for b in (self.btn_repo, self.btn_status, self.btn_undo, *self.btns_there):
@@ -1295,8 +1297,10 @@ class ReportPage(stepkeys.StepKeys):
         if not on:
             self.row_repo.pack_forget()
             return
-        self.lbl_repo.configure(text=followup.join(f"✓ Im Forum und im Repo (Nr. {no})" if no else "Steht im Forum. Auch ins Berichte-Repo?", f"Im Repo steht „{tr(there.theirs)}“." if there else ""))
-        for b in (*self.btns_there, self.btn_undo, *[self.btn_status] * bool(there)) if no else (self.btn_repo,):
+        self.lbl_repo.configure(foreground=app.pal["warn"] if lost else "", text=f"⚠ {tr(f'Bericht Nr. {no} ist im Berichte-Repo gelöscht. Dorthin geht nichts mehr hinaus.')}" if lost else
+                                followup.join(f"✓ Im Berichte-Repo (Nr. {no})" if no and not forum else f"✓ Im Forum und im Repo (Nr. {no})" if no else "Steht im Forum. Auch ins Berichte-Repo?", f"Im Repo steht „{tr(there.theirs)}“." if there else ""))
+        report, post = self.btns_there
+        for b in (*[report] * (not lost), *[post] * forum, self.btn_undo, *[self.btn_status] * bool(there)) if no else (self.btn_repo,):
             b.pack(side="right", padx=(6, 0))
         self.row_repo.pack(fill="x", pady=(4, 0), after=self._row_fresh)
 
