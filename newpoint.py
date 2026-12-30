@@ -156,18 +156,18 @@ class Window(signwin.Signing, tk.Toplevel):
         self.where.pack(fill="x")
         self.fresh = ttk.Frame(f)                            # nur bei einem neuen Plan
         self.fresh.pack(fill="x", pady=(4, 0))
-        ttk.Label(self.fresh, text="Worum geht es im Plan?").pack(side="left")
         self.var_about, self.var_version = tk.StringVar(self), tk.StringVar(self)
-        ttk.Label(self.fresh, text="Mod-Version:").pack(side="left", padx=(12, 4))
+        ttk.Label(self.fresh, text="Mod-Version:").pack(side="left", padx=(0, 4))
         versions = [f"{v} (beta)" for v in app.repo.tested[:10]] + [f"{v} (release)" for v in app.repo.published[:10]]
         now = rp.mod_hash(app.version)
         own = next((v for v in versions if now and v.startswith(now)), f"{now} ({'beta' if app.edition == locate.BETA else 'release'})" if now else "")
         self.cmb_version = ttk.Combobox(self.fresh, textvariable=self.var_version, state="readonly", width=18, values=list(dict.fromkeys(x for x in (own, *versions) if x)))
         self.var_version.set(own or next(iter(versions), ""))
         self.cmb_version.pack(side="left")
+        ttk.Label(self.fresh, text="Worum geht es im Plan?").pack(side="left", padx=(12, 6))
         ent = ttk.Entry(self.fresh, textvariable=self.var_about)
         ent.log_name = "Worum geht es im Plan?"
-        ent.pack(side="left", fill="x", expand=True, padx=(12, 0))
+        ent.pack(side="left", fill="x", expand=True)
         self.var_title, self.var_expect, self.var_report = tk.StringVar(self, title), tk.StringVar(self), tk.StringVar(self, f"#{report}" if report else "")
         ttk.Label(f, text="Titel").pack(anchor="w", pady=(8, 1))
         self.ent = ttk.Entry(f, textvariable=self.var_title)
