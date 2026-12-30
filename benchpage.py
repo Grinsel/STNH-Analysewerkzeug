@@ -72,6 +72,7 @@ class Window(tk.Toplevel):
         self.cmb_size.current(0)
         self.cmb_size.bind("<<ComboboxSelected>>", lambda e: self.estimate())
         self.cmb_size.pack(side="left", padx=(4, 10))
+        ttk.Button(row, text="Schließen", command=self.close).pack(side="right")      # oben: Unten nähme eine eigene Reihe den Läufen und Aufgaben den Platz weg
         self.btn_start = ttk.Button(row, text="▶ Start", style="Accent.TButton", command=self.start)
         self.btn_start.pack(side="left")
         self.btn_go = ttk.Button(row, text="⏵ Fortsetzen", command=self.go_on, state="disabled")
@@ -90,9 +91,6 @@ class Window(tk.Toplevel):
         self.lbl_state = app._wrapped(ttk.Label(f, textvariable=self.var_state))      # beide kommen und gehen
         self.bar = ttk.Progressbar(f, maximum=1)
         self.var_state.trace_add("write", lambda *_: self.show_state())
-        foot = ttk.Frame(f)
-        foot.pack(side="bottom", fill="x", pady=(8, 0))
-        ttk.Button(foot, text="Schließen", command=self.close).pack(side="right")
         pan = self.pan = ttk.PanedWindow(f, orient="vertical")
         panes.Panes(pan, s)
         pan.pack(fill="both", expand=True, pady=(8, 0))
@@ -153,6 +151,7 @@ class Window(tk.Toplevel):
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
         flow.stack(low, int(60 * s))
         low.rowconfigure(texts.grid_info()["row"], minsize=int(95 * s))      # Überschrift und wenigstens zwei Zeilen Text
+        self.bind("<Configure>", lambda e: e.widget is self and self.fit_models(), add="+")
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: not self.engine and self.close())      # läuft etwas, bricht ein versehentliches Esc es nicht ab
         app.apply_theme()
@@ -177,6 +176,12 @@ class Window(tk.Toplevel):
         """Läuft gerade etwas, hört es nach der Aufgabe auf. Alles Fertige ist gespeichert."""
         self.halt()
         self.destroy()
+
+    def fit_models(self):
+        """Nie mehr Zeilen als Modelle, und in einem niedrigen Fenster nur zwei. Die übrigen rollen."""
+        rows = max(1, min(3 if self.winfo_height() >= 760 * self.app.scale else 2, len(self.models.get_children()) or 1))
+        if int(str(self.models.cget("height"))) != rows:
+            self.models.configure(height=rows)
 
     def show_state(self):
         """Meldung und Balken stehen nur da, wenn es etwas zu zeigen gibt. Leer nähmen sie den Läufen darunter den Platz weg."""
@@ -231,7 +236,7 @@ class Window(tk.Toplevel):
         far = [(p, m) for p in cloud.PROVIDERS.values() if cloud.ready(p.id) for m in p.models]
         for p, m in far:                                     # nie von selbst angekreuzt
             self.models.insert("", "end", iid=f"{p.name}: {m.id}", values=("☐", f"{p.name}: {m.id}", "", "", tr("im Internet, mit deinem Schlüssel") + (f", {tr(m.note)}" if m.note else "")))
-        self.models.configure(height=max(1, min(3, len(self.models.get_children()))))
+        self.fit_models()
         if not got and not far:
             self.var_state.set("Es ist kein lokales Modell da. Läuft Ollama?")
         self.estimate()
@@ -256,7 +261,7 @@ class Window(tk.Toplevel):
             about.append(f"Eine KI im Internet braucht dafür höchstens {bench.requests(self.draft(self.size))} Anfragen je Modell.")
         if self.size != bc.SMALL:
             about.append(SKEWED)
-        self.var_about.set("\n".join(tr(x) for x in about))
+        self.var_about.set(" ".join(tr(x) for x in about))
 
     # ---------- Laufen lassen ----------
     def draft(self, size: str, cases: "list[bc.Case] | None" = None) -> bench.Run:

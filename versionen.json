@@ -106,19 +106,19 @@
   "datum": "30.12.2026",
   "de": [
    "Benchmarks: Zieht man die Grenze zwischen Läufen und Aufgaben, bleibt auf beiden Seiten alles Wichtige sichtbar, auch die Textfelder ganz unten.",
-   "Benchmarks: Mehr Platz für Läufe und Aufgaben. Der leere Streifen unter der Modellliste ist weg, Meldung und Balken kommen nur, wenn es etwas zu zeigen gibt.",
+   "Benchmarks: Mehr Platz für Läufe und Aufgaben. Der leere Streifen unter der Modellliste ist weg, „Schließen“ steht oben, Meldung und Balken kommen nur, wenn es etwas zu zeigen gibt.",
    "Benchmarks: „↻ Neu bewerten“ ist der Hauptknopf, solange alte Bewertungen da sind. Daneben steht, dass keine KI gefragt wird und es kein Kontingent kostet.",
    "In allen Fenstern mit einer ziehbaren Grenze zwischen oben und unten richtet sich die Mindesthöhe jetzt nach dem Inhalt: Überschriften, Knöpfe und ein paar Zeilen bleiben stehen."
   ],
   "en": [
    "Benchmarks: when you drag the divider between runs and tasks, everything important stays visible on both sides, including the text fields at the bottom.",
-   "Benchmarks: more room for runs and tasks. The empty strip below the model list is gone; message and progress bar only appear when there is something to show.",
+   "Benchmarks: more room for runs and tasks. The empty strip below the model list is gone, “Close” is at the top; message and progress bar only appear when there is something to show.",
    "Benchmarks: “↻ Score again” is the main button as long as there are old ratings. Next to it you can read that no AI is asked and none of your quota is used.",
    "In every window with a movable divider between top and bottom, the smallest height now follows the content: headings, buttons and a few lines stay visible."
   ],
   "fi": [
    "Vertailutestit: kun ajojen ja tehtävien välistä rajaa vedetään, kaikki tärkeä pysyy näkyvissä molemmin puolin, myös alimmat tekstikentät.",
-   "Vertailutestit: enemmän tilaa ajoille ja tehtäville. Malliluettelon alla ollut tyhjä kaista on poissa, ja viesti ja edistymispalkki näkyvät vain tarvittaessa.",
+   "Vertailutestit: enemmän tilaa ajoille ja tehtäville. Malliluettelon alla ollut tyhjä kaista on poissa, ”Sulje” on ylhäällä, ja viesti ja edistymispalkki näkyvät vain tarvittaessa.",
    "Vertailutestit: ”↻ Arvioi uudelleen” on pääpainike niin kauan kuin vanhoja arvioita on. Vieressä kerrotaan, ettei tekoälyltä kysytä mitään eikä kiintiötä kulu.",
    "Kaikissa ikkunoissa, joissa on siirrettävä raja ylä- ja alaosan välillä, pienin korkeus määräytyy nyt sisällön mukaan: otsikot, painikkeet ja muutama rivi pysyvät näkyvissä."
   ]
