@@ -14830,5 +14830,29 @@
  "(kein Textunterschied)": {
   "en": "(no text difference)",
   "fi": "(ei tekstieroa)"
+ },
+ "🤖 Zustand für eine KI kopieren …": {
+  "en": "🤖 Copy state for an AI …",
+  "fi": "🤖 Kopioi tila tekoälylle …"
+ },
+ "Zustand für eine KI kopieren": {
+  "en": "Copy state for an AI",
+  "fi": "Kopioi tila tekoälylle"
+ },
+ "Was das Werkzeug gerade zeigt, als Text für eine KI. Vorher siehst du ihn. Verschickt wird nichts": {
+  "en": "What the tool is showing right now, as text for an AI. You see it first. Nothing is sent",
+  "fi": "Mitä työkalu näyttää juuri nyt, tekstinä tekoälylle. Näet sen ensin. Mitään ei lähetetä"
+ },
+ "Für eine KI, die dir bei einem Problem mit dem Werkzeug hilft. Genau dieser Text wird kopiert, verschickt wird nichts. Deine Fälle, Berichte, Spielstände, Bilder, Schlüssel und Pfade sind nicht dabei.": {
+  "en": "For an AI that helps you with a problem with the tool. Exactly this text is copied, nothing is sent. Your cases, reports, saves, pictures, keys and paths are not included.",
+  "fi": "Tekoälylle, joka auttaa sinua työkalun ongelmassa. Juuri tämä teksti kopioidaan, mitään ei lähetetä. Tapauksesi, raporttisi, tallennuksesi, kuvasi, avaimesi ja polkusi eivät ole mukana."
+ },
+ "Nicht kopiert. Im Text steht noch:": {
+  "en": "Not copied. The text still contains:",
+  "fi": "Ei kopioitu. Tekstissä on vielä:"
+ },
+ "Kopiert. Jetzt bei der KI einfügen (Strg + V).": {
+  "en": "Copied. Now paste it into the AI (Ctrl + V).",
+  "fi": "Kopioitu. Liitä se nyt tekoälylle (Ctrl + V)."
  }
 }

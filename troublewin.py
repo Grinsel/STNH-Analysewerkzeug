@@ -14,6 +14,7 @@ import activity
 import checkup
 import cloud
 import crash
+import forai
 import pasted
 import places
 import role
@@ -22,6 +23,7 @@ import signwin
 import trouble
 import winhelp
 from lang import tr
+from tips import tip
 
 DRAFT = "trouble_draft"
 FIELDS = (("want", "Was wolltest du tun?"), ("got", "Was ist passiert?"), ("hoped", "Was hättest du erwartet?"))
@@ -52,6 +54,7 @@ class Window(signwin.Signing, tk.Toplevel):
         self.cmb.current(list(trouble.KINDS).index(kind or (kept.get("kind") if kept.get("kind") in trouble.KINDS else "error")))
         self.cmb.bind("<<ComboboxSelected>>", lambda e: self.changed())
         self.cmb.pack(side="left", padx=8)
+        tip(ttk.Button(row, text="🤖 Zustand für eine KI kopieren …", style="Small.TButton", command=self.for_ai), "Was das Werkzeug gerade zeigt, als Text für eine KI. Vorher siehst du ihn. Verschickt wird nichts").pack(side="right")
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(6, 0))
         ttk.Label(row, text="Titel").pack(side="left")
@@ -171,10 +174,11 @@ class Window(signwin.Signing, tk.Toplevel):
         return "\n\n".join(f"{name}:\n{str(v).strip()[:8000]}" for name, v in rows if str(v or "").strip())
 
     def _own(self) -> dict:
-        """Was in diesem Fall nie hinausgeht: eingestellte Adressen, hinterlegte Schlüssel, Namen aus dem Verlauf mit Entwicklern."""
-        app = self.app
-        devs = {str(x.get("who") or "").strip() for x in app._dialog} | {str(x) for x in (app.cfg.get("zustaendig") or {}).values() if " " in str(x) or any(c.isdigit() or c == "-" for c in str(x))}
-        return {"names": [*trouble.me(), *(n for n in devs if len(n) > 2)], "addresses": [str(app.cfg.get(k) or "") for k in ("ollama_url", "vision_url")], "secrets": [cloud.key(p) or "" for p in cloud.PROVIDERS.values()] + list(role.known())}
+        return own(self.app)
+
+    def for_ai(self):
+        """Ein Text zum Kopieren für eine KI, siehe forai.py. Er hat mit diesem Bericht nichts zu tun."""
+        return forai.Window(self.app, self.version, self._own(), (self,))
 
     def changed(self):
         self.keep()
@@ -317,6 +321,12 @@ class Window(signwin.Signing, tk.Toplevel):
         self.keep()
         self.app.set_option(DRAFT, self.app.cfg[DRAFT])
         self.destroy()
+
+
+def own(app) -> dict:
+    """Was in diesem Fall nie hinausgeht: eingestellte Adressen, hinterlegte Schlüssel, Namen aus dem Verlauf mit Entwicklern."""
+    devs = {str(x.get("who") or "").strip() for x in app._dialog} | {str(x) for x in (app.cfg.get("zustaendig") or {}).values() if " " in str(x) or any(c.isdigit() or c == "-" for c in str(x))}
+    return {"names": [*trouble.me(), *(n for n in devs if len(n) > 2)], "addresses": [str(app.cfg.get(k) or "") for k in ("ollama_url", "vision_url")], "secrets": [cloud.key(p) or "" for p in cloud.PROVIDERS.values()] + list(role.known())}
 
 
 def show(app, version: str, kind: str = "") -> Window:

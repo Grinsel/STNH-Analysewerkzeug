@@ -12,6 +12,7 @@ sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
 
 import benchpage  # noqa: E402
 import foldersfound  # noqa: E402
+import forai  # noqa: E402
 import logwin  # noqa: E402
 import look  # noqa: E402
 import pasted  # noqa: E402
@@ -82,6 +83,7 @@ class InTheTool(AppCase):
             "Testplan": lambda: (app.show_testplan(), app._testplan)[1],
             "Benchmarks": lambda: benchpage.show(app),
             "Großprüfung": lambda: sweep.show(app),
+            "Zustand für eine KI": lambda: forai.Window(app, "1", {}),
             "Gefundene Ordner": lambda: foldersfound.show(app, []),
         }
 
