@@ -46,7 +46,7 @@ Under **⚙ Settings**, at **Version of the mod**, you choose the beta or the pu
 
 Wherever the guides say “Beta”, they otherwise mean the selected version.
 
-**🔍 Mod folders found …** under **⚙ Settings** → **Folders** shows which copies of the mod are on your PC, each with a suggestion of what it is. You confirm it with **✓ Apply**. On the first start the tool only asks if something isn't clear. A development state never becomes the beta by itself. If you set the one in use to “Do not use”, the tool switches to the other one.
+**My versions of the mod** under **⚙ Settings** → **Folders** takes as many copies of the mod as you like, each with its own name and what it is. **＋ Folder …** adds one, **＋ Find all in a folder …** finds all of them below a folder. With **✓ Report from this one** you choose what reports are made from. A folder without an answer counts as not public. **Take off the list** only removes the entry, never the folder. On the first start the tool only asks if something isn't clear. A development state never becomes the beta by itself. If you set the one in use to “Do not use”, the tool switches to the other one.
 
 ## 2. Bug hunting
 

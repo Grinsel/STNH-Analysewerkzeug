@@ -17,6 +17,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 import locate
+import modlist
 import role
 import vanilla
 import winhelp
@@ -39,6 +40,8 @@ def forbidden(new: Path, cfg: dict) -> str:
         for key in keys:
             if (path := str(cfg.get(key) or "").strip()) and new.is_relative_to(Path(path).resolve()):
                 return why
+    if any(new.is_relative_to(Path(x["path"]).resolve()) for x in modlist.rows(cfg)):
+        return "Das ist ein Ordner in der Mod. Dort ändert das Werkzeug nichts."
     data = [d.parent for d in locate.documents()] + [Path(p).parent for key in ("log_dir", "save_root") if (p := str(cfg.get(key) or "").strip()) and Path(p).parent.name.lower() == "stellaris"]
     return "Das ist ein Ordner mit Daten von Stellaris. Dort ändert das Werkzeug nichts." if any(new.is_relative_to(d.resolve()) for d in data) else ""
 

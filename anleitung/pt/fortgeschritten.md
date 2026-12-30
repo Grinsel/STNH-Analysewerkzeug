@@ -46,7 +46,7 @@ Em **⚙ Configurações**, em **Edição do mod**, você escolhe a beta ou a ve
 
 Onde os guias dizem “beta”, entenda a edição que você escolheu.
 
-**🔍 Pastas do mod encontradas …** em **⚙ Configurações** → **Pastas** mostra quais cópias do mod estão no seu PC, cada uma com uma sugestão do que é. Você a confirma com **✓ Aplicar**. Na primeira vez a ferramenta só pergunta se algo não estiver claro. Um estado de desenvolvimento nunca vira a beta sozinho. Se você excluir a que está em uso, a ferramenta muda para a outra.
+**Minhas versões do mod** em **⚙ Configurações** → **Pastas** aceita quantas cópias do mod você quiser, cada uma com seu nome e o que é. **＋ Pasta …** adiciona uma, **＋ Procurar todas em uma pasta …** encontra todas dentro de uma pasta. Com **✓ Relatar a partir desta** você escolhe de onde saem os relatos. Uma pasta sem indicação conta como não pública. **Tirar da lista** só tira a entrada, nunca a pasta. Na primeira vez a ferramenta só pergunta se algo não estiver claro. Um estado de desenvolvimento nunca vira a beta sozinho. Se você excluir a que está em uso, a ferramenta muda para a outra.
 
 ## 2. Caça a bugs
 

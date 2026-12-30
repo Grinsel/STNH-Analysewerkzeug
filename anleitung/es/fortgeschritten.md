@@ -46,7 +46,7 @@ En **⚙ Ajustes**, en **Edición del mod**, eliges la beta o la versión públi
 
 Donde las guías dicen «Beta», en los demás casos se refieren a la edición elegida.
 
-**🔍 Carpetas del mod encontradas …** en **⚙ Ajustes** → **Carpetas** muestra qué copias del mod hay en tu PC, cada una con una propuesta de qué es. La confirmas con **✓ Aplicar**. En el primer inicio la herramienta solo pregunta si algo no está claro. Un estado de desarrollo nunca pasa a ser la beta por sí solo. Si excluyes la que se está usando, la herramienta cambia a la otra.
+**Mis versiones del mod** en **⚙ Ajustes** → **Carpetas** admite tantas copias del mod como quieras, cada una con su nombre y lo que es. **＋ Carpeta …** añade una, **＋ Buscar todas en una carpeta …** encuentra todas dentro de una carpeta. Con **✓ Informar desde esta** eliges de dónde salen los informes. Una carpeta sin indicar cuenta como no pública. **Quitar de la lista** solo quita la entrada, nunca la carpeta. En el primer inicio la herramienta solo pregunta si algo no está claro. Un estado de desarrollo nunca pasa a ser la beta por sí solo. Si excluyes la que se está usando, la herramienta cambia a la otra.
 
 ## 2. Caza de errores
 

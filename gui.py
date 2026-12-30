@@ -64,7 +64,6 @@ import depspage
 import errorlog
 import faces
 import flow
-import foldersfound
 import followup
 import ingame
 import journal
@@ -76,7 +75,9 @@ import langgaps
 import level
 import localtools
 import locate
+import modlist
 import modnews
+import modpanel
 import newversion
 import panes
 import refuse
@@ -132,7 +133,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.287.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.288.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -230,9 +231,9 @@ MODES = {"anfaenger": "Anfänger", "fortgeschritten": "Fortgeschritten", "expert
 
 
 def load_config() -> dict:
-    cfg = dict(DEFAULTS)
+    cfg, old = dict(DEFAULTS), None
     try:
-        saved = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+        old = saved = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
         if "theme" not in saved and "dark" in saved:    # bis 1.23 gab es nur Hell und Dunkel
             saved["theme"] = "black" if saved["dark"] else "light"
         cfg.update(saved)
@@ -261,14 +262,23 @@ def load_config() -> dict:
     if "ask_edition" not in cfg and cfg.get("choose_level"):
         cfg["ask_edition"] = len(locate.editions(locate.documents())) > 1      # beide Fassungen da: einmal fragen
     cfg.update(locate.settings(cfg))                    # sucht nur Ordner, die es unter dem eingetragenen Pfad nicht gibt
+    if modlist.MODS not in cfg:                         # bis 1.287 gab es je Art nur einen Ordner
+        if old and any(old.get(k) for k in ("mod_root", *whichmod.FOLDER.values())) and not (keep := CONFIG_FILE.with_name("einstellungen_vor_fassungen.json")).exists():
+            try:
+                shutil.copyfile(CONFIG_FILE, keep)
+            except OSError:
+                pass                                        # dann geht es ohne Kopie weiter, die alten Felder bleiben ja stehen
+        cfg[modlist.MODS] = modlist.rows(cfg)
     _trust(cfg)
     return cfg
 
 
 def _trust(cfg: dict) -> None:
+    if isinstance(cfg.get(modlist.MODS), list):
+        cfg[modlist.MODS] = modlist.absorb(cfg)
     locate.choose(cfg.get("edition_of"))
     whichmod.keep(cfg)
-    guard.trust(APP_DIR, *(cfg.get(k) for k in ("mod_root", "mod_beta", "mod_public", "game_root", "log_dir", "save_root", "stands_dir", "last_save_dir", *role.KEYS)))
+    guard.trust(APP_DIR, *(cfg.get(k) for k in ("mod_root", "mod_beta", "mod_public", "game_root", "log_dir", "save_root", "stands_dir", "last_save_dir", *role.KEYS)), *(x["path"] for x in modlist.rows(cfg)))
     role.keep(cfg)
 
 
@@ -717,6 +727,8 @@ class App(tk.Tk):
             if locate.key(self.cfg.get(f"mod_{before}") or "?") == locate.key(path):      # sonst stünde derselbe Ordner für beide Fassungen
                 self.cfg[f"mod_{before}"] = ""
             self.cfg[f"mod_{ed}"] = path
+            if x := modlist.find(self.cfg.get(modlist.MODS) or [], path):
+                x["kind"] = ed
             self.cfg["edition_log"] = (self.cfg.get("edition_log") or [[0, before]]) + [[time.time(), ed]]
         save_config(self.cfg)
         if ed != before:
@@ -821,7 +833,7 @@ class App(tk.Tk):
         self.cfg["choose_level"] = False
         self.cards.destroy()
         self.set_mode(mode)
-        foldersfound.at_start(self)
+        modpanel.at_start(self)
 
     def _ai_tabs(self):
         """„KI-Analyse“ und „Fehleranalyse“: außerhalb von „Experte“ nur, wenn darin schon etwas steht. Eine vorhandene Analyse bleibt immer lesbar."""
@@ -1857,44 +1869,46 @@ class App(tk.Tk):
             self.beginner.go(0)                              # Hinweis auf fehlende Ordner nachführen
         return True
 
-    def take_folders(self, got: dict[str, str], unused: list[str] | tuple = ()) -> bool:
-        """Vom Menschen bestätigt (foldersfound.py): Art -> Ordner. unused: „Nicht benutzen“, auch nicht als der gerade benutzte. Was nirgends steht, bleibt, wie es war."""
-        if self._busy:
+    def set_mods(self, kinds: dict[str, str], out=(), names: dict[str, str] | None = None) -> bool:
+        """„Meine Fassungen der Mod“ ändern. kinds: Ordner -> Art, neu oder schon da. out: aus der Liste nehmen, am Ordner selbst ändert sich nichts. names: Ordner -> eigener Name."""
+        cfg, now = self.cfg, self.cfg["mod_root"]
+        got, gone = [x for x in modlist.rows(cfg) if not any(locate.key(p) == locate.key(x["path"]) for p in out)], {locate.key(p) for p in out}
+        for path, kind in kinds.items():
+            modlist.put(got, path, kind)
+        for path, name in (names or {}).items():
+            if (x := modlist.find(got, path)) and name.strip():
+                x["name"] = name.strip()[:60]
+        used = modlist.find(got, now)
+        want = now if used and used["kind"] in modlist.USED or not now else next((x["path"] for kind in modlist.USED for x in got if x["kind"] == kind and settings.folder_ok(x["path"], "localisation")), "")
+        if now and not want and settings.folder_ok(now, "localisation") and (modlist.find(modlist.rows(cfg), now) or {}).get("kind") in modlist.USED and locate.key(now) not in {locate.key(p) for p, k in kinds.items() if k == whichmod.DEV}:
+            refuse.why(self, "Dann bliebe kein Ordner der Mod übrig. Bitte stelle zuerst einen anderen auf „Beta“ oder „Veröffentlicht“.")
+            return False
+        if not now:                                          # noch keiner eingestellt: der erste, der feststeht
+            want = next((x["path"] for kind in modlist.USED for x in got if x["kind"] == kind and settings.folder_ok(x["path"], "localisation")), "")
+        moved = locate.key(want or "?") != locate.key(now or "?")
+        touched = moved or locate.edition(now or "?") != (used or {}).get("kind")
+        if self._busy and touched:
             refuse.why(self, "Ordner lassen sich erst ändern, wenn MIDAS fertig ist." if self._beside else "Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
             return False
-        cfg, same = self.cfg, lambda a, b: bool(a and b) and locate.key(a) == locate.key(b)
-        unused = [p for p in unused if not any(same(p, x) for x in got.values())]
-        hidden = [*(got[k] for k in (whichmod.DEV, whichmod.RELEASE) if k in got), *unused]
-        left = {k: "" if any(same(cfg.get(k), p) for p in hidden) else str(cfg.get(k) or "") for k in ("mod_beta", "mod_public")}      # aus einem Ordner, der nicht öffentlich ist, soll nichts mehr entstehen
-        now, others = cfg["mod_root"], got.get(locate.BETA) or got.get(locate.PUBLIC) or left["mod_public"] or left["mod_beta"]
-        if not others and any(same(now, p) for p in unused):
-            refuse.why(self, "Dann bliebe kein Ordner der Mod übrig. Bitte stelle zuerst einen anderen auf „Beta“ oder „Veröffentlichte Fassung“.")
+        same = not moved and used and used["kind"] in modlist.USED and locate.edition(now) != used["kind"]
+        if same and not self.declare(used["kind"]):          # derselbe Ordner, jetzt als andere Fassung
             return False
-        cfg.update(left)
-        for key in (whichmod.FOLDER[whichmod.DEV], whichmod.FOLDER[whichmod.RELEASE]):
-            if any(same(cfg.get(key), p) for p in unused):
-                cfg[key] = ""
-        rows = dict(cfg.get("edition_of") or {})
-        for kind, path in got.items():
-            cfg[whichmod.FOLDER[kind]] = path
-            rows.pop(locate.key(path), None)
-            if kind in (locate.BETA, locate.PUBLIC):
-                rows[locate.key(path)] = kind
-        cfg["edition_of"] = rows
-        want = now if settings.folder_ok(now, "localisation") and not any(same(now, p) for p in hidden) else others
-        cfg["ask_edition"] = bool(got.get(locate.BETA) and got.get(locate.PUBLIC) and cfg.get("ask_edition"))
+        cfg[modlist.OUT] = sorted({k for k in cfg.get(modlist.OUT) or [] if isinstance(k, str) and k not in {locate.key(p) for p in kinds}} | gone)
+        cfg.update(modlist.derive({**cfg, "mod_root": want}, got))
+        cfg["mod_root"] = want
+        cfg["ask_edition"] = False
         save_config(cfg)
-        if not same(want, now):
-            self.set_folder("mod_root", want)
-        else:                                                # derselbe Ordner, vielleicht jetzt als andere Fassung
-            self._show_mod()
-            self.header.show(self._header_line())
-            self._show_edition()
-        if self._settings and self._settings.winfo_exists():
-            for key, (var, *_) in self._settings.rows.items():
-                var.set(cfg[key])
-            self._settings._show_dev()
-            self._settings.relabel()
+        if moved:
+            cfg["mod_root"] = now                            # set_folder räumt auf, was zum alten gehört
+            if want:
+                self.set_folder("mod_root", want)
+            else:                                            # was benutzt wurde, war der Entwicklungsstand, und sonst gibt es nichts
+                cfg["mod_root"] = ""
+                self.var_mod.set("")
+                save_config(cfg)
+                self._show_mod()
+        elif self.main.select() == str(self.page_news):
+            self.news_page.refresh()
         return True
 
     def _show_edition(self):

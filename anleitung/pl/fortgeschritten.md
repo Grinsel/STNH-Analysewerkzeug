@@ -46,7 +46,7 @@ W **⚙ Ustawienia**, w polu **Wersja moda**, wybierasz betę albo publiczną we
 
 Jeśli w instrukcjach jest „beta”, poza tym chodzi o wybraną wersję.
 
-**🔍 Znalezione foldery moda …** w **⚙ Ustawienia** → **Foldery** pokazuje, jakie kopie moda są na twoim komputerze, każdą z propozycją, czym jest. Potwierdzasz ją przyciskiem **✓ Zastosuj**. Przy pierwszym uruchomieniu narzędzie pyta tylko, gdy coś nie jest jasne. Wersja rozwojowa nigdy sama nie staje się betą. Jeśli wykluczysz ten, który jest teraz używany, narzędzie przejdzie na drugi.
+**Moje wersje moda** w **⚙ Ustawienia** → **Foldery** przyjmuje dowolnie wiele kopii moda, każdą z własną nazwą i informacją, czym jest. **＋ Folder …** dodaje jedną, **＋ Znajdź wszystkie w folderze …** znajduje wszystkie w folderze. Przyciskiem **✓ Zgłaszaj z tego** wybierasz, skąd powstają zgłoszenia. Folder bez informacji nie jest uznawany za publiczny. **Zdejmij z listy** usuwa tylko wpis, nigdy folder. Przy pierwszym uruchomieniu narzędzie pyta tylko, gdy coś nie jest jasne. Wersja rozwojowa nigdy sama nie staje się betą. Jeśli wykluczysz ten, który jest teraz używany, narzędzie przejdzie na drugi.
 
 ## 2. Szukanie błędów
 

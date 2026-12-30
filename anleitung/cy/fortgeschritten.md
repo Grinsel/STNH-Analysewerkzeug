@@ -46,7 +46,7 @@ O dan **⚙ Gosodiadau**, yn **Argraffiad o'r mod**, ti sy'n dewis y Beta neu'r 
 
 Lle mae'r canllawiau'n dweud “Beta”, y fersiwn a ddewiswyd a olygir fel arall.
 
-Mae **🔍 Ffolderi'r mod a ganfuwyd …** o dan **⚙ Gosodiadau** → **Ffolderi** yn dangos pa gopïau o'r mod sydd ar dy gyfrifiadur, pob un gydag awgrym o'r hyn ydyw. Rwyt ti'n ei gadarnhau gyda **✓ Defnyddio**. Y tro cyntaf dim ond os nad yw rhywbeth yn glir mae'r offeryn yn gofyn. Nid yw fersiwn datblygu byth yn troi'n beta ohoni'i hun. Os wyt ti'n eithrio'r un sydd ar waith, mae'r offeryn yn newid i'r llall.
+Mae **Fy fersiynau o'r mod** o dan **⚙ Gosodiadau** → **Ffolderi** yn derbyn faint fynni di o gopïau o'r mod, pob un â'i enw ei hun a'r hyn ydyw. Mae **＋ Ffolder …** yn ychwanegu un, ac mae **＋ Chwilio am bob un mewn ffolder …** yn dod o hyd i bob un o dan ffolder. Gyda **✓ Adrodd o'r un hon** rwyt ti'n dewis o ble daw adroddiadau. Mae ffolder heb ateb yn cyfrif fel un nad yw'n gyhoeddus. Dim ond y cofnod mae **Tynnu oddi ar y rhestr** yn ei dynnu, byth y ffolder. Y tro cyntaf dim ond os nad yw rhywbeth yn glir mae'r offeryn yn gofyn. Nid yw fersiwn datblygu byth yn troi'n beta ohoni'i hun. Os wyt ti'n eithrio'r un sydd ar waith, mae'r offeryn yn newid i'r llall.
 
 ## 2. Hela namau
 

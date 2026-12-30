@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.288.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Einstellungen, „Ordner“: „Meine Fassungen der Mod“ nimmt beliebig viele Ordner auf, jeden mit eigenem Namen und Art. Sie lassen sich auch gesammelt unter einem Ordner suchen.",
+   "Woraus Berichte entstehen, wählst du in derselben Liste. Ein Ordner ohne Angabe gilt als nicht öffentlich."
+  ],
+  "en": [
+   "Settings, “Folders”: “My versions of the mod” takes as many folders as you like, each with its own name and kind. You can also search a folder for all of them at once.",
+   "You choose in the same list what reports are made from. A folder without an answer counts as not public."
+  ],
+  "fi": [
+   "Asetukset, ”Kansiot”: ”Omat versioni modista” ottaa niin monta kansiota kuin haluat, jokaisen omalla nimellä ja lajilla. Voit myös etsiä ne kaikki kerralla yhden kansion alta.",
+   "Samasta listasta valitset, mistä raportit syntyvät. Kansio ilman valintaa ei ole julkinen."
+  ]
+ },
+ {
   "version": "1.287.1",
   "datum": "30.12.2026",
   "de": [

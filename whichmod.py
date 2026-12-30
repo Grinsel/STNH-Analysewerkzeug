@@ -47,14 +47,18 @@ def know(public, beta=()) -> None:
     tested.update(beta)
 
 
+OPEN = "?"                                       # noch nicht gesagt, was es ist: gilt bis dahin als nicht öffentlich
+
+
 def keep(cfg: dict) -> None:
     import locate
+    import modlist
     apart.clear()
-    apart.update({locate.key(p): RELEASE if k == "release_root" else DEV for k, p in role.folders(cfg).items()})
+    apart.update({locate.key(p): kind or OPEN for p, kind in modlist.hidden(cfg)})
 
 
 def set_apart(path) -> str:
-    """Ist der Ordner als Entwicklungsstand oder zum Veröffentlichen eingetragen, oder liegt er darin?"""
+    """Ist der Ordner nicht öffentlich eingetragen, oder liegt er in einem solchen? Ergebnis: seine Art, OPEN, wenn sie noch niemand gesagt hat."""
     import locate
     at = locate.key(path) + "/"
     return next((kind for p, kind in sorted(apart.items(), key=lambda x: x[1] != DEV) if at.startswith(p + "/")), UNKNOWN)
@@ -116,7 +120,7 @@ def judge(root: Path) -> Found:
     except OSError:
         when = 0.0
     out = lambda kind, sure, why: Found(root, kind, sure, why, ver, when)
-    if kind := set_apart(root):
+    if (kind := set_apart(root)) in (DEV, RELEASE):
         return out(kind, True, "So steht es in deinen Einstellungen.")
     if kind := locate.chosen.get(locate.key(root)):
         return out(kind, True, "So hast du es selbst festgelegt.")

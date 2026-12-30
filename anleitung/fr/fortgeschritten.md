@@ -46,7 +46,7 @@ Dans **⚙ Réglages**, à **Version du mod**, tu choisis la Bêta ou la version
 
 Partout où les guides disent « Bêta », c’est sinon la version choisie qui est visée.
 
-**🔍 Dossiers du mod trouvés …** sous **⚙ Réglages** → **Dossiers** montre quelles copies du mod sont sur ton PC, chacune avec une proposition de ce qu’elle est. Tu la confirmes avec **✓ Appliquer**. Au premier démarrage, l’outil ne demande que si quelque chose n’est pas clair. Un état de développement ne devient jamais la bêta de lui-même. Si tu exclus celui qui est utilisé en ce moment, l’outil passe à l’autre.
+**Mes versions du mod** sous **⚙ Réglages** → **Dossiers** accepte autant de copies du mod que tu veux, chacune avec son nom et ce qu’elle est. **＋ Dossier …** en ajoute une, **＋ Tout chercher dans un dossier …** les trouve toutes sous un dossier. Avec **✓ Créer les rapports à partir d’ici**, tu choisis d’où viennent les rapports. Un dossier sans indication compte comme non public. **Retirer de la liste** ne retire que l’entrée, jamais le dossier. Au premier démarrage, l’outil ne demande que si quelque chose n’est pas clair. Un état de développement ne devient jamais la bêta de lui-même. Si tu exclus celui qui est utilisé en ce moment, l’outil passe à l’autre.
 
 ## 2. Chasse aux bugs
 

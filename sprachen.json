@@ -13719,10 +13719,6 @@
   "en": "Your mod folder contains version {}. It is known as a public edition of STNH.\n\n{}\n\nIs this the public edition? With “No” the folder counts as the beta. You can change this under ⚙ Settings, “Folders”.",
   "fi": "Modikansiossasi on versio {}. Se tunnetaan STNH:n julkisena julkaisuna.\n\n{}\n\nOnko tämä julkinen julkaisu? Jos vastaat ”Ei”, kansio lasketaan betaksi. Voit muuttaa sitä kohdassa ⚙ Asetukset, ”Kansiot”."
  },
- "Was liegt im Ordner der Mod?": {
-  "en": "What is in the mod folder?",
-  "fi": "Mitä modikansiossa on?"
- },
  "Danach richten sich Bericht, Forum und Vergleich. Das Werkzeug schlägt es nach dem Ort vor.": {
   "en": "Report, forum and comparison depend on this. The tool suggests it from the location.",
   "fi": "Raportti, foorumi ja vertailu riippuvat tästä. Työkalu ehdottaa sitä sijainnin perusteella."
@@ -14211,14 +14207,6 @@
   "en": "I am:",
   "fi": "Olen:"
  },
- "Ändert nicht, wie viel das Werkzeug zeigt, das tut die Stufe oben im Fenster. Entwickler bekommen unter „Ordner“ zwei Zeilen mehr.": {
-  "en": "Does not change how much the tool shows, the level at the top of the window does that. Developers get two more rows under “Folders”.",
-  "fi": "Ei muuta sitä, kuinka paljon työkalu näyttää, sen tekee ikkunan yläosan taso. Kehittäjät saavat kaksi riviä lisää kohtaan ”Kansiot”."
- },
- "Beide sind nicht öffentlich. Ihr Inhalt kommt in keinen Bericht, und Texte mit Namen oder Adresse des Entwicklungsstands schickt das Werkzeug nicht ab.": {
-  "en": "Both are not public. Their content goes into no report, and the tool does not send texts with the name or address of the development state.",
-  "fi": "Kumpikaan ei ole julkinen. Niiden sisältö ei päädy raportteihin, eikä työkalu lähetä tekstejä, joissa on kehitysversion nimi tai osoite."
- },
  "Workshop": {
   "en": "Workshop",
   "fi": "Workshop"
@@ -14342,34 +14330,6 @@
  "Bitte wählen": {
   "en": "Please choose",
   "fi": "Valitse"
- },
- "Der markierte Ordner ist:": {
-  "en": "The selected folder is:",
-  "fi": "Valittu kansio on:"
- },
- "Der markierte Ordner ist": {
-  "en": "The selected folder is",
-  "fi": "Valittu kansio on"
- },
- "Gefundene Ordner der Mod": {
-  "en": "Mod folders found",
-  "fi": "Löydetyt modikansiot"
- },
- "Zeigt alle Kopien von STNH auf diesem PC, mit einem Vorschlag, was sie sind.": {
-  "en": "Shows all copies of STNH on this PC, with a suggestion of what they are.",
-  "fi": "Näyttää kaikki tämän tietokoneen STNH-kopiot ja ehdottaa, mitä ne ovat."
- },
- "Diese Kopien von STNH liegen auf deinem PC. Bitte sieh nach, ob der Vorschlag stimmt. Aus der veröffentlichten Fassung und der Beta entstehen Berichte. Der Entwicklungsstand ist nicht öffentlich, er dient nur zum Vergleichen.": {
-  "en": "These copies of STNH are on your PC. Please check whether the suggestion is right. Reports are made from the published version and the beta. The development state is not public, it is only used for comparing.",
-  "fi": "Nämä STNH-kopiot ovat tietokoneellasi. Tarkista, pitääkö ehdotus paikkansa. Raportit tehdään julkaistusta versiosta ja betasta. Kehitysversio ei ole julkinen, sitä käytetään vain vertailuun."
- },
- "Nichts gefunden. Den Ordner kannst du unter ⚙ Einstellungen, „Ordner“ selbst wählen.": {
-  "en": "Nothing found. You can choose the folder yourself under ⚙ Settings, “Folders”.",
-  "fi": "Mitään ei löytynyt. Voit valita kansion itse kohdassa ⚙ Asetukset, ”Kansiot”."
- },
- "Zwei Ordner sind als „{}“ eingetragen. Bitte stelle einen davon auf „Nicht benutzen“.": {
-  "en": "Two folders are entered as “{}”. Please set one of them to “Do not use”.",
-  "fi": "Kaksi kansiota on merkitty: ”{}”. Aseta toinen niistä tilaan ”Älä käytä”."
  },
  "So steht es in deinen Einstellungen.": {
   "en": "That is what your settings say.",
@@ -14895,10 +14855,6 @@
   "en": "There are more comments under this report than the tool can look through.",
   "fi": "Tämän raportin alla on enemmän kommentteja kuin työkalu pystyy käymään läpi."
  },
- "🔍 Gefundene Ordner der Mod …": {
-  "en": "🔍 Mod folders found …",
-  "fi": "🔍 Löydetyt modikansiot …"
- },
  "Dabei wird keine KI gefragt, und es kostet kein Kontingent.": {
   "en": "This asks no AI and uses none of your quota.",
   "fi": "Tekoälyltä ei kysytä mitään, eikä kiintiötä kulu."
@@ -15058,10 +15014,6 @@
  "Verstanden": {
   "en": "Got it",
   "fi": "Selvä"
- },
- "Dann bliebe kein Ordner der Mod übrig. Bitte stelle zuerst einen anderen auf „Beta“ oder „Veröffentlichte Fassung“.": {
-  "en": "Then no mod folder would be left. Please set another one to “Beta” or “Published version” first.",
-  "fi": "Silloin yhtään modin kansiota ei jäisi. Aseta ensin jokin toinen kohtaan ”Beta” tai ”Julkaistu versio”."
  },
  "Der Testpool ist leer, weil es zurzeit keinen offenen Testplan mit Punkten gibt. Entwickler legen einen auf der Seite „Neuer Testplan“ an, danach steht er nach ein paar Minuten hier.": {
   "en": "The test pool is empty because there is currently no open test plan with points. Developers create one on the page “New test plan”; a few minutes later it shows up here.",
@@ -15410,5 +15362,165 @@
  "Zeilen zum Nachprüfen: {}\nAnfragen an die lokale KI: {}\n\nDas kostet nichts, aber sie irrt sich öfter als eine KI im Internet. Nach jeder Anfrage wird gespeichert.": {
   "en": "Rows to double-check: {}\nRequests to the local AI: {}\n\nThis costs nothing, but it is wrong more often than an AI on the internet. Everything is saved after each request.",
   "fi": "Tarkistettavia rivejä: {}\nPyyntöjä paikalliselle tekoälylle: {}\n\nTämä ei maksa mitään, mutta se erehtyy useammin kuin internetissä toimiva tekoäly. Jokaisen pyynnön jälkeen tallennetaan."
+ },
+ "Meine Fassungen der Mod": {
+  "en": "My versions of the mod",
+  "fi": "Omat versioni modista"
+ },
+ "Berichte entstehen nur aus Beta und Veröffentlicht. Alles andere, auch ein Ordner ohne Angabe, gilt als nicht öffentlich und dient nur zum Vergleichen.": {
+  "en": "Reports are only made from Beta and Published. Everything else, including a folder without an answer, counts as not public and is only for comparing.",
+  "fi": "Raportteja syntyy vain kohdista Beta ja Julkaistu. Kaikki muu, myös kansio ilman valintaa, ei ole julkista ja on vain vertailua varten."
+ },
+ "＋ Ordner …": {
+  "en": "＋ Folder …",
+  "fi": "＋ Kansio …"
+ },
+ "Nimmt einen Ordner mit STNH in die Liste auf, so oft du willst. Am Ordner ändert sich nichts.": {
+  "en": "Adds a folder with STNH to the list, as often as you like. The folder itself does not change.",
+  "fi": "Lisää listaan kansion, jossa on STNH, niin monta kertaa kuin haluat. Itse kansio ei muutu."
+ },
+ "＋ Alle in einem Ordner suchen …": {
+  "en": "＋ Find all in a folder …",
+  "fi": "＋ Etsi kaikki kansiosta …"
+ },
+ "Sucht unter einem Ordner nach allen Kopien von STNH. Du hakst an, was in die Liste soll.": {
+  "en": "Looks for all copies of STNH below a folder. You tick what goes into the list.",
+  "fi": "Etsii kansion alta kaikki STNH-kopiot. Valitset, mitkä tulevat listaan."
+ },
+ "Stand vom": {
+  "en": "As of",
+  "fi": "Päivätty"
+ },
+ "Sagt für alle markierten Zeilen, was sie sind. Mehrere markierst du mit Strg oder Umschalt.": {
+  "en": "Says for all selected rows what they are. Select several with Ctrl or Shift.",
+  "fi": "Kertoo kaikista valituista riveistä, mitä ne ovat. Valitse useita Ctrl- tai Vaihto-näppäimellä."
+ },
+ "✓ Hieraus berichten": {
+  "en": "✓ Report from this one",
+  "fi": "✓ Raportoi tästä"
+ },
+ "Fehlersuche und Berichte lesen danach aus diesem Ordner. Das geht nur mit Beta oder Veröffentlicht.": {
+  "en": "Bug search and reports then read from this folder. This only works with Beta or Published.",
+  "fi": "Vianetsintä ja raportit lukevat sen jälkeen tätä kansiota. Tämä toimii vain, kun se on Beta tai Julkaistu."
+ },
+ "✎ Name …": {
+  "en": "✎ Name …",
+  "fi": "✎ Nimi …"
+ },
+ "Gibt der Fassung einen eigenen Namen. Er steht nur bei dir.": {
+  "en": "Gives the version a name of your own. Only you see it.",
+  "fi": "Antaa versiolle oman nimen. Se näkyy vain sinulle."
+ },
+ "Aus der Liste nehmen": {
+  "en": "Take off the list",
+  "fi": "Poista listalta"
+ },
+ "Entfernt nur den Eintrag. Der Ordner auf der Platte bleibt, wie er ist.": {
+  "en": "Only removes the entry. The folder on the disk stays as it is.",
+  "fi": "Poistaa vain merkinnän. Levyllä oleva kansio pysyy ennallaan."
+ },
+ "Veröffentlicht": {
+  "en": "Published",
+  "fi": "Julkaistu"
+ },
+ "Diesen Ordner gibt es nicht mehr.": {
+  "en": "This folder no longer exists.",
+  "fi": "Tätä kansiota ei enää ole."
+ },
+ "Markiere eine Zeile, um sie zu ändern.": {
+  "en": "Select a row to change it.",
+  "fi": "Valitse rivi, jota haluat muuttaa."
+ },
+ "Noch keine Fassung eingetragen. „＋ Ordner …“ nimmt die erste auf.": {
+  "en": "No version entered yet. “＋ Folder …” adds the first one.",
+  "fi": "Yhtään versiota ei ole vielä lisätty. ”＋ Kansio …” lisää ensimmäisen."
+ },
+ "Ordner mit STNH wählen": {
+  "en": "Choose a folder with STNH",
+  "fi": "Valitse kansio, jossa on STNH"
+ },
+ "In diesem Ordner liegt STNH nicht. Gemeint ist der Ordner, in dem „common“, „events“ und „localisation“ liegen. Liegen darin mehrere Kopien, hilft „＋ Alle in einem Ordner suchen …“.": {
+  "en": "STNH is not in this folder. Choose the folder that contains “common”, “events” and “localisation”. If it holds several copies, “＋ Find all in a folder …” helps.",
+  "fi": "Tässä kansiossa ei ole STNH:ta. Tarkoitus on valita kansio, jossa ovat ”common”, ”events” ja ”localisation”. Jos siinä on useita kopioita, ”＋ Etsi kaikki kansiosta …” auttaa."
+ },
+ "Wo soll gesucht werden?": {
+  "en": "Where should it look?",
+  "fi": "Mistä etsitään?"
+ },
+ "Dieser Ordner liegt auf einem anderen Rechner oder Netzlaufwerk. Das Suchen kann dort lange dauern. Trotzdem suchen?": {
+  "en": "This folder is on another computer or a network drive. Searching there can take long. Search anyway?",
+  "fi": "Tämä kansio on toisella tietokoneella tai verkkolevyllä. Etsiminen voi kestää siellä kauan. Etsitäänkö silti?"
+ },
+ "Name dieser Fassung:": {
+  "en": "Name of this version:",
+  "fi": "Tämän version nimi:"
+ },
+ "Aus diesem Ordner entstehen gerade deine Berichte. Wähle zuerst einen anderen mit „✓ Hieraus berichten“.": {
+  "en": "Your reports are currently made from this folder. Choose another one with “✓ Report from this one” first.",
+  "fi": "Raporttisi syntyvät tällä hetkellä tästä kansiosta. Valitse ensin toinen painikkeella ”✓ Raportoi tästä”."
+ },
+ "Kopien von STNH suchen": {
+  "en": "Look for copies of STNH",
+  "fi": "Etsi STNH-kopioita"
+ },
+ "In die Liste aufnehmen": {
+  "en": "Add to the list",
+  "fi": "Lisää listaan"
+ },
+ "{} in die Liste aufnehmen": {
+  "en": "Add {} to the list",
+  "fi": "Lisää {} listaan"
+ },
+ "Nimmt alle angehakten Ordner auf. An den Ordnern selbst ändert sich nichts.": {
+  "en": "Adds all ticked folders. The folders themselves do not change.",
+  "fi": "Lisää kaikki valitut kansiot. Itse kansiot eivät muutu."
+ },
+ "⏹ Suche anhalten": {
+  "en": "⏹ Stop searching",
+  "fi": "⏹ Pysäytä haku"
+ },
+ "Hält die Suche an. Was schon gefunden ist, bleibt stehen.": {
+  "en": "Stops the search. What has been found stays.",
+  "fi": "Pysäyttää haun. Jo löydetyt jäävät näkyviin."
+ },
+ "In der Liste": {
+  "en": "On the list",
+  "fi": "Listalla"
+ },
+ "Suche läuft …": {
+  "en": "Searching …",
+  "fi": "Etsitään …"
+ },
+ "Suche läuft … {} Ordner angesehen, {} Kopien gefunden.": {
+  "en": "Searching … {} folders checked, {} copies found.",
+  "fi": "Etsitään … {} kansiota katsottu, {} kopiota löytyi."
+ },
+ "Fertig: {} Kopien von STNH in {} Ordnern.": {
+  "en": "Done: {} copies of STNH in {} folders.",
+  "fi": "Valmis: {} STNH-kopiota {} kansiossa."
+ },
+ "Fertig. In {} Ordnern liegt keine Kopie von STNH.": {
+  "en": "Done. There is no copy of STNH in {} folders.",
+  "fi": "Valmis. {} kansiossa ei ole STNH-kopiota."
+ },
+ "schon da": {
+  "en": "already there",
+  "fi": "jo listalla"
+ },
+ "Sehe nach, was es ist …": {
+  "en": "Checking what it is …",
+  "fi": "Katsotaan, mikä se on …"
+ },
+ "Bei diesem Ordner steht noch nicht fest, was er ist. Bitte wähle zuerst unter ⚙ Einstellungen, „Ordner“ seine Art.": {
+  "en": "It is not settled yet what this folder is. Please choose that first under ⚙ Settings, “Folders”.",
+  "fi": "Tästä kansiosta ei vielä tiedetä, mikä se on. Valitse se ensin kohdassa ⚙ Asetukset, ”Kansiot”."
+ },
+ "Dann bliebe kein Ordner der Mod übrig. Bitte stelle zuerst einen anderen auf „Beta“ oder „Veröffentlicht“.": {
+  "en": "Then no mod folder would be left. Please set another one to “Beta” or “Published” first.",
+  "fi": "Silloin yhtään modin kansiota ei jäisi. Aseta ensin jokin toinen tilaan ”Beta” tai ”Julkaistu”."
+ },
+ "Ändert nicht, wie viel das Werkzeug zeigt, das tut die Stufe oben im Fenster. Welche Fassungen der Mod du hast, trägst du unter „Ordner“ ein.": {
+  "en": "Does not change how much the tool shows, the level at the top of the window does that. You enter which versions of the mod you have under “Folders”.",
+  "fi": "Ei muuta sitä, kuinka paljon työkalu näyttää, sen tekee ikkunan yläosan taso. Omat modiversiosi lisäät kohdassa ”Kansiot”."
  }
 }

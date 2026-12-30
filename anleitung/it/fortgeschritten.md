@@ -46,7 +46,7 @@ In **⚙ Impostazioni**, alla voce **Edizione della mod**, scegli la beta o la v
 
 Dove le guide dicono «Beta», altrimenti si intende l’edizione scelta.
 
-**🔍 Cartelle della mod trovate …** in **⚙ Impostazioni** → **Cartelle** mostra quali copie della mod ci sono sul tuo PC, ognuna con una proposta di che cosa sia. La confermi con **✓ Applica**. Al primo avvio lo strumento chiede solo se qualcosa non è chiaro. Uno stato di sviluppo non diventa mai la beta da solo. Se escludi quella in uso, lo strumento passa all’altra.
+**Le mie versioni della mod** in **⚙ Impostazioni** → **Cartelle** accoglie quante copie della mod vuoi, ognuna con il suo nome e che cosa è. **＋ Cartella …** ne aggiunge una, **＋ Cerca tutte in una cartella …** le trova tutte sotto una cartella. Con **✓ Segnala da questa** scegli da dove nascono le segnalazioni. Una cartella senza indicazione vale come non pubblica. **Togli dall’elenco** toglie solo la voce, mai la cartella. Al primo avvio lo strumento chiede solo se qualcosa non è chiaro. Uno stato di sviluppo non diventa mai la beta da solo. Se escludi quella in uso, lo strumento passa all’altra.
 
 ## 2. Caccia ai bug
 

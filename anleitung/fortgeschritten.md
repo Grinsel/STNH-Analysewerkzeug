@@ -46,7 +46,7 @@ Unter **⚙ Einstellungen** wählst du bei **Fassung der Mod** die Beta oder die
 
 Wo in den Anleitungen „Beta“ steht, ist sonst die gewählte Fassung gemeint.
 
-Welche Kopien der Mod auf deinem PC liegen, zeigt **🔍 Gefundene Ordner der Mod …** unter **⚙ Einstellungen** → **Ordner**, jede mit einem Vorschlag, was sie ist. Mit **✓ Übernehmen** bestätigst du ihn. Beim ersten Start fragt das Werkzeug nur, wenn etwas nicht eindeutig ist. Ein Entwicklungsstand wird nie von selbst zur Beta. Stellst du den gerade benutzten auf „Nicht benutzen“, wechselt das Werkzeug zum anderen.
+**Meine Fassungen der Mod** unter **⚙ Einstellungen** → **Ordner** nimmt beliebig viele Kopien der Mod auf, jede mit eigenem Namen und der Angabe, was sie ist. **＋ Ordner …** fügt eine hinzu, **＋ Alle in einem Ordner suchen …** findet alle unter einem Ordner. Mit **✓ Hieraus berichten** wählst du, woraus Berichte entstehen. Ein Ordner ohne Angabe gilt als nicht öffentlich. **Aus der Liste nehmen** entfernt nur den Eintrag, nie den Ordner. Beim ersten Start fragt das Werkzeug nur, wenn etwas nicht eindeutig ist. Ein Entwicklungsstand wird nie von selbst zur Beta. Stellst du den gerade benutzten auf „Nicht benutzen“, wechselt das Werkzeug zum anderen.
 
 ## 2. Fehlersuche
 

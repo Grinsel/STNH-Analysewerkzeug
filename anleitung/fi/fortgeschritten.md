@@ -46,7 +46,7 @@ Kohdassa **⚙ Asetukset** valitset asetuksesta **Modin versio** joko betan tai 
 
 Kun ohjeissa lukee ”beta”, muuten tarkoitetaan valittua versiota.
 
-**🔍 Löydetyt modikansiot …** kohdassa **⚙ Asetukset** → **Kansiot** näyttää, mitkä modin kopiot ovat koneellasi, ja ehdottaa, mikä kukin on. Vahvistat ehdotuksen painikkeella **✓ Ota käyttöön**. Ensimmäisellä käynnistyksellä työkalu kysyy vain, jos jokin on epäselvää. Kehitysversiosta ei koskaan tule betaa itsestään. Jos asetat käytössä olevan kohtaan ”Älä käytä”, työkalu vaihtaa toiseen.
+**Omat versioni modista** kohdassa **⚙ Asetukset** → **Kansiot** ottaa niin monta modin kopiota kuin haluat, jokaisen omalla nimellä ja tiedolla siitä, mikä se on. **＋ Kansio …** lisää yhden, **＋ Etsi kaikki kansiosta …** löytää kaikki kansion alta. Painikkeella **✓ Raportoi tästä** valitset, mistä raportit syntyvät. Kansio ilman valintaa ei ole julkinen. **Poista listalta** poistaa vain merkinnän, ei koskaan kansiota. Ensimmäisellä käynnistyksellä työkalu kysyy vain, jos jokin on epäselvää. Kehitysversiosta ei koskaan tule betaa itsestään. Jos asetat käytössä olevan kohtaan ”Älä käytä”, työkalu vaihtaa toiseen.
 
 ## 2. Vianetsintä
 

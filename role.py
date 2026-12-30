@@ -45,8 +45,11 @@ def misfit(key: str, path: str, cfg: dict) -> str:
     """Warum dieser Ordner dort nicht geht, sonst leer. key: mod_root oder einer aus KEYS."""
     if not path.strip():
         return ""
+    import modlist
     if key == "mod_root":
-        return "Das ist der Entwicklungsstand. Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen. Vergleichen kannst du ihn unter „Mod-Versionen“." if (d := cfg.get("dev_root")) and _inside(path, d) else ""
+        if any(_inside(path, d) for d, kind in modlist.hidden(cfg) if kind == "dev"):
+            return "Das ist der Entwicklungsstand. Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen. Vergleichen kannst du ihn unter „Mod-Versionen“."
+        return "Bei diesem Ordner steht noch nicht fest, was er ist. Bitte wähle zuerst unter ⚙ Einstellungen, „Ordner“ seine Art." if any(_inside(path, d) for d, kind in modlist.hidden(cfg) if not kind) else ""
     if key == "dev_root" and any((m := str(cfg.get(k) or "").strip()) and _inside(path, m) for k in ("mod_root", "mod_beta", "mod_public")):
         return "Aus diesem Ordner entstehen schon deine Berichte. Der Entwicklungsstand braucht einen eigenen."
     return ""
@@ -82,7 +85,8 @@ def git_config(folder: Path) -> Path | None:
 def words(cfg: dict) -> tuple[str, ...]:
     """Woran der Entwicklungsstand zu erkennen ist, das Längste zuerst."""
     out = set()
-    if path := str(cfg.get("dev_root") or "").strip():
+    import modlist
+    for path in modlist.secret(cfg):                         # jeder Entwicklungsstand, und jeder Ordner, von dem man es noch nicht weiß
         folder = Path(path)
         out |= {path, path.replace("\\", "/"), folder.name}
         try:
@@ -94,7 +98,7 @@ def words(cfg: dict) -> tuple[str, ...]:
             if not (m := re.search(r"(?:://|@)([^/:]+)(?::\d+)?[:/](.+)$", url)):
                 continue
             out |= {url, m[2], m[2].rsplit("/", 1)[-1]}
-    return tuple(sorted((w for w in out if len(w) > 5 and w.lower() not in COMMON), key=len, reverse=True))
+    return tuple(sorted((w for w in out if len(w) > 5 and w.lower().replace("_", "-") not in COMMON), key=len, reverse=True))
 
 
 def keep(cfg: dict) -> None:

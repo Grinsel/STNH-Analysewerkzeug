@@ -1,4 +1,4 @@
-"""Welcher Ordner von STNH ist was? (whichmod.py, foldersfound.py) Start: python -m unittest discover tests"""
+"""Welcher Ordner von STNH ist was? (whichmod.py, modlist.py, modpanel.py) Start: python -m unittest discover tests"""
 import json
 import shutil
 import sys
@@ -10,9 +10,10 @@ from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
-import foldersfound  # noqa: E402
 import gui  # noqa: E402
 import locate  # noqa: E402
+import modlist  # noqa: E402
+import modpanel  # noqa: E402
 import role  # noqa: E402
 import sides  # noqa: E402
 import whichmod as wm  # noqa: E402
@@ -181,18 +182,20 @@ class InTheTool(Clean, AppCase):
         p.start()
         self.addCleanup(p.stop)
 
-    def open(self):
-        for w in (getattr(self.app, "_folders_found", None),):
-            if w and w.winfo_exists():
-                w.destroy()
-        return foldersfound.show(self.app, wm.look([], fresh=True))
+    def start(self, *want):
+        """Wie nach dem ersten Start: Sicheres kommt in die Liste."""
+        shown = []
+        with mock.patch.object(self.app, "show_settings", shown.append):
+            modpanel.at_start(self.app, lambda docs: wm.look(docs, fresh=True))
+            end = time.time() + 8
+            while time.time() < end and not all(modlist.find(self.app.cfg.get("mods") or [], p) for p in want):
+                self.app.update()
+                time.sleep(.02)
+            self.app.update()
+        return shown
 
-    def mark(self, win, root, kind):
-        win.tree.selection_set(str(next(n for n, f in enumerate(win.rows) if f.root == root)))
-        self.app.update()
-        win.cmb.current(list(foldersfound.CHOICES).index(kind))
-        win.cmb.event_generate("<<ComboboxSelected>>")
-        self.app.update()
+    def kinds(self):
+        return {Path(x["path"]).name: x["kind"] for x in modlist.rows(self.app.cfg)}
 
     def test_the_first_start_takes_no_development(self):
         """Der ganze erste Start, auch wenn der Entwicklungsstand im üblichen Ordner liegt."""
@@ -202,7 +205,7 @@ class InTheTool(Clean, AppCase):
         with mock.patch.object(gui, "CONFIG_FILE", self.d / "gibt_es_nicht.json"), mock.patch.dict(gui.DEFAULTS, mod_root=str(dev)), \
                 mock.patch.object(gui.locate, "settings", REAL_SETTINGS), mock.patch.object(gui.locate, "editions", REAL_EDITIONS), mock.patch.object(gui.locate, "documents", lambda: [docs]):
             cfg = gui.load_config()
-            self.assertEqual((cfg["mod_root"], cfg["ask_edition"]), ("", False))
+            self.assertEqual((cfg["mod_root"], cfg["ask_edition"], cfg["mods"]), ("", False, []))
             self.assertNotIn("12345678", json.dumps(cfg))
             self.roots = [dev, self.public]
             cfg = gui.load_config()
@@ -211,118 +214,125 @@ class InTheTool(Clean, AppCase):
             cfg = gui.load_config()
             self.assertEqual((cfg["mod_root"], locate.edition(cfg["mod_root"]), cfg["ask_edition"]), (str(self.beta), locate.BETA, True))
 
-    def test_the_window_shows_all_and_asks(self):
+    def test_what_is_certain_comes_by_itself_and_the_rest_is_asked(self):
         app = self.app
-        win = self.open()
-        app.update()
-        self.assertEqual({win.tree.set(i, "root"): win.tree.set(i, "kind") for i in win.tree.get_children()},
-                         {str(self.public): "Veröffentlichte Fassung", str(self.dev): "Entwicklungsstand", str(self.beta): "Beta"})
-        self.assertEqual({win.tree.set(i, "version") for i in win.tree.get_children()}, {"287b59", "12345678", BETAS[-1]})
-        win.save()
-        self.assertFalse(win.winfo_exists())
-        cfg = app.cfg
-        self.assertEqual((cfg["dev_root"], cfg["mod_beta"], cfg["mod_public"]), tuple(map(str, (self.dev, self.beta, self.public))))
-        self.assertEqual(cfg["mod_root"], self.mods[locate.BETA])      # der eingestellte Ordner bleibt
-        self.assertEqual({k for k, p in app.editions().items() if p == str(self.dev)}, set())
-        self.assertNotIn(str(self.dev), [str(s.root) for s in sides.found(app.editions(), cfg) if s.key == sides.BETA])
-        self.assertEqual(locate.edition(self.public), locate.PUBLIC)
+        self.assertEqual(self.start(self.public, self.dev, self.beta), ["folders"])
+        got = self.kinds()
+        self.assertEqual((got["stnh"], got["newhorizons"], got["beta_a"]), (wm.PUBLIC, wm.UNKNOWN, wm.BETA))
+        self.assertEqual(app.cfg["mod_root"], self.mods[locate.BETA])                         # der eingestellte Ordner bleibt
+        self.assertNotIn(str(self.dev), app.editions().values())
+        self.assertFalse(app.set_folder("mod_root", str(self.dev)))                           # ohne Angabe gilt er als nicht öffentlich
+        self.assertTrue(app.set_mods({str(self.dev): wm.DEV}))
+        self.assertEqual((app.cfg["dev_root"], app.cfg["mod_public"]), (str(self.dev), str(self.public)))
+        self.assertNotIn(str(self.dev), [str(s.root) for s in sides.found(app.editions(), app.cfg) if s.key == sides.BETA])
 
     def test_nothing_set_yet(self):
         app = self.app
-        app.cfg.update(mod_root="", mod_beta="", mod_public="")
+        app.cfg.update(mod_root="", mod_beta="", mod_public="", mods=[])
         app.var_mod.set("")
-        self.roots = [self.dev]
-        win = self.open()
-        win.save()
+        self.assertTrue(app.set_mods({str(self.dev): wm.DEV}))
         self.assertEqual((app.cfg["mod_root"], app.cfg["mod_beta"], app.cfg["dev_root"]), ("", "", str(self.dev)))
-        self.roots = [self.dev, self.public]
-        self.open().save()
+        self.assertTrue(app.set_mods({str(self.public): wm.PUBLIC}))
         self.assertEqual((app.cfg["mod_root"], app.edition), (str(self.public), locate.PUBLIC))
 
     def test_a_folder_used_as_beta_turns_out_to_be_the_development(self):
         app = self.app
         app.set_folder("mod_root", str(self.dev))            # so stand es bei jemandem schon in den Einstellungen
         self.assertEqual(app.cfg["mod_beta"], str(self.dev))
-        self.open().save()
-        self.assertEqual((app.cfg["mod_root"], app.cfg["dev_root"], app.edition), (str(self.beta), str(self.dev), locate.BETA))
+        app.set_mods({str(self.beta): wm.BETA})
+        app.set_mods({str(self.dev): wm.DEV})
+        self.assertNotEqual(app.cfg["mod_root"], str(self.dev))
+        self.assertEqual((app.cfg["dev_root"], app.edition), (str(self.dev), locate.BETA))
+        app.cfg.update(mods=[{"path": str(self.dev), "name": "x", "kind": wm.BETA}], mod_root=str(self.dev), mod_beta=str(self.dev), mod_public="", dev_root="")
+        self.assertTrue(app.set_mods({str(self.dev): wm.DEV}))                                # auch wenn dann gar kein Ordner mehr da ist
+        self.assertEqual((app.cfg["mod_root"], app.cfg["mod_beta"]), ("", ""))
 
-    def test_two_of_a_kind(self):
-        app = self.app
-        app.cfg.update(mod_root="", mod_beta="", mod_public="")
-        other = stnh(self.d / "beta_bb", BETAS[-1], BETAS)
-        self.roots = [self.beta, other]
-        win = self.open()
-        app.update()
-        self.assertEqual(set(win.want.values()), {wm.UNKNOWN})      # beides ist die Beta, welche gilt, sagt der Mensch
-        self.assertIn("Beta", win.tree.set("0", "kind"))
-        for f in (self.beta, other):
-            self.mark(win, f, wm.BETA)
-        win.save()
-        self.assertTrue(win.winfo_exists())
-        self.assertIn("Zwei Ordner", str(win.lbl.cget("text")))
-        self.mark(win, self.beta, foldersfound.SKIP)
-        win.save()
-        self.assertEqual((app.cfg["mod_root"], app.cfg["mod_beta"]), (str(other), str(other)))
-
-    def test_do_not_use_counts_for_the_one_in_use(self):
-        """Zwei Kopien der Beta, die gerade benutzte auf „Nicht benutzen“: Danach gilt die andere überall."""
+    def test_many_of_a_kind(self):
         app = self.app
         other = stnh(self.d / "beta_bb", BETAS[-1], BETAS)
-        app.cfg.update(mod_root=str(self.beta), mod_beta=str(self.beta), mod_public="")
-        app.var_mod.set(str(self.beta))
-        self.roots = [self.beta, other]
-        win = self.open()
-        app.update()
-        self.mark(win, self.beta, foldersfound.SKIP)
-        self.mark(win, other, wm.BETA)
-        win.save()
-        self.assertEqual((app.cfg["mod_root"], app.cfg["mod_beta"], app.var_mod.get()), (str(other),) * 3)
+        app.set_mods({str(self.beta): wm.BETA, str(other): wm.BETA})
+        self.assertEqual([k for k in self.kinds().values() if k == wm.BETA], [wm.BETA] * 3)
+        self.assertEqual(app.cfg["mod_beta"], app.cfg["mod_root"])
+        self.assertTrue(app.set_folder("mod_root", str(other)))
+        self.assertEqual((app.cfg["mod_beta"], app.edition), (str(other), locate.BETA))
+        self.assertTrue(app.set_mods({str(other): modlist.SKIP}))
+        self.assertNotEqual(app.cfg["mod_root"], str(other))                                  # „Nicht benutzen“ gilt auch für den benutzten
 
     def test_the_last_folder_is_not_taken_away(self):
         app = self.app
-        app.cfg.update(mod_root=str(self.beta), mod_beta=str(self.beta), mod_public="")
-        self.roots = [self.beta]
-        win = self.open()
-        app.update()
-        self.mark(win, self.beta, foldersfound.SKIP)
-        win.save()
-        self.assertTrue(win.winfo_exists())
+        app.cfg.update(mod_root=str(self.beta), mod_beta=str(self.beta), mod_public="", mods=[{"path": str(self.beta), "name": "x", "kind": wm.BETA}], edition_of={})
+        self.assertFalse(app.set_mods({str(self.beta): modlist.SKIP}))
         self.assertEqual((app.cfg["mod_root"], app.cfg["mod_beta"]), (str(self.beta), str(self.beta)))
         self.assertIn("kein Ordner der Mod", app.var_info.get())
 
-    def test_an_unused_public_one_is_forgotten(self):
+    def test_taken_out_stays_out_and_the_folder_stays(self):
         app = self.app
-        app.cfg.update(mod_root=str(self.beta), mod_beta=str(self.beta), mod_public=str(self.public))
-        self.roots = [self.beta, self.public]
-        win = self.open()
-        app.update()
-        self.mark(win, self.public, foldersfound.SKIP)
-        win.save()
-        self.assertEqual((app.cfg["mod_root"], app.cfg["mod_beta"], app.cfg["mod_public"]), (str(self.beta), str(self.beta), ""))
+        self.start(self.public)
+        app.set_mods({}, out=[str(self.public)])
+        self.assertNotIn("stnh", self.kinds())
+        self.assertEqual((app.cfg["mod_public"] == str(self.public), (self.public / "common").is_dir()), (False, True))
+        self.assertEqual(modpanel.new_ones(app.cfg, wm.look([], fresh=True)).get(str(self.public)), None)
+        app.set_mods({str(self.public): wm.PUBLIC})
+        self.assertIn("stnh", self.kinds())
 
-    def test_only_asked_when_something_is_open(self):
-        app, shown = self.app, []
-        with mock.patch.object(foldersfound, "show", lambda *a: shown.append(a)):
-            for rows, want in (([self.public, self.beta], 0), ([self.public], 0), ([], 0), ([self.public, self.dev], 1)):
-                self.roots, before = rows, len(shown)
-                foldersfound.at_start(app, lambda docs: wm.look(docs, fresh=True))
-                end = time.time() + 3
-                while time.time() < end and len(shown) == before:
-                    app.update()
-                    time.sleep(.02)
-                    if not want and time.time() > end - 2:
-                        break
-                self.assertEqual(len(shown) - before, want, rows)
-
-    def test_look_again(self):
-        win = self.open()
-        self.roots = [self.public]
-        win.btn_look.invoke()
+    # ---------- Einstellungen ----------
+    def panel(self, want=()):
+        self.app.deiconify()
+        self.app.show_settings("folders")
+        p = self.app._settings.mods
         end = time.time() + 8
-        while time.time() < end and len(win.rows) != 1:
+        while time.time() < end and not all(p.tree.exists(locate.key(x)) and p.tree.set(locate.key(x), "version") != "–" for x in want):
             self.app.update()
             time.sleep(.02)
-        self.assertEqual([f.root for f in win.rows if f.root in (self.public, self.dev)], [self.public])
+        return p
+
+    def test_the_list_in_the_settings(self):
+        app, p = self.app, self.panel((self.public, self.beta, self.dev))
+        self.assertEqual({p.tree.set(locate.key(x), "kind") for x in (self.public, self.beta, self.dev)}, {"Veröffentlicht", "Beta", "❓ Bitte wählen"})
+        self.assertEqual(p.tree.set(locate.key(self.beta), "version"), BETAS[-1])
+        p.tree.selection_set(locate.key(self.dev))
+        app.update()
+        self.assertIn("Vorschlag: Entwicklungsstand", p.lbl.cget("text"))
+        self.assertEqual(str(p.btn_use.cget("state")), "disabled")
+        p.tree.selection_set(locate.key(self.dev), locate.key(self.beta))
+        app.update()
+        p.set_kind(wm.DEV)                                                                    # mehrere zugleich
+        self.assertEqual((self.kinds()["newhorizons"], self.kinds()["beta_a"]), (wm.DEV, wm.DEV))
+        p.tree.selection_set(locate.key(self.public))
+        app.update()
+        with mock.patch.object(modpanel.simpledialog, "askstring", return_value="Die Alte"):
+            p.name_it()
+        self.assertEqual(p.tree.set(locate.key(self.public), "name"), "Die Alte")
+        p.use()
+        self.assertEqual((app.cfg["mod_root"], p.tree.set(locate.key(self.public), "used")), (str(self.public), "✓"))
+        p.take_out()
+        self.assertIn("deine Berichte", p.lbl.cget("text"))
+        self.assertTrue(p.tree.exists(locate.key(self.public)))
+        p.var.set("gibt es nicht")
+        self.assertEqual(p.tree.get_children(), ())
+        app._settings.close()
+
+    def test_search_a_folder_with_many_copies(self):
+        app, p = self.app, self.panel((self.public,))
+        many = self.d / "viele"
+        for n in range(4):
+            stnh(many / f"tief{n % 2}" / f"kopie_{n}", "287b59" if n == 1 else "")
+        with mock.patch.object(modpanel.filedialog, "askdirectory", return_value=str(many)):
+            p.search()
+        w, = [x for x in p.winfo_children() if isinstance(x, modpanel.Search)]
+        end = time.time() + 8
+        while time.time() < end and "Fertig" not in w.lbl.cget("text"):
+            app.update()
+            time.sleep(.02)
+        self.assertEqual(len(w.marked()), 4)
+        w.toggle(("0",))
+        w.save()
+        while time.time() < end and w.winfo_exists():
+            app.update()
+            time.sleep(.02)
+        got = {k: v for k, v in self.kinds().items() if k.startswith("kopie_")}
+        self.assertEqual((len(got), sorted(set(got.values()))), (3, ["", wm.PUBLIC] if "kopie_1" in got else [""]))
+        app._settings.close()
 
 
 REAL_SETTINGS, REAL_EDITIONS = locate.settings, locate.editions
