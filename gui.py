@@ -1018,7 +1018,6 @@ class App(tk.Tk):
             tree.tag_configure("Log", foreground=p["bad"])
         self.glance_box.show(self.glance_box.data)
         if hasattr(self, "cases_page"):
-            self.cases_page.dots.later()
             self.cases_page.skin.later()
         self._show_mod()
         flow.renew(self)
