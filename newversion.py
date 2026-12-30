@@ -44,8 +44,8 @@ HOSTS = (FILES, "https://release-assets.githubusercontent.com/", "https://object
 BIGGEST, UNPACKED = 80 << 20, 400 << 20
 LINES, LONG = 60, 600                             # so viele Zeilen zeigt „Was ist neu?“ höchstens, und so lang darf eine sein
 # Gehört dem Tester. Steht so etwas in einem Zip, wird es ganz abgelehnt
-OWN = ("faelle", "fallordner", "vorschlaege", "testplan*.json", "einstellungen.json", "bugreports", "screenshots", "staende", "grosspruefung", "prompts", "debug", "grundspiel", "testmod_archiv", KEPT + "*", STAGE, ".git", "*.sav", "*.log")
-SAVED = ("faelle", "vorschlaege", "testplan*.json", "einstellungen.json")      # klein und nicht zu ersetzen. Bilder und Spielstände bleiben ohnehin liegen
+OWN = ("faelle", "fallordner", "vorschlaege", "testplan*.json", "testplaene", "einstellungen.json", "bugreports", "screenshots", "staende", "grosspruefung", "prompts", "debug", "grundspiel", "testmod_archiv", KEPT + "*", STAGE, ".git", "*.sav", "*.log")
+SAVED = ("faelle", "vorschlaege", "testplan*.json", "testplaene", "einstellungen.json")      # klein und nicht zu ersetzen. Bilder und Spielstände bleiben ohnehin liegen
 
 
 ASK = ("Soll A.R.G.U.S. einmal am Tag nachsehen, ob es eine neue Version gibt?\n\nDabei fragt es nur die Seite dieses Werkzeugs bei GitHub und schickt nichts über dich oder deine Fälle. Eingespielt wird nie von selbst. "

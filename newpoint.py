@@ -128,8 +128,8 @@ def append(account: signin.Account, plan: int, make) -> int:
 class Window(signwin.Signing, tk.Toplevel):
     LESS = True
 
-    def __init__(self, app, parent=None, title: str = "", report: int = 0, get=online.fetch, account: signin.Account | None = None, done=lambda: None):
-        """title, report: aus einem Fall schon ausgefüllt. done: danach, wenn etwas hinausging"""
+    def __init__(self, app, parent=None, title: str = "", report: int = 0, steps: str = "", expect: str = "", get=online.fetch, account: signin.Account | None = None, done=lambda: None):
+        """title, report, steps, expect: aus einem Fall oder einem eigenen Punkt schon ausgefüllt. done: danach, wenn etwas hinausging"""
         super().__init__(parent or app)
         self.app, self.get, self.account, self.done = app, get, account or signin.Account(), done
         self.plans: list[dict] = []
@@ -168,13 +168,14 @@ class Window(signwin.Signing, tk.Toplevel):
         ent = ttk.Entry(self.fresh, textvariable=self.var_about)
         ent.log_name = "Worum geht es im Plan?"
         ent.pack(side="left", fill="x", expand=True)
-        self.var_title, self.var_expect, self.var_report = tk.StringVar(self, title), tk.StringVar(self), tk.StringVar(self, f"#{report}" if report else "")
+        self.var_title, self.var_expect, self.var_report = tk.StringVar(self, title), tk.StringVar(self, expect), tk.StringVar(self, f"#{report}" if report else "")
         ttk.Label(f, text="Titel").pack(anchor="w", pady=(8, 1))
         self.ent = ttk.Entry(f, textvariable=self.var_title)
         self.ent.pack(fill="x")
         ttk.Label(f, text="Was ist zu tun?").pack(anchor="w", pady=(6, 1))
         self.txt = app._textbox(f, height=4, mono=False)
         self.txt.master.pack(fill="x")
+        self.txt.insert("1.0", steps)
         ttk.Label(f, text="Richtig wäre").pack(anchor="w", pady=(6, 1))
         ttk.Entry(f, textvariable=self.var_expect).pack(fill="x")
         row = ttk.Frame(f)

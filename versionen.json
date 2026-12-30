@@ -1,5 +1,72 @@
 [
  {
+  "version": "1.287.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Anleitungen und alle neuen Texte in zehn Sprachen: Listen im Testplan, eigene und öffentliche Punkte, KI-Wahl in MIDAS."
+  ],
+  "en": [
+   "Guides and all new texts in ten languages: lists in the test plan, your own and public points, choosing the AI in MIDAS."
+  ],
+  "fi": [
+   "Ohjeet ja kaikki uudet tekstit kymmenellä kielellä: testisuunnitelman listat, omat ja julkiset kohdat, tekoälyn valinta MIDASissa."
+  ]
+ },
+ {
+  "version": "1.286.0",
+  "datum": "30.12.2026",
+  "de": [
+   "MIDAS: Neben „Verdachtsfälle suchen“ und „Gegenprüfen“ steht „Andere KI“. Die Wahl gilt für diesen Lauf, deine Einstellung bleibt.",
+   "MIDAS: Ein angehaltener Lauf merkt sich, mit welcher KI er begonnen hat. In der Spalte „Urteil“ steht der Name der KI.",
+   "„Andere KI“ zeigt überall auch eine gewählte KI, der noch etwas fehlt: grau, und ein Klick sagt, was fehlt."
+  ],
+  "en": [
+   "MIDAS: “Other AI” is now next to “Look for suspicions” and “Double-check”. Your choice applies to this run, your setting stays.",
+   "MIDAS: a stopped run remembers which AI it was started with. The verdict column shows the name of the AI.",
+   "“Other AI” now also shows a chosen AI that still lacks something, everywhere: in grey, and a click says what is missing."
+  ],
+  "fi": [
+   "MIDAS: ”Muu tekoäly” on nyt myös kohtien ”Etsi epäilyttäviä kohtia” ja ”Tarkista uudelleen” vieressä. Valinta koskee tätä ajoa, asetuksesi säilyy.",
+   "MIDAS: pysäytetty ajo muistaa, millä tekoälyllä se aloitettiin. Arviosarakkeessa näkyy tekoälyn nimi.",
+   "”Muu tekoäly” näyttää nyt kaikkialla myös valitun tekoälyn, jolta vielä puuttuu jotain: harmaana, ja napsautus kertoo, mitä puuttuu."
+  ]
+ },
+ {
+  "version": "1.285.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Testplan: „＋ Eigener Punkt“ ist nur für dich, „🌐 Punkt für andere Tester …“ ist öffentlich. Beide stehen nebeneinander.",
+   "Testplan: Ein neuer eigener Punkt kommt in die Liste, die du aussuchst. Mit einem Rechtsklick gibst du ihn auch anderen Testern, die Felder sind dann schon ausgefüllt."
+  ],
+  "en": [
+   "Test plan: “＋ My own point” is only for you, “🌐 Point for other testers …” is public. They stand side by side.",
+   "Test plan: a new point of your own goes into the list you choose. Right-click it to give it to other testers too, with the fields already filled in."
+  ],
+  "fi": [
+   "Testisuunnitelma: ”＋ Oma kohta” on vain sinulle, ”🌐 Kohta muille testaajille …” on julkinen. Ne ovat vierekkäin.",
+   "Testisuunnitelma: uusi oma kohta menee valitsemaasi listaan. Hiiren oikealla painikkeella annat sen myös muille testaajille, ja kentät on jo täytetty."
+  ]
+ },
+ {
+  "version": "1.284.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Testplan: „Meine Listen“ zeigt jede Liste mit Herkunft und Stand. Ein Tipp auf die Zeile setzt den Haken, nur Punkte der angehakten Listen stehen in der Tabelle. Abhaken löscht nichts.",
+   "Testplan: eigener Ordner „testplaene“. Dateien darin stehen von selbst in der Übersicht, geänderte zeigen „neuer Stand“.",
+   "Testplan: breite Griffe zwischen Listen, Punkten und Beschreibung. Dein bisheriger Testplan wird beim ersten Speichern aufgeteilt, vorher entsteht eine Kopie."
+  ],
+  "en": [
+   "Test plan: “My lists” shows every list with its source and progress. A tap on the row ticks it, and only points of ticked lists are in the table. Unticking deletes nothing.",
+   "Test plan: its own folder “testplaene”. Files in it show up by themselves, changed ones say “new version”.",
+   "Test plan: wide handles between lists, points and description. Your previous test plan is split up the first time it is saved, after a copy has been made."
+  ],
+  "fi": [
+   "Testisuunnitelma: ”Omat listat” näyttää jokaisen listan lähteen ja tilanteen. Rivin napautus valitsee sen, ja taulukossa ovat vain valittujen listojen kohdat. Valinnan poistaminen ei poista mitään.",
+   "Testisuunnitelma: oma kansio ”testplaene”. Siellä olevat tiedostot näkyvät itsestään, muuttuneissa lukee ”uusi versio”.",
+   "Testisuunnitelma: leveät kahvat listojen, kohtien ja kuvauksen välissä. Aiempi testisuunnitelmasi jaetaan ensimmäisen tallennuksen yhteydessä, sitä ennen siitä tehdään kopio."
+  ]
+ },
+ {
   "version": "1.283.0",
   "datum": "30.12.2026",
   "de": [

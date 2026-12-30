@@ -412,6 +412,63 @@ class WithoutLocal(InTheTool):
         self.assertEqual({(g.by, g.says) for g in done}, {(sweep.verdicts.OTHER, sweep.verdicts.YES)})
         self.assertIn("Gemini", done[0].said["why"])
 
+    def test_another_ai_for_this_run_only(self):
+        """Die Wahl gilt für einen Lauf, die Einstellung bleibt. Ein angehaltener Lauf weiß, mit wem er begann (G290)."""
+        win, app = self.win, self.app
+        order = list(app.cfg["ai_order"])
+        self.assertEqual((win.more_ai.rest(), win.more_claude.rest()), (["gemini"], ["claude"]))
+        self.said["gemini"] = lambda p: gui.costs.UsedUp("Leer.") if len(self.far) > 1 else "\n".join(f"P{n} | ok" for n in range(1, 14))
+        with mock.patch.object(win, "run_ai", lambda *a, real=win.run_ai: real("gemini")):
+            self.counted()
+        self.wait()
+        self.assertIn("Anfragen an Google", self.questions[0][1].replace("Gemini", "Google"))
+        self.assertEqual((set(self.far), win.engine, app.cfg["ai_order"]), ({"gemini"}, "claude", order))
+        self.assertEqual({v["model"] for v in win.state_.items.values()}, {"Gemini"})
+        self.assertIn("Begonnen hat er mit Gemini", win.var_state.get())
+        self.assertEqual(sweep.State(win.state_.file).begun, "gemini")                         # auch nach einem Neustart
+        self.said["gemini"] = self.said["claude"] = lambda p: "\n".join(f"P{n} | ok" for n in range(1, 14))
+        self.far.clear()
+        with mock.patch.object(sweep.messagebox, "askyesnocancel", return_value=None) as ask:
+            win.run_ai()
+        self.assertIn("Gemini", ask.call_args.args[1])
+        self.assertEqual((self.far, app._busy), ([], False))
+        with mock.patch.object(sweep.messagebox, "askyesnocancel", return_value=True):
+            win.run_ai()
+        self.wait()
+        self.assertEqual((set(self.far), win.state_.begun), ({"gemini"}, ""))
+        self.far.clear()
+        self.said["claude"] = lambda p: "\n".join(f"P{n} | WIDERLEGT | a.txt:1" for n in range(1, 20))
+        win.tree.selection_set([i for i, g in win.rows.items() if g.level == sweep.MAYBE and not g.says][:1])
+        app.update()
+        win.more_claude.fill()
+        win.more_claude.menu.invoke(0)
+        self.wait()
+        self.assertEqual((set(self.far), {g.whose for g in win.found if g.says}), ({"claude"}, {"Claude"}))
+
+    def test_no_button_is_cut_off_in_a_narrow_window(self):
+        win, s = self.win, self.app.scale
+        win.minsize(1, 1)
+        win.geometry(f"{int(860 * s)}x{int(700 * s)}+0+0")
+        win.deiconify()
+        for _ in range(12):
+            win.update()
+        for b in (win.btn_sure, win.btn_ai, win.more_ai, win.btn_stop, win.btn_bundle, win.btn_claude, win.more_claude, win.btn_judge, win.btn_make, win.btn_one):
+            self.assertTrue(b.winfo_viewable(), b.cget("text"))
+            self.assertGreaterEqual(b.winfo_width(), b.winfo_reqwidth(), b.cget("text"))
+            self.assertLessEqual(b.winfo_y() + b.winfo_height(), b.master.winfo_height() + 1, b.cget("text"))
+
+    def test_an_ai_that_is_not_ready_is_grey_and_explains_itself(self):
+        app, win = self.app, self.win
+        app.cfg["ai_order"], app.codex_state, app.engines_known = ["claude", "gemini", "chatgpt"], "missing", True
+        app.ais_changed()
+        m = win.more_ai.menu
+        win.more_ai.fill()
+        labels = [m.entrycget(i, "label") for i in range(m.index("end") + 1)]
+        self.assertEqual(labels, ["☁  Verdachtsfälle suchen (Gemini)", "☁  Verdachtsfälle suchen (ChatGPT) · noch nicht eingerichtet"])
+        with mock.patch.object(sweep.aibutton, "answer") as told:
+            m.invoke(1)
+        self.assertEqual((told.call_args.args[1], self.far), ("chatgpt_missing", []))
+
     def test_used_up_keeps_what_is_there(self):
         self.said["claude"] = lambda p: gui.costs.UsedUp("Leer.") if len(self.far) > 1 else "\n".join(f"P{n} | ok" for n in range(1, 14))
         self.counted()

@@ -324,6 +324,7 @@ class Look:
         s.map("Pick.TButton", background=[("active", p["sel"])], foreground=[])
         s.configure(touch.BAR, arrowsize=int(30 * app.scale))
         s.configure("Touch.Treeview", rowheight=int(36 * app.scale), font=("Segoe UI", 11))
+        s.configure("Lists.Treeview", rowheight=int(52 * app.scale), font=("Segoe UI", 11))      # zwei Zeilen Text
         s.configure("TMenubutton", background=p["button"], foreground=p["fg"], bordercolor=p["border"], arrowcolor=p["fg"],
                     lightcolor=p["button"], darkcolor=p["button"], padding=(10, 4))
         s.map("TMenubutton", background=[("active", p["active"])])
@@ -366,6 +367,7 @@ class Look:
         s.configure("Sash", sashthickness=int(8 * app.scale), gripcount=int(12 * app.scale), background=p["border"], bordercolor=p["fg"], lightcolor=p["border"])
         for way in ("Vertical", "Horizontal"):               # breiter, auch mit dem Finger zu greifen
             s.configure(f"Grip.TPanedwindow.{way}.Sash", sashthickness=int(14 * app.scale), gripcount=int(20 * app.scale))
+            s.configure(f"Wide.TPanedwindow.{way}.Sash", sashthickness=int(22 * app.scale), gripcount=int(24 * app.scale), bordercolor=p["muted"])      # im Testplan, der steht oft auf einem Touchscreen
         grip = "#%02x%02x%02x" % mix(rgb(p["muted"]), rgb(p["button"]), .5)               # der Griff hebt sich von der Bahn ab
         for orient in ("Vertical", "Horizontal"):
             s.configure(f"{orient}.TScrollbar", background=grip, troughcolor=p["bg"], arrowsize=round(bars.WIDE * app.scale),

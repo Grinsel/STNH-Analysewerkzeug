@@ -26,8 +26,9 @@ def by_finger() -> bool:
 
 
 class Swipe:
-    def __init__(self, w: "tk.Text | ttk.Treeview", scale: float = 1.0):
-        self.w, self.far = w, max(4, int(FAR * scale))
+    def __init__(self, w: "tk.Text | ttk.Treeview", scale: float = 1.0, tapped=None):
+        """tapped(x, y): getippt oder geklickt, ohne zu wischen. Damit zählt auch schnelles Doppeltippen als zwei einzelne"""
+        self.w, self.far, self.tapped = w, max(4, int(FAR * scale)), tapped
         self.on = self.moved = False             # gerade gedrückt? Schon weit genug für ein Wischen?
         self.x = self.y = self.rest = 0
         for seq, fn in (("<ButtonPress-1>", self.press), ("<Double-ButtonPress-1>", self.double), ("<B1-Motion>", self.move), ("<ButtonRelease-1>", self.release)):
@@ -49,6 +50,8 @@ class Swipe:
     def double(self, e):
         """Doppelt getippt oder geklickt: wie immer, z. B. eine Überschrift auf- und zuklappen."""
         self.on = False
+        if self.tapped:
+            return self.press(e)
 
     def move(self, e):
         if not self.on:
@@ -82,6 +85,8 @@ class Swipe:
         if self.list:
             self.w.tk.call("ttk::treeview::Press", self.w._w, self.x, self.y)
             self.w.tk.call("ttk::treeview::Release", self.w._w, self.x, self.y)
+            if self.tapped:
+                self.tapped(self.x, self.y)
         else:
             self.w.focus_set()
             self.w.mark_set("insert", f"@{self.x},{self.y}")

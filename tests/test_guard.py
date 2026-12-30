@@ -146,6 +146,7 @@ PLACES = {
     "sweep.State.save": (GONE, "ersetzt den eigenen Stand, erst vollständig geschrieben"),
     "textdrafts.Store.save": (GONE, "ersetzt die eigenen angefangenen Korrekturen, erst vollständig geschrieben"),
     "testmod.TestMod.remove_file": (GONE, "verschiebt eine Datei der Testmod ins Archiv, bleibt im Ordner (TestMod.place)"),
+    "planlists.Panel.open_folder": (START, "der eigene Ordner „testplaene“ im Explorer, auf Klick"),
     "testplan.Plan.__init__": (GONE, "legt einen unlesbaren Testplan zur Seite"),
     "winhelp.recycle": (GONE, "der Papierkorb selbst, nie endgültig, nie eine Verknüpfung"),
 }
@@ -191,6 +192,7 @@ WRITES = {
     "package.main": "Text zur Veröffentlichung im selben Zielordner",
     "package.pack": "nur beim Bauen: Paket und Prüfsumme im genannten Zielordner",
     "pages.NewsPage._done": "Vergleich zweier Mod-Versionen im eigenen Debug-Ordner",
+    "planlists.bring": "Kopie einer Testliste im eigenen Ordner „testplaene“. Eine andere Datei gleichen Namens bleibt oder kommt vorher nach „_alt“",
     "pullcase.load": "Anhang im eigenen Ordner, eine andere Datei gleichen Namens bleibt",
     "report.make_package": "immer ein neuer eigener Ordner",
     "reposync.Store.save": "eigene Zwischendatei, ersetzt erst danach den Stand",
@@ -205,6 +207,7 @@ WRITES = {
     "suggest.write": "eigene Zwischendatei neben dem Vorschlag",
     "sweep.State.save": "eigene Zwischendatei, ersetzt erst danach den Stand",
     "sweep.create": "neuer Fall mit eigener Kennung",
+    "testplan.Plan.save": "Kopie des Testplans von früher, bevor er zum ersten Mal in Listen aufgeteilt wird",
     "textdrafts.Store.save": "eigene Zwischendatei, ersetzt erst danach die angefangenen Korrekturen",
     "tables.Table.save_csv": "Datei, die man im Speichern-Fenster selbst wählt",
     "testmod.TestMod.setup": "Beschreibung der eigenen Testmod",
