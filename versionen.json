@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.267.0",
+  "datum": "30.12.2026",
+  "de": [
+   "War das Werkzeug beim Schließen maximiert, startet es wieder maximiert, auf demselben Monitor. Bisher konnte es stattdessen größer als der Bildschirm aufgehen. Fehlt der Monitor, öffnet es sich maximiert auf dem Hauptmonitor.",
+   "Kein Fenster ist nach dem Öffnen größer als der Monitor, auf dem es liegt. Das gilt auch für Testplan, Benchmarks und alle anderen Fenster.",
+   "Das Hauptfenster merkt sich jetzt auch seine Größe, wenn es nicht maximiert ist."
+  ],
+  "en": [
+   "If the tool was maximised when you closed it, it starts maximised again, on the same monitor. Until now it could open larger than the screen instead. If that monitor is missing, it opens maximised on the main monitor.",
+   "No window is larger than its monitor after opening. This also applies to the test plan, the benchmarks and all other windows.",
+   "The main window now remembers its size, too, when it is not maximised."
+  ],
+  "fi": [
+   "Jos työkalu oli suljettaessa suurennettu, se käynnistyy taas suurennettuna samalla näytöllä. Tähän asti se saattoi avautua näyttöä suurempana. Jos näyttö puuttuu, se avautuu suurennettuna päänäytölle.",
+   "Mikään ikkuna ei avautuessaan ole suurempi kuin näyttö, jolla se on. Tämä koskee myös testisuunnitelmaa, vertailutestejä ja kaikkia muita ikkunoita.",
+   "Pääikkuna muistaa nyt myös kokonsa, kun sitä ei ole suurennettu."
+  ]
+ },
+ {
   "version": "1.266.1",
   "datum": "30.12.2026",
   "de": [

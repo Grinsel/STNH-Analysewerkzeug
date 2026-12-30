@@ -357,6 +357,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G260 | Anleitungen und Übersetzungen für die Runden 33 und 34 nachgezogen | 1.265.0 |
 | G261 | Zweiter Rundgang als Testnutzer, Kleines behoben | 1.266.0 |
 | G270 | Absturz im Anfänger-Modus ohne Discord (Issue #323) | 1.266.1 |
+| G271 | Fenster nie größer als der Monitor, maximiert bleibt maximiert | 1.267.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -31,9 +31,8 @@ import report as rp
 import retested
 import touch
 import winhelp
-import zoom
 from lang import tr
-from places import place
+import places
 from tips import tip
 
 OPEN, OK, BUG, SKIP, LATER = "offen", "ok", "fehler", "nicht", "später"
@@ -297,10 +296,12 @@ class Window(tk.Toplevel):
         s = app.scale
         self.minsize(int(540 * s), int(690 * s))
         monitors = winhelp.monitors()
-        geo = zoom.grown(app.cfg.get("testplan_window", ""), zoom.factor(app, app.cfg.get("testplan_scale")), monitors)
-        self.geometry(place(geo, monitors, (int(760 * s), int(900 * s))))
-        if app.cfg.get("testplan_zoomed") and place(geo, monitors, (1, 1)) == geo:
+        size = int(760 * s), int(900 * s)
+        at, zoomed = places.back(app, {k: app.cfg.get(f"testplan_{name}") for k, name in (("geometry", "window"), ("zoomed", "zoomed"), ("scale", "scale"), ("monitor", "monitor"))}, monitors, size)
+        self.geometry(at or places.place("", monitors, size, places.bar(app)))
+        if zoomed:
             self.after(50, lambda: self.winfo_exists() and self.state("zoomed"))
+        self.after(120, lambda: places.fit(app, self))
         self._seen = None                                    # Lage nach dem Öffnen: Erst eine Änderung von Hand wird gemerkt
         f = ttk.Frame(self, padding=12)
         f.pack(fill="both", expand=True)
@@ -426,6 +427,7 @@ class Window(tk.Toplevel):
         if self._seen and (now := (self.geometry(), self.state())) != self._seen and now[1] != "iconic":
             self._seen = now
             self.app.cfg["testplan_zoomed"] = now[1] == "zoomed"
+            self.app.cfg["testplan_monitor"] = list((winhelp.monitor_of(self) or ())[:4]) if now[1] == "zoomed" else []
             self.app.cfg["testplan_window"], self.app.cfg["testplan_scale"] = now[0], round(self.app.scale, 3)
 
     def close(self):

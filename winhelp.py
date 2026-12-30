@@ -160,6 +160,21 @@ def running(name: str) -> bool:
         k.CloseHandle(snap)
 
 
+def monitor_of(win) -> tuple[int, int, int, int, bool] | None:
+    """Der Monitor, auf dem das Fenster steht, wie in monitors(). Gefragt wird Windows: Bei einem maximierten Fenster nennt Tk nicht immer die wirkliche Lage."""
+    if sys.platform != "win32":
+        return None
+    import ctypes
+    from ctypes import wintypes as w
+    u, r = ctypes.WinDLL("user32"), w.RECT()
+    u.GetAncestor.argtypes, u.GetAncestor.restype = [w.HWND, w.UINT], w.HWND
+    u.GetWindowRect.argtypes = [w.HWND, ctypes.POINTER(w.RECT)]
+    if not u.GetWindowRect(u.GetAncestor(win.winfo_id(), 2), ctypes.byref(r)):
+        return None
+    x, y = (r.left + r.right) // 2, (r.top + r.bottom) // 2
+    return next((m for m in monitors() if m[0] <= x < m[2] and m[1] <= y < m[3]), None)
+
+
 def monitors() -> list[tuple[int, int, int, int, bool]]:
     """(links, oben, rechts, unten, Hauptmonitor) ohne Taskleiste, Hauptmonitor zuerst. Leer, wenn es sich nicht feststellen lässt."""
     if sys.platform != "win32":

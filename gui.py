@@ -131,7 +131,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.266.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.267.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -571,7 +571,7 @@ class App(tk.Tk):
         self.ai_parts: list[aibutton.Button] = []
         self._held: tuple = ()                               # Knöpfe, die gerade deswegen gesperrt sind
         self.mirrors: dict[str, places.Mirror] = {}         # Texte im eigenen Fenster
-        if not places.remember(self, self, "main") and sys.platform == "win32":
+        if not places.remember(self, self, "main", (int(1500 * self.scale), int(900 * self.scale)), first=False) and sys.platform == "win32":
             self.state("zoomed")
         elif sys.platform != "win32":
             self.geometry(f"{int(1500 * self.scale)}x{int(900 * self.scale)}")
@@ -1068,7 +1068,7 @@ class App(tk.Tk):
 
     def reset_look(self):
         """Farbe, Form, Icon, Größe und Fensterplätze wie beim ersten Start. Alles andere bleibt."""
-        for key in ("zoom", "testplan_window", "testplan_scale", "testplan_zoomed", "testplan_note", "testplan_list", "testplan_wide", "tab_widths"):
+        for key in ("zoom", "testplan_window", "testplan_scale", "testplan_zoomed", "testplan_monitor", "testplan_note", "testplan_list", "testplan_wide", "tab_widths"):
             self.cfg.pop(key, None)
         if isinstance(self.cfg.get("windows"), dict):
             self.cfg["windows"].clear()                      # dasselbe Verzeichnis, offene Fenster schreiben weiter hinein
