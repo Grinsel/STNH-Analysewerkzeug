@@ -172,7 +172,7 @@ class InTheTool(AppCase):
         b.go(3)
         app.update()
         self.assertIn("4. Bericht melden", b.var_steps.get())
-        self.assertEqual((str(b.btn_tell.cget("style")), b.btn_tell.cget("text")), ("Accent.TButton", "🌐 Ins Berichte-Repo melden …"))
+        self.assertEqual((str(b.btn_tell.cget("style")), b.btn_tell.cget("text")), ("Accent.TButton", "🌐  Ins Berichte-Repo melden …"))
         self.assertFalse(b.ent_link.winfo_ismapped())
         b.complete()
         self.assertFalse(b.listed)                           # noch nicht gemeldet
