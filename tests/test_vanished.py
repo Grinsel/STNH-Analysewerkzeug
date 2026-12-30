@@ -126,7 +126,7 @@ class InTheTool(AppCase):
         self.assertEqual({x.case.id: x.sure for x in w.lost.rows}, {f.stem: True, g.stem: True})
         before = f.read_bytes(), g.read_bytes()
         self.assertEqual(before, (f.read_bytes(), g.read_bytes()))      # von selbst ändert sich nichts
-        self.assertEqual(w.lost.tree.cget("selectmode"), "browse")
+        self.assertEqual(str(w.lost.tree.cget("selectmode")), "browse")
         for x in (f, g):
             w.lost.tree.selection_set(x.stem)
             self.app.update()
@@ -231,6 +231,7 @@ class InTheTool(AppCase):
         app = self.app
         app._load_case(self.make(1, URL + "5"))
         page = app.report_page
+        page.show_repo()                                     # sonst kommt es mit dem nächsten Blick auf die Uhr
         self.assertIn("Im Berichte-Repo (Nr. 5)", str(page.lbl_repo.cget("text")))
         self.assertEqual([bool(b.winfo_manager()) for b in (page.row_repo, *page.btns_there, page.btn_undo)], [True, True, False, True])
 
