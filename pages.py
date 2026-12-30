@@ -131,7 +131,7 @@ class ReportPage(stepkeys.StepKeys):
         self._hw_here: tuple[list[str], str] | None = None
         self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
-        panes.Panes(pan, app.scale)
+        panes.Panes(pan, app.scale, wide=360)               # darunter wären Knöpfe auf beiden Seiten abgeschnitten
         pan.pack(fill="both", expand=True)
         self.scroll = flow.Scroll(pan, app.scale, (0, 0, 8, 0))      # im kleinen Fenster passen die Felder nicht alle untereinander
         left = self.scroll.body
