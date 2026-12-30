@@ -94,7 +94,7 @@ BEFORE = [
     "▶  Auswerten",
     "▶  Prüfen",
     "▶  Scannen",
-    "▶  Was ist neu?",
+    "▶ A mit B vergleichen",
     "▾ Vorschau",
     "▾ Weniger Felder",
     "◀",
