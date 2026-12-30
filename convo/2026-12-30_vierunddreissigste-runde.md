@@ -438,6 +438,58 @@ Mit Bildern vom Fenster auf einem Rechner von GitHub, mit erfundenen Fällen. Ab
 - **Neue Wege ins Netz:** die Frage nach einem einzelnen Bericht (ohne Anmeldung, folgt keiner Weiterleitung), `versions.json` und das Ändern des eigenen Kommentars im Testpool. Der Riegel für den Entwicklungsstand sitzt vor allem, was mit Anmeldung hinausgeht, auch vor dem Testpool.
 - Eine Notiz im Testpool kann keinen Befehl für das Repo enthalten und niemanden benachrichtigen: „@“, „#“ mit Zahl, Datum und Zeilenumbruch werden entschärft.
 
+### Die Tests kamen an die Grenze von 40 Minuten
+
+**Beobachtet:** Bei #318 bis #322 hat GitHub zuerst sechs Läufe nach 40 Minuten abgebrochen, kurz vor Schluss. Dahinter lag ein echter Fehler, den der Abbruch verdeckt hat: Im „Zustand für eine KI“ fehlte, was gerade weggerollt war, unter Python 3.14 im kleinen Fenster die ganze Trefferliste. Er ist in 1.262.0 behoben.
+
+**Ursache der langen Läufe (gemessen):** Die Listen für den Sprachwechsel (`lang.py`) hielten jedes geschlossene Fenster mit Tabelle oder Reitern fest, und im Testaufbau taten es Beobachter auf Variablen. Am Ende eines Laufs lagen über 700 geschlossene Werkzeuge im Speicher, allein das Aufräumen kostete gut 8 Minuten. Beides ist behoben, `test_lang.py` passt darauf auf.
+
+**Vorschlag, wenn du mehr Luft willst:** die Tests in vier Teilen gleichzeitig laufen lassen. In einem Probelauf im Fork brauchte jeder Teil 5 bis 11 Minuten. Es werden dann acht Haken statt zwei je Pull Request. Falls du die zwei Haken als Pflicht eingestellt hast, müsstest du das dort anpassen. Die Datei `.github/workflows/tests.yml` übernimmst du selbst, hier der ganze Text:
+
+```yaml
+# Alle Tests auf einem Windows-Rechner von GitHub, liest nur
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+    paths-ignore: ["convo/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Kommt zu einem Pull Request ein neuer Stand dazu, bricht der veraltete Lauf ab
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.13", "3.14"]
+        teil: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      # Jede Testdatei gehört zu genau einem Teil, neue kommen von selbst dazu
+      - shell: bash
+        working-directory: tests
+        run: |
+          dateien=$(ls test_*.py | sed 's/\.py$//' | awk 'NR % 4 == ${{ matrix.teil }}')
+          echo "$dateien"
+          python -X utf8 -m unittest $dateien
+```
+
 ### Testliste für Spock, das Wichtigste zuerst
 
 1. **Rollen (G264):** „Meldungen“ öffnen, Mausrad drehen, am Balken ziehen. Die Farben müssen fest an ihrer Zeile bleiben. Danach Doppelklick auf eine Zeile und Rechtsklick.
