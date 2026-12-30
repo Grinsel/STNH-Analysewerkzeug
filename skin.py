@@ -135,6 +135,10 @@ class Skin:
         self._start = start or 0
         return out
 
+    def _begin(self, row: str) -> int:
+        """Dort beginnt die erste Spalte gerade."""
+        return next((box[0] - x for col, x, _, _ in self._geo if (box := self.tree.bbox(row, col))), 0)
+
     def _looks(self) -> dict:
         tree, p, style = self.tree, self.app.pal, ttk.Style(self.tree)
         name = str(tree.cget("style")) or "Treeview"
@@ -201,12 +205,12 @@ class Skin:
         if kids != self._kids or high != self._high:
             self.later()
             return
-        c = self.canvas
-        before = self._start
-        self._columns(kids[first])
+        across, down = self._begin(kids[first]) - self._start, (self._base - first) * high
+        if not across and not down:                          # beide Balken melden sich, meist hat sich nur einer bewegt
+            return
         # Alles Gemalte rückt mit, dann kommt das Neue dazu
-        c.move("all", self._start - before, (self._base - first) * high)
-        self._base = first
+        self.canvas.move("all", across, down)
+        self._start, self._base = self._start + across, first
         self._fill(first)
 
     def _row(self, n: int):
