@@ -15894,5 +15894,9 @@
  "Von GitHub abmelden?\n\nDer Zugang wird von diesem PC gelöscht, zum Senden musst du dich dann neu anmelden. Deine Fälle bleiben.": {
   "en": "Sign out of GitHub?\n\nThe access is deleted from this PC, you then have to sign in again to send something. Your cases stay.",
   "fi": "Kirjaudutaanko ulos GitHubista?\n\nPääsy poistetaan tältä koneelta, ja lähettämistä varten sinun on kirjauduttava uudelleen. Tapauksesi säilyvät."
+ },
+ "Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.": {
+  "en": "This looks like the development state. Is the entry right? It is not public, and no reports should come from it.",
+  "fi": "Tämä näyttää kehitysversiolta. Onko tieto oikein? Se ei ole julkinen, eikä siitä pidä tehdä raportteja."
  }
 }
