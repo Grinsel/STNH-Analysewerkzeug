@@ -11,6 +11,7 @@ import tkinter as tk
 
 import bars
 import deps
+import panes
 import tables
 import widetable
 from lang import tr
@@ -51,6 +52,7 @@ class DepsPage:
                                            "Oder oben eine Event-ID eintragen.")
         ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel", wraplength=700, justify="left").pack(anchor="w")
         pan = ttk.PanedWindow(page, orient="vertical")
+        panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True, pady=(4, 0))
         fr = ttk.Frame(pan)
         pan.add(fr, weight=3)

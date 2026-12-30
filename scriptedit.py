@@ -15,6 +15,7 @@ from tkinter import messagebox, simpledialog, ttk
 import bars
 import cloud
 import devtalk
+import panes
 import places
 import proposals
 import aibutton
@@ -80,6 +81,8 @@ class Window(tk.Toplevel):
         left, right = ttk.Frame(pan), ttk.PanedWindow(pan, orient="vertical")
         pan.add(left, weight=3)
         pan.add(right, weight=2)
+        panes.Panes(pan, s)
+        panes.Panes(right, s)
         box = app.look.frame(left)
         box.pack(fill="both", expand=True)
         self.numbers = tk.Canvas(box, width=int(48 * s), highlightthickness=0, borderwidth=0, bg=p["bg"])

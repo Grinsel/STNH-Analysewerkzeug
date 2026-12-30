@@ -19,6 +19,7 @@ from tkinter import filedialog, messagebox, ttk
 
 import bars
 import cases as cs
+import panes
 import places
 import report as rp
 import savediff
@@ -213,6 +214,7 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
         self.lbl_next = ttk.Label(f, style="Head.TLabel", justify="left", wraplength=int(980 * app.scale))
 
         pan = ttk.PanedWindow(f, orient="horizontal")
+        panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True, pady=(10, 0))
         left, right = ttk.Frame(pan, padding=(0, 0, 8, 0)), ttk.Frame(pan, padding=(8, 0, 0, 0))
         pan.add(left, weight=1)

@@ -184,32 +184,159 @@ class InTheTool(AppCase):
         p["linked"] = q["linked"] = ""
         win.fill()
         self.assertEqual(win.tree.set(p["id"], "case"), "")
+
+    # ---------- Aufteilung ----------
+    def settle(self, win=None):
+        for _ in range(12):
+            (win or self.win).update()
+
+    def open_at(self, wide, high):
+        """Fenster in dieser Größe. Der Bildschirm bei GitHub ist kleiner als das Fenster mindestens sein will."""
+        win = self.win
+        win.minsize(1, 1)
+        win.geometry(f"{wide}x{high}")
         win.deiconify()
-        win.update()
-        before = win.below.winfo_height()
-        win.pan.sashpos(1, win.pan.sashpos(1) - 60)
-        win.update()
-        win.pan.event_generate("<ButtonRelease-1>")
-        self.assertGreater(win.below.winfo_height(), before + 40)
-        kept = win.below.winfo_height()
+        win.show(win.plan.points[0]["id"])
+        self.settle()
+        return win
+
+    def drag(self, held, by, steps=6):
+        """Mit der Maus an der Grenze ziehen, in mehreren Schritten."""
+        pan, at = held.pan, held.at()[0] + held.thick() // 2
+        ev = lambda name, d: pan.event_generate(name, **({"x": at + d, "y": 30} if held.flat else {"x": 30, "y": at + d}))
+        ev("<ButtonPress-1>", 0)
+        for n in range(1, steps + 1):
+            ev("<B1-Motion>", by * n // steps)
+            pan.update()
+        ev("<ButtonRelease-1>", by)
+        self.settle()
+
+    def all_there(self, win, why=""):
+        """Jeder Teil hat seine Mindestgröße, und nichts ragt aus dem Fenster."""
+        size = lambda w: w.winfo_width() if win.wide else w.winfo_height()
+        self.assertGreaterEqual(size(win.upper) + 2, win._least_list(win.wide), why)
+        self.assertGreaterEqual(win.txt.master.winfo_height() + 4, win._lines(win.txt, 3), why)
+        self.assertGreaterEqual(win.note.master.winfo_height() + 4, win._lines(win.note, 2), why)
+        end = lambda w: w.winfo_rooty() + w.winfo_height()
+        for w in (*win.buttons.values(), win.btn_link):
+            self.assertTrue(w.winfo_viewable(), why)
+            self.assertGreaterEqual(w.winfo_height(), w.winfo_reqheight(), why)
+            self.assertGreaterEqual(w.winfo_width(), w.winfo_reqwidth(), why)      # kein Wort abgeschnitten
+            self.assertLessEqual(end(w), end(win) + 1, why)
+
+    def test_nothing_vanishes_while_dragging(self):
+        s = self.app.scale
+        for size in ((int(560 * s), int(700 * s)), (int(1010 * s), int(700 * s))):
+            win = self.open_at(*size)
+            self.assertEqual(win.wide, size[0] >= 1000 * s)
+            outer = win.held[win.wide]
+            for held, name in ((outer, "Liste"), (win.held_note, "Notiz")):
+                self.all_there(win, (size, name, "vorher"))
+                before = win.held_note.at() + outer.at()
+                for by in (3000, -3000):
+                    self.drag(held, by)
+                    self.all_there(win, (size, name, by))
+                held.usual()
+                held.hold()
+                self.settle()
+                self.assertEqual(win.held_note.at() + outer.at(), before, (size, name))
+
+    def test_what_was_pushed_comes_back(self):
+        """Grenze unter der Liste ganz nach unten und in derselben Bewegung zurück: Die Notiz ist so hoch wie vorher."""
+        s = self.app.scale
+        win = self.open_at(int(560 * s), int(700 * s))
+        outer, high = win.held[False], win.below.winfo_height()
+        at = outer.at()[0] + 3
+        outer.pan.event_generate("<ButtonPress-1>", x=30, y=at)
+        for to in (at + 3000, at):
+            outer.pan.event_generate("<B1-Motion>", x=30, y=to)
+            self.settle()
+        outer.pan.event_generate("<ButtonRelease-1>", x=30, y=at)
+        self.settle()
+        self.assertAlmostEqual(win.below.winfo_height(), high, delta=1)
+        self.assertNotIn("testplan_list", self.app.cfg)
+
+    def test_a_broken_height_heals(self):
+        """In Spocks Einstellungen stand 7, also keine Notiz."""
+        app, s = self.app, self.app.scale
+        win = self.open_at(int(560 * s), int(700 * s))
+        usual = win.held_note.at()
+        for bad in (7, 0, -5, True, "viel", None, 99999):
+            app.cfg["testplan_note"] = bad
+            win.held_note.hold()
+            self.settle()
+            self.all_there(win, bad)
+            if bad != 99999:
+                self.assertEqual(win.held_note.at(), usual, bad)
+
+    def test_the_height_of_the_note_is_kept_and_a_double_click_forgets_it(self):
+        app, s = self.app, self.app.scale
+        win = self.open_at(int(1010 * s), int(700 * s))
+        usual = win.held_note.at()
+        self.drag(win.held_note, -40)
+        high = win.below.winfo_height()
+        self.assertLess(win.held_note.at()[0], usual[0])
+        self.assertAlmostEqual(app.cfg["testplan_note"] * s, high, delta=2)
         win.close()
         app.show_testplan()
-        again = app._testplan
-        again.deiconify()
-        for _ in range(5):
-            again.update()
-        self.assertAlmostEqual(again.below.winfo_height(), kept, delta=12)
-        self.assertGreater(again.buttons[tp.BUG].winfo_rooty() + again.buttons[tp.BUG].winfo_height(), again.winfo_rooty())
-        self.assertLessEqual(again.buttons[tp.BUG].winfo_rooty() + again.buttons[tp.BUG].winfo_height(), again.winfo_rooty() + again.winfo_height())
+        self.win = app._testplan
+        again = self.open_at(int(1010 * s), int(700 * s))
+        self.assertAlmostEqual(again.below.winfo_height(), high, delta=2)
+        for _ in range(2):
+            again.inner.event_generate("<ButtonPress-1>", x=30, y=again.held_note.at()[0] + 3)
+            again.inner.event_generate("<ButtonRelease-1>", x=30, y=again.held_note.at()[0] + 3)
+        self.settle()
+        self.assertEqual(again.held_note.at(), usual)
+        self.assertNotIn("testplan_note", app.cfg)
 
-    def test_the_description_of_a_point_is_always_to_be_seen(self):
-        win = self.win
-        win.geometry("%dx%d" % win.minsize())
-        win.deiconify()
-        for _ in range(8):
-            win.update()
-        self.assertGreater(win.txt.winfo_height(), 30)
-        self.assertGreater(win.note.winfo_height(), 30)
+    def test_little_room(self):
+        """Zuerst geben die Knöpfe nach, dann die Liste, zuletzt rollt der Rest. Verschwinden darf nichts."""
+        s, seen = self.app.scale, []
+        for high in (900, 700, 640, 600, 560, 500, 440, 380, 320):
+            win = self.open_at(int(620 * s), int(high * s))
+            for w in win.buttons.values():
+                self.assertLessEqual(w.winfo_rooty() + w.winfo_height(), win.winfo_rooty() + win.winfo_height() + 1, high)
+                self.assertGreaterEqual(w.winfo_height(), w.winfo_reqheight(), high)
+                self.assertGreaterEqual(w.winfo_width(), w.winfo_reqwidth(), high)
+            for row in win.fixed[:2]:
+                for w in row.winfo_children():
+                    self.assertLessEqual(w.winfo_y() + w.winfo_height(), row.winfo_height() + 1, (high, w.cget("text")))
+            seen.append((high, win.few, win.flat, win.scroll.scrolls(), win.upper.winfo_height() >= win._least_list(False)))
+            if win.scroll.scrolls():
+                self.assertTrue(win.few or win.flat, seen)
+                self.assertGreaterEqual(win.inner.winfo_height() + 2, win._least_body(), seen)
+                self.assertGreater(win.scroll.winfo_height(), 20 * s, seen)
+        self.assertFalse(seen[0][3], seen)
+        self.assertTrue(seen[-1][3], seen)
+        self.assertEqual([x[3] for x in seen], sorted(x[3] for x in seen), seen)
+
+    def test_a_row_that_wraps_again_gets_its_height(self):
+        """Schmal, breit, wieder schmal: Die zweite Zeile mit „Schließen“ war danach verschwunden."""
+        s = self.app.scale
+        for wide in (560, 1010, 560, 900, 540):
+            win = self.open_at(int(wide * s), int(700 * s))
+            for row in win.fixed[:2]:
+                for w in row.winfo_children():
+                    self.assertLessEqual(w.winfo_y() + w.winfo_height(), row.winfo_height() + 1, (wide, w.cget("text")))
+
+    def test_answers_look_right_in_every_shape(self):
+        win = self.open_at(int(560 * self.app.scale), int(700 * self.app.scale))
+        p = win.plan.points[0]
+        p["state"] = tp.SKIP
+        for few, flat, want in ((False, False, "TouchOn.TButton"), (True, True, "TouchLowOn.TButton"), (True, False, "TouchOn.TButton")):
+            win._buttons(few, flat)
+            win.show(p["id"])
+            self.assertEqual(str(win.buttons[tp.SKIP].cget("style")), want)
+            self.assertEqual({str(b.cget("style")) for k, b in win.buttons.items() if k != tp.SKIP}, {want.replace("On", "")})
+
+    def test_close_is_far_from_the_answers(self):
+        win = self.open_at(int(560 * self.app.scale), int(700 * self.app.scale))
+        shut = next(w for w in win.fixed[0].winfo_children() if w.cget("text") == "Schließen")
+        self.assertLess(shut.winfo_rooty() + shut.winfo_height(), win.upper.winfo_rooty() + 1)
+        win.note.insert("end", "noch nicht gespeichert")
+        shut.invoke()
+        self.assertFalse(win.winfo_exists())
+        self.assertIn("noch nicht gespeichert", win.plan.points[0]["note"])
 
     def picture(self, target):
         if self.clip:

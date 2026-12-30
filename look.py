@@ -250,7 +250,8 @@ class Look:
         st.layout("Accent.TButton", inside("Look.call", "Button.padding", "Button.label"))
         for name in STOPS:
             st.layout(name, inside("Look.stop", "Button.padding", "Button.label"))
-        st.layout("TouchOn.TButton", inside("Look.on", "Button.padding", "Button.label"))
+        for name in ("TouchOn.TButton", "TouchLowOn.TButton"):
+            st.layout(name, inside("Look.on", "Button.padding", "Button.label"))
         st.layout("Pick.TButton", inside("Look.pick", "Button.padding", "Button.label"))
         st.layout("TMenubutton", [("Look.button", {"sticky": "nswe", "children": [("Menubutton.indicator", {"side": "right", "sticky": ""}),
                                                                                   ("Menubutton.padding", {"sticky": "we", "children": [("Menubutton.label", {"side": "left", "sticky": ""})]})]})])
@@ -315,6 +316,9 @@ class Look:
         s.configure("Touch.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * app.scale), int(16 * app.scale)))      # auch mit dem Finger zu treffen
         s.configure("TouchOn.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * app.scale), int(16 * app.scale)), background=p["sel"], foreground=p["selfg"])
         s.map("TouchOn.TButton", background=[("active", p["sel"])])
+        s.configure("TouchLow.TButton", font=("Segoe UI", 11, "bold"), padding=(int(6 * app.scale), int(4 * app.scale)))      # dieselben, wenn wenig Platz ist
+        s.configure("TouchLowOn.TButton", font=("Segoe UI", 11, "bold"), padding=(int(6 * app.scale), int(4 * app.scale)), background=p["sel"], foreground=p["selfg"])
+        s.map("TouchLowOn.TButton", background=[("active", p["sel"])])
         s.configure("Choice.TButton", focuscolor=p["accent"])                              # eines von mehreren Bildern: Auch bei „Klassisch“ sieht man, wo Tab gerade steht
         s.configure("Pick.TButton", font=f_bold, background=p["sel"], foreground=p["selfg"], bordercolor=p["accent"], focuscolor=p["selfg"])      # gewählt, aber nicht der wichtigste Knopf
         s.map("Pick.TButton", background=[("active", p["sel"])], foreground=[])
@@ -355,7 +359,9 @@ class Look:
         s.configure("Grip.TFrame", background=p["border"])
         app.column.canvas.configure(bg=p["bg"])
         app.report_page.scroll.canvas.configure(bg=p["bg"])
-        s.configure("Sash", sashthickness=int(6 * app.scale), gripcount=0, background=p["border"])
+        s.configure("Sash", sashthickness=int(8 * app.scale), gripcount=int(12 * app.scale), background=p["border"], bordercolor=p["fg"], lightcolor=p["border"])
+        for way in ("Vertical", "Horizontal"):               # breiter, auch mit dem Finger zu greifen
+            s.configure(f"Grip.TPanedwindow.{way}.Sash", sashthickness=int(14 * app.scale), gripcount=int(20 * app.scale))
         grip = "#%02x%02x%02x" % mix(rgb(p["muted"]), rgb(p["button"]), .5)               # der Griff hebt sich von der Bahn ab
         for orient in ("Vertical", "Horizontal"):
             s.configure(f"{orient}.TScrollbar", background=grip, troughcolor=p["bg"], arrowsize=round(bars.WIDE * app.scale),
@@ -386,6 +392,7 @@ class Look:
         s.configure("SmallStop.TButton", padding=px(7, 1))
         s.map("Accent.TButton", foreground=[("disabled", p["muted"])])
         s.map("TouchOn.TButton", background=[])
+        s.map("TouchLowOn.TButton", background=[])
         s.configure("TMenubutton", padding=px(8, 3), background=p["bg"])
         s.map("TMenubutton", background=[])
         s.configure("TEntry", padding=px(4, 2), background=p["bg"])

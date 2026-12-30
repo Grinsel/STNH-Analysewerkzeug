@@ -35,6 +35,7 @@ import loclang
 import modnews
 import nature
 import newgame
+import panes
 import proof
 import places
 import aibutton
@@ -124,6 +125,7 @@ class ReportPage(stepkeys.StepKeys):
         self._hw_here: tuple[list[str], str] | None = None
         self._idea = ""                                 # Kurzfassung, die die KI vorgeschlagen hat (schon englisch)
         pan = ttk.PanedWindow(page, orient="horizontal")
+        panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True)
         self.scroll = flow.Scroll(pan, app.scale, (0, 0, 8, 0))      # im kleinen Fenster passen die Felder nicht alle untereinander
         left = self.scroll.body
@@ -1652,6 +1654,7 @@ class TestmodPage:
         self.lbl_old = app._wrapped(ttk.Label(page))         # kommt und geht
 
         pan = self._pan = ttk.PanedWindow(page, orient="horizontal")
+        panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True)
         self.nb = ttk.Notebook(pan)
         right = ttk.Frame(pan, padding=(12, 0, 0, 0))
@@ -2483,6 +2486,7 @@ class NewsPage:
         self.lbl_game.pack(side="left", fill="x", expand=True, padx=8)
         app.after_idle(self.remind)
         pan = ttk.PanedWindow(page, orient="horizontal")
+        panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True)
         left, right = ttk.Frame(pan, padding=(0, 0, 8, 0)), ttk.Frame(pan, padding=(8, 0, 0, 0))
         pan.add(left, weight=3)

@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.251.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Testplan: Beim Ziehen an den Grenzen verschwindet nichts mehr. Liste, Beschreibung und Notiz behalten immer eine Mindesthöhe, und was mitgeschoben wurde, kommt beim Zurückziehen wieder. Ein Doppelklick auf eine Grenze stellt die übliche Aufteilung her.",
+   "Im breiten Testplan-Fenster steht die Liste links, Beschreibung und Notiz stehen rechts. Wird es eng, geben zuerst die vier großen Knöpfe nach, zuletzt lässt sich der Teil mit Beschreibung und Notiz rollen. „Schließen“ steht jetzt oben.",
+   "Auch in allen anderen Fenstern mit ziehbaren Grenzen bleibt jeder Teil zu sehen. Die Grenzen sind breiter und als Griff zu erkennen."
+  ],
+  "en": [
+   "Test plan: nothing disappears any more when you drag the dividers. List, description and note always keep a minimum height, and whatever was pushed along comes back when you drag back. A double click on a divider restores the usual layout.",
+   "In a wide test plan window the list is on the left, description and note are on the right. If space gets tight, the four big buttons give way first, and in the end the part with description and note can be scrolled. “Close” is now at the top.",
+   "In all other windows with dividers every part stays visible too. The dividers are wider and look like a handle."
+  ],
+  "fi": [
+   "Testisuunnitelma: rajoja vetäessä mikään ei enää katoa. Lista, kuvaus ja muistiinpano säilyttävät aina vähimmäiskorkeuden, ja mukana siirtynyt palaa takaisin vedettäessä. Rajan kaksoisnapsautus palauttaa tavallisen jaon.",
+   "Leveässä testisuunnitelman ikkunassa lista on vasemmalla, kuvaus ja muistiinpano oikealla. Kun tila käy vähiin, ensin pienenevät neljä suurta painiketta, ja lopuksi kuvausta ja muistiinpanoa voi vierittää. ”Sulje” on nyt ylhäällä.",
+   "Myös kaikissa muissa ikkunoissa, joissa on vedettäviä rajoja, jokainen osa pysyy näkyvissä. Rajat ovat leveämpiä ja näyttävät kahvalta."
+  ]
+ },
+ {
   "version": "1.250.0",
   "datum": "30.12.2026",
   "de": [

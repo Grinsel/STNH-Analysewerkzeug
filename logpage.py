@@ -10,6 +10,7 @@ import bars
 import bugsearch
 import errorlog as el
 import report as rp
+import panes
 import refuse
 import tables
 import widetable
@@ -67,6 +68,7 @@ class LogPage:
                                            "nur einmal da. Ein Fall entsteht erst, wenn du auf „→ Fall anlegen“ klickst.")
         app._wrapped(ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))
         pan = ttk.PanedWindow(page, orient="vertical")
+        panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True)
         fr = ttk.Frame(pan)
         pan.add(fr, weight=3)

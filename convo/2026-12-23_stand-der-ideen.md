@@ -340,6 +340,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G250 | Beliebige Fassungen der Mod vergleichen | 1.248.0 |
 | G253 | Rundgang als Testnutzer in vier Rollen | 1.249.0 |
 | G259 | Fehlersuche: „← Alle Fundstellen“ führt vom einzelnen Treffer zurück | 1.250.0 |
+| G263 | Testplan: Mindesthöhen beim Ziehen, breite Aufteilung, Griffe. Gilt für alle Fenster mit ziehbaren Grenzen (`panes.py`) | 1.251.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

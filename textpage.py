@@ -9,6 +9,7 @@ from pathlib import Path
 from tkinter import ttk, messagebox
 
 import preview as pv
+import panes
 import refuse
 import suggestbox
 import textdrafts
@@ -74,6 +75,7 @@ class TextPage:
                        "Alles ohne KI – nur „Lokal übersetzen“ benutzt das lokale Modell.")).pack(fill="x", pady=(4, 6))
 
         pan = ttk.PanedWindow(page, orient="horizontal")
+        panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True)
         left = ttk.Frame(pan, padding=(0, 0, 8, 0))
         right = ttk.Frame(pan, padding=(8, 0, 0, 0))

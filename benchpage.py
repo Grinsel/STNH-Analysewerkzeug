@@ -13,6 +13,7 @@ import benchcases as bc
 import benchreport as br
 import cloud
 import flow
+import panes
 import places
 import rulelab
 import report as rp
@@ -91,6 +92,7 @@ class Window(tk.Toplevel):
         self.bar = ttk.Progressbar(f, maximum=1)
         self.bar.pack(fill="x", pady=(4, 6))
         pan = self.pan = ttk.PanedWindow(f, orient="vertical")
+        panes.Panes(pan, s)
         pan.pack(fill="both", expand=True)
         top, low = ttk.Frame(pan), ttk.Frame(pan)
         pan.add(top, weight=2)
