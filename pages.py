@@ -424,7 +424,7 @@ class ReportPage(stepkeys.StepKeys):
         high = self.LINES * tkfont.Font(font=self.txt_prev.cget("font")).metrics("linespace") + round(20 * app.scale)
         flow.stack(frame, high)
         self.right_ = frame
-        for w in (frame, right, post, st, out):
+        for w in (frame, right, *right.pack_slaves(), post, st, out):      # auch die Teile selbst: Der rollbare Rahmen ist wenigstens so hoch wie sein Platz und merkt nicht, wenn sie weniger brauchen
             w.bind("<Configure>", lambda e: self._share_soon(), add="+")
         self.refresh_logs()
 
