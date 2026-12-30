@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.259.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Im Bugreport sind vom fertigen Beitrag jetzt auch im kleinsten Fenster wenigstens acht Zeilen zu sehen. Wird es eng, rollt der Teil darüber mit Status, Link und Hinweisen. Die Knöpfe zum Melden stehen unter dem Beitrag und bleiben immer da."
+  ],
+  "en": [
+   "In the bug report at least eight lines of the finished post can now be seen even in the smallest window. If space gets tight, the part above it with status, link and hints scrolls. The buttons for reporting are below the post and always stay there."
+  ],
+  "fi": [
+   "Virheraportissa valmiista viestistä näkyy nyt vähintään kahdeksan riviä myös pienimmässä ikkunassa. Kun tila käy vähiin, sen yläpuolinen osa, jossa ovat tila, linkki ja ohjeet, vierii. Ilmoituspainikkeet ovat viestin alla ja pysyvät aina näkyvissä."
+  ]
+ },
+ {
   "version": "1.258.0",
   "datum": "30.12.2026",
   "de": [

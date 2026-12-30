@@ -363,6 +363,7 @@ class Look:
         s.configure("Grip.TFrame", background=p["border"])
         app.column.canvas.configure(bg=p["bg"])
         app.report_page.scroll.canvas.configure(bg=p["bg"])
+        app.report_page.more.canvas.configure(bg=p["bg"])
         s.configure("Sash", sashthickness=int(8 * app.scale), gripcount=int(12 * app.scale), background=p["border"], bordercolor=p["fg"], lightcolor=p["border"])
         for way in ("Vertical", "Horizontal"):               # breiter, auch mit dem Finger zu greifen
             s.configure(f"Grip.TPanedwindow.{way}.Sash", sashthickness=int(14 * app.scale), gripcount=int(20 * app.scale))

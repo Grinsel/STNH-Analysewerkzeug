@@ -11,6 +11,7 @@ import time
 import tkinter as tk
 import webbrowser
 from pathlib import Path
+from tkinter import font as tkfont
 from tkinter import ttk, filedialog, messagebox
 
 import bugsearch
@@ -289,7 +290,19 @@ class ReportPage(stepkeys.StepKeys):
         ttk.Button(bt, text="Leeren", command=self.clear_clicked).pack(side="right")
 
         # --- Vorschau / Ausgabe
-        ttk.Label(right, text="Forum-Titel", style="Head.TLabel").pack(anchor="w")
+        # Der Beitrag behält immer LINES Zeilen. Wird es eng, rollt der Teil darüber. Die Knöpfe zum Melden stehen darunter und sind immer zu sehen
+        frame, self.more = right, flow.Scroll(right, app.scale)
+        self.more.pack(fill="x")
+        right = self.more.body
+        post = ttk.Frame(frame)
+        self.lbl_light = ttk.Label(right, text="", style="Head.TLabel")          # Ampel: was fehlt noch?
+        self.lbl_light.pack(anchor="w")
+        said = ttk.Frame(right)                              # eigener Rahmen: Der Hinweis darunter darf kommen und gehen
+        said.pack(fill="x")
+        self.lbl_check = app._wrapped(ttk.Label(said, text="", style="Muted.TLabel"))
+        self.lbl_check.pack(fill="x")
+        self.row_nature = nature.Row(said, app, lambda what: None)      # kommt und geht mit preview()
+        ttk.Label(right, text="Forum-Titel", style="Head.TLabel").pack(anchor="w", pady=(6, 0))
         tr = ttk.Frame(right)
         tr.pack(fill="x")
         self.var_full_title = tk.StringVar()
@@ -302,15 +315,7 @@ class ReportPage(stepkeys.StepKeys):
         self.var_search = tk.StringVar()
         ttk.Entry(sr, textvariable=self.var_search, state="readonly").pack(side="left", fill="x", expand=True)
         tip(ttk.Button(sr, text="📋", width=3, command=lambda: app.copy_str(self.var_search.get())), "Suchwörter kopieren").pack(side="left", padx=4)
-
-        self.lbl_light = ttk.Label(right, text="", style="Head.TLabel")          # Ampel: was fehlt noch?
-        self.lbl_light.pack(anchor="w", pady=(6, 0))
-        said = ttk.Frame(right)                              # eigener Rahmen: Der Hinweis darunter darf kommen und gehen
-        said.pack(fill="x")
-        self.lbl_check = app._wrapped(ttk.Label(said, text="", style="Muted.TLabel"))
-        self.lbl_check.pack(fill="x")
-        self.row_nature = nature.Row(said, app, lambda what: None)      # kommt und geht mit preview()
-        hr = ttk.Frame(right)
+        hr = ttk.Frame(post)
         hr.loose = True                                      # der Knopf „↗ Forum“ kommt und geht
         hr.pack(fill="x", pady=(8, 2))
         ttk.Label(hr, text="Beitrag (Discord-Markdown)", style="Head.TLabel").pack(side="left")
@@ -318,12 +323,12 @@ class ReportPage(stepkeys.StepKeys):
         self.lbl_parts.pack(side="left", padx=10)
         tip(ttk.Button(hr, text="⧉", width=3, command=lambda: places.mirror(app, self.txt_prev, "own_preview", "Beitrag (Discord-Markdown)")),
             "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").pack(side="right")
-        self.part_btns = ttk.Frame(right)               # eigene Zeile, bricht bei vielen Nachrichten um
+        self.part_btns = ttk.Frame(post)               # eigene Zeile, bricht bei vielen Nachrichten um
         self.part_btns.pack(fill="x", pady=(0, 4))
         self._part_buttons = []
-        right.bind("<Configure>", lambda e: self._flow_parts(e.width - 8), add="+")
-        st = ttk.Frame(right)
-        st.pack(fill="x", pady=(0, 4))
+        post.bind("<Configure>", lambda e: self._flow_parts(e.width - 8), add="+")
+        post.pack(fill="x")
+        st = ttk.Frame(frame)
         self._step, self._packing = 0, False
         self.btn_step = ttk.Button(st, text="", style="Accent.TButton", command=self.next_step)
         self.btn_step.pack(side="left", fill="x", expand=True)
@@ -402,19 +407,46 @@ class ReportPage(stepkeys.StepKeys):
         self.lbl_add.pack(side="left", fill="x", expand=True, padx=8)
         self.status, self._saved_link = cs.STATUS[0], ""
         self.show_status()
-        self.txt_prev = app._textbox(right, height=16)
+        self.txt_prev = app._textbox(frame, height=16)
         self.txt_prev.master.pack(fill="both", expand=True)
-        tip(ttk.Button(right, text="📦  Paket-Ordner erstellen und öffnen", style="Accent.TButton", command=self.package),
-            "Der Ordner enthält den Text und alle Anhänge").pack(fill="x", pady=(6, 0))
-        tip(ttk.Button(right, text="🌐  Ins Berichte-Repo melden …", command=lambda: tellrepo.show(app)), "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben").pack(fill="x", pady=(4, 0))
+        st.pack(fill="x", pady=(4, 0))
+        out = ttk.Frame(frame)
+        out.pack(fill="x", pady=(4, 0))
+        tip(ttk.Button(out, text="📦  Paket-Ordner erstellen und öffnen", style="Accent.TButton", command=self.package),
+            "Der Ordner enthält den Text und alle Anhänge").pack(side="left", fill="x", expand=True)
+        tip(ttk.Button(out, text="🌐  Ins Berichte-Repo melden …", command=lambda: tellrepo.show(app)), "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben").pack(side="left", fill="x", expand=True, padx=(6, 0))
         how = app._wrapped(ttk.Label(right, style="Muted.TLabel",
                   text="Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → "
                        "Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → "
                        "Tags anklicken, der letzte Schritt nennt sie → weitere Nachrichten als Antwort."))
         how.pack(fill="x", pady=4)
         app.outlets.add(how)
-        flow.stack(right, round(40 * app.scale))
+        high = self.LINES * tkfont.Font(font=self.txt_prev.cget("font")).metrics("linespace") + round(20 * app.scale)
+        flow.stack(frame, high)
+        self.right_ = frame
+        for w in (frame, right, post, st, out):
+            w.bind("<Configure>", lambda e: self._share_soon(), add="+")
         self.refresh_logs()
+
+    LINES = 8                                                # so viele Zeilen des Beitrags sind immer zu sehen
+    _sharing = None
+
+    def _share_soon(self):
+        if self._sharing is None:
+            self._sharing = self.app.after_idle(self._share)
+
+    def _share(self):
+        """Der rollbare Teil bekommt, was der Beitrag und die Knöpfe übrig lassen, höchstens so viel, wie er braucht."""
+        self._sharing = None
+        f, need = self.right_, self.more.body.winfo_reqheight()
+        if f.winfo_height() <= 1:
+            return
+        pads = lambda w: [int(str(x)) for x in f.tk.splitlist(w.grid_info()["pady"])]
+        rest = sum(w.winfo_reqheight() + (sum(p) if len(p := pads(w)) > 1 else 2 * p[0]) for w in f.grid_slaves() if w not in (self.more, self.txt_prev.master))
+        least = int(str(f.grid_rowconfigure(self.txt_prev.master.grid_info()["row"])["minsize"]))
+        high = max(round(60 * self.app.scale), min(need, f.winfo_height() - rest - least))
+        if int(float(str(self.more.canvas.cget("height")))) != high:
+            self.more.canvas.configure(height=high)
 
     def show_level(self):
         self.lbl_english.pack_forget() if self.app.expert else self.lbl_english.pack(fill="x", pady=(8, 0))
