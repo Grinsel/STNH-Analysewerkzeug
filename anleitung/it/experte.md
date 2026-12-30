@@ -222,7 +222,7 @@ I campi sono spiegati nella [guida per avanzati](fortgeschritten.md#3-segnalazio
 1. **⇦ Prendere da Caccia ai bug** inserisce anche la possibile causa (IA e rilevamenti certi). Controllala: se la spiegazione dell’IA è sbagliata, sostituiscila con il testo provato. Dopo un’analisi IA nella sintesi c’è un suggerimento in inglese, controllalo e adattalo. Lo strumento non sovrascrive il testo che hai scritto tu.
 2. **Σ Da tutto il caso …** (accanto a «Problema») prende tutti i giri invece della sola ultima risposta: riassumi in locale o con Claude, leggi e modifica nell’anteprima, spunta, conferma. In basso c’è cosa è stato tralasciato. Dove c’è già qualcosa, la casella è spenta. Ciò che c’era prima sta poi nel log di debug del caso (`bugreport_vorher.json`).
 3. La correzione viene dalla scheda Mod di test, vedi la [sezione 7](#7-mod-di-test).
-4. **🌐 Tradurre campi in inglese (locale)**: codice, `Schlüssel` e testi di gioco tra «…» restano invariati. Il tuo titolo resta, quello inglese va nel campo **Titolo nel forum (inglese)**. Vale nel post, i tuoi elenchi continuano a mostrare il tuo. **↶ Annullare traduzione** ripristina la versione tedesca. L’avviso «Ancora in tedesco» mostra i resti.
+4. **🌐 Tradurre campi in inglese (locale)**: codice, `Schlüssel` e testi di gioco tra «…» restano invariati. Il tuo titolo resta, quello inglese va nel campo **Titolo nel forum (inglese)**. Vale nel post, i tuoi elenchi continuano a mostrare il tuo. **↶ Annullare traduzione** ripristina la versione tedesca. L’avviso «Ancora in tedesco» mostra i resti. Con **Altra IA** accanto ne usi un’altra già configurata.
 
 Per un’[integrazione](fortgeschritten.md#integrazione), **🌐 In inglese** traduce con l’IA locale. Senza IA locale il tuo testo compare non tradotto.
 

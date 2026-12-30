@@ -222,7 +222,7 @@ Os campos estão no [guia para usuários avançados](fortgeschritten.md#3-relat�
 1. **⇦ Trazer da caça a bugs** também preenche a possível causa (IA e fatos confirmados). Confira: se a explicação da IA estiver errada, troque pelo texto comprovado. Depois de uma análise de IA, o resumo traz uma sugestão em inglês; confira e ajuste. A ferramenta não sobrescreve o seu próprio texto.
 2. **Σ Do caso inteiro …** (ao lado de “Problema”) usa todas as rodadas, não só a última resposta: resumir localmente ou com o Claude, ler e alterar na prévia, marcar, aceitar. Embaixo está o que ficou de fora. Onde já há texto, a caixa vem desmarcada. O que estava antes fica no log de depuração do caso (`bugreport_vorher.json`).
 3. A correção vem da aba Mod de teste, veja a [seção 7](#7-mod-de-teste).
-4. **🌐 Traduzir campos p/ inglês (local)**: código, `Schlüssel` e textos do jogo entre “…” ficam sem mudança. O seu título continua, e o inglês vai para o campo **Título no fórum (inglês)**. Ele vale na postagem; as suas listas continuam mostrando o seu. **↶ Desfazer tradução** traz de volta a versão em alemão. O aviso “Ainda em alemão” mostra os restos.
+4. **🌐 Traduzir campos p/ inglês (local)**: código, `Schlüssel` e textos do jogo entre “…” ficam sem mudança. O seu título continua, e o inglês vai para o campo **Título no fórum (inglês)**. Ele vale na postagem; as suas listas continuam mostrando o seu. **↶ Desfazer tradução** traz de volta a versão em alemão. O aviso “Ainda em alemão” mostra os restos. Com **Outra IA** ao lado você usa outra que esteja configurada.
 
 Em um [complemento](fortgeschritten.md#complemento), **🌐 Para inglês** traduz com a IA local. Sem IA local, o seu texto fica sem tradução.
 

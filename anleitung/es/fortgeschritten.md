@@ -46,7 +46,7 @@ En **⚙ Ajustes**, en **Edición del mod**, eliges la beta o la versión públi
 
 Donde las guías dicen «Beta», en los demás casos se refieren a la edición elegida.
 
-**🔍 Carpetas del mod encontradas …** en **⚙ Ajustes** → **Carpetas** muestra qué copias del mod hay en tu PC, cada una con una propuesta de qué es. La confirmas con **✓ Aplicar**. En el primer inicio la herramienta solo pregunta si algo no está claro. Un estado de desarrollo nunca pasa a ser la beta por sí solo.
+**🔍 Carpetas del mod encontradas …** en **⚙ Ajustes** → **Carpetas** muestra qué copias del mod hay en tu PC, cada una con una propuesta de qué es. La confirmas con **✓ Aplicar**. En el primer inicio la herramienta solo pregunta si algo no está claro. Un estado de desarrollo nunca pasa a ser la beta por sí solo. Si excluyes la que se está usando, la herramienta cambia a la otra.
 
 ## 2. Caza de errores
 
@@ -166,7 +166,9 @@ Entras en el servidor de Discord del mod con la invitación [discord.gg/pdg](htt
 
 **Informe largo: publicación corta, el resto como archivo**: si el informe no cabe en un mensaje, la publicación lleva una versión recortada y el texto completo va como adjunto en `report_details.md`. El resumen siempre queda entero; solo se recortan el problema y la causa. Una solución larga va en el adjunto y la publicación remite a él. Sin la casilla, se divide en varios mensajes.
 
-**Usar Discord** en **⚙ Ajustes** → **Mensajes** lo desactiva todo. Entonces solo se informa en el [repo de informes](#10-repo-de-informes), también los añadidos y las repeticiones de pruebas. Los enlaces que ya están en tus casos se quedan.
+**Usar Discord** en **⚙ Ajustes** → **Mensajes** lo desactiva todo. Entonces solo se informa en el [repo de informes](#10-repo-de-informes), también los añadidos y las repeticiones de pruebas. Los enlaces que ya están en tus casos se quedan. Los desarrolladores también pueden desactivar Discord para todos; entonces se indica una vez arriba en la ventana. Si pusiste la marca tú mismo, vale tu elección.
+
+Si la aplicación de Discord no hace nada al abrir un mensaje, haz clic derecho en el botón y elige **↗ Abrir en el navegador**. Para cambiarlo de forma permanente está **Abrir mensajes en** en los ajustes.
 
 ## 5. Errores del registro
 
@@ -298,7 +300,7 @@ La casilla **También al repo de informes** está junto a «Necesita una partida
   - Lo mismo existe en el caso: si en el repo hay otro estado, en el informe de error aparece **🌐 Pasar también el estado al repo …**.
 - **Respuestas**: comentarios que el equipo ha escrito en el repo de informes bajo tus casos. **💬 Poner en el historial** lleva los marcados al historial con el desarrollador, con nombre, fecha y una opción ya elegida en «Esto es:». **No hace falta** los oculta. Cada comentario llega solo una vez. Los tuyos, los del bot y las líneas sueltas como «Status: Fixed» no aparecen aquí, y el estado no cambia solo. Lo mismo vale para tus sugerencias; allí aparecen después en **💬 Respuestas**.
 - **Solo tuyo**: casos informados que faltan allí. **🌐 Informar …** abre el caso con la vista previa. **🌐 Informar de los que faltan …** muestra una lista de todos los casos con publicación en Discord, o solo los seleccionados si marcas varios y haces clic en «Informar …». Al hacer clic en una línea se ve exactamente el texto que se hará público. Donde hay algo llamativo (restos en alemán, tu nombre de usuario, quizá ya existe), la casilla no está marcada. Solo **🌐 Informar 12 en público** (el número es el de los marcados) los envía, uno tras otro con una pausa corta. **Parar** se puede usar en cualquier momento, y la próxima vez sigue con el resto. También aquí la herramienta comprueba antes de cada informe si ya existe.
-- **Borrado del repo** aparece cuando uno de tus informes ya no existe allí. Elige para cada caso **Desvincular del informe**, **Informar de nuevo …**, **Dejar como está** o **🗑 Caso a la papelera …**. Nada cambia solo, y a los informes borrados ya no se envía nada.
+- **Borrado del repo** aparece cuando uno de tus informes ya no existe allí. Elige para cada caso **Desvincular del informe**, **Informar de nuevo …**, **Dejar como está** o **🗑 Caso a la papelera …**. Nada cambia solo, y a los informes borrados ya no se envía nada. Después de separarlo, la herramienta pregunta si el caso también debe ir a la papelera.
 - Después, en «Informes», las columnas **N.º repo** y **De** muestran lo que hay allí. El nombre se queda en esa lista; no va a ningún caso, paquete ni consulta a una IA. Si el repo ya conoce un evento, el informe de error lo indica debajo del semáforo.
 - Al iniciar y después cada 30 minutos la herramienta mira por sí sola, solo para leer. Entonces el botón muestra un número. En **⚙ Ajustes** → **Mensajes** lo desactivas (**Buscar informes nuevos al iniciar**) o cambias el intervalo (**Después volver a mirar cada**). A tus casos no llega nada hasta que haces clic.
 
@@ -321,7 +323,7 @@ La pestaña **🔄 Versiones del mod** muestra qué cambia entre dos ediciones d
 - Se compara por eventos, objetos de script y claves de texto, no por líneas. Un clic muestra lo antiguo y lo nuevo.
 - ¿Qué probar primero? Los eventos, los mapas y todo lo que ya tenía informes están arriba. **✅ Pasar al plan de pruebas …** los convierte en puntos del plan de pruebas, y antes eliges. Desde el estado de desarrollo no se puede, a propósito.
 - **Falta texto** muestra objetos nuevos sin texto inglés o alemán. Si la fuente tiene historial de Git, un clic en la fila muestra también cuándo se cambió el archivo por última vez.
-- **Afecta a** muestra arriba lo que tiene que ver con tus casos (también los archivados): quizá un error está corregido.
+- **Afecta a** muestra arriba lo que tiene que ver con tus casos (también los archivados): quizá un error está corregido. Si hay un informe sobre ello en el repo de informes, ahí figuran su número y su título, y un doble clic lo abre.
 - ¿Partida nueva? Algunos cambios no tienen efecto en una partida en curso. En los mapas pone «Hace falta partida nueva»; en imperios predefinidos, sistemas iniciales, orígenes y eventos que solo se ejecutan al empezar, «Probablemente haga falta partida nueva». Lo segundo es una suposición. Si no pone nada, la herramienta no lo sabe. En el caso, para esto está la casilla **Necesita una partida nueva** (informe de error y «Desarrollador»). En «Informes» aparece entonces 🆕 delante del estado.
 - Si Fork descarga una beta nueva, la herramienta lo anota en el registro y vuelve a leer los archivos del mod.
 
@@ -332,7 +334,7 @@ La pestaña **🔄 Versiones del mod** muestra qué cambia entre dos ediciones d
 ### Traer puntos
 
 - **🌐 Planes de los desarrolladores …** trae los planes de pruebas abiertos de la página del repo de informes: elegir, mirar e importar. El avance y las notas se conservan si más tarde traes un plan otra vez. Un plan nunca cambia tus propios puntos, aunque se llamen igual. En cada punto pone de qué plan viene. Solo se conecta a internet cuando haces clic, solo para leer y solo a esa página, sin iniciar sesión y sin datos sobre ti ni tu PC.
-- **🧪 Grupo de pruebas …** muestra quién está probando qué punto de estos planes. **✋ Yo pruebo esto** toma un punto y lo pasa a tu plan de pruebas, **↩ Devolver** lo libera. **Resultados de mi plan de pruebas** reúne lo que has marcado allí. Abajo ves exactamente lo que sale; solo **🌐 Enviar públicamente** lo envía como comentario tuyo bajo el plan. Para eso tienes que haber iniciado sesión en GitHub. No se excluye a nadie, y tras 14 días sin noticias un punto vuelve a estar libre.
+- **🧪 Grupo de pruebas …** muestra quién está probando qué punto de estos planes. **✋ Yo pruebo esto** toma un punto y lo pasa a tu plan de pruebas, **↩ Devolver** lo libera. **Resultados de mi plan de pruebas** reúne lo que has marcado allí. Abajo ves exactamente lo que sale; solo **🌐 Enviar públicamente** lo envía como comentario tuyo bajo el plan. Para eso tienes que haber iniciado sesión en GitHub. No se excluye a nadie, y tras 14 días sin noticias un punto vuelve a estar libre. Si la lista está vacía, ahí pone por qué. Si un punto procede de un informe, un doble clic lo abre.
 - **De archivo …** lee una lista de texto: una línea por punto, `[ ] 1.2 Handel`, y debajo la descripción con sangría. Más información: [formato de la lista de texto](experte.md#formato-de-la-lista-de-texto).
 - **Releer el último archivo**, o elegir otra vez el mismo archivo: los textos cambiados entran, el avance y las notas se conservan y no se borra nada.
 - **＋ Punto** y **✎ Editar** para escribirlos a mano. Se ordena por imperio y, dentro, por encabezado.
@@ -399,7 +401,7 @@ Para desactivarlo: la casilla **Mostrar tras jugar** en la ventana o **Resumen t
 Abajo a la derecha hay tres botones pequeños:
 
 - **Registro**: todos los mensajes de estado desde el inicio.
-- **Registro de depuración**: lo que has manejado en la herramienta y lo que se ejecuta en segundo plano, en directo y solo para leer. «Mostrar» elige un tipo, p. ej. caso; los errores se ven siempre. Ctrl + F busca y **📂 Abrir carpeta** lleva a los archivos. Si subes por la lista, puedes seguir leyendo con calma. Las dos ventanas recuerdan su sitio y se vuelven a abrir en el siguiente inicio si estaban abiertas al salir.
+- **Registro de depuración**: lo que has manejado en la herramienta y lo que se ejecuta en segundo plano, en directo y solo para leer. «Mostrar» elige un tipo, p. ej. caso; los errores se ven siempre. Ctrl + F busca y **📂 Abrir carpeta** lleva a los archivos. Si subes por la lista, puedes seguir leyendo con calma. Las dos ventanas recuerdan su sitio y se vuelven a abrir en el siguiente inicio si estaban abiertas al salir. La opción «Error» muestra solo lo que falló en la herramienta, con los detalles. Tras un error, el botón rojo lleva directamente allí.
 - **🛠 Informar de un problema** es para errores de la propia herramienta, no del mod. El antiguo informe de fallo está dentro. El botón también está en **⚙ Ajustes** y en el registro de depuración. Después de un error de la herramienta, el botón muestra «⚠».
   - Bastan un título y tres campos cortos. La herramienta añade por sí misma: la versión, los cierres y errores del programa, el resultado de «Revisar configuración», algunos ajustes y los últimos botones usados. El caso abierto y una imagen solo se incluyen si tú quieres.
   - La herramienta quita las claves, los inicios de sesión, tu nombre, el nombre de tu equipo, las rutas completas y las direcciones de tu red. Abajo se ve todo lo que se envía, y puedes cambiarlo.

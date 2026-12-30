@@ -46,7 +46,7 @@ W **⚙ Ustawienia**, w polu **Wersja moda**, wybierasz betę albo publiczną we
 
 Jeśli w instrukcjach jest „beta”, poza tym chodzi o wybraną wersję.
 
-**🔍 Znalezione foldery moda …** w **⚙ Ustawienia** → **Foldery** pokazuje, jakie kopie moda są na twoim komputerze, każdą z propozycją, czym jest. Potwierdzasz ją przyciskiem **✓ Zastosuj**. Przy pierwszym uruchomieniu narzędzie pyta tylko, gdy coś nie jest jasne. Wersja rozwojowa nigdy sama nie staje się betą.
+**🔍 Znalezione foldery moda …** w **⚙ Ustawienia** → **Foldery** pokazuje, jakie kopie moda są na twoim komputerze, każdą z propozycją, czym jest. Potwierdzasz ją przyciskiem **✓ Zastosuj**. Przy pierwszym uruchomieniu narzędzie pyta tylko, gdy coś nie jest jasne. Wersja rozwojowa nigdy sama nie staje się betą. Jeśli wykluczysz ten, który jest teraz używany, narzędzie przejdzie na drugi.
 
 ## 2. Szukanie błędów
 
@@ -166,7 +166,9 @@ Na serwer Discord moda dostaniesz się przez zaproszenie [discord.gg/pdg](https:
 
 **Długie zgłoszenie: krótki post, reszta w pliku**: jeśli zgłoszenie nie mieści się w jednej wiadomości, do posta trafia skrócona wersja, a pełny tekst jako `report_details.md` w załączniku. Streszczenie zawsze zostaje w całości, skracane są tylko problem i przyczyna. Długa poprawka jest w załączniku, a post się do niej odwołuje. Bez zaznaczenia tekst dzieli się na kilka wiadomości.
 
-**Używaj Discorda** w **⚙ Ustawienia** → **Komunikaty** wyłącza to wszystko. Zgłasza się wtedy tylko w [repozytorium zgłoszeń](#10-repozytorium-zgłoszeń), także uzupełnienia i ponowne testy. Linki, które już są w twoich przypadkach, zostają.
+**Używaj Discorda** w **⚙ Ustawienia** → **Komunikaty** wyłącza to wszystko. Zgłasza się wtedy tylko w [repozytorium zgłoszeń](#10-repozytorium-zgłoszeń), także uzupełnienia i ponowne testy. Linki, które już są w twoich przypadkach, zostają. Deweloperzy też mogą wyłączyć Discorda dla wszystkich, wtedy widać to raz u góry okna. Jeśli sam wybór ustawiono ręcznie, to on obowiązuje.
+
+Jeśli aplikacja Discord nic nie robi przy otwieraniu wpisu, kliknij przycisk prawym przyciskiem myszy i wybierz **↗ Otwórz w przeglądarce**. Na stałe zmienisz to w ustawieniach przy **Otwieraj wpisy w**.
 
 ## 5. Błędy z logów
 
@@ -298,7 +300,7 @@ Pole **Też do repozytorium zgłoszeń** stoi obok „Wymaga nowej gry”. Gdy j
   - To samo jest przy sprawie: jeśli w repo jest inny status, w zgłoszeniu błędu pojawia się **🌐 Przekaż status też do repo …**.
 - **Odpowiedzi**: komentarze, które zespół dodał w repozytorium zgłoszeń pod twoimi sprawami. **💬 Dodaj do historii** wpisuje zaznaczone do historii z deweloperem, z imieniem, datą i wstępnym wyborem dla „To jest:”. **Niepotrzebne** je ukrywa. Każdy komentarz pojawia się tylko raz. Twoich własnych, tych od bota i samych wierszy takich jak „Status: Fixed” tu nie ma, a status sam się nie zmienia. To samo dotyczy twoich propozycji, tam znajdziesz je potem w **💬 Odpowiedzi**.
 - **Tylko u ciebie**: zgłoszone sprawy, których tam brakuje. **🌐 Zgłoś …** otwiera sprawę z podglądem. **🌐 Zgłoś wszystkie brakujące …** pokazuje listę wszystkich spraw z postem na Discordzie albo tylko zaznaczone, gdy przy kilku zaznaczonych klikniesz „Zgłoś …”. Kliknięcie wiersza pokazuje dokładnie ten tekst, który stanie się publiczny. Gdzie coś zwraca uwagę (resztki niemieckiego, twoja nazwa użytkownika, być może już istnieje), pole nie jest zaznaczone. Dopiero **🌐 Zgłoś publicznie: 12** (liczba to zaznaczone) wysyła je, jedno po drugim z krótką przerwą. **Zatrzymaj** działa w każdej chwili, następne uruchomienie dokończy resztę. Tu też narzędzie przed każdym zgłoszeniem sprawdza, czy już istnieje.
-- **Usunięte z repozytorium** pojawia się, gdy któregoś z twoich zgłoszeń już tam nie ma. Dla każdego przypadku wybierz **Odłącz od zgłoszenia**, **Zgłoś ponownie …**, **Zostaw bez zmian** albo **🗑 Przypadek do kosza …**. Nic nie zmienia się samo, a do usuniętych zgłoszeń nic już nie jest wysyłane.
+- **Usunięte z repozytorium** pojawia się, gdy któregoś z twoich zgłoszeń już tam nie ma. Dla każdego przypadku wybierz **Odłącz od zgłoszenia**, **Zgłoś ponownie …**, **Zostaw bez zmian** albo **🗑 Przypadek do kosza …**. Nic nie zmienia się samo, a do usuniętych zgłoszeń nic już nie jest wysyłane. Po odłączeniu narzędzie pyta, czy sprawa też ma trafić do kosza.
 - Potem w „Zgłoszenia” kolumny **Nr repo** i **Od** pokazują, co tam jest. Nazwa zostaje w tej liście, nie trafia do żadnej sprawy, paczki ani zapytania do AI. Jeśli repo zna już jakieś wydarzenie, widać to w zgłoszeniu błędu pod sygnalizatorem.
 - Przy starcie, a potem co 30 minut narzędzie samo zagląda, tylko do odczytu. Na przycisku pojawia się wtedy liczba. W **⚙ Ustawienia** → **Komunikaty** to wyłączysz (**Szukaj nowych zgłoszeń przy starcie**) albo zmienisz odstęp (**Potem sprawdzaj ponownie co**). Do twoich przypadków nic nie trafia, dopóki nie klikniesz.
 
@@ -321,7 +323,7 @@ Karta **🔄 Wersje moda** pokazuje, czym różnią się dwa wydania moda. Po le
 - Porównywane są wydarzenia, obiekty skryptów i klucze tekstów, a nie wiersze. Kliknięcie pokazuje stare i nowe.
 - Co testować najpierw? Wydarzenia, mapy i wszystko, do czego były już zgłoszenia, jest na górze. **✅ Dodaj do planu testów …** robi z tego punkty planu testów, a przedtem wybierasz. Z wersji rozwojowej celowo się nie da.
 - **Brak tekstu** pokazuje nowe obiekty bez angielskiego lub niemieckiego tekstu. Jeśli źródło ma historię Git, kliknięcie wiersza pokazuje też, kiedy ostatnio zmieniono plik.
-- **Dotyczy** pokazuje na górze to, co należy do twoich spraw (także zarchiwizowanych): być może jakiś błąd jest naprawiony.
+- **Dotyczy** pokazuje na górze to, co należy do twoich spraw (także zarchiwizowanych): być może jakiś błąd jest naprawiony. Jeśli w repo jest zgłoszenie na ten temat, widać tam jego numer i tytuł, a podwójne kliknięcie je otwiera.
 - Nowa gra? Niektóre zmiany nie działają na trwającym zapisie. Przy mapach widać „Potrzebna nowa gra”, przy gotowych imperiach, układach startowych, pochodzeniach i wydarzeniach działających tylko na początku gry „Pewnie potrzebna nowa gra”. To drugie to przypuszczenie. Jeśli nic tam nie ma, narzędzie tego nie wie. Przy sprawie służy do tego pole **Wymaga nowej gry** (zgłoszenie błędu i „💬 Deweloper …”). W „Zgłoszenia” przed statusem stoi wtedy 🆕.
 - Gdy Fork pobierze nową betę, narzędzie zgłasza to w dzienniku i wczytuje pliki moda od nowa.
 
@@ -332,7 +334,7 @@ Karta **🔄 Wersje moda** pokazuje, czym różnią się dwa wydania moda. Po le
 ### Pobieranie punktów
 
 - **🌐 Plany deweloperów …** pobiera otwarte plany testów ze strony repozytorium zgłoszeń: wybierz, obejrzyj, wczytaj. Stan i notatki zostają, gdy później pobierzesz plan ponownie. Twoich punktów plan nigdy nie zmienia, nawet jeśli nazywają się tak samo. Przy punkcie widać, z którego planu pochodzi. Do internetu łączy się przy tym tylko po twoim kliknięciu, tylko do odczytu i tylko z tą jedną stroną, bez logowania i bez danych o tobie i twoim komputerze.
-- **🧪 Pula testów …** pokazuje, kto teraz testuje który punkt z tych planów. **✋ Ja to testuję** bierze punkt i dodaje go do twojego planu testów, **↩ Oddaj** go zwalnia. **Wyniki z mojego planu testów** zbiera to, co tam odhaczono. Na dole widać dokładnie, co zostanie wysłane, a dopiero **🌐 Wyślij publicznie** wysyła to jako twój komentarz pod planem. Do tego trzeba zalogować się na GitHubie. Nikt nie jest wykluczony, a po 14 dniach ciszy punkt znów jest wolny.
+- **🧪 Pula testów …** pokazuje, kto teraz testuje który punkt z tych planów. **✋ Ja to testuję** bierze punkt i dodaje go do twojego planu testów, **↩ Oddaj** go zwalnia. **Wyniki z mojego planu testów** zbiera to, co tam odhaczono. Na dole widać dokładnie, co zostanie wysłane, a dopiero **🌐 Wyślij publicznie** wysyła to jako twój komentarz pod planem. Do tego trzeba zalogować się na GitHubie. Nikt nie jest wykluczony, a po 14 dniach ciszy punkt znów jest wolny. Jeśli lista jest pusta, widać tam powód. Jeśli punkt pochodzi ze zgłoszenia, podwójne kliknięcie je otwiera.
 - **Z pliku …** czyta listę tekstową: każdy punkt to wiersz `[ ] 1.2 Handel`, a niżej wcięty opis. Więcej: [format listy tekstowej](experte.md#format-listy-tekstowej).
 - **Wczytaj ostatni plik ponownie** albo wybierz ten sam plik jeszcze raz: zmienione teksty się pojawią, stan i notatki zostaną, nic nie jest usuwane.
 - **＋ Punkt** i **✎ Edytuj** do wpisywania ręcznego. Sortowanie jest według imperium, a w nim według nagłówka.
@@ -399,7 +401,7 @@ Wyłączanie: pole **Pokazuj po graniu** w oknie albo **Przegląd po graniu** w 
 Na dole po prawej są trzy małe przyciski:
 
 - **Dziennik**: wszystkie komunikaty stanu od uruchomienia.
-- **Dziennik debugowania**: co zostało kliknięte w narzędziu i co działa w tle, na żywo i tylko do odczytu. „Pokaż” wybiera rodzaj, np. sprawa, błędy są zawsze widoczne. Ctrl + F szuka, **📂 Otwórz folder** prowadzi do plików. Po przewinięciu w górę można spokojnie czytać. Oba okna pamiętają swoje miejsce i otwierają się przy następnym uruchomieniu, jeśli były otwarte przy zamykaniu.
+- **Dziennik debugowania**: co zostało kliknięte w narzędziu i co działa w tle, na żywo i tylko do odczytu. „Pokaż” wybiera rodzaj, np. sprawa, błędy są zawsze widoczne. Ctrl + F szuka, **📂 Otwórz folder** prowadzi do plików. Po przewinięciu w górę można spokojnie czytać. Oba okna pamiętają swoje miejsce i otwierają się przy następnym uruchomieniu, jeśli były otwarte przy zamykaniu. Wybór „Błąd” pokazuje tylko to, co w narzędziu poszło źle, ze szczegółami. Po błędzie czerwony przycisk prowadzi od razu tam.
 - **🛠 Zgłoś problem** jest dla błędów w samym narzędziu, nie w modzie. Zawiera dawny raport o awarii. Przycisk jest też w **⚙ Ustawienia** i w dzienniku debugowania. Po błędzie w narzędziu na przycisku widać „⚠”.
   - Wystarczy tytuł i trzy krótkie pola. Narzędzie samo dokłada: wersję, awarie i błędy programu, wynik „Sprawdź konfigurację”, kilka ustawień i ostatnie przyciski. Otwarta sprawa i obraz są dołączane tylko, jeśli tego chcesz.
   - Klucze, dane logowania, twoje imię, nazwę twojego komputera, pełne ścieżki i adresy z twojej sieci narzędzie usuwa. Na dole widać wszystko, co wychodzi, możesz to zmienić.

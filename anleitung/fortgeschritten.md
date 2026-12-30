@@ -46,7 +46,7 @@ Unter **⚙ Einstellungen** wählst du bei **Fassung der Mod** die Beta oder die
 
 Wo in den Anleitungen „Beta“ steht, ist sonst die gewählte Fassung gemeint.
 
-Welche Kopien der Mod auf deinem PC liegen, zeigt **🔍 Gefundene Ordner der Mod …** unter **⚙ Einstellungen** → **Ordner**, jede mit einem Vorschlag, was sie ist. Mit **✓ Übernehmen** bestätigst du ihn. Beim ersten Start fragt das Werkzeug nur, wenn etwas nicht eindeutig ist. Ein Entwicklungsstand wird nie von selbst zur Beta.
+Welche Kopien der Mod auf deinem PC liegen, zeigt **🔍 Gefundene Ordner der Mod …** unter **⚙ Einstellungen** → **Ordner**, jede mit einem Vorschlag, was sie ist. Mit **✓ Übernehmen** bestätigst du ihn. Beim ersten Start fragt das Werkzeug nur, wenn etwas nicht eindeutig ist. Ein Entwicklungsstand wird nie von selbst zur Beta. Stellst du den gerade benutzten auf „Nicht benutzen“, wechselt das Werkzeug zum anderen.
 
 ## 2. Fehlersuche
 
@@ -166,7 +166,9 @@ Auf den Discord-Server der Mod kommst du mit der Einladung [discord.gg/pdg](http
 
 **Langer Bericht: kurzer Beitrag, Rest als Datei**: Passt der Bericht nicht in eine Nachricht, kommt eine gekürzte Fassung in den Beitrag und der volle Text als `report_details.md` in den Anhang. Die Kurzfassung bleibt immer ganz, gekürzt werden nur Problem und Ursache. Eine lange Lösung steht im Anhang, der Beitrag verweist darauf. Ohne Haken wird in mehrere Nachrichten geteilt.
 
-**Discord benutzen** unter **⚙ Einstellungen** → **Meldungen** schaltet das alles ab. Gemeldet wird dann nur noch im [Berichte-Repo](#10-berichte-repo), auch Nachmeldungen und Nachtests. Links, die schon in deinen Fällen stehen, bleiben.
+**Discord benutzen** unter **⚙ Einstellungen** → **Meldungen** schaltet das alles ab. Gemeldet wird dann nur noch im [Berichte-Repo](#10-berichte-repo), auch Nachmeldungen und Nachtests. Links, die schon in deinen Fällen stehen, bleiben. Auch die Entwickler können Discord für alle abschalten, das steht dann einmal oben im Fenster. Hast du den Haken selbst gesetzt, gilt deine Wahl.
+
+Tut die Discord-App beim Öffnen eines Beitrags nichts, klicke mit der rechten Maustaste auf den Knopf und wähle **↗ Im Browser öffnen**. Für immer stellst du das in den Einstellungen bei **Beiträge öffnen in** um.
 
 ## 5. Log-Fehler
 
@@ -298,7 +300,7 @@ Der Haken **Auch ins Berichte-Repo** steht neben „Braucht ein neues Spiel“. 
   - Dasselbe gibt es am Fall: Steht im Repo ein anderer Status, erscheint im Bugreport **🌐 Status auch ins Repo geben …**.
 - **Antworten**: Kommentare, die das Team im Berichte-Repo unter deine Fälle geschrieben hat. **💬 In den Verlauf legen** trägt die markierten in den Verlauf mit dem Entwickler ein, mit Name, Datum und einer Vorbelegung für „Das ist:“. **Nicht nötig** blendet sie aus. Jeder Kommentar kommt nur einmal. Eigene, die vom Bot und reine Zeilen wie „Status: Fixed“ stehen hier nicht, und am Status ändert sich nichts von selbst. Das gilt auch für deine Vorschläge, dort stehen sie danach unter **💬 Antworten**.
 - **Nur bei dir**: gemeldete Fälle, die dort fehlen. **🌐 Melden …** öffnet den Fall mit der Vorschau. **🌐 Alle fehlenden melden …** zeigt eine Liste aller Fälle mit einem Beitrag in Discord, oder nur die markierten, wenn du mehrere markiert hast und „Melden …“ klickst. Ein Klick auf eine Zeile zeigt genau den Text, der öffentlich wird. Wo etwas auffällt (deutsche Reste, dein Benutzername, vielleicht schon vorhanden), ist der Haken nicht gesetzt. Erst **🌐 12 öffentlich melden** (die Zahl ist die der angehakten) schickt sie ab, einen nach dem anderen mit kurzer Pause. **Anhalten** geht jederzeit, der nächste Lauf macht beim Rest weiter. Auch hier sieht das Werkzeug vor jedem Bericht nach, ob es ihn schon gibt.
-- **Im Repo gelöscht** erscheint, wenn es einen deiner Berichte dort nicht mehr gibt. Wähle je Fall **Vom Bericht lösen**, **Neu melden …**, **So lassen** oder **🗑 Fall in den Papierkorb …**. Von selbst ändert sich nichts, und an gelöschte Berichte geht nichts mehr hinaus.
+- **Im Repo gelöscht** erscheint, wenn es einen deiner Berichte dort nicht mehr gibt. Wähle je Fall **Vom Bericht lösen**, **Neu melden …**, **So lassen** oder **🗑 Fall in den Papierkorb …**. Von selbst ändert sich nichts, und an gelöschte Berichte geht nichts mehr hinaus. Nach dem Lösen fragt das Werkzeug, ob auch der Fall in den Papierkorb soll.
 - Danach zeigen in „Meldungen“ die Spalten **Repo-Nr.** und **Von**, was dort steht. Der Name bleibt in dieser Liste, er kommt in keinen Fall, kein Paket und keine Anfrage an eine KI. Kennt das Repo ein Event schon, steht das im Bugreport unter der Ampel.
 - Beim Start und danach alle 30 Minuten sieht das Werkzeug von selbst nach, nur lesend. Dann steht am Knopf eine Zahl. Unter **⚙ Einstellungen** → **Meldungen** schaltest du das ab (**Beim Start nach neuen Meldungen sehen**) oder änderst den Abstand (**Danach wieder nachsehen, alle**). In deine Fälle kommt erst etwas, wenn du klickst.
 
@@ -321,7 +323,7 @@ Reiter **🔄 Mod-Versionen** zeigt, was zwischen zwei Fassungen der Mod anders 
 - Verglichen wird nach Events, Skriptobjekten und Textschlüsseln, nicht nach Zeilen. Klick zeigt alt und neu.
 - Was zuerst testen? Events, Karten und alles, wozu es schon Berichte gab, stehen oben. **✅ In den Testplan übernehmen …** legt daraus Punkte für den Testplan an, vorher wählst du aus. Aus dem Entwicklungsstand geht das mit Absicht nicht.
 - **Text fehlt** zeigt neue Objekte ohne englischen oder deutschen Text. Hat die Quelle einen Git-Verlauf, steht nach einem Klick auf die Zeile auch, wann die Datei zuletzt geändert wurde.
-- **Betrifft** zeigt oben, was zu deinen Fällen gehört (auch archivierten): vielleicht ist ein Fehler behoben.
+- **Betrifft** zeigt oben, was zu deinen Fällen gehört (auch archivierten): vielleicht ist ein Fehler behoben. Gibt es dazu einen Bericht im Berichte-Repo, stehen dort Nummer und Titel, und ein Doppelklick öffnet ihn.
 - Neues Spiel? Manche Änderung wirkt nicht in einem laufenden Spielstand. Bei Karten steht „Neues Spiel nötig“, bei vorgegebenen Reichen, Startsystemen, Ursprüngen und Events, die nur beim Spielstart laufen, „Wahrscheinlich neues Spiel nötig“. Das zweite ist eine Vermutung. Steht nichts da, weiß das Werkzeug es nicht. Am Fall gibt es dafür den Haken **Braucht ein neues Spiel** (Bugreport und „💬 Entwickler …“). In „Meldungen“ steht dann 🆕 vor dem Status.
 - Holt Fork eine neue Beta, meldet das Werkzeug das im Protokoll und liest die Mod-Dateien neu ein.
 
@@ -332,7 +334,7 @@ Reiter **🔄 Mod-Versionen** zeigt, was zwischen zwei Fassungen der Mod anders 
 ### Punkte holen
 
 - **🌐 Pläne der Entwickler …** holt offene Testpläne von der Seite des Berichte-Repos: auswählen, ansehen, einlesen. Stand und Notizen bleiben, wenn du einen Plan später noch einmal holst. Deine eigenen Punkte ändert ein Plan nie, auch wenn sie genauso heißen. Am Punkt steht, aus welchem Plan er stammt. Es geht dabei nur nach deinem Klick ins Internet, nur lesend und nur zu dieser einen Seite, ohne Anmeldung und ohne Angaben über dich oder deinen PC.
-- **🧪 Testpool …** zeigt, wer gerade welchen Punkt aus diesen Plänen testet. **✋ Ich teste das** nimmt einen Punkt und holt ihn in deinen Testplan, **↩ Zurückgeben** gibt ihn frei. **Ergebnisse aus meinem Testplan** sammelt, was du dort abgehakt hast. Unten steht genau, was hinausgeht, erst **🌐 Öffentlich senden** schickt es als deinen Kommentar unter den Plan. Dafür musst du bei GitHub angemeldet sein. Niemand wird ausgesperrt, und nach 14 stillen Tagen ist ein Punkt wieder frei.
+- **🧪 Testpool …** zeigt, wer gerade welchen Punkt aus diesen Plänen testet. **✋ Ich teste das** nimmt einen Punkt und holt ihn in deinen Testplan, **↩ Zurückgeben** gibt ihn frei. **Ergebnisse aus meinem Testplan** sammelt, was du dort abgehakt hast. Unten steht genau, was hinausgeht, erst **🌐 Öffentlich senden** schickt es als deinen Kommentar unter den Plan. Dafür musst du bei GitHub angemeldet sein. Niemand wird ausgesperrt, und nach 14 stillen Tagen ist ein Punkt wieder frei. Ist die Liste leer, steht dort warum. Stammt ein Punkt aus einem Bericht, öffnet ihn ein Doppelklick.
 - **Aus Datei …** liest eine Textliste: je Punkt eine Zeile `[ ] 1.2 Handel`, darunter eingerückt die Beschreibung. Mehr dazu: [Format der Textliste](experte.md#format-der-textliste).
 - **Letzte Datei neu einlesen** oder dieselbe Datei noch einmal wählen: Geänderte Texte kommen herein, Stand und Notizen bleiben, gelöscht wird nichts.
 - **＋ Punkt** und **✎ Ändern** zum Eintippen. Sortiert wird nach Reich, darin nach Überschrift.
@@ -399,7 +401,7 @@ Abschalten: Haken **Nach dem Spielen zeigen** im Fenster oder **Übersicht nach 
 Drei kleine Knöpfe stehen unten rechts:
 
 - **Protokoll**: alle Statusmeldungen seit dem Start.
-- **Debug-Verlauf**: was du im Werkzeug bedient hast und was im Hintergrund läuft, live und nur zum Lesen. „Zeigen“ wählt eine Art, z. B. Fall, Fehler stehen immer dabei. Strg + F sucht, **📂 Ordner öffnen** führt zu den Dateien. Wer hochrollt, liest in Ruhe weiter. Beide Fenster merken sich ihren Platz und gehen beim nächsten Start wieder auf, wenn sie beim Beenden offen waren.
+- **Debug-Verlauf**: was du im Werkzeug bedient hast und was im Hintergrund läuft, live und nur zum Lesen. „Zeigen“ wählt eine Art, z. B. Fall, Fehler stehen immer dabei. Strg + F sucht, **📂 Ordner öffnen** führt zu den Dateien. Wer hochrollt, liest in Ruhe weiter. Beide Fenster merken sich ihren Platz und gehen beim nächsten Start wieder auf, wenn sie beim Beenden offen waren. Die Auswahl „Fehler“ zeigt nur, was im Werkzeug schiefging, mit den Einzelheiten. Nach einem Fehler führt der rote Knopf gleich dorthin.
 - **🛠 Problem melden** ist für Fehler im Werkzeug selbst, nicht in der Mod. Der frühere Absturzbericht steckt darin. Der Knopf steht auch in **⚙ Einstellungen** und im Debug-Verlauf. Nach einem Fehler im Werkzeug steht „⚠“ am Knopf.
   - Ein Titel und drei kurze Felder genügen. Dazu stellt das Werkzeug selbst zusammen: Version, Abstürze und Programmfehler, das Ergebnis von „Einrichtung prüfen“, einige Einstellungen und die letzten Knöpfe. Der offene Fall und ein Bild kommen nur mit, wenn du es willst.
   - Schlüssel, Anmeldungen, dein Name, der Name deines Rechners, volle Pfade und Adressen aus deinem Netz nimmt das Werkzeug heraus. Unten steht alles, was hinausgeht, du kannst es ändern.

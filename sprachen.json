@@ -15073,11 +15073,11 @@
  },
  "Der Testpool ist leer, weil es zurzeit keinen offenen Testplan mit Punkten gibt. Entwickler legen einen auf der Seite „Neuer Testplan“ an, danach steht er nach ein paar Minuten hier.": {
   "en": "The test pool is empty because there is currently no open test plan with points. Developers create one on the page “New test plan”; a few minutes later it shows up here.",
-  "fi": "Testipooli on tyhjä, koska avointa testisuunnitelmaa kohtineen ei juuri nyt ole. Kehittäjät luovat sellaisen sivulla ”New test plan”, ja muutaman minuutin kuluttua se näkyy täällä."
+  "fi": "Testipooli on tyhjä, koska avointa testisuunnitelmaa kohtineen ei juuri nyt ole. Kehittäjät luovat sellaisen sivulla ”Uusi testaussuunnitelma”, ja muutaman minuutin kuluttua se näkyy täällä."
  },
  "↗ Seite „Neuer Testplan“": {
   "en": "↗ Page “New test plan”",
-  "fi": "↗ Sivu ”New test plan”"
+  "fi": "↗ Sivu ”Uusi testaussuunnitelma”"
  },
  "Gerade ist kein Punkt frei. Ohne den Haken bei „Nur freie Punkte“ siehst du alle.": {
   "en": "No point is free right now. Untick “Only free points” to see all of them.",

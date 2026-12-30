@@ -46,7 +46,7 @@ Em **⚙ Configurações**, em **Edição do mod**, você escolhe a beta ou a ve
 
 Onde os guias dizem “beta”, entenda a edição que você escolheu.
 
-**🔍 Pastas do mod encontradas …** em **⚙ Configurações** → **Pastas** mostra quais cópias do mod estão no seu PC, cada uma com uma sugestão do que é. Você a confirma com **✓ Aplicar**. Na primeira vez a ferramenta só pergunta se algo não estiver claro. Um estado de desenvolvimento nunca vira a beta sozinho.
+**🔍 Pastas do mod encontradas …** em **⚙ Configurações** → **Pastas** mostra quais cópias do mod estão no seu PC, cada uma com uma sugestão do que é. Você a confirma com **✓ Aplicar**. Na primeira vez a ferramenta só pergunta se algo não estiver claro. Um estado de desenvolvimento nunca vira a beta sozinho. Se você excluir a que está em uso, a ferramenta muda para a outra.
 
 ## 2. Caça a bugs
 
@@ -166,7 +166,9 @@ Você entra no servidor do Discord do mod com o convite [discord.gg/pdg](https:/
 
 **Relatório longo: post curto, resto como arquivo**: se o relatório não couber em uma mensagem, a postagem leva uma versão reduzida e o texto completo vai anexo como `report_details.md`. O resumo sempre fica inteiro; só o problema e a causa são cortados. Uma correção longa fica no anexo, e a postagem aponta para ele. Sem marcar a caixa, o texto é dividido em várias mensagens.
 
-**Usar o Discord** em **⚙ Configurações** → **Relatórios** desliga tudo isso. Então só se relata no [repositório de relatórios](#10-repo-de-relatórios), também adendos e novos testes. Os links que já estão nos seus casos ficam.
+**Usar o Discord** em **⚙ Configurações** → **Relatórios** desliga tudo isso. Então só se relata no [repositório de relatórios](#10-repo-de-relatórios), também adendos e novos testes. Os links que já estão nos seus casos ficam. Os desenvolvedores também podem desativar o Discord para todos; isso aparece então uma vez no alto da janela. Se foi você que definiu a marca, vale a sua escolha.
+
+Se o aplicativo do Discord não fizer nada ao abrir uma mensagem, clique com o botão direito no botão e escolha **↗ Abrir no navegador**. Para mudar de vez, use **Abrir mensagens em** nas configurações.
 
 ## 5. Erros do log
 
@@ -298,7 +300,7 @@ A caixa **Também no repo de relatórios** fica ao lado de “Precisa de um novo
   - O mesmo existe no caso: se o repo tiver outro status, aparece no relatório de bug **🌐 Passar o status ao repo também …**.
 - **Respostas**: comentários que a equipe escreveu nos seus casos no repo de relatórios. **💬 Pôr no histórico** adiciona os selecionados ao histórico com o desenvolvedor, com nome, data e um preenchimento prévio em “Isto é:”. **Não é necessário** os oculta. Cada comentário aparece só uma vez. Os seus, os do bot e linhas puras como “Status: Fixed” não aparecem aqui, e o status não muda sozinho. O mesmo vale para suas sugestões; lá elas ficam depois em **💬 Respostas**.
 - **Só com você**: casos relatados que faltam lá. **🌐 Relatar …** abre o caso com a prévia. **🌐 Relatar todos os que faltam …** mostra uma lista de todos os casos com postagem no Discord, ou só os selecionados, se você marcar vários e clicar em “Relatar …”. Um clique em uma linha mostra exatamente o texto que ficará público. Onde algo chama atenção (restos em alemão, seu nome de usuário, talvez já existente), a caixa não vem marcada. Só **🌐 Relatar 12 publicamente** (o número é o dos marcados) os envia, um depois do outro, com uma pequena pausa. **Parar** funciona a qualquer momento, e a próxima vez continua com o resto. Aqui também a ferramenta confere, antes de cada relatório, se ele já existe.
-- **Excluído do repositório** aparece quando um dos seus relatórios não existe mais lá. Para cada caso escolha **Desvincular do relatório**, **Relatar de novo …**, **Deixar assim** ou **🗑 Caso para a lixeira …**. Nada muda sozinho, e nada mais é enviado a relatórios excluídos.
+- **Excluído do repositório** aparece quando um dos seus relatórios não existe mais lá. Para cada caso escolha **Desvincular do relatório**, **Relatar de novo …**, **Deixar assim** ou **🗑 Caso para a lixeira …**. Nada muda sozinho, e nada mais é enviado a relatórios excluídos. Depois de soltar, a ferramenta pergunta se o caso também deve ir para a lixeira.
 - Depois, em “Relatórios”, as colunas **Nº no repo** e **De** mostram o que está lá. O nome fica nessa lista, não entra em nenhum caso, pacote ou consulta a uma IA. Se o repo já conhecer um evento, isso aparece no relatório de bug, abaixo do semáforo.
 - Ao iniciar e depois a cada 30 minutos a ferramenta olha sozinha, só para ler. O botão mostra então um número. Em **⚙ Configurações** → **Relatórios** você desliga isso (**Procurar novos relatórios ao iniciar**) ou muda o intervalo (**Depois olhar de novo a cada**). Nada entra nos seus casos até você clicar.
 
@@ -321,7 +323,7 @@ A aba **🔄 Versões do mod** mostra o que muda entre duas edições do mod. À
 - A comparação é por eventos, objetos de script e chaves de texto, não por linhas. Um clique mostra antigo e novo.
 - O que testar primeiro? Eventos, mapas e tudo o que já tinha relatórios ficam no topo. **✅ Levar para o plano de testes …** transforma isso em pontos do plano de testes, e antes você escolhe. A partir do estado de desenvolvimento não dá, de propósito.
 - **Falta texto** mostra objetos novos sem texto em inglês ou alemão. Se a fonte tem histórico Git, um clique na linha mostra também quando o arquivo foi alterado pela última vez.
-- **Afeta** mostra no topo o que pertence aos seus casos (também arquivados): talvez um erro tenha sido corrigido.
+- **Afeta** mostra no topo o que pertence aos seus casos (também arquivados): talvez um erro tenha sido corrigido. Se houver um relatório sobre isso no repo, o número e o título aparecem ali, e um clique duplo o abre.
 - Novo jogo? Algumas mudanças não têm efeito em um save em andamento. Em mapas aparece “Precisa de novo jogo”; em impérios predefinidos, sistemas iniciais, origens e eventos que rodam só no começo do jogo, “Provavelmente precisa de novo jogo”. O segundo é uma suposição. Se não aparecer nada, a ferramenta não sabe. No caso, existe para isso a caixa **Precisa de um novo jogo** (relatório de bug e “💬 Desenvolvedor …”). Em “Relatórios”, aparece então 🆕 antes do status.
 - Quando o Fork baixa uma beta nova, a ferramenta avisa no log e lê os arquivos do mod de novo.
 
@@ -332,7 +334,7 @@ A aba **🔄 Versões do mod** mostra o que muda entre duas edições do mod. À
 ### Trazer pontos
 
 - **🌐 Planos dos desenvolvedores …** baixa planos de teste em aberto da página do repo de relatórios: escolha, veja, importe. Estado e notas ficam se você baixar o plano de novo depois. Um plano nunca muda os seus próprios pontos, mesmo que tenham o mesmo nome. No ponto aparece de qual plano ele vem. Ela só acessa a internet depois do seu clique, só para ler e só essa página, sem login e sem informações sobre você ou seu PC.
-- **🧪 Grupo de testes …** mostra quem está testando qual ponto destes planos. **✋ Eu testo isto** pega um ponto e o leva para o seu plano de testes, **↩ Devolver** o libera. **Resultados do meu plano de testes** reúne o que você marcou lá. Embaixo você vê exatamente o que sai, e só **🌐 Enviar publicamente** envia como seu comentário sob o plano. Para isso você precisa ter feito login no GitHub. Ninguém fica de fora, e depois de 14 dias sem notícias um ponto fica livre de novo.
+- **🧪 Grupo de testes …** mostra quem está testando qual ponto destes planos. **✋ Eu testo isto** pega um ponto e o leva para o seu plano de testes, **↩ Devolver** o libera. **Resultados do meu plano de testes** reúne o que você marcou lá. Embaixo você vê exatamente o que sai, e só **🌐 Enviar publicamente** envia como seu comentário sob o plano. Para isso você precisa ter feito login no GitHub. Ninguém fica de fora, e depois de 14 dias sem notícias um ponto fica livre de novo. Se a lista estiver vazia, ali consta o motivo. Se um ponto vier de um relatório, um clique duplo o abre.
 - **De um arquivo …** lê uma lista de texto: cada ponto é uma linha `[ ] 1.2 Handel`, e a descrição vem embaixo, com recuo. Mais sobre isso: [formato da lista de texto](experte.md#formato-da-lista-de-texto).
 - **Reler o último arquivo** ou escolha o mesmo arquivo de novo: textos alterados entram, estado e notas ficam, nada é apagado.
 - **＋ Ponto** e **✎ Editar** para digitar. A ordenação é por império e, dentro dele, por título.
@@ -399,7 +401,7 @@ Para desligar: desmarque **Mostrar depois de jogar** na janela ou **Resumo pós-
 Três botões pequenos ficam embaixo, à direita:
 
 - **Log**: todas as mensagens de status desde o início.
-- **Log de depuração**: o que você fez na ferramenta e o que roda em segundo plano, ao vivo e só para leitura. “Mostrar” escolhe um tipo, por ex. caso; os erros aparecem sempre. Ctrl + F busca, **📂 Abrir pasta** leva aos arquivos. Quem rola para cima continua lendo em paz. As duas janelas lembram onde estavam e abrem de novo no próximo início, se estavam abertas ao fechar.
+- **Log de depuração**: o que você fez na ferramenta e o que roda em segundo plano, ao vivo e só para leitura. “Mostrar” escolhe um tipo, por ex. caso; os erros aparecem sempre. Ctrl + F busca, **📂 Abrir pasta** leva aos arquivos. Quem rola para cima continua lendo em paz. As duas janelas lembram onde estavam e abrem de novo no próximo início, se estavam abertas ao fechar. A opção “Erro” mostra só o que deu errado na ferramenta, com os detalhes. Depois de um erro, o botão vermelho leva direto para lá.
 - **🛠 Informar problema** é para erros na própria ferramenta, não no mod. O antigo relatório de falha está dentro dele. O botão também está em **⚙ Configurações** e no log de depuração. Depois de um erro na ferramenta, o botão mostra “⚠”.
   - Um título e três campos curtos bastam. A ferramenta junta sozinha: versão, travamentos e erros de programa, o resultado de “Verificar a configuração”, algumas configurações e os últimos botões usados. O caso aberto e uma imagem só vão se você quiser.
   - A ferramenta remove chaves, logins, seu nome, o nome do seu PC, caminhos completos e endereços da sua rede. Embaixo está tudo o que sai, e você pode alterar.
